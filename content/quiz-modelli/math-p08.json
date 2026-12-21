@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
  "unit": "math-p08",
- "planet": 21,
+ "planet": 20,
  "discipline": "Matematica",
  "livello": "avanzato",
  "title": "Iterazioni, stabilità e precisione numerica · modelli parametrici",

@@ -1,0 +1,1196 @@
+{
+ "schemaVersion": 1,
+ "unit": "chemistry-05",
+ "planet": 54,
+ "discipline": "Chimica",
+ "livello": "base",
+ "title": "Periodicità e carica efficace · modelli parametrici",
+ "nota": "Ogni modello dichiara i parametri, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente e la formula di ciascun distrattore. Un seme estrae un quesito concreto.",
+ "templates": [
+  {
+   "id": "pc05-mendeleev",
+   "topic": "previsioni di Mendeleev",
+   "concepts": [
+    "legge periodica e storia della tavola"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "a",
+     "values": [
+      24,
+      26,
+      27,
+      28,
+      31,
+      32
+     ]
+    },
+    {
+     "name": "b",
+     "values": [
+      112,
+      115,
+      119,
+      122,
+      127
+     ]
+    },
+    {
+     "name": "c",
+     "values": [
+      65,
+      68,
+      70,
+      72
+     ]
+    },
+    {
+     "name": "d",
+     "values": [
+      73,
+      75,
+      79,
+      80
+     ]
+    }
+   ],
+   "guards": [
+    "abs(a+b-c-d)"
+   ],
+   "answer": "(a+b+c+d)/4",
+   "check": "risposta*4-a-b-c-d",
+   "prompt": "Mendeleev stimò la massa atomica di un elemento ancora da scoprire facendo la media dei quattro vicini nella tavola: sopra \\({{a}}\\), sotto \\({{b}}\\), a sinistra \\({{c}}\\) e a destra \\({{d}}\\). Quale massa previde?",
+   "explanation": "La media dei quattro vicini vale \\(({{a}}+{{b}}+{{c}}+{{d}})/4={{risposta}}\\): con stime di questo tipo Mendeleev descrisse il germanio prima della sua scoperta.",
+   "format": "\\({{valore}}\\ \\mathrm{u}\\)",
+   "distractors": [
+    {
+     "value": "(a+b)/2",
+     "why": "Quella è la media dei soli vicini nella colonna; servono anche quelli della riga."
+    },
+    {
+     "value": "(c+d)/2",
+     "why": "Quella è la media dei soli vicini nella riga; servono anche quelli della colonna."
+    },
+    {
+     "value": "a+b+c+d",
+     "why": "Quella è la somma delle quattro masse, ancora da dividere."
+    },
+    {
+     "value": "(a+b+c+d)/2",
+     "why": "I vicini sono quattro, e la somma si divide per quattro."
+    }
+   ]
+  },
+  {
+   "id": "pc05-moseley",
+   "topic": "legge di Moseley",
+   "concepts": [
+    "numero atomico e legge di Moseley"
+   ],
+   "difficulty": "alta",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "Z1",
+     "from": 11,
+     "to": 31
+    },
+    {
+     "name": "s",
+     "values": [
+      2,
+      3
+     ]
+    }
+   ],
+   "guards": [
+    "max(0,92-1-(Z1-1)*s)",
+    "abs(Z1)"
+   ],
+   "answer": "1+(Z1-1)*s",
+   "check": "risposta-1-(Z1-1)*s",
+   "prompt": "La riga \\(K_\\alpha\\) dell’elemento di numero atomico \\({{Z1}}\\) ha una certa frequenza; quella di un secondo elemento è \\({{s*s}}\\) volte più alta. Che numero atomico ha il secondo, sapendo che \\(\\sqrt{\\nu}\\) cresce come \\(Z-1\\)?",
+   "explanation": "Moseley trovò \\(\\sqrt{\\nu}\\propto Z-1\\): la radice della frequenza cresce di \\(\\sqrt{{{s*s}}}={{s}}\\) volte, quindi \\(Z-1={{Z1-1}}\\cdot{{s}}\\) e \\(Z={{risposta}}\\).",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "Z1*s",
+     "why": "La legge lega la frequenza a \\(Z-1\\), che tiene conto dello schermo dell’altro elettrone 1s."
+    },
+    {
+     "value": "(Z1-1)*s",
+     "why": "Quello è \\(Z-1\\); manca ancora l’unità tolta per lo schermo."
+    },
+    {
+     "value": "(Z1-1)*s*s+1",
+     "why": "La frequenza cresce come il quadrato di \\(Z-1\\): serve la radice del rapporto."
+    },
+    {
+     "value": "Z1*s*s",
+     "why": "La frequenza cresce come il quadrato di \\(Z-1\\): serve la radice del rapporto."
+    }
+   ]
+  },
+  {
+   "id": "pc05-periodo",
+   "topic": "periodi, gruppi e blocchi",
+   "concepts": [
+    "periodi, gruppi e blocchi"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "Z",
+     "from": 3,
+     "to": 92
+    }
+   ],
+   "guards": [
+    "abs((1+min(1,max(0,Z-2))+min(1,max(0,Z-10))+min(1,max(0,Z-18))+min(1,max(0,Z-36))+min(1,max(0,Z-54))+min(1,max(0,Z-86)))-round(Z/8))",
+    "abs((1+min(1,max(0,Z-2))+min(1,max(0,Z-10))+min(1,max(0,Z-18))+min(1,max(0,Z-36))+min(1,max(0,Z-54))+min(1,max(0,Z-86)))-1)"
+   ],
+   "answer": "(1+min(1,max(0,Z-2))+min(1,max(0,Z-10))+min(1,max(0,Z-18))+min(1,max(0,Z-36))+min(1,max(0,Z-54))+min(1,max(0,Z-86)))",
+   "check": "risposta-(1+min(1,max(0,Z-2))+min(1,max(0,Z-10))+min(1,max(0,Z-18))+min(1,max(0,Z-36))+min(1,max(0,Z-54))+min(1,max(0,Z-86)))",
+   "prompt": "In quale periodo della tavola sta l’elemento di numero atomico \\({{Z}}\\)?",
+   "explanation": "I periodi si chiudono con i gas nobili di numero atomico 2, 10, 18, 36, 54 e 86: \\({{Z}}\\) cade nel periodo \\({{risposta}}\\), quello del guscio più esterno occupato.",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "(1+min(1,max(0,Z-2))+min(1,max(0,Z-10))+min(1,max(0,Z-18))+min(1,max(0,Z-36))+min(1,max(0,Z-54))+min(1,max(0,Z-86)))+1",
+     "why": "Il periodo è il numero del guscio più esterno occupato, e quello successivo comincia più avanti."
+    },
+    {
+     "value": "(1+min(1,max(0,Z-2))+min(1,max(0,Z-10))+min(1,max(0,Z-18))+min(1,max(0,Z-36))+min(1,max(0,Z-54))+min(1,max(0,Z-86)))-1",
+     "why": "Il periodo precedente si chiude con un gas nobile di numero atomico minore."
+    },
+    {
+     "value": "round(Z/8)",
+     "why": "I periodi hanno lunghezze diverse, 2, 8, 8, 18, 18 e 32: dividere per otto sbaglia."
+    },
+    {
+     "value": "(1+min(1,max(0,Z-2))+min(1,max(0,Z-10))+min(1,max(0,Z-18))+min(1,max(0,Z-36))+min(1,max(0,Z-54))+min(1,max(0,Z-86)))+2",
+     "why": "Il periodo è il numero del guscio più esterno occupato."
+    }
+   ]
+  },
+  {
+   "id": "pc05-slater",
+   "topic": "carica nucleare efficace",
+   "concepts": [
+    "carica nucleare efficace e regole di Slater",
+    "approssimazione orbitale",
+    "schermo e penetrazione"
+   ],
+   "difficulty": "alta",
+   "seconds": 140,
+   "vars": [
+    {
+     "name": "Z",
+     "from": 3,
+     "to": 18
+    },
+    {
+     "name": "ctx",
+     "from": 1,
+     "to": 3
+    }
+   ],
+   "guards": [
+    "abs(Z-10)",
+    "abs(ctx)"
+   ],
+   "answer": "(Z-(1-min(1,max(0,Z-10)))*(0.35*(Z-3)+1.7)-min(1,max(0,Z-10))*(0.35*(Z-11)+8.8))",
+   "check": "risposta-(Z-(1-min(1,max(0,Z-10)))*(0.35*(Z-3)+1.7)-min(1,max(0,Z-10))*(0.35*(Z-11)+8.8))",
+   "prompt": "Nell’esercizio \\({{ctx}}\\) si stima la carica nucleare efficace su un elettrone di valenza dell’elemento di numero atomico \\({{Z}}\\), con le regole di Slater: 0,35 per ogni altro elettrone dello stesso guscio, 0,85 per ciascuno del guscio sottostante, 1,00 per quelli più interni. Quanto vale?",
+   "explanation": "Si toglie da \\(Z={{Z}}\\) lo schermo degli altri elettroni secondo le regole di Slater: resta \\(Z_{eff}={{risposta}}\\). Gli elettroni interni schermano quasi del tutto, quelli dello stesso guscio poco.",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "(Z-(1-min(1,max(0,Z-10)))*(0.35*(Z-3)+1.7)-min(1,max(0,Z-10))*(0.35*(Z-11)+8.8))-0.35",
+     "why": "L’elettrone di cui si calcola lo schermo esclude sé stesso dal conto."
+    },
+    {
+     "value": "Z-2-8*min(1,max(0,Z-10))",
+     "why": "Quello presume che gli elettroni interni schermino per intero e quelli dello stesso guscio per niente."
+    },
+    {
+     "value": "Z",
+     "why": "Quella è la carica del nucleo senza schermo."
+    },
+    {
+     "value": "(Z-(1-min(1,max(0,Z-10)))*(0.35*(Z-3)+1.7)-min(1,max(0,Z-10))*(0.35*(Z-11)+8.8))-0.15*(2+6*min(1,max(0,Z-10)))",
+     "why": "Gli elettroni del guscio sottostante schermano 0,85 ciascuno, mentre qui contano 1,00."
+    }
+   ]
+  },
+  {
+   "id": "pc05-penetrazione",
+   "topic": "schermo e penetrazione",
+   "concepts": [
+    "schermo e penetrazione",
+    "approssimazione orbitale"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "Z",
+     "from": 5,
+     "to": 54
+    },
+    {
+     "name": "n",
+     "from": 2,
+     "to": 5
+    }
+   ],
+   "guards": [
+    "abs(Z)",
+    "abs(n)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Nell’atomo di numero atomico \\({{Z}}\\) il sottolivello \\({{n}}s\\) ha energia più bassa del \\({{n}}p\\), che pure appartiene allo stesso guscio. Perché?",
+   "explanation": "L’elettrone \\(s\\) ha una probabilità apprezzabile vicino al nucleo: penetra attraverso gli elettroni interni e risente di una carica efficace maggiore, quindi la sua energia scende.",
+   "choices": [
+    {
+     "text": "l’orbitale \\(s\\) penetra di più verso il nucleo e risente di una carica efficace maggiore",
+     "correct": true
+    },
+    {
+     "text": "l’orbitale \\(s\\) ha più nodi angolari",
+     "why": "Gli orbitali \\(s\\) non hanno nodi angolari."
+    },
+    {
+     "text": "l’orbitale \\(p\\) contiene più elettroni",
+     "why": "L’energia di un sottolivello dipende dalla carica che l’elettrone sente, a prescindere dal riempimento."
+    },
+    {
+     "text": "gli elettroni \\(s\\) hanno spin opposto a quelli \\(p\\)",
+     "why": "Lo spin vale \\(\\pm\\tfrac12\\) in ogni sottolivello e non cambia l’energia dell’orbitale."
+    },
+    {
+     "text": "l’orbitale \\(p\\) sta in un guscio più esterno",
+     "why": "I due sottolivelli appartengono allo stesso guscio \\(n\\)."
+    }
+   ]
+  },
+  {
+   "id": "pc05-madelung",
+   "topic": "regola di Madelung",
+   "concepts": [
+    "principio di Aufbau e regola di Madelung"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "Z",
+     "values": [
+      19,
+      20,
+      37,
+      38,
+      55,
+      56,
+      87,
+      88
+     ]
+    },
+    {
+     "name": "ctx",
+     "from": 1,
+     "to": 5
+    }
+   ],
+   "guards": [
+    "abs(Z)",
+    "abs(ctx)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Nell’elemento di numero atomico \\({{Z}}\\) (scheda \\({{ctx}}\\)) gli ultimi elettroni entrano nel sottolivello \\(s\\) di un nuovo guscio prima che si riempia il sottolivello \\(d\\) del guscio precedente. Quale regola lo prevede?",
+   "explanation": "Per la regola di Madelung i sottolivelli si riempiono in ordine di \\(n+l\\) crescente, e a parità di \\(n+l\\) quello con \\(n\\) minore: per esempio 4s ha \\(n+l=4\\) e 3d ha \\(n+l=5\\).",
+   "choices": [
+    {
+     "text": "il sottolivello \\(s\\) nuovo ha \\(n+l\\) più piccolo del \\(d\\) precedente",
+     "correct": true
+    },
+    {
+     "text": "il sottolivello \\(d\\) è già pieno",
+     "why": "Il sottolivello \\(d\\) del guscio precedente a quel punto è ancora vuoto."
+    },
+    {
+     "text": "gli orbitali \\(d\\) esistono soltanto dal quinto periodo",
+     "why": "I primi orbitali \\(d\\), i 3d, si riempiono nel quarto periodo."
+    },
+    {
+     "text": "lo impone la regola di Hund",
+     "why": "La regola di Hund dice come gli elettroni occupano gli orbitali di uno stesso sottolivello."
+    },
+    {
+     "text": "il sottolivello \\(s\\) ha \\(n\\) più grande, quindi energia più bassa",
+     "why": "A \\(n\\) maggiore l’energia tende a salire; conta la somma \\(n+l\\)."
+    }
+   ]
+  },
+  {
+   "id": "pc05-hund",
+   "topic": "regola di Hund",
+   "concepts": [
+    "regola di Hund"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "l",
+     "values": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "name": "x",
+     "from": 2,
+     "to": 12
+    },
+    {
+     "name": "ctx",
+     "from": 1,
+     "to": 3
+    }
+   ],
+   "guards": [
+    "max(0,2*(2*l+1)-x-1)",
+    "abs(x-2*l-1)",
+    "abs(x-1)"
+   ],
+   "answer": "min(x,2*(2*l+1)-x)",
+   "check": "risposta-min(x,2*(2*l+1)-x)",
+   "prompt": "Un sottolivello con \\(l={{l}}\\) contiene \\({{x}}\\) elettroni, nell’atomo \\({{ctx}}\\) dell’esercizio. Quanti sono spaiati nello stato fondamentale?",
+   "explanation": "Il sottolivello ha \\({{2*l+1}}\\) orbitali: per la regola di Hund gli elettroni ne occupano uno ciascuno con spin parallelo, e soltanto dopo si accoppiano. Restano spaiati \\({{risposta}}\\).",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "max(x,2*(2*l+1)-x)",
+     "why": "Gli spaiati sono il minore fra gli elettroni presenti e i posti liberi."
+    },
+    {
+     "value": "x-2*floor(x/2)",
+     "why": "La regola di Hund riempie prima ogni orbitale con un elettrone, poi accoppia."
+    },
+    {
+     "value": "2*l+1",
+     "why": "Quello è il numero degli orbitali del sottolivello."
+    },
+    {
+     "value": "2*(2*l+1)",
+     "why": "Quella è la capienza del sottolivello."
+    }
+   ]
+  },
+  {
+   "id": "pc05-magnetismo",
+   "topic": "paramagnetismo e diamagnetismo",
+   "concepts": [
+    "paramagnetismo e diamagnetismo",
+    "regola di Hund"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "x",
+     "from": 6,
+     "to": 8
+    },
+    {
+     "name": "q",
+     "from": 1,
+     "to": 3
+    },
+    {
+     "name": "ctx",
+     "from": 1,
+     "to": 6
+    }
+   ],
+   "guards": [
+    "abs(x+q-5)",
+    "abs(x+q-x+2*floor(x/2))"
+   ],
+   "answer": "min(x,10-x)",
+   "check": "risposta-min(x,10-x)",
+   "prompt": "Uno ione di metallo di transizione con carica \\({{q}}+\\) ha configurazione \\(d^{{{x}}}\\) (campione \\({{ctx}}\\)). Quanti elettroni spaiati ha? Lo ione è paramagnetico se ne ha almeno uno.",
+   "explanation": "I cinque orbitali \\(d\\) si riempiono prima con un elettrone ciascuno e poi si accoppiano: con \\({{x}}\\) elettroni ne restano spaiati \\({{risposta}}\\), e lo ione è attratto da un magnete soltanto se il numero è diverso da zero.",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "x",
+     "why": "Oltre cinque elettroni i successivi si accoppiano."
+    },
+    {
+     "value": "x-2*floor(x/2)",
+     "why": "La regola di Hund riempie prima ogni orbitale con un elettrone, poi accoppia."
+    },
+    {
+     "value": "5",
+     "why": "Cinque sono gli orbitali \\(d\\), mentre si chiedono gli elettroni spaiati."
+    },
+    {
+     "value": "x+q",
+     "why": "La carica è già contata nella configurazione \\(d^{{{x}}}\\)."
+    }
+   ]
+  },
+  {
+   "id": "pc05-configurazione",
+   "topic": "configurazioni elettroniche",
+   "concepts": [
+    "configurazioni elettroniche degli atomi"
+   ],
+   "difficulty": "base",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "Z",
+     "values": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      81,
+      82,
+      83,
+      84,
+      85,
+      86
+     ]
+    },
+    {
+     "name": "ctx",
+     "from": 1,
+     "to": 3
+    }
+   ],
+   "guards": [
+    "abs((Z-4-8*min(1,max(0,Z-10))-18*min(1,max(0,Z-18))-18*min(1,max(0,Z-36))-32*min(1,max(0,Z-54)))-2)"
+   ],
+   "answer": "(Z-4-8*min(1,max(0,Z-10))-18*min(1,max(0,Z-18))-18*min(1,max(0,Z-36))-32*min(1,max(0,Z-54)))",
+   "check": "risposta-(Z-4-8*min(1,max(0,Z-10))-18*min(1,max(0,Z-18))-18*min(1,max(0,Z-36))-32*min(1,max(0,Z-54)))",
+   "prompt": "Nell’esercizio \\({{ctx}}\\) si scrive la configurazione dell’atomo di numero atomico \\({{Z}}\\). Quanti elettroni stanno nel suo sottolivello \\(p\\) più esterno, nello stato fondamentale?",
+   "explanation": "Il gas nobile precedente chiude i gusci interni; poi si riempiono il sottolivello \\(s\\) esterno con due elettroni e, dal quarto periodo, i sottolivelli \\(d\\) e \\(f\\) interni. Al \\(p\\) esterno restano \\({{risposta}}\\) elettroni.",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "(Z-4-8*min(1,max(0,Z-10))-18*min(1,max(0,Z-18))-18*min(1,max(0,Z-36))-32*min(1,max(0,Z-54)))+2",
+     "why": "Quelli sono tutti gli elettroni di valenza, compresi i due del sottolivello \\(s\\)."
+    },
+    {
+     "value": "6-(Z-4-8*min(1,max(0,Z-10))-18*min(1,max(0,Z-18))-18*min(1,max(0,Z-36))-32*min(1,max(0,Z-54)))",
+     "why": "Quelli sono gli elettroni che mancano per completare il sottolivello \\(p\\)."
+    },
+    {
+     "value": "2*(Z-4-8*min(1,max(0,Z-10))-18*min(1,max(0,Z-18))-18*min(1,max(0,Z-36))-32*min(1,max(0,Z-54)))",
+     "why": "Ogni elettrone del sottolivello conta una volta."
+    },
+    {
+     "value": "Z",
+     "why": "Quelli sono tutti gli elettroni dell’atomo."
+    }
+   ]
+  },
+  {
+   "id": "pc05-ioni-d",
+   "topic": "configurazioni degli ioni",
+   "concepts": [
+    "configurazioni degli ioni"
+   ],
+   "difficulty": "alta",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "Z",
+     "from": 21,
+     "to": 30
+    },
+    {
+     "name": "q",
+     "from": 1,
+     "to": 3
+    }
+   ],
+   "guards": [
+    "max(0,Z-18-q+0.5)",
+    "max(0,Z-20-q+0.5)"
+   ],
+   "answer": "Z-18-q",
+   "check": "risposta-Z+18+q",
+   "prompt": "Un atomo del quarto periodo ha numero atomico \\({{Z}}\\) e perde \\({{q}}\\) elettroni formando lo ione \\({{q}}+\\). Quanti elettroni \\(d\\) ha lo ione?",
+   "explanation": "Gli elettroni oltre il nucleo di argon sono \\({{Z-18}}\\); lo ione perde per primi gli elettroni 4s, più esterni, e gli altri restano nel 3d: \\({{Z-18}}-{{q}}={{risposta}}\\).",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "Z-18+q",
+     "why": "Una carica positiva vuol dire elettroni persi."
+    },
+    {
+     "value": "Z-20-q",
+     "why": "Gli elettroni 4s escono per primi; il 3d li perde soltanto dopo."
+    },
+    {
+     "value": "Z-18",
+     "why": "La carica dello ione toglie elettroni dal conto."
+    },
+    {
+     "value": "Z-q",
+     "why": "Quelli sono tutti gli elettroni dello ione."
+    }
+   ]
+  },
+  {
+   "id": "pc05-raggio",
+   "topic": "raggio atomico",
+   "concepts": [
+    "raggio atomico"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "Z1",
+     "from": 3,
+     "to": 18
+    },
+    {
+     "name": "Z2",
+     "from": 3,
+     "to": 18
+    }
+   ],
+   "guards": [
+    "max(0,Z2-Z1)",
+    "1-abs(min(1,max(0,Z1-10))-min(1,max(0,Z2-10)))",
+    "abs(Z1-10)",
+    "abs(Z2-10)",
+    "abs(Z1-18)",
+    "abs(Z2-18)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Due elementi dello stesso periodo hanno numero atomico \\({{Z1}}\\) e \\({{Z2}}\\). Quale dei due ha raggio atomico maggiore?",
+   "explanation": "Lungo un periodo gli elettroni entrano nello stesso guscio mentre la carica nucleare cresce, e lo schermo reciproco compensa poco: la carica efficace sale e l’atomo si contrae. È più grande quello con \\(Z={{Z1}}\\).",
+   "choices": [
+    {
+     "text": "quello con \\(Z={{Z1}}\\), perché la sua carica efficace è minore",
+     "correct": true
+    },
+    {
+     "text": "quello con \\(Z={{Z2}}\\), perché ha più elettroni",
+     "why": "Gli elettroni in più vanno nello stesso guscio, e la carica efficace cresce."
+    },
+    {
+     "text": "hanno lo stesso raggio, perché occupano lo stesso guscio",
+     "why": "Nello stesso guscio la carica efficace cambia, e con essa il raggio."
+    },
+    {
+     "text": "quello con \\(Z={{Z2}}\\), perché ha più protoni che spingono gli elettroni verso l’esterno",
+     "why": "I protoni attirano gli elettroni verso il nucleo."
+    },
+    {
+     "text": "quello con \\(Z={{Z1}}\\), perché ha più neutroni",
+     "why": "I neutroni non portano carica e non cambiano il raggio dell’atomo."
+    }
+   ]
+  },
+  {
+   "id": "pc05-isoelettronici",
+   "topic": "serie isoelettroniche",
+   "concepts": [
+    "raggio ionico e serie isoelettroniche"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "N",
+     "values": [
+      10,
+      18
+     ]
+    },
+    {
+     "name": "d",
+     "from": -3,
+     "to": 3
+    },
+    {
+     "name": "ctx",
+     "from": 1,
+     "to": 3
+    }
+   ],
+   "guards": [
+    "abs(d)",
+    "abs(ctx)"
+   ],
+   "answer": "d",
+   "check": "risposta-d",
+   "prompt": "Uno ione di numero atomico \\({{N+d}}\\) ha \\({{N}}\\) elettroni, come il gas nobile di numero atomico \\({{N}}\\) (serie \\({{ctx}}\\)). Che carica porta?",
+   "explanation": "La carica vale protoni meno elettroni: \\({{N+d}}-{{N}}={{sign(risposta)}}\\).",
+   "format": "\\({{sign(valore)}}\\)",
+   "distractors": [
+    {
+     "value": "-d",
+     "why": "Un eccesso di protoni dà carica positiva."
+    },
+    {
+     "value": "2*d",
+     "why": "Ogni protone in più dà una sola carica."
+    },
+    {
+     "value": "N+d",
+     "why": "Quello è il numero atomico."
+    },
+    {
+     "value": "N",
+     "why": "Quelli sono gli elettroni dello ione."
+    }
+   ]
+  },
+  {
+   "id": "pc05-raggio-ionico",
+   "topic": "raggio ionico",
+   "concepts": [
+    "raggio ionico e serie isoelettroniche"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "N",
+     "values": [
+      10,
+      18,
+      36
+     ]
+    },
+    {
+     "name": "d1",
+     "from": -3,
+     "to": 3
+    },
+    {
+     "name": "d2",
+     "from": -3,
+     "to": 3
+    }
+   ],
+   "guards": [
+    "max(0,d2-d1)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Due specie hanno entrambe \\({{N}}\\) elettroni: una ha numero atomico \\({{N+d1}}\\), l’altra \\({{N+d2}}\\). Quale ha raggio maggiore?",
+   "explanation": "Le specie isoelettroniche hanno la stessa nuvola elettronica, attratta da nuclei di carica diversa: è più grande quella con meno protoni, \\(Z={{N+d1}}\\).",
+   "choices": [
+    {
+     "text": "quella con \\(Z={{N+d1}}\\), perché il nucleo attira meno lo stesso numero di elettroni",
+     "correct": true
+    },
+    {
+     "text": "quella con \\(Z={{N+d2}}\\), perché ha più protoni",
+     "why": "Più protoni attirano di più la stessa nuvola elettronica."
+    },
+    {
+     "text": "hanno lo stesso raggio, perché hanno gli stessi elettroni",
+     "why": "Gli elettroni sono gli stessi, ma il nucleo che li attira cambia."
+    },
+    {
+     "text": "quella con carica più positiva",
+     "why": "Una carica più positiva vuol dire più protoni per gli stessi elettroni."
+    },
+    {
+     "text": "dipende soltanto dal numero di neutroni",
+     "why": "I neutroni non portano carica."
+    }
+   ]
+  },
+  {
+   "id": "pc05-lantanoidi",
+   "topic": "contrazione dei lantanoidi",
+   "concepts": [
+    "contrazione dei lantanoidi"
+   ],
+   "difficulty": "alta",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "r",
+     "from": 150,
+     "to": 170
+    },
+    {
+     "name": "d",
+     "from": 0,
+     "to": 3
+    }
+   ],
+   "guards": [
+    "abs(r)",
+    "abs(d+1)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Lo zirconio, nel quinto periodo, ha raggio di \\({{r}}\\) picometri; l’afnio, sotto di lui nel sesto, ne ha \\({{r-d}}\\), quasi lo stesso pur avendo un guscio in più. Perché?",
+   "explanation": "Fra lantanio e afnio si riempiono i quattordici orbitali 4f, che schermano male: la carica efficace cresce più del previsto e compensa il guscio in più.",
+   "choices": [
+    {
+     "text": "gli elettroni 4f schermano poco e la carica efficace cresce lungo i lantanoidi",
+     "correct": true
+    },
+    {
+     "text": "l’afnio ha meno elettroni dello zirconio",
+     "why": "L’afnio ha 72 elettroni, lo zirconio 40."
+    },
+    {
+     "text": "i due elementi hanno lo stesso numero di gusci",
+     "why": "L’afnio sta nel periodo successivo, con un guscio in più."
+    },
+    {
+     "text": "gli orbitali 4f sono più esterni del guscio 6s",
+     "why": "I 4f sono interni: per questo schermano poco gli elettroni esterni."
+    },
+    {
+     "text": "il nucleo dell’afnio ha meno protoni",
+     "why": "L’afnio ha 72 protoni, lo zirconio 40."
+    }
+   ]
+  },
+  {
+   "id": "pc05-ionizzazione-gruppo",
+   "topic": "energia di ionizzazione",
+   "concepts": [
+    "energia di ionizzazione"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "g",
+     "values": [
+      1,
+      2
+     ]
+    },
+    {
+     "name": "p1",
+     "from": 1,
+     "to": 5
+    },
+    {
+     "name": "p2",
+     "from": 2,
+     "to": 6
+    }
+   ],
+   "guards": [
+    "max(0,p2-p1)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Due elementi dello stesso gruppo hanno numero atomico \\({{(2+8*min(1,max(0,p1-1))+8*min(1,max(0,p1-2))+18*min(1,max(0,p1-3))+18*min(1,max(0,p1-4))+32*min(1,max(0,p1-5)))+g}}\\) e \\({{(2+8*min(1,max(0,p2-1))+8*min(1,max(0,p2-2))+18*min(1,max(0,p2-3))+18*min(1,max(0,p2-4))+32*min(1,max(0,p2-5)))+g}}\\). Quale ha energia di prima ionizzazione maggiore?",
+   "explanation": "Scendendo lungo un gruppo l’elettrone di valenza sta in un guscio più esterno, più lontano e più schermato: si strappa più facilmente. La prima ionizzazione maggiore è dell’elemento più in alto, \\(Z={{(2+8*min(1,max(0,p1-1))+8*min(1,max(0,p1-2))+18*min(1,max(0,p1-3))+18*min(1,max(0,p1-4))+32*min(1,max(0,p1-5)))+g}}\\).",
+   "choices": [
+    {
+     "text": "quello con \\(Z={{(2+8*min(1,max(0,p1-1))+8*min(1,max(0,p1-2))+18*min(1,max(0,p1-3))+18*min(1,max(0,p1-4))+32*min(1,max(0,p1-5)))+g}}\\), più in alto nel gruppo",
+     "correct": true
+    },
+    {
+     "text": "quello con \\(Z={{(2+8*min(1,max(0,p2-1))+8*min(1,max(0,p2-2))+18*min(1,max(0,p2-3))+18*min(1,max(0,p2-4))+32*min(1,max(0,p2-5)))+g}}\\), perché ha più protoni",
+     "why": "I protoni in più sono schermati dai gusci interni, e l’elettrone esterno sta più lontano."
+    },
+    {
+     "text": "hanno la stessa energia, perché stanno nello stesso gruppo",
+     "why": "Il gruppo dice quanti elettroni di valenza ci sono, e l’energia cambia con il guscio."
+    },
+    {
+     "text": "quello con \\(Z={{(2+8*min(1,max(0,p2-1))+8*min(1,max(0,p2-2))+18*min(1,max(0,p2-3))+18*min(1,max(0,p2-4))+32*min(1,max(0,p2-5)))+g}}\\), perché ha più gusci che proteggono l’elettrone",
+     "why": "I gusci interni schermano il nucleo e rendono più facile strappare l’elettrone."
+    },
+    {
+     "text": "nessuno dei due, perché i metalli non si ionizzano",
+     "why": "I metalli di questi gruppi perdono elettroni con facilità."
+    }
+   ]
+  },
+  {
+   "id": "pc05-ionizzazioni-successive",
+   "topic": "energie di ionizzazione successive",
+   "concepts": [
+    "energie di ionizzazione successive"
+   ],
+   "difficulty": "media",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "kk",
+     "from": 1,
+     "to": 4
+    },
+    {
+     "name": "b",
+     "from": 500,
+     "to": 900,
+     "step": 50
+    },
+    {
+     "name": "J",
+     "values": [
+      6000,
+      7000,
+      8000,
+      9000,
+      10000
+     ]
+    }
+   ],
+   "guards": [
+    "abs(kk)",
+    "abs(b)"
+   ],
+   "answer": "kk",
+   "check": "risposta-kk",
+   "prompt": "Le prime cinque energie di ionizzazione di un elemento valgono, in kilojoule alla mole, \\({{b}}\\), \\({{2*b+J*min(1,max(0,2-kk))}}\\), \\({{3*b+J*min(1,max(0,3-kk))}}\\), \\({{4*b+J*min(1,max(0,4-kk))}}\\) e \\({{5*b+J*min(1,max(0,5-kk))}}\\). Quanti elettroni di valenza ha?",
+   "explanation": "Il salto improvviso arriva quando si comincia a strappare un elettrone dal guscio interno, completo e più vicino al nucleo: prima del salto ci sono \\({{risposta}}\\) energie, una per ciascun elettrone di valenza.",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "kk+1",
+     "why": "Il salto viene dopo l’ultimo elettrone di valenza: si contano le energie prima del salto."
+    },
+    {
+     "value": "8-kk",
+     "why": "Quelli mancherebbero all’ottetto; si chiedono gli elettroni presenti."
+    },
+    {
+     "value": "kk-1",
+     "why": "Anche la prima energia toglie un elettrone di valenza, e va contata."
+    },
+    {
+     "value": "kk+5",
+     "why": "Gli elettroni di valenza sono quelli strappati prima del salto."
+    }
+   ]
+  },
+  {
+   "id": "pc05-affinita",
+   "topic": "affinità elettronica",
+   "concepts": [
+    "affinità elettronica"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "EA",
+     "values": [
+      122,
+      141,
+      200,
+      295,
+      325,
+      328,
+      349
+     ]
+    },
+    {
+     "name": "n",
+     "values": [
+      0.5,
+      1.5,
+      2,
+      2.5,
+      3,
+      4,
+      5
+     ]
+    }
+   ],
+   "guards": [
+    "abs(n-1)"
+   ],
+   "answer": "n*EA",
+   "check": "risposta-n*EA",
+   "prompt": "Un atomo isolato libera \\({{EA}}\\) kilojoule alla mole quando acquista un elettrone. Quanta energia liberano \\({{n}}\\) moli di quegli atomi formando gli anioni?",
+   "explanation": "L’affinità elettronica è riferita a una mole: \\({{n}}\\cdot{{EA}}={{risposta}}\\) kilojoule.",
+   "format": "\\({{valore}}\\ \\mathrm{kJ}\\)",
+   "distractors": [
+    {
+     "value": "EA",
+     "why": "Quella è l’energia di una sola mole."
+    },
+    {
+     "value": "n*EA*1000",
+     "why": "Quello è il valore in joule; si chiede in kilojoule."
+    },
+    {
+     "value": "n+EA",
+     "why": "Le moli moltiplicano l’energia di una mole."
+    },
+    {
+     "value": "2*n*EA",
+     "why": "Ogni atomo acquista un solo elettrone."
+    }
+   ]
+  },
+  {
+   "id": "pc05-elettronegativita",
+   "topic": "elettronegatività",
+   "concepts": [
+    "elettronegatività"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "xa",
+     "values": [
+      0.8,
+      0.9,
+      1.0,
+      1.2,
+      1.3,
+      1.5,
+      1.6,
+      1.8,
+      1.9,
+      2.1,
+      2.2
+     ]
+    },
+    {
+     "name": "xb",
+     "values": [
+      2.5,
+      2.6,
+      2.9,
+      3.0,
+      3.2,
+      3.4,
+      3.5,
+      4.0
+     ]
+    }
+   ],
+   "guards": [
+    "abs(xb-3*xa)",
+    "abs(xb-2*xa)"
+   ],
+   "answer": "xb-xa",
+   "check": "risposta-xb+xa",
+   "prompt": "Un legame unisce un atomo di elettronegatività \\({{xa}}\\) a uno di elettronegatività \\({{xb}}\\) nella scala di Pauling. Quanto vale la differenza di elettronegatività, che misura la polarità del legame?",
+   "explanation": "La differenza vale \\({{xb}}-{{xa}}={{risposta}}\\): oltre 1,7 circa il legame si considera ionico, sotto 0,4 covalente puro.",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "xb+xa",
+     "why": "La polarità dipende dalla differenza."
+    },
+    {
+     "value": "(xb+xa)/2",
+     "why": "Quella è la media; la polarità dipende dalla differenza."
+    },
+    {
+     "value": "xb",
+     "why": "Quella è l’elettronegatività dell’atomo più elettronegativo."
+    },
+    {
+     "value": "xa",
+     "why": "Quella è l’elettronegatività dell’atomo meno elettronegativo."
+    }
+   ]
+  },
+  {
+   "id": "pc05-ossidi-basici",
+   "topic": "carattere metallico e ossidi",
+   "concepts": [
+    "carattere metallico e ossidi"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "g",
+     "values": [
+      1,
+      2
+     ]
+    },
+    {
+     "name": "c",
+     "from": 1,
+     "to": 20
+    }
+   ],
+   "guards": [
+    "abs(c)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "L’ossido di un metallo del gruppo \\({{g}}\\) si scioglie in acqua alla concentrazione di \\({{c}}\\) millimoli al litro. Che soluzione si ottiene?",
+   "explanation": "Gli ossidi dei metalli, più marcato il carattere metallico, reagiscono con l’acqua dando idrossidi: la soluzione è basica.",
+   "choices": [
+    {
+     "text": "basica, perché l’ossido forma un idrossido",
+     "correct": true
+    },
+    {
+     "text": "acida, perché l’ossido forma un ossiacido",
+     "why": "Sono gli ossidi dei non metalli a dare ossiacidi."
+    },
+    {
+     "text": "neutra, perché l’ossido non reagisce con l’acqua",
+     "why": "Gli ossidi dei gruppi 1 e 2 reagiscono con l’acqua."
+    },
+    {
+     "text": "acida, perché il metallo libera ioni idrogeno",
+     "why": "Il metallo forma cationi metallici e libera ioni idrossido."
+    },
+    {
+     "text": "neutra, perché metallo e ossigeno si bilanciano",
+     "why": "Il prodotto della reazione con l’acqua è un idrossido, che è una base."
+    }
+   ]
+  },
+  {
+   "id": "pc05-diagonale",
+   "topic": "relazione diagonale",
+   "concepts": [
+    "relazione diagonale"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "r",
+     "from": 60,
+     "to": 90
+    },
+    {
+     "name": "ctx",
+     "from": 1,
+     "to": 3
+    }
+   ],
+   "guards": [
+    "abs(r)",
+    "abs(ctx)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Il litio e il magnesio hanno raggi ionici simili, circa \\({{r}}\\) picometri, e composti con proprietà simili (scheda \\({{ctx}}\\)). Come si chiama il loro rapporto nella tavola?",
+   "explanation": "Scendere di un periodo fa crescere il raggio, spostarsi a destra di un gruppo lo riduce: lungo la diagonale i due effetti si compensano, e così la densità di carica degli ioni. È la relazione diagonale.",
+   "choices": [
+    {
+     "text": "relazione diagonale",
+     "correct": true
+    },
+    {
+     "text": "relazione di gruppo",
+     "why": "Litio e magnesio stanno in gruppi diversi, il primo e il secondo."
+    },
+    {
+     "text": "relazione di periodo",
+     "why": "Litio e magnesio stanno in periodi diversi, il secondo e il terzo."
+    },
+    {
+     "text": "contrazione dei lantanoidi",
+     "why": "La contrazione dei lantanoidi riguarda gli elementi del sesto periodo."
+    },
+    {
+     "text": "serie isoelettronica",
+     "why": "Gli ioni \\(\\mathrm{Li^+}\\) e \\(\\mathrm{Mg^{2+}}\\) hanno numeri di elettroni diversi."
+    }
+   ]
+  },
+  {
+   "id": "pc05-ordini",
+   "topic": "ordini di grandezza",
+   "concepts": [
+    "ordini di grandezza",
+    "raggio atomico"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "r",
+     "from": 30,
+     "to": 250,
+     "step": 10
+    },
+    {
+     "name": "L",
+     "values": [
+      1,
+      10,
+      100
+     ]
+    }
+   ],
+   "guards": [
+    "abs(r)",
+    "abs(L)"
+   ],
+   "answer": "floor(log10(L*0.001/(2*r*1e-12)))",
+   "check": "risposta-floor(log10(L*0.001/(2*r*1e-12)))",
+   "prompt": "Un atomo ha raggio di \\({{r}}\\) picometri. Qual è l’ordine di grandezza del numero di atomi che, messi in fila a contatto, coprono \\({{L}}\\) millimetri?",
+   "explanation": "Ogni atomo occupa un diametro, \\(2\\cdot{{r}}\\) picometri; \\({{L}}\\) millimetri divisi per quel diametro danno un numero dell’ordine di \\(10^{{{risposta}}}\\).",
+   "format": "\\(10^{{{valore}}}\\)",
+   "distractors": [
+    {
+     "value": "floor(log10(L*0.001/(2*r*1e-12)))+1",
+     "why": "Il diametro vale due raggi, e la fila conta i diametri."
+    },
+    {
+     "value": "floor(log10(L*0.001/(2*r*1e-12)))-1",
+     "why": "Il conto va rifatto con la lunghezza e il diametro."
+    },
+    {
+     "value": "floor(log10(L*0.001/(2*r*1e-12)))+3",
+     "why": "Un millimetro vale \\(10^{-3}\\) metri."
+    },
+    {
+     "value": "floor(log10(L*0.001/(2*r*1e-12)))-3",
+     "why": "Un picometro vale \\(10^{-12}\\) metri."
+    }
+   ]
+  }
+ ]
+}

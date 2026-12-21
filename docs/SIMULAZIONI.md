@@ -123,9 +123,9 @@ diradata a una colonna ogni due, perché costa poche decine di glifi di testo.
 
 ## Il caricamento delle banche
 
-Le banche pesano 1,8 megabyte per matematica, fisica e la prima unità di chimica, e cresceranno con il resto della
-chimica e con la biologia, quindi la pagina non le scarica tutte. La console legge prima il registro
-`content/quiz-modelli/index.json`, 18295 byte, generato da
+Le banche pesano 2,5 megabyte per matematica, fisica e chimica, e cresceranno con la biologia, quindi la pagina non
+le scarica tutte. La console legge prima il registro
+`content/quiz-modelli/index.json`, 25015 byte, generato da
 `node scripts/quiz-modelli.mjs` insieme a `docs/QUIZ_MODELLI.md`: per ogni banca dichiara unità, pianeta, disciplina,
 titolo, percorso, numero di modelli, numero di concetti e riserva. Da quel solo registro `AMBITI` elenca tutte le
 unità e le discipline. I file delle banche arrivano al primo comando che ne ha bisogno, soltanto quelli dell'ambito

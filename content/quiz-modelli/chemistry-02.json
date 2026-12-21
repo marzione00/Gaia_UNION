@@ -1,0 +1,1577 @@
+{
+ "schemaVersion": 1,
+ "unit": "chemistry-02",
+ "planet": 51,
+ "discipline": "Chimica",
+ "livello": "base",
+ "title": "Atomi, isotopi e massa media · modelli parametrici",
+ "nota": "Ogni modello dichiara i parametri, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente e la formula di ciascun distrattore. Un seme estrae un quesito concreto.",
+ "templates": [
+  {
+   "id": "pc02-lavoisier",
+   "topic": "conservazione della massa",
+   "concepts": [
+    "leggi ponderali"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "a",
+     "values": [
+      4,
+      6,
+      8,
+      10,
+      12,
+      14,
+      16,
+      18,
+      20,
+      24,
+      28,
+      30,
+      32,
+      36,
+      40
+     ]
+    },
+    {
+     "name": "b",
+     "values": [
+      10,
+      12,
+      15,
+      18,
+      20,
+      24,
+      25,
+      30,
+      35,
+      40,
+      45,
+      50
+     ]
+    },
+    {
+     "name": "r",
+     "values": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ]
+    }
+   ],
+   "guards": [
+    "abs(a)",
+    "max(0,b-r)",
+    "abs(b-2*r)",
+    "abs(a+b-r-b)",
+    "abs(b-r-r)",
+    "abs(a+b-r-a-b)",
+    "abs(a-r)",
+    "abs(b-r-a)"
+   ],
+   "answer": "r",
+   "check": "risposta-r",
+   "prompt": "In un recipiente chiuso si fanno reagire \\({{a}}\\) grammi di un elemento con \\({{b}}\\) grammi di un secondo elemento. Si ottengono \\({{a+b-r}}\\) grammi di composto e resta un avanzo del secondo elemento. Quanti grammi pesa l’avanzo?",
+   "explanation": "In un sistema chiuso la massa si conserva: \\({{a}}+{{b}}={{a+b}}\\) grammi prima, quindi l’avanzo vale \\({{a+b}}-{{a+b-r}}={{risposta}}\\) grammi.",
+   "format": "\\({{valore}}\\ \\mathrm{g}\\)",
+   "distractors": [
+    {
+     "value": "a+b-r",
+     "why": "Quella è la massa del composto formato."
+    },
+    {
+     "value": "a+b",
+     "why": "Quella è la massa totale, che si conserva per intero."
+    },
+    {
+     "value": "b",
+     "why": "Quella è la massa iniziale del secondo elemento, prima della reazione."
+    },
+    {
+     "value": "b-r",
+     "why": "Quella è la parte del secondo elemento che ha reagito."
+    }
+   ]
+  },
+  {
+   "id": "pc02-proporzioni-definite",
+   "topic": "composizione costante",
+   "concepts": [
+    "leggi ponderali"
+   ],
+   "difficulty": "base",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "a",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      12
+     ]
+    },
+    {
+     "name": "b",
+     "values": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      14,
+      16,
+      18,
+      24,
+      32
+     ]
+    },
+    {
+     "name": "kk",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      10
+     ]
+    }
+   ],
+   "guards": [
+    "abs(a-b)",
+    "abs(b-a*kk)",
+    "abs(2*b-a)",
+    "abs(a*kk+b*kk-2*b*kk)",
+    "abs(kk-1)"
+   ],
+   "answer": "b*kk",
+   "check": "risposta-b*kk",
+   "prompt": "In un composto puro \\({{a}}\\) grammi dell’elemento A sono sempre legati a \\({{b}}\\) grammi dell’elemento B. Quanti grammi di B servono per combinarsi con \\({{a*kk}}\\) grammi di A?",
+   "explanation": "Un composto ha composizione costante, quindi le masse restano in proporzione: \\({{b}}\\cdot{{a*kk}}/{{a}}={{risposta}}\\) grammi di B.",
+   "format": "\\({{valore}}\\ \\mathrm{g}\\)",
+   "distractors": [
+    {
+     "value": "b",
+     "why": "Quella è la massa di B legata a soli \\({{a}}\\) grammi di A."
+    },
+    {
+     "value": "a*kk",
+     "why": "Quella è la massa di A data nel testo."
+    },
+    {
+     "value": "a*kk+b*kk",
+     "why": "Quella è la massa del composto che si forma."
+    },
+    {
+     "value": "2*b*kk",
+     "why": "Il rapporto fra le masse resta quello di partenza, senza raddoppi."
+    }
+   ]
+  },
+  {
+   "id": "pc02-proporzioni-multiple",
+   "topic": "legge delle proporzioni multiple",
+   "concepts": [
+    "legge delle proporzioni multiple"
+   ],
+   "difficulty": "media",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "mA",
+     "values": [
+      3,
+      4,
+      6,
+      7,
+      8,
+      12,
+      14
+     ]
+    },
+    {
+     "name": "u",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      7,
+      8,
+      9,
+      11,
+      16
+     ]
+    },
+    {
+     "name": "r",
+     "values": [
+      2,
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "name": "f",
+     "values": [
+      2,
+      3
+     ]
+    }
+   ],
+   "guards": [
+    "abs(u-f)",
+    "abs(f-r)",
+    "abs(u*r-f*r)",
+    "abs(u*r-f)",
+    "abs(u*r-f*u*r)",
+    "abs(f*r-f*u*r)",
+    "abs(r-u*r)"
+   ],
+   "answer": "r",
+   "check": "risposta-r",
+   "prompt": "Due composti contengono gli stessi elementi A e B. Nel primo \\({{mA}}\\) grammi di A sono legati a \\({{u}}\\) grammi di B; nel secondo \\({{f*mA}}\\) grammi di A sono legati a \\({{f*u*r}}\\) grammi di B. A parità di massa di A, quante volte più B contiene il secondo composto?",
+   "explanation": "Riportato il secondo composto a \\({{mA}}\\) grammi di A, la massa di B diventa \\({{f*u*r}}/{{f}}={{u*r}}\\) grammi, e \\({{u*r}}/{{u}}={{risposta}}\\): un rapporto di numeri interi piccoli, come vuole la legge di Dalton.",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "f*r",
+     "why": "Prima va riportata la massa di B alla stessa massa di A dei due composti."
+    },
+    {
+     "value": "f",
+     "why": "Quello è il rapporto fra le masse di A, mentre si chiede quello di B."
+    },
+    {
+     "value": "f*u*r",
+     "why": "Quella è la massa di B nel secondo composto, in grammi."
+    },
+    {
+     "value": "u*r",
+     "why": "Quella è la massa di B riportata alla massa di A del primo; va ancora confrontata con il primo."
+    }
+   ]
+  },
+  {
+   "id": "pc02-dalton",
+   "topic": "postulati di Dalton",
+   "concepts": [
+    "teoria atomica di Dalton",
+    "isotopi"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "p",
+     "values": [
+      10,
+      15,
+      20,
+      25,
+      30,
+      35,
+      40,
+      45,
+      55,
+      60,
+      65,
+      70,
+      75,
+      80,
+      85,
+      90
+     ]
+    },
+    {
+     "name": "a",
+     "values": [
+      6,
+      10,
+      24,
+      28,
+      35,
+      63,
+      69,
+      79,
+      107,
+      121
+     ]
+    },
+    {
+     "name": "d",
+     "values": [
+      1,
+      2
+     ]
+    }
+   ],
+   "guards": [
+    "abs(p-50)",
+    "abs(a)",
+    "abs(d)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un campione di un elemento puro contiene il \\({{p}}\\%\\) di atomi di massa \\({{a}}\\ \\mathrm{u}\\) e il resto di massa \\({{a+d}}\\ \\mathrm{u}\\), con le stesse proprietà chimiche. Quale postulato di Dalton viene smentito?",
+   "explanation": "Gli atomi dello stesso elemento possono avere masse diverse: sono isotopi, con lo stesso numero di protoni e un diverso numero di neutroni. Gli altri postulati reggono ancora nelle reazioni chimiche.",
+   "choices": [
+    {
+     "text": "tutti gli atomi di un elemento hanno la stessa massa",
+     "correct": true
+    },
+    {
+     "text": "gli atomi si combinano in rapporti di numeri interi piccoli",
+     "why": "Le proporzioni multiple restano valide anche con gli isotopi."
+    },
+    {
+     "text": "nelle reazioni gli atomi si riordinano senza crearsi né distruggersi",
+     "why": "Questo postulato regge in ogni reazione chimica."
+    },
+    {
+     "text": "la materia è fatta di atomi",
+     "why": "Gli isotopi sono atomi a loro volta, quindi confermano questo postulato."
+    },
+    {
+     "text": "un composto ha sempre la stessa composizione in massa",
+     "why": "Quella è la legge di Proust, compatibile con gli isotopi."
+    }
+   ]
+  },
+  {
+   "id": "pc02-millikan",
+   "topic": "carica elementare",
+   "concepts": [
+    "scoperta dell'elettrone"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "n",
+     "from": 2,
+     "to": 30
+    },
+    {
+     "name": "ctx",
+     "values": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+     ]
+    }
+   ],
+   "guards": [
+    "abs(n-1)",
+    "abs(ctx)",
+    "abs(n-10)"
+   ],
+   "answer": "n",
+   "check": "risposta-n",
+   "prompt": "Nell’esperimento di Millikan la goccia numero \\({{ctx}}\\) porta una carica di \\({{16*n/10}}\\cdot10^{-19}\\ \\mathrm{C}\\). Con la carica elementare di \\(1{,}6\\cdot10^{-19}\\ \\mathrm{C}\\), quanti elettroni in eccesso porta?",
+   "explanation": "Ogni elettrone porta una carica elementare, quindi \\({{16*n/10}}/1{,}6={{risposta}}\\) elettroni: le cariche misurate sono sempre multiple intere di \\(e\\).",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "2*n",
+     "why": "Ogni elettrone porta una sola carica elementare."
+    },
+    {
+     "value": "n+1",
+     "why": "La divisione dà un intero esatto, senza arrotondamenti."
+    },
+    {
+     "value": "n-1",
+     "why": "La divisione dà un intero esatto, senza arrotondamenti."
+    },
+    {
+     "value": "10*n",
+     "why": "La potenza di dieci è la stessa nei due numeri e si semplifica."
+    }
+   ]
+  },
+  {
+   "id": "pc02-rutherford",
+   "topic": "modello nucleare",
+   "concepts": [
+    "modello nucleare",
+    "dimensioni dell'atomo e del nucleo"
+   ],
+   "difficulty": "base",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "d",
+     "from": 1,
+     "to": 9
+    },
+    {
+     "name": "kk",
+     "values": [
+      10000,
+      50000,
+      100000
+     ]
+    }
+   ],
+   "guards": [
+    "abs(d)",
+    "abs(kk)"
+   ],
+   "answer": "d*kk/1000",
+   "check": "risposta-d*kk/1000",
+   "prompt": "Rutherford scoprì che quasi tutta la massa dell’atomo sta in un nucleo minuscolo. Se il nucleo avesse il diametro di \\({{d}}\\) millimetri e l’atomo fosse \\({{kk}}\\) volte più grande, quanti metri misurerebbe l’atomo?",
+   "explanation": "Il diametro dell’atomo vale \\({{d}}\\cdot{{kk}}={{d*kk}}\\) millimetri, cioè \\({{risposta}}\\) metri: lo spazio occupato dal nucleo è una parte minima dell’atomo.",
+   "format": "\\({{valore}}\\ \\mathrm{m}\\)",
+   "distractors": [
+    {
+     "value": "d*kk",
+     "why": "Quella è la misura in millimetri."
+    },
+    {
+     "value": "d*kk/100",
+     "why": "Quella sarebbe la misura in decimetri."
+    },
+    {
+     "value": "d*kk/10000",
+     "why": "Mille millimetri fanno un metro: si divide per mille."
+    },
+    {
+     "value": "d*kk/10",
+     "why": "Quella è la misura in centimetri."
+    }
+   ]
+  },
+  {
+   "id": "pc02-raggi",
+   "topic": "atomo e nucleo a confronto",
+   "concepts": [
+    "dimensioni dell'atomo e del nucleo",
+    "modello nucleare"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "ra",
+     "values": [
+      40,
+      50,
+      60,
+      70,
+      80,
+      90,
+      100,
+      120,
+      130,
+      140,
+      150,
+      160,
+      180,
+      200,
+      220,
+      250
+     ]
+    },
+    {
+     "name": "rn",
+     "values": [
+      1,
+      2,
+      4,
+      5,
+      8
+     ]
+    }
+   ],
+   "guards": [
+    "abs(ra)",
+    "max(0,1-abs(ra*1000-rn*round(ra*1000/rn)))",
+    "max(0,1-abs(ra-rn*round(ra/rn)))"
+   ],
+   "answer": "ra*1000/rn",
+   "check": "risposta*rn-ra*1000",
+   "prompt": "Un atomo ha raggio di \\({{ra}}\\) picometri e il suo nucleo di \\({{rn}}\\) femtometri. Quante volte il raggio dell’atomo supera quello del nucleo? (Un picometro vale mille femtometri.)",
+   "explanation": "Si portano i due raggi alla stessa unità: \\({{ra}}\\) picometri sono \\({{ra*1000}}\\) femtometri, e \\({{ra*1000}}/{{rn}}={{risposta}}\\).",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "ra/rn",
+     "why": "Picometri e femtometri differiscono di un fattore mille."
+    },
+    {
+     "value": "ra*1000000/rn",
+     "why": "Un picometro vale mille femtometri, e il fattore va contato una volta."
+    },
+    {
+     "value": "ra*100/rn",
+     "why": "Un picometro vale mille femtometri, e il fattore cento sottostima."
+    },
+    {
+     "value": "ra*1000*rn",
+     "why": "I raggi si dividono."
+    }
+   ]
+  },
+  {
+   "id": "pc02-particelle",
+   "topic": "protoni, neutroni ed elettroni",
+   "concepts": [
+    "protoni, neutroni ed elettroni",
+    "numero atomico e numero di massa"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "Z",
+     "from": 3,
+     "to": 50
+    },
+    {
+     "name": "e",
+     "from": 0,
+     "to": 20
+    }
+   ],
+   "guards": [
+    "abs(e)",
+    "abs(Z-e)",
+    "abs(Z-2*e)",
+    "abs(2*Z-e)"
+   ],
+   "answer": "3*Z+e",
+   "check": "risposta-3*Z-e",
+   "prompt": "Un atomo neutro ha numero atomico \\({{Z}}\\) e numero di massa \\({{2*Z+e}}\\). Quante particelle contiene in tutto, fra protoni, neutroni ed elettroni?",
+   "explanation": "Ha \\({{Z}}\\) protoni, \\({{Z+e}}\\) neutroni e, essendo neutro, \\({{Z}}\\) elettroni: \\({{Z}}+{{Z+e}}+{{Z}}={{risposta}}\\) particelle.",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "2*Z+e",
+     "why": "Quelle sono le particelle del nucleo; mancano gli elettroni."
+    },
+    {
+     "value": "Z+e",
+     "why": "Quelli sono soltanto i neutroni."
+    },
+    {
+     "value": "2*Z",
+     "why": "Quelli sono protoni ed elettroni; mancano i neutroni."
+    },
+    {
+     "value": "4*Z+2*e",
+     "why": "Il numero di massa conta già protoni e neutroni: sommargli due volte gli stessi raddoppia il conto."
+    }
+   ]
+  },
+  {
+   "id": "pc02-neutroni",
+   "topic": "numero di neutroni",
+   "concepts": [
+    "numero atomico e numero di massa"
+   ],
+   "difficulty": "base",
+   "seconds": 60,
+   "vars": [
+    {
+     "name": "Z",
+     "from": 6,
+     "to": 92
+    },
+    {
+     "name": "e",
+     "from": 0,
+     "to": 50
+    }
+   ],
+   "guards": [
+    "abs(e)",
+    "abs(Z-e)",
+    "abs(e-Z)"
+   ],
+   "answer": "Z+e",
+   "check": "risposta-Z-e",
+   "prompt": "Un nuclide ha numero atomico \\({{Z}}\\) e numero di massa \\({{2*Z+e}}\\). Quanti neutroni contiene?",
+   "explanation": "Il numero di massa conta protoni e neutroni insieme: \\({{2*Z+e}}-{{Z}}={{risposta}}\\) neutroni.",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "2*Z+e",
+     "why": "Quello è il numero di massa, che conta anche i protoni."
+    },
+    {
+     "value": "Z",
+     "why": "Quello è il numero dei protoni."
+    },
+    {
+     "value": "3*Z+e",
+     "why": "Il numero atomico va tolto dal numero di massa."
+    },
+    {
+     "value": "e",
+     "why": "Quella è la differenza fra neutroni e protoni."
+    }
+   ]
+  },
+  {
+   "id": "pc02-notazione",
+   "topic": "notazione dei nuclidi",
+   "concepts": [
+    "notazione dei nuclidi"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "Z",
+     "from": 3,
+     "to": 40
+    },
+    {
+     "name": "e",
+     "from": 1,
+     "to": 12
+    }
+   ],
+   "guards": [
+    "abs(e)",
+    "abs(Z-e)",
+    "abs(2*Z+e-Z-e)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un nuclide dell’elemento X ha \\({{Z}}\\) protoni e \\({{Z+e}}\\) neutroni. Come si scrive?",
+   "explanation": "In alto a sinistra va il numero di massa, \\({{Z}}+{{Z+e}}={{2*Z+e}}\\); in basso il numero atomico, \\({{Z}}\\).",
+   "choices": [
+    {
+     "text": "\\({}^{{{2*Z+e}}}_{{{Z}}}\\mathrm{X}\\)",
+     "correct": true
+    },
+    {
+     "text": "\\({}^{{{Z}}}_{{{2*Z+e}}}\\mathrm{X}\\)",
+     "why": "I due numeri sono scambiati: il numero di massa va in alto."
+    },
+    {
+     "text": "\\({}^{{{Z+e}}}_{{{Z}}}\\mathrm{X}\\)",
+     "why": "In alto va il numero di massa, che conta anche i protoni."
+    },
+    {
+     "text": "\\({}^{{{2*Z+e}}}_{{{Z+e}}}\\mathrm{X}\\)",
+     "why": "In basso va il numero dei protoni."
+    },
+    {
+     "text": "\\({}^{{{Z}}}_{{{Z+e}}}\\mathrm{X}\\)",
+     "why": "In alto va il numero di massa e in basso il numero atomico."
+    }
+   ]
+  },
+  {
+   "id": "pc02-isotopi",
+   "topic": "isotopi di un elemento",
+   "concepts": [
+    "isotopi",
+    "numero atomico e numero di massa"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "Z",
+     "from": 6,
+     "to": 80
+    },
+    {
+     "name": "e",
+     "from": 0,
+     "to": 30
+    },
+    {
+     "name": "d",
+     "from": 1,
+     "to": 6
+    }
+   ],
+   "guards": [
+    "abs(Z-d)",
+    "abs(Z+e-d)",
+    "abs(Z+e+d-d)",
+    "abs(e+Z-2*d)",
+    "abs(Z+e+d-Z)",
+    "abs(2*d-Z-e-d)"
+   ],
+   "answer": "d",
+   "check": "risposta-d",
+   "prompt": "Due isotopi dello stesso elemento, di numero atomico \\({{Z}}\\), hanno numero di massa \\({{2*Z+e}}\\) e \\({{2*Z+e+d}}\\). Quanti neutroni ha in più il più pesante?",
+   "explanation": "Gli isotopi hanno lo stesso numero di protoni, quindi la differenza di massa sta tutta nei neutroni: \\({{2*Z+e+d}}-{{2*Z+e}}={{risposta}}\\).",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "Z+e+d",
+     "why": "Quelli sono i neutroni del più pesante, mentre si chiede la differenza."
+    },
+    {
+     "value": "Z+e",
+     "why": "Quelli sono i neutroni del più leggero."
+    },
+    {
+     "value": "Z",
+     "why": "Quello è il numero dei protoni, uguale nei due isotopi."
+    },
+    {
+     "value": "2*d",
+     "why": "La differenza di massa va tutta ai neutroni, contata una volta."
+    }
+   ]
+  },
+  {
+   "id": "pc02-ioni",
+   "topic": "ioni",
+   "concepts": [
+    "ioni",
+    "protoni, neutroni ed elettroni"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "Z",
+     "from": 8,
+     "to": 60
+    },
+    {
+     "name": "s",
+     "values": [
+      -3,
+      -2,
+      -1,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "name": "e",
+     "from": 0,
+     "to": 20
+    }
+   ],
+   "guards": [
+    "abs(s)",
+    "abs(e+Z-Z+s)",
+    "abs(Z+e-Z-s)",
+    "abs(e-2*s)",
+    "abs(e+s)",
+    "abs(e-s)",
+    "abs(Z+e-Z+2*s)"
+   ],
+   "answer": "Z-s",
+   "check": "risposta-Z+s",
+   "prompt": "Uno ione ha numero atomico \\({{Z}}\\), numero di massa \\({{2*Z+e}}\\) e carica \\({{sign(s)}}\\). Quanti elettroni possiede?",
+   "explanation": "Un atomo neutro avrebbe \\({{Z}}\\) elettroni; la carica \\({{sign(s)}}\\) vuol dire elettroni persi se positiva e acquistati se negativa, quindi \\({{Z}}-({{s}})={{risposta}}\\).",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "Z+s",
+     "why": "Una carica positiva vuol dire elettroni in meno, una negativa elettroni in più."
+    },
+    {
+     "value": "Z",
+     "why": "Quello è il numero di protoni, uguale agli elettroni soltanto nell’atomo neutro."
+    },
+    {
+     "value": "Z+e",
+     "why": "Quelli sono i neutroni."
+    },
+    {
+     "value": "Z-2*s",
+     "why": "Ogni carica elementare corrisponde a un solo elettrone."
+    }
+   ]
+  },
+  {
+   "id": "pc02-uma",
+   "topic": "unità di massa atomica",
+   "concepts": [
+    "unità di massa atomica"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "ma",
+     "values": [
+      1,
+      4,
+      7,
+      9,
+      12,
+      14,
+      16,
+      19,
+      23,
+      24,
+      27,
+      28,
+      31,
+      32,
+      35,
+      39,
+      40,
+      48,
+      52,
+      55,
+      56,
+      59,
+      63,
+      64,
+      65
+     ]
+    },
+    {
+     "name": "n",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      10
+     ]
+    }
+   ],
+   "guards": [
+    "abs(ma-n)",
+    "abs(ma)"
+   ],
+   "answer": "166*ma*n/100",
+   "check": "risposta-166*ma*n/100",
+   "prompt": "Un atomo ha massa \\({{ma}}\\ \\mathrm{u}\\), e un’unità di massa atomica vale \\(1{,}66\\cdot10^{-27}\\ \\mathrm{kg}\\). Quanto pesano \\({{n}}\\) atomi di quel tipo?",
+   "explanation": "Un atomo pesa \\({{ma}}\\cdot1{,}66={{166*ma/100}}\\) per \\(10^{-27}\\) chilogrammi; \\({{n}}\\) atomi pesano \\({{risposta}}\\cdot10^{-27}\\ \\mathrm{kg}\\).",
+   "format": "\\({{valore}}\\cdot10^{-27}\\ \\mathrm{kg}\\)",
+   "distractors": [
+    {
+     "value": "166*ma/100",
+     "why": "Quella è la massa di un atomo solo."
+    },
+    {
+     "value": "ma*n",
+     "why": "Quella è la massa in unità di massa atomica, prima della conversione."
+    },
+    {
+     "value": "166*(ma+n)/100",
+     "why": "Il numero di atomi moltiplica la massa di ciascuno."
+    },
+    {
+     "value": "166*ma*n/10",
+     "why": "Il fattore di conversione vale 1,66 e va usato com’è."
+    }
+   ]
+  },
+  {
+   "id": "pc02-spettrometria",
+   "topic": "spettrometria di massa",
+   "concepts": [
+    "spettrometria di massa"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "ma",
+     "values": [
+      12,
+      16,
+      18,
+      28,
+      30,
+      32,
+      36,
+      40,
+      44,
+      46,
+      48,
+      56,
+      58,
+      60,
+      64,
+      72,
+      78,
+      80,
+      84,
+      90,
+      96,
+      100,
+      120,
+      128,
+      132,
+      144
+     ]
+    },
+    {
+     "name": "z",
+     "values": [
+      1,
+      2,
+      3,
+      4
+     ]
+    }
+   ],
+   "guards": [
+    "max(0,1-abs(ma-z*round(ma/z)))",
+    "abs(z-1)",
+    "abs(ma/z-ma+z)",
+    "abs(ma/z-z)",
+    "abs(ma-z-ma*z)"
+   ],
+   "answer": "ma/z",
+   "check": "risposta*z-ma",
+   "prompt": "Uno spettrometro di massa riceve uno ione di massa \\({{ma}}\\ \\mathrm{u}\\) che porta carica \\({{z}}+\\). A quale valore di massa su carica compare il suo picco?",
+   "explanation": "Lo spettrometro separa gli ioni secondo il rapporto massa su carica: \\({{ma}}/{{z}}={{risposta}}\\).",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "ma",
+     "why": "Quella è la massa dello ione; lo strumento la divide per la carica."
+    },
+    {
+     "value": "ma*z",
+     "why": "Massa e carica si dividono."
+    },
+    {
+     "value": "ma-z",
+     "why": "La carica divide la massa."
+    },
+    {
+     "value": "ma/z+z",
+     "why": "Il picco cade proprio al rapporto massa su carica."
+    }
+   ]
+  },
+  {
+   "id": "pc02-abbondanza",
+   "topic": "abbondanza isotopica",
+   "concepts": [
+    "abbondanza isotopica",
+    "isotopi"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "N",
+     "values": [
+      200,
+      300,
+      400,
+      500,
+      600,
+      800,
+      1000,
+      1200,
+      1500,
+      2000
+     ]
+    },
+    {
+     "name": "p",
+     "values": [
+      5,
+      10,
+      15,
+      20,
+      25,
+      30,
+      35,
+      40,
+      45,
+      55,
+      60,
+      65,
+      70,
+      75,
+      80,
+      85,
+      90,
+      95
+     ]
+    }
+   ],
+   "guards": [
+    "abs(p-50)",
+    "abs(N*p/100-p)",
+    "abs(N*p/10-N)",
+    "abs(N*p/10-N*(100-p)/100)",
+    "abs(N/2-N*p/10)",
+    "abs(N/2-p)"
+   ],
+   "answer": "N*p/100",
+   "check": "risposta-N*p/100",
+   "prompt": "Un elemento ha due isotopi, e il più pesante costituisce il \\({{p}}\\%\\) degli atomi. In un campione di \\({{N}}\\) atomi, quanti sono del più pesante?",
+   "explanation": "L’abbondanza dice la frazione di atomi: \\({{N}}\\cdot{{p}}/100={{risposta}}\\) atomi del più pesante, e gli altri \\({{N*(100-p)/100}}\\) del più leggero.",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "N*(100-p)/100",
+     "why": "Quelli sono gli atomi del più leggero."
+    },
+    {
+     "value": "p",
+     "why": "Quella è la percentuale; va applicata al numero di atomi."
+    },
+    {
+     "value": "N/2",
+     "why": "Gli isotopi si dividono il campione secondo l’abbondanza, raramente a metà."
+    },
+    {
+     "value": "N*p/10",
+     "why": "La percentuale si divide per cento."
+    }
+   ]
+  },
+  {
+   "id": "pc02-massa-media",
+   "topic": "massa atomica media",
+   "concepts": [
+    "massa atomica media",
+    "abbondanza isotopica"
+   ],
+   "difficulty": "media",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "m1",
+     "values": [
+      6,
+      10,
+      24,
+      35,
+      50,
+      63,
+      69,
+      79,
+      85,
+      107,
+      121,
+      151,
+      185,
+      191,
+      203
+     ]
+    },
+    {
+     "name": "d",
+     "values": [
+      1,
+      2
+     ]
+    },
+    {
+     "name": "p",
+     "values": [
+      10,
+      15,
+      20,
+      25,
+      30,
+      35,
+      40,
+      45,
+      55,
+      60,
+      65,
+      70,
+      75,
+      80,
+      85,
+      90
+     ]
+    }
+   ],
+   "guards": [
+    "abs(p-50)",
+    "abs(m1)",
+    "abs(d)"
+   ],
+   "answer": "(m1*p+(m1+d)*(100-p))/100",
+   "check": "risposta*100-m1*p-(m1+d)*(100-p)",
+   "prompt": "Un elemento ha due isotopi: il \\({{p}}\\%\\) degli atomi ha massa \\({{m1}}\\ \\mathrm{u}\\) e il resto \\({{m1+d}}\\ \\mathrm{u}\\). Quanto vale la massa atomica media?",
+   "explanation": "La massa media pesa ciascun isotopo con la sua abbondanza: \\(({{m1}}\\cdot{{p}}+{{m1+d}}\\cdot{{100-p}})/100={{risposta}}\\ \\mathrm{u}\\), più vicina all’isotopo più abbondante.",
+   "format": "\\({{valore}}\\ \\mathrm{u}\\)",
+   "distractors": [
+    {
+     "value": "m1+d/2",
+     "why": "La media semplice ignora le abbondanze."
+    },
+    {
+     "value": "(m1*(100-p)+(m1+d)*p)/100",
+     "why": "Le abbondanze sono scambiate fra i due isotopi."
+    },
+    {
+     "value": "m1",
+     "why": "Quella è la massa dell’isotopo leggero."
+    },
+    {
+     "value": "m1+d",
+     "why": "Quella è la massa dell’isotopo pesante."
+    }
+   ]
+  },
+  {
+   "id": "pc02-difetto",
+   "topic": "difetto di massa ed energia di legame",
+   "concepts": [
+    "difetto di massa ed energia di legame"
+   ],
+   "difficulty": "alta",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "dm",
+     "values": [
+      0.04,
+      0.08,
+      0.12,
+      0.16,
+      0.2,
+      0.24,
+      0.28,
+      0.32,
+      0.36,
+      0.4,
+      0.44,
+      0.48,
+      0.52,
+      0.56,
+      0.6
+     ]
+    },
+    {
+     "name": "A",
+     "values": [
+      12,
+      16,
+      20,
+      24,
+      28,
+      32,
+      40,
+      48,
+      56,
+      64
+     ]
+    }
+   ],
+   "guards": [
+    "abs(dm)",
+    "abs(A)"
+   ],
+   "answer": "dm*931.5",
+   "check": "risposta-dm*931.5",
+   "prompt": "Il nucleo di un nuclide di numero di massa \\({{A}}\\) pesa \\({{dm}}\\ \\mathrm{u}\\) meno dei suoi nucleoni separati. Quanta energia di legame corrisponde a quel difetto, sapendo che \\(1\\ \\mathrm{u}\\) equivale a \\(931{,}5\\ \\mathrm{MeV}\\)?",
+   "explanation": "La massa mancante si è trasformata nell’energia che tiene uniti i nucleoni: \\({{dm}}\\cdot931{,}5={{risposta}}\\ \\mathrm{MeV}\\).",
+   "format": "\\({{valore}}\\ \\mathrm{MeV}\\)",
+   "distractors": [
+    {
+     "value": "dm*931.5*2",
+     "why": "Il difetto va moltiplicato per il fattore una volta sola."
+    },
+    {
+     "value": "dm*465.75",
+     "why": "Il fattore vale 931,5 MeV per unità di massa, senza dimezzamenti."
+    },
+    {
+     "value": "dm*1000",
+     "why": "Quello è il difetto in millesimi di unità di massa atomica."
+    },
+    {
+     "value": "931.5",
+     "why": "Quello è il fattore di conversione, che va moltiplicato per il difetto."
+    }
+   ]
+  },
+  {
+   "id": "pc02-decadimento-z",
+   "topic": "decadimenti alfa e beta",
+   "concepts": [
+    "radioattività e decadimenti"
+   ],
+   "difficulty": "media",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "Z",
+     "from": 82,
+     "to": 94
+    },
+    {
+     "name": "A",
+     "values": [
+      226,
+      228,
+      230,
+      232,
+      234,
+      235,
+      236,
+      238,
+      240
+     ]
+    },
+    {
+     "name": "a",
+     "from": 1,
+     "to": 8
+    },
+    {
+     "name": "b",
+     "from": 1,
+     "to": 6
+    }
+   ],
+   "guards": [
+    "abs(a-b)",
+    "abs(2*a-2*b)",
+    "abs(Z-2*a+b-A+4*a)",
+    "abs(b)"
+   ],
+   "answer": "Z-2*a+b",
+   "check": "risposta-Z+2*a-b",
+   "prompt": "Un nuclide di numero atomico \\({{Z}}\\) e numero di massa \\({{A}}\\) subisce \\({{a}}\\) decadimenti alfa e \\({{b}}\\) decadimenti beta meno. Quale numero atomico ha il nuclide finale?",
+   "explanation": "Ogni decadimento alfa toglie due protoni, ogni beta meno ne aggiunge uno trasformando un neutrone: \\({{Z}}-2\\cdot{{a}}+{{b}}={{risposta}}\\).",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "Z-a+b",
+     "why": "Una particella alfa porta via due protoni."
+    },
+    {
+     "value": "Z-2*a-b",
+     "why": "Il decadimento beta meno aumenta il numero atomico."
+    },
+    {
+     "value": "Z-2*a",
+     "why": "Anche i decadimenti beta cambiano il numero atomico."
+    },
+    {
+     "value": "A-4*a",
+     "why": "Quello è il numero di massa finale."
+    }
+   ]
+  },
+  {
+   "id": "pc02-decadimento-a",
+   "topic": "decadimenti e numero di massa",
+   "concepts": [
+    "radioattività e decadimenti"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "Z",
+     "from": 82,
+     "to": 94
+    },
+    {
+     "name": "A",
+     "values": [
+      226,
+      228,
+      230,
+      232,
+      234,
+      235,
+      236,
+      238,
+      240
+     ]
+    },
+    {
+     "name": "a",
+     "from": 1,
+     "to": 8
+    },
+    {
+     "name": "b",
+     "from": 1,
+     "to": 6
+    }
+   ],
+   "guards": [
+    "abs(b)",
+    "abs(a-b)",
+    "abs(4*a-2*a-b)",
+    "abs(A-4*a-Z+2*a-b)"
+   ],
+   "answer": "A-4*a",
+   "check": "risposta-A+4*a",
+   "prompt": "Un nuclide di numero di massa \\({{A}}\\) e numero atomico \\({{Z}}\\) emette \\({{a}}\\) particelle alfa e \\({{b}}\\) particelle beta meno. Quale numero di massa ha il nuclide finale?",
+   "explanation": "Ogni particella alfa porta via quattro nucleoni; il decadimento beta lascia il numero di massa com’è: \\({{A}}-4\\cdot{{a}}={{risposta}}\\).",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "A-2*a",
+     "why": "Una particella alfa porta via quattro nucleoni, due protoni e due neutroni."
+    },
+    {
+     "value": "A-4*a-b",
+     "why": "Il decadimento beta trasforma un neutrone in un protone senza cambiare il numero di massa."
+    },
+    {
+     "value": "A-4*a+b",
+     "why": "Il decadimento beta lascia il numero di massa com’è."
+    },
+    {
+     "value": "Z-2*a+b",
+     "why": "Quello è il numero atomico finale."
+    }
+   ]
+  },
+  {
+   "id": "pc02-dimezzamento",
+   "topic": "tempo di dimezzamento",
+   "concepts": [
+    "tempo di dimezzamento"
+   ],
+   "difficulty": "media",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "kk",
+     "from": 1,
+     "to": 30
+    },
+    {
+     "name": "n",
+     "values": [
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "name": "T",
+     "values": [
+      5,
+      8,
+      12,
+      14,
+      20,
+      28,
+      30,
+      50,
+      100,
+      250
+     ]
+    }
+   ],
+   "guards": [
+    "max(0,1-abs(kk*pow(2,n)-n*round(kk*pow(2,n)/n)))",
+    "abs(kk)",
+    "abs(T-n)"
+   ],
+   "answer": "kk",
+   "check": "risposta-kk",
+   "prompt": "Un campione di \\({{kk*pow(2,n)}}\\) milligrammi di un isotopo radioattivo ha tempo di dimezzamento di \\({{T}}\\) anni. Quanti milligrammi ne restano dopo \\({{n*T}}\\) anni?",
+   "explanation": "Sono passati \\({{n*T}}/{{T}}={{n}}\\) tempi di dimezzamento, e ognuno dimezza ciò che resta: \\({{kk*pow(2,n)}}/2^{{{n}}}={{risposta}}\\) milligrammi.",
+   "format": "\\({{valore}}\\ \\mathrm{mg}\\)",
+   "distractors": [
+    {
+     "value": "kk*pow(2,n-1)",
+     "why": "Quella è la massa dopo un solo tempo di dimezzamento."
+    },
+    {
+     "value": "kk*pow(2,n)/n",
+     "why": "Ogni periodo dimezza ciò che resta: la massa si riduce di due alla n volte."
+    },
+    {
+     "value": "kk*pow(2,n)-kk",
+     "why": "Quella è la massa che è decaduta."
+    },
+    {
+     "value": "kk*pow(2,n)",
+     "why": "Quella è la massa iniziale."
+    }
+   ]
+  },
+  {
+   "id": "pc02-delta",
+   "topic": "frazionamento isotopico",
+   "concepts": [
+    "frazionamento isotopico"
+   ],
+   "difficulty": "alta",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "Rs",
+     "values": [
+      2000,
+      4000,
+      5000,
+      8000,
+      10000,
+      12000
+     ]
+    },
+    {
+     "name": "d",
+     "values": [
+      -40,
+      -36,
+      -30,
+      -28,
+      -24,
+      -20,
+      -16,
+      -12,
+      -10,
+      -8,
+      -6,
+      -4,
+      4,
+      6,
+      8,
+      10,
+      12,
+      16,
+      20,
+      24,
+      28,
+      30,
+      36,
+      40
+     ]
+    }
+   ],
+   "guards": [
+    "abs(d)",
+    "abs(Rs*d/1000-d)",
+    "abs(Rs*d/1000-10*d)",
+    "abs(Rs*d/1000+d)",
+    "abs(Rs*d/1000-1000*d)"
+   ],
+   "answer": "d",
+   "check": "risposta-d",
+   "prompt": "Lo standard ha un rapporto isotopico di \\({{Rs}}\\) parti per milione, e un campione di \\({{Rs+Rs*d/1000}}\\). Quanto vale lo scostamento \\(\\delta\\) del campione, in per mille?",
+   "explanation": "Lo scostamento vale \\(\\delta=(R_c/R_s-1)\\cdot1000=({{Rs+Rs*d/1000}}/{{Rs}}-1)\\cdot1000={{risposta}}\\) per mille; il segno dice se il campione è più ricco o più povero dell’isotopo raro.",
+   "format": "\\({{valore}}\\) per mille",
+   "distractors": [
+    {
+     "value": "-d",
+     "why": "Il segno dice se il campione è più ricco dello standard: positivo vuol dire più ricco."
+    },
+    {
+     "value": "Rs*d/1000",
+     "why": "Quella è la differenza in parti per milione, che va divisa per lo standard."
+    },
+    {
+     "value": "10*d",
+     "why": "Il rapporto meno uno si moltiplica per mille, una volta sola."
+    },
+    {
+     "value": "1000*d",
+     "why": "Il rapporto meno uno si moltiplica per mille, una volta sola."
+    }
+   ]
+  },
+  {
+   "id": "pc02-traccianti",
+   "topic": "isotopi come traccianti",
+   "concepts": [
+    "isotopi come traccianti"
+   ],
+   "difficulty": "alta",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "a",
+     "from": 2,
+     "to": 20
+    },
+    {
+     "name": "s",
+     "values": [
+      2,
+      5,
+      10
+     ]
+    },
+    {
+     "name": "V",
+     "values": [
+      200,
+      300,
+      400,
+      500,
+      600,
+      800,
+      1000,
+      1200,
+      1500,
+      2000,
+      2500,
+      3000,
+      4000,
+      5000
+     ]
+    }
+   ],
+   "guards": [
+    "abs(a-s)",
+    "abs(V/s-a*V/s)",
+    "abs(a*V-V*s)",
+    "abs(a*V/s-V*s)"
+   ],
+   "answer": "V",
+   "check": "risposta-V",
+   "prompt": "In una vasca si versa un tracciante radioattivo di attività \\({{a*V/s}}\\) kilobecquerel. Dopo il mescolamento, un campione di \\({{s}}\\) litri misura \\({{a}}\\) kilobecquerel. Quanti litri contiene la vasca?",
+   "explanation": "Il tracciante si distribuisce in modo uniforme: ogni litro porta \\({{a}}/{{s}}\\) kilobecquerel, quindi il volume vale \\({{a*V/s}}\\cdot{{s}}/{{a}}={{risposta}}\\) litri.",
+   "format": "\\({{valore}}\\ \\mathrm{L}\\)",
+   "distractors": [
+    {
+     "value": "V/s",
+     "why": "Il conto va riportato al volume del campione, che misura più di un litro."
+    },
+    {
+     "value": "a*V/s",
+     "why": "Quella è l’attività versata, in kilobecquerel."
+    },
+    {
+     "value": "V*s",
+     "why": "Il volume del campione divide il conto."
+    },
+    {
+     "value": "a*V",
+     "why": "L’attività del campione divide il conto."
+    }
+   ]
+  }
+ ]
+}

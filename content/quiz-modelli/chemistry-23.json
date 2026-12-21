@@ -1,0 +1,1148 @@
+{
+ "schemaVersion": 1,
+ "unit": "chemistry-23",
+ "planet": 72,
+ "discipline": "Chimica",
+ "livello": "base",
+ "title": "Ossidazione, riduzione ed elettrochimica · modelli parametrici",
+ "nota": "Ogni modello dichiara i parametri, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente e la formula di ciascun distrattore. Un seme estrae un quesito concreto.",
+ "templates": [
+  {
+   "id": "pc23-redox",
+   "topic": "ossidoriduzione",
+   "concepts": [
+    "ossidoriduzione"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "c",
+     "from": 0.05,
+     "to": 1.5,
+     "step": 0.05
+    }
+   ],
+   "guards": [
+    "abs(c)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Una lamina di zinco immersa in solfato di rame \\({{c}}\\ \\mathrm M\\) si ricopre di rame: \\(\\mathrm{Zn}+\\mathrm{Cu^{2+}}\\to\\mathrm{Zn^{2+}}+\\mathrm{Cu}\\). Che cosa accade allo zinco?",
+   "explanation": "Lo zinco cede due elettroni agli ioni rame e passa da 0 a +2: si ossida. Gli ioni rame acquistano gli elettroni e si riducono.",
+   "choices": [
+    {
+     "text": "si ossida, cedendo elettroni agli ioni rame",
+     "correct": true
+    },
+    {
+     "text": "si riduce, acquistando elettroni",
+     "why": "Il suo numero di ossidazione aumenta da 0 a +2."
+    },
+    {
+     "text": "resta inalterato e fa da catalizzatore",
+     "why": "Lo zinco si consuma e passa in soluzione."
+    },
+    {
+     "text": "si ossida, acquistando elettroni",
+     "why": "Ossidarsi significa cedere elettroni."
+    },
+    {
+     "text": "si riduce, cedendo elettroni",
+     "why": "Cedere elettroni è un’ossidazione."
+    }
+   ]
+  },
+  {
+   "id": "pc23-numero-ossidazione",
+   "topic": "numero di ossidazione",
+   "concepts": [
+    "numero di ossidazione"
+   ],
+   "difficulty": "base",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "h",
+     "from": 0,
+     "to": 3
+    },
+    {
+     "name": "a",
+     "from": 1,
+     "to": 2
+    },
+    {
+     "name": "b",
+     "from": 1,
+     "to": 7
+    },
+    {
+     "name": "q",
+     "from": -4,
+     "to": 0
+    }
+   ],
+   "guards": [
+    "(1-min(1,abs((q-h+2*b)-a*round((q-h+2*b)/a))))",
+    "min(1,max(0,8-(q-h+2*b)/a))",
+    "min(1,max(0,(q-h+2*b)/a))",
+    "abs(q-h+b)"
+   ],
+   "answer": "(q-h+2*b)/a",
+   "check": "risposta-(q-h+2*b)/a",
+   "prompt": "Una specie con carica complessiva \\({{q}}\\) contiene questi atomi: idrogeno \\({{h}}\\), elemento X \\({{a}}\\), ossigeno \\({{b}}\\). L’idrogeno ha \\(+1\\) e l’ossigeno \\(-2\\). Qual è il numero di ossidazione di X?",
+   "explanation": "La somma dei numeri di ossidazione è la carica della specie: \\({{h}}\\cdot(+1)+{{a}}\\cdot x+{{b}}\\cdot(-2)={{q}}\\), da cui \\(x={{sign((q-h+2*b)/a)}}\\).",
+   "format": "\\({{sign(valore)}}\\)",
+   "distractors": [
+    {
+     "value": "(q-h+b)/a",
+     "why": "L’ossigeno vale \\(-2\\): ogni atomo conta due volte."
+    },
+    {
+     "value": "-(q-h+2*b)/a",
+     "why": "Il segno è rovesciato: gli atomi di ossigeno, negativi, rendono positivo X."
+    },
+    {
+     "value": "(q-h-2*b)/a",
+     "why": "L’ossigeno ha numero di ossidazione negativo, che X compensa."
+    },
+    {
+     "value": "(-q+h+2*b)/a",
+     "why": "Idrogeno e carica sono entrati nella somma con il segno sbagliato."
+    }
+   ]
+  },
+  {
+   "id": "pc23-semireazione",
+   "topic": "semireazione",
+   "concepts": [
+    "semireazione"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "o1",
+     "from": -2,
+     "to": 7
+    },
+    {
+     "name": "o2",
+     "from": -3,
+     "to": 6
+    },
+    {
+     "name": "a",
+     "from": 1,
+     "to": 2
+    }
+   ],
+   "guards": [
+    "max(0,o1-o2)"
+   ],
+   "answer": "a*(o1-o2)",
+   "check": "risposta-a*(o1-o2)",
+   "prompt": "In una semireazione di riduzione gli atomi di un elemento passano dal numero di ossidazione \\({{o1}}\\) a \\({{o2}}\\); gli atomi che cambiano sono \\({{a}}\\). Quanti elettroni compaiono nella semireazione?",
+   "explanation": "Ogni atomo acquista \\({{o1-o2}}\\) elettroni, quanti ne indica la diminuzione del numero di ossidazione: in tutto \\({{a}}\\cdot{{o1-o2}}={{risposta}}\\).",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "o1-o2",
+     "why": "Gli atomi che cambiano numero di ossidazione sono \\({{a}}\\)."
+    },
+    {
+     "value": "a*(o1+o2)",
+     "why": "Si conta la variazione del numero di ossidazione."
+    },
+    {
+     "value": "abs(o2)",
+     "why": "Gli elettroni misurano la variazione del numero di ossidazione."
+    },
+    {
+     "value": "a*(o1-o2)+1",
+     "why": "Ogni unità di variazione è un elettrone."
+    }
+   ]
+  },
+  {
+   "id": "pc23-bilanciamento",
+   "topic": "bilanciamento redox",
+   "concepts": [
+    "bilanciamento redox"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "g",
+     "from": 1,
+     "to": 6
+    },
+    {
+     "name": "l",
+     "from": 1,
+     "to": 6
+    },
+    {
+     "name": "ctx",
+     "from": 1,
+     "to": 2
+    }
+   ],
+   "guards": [
+    "abs(g-l)",
+    "1-(1-min(1,abs((g)-2*round((g)/2))))*(1-min(1,abs((l)-2*round((l)/2))))",
+    "1-(1-min(1,abs((g)-3*round((g)/3))))*(1-min(1,abs((l)-3*round((l)/3))))",
+    "1-(1-min(1,abs((g)-5*round((g)/5))))*(1-min(1,abs((l)-5*round((l)/5))))"
+   ],
+   "answer": "g",
+   "check": "risposta-g",
+   "prompt": "In una reazione redox (esempio \\({{ctx}}\\)) ogni particella di ossidante acquista \\({{g}}\\) elettroni e ogni particella di riducente ne cede \\({{l}}\\). Con i coefficienti interi più piccoli, quale coefficiente ha il riducente?",
+   "explanation": "Gli elettroni ceduti devono uguagliare quelli acquistati: \\({{l}}\\) particelle di ossidante per \\({{g}}\\) di riducente scambiano \\({{g*l}}\\) elettroni. Il riducente ha coefficiente \\({{risposta}}\\), come nel permanganato con cinque ioni ferro(II).",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "l",
+     "why": "Quello è il coefficiente dell’ossidante."
+    },
+    {
+     "value": "g*l",
+     "why": "Quelli sono gli elettroni scambiati."
+    },
+    {
+     "value": "1",
+     "why": "Gli elettroni ceduti e acquistati devono essere uguali."
+    },
+    {
+     "value": "g+l",
+     "why": "Si eguagliano gli elettroni, moltiplicando."
+    }
+   ]
+  },
+  {
+   "id": "pc23-ossidante",
+   "topic": "ossidante e riducente",
+   "concepts": [
+    "ossidante",
+    "riducente"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "c",
+     "from": 0.002,
+     "to": 0.1,
+     "step": 0.002
+    }
+   ],
+   "guards": [
+    "abs(c)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Nella titolazione \\(\\mathrm{MnO_4^-}+5\\,\\mathrm{Fe^{2+}}+8\\,\\mathrm{H^+}\\to\\mathrm{Mn^{2+}}+5\\,\\mathrm{Fe^{3+}}+4\\,\\mathrm{H_2O}\\), con permanganato \\({{c}}\\ \\mathrm M\\), qual è l’ossidante?",
+   "explanation": "Il manganese passa da +7 a +2 e si riduce: lo ione permanganato acquista elettroni dal ferro(II) ed è l’ossidante; il ferro(II) è il riducente.",
+   "choices": [
+    {
+     "text": "lo ione permanganato, che si riduce",
+     "correct": true
+    },
+    {
+     "text": "lo ione ferro(II), che si ossida",
+     "why": "Chi si ossida è il riducente."
+    },
+    {
+     "text": "lo ione idrogeno",
+     "why": "Il numero di ossidazione dell’idrogeno resta +1."
+    },
+    {
+     "text": "l’acqua",
+     "why": "L’acqua è un prodotto, senza cambi di numero di ossidazione."
+    },
+    {
+     "text": "lo ione manganese(II)",
+     "why": "Quello è il prodotto della riduzione."
+    }
+   ]
+  },
+  {
+   "id": "pc23-cella",
+   "topic": "cella galvanica",
+   "concepts": [
+    "cella galvanica",
+    "anodo",
+    "catodo",
+    "ponte salino"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "c1",
+     "from": 0.1,
+     "to": 1.0,
+     "step": 0.1
+    },
+    {
+     "name": "c2",
+     "from": 0.1,
+     "to": 1.0,
+     "step": 0.1
+    }
+   ],
+   "guards": [
+    "abs(c1)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Nella pila di Daniell una lamina di zinco sta in solfato di zinco \\({{c1}}\\ \\mathrm M\\) e una di rame in solfato di rame \\({{c2}}\\ \\mathrm M\\), collegate da un filo e da un ponte salino. Quale affermazione è corretta?",
+   "explanation": "Lo zinco si ossida ed è l’anodo, il polo negativo; al rame, catodo, si riducono gli ioni rame. Il ponte salino chiude il circuito con il moto degli ioni e mantiene neutre le due soluzioni.",
+   "choices": [
+    {
+     "text": "lo zinco è l’anodo e si ossida; il ponte salino lascia passare ioni",
+     "correct": true
+    },
+    {
+     "text": "lo zinco è il catodo e si riduce",
+     "why": "Al catodo avviene la riduzione, qui degli ioni rame."
+    },
+    {
+     "text": "il ponte salino lascia passare gli elettroni",
+     "why": "Gli elettroni passano nel filo; nel ponte si muovono ioni."
+    },
+    {
+     "text": "il rame si ossida e si consuma",
+     "why": "Al rame si depositano gli ioni rame ridotti."
+    },
+    {
+     "text": "gli elettroni vanno dal rame allo zinco nel filo",
+     "why": "Gli elettroni partono dall’anodo, lo zinco."
+    }
+   ]
+  },
+  {
+   "id": "pc23-fem",
+   "topic": "forza elettromotrice",
+   "concepts": [
+    "forza elettromotrice",
+    "potenziale standard di riduzione"
+   ],
+   "difficulty": "base",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "i",
+     "from": 0,
+     "to": 9
+    },
+    {
+     "name": "j",
+     "from": 0,
+     "to": 9
+    }
+   ],
+   "guards": [
+    "max(0,j-i)"
+   ],
+   "answer": "(-3.04*(1-min(1,abs(j-0)))+-2.37*(1-min(1,abs(j-1)))+-1.66*(1-min(1,abs(j-2)))+-0.763*(1-min(1,abs(j-3)))+-0.447*(1-min(1,abs(j-4)))+-0.257*(1-min(1,abs(j-5)))+-0.126*(1-min(1,abs(j-6)))+0.34*(1-min(1,abs(j-7)))+0.8*(1-min(1,abs(j-8)))+1.5*(1-min(1,abs(j-9))))-(-3.04*(1-min(1,abs(i-0)))+-2.37*(1-min(1,abs(i-1)))+-1.66*(1-min(1,abs(i-2)))+-0.763*(1-min(1,abs(i-3)))+-0.447*(1-min(1,abs(i-4)))+-0.257*(1-min(1,abs(i-5)))+-0.126*(1-min(1,abs(i-6)))+0.34*(1-min(1,abs(i-7)))+0.8*(1-min(1,abs(i-8)))+1.5*(1-min(1,abs(i-9))))",
+   "check": "risposta-(-3.04*(1-min(1,abs(j-0)))+-2.37*(1-min(1,abs(j-1)))+-1.66*(1-min(1,abs(j-2)))+-0.763*(1-min(1,abs(j-3)))+-0.447*(1-min(1,abs(j-4)))+-0.257*(1-min(1,abs(j-5)))+-0.126*(1-min(1,abs(j-6)))+0.34*(1-min(1,abs(j-7)))+0.8*(1-min(1,abs(j-8)))+1.5*(1-min(1,abs(j-9))))+(-3.04*(1-min(1,abs(i-0)))+-2.37*(1-min(1,abs(i-1)))+-1.66*(1-min(1,abs(i-2)))+-0.763*(1-min(1,abs(i-3)))+-0.447*(1-min(1,abs(i-4)))+-0.257*(1-min(1,abs(i-5)))+-0.126*(1-min(1,abs(i-6)))+0.34*(1-min(1,abs(i-7)))+0.8*(1-min(1,abs(i-8)))+1.5*(1-min(1,abs(i-9))))",
+   "prompt": "Una pila ha al catodo la coppia con \\(E^\\circ={{sign((-3.04*(1-min(1,abs(j-0)))+-2.37*(1-min(1,abs(j-1)))+-1.66*(1-min(1,abs(j-2)))+-0.763*(1-min(1,abs(j-3)))+-0.447*(1-min(1,abs(j-4)))+-0.257*(1-min(1,abs(j-5)))+-0.126*(1-min(1,abs(j-6)))+0.34*(1-min(1,abs(j-7)))+0.8*(1-min(1,abs(j-8)))+1.5*(1-min(1,abs(j-9)))))}}\\ \\mathrm V\\) e all’anodo quella con \\(E^\\circ={{sign((-3.04*(1-min(1,abs(i-0)))+-2.37*(1-min(1,abs(i-1)))+-1.66*(1-min(1,abs(i-2)))+-0.763*(1-min(1,abs(i-3)))+-0.447*(1-min(1,abs(i-4)))+-0.257*(1-min(1,abs(i-5)))+-0.126*(1-min(1,abs(i-6)))+0.34*(1-min(1,abs(i-7)))+0.8*(1-min(1,abs(i-8)))+1.5*(1-min(1,abs(i-9)))))}}\\ \\mathrm V\\). Quanto vale la tensione standard?",
+   "explanation": "Si sottrae il potenziale dell’anodo da quello del catodo, entrambi come potenziali di riduzione: \\(E^\\circ_\\text{cella}\\simeq{{risposta|3}}\\ \\mathrm V\\).",
+   "format": "\\({{valore|3}}\\ \\mathrm V\\)",
+   "distractors": [
+    {
+     "value": "(-3.04*(1-min(1,abs(i-0)))+-2.37*(1-min(1,abs(i-1)))+-1.66*(1-min(1,abs(i-2)))+-0.763*(1-min(1,abs(i-3)))+-0.447*(1-min(1,abs(i-4)))+-0.257*(1-min(1,abs(i-5)))+-0.126*(1-min(1,abs(i-6)))+0.34*(1-min(1,abs(i-7)))+0.8*(1-min(1,abs(i-8)))+1.5*(1-min(1,abs(i-9))))-(-3.04*(1-min(1,abs(j-0)))+-2.37*(1-min(1,abs(j-1)))+-1.66*(1-min(1,abs(j-2)))+-0.763*(1-min(1,abs(j-3)))+-0.447*(1-min(1,abs(j-4)))+-0.257*(1-min(1,abs(j-5)))+-0.126*(1-min(1,abs(j-6)))+0.34*(1-min(1,abs(j-7)))+0.8*(1-min(1,abs(j-8)))+1.5*(1-min(1,abs(j-9))))",
+     "why": "Si toglie il potenziale dell’anodo da quello del catodo."
+    },
+    {
+     "value": "(-3.04*(1-min(1,abs(j-0)))+-2.37*(1-min(1,abs(j-1)))+-1.66*(1-min(1,abs(j-2)))+-0.763*(1-min(1,abs(j-3)))+-0.447*(1-min(1,abs(j-4)))+-0.257*(1-min(1,abs(j-5)))+-0.126*(1-min(1,abs(j-6)))+0.34*(1-min(1,abs(j-7)))+0.8*(1-min(1,abs(j-8)))+1.5*(1-min(1,abs(j-9))))+(-3.04*(1-min(1,abs(i-0)))+-2.37*(1-min(1,abs(i-1)))+-1.66*(1-min(1,abs(i-2)))+-0.763*(1-min(1,abs(i-3)))+-0.447*(1-min(1,abs(i-4)))+-0.257*(1-min(1,abs(i-5)))+-0.126*(1-min(1,abs(i-6)))+0.34*(1-min(1,abs(i-7)))+0.8*(1-min(1,abs(i-8)))+1.5*(1-min(1,abs(i-9))))",
+     "why": "I due potenziali si sottraggono."
+    },
+    {
+     "value": "(-3.04*(1-min(1,abs(j-0)))+-2.37*(1-min(1,abs(j-1)))+-1.66*(1-min(1,abs(j-2)))+-0.763*(1-min(1,abs(j-3)))+-0.447*(1-min(1,abs(j-4)))+-0.257*(1-min(1,abs(j-5)))+-0.126*(1-min(1,abs(j-6)))+0.34*(1-min(1,abs(j-7)))+0.8*(1-min(1,abs(j-8)))+1.5*(1-min(1,abs(j-9))))",
+     "why": "Quello è il potenziale del catodo da solo."
+    },
+    {
+     "value": "2*((-3.04*(1-min(1,abs(j-0)))+-2.37*(1-min(1,abs(j-1)))+-1.66*(1-min(1,abs(j-2)))+-0.763*(1-min(1,abs(j-3)))+-0.447*(1-min(1,abs(j-4)))+-0.257*(1-min(1,abs(j-5)))+-0.126*(1-min(1,abs(j-6)))+0.34*(1-min(1,abs(j-7)))+0.8*(1-min(1,abs(j-8)))+1.5*(1-min(1,abs(j-9))))-(-3.04*(1-min(1,abs(i-0)))+-2.37*(1-min(1,abs(i-1)))+-1.66*(1-min(1,abs(i-2)))+-0.763*(1-min(1,abs(i-3)))+-0.447*(1-min(1,abs(i-4)))+-0.257*(1-min(1,abs(i-5)))+-0.126*(1-min(1,abs(i-6)))+0.34*(1-min(1,abs(i-7)))+0.8*(1-min(1,abs(i-8)))+1.5*(1-min(1,abs(i-9)))))",
+     "why": "Il potenziale è una proprietà intensiva: i coefficienti non lo moltiplicano."
+    }
+   ]
+  },
+  {
+   "id": "pc23-idrogeno",
+   "topic": "elettrodo standard a idrogeno",
+   "concepts": [
+    "elettrodo standard a idrogeno"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "E",
+     "from": 0.05,
+     "to": 1.5,
+     "step": 0.05
+    }
+   ],
+   "guards": [
+    "abs(E)"
+   ],
+   "answer": "E",
+   "check": "risposta-E",
+   "prompt": "Una cella ha come anodo l’elettrodo standard a idrogeno e come catodo una coppia in condizioni standard, e la sua tensione vale \\({{E}}\\ \\mathrm V\\). Quanto vale il potenziale standard di riduzione della coppia?",
+   "explanation": "All’elettrodo standard a idrogeno si assegna per convenzione \\(E^\\circ=0\\): la tensione misurata è proprio il potenziale della coppia al catodo, \\({{risposta}}\\ \\mathrm V\\).",
+   "format": "\\({{valore|2}}\\ \\mathrm V\\)",
+   "distractors": [
+    {
+     "value": "-E",
+     "why": "La coppia sta al catodo: il suo potenziale supera quello dell’idrogeno."
+    },
+    {
+     "value": "0",
+     "why": "Zero è il potenziale dell’elettrodo a idrogeno."
+    },
+    {
+     "value": "E/2",
+     "why": "L’elettrodo di riferimento vale zero: la tensione è tutta della coppia."
+    },
+    {
+     "value": "2*E",
+     "why": "L’elettrodo di riferimento vale zero: la tensione è tutta della coppia."
+    }
+   ]
+  },
+  {
+   "id": "pc23-serie",
+   "topic": "serie dei potenziali",
+   "concepts": [
+    "serie dei potenziali"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "i",
+     "from": 1,
+     "to": 5
+    },
+    {
+     "name": "c",
+     "from": 1,
+     "to": 6
+    }
+   ],
+   "guards": [
+    "abs(c)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un metallo ha potenziale standard di riduzione \\({{sign((-3.04*(1-min(1,abs(i-0)))+-2.37*(1-min(1,abs(i-1)))+-1.66*(1-min(1,abs(i-2)))+-0.763*(1-min(1,abs(i-3)))+-0.447*(1-min(1,abs(i-4)))+-0.257*(1-min(1,abs(i-5)))+-0.126*(1-min(1,abs(i-6)))+0.34*(1-min(1,abs(i-7)))+0.8*(1-min(1,abs(i-8)))+1.5*(1-min(1,abs(i-9)))))}}\\ \\mathrm V\\). Lo si immerge in acido cloridrico \\({{c}}\\ \\mathrm M\\). Che cosa accade?",
+   "explanation": "Un metallo con potenziale negativo è ossidato dagli ioni idrogeno dell’acido, che hanno potenziale zero: il metallo si scioglie e si sviluppa idrogeno.",
+   "choices": [
+    {
+     "text": "il metallo si scioglie e si sviluppa idrogeno",
+     "correct": true
+    },
+    {
+     "text": "il metallo resta inalterato",
+     "why": "Con un potenziale negativo il metallo è ossidato dagli ioni idrogeno."
+    },
+    {
+     "text": "si deposita altro metallo sulla superficie",
+     "why": "In soluzione non ci sono ioni del metallo da ridurre."
+    },
+    {
+     "text": "si sviluppa cloro",
+     "why": "Lo ione cloruro resta in soluzione."
+    },
+    {
+     "text": "l’acido diventa più concentrato",
+     "why": "Gli ioni idrogeno si consumano."
+    }
+   ]
+  },
+  {
+   "id": "pc23-gibbs",
+   "topic": "energia di Gibbs ed elettrochimica",
+   "concepts": [
+    "energia di Gibbs ed elettrochimica",
+    "costante di Faraday"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "n",
+     "from": 1,
+     "to": 6
+    },
+    {
+     "name": "E",
+     "from": 0.1,
+     "to": 3.0,
+     "step": 0.05
+    }
+   ],
+   "guards": [
+    "abs(E)"
+   ],
+   "answer": "-n*96485*E/1000",
+   "check": "risposta+n*96485*E/1000",
+   "prompt": "Una reazione redox scambia \\({{n}}\\) moli di elettroni e ha tensione standard \\({{E}}\\ \\mathrm V\\). Quanto vale \\(\\Delta G^\\circ\\), con \\(F=96\\,485\\ \\mathrm{C/mol}\\)?",
+   "explanation": "Si ha \\(\\Delta G^\\circ=-nFE^\\circ=-{{n}}\\cdot96\\,485\\cdot{{E}}\\ \\mathrm J\\simeq{{risposta|1}}\\ \\mathrm{kJ}\\): una tensione positiva dà un’energia di Gibbs negativa, e la reazione è spontanea.",
+   "format": "\\({{valore|1}}\\ \\mathrm{kJ}\\)",
+   "distractors": [
+    {
+     "value": "n*96485*E/1000",
+     "why": "Una tensione positiva corrisponde a un’energia di Gibbs negativa."
+    },
+    {
+     "value": "-96485*E/1000",
+     "why": "Si moltiplica per le moli di elettroni scambiate."
+    },
+    {
+     "value": "-n*96485*E",
+     "why": "Quel valore è in joule."
+    },
+    {
+     "value": "-n*96485/E/1000",
+     "why": "Si moltiplica per la tensione."
+    }
+   ]
+  },
+  {
+   "id": "pc23-costante",
+   "topic": "tensione e costante di equilibrio",
+   "concepts": [
+    "energia di Gibbs ed elettrochimica"
+   ],
+   "difficulty": "alta",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "n",
+     "from": 1,
+     "to": 3
+    },
+    {
+     "name": "E",
+     "from": 0.1,
+     "to": 1.6,
+     "step": 0.05
+    }
+   ],
+   "guards": [
+    "abs(n*E/0.05916-round(n*E/0.05916))*10"
+   ],
+   "answer": "floor(n*E/0.05916)",
+   "check": "risposta-floor(n*E/0.05916)",
+   "prompt": "Una reazione redox scambia \\({{n}}\\) moli di elettroni e ha tensione standard \\({{E}}\\ \\mathrm V\\). Qual è a \\(25\\ ^\\circ\\mathrm{C}\\) l’ordine di grandezza della sua costante di equilibrio, con \\(\\log_{10}K=nE^\\circ/0{,}05916\\)?",
+   "explanation": "Si ha \\(\\log_{10}K={{n}}\\cdot{{E}}/0{,}05916\\simeq{{n*E/0.05916|1}}\\), e la costante è dell’ordine di \\(10^{{{risposta}}}\\).",
+   "avanzato": true,
+   "format": "\\(10^{{{valore}}}\\)",
+   "distractors": [
+    {
+     "value": "floor(E/0.05916)",
+     "why": "Si moltiplica per le moli di elettroni."
+    },
+    {
+     "value": "floor(n*E/0.05916)+1",
+     "why": "L’ordine di grandezza è la parte intera del logaritmo."
+    },
+    {
+     "value": "floor(-n*E/0.05916)",
+     "why": "Una tensione positiva dà una costante grande."
+    },
+    {
+     "value": "floor(n*E/0.05916/2.303)",
+     "why": "La formula usa già il logaritmo decimale."
+    }
+   ]
+  },
+  {
+   "id": "pc23-nernst",
+   "topic": "equazione di Nernst",
+   "concepts": [
+    "equazione di Nernst"
+   ],
+   "difficulty": "media",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "E0",
+     "values": [
+      1.103,
+      1.563,
+      0.462,
+      2.05
+     ]
+    },
+    {
+     "name": "n",
+     "from": 1,
+     "to": 3
+    },
+    {
+     "name": "lq",
+     "values": [
+      -3,
+      -2,
+      -1,
+      1,
+      2,
+      3,
+      4
+     ]
+    }
+   ],
+   "guards": [
+    "abs(lq)"
+   ],
+   "answer": "E0-0.05916/n*lq",
+   "check": "risposta-E0+0.05916/n*lq",
+   "prompt": "Una pila ha tensione standard \\({{E0}}\\ \\mathrm V\\) e scambia \\({{n}}\\) moli di elettroni. Il quoziente di reazione vale \\(Q=10^{{{lq}}}\\). Quale tensione ha a \\(25\\ ^\\circ\\mathrm{C}\\)?",
+   "explanation": "Con l’equazione di Nernst, \\(E=E^\\circ-\\tfrac{0{,}05916}{n}\\log_{10}Q={{E0}}-\\tfrac{0{,}05916}{{{n}}}\\cdot({{lq}})\\simeq{{risposta|3}}\\ \\mathrm V\\).",
+   "format": "\\({{valore|3}}\\ \\mathrm V\\)",
+   "distractors": [
+    {
+     "value": "E0+0.05916/n*lq",
+     "why": "Un quoziente più grande abbassa la tensione."
+    },
+    {
+     "value": "E0",
+     "why": "La tensione cambia con le concentrazioni."
+    },
+    {
+     "value": "E0-0.05916*lq",
+     "why": "Il termine va diviso per le moli di elettroni."
+    },
+    {
+     "value": "E0-0.05916/n*lq*2.303",
+     "why": "Con il logaritmo decimale il coefficiente è 0,05916."
+    }
+   ]
+  },
+  {
+   "id": "pc23-concentrazione",
+   "topic": "pila a concentrazione",
+   "concepts": [
+    "equazione di Nernst"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "n",
+     "values": [
+      2,
+      3
+     ]
+    },
+    {
+     "name": "r",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      8,
+      10,
+      20,
+      25,
+      50,
+      100,
+      500,
+      1000
+     ]
+    }
+   ],
+   "guards": [
+    "abs(r-1)"
+   ],
+   "answer": "0.05916/n*log10(r)",
+   "check": "risposta-0.05916/n*log10(r)",
+   "prompt": "Una pila a concentrazione ha due elettrodi dello stesso metallo, con ioni di carica \\({{n}}\\), in soluzioni le cui concentrazioni stanno nel rapporto \\({{r}}\\). Quale tensione dà a \\(25\\ ^\\circ\\mathrm{C}\\)?",
+   "explanation": "La tensione standard è zero, perché le due semireazioni sono uguali: \\(E=\\tfrac{0{,}05916}{{{n}}}\\log_{10}{{r}}\\simeq{{risposta*1000|1}}\\ \\mathrm{mV}\\).",
+   "format": "\\({{valore*1000|1}}\\ \\mathrm{mV}\\)",
+   "distractors": [
+    {
+     "value": "0",
+     "why": "La differenza di concentrazione basta a generare una tensione."
+    },
+    {
+     "value": "0.05916*log10(r)",
+     "why": "Il coefficiente va diviso per la carica degli ioni."
+    },
+    {
+     "value": "0.05916/n*r",
+     "why": "Il rapporto entra con il suo logaritmo."
+    },
+    {
+     "value": "0.05916/n*ln(r)",
+     "why": "Con 0,05916 si usa il logaritmo decimale."
+    }
+   ]
+  },
+  {
+   "id": "pc23-faraday",
+   "topic": "leggi di Faraday",
+   "concepts": [
+    "leggi di Faraday",
+    "elettrolisi",
+    "costante di Faraday"
+   ],
+   "difficulty": "media",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "i",
+     "from": 0,
+     "to": 5
+    },
+    {
+     "name": "I",
+     "from": 0.5,
+     "to": 5.0,
+     "step": 0.5
+    },
+    {
+     "name": "t",
+     "from": 10,
+     "to": 120,
+     "step": 10
+    }
+   ],
+   "guards": [
+    "abs(I)"
+   ],
+   "answer": "I*t*60/96485/(2*(1-min(1,abs(i-0)))+1*(1-min(1,abs(i-1)))+2*(1-min(1,abs(i-2)))+2*(1-min(1,abs(i-3)))+3*(1-min(1,abs(i-4)))+3*(1-min(1,abs(i-5))))*(63.55*(1-min(1,abs(i-0)))+107.87*(1-min(1,abs(i-1)))+58.69*(1-min(1,abs(i-2)))+65.38*(1-min(1,abs(i-3)))+26.98*(1-min(1,abs(i-4)))+52.0*(1-min(1,abs(i-5))))",
+   "check": "risposta-I*t*60/96485/(2*(1-min(1,abs(i-0)))+1*(1-min(1,abs(i-1)))+2*(1-min(1,abs(i-2)))+2*(1-min(1,abs(i-3)))+3*(1-min(1,abs(i-4)))+3*(1-min(1,abs(i-5))))*(63.55*(1-min(1,abs(i-0)))+107.87*(1-min(1,abs(i-1)))+58.69*(1-min(1,abs(i-2)))+65.38*(1-min(1,abs(i-3)))+26.98*(1-min(1,abs(i-4)))+52.0*(1-min(1,abs(i-5))))",
+   "prompt": "Una corrente di \\({{I}}\\ \\mathrm A\\) attraversa per \\({{t}}\\) minuti una soluzione di ioni metallici di carica \\({{(2*(1-min(1,abs(i-0)))+1*(1-min(1,abs(i-1)))+2*(1-min(1,abs(i-2)))+2*(1-min(1,abs(i-3)))+3*(1-min(1,abs(i-4)))+3*(1-min(1,abs(i-5))))}}\\) e massa molare \\({{(63.55*(1-min(1,abs(i-0)))+107.87*(1-min(1,abs(i-1)))+58.69*(1-min(1,abs(i-2)))+65.38*(1-min(1,abs(i-3)))+26.98*(1-min(1,abs(i-4)))+52.0*(1-min(1,abs(i-5))))}}\\ \\mathrm{g/mol}\\). Quanti grammi di metallo si depositano al catodo?",
+   "explanation": "La carica è \\(It={{I*t*60}}\\ \\mathrm C\\); divisa per \\(F\\) dà le moli di elettroni, che divise per la carica dello ione danno le moli di metallo: \\({{risposta|3}}\\ \\mathrm g\\).",
+   "format": "\\({{valore|3}}\\ \\mathrm g\\)",
+   "distractors": [
+    {
+     "value": "I*t*60/96485*(63.55*(1-min(1,abs(i-0)))+107.87*(1-min(1,abs(i-1)))+58.69*(1-min(1,abs(i-2)))+65.38*(1-min(1,abs(i-3)))+26.98*(1-min(1,abs(i-4)))+52.0*(1-min(1,abs(i-5))))",
+     "why": "Ogni ione richiede tanti elettroni quanto vale la sua carica."
+    },
+    {
+     "value": "I*t/96485/(2*(1-min(1,abs(i-0)))+1*(1-min(1,abs(i-1)))+2*(1-min(1,abs(i-2)))+2*(1-min(1,abs(i-3)))+3*(1-min(1,abs(i-4)))+3*(1-min(1,abs(i-5))))*(63.55*(1-min(1,abs(i-0)))+107.87*(1-min(1,abs(i-1)))+58.69*(1-min(1,abs(i-2)))+65.38*(1-min(1,abs(i-3)))+26.98*(1-min(1,abs(i-4)))+52.0*(1-min(1,abs(i-5))))",
+     "why": "Il tempo va in secondi."
+    },
+    {
+     "value": "I*t*60/96485*(2*(1-min(1,abs(i-0)))+1*(1-min(1,abs(i-1)))+2*(1-min(1,abs(i-2)))+2*(1-min(1,abs(i-3)))+3*(1-min(1,abs(i-4)))+3*(1-min(1,abs(i-5))))*(63.55*(1-min(1,abs(i-0)))+107.87*(1-min(1,abs(i-1)))+58.69*(1-min(1,abs(i-2)))+65.38*(1-min(1,abs(i-3)))+26.98*(1-min(1,abs(i-4)))+52.0*(1-min(1,abs(i-5))))",
+     "why": "Le moli di elettroni si dividono per la carica dello ione."
+    },
+    {
+     "value": "I*t*60/96485/(2*(1-min(1,abs(i-0)))+1*(1-min(1,abs(i-1)))+2*(1-min(1,abs(i-2)))+2*(1-min(1,abs(i-3)))+3*(1-min(1,abs(i-4)))+3*(1-min(1,abs(i-5))))",
+     "why": "Quelle sono le moli; servono i grammi."
+    }
+   ]
+  },
+  {
+   "id": "pc23-faraday-tempo",
+   "topic": "leggi di Faraday",
+   "concepts": [
+    "leggi di Faraday"
+   ],
+   "difficulty": "media",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "i",
+     "from": 0,
+     "to": 5
+    },
+    {
+     "name": "mg",
+     "from": 0.5,
+     "to": 10.0,
+     "step": 0.5
+    },
+    {
+     "name": "I",
+     "from": 1.0,
+     "to": 10.0,
+     "step": 0.5
+    }
+   ],
+   "guards": [
+    "abs(mg)"
+   ],
+   "answer": "mg/(63.55*(1-min(1,abs(i-0)))+107.87*(1-min(1,abs(i-1)))+58.69*(1-min(1,abs(i-2)))+65.38*(1-min(1,abs(i-3)))+26.98*(1-min(1,abs(i-4)))+52.0*(1-min(1,abs(i-5))))*(2*(1-min(1,abs(i-0)))+1*(1-min(1,abs(i-1)))+2*(1-min(1,abs(i-2)))+2*(1-min(1,abs(i-3)))+3*(1-min(1,abs(i-4)))+3*(1-min(1,abs(i-5))))*96485/I/60",
+   "check": "risposta*60*I-mg/(63.55*(1-min(1,abs(i-0)))+107.87*(1-min(1,abs(i-1)))+58.69*(1-min(1,abs(i-2)))+65.38*(1-min(1,abs(i-3)))+26.98*(1-min(1,abs(i-4)))+52.0*(1-min(1,abs(i-5))))*(2*(1-min(1,abs(i-0)))+1*(1-min(1,abs(i-1)))+2*(1-min(1,abs(i-2)))+2*(1-min(1,abs(i-3)))+3*(1-min(1,abs(i-4)))+3*(1-min(1,abs(i-5))))*96485",
+   "prompt": "Per quanti minuti deve passare una corrente di \\({{I}}\\ \\mathrm A\\) per depositare \\({{mg}}\\ \\mathrm g\\) di un metallo di massa molare \\({{(63.55*(1-min(1,abs(i-0)))+107.87*(1-min(1,abs(i-1)))+58.69*(1-min(1,abs(i-2)))+65.38*(1-min(1,abs(i-3)))+26.98*(1-min(1,abs(i-4)))+52.0*(1-min(1,abs(i-5))))}}\\ \\mathrm{g/mol}\\) da ioni di carica \\({{(2*(1-min(1,abs(i-0)))+1*(1-min(1,abs(i-1)))+2*(1-min(1,abs(i-2)))+2*(1-min(1,abs(i-3)))+3*(1-min(1,abs(i-4)))+3*(1-min(1,abs(i-5))))}}\\)?",
+   "explanation": "Le moli di metallo, per la carica dello ione, danno le moli di elettroni; per \\(F\\) la carica, che divisa per la corrente dà il tempo: \\({{risposta|1}}\\) minuti.",
+   "format": "\\({{valore|1}}\\) minuti",
+   "distractors": [
+    {
+     "value": "mg/(63.55*(1-min(1,abs(i-0)))+107.87*(1-min(1,abs(i-1)))+58.69*(1-min(1,abs(i-2)))+65.38*(1-min(1,abs(i-3)))+26.98*(1-min(1,abs(i-4)))+52.0*(1-min(1,abs(i-5))))*96485/I/60",
+     "why": "Ogni ione richiede tanti elettroni quanto vale la sua carica."
+    },
+    {
+     "value": "mg/(63.55*(1-min(1,abs(i-0)))+107.87*(1-min(1,abs(i-1)))+58.69*(1-min(1,abs(i-2)))+65.38*(1-min(1,abs(i-3)))+26.98*(1-min(1,abs(i-4)))+52.0*(1-min(1,abs(i-5))))*(2*(1-min(1,abs(i-0)))+1*(1-min(1,abs(i-1)))+2*(1-min(1,abs(i-2)))+2*(1-min(1,abs(i-3)))+3*(1-min(1,abs(i-4)))+3*(1-min(1,abs(i-5))))*96485/I",
+     "why": "Quel valore è in secondi."
+    },
+    {
+     "value": "mg/(63.55*(1-min(1,abs(i-0)))+107.87*(1-min(1,abs(i-1)))+58.69*(1-min(1,abs(i-2)))+65.38*(1-min(1,abs(i-3)))+26.98*(1-min(1,abs(i-4)))+52.0*(1-min(1,abs(i-5))))/(2*(1-min(1,abs(i-0)))+1*(1-min(1,abs(i-1)))+2*(1-min(1,abs(i-2)))+2*(1-min(1,abs(i-3)))+3*(1-min(1,abs(i-4)))+3*(1-min(1,abs(i-5))))*96485/I/60",
+     "why": "Le moli di metallo si moltiplicano per la carica dello ione."
+    },
+    {
+     "value": "mg*(2*(1-min(1,abs(i-0)))+1*(1-min(1,abs(i-1)))+2*(1-min(1,abs(i-2)))+2*(1-min(1,abs(i-3)))+3*(1-min(1,abs(i-4)))+3*(1-min(1,abs(i-5))))*96485/I/60",
+     "why": "La massa va divisa per la massa molare."
+    }
+   ]
+  },
+  {
+   "id": "pc23-elettrolisi",
+   "topic": "elettrolisi",
+   "concepts": [
+    "elettrolisi"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "T",
+     "from": 805,
+     "to": 950,
+     "step": 5
+    }
+   ],
+   "guards": [
+    "abs(T)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Il cloruro di sodio fuso, a \\({{T}}\\ ^\\circ\\mathrm{C}\\), viene elettrolizzato. Che cosa si forma al catodo?",
+   "explanation": "Il generatore spinge elettroni nel catodo, dove gli ioni sodio si riducono a sodio metallico; all’anodo gli ioni cloruro si ossidano a cloro.",
+   "choices": [
+    {
+     "text": "sodio metallico",
+     "correct": true
+    },
+    {
+     "text": "cloro gassoso",
+     "why": "Il cloro si forma all’anodo, dove avviene l’ossidazione."
+    },
+    {
+     "text": "idrogeno",
+     "why": "Nel sale fuso non c’è acqua."
+    },
+    {
+     "text": "ossigeno",
+     "why": "Nel sale fuso non ci sono atomi di ossigeno."
+    },
+    {
+     "text": "idrossido di sodio",
+     "why": "Senza acqua non si forma idrossido."
+    }
+   ]
+  },
+  {
+   "id": "pc23-sovratensione",
+   "topic": "sovratensione",
+   "concepts": [
+    "sovratensione"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "c",
+     "from": 3.0,
+     "to": 6.0,
+     "step": 0.5
+    },
+    {
+     "name": "ctx",
+     "from": 1,
+     "to": 3
+    }
+   ],
+   "guards": [
+    "abs(c)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Nel processo cloro-soda si elettrolizza una soluzione \\({{c}}\\ \\mathrm M\\) di cloruro di sodio (esempio \\({{ctx}}\\)). Perché all’anodo si forma cloro invece di ossigeno, anche se l’ossidazione dell’acqua avrebbe un potenziale più favorevole?",
+   "explanation": "L’ossidazione dell’acqua è lenta agli elettrodi e richiede una tensione in più, la sovratensione; l’ossidazione dello ione cloruro, più rapida, prevale.",
+   "choices": [
+    {
+     "text": "per la sovratensione, che rende lenta l’ossidazione dell’acqua",
+     "correct": true
+    },
+    {
+     "text": "perché nella soluzione manca l’acqua",
+     "why": "La soluzione è acquosa."
+    },
+    {
+     "text": "perché il cloro ha potenziale standard minore dell’ossigeno",
+     "why": "Il potenziale del cloro è più alto: in base al solo potenziale si formerebbe ossigeno."
+    },
+    {
+     "text": "perché il sodio si ossida a cloro",
+     "why": "Il sodio resta in soluzione come ione."
+    },
+    {
+     "text": "perché l’ossigeno si scioglie subito nell’acqua",
+     "why": "Conta la velocità delle reazioni agli elettrodi."
+    }
+   ]
+  },
+  {
+   "id": "pc23-corrosione",
+   "topic": "corrosione",
+   "concepts": [
+    "corrosione"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "d",
+     "from": 1,
+     "to": 30
+    },
+    {
+     "name": "ctx",
+     "from": 1,
+     "to": 2
+    }
+   ],
+   "guards": [
+    "abs(d)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un chiodo di ferro resta \\({{d}}\\) giorni in tre condizioni (esempio \\({{ctx}}\\)): in aria secca, in acqua bollita e chiusa, e in acqua a contatto con l’aria. Dove arrugginisce?",
+   "explanation": "La ruggine richiede insieme acqua e ossigeno: il ferro si ossida dove l’ossigeno arriva poco, e l’ossigeno si riduce dove l’aria è vicina, come in una pila in miniatura.",
+   "choices": [
+    {
+     "text": "nell’acqua a contatto con l’aria",
+     "correct": true
+    },
+    {
+     "text": "nell’aria secca",
+     "why": "Senza acqua il ferro resiste a lungo."
+    },
+    {
+     "text": "nell’acqua bollita e chiusa",
+     "why": "Senza ossigeno disciolto il ferro resiste a lungo."
+    },
+    {
+     "text": "in tutte e tre le condizioni allo stesso modo",
+     "why": "Servono insieme acqua e ossigeno."
+    },
+    {
+     "text": "in nessuna, perché il ferro è un metallo nobile",
+     "why": "Il ferro ha potenziale negativo e si ossida facilmente."
+    }
+   ]
+  },
+  {
+   "id": "pc23-protezione",
+   "topic": "protezione catodica",
+   "concepts": [
+    "protezione catodica"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "L",
+     "from": 20,
+     "to": 200,
+     "step": 10
+    },
+    {
+     "name": "ctx",
+     "from": 1,
+     "to": 2
+    }
+   ],
+   "guards": [
+    "abs(L)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Lo scafo d’acciaio di una nave lunga \\({{L}}\\ \\mathrm m\\) porta blocchi di zinco avvitati sotto la linea di galleggiamento (esempio \\({{ctx}}\\)). A che cosa servono?",
+   "explanation": "Lo zinco, con potenziale più negativo del ferro, si ossida al suo posto e cede elettroni allo scafo, che diventa il catodo: è la protezione catodica con anodo sacrificale.",
+   "choices": [
+    {
+     "text": "si ossidano al posto del ferro, che diventa catodo",
+     "correct": true
+    },
+    {
+     "text": "rendono il ferro più facile da ossidare",
+     "why": "Lo zinco protegge il ferro ossidandosi al suo posto."
+    },
+    {
+     "text": "isolano lo scafo dall’acqua",
+     "why": "I blocchi coprono una parte minima dello scafo."
+    },
+    {
+     "text": "catalizzano la formazione della ruggine",
+     "why": "Lo zinco rallenta la corrosione del ferro."
+    },
+    {
+     "text": "si riducono e depositano zinco sul ferro",
+     "why": "Lo zinco si ossida e passa in soluzione."
+    }
+   ]
+  },
+  {
+   "id": "pc23-accumulatore",
+   "topic": "accumulatore",
+   "concepts": [
+    "accumulatore"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "n",
+     "from": 2,
+     "to": 12
+    },
+    {
+     "name": "E",
+     "values": [
+      2.05,
+      1.2,
+      3.7
+     ]
+    }
+   ],
+   "guards": [
+    "abs(n)"
+   ],
+   "answer": "n*E",
+   "check": "risposta-n*E",
+   "prompt": "Un accumulatore è formato da \\({{n}}\\) celle uguali collegate in serie, ciascuna da \\({{E}}\\ \\mathrm V\\). Quale tensione fornisce?",
+   "explanation": "In serie le tensioni delle celle si sommano: \\({{n}}\\cdot{{E}}={{risposta}}\\ \\mathrm V\\). Sei celle al piombo danno i dodici volt delle automobili.",
+   "format": "\\({{valore|2}}\\ \\mathrm V\\)",
+   "distractors": [
+    {
+     "value": "E",
+     "why": "In serie le tensioni si sommano."
+    },
+    {
+     "value": "E/n",
+     "why": "In serie le tensioni si sommano."
+    },
+    {
+     "value": "n+E",
+     "why": "Si somma la tensione di ciascuna cella: \\(n\\) volte \\(E\\)."
+    },
+    {
+     "value": "2*n*E",
+     "why": "Ogni cella contribuisce con la sua tensione, una volta."
+    }
+   ]
+  },
+  {
+   "id": "pc23-combustibile",
+   "topic": "cella a combustibile",
+   "concepts": [
+    "cella a combustibile"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "E",
+     "from": 0.6,
+     "to": 1.2,
+     "step": 0.02
+    }
+   ],
+   "guards": [
+    "abs(E)"
+   ],
+   "answer": "2*96485*E/285800*100",
+   "check": "risposta-2*96485*E/285800*100",
+   "prompt": "Una cella a combustibile a idrogeno lavora a \\({{E}}\\ \\mathrm V\\) e scambia due moli di elettroni per mole di acqua; la combustione dell’idrogeno libera \\(285{,}8\\ \\mathrm{kJ/mol}\\). Quale frazione di quel calore diventa lavoro elettrico?",
+   "explanation": "Il lavoro elettrico per mole è \\(nFE=2\\cdot96\\,485\\cdot{{E}}\\ \\mathrm J\\), cioè il \\({{risposta|1}}\\%\\) di \\(285{,}8\\ \\mathrm{kJ}\\).",
+   "format": "\\({{valore|1}}\\%\\)",
+   "distractors": [
+    {
+     "value": "96485*E/285800*100",
+     "why": "Per ogni mole di acqua si scambiano due moli di elettroni."
+    },
+    {
+     "value": "2*96485*E/241800*100",
+     "why": "Il calore di riferimento è quello indicato, con acqua liquida."
+    },
+    {
+     "value": "E/1.229*100",
+     "why": "Si confronta il lavoro elettrico con il calore della combustione."
+    },
+    {
+     "value": "100",
+     "why": "Una parte dell’energia resta come calore."
+    }
+   ]
+  },
+  {
+   "id": "pc23-titolazione",
+   "topic": "titolazione redox",
+   "concepts": [
+    "titolazione redox"
+   ],
+   "difficulty": "media",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "cp",
+     "from": 0.01,
+     "to": 0.05,
+     "step": 0.005
+    },
+    {
+     "name": "Vp",
+     "from": 5.0,
+     "to": 25.0,
+     "step": 0.5
+    },
+    {
+     "name": "Vf",
+     "values": [
+      10,
+      20,
+      25,
+      50
+     ]
+    }
+   ],
+   "guards": [
+    "abs(cp)"
+   ],
+   "answer": "5*cp*Vp/Vf",
+   "check": "risposta*Vf-5*cp*Vp",
+   "prompt": "Per titolare \\({{Vf}}\\ \\mathrm{mL}\\) di una soluzione di ferro(II) servono \\({{Vp}}\\ \\mathrm{mL}\\) di permanganato \\({{cp}}\\ \\mathrm M\\), secondo \\(\\mathrm{MnO_4^-}+5\\,\\mathrm{Fe^{2+}}+8\\,\\mathrm{H^+}\\to\\mathrm{Mn^{2+}}+5\\,\\mathrm{Fe^{3+}}+4\\,\\mathrm{H_2O}\\). Quale concentrazione ha il ferro(II)?",
+   "explanation": "Le millimoli di permanganato sono \\({{cp*Vp}}\\); quelle di ferro cinque volte tante, \\({{5*cp*Vp}}\\), in \\({{Vf}}\\ \\mathrm{mL}\\): \\({{risposta*1000|1}}\\ \\mathrm{mM}\\).",
+   "format": "\\({{valore*1000|1}}\\ \\mathrm{mM}\\)",
+   "distractors": [
+    {
+     "value": "cp*Vp/Vf",
+     "why": "Ogni ione permanganato ossida cinque ioni ferro(II)."
+    },
+    {
+     "value": "cp*Vp/Vf/5",
+     "why": "Il rapporto dei coefficienti è rovesciato."
+    },
+    {
+     "value": "5*cp*Vf/Vp",
+     "why": "Il rapporto dei volumi è rovesciato."
+    },
+    {
+     "value": "5*cp",
+     "why": "I volumi delle due soluzioni contano."
+    }
+   ]
+  }
+ ]
+}

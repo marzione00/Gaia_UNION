@@ -1,0 +1,1104 @@
+{
+ "schemaVersion": 1,
+ "unit": "chemistry-12",
+ "planet": 61,
+ "discipline": "Chimica",
+ "livello": "base",
+ "title": "Soluzioni e concentrazione · modelli parametrici",
+ "nota": "Ogni modello dichiara i parametri, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente e la formula di ciascun distrattore. Un seme estrae un quesito concreto.",
+ "templates": [
+  {
+   "id": "pc12-solvente",
+   "topic": "soluti e solventi",
+   "concepts": [
+    "soluzioni, soluti e solventi"
+   ],
+   "difficulty": "base",
+   "seconds": 60,
+   "vars": [
+    {
+     "name": "V1",
+     "from": 5,
+     "to": 45,
+     "step": 5
+    },
+    {
+     "name": "V2",
+     "from": 55,
+     "to": 200,
+     "step": 5
+    }
+   ],
+   "guards": [
+    "abs(V1)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Si mescolano \\({{V1}}\\ \\mathrm{mL}\\) di etanolo e \\({{V2}}\\ \\mathrm{mL}\\) di acqua, e si ottiene un liquido omogeneo. Quale componente è il solvente?",
+   "explanation": "Il solvente è il componente presente in quantità maggiore, nel quale gli altri sono dispersi: qui l’acqua.",
+   "choices": [
+    {
+     "text": "l’acqua, presente in quantità maggiore",
+     "correct": true
+    },
+    {
+     "text": "l’etanolo, perché è un liquido organico",
+     "why": "Il solvente si riconosce dalla quantità di ciascun componente."
+    },
+    {
+     "text": "l’etanolo, perché evapora prima",
+     "why": "La volatilità non decide quale sia il solvente."
+    },
+    {
+     "text": "nessuno dei due, perché sono entrambi liquidi",
+     "why": "Anche fra due liquidi il più abbondante fa da solvente."
+    },
+    {
+     "text": "entrambi, in parti uguali",
+     "why": "Le quantità sono diverse: \\({{V1}}\\) e \\({{V2}}\\) millilitri."
+    }
+   ]
+  },
+  {
+   "id": "pc12-ioni",
+   "topic": "dissociazione e ioni in soluzione",
+   "concepts": [
+    "dissoluzione e idratazione degli ioni"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "c",
+     "from": 0.05,
+     "to": 1.0,
+     "step": 0.05
+    },
+    {
+     "name": "a",
+     "from": 1,
+     "to": 3
+    },
+    {
+     "name": "b",
+     "from": 1,
+     "to": 3
+    }
+   ],
+   "guards": [
+    "abs(a-b)+abs(a-1)*abs(b-1)"
+   ],
+   "answer": "c*(a+b)",
+   "check": "risposta-c*(a+b)",
+   "prompt": "Un sale si dissocia completamente liberando \\({{a}}\\) cationi e \\({{b}}\\) anioni per unità di formula. Quale concentrazione totale di ioni ha una sua soluzione \\({{c}}\\ \\mathrm{M}\\)?",
+   "explanation": "Ogni unità di formula libera \\({{a}}+{{b}}={{a+b}}\\) ioni: \\({{c}}\\cdot{{a+b}}={{risposta}}\\ \\mathrm{M}\\).",
+   "format": "\\({{valore}}\\ \\mathrm{M}\\)",
+   "distractors": [
+    {
+     "value": "c",
+     "why": "Ogni unità di formula libera più di uno ione."
+    },
+    {
+     "value": "c*a*b",
+     "why": "Gli ioni di un’unità di formula si sommano."
+    },
+    {
+     "value": "c*a",
+     "why": "Quella è la sola concentrazione dei cationi."
+    },
+    {
+     "value": "c*b",
+     "why": "Quella è la sola concentrazione degli anioni."
+    }
+   ]
+  },
+  {
+   "id": "pc12-dielettrica",
+   "topic": "idratazione e costante dielettrica",
+   "concepts": [
+    "dissoluzione e idratazione degli ioni"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "eps",
+     "values": [
+      78.4,
+      32.7,
+      24.6,
+      1.9
+     ]
+    },
+    {
+     "name": "F",
+     "from": 10,
+     "to": 100,
+     "step": 5
+    }
+   ],
+   "guards": [
+    "abs(F)"
+   ],
+   "answer": "F/eps",
+   "check": "risposta*eps-F",
+   "prompt": "Nel vuoto due ioni, a una certa distanza, si attraggono con una forza di \\({{F}}\\ \\mathrm{nN}\\). Quanto vale la forza alla stessa distanza in un solvente di costante dielettrica relativa \\({{eps}}\\)?",
+   "explanation": "Il solvente riduce l’attrazione di un fattore pari alla sua costante dielettrica: \\({{F}}/{{eps}}\\simeq{{risposta|2}}\\ \\mathrm{nN}\\). Per questo nell’acqua gli ioni idratati restano separati.",
+   "format": "\\({{valore|2}}\\ \\mathrm{nN}\\)",
+   "distractors": [
+    {
+     "value": "F*eps",
+     "why": "Il solvente indebolisce l’attrazione."
+    },
+    {
+     "value": "F",
+     "why": "Il solvente cambia la forza fra gli ioni."
+    },
+    {
+     "value": "F/(eps*eps)",
+     "why": "La costante dielettrica divide la forza una volta."
+    },
+    {
+     "value": "F-eps",
+     "why": "La costante dielettrica divide la forza."
+    }
+   ]
+  },
+  {
+   "id": "pc12-elettroliti",
+   "topic": "elettroliti forti, deboli e non elettroliti",
+   "concepts": [
+    "elettroliti forti, deboli e non elettroliti"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "c",
+     "from": 0.01,
+     "to": 0.5,
+     "step": 0.01
+    }
+   ],
+   "guards": [
+    "abs(c)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Si confrontano tre soluzioni acquose \\({{c}}\\ \\mathrm{M}\\): cloruro di sodio, acido acetico e glucosio. Una lampadina collegata a due elettrodi brilla nella prima, appena si accende nella seconda e resta spenta nella terza. Come si classifica l’acido acetico?",
+   "explanation": "L’acido acetico è un elettrolita debole: soltanto una piccola frazione delle sue molecole si separa in ioni, e la soluzione conduce poco.",
+   "choices": [
+    {
+     "text": "elettrolita debole",
+     "correct": true
+    },
+    {
+     "text": "elettrolita forte",
+     "why": "Un elettrolita forte, come il cloruro di sodio, farebbe brillare la lampadina."
+    },
+    {
+     "text": "non elettrolita",
+     "why": "Un non elettrolita, come il glucosio, lascerebbe la lampadina spenta."
+    },
+    {
+     "text": "composto ionico insolubile",
+     "why": "L’acido acetico si scioglie in acqua."
+    },
+    {
+     "text": "metallo",
+     "why": "L’acido acetico è una sostanza molecolare."
+    }
+   ]
+  },
+  {
+   "id": "pc12-molarita",
+   "topic": "molarità",
+   "concepts": [
+    "molarità"
+   ],
+   "difficulty": "base",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "mg",
+     "from": 1,
+     "to": 60
+    },
+    {
+     "name": "M",
+     "values": [
+      58.44,
+      74.55,
+      101.1,
+      84.01,
+      142.04,
+      110.98,
+      40.0,
+      180.16
+     ]
+    },
+    {
+     "name": "V",
+     "from": 100,
+     "to": 1000,
+     "step": 50
+    }
+   ],
+   "guards": [
+    "abs(mg)"
+   ],
+   "answer": "mg/M/(V/1000)",
+   "check": "risposta*M*V/1000-mg",
+   "prompt": "Si sciolgono \\({{mg}}\\ \\mathrm{g}\\) di un soluto di massa molare \\({{M}}\\ \\mathrm{g/mol}\\) e si porta la soluzione a \\({{V}}\\ \\mathrm{mL}\\). Quanto vale la molarità?",
+   "explanation": "Le moli sono \\({{mg}}/{{M}}\\); divise per il volume in litri, \\({{V/1000}}\\), danno \\({{risposta|3}}\\ \\mathrm{M}\\).",
+   "format": "\\({{valore|3}}\\ \\mathrm{M}\\)",
+   "distractors": [
+    {
+     "value": "mg/M/V",
+     "why": "Il volume va in litri."
+    },
+    {
+     "value": "mg/(V/1000)",
+     "why": "Quella è la concentrazione in grammi al litro."
+    },
+    {
+     "value": "M/mg/(V/1000)",
+     "why": "Le moli sono la massa divisa per la massa molare."
+    },
+    {
+     "value": "mg/M*(V/1000)",
+     "why": "Le moli si dividono per il volume."
+    }
+   ]
+  },
+  {
+   "id": "pc12-preparazione",
+   "topic": "preparazione di una soluzione",
+   "concepts": [
+    "preparazione di una soluzione"
+   ],
+   "difficulty": "base",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "c",
+     "from": 0.05,
+     "to": 2.0,
+     "step": 0.05
+    },
+    {
+     "name": "M",
+     "values": [
+      58.44,
+      74.55,
+      101.1,
+      84.01,
+      142.04,
+      110.98,
+      40.0,
+      180.16
+     ]
+    },
+    {
+     "name": "V",
+     "values": [
+      50,
+      100,
+      250,
+      500,
+      1000
+     ]
+    }
+   ],
+   "guards": [
+    "abs(c)"
+   ],
+   "answer": "c*V/1000*M",
+   "check": "risposta-c*V/1000*M",
+   "prompt": "Quanti grammi di soluto, di massa molare \\({{M}}\\ \\mathrm{g/mol}\\), servono per preparare \\({{V}}\\ \\mathrm{mL}\\) di soluzione \\({{c}}\\ \\mathrm{M}\\) in un matraccio tarato?",
+   "explanation": "Servono \\({{c}}\\cdot{{V/1000}}\\) moli, cioè \\({{risposta|2}}\\ \\mathrm{g}\\); il soluto si scioglie in poca acqua e si porta a volume fino alla tacca.",
+   "format": "\\({{valore|2}}\\ \\mathrm{g}\\)",
+   "distractors": [
+    {
+     "value": "c*V*M",
+     "why": "Il volume va in litri."
+    },
+    {
+     "value": "c*V/1000",
+     "why": "Quelle sono le moli; servono i grammi."
+    },
+    {
+     "value": "c*M",
+     "why": "Quella è la massa per un litro di soluzione."
+    },
+    {
+     "value": "c*V/1000/M",
+     "why": "Le moli si moltiplicano per la massa molare."
+    }
+   ]
+  },
+  {
+   "id": "pc12-diluizione",
+   "topic": "diluizione",
+   "concepts": [
+    "diluizione"
+   ],
+   "difficulty": "base",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "c1",
+     "from": 1,
+     "to": 18
+    },
+    {
+     "name": "c2",
+     "from": 0.05,
+     "to": 0.9,
+     "step": 0.05
+    },
+    {
+     "name": "V2",
+     "values": [
+      100,
+      250,
+      500,
+      1000
+     ]
+    }
+   ],
+   "guards": [
+    "abs(c1)"
+   ],
+   "answer": "c2*V2/c1",
+   "check": "risposta*c1-c2*V2",
+   "prompt": "Quanti millilitri di una soluzione \\({{c1}}\\ \\mathrm{M}\\) servono per preparare \\({{V2}}\\ \\mathrm{mL}\\) di soluzione \\({{c2}}\\ \\mathrm{M}\\)?",
+   "explanation": "Le moli di soluto restano le stesse: \\(c_1V_1=c_2V_2\\), e \\(V_1={{c2}}\\cdot{{V2}}/{{c1}}\\simeq{{risposta|1}}\\ \\mathrm{mL}\\).",
+   "format": "\\({{valore|1}}\\ \\mathrm{mL}\\)",
+   "distractors": [
+    {
+     "value": "c1*V2/c2",
+     "why": "Il rapporto delle concentrazioni è rovesciato."
+    },
+    {
+     "value": "V2-c2*V2/c1",
+     "why": "Quella è l’acqua da aggiungere; si chiede il volume della soluzione concentrata."
+    },
+    {
+     "value": "c2*V2",
+     "why": "Il prodotto va diviso per la concentrazione iniziale."
+    },
+    {
+     "value": "c2/c1",
+     "why": "Il rapporto delle concentrazioni va moltiplicato per il volume finale."
+    }
+   ]
+  },
+  {
+   "id": "pc12-serie",
+   "topic": "diluizioni in serie",
+   "concepts": [
+    "diluizione"
+   ],
+   "difficulty": "alta",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "f",
+     "values": [
+      2,
+      4,
+      5,
+      10
+     ]
+    },
+    {
+     "name": "n",
+     "from": 2,
+     "to": 5
+    },
+    {
+     "name": "ctx",
+     "from": 1,
+     "to": 2
+    }
+   ],
+   "guards": [
+    "abs(ctx)"
+   ],
+   "answer": "pow(f,n)",
+   "check": "risposta-pow(f,n)",
+   "prompt": "Una soluzione (esempio \\({{ctx}}\\)) viene diluita \\({{n}}\\) volte di seguito, ogni volta di un fattore \\({{f}}\\). Di quale fattore complessivo si è ridotta la concentrazione?",
+   "explanation": "Ogni diluizione divide di nuovo la concentrazione: dopo \\({{n}}\\) passaggi il fattore è \\({{f}}^{{{n}}}={{risposta}}\\), e la concentrazione vale \\(c_0/f^n\\).",
+   "avanzato": true,
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "f*n",
+     "why": "I fattori si moltiplicano a ogni passaggio: \\(f^n\\)."
+    },
+    {
+     "value": "f",
+     "why": "Ogni diluizione divide di nuovo."
+    },
+    {
+     "value": "pow(f,n-1)",
+     "why": "Le diluizioni sono \\(n\\), tutte dello stesso fattore."
+    },
+    {
+     "value": "pow(f,n+1)",
+     "why": "Le diluizioni sono \\(n\\), tutte dello stesso fattore."
+    }
+   ]
+  },
+  {
+   "id": "pc12-reazioni",
+   "topic": "reazioni in soluzione",
+   "concepts": [
+    "reazioni in soluzione e stechiometria"
+   ],
+   "difficulty": "media",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "cA",
+     "from": 0.05,
+     "to": 0.2,
+     "step": 0.01
+    },
+    {
+     "name": "VA",
+     "from": 5,
+     "to": 30,
+     "step": 0.5
+    },
+    {
+     "name": "Vs",
+     "values": [
+      10,
+      20,
+      25,
+      50
+     ]
+    }
+   ],
+   "guards": [
+    "abs(cA)"
+   ],
+   "answer": "cA*VA/Vs",
+   "check": "risposta*Vs-cA*VA",
+   "prompt": "Per far precipitare tutto il cloruro di \\({{Vs}}\\ \\mathrm{mL}\\) di un campione, secondo \\(\\mathrm{Ag^+}+\\mathrm{Cl^-}\\to\\mathrm{AgCl}\\), servono \\({{VA}}\\ \\mathrm{mL}\\) di nitrato d’argento \\({{cA}}\\ \\mathrm{M}\\). Quale concentrazione di cloruro ha il campione?",
+   "explanation": "Gli ioni reagiscono uno a uno: le moli di cloruro sono \\({{cA}}\\cdot{{VA}}\\ \\mathrm{mmol}\\), divise per \\({{Vs}}\\ \\mathrm{mL}\\) danno \\({{risposta|3}}\\ \\mathrm{M}\\).",
+   "format": "\\({{valore|3}}\\ \\mathrm{M}\\)",
+   "distractors": [
+    {
+     "value": "cA*Vs/VA",
+     "why": "Il rapporto dei volumi è rovesciato."
+    },
+    {
+     "value": "cA",
+     "why": "I volumi delle due soluzioni sono diversi."
+    },
+    {
+     "value": "cA*VA",
+     "why": "Quelle sono le millimoli; vanno divise per il volume del campione."
+    },
+    {
+     "value": "2*cA*VA/Vs",
+     "why": "Argento e cloruro reagiscono uno a uno."
+    }
+   ]
+  },
+  {
+   "id": "pc12-percentuale",
+   "topic": "percentuali in massa",
+   "concepts": [
+    "percentuali in massa e in volume"
+   ],
+   "difficulty": "media",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "p",
+     "from": 10,
+     "to": 98,
+     "step": 1
+    },
+    {
+     "name": "rho",
+     "from": 1.05,
+     "to": 1.84,
+     "step": 0.01
+    },
+    {
+     "name": "M",
+     "values": [
+      36.46,
+      98.08,
+      63.01,
+      60.05,
+      17.03
+     ]
+    }
+   ],
+   "guards": [
+    "abs(p)"
+   ],
+   "answer": "p/100*rho*1000/M",
+   "check": "risposta*M-p/100*rho*1000",
+   "prompt": "Una soluzione al \\({{p}}\\%\\) in massa ha densità \\({{rho}}\\ \\mathrm{g/mL}\\), e il soluto ha massa molare \\({{M}}\\ \\mathrm{g/mol}\\). Quanto vale la molarità?",
+   "explanation": "Un litro pesa \\({{rho*1000}}\\ \\mathrm{g}\\) e contiene \\({{p/100*rho*1000}}\\ \\mathrm{g}\\) di soluto, cioè \\({{risposta|2}}\\) moli: la soluzione è \\({{risposta|2}}\\ \\mathrm{M}\\).",
+   "format": "\\({{valore|2}}\\ \\mathrm{M}\\)",
+   "distractors": [
+    {
+     "value": "p*10/M",
+     "why": "Per passare dalla massa al volume serve la densità."
+    },
+    {
+     "value": "p/100*rho/M",
+     "why": "Un litro di soluzione pesa mille volte la densità in grammi al millilitro."
+    },
+    {
+     "value": "p*rho*1000/M",
+     "why": "La percentuale va divisa per cento."
+    },
+    {
+     "value": "p/100*1000/(rho*M)",
+     "why": "La densità moltiplica il volume per dare la massa."
+    }
+   ]
+  },
+  {
+   "id": "pc12-volume",
+   "topic": "percentuali in volume e massa su volume",
+   "concepts": [
+    "percentuali in massa e in volume"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "p",
+     "from": 0.5,
+     "to": 15,
+     "step": 0.5
+    },
+    {
+     "name": "V",
+     "values": [
+      100,
+      250,
+      330,
+      500,
+      750,
+      1000
+     ]
+    }
+   ],
+   "guards": [
+    "abs(p)"
+   ],
+   "answer": "p*V/100",
+   "check": "risposta*100-p*V",
+   "prompt": "Una soluzione è al \\({{p}}\\%\\) in volume. Quanti millilitri di soluto contengono \\({{V}}\\ \\mathrm{mL}\\) di soluzione?",
+   "explanation": "La percentuale in volume dà i millilitri di soluto in cento millilitri di soluzione: \\({{p}}\\cdot{{V}}/100={{risposta}}\\ \\mathrm{mL}\\).",
+   "format": "\\({{valore}}\\ \\mathrm{mL}\\)",
+   "distractors": [
+    {
+     "value": "p*V",
+     "why": "La percentuale va divisa per cento."
+    },
+    {
+     "value": "p",
+     "why": "Quelli sono i millilitri in cento millilitri di soluzione."
+    },
+    {
+     "value": "V-p*V/100",
+     "why": "Quello è il volume del resto della soluzione."
+    },
+    {
+     "value": "p*V/1000",
+     "why": "La percentuale si riferisce a cento millilitri."
+    }
+   ]
+  },
+  {
+   "id": "pc12-ppm",
+   "topic": "parti per milione",
+   "concepts": [
+    "parti per milione e per miliardo"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "x",
+     "from": 0.5,
+     "to": 50,
+     "step": 0.5
+    },
+    {
+     "name": "V",
+     "from": 1,
+     "to": 20
+    }
+   ],
+   "guards": [
+    "abs(x)"
+   ],
+   "answer": "x*V",
+   "check": "risposta-x*V",
+   "prompt": "Un’acqua contiene \\({{x}}\\ \\mathrm{ppm}\\) di nitrati. Quanti milligrammi di nitrati ci sono in \\({{V}}\\ \\mathrm{L}\\)?",
+   "explanation": "Per le soluzioni acquose diluite una parte per milione vale un milligrammo al litro: \\({{x}}\\cdot{{V}}={{risposta}}\\ \\mathrm{mg}\\).",
+   "format": "\\({{valore}}\\ \\mathrm{mg}\\)",
+   "distractors": [
+    {
+     "value": "x*V*10",
+     "why": "Una parte per milione corrisponde a un milligrammo al litro."
+    },
+    {
+     "value": "x*V*1000",
+     "why": "Mille volte tanto sarebbero microgrammi."
+    },
+    {
+     "value": "x+V",
+     "why": "I milligrammi al litro si moltiplicano per i litri."
+    },
+    {
+     "value": "x",
+     "why": "Quelli sono i milligrammi in un solo litro."
+    }
+   ]
+  },
+  {
+   "id": "pc12-molalita",
+   "topic": "molalità",
+   "concepts": [
+    "frazione molare e molalità"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "mg",
+     "from": 1,
+     "to": 50
+    },
+    {
+     "name": "M",
+     "values": [
+      58.44,
+      74.55,
+      101.1,
+      84.01,
+      142.04,
+      110.98,
+      40.0,
+      180.16
+     ]
+    },
+    {
+     "name": "ms",
+     "from": 100,
+     "to": 1000,
+     "step": 50
+    }
+   ],
+   "guards": [
+    "abs(mg)"
+   ],
+   "answer": "mg/M/(ms/1000)",
+   "check": "risposta*M*ms/1000-mg",
+   "prompt": "Si sciolgono \\({{mg}}\\ \\mathrm{g}\\) di un soluto di massa molare \\({{M}}\\ \\mathrm{g/mol}\\) in \\({{ms}}\\ \\mathrm{g}\\) di acqua. Quanto vale la molalità?",
+   "explanation": "La molalità è la quantità di soluto per chilogrammo di solvente: \\(({{mg}}/{{M}})/{{ms/1000}}\\simeq{{risposta|3}}\\ \\mathrm{mol/kg}\\).",
+   "format": "\\({{valore|3}}\\ \\mathrm{mol/kg}\\)",
+   "distractors": [
+    {
+     "value": "mg/M/((ms+mg)/1000)",
+     "why": "Al denominatore va la massa del solo solvente."
+    },
+    {
+     "value": "mg/M/ms",
+     "why": "La massa del solvente va in chilogrammi."
+    },
+    {
+     "value": "mg/(ms/1000)",
+     "why": "Al numeratore vanno le moli di soluto."
+    },
+    {
+     "value": "mg/M*(ms/1000)",
+     "why": "Le moli si dividono per la massa del solvente."
+    }
+   ]
+  },
+  {
+   "id": "pc12-frazione",
+   "topic": "frazione molare",
+   "concepts": [
+    "frazione molare e molalità"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "n1",
+     "from": 0.1,
+     "to": 2.0,
+     "step": 0.1
+    },
+    {
+     "name": "mw",
+     "from": 50,
+     "to": 500,
+     "step": 50
+    }
+   ],
+   "guards": [
+    "abs(n1)"
+   ],
+   "answer": "n1/(n1+mw/18.02)",
+   "check": "risposta*(n1+mw/18.02)-n1",
+   "prompt": "Una soluzione contiene \\({{n1}}\\ \\mathrm{mol}\\) di soluto in \\({{mw}}\\ \\mathrm{g}\\) di acqua, di massa molare \\(18{,}02\\ \\mathrm{g/mol}\\). Quanto vale la frazione molare del soluto?",
+   "explanation": "Le moli di acqua sono \\({{mw}}/18{,}02\\); la frazione molare è il rapporto fra le moli di soluto e le moli totali: \\({{risposta|3}}\\).",
+   "format": "\\({{valore|3}}\\)",
+   "distractors": [
+    {
+     "value": "n1/(mw/18.02)",
+     "why": "Al denominatore vanno le moli totali, comprese quelle del soluto."
+    },
+    {
+     "value": "n1/(n1+mw)",
+     "why": "L’acqua va contata in moli."
+    },
+    {
+     "value": "(mw/18.02)/(n1+mw/18.02)",
+     "why": "Quella è la frazione molare dell’acqua."
+    },
+    {
+     "value": "n1/(mw/1000)",
+     "why": "Quella è la molalità."
+    }
+   ]
+  },
+  {
+   "id": "pc12-satura",
+   "topic": "solubilità e soluzioni sature",
+   "concepts": [
+    "solubilità e soluzioni sature"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "S",
+     "from": 10,
+     "to": 60,
+     "step": 2
+    },
+    {
+     "name": "W",
+     "from": 50,
+     "to": 300,
+     "step": 50
+    },
+    {
+     "name": "extra",
+     "from": 5,
+     "to": 40,
+     "step": 5
+    }
+   ],
+   "guards": [
+    "abs(S)"
+   ],
+   "answer": "extra",
+   "check": "risposta-extra",
+   "prompt": "La solubilità di un sale è di \\({{S}}\\ \\mathrm{g}\\) in \\(100\\ \\mathrm{g}\\) di acqua. In \\({{W}}\\ \\mathrm{g}\\) di acqua se ne aggiungono \\({{S*W/100+extra}}\\ \\mathrm{g}\\) e si mescola a lungo. Quanti grammi restano sul fondo?",
+   "explanation": "L’acqua ne scioglie al massimo \\({{S}}\\cdot{{W}}/100={{S*W/100}}\\ \\mathrm{g}\\); il resto, \\({{risposta}}\\ \\mathrm{g}\\), resta sul fondo in equilibrio con la soluzione satura.",
+   "format": "\\({{valore}}\\ \\mathrm{g}\\)",
+   "distractors": [
+    {
+     "value": "S*W/100+extra-S",
+     "why": "La solubilità si riferisce a cento grammi di acqua: va scalata sulla massa usata."
+    },
+    {
+     "value": "S*W/100",
+     "why": "Quella è la massa disciolta."
+    },
+    {
+     "value": "0",
+     "why": "Si è aggiunto più sale di quanto l’acqua possa sciogliere."
+    },
+    {
+     "value": "S*W/100+extra",
+     "why": "Quella è tutta la massa aggiunta."
+    }
+   ]
+  },
+  {
+   "id": "pc12-cristallizzazione",
+   "topic": "curve di solubilità e temperatura",
+   "concepts": [
+    "curve di solubilità e temperatura"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "S1",
+     "from": 100,
+     "to": 240,
+     "step": 5
+    },
+    {
+     "name": "S2",
+     "from": 13,
+     "to": 60,
+     "step": 1
+    },
+    {
+     "name": "W",
+     "from": 50,
+     "to": 500,
+     "step": 50
+    }
+   ],
+   "guards": [
+    "abs(S1)"
+   ],
+   "answer": "(S1-S2)*W/100",
+   "check": "risposta*100-(S1-S2)*W",
+   "prompt": "Il nitrato di potassio ha solubilità di \\({{S1}}\\ \\mathrm{g}\\) per \\(100\\ \\mathrm{g}\\) di acqua a caldo e di \\({{S2}}\\ \\mathrm{g}\\) a freddo. Una soluzione satura a caldo, con \\({{W}}\\ \\mathrm{g}\\) di acqua, viene raffreddata. Quanti grammi di sale cristallizzano?",
+   "explanation": "Ogni cento grammi di acqua trattengono a freddo \\({{S2}}\\ \\mathrm{g}\\) invece di \\({{S1}}\\): cristallizzano \\(({{S1}}-{{S2}})\\cdot{{W}}/100={{risposta}}\\ \\mathrm{g}\\).",
+   "format": "\\({{valore}}\\ \\mathrm{g}\\)",
+   "distractors": [
+    {
+     "value": "S1-S2",
+     "why": "Le solubilità si riferiscono a cento grammi di acqua: vanno scalate sulla massa usata."
+    },
+    {
+     "value": "S1*W/100",
+     "why": "Quello è tutto il sale disciolto a caldo; una parte resta in soluzione."
+    },
+    {
+     "value": "S2*W/100",
+     "why": "Quello è il sale che resta disciolto a freddo."
+    },
+    {
+     "value": "(S1+S2)*W/100",
+     "why": "Cristallizza la differenza fra le due quantità disciolte."
+    }
+   ]
+  },
+  {
+   "id": "pc12-soprassatura",
+   "topic": "soluzioni soprassature",
+   "concepts": [
+    "soluzioni soprassature e cristallizzazione"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "t",
+     "from": 15,
+     "to": 30
+    },
+    {
+     "name": "ctx",
+     "from": 1,
+     "to": 3
+    }
+   ],
+   "guards": [
+    "abs(t)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Uno scaldamani contiene una soluzione soprassatura di acetato di sodio a \\({{t}}\\ ^\\circ\\mathrm{C}\\) (esempio \\({{ctx}}\\)). Piegando una lamina metallica si liberano minuscoli cristalli. Che cosa accade?",
+   "explanation": "La soluzione soprassatura è instabile: i cristallini fanno da nuclei, la cristallizzazione si propaga in tutto il sacchetto e libera calore.",
+   "choices": [
+    {
+     "text": "il sale cristallizza in pochi secondi e libera calore",
+     "correct": true
+    },
+    {
+     "text": "i cristallini si sciolgono e la soluzione si raffredda",
+     "why": "In una soluzione soprassatura un cristallo cresce invece di sciogliersi."
+    },
+    {
+     "text": "nulla, perché la soluzione è satura",
+     "why": "La soluzione contiene più soluto di quella satura, ed è instabile."
+    },
+    {
+     "text": "il sale cristallizza assorbendo calore",
+     "why": "La cristallizzazione dell’acetato di sodio libera calore."
+    },
+    {
+     "text": "l’acqua evapora di colpo",
+     "why": "Il fenomeno riguarda il sale disciolto."
+    }
+   ]
+  },
+  {
+   "id": "pc12-henry",
+   "topic": "legge di Henry",
+   "concepts": [
+    "solubilità dei gas e legge di Henry"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "kH",
+     "values": [
+      1.2e-05,
+      0.00034
+     ]
+    },
+    {
+     "name": "P",
+     "from": 5,
+     "to": 400,
+     "step": 5
+    }
+   ],
+   "guards": [
+    "abs(P)"
+   ],
+   "answer": "kH*P*1000",
+   "check": "risposta-kH*P*1000",
+   "prompt": "Un gas ha costante di Henry in acqua \\(k_\\mathrm H={{kH*1e5}}\\cdot10^{-5}\\ \\mathrm{mol/(m^3\\,Pa)}\\). Quale concentrazione raggiunge se la sua pressione parziale sopra l’acqua vale \\({{P}}\\ \\mathrm{kPa}\\)?",
+   "explanation": "La concentrazione è proporzionale alla pressione parziale, in pascal: \\(c=k_\\mathrm H P\\simeq{{risposta|3}}\\ \\mathrm{mol/m^3}\\).",
+   "format": "\\({{valore|3}}\\ \\mathrm{mol/m^3}\\)",
+   "distractors": [
+    {
+     "value": "kH*P",
+     "why": "La pressione va in pascal: un kilopascal vale mille pascal."
+    },
+    {
+     "value": "kH*P*1000*2",
+     "why": "La concentrazione è \\(k_\\mathrm H\\) per la pressione, senza fattori."
+    },
+    {
+     "value": "kH*P*100",
+     "why": "Un kilopascal vale mille pascal."
+    },
+    {
+     "value": "kH*P*1000/2",
+     "why": "La concentrazione è \\(k_\\mathrm H\\) per la pressione, senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pc12-gas-temperatura",
+   "topic": "solubilità dei gas e temperatura",
+   "concepts": [
+    "solubilità dei gas e legge di Henry"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "t1",
+     "from": 5,
+     "to": 15
+    },
+    {
+     "name": "dt",
+     "from": 10,
+     "to": 25
+    }
+   ],
+   "guards": [
+    "abs(dt)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "L’acqua di un lago passa d’estate da \\({{t1}}\\ ^\\circ\\mathrm{C}\\) a \\({{t1+dt}}\\ ^\\circ\\mathrm{C}\\), restando in equilibrio con l’aria. Che cosa accade all’ossigeno disciolto?",
+   "explanation": "Quasi tutti i gas sono meno solubili a temperatura più alta: le molecole disciolte, con più energia, sfuggono più facilmente dal liquido, e i pesci che ne hanno più bisogno ne soffrono.",
+   "choices": [
+    {
+     "text": "diminuisce, perché i gas sono meno solubili a caldo",
+     "correct": true
+    },
+    {
+     "text": "aumenta, come la solubilità di quasi tutti i solidi",
+     "why": "I gas si comportano al contrario dei solidi."
+    },
+    {
+     "text": "resta uguale, perché la pressione dell’ossigeno non cambia",
+     "why": "A pressione costante conta anche la temperatura."
+    },
+    {
+     "text": "aumenta, perché l’acqua calda evapora",
+     "why": "L’evaporazione non aggiunge ossigeno disciolto."
+    },
+    {
+     "text": "si annulla appena l’acqua supera i venti gradi",
+     "why": "La solubilità diminuisce gradualmente."
+    }
+   ]
+  },
+  {
+   "id": "pc12-ordini",
+   "topic": "ordini di grandezza",
+   "concepts": [
+    "ordini di grandezza",
+    "diluizione"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "c0",
+     "values": [
+      0.1,
+      0.5,
+      1,
+      2,
+      5
+     ]
+    },
+    {
+     "name": "f",
+     "values": [
+      10,
+      100
+     ]
+    },
+    {
+     "name": "n",
+     "from": 1,
+     "to": 12
+    }
+   ],
+   "guards": [
+    "min(1,max(0,c0*6.02e23/pow(f,n)-1))"
+   ],
+   "answer": "floor(log10(c0*6.02e23/pow(f,n)))",
+   "check": "risposta-floor(log10(c0*6.02e23/pow(f,n)))",
+   "prompt": "Una soluzione \\({{c0}}\\ \\mathrm{M}\\) viene diluita \\({{n}}\\) volte di seguito di un fattore \\({{f}}\\). Qual è l’ordine di grandezza del numero di molecole di soluto in un litro della soluzione finale?",
+   "explanation": "La concentrazione finale è \\({{c0}}/{{f}}^{{{n}}}\\ \\mathrm{M}\\); per la costante di Avogadro dà circa \\(10^{{{risposta}}}\\) molecole al litro.",
+   "format": "\\(10^{{{valore}}}\\)",
+   "distractors": [
+    {
+     "value": "floor(log10(c0*6.02e23/pow(f,n)))+1",
+     "why": "Il conto va rifatto con la concentrazione finale."
+    },
+    {
+     "value": "floor(log10(c0*6.02e23/pow(f,n)))-1",
+     "why": "Il conto va rifatto con la concentrazione finale."
+    },
+    {
+     "value": "floor(log10(c0*6.02e23/(f*n)))",
+     "why": "Le diluizioni si moltiplicano: \\(f^n\\)."
+    },
+    {
+     "value": "floor(log10(c0*6.02e23))",
+     "why": "Quello è il numero prima delle diluizioni."
+    }
+   ]
+  }
+ ]
+}

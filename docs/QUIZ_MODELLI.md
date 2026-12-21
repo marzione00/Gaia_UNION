@@ -4,11 +4,35 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 1084 su 66 unità delle 125 con moduli, per una riserva di 9.183.011 quesiti concreti. I concetti coperti sono 1098 dei 1098 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 1564 su 90 unità delle 125 con moduli, per una riserva di 10.814.635 quesiti concreti. I concetti coperti sono 1541 dei 1541 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
 | chemistry-01 | 17 | 3893 | 20 | 20 | nessuno |
+| chemistry-02 | 22 | 39.776 | 20 | 20 | nessuno |
+| chemistry-03 | 18 | 1776 | 18 | 18 | nessuno |
+| chemistry-04 | 23 | 1232 | 23 | 23 | nessuno |
+| chemistry-05 | 21 | 1619 | 21 | 21 | nessuno |
+| chemistry-06 | 17 | 30.516 | 18 | 18 | nessuno |
+| chemistry-07 | 20 | 54.958 | 16 | 16 | nessuno |
+| chemistry-08 | 17 | 979 | 17 | 17 | nessuno |
+| chemistry-09 | 21 | 1950 | 15 | 15 | nessuno |
+| chemistry-10 | 19 | 87.086 | 16 | 16 | nessuno |
+| chemistry-11 | 22 | 7677 | 16 | 16 | nessuno |
+| chemistry-12 | 20 | 70.669 | 15 | 15 | nessuno |
+| chemistry-13 | 17 | 2781 | 14 | 14 | nessuno |
+| chemistry-14 | 15 | 152.980 | 13 | 13 | nessuno |
+| chemistry-15 | 17 | 69.555 | 13 | 13 | nessuno |
+| chemistry-16 | 16 | 1.038.368 | 15 | 15 | nessuno |
+| chemistry-17 | 19 | 15.521 | 16 | 16 | nessuno |
+| chemistry-18 | 18 | 10.108 | 16 | 16 | nessuno |
+| chemistry-19 | 21 | 26.134 | 23 | 23 | nessuno |
+| chemistry-20 | 19 | 4243 | 23 | 23 | nessuno |
+| chemistry-21 | 22 | 1662 | 20 | 20 | nessuno |
+| chemistry-22 | 20 | 3256 | 22 | 22 | nessuno |
+| chemistry-23 | 22 | 4919 | 25 | 25 | nessuno |
+| chemistry-24 | 28 | 2229 | 25 | 25 | nessuno |
+| chemistry-25 | 26 | 1630 | 23 | 23 | nessuno |
 | math-a | 18 | 65.328 | 19 | 19 | nessuno |
 | math-b | 17 | 58.385 | 19 | 19 | nessuno |
 | math-c01 | 18 | 52.215 | 21 | 21 | nessuno |
@@ -98,6 +122,654 @@ Finora i modelli sono 1084 su 66 unità delle 125 con moduli, per una riserva di
 | `pc01-stati-aggregazione` | stati di aggregazione | base | 90 | 661 | stati di aggregazione; proprietà fisiche e chimiche |
 
 Difficoltà: 4 base, 11 media, 2 alta.
+
+## chemistry-02
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pc02-lavoisier` | conservazione della massa | base | 80 | 1501 | leggi ponderali |
+| `pc02-proporzioni-definite` | composizione costante | base | 90 | 833 | leggi ponderali |
+| `pc02-proporzioni-multiple` | legge delle proporzioni multiple | media | 120 | 336 | legge delle proporzioni multiple |
+| `pc02-dalton` | postulati di Dalton | media | 90 | 320 | teoria atomica di Dalton; isotopi |
+| `pc02-millikan` | carica elementare | base | 80 | 224 | scoperta dell'elettrone |
+| `pc02-rutherford` | modello nucleare | base | 90 | 27 | modello nucleare; dimensioni dell'atomo e del nucleo |
+| `pc02-raggi` | atomo e nucleo a confronto | media | 100 | 47 | dimensioni dell'atomo e del nucleo; modello nucleare |
+| `pc02-particelle` | protoni, neutroni ed elettroni | base | 70 | 915 | protoni, neutroni ed elettroni; numero atomico e numero di massa |
+| `pc02-neutroni` | numero di neutroni | base | 60 | 4305 | numero atomico e numero di massa |
+| `pc02-notazione` | notazione dei nuclidi | base | 70 | 446 | notazione dei nuclidi |
+| `pc02-isotopi` | isotopi di un elemento | media | 80 | 13.339 | isotopi; numero atomico e numero di massa |
+| `pc02-ioni` | ioni | base | 70 | 5724 | ioni; protoni, neutroni ed elettroni |
+| `pc02-uma` | unità di massa atomica | media | 90 | 119 | unità di massa atomica |
+| `pc02-spettrometria` | spettrometria di massa | media | 90 | 59 | spettrometria di massa |
+| `pc02-abbondanza` | abbondanza isotopica | base | 80 | 158 | abbondanza isotopica; isotopi |
+| `pc02-massa-media` | massa atomica media | media | 110 | 480 | massa atomica media; abbondanza isotopica |
+| `pc02-difetto` | difetto di massa ed energia di legame | alta | 120 | 150 | difetto di massa ed energia di legame |
+| `pc02-decadimento-z` | decadimenti alfa e beta | media | 110 | 4914 | radioattività e decadimenti |
+| `pc02-decadimento-a` | decadimenti e numero di massa | media | 100 | 4563 | radioattività e decadimenti |
+| `pc02-dimezzamento` | tempo di dimezzamento | media | 110 | 454 | tempo di dimezzamento |
+| `pc02-delta` | frazionamento isotopico | alta | 120 | 120 | frazionamento isotopico |
+| `pc02-traccianti` | isotopi come traccianti | alta | 120 | 742 | isotopi come traccianti |
+
+Difficoltà: 9 base, 10 media, 3 alta.
+
+## chemistry-03
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pc03-contare-pesando` | contare pesando | base | 70 | 114 | contare pesando |
+| `pc03-particelle` | dalle moli alle particelle | base | 80 | 32 | costante di Avogadro; conversioni fra massa, moli e particelle |
+| `pc03-moli-da-particelle` | dalle particelle alle moli | base | 80 | 30 | quantità di sostanza; costante di Avogadro |
+| `pc03-definizione-2019` | ridefinizione della mole | media | 80 | 30 | la mole come unità del Sistema internazionale; ridefinizione del 2019 |
+| `pc03-moli-da-massa` | quantità di sostanza da una massa | base | 80 | 161 | quantità di sostanza; massa molare |
+| `pc03-massa-molare` | massa molare da una formula | base | 90 | 631 | massa molare |
+| `pc03-atomi-idrogeno` | atomi di un elemento in una massa | media | 110 | 128 | conversioni fra massa, moli e particelle; massa molare |
+| `pc03-volume-molare` | volume molare dei gas | base | 80 | 53 | volume molare dei gas |
+| `pc03-legge-avogadro` | legge di Avogadro | base | 80 | 81 | legge di Avogadro |
+| `pc03-percentuale` | composizione percentuale | base | 80 | 67 | composizione percentuale |
+| `pc03-formula-minima` | formula minima | media | 120 | 102 | formula minima |
+| `pc03-formula-molecolare` | formula molecolare | media | 100 | 69 | formula molecolare; formula minima |
+| `pc03-combustione` | analisi per combustione | alta | 130 | 52 | analisi elementare per combustione |
+| `pc03-idrati` | idrati e acqua di cristallizzazione | alta | 130 | 50 | idrati e acqua di cristallizzazione |
+| `pc03-rapporti-molari` | rapporti molari | media | 100 | 48 | rapporti molari nelle reazioni |
+| `pc03-faraday` | moli di elettroni | alta | 130 | 50 | moli di elettroni e costante di Faraday |
+| `pc03-cifre` | cifre significative | media | 80 | 36 | cifre significative nei calcoli molari |
+| `pc03-ordini` | ordini di grandezza | alta | 110 | 42 | ordini di grandezza; costante di Avogadro |
+
+Difficoltà: 8 base, 6 media, 4 alta.
+
+## chemistry-04
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pc04-frequenza` | frequenza della luce | base | 80 | 64 | luce come onda elettromagnetica; lunghezza d'onda, frequenza e numero d'onda |
+| `pc04-numero-onda` | numero d'onda | media | 90 | 54 | lunghezza d'onda, frequenza e numero d'onda |
+| `pc04-spettro` | spettro elettromagnetico | media | 90 | 26 | spettro elettromagnetico; fotoni ed energia di Planck |
+| `pc04-spettri` | spettri di emissione e di assorbimento | base | 70 | 95 | spettri continui, di emissione e di assorbimento |
+| `pc04-transizioni` | transizioni nell’atomo di idrogeno | media | 120 | 28 | formula di Rydberg e serie dell'idrogeno; livelli energetici e transizioni |
+| `pc04-wien` | radiazione del corpo nero | media | 90 | 66 | radiazione del corpo nero e legge di Wien |
+| `pc04-planck` | energia di un fotone | base | 80 | 66 | fotoni ed energia di Planck |
+| `pc04-fotoelettrico` | effetto fotoelettrico | media | 100 | 53 | effetto fotoelettrico |
+| `pc04-mole-fotoni` | energia di una mole di fotoni | media | 100 | 60 | energia di una mole di fotoni |
+| `pc04-bohr` | modello di Bohr | base | 80 | 48 | modello di Bohr |
+| `pc04-ionizzazione` | energia di ionizzazione | media | 100 | 36 | energia di ionizzazione |
+| `pc04-de-broglie` | lunghezza d’onda di de Broglie | media | 110 | 33 | lunghezza d'onda di de Broglie |
+| `pc04-indeterminazione` | principio di indeterminazione | media | 80 | 60 | principio di indeterminazione |
+| `pc04-densita-probabilita` | densità di probabilità | media | 80 | 60 | funzione d'onda e densità di probabilità |
+| `pc04-scatola` | particella in una scatola | alta | 100 | 42 | particella in una scatola |
+| `pc04-orbitali-guscio` | numeri quantici e orbitali | base | 70 | 50 | numeri quantici |
+| `pc04-elettroni-sottolivello` | sottolivelli ed elettroni | base | 70 | 69 | numeri quantici; spin e principio di esclusione |
+| `pc04-spin` | spin e principio di esclusione | media | 80 | 36 | spin e principio di esclusione |
+| `pc04-nodi` | nodi degli orbitali | media | 90 | 36 | forma e nodi degli orbitali |
+| `pc04-infrarosso` | livelli vibrazionali | alta | 100 | 30 | livelli vibrazionali e spettroscopia infrarossa |
+| `pc04-lambert-beer` | legge di Lambert-Beer | alta | 120 | 100 | spettroscopia di assorbimento e legge di Lambert-Beer |
+| `pc04-fiamma` | saggi alla fiamma | media | 90 | 50 | saggi alla fiamma; fotoni ed energia di Planck |
+| `pc04-ordini` | ordini di grandezza | alta | 110 | 70 | ordini di grandezza; fotoni ed energia di Planck |
+
+Difficoltà: 6 base, 13 media, 4 alta.
+
+## chemistry-05
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pc05-mendeleev` | previsioni di Mendeleev | media | 100 | 377 | legge periodica e storia della tavola |
+| `pc05-moseley` | legge di Moseley | alta | 120 | 42 | numero atomico e legge di Moseley |
+| `pc05-periodo` | periodi, gruppi e blocchi | base | 70 | 28 | periodi, gruppi e blocchi |
+| `pc05-slater` | carica nucleare efficace | alta | 140 | 39 | carica nucleare efficace e regole di Slater; approssimazione orbitale; schermo e penetrazione |
+| `pc05-penetrazione` | schermo e penetrazione | media | 90 | 200 | schermo e penetrazione; approssimazione orbitale |
+| `pc05-madelung` | regola di Madelung | media | 90 | 40 | principio di Aufbau e regola di Madelung |
+| `pc05-hund` | regola di Hund | media | 90 | 54 | regola di Hund |
+| `pc05-magnetismo` | paramagnetismo e diamagnetismo | media | 90 | 54 | paramagnetismo e diamagnetismo; regola di Hund |
+| `pc05-configurazione` | configurazioni elettroniche | base | 90 | 54 | configurazioni elettroniche degli atomi |
+| `pc05-ioni-d` | configurazioni degli ioni | alta | 110 | 27 | configurazioni degli ioni |
+| `pc05-raggio` | raggio atomico | base | 80 | 42 | raggio atomico |
+| `pc05-isoelettronici` | serie isoelettroniche | media | 90 | 36 | raggio ionico e serie isoelettroniche |
+| `pc05-raggio-ionico` | raggio ionico | media | 90 | 63 | raggio ionico e serie isoelettroniche |
+| `pc05-lantanoidi` | contrazione dei lantanoidi | alta | 90 | 84 | contrazione dei lantanoidi |
+| `pc05-ionizzazione-gruppo` | energia di ionizzazione | base | 80 | 30 | energia di ionizzazione |
+| `pc05-ionizzazioni-successive` | energie di ionizzazione successive | media | 110 | 135 | energie di ionizzazione successive |
+| `pc05-affinita` | affinità elettronica | base | 80 | 36 | affinità elettronica |
+| `pc05-elettronegativita` | elettronegatività | base | 80 | 76 | elettronegatività |
+| `pc05-ossidi-basici` | carattere metallico e ossidi | base | 80 | 40 | carattere metallico e ossidi |
+| `pc05-diagonale` | relazione diagonale | media | 80 | 93 | relazione diagonale |
+| `pc05-ordini` | ordini di grandezza | media | 90 | 69 | ordini di grandezza; raggio atomico |
+
+Difficoltà: 7 base, 10 media, 4 alta.
+
+## chemistry-06
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pc06-lewis` | simboli di Lewis | base | 70 | 39 | elettroni di valenza e simboli di Lewis |
+| `pc06-ottetto` | regola dell’ottetto | base | 70 | 20 | regola dell'ottetto |
+| `pc06-ioni` | ioni degli elementi rappresentativi | base | 70 | 48 | ioni degli elementi rappresentativi |
+| `pc06-poliatomici` | ioni poliatomici | base | 80 | 33 | ioni poliatomici |
+| `pc06-formule` | formule dei composti ionici | media | 100 | 32 | formule e nomi dei composti ionici; ioni poliatomici |
+| `pc06-coulomb` | legge di Coulomb | media | 90 | 23 | legge di Coulomb |
+| `pc06-cella` | cella elementare | media | 100 | 120 | reticolo cristallino e cella elementare |
+| `pc06-coordinazione` | numero di coordinazione | media | 100 | 70 | numero di coordinazione; carica e raggio degli ioni |
+| `pc06-densita` | densità dalla cella elementare | alta | 130 | 321 | densità dalla cella elementare |
+| `pc06-born-haber` | ciclo di Born e Haber | alta | 150 | 29.106 | ciclo di Born e Haber; energia reticolare |
+| `pc06-carica-raggio` | carica e raggio degli ioni | media | 100 | 165 | carica e raggio degli ioni; energia reticolare |
+| `pc06-born-lande` | equazione di Born e Landé | alta | 110 | 62 | costante di Madelung ed equazione di Born e Landé |
+| `pc06-stechiometria` | stechiometria dei composti ionici | base | 80 | 21 | stechiometria dei composti ionici |
+| `pc06-proprieta` | proprietà dei composti ionici | base | 70 | 75 | proprietà dei composti ionici |
+| `pc06-conducibilita` | conducibilità | base | 70 | 210 | conducibilità di sali fusi e soluzioni |
+| `pc06-carattere-ionico` | carattere ionico | media | 90 | 27 | carattere ionico e differenza di elettronegatività |
+| `pc06-ordini` | ordini di grandezza | media | 100 | 144 | ordini di grandezza; stechiometria dei composti ionici |
+
+Difficoltà: 7 base, 7 media, 3 alta.
+
+## chemistry-07
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pc07-condivisione` | elettroni condivisi | base | 80 | 58 | legame covalente e condivisione di elettroni |
+| `pc07-lunghezza` | lunghezza di legame | base | 80 | 234 | curva di energia potenziale e lunghezza di legame |
+| `pc07-punto-zero` | energia di punto zero | media | 90 | 2214 | energia di dissociazione ed energia di punto zero; curva di energia potenziale e lunghezza di legame |
+| `pc07-elettroni-lewis` | elettroni di valenza di una struttura di Lewis | base | 90 | 90 | strutture di Lewis |
+| `pc07-coppie-solitarie` | coppie solitarie | media | 100 | 107 | strutture di Lewis; legami multipli e ordine di legame |
+| `pc07-pi-greco` | energia del legame π | media | 100 | 103 | legami multipli e ordine di legame; legami sigma e pi greco |
+| `pc07-carica-formale` | carica formale | media | 110 | 32 | carica formale |
+| `pc07-risonanza` | risonanza e ordine medio | media | 100 | 36 | risonanza e delocalizzazione |
+| `pc07-eccezioni` | eccezioni alla regola dell’ottetto | media | 100 | 30 | eccezioni alla regola dell'ottetto |
+| `pc07-carica-parziale` | carica parziale dal momento dipolare | alta | 120 | 30 | legame covalente polare e momento dipolare |
+| `pc07-momento` | momento dipolare | media | 100 | 59 | legame covalente polare e momento dipolare |
+| `pc07-morse` | funzione di Morse | alta | 130 | 152 | funzione di Morse e vibrazione molecolare |
+| `pc07-isotopi` | massa ridotta ed energia di punto zero | alta | 120 | 32 | funzione di Morse e vibrazione molecolare; energia di dissociazione ed energia di punto zero |
+| `pc07-entalpia` | entalpie di legame | media | 110 | 48.115 | entalpie di legame ed entalpie di reazione |
+| `pc07-idrogenazione` | entalpia di idrogenazione | alta | 130 | 3456 | entalpie di legame ed entalpie di reazione; legami multipli e ordine di legame |
+| `pc07-valenza` | teoria del legame di valenza | media | 90 | 30 | teoria del legame di valenza |
+| `pc07-sigma-pi` | legami sigma e pi greco | base | 80 | 48 | legami sigma e pi greco |
+| `pc07-orbitali` | ordine di legame dagli orbitali molecolari | alta | 120 | 22 | orbitali molecolari e ordine di legame |
+| `pc07-ossigeno` | paramagnetismo dell’ossigeno | alta | 110 | 24 | paramagnetismo dell'ossigeno; orbitali molecolari e ordine di legame |
+| `pc07-ordini` | ordini di grandezza | media | 90 | 86 | ordini di grandezza |
+
+Difficoltà: 4 base, 10 media, 6 alta.
+
+## chemistry-08
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pc08-axe` | gruppi di elettroni | base | 90 | 25 | gruppi di elettroni e notazione AXE |
+| `pc08-gruppi` | gruppi con legami multipli ed elettroni spaiati | media | 100 | 21 | legami multipli ed elettroni spaiati; modello VSEPR |
+| `pc08-disposizione` | disposizioni fondamentali | base | 80 | 40 | disposizioni lineare, triangolare e tetraedrica; bipiramide trigonale e ottaedro; modello VSEPR; angolo del tetraedro |
+| `pc08-coppie-solitarie` | coppie solitarie e angoli | media | 90 | 36 | coppie solitarie e angoli di legame |
+| `pc08-equatoriali` | posizioni assiali ed equatoriali | media | 90 | 24 | posizioni assiali ed equatoriali; bipiramide trigonale e ottaedro |
+| `pc08-piu-centri` | molecole con più atomi centrali | media | 100 | 120 | molecole con più atomi centrali |
+| `pc08-polare` | forma e polarità | media | 90 | 102 | forma e polarità |
+| `pc08-apolare` | forma e polarità | media | 90 | 119 | forma e polarità; somma vettoriale dei dipoli |
+| `pc08-dipoli` | somma vettoriale dei dipoli | alta | 120 | 151 | somma vettoriale dei dipoli |
+| `pc08-ibridi` | orbitali ibridi | media | 90 | 30 | orbitali ibridi |
+| `pc08-coulson` | relazione di Coulson | alta | 120 | 25 | carattere s e relazione di Coulson |
+| `pc08-tetraedro` | angolo del tetraedro | alta | 120 | 48 | angolo del tetraedro |
+| `pc08-limiti` | limiti del modello VSEPR | media | 90 | 30 | limiti del modello VSEPR |
+| `pc08-misura` | misura della forma molecolare | base | 80 | 66 | misura della forma molecolare |
+| `pc08-chiralita` | carbonio tetraedrico e chiralità | base | 80 | 40 | carbonio tetraedrico e chiralità |
+| `pc08-stereoisomeri` | carbonio tetraedrico e chiralità | media | 90 | 30 | carbonio tetraedrico e chiralità; molecole con più atomi centrali |
+| `pc08-ordini` | ordini di grandezza | media | 90 | 72 | ordini di grandezza; misura della forma molecolare |
+
+Difficoltà: 4 base, 10 media, 3 alta.
+
+## chemistry-09
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pc09-intra-inter` | forze dentro e fra le molecole | base | 70 | 279 | forze intramolecolari e intermolecolari |
+| `pc09-polarizzabilita` | forze di dispersione e polarizzabilità | base | 80 | 338 | forze di dispersione e polarizzabilità |
+| `pc09-london` | legge di London | alta | 100 | 25 | forze di dispersione e polarizzabilità |
+| `pc09-forma` | forma e superficie di contatto | base | 80 | 130 | forma delle molecole e superficie di contatto |
+| `pc09-dipoli` | attrazioni fra dipoli | media | 100 | 21 | attrazioni fra dipoli permanenti |
+| `pc09-legami-idrogeno` | legame a idrogeno | media | 100 | 30 | legame a idrogeno |
+| `pc09-ghiaccio-legami` | energia del legame a idrogeno nel ghiaccio | media | 100 | 38 | legame a idrogeno; struttura del ghiaccio e densità dell'acqua |
+| `pc09-ghiaccio-volume` | densità del ghiaccio | media | 100 | 39 | struttura del ghiaccio e densità dell'acqua |
+| `pc09-idratazione` | attrazioni fra ioni e dipoli | media | 90 | 140 | attrazioni fra ioni e dipoli e idratazione |
+| `pc09-orientamento` | idratazione | base | 70 | 42 | attrazioni fra ioni e dipoli e idratazione; solubilità e regola del simile |
+| `pc09-ebollizione` | confronto delle forze | base | 80 | 46 | confronto delle forze e temperature di ebollizione; attrazioni fra dipoli permanenti |
+| `pc09-trouton` | regola di Trouton | media | 90 | 34 | entalpia di vaporizzazione e regola di Trouton |
+| `pc09-trouton-ordine` | regola di Trouton | media | 90 | 88 | entalpia di vaporizzazione e regola di Trouton; legame a idrogeno |
+| `pc09-capillarita` | capillarità | media | 110 | 41 | tensione superficiale e capillarità |
+| `pc09-viscosita` | viscosità | base | 70 | 147 | viscosità |
+| `pc09-simile` | solubilità e regola del simile | base | 70 | 23 | solubilità e regola del simile |
+| `pc09-serie` | solubilità lungo una serie omologa | alta | 110 | 43 | solubilità e regola del simile |
+| `pc09-micelle` | micelle e membrane | base | 70 | 33 | micelle e membrane |
+| `pc09-mole` | energia per coppia ed energia per mole | media | 90 | 89 | energia termica e confronto con RT |
+| `pc09-rt` | energia termica e confronto con RT | media | 90 | 224 | energia termica e confronto con RT |
+| `pc09-ordini` | ordini di grandezza | media | 90 | 100 | ordini di grandezza |
+
+Difficoltà: 8 base, 11 media, 2 alta.
+
+## chemistry-10
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pc10-unita` | unità di pressione | base | 80 | 40 | pressione e sue unità |
+| `pc10-boyle` | legge di Boyle | base | 90 | 12.425 | legge di Boyle |
+| `pc10-charles` | legge di Charles | base | 90 | 1280 | legge di Charles e temperatura assoluta |
+| `pc10-avogadro` | volume molare | base | 90 | 489 | legge di Avogadro e volume molare |
+| `pc10-stato` | equazione di stato | media | 110 | 51.974 | equazione di stato dei gas ideali |
+| `pc10-densita` | densità e massa molare | media | 110 | 14.703 | densità e massa molare dei gas |
+| `pc10-elettrolisi` | stechiometria dei gas | media | 110 | 99 | stechiometria dei gas |
+| `pc10-volumi` | rapporti fra volumi | base | 80 | 58 | stechiometria dei gas; legge di Avogadro e volume molare |
+| `pc10-parziali` | pressioni parziali | media | 100 | 1726 | pressioni parziali e frazioni molari |
+| `pc10-vapore` | gas raccolto su acqua | media | 90 | 51 | pressioni parziali e frazioni molari |
+| `pc10-cinetica` | modello cinetico e temperatura | media | 90 | 61 | modello cinetico e temperatura |
+| `pc10-velocita` | velocità molecolari | media | 110 | 200 | velocità molecolari |
+| `pc10-graham` | legge di Graham | media | 90 | 36 | effusione e legge di Graham |
+| `pc10-cammino` | cammino libero medio | alta | 130 | 351 | diffusione e cammino libero medio |
+| `pc10-z` | fattore di compressibilità | media | 110 | 2093 | gas reali e fattore di compressibilità |
+| `pc10-z-significato` | fattore di compressibilità | base | 80 | 54 | gas reali e fattore di compressibilità |
+| `pc10-van-der-waals` | equazione di van der Waals | alta | 140 | 924 | equazione di van der Waals |
+| `pc10-critica` | temperatura critica | base | 80 | 372 | temperatura critica e liquefazione |
+| `pc10-ordini` | ordini di grandezza | media | 100 | 150 | ordini di grandezza |
+
+Difficoltà: 7 base, 10 media, 2 alta.
+
+## chemistry-11
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pc11-stati` | stati e grado di ordine | base | 70 | 200 | stati della materia e grado di ordine |
+| `pc11-amorfi` | solidi cristallini e amorfi | base | 70 | 112 | solidi cristallini e amorfi |
+| `pc11-ionico` | classi di solidi | base | 80 | 66 | classi di solidi |
+| `pc11-molecolare` | classi di solidi | base | 80 | 48 | classi di solidi |
+| `pc11-tensione` | tensione di vapore | media | 90 | 490 | evaporazione e tensione di vapore |
+| `pc11-ebollizione` | ebollizione e pressione esterna | base | 90 | 24 | ebollizione e pressione esterna |
+| `pc11-montagna` | ebollizione e pressione esterna | base | 70 | 465 | ebollizione e pressione esterna |
+| `pc11-latente` | calore latente | base | 80 | 98 | calore latente |
+| `pc11-riscaldamento` | curva di riscaldamento | media | 120 | 1080 | curve di riscaldamento e di raffreddamento; calore latente |
+| `pc11-sottoraffreddamento` | fusione e sottoraffreddamento | media | 80 | 340 | fusione e sottoraffreddamento |
+| `pc11-sublimazione` | sublimazione | base | 80 | 1363 | sublimazione e brinamento |
+| `pc11-brina` | brina e punto di brina | base | 80 | 135 | umidità e punto di brina; sublimazione e brinamento |
+| `pc11-diagramma-acqua` | diagramma di stato dell’acqua | media | 90 | 60 | diagramma di stato dell'acqua |
+| `pc11-clapeyron` | pendenza della curva di fusione | alta | 130 | 40 | diagramma di stato dell'acqua |
+| `pc11-punto-triplo` | punto triplo | media | 80 | 147 | punto triplo |
+| `pc11-co2` | diagramma di stato dell’anidride carbonica | media | 80 | 34 | diagramma di stato dell'anidride carbonica |
+| `pc11-supercritico` | punto critico e fluidi supercritici | media | 80 | 120 | punto critico e fluidi supercritici |
+| `pc11-umidita` | umidità relativa | media | 90 | 90 | umidità e punto di brina |
+| `pc11-ordini` | ordini di grandezza | media | 100 | 45 | ordini di grandezza; stati della materia e grado di ordine |
+| `pc11-cc-pressione` | equazione di Clausius e Clapeyron | alta | 140 | 2646 | equazione di Clausius e Clapeyron |
+| `pc11-cc-entalpia` | equazione di Clausius e Clapeyron | alta | 140 | 50 | equazione di Clausius e Clapeyron |
+| `pc11-pentola` | pentola a pressione | alta | 140 | 24 | equazione di Clausius e Clapeyron; ebollizione e pressione esterna |
+
+Difficoltà: 9 base, 9 media, 4 alta.
+
+## chemistry-12
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pc12-solvente` | soluti e solventi | base | 60 | 270 | soluzioni, soluti e solventi |
+| `pc12-ioni` | dissociazione e ioni in soluzione | base | 80 | 32 | dissoluzione e idratazione degli ioni |
+| `pc12-dielettrica` | idratazione e costante dielettrica | media | 90 | 75 | dissoluzione e idratazione degli ioni |
+| `pc12-elettroliti` | elettroliti forti, deboli e non elettroliti | base | 70 | 50 | elettroliti forti, deboli e non elettroliti |
+| `pc12-molarita` | molarità | base | 90 | 8565 | molarità |
+| `pc12-preparazione` | preparazione di una soluzione | base | 90 | 1225 | preparazione di una soluzione |
+| `pc12-diluizione` | diluizione | base | 90 | 1073 | diluizione |
+| `pc12-serie` | diluizioni in serie | alta | 100 | 22 | diluizione |
+| `pc12-reazioni` | reazioni in soluzione | media | 110 | 3136 | reazioni in soluzione e stechiometria |
+| `pc12-percentuale` | percentuali in massa | media | 110 | 35.600 | percentuali in massa e in volume |
+| `pc12-volume` | percentuali in volume e massa su volume | base | 80 | 103 | percentuali in massa e in volume |
+| `pc12-ppm` | parti per milione | base | 80 | 1398 | parti per milione e per miliardo |
+| `pc12-molalita` | molalità | media | 100 | 6723 | frazione molare e molalità |
+| `pc12-frazione` | frazione molare | media | 100 | 165 | frazione molare e molalità |
+| `pc12-satura` | solubilità e soluzioni sature | media | 90 | 1005 | solubilità e soluzioni sature |
+| `pc12-cristallizzazione` | curve di solubilità e temperatura | media | 100 | 10.749 | curve di solubilità e temperatura |
+| `pc12-soprassatura` | soluzioni soprassature | base | 70 | 48 | soluzioni soprassature e cristallizzazione |
+| `pc12-henry` | legge di Henry | media | 100 | 154 | solubilità dei gas e legge di Henry |
+| `pc12-gas-temperatura` | solubilità dei gas e temperatura | base | 70 | 176 | solubilità dei gas e legge di Henry |
+| `pc12-ordini` | ordini di grandezza | media | 100 | 100 | ordini di grandezza; diluizione |
+
+Difficoltà: 10 base, 9 media, 1 alta.
+
+## chemistry-13
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pc13-regole-solfato` | regole di solubilità | base | 70 | 29 | regole di solubilità |
+| `pc13-regole-cloruro` | regole di solubilità | base | 70 | 29 | regole di solubilità; analisi qualitativa dei cationi |
+| `pc13-equilibrio` | equilibrio di solubilità | base | 70 | 190 | equilibrio di solubilità |
+| `pc13-ksp-da-s` | prodotto di solubilità | media | 120 | 120 | prodotto di solubilità |
+| `pc13-s-da-ksp` | solubilità molare | media | 120 | 724 | solubilità molare |
+| `pc13-s-ab` | solubilità molare | base | 90 | 28 | solubilità molare |
+| `pc13-confronto` | confronto delle solubilità | media | 100 | 42 | confronto delle solubilità |
+| `pc13-temperatura` | prodotto di solubilità e temperatura | base | 70 | 40 | prodotto di solubilità e temperatura |
+| `pc13-ione-comune` | effetto dello ione comune | media | 110 | 260 | effetto dello ione comune |
+| `pc13-ione-comune-2` | effetto dello ione comune | alta | 120 | 265 | effetto dello ione comune |
+| `pc13-quoziente` | quoziente di reazione e precipitazione | media | 110 | 437 | quoziente di reazione e precipitazione |
+| `pc13-frazionata` | precipitazione frazionata | alta | 120 | 238 | precipitazione frazionata |
+| `pc13-acidi` | solubilità e acidità | base | 70 | 24 | solubilità e acidità |
+| `pc13-complessi` | ioni complessi | alta | 110 | 89 | ioni complessi |
+| `pc13-analisi` | analisi qualitativa dei cationi | base | 70 | 60 | analisi qualitativa dei cationi |
+| `pc13-coppie-ioniche` | coppie ioniche e attività | alta | 90 | 24 | coppie ioniche e attività |
+| `pc13-ordini` | ordini di grandezza | media | 100 | 182 | ordini di grandezza; solubilità molare |
+
+Difficoltà: 7 base, 6 media, 4 alta.
+
+## chemistry-14
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pc14-massa` | conservazione della massa | base | 70 | 146.376 | conservazione della massa |
+| `pc14-bilanciamento` | bilanciamento | media | 110 | 22 | equazioni chimiche e bilanciamento |
+| `pc14-decomposizione` | tipi di reazione | base | 60 | 21 | tipi di reazione |
+| `pc14-scambio` | tipi di reazione | base | 60 | 24 | tipi di reazione; equazioni ioniche nette |
+| `pc14-moli` | rapporti fra moli | base | 80 | 47 | rapporti stechiometrici fra moli |
+| `pc14-masse` | calcoli fra masse | media | 110 | 348 | calcoli fra masse |
+| `pc14-neutralizzazione` | stechiometria con soluzioni | media | 100 | 2416 | stechiometria con gas e soluzioni |
+| `pc14-ionica` | equazioni ioniche nette | base | 70 | 29 | equazioni ioniche nette |
+| `pc14-limitante` | reagente limitante | media | 110 | 882 | reagente limitante e reagente in eccesso |
+| `pc14-eccesso` | reagente in eccesso | media | 110 | 80 | reagente limitante e reagente in eccesso |
+| `pc14-resa` | resa percentuale | base | 90 | 2176 | resa teorica e resa percentuale |
+| `pc14-avanzamento` | avanzamento di reazione | media | 110 | 310 | avanzamento di reazione |
+| `pc14-passaggi` | reazioni in più passaggi | media | 100 | 102 | reazioni in più passaggi |
+| `pc14-empirica` | formula empirica | alta | 140 | 98 | formula empirica dall'analisi elementare |
+| `pc14-ordini` | ordini di grandezza | media | 100 | 49 | ordini di grandezza |
+
+Difficoltà: 6 base, 8 media, 1 alta.
+
+## chemistry-15
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pc15-resa` | resa effettiva | base | 90 | 5400 | resa teorica, effettiva e percentuale |
+| `pc15-perdite` | perdite nella ricristallizzazione | media | 100 | 5087 | perdite di prodotto; purezza e ricristallizzazione |
+| `pc15-oltre-cento` | rese superiori al cento per cento | base | 70 | 24 | rese superiori al cento per cento |
+| `pc15-selettivita` | conversione e selettività | media | 90 | 2410 | conversione e selettività |
+| `pc15-selettivita-moli` | conversione e selettività | media | 100 | 200 | conversione e selettività |
+| `pc15-purezza` | purezza | media | 90 | 4352 | purezza e ricristallizzazione |
+| `pc15-passaggi` | resa complessiva | base | 90 | 7968 | resa complessiva delle sintesi a più passaggi |
+| `pc15-materia-prima` | materiale di partenza | media | 100 | 78 | resa complessiva delle sintesi a più passaggi |
+| `pc15-convergente` | sintesi lineari e convergenti | alta | 110 | 30 | sintesi lineari e convergenti |
+| `pc15-essiccatore` | bilanci di materia | media | 110 | 85 | bilanci di materia |
+| `pc15-stazionario` | regime stazionario | media | 100 | 8588 | regime stazionario |
+| `pc15-riciclo` | riciclo | media | 100 | 164 | riciclo e spurgo |
+| `pc15-spurgo` | spurgo | base | 70 | 30 | riciclo e spurgo |
+| `pc15-scala` | dal laboratorio all’impianto | media | 90 | 20 | dal laboratorio all'impianto |
+| `pc15-economia` | economia atomica | media | 100 | 12.470 | economia atomica e fattore E |
+| `pc15-fattore-e` | fattore E | media | 90 | 22.525 | economia atomica e fattore E |
+| `pc15-ordini` | ordini di grandezza | media | 100 | 124 | ordini di grandezza; resa complessiva delle sintesi a più passaggi |
+
+Difficoltà: 4 base, 12 media, 1 alta.
+
+## chemistry-16
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pc16-sistema` | sistema e ambiente | base | 60 | 228 | sistema e ambiente |
+| `pc16-calore` | capacità termica e calore specifico | base | 80 | 1412 | capacità termica e calore specifico |
+| `pc16-mescolamento` | equilibrio termico | media | 110 | 41.199 | capacità termica e calore specifico; calore e lavoro |
+| `pc16-lavoro` | lavoro di espansione | media | 90 | 70 | lavoro di espansione |
+| `pc16-primo` | primo principio | base | 80 | 4992 | primo principio della termodinamica; calore e lavoro |
+| `pc16-primo-compressione` | primo principio | base | 80 | 4975 | primo principio della termodinamica; calore e lavoro |
+| `pc16-entalpia` | entalpia e variazione di entalpia | media | 100 | 6318 | entalpia e variazione di entalpia |
+| `pc16-esotermica` | reazioni esotermiche ed endotermiche | base | 70 | 89 | reazioni esotermiche ed endotermiche |
+| `pc16-tazza` | calorimetro a pressione costante | media | 120 | 5804 | calorimetro a pressione costante |
+| `pc16-bomba` | bomba calorimetrica | media | 110 | 880.886 | bomba calorimetrica |
+| `pc16-hess` | legge di Hess | media | 110 | 24.866 | legge di Hess |
+| `pc16-formazione` | entalpie standard di formazione | media | 120 | 46.756 | entalpie standard di formazione |
+| `pc16-legami` | entalpie di legame | media | 110 | 18.984 | entalpie di legame |
+| `pc16-combustibile` | potere calorifico | base | 90 | 328 | potere calorifico dei combustibili |
+| `pc16-acqua-vapore` | entalpia dei cambiamenti di stato | media | 100 | 1405 | entalpia dei cambiamenti di stato |
+| `pc16-ordini` | ordini di grandezza | media | 90 | 56 | ordini di grandezza; potere calorifico dei combustibili |
+
+Difficoltà: 6 base, 10 media, 0 alta.
+
+## chemistry-17
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pc17-stechiometria` | velocità e coefficienti | base | 90 | 215 | velocità di reazione |
+| `pc17-media` | velocità media | base | 80 | 2780 | velocità media e velocità istantanea |
+| `pc17-misura` | misura della velocità | base | 70 | 52 | misura della velocità |
+| `pc17-fattori` | fattori che cambiano la velocità | base | 70 | 120 | fattori che cambiano la velocità |
+| `pc17-urti` | teoria degli urti | base | 70 | 24 | teoria degli urti |
+| `pc17-efficaci` | frazione di urti efficaci | alta | 100 | 48 | teoria degli urti |
+| `pc17-legge` | legge cinetica | media | 100 | 5024 | legge cinetica |
+| `pc17-costante` | costante di velocità | media | 100 | 680 | costante di velocità |
+| `pc17-ordine` | ordine di reazione | base | 80 | 45 | ordine di reazione |
+| `pc17-iniziali` | metodo delle velocità iniziali | media | 100 | 24 | metodo delle velocità iniziali |
+| `pc17-zero` | ordine zero | base | 90 | 139 | reazioni di ordine zero |
+| `pc17-primo` | primo ordine | media | 110 | 698 | reazioni del primo ordine |
+| `pc17-dimezzamento` | tempo di dimezzamento | media | 90 | 224 | tempo di dimezzamento |
+| `pc17-dimezzamento-k` | tempo di dimezzamento | media | 90 | 72 | tempo di dimezzamento; reazioni del primo ordine |
+| `pc17-carbonio` | datazione con il carbonio 14 | alta | 120 | 48 | tempo di dimezzamento |
+| `pc17-secondo` | secondo ordine | media | 110 | 5130 | reazioni del secondo ordine |
+| `pc17-elementare` | passaggi elementari e meccanismo | media | 90 | 25 | passaggi elementari e meccanismo |
+| `pc17-grafici` | riconoscere l’ordine dai grafici | media | 80 | 68 | riconoscere l'ordine dai grafici |
+| `pc17-ordini` | ordini di grandezza | media | 100 | 105 | ordini di grandezza; tempo di dimezzamento |
+
+Difficoltà: 7 base, 10 media, 2 alta.
+
+## chemistry-18
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pc18-inversa` | barriera di energia | base | 90 | 571 | barriera di energia |
+| `pc18-profilo` | energia di attivazione | base | 80 | 2961 | energia di attivazione |
+| `pc18-complesso` | complesso attivato | base | 70 | 34 | complesso attivato |
+| `pc18-distribuzione` | distribuzione delle energie | base | 70 | 110 | distribuzione delle energie molecolari |
+| `pc18-frazione` | frazione di molecole oltre la barriera | alta | 120 | 98 | distribuzione delle energie molecolari |
+| `pc18-urti` | frequenza degli urti | media | 90 | 110 | teoria degli urti |
+| `pc18-arrhenius` | equazione di Arrhenius | alta | 130 | 631 | equazione di Arrhenius; fattore preesponenziale |
+| `pc18-preesponenziale` | fattore preesponenziale | base | 70 | 36 | fattore preesponenziale |
+| `pc18-grafico` | grafico di Arrhenius | alta | 110 | 26 | grafico di Arrhenius |
+| `pc18-due-temperature` | confronto fra due temperature | alta | 130 | 616 | confronto fra due temperature |
+| `pc18-dieci-gradi` | regola dei dieci gradi | base | 80 | 20 | regola dei dieci gradi |
+| `pc18-dieci-gradi-tempo` | regola dei dieci gradi | base | 80 | 39 | regola dei dieci gradi |
+| `pc18-intermedi` | intermedi e stati di transizione | media | 100 | 807 | intermedi e stati di transizione |
+| `pc18-catalizzatore` | catalizzatori | base | 90 | 3911 | catalizzatori |
+| `pc18-omogenea` | catalisi omogenea | base | 70 | 40 | catalisi omogenea |
+| `pc18-eterogenea` | catalisi eterogenea | base | 70 | 52 | catalisi eterogenea |
+| `pc18-enzimi` | enzimi | base | 70 | 21 | enzimi |
+| `pc18-ordini` | ordini di grandezza | media | 90 | 25 | ordini di grandezza; regola dei dieci gradi |
+
+Difficoltà: 11 base, 3 media, 4 alta.
+
+## chemistry-19
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pc19-dinamico` | equilibrio dinamico | base | 70 | 40 | equilibrio dinamico; velocità diretta e inversa; reazione reversibile |
+| `pc19-kc` | costante in concentrazione | media | 100 | 5348 | legge dell'azione di massa; costante in concentrazione |
+| `pc19-eterogeneo` | equilibrio eterogeneo | base | 80 | 738 | equilibrio eterogeneo |
+| `pc19-kp` | costante in pressione | alta | 110 | 880 | costante in pressione |
+| `pc19-somma` | costante combinata | media | 100 | 15.042 | costante combinata |
+| `pc19-inversa` | costante della reazione inversa | media | 90 | 157 | costante combinata; costante di equilibrio |
+| `pc19-dimezzata` | costante con i coefficienti dimezzati | media | 90 | 62 | costante combinata; costante di equilibrio |
+| `pc19-quoziente` | quoziente di reazione | base | 90 | 63 | quoziente di reazione; miscela di reazione |
+| `pc19-verso-destra` | verso di una reazione | base | 70 | 1040 | quoziente di reazione; condizione di equilibrio |
+| `pc19-verso-sinistra` | verso di una reazione | base | 70 | 1040 | quoziente di reazione; condizione di equilibrio |
+| `pc19-tabella` | tabella delle quantità | alta | 140 | 45 | tabella delle quantità; grado di avanzamento |
+| `pc19-approssimazione` | approssimazione dei termini piccoli | media | 110 | 285 | approssimazione dei termini piccoli |
+| `pc19-gibbs` | energia di Gibbs standard e costante | alta | 120 | 285 | energia di Gibbs standard di reazione; stato standard |
+| `pc19-gibbs-q` | energia di Gibbs di una miscela | alta | 130 | 540 | energia di Gibbs standard di reazione; condizione di equilibrio |
+| `pc19-attivita` | attività e stato standard | alta | 80 | 80 | attività; stato standard |
+| `pc19-resa` | resa all’equilibrio | media | 90 | 24 | resa all'equilibrio; conversione |
+| `pc19-dissociazione` | costante di dissociazione | media | 110 | 111 | costante di dissociazione |
+| `pc19-ksp` | prodotto di solubilità | media | 100 | 20 | prodotto di solubilità |
+| `pc19-grandezza` | costante di equilibrio | base | 70 | 34 | costante di equilibrio; equilibrio chimico |
+| `pc19-avanzamento` | grado di avanzamento | media | 90 | 262 | grado di avanzamento; tabella delle quantità |
+| `pc19-ordini` | ordini di grandezza | alta | 100 | 38 | energia di Gibbs standard di reazione; costante di equilibrio |
+
+Difficoltà: 6 base, 9 media, 6 alta.
+
+## chemistry-20
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pc20-aggiunta` | aggiunta di un reagente | base | 70 | 171 | principio di Le Chatelier; aggiunta di un reagente; perturbazione di un equilibrio |
+| `pc20-nuovo-equilibrio` | nuovo equilibrio dopo un’aggiunta | media | 120 | 351 | aggiunta di un reagente; costante di equilibrio; quoziente di reazione |
+| `pc20-quoziente` | quoziente dopo una perturbazione | media | 100 | 200 | quoziente di reazione; perturbazione di un equilibrio |
+| `pc20-sottrazione` | sottrazione continua del prodotto | base | 70 | 26 | sottrazione di un prodotto; sottrazione continua del prodotto |
+| `pc20-ione-comune` | effetto dello ione comune | base | 70 | 361 | effetto dello ione comune |
+| `pc20-compressione` | variazione di volume | media | 100 | 24 | variazione di volume; costante in pressione |
+| `pc20-dissociazione` | variazione di pressione totale | media | 110 | 31 | variazione di pressione totale |
+| `pc20-inerte-volume` | gas inerte a volume costante | media | 70 | 38 | gas inerte a volume costante |
+| `pc20-inerte-pressione` | gas inerte a pressione costante | media | 70 | 38 | gas inerte a pressione costante |
+| `pc20-esotermica` | reazione esotermica | base | 70 | 380 | reazione esotermica; entalpia standard di reazione |
+| `pc20-endotermica` | reazione endotermica | base | 70 | 30 | reazione endotermica |
+| `pc20-van-t-hoff` | equazione di van ’t Hoff | alta | 130 | 1204 | equazione di van 't Hoff; entalpia standard di reazione |
+| `pc20-van-t-hoff-pendenza` | entalpia dal grafico di van ’t Hoff | alta | 110 | 56 | equazione di van 't Hoff; entalpia standard di reazione |
+| `pc20-ammoniaca` | costante e temperatura nella sintesi dell’ammoniaca | media | 90 | 28 | processo Haber-Bosch; costante in pressione; reazione esotermica |
+| `pc20-catalizzatore` | catalizzatore ed equilibrio | base | 70 | 27 | catalizzatore |
+| `pc20-compromesso` | compromesso fra resa e velocità | media | 80 | 176 | compromesso fra resa e velocità; condizioni di lavoro |
+| `pc20-ricircolo` | processo Haber-Bosch | media | 90 | 36 | processo Haber-Bosch; condizioni di lavoro |
+| `pc20-contatto` | processo di contatto | media | 100 | 1000 | processo di contatto |
+| `pc20-selettivita` | selettività | media | 80 | 66 | selettività |
+
+Difficoltà: 6 base, 11 media, 2 alta.
+
+## chemistry-21
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pc21-arrhenius` | acidi e basi secondo Arrhenius | base | 60 | 100 | acidi e basi secondo Arrhenius |
+| `pc21-bronsted` | acidi e basi secondo Brønsted e Lowry | base | 70 | 100 | acidi e basi secondo Brønsted e Lowry; coppie coniugate |
+| `pc21-coniugata` | coppie coniugate | base | 70 | 25 | coppie coniugate |
+| `pc21-lewis` | acidi e basi di Lewis | media | 70 | 26 | acidi e basi di Lewis |
+| `pc21-kw` | prodotto ionico dell’acqua | base | 80 | 38 | autoionizzazione e prodotto ionico dell'acqua |
+| `pc21-kw-temperatura` | prodotto ionico e temperatura | media | 90 | 20 | dipendenza del prodotto ionico dalla temperatura; neutralità |
+| `pc21-ph` | pH e pOH | base | 80 | 117 | pH e pOH |
+| `pc21-forte-acido` | acidi forti | base | 80 | 53 | acidi e basi forti |
+| `pc21-forte-base` | basi forti | base | 80 | 54 | acidi e basi forti; pH e pOH |
+| `pc21-debole` | acidi deboli e costante di acidità | media | 100 | 98 | acidi deboli e costante di acidità |
+| `pc21-ionizzazione` | frazione ionizzata | media | 90 | 90 | acidi deboli e costante di acidità; diluizione e pH |
+| `pc21-base-debole` | basi deboli e costante di basicità | media | 100 | 81 | basi deboli e costante di basicità |
+| `pc21-ka-kb` | relazione fra Ka e Kb | media | 90 | 20 | relazione fra Ka e Kb |
+| `pc21-poliprotico` | acidi poliprotici | alta | 100 | 56 | acidi poliprotici e acido carbonico |
+| `pc21-pioggia` | legge di Henry e pH della pioggia | media | 110 | 37 | legge di Henry; acidi poliprotici e acido carbonico |
+| `pc21-calcare` | equilibri dei carbonati | media | 70 | 30 | equilibri dei carbonati e precipitazione del calcare |
+| `pc21-sale-acido` | sali che cambiano il pH | media | 100 | 142 | sali che cambiano il pH |
+| `pc21-sale-tipo` | sali che cambiano il pH | base | 70 | 50 | sali che cambiano il pH |
+| `pc21-indicatore` | indicatori e intervallo di viraggio | base | 80 | 67 | indicatori e intervallo di viraggio |
+| `pc21-elettrodo` | misura del pH | base | 70 | 42 | misura del pH con l'elettrodo a vetro |
+| `pc21-neutralizzazione` | neutralizzazione e stechiometria | media | 110 | 382 | neutralizzazione e stechiometria |
+| `pc21-diluizione` | diluizione e pH | base | 80 | 34 | diluizione e pH |
+
+Difficoltà: 11 base, 10 media, 1 alta.
+
+## chemistry-22
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pc22-hh` | equazione di Henderson-Hasselbalch | base | 90 | 704 | equazione di Henderson-Hasselbalch; soluzione tampone; coppia coniugata |
+| `pc22-ione-comune` | effetto dello ione comune | media | 100 | 192 | effetto dello ione comune; costante di dissociazione acida |
+| `pc22-pka` | pKa | base | 80 | 90 | pKa; costante di dissociazione acida |
+| `pc22-intervallo` | intervallo di tamponamento | base | 70 | 20 | intervallo di tamponamento |
+| `pc22-rapporto` | preparazione di un tampone | media | 90 | 128 | preparazione di un tampone |
+| `pc22-preparazione` | preparazione di un tampone | alta | 120 | 280 | preparazione di un tampone |
+| `pc22-acido-forte` | aggiunta di acido forte | media | 110 | 236 | aggiunta di acido forte |
+| `pc22-base-forte` | aggiunta di base forte | media | 110 | 244 | aggiunta di base forte |
+| `pc22-capacita` | capacità tamponante | alta | 110 | 95 | capacità tamponante |
+| `pc22-diluizione` | diluizione di un tampone | base | 70 | 72 | diluizione di un tampone |
+| `pc22-equivalenza` | punto di equivalenza | base | 90 | 224 | punto di equivalenza; titolazione acido-base |
+| `pc22-equivalenza-ph` | pH al punto di equivalenza | alta | 130 | 24 | punto di equivalenza; curva di titolazione |
+| `pc22-semiequivalenza` | punto di semiequivalenza | media | 90 | 106 | punto di semiequivalenza |
+| `pc22-prima` | curva di titolazione prima dell’equivalenza | media | 110 | 288 | curva di titolazione; titolazione acido-base |
+| `pc22-dopo` | curva di titolazione dopo l’equivalenza | media | 100 | 264 | curva di titolazione |
+| `pc22-indicatore` | indicatore | base | 70 | 33 | indicatore |
+| `pc22-poliprotico` | acido poliprotico | media | 90 | 41 | acido poliprotico |
+| `pc22-sangue` | tampone carbonato | media | 100 | 163 | tampone carbonato |
+| `pc22-fosfato` | tampone fosfato | media | 90 | 32 | tampone fosfato |
+| `pc22-forza-ionica` | forza ionica e pH apparente | alta | 80 | 20 | forza ionica; pH apparente |
+
+Difficoltà: 6 base, 10 media, 4 alta.
+
+## chemistry-23
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pc23-redox` | ossidoriduzione | base | 70 | 29 | ossidoriduzione |
+| `pc23-numero-ossidazione` | numero di ossidazione | base | 90 | 52 | numero di ossidazione |
+| `pc23-semireazione` | semireazione | base | 80 | 33 | semireazione |
+| `pc23-bilanciamento` | bilanciamento redox | media | 100 | 24 | bilanciamento redox |
+| `pc23-ossidante` | ossidante e riducente | base | 70 | 50 | ossidante; riducente |
+| `pc23-cella` | cella galvanica | base | 70 | 100 | cella galvanica; anodo; catodo; ponte salino |
+| `pc23-fem` | forza elettromotrice | base | 90 | 44 | forza elettromotrice; potenziale standard di riduzione |
+| `pc23-idrogeno` | elettrodo standard a idrogeno | media | 80 | 28 | elettrodo standard a idrogeno |
+| `pc23-serie` | serie dei potenziali | base | 70 | 30 | serie dei potenziali |
+| `pc23-gibbs` | energia di Gibbs ed elettrochimica | media | 100 | 284 | energia di Gibbs ed elettrochimica; costante di Faraday |
+| `pc23-costante` | tensione e costante di equilibrio | alta | 110 | 59 | energia di Gibbs ed elettrochimica |
+| `pc23-nernst` | equazione di Nernst | media | 110 | 56 | equazione di Nernst |
+| `pc23-concentrazione` | pila a concentrazione | media | 100 | 24 | equazione di Nernst |
+| `pc23-faraday` | leggi di Faraday | media | 120 | 548 | leggi di Faraday; elettrolisi; costante di Faraday |
+| `pc23-faraday-tempo` | leggi di Faraday | media | 110 | 1900 | leggi di Faraday |
+| `pc23-elettrolisi` | elettrolisi | base | 70 | 30 | elettrolisi |
+| `pc23-sovratensione` | sovratensione | media | 80 | 21 | sovratensione |
+| `pc23-corrosione` | corrosione | base | 70 | 60 | corrosione |
+| `pc23-protezione` | protezione catodica | base | 70 | 38 | protezione catodica |
+| `pc23-accumulatore` | accumulatore | base | 80 | 29 | accumulatore |
+| `pc23-combustibile` | cella a combustibile | media | 100 | 31 | cella a combustibile |
+| `pc23-titolazione` | titolazione redox | media | 110 | 1449 | titolazione redox |
+
+Difficoltà: 11 base, 10 media, 1 alta.
+
+## chemistry-24
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pc24-alcano-formula` | alcano | base | 60 | 29 | alcano; formula bruta |
+| `pc24-massa-alcano` | massa molare di un alcano | base | 80 | 29 | alcano |
+| `pc24-serie-omologa` | serie omologa | base | 70 | 25 | serie omologa |
+| `pc24-insaturazione` | grado di insaturazione | media | 80 | 50 | grado di insaturazione |
+| `pc24-insaturazione-eteroatomi` | grado di insaturazione con eteroatomi | alta | 100 | 278 | grado di insaturazione |
+| `pc24-isomeria` | isomeria di struttura | base | 70 | 45 | isomeria di struttura |
+| `pc24-conformazione` | conformazione | base | 70 | 21 | conformazione |
+| `pc24-barriera` | frequenza di rotazione | alta | 120 | 27 | conformazione |
+| `pc24-cicloalcano` | cicloalcano | base | 80 | 28 | cicloalcano |
+| `pc24-multipli` | alcheni e alchini | media | 90 | 49 | alchene; alchino |
+| `pc24-cis-trans` | isomeria geometrica | media | 80 | 25 | isomeria geometrica |
+| `pc24-chiralita` | chiralità | media | 80 | 30 | chiralità; centro stereogenico |
+| `pc24-stereoisomeri` | numero di stereoisomeri | media | 80 | 24 | centro stereogenico; enantiomero |
+| `pc24-enantiomero` | enantiomero | base | 70 | 88 | enantiomero |
+| `pc24-miscela` | miscela di enantiomeri | media | 90 | 158 | enantiomero; chiralità |
+| `pc24-aromatico` | energia di risonanza del benzene | media | 100 | 567 | idrocarburo aromatico |
+| `pc24-estere` | gruppo funzionale | base | 70 | 40 | gruppo funzionale |
+| `pc24-chetone` | gruppo funzionale | base | 70 | 40 | gruppo funzionale |
+| `pc24-addizione` | reazione di addizione | media | 100 | 429 | reazione di addizione |
+| `pc24-sostituzione` | reazione di sostituzione | base | 70 | 20 | reazione di sostituzione |
+| `pc24-eliminazione` | reazione di eliminazione | base | 70 | 20 | reazione di eliminazione |
+| `pc24-legami` | formula di struttura | base | 70 | 23 | formula di struttura; catena carboniosa |
+| `pc24-condensata` | formula condensata | base | 80 | 36 | formula condensata; formula bruta |
+| `pc24-scheletro` | formula a scheletro | base | 80 | 20 | formula a scheletro |
+| `pc24-alchilico` | gruppo alchilico | base | 60 | 23 | gruppo alchilico |
+| `pc24-nomenclatura` | nomenclatura sistematica | media | 80 | 42 | nomenclatura sistematica |
+| `pc24-polimero` | polimero | base | 80 | 25 | polimero |
+| `pc24-catena` | catena carboniosa | base | 70 | 38 | catena carboniosa |
+
+Difficoltà: 17 base, 9 media, 2 alta.
+
+## chemistry-25
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pc25-polimero` | polimero | base | 60 | 25 | polimero; monomero |
+| `pc25-grado` | grado di polimerizzazione | base | 80 | 200 | grado di polimerizzazione; unità ripetuta |
+| `pc25-pvc` | unità ripetuta del PVC | base | 90 | 50 | unità ripetuta |
+| `pc25-monomero` | monomero | base | 70 | 25 | monomero |
+| `pc25-addizione` | polimerizzazione per addizione | base | 70 | 20 | polimerizzazione per addizione |
+| `pc25-iniziatore` | iniziatore radicalico | base | 70 | 21 | iniziatore radicalico |
+| `pc25-ziegler` | catalizzatore Ziegler-Natta | media | 80 | 21 | catalizzatore Ziegler-Natta |
+| `pc25-tatticita` | tatticità | media | 80 | 21 | tatticità |
+| `pc25-condensazione` | polimerizzazione per condensazione | media | 100 | 40 | polimerizzazione per condensazione |
+| `pc25-glucosio` | polimero naturale per condensazione | media | 100 | 49 | polimero naturale; polimerizzazione per condensazione |
+| `pc25-carothers` | equazione di Carothers | alta | 90 | 199 | equazione di Carothers; grado di polimerizzazione |
+| `pc25-carothers-conversione` | conversione richiesta | alta | 90 | 36 | equazione di Carothers |
+| `pc25-mn` | massa molare media numerale | alta | 100 | 97 | massa molare media numerale |
+| `pc25-mw` | massa molare media ponderale | alta | 110 | 161 | massa molare media ponderale |
+| `pc25-dispersita` | indice di polidispersione | alta | 120 | 240 | indice di polidispersione |
+| `pc25-tg-sotto` | temperatura di transizione vetrosa | base | 70 | 55 | temperatura di transizione vetrosa |
+| `pc25-tg-sopra` | temperatura di transizione vetrosa | base | 70 | 45 | temperatura di transizione vetrosa |
+| `pc25-cristallinita` | cristallinità | base | 70 | 30 | cristallinità |
+| `pc25-termoplastico` | termoplastico | base | 70 | 21 | termoplastico |
+| `pc25-termoindurente` | termoindurente | base | 70 | 31 | termoindurente; reticolazione |
+| `pc25-elastomero` | elastomero | media | 80 | 31 | elastomero; reticolazione |
+| `pc25-copolimero` | copolimero | media | 100 | 39 | copolimero |
+| `pc25-naturale` | polimero naturale | base | 70 | 31 | polimero naturale |
+| `pc25-degradazione` | degradazione | base | 70 | 30 | degradazione |
+| `pc25-riciclo` | riciclo | base | 70 | 31 | riciclo |
+| `pc25-pet` | unità ripetute del PET | base | 80 | 81 | unità ripetuta; riciclo |
+
+Difficoltà: 15 base, 6 media, 5 alta.
 
 ## math-a
 

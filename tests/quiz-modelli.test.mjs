@@ -140,3 +140,9 @@ test('modelli: ogni concetto della carta ha almeno un modello', () => {
     try { assert.throws(() => readTemplates('.prova.json'), /unità non corrisponde|concetto estraneo/); }
     finally { fs.rmSync(tmp, { force: true }); }
 });
+
+test('modelli: ogni banca sta sul pianeta della sua unità nel catalogo', () => {
+    // 2.4.0: quarantuno banche portavano un numero scritto a mano e sbagliato; ora lo dà il catalogo.
+    const posto = Object.fromEntries(JSON.parse(read('content/catalogue.json')).modules.map(m => [m.id, m.planetIndex]));
+    for (const { file, bank } of banks) assert.equal(bank.planet, posto[bank.unit], file);
+});

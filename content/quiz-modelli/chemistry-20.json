@@ -1,0 +1,1043 @@
+{
+ "schemaVersion": 1,
+ "unit": "chemistry-20",
+ "planet": 69,
+ "discipline": "Chimica",
+ "livello": "base",
+ "title": "Perturbazioni dell’equilibrio · modelli parametrici",
+ "nota": "Ogni modello dichiara i parametri, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente e la formula di ciascun distrattore. Un seme estrae un quesito concreto.",
+ "templates": [
+  {
+   "id": "pc20-aggiunta",
+   "topic": "aggiunta di un reagente",
+   "concepts": [
+    "principio di Le Chatelier",
+    "aggiunta di un reagente",
+    "perturbazione di un equilibrio"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "n",
+     "from": 0.1,
+     "to": 2.0,
+     "step": 0.1
+    },
+    {
+     "name": "P",
+     "from": 100,
+     "to": 300,
+     "step": 25
+    }
+   ],
+   "guards": [
+    "abs(n)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un reattore contiene all’equilibrio azoto, idrogeno e ammoniaca, \\(\\mathrm{N_2}+3\\,\\mathrm{H_2}\\rightleftharpoons2\\,\\mathrm{NH_3}\\), a \\({{P}}\\ \\mathrm{atm}\\). Si aggiungono \\({{n}}\\ \\mathrm{mol}\\) di azoto a temperatura e volume costanti. Che cosa accade?",
+   "explanation": "L’aggiunta di un reagente rende \\(Q<K\\): la reazione procede verso destra, consuma parte dell’azoto aggiunto e forma ammoniaca, attenuando la perturbazione senza annullarla.",
+   "choices": [
+    {
+     "text": "si forma altra ammoniaca, e l’azoto aggiunto si consuma in parte",
+     "correct": true
+    },
+    {
+     "text": "si decompone ammoniaca, per compensare",
+     "why": "Un reagente in più sposta l’equilibrio verso i prodotti."
+    },
+    {
+     "text": "l’azoto aggiunto si consuma tutto",
+     "why": "L’equilibrio attenua la perturbazione senza annullarla."
+    },
+    {
+     "text": "la costante di equilibrio aumenta",
+     "why": "A temperatura costante la costante resta la stessa: cambia \\(Q\\)."
+    },
+    {
+     "text": "nulla, perché l’azoto è in eccesso",
+     "why": "Ogni aggiunta di un reagente gassoso cambia \\(Q\\)."
+    }
+   ]
+  },
+  {
+   "id": "pc20-nuovo-equilibrio",
+   "topic": "nuovo equilibrio dopo un’aggiunta",
+   "concepts": [
+    "aggiunta di un reagente",
+    "costante di equilibrio",
+    "quoziente di reazione"
+   ],
+   "difficulty": "media",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "K",
+     "values": [
+      0.5,
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "name": "a",
+     "from": 0.1,
+     "to": 0.5,
+     "step": 0.05
+    },
+    {
+     "name": "d",
+     "from": 0.05,
+     "to": 0.5,
+     "step": 0.05
+    }
+   ],
+   "guards": [
+    "abs(d)"
+   ],
+   "answer": "K*(a+K*a+d)/(1+K)",
+   "check": "risposta*(1+K)-K*(a+K*a+d)",
+   "prompt": "Per l’isomerizzazione \\(\\mathrm A\\rightleftharpoons\\mathrm B\\), con \\(K={{K}}\\), all’equilibrio \\([\\mathrm A]={{a}}\\ \\mathrm M\\) e \\([\\mathrm B]={{K*a}}\\ \\mathrm M\\). Si aggiunge A, portandone subito la concentrazione a \\({{a+d}}\\ \\mathrm M\\). Quanto vale \\([\\mathrm B]\\) al nuovo equilibrio?",
+   "explanation": "La somma delle concentrazioni, \\({{a+K*a+d}}\\ \\mathrm M\\), si conserva e si ripartisce di nuovo con \\([\\mathrm B]/[\\mathrm A]={{K}}\\): \\([\\mathrm B]={{K}}\\cdot{{a+K*a+d}}/(1+{{K}})\\simeq{{risposta|3}}\\ \\mathrm M\\).",
+   "format": "\\({{valore|3}}\\ \\mathrm M\\)",
+   "distractors": [
+    {
+     "value": "K*a",
+     "why": "Quella è la concentrazione prima dell’aggiunta: l’equilibrio si sposta."
+    },
+    {
+     "value": "K*(a+d)",
+     "why": "Una parte di A si trasforma in B, e A diminuisce rispetto a \\({{a+d}}\\)."
+    },
+    {
+     "value": "K*a+d",
+     "why": "Soltanto una parte di A aggiunto si trasforma in B."
+    },
+    {
+     "value": "(a+K*a+d)/(1+K)",
+     "why": "Quella è la concentrazione di A al nuovo equilibrio."
+    }
+   ]
+  },
+  {
+   "id": "pc20-quoziente",
+   "topic": "quoziente dopo una perturbazione",
+   "concepts": [
+    "quoziente di reazione",
+    "perturbazione di un equilibrio"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "c1",
+     "values": [
+      0.02,
+      0.03,
+      0.033,
+      0.04,
+      0.05
+     ]
+    },
+    {
+     "name": "c2",
+     "values": [
+      0.01,
+      0.012,
+      0.014,
+      0.016
+     ]
+    },
+    {
+     "name": "dd",
+     "from": 0.002,
+     "to": 0.02,
+     "step": 0.002
+    }
+   ],
+   "guards": [
+    "abs(dd)"
+   ],
+   "answer": "(c2+dd)*(c2+dd)/c1",
+   "check": "risposta*c1-(c2+dd)*(c2+dd)",
+   "prompt": "Una miscela all’equilibrio di \\(\\mathrm{N_2O_4}\\rightleftharpoons2\\,\\mathrm{NO_2}\\) ha \\([\\mathrm{N_2O_4}]={{c1}}\\ \\mathrm M\\) e \\([\\mathrm{NO_2}]={{c2}}\\ \\mathrm M\\). Si aggiunge diossido di azoto portandolo a \\({{c2+dd}}\\ \\mathrm M\\). Quanto vale il quoziente subito dopo l’aggiunta?",
+   "explanation": "Si usano le concentrazioni del momento: \\(Q={{c2+dd}}^2/{{c1}}\\simeq{{risposta/pow(10,floor(log10(risposta)))|2}}\\cdot10^{{{floor(log10(risposta))}}}\\), maggiore della costante \\({{c2*c2/c1/pow(10,floor(log10(c2*c2/c1)))|2}}\\cdot10^{{{floor(log10(c2*c2/c1))}}}\\): la reazione procede verso sinistra.",
+   "format": "\\({{valore/pow(10,floor(log10(valore)))|2}}\\cdot10^{{{floor(log10(valore))}}}\\)",
+   "distractors": [
+    {
+     "value": "c2*c2/c1",
+     "why": "Quella è la costante, calcolata prima dell’aggiunta."
+    },
+    {
+     "value": "(c2+dd)/c1",
+     "why": "La concentrazione di \\(\\mathrm{NO_2}\\) va elevata al quadrato."
+    },
+    {
+     "value": "c1/((c2+dd)*(c2+dd))",
+     "why": "Il prodotto sta al numeratore."
+    },
+    {
+     "value": "(c2*c2+dd)/c1",
+     "why": "Si eleva al quadrato la nuova concentrazione."
+    }
+   ]
+  },
+  {
+   "id": "pc20-sottrazione",
+   "topic": "sottrazione continua del prodotto",
+   "concepts": [
+    "sottrazione di un prodotto",
+    "sottrazione continua del prodotto"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "T",
+     "from": 60,
+     "to": 120,
+     "step": 5
+    },
+    {
+     "name": "ctx",
+     "from": 1,
+     "to": 2
+    }
+   ],
+   "guards": [
+    "abs(T)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "In un’esterificazione, \\(\\text{acido}+\\text{alcol}\\rightleftharpoons\\text{estere}+\\text{acqua}\\), l’estere viene distillato via appena si forma, a \\({{T}}\\ ^\\circ\\mathrm{C}\\) (esempio \\({{ctx}}\\)). Che cosa ottiene questa scelta?",
+   "explanation": "Togliendo continuamente un prodotto il quoziente resta sempre minore della costante: la reazione continua verso destra fino a consumare i reagenti.",
+   "choices": [
+    {
+     "text": "la reazione procede fino a consumare quasi tutti i reagenti",
+     "correct": true
+    },
+    {
+     "text": "la costante di equilibrio aumenta",
+     "why": "La costante dipende soltanto dalla temperatura."
+    },
+    {
+     "text": "la reazione si ferma, perché manca l’estere",
+     "why": "Senza prodotto il quoziente resta minore della costante, e la reazione prosegue."
+    },
+    {
+     "text": "si forma altro acido",
+     "why": "Togliere un prodotto sposta l’equilibrio verso i prodotti."
+    },
+    {
+     "text": "l’acqua si trasforma in estere",
+     "why": "L’acqua è un prodotto, insieme all’estere."
+    }
+   ]
+  },
+  {
+   "id": "pc20-ione-comune",
+   "topic": "effetto dello ione comune",
+   "concepts": [
+    "effetto dello ione comune"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "c",
+     "from": 0.05,
+     "to": 1.0,
+     "step": 0.05
+    },
+    {
+     "name": "cs",
+     "from": 0.05,
+     "to": 1.0,
+     "step": 0.05
+    }
+   ],
+   "guards": [
+    "abs(c)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "A una soluzione \\({{c}}\\ \\mathrm M\\) di acido acetico, in equilibrio secondo \\(\\mathrm{CH_3COOH}\\rightleftharpoons\\mathrm{H^+}+\\mathrm{CH_3COO^-}\\), si aggiunge acetato di sodio fino a \\({{cs}}\\ \\mathrm M\\). Che cosa accade alla dissociazione dell’acido?",
+   "explanation": "Lo ione acetato è comune all’equilibrio: aggiungerlo rende \\(Q>K\\), e la dissociazione arretra. La concentrazione di ioni idrogeno diminuisce.",
+   "choices": [
+    {
+     "text": "diminuisce, perché lo ione acetato è un prodotto dell’equilibrio",
+     "correct": true
+    },
+    {
+     "text": "aumenta, perché c’è più sale in soluzione",
+     "why": "Lo ione acetato aggiunto sposta l’equilibrio verso l’acido indissociato."
+    },
+    {
+     "text": "resta la stessa, perché la costante è fissa",
+     "why": "La costante resta la stessa, ma la posizione dell’equilibrio si sposta."
+    },
+    {
+     "text": "diventa completa",
+     "why": "Lo ione comune riduce la dissociazione."
+    },
+    {
+     "text": "l’acetato di sodio non si scioglie",
+     "why": "Il sale si scioglie e libera ioni acetato."
+    }
+   ]
+  },
+  {
+   "id": "pc20-compressione",
+   "topic": "variazione di volume",
+   "concepts": [
+    "variazione di volume",
+    "costante in pressione"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "f",
+     "values": [
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "name": "dn",
+     "values": [
+      -3,
+      -2
+     ]
+    },
+    {
+     "name": "ctx",
+     "from": 1,
+     "to": 4
+    }
+   ],
+   "guards": [
+    "abs(dn)"
+   ],
+   "answer": "pow(f,dn)",
+   "check": "risposta-pow(f,dn)",
+   "prompt": "Un equilibrio fra gas ha \\(\\Delta n={{dn}}\\) (esempio \\({{ctx}}\\)). Il volume viene ridotto di \\({{f}}\\) volte a temperatura costante, e tutte le pressioni parziali si moltiplicano per \\({{f}}\\). Quanto vale \\(Q_p/K_p\\) subito dopo la compressione?",
+   "explanation": "Ogni pressione si moltiplica per \\({{f}}\\), e il quoziente per \\({{f}}^{\\Delta n}\\): \\(Q/K={{frac(round(risposta*20736),20736)}}\\). Se è minore di uno la reazione procede verso i prodotti, il lato con meno molecole di gas; se è maggiore, verso i reagenti.",
+   "format": "\\({{frac(round(valore*20736),20736)}}\\)",
+   "distractors": [
+    {
+     "value": "pow(f,-dn)",
+     "why": "L’esponente è \\(\\Delta n\\), con il suo segno."
+    },
+    {
+     "value": "1",
+     "why": "Il quoziente cambia quando \\(\\Delta n\\) è diverso da zero."
+    },
+    {
+     "value": "pow(f,dn-1)",
+     "why": "L’esponente è \\(\\Delta n\\)."
+    },
+    {
+     "value": "pow(f,dn+1)",
+     "why": "L’esponente è \\(\\Delta n\\)."
+    }
+   ]
+  },
+  {
+   "id": "pc20-dissociazione",
+   "topic": "variazione di pressione totale",
+   "concepts": [
+    "variazione di pressione totale"
+   ],
+   "difficulty": "media",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "Kp",
+     "values": [
+      0.148,
+      0.5,
+      0.88,
+      1.5,
+      3.0
+     ]
+    },
+    {
+     "name": "P",
+     "values": [
+      0.1,
+      0.25,
+      0.5,
+      1,
+      2,
+      5,
+      10
+     ]
+    }
+   ],
+   "guards": [
+    "abs(P)"
+   ],
+   "answer": "sqrt(Kp/(Kp+4*P))",
+   "check": "risposta*risposta*(Kp+4*P)-Kp",
+   "prompt": "Per la dissociazione \\(\\mathrm{N_2O_4}\\rightleftharpoons2\\,\\mathrm{NO_2}\\), con \\(K_p={{Kp}}\\), la frazione dissociata alla pressione totale \\(P\\) vale \\(\\alpha=\\sqrt{K_p/(K_p+4P)}\\). Quanto vale a \\({{P}}\\ \\mathrm{bar}\\)?",
+   "explanation": "Si sostituisce: \\(\\alpha=\\sqrt{{{Kp}}/({{Kp}}+4\\cdot{{P}})}\\simeq{{risposta|3}}\\). Una pressione più alta riduce la dissociazione, che aumenta le molecole di gas.",
+   "format": "\\({{valore|3}}\\)",
+   "distractors": [
+    {
+     "value": "Kp/(Kp+4*P)",
+     "why": "Va estratta la radice quadrata."
+    },
+    {
+     "value": "sqrt(Kp/(Kp+P))",
+     "why": "Nella formula compare \\(4P\\)."
+    },
+    {
+     "value": "sqrt(Kp/(4*P))",
+     "why": "Al denominatore c’è \\(K_p+4P\\)."
+    },
+    {
+     "value": "1-sqrt(Kp/(Kp+4*P))",
+     "why": "Quella è la frazione non dissociata."
+    }
+   ]
+  },
+  {
+   "id": "pc20-inerte-volume",
+   "topic": "gas inerte a volume costante",
+   "concepts": [
+    "gas inerte a volume costante"
+   ],
+   "difficulty": "media",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "n",
+     "from": 0.1,
+     "to": 2.0,
+     "step": 0.1
+    },
+    {
+     "name": "ctx",
+     "from": 1,
+     "to": 2
+    }
+   ],
+   "guards": [
+    "abs(n)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "A un equilibrio fra gas con \\(\\Delta n\\neq0\\), in un recipiente rigido, si aggiungono \\({{n}}\\ \\mathrm{mol}\\) di argon (esempio \\({{ctx}}\\)). Che cosa accade?",
+   "explanation": "A volume costante l’argon aumenta la pressione totale ma lascia invariate le pressioni parziali dei gas che reagiscono: \\(Q\\) resta uguale a \\(K\\), e l’equilibrio resta dov’era.",
+   "choices": [
+    {
+     "text": "l’equilibrio resta dov’era",
+     "correct": true
+    },
+    {
+     "text": "si sposta verso il lato con meno molecole di gas",
+     "why": "Le pressioni parziali dei gas che reagiscono restano le stesse."
+    },
+    {
+     "text": "si sposta verso il lato con più molecole di gas",
+     "why": "Quello accade aggiungendo il gas a pressione costante."
+    },
+    {
+     "text": "la costante di equilibrio diminuisce",
+     "why": "La costante dipende soltanto dalla temperatura."
+    },
+    {
+     "text": "l’argon reagisce con i prodotti",
+     "why": "L’argon è inerte e resta fuori dalla reazione."
+    }
+   ]
+  },
+  {
+   "id": "pc20-inerte-pressione",
+   "topic": "gas inerte a pressione costante",
+   "concepts": [
+    "gas inerte a pressione costante"
+   ],
+   "difficulty": "media",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "n",
+     "from": 0.1,
+     "to": 2.0,
+     "step": 0.1
+    },
+    {
+     "name": "ctx",
+     "from": 1,
+     "to": 2
+    }
+   ],
+   "guards": [
+    "abs(n)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "A un equilibrio fra gas, \\(\\mathrm{N_2O_4}\\rightleftharpoons2\\,\\mathrm{NO_2}\\), si aggiungono \\({{n}}\\ \\mathrm{mol}\\) di argon mantenendo costante la pressione totale (esempio \\({{ctx}}\\)). Che cosa accade?",
+   "explanation": "Per tenere costante la pressione il volume cresce, e le pressioni parziali dei gas che reagiscono diminuiscono: come in un’espansione, l’equilibrio si sposta verso il lato con più molecole di gas, il diossido di azoto.",
+   "choices": [
+    {
+     "text": "si forma altro diossido di azoto",
+     "correct": true
+    },
+    {
+     "text": "l’equilibrio resta dov’era",
+     "why": "Quello accade aggiungendo il gas inerte a volume costante."
+    },
+    {
+     "text": "si forma altro tetrossido di diazoto",
+     "why": "Le pressioni parziali diminuiscono, e si favorisce il lato con più molecole."
+    },
+    {
+     "text": "la costante di equilibrio aumenta",
+     "why": "La costante dipende soltanto dalla temperatura."
+    },
+    {
+     "text": "l’argon si lega al diossido di azoto",
+     "why": "L’argon è inerte e resta fuori dalla reazione."
+    }
+   ]
+  },
+  {
+   "id": "pc20-esotermica",
+   "topic": "reazione esotermica",
+   "concepts": [
+    "reazione esotermica",
+    "entalpia standard di reazione"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "dH",
+     "from": 20,
+     "to": 200,
+     "step": 10
+    },
+    {
+     "name": "T1",
+     "from": 300,
+     "to": 500,
+     "step": 50
+    },
+    {
+     "name": "dT",
+     "from": 50,
+     "to": 200,
+     "step": 50
+    }
+   ],
+   "guards": [
+    "abs(dH)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Una reazione all’equilibrio ha \\(\\Delta H^\\circ=-{{dH}}\\ \\mathrm{kJ}\\). La temperatura passa da \\({{T1}}\\) a \\({{T1+dT}}\\ \\mathrm K\\). Che cosa accade alla costante di equilibrio?",
+   "explanation": "In una reazione esotermica il calore è un prodotto: scaldare equivale ad aggiungere un prodotto, e la costante diminuisce. L’equilibrio si sposta verso i reagenti.",
+   "choices": [
+    {
+     "text": "diminuisce, e l’equilibrio si sposta verso i reagenti",
+     "correct": true
+    },
+    {
+     "text": "aumenta, e l’equilibrio si sposta verso i prodotti",
+     "why": "Accade con una reazione endotermica."
+    },
+    {
+     "text": "resta la stessa, perché è una costante",
+     "why": "La costante di equilibrio cambia con la temperatura."
+    },
+    {
+     "text": "diminuisce, e l’equilibrio si sposta verso i prodotti",
+     "why": "Una costante minore significa meno prodotti all’equilibrio."
+    },
+    {
+     "text": "diventa negativa",
+     "why": "Una costante di equilibrio è sempre positiva."
+    }
+   ]
+  },
+  {
+   "id": "pc20-endotermica",
+   "topic": "reazione endotermica",
+   "concepts": [
+    "reazione endotermica"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "t1",
+     "from": 0,
+     "to": 20,
+     "step": 5
+    },
+    {
+     "name": "t2",
+     "from": 40,
+     "to": 90,
+     "step": 10
+    }
+   ],
+   "guards": [
+    "abs(t2)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un’ampolla sigillata contiene tetrossido di diazoto, incolore, e diossido di azoto, bruno, in equilibrio; la dissociazione \\(\\mathrm{N_2O_4}\\rightleftharpoons2\\,\\mathrm{NO_2}\\) è endotermica. L’ampolla passa da \\({{t1}}\\) a \\({{t2}}\\ ^\\circ\\mathrm{C}\\). Che cosa si osserva?",
+   "explanation": "In una reazione endotermica la costante cresce con la temperatura: si forma altro diossido, e il colore bruno si intensifica.",
+   "choices": [
+    {
+     "text": "il colore bruno si intensifica",
+     "correct": true
+    },
+    {
+     "text": "il gas diventa incolore",
+     "why": "Scaldando una reazione endotermica si formano altri prodotti."
+    },
+    {
+     "text": "il colore resta lo stesso",
+     "why": "La costante cambia con la temperatura."
+    },
+    {
+     "text": "il gas condensa",
+     "why": "Scaldando il gas si espande, senza condensare."
+    },
+    {
+     "text": "il colore diventa verde",
+     "why": "Il diossido di azoto è bruno-rossastro."
+    }
+   ]
+  },
+  {
+   "id": "pc20-van-t-hoff",
+   "topic": "equazione di van ’t Hoff",
+   "concepts": [
+    "equazione di van 't Hoff",
+    "entalpia standard di reazione"
+   ],
+   "difficulty": "alta",
+   "seconds": 130,
+   "vars": [
+    {
+     "name": "K1",
+     "values": [
+      0.148,
+      0.5,
+      1.0,
+      2.0,
+      10.0
+     ]
+    },
+    {
+     "name": "dH",
+     "from": -100,
+     "to": 100,
+     "step": 10
+    },
+    {
+     "name": "T1",
+     "from": 290,
+     "to": 310,
+     "step": 10
+    },
+    {
+     "name": "dT",
+     "from": 10,
+     "to": 50,
+     "step": 5
+    }
+   ],
+   "guards": [
+    "abs(dH)"
+   ],
+   "answer": "K1*exp(-dH*1000/8.314*(1/(T1+dT)-1/T1))",
+   "check": "risposta/(K1*exp(-dH*1000/8.314*(1/(T1+dT)-1/T1)))-1",
+   "prompt": "Una reazione ha \\(K={{K1}}\\) a \\({{T1}}\\ \\mathrm K\\) e \\(\\Delta H^\\circ={{dH}}\\ \\mathrm{kJ}\\). Quanto vale la costante a \\({{T1+dT}}\\ \\mathrm K\\), supponendo costante \\(\\Delta H^\\circ\\)?",
+   "explanation": "Con l’equazione di van ’t Hoff, \\(\\ln(K_2/K_1)=-\\tfrac{\\Delta H^\\circ}{R}\\left(\\tfrac1{T_2}-\\tfrac1{T_1}\\right)\\), si ottiene \\(K_2\\simeq{{risposta/pow(10,floor(log10(risposta)))|2}}\\cdot10^{{{floor(log10(risposta))}}}\\).",
+   "avanzato": true,
+   "format": "\\({{valore/pow(10,floor(log10(valore)))|2}}\\cdot10^{{{floor(log10(valore))}}}\\)",
+   "distractors": [
+    {
+     "value": "K1*exp(dH*1000/8.314*(1/(T1+dT)-1/T1))",
+     "why": "Il segno meno conta: una reazione endotermica ha costante crescente con la temperatura."
+    },
+    {
+     "value": "K1",
+     "why": "La costante cambia con la temperatura."
+    },
+    {
+     "value": "K1*exp(-dH/8.314*(1/(T1+dT)-1/T1))",
+     "why": "L’entalpia va in joule."
+    },
+    {
+     "value": "K1*(T1+dT)/T1",
+     "why": "La dipendenza dalla temperatura è esponenziale."
+    }
+   ]
+  },
+  {
+   "id": "pc20-van-t-hoff-pendenza",
+   "topic": "entalpia dal grafico di van ’t Hoff",
+   "concepts": [
+    "equazione di van 't Hoff",
+    "entalpia standard di reazione"
+   ],
+   "difficulty": "alta",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "s",
+     "from": -15.0,
+     "to": 15.0,
+     "step": 0.5
+    }
+   ],
+   "guards": [
+    "abs(s)"
+   ],
+   "answer": "-s*8.314",
+   "check": "risposta+s*8.314",
+   "prompt": "In un grafico di van ’t Hoff, con \\(\\ln K\\) in ordinata e \\(1/T\\) in ascissa, la retta ha pendenza \\({{s}}\\cdot10^3\\ \\mathrm K\\). Quanto vale \\(\\Delta H^\\circ\\)?",
+   "explanation": "La pendenza vale \\(-\\Delta H^\\circ/R\\): \\(\\Delta H^\\circ=-({{s}}\\cdot10^3)\\cdot8{,}314\\ \\mathrm J\\simeq{{risposta|1}}\\ \\mathrm{kJ}\\). Una pendenza positiva indica una reazione esotermica.",
+   "avanzato": true,
+   "format": "\\({{valore|1}}\\ \\mathrm{kJ}\\)",
+   "distractors": [
+    {
+     "value": "s*8.314",
+     "why": "La pendenza vale \\(-\\Delta H^\\circ/R\\): il segno si inverte."
+    },
+    {
+     "value": "-s/8.314",
+     "why": "La pendenza va moltiplicata per R."
+    },
+    {
+     "value": "-s*8.314*1000",
+     "why": "Il risultato in joule va portato in kilojoule."
+    },
+    {
+     "value": "-s*0.08314",
+     "why": "Con la pendenza in kelvin si usa \\(R=8{,}314\\ \\mathrm{J/(mol\\,K)}\\)."
+    }
+   ]
+  },
+  {
+   "id": "pc20-ammoniaca",
+   "topic": "costante e temperatura nella sintesi dell’ammoniaca",
+   "concepts": [
+    "processo Haber-Bosch",
+    "costante in pressione",
+    "reazione esotermica"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "i",
+     "from": 0,
+     "to": 4
+    },
+    {
+     "name": "j",
+     "from": 1,
+     "to": 5
+    },
+    {
+     "name": "ctx",
+     "from": 1,
+     "to": 2
+    }
+   ],
+   "guards": [
+    "max(0,j-i)"
+   ],
+   "answer": "(0.00434*(1-min(1,abs(i-0)))+0.000164*(1-min(1,abs(i-1)))+4.51e-05*(1-min(1,abs(i-2)))+1.45e-05*(1-min(1,abs(i-3)))+5.38e-06*(1-min(1,abs(i-4)))+2.25e-06*(1-min(1,abs(i-5))))/(0.00434*(1-min(1,abs(j-0)))+0.000164*(1-min(1,abs(j-1)))+4.51e-05*(1-min(1,abs(j-2)))+1.45e-05*(1-min(1,abs(j-3)))+5.38e-06*(1-min(1,abs(j-4)))+2.25e-06*(1-min(1,abs(j-5))))",
+   "check": "risposta*(0.00434*(1-min(1,abs(j-0)))+0.000164*(1-min(1,abs(j-1)))+4.51e-05*(1-min(1,abs(j-2)))+1.45e-05*(1-min(1,abs(j-3)))+5.38e-06*(1-min(1,abs(j-4)))+2.25e-06*(1-min(1,abs(j-5))))-(0.00434*(1-min(1,abs(i-0)))+0.000164*(1-min(1,abs(i-1)))+4.51e-05*(1-min(1,abs(i-2)))+1.45e-05*(1-min(1,abs(i-3)))+5.38e-06*(1-min(1,abs(i-4)))+2.25e-06*(1-min(1,abs(i-5))))",
+   "prompt": "La costante \\(K_p\\) della sintesi dell’ammoniaca, con le pressioni in atmosfere, vale \\({{(0.00434*(1-min(1,abs(i-0)))+0.000164*(1-min(1,abs(i-1)))+4.51e-05*(1-min(1,abs(i-2)))+1.45e-05*(1-min(1,abs(i-3)))+5.38e-06*(1-min(1,abs(i-4)))+2.25e-06*(1-min(1,abs(i-5))))/pow(10,floor(log10((0.00434*(1-min(1,abs(i-0)))+0.000164*(1-min(1,abs(i-1)))+4.51e-05*(1-min(1,abs(i-2)))+1.45e-05*(1-min(1,abs(i-3)))+5.38e-06*(1-min(1,abs(i-4)))+2.25e-06*(1-min(1,abs(i-5)))))))|2}}\\cdot10^{{{floor(log10((0.00434*(1-min(1,abs(i-0)))+0.000164*(1-min(1,abs(i-1)))+4.51e-05*(1-min(1,abs(i-2)))+1.45e-05*(1-min(1,abs(i-3)))+5.38e-06*(1-min(1,abs(i-4)))+2.25e-06*(1-min(1,abs(i-5))))))}}}\\) a \\({{(300*(1-min(1,abs(i-0)))+400*(1-min(1,abs(i-1)))+450*(1-min(1,abs(i-2)))+500*(1-min(1,abs(i-3)))+550*(1-min(1,abs(i-4)))+600*(1-min(1,abs(i-5))))}}\\ ^\\circ\\mathrm{C}\\) e \\({{(0.00434*(1-min(1,abs(j-0)))+0.000164*(1-min(1,abs(j-1)))+4.51e-05*(1-min(1,abs(j-2)))+1.45e-05*(1-min(1,abs(j-3)))+5.38e-06*(1-min(1,abs(j-4)))+2.25e-06*(1-min(1,abs(j-5))))/pow(10,floor(log10((0.00434*(1-min(1,abs(j-0)))+0.000164*(1-min(1,abs(j-1)))+4.51e-05*(1-min(1,abs(j-2)))+1.45e-05*(1-min(1,abs(j-3)))+5.38e-06*(1-min(1,abs(j-4)))+2.25e-06*(1-min(1,abs(j-5)))))))|2}}\\cdot10^{{{floor(log10((0.00434*(1-min(1,abs(j-0)))+0.000164*(1-min(1,abs(j-1)))+4.51e-05*(1-min(1,abs(j-2)))+1.45e-05*(1-min(1,abs(j-3)))+5.38e-06*(1-min(1,abs(j-4)))+2.25e-06*(1-min(1,abs(j-5))))))}}}\\) a \\({{(300*(1-min(1,abs(j-0)))+400*(1-min(1,abs(j-1)))+450*(1-min(1,abs(j-2)))+500*(1-min(1,abs(j-3)))+550*(1-min(1,abs(j-4)))+600*(1-min(1,abs(j-5))))}}\\ ^\\circ\\mathrm{C}\\) (esempio \\({{ctx}}\\)). Di quante volte diminuisce?",
+   "explanation": "Il rapporto vale \\({{risposta|1}}\\): la reazione è esotermica, e scaldando la costante diminuisce.",
+   "format": "\\({{valore|1}}\\)",
+   "distractors": [
+    {
+     "value": "log10((0.00434*(1-min(1,abs(i-0)))+0.000164*(1-min(1,abs(i-1)))+4.51e-05*(1-min(1,abs(i-2)))+1.45e-05*(1-min(1,abs(i-3)))+5.38e-06*(1-min(1,abs(i-4)))+2.25e-06*(1-min(1,abs(i-5))))/(0.00434*(1-min(1,abs(j-0)))+0.000164*(1-min(1,abs(j-1)))+4.51e-05*(1-min(1,abs(j-2)))+1.45e-05*(1-min(1,abs(j-3)))+5.38e-06*(1-min(1,abs(j-4)))+2.25e-06*(1-min(1,abs(j-5)))))",
+     "why": "Quello è il logaritmo decimale del rapporto."
+    },
+    {
+     "value": "(0.00434*(1-min(1,abs(i-0)))+0.000164*(1-min(1,abs(i-1)))+4.51e-05*(1-min(1,abs(i-2)))+1.45e-05*(1-min(1,abs(i-3)))+5.38e-06*(1-min(1,abs(i-4)))+2.25e-06*(1-min(1,abs(i-5))))/(0.00434*(1-min(1,abs(j-0)))+0.000164*(1-min(1,abs(j-1)))+4.51e-05*(1-min(1,abs(j-2)))+1.45e-05*(1-min(1,abs(j-3)))+5.38e-06*(1-min(1,abs(j-4)))+2.25e-06*(1-min(1,abs(j-5))))/10",
+     "why": "Il conto va rifatto con le potenze di dieci."
+    },
+    {
+     "value": "(0.00434*(1-min(1,abs(i-0)))+0.000164*(1-min(1,abs(i-1)))+4.51e-05*(1-min(1,abs(i-2)))+1.45e-05*(1-min(1,abs(i-3)))+5.38e-06*(1-min(1,abs(i-4)))+2.25e-06*(1-min(1,abs(i-5))))/(0.00434*(1-min(1,abs(j-0)))+0.000164*(1-min(1,abs(j-1)))+4.51e-05*(1-min(1,abs(j-2)))+1.45e-05*(1-min(1,abs(j-3)))+5.38e-06*(1-min(1,abs(j-4)))+2.25e-06*(1-min(1,abs(j-5))))*10",
+     "why": "Il conto va rifatto con le potenze di dieci."
+    },
+    {
+     "value": "((300*(1-min(1,abs(j-0)))+400*(1-min(1,abs(j-1)))+450*(1-min(1,abs(j-2)))+500*(1-min(1,abs(j-3)))+550*(1-min(1,abs(j-4)))+600*(1-min(1,abs(j-5))))-(300*(1-min(1,abs(i-0)))+400*(1-min(1,abs(i-1)))+450*(1-min(1,abs(i-2)))+500*(1-min(1,abs(i-3)))+550*(1-min(1,abs(i-4)))+600*(1-min(1,abs(i-5)))))/10",
+     "why": "Si chiede il rapporto fra le costanti."
+    }
+   ]
+  },
+  {
+   "id": "pc20-catalizzatore",
+   "topic": "catalizzatore ed equilibrio",
+   "concepts": [
+    "catalizzatore"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "t",
+     "from": 300,
+     "to": 500,
+     "step": 25
+    },
+    {
+     "name": "ctx",
+     "from": 1,
+     "to": 3
+    }
+   ],
+   "guards": [
+    "abs(t)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Nella sintesi dell’ammoniaca a \\({{t}}\\ ^\\circ\\mathrm{C}\\) (esempio \\({{ctx}}\\)) si usa un catalizzatore a base di ferro. Che effetto ha sull’equilibrio?",
+   "explanation": "Il catalizzatore abbassa nella stessa misura le barriere della reazione diretta e di quella inversa: l’equilibrio si raggiunge prima, nella stessa posizione.",
+   "choices": [
+    {
+     "text": "l’equilibrio si raggiunge prima, nella stessa posizione",
+     "correct": true
+    },
+    {
+     "text": "l’equilibrio si sposta verso l’ammoniaca",
+     "why": "Il catalizzatore accelera allo stesso modo le due reazioni."
+    },
+    {
+     "text": "la costante di equilibrio aumenta",
+     "why": "La costante dipende soltanto dalla temperatura."
+    },
+    {
+     "text": "il catalizzatore si consuma formando ammoniaca",
+     "why": "Il catalizzatore viene rigenerato."
+    },
+    {
+     "text": "la reazione diventa endotermica",
+     "why": "Il catalizzatore lascia invariato \\(\\Delta H\\)."
+    }
+   ]
+  },
+  {
+   "id": "pc20-compromesso",
+   "topic": "compromesso fra resa e velocità",
+   "concepts": [
+    "compromesso fra resa e velocità",
+    "condizioni di lavoro"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "t",
+     "from": 400,
+     "to": 500,
+     "step": 10
+    },
+    {
+     "name": "P",
+     "from": 150,
+     "to": 300,
+     "step": 10
+    }
+   ],
+   "guards": [
+    "abs(P)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Gli impianti di sintesi dell’ammoniaca lavorano a circa \\({{t}}\\ ^\\circ\\mathrm{C}\\) e \\({{P}}\\ \\mathrm{atm}\\). Perché la temperatura non è più bassa, dato che la reazione è esotermica?",
+   "explanation": "A temperatura più bassa la costante sarebbe più grande, ma la reazione troppo lenta anche con il catalizzatore: la temperatura scelta è un compromesso fra resa all’equilibrio e velocità.",
+   "choices": [
+    {
+     "text": "a temperatura più bassa la reazione sarebbe troppo lenta",
+     "correct": true
+    },
+    {
+     "text": "a temperatura più bassa la costante sarebbe più piccola",
+     "why": "Per una reazione esotermica la costante cresce raffreddando."
+    },
+    {
+     "text": "a temperatura più bassa l’ammoniaca si decomporrebbe",
+     "why": "Raffreddando l’equilibrio favorisce l’ammoniaca."
+    },
+    {
+     "text": "a temperatura più bassa il catalizzatore fonderebbe",
+     "why": "Il ferro fonde sopra i 1500 gradi."
+    },
+    {
+     "text": "a temperatura più bassa servirebbe una pressione minore",
+     "why": "La pressione serve a spostare l’equilibrio verso l’ammoniaca."
+    }
+   ]
+  },
+  {
+   "id": "pc20-ricircolo",
+   "topic": "processo Haber-Bosch",
+   "concepts": [
+    "processo Haber-Bosch",
+    "condizioni di lavoro"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "X",
+     "from": 10,
+     "to": 30,
+     "step": 1
+    },
+    {
+     "name": "ctx",
+     "from": 1,
+     "to": 2
+    }
+   ],
+   "guards": [
+    "abs(X)"
+   ],
+   "answer": "100/X",
+   "check": "risposta*X-100",
+   "prompt": "Nel ciclo di sintesi dell’ammoniaca un singolo passaggio nel reattore converte il \\({{X}}\\%\\) dei gas; l’ammoniaca condensa e i gas non reagiti tornano al reattore (esempio \\({{ctx}}\\)). Quante volte, in media, una molecola di azoto attraversa il reattore prima di diventare ammoniaca?",
+   "explanation": "A ogni passaggio reagisce una frazione \\({{X/100}}\\): in media servono \\(1/{{X/100}}\\simeq{{risposta|1}}\\) passaggi. Il riciclo porta la conversione complessiva oltre il \\(95\\%\\).",
+   "format": "\\({{valore|1}}\\)",
+   "distractors": [
+    {
+     "value": "X/100",
+     "why": "Quella è la frazione convertita in un passaggio."
+    },
+    {
+     "value": "1",
+     "why": "Un passaggio converte soltanto una parte dei gas."
+    },
+    {
+     "value": "100-X",
+     "why": "Quella è la percentuale non convertita in un passaggio."
+    },
+    {
+     "value": "100/(100-X)",
+     "why": "Si divide per la frazione convertita."
+    }
+   ]
+  },
+  {
+   "id": "pc20-contatto",
+   "topic": "processo di contatto",
+   "concepts": [
+    "processo di contatto"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "ms",
+     "from": 10,
+     "to": 1000,
+     "step": 10
+    },
+    {
+     "name": "r",
+     "from": 95,
+     "to": 100,
+     "step": 0.5
+    }
+   ],
+   "guards": [
+    "abs(ms)"
+   ],
+   "answer": "ms/32.06*98.08*r/100",
+   "check": "risposta-ms/32.06*98.08*r/100",
+   "prompt": "Nel processo di contatto lo zolfo diventa anidride solforosa, triossido di zolfo e infine acido solforico, un atomo di zolfo per molecola di acido. Quanti chilogrammi di \\(\\mathrm{H_2SO_4}\\), \\(98{,}08\\ \\mathrm{g/mol}\\), si ottengono da \\({{ms}}\\ \\mathrm{kg}\\) di zolfo, \\(32{,}06\\ \\mathrm{g/mol}\\), con una conversione complessiva del \\({{r}}\\%\\)?",
+   "explanation": "Le moli di acido sono quelle di zolfo per la conversione: \\({{ms}}/32{,}06\\cdot98{,}08\\cdot{{r/100}}\\simeq{{risposta|1}}\\ \\mathrm{kg}\\).",
+   "format": "\\({{valore|1}}\\ \\mathrm{kg}\\)",
+   "distractors": [
+    {
+     "value": "ms*r/100",
+     "why": "La massa cambia: l’acido contiene, oltre allo zolfo, ossigeno e idrogeno."
+    },
+    {
+     "value": "ms/32.06*98.08",
+     "why": "Va applicata la conversione."
+    },
+    {
+     "value": "ms/98.08*32.06*r/100",
+     "why": "Il rapporto delle masse molari è rovesciato."
+    },
+    {
+     "value": "ms/32.06*80.06*r/100",
+     "why": "Quella sarebbe la massa del triossido di zolfo."
+    }
+   ]
+  },
+  {
+   "id": "pc20-selettivita",
+   "topic": "selettività",
+   "concepts": [
+    "selettività"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "t",
+     "from": 200,
+     "to": 300,
+     "step": 10
+    },
+    {
+     "name": "S",
+     "from": 70,
+     "to": 95,
+     "step": 5
+    }
+   ],
+   "guards": [
+    "abs(S)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Una reazione con un prodotto desiderato e un sottoprodotto, a \\({{t}}\\ ^\\circ\\mathrm{C}\\), ha selettività del \\({{S}}\\%\\). Un nuovo catalizzatore porta la selettività oltre il \\(95\\%\\). Che cosa cambia?",
+   "explanation": "Il catalizzatore accelera di più la reazione desiderata: a parità di reagente convertito si forma meno sottoprodotto. La posizione di ciascun equilibrio dipende dalla temperatura e resta la stessa con qualunque catalizzatore.",
+   "choices": [
+    {
+     "text": "una parte maggiore del reagente convertito diventa prodotto desiderato",
+     "correct": true
+    },
+    {
+     "text": "la costante di equilibrio della reazione desiderata aumenta",
+     "why": "Il catalizzatore lascia invariate le costanti."
+    },
+    {
+     "text": "la reazione diventa completa",
+     "why": "La selettività riguarda la ripartizione fra i prodotti."
+    },
+    {
+     "text": "il sottoprodotto si trasforma nel prodotto desiderato",
+     "why": "Il catalizzatore favorisce una via fin dall’inizio."
+    },
+    {
+     "text": "la conversione diventa del cento per cento",
+     "why": "Selettività e conversione sono grandezze diverse."
+    }
+   ]
+  }
+ ]
+}

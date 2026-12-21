@@ -1,0 +1,899 @@
+{
+ "schemaVersion": 1,
+ "unit": "chemistry-16",
+ "planet": 65,
+ "discipline": "Chimica",
+ "livello": "base",
+ "title": "Termochimica e calorimetria · modelli parametrici",
+ "nota": "Ogni modello dichiara i parametri, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente e la formula di ciascun distrattore. Un seme estrae un quesito concreto.",
+ "templates": [
+  {
+   "id": "pc16-sistema",
+   "topic": "sistema e ambiente",
+   "concepts": [
+    "sistema e ambiente"
+   ],
+   "difficulty": "base",
+   "seconds": 60,
+   "vars": [
+    {
+     "name": "V",
+     "from": 100,
+     "to": 1000,
+     "step": 50
+    },
+    {
+     "name": "t",
+     "from": 40,
+     "to": 95,
+     "step": 5
+    }
+   ],
+   "guards": [
+    "abs(V)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un thermos ben chiuso contiene \\({{V}}\\ \\mathrm{mL}\\) di tè a \\({{t}}\\ ^\\circ\\mathrm{C}\\), e per qualche ora la temperatura quasi non cambia. Come si classifica, in prima approssimazione, il sistema formato dal tè?",
+   "explanation": "Il tappo impedisce lo scambio di materia e le pareti isolanti quasi annullano quello di calore: in prima approssimazione il sistema è isolato.",
+   "choices": [
+    {
+     "text": "isolato: non scambia né materia né energia",
+     "correct": true
+    },
+    {
+     "text": "aperto: scambia materia ed energia",
+     "why": "Il tappo impedisce lo scambio di materia."
+    },
+    {
+     "text": "chiuso: scambia energia ma non materia",
+     "why": "Le pareti isolanti rendono quasi nullo lo scambio di calore."
+    },
+    {
+     "text": "aperto, perché il tè è un liquido",
+     "why": "Lo stato fisico non decide il tipo di sistema."
+    },
+    {
+     "text": "isolato, perché il tè è caldo",
+     "why": "Conta che cosa attraversa le pareti."
+    }
+   ]
+  },
+  {
+   "id": "pc16-calore",
+   "topic": "capacità termica e calore specifico",
+   "concepts": [
+    "capacità termica e calore specifico"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "mg",
+     "from": 50,
+     "to": 1000,
+     "step": 50
+    },
+    {
+     "name": "c",
+     "values": [
+      4.18,
+      0.9,
+      0.385,
+      0.45,
+      2.44,
+      0.13
+     ]
+    },
+    {
+     "name": "dT",
+     "from": 5,
+     "to": 60,
+     "step": 5
+    }
+   ],
+   "guards": [
+    "abs(mg)"
+   ],
+   "answer": "mg*c*dT/1000",
+   "check": "risposta*1000-mg*c*dT",
+   "prompt": "Quanto calore serve per scaldare di \\({{dT}}\\ ^\\circ\\mathrm{C}\\) un campione di \\({{mg}}\\ \\mathrm g\\) con calore specifico \\({{c}}\\ \\mathrm{J/(g\\,K)}\\)?",
+   "explanation": "Il calore vale \\(q=mc\\,\\Delta T={{mg}}\\cdot{{c}}\\cdot{{dT}}\\ \\mathrm J\\simeq{{risposta|2}}\\ \\mathrm{kJ}\\).",
+   "format": "\\({{valore|2}}\\ \\mathrm{kJ}\\)",
+   "distractors": [
+    {
+     "value": "mg*c*dT",
+     "why": "Quel valore è in joule."
+    },
+    {
+     "value": "mg*dT/c/1000",
+     "why": "Il calore specifico moltiplica massa e variazione di temperatura."
+    },
+    {
+     "value": "mg*c/1000",
+     "why": "Manca la variazione di temperatura."
+    },
+    {
+     "value": "mg*c*(dT+273.15)/1000",
+     "why": "Una variazione di un grado Celsius vale un kelvin."
+    }
+   ]
+  },
+  {
+   "id": "pc16-mescolamento",
+   "topic": "equilibrio termico",
+   "concepts": [
+    "capacità termica e calore specifico",
+    "calore e lavoro"
+   ],
+   "difficulty": "media",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "m1",
+     "from": 50,
+     "to": 300,
+     "step": 50
+    },
+    {
+     "name": "c1",
+     "values": [
+      0.385,
+      0.45,
+      0.9,
+      0.13
+     ]
+    },
+    {
+     "name": "T1",
+     "from": 80,
+     "to": 200,
+     "step": 10
+    },
+    {
+     "name": "m2",
+     "from": 100,
+     "to": 500,
+     "step": 50
+    },
+    {
+     "name": "T2",
+     "from": 10,
+     "to": 25
+    }
+   ],
+   "guards": [
+    "abs(m1)"
+   ],
+   "answer": "(m1*c1*T1+m2*4.18*T2)/(m1*c1+m2*4.18)",
+   "check": "risposta*(m1*c1+m2*4.18)-(m1*c1*T1+m2*4.18*T2)",
+   "prompt": "Un blocco metallico di \\({{m1}}\\ \\mathrm g\\), calore specifico \\({{c1}}\\ \\mathrm{J/(g\\,K)}\\), a \\({{T1}}\\ ^\\circ\\mathrm{C}\\) viene immerso in \\({{m2}}\\ \\mathrm g\\) di acqua a \\({{T2}}\\ ^\\circ\\mathrm{C}\\), con calore specifico \\(4{,}18\\). Quale temperatura raggiungono, trascurando le perdite?",
+   "explanation": "Il calore ceduto dal metallo è uguale a quello acquistato dall’acqua: \\(T_f=(m_1c_1T_1+m_2c_2T_2)/(m_1c_1+m_2c_2)\\simeq{{risposta|1}}\\ ^\\circ\\mathrm{C}\\).",
+   "format": "\\({{valore|1}}\\ ^\\circ\\mathrm{C}\\)",
+   "distractors": [
+    {
+     "value": "(T1+T2)/2",
+     "why": "Le due temperature pesano secondo le capacità termiche."
+    },
+    {
+     "value": "(m1*T1+m2*T2)/(m1+m2)",
+     "why": "Le masse vanno moltiplicate per i calori specifici."
+    },
+    {
+     "value": "(m1*c1*T2+m2*4.18*T1)/(m1*c1+m2*4.18)",
+     "why": "Ogni temperatura va con la capacità termica del proprio corpo."
+    },
+    {
+     "value": "T2",
+     "why": "Il blocco caldo scalda l’acqua."
+    }
+   ]
+  },
+  {
+   "id": "pc16-lavoro",
+   "topic": "lavoro di espansione",
+   "concepts": [
+    "lavoro di espansione"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "P",
+     "from": 1,
+     "to": 5
+    },
+    {
+     "name": "dV",
+     "from": 0.5,
+     "to": 10.0,
+     "step": 0.5
+    }
+   ],
+   "guards": [
+    "abs(dV)"
+   ],
+   "answer": "-P*dV*100",
+   "check": "risposta+P*dV*100",
+   "prompt": "Un gas si espande di \\({{dV}}\\ \\mathrm L\\) contro una pressione esterna costante di \\({{P}}\\ \\mathrm{bar}\\). Quanto vale il lavoro scambiato dal sistema, con la convenzione per cui è positivo il lavoro ricevuto?",
+   "explanation": "Il lavoro vale \\(w=-P_\\mathrm{est}\\Delta V\\), e \\(1\\ \\mathrm{L\\,bar}=100\\ \\mathrm J\\): \\(w=-{{P}}\\cdot{{dV}}\\cdot100={{risposta}}\\ \\mathrm J\\). In un’espansione il sistema cede energia.",
+   "format": "\\({{valore}}\\ \\mathrm J\\)",
+   "distractors": [
+    {
+     "value": "P*dV*100",
+     "why": "In un’espansione il sistema compie lavoro sull’ambiente e perde energia: il segno è negativo."
+    },
+    {
+     "value": "-P*dV",
+     "why": "Un litro per bar vale cento joule."
+    },
+    {
+     "value": "-P*dV*1000",
+     "why": "Un litro per bar vale cento joule."
+    },
+    {
+     "value": "-P*dV*10",
+     "why": "Un litro per bar vale cento joule."
+    }
+   ]
+  },
+  {
+   "id": "pc16-primo",
+   "topic": "primo principio",
+   "concepts": [
+    "primo principio della termodinamica",
+    "calore e lavoro"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "q",
+     "from": 50,
+     "to": 900,
+     "step": 10
+    },
+    {
+     "name": "w",
+     "from": 20,
+     "to": 600,
+     "step": 10
+    }
+   ],
+   "guards": [
+    "abs(q-w)"
+   ],
+   "answer": "q-w",
+   "check": "risposta-q+w",
+   "prompt": "Un gas assorbe \\({{q}}\\ \\mathrm J\\) di calore e, espandendosi, compie sull’ambiente un lavoro di \\({{w}}\\ \\mathrm J\\). Di quanto varia la sua energia interna?",
+   "explanation": "Con la convenzione del sistema ciò che entra è positivo: \\(q=+{{q}}\\ \\mathrm J\\), \\(w=-{{w}}\\ \\mathrm J\\), e \\(\\Delta U=q+w={{risposta}}\\ \\mathrm J\\).",
+   "format": "\\({{valore}}\\ \\mathrm J\\)",
+   "distractors": [
+    {
+     "value": "q+w",
+     "why": "Il lavoro compiuto dal gas sull’ambiente gli sottrae energia."
+    },
+    {
+     "value": "w-q",
+     "why": "Il calore assorbito aumenta l’energia del gas."
+    },
+    {
+     "value": "-q-w",
+     "why": "Il calore assorbito è positivo."
+    },
+    {
+     "value": "q",
+     "why": "Una parte dell’energia ricevuta esce come lavoro."
+    }
+   ]
+  },
+  {
+   "id": "pc16-primo-compressione",
+   "topic": "primo principio",
+   "concepts": [
+    "primo principio della termodinamica",
+    "calore e lavoro"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "q",
+     "from": 50,
+     "to": 900,
+     "step": 10
+    },
+    {
+     "name": "w",
+     "from": 20,
+     "to": 600,
+     "step": 10
+    }
+   ],
+   "guards": [
+    "abs(q-w)"
+   ],
+   "answer": "w-q",
+   "check": "risposta-w+q",
+   "prompt": "Un gas viene compresso: l’ambiente compie su di esso un lavoro di \\({{w}}\\ \\mathrm J\\), e intanto il gas cede all’ambiente \\({{q}}\\ \\mathrm J\\) di calore. Di quanto varia la sua energia interna?",
+   "explanation": "Con la convenzione del sistema: \\(w=+{{w}}\\ \\mathrm J\\), \\(q=-{{q}}\\ \\mathrm J\\), e \\(\\Delta U=q+w={{risposta}}\\ \\mathrm J\\).",
+   "format": "\\({{valore}}\\ \\mathrm J\\)",
+   "distractors": [
+    {
+     "value": "q+w",
+     "why": "Il calore ceduto sottrae energia al gas."
+    },
+    {
+     "value": "q-w",
+     "why": "Il lavoro ricevuto aumenta l’energia del gas, il calore ceduto la diminuisce."
+    },
+    {
+     "value": "-q-w",
+     "why": "Il lavoro ricevuto è positivo."
+    },
+    {
+     "value": "w",
+     "why": "Una parte dell’energia ricevuta esce come calore."
+    }
+   ]
+  },
+  {
+   "id": "pc16-entalpia",
+   "topic": "entalpia e variazione di entalpia",
+   "concepts": [
+    "entalpia e variazione di entalpia"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "dU",
+     "from": -900,
+     "to": -100,
+     "step": 10
+    },
+    {
+     "name": "dn",
+     "from": -3,
+     "to": 3
+    },
+    {
+     "name": "T",
+     "from": 280,
+     "to": 400,
+     "step": 10
+    }
+   ],
+   "guards": [
+    "abs(dn)"
+   ],
+   "answer": "dU+dn*8.314*T/1000",
+   "check": "risposta-dU-dn*8.314*T/1000",
+   "prompt": "Una reazione a \\({{T}}\\ \\mathrm K\\) ha \\(\\Delta U={{dU}}\\ \\mathrm{kJ}\\) e fa variare le moli di gas di \\(\\Delta n_\\mathrm{gas}={{dn}}\\). Quanto vale \\(\\Delta H\\), con \\(R=8{,}314\\ \\mathrm{J/(mol\\,K)}\\)?",
+   "explanation": "Per i gas ideali \\(\\Delta H=\\Delta U+\\Delta n_\\mathrm{gas}RT={{dU}}+({{dn}})\\cdot8{,}314\\cdot{{T}}/1000\\simeq{{risposta|2}}\\ \\mathrm{kJ}\\).",
+   "format": "\\({{valore|2}}\\ \\mathrm{kJ}\\)",
+   "distractors": [
+    {
+     "value": "dU",
+     "why": "La variazione delle moli di gas cambia il lavoro di espansione."
+    },
+    {
+     "value": "dU-dn*8.314*T/1000",
+     "why": "Il termine si somma: \\(\\Delta H=\\Delta U+\\Delta n_\\mathrm{gas}RT\\)."
+    },
+    {
+     "value": "dU+dn*8.314*T",
+     "why": "Il prodotto \\(RT\\) è in joule e va portato in kilojoule."
+    },
+    {
+     "value": "dU+dn*8.314*(T-273.15)/1000",
+     "why": "La temperatura va in kelvin."
+    }
+   ]
+  },
+  {
+   "id": "pc16-esotermica",
+   "topic": "reazioni esotermiche ed endotermiche",
+   "concepts": [
+    "reazioni esotermiche ed endotermiche"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "dH",
+     "from": 20,
+     "to": 900,
+     "step": 10
+    }
+   ],
+   "guards": [
+    "abs(dH)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Una reazione in soluzione ha \\(\\Delta H=-{{dH}}\\ \\mathrm{kJ/mol}\\). Che cosa accade alla soluzione mentre la reazione avviene in un recipiente isolato?",
+   "explanation": "Un \\(\\Delta H\\) negativo indica una reazione esotermica: l’entalpia del sistema chimico diminuisce, il calore passa alla soluzione e la sua temperatura sale.",
+   "choices": [
+    {
+     "text": "si scalda, perché la reazione cede calore",
+     "correct": true
+    },
+    {
+     "text": "si raffredda, perché la reazione assorbe calore",
+     "why": "Un ΔH negativo indica che la reazione cede calore."
+    },
+    {
+     "text": "resta alla stessa temperatura, perché il recipiente è isolato",
+     "why": "Il calore resta dentro il recipiente e scalda la soluzione."
+    },
+    {
+     "text": "si scalda, perché l’entalpia dei prodotti è maggiore",
+     "why": "I prodotti hanno entalpia minore dei reagenti."
+    },
+    {
+     "text": "congela",
+     "why": "La reazione cede calore alla soluzione."
+    }
+   ]
+  },
+  {
+   "id": "pc16-tazza",
+   "topic": "calorimetro a pressione costante",
+   "concepts": [
+    "calorimetro a pressione costante"
+   ],
+   "difficulty": "media",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "ms",
+     "from": 50,
+     "to": 200,
+     "step": 10
+    },
+    {
+     "name": "dT",
+     "from": -10.0,
+     "to": 10.0,
+     "step": 0.5
+    },
+    {
+     "name": "n",
+     "from": 0.05,
+     "to": 0.5,
+     "step": 0.05
+    }
+   ],
+   "guards": [
+    "abs(dT)"
+   ],
+   "answer": "-ms*4.18*dT/n/1000",
+   "check": "risposta*n*1000+ms*4.18*dT",
+   "prompt": "In un calorimetro a tazza \\({{n}}\\ \\mathrm{mol}\\) di un sale si sciolgono in acqua, e i \\({{ms}}\\ \\mathrm g\\) di soluzione, con calore specifico \\(4{,}18\\ \\mathrm{J/(g\\,K)}\\), cambiano temperatura di \\({{dT}}\\ ^\\circ\\mathrm{C}\\). Quanto vale l’entalpia di soluzione per mole di sale, trascurando la capacità termica del calorimetro?",
+   "explanation": "Il calore della dissoluzione è l’opposto di quello acquistato dalla soluzione: \\(q=-{{ms}}\\cdot4{,}18\\cdot({{dT}})\\ \\mathrm J\\), che diviso per le moli dà \\({{risposta|1}}\\ \\mathrm{kJ/mol}\\).",
+   "format": "\\({{valore|1}}\\ \\mathrm{kJ/mol}\\)",
+   "distractors": [
+    {
+     "value": "ms*4.18*dT/n/1000",
+     "why": "Se la soluzione si scalda, la dissoluzione ha ceduto calore: il segno si inverte."
+    },
+    {
+     "value": "-ms*4.18*dT/1000",
+     "why": "Il calore va diviso per le moli di sale."
+    },
+    {
+     "value": "-ms*4.18*dT*n/1000",
+     "why": "Il calore va diviso per le moli di sale."
+    },
+    {
+     "value": "-ms*dT/n/1000",
+     "why": "Manca il calore specifico della soluzione."
+    }
+   ]
+  },
+  {
+   "id": "pc16-bomba",
+   "topic": "bomba calorimetrica",
+   "concepts": [
+    "bomba calorimetrica"
+   ],
+   "difficulty": "media",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "Cc",
+     "from": 5.0,
+     "to": 12.0,
+     "step": 0.1
+    },
+    {
+     "name": "dT",
+     "from": 1.0,
+     "to": 5.0,
+     "step": 0.05
+    },
+    {
+     "name": "mg",
+     "from": 0.2,
+     "to": 1.5,
+     "step": 0.05
+    },
+    {
+     "name": "M",
+     "values": [
+      46.07,
+      32.04,
+      180.16,
+      122.12,
+      16.04,
+      58.08
+     ]
+    }
+   ],
+   "guards": [
+    "abs(mg)"
+   ],
+   "answer": "-Cc*dT/(mg/M)",
+   "check": "risposta*mg/M+Cc*dT",
+   "prompt": "In una bomba calorimetrica, di capacità termica \\({{Cc}}\\ \\mathrm{kJ/K}\\), brucia \\({{mg}}\\ \\mathrm g\\) di una sostanza di massa molare \\({{M}}\\ \\mathrm{g/mol}\\), e la temperatura sale di \\({{dT}}\\ \\mathrm K\\). Quanto vale \\(\\Delta U\\) di combustione per mole?",
+   "explanation": "A volume costante il calore misurato è \\(\\Delta U\\): \\(q=-{{Cc}}\\cdot{{dT}}\\ \\mathrm{kJ}\\) per \\({{mg}}/{{M}}\\) moli, cioè \\({{risposta|0}}\\ \\mathrm{kJ/mol}\\).",
+   "format": "\\({{valore|0}}\\ \\mathrm{kJ/mol}\\)",
+   "distractors": [
+    {
+     "value": "Cc*dT/(mg/M)",
+     "why": "La combustione cede calore alla bomba: il segno è negativo."
+    },
+    {
+     "value": "-Cc*dT",
+     "why": "Quello è il calore del campione; va riferito a una mole."
+    },
+    {
+     "value": "-Cc*dT/mg",
+     "why": "Quello è il valore per grammo."
+    },
+    {
+     "value": "-Cc*dT*M",
+     "why": "Il calore si divide per le moli bruciate, cioè per la massa divisa per la massa molare."
+    }
+   ]
+  },
+  {
+   "id": "pc16-hess",
+   "topic": "legge di Hess",
+   "concepts": [
+    "legge di Hess"
+   ],
+   "difficulty": "media",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "H1",
+     "from": -500,
+     "to": 300,
+     "step": 10
+    },
+    {
+     "name": "H2",
+     "from": -500,
+     "to": 300,
+     "step": 10
+    },
+    {
+     "name": "a",
+     "values": [
+      2,
+      3
+     ]
+    },
+    {
+     "name": "b",
+     "values": [
+      -2,
+      -1
+     ]
+    }
+   ],
+   "guards": [
+    "abs(H1)",
+    "abs(H2)"
+   ],
+   "answer": "a*H1+b*H2",
+   "check": "risposta-a*H1-b*H2",
+   "prompt": "La reazione cercata si ottiene sommando la reazione 1, con \\(\\Delta H_1={{H1}}\\ \\mathrm{kJ}\\), moltiplicata per \\({{a}}\\), e la reazione 2, con \\(\\Delta H_2={{H2}}\\ \\mathrm{kJ}\\), moltiplicata per \\({{b}}\\) (un fattore negativo significa che va scritta al contrario). Quanto vale il suo \\(\\Delta H\\)?",
+   "explanation": "Per la legge di Hess le entalpie si combinano come le equazioni: \\({{a}}\\cdot({{H1}})+({{b}})\\cdot({{H2}})={{risposta}}\\ \\mathrm{kJ}\\).",
+   "format": "\\({{valore}}\\ \\mathrm{kJ}\\)",
+   "distractors": [
+    {
+     "value": "H1+H2",
+     "why": "Ogni entalpia va moltiplicata per il suo fattore, con il segno."
+    },
+    {
+     "value": "a*H1+abs(b)*H2",
+     "why": "Una reazione scritta al contrario cambia segno all’entalpia."
+    },
+    {
+     "value": "a*H1",
+     "why": "Anche la reazione 2 entra nella somma."
+    },
+    {
+     "value": "H1+b*H2",
+     "why": "Anche la reazione 1 va moltiplicata per il suo fattore."
+    }
+   ]
+  },
+  {
+   "id": "pc16-formazione",
+   "topic": "entalpie standard di formazione",
+   "concepts": [
+    "entalpie standard di formazione"
+   ],
+   "difficulty": "media",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "fA",
+     "from": -300,
+     "to": 100,
+     "step": 10
+    },
+    {
+     "name": "fC",
+     "from": -500,
+     "to": -50,
+     "step": 10
+    },
+    {
+     "name": "fD",
+     "from": -300,
+     "to": -50,
+     "step": 10
+    }
+   ],
+   "guards": [
+    "abs(fA)"
+   ],
+   "answer": "fC+2*fD-fA",
+   "check": "risposta-fC-2*fD+fA",
+   "prompt": "Per la reazione \\(\\mathrm A+2\\,\\mathrm{O_2}\\to\\mathrm C+2\\,\\mathrm D\\) le entalpie standard di formazione valgono \\({{fA}}\\) per A, \\({{fC}}\\) per C e \\({{fD}}\\ \\mathrm{kJ/mol}\\) per D. Quanto vale \\(\\Delta_\\mathrm rH^\\circ\\)?",
+   "explanation": "Si sommano le entalpie di formazione dei prodotti, ciascuna per il suo coefficiente, e si tolgono quelle dei reagenti; quella dell’ossigeno, elemento nel suo stato standard, è zero: \\({{fC}}+2\\cdot({{fD}})-({{fA}})={{risposta}}\\ \\mathrm{kJ}\\).",
+   "format": "\\({{valore}}\\ \\mathrm{kJ}\\)",
+   "distractors": [
+    {
+     "value": "fC+fD-fA",
+     "why": "Il prodotto D ha coefficiente due."
+    },
+    {
+     "value": "fA-fC-2*fD",
+     "why": "L’ordine è prodotti meno reagenti."
+    },
+    {
+     "value": "fC+2*fD+fA",
+     "why": "Le entalpie dei reagenti si sottraggono."
+    },
+    {
+     "value": "fC+2*fD",
+     "why": "Anche il reagente A ha la sua entalpia di formazione."
+    }
+   ]
+  },
+  {
+   "id": "pc16-legami",
+   "topic": "entalpie di legame",
+   "concepts": [
+    "entalpie di legame"
+   ],
+   "difficulty": "media",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "nr",
+     "from": 1,
+     "to": 4
+    },
+    {
+     "name": "Er",
+     "from": 150,
+     "to": 500,
+     "step": 10
+    },
+    {
+     "name": "nf",
+     "from": 1,
+     "to": 4
+    },
+    {
+     "name": "Ef",
+     "from": 150,
+     "to": 500,
+     "step": 10
+    }
+   ],
+   "guards": [
+    "abs(nr*Er-nf*Ef)",
+    "abs(nr-nf)+abs(Er-Ef)"
+   ],
+   "answer": "nr*Er-nf*Ef",
+   "check": "risposta-nr*Er+nf*Ef",
+   "prompt": "In una reazione in fase gassosa si rompono legami da \\({{Er}}\\ \\mathrm{kJ/mol}\\), in numero di \\({{nr}}\\), e se ne formano da \\({{Ef}}\\ \\mathrm{kJ/mol}\\), in numero di \\({{nf}}\\). Quanto vale la stima di \\(\\Delta_\\mathrm rH\\) dalle entalpie di legame?",
+   "explanation": "Rompere legami costa energia, formarli ne libera: \\(\\Delta_\\mathrm rH\\simeq{{nr}}\\cdot{{Er}}-{{nf}}\\cdot{{Ef}}={{risposta}}\\ \\mathrm{kJ}\\).",
+   "format": "\\({{valore}}\\ \\mathrm{kJ}\\)",
+   "distractors": [
+    {
+     "value": "nf*Ef-nr*Er",
+     "why": "Il segno è invertito: i legami rotti costano energia."
+    },
+    {
+     "value": "Er-Ef",
+     "why": "Ogni energia va moltiplicata per il numero di legami."
+    },
+    {
+     "value": "nr*Er+nf*Ef",
+     "why": "La formazione dei legami libera energia."
+    },
+    {
+     "value": "nr*Er",
+     "why": "Anche i legami formati entrano nel bilancio."
+    }
+   ]
+  },
+  {
+   "id": "pc16-combustibile",
+   "topic": "potere calorifico",
+   "concepts": [
+    "potere calorifico dei combustibili"
+   ],
+   "difficulty": "base",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "i",
+     "from": 0,
+     "to": 6
+    },
+    {
+     "name": "mg",
+     "from": 1,
+     "to": 50
+    }
+   ],
+   "guards": [
+    "abs(mg)"
+   ],
+   "answer": "mg*(890*(1-min(1,abs(i-0)))+1367*(1-min(1,abs(i-1)))+2220*(1-min(1,abs(i-2)))+2878*(1-min(1,abs(i-3)))+5470*(1-min(1,abs(i-4)))+726*(1-min(1,abs(i-5)))+286*(1-min(1,abs(i-6))))/(16.04*(1-min(1,abs(i-0)))+46.07*(1-min(1,abs(i-1)))+44.10*(1-min(1,abs(i-2)))+58.12*(1-min(1,abs(i-3)))+114.23*(1-min(1,abs(i-4)))+32.04*(1-min(1,abs(i-5)))+2.016*(1-min(1,abs(i-6))))",
+   "check": "risposta*(16.04*(1-min(1,abs(i-0)))+46.07*(1-min(1,abs(i-1)))+44.10*(1-min(1,abs(i-2)))+58.12*(1-min(1,abs(i-3)))+114.23*(1-min(1,abs(i-4)))+32.04*(1-min(1,abs(i-5)))+2.016*(1-min(1,abs(i-6))))-mg*(890*(1-min(1,abs(i-0)))+1367*(1-min(1,abs(i-1)))+2220*(1-min(1,abs(i-2)))+2878*(1-min(1,abs(i-3)))+5470*(1-min(1,abs(i-4)))+726*(1-min(1,abs(i-5)))+286*(1-min(1,abs(i-6))))",
+   "prompt": "Un combustibile ha entalpia di combustione di \\(-{{(890*(1-min(1,abs(i-0)))+1367*(1-min(1,abs(i-1)))+2220*(1-min(1,abs(i-2)))+2878*(1-min(1,abs(i-3)))+5470*(1-min(1,abs(i-4)))+726*(1-min(1,abs(i-5)))+286*(1-min(1,abs(i-6))))}}\\ \\mathrm{kJ/mol}\\) e massa molare \\({{(16.04*(1-min(1,abs(i-0)))+46.07*(1-min(1,abs(i-1)))+44.10*(1-min(1,abs(i-2)))+58.12*(1-min(1,abs(i-3)))+114.23*(1-min(1,abs(i-4)))+32.04*(1-min(1,abs(i-5)))+2.016*(1-min(1,abs(i-6))))}}\\ \\mathrm{g/mol}\\). Quanto calore libera la combustione completa di \\({{mg}}\\ \\mathrm g\\)?",
+   "explanation": "Il potere calorifico è \\({{(890*(1-min(1,abs(i-0)))+1367*(1-min(1,abs(i-1)))+2220*(1-min(1,abs(i-2)))+2878*(1-min(1,abs(i-3)))+5470*(1-min(1,abs(i-4)))+726*(1-min(1,abs(i-5)))+286*(1-min(1,abs(i-6))))/(16.04*(1-min(1,abs(i-0)))+46.07*(1-min(1,abs(i-1)))+44.10*(1-min(1,abs(i-2)))+58.12*(1-min(1,abs(i-3)))+114.23*(1-min(1,abs(i-4)))+32.04*(1-min(1,abs(i-5)))+2.016*(1-min(1,abs(i-6))))|2}}\\ \\mathrm{kJ/g}\\), il calore per mole diviso per la massa molare; per \\({{mg}}\\ \\mathrm g\\) il calore è \\({{risposta|1}}\\ \\mathrm{kJ}\\).",
+   "format": "\\({{valore|1}}\\ \\mathrm{kJ}\\)",
+   "distractors": [
+    {
+     "value": "mg*(890*(1-min(1,abs(i-0)))+1367*(1-min(1,abs(i-1)))+2220*(1-min(1,abs(i-2)))+2878*(1-min(1,abs(i-3)))+5470*(1-min(1,abs(i-4)))+726*(1-min(1,abs(i-5)))+286*(1-min(1,abs(i-6))))",
+     "why": "L’entalpia è per mole: servono le moli bruciate."
+    },
+    {
+     "value": "(890*(1-min(1,abs(i-0)))+1367*(1-min(1,abs(i-1)))+2220*(1-min(1,abs(i-2)))+2878*(1-min(1,abs(i-3)))+5470*(1-min(1,abs(i-4)))+726*(1-min(1,abs(i-5)))+286*(1-min(1,abs(i-6))))/(16.04*(1-min(1,abs(i-0)))+46.07*(1-min(1,abs(i-1)))+44.10*(1-min(1,abs(i-2)))+58.12*(1-min(1,abs(i-3)))+114.23*(1-min(1,abs(i-4)))+32.04*(1-min(1,abs(i-5)))+2.016*(1-min(1,abs(i-6))))",
+     "why": "Quello è il calore per grammo; va moltiplicato per la massa."
+    },
+    {
+     "value": "mg*(16.04*(1-min(1,abs(i-0)))+46.07*(1-min(1,abs(i-1)))+44.10*(1-min(1,abs(i-2)))+58.12*(1-min(1,abs(i-3)))+114.23*(1-min(1,abs(i-4)))+32.04*(1-min(1,abs(i-5)))+2.016*(1-min(1,abs(i-6))))/(890*(1-min(1,abs(i-0)))+1367*(1-min(1,abs(i-1)))+2220*(1-min(1,abs(i-2)))+2878*(1-min(1,abs(i-3)))+5470*(1-min(1,abs(i-4)))+726*(1-min(1,abs(i-5)))+286*(1-min(1,abs(i-6))))",
+     "why": "Il potere calorifico è il calore per mole diviso per la massa molare."
+    },
+    {
+     "value": "mg*(890*(1-min(1,abs(i-0)))+1367*(1-min(1,abs(i-1)))+2220*(1-min(1,abs(i-2)))+2878*(1-min(1,abs(i-3)))+5470*(1-min(1,abs(i-4)))+726*(1-min(1,abs(i-5)))+286*(1-min(1,abs(i-6))))/(16.04*(1-min(1,abs(i-0)))+46.07*(1-min(1,abs(i-1)))+44.10*(1-min(1,abs(i-2)))+58.12*(1-min(1,abs(i-3)))+114.23*(1-min(1,abs(i-4)))+32.04*(1-min(1,abs(i-5)))+2.016*(1-min(1,abs(i-6))))/1000",
+     "why": "Il risultato è già in kilojoule."
+    }
+   ]
+  },
+  {
+   "id": "pc16-acqua-vapore",
+   "topic": "entalpia dei cambiamenti di stato",
+   "concepts": [
+    "entalpia dei cambiamenti di stato"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "dH",
+     "from": -3000,
+     "to": -200,
+     "step": 10
+    },
+    {
+     "name": "nw",
+     "from": 1,
+     "to": 6
+    }
+   ],
+   "guards": [
+    "abs(dH)"
+   ],
+   "answer": "dH+nw*44.0",
+   "check": "risposta-dH-nw*44.0",
+   "prompt": "Una combustione produce \\({{nw}}\\ \\mathrm{mol}\\) di acqua per mole di combustibile, e con acqua liquida ha \\(\\Delta H={{dH}}\\ \\mathrm{kJ/mol}\\). Quanto vale se l’acqua resta vapore, sapendo che la vaporizzazione dell’acqua a \\(25\\ ^\\circ\\mathrm{C}\\) richiede \\(44{,}0\\ \\mathrm{kJ/mol}\\)?",
+   "explanation": "Producendo vapore invece di liquido il calore di condensazione resta nel vapore: \\({{dH}}+{{nw}}\\cdot44{,}0={{risposta}}\\ \\mathrm{kJ/mol}\\), meno calore liberato.",
+   "format": "\\({{valore}}\\ \\mathrm{kJ/mol}\\)",
+   "distractors": [
+    {
+     "value": "dH-nw*44.0",
+     "why": "Con acqua vapore la reazione libera meno calore."
+    },
+    {
+     "value": "dH+44.0",
+     "why": "Si vaporizzano tutte le moli di acqua prodotte."
+    },
+    {
+     "value": "dH",
+     "why": "Lo stato dell’acqua cambia il calore liberato."
+    },
+    {
+     "value": "dH+2*nw*44.0",
+     "why": "Ogni mole di acqua vaporizzata trattiene 44,0 kJ, una volta."
+    }
+   ]
+  },
+  {
+   "id": "pc16-ordini",
+   "topic": "ordini di grandezza",
+   "concepts": [
+    "ordini di grandezza",
+    "potere calorifico dei combustibili"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "pc",
+     "values": [
+      10,
+      20,
+      30,
+      45,
+      50,
+      55,
+      120,
+      142
+     ]
+    },
+    {
+     "name": "mg",
+     "values": [
+      0.001,
+      0.01,
+      0.1,
+      1,
+      10,
+      100,
+      1000
+     ]
+    }
+   ],
+   "guards": [
+    "abs(pc)"
+   ],
+   "answer": "floor(log10(pc*1000*mg*1000))",
+   "check": "risposta-floor(log10(pc*1000*mg*1000))",
+   "prompt": "Un combustibile ha potere calorifico di \\({{pc}}\\ \\mathrm{kJ/g}\\). Qual è l’ordine di grandezza, in joule, del calore liberato bruciando \\({{mg}}\\ \\mathrm{kg}\\)?",
+   "explanation": "Si passa ai grammi e ai joule: \\({{pc}}\\cdot10^3\\cdot{{mg}}\\cdot10^3\\ \\mathrm J\\), dell’ordine di \\(10^{{{risposta}}}\\ \\mathrm J\\).",
+   "format": "\\(10^{{{valore}}}\\ \\mathrm J\\)",
+   "distractors": [
+    {
+     "value": "floor(log10(pc*1000*mg*1000))-3",
+     "why": "I chilogrammi vanno portati in grammi."
+    },
+    {
+     "value": "floor(log10(pc*1000*mg*1000))+3",
+     "why": "Il potere calorifico è riferito al grammo."
+    },
+    {
+     "value": "floor(log10(pc*1000*mg*1000))-1",
+     "why": "Il conto va rifatto con i dati."
+    },
+    {
+     "value": "floor(log10(pc*1000*mg*1000))+1",
+     "why": "Il conto va rifatto con i dati."
+    }
+   ]
+  }
+ ]
+}

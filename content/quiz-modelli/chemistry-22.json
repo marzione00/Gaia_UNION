@@ -1,0 +1,1135 @@
+{
+ "schemaVersion": 1,
+ "unit": "chemistry-22",
+ "planet": 71,
+ "discipline": "Chimica",
+ "livello": "base",
+ "title": "Soluzioni tampone · modelli parametrici",
+ "nota": "Ogni modello dichiara i parametri, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente e la formula di ciascun distrattore. Un seme estrae un quesito concreto.",
+ "templates": [
+  {
+   "id": "pc22-hh",
+   "topic": "equazione di Henderson-Hasselbalch",
+   "concepts": [
+    "equazione di Henderson-Hasselbalch",
+    "soluzione tampone",
+    "coppia coniugata"
+   ],
+   "difficulty": "base",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "pk",
+     "values": [
+      3.15,
+      3.75,
+      4.2,
+      4.74,
+      6.35,
+      7.2,
+      9.25,
+      10.33
+     ]
+    },
+    {
+     "name": "na",
+     "from": 0.02,
+     "to": 0.2,
+     "step": 0.02
+    },
+    {
+     "name": "nb",
+     "from": 0.02,
+     "to": 0.2,
+     "step": 0.02
+    }
+   ],
+   "guards": [
+    "abs(na-nb)"
+   ],
+   "answer": "pk+log10(nb/na)",
+   "check": "risposta-pk-log10(nb/na)",
+   "prompt": "Un tampone contiene, nello stesso volume, \\({{na}}\\ \\mathrm{mol}\\) di un acido debole con \\(\\mathrm pK_\\mathrm a={{pk}}\\) e \\({{nb}}\\ \\mathrm{mol}\\) della sua base coniugata. Quale pH ha?",
+   "explanation": "Con l’equazione di Henderson e Hasselbalch, \\(\\mathrm{pH}=\\mathrm pK_\\mathrm a+\\log_{10}([\\mathrm A^-]/[\\mathrm{HA}])={{pk}}+\\log_{10}({{nb}}/{{na}})\\simeq{{risposta|2}}\\).",
+   "format": "\\({{valore|2}}\\)",
+   "distractors": [
+    {
+     "value": "pk+log10(na/nb)",
+     "why": "Il rapporto è base coniugata diviso acido."
+    },
+    {
+     "value": "pk",
+     "why": "Il pH coincide con il pK\\(_\\mathrm a\\) soltanto con quantità uguali delle due forme."
+    },
+    {
+     "value": "pk+nb/na",
+     "why": "Il rapporto entra con il suo logaritmo."
+    },
+    {
+     "value": "log10(nb/na)",
+     "why": "Al logaritmo del rapporto va sommato il pK\\(_\\mathrm a\\)."
+    }
+   ]
+  },
+  {
+   "id": "pc22-ione-comune",
+   "topic": "effetto dello ione comune",
+   "concepts": [
+    "effetto dello ione comune",
+    "costante di dissociazione acida"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "ka",
+     "values": [
+      1.8,
+      4.5,
+      6.3,
+      7.2
+     ]
+    },
+    {
+     "name": "kae",
+     "values": [
+      -5,
+      -4,
+      -8
+     ]
+    },
+    {
+     "name": "ca",
+     "values": [
+      0.05,
+      0.1,
+      0.2,
+      0.5
+     ]
+    },
+    {
+     "name": "cb",
+     "values": [
+      0.05,
+      0.1,
+      0.2,
+      0.3,
+      0.5
+     ]
+    }
+   ],
+   "guards": [
+    "abs(ca-cb)"
+   ],
+   "answer": "ka*pow(10,kae)*ca/cb",
+   "check": "risposta*cb-ka*pow(10,kae)*ca",
+   "prompt": "Una soluzione contiene un acido debole \\({{ca}}\\ \\mathrm M\\), con \\(K_\\mathrm a={{ka}}\\cdot10^{{{kae}}}\\), e il suo sale sodico \\({{cb}}\\ \\mathrm M\\). Quanto vale \\([\\mathrm{H_3O^+}]\\)?",
+   "explanation": "Lo ione comune sopprime quasi del tutto la ionizzazione dell’acido: \\([\\mathrm{H_3O^+}]=K_\\mathrm a[\\mathrm{HA}]/[\\mathrm A^-]\\simeq{{risposta/pow(10,floor(log10(risposta)))|2}}\\cdot10^{{{floor(log10(risposta))}}}\\ \\mathrm M\\).",
+   "format": "\\({{valore/pow(10,floor(log10(valore)))|2}}\\cdot10^{{{floor(log10(valore))}}}\\ \\mathrm M\\)",
+   "distractors": [
+    {
+     "value": "sqrt(ka*pow(10,kae)*ca)",
+     "why": "Quella vale senza sale: lo ione comune riduce la ionizzazione."
+    },
+    {
+     "value": "ka*pow(10,kae)*cb/ca",
+     "why": "Il rapporto è acido diviso base coniugata."
+    },
+    {
+     "value": "ka*pow(10,kae)",
+     "why": "Il valore coincide con \\(K_\\mathrm a\\) soltanto con concentrazioni uguali."
+    },
+    {
+     "value": "ka*pow(10,kae)*ca*cb",
+     "why": "Le concentrazioni stanno in rapporto."
+    }
+   ]
+  },
+  {
+   "id": "pc22-pka",
+   "topic": "pKa",
+   "concepts": [
+    "pKa",
+    "costante di dissociazione acida"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "ka",
+     "values": [
+      1.0,
+      1.5,
+      1.8,
+      2.5,
+      3.5,
+      4.5,
+      5.6,
+      6.3,
+      7.2,
+      8.0
+     ]
+    },
+    {
+     "name": "kae",
+     "from": -11,
+     "to": -2
+    }
+   ],
+   "guards": [
+    "abs(ka)"
+   ],
+   "answer": "-log10(ka*pow(10,kae))",
+   "check": "risposta+log10(ka*pow(10,kae))",
+   "prompt": "Un acido debole ha \\(K_\\mathrm a={{ka}}\\cdot10^{{{kae}}}\\). Quanto vale il suo \\(\\mathrm pK_\\mathrm a\\)?",
+   "explanation": "Il \\(\\mathrm pK_\\mathrm a\\) è il logaritmo decimale di \\(K_\\mathrm a\\) cambiato di segno: \\({{risposta|2}}\\). Un tampone con quell’acido lavora fra circa \\({{risposta-1|2}}\\) e \\({{risposta+1|2}}\\).",
+   "format": "\\({{valore|2}}\\)",
+   "distractors": [
+    {
+     "value": "log10(ka*pow(10,kae))",
+     "why": "Il logaritmo va cambiato di segno."
+    },
+    {
+     "value": "-kae",
+     "why": "Anche la mantissa conta nel logaritmo."
+    },
+    {
+     "value": "14+log10(ka*pow(10,kae))",
+     "why": "Quello è il pK\\(_\\mathrm b\\) della base coniugata."
+    },
+    {
+     "value": "-ln(ka*pow(10,kae))",
+     "why": "Si usa il logaritmo decimale."
+    }
+   ]
+  },
+  {
+   "id": "pc22-intervallo",
+   "topic": "intervallo di tamponamento",
+   "concepts": [
+    "intervallo di tamponamento"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "pH",
+     "from": 4.0,
+     "to": 10.0,
+     "step": 0.1
+    }
+   ],
+   "guards": [
+    "min(1,max(0,(abs(pH-7.2)-0.1)*100))+min(1,max(0,(1.1-abs(pH-7.2))*100))-1"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Serve un tampone a pH \\({{pH}}\\). Fra le coppie disponibili c’è quella dei fosfati, con \\(\\mathrm pK_\\mathrm a=7{,}20\\). È adatta?",
+   "explanation": "Un tampone lavora bene entro circa un’unità dal suo \\(\\mathrm pK_\\mathrm a\\), dove il rapporto fra le due forme sta fra 0,1 e 10: il pH richiesto cade in quell’intervallo.",
+   "choices": [
+    {
+     "text": "sì, perché il pH richiesto dista meno di un’unità dal pK\\(_\\mathrm a\\)",
+     "correct": true
+    },
+    {
+     "text": "no, perché il pH deve coincidere esattamente con il pK\\(_\\mathrm a\\)",
+     "why": "Il tampone funziona in un intervallo attorno al pK\\(_\\mathrm a\\)."
+    },
+    {
+     "text": "no, perché i fosfati tamponano soltanto a pH acido",
+     "why": "La coppia dei fosfati tampona attorno a 7,2."
+    },
+    {
+     "text": "sì, perché qualunque tampone funziona a qualunque pH",
+     "why": "Lontano dal pK\\(_\\mathrm a\\) una delle due forme quasi manca."
+    },
+    {
+     "text": "no, perché serve un acido forte",
+     "why": "Un tampone richiede un acido debole e la sua base coniugata."
+    }
+   ]
+  },
+  {
+   "id": "pc22-rapporto",
+   "topic": "preparazione di un tampone",
+   "concepts": [
+    "preparazione di un tampone"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "pk",
+     "values": [
+      3.15,
+      3.75,
+      4.2,
+      4.74,
+      6.35,
+      7.2,
+      9.25,
+      10.33
+     ]
+    },
+    {
+     "name": "d",
+     "from": -0.9,
+     "to": 0.9,
+     "step": 0.1
+    }
+   ],
+   "guards": [
+    "abs(d)"
+   ],
+   "answer": "pow(10,d)",
+   "check": "risposta-pow(10,d)",
+   "prompt": "Si vuole un tampone a pH \\({{pk+d}}\\) con un acido debole di \\(\\mathrm pK_\\mathrm a={{pk}}\\). Quale rapporto fra base coniugata e acido serve?",
+   "explanation": "Da \\(\\mathrm{pH}=\\mathrm pK_\\mathrm a+\\log_{10}([\\mathrm A^-]/[\\mathrm{HA}])\\) il rapporto vale \\(10^{\\mathrm{pH}-\\mathrm pK_\\mathrm a}=10^{{{d}}}\\simeq{{risposta|2}}\\).",
+   "format": "\\({{valore|2}}\\)",
+   "distractors": [
+    {
+     "value": "pow(10,-d)",
+     "why": "Quello è il rapporto fra acido e base coniugata."
+    },
+    {
+     "value": "d",
+     "why": "La differenza fra pH e pK\\(_\\mathrm a\\) è il logaritmo del rapporto."
+    },
+    {
+     "value": "1+d",
+     "why": "Il rapporto è una potenza di dieci."
+    },
+    {
+     "value": "pow(10,d)*10",
+     "why": "Il rapporto è \\(10^{\\mathrm{pH}-\\mathrm pK_\\mathrm a}\\)."
+    }
+   ]
+  },
+  {
+   "id": "pc22-preparazione",
+   "topic": "preparazione di un tampone",
+   "concepts": [
+    "preparazione di un tampone"
+   ],
+   "difficulty": "alta",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "d",
+     "values": [
+      -0.5,
+      -0.3,
+      -0.2,
+      0.2,
+      0.3,
+      0.5,
+      0.7
+     ]
+    },
+    {
+     "name": "na",
+     "from": 0.05,
+     "to": 0.5,
+     "step": 0.05
+    },
+    {
+     "name": "M",
+     "values": [
+      82.03,
+      136.08,
+      68.01,
+      141.96
+     ]
+    }
+   ],
+   "guards": [
+    "abs(na)"
+   ],
+   "answer": "na*pow(10,d)*M",
+   "check": "risposta-na*pow(10,d)*M",
+   "prompt": "Un litro di soluzione contiene \\({{na}}\\ \\mathrm{mol}\\) di un acido debole. Per ottenere \\(\\mathrm{pH}-\\mathrm pK_\\mathrm a={{d}}\\), quanti grammi del sale della base coniugata, di massa molare \\({{M}}\\ \\mathrm{g/mol}\\), vanno sciolti?",
+   "explanation": "Il rapporto base su acido deve valere \\(10^{{{d}}}\\), cioè \\({{na}}\\cdot10^{{{d}}}\\simeq{{na*pow(10,d)|3}}\\ \\mathrm{mol}\\) di sale: \\({{risposta|1}}\\ \\mathrm g\\).",
+   "format": "\\({{valore|1}}\\ \\mathrm g\\)",
+   "distractors": [
+    {
+     "value": "na*pow(10,-d)*M",
+     "why": "Il rapporto è base coniugata diviso acido."
+    },
+    {
+     "value": "na*M",
+     "why": "Con quantità uguali il pH coincide con il pK\\(_\\mathrm a\\)."
+    },
+    {
+     "value": "na*pow(10,d)",
+     "why": "Quelle sono le moli; servono i grammi."
+    },
+    {
+     "value": "na*(1+d)*M",
+     "why": "Il rapporto è una potenza di dieci."
+    }
+   ]
+  },
+  {
+   "id": "pc22-acido-forte",
+   "topic": "aggiunta di acido forte",
+   "concepts": [
+    "aggiunta di acido forte"
+   ],
+   "difficulty": "media",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "pk",
+     "values": [
+      3.15,
+      3.75,
+      4.2,
+      4.74,
+      6.35,
+      7.2,
+      9.25,
+      10.33
+     ]
+    },
+    {
+     "name": "n0",
+     "from": 0.05,
+     "to": 0.2,
+     "step": 0.05
+    },
+    {
+     "name": "x",
+     "from": 0.005,
+     "to": 0.04,
+     "step": 0.005
+    }
+   ],
+   "guards": [
+    "max(0,n0-x-0.001)"
+   ],
+   "answer": "pk+log10((n0-x)/(n0+x))",
+   "check": "risposta-pk-log10((n0-x)/(n0+x))",
+   "prompt": "Un litro di tampone contiene \\({{n0}}\\ \\mathrm{mol}\\) di acido debole, con \\(\\mathrm pK_\\mathrm a={{pk}}\\), e \\({{n0}}\\ \\mathrm{mol}\\) di base coniugata. Si aggiungono \\({{x}}\\ \\mathrm{mol}\\) di acido cloridrico, in volume trascurabile. Quale pH si raggiunge?",
+   "explanation": "L’acido forte reagisce con la base coniugata: restano \\({{n0-x}}\\ \\mathrm{mol}\\) di base e \\({{n0+x}}\\ \\mathrm{mol}\\) di acido, e \\(\\mathrm{pH}={{pk}}+\\log_{10}({{n0-x}}/{{n0+x}})\\simeq{{risposta|2}}\\).",
+   "format": "\\({{valore|2}}\\)",
+   "distractors": [
+    {
+     "value": "-log10(x)",
+     "why": "Quello sarebbe il pH dell’acido in acqua pura; il tampone lo neutralizza."
+    },
+    {
+     "value": "pk",
+     "why": "L’acido aggiunto cambia il rapporto fra le due forme."
+    },
+    {
+     "value": "pk+log10((n0+x)/(n0-x))",
+     "why": "L’acido forte consuma la base coniugata e abbassa il pH."
+    },
+    {
+     "value": "pk-x",
+     "why": "Il pH cambia con il logaritmo del rapporto."
+    }
+   ]
+  },
+  {
+   "id": "pc22-base-forte",
+   "topic": "aggiunta di base forte",
+   "concepts": [
+    "aggiunta di base forte"
+   ],
+   "difficulty": "media",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "pk",
+     "values": [
+      3.15,
+      3.75,
+      4.2,
+      4.74,
+      6.35,
+      7.2,
+      9.25,
+      10.33
+     ]
+    },
+    {
+     "name": "n0",
+     "from": 0.05,
+     "to": 0.2,
+     "step": 0.05
+    },
+    {
+     "name": "x",
+     "from": 0.005,
+     "to": 0.04,
+     "step": 0.005
+    }
+   ],
+   "guards": [
+    "max(0,n0-x-0.001)"
+   ],
+   "answer": "pk+log10((n0+x)/(n0-x))",
+   "check": "risposta-pk-log10((n0+x)/(n0-x))",
+   "prompt": "Un litro di tampone contiene \\({{n0}}\\ \\mathrm{mol}\\) di acido debole, con \\(\\mathrm pK_\\mathrm a={{pk}}\\), e \\({{n0}}\\ \\mathrm{mol}\\) di base coniugata. Si aggiungono \\({{x}}\\ \\mathrm{mol}\\) di idrossido di sodio, in volume trascurabile. Quale pH si raggiunge?",
+   "explanation": "La base forte reagisce con l’acido debole: restano \\({{n0-x}}\\ \\mathrm{mol}\\) di acido e \\({{n0+x}}\\ \\mathrm{mol}\\) di base coniugata, e \\(\\mathrm{pH}\\simeq{{risposta|2}}\\).",
+   "format": "\\({{valore|2}}\\)",
+   "distractors": [
+    {
+     "value": "14+log10(x)",
+     "why": "Quello sarebbe il pH della base in acqua pura; il tampone la neutralizza."
+    },
+    {
+     "value": "pk",
+     "why": "La base aggiunta cambia il rapporto fra le due forme."
+    },
+    {
+     "value": "pk+log10((n0-x)/(n0+x))",
+     "why": "La base forte consuma l’acido e alza il pH."
+    },
+    {
+     "value": "pk+x",
+     "why": "Il pH cambia con il logaritmo del rapporto."
+    }
+   ]
+  },
+  {
+   "id": "pc22-capacita",
+   "topic": "capacità tamponante",
+   "concepts": [
+    "capacità tamponante"
+   ],
+   "difficulty": "alta",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "c",
+     "from": 0.01,
+     "to": 1.0,
+     "step": 0.01
+    }
+   ],
+   "guards": [
+    "abs(c)"
+   ],
+   "answer": "9*c/11",
+   "check": "risposta*11-9*c",
+   "prompt": "Un litro di tampone contiene \\({{c}}\\ \\mathrm{mol}\\) di acido debole e \\({{c}}\\ \\mathrm{mol}\\) di base coniugata. Quante moli di acido forte abbassano il pH di un’unità?",
+   "explanation": "Il pH scende di un’unità quando il rapporto base su acido diventa \\(0{,}1\\): \\((c-x)/(c+x)=0{,}1\\), da cui \\(x=9c/11\\simeq{{risposta|3}}\\ \\mathrm{mol}\\). Più concentrato il tampone, maggiore la sua capacità.",
+   "format": "\\({{valore|3}}\\ \\mathrm{mol}\\)",
+   "distractors": [
+    {
+     "value": "c",
+     "why": "Con tutta la base consumata il pH crolla ben oltre un’unità."
+    },
+    {
+     "value": "c/10",
+     "why": "Il rapporto finale deve valere 0,1, e cambia sia la base sia l’acido."
+    },
+    {
+     "value": "9*c/10",
+     "why": "Anche l’acido cresce: \\((c-x)/(c+x)=0{,}1\\)."
+    },
+    {
+     "value": "c/11",
+     "why": "Il conto va rifatto: \\((c-x)/(c+x)=0{,}1\\)."
+    }
+   ]
+  },
+  {
+   "id": "pc22-diluizione",
+   "topic": "diluizione di un tampone",
+   "concepts": [
+    "diluizione di un tampone"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "pk",
+     "values": [
+      3.15,
+      3.75,
+      4.2,
+      4.74,
+      6.35,
+      7.2,
+      9.25,
+      10.33
+     ]
+    },
+    {
+     "name": "f",
+     "from": 2,
+     "to": 10
+    }
+   ],
+   "guards": [
+    "abs(f)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un tampone con \\(\\mathrm pK_\\mathrm a={{pk}}\\) e quantità uguali delle due forme viene diluito \\({{f}}\\) volte con acqua. Che cosa accade?",
+   "explanation": "Il rapporto fra base coniugata e acido resta lo stesso, e il pH quasi non cambia; diminuiscono però le concentrazioni, e con esse la capacità tamponante.",
+   "choices": [
+    {
+     "text": "il pH resta quasi lo stesso, ma la capacità tamponante diminuisce",
+     "correct": true
+    },
+    {
+     "text": "il pH sale di \\(\\log_{10}{{f}}\\) unità",
+     "why": "Quello accade diluendo un acido forte."
+    },
+    {
+     "text": "il pH resta lo stesso e anche la capacità",
+     "why": "Con concentrazioni minori il tampone assorbe meno acido o base."
+    },
+    {
+     "text": "il tampone smette di funzionare",
+     "why": "Il rapporto fra le due forme resta quello di prima."
+    },
+    {
+     "text": "il pH diventa 7",
+     "why": "Il pH di un tampone dipende dal rapporto fra le due forme."
+    }
+   ]
+  },
+  {
+   "id": "pc22-equivalenza",
+   "topic": "punto di equivalenza",
+   "concepts": [
+    "punto di equivalenza",
+    "titolazione acido-base"
+   ],
+   "difficulty": "base",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "Va",
+     "from": 10,
+     "to": 50,
+     "step": 5
+    },
+    {
+     "name": "ca",
+     "from": 0.05,
+     "to": 0.2,
+     "step": 0.01
+    },
+    {
+     "name": "cb",
+     "values": [
+      0.05,
+      0.1,
+      0.2
+     ]
+    }
+   ],
+   "guards": [
+    "abs(ca-cb)"
+   ],
+   "answer": "ca*Va/cb",
+   "check": "risposta*cb-ca*Va",
+   "prompt": "Si titolano \\({{Va}}\\ \\mathrm{mL}\\) di acido acetico \\({{ca}}\\ \\mathrm M\\) con idrossido di sodio \\({{cb}}\\ \\mathrm M\\). Quanti millilitri di base servono per arrivare al punto di equivalenza?",
+   "explanation": "All’equivalenza le moli di base aggiunte uguagliano quelle di acido: \\(V={{ca}}\\cdot{{Va}}/{{cb}}\\simeq{{risposta|2}}\\ \\mathrm{mL}\\).",
+   "format": "\\({{valore|2}}\\ \\mathrm{mL}\\)",
+   "distractors": [
+    {
+     "value": "cb*Va/ca",
+     "why": "Il rapporto delle concentrazioni è rovesciato."
+    },
+    {
+     "value": "Va",
+     "why": "Le due soluzioni hanno concentrazioni diverse."
+    },
+    {
+     "value": "ca*Va/cb/2",
+     "why": "Quello è il volume di semiequivalenza."
+    },
+    {
+     "value": "ca*Va",
+     "why": "Le millimoli vanno divise per la concentrazione della base."
+    }
+   ]
+  },
+  {
+   "id": "pc22-equivalenza-ph",
+   "topic": "pH al punto di equivalenza",
+   "concepts": [
+    "punto di equivalenza",
+    "curva di titolazione"
+   ],
+   "difficulty": "alta",
+   "seconds": 130,
+   "vars": [
+    {
+     "name": "ka",
+     "values": [
+      1.8,
+      1.4,
+      6.3,
+      4.5
+     ]
+    },
+    {
+     "name": "kae",
+     "values": [
+      -5,
+      -4
+     ]
+    },
+    {
+     "name": "c",
+     "values": [
+      0.05,
+      0.1,
+      0.2
+     ]
+    }
+   ],
+   "guards": [
+    "abs(c)"
+   ],
+   "answer": "14+log10(sqrt(1e-14/(ka*pow(10,kae))*c/2))",
+   "check": "risposta-14-log10(sqrt(1e-14/(ka*pow(10,kae))*c/2))",
+   "prompt": "Si titola un acido debole \\({{c}}\\ \\mathrm M\\), con \\(K_\\mathrm a={{ka}}\\cdot10^{{{kae}}}\\), con idrossido di sodio della stessa concentrazione. Quale pH ha la soluzione al punto di equivalenza?",
+   "explanation": "All’equivalenza c’è soltanto la base coniugata, a concentrazione \\({{c/2}}\\ \\mathrm M\\) perché il volume è raddoppiato; con \\(K_\\mathrm b=10^{-14}/K_\\mathrm a\\) si ha \\([\\mathrm{OH^-}]=\\sqrt{K_\\mathrm b\\,c/2}\\), e \\(\\mathrm{pH}\\simeq{{risposta|2}}\\), maggiore di 7.",
+   "format": "\\({{valore|2}}\\)",
+   "distractors": [
+    {
+     "value": "7",
+     "why": "La base coniugata di un acido debole rende basica la soluzione."
+    },
+    {
+     "value": "14+log10(sqrt(1e-14/(ka*pow(10,kae))*c))",
+     "why": "Al punto di equivalenza il volume è raddoppiato e la concentrazione dimezzata."
+    },
+    {
+     "value": "-log10(ka*pow(10,kae))",
+     "why": "Quello è il pH di semiequivalenza."
+    },
+    {
+     "value": "-log10(sqrt(1e-14/(ka*pow(10,kae))*c/2))",
+     "why": "Quello è il pOH della soluzione."
+    }
+   ]
+  },
+  {
+   "id": "pc22-semiequivalenza",
+   "topic": "punto di semiequivalenza",
+   "concepts": [
+    "punto di semiequivalenza"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "pH",
+     "from": 3.0,
+     "to": 10.0,
+     "step": 0.05
+    }
+   ],
+   "guards": [
+    "abs(pH)"
+   ],
+   "answer": "pow(10,-pH)",
+   "check": "risposta/pow(10,-pH)-1",
+   "prompt": "Nella titolazione di un acido debole con una base forte, a metà del volume di equivalenza, il pH vale \\({{pH}}\\). Quanto vale la costante di acidità dell’acido?",
+   "explanation": "A metà equivalenza acido e base coniugata sono in quantità uguali, e \\(\\mathrm{pH}=\\mathrm pK_\\mathrm a\\): \\(K_\\mathrm a=10^{-{{pH}}}\\simeq{{risposta/pow(10,floor(log10(risposta)))|2}}\\cdot10^{{{floor(log10(risposta))}}}\\).",
+   "format": "\\({{valore/pow(10,floor(log10(valore)))|2}}\\cdot10^{{{floor(log10(valore))}}}\\)",
+   "distractors": [
+    {
+     "value": "pow(10,pH-14)",
+     "why": "Quella è la costante della base coniugata."
+    },
+    {
+     "value": "pow(10,-pH/2)",
+     "why": "A metà equivalenza il pH coincide con il pK\\(_\\mathrm a\\)."
+    },
+    {
+     "value": "pow(10,-2*pH)",
+     "why": "A metà equivalenza il pH coincide con il pK\\(_\\mathrm a\\)."
+    },
+    {
+     "value": "pow(10,-pH)*2",
+     "why": "A metà equivalenza le due forme sono in quantità uguali."
+    }
+   ]
+  },
+  {
+   "id": "pc22-prima",
+   "topic": "curva di titolazione prima dell’equivalenza",
+   "concepts": [
+    "curva di titolazione",
+    "titolazione acido-base"
+   ],
+   "difficulty": "media",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "pk",
+     "values": [
+      4.74,
+      3.75,
+      4.2,
+      9.25
+     ]
+    },
+    {
+     "name": "n",
+     "from": 1.0,
+     "to": 5.0,
+     "step": 0.5
+    },
+    {
+     "name": "f",
+     "from": 0.1,
+     "to": 0.9,
+     "step": 0.1
+    }
+   ],
+   "guards": [
+    "abs(f-0.5)"
+   ],
+   "answer": "pk+log10(f/(1-f))",
+   "check": "risposta-pk-log10(f/(1-f))",
+   "prompt": "Si titolano \\({{n}}\\ \\mathrm{mmol}\\) di un acido debole, con \\(\\mathrm pK_\\mathrm a={{pk}}\\), con idrossido di sodio. Quale pH si ha dopo aver aggiunto \\({{n*f}}\\ \\mathrm{mmol}\\) di base?",
+   "explanation": "Prima dell’equivalenza la soluzione è un tampone: si sono formate \\({{n*f}}\\ \\mathrm{mmol}\\) di base coniugata e restano \\({{n-n*f}}\\ \\mathrm{mmol}\\) di acido, e \\(\\mathrm{pH}\\simeq{{risposta|2}}\\).",
+   "format": "\\({{valore|2}}\\)",
+   "distractors": [
+    {
+     "value": "pk+log10((1-f)/f)",
+     "why": "Il rapporto è base coniugata diviso acido rimasto."
+    },
+    {
+     "value": "pk",
+     "why": "Il pH vale il pK\\(_\\mathrm a\\) soltanto a metà equivalenza."
+    },
+    {
+     "value": "pk+log10(f)",
+     "why": "Al denominatore va l’acido rimasto."
+    },
+    {
+     "value": "7",
+     "why": "Prima dell’equivalenza la soluzione è un tampone."
+    }
+   ]
+  },
+  {
+   "id": "pc22-dopo",
+   "topic": "curva di titolazione dopo l’equivalenza",
+   "concepts": [
+    "curva di titolazione"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "Va",
+     "from": 10,
+     "to": 50,
+     "step": 5
+    },
+    {
+     "name": "c",
+     "values": [
+      0.05,
+      0.1,
+      0.2
+     ]
+    },
+    {
+     "name": "dV",
+     "from": 1,
+     "to": 10
+    }
+   ],
+   "guards": [
+    "abs(dV)"
+   ],
+   "answer": "14+log10(c*dV/(2*Va+dV))",
+   "check": "risposta-14-log10(c*dV/(2*Va+dV))",
+   "prompt": "Si titolano \\({{Va}}\\ \\mathrm{mL}\\) di un acido debole \\({{c}}\\ \\mathrm M\\) con idrossido di sodio \\({{c}}\\ \\mathrm M\\), e si aggiungono \\({{dV}}\\ \\mathrm{mL}\\) di base oltre l’equivalenza. Quale pH si ha?",
+   "explanation": "Dopo l’equivalenza il pH dipende dalla base forte in eccesso: \\({{c*dV}}\\ \\mathrm{mmol}\\) in \\({{2*Va+dV}}\\ \\mathrm{mL}\\), e \\(\\mathrm{pH}\\simeq{{risposta|2}}\\).",
+   "format": "\\({{valore|2}}\\)",
+   "distractors": [
+    {
+     "value": "14+log10(c)",
+     "why": "L’eccesso di base è diluito nel volume totale."
+    },
+    {
+     "value": "14+log10(c*dV/Va)",
+     "why": "Il volume totale comprende l’acido e tutta la base aggiunta."
+    },
+    {
+     "value": "-log10(c*dV/(2*Va+dV))",
+     "why": "Quello è il pOH della soluzione."
+    },
+    {
+     "value": "7",
+     "why": "Oltre l’equivalenza la base forte in eccesso rende la soluzione basica."
+    }
+   ]
+  },
+  {
+   "id": "pc22-indicatore",
+   "topic": "indicatore",
+   "concepts": [
+    "indicatore"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "pH",
+     "from": 8.2,
+     "to": 9.2,
+     "step": 0.1
+    },
+    {
+     "name": "ctx",
+     "from": 1,
+     "to": 3
+    }
+   ],
+   "guards": [
+    "abs(pH)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Nella titolazione di acido acetico con idrossido di sodio (esempio \\({{ctx}}\\)) il punto di equivalenza cade a pH \\({{pH}}\\). Quale indicatore conviene usare?",
+   "explanation": "L’intervallo di viraggio deve cadere nel tratto quasi verticale vicino all’equivalenza: la fenolftaleina vira fra 8,2 e 10,0.",
+   "choices": [
+    {
+     "text": "fenolftaleina, che vira fra 8,2 e 10,0",
+     "correct": true
+    },
+    {
+     "text": "metilarancio, che vira fra 3,1 e 4,4",
+     "why": "Virerebbe molto prima dell’equivalenza."
+    },
+    {
+     "text": "blu di bromotimolo, che vira fra 6,0 e 7,6",
+     "why": "Virerebbe prima dell’equivalenza, nella zona tampone."
+    },
+    {
+     "text": "nessun indicatore, perché il pH non cambia",
+     "why": "Vicino all’equivalenza il pH cambia di molte unità."
+    },
+    {
+     "text": "un indicatore qualsiasi",
+     "why": "L’intervallo di viraggio va scelto vicino al pH di equivalenza."
+    }
+   ]
+  },
+  {
+   "id": "pc22-poliprotico",
+   "topic": "acido poliprotico",
+   "concepts": [
+    "acido poliprotico"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "Va",
+     "from": 10,
+     "to": 50,
+     "step": 1
+    },
+    {
+     "name": "ca",
+     "values": [
+      0.05,
+      0.1,
+      0.2
+     ]
+    },
+    {
+     "name": "cb",
+     "values": [
+      0.05,
+      0.1,
+      0.2
+     ]
+    }
+   ],
+   "guards": [
+    "abs(Va)"
+   ],
+   "answer": "2*ca*Va/cb",
+   "check": "risposta*cb-2*ca*Va",
+   "prompt": "Si titolano \\({{Va}}\\ \\mathrm{mL}\\) di acido fosforico \\({{ca}}\\ \\mathrm M\\) con idrossido di sodio \\({{cb}}\\ \\mathrm M\\). A quale volume cade il secondo punto di equivalenza?",
+   "explanation": "I protoni si staccano uno alla volta: il primo punto di equivalenza cade a \\({{ca*Va/cb}}\\ \\mathrm{mL}\\), quando tutto l’acido è diidrogenofosfato, il secondo al doppio, \\({{risposta}}\\ \\mathrm{mL}\\). Il terzo protone è troppo debole per un salto visibile.",
+   "format": "\\({{valore}}\\ \\mathrm{mL}\\)",
+   "distractors": [
+    {
+     "value": "ca*Va/cb",
+     "why": "Quello è il primo punto di equivalenza."
+    },
+    {
+     "value": "3*ca*Va/cb",
+     "why": "Il terzo protone non dà un punto di equivalenza visibile; il secondo cade al doppio del primo."
+    },
+    {
+     "value": "4*ca*Va/cb",
+     "why": "Ogni protone richiede tanta base quanto il primo: il secondo punto cade al doppio."
+    },
+    {
+     "value": "2*Va",
+     "why": "Le concentrazioni delle due soluzioni contano."
+    }
+   ]
+  },
+  {
+   "id": "pc22-sangue",
+   "topic": "tampone carbonato",
+   "concepts": [
+    "tampone carbonato"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "hc",
+     "from": 16,
+     "to": 32
+    },
+    {
+     "name": "pc",
+     "from": 25,
+     "to": 70,
+     "step": 5
+    }
+   ],
+   "guards": [
+    "abs(hc)"
+   ],
+   "answer": "6.1+log10(hc/(0.03*pc))",
+   "check": "risposta-6.1-log10(hc/(0.03*pc))",
+   "prompt": "Nel sangue arterioso l’idrogenocarbonato vale \\({{hc}}\\ \\mathrm{mmol/L}\\) e la pressione dell’anidride carbonica \\({{pc}}\\ \\mathrm{mmHg}\\), con un coefficiente di solubilità di \\(0{,}03\\ \\mathrm{mmol/(L\\,mmHg)}\\). Quale pH ha, con \\(\\mathrm pK_\\mathrm a\\) apparente \\(6{,}1\\)?",
+   "explanation": "L’anidride carbonica disciolta vale \\(0{,}03\\cdot{{pc}}={{0.03*pc}}\\ \\mathrm{mmol/L}\\), e \\(\\mathrm{pH}=6{,}1+\\log_{10}({{hc}}/{{0.03*pc}})\\simeq{{risposta|2}}\\).",
+   "format": "\\({{valore|2}}\\)",
+   "distractors": [
+    {
+     "value": "6.1+log10(hc/pc)",
+     "why": "La pressione va convertita in concentrazione con il coefficiente 0,03."
+    },
+    {
+     "value": "6.1+log10(0.03*pc/hc)",
+     "why": "Il rapporto è idrogenocarbonato diviso anidride carbonica."
+    },
+    {
+     "value": "7.4",
+     "why": "Il pH cambia con la pressione dell’anidride carbonica e con l’idrogenocarbonato."
+    },
+    {
+     "value": "6.1+hc/(0.03*pc)/10",
+     "why": "Il rapporto entra con il suo logaritmo."
+    }
+   ]
+  },
+  {
+   "id": "pc22-fosfato",
+   "topic": "tampone fosfato",
+   "concepts": [
+    "tampone fosfato"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "pH",
+     "from": 6.3,
+     "to": 8.1,
+     "step": 0.1
+    },
+    {
+     "name": "ctx",
+     "from": 1,
+     "to": 2
+    }
+   ],
+   "guards": [
+    "abs(pH-7.2)"
+   ],
+   "answer": "pow(10,pH-7.2)",
+   "check": "risposta-pow(10,pH-7.2)",
+   "prompt": "La coppia \\(\\mathrm{H_2PO_4^-}/\\mathrm{HPO_4^{2-}}\\) ha \\(\\mathrm pK_\\mathrm a=7{,}20\\) (esempio \\({{ctx}}\\)). Quale rapporto \\([\\mathrm{HPO_4^{2-}}]/[\\mathrm{H_2PO_4^-}]\\) si ha a pH \\({{pH}}\\)?",
+   "explanation": "Il rapporto vale \\(10^{\\mathrm{pH}-\\mathrm pK_\\mathrm a}=10^{{{pH-7.2|1}}}\\simeq{{risposta|2}}\\).",
+   "format": "\\({{valore|2}}\\)",
+   "distractors": [
+    {
+     "value": "pow(10,7.2-pH)",
+     "why": "Quello è il rapporto inverso, acido diviso base."
+    },
+    {
+     "value": "pH-7.2",
+     "why": "Quello è il logaritmo del rapporto."
+    },
+    {
+     "value": "pH/7.2",
+     "why": "Il rapporto è una potenza di dieci."
+    },
+    {
+     "value": "1",
+     "why": "Le due forme sono in quantità uguali soltanto a pH 7,20."
+    }
+   ]
+  },
+  {
+   "id": "pc22-forza-ionica",
+   "topic": "forza ionica e pH apparente",
+   "concepts": [
+    "forza ionica",
+    "pH apparente"
+   ],
+   "difficulty": "alta",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "I",
+     "from": 0.05,
+     "to": 0.5,
+     "step": 0.05
+    },
+    {
+     "name": "ctx",
+     "from": 1,
+     "to": 2
+    }
+   ],
+   "guards": [
+    "abs(I)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Il \\(\\mathrm pK_\\mathrm a\\) dell’anidride carbonica nel plasma, con forza ionica di circa \\({{I}}\\ \\mathrm{mol/L}\\) (esempio \\({{ctx}}\\)), vale circa 6,1 invece del valore tabulato in acqua pura. Perché si parla di pK\\(_\\mathrm a\\) apparente?",
+   "explanation": "In una soluzione ricca di ioni le attività differiscono dalle concentrazioni: la costante scritta con le concentrazioni, comoda nei calcoli, cambia con la forza ionica e con la temperatura, e si chiama apparente.",
+   "avanzato": true,
+   "choices": [
+    {
+     "text": "perché è scritta con le concentrazioni, che a forza ionica alta differiscono dalle attività",
+     "correct": true
+    },
+    {
+     "text": "perché il plasma contiene un acido diverso",
+     "why": "L’acido è lo stesso; cambia l’ambiente ionico."
+    },
+    {
+     "text": "perché il pH del plasma si misura male",
+     "why": "Il pH si misura con precisione; cambia la costante con le concentrazioni."
+    },
+    {
+     "text": "perché l’anidride carbonica è un acido forte nel plasma",
+     "why": "Resta un acido debole."
+    },
+    {
+     "text": "perché la forza ionica cambia il numero di protoni dell’acido",
+     "why": "La forza ionica cambia le attività degli ioni."
+    }
+   ]
+  }
+ ]
+}

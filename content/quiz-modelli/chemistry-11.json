@@ -1,0 +1,1148 @@
+{
+ "schemaVersion": 1,
+ "unit": "chemistry-11",
+ "planet": 60,
+ "discipline": "Chimica",
+ "livello": "base",
+ "title": "Stati della materia e transizioni · modelli parametrici",
+ "nota": "Ogni modello dichiara i parametri, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente e la formula di ciascun distrattore. Un seme estrae un quesito concreto.",
+ "templates": [
+  {
+   "id": "pc11-stati",
+   "topic": "stati e grado di ordine",
+   "concepts": [
+    "stati della materia e grado di ordine"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "V",
+     "from": 5,
+     "to": 500,
+     "step": 5
+    },
+    {
+     "name": "ctx",
+     "from": 1,
+     "to": 2
+    }
+   ],
+   "guards": [
+    "abs(V)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un campione occupa \\({{V}}\\ \\mathrm{cm^3}\\) in un recipiente (esempio \\({{ctx}}\\)); travasato in un recipiente più grande, conserva il suo volume e ne prende la forma. In quale stato si trova?",
+   "explanation": "Il liquido ha volume proprio e forma del recipiente: le particelle restano vicine, come nel solido, ma possono scorrere le une sulle altre.",
+   "choices": [
+    {
+     "text": "liquido",
+     "correct": true
+    },
+    {
+     "text": "solido",
+     "why": "Un solido conserva anche la forma."
+    },
+    {
+     "text": "gas",
+     "why": "Un gas occuperebbe tutto il recipiente più grande."
+    },
+    {
+     "text": "vapore saturo",
+     "why": "Un vapore si espande in tutto il volume disponibile."
+    },
+    {
+     "text": "solido amorfo",
+     "why": "Anche un solido amorfo conserva la forma."
+    }
+   ]
+  },
+  {
+   "id": "pc11-amorfi",
+   "topic": "solidi cristallini e amorfi",
+   "concepts": [
+    "solidi cristallini e amorfi"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "t1",
+     "from": 400,
+     "to": 700,
+     "step": 20
+    },
+    {
+     "name": "dt",
+     "from": 50,
+     "to": 200,
+     "step": 25
+    }
+   ],
+   "guards": [
+    "abs(dt)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un materiale trasparente, scaldato, comincia ad ammorbidirsi verso \\({{t1}}\\ ^\\circ\\mathrm{C}\\) e diventa via via più fluido fino a \\({{t1+dt}}\\ ^\\circ\\mathrm{C}\\), senza una temperatura di fusione netta. Che solido è?",
+   "explanation": "Un solido amorfo, come il vetro, ha le particelle disposte in modo disordinato, come in un liquido congelato: si ammorbidisce gradualmente invece di fondere a una temperatura precisa.",
+   "choices": [
+    {
+     "text": "un solido amorfo, con le particelle in disordine",
+     "correct": true
+    },
+    {
+     "text": "un solido cristallino ionico",
+     "why": "Un cristallo fonde a una temperatura netta."
+    },
+    {
+     "text": "un solido cristallino molecolare",
+     "why": "Un cristallo, anche molecolare, fonde a una temperatura netta."
+    },
+    {
+     "text": "un metallo puro",
+     "why": "Un metallo puro è cristallino e fonde a una temperatura precisa."
+    },
+    {
+     "text": "un solido covalente reticolare",
+     "why": "Il diamante e il quarzo cristallino fondono a temperature precise."
+    }
+   ]
+  },
+  {
+   "id": "pc11-ionico",
+   "topic": "classi di solidi",
+   "concepts": [
+    "classi di solidi"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "Tf",
+     "from": 600,
+     "to": 1400,
+     "step": 25
+    },
+    {
+     "name": "ctx",
+     "from": 1,
+     "to": 2
+    }
+   ],
+   "guards": [
+    "abs(Tf)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un solido (esempio \\({{ctx}}\\)) è duro e fragile, fonde a \\({{Tf}}\\ ^\\circ\\mathrm{C}\\), è isolante allo stato solido e conduce la corrente quando è fuso. Di quale classe di solidi fa parte?",
+   "explanation": "Durezza, fragilità, alta temperatura di fusione e conducibilità del fuso sono i segni di un solido ionico: gli ioni, fermi nel reticolo, si muovono nel liquido.",
+   "choices": [
+    {
+     "text": "ionico",
+     "correct": true
+    },
+    {
+     "text": "metallico",
+     "why": "Un metallo conduce anche allo stato solido."
+    },
+    {
+     "text": "molecolare",
+     "why": "Un solido molecolare fonde a temperature basse e il suo liquido non conduce."
+    },
+    {
+     "text": "covalente reticolare",
+     "why": "Un solido covalente fuso non contiene ioni liberi."
+    },
+    {
+     "text": "amorfo",
+     "why": "Un solido amorfo si ammorbidisce senza una temperatura di fusione netta."
+    }
+   ]
+  },
+  {
+   "id": "pc11-molecolare",
+   "topic": "classi di solidi",
+   "concepts": [
+    "classi di solidi"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "Tf",
+     "from": -50,
+     "to": 180,
+     "step": 10
+    },
+    {
+     "name": "ctx",
+     "from": 1,
+     "to": 2
+    }
+   ],
+   "guards": [
+    "abs(ctx)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un solido cristallino (esempio \\({{ctx}}\\)) è tenero, fonde a \\({{Tf}}\\ ^\\circ\\mathrm{C}\\) e non conduce la corrente né solido né fuso. Di quale classe di solidi fa parte?",
+   "explanation": "Basse temperature di fusione, cristalli teneri e assenza di conducibilità indicano un solido molecolare: le molecole sono tenute insieme dalle sole forze intermolecolari.",
+   "choices": [
+    {
+     "text": "molecolare",
+     "correct": true
+    },
+    {
+     "text": "ionico",
+     "why": "Un solido ionico fonde ad alta temperatura e il fuso conduce."
+    },
+    {
+     "text": "metallico",
+     "why": "Un metallo conduce la corrente."
+    },
+    {
+     "text": "covalente reticolare",
+     "why": "Un solido covalente è durissimo e fonde ad altissima temperatura."
+    },
+    {
+     "text": "amorfo",
+     "why": "Il solido è cristallino e fonde a una temperatura precisa."
+    }
+   ]
+  },
+  {
+   "id": "pc11-tensione",
+   "topic": "tensione di vapore",
+   "concepts": [
+    "evaporazione e tensione di vapore"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "P",
+     "from": 1.0,
+     "to": 20.0,
+     "step": 0.5
+    },
+    {
+     "name": "V",
+     "from": 1,
+     "to": 10
+    },
+    {
+     "name": "f",
+     "values": [
+      2,
+      3,
+      4
+     ]
+    }
+   ],
+   "guards": [
+    "abs(P)"
+   ],
+   "answer": "P",
+   "check": "risposta-P",
+   "prompt": "In un recipiente chiuso di \\({{V}}\\ \\mathrm{L}\\) un liquido è in equilibrio con il suo vapore, che ha pressione \\({{P}}\\ \\mathrm{kPa}\\). A temperatura costante il volume diventa \\({{f}}\\) volte più grande, e nel recipiente resta del liquido. Quale pressione ha il vapore quando si torna all’equilibrio?",
+   "explanation": "La tensione di vapore dipende soltanto dalla sostanza e dalla temperatura: altro liquido evapora finché il vapore torna a \\({{P}}\\ \\mathrm{kPa}\\).",
+   "format": "\\({{valore|2}}\\ \\mathrm{kPa}\\)",
+   "distractors": [
+    {
+     "value": "P/f",
+     "why": "La legge di Boyle vale per un gas senza liquido; qui il liquido evapora e ristabilisce la tensione di vapore."
+    },
+    {
+     "value": "P*f",
+     "why": "Il volume maggiore non comprime il vapore."
+    },
+    {
+     "value": "0",
+     "why": "Il liquido rimasto continua a evaporare."
+    },
+    {
+     "value": "P*(f-1)/f",
+     "why": "All’equilibrio la pressione del vapore torna alla tensione di vapore."
+    }
+   ]
+  },
+  {
+   "id": "pc11-ebollizione",
+   "topic": "ebollizione e pressione esterna",
+   "concepts": [
+    "ebollizione e pressione esterna"
+   ],
+   "difficulty": "base",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "i",
+     "from": 0,
+     "to": 5
+    },
+    {
+     "name": "ctx",
+     "from": 1,
+     "to": 4
+    }
+   ],
+   "guards": [
+    "abs(ctx)"
+   ],
+   "answer": "20*i",
+   "check": "risposta-20*i",
+   "prompt": "La tensione di vapore dell’acqua vale \\(0{,}61\\ \\mathrm{kPa}\\) a \\(0\\ ^\\circ\\mathrm{C}\\), \\(2{,}34\\) a \\(20\\), \\(7{,}38\\) a \\(40\\), \\(19{,}9\\) a \\(60\\), \\(47{,}4\\) a \\(80\\) e \\(101{,}4\\ \\mathrm{kPa}\\) a \\(100\\ ^\\circ\\mathrm{C}\\). A quale temperatura bolle l’acqua se la pressione esterna vale \\({{(0.61*(1-min(1,abs(i)))+2.34*(1-min(1,abs(i-1)))+7.38*(1-min(1,abs(i-2)))+19.9*(1-min(1,abs(i-3)))+47.4*(1-min(1,abs(i-4)))+101.4*(1-min(1,abs(i-5))))}}\\ \\mathrm{kPa}\\) (esempio \\({{ctx}}\\))?",
+   "explanation": "L’ebollizione comincia quando la tensione di vapore raggiunge la pressione esterna: con \\({{(0.61*(1-min(1,abs(i)))+2.34*(1-min(1,abs(i-1)))+7.38*(1-min(1,abs(i-2)))+19.9*(1-min(1,abs(i-3)))+47.4*(1-min(1,abs(i-4)))+101.4*(1-min(1,abs(i-5))))}}\\ \\mathrm{kPa}\\) accade a \\({{risposta}}\\ ^\\circ\\mathrm{C}\\).",
+   "format": "\\({{valore}}\\ ^\\circ\\mathrm{C}\\)",
+   "distractors": [
+    {
+     "value": "20*((i)+1-6*floor(((i)+1)/6))",
+     "why": "Il liquido bolle quando la tensione di vapore uguaglia la pressione esterna: si legge la temperatura corrispondente nella tabella."
+    },
+    {
+     "value": "20*((i)+2-6*floor(((i)+2)/6))",
+     "why": "Il liquido bolle quando la tensione di vapore uguaglia la pressione esterna: si legge la temperatura corrispondente nella tabella."
+    },
+    {
+     "value": "20*((i)+3-6*floor(((i)+3)/6))",
+     "why": "Il liquido bolle quando la tensione di vapore uguaglia la pressione esterna: si legge la temperatura corrispondente nella tabella."
+    },
+    {
+     "value": "20*((i)+4-6*floor(((i)+4)/6))",
+     "why": "Il liquido bolle quando la tensione di vapore uguaglia la pressione esterna: si legge la temperatura corrispondente nella tabella."
+    }
+   ]
+  },
+  {
+   "id": "pc11-montagna",
+   "topic": "ebollizione e pressione esterna",
+   "concepts": [
+    "ebollizione e pressione esterna"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "h",
+     "from": 1500,
+     "to": 5000,
+     "step": 250
+    },
+    {
+     "name": "P",
+     "from": 55,
+     "to": 85,
+     "step": 1
+    }
+   ],
+   "guards": [
+    "abs(h)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "A \\({{h}}\\ \\mathrm{m}\\) di quota la pressione atmosferica vale circa \\({{P}}\\ \\mathrm{kPa}\\). Che cosa accade all’acqua messa a bollire in una pentola aperta?",
+   "explanation": "Con una pressione esterna minore la tensione di vapore la raggiunge a una temperatura più bassa: l’acqua bolle sotto i cento gradi, e la cottura richiede più tempo.",
+   "choices": [
+    {
+     "text": "bolle sotto i 100 °C, perché la tensione di vapore raggiunge prima la pressione esterna",
+     "correct": true
+    },
+    {
+     "text": "bolle a 100 °C, come al livello del mare",
+     "why": "La temperatura di ebollizione dipende dalla pressione esterna."
+    },
+    {
+     "text": "bolle sopra i 100 °C, perché l’aria è più fredda",
+     "why": "Conta la pressione esterna, che qui è minore."
+    },
+    {
+     "text": "non bolle, perché manca l’ossigeno",
+     "why": "L’ebollizione non richiede ossigeno."
+    },
+    {
+     "text": "bolle sotto i 100 °C, perché l’acqua in quota è più pura",
+     "why": "Conta la pressione esterna."
+    }
+   ]
+  },
+  {
+   "id": "pc11-latente",
+   "topic": "calore latente",
+   "concepts": [
+    "calore latente"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "mg",
+     "from": 10,
+     "to": 500,
+     "step": 10
+    },
+    {
+     "name": "tipo",
+     "values": [
+      334,
+      2257
+     ]
+    }
+   ],
+   "guards": [
+    "abs(mg)"
+   ],
+   "answer": "mg*tipo/1000",
+   "check": "risposta*1000-mg*tipo",
+   "prompt": "Quanto calore serve per la transizione di \\({{mg}}\\ \\mathrm{g}\\) di acqua, a temperatura costante, se il calore latente della transizione vale \\({{tipo}}\\ \\mathrm{J/g}\\)?",
+   "explanation": "Durante la transizione la temperatura resta costante e il calore vale massa per calore latente: \\({{mg}}\\cdot{{tipo}}\\ \\mathrm{J}\\simeq{{risposta|2}}\\ \\mathrm{kJ}\\).",
+   "format": "\\({{valore|2}}\\ \\mathrm{kJ}\\)",
+   "distractors": [
+    {
+     "value": "mg*tipo",
+     "why": "Quel valore è in joule."
+    },
+    {
+     "value": "mg*4.18/1000",
+     "why": "Quello è il calore per scaldare l’acqua di un grado."
+    },
+    {
+     "value": "mg*tipo/18.02/1000",
+     "why": "Il calore latente è dato per grammo."
+    },
+    {
+     "value": "tipo/1000",
+     "why": "Il calore latente va moltiplicato per la massa."
+    }
+   ]
+  },
+  {
+   "id": "pc11-riscaldamento",
+   "topic": "curva di riscaldamento",
+   "concepts": [
+    "curve di riscaldamento e di raffreddamento",
+    "calore latente"
+   ],
+   "difficulty": "media",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "mg",
+     "from": 10,
+     "to": 200,
+     "step": 10
+    },
+    {
+     "name": "t1",
+     "from": 5,
+     "to": 30,
+     "step": 5
+    },
+    {
+     "name": "t2",
+     "from": 10,
+     "to": 90,
+     "step": 10
+    }
+   ],
+   "guards": [
+    "abs(mg)"
+   ],
+   "answer": "mg*(2.09*t1+334+4.18*t2)/1000",
+   "check": "risposta*1000-mg*(2.09*t1+334+4.18*t2)",
+   "prompt": "Quanto calore serve per portare \\({{mg}}\\ \\mathrm{g}\\) di ghiaccio da \\(-{{t1}}\\ ^\\circ\\mathrm{C}\\) ad acqua a \\({{t2}}\\ ^\\circ\\mathrm{C}\\)? Le capacità termiche specifiche valgono \\(2{,}09\\ \\mathrm{J/(g\\,K)}\\) per il ghiaccio e \\(4{,}18\\) per l’acqua, e il calore di fusione \\(334\\ \\mathrm{J/g}\\).",
+   "explanation": "Tre tratti: il ghiaccio si scalda fino a zero, fonde, l’acqua si scalda fino a \\({{t2}}\\ ^\\circ\\mathrm{C}\\). In tutto \\({{mg}}\\cdot({{2.09*t1}}+334+{{4.18*t2}})\\ \\mathrm{J}\\simeq{{risposta|2}}\\ \\mathrm{kJ}\\).",
+   "format": "\\({{valore|2}}\\ \\mathrm{kJ}\\)",
+   "distractors": [
+    {
+     "value": "mg*(2.09*t1+4.18*t2)/1000",
+     "why": "Manca il calore di fusione, il tratto orizzontale della curva."
+    },
+    {
+     "value": "mg*(334+4.18*t2)/1000",
+     "why": "Prima il ghiaccio deve scaldarsi fino a zero gradi."
+    },
+    {
+     "value": "mg*(4.18*(t1+t2)+334)/1000",
+     "why": "Il ghiaccio ha capacità termica specifica di 2,09."
+    },
+    {
+     "value": "mg*(2.09*t1+334+4.18*t2)",
+     "why": "Quel valore è in joule."
+    }
+   ]
+  },
+  {
+   "id": "pc11-sottoraffreddamento",
+   "topic": "fusione e sottoraffreddamento",
+   "concepts": [
+    "fusione e sottoraffreddamento"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "t",
+     "from": -38,
+     "to": -5
+    },
+    {
+     "name": "d",
+     "from": 5,
+     "to": 50,
+     "step": 5
+    }
+   ],
+   "guards": [
+    "abs(t)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Goccioline d’acqua molto pura, del diametro di \\({{d}}\\ \\mathrm{\\mu m}\\), restano liquide a \\({{t}}\\ ^\\circ\\mathrm{C}\\) in una nube. Perché non gelano?",
+   "explanation": "Per formare un cristallo serve un primo nucleo ordinato di molecole, e la sua comparsa spontanea è rara: il liquido resta sottoraffreddato finché un nucleo o una particella estranea non avviano la cristallizzazione.",
+   "choices": [
+    {
+     "text": "manca un nucleo da cui far partire il cristallo",
+     "correct": true
+    },
+    {
+     "text": "la temperatura di fusione dell’acqua è più bassa di \\({{t}}\\ ^\\circ\\mathrm{C}\\)",
+     "why": "Il ghiaccio fonde a zero gradi; il liquido è sotto quella temperatura."
+    },
+    {
+     "text": "le goccioline sono soluzioni salate",
+     "why": "L’acqua è molto pura."
+    },
+    {
+     "text": "la pressione nella nube è molto alta",
+     "why": "Nelle nubi la pressione è minore che al suolo."
+    },
+    {
+     "text": "le goccioline evaporano prima di gelare",
+     "why": "Le goccioline restano liquide sotto zero."
+    }
+   ]
+  },
+  {
+   "id": "pc11-sublimazione",
+   "topic": "sublimazione",
+   "concepts": [
+    "sublimazione e brinamento"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "fus",
+     "from": 2.0,
+     "to": 15.0,
+     "step": 0.5
+    },
+    {
+     "name": "vap",
+     "from": 20.0,
+     "to": 60.0,
+     "step": 0.5
+    }
+   ],
+   "guards": [
+    "abs(fus)"
+   ],
+   "answer": "fus+vap",
+   "check": "risposta-fus-vap",
+   "prompt": "Una sostanza ha entalpia di fusione \\({{fus}}\\ \\mathrm{kJ/mol}\\) ed entalpia di vaporizzazione \\({{vap}}\\ \\mathrm{kJ/mol}\\), alla stessa temperatura. Quanto vale l’entalpia di sublimazione?",
+   "explanation": "Per la legge di Hess la sublimazione equivale a una fusione seguita da una vaporizzazione: \\({{fus}}+{{vap}}={{risposta}}\\ \\mathrm{kJ/mol}\\).",
+   "format": "\\({{valore}}\\ \\mathrm{kJ/mol}\\)",
+   "distractors": [
+    {
+     "value": "vap-fus",
+     "why": "Le due entalpie si sommano: la sublimazione passa per entrambe le transizioni."
+    },
+    {
+     "value": "vap",
+     "why": "Al solido serve anche l’energia per fondere."
+    },
+    {
+     "value": "(fus+vap)/2",
+     "why": "Le entalpie si sommano, senza farne la media."
+    },
+    {
+     "value": "fus",
+     "why": "Al liquido serve anche l’energia per evaporare."
+    }
+   ]
+  },
+  {
+   "id": "pc11-brina",
+   "topic": "brina e punto di brina",
+   "concepts": [
+    "umidità e punto di brina",
+    "sublimazione e brinamento"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "t",
+     "from": -15,
+     "to": -1
+    },
+    {
+     "name": "ur",
+     "from": 60,
+     "to": 100,
+     "step": 5
+    }
+   ],
+   "guards": [
+    "abs(t)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "In una notte serena l’aria, con umidità relativa del \\({{ur}}\\%\\), si raffredda fino a \\({{t}}\\ ^\\circ\\mathrm{C}\\), e la pressione parziale del vapore raggiunge la tensione di vapore del ghiaccio. Che cosa si forma sulle superfici fredde?",
+   "explanation": "Sotto zero il vapore passa direttamente a solido: è il brinamento, la transizione inversa della sublimazione, e la temperatura alla quale comincia è il punto di brina.",
+   "choices": [
+    {
+     "text": "brina, per passaggio diretto da vapore a ghiaccio",
+     "correct": true
+    },
+    {
+     "text": "rugiada liquida, che poi resta liquida",
+     "why": "Sotto zero il vapore si deposita come ghiaccio."
+    },
+    {
+     "text": "nebbia di goccioline sottoraffreddate",
+     "why": "Sulle superfici fredde il vapore si deposita direttamente."
+    },
+    {
+     "text": "niente, perché sotto zero il vapore non condensa",
+     "why": "Il vapore si deposita come ghiaccio."
+    },
+    {
+     "text": "vapore surriscaldato",
+     "why": "L’aria si raffredda: il vapore passa a uno stato condensato."
+    }
+   ]
+  },
+  {
+   "id": "pc11-diagramma-acqua",
+   "topic": "diagramma di stato dell’acqua",
+   "concepts": [
+    "diagramma di stato dell'acqua"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "P",
+     "from": 100,
+     "to": 2000,
+     "step": 100
+    },
+    {
+     "name": "t",
+     "from": -3,
+     "to": -1
+    }
+   ],
+   "guards": [
+    "abs(t)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un cubetto di ghiaccio a \\({{t}}\\ ^\\circ\\mathrm{C}\\) viene compresso a \\({{P}}\\ \\mathrm{bar}\\). Che cosa dice il diagramma di stato dell’acqua?",
+   "explanation": "La curva di fusione dell’acqua è inclinata all’indietro: il ghiaccio è meno denso del liquido, e la pressione favorisce il liquido. Con pressioni abbastanza alte il ghiaccio poco sotto zero fonde.",
+   "choices": [
+    {
+     "text": "la pressione favorisce il liquido, perché il ghiaccio è meno denso dell’acqua",
+     "correct": true
+    },
+    {
+     "text": "la pressione favorisce il ghiaccio, come per quasi tutte le sostanze",
+     "why": "Per l’acqua il solido è meno denso, e la curva di fusione si inclina all’indietro."
+    },
+    {
+     "text": "la pressione non ha alcun effetto sulla fusione",
+     "why": "La pressione sposta, anche se poco, la temperatura di fusione."
+    },
+    {
+     "text": "il ghiaccio sublima",
+     "why": "La sublimazione avviene a pressioni sotto il punto triplo."
+    },
+    {
+     "text": "il ghiaccio diventa un fluido supercritico",
+     "why": "Il punto critico dell’acqua sta a 374 gradi."
+    }
+   ]
+  },
+  {
+   "id": "pc11-clapeyron",
+   "topic": "pendenza della curva di fusione",
+   "concepts": [
+    "diagramma di stato dell'acqua"
+   ],
+   "difficulty": "alta",
+   "seconds": 130,
+   "vars": [
+    {
+     "name": "dP",
+     "from": 50,
+     "to": 1000,
+     "step": 50
+    },
+    {
+     "name": "ctx",
+     "from": 1,
+     "to": 2
+    }
+   ],
+   "guards": [
+    "abs(dP)"
+   ],
+   "answer": "-273.15*1.63e-6/6010*dP*1e5",
+   "check": "risposta+273.15*1.63e-6/6010*dP*1e5",
+   "prompt": "Per la fusione del ghiaccio a \\(273{,}15\\ \\mathrm{K}\\) il volume molare cambia di \\(\\Delta V=-1{,}63\\cdot10^{-6}\\ \\mathrm{m^3/mol}\\) e \\(\\Delta H=6010\\ \\mathrm{J/mol}\\). Di quanto cambia la temperatura di fusione se la pressione cresce di \\({{dP}}\\ \\mathrm{bar}\\) (esempio \\({{ctx}}\\)), con \\(\\mathrm dT/\\mathrm dP=T\\Delta V/\\Delta H\\)?",
+   "explanation": "La pendenza vale \\(273{,}15\\cdot(-1{,}63\\cdot10^{-6})/6010\\simeq-7{,}4\\cdot10^{-8}\\ \\mathrm{K/Pa}\\); con \\({{dP}}\\ \\mathrm{bar}\\), cioè \\({{dP}}\\cdot10^5\\ \\mathrm{Pa}\\), la variazione è di \\({{risposta|3}}\\ \\mathrm K\\).",
+   "avanzato": true,
+   "format": "\\({{valore|3}}\\ \\mathrm{K}\\)",
+   "distractors": [
+    {
+     "value": "-(-273.15*1.63e-6/6010*dP*1e5)",
+     "why": "Il volume diminuisce nella fusione: la temperatura di fusione scende."
+    },
+    {
+     "value": "(-273.15*1.63e-6/6010*dP*1e5)/10",
+     "why": "Un bar vale \\(10^5\\) pascal."
+    },
+    {
+     "value": "(-273.15*1.63e-6/6010*dP*1e5)*10",
+     "why": "Un bar vale \\(10^5\\) pascal."
+    },
+    {
+     "value": "(-273.15*1.63e-6/6010*dP*1e5)/273.15",
+     "why": "Nella pendenza c’è anche la temperatura assoluta."
+    }
+   ]
+  },
+  {
+   "id": "pc11-punto-triplo",
+   "topic": "punto triplo",
+   "concepts": [
+    "punto triplo"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "P",
+     "from": 100,
+     "to": 500,
+     "step": 20
+    },
+    {
+     "name": "t",
+     "from": -40,
+     "to": -10,
+     "step": 5
+    }
+   ],
+   "guards": [
+    "abs(P)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Il punto triplo dell’acqua sta a \\(0{,}01\\ ^\\circ\\mathrm{C}\\) e \\(611\\ \\mathrm{Pa}\\). In un liofilizzatore un alimento congelato a \\({{t}}\\ ^\\circ\\mathrm{C}\\) è tenuto alla pressione di \\({{P}}\\ \\mathrm{Pa}\\). Che cosa accade al suo ghiaccio?",
+   "explanation": "Sotto la pressione del punto triplo manca la fase liquida; scaldato con delicatezza, il ghiaccio sublima e l’alimento si secca conservando la sua struttura.",
+   "choices": [
+    {
+     "text": "sublima, perché sotto il punto triplo il liquido non esiste",
+     "correct": true
+    },
+    {
+     "text": "fonde e poi evapora",
+     "why": "Sotto la pressione del punto triplo manca la fase liquida."
+    },
+    {
+     "text": "resta ghiaccio indefinitamente",
+     "why": "Sotto vuoto il ghiaccio passa a vapore."
+    },
+    {
+     "text": "coesiste con il liquido e il vapore",
+     "why": "Le tre fasi coesistono soltanto nel punto triplo."
+    },
+    {
+     "text": "diventa un fluido supercritico",
+     "why": "Il punto critico sta a temperatura e pressione molto più alte."
+    }
+   ]
+  },
+  {
+   "id": "pc11-co2",
+   "topic": "diagramma di stato dell’anidride carbonica",
+   "concepts": [
+    "diagramma di stato dell'anidride carbonica"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "P",
+     "from": 0.5,
+     "to": 4.5,
+     "step": 0.25
+    },
+    {
+     "name": "ctx",
+     "from": 1,
+     "to": 2
+    }
+   ],
+   "guards": [
+    "abs(P)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Il punto triplo dell’anidride carbonica sta a \\(5{,}18\\ \\mathrm{bar}\\) e \\(-56{,}6\\ ^\\circ\\mathrm{C}\\). Un blocco di ghiaccio secco viene scaldato alla pressione di \\({{P}}\\ \\mathrm{bar}\\) (esempio \\({{ctx}}\\)). Che cosa accade?",
+   "explanation": "Sotto la pressione del punto triplo la retta orizzontale del diagramma incontra soltanto la curva di sublimazione: il solido passa direttamente a vapore.",
+   "choices": [
+    {
+     "text": "sublima, senza passare per il liquido",
+     "correct": true
+    },
+    {
+     "text": "fonde in un liquido, poi evapora",
+     "why": "L’anidride carbonica liquida esiste soltanto sopra 5,18 bar."
+    },
+    {
+     "text": "fonde e resta liquida a temperatura ambiente",
+     "why": "A questa pressione il liquido non è stabile."
+    },
+    {
+     "text": "diventa un fluido supercritico",
+     "why": "Servono più di 73,8 bar e 31 gradi."
+    },
+    {
+     "text": "resta solida a ogni temperatura",
+     "why": "Scaldato, il solido si trasforma."
+    }
+   ]
+  },
+  {
+   "id": "pc11-supercritico",
+   "topic": "punto critico e fluidi supercritici",
+   "concepts": [
+    "punto critico e fluidi supercritici"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "t",
+     "from": 35,
+     "to": 80,
+     "step": 5
+    },
+    {
+     "name": "P",
+     "from": 80,
+     "to": 300,
+     "step": 20
+    }
+   ],
+   "guards": [
+    "abs(t)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Il punto critico dell’anidride carbonica sta a \\(31{,}0\\ ^\\circ\\mathrm{C}\\) e \\(73{,}8\\ \\mathrm{bar}\\). In un impianto la si porta a \\({{t}}\\ ^\\circ\\mathrm{C}\\) e \\({{P}}\\ \\mathrm{bar}\\). In che stato si trova?",
+   "explanation": "Oltre il punto critico liquido e gas diventano indistinguibili, e la sostanza è un fluido supercritico, con densità vicina a quella di un liquido e capacità di diffondere vicina a quella di un gas.",
+   "choices": [
+    {
+     "text": "fluido supercritico, senza distinzione fra liquido e gas",
+     "correct": true
+    },
+    {
+     "text": "liquido, perché la pressione è alta",
+     "why": "Sopra la temperatura critica nessuna pressione separa un liquido."
+    },
+    {
+     "text": "gas rarefatto, perché la temperatura è alta",
+     "why": "Alla pressione data la densità è vicina a quella di un liquido."
+    },
+    {
+     "text": "solido, perché la pressione supera quella del punto triplo",
+     "why": "A questa temperatura il solido non è stabile."
+    },
+    {
+     "text": "liquido e vapore in equilibrio",
+     "why": "La curva di equilibrio fra liquido e vapore finisce nel punto critico."
+    }
+   ]
+  },
+  {
+   "id": "pc11-umidita",
+   "topic": "umidità relativa",
+   "concepts": [
+    "umidità e punto di brina"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "i",
+     "from": 0,
+     "to": 5
+    },
+    {
+     "name": "ur",
+     "from": 20,
+     "to": 95,
+     "step": 5
+    }
+   ],
+   "guards": [
+    "abs(ur)"
+   ],
+   "answer": "ur/100*(1.23*(1-min(1,abs(i)))+2.34*(1-min(1,abs(i-1)))+3.17*(1-min(1,abs(i-2)))+4.25*(1-min(1,abs(i-3)))+7.38*(1-min(1,abs(i-4)))+12.3*(1-min(1,abs(i-5))))",
+   "check": "risposta-ur/100*(1.23*(1-min(1,abs(i)))+2.34*(1-min(1,abs(i-1)))+3.17*(1-min(1,abs(i-2)))+4.25*(1-min(1,abs(i-3)))+7.38*(1-min(1,abs(i-4)))+12.3*(1-min(1,abs(i-5))))",
+   "prompt": "L’aria a \\({{(10*(1-min(1,abs(i)))+20*(1-min(1,abs(i-1)))+25*(1-min(1,abs(i-2)))+30*(1-min(1,abs(i-3)))+40*(1-min(1,abs(i-4)))+50*(1-min(1,abs(i-5))))}}\\ ^\\circ\\mathrm{C}\\), dove la tensione di vapore dell’acqua vale \\({{(1.23*(1-min(1,abs(i)))+2.34*(1-min(1,abs(i-1)))+3.17*(1-min(1,abs(i-2)))+4.25*(1-min(1,abs(i-3)))+7.38*(1-min(1,abs(i-4)))+12.3*(1-min(1,abs(i-5))))}}\\ \\mathrm{kPa}\\), ha umidità relativa del \\({{ur}}\\%\\). Quanto vale la pressione parziale del vapore acqueo?",
+   "explanation": "L’umidità relativa è il rapporto percentuale fra pressione parziale e tensione di vapore: \\({{ur/100}}\\cdot{{(1.23*(1-min(1,abs(i)))+2.34*(1-min(1,abs(i-1)))+3.17*(1-min(1,abs(i-2)))+4.25*(1-min(1,abs(i-3)))+7.38*(1-min(1,abs(i-4)))+12.3*(1-min(1,abs(i-5))))}}\\simeq{{risposta|2}}\\ \\mathrm{kPa}\\).",
+   "format": "\\({{valore|2}}\\ \\mathrm{kPa}\\)",
+   "distractors": [
+    {
+     "value": "(1.23*(1-min(1,abs(i)))+2.34*(1-min(1,abs(i-1)))+3.17*(1-min(1,abs(i-2)))+4.25*(1-min(1,abs(i-3)))+7.38*(1-min(1,abs(i-4)))+12.3*(1-min(1,abs(i-5))))",
+     "why": "Quella è la tensione di vapore, cioè il valore con umidità del cento per cento."
+    },
+    {
+     "value": "(1.23*(1-min(1,abs(i)))+2.34*(1-min(1,abs(i-1)))+3.17*(1-min(1,abs(i-2)))+4.25*(1-min(1,abs(i-3)))+7.38*(1-min(1,abs(i-4)))+12.3*(1-min(1,abs(i-5))))*(1-ur/100)",
+     "why": "Quella è la parte che manca alla saturazione."
+    },
+    {
+     "value": "ur*(1.23*(1-min(1,abs(i)))+2.34*(1-min(1,abs(i-1)))+3.17*(1-min(1,abs(i-2)))+4.25*(1-min(1,abs(i-3)))+7.38*(1-min(1,abs(i-4)))+12.3*(1-min(1,abs(i-5))))",
+     "why": "L’umidità è una percentuale: va divisa per cento."
+    },
+    {
+     "value": "(1.23*(1-min(1,abs(i)))+2.34*(1-min(1,abs(i-1)))+3.17*(1-min(1,abs(i-2)))+4.25*(1-min(1,abs(i-3)))+7.38*(1-min(1,abs(i-4)))+12.3*(1-min(1,abs(i-5))))/(ur/100)",
+     "why": "La pressione parziale è la tensione di vapore per l’umidità relativa."
+    }
+   ]
+  },
+  {
+   "id": "pc11-ordini",
+   "topic": "ordini di grandezza",
+   "concepts": [
+    "ordini di grandezza",
+    "stati della materia e grado di ordine"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "P",
+     "values": [
+      5,
+      10,
+      20,
+      50,
+      101.3,
+      200,
+      500,
+      1000
+     ]
+    },
+    {
+     "name": "t",
+     "from": 100,
+     "to": 300,
+     "step": 25
+    }
+   ],
+   "guards": [
+    "abs(P)"
+   ],
+   "answer": "floor(log10(8314*(t+273.15)/(18.02*P)))",
+   "check": "risposta-floor(log10(8314*(t+273.15)/(18.02*P)))",
+   "prompt": "Un grammo di acqua liquida occupa circa \\(1\\ \\mathrm{cm^3}\\). Qual è l’ordine di grandezza del rapporto fra il volume di un grammo di vapore, a \\({{t}}\\ ^\\circ\\mathrm{C}\\) e \\({{P}}\\ \\mathrm{kPa}\\), e quello del liquido?",
+   "explanation": "Il vapore occupa \\(V=nRT/P\\), con \\(n=1/18{,}02\\ \\mathrm{mol}\\): un volume di qualche migliaio di centimetri cubi a pressione atmosferica, dell’ordine di \\(10^{{{risposta}}}\\) volte quello del liquido.",
+   "format": "\\(10^{{{valore}}}\\)",
+   "distractors": [
+    {
+     "value": "floor(log10(8314*(t+273.15)/(18.02*P)))+1",
+     "why": "Il conto va rifatto con la pressione data."
+    },
+    {
+     "value": "floor(log10(8314*(t+273.15)/(18.02*P)))-1",
+     "why": "Il conto va rifatto con la pressione data."
+    },
+    {
+     "value": "floor(log10(8314*(t+273.15)/(18.02*P)))-3",
+     "why": "Il volume del vapore in litri va portato in centimetri cubi."
+    },
+    {
+     "value": "0",
+     "why": "Il vapore occupa molto più spazio del liquido."
+    }
+   ]
+  },
+  {
+   "id": "pc11-cc-pressione",
+   "topic": "equazione di Clausius e Clapeyron",
+   "concepts": [
+    "equazione di Clausius e Clapeyron"
+   ],
+   "difficulty": "alta",
+   "seconds": 140,
+   "vars": [
+    {
+     "name": "T1",
+     "from": 300,
+     "to": 400,
+     "step": 5
+    },
+    {
+     "name": "H",
+     "from": 25,
+     "to": 45,
+     "step": 1
+    },
+    {
+     "name": "dT",
+     "values": [
+      -30,
+      -20,
+      -10,
+      10,
+      20,
+      30
+     ]
+    }
+   ],
+   "guards": [
+    "abs(H)"
+   ],
+   "answer": "101.3*exp(-H*1000/8.314*(1/(T1+dT)-1/T1))",
+   "check": "risposta-101.3*exp(-H*1000/8.314*(1/(T1+dT)-1/T1))",
+   "prompt": "Un liquido bolle a \\({{T1}}\\ \\mathrm{K}\\) alla pressione di \\(101{,}3\\ \\mathrm{kPa}\\) e ha \\(\\Delta_\\mathrm{vap}H={{H}}\\ \\mathrm{kJ/mol}\\). Quanto vale la sua tensione di vapore a \\({{T1+dT}}\\ \\mathrm{K}\\), con l’equazione di Clausius e Clapeyron?",
+   "explanation": "Da \\(\\ln(P_2/P_1)=-\\tfrac{\\Delta H}{R}\\left(\\tfrac1{T_2}-\\tfrac1{T_1}\\right)\\), con \\(\\Delta H\\) in joule, si ottiene \\(P_2\\simeq{{risposta|1}}\\ \\mathrm{kPa}\\).",
+   "avanzato": true,
+   "format": "\\({{valore|1}}\\ \\mathrm{kPa}\\)",
+   "distractors": [
+    {
+     "value": "101.3*exp(H*1000/8.314*(1/(T1+dT)-1/T1))",
+     "why": "Il segno meno davanti al secondo membro conta: la tensione cresce con la temperatura."
+    },
+    {
+     "value": "101.3*(T1+dT)/T1",
+     "why": "La tensione di vapore cresce molto più in fretta della temperatura assoluta."
+    },
+    {
+     "value": "101.3*exp(-H/8.314*(1/(T1+dT)-1/T1))",
+     "why": "L’entalpia va in joule alla mole."
+    },
+    {
+     "value": "101.3*(1-H*1000/8.314*(1/(T1+dT)-1/T1))",
+     "why": "La relazione lega il logaritmo della pressione: serve l’esponenziale."
+    }
+   ]
+  },
+  {
+   "id": "pc11-cc-entalpia",
+   "topic": "equazione di Clausius e Clapeyron",
+   "concepts": [
+    "equazione di Clausius e Clapeyron"
+   ],
+   "difficulty": "alta",
+   "seconds": 140,
+   "vars": [
+    {
+     "name": "j",
+     "from": 0,
+     "to": 4
+    },
+    {
+     "name": "h",
+     "from": 0,
+     "to": 4
+    },
+    {
+     "name": "ctx",
+     "from": 1,
+     "to": 2
+    }
+   ],
+   "guards": [
+    "abs(ctx)"
+   ],
+   "answer": "-8.314*ln((19.95*(1-min(1,abs(h)))+31.2*(1-min(1,abs(h-1)))+47.41*(1-min(1,abs(h-2)))+70.18*(1-min(1,abs(h-3)))+101.42*(1-min(1,abs(h-4))))/(0.611*(1-min(1,abs(j)))+1.228*(1-min(1,abs(j-1)))+2.339*(1-min(1,abs(j-2)))+4.247*(1-min(1,abs(j-3)))+7.385*(1-min(1,abs(j-4)))))/(1/((60*(1-min(1,abs(h)))+70*(1-min(1,abs(h-1)))+80*(1-min(1,abs(h-2)))+90*(1-min(1,abs(h-3)))+100*(1-min(1,abs(h-4))))+273.15)-1/((0*(1-min(1,abs(j)))+10*(1-min(1,abs(j-1)))+20*(1-min(1,abs(j-2)))+30*(1-min(1,abs(j-3)))+40*(1-min(1,abs(j-4))))+273.15))/1000",
+   "check": "risposta-(-8.314*ln((19.95*(1-min(1,abs(h)))+31.2*(1-min(1,abs(h-1)))+47.41*(1-min(1,abs(h-2)))+70.18*(1-min(1,abs(h-3)))+101.42*(1-min(1,abs(h-4))))/(0.611*(1-min(1,abs(j)))+1.228*(1-min(1,abs(j-1)))+2.339*(1-min(1,abs(j-2)))+4.247*(1-min(1,abs(j-3)))+7.385*(1-min(1,abs(j-4)))))/(1/((60*(1-min(1,abs(h)))+70*(1-min(1,abs(h-1)))+80*(1-min(1,abs(h-2)))+90*(1-min(1,abs(h-3)))+100*(1-min(1,abs(h-4))))+273.15)-1/((0*(1-min(1,abs(j)))+10*(1-min(1,abs(j-1)))+20*(1-min(1,abs(j-2)))+30*(1-min(1,abs(j-3)))+40*(1-min(1,abs(j-4))))+273.15))/1000)",
+   "prompt": "In una misura (esempio \\({{ctx}}\\)) la tensione di vapore dell’acqua vale \\({{(0.611*(1-min(1,abs(j)))+1.228*(1-min(1,abs(j-1)))+2.339*(1-min(1,abs(j-2)))+4.247*(1-min(1,abs(j-3)))+7.385*(1-min(1,abs(j-4))))}}\\ \\mathrm{kPa}\\) a \\({{(0*(1-min(1,abs(j)))+10*(1-min(1,abs(j-1)))+20*(1-min(1,abs(j-2)))+30*(1-min(1,abs(j-3)))+40*(1-min(1,abs(j-4))))}}\\ ^\\circ\\mathrm{C}\\) e \\({{(19.95*(1-min(1,abs(h)))+31.2*(1-min(1,abs(h-1)))+47.41*(1-min(1,abs(h-2)))+70.18*(1-min(1,abs(h-3)))+101.42*(1-min(1,abs(h-4))))}}\\ \\mathrm{kPa}\\) a \\({{(60*(1-min(1,abs(h)))+70*(1-min(1,abs(h-1)))+80*(1-min(1,abs(h-2)))+90*(1-min(1,abs(h-3)))+100*(1-min(1,abs(h-4))))}}\\ ^\\circ\\mathrm{C}\\). Quale entalpia di vaporizzazione media dà l’equazione di Clausius e Clapeyron?",
+   "explanation": "Si ricava \\(\\Delta H=-R\\ln(P_2/P_1)/(1/T_2-1/T_1)\\), con le temperature in kelvin: circa \\({{risposta|1}}\\ \\mathrm{kJ/mol}\\).",
+   "avanzato": true,
+   "format": "\\({{valore|1}}\\ \\mathrm{kJ/mol}\\)",
+   "distractors": [
+    {
+     "value": "-(-8.314*ln((19.95*(1-min(1,abs(h)))+31.2*(1-min(1,abs(h-1)))+47.41*(1-min(1,abs(h-2)))+70.18*(1-min(1,abs(h-3)))+101.42*(1-min(1,abs(h-4))))/(0.611*(1-min(1,abs(j)))+1.228*(1-min(1,abs(j-1)))+2.339*(1-min(1,abs(j-2)))+4.247*(1-min(1,abs(j-3)))+7.385*(1-min(1,abs(j-4)))))/(1/((60*(1-min(1,abs(h)))+70*(1-min(1,abs(h-1)))+80*(1-min(1,abs(h-2)))+90*(1-min(1,abs(h-3)))+100*(1-min(1,abs(h-4))))+273.15)-1/((0*(1-min(1,abs(j)))+10*(1-min(1,abs(j-1)))+20*(1-min(1,abs(j-2)))+30*(1-min(1,abs(j-3)))+40*(1-min(1,abs(j-4))))+273.15))/1000)",
+     "why": "L’entalpia di vaporizzazione è positiva: la vaporizzazione assorbe calore."
+    },
+    {
+     "value": "(-8.314*ln((19.95*(1-min(1,abs(h)))+31.2*(1-min(1,abs(h-1)))+47.41*(1-min(1,abs(h-2)))+70.18*(1-min(1,abs(h-3)))+101.42*(1-min(1,abs(h-4))))/(0.611*(1-min(1,abs(j)))+1.228*(1-min(1,abs(j-1)))+2.339*(1-min(1,abs(j-2)))+4.247*(1-min(1,abs(j-3)))+7.385*(1-min(1,abs(j-4)))))/(1/((60*(1-min(1,abs(h)))+70*(1-min(1,abs(h-1)))+80*(1-min(1,abs(h-2)))+90*(1-min(1,abs(h-3)))+100*(1-min(1,abs(h-4))))+273.15)-1/((0*(1-min(1,abs(j)))+10*(1-min(1,abs(j-1)))+20*(1-min(1,abs(j-2)))+30*(1-min(1,abs(j-3)))+40*(1-min(1,abs(j-4))))+273.15))/1000)/2.302585",
+     "why": "Nell’equazione compare il logaritmo naturale."
+    },
+    {
+     "value": "-8.314*ln((19.95*(1-min(1,abs(h)))+31.2*(1-min(1,abs(h-1)))+47.41*(1-min(1,abs(h-2)))+70.18*(1-min(1,abs(h-3)))+101.42*(1-min(1,abs(h-4))))/(0.611*(1-min(1,abs(j)))+1.228*(1-min(1,abs(j-1)))+2.339*(1-min(1,abs(j-2)))+4.247*(1-min(1,abs(j-3)))+7.385*(1-min(1,abs(j-4)))))/(1/(60*(1-min(1,abs(h)))+70*(1-min(1,abs(h-1)))+80*(1-min(1,abs(h-2)))+90*(1-min(1,abs(h-3)))+100*(1-min(1,abs(h-4))))-1/(0*(1-min(1,abs(j)))+10*(1-min(1,abs(j-1)))+20*(1-min(1,abs(j-2)))+30*(1-min(1,abs(j-3)))+40*(1-min(1,abs(j-4)))))/1000",
+     "why": "Le temperature vanno in kelvin."
+    },
+    {
+     "value": "(-8.314*ln((19.95*(1-min(1,abs(h)))+31.2*(1-min(1,abs(h-1)))+47.41*(1-min(1,abs(h-2)))+70.18*(1-min(1,abs(h-3)))+101.42*(1-min(1,abs(h-4))))/(0.611*(1-min(1,abs(j)))+1.228*(1-min(1,abs(j-1)))+2.339*(1-min(1,abs(j-2)))+4.247*(1-min(1,abs(j-3)))+7.385*(1-min(1,abs(j-4)))))/(1/((60*(1-min(1,abs(h)))+70*(1-min(1,abs(h-1)))+80*(1-min(1,abs(h-2)))+90*(1-min(1,abs(h-3)))+100*(1-min(1,abs(h-4))))+273.15)-1/((0*(1-min(1,abs(j)))+10*(1-min(1,abs(j-1)))+20*(1-min(1,abs(j-2)))+30*(1-min(1,abs(j-3)))+40*(1-min(1,abs(j-4))))+273.15))/1000)*2",
+     "why": "L’equazione dà direttamente \\(\\Delta H\\), senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pc11-pentola",
+   "topic": "pentola a pressione",
+   "concepts": [
+    "equazione di Clausius e Clapeyron",
+    "ebollizione e pressione esterna"
+   ],
+   "difficulty": "alta",
+   "seconds": 140,
+   "vars": [
+    {
+     "name": "P2",
+     "from": 1.1,
+     "to": 3.5,
+     "step": 0.1
+    }
+   ],
+   "guards": [
+    "abs(P2-1.013)"
+   ],
+   "answer": "1/(1/373.15-8.314/40700*ln(P2/1.013))-273.15",
+   "check": "risposta+273.15-1/(1/373.15-8.314/40700*ln(P2/1.013))",
+   "prompt": "In una pentola a pressione la valvola tiene una pressione assoluta di \\({{P2}}\\ \\mathrm{bar}\\). A quale temperatura bolle l’acqua, sapendo che bolle a \\(373{,}15\\ \\mathrm K\\) a \\(1{,}013\\ \\mathrm{bar}\\) e che \\(\\Delta_\\mathrm{vap}H=40{,}7\\ \\mathrm{kJ/mol}\\)?",
+   "explanation": "Si risolve rispetto a \\(1/T_2=1/T_1-(R/\\Delta H)\\ln(P_2/P_1)\\): \\(T_2\\) vale circa \\({{risposta|0}}\\ ^\\circ\\mathrm{C}\\).",
+   "avanzato": true,
+   "format": "\\({{valore|0}}\\ ^\\circ\\mathrm{C}\\)",
+   "distractors": [
+    {
+     "value": "373.15*P2/1.013-273.15",
+     "why": "La temperatura di ebollizione cresce molto meno della pressione."
+    },
+    {
+     "value": "1/(1/373.15+8.314/40700*ln(P2/1.013))-273.15",
+     "why": "Con una pressione maggiore l’acqua bolle più in alto."
+    },
+    {
+     "value": "100",
+     "why": "La temperatura di ebollizione cambia con la pressione esterna."
+    },
+    {
+     "value": "100*P2/1.013",
+     "why": "La proporzionalità vale per la temperatura assoluta, e anche così sbaglia."
+    }
+   ]
+  }
+ ]
+}

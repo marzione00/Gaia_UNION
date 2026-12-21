@@ -1,0 +1,900 @@
+{
+ "schemaVersion": 1,
+ "unit": "chemistry-15",
+ "planet": 64,
+ "discipline": "Chimica",
+ "livello": "base",
+ "title": "Resa e bilanci di materia · modelli parametrici",
+ "nota": "Ogni modello dichiara i parametri, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente e la formula di ciascun distrattore. Un seme estrae un quesito concreto.",
+ "templates": [
+  {
+   "id": "pc15-resa",
+   "topic": "resa effettiva",
+   "concepts": [
+    "resa teorica, effettiva e percentuale"
+   ],
+   "difficulty": "base",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "n",
+     "from": 0.01,
+     "to": 0.2,
+     "step": 0.01
+    },
+    {
+     "name": "M",
+     "values": [
+      180.16,
+      122.12,
+      136.15,
+      94.11,
+      151.16,
+      206.28
+     ]
+    },
+    {
+     "name": "r",
+     "from": 50,
+     "to": 95,
+     "step": 1
+    }
+   ],
+   "guards": [
+    "abs(n)"
+   ],
+   "answer": "n*M*r/100",
+   "check": "risposta*100-n*M*r",
+   "prompt": "Una sintesi parte da \\({{n}}\\ \\mathrm{mol}\\) di reagente limitante, e ogni mole dà una mole di prodotto, di massa molare \\({{M}}\\ \\mathrm{g/mol}\\). Quanti grammi di prodotto si raccolgono con una resa del \\({{r}}\\%\\)?",
+   "explanation": "La resa teorica è \\({{n}}\\cdot{{M}}\\simeq{{n*M|2}}\\ \\mathrm g\\); il \\({{r}}\\%\\) di questa massa è \\({{risposta|2}}\\ \\mathrm g\\).",
+   "format": "\\({{valore|2}}\\ \\mathrm g\\)",
+   "distractors": [
+    {
+     "value": "n*M",
+     "why": "Quella è la resa teorica, che si otterrebbe senza perdite."
+    },
+    {
+     "value": "n*M*(100-r)/100",
+     "why": "Quella è la massa persa."
+    },
+    {
+     "value": "n*r/100",
+     "why": "Quelle sono le moli raccolte; servono i grammi."
+    },
+    {
+     "value": "n*M*r",
+     "why": "La resa percentuale va divisa per cento."
+    }
+   ]
+  },
+  {
+   "id": "pc15-perdite",
+   "topic": "perdite nella ricristallizzazione",
+   "concepts": [
+    "perdite di prodotto",
+    "purezza e ricristallizzazione"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "mg",
+     "from": 5,
+     "to": 30
+    },
+    {
+     "name": "s",
+     "from": 0.2,
+     "to": 2.0,
+     "step": 0.1
+    },
+    {
+     "name": "V",
+     "from": 20,
+     "to": 150,
+     "step": 10
+    }
+   ],
+   "guards": [
+    "max(0,mg-s*V/100-0.5)",
+    "max(0,mg-s*V/10)"
+   ],
+   "answer": "mg-s*V/100",
+   "check": "risposta-mg+s*V/100",
+   "prompt": "Si ricristallizzano \\({{mg}}\\ \\mathrm g\\) di un prodotto grezzo in \\({{V}}\\ \\mathrm{mL}\\) di solvente caldo. A freddo il prodotto si scioglie nel solvente per \\({{s}}\\ \\mathrm g\\) ogni \\(100\\ \\mathrm{mL}\\). Quanti grammi di cristalli si recuperano al massimo, trascurando le impurezze?",
+   "explanation": "Nelle acque madri fredde restano disciolti \\({{s}}\\cdot{{V}}/100={{s*V/100}}\\ \\mathrm g\\); si recuperano \\({{mg}}-{{s*V/100}}={{risposta}}\\ \\mathrm g\\).",
+   "format": "\\({{valore}}\\ \\mathrm g\\)",
+   "distractors": [
+    {
+     "value": "mg",
+     "why": "Una parte del prodotto resta sciolta nelle acque madri."
+    },
+    {
+     "value": "s*V/100",
+     "why": "Quella è la parte che resta disciolta."
+    },
+    {
+     "value": "mg-s*V/10",
+     "why": "La solubilità è data per cento millilitri."
+    },
+    {
+     "value": "mg-s",
+     "why": "La solubilità va moltiplicata per il volume del solvente."
+    }
+   ]
+  },
+  {
+   "id": "pc15-oltre-cento",
+   "topic": "rese superiori al cento per cento",
+   "concepts": [
+    "rese superiori al cento per cento"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "r",
+     "from": 102,
+     "to": 125
+    }
+   ],
+   "guards": [
+    "abs(r)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Uno studente calcola per la sua sintesi una resa del \\({{r}}\\%\\). Quale spiegazione è la più probabile?",
+   "explanation": "Una resa oltre il cento per cento segnala un errore: di solito il prodotto è ancora umido di solvente o contiene impurezze. La resa si calcola sul prodotto puro, essiccato fino a massa costante.",
+   "choices": [
+    {
+     "text": "il prodotto contiene ancora solvente o impurezze",
+     "correct": true
+    },
+    {
+     "text": "la reazione ha prodotto materia in più",
+     "why": "La massa si conserva: il prodotto puro non supera la resa teorica."
+    },
+    {
+     "text": "il reagente limitante era in eccesso",
+     "why": "Il reagente limitante fissa il massimo di prodotto possibile."
+    },
+    {
+     "text": "la reazione è stata più veloce del previsto",
+     "why": "La velocità non cambia la quantità massima di prodotto."
+    },
+    {
+     "text": "la resa teorica vale sempre meno del prodotto reale",
+     "why": "La resa teorica è il massimo ottenibile."
+    }
+   ]
+  },
+  {
+   "id": "pc15-selettivita",
+   "topic": "conversione e selettività",
+   "concepts": [
+    "conversione e selettività"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "X",
+     "from": 50,
+     "to": 99
+    },
+    {
+     "name": "S",
+     "from": 50,
+     "to": 99
+    }
+   ],
+   "guards": [
+    "abs(X-S)"
+   ],
+   "answer": "X*S/100",
+   "check": "risposta*100-X*S",
+   "prompt": "Un processo converte il \\({{X}}\\%\\) del reagente limitante, con una selettività del \\({{S}}\\%\\) verso il prodotto desiderato. Quanto vale la resa?",
+   "explanation": "La resa è il prodotto di conversione e selettività: \\({{X/100}}\\cdot{{S/100}}={{risposta/100}}\\), cioè il \\({{risposta}}\\%\\).",
+   "format": "\\({{valore}}\\%\\)",
+   "distractors": [
+    {
+     "value": "X",
+     "why": "Una parte del reagente convertito diventa sottoprodotti."
+    },
+    {
+     "value": "S",
+     "why": "Una parte del reagente resta da convertire."
+    },
+    {
+     "value": "(X+S)/2",
+     "why": "Conversione e selettività si moltiplicano."
+    },
+    {
+     "value": "X*S",
+     "why": "Le percentuali si moltiplicano come frazioni: il prodotto va diviso per cento."
+    }
+   ]
+  },
+  {
+   "id": "pc15-selettivita-moli",
+   "topic": "conversione e selettività",
+   "concepts": [
+    "conversione e selettività"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "n0",
+     "from": 10,
+     "to": 100,
+     "step": 10
+    },
+    {
+     "name": "fr",
+     "from": 0.2,
+     "to": 0.9,
+     "step": 0.1
+    },
+    {
+     "name": "fp",
+     "from": 0.5,
+     "to": 0.95,
+     "step": 0.05
+    }
+   ],
+   "guards": [
+    "abs(n0)"
+   ],
+   "answer": "fp*100",
+   "check": "risposta-fp*100",
+   "prompt": "In un reattore entrano \\({{n0}}\\ \\mathrm{mol}\\) di reagente; ne reagiscono \\({{n0*fr}}\\ \\mathrm{mol}\\), e se ne trovano trasformate nel prodotto desiderato \\({{n0*fr*fp}}\\ \\mathrm{mol}\\), una per mole. Quanto vale la selettività?",
+   "explanation": "La selettività è la frazione del reagente convertito che è diventata prodotto: \\({{n0*fr*fp}}/{{n0*fr}}\\), cioè il \\({{risposta}}\\%\\).",
+   "format": "\\({{valore|1}}\\%\\)",
+   "distractors": [
+    {
+     "value": "fr*100",
+     "why": "Quella è la conversione."
+    },
+    {
+     "value": "fr*fp*100",
+     "why": "Quella è la resa, riferita a tutto il reagente entrato."
+    },
+    {
+     "value": "100-fp*100",
+     "why": "Quella è la frazione persa in sottoprodotti."
+    },
+    {
+     "value": "fp*fp*100",
+     "why": "La selettività si calcola sul reagente convertito."
+    }
+   ]
+  },
+  {
+   "id": "pc15-purezza",
+   "topic": "purezza",
+   "concepts": [
+    "purezza e ricristallizzazione"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "mt",
+     "from": 5,
+     "to": 20
+    },
+    {
+     "name": "r",
+     "from": 60,
+     "to": 98,
+     "step": 2
+    },
+    {
+     "name": "imp",
+     "from": 2,
+     "to": 15
+    }
+   ],
+   "guards": [
+    "abs(imp)"
+   ],
+   "answer": "r*(100-imp)/100",
+   "check": "risposta*100-r*(100-imp)",
+   "prompt": "Il calcolo dà una resa del \\({{r}}\\%\\) su una resa teorica di \\({{mt}}\\ \\mathrm g\\), ma l’analisi rivela che le impurezze sono \\({{imp}}\\%\\) della massa del prodotto. Quanto vale la resa in prodotto puro?",
+   "explanation": "La massa di prodotto puro è il \\({{100-imp}}\\%\\) di quella raccolta: la resa scende a \\({{r}}\\cdot{{(100-imp)/100}}\\simeq{{risposta|1}}\\%\\).",
+   "format": "\\({{valore|1}}\\%\\)",
+   "distractors": [
+    {
+     "value": "r-imp",
+     "why": "La frazione di impurezze riduce la massa in proporzione."
+    },
+    {
+     "value": "r",
+     "why": "Le impurezze vanno escluse dalla massa del prodotto."
+    },
+    {
+     "value": "r*imp/100",
+     "why": "Quella è la parte di impurezze."
+    },
+    {
+     "value": "r*100/(100-imp)",
+     "why": "La resa diminuisce togliendo le impurezze."
+    }
+   ]
+  },
+  {
+   "id": "pc15-passaggi",
+   "topic": "resa complessiva",
+   "concepts": [
+    "resa complessiva delle sintesi a più passaggi"
+   ],
+   "difficulty": "base",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "r1",
+     "from": 60,
+     "to": 98,
+     "step": 2
+    },
+    {
+     "name": "r2",
+     "from": 60,
+     "to": 98,
+     "step": 2
+    },
+    {
+     "name": "r3",
+     "from": 60,
+     "to": 98,
+     "step": 2
+    }
+   ],
+   "guards": [
+    "abs(r1-r2)+abs(r2-r3)"
+   ],
+   "answer": "r1*r2*r3/10000",
+   "check": "risposta*10000-r1*r2*r3",
+   "prompt": "Una sintesi in tre passaggi ha rese del \\({{r1}}\\), del \\({{r2}}\\) e del \\({{r3}}\\%\\). Quanto vale la resa complessiva?",
+   "explanation": "Il prodotto di ogni passaggio è il reagente del successivo: le rese si moltiplicano, \\({{r1/100}}\\cdot{{r2/100}}\\cdot{{r3/100}}\\simeq{{risposta|1}}\\%\\).",
+   "format": "\\({{valore|1}}\\%\\)",
+   "distractors": [
+    {
+     "value": "(r1+r2+r3)/3",
+     "why": "Le rese si moltiplicano, invece di farne la media."
+    },
+    {
+     "value": "min(r1,min(r2,r3))",
+     "why": "Ogni passaggio riduce ancora il prodotto."
+    },
+    {
+     "value": "r1+r2+r3-200",
+     "why": "Le rese si moltiplicano."
+    },
+    {
+     "value": "r1*r2/100",
+     "why": "Anche il terzo passaggio riduce il prodotto."
+    }
+   ]
+  },
+  {
+   "id": "pc15-materia-prima",
+   "topic": "materiale di partenza",
+   "concepts": [
+    "resa complessiva delle sintesi a più passaggi"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "r",
+     "values": [
+      0.7,
+      0.75,
+      0.8,
+      0.85,
+      0.9,
+      0.95
+     ]
+    },
+    {
+     "name": "n",
+     "from": 3,
+     "to": 15
+    }
+   ],
+   "guards": [
+    "abs(n)"
+   ],
+   "answer": "1/pow(r,n)",
+   "check": "risposta*pow(r,n)-1",
+   "prompt": "Una sintesi di \\({{n}}\\) passaggi ha resa \\({{r*100}}\\%\\) in ciascuno. Se ogni intermedio ha la stessa massa molare del materiale di partenza, quanti grammi di partenza servono per ogni grammo di prodotto finale?",
+   "explanation": "La resa complessiva è \\({{r}}^{{{n}}}\\simeq{{pow(r,n)|3}}\\), e la massa di partenza per un grammo di prodotto è il suo inverso: \\({{risposta|2}}\\ \\mathrm g\\).",
+   "format": "\\({{valore|2}}\\ \\mathrm g\\)",
+   "distractors": [
+    {
+     "value": "pow(r,n)",
+     "why": "Quella è la resa complessiva; si chiede il suo inverso."
+    },
+    {
+     "value": "1/(r*n)",
+     "why": "Le rese dei passaggi si moltiplicano: \\(r^n\\)."
+    },
+    {
+     "value": "n/r",
+     "why": "Le rese dei passaggi si moltiplicano: \\(r^n\\)."
+    },
+    {
+     "value": "1/r",
+     "why": "Quello vale per un passaggio solo."
+    }
+   ]
+  },
+  {
+   "id": "pc15-convergente",
+   "topic": "sintesi lineari e convergenti",
+   "concepts": [
+    "sintesi lineari e convergenti"
+   ],
+   "difficulty": "alta",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "r",
+     "values": [
+      0.7,
+      0.75,
+      0.8,
+      0.85,
+      0.9
+     ]
+    },
+    {
+     "name": "a",
+     "from": 2,
+     "to": 5
+    },
+    {
+     "name": "b",
+     "from": 2,
+     "to": 5
+    }
+   ],
+   "guards": [
+    "abs(a)"
+   ],
+   "answer": "100*pow(r,max(a,b)+1)",
+   "check": "risposta-100*pow(r,max(a,b)+1)",
+   "prompt": "Due frammenti si preparano in rami separati di \\({{a}}\\) e \\({{b}}\\) passaggi, poi si uniscono in un passaggio finale; ogni passaggio ha resa \\({{r*100}}\\%\\). Quale resa complessiva limita la sintesi, riferita al ramo più lungo?",
+   "explanation": "Ogni molecola di prodotto contiene un frammento di ciascun ramo, e la quantità è limitata dal ramo più lungo: \\({{max(a,b)}}\\) passaggi più quello di unione, \\({{r}}^{{{max(a,b)+1}}}\\simeq{{risposta|1}}\\%\\).",
+   "avanzato": true,
+   "format": "\\({{valore|1}}\\%\\)",
+   "distractors": [
+    {
+     "value": "100*pow(r,a+b+1)",
+     "why": "Quella sarebbe la resa di una sintesi lineare con tutti i passaggi in fila."
+    },
+    {
+     "value": "100*pow(r,min(a,b)+1)",
+     "why": "La quantità è limitata dal ramo più lungo."
+    },
+    {
+     "value": "100*pow(r,max(a,b))",
+     "why": "Anche il passaggio di unione ha la sua resa."
+    },
+    {
+     "value": "100*r",
+     "why": "Le rese dei passaggi del ramo si moltiplicano."
+    }
+   ]
+  },
+  {
+   "id": "pc15-essiccatore",
+   "topic": "bilanci di materia",
+   "concepts": [
+    "bilanci di materia"
+   ],
+   "difficulty": "media",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "w1",
+     "from": 10,
+     "to": 60,
+     "step": 5
+    },
+    {
+     "name": "w2",
+     "from": 1,
+     "to": 8
+    }
+   ],
+   "guards": [
+    "abs(w1-w2)"
+   ],
+   "answer": "1-(1-w1/100)/(1-w2/100)",
+   "check": "risposta-1+(1-w1/100)/(1-w2/100)",
+   "prompt": "Un prodotto umido contiene il \\({{w1}}\\%\\) in massa di acqua e viene essiccato fino al \\({{w2}}\\%\\). Quanti chilogrammi di acqua si evaporano per ogni chilogrammo di prodotto umido?",
+   "explanation": "Il solido secco passa invariato: \\({{1-w1/100}}\\ \\mathrm{kg}\\), che in uscita è il \\({{100-w2}}\\%\\) del prodotto. Il prodotto essiccato pesa \\({{(1-w1/100)/(1-w2/100)|3}}\\ \\mathrm{kg}\\), e l’acqua evaporata è \\({{risposta|3}}\\ \\mathrm{kg}\\).",
+   "format": "\\({{valore|3}}\\ \\mathrm{kg}\\)",
+   "distractors": [
+    {
+     "value": "(w1-w2)/100",
+     "why": "Il bilancio va fatto sul solido secco, che resta invariato; le percentuali si riferiscono a masse diverse."
+    },
+    {
+     "value": "w1/100",
+     "why": "Una parte dell’acqua resta nel prodotto essiccato."
+    },
+    {
+     "value": "(1-w1/100)/(1-w2/100)",
+     "why": "Quella è la massa del prodotto essiccato."
+    },
+    {
+     "value": "1-(1-w1/100)*(1-w2/100)",
+     "why": "Il solido secco è una frazione della massa in uscita: si divide."
+    }
+   ]
+  },
+  {
+   "id": "pc15-stazionario",
+   "topic": "regime stazionario",
+   "concepts": [
+    "regime stazionario"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "A",
+     "from": 100,
+     "to": 1000,
+     "step": 50
+    },
+    {
+     "name": "x",
+     "from": 5,
+     "to": 30
+    },
+    {
+     "name": "Bq",
+     "from": 50,
+     "to": 1000,
+     "step": 50
+    }
+   ],
+   "guards": [
+    "abs(A)"
+   ],
+   "answer": "A*x/(A+Bq)",
+   "check": "risposta*(A+Bq)-A*x",
+   "prompt": "In un miscelatore che lavora in regime stazionario entrano \\({{A}}\\ \\mathrm{kg/h}\\) di una soluzione al \\({{x}}\\%\\) in massa di sale e \\({{Bq}}\\ \\mathrm{kg/h}\\) di acqua pura; esce una sola corrente. Quale percentuale di sale contiene?",
+   "explanation": "In regime stazionario nulla si accumula: escono \\({{A+Bq}}\\ \\mathrm{kg/h}\\), con dentro tutto il sale entrato, \\({{A*x/100}}\\ \\mathrm{kg/h}\\). La percentuale è \\({{risposta|2}}\\%\\).",
+   "format": "\\({{valore|2}}\\%\\)",
+   "distractors": [
+    {
+     "value": "x",
+     "why": "L’acqua pura diluisce la soluzione."
+    },
+    {
+     "value": "x*Bq/(A+Bq)",
+     "why": "Il sale entra soltanto con la soluzione."
+    },
+    {
+     "value": "A*x/Bq",
+     "why": "La corrente in uscita comprende anche la soluzione."
+    },
+    {
+     "value": "x/2",
+     "why": "La diluizione dipende dalle due portate."
+    }
+   ]
+  },
+  {
+   "id": "pc15-riciclo",
+   "topic": "riciclo",
+   "concepts": [
+    "riciclo e spurgo"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "F",
+     "from": 10,
+     "to": 200,
+     "step": 10
+    },
+    {
+     "name": "X",
+     "values": [
+      0.1,
+      0.15,
+      0.2,
+      0.25,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.75,
+      0.8
+     ]
+    }
+   ],
+   "guards": [
+    "abs(F)"
+   ],
+   "answer": "F*(1-X)/X",
+   "check": "risposta*X-F*(1-X)",
+   "prompt": "Un reattore converte a ogni passaggio una frazione \\({{X}}\\) della corrente che lo attraversa; il prodotto si separa e i reagenti rimasti tornano all’ingresso. Con un’alimentazione fresca di \\({{F}}\\ \\mathrm{mol/h}\\), in regime stazionario, quanto vale la portata del riciclo?",
+   "explanation": "Il prodotto formato deve uguagliare l’alimentazione fresca: nel reattore passano \\({{F}}/{{X}}\\ \\mathrm{mol/h}\\), e tornano indietro \\({{F}}\\cdot(1-{{X}})/{{X}}\\simeq{{risposta|1}}\\ \\mathrm{mol/h}\\).",
+   "format": "\\({{valore|1}}\\ \\mathrm{mol/h}\\)",
+   "distractors": [
+    {
+     "value": "F/X",
+     "why": "Quella è la portata che attraversa il reattore."
+    },
+    {
+     "value": "F*(1-X)",
+     "why": "Si riferisce la frazione non convertita alla portata nel reattore, \\(F/X\\)."
+    },
+    {
+     "value": "F*X",
+     "why": "Quella sarebbe la parte convertita di un solo passaggio dell’alimentazione fresca."
+    },
+    {
+     "value": "F",
+     "why": "In regime stazionario esce come prodotto quanto entra; nel riciclo circola altro materiale."
+    }
+   ]
+  },
+  {
+   "id": "pc15-spurgo",
+   "topic": "spurgo",
+   "concepts": [
+    "riciclo e spurgo"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "p",
+     "from": 1,
+     "to": 5
+    },
+    {
+     "name": "ctx",
+     "from": 1,
+     "to": 6
+    }
+   ],
+   "guards": [
+    "abs(p)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "In un impianto con riciclo si spurga continuamente il \\({{p}}\\%\\) della corrente riciclata (esempio \\({{ctx}}\\)). A che cosa serve lo spurgo?",
+   "explanation": "Lo spurgo impedisce che si accumulino nel ciclo le impurezze e i gas inerti entrati con l’alimentazione, che non reagiscono e non escono con il prodotto.",
+   "choices": [
+    {
+     "text": "a evitare l’accumulo di impurezze e inerti nel ciclo",
+     "correct": true
+    },
+    {
+     "text": "ad aumentare la conversione per passaggio",
+     "why": "La conversione dipende dal reattore e dalle sue condizioni."
+    },
+    {
+     "text": "a raffreddare il reattore",
+     "why": "Il calore si toglie con gli scambiatori."
+    },
+    {
+     "text": "a recuperare il prodotto",
+     "why": "Il prodotto si separa nel separatore, prima del riciclo."
+    },
+    {
+     "text": "a ridurre la selettività",
+     "why": "Lo spurgo non cambia la chimica del reattore."
+    }
+   ]
+  },
+  {
+   "id": "pc15-scala",
+   "topic": "dal laboratorio all’impianto",
+   "concepts": [
+    "dal laboratorio all'impianto"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "kk",
+     "from": 2,
+     "to": 12
+    },
+    {
+     "name": "ctx",
+     "from": 1,
+     "to": 2
+    }
+   ],
+   "guards": [
+    "abs(kk)"
+   ],
+   "answer": "kk",
+   "check": "risposta-kk",
+   "prompt": "Un reattore viene ingrandito mantenendone la forma, con dimensioni lineari \\({{kk}}\\) volte maggiori (esempio \\({{ctx}}\\)). Di quante volte diminuisce il rapporto fra la superficie delle pareti, che smaltisce il calore, e il volume, che lo produce?",
+   "explanation": "La superficie cresce con il quadrato delle dimensioni, \\({{kk}}^2\\), il volume con il cubo, \\({{kk}}^3\\): il rapporto diminuisce di \\({{risposta}}\\) volte, e raffreddare diventa più difficile.",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "kk*kk",
+     "why": "Quello è l’aumento della superficie."
+    },
+    {
+     "value": "kk*kk*kk",
+     "why": "Quello è l’aumento del volume."
+    },
+    {
+     "value": "kk*kk*kk*kk*kk",
+     "why": "Il rapporto è superficie diviso volume."
+    },
+    {
+     "value": "3*kk",
+     "why": "Il volume cresce con il cubo delle dimensioni, cioè come una potenza."
+    }
+   ]
+  },
+  {
+   "id": "pc15-economia",
+   "topic": "economia atomica",
+   "concepts": [
+    "economia atomica e fattore E"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "Mp",
+     "from": 40,
+     "to": 300,
+     "step": 2
+    },
+    {
+     "name": "Mb",
+     "from": 0,
+     "to": 200,
+     "step": 2
+    }
+   ],
+   "guards": [
+    "abs(Mb)"
+   ],
+   "answer": "Mp/(Mp+Mb)*100",
+   "check": "risposta*(Mp+Mb)-Mp*100",
+   "prompt": "Una reazione bilanciata trasforma i reagenti nel prodotto desiderato, di massa \\({{Mp}}\\ \\mathrm g\\) per mole di reazione, e in un sottoprodotto di massa \\({{Mb}}\\ \\mathrm g\\). Quanto vale l’economia atomica?",
+   "explanation": "Per la conservazione della massa i reagenti pesano \\({{Mp+Mb}}\\ \\mathrm g\\): l’economia atomica è \\({{Mp}}/{{Mp+Mb}}\\simeq{{risposta|1}}\\%\\).",
+   "format": "\\({{valore|1}}\\%\\)",
+   "distractors": [
+    {
+     "value": "Mb/(Mp+Mb)*100",
+     "why": "Quella è la frazione che finisce nel sottoprodotto."
+    },
+    {
+     "value": "Mp/Mb*100",
+     "why": "Al denominatore va la massa di tutti i reagenti."
+    },
+    {
+     "value": "100",
+     "why": "Il sottoprodotto porta via una parte degli atomi."
+    },
+    {
+     "value": "(Mp-Mb)/Mp*100",
+     "why": "L’economia atomica è il rapporto fra prodotto e reagenti."
+    }
+   ]
+  },
+  {
+   "id": "pc15-fattore-e",
+   "topic": "fattore E",
+   "concepts": [
+    "economia atomica e fattore E"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "mp",
+     "from": 1,
+     "to": 50
+    },
+    {
+     "name": "ms",
+     "from": 1,
+     "to": 500
+    }
+   ],
+   "guards": [
+    "abs(mp-ms)"
+   ],
+   "answer": "ms/mp",
+   "check": "risposta*mp-ms",
+   "prompt": "Un processo produce \\({{mp}}\\ \\mathrm{kg}\\) di prodotto e, in tutto, \\({{ms}}\\ \\mathrm{kg}\\) di scarti fra sottoprodotti, solventi e perdite. Quanto vale il fattore E?",
+   "explanation": "Il fattore E è il rapporto fra la massa degli scarti e quella del prodotto: \\({{ms}}/{{mp}}\\simeq{{risposta|2}}\\).",
+   "format": "\\({{valore|2}}\\)",
+   "distractors": [
+    {
+     "value": "mp/ms",
+     "why": "Il rapporto è rovesciato: scarti diviso prodotto."
+    },
+    {
+     "value": "ms/(mp+ms)",
+     "why": "Al denominatore va la sola massa del prodotto."
+    },
+    {
+     "value": "ms-mp",
+     "why": "Il fattore E è un rapporto fra masse."
+    },
+    {
+     "value": "(mp+ms)/mp",
+     "why": "Al numeratore vanno i soli scarti."
+    }
+   ]
+  },
+  {
+   "id": "pc15-ordini",
+   "topic": "ordini di grandezza",
+   "concepts": [
+    "ordini di grandezza",
+    "resa complessiva delle sintesi a più passaggi"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "r",
+     "values": [
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.85,
+      0.9
+     ]
+    },
+    {
+     "name": "n",
+     "from": 5,
+     "to": 40
+    }
+   ],
+   "guards": [
+    "min(1,max(0,(abs(n*log10(r)-round(n*log10(r)))-0.01)*1000))"
+   ],
+   "answer": "floor(log10(1/pow(r,n)))",
+   "check": "risposta-floor(log10(1/pow(r,n)))",
+   "prompt": "Una sintesi di \\({{n}}\\) passaggi, ciascuno con resa \\({{r*100}}\\%\\), ha intermedi con la stessa massa molare del materiale di partenza. Qual è l’ordine di grandezza, in grammi, del materiale di partenza necessario per un grammo di prodotto?",
+   "explanation": "La resa complessiva è \\({{r}}^{{{n}}}\\); il materiale di partenza per un grammo è il suo inverso, dell’ordine di \\(10^{{{risposta}}}\\ \\mathrm g\\).",
+   "format": "\\(10^{{{valore}}}\\ \\mathrm g\\)",
+   "distractors": [
+    {
+     "value": "floor(log10(1/pow(r,n)))+1",
+     "why": "Il conto va rifatto con le rese date."
+    },
+    {
+     "value": "floor(log10(1/pow(r,n)))+2",
+     "why": "Il conto va rifatto con le rese date."
+    },
+    {
+     "value": "floor(log10(pow(r,n)))",
+     "why": "Quella è la resa complessiva; serve il suo inverso."
+    },
+    {
+     "value": "floor(log10(n/r))",
+     "why": "Le rese si moltiplicano: \\(r^n\\)."
+    }
+   ]
+  }
+ ]
+}

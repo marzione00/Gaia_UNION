@@ -1,0 +1,1021 @@
+{
+ "schemaVersion": 1,
+ "unit": "chemistry-10",
+ "planet": 59,
+ "discipline": "Chimica",
+ "livello": "base",
+ "title": "Gas e stato aeriforme · modelli parametrici",
+ "nota": "Ogni modello dichiara i parametri, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente e la formula di ciascun distrattore. Un seme estrae un quesito concreto.",
+ "templates": [
+  {
+   "id": "pc10-unita",
+   "topic": "unità di pressione",
+   "concepts": [
+    "pressione e sue unità"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "mm",
+     "from": 600,
+     "to": 800,
+     "step": 5
+    }
+   ],
+   "guards": [
+    "abs(mm-760)"
+   ],
+   "answer": "mm*101.325/760",
+   "check": "risposta*760-mm*101.325",
+   "prompt": "Un barometro segna \\({{mm}}\\ \\mathrm{mmHg}\\). Quanto vale la pressione in kilopascal, con \\(1\\ \\mathrm{atm}=760\\ \\mathrm{mmHg}=101{,}325\\ \\mathrm{kPa}\\)?",
+   "explanation": "Si passa per le atmosfere: \\({{mm}}/760\\cdot101{,}325\\simeq{{risposta|1}}\\ \\mathrm{kPa}\\).",
+   "format": "\\({{valore|1}}\\ \\mathrm{kPa}\\)",
+   "distractors": [
+    {
+     "value": "mm/760",
+     "why": "Quella è la pressione in atmosfere."
+    },
+    {
+     "value": "mm*100/760",
+     "why": "Un’atmosfera vale 101,325 kPa; cento kilopascal fanno un bar."
+    },
+    {
+     "value": "mm*101.325",
+     "why": "Prima si divide per 760, per avere le atmosfere."
+    },
+    {
+     "value": "mm*760/101.325",
+     "why": "Il rapporto fra le unità è rovesciato."
+    }
+   ]
+  },
+  {
+   "id": "pc10-boyle",
+   "topic": "legge di Boyle",
+   "concepts": [
+    "legge di Boyle"
+   ],
+   "difficulty": "base",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "P1",
+     "from": 80,
+     "to": 300,
+     "step": 10
+    },
+    {
+     "name": "V1",
+     "from": 1,
+     "to": 20
+    },
+    {
+     "name": "P2",
+     "from": 80,
+     "to": 400,
+     "step": 10
+    }
+   ],
+   "guards": [
+    "abs(P1-P2)"
+   ],
+   "answer": "P1*V1/P2",
+   "check": "risposta*P2-P1*V1",
+   "prompt": "Un gas occupa \\({{V1}}\\ \\mathrm{L}\\) a \\({{P1}}\\ \\mathrm{kPa}\\). A temperatura costante la pressione diventa \\({{P2}}\\ \\mathrm{kPa}\\). Quale volume occupa?",
+   "explanation": "A temperatura costante \\(PV\\) resta lo stesso: \\(V_2={{P1}}\\cdot{{V1}}/{{P2}}\\simeq{{risposta|2}}\\ \\mathrm{L}\\).",
+   "format": "\\({{valore|2}}\\ \\mathrm{L}\\)",
+   "distractors": [
+    {
+     "value": "P2*V1/P1",
+     "why": "Volume e pressione sono inversamente proporzionali."
+    },
+    {
+     "value": "V1",
+     "why": "Il volume cambia con la pressione."
+    },
+    {
+     "value": "abs(P1*V1/P2-V1)",
+     "why": "Quella è la variazione del volume; si chiede il volume finale."
+    },
+    {
+     "value": "P1/P2",
+     "why": "Il rapporto delle pressioni va moltiplicato per il volume iniziale."
+    }
+   ]
+  },
+  {
+   "id": "pc10-charles",
+   "topic": "legge di Charles",
+   "concepts": [
+    "legge di Charles e temperatura assoluta"
+   ],
+   "difficulty": "base",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "V1",
+     "from": 1,
+     "to": 10
+    },
+    {
+     "name": "t1",
+     "from": 5,
+     "to": 40,
+     "step": 5
+    },
+    {
+     "name": "t2",
+     "from": 50,
+     "to": 200,
+     "step": 10
+    }
+   ],
+   "guards": [
+    "abs(V1)"
+   ],
+   "answer": "V1*(t2+273.15)/(t1+273.15)",
+   "check": "risposta*(t1+273.15)-V1*(t2+273.15)",
+   "prompt": "Un gas occupa \\({{V1}}\\ \\mathrm{L}\\) a \\({{t1}}\\ ^\\circ\\mathrm{C}\\). A pressione costante viene scaldato a \\({{t2}}\\ ^\\circ\\mathrm{C}\\). Quale volume occupa?",
+   "explanation": "A pressione costante il volume è proporzionale alla temperatura assoluta: \\({{V1}}\\cdot{{t2+273.15}}/{{t1+273.15}}\\simeq{{risposta|2}}\\ \\mathrm{L}\\).",
+   "format": "\\({{valore|2}}\\ \\mathrm{L}\\)",
+   "distractors": [
+    {
+     "value": "V1*t2/t1",
+     "why": "La proporzionalità vale con la temperatura assoluta, in kelvin."
+    },
+    {
+     "value": "V1*(t1+273.15)/(t2+273.15)",
+     "why": "Scaldando a pressione costante il gas si espande."
+    },
+    {
+     "value": "V1",
+     "why": "Il volume cresce con la temperatura."
+    },
+    {
+     "value": "V1*(t2-t1)/(t1+273.15)",
+     "why": "Quella è la variazione del volume; si chiede il volume finale."
+    }
+   ]
+  },
+  {
+   "id": "pc10-avogadro",
+   "topic": "volume molare",
+   "concepts": [
+    "legge di Avogadro e volume molare"
+   ],
+   "difficulty": "base",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "mg",
+     "from": 1,
+     "to": 50
+    },
+    {
+     "name": "M",
+     "values": [
+      2,
+      4,
+      16,
+      18,
+      28,
+      32,
+      40,
+      44,
+      64,
+      71
+     ]
+    }
+   ],
+   "guards": [
+    "abs(mg-M)"
+   ],
+   "answer": "mg/M*24.79",
+   "check": "risposta*M-mg*24.79",
+   "prompt": "Quale volume occupano \\({{mg}}\\ \\mathrm{g}\\) di un gas di massa molare \\({{M}}\\ \\mathrm{g/mol}\\) a \\(25\\ ^\\circ\\mathrm{C}\\) e \\(1\\ \\mathrm{bar}\\), dove il volume molare vale \\(24{,}79\\ \\mathrm{L/mol}\\)?",
+   "explanation": "Le moli sono \\({{mg}}/{{M}}\\); per il volume molare danno \\({{risposta|2}}\\ \\mathrm{L}\\).",
+   "format": "\\({{valore|2}}\\ \\mathrm{L}\\)",
+   "distractors": [
+    {
+     "value": "mg/M*22.41",
+     "why": "Il volume di 22,41 litri vale a 0 °C e 1 atm."
+    },
+    {
+     "value": "mg*24.79",
+     "why": "Prima si trovano le moli, dividendo per la massa molare."
+    },
+    {
+     "value": "M/mg*24.79",
+     "why": "Le moli sono la massa divisa per la massa molare."
+    },
+    {
+     "value": "mg/M",
+     "why": "Quelle sono le moli; vanno moltiplicate per il volume molare."
+    }
+   ]
+  },
+  {
+   "id": "pc10-stato",
+   "topic": "equazione di stato",
+   "concepts": [
+    "equazione di stato dei gas ideali"
+   ],
+   "difficulty": "media",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "P",
+     "from": 50,
+     "to": 300,
+     "step": 10
+    },
+    {
+     "name": "V",
+     "from": 1,
+     "to": 50
+    },
+    {
+     "name": "t",
+     "from": 5,
+     "to": 200,
+     "step": 5
+    }
+   ],
+   "guards": [
+    "abs(P)"
+   ],
+   "answer": "P*V/(8.314*(t+273.15))",
+   "check": "risposta*8.314*(t+273.15)-P*V",
+   "prompt": "Un recipiente di \\({{V}}\\ \\mathrm{L}\\) contiene un gas a \\({{P}}\\ \\mathrm{kPa}\\) e \\({{t}}\\ ^\\circ\\mathrm{C}\\). Quante moli contiene, con \\(R=8{,}314\\ \\mathrm{J/(mol\\,K)}\\)?",
+   "explanation": "Un kilopascal per litro vale un joule: \\(n=PV/(RT)={{P}}\\cdot{{V}}/(8{,}314\\cdot{{t+273.15}})\\simeq{{risposta|3}}\\ \\mathrm{mol}\\).",
+   "format": "\\({{valore|3}}\\ \\mathrm{mol}\\)",
+   "distractors": [
+    {
+     "value": "P*V/(8.314*t)",
+     "why": "La temperatura va in kelvin."
+    },
+    {
+     "value": "P*V*1000/(8.314*(t+273.15))",
+     "why": "Il prodotto di kilopascal e litri dà già joule."
+    },
+    {
+     "value": "8.314*(t+273.15)/(P*V)",
+     "why": "Dall’equazione \\(PV=nRT\\) si ricava \\(n=PV/(RT)\\)."
+    },
+    {
+     "value": "P*V/(0.08314*(t+273.15))",
+     "why": "Con \\(R=0{,}08314\\) la pressione va in bar."
+    }
+   ]
+  },
+  {
+   "id": "pc10-densita",
+   "topic": "densità e massa molare",
+   "concepts": [
+    "densità e massa molare dei gas"
+   ],
+   "difficulty": "media",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "rho",
+     "from": 0.2,
+     "to": 4.0,
+     "step": 0.1
+    },
+    {
+     "name": "t",
+     "from": 5,
+     "to": 150,
+     "step": 5
+    },
+    {
+     "name": "P",
+     "from": 80,
+     "to": 200,
+     "step": 10
+    }
+   ],
+   "guards": [
+    "abs(rho)"
+   ],
+   "answer": "rho*8.314*(t+273.15)/P",
+   "check": "risposta*P-rho*8.314*(t+273.15)",
+   "prompt": "Un gas ha densità \\({{rho}}\\ \\mathrm{g/L}\\) a \\({{t}}\\ ^\\circ\\mathrm{C}\\) e \\({{P}}\\ \\mathrm{kPa}\\). Quanto vale la sua massa molare, con \\(R=8{,}314\\ \\mathrm{J/(mol\\,K)}\\)?",
+   "explanation": "Da \\(PV=nRT\\) con \\(n=m/M\\) si ricava \\(M=\\rho RT/P={{rho}}\\cdot8{,}314\\cdot{{t+273.15}}/{{P}}\\simeq{{risposta|1}}\\ \\mathrm{g/mol}\\).",
+   "format": "\\({{valore|1}}\\ \\mathrm{g/mol}\\)",
+   "distractors": [
+    {
+     "value": "rho*8.314*t/P",
+     "why": "La temperatura va in kelvin."
+    },
+    {
+     "value": "rho*22.41",
+     "why": "Il volume molare di 22,41 litri vale soltanto a 0 °C e 1 atm."
+    },
+    {
+     "value": "rho*0.08314*(t+273.15)/P",
+     "why": "Con \\(R=0{,}08314\\) la pressione va in bar."
+    },
+    {
+     "value": "P/(rho*8.314*(t+273.15))*1000",
+     "why": "La massa molare è proporzionale alla densità."
+    }
+   ]
+  },
+  {
+   "id": "pc10-elettrolisi",
+   "topic": "stechiometria dei gas",
+   "concepts": [
+    "stechiometria dei gas"
+   ],
+   "difficulty": "media",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "mg",
+     "from": 2,
+     "to": 100
+    }
+   ],
+   "guards": [
+    "abs(mg)"
+   ],
+   "answer": "mg/18.02/2*24.79",
+   "check": "risposta*18.02*2-mg*24.79",
+   "prompt": "L’elettrolisi decompone \\({{mg}}\\ \\mathrm{g}\\) di acqua secondo \\(2\\,\\mathrm{H_2O}\\to2\\,\\mathrm{H_2}+\\mathrm{O_2}\\). Quale volume di ossigeno si raccoglie a \\(25\\ ^\\circ\\mathrm{C}\\) e \\(1\\ \\mathrm{bar}\\), con volume molare \\(24{,}79\\ \\mathrm{L/mol}\\) e \\(M(\\mathrm{H_2O})=18{,}02\\ \\mathrm{g/mol}\\)?",
+   "explanation": "Le moli di acqua sono \\({{mg}}/18{,}02\\); l’ossigeno è la metà: \\({{risposta|2}}\\ \\mathrm{L}\\).",
+   "format": "\\({{valore|2}}\\ \\mathrm{L}\\)",
+   "distractors": [
+    {
+     "value": "mg/18.02*24.79",
+     "why": "Quello è il volume dell’idrogeno; l’ossigeno è la metà."
+    },
+    {
+     "value": "mg/18.02*1.5*24.79",
+     "why": "Quello è il volume di tutto il gas prodotto."
+    },
+    {
+     "value": "mg/32*24.79",
+     "why": "La massa data è quella dell’acqua."
+    },
+    {
+     "value": "mg/18.02/2*22.41",
+     "why": "A 25 °C e 1 bar il volume molare vale 24,79 litri."
+    }
+   ]
+  },
+  {
+   "id": "pc10-volumi",
+   "topic": "rapporti fra volumi",
+   "concepts": [
+    "stechiometria dei gas",
+    "legge di Avogadro e volume molare"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "V",
+     "from": 1,
+     "to": 60
+    }
+   ],
+   "guards": [
+    "abs(V)"
+   ],
+   "answer": "2*V",
+   "check": "risposta-2*V",
+   "prompt": "Il metano brucia secondo \\(\\mathrm{CH_4}+2\\,\\mathrm{O_2}\\to\\mathrm{CO_2}+2\\,\\mathrm{H_2O}\\). Quanti litri di ossigeno servono per bruciare \\({{V}}\\ \\mathrm{L}\\) di metano, misurati alla stessa temperatura e pressione?",
+   "explanation": "Alla stessa temperatura e pressione volumi uguali contengono lo stesso numero di molecole, e i volumi stanno come i coefficienti: \\(2\\cdot{{V}}={{risposta}}\\ \\mathrm{L}\\).",
+   "format": "\\({{valore}}\\ \\mathrm{L}\\)",
+   "distractors": [
+    {
+     "value": "V",
+     "why": "Per ogni molecola di metano servono due molecole di ossigeno."
+    },
+    {
+     "value": "3*V",
+     "why": "Si chiede il solo ossigeno."
+    },
+    {
+     "value": "4*V",
+     "why": "Il coefficiente dell’ossigeno è due."
+    },
+    {
+     "value": "V+2",
+     "why": "I volumi stanno come i coefficienti: si moltiplica."
+    }
+   ]
+  },
+  {
+   "id": "pc10-parziali",
+   "topic": "pressioni parziali",
+   "concepts": [
+    "pressioni parziali e frazioni molari"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "n1",
+     "from": 0.5,
+     "to": 5,
+     "step": 0.5
+    },
+    {
+     "name": "n2",
+     "from": 0.5,
+     "to": 5,
+     "step": 0.5
+    },
+    {
+     "name": "P",
+     "from": 80,
+     "to": 300,
+     "step": 10
+    }
+   ],
+   "guards": [
+    "abs(n1-n2)"
+   ],
+   "answer": "P*n1/(n1+n2)",
+   "check": "risposta*(n1+n2)-P*n1",
+   "prompt": "Una miscela contiene \\({{n1}}\\ \\mathrm{mol}\\) di azoto e \\({{n2}}\\ \\mathrm{mol}\\) di ossigeno alla pressione totale di \\({{P}}\\ \\mathrm{kPa}\\). Quanto vale la pressione parziale dell’azoto?",
+   "explanation": "La frazione molare dell’azoto è \\({{n1}}/{{n1+n2}}\\), e la pressione parziale è la frazione per la pressione totale: \\({{risposta|1}}\\ \\mathrm{kPa}\\).",
+   "format": "\\({{valore|1}}\\ \\mathrm{kPa}\\)",
+   "distractors": [
+    {
+     "value": "P*n2/(n1+n2)",
+     "why": "Quella è la pressione parziale dell’ossigeno."
+    },
+    {
+     "value": "P/2",
+     "why": "Le pressioni parziali stanno come le moli, che qui sono diverse."
+    },
+    {
+     "value": "P*n1/n2",
+     "why": "La frazione molare divide per le moli totali."
+    },
+    {
+     "value": "P",
+     "why": "Quella è la pressione totale."
+    }
+   ]
+  },
+  {
+   "id": "pc10-vapore",
+   "topic": "gas raccolto su acqua",
+   "concepts": [
+    "pressioni parziali e frazioni molari"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "P",
+     "from": 95,
+     "to": 105,
+     "step": 0.2
+    }
+   ],
+   "guards": [
+    "abs(P)"
+   ],
+   "answer": "P-3.17",
+   "check": "risposta-P+3.17",
+   "prompt": "Un gas raccolto su acqua a \\(25\\ ^\\circ\\mathrm{C}\\) è alla pressione totale di \\({{P}}\\ \\mathrm{kPa}\\); la tensione di vapore dell’acqua vale \\(3{,}17\\ \\mathrm{kPa}\\). Quanto vale la pressione parziale del gas?",
+   "explanation": "Il recipiente contiene anche vapore acqueo: \\({{P}}-3{,}17={{risposta|2}}\\ \\mathrm{kPa}\\).",
+   "format": "\\({{valore|2}}\\ \\mathrm{kPa}\\)",
+   "distractors": [
+    {
+     "value": "P",
+     "why": "Una parte della pressione è dovuta al vapore acqueo."
+    },
+    {
+     "value": "P+3.17",
+     "why": "Il vapore acqueo si toglie dalla pressione totale."
+    },
+    {
+     "value": "P*3.17/100",
+     "why": "Si sottrae la tensione di vapore."
+    },
+    {
+     "value": "P-31.7",
+     "why": "La tensione di vapore vale 3,17 kPa."
+    }
+   ]
+  },
+  {
+   "id": "pc10-cinetica",
+   "topic": "modello cinetico e temperatura",
+   "concepts": [
+    "modello cinetico e temperatura"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "t",
+     "from": 0,
+     "to": 300,
+     "step": 5
+    }
+   ],
+   "guards": [
+    "abs(t+273.15)"
+   ],
+   "answer": "1.5*8.314*(t+273.15)/1000",
+   "check": "risposta*1000-1.5*8.314*(t+273.15)",
+   "prompt": "Quanto vale l’energia cinetica media di traslazione di una mole di un gas qualsiasi a \\({{t}}\\ ^\\circ\\mathrm{C}\\), con \\(R=8{,}314\\ \\mathrm{J/(mol\\,K)}\\)?",
+   "explanation": "Il modello cinetico dà \\(E_\\mathrm{c}=\\tfrac32RT=1{,}5\\cdot8{,}314\\cdot{{t+273.15}}\\ \\mathrm{J}\\simeq{{risposta|2}}\\ \\mathrm{kJ/mol}\\), la stessa per tutti i gas.",
+   "format": "\\({{valore|2}}\\ \\mathrm{kJ/mol}\\)",
+   "distractors": [
+    {
+     "value": "8.314*(t+273.15)/1000",
+     "why": "Il fattore è tre mezzi."
+    },
+    {
+     "value": "1.5*8.314*t/1000",
+     "why": "La temperatura va in kelvin."
+    },
+    {
+     "value": "3*8.314*(t+273.15)/1000",
+     "why": "Il fattore è tre mezzi."
+    },
+    {
+     "value": "0.5*8.314*(t+273.15)/1000",
+     "why": "Ognuna delle tre direzioni del moto contribuisce con \\(\\tfrac12RT\\)."
+    }
+   ]
+  },
+  {
+   "id": "pc10-velocita",
+   "topic": "velocità molecolari",
+   "concepts": [
+    "velocità molecolari"
+   ],
+   "difficulty": "media",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "M",
+     "values": [
+      2,
+      4,
+      16,
+      18,
+      28,
+      32,
+      40,
+      44,
+      64,
+      71
+     ]
+    },
+    {
+     "name": "t",
+     "from": 10,
+     "to": 200,
+     "step": 10
+    }
+   ],
+   "guards": [
+    "abs(M)"
+   ],
+   "answer": "sqrt(3*8.314*(t+273.15)/(M/1000))",
+   "check": "risposta*risposta*M/1000-3*8.314*(t+273.15)",
+   "prompt": "Quanto vale la velocità quadratica media delle molecole di un gas di massa molare \\({{M}}\\ \\mathrm{g/mol}\\) a \\({{t}}\\ ^\\circ\\mathrm{C}\\)?",
+   "explanation": "Con la massa molare in chilogrammi alla mole, \\(v_\\mathrm{qm}=\\sqrt{3RT/M}\\simeq{{risposta|0}}\\ \\mathrm{m/s}\\).",
+   "format": "\\({{valore|0}}\\ \\mathrm{m/s}\\)",
+   "distractors": [
+    {
+     "value": "sqrt(3*8.314*(t+273.15)/M)",
+     "why": "La massa molare va in chilogrammi alla mole."
+    },
+    {
+     "value": "sqrt(8.314*(t+273.15)/(M/1000))",
+     "why": "Sotto la radice c’è \\(3RT\\)."
+    },
+    {
+     "value": "sqrt(3*8.314*(t+273.15)/(M/1000))*2",
+     "why": "La formula è \\(\\sqrt{3RT/M}\\), senza fattori in più."
+    },
+    {
+     "value": "sqrt(3*8.314*t/(M/1000))",
+     "why": "La temperatura va in kelvin."
+    }
+   ]
+  },
+  {
+   "id": "pc10-graham",
+   "topic": "legge di Graham",
+   "concepts": [
+    "effusione e legge di Graham"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "MA",
+     "values": [
+      2,
+      4,
+      16,
+      18,
+      28,
+      32,
+      40,
+      44,
+      64,
+      71
+     ]
+    },
+    {
+     "name": "MB",
+     "values": [
+      2,
+      4,
+      16,
+      18,
+      28,
+      32,
+      40,
+      44,
+      64,
+      71
+     ]
+    }
+   ],
+   "guards": [
+    "max(0,MB-MA)"
+   ],
+   "answer": "sqrt(MB/MA)",
+   "check": "risposta*risposta*MA-MB",
+   "prompt": "Due gas effondono dallo stesso forellino nelle stesse condizioni. Le masse molari sono \\({{MA}}\\) e \\({{MB}}\\ \\mathrm{g/mol}\\). Quante volte il primo effonde più velocemente del secondo?",
+   "explanation": "Per la legge di Graham il rapporto delle velocità è la radice del rapporto inverso delle masse: \\(\\sqrt{{{MB}}/{{MA}}}\\simeq{{risposta|2}}\\).",
+   "format": "\\({{valore|2}}\\)",
+   "distractors": [
+    {
+     "value": "MB/MA",
+     "why": "Le velocità stanno come la radice del rapporto delle masse."
+    },
+    {
+     "value": "sqrt(MA/MB)",
+     "why": "Il gas più leggero effonde più in fretta."
+    },
+    {
+     "value": "MA/MB",
+     "why": "Il gas più leggero effonde più in fretta, con la radice del rapporto."
+    },
+    {
+     "value": "sqrt(MB/MA)/2",
+     "why": "Il rapporto è la sola radice, senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pc10-cammino",
+   "topic": "cammino libero medio",
+   "concepts": [
+    "diffusione e cammino libero medio"
+   ],
+   "difficulty": "alta",
+   "seconds": 130,
+   "vars": [
+    {
+     "name": "T",
+     "from": 200,
+     "to": 500,
+     "step": 25
+    },
+    {
+     "name": "d",
+     "from": 250,
+     "to": 450,
+     "step": 25
+    },
+    {
+     "name": "P",
+     "values": [
+      1000,
+      10000,
+      100000
+     ]
+    }
+   ],
+   "guards": [
+    "abs(T)"
+   ],
+   "answer": "1.381e-23*T/(1.4142136*3.1415927*d*d*1e-24*P)*1e9",
+   "check": "risposta-1.381e-23*T/(1.4142136*3.1415927*d*d*1e-24*P)*1e9",
+   "prompt": "Un gas ha molecole di diametro \\({{d}}\\ \\mathrm{pm}\\), alla temperatura di \\({{T}}\\ \\mathrm{K}\\) e alla pressione di \\({{P}}\\ \\mathrm{Pa}\\). Quanto vale il cammino libero medio \\(\\lambda=kT/(\\sqrt2\\,\\pi d^2P)\\), con \\(k=1{,}381\\cdot10^{-23}\\ \\mathrm{J/K}\\)?",
+   "explanation": "Con il diametro in metri, \\(\\lambda\\simeq{{risposta|0}}\\ \\mathrm{nm}\\): inversamente proporzionale alla pressione, cresce quando il gas si rarefà.",
+   "avanzato": true,
+   "format": "\\({{valore|0}}\\ \\mathrm{nm}\\)",
+   "distractors": [
+    {
+     "value": "1.381e-23*T/(3.1415927*d*d*1e-24*P)*1e9",
+     "why": "Nella formula c’è il fattore \\(\\sqrt2\\)."
+    },
+    {
+     "value": "1.381e-23*T/(1.4142136*3.1415927*d*d*1e-24*P)*1e9*10",
+     "why": "Il conto va rifatto con il diametro in metri: \\(1\\ \\mathrm{pm}=10^{-12}\\ \\mathrm{m}\\)."
+    },
+    {
+     "value": "1.381e-23*T/(1.4142136*3.1415927*d*d*1e-24*P)*1e9*2",
+     "why": "Il fattore \\(\\sqrt2\\) sta al denominatore."
+    },
+    {
+     "value": "1.381e-23*T/(1.4142136*3.1415927*d*d*1e-24*P)*1e9/10",
+     "why": "Il conto va rifatto con il diametro in metri: \\(1\\ \\mathrm{pm}=10^{-12}\\ \\mathrm{m}\\)."
+    }
+   ]
+  },
+  {
+   "id": "pc10-z",
+   "topic": "fattore di compressibilità",
+   "concepts": [
+    "gas reali e fattore di compressibilità"
+   ],
+   "difficulty": "media",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "P",
+     "from": 10,
+     "to": 200,
+     "step": 10
+    },
+    {
+     "name": "V",
+     "from": 0.1,
+     "to": 2.0,
+     "step": 0.1
+    },
+    {
+     "name": "T",
+     "from": 250,
+     "to": 500,
+     "step": 10
+    }
+   ],
+   "guards": [
+    "min(1,max(0,(P*V/(0.08314*T)-0.5)*100))",
+    "min(1,max(0,(1.5-P*V/(0.08314*T))*100))",
+    "abs(P*V/(0.08314*T)-1)*100"
+   ],
+   "answer": "P*V/(0.08314*T)",
+   "check": "risposta*0.08314*T-P*V",
+   "prompt": "Una mole di gas occupa \\({{V}}\\ \\mathrm{L}\\) a \\({{P}}\\ \\mathrm{bar}\\) e \\({{T}}\\ \\mathrm{K}\\). Quanto vale il fattore di compressibilità \\(Z=PV/(nRT)\\), con \\(R=0{,}08314\\ \\mathrm{L\\,bar/(mol\\,K)}\\)?",
+   "explanation": "Si calcola \\(Z={{P}}\\cdot{{V}}/(0{,}08314\\cdot{{T}})\\simeq{{risposta|3}}\\): un valore minore di uno indica che prevalgono le attrazioni, maggiore di uno il volume proprio delle molecole.",
+   "format": "\\({{valore|3}}\\)",
+   "distractors": [
+    {
+     "value": "0.08314*T/(P*V)",
+     "why": "Il fattore è \\(PV/(nRT)\\)."
+    },
+    {
+     "value": "1",
+     "why": "Uno è il valore del gas ideale; qui si calcola il valore misurato."
+    },
+    {
+     "value": "P*V/(8.314*T)",
+     "why": "Con pressione in bar e volume in litri si usa \\(R=0{,}08314\\)."
+    },
+    {
+     "value": "P*V/(0.08314*(T-273.15))",
+     "why": "La temperatura data è già in kelvin."
+    }
+   ]
+  },
+  {
+   "id": "pc10-z-significato",
+   "topic": "fattore di compressibilità",
+   "concepts": [
+    "gas reali e fattore di compressibilità"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "z",
+     "from": 0.8,
+     "to": 0.98,
+     "step": 0.01
+    },
+    {
+     "name": "gas",
+     "values": [
+      1,
+      2,
+      3
+     ]
+    }
+   ],
+   "guards": [
+    "abs(z)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un gas, a una pressione moderata (esempio \\({{gas}}\\)), ha fattore di compressibilità \\(Z={{z}}\\). Che cosa indica il valore?",
+   "explanation": "Con \\(Z<1\\) il gas occupa meno volume di un gas ideale: le attrazioni fra le molecole le tengono più vicine.",
+   "choices": [
+    {
+     "text": "prevalgono le attrazioni fra le molecole",
+     "correct": true
+    },
+    {
+     "text": "prevale il volume proprio delle molecole",
+     "why": "Il volume proprio rende \\(Z\\) maggiore di uno."
+    },
+    {
+     "text": "il gas si comporta come un gas ideale",
+     "why": "Per un gas ideale \\(Z\\) vale esattamente uno."
+    },
+    {
+     "text": "le molecole si respingono a distanza",
+     "why": "Una repulsione allontanerebbe le molecole e alzerebbe \\(Z\\)."
+    },
+    {
+     "text": "il gas è sopra la sua temperatura critica",
+     "why": "Il fattore di compressibilità non dice questo."
+    }
+   ]
+  },
+  {
+   "id": "pc10-van-der-waals",
+   "topic": "equazione di van der Waals",
+   "concepts": [
+    "equazione di van der Waals"
+   ],
+   "difficulty": "alta",
+   "seconds": 140,
+   "vars": [
+    {
+     "name": "a",
+     "from": 1.0,
+     "to": 5.0,
+     "step": 0.5
+    },
+    {
+     "name": "b",
+     "values": [
+      0.03,
+      0.04,
+      0.05
+     ]
+    },
+    {
+     "name": "V",
+     "from": 1,
+     "to": 5
+    },
+    {
+     "name": "T",
+     "from": 250,
+     "to": 400,
+     "step": 25
+    }
+   ],
+   "guards": [
+    "abs(a)"
+   ],
+   "answer": "0.08314*T/(V-b)-a/(V*V)",
+   "check": "risposta-0.08314*T/(V-b)+a/(V*V)",
+   "prompt": "Per una mole di gas con \\(a={{a}}\\ \\mathrm{L^2\\,bar/mol^2}\\) e \\(b={{b}}\\ \\mathrm{L/mol}\\), in \\({{V}}\\ \\mathrm{L}\\) a \\({{T}}\\ \\mathrm{K}\\), quale pressione dà l’equazione di van der Waals, con \\(R=0{,}08314\\ \\mathrm{L\\,bar/(mol\\,K)}\\)?",
+   "explanation": "Si scrive \\(P=RT/(V-b)-a/V^2\\simeq{{risposta|2}}\\ \\mathrm{bar}\\).",
+   "avanzato": true,
+   "format": "\\({{valore|2}}\\ \\mathrm{bar}\\)",
+   "distractors": [
+    {
+     "value": "0.08314*T/V",
+     "why": "Quella è la pressione del gas ideale."
+    },
+    {
+     "value": "0.08314*T/(V-b)",
+     "why": "Manca il termine delle attrazioni, \\(-a/V^2\\)."
+    },
+    {
+     "value": "0.08314*T/V-a/(V*V)",
+     "why": "Manca la correzione del volume escluso, \\(V-b\\)."
+    },
+    {
+     "value": "0.08314*T/(V-b)+a/(V*V)",
+     "why": "Le attrazioni abbassano la pressione."
+    }
+   ]
+  },
+  {
+   "id": "pc10-critica",
+   "topic": "temperatura critica",
+   "concepts": [
+    "temperatura critica e liquefazione"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "tc",
+     "from": -150,
+     "to": 150,
+     "step": 10
+    },
+    {
+     "name": "dT",
+     "from": 5,
+     "to": 60,
+     "step": 5
+    }
+   ],
+   "guards": [
+    "abs(dT)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Una sostanza ha temperatura critica di \\({{tc}}\\ ^\\circ\\mathrm{C}\\). Il suo vapore, a \\({{tc+dT}}\\ ^\\circ\\mathrm{C}\\), viene compresso a pressioni sempre più alte. Che cosa accade?",
+   "explanation": "Sopra la temperatura critica l’energia termica è troppo grande: nessuna compressione produce un liquido distinto dal gas.",
+   "choices": [
+    {
+     "text": "il gas si addensa, senza formare un liquido distinto",
+     "correct": true
+    },
+    {
+     "text": "il gas condensa in un liquido appena la pressione basta",
+     "why": "La condensazione per compressione richiede una temperatura minore di quella critica."
+    },
+    {
+     "text": "il gas solidifica direttamente",
+     "why": "La compressione sopra la temperatura critica non separa nessuna fase."
+    },
+    {
+     "text": "la pressione resta costante durante la compressione",
+     "why": "Senza condensazione la pressione cresce comprimendo."
+    },
+    {
+     "text": "le molecole si spezzano",
+     "why": "La compressione avvicina le molecole senza spezzarle."
+    }
+   ]
+  },
+  {
+   "id": "pc10-ordini",
+   "topic": "ordini di grandezza",
+   "concepts": [
+    "ordini di grandezza"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "P",
+     "values": [
+      1,
+      2,
+      5,
+      10,
+      20,
+      50,
+      100,
+      200,
+      500,
+      1000
+     ]
+    },
+    {
+     "name": "t",
+     "from": -50,
+     "to": 300,
+     "step": 25
+    }
+   ],
+   "guards": [
+    "abs(t+273.15)"
+   ],
+   "answer": "floor(log10(P*1000*1e-6/(1.381e-23*(t+273.15))))",
+   "check": "risposta-floor(log10(P*1000*1e-6/(1.381e-23*(t+273.15))))",
+   "prompt": "Qual è l’ordine di grandezza del numero di molecole in un centimetro cubo di gas a \\({{P}}\\ \\mathrm{kPa}\\) e \\({{t}}\\ ^\\circ\\mathrm{C}\\), con \\(k=1{,}381\\cdot10^{-23}\\ \\mathrm{J/K}\\)?",
+   "explanation": "Il numero di molecole è \\(N=PV/(kT)\\), con la pressione in pascal e il volume in metri cubi: in un centimetro cubo ce ne sono circa \\(10^{{{risposta}}}\\).",
+   "format": "\\(10^{{{valore}}}\\)",
+   "distractors": [
+    {
+     "value": "floor(log10(P*1000*1e-6/(1.381e-23*(t+273.15))))+3",
+     "why": "Quello è il numero in un litro."
+    },
+    {
+     "value": "floor(log10(P*1000*1e-6/(1.381e-23*(t+273.15))))+6",
+     "why": "Quello è il numero in un metro cubo."
+    },
+    {
+     "value": "floor(log10(P*1000*1e-6/(1.381e-23*(t+273.15))))-1",
+     "why": "Il conto va rifatto con la pressione in pascal."
+    },
+    {
+     "value": "floor(log10(P*1000*1e-6/(1.381e-23*(t+273.15))))-3",
+     "why": "La pressione va in pascal: un kilopascal vale mille pascal."
+    }
+   ]
+  }
+ ]
+}

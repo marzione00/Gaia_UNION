@@ -1,0 +1,1338 @@
+{
+ "schemaVersion": 1,
+ "unit": "chemistry-24",
+ "planet": 73,
+ "discipline": "Chimica",
+ "livello": "base",
+ "title": "Chimica organica e scheletri carboniosi · modelli parametrici",
+ "nota": "Ogni modello dichiara i parametri, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente e la formula di ciascun distrattore. Un seme estrae un quesito concreto.",
+ "templates": [
+  {
+   "id": "pc24-alcano-formula",
+   "topic": "alcano",
+   "concepts": [
+    "alcano",
+    "formula bruta"
+   ],
+   "difficulty": "base",
+   "seconds": 60,
+   "vars": [
+    {
+     "name": "n",
+     "from": 2,
+     "to": 30
+    }
+   ],
+   "guards": [
+    "abs(n)"
+   ],
+   "answer": "2*n+2",
+   "check": "risposta-2*n-2",
+   "prompt": "Un alcano a catena aperta ha \\({{n}}\\) atomi di carbonio. Quanti atomi di idrogeno compaiono nella sua formula molecolare?",
+   "explanation": "Gli alcani a catena aperta hanno formula \\(\\mathrm C_n\\mathrm H_{2n+2}\\): con \\({{n}}\\) atomi di carbonio gli idrogeni sono \\(2\\cdot{{n}}+2={{risposta}}\\).",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "2*n",
+     "why": "Quella è la formula dei cicloalcani e degli alcheni con un doppio legame."
+    },
+    {
+     "value": "2*n-2",
+     "why": "Quella è la formula degli alchini con un triplo legame."
+    },
+    {
+     "value": "4*n",
+     "why": "Ogni carbonio usa una parte dei legami per legarsi ad altri atomi di carbonio."
+    },
+    {
+     "value": "2*n+1",
+     "why": "Quello è il numero di idrogeni di un gruppo alchilico."
+    }
+   ]
+  },
+  {
+   "id": "pc24-massa-alcano",
+   "topic": "massa molare di un alcano",
+   "concepts": [
+    "alcano"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "n",
+     "from": 2,
+     "to": 30
+    }
+   ],
+   "guards": [
+    "abs(n)"
+   ],
+   "answer": "12.011*n+1.008*(2*n+2)",
+   "check": "risposta-12.011*n-1.008*(2*n+2)",
+   "prompt": "Quale massa molare ha l’alcano lineare con \\({{n}}\\) atomi di carbonio (C 12,011; H 1,008)?",
+   "explanation": "La formula è \\(\\mathrm C_{{{n}}}\\mathrm H_{{{2*n+2}}}\\): \\({{n}}\\cdot12{,}011+{{2*n+2}}\\cdot1{,}008\\simeq{{risposta|2}}\\ \\mathrm{g/mol}\\).",
+   "format": "\\({{valore|2}}\\ \\mathrm{g/mol}\\)",
+   "distractors": [
+    {
+     "value": "12.011*n+1.008*2*n",
+     "why": "Gli alcani a catena aperta hanno due idrogeni in più dei cicloalcani."
+    },
+    {
+     "value": "12.011*n",
+     "why": "Anche gli atomi di idrogeno contribuiscono alla massa molare."
+    },
+    {
+     "value": "12.011*n+2.016*(2*n+2)",
+     "why": "Gli atomi di idrogeno si contano singolarmente, con 1,008 g/mol ciascuno."
+    },
+    {
+     "value": "12.011*n+1.008*n",
+     "why": "Ogni carbonio interno della catena porta due idrogeni."
+    }
+   ]
+  },
+  {
+   "id": "pc24-serie-omologa",
+   "topic": "serie omologa",
+   "concepts": [
+    "serie omologa"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "d",
+     "from": 2,
+     "to": 26
+    }
+   ],
+   "guards": [
+    "abs(d)"
+   ],
+   "answer": "14.027*d",
+   "check": "risposta-14.027*d",
+   "prompt": "Due alcoli lineari della stessa serie omologa hanno numeri di atomi di carbonio che differiscono di \\({{d}}\\). Di quanto differiscono le loro masse molari (C 12,011; H 1,008)?",
+   "explanation": "Ogni atomo di carbonio in più aggiunge un’unità \\(\\mathrm{CH_2}\\), di \\(14{,}027\\ \\mathrm{g/mol}\\): la differenza è \\({{d}}\\cdot14{,}027\\simeq{{risposta|3}}\\ \\mathrm{g/mol}\\).",
+   "format": "\\({{valore|3}}\\ \\mathrm{g/mol}\\)",
+   "distractors": [
+    {
+     "value": "12.011*d",
+     "why": "Ogni unità aggiunge anche due atomi di idrogeno."
+    },
+    {
+     "value": "16.043*d",
+     "why": "L’unità ripetuta è \\(\\mathrm{CH_2}\\), con due soli idrogeni."
+    },
+    {
+     "value": "14.027",
+     "why": "Ogni atomo di carbonio in più porta la sua unità \\(\\mathrm{CH_2}\\)."
+    },
+    {
+     "value": "28.054*d",
+     "why": "Un atomo di carbonio in più corrisponde a una sola unità \\(\\mathrm{CH_2}\\)."
+    }
+   ]
+  },
+  {
+   "id": "pc24-insaturazione",
+   "topic": "grado di insaturazione",
+   "concepts": [
+    "grado di insaturazione"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "c",
+     "from": 2,
+     "to": 12
+    },
+    {
+     "name": "D",
+     "from": 1,
+     "to": 6
+    }
+   ],
+   "guards": [
+    "min(1,max(0,c-D+1))"
+   ],
+   "answer": "D",
+   "check": "risposta-D",
+   "prompt": "Quale grado di insaturazione ha l’idrocarburo \\(\\mathrm{C_{{{c}}}H_{{{2*c+2-2*D}}}}\\), cioè quanti anelli e legami multipli contiene in tutto?",
+   "explanation": "Il grado vale \\((2c+2-h)/2=(2\\cdot{{c}}+2-{{2*c+2-2*D}})/2={{risposta}}\\): un doppio legame o un anello contano uno, un triplo legame due.",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "2*D",
+     "why": "La differenza di idrogeni va divisa per due."
+    },
+    {
+     "value": "D-1",
+     "why": "Si parte da \\(2c+2\\), il numero di idrogeni dell’alcano."
+    },
+    {
+     "value": "D+c-1",
+     "why": "Il massimo di idrogeni è quello dell’alcano, \\(2c+2\\)."
+    },
+    {
+     "value": "-D",
+     "why": "Si sottraggono gli idrogeni presenti dal massimo possibile."
+    }
+   ]
+  },
+  {
+   "id": "pc24-insaturazione-eteroatomi",
+   "topic": "grado di insaturazione con eteroatomi",
+   "concepts": [
+    "grado di insaturazione"
+   ],
+   "difficulty": "alta",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "c",
+     "from": 3,
+     "to": 12
+    },
+    {
+     "name": "D",
+     "from": 1,
+     "to": 6
+    },
+    {
+     "name": "n",
+     "from": 1,
+     "to": 2
+    },
+    {
+     "name": "o",
+     "from": 1,
+     "to": 3
+    },
+    {
+     "name": "x",
+     "from": 1,
+     "to": 2
+    }
+   ],
+   "guards": [
+    "min(1,max(0,2*c+2+n-x-2*D))"
+   ],
+   "answer": "D",
+   "check": "risposta-D",
+   "prompt": "Un composto contiene \\({{c}}\\) atomi di carbonio, \\({{2*c+2+n-x-2*D}}\\) di idrogeno, \\({{n}}\\) di azoto, \\({{o}}\\) di ossigeno e \\({{x}}\\) di cloro. Qual è il suo grado di insaturazione?",
+   "explanation": "Con \\((2c+2+n-h-x)/2\\), dove l’ossigeno non compare, si ottiene \\((2\\cdot{{c}}+2+{{n}}-{{2*c+2+n-x-2*D}}-{{x}})/2={{risposta}}\\).",
+   "avanzato": true,
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "D+o",
+     "why": "L’ossigeno forma due legami e lascia invariato il conto degli idrogeni."
+    },
+    {
+     "value": "D-n",
+     "why": "L’azoto, con tre legami, porta un idrogeno in più: si somma."
+    },
+    {
+     "value": "D+x",
+     "why": "Ogni alogeno prende il posto di un idrogeno e si sottrae come lui."
+    },
+    {
+     "value": "2*D",
+     "why": "La differenza va divisa per due."
+    }
+   ]
+  },
+  {
+   "id": "pc24-isomeria",
+   "topic": "isomeria di struttura",
+   "concepts": [
+    "isomeria di struttura"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "c",
+     "from": 4,
+     "to": 12
+    },
+    {
+     "name": "a",
+     "from": 2,
+     "to": 10
+    }
+   ],
+   "guards": [
+    "min(1,max(0,c-a-1))"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "L’alcol \\(\\mathrm{C_{{{c}}}H_{{{2*c+1}}}OH}\\) e l’etere \\(\\mathrm{C_{{{a}}}H_{{{2*a+1}}}OC_{{{c-a}}}H_{{{2*(c-a)+1}}}}\\) hanno la stessa formula molecolare. Che relazione c’è fra i due composti?",
+   "explanation": "Le due molecole contengono gli stessi atomi, \\(\\mathrm{C_{{{c}}}H_{{{2*c+2}}}O}\\), collegati in modo diverso: nell’alcol l’ossigeno porta un idrogeno, nell’etere sta fra due atomi di carbonio. Sono isomeri di struttura, con proprietà diverse.",
+   "choices": [
+    {
+     "text": "sono isomeri di struttura: stessi atomi, collegati in modo diverso",
+     "correct": true
+    },
+    {
+     "text": "sono due conformazioni della stessa molecola",
+     "why": "Le conformazioni si trasformano per rotazione; qui cambiano i legami."
+    },
+    {
+     "text": "sono enantiomeri",
+     "why": "Gli enantiomeri hanno gli stessi legami e sono immagini speculari."
+    },
+    {
+     "text": "sono membri successivi di una serie omologa",
+     "why": "I membri di una serie omologa differiscono per un’unità \\(\\mathrm{CH_2}\\)."
+    },
+    {
+     "text": "sono isomeri geometrici",
+     "why": "L’isomeria cis-trans richiede un doppio legame con gli stessi collegamenti."
+    }
+   ]
+  },
+  {
+   "id": "pc24-conformazione",
+   "topic": "conformazione",
+   "concepts": [
+    "conformazione"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "T",
+     "from": 200,
+     "to": 400,
+     "step": 10
+    }
+   ],
+   "guards": [
+    "abs(T)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "A \\({{T}}\\ \\mathrm K\\) una molecola di etano passa di continuo dalla conformazione sfalsata a quella eclissata, ruotando intorno al legame carbonio-carbonio. Che cosa sono le due conformazioni?",
+   "explanation": "Le conformazioni sono disposizioni della stessa molecola che si trasformano l’una nell’altra per rotazione intorno a un legame semplice, miliardi di volte al secondo: restano una sola sostanza.",
+   "choices": [
+    {
+     "text": "disposizioni della stessa sostanza, che si trasformano l’una nell’altra per rotazione",
+     "correct": true
+    },
+    {
+     "text": "due isomeri di struttura separabili",
+     "why": "Gli isomeri si trasformano l’uno nell’altro soltanto rompendo legami."
+    },
+    {
+     "text": "due enantiomeri",
+     "why": "Le due conformazioni si interconvertono in pochi istanti per rotazione."
+    },
+    {
+     "text": "due sostanze con temperature di ebollizione diverse",
+     "why": "La rotazione è troppo rapida per separare due sostanze."
+    },
+    {
+     "text": "gli isomeri cis e trans dell’etano",
+     "why": "Intorno al legame semplice la rotazione è libera."
+    }
+   ]
+  },
+  {
+   "id": "pc24-barriera",
+   "topic": "frequenza di rotazione",
+   "concepts": [
+    "conformazione"
+   ],
+   "difficulty": "alta",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "E",
+     "values": [
+      8,
+      10,
+      12,
+      14,
+      16,
+      20,
+      25
+     ]
+    },
+    {
+     "name": "T",
+     "from": 200,
+     "to": 400,
+     "step": 20
+    }
+   ],
+   "guards": [
+    "max(0,abs(log10(2.08366e10*T*exp(-E/(0.0083145*T)))-round(log10(2.08366e10*T*exp(-E/(0.0083145*T)))))-0.05)"
+   ],
+   "answer": "floor(log10(2.08366e10*T*exp(-E/(0.0083145*T))))",
+   "check": "risposta-floor(log10(2.08366e10*T*exp(-E/(0.0083145*T))))",
+   "prompt": "Una molecola ha una barriera di rotazione di \\({{E}}\\ \\mathrm{kJ/mol}\\) fra due conformazioni. Con la frequenza \\(k_\\mathrm BT/h\\) e il fattore di Boltzmann, quante volte al secondo ruota, come ordine di grandezza, a \\({{T}}\\ \\mathrm K\\)?",
+   "explanation": "La frequenza \\(k_\\mathrm BT/h\\) vale circa \\(2{,}08\\cdot10^{10}\\cdot{{T}}\\ \\mathrm{s^{-1}}\\), e il fattore \\(e^{-E/RT}\\) vale \\(e^{-{{E/(0.0083145*T)|2}}}\\): il prodotto è dell’ordine di \\(10^{{{risposta}}}\\ \\mathrm{s^{-1}}\\).",
+   "avanzato": true,
+   "format": "\\(10^{{{valore}}}\\ \\mathrm{s^{-1}}\\)",
+   "distractors": [
+    {
+     "value": "floor(log10(2.08366e10*T))",
+     "why": "Il fattore di Boltzmann riduce di molto la frequenza."
+    },
+    {
+     "value": "floor(log10(exp(-E/(0.0083145*T))))",
+     "why": "Il fattore di Boltzmann va moltiplicato per la frequenza \\(k_\\mathrm BT/h\\)."
+    },
+    {
+     "value": "floor(log10(2.08366e10*T)-E/(0.0083145*T))",
+     "why": "Il fattore di Boltzmann è una potenza di \\(e\\), con il logaritmo naturale."
+    },
+    {
+     "value": "floor(log10(2.08366e10*T*exp(-E/(0.0083145*298.15))))",
+     "why": "La temperatura entra anche nel fattore di Boltzmann."
+    }
+   ]
+  },
+  {
+   "id": "pc24-cicloalcano",
+   "topic": "cicloalcano",
+   "concepts": [
+    "cicloalcano"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "n",
+     "from": 3,
+     "to": 30
+    }
+   ],
+   "guards": [
+    "abs(n)"
+   ],
+   "answer": "14.027*n",
+   "check": "risposta-14.027*n",
+   "prompt": "Quale massa molare ha il cicloalcano con un anello di \\({{n}}\\) atomi di carbonio (C 12,011; H 1,008)?",
+   "explanation": "Chiudendo la catena ad anello si perdono due idrogeni: la formula è \\(\\mathrm C_{{{n}}}\\mathrm H_{{{2*n}}}\\), e la massa \\({{n}}\\cdot14{,}027\\simeq{{risposta|2}}\\ \\mathrm{g/mol}\\).",
+   "format": "\\({{valore|2}}\\ \\mathrm{g/mol}\\)",
+   "distractors": [
+    {
+     "value": "14.027*n+2.016",
+     "why": "Quella è la massa dell’alcano a catena aperta: l’anello ha due idrogeni in meno."
+    },
+    {
+     "value": "14.027*n-2.016",
+     "why": "Due idrogeni in meno corrispondono a un doppio legame in più."
+    },
+    {
+     "value": "13.019*n",
+     "why": "Ogni carbonio dell’anello porta due idrogeni."
+    },
+    {
+     "value": "12.011*n",
+     "why": "Anche gli atomi di idrogeno contribuiscono alla massa molare."
+    }
+   ]
+  },
+  {
+   "id": "pc24-multipli",
+   "topic": "alcheni e alchini",
+   "concepts": [
+    "alchene",
+    "alchino"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "n",
+     "from": 3,
+     "to": 16
+    },
+    {
+     "name": "d",
+     "from": 0,
+     "to": 3
+    },
+    {
+     "name": "t",
+     "from": 0,
+     "to": 2
+    }
+   ],
+   "guards": [
+    "min(1,d+t)",
+    "min(1,max(0,n-d-t))",
+    "min(1,max(0,2*n-2*d-4*t))"
+   ],
+   "answer": "2*n+2-2*d-4*t",
+   "check": "risposta-2*n-2+2*d+4*t",
+   "prompt": "Un idrocarburo a catena aperta ha \\({{n}}\\) atomi di carbonio, \\({{d}}\\) doppi legami e \\({{t}}\\) tripli legami carbonio-carbonio. Quanti atomi di idrogeno contiene?",
+   "explanation": "L’alcano con \\({{n}}\\) atomi di carbonio ha \\({{2*n+2}}\\) idrogeni; ogni doppio legame ne toglie due e ogni triplo quattro: \\({{2*n+2}}-2\\cdot{{d}}-4\\cdot{{t}}={{risposta}}\\).",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "2*n+2",
+     "why": "Ogni legame multiplo toglie idrogeni rispetto all’alcano."
+    },
+    {
+     "value": "2*n+2-d-2*t",
+     "why": "Ogni legame in più fra due carboni toglie due idrogeni, uno per parte."
+    },
+    {
+     "value": "2*n+2-4*d-2*t",
+     "why": "I doppi legami tolgono due idrogeni, i tripli quattro."
+    },
+    {
+     "value": "2*n-2*d-4*t",
+     "why": "L’alcano di partenza ha \\(2n+2\\) idrogeni."
+    }
+   ]
+  },
+  {
+   "id": "pc24-cis-trans",
+   "topic": "isomeria geometrica",
+   "concepts": [
+    "isomeria geometrica"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "a",
+     "from": 2,
+     "to": 6
+    },
+    {
+     "name": "b",
+     "from": 2,
+     "to": 6
+    }
+   ],
+   "guards": [
+    "abs(a)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Quale di questi composti presenta isomeria cis-trans?",
+   "explanation": "Nel doppio legame interno ogni carbonio porta un idrogeno e una catena alchilica: i gruppi possono stare dalla stessa parte o da parti opposte, e si hanno due isomeri distinti.",
+   "choices": [
+    {
+     "text": "\\(\\mathrm{CH_3(CH_2)_{{{a}}}CH{=}CH(CH_2)_{{{b}}}CH_3}\\)",
+     "correct": true
+    },
+    {
+     "text": "\\(\\mathrm{CH_2{=}CH(CH_2)_{{{a+b}}}CH_3}\\)",
+     "why": "Il primo carbonio del doppio legame porta due idrogeni."
+    },
+    {
+     "text": "\\(\\mathrm{(CH_3)_2C{=}CH(CH_2)_{{{b}}}CH_3}\\)",
+     "why": "Un carbonio del doppio legame porta due metili uguali."
+    },
+    {
+     "text": "\\(\\mathrm{CH_3(CH_2)_{{{a+b+2}}}CH_3}\\)",
+     "why": "Senza doppio legame la rotazione intorno ai legami è libera."
+    },
+    {
+     "text": "\\(\\mathrm{CH_3(CH_2)_{{{a}}}C{\\equiv}C(CH_2)_{{{b}}}CH_3}\\)",
+     "why": "Il triplo legame impone una geometria lineare, con un solo sostituente per carbonio."
+    }
+   ]
+  },
+  {
+   "id": "pc24-chiralita",
+   "topic": "chiralità",
+   "concepts": [
+    "chiralità",
+    "centro stereogenico"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "a",
+     "from": 2,
+     "to": 7
+    },
+    {
+     "name": "b",
+     "from": 2,
+     "to": 7
+    }
+   ],
+   "guards": [
+    "abs(a-b)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Quale di queste molecole è chirale?",
+   "explanation": "Il carbonio che porta l’ossidrile ha quattro gruppi diversi: un idrogeno, l’ossidrile e due catene di lunghezza diversa. È un centro stereogenico, e la molecola non è sovrapponibile alla sua immagine speculare.",
+   "choices": [
+    {
+     "text": "\\(\\mathrm{CH_3(CH_2)_{{{b}}}CH(OH)(CH_2)_{{{a}}}CH_3}\\)",
+     "correct": true
+    },
+    {
+     "text": "\\(\\mathrm{CH_3(CH_2)_{{{a}}}CH(OH)(CH_2)_{{{a}}}CH_3}\\)",
+     "why": "Il carbonio che porta l’ossidrile ha due catene uguali."
+    },
+    {
+     "text": "\\(\\mathrm{HO(CH_2)_{{{a+b+1}}}CH_3}\\)",
+     "why": "Nessun carbonio porta quattro gruppi diversi."
+    },
+    {
+     "text": "\\(\\mathrm{CH_3(CH_2)_{{{a}}}C(CH_3)_2OH}\\)",
+     "why": "Il carbonio con l’ossidrile porta due metili uguali."
+    },
+    {
+     "text": "\\(\\mathrm{CH_3CH(OH)CH_3}\\)",
+     "why": "Il carbonio centrale porta due metili uguali."
+    }
+   ]
+  },
+  {
+   "id": "pc24-stereoisomeri",
+   "topic": "numero di stereoisomeri",
+   "concepts": [
+    "centro stereogenico",
+    "enantiomero"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "a",
+     "from": 1,
+     "to": 6
+    },
+    {
+     "name": "b",
+     "from": 1,
+     "to": 5
+    }
+   ],
+   "guards": [
+    "abs(a)"
+   ],
+   "answer": "pow(2,a+b)",
+   "check": "risposta-pow(2,a+b)",
+   "prompt": "Una molecola contiene centri stereogenici: \\({{a}}\\) nella catena e \\({{b}}\\) nell’anello. Quanti stereoisomeri può avere al massimo?",
+   "explanation": "Ogni centro può avere due configurazioni, e le scelte si combinano: \\(2^{{{a+b}}}={{risposta}}\\) stereoisomeri al massimo, cioè \\({{risposta/2}}\\) coppie di enantiomeri.",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "2*(a+b)",
+     "why": "Le configurazioni dei centri si combinano: il numero cresce come potenza di due."
+    },
+    {
+     "value": "pow(a+b,2)",
+     "why": "Ogni centro raddoppia le possibilità: si eleva due al numero dei centri."
+    },
+    {
+     "value": "pow(2,a+b-1)",
+     "why": "Quello è il numero delle coppie di enantiomeri."
+    },
+    {
+     "value": "pow(2,a)+pow(2,b)",
+     "why": "I centri della catena e dell’anello si combinano: le possibilità si moltiplicano."
+    }
+   ]
+  },
+  {
+   "id": "pc24-enantiomero",
+   "topic": "enantiomero",
+   "concepts": [
+    "enantiomero"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "a",
+     "from": 2.0,
+     "to": 60.0,
+     "step": 0.5
+    }
+   ],
+   "guards": [
+    "abs(a)"
+   ],
+   "answer": "-a",
+   "check": "risposta+a",
+   "prompt": "Una soluzione di un enantiomero puro ruota il piano della luce polarizzata di \\(+{{a}}^\\circ\\). Di quanto lo ruota una soluzione dell’altro enantiomero, alla stessa concentrazione?",
+   "explanation": "Gli enantiomeri ruotano il piano della luce polarizzata di angoli uguali e opposti: \\({{sign(risposta)|1}}^\\circ\\).",
+   "format": "\\({{sign(valore)|1}}^\\circ\\)",
+   "distractors": [
+    {
+     "value": "a",
+     "why": "I due enantiomeri ruotano la luce di angoli opposti."
+    },
+    {
+     "value": "-2*a",
+     "why": "L’angolo ha lo stesso valore assoluto, con segno opposto."
+    },
+    {
+     "value": "-a/2",
+     "why": "Alla stessa concentrazione la rotazione ha lo stesso valore assoluto."
+    },
+    {
+     "value": "2*a",
+     "why": "La rotazione cambia segno e conserva il valore assoluto."
+    }
+   ]
+  },
+  {
+   "id": "pc24-miscela",
+   "topic": "miscela di enantiomeri",
+   "concepts": [
+    "enantiomero",
+    "chiralità"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "a",
+     "from": 5.0,
+     "to": 60.0,
+     "step": 2.5
+    },
+    {
+     "name": "p",
+     "from": 55,
+     "to": 95,
+     "step": 5
+    }
+   ],
+   "guards": [
+    "abs(a)"
+   ],
+   "answer": "a*(2*p-100)/100",
+   "check": "risposta-a*(2*p-100)/100",
+   "prompt": "Un enantiomero puro ruota il piano della luce polarizzata di \\(+{{a}}^\\circ\\). Quanto ruota una miscela che ne contiene il \\({{p}}\\%\\) e per il resto l’altro enantiomero, alla stessa concentrazione totale?",
+   "explanation": "I due enantiomeri ruotano di angoli opposti: la miscela ruota di \\({{a}}\\cdot({{p}}-{{100-p}})/100={{risposta|2}}^\\circ\\). Con le due forme in parti uguali la rotazione si annulla.",
+   "format": "\\({{valore|2}}^\\circ\\)",
+   "distractors": [
+    {
+     "value": "a*p/100",
+     "why": "L’altro enantiomero ruota in verso opposto e compensa una parte della rotazione."
+    },
+    {
+     "value": "a",
+     "why": "Nella miscela l’altro enantiomero compensa una parte della rotazione."
+    },
+    {
+     "value": "0",
+     "why": "Una miscela ruota la luce quando uno dei due enantiomeri prevale."
+    },
+    {
+     "value": "a*(100-p)/100",
+     "why": "Si sottrae il contributo dell’enantiomero in minoranza."
+    }
+   ]
+  },
+  {
+   "id": "pc24-aromatico",
+   "topic": "energia di risonanza del benzene",
+   "concepts": [
+    "idrocarburo aromatico"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "h1",
+     "from": 110.0,
+     "to": 130.0,
+     "step": 0.5
+    },
+    {
+     "name": "hb",
+     "from": 196,
+     "to": 216
+    }
+   ],
+   "guards": [
+    "abs(hb)"
+   ],
+   "answer": "3*h1-hb",
+   "check": "risposta-3*h1+hb",
+   "prompt": "L’idrogenazione di un doppio legame isolato in un anello a sei atomi libera \\({{h1}}\\ \\mathrm{kJ/mol}\\); quella del benzene a cicloesano ne libera \\({{hb}}\\). Quanto vale l’energia di risonanza del benzene?",
+   "explanation": "Tre doppi legami isolati libererebbero \\(3\\cdot{{h1}}={{3*h1}}\\ \\mathrm{kJ/mol}\\); il benzene ne libera \\({{hb}}\\). La differenza, \\({{risposta|1}}\\ \\mathrm{kJ/mol}\\), misura la stabilità data dalla delocalizzazione degli elettroni.",
+   "format": "\\({{valore|1}}\\ \\mathrm{kJ/mol}\\)",
+   "distractors": [
+    {
+     "value": "3*h1",
+     "why": "Va sottratto il calore liberato davvero dal benzene."
+    },
+    {
+     "value": "3*h1+hb",
+     "why": "I due calori si sottraggono: il benzene libera meno del previsto."
+    },
+    {
+     "value": "hb-h1",
+     "why": "Il confronto si fa con tre doppi legami isolati."
+    },
+    {
+     "value": "hb/3",
+     "why": "Si confronta il calore totale del benzene con quello di tre doppi legami isolati."
+    }
+   ]
+  },
+  {
+   "id": "pc24-estere",
+   "topic": "gruppo funzionale",
+   "concepts": [
+    "gruppo funzionale"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "a",
+     "from": 2,
+     "to": 9
+    },
+    {
+     "name": "b",
+     "from": 2,
+     "to": 6
+    }
+   ],
+   "guards": [
+    "abs(a)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "A quale classe appartiene il composto \\(\\mathrm{C_{{{a}}}H_{{{2*a+1}}}COOC_{{{b}}}H_{{{2*b+1}}}}\\)?",
+   "explanation": "Il gruppo \\(\\mathrm{R{-}COO{-}R'}\\) fra due catene carboniose è quello degli esteri, che si formano da un acido carbossilico e da un alcol.",
+   "choices": [
+    {
+     "text": "estere",
+     "correct": true
+    },
+    {
+     "text": "acido carbossilico",
+     "why": "L’ossigeno del gruppo è legato a un altro carbonio, al posto dell’idrogeno acido."
+    },
+    {
+     "text": "etere",
+     "why": "Nell’etere l’ossigeno sta fra due carboni senza un carbonile vicino."
+    },
+    {
+     "text": "chetone",
+     "why": "Nel chetone il carbonile è legato a due carboni, senza un secondo ossigeno."
+    },
+    {
+     "text": "aldeide",
+     "why": "L’aldeide ha il gruppo \\(\\mathrm{R{-}CHO}\\) in fondo alla catena."
+    }
+   ]
+  },
+  {
+   "id": "pc24-chetone",
+   "topic": "gruppo funzionale",
+   "concepts": [
+    "gruppo funzionale"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "a",
+     "from": 2,
+     "to": 9
+    },
+    {
+     "name": "b",
+     "from": 2,
+     "to": 6
+    }
+   ],
+   "guards": [
+    "abs(a)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "A quale classe appartiene il composto \\(\\mathrm{C_{{{a}}}H_{{{2*a+1}}}COC_{{{b}}}H_{{{2*b+1}}}}\\)?",
+   "explanation": "Il carbonile \\(\\mathrm{R{-}CO{-}R'}\\) legato a due catene carboniose è il gruppo dei chetoni, come nell’acetone.",
+   "choices": [
+    {
+     "text": "chetone",
+     "correct": true
+    },
+    {
+     "text": "aldeide",
+     "why": "Nell’aldeide il carbonile sta in fondo alla catena e porta un idrogeno."
+    },
+    {
+     "text": "estere",
+     "why": "Nell’estere il carbonile è legato a un secondo ossigeno."
+    },
+    {
+     "text": "alcol",
+     "why": "Il gruppo \\(\\mathrm{R{-}CO{-}R'}\\) è un carbonile, senza ossidrile."
+    },
+    {
+     "text": "acido carbossilico",
+     "why": "Manca il gruppo \\(\\mathrm{R{-}COOH}\\) degli acidi."
+    }
+   ]
+  },
+  {
+   "id": "pc24-addizione",
+   "topic": "reazione di addizione",
+   "concepts": [
+    "reazione di addizione"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "n",
+     "from": 2,
+     "to": 12
+    },
+    {
+     "name": "g",
+     "from": 1.0,
+     "to": 20.0,
+     "step": 0.5
+    }
+   ],
+   "guards": [
+    "abs(g)"
+   ],
+   "answer": "g/(14.027*n)*159.81",
+   "check": "risposta-g/(14.027*n)*159.81",
+   "prompt": "Quanti grammi di bromo, \\(\\mathrm{Br_2}\\) (159,81 g/mol), si addizionano a \\({{g}}\\ \\mathrm g\\) dell’alchene \\(\\mathrm C_{{{n}}}\\mathrm H_{{{2*n}}}\\), che ha un solo doppio legame (C 12,011; H 1,008)?",
+   "explanation": "Le moli di alchene sono \\({{g}}/{{14.027*n|3}}\\); ciascuna addiziona una mole di bromo, e la massa è \\({{risposta|2}}\\ \\mathrm g\\). La soluzione di bromo si scolora: è il saggio dei doppi legami.",
+   "format": "\\({{valore|2}}\\ \\mathrm g\\)",
+   "distractors": [
+    {
+     "value": "g/(14.027*n)*79.905",
+     "why": "Ogni doppio legame addiziona una molecola di bromo, con due atomi."
+    },
+    {
+     "value": "g*159.81/(12.011*n)",
+     "why": "La massa molare dell’alchene comprende anche gli idrogeni."
+    },
+    {
+     "value": "2*g/(14.027*n)*159.81",
+     "why": "Un solo doppio legame addiziona una sola molecola di bromo."
+    },
+    {
+     "value": "g/159.81*14.027*n",
+     "why": "Il rapporto delle masse molari è rovesciato."
+    }
+   ]
+  },
+  {
+   "id": "pc24-sostituzione",
+   "topic": "reazione di sostituzione",
+   "concepts": [
+    "reazione di sostituzione"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "n",
+     "from": 2,
+     "to": 21
+    }
+   ],
+   "guards": [
+    "abs(n)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Alla luce, l’alcano \\(\\mathrm{C_{{{n}}}H_{{{2*n+2}}}}\\) reagisce con il cloro formando \\(\\mathrm{C_{{{n}}}H_{{{2*n+1}}}Cl}\\) e acido cloridrico. Di che tipo di reazione si tratta?",
+   "explanation": "Un atomo di cloro prende il posto di un idrogeno, con un meccanismo a catena di radicali liberi: è una sostituzione, la reazione tipica degli alcani.",
+   "choices": [
+    {
+     "text": "sostituzione: un atomo di cloro prende il posto di un idrogeno",
+     "correct": true
+    },
+    {
+     "text": "addizione al legame multiplo",
+     "why": "L’alcano non ha legami multipli a cui aggiungere atomi."
+    },
+    {
+     "text": "eliminazione",
+     "why": "Nel prodotto non si forma alcun doppio legame."
+    },
+    {
+     "text": "condensazione",
+     "why": "Una condensazione unisce due molecole liberandone una piccola, di solito acqua."
+    },
+    {
+     "text": "combustione completa",
+     "why": "Senza ossigeno non si formano anidride carbonica e acqua."
+    }
+   ]
+  },
+  {
+   "id": "pc24-eliminazione",
+   "topic": "reazione di eliminazione",
+   "concepts": [
+    "reazione di eliminazione"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "n",
+     "from": 2,
+     "to": 21
+    }
+   ],
+   "guards": [
+    "abs(n)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Scaldato con un acido, l’alcol \\(\\mathrm{C_{{{n}}}H_{{{2*n+1}}}OH}\\) perde una molecola di acqua e forma \\(\\mathrm{C_{{{n}}}H_{{{2*n}}}}\\). Di che tipo di reazione si tratta?",
+   "explanation": "L’ossidrile e un idrogeno lasciano due carboni adiacenti, che restano uniti da un doppio legame: è un’eliminazione, il contrario dell’addizione.",
+   "choices": [
+    {
+     "text": "eliminazione: due gruppi lasciano carboni adiacenti e si forma un doppio legame",
+     "correct": true
+    },
+    {
+     "text": "addizione",
+     "why": "Il prodotto ha meno atomi dell’alcol, e un legame multiplo in più."
+    },
+    {
+     "text": "sostituzione",
+     "why": "Nessun gruppo prende il posto dell’ossidrile."
+    },
+    {
+     "text": "ossidazione ad aldeide",
+     "why": "Un’aldeide conserverebbe l’atomo di ossigeno."
+    },
+    {
+     "text": "combustione",
+     "why": "Il carbonio resta nel prodotto organico."
+    }
+   ]
+  },
+  {
+   "id": "pc24-legami",
+   "topic": "formula di struttura",
+   "concepts": [
+    "formula di struttura",
+    "catena carboniosa"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "n",
+     "from": 2,
+     "to": 25
+    }
+   ],
+   "guards": [
+    "abs(n)"
+   ],
+   "answer": "3*n+1",
+   "check": "risposta-3*n-1",
+   "prompt": "Nella formula di struttura dell’alcano lineare con \\({{n}}\\) atomi di carbonio ogni legame è un trattino. Quanti trattini compaiono?",
+   "explanation": "I legami carbonio-carbonio sono \\({{n-1}}\\), quelli carbonio-idrogeno \\({{2*n+2}}\\): in tutto \\({{risposta}}\\).",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "2*n+2",
+     "why": "Si contano anche i legami fra gli atomi di carbonio."
+    },
+    {
+     "value": "n-1",
+     "why": "Si contano anche i legami carbonio-idrogeno."
+    },
+    {
+     "value": "4*n",
+     "why": "Ogni legame carbonio-carbonio va contato una sola volta."
+    },
+    {
+     "value": "3*n+2",
+     "why": "In una catena aperta i legami carbonio-carbonio sono uno in meno degli atomi."
+    }
+   ]
+  },
+  {
+   "id": "pc24-condensata",
+   "topic": "formula condensata",
+   "concepts": [
+    "formula condensata",
+    "formula bruta"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "a",
+     "from": 2,
+     "to": 7
+    },
+    {
+     "name": "b",
+     "from": 2,
+     "to": 7
+    }
+   ],
+   "guards": [
+    "abs(a)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Quale formula molecolare corrisponde alla formula condensata \\(\\mathrm{CH_3(CH_2)_{{{a}}}CH(CH_3)(CH_2)_{{{b}}}CH_3}\\)?",
+   "explanation": "Gli atomi di carbonio sono \\(1+{{a}}+1+1+{{b}}+1={{a+b+4}}\\) e gli idrogeni \\(3+{{2*a}}+1+3+{{2*b}}+3={{2*(a+b+4)+2}}\\): è un alcano ramificato.",
+   "choices": [
+    {
+     "text": "\\(\\mathrm C_{{{a+b+4}}}\\mathrm H_{{{2*(a+b+4)+2}}}\\)",
+     "correct": true
+    },
+    {
+     "text": "\\(\\mathrm C_{{{a+b+3}}}\\mathrm H_{{{2*(a+b+3)+2}}}\\)",
+     "why": "Il metile fra parentesi è un atomo di carbonio in più."
+    },
+    {
+     "text": "\\(\\mathrm C_{{{a+b+4}}}\\mathrm H_{{{2*(a+b+4)}}}\\)",
+     "why": "La molecola è un alcano, senza anelli né legami multipli."
+    },
+    {
+     "text": "\\(\\mathrm C_{{{a+b+2}}}\\mathrm H_{{{2*(a+b+2)+2}}}\\)",
+     "why": "Vanno contati i tre metili e il gruppo CH, oltre ai gruppi fra parentesi."
+    },
+    {
+     "text": "\\(\\mathrm C_{{{a+b+4}}}\\mathrm H_{{{2*(a+b+4)+3}}}\\)",
+     "why": "Il carbonio della ramificazione porta un solo idrogeno."
+    }
+   ]
+  },
+  {
+   "id": "pc24-scheletro",
+   "topic": "formula a scheletro",
+   "concepts": [
+    "formula a scheletro"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "n",
+     "from": 3,
+     "to": 22
+    }
+   ],
+   "guards": [
+    "abs(n)"
+   ],
+   "answer": "2*n+1",
+   "check": "risposta-2*n-1",
+   "prompt": "Una formula a scheletro è una linea a zig-zag con \\({{n}}\\) punti, fra vertici ed estremi, e un gruppo \\(\\mathrm{OH}\\) scritto a uno degli estremi. Quanti atomi di idrogeno legati al carbonio sottintende?",
+   "explanation": "Ogni punto è un atomo di carbonio: l’estremo libero porta tre idrogeni, i \\({{n-2}}\\) vertici interni due ciascuno, il carbonio legato all’ossidrile due. In tutto \\({{risposta}}\\), come nell’alcol \\(\\mathrm C_{{{n}}}\\mathrm H_{{{2*n+1}}}\\mathrm{OH}\\).",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "2*n+2",
+     "why": "L’idrogeno dell’ossidrile è scritto: si contano quelli sottintesi sui carboni."
+    },
+    {
+     "value": "2*n",
+     "why": "L’estremo libero è un gruppo \\(\\mathrm{CH_3}\\), con tre idrogeni."
+    },
+    {
+     "value": "4*n",
+     "why": "Ogni carbonio usa una parte dei suoi quattro legami per legarsi agli altri atomi."
+    },
+    {
+     "value": "2*n+3",
+     "why": "Il carbonio legato all’ossidrile porta soltanto due idrogeni."
+    }
+   ]
+  },
+  {
+   "id": "pc24-alchilico",
+   "topic": "gruppo alchilico",
+   "concepts": [
+    "gruppo alchilico"
+   ],
+   "difficulty": "base",
+   "seconds": 60,
+   "vars": [
+    {
+     "name": "n",
+     "from": 2,
+     "to": 25
+    }
+   ],
+   "guards": [
+    "abs(n)"
+   ],
+   "answer": "2*n+1",
+   "check": "risposta-2*n-1",
+   "prompt": "Quanti atomi di idrogeno ha il gruppo alchilico lineare con \\({{n}}\\) atomi di carbonio, della famiglia del metile e dell’etile?",
+   "explanation": "Un gruppo alchilico deriva da un alcano, \\(\\mathrm C_n\\mathrm H_{2n+2}\\), che perde un idrogeno: \\(2\\cdot{{n}}+1={{risposta}}\\).",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "2*n+2",
+     "why": "Il gruppo alchilico ha un idrogeno in meno dell’alcano."
+    },
+    {
+     "value": "2*n",
+     "why": "All’alcano si toglie un solo idrogeno."
+    },
+    {
+     "value": "2*n-1",
+     "why": "L’alcano di partenza ha \\(2n+2\\) idrogeni."
+    },
+    {
+     "value": "n+1",
+     "why": "Ogni carbonio interno della catena porta due idrogeni."
+    }
+   ]
+  },
+  {
+   "id": "pc24-nomenclatura",
+   "topic": "nomenclatura sistematica",
+   "concepts": [
+    "nomenclatura sistematica"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "a",
+     "from": 2,
+     "to": 8
+    },
+    {
+     "name": "b",
+     "from": 2,
+     "to": 8
+    }
+   ],
+   "guards": [
+    "abs(a-b)"
+   ],
+   "answer": "min(a,b)+2",
+   "check": "risposta-min(a,b)-2",
+   "prompt": "Nell’alcano \\(\\mathrm{CH_3(CH_2)_{{{a}}}CH(CH_3)(CH_2)_{{{b}}}CH_3}\\), con quale numero si indica la posizione del metile nel nome IUPAC?",
+   "explanation": "La catena più lunga ha \\({{a+b+3}}\\) atomi di carbonio; numerandola dall’estremo più vicino al ramo, il metile cade sul carbonio \\({{risposta}}\\).",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "max(a,b)+2",
+     "why": "Si numera dall’estremo più vicino alla ramificazione."
+    },
+    {
+     "value": "a+b+3",
+     "why": "Quella è la lunghezza della catena principale."
+    },
+    {
+     "value": "min(a,b)+1",
+     "why": "Il carbonio terminale della catena ha il numero 1."
+    },
+    {
+     "value": "a+b+4",
+     "why": "Il metile è un sostituente e resta fuori dalla catena principale."
+    }
+   ]
+  },
+  {
+   "id": "pc24-polimero",
+   "topic": "polimero",
+   "concepts": [
+    "polimero"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "M",
+     "from": 20,
+     "to": 500,
+     "step": 20
+    }
+   ],
+   "guards": [
+    "abs(M)"
+   ],
+   "answer": "M*1000/28.054",
+   "check": "risposta-M*1000/28.054",
+   "prompt": "Il polietilene è un polimero formato da molecole di etilene, \\(\\mathrm{C_2H_4}\\) (28,054 g/mol), unite in catena. Quante unità contiene, circa, una catena di massa molare \\({{M}}\\ \\mathrm{kg/mol}\\)?",
+   "explanation": "Ogni molecola di etilene diventa un’unità della catena: \\({{M*1000}}/28{,}054\\simeq{{risposta|0}}\\) unità.",
+   "format": "\\({{valore|0}}\\)",
+   "distractors": [
+    {
+     "value": "M*1000/14.027",
+     "why": "L’unità ripetuta viene dall’etilene, con due atomi di carbonio."
+    },
+    {
+     "value": "M*1000/26.038",
+     "why": "Il polietilene viene dall’etilene, \\(\\mathrm{C_2H_4}\\)."
+    },
+    {
+     "value": "M/28.054",
+     "why": "La massa della catena va espressa in grammi per mole."
+    },
+    {
+     "value": "M*1000/28.054/2",
+     "why": "Ogni molecola di etilene diventa un’unità della catena."
+    }
+   ]
+  },
+  {
+   "id": "pc24-catena",
+   "topic": "catena carboniosa",
+   "concepts": [
+    "catena carboniosa"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "n",
+     "from": 3,
+     "to": 40
+    }
+   ],
+   "guards": [
+    "abs(n)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Una catena di \\({{n}}\\) atomi di carbonio uniti da legami semplici è stabile all’aria; una catena di silicio della stessa lunghezza non esiste. Quale proprietà spiega la differenza?",
+   "explanation": "Il legame semplice carbonio-carbonio ha un’energia media di circa 347 kJ/mol, quello silicio-silicio di circa 226: con legami forti con sé stesso il carbonio forma catene di qualunque lunghezza, ramificate o chiuse ad anello.",
+   "choices": [
+    {
+     "text": "il legame C–C, circa 347 kJ/mol, è molto più forte del legame Si–Si, circa 226 kJ/mol",
+     "correct": true
+    },
+    {
+     "text": "il silicio ha meno elettroni di valenza del carbonio",
+     "why": "Carbonio e silicio stanno nel gruppo 14, con quattro elettroni di valenza."
+    },
+    {
+     "text": "il carbonio forma soltanto legami semplici",
+     "why": "Il carbonio forma anche legami doppi e tripli."
+    },
+    {
+     "text": "il silicio è un gas a temperatura ambiente",
+     "why": "Il silicio è un solido cristallino."
+    },
+    {
+     "text": "i legami fra atomi di carbonio sono ionici",
+     "why": "I legami fra atomi di carbonio sono covalenti."
+    }
+   ]
+  }
+ ]
+}
