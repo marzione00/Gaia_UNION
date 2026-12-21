@@ -1,0 +1,1169 @@
+{
+ "schemaVersion": 1,
+ "unit": "biology-05",
+ "planet": 79,
+ "discipline": "Biologia",
+ "livello": "base",
+ "title": "Meteoriti, comete e campioni di asteroidi · modelli parametrici",
+ "nota": "Ogni modello dichiara i parametri, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente e la formula di ciascun distrattore. Un seme estrae un quesito concreto.",
+ "templates": [
+  {
+   "id": "pb05-neve",
+   "topic": "la linea della neve",
+   "concepts": [
+    "disco protoplanetario"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "T",
+     "from": 140,
+     "to": 185
+    }
+   ],
+   "guards": [
+    "abs(T)"
+   ],
+   "answer": "pow(278/T,2)",
+   "check": "risposta-pow(278/T,2)",
+   "prompt": "La temperatura di un corpo nero a distanza \\(d\\) dal Sole vale circa \\(278\\ \\mathrm K\\cdot(d/1\\ \\mathrm{UA})^{-1/2}\\). A quale distanza scende a \\({{T}}\\ \\mathrm K\\), la temperatura a cui il ghiaccio d’acqua si conserva?",
+   "explanation": "Da \\(278/\\sqrt d={{T}}\\) si ricava \\(\\sqrt d={{278/T|3}}\\), cioè \\(d\\simeq{{risposta|2}}\\ \\mathrm{UA}\\): la linea della neve cade nella parte esterna dell’attuale fascia degli asteroidi.",
+   "format": "\\({{valore|2}}\\ \\mathrm{UA}\\)",
+   "distractors": [
+    {
+     "value": "278/T",
+     "why": "Quella è la radice della distanza: va elevata al quadrato."
+    },
+    {
+     "value": "pow(T/278,2)",
+     "why": "Il rapporto è rovesciato."
+    },
+    {
+     "value": "sqrt(278/T)",
+     "why": "La distanza cresce con il quadrato del rapporto fra le temperature."
+    },
+    {
+     "value": "pow(278/T,2)*2",
+     "why": "La formula dà la distanza in unità astronomiche, senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pb05-pianeti",
+   "topic": "il disco protoplanetario",
+   "concepts": [
+    "disco protoplanetario"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "d",
+     "from": 0.4,
+     "to": 1.9,
+     "step": 0.05
+    }
+   ],
+   "guards": [
+    "abs(d)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un planetesimo si forma nel disco protoplanetario a \\({{d|2}}\\ \\mathrm{UA}\\) dal Sole, dentro la linea della neve. Di che cosa è fatto?",
+   "explanation": "Dentro la linea della neve si condensano soltanto silicati e metalli: il planetesimo è di roccia e metallo, quasi privo di acqua e di composti volatili del carbonio. Da corpi così si formarono i pianeti rocciosi.",
+   "choices": [
+    {
+     "text": "di roccia e metallo, quasi privo di acqua",
+     "correct": true
+    },
+    {
+     "text": "soprattutto di ghiaccio d’acqua",
+     "why": "Il ghiaccio si conserva oltre la linea della neve."
+    },
+    {
+     "text": "di idrogeno ed elio",
+     "why": "I gas leggeri restano nel disco o finiscono nei pianeti giganti."
+    },
+    {
+     "text": "di materia organica e ghiaccio, come una cometa",
+     "why": "Le comete si formarono nella zona dei pianeti giganti."
+    },
+    {
+     "text": "di ferro puro",
+     "why": "Silicati e metalli condensano insieme."
+    }
+   ]
+  },
+  {
+   "id": "pb05-condrule",
+   "topic": "le condrule",
+   "concepts": [
+    "condrule"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "d",
+     "from": 0.2,
+     "to": 2.0,
+     "step": 0.05
+    }
+   ],
+   "guards": [
+    "abs(d)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "In una condrite si osservano sferette di silicati di \\({{d|2}}\\ \\mathrm{mm}\\). Che cosa sono?",
+   "explanation": "Sono condrule: gocce di silicati fuse nella nebulosa solare nei primi milioni di anni, raffreddate in pochi minuti o ore. Danno il nome alle condriti, che dopo la loro formazione non hanno più fuso.",
+   "choices": [
+    {
+     "text": "gocce fuse nella nebulosa solare e raffreddate in fretta",
+     "correct": true
+    },
+    {
+     "text": "cellule fossili",
+     "why": "Le condrule sono minerali, prive di qualunque struttura biologica."
+    },
+    {
+     "text": "bolle di gas rimaste nella lava",
+     "why": "Le condriti provengono da corpi mai fusi."
+    },
+    {
+     "text": "cristalli di ghiaccio",
+     "why": "Le condrule sono di silicati."
+    },
+    {
+     "text": "frammenti di meteoriti ferrosi",
+     "why": "Le condrule sono silicati, privi di leghe di ferro e nichel."
+    }
+   ]
+  },
+  {
+   "id": "pb05-accrezione",
+   "topic": "l’accrezione",
+   "concepts": [
+    "accrezione"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "c",
+     "from": 1,
+     "to": 99
+    }
+   ],
+   "guards": [
+    "abs(c)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Nel disco, aggregati di \\({{c}}\\ \\mathrm{cm}\\) faticano a diventare corpi di un chilometro. Qual è il problema principale di questo stadio dell’accrezione?",
+   "explanation": "Corpi di quelle dimensioni rimbalzano invece di attaccarsi e derivano verso la stella; l’adesione funziona per le particelle piccole e la gravità per i corpi oltre il chilometro. Le ipotesi correnti invocano instabilità che concentrano le particelle in sciami che collassano per gravità propria.",
+   "choices": [
+    {
+     "text": "rimbalzano invece di attaccarsi e derivano verso la stella",
+     "correct": true
+    },
+    {
+     "text": "la gravità propria è già troppo forte",
+     "why": "La gravità propria diventa dominante oltre il chilometro."
+    },
+    {
+     "text": "il disco è privo di polvere",
+     "why": "Il disco contiene polvere e condrule in abbondanza."
+    },
+    {
+     "text": "si fondono subito per l’alluminio 26",
+     "why": "La fusione riguarda corpi di centinaia di chilometri."
+    },
+    {
+     "text": "vengono distrutti dal vento solare",
+     "why": "Il problema è meccanico, legato agli urti e alla deriva."
+    }
+   ]
+  },
+  {
+   "id": "pb05-alluminio",
+   "topic": "la fonte di calore degli asteroidi",
+   "concepts": [
+    "differenziazione",
+    "datazione radiometrica"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "t",
+     "from": 0.2,
+     "to": 6.0,
+     "step": 0.1
+    }
+   ],
+   "guards": [
+    "abs(t)"
+   ],
+   "answer": "pow(0.5,t/0.717)*100",
+   "check": "risposta-pow(0.5,t/0.717)*100",
+   "prompt": "L’alluminio 26 ha un tempo di dimezzamento di \\(0{,}717\\) milioni di anni. Un planetesimo si forma \\({{t|1}}\\) milioni di anni dopo le prime particelle solide. Quale percentuale dell’alluminio 26 iniziale contiene ancora?",
+   "explanation": "Sono passati \\({{t/0.717|2}}\\) tempi di dimezzamento: resta \\(0{,}5^{ {{t/0.717|2}} }\\), cioè il \\({{risposta|1}}\\%\\). I corpi formati presto ne avevano abbastanza per fondere e differenziarsi.",
+   "format": "\\({{valore|1}}\\%\\)",
+   "distractors": [
+    {
+     "value": "(1-t/0.717/10)*100",
+     "why": "Il decadimento è esponenziale, con un dimezzamento ogni 0,717 milioni di anni."
+    },
+    {
+     "value": "pow(0.5,t)*100",
+     "why": "Il tempo va misurato in tempi di dimezzamento."
+    },
+    {
+     "value": "100-pow(0.5,t/0.717)*100",
+     "why": "Quella è la frazione già decaduta."
+    },
+    {
+     "value": "pow(0.5,0.717/t)*100",
+     "why": "L’esponente è il tempo diviso per il tempo di dimezzamento."
+    }
+   ]
+  },
+  {
+   "id": "pb05-differenziazione",
+   "topic": "corpi fusi e corpi primitivi",
+   "concepts": [
+    "differenziazione",
+    "meteoriti ferrose",
+    "acondriti"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "r",
+     "from": 100,
+     "to": 900,
+     "step": 20
+    }
+   ],
+   "guards": [
+    "abs(r)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un asteroide di \\({{r}}\\ \\mathrm{km}\\) fonde per il calore radioattivo e si separa in strati. Più tardi una collisione lo frantuma. Da quale parte vengono i meteoriti ferrosi?",
+   "explanation": "Nella differenziazione il ferro, più denso, sprofonda e forma un nucleo; i silicati restano sopra come mantello e crosta. I meteoriti ferrosi vengono dal nucleo, le acondriti dalla crosta o dal mantello, i meteoriti misti dal confine fra i due.",
+   "choices": [
+    {
+     "text": "dal nucleo",
+     "correct": true
+    },
+    {
+     "text": "dalla crosta",
+     "why": "Dalla crosta vengono le acondriti."
+    },
+    {
+     "text": "dal confine fra nucleo e mantello",
+     "why": "Da lì vengono i meteoriti misti ferro-silicato."
+    },
+    {
+     "text": "da regioni mai fuse",
+     "why": "Le parti mai fuse danno le condriti."
+    },
+    {
+     "text": "dal ghiaccio superficiale",
+     "why": "Il ghiaccio fonde e circola nella roccia, senza formare meteoriti metallici."
+    }
+   ]
+  },
+  {
+   "id": "pb05-cadute",
+   "topic": "classificare i meteoriti",
+   "concepts": [
+    "classificazione dei meteoriti",
+    "condriti carbonacee"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "N",
+     "from": 200,
+     "to": 5000,
+     "step": 100
+    },
+    {
+     "name": "fc",
+     "values": [
+      86,
+      85,
+      87
+     ]
+    },
+    {
+     "name": "cc",
+     "values": [
+      4,
+      5,
+      6
+     ]
+    }
+   ],
+   "guards": [
+    "abs(N)"
+   ],
+   "answer": "N*fc/100*cc/100",
+   "check": "risposta-N*fc/100*cc/100",
+   "prompt": "Fra le cadute osservate le condriti sono l’\\({{fc}}\\%\\), e fra le condriti le carbonacee sono il \\({{cc}}\\%\\). Su \\({{N}}\\) cadute, quante condriti carbonacee ci si aspetta?",
+   "explanation": "Le due frazioni si moltiplicano: \\({{N}}\\cdot{{fc/100|2}}\\cdot{{cc/100|2}}\\simeq{{risposta|1}}\\). Le condriti carbonacee sono rare, e per questo ogni caduta è preziosa.",
+   "format": "\\({{valore|1}}\\)",
+   "distractors": [
+    {
+     "value": "N*cc/100",
+     "why": "Il secondo valore è una frazione delle condriti."
+    },
+    {
+     "value": "N*fc/100",
+     "why": "Quelle sono tutte le condriti."
+    },
+    {
+     "value": "N*(fc+cc)/100",
+     "why": "Le frazioni si moltiplicano."
+    },
+    {
+     "value": "N*fc/100*(100-cc)/100",
+     "why": "Quelle sono le altre condriti."
+    }
+   ]
+  },
+  {
+   "id": "pb05-ordinarie",
+   "topic": "condriti ordinarie e carbonacee",
+   "concepts": [
+    "condriti ordinarie",
+    "condriti carbonacee"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "p",
+     "from": 0.5,
+     "to": 6.0,
+     "step": 0.1
+    }
+   ],
+   "guards": [
+    "abs(p)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Una condrite appena caduta contiene il \\({{p|1}}\\%\\) di carbonio in massa e minerali argillosi formati in acqua. A quale gruppo appartiene, con ogni probabilità?",
+   "explanation": "Le condriti ordinarie, le più comuni fra le cadute, hanno dallo 0,02 allo 0,1% di carbonio e quasi niente acqua; le carbonacee, molto più rare, fino a qualche per cento di carbonio e argille formate quando il ghiaccio dei loro corpi di origine fuse.",
+   "choices": [
+    {
+     "text": "condriti carbonacee",
+     "correct": true
+    },
+    {
+     "text": "condriti ordinarie",
+     "why": "Le ordinarie contengono al massimo circa lo 0,1% di carbonio."
+    },
+    {
+     "text": "meteoriti ferrosi",
+     "why": "I ferrosi sono leghe di ferro e nichel."
+    },
+    {
+     "text": "acondriti",
+     "why": "Le acondriti sono rocce ignee, fuse e prive di argille."
+    },
+    {
+     "text": "meteoriti marziani",
+     "why": "I meteoriti marziani sono acondriti."
+    }
+   ]
+  },
+  {
+   "id": "pb05-acondriti",
+   "topic": "rocce fuse da altri mondi",
+   "concepts": [
+    "acondriti"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "m",
+     "from": 10,
+     "to": 900,
+     "step": 10
+    }
+   ],
+   "guards": [
+    "abs(m)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un meteorite di \\({{m}}\\ \\mathrm g\\), trovato in Antartide, è una roccia ignea con la composizione dei basalti di Marte. Come si classifica?",
+   "explanation": "È un’acondrite: una roccia formata dalla fusione del suo corpo di origine. Fra le acondriti ci sono i meteoriti lunari e marziani.",
+   "choices": [
+    {
+     "text": "acondrite",
+     "correct": true
+    },
+    {
+     "text": "condrite carbonacea",
+     "why": "Le condriti non hanno mai fuso."
+    },
+    {
+     "text": "condrite ordinaria",
+     "why": "Le condriti non hanno mai fuso."
+    },
+    {
+     "text": "meteorite ferroso",
+     "why": "Un basalto è di silicati."
+    },
+    {
+     "text": "micrometeorite",
+     "why": "Le micrometeoriti misurano frazioni di millimetro."
+    }
+   ]
+  },
+  {
+   "id": "pb05-carbonio",
+   "topic": "il carbonio di Murchison",
+   "concepts": [
+    "meteorite di Murchison"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "f",
+     "from": 1.5,
+     "to": 2.5,
+     "step": 0.1
+    },
+    {
+     "name": "c",
+     "from": 20,
+     "to": 80,
+     "step": 2
+    }
+   ],
+   "guards": [
+    "abs(f*1e4/c-round(f*1e4/c))"
+   ],
+   "answer": "f/100/(c*1e-6)",
+   "check": "risposta-f/100/(c*1e-6)",
+   "prompt": "Murchison contiene circa il \\({{f|1}}\\%\\) in massa di carbonio e \\({{c}}\\) parti per milione di amminoacidi. Quante volte la massa del carbonio supera quella degli amminoacidi?",
+   "explanation": "Il rapporto è \\(({{f|1}}/100)/({{c}}\\cdot10^{-6})\\simeq{{risposta|0}}\\). Gli amminoacidi sono una frazione piccola della materia organica, che per la maggior parte è una materia macromolecolare insolubile.",
+   "format": "\\({{valore|0}}\\)",
+   "distractors": [
+    {
+     "value": "f*1e3/c",
+     "why": "Un percento vale \\(10^{-2}\\)."
+    },
+    {
+     "value": "f*10/c",
+     "why": "Una parte per milione vale \\(10^{-6}\\)."
+    },
+    {
+     "value": "f*1e6/c",
+     "why": "La percentuale va divisa per cento."
+    },
+    {
+     "value": "f*1e4",
+     "why": "Il carbonio va confrontato con la massa degli amminoacidi."
+    }
+   ]
+  },
+  {
+   "id": "pb05-insolubile",
+   "topic": "la materia organica di Murchison",
+   "concepts": [
+    "meteorite di Murchison"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "g",
+     "from": 5,
+     "to": 200,
+     "step": 5
+    }
+   ],
+   "guards": [
+    "abs(g)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Si estraggono \\({{g}}\\ \\mathrm g\\) di Murchison con acqua e solventi. Dove si trova la maggior parte del carbonio?",
+   "explanation": "La maggior parte del carbonio è in una materia macromolecolare insolubile, simile al cherogene, fatta di anelli aromatici uniti da ponti di carbonio, ossigeno, azoto e zolfo. Le molecole solubili sono una parte minore, ma variatissima.",
+   "choices": [
+    {
+     "text": "in una materia macromolecolare insolubile",
+     "correct": true
+    },
+    {
+     "text": "negli amminoacidi",
+     "why": "Gli amminoacidi sono decine di parti per milione."
+    },
+    {
+     "text": "nell’anidride carbonica intrappolata",
+     "why": "Il carbonio è in gran parte organico e solido."
+    },
+    {
+     "text": "in microrganismi fossili",
+     "why": "Nessun microrganismo è stato trovato nel meteorite."
+    },
+    {
+     "text": "nel ribosio",
+     "why": "Il ribosio è presente in tracce."
+    }
+   ]
+  },
+  {
+   "id": "pb05-amminoacidi",
+   "topic": "amminoacidi nei meteoriti",
+   "concepts": [
+    "amminoacidi nei meteoriti"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "n",
+     "from": 70,
+     "to": 99
+    }
+   ],
+   "guards": [
+    "abs(n)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "In una condrite carbonacea si identificano \\({{n}}\\) amminoacidi diversi. Che cosa hanno di notevole?",
+   "explanation": "Soltanto una parte appartiene ai venti delle proteine; gli altri, come l’isovalina e l’acido α-amminoisobutirrico, sono rarissimi o assenti negli organismi. Le loro abbondanze calano al crescere del numero di atomi di carbonio, come in una sintesi chimica casuale.",
+   "choices": [
+    {
+     "text": "molti sono assenti dalle proteine degli organismi",
+     "correct": true
+    },
+    {
+     "text": "sono tutti amminoacidi delle proteine",
+     "why": "La maggior parte non compare nelle proteine."
+    },
+    {
+     "text": "sono tutti nella forma sinistra",
+     "why": "Molti sono presenti nelle due forme in quantità uguali o quasi."
+    },
+    {
+     "text": "formano proteine già complete",
+     "why": "Si trovano come molecole libere."
+    },
+    {
+     "text": "vengono tutti da una contaminazione",
+     "why": "Composizione, chiralità e isotopi escludono la contaminazione."
+    }
+   ]
+  },
+  {
+   "id": "pb05-delta",
+   "topic": "la firma isotopica",
+   "concepts": [
+    "contaminazione dei campioni"
+   ],
+   "difficulty": "alta",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "r",
+     "from": 108000,
+     "to": 117500,
+     "step": 25
+    }
+   ],
+   "guards": [
+    "abs(r)"
+   ],
+   "answer": "(r*1e-7/0.0111802-1)*1000",
+   "check": "risposta-(r*1e-7/0.0111802-1)*1000",
+   "prompt": "Il rapporto \\(^{13}\\mathrm C/^{12}\\mathrm C\\) di un amminoacido estratto da un meteorite vale \\({{r*1e-7|7}}\\), e quello del riferimento \\(0{,}0111802\\). Quanto vale \\(\\delta^{13}\\mathrm C=(R/R_\\mathrm{rif}-1)\\cdot1000\\)?",
+   "explanation": "Si ottiene \\(\\delta^{13}\\mathrm C\\simeq{{risposta|1}}\\,‰\\). La materia organica biologica sta fra \\(-20\\) e \\(-30\\,‰\\); valori positivi indicano una sintesi avvenuta fuori dalla Terra.",
+   "format": "\\({{valore|1}}\\,‰\\)",
+   "distractors": [
+    {
+     "value": "(0.0111802/(r*1e-7)-1)*1000",
+     "why": "Il campione sta al numeratore."
+    },
+    {
+     "value": "(r*1e-7/0.0111802-1)*100",
+     "why": "La notazione delta è in parti per mille."
+    },
+    {
+     "value": "(r*1e-7-0.0111802)*1000",
+     "why": "La differenza va divisa per il rapporto di riferimento."
+    },
+    {
+     "value": "(r*1e-7/0.0111802-1)*1000+10",
+     "why": "La formula è proprio \\((R/R_\\mathrm{rif}-1)\\cdot1000\\)."
+    }
+   ]
+  },
+  {
+   "id": "pb05-contaminazione",
+   "topic": "come si esclude la contaminazione",
+   "concepts": [
+    "contaminazione dei campioni"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "d",
+     "from": 10,
+     "to": 60
+    }
+   ],
+   "guards": [
+    "abs(d)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Le basi azotate estratte da un meteorite hanno \\(\\delta^{13}\\mathrm C=+{{d}}\\,‰\\). Perché questo valore esclude una contaminazione terrestre?",
+   "explanation": "La vita terrestre preferisce l’isotopo leggero, e la sua materia organica ha in genere \\(\\delta^{13}\\mathrm C\\) fra \\(-20\\) e \\(-30\\,‰\\). Un valore positivo richiede una sintesi avvenuta fuori dalla Terra: è il più forte dei tre argomenti, insieme alla composizione e alla chiralità.",
+   "choices": [
+    {
+     "text": "la materia organica terrestre ha valori negativi, fra −20 e −30 ‰",
+     "correct": true
+    },
+    {
+     "text": "tutti i valori positivi sono errori di misura",
+     "why": "Valori positivi sono stati misurati più volte."
+    },
+    {
+     "text": "i batteri preferiscono il carbonio-13",
+     "why": "La vita preferisce il carbonio-12, più leggero."
+    },
+    {
+     "text": "il carbonio-13 è radioattivo",
+     "why": "Entrambi gli isotopi sono stabili."
+    },
+    {
+     "text": "il valore indica che il meteorite ospitava la vita",
+     "why": "L’arricchimento indica una sintesi chimica extraterrestre."
+    }
+   ]
+  },
+  {
+   "id": "pb05-densita",
+   "topic": "il nucleo cometario",
+   "concepts": [
+    "nucleo cometario"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "M",
+     "from": 0.5,
+     "to": 20.0,
+     "step": 0.5
+    },
+    {
+     "name": "V",
+     "from": 5,
+     "to": 60
+    }
+   ],
+   "guards": [
+    "abs(V)"
+   ],
+   "answer": "M*1e13/(V*1e9)",
+   "check": "risposta-M*1e13/(V*1e9)",
+   "prompt": "Il nucleo di una cometa ha massa di \\({{M|1}}\\cdot10^{13}\\ \\mathrm{kg}\\) e volume di \\({{V}}\\ \\mathrm{km^3}\\). Quanto vale la sua densità?",
+   "explanation": "Un chilometro cubo vale \\(10^9\\ \\mathrm{m^3}\\): \\(\\rho={{risposta|0}}\\ \\mathrm{kg/m^3}\\). Per 67P Rosetta misurò circa \\(530\\ \\mathrm{kg/m^3}\\), metà della densità dell’acqua: un aggregato molto poroso di ghiaccio e polvere.",
+   "format": "\\({{valore|0}}\\ \\mathrm{kg/m^3}\\)",
+   "distractors": [
+    {
+     "value": "M*1e13/(V*1e6)",
+     "why": "Un chilometro cubo vale un miliardo di metri cubi."
+    },
+    {
+     "value": "V*1e9/(M*1e13)",
+     "why": "La densità è massa diviso volume."
+    },
+    {
+     "value": "M*1e13/(V*1e9)/1000",
+     "why": "Il risultato è già in kilogrammi per metro cubo."
+    },
+    {
+     "value": "M*1e13/(V*1e9)*4/3",
+     "why": "Il volume è già dato."
+    }
+   ]
+  },
+  {
+   "id": "pb05-code",
+   "topic": "le comete",
+   "concepts": [
+    "comete"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "a",
+     "from": 0.3,
+     "to": 3.0,
+     "step": 0.1
+    }
+   ],
+   "guards": [
+    "abs(a)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Una cometa passa a \\({{a|1}}\\ \\mathrm{UA}\\) dal Sole e sviluppa due code. Come è orientata la coda di ioni?",
+   "explanation": "La coda di ioni, dritta e bluastra, è spinta dal vento solare e punta sempre in direzione opposta al Sole. Quella di polvere, curva e chiara, segue in parte l’orbita.",
+   "choices": [
+    {
+     "text": "in direzione opposta al Sole, dritta",
+     "correct": true
+    },
+    {
+     "text": "lungo l’orbita, dietro la cometa",
+     "why": "Così si comporta in parte la coda di polvere."
+    },
+    {
+     "text": "verso il Sole",
+     "why": "Il vento solare spinge gli ioni lontano dal Sole."
+    },
+    {
+     "text": "verso la Terra",
+     "why": "L’orientazione dipende dal Sole."
+    },
+    {
+     "text": "in una direzione casuale",
+     "why": "L’orientazione è fissata dal vento solare."
+    }
+   ]
+  },
+  {
+   "id": "pb05-serbatoi",
+   "topic": "da dove vengono le comete",
+   "concepts": [
+    "comete"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "P",
+     "from": 200,
+     "to": 9000,
+     "step": 100
+    }
+   ],
+   "guards": [
+    "abs(P)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Una cometa ha un periodo orbitale di \\({{P}}\\) anni. Da quale serbatoio proviene, con ogni probabilità?",
+   "explanation": "Le comete di lungo periodo, oltre duecento anni, arrivano dalla nube di Oort, un serbatoio sferico a decine di migliaia di unità astronomiche; quelle di corto periodo vengono per lo più dalla fascia di Kuiper e dal disco disperso oltre Nettuno.",
+   "choices": [
+    {
+     "text": "dalla nube di Oort",
+     "correct": true
+    },
+    {
+     "text": "dalla fascia di Kuiper",
+     "why": "Da lì vengono soprattutto le comete di corto periodo."
+    },
+    {
+     "text": "dalla fascia principale degli asteroidi",
+     "why": "Le comete si formarono nella zona dei pianeti giganti."
+    },
+    {
+     "text": "da un’altra galassia",
+     "why": "Le comete appartengono al sistema solare."
+    },
+    {
+     "text": "dalla superficie di Giove",
+     "why": "Giove le devia, senza produrle."
+    }
+   ]
+  },
+  {
+   "id": "pb05-ritorno",
+   "topic": "riportare i campioni a Terra",
+   "concepts": [
+    "missioni di ritorno di campioni"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "g",
+     "from": 5,
+     "to": 125
+    }
+   ],
+   "guards": [
+    "abs(g)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Una sonda riporta a Terra \\({{g}}\\ \\mathrm g\\) di un asteroide carbonaceo, conservati in azoto puro. Che cosa permette di vedere, rispetto a un meteorite caduto?",
+   "explanation": "Un meteorite perde in poco tempo i sali più solubili, come carbonati e fosfati di sodio, e può essere contaminato. Un campione raccolto e sigillato conserva la composizione originale e ha una provenienza nota.",
+   "choices": [
+    {
+     "text": "la composizione originale, con i sali solubili e senza contaminazione",
+     "correct": true
+    },
+    {
+     "text": "microrganismi vivi",
+     "why": "Nessun campione ha mostrato organismi."
+    },
+    {
+     "text": "soltanto i minerali più resistenti al calore",
+     "why": "I campioni conservano anche sali e molecole fragili."
+    },
+    {
+     "text": "l’età dell’universo",
+     "why": "I campioni raccontano la storia del sistema solare."
+    },
+    {
+     "text": "acqua liquida in grande quantità",
+     "why": "L’acqua è legata nei minerali."
+    }
+   ]
+  },
+  {
+   "id": "pb05-bennu",
+   "topic": "i campioni di Bennu",
+   "concepts": [
+    "missioni di ritorno di campioni"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "y",
+     "from": 2025,
+     "to": 2045
+    }
+   ],
+   "guards": [
+    "abs(y)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Nel \\({{y}}\\) uno studente rilegge le prime analisi dei campioni di Bennu. Quale scoperta indica che il corpo di origine ha ospitato acqua salata in evaporazione?",
+   "explanation": "Nei campioni c’è una sequenza di carbonati, fosfati, solfati, cloruri e fluoruri di sodio, la stessa che si deposita quando una salamoia evapora. Gli stessi campioni contengono le cinque basi azotate e amminoacidi nelle due forme speculari.",
+   "choices": [
+    {
+     "text": "una sequenza di sali di sodio tipica di una salamoia che evapora",
+     "correct": true
+    },
+    {
+     "text": "fossili di alghe",
+     "why": "Nessun organismo è stato trovato."
+    },
+    {
+     "text": "ferro metallico puro",
+     "why": "Il ferro metallico indica fusione, senza legame con la salamoia."
+    },
+    {
+     "text": "soltanto amminoacidi sinistri",
+     "why": "Gli amminoacidi compaiono nelle due forme in quantità quasi uguali."
+    },
+    {
+     "text": "ghiaccio d’acqua ancora liquido",
+     "why": "L’acqua è legata nei minerali."
+    }
+   ]
+  },
+  {
+   "id": "pb05-dh",
+   "topic": "il rapporto D/H",
+   "concepts": [
+    "rapporto fra deuterio e idrogeno"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "x",
+     "from": 1.2,
+     "to": 6.0,
+     "step": 0.02
+    }
+   ],
+   "guards": [
+    "abs(5*x-round(5*x))"
+   ],
+   "answer": "x*1e-4/2e-5",
+   "check": "risposta-x*1e-4/2e-5",
+   "prompt": "L’idrogeno della nebulosa solare aveva \\(\\mathrm{D/H}\\simeq2\\cdot10^{-5}\\). Un campione d’acqua di un corpo del sistema solare ha \\(\\mathrm{D/H}={{x|2}}\\cdot10^{-4}\\). Di quante volte è arricchito in deuterio?",
+   "explanation": "Il rapporto è \\({{x|2}}\\cdot10^{-4}/(2\\cdot10^{-5})\\simeq{{risposta|1}}\\). La chimica a bassa temperatura arricchisce l’acqua di deuterio; gli oceani, con \\(1{,}56\\cdot10^{-4}\\), sono circa otto volte più ricchi della nebulosa.",
+   "format": "\\({{valore|1}}\\)",
+   "distractors": [
+    {
+     "value": "x*1e-4/2e-4",
+     "why": "La nebulosa aveva \\(2\\cdot10^{-5}\\)."
+    },
+    {
+     "value": "2e-5/(x*1e-4)",
+     "why": "Il rapporto è rovesciato."
+    },
+    {
+     "value": "x*1e-4/1.56e-4",
+     "why": "Il confronto va fatto con l’idrogeno della nebulosa."
+    },
+    {
+     "value": "(x*1e-4-2e-5)/2e-5",
+     "why": "L’arricchimento è il rapporto fra i due valori."
+    }
+   ]
+  },
+  {
+   "id": "pb05-miscela",
+   "topic": "l’origine dell’acqua",
+   "concepts": [
+    "origine dell'acqua"
+   ],
+   "difficulty": "alta",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "a",
+     "from": 1.3,
+     "to": 1.5,
+     "step": 0.02
+    },
+    {
+     "name": "c",
+     "from": 2.5,
+     "to": 5.5,
+     "step": 0.1
+    }
+   ],
+   "guards": [
+    "abs(c-a)"
+   ],
+   "answer": "(1.56-a)/(c-a)*100",
+   "check": "risposta-(1.56-a)/(c-a)*100",
+   "prompt": "Si supponga che l’acqua terrestre, \\(\\mathrm{D/H}=1{,}56\\cdot10^{-4}\\), sia una miscela di acqua asteroidale, \\({{a|2}}\\cdot10^{-4}\\), e di acqua di comete, \\({{c|1}}\\cdot10^{-4}\\). Quale percentuale viene dalle comete?",
+   "explanation": "Con una frazione \\(x\\) di acqua cometaria: \\(x\\,{{c|1}}+(1-x)\\,{{a|2}}=1{,}56\\), da cui \\(x=(1{,}56-{{a|2}})/({{c|1}}-{{a|2}})\\simeq{{risposta|1}}\\%\\). Le comete come 67P possono aver fornito al più una piccola frazione degli oceani.",
+   "format": "\\({{valore|1}}\\%\\)",
+   "distractors": [
+    {
+     "value": "(c-1.56)/(c-a)*100",
+     "why": "Quella è la frazione di acqua asteroidale."
+    },
+    {
+     "value": "1.56/c*100",
+     "why": "Va considerata anche l’acqua asteroidale."
+    },
+    {
+     "value": "(1.56-a)/c*100",
+     "why": "Il denominatore è la differenza fra i due valori estremi."
+    },
+    {
+     "value": "(1.56-a)/(c+a)*100",
+     "why": "Il denominatore è la differenza fra i due valori estremi."
+    }
+   ]
+  },
+  {
+   "id": "pb05-oceani",
+   "topic": "quanto materiale per gli oceani",
+   "concepts": [
+    "origine dell'acqua"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "w",
+     "from": 3,
+     "to": 20,
+     "step": 0.2
+    }
+   ],
+   "guards": [
+    "abs(w-10)"
+   ],
+   "answer": "1.4e21/(w/100)/5.97e24*100",
+   "check": "risposta-1.4e21/(w/100)/5.97e24*100",
+   "prompt": "Gli oceani hanno massa \\(1{,}4\\cdot10^{21}\\ \\mathrm{kg}\\), la Terra \\(5{,}97\\cdot10^{24}\\ \\mathrm{kg}\\). Se l’acqua fosse arrivata con condriti carbonacee contenenti il \\({{w|1}}\\%\\) d’acqua, quale percentuale della massa terrestre servirebbe?",
+   "explanation": "Servono \\(1{,}4\\cdot10^{21}/{{w/100|2}}\\ \\mathrm{kg}\\) di materiale, cioè il \\({{risposta|2}}\\%\\) della massa della Terra: un contributo piccolo, compatibile con gli ultimi stadi dell’accrescimento.",
+   "format": "\\({{valore|2}}\\%\\)",
+   "distractors": [
+    {
+     "value": "1.4e21/5.97e24*100",
+     "why": "Quella è la frazione dell’acqua stessa: il materiale ne contiene solo una parte."
+    },
+    {
+     "value": "1.4e21/(w/100)/5.97e24*1000",
+     "why": "Per la percentuale si moltiplica per cento."
+    },
+    {
+     "value": "1.4e21/(w/100)/5.97e24",
+     "why": "Il risultato va moltiplicato per cento."
+    },
+    {
+     "value": "5.97e24*(w/100)/1.4e21",
+     "why": "Il rapporto è rovesciato."
+    }
+   ]
+  },
+  {
+   "id": "pb05-uranio",
+   "topic": "la datazione radiometrica",
+   "concepts": [
+    "datazione radiometrica"
+   ],
+   "difficulty": "alta",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "q",
+     "from": 0.3,
+     "to": 1.2,
+     "step": 0.01
+    }
+   ],
+   "guards": [
+    "abs(q)"
+   ],
+   "answer": "4.468/ln(2)*ln(1+q)",
+   "check": "risposta-4.468/ln(2)*ln(1+q)",
+   "prompt": "In un minerale di un meteorite il rapporto fra piombo-206 radiogenico e uranio-238 vale \\({{q|2}}\\). Con un tempo di dimezzamento di \\(4{,}468\\) miliardi di anni e \\(t=\\frac{t_{1/2}}{\\ln2}\\ln(1+D/N)\\), quanti miliardi di anni ha il minerale?",
+   "explanation": "La costante di decadimento è \\(\\lambda=\\ln2/4{,}468\\) per miliardo di anni; \\(t=\\ln(1+{{q|2}})/\\lambda\\simeq{{risposta|2}}\\) miliardi di anni. I meteoriti più antichi danno \\(4{,}567\\) miliardi di anni.",
+   "avanzato": true,
+   "format": "\\({{valore|2}}\\) miliardi di anni",
+   "distractors": [
+    {
+     "value": "4.468*q",
+     "why": "Il prodotto cresce in modo esponenziale, e il tempo dipende dal logaritmo."
+    },
+    {
+     "value": "4.468/ln(2)*q",
+     "why": "Il tempo dipende dal logaritmo di \\(1+D/N\\)."
+    },
+    {
+     "value": "4.468*ln(1+q)",
+     "why": "Il tempo di dimezzamento va diviso per \\(\\ln2\\)."
+    },
+    {
+     "value": "4.468*log10(1+q)/log10(2)/2",
+     "why": "La formula contiene \\(\\ln(1+D/N)/\\lambda\\)."
+    }
+   ]
+  },
+  {
+   "id": "pb05-micrometeoriti",
+   "topic": "le micrometeoriti",
+   "concepts": [
+    "micrometeoriti"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "F",
+     "from": 2000,
+     "to": 40000,
+     "step": 200
+    }
+   ],
+   "guards": [
+    "abs(F/510-round(F/510))"
+   ],
+   "answer": "F*1e6/5.1e8",
+   "check": "risposta-F*1e6/5.1e8",
+   "prompt": "Ogni anno raggiungono il suolo circa \\({{F}}\\) tonnellate di micrometeoriti, distribuite uniformemente sulla superficie terrestre, \\(5{,}1\\cdot10^{8}\\ \\mathrm{km^2}\\). Quanti grammi cadono ogni anno su un chilometro quadrato?",
+   "explanation": "Una tonnellata vale \\(10^6\\ \\mathrm g\\): \\({{F}}\\cdot10^6/5{,}1\\cdot10^8\\simeq{{risposta|1}}\\ \\mathrm g\\) per chilometro quadrato all’anno. Su un tetto se ne trovano poche, e vanno distinte dalle sferette industriali.",
+   "format": "\\({{valore|1}}\\ \\mathrm g\\)",
+   "distractors": [
+    {
+     "value": "F*1e6/5.1e8*10",
+     "why": "La superficie vale \\(5{,}1\\cdot10^{8}\\ \\mathrm{km^2}\\), con esponente otto."
+    },
+    {
+     "value": "F/5.1e8*1e9",
+     "why": "Una tonnellata vale un milione di grammi."
+    },
+    {
+     "value": "F*1e6/5.1e8/365",
+     "why": "Quella è la quantità al giorno."
+    },
+    {
+     "value": "F*1e6/5.1e6",
+     "why": "La superficie della Terra vale \\(5{,}1\\cdot10^{8}\\ \\mathrm{km^2}\\)."
+    }
+   ]
+  },
+  {
+   "id": "pb05-apporto",
+   "topic": "l’apporto di materia organica",
+   "concepts": [
+    "apporto di materia organica"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "F",
+     "from": 5,
+     "to": 50,
+     "step": 5
+    },
+    {
+     "name": "f",
+     "from": 2,
+     "to": 10
+    },
+    {
+     "name": "t",
+     "from": 50,
+     "to": 300,
+     "step": 25
+    }
+   ],
+   "guards": [
+    "abs(F*f*t/550-round(F*f*t/550))"
+   ],
+   "answer": "F*f*t/550",
+   "check": "risposta-F*f*t/550",
+   "prompt": "Un flusso di \\({{F}}\\cdot10^6\\ \\mathrm{kg}\\) all’anno di polvere e meteoriti, con il \\({{f}}\\%\\) di materia organica, continua per \\({{t}}\\) milioni di anni. A quale percentuale del carbonio di tutti gli organismi viventi di oggi, circa \\(5{,}5\\cdot10^{14}\\ \\mathrm{kg}\\), corrisponde la materia organica arrivata?",
+   "explanation": "Con \\(M=F\\,(f/100)\\,t\\) arrivano \\({{F*f*t*1e10/pow(10,floor(log10(F*f*t*1e10)))|2}}\\cdot10^{{{floor(log10(F*f*t*1e10))}}}\\ \\mathrm{kg}\\), cioè il \\({{risposta|2}}\\%\\) della biomassa attuale. Il flusso dei primi centinaia di milioni di anni era probabilmente molto più alto.",
+   "format": "\\({{valore|2}}\\%\\)",
+   "distractors": [
+    {
+     "value": "F*t/5.5",
+     "why": "Soltanto una parte del flusso è materia organica."
+    },
+    {
+     "value": "F*f*t/5.5",
+     "why": "La percentuale di materia organica va divisa per cento."
+    },
+    {
+     "value": "F*f*t/550/100",
+     "why": "Il rapporto va espresso in percento."
+    },
+    {
+     "value": "F*f/550",
+     "why": "Il flusso annuo va moltiplicato per la durata."
+    }
+   ]
+  }
+ ]
+}

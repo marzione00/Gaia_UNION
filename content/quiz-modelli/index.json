@@ -46,6 +46,17 @@
    "riserva": 81882
   },
   {
+   "unit": "biology-05",
+   "planet": 79,
+   "discipline": "Biologia",
+   "livello": "base",
+   "title": "Meteoriti, comete e campioni di asteroidi · modelli parametrici",
+   "path": "content/quiz-modelli/biology-05.json",
+   "modelli": 25,
+   "concetti": 20,
+   "riserva": 5265
+  },
+  {
    "unit": "chemistry-01",
    "planet": 50,
    "discipline": "Chimica",

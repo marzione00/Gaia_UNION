@@ -4,7 +4,7 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 1656 su 94 unità delle 125 con moduli, per una riserva di 10.911.904 quesiti concreti. I concetti coperti sono 1626 dei 1626 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 1681 su 95 unità delle 125 con moduli, per una riserva di 10.917.169 quesiti concreti. I concetti coperti sono 1646 dei 1646 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
@@ -12,6 +12,7 @@ Finora i modelli sono 1656 su 94 unità delle 125 con moduli, per una riserva di
 | biology-02 | 19 | 2691 | 20 | 20 | nessuno |
 | biology-03 | 19 | 5373 | 20 | 20 | nessuno |
 | biology-04 | 28 | 81.882 | 20 | 20 | nessuno |
+| biology-05 | 25 | 5265 | 20 | 20 | nessuno |
 | chemistry-01 | 17 | 3893 | 20 | 20 | nessuno |
 | chemistry-02 | 22 | 39.776 | 20 | 20 | nessuno |
 | chemistry-03 | 18 | 1776 | 18 | 18 | nessuno |
@@ -222,6 +223,38 @@ Difficoltà: 7 base, 8 media, 4 alta.
 | `pb04-censimento` | il censimento delle molecole | base | 70 | 204 | censimento delle molecole interstellari |
 
 Difficoltà: 8 base, 16 media, 4 alta.
+
+## biology-05
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pb05-neve` | la linea della neve | media | 90 | 46 | disco protoplanetario |
+| `pb05-pianeti` | il disco protoplanetario | base | 70 | 31 | disco protoplanetario |
+| `pb05-condrule` | le condrule | base | 70 | 37 | condrule |
+| `pb05-accrezione` | l’accrezione | media | 80 | 99 | accrezione |
+| `pb05-alluminio` | la fonte di calore degli asteroidi | media | 90 | 57 | differenziazione; datazione radiometrica |
+| `pb05-differenziazione` | corpi fusi e corpi primitivi | base | 70 | 41 | differenziazione; meteoriti ferrose; acondriti |
+| `pb05-cadute` | classificare i meteoriti | media | 90 | 441 | classificazione dei meteoriti; condriti carbonacee |
+| `pb05-ordinarie` | condriti ordinarie e carbonacee | media | 80 | 56 | condriti ordinarie; condriti carbonacee |
+| `pb05-acondriti` | rocce fuse da altri mondi | base | 70 | 90 | acondriti |
+| `pb05-carbonio` | il carbonio di Murchison | media | 90 | 271 | meteorite di Murchison |
+| `pb05-insolubile` | la materia organica di Murchison | base | 70 | 40 | meteorite di Murchison |
+| `pb05-amminoacidi` | amminoacidi nei meteoriti | base | 70 | 30 | amminoacidi nei meteoriti |
+| `pb05-delta` | la firma isotopica | alta | 110 | 375 | contaminazione dei campioni |
+| `pb05-contaminazione` | come si esclude la contaminazione | media | 80 | 51 | contaminazione dei campioni |
+| `pb05-densita` | il nucleo cometario | media | 90 | 1625 | nucleo cometario |
+| `pb05-code` | le comete | base | 70 | 28 | comete |
+| `pb05-serbatoi` | da dove vengono le comete | media | 80 | 89 | comete |
+| `pb05-ritorno` | riportare i campioni a Terra | base | 70 | 121 | missioni di ritorno di campioni |
+| `pb05-bennu` | i campioni di Bennu | media | 80 | 21 | missioni di ritorno di campioni |
+| `pb05-dh` | il rapporto D/H | media | 90 | 217 | rapporto fra deuterio e idrogeno |
+| `pb05-miscela` | l’origine dell’acqua | alta | 110 | 309 | origine dell'acqua |
+| `pb05-oceani` | quanto materiale per gli oceani | media | 90 | 85 | origine dell'acqua |
+| `pb05-uranio` | la datazione radiometrica | alta | 120 | 89 | datazione radiometrica |
+| `pb05-micrometeoriti` | le micrometeoriti | media | 90 | 188 | micrometeoriti |
+| `pb05-apporto` | l’apporto di materia organica | media | 100 | 828 | apporto di materia organica |
+
+Difficoltà: 8 base, 14 media, 3 alta.
 
 ## chemistry-01
 
