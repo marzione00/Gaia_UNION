@@ -200,6 +200,17 @@
    "riserva": 10108
   },
   {
+   "unit": "chemistry-19",
+   "planet": 68,
+   "discipline": "Chimica",
+   "livello": "base",
+   "title": "Equilibrio chimico · modelli parametrici",
+   "path": "content/quiz-modelli/chemistry-19.json",
+   "modelli": 21,
+   "concetti": 23,
+   "riserva": 26134
+  },
+  {
    "unit": "math-a",
    "planet": 11,
    "discipline": "Matematica",

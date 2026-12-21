@@ -4,7 +4,7 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 1406 su 83 unità delle 125 con moduli, per una riserva di 10.770.562 quesiti concreti. I concetti coperti sono 1380 dei 1380 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 1427 su 84 unità delle 125 con moduli, per una riserva di 10.796.696 quesiti concreti. I concetti coperti sono 1403 dei 1403 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
@@ -26,6 +26,7 @@ Finora i modelli sono 1406 su 83 unità delle 125 con moduli, per una riserva di
 | chemistry-16 | 16 | 1.038.368 | 15 | 15 | nessuno |
 | chemistry-17 | 19 | 15.521 | 16 | 16 | nessuno |
 | chemistry-18 | 18 | 10.108 | 16 | 16 | nessuno |
+| chemistry-19 | 21 | 26.134 | 23 | 23 | nessuno |
 | math-a | 18 | 65.328 | 19 | 19 | nessuno |
 | math-b | 17 | 58.385 | 19 | 19 | nessuno |
 | math-c01 | 18 | 52.215 | 21 | 21 | nessuno |
@@ -556,6 +557,34 @@ Difficoltà: 7 base, 10 media, 2 alta.
 | `pc18-ordini` | ordini di grandezza | media | 90 | 25 | ordini di grandezza; regola dei dieci gradi |
 
 Difficoltà: 11 base, 3 media, 4 alta.
+
+## chemistry-19
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pc19-dinamico` | equilibrio dinamico | base | 70 | 40 | equilibrio dinamico; velocità diretta e inversa; reazione reversibile |
+| `pc19-kc` | costante in concentrazione | media | 100 | 5348 | legge dell'azione di massa; costante in concentrazione |
+| `pc19-eterogeneo` | equilibrio eterogeneo | base | 80 | 738 | equilibrio eterogeneo |
+| `pc19-kp` | costante in pressione | alta | 110 | 880 | costante in pressione |
+| `pc19-somma` | costante combinata | media | 100 | 15.042 | costante combinata |
+| `pc19-inversa` | costante della reazione inversa | media | 90 | 157 | costante combinata; costante di equilibrio |
+| `pc19-dimezzata` | costante con i coefficienti dimezzati | media | 90 | 62 | costante combinata; costante di equilibrio |
+| `pc19-quoziente` | quoziente di reazione | base | 90 | 63 | quoziente di reazione; miscela di reazione |
+| `pc19-verso-destra` | verso di una reazione | base | 70 | 1040 | quoziente di reazione; condizione di equilibrio |
+| `pc19-verso-sinistra` | verso di una reazione | base | 70 | 1040 | quoziente di reazione; condizione di equilibrio |
+| `pc19-tabella` | tabella delle quantità | alta | 140 | 45 | tabella delle quantità; grado di avanzamento |
+| `pc19-approssimazione` | approssimazione dei termini piccoli | media | 110 | 285 | approssimazione dei termini piccoli |
+| `pc19-gibbs` | energia di Gibbs standard e costante | alta | 120 | 285 | energia di Gibbs standard di reazione; stato standard |
+| `pc19-gibbs-q` | energia di Gibbs di una miscela | alta | 130 | 540 | energia di Gibbs standard di reazione; condizione di equilibrio |
+| `pc19-attivita` | attività e stato standard | alta | 80 | 80 | attività; stato standard |
+| `pc19-resa` | resa all’equilibrio | media | 90 | 24 | resa all'equilibrio; conversione |
+| `pc19-dissociazione` | costante di dissociazione | media | 110 | 111 | costante di dissociazione |
+| `pc19-ksp` | prodotto di solubilità | media | 100 | 20 | prodotto di solubilità |
+| `pc19-grandezza` | costante di equilibrio | base | 70 | 34 | costante di equilibrio; equilibrio chimico |
+| `pc19-avanzamento` | grado di avanzamento | media | 90 | 262 | grado di avanzamento; tabella delle quantità |
+| `pc19-ordini` | ordini di grandezza | alta | 100 | 38 | energia di Gibbs standard di reazione; costante di equilibrio |
+
+Difficoltà: 6 base, 9 media, 6 alta.
 
 ## math-a
 

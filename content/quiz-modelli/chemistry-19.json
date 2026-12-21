@@ -1,0 +1,1230 @@
+{
+ "schemaVersion": 1,
+ "unit": "chemistry-19",
+ "planet": 68,
+ "discipline": "Chimica",
+ "livello": "base",
+ "title": "Equilibrio chimico · modelli parametrici",
+ "nota": "Ogni modello dichiara i parametri, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente e la formula di ciascun distrattore. Un seme estrae un quesito concreto.",
+ "templates": [
+  {
+   "id": "pc19-dinamico",
+   "topic": "equilibrio dinamico",
+   "concepts": [
+    "equilibrio dinamico",
+    "velocità diretta e inversa",
+    "reazione reversibile"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "t",
+     "from": 20,
+     "to": 400,
+     "step": 20
+    },
+    {
+     "name": "ctx",
+     "from": 1,
+     "to": 2
+    }
+   ],
+   "guards": [
+    "abs(t)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Una reazione reversibile in un recipiente chiuso a \\({{t}}\\ ^\\circ\\mathrm{C}\\) (esempio \\({{ctx}}\\)) ha raggiunto l’equilibrio: le concentrazioni restano costanti. Che cosa accade a livello molecolare?",
+   "explanation": "L’equilibrio è dinamico: reazione diretta e inversa continuano ad avvenire, con la stessa velocità, e le concentrazioni smettono di cambiare.",
+   "choices": [
+    {
+     "text": "reazione diretta e inversa continuano, con la stessa velocità",
+     "correct": true
+    },
+    {
+     "text": "entrambe le reazioni si fermano",
+     "why": "Le reazioni continuano; si compensano."
+    },
+    {
+     "text": "la reazione diretta si ferma e prosegue soltanto quella inversa",
+     "why": "Le concentrazioni cambierebbero."
+    },
+    {
+     "text": "i reagenti sono esauriti",
+     "why": "All’equilibrio possono restare reagenti in quantità rilevante."
+    },
+    {
+     "text": "le concentrazioni di reagenti e prodotti sono uguali",
+     "why": "All’equilibrio le concentrazioni sono costanti, e in generale diverse."
+    }
+   ]
+  },
+  {
+   "id": "pc19-kc",
+   "topic": "costante in concentrazione",
+   "concepts": [
+    "legge dell'azione di massa",
+    "costante in concentrazione"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "a",
+     "from": 0.05,
+     "to": 0.9,
+     "step": 0.05
+    },
+    {
+     "name": "b",
+     "from": 0.05,
+     "to": 0.9,
+     "step": 0.05
+    },
+    {
+     "name": "c",
+     "from": 0.05,
+     "to": 0.9,
+     "step": 0.05
+    }
+   ],
+   "guards": [
+    "abs(a-b)"
+   ],
+   "answer": "c*c/(a*b)",
+   "check": "risposta*a*b-c*c",
+   "prompt": "All’equilibrio della reazione \\(\\mathrm A+\\mathrm B\\rightleftharpoons2\\,\\mathrm C\\) le concentrazioni sono \\([\\mathrm A]={{a}}\\), \\([\\mathrm B]={{b}}\\) e \\([\\mathrm C]={{c}}\\ \\mathrm M\\). Quanto vale \\(K_c\\)?",
+   "explanation": "Per la legge dell’azione di massa i prodotti stanno al numeratore e i reagenti al denominatore, ciascuno elevato al suo coefficiente: \\(K_c={{c}}^2/({{a}}\\cdot{{b}})\\simeq{{risposta/pow(10,floor(log10(risposta)))|2}}\\cdot10^{{{floor(log10(risposta))}}}\\).",
+   "format": "\\({{valore/pow(10,floor(log10(valore)))|2}}\\cdot10^{{{floor(log10(valore))}}}\\)",
+   "distractors": [
+    {
+     "value": "c/(a*b)",
+     "why": "La concentrazione di C va elevata al suo coefficiente, due."
+    },
+    {
+     "value": "a*b/(c*c)",
+     "why": "Il rapporto è rovesciato: i prodotti stanno al numeratore."
+    },
+    {
+     "value": "2*c/(a+b)",
+     "why": "Le concentrazioni si moltiplicano, elevate ai coefficienti."
+    },
+    {
+     "value": "c*c/(a+b)",
+     "why": "Al denominatore le concentrazioni dei reagenti si moltiplicano."
+    }
+   ]
+  },
+  {
+   "id": "pc19-eterogeneo",
+   "topic": "equilibrio eterogeneo",
+   "concepts": [
+    "equilibrio eterogeneo"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "p",
+     "from": 0.1,
+     "to": 2.0,
+     "step": 0.05
+    },
+    {
+     "name": "ms",
+     "from": 5,
+     "to": 100,
+     "step": 5
+    }
+   ],
+   "guards": [
+    "abs(p)"
+   ],
+   "answer": "p",
+   "check": "risposta-p",
+   "prompt": "In un recipiente chiuso il carbonato di calcio, \\({{ms}}\\ \\mathrm g\\), è in equilibrio con l’ossido di calcio e l’anidride carbonica: \\(\\mathrm{CaCO_3(s)}\\rightleftharpoons\\mathrm{CaO(s)}+\\mathrm{CO_2(g)}\\). La pressione dell’anidride carbonica vale \\({{p}}\\ \\mathrm{bar}\\). Quanto vale \\(K_p\\)?",
+   "explanation": "I solidi puri restano fuori dall’espressione della costante: \\(K_p=p_{\\mathrm{CO_2}}={{risposta}}\\).",
+   "format": "\\({{valore|3}}\\)",
+   "distractors": [
+    {
+     "value": "p*ms",
+     "why": "I solidi puri restano fuori dalla costante, e la loro massa è irrilevante."
+    },
+    {
+     "value": "1/p",
+     "why": "L’anidride carbonica è un prodotto e sta al numeratore."
+    },
+    {
+     "value": "p*p",
+     "why": "Il coefficiente dell’anidride carbonica è uno."
+    },
+    {
+     "value": "sqrt(p)",
+     "why": "Il coefficiente dell’anidride carbonica è uno: la costante è la sua pressione."
+    }
+   ]
+  },
+  {
+   "id": "pc19-kp",
+   "topic": "costante in pressione",
+   "concepts": [
+    "costante in pressione"
+   ],
+   "difficulty": "alta",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "km",
+     "values": [
+      1.0,
+      1.2,
+      1.5,
+      2.0,
+      2.5,
+      3.0,
+      4.0,
+      5.0,
+      6.0,
+      8.0
+     ]
+    },
+    {
+     "name": "ke",
+     "from": -4,
+     "to": 3
+    },
+    {
+     "name": "dn",
+     "values": [
+      -2,
+      -1,
+      1,
+      2
+     ]
+    },
+    {
+     "name": "T",
+     "from": 300,
+     "to": 800,
+     "step": 50
+    }
+   ],
+   "guards": [
+    "abs(dn)"
+   ],
+   "answer": "km*pow(10,ke)*pow(0.08314*T,dn)",
+   "check": "risposta/(km*pow(10,ke)*pow(0.08314*T,dn))-1",
+   "prompt": "Una reazione fra gas ha \\(K_c={{km}}\\cdot10^{{{ke}}}\\) a \\({{T}}\\ \\mathrm K\\), e le moli di gas cambiano di \\(\\Delta n={{dn}}\\). Quanto vale \\(K_p\\), con \\(R=0{,}08314\\ \\mathrm{L\\,bar/(mol\\,K)}\\)?",
+   "explanation": "Per i gas ideali \\(K_p=K_c(RT)^{\\Delta n}\\), con \\(RT={{0.08314*T|2}}\\): \\(K_p\\simeq{{risposta/pow(10,floor(log10(risposta)))|2}}\\cdot10^{{{floor(log10(risposta))}}}\\).",
+   "format": "\\({{valore/pow(10,floor(log10(valore)))|2}}\\cdot10^{{{floor(log10(valore))}}}\\)",
+   "distractors": [
+    {
+     "value": "km*pow(10,ke)*pow(0.08314*T,-dn)",
+     "why": "L’esponente è \\(\\Delta n\\), con il suo segno."
+    },
+    {
+     "value": "km*pow(10,ke)",
+     "why": "Le due costanti coincidono soltanto se \\(\\Delta n=0\\)."
+    },
+    {
+     "value": "km*pow(10,ke)*pow(8.314*T,dn)",
+     "why": "Con concentrazioni in mol/L e pressioni in bar si usa \\(R=0{,}08314\\)."
+    },
+    {
+     "value": "km*pow(10,ke)*0.08314*T*dn",
+     "why": "Il fattore \\(RT\\) va elevato a \\(\\Delta n\\)."
+    }
+   ]
+  },
+  {
+   "id": "pc19-somma",
+   "topic": "costante combinata",
+   "concepts": [
+    "costante combinata"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "k1",
+     "values": [
+      1.0,
+      1.2,
+      1.5,
+      2.0,
+      2.5,
+      3.0,
+      4.0,
+      5.0,
+      6.0,
+      8.0
+     ]
+    },
+    {
+     "name": "e1",
+     "from": -8,
+     "to": 8
+    },
+    {
+     "name": "k2",
+     "values": [
+      1.0,
+      1.2,
+      1.5,
+      2.0,
+      2.5,
+      3.0,
+      4.0,
+      5.0,
+      6.0,
+      8.0
+     ]
+    },
+    {
+     "name": "e2",
+     "from": -8,
+     "to": 8
+    }
+   ],
+   "guards": [
+    "abs(e1+e2)+abs(k1-k2)"
+   ],
+   "answer": "k1*pow(10,e1)*k2*pow(10,e2)",
+   "check": "risposta/(k1*pow(10,e1)*k2*pow(10,e2))-1",
+   "prompt": "Due reazioni hanno costanti \\(K_1={{k1}}\\cdot10^{{{e1}}}\\) e \\(K_2={{k2}}\\cdot10^{{{e2}}}\\). Quanto vale la costante della reazione che si ottiene sommandole?",
+   "explanation": "Sommando le equazioni le costanti si moltiplicano: \\(K_3=K_1K_2\\simeq{{risposta/pow(10,floor(log10(risposta)))|2}}\\cdot10^{{{floor(log10(risposta))}}}\\).",
+   "format": "\\({{valore/pow(10,floor(log10(valore)))|2}}\\cdot10^{{{floor(log10(valore))}}}\\)",
+   "distractors": [
+    {
+     "value": "k1*pow(10,e1)+k2*pow(10,e2)",
+     "why": "Le costanti si moltiplicano."
+    },
+    {
+     "value": "k1*pow(10,e1)/(k2*pow(10,e2))",
+     "why": "Sommando le equazioni le costanti si moltiplicano."
+    },
+    {
+     "value": "k2*pow(10,e2)/(k1*pow(10,e1))",
+     "why": "Sommando le equazioni le costanti si moltiplicano."
+    },
+    {
+     "value": "sqrt(k1*pow(10,e1)*k2*pow(10,e2))",
+     "why": "La radice serve quando si dimezzano i coefficienti."
+    }
+   ]
+  },
+  {
+   "id": "pc19-inversa",
+   "topic": "costante della reazione inversa",
+   "concepts": [
+    "costante combinata",
+    "costante di equilibrio"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "km",
+     "values": [
+      1.0,
+      1.2,
+      1.5,
+      2.0,
+      2.5,
+      3.0,
+      4.0,
+      5.0,
+      6.0,
+      8.0
+     ]
+    },
+    {
+     "name": "ke",
+     "from": -10,
+     "to": 10
+    }
+   ],
+   "guards": [
+    "abs(ke)+abs(km-1)"
+   ],
+   "answer": "1/(km*pow(10,ke))",
+   "check": "risposta*km*pow(10,ke)-1",
+   "prompt": "Una reazione ha costante \\(K={{km}}\\cdot10^{{{ke}}}\\). Quanto vale la costante della reazione inversa?",
+   "explanation": "Invertendo l’equazione reagenti e prodotti si scambiano, e la costante diventa il reciproco: \\(1/K\\simeq{{risposta/pow(10,floor(log10(risposta)))|2}}\\cdot10^{{{floor(log10(risposta))}}}\\).",
+   "format": "\\({{valore/pow(10,floor(log10(valore)))|2}}\\cdot10^{{{floor(log10(valore))}}}\\)",
+   "distractors": [
+    {
+     "value": "km*pow(10,ke)",
+     "why": "Invertendo l’equazione cambia anche la costante."
+    },
+    {
+     "value": "sqrt(km*pow(10,ke))",
+     "why": "La radice serve quando si dimezzano i coefficienti."
+    },
+    {
+     "value": "km*pow(10,ke)*km*pow(10,ke)",
+     "why": "Il quadrato serve quando si raddoppiano i coefficienti."
+    },
+    {
+     "value": "1/sqrt(km*pow(10,ke))",
+     "why": "Per la reazione inversa basta il reciproco."
+    }
+   ]
+  },
+  {
+   "id": "pc19-dimezzata",
+   "topic": "costante con i coefficienti dimezzati",
+   "concepts": [
+    "costante combinata",
+    "costante di equilibrio"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "km",
+     "values": [
+      1.0,
+      4.0,
+      9.0,
+      1.6,
+      2.5,
+      6.4,
+      3.6,
+      4.9
+     ]
+    },
+    {
+     "name": "ke",
+     "from": -10,
+     "to": 10
+    }
+   ],
+   "guards": [
+    "1-abs(ke-2*round(ke/2))",
+    "abs(ke)+abs(km-1)"
+   ],
+   "answer": "sqrt(km*pow(10,ke))",
+   "check": "risposta*risposta/(km*pow(10,ke))-1",
+   "prompt": "Una reazione ha costante \\(K={{km}}\\cdot10^{{{ke}}}\\). Quanto vale la costante della stessa reazione scritta con tutti i coefficienti dimezzati?",
+   "explanation": "Dimezzando i coefficienti ogni concentrazione compare con esponente dimezzato, e la costante diventa la radice quadrata: \\(\\sqrt K\\simeq{{risposta/pow(10,floor(log10(risposta)))|2}}\\cdot10^{{{floor(log10(risposta))}}}\\).",
+   "format": "\\({{valore/pow(10,floor(log10(valore)))|2}}\\cdot10^{{{floor(log10(valore))}}}\\)",
+   "distractors": [
+    {
+     "value": "km*pow(10,ke)/2",
+     "why": "Gli esponenti si dimezzano: si prende la radice, invece di dividere per due."
+    },
+    {
+     "value": "1/(km*pow(10,ke))",
+     "why": "Il reciproco serve per la reazione inversa."
+    },
+    {
+     "value": "km*pow(10,ke)*km*pow(10,ke)",
+     "why": "Il quadrato serve quando si raddoppiano i coefficienti."
+    },
+    {
+     "value": "km*pow(10,ke)",
+     "why": "Cambiando i coefficienti cambia anche la costante."
+    }
+   ]
+  },
+  {
+   "id": "pc19-quoziente",
+   "topic": "quoziente di reazione",
+   "concepts": [
+    "quoziente di reazione",
+    "miscela di reazione"
+   ],
+   "difficulty": "base",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "a",
+     "from": 0.2,
+     "to": 2.0,
+     "step": 0.2
+    },
+    {
+     "name": "e",
+     "from": 0.2,
+     "to": 2.0,
+     "step": 0.2
+    }
+   ],
+   "guards": [
+    "abs(a-e)"
+   ],
+   "answer": "e*e/(a*a)",
+   "check": "risposta*a*a-e*e",
+   "prompt": "Una miscela di esterificazione, \\(\\text{acido}+\\text{alcol}\\rightleftharpoons\\text{estere}+\\text{acqua}\\), contiene \\({{a}}\\ \\mathrm{mol}\\) di acido e \\({{a}}\\) di alcol, \\({{e}}\\ \\mathrm{mol}\\) di estere e \\({{e}}\\) di acqua nello stesso volume. Quanto vale il quoziente di reazione?",
+   "explanation": "Il volume si semplifica: \\(Q={{e}}^2/{{a}}^2\\simeq{{risposta|2}}\\). Con \\(K=4\\) la miscela evolve verso destra se \\(Q<4\\), verso sinistra se \\(Q>4\\).",
+   "format": "\\({{valore|2}}\\)",
+   "distractors": [
+    {
+     "value": "a*a/(e*e)",
+     "why": "I prodotti stanno al numeratore."
+    },
+    {
+     "value": "e/a",
+     "why": "Ogni concentrazione compare con il suo coefficiente, e i prodotti sono due."
+    },
+    {
+     "value": "e*e/a",
+     "why": "Al denominatore vanno entrambi i reagenti."
+    },
+    {
+     "value": "e*e",
+     "why": "Anche i reagenti entrano nel quoziente, al denominatore."
+    }
+   ]
+  },
+  {
+   "id": "pc19-verso-destra",
+   "topic": "verso di una reazione",
+   "concepts": [
+    "quoziente di reazione",
+    "condizione di equilibrio"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "km",
+     "values": [
+      1.0,
+      1.2,
+      1.5,
+      2.0,
+      2.5,
+      3.0,
+      4.0,
+      5.0,
+      6.0,
+      8.0
+     ]
+    },
+    {
+     "name": "ke",
+     "from": -6,
+     "to": 6
+    },
+    {
+     "name": "f",
+     "from": 2,
+     "to": 9
+    }
+   ],
+   "guards": [
+    "abs(f)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Una reazione ha \\(K={{km}}\\cdot10^{{{ke}}}\\). In una miscela il quoziente vale \\(Q={{km}}\\cdot10^{{{ke}}}/{{f}}\\). Che cosa accade?",
+   "explanation": "Con \\(Q<K\\) i prodotti sono troppo pochi rispetto all’equilibrio: la reazione procede verso destra finché \\(Q\\) cresce fino a \\(K\\).",
+   "choices": [
+    {
+     "text": "la reazione procede verso destra, formando prodotti",
+     "correct": true
+    },
+    {
+     "text": "la reazione procede verso sinistra, consumando prodotti",
+     "why": "Accade quando \\(Q>K\\)."
+    },
+    {
+     "text": "la miscela è già all’equilibrio",
+     "why": "All’equilibrio \\(Q=K\\)."
+    },
+    {
+     "text": "la reazione si ferma, perché \\(Q\\) è piccolo",
+     "why": "Una miscela lontana dall’equilibrio evolve."
+    },
+    {
+     "text": "la costante \\(K\\) diminuisce fino a \\(Q\\)",
+     "why": "A temperatura costante \\(K\\) resta la stessa: cambia \\(Q\\)."
+    }
+   ]
+  },
+  {
+   "id": "pc19-verso-sinistra",
+   "topic": "verso di una reazione",
+   "concepts": [
+    "quoziente di reazione",
+    "condizione di equilibrio"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "km",
+     "values": [
+      1.0,
+      1.2,
+      1.5,
+      2.0,
+      2.5,
+      3.0,
+      4.0,
+      5.0,
+      6.0,
+      8.0
+     ]
+    },
+    {
+     "name": "ke",
+     "from": -6,
+     "to": 6
+    },
+    {
+     "name": "f",
+     "from": 2,
+     "to": 9
+    }
+   ],
+   "guards": [
+    "abs(f)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Una reazione ha \\(K={{km}}\\cdot10^{{{ke}}}\\). In una miscela il quoziente vale \\(Q={{f}}\\cdot{{km}}\\cdot10^{{{ke}}}\\). Che cosa accade?",
+   "explanation": "Con \\(Q>K\\) i prodotti sono troppi: la reazione procede verso sinistra finché \\(Q\\) scende fino a \\(K\\).",
+   "choices": [
+    {
+     "text": "la reazione procede verso sinistra, consumando prodotti",
+     "correct": true
+    },
+    {
+     "text": "la reazione procede verso destra, formando prodotti",
+     "why": "Accade quando \\(Q<K\\)."
+    },
+    {
+     "text": "la miscela è già all’equilibrio",
+     "why": "All’equilibrio \\(Q=K\\)."
+    },
+    {
+     "text": "la reazione si ferma, perché \\(Q\\) è grande",
+     "why": "Una miscela lontana dall’equilibrio evolve."
+    },
+    {
+     "text": "la costante \\(K\\) cresce fino a \\(Q\\)",
+     "why": "A temperatura costante \\(K\\) resta la stessa: cambia \\(Q\\)."
+    }
+   ]
+  },
+  {
+   "id": "pc19-tabella",
+   "topic": "tabella delle quantità",
+   "concepts": [
+    "tabella delle quantità",
+    "grado di avanzamento"
+   ],
+   "difficulty": "alta",
+   "seconds": 140,
+   "vars": [
+    {
+     "name": "K",
+     "values": [
+      0.001,
+      0.002,
+      0.005,
+      0.006,
+      0.01,
+      0.02,
+      0.05,
+      0.1
+     ]
+    },
+    {
+     "name": "c0",
+     "values": [
+      0.02,
+      0.04,
+      0.05,
+      0.1,
+      0.2,
+      0.5
+     ]
+    }
+   ],
+   "guards": [
+    "abs(K)"
+   ],
+   "answer": "2*(-K+sqrt(K*K+16*K*c0))/8",
+   "check": "risposta-2*(-K+sqrt(K*K+16*K*c0))/8",
+   "prompt": "In un recipiente si introduce \\(\\mathrm{N_2O_4}\\) alla concentrazione di \\({{c0}}\\ \\mathrm M\\), che si dissocia secondo \\(\\mathrm{N_2O_4}\\rightleftharpoons2\\,\\mathrm{NO_2}\\) con \\(K_c={{K}}\\). Quale concentrazione di \\(\\mathrm{NO_2}\\) si ha all’equilibrio?",
+   "explanation": "Con la tabella, \\([\\mathrm{N_2O_4}]={{c0}}-x\\) e \\([\\mathrm{NO_2}]=2x\\); da \\((2x)^2/({{c0}}-x)={{K}}\\) si ricava \\(4x^2+{{K}}x-{{K*c0}}=0\\), con \\(x\\simeq{{(-K+sqrt(K*K+16*K*c0))/8/pow(10,floor(log10((-K+sqrt(K*K+16*K*c0))/8)))|2}}\\cdot10^{{{floor(log10((-K+sqrt(K*K+16*K*c0))/8))}}}\\). Quindi \\([\\mathrm{NO_2}]\\simeq{{risposta/pow(10,floor(log10(risposta)))|2}}\\cdot10^{{{floor(log10(risposta))}}}\\ \\mathrm M\\).",
+   "format": "\\({{valore/pow(10,floor(log10(valore)))|2}}\\cdot10^{{{floor(log10(valore))}}}\\ \\mathrm{M}\\)",
+   "distractors": [
+    {
+     "value": "(-K+sqrt(K*K+16*K*c0))/8",
+     "why": "Quella è \\(x\\); la concentrazione di \\(\\mathrm{NO_2}\\) è \\(2x\\)."
+    },
+    {
+     "value": "sqrt(K*c0)",
+     "why": "Il coefficiente due di \\(\\mathrm{NO_2}\\) va nella tabella: \\((2x)^2\\)."
+    },
+    {
+     "value": "K*c0",
+     "why": "Va risolta l’equazione di secondo grado."
+    },
+    {
+     "value": "c0-(-K+sqrt(K*K+16*K*c0))/8",
+     "why": "Quella è la concentrazione di \\(\\mathrm{N_2O_4}\\) rimasta."
+    }
+   ]
+  },
+  {
+   "id": "pc19-approssimazione",
+   "topic": "approssimazione dei termini piccoli",
+   "concepts": [
+    "approssimazione dei termini piccoli"
+   ],
+   "difficulty": "media",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "km",
+     "values": [
+      1.0,
+      1.2,
+      1.5,
+      2.0,
+      2.5,
+      3.0,
+      4.0,
+      5.0,
+      6.0,
+      8.0
+     ]
+    },
+    {
+     "name": "ke",
+     "from": -10,
+     "to": -5
+    },
+    {
+     "name": "c0",
+     "values": [
+      0.01,
+      0.05,
+      0.1,
+      0.2,
+      0.5,
+      1.0
+     ]
+    }
+   ],
+   "guards": [
+    "abs(c0)"
+   ],
+   "answer": "sqrt(km*pow(10,ke)*c0)",
+   "check": "risposta*risposta/(km*pow(10,ke)*c0)-1",
+   "prompt": "Una sostanza A si dissocia secondo \\(\\mathrm A\\rightleftharpoons\\mathrm B+\\mathrm C\\) con \\(K_c={{km}}\\cdot10^{{{ke}}}\\). Partendo da A \\({{c0}}\\ \\mathrm M\\), quanto vale \\([\\mathrm B]\\) all’equilibrio, trascurando \\(x\\) rispetto a \\({{c0}}\\)?",
+   "explanation": "Con \\(x\\) piccolo \\(x^2/({{c0}}-x)\\simeq x^2/{{c0}}=K_c\\), e \\(x=\\sqrt{K_c\\cdot{{c0}}}\\simeq{{risposta/pow(10,floor(log10(risposta)))|2}}\\cdot10^{{{floor(log10(risposta))}}}\\ \\mathrm M\\), molto meno del \\(5\\%\\) di \\({{c0}}\\): l’approssimazione regge.",
+   "format": "\\({{valore/pow(10,floor(log10(valore)))|2}}\\cdot10^{{{floor(log10(valore))}}}\\ \\mathrm{M}\\)",
+   "distractors": [
+    {
+     "value": "km*pow(10,ke)*c0",
+     "why": "Va estratta la radice: \\(x^2=K_c c_0\\)."
+    },
+    {
+     "value": "sqrt(km*pow(10,ke))",
+     "why": "Manca la concentrazione iniziale."
+    },
+    {
+     "value": "sqrt(km*pow(10,ke)/c0)",
+     "why": "Si moltiplica per la concentrazione iniziale."
+    },
+    {
+     "value": "km*pow(10,ke)/c0",
+     "why": "Va estratta la radice di \\(K_c c_0\\)."
+    }
+   ]
+  },
+  {
+   "id": "pc19-gibbs",
+   "topic": "energia di Gibbs standard e costante",
+   "concepts": [
+    "energia di Gibbs standard di reazione",
+    "stato standard"
+   ],
+   "difficulty": "alta",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "dG",
+     "from": -60,
+     "to": 60,
+     "step": 2
+    },
+    {
+     "name": "T",
+     "from": 280,
+     "to": 400,
+     "step": 20
+    }
+   ],
+   "guards": [
+    "abs(dG)"
+   ],
+   "answer": "exp(-dG*1000/(8.314*T))",
+   "check": "risposta/exp(-dG*1000/(8.314*T))-1",
+   "prompt": "Una reazione ha \\(\\Delta G^\\circ={{dG}}\\ \\mathrm{kJ/mol}\\) a \\({{T}}\\ \\mathrm K\\). Quanto vale la sua costante di equilibrio, con \\(K=e^{-\\Delta G^\\circ/(RT)}\\)?",
+   "explanation": "Con \\(\\Delta G^\\circ\\) in joule, \\(-\\Delta G^\\circ/(RT)\\simeq{{-dG*1000/(8.314*T)|2}}\\), e \\(K\\simeq{{risposta/pow(10,floor(log10(risposta)))|2}}\\cdot10^{{{floor(log10(risposta))}}}\\).",
+   "avanzato": true,
+   "format": "\\({{valore/pow(10,floor(log10(valore)))|2}}\\cdot10^{{{floor(log10(valore))}}}\\)",
+   "distractors": [
+    {
+     "value": "exp(dG*1000/(8.314*T))",
+     "why": "Il segno meno conta: un \\(\\Delta G^\\circ\\) negativo dà \\(K>1\\)."
+    },
+    {
+     "value": "exp(-dG/(8.314*T))",
+     "why": "L’energia va in joule alla mole."
+    },
+    {
+     "value": "pow(10,-dG*1000/(8.314*T))",
+     "why": "La relazione usa l’esponenziale in base e."
+    },
+    {
+     "value": "exp(-dG*1000/(8.314*(T-273.15)))",
+     "why": "La temperatura va in kelvin."
+    }
+   ]
+  },
+  {
+   "id": "pc19-gibbs-q",
+   "topic": "energia di Gibbs di una miscela",
+   "concepts": [
+    "energia di Gibbs standard di reazione",
+    "condizione di equilibrio"
+   ],
+   "difficulty": "alta",
+   "seconds": 130,
+   "vars": [
+    {
+     "name": "dG0",
+     "from": -30,
+     "to": 30,
+     "step": 1
+    },
+    {
+     "name": "Q",
+     "values": [
+      0.001,
+      0.01,
+      0.05,
+      0.1,
+      0.5,
+      2,
+      5,
+      10,
+      100
+     ]
+    }
+   ],
+   "guards": [
+    "abs(dG0+2.479*ln(Q))*10"
+   ],
+   "answer": "dG0+2.479*ln(Q)",
+   "check": "risposta-dG0-2.479*ln(Q)",
+   "prompt": "A \\(25\\ ^\\circ\\mathrm{C}\\), dove \\(RT=2{,}479\\ \\mathrm{kJ/mol}\\), una reazione ha \\(\\Delta G^\\circ={{dG0}}\\ \\mathrm{kJ/mol}\\). Una miscela ha quoziente \\(Q={{Q}}\\). Quanto vale \\(\\Delta G\\) per quella miscela?",
+   "explanation": "Con \\(\\Delta G=\\Delta G^\\circ+RT\\ln Q={{dG0}}+2{,}479\\ln{{Q}}\\simeq{{risposta|2}}\\ \\mathrm{kJ/mol}\\). Se è negativo la miscela evolve verso destra.",
+   "avanzato": true,
+   "format": "\\({{valore|2}}\\ \\mathrm{kJ/mol}\\)",
+   "distractors": [
+    {
+     "value": "dG0-2.479*ln(Q)",
+     "why": "Il termine si somma: \\(\\Delta G^\\circ+RT\\ln Q\\)."
+    },
+    {
+     "value": "dG0",
+     "why": "Quello è il valore nelle condizioni standard, con \\(Q=1\\)."
+    },
+    {
+     "value": "dG0+2.479*log10(Q)",
+     "why": "Nella relazione compare il logaritmo naturale."
+    },
+    {
+     "value": "2.479*ln(Q)",
+     "why": "Manca \\(\\Delta G^\\circ\\)."
+    }
+   ]
+  },
+  {
+   "id": "pc19-attivita",
+   "topic": "attività e stato standard",
+   "concepts": [
+    "attività",
+    "stato standard"
+   ],
+   "difficulty": "alta",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "c",
+     "from": 0.05,
+     "to": 2.0,
+     "step": 0.05
+    },
+    {
+     "name": "ctx",
+     "from": 1,
+     "to": 2
+    }
+   ],
+   "guards": [
+    "abs(c)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Nella costante termodinamica un soluto ideale in soluzione \\({{c}}\\ \\mathrm M\\) (esempio \\({{ctx}}\\)) compare con la sua attività. Quanto vale?",
+   "explanation": "Per un soluto ideale l’attività è il rapporto fra la concentrazione e quella dello stato standard, \\(1\\ \\mathrm{mol/L}\\): un numero puro, \\({{c}}\\). Per un gas si usa la pressione divisa per \\(1\\ \\mathrm{bar}\\); per solidi e liquidi puri l’attività vale uno.",
+   "avanzato": true,
+   "choices": [
+    {
+     "text": "\\({{c}}\\), senza unità di misura",
+     "correct": true
+    },
+    {
+     "text": "\\({{c}}\\ \\mathrm{mol/L}\\), con le unità della concentrazione",
+     "why": "L’attività è un rapporto, e quindi un numero puro."
+    },
+    {
+     "text": "\\(1\\), come per i solidi puri",
+     "why": "L’attività uno spetta ai solidi e ai liquidi puri."
+    },
+    {
+     "text": "\\({{c/55.5|3}}\\), la frazione rispetto all’acqua",
+     "why": "Lo stato standard di un soluto è la concentrazione di 1 mol/L."
+    },
+    {
+     "text": "\\({{c*0.08314*298.15|2}}\\), come una pressione",
+     "why": "Quella conversione riguarda i gas."
+    }
+   ]
+  },
+  {
+   "id": "pc19-resa",
+   "topic": "resa all’equilibrio",
+   "concepts": [
+    "resa all'equilibrio",
+    "conversione"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "K",
+     "values": [
+      0.05,
+      0.1,
+      0.2,
+      0.25,
+      0.4,
+      0.5,
+      0.6,
+      0.75,
+      0.8
+     ]
+    },
+    {
+     "name": "ctx",
+     "from": 1,
+     "to": 3
+    }
+   ],
+   "guards": [
+    "abs(K)"
+   ],
+   "answer": "K/(1+K)*100",
+   "check": "risposta*(1+K)-K*100",
+   "prompt": "Per l’isomerizzazione \\(\\mathrm A\\rightleftharpoons\\mathrm B\\) (esempio \\({{ctx}}\\)) la costante vale \\(K={{K}}\\). Quale frazione di A è convertita in B all’equilibrio, partendo da A puro?",
+   "explanation": "All’equilibrio \\([\\mathrm B]/[\\mathrm A]={{K}}\\): la frazione convertita è \\(K/(1+K)\\), il \\({{risposta|1}}\\%\\).",
+   "format": "\\({{valore|1}}\\%\\)",
+   "distractors": [
+    {
+     "value": "100/(1+K)",
+     "why": "Quella è la frazione di A rimasta."
+    },
+    {
+     "value": "K*100",
+     "why": "La costante è il rapporto fra B e A; la frazione convertita è \\(K/(1+K)\\)."
+    },
+    {
+     "value": "50",
+     "why": "Le due sostanze sono in parti uguali soltanto se \\(K=1\\)."
+    },
+    {
+     "value": "100",
+     "why": "Con una costante finita resta sempre un po’ di A."
+    }
+   ]
+  },
+  {
+   "id": "pc19-dissociazione",
+   "topic": "costante di dissociazione",
+   "concepts": [
+    "costante di dissociazione"
+   ],
+   "difficulty": "media",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "c",
+     "values": [
+      0.01,
+      0.02,
+      0.05,
+      0.1,
+      0.2,
+      0.5
+     ]
+    },
+    {
+     "name": "al",
+     "from": 0.5,
+     "to": 9.5,
+     "step": 0.5
+    }
+   ],
+   "guards": [
+    "abs(al)"
+   ],
+   "answer": "c*al/100*c*al/100/(c-c*al/100)",
+   "check": "risposta*(c-c*al/100)-c*al/100*c*al/100",
+   "prompt": "Un acido debole HA in soluzione \\({{c}}\\ \\mathrm M\\) è dissociato al \\({{al}}\\%\\): \\(\\mathrm{HA}\\rightleftharpoons\\mathrm{H^+}+\\mathrm{A^-}\\). Quanto vale la costante di dissociazione?",
+   "explanation": "All’equilibrio \\([\\mathrm{H^+}]=[\\mathrm{A^-}]={{c*al/100}}\\ \\mathrm M\\) e \\([\\mathrm{HA}]={{c-c*al/100}}\\ \\mathrm M\\): \\(K_a\\simeq{{risposta/pow(10,floor(log10(risposta)))|2}}\\cdot10^{{{floor(log10(risposta))}}}\\).",
+   "format": "\\({{valore/pow(10,floor(log10(valore)))|2}}\\cdot10^{{{floor(log10(valore))}}}\\)",
+   "distractors": [
+    {
+     "value": "c*al/100",
+     "why": "Quella è la concentrazione degli ioni."
+    },
+    {
+     "value": "pow(c*al/100,2)*(c-c*al/100)",
+     "why": "HA è il reagente e sta al denominatore."
+    },
+    {
+     "value": "c*al/100/(c-c*al/100)",
+     "why": "Gli ioni sono due, e le loro concentrazioni si moltiplicano."
+    },
+    {
+     "value": "pow(al/100,2)",
+     "why": "La costante contiene le concentrazioni, oltre alla frazione dissociata."
+    }
+   ]
+  },
+  {
+   "id": "pc19-ksp",
+   "topic": "prodotto di solubilità",
+   "concepts": [
+    "prodotto di solubilità"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "sm",
+     "values": [
+      1.0,
+      1.2,
+      1.5,
+      2.0,
+      2.5,
+      3.0,
+      4.0,
+      5.0,
+      6.0,
+      8.0
+     ]
+    },
+    {
+     "name": "se",
+     "from": -5,
+     "to": -2
+    }
+   ],
+   "guards": [
+    "abs(sm)"
+   ],
+   "answer": "sm*pow(10,se)*pow(2*sm*pow(10,se),2)",
+   "check": "risposta/(sm*pow(10,se)*pow(2*sm*pow(10,se),2))-1",
+   "prompt": "Una soluzione satura di un sale \\(\\mathrm{MX_2}\\) contiene \\([\\mathrm{M^{2+}}]={{sm}}\\cdot10^{{{se}}}\\ \\mathrm M\\), e gli ioni vengono soltanto dal sale. Quanto vale il prodotto di solubilità?",
+   "explanation": "L’anione ha concentrazione doppia, \\({{2*sm}}\\cdot10^{{{se}}}\\ \\mathrm M\\): \\(K_\\mathrm{sp}=[\\mathrm{M^{2+}}][\\mathrm{X^-}]^2\\simeq{{risposta/pow(10,floor(log10(risposta)))|2}}\\cdot10^{{{floor(log10(risposta))}}}\\). Il solido resta fuori dall’espressione.",
+   "format": "\\({{valore/pow(10,floor(log10(valore)))|2}}\\cdot10^{{{floor(log10(valore))}}}\\)",
+   "distractors": [
+    {
+     "value": "pow(sm*pow(10,se),3)",
+     "why": "La concentrazione dell’anione è doppia di quella del catione."
+    },
+    {
+     "value": "sm*pow(10,se)*2*sm*pow(10,se)",
+     "why": "L’anione compare al quadrato."
+    },
+    {
+     "value": "pow(sm*pow(10,se),2)",
+     "why": "Il prodotto di solubilità di \\(\\mathrm{MX_2}\\) contiene tre concentrazioni."
+    },
+    {
+     "value": "2*pow(sm*pow(10,se),3)",
+     "why": "L’anione ha concentrazione doppia, che va elevata al quadrato."
+    }
+   ]
+  },
+  {
+   "id": "pc19-grandezza",
+   "topic": "costante di equilibrio",
+   "concepts": [
+    "costante di equilibrio",
+    "equilibrio chimico"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "ke",
+     "from": 10,
+     "to": 90,
+     "step": 5
+    },
+    {
+     "name": "ctx",
+     "from": 1,
+     "to": 2
+    }
+   ],
+   "guards": [
+    "abs(ke)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Una reazione ha costante di equilibrio dell’ordine di \\(10^{{{ke}}}\\) (esempio \\({{ctx}}\\)). Che cosa si trova all’equilibrio?",
+   "explanation": "Una costante molto grande indica che all’equilibrio prevalgono di gran lunga i prodotti: la reazione si può considerare completa. Quanto tempo serve ad arrivarci, la costante non lo dice.",
+   "choices": [
+    {
+     "text": "quasi soltanto prodotti",
+     "correct": true
+    },
+    {
+     "text": "quasi soltanto reagenti",
+     "why": "Accade con costanti molto piccole."
+    },
+    {
+     "text": "reagenti e prodotti in quantità confrontabili",
+     "why": "Accade con costanti fra circa \\(10^{-3}\\) e \\(10^3\\)."
+    },
+    {
+     "text": "niente, perché la reazione è istantanea",
+     "why": "La costante non dice nulla sulla velocità."
+    },
+    {
+     "text": "reagenti e prodotti in parti uguali",
+     "why": "Il valore della costante dice che prevalgono i prodotti."
+    }
+   ]
+  },
+  {
+   "id": "pc19-avanzamento",
+   "topic": "grado di avanzamento",
+   "concepts": [
+    "grado di avanzamento",
+    "tabella delle quantità"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "nA",
+     "from": 2,
+     "to": 10
+    },
+    {
+     "name": "xi",
+     "from": 0.1,
+     "to": 1.9,
+     "step": 0.1
+    },
+    {
+     "name": "a",
+     "values": [
+      1,
+      2,
+      3
+     ]
+    }
+   ],
+   "guards": [
+    "max(0,nA-a*xi)"
+   ],
+   "answer": "nA-a*xi",
+   "check": "risposta-nA+a*xi",
+   "prompt": "Nella reazione \\({{a}}\\,\\mathrm A\\rightleftharpoons\\mathrm B\\) si parte da \\({{nA}}\\ \\mathrm{mol}\\) di A, e all’equilibrio l’avanzamento vale \\(\\xi={{xi}}\\ \\mathrm{mol}\\). Quante moli di A restano?",
+   "explanation": "Ogni sostanza cambia del suo coefficiente per l’avanzamento: \\(n_\\mathrm A={{nA}}-{{a}}\\cdot{{xi}}={{risposta}}\\ \\mathrm{mol}\\).",
+   "format": "\\({{valore}}\\ \\mathrm{mol}\\)",
+   "distractors": [
+    {
+     "value": "nA-xi",
+     "why": "Il coefficiente di A va moltiplicato per l’avanzamento."
+    },
+    {
+     "value": "xi",
+     "why": "Quelle sono le moli di B formate."
+    },
+    {
+     "value": "nA+a*xi",
+     "why": "A è un reagente e si consuma."
+    },
+    {
+     "value": "a*xi",
+     "why": "Quelle sono le moli di A consumate."
+    }
+   ]
+  },
+  {
+   "id": "pc19-ordini",
+   "topic": "ordini di grandezza",
+   "concepts": [
+    "energia di Gibbs standard di reazione",
+    "costante di equilibrio"
+   ],
+   "difficulty": "alta",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "dG",
+     "from": -80,
+     "to": 80,
+     "step": 4
+    }
+   ],
+   "guards": [
+    "abs(dG/5.708-round(dG/5.708))*10"
+   ],
+   "answer": "floor(-dG/5.708)",
+   "check": "risposta-floor(-dG/5.708)",
+   "prompt": "A \\(25\\ ^\\circ\\mathrm{C}\\) ogni \\(5{,}71\\ \\mathrm{kJ/mol}\\) di \\(\\Delta G^\\circ\\) corrispondono a un fattore dieci nella costante. Qual è l’ordine di grandezza di \\(K\\) per \\(\\Delta G^\\circ={{dG}}\\ \\mathrm{kJ/mol}\\)?",
+   "explanation": "Si ha \\(\\log_{10}K=-\\Delta G^\\circ/5{,}71\\simeq{{-dG/5.708|2}}\\), e la costante è dell’ordine di \\(10^{{{risposta}}}\\).",
+   "avanzato": true,
+   "format": "\\(10^{{{valore}}}\\)",
+   "distractors": [
+    {
+     "value": "floor(dG/5.708)",
+     "why": "Il segno conta: un \\(\\Delta G^\\circ\\) negativo dà \\(K>1\\)."
+    },
+    {
+     "value": "floor(-dG/5.708)+1",
+     "why": "Il conto va rifatto con il valore dato."
+    },
+    {
+     "value": "floor(-dG/5.708)-1",
+     "why": "Il conto va rifatto con il valore dato."
+    },
+    {
+     "value": "floor(-dG/2.479)",
+     "why": "Il fattore dieci corrisponde a \\(RT\\ln10=5{,}71\\ \\mathrm{kJ/mol}\\)."
+    }
+   ]
+  }
+ ]
+}
