@@ -115,7 +115,7 @@ m('pb02-sv', 'rapporto superficie e volume', [k('rapporto fra superficie e volum
   format='\\({{valore|2}}\\ \\mathrm{\\mu m^{-1}}\\)',
   distractors=[('3/d', 'Con il diametro il rapporto vale \\(6/d\\); \\(3/r\\) usa il raggio.'),
                ('d/6', 'Il rapporto è inversamente proporzionale al diametro.'),
-               ('6/(d*d)', 'Il rapporto ha le dimensioni dell’inverso di una lunghezza.'),
+               ('4/d', 'Per una sfera di diametro \\(d\\) valgono \\(S=\\pi d^2\\) e \\(V=\\pi d^3/6\\).'),
                ('12/d', 'Con il diametro il rapporto vale \\(6/d\\).')])
 
 m('pb02-cubi', 'tagliare un cubo', [k('rapporto fra superficie e volume')],
@@ -134,7 +134,7 @@ m('pb02-cubi', 'tagliare un cubo', [k('rapporto fra superficie e volume')],
 m('pb02-globulo', 'forme che aumentano la superficie', [k('forme che aumentano la superficie')],
   'media', 110,
   [v('V', 60, 120, 5), v('S', 110, 170, 5)],
-  ['max(0,S-4*pi*pow(3*V/(4*pi),2/3)-5)'],
+  ['max(0,S-4*pi*pow(3*V/(4*pi),2/3)-5)', 'max(0,abs(S/V-S/(4*pi*pow(3*V/(4*pi),2/3)))-0.04)'],
   'S/(4*pi*pow(3*V/(4*pi),2/3))', 'risposta-S/(4*pi*pow(3*V/(4*pi),2/3))',
   'Un globulo rosso ha volume \\({{V}}\\ \\mathrm{\\mu m^3}\\) e superficie \\({{S}}\\ \\mathrm{\\mu m^2}\\). Quante volte la superficie di una sfera con lo stesso volume?',
   'La sfera ha raggio \\((3V/4\\pi)^{1/3}\\) e superficie \\({{4*pi*pow(3*V/(4*pi),2/3)|1}}\\ \\mathrm{\\mu m^2}\\): il disco ne ha \\({{risposta|2}}\\) volte tanta. La forma appiattita moltiplica la superficie a parità di volume.',
@@ -194,7 +194,7 @@ m('pb02-centro', 'limite di dimensione', [k('limite di dimensione'), k('diffusio
   distractors=[('f', 'Il tempo di diffusione cresce con il quadrato della distanza.'),
                ('f*f*f', 'Il cubo riguarda il volume; il tempo segue il quadrato della distanza.'),
                ('2*f', 'Il tempo cresce con il quadrato: raddoppia per una distanza 1,41 volte maggiore.'),
-               ('f*f+1', 'Il tempo cresce esattamente come il quadrato della distanza.')])
+               ('f*f*2', 'Il tempo cresce esattamente come il quadrato della distanza.')])
 
 m('pb02-thiomargarita', 'cellule giganti', [k('cellule giganti')],
   'base', 70,
@@ -220,7 +220,7 @@ m('pb02-genoma', 'dimensione minima di una cellula', [k('dimensione minima')],
   distractors=[('n*1000*650/6.022e23/1.7*1e12/(pi*pow(d/1000,3)/6)', 'Quella è la frazione: in percentuale va moltiplicata per cento.'),
                ('n*1000*650/6.022e23*1e12/(pi*pow(d/1000,3)/6)*100', 'La massa va divisa per la densità per avere il volume.'),
                ('n*1000*650/6.022e23/1.7*1e12/(4/3*pi*pow(d/1000,3))*100', 'Con il diametro il volume della sfera è \\(\\pi d^3/6\\).'),
-               ('n*650/6.022e23/1.7*1e12/(pi*pow(d/1000,3)/6)*100', 'Le migliaia di coppie vanno moltiplicate per mille.')],
+               ('n*1000*330/6.022e23/1.7*1e12/(pi*pow(d/1000,3)/6)*100', 'Una coppia di basi pesa circa \\(650\\ \\mathrm{g/mol}\\), due nucleotidi.')],
   avanzato=True)
 
 m('pb02-risoluzione', 'potere risolutivo', [k('microscopia ottica'), k('potere risolutivo')],

@@ -28,16 +28,16 @@ m('pb04-classi', 'le molecole della vita', [k('elementi della vita')],
 
 m('pb04-condensazione', 'condensazione e idrolisi', [k('elementi della vita'), k('molecole prebiotiche')],
   'media', 90,
-  [v('n', 3, 60)],
+  [v('n', 3, 8), vs('M', [75.07, 89.09, 105.09, 117.15, 131.17])],
   ['abs(n)'],
-  'n*75.07-(n-1)*18.02', 'risposta-(n*75.07-(n-1)*18.02)',
-  'Si uniscono per condensazione \\({{n}}\\) molecole di glicina, \\(M=75{,}07\\ \\mathrm{g/mol}\\), in un’unica catena lineare. Quanto vale la massa molare della catena, con \\(M_{\\mathrm{H_2O}}=18{,}02\\ \\mathrm{g/mol}\\)?',
-  'Ogni legame libera una molecola d’acqua, e in una catena di \\({{n}}\\) unità i legami sono \\({{n-1}}\\): \\({{n}}\\cdot75{,}07-{{n-1}}\\cdot18{,}02\\simeq{{risposta|2}}\\ \\mathrm{g/mol}\\).',
+  'n*M-(n-1)*18.02', 'risposta-(n*M-(n-1)*18.02)',
+  'Si uniscono per condensazione \\({{n}}\\) molecole di un amminoacido con \\(M={{M|2}}\\ \\mathrm{g/mol}\\) in un’unica catena lineare. Quanto vale la massa molare della catena, con \\(M_{\\mathrm{H_2O}}=18{,}02\\ \\mathrm{g/mol}\\)?',
+  'Ogni legame libera una molecola d’acqua, e in una catena di \\({{n}}\\) unità i legami sono \\({{n-1}}\\): \\({{n}}\\cdot{{M|2}}-{{n-1}}\\cdot18{,}02\\simeq{{risposta|2}}\\ \\mathrm{g/mol}\\).',
   format='\\({{valore|2}}\\ \\mathrm{g/mol}\\)',
-  distractors=[('n*75.07', 'La condensazione libera acqua a ogni legame.'),
-               ('n*75.07-n*18.02', 'In una catena lineare i legami sono uno meno delle unità.'),
-               ('n*75.07+(n-1)*18.02', 'L’acqua viene liberata, e la sua massa va sottratta.'),
-               ('n*(75.07-18.02)-18.02', 'Si perdono \\(n-1\\) molecole d’acqua.')])
+  distractors=[('n*M', 'La condensazione libera acqua a ogni legame.'),
+               ('n*M-n*18.02', 'In una catena lineare i legami sono uno meno delle unità.'),
+               ('n*M+(n-1)*18.02', 'L’acqua viene liberata, e la sua massa va sottratta.'),
+               ('n*M-(n-1)*18.02*2', 'Ogni legame libera una sola molecola d’acqua.')])
 
 m('pb04-primordiale', 'nucleosintesi primordiale', [k('nucleosintesi primordiale')],
   'base', 70,
@@ -114,7 +114,7 @@ m('pb04-rapporto', 'confrontare due elementi', [k('abbondanze cosmiche')],
   format='\\({{valore|1}}\\)',
   distractors=[('a/b', 'Le abbondanze sono logaritmi: si confrontano le loro differenze.'),
                ('pow(10,a-b)/10', 'L’esponente è la differenza intera, senza correzioni.'),
-               ('pow(10,b-a)', 'Il rapporto è rovesciato.'),
+               ('pow(10,a/b)', 'Si sottraggono i logaritmi, senza dividerli.'),
                ('exp(a-b)', 'La scala usa il logaritmo decimale.')])
 
 m('pb04-redfield', 'il problema del fosforo', [k('elementi della vita'), k('abbondanze cosmiche')],
@@ -133,14 +133,14 @@ m('pb04-redfield', 'il problema del fosforo', [k('elementi della vita'), k('abbo
 m('pb04-metalli', 'una tonnellata di Sole', [k('abbondanze cosmiche'), k('elementi della vita')],
   'base', 70,
   [v('X', 70.0, 76.0, 0.2), v('Y', 22.0, 28.0, 0.2), v('t', 1, 50)],
-  ['100-X-Y-0.3'],
+  ['max(0,100-X-Y-0.4)'],
   't*1000*(100-X-Y)/100', 'risposta-t*1000*(100-X-Y)/100',
   'Una regione di una stella contiene, in massa, il \\({{X|1}}\\%\\) di idrogeno e il \\({{Y|1}}\\%\\) di elio. Quanti kilogrammi di elementi più pesanti ci sono in \\({{t}}\\ \\mathrm t\\) di gas?',
   'Gli altri elementi sono il \\({{100-X-Y|1}}\\%\\) della massa, cioè \\({{risposta|1}}\\ \\mathrm{kg}\\). Con queste poche percentuali si fanno i pianeti rocciosi e la vita.',
   format='\\({{valore|1}}\\ \\mathrm{kg}\\)',
   distractors=[('t*1000*Y/100', 'Quella è la massa dell’elio.'),
                ('t*1000*(100-X)/100', 'Anche l’elio va escluso.'),
-               ('t*(100-X-Y)/100', 'Una tonnellata vale mille kilogrammi.'),
+               ('t*(100-X-Y)', 'Una tonnellata vale mille kilogrammi.'),
                ('t*1000*(100-X-Y)', 'La percentuale va divisa per cento.')])
 
 m('pb04-velocita', 'il mezzo interstellare', [k('mezzo interstellare')],
@@ -258,8 +258,8 @@ m('pb04-ione', 'reazioni ione-molecola', [k('reazioni ione-molecola')],
   'La frequenza delle reazioni è \\(kn\\), e il tempo medio \\(1/(kn)\\simeq{{1/(kk*1e-9*n)|0}}\\ \\mathrm s\\), cioè \\({{risposta|1}}\\) ore. Senza barriera la reazione è rapida anche a dieci kelvin.',
   format='\\({{valore|1}}\\) ore',
   distractors=[('1/(kk*1e-9*n)/60', 'Un’ora dura 3600 secondi.'),
-               ('kk*1e-9*n*3600', 'Il tempo è l’inverso della frequenza.'),
-               ('1/(kk*1e-9*n)/86400', 'Quello è il tempo in giorni.'),
+               ('1/(kk*1e-9*n)', 'Il risultato in secondi va diviso per 3600.'),
+               ('1/(kk*1e-9)/3600', 'La frequenza dipende anche dalla densità del gas.'),
                ('1/(kk*1e-9*n)/3600*2', 'Il tempo medio è \\(1/(kn)\\), senza fattori.')])
 
 m('pb04-h3', 'la catena dello ione H3+', [k('reazioni ione-molecola')],
@@ -363,7 +363,7 @@ m('pb04-condriti', 'quanta glicina in un frammento', [k('condriti carbonacee')],
   format='\\({{valore|2}}\\ \\mathrm{\\mu mol}\\)',
   distractors=[('g*c/75.07*1000', 'Una parte per milione vale \\(10^{-6}\\).'),
                ('g*c*75.07/1000', 'La massa va divisa per la massa molare.'),
-               ('g*c/75.07/1000', 'Il risultato in moli va moltiplicato per un milione.'),
+               ('g*c/12.011', 'Va usata la massa molare della glicina.'),
                ('g*c/75.07/100', 'Le parti per milione si riferiscono alla massa intera del frammento.')])
 
 m('pb04-censimento', 'il censimento delle molecole', [k('censimento delle molecole interstellari')],
@@ -375,8 +375,8 @@ m('pb04-censimento', 'il censimento delle molecole', [k('censimento delle moleco
   'Mancano \\({{N-350}}\\) molecole; al ritmo di \\({{r}}\\) all’anno servono circa \\({{risposta|1}}\\) anni. Ogni nuova identificazione richiede molte righe alle frequenze previste dal laboratorio.',
   format='\\({{valore|1}}\\) anni',
   distractors=[('N/r', 'Le prime \\(350\\) sono già state scoperte.'),
-               ('(N-350)*r/100', 'Il tempo è il numero mancante diviso per il ritmo.'),
-               ('r/(N-350)*100', 'Il rapporto è rovesciato.'),
+               ('(N+350)/r', 'Le prime 350 molecole sono già state scoperte.'),
+               ('(N-350)*r', 'Il tempo è il numero mancante diviso per il ritmo.'),
                ('(N-350)/r/2', 'Il ritmo è già annuale.')])
 
 print('modelli', len(B.dati['templates']))

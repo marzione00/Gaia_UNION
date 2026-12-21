@@ -204,7 +204,7 @@
     }
    ],
    "guards": [
-    "abs(t)"
+    "max(0,abs(pow(0.5,t/0.717)*100-50)-3)"
    ],
    "answer": "pow(0.5,t/0.717)*100",
    "check": "risposta-pow(0.5,t/0.717)*100",
@@ -213,8 +213,8 @@
    "format": "\\({{valore|1}}\\%\\)",
    "distractors": [
     {
-     "value": "(1-t/0.717/10)*100",
-     "why": "Il decadimento è esponenziale, con un dimezzamento ogni 0,717 milioni di anni."
+     "value": "exp(-t)*100",
+     "why": "Il decadimento procede con un dimezzamento ogni 0,717 milioni di anni."
     },
     {
      "value": "pow(0.5,t)*100",
@@ -225,8 +225,8 @@
      "why": "Quella è la frazione già decaduta."
     },
     {
-     "value": "pow(0.5,0.717/t)*100",
-     "why": "L’esponente è il tempo diviso per il tempo di dimezzamento."
+     "value": "pow(0.5,t/0.717)*50",
+     "why": "Il numero di dimezzamenti è il tempo diviso per 0,717 milioni di anni, senza altri fattori."
     }
    ]
   },
@@ -467,8 +467,8 @@
      "why": "Un percento vale \\(10^{-2}\\)."
     },
     {
-     "value": "f*10/c",
-     "why": "Una parte per milione vale \\(10^{-6}\\)."
+     "value": "c/f",
+     "why": "Il rapporto è rovesciato, e le unità vanno uniformate."
     },
     {
      "value": "f*1e6/c",
@@ -588,7 +588,7 @@
     }
    ],
    "guards": [
-    "abs(r)"
+    "max(0,abs((r*1e-7/0.0111802-1)*1000)-5)"
    ],
    "answer": "(r*1e-7/0.0111802-1)*1000",
    "check": "risposta-(r*1e-7/0.0111802-1)*1000",
@@ -681,7 +681,7 @@
     }
    ],
    "guards": [
-    "abs(V)"
+    "max(0,M*1e4/V-200)*max(0,900-M*1e4/V)*abs(M*1e4/V-500)"
    ],
    "answer": "M*1e13/(V*1e9)",
    "check": "risposta-M*1e13/(V*1e9)",
@@ -694,16 +694,16 @@
      "why": "Un chilometro cubo vale un miliardo di metri cubi."
     },
     {
-     "value": "V*1e9/(M*1e13)",
-     "why": "La densità è massa diviso volume."
+     "value": "M*1e12/(V*1e9)",
+     "why": "La massa vale \\(M\\cdot10^{13}\\ \\mathrm{kg}\\)."
     },
     {
-     "value": "M*1e13/(V*1e9)/1000",
-     "why": "Il risultato è già in kilogrammi per metro cubo."
+     "value": "M*1e13/(4/3*pi*V*1e9)",
+     "why": "Il volume è già dato, e la formula della sfera è superflua."
     },
     {
-     "value": "M*1e13/(V*1e9)*4/3",
-     "why": "Il volume è già dato."
+     "value": "1000-M*1e13/(V*1e9)",
+     "why": "Quella è la differenza dalla densità dell’acqua."
     }
    ]
   },
@@ -919,8 +919,8 @@
      "why": "La nebulosa aveva \\(2\\cdot10^{-5}\\)."
     },
     {
-     "value": "2e-5/(x*1e-4)",
-     "why": "Il rapporto è rovesciato."
+     "value": "x*1e-4/2e-6",
+     "why": "La nebulosa aveva \\(2\\cdot10^{-5}\\)."
     },
     {
      "value": "x*1e-4/1.56e-4",
@@ -1015,8 +1015,8 @@
      "why": "Per la percentuale si moltiplica per cento."
     },
     {
-     "value": "1.4e21/(w/100)/5.97e24",
-     "why": "Il risultato va moltiplicato per cento."
+     "value": "1.4e21/(w/100)/5.97e22*100",
+     "why": "La massa della Terra vale \\(5{,}97\\cdot10^{24}\\ \\mathrm{kg}\\)."
     },
     {
      "value": "5.97e24*(w/100)/1.4e21",
@@ -1041,7 +1041,7 @@
     }
    ],
    "guards": [
-    "abs(q)"
+    "max(0,abs(4.468*q-4.468/ln(2)*ln(1+q))-0.15)"
    ],
    "answer": "4.468/ln(2)*ln(1+q)",
    "check": "risposta-4.468/ln(2)*ln(1+q)",
@@ -1055,8 +1055,8 @@
      "why": "Il prodotto cresce in modo esponenziale, e il tempo dipende dal logaritmo."
     },
     {
-     "value": "4.468/ln(2)*q",
-     "why": "Il tempo dipende dal logaritmo di \\(1+D/N\\)."
+     "value": "ln(1+q)/4.468",
+     "why": "La costante di decadimento vale \\(\\ln2/t_{1/2}\\), e il tempo è \\(\\ln(1+D/N)/\\lambda\\)."
     },
     {
      "value": "4.468*ln(1+q)",
@@ -1102,8 +1102,8 @@
      "why": "Una tonnellata vale un milione di grammi."
     },
     {
-     "value": "F*1e6/5.1e8/365",
-     "why": "Quella è la quantità al giorno."
+     "value": "F*1e6/5.1e8/12",
+     "why": "Quella sarebbe la quantità in un mese."
     },
     {
      "value": "F*1e6/5.1e6",

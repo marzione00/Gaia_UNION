@@ -4,15 +4,15 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 1681 su 95 unità delle 125 con moduli, per una riserva di 10.917.169 quesiti concreti. I concetti coperti sono 1646 dei 1646 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 1681 su 95 unità delle 125 con moduli, per una riserva di 10.906.743 quesiti concreti. I concetti coperti sono 1646 dei 1646 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
-| biology-01 | 26 | 7323 | 25 | 25 | nessuno |
-| biology-02 | 19 | 2691 | 20 | 20 | nessuno |
+| biology-01 | 26 | 7317 | 25 | 25 | nessuno |
+| biology-02 | 19 | 2649 | 20 | 20 | nessuno |
 | biology-03 | 19 | 5373 | 20 | 20 | nessuno |
-| biology-04 | 28 | 81.882 | 20 | 20 | nessuno |
-| biology-05 | 25 | 5265 | 20 | 20 | nessuno |
+| biology-04 | 28 | 72.975 | 20 | 20 | nessuno |
+| biology-05 | 25 | 3794 | 20 | 20 | nessuno |
 | chemistry-01 | 17 | 3893 | 20 | 20 | nessuno |
 | chemistry-02 | 22 | 39.776 | 20 | 20 | nessuno |
 | chemistry-03 | 18 | 1776 | 18 | 18 | nessuno |
@@ -115,12 +115,12 @@ Finora i modelli sono 1681 su 95 unità delle 125 con moduli, per una riserva di
 | `pb01-genoma` | virus giganti e cellula minima | media | 90 | 39 | virus |
 | `pb01-omeostasi` | omeostasi | base | 70 | 25 | omeostasi |
 | `pb01-ordine` | metabolismo e termodinamica | media | 80 | 41 | metabolismo; fonti di energia per la vita |
-| `pb01-arricchimento` | arricchimento degli elementi | media | 90 | 74 | elementi della vita; carbonio |
+| `pb01-arricchimento` | arricchimento degli elementi | media | 90 | 72 | elementi della vita; carbonio |
 | `pb01-legami` | carbonio e silicio | media | 90 | 5262 | carbonio; silicio |
 | `pb01-silicio` | il silicio come alternativa | base | 70 | 21 | silicio |
 | `pb01-solvente` | acqua come solvente | base | 70 | 40 | acqua come solvente; legame a idrogeno |
 | `pb01-vaporizzazione` | calore di vaporizzazione | media | 100 | 40 | legame a idrogeno |
-| `pb01-iceberg` | densità del ghiaccio | media | 90 | 348 | densità del ghiaccio |
+| `pb01-iceberg` | densità del ghiaccio | media | 90 | 350 | densità del ghiaccio |
 | `pb01-titano` | solventi alternativi | base | 70 | 20 | solventi alternativi |
 | `pb01-intervallo` | intervallo di liquido | base | 70 | 426 | solventi alternativi |
 | `pb01-rallentamento` | reazioni al freddo | alta | 110 | 57 | solventi alternativi |
@@ -129,7 +129,7 @@ Finora i modelli sono 1681 su 95 unità delle 125 con moduli, per una riserva di
 | `pb01-ebollizione` | relazione di Clausius-Clapeyron | alta | 120 | 57 | relazione di Clausius-Clapeyron; pressione di vapore |
 | `pb01-bolle` | pressione di vapore | base | 70 | 35 | pressione di vapore |
 | `pb01-profondita` | acqua liquida in profondità | media | 90 | 40 | acqua liquida in profondità |
-| `pb01-attivita` | attività dell’acqua | media | 100 | 172 | attività dell'acqua |
+| `pb01-attivita` | attività dell’acqua | media | 100 | 166 | attività dell'acqua |
 | `pb01-soglia` | soglia di attività dell’acqua | base | 70 | 70 | attività dell'acqua; ambiente abitabile |
 | `pb01-abitato` | abitabile e abitato | base | 70 | 38 | ambiente abitabile; ambiente abitato |
 | `pb01-energia` | fonti di energia per la vita | base | 70 | 29 | fonti di energia per la vita |
@@ -150,7 +150,7 @@ Difficoltà: 16 base, 8 media, 2 alta.
 | `pb02-ecoli` | quanti batteri in una cellula umana | media | 90 | 47 | ordini di grandezza |
 | `pb02-sv` | rapporto superficie e volume | base | 80 | 74 | rapporto fra superficie e volume |
 | `pb02-cubi` | tagliare un cubo | base | 80 | 21 | rapporto fra superficie e volume |
-| `pb02-globulo` | forme che aumentano la superficie | media | 110 | 158 | forme che aumentano la superficie |
+| `pb02-globulo` | forme che aumentano la superficie | media | 110 | 116 | forme che aumentano la superficie |
 | `pb02-diffusione` | tempo di diffusione | media | 90 | 381 | diffusione |
 | `pb02-fick` | legge di Fick | media | 100 | 1124 | legge di Fick |
 | `pb02-krogh` | raggio critico di Krogh | alta | 110 | 51 | raggio critico di Krogh; limite di dimensione |
@@ -194,15 +194,15 @@ Difficoltà: 7 base, 8 media, 4 alta.
 | Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
 |---|---|---|---:|---:|---|
 | `pb04-classi` | le molecole della vita | base | 70 | 39 | elementi della vita |
-| `pb04-condensazione` | condensazione e idrolisi | media | 90 | 58 | elementi della vita; molecole prebiotiche |
+| `pb04-condensazione` | condensazione e idrolisi | media | 90 | 30 | elementi della vita; molecole prebiotiche |
 | `pb04-primordiale` | nucleosintesi primordiale | base | 70 | 50 | nucleosintesi primordiale |
 | `pb04-potenza` | la fornace di idrogeno | media | 100 | 91 | nucleosintesi stellare |
 | `pb04-trealfa` | il processo tre alfa | alta | 110 | 55 | nucleosintesi stellare |
 | `pb04-esplosiva` | supernove e fosforo | base | 70 | 46 | nucleosintesi esplosiva |
 | `pb04-logeps` | scala delle abbondanze | media | 90 | 438 | abbondanze cosmiche |
-| `pb04-rapporto` | confrontare due elementi | media | 90 | 14.729 | abbondanze cosmiche |
+| `pb04-rapporto` | confrontare due elementi | media | 90 | 14.979 | abbondanze cosmiche |
 | `pb04-redfield` | il problema del fosforo | media | 90 | 56 | elementi della vita; abbondanze cosmiche |
-| `pb04-metalli` | una tonnellata di Sole | base | 70 | 44.566 | abbondanze cosmiche; elementi della vita |
+| `pb04-metalli` | una tonnellata di Sole | base | 70 | 35.389 | abbondanze cosmiche; elementi della vita |
 | `pb04-velocita` | il mezzo interstellare | media | 100 | 368 | mezzo interstellare |
 | `pb04-urti` | quanto spesso si urtano due molecole | alta | 110 | 105 | nube molecolare |
 | `pb04-polvere` | i grani di polvere | base | 70 | 45 | grani di polvere |
@@ -211,7 +211,7 @@ Difficoltà: 7 base, 8 media, 4 alta.
 | `pb04-dipolo` | molecole visibili e invisibili | media | 80 | 33 | spettroscopia rotazionale |
 | `pb04-arrhenius` | chimica a dieci kelvin | alta | 110 | 152 | energia di attivazione; chimica a bassa temperatura |
 | `pb04-freddo` | reazioni senza barriera | media | 80 | 29 | chimica a bassa temperatura |
-| `pb04-ione` | reazioni ione-molecola | media | 100 | 203 | reazioni ione-molecola |
+| `pb04-ione` | reazioni ione-molecola | media | 100 | 217 | reazioni ione-molecola |
 | `pb04-h3` | la catena dello ione H3+ | media | 80 | 40 | reazioni ione-molecola |
 | `pb04-ghiacci` | ghiacci interstellari | base | 70 | 33 | ghiacci interstellari |
 | `pb04-grani` | chimica sui grani | media | 80 | 25 | ghiacci interstellari; grani di polvere |
@@ -219,8 +219,8 @@ Difficoltà: 7 base, 8 media, 4 alta.
 | `pb04-prebiotiche` | mattoni prebiotici | base | 70 | 41 | molecole prebiotiche |
 | `pb04-omologhi` | amminoacidi nei meteoriti | media | 90 | 315 | amminoacidi nei meteoriti |
 | `pb04-contaminazione` | meteoriti e contaminazione | media | 80 | 40 | amminoacidi nei meteoriti; condriti carbonacee |
-| `pb04-condriti` | quanta glicina in un frammento | media | 100 | 2579 | condriti carbonacee |
-| `pb04-censimento` | il censimento delle molecole | base | 70 | 204 | censimento delle molecole interstellari |
+| `pb04-condriti` | quanta glicina in un frammento | media | 100 | 2600 | condriti carbonacee |
+| `pb04-censimento` | il censimento delle molecole | base | 70 | 217 | censimento delle molecole interstellari |
 
 Difficoltà: 8 base, 16 media, 4 alta.
 
@@ -232,17 +232,17 @@ Difficoltà: 8 base, 16 media, 4 alta.
 | `pb05-pianeti` | il disco protoplanetario | base | 70 | 31 | disco protoplanetario |
 | `pb05-condrule` | le condrule | base | 70 | 37 | condrule |
 | `pb05-accrezione` | l’accrezione | media | 80 | 99 | accrezione |
-| `pb05-alluminio` | la fonte di calore degli asteroidi | media | 90 | 57 | differenziazione; datazione radiometrica |
+| `pb05-alluminio` | la fonte di calore degli asteroidi | media | 90 | 54 | differenziazione; datazione radiometrica |
 | `pb05-differenziazione` | corpi fusi e corpi primitivi | base | 70 | 41 | differenziazione; meteoriti ferrose; acondriti |
 | `pb05-cadute` | classificare i meteoriti | media | 90 | 441 | classificazione dei meteoriti; condriti carbonacee |
 | `pb05-ordinarie` | condriti ordinarie e carbonacee | media | 80 | 56 | condriti ordinarie; condriti carbonacee |
 | `pb05-acondriti` | rocce fuse da altri mondi | base | 70 | 90 | acondriti |
-| `pb05-carbonio` | il carbonio di Murchison | media | 90 | 271 | meteorite di Murchison |
+| `pb05-carbonio` | il carbonio di Murchison | media | 90 | 269 | meteorite di Murchison |
 | `pb05-insolubile` | la materia organica di Murchison | base | 70 | 40 | meteorite di Murchison |
 | `pb05-amminoacidi` | amminoacidi nei meteoriti | base | 70 | 30 | amminoacidi nei meteoriti |
-| `pb05-delta` | la firma isotopica | alta | 110 | 375 | contaminazione dei campioni |
+| `pb05-delta` | la firma isotopica | alta | 110 | 335 | contaminazione dei campioni |
 | `pb05-contaminazione` | come si esclude la contaminazione | media | 80 | 51 | contaminazione dei campioni |
-| `pb05-densita` | il nucleo cometario | media | 90 | 1625 | nucleo cometario |
+| `pb05-densita` | il nucleo cometario | media | 90 | 223 | nucleo cometario |
 | `pb05-code` | le comete | base | 70 | 28 | comete |
 | `pb05-serbatoi` | da dove vengono le comete | media | 80 | 89 | comete |
 | `pb05-ritorno` | riportare i campioni a Terra | base | 70 | 121 | missioni di ritorno di campioni |
@@ -250,7 +250,7 @@ Difficoltà: 8 base, 16 media, 4 alta.
 | `pb05-dh` | il rapporto D/H | media | 90 | 217 | rapporto fra deuterio e idrogeno |
 | `pb05-miscela` | l’origine dell’acqua | alta | 110 | 309 | origine dell'acqua |
 | `pb05-oceani` | quanto materiale per gli oceani | media | 90 | 85 | origine dell'acqua |
-| `pb05-uranio` | la datazione radiometrica | alta | 120 | 89 | datazione radiometrica |
+| `pb05-uranio` | la datazione radiometrica | alta | 120 | 65 | datazione radiometrica |
 | `pb05-micrometeoriti` | le micrometeoriti | media | 90 | 188 | micrometeoriti |
 | `pb05-apporto` | l’apporto di materia organica | media | 100 | 828 | apporto di materia organica |
 

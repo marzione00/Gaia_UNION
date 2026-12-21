@@ -379,8 +379,8 @@
      "why": "Il rapporto è inversamente proporzionale al diametro."
     },
     {
-     "value": "6/(d*d)",
-     "why": "Il rapporto ha le dimensioni dell’inverso di una lunghezza."
+     "value": "4/d",
+     "why": "Per una sfera di diametro \\(d\\) valgono \\(S=\\pi d^2\\) e \\(V=\\pi d^3/6\\)."
     },
     {
      "value": "12/d",
@@ -462,7 +462,8 @@
     }
    ],
    "guards": [
-    "max(0,S-4*pi*pow(3*V/(4*pi),2/3)-5)"
+    "max(0,S-4*pi*pow(3*V/(4*pi),2/3)-5)",
+    "max(0,abs(S/V-S/(4*pi*pow(3*V/(4*pi),2/3)))-0.04)"
    ],
    "answer": "S/(4*pi*pow(3*V/(4*pi),2/3))",
    "check": "risposta-S/(4*pi*pow(3*V/(4*pi),2/3))",
@@ -677,7 +678,7 @@
      "why": "Il tempo cresce con il quadrato: raddoppia per una distanza 1,41 volte maggiore."
     },
     {
-     "value": "f*f+1",
+     "value": "f*f*2",
      "why": "Il tempo cresce esattamente come il quadrato della distanza."
     }
    ]
@@ -773,8 +774,8 @@
      "why": "Con il diametro il volume della sfera è \\(\\pi d^3/6\\)."
     },
     {
-     "value": "n*650/6.022e23/1.7*1e12/(pi*pow(d/1000,3)/6)*100",
-     "why": "Le migliaia di coppie vanno moltiplicate per mille."
+     "value": "n*1000*330/6.022e23/1.7*1e12/(pi*pow(d/1000,3)/6)*100",
+     "why": "Una coppia di basi pesa circa \\(650\\ \\mathrm{g/mol}\\), due nucleotidi."
     }
    ]
   },

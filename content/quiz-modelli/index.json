@@ -10,7 +10,7 @@
    "path": "content/quiz-modelli/biology-01.json",
    "modelli": 26,
    "concetti": 25,
-   "riserva": 7323
+   "riserva": 7317
   },
   {
    "unit": "biology-02",
@@ -21,7 +21,7 @@
    "path": "content/quiz-modelli/biology-02.json",
    "modelli": 19,
    "concetti": 20,
-   "riserva": 2691
+   "riserva": 2649
   },
   {
    "unit": "biology-03",
@@ -43,7 +43,7 @@
    "path": "content/quiz-modelli/biology-04.json",
    "modelli": 28,
    "concetti": 20,
-   "riserva": 81882
+   "riserva": 72975
   },
   {
    "unit": "biology-05",
@@ -54,7 +54,7 @@
    "path": "content/quiz-modelli/biology-05.json",
    "modelli": 25,
    "concetti": 20,
-   "riserva": 5265
+   "riserva": 3794
   },
   {
    "unit": "chemistry-01",

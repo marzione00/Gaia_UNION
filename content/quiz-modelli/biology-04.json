@@ -66,33 +66,43 @@
     {
      "name": "n",
      "from": 3,
-     "to": 60
+     "to": 8
+    },
+    {
+     "name": "M",
+     "values": [
+      75.07,
+      89.09,
+      105.09,
+      117.15,
+      131.17
+     ]
     }
    ],
    "guards": [
     "abs(n)"
    ],
-   "answer": "n*75.07-(n-1)*18.02",
-   "check": "risposta-(n*75.07-(n-1)*18.02)",
-   "prompt": "Si uniscono per condensazione \\({{n}}\\) molecole di glicina, \\(M=75{,}07\\ \\mathrm{g/mol}\\), in un’unica catena lineare. Quanto vale la massa molare della catena, con \\(M_{\\mathrm{H_2O}}=18{,}02\\ \\mathrm{g/mol}\\)?",
-   "explanation": "Ogni legame libera una molecola d’acqua, e in una catena di \\({{n}}\\) unità i legami sono \\({{n-1}}\\): \\({{n}}\\cdot75{,}07-{{n-1}}\\cdot18{,}02\\simeq{{risposta|2}}\\ \\mathrm{g/mol}\\).",
+   "answer": "n*M-(n-1)*18.02",
+   "check": "risposta-(n*M-(n-1)*18.02)",
+   "prompt": "Si uniscono per condensazione \\({{n}}\\) molecole di un amminoacido con \\(M={{M|2}}\\ \\mathrm{g/mol}\\) in un’unica catena lineare. Quanto vale la massa molare della catena, con \\(M_{\\mathrm{H_2O}}=18{,}02\\ \\mathrm{g/mol}\\)?",
+   "explanation": "Ogni legame libera una molecola d’acqua, e in una catena di \\({{n}}\\) unità i legami sono \\({{n-1}}\\): \\({{n}}\\cdot{{M|2}}-{{n-1}}\\cdot18{,}02\\simeq{{risposta|2}}\\ \\mathrm{g/mol}\\).",
    "format": "\\({{valore|2}}\\ \\mathrm{g/mol}\\)",
    "distractors": [
     {
-     "value": "n*75.07",
+     "value": "n*M",
      "why": "La condensazione libera acqua a ogni legame."
     },
     {
-     "value": "n*75.07-n*18.02",
+     "value": "n*M-n*18.02",
      "why": "In una catena lineare i legami sono uno meno delle unità."
     },
     {
-     "value": "n*75.07+(n-1)*18.02",
+     "value": "n*M+(n-1)*18.02",
      "why": "L’acqua viene liberata, e la sua massa va sottratta."
     },
     {
-     "value": "n*(75.07-18.02)-18.02",
-     "why": "Si perdono \\(n-1\\) molecole d’acqua."
+     "value": "n*M-(n-1)*18.02*2",
+     "why": "Ogni legame libera una sola molecola d’acqua."
     }
    ]
   },
@@ -356,8 +366,8 @@
      "why": "L’esponente è la differenza intera, senza correzioni."
     },
     {
-     "value": "pow(10,b-a)",
-     "why": "Il rapporto è rovesciato."
+     "value": "pow(10,a/b)",
+     "why": "Si sottraggono i logaritmi, senza dividerli."
     },
     {
      "value": "exp(a-b)",
@@ -438,7 +448,7 @@
     }
    ],
    "guards": [
-    "100-X-Y-0.3"
+    "max(0,100-X-Y-0.4)"
    ],
    "answer": "t*1000*(100-X-Y)/100",
    "check": "risposta-t*1000*(100-X-Y)/100",
@@ -455,7 +465,7 @@
      "why": "Anche l’elio va escluso."
     },
     {
-     "value": "t*(100-X-Y)/100",
+     "value": "t*(100-X-Y)",
      "why": "Una tonnellata vale mille kilogrammi."
     },
     {
@@ -906,12 +916,12 @@
      "why": "Un’ora dura 3600 secondi."
     },
     {
-     "value": "kk*1e-9*n*3600",
-     "why": "Il tempo è l’inverso della frequenza."
+     "value": "1/(kk*1e-9*n)",
+     "why": "Il risultato in secondi va diviso per 3600."
     },
     {
-     "value": "1/(kk*1e-9*n)/86400",
-     "why": "Quello è il tempo in giorni."
+     "value": "1/(kk*1e-9)/3600",
+     "why": "La frequenza dipende anche dalla densità del gas."
     },
     {
      "value": "1/(kk*1e-9*n)/3600*2",
@@ -1281,8 +1291,8 @@
      "why": "La massa va divisa per la massa molare."
     },
     {
-     "value": "g*c/75.07/1000",
-     "why": "Il risultato in moli va moltiplicato per un milione."
+     "value": "g*c/12.011",
+     "why": "Va usata la massa molare della glicina."
     },
     {
      "value": "g*c/75.07/100",
@@ -1325,12 +1335,12 @@
      "why": "Le prime \\(350\\) sono già state scoperte."
     },
     {
-     "value": "(N-350)*r/100",
-     "why": "Il tempo è il numero mancante diviso per il ritmo."
+     "value": "(N+350)/r",
+     "why": "Le prime 350 molecole sono già state scoperte."
     },
     {
-     "value": "r/(N-350)*100",
-     "why": "Il rapporto è rovesciato."
+     "value": "(N-350)*r",
+     "why": "Il tempo è il numero mancante diviso per il ritmo."
     },
     {
      "value": "(N-350)/r/2",

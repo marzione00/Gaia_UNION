@@ -371,8 +371,8 @@
    "format": "\\({{valore|0}}\\)",
    "distractors": [
     {
-     "value": "b/c/100",
-     "why": "Le due percentuali sono già nella stessa scala: il rapporto si fa senza dividere per cento."
+     "value": "b/c/10",
+     "why": "Le due percentuali sono già nella stessa scala: il rapporto si fa senza altri fattori."
     },
     {
      "value": "b/c*100",
@@ -623,8 +623,8 @@
      "why": "Il rapporto delle densità va preso con il ghiaccio al numeratore."
     },
     {
-     "value": "V*0.9167",
-     "why": "La densità del ghiaccio va divisa per quella del liquido."
+     "value": "V*r/0.9167",
+     "why": "Il rapporto delle densità è rovesciato."
     }
    ]
   },
@@ -807,8 +807,8 @@
      "why": "Il rapporto è rovesciato: la pressione del pianeta va al numeratore."
     },
     {
-     "value": "p/611.657",
-     "why": "Le due pressioni sono già entrambe in kilopascal."
+     "value": "p/6.11657",
+     "why": "La pressione del punto triplo vale \\(0{,}611657\\ \\mathrm{kPa}\\)."
     },
     {
      "value": "p-0.611657",
@@ -993,8 +993,8 @@
      "why": "La pressione dell’aria in superficie vale circa 0,1 MPa."
     },
     {
-     "value": "1.025*9.81*h/1e6",
-     "why": "La densità va in kilogrammi per metro cubo."
+     "value": "(101325+1025*9.81*h/2)/1e6",
+     "why": "Conta tutta la colonna d’acqua sopra il punto."
     },
     {
      "value": "(101325+1025*9.81*h)/1e5",
@@ -1049,8 +1049,8 @@
      "why": "Il cloruro di sodio dà due ioni, sodio e cloruro."
     },
     {
-     "value": "1-n/w",
-     "why": "La frazione molare si calcola sul totale delle particelle."
+     "value": "(w-2*n)/(w+2*n)",
+     "why": "La frazione molare è il numero di moli d’acqua diviso per il totale delle particelle."
     }
    ]
   },

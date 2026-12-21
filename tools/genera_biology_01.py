@@ -108,7 +108,7 @@ m('pb01-arricchimento', 'arricchimento degli elementi', [k('elementi della vita'
   'Un elemento è il \\({{b}}\\%\\) della massa del corpo umano e lo \\({{c}}\\%\\) della crosta terrestre. Di quante volte è arricchito nel corpo rispetto alla crosta?',
   'Il fattore di arricchimento è il rapporto delle due frazioni in massa: \\({{b}}/{{c}}\\simeq{{risposta|0}}\\). Il carbonio, con \\(18{,}5\\%\\) contro \\(0{,}02\\%\\), è arricchito di circa 925 volte.',
   format='\\({{valore|0}}\\)',
-  distractors=[('b/c/100', 'Le due percentuali sono già nella stessa scala: il rapporto si fa senza dividere per cento.'),
+  distractors=[('b/c/10', 'Le due percentuali sono già nella stessa scala: il rapporto si fa senza altri fattori.'),
                ('b/c*100', 'Le due percentuali sono già nella stessa scala: il rapporto si fa senza moltiplicare per cento.'),
                ('100/c', 'Al numeratore va la percentuale nel corpo.'),
                ('b-c', 'Il fattore di arricchimento è un rapporto, la differenza misura un’altra cosa.')])
@@ -176,7 +176,7 @@ m('pb01-iceberg', 'densità del ghiaccio', [k('densità del ghiaccio')],
   distractors=[('V*0.9167/r', 'Quello è il volume immerso.'),
                ('V/2', 'La frazione emersa dipende dal rapporto delle densità.'),
                ('V*(1-r/0.9167)', 'Il rapporto delle densità va preso con il ghiaccio al numeratore.'),
-               ('V*0.9167', 'La densità del ghiaccio va divisa per quella del liquido.')])
+               ('V*r/0.9167', 'Il rapporto delle densità è rovesciato.')])
 
 m('pb01-titano', 'solventi alternativi', [k('solventi alternativi')],
   'base', 70,
@@ -228,7 +228,7 @@ m('pb01-triplo', 'punto triplo', [k('punto triplo'), k('diagramma di fase')],
   'Il rapporto è \\({{p}}/0{,}611657\\simeq{{risposta|2}}\\). Sotto la pressione del punto triplo l’acqua liquida è instabile a ogni temperatura, e il ghiaccio scaldato sublima.',
   format='\\({{valore|2}}\\)',
   distractors=[('0.611657/p', 'Il rapporto è rovesciato: la pressione del pianeta va al numeratore.'),
-               ('p/611.657', 'Le due pressioni sono già entrambe in kilopascal.'),
+               ('p/6.11657', 'La pressione del punto triplo vale \\(0{,}611657\\ \\mathrm{kPa}\\).'),
                ('p-0.611657', 'Si chiede un rapporto, e la differenza misura un’altra cosa.'),
                ('p*0.611657', 'Le due pressioni si dividono.')])
 
@@ -281,7 +281,7 @@ m('pb01-profondita', 'acqua liquida in profondità', [k('acqua liquida in profon
   'La pressione è \\(p=p_\\mathrm{atm}+\\rho gh\\simeq{{risposta|2}}\\ \\mathrm{MPa}\\): circa un megapascal ogni cento metri, e l’acqua bolle a temperature molto più alte che in superficie.',
   format='\\({{valore|2}}\\ \\mathrm{MPa}\\)',
   distractors=[('1025*9.81*h/1e6+1', 'La pressione dell’aria in superficie vale circa 0,1 MPa.'),
-               ('1.025*9.81*h/1e6', 'La densità va in kilogrammi per metro cubo.'),
+               ('(101325+1025*9.81*h/2)/1e6', 'Conta tutta la colonna d’acqua sopra il punto.'),
                ('(101325+1025*9.81*h)/1e5', 'Un megapascal vale un milione di pascal.'),
                ('1025*h/1e6', 'La pressione idrostatica contiene l’accelerazione di gravità.')])
 
@@ -296,7 +296,7 @@ m('pb01-attivita', 'attività dell’acqua', [k('attività dell')],
   distractors=[('w/(w+n)', 'Il cloruro di sodio si dissocia in due ioni.'),
                ('2*n/(w+2*n)', 'Quella è la frazione delle particelle di soluto.'),
                ('w/(w+3*n)', 'Il cloruro di sodio dà due ioni, sodio e cloruro.'),
-               ('1-n/w', 'La frazione molare si calcola sul totale delle particelle.')])
+               ('(w-2*n)/(w+2*n)', 'La frazione molare è il numero di moli d’acqua diviso per il totale delle particelle.')])
 
 m('pb01-soglia', 'soglia di attività dell’acqua', [k('attività dell'), k('ambiente abitabile')],
   'base', 70,
