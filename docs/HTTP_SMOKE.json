@@ -1,6 +1,6 @@
 {
-  "version": "2.4.0",
-  "passed": 362,
+  "version": "2.5.0",
+  "passed": 363,
   "checks": [
     {
       "path": "content/curriculum/math-c01.json",
@@ -1685,19 +1685,19 @@
     {
       "path": "src/quiz/terminale.js",
       "status": 200,
-      "bytes": 17843,
+      "bytes": 23416,
       "type": "text/javascript; charset=utf-8"
     },
     {
       "path": "src/quiz/testo.js",
       "status": 200,
-      "bytes": 6993,
+      "bytes": 7939,
       "type": "text/javascript; charset=utf-8"
     },
     {
       "path": "src/quiz/vista.js",
       "status": 200,
-      "bytes": 12734,
+      "bytes": 27782,
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1707,9 +1707,15 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "path": "src/quiz/pioggia.js",
+      "path": "src/quiz/mappa.js",
       "status": 200,
-      "bytes": 2883,
+      "bytes": 2948,
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "src/quiz/referto.js",
+      "status": 200,
+      "bytes": 24895,
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1775,7 +1781,7 @@
     {
       "path": "src/navigation/tasti.js",
       "status": 200,
-      "bytes": 8801,
+      "bytes": 8969,
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1985,7 +1991,7 @@
     {
       "path": "src/app.js",
       "status": 200,
-      "bytes": 474515,
+      "bytes": 480494,
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -2135,7 +2141,7 @@
     {
       "path": "THIRD_PARTY_NOTICES.md",
       "status": 200,
-      "bytes": 5120,
+      "bytes": 5541,
       "type": "text/markdown; charset=utf-8"
     },
     {

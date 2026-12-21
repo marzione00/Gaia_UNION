@@ -188,8 +188,10 @@ test('terminale: i comandi sconosciuti e gli ambiti inesistenti non interrompono
 
 test('terminale: CLEAR pulisce e il buffer resta limitato', () => {
     const t = newTerminal();
-    for (let i = 0; i < 200; i++) execute(t, 'VOLA', { banks, now: T0 });
+    // 2.5.0: il registro tiene una sessione intera, quindi il limite si raggiunge soltanto con migliaia di righe.
+    for (let i = 0; i < BUFFER; i++) execute(t, 'VOLA', { banks, now: T0 });
     assert.ok(t.lines.length <= BUFFER);
+    assert.ok(BUFFER >= 5000, 'una prova di sessanta quesiti con la sua correzione deve restare tutta nel registro');
     execute(t, 'CLEAR', { banks, now: T0 });
     assert.equal(t.lines.length, 0);
     assert.ok(t.history.length <= 50);
@@ -200,4 +202,69 @@ test('terminale: una prova di disciplina attraversa molte unità', () => {
     execute(t, 'SIM Matematica', { banks, now: T0 });
     assert.ok(t.run.questions.length >= 30);
     assert.ok(new Set(t.run.questions.map(q => q.unita)).size >= 10);
+});
+
+test('terminale: VAI porta a un quesito qualunque e la mappa distingue i saltati', async () => {
+    const { stati, conta } = await import('../src/quiz/mappa.js');
+    const t = newTerminal();
+    assert.equal(stati(t), null, 'senza prova la mappa è vuota');
+    execute(t, 'SIM math-c04 8', { banks, now: T0 });
+    execute(t, 'A', { banks, now: T0 });
+    execute(t, 'VAI 6', { banks, now: T0 });
+    assert.equal(t.run.index, 5);
+    let s = stati(t);
+    assert.deepEqual(s.map(e => e.stato), ['data', 'saltata', 'saltata', 'saltata', 'saltata', 'corrente', 'nuova', 'nuova']);
+    execute(t, 'VAI 2', { banks, now: T0 });
+    s = stati(t);
+    assert.equal(s[1].stato, 'corrente');
+    assert.equal(s[5].stato, 'saltata', 'il punto più avanzato resta segnato');
+    assert.equal(conta(s).risposte, 1);
+    for (const sbagliato of ['VAI 0', 'VAI 9', 'VAI x']) {
+        execute(t, sbagliato, { banks, now: T0 });
+        assert.match(t.lines.at(-1).text, /da 1 a 8/);
+    }
+    assert.equal(t.run.index, 1);
+    // Il punto raggiunto viaggia con la prova salvata.
+    const { snapshot, resume } = await import('../src/quiz/terminale.js');
+    const u = newTerminal();
+    assert.ok(resume(u, snapshot(t), banks, T0));
+    assert.equal(stati(u)[5].stato, 'saltata');
+});
+
+test('terminale: CORREZIONE riporta ogni quesito, PDF e MAPPA si chiedono alla pagina', () => {
+    const t = newTerminal();
+    execute(t, 'CORREZIONE', { banks, now: T0 });
+    assert.match(t.lines.at(-1).text, /consegna/i);
+    execute(t, 'PDF', { banks, now: T0 });
+    assert.ok(!t.stampa, 'senza una prova consegnata non si stampa');
+    execute(t, 'SIM math-c04 6', { banks, now: T0 });
+    execute(t, 'CORREZIONE', { banks, now: T0 });
+    assert.match(t.lines.at(-1).text, /dopo CONSEGNA/);
+    execute(t, 'MAPPA', { banks, now: T0 });
+    assert.equal(t.mappa, true);
+    const q = t.run.questions;
+    execute(t, q[0].correctOptionId, { banks, now: T0 });
+    execute(t, q[1].correctOptionId === 'A' ? 'B' : 'A', { banks, now: T0 });
+    execute(t, 'CONSEGNA', { banks, now: T0 + 5000 });
+    assert.ok(t.lines.some(l => /CORREZIONE riporta ogni quesito/.test(l.text)));
+    const prima = t.lines.length;
+    execute(t, 'CORREZIONE', { banks, now: T0 });
+    const nuove = t.lines.slice(prima);
+    const teste = nuove.filter(l => l.head && l.correzione).map(l => l.text);
+    assert.equal(teste.length, 6, 'un’intestazione per quesito');
+    assert.match(teste[0], /^\[1\/6\].*ESATTA$/);
+    assert.match(teste[1], /^\[2\/6\].*ERRATA$/);
+    assert.ok(teste.slice(2).every(x => /OMESSA$/.test(x)));
+    assert.ok(nuove.some(l => /^Perché è sbagliata: /.test(l.text)), 'l’errore porta il suo motivo');
+    assert.ok(nuove.some(l => /^Hai risposto bene: /.test(l.text)));
+    assert.equal(nuove.filter(l => /^Nessuna risposta data\.$/.test(l.text)).length, 4);
+    // Il singolo quesito, anche dalla mappa con VAI a prova chiusa.
+    const n0 = t.lines.length;
+    execute(t, 'VAI 2', { banks, now: T0 });
+    assert.ok(t.lines.slice(n0).some(l => /^\[2\/6\]/.test(l.text)));
+    execute(t, 'CORREZIONE 9', { banks, now: T0 });
+    assert.match(t.lines.at(-1).text, /da 1 a 6/);
+    execute(t, 'STAMPA', { banks, now: T0 });
+    assert.equal(t.stampa, true);
+    for (const l of t.lines.filter(l => l.tone !== 'cmd')) assert.ok(!/\\[a-z]|\$/.test(l.text), 'la correzione resta senza comandi TeX: ' + l.text.slice(0, 60));
 });

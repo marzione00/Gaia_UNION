@@ -69,7 +69,9 @@ export const KEYS = Object.freeze({
         [['A', 'B', 'C', 'D', 'E'], 'registrano la risposta e passano al quesito seguente', null],
         [['↵'], 'esegue il comando scritto', null],
         [['↑', '↓'], 'scorrono il registro della console', null],
-        [['PagSu', 'PagGiù'], 'scorrono il registro di otto righe', null],
+        [['PagSu', 'PagGiù'], 'scorrono il registro di una schermata', null],
+        // 2.5.0: i due capi del registro, che tiene tutta la sessione.
+        [['Inizio', 'Fine'], 'vanno alla prima e all’ultima riga, a comando vuoto', null],
         [['Esc'], 'lascia la console e torna indietro', null]
     ]
 });

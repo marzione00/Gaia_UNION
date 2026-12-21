@@ -29,7 +29,7 @@ I diagrammi dei capitoli del libro (`content/libro/fig`) sono compilati dalla di
 
 ## Caratteri
 
-L’atlante raster dei glifi deriva dai caratteri Inter, Noto Serif e DejaVu installati nell’ambiente di build. Sono inclusi soltanto i glifi raster necessari, le metriche e le note di licenza testuali, **non file TTF/OTF/WOFF**. La prosa delle lezioni usa i caratteri di lettura disponibili nel browser di build. Per ricomporre i documenti su un altro sistema è possibile scegliere famiglie locali con licenze adeguate.
+L’atlante raster dei glifi deriva dai caratteri Inter, Noto Serif e DejaVu installati nell’ambiente di build. Sono inclusi soltanto i glifi raster necessari, le metriche e le note di licenza testuali, **non file TTF/OTF/WOFF**. La prosa delle lezioni usa i caratteri di lettura disponibili nel browser di build. Il referto in PDF della console delle simulazioni (2.5.0) usa i caratteri standard del formato, Helvetica e Symbol, che il lettore PDF possiede già; `src/quiz/metriche.js` contiene soltanto le larghezze dei loro glifi, ricavate dai file AFM dei quattordici caratteri di base di Adobe (Copyright 1985-1997 Adobe Systems Incorporated), che Adobe permette di usare, copiare e distribuire per qualunque scopo e senza costi. Per ricomporre i documenti su un altro sistema è possibile scegliere famiglie locali con licenze adeguate.
 
 ## Riferimenti scientifici
 

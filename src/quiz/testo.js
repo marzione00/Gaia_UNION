@@ -13,9 +13,14 @@ const WORDS = {
     psi: 'ψ', omega: 'ω', pi: 'π', partial: '∂', nabla: '∇', sum: '∑', prod: '∏', int: '∫', displaystyle: '', limits: '',
     left: '', right: '', quad: ' ', qquad: '  ', ',': ' ', ';': ' ', '!': '', ' ': ' ', '\\': ' · ',
     log: 'log', ln: 'ln', exp: 'exp', sin: 'sin', cos: 'cos', tan: 'tan', arcsin: 'arcsin', arccos: 'arccos', arctan: 'arctan',
-    lim: 'lim', max: 'max', min: 'min', bmod: ' mod ', deg: '°', angle: '∠', perp: '⊥', parallel: '∥', sqrt: '√'
+    lim: 'lim', max: 'max', min: 'min', bmod: ' mod ', deg: '°', angle: '∠', perp: '⊥', parallel: '∥', sqrt: '√',
+    // 2.5.0: i comandi delle banche di chimica e della parte avanzata che prima restavano scritti per nome, con
+    // il simbolo dell'atlante più vicino quando quello esatto manca.
+    simeq: '≈', propto: '~', hbar: 'ħ', vec: '', ell: 'l', top: 'T'
 };
 const BLACKBOARD = { N: 'ℕ', Z: 'ℤ', Q: 'ℚ', R: 'ℝ', C: 'ℂ' };
+/** I comandi che cambiano soltanto il carattere: in testo semplice resta il loro argomento. */
+const FONT_CMD = ['mathrm', 'mathit', 'mathbf', 'text', 'textrm', 'operatorname'];
 
 /** The balanced group that starts at `i` (which points at the brace), with the position after it. */
 function group(s, i) {
@@ -77,7 +82,8 @@ export function plain(tex) {
                 i = a.end; continue;
             }
             if (name === 'mathbb') { const a = group(s, j); out += BLACKBOARD[a.body.trim()] || a.body; i = a.end; continue; }
-            if (['mathrm', 'mathit', 'mathbf', 'text', 'textrm', 'operatorname'].includes(name)) { const a = group(s, j); out += plain(a.body); i = a.end; continue; }
+            // 2.5.0: senza graffe il comando prende il carattere che segue, saltati gli spazi, come fa TeX.
+            if (FONT_CMD.includes(name)) { while (s[j] === ' ') j++; const a = group(s, j); out += plain(a.body); i = a.end; continue; }
             if (name === 'bar' || name === 'overline') { const a = group(s, j); out += 'conj' + wrap(plain(a.body)); i = a.end; continue; }
             if (name === 'begin' || name === 'end') { const a = group(s, j); out += name === 'begin' ? '{ ' : ' }'; i = a.end; continue; }
             // A command name is separated from what follows by a space, which belongs to the notation and not to the text.
@@ -89,7 +95,9 @@ export function plain(tex) {
         if (c === '^' || c === '_') {
             // An exponent written as a command, such as ^\circ, is read whole instead of one character at a time.
             const cmd = s[i + 1] === '\\' ? /^\\[A-Za-z]+/.exec(s.slice(i + 1)) : null;
-            const a = cmd ? { body: cmd[0], end: i + 1 + cmd[0].length } : group(s, i + 1);
+            let a = cmd ? { body: cmd[0], end: i + 1 + cmd[0].length } : group(s, i + 1);
+            // 2.5.0: un pedice come _\mathrm a porta con sé il suo argomento, che prima restava fuori dopo uno spazio.
+            if (cmd && FONT_CMD.includes(cmd[0].slice(1))) { let j = a.end; while (s[j] === ' ') j++; const g = group(s, j); a = { body: g.body, end: g.end }; }
             const body = plain(a.body);
             out += /^[°%]$/.test(body) ? body : script(body, c === '^' ? SUP : SUB, c);
             i = a.end; continue;
@@ -98,7 +106,8 @@ export function plain(tex) {
         if (c === '$') { i++; continue; }
         out += c; i++;
     }
-    return out.replace(/[ \t]{2,}/g, ' ').replace(/\s+([,;.])/g, '$1').trim();
+    // 2.5.0: il grado resta attaccato alla scala, «°C» e «°F», anche quando la formula li separa con uno spazio.
+    return out.replace(/[ \t]{2,}/g, ' ').replace(/\s+([,;.])/g, '$1').replace(/° (?=[CF]\b)/g, '°').trim();
 }
 
 /** A text broken into lines of at most `cols` characters, on spaces where possible. */

@@ -21,9 +21,9 @@ import { UI, C, T, ImageCache, caseLabel, DISCIPLINE, fmtNum } from './ui/toolki
 import { FrameMeter, diagnosticLines, mountDiagnostics } from './ui/diagnostics.js';
 import { adaptStep, startGraphics, NAMES as GRAPHICS_NAMES } from './ui/adaptive.js';
 import { DOCUMENTS, docOf, docKey, printedLabel } from './documents.js';
-import { newTerminal, execute as runCommand, tick as tickTerminal, snapshot as termSnapshot, resume as termResume } from './quiz/terminale.js';
-import { paint as paintConsole, keys as consoleKeys, face as consoleFace, advance as consoleAdvance, lineHeight as consoleRiga } from './quiz/vista.js';
-import { nuova as nuovaPioggia, passo as passoPioggia } from './quiz/pioggia.js';
+import { newTerminal, execute as runCommand, tick as tickTerminal, snapshot as termSnapshot, resume as termResume, say as scriviTerm, trascorso as termTrascorso } from './quiz/terminale.js';
+import { paint as paintConsole, paintMappa, keys as consoleKeys } from './quiz/vista.js';
+import { contenuto as contenutoReferto, impagina as impaginaReferto, pdf as pdfReferto, nomeFile as nomeReferto, misura as misuraReferto } from './quiz/referto.js';
 import { DISCIPLINE as SCELTA_DISCIPLINE, unitaDi, nuovaScelta, riallinea, alterna, tutteNessuna, ambitoDi, quesitiDi } from './quiz/scelta.js';
 import { scopeLabel } from './quiz/simulazione.js';
 import { store as bankStore, scopesFromRegister, knownScope, reserveFor } from './quiz/banche.js';
@@ -73,7 +73,7 @@ import { planetChart, chartPixels, regionsSeen, markRegion, regionPlaces, region
 import { AUTHOR, LICENCE, CREDIT, LICENCE_ROW } from './licenza.js';
 import { simulate, sweep, DEFAULTS } from './models/daisyworld.js';
 import { rectangleModel, transformFunction, radicalValue, intersectLines, exponentialReserve, halfLife, rationalValue, rationalSignAnalysis } from './models/math.js';
-const VERSION = '2.4.0-chimica';
+const VERSION = '2.5.0-terminale';
 const canvas = document.querySelector('#gaia'), error = document.querySelector('#error'), editor = document.querySelector('#editor'), semantic = document.querySelector('#semantic');
 const files = globalThis.__GAIA_FILES__ || {};
 const initialHash = location.hash;
@@ -89,7 +89,7 @@ const store = openStore();
 setShip(store.data.preferences.ship);
 const S = { scene: 'galaxy', selected: 7, system: systemForPlanet(7), hoveredTarget: null, observedBody: null, sector: -1, node: 0, station: 0, quality: MIN_STARS, graphics: startGraphics(store.data.preferences.graphics, store.data.preferences.graphicsSet, matchMedia('(pointer: coarse)').matches, Math.min(globalThis.innerWidth || 1280, globalThis.innerHeight || 800)), yaw: 0, pitch: .45, distance: 60, time: 0, paused: !store.data.preferences.motion || matchMedia('(prefers-reduced-motion: reduce)').matches, scroll: 0, maxScroll: 0, reader: 'math-c08', section: 0, light: false, pdfPage: 245, pdfZoom: 1, lab: 'daisyworld', lum: 1, death: .3, sim: null, sweep: null, labValues: { p: 80, x: 13, base: 'quadratic', a: 1, b: 1, h: 0, k: 0, index: 2, mode: 'root', m1: 1, q1: 0, m2: -1, q2: 5, initial: 100, loss: .1, t: 10, zeroA: -2, zeroB: 1, pole: 3 }, labCompare: null, quizIndex: 0, quizFilter: null, quizMode: 'training', examSubmitted: false, exam: {}, quizSolution: false, catalogPage: 0, query: '', editing: null, journalTab: 'general', menu: false, settings: false, popup: null, loaded: false, contextLost: false, lastFrameMs: 0, toast: '', toastUntil: 0, focusId: null, explore: false, exploreEntry: 0, exploreTrait: 0, exploreFocus: null, exploreGoal: null, exploreTarget: null, exploreBlend: 0,
     // The console of the simulations (2.1.0): the typed line, how far the buffer is scrolled back, and the pending reading of a bank.
-    terminal: null, termInput: '', termScroll: 0, termBusy: false, termGrid: null, termQueue: null, termAvanzati: false, termPioggia: null, termSvela: null, termRighe: 0, termScelta: null };
+    terminal: null, termInput: '', termScroll: 0, termBusy: false, termGrid: null, termQueue: null, termAvanzati: false, termSvela: null, termRighe: 0, termScelta: null, termMappa: false, termAcceso: 0, termVisto: 0, termStampa: false, termReferto: null, termRuota: 0 };
 let education, pilotEducation, atlas;
 /** State of the graphics that adapt to the device (1.77.0). */
 const adaptive = {};
@@ -3263,6 +3263,10 @@ async function termCommand(text) {
     // 2.3.0: una prova che parte chiude la scelta; il comando SCEGLI la riapre.
     if (t.run && !t.run.ended && S.termScelta) S.termScelta.aperta = false;
     if (t.scegli) { t.scegli = false; apriScelta(); }
+    // 2.5.0: il referto in PDF e la mappa della prova, chiesti dalla console, si fanno sulla pagina.
+    if (t.stampa) { t.stampa = false; stampaReferto(); }
+    if (t.mappa) { t.mappa = false; if (R.w < 1180) S.termMappa = !S.termMappa; else scriviTerm(t, 'La mappa della prova sta a destra della console.', 'note'); }
+    if (!t.run) S.termMappa = false;
     saveRun();
     // A prova that begins or ends changes the address, so the link always points at the prova on screen (2.1.0).
     if ((t.run?.seed ?? null) !== prima && S.scene === 'terminale') updateHash();
@@ -3359,6 +3363,35 @@ function sceltaUI(rect, by, bh, rows, mobile) {
     const avviso = mobile ? 'Tocca le unità da prendere, poi avvia la prova.' : 'Prendi una disciplina e, dentro di essa, le unità che vuoi; con tutte le unità la prova è quella complessiva della materia.';
     R.text(fit(avviso, rect.w, 'mini'), rect.x, by + rows * (bh + 8) + 3, 'mini', C.dim);
 }
+/**
+ * Il risultato della prova consegnata, in PDF (2.5.0): un documento vettoriale nei caratteri standard del formato,
+ * composto sul posto senza scaricare nulla; il file si scarica con un nome che porta l'ambito e il seme.
+ */
+async function stampaReferto() {
+    const t = S.terminal, c = contenutoReferto(t, { quando: new Date(), indirizzo: location.href });
+    if (!c || S.termStampa) return;
+    S.termStampa = true;
+    try {
+        const pagine = impaginaReferto(c, misuraReferto);
+        const bytes = await pdfReferto(pagine, { titolo: `Risultato della simulazione GAIA · ${c.ambito} · seme ${c.seme}` }), nome = nomeReferto(c);
+        const url = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }));
+        const a = document.createElement('a');
+        a.href = url; a.download = nome; document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 120000);
+        S.termReferto = { nome, pagine: pagine.length, byte: bytes.length };
+        scriviTerm(t, `Risultato scaricato: ${nome} · ${pagine.length} ${pagine.length === 1 ? 'pagina' : 'pagine'} · ${Math.max(1, Math.round(bytes.length / 1024))} kB.`, 'good');
+    } catch (e) {
+        scriviTerm(t, 'Composizione del risultato fallita (' + (e?.message || 'errore sconosciuto') + ').', 'bad');
+    }
+    S.termStampa = false;
+}
+/** Porta la finestra del registro al punto della barra di scorrimento che sta all'altezza `y` (2.5.0). */
+function scrollDaBarra(y) {
+    const g = S.termGrid?.guida;
+    if (!g) return;
+    const k = clamp((y - g.y - g.alto / 2) / Math.max(1, g.h - g.alto), 0, 1);
+    S.termScroll = Math.round(g.maxScroll * (1 - k));
+}
 /** Opens the console on a scope: the unit of a page, a discipline, or everything (2.1.0). */
 function openSimulation(scope) { S.termQueue = 'SIM ' + scope; route('terminale'); }
 function terminaleUI() {
@@ -3369,29 +3402,26 @@ function terminaleUI() {
     const run = t.run && !t.run.ended;
     const scegliendo = !run && !!S.termScelta?.aperta;
     title('SIMULAZIONI / CONSOLE', scegliendo ? 'SCEGLI LA PROVA' : 'TERMINALE', mobile ? '' : scegliendo ? 'Una disciplina intera, oppure soltanto le unità che ti servono.' : run ? 'Rispondi con una lettera; CONSEGNA chiude la prova e dà la valutazione.' : 'SIM <codice unità> prova una sola unità, SIM <disciplina> una materia intera; SCEGLI apre la scelta delle unità.');
-    // La console tiene una colonna di lettura comoda invece di allargarsi a tutto lo schermo (2.1.0).
-    const larga = Math.min(w - 80, 1180), x = mobile ? 12 : Math.max(40, Math.round((w - larga) / 2));
-    const cw = mobile ? w - 24 : larga, y = mobile ? 196 : 236, rows = mobile ? 2 : 1;
+    // La console tiene una colonna di lettura comoda invece di allargarsi a tutto lo schermo (2.1.0). 2.5.0: sugli
+    // schermi larghi le sta accanto la mappa della prova, sugli altri la mappa si apre sopra il registro.
+    const affianco = !mobile && w >= 1180, lato = affianco ? (w >= 1500 ? 320 : 290) : 0;
+    const larga = Math.min(w - 80, 1180 + (lato ? lato + 14 : 0)), x = mobile ? 12 : Math.max(40, Math.round((w - larga) / 2));
+    const cw = mobile ? w - 24 : larga, y = mobile ? 196 : 236;
+    const tasti = consoleKeys(t, !affianco), rows = mobile ? Math.ceil(tasti.length / 5) : 1;
     const bh = mobile ? 42 : 44, by = h - (mobile ? 118 : 110) - (rows - 1) * (bh + 8);
     const corrente = run ? t.run.questions[t.run.index] : null, data = corrente ? t.run.answers[corrente.id] : null;
     const rect = { x, y, w: cw, h: Math.max(160, by - y - 16) };
+    const registro = lato ? { ...rect, w: cw - lato - 14 } : rect;
     // 2.3.0: alla prima apertura, senza una prova in corso né un comando in arrivo, la pagina mostra la scelta.
     // Una prova in corso la chiude, perché la scelta vale soltanto prima di cominciare.
     if (!S.termScelta && !run && !S.termQueue && banche.registerData) apriScelta();
     if (run && S.termScelta) S.termScelta.aperta = false;
-    if (S.termScelta?.aperta && banche.registerData) { sceltaUI(rect, by, bh, rows, mobile); return; }
-    // La pioggia di glifi e la scrittura a macchina restano ferme quando il moto è disattivato (2.2.0). La
-    // console resta viva anche sulla grafica leggera, perché la pioggia costa poche decine di glifi di testo.
-    const vivo = !motionReduced();
-    const fitta = S.graphics === 'low' ? 2 : 1;
-    const stile = consoleFace(rect.w), passoCh = consoleAdvance(R, stile), rigaH = consoleRiga(stile);
-    // La pioggia usa la stessa griglia del testo, così nessun glifo finisce sopra una riga scritta.
-    const colonne = Math.max(8, Math.floor((rect.w - 28) / passoCh)), righe = Math.max(4, S.termGrid?.height || Math.floor(rect.h / rigaH));
-    if (vivo) {
-        if (!S.termPioggia || S.termPioggia.larghezza !== colonne || S.termPioggia.righe !== righe || S.termPioggia.salto !== fitta)
-            S.termPioggia = nuovaPioggia(colonne, righe, Math.floor(Date.now() / 1000) % 100000, fitta);
-        passoPioggia(S.termPioggia, (S.lastFrameMs || 16) / 1000);
-    } else S.termPioggia = null;
+    if (S.termScelta?.aperta && banche.registerData) { sceltaUI(rect, by, bh, mobile ? 2 : 1, mobile); return; }
+    // 2.5.0: al posto della pioggia di glifi, gli effetti di uno schermo a fosfori: l'accensione quando si arriva
+    // sulla pagina, la banda di ritraccia e la vignettatura. Con il moto disattivato restano soltanto le righe fisse.
+    const vivo = !motionReduced(), adesso = Date.now();
+    if (!S.termVisto || adesso - S.termVisto > 1500) S.termAcceso = adesso;
+    S.termVisto = adesso;
     // Le righe nuove compaiono carattere per carattere, come su una telescrivente.
     const quante = t.lines.length;
     if (quante !== S.termRighe) {
@@ -3400,14 +3430,37 @@ function terminaleUI() {
         S.termScroll = 0;
     }
     if (S.termSvela && S.termGrid?.finito) S.termSvela = null;
-    S.termGrid = paintConsole(R, C, color, rect, t, {
+    const due = v => String(v).padStart(2, '0'), oggi = new Date(adesso);
+    S.termGrid = paintConsole(R, C, color, registro, t, {
         input: S.termInput, caret: S.editing === 'terminale' && Math.floor(performance.now() / 500) % 2 === 0,
-        scroll: S.termScroll, now: Date.now(), answered: data || null, pioggia: S.termPioggia, svela: S.termSvela
+        scroll: S.termScroll, now: adesso, answered: data || null, svela: S.termSvela,
+        crt: vivo ? { fase: performance.now() / 1000, acceso: S.termAcceso } : null, ora: `${due(oggi.getHours())}:${due(oggi.getMinutes())}`
     });
+    S.termScroll = clamp(S.termScroll, 0, S.termGrid.maxScroll);
     // Il tocco sulla console porta a scrivere. Questo rettangolo entra nell'elenco prima delle alternative, perché
     // l'ultimo pulsante aggiunto è quello che risponde al tocco: messo in fondo, copriva le alternative e un tocco
     // su una risposta apriva soltanto la tastiera (2.2.0).
-    U.buttons.push({ id: 'term-focus', label: 'Scrivi un comando', x, y, w: cw, h: Math.max(160, by - y - 16), action: () => startEdit('terminale') });
+    U.buttons.push({ id: 'term-focus', label: 'Scrivi un comando', x: registro.x, y: registro.y, w: registro.w, h: registro.h, action: () => startEdit('terminale') });
+    // 2.5.0: la barra di scorrimento si afferra e si trascina; la pastiglia in fondo riporta alle ultime righe.
+    const guida = S.termGrid.guida;
+    if (guida) U.buttons.push({ id: 'term-barra', label: 'Scorri il registro', x: guida.x, y: guida.y, w: guida.w, h: guida.h, action: () => {} });
+    const fondo = S.termGrid.fondo;
+    if (fondo) U.buttons.push({ id: 'term-fondo', label: 'Torna alle ultime righe', ...fondo, action: () => { S.termScroll = 0; startEdit('terminale'); } });
+    // La mappa della prova: accanto al registro, oppure sopra di esso quando la si apre sul telefono.
+    const sec = run ? termTrascorso(t, adesso) : 0, ore = Math.floor(sec / 3600);
+    const orologio = run ? (ore ? ore + ':' : '') + due(ore ? Math.floor(sec / 60) % 60 : Math.floor(sec / 60)) + ':' + due(sec % 60) : '';
+    const storia = store.data.simulazioni || [];
+    const vediMappa = lato || (S.termMappa && t.run);
+    if (vediMappa) {
+        const mr = lato ? { x: x + cw - lato, y, w: lato, h: rect.h } : { x: rect.x + 6, y: rect.y + 6, w: rect.w - 12, h: rect.h - 12 };
+        const m = paintMappa(R, C, color, mr, t, { now: adesso, hover: U.hover, storia, orologio, sopra: !lato });
+        if (!lato) {
+            U.buttons.push({ id: 'term-mappa-sfondo', label: 'Mappa della prova', ...mr, action: () => {} });
+            U.button('term-mappa-chiudi', 'CHIUDI', mr.x + mr.w - 92, mr.y + 4, 84, 26, () => { S.termMappa = false; }, { small: true });
+        }
+        for (const c of m.celle) U.buttons.push({ id: c.id, label: (t.run?.ended ? 'Correzione del quesito ' : 'Vai al quesito ') + c.n, x: c.x, y: c.y, w: c.w, h: c.h, action: () => { if (!lato) S.termMappa = false; termCommand(c.comando); startEdit('terminale'); } });
+        if (!lato) { drawTermKeys(t, tasti, x, by, cw, bh, rows, mobile); return; }
+    }
     // Le alternative del quesito in corso si scelgono con un tocco, oltre che con la lettera (2.1.0).
     // Il registro può portare lo stesso quesito più volte, per esempio dopo INDIETRO: vale l'ultima copia scritta.
     const ultime = new Map();
@@ -3416,8 +3469,11 @@ function terminaleUI() {
         if (U.hover === 'term-scelta-' + s.answer && data !== s.answer) R.roundRect(s.x, s.y, s.w, s.h, 7, color('#8ab8ff', .12));
         U.buttons.push({ id: 'term-scelta-' + s.answer, label: 'Risposta ' + s.answer, x: s.x, y: s.y, w: s.w, h: s.h, action: () => { termCommand(s.answer); startEdit('terminale'); } });
     }
-    // I pulsanti: le cinque lettere strette come tasti, i comandi larghi quanto serve alla parola.
-    const list = consoleKeys(t), peso = list.map(([l]) => (l.length === 1 ? 1 : 2.1));
+    drawTermKeys(t, tasti, x, by, cw, bh, rows, mobile);
+}
+/** I pulsanti della console: le cinque lettere strette come tasti, i comandi larghi quanto serve alla parola. */
+function drawTermKeys(t, list, x, by, cw, bh, rows, mobile) {
+    const peso = list.map(([l]) => (l.length === 1 ? 1 : l.length <= 3 ? 1.4 : 2.1));
     const per = Math.ceil(list.length / rows), gap = 8;
     let i0 = 0;
     for (let r = 0; r < rows; r++) {
@@ -3426,13 +3482,13 @@ function terminaleUI() {
         let bx = x;
         fetta.forEach(([label, command], j) => {
             const bw = spazio * pesi[j] / somma;
-            U.button('term-' + command, label, bx, by + r * (bh + gap), bw, bh, () => { termCommand(command); startEdit('terminale'); }, { small: mobile, key: '' });
+            U.button('term-' + command, label, bx, by + r * (bh + gap), bw, bh, () => { termCommand(command); startEdit('terminale'); }, { small: mobile, key: '', active: command === 'MAPPA' && S.termMappa, disabled: command === 'PDF' && S.termStampa });
             bx += bw + gap;
         });
         i0 += per;
     }
     const ky = by + rows * (bh + 8) + 3;
-    const avviso = S.termBusy ? 'Lettura della banca dei modelli…' : mobile ? 'Tocca la console per scrivere; Invio esegue.' : 'Scrivi il comando e premi Invio; ↑ e ↓ scorrono il registro, Esc torna indietro.';
+    const avviso = S.termBusy ? 'Lettura della banca dei modelli…' : S.termStampa ? 'Composizione del risultato in PDF…' : mobile ? 'Tocca la console per scrivere; trascina per scorrere il registro.' : 'Scrivi il comando e premi Invio; rotella, trascinamento, ↑ ↓ e PagSu PagGiù scorrono il registro, Inizio e Fine vanno ai due capi, Esc torna indietro.';
     R.text(fit(avviso, cw, 'mini'), x, ky, 'mini', C.dim);
 }
 function quizUI() {
@@ -4388,6 +4444,9 @@ function events() {
         if (b?.id === 'fly-boost') { S.boostHeld = e.pointerId; canvas.setPointerCapture(e.pointerId); return; }
         if (b?.id === 'fly-brake') { S.brakeHeld = e.pointerId; canvas.setPointerCapture(e.pointerId); return; }
         pointer = { id: e.pointerId, x, y, startX: x, startY: y, moved: false, pointerType:e.pointerType||'mouse', blocked:!!b||!!S.zoneMap||!!S.chart||(['galaxy','system'].includes(S.scene)&&sceneBlocked(x,y)) };
+        // 2.5.0: sul registro della console il trascinamento scorre le righe; sulla barra di scorrimento la segue.
+        if (S.scene === 'terminale' && b && (b.id === 'term-focus' || b.id.startsWith('term-scelta-'))) { pointer.registro = true; pointer.scrollInizio = S.termScroll; }
+        if (S.scene === 'terminale' && b?.id === 'term-barra') { pointer.barra = true; scrollDaBarra(y); }
         hover.clear();S.hoveredTarget=null;
         activeSlider = b?.slider ? b : null;
         if (activeSlider)
@@ -4412,6 +4471,8 @@ function events() {
             U.activate(current, x);
         }
         // In flight (1.96.0) dragging on the view steers the ship: the farther from where the drag began, the sharper.
+        else if (pointer.barra) scrollDaBarra(y);
+        else if (pointer.moved && pointer.registro && S.termGrid) S.termScroll = clamp(pointer.scrollInizio + Math.round((y - pointer.startY) / (S.termGrid.riga || 21)), 0, S.termGrid.maxScroll);
         else if (pointer.moved && !pointer.blocked && ((S.flight && S.scene === 'surface') || (S.cruise && S.scene === 'system'))) S.steer = [clamp((x - pointer.startX) / (R.w * .2), -1, 1), clamp((y - pointer.startY) / (R.h * .2), -1, 1)];
         else if (pointer.moved && !pointer.blocked) {
             atlas?.cancelFlight();
@@ -4476,6 +4537,13 @@ function events() {
         }
         else if (['theory', 'pdf', 'quiz', 'sources', 'journal'].includes(S.scene))
             S.scroll = clamp(S.scroll + e.deltaY * .7, 0, S.maxScroll);
+        // 2.5.0: la rotella scorre il registro della console, una riga ogni tacca e più righe con un trackpad veloce.
+        else if (S.scene === 'terminale' && S.termGrid && !S.termScelta?.aperta) {
+            const riga = S.termGrid.riga || 21, passi = e.deltaMode === 1 ? e.deltaY : e.deltaY / riga;
+            S.termRuota = (S.termRuota || 0) - passi;
+            const intere = Math.trunc(S.termRuota);
+            if (intere) { S.termRuota -= intere; S.termScroll = clamp(S.termScroll + intere, 0, S.termGrid.maxScroll); }
+        }
     }, { passive: false });
     // Safari on the Mac (1.104.3): the pinch of the trackpad arrives as gesture events, without the ctrl+wheel
     // of the other browsers. On iPhone and iPad the two fingers already zoom through the pointers, so the gesture
@@ -4502,8 +4570,10 @@ function events() {
         if (S.editing === 'terminale' && e.target === editor && !e.ctrlKey && !e.metaKey && !e.altKey) {
             if (e.key === 'Enter') { e.preventDefault(); const line = S.termInput; S.termInput = ''; editor.value = ''; if (line.trim()) termCommand(line); return; }
             if (e.key === 'Escape') { e.preventDefault(); finishEdit(false); backToParent(); return; }
-            if (['ArrowUp', 'PageUp'].includes(e.key)) { e.preventDefault(); S.termScroll = Math.min(S.termGrid?.maxScroll || 0, S.termScroll + (e.key === 'PageUp' ? 8 : 1)); return; }
-            if (['ArrowDown', 'PageDown'].includes(e.key)) { e.preventDefault(); S.termScroll = Math.max(0, S.termScroll - (e.key === 'PageDown' ? 8 : 1)); return; }
+            if (['ArrowUp', 'PageUp'].includes(e.key)) { e.preventDefault(); S.termScroll = Math.min(S.termGrid?.maxScroll || 0, S.termScroll + (e.key === 'PageUp' ? Math.max(8, (S.termGrid?.height || 9) - 2) : 1)); return; }
+            if (['ArrowDown', 'PageDown'].includes(e.key)) { e.preventDefault(); S.termScroll = Math.max(0, S.termScroll - (e.key === 'PageDown' ? Math.max(8, (S.termGrid?.height || 9) - 2) : 1)); return; }
+            // 2.5.0: Inizio e Fine portano ai due capi del registro, quando la riga del comando è vuota.
+            if (['Home', 'End'].includes(e.key) && !S.termInput) { e.preventDefault(); S.termScroll = e.key === 'Home' ? (S.termGrid?.maxScroll || 0) : 0; return; }
             return;
         }
         if (e.target === editor) {
