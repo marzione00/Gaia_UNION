@@ -156,6 +156,17 @@
    "riserva": 209135
   },
   {
+   "unit": "biology-15",
+   "planet": 89,
+   "discipline": "Biologia",
+   "livello": "base",
+   "title": "L'albero universale e LUCA · modelli parametrici",
+   "path": "content/quiz-modelli/biology-15.json",
+   "modelli": 21,
+   "concetti": 25,
+   "riserva": 21990
+  },
+  {
    "unit": "chemistry-01",
    "planet": 50,
    "discipline": "Chimica",

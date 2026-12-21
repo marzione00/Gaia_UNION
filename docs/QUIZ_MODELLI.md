@@ -4,7 +4,7 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 1906 su 104 unità delle 125 con moduli, per una riserva di 13.580.064 quesiti concreti. I concetti coperti sono 1875 dei 1875 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 1927 su 105 unità delle 125 con moduli, per una riserva di 13.602.054 quesiti concreti. I concetti coperti sono 1900 dei 1900 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
@@ -22,6 +22,7 @@ Finora i modelli sono 1906 su 104 unità delle 125 con moduli, per una riserva d
 | biology-12 | 23 | 73.575 | 25 | 25 | nessuno |
 | biology-13 | 23 | 1.373.941 | 25 | 25 | nessuno |
 | biology-14 | 21 | 209.135 | 25 | 25 | nessuno |
+| biology-15 | 21 | 21.990 | 25 | 25 | nessuno |
 | chemistry-01 | 17 | 3893 | 20 | 20 | nessuno |
 | chemistry-02 | 22 | 39.776 | 20 | 20 | nessuno |
 | chemistry-03 | 18 | 1776 | 18 | 18 | nessuno |
@@ -552,6 +553,34 @@ Difficoltà: 7 base, 10 media, 6 alta.
 | `pb14-vescicola` | la deriva all’origine della vita | alta | 100 | 4600 | deriva genetica |
 
 Difficoltà: 5 base, 11 media, 5 alta.
+
+## biology-15
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pb15-albero` | leggere un albero | base | 70 | 37 | albero filogenetico; punta; nodo; radice |
+| `pb15-fratelli` | gruppi fratelli | base | 70 | 40 | gruppo fratello |
+| `pb15-ramo` | la lunghezza dei rami | media | 80 | 37 | lunghezza del ramo |
+| `pb15-allineamento` | sequenze omologhe e allineamento | media | 80 | 28 | sequenza omologa; allineamento |
+| `pb15-jukes` | il modello di Jukes e Cantor | alta | 100 | 2400 | modello di Jukes e Cantor |
+| `pb15-distanza` | la distanza evolutiva | alta | 110 | 64 | distanza evolutiva |
+| `pb15-saturazione` | la saturazione | alta | 110 | 251 | saturazione |
+| `pb15-upgma` | un metodo di distanza | media | 100 | 16.140 | metodo di distanza |
+| `pb15-parsimonia` | massima parsimonia | media | 80 | 27 | massima parsimonia |
+| `pb15-verosimiglianza` | massima verosimiglianza | media | 80 | 27 | massima verosimiglianza |
+| `pb15-sostegno` | il sostegno dei rami | media | 80 | 61 | sostegno dei rami |
+| `pb15-orologio` | l’orologio dell’RNA ribosomiale | media | 90 | 78 | orologio molecolare |
+| `pb15-separazione` | datare una separazione | alta | 110 | 2348 | orologio molecolare; distanza evolutiva |
+| `pb15-rrna` | perché l’RNA ribosomiale | media | 80 | 21 | RNA ribosomiale |
+| `pb15-archei` | i tre domini | base | 70 | 46 | dominio; archei |
+| `pb15-batteri` | batteri ed eucarioti | base | 70 | 50 | batteri; eucarioti |
+| `pb15-radice` | radicare l’albero universale | alta | 100 | 42 | radicamento con geni duplicati |
+| `pb15-orizzontale` | il trasferimento genico orizzontale | base | 70 | 29 | trasferimento genico orizzontale |
+| `pb15-asgard` | due domini o tre | media | 80 | 21 | ipotesi dei due domini |
+| `pb15-luca` | che cosa sappiamo di LUCA | media | 80 | 51 | LUCA |
+| `pb15-quando` | quando visse LUCA | base | 80 | 192 | LUCA |
+
+Difficoltà: 6 base, 10 media, 5 alta.
 
 ## chemistry-01
 

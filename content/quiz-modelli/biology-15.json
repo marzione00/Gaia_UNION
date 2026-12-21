@@ -1,0 +1,998 @@
+{
+ "schemaVersion": 1,
+ "unit": "biology-15",
+ "planet": 89,
+ "discipline": "Biologia",
+ "livello": "base",
+ "title": "L'albero universale e LUCA · modelli parametrici",
+ "nota": "Ogni modello dichiara i parametri, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente e la formula di ciascun distrattore. Un seme estrae un quesito concreto.",
+ "templates": [
+  {
+   "id": "pb15-albero",
+   "topic": "leggere un albero",
+   "concepts": [
+    "albero filogenetico",
+    "punta",
+    "nodo",
+    "radice"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "n",
+     "from": 4,
+     "to": 40
+    }
+   ],
+   "guards": [
+    "abs(n)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un albero filogenetico radicato ha \\({{n}}\\) punte. Che cosa rappresentano i nodi interni e la radice?",
+   "explanation": "Le punte sono gli organismi studiati; ogni nodo interno è l’antenato comune dei gruppi che da esso si separano, e la radice l’antenato di tutti. Ruotare un ramo attorno al suo nodo non cambia l’albero.",
+   "choices": [
+    {
+     "text": "i nodi gli antenati comuni, la radice l’antenato di tutti",
+     "correct": true
+    },
+    {
+     "text": "i nodi le specie attuali più evolute",
+     "why": "Le specie attuali stanno sulle punte, e nessuna è più evoluta."
+    },
+    {
+     "text": "la radice la specie più semplice vivente oggi",
+     "why": "La radice è un antenato."
+    },
+    {
+     "text": "i nodi gli incroci fra specie",
+     "why": "Un nodo è una separazione."
+    },
+    {
+     "text": "l’ordine delle punte da sinistra a destra",
+     "why": "L’ordine delle punte è arbitrario."
+    }
+   ]
+  },
+  {
+   "id": "pb15-fratelli",
+   "topic": "gruppi fratelli",
+   "concepts": [
+    "gruppo fratello"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "a",
+     "from": 1,
+     "to": 40
+    }
+   ],
+   "guards": [
+    "abs(a)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "In un albero la radice si divide in due rami: il primo porta a un nodo da cui escono A e B, il secondo a un nodo da cui escono C e D. Nel disegno A è a \\({{a}}\\ \\mathrm{mm}\\) da C. Con chi è più strettamente imparentato A?",
+   "explanation": "A e B escono dallo stesso nodo: sono gruppi fratelli e condividono un antenato più recente di quello che A ha con C o D. La distanza nel disegno non conta, perché ruotando i rami le punte cambiano posizione.",
+   "choices": [
+    {
+     "text": "con B",
+     "correct": true
+    },
+    {
+     "text": "con C, perché è più vicino nel disegno",
+     "why": "La vicinanza nel disegno è arbitraria."
+    },
+    {
+     "text": "con D",
+     "why": "D esce dal nodo del secondo ramo."
+    },
+    {
+     "text": "allo stesso modo con B, C e D",
+     "why": "A e B hanno un antenato comune più recente."
+    },
+    {
+     "text": "con nessuno, perché A è l’antenato",
+     "why": "Le punte sono organismi attuali."
+    }
+   ]
+  },
+  {
+   "id": "pb15-ramo",
+   "topic": "la lunghezza dei rami",
+   "concepts": [
+    "lunghezza del ramo"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "x",
+     "from": 2,
+     "to": 20,
+     "step": 0.5
+    }
+   ],
+   "guards": [
+    "abs(x)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "In un albero il ramo che porta a una specie è \\({{x|1}}\\) volte più lungo di quello della sua specie sorella. Che cosa indica?",
+   "explanation": "La lunghezza del ramo indica il numero di cambiamenti accumulati: la prima specie ha cambiato più in fretta. Entrambe hanno alle spalle lo stesso tempo dalla separazione, e nessuna è più evoluta dell’altra.",
+   "choices": [
+    {
+     "text": "che la prima linea ha accumulato più cambiamenti nello stesso tempo",
+     "correct": true
+    },
+    {
+     "text": "che la prima specie è più antica",
+     "why": "Le specie sorelle si sono separate nello stesso nodo."
+    },
+    {
+     "text": "che la prima specie è l’antenata della seconda",
+     "why": "Entrambe discendono dal nodo comune."
+    },
+    {
+     "text": "che la prima specie è più evoluta",
+     "why": "Le due linee hanno lo stesso tempo di evoluzione."
+    },
+    {
+     "text": "nulla, perché la lunghezza è arbitraria",
+     "why": "In molti alberi la lunghezza misura i cambiamenti."
+    }
+   ]
+  },
+  {
+   "id": "pb15-allineamento",
+   "topic": "sequenze omologhe e allineamento",
+   "concepts": [
+    "sequenza omologa",
+    "allineamento"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "n",
+     "from": 3,
+     "to": 30
+    }
+   ],
+   "guards": [
+    "abs(n)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Si confrontano le copie dello stesso gene in \\({{n}}\\) specie. Perché, nell’allineamento, si inseriscono spazi in alcune sequenze?",
+   "explanation": "Le sequenze omologhe derivano da una sequenza ancestrale comune. Nell’allineamento le basi derivate dalla stessa posizione ancestrale vanno nella stessa colonna, e gli spazi compensano le basi perse o guadagnate nelle singole linee.",
+   "choices": [
+    {
+     "text": "per mettere in colonna le basi derivate dalla stessa posizione ancestrale",
+     "correct": true
+    },
+    {
+     "text": "per rendere tutte le sequenze uguali",
+     "why": "Le differenze sono proprio l’informazione da misurare."
+    },
+    {
+     "text": "per eliminare le mutazioni",
+     "why": "Gli spazi rappresentano inserzioni e delezioni."
+    },
+    {
+     "text": "perché le sequenze omologhe hanno sempre lunghezze uguali",
+     "why": "Inserzioni e delezioni cambiano le lunghezze."
+    },
+    {
+     "text": "per ottenere un multiplo di tre",
+     "why": "L’allineamento riguarda la storia delle posizioni."
+    }
+   ]
+  },
+  {
+   "id": "pb15-jukes",
+   "topic": "il modello di Jukes e Cantor",
+   "concepts": [
+    "modello di Jukes e Cantor"
+   ],
+   "difficulty": "alta",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "d",
+     "from": 0.05,
+     "to": 3.0,
+     "step": 0.05
+    },
+    {
+     "name": "L",
+     "from": 50,
+     "to": 2000,
+     "step": 50
+    }
+   ],
+   "guards": [
+    "abs(d)"
+   ],
+   "answer": "L*0.75*(1-exp(-4*d/3))",
+   "check": "risposta-L*0.75*(1-exp(-4*d/3))",
+   "prompt": "Due sequenze di \\({{L}}\\) siti sono separate da \\(d={{d|2}}\\) sostituzioni per sito. Quante differenze si attendono, con \\(p=\\frac34(1-e^{-4d/3})\\)?",
+   "explanation": "La frazione attesa di siti diversi è \\(p\\simeq{{0.75*(1-exp(-4*d/3))|3}}\\), e le differenze \\(Lp\\simeq{{risposta|1}}\\). Le sostituzioni multiple nello stesso sito restano nascoste, e \\(p\\) non supera mai 3/4.",
+   "avanzato": true,
+   "format": "\\({{valore|1}}\\)",
+   "distractors": [
+    {
+     "value": "L*min(d,9)",
+     "why": "Sostituzioni successive nello stesso sito si nascondono a vicenda."
+    },
+    {
+     "value": "L*(1-exp(-4*d/3))",
+     "why": "Il limite è 3/4: due basi casuali coincidono in un caso su quattro."
+    },
+    {
+     "value": "L*0.75*exp(-4*d/3)",
+     "why": "La frazione di siti diversi cresce con \\(d\\)."
+    },
+    {
+     "value": "L*0.75*(1-exp(-d))",
+     "why": "L’esponente è \\(-4d/3\\)."
+    }
+   ]
+  },
+  {
+   "id": "pb15-distanza",
+   "topic": "la distanza evolutiva",
+   "concepts": [
+    "distanza evolutiva"
+   ],
+   "difficulty": "alta",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "p",
+     "from": 0.02,
+     "to": 0.7,
+     "step": 0.01
+    }
+   ],
+   "guards": [
+    "abs(p)"
+   ],
+   "answer": "(-0.75*ln(1-4*p/3))",
+   "check": "risposta-(-0.75*ln(1-4*p/3))",
+   "prompt": "Due sequenze differiscono nel \\({{p*100|0}}\\%\\) dei siti. Quanto vale la distanza evolutiva stimata con il modello di Jukes e Cantor, \\(d=-\\frac34\\ln(1-\\frac{4p}{3})\\)?",
+   "explanation": "Si ha \\(1-4p/3\\simeq{{1-4*p/3|3}}\\) e \\(d\\simeq{{risposta|3}}\\) sostituzioni per sito. Per sequenze vicine la correzione è piccola; vicino a 3/4 la distanza cresce molto più delle differenze.",
+   "avanzato": true,
+   "format": "\\({{valore|3}}\\)",
+   "distractors": [
+    {
+     "value": "p",
+     "why": "Quella è la frazione osservata, senza correzione."
+    },
+    {
+     "value": "-ln(1-p)",
+     "why": "Il modello usa \\(1-4p/3\\) e il fattore 3/4."
+    },
+    {
+     "value": "-0.75*log10(1-4*p/3)",
+     "why": "La formula usa il logaritmo naturale."
+    },
+    {
+     "value": "0.75*(1-exp(-4*p/3))",
+     "why": "Quella formula dà la frazione attesa a partire dalla distanza."
+    }
+   ]
+  },
+  {
+   "id": "pb15-saturazione",
+   "topic": "la saturazione",
+   "concepts": [
+    "saturazione"
+   ],
+   "difficulty": "alta",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "p",
+     "from": 0.05,
+     "to": 0.72,
+     "step": 0.01
+    },
+    {
+     "name": "e",
+     "from": 0.005,
+     "to": 0.03,
+     "step": 0.005
+    }
+   ],
+   "guards": [
+    "abs(p)"
+   ],
+   "answer": "e/(1-4*p/3)",
+   "check": "risposta-e/(1-4*p/3)",
+   "prompt": "Una frazione di siti diversi \\(p={{p|2}}\\) è misurata con un’incertezza di \\(\\pm{{e|3}}\\). Quale incertezza ne risulta sulla distanza di Jukes e Cantor, usando la derivata \\(\\mathrm dd/\\mathrm dp=1/(1-4p/3)\\)?",
+   "explanation": "L’incertezza si moltiplica per \\(1/(1-4p/3)\\simeq{{1/(1-4*p/3)|2}}\\): \\(\\pm{{risposta|3}}\\) sostituzioni per sito. Vicino al limite di 3/4 la derivata diverge: è la saturazione.",
+   "avanzato": true,
+   "format": "\\(\\pm{{valore|3}}\\)",
+   "distractors": [
+    {
+     "value": "e",
+     "why": "Lontano dalla saturazione è quasi così; vicino a 3/4 l’incertezza cresce."
+    },
+    {
+     "value": "e*(1-4*p/3)",
+     "why": "L’incertezza va divisa per \\(1-4p/3\\)."
+    },
+    {
+     "value": "e/(1-p)",
+     "why": "La derivata è \\(1/(1-4p/3)\\)."
+    },
+    {
+     "value": "e/(1-4*p/3)*0.75",
+     "why": "La derivata di \\(-\\frac34\\ln(1-\\frac{4p}{3})\\) è già \\(1/(1-4p/3)\\)."
+    }
+   ]
+  },
+  {
+   "id": "pb15-upgma",
+   "topic": "un metodo di distanza",
+   "concepts": [
+    "metodo di distanza"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "ab",
+     "from": 0.02,
+     "to": 0.2,
+     "step": 0.01
+    },
+    {
+     "name": "ac",
+     "from": 0.21,
+     "to": 0.5,
+     "step": 0.01
+    },
+    {
+     "name": "bc",
+     "from": 0.21,
+     "to": 0.5,
+     "step": 0.01
+    }
+   ],
+   "guards": [
+    "abs(ac-bc)"
+   ],
+   "answer": "(ac+bc)/4",
+   "check": "risposta-(ac+bc)/4",
+   "prompt": "Le distanze fra tre specie sono A–B \\({{ab|2}}\\), A–C \\({{ac|2}}\\) e B–C \\({{bc|2}}\\). Con il metodo UPGMA, a quale altezza sta il nodo che unisce C al gruppo AB?",
+   "explanation": "UPGMA unisce prima A e B, con il nodo a \\({{ab/2|3}}\\). La distanza del gruppo AB da C è la media, \\({{(ac+bc)/2|3}}\\), e il nodo sta a metà: \\({{risposta|3}}\\).",
+   "format": "\\({{valore|3}}\\)",
+   "distractors": [
+    {
+     "value": "(ac+bc)/2",
+     "why": "L’altezza del nodo è metà della distanza."
+    },
+    {
+     "value": "ab/2",
+     "why": "Quella è l’altezza del nodo di A e B."
+    },
+    {
+     "value": "min(ac,bc)/2",
+     "why": "La distanza del gruppo AB da C è la media delle due."
+    },
+    {
+     "value": "(ab+ac+bc)/6",
+     "why": "Il nodo di C dipende dalle distanze A–C e B–C."
+    }
+   ]
+  },
+  {
+   "id": "pb15-parsimonia",
+   "topic": "massima parsimonia",
+   "concepts": [
+    "massima parsimonia"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "n",
+     "from": 4,
+     "to": 30
+    }
+   ],
+   "guards": [
+    "abs(n)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Per \\({{n}}\\) sequenze allineate si confrontano tutti gli alberi possibili. Quale criterio usa la massima parsimonia per scegliere il migliore?",
+   "explanation": "La massima parsimonia sceglie l’albero che spiega le sequenze osservate con il minor numero di cambiamenti. Il numero di alberi cresce in modo esplosivo con le specie, e i programmi usano strategie di ricerca.",
+   "choices": [
+    {
+     "text": "il minor numero di cambiamenti necessari",
+     "correct": true
+    },
+    {
+     "text": "la massima probabilità secondo un modello di sostituzione",
+     "why": "Quello è il criterio della massima verosimiglianza."
+    },
+    {
+     "text": "l’unione successiva delle coppie più vicine",
+     "why": "Quello è un metodo di distanza."
+    },
+    {
+     "text": "l’albero con più rami lunghi",
+     "why": "Si cercano meno cambiamenti possibile."
+    },
+    {
+     "text": "l’ordine alfabetico delle specie",
+     "why": "L’ordine delle punte è arbitrario."
+    }
+   ]
+  },
+  {
+   "id": "pb15-verosimiglianza",
+   "topic": "massima verosimiglianza",
+   "concepts": [
+    "massima verosimiglianza"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "n",
+     "from": 4,
+     "to": 30
+    }
+   ],
+   "guards": [
+    "abs(n)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un programma valuta alberi di \\({{n}}\\) specie calcolando, per ciascuno, la probabilità di osservare le sequenze date secondo un modello di sostituzione. Quale metodo usa?",
+   "explanation": "È la massima verosimiglianza: sceglie l’albero, con le lunghezze dei rami, che rende più probabili le sequenze osservate secondo un modello esplicito delle sostituzioni.",
+   "choices": [
+    {
+     "text": "massima verosimiglianza",
+     "correct": true
+    },
+    {
+     "text": "massima parsimonia",
+     "why": "La parsimonia conta i cambiamenti, senza un modello probabilistico."
+    },
+    {
+     "text": "UPGMA",
+     "why": "UPGMA è un metodo di distanza."
+    },
+    {
+     "text": "orologio molecolare",
+     "why": "L’orologio data i nodi, e lascia la topologia ad altri metodi."
+    },
+    {
+     "text": "bootstrap",
+     "why": "Il bootstrap misura il sostegno dei nodi."
+    }
+   ]
+  },
+  {
+   "id": "pb15-sostegno",
+   "topic": "il sostegno dei rami",
+   "concepts": [
+    "sostegno dei rami"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "b",
+     "from": 40,
+     "to": 100
+    }
+   ],
+   "guards": [
+    "abs(b)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un nodo di un albero ha un valore di bootstrap di \\({{b}}\\). Come si ottiene questa misura di sostegno?",
+   "explanation": "Si ricostruisce l’albero da molti allineamenti ricampionati, scegliendo a caso le colonne con reinserimento, e si conta in quale percentuale delle ricostruzioni compare quel nodo. Un albero è un’ipotesi, e ogni nodo ha il suo sostegno.",
+   "choices": [
+    {
+     "text": "ricostruendo l’albero da molti allineamenti ricampionati",
+     "correct": true
+    },
+    {
+     "text": "contando le specie sotto il nodo",
+     "why": "Il valore misura quante ricostruzioni ritrovano il nodo."
+    },
+    {
+     "text": "misurando l’età del nodo con i fossili",
+     "why": "Quella è la calibrazione dell’orologio."
+    },
+    {
+     "text": "sommando le lunghezze dei rami",
+     "why": "Il sostegno riguarda la solidità della topologia."
+    },
+    {
+     "text": "con un solo calcolo esatto",
+     "why": "Il bootstrap ripete la ricostruzione molte volte."
+    }
+   ]
+  },
+  {
+   "id": "pb15-orologio",
+   "topic": "l’orologio dell’RNA ribosomiale",
+   "concepts": [
+    "orologio molecolare"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "p",
+     "from": 0.5,
+     "to": 10.0,
+     "step": 0.5
+    },
+    {
+     "name": "r",
+     "from": 30,
+     "to": 80,
+     "step": 5
+    }
+   ],
+   "guards": [
+    "abs(p)"
+   ],
+   "answer": "p*r",
+   "check": "risposta-p*r",
+   "prompt": "Nei batteri le sequenze dell’RNA ribosomiale 16S divergono di circa l’1% ogni \\({{r}}\\) milioni di anni. Due batteri differiscono nel \\({{p|1}}\\%\\) dei siti. Senza correzioni, da quanti milioni di anni si sono separati?",
+   "explanation": "Il tempo è proporzionale alla divergenza: \\({{p|1}}\\cdot{{r}}={{risposta|0}}\\) milioni di anni. Per divergenze piccole la correzione di Jukes e Cantor cambia poco la stima.",
+   "format": "\\({{valore|0}}\\) milioni di anni",
+   "distractors": [
+    {
+     "value": "p*r/2",
+     "why": "Il ritmo è già riferito alla divergenza fra le due sequenze."
+    },
+    {
+     "value": "r/p",
+     "why": "Il tempo cresce con la divergenza."
+    },
+    {
+     "value": "p*r*2",
+     "why": "L’1% ogni \\(r\\) milioni di anni vale per la coppia."
+    },
+    {
+     "value": "p+r",
+     "why": "Il tempo è il prodotto della divergenza per il ritmo."
+    }
+   ]
+  },
+  {
+   "id": "pb15-separazione",
+   "topic": "datare una separazione",
+   "concepts": [
+    "orologio molecolare",
+    "distanza evolutiva"
+   ],
+   "difficulty": "alta",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "p",
+     "from": 0.05,
+     "to": 0.6,
+     "step": 0.01
+    },
+    {
+     "name": "r",
+     "from": 0.5,
+     "to": 5.0,
+     "step": 0.1
+    }
+   ],
+   "guards": [
+    "abs(p)"
+   ],
+   "answer": "(-0.75*ln(1-4*p/3))/(2*r*1e-10)/1e9",
+   "check": "risposta-(-0.75*ln(1-4*p/3))/(2*r*1e-10)/1e9",
+   "prompt": "In regioni conservate dell’RNA ribosomiale due linee differiscono nel \\({{p*100|0}}\\%\\) dei siti. Con un tasso di \\({{r|1}}\\cdot10^{-10}\\) sostituzioni per sito per anno in ciascuna linea, quanti miliardi di anni fa si sono separate, correggendo con Jukes e Cantor?",
+   "explanation": "La distanza corretta è \\(d\\simeq{{(-0.75*ln(1-4*p/3))|3}}\\); le due linee accumulano sostituzioni insieme, \\(d=2rt\\), e \\(t\\simeq{{risposta|2}}\\) miliardi di anni.",
+   "avanzato": true,
+   "format": "\\({{valore|2}}\\) miliardi di anni",
+   "distractors": [
+    {
+     "value": "p/(2*r*1e-10)/1e9",
+     "why": "Va usata la distanza corretta per le sostituzioni multiple."
+    },
+    {
+     "value": "(-0.75*ln(1-4*p/3))/(r*1e-10)/1e9",
+     "why": "Le due linee accumulano sostituzioni entrambe."
+    },
+    {
+     "value": "(-0.75*ln(1-4*p/3))/(2*r*1e-10)/1e6",
+     "why": "Un miliardo di anni vale \\(10^9\\) anni."
+    },
+    {
+     "value": "(-0.75*ln(1-4*p/3))*(2*r*1e-10)*1e9",
+     "why": "Il tempo è la distanza divisa per il doppio del tasso."
+    }
+   ]
+  },
+  {
+   "id": "pb15-rrna",
+   "topic": "perché l’RNA ribosomiale",
+   "concepts": [
+    "RNA ribosomiale"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "a",
+     "from": 1970,
+     "to": 1990
+    }
+   ],
+   "guards": [
+    "abs(a)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Nel \\({{a}}\\) Woese confrontava l’RNA ribosomiale di organismi diversissimi. Perché questa molecola è adatta a un albero di tutti i viventi?",
+   "explanation": "È presente in tutti gli organismi con la stessa funzione, cambia abbastanza lentamente da restare lontana dalla saturazione su miliardi di anni, ha anche regioni variabili, e passa raramente da un organismo all’altro per trasferimento orizzontale.",
+   "choices": [
+    {
+     "text": "è universale, cambia lentamente e viene trasferita di rado fra organismi",
+     "correct": true
+    },
+    {
+     "text": "è la molecola che cambia più in fretta",
+     "why": "Una molecola veloce si saturerebbe su distanze di miliardi di anni."
+    },
+    {
+     "text": "si trova soltanto nei batteri",
+     "why": "Si trova in tutti i viventi."
+    },
+    {
+     "text": "codifica tutte le proteine della cellula",
+     "why": "L’RNA ribosomiale fa parte del ribosoma, senza codificare proteine."
+    },
+    {
+     "text": "passa spesso fra specie lontane",
+     "why": "Al contrario, il trasferimento orizzontale è raro."
+    }
+   ]
+  },
+  {
+   "id": "pb15-archei",
+   "topic": "i tre domini",
+   "concepts": [
+    "dominio",
+    "archei"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "T",
+     "from": 20,
+     "to": 110,
+     "step": 2
+    }
+   ],
+   "guards": [
+    "abs(T)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un microrganismo senza nucleo, isolato a \\({{T}}\\ ^\\circ\\mathrm C\\), ha membrane di isoprenoidi legati al glicerolo con legami etere e una parete priva di peptidoglicano. A quale dominio appartiene?",
+   "explanation": "Membrane con legami etere e pareti senza peptidoglicano sono caratteri degli archei, procarioti come i batteri ma con RNA polimerasi e ribosomi più simili a quelli degli eucarioti.",
+   "choices": [
+    {
+     "text": "Archaea",
+     "correct": true
+    },
+    {
+     "text": "Bacteria",
+     "why": "I batteri hanno lipidi con legami estere e pareti di peptidoglicano."
+    },
+    {
+     "text": "Eucarya",
+     "why": "Gli eucarioti hanno un nucleo."
+    },
+    {
+     "text": "virus",
+     "why": "I virus sono privi di metabolismo e di membrane cellulari."
+    },
+    {
+     "text": "nessuno, perché manca il nucleo",
+     "why": "Batteri e archei sono entrambi privi di nucleo."
+    }
+   ]
+  },
+  {
+   "id": "pb15-batteri",
+   "topic": "batteri ed eucarioti",
+   "concepts": [
+    "batteri",
+    "eucarioti"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "d",
+     "from": 1,
+     "to": 50
+    }
+   ],
+   "guards": [
+    "abs(d)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Una cellula di \\({{d}}\\ \\mathrm{\\mu m}\\) ha un nucleo delimitato da membrane e mitocondri. Un’altra, senza nucleo, ha una parete di peptidoglicano e lipidi con legami estere. A quali domini appartengono?",
+   "explanation": "La prima è un eucariote, con nucleo e organelli; la seconda un batterio, riconoscibile dalla parete di peptidoglicano e dai lipidi con legami estere.",
+   "choices": [
+    {
+     "text": "eucariote la prima, batterio la seconda",
+     "correct": true
+    },
+    {
+     "text": "batterio la prima, archeo la seconda",
+     "why": "Il nucleo indica un eucariote."
+    },
+    {
+     "text": "archeo la prima, eucariote la seconda",
+     "why": "Il nucleo indica un eucariote, il peptidoglicano un batterio."
+    },
+    {
+     "text": "entrambe eucarioti",
+     "why": "La seconda è priva di nucleo."
+    },
+    {
+     "text": "entrambe archei",
+     "why": "Gli archei sono privi di nucleo e di peptidoglicano."
+    }
+   ]
+  },
+  {
+   "id": "pb15-radice",
+   "topic": "radicare l’albero universale",
+   "concepts": [
+    "radicamento con geni duplicati"
+   ],
+   "difficulty": "alta",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "a",
+     "from": 1989,
+     "to": 2030
+    }
+   ],
+   "guards": [
+    "abs(a)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Nel \\({{a}}\\) un corso spiega come Gogarten e Iwabe radicarono l’albero universale nel 1989, senza un gruppo esterno alla vita. Quale fu l’idea?",
+   "explanation": "Usarono geni duplicati prima di LUCA, come i due fattori di allungamento della traduzione: le due copie formano alberi paralleli, e ciascuna fa da gruppo esterno per l’altra. La radice cadde fra i Batteri e gli altri domini.",
+   "choices": [
+    {
+     "text": "usare geni duplicati prima di LUCA, una copia come gruppo esterno dell’altra",
+     "correct": true
+    },
+    {
+     "text": "usare un virus come gruppo esterno",
+     "why": "I virus derivano i loro geni dalle cellule."
+    },
+    {
+     "text": "mettere la radice sul ramo più lungo",
+     "why": "La lunghezza di un ramo non indica la radice."
+    },
+    {
+     "text": "usare i fossili più antichi",
+     "why": "I fossili dei primi microrganismi sono pochi e discussi."
+    },
+    {
+     "text": "scegliere la specie più semplice",
+     "why": "Nessuna specie attuale è un antenato."
+    }
+   ]
+  },
+  {
+   "id": "pb15-orizzontale",
+   "topic": "il trasferimento genico orizzontale",
+   "concepts": [
+    "trasferimento genico orizzontale"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "n",
+     "from": 2,
+     "to": 30
+    }
+   ],
+   "guards": [
+    "abs(n)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Lo stesso gene di resistenza a un antibiotico compare in \\({{n}}\\) specie batteriche lontane fra loro. Come ci è arrivato, con ogni probabilità?",
+   "explanation": "Per trasferimento genico orizzontale: i batteri assorbono DNA dall’ambiente, lo ricevono da altre cellule per contatto o da virus. Un gene trasferito ha una storia diversa da quella dell’organismo che lo porta.",
+   "choices": [
+    {
+     "text": "per trasferimento genico orizzontale fra cellule",
+     "correct": true
+    },
+    {
+     "text": "per mutazioni identiche comparse indipendentemente",
+     "why": "È molto più probabile un trasferimento."
+    },
+    {
+     "text": "dall’ultimo antenato comune",
+     "why": "Il gene si diffonde in fretta fra specie lontane."
+    },
+    {
+     "text": "per deriva genetica",
+     "why": "La deriva cambia le frequenze, senza trasportare geni fra specie."
+    },
+    {
+     "text": "dall’antibiotico stesso",
+     "why": "L’antibiotico seleziona i resistenti senza creare il gene."
+    }
+   ]
+  },
+  {
+   "id": "pb15-asgard",
+   "topic": "due domini o tre",
+   "concepts": [
+    "ipotesi dei due domini"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "a",
+     "from": 2015,
+     "to": 2035
+    }
+   ],
+   "guards": [
+    "abs(a)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Nel \\({{a}}\\) un articolo discute gli archei di Asgard. Che cosa sostiene l’ipotesi dei due domini?",
+   "explanation": "Gli eucarioti nascono all’interno degli archei, vicino agli Heimdallarchaeia del gruppo di Asgard: i domini primari sono Batteri e Archei, e gli eucarioti sono archei che hanno incorporato un batterio, il futuro mitocondrio.",
+   "choices": [
+    {
+     "text": "che gli eucarioti nascono all’interno degli archei",
+     "correct": true
+    },
+    {
+     "text": "che gli archei nascono all’interno dei batteri",
+     "why": "L’ipotesi riguarda la posizione degli eucarioti."
+    },
+    {
+     "text": "che gli eucarioti sono il gruppo più antico",
+     "why": "La radice sta fra Batteri e Archei."
+    },
+    {
+     "text": "che i virus formano il terzo dominio",
+     "why": "I virus restano fuori dall’albero cellulare."
+    },
+    {
+     "text": "che batteri e archei sono lo stesso dominio",
+     "why": "Batteri e Archei sono i due domini primari."
+    }
+   ]
+  },
+  {
+   "id": "pb15-luca",
+   "topic": "che cosa sappiamo di LUCA",
+   "concepts": [
+    "LUCA"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "p",
+     "from": 2000,
+     "to": 3000,
+     "step": 20
+    }
+   ],
+   "guards": [
+    "abs(p)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Una ricostruzione del 2024 attribuisce a LUCA circa \\({{p}}\\) proteine. Quale caratteristica è condivisa da tutti i suoi discendenti, e quindi gli appartiene con certezza?",
+   "explanation": "Tutti i viventi usano DNA, ribosomi, il codice genetico universale, L-amminoacidi e ATP: LUCA li aveva. Viveva in un ecosistema con altri organismi, e la sua storia era già lunga.",
+   "choices": [
+    {
+     "text": "DNA, ribosomi e codice genetico universale",
+     "correct": true
+    },
+    {
+     "text": "un nucleo e mitocondri",
+     "why": "Quelli sono caratteri degli eucarioti."
+    },
+    {
+     "text": "la fotosintesi ossigenica",
+     "why": "La fotosintesi ossigenica comparve molto dopo."
+    },
+    {
+     "text": "un genoma di RNA",
+     "why": "LUCA aveva già il DNA."
+    },
+    {
+     "text": "la respirazione con l’ossigeno",
+     "why": "L’ossigeno libero comparve molto più tardi."
+    }
+   ]
+  },
+  {
+   "id": "pb15-quando",
+   "topic": "quando visse LUCA",
+   "concepts": [
+    "LUCA"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "a",
+     "from": 4.38,
+     "to": 4.45,
+     "step": 0.01
+    },
+    {
+     "name": "l",
+     "from": 4.09,
+     "to": 4.33,
+     "step": 0.01
+    }
+   ],
+   "guards": [
+    "max(0,a-l-0.03)"
+   ],
+   "answer": "(a-l)*1000",
+   "check": "risposta-(a-l)*1000",
+   "prompt": "Gli zirconi indicano acqua liquida sulla Terra da circa \\({{a|2}}\\) miliardi di anni fa, e una stima colloca LUCA a \\({{l|2}}\\) miliardi di anni fa. Quanti milioni di anni restano per l’evoluzione che precede LUCA?",
+   "explanation": "L’intervallo è \\(({{a|2}}-{{l|2}})\\cdot1000={{risposta|0}}\\) milioni di anni: breve rispetto alla storia della Terra, se le datazioni sono corrette.",
+   "format": "\\({{valore|0}}\\)",
+   "distractors": [
+    {
+     "value": "(a-l)*100",
+     "why": "Un miliardo di anni vale mille milioni."
+    },
+    {
+     "value": "(a+l)*1000",
+     "why": "Si chiede la differenza fra le due date."
+    },
+    {
+     "value": "l*1000",
+     "why": "Quella è l’età di LUCA, in milioni di anni."
+    },
+    {
+     "value": "(4.57-l)*1000",
+     "why": "Il riferimento è la comparsa dell’acqua liquida."
+    }
+   ]
+  }
+ ]
+}
