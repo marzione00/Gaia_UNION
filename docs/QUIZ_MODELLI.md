@@ -4,7 +4,7 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 2105 su 113 unità delle 125 con moduli, per una riserva di 14.076.377 quesiti concreti. I concetti coperti sono 2065 dei 2065 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 2130 su 114 unità delle 125 con moduli, per una riserva di 14.287.293 quesiti concreti. I concetti coperti sono 2087 dei 2087 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
@@ -31,6 +31,7 @@ Finora i modelli sono 2105 su 113 unità delle 125 con moduli, per una riserva d
 | biology-21 | 24 | 104.172 | 23 | 23 | nessuno |
 | biology-22 | 20 | 87.996 | 20 | 20 | nessuno |
 | biology-23 | 24 | 41.483 | 21 | 21 | nessuno |
+| biology-24 | 25 | 210.916 | 22 | 22 | nessuno |
 | chemistry-01 | 17 | 3893 | 20 | 20 | nessuno |
 | chemistry-02 | 22 | 39.776 | 20 | 20 | nessuno |
 | chemistry-03 | 18 | 1776 | 18 | 18 | nessuno |
@@ -823,6 +824,38 @@ Difficoltà: 3 base, 16 media, 1 alta.
 | `pb23-zona` | il clima e la zona abitabile | media | 80 | 23 | zona abitabile |
 
 Difficoltà: 4 base, 18 media, 2 alta.
+
+## biology-24
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pb24-keplero` | anni di pochi giorni | media | 90 | 2067 | terza legge di Keplero; periodo orbitale |
+| `pb24-semiasse` | periodo e distanza | base | 80 | 31 | periodo orbitale; flusso stellare |
+| `pb24-flusso` | il flusso di una nana rossa | base | 80 | 3568 | flusso stellare; zona abitabile |
+| `pb24-bordo` | quanto dura l’anno al bordo interno | alta | 120 | 3403 | zona abitabile; terza legge di Keplero |
+| `pb24-sincronizzazione` | il tempo di sincronizzazione | media | 100 | 1802 | tempo di sincronizzazione; forze di marea |
+| `pb24-sincrona` | una faccia sempre alla stella | base | 70 | 37 | rotazione sincrona |
+| `pb24-marea` | perché i pianeti si sincronizzano | media | 80 | 31 | forze di marea |
+| `pb24-giorno` | il giorno solare | alta | 110 | 3184 | rotazione sincrona; periodo orbitale |
+| `pb24-transito` | la probabilità di un transito | media | 90 | 1988 | nana rossa |
+| `pb24-profondita` | quanta luce oscura un pianeta | media | 90 | 1581 | nana rossa; massa stellare |
+| `pb24-superbrillamento` | l’energia di un superbrillamento | media | 100 | 7195 | superbrillamento; luminosità |
+| `pb24-xuv` | la frazione di alta energia | media | 90 | 2208 | raggi X; radiazione ultravioletta |
+| `pb24-fuga` | la fuga limitata dall’energia | alta | 120 | 25.536 | fuga idrodinamica; perdita atmosferica |
+| `pb24-oceani` | quanti oceani in un miliardo di anni | media | 100 | 863 | perdita atmosferica |
+| `pb24-vita` | una stella che non muore | media | 90 | 2379 | tempo di permanenza in sequenza principale |
+| `pb24-convettiva` | convezione completa | media | 80 | 27 | convezione completa |
+| `pb24-nanabruna` | il limite inferiore delle stelle | base | 70 | 22 | massa stellare; nana rossa |
+| `pb24-tipo` | il colore delle nane rosse | base | 70 | 33 | tipo spettrale |
+| `pb24-luminosita` | luminosità da raggio e temperatura | media | 100 | 1678 | luminosità |
+| `pb24-presequenza` | una giovinezza troppo luminosa | media | 80 | 21 | fase di presequenza principale; perdita atmosferica |
+| `pb24-ossigeno` | ossigeno senza vita | media | 80 | 29 | perdita atmosferica; radiazione ultravioletta |
+| `pb24-campo` | difendere l’atmosfera | media | 80 | 28 | campo magnetico planetario; attività stellare |
+| `pb24-brillamento` | i brillamenti | base | 70 | 29 | brillamento; attività stellare |
+| `pb24-roccia` | roccia nuda o atmosfera | alta | 120 | 153.153 | flusso stellare; perdita atmosferica |
+| `pb24-ultravioletto` | proteggersi dall’ultravioletto | base | 70 | 23 | radiazione ultravioletta |
+
+Difficoltà: 7 base, 14 media, 4 alta.
 
 ## chemistry-01
 

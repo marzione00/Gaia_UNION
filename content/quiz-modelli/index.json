@@ -255,6 +255,17 @@
    "riserva": 41483
   },
   {
+   "unit": "biology-24",
+   "planet": 98,
+   "discipline": "Biologia",
+   "livello": "base",
+   "title": "Abitabilità attorno alle nane rosse · modelli parametrici",
+   "path": "content/quiz-modelli/biology-24.json",
+   "modelli": 25,
+   "concetti": 22,
+   "riserva": 210916
+  },
+  {
    "unit": "chemistry-01",
    "planet": 50,
    "discipline": "Chimica",

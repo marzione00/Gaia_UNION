@@ -1,0 +1,1242 @@
+{
+ "schemaVersion": 1,
+ "unit": "biology-24",
+ "planet": 98,
+ "discipline": "Biologia",
+ "livello": "base",
+ "title": "Abitabilità attorno alle nane rosse · modelli parametrici",
+ "nota": "Ogni modello dichiara i parametri, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente e la formula di ciascun distrattore. Un seme estrae un quesito concreto.",
+ "templates": [
+  {
+   "id": "pb24-keplero",
+   "topic": "anni di pochi giorni",
+   "concepts": [
+    "terza legge di Keplero",
+    "periodo orbitale"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "a",
+     "from": 0.01,
+     "to": 0.2,
+     "step": 0.005
+    },
+    {
+     "name": "M",
+     "from": 0.08,
+     "to": 0.6,
+     "step": 0.01
+    }
+   ],
+   "guards": [
+    "abs(a)"
+   ],
+   "answer": "365.25*sqrt(a*a*a/M)",
+   "check": "risposta-365.25*sqrt(a*a*a/M)",
+   "prompt": "Un pianeta orbita a \\({{a|3}}\\ \\mathrm{UA}\\) da una nana rossa di \\({{M|2}}\\) masse solari. Quanto dura il suo anno, in giorni?",
+   "explanation": "Con la terza legge di Keplero \\(P=365{,}25\\sqrt{a^3/M}=365{,}25\\sqrt{ {{a|3}}^3/{{M|2}} }\\simeq{{risposta|1}}\\) giorni. Proxima b, a 0,0485 UA da una stella di 0,122 masse solari, compie un’orbita in circa 11,2 giorni.",
+   "format": "\\({{valore|1}}\\) giorni",
+   "distractors": [
+    {
+     "value": "365.25*pow(a,1.5)",
+     "why": "Una stella meno massiccia attrae meno: conta anche la sua massa."
+    },
+    {
+     "value": "365.25*sqrt(a*a*a*M)",
+     "why": "La massa della stella sta al denominatore."
+    },
+    {
+     "value": "365.25*sqrt(a/M)",
+     "why": "Il quadrato del periodo è proporzionale al cubo del semiasse."
+    },
+    {
+     "value": "365.25*sqrt(a*a*a/M)*24",
+     "why": "Quel valore è in ore."
+    }
+   ]
+  },
+  {
+   "id": "pb24-semiasse",
+   "topic": "periodo e distanza",
+   "concepts": [
+    "periodo orbitale",
+    "flusso stellare"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "kk",
+     "from": 1.5,
+     "to": 9.0,
+     "step": 0.25
+    }
+   ],
+   "guards": [
+    "abs(kk)"
+   ],
+   "answer": "pow(kk,1.5)",
+   "check": "risposta-pow(kk,1.5)",
+   "prompt": "Attorno alla stessa stella un pianeta ha semiasse maggiore \\({{kk|2}}\\) volte quello di un altro. Quante volte più lungo è il suo periodo orbitale?",
+   "explanation": "Con \\(P^2\\propto a^3\\) il periodo cresce come \\(a^{3/2}\\): \\({{kk|2}}^{3/2}\\simeq{{risposta|2}}\\). Il flusso ricevuto, invece, cala di \\({{kk*kk|2}}\\) volte.",
+   "format": "\\({{valore|2}}\\)",
+   "distractors": [
+    {
+     "value": "kk",
+     "why": "Il periodo cresce più rapidamente della distanza."
+    },
+    {
+     "value": "kk*kk",
+     "why": "Quello è il fattore di riduzione del flusso."
+    },
+    {
+     "value": "pow(kk,3)",
+     "why": "Il cubo del semiasse è proporzionale al quadrato del periodo."
+    },
+    {
+     "value": "sqrt(kk)",
+     "why": "L’esponente della legge di Keplero è 3/2."
+    }
+   ]
+  },
+  {
+   "id": "pb24-flusso",
+   "topic": "il flusso di una nana rossa",
+   "concepts": [
+    "flusso stellare",
+    "zona abitabile"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "L",
+     "from": 0.0005,
+     "to": 0.05,
+     "step": 0.0005
+    },
+    {
+     "name": "a",
+     "from": 0.01,
+     "to": 0.2,
+     "step": 0.005
+    }
+   ],
+   "guards": [
+    "max(0,L/(a*a)-0.02)",
+    "max(0,50-L/(a*a))"
+   ],
+   "answer": "L/(a*a)",
+   "check": "risposta-L/(a*a)",
+   "prompt": "Un pianeta orbita a \\({{a|3}}\\ \\mathrm{UA}\\) da una nana rossa di \\({{L|4}}\\) luminosità solari. Quanto flusso riceve, in unità del flusso terrestre?",
+   "explanation": "Si ha \\(S/S_\\oplus=L/a^2={{L|4}}/{{a|3}}^2\\simeq{{risposta|3}}\\). Con i flussi efficaci conservativi, fra 1,01 e 0,34, il pianeta è nella zona abitabile se il valore cade in quell’intervallo.",
+   "format": "\\({{valore|3}}\\)",
+   "distractors": [
+    {
+     "value": "L/a",
+     "why": "Il flusso decresce con il quadrato della distanza."
+    },
+    {
+     "value": "a*a/L",
+     "why": "Il flusso è proporzionale alla luminosità."
+    },
+    {
+     "value": "sqrt(L)/a",
+     "why": "Quella espressione è la radice del flusso."
+    },
+    {
+     "value": "L/(a*a*a)",
+     "why": "Il flusso decresce con il quadrato della distanza."
+    }
+   ]
+  },
+  {
+   "id": "pb24-bordo",
+   "topic": "quanto dura l’anno al bordo interno",
+   "concepts": [
+    "zona abitabile",
+    "terza legge di Keplero"
+   ],
+   "difficulty": "alta",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "L",
+     "from": 0.0005,
+     "to": 0.04,
+     "step": 0.0005
+    },
+    {
+     "name": "M",
+     "from": 0.08,
+     "to": 0.5,
+     "step": 0.01
+    }
+   ],
+   "guards": [
+    "abs(L)"
+   ],
+   "answer": "365.25*sqrt(pow(L/1.01,1.5)/M)",
+   "check": "risposta-365.25*sqrt(pow(L/1.01,1.5)/M)",
+   "prompt": "Una nana rossa ha \\({{L|4}}\\) luminosità solari e \\({{M|2}}\\) masse solari. Quanto dura l’anno di un pianeta al bordo interno della sua zona abitabile, dove il flusso è 1,01 volte quello terrestre?",
+   "explanation": "Il bordo è a \\(a=\\sqrt{L/1{,}01}\\simeq{{sqrt(L/1.01)|4}}\\ \\mathrm{UA}\\); con Keplero \\(P=365{,}25\\sqrt{a^3/M}\\simeq{{risposta|2}}\\) giorni. Per le nane rosse più piccole l’anno dura pochi giorni.",
+   "format": "\\({{valore|2}}\\) giorni",
+   "distractors": [
+    {
+     "value": "365.25*sqrt(pow(L/1.01,3)/M)",
+     "why": "La distanza del bordo è \\(\\sqrt{L/S_\\mathrm{eff}}\\)."
+    },
+    {
+     "value": "365.25*pow(L/1.01,0.75)",
+     "why": "Conta anche la massa della stella."
+    },
+    {
+     "value": "365.25*sqrt(pow(L/1.01,1.5)*M)",
+     "why": "La massa sta al denominatore."
+    },
+    {
+     "value": "sqrt(pow(L/1.01,1.5)/M)",
+     "why": "Quel valore è in anni."
+    }
+   ]
+  },
+  {
+   "id": "pb24-sincronizzazione",
+   "topic": "il tempo di sincronizzazione",
+   "concepts": [
+    "tempo di sincronizzazione",
+    "forze di marea"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "a",
+     "from": 0.01,
+     "to": 0.2,
+     "step": 0.005
+    },
+    {
+     "name": "M",
+     "from": 0.08,
+     "to": 0.6,
+     "step": 0.01
+    }
+   ],
+   "guards": [
+    "abs(a)"
+   ],
+   "answer": "pow(a,6)/(M*M)",
+   "check": "risposta/(pow(a,6)/(M*M))-1",
+   "prompt": "Il tempo per raggiungere la rotazione sincrona è proporzionale ad \\(a^6/M^2\\). Rispetto a un pianeta uguale alla Terra a 1 UA dal Sole, quanto è più breve per uno a \\({{a|3}}\\ \\mathrm{UA}\\) da una stella di \\({{M|2}}\\) masse solari?",
+   "explanation": "Il rapporto vale \\({{a|3}}^6/{{M|2}}^2\\simeq{{risposta/pow(10,floor(log10(risposta)))|2}}\\cdot10^{{{floor(log10(risposta))}}}\\). La sesta potenza della distanza rende i pianeti vicini alle nane rosse sincroni in tempi brevi rispetto all’età della stella.",
+   "format": "\\({{valore/pow(10,floor(log10(valore)))|2}}\\cdot10^{{{floor(log10(valore))}}}\\)",
+   "distractors": [
+    {
+     "value": "pow(a,6)*M*M",
+     "why": "Una stella più massiccia sincronizza più in fretta: la massa sta al denominatore."
+    },
+    {
+     "value": "pow(a,3)/(M*M)",
+     "why": "La distanza compare alla sesta potenza."
+    },
+    {
+     "value": "pow(a,6)/M",
+     "why": "La massa compare al quadrato."
+    },
+    {
+     "value": "pow(a,6)",
+     "why": "Conta anche la massa della stella."
+    }
+   ]
+  },
+  {
+   "id": "pb24-sincrona",
+   "topic": "una faccia sempre alla stella",
+   "concepts": [
+    "rotazione sincrona"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "P",
+     "from": 2.0,
+     "to": 20.0,
+     "step": 0.5
+    }
+   ],
+   "guards": [
+    "abs(P)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un pianeta in rotazione sincrona compie un’orbita in \\({{P|1}}\\) giorni. Quale affermazione è corretta?",
+   "explanation": "Il pianeta ruota su se stesso una volta per orbita, cioè in \\({{P|1}}\\) giorni: rotazione e rivoluzione si compensano, e la stella resta ferma nel suo cielo. Come la Luna con la Terra, mostra sempre la stessa faccia.",
+   "choices": [
+    {
+     "text": "ruota su se stesso una volta per orbita, e la stella resta ferma nel suo cielo",
+     "correct": true
+    },
+    {
+     "text": "non ruota affatto su se stesso",
+     "why": "Senza rotazione mostrerebbe alla stella tutte le facce."
+    },
+    {
+     "text": "ruota una volta al giorno terrestre",
+     "why": "Il periodo di rotazione è uguale a quello orbitale."
+    },
+    {
+     "text": "la stella sorge e tramonta ogni orbita",
+     "why": "Su un pianeta sincrono la stella non tramonta."
+    },
+    {
+     "text": "ha due giorni di luce per orbita",
+     "why": "Quel comportamento descrive una risonanza diversa."
+    }
+   ]
+  },
+  {
+   "id": "pb24-marea",
+   "topic": "perché i pianeti si sincronizzano",
+   "concepts": [
+    "forze di marea"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "a",
+     "from": 0.02,
+     "to": 0.08,
+     "step": 0.002
+    }
+   ],
+   "guards": [
+    "abs(a)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un pianeta a \\({{a|3}}\\ \\mathrm{UA}\\) da una nana rossa ruota più in fretta di quanto orbita. Che cosa lo porta, col tempo, alla rotazione sincrona?",
+   "explanation": "La gravità della stella deforma il pianeta in un rigonfiamento; la rotazione lo trascina in avanti, la stella lo tira indietro, e l’attrito interno dissipa energia di rotazione finché il rigonfiamento resta fermo rispetto alla stella.",
+   "choices": [
+    {
+     "text": "le maree, che dissipano energia di rotazione con l’attrito interno",
+     "correct": true
+    },
+    {
+     "text": "il vento stellare, che frena l’atmosfera",
+     "why": "Il meccanismo è gravitazionale."
+    },
+    {
+     "text": "i brillamenti, che spingono il pianeta",
+     "why": "I brillamenti agiscono sull’atmosfera."
+    },
+    {
+     "text": "il campo magnetico della stella",
+     "why": "La sincronizzazione dipende dalle maree."
+    },
+    {
+     "text": "la luce della stella, che scalda un solo emisfero",
+     "why": "Il riscaldamento segue la sincronizzazione, e la causa è la marea."
+    }
+   ]
+  },
+  {
+   "id": "pb24-giorno",
+   "topic": "il giorno solare",
+   "concepts": [
+    "rotazione sincrona",
+    "periodo orbitale"
+   ],
+   "difficulty": "alta",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "P",
+     "from": 3.0,
+     "to": 30.0,
+     "step": 0.5
+    },
+    {
+     "name": "f",
+     "from": 0.3,
+     "to": 0.9,
+     "step": 0.01
+    }
+   ],
+   "guards": [
+    "max(0,abs(f-0.5)-0.01)"
+   ],
+   "answer": "f*P/(1-f)",
+   "check": "risposta-f*P/(1-f)",
+   "prompt": "Un pianeta con periodo orbitale \\({{P|1}}\\) giorni ruota su se stesso, nello stesso verso, con periodo \\({{f|2}}\\cdot P\\). Quanto dura il suo giorno solare, \\(T=P_\\mathrm{rot}P/(P-P_\\mathrm{rot})\\)?",
+   "explanation": "Con \\(P_\\mathrm{rot}={{f*P|2}}\\) giorni si ottiene \\(T={{f*P|2}}\\cdot{{P|1}}/{{P-f*P|2}}\\simeq{{risposta|1}}\\) giorni. Per un pianeta sincrono \\(P_\\mathrm{rot}=P\\), il denominatore si annulla e la stella non tramonta mai.",
+   "avanzato": true,
+   "format": "\\({{valore|1}}\\) giorni",
+   "distractors": [
+    {
+     "value": "f*P",
+     "why": "Quello è il periodo di rotazione: il giorno solare dipende anche dall’orbita."
+    },
+    {
+     "value": "P/(1-f)",
+     "why": "Al numeratore compare \\(P_\\mathrm{rot}P\\)."
+    },
+    {
+     "value": "f*P/(1+f)",
+     "why": "Al denominatore compare \\(P-P_\\mathrm{rot}\\)."
+    },
+    {
+     "value": "P-f*P",
+     "why": "Il giorno solare è \\(P_\\mathrm{rot}P/(P-P_\\mathrm{rot})\\)."
+    }
+   ]
+  },
+  {
+   "id": "pb24-transito",
+   "topic": "la probabilità di un transito",
+   "concepts": [
+    "nana rossa"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "Rs",
+     "from": 0.1,
+     "to": 0.6,
+     "step": 0.01
+    },
+    {
+     "name": "a",
+     "from": 0.01,
+     "to": 0.2,
+     "step": 0.005
+    }
+   ],
+   "guards": [
+    "abs(a)"
+   ],
+   "answer": "Rs*0.00465/a*100",
+   "check": "risposta-Rs*0.00465/a*100",
+   "prompt": "Un pianeta orbita a \\({{a|3}}\\ \\mathrm{UA}\\) da una nana rossa di \\({{Rs|2}}\\) raggi solari, cioè \\({{Rs*0.00465|5}}\\ \\mathrm{UA}\\). Con quale probabilità, circa \\(R_\\star/a\\), lo vediamo transitare?",
+   "explanation": "La probabilità è \\({{Rs*0.00465|5}}/{{a|3}}\\simeq{{risposta|2}}\\%\\). Per la Terra vista da lontano è circa lo 0,5%: i pianeti vicini alle nane rosse transitano molto più spesso.",
+   "format": "\\({{valore|2}}\\%\\)",
+   "distractors": [
+    {
+     "value": "Rs*0.0465/a*100",
+     "why": "Un raggio solare vale 0,00465 UA."
+    },
+    {
+     "value": "Rs/a",
+     "why": "Il raggio della stella va convertito in unità astronomiche."
+    },
+    {
+     "value": "Rs*0.00465/a*100/2",
+     "why": "La probabilità è circa \\(R_\\star/a\\), senza altri fattori."
+    },
+    {
+     "value": "a/(Rs*0.00465)",
+     "why": "La probabilità è il raggio della stella diviso per la distanza."
+    }
+   ]
+  },
+  {
+   "id": "pb24-profondita",
+   "topic": "quanta luce oscura un pianeta",
+   "concepts": [
+    "nana rossa",
+    "massa stellare"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "Rp",
+     "from": 0.5,
+     "to": 2.0,
+     "step": 0.05
+    },
+    {
+     "name": "Rs",
+     "from": 0.1,
+     "to": 0.6,
+     "step": 0.01
+    }
+   ],
+   "guards": [
+    "abs(Rp)"
+   ],
+   "answer": "pow(Rp*6371/(Rs*695700),2)*100",
+   "check": "risposta-pow(Rp*6371/(Rs*695700),2)*100",
+   "prompt": "Un pianeta di \\({{Rp|2}}\\) raggi terrestri, 6371 km ciascuno, transita davanti a una nana rossa di \\({{Rs|2}}\\) raggi solari, 695 700 km ciascuno. Quale percentuale della luce della stella oscura?",
+   "explanation": "La frazione è il rapporto fra le aree dei dischi: \\((R_p/R_\\star)^2\\simeq{{risposta/pow(10,floor(log10(risposta)))|2}}\\cdot10^{{{floor(log10(risposta))}}}\\%\\). Davanti al Sole un pianeta come la Terra ne oscura appena lo 0,008%.",
+   "format": "\\({{valore/pow(10,floor(log10(valore)))|2}}\\cdot10^{{{floor(log10(valore))}}}\\%\\)",
+   "distractors": [
+    {
+     "value": "Rp*6371/(Rs*695700)*100",
+     "why": "Conta il rapporto fra le aree, cioè il quadrato del rapporto fra i raggi."
+    },
+    {
+     "value": "pow(Rp/Rs,2)*100",
+     "why": "I raggi vanno espressi nella stessa unità."
+    },
+    {
+     "value": "pow(Rp*6371/(Rs*695700),3)*100",
+     "why": "Conta il rapporto fra le aree dei dischi."
+    },
+    {
+     "value": "pow(Rp*6371/(Rs*695700),2)",
+     "why": "Va espressa in percentuale."
+    }
+   ]
+  },
+  {
+   "id": "pb24-superbrillamento",
+   "topic": "l’energia di un superbrillamento",
+   "concepts": [
+    "superbrillamento",
+    "luminosità"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "Em",
+     "from": 1.0,
+     "to": 9.5,
+     "step": 0.5
+    },
+    {
+     "name": "Ee",
+     "from": 24,
+     "to": 27
+    },
+    {
+     "name": "L",
+     "from": 0.0005,
+     "to": 0.05,
+     "step": 0.0005
+    }
+   ],
+   "guards": [
+    "abs(L)"
+   ],
+   "answer": "Em*pow(10,Ee)/(L*3.83e26)",
+   "check": "risposta/(Em*pow(10,Ee)/(L*3.83e26))-1",
+   "prompt": "Un superbrillamento libera \\({{Em|1}}\\cdot10^{ {{Ee}} }\\ \\mathrm J\\) su una nana rossa di \\({{L|4}}\\) luminosità solari, con \\(L_\\odot=3{,}83\\cdot10^{26}\\ \\mathrm W\\). Per quanti secondi la stella dovrebbe brillare normalmente per emettere la stessa energia?",
+   "explanation": "La luminosità della stella è \\({{L|4}}\\cdot3{,}83\\cdot10^{26}\\ \\mathrm W\\), e il tempo è energia diviso potenza: \\({{risposta/pow(10,floor(log10(risposta)))|2}}\\cdot10^{{{floor(log10(risposta))}}}\\ \\mathrm s\\). Un brillamento concentra quell’energia in pochi minuti, soprattutto in ultravioletto e raggi X.",
+   "format": "\\({{valore/pow(10,floor(log10(valore)))|2}}\\cdot10^{{{floor(log10(valore))}}}\\ \\mathrm s\\)",
+   "distractors": [
+    {
+     "value": "Em*pow(10,Ee)/3.83e26",
+     "why": "Va usata la luminosità della nana rossa."
+    },
+    {
+     "value": "Em*pow(10,Ee)*L*3.83e26",
+     "why": "Il tempo è l’energia divisa per la potenza."
+    },
+    {
+     "value": "L*3.83e26/(Em*pow(10,Ee))",
+     "why": "Il tempo è l’energia divisa per la potenza."
+    },
+    {
+     "value": "Em*pow(10,Ee)/(L*3.83e26)/60",
+     "why": "Quel valore è in minuti."
+    }
+   ]
+  },
+  {
+   "id": "pb24-xuv",
+   "topic": "la frazione di alta energia",
+   "concepts": [
+    "raggi X",
+    "radiazione ultravioletta"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "S",
+     "from": 0.3,
+     "to": 1.5,
+     "step": 0.05
+    },
+    {
+     "name": "Fx",
+     "from": 0.05,
+     "to": 1.0,
+     "step": 0.01
+    }
+   ],
+   "guards": [
+    "abs(S)"
+   ],
+   "answer": "Fx/(S*1361)",
+   "check": "risposta/(Fx/(S*1361))-1",
+   "prompt": "Un pianeta riceve \\({{S|2}}\\) volte il flusso terrestre, 1361 W/m², e \\({{Fx|2}}\\ \\mathrm{W/m^2}\\) in raggi X e ultravioletto estremo. Quale frazione del suo flusso è radiazione di alta energia?",
+   "explanation": "Il flusso totale è \\({{S*1361|0}}\\ \\mathrm{W/m^2}\\), e la frazione \\({{Fx|2}}/{{S*1361|0}}\\simeq{{risposta/pow(10,floor(log10(risposta)))|2}}\\cdot10^{{{floor(log10(risposta))}}}\\). Per la Terra è circa \\(4\\cdot10^{-6}\\): attorno alle nane rosse la parte di alta energia è decine di volte più grande.",
+   "format": "\\({{valore/pow(10,floor(log10(valore)))|2}}\\cdot10^{{{floor(log10(valore))}}}\\)",
+   "distractors": [
+    {
+     "value": "Fx/1361",
+     "why": "Il flusso totale è \\({{S|2}}\\) volte quello terrestre."
+    },
+    {
+     "value": "Fx/S",
+     "why": "Il flusso totale va espresso in watt per metro quadrato."
+    },
+    {
+     "value": "S*1361/Fx",
+     "why": "La frazione è il flusso di alta energia diviso per quello totale."
+    },
+    {
+     "value": "Fx*S/1361",
+     "why": "Il flusso totale sta al denominatore."
+    }
+   ]
+  },
+  {
+   "id": "pb24-fuga",
+   "topic": "la fuga limitata dall’energia",
+   "concepts": [
+    "fuga idrodinamica",
+    "perdita atmosferica"
+   ],
+   "difficulty": "alta",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "eps",
+     "from": 0.05,
+     "to": 0.3,
+     "step": 0.05
+    },
+    {
+     "name": "F",
+     "from": 0.05,
+     "to": 1.0,
+     "step": 0.05
+    },
+    {
+     "name": "R",
+     "from": 0.8,
+     "to": 1.5,
+     "step": 0.05
+    },
+    {
+     "name": "Mp",
+     "from": 0.5,
+     "to": 2.0,
+     "step": 0.1
+    }
+   ],
+   "guards": [
+    "abs(F)"
+   ],
+   "answer": "eps*pi*F*pow(R*6.371e6,3)/(6.674e-11*Mp*5.972e24)",
+   "check": "risposta/(eps*pi*F*pow(R*6.371e6,3)/(6.674e-11*Mp*5.972e24))-1",
+   "prompt": "Nella fuga limitata dall’energia la perdita di massa vale \\(\\dot M=\\varepsilon\\pi F_\\mathrm{XUV}R^3/(GM)\\). Quanto vale, in kg/s, per un pianeta di \\({{R|2}}\\) raggi e \\({{Mp|1}}\\) masse terrestri, con \\(F_\\mathrm{XUV}={{F|2}}\\ \\mathrm{W/m^2}\\) ed efficienza \\(\\varepsilon={{eps|2}}\\)?",
+   "explanation": "Con \\(R={{R*6.371|3}}\\cdot10^6\\ \\mathrm m\\) e \\(M={{Mp*5.972|2}}\\cdot10^{24}\\ \\mathrm{kg}\\) si ottiene \\(\\dot M\\simeq{{risposta/pow(10,floor(log10(risposta)))|2}}\\cdot10^{{{floor(log10(risposta))}}}\\ \\mathrm{kg/s}\\). Un pianeta piccolo e denso trattiene meglio l’atmosfera; la radiazione di alta energia la scalda e la fa sfuggire.",
+   "avanzato": true,
+   "format": "\\({{valore/pow(10,floor(log10(valore)))|2}}\\cdot10^{{{floor(log10(valore))}}}\\ \\mathrm{kg/s}\\)",
+   "distractors": [
+    {
+     "value": "eps*pi*F*pow(R*6.371e6,2)/(6.674e-11*Mp*5.972e24)",
+     "why": "Il raggio compare al cubo."
+    },
+    {
+     "value": "eps*F*pow(R*6.371e6,3)/(6.674e-11*Mp*5.972e24)",
+     "why": "Nella formula compare \\(\\pi\\)."
+    },
+    {
+     "value": "eps*pi*F*pow(R*6.371e6,3)/(6.674e-11*Mp)",
+     "why": "La massa va convertita in chilogrammi."
+    },
+    {
+     "value": "pi*F*pow(R*6.371e6,3)/(6.674e-11*Mp*5.972e24)",
+     "why": "Va moltiplicato per l’efficienza."
+    }
+   ]
+  },
+  {
+   "id": "pb24-oceani",
+   "topic": "quanti oceani in un miliardo di anni",
+   "concepts": [
+    "perdita atmosferica"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "Md",
+     "from": 1.0,
+     "to": 9.5,
+     "step": 0.5
+    },
+    {
+     "name": "t",
+     "from": 0.1,
+     "to": 5.0,
+     "step": 0.1
+    }
+   ],
+   "guards": [
+    "abs(t)"
+   ],
+   "answer": "Md*1e4*t*3.156e16/1.4e21",
+   "check": "risposta-Md*1e4*t*3.156e16/1.4e21",
+   "prompt": "Un pianeta perde \\({{Md|1}}\\cdot10^4\\ \\mathrm{kg/s}\\) di gas. Quante masse degli oceani terrestri, \\(1{,}4\\cdot10^{21}\\ \\mathrm{kg}\\), perde in \\({{t|1}}\\) miliardi di anni, con \\(3{,}156\\cdot10^{16}\\ \\mathrm s\\) per miliardo di anni?",
+   "explanation": "La massa persa è \\({{Md|1}}\\cdot10^4\\cdot{{t|1}}\\cdot3{,}156\\cdot10^{16}\\simeq{{Md*1e4*t*3.156e16/pow(10,floor(log10(Md*1e4*t*3.156e16)))|2}}\\cdot10^{{{floor(log10(Md*1e4*t*3.156e16))}}}\\ \\mathrm{kg}\\), cioè circa \\({{risposta/pow(10,floor(log10(risposta)))|2}}\\cdot10^{{{floor(log10(risposta))}}}\\) oceani. Nella giovinezza della stella la radiazione era più intensa e la perdita maggiore.",
+   "format": "\\({{valore/pow(10,floor(log10(valore)))|2}}\\cdot10^{{{floor(log10(valore))}}}\\)",
+   "distractors": [
+    {
+     "value": "Md*1e4*t*3.156e16/1.4e24",
+     "why": "La massa degli oceani è \\(1{,}4\\cdot10^{21}\\ \\mathrm{kg}\\)."
+    },
+    {
+     "value": "Md*1e4*3.156e16/1.4e21",
+     "why": "Va moltiplicato per la durata in miliardi di anni."
+    },
+    {
+     "value": "1.4e21/(Md*1e4*t*3.156e16)",
+     "why": "Il numero di oceani è la massa persa divisa per la massa di un oceano."
+    },
+    {
+     "value": "Md*1e4*t*3.156e16/1.4e20",
+     "why": "La massa degli oceani è \\(1{,}4\\cdot10^{21}\\ \\mathrm{kg}\\)."
+    }
+   ]
+  },
+  {
+   "id": "pb24-vita",
+   "topic": "una stella che non muore",
+   "concepts": [
+    "tempo di permanenza in sequenza principale"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "M",
+     "from": 0.08,
+     "to": 0.6,
+     "step": 0.01
+    },
+    {
+     "name": "L",
+     "from": 0.0005,
+     "to": 0.05,
+     "step": 0.0005
+    }
+   ],
+   "guards": [
+    "max(0,L/M-0.002)",
+    "max(0,0.08-L/M)"
+   ],
+   "answer": "10*M/L",
+   "check": "risposta-10*M/L",
+   "prompt": "Con la stima \\(t\\simeq10\\) miliardi di anni per \\((M/M_\\odot)/(L/L_\\odot)\\), quanto dura sulla sequenza principale una nana rossa di \\({{M|2}}\\) masse solari e \\({{L|4}}\\) luminosità solari?",
+   "explanation": "Si ha \\(10\\cdot{{M|2}}/{{L|4}}\\simeq{{risposta/pow(10,floor(log10(risposta)))|2}}\\cdot10^{{{floor(log10(risposta))}}}\\) miliardi di anni, molte volte l’età dell’universo. La vita reale è ancora più lunga, perché una nana rossa completamente convettiva brucia quasi tutto il suo idrogeno.",
+   "format": "\\({{valore/pow(10,floor(log10(valore)))|2}}\\cdot10^{{{floor(log10(valore))}}}\\) miliardi di anni",
+   "distractors": [
+    {
+     "value": "10*L/M",
+     "why": "Il combustibile è la massa, il consumo la luminosità."
+    },
+    {
+     "value": "10*M",
+     "why": "Il consumo dipende dalla luminosità."
+    },
+    {
+     "value": "10/L",
+     "why": "Il combustibile è proporzionale alla massa."
+    },
+    {
+     "value": "M/L",
+     "why": "La stima parte da dieci miliardi di anni per il Sole."
+    }
+   ]
+  },
+  {
+   "id": "pb24-convettiva",
+   "topic": "convezione completa",
+   "concepts": [
+    "convezione completa"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "M",
+     "from": 0.08,
+     "to": 0.34,
+     "step": 0.01
+    }
+   ],
+   "guards": [
+    "abs(M)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Una nana rossa di \\({{M|2}}\\) masse solari vive più a lungo della stima \\(10\\,M/L\\) miliardi di anni. Perché?",
+   "explanation": "Sotto circa 0,35 masse solari la stella è completamente convettiva: il gas è rimescolato dal nucleo alla superficie, e quasi tutto l’idrogeno arriva al nucleo e viene bruciato. Il Sole consuma invece soltanto l’idrogeno del nucleo.",
+   "choices": [
+    {
+     "text": "è completamente convettiva e brucia quasi tutto il suo idrogeno",
+     "correct": true
+    },
+    {
+     "text": "non brucia idrogeno",
+     "why": "Le nane rosse bruciano idrogeno come il Sole."
+    },
+    {
+     "text": "riceve idrogeno dai pianeti",
+     "why": "L’idrogeno è quello della stella."
+    },
+    {
+     "text": "la sua luminosità cresce con il tempo",
+     "why": "La stima riguarda il consumo di combustibile."
+    },
+    {
+     "text": "è già una stella morta",
+     "why": "Le nane rosse sono stelle di sequenza principale."
+    }
+   ]
+  },
+  {
+   "id": "pb24-nanabruna",
+   "topic": "il limite inferiore delle stelle",
+   "concepts": [
+    "massa stellare",
+    "nana rossa"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "M",
+     "from": 0.02,
+     "to": 0.075,
+     "step": 0.0025
+    }
+   ],
+   "guards": [
+    "abs(M)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un oggetto formato come una stella ha \\({{M|4}}\\) masse solari. Che cos’è?",
+   "explanation": "Sotto circa 0,08 masse solari pressione e temperatura nel nucleo restano insufficienti per accendere stabilmente la fusione dell’idrogeno, e l’oggetto è una nana bruna. Le nane rosse vanno da circa 0,08 a 0,6 masse solari.",
+   "choices": [
+    {
+     "text": "una nana bruna, che non brucia stabilmente idrogeno",
+     "correct": true
+    },
+    {
+     "text": "una nana rossa",
+     "why": "Le nane rosse hanno almeno circa 0,08 masse solari."
+    },
+    {
+     "text": "una nana bianca",
+     "why": "Una nana bianca è il resto di una stella evoluta."
+    },
+    {
+     "text": "una stella simile al Sole",
+     "why": "Il Sole ha più di dieci volte quella massa."
+    },
+    {
+     "text": "un pianeta roccioso",
+     "why": "L’oggetto è gassoso e molto più massiccio di un pianeta roccioso."
+    }
+   ]
+  },
+  {
+   "id": "pb24-tipo",
+   "topic": "il colore delle nane rosse",
+   "concepts": [
+    "tipo spettrale"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "T",
+     "from": 2300,
+     "to": 3900,
+     "step": 50
+    }
+   ],
+   "guards": [
+    "abs(T)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Una stella di tipo spettrale M ha una superficie a \\({{T}}\\ \\mathrm K\\). Da che cosa dipende il suo colore rosso?",
+   "explanation": "Il tipo spettrale classifica le stelle per temperatura superficiale, fissata dalla massa: una nana rossa è rossa perché è fredda. È una stella di sequenza principale, giovane o vecchia che sia; nessuna nana rossa ha ancora finito il suo idrogeno.",
+   "choices": [
+    {
+     "text": "dalla bassa temperatura superficiale, fissata dalla piccola massa",
+     "correct": true
+    },
+    {
+     "text": "dalla vecchiaia della stella",
+     "why": "Il colore dipende dalla temperatura; le nane rosse vivono più a lungo di tutte."
+    },
+    {
+     "text": "dalla polvere che la circonda",
+     "why": "Il colore è quello della sua emissione termica."
+    },
+    {
+     "text": "dall’allontanamento della stella da noi",
+     "why": "Lo spostamento verso il rosso delle stelle vicine è minimo."
+    },
+    {
+     "text": "dall’idrogeno esaurito",
+     "why": "Le nane rosse bruciano ancora idrogeno."
+    }
+   ]
+  },
+  {
+   "id": "pb24-luminosita",
+   "topic": "luminosità da raggio e temperatura",
+   "concepts": [
+    "luminosità"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "Rs",
+     "from": 0.1,
+     "to": 0.6,
+     "step": 0.01
+    },
+    {
+     "name": "T",
+     "from": 2300,
+     "to": 3900,
+     "step": 50
+    }
+   ],
+   "guards": [
+    "abs(Rs)"
+   ],
+   "answer": "Rs*Rs*pow(T/5772,4)",
+   "check": "risposta/(Rs*Rs*pow(T/5772,4))-1",
+   "prompt": "Una nana rossa ha raggio \\({{Rs|2}}\\) volte quello del Sole e temperatura superficiale \\({{T}}\\ \\mathrm K\\), contro i 5772 K del Sole. Quale luminosità ha, in unità solari?",
+   "explanation": "La luminosità è proporzionale alla superficie e a \\(T^4\\): \\(L/L_\\odot={{Rs|2}}^2({{T}}/5772)^4\\simeq{{risposta/pow(10,floor(log10(risposta)))|2}}\\cdot10^{{{floor(log10(risposta))}}}\\).",
+   "format": "\\({{valore/pow(10,floor(log10(valore)))|2}}\\cdot10^{{{floor(log10(valore))}}}\\)",
+   "distractors": [
+    {
+     "value": "Rs*Rs*pow(T/5772,2)",
+     "why": "La potenza emessa cresce con la quarta potenza della temperatura."
+    },
+    {
+     "value": "Rs*pow(T/5772,4)",
+     "why": "La luminosità è proporzionale alla superficie, cioè al quadrato del raggio."
+    },
+    {
+     "value": "pow(Rs*T/5772,4)",
+     "why": "Il raggio compare al quadrato."
+    },
+    {
+     "value": "Rs*Rs*T/5772",
+     "why": "La potenza emessa cresce con la quarta potenza della temperatura."
+    }
+   ]
+  },
+  {
+   "id": "pb24-presequenza",
+   "topic": "una giovinezza troppo luminosa",
+   "concepts": [
+    "fase di presequenza principale",
+    "perdita atmosferica"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "My",
+     "from": 100,
+     "to": 900,
+     "step": 40
+    }
+   ],
+   "guards": [
+    "abs(My)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Una nana rossa resta \\({{My}}\\) milioni di anni in fase di presequenza principale. Che cosa rischia un pianeta oggi nella sua zona abitabile?",
+   "explanation": "In quella fase la stella è molto più luminosa: il pianeta riceve un flusso oltre il bordo interno, entra in serra galoppante, e il vapore scisso dall’ultravioletto perde l’idrogeno nello spazio. L’ossigeno lasciato indietro può accumularsi senza vita.",
+   "choices": [
+    {
+     "text": "perdere gran parte dell’acqua per la serra galoppante",
+     "correct": true
+    },
+    {
+     "text": "congelare completamente",
+     "why": "In gioventù la stella è più luminosa."
+    },
+    {
+     "text": "essere inghiottito dalla stella",
+     "why": "La stella si contrae, e il pianeta resta in orbita."
+    },
+    {
+     "text": "acquisire acqua dalla stella",
+     "why": "L’acqua viene persa."
+    },
+    {
+     "text": "restare intatto, perché la stella è debole",
+     "why": "Nella presequenza la stella è molto più luminosa che in seguito."
+    }
+   ]
+  },
+  {
+   "id": "pb24-ossigeno",
+   "topic": "ossigeno senza vita",
+   "concepts": [
+    "perdita atmosferica",
+    "radiazione ultravioletta"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "p",
+     "from": 0.1,
+     "to": 3.0,
+     "step": 0.1
+    }
+   ],
+   "guards": [
+    "abs(p)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Su un pianeta di una nana rossa si misurano \\({{p|1}}\\) bar di ossigeno. Perché il dato, da solo, è una prova debole di vita?",
+   "explanation": "Nella giovinezza della stella l’ultravioletto scinde il vapore acqueo e l’idrogeno sfugge nello spazio: l’ossigeno rimasto si accumula senza vita. È un possibile falso positivo per una delle biofirme più cercate.",
+   "choices": [
+    {
+     "text": "l’ossigeno può restare dopo la fuga dell’idrogeno dell’acqua",
+     "correct": true
+    },
+    {
+     "text": "l’ossigeno si forma soltanto con la fotosintesi",
+     "why": "Esistono vie abiotiche, come la scissione dell’acqua."
+    },
+    {
+     "text": "l’ossigeno impedisce la vita",
+     "why": "Il punto è che può formarsi senza vita."
+    },
+    {
+     "text": "l’ossigeno viene dalla stella",
+     "why": "L’ossigeno viene dall’acqua del pianeta."
+    },
+    {
+     "text": "l’ossigeno è invisibile a ogni telescopio",
+     "why": "L’ossigeno ha bande misurabili."
+    }
+   ]
+  },
+  {
+   "id": "pb24-campo",
+   "topic": "difendere l’atmosfera",
+   "concepts": [
+    "campo magnetico planetario",
+    "attività stellare"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "n",
+     "from": 3,
+     "to": 30
+    }
+   ],
+   "guards": [
+    "abs(n)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Una nana rossa produce in media \\({{n}}\\) grandi brillamenti all’anno. Quali caratteristiche aiutano un suo pianeta a conservare l’atmosfera?",
+   "explanation": "Un’atmosfera densa e un forte campo magnetico planetario riducono le perdite: il campo devia le particelle cariche, e un’atmosfera densa sopporta meglio l’erosione. L’attività delle nane rosse più piccole dura miliardi di anni.",
+   "choices": [
+    {
+     "text": "un’atmosfera densa e un forte campo magnetico del pianeta",
+     "correct": true
+    },
+    {
+     "text": "un’orbita più vicina alla stella",
+     "why": "Più vicino, la radiazione di alta energia è più intensa."
+    },
+    {
+     "text": "una massa più piccola",
+     "why": "Un pianeta piccolo trattiene peggio l’atmosfera."
+    },
+    {
+     "text": "l’assenza di acqua",
+     "why": "L’acqua è irrilevante per la protezione dalle particelle."
+    },
+    {
+     "text": "la rotazione sincrona",
+     "why": "La rotazione sincrona agisce sul clima, e lascia esposta l’atmosfera."
+    }
+   ]
+  },
+  {
+   "id": "pb24-brillamento",
+   "topic": "i brillamenti",
+   "concepts": [
+    "brillamento",
+    "attività stellare"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "mi",
+     "from": 2,
+     "to": 30
+    }
+   ],
+   "guards": [
+    "abs(mi)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "In \\({{mi}}\\) minuti la luminosità di una nana rossa cresce bruscamente, soprattutto nell’ultravioletto e nei raggi X, poi cala lentamente. Che cosa è accaduto?",
+   "explanation": "È un brillamento: l’energia accumulata nei campi magnetici, intrecciati dalla convezione, si libera all’improvviso. I più grandi portano anche particelle cariche ed espulsioni di massa coronale.",
+   "choices": [
+    {
+     "text": "un brillamento, con rilascio di energia magnetica",
+     "correct": true
+    },
+    {
+     "text": "l’accensione della fusione nel nucleo",
+     "why": "La fusione è stabile da miliardi di anni."
+    },
+    {
+     "text": "il transito di un pianeta",
+     "why": "Un transito riduce la luce, e di poco."
+    },
+    {
+     "text": "l’esplosione della stella",
+     "why": "Dopo il brillamento la stella torna normale."
+    },
+    {
+     "text": "l’urto di una cometa",
+     "why": "L’energia viene dal campo magnetico della stella."
+    }
+   ]
+  },
+  {
+   "id": "pb24-roccia",
+   "topic": "roccia nuda o atmosfera",
+   "concepts": [
+    "flusso stellare",
+    "perdita atmosferica"
+   ],
+   "difficulty": "alta",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "T",
+     "from": 2300,
+     "to": 3900,
+     "step": 50
+    },
+    {
+     "name": "Rs",
+     "from": 0.1,
+     "to": 0.6,
+     "step": 0.01
+    },
+    {
+     "name": "a",
+     "from": 0.005,
+     "to": 0.05,
+     "step": 0.0005
+    }
+   ],
+   "guards": [
+    "abs(a)"
+   ],
+   "answer": "T*sqrt(Rs*6.957e8/(a*1.496e11))*pow(2/3,0.25)",
+   "check": "risposta-T*sqrt(Rs*6.957e8/(a*1.496e11))*pow(2/3,0.25)",
+   "prompt": "Una nana rossa ha \\(T_\\star={{T}}\\ \\mathrm K\\) e \\(R_\\star={{Rs|2}}\\) raggi solari. Quale temperatura ha l’emisfero diurno di una roccia nuda e scura a \\({{a|4}}\\ \\mathrm{UA}\\), \\(T_\\star\\sqrt{R_\\star/a}\\,(2/3)^{1/4}\\), con \\(R_\\odot=6{,}957\\cdot10^8\\ \\mathrm m\\) e 1 UA \\(=1{,}496\\cdot10^{11}\\ \\mathrm m\\)?",
+   "explanation": "Si ha \\(\\sqrt{R_\\star/a}\\simeq{{sqrt(Rs*6.957e8/(a*1.496e11))|3}}\\) e \\(T\\simeq{{risposta|0}}\\ \\mathrm K\\). Un’atmosfera che trasporta calore verso la notte abbasserebbe la temperatura del giorno, fino al fattore \\((1/4)^{1/4}\\) per una ridistribuzione completa.",
+   "avanzato": true,
+   "format": "\\({{valore|0}}\\ \\mathrm K\\)",
+   "distractors": [
+    {
+     "value": "T*sqrt(Rs*6.957e8/(a*1.496e11))*pow(0.25,0.25)",
+     "why": "Quella è la temperatura con il calore ridistribuito su tutto il pianeta."
+    },
+    {
+     "value": "T*sqrt(Rs*6.957e8/(a*1.496e11))",
+     "why": "Manca il fattore \\((2/3)^{1/4}\\)."
+    },
+    {
+     "value": "T*Rs*6.957e8/(a*1.496e11)*pow(2/3,0.25)",
+     "why": "Serve la radice quadrata di \\(R_\\star/a\\)."
+    },
+    {
+     "value": "T*sqrt(Rs/a)*pow(2/3,0.25)",
+     "why": "Raggio e distanza vanno espressi nella stessa unità."
+    }
+   ]
+  },
+  {
+   "id": "pb24-ultravioletto",
+   "topic": "proteggersi dall’ultravioletto",
+   "concepts": [
+    "radiazione ultravioletta"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "f",
+     "from": 10,
+     "to": 100,
+     "step": 4
+    }
+   ],
+   "guards": [
+    "abs(f)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un pianeta di una nana rossa riceve durante i brillamenti \\({{f}}\\) volte l’ultravioletto della Terra. Dove potrebbero vivere al riparo eventuali organismi?",
+   "explanation": "L’ultravioletto danneggia il DNA, ma viene assorbito da uno strato di ozono o da qualche metro d’acqua; anche il sottosuolo offre riparo. Sulla Terra primitiva, senza ozono, i microrganismi si proteggevano allo stesso modo.",
+   "choices": [
+    {
+     "text": "sotto qualche metro d’acqua o nel sottosuolo",
+     "correct": true
+    },
+    {
+     "text": "sulle cime delle montagne",
+     "why": "In quota l’ultravioletto è più intenso."
+    },
+    {
+     "text": "nell’alta atmosfera",
+     "why": "L’alta atmosfera riceve tutta la radiazione."
+    },
+    {
+     "text": "sull’emisfero illuminato, al punto substellare",
+     "why": "Lì l’ultravioletto è più intenso."
+    },
+    {
+     "text": "in nessun luogo",
+     "why": "Acqua, rocce e ozono assorbono l’ultravioletto."
+    }
+   ]
+  }
+ ]
+}
