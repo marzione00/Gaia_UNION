@@ -4,7 +4,7 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 1815 su 100 unità delle 125 con moduli, per una riserva di 11.903.315 quesiti concreti. I concetti coperti sono 1775 dei 1775 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 1815 su 100 unità delle 125 con moduli, per una riserva di 11.902.057 quesiti concreti. I concetti coperti sono 1775 dei 1775 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
@@ -17,7 +17,7 @@ Finora i modelli sono 1815 su 100 unità delle 125 con moduli, per una riserva d
 | biology-07 | 25 | 48.171 | 24 | 24 | nessuno |
 | biology-08 | 29 | 610.135 | 30 | 30 | nessuno |
 | biology-09 | 26 | 22.493 | 26 | 26 | nessuno |
-| biology-10 | 29 | 24.175 | 25 | 25 | nessuno |
+| biology-10 | 29 | 22.917 | 25 | 25 | nessuno |
 | chemistry-01 | 17 | 3893 | 20 | 20 | nessuno |
 | chemistry-02 | 22 | 39.776 | 20 | 20 | nessuno |
 | chemistry-03 | 18 | 1776 | 18 | 18 | nessuno |
@@ -420,7 +420,7 @@ Difficoltà: 6 base, 17 media, 3 alta.
 | `pb10-miscela` | una miscela di sequenze | media | 100 | 130 | spazio delle sequenze; evoluzione in provetta |
 | `pb10-ligasi` | la ligasi di classe I | media | 80 | 21 | ligasi di classe I |
 | `pb10-precisione` | la precisione di copiatura | media | 100 | 1824 | precisione di copiatura |
-| `pb10-esatte` | copie esatte in una popolazione | alta | 100 | 7910 | precisione di copiatura; soglia d'errore |
+| `pb10-esatte` | copie esatte in una popolazione | alta | 100 | 6652 | precisione di copiatura; soglia d'errore |
 | `pb10-soglia` | la soglia d’errore | alta | 110 | 200 | soglia d'errore |
 | `pb10-polimerasi` | il ribozima polimerasi | media | 80 | 24 | ribozima polimerasi |
 | `pb10-tna` | il TNA | media | 80 | 27 | TNA |

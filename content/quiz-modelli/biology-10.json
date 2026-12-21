@@ -1081,7 +1081,8 @@
    ],
    "guards": [
     "max(0,0.985-pow((1+pow(q,L))/2,n))",
-    "max(0,0.985-pow(q,L))"
+    "max(0,0.985-pow(q,L))",
+    "max(0,0.985-pow((1+q)/2,n))"
    ],
    "answer": "pow(1+pow(q,L),n)",
    "check": "risposta-pow(1+pow(q,L),n)",

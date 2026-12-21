@@ -305,7 +305,7 @@ m('pb10-precisione', 'la precisione di copiatura', [k('precisione di copiatura')
 m('pb10-esatte', 'copie esatte in una popolazione', [k('precisione di copiatura'), k('soglia d')],
   'alta', 100,
   [v('q', 0.980, 0.999, 0.001), v('L', 20, 200, 5), v('n', 5, 15)],
-  ['max(0,0.985-pow((1+pow(q,L))/2,n))', 'max(0,0.985-pow(q,L))'],
+  ['max(0,0.985-pow((1+pow(q,L))/2,n))', 'max(0,0.985-pow(q,L))', 'max(0,0.985-pow((1+q)/2,n))'],
   'pow(1+pow(q,L),n)', 'risposta-pow(1+pow(q,L),n)',
   'Un ribozima di \\({{L}}\\) nucleotidi è copiato a ogni ciclo con precisione \\(q={{q|3}}\\) per nucleotide e \\(f=1\\). Partendo da una molecola, quante copie esatte ci sono dopo \\({{n}}\\) cicli?',
   'La probabilità di una copia esatta è \\(Q=q^L\\simeq{{pow(q,L)|3}}\\), e le copie esatte crescono come \\((1+Q)^n\\simeq{{risposta|1}}\\), mentre la popolazione totale arriva a \\(2^{ {{n}} }\\).',
