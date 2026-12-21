@@ -4,7 +4,7 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 1927 su 105 unità delle 125 con moduli, per una riserva di 13.602.054 quesiti concreti. I concetti coperti sono 1900 dei 1900 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 1948 su 106 unità delle 125 con moduli, per una riserva di 13.625.241 quesiti concreti. I concetti coperti sono 1920 dei 1920 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
@@ -23,6 +23,7 @@ Finora i modelli sono 1927 su 105 unità delle 125 con moduli, per una riserva d
 | biology-13 | 23 | 1.373.941 | 25 | 25 | nessuno |
 | biology-14 | 21 | 209.135 | 25 | 25 | nessuno |
 | biology-15 | 21 | 21.990 | 25 | 25 | nessuno |
+| biology-16 | 21 | 23.187 | 20 | 20 | nessuno |
 | chemistry-01 | 17 | 3893 | 20 | 20 | nessuno |
 | chemistry-02 | 22 | 39.776 | 20 | 20 | nessuno |
 | chemistry-03 | 18 | 1776 | 18 | 18 | nessuno |
@@ -581,6 +582,34 @@ Difficoltà: 5 base, 11 media, 5 alta.
 | `pb15-quando` | quando visse LUCA | base | 80 | 192 | LUCA |
 
 Difficoltà: 6 base, 10 media, 5 alta.
+
+## biology-16
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pb16-dimezzamenti` | nuclidi padri e figli | base | 80 | 36 | decadimento radioattivo; nuclide padre; nuclide figlio |
+| `pb16-costante` | la costante di decadimento | media | 90 | 595 | costante di decadimento |
+| `pb16-eta` | la datazione radiometrica | alta | 110 | 1189 | datazione radiometrica |
+| `pb16-carbonio14` | il tempo di dimezzamento | media | 90 | 55 | tempo di dimezzamento |
+| `pb16-sistema` | quale orologio usare | base | 70 | 44 | datazione radiometrica |
+| `pb16-isocrona` | il metodo dell’isocrona | alta | 110 | 12.714 | isocrona |
+| `pb16-chiuso` | il sistema chiuso | media | 80 | 36 | sistema chiuso |
+| `pb16-zircone` | lo zircone | base | 70 | 21 | zircone |
+| `pb16-calendario` | la scala dei tempi geologici | base | 80 | 440 | scala dei tempi geologici |
+| `pb16-eoni` | gli eoni | base | 70 | 71 | scala dei tempi geologici |
+| `pb16-delta` | il valore delta carbonio tredici | media | 90 | 476 | delta carbonio tredici; rapporto isotopico |
+| `pb16-bilancio` | il bilancio degli isotopi | media | 100 | 269 | frazionamento isotopico; delta carbonio tredici |
+| `pb16-frazionamento` | il frazionamento isotopico | base | 70 | 21 | frazionamento isotopico |
+| `pb16-abiotico` | processi abiotici | media | 80 | 26 | processo abiotico |
+| `pb16-stromatoliti` | le stromatoliti | media | 80 | 133 | stromatolite |
+| `pb16-microfossili` | i microfossili e i loro imitatori | media | 80 | 156 | microfossile |
+| `pb16-biomarcatori` | biomarcatori e contaminazione | media | 80 | 21 | biomarcatore; contaminazione |
+| `pb16-miscela` | quanto pesa una contaminazione | media | 90 | 4614 | contaminazione |
+| `pb16-criteri` | il criterio di biogenicità | media | 80 | 22 | criterio di biogenicità; contesto geologico |
+| `pb16-potassio` | la datazione potassio-argon | alta | 110 | 40 | datazione radiometrica; nuclide figlio |
+| `pb16-dadi` | decadimento con i dadi | alta | 100 | 2208 | decadimento radioattivo; tempo di dimezzamento |
+
+Difficoltà: 6 base, 11 media, 4 alta.
 
 ## chemistry-01
 

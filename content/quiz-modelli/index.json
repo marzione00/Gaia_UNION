@@ -167,6 +167,17 @@
    "riserva": 21990
   },
   {
+   "unit": "biology-16",
+   "planet": 90,
+   "discipline": "Biologia",
+   "livello": "base",
+   "title": "Le prime tracce della vita e il tempo geologico · modelli parametrici",
+   "path": "content/quiz-modelli/biology-16.json",
+   "modelli": 21,
+   "concetti": 20,
+   "riserva": 23187
+  },
+  {
    "unit": "chemistry-01",
    "planet": 50,
    "discipline": "Chimica",
