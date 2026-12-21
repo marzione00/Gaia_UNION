@@ -4,7 +4,7 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 1336 su 79 unità delle 125 con moduli, per una riserva di 9.637.010 quesiti concreti. I concetti coperti sono 1320 dei 1320 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 1353 su 80 unità delle 125 con moduli, per una riserva di 9.706.565 quesiti concreti. I concetti coperti sono 1333 dei 1333 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
@@ -22,6 +22,7 @@ Finora i modelli sono 1336 su 79 unità delle 125 con moduli, per una riserva di
 | chemistry-12 | 20 | 70.669 | 15 | 15 | nessuno |
 | chemistry-13 | 17 | 2781 | 14 | 14 | nessuno |
 | chemistry-14 | 15 | 152.980 | 13 | 13 | nessuno |
+| chemistry-15 | 17 | 69.555 | 13 | 13 | nessuno |
 | math-a | 18 | 65.328 | 19 | 19 | nessuno |
 | math-b | 17 | 58.385 | 19 | 19 | nessuno |
 | math-c01 | 18 | 52.215 | 21 | 21 | nessuno |
@@ -454,6 +455,30 @@ Difficoltà: 7 base, 6 media, 4 alta.
 | `pc14-ordini` | ordini di grandezza | media | 100 | 49 | ordini di grandezza |
 
 Difficoltà: 6 base, 8 media, 1 alta.
+
+## chemistry-15
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pc15-resa` | resa effettiva | base | 90 | 5400 | resa teorica, effettiva e percentuale |
+| `pc15-perdite` | perdite nella ricristallizzazione | media | 100 | 5087 | perdite di prodotto; purezza e ricristallizzazione |
+| `pc15-oltre-cento` | rese superiori al cento per cento | base | 70 | 24 | rese superiori al cento per cento |
+| `pc15-selettivita` | conversione e selettività | media | 90 | 2410 | conversione e selettività |
+| `pc15-selettivita-moli` | conversione e selettività | media | 100 | 200 | conversione e selettività |
+| `pc15-purezza` | purezza | media | 90 | 4352 | purezza e ricristallizzazione |
+| `pc15-passaggi` | resa complessiva | base | 90 | 7968 | resa complessiva delle sintesi a più passaggi |
+| `pc15-materia-prima` | materiale di partenza | media | 100 | 78 | resa complessiva delle sintesi a più passaggi |
+| `pc15-convergente` | sintesi lineari e convergenti | alta | 110 | 30 | sintesi lineari e convergenti |
+| `pc15-essiccatore` | bilanci di materia | media | 110 | 85 | bilanci di materia |
+| `pc15-stazionario` | regime stazionario | media | 100 | 8588 | regime stazionario |
+| `pc15-riciclo` | riciclo | media | 100 | 164 | riciclo e spurgo |
+| `pc15-spurgo` | spurgo | base | 70 | 30 | riciclo e spurgo |
+| `pc15-scala` | dal laboratorio all’impianto | media | 90 | 20 | dal laboratorio all'impianto |
+| `pc15-economia` | economia atomica | media | 100 | 12.470 | economia atomica e fattore E |
+| `pc15-fattore-e` | fattore E | media | 90 | 22.525 | economia atomica e fattore E |
+| `pc15-ordini` | ordini di grandezza | media | 100 | 124 | ordini di grandezza; resa complessiva delle sintesi a più passaggi |
+
+Difficoltà: 4 base, 12 media, 1 alta.
 
 ## math-a
 

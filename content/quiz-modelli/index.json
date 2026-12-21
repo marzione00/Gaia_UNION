@@ -156,6 +156,17 @@
    "riserva": 152980
   },
   {
+   "unit": "chemistry-15",
+   "planet": 64,
+   "discipline": "Chimica",
+   "livello": "base",
+   "title": "Resa e bilanci di materia · modelli parametrici",
+   "path": "content/quiz-modelli/chemistry-15.json",
+   "modelli": 17,
+   "concetti": 13,
+   "riserva": 69555
+  },
+  {
    "unit": "math-a",
    "planet": 11,
    "discipline": "Matematica",
