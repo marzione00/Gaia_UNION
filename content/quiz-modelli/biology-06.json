@@ -1087,7 +1087,8 @@
    "guards": [
     "max(0,99-ee0*pow(g,n)/sqrt(1+ee0*ee0*(pow(g,2*n)-1))*100)",
     "max(0,ee0*pow(g,n)/sqrt(1+ee0*ee0*(pow(g,2*n)-1))*100-1)",
-    "max(0,abs(ee0*pow(g,n)/(1+ee0*pow(g,n))*100-ee0*pow(g,n)/sqrt(1+ee0*ee0*(pow(g,2*n)-1))*100)-2)"
+    "max(0,abs(ee0*pow(g,n)/(1+ee0*pow(g,n))*100-ee0*pow(g,n)/sqrt(1+ee0*ee0*(pow(g,2*n)-1))*100)-2)",
+    "max(0,abs(ee0*pow(g,n)/(1+ee0*pow(g,n))-ee0*pow(g,n-1)/sqrt(1+ee0*ee0*(pow(g,2*n-2)-1)))*100-2)"
    ],
    "answer": "ee0*pow(g,n)/sqrt(1+ee0*ee0*(pow(g,2*n)-1))*100",
    "check": "risposta-ee0*pow(g,n)/sqrt(1+ee0*ee0*(pow(g,2*n)-1))*100",

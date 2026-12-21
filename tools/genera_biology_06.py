@@ -304,7 +304,7 @@ FR = 'ee0*pow(g,n)/sqrt(1+ee0*ee0*(pow(g,2*n)-1))*100'
 m('pb06-frank', 'il modello di Frank', [k('modello di Frank'), k('autocatalisi')],
   'alta', 110,
   [vs('ee0', [0.001, 0.002, 0.005, 0.01, 0.02, 0.05, 0.1]), v('g', 1.5, 5.0, 0.5), v('n', 1, 10)],
-  ['max(0,99-' + FR + ')', 'max(0,' + FR + '-1)', 'max(0,abs(ee0*pow(g,n)/(1+ee0*pow(g,n))*100-' + FR + ')-2)'],
+  ['max(0,99-' + FR + ')', 'max(0,' + FR + '-1)', 'max(0,abs(ee0*pow(g,n)/(1+ee0*pow(g,n))*100-' + FR + ')-2)', 'max(0,abs(ee0*pow(g,n)/(1+ee0*pow(g,n))-ee0*pow(g,n-1)/sqrt(1+ee0*ee0*(pow(g,2*n-2)-1)))*100-2)'],
   FR, 'risposta-' + FR,
   'Nel modello del laboratorio un sistema autocatalitico parte da un eccesso del \\({{ee0*100|1}}\\%\\) e lo amplifica con guadagno \\(g={{g|1}}\\) per ciclo, secondo \\(ee_n=ee_0g^n/\\sqrt{1+ee_0^2(g^{2n}-1)}\\). Quanto vale l’eccesso dopo \\({{n}}\\) cicli?',
   'Si ha \\(ee_0g^n\\simeq{{ee0*pow(g,n)|3}}\\), e il denominatore vale \\({{sqrt(1+ee0*ee0*(pow(g,2*n)-1))|3}}\\): \\(ee_{ {{n}} }\\simeq{{risposta|1}}\\%\\). Finché l’eccesso è piccolo cresce in modo esponenziale, poi si avvicina al cento per cento.',
