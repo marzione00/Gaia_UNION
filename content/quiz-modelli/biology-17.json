@@ -262,7 +262,9 @@
     }
    ],
    "guards": [
-    "max(0,abs(S*tau-S-tau)-2)"
+    "max(0,abs(S*tau-S-tau)-2)",
+    "max(0,abs(2*S*tau-S-tau)-2)",
+    "max(0,abs(tau/S-S-tau)-2)"
    ],
    "answer": "S*tau",
    "check": "risposta-S*tau",

@@ -81,7 +81,7 @@ m('pb17-bande', 'ferro a bande e paleosuoli', [k('ferro a bande'), k('paleosuolo
 m('pb17-serbatoio', 'il serbatoio di ossigeno', [k('serbatoio di ossigeno'), k('stato stazionario')],
   'base', 80,
   [v('S', 0.5, 10.0, 0.5), v('tau', 5, 100, 5)],
-  ['max(0,abs(S*tau-S-tau)-2)'],
+  ['max(0,abs(S*tau-S-tau)-2)', 'max(0,abs(2*S*tau-S-tau)-2)', 'max(0,abs(tau/S-S-tau)-2)'],
   'S*tau', 'risposta-S*tau',
   'Un serbatoio di ossigeno riceve \\({{S|1}}\\) unità per milione di anni e lo perde con tempo di permanenza \\(\\tau={{tau}}\\) milioni di anni. Quanto vale il suo valore stazionario?',
   'Allo stato stazionario l’ingresso eguaglia l’uscita, \\(S=O/\\tau\\): \\(O=S\\tau={{risposta|1}}\\) unità. Il 63% di questo valore si raggiunge dopo un tempo \\(\\tau\\).',

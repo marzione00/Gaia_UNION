@@ -4,7 +4,7 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 1969 su 107 unità delle 125 con moduli, per una riserva di 13.715.112 quesiti concreti. I concetti coperti sono 1941 dei 1941 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 1969 su 107 unità delle 125 con moduli, per una riserva di 13.715.102 quesiti concreti. I concetti coperti sono 1941 dei 1941 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
@@ -24,7 +24,7 @@ Finora i modelli sono 1969 su 107 unità delle 125 con moduli, per una riserva d
 | biology-14 | 21 | 209.135 | 25 | 25 | nessuno |
 | biology-15 | 21 | 21.990 | 25 | 25 | nessuno |
 | biology-16 | 21 | 23.187 | 20 | 20 | nessuno |
-| biology-17 | 21 | 89.871 | 21 | 21 | nessuno |
+| biology-17 | 21 | 89.861 | 21 | 21 | nessuno |
 | chemistry-01 | 17 | 3893 | 20 | 20 | nessuno |
 | chemistry-02 | 22 | 39.776 | 20 | 20 | nessuno |
 | chemistry-03 | 18 | 1776 | 18 | 18 | nessuno |
@@ -621,7 +621,7 @@ Difficoltà: 6 base, 11 media, 4 alta.
 | `pb17-goe` | la grande ossidazione | media | 80 | 36 | grande ossidazione |
 | `pb17-zolfo` | lo zolfo indipendente dalla massa | media | 80 | 36 | zolfo indipendente dalla massa |
 | `pb17-bande` | ferro a bande e paleosuoli | media | 80 | 23 | ferro a bande; paleosuolo |
-| `pb17-serbatoio` | il serbatoio di ossigeno | base | 80 | 144 | serbatoio di ossigeno; stato stazionario |
+| `pb17-serbatoio` | il serbatoio di ossigeno | base | 80 | 134 | serbatoio di ossigeno; stato stazionario |
 | `pb17-crescita` | avvicinarsi allo stato stazionario | alta | 100 | 3610 | stato stazionario; serbatoio di ossigeno |
 | `pb17-riducenti` | sorgente e pozzo | media | 90 | 2866 | sorgente e pozzo |
 | `pb17-residenza` | il tempo di residenza | media | 90 | 323 | tempo di residenza |
