@@ -294,7 +294,7 @@
     "diffusione di Rayleigh",
     "altezza di scala"
    ],
-   "difficulty": "difficile",
+   "difficulty": "alta",
    "seconds": 120,
    "vars": [
     {
@@ -394,7 +394,7 @@
     "eclissi secondaria",
     "legge di Planck"
    ],
-   "difficulty": "difficile",
+   "difficulty": "alta",
    "seconds": 130,
    "vars": [
     {
@@ -513,7 +513,7 @@
     "temperatura di brillanza",
     "legge di Planck"
    ],
-   "difficulty": "difficile",
+   "difficulty": "alta",
    "seconds": 140,
    "vars": [
     {
@@ -683,7 +683,7 @@
     "contaminazione stellare",
     "macchie e facole"
    ],
-   "difficulty": "difficile",
+   "difficulty": "alta",
    "seconds": 130,
    "vars": [
     {
@@ -812,7 +812,7 @@
     "banda di assorbimento",
     "altezza di scala"
    ],
-   "difficulty": "difficile",
+   "difficulty": "alta",
    "seconds": 120,
    "vars": [
     {

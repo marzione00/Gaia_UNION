@@ -79,7 +79,7 @@ m('pb32-rayleigh', 'il blu diffuso', [k('diffusione di Rayleigh')],
                ('pow(L2/L1,4)/2', 'Il rapporto fra le sezioni d’urto è \\((\\lambda_2/\\lambda_1)^4\\).')])
 
 m('pb32-pendenza', 'la pendenza verso il blu', [k('diffusione di Rayleigh'), k('altezza di scala')],
-  'difficile', 120,
+  'alta', 120,
   [v('s', 10, 400, 5), v('L1', 0.30, 0.55, 0.01), v('L2', 0.60, 1.20, 0.02)],
   ['abs(s)'],
   '4*ln(L2/L1)*s', 'risposta-4*ln(L2/L1)*s',
@@ -107,7 +107,7 @@ m('pb32-numero', 'dai numeri d’onda alle lunghezze d’onda', [k('banda di ass
 
 PL = '(exp(14388/(L*Ts))-1)/(exp(14388/(L*Tp))-1)'
 m('pb32-eclissi', 'la luce propria del pianeta', [k('eclissi secondaria'), k('legge di Planck')],
-  'difficile', 130,
+  'alta', 130,
   [v('kr', 0.040, 0.150, 0.005), v('Tp', 600, 2500, 20), v('Ts', 3000, 7000, 50), v('L', 3.0, 25.0, 0.5)],
   ['max(0,abs(' + PL + '/(Tp/Ts)-1)-0.05)'],
   'kr*kr*' + PL + '*1e6', 'risposta/(kr*kr*' + PL + '*1e6)-1',
@@ -135,7 +135,7 @@ m('pb32-bolometrica', 'tutta la luce del pianeta', [k('occultazione'), k('ecliss
 
 TB = '14388/(L*ln(1+(exp(14388/(L*Ts))-1)*kr*kr/(D*1e-6)))'
 m('pb32-brillanza', 'la temperatura di brillanza', [k('temperatura di brillanza'), k('legge di Planck')],
-  'difficile', 140,
+  'alta', 140,
   [v('kr', 0.050, 0.150, 0.005), v('Ts', 2500, 6500, 50), v('L', 4, 25), v('D', 50, 5000, 50)],
   ['max(0,' + TB + '-150)', 'max(0,4000-' + TB + ')', 'max(0,abs(Ts*D*1e-6/(kr*kr)/' + TB + '-1)-0.05)'],
   TB, 'risposta-' + TB,
@@ -176,7 +176,7 @@ m('pb32-rumore', 'sommare i transiti', [k('rapporto segnale-rumore')],
 
 DE = 'pow(Rp*6371/(Rs*695700),2)'
 m('pb32-macchie', 'una macchia che inganna', [k('contaminazione stellare'), k('macchie e facole')],
-  'difficile', 130,
+  'alta', 130,
   [v('Rp', 0.70, 3.00, 0.05), v('Rs', 0.10, 0.60, 0.01), v('f', 0.02, 0.30, 0.01), v('c', 0.30, 0.90, 0.05)],
   ['max(0,abs(c-0.5)-0.03)'],
   DE + '*1e6*(1/(1-f*(1-c))-1)', 'risposta/(' + DE + '*1e6*(1/(1-f*(1-c))-1))-1',
@@ -204,7 +204,7 @@ m('pb32-gravita', 'dalla massa all’altezza di scala', [k('altezza di scala'), 
                ('8.314*T/(Mm*' + GR + ')/1000', 'La massa molare va espressa in kg/mol.')])
 
 m('pb32-banda', 'quante altezze di scala vale una banda', [k('banda di assorbimento'), k('altezza di scala')],
-  'difficile', 120,
+  'alta', 120,
   [v('r', 10, 1000, 10), v('s', 5, 400, 5)],
   ['abs(r)'],
   'ln(r)*s', 'risposta-ln(r)*s',

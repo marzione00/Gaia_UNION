@@ -343,6 +343,17 @@
    "riserva": 5341775
   },
   {
+   "unit": "biology-32",
+   "planet": 106,
+   "discipline": "Biologia",
+   "livello": "base",
+   "title": "Atmosfere degli esopianeti e JWST · modelli parametrici",
+   "path": "content/quiz-modelli/biology-32.json",
+   "modelli": 30,
+   "concetti": 22,
+   "riserva": 22555808
+  },
+  {
    "unit": "chemistry-01",
    "planet": 50,
    "discipline": "Chimica",

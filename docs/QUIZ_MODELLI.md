@@ -4,7 +4,7 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 2311 su 121 unità delle 125 con moduli, per una riserva di 20.528.777 quesiti concreti. I concetti coperti sono 2253 dei 2253 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 2341 su 122 unità delle 125 con moduli, per una riserva di 43.084.585 quesiti concreti. I concetti coperti sono 2275 dei 2275 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
@@ -39,6 +39,7 @@ Finora i modelli sono 2311 su 121 unità delle 125 con moduli, per una riserva d
 | biology-29 | 28 | 27.833 | 25 | 25 | nessuno |
 | biology-30 | 26 | 71.542 | 25 | 25 | nessuno |
 | biology-31 | 25 | 5.341.775 | 24 | 24 | nessuno |
+| biology-32 | 30 | 22.555.808 | 22 | 22 | nessuno |
 | chemistry-01 | 17 | 3893 | 20 | 20 | nessuno |
 | chemistry-02 | 22 | 39.776 | 20 | 20 | nessuno |
 | chemistry-03 | 18 | 1776 | 18 | 18 | nessuno |
@@ -1093,6 +1094,43 @@ Difficoltà: 9 base, 13 media, 4 alta.
 | `pb31-hubble` | risoluzione e contrasto | media | 80 | 25 | contrasto; immagine diretta |
 
 Difficoltà: 6 base, 19 media, 0 alta.
+
+## biology-32
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pb32-altezza` | quanto si estende un’atmosfera | base | 80 | 87.725 | altezza di scala; massa molare media |
+| `pb32-segnale` | un anello di gas attorno al disco | media | 100 | 2.002.200 | spettro di trasmissione; anello atmosferico |
+| `pb32-rapporto` | idrogeno contro gas pesanti | base | 80 | 22.745 | massa molare media; altezza di scala |
+| `pb32-stella` | perché le nane rosse | base | 70 | 62 | spettro di trasmissione; rapporto segnale-rumore |
+| `pb32-rayleigh` | il blu diffuso | base | 70 | 756 | diffusione di Rayleigh |
+| `pb32-pendenza` | la pendenza verso il blu | alta | 120 | 63.674 | diffusione di Rayleigh; altezza di scala |
+| `pb32-numero` | dai numeri d’onda alle lunghezze d’onda | base | 70 | 497 | banda di assorbimento |
+| `pb32-eclissi` | la luce propria del pianeta | alta | 130 | 7.578.917 | eclissi secondaria; legge di Planck |
+| `pb32-bolometrica` | tutta la luce del pianeta | media | 90 | 170.644 | occultazione; eclissi secondaria |
+| `pb32-brillanza` | la temperatura di brillanza | alta | 140 | 3.252.150 | temperatura di brillanza; legge di Planck |
+| `pb32-transiti` | quanti transiti servono | media | 100 | 3921 | rapporto segnale-rumore |
+| `pb32-rumore` | sommare i transiti | base | 70 | 5406 | rapporto segnale-rumore |
+| `pb32-macchie` | una macchia che inganna | alta | 130 | 783.067 | contaminazione stellare; macchie e facole |
+| `pb32-gravita` | dalla massa all’altezza di scala | media | 110 | 8.520.785 | altezza di scala; spettro di trasmissione |
+| `pb32-banda` | quante altezze di scala vale una banda | alta | 120 | 7999 | banda di assorbimento; altezza di scala |
+| `pb32-anello` | quanto vale l’approssimazione | media | 90 | 25.575 | anello atmosferico |
+| `pb32-sigma` | quante deviazioni standard | media | 90 | 29.379 | significatività; rapporto segnale-rumore |
+| `pb32-terminatore` | una fascia sottile | base | 70 | 21 | terminatore; spettro di trasmissione |
+| `pb32-piatto` | uno spettro senza bande | media | 80 | 21 | nubi e foschie; atmosfera secondaria |
+| `pb32-inversione` | bande in emissione | media | 80 | 31 | inversione termica; eclissi secondaria |
+| `pb32-fase` | il punto caldo spostato | media | 80 | 21 | curva di fase |
+| `pb32-fotochimica` | una molecola fuori equilibrio | media | 80 | 21 | fotochimica |
+| `pb32-bayes` | dai dati ai parametri | media | 80 | 23 | inversione bayesiana |
+| `pb32-costiera` | rocce nude | media | 80 | 21 | linea costiera cosmica |
+| `pb32-occultazione` | che cosa scompare | base | 70 | 37 | occultazione; eclissi secondaria |
+| `pb32-molecola` | una banda a 4,3 micrometri | media | 80 | 25 | banda di assorbimento |
+| `pb32-sodio` | la prima atmosfera | base | 70 | 22 | spettro di trasmissione; banda di assorbimento |
+| `pb32-idrogeno` | più leggero, più alto | base | 70 | 22 | massa molare media; altezza di scala |
+| `pb32-secondaria` | atmosfere pesanti | media | 80 | 21 | atmosfera secondaria; massa molare media |
+| `pb32-tramonto` | il tramonto in un bicchiere | base | 70 | 20 | diffusione di Rayleigh |
+
+Difficoltà: 11 base, 14 media, 5 alta.
 
 ## chemistry-01
 
