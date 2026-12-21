@@ -19,7 +19,7 @@ async def main():
         b = await p.chromium.launch(headless=True, executable_path=os.environ.get('CHROMIUM_BIN', '/usr/bin/google-chrome'),
                                     args=['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--no-sandbox'])
         for label, size in [('desktop', {'width': 1600, 'height': 1000}), ('telefono', {'width': 390, 'height': 844})]:
-            page = await b.new_page(viewport=size, device_scale_factor=1)
+            page = await b.new_page(viewport=size, device_scale_factor=1, accept_downloads=True)
             errors = []
             page.on('pageerror', lambda e: errors.append(str(e)))
             page.on('console', lambda m: errors.append(m.text) if m.type == 'error' else None)
@@ -145,22 +145,62 @@ async def main():
             await wait()
             dopo = await page.evaluate('({ index: GAIA.state.terminal.run.index, risposte: Object.values(GAIA.state.terminal.run.answers) })')
             check(f'{label}: toccare l’alternativa registra la risposta', dopo['index'] == prima + 1 and dopo['risposte'] == ['C'], str(dopo))
+            # 2.5.0: la mappa della prova, a destra sullo schermo largo e sopra il registro sul telefono.
+            if label == 'desktop':
+                celle = await page.evaluate("GAIA.buttons.filter(b => /^mappa-\\d+$/.test(b.id)).length")
+                check(f'{label}: la mappa sta accanto al registro con una casella per quesito', celle == 8, str(celle))
+            else:
+                check(f'{label}: sul telefono la mappa si apre con il suo pulsante', await tocca('term-MAPPA') and await page.evaluate("GAIA.state.termMappa && GAIA.buttons.filter(b => /^mappa-\\d+$/.test(b.id)).length === 8"))
+            await tocca('mappa-6')
+            check(f'{label}: una casella della mappa porta al suo quesito', await page.evaluate('GAIA.state.terminal.run.index') == 5)
+            check(f'{label}: la mappa segna i saltati', await page.evaluate("(() => { const s = GAIA.state.terminal.run; return s.massimo === 5; })()"))
             await type_line('CONSEGNA')
-            # La pioggia di glifi vive nello spazio vuoto e la telescrivente finisce di scrivere il referto.
             await wait(1500)
             scena = await page.evaluate('''({
-                pioggia: !!GAIA.state.termPioggia,
-                colonne: GAIA.state.termPioggia ? GAIA.state.termPioggia.colonne.length : 0,
-                righePioggia: GAIA.state.termPioggia ? GAIA.state.termPioggia.righe : 0,
-                righeTesto: GAIA.state.termGrid ? GAIA.state.termGrid.height : 0,
+                pioggia: 'termPioggia' in GAIA.state,
                 finito: GAIA.state.termGrid ? GAIA.state.termGrid.finito : null,
                 svela: !!GAIA.state.termSvela,
                 esito: GAIA.state.terminal.lines.filter(l => l.esito).length,
             })''')
-            check(f'{label}: la pioggia di glifi gira sulla griglia del testo',
-                  scena['pioggia'] and scena['colonne'] > 4 and scena['righePioggia'] == scena['righeTesto'], str(scena))
+            check(f'{label}: niente più pioggia di glifi', not scena['pioggia'], str(scena))
             check(f'{label}: la telescrivente finisce il referto', scena['finito'] is True and not scena['svela'], str(scena))
             check(f'{label}: il referto resta dentro la sua cornice', scena['esito'] >= 4, str(scena))
+            # La correzione completa e lo scorrimento all'indietro su tutto quello che è stato fatto.
+            await tocca('term-CORREZIONE')
+            await wait(800)
+            teste = await page.evaluate("GAIA.state.terminal.lines.filter(l => l.correzione && l.head).length")
+            check(f'{label}: CORREZIONE riporta ogni quesito della prova', teste == 8, str(teste))
+            fuoco = await page.evaluate("(() => { const b = GAIA.buttons.find(b => b.id === 'term-focus'); return [b.x + b.w / 2, b.y + b.h / 2]; })()")
+            await page.mouse.move(fuoco[0], fuoco[1])
+            for _ in range(5):
+                await page.mouse.wheel(0, -240)
+                await wait(60)
+            await wait(200)
+            su = await page.evaluate('GAIA.state.termScroll')
+            check(f'{label}: la rotella scorre il registro all’indietro', su > 10, str(su))
+            check(f'{label}: lontano dal fondo compaiono la barra e la pastiglia', await page.evaluate("GAIA.buttons.some(b => b.id === 'term-barra') && GAIA.buttons.some(b => b.id === 'term-fondo')"))
+            await page.mouse.move(fuoco[0], fuoco[1] - 120)
+            await page.mouse.down()
+            await page.mouse.move(fuoco[0], fuoco[1] + 80, steps=6)
+            await page.mouse.up()
+            await wait(200)
+            check(f'{label}: il trascinamento verso il basso risale nel registro', await page.evaluate('GAIA.state.termScroll') > su, str(await page.evaluate('GAIA.state.termScroll')))
+            await page.evaluate("document.querySelector('#editor').dispatchEvent(new KeyboardEvent('keydown', { key: 'Home', bubbles: true }))")
+            check(f'{label}: Inizio porta alla prima riga', await page.evaluate('GAIA.state.termScroll === GAIA.state.termGrid.maxScroll && GAIA.state.termScroll > 0'))
+            await tocca('term-fondo')
+            check(f'{label}: la pastiglia riporta in fondo', await page.evaluate('GAIA.state.termScroll') == 0)
+            # Il referto in PDF: un file vero, con una pagina per la sintesi e quelle dei quesiti.
+            async with page.expect_download(timeout=60000) as scarico:
+                await tocca('term-PDF')
+            file = await scarico.value
+            percorso = root / 'previews' / f'.referto-{label}.pdf'
+            await file.save_as(str(percorso))
+            dati = percorso.read_bytes()
+            percorso.unlink()
+            referto = await page.evaluate('GAIA.state.termReferto')
+            check(f'{label}: PDF scarica il referto della prova', dati[:5] == b'%PDF-' and file.suggested_filename.startswith('GAIA-referto-') and file.suggested_filename.endswith('.pdf'), file.suggested_filename)
+            check(f'{label}: il referto ha le sue pagine e un peso ragionevole', referto and referto['pagine'] >= 2 and dati.count(b'/Type /Page ') == referto['pagine'] and len(dati) < 6_000_000, str(referto))
+            check(f'{label}: la console annuncia il referto scaricato', 'Referto scaricato' in await page.evaluate('GAIA.state.terminal.lines.at(-1).text'))
             await type_line('AVANZATI NO')
             check(f'{label}: nessun errore in console', not errors, '; '.join(errors[:3]))
             await page.close()

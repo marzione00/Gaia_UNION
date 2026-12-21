@@ -13,7 +13,10 @@ const WORDS = {
     psi: 'ψ', omega: 'ω', pi: 'π', partial: '∂', nabla: '∇', sum: '∑', prod: '∏', int: '∫', displaystyle: '', limits: '',
     left: '', right: '', quad: ' ', qquad: '  ', ',': ' ', ';': ' ', '!': '', ' ': ' ', '\\': ' · ',
     log: 'log', ln: 'ln', exp: 'exp', sin: 'sin', cos: 'cos', tan: 'tan', arcsin: 'arcsin', arccos: 'arccos', arctan: 'arctan',
-    lim: 'lim', max: 'max', min: 'min', bmod: ' mod ', deg: '°', angle: '∠', perp: '⊥', parallel: '∥', sqrt: '√'
+    lim: 'lim', max: 'max', min: 'min', bmod: ' mod ', deg: '°', angle: '∠', perp: '⊥', parallel: '∥', sqrt: '√',
+    // 2.5.0: i comandi delle banche di chimica e della parte avanzata che prima restavano scritti per nome, con
+    // il simbolo dell'atlante più vicino quando quello esatto manca.
+    simeq: '≈', propto: '~', hbar: 'ħ', vec: '', ell: 'l', top: 'T'
 };
 const BLACKBOARD = { N: 'ℕ', Z: 'ℤ', Q: 'ℚ', R: 'ℝ', C: 'ℂ' };
 

@@ -55,6 +55,22 @@ test('testo: nessun comando sopravvive nei testi delle banche', () => {
     assert.ok(letti > 5000, `testi letti: ${letti}`);
 });
 
+test('testo: ogni comando delle banche diventa un simbolo, non il suo nome', () => {
+    // 2.5.0: \simeq, \propto, \hbar e pochi altri restavano scritti per nome, come «Jsimeq» nelle spiegazioni.
+    const funzioni = new Set(['log', 'ln', 'exp', 'sin', 'cos', 'tan', 'arcsin', 'arccos', 'arctan', 'lim', 'max', 'min']);
+    const comandi = new Set();
+    for (const b of banks) for (const t of b.templates) for (const seed of [1, 7, 23]) {
+        const q = drawQuestion(t, seed);
+        for (const s of [q.prompt, q.explanation, ...q.options.map(o => o.text), ...Object.values(q.distractors)])
+            for (const m of String(s).matchAll(/\\([A-Za-z]+)/g)) comandi.add(m[1]);
+    }
+    assert.ok(comandi.size > 40, `comandi trovati: ${comandi.size}`);
+    for (const c of comandi) {
+        if (funzioni.has(c)) continue;
+        for (const prova of [`\\(a\\${c} b\\)`, `\\(\\${c}{x}\\)`]) assert.ok(!plain(prova).includes(c), `\\${c} resta scritto per nome: «${plain(prova)}»`);
+    }
+});
+
 test('testo: le righe rispettano la larghezza e si spezzano sugli spazi', () => {
     const righe = wrapLines('alfa beta gamma delta epsilon zeta eta theta', 12);
     for (const r of righe) assert.ok(r.length <= 12, `riga lunga ${r.length}: «${r}»`);

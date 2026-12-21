@@ -4,8 +4,11 @@ import { compose, score, mistakes, scopesOf, banksOf, defaultLength, scopeLabel,
 import { plain } from './testo.js';
 
 export const PROMPT = 'gaia:~$';
-/** The lines the buffer keeps: beyond this the oldest scroll away. */
-export const BUFFER = 400;
+/**
+ * The lines the buffer keeps: beyond this the oldest scroll away. 2.5.0: the register holds a whole session, a prova
+ * of sixty questions with its full correction included, so the student can scroll back over everything done.
+ */
+export const BUFFER = 8000;
 const LETTERS = ['A', 'B', 'C', 'D', 'E'];
 
 /** A new console, with the opening lines. */
@@ -23,7 +26,7 @@ export function newTerminal() {
     return t;
 }
 
-function say(t, text, tone = 'out', meta = null) {
+export function say(t, text, tone = 'out', meta = null) {
     for (const line of String(text).split('\n')) t.lines.push(meta ? { text: line, tone, ...meta } : { text: line, tone });
     while (t.lines.length > BUFFER) t.lines.shift();
     return t;
@@ -55,6 +58,8 @@ function showQuestion(t) {
     const q = current(t);
     if (!q) return;
     const n = t.run.index + 1, tot = t.run.questions.length;
+    // 2.5.0: il punto più avanzato raggiunto distingue nella mappa i quesiti saltati da quelli ancora da vedere.
+    t.run.massimo = Math.max(t.run.massimo || 0, t.run.index);
     say(t, '');
     say(t, `[${n}/${tot}] ${q.unita} · ${q.topic} · ${q.difficulty}`, 'note', { question: q.id, head: true });
     say(t, plain(q.prompt), 'ask', { question: q.id });
@@ -81,6 +86,55 @@ function showReport(t) {
         for (const c of deboli) say(t, `  ${c.concetto} · ${c.correct}/${c.total}`, 'bad');
     } else say(t, 'Nessun concetto lasciato indietro.', 'good');
     say(t, r.sbagliati ? `RIPASSA ripercorre ${r.sbagliati === 1 ? 'il quesito sbagliato' : `i ${r.sbagliati} quesiti sbagliati`}; SEED ${r.seed} ripete la stessa prova.` : `SEED ${r.seed} ripete la stessa prova.`, 'note');
+    // 2.5.0: la correzione completa e il referto stampabile.
+    say(t, 'CORREZIONE riporta ogni quesito con la soluzione; PDF scarica il referto con risposte e correzioni.', 'note');
+}
+
+/** Lo stato di un quesito a prova chiusa: esatta, errata oppure omessa. */
+export function esito(q, answers) {
+    const data = answers[q.id] || null;
+    return !data ? 'omessa' : data === q.correctOptionId ? 'esatta' : 'errata';
+}
+
+const ESITO = { esatta: 'ESATTA', errata: 'ERRATA', omessa: 'OMESSA' };
+
+/**
+ * La correzione di un quesito nel registro (2.5.0): il testo, la risposta data con il motivo dell'errore, quella
+ * esatta e la spiegazione. Serve alla correzione completa e a quella del singolo quesito scelto nella mappa.
+ */
+function correzione(t, q, n) {
+    const run = t.run, data = run.answers[q.id] || null, stato = esito(q, run.answers), tot = run.questions.length;
+    const esatta = q.options.find(o => o.id === q.correctOptionId);
+    say(t, '');
+    say(t, `[${n}/${tot}] ${q.unita} · ${q.topic} · ${q.difficulty} · ${ESITO[stato]}`, stato === 'esatta' ? 'good' : stato === 'errata' ? 'bad' : 'note', { question: q.id, head: true, correzione: true });
+    say(t, plain(q.prompt), 'ask', { question: q.id, correzione: true });
+    if (stato === 'errata') {
+        const scelta = q.options.find(o => o.id === data);
+        say(t, `Hai risposto ${data}) ${plain(scelta?.text || '')}`, 'bad', { question: q.id, correzione: true });
+        say(t, `Perché è sbagliata: ${plain(q.distractors[data] || 'risposta errata.')}`, 'bad', { question: q.id, correzione: true });
+    } else if (stato === 'omessa') say(t, 'Nessuna risposta data.', 'note', { question: q.id, correzione: true });
+    say(t, `${stato === 'esatta' ? 'Hai risposto bene: ' : 'Esatta '}${q.correctOptionId}) ${plain(esatta.text)}`, 'good', { question: q.id, correzione: true });
+    say(t, plain(q.explanation), 'out', { question: q.id, correzione: true });
+}
+
+/** La correzione di tutta la prova, oppure del solo quesito `n`, contato da uno. */
+function correggi(t, n = null) {
+    const run = t.run;
+    if (run && !run.ended) { say(t, 'C’è una prova in corso: la correzione arriva dopo CONSEGNA.', 'note'); return t; }
+    if (!run || !t.report) { say(t, 'Nessuna prova consegnata: la correzione arriva con CONSEGNA.', 'note'); return t; }
+    const tot = run.questions.length;
+    if (n !== null) {
+        if (!(n >= 1 && n <= tot)) { say(t, `I quesiti vanno da 1 a ${tot}.`, 'bad'); return t; }
+        correzione(t, run.questions[n - 1], n);
+        return t;
+    }
+    say(t, '');
+    say(t, `CORREZIONE DELLA PROVA · ${scopeLabel(t.report.scope)} · seme ${t.report.seed}`, 'title');
+    say(t, `Corrette ${t.report.correct} · errate ${t.report.wrong} · omesse ${t.report.unanswered}; scorri all’indietro per rileggere tutto.`, 'note');
+    run.questions.forEach((q, i) => correzione(t, q, i + 1));
+    say(t, '');
+    say(t, 'Fine della correzione; PDF scarica lo stesso contenuto in un referto stampabile.', 'note');
+    return t;
 }
 
 function finish(t, now) {
@@ -103,7 +157,7 @@ function finish(t, now) {
 export function snapshot(t) {
     if (!t.run || t.run.ended) return null;
     const r = t.run;
-    return { scope: r.scope, seed: r.seed, avanzati: !!r.avanzati, length: r.questions.length, index: r.index, answers: r.answers, startedAt: r.startedAt, indicativo: r.indicativo };
+    return { scope: r.scope, seed: r.seed, avanzati: !!r.avanzati, length: r.questions.length, index: r.index, massimo: r.massimo || r.index, answers: r.answers, startedAt: r.startedAt, indicativo: r.indicativo };
 }
 
 /** A run rebuilt from a snapshot: the seed gives back the same questions. */
@@ -113,7 +167,7 @@ export function resume(t, saved, banks, now) {
         const avanzati = !!saved.avanzati;
         const sim = compose(banks, { scope: saved.scope, length: saved.length, seed: saved.seed, avanzati });
         t.avanzati = avanzati || t.avanzati;
-        t.run = { scope: saved.scope, seed: saved.seed, avanzati, questions: sim.questions, index: Math.min(saved.index || 0, sim.questions.length - 1), answers: { ...(saved.answers || {}) }, startedAt: saved.startedAt, indicativo: saved.indicativo || sim.secondi, ended: false };
+        t.run = { scope: saved.scope, seed: saved.seed, avanzati, questions: sim.questions, index: Math.min(saved.index || 0, sim.questions.length - 1), massimo: Math.min(Math.max(saved.massimo || 0, saved.index || 0), sim.questions.length - 1), answers: { ...(saved.answers || {}) }, startedAt: saved.startedAt, indicativo: saved.indicativo || sim.secondi, ended: false };
         say(t, `Ripresa della prova su ${scopeLabel(saved.scope)}, seme ${saved.seed}: ne hai già fatti ${clock(trascorso(t, now))}.`, 'note');
         showQuestion(t);
         return true;
@@ -122,12 +176,12 @@ export function resume(t, saved, banks, now) {
 
 function start(t, banks, scope, length, seed, now, avanzati = false) {
     const sim = compose(banks, { scope, length, seed, avanzati });
-    t.run = { scope, seed, avanzati, questions: sim.questions, index: 0, answers: {}, startedAt: now, indicativo: sim.secondi, ended: false };
+    t.run = { scope, seed, avanzati, questions: sim.questions, index: 0, massimo: 0, answers: {}, startedAt: now, indicativo: sim.secondi, ended: false };
     t.report = null; t.review = null;
     say(t, `Simulazione su ${scopeLabel(scope)}: ${sim.questions.length} quesiti da ${sim.unita.length} unità, seme ${seed}.`, 'title');
     say(t, `Nessun limite di tempo; a un test di ammissione serviresti ${clock(sim.secondi)}, e il cronometro conta quanto ne impieghi.`, 'note');
     say(t, avanzati ? 'Argomenti avanzati inclusi.' : 'Soltanto gli argomenti di base; AVANZATI include anche gli altri.', 'note');
-    say(t, 'Rispondi con una lettera. SALTA passa oltre, INDIETRO torna al quesito prima, CONSEGNA chiude la prova.', 'note');
+    say(t, 'Rispondi con una lettera. SALTA passa oltre, INDIETRO torna al quesito prima, VAI <n> salta al quesito n, CONSEGNA chiude la prova.', 'note');
     showQuestion(t);
 }
 
@@ -141,9 +195,13 @@ export function help(t) {
         ['SIM <ambito> [n]', 'avvia la prova; l’ambito è un’unità, una disciplina o «tutto»'],
         ['A … E', 'registra la risposta e passa al quesito successivo'],
         ['SKIP / BACK', 'passa oltre senza rispondere, oppure torna al quesito precedente'],
+        ['VAI <n>', 'porta al quesito n; la mappa della prova fa lo stesso con un tocco'],
         ['TIME', 'da quanto sei alla prova'],
         ['STOP', 'consegna la prova e mostra la valutazione'],
         ['REVIEW', 'ripercorre i quesiti sbagliati con la spiegazione'],
+        ['CORREZIONE [n]', 'riporta ogni quesito con la soluzione, oppure il solo quesito n'],
+        ['PDF', 'scarica il referto della prova con risposte, soluzioni e spiegazioni'],
+        ['MAPPA', 'apre la mappa dei quesiti, sul telefono; sullo schermo largo sta a destra'],
         ['SEED <n> [ambito]', 'ripete la prova di quel seme; un terzo numero fissa quanti quesiti'],
         ['LAST', 'ristampa l’ultima valutazione'],
         ['AVANZATI [SI|NO]', 'include o esclude gli argomenti avanzati, esclusi all’inizio'],
@@ -151,8 +209,9 @@ export function help(t) {
         ['CLEAR', 'pulisce lo schermo']
     ]) say(t, `  ${c.padEnd(18)} ${d}`);
     say(t, '');
-    say(t, 'Valgono anche le parole italiane: AIUTO, AMBITI, SALTA, INDIETRO, TEMPO, CONSEGNA, RIPASSA, ESITO.', 'note');
+    say(t, 'Valgono anche le parole italiane: AIUTO, AMBITI, SALTA, INDIETRO, TEMPO, CONSEGNA, RIPASSA, ESITO, STAMPA.', 'note');
     say(t, 'La prova resta aperta finché vuoi; il cronometro dice quanto dura e STOP la consegna.', 'note');
+    say(t, 'La rotella, il trascinamento, ↑ ↓ e PagSu PagGiù scorrono il registro; Inizio e Fine vanno ai due capi.', 'note');
     return t;
 }
 
@@ -283,6 +342,26 @@ export function execute(t, input, { banks = [], catalogo = null, now = Date.now(
             if (!q) { say(t, 'Nessuna prova in corso.', 'note'); return t; }
             if (!t.run.index) { say(t, 'Sei al primo quesito.', 'note'); return t; }
             t.run.index--; showQuestion(t); return t;
+        // 2.5.0: un quesito qualunque della prova, scelto dal numero o dalla mappa.
+        case 'VAI': case 'GOTO': case 'QUESITO': {
+            const n = Number(rest[0]);
+            if (t.run?.ended && t.report) return correggi(t, Number.isFinite(n) ? Math.floor(n) : null);
+            if (!q) { say(t, 'Nessuna prova in corso.', 'note'); return t; }
+            const tot = t.run.questions.length;
+            if (!Number.isFinite(n) || n < 1 || n > tot) { say(t, `Indica il numero del quesito, da 1 a ${tot}: VAI 7.`, 'bad'); return t; }
+            t.run.index = Math.floor(n) - 1; showQuestion(t); return t;
+        }
+        case 'CORREZIONE': case 'CORREGGI': case 'RIVEDI': case 'SOLUZIONI': {
+            const n = Number(rest[0]);
+            return correggi(t, rest.length && Number.isFinite(n) ? Math.floor(n) : null);
+        }
+        // Il referto in PDF si compone sulla pagina, che ha la tela per disegnarlo: qui si segna soltanto la richiesta.
+        case 'PDF': case 'STAMPA': case 'REFERTO':
+            if (!t.report || !t.run?.ended) { say(t, t.run && !t.run.ended ? 'Il referto si stampa dopo la consegna: CONSEGNA chiude la prova.' : 'Nessuna prova consegnata da stampare.', 'note'); return t; }
+            t.stampa = true; say(t, 'Composizione del referto in PDF…', 'note'); return t;
+        case 'MAPPA': case 'MAP':
+            if (!t.run) { say(t, 'La mappa compare con la prima prova.', 'note'); return t; }
+            t.mappa = true; return t;
         case 'TIME': case 'TEMPO':
             if (!t.run || t.run.ended) { say(t, 'Nessuna prova in corso.', 'note'); return t; }
             say(t, `Sei alla prova da ${clock(trascorso(t, now))}; il tempo indicativo è ${clock(t.run.indicativo || 0)}.`);
