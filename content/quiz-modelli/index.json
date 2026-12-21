@@ -145,6 +145,17 @@
    "riserva": 1373941
   },
   {
+   "unit": "biology-14",
+   "planet": 88,
+   "discipline": "Biologia",
+   "livello": "base",
+   "title": "Deriva genetica · modelli parametrici",
+   "path": "content/quiz-modelli/biology-14.json",
+   "modelli": 21,
+   "concetti": 25,
+   "riserva": 209135
+  },
+  {
    "unit": "chemistry-01",
    "planet": 50,
    "discipline": "Chimica",

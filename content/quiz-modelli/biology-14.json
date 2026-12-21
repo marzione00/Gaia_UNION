@@ -1,0 +1,1038 @@
+{
+ "schemaVersion": 1,
+ "unit": "biology-14",
+ "planet": 88,
+ "discipline": "Biologia",
+ "livello": "base",
+ "title": "Deriva genetica · modelli parametrici",
+ "nota": "Ogni modello dichiara i parametri, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente e la formula di ciascun distrattore. Un seme estrae un quesito concreto.",
+ "templates": [
+  {
+   "id": "pb14-sigma",
+   "topic": "l’ampiezza della deriva",
+   "concepts": [
+    "varianza della frequenza",
+    "deriva genetica"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "p",
+     "from": 0.05,
+     "to": 0.95,
+     "step": 0.01
+    },
+    {
+     "name": "N",
+     "from": 10,
+     "to": 5000,
+     "step": 10
+    }
+   ],
+   "guards": [
+    "abs(p-0.5)"
+   ],
+   "answer": "sqrt(p*(1-p)/(2*N))*100",
+   "check": "risposta-sqrt(p*(1-p)/(2*N))*100",
+   "prompt": "In una popolazione diploide di \\({{N}}\\) individui un allele neutro ha frequenza \\(p={{p|2}}\\). Di quanti punti percentuali oscilla tipicamente la sua frequenza in una generazione, \\(\\sigma_p=\\sqrt{p(1-p)/(2N)}\\)?",
+   "explanation": "Le copie del gene sono \\(2N={{2*N}}\\), estratte a caso: \\(\\sigma_p=\\sqrt{ {{p|2}}\\cdot{{1-p|2}}/{{2*N}} }\\simeq{{risposta/100|4}}\\), cioè \\({{risposta|2}}\\) punti percentuali. La media resta \\(p\\); è la varianza, \\(p(1-p)/(2N)\\), a dare l’ampiezza della deriva.",
+   "format": "\\({{valore|2}}\\)",
+   "distractors": [
+    {
+     "value": "sqrt(p*(1-p)*2*N)",
+     "why": "Quella è l’oscillazione del numero di copie: per la frequenza va divisa per \\(2N\\)."
+    },
+    {
+     "value": "sqrt(p*(1-p)/N)*100",
+     "why": "Le copie del gene sono \\(2N\\)."
+    },
+    {
+     "value": "sqrt(p/(2*N))*100",
+     "why": "Nella varianza compare \\(p(1-p)\\)."
+    },
+    {
+     "value": "1/sqrt(2*N)*100",
+     "why": "L’ampiezza dipende anche dalla frequenza."
+    }
+   ]
+  },
+  {
+   "id": "pb14-urna",
+   "topic": "l’urna di Wright e Fisher",
+   "concepts": [
+    "urna di Wright e Fisher"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "N",
+     "from": 5,
+     "to": 200
+    }
+   ],
+   "guards": [
+    "abs(N)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Nel modello di Wright e Fisher una popolazione diploide di \\({{N}}\\) individui forma la generazione successiva estraendo a caso, con reinserimento, dalle \\({{2*N}}\\) copie di un gene. Che cosa accade in media alla frequenza di un allele neutro?",
+   "explanation": "Il numero di copie segue una binomiale con media \\(2Np\\): in media la frequenza resta \\(p\\), e la deriva non ha direzione. Cambia ogni generazione per il caso, con varianza \\(p(1-p)/(2N)\\).",
+   "choices": [
+    {
+     "text": "resta la stessa in media, ma oscilla a caso",
+     "correct": true
+    },
+    {
+     "text": "aumenta sempre",
+     "why": "La deriva non ha una direzione preferita."
+    },
+    {
+     "text": "diminuisce sempre",
+     "why": "La deriva non ha una direzione preferita."
+    },
+    {
+     "text": "resta esattamente costante",
+     "why": "Le estrazioni a caso la fanno oscillare."
+    },
+    {
+     "text": "va subito a zero",
+     "why": "L’allele può anche fissarsi."
+    }
+   ]
+  },
+  {
+   "id": "pb14-eterozigosi",
+   "topic": "la perdita di eterozigosi",
+   "concepts": [
+    "eterozigosi",
+    "perdita di eterozigosi"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "N",
+     "from": 10,
+     "to": 1000,
+     "step": 10
+    },
+    {
+     "name": "t",
+     "from": 10,
+     "to": 1000,
+     "step": 10
+    }
+   ],
+   "guards": [
+    "max(0,pow(1-1/(2*N),t)*100-10)*max(0,85-pow(1-1/(2*N),t)*100)"
+   ],
+   "answer": "pow(1-1/(2*N),t)*100",
+   "check": "risposta-pow(1-1/(2*N),t)*100",
+   "prompt": "In una popolazione di \\({{N}}\\) individui diploidi, senza mutazioni né migrazioni, quale percentuale dell’eterozigosi iniziale resta dopo \\({{t}}\\) generazioni?",
+   "explanation": "A ogni generazione due copie possono derivare dalla stessa copia con probabilità \\(1/(2N)\\): \\(H_t=H_0(1-1/(2N))^t\\simeq{{risposta|1}}\\%\\). Il tempo caratteristico è \\(2N\\) generazioni.",
+   "format": "\\({{valore|1}}\\%\\)",
+   "distractors": [
+    {
+     "value": "pow(1-1/N,t)*100",
+     "why": "La probabilità che due copie abbiano lo stesso genitore è \\(1/(2N)\\)."
+    },
+    {
+     "value": "max(100-t/(2*N)*100,1)",
+     "why": "La diminuzione è esponenziale."
+    },
+    {
+     "value": "(1-pow(1-1/(2*N),t))*100",
+     "why": "Quella è la frazione persa."
+    },
+    {
+     "value": "pow(0.5,t/(2*N))*100",
+     "why": "Dopo \\(2N\\) generazioni l’eterozigosi scende a \\(1/e\\), e il dimezzamento richiede \\(2N\\ln2\\)."
+    }
+   ]
+  },
+  {
+   "id": "pb14-collo",
+   "topic": "il collo di bottiglia",
+   "concepts": [
+    "collo di bottiglia"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "n",
+     "from": 2,
+     "to": 50
+    },
+    {
+     "name": "g",
+     "from": 2,
+     "to": 10
+    }
+   ],
+   "guards": [
+    "max(0,pow(1-1/(2*n),g)*100-10)*max(0,95-pow(1-1/(2*n),g)*100)"
+   ],
+   "answer": "pow(1-1/(2*n),g)*100",
+   "check": "risposta-pow(1-1/(2*n),g)*100",
+   "prompt": "Una popolazione numerosa si riduce per \\({{g}}\\) generazioni a \\({{n}}\\) individui, poi torna a crescere. Quale percentuale dell’eterozigosi conserva dopo il collo di bottiglia?",
+   "explanation": "Ogni generazione ridotta moltiplica l’eterozigosi per \\(1-1/(2n)={{1-1/(2*n)|3}}\\): in tutto \\({{risposta|1}}\\%\\). La variabilità persa non si recupera tornando numerosi, se non con nuove mutazioni.",
+   "format": "\\({{valore|1}}\\%\\)",
+   "distractors": [
+    {
+     "value": "pow(1-1/n,g)*100",
+     "why": "Le copie del gene sono \\(2n\\)."
+    },
+    {
+     "value": "(1-1/(2*n))*100",
+     "why": "Il fattore si applica in ciascuna delle \\(g\\) generazioni."
+    },
+    {
+     "value": "(1-pow(1-1/(2*n),g))*100",
+     "why": "Quella è la frazione persa."
+    },
+    {
+     "value": "pow(1-1/(2*n),g/2)*100",
+     "why": "Il fattore si applica una volta in ogni generazione."
+    }
+   ]
+  },
+  {
+   "id": "pb14-fondatore",
+   "topic": "l’effetto del fondatore",
+   "concepts": [
+    "effetto del fondatore"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "n",
+     "from": 2,
+     "to": 40
+    }
+   ],
+   "guards": [
+    "abs(n)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un lago viene colonizzato da \\({{n}}\\) individui di una specie che altrove conta milioni di esemplari. Che cosa ci si aspetta per la variabilità della nuova popolazione?",
+   "explanation": "È l’effetto del fondatore: i colonizzatori portano soltanto una parte degli alleli della popolazione d’origine, con frequenze spostate dal caso. La nuova popolazione può crescere, ma resta povera di variabilità.",
+   "choices": [
+    {
+     "text": "porta una parte degli alleli, con frequenze spostate dal caso",
+     "correct": true
+    },
+    {
+     "text": "conserva tutta la variabilità d’origine",
+     "why": "Pochi individui portano pochi alleli."
+    },
+    {
+     "text": "diventa più variabile della popolazione d’origine",
+     "why": "Senza nuove mutazioni la variabilità può soltanto calare."
+    },
+    {
+     "text": "evolve per selezione direzionale",
+     "why": "Il cambiamento descritto dipende dal caso del campionamento."
+    },
+    {
+     "text": "torna subito alle frequenze d’origine",
+     "why": "La deriva non ha memoria delle frequenze d’origine."
+    }
+   ]
+  },
+  {
+   "id": "pb14-armonica",
+   "topic": "la media armonica",
+   "concepts": [
+    "media armonica",
+    "popolazione efficace"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "N",
+     "from": 500,
+     "to": 10000,
+     "step": 500
+    },
+    {
+     "name": "a",
+     "from": 10,
+     "to": 200,
+     "step": 10
+    },
+    {
+     "name": "n",
+     "from": 5,
+     "to": 100,
+     "step": 5
+    },
+    {
+     "name": "b",
+     "from": 1,
+     "to": 10
+    }
+   ],
+   "guards": [
+    "max(0,N-n)"
+   ],
+   "answer": "(a+b)/(a/N+b/n)",
+   "check": "risposta-(a+b)/(a/N+b/n)",
+   "prompt": "Una popolazione conta \\({{N}}\\) individui per \\({{a}}\\) generazioni e \\({{n}}\\) per \\({{b}}\\) generazioni. Quanto vale la sua dimensione efficace, la media armonica delle dimensioni?",
+   "explanation": "Con \\(1/N_e=\\frac1t\\sum1/N_k\\): \\(N_e=({{a}}+{{b}})/({{a}}/{{N}}+{{b}}/{{n}})\\simeq{{risposta|0}}\\). Le poche generazioni ridotte pesano più di tutte le altre.",
+   "format": "\\({{valore|0}}\\)",
+   "distractors": [
+    {
+     "value": "(a*N+b*n)/(a+b)",
+     "why": "Quella è la media aritmetica."
+    },
+    {
+     "value": "n",
+     "why": "Le generazioni numerose contano anch’esse, poco."
+    },
+    {
+     "value": "(a+b)/(b/n)",
+     "why": "Vanno considerate anche le generazioni numerose."
+    },
+    {
+     "value": "(N+n)/2",
+     "why": "Le generazioni vanno pesate per la loro durata, con gli inversi."
+    }
+   ]
+  },
+  {
+   "id": "pb14-fissazione",
+   "topic": "fissazione e perdita di una mutazione neutra",
+   "concepts": [
+    "fissazione",
+    "perdita di un allele"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "N",
+     "from": 10,
+     "to": 1000,
+     "step": 10
+    }
+   ],
+   "guards": [
+    "abs(N)"
+   ],
+   "answer": "100/(2*N)",
+   "check": "risposta-100/(2*N)",
+   "prompt": "In una popolazione di \\({{N}}\\) individui diploidi compare una mutazione neutra nuova, in una sola copia. Qual è la probabilità che finisca fissata?",
+   "explanation": "Ogni copia ha la stessa probabilità di diventare l’antenata di tutte: la mutazione si fissa con probabilità \\(1/(2N)\\simeq{{risposta|2}}\\%\\), e si perde nel restante \\({{100-risposta|2}}\\%\\) dei casi, di solito in poche generazioni.",
+   "format": "\\({{valore|2}}\\%\\)",
+   "distractors": [
+    {
+     "value": "100/N",
+     "why": "Le copie del gene sono \\(2N\\)."
+    },
+    {
+     "value": "100-100/(2*N)",
+     "why": "Quella è la probabilità di perderla."
+    },
+    {
+     "value": "50",
+     "why": "Il valore vale per un allele con frequenza 0,5."
+    },
+    {
+     "value": "100/(4*N)",
+     "why": "Le copie del gene sono \\(2N\\), e ciascuna ha la stessa probabilità."
+    }
+   ]
+  },
+  {
+   "id": "pb14-tempo",
+   "topic": "il tempo di fissazione",
+   "concepts": [
+    "tempo di fissazione"
+   ],
+   "difficulty": "alta",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "p",
+     "from": 0.05,
+     "to": 0.95,
+     "step": 0.05
+    },
+    {
+     "name": "N",
+     "from": 10,
+     "to": 2000,
+     "step": 10
+    }
+   ],
+   "guards": [
+    "max(0,abs(-2*(p*ln(p)+(1-p)*ln(1-p))-1)-0.03)"
+   ],
+   "answer": "-4*N*(p*ln(p)+(1-p)*ln(1-p))",
+   "check": "risposta+4*N*(p*ln(p)+(1-p)*ln(1-p))",
+   "prompt": "In una popolazione di \\({{N}}\\) individui un allele neutro ha frequenza \\({{p|2}}\\). Dopo quante generazioni, in media, risulta fissato o perso, \\(\\bar t=-4N[p\\ln p+(1-p)\\ln(1-p)]\\)?",
+   "explanation": "Si ottiene \\(\\bar t\\simeq{{risposta|0}}\\) generazioni. Per \\(p=0{,}5\\) vale \\(4N\\ln2\\simeq2{,}8N\\): la deriva lavora su tempi dell’ordine della dimensione della popolazione.",
+   "avanzato": true,
+   "format": "\\({{valore|0}}\\)",
+   "distractors": [
+    {
+     "value": "-2*N*(p*ln(p)+(1-p)*ln(1-p))",
+     "why": "Il fattore è \\(4N\\)."
+    },
+    {
+     "value": "-4*N*(p*log10(p)+(1-p)*log10(1-p))",
+     "why": "La formula usa il logaritmo naturale."
+    },
+    {
+     "value": "4*N*p*(1-p)",
+     "why": "La formula contiene i logaritmi delle frequenze."
+    },
+    {
+     "value": "2*N",
+     "why": "Quello è il tempo medio di coalescenza di due copie."
+    }
+   ]
+  },
+  {
+   "id": "pb14-kimura",
+   "topic": "il prodotto fra popolazione e coefficiente",
+   "concepts": [
+    "probabilità di fissazione",
+    "prodotto fra popolazione e coefficiente"
+   ],
+   "difficulty": "alta",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "N",
+     "from": 10,
+     "to": 5000,
+     "step": 10
+    },
+    {
+     "name": "s",
+     "from": -0.002,
+     "to": 0.01,
+     "step": 0.0005
+    }
+   ],
+   "guards": [
+    "max(0,abs(4*N*s)-0.2)",
+    "max(0,3-abs(4*N*s))"
+   ],
+   "answer": "4*N*s/(1-exp(-4*N*s))",
+   "check": "risposta-4*N*s/(1-exp(-4*N*s))",
+   "prompt": "Una mutazione nuova ha coefficiente di selezione \\(s={{s*1000|1}}\\cdot10^{-3}\\) in una popolazione di \\({{N}}\\) individui. Di quante volte la sua probabilità di fissazione supera il valore neutro, \\(S/(1-e^{-S})\\) con \\(S=4Ns\\)?",
+   "explanation": "Il prodotto vale \\(S={{4*N*s|2}}\\), e il rapporto \\(S/(1-e^{-S})\\simeq{{risposta|2}}\\). Conta il prodotto \\(Ns\\): se \\(N|s|\\) è piccolo la mutazione si comporta quasi come neutra.",
+   "avanzato": true,
+   "format": "\\({{valore|2}}\\)",
+   "distractors": [
+    {
+     "value": "4*N*s",
+     "why": "Il rapporto vale circa \\(S\\) soltanto per \\(S\\) grande e positivo."
+    },
+    {
+     "value": "1",
+     "why": "Il valore 1 vale per una mutazione neutra."
+    },
+    {
+     "value": "1/(1-exp(-4*N*s))",
+     "why": "Al numeratore compare \\(S\\)."
+    },
+    {
+     "value": "2*N*s/(1-exp(-2*N*s))",
+     "why": "Il prodotto da usare è \\(S=4Ns\\)."
+    }
+   ]
+  },
+  {
+   "id": "pb14-haldane",
+   "topic": "anche i vantaggi si perdono",
+   "concepts": [
+    "probabilità di fissazione"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "s",
+     "from": 0.005,
+     "to": 0.1,
+     "step": 0.001
+    }
+   ],
+   "guards": [
+    "abs(s)"
+   ],
+   "answer": "2*s*100",
+   "check": "risposta-2*s*100",
+   "prompt": "Una mutazione nuova dà un vantaggio \\(s={{s|3}}\\) in una popolazione grande. Con l’approssimazione di Haldane, qual è la probabilità che si fissi?",
+   "explanation": "Per \\(Ns\\) grande la probabilità di fissazione è circa \\(2s\\), cioè \\({{risposta|1}}\\%\\): anche una mutazione vantaggiosa si perde quasi sempre, perché nelle prime generazioni il caso conta più del vantaggio.",
+   "format": "\\({{valore|1}}\\%\\)",
+   "distractors": [
+    {
+     "value": "s*100",
+     "why": "La probabilità è circa \\(2s\\)."
+    },
+    {
+     "value": "(1-2*s)*100",
+     "why": "Quella è la probabilità di perderla."
+    },
+    {
+     "value": "s/2*100",
+     "why": "L’approssimazione di Haldane dà \\(2s\\)."
+    },
+    {
+     "value": "4*s*100",
+     "why": "L’approssimazione di Haldane dà \\(2s\\)."
+    }
+   ]
+  },
+  {
+   "id": "pb14-quasineutro",
+   "topic": "alleli quasi neutri",
+   "concepts": [
+    "allele quasi neutro"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "N",
+     "from": 100,
+     "to": 10000,
+     "step": 100
+    }
+   ],
+   "guards": [
+    "abs(N)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Una mutazione appena dannosa, con \\(s=-10^{-5}\\), compare in una specie con circa \\({{N}}\\) individui. Come si comporta?",
+   "explanation": "Il prodotto \\(N|s|\\) vale al massimo 0,1: la deriva domina e la mutazione si comporta quasi come neutra, e può fissarsi per caso. È la teoria quasi neutrale di Ohta: nelle specie piccole una parte delle mutazioni lievemente dannose si fissa.",
+   "choices": [
+    {
+     "text": "quasi come neutra, perché \\(N|s|\\) è molto minore di uno",
+     "correct": true
+    },
+    {
+     "text": "viene eliminata con certezza dalla selezione",
+     "why": "Con \\(N|s|\\ll1\\) la selezione è quasi cieca."
+    },
+    {
+     "text": "si fissa con certezza",
+     "why": "La fissazione resta un evento casuale."
+    },
+    {
+     "text": "si comporta come una mutazione molto vantaggiosa",
+     "why": "Lo svantaggio è piccolo, e conta poco."
+    },
+    {
+     "text": "blocca la deriva",
+     "why": "La deriva agisce su ogni allele."
+    }
+   ]
+  },
+  {
+   "id": "pb14-coalescenza",
+   "topic": "la coalescenza",
+   "concepts": [
+    "coalescenza",
+    "antenato comune più recente"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "N",
+     "from": 100,
+     "to": 20000,
+     "step": 100
+    },
+    {
+     "name": "n",
+     "from": 3,
+     "to": 20
+    }
+   ],
+   "guards": [
+    "abs(n)"
+   ],
+   "answer": "4*N*(1-1/n)",
+   "check": "risposta-4*N*(1-1/n)",
+   "prompt": "In una popolazione di \\({{N}}\\) individui diploidi si campionano \\({{n}}\\) copie di un gene neutro. Quante generazioni fa visse in media il loro antenato comune più recente, \\(4N(1-1/n)\\)?",
+   "explanation": "Risalendo le genealogie le linee coalescono fino all’antenato comune: \\(4\\cdot{{N}}\\cdot(1-1/{{n}})\\simeq{{risposta|0}}\\) generazioni. Per due copie si ottiene \\(2N\\); per un campione grande ci si avvicina a \\(4N\\).",
+   "format": "\\({{valore|0}}\\)",
+   "distractors": [
+    {
+     "value": "2*N",
+     "why": "Quello è il tempo per due copie soltanto."
+    },
+    {
+     "value": "4*N",
+     "why": "Quello è il limite per un campione infinito."
+    },
+    {
+     "value": "2*N*(1-1/n)",
+     "why": "Il fattore è \\(4N\\)."
+    },
+    {
+     "value": "4*N/n",
+     "why": "Il tempo cresce con il campione, verso \\(4N\\)."
+    }
+   ]
+  },
+  {
+   "id": "pb14-eva",
+   "topic": "l’antenato comune più recente",
+   "concepts": [
+    "antenato comune più recente"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "a",
+     "from": 150,
+     "to": 200,
+     "step": 1
+    }
+   ],
+   "guards": [
+    "abs(a)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Il DNA mitocondriale di tutti gli esseri umani discende da una donna vissuta in Africa circa \\({{a}}\\) mila anni fa, la «Eva mitocondriale». Che cosa significa?",
+   "explanation": "È l’antenata comune più recente delle linee mitocondriali, ereditate soltanto per via materna. Viveva in una popolazione con molte altre donne, le cui linee mitocondriali si sono estinte per caso, mentre i loro geni nucleari sono arrivati fino a noi.",
+   "choices": [
+    {
+     "text": "è l’antenata comune più recente delle sole linee mitocondriali",
+     "correct": true
+    },
+    {
+     "text": "era l’unica donna vivente",
+     "why": "Viveva in una popolazione con molte altre donne."
+    },
+    {
+     "text": "è l’antenata di tutti i nostri geni",
+     "why": "Ogni gene ha la sua genealogia e il suo antenato."
+    },
+    {
+     "text": "era la prima donna della specie",
+     "why": "La coalescenza non segna l’origine della specie."
+    },
+    {
+     "text": "ha trasmesso il DNA mitocondriale ai figli maschi e alle loro figlie",
+     "why": "Il DNA mitocondriale passa soltanto per via materna."
+    }
+   ]
+  },
+  {
+   "id": "pb14-sostituzione",
+   "topic": "il tasso di sostituzione",
+   "concepts": [
+    "tasso di sostituzione",
+    "teoria neutrale"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "N",
+     "from": 100,
+     "to": 100000,
+     "step": 100
+    },
+    {
+     "name": "u",
+     "from": 1.0,
+     "to": 9.0,
+     "step": 0.5
+    }
+   ],
+   "guards": [
+    "abs(N)"
+   ],
+   "answer": "u*1e-9",
+   "check": "risposta/(u*1e-9)-1",
+   "prompt": "In una specie di \\({{N}}\\) individui il tasso di mutazione neutra è \\({{u|1}}\\cdot10^{-9}\\) per sito per generazione. Quante sostituzioni neutre si fissano per sito per generazione, secondo la teoria neutrale?",
+   "explanation": "Compaiono \\(2N\\mu\\) mutazioni per generazione, e ciascuna si fissa con probabilità \\(1/(2N)\\): il tasso di sostituzione è \\(k=\\mu\\simeq{{risposta/pow(10,floor(log10(risposta)))|2}}\\cdot10^{{{floor(log10(risposta))}}}\\), indipendente da \\(N\\).",
+   "format": "\\({{valore/pow(10,floor(log10(valore)))|2}}\\cdot10^{{{floor(log10(valore))}}}\\)",
+   "distractors": [
+    {
+     "value": "2*N*u*1e-9",
+     "why": "Quelle sono le mutazioni nuove: ciascuna si fissa con probabilità \\(1/(2N)\\)."
+    },
+    {
+     "value": "u*1e-9/(2*N)",
+     "why": "Va moltiplicato per le \\(2N\\) copie in cui la mutazione può comparire."
+    },
+    {
+     "value": "4*N*u*1e-9",
+     "why": "Mutazioni nuove e probabilità di fissazione si compensano."
+    },
+    {
+     "value": "u*1e-9*2",
+     "why": "Il tasso di sostituzione è uguale al tasso di mutazione."
+    }
+   ]
+  },
+  {
+   "id": "pb14-orologio",
+   "topic": "l’orologio molecolare",
+   "concepts": [
+    "orologio molecolare",
+    "divergenza"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "d",
+     "from": 0.001,
+     "to": 0.3,
+     "step": 0.001
+    },
+    {
+     "name": "u",
+     "from": 0.5,
+     "to": 5.0,
+     "step": 0.1
+    }
+   ],
+   "guards": [
+    "abs(d)"
+   ],
+   "answer": "d/(2*u*1e-9)/1e6",
+   "check": "risposta-d/(2*u*1e-9)/1e6",
+   "prompt": "Due specie differiscono in \\(d={{d|3}}\\) sostituzioni per sito in un tratto neutro, con un tasso di \\({{u|1}}\\cdot10^{-9}\\) per sito per anno. Da quanti milioni di anni si sono separate?",
+   "explanation": "Ciascuna linea accumula \\(\\mu t\\) sostituzioni, e la divergenza è \\(d=2\\mu t\\): \\(t={{d|3}}/(2\\cdot{{u|1}}\\cdot10^{-9})\\simeq{{risposta|1}}\\) milioni di anni.",
+   "format": "\\({{valore|1}}\\) milioni di anni",
+   "distractors": [
+    {
+     "value": "d/(u*1e-9)/1e6",
+     "why": "Le due linee accumulano sostituzioni entrambe: \\(d=2\\mu t\\)."
+    },
+    {
+     "value": "d/(2*u*1e-9)/1e3",
+     "why": "Si chiedono milioni di anni, cioè \\(10^6\\) anni."
+    },
+    {
+     "value": "2*d/(u*1e-9)/1e6",
+     "why": "Il fattore 2 va al denominatore."
+    },
+    {
+     "value": "d/(4*u*1e-9)/1e6",
+     "why": "La divergenza è \\(2\\mu t\\)."
+    }
+   ]
+  },
+  {
+   "id": "pb14-distanza",
+   "topic": "la distanza genetica",
+   "concepts": [
+    "distanza genetica"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "x",
+     "from": 1,
+     "to": 300
+    },
+    {
+     "name": "L",
+     "from": 500,
+     "to": 5000,
+     "step": 100
+    }
+   ],
+   "guards": [
+    "abs(x)"
+   ],
+   "answer": "x/L",
+   "check": "risposta-x/L",
+   "prompt": "Due sequenze allineate di \\({{L}}\\) siti differiscono in \\({{x}}\\) posizioni. Quanto vale la loro distanza genetica, in differenze per sito?",
+   "explanation": "La distanza è la frazione dei siti diversi: \\({{x}}/{{L}}\\simeq{{risposta|3}}\\). Con un orologio calibrato la distanza diventa un tempo di separazione.",
+   "format": "\\({{valore|3}}\\)",
+   "distractors": [
+    {
+     "value": "x/L*100",
+     "why": "Si chiede una frazione per sito."
+    },
+    {
+     "value": "x/(2*L)",
+     "why": "La distanza conta le differenze sul numero di siti."
+    },
+    {
+     "value": "(L-x)/L",
+     "why": "Quella è la frazione dei siti uguali."
+    },
+    {
+     "value": "2*x/L",
+     "why": "Il fattore 2 compare quando si ricava il tempo."
+    }
+   ]
+  },
+  {
+   "id": "pb14-polimorfismo",
+   "topic": "polimorfismo e mutazioni neutre",
+   "concepts": [
+    "polimorfismo",
+    "mutazione neutra"
+   ],
+   "difficulty": "alta",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "N",
+     "from": 1000,
+     "to": 1000000,
+     "step": 1000
+    },
+    {
+     "name": "u",
+     "from": 1,
+     "to": 9
+    },
+    {
+     "name": "b",
+     "values": [
+      6,
+      7,
+      8
+     ]
+    }
+   ],
+   "guards": [
+    "max(0,4*N*u*pow(10,-b)/(1+4*N*u*pow(10,-b))-0.01)*max(0,0.97-4*N*u*pow(10,-b)/(1+4*N*u*pow(10,-b)))"
+   ],
+   "answer": "4*N*u*pow(10,-b)/(1+4*N*u*pow(10,-b))",
+   "check": "risposta-4*N*u*pow(10,-b)/(1+4*N*u*pow(10,-b))",
+   "prompt": "In una popolazione di \\({{N}}\\) individui un gene riceve mutazioni neutre con tasso \\({{u}}\\cdot10^{-{{b}}}\\) per copia per generazione. Quale eterozigosi di equilibrio mantiene, \\(H=4N\\mu/(1+4N\\mu)\\)?",
+   "explanation": "Il prodotto vale \\(4N\\mu\\simeq{{4*N*u*pow(10,-b)|3}}\\), e l’eterozigosi \\(H\\simeq{{risposta|3}}\\): le mutazioni neutre nuove compensano la perdita per deriva e mantengono un polimorfismo.",
+   "avanzato": true,
+   "format": "\\({{valore|3}}\\)",
+   "distractors": [
+    {
+     "value": "4*N*u*pow(10,-b)",
+     "why": "L’eterozigosi resta minore di uno: \\(4N\\mu/(1+4N\\mu)\\)."
+    },
+    {
+     "value": "2*N*u*pow(10,-b)/(1+2*N*u*pow(10,-b))",
+     "why": "Il prodotto da usare è \\(4N\\mu\\)."
+    },
+    {
+     "value": "1/(1+4*N*u*pow(10,-b))",
+     "why": "Quella è la probabilità che due copie siano identiche."
+    },
+    {
+     "value": "N*u*pow(10,-b)",
+     "why": "Il prodotto da usare è \\(4N\\mu\\), e l’eterozigosi resta sotto uno."
+    }
+   ]
+  },
+  {
+   "id": "pb14-linee",
+   "topic": "linee parallele",
+   "concepts": [
+    "linee parallele"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "K",
+     "from": 20,
+     "to": 400,
+     "step": 10
+    },
+    {
+     "name": "p",
+     "from": 0.1,
+     "to": 0.9,
+     "step": 0.05
+    }
+   ],
+   "guards": [
+    "abs(p-0.5)"
+   ],
+   "answer": "K*p",
+   "check": "risposta-K*p",
+   "prompt": "Si mantengono \\({{K}}\\) linee parallele di una popolazione piccola, tutte partite con un allele neutro alla frequenza \\({{p|2}}\\). Dopo moltissime generazioni ogni linea ha fissato o perso l’allele. In quante, in media, è fissato?",
+   "explanation": "La probabilità di fissazione di un allele neutro è la sua frequenza: \\({{K}}\\cdot{{p|2}}={{risposta|0}}\\) linee. Le singole linee divergono a caso, ma la media resta \\(p\\).",
+   "format": "\\({{valore|0}}\\)",
+   "distractors": [
+    {
+     "value": "K/2",
+     "why": "La probabilità di fissazione è uguale alla frequenza iniziale."
+    },
+    {
+     "value": "K*(1-p)",
+     "why": "Quelle sono le linee che lo perdono."
+    },
+    {
+     "value": "K",
+     "why": "Molte linee perdono l’allele per caso."
+    },
+    {
+     "value": "K*p*p",
+     "why": "La probabilità di fissazione è \\(p\\)."
+    }
+   ]
+  },
+  {
+   "id": "pb14-varianza",
+   "topic": "linee che divergono",
+   "concepts": [
+    "linee parallele",
+    "varianza della frequenza"
+   ],
+   "difficulty": "alta",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "N",
+     "from": 10,
+     "to": 200,
+     "step": 5
+    },
+    {
+     "name": "t",
+     "from": 5,
+     "to": 300,
+     "step": 5
+    }
+   ],
+   "guards": [
+    "max(0,1-pow(1-1/(2*N),t)-0.05)*max(0,0.95-(1-pow(1-1/(2*N),t)))"
+   ],
+   "answer": "0.25*(1-pow(1-1/(2*N),t))",
+   "check": "risposta-0.25*(1-pow(1-1/(2*N),t))",
+   "prompt": "Molte linee parallele di \\({{N}}\\) individui partono tutte da \\(p=0{,}5\\). La varianza delle loro frequenze dopo \\(t={{t}}\\) generazioni è \\(p(1-p)[1-(1-1/(2N))^t]\\). Quanto vale?",
+   "explanation": "Si ha \\((1-1/(2N))^t\\simeq{{pow(1-1/(2*N),t)|3}}\\), e la varianza \\(0{,}25\\cdot{{1-pow(1-1/(2*N),t)|3}}\\simeq{{risposta|3}}\\). Il valore massimo, 0,25, corrisponde a linee tutte fissate o perse.",
+   "format": "\\({{valore|3}}\\)",
+   "distractors": [
+    {
+     "value": "0.25*pow(1-1/(2*N),t)",
+     "why": "La varianza cresce nel tempo, verso \\(p(1-p)\\)."
+    },
+    {
+     "value": "0.25*t/(2*N)",
+     "why": "La crescita rallenta e si ferma a 0,25."
+    },
+    {
+     "value": "0.5*(1-pow(1-1/(2*N),t))",
+     "why": "Con \\(p=0{,}5\\) si ha \\(p(1-p)=0{,}25\\)."
+    },
+    {
+     "value": "0.25*(1-pow(1-1/N,t))",
+     "why": "Le copie del gene sono \\(2N\\)."
+    }
+   ]
+  },
+  {
+   "id": "pb14-neutrale",
+   "topic": "la teoria neutrale",
+   "concepts": [
+    "teoria neutrale"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "a",
+     "from": 1968,
+     "to": 2030
+    }
+   ],
+   "guards": [
+    "abs(a)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Nel \\({{a}}\\) un manuale presenta la teoria neutrale di Kimura. Che cosa sostiene?",
+   "explanation": "Fra le mutazioni che si fissano, quelle neutre sono la maggioranza: la maggior parte delle differenze fra le sequenze di specie diverse è dovuta alla deriva. La selezione continua a eliminare le mutazioni dannose e a diffondere quelle vantaggiose.",
+   "choices": [
+    {
+     "text": "che la maggior parte delle differenze fissate fra specie è neutra",
+     "correct": true
+    },
+    {
+     "text": "che la selezione naturale non esiste",
+     "why": "La teoria riconosce il ruolo della selezione."
+    },
+    {
+     "text": "che tutte le mutazioni sono neutre",
+     "why": "Molte mutazioni sono dannose e vengono eliminate."
+    },
+    {
+     "text": "che le popolazioni grandi evolvono più in fretta",
+     "why": "Il tasso di sostituzione neutra è indipendente da \\(N\\)."
+    },
+    {
+     "text": "che le mutazioni compaiono quando servono",
+     "why": "Le mutazioni sono casuali."
+    }
+   ]
+  },
+  {
+   "id": "pb14-vescicola",
+   "topic": "la deriva all’origine della vita",
+   "concepts": [
+    "deriva genetica"
+   ],
+   "difficulty": "alta",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "d",
+     "from": 0.5,
+     "to": 5.0,
+     "step": 0.1
+    },
+    {
+     "name": "c",
+     "from": 0.5,
+     "to": 50.0,
+     "step": 0.5
+    }
+   ],
+   "guards": [
+    "abs(d)"
+   ],
+   "answer": "pi*pow(d*1e-5,3)/6*c*1e-9*6.022e23",
+   "check": "risposta/(pi*pow(d*1e-5,3)/6*c*1e-9*6.022e23)-1",
+   "prompt": "Una vescicola sferica di \\({{d|1}}\\ \\mathrm{\\mu m}\\) di diametro contiene una sequenza di ribozima alla concentrazione di \\({{c|1}}\\ \\mathrm{nmol/L}\\). Quante molecole di quella sequenza contiene in media?",
+   "explanation": "Il volume è \\(\\pi d^3/6\\simeq{{pi*pow(d*1e-5,3)/6/pow(10,floor(log10(pi*pow(d*1e-5,3)/6)))|2}}\\cdot10^{{{floor(log10(pi*pow(d*1e-5,3)/6))}}}\\ \\mathrm L\\), con il diametro in decimetri; per la concentrazione e il numero di Avogadro si ottengono \\({{risposta/pow(10,floor(log10(risposta)))|2}}\\cdot10^{{{floor(log10(risposta))}}}\\) molecole. Popolazioni così piccole sono dominate dalla deriva.",
+   "format": "\\({{valore/pow(10,floor(log10(valore)))|2}}\\cdot10^{{{floor(log10(valore))}}}\\)",
+   "distractors": [
+    {
+     "value": "pi*pow(d*1e-6,3)/6*c*1e-9*6.022e23",
+     "why": "Il volume in litri richiede il diametro in decimetri."
+    },
+    {
+     "value": "4/3*pi*pow(d*1e-5,3)*c*1e-9*6.022e23",
+     "why": "Con il diametro il volume è \\(\\pi d^3/6\\)."
+    },
+    {
+     "value": "pi*pow(d*1e-5,3)/6*c*1e-6*6.022e23",
+     "why": "Una nanomole vale \\(10^{-9}\\) moli."
+    },
+    {
+     "value": "pi*pow(d*1e-5,3)/6*c*1e-9",
+     "why": "Le moli vanno moltiplicate per il numero di Avogadro."
+    }
+   ]
+  }
+ ]
+}

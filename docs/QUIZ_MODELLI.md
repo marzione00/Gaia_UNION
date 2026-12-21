@@ -4,7 +4,7 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 1885 su 103 unità delle 125 con moduli, per una riserva di 13.370.929 quesiti concreti. I concetti coperti sono 1850 dei 1850 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 1906 su 104 unità delle 125 con moduli, per una riserva di 13.580.064 quesiti concreti. I concetti coperti sono 1875 dei 1875 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
@@ -21,6 +21,7 @@ Finora i modelli sono 1885 su 103 unità delle 125 con moduli, per una riserva d
 | biology-11 | 24 | 21.356 | 25 | 25 | nessuno |
 | biology-12 | 23 | 73.575 | 25 | 25 | nessuno |
 | biology-13 | 23 | 1.373.941 | 25 | 25 | nessuno |
+| biology-14 | 21 | 209.135 | 25 | 25 | nessuno |
 | chemistry-01 | 17 | 3893 | 20 | 20 | nessuno |
 | chemistry-02 | 22 | 39.776 | 20 | 20 | nessuno |
 | chemistry-03 | 18 | 1776 | 18 | 18 | nessuno |
@@ -523,6 +524,34 @@ Difficoltà: 8 base, 10 media, 5 alta.
 | `pb13-artificiale` | selezione artificiale | alta | 100 | 27 | selezione artificiale |
 
 Difficoltà: 7 base, 10 media, 6 alta.
+
+## biology-14
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pb14-sigma` | l’ampiezza della deriva | media | 90 | 44.370 | varianza della frequenza; deriva genetica |
+| `pb14-urna` | l’urna di Wright e Fisher | base | 70 | 196 | urna di Wright e Fisher |
+| `pb14-eterozigosi` | la perdita di eterozigosi | media | 90 | 7308 | eterozigosi; perdita di eterozigosi |
+| `pb14-collo` | il collo di bottiglia | media | 90 | 356 | collo di bottiglia |
+| `pb14-fondatore` | l’effetto del fondatore | base | 70 | 39 | effetto del fondatore |
+| `pb14-armonica` | la media armonica | media | 100 | 74.200 | media armonica; popolazione efficace |
+| `pb14-fissazione` | fissazione e perdita di una mutazione neutra | base | 80 | 98 | fissazione; perdita di un allele |
+| `pb14-tempo` | il tempo di fissazione | alta | 110 | 3200 | tempo di fissazione |
+| `pb14-kimura` | il prodotto fra popolazione e coefficiente | alta | 120 | 782 | probabilità di fissazione; prodotto fra popolazione e coefficiente |
+| `pb14-haldane` | anche i vantaggi si perdono | media | 80 | 86 | probabilità di fissazione |
+| `pb14-quasineutro` | alleli quasi neutri | media | 80 | 100 | allele quasi neutro |
+| `pb14-coalescenza` | la coalescenza | media | 90 | 3300 | coalescenza; antenato comune più recente |
+| `pb14-eva` | l’antenato comune più recente | media | 80 | 51 | antenato comune più recente |
+| `pb14-sostituzione` | il tasso di sostituzione | media | 90 | 16.000 | tasso di sostituzione; teoria neutrale |
+| `pb14-orologio` | l’orologio molecolare | media | 90 | 13.346 | orologio molecolare; divergenza |
+| `pb14-distanza` | la distanza genetica | base | 80 | 13.659 | distanza genetica |
+| `pb14-polimorfismo` | polimorfismo e mutazioni neutre | alta | 100 | 25.083 | polimorfismo; mutazione neutra |
+| `pb14-linee` | linee parallele | media | 90 | 309 | linee parallele |
+| `pb14-varianza` | linee che divergono | alta | 100 | 1989 | linee parallele; varianza della frequenza |
+| `pb14-neutrale` | la teoria neutrale | base | 70 | 63 | teoria neutrale |
+| `pb14-vescicola` | la deriva all’origine della vita | alta | 100 | 4600 | deriva genetica |
+
+Difficoltà: 5 base, 11 media, 5 alta.
 
 ## chemistry-01
 
