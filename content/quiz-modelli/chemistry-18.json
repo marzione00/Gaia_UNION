@@ -1,0 +1,952 @@
+{
+ "schemaVersion": 1,
+ "unit": "chemistry-18",
+ "planet": 67,
+ "discipline": "Chimica",
+ "livello": "base",
+ "title": "Temperatura e attivazione · modelli parametrici",
+ "nota": "Ogni modello dichiara i parametri, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente e la formula di ciascun distrattore. Un seme estrae un quesito concreto.",
+ "templates": [
+  {
+   "id": "pc18-inversa",
+   "topic": "barriera di energia",
+   "concepts": [
+    "barriera di energia"
+   ],
+   "difficulty": "base",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "Ea",
+     "from": 20,
+     "to": 250,
+     "step": 10
+    },
+    {
+     "name": "dH",
+     "from": -150,
+     "to": 150,
+     "step": 10
+    }
+   ],
+   "guards": [
+    "abs(dH)",
+    "max(0,Ea-dH)",
+    "max(0,Ea-max(0,dH)+1)"
+   ],
+   "answer": "Ea-dH",
+   "check": "risposta-Ea+dH",
+   "prompt": "Una reazione ha energia di attivazione \\({{Ea}}\\ \\mathrm{kJ/mol}\\) e \\(\\Delta H={{dH}}\\ \\mathrm{kJ/mol}\\). Quanto vale l’energia di attivazione della reazione inversa?",
+   "explanation": "La reazione inversa parte dai prodotti e deve salire fino allo stesso massimo: \\(E_\\mathrm a'=E_\\mathrm a-\\Delta H={{Ea}}-({{dH}})={{risposta}}\\ \\mathrm{kJ/mol}\\).",
+   "format": "\\({{valore}}\\ \\mathrm{kJ/mol}\\)",
+   "distractors": [
+    {
+     "value": "Ea+dH",
+     "why": "La barriera inversa si misura dai prodotti: si toglie \\(\\Delta H\\)."
+    },
+    {
+     "value": "Ea",
+     "why": "Le due reazioni partono da livelli diversi."
+    },
+    {
+     "value": "abs(dH)",
+     "why": "Quello è il dislivello fra reagenti e prodotti."
+    },
+    {
+     "value": "-Ea",
+     "why": "Un’energia di attivazione è positiva."
+    }
+   ]
+  },
+  {
+   "id": "pc18-profilo",
+   "topic": "energia di attivazione",
+   "concepts": [
+    "energia di attivazione"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "ER",
+     "from": 0,
+     "to": 100,
+     "step": 10
+    },
+    {
+     "name": "h",
+     "from": 30,
+     "to": 200,
+     "step": 10
+    },
+    {
+     "name": "d",
+     "from": -120,
+     "to": 80,
+     "step": 10
+    }
+   ],
+   "guards": [
+    "abs(d)",
+    "max(0,h-max(0,d)-10)"
+   ],
+   "answer": "h",
+   "check": "risposta-h",
+   "prompt": "In un profilo energetico i reagenti stanno a \\({{ER}}\\ \\mathrm{kJ/mol}\\), il massimo a \\({{ER+h}}\\ \\mathrm{kJ/mol}\\) e i prodotti a \\({{ER+d}}\\ \\mathrm{kJ/mol}\\). Quanto vale l’energia di attivazione della reazione diretta?",
+   "explanation": "L’energia di attivazione è il dislivello fra i reagenti e il massimo: \\({{ER+h}}-{{ER}}={{risposta}}\\ \\mathrm{kJ/mol}\\).",
+   "format": "\\({{valore}}\\ \\mathrm{kJ/mol}\\)",
+   "distractors": [
+    {
+     "value": "ER+h",
+     "why": "Quella è la quota del massimo; l’attivazione è un dislivello."
+    },
+    {
+     "value": "h-d",
+     "why": "Quella è la barriera della reazione inversa."
+    },
+    {
+     "value": "d",
+     "why": "Quello è il \\(\\Delta H\\) della reazione."
+    },
+    {
+     "value": "h+d",
+     "why": "Si misura il dislivello fra reagenti e massimo."
+    }
+   ]
+  },
+  {
+   "id": "pc18-complesso",
+   "topic": "complesso attivato",
+   "concepts": [
+    "complesso attivato"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "Ea",
+     "from": 40,
+     "to": 200,
+     "step": 10
+    },
+    {
+     "name": "ctx",
+     "from": 1,
+     "to": 2
+    }
+   ],
+   "guards": [
+    "abs(Ea)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Una reazione ha energia di attivazione di \\({{Ea}}\\ \\mathrm{kJ/mol}\\) (esempio \\({{ctx}}\\)). Che cos’è il complesso attivato?",
+   "explanation": "Il complesso attivato è la disposizione degli atomi nel massimo del profilo energetico: i legami vecchi sono in parte rotti e quelli nuovi in parte formati. Non si può isolare, perché dura il tempo di una vibrazione.",
+   "choices": [
+    {
+     "text": "la disposizione di massima energia, con legami in parte rotti e in parte formati",
+     "correct": true
+    },
+    {
+     "text": "un intermedio stabile che si può isolare",
+     "why": "Il complesso attivato sta in un massimo di energia e non si può isolare."
+    },
+    {
+     "text": "il catalizzatore legato ai reagenti",
+     "why": "Esiste anche senza catalizzatore."
+    },
+    {
+     "text": "il prodotto appena formato, ancora caldo",
+     "why": "Il prodotto sta dopo il massimo, in una valle."
+    },
+    {
+     "text": "l’insieme delle molecole con energia media",
+     "why": "Il complesso attivato sta alla cima della barriera."
+    }
+   ]
+  },
+  {
+   "id": "pc18-distribuzione",
+   "topic": "distribuzione delle energie",
+   "concepts": [
+    "distribuzione delle energie molecolari"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "T1",
+     "from": 250,
+     "to": 350,
+     "step": 10
+    },
+    {
+     "name": "dT",
+     "from": 10,
+     "to": 100,
+     "step": 10
+    }
+   ],
+   "guards": [
+    "abs(dT)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un gas passa da \\({{T1}}\\) a \\({{T1+dT}}\\ \\mathrm K\\). Che cosa accade alla distribuzione delle energie molecolari?",
+   "explanation": "La curva si abbassa, si allarga e si sposta verso energie più alte; l’area resta la stessa, e cresce molto la coda oltre l’energia di attivazione, che decide la velocità.",
+   "choices": [
+    {
+     "text": "si allarga verso energie alte, e cresce molto la frazione oltre l’energia di attivazione",
+     "correct": true
+    },
+    {
+     "text": "si sposta tutta in alto, e tutte le molecole superano la barriera",
+     "why": "Le molecole sono distribuite: soltanto la coda supera la barriera."
+    },
+    {
+     "text": "l’energia di attivazione diminuisce",
+     "why": "L’energia di attivazione è una proprietà della reazione e resta la stessa."
+    },
+    {
+     "text": "aumenta il numero totale di molecole",
+     "why": "L’area sotto la curva, il numero di molecole, resta la stessa."
+    },
+    {
+     "text": "il massimo della curva si alza e si stringe",
+     "why": "Scaldando il massimo si abbassa e la curva si allarga."
+    }
+   ]
+  },
+  {
+   "id": "pc18-frazione",
+   "topic": "frazione di molecole oltre la barriera",
+   "concepts": [
+    "distribuzione delle energie molecolari"
+   ],
+   "difficulty": "alta",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "Ea",
+     "from": 20,
+     "to": 120,
+     "step": 5
+    },
+    {
+     "name": "T",
+     "from": 250,
+     "to": 500,
+     "step": 25
+    }
+   ],
+   "guards": [
+    "abs(Ea)"
+   ],
+   "answer": "exp(-Ea*1000/(8.314*T))",
+   "check": "risposta-exp(-Ea*1000/(8.314*T))",
+   "prompt": "Quale frazione di urti ha energia almeno pari a \\(E_\\mathrm a={{Ea}}\\ \\mathrm{kJ/mol}\\) a \\({{T}}\\ \\mathrm K\\), secondo \\(f=e^{-E_\\mathrm a/(RT)}\\)?",
+   "explanation": "Con \\(E_\\mathrm a\\) in joule, \\(E_\\mathrm a/(RT)\\simeq{{Ea*1000/(8.314*T)|2}}\\) e \\(f\\simeq{{risposta/pow(10,floor(log10(risposta)))|2}}\\cdot10^{{{floor(log10(risposta))}}}\\).",
+   "avanzato": true,
+   "format": "\\({{valore/pow(10,floor(log10(valore)))|2}}\\cdot10^{{{floor(log10(valore))}}}\\)",
+   "distractors": [
+    {
+     "value": "exp(-Ea/(8.314*T))",
+     "why": "L’energia di attivazione va in joule alla mole."
+    },
+    {
+     "value": "exp(-Ea*1000/8.314/T)*2",
+     "why": "La frazione è \\(e^{-E_\\mathrm a/(RT)}\\), senza fattori."
+    },
+    {
+     "value": "exp(-Ea*1000/(8.314*T*10))",
+     "why": "Il conto va rifatto: \\(E_\\mathrm a/(RT)\\) con R in J/(mol K)."
+    },
+    {
+     "value": "exp(-Ea*1000/(8.314*(T-273.15)))",
+     "why": "La temperatura va in kelvin."
+    }
+   ]
+  },
+  {
+   "id": "pc18-urti",
+   "topic": "frequenza degli urti",
+   "concepts": [
+    "teoria degli urti"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "T1",
+     "from": 250,
+     "to": 350,
+     "step": 10
+    },
+    {
+     "name": "dT",
+     "from": 10,
+     "to": 100,
+     "step": 10
+    }
+   ],
+   "guards": [
+    "abs(dT)"
+   ],
+   "answer": "sqrt((T1+dT)/T1)",
+   "check": "risposta*risposta*T1-T1-dT",
+   "prompt": "La frequenza degli urti in un gas cresce con la velocità media delle molecole, cioè come \\(\\sqrt T\\). Di quale fattore aumenta passando da \\({{T1}}\\) a \\({{T1+dT}}\\ \\mathrm K\\)?",
+   "explanation": "Il fattore vale \\(\\sqrt{{{T1+dT}}/{{T1}}}\\simeq{{risposta|3}}\\): un aumento di pochi per cento, molto minore dell’aumento della velocità di reazione, dovuto alla frazione di urti abbastanza energetici.",
+   "format": "\\({{valore|3}}\\)",
+   "distractors": [
+    {
+     "value": "(T1+dT)/T1",
+     "why": "La frequenza va come la radice della temperatura."
+    },
+    {
+     "value": "sqrt(dT/T1)",
+     "why": "Il rapporto è fra le due temperature assolute."
+    },
+    {
+     "value": "pow(2,dT/10)",
+     "why": "Quello sarebbe l’aumento della velocità di reazione secondo la regola dei dieci gradi."
+    },
+    {
+     "value": "sqrt(T1+dT)-sqrt(T1)",
+     "why": "Il fattore è il rapporto delle radici delle temperature."
+    }
+   ]
+  },
+  {
+   "id": "pc18-arrhenius",
+   "topic": "equazione di Arrhenius",
+   "concepts": [
+    "equazione di Arrhenius",
+    "fattore preesponenziale"
+   ],
+   "difficulty": "alta",
+   "seconds": 130,
+   "vars": [
+    {
+     "name": "A",
+     "values": [
+      1000000000.0,
+      10000000000.0,
+      100000000000.0,
+      1000000000000.0,
+      10000000000000.0
+     ]
+    },
+    {
+     "name": "Ea",
+     "from": 40,
+     "to": 150,
+     "step": 10
+    },
+    {
+     "name": "T",
+     "from": 280,
+     "to": 500,
+     "step": 20
+    }
+   ],
+   "guards": [
+    "abs(Ea)"
+   ],
+   "answer": "A*exp(-Ea*1000/(8.314*T))",
+   "check": "risposta/(A*exp(-Ea*1000/(8.314*T)))-1",
+   "prompt": "Una reazione del primo ordine ha fattore preesponenziale \\(A={{A/pow(10,floor(log10(A)))|0}}\\cdot10^{{{floor(log10(A))}}}\\ \\mathrm{s^{-1}}\\) ed energia di attivazione \\({{Ea}}\\ \\mathrm{kJ/mol}\\). Quanto vale la costante di velocità a \\({{T}}\\ \\mathrm K\\)?",
+   "explanation": "Con l’equazione di Arrhenius, \\(k=Ae^{-E_\\mathrm a/(RT)}\\simeq{{risposta/pow(10,floor(log10(risposta)))|2}}\\cdot10^{{{floor(log10(risposta))}}}\\ \\mathrm{s^{-1}}\\).",
+   "avanzato": true,
+   "format": "\\({{valore/pow(10,floor(log10(valore)))|2}}\\cdot10^{{{floor(log10(valore))}}}\\ \\mathrm{s^{-1}}\\)",
+   "distractors": [
+    {
+     "value": "A*exp(-Ea/(8.314*T))",
+     "why": "L’energia di attivazione va in joule alla mole."
+    },
+    {
+     "value": "exp(-Ea*1000/(8.314*T))",
+     "why": "Manca il fattore preesponenziale."
+    },
+    {
+     "value": "A*exp(Ea*1000/(8.314*T))",
+     "why": "L’esponente è negativo: la barriera rallenta la reazione."
+    },
+    {
+     "value": "A*exp(-Ea*1000/(8.314*T))*10",
+     "why": "Il conto va rifatto con \\(k=Ae^{-E_\\mathrm a/(RT)}\\)."
+    }
+   ]
+  },
+  {
+   "id": "pc18-preesponenziale",
+   "topic": "fattore preesponenziale",
+   "concepts": [
+    "fattore preesponenziale"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "Ea",
+     "from": 30,
+     "to": 200,
+     "step": 10
+    },
+    {
+     "name": "ctx",
+     "from": 1,
+     "to": 2
+    }
+   ],
+   "guards": [
+    "abs(Ea)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Nell’equazione di Arrhenius, \\(k=Ae^{-E_\\mathrm a/(RT)}\\), con \\(E_\\mathrm a={{Ea}}\\ \\mathrm{kJ/mol}\\) (esempio \\({{ctx}}\\)), che cosa rappresenta il fattore \\(A\\)?",
+   "explanation": "Il fattore preesponenziale riunisce la frequenza degli urti e la frazione con l’orientazione giusta: è la costante che si avrebbe se ogni urto ben orientato fosse efficace, senza barriera.",
+   "choices": [
+    {
+     "text": "la costante che si avrebbe senza barriera, legata a frequenza e orientazione degli urti",
+     "correct": true
+    },
+    {
+     "text": "l’energia di attivazione in altre unità",
+     "why": "L’energia di attivazione sta nell’esponente."
+    },
+    {
+     "text": "la frazione di urti con energia sufficiente",
+     "why": "Quella frazione è il fattore esponenziale."
+    },
+    {
+     "text": "la concentrazione del reagente",
+     "why": "La concentrazione entra nella legge cinetica, fuori dalla costante."
+    },
+    {
+     "text": "un numero puro sempre uguale a uno",
+     "why": "Ha le stesse unità della costante di velocità."
+    }
+   ]
+  },
+  {
+   "id": "pc18-grafico",
+   "topic": "grafico di Arrhenius",
+   "concepts": [
+    "grafico di Arrhenius"
+   ],
+   "difficulty": "alta",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "s",
+     "from": 2.0,
+     "to": 15.0,
+     "step": 0.5
+    }
+   ],
+   "guards": [
+    "abs(s)"
+   ],
+   "answer": "s*8.314",
+   "check": "risposta-s*8.314",
+   "prompt": "In un grafico di Arrhenius, con \\(\\ln k\\) in ordinata e \\(1/T\\) in ascissa, la retta ha pendenza \\(-{{s}}\\cdot10^3\\ \\mathrm K\\). Quanto vale l’energia di attivazione?",
+   "explanation": "La pendenza vale \\(-E_\\mathrm a/R\\): \\(E_\\mathrm a={{s}}\\cdot10^3\\cdot8{,}314\\ \\mathrm{J/mol}\\simeq{{risposta|1}}\\ \\mathrm{kJ/mol}\\).",
+   "avanzato": true,
+   "format": "\\({{valore|1}}\\ \\mathrm{kJ/mol}\\)",
+   "distractors": [
+    {
+     "value": "s/8.314",
+     "why": "La pendenza va moltiplicata per R."
+    },
+    {
+     "value": "s*8.314*1000",
+     "why": "Il risultato in joule va portato in kilojoule."
+    },
+    {
+     "value": "-s*8.314",
+     "why": "L’energia di attivazione è positiva: la pendenza vale \\(-E_\\mathrm a/R\\)."
+    },
+    {
+     "value": "s*0.08314",
+     "why": "Con la pendenza in kelvin si usa \\(R=8{,}314\\ \\mathrm{J/(mol\\,K)}\\)."
+    }
+   ]
+  },
+  {
+   "id": "pc18-due-temperature",
+   "topic": "confronto fra due temperature",
+   "concepts": [
+    "confronto fra due temperature"
+   ],
+   "difficulty": "alta",
+   "seconds": 130,
+   "vars": [
+    {
+     "name": "Ea",
+     "from": 30,
+     "to": 150,
+     "step": 10
+    },
+    {
+     "name": "T1",
+     "from": 280,
+     "to": 330,
+     "step": 10
+    },
+    {
+     "name": "dT",
+     "from": 5,
+     "to": 40,
+     "step": 5
+    }
+   ],
+   "guards": [
+    "abs(Ea)"
+   ],
+   "answer": "exp(Ea*1000/8.314*(1/T1-1/(T1+dT)))",
+   "check": "risposta-exp(Ea*1000/8.314*(1/T1-1/(T1+dT)))",
+   "prompt": "Una reazione ha energia di attivazione \\({{Ea}}\\ \\mathrm{kJ/mol}\\). Di quale fattore cresce la costante di velocità passando da \\({{T1}}\\) a \\({{T1+dT}}\\ \\mathrm K\\)?",
+   "explanation": "Da \\(\\ln(k_2/k_1)=\\tfrac{E_\\mathrm a}{R}\\left(\\tfrac1{T_1}-\\tfrac1{T_2}\\right)\\) si ottiene \\(k_2/k_1\\simeq{{risposta|2}}\\).",
+   "avanzato": true,
+   "format": "\\({{valore|2}}\\)",
+   "distractors": [
+    {
+     "value": "(T1+dT)/T1",
+     "why": "La costante cresce molto più della temperatura assoluta."
+    },
+    {
+     "value": "pow(2,dT/10)",
+     "why": "La regola dei dieci gradi è un’approssimazione; qui si usa l’energia di attivazione."
+    },
+    {
+     "value": "exp(Ea/8.314*(1/T1-1/(T1+dT)))",
+     "why": "L’energia di attivazione va in joule alla mole."
+    },
+    {
+     "value": "Ea*1000/8.314*(1/T1-1/(T1+dT))",
+     "why": "Quello è il logaritmo del rapporto."
+    }
+   ]
+  },
+  {
+   "id": "pc18-dieci-gradi",
+   "topic": "regola dei dieci gradi",
+   "concepts": [
+    "regola dei dieci gradi"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "r",
+     "values": [
+      2,
+      3
+     ]
+    },
+    {
+     "name": "n",
+     "from": 1,
+     "to": 5
+    },
+    {
+     "name": "ctx",
+     "from": 1,
+     "to": 4
+    }
+   ],
+   "guards": [
+    "abs(n)"
+   ],
+   "answer": "pow(r,n)",
+   "check": "risposta-pow(r,n)",
+   "prompt": "Una reazione (esempio \\({{ctx}}\\)) segue la regola dei dieci gradi e la sua velocità si moltiplica per \\({{r}}\\) ogni dieci gradi di aumento. Di quante volte accelera se la temperatura sale di \\({{10*n}}\\ ^\\circ\\mathrm{C}\\)?",
+   "explanation": "Ogni dieci gradi la velocità si moltiplica per \\({{r}}\\): con \\({{n}}\\) intervalli il fattore è \\({{r}}^{{{n}}}={{risposta}}\\).",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "r*n",
+     "why": "I fattori si moltiplicano a ogni intervallo, invece di sommarsi."
+    },
+    {
+     "value": "r+n",
+     "why": "I fattori si moltiplicano a ogni intervallo."
+    },
+    {
+     "value": "pow(r,n+1)",
+     "why": "Gli intervalli di dieci gradi sono \\({{n}}\\)."
+    },
+    {
+     "value": "pow(n,r)",
+     "why": "Base ed esponente sono scambiati: il fattore è \\(r^n\\)."
+    }
+   ]
+  },
+  {
+   "id": "pc18-dieci-gradi-tempo",
+   "topic": "regola dei dieci gradi",
+   "concepts": [
+    "regola dei dieci gradi"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "t0",
+     "from": 30,
+     "to": 600,
+     "step": 30
+    },
+    {
+     "name": "n",
+     "from": 1,
+     "to": 4
+    }
+   ],
+   "guards": [
+    "abs(t0)"
+   ],
+   "answer": "t0/pow(2,n)",
+   "check": "risposta*pow(2,n)-t0",
+   "prompt": "Una reazione impiega \\({{t0}}\\) minuti a una certa temperatura. Se la velocità raddoppia ogni dieci gradi, quanto tempo impiega a una temperatura più alta di \\({{10*n}}\\ ^\\circ\\mathrm{C}\\)?",
+   "explanation": "La velocità si moltiplica per \\(2^{{{n}}}\\), e il tempo si divide per lo stesso fattore: \\({{t0}}/{{pow(2,n)}}={{risposta}}\\) minuti.",
+   "format": "\\({{valore}}\\) minuti",
+   "distractors": [
+    {
+     "value": "t0*pow(2,n)",
+     "why": "Una reazione più veloce impiega meno tempo."
+    },
+    {
+     "value": "t0/(2*n)",
+     "why": "I raddoppi si moltiplicano: \\(2^n\\)."
+    },
+    {
+     "value": "t0-10*n",
+     "why": "Il tempo si divide per il fattore di velocità."
+    },
+    {
+     "value": "t0/2",
+     "why": "Ogni dieci gradi la velocità raddoppia di nuovo."
+    }
+   ]
+  },
+  {
+   "id": "pc18-intermedi",
+   "topic": "intermedi e stati di transizione",
+   "concepts": [
+    "intermedi e stati di transizione"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "E1",
+     "from": 40,
+     "to": 150,
+     "step": 10
+    },
+    {
+     "name": "I",
+     "from": -30,
+     "to": 30,
+     "step": 10
+    },
+    {
+     "name": "E2",
+     "from": 20,
+     "to": 160,
+     "step": 10
+    }
+   ],
+   "guards": [
+    "abs(E1-I-E2)",
+    "max(0,E1-I)",
+    "max(0,E2-I)",
+    "abs(E1-E2)"
+   ],
+   "answer": "max(E1,E2)",
+   "check": "risposta-max(E1,E2)",
+   "prompt": "Una reazione in due passaggi ha un profilo con due massimi, a \\({{E1}}\\) e a \\({{E2}}\\ \\mathrm{kJ/mol}\\) sopra i reagenti, separati da una valle a \\({{I}}\\ \\mathrm{kJ/mol}\\), dove si trova l’intermedio. Quale barriera complessiva decide la velocità, misurata dai reagenti?",
+   "explanation": "Gli stati di transizione stanno nei massimi, l’intermedio nella valle. Decide la velocità lo stato di transizione più alto rispetto ai reagenti: \\({{risposta}}\\ \\mathrm{kJ/mol}\\).",
+   "format": "\\({{valore}}\\ \\mathrm{kJ/mol}\\)",
+   "distractors": [
+    {
+     "value": "min(E1,E2)",
+     "why": "Decide il massimo più alto: la reazione deve superarli entrambi."
+    },
+    {
+     "value": "E1+E2",
+     "why": "I massimi si misurano dagli stessi reagenti, senza sommarli."
+    },
+    {
+     "value": "E2-I",
+     "why": "Quella è la barriera del secondo passaggio misurata dall’intermedio."
+    },
+    {
+     "value": "I",
+     "why": "Quella è la quota dell’intermedio."
+    }
+   ]
+  },
+  {
+   "id": "pc18-catalizzatore",
+   "topic": "catalizzatori",
+   "concepts": [
+    "catalizzatori"
+   ],
+   "difficulty": "base",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "Ea",
+     "from": 60,
+     "to": 250,
+     "step": 10
+    },
+    {
+     "name": "x",
+     "from": 10,
+     "to": 50,
+     "step": 5
+    },
+    {
+     "name": "dH",
+     "from": -150,
+     "to": 100,
+     "step": 10
+    }
+   ],
+   "guards": [
+    "abs(dH)",
+    "max(0,Ea-x-max(0,dH))"
+   ],
+   "answer": "dH",
+   "check": "risposta-dH",
+   "prompt": "Una reazione ha \\(E_\\mathrm a={{Ea}}\\ \\mathrm{kJ/mol}\\) e \\(\\Delta H={{dH}}\\ \\mathrm{kJ/mol}\\). Un catalizzatore abbassa l’energia di attivazione di \\({{x}}\\ \\mathrm{kJ/mol}\\). Quanto vale \\(\\Delta H\\) della reazione catalizzata?",
+   "explanation": "Il catalizzatore offre un percorso con una barriera più bassa, ma lascia invariati i livelli di reagenti e prodotti: \\(\\Delta H\\) resta \\({{risposta}}\\ \\mathrm{kJ/mol}\\).",
+   "format": "\\({{valore}}\\ \\mathrm{kJ/mol}\\)",
+   "distractors": [
+    {
+     "value": "dH-x",
+     "why": "Il catalizzatore cambia la barriera e lascia i livelli di partenza e di arrivo."
+    },
+    {
+     "value": "dH+x",
+     "why": "Il catalizzatore cambia la barriera e lascia i livelli di partenza e di arrivo."
+    },
+    {
+     "value": "Ea-x",
+     "why": "Quella è la nuova energia di attivazione."
+    },
+    {
+     "value": "Ea-x-dH",
+     "why": "Quella è la nuova barriera della reazione inversa."
+    }
+   ]
+  },
+  {
+   "id": "pc18-omogenea",
+   "topic": "catalisi omogenea",
+   "concepts": [
+    "catalisi omogenea"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "c",
+     "from": 1,
+     "to": 20
+    },
+    {
+     "name": "ctx",
+     "from": 1,
+     "to": 2
+    }
+   ],
+   "guards": [
+    "abs(c)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Una soluzione acquosa di acqua ossigenata si decompone lentamente; aggiungendo \\({{c}}\\ \\mathrm{mL}\\) di una soluzione di ioduro (esempio \\({{ctx}}\\)) la decomposizione accelera molto. Perché si parla di catalisi omogenea?",
+   "explanation": "Catalizzatore e reagente stanno nella stessa fase, la soluzione: lo ioduro partecipa a un passaggio intermedio e viene rigenerato.",
+   "choices": [
+    {
+     "text": "perché catalizzatore e reagente stanno nella stessa fase",
+     "correct": true
+    },
+    {
+     "text": "perché il catalizzatore è un solido",
+     "why": "Lo ioduro è disciolto nella soluzione."
+    },
+    {
+     "text": "perché il catalizzatore si consuma completamente",
+     "why": "Un catalizzatore viene rigenerato."
+    },
+    {
+     "text": "perché la reazione avviene senza gas",
+     "why": "Si libera ossigeno; il nome riguarda le fasi di catalizzatore e reagente."
+    },
+    {
+     "text": "perché la temperatura resta la stessa",
+     "why": "Il nome riguarda le fasi di catalizzatore e reagente."
+    }
+   ]
+  },
+  {
+   "id": "pc18-eterogenea",
+   "topic": "catalisi eterogenea",
+   "concepts": [
+    "catalisi eterogenea"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "T",
+     "from": 300,
+     "to": 800,
+     "step": 20
+    },
+    {
+     "name": "ctx",
+     "from": 1,
+     "to": 2
+    }
+   ],
+   "guards": [
+    "abs(T)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "In una marmitta catalitica i gas di scarico passano a \\({{T}}\\ ^\\circ\\mathrm{C}\\) su un sottile strato di platino e rodio (esempio \\({{ctx}}\\)). Dove avviene la reazione?",
+   "explanation": "È una catalisi eterogenea: le molecole dei gas si adsorbono sulla superficie del metallo, dove i loro legami si indeboliscono e reagiscono; poi i prodotti si staccano e liberano i siti.",
+   "choices": [
+    {
+     "text": "sulla superficie del metallo, dove i gas si adsorbono",
+     "correct": true
+    },
+    {
+     "text": "dentro il metallo, che si scioglie nei gas",
+     "why": "Il metallo resta solido e lavora con la sua superficie."
+    },
+    {
+     "text": "nel gas lontano dal metallo",
+     "why": "Il catalizzatore agisce dove le molecole lo toccano."
+    },
+    {
+     "text": "nel metallo, che si consuma reagendo",
+     "why": "Il catalizzatore non si consuma."
+    },
+    {
+     "text": "soltanto quando il metallo fonde",
+     "why": "Il platino resta solido a queste temperature."
+    }
+   ]
+  },
+  {
+   "id": "pc18-enzimi",
+   "topic": "enzimi",
+   "concepts": [
+    "enzimi"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "t",
+     "from": 50,
+     "to": 80,
+     "step": 5
+    },
+    {
+     "name": "ctx",
+     "from": 1,
+     "to": 3
+    }
+   ],
+   "guards": [
+    "abs(t)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un enzima umano lavora al meglio verso \\(37\\ ^\\circ\\mathrm{C}\\). Portato a \\({{t}}\\ ^\\circ\\mathrm{C}\\) (esempio \\({{ctx}}\\)), la reazione che catalizza rallenta fino a fermarsi. Perché?",
+   "explanation": "Il calore distrugge la struttura tridimensionale della proteina, e con essa il sito attivo: l’enzima si denatura e perde la sua azione, anche se l’equazione di Arrhenius prevederebbe un’accelerazione.",
+   "choices": [
+    {
+     "text": "l’enzima si denatura e perde la forma del sito attivo",
+     "correct": true
+    },
+    {
+     "text": "l’energia di attivazione cresce con la temperatura",
+     "why": "L’energia di attivazione non cresce scaldando."
+    },
+    {
+     "text": "le molecole si muovono troppo piano",
+     "why": "Scaldando le molecole si muovono più in fretta."
+    },
+    {
+     "text": "il substrato evapora",
+     "why": "A quelle temperature il substrato resta in soluzione."
+    },
+    {
+     "text": "l’enzima diventa un catalizzatore eterogeneo",
+     "why": "L’enzima resta disciolto; cambia la sua forma."
+    }
+   ]
+  },
+  {
+   "id": "pc18-ordini",
+   "topic": "ordini di grandezza",
+   "concepts": [
+    "ordini di grandezza",
+    "regola dei dieci gradi"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "r",
+     "values": [
+      2,
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "name": "n",
+     "from": 2,
+     "to": 12
+    }
+   ],
+   "guards": [
+    "abs(n*log10(r)-round(n*log10(r)))"
+   ],
+   "answer": "floor(n*log10(r))",
+   "check": "risposta-floor(n*log10(r))",
+   "prompt": "Una reazione accelera di \\({{r}}\\) volte ogni dieci gradi. Qual è l’ordine di grandezza del fattore di accelerazione per un aumento di \\({{10*n}}\\ ^\\circ\\mathrm{C}\\)?",
+   "explanation": "Il fattore è \\({{r}}^{{{n}}}\\), dell’ordine di \\(10^{{{risposta}}}\\).",
+   "format": "\\(10^{{{valore}}}\\)",
+   "distractors": [
+    {
+     "value": "floor(n*log10(r))+1",
+     "why": "Il conto va rifatto: il fattore è \\(r^n\\)."
+    },
+    {
+     "value": "floor(n*log10(r))-1",
+     "why": "Il conto va rifatto: il fattore è \\(r^n\\)."
+    },
+    {
+     "value": "floor(log10(r*n))",
+     "why": "I fattori si moltiplicano: \\(r^n\\)."
+    },
+    {
+     "value": "n",
+     "why": "Quello è il numero di intervalli di dieci gradi."
+    }
+   ]
+  }
+ ]
+}

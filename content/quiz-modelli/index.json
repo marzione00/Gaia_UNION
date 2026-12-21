@@ -189,6 +189,17 @@
    "riserva": 15521
   },
   {
+   "unit": "chemistry-18",
+   "planet": 67,
+   "discipline": "Chimica",
+   "livello": "base",
+   "title": "Temperatura e attivazione · modelli parametrici",
+   "path": "content/quiz-modelli/chemistry-18.json",
+   "modelli": 18,
+   "concetti": 16,
+   "riserva": 10108
+  },
+  {
    "unit": "math-a",
    "planet": 11,
    "discipline": "Matematica",

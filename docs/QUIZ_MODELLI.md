@@ -4,7 +4,7 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 1388 su 82 unità delle 125 con moduli, per una riserva di 10.760.454 quesiti concreti. I concetti coperti sono 1364 dei 1364 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 1406 su 83 unità delle 125 con moduli, per una riserva di 10.770.562 quesiti concreti. I concetti coperti sono 1380 dei 1380 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
@@ -25,6 +25,7 @@ Finora i modelli sono 1388 su 82 unità delle 125 con moduli, per una riserva di
 | chemistry-15 | 17 | 69.555 | 13 | 13 | nessuno |
 | chemistry-16 | 16 | 1.038.368 | 15 | 15 | nessuno |
 | chemistry-17 | 19 | 15.521 | 16 | 16 | nessuno |
+| chemistry-18 | 18 | 10.108 | 16 | 16 | nessuno |
 | math-a | 18 | 65.328 | 19 | 19 | nessuno |
 | math-b | 17 | 58.385 | 19 | 19 | nessuno |
 | math-c01 | 18 | 52.215 | 21 | 21 | nessuno |
@@ -530,6 +531,31 @@ Difficoltà: 6 base, 10 media, 0 alta.
 | `pc17-ordini` | ordini di grandezza | media | 100 | 105 | ordini di grandezza; tempo di dimezzamento |
 
 Difficoltà: 7 base, 10 media, 2 alta.
+
+## chemistry-18
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pc18-inversa` | barriera di energia | base | 90 | 571 | barriera di energia |
+| `pc18-profilo` | energia di attivazione | base | 80 | 2961 | energia di attivazione |
+| `pc18-complesso` | complesso attivato | base | 70 | 34 | complesso attivato |
+| `pc18-distribuzione` | distribuzione delle energie | base | 70 | 110 | distribuzione delle energie molecolari |
+| `pc18-frazione` | frazione di molecole oltre la barriera | alta | 120 | 98 | distribuzione delle energie molecolari |
+| `pc18-urti` | frequenza degli urti | media | 90 | 110 | teoria degli urti |
+| `pc18-arrhenius` | equazione di Arrhenius | alta | 130 | 631 | equazione di Arrhenius; fattore preesponenziale |
+| `pc18-preesponenziale` | fattore preesponenziale | base | 70 | 36 | fattore preesponenziale |
+| `pc18-grafico` | grafico di Arrhenius | alta | 110 | 26 | grafico di Arrhenius |
+| `pc18-due-temperature` | confronto fra due temperature | alta | 130 | 616 | confronto fra due temperature |
+| `pc18-dieci-gradi` | regola dei dieci gradi | base | 80 | 20 | regola dei dieci gradi |
+| `pc18-dieci-gradi-tempo` | regola dei dieci gradi | base | 80 | 39 | regola dei dieci gradi |
+| `pc18-intermedi` | intermedi e stati di transizione | media | 100 | 807 | intermedi e stati di transizione |
+| `pc18-catalizzatore` | catalizzatori | base | 90 | 3911 | catalizzatori |
+| `pc18-omogenea` | catalisi omogenea | base | 70 | 40 | catalisi omogenea |
+| `pc18-eterogenea` | catalisi eterogenea | base | 70 | 52 | catalisi eterogenea |
+| `pc18-enzimi` | enzimi | base | 70 | 21 | enzimi |
+| `pc18-ordini` | ordini di grandezza | media | 90 | 25 | ordini di grandezza; regola dei dieci gradi |
+
+Difficoltà: 11 base, 3 media, 4 alta.
 
 ## math-a
 
