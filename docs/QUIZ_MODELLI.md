@@ -4,7 +4,7 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 2014 su 109 unità delle 125 con moduli, per una riserva di 13.722.882 quesiti concreti. I concetti coperti sono 1981 dei 1981 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 2037 su 110 unità delle 125 con moduli, per una riserva di 13.842.726 quesiti concreti. I concetti coperti sono 2001 dei 2001 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
@@ -27,6 +27,7 @@ Finora i modelli sono 2014 su 109 unità delle 125 con moduli, per una riserva d
 | biology-17 | 21 | 89.861 | 21 | 21 | nessuno |
 | biology-18 | 21 | 5516 | 20 | 20 | nessuno |
 | biology-19 | 24 | 2264 | 20 | 20 | nessuno |
+| biology-20 | 23 | 119.844 | 20 | 20 | nessuno |
 | chemistry-01 | 17 | 3893 | 20 | 20 | nessuno |
 | chemistry-02 | 22 | 39.776 | 20 | 20 | nessuno |
 | chemistry-03 | 18 | 1776 | 18 | 18 | nessuno |
@@ -700,6 +701,36 @@ Difficoltà: 5 base, 14 media, 2 alta.
 | `pb19-encelado` | energia chimica e abitabilità | media | 80 | 20 | chemiosintesi |
 
 Difficoltà: 10 base, 11 media, 3 alta.
+
+## biology-20
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pb20-fotone` | l’energia dei fotoni | media | 90 | 71 | energia del fotone; fotone |
+| `pb20-elettronvolt` | quanti fotoni per un elettrone | media | 100 | 71 | fotone; fase luminosa |
+| `pb20-rendimento` | il rendimento teorico | media | 100 | 55 | rendimento quantico |
+| `pb20-otto` | otto fotoni per un ossigeno | base | 70 | 59 | fase luminosa; rendimento quantico |
+| `pb20-calvin` | il costo del ciclo di Calvin | base | 80 | 39 | fase oscura |
+| `pb20-notte` | la cosiddetta fase oscura | media | 80 | 23 | fase oscura; fase luminosa |
+| `pb20-curva` | la curva di risposta alla luce | media | 100 | 103.582 | curva di risposta alla luce |
+| `pb20-compensazione` | il punto di compensazione | media | 90 | 2320 | punto di compensazione |
+| `pb20-saturazione` | quanta luce per saturare | alta | 110 | 3004 | saturazione luminosa |
+| `pb20-fotoinibizione` | troppa luce | media | 80 | 25 | fotoinibizione |
+| `pb20-colore` | perché le foglie sono verdi | base | 70 | 21 | clorofilla; spettro di assorbimento |
+| `pb20-autunno` | i colori d’autunno | base | 70 | 36 | carotenoide; pigmento |
+| `pb20-wien` | il colore di una stella | base | 80 | 78 | legge di Wien |
+| `pb20-temperatura` | la temperatura dallo spettro | media | 80 | 71 | spettro stellare; legge di Wien |
+| `pb20-trappist` | fotoni utili attorno a una nana rossa | alta | 120 | 8554 | spettro stellare; radiazione fotosinteticamente attiva |
+| `pb20-pigmenti` | pigmenti per luce più rossa | media | 80 | 23 | pigmento; spettro stellare |
+| `pb20-blu` | conta il numero dei fotoni | media | 80 | 20 | rendimento quantico; energia del fotone |
+| `pb20-par` | il limite dei fotoni | media | 90 | 516 | radiazione fotosinteticamente attiva |
+| `pb20-zonafotica` | la zona fotica | alta | 100 | 113 | fotosintesi |
+| `pb20-ndvi` | un indice di vegetazione | media | 90 | 1053 | indice di vegetazione |
+| `pb20-bordo` | il bordo rosso | media | 80 | 30 | bordo rosso; biosegnatura spettrale |
+| `pb20-galileo` | una biofirma di superficie | media | 80 | 21 | biosegnatura spettrale |
+| `pb20-fotosintesi` | il bilancio della fotosintesi | base | 70 | 59 | fotosintesi |
+
+Difficoltà: 6 base, 14 media, 3 alta.
 
 ## chemistry-01
 

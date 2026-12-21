@@ -211,6 +211,17 @@
    "riserva": 2264
   },
   {
+   "unit": "biology-20",
+   "planet": 94,
+   "discipline": "Biologia",
+   "livello": "base",
+   "title": "Fotosintesi e luce di altre stelle · modelli parametrici",
+   "path": "content/quiz-modelli/biology-20.json",
+   "modelli": 23,
+   "concetti": 20,
+   "riserva": 119844
+  },
+  {
    "unit": "chemistry-01",
    "planet": 50,
    "discipline": "Chimica",
