@@ -211,6 +211,17 @@
    "riserva": 26134
   },
   {
+   "unit": "chemistry-20",
+   "planet": 69,
+   "discipline": "Chimica",
+   "livello": "base",
+   "title": "Perturbazioni dell’equilibrio · modelli parametrici",
+   "path": "content/quiz-modelli/chemistry-20.json",
+   "modelli": 19,
+   "concetti": 23,
+   "riserva": 4243
+  },
+  {
    "unit": "math-a",
    "planet": 11,
    "discipline": "Matematica",

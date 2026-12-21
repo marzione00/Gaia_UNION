@@ -4,7 +4,7 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 1427 su 84 unità delle 125 con moduli, per una riserva di 10.796.696 quesiti concreti. I concetti coperti sono 1403 dei 1403 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 1446 su 85 unità delle 125 con moduli, per una riserva di 10.800.939 quesiti concreti. I concetti coperti sono 1426 dei 1426 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
@@ -27,6 +27,7 @@ Finora i modelli sono 1427 su 84 unità delle 125 con moduli, per una riserva di
 | chemistry-17 | 19 | 15.521 | 16 | 16 | nessuno |
 | chemistry-18 | 18 | 10.108 | 16 | 16 | nessuno |
 | chemistry-19 | 21 | 26.134 | 23 | 23 | nessuno |
+| chemistry-20 | 19 | 4243 | 23 | 23 | nessuno |
 | math-a | 18 | 65.328 | 19 | 19 | nessuno |
 | math-b | 17 | 58.385 | 19 | 19 | nessuno |
 | math-c01 | 18 | 52.215 | 21 | 21 | nessuno |
@@ -585,6 +586,32 @@ Difficoltà: 11 base, 3 media, 4 alta.
 | `pc19-ordini` | ordini di grandezza | alta | 100 | 38 | energia di Gibbs standard di reazione; costante di equilibrio |
 
 Difficoltà: 6 base, 9 media, 6 alta.
+
+## chemistry-20
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pc20-aggiunta` | aggiunta di un reagente | base | 70 | 171 | principio di Le Chatelier; aggiunta di un reagente; perturbazione di un equilibrio |
+| `pc20-nuovo-equilibrio` | nuovo equilibrio dopo un’aggiunta | media | 120 | 351 | aggiunta di un reagente; costante di equilibrio; quoziente di reazione |
+| `pc20-quoziente` | quoziente dopo una perturbazione | media | 100 | 200 | quoziente di reazione; perturbazione di un equilibrio |
+| `pc20-sottrazione` | sottrazione continua del prodotto | base | 70 | 26 | sottrazione di un prodotto; sottrazione continua del prodotto |
+| `pc20-ione-comune` | effetto dello ione comune | base | 70 | 361 | effetto dello ione comune |
+| `pc20-compressione` | variazione di volume | media | 100 | 24 | variazione di volume; costante in pressione |
+| `pc20-dissociazione` | variazione di pressione totale | media | 110 | 31 | variazione di pressione totale |
+| `pc20-inerte-volume` | gas inerte a volume costante | media | 70 | 38 | gas inerte a volume costante |
+| `pc20-inerte-pressione` | gas inerte a pressione costante | media | 70 | 38 | gas inerte a pressione costante |
+| `pc20-esotermica` | reazione esotermica | base | 70 | 380 | reazione esotermica; entalpia standard di reazione |
+| `pc20-endotermica` | reazione endotermica | base | 70 | 30 | reazione endotermica |
+| `pc20-van-t-hoff` | equazione di van ’t Hoff | alta | 130 | 1204 | equazione di van 't Hoff; entalpia standard di reazione |
+| `pc20-van-t-hoff-pendenza` | entalpia dal grafico di van ’t Hoff | alta | 110 | 56 | equazione di van 't Hoff; entalpia standard di reazione |
+| `pc20-ammoniaca` | costante e temperatura nella sintesi dell’ammoniaca | media | 90 | 28 | processo Haber-Bosch; costante in pressione; reazione esotermica |
+| `pc20-catalizzatore` | catalizzatore ed equilibrio | base | 70 | 27 | catalizzatore |
+| `pc20-compromesso` | compromesso fra resa e velocità | media | 80 | 176 | compromesso fra resa e velocità; condizioni di lavoro |
+| `pc20-ricircolo` | processo Haber-Bosch | media | 90 | 36 | processo Haber-Bosch; condizioni di lavoro |
+| `pc20-contatto` | processo di contatto | media | 100 | 1000 | processo di contatto |
+| `pc20-selettivita` | selettività | media | 80 | 66 | selettività |
+
+Difficoltà: 6 base, 11 media, 2 alta.
 
 ## math-a
 
