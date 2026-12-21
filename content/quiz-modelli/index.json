@@ -321,6 +321,17 @@
    "riserva": 27833
   },
   {
+   "unit": "biology-30",
+   "planet": 104,
+   "discipline": "Biologia",
+   "livello": "base",
+   "title": "Titano, la chimica senza acqua · modelli parametrici",
+   "path": "content/quiz-modelli/biology-30.json",
+   "modelli": 26,
+   "concetti": 25,
+   "riserva": 71542
+  },
+  {
    "unit": "chemistry-01",
    "planet": 50,
    "discipline": "Chimica",

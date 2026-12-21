@@ -4,7 +4,7 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 2260 su 119 unità delle 125 con moduli, per una riserva di 15.115.460 quesiti concreti. I concetti coperti sono 2204 dei 2204 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 2286 su 120 unità delle 125 con moduli, per una riserva di 15.187.002 quesiti concreti. I concetti coperti sono 2229 dei 2229 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
@@ -37,6 +37,7 @@ Finora i modelli sono 2260 su 119 unità delle 125 con moduli, per una riserva d
 | biology-27 | 27 | 38.125 | 25 | 25 | nessuno |
 | biology-28 | 26 | 724.871 | 23 | 23 | nessuno |
 | biology-29 | 28 | 27.833 | 25 | 25 | nessuno |
+| biology-30 | 26 | 71.542 | 25 | 25 | nessuno |
 | chemistry-01 | 17 | 3893 | 20 | 20 | nessuno |
 | chemistry-02 | 22 | 39.776 | 20 | 20 | nessuno |
 | chemistry-03 | 18 | 1776 | 18 | 18 | nessuno |
@@ -1026,6 +1027,39 @@ Difficoltà: 11 base, 14 media, 1 alta.
 | `pb29-risonanza` | una luna che non si ferma | media | 80 | 21 | risonanza orbitale |
 
 Difficoltà: 7 base, 18 media, 3 alta.
+
+## biology-30
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pb30-scala` | un’atmosfera alta | media | 90 | 2511 | altezza di scala |
+| `pb30-colonna` | l’aria sopra un metro quadrato | base | 80 | 4248 | atmosfera di azoto |
+| `pb30-densita` | aria densa e fredda | media | 90 | 4722 | densità dell'atmosfera |
+| `pb30-teq` | la luce lontana dal Sole | media | 100 | 2040 | effetto serra |
+| `pb30-bilancio` | serra e anti-serra | base | 80 | 3248 | effetto anti-serra; effetto serra |
+| `pb30-arrhenius` | la chimica al freddo | alta | 120 | 201 | legge di Arrhenius; energia di attivazione |
+| `pb30-vanthoff` | equilibri al freddo | alta | 120 | 10.022 | legge di van 't Hoff; costante di equilibrio |
+| `pb30-jeans` | chi sfugge dall’atmosfera | alta | 110 | 462 | velocità di fuga |
+| `pb30-volo` | volare su Titano | media | 100 | 3021 | volo rotorico; densità dell'atmosfera |
+| `pb30-goccia` | pioggia lenta | media | 100 | 39.711 | ciclo del metano |
+| `pb30-ligeia` | il fondo di un mare di metano | media | 90 | 995 | laghi di idrocarburi |
+| `pb30-radicale` | frammenti reattivi | base | 70 | 21 | radicale; fotochimica |
+| `pb30-tholin` | i tholin | base | 70 | 24 | tholin |
+| `pb30-nebbia` | il colore di Titano | base | 70 | 21 | nebbia organica |
+| `pb30-antiserra` | una nebbia che raffredda | media | 80 | 25 | effetto anti-serra; nebbia organica |
+| `pb30-ciclo` | un ciclo di metano | base | 70 | 21 | ciclo del metano; laghi di idrocarburi |
+| `pb30-dune` | dune organiche | base | 70 | 21 | dune organiche |
+| `pb30-apolare` | un solvente diverso | media | 80 | 21 | solvente apolare |
+| `pb30-freddo` | reazioni che resistono al freddo | media | 80 | 26 | energia di attivazione; radicale |
+| `pb30-love` | quanto si deforma Titano | media | 80 | 20 | numero di Love |
+| `pb30-melma` | oceano o melma | media | 80 | 21 | ghiaccio ad alta pressione |
+| `pb30-chiralita` | una mano sola | media | 80 | 50 | chiralità |
+| `pb30-dragonfly` | gli strumenti di Dragonfly | base | 70 | 20 | spettrometria di massa |
+| `pb30-selk` | un cratere che fu un lago | media | 80 | 21 | cratere da impatto |
+| `pb30-azoto` | da dove viene l’azoto | alta | 90 | 26 | atmosfera di azoto |
+| `pb30-protezione` | non portare la Terra su Titano | base | 70 | 23 | protezione planetaria |
+
+Difficoltà: 9 base, 13 media, 4 alta.
 
 ## chemistry-01
 
