@@ -4,7 +4,7 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 2037 su 110 unità delle 125 con moduli, per una riserva di 13.842.726 quesiti concreti. I concetti coperti sono 2001 dei 2001 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 2061 su 111 unità delle 125 con moduli, per una riserva di 13.946.898 quesiti concreti. I concetti coperti sono 2024 dei 2024 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
@@ -28,6 +28,7 @@ Finora i modelli sono 2037 su 110 unità delle 125 con moduli, per una riserva d
 | biology-18 | 21 | 5516 | 20 | 20 | nessuno |
 | biology-19 | 24 | 2264 | 20 | 20 | nessuno |
 | biology-20 | 23 | 119.844 | 20 | 20 | nessuno |
+| biology-21 | 24 | 104.172 | 23 | 23 | nessuno |
 | chemistry-01 | 17 | 3893 | 20 | 20 | nessuno |
 | chemistry-02 | 22 | 39.776 | 20 | 20 | nessuno |
 | chemistry-03 | 18 | 1776 | 18 | 18 | nessuno |
@@ -731,6 +732,37 @@ Difficoltà: 10 base, 11 media, 3 alta.
 | `pb20-fotosintesi` | il bilancio della fotosintesi | base | 70 | 59 | fotosintesi |
 
 Difficoltà: 6 base, 14 media, 3 alta.
+
+## biology-21
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pb21-generazioni` | la scissione binaria | media | 90 | 258 | scissione binaria; crescita esponenziale |
+| `pb21-raddoppio` | dal grafico al tempo di raddoppio | media | 90 | 264 | tempo di raddoppio |
+| `pb21-tasso` | il tasso specifico di crescita | base | 80 | 22 | tasso specifico di crescita |
+| `pb21-pendenza` | la scala semilogaritmica | media | 90 | 37 | scala semilogaritmica |
+| `pb21-latenza` | la fase di latenza | base | 70 | 20 | fase di latenza |
+| `pb21-esponenziale` | quando misurare | base | 70 | 23 | fase esponenziale |
+| `pb21-stazionaria` | la fase stazionaria | base | 70 | 25 | fase stazionaria |
+| `pb21-morte` | la fase di morte | media | 90 | 348 | fase di morte |
+| `pb21-piastra` | il conteggio su piastra | media | 90 | 2762 | conteggio su piastra; unità formanti colonia |
+| `pb21-ufc` | unità formanti colonia | base | 70 | 28 | unità formanti colonia |
+| `pb21-anomalia` | la grande anomalia del conteggio su piastra | media | 90 | 134 | grande anomalia del conteggio su piastra |
+| `pb21-torbidita` | la torbidità | media | 80 | 23 | torbidità |
+| `pb21-logistica` | la crescita logistica | media | 110 | 9712 | crescita logistica; capacità portante |
+| `pb21-flesso` | il punto di flesso | media | 100 | 3940 | punto di flesso |
+| `pb21-vmax` | la velocità massima | base | 80 | 586 | capacità portante; punto di flesso |
+| `pb21-monod` | l’equazione di Monod | media | 90 | 49.464 | equazione di Monod; tasso massimo di crescita |
+| `pb21-ks` | la costante di semisaturazione | media | 100 | 13.052 | costante di semisaturazione; tasso massimo di crescita |
+| `pb21-resa` | il rendimento di crescita | base | 80 | 101 | rendimento di crescita |
+| `pb21-chemostato` | il chemostato | alta | 120 | 19.774 | rendimento di crescita; equazione di Monod |
+| `pb21-oligotrofo` | oligotrofi e affinità | alta | 110 | 450 | oligotrofo; costante di semisaturazione |
+| `pb21-arrhenius` | crescere al freddo | alta | 120 | 1603 | tempo di raddoppio |
+| `pb21-rallentatore` | la vita al rallentatore | media | 90 | 37 | vita al rallentatore |
+| `pb21-speciale` | regioni speciali su Marte | media | 80 | 989 | protezione planetaria |
+| `pb21-salamoie` | sopravvivere e crescere | media | 80 | 520 | protezione planetaria |
+
+Difficoltà: 7 base, 14 media, 3 alta.
 
 ## chemistry-01
 

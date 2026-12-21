@@ -222,6 +222,17 @@
    "riserva": 119844
   },
   {
+   "unit": "biology-21",
+   "planet": 95,
+   "discipline": "Biologia",
+   "livello": "base",
+   "title": "Crescita delle popolazioni microbiche · modelli parametrici",
+   "path": "content/quiz-modelli/biology-21.json",
+   "modelli": 24,
+   "concetti": 23,
+   "riserva": 104172
+  },
+  {
    "unit": "chemistry-01",
    "planet": 50,
    "discipline": "Chimica",
