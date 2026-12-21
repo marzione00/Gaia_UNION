@@ -255,6 +255,17 @@
    "riserva": 4919
   },
   {
+   "unit": "chemistry-24",
+   "planet": 73,
+   "discipline": "Chimica",
+   "livello": "base",
+   "title": "Chimica organica e scheletri carboniosi · modelli parametrici",
+   "path": "content/quiz-modelli/chemistry-24.json",
+   "modelli": 28,
+   "concetti": 25,
+   "riserva": 2229
+  },
+  {
    "unit": "math-a",
    "planet": 11,
    "discipline": "Matematica",

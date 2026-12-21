@@ -4,7 +4,7 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 1510 su 88 unità delle 125 con moduli, per una riserva di 10.810.776 quesiti concreti. I concetti coperti sono 1493 dei 1493 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 1538 su 89 unità delle 125 con moduli, per una riserva di 10.813.005 quesiti concreti. I concetti coperti sono 1518 dei 1518 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
@@ -31,6 +31,7 @@ Finora i modelli sono 1510 su 88 unità delle 125 con moduli, per una riserva di
 | chemistry-21 | 22 | 1662 | 20 | 20 | nessuno |
 | chemistry-22 | 20 | 3256 | 22 | 22 | nessuno |
 | chemistry-23 | 22 | 4919 | 25 | 25 | nessuno |
+| chemistry-24 | 28 | 2229 | 25 | 25 | nessuno |
 | math-a | 18 | 65.328 | 19 | 19 | nessuno |
 | math-b | 17 | 58.385 | 19 | 19 | nessuno |
 | math-c01 | 18 | 52.215 | 21 | 21 | nessuno |
@@ -700,6 +701,41 @@ Difficoltà: 6 base, 10 media, 4 alta.
 | `pc23-titolazione` | titolazione redox | media | 110 | 1449 | titolazione redox |
 
 Difficoltà: 11 base, 10 media, 1 alta.
+
+## chemistry-24
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pc24-alcano-formula` | alcano | base | 60 | 29 | alcano; formula bruta |
+| `pc24-massa-alcano` | massa molare di un alcano | base | 80 | 29 | alcano |
+| `pc24-serie-omologa` | serie omologa | base | 70 | 25 | serie omologa |
+| `pc24-insaturazione` | grado di insaturazione | media | 80 | 50 | grado di insaturazione |
+| `pc24-insaturazione-eteroatomi` | grado di insaturazione con eteroatomi | alta | 100 | 278 | grado di insaturazione |
+| `pc24-isomeria` | isomeria di struttura | base | 70 | 45 | isomeria di struttura |
+| `pc24-conformazione` | conformazione | base | 70 | 21 | conformazione |
+| `pc24-barriera` | frequenza di rotazione | alta | 120 | 27 | conformazione |
+| `pc24-cicloalcano` | cicloalcano | base | 80 | 28 | cicloalcano |
+| `pc24-multipli` | alcheni e alchini | media | 90 | 49 | alchene; alchino |
+| `pc24-cis-trans` | isomeria geometrica | media | 80 | 25 | isomeria geometrica |
+| `pc24-chiralita` | chiralità | media | 80 | 30 | chiralità; centro stereogenico |
+| `pc24-stereoisomeri` | numero di stereoisomeri | media | 80 | 24 | centro stereogenico; enantiomero |
+| `pc24-enantiomero` | enantiomero | base | 70 | 88 | enantiomero |
+| `pc24-miscela` | miscela di enantiomeri | media | 90 | 158 | enantiomero; chiralità |
+| `pc24-aromatico` | energia di risonanza del benzene | media | 100 | 567 | idrocarburo aromatico |
+| `pc24-estere` | gruppo funzionale | base | 70 | 40 | gruppo funzionale |
+| `pc24-chetone` | gruppo funzionale | base | 70 | 40 | gruppo funzionale |
+| `pc24-addizione` | reazione di addizione | media | 100 | 429 | reazione di addizione |
+| `pc24-sostituzione` | reazione di sostituzione | base | 70 | 20 | reazione di sostituzione |
+| `pc24-eliminazione` | reazione di eliminazione | base | 70 | 20 | reazione di eliminazione |
+| `pc24-legami` | formula di struttura | base | 70 | 23 | formula di struttura; catena carboniosa |
+| `pc24-condensata` | formula condensata | base | 80 | 36 | formula condensata; formula bruta |
+| `pc24-scheletro` | formula a scheletro | base | 80 | 20 | formula a scheletro |
+| `pc24-alchilico` | gruppo alchilico | base | 60 | 23 | gruppo alchilico |
+| `pc24-nomenclatura` | nomenclatura sistematica | media | 80 | 42 | nomenclatura sistematica |
+| `pc24-polimero` | polimero | base | 80 | 25 | polimero |
+| `pc24-catena` | catena carboniosa | base | 70 | 38 | catena carboniosa |
+
+Difficoltà: 17 base, 9 media, 2 alta.
 
 ## math-a
 
