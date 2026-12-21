@@ -1,0 +1,1226 @@
+{
+ "schemaVersion": 1,
+ "unit": "biology-06",
+ "planet": 80,
+ "discipline": "Biologia",
+ "livello": "base",
+ "title": "Chiralità e omochiralità · modelli parametrici",
+ "nota": "Ogni modello dichiara i parametri, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente e la formula di ciascun distrattore. Un seme estrae un quesito concreto.",
+ "templates": [
+  {
+   "id": "pb06-chirale",
+   "topic": "molecole chirali",
+   "concepts": [
+    "chiralità",
+    "centro stereogenico"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "mg",
+     "from": 5,
+     "to": 300,
+     "step": 5
+    }
+   ],
+   "guards": [
+    "abs(mg)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un campione di \\({{mg}}\\ \\mathrm{mg}\\) contiene glicina, \\(\\mathrm{H_2N{-}CH_2{-}COOH}\\), alanina, \\(\\mathrm{H_2N{-}CH(CH_3){-}COOH}\\), etanolo e acido acetico. Quale di queste molecole è chirale?",
+   "explanation": "Una molecola è chirale quando un carbonio porta quattro gruppi tutti diversi, un centro stereogenico. Nell’alanina il carbonio centrale porta un gruppo amminico, uno carbossilico, un metile e un idrogeno; nella glicina i due idrogeni uguali rendono la molecola achirale.",
+   "choices": [
+    {
+     "text": "l’alanina",
+     "correct": true
+    },
+    {
+     "text": "la glicina",
+     "why": "Il carbonio centrale della glicina porta due idrogeni uguali."
+    },
+    {
+     "text": "l’etanolo",
+     "why": "Nessun carbonio dell’etanolo porta quattro gruppi diversi."
+    },
+    {
+     "text": "l’acido acetico",
+     "why": "Il metile e il carbossile non bastano a creare un centro stereogenico."
+    },
+    {
+     "text": "tutte e quattro",
+     "why": "Soltanto una delle quattro ha un carbonio con quattro gruppi diversi."
+    }
+   ]
+  },
+  {
+   "id": "pb06-stereoisomeri",
+   "topic": "quanti stereoisomeri",
+   "concepts": [
+    "centro stereogenico",
+    "enantiomeri"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "n",
+     "from": 3,
+     "to": 8
+    },
+    {
+     "name": "g",
+     "from": 1,
+     "to": 40
+    }
+   ],
+   "guards": [
+    "abs(n)"
+   ],
+   "answer": "pow(2,n)",
+   "check": "risposta-pow(2,n)",
+   "prompt": "Un laboratorio sintetizza \\({{g}}\\ \\mathrm g\\) di una molecola con \\({{n}}\\) centri stereogenici e nessuna simmetria interna. Quanti stereoisomeri può avere al massimo?",
+   "explanation": "Ogni centro ha due configurazioni indipendenti: \\(2^{ {{n}} }={{risposta}}\\) stereoisomeri, raccolti in \\({{risposta/2}}\\) coppie di enantiomeri. Il ribosio ad anello, con quattro centri, ne ha sedici.",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "2*n",
+     "why": "Le configurazioni dei centri si combinano fra loro: il numero si moltiplica per due a ogni centro."
+    },
+    {
+     "value": "n*n",
+     "why": "Il numero cresce come una potenza di due."
+    },
+    {
+     "value": "pow(2,n-1)",
+     "why": "Quello è il numero delle coppie di enantiomeri."
+    },
+    {
+     "value": "pow(2,n+1)",
+     "why": "Ogni centro raddoppia il numero, partendo da uno."
+    }
+   ]
+  },
+  {
+   "id": "pb06-dl",
+   "topic": "notazione D e L",
+   "concepts": [
+    "notazione D e L"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "n",
+     "from": 50,
+     "to": 900,
+     "step": 25
+    }
+   ],
+   "guards": [
+    "abs(n)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un ribosoma costruisce una proteina di \\({{n}}\\) amminoacidi, e il DNA che la codifica contiene desossiribosio. Quali forme usa la vita terrestre?",
+   "explanation": "Le proteine sono fatte di L-amminoacidi, gli acidi nucleici di D-zuccheri: D-ribosio nell’RNA, D-desossiribosio nel DNA. Le lettere confrontano la struttura con quella della gliceraldeide, secondo il sistema di Fischer.",
+   "choices": [
+    {
+     "text": "L-amminoacidi e D-zuccheri",
+     "correct": true
+    },
+    {
+     "text": "D-amminoacidi e L-zuccheri",
+     "why": "Quella sarebbe la vita speculare."
+    },
+    {
+     "text": "L-amminoacidi e L-zuccheri",
+     "why": "Gli zuccheri degli acidi nucleici sono della serie D."
+    },
+    {
+     "text": "miscele racemiche di entrambi",
+     "why": "La vita usa una sola forma di ciascuna classe."
+    },
+    {
+     "text": "D-amminoacidi e D-zuccheri",
+     "why": "Le proteine dei ribosomi usano L-amminoacidi."
+    }
+   ]
+  },
+  {
+   "id": "pb06-rs",
+   "topic": "notazione R e S",
+   "concepts": [
+    "notazione R e S"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "z",
+     "from": 6,
+     "to": 35
+    }
+   ],
+   "guards": [
+    "abs(z)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "In un centro stereogenico il gruppo di priorità più alta contiene un atomo con numero atomico \\({{z}}\\). Su che cosa si basa la notazione R e S di Cahn, Ingold e Prelog?",
+   "explanation": "I quattro gruppi si ordinano per priorità secondo il numero atomico; si guarda la molecola con il gruppo di priorità più bassa lontano dall’osservatore, e la forma è R se gli altri tre si susseguono in senso orario, S se in senso antiorario.",
+   "choices": [
+    {
+     "text": "sull’ordine dei gruppi per numero atomico, letto con il più basso lontano",
+     "correct": true
+    },
+    {
+     "text": "sul verso in cui la sostanza ruota la luce",
+     "why": "Il verso della rotazione è il segno (+) o (−), indipendente da R e S."
+    },
+    {
+     "text": "sul confronto con la gliceraldeide",
+     "why": "Quella è la notazione D e L di Fischer."
+    },
+    {
+     "text": "sulla massa totale della molecola",
+     "why": "Contano i numeri atomici degli atomi legati al centro."
+    },
+    {
+     "text": "sulla temperatura di fusione",
+     "why": "Gli enantiomeri hanno la stessa temperatura di fusione."
+    }
+   ]
+  },
+  {
+   "id": "pb06-proprieta",
+   "topic": "proprietà degli enantiomeri",
+   "concepts": [
+    "proprietà degli enantiomeri"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "T",
+     "from": 20,
+     "to": 200,
+     "step": 5
+    }
+   ],
+   "guards": [
+    "abs(T)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "L’R-carvone fonde e bolle alle stesse temperature dell’S-carvone, per esempio entrambi a \\({{T}}\\ ^\\circ\\mathrm C\\) sotto la stessa pressione, eppure il primo sa di menta e il secondo di cumino. Perché?",
+   "explanation": "Due enantiomeri hanno gli stessi legami, le stesse distanze e gli stessi angoli, e quindi le stesse proprietà fisiche ordinarie. Si distinguono soltanto interagendo con qualcosa di chirale, come i recettori del naso, fatti di L-amminoacidi.",
+   "choices": [
+    {
+     "text": "i recettori del naso sono chirali e distinguono le due forme",
+     "correct": true
+    },
+    {
+     "text": "le due forme hanno formule diverse",
+     "why": "Gli enantiomeri hanno la stessa formula."
+    },
+    {
+     "text": "una delle due forme è impura",
+     "why": "Anche due campioni puri hanno odori diversi."
+    },
+    {
+     "text": "l’S-carvone ha legami più deboli",
+     "why": "I legami e le loro energie sono identici."
+    },
+    {
+     "text": "il naso misura la temperatura di ebollizione",
+     "why": "Le temperature di ebollizione sono uguali."
+    }
+   ]
+  },
+  {
+   "id": "pb06-luce",
+   "topic": "luce polarizzata e attività ottica",
+   "concepts": [
+    "luce polarizzata",
+    "attività ottica"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "c",
+     "from": 0.02,
+     "to": 0.5,
+     "step": 0.01
+    }
+   ],
+   "guards": [
+    "abs(c)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Una soluzione di \\({{c|2}}\\ \\mathrm{g/mL}\\) di una miscela racemica viene attraversata da luce polarizzata in un piano. Che cosa si osserva all’analizzatore?",
+   "explanation": "Il polarizzatore lascia passare la componente che vibra in un piano. Ciascun enantiomero ruota quel piano, di angoli uguali e opposti; in un racemo i due contributi si annullano e il piano resta com’era.",
+   "choices": [
+    {
+     "text": "nessuna rotazione del piano di vibrazione",
+     "correct": true
+    },
+    {
+     "text": "una rotazione verso destra",
+     "why": "I contributi delle due forme si annullano."
+    },
+    {
+     "text": "una rotazione verso sinistra",
+     "why": "I contributi delle due forme si annullano."
+    },
+    {
+     "text": "la luce diventa polarizzata circolarmente",
+     "why": "Il fenomeno osservato riguarda la rotazione del piano."
+    },
+    {
+     "text": "la luce viene assorbita del tutto",
+     "why": "La soluzione resta trasparente."
+    }
+   ]
+  },
+  {
+   "id": "pb06-rotazione",
+   "topic": "rotazione specifica",
+   "concepts": [
+    "rotazione specifica",
+    "polarimetro"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "a",
+     "from": -150.0,
+     "to": 150.0,
+     "step": 0.5
+    },
+    {
+     "name": "l",
+     "from": 0.5,
+     "to": 2.0,
+     "step": 0.5
+    },
+    {
+     "name": "c",
+     "from": 0.02,
+     "to": 0.4,
+     "step": 0.01
+    }
+   ],
+   "guards": [
+    "max(0,abs(a*l*c)-0.5)"
+   ],
+   "answer": "a*l*c",
+   "check": "risposta-a*l*c",
+   "prompt": "Una sostanza ha rotazione specifica \\([\\alpha]={{a|1}}^\\circ\\). Di quanto ruota il piano della luce una sua soluzione di \\({{c|2}}\\ \\mathrm{g/mL}\\) in un tubo lungo \\({{l|1}}\\ \\mathrm{dm}\\)?",
+   "explanation": "Da \\([\\alpha]=\\alpha/(l\\,c)\\): \\(\\alpha={{a|1}}\\cdot{{l|1}}\\cdot{{c|2}}\\simeq{{risposta|1}}^\\circ\\). Il segno dice il verso: positivo per una sostanza destrogira, negativo per una levogira.",
+   "format": "\\({{valore|1}}^\\circ\\)",
+   "distractors": [
+    {
+     "value": "a*l*c*10",
+     "why": "Il tubo è già misurato in decimetri."
+    },
+    {
+     "value": "a/(l*c)",
+     "why": "La rotazione è il prodotto di rotazione specifica, lunghezza e concentrazione."
+    },
+    {
+     "value": "-a*l*c",
+     "why": "Il segno della rotazione è quello della rotazione specifica."
+    },
+    {
+     "value": "a*l*c*100",
+     "why": "La concentrazione è già in grammi per millilitro."
+    }
+   ]
+  },
+  {
+   "id": "pb06-specifica",
+   "topic": "misurare con il polarimetro",
+   "concepts": [
+    "polarimetro",
+    "rotazione specifica"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "al",
+     "from": -30.0,
+     "to": 30.0,
+     "step": 0.1
+    },
+    {
+     "name": "lc",
+     "from": 10,
+     "to": 40,
+     "step": 5
+    },
+    {
+     "name": "c",
+     "from": 0.05,
+     "to": 0.5,
+     "step": 0.01
+    }
+   ],
+   "guards": [
+    "max(0,abs(al)-1)",
+    "max(0,300-abs(al/(lc/10*c)))"
+   ],
+   "answer": "al/(lc/10*c)",
+   "check": "risposta-al/(lc/10*c)",
+   "prompt": "In un polarimetro una soluzione di \\({{c|2}}\\ \\mathrm{g/mL}\\), in un tubo di \\({{lc}}\\ \\mathrm{cm}\\), ruota la luce di \\({{al|1}}^\\circ\\). Quanto vale la rotazione specifica della sostanza?",
+   "explanation": "Con la lunghezza in decimetri, \\(l={{lc/10|1}}\\ \\mathrm{dm}\\): \\([\\alpha]=\\alpha/(l\\,c)\\simeq{{risposta|1}}^\\circ\\). Un valore negativo indica una sostanza levogira.",
+   "format": "\\({{valore|1}}^\\circ\\)",
+   "distractors": [
+    {
+     "value": "al/(lc*c)",
+     "why": "La lunghezza va in decimetri."
+    },
+    {
+     "value": "al*lc/10*c",
+     "why": "La rotazione va divisa per lunghezza e concentrazione."
+    },
+    {
+     "value": "-al/(lc/10*c)",
+     "why": "Il segno della rotazione specifica è quello della rotazione misurata."
+    },
+    {
+     "value": "al/(lc/10)",
+     "why": "La rotazione va divisa anche per la concentrazione."
+    }
+   ]
+  },
+  {
+   "id": "pb06-ee",
+   "topic": "eccesso enantiomerico",
+   "concepts": [
+    "eccesso enantiomerico"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "L",
+     "from": 10,
+     "to": 200,
+     "step": 2
+    },
+    {
+     "name": "D",
+     "from": 10,
+     "to": 200,
+     "step": 2
+    }
+   ],
+   "guards": [
+    "max(0,abs(L-D)-3)"
+   ],
+   "answer": "(L-D)/(L+D)*100",
+   "check": "risposta-(L-D)/(L+D)*100",
+   "prompt": "Un campione contiene \\({{L}}\\ \\mathrm{mg}\\) di L-alanina e \\({{D}}\\ \\mathrm{mg}\\) di D-alanina. Quanto vale l’eccesso enantiomerico \\(ee=(L-D)/(L+D)\\) a favore della forma L?",
+   "explanation": "Si ottiene \\(ee=({{L}}-{{D}})/({{L}}+{{D}})\\simeq{{risposta|1}}\\%\\). Un valore negativo indica che prevale la forma D; un racemo ha eccesso nullo.",
+   "format": "\\({{valore|1}}\\%\\)",
+   "distractors": [
+    {
+     "value": "(L-D)/L*100",
+     "why": "L’eccesso si calcola sul totale delle due forme."
+    },
+    {
+     "value": "L/(L+D)*100",
+     "why": "Quella è la frazione della forma L."
+    },
+    {
+     "value": "(L-D)/D*100",
+     "why": "L’eccesso si calcola sul totale delle due forme."
+    },
+    {
+     "value": "(D-L)/(L+D)*100",
+     "why": "L’eccesso a favore di L ha \\(L-D\\) al numeratore."
+    }
+   ]
+  },
+  {
+   "id": "pb06-isovalina",
+   "topic": "l’isovalina dei meteoriti",
+   "concepts": [
+    "isovalina",
+    "eccesso enantiomerico"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "ee",
+     "from": 1.0,
+     "to": 30.0,
+     "step": 0.1
+    }
+   ],
+   "guards": [
+    "abs(ee)"
+   ],
+   "answer": "(1+ee/100)/2*100",
+   "check": "risposta-(1+ee/100)/2*100",
+   "prompt": "L’isovalina di una condrite ha un eccesso enantiomerico del \\({{ee|1}}\\%\\) a favore della forma L. Quale percentuale delle molecole è L?",
+   "explanation": "La frazione L vale \\((1+ee)/2=(1+{{ee/100|3}})/2\\), cioè il \\({{risposta|2}}\\%\\). Si può pensare la miscela come un racemo più una piccola parte di forma L pura.",
+   "format": "\\({{valore|2}}\\%\\)",
+   "distractors": [
+    {
+     "value": "50+ee",
+     "why": "La frazione L vale \\((1+ee)/2\\)."
+    },
+    {
+     "value": "ee",
+     "why": "Quello è l’eccesso, la differenza fra le due forme."
+    },
+    {
+     "value": "(1-ee/100)/2*100",
+     "why": "Quella è la frazione della forma D."
+    },
+    {
+     "value": "(1+ee)/2",
+     "why": "L’eccesso va espresso come frazione prima di usarlo."
+    }
+   ]
+  },
+  {
+   "id": "pb06-purezza",
+   "topic": "purezza ottica",
+   "concepts": [
+    "eccesso enantiomerico",
+    "rotazione specifica"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "r",
+     "from": 2.0,
+     "to": 62.0,
+     "step": 0.1
+    }
+   ],
+   "guards": [
+    "max(0,abs(r-33.25)-1)"
+   ],
+   "answer": "50+50*r/66.5",
+   "check": "risposta-50-50*r/66.5",
+   "prompt": "Il saccarosio puro ha rotazione specifica \\(+66{,}5^\\circ\\). Un campione mescolato con il suo enantiomero ha rotazione specifica \\(+{{r|1}}^\\circ\\). Quale percentuale del campione è nella forma naturale?",
+   "explanation": "L’eccesso è il rapporto fra le due rotazioni, \\({{r|1}}/66{,}5\\simeq{{r/66.5|3}}\\); la forma naturale è \\((1+ee)/2\\), cioè il \\({{risposta|1}}\\%\\).",
+   "format": "\\({{valore|1}}\\%\\)",
+   "distractors": [
+    {
+     "value": "r/66.5*100",
+     "why": "Quello è l’eccesso enantiomerico."
+    },
+    {
+     "value": "50-50*r/66.5",
+     "why": "Quella è la percentuale della forma speculare."
+    },
+    {
+     "value": "66.5/r",
+     "why": "L’eccesso è la rotazione misurata divisa per quella della forma pura."
+    },
+    {
+     "value": "r/66.5*50",
+     "why": "La forma prevalente vale \\((1+ee)/2\\)."
+    }
+   ]
+  },
+  {
+   "id": "pb06-invertito",
+   "topic": "lo zucchero invertito",
+   "concepts": [
+    "rotazione specifica",
+    "attività ottica"
+   ],
+   "difficulty": "alta",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "w",
+     "from": 10,
+     "to": 90
+    }
+   ],
+   "guards": [
+    "abs(w-50)"
+   ],
+   "answer": "(w*52.7-(100-w)*92.4)/100",
+   "check": "risposta-(w*52.7-(100-w)*92.4)/100",
+   "prompt": "Una miscela contiene il \\({{w}}\\%\\) in massa di glucosio, \\([\\alpha]=+52{,}7^\\circ\\), e il resto di fruttosio, \\([\\alpha]=-92{,}4^\\circ\\). Quale rotazione specifica ha la miscela, riferita alla massa totale?",
+   "explanation": "Le rotazioni si sommano pesate con le frazioni in massa: \\({{w/100|2}}\\cdot52{,}7-{{1-w/100|2}}\\cdot92{,}4\\simeq{{risposta|1}}^\\circ\\). Entrambi gli zuccheri sono della serie D, eppure ruotano la luce in versi opposti.",
+   "format": "\\({{valore|1}}^\\circ\\)",
+   "distractors": [
+    {
+     "value": "(52.7-92.4)/2",
+     "why": "Quella media vale soltanto per masse uguali."
+    },
+    {
+     "value": "(w*52.7+(100-w)*92.4)/100",
+     "why": "Il fruttosio è levogiro: il suo contributo è negativo."
+    },
+    {
+     "value": "((100-w)*52.7-w*92.4)/100",
+     "why": "Le frazioni dei due zuccheri sono scambiate."
+    },
+    {
+     "value": "w*52.7/100",
+     "why": "Va aggiunto il contributo del fruttosio."
+    }
+   ]
+  },
+  {
+   "id": "pb06-omochiralita",
+   "topic": "l’omochiralità della vita",
+   "concepts": [
+    "omochiralità"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "n",
+     "from": 20,
+     "to": 600,
+     "step": 20
+    }
+   ],
+   "guards": [
+    "abs(n)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Alcuni batteri contengono D-alanina nella parete cellulare. In una proteina di \\({{n}}\\) amminoacidi fabbricata dai loro ribosomi, quali forme si trovano?",
+   "explanation": "L’omochiralità significa che le proteine fabbricate dai ribosomi usano soltanto L-amminoacidi. I D-amminoacidi delle pareti batteriche, di alcuni antibiotici e di certi veleni sono prodotti da enzimi speciali, fuori dai ribosomi.",
+   "choices": [
+    {
+     "text": "soltanto L-amminoacidi",
+     "correct": true
+    },
+    {
+     "text": "L e D in parti uguali",
+     "why": "Le proteine dei ribosomi sono omochirali."
+    },
+    {
+     "text": "soltanto D-amminoacidi",
+     "why": "I D-amminoacidi della parete vengono da enzimi speciali."
+    },
+    {
+     "text": "L-amminoacidi con un D ogni dieci",
+     "why": "Un D-amminoacido destabilizzerebbe l’elica alfa."
+    },
+    {
+     "text": "una forma scelta a caso per ogni proteina",
+     "why": "Tutta la vita terrestre usa la stessa forma."
+    }
+   ]
+  },
+  {
+   "id": "pb06-inibizione",
+   "topic": "inibizione incrociata",
+   "concepts": [
+    "inibizione incrociata degli enantiomeri"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "n",
+     "from": 5,
+     "to": 60
+    }
+   ],
+   "guards": [
+    "abs(n)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Uno stampo di RNA fatto di D-nucleotidi viene copiato in una miscela racemica di nucleotidi attivati. Dopo circa \\({{n}}\\) tentativi di aggiunta, che cosa accade, secondo gli esperimenti di Joyce del 1984?",
+   "explanation": "Un L-nucleotide incorporato all’estremità della catena in crescita ne blocca l’allungamento: è l’inibizione incrociata degli enantiomeri. Un sistema di copiatura basato sugli acidi nucleici difficilmente nasce in una miscela racemica.",
+   "choices": [
+    {
+     "text": "la copiatura si ferma presto, bloccata da un L-nucleotide",
+     "correct": true
+    },
+    {
+     "text": "la copiatura procede con nucleotidi delle due forme",
+     "why": "Il nucleotide speculare impedisce l’aggiunta del successivo."
+    },
+    {
+     "text": "la catena si avvolge in un’elica sinistrorsa",
+     "why": "La catena smette di crescere."
+    },
+    {
+     "text": "gli L-nucleotidi vengono ignorati",
+     "why": "Gli L-nucleotidi vengono incorporati e bloccano la catena."
+    },
+    {
+     "text": "la catena diventa più stabile",
+     "why": "La geometria sbagliata interrompe la copiatura."
+    }
+   ]
+  },
+  {
+   "id": "pb06-catena",
+   "topic": "una proteina da una miscela",
+   "concepts": [
+    "omochiralità",
+    "inibizione incrociata degli enantiomeri"
+   ],
+   "difficulty": "alta",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "ee",
+     "from": 0.8,
+     "to": 0.998,
+     "step": 0.002
+    },
+    {
+     "name": "n",
+     "from": 10,
+     "to": 150,
+     "step": 5
+    }
+   ],
+   "guards": [
+    "max(0,pow((1+ee)/2,n)*100-10)",
+    "max(0,abs(n*(1+ee)/2-pow((1+ee)/2,n)*100)-1.5)",
+    "max(0,95-pow((1+ee)/2,n)*100)",
+    "max(0,abs(pow((1+ee)/2,n)*100-50)-3)"
+   ],
+   "answer": "pow((1+ee)/2,n)*100",
+   "check": "risposta-pow((1+ee)/2,n)*100",
+   "prompt": "Una catena di \\({{n}}\\) amminoacidi si forma scegliendo a caso le unità da una miscela con eccesso enantiomerico del \\({{ee*100|1}}\\%\\) a favore della forma L. Qual è la probabilità che siano tutte L?",
+   "explanation": "Ogni unità è L con probabilità \\((1+ee)/2={{(1+ee)/2|3}}\\); per \\({{n}}\\) unità indipendenti la probabilità è \\({{(1+ee)/2|3}}^{ {{n}} }\\simeq{{risposta|1}}\\%\\). Soltanto eccessi vicini al cento per cento rendono comuni le catene omochirali.",
+   "format": "\\({{valore|1}}\\%\\)",
+   "distractors": [
+    {
+     "value": "pow(ee,n)*100",
+     "why": "La probabilità che un’unità sia L è \\((1+ee)/2\\)."
+    },
+    {
+     "value": "(1+ee)/2*100",
+     "why": "Quella è la probabilità per una sola unità."
+    },
+    {
+     "value": "(1-pow((1+ee)/2,n))*100",
+     "why": "Quella è la probabilità che almeno un’unità sia D."
+    },
+    {
+     "value": "n*(1+ee)/2",
+     "why": "Quello è il numero medio di unità L nella catena."
+    }
+   ]
+  },
+  {
+   "id": "pb06-specchio",
+   "topic": "la vita speculare",
+   "concepts": [
+    "vita speculare"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "n",
+     "from": 60,
+     "to": 400,
+     "step": 2
+    }
+   ],
+   "guards": [
+    "abs(n)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Nel 1992 il gruppo di Kent sintetizzò la proteasi dell’HIV, lunga \\({{n}}\\) unità nella sua forma naturale, usando soltanto D-amminoacidi. Come si comportava l’enzima speculare?",
+   "explanation": "L’enzima era attivo e tagliava soltanto proteine speculari: le leggi della chimica sono simmetriche, e una vita fatta di D-amminoacidi e L-zuccheri funzionerebbe allo stesso modo. Per questo l’omochiralità sarebbe una biofirma, qualunque forma prevalga.",
+   "choices": [
+    {
+     "text": "era attivo e tagliava soltanto proteine speculari",
+     "correct": true
+    },
+    {
+     "text": "era del tutto inattivo",
+     "why": "L’enzima speculare funzionava."
+    },
+    {
+     "text": "tagliava le proteine naturali più in fretta",
+     "why": "Il riconoscimento è chirale: l’enzima speculare riconosce i substrati speculari."
+    },
+    {
+     "text": "si trasformava spontaneamente nella forma naturale",
+     "why": "La configurazione dei centri resta stabile."
+    },
+    {
+     "text": "tagliava indifferentemente entrambe le forme",
+     "why": "Gli enzimi riconoscono una sola forma."
+    }
+   ]
+  },
+  {
+   "id": "pb06-caso",
+   "topic": "la miscela racemica e il caso",
+   "concepts": [
+    "miscela racemica"
+   ],
+   "difficulty": "alta",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "kk",
+     "from": 2,
+     "to": 14
+    },
+    {
+     "name": "q",
+     "values": [
+      1,
+      2.5,
+      4,
+      6.4
+     ]
+    }
+   ],
+   "guards": [
+    "abs(kk)"
+   ],
+   "answer": "100/sqrt(q*pow(10,kk))",
+   "check": "risposta/(100/sqrt(q*pow(10,kk)))-1",
+   "prompt": "Una reazione senza catalizzatori chirali forma \\({{q}}\\cdot10^{ {{kk}} }\\) molecole chirali, ciascuna L o D a caso. Lo scarto tipico fra le due forme è circa \\(\\sqrt N\\). Qual è l’eccesso enantiomerico tipico?",
+   "explanation": "L’eccesso vale circa \\(\\sqrt N/N=1/\\sqrt N\\), cioè \\({{risposta/pow(10,floor(log10(risposta)))|2}}\\cdot10^{{{floor(log10(risposta))}}}\\%\\). Una miscela grande è racemica con ottima approssimazione; le fluttuazioni contano soltanto in sistemi minuscoli.",
+   "format": "\\({{valore/pow(10,floor(log10(valore)))|2}}\\cdot10^{{{floor(log10(valore))}}}\\%\\)",
+   "distractors": [
+    {
+     "value": "100/(q*pow(10,kk))",
+     "why": "Lo scarto tipico è \\(\\sqrt N\\), e l’eccesso \\(\\sqrt N/N\\)."
+    },
+    {
+     "value": "1/sqrt(q*pow(10,kk))",
+     "why": "In percentuale il valore va moltiplicato per cento."
+    },
+    {
+     "value": "100/cbrt(q*pow(10,kk))",
+     "why": "Lo scarto tipico cresce come la radice quadrata di \\(N\\)."
+    },
+    {
+     "value": "100/sqrt(q*pow(10,kk))*10",
+     "why": "L’eccesso è \\(1/\\sqrt N\\), senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pb06-circolare",
+   "topic": "luce polarizzata circolarmente",
+   "concepts": [
+    "luce polarizzata circolarmente"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "p",
+     "from": 2,
+     "to": 17,
+     "step": 0.5
+    }
+   ],
+   "guards": [
+    "abs(p)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Nella nebulosa di Orione la luce infrarossa è polarizzata circolarmente fino al \\({{p|1}}\\%\\). In che modo una luce così può creare un eccesso enantiomerico?",
+   "explanation": "Nella luce polarizzata circolarmente il campo elettrico ruota mentre l’onda avanza: è chirale, e distrugge un enantiomero un poco più in fretta dell’altro. In laboratorio produce eccessi di qualche per cento al massimo.",
+   "choices": [
+    {
+     "text": "distrugge un enantiomero un poco più in fretta dell’altro",
+     "correct": true
+    },
+    {
+     "text": "trasforma tutte le molecole nella forma L",
+     "why": "Gli eccessi prodotti arrivano a qualche per cento."
+    },
+    {
+     "text": "scalda la nube fino a fondere i grani",
+     "why": "L’effetto è chimico e selettivo."
+    },
+    {
+     "text": "crea nuovi atomi di carbonio",
+     "why": "La luce modifica le molecole esistenti."
+    },
+    {
+     "text": "ruota il piano della luce già polarizzata",
+     "why": "Quella è l’attività ottica delle sostanze chirali."
+    }
+   ]
+  },
+  {
+   "id": "pb06-minerali",
+   "topic": "superfici chirali dei minerali",
+   "concepts": [
+    "superfici chirali dei minerali"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "d",
+     "from": 1,
+     "to": 40
+    }
+   ],
+   "guards": [
+    "abs(d)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Una pozza di \\({{d}}\\ \\mathrm m\\) ha il fondo ricoperto da cristalli di calcite con una sola faccia esposta. Come può favorire una forma di un amminoacido?",
+   "explanation": "Alcune facce dei cristalli sono chirali: certe facce della calcite adsorbono un enantiomero dell’acido aspartico più dell’altro, e il quarzo esiste in forme destrorse e sinistrorse. In una regione dove prevale una faccia, la superficie seleziona una forma.",
+   "choices": [
+    {
+     "text": "adsorbendo un enantiomero più dell’altro sulla faccia chirale",
+     "correct": true
+    },
+    {
+     "text": "sciogliendo tutti gli amminoacidi D",
+     "why": "La selezione è parziale e avviene per adsorbimento."
+    },
+    {
+     "text": "emettendo luce polarizzata",
+     "why": "La calcite agisce come superficie, senza emettere luce."
+    },
+    {
+     "text": "creando nuovi centri stereogenici",
+     "why": "La superficie separa le forme già presenti."
+    },
+    {
+     "text": "in nessun modo, perché i cristalli sono achirali",
+     "why": "Molte facce cristalline sono chirali."
+    }
+   ]
+  },
+  {
+   "id": "pb06-debole",
+   "topic": "la forza nucleare debole",
+   "concepts": [
+    "forza nucleare debole"
+   ],
+   "difficulty": "alta",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "g",
+     "from": 1,
+     "to": 200
+    }
+   ],
+   "guards": [
+    "abs(g)"
+   ],
+   "answer": "g/89.09*6.022e23*1e-17",
+   "check": "risposta/(g/89.09*6.022e23*1e-17)-1",
+   "prompt": "La forza nucleare debole darebbe all’equilibrio un eccesso enantiomerico di circa una parte su \\(10^{17}\\). In \\({{g}}\\ \\mathrm g\\) di alanina, \\(89{,}09\\ \\mathrm{g/mol}\\), quante molecole della forma favorita ci sarebbero in più?",
+   "explanation": "Le molecole sono \\({{g}}/89{,}09\\cdot6{,}022\\cdot10^{23}\\); la differenza fra le due forme è \\(ee\\cdot N\\simeq{{risposta/pow(10,floor(log10(risposta)))|2}}\\cdot10^{{{floor(log10(risposta))}}}\\). Su \\(10^{23}\\) molecole l’effetto è quasi invisibile, e molti lo considerano trascurabile.",
+   "format": "\\({{valore/pow(10,floor(log10(valore)))|2}}\\cdot10^{{{floor(log10(valore))}}}\\)",
+   "distractors": [
+    {
+     "value": "g/89.09*6.022e23",
+     "why": "Soltanto una parte su \\(10^{17}\\) è in eccesso."
+    },
+    {
+     "value": "g*6.022e23*1e-17",
+     "why": "La massa va divisa per la massa molare."
+    },
+    {
+     "value": "g/89.09*6.022e23*1e-17/2",
+     "why": "La differenza fra le due forme è \\(ee\\cdot N\\)."
+    },
+    {
+     "value": "g/89.09*6.022e23*1e-7",
+     "why": "L’eccesso è una parte su \\(10^{17}\\)."
+    }
+   ]
+  },
+  {
+   "id": "pb06-metil",
+   "topic": "gli alfa-metil amminoacidi",
+   "concepts": [
+    "alfa-metil amminoacidi",
+    "isovalina"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "ee",
+     "from": 2.0,
+     "to": 18.5,
+     "step": 0.1
+    }
+   ],
+   "guards": [
+    "abs(ee)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Cronin e Pizzarello misurarono un eccesso L del \\({{ee|1}}\\%\\) nell’isovalina di Murchison, un α-metil amminoacido. Perché scelsero proprio queste molecole?",
+   "explanation": "Gli α-metil amminoacidi hanno un metile al posto dell’idrogeno sul carbonio centrale: la vita terrestre li usa poco o niente, e quindi una contaminazione è improbabile; inoltre, privi di quell’idrogeno, si racemizzano molto lentamente in acqua.",
+   "choices": [
+    {
+     "text": "sono estranei alla vita terrestre e si racemizzano molto lentamente",
+     "correct": true
+    },
+    {
+     "text": "sono gli amminoacidi più comuni delle proteine",
+     "why": "L’isovalina è rarissima negli organismi."
+    },
+    {
+     "text": "ruotano la luce più di ogni altro amminoacido",
+     "why": "La scelta riguarda contaminazione e stabilità."
+    },
+    {
+     "text": "sono achirali",
+     "why": "L’isovalina è chirale, e per questo ha un eccesso misurabile."
+    },
+    {
+     "text": "si formano soltanto per opera della vita",
+     "why": "Si formano nei corpi di origine dei meteoriti senza vita."
+    }
+   ]
+  },
+  {
+   "id": "pb06-racemizzazione",
+   "topic": "la racemizzazione come termometro",
+   "concepts": [
+    "racemizzazione"
+   ],
+   "difficulty": "alta",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "a",
+     "from": 1.5,
+     "to": 20.0,
+     "step": 0.1
+    },
+    {
+     "name": "b",
+     "from": 0.2,
+     "to": 15.0,
+     "step": 0.1
+    }
+   ],
+   "guards": [
+    "max(0,a-b-0.3)"
+   ],
+   "answer": "ln(a/b)",
+   "check": "risposta-ln(a/b)",
+   "prompt": "In un campione l’isovalina, che quasi non si racemizza, ha eccesso del \\({{a|1}}\\%\\) e l’alanina del \\({{b|1}}\\%\\). Se i due eccessi iniziali erano uguali e quello dell’alanina decade come \\(ee_0\\,e^{-2kt}\\), quanto vale \\(2kt\\)?",
+   "explanation": "Da \\(e^{-2kt}={{b|1}}/{{a|1}}\\) si ricava \\(2kt=\\ln({{a|1}}/{{b|1}})\\simeq{{risposta|2}}\\). Con la costante di racemizzazione dell’alanina si ottiene il tempo passato in condizioni umide.",
+   "avanzato": true,
+   "format": "\\({{valore|2}}\\)",
+   "distractors": [
+    {
+     "value": "(a-b)/a",
+     "why": "Quella è la frazione di eccesso perduta."
+    },
+    {
+     "value": "log10(a/b)",
+     "why": "L’esponenziale richiede il logaritmo naturale."
+    },
+    {
+     "value": "a/b",
+     "why": "Il tempo compare nell’esponente: serve il logaritmo."
+    },
+    {
+     "value": "ln(a/b)*2",
+     "why": "Il fattore due è già compreso in \\(2kt\\)."
+    }
+   ]
+  },
+  {
+   "id": "pb06-frank",
+   "topic": "il modello di Frank",
+   "concepts": [
+    "modello di Frank",
+    "autocatalisi"
+   ],
+   "difficulty": "alta",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "ee0",
+     "values": [
+      0.001,
+      0.002,
+      0.005,
+      0.01,
+      0.02,
+      0.05,
+      0.1
+     ]
+    },
+    {
+     "name": "g",
+     "from": 1.5,
+     "to": 5.0,
+     "step": 0.5
+    },
+    {
+     "name": "n",
+     "from": 1,
+     "to": 10
+    }
+   ],
+   "guards": [
+    "max(0,99-ee0*pow(g,n)/sqrt(1+ee0*ee0*(pow(g,2*n)-1))*100)",
+    "max(0,ee0*pow(g,n)/sqrt(1+ee0*ee0*(pow(g,2*n)-1))*100-1)",
+    "max(0,abs(ee0*pow(g,n)/(1+ee0*pow(g,n))*100-ee0*pow(g,n)/sqrt(1+ee0*ee0*(pow(g,2*n)-1))*100)-2)"
+   ],
+   "answer": "ee0*pow(g,n)/sqrt(1+ee0*ee0*(pow(g,2*n)-1))*100",
+   "check": "risposta-ee0*pow(g,n)/sqrt(1+ee0*ee0*(pow(g,2*n)-1))*100",
+   "prompt": "Nel modello del laboratorio un sistema autocatalitico parte da un eccesso del \\({{ee0*100|1}}\\%\\) e lo amplifica con guadagno \\(g={{g|1}}\\) per ciclo, secondo \\(ee_n=ee_0g^n/\\sqrt{1+ee_0^2(g^{2n}-1)}\\). Quanto vale l’eccesso dopo \\({{n}}\\) cicli?",
+   "explanation": "Si ha \\(ee_0g^n\\simeq{{ee0*pow(g,n)|3}}\\), e il denominatore vale \\({{sqrt(1+ee0*ee0*(pow(g,2*n)-1))|3}}\\): \\(ee_{ {{n}} }\\simeq{{risposta|1}}\\%\\). Finché l’eccesso è piccolo cresce in modo esponenziale, poi si avvicina al cento per cento.",
+   "format": "\\({{valore|1}}\\%\\)",
+   "distractors": [
+    {
+     "value": "ee0*pow(g,n)/(1+ee0*pow(g,n))*100",
+     "why": "Il denominatore è \\(\\sqrt{1+ee_0^2(g^{2n}-1)}\\)."
+    },
+    {
+     "value": "ee0*g*n*100",
+     "why": "Il guadagno si moltiplica a ogni ciclo."
+    },
+    {
+     "value": "ee0*100",
+     "why": "L’eccesso iniziale viene amplificato a ogni ciclo."
+    },
+    {
+     "value": "ee0*pow(g,n-1)/sqrt(1+ee0*ee0*(pow(g,2*n-2)-1))*100",
+     "why": "Il guadagno si applica in ciascuno degli \\(n\\) cicli."
+    }
+   ]
+  },
+  {
+   "id": "pb06-cicli",
+   "topic": "quanti cicli servono",
+   "concepts": [
+    "autocatalisi",
+    "modello di Frank"
+   ],
+   "difficulty": "alta",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "ee0",
+     "values": [
+      0.001,
+      0.002,
+      0.005,
+      0.01,
+      0.02
+     ]
+    },
+    {
+     "name": "g",
+     "from": 1.5,
+     "to": 5.0,
+     "step": 0.5
+    },
+    {
+     "name": "f",
+     "values": [
+      0.9,
+      0.95,
+      0.99
+     ]
+    }
+   ],
+   "guards": [
+    "abs(g)"
+   ],
+   "answer": "ceil(ln((f/sqrt(1-f*f))/(ee0/sqrt(1-ee0*ee0)))/ln(g))",
+   "check": "risposta-ceil(ln((f/sqrt(1-f*f))/(ee0/sqrt(1-ee0*ee0)))/ln(g))",
+   "prompt": "Nel modello di Frank la grandezza \\(y=ee/\\sqrt{1-ee^2}\\) viene moltiplicata per \\(g={{g|1}}\\) a ogni ciclo. Partendo da \\(ee_0={{ee0*100|1}}\\%\\), quanti cicli servono per superare il \\({{f*100}}\\%\\)?",
+   "explanation": "Il valore richiesto è \\(y={{f/sqrt(1-f*f)|3}}\\), quello iniziale \\(y_0\\simeq{{ee0/sqrt(1-ee0*ee0)|4}}\\); serve \\(g^n\\ge y/y_0\\), cioè \\(n\\ge{{ln((f/sqrt(1-f*f))/(ee0/sqrt(1-ee0*ee0)))/ln(g)|2}}\\): \\({{risposta}}\\) cicli.",
+   "avanzato": true,
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "ceil(ln((f/sqrt(1-f*f))/(ee0/sqrt(1-ee0*ee0)))/ln(g))+1",
+     "why": "Basta il primo intero che supera il valore richiesto."
+    },
+    {
+     "value": "ceil(ln((f/sqrt(1-f*f))/(ee0/sqrt(1-ee0*ee0)))/ln(g))-1",
+     "why": "Con un ciclo in meno l’eccesso resta sotto la soglia."
+    },
+    {
+     "value": "ceil(ln(f/ee0)/ln(g))",
+     "why": "La grandezza amplificata è \\(y=ee/\\sqrt{1-ee^2}\\)."
+    },
+    {
+     "value": "ceil(ln((f/sqrt(1-f*f))/(ee0/sqrt(1-ee0*ee0)))/ln(g)*ln(g))",
+     "why": "Il logaritmo del rapporto va diviso per \\(\\ln g\\)."
+    }
+   ]
+  },
+  {
+   "id": "pb06-soai",
+   "topic": "la reazione di Soai",
+   "concepts": [
+    "reazione di Soai"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "e",
+     "from": 0.1,
+     "to": 2.0,
+     "step": 0.05
+    }
+   ],
+   "guards": [
+    "abs(e)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Nella reazione di Soai un eccesso iniziale dello \\({{e|2}}\\%\\) diventa, dopo alcuni cicli, superiore al \\(99\\%\\). Perché questa reazione dimostra il modello di Frank senza spiegare da sola le origini della vita?",
+   "explanation": "Un alcol chirale catalizza la formazione di altre molecole di se stesso con la stessa chiralità, e gli enantiomeri opposti si legano in coppie inattive: autocatalisi e inibizione, come nel modello di Frank. I suoi reagenti a base di zinco però reagiscono con l’acqua, e la rendono estranea alla chimica prebiotica.",
+   "choices": [
+    {
+     "text": "realizza autocatalisi e inibizione, ma usa reagenti incompatibili con l’acqua",
+     "correct": true
+    },
+    {
+     "text": "produce sempre la forma L, qualunque sia l’eccesso iniziale",
+     "why": "La forma che vince dipende dall’eccesso iniziale."
+    },
+    {
+     "text": "avviene soltanto nello spazio",
+     "why": "È una reazione di laboratorio."
+    },
+    {
+     "text": "richiede un enzima",
+     "why": "Il catalizzatore è il prodotto stesso, una piccola molecola."
+    },
+    {
+     "text": "riduce l’eccesso iniziale",
+     "why": "La reazione amplifica l’eccesso."
+    }
+   ]
+  }
+ ]
+}

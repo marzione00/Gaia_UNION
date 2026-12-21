@@ -57,6 +57,17 @@
    "riserva": 3794
   },
   {
+   "unit": "biology-06",
+   "planet": 80,
+   "discipline": "Biologia",
+   "livello": "base",
+   "title": "Chiralità e omochiralità · modelli parametrici",
+   "path": "content/quiz-modelli/biology-06.json",
+   "modelli": 25,
+   "concetti": 24,
+   "riserva": 291611
+  },
+  {
    "unit": "chemistry-01",
    "planet": 50,
    "discipline": "Chimica",

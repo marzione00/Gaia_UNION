@@ -4,7 +4,7 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 1681 su 95 unità delle 125 con moduli, per una riserva di 10.906.743 quesiti concreti. I concetti coperti sono 1646 dei 1646 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 1706 su 96 unità delle 125 con moduli, per una riserva di 11.198.354 quesiti concreti. I concetti coperti sono 1670 dei 1670 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
@@ -13,6 +13,7 @@ Finora i modelli sono 1681 su 95 unità delle 125 con moduli, per una riserva di
 | biology-03 | 19 | 5373 | 20 | 20 | nessuno |
 | biology-04 | 28 | 72.975 | 20 | 20 | nessuno |
 | biology-05 | 25 | 3794 | 20 | 20 | nessuno |
+| biology-06 | 25 | 291.611 | 24 | 24 | nessuno |
 | chemistry-01 | 17 | 3893 | 20 | 20 | nessuno |
 | chemistry-02 | 22 | 39.776 | 20 | 20 | nessuno |
 | chemistry-03 | 18 | 1776 | 18 | 18 | nessuno |
@@ -255,6 +256,38 @@ Difficoltà: 8 base, 16 media, 4 alta.
 | `pb05-apporto` | l’apporto di materia organica | media | 100 | 828 | apporto di materia organica |
 
 Difficoltà: 8 base, 14 media, 3 alta.
+
+## biology-06
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pb06-chirale` | molecole chirali | base | 70 | 60 | chiralità; centro stereogenico |
+| `pb06-stereoisomeri` | quanti stereoisomeri | media | 80 | 200 | centro stereogenico; enantiomeri |
+| `pb06-dl` | notazione D e L | base | 70 | 35 | notazione D e L |
+| `pb06-rs` | notazione R e S | media | 80 | 30 | notazione R e S |
+| `pb06-proprieta` | proprietà degli enantiomeri | base | 70 | 37 | proprietà degli enantiomeri |
+| `pb06-luce` | luce polarizzata e attività ottica | base | 70 | 49 | luce polarizzata; attività ottica |
+| `pb06-rotazione` | rotazione specifica | media | 90 | 88.271 | rotazione specifica; polarimetro |
+| `pb06-specifica` | misurare con il polarimetro | media | 90 | 174.654 | polarimetro; rotazione specifica |
+| `pb06-ee` | eccesso enantiomerico | base | 80 | 8418 | eccesso enantiomerico |
+| `pb06-isovalina` | l’isovalina dei meteoriti | base | 80 | 279 | isovalina; eccesso enantiomerico |
+| `pb06-purezza` | purezza ottica | media | 90 | 577 | eccesso enantiomerico; rotazione specifica |
+| `pb06-invertito` | lo zucchero invertito | alta | 100 | 80 | rotazione specifica; attività ottica |
+| `pb06-omochiralita` | l’omochiralità della vita | base | 70 | 30 | omochiralità |
+| `pb06-inibizione` | inibizione incrociata | media | 80 | 56 | inibizione incrociata degli enantiomeri |
+| `pb06-catena` | una proteina da una miscela | alta | 110 | 989 | omochiralità; inibizione incrociata degli enantiomeri |
+| `pb06-specchio` | la vita speculare | media | 80 | 171 | vita speculare |
+| `pb06-caso` | la miscela racemica e il caso | alta | 100 | 47 | miscela racemica |
+| `pb06-circolare` | luce polarizzata circolarmente | media | 80 | 31 | luce polarizzata circolarmente |
+| `pb06-minerali` | superfici chirali dei minerali | media | 80 | 40 | superfici chirali dei minerali |
+| `pb06-debole` | la forza nucleare debole | alta | 110 | 200 | forza nucleare debole |
+| `pb06-metil` | gli alfa-metil amminoacidi | media | 80 | 166 | alfa-metil amminoacidi; isovalina |
+| `pb06-racemizzazione` | la racemizzazione come termometro | alta | 110 | 16.947 | racemizzazione |
+| `pb06-frank` | il modello di Frank | alta | 110 | 179 | modello di Frank; autocatalisi |
+| `pb06-cicli` | quanti cicli servono | alta | 120 | 27 | autocatalisi; modello di Frank |
+| `pb06-soai` | la reazione di Soai | media | 80 | 38 | reazione di Soai |
+
+Difficoltà: 7 base, 11 media, 7 alta.
 
 ## chemistry-01
 
