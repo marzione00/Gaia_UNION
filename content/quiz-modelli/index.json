@@ -332,6 +332,17 @@
    "riserva": 71542
   },
   {
+   "unit": "biology-31",
+   "planet": 105,
+   "discipline": "Biologia",
+   "livello": "base",
+   "title": "Scoprire gli esopianeti · modelli parametrici",
+   "path": "content/quiz-modelli/biology-31.json",
+   "modelli": 25,
+   "concetti": 24,
+   "riserva": 5341775
+  },
+  {
    "unit": "chemistry-01",
    "planet": 50,
    "discipline": "Chimica",

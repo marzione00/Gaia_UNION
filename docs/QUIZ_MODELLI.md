@@ -4,7 +4,7 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 2286 su 120 unità delle 125 con moduli, per una riserva di 15.187.002 quesiti concreti. I concetti coperti sono 2229 dei 2229 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 2311 su 121 unità delle 125 con moduli, per una riserva di 20.528.777 quesiti concreti. I concetti coperti sono 2253 dei 2253 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
@@ -38,6 +38,7 @@ Finora i modelli sono 2286 su 120 unità delle 125 con moduli, per una riserva d
 | biology-28 | 26 | 724.871 | 23 | 23 | nessuno |
 | biology-29 | 28 | 27.833 | 25 | 25 | nessuno |
 | biology-30 | 26 | 71.542 | 25 | 25 | nessuno |
+| biology-31 | 25 | 5.341.775 | 24 | 24 | nessuno |
 | chemistry-01 | 17 | 3893 | 20 | 20 | nessuno |
 | chemistry-02 | 22 | 39.776 | 20 | 20 | nessuno |
 | chemistry-03 | 18 | 1776 | 18 | 18 | nessuno |
@@ -1060,6 +1061,38 @@ Difficoltà: 7 base, 18 media, 3 alta.
 | `pb30-protezione` | non portare la Terra su Titano | base | 70 | 23 | protezione planetaria |
 
 Difficoltà: 9 base, 13 media, 4 alta.
+
+## biology-31
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pb31-doppler` | uno spostamento minuscolo | media | 90 | 5539 | effetto Doppler; velocità radiale |
+| `pb31-semiampiezza` | quanto oscilla la stella | media | 100 | 759.440 | semiampiezza; velocità radiale |
+| `pb31-minima` | la massa minima | media | 100 | 559.300 | massa minima |
+| `pb31-inclinazione` | massa minima e massa vera | base | 80 | 2042 | massa minima |
+| `pb31-profondita` | la profondità del transito | base | 80 | 1785 | profondità del transito |
+| `pb31-raggio` | il raggio dal transito | media | 90 | 14.287 | profondità del transito; transito |
+| `pb31-durata` | quanto dura un transito | media | 100 | 2.982.240 | durata del transito |
+| `pb31-quante` | quante stelle guardare | media | 90 | 3293 | probabilità di transito |
+| `pb31-densita` | di che cosa è fatto | media | 90 | 1276 | densità media; super-Terra |
+| `pb31-angolo` | angoli piccolissimi | base | 80 | 9642 | immagine diretta |
+| `pb31-astrometria` | il cerchietto della stella | media | 100 | 928.510 | astrometria |
+| `pb31-orbita` | l’orbita di un gioviano caldo | media | 90 | 5601 | gioviano caldo |
+| `pb31-contrasto` | una lucciola accanto a un faro | media | 100 | 65.192 | contrasto |
+| `pb31-conteggio` | quanti pianeti in transito | media | 90 | 3336 | preferenze di un metodo; probabilità di transito |
+| `pb31-gioviani` | i primi pianeti trovati | media | 80 | 21 | gioviano caldo; preferenze di un metodo |
+| `pb31-falso` | un segnale che inganna | media | 80 | 22 | falso positivo |
+| `pb31-validazione` | confermare senza velocità radiali | media | 80 | 23 | validazione statistica; falso positivo |
+| `pb31-bordo` | un fondo curvo | media | 80 | 25 | oscuramento al bordo; curva di luce |
+| `pb31-microlente` | una lente fatta di gravità | media | 80 | 26 | microlente gravitazionale |
+| `pb31-coronografo` | oscurare la stella | base | 70 | 45 | coronografo; immagine diretta |
+| `pb31-valle` | la valle dei raggi | media | 80 | 21 | valle dei raggi |
+| `pb31-superterre` | i pianeti più comuni | base | 70 | 25 | super-Terra |
+| `pb31-sismologia` | stelle che vibrano | media | 80 | 28 | astrosismologia |
+| `pb31-zona` | nella zona abitabile non basta | base | 70 | 31 | zona abitabile |
+| `pb31-hubble` | risoluzione e contrasto | media | 80 | 25 | contrasto; immagine diretta |
+
+Difficoltà: 6 base, 19 media, 0 alta.
 
 ## chemistry-01
 
