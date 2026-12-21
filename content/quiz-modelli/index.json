@@ -178,6 +178,17 @@
    "riserva": 1038368
   },
   {
+   "unit": "chemistry-17",
+   "planet": 66,
+   "discipline": "Chimica",
+   "livello": "base",
+   "title": "Velocità di reazione · modelli parametrici",
+   "path": "content/quiz-modelli/chemistry-17.json",
+   "modelli": 19,
+   "concetti": 16,
+   "riserva": 15521
+  },
+  {
    "unit": "math-a",
    "planet": 11,
    "discipline": "Matematica",

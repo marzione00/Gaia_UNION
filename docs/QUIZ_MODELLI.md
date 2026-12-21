@@ -4,7 +4,7 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 1369 su 81 unità delle 125 con moduli, per una riserva di 10.744.933 quesiti concreti. I concetti coperti sono 1348 dei 1348 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 1388 su 82 unità delle 125 con moduli, per una riserva di 10.760.454 quesiti concreti. I concetti coperti sono 1364 dei 1364 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
@@ -24,6 +24,7 @@ Finora i modelli sono 1369 su 81 unità delle 125 con moduli, per una riserva di
 | chemistry-14 | 15 | 152.980 | 13 | 13 | nessuno |
 | chemistry-15 | 17 | 69.555 | 13 | 13 | nessuno |
 | chemistry-16 | 16 | 1.038.368 | 15 | 15 | nessuno |
+| chemistry-17 | 19 | 15.521 | 16 | 16 | nessuno |
 | math-a | 18 | 65.328 | 19 | 19 | nessuno |
 | math-b | 17 | 58.385 | 19 | 19 | nessuno |
 | math-c01 | 18 | 52.215 | 21 | 21 | nessuno |
@@ -503,6 +504,32 @@ Difficoltà: 4 base, 12 media, 1 alta.
 | `pc16-ordini` | ordini di grandezza | media | 90 | 56 | ordini di grandezza; potere calorifico dei combustibili |
 
 Difficoltà: 6 base, 10 media, 0 alta.
+
+## chemistry-17
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pc17-stechiometria` | velocità e coefficienti | base | 90 | 215 | velocità di reazione |
+| `pc17-media` | velocità media | base | 80 | 2780 | velocità media e velocità istantanea |
+| `pc17-misura` | misura della velocità | base | 70 | 52 | misura della velocità |
+| `pc17-fattori` | fattori che cambiano la velocità | base | 70 | 120 | fattori che cambiano la velocità |
+| `pc17-urti` | teoria degli urti | base | 70 | 24 | teoria degli urti |
+| `pc17-efficaci` | frazione di urti efficaci | alta | 100 | 48 | teoria degli urti |
+| `pc17-legge` | legge cinetica | media | 100 | 5024 | legge cinetica |
+| `pc17-costante` | costante di velocità | media | 100 | 680 | costante di velocità |
+| `pc17-ordine` | ordine di reazione | base | 80 | 45 | ordine di reazione |
+| `pc17-iniziali` | metodo delle velocità iniziali | media | 100 | 24 | metodo delle velocità iniziali |
+| `pc17-zero` | ordine zero | base | 90 | 139 | reazioni di ordine zero |
+| `pc17-primo` | primo ordine | media | 110 | 698 | reazioni del primo ordine |
+| `pc17-dimezzamento` | tempo di dimezzamento | media | 90 | 224 | tempo di dimezzamento |
+| `pc17-dimezzamento-k` | tempo di dimezzamento | media | 90 | 72 | tempo di dimezzamento; reazioni del primo ordine |
+| `pc17-carbonio` | datazione con il carbonio 14 | alta | 120 | 48 | tempo di dimezzamento |
+| `pc17-secondo` | secondo ordine | media | 110 | 5130 | reazioni del secondo ordine |
+| `pc17-elementare` | passaggi elementari e meccanismo | media | 90 | 25 | passaggi elementari e meccanismo |
+| `pc17-grafici` | riconoscere l’ordine dai grafici | media | 80 | 68 | riconoscere l'ordine dai grafici |
+| `pc17-ordini` | ordini di grandezza | media | 100 | 105 | ordini di grandezza; tempo di dimezzamento |
+
+Difficoltà: 7 base, 10 media, 2 alta.
 
 ## math-a
 

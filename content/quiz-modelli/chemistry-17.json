@@ -1,0 +1,1033 @@
+{
+ "schemaVersion": 1,
+ "unit": "chemistry-17",
+ "planet": 66,
+ "discipline": "Chimica",
+ "livello": "base",
+ "title": "Velocità di reazione · modelli parametrici",
+ "nota": "Ogni modello dichiara i parametri, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente e la formula di ciascun distrattore. Un seme estrae un quesito concreto.",
+ "templates": [
+  {
+   "id": "pc17-stechiometria",
+   "topic": "velocità e coefficienti",
+   "concepts": [
+    "velocità di reazione"
+   ],
+   "difficulty": "base",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "vO",
+     "from": 0.1,
+     "to": 9.9,
+     "step": 0.2
+    },
+    {
+     "name": "ve",
+     "from": -6,
+     "to": -2
+    }
+   ],
+   "guards": [
+    "abs(vO)"
+   ],
+   "answer": "4*vO",
+   "check": "risposta-4*vO",
+   "prompt": "Nella decomposizione \\(2\\,\\mathrm{N_2O_5}\\to4\\,\\mathrm{NO_2}+\\mathrm{O_2}\\) l’ossigeno si forma alla velocità di \\({{vO}}\\cdot10^{{{ve}}}\\ \\mathrm{mol/(L\\,s)}\\). A quale velocità si forma il diossido di azoto?",
+   "explanation": "Per ogni mole di ossigeno si formano quattro moli di diossido: la sua concentrazione cresce quattro volte più in fretta, \\({{risposta}}\\cdot10^{{{ve}}}\\ \\mathrm{mol/(L\\,s)}\\).",
+   "format": "\\({{valore}}\\cdot10^{{{ve}}}\\ \\mathrm{mol/(L\\,s)}\\)",
+   "distractors": [
+    {
+     "value": "vO",
+     "why": "I coefficienti delle due sostanze sono diversi."
+    },
+    {
+     "value": "2*vO",
+     "why": "Quella è la velocità con cui scompare il pentossido."
+    },
+    {
+     "value": "vO/4",
+     "why": "Il diossido si forma più in fretta dell’ossigeno."
+    },
+    {
+     "value": "8*vO",
+     "why": "Il rapporto fra i coefficienti è quattro."
+    }
+   ]
+  },
+  {
+   "id": "pc17-media",
+   "topic": "velocità media",
+   "concepts": [
+    "velocità media e velocità istantanea"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "c1",
+     "from": 0.5,
+     "to": 2.0,
+     "step": 0.1
+    },
+    {
+     "name": "dc",
+     "from": 0.05,
+     "to": 0.45,
+     "step": 0.05
+    },
+    {
+     "name": "dt",
+     "from": 10,
+     "to": 200,
+     "step": 10
+    }
+   ],
+   "guards": [
+    "max(0,c1-dc)"
+   ],
+   "answer": "dc/dt",
+   "check": "risposta*dt-dc",
+   "prompt": "La concentrazione di un reagente scende da \\({{c1}}\\) a \\({{c1-dc}}\\ \\mathrm M\\) in \\({{dt}}\\ \\mathrm s\\). Quanto vale la velocità media in questo intervallo?",
+   "explanation": "La velocità media è \\(-\\Delta[\\mathrm A]/\\Delta t={{dc}}/{{dt}}\\simeq{{risposta/pow(10,floor(log10(risposta)))|2}}\\cdot10^{{{floor(log10(risposta))}}}\\ \\mathrm{mol/(L\\,s)}\\); il segno meno la rende positiva.",
+   "format": "\\({{valore/pow(10,floor(log10(valore)))|2}}\\cdot10^{{{floor(log10(valore))}}}\\ \\mathrm{mol/(L\\,s)}\\)",
+   "distractors": [
+    {
+     "value": "dt/dc",
+     "why": "Il rapporto è rovesciato."
+    },
+    {
+     "value": "c1/dt",
+     "why": "Conta la variazione di concentrazione."
+    },
+    {
+     "value": "dc*dt",
+     "why": "La variazione si divide per il tempo."
+    },
+    {
+     "value": "(c1-dc)/dt",
+     "why": "Conta la variazione di concentrazione, invece del valore finale."
+    }
+   ]
+  },
+  {
+   "id": "pc17-misura",
+   "topic": "misura della velocità",
+   "concepts": [
+    "misura della velocità"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "l",
+     "from": 400,
+     "to": 650,
+     "step": 10
+    },
+    {
+     "name": "ctx",
+     "from": 1,
+     "to": 2
+    }
+   ],
+   "guards": [
+    "abs(l)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "In una reazione in soluzione soltanto il prodotto è colorato, e assorbe la luce a \\({{l}}\\ \\mathrm{nm}\\) (esempio \\({{ctx}}\\)). Come si segue comodamente la velocità senza fermare la reazione?",
+   "explanation": "L’assorbanza a quella lunghezza d’onda è proporzionale alla concentrazione del prodotto: misurandola nel tempo con uno spettrofotometro si segue la reazione senza disturbarla.",
+   "choices": [
+    {
+     "text": "misurando nel tempo l’assorbanza della soluzione",
+     "correct": true
+    },
+    {
+     "text": "pesando il recipiente a intervalli regolari",
+     "why": "In soluzione la massa totale resta la stessa."
+    },
+    {
+     "text": "misurando la temperatura di ebollizione",
+     "why": "La temperatura di ebollizione non segue la reazione nel tempo."
+    },
+    {
+     "text": "aspettando la fine e misurando il prodotto",
+     "why": "Così si conosce soltanto il risultato finale."
+    },
+    {
+     "text": "contando le bolle che si formano",
+     "why": "La reazione non produce gas."
+    }
+   ]
+  },
+  {
+   "id": "pc17-fattori",
+   "topic": "fattori che cambiano la velocità",
+   "concepts": [
+    "fattori che cambiano la velocità"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "mg",
+     "from": 1,
+     "to": 20
+    },
+    {
+     "name": "c",
+     "from": 1,
+     "to": 6
+    }
+   ],
+   "guards": [
+    "abs(mg)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Si fanno reagire \\({{mg}}\\ \\mathrm g\\) di carbonato di calcio con acido cloridrico \\({{c}}\\ \\mathrm M\\), una volta in un pezzo unico, una volta in polvere. Perché la polvere reagisce più in fretta?",
+   "explanation": "La polvere espone all’acido una superficie molto più grande, e il numero di urti fra l’acido e il solido per unità di tempo cresce.",
+   "choices": [
+    {
+     "text": "perché espone all’acido una superficie maggiore",
+     "correct": true
+    },
+    {
+     "text": "perché la polvere contiene più carbonato",
+     "why": "La massa è la stessa."
+    },
+    {
+     "text": "perché l’acido diventa più concentrato",
+     "why": "La concentrazione dell’acido è la stessa."
+    },
+    {
+     "text": "perché la polvere è più calda",
+     "why": "Le temperature sono uguali."
+    },
+    {
+     "text": "perché la polvere funziona da catalizzatore",
+     "why": "Il carbonato è un reagente, e si consuma."
+    }
+   ]
+  },
+  {
+   "id": "pc17-urti",
+   "topic": "teoria degli urti",
+   "concepts": [
+    "teoria degli urti"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "f",
+     "from": 2,
+     "to": 9
+    },
+    {
+     "name": "ctx",
+     "from": 1,
+     "to": 3
+    }
+   ],
+   "guards": [
+    "abs(f)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "In un gas ogni molecola subisce circa \\({{f}}\\) miliardi di urti al secondo (esempio \\({{ctx}}\\)), eppure la reazione richiede minuti. Che cosa lo spiega secondo la teoria degli urti?",
+   "explanation": "Sono efficaci soltanto gli urti con energia almeno pari all’energia di attivazione e con l’orientazione adatta: una frazione piccolissima del totale.",
+   "choices": [
+    {
+     "text": "soltanto gli urti abbastanza energetici e ben orientati sono efficaci",
+     "correct": true
+    },
+    {
+     "text": "le molecole si urtano raramente",
+     "why": "Gli urti sono miliardi al secondo."
+    },
+    {
+     "text": "ogni urto produce reazione, ma i prodotti si decompongono",
+     "why": "Gli urti efficaci sono pochi."
+    },
+    {
+     "text": "le molecole devono urtarsi almeno mille volte per reagire",
+     "why": "Conta l’energia e l’orientazione del singolo urto."
+    },
+    {
+     "text": "gli urti avvengono soltanto con le pareti",
+     "why": "Le molecole si urtano anche fra loro."
+    }
+   ]
+  },
+  {
+   "id": "pc17-efficaci",
+   "topic": "frazione di urti efficaci",
+   "concepts": [
+    "teoria degli urti"
+   ],
+   "difficulty": "alta",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "km",
+     "values": [
+      1.5,
+      2.0,
+      3.0,
+      5.0
+     ]
+    },
+    {
+     "name": "ke",
+     "from": -8,
+     "to": 3
+    }
+   ],
+   "guards": [
+    "abs(km)"
+   ],
+   "answer": "floor(log10(km*pow(10,ke)/1e11))",
+   "check": "risposta-floor(log10(km*pow(10,ke)/1e11))",
+   "prompt": "Se ogni urto fosse efficace, una reazione fra due gas avrebbe costante di velocità di circa \\(10^{11}\\ \\mathrm{L/(mol\\,s)}\\); quella misurata vale \\({{km}}\\cdot10^{{{ke}}}\\ \\mathrm{L/(mol\\,s)}\\). Qual è l’ordine di grandezza della frazione di urti efficaci?",
+   "explanation": "La frazione è il rapporto fra la costante misurata e quella degli urti: \\({{km}}\\cdot10^{{{ke}}}/10^{11}\\), dell’ordine di \\(10^{{{risposta}}}\\).",
+   "avanzato": true,
+   "format": "\\(10^{{{valore}}}\\)",
+   "distractors": [
+    {
+     "value": "floor(log10(km*pow(10,ke)/1e11))+1",
+     "why": "Il conto va rifatto con la costante data."
+    },
+    {
+     "value": "floor(log10(km*pow(10,ke)/1e11))-1",
+     "why": "Il conto va rifatto con la costante data."
+    },
+    {
+     "value": "floor(log10(km*pow(10,ke)*1e11))",
+     "why": "Si divide per la costante degli urti."
+    },
+    {
+     "value": "floor(log10(km*pow(10,ke)/1e11))+11",
+     "why": "Si divide per \\(10^{11}\\)."
+    }
+   ]
+  },
+  {
+   "id": "pc17-legge",
+   "topic": "legge cinetica",
+   "concepts": [
+    "legge cinetica"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "kk",
+     "from": 0.5,
+     "to": 9.5,
+     "step": 0.5
+    },
+    {
+     "name": "a",
+     "from": 0.1,
+     "to": 0.9,
+     "step": 0.1
+    },
+    {
+     "name": "b",
+     "from": 0.1,
+     "to": 0.9,
+     "step": 0.1
+    },
+    {
+     "name": "mm",
+     "from": 0,
+     "to": 2
+    },
+    {
+     "name": "nn",
+     "from": 0,
+     "to": 2
+    }
+   ],
+   "guards": [
+    "abs(mm+nn)",
+    "abs(a-b)"
+   ],
+   "answer": "kk*pow(a,mm)*pow(b,nn)",
+   "check": "risposta-kk*pow(a,mm)*pow(b,nn)",
+   "prompt": "Una reazione segue la legge \\(v=k[\\mathrm A]^{{{mm}}}[\\mathrm B]^{{{nn}}}\\), con \\(k={{kk}}\\) nelle unità opportune. Quanto vale la velocità con \\([\\mathrm A]={{a}}\\ \\mathrm M\\) e \\([\\mathrm B]={{b}}\\ \\mathrm M\\)?",
+   "explanation": "Si sostituisce: \\({{kk}}\\cdot{{a}}^{{{mm}}}\\cdot{{b}}^{{{nn}}}\\simeq{{risposta/pow(10,floor(log10(risposta)))|2}}\\cdot10^{{{floor(log10(risposta))}}}\\ \\mathrm{mol/(L\\,s)}\\).",
+   "format": "\\({{valore/pow(10,floor(log10(valore)))|2}}\\cdot10^{{{floor(log10(valore))}}}\\ \\mathrm{mol/(L\\,s)}\\)",
+   "distractors": [
+    {
+     "value": "kk*a*b",
+     "why": "Ogni concentrazione va elevata al suo ordine."
+    },
+    {
+     "value": "kk*pow(a,nn)*pow(b,mm)",
+     "why": "Gli ordini vanno con le loro sostanze."
+    },
+    {
+     "value": "kk*(mm*a+nn*b)",
+     "why": "Le concentrazioni si elevano agli ordini e si moltiplicano."
+    },
+    {
+     "value": "pow(a,mm)*pow(b,nn)",
+     "why": "Manca la costante di velocità."
+    }
+   ]
+  },
+  {
+   "id": "pc17-costante",
+   "topic": "costante di velocità",
+   "concepts": [
+    "costante di velocità"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "vv",
+     "from": 1.0,
+     "to": 9.0,
+     "step": 0.5
+    },
+    {
+     "name": "ve",
+     "from": -6,
+     "to": -3
+    },
+    {
+     "name": "a",
+     "from": 0.1,
+     "to": 0.5,
+     "step": 0.1
+    },
+    {
+     "name": "mm",
+     "values": [
+      2,
+      3
+     ]
+    }
+   ],
+   "guards": [
+    "abs(vv)"
+   ],
+   "answer": "vv*pow(10,ve)/pow(a,mm)",
+   "check": "risposta*pow(a,mm)-vv*pow(10,ve)",
+   "prompt": "Una reazione è di ordine \\({{mm}}\\) rispetto al solo reagente A. Con \\([\\mathrm A]={{a}}\\ \\mathrm M\\) la velocità vale \\({{vv}}\\cdot10^{{{ve}}}\\ \\mathrm{mol/(L\\,s)}\\). Quanto vale la costante di velocità?",
+   "explanation": "Da \\(v=k[\\mathrm A]^{{{mm}}}\\) si ricava \\(k=v/[\\mathrm A]^{{{mm}}}\\simeq{{risposta/pow(10,floor(log10(risposta)))|2}}\\cdot10^{{{floor(log10(risposta))}}}\\) nelle unità che rendono la velocità in \\(\\mathrm{mol/(L\\,s)}\\).",
+   "format": "\\({{valore/pow(10,floor(log10(valore)))|2}}\\cdot10^{{{floor(log10(valore))}}}\\)",
+   "distractors": [
+    {
+     "value": "vv*pow(10,ve)*pow(a,mm)",
+     "why": "La velocità si divide per la concentrazione elevata all’ordine."
+    },
+    {
+     "value": "vv*pow(10,ve)/a",
+     "why": "La concentrazione va elevata all’ordine."
+    },
+    {
+     "value": "vv*pow(10,ve)/pow(a,mm+1)",
+     "why": "L’esponente è l’ordine della reazione."
+    },
+    {
+     "value": "vv*pow(10,ve)",
+     "why": "Quella è la velocità."
+    }
+   ]
+  },
+  {
+   "id": "pc17-ordine",
+   "topic": "ordine di reazione",
+   "concepts": [
+    "ordine di reazione"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "mm",
+     "from": 1,
+     "to": 3
+    },
+    {
+     "name": "nn",
+     "from": 1,
+     "to": 3
+    },
+    {
+     "name": "ctx",
+     "from": 1,
+     "to": 5
+    }
+   ],
+   "guards": [
+    "abs(mm+nn)"
+   ],
+   "answer": "mm+nn",
+   "check": "risposta-mm-nn",
+   "prompt": "Una reazione ha legge cinetica \\(v=k[\\mathrm A]^{{{mm}}}[\\mathrm B]^{{{nn}}}\\) (esempio \\({{ctx}}\\)). Qual è il suo ordine complessivo?",
+   "explanation": "L’ordine complessivo è la somma degli ordini rispetto ai singoli reagenti: \\({{mm}}+{{nn}}={{risposta}}\\).",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "1+((mm+nn-1)+1-7*floor(((mm+nn-1)+1)/7))",
+     "why": "L’ordine complessivo è la somma degli esponenti della legge cinetica."
+    },
+    {
+     "value": "1+((mm+nn-1)+2-7*floor(((mm+nn-1)+2)/7))",
+     "why": "L’ordine complessivo è la somma degli esponenti della legge cinetica."
+    },
+    {
+     "value": "1+((mm+nn-1)+3-7*floor(((mm+nn-1)+3)/7))",
+     "why": "L’ordine complessivo è la somma degli esponenti della legge cinetica."
+    },
+    {
+     "value": "1+((mm+nn-1)+4-7*floor(((mm+nn-1)+4)/7))",
+     "why": "L’ordine complessivo è la somma degli esponenti della legge cinetica."
+    }
+   ]
+  },
+  {
+   "id": "pc17-iniziali",
+   "topic": "metodo delle velocità iniziali",
+   "concepts": [
+    "metodo delle velocità iniziali"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "f",
+     "values": [
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "name": "mm",
+     "from": 0,
+     "to": 3
+    },
+    {
+     "name": "ctx",
+     "from": 1,
+     "to": 2
+    }
+   ],
+   "guards": [
+    "abs(f)"
+   ],
+   "answer": "mm",
+   "check": "risposta-mm",
+   "prompt": "In due esperimenti la concentrazione iniziale di un reagente cambia di un fattore \\({{f}}\\), le altre restano uguali, e la velocità iniziale cambia di un fattore \\({{pow(f,mm)}}\\) (esempio \\({{ctx}}\\)). Qual è l’ordine rispetto a quel reagente?",
+   "explanation": "Il rapporto delle velocità vale \\({{f}}^m={{pow(f,mm)}}\\), quindi \\(m={{risposta}}\\).",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "((mm)+1-5*floor(((mm)+1)/5))",
+     "why": "Il rapporto delle velocità è il rapporto delle concentrazioni elevato all’ordine."
+    },
+    {
+     "value": "((mm)+2-5*floor(((mm)+2)/5))",
+     "why": "Il rapporto delle velocità è il rapporto delle concentrazioni elevato all’ordine."
+    },
+    {
+     "value": "((mm)+3-5*floor(((mm)+3)/5))",
+     "why": "Il rapporto delle velocità è il rapporto delle concentrazioni elevato all’ordine."
+    },
+    {
+     "value": "((mm)+4-5*floor(((mm)+4)/5))",
+     "why": "Il rapporto delle velocità è il rapporto delle concentrazioni elevato all’ordine."
+    }
+   ]
+  },
+  {
+   "id": "pc17-zero",
+   "topic": "ordine zero",
+   "concepts": [
+    "reazioni di ordine zero"
+   ],
+   "difficulty": "base",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "c0",
+     "from": 0.6,
+     "to": 1.6,
+     "step": 0.1
+    },
+    {
+     "name": "c",
+     "from": 0.0,
+     "to": 0.5,
+     "step": 0.1
+    },
+    {
+     "name": "kk",
+     "values": [
+      0.1,
+      0.12,
+      0.15,
+      0.2
+     ]
+    }
+   ],
+   "guards": [
+    "max(0,c0-c-0.05)"
+   ],
+   "answer": "(c0-c)/kk",
+   "check": "risposta*kk-c0+c",
+   "prompt": "L’alcol nel sangue si elimina con una cinetica di ordine zero, a \\({{kk}}\\ \\mathrm{g/L}\\) all’ora. Quanto tempo serve per passare da \\({{c0}}\\) a \\({{c}}\\ \\mathrm{g/L}\\)?",
+   "explanation": "Con ordine zero la concentrazione scende di una quantità costante ogni ora: \\(t=({{c0}}-{{c}})/{{kk}}\\simeq{{risposta|1}}\\ \\mathrm h\\). Acqua o caffè non accelerano l’enzima saturo.",
+   "format": "\\({{valore|1}}\\ \\mathrm h\\)",
+   "distractors": [
+    {
+     "value": "c0/kk",
+     "why": "Si conta la sola diminuzione, fino alla concentrazione finale."
+    },
+    {
+     "value": "(c0-c)*kk",
+     "why": "La diminuzione si divide per la velocità."
+    },
+    {
+     "value": "0.693/kk",
+     "why": "Il tempo di dimezzamento costante vale per il primo ordine."
+    },
+    {
+     "value": "ln(c0/c)/kk",
+     "why": "Il logaritmo compare nel primo ordine."
+    }
+   ]
+  },
+  {
+   "id": "pc17-primo",
+   "topic": "primo ordine",
+   "concepts": [
+    "reazioni del primo ordine"
+   ],
+   "difficulty": "media",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "c0",
+     "from": 0.1,
+     "to": 1.0,
+     "step": 0.1
+    },
+    {
+     "name": "kk",
+     "values": [
+      0.001,
+      0.002,
+      0.003,
+      0.005,
+      0.01,
+      0.02
+     ]
+    },
+    {
+     "name": "t",
+     "from": 50,
+     "to": 600,
+     "step": 50
+    }
+   ],
+   "guards": [
+    "abs(c0)"
+   ],
+   "answer": "c0*exp(-kk*t)",
+   "check": "risposta-c0*exp(-kk*t)",
+   "prompt": "Una reazione del primo ordine ha \\(k={{kk}}\\ \\mathrm{s^{-1}}\\). Quale concentrazione di reagente resta dopo \\({{t}}\\ \\mathrm s\\), partendo da \\({{c0}}\\ \\mathrm M\\)?",
+   "explanation": "La legge integrata dà \\([\\mathrm A]=[\\mathrm A]_0e^{-kt}={{c0}}\\cdot e^{-{{kk*t}}}\\simeq{{risposta|3}}\\ \\mathrm M\\).",
+   "format": "\\({{valore|3}}\\ \\mathrm M\\)",
+   "distractors": [
+    {
+     "value": "c0/(1+kk*t)",
+     "why": "Quella forma viene dalla legge integrata del secondo ordine."
+    },
+    {
+     "value": "c0*exp(-kk*t/2)",
+     "why": "L’esponente è \\(-kt\\)."
+    },
+    {
+     "value": "c0*kk*t",
+     "why": "La concentrazione diminuisce in modo esponenziale."
+    },
+    {
+     "value": "c0*(1-exp(-kk*t))",
+     "why": "Quella è la parte che ha reagito."
+    }
+   ]
+  },
+  {
+   "id": "pc17-dimezzamento",
+   "topic": "tempo di dimezzamento",
+   "concepts": [
+    "tempo di dimezzamento"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "th",
+     "values": [
+      2,
+      5,
+      6,
+      8,
+      10,
+      12,
+      20,
+      30
+     ]
+    },
+    {
+     "name": "n",
+     "from": 1,
+     "to": 6
+    },
+    {
+     "name": "m0",
+     "from": 10,
+     "to": 100,
+     "step": 10
+    }
+   ],
+   "guards": [
+    "abs(m0)"
+   ],
+   "answer": "m0/pow(2,n)",
+   "check": "risposta*pow(2,n)-m0",
+   "prompt": "Un radiofarmaco decade con tempo di dimezzamento di \\({{th}}\\ \\mathrm h\\). Se ne iniettano \\({{m0}}\\ \\mathrm{\\mu g}\\); quanto ne resta dopo \\({{n*th}}\\ \\mathrm h\\)?",
+   "explanation": "Sono passati \\({{n}}\\) tempi di dimezzamento, e ognuno dimezza ciò che resta: \\({{m0}}/2^{{{n}}}\\simeq{{risposta|3}}\\ \\mathrm{\\mu g}\\).",
+   "format": "\\({{valore|3}}\\ \\mathrm{\\mu g}\\)",
+   "distractors": [
+    {
+     "value": "m0/(2*n)",
+     "why": "Ogni tempo di dimezzamento dimezza di nuovo: \\(2^n\\)."
+    },
+    {
+     "value": "max(0,m0-m0*n/2)",
+     "why": "Il decadimento procede per dimezzamenti successivi."
+    },
+    {
+     "value": "m0/pow(2,n-1)",
+     "why": "I tempi di dimezzamento trascorsi sono \\({{n}}\\)."
+    },
+    {
+     "value": "m0/pow(2,n+1)",
+     "why": "I tempi di dimezzamento trascorsi sono \\({{n}}\\)."
+    }
+   ]
+  },
+  {
+   "id": "pc17-dimezzamento-k",
+   "topic": "tempo di dimezzamento",
+   "concepts": [
+    "tempo di dimezzamento",
+    "reazioni del primo ordine"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "kk",
+     "from": 1.0,
+     "to": 9.5,
+     "step": 0.5
+    },
+    {
+     "name": "ke",
+     "from": -5,
+     "to": -2
+    }
+   ],
+   "guards": [
+    "abs(kk)"
+   ],
+   "answer": "ln(2)/(kk*pow(10,ke))",
+   "check": "risposta*kk*pow(10,ke)-ln(2)",
+   "prompt": "Una reazione del primo ordine ha costante di velocità \\({{kk}}\\cdot10^{{{ke}}}\\ \\mathrm{s^{-1}}\\). Quanto vale il tempo di dimezzamento?",
+   "explanation": "Per il primo ordine \\(t_{1/2}=\\ln2/k\\), indipendente dalla concentrazione: circa \\({{risposta/pow(10,floor(log10(risposta)))|2}}\\cdot10^{{{floor(log10(risposta))}}}\\ \\mathrm s\\).",
+   "format": "\\({{valore/pow(10,floor(log10(valore)))|2}}\\cdot10^{{{floor(log10(valore))}}}\\ \\mathrm s\\)",
+   "distractors": [
+    {
+     "value": "1/(kk*pow(10,ke))",
+     "why": "Il tempo di dimezzamento è \\(\\ln2/k\\)."
+    },
+    {
+     "value": "ln(2)*kk*pow(10,ke)",
+     "why": "Si divide per la costante."
+    },
+    {
+     "value": "0.5/(kk*pow(10,ke))",
+     "why": "Il tempo di dimezzamento è \\(\\ln2/k\\)."
+    },
+    {
+     "value": "2/(kk*pow(10,ke))",
+     "why": "Il tempo di dimezzamento è \\(\\ln2/k\\)."
+    }
+   ]
+  },
+  {
+   "id": "pc17-carbonio",
+   "topic": "datazione con il carbonio 14",
+   "concepts": [
+    "tempo di dimezzamento"
+   ],
+   "difficulty": "alta",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "f",
+     "from": 2,
+     "to": 98,
+     "step": 2
+    }
+   ],
+   "guards": [
+    "abs(f-50)"
+   ],
+   "answer": "5730*ln(100/f)/ln(2)",
+   "check": "risposta-5730*ln(100/f)/ln(2)",
+   "prompt": "Un reperto contiene il \\({{f}}\\%\\) del carbonio 14 di un organismo vivente. Quanti anni ha, con un tempo di dimezzamento di \\(5730\\) anni?",
+   "explanation": "Dal primo ordine, \\(t=\\dfrac{t_{1/2}}{\\ln2}\\ln\\dfrac{N_0}{N}=\\dfrac{5730}{\\ln2}\\ln\\dfrac{100}{{{f}}}\\simeq{{risposta|0}}\\) anni.",
+   "avanzato": true,
+   "format": "\\({{valore|0}}\\) anni",
+   "distractors": [
+    {
+     "value": "5730*(100-f)/50",
+     "why": "Il decadimento è esponenziale: la frazione rimasta va trattata con il logaritmo."
+    },
+    {
+     "value": "5730*ln(f/100)/ln(2)",
+     "why": "Il rapporto nel logaritmo è iniziale diviso finale."
+    },
+    {
+     "value": "5730*ln(100/f)",
+     "why": "Il logaritmo va diviso per \\(\\ln2\\)."
+    },
+    {
+     "value": "5730*100/f",
+     "why": "Il decadimento è esponenziale."
+    }
+   ]
+  },
+  {
+   "id": "pc17-secondo",
+   "topic": "secondo ordine",
+   "concepts": [
+    "reazioni del secondo ordine"
+   ],
+   "difficulty": "media",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "c0",
+     "from": 0.1,
+     "to": 1.0,
+     "step": 0.1
+    },
+    {
+     "name": "kk",
+     "from": 0.1,
+     "to": 2.0,
+     "step": 0.1
+    },
+    {
+     "name": "t",
+     "from": 1,
+     "to": 30
+    }
+   ],
+   "guards": [
+    "abs(c0)"
+   ],
+   "answer": "1/(1/c0+kk*t)",
+   "check": "risposta-1/(1/c0+kk*t)",
+   "prompt": "Una reazione del secondo ordine in un reagente ha \\(k={{kk}}\\ \\mathrm{L/(mol\\,s)}\\). Partendo da \\({{c0}}\\ \\mathrm M\\), quale concentrazione resta dopo \\({{t}}\\ \\mathrm s\\)?",
+   "explanation": "La legge integrata è \\(1/[\\mathrm A]=1/[\\mathrm A]_0+kt={{1/c0|2}}+{{kk*t}}\\), da cui \\([\\mathrm A]\\simeq{{risposta|3}}\\ \\mathrm M\\).",
+   "format": "\\({{valore|3}}\\ \\mathrm M\\)",
+   "distractors": [
+    {
+     "value": "c0*exp(-kk*t)",
+     "why": "L’andamento esponenziale vale per il primo ordine."
+    },
+    {
+     "value": "1/(1/c0+kk*t/2)",
+     "why": "Nella legge integrata il termine è \\(kt\\), senza fattori."
+    },
+    {
+     "value": "1/c0+kk*t",
+     "why": "Quello è l’inverso della concentrazione."
+    },
+    {
+     "value": "c0/(1+kk*t)",
+     "why": "Nella legge integrata compare \\(k[\\mathrm A]_0t\\)."
+    }
+   ]
+  },
+  {
+   "id": "pc17-elementare",
+   "topic": "passaggi elementari e meccanismo",
+   "concepts": [
+    "passaggi elementari e meccanismo"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "a",
+     "from": 1,
+     "to": 3
+    },
+    {
+     "name": "b",
+     "from": 0,
+     "to": 2
+    },
+    {
+     "name": "ctx",
+     "from": 1,
+     "to": 5
+    }
+   ],
+   "guards": [
+    "max(0,1.5-abs(a+b-2.5))"
+   ],
+   "answer": "a+b",
+   "check": "risposta-a-b",
+   "prompt": "In un passaggio elementare di un meccanismo (esempio \\({{ctx}}\\)) si urtano insieme molecole di A, \\({{a}}\\), e molecole di B, \\({{b}}\\). Qual è l’ordine complessivo della sua legge cinetica?",
+   "explanation": "Per un passaggio elementare gli ordini coincidono con il numero di molecole che si urtano: la legge è \\(v=k[\\mathrm A]^{{{a}}}[\\mathrm B]^{{{b}}}\\), di ordine \\({{risposta}}\\).",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "1+((a+b-1)+1-5*floor(((a+b-1)+1)/5))",
+     "why": "Per un passaggio elementare gli ordini coincidono con il numero di molecole che si urtano."
+    },
+    {
+     "value": "1+((a+b-1)+2-5*floor(((a+b-1)+2)/5))",
+     "why": "Per un passaggio elementare gli ordini coincidono con il numero di molecole che si urtano."
+    },
+    {
+     "value": "1+((a+b-1)+3-5*floor(((a+b-1)+3)/5))",
+     "why": "Per un passaggio elementare gli ordini coincidono con il numero di molecole che si urtano."
+    },
+    {
+     "value": "1+((a+b-1)+4-5*floor(((a+b-1)+4)/5))",
+     "why": "Per un passaggio elementare gli ordini coincidono con il numero di molecole che si urtano."
+    }
+   ]
+  },
+  {
+   "id": "pc17-grafici",
+   "topic": "riconoscere l’ordine dai grafici",
+   "concepts": [
+    "riconoscere l'ordine dai grafici"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "kk",
+     "from": 1.0,
+     "to": 9.0,
+     "step": 0.5
+    },
+    {
+     "name": "ke",
+     "from": -4,
+     "to": -1
+    }
+   ],
+   "guards": [
+    "abs(kk)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Riportando il logaritmo naturale della concentrazione di un reagente in funzione del tempo si ottiene una retta di pendenza \\(-{{kk}}\\cdot10^{{{ke}}}\\ \\mathrm{s^{-1}}\\). Di che ordine è la reazione?",
+   "explanation": "Per il primo ordine \\(\\ln[\\mathrm A]=\\ln[\\mathrm A]_0-kt\\): il logaritmo è lineare nel tempo, con pendenza \\(-k\\).",
+   "choices": [
+    {
+     "text": "primo ordine, con \\(k={{kk}}\\cdot10^{{{ke}}}\\ \\mathrm{s^{-1}}\\)",
+     "correct": true
+    },
+    {
+     "text": "ordine zero, perché il grafico è una retta",
+     "why": "Con ordine zero è lineare la concentrazione stessa."
+    },
+    {
+     "text": "secondo ordine",
+     "why": "Con il secondo ordine è lineare l’inverso della concentrazione."
+    },
+    {
+     "text": "primo ordine, con \\(k=-{{kk}}\\cdot10^{{{ke}}}\\ \\mathrm{s^{-1}}\\)",
+     "why": "La costante di velocità è positiva: la pendenza vale \\(-k\\)."
+    },
+    {
+     "text": "ordine zero, con \\(k={{kk}}\\cdot10^{{{ke}}}\\ \\mathrm{mol/(L\\,s)}\\)",
+     "why": "Con ordine zero è lineare la concentrazione stessa."
+    }
+   ]
+  },
+  {
+   "id": "pc17-ordini",
+   "topic": "ordini di grandezza",
+   "concepts": [
+    "ordini di grandezza",
+    "tempo di dimezzamento"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "n",
+     "from": 1,
+     "to": 30
+    },
+    {
+     "name": "th",
+     "values": [
+      2,
+      5,
+      10,
+      30,
+      60
+     ]
+    }
+   ],
+   "guards": [
+    "abs(n)"
+   ],
+   "answer": "floor(log10(pow(2,n)))",
+   "check": "risposta-floor(log10(pow(2,n)))",
+   "prompt": "Una sostanza decade con il primo ordine. Dopo \\({{n}}\\) tempi di dimezzamento, di \\({{th}}\\) minuti ciascuno, di quante volte si è ridotta la sua quantità, in ordine di grandezza?",
+   "explanation": "Ogni tempo di dimezzamento dimezza la quantità: il fattore è \\(2^{{{n}}}\\), dell’ordine di \\(10^{{{risposta}}}\\).",
+   "format": "\\(10^{{{valore}}}\\)",
+   "distractors": [
+    {
+     "value": "floor(log10(pow(2,n)))+1",
+     "why": "Il conto va rifatto: \\(2^{10}\\) vale circa mille."
+    },
+    {
+     "value": "floor(log10(pow(2,n)))-1",
+     "why": "Il conto va rifatto: \\(2^{10}\\) vale circa mille."
+    },
+    {
+     "value": "floor(log10(2*n))",
+     "why": "I dimezzamenti si moltiplicano: \\(2^n\\)."
+    },
+    {
+     "value": "floor(log10(pow(2,n)))+2",
+     "why": "Il conto va rifatto: \\(2^{10}\\) vale circa mille."
+    }
+   ]
+  }
+ ]
+}
