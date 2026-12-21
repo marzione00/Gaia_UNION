@@ -244,6 +244,17 @@
    "riserva": 87996
   },
   {
+   "unit": "biology-23",
+   "planet": 97,
+   "discipline": "Biologia",
+   "livello": "base",
+   "title": "Atmosfere, effetto serra e clima · modelli parametrici",
+   "path": "content/quiz-modelli/biology-23.json",
+   "modelli": 24,
+   "concetti": 21,
+   "riserva": 41483
+  },
+  {
    "unit": "chemistry-01",
    "planet": 50,
    "discipline": "Chimica",

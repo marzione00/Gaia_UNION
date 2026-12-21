@@ -4,7 +4,7 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 2081 su 112 unità delle 125 con moduli, per una riserva di 14.034.894 quesiti concreti. I concetti coperti sono 2044 dei 2044 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 2105 su 113 unità delle 125 con moduli, per una riserva di 14.076.377 quesiti concreti. I concetti coperti sono 2065 dei 2065 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
@@ -30,6 +30,7 @@ Finora i modelli sono 2081 su 112 unità delle 125 con moduli, per una riserva d
 | biology-20 | 23 | 119.844 | 20 | 20 | nessuno |
 | biology-21 | 24 | 104.172 | 23 | 23 | nessuno |
 | biology-22 | 20 | 87.996 | 20 | 20 | nessuno |
+| biology-23 | 24 | 41.483 | 21 | 21 | nessuno |
 | chemistry-01 | 17 | 3893 | 20 | 20 | nessuno |
 | chemistry-02 | 22 | 39.776 | 20 | 20 | nessuno |
 | chemistry-03 | 18 | 1776 | 18 | 18 | nessuno |
@@ -791,6 +792,37 @@ Difficoltà: 7 base, 14 media, 3 alta.
 | `pb22-criterio` | un criterio sbagliato | media | 80 | 41 | bilancio radiativo; effetto serra |
 
 Difficoltà: 3 base, 16 media, 1 alta.
+
+## biology-23
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pb23-pressione` | il peso dell’atmosfera | media | 100 | 18.411 | pressione atmosferica |
+| `pb23-scala` | l’altezza di scala | media | 100 | 4180 | pressione atmosferica; composizione atmosferica |
+| `pb23-quota` | la pressione in quota | media | 90 | 5527 | pressione atmosferica |
+| `pb23-dipolo` | quali gas trattengono il calore | base | 70 | 46 | composizione atmosferica; effetto serra |
+| `pb23-beer` | la legge di Beer e Lambert | base | 80 | 53 | legge di Beer e Lambert; profondità ottica |
+| `pb23-fogli` | misurare una profondità ottica | media | 90 | 668 | profondità ottica |
+| `pb23-emissivita` | profondità ottica ed emissività | media | 80 | 70 | emissività; profondità ottica |
+| `pb23-grigia` | l’atmosfera grigia | media | 100 | 950 | atmosfera grigia |
+| `pb23-tau` | quanto è opaca un’atmosfera | media | 100 | 503 | atmosfera grigia; effetto serra |
+| `pb23-emissione` | il livello di emissione | media | 90 | 6562 | livello di emissione; gradiente termico verticale |
+| `pb23-adiabatico` | il gradiente adiabatico | media | 90 | 172 | gradiente adiabatico |
+| `pb23-convezione` | convezione e profilo termico | base | 70 | 21 | convezione; gradiente termico verticale |
+| `pb23-forzante` | la forzante dell’anidride carbonica | media | 90 | 87 | sensibilità climatica; bilancio radiativo |
+| `pb23-sensibilita` | retroazioni e sensibilità climatica | alta | 110 | 176 | sensibilità climatica; retroazione del vapore acqueo |
+| `pb23-planck` | la retroazione di Planck | alta | 100 | 61 | legge di Stefan e Boltzmann |
+| `pb23-vapore` | la retroazione del vapore acqueo | media | 90 | 28 | retroazione del vapore acqueo |
+| `pb23-ghiaccio` | ghiaccio e albedo | base | 70 | 31 | retroazione del ghiaccio e dell'albedo |
+| `pb23-equilibri` | due climi per lo stesso Sole | media | 80 | 21 | equilibri multipli |
+| `pb23-pallaneve` | uscire dalla palla di neve | media | 80 | 25 | ciclo dei carbonati e dei silicati |
+| `pb23-termostato` | il termostato geologico | media | 80 | 24 | ciclo dei carbonati e dei silicati |
+| `pb23-tempi` | un termostato lento | media | 90 | 184 | ciclo dei carbonati e dei silicati |
+| `pb23-giovane` | quanto effetto serra serviva | media | 100 | 33 | temperatura di equilibrio; atmosfera grigia |
+| `pb23-albedo` | albedo e temperatura | media | 90 | 3627 | albedo; temperatura di equilibrio |
+| `pb23-zona` | il clima e la zona abitabile | media | 80 | 23 | zona abitabile |
+
+Difficoltà: 4 base, 18 media, 2 alta.
 
 ## chemistry-01
 
