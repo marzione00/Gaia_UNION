@@ -4,7 +4,7 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 1731 su 97 unità delle 125 con moduli, per una riserva di 11.246.512 quesiti concreti. I concetti coperti sono 1694 dei 1694 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 1760 su 98 unità delle 125 con moduli, per una riserva di 11.856.647 quesiti concreti. I concetti coperti sono 1724 dei 1724 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
@@ -15,6 +15,7 @@ Finora i modelli sono 1731 su 97 unità delle 125 con moduli, per una riserva di
 | biology-05 | 25 | 3794 | 20 | 20 | nessuno |
 | biology-06 | 25 | 291.598 | 24 | 24 | nessuno |
 | biology-07 | 25 | 48.171 | 24 | 24 | nessuno |
+| biology-08 | 29 | 610.135 | 30 | 30 | nessuno |
 | chemistry-01 | 17 | 3893 | 20 | 20 | nessuno |
 | chemistry-02 | 22 | 39.776 | 20 | 20 | nessuno |
 | chemistry-03 | 18 | 1776 | 18 | 18 | nessuno |
@@ -321,6 +322,42 @@ Difficoltà: 7 base, 11 media, 7 alta.
 | `pb07-freddo` | il vantaggio del freddo | alta | 110 | 1656 | legge di Arrhenius |
 
 Difficoltà: 5 base, 14 media, 6 alta.
+
+## biology-08
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pb08-anabolismo` | anabolismo | base | 70 | 39 | metabolismo; anabolismo |
+| `pb08-catabolismo` | catabolismo | base | 70 | 36 | catabolismo |
+| `pb08-fototrofi` | fototrofi e chemiotrofi | media | 80 | 40 | fototrofi e chemiotrofi; autotrofi ed eterotrofi |
+| `pb08-eterotrofi` | autotrofi ed eterotrofi | base | 70 | 31 | autotrofi ed eterotrofi |
+| `pb08-potenza` | primo principio della termodinamica | base | 80 | 100 | primo principio della termodinamica |
+| `pb08-entropia` | secondo principio ed entropia | media | 80 | 99 | secondo principio della termodinamica; entropia |
+| `pb08-gibbs` | energia di Gibbs | media | 100 | 44.423 | energia di Gibbs |
+| `pb08-esoergonica` | reazione esoergonica | base | 70 | 175 | reazione esoergonica |
+| `pb08-endoergonica` | reazione endoergonica | media | 80 | 115 | reazione endoergonica |
+| `pb08-atp` | il quoziente di reazione | alta | 120 | 6859 | quoziente di reazione; idrolisi dell'ATP |
+| `pb08-equilibrio` | costante di equilibrio | alta | 110 | 120 | energia di Gibbs; quoziente di reazione |
+| `pb08-accoppiamento` | accoppiamento energetico | media | 90 | 98 | accoppiamento energetico |
+| `pb08-transizione` | lo stato di transizione | base | 70 | 59 | stato di transizione; energia di attivazione |
+| `pb08-arrhenius` | legge di Arrhenius | alta | 110 | 21.670 | legge di Arrhenius |
+| `pb08-accelerazione` | abbassare la barriera | alta | 110 | 233 | energia di attivazione; catalizzatore |
+| `pb08-enzima` | quanto abbassa la barriera un enzima | alta | 110 | 108 | enzima |
+| `pb08-catalizzatore` | che cosa fa un catalizzatore | media | 80 | 450 | catalizzatore |
+| `pb08-eterogenea` | catalisi omogenea ed eterogenea | base | 70 | 21 | catalisi omogenea ed eterogenea |
+| `pb08-sito` | il sito attivo | media | 80 | 41 | sito attivo |
+| `pb08-cofattore` | i cofattori | media | 80 | 55 | cofattore |
+| `pb08-michaelis` | equazione di Michaelis-Menten | media | 90 | 9561 | equazione di Michaelis-Menten |
+| `pb08-saturazione` | quanto substrato serve | media | 90 | 233 | equazione di Michaelis-Menten |
+| `pb08-turnover` | il numero di turnover | media | 90 | 16.650 | numero di turnover |
+| `pb08-efficienza` | efficienza catalitica | alta | 100 | 471.906 | efficienza catalitica |
+| `pb08-competitivo` | inibitore competitivo | alta | 100 | 36.869 | inibitore competitivo |
+| `pb08-noncompetitivo` | inibitore non competitivo | media | 80 | 36 | inibitore non competitivo |
+| `pb08-denaturazione` | temperatura, pH e denaturazione | base | 70 | 41 | denaturazione |
+| `pb08-minerali` | catalizzatori minerali | media | 80 | 41 | catalizzatori minerali |
+| `pb08-ribozimi` | i ribozimi | base | 70 | 26 | ribozimi |
+
+Difficoltà: 9 base, 13 media, 7 alta.
 
 ## chemistry-01
 

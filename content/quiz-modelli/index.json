@@ -79,6 +79,17 @@
    "riserva": 48171
   },
   {
+   "unit": "biology-08",
+   "planet": 82,
+   "discipline": "Biologia",
+   "livello": "base",
+   "title": "Energia, enzimi e catalisi · modelli parametrici",
+   "path": "content/quiz-modelli/biology-08.json",
+   "modelli": 29,
+   "concetti": 30,
+   "riserva": 610135
+  },
+  {
    "unit": "chemistry-01",
    "planet": 50,
    "discipline": "Chimica",
