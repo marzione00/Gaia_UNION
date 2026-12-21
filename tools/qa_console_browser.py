@@ -48,7 +48,7 @@ async def main():
                 return c
             check(f'{label}: la pagina si apre sulla scelta della prova', await page.evaluate("!!GAIA.state.termScelta?.aperta && GAIA.buttons.some(b => b.id === 'scelta-avvia')"))
             schede = await page.evaluate("GAIA.buttons.filter(b => b.id.startsWith('scelta-disc-')).map(b => [b.id, !!b.disabled])")
-            check(f'{label}: le quattro discipline, la biologia in preparazione', len(schede) == 4 and schede[3][1] and not any(x[1] for x in schede[:3]), str(schede))
+            check(f'{label}: le quattro discipline, tutte con le loro banche', len(schede) == 4 and not any(x[1] for x in schede), str(schede))
             await tocca('scelta-disc-1')
             if not await tocca('scelta-nessuna'):
                 await tocca('scelta-tutte')

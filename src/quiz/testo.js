@@ -16,11 +16,15 @@ const WORDS = {
     lim: 'lim', max: 'max', min: 'min', bmod: ' mod ', deg: '°', angle: '∠', perp: '⊥', parallel: '∥', sqrt: '√',
     // 2.5.0: i comandi delle banche di chimica e della parte avanzata che prima restavano scritti per nome, con
     // il simbolo dell'atlante più vicino quando quello esatto manca.
-    simeq: '≈', propto: '~', hbar: 'ħ', vec: '', ell: 'l', top: 'T'
+    simeq: '≈', propto: '~', hbar: 'ħ', vec: '', ell: 'l', top: 'T',
+    // 2.6.0: i comandi delle banche di biologia. Le parentesi angolari della media, ⟨r²⟩, e i simboli della Terra e
+    // del Sole mancano all'atlante: diventano < >, T e S, le iniziali usate nei libri italiani (R_T, M_S).
+    langle: '<', rangle: '>', prime: '′', ll: '≪', gg: '≫', oplus: 'T', odot: 'S', star: '*', dot: '', tilde: '',
+    varphi: 'φ', mid: '|'
 };
 const BLACKBOARD = { N: 'ℕ', Z: 'ℤ', Q: 'ℚ', R: 'ℝ', C: 'ℂ' };
 /** I comandi che cambiano soltanto il carattere: in testo semplice resta il loro argomento. */
-const FONT_CMD = ['mathrm', 'mathit', 'mathbf', 'text', 'textrm', 'operatorname'];
+const FONT_CMD = ['mathrm', 'mathit', 'mathbf', 'text', 'textrm', 'operatorname', 'textit', 'mathcal'];
 
 /** The balanced group that starts at `i` (which points at the brace), with the position after it. */
 function group(s, i) {
