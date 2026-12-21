@@ -134,6 +134,17 @@
    "riserva": 70669
   },
   {
+   "unit": "chemistry-13",
+   "planet": 62,
+   "discipline": "Chimica",
+   "livello": "base",
+   "title": "Solubilità ed equilibrio eterogeneo · modelli parametrici",
+   "path": "content/quiz-modelli/chemistry-13.json",
+   "modelli": 17,
+   "concetti": 14,
+   "riserva": 2781
+  },
+  {
    "unit": "math-a",
    "planet": 11,
    "discipline": "Matematica",

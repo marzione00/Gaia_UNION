@@ -1,0 +1,1027 @@
+{
+ "schemaVersion": 1,
+ "unit": "chemistry-13",
+ "planet": 62,
+ "discipline": "Chimica",
+ "livello": "base",
+ "title": "Solubilità ed equilibrio eterogeneo · modelli parametrici",
+ "nota": "Ogni modello dichiara i parametri, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente e la formula di ciascun distrattore. Un seme estrae un quesito concreto.",
+ "templates": [
+  {
+   "id": "pc13-regole-solfato",
+   "topic": "regole di solubilità",
+   "concepts": [
+    "regole di solubilità"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "c",
+     "from": 0.05,
+     "to": 1.5,
+     "step": 0.05
+    }
+   ],
+   "guards": [
+    "abs(c)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Si mescolano volumi uguali di cloruro di bario \\({{c}}\\ \\mathrm{M}\\) e di solfato di sodio \\({{c}}\\ \\mathrm{M}\\). Quale precipitato si forma?",
+   "explanation": "I solfati sono in genere solubili, con l’eccezione principale del bario; i sali di sodio e i cloruri del bario sono solubili. Precipita il solfato di bario.",
+   "choices": [
+    {
+     "text": "solfato di bario",
+     "correct": true
+    },
+    {
+     "text": "cloruro di sodio",
+     "why": "I sali di sodio sono solubili."
+    },
+    {
+     "text": "solfato di sodio",
+     "why": "I sali di sodio sono solubili."
+    },
+    {
+     "text": "cloruro di bario",
+     "why": "I cloruri sono solubili, salvo quelli di argento, piombo e mercurio(I)."
+    },
+    {
+     "text": "nessun precipitato",
+     "why": "Il solfato di bario è una delle eccezioni alla solubilità dei solfati."
+    }
+   ]
+  },
+  {
+   "id": "pc13-regole-cloruro",
+   "topic": "regole di solubilità",
+   "concepts": [
+    "regole di solubilità",
+    "analisi qualitativa dei cationi"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "c",
+     "from": 0.05,
+     "to": 1.5,
+     "step": 0.05
+    }
+   ],
+   "guards": [
+    "abs(c)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Si mescolano volumi uguali di nitrato d’argento \\({{c}}\\ \\mathrm{M}\\) e di cloruro di potassio \\({{c}}\\ \\mathrm{M}\\). Quale precipitato si forma?",
+   "explanation": "I cloruri sono solubili, con l’eccezione dei sali di argento, piombo e mercurio(I); nitrati e sali di potassio sono solubili. Precipita il cloruro d’argento, bianco.",
+   "choices": [
+    {
+     "text": "cloruro d’argento",
+     "correct": true
+    },
+    {
+     "text": "nitrato di potassio",
+     "why": "Nitrati e sali di potassio sono solubili."
+    },
+    {
+     "text": "nitrato d’argento",
+     "why": "I nitrati sono solubili."
+    },
+    {
+     "text": "cloruro di potassio",
+     "why": "I sali di potassio sono solubili."
+    },
+    {
+     "text": "nessun precipitato",
+     "why": "Il cloruro d’argento è una delle eccezioni alla solubilità dei cloruri."
+    }
+   ]
+  },
+  {
+   "id": "pc13-equilibrio",
+   "topic": "equilibrio di solubilità",
+   "concepts": [
+    "equilibrio di solubilità"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "V",
+     "from": 50,
+     "to": 500,
+     "step": 25
+    },
+    {
+     "name": "mg",
+     "from": 1,
+     "to": 10
+    }
+   ],
+   "guards": [
+    "abs(V)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "In \\({{V}}\\ \\mathrm{mL}\\) di soluzione satura di cloruro d’argento restano sul fondo \\({{mg}}\\ \\mathrm{mg}\\) di solido. Che cosa accade a livello degli ioni, a temperatura costante?",
+   "explanation": "Fra solido e soluzione c’è un equilibrio dinamico: ioni lasciano continuamente il cristallo e altri vi tornano, alla stessa velocità, e la concentrazione resta costante.",
+   "choices": [
+    {
+     "text": "ioni passano dal solido alla soluzione e viceversa, alla stessa velocità",
+     "correct": true
+    },
+    {
+     "text": "il solido smette di sciogliersi e gli ioni restano fermi",
+     "why": "L’equilibrio è dinamico: gli scambi continuano."
+    },
+    {
+     "text": "il solido continua a sciogliersi finché scompare",
+     "why": "La soluzione è satura: altro solido non può sciogliersi in modo netto."
+    },
+    {
+     "text": "gli ioni in soluzione precipitano tutti lentamente",
+     "why": "Precipitazione e dissoluzione si compensano."
+    },
+    {
+     "text": "il solido si scioglie soltanto se si aggiunge altro sale",
+     "why": "Aggiungere sale non cambia la solubilità."
+    }
+   ]
+  },
+  {
+   "id": "pc13-ksp-da-s",
+   "topic": "prodotto di solubilità",
+   "concepts": [
+    "prodotto di solubilità"
+   ],
+   "difficulty": "media",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "t",
+     "from": 0,
+     "to": 6
+    },
+    {
+     "name": "sm",
+     "values": [
+      1.0,
+      1.2,
+      1.5,
+      1.8,
+      2.0,
+      2.5,
+      3.0,
+      3.5,
+      4.0,
+      5.0,
+      6.0,
+      7.5,
+      8.0,
+      9.0
+     ]
+    },
+    {
+     "name": "se",
+     "from": -5,
+     "to": -2
+    }
+   ],
+   "guards": [
+    "abs((1*(1-min(1,abs(t)))+1*(1-min(1,abs(t-1)))+2*(1-min(1,abs(t-2)))+1*(1-min(1,abs(t-3)))+3*(1-min(1,abs(t-4)))+2*(1-min(1,abs(t-5)))+3*(1-min(1,abs(t-6))))*(2*(1-min(1,abs(t)))+3*(1-min(1,abs(t-1)))+1*(1-min(1,abs(t-2)))+1*(1-min(1,abs(t-3)))+1*(1-min(1,abs(t-4)))+3*(1-min(1,abs(t-5)))+2*(1-min(1,abs(t-6))))-1)"
+   ],
+   "answer": "(pow((1*(1-min(1,abs(t)))+1*(1-min(1,abs(t-1)))+2*(1-min(1,abs(t-2)))+1*(1-min(1,abs(t-3)))+3*(1-min(1,abs(t-4)))+2*(1-min(1,abs(t-5)))+3*(1-min(1,abs(t-6)))),(1*(1-min(1,abs(t)))+1*(1-min(1,abs(t-1)))+2*(1-min(1,abs(t-2)))+1*(1-min(1,abs(t-3)))+3*(1-min(1,abs(t-4)))+2*(1-min(1,abs(t-5)))+3*(1-min(1,abs(t-6)))))*pow((2*(1-min(1,abs(t)))+3*(1-min(1,abs(t-1)))+1*(1-min(1,abs(t-2)))+1*(1-min(1,abs(t-3)))+1*(1-min(1,abs(t-4)))+3*(1-min(1,abs(t-5)))+2*(1-min(1,abs(t-6)))),(2*(1-min(1,abs(t)))+3*(1-min(1,abs(t-1)))+1*(1-min(1,abs(t-2)))+1*(1-min(1,abs(t-3)))+1*(1-min(1,abs(t-4)))+3*(1-min(1,abs(t-5)))+2*(1-min(1,abs(t-6))))))*pow(sm*pow(10,se),((1*(1-min(1,abs(t)))+1*(1-min(1,abs(t-1)))+2*(1-min(1,abs(t-2)))+1*(1-min(1,abs(t-3)))+3*(1-min(1,abs(t-4)))+2*(1-min(1,abs(t-5)))+3*(1-min(1,abs(t-6))))+(2*(1-min(1,abs(t)))+3*(1-min(1,abs(t-1)))+1*(1-min(1,abs(t-2)))+1*(1-min(1,abs(t-3)))+1*(1-min(1,abs(t-4)))+3*(1-min(1,abs(t-5)))+2*(1-min(1,abs(t-6))))))",
+   "check": "risposta/((pow((1*(1-min(1,abs(t)))+1*(1-min(1,abs(t-1)))+2*(1-min(1,abs(t-2)))+1*(1-min(1,abs(t-3)))+3*(1-min(1,abs(t-4)))+2*(1-min(1,abs(t-5)))+3*(1-min(1,abs(t-6)))),(1*(1-min(1,abs(t)))+1*(1-min(1,abs(t-1)))+2*(1-min(1,abs(t-2)))+1*(1-min(1,abs(t-3)))+3*(1-min(1,abs(t-4)))+2*(1-min(1,abs(t-5)))+3*(1-min(1,abs(t-6)))))*pow((2*(1-min(1,abs(t)))+3*(1-min(1,abs(t-1)))+1*(1-min(1,abs(t-2)))+1*(1-min(1,abs(t-3)))+1*(1-min(1,abs(t-4)))+3*(1-min(1,abs(t-5)))+2*(1-min(1,abs(t-6)))),(2*(1-min(1,abs(t)))+3*(1-min(1,abs(t-1)))+1*(1-min(1,abs(t-2)))+1*(1-min(1,abs(t-3)))+1*(1-min(1,abs(t-4)))+3*(1-min(1,abs(t-5)))+2*(1-min(1,abs(t-6))))))*pow(sm*pow(10,se),((1*(1-min(1,abs(t)))+1*(1-min(1,abs(t-1)))+2*(1-min(1,abs(t-2)))+1*(1-min(1,abs(t-3)))+3*(1-min(1,abs(t-4)))+2*(1-min(1,abs(t-5)))+3*(1-min(1,abs(t-6))))+(2*(1-min(1,abs(t)))+3*(1-min(1,abs(t-1)))+1*(1-min(1,abs(t-2)))+1*(1-min(1,abs(t-3)))+1*(1-min(1,abs(t-4)))+3*(1-min(1,abs(t-5)))+2*(1-min(1,abs(t-6)))))))-1",
+   "prompt": "Un sale poco solubile ha cationi e anioni nel rapporto \\({{(1*(1-min(1,abs(t)))+1*(1-min(1,abs(t-1)))+2*(1-min(1,abs(t-2)))+1*(1-min(1,abs(t-3)))+3*(1-min(1,abs(t-4)))+2*(1-min(1,abs(t-5)))+3*(1-min(1,abs(t-6))))}}:{{(2*(1-min(1,abs(t)))+3*(1-min(1,abs(t-1)))+1*(1-min(1,abs(t-2)))+1*(1-min(1,abs(t-3)))+1*(1-min(1,abs(t-4)))+3*(1-min(1,abs(t-5)))+2*(1-min(1,abs(t-6))))}}\\) e solubilità molare \\(s={{sm}}\\cdot10^{{{se}}}\\ \\mathrm{mol/L}\\). Quanto vale il suo prodotto di solubilità?",
+   "explanation": "Ogni ione ha concentrazione pari a \\(s\\) per il suo coefficiente nella formula, {{(1*(1-min(1,abs(t)))+1*(1-min(1,abs(t-1)))+2*(1-min(1,abs(t-2)))+1*(1-min(1,abs(t-3)))+3*(1-min(1,abs(t-4)))+2*(1-min(1,abs(t-5)))+3*(1-min(1,abs(t-6))))}} e {{(2*(1-min(1,abs(t)))+3*(1-min(1,abs(t-1)))+1*(1-min(1,abs(t-2)))+1*(1-min(1,abs(t-3)))+1*(1-min(1,abs(t-4)))+3*(1-min(1,abs(t-5)))+2*(1-min(1,abs(t-6))))}}: il prodotto di solubilità vale \\({{(pow((1*(1-min(1,abs(t)))+1*(1-min(1,abs(t-1)))+2*(1-min(1,abs(t-2)))+1*(1-min(1,abs(t-3)))+3*(1-min(1,abs(t-4)))+2*(1-min(1,abs(t-5)))+3*(1-min(1,abs(t-6)))),(1*(1-min(1,abs(t)))+1*(1-min(1,abs(t-1)))+2*(1-min(1,abs(t-2)))+1*(1-min(1,abs(t-3)))+3*(1-min(1,abs(t-4)))+2*(1-min(1,abs(t-5)))+3*(1-min(1,abs(t-6)))))*pow((2*(1-min(1,abs(t)))+3*(1-min(1,abs(t-1)))+1*(1-min(1,abs(t-2)))+1*(1-min(1,abs(t-3)))+1*(1-min(1,abs(t-4)))+3*(1-min(1,abs(t-5)))+2*(1-min(1,abs(t-6)))),(2*(1-min(1,abs(t)))+3*(1-min(1,abs(t-1)))+1*(1-min(1,abs(t-2)))+1*(1-min(1,abs(t-3)))+1*(1-min(1,abs(t-4)))+3*(1-min(1,abs(t-5)))+2*(1-min(1,abs(t-6))))))}}\\,s^{{{((1*(1-min(1,abs(t)))+1*(1-min(1,abs(t-1)))+2*(1-min(1,abs(t-2)))+1*(1-min(1,abs(t-3)))+3*(1-min(1,abs(t-4)))+2*(1-min(1,abs(t-5)))+3*(1-min(1,abs(t-6))))+(2*(1-min(1,abs(t)))+3*(1-min(1,abs(t-1)))+1*(1-min(1,abs(t-2)))+1*(1-min(1,abs(t-3)))+1*(1-min(1,abs(t-4)))+3*(1-min(1,abs(t-5)))+2*(1-min(1,abs(t-6)))))}}}\\simeq{{risposta/pow(10,floor(log10(risposta)))|2}}\\cdot10^{{{floor(log10(risposta))}}}\\).",
+   "format": "\\({{valore/pow(10,floor(log10(valore)))|2}}\\cdot10^{{{floor(log10(valore))}}}\\)",
+   "distractors": [
+    {
+     "value": "pow(sm*pow(10,se),((1*(1-min(1,abs(t)))+1*(1-min(1,abs(t-1)))+2*(1-min(1,abs(t-2)))+1*(1-min(1,abs(t-3)))+3*(1-min(1,abs(t-4)))+2*(1-min(1,abs(t-5)))+3*(1-min(1,abs(t-6))))+(2*(1-min(1,abs(t)))+3*(1-min(1,abs(t-1)))+1*(1-min(1,abs(t-2)))+1*(1-min(1,abs(t-3)))+1*(1-min(1,abs(t-4)))+3*(1-min(1,abs(t-5)))+2*(1-min(1,abs(t-6))))))",
+     "why": "Ogni concentrazione porta il suo coefficiente: \\([\\mathrm M]\\) e \\([\\mathrm X]\\) sono multipli di \\(s\\)."
+    },
+    {
+     "value": "pow(sm*pow(10,se),2)",
+     "why": "Gli esponenti sono i coefficienti della formula, uno per ciascuno ione."
+    },
+    {
+     "value": "(1*(1-min(1,abs(t)))+1*(1-min(1,abs(t-1)))+2*(1-min(1,abs(t-2)))+1*(1-min(1,abs(t-3)))+3*(1-min(1,abs(t-4)))+2*(1-min(1,abs(t-5)))+3*(1-min(1,abs(t-6))))*(2*(1-min(1,abs(t)))+3*(1-min(1,abs(t-1)))+1*(1-min(1,abs(t-2)))+1*(1-min(1,abs(t-3)))+1*(1-min(1,abs(t-4)))+3*(1-min(1,abs(t-5)))+2*(1-min(1,abs(t-6))))*pow(sm*pow(10,se),((1*(1-min(1,abs(t)))+1*(1-min(1,abs(t-1)))+2*(1-min(1,abs(t-2)))+1*(1-min(1,abs(t-3)))+3*(1-min(1,abs(t-4)))+2*(1-min(1,abs(t-5)))+3*(1-min(1,abs(t-6))))+(2*(1-min(1,abs(t)))+3*(1-min(1,abs(t-1)))+1*(1-min(1,abs(t-2)))+1*(1-min(1,abs(t-3)))+1*(1-min(1,abs(t-4)))+3*(1-min(1,abs(t-5)))+2*(1-min(1,abs(t-6))))))",
+     "why": "I coefficienti vanno elevati agli stessi esponenti delle concentrazioni."
+    },
+    {
+     "value": "(pow((1*(1-min(1,abs(t)))+1*(1-min(1,abs(t-1)))+2*(1-min(1,abs(t-2)))+1*(1-min(1,abs(t-3)))+3*(1-min(1,abs(t-4)))+2*(1-min(1,abs(t-5)))+3*(1-min(1,abs(t-6)))),(1*(1-min(1,abs(t)))+1*(1-min(1,abs(t-1)))+2*(1-min(1,abs(t-2)))+1*(1-min(1,abs(t-3)))+3*(1-min(1,abs(t-4)))+2*(1-min(1,abs(t-5)))+3*(1-min(1,abs(t-6)))))*pow((2*(1-min(1,abs(t)))+3*(1-min(1,abs(t-1)))+1*(1-min(1,abs(t-2)))+1*(1-min(1,abs(t-3)))+1*(1-min(1,abs(t-4)))+3*(1-min(1,abs(t-5)))+2*(1-min(1,abs(t-6)))),(2*(1-min(1,abs(t)))+3*(1-min(1,abs(t-1)))+1*(1-min(1,abs(t-2)))+1*(1-min(1,abs(t-3)))+1*(1-min(1,abs(t-4)))+3*(1-min(1,abs(t-5)))+2*(1-min(1,abs(t-6))))))*pow(sm*pow(10,se),((1*(1-min(1,abs(t)))+1*(1-min(1,abs(t-1)))+2*(1-min(1,abs(t-2)))+1*(1-min(1,abs(t-3)))+3*(1-min(1,abs(t-4)))+2*(1-min(1,abs(t-5)))+3*(1-min(1,abs(t-6))))+(2*(1-min(1,abs(t)))+3*(1-min(1,abs(t-1)))+1*(1-min(1,abs(t-2)))+1*(1-min(1,abs(t-3)))+1*(1-min(1,abs(t-4)))+3*(1-min(1,abs(t-5)))+2*(1-min(1,abs(t-6)))))-1)",
+     "why": "Le concentrazioni danno in tutto \\(s\\) elevato alla somma dei coefficienti."
+    }
+   ]
+  },
+  {
+   "id": "pc13-s-da-ksp",
+   "topic": "solubilità molare",
+   "concepts": [
+    "solubilità molare"
+   ],
+   "difficulty": "media",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "t",
+     "from": 0,
+     "to": 6
+    },
+    {
+     "name": "km",
+     "values": [
+      1.0,
+      1.2,
+      1.5,
+      1.8,
+      2.0,
+      2.5,
+      3.0,
+      3.5,
+      4.0,
+      5.0,
+      6.0,
+      7.5,
+      8.0,
+      9.0
+     ]
+    },
+    {
+     "name": "ke",
+     "from": -18,
+     "to": -6
+    }
+   ],
+   "guards": [
+    "abs((1*(1-min(1,abs(t)))+1*(1-min(1,abs(t-1)))+2*(1-min(1,abs(t-2)))+1*(1-min(1,abs(t-3)))+3*(1-min(1,abs(t-4)))+2*(1-min(1,abs(t-5)))+3*(1-min(1,abs(t-6))))*(2*(1-min(1,abs(t)))+3*(1-min(1,abs(t-1)))+1*(1-min(1,abs(t-2)))+1*(1-min(1,abs(t-3)))+1*(1-min(1,abs(t-4)))+3*(1-min(1,abs(t-5)))+2*(1-min(1,abs(t-6))))-1)"
+   ],
+   "answer": "pow(km*pow(10,ke)/(pow((1*(1-min(1,abs(t)))+1*(1-min(1,abs(t-1)))+2*(1-min(1,abs(t-2)))+1*(1-min(1,abs(t-3)))+3*(1-min(1,abs(t-4)))+2*(1-min(1,abs(t-5)))+3*(1-min(1,abs(t-6)))),(1*(1-min(1,abs(t)))+1*(1-min(1,abs(t-1)))+2*(1-min(1,abs(t-2)))+1*(1-min(1,abs(t-3)))+3*(1-min(1,abs(t-4)))+2*(1-min(1,abs(t-5)))+3*(1-min(1,abs(t-6)))))*pow((2*(1-min(1,abs(t)))+3*(1-min(1,abs(t-1)))+1*(1-min(1,abs(t-2)))+1*(1-min(1,abs(t-3)))+1*(1-min(1,abs(t-4)))+3*(1-min(1,abs(t-5)))+2*(1-min(1,abs(t-6)))),(2*(1-min(1,abs(t)))+3*(1-min(1,abs(t-1)))+1*(1-min(1,abs(t-2)))+1*(1-min(1,abs(t-3)))+1*(1-min(1,abs(t-4)))+3*(1-min(1,abs(t-5)))+2*(1-min(1,abs(t-6)))))),1/((1*(1-min(1,abs(t)))+1*(1-min(1,abs(t-1)))+2*(1-min(1,abs(t-2)))+1*(1-min(1,abs(t-3)))+3*(1-min(1,abs(t-4)))+2*(1-min(1,abs(t-5)))+3*(1-min(1,abs(t-6))))+(2*(1-min(1,abs(t)))+3*(1-min(1,abs(t-1)))+1*(1-min(1,abs(t-2)))+1*(1-min(1,abs(t-3)))+1*(1-min(1,abs(t-4)))+3*(1-min(1,abs(t-5)))+2*(1-min(1,abs(t-6))))))",
+   "check": "pow(risposta,((1*(1-min(1,abs(t)))+1*(1-min(1,abs(t-1)))+2*(1-min(1,abs(t-2)))+1*(1-min(1,abs(t-3)))+3*(1-min(1,abs(t-4)))+2*(1-min(1,abs(t-5)))+3*(1-min(1,abs(t-6))))+(2*(1-min(1,abs(t)))+3*(1-min(1,abs(t-1)))+1*(1-min(1,abs(t-2)))+1*(1-min(1,abs(t-3)))+1*(1-min(1,abs(t-4)))+3*(1-min(1,abs(t-5)))+2*(1-min(1,abs(t-6))))))*(pow((1*(1-min(1,abs(t)))+1*(1-min(1,abs(t-1)))+2*(1-min(1,abs(t-2)))+1*(1-min(1,abs(t-3)))+3*(1-min(1,abs(t-4)))+2*(1-min(1,abs(t-5)))+3*(1-min(1,abs(t-6)))),(1*(1-min(1,abs(t)))+1*(1-min(1,abs(t-1)))+2*(1-min(1,abs(t-2)))+1*(1-min(1,abs(t-3)))+3*(1-min(1,abs(t-4)))+2*(1-min(1,abs(t-5)))+3*(1-min(1,abs(t-6)))))*pow((2*(1-min(1,abs(t)))+3*(1-min(1,abs(t-1)))+1*(1-min(1,abs(t-2)))+1*(1-min(1,abs(t-3)))+1*(1-min(1,abs(t-4)))+3*(1-min(1,abs(t-5)))+2*(1-min(1,abs(t-6)))),(2*(1-min(1,abs(t)))+3*(1-min(1,abs(t-1)))+1*(1-min(1,abs(t-2)))+1*(1-min(1,abs(t-3)))+1*(1-min(1,abs(t-4)))+3*(1-min(1,abs(t-5)))+2*(1-min(1,abs(t-6))))))/(km*pow(10,ke))-1",
+   "prompt": "Un sale poco solubile ha cationi e anioni nel rapporto \\({{(1*(1-min(1,abs(t)))+1*(1-min(1,abs(t-1)))+2*(1-min(1,abs(t-2)))+1*(1-min(1,abs(t-3)))+3*(1-min(1,abs(t-4)))+2*(1-min(1,abs(t-5)))+3*(1-min(1,abs(t-6))))}}:{{(2*(1-min(1,abs(t)))+3*(1-min(1,abs(t-1)))+1*(1-min(1,abs(t-2)))+1*(1-min(1,abs(t-3)))+1*(1-min(1,abs(t-4)))+3*(1-min(1,abs(t-5)))+2*(1-min(1,abs(t-6))))}}\\) e \\(K_\\mathrm{sp}={{km}}\\cdot10^{{{ke}}}\\). Quanto vale la sua solubilità molare in acqua pura?",
+   "explanation": "Ogni ione ha concentrazione pari a \\(s\\) per il suo coefficiente nella formula, {{(1*(1-min(1,abs(t)))+1*(1-min(1,abs(t-1)))+2*(1-min(1,abs(t-2)))+1*(1-min(1,abs(t-3)))+3*(1-min(1,abs(t-4)))+2*(1-min(1,abs(t-5)))+3*(1-min(1,abs(t-6))))}} e {{(2*(1-min(1,abs(t)))+3*(1-min(1,abs(t-1)))+1*(1-min(1,abs(t-2)))+1*(1-min(1,abs(t-3)))+1*(1-min(1,abs(t-4)))+3*(1-min(1,abs(t-5)))+2*(1-min(1,abs(t-6))))}}: \\(K_\\mathrm{sp}={{(pow((1*(1-min(1,abs(t)))+1*(1-min(1,abs(t-1)))+2*(1-min(1,abs(t-2)))+1*(1-min(1,abs(t-3)))+3*(1-min(1,abs(t-4)))+2*(1-min(1,abs(t-5)))+3*(1-min(1,abs(t-6)))),(1*(1-min(1,abs(t)))+1*(1-min(1,abs(t-1)))+2*(1-min(1,abs(t-2)))+1*(1-min(1,abs(t-3)))+3*(1-min(1,abs(t-4)))+2*(1-min(1,abs(t-5)))+3*(1-min(1,abs(t-6)))))*pow((2*(1-min(1,abs(t)))+3*(1-min(1,abs(t-1)))+1*(1-min(1,abs(t-2)))+1*(1-min(1,abs(t-3)))+1*(1-min(1,abs(t-4)))+3*(1-min(1,abs(t-5)))+2*(1-min(1,abs(t-6)))),(2*(1-min(1,abs(t)))+3*(1-min(1,abs(t-1)))+1*(1-min(1,abs(t-2)))+1*(1-min(1,abs(t-3)))+1*(1-min(1,abs(t-4)))+3*(1-min(1,abs(t-5)))+2*(1-min(1,abs(t-6))))))}}\\,s^{{{((1*(1-min(1,abs(t)))+1*(1-min(1,abs(t-1)))+2*(1-min(1,abs(t-2)))+1*(1-min(1,abs(t-3)))+3*(1-min(1,abs(t-4)))+2*(1-min(1,abs(t-5)))+3*(1-min(1,abs(t-6))))+(2*(1-min(1,abs(t)))+3*(1-min(1,abs(t-1)))+1*(1-min(1,abs(t-2)))+1*(1-min(1,abs(t-3)))+1*(1-min(1,abs(t-4)))+3*(1-min(1,abs(t-5)))+2*(1-min(1,abs(t-6)))))}}}\\), e quindi \\(s\\simeq{{risposta/pow(10,floor(log10(risposta)))|2}}\\cdot10^{{{floor(log10(risposta))}}}\\ \\mathrm{mol/L}\\).",
+   "format": "\\({{valore/pow(10,floor(log10(valore)))|2}}\\cdot10^{{{floor(log10(valore))}}}\\ \\mathrm{mol/L}\\)",
+   "distractors": [
+    {
+     "value": "sqrt(km*pow(10,ke))",
+     "why": "La radice quadrata vale per i sali del tipo MX."
+    },
+    {
+     "value": "pow(km*pow(10,ke),1/((1*(1-min(1,abs(t)))+1*(1-min(1,abs(t-1)))+2*(1-min(1,abs(t-2)))+1*(1-min(1,abs(t-3)))+3*(1-min(1,abs(t-4)))+2*(1-min(1,abs(t-5)))+3*(1-min(1,abs(t-6))))+(2*(1-min(1,abs(t)))+3*(1-min(1,abs(t-1)))+1*(1-min(1,abs(t-2)))+1*(1-min(1,abs(t-3)))+1*(1-min(1,abs(t-4)))+3*(1-min(1,abs(t-5)))+2*(1-min(1,abs(t-6))))))",
+     "why": "Le concentrazioni sono multipli di \\(s\\), e i coefficienti entrano nel calcolo."
+    },
+    {
+     "value": "km*pow(10,ke)/(pow((1*(1-min(1,abs(t)))+1*(1-min(1,abs(t-1)))+2*(1-min(1,abs(t-2)))+1*(1-min(1,abs(t-3)))+3*(1-min(1,abs(t-4)))+2*(1-min(1,abs(t-5)))+3*(1-min(1,abs(t-6)))),(1*(1-min(1,abs(t)))+1*(1-min(1,abs(t-1)))+2*(1-min(1,abs(t-2)))+1*(1-min(1,abs(t-3)))+3*(1-min(1,abs(t-4)))+2*(1-min(1,abs(t-5)))+3*(1-min(1,abs(t-6)))))*pow((2*(1-min(1,abs(t)))+3*(1-min(1,abs(t-1)))+1*(1-min(1,abs(t-2)))+1*(1-min(1,abs(t-3)))+1*(1-min(1,abs(t-4)))+3*(1-min(1,abs(t-5)))+2*(1-min(1,abs(t-6)))),(2*(1-min(1,abs(t)))+3*(1-min(1,abs(t-1)))+1*(1-min(1,abs(t-2)))+1*(1-min(1,abs(t-3)))+1*(1-min(1,abs(t-4)))+3*(1-min(1,abs(t-5)))+2*(1-min(1,abs(t-6))))))",
+     "why": "Va estratta la radice di indice pari alla somma dei coefficienti."
+    },
+    {
+     "value": "pow(km*pow(10,ke)/(pow((1*(1-min(1,abs(t)))+1*(1-min(1,abs(t-1)))+2*(1-min(1,abs(t-2)))+1*(1-min(1,abs(t-3)))+3*(1-min(1,abs(t-4)))+2*(1-min(1,abs(t-5)))+3*(1-min(1,abs(t-6)))),(1*(1-min(1,abs(t)))+1*(1-min(1,abs(t-1)))+2*(1-min(1,abs(t-2)))+1*(1-min(1,abs(t-3)))+3*(1-min(1,abs(t-4)))+2*(1-min(1,abs(t-5)))+3*(1-min(1,abs(t-6)))))*pow((2*(1-min(1,abs(t)))+3*(1-min(1,abs(t-1)))+1*(1-min(1,abs(t-2)))+1*(1-min(1,abs(t-3)))+1*(1-min(1,abs(t-4)))+3*(1-min(1,abs(t-5)))+2*(1-min(1,abs(t-6)))),(2*(1-min(1,abs(t)))+3*(1-min(1,abs(t-1)))+1*(1-min(1,abs(t-2)))+1*(1-min(1,abs(t-3)))+1*(1-min(1,abs(t-4)))+3*(1-min(1,abs(t-5)))+2*(1-min(1,abs(t-6)))))),1/((1*(1-min(1,abs(t)))+1*(1-min(1,abs(t-1)))+2*(1-min(1,abs(t-2)))+1*(1-min(1,abs(t-3)))+3*(1-min(1,abs(t-4)))+2*(1-min(1,abs(t-5)))+3*(1-min(1,abs(t-6))))+(2*(1-min(1,abs(t)))+3*(1-min(1,abs(t-1)))+1*(1-min(1,abs(t-2)))+1*(1-min(1,abs(t-3)))+1*(1-min(1,abs(t-4)))+3*(1-min(1,abs(t-5)))+2*(1-min(1,abs(t-6))))))*(1*(1-min(1,abs(t)))+1*(1-min(1,abs(t-1)))+2*(1-min(1,abs(t-2)))+1*(1-min(1,abs(t-3)))+3*(1-min(1,abs(t-4)))+2*(1-min(1,abs(t-5)))+3*(1-min(1,abs(t-6))))",
+     "why": "Quella è la concentrazione del catione."
+    }
+   ]
+  },
+  {
+   "id": "pc13-s-ab",
+   "topic": "solubilità molare",
+   "concepts": [
+    "solubilità molare"
+   ],
+   "difficulty": "base",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "km",
+     "values": [
+      1.0,
+      1.2,
+      1.5,
+      1.8,
+      2.0,
+      2.5,
+      3.0,
+      3.5,
+      4.0,
+      5.0,
+      6.0,
+      7.5,
+      8.0,
+      9.0
+     ]
+    },
+    {
+     "name": "ke",
+     "from": -17,
+     "to": -5
+    }
+   ],
+   "guards": [
+    "1-abs(ke-2*round(ke/2))"
+   ],
+   "answer": "sqrt(km*pow(10,ke))",
+   "check": "risposta*risposta/(km*pow(10,ke))-1",
+   "prompt": "Un sale del tipo MX ha \\(K_\\mathrm{sp}={{km}}\\cdot10^{{{ke}}}\\). Quanto vale la sua solubilità molare in acqua pura?",
+   "explanation": "Con \\([\\mathrm M]=[\\mathrm X]=s\\) si ha \\(K_\\mathrm{sp}=s^2\\), e \\(s=\\sqrt{K_\\mathrm{sp}}\\simeq{{risposta/pow(10,floor(log10(risposta)))|2}}\\cdot10^{{{floor(log10(risposta))}}}\\ \\mathrm{mol/L}\\).",
+   "format": "\\({{valore/pow(10,floor(log10(valore)))|2}}\\cdot10^{{{floor(log10(valore))}}}\\ \\mathrm{mol/L}\\)",
+   "distractors": [
+    {
+     "value": "km*pow(10,ke)/2",
+     "why": "La concentrazione è la radice quadrata del prodotto di solubilità."
+    },
+    {
+     "value": "km*pow(10,ke)",
+     "why": "Il prodotto di solubilità è il prodotto di due concentrazioni uguali a \\(s\\)."
+    },
+    {
+     "value": "sqrt(km*pow(10,ke)/4)",
+     "why": "Per un sale MX i due ioni hanno coefficiente uno."
+    },
+    {
+     "value": "pow(km*pow(10,ke),1/3)",
+     "why": "Due ioni per unità di formula danno una radice quadrata."
+    }
+   ]
+  },
+  {
+   "id": "pc13-confronto",
+   "topic": "confronto delle solubilità",
+   "concepts": [
+    "confronto delle solubilità"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "k1",
+     "values": [
+      1.0,
+      1.5,
+      1.8,
+      2.5,
+      4.0,
+      5.0,
+      8.0
+     ]
+    },
+    {
+     "name": "k2",
+     "values": [
+      1.0,
+      1.1,
+      2.0,
+      3.0,
+      5.0,
+      9.0
+     ]
+    }
+   ],
+   "guards": [
+    "abs(k1)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Il sale A, del tipo MX, ha \\(K_\\mathrm{sp}={{k1}}\\cdot10^{-10}\\); il sale B, del tipo \\(\\mathrm{M_2X}\\), ha \\(K_\\mathrm{sp}={{k2}}\\cdot10^{-12}\\). Quale è più solubile in acqua pura?",
+   "explanation": "Per sali di tipo diverso si confrontano le solubilità molari: \\(s_\\mathrm A=\\sqrt{K_\\mathrm{sp}}\\simeq{{sqrt(k1*1e-10)/pow(10,floor(log10(sqrt(k1*1e-10))))|2}}\\cdot10^{{{floor(log10(sqrt(k1*1e-10)))}}}\\) e \\(s_\\mathrm B=\\sqrt[3]{K_\\mathrm{sp}/4}\\simeq{{pow(k2*1e-12/4,1/3)/pow(10,floor(log10(pow(k2*1e-12/4,1/3))))|2}}\\cdot10^{{{floor(log10(pow(k2*1e-12/4,1/3)))}}}\\ \\mathrm{mol/L}\\): il sale B si scioglie di più.",
+   "choices": [
+    {
+     "text": "il sale B, anche se ha il prodotto di solubilità minore",
+     "correct": true
+    },
+    {
+     "text": "il sale A, perché ha il prodotto di solubilità maggiore",
+     "why": "Per sali di tipo diverso il confronto dei prodotti di solubilità inganna."
+    },
+    {
+     "text": "hanno la stessa solubilità molare",
+     "why": "Le solubilità molari calcolate sono diverse."
+    },
+    {
+     "text": "il sale A, perché libera meno ioni",
+     "why": "Conta la solubilità molare, calcolata con la formula di ciascun sale."
+    },
+    {
+     "text": "nessuno dei due si scioglie",
+     "why": "Nessun sale è del tutto insolubile."
+    }
+   ]
+  },
+  {
+   "id": "pc13-temperatura",
+   "topic": "prodotto di solubilità e temperatura",
+   "concepts": [
+    "prodotto di solubilità e temperatura"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "t1",
+     "from": 10,
+     "to": 30,
+     "step": 5
+    },
+    {
+     "name": "t2",
+     "from": 60,
+     "to": 95,
+     "step": 5
+    }
+   ],
+   "guards": [
+    "abs(t1)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "La dissoluzione del carbonato di calcio libera calore. Un’acqua dura passa da \\({{t1}}\\ ^\\circ\\mathrm{C}\\) a \\({{t2}}\\ ^\\circ\\mathrm{C}\\) in una caldaia. Che cosa accade?",
+   "explanation": "Se la dissoluzione libera calore, scaldando l’equilibrio si sposta verso il solido: il prodotto di solubilità diminuisce e il carbonato si deposita in incrostazioni.",
+   "choices": [
+    {
+     "text": "il carbonato diventa meno solubile e si deposita in incrostazioni",
+     "correct": true
+    },
+    {
+     "text": "il carbonato diventa più solubile, come quasi tutti i sali",
+     "why": "La regola vale per i sali la cui dissoluzione assorbe calore."
+    },
+    {
+     "text": "il prodotto di solubilità resta lo stesso, perché è una costante",
+     "why": "Le costanti di equilibrio cambiano con la temperatura."
+    },
+    {
+     "text": "il carbonato si decompone subito in ossido di calcio",
+     "why": "Quella reazione richiede temperature di centinaia di gradi."
+    },
+    {
+     "text": "l’acqua scioglie il carbonato depositato in precedenza",
+     "why": "A caldo la solubilità del carbonato diminuisce."
+    }
+   ]
+  },
+  {
+   "id": "pc13-ione-comune",
+   "topic": "effetto dello ione comune",
+   "concepts": [
+    "effetto dello ione comune"
+   ],
+   "difficulty": "media",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "km",
+     "values": [
+      1.0,
+      1.2,
+      1.5,
+      1.8,
+      2.0,
+      2.5,
+      3.0,
+      3.5,
+      4.0,
+      5.0,
+      6.0,
+      7.5,
+      8.0,
+      9.0
+     ]
+    },
+    {
+     "name": "ke",
+     "from": -16,
+     "to": -8
+    },
+    {
+     "name": "c",
+     "values": [
+      0.01,
+      0.02,
+      0.05,
+      0.1,
+      0.2,
+      0.5,
+      1.0
+     ]
+    }
+   ],
+   "guards": [
+    "abs(c)"
+   ],
+   "answer": "km*pow(10,ke)/c",
+   "check": "risposta*c/(km*pow(10,ke))-1",
+   "prompt": "Un sale MX ha \\(K_\\mathrm{sp}={{km}}\\cdot10^{{{ke}}}\\). Quanto vale la sua solubilità in una soluzione che contiene già \\({{c}}\\ \\mathrm M\\) dell’anione X?",
+   "explanation": "L’anione disciolto fissa \\([\\mathrm X]\\simeq{{c}}\\ \\mathrm M\\), e la solubilità è la concentrazione del catione: \\(s=K_\\mathrm{sp}/{{c}}\\simeq{{risposta/pow(10,floor(log10(risposta)))|2}}\\cdot10^{{{floor(log10(risposta))}}}\\ \\mathrm{mol/L}\\), molto meno che in acqua pura.",
+   "format": "\\({{valore/pow(10,floor(log10(valore)))|2}}\\cdot10^{{{floor(log10(valore))}}}\\ \\mathrm{mol/L}\\)",
+   "distractors": [
+    {
+     "value": "sqrt(km*pow(10,ke))",
+     "why": "Quella è la solubilità in acqua pura; lo ione comune la riduce."
+    },
+    {
+     "value": "km*pow(10,ke)*c",
+     "why": "Si divide per la concentrazione dello ione comune."
+    },
+    {
+     "value": "km*pow(10,ke)/(c*c)",
+     "why": "Lo ione comune compare con esponente uno nel prodotto di solubilità di MX."
+    },
+    {
+     "value": "sqrt(km*pow(10,ke)/c)",
+     "why": "Con \\([\\mathrm X]\\) fissato il prodotto di solubilità dà direttamente \\([\\mathrm M]\\)."
+    }
+   ]
+  },
+  {
+   "id": "pc13-ione-comune-2",
+   "topic": "effetto dello ione comune",
+   "concepts": [
+    "effetto dello ione comune"
+   ],
+   "difficulty": "alta",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "km",
+     "values": [
+      1.0,
+      1.2,
+      1.5,
+      1.8,
+      2.0,
+      2.5,
+      3.0,
+      3.5,
+      4.0,
+      5.0,
+      6.0,
+      7.5,
+      8.0,
+      9.0
+     ]
+    },
+    {
+     "name": "ke",
+     "from": -12,
+     "to": -8
+    },
+    {
+     "name": "c",
+     "values": [
+      0.01,
+      0.02,
+      0.05,
+      0.1,
+      0.2,
+      0.5
+     ]
+    }
+   ],
+   "guards": [
+    "abs(c)"
+   ],
+   "answer": "km*pow(10,ke)/(c*c)",
+   "check": "risposta*c*c/(km*pow(10,ke))-1",
+   "prompt": "Il fluoruro di calcio, \\(\\mathrm{CaF_2}\\), ha \\(K_\\mathrm{sp}={{km}}\\cdot10^{{{ke}}}\\). Quanto vale la sua solubilità in fluoruro di sodio \\({{c}}\\ \\mathrm M\\)?",
+   "explanation": "Il fluoruro disciolto fissa \\([\\mathrm{F^-}]\\simeq{{c}}\\ \\mathrm M\\), e \\(s=[\\mathrm{Ca^{2+}}]=K_\\mathrm{sp}/[\\mathrm{F^-}]^2\\simeq{{risposta/pow(10,floor(log10(risposta)))|2}}\\cdot10^{{{floor(log10(risposta))}}}\\ \\mathrm{mol/L}\\).",
+   "format": "\\({{valore/pow(10,floor(log10(valore)))|2}}\\cdot10^{{{floor(log10(valore))}}}\\ \\mathrm{mol/L}\\)",
+   "distractors": [
+    {
+     "value": "km*pow(10,ke)/c",
+     "why": "Il fluoruro entra al quadrato nel prodotto di solubilità."
+    },
+    {
+     "value": "pow(km*pow(10,ke)/4,1/3)",
+     "why": "Quella è la solubilità in acqua pura."
+    },
+    {
+     "value": "km*pow(10,ke)/(4*c*c)",
+     "why": "Il fluoruro è fissato dal sale di sodio: \\([\\mathrm{F^-}]={{c}}\\ \\mathrm M\\)."
+    },
+    {
+     "value": "km*pow(10,ke)/(2*c*c)",
+     "why": "Il fluoruro è fissato dal sale di sodio: \\([\\mathrm{F^-}]={{c}}\\ \\mathrm M\\)."
+    }
+   ]
+  },
+  {
+   "id": "pc13-quoziente",
+   "topic": "quoziente di reazione e precipitazione",
+   "concepts": [
+    "quoziente di reazione e precipitazione"
+   ],
+   "difficulty": "media",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "c1m",
+     "values": [
+      1.0,
+      2.0,
+      4.0,
+      5.0,
+      6.0,
+      8.0
+     ]
+    },
+    {
+     "name": "c1e",
+     "from": -6,
+     "to": -2
+    },
+    {
+     "name": "c2m",
+     "values": [
+      1.0,
+      2.0,
+      3.0,
+      5.0
+     ]
+    },
+    {
+     "name": "c2e",
+     "from": -6,
+     "to": -2
+    }
+   ],
+   "guards": [
+    "abs(c1m)"
+   ],
+   "answer": "c1m*pow(10,c1e)*c2m*pow(10,c2e)/4",
+   "check": "risposta*4/(c1m*pow(10,c1e)*c2m*pow(10,c2e))-1",
+   "prompt": "Si mescolano volumi uguali di nitrato d’argento \\({{c1m}}\\cdot10^{{{c1e}}}\\ \\mathrm M\\) e di cloruro di sodio \\({{c2m}}\\cdot10^{{{c2e}}}\\ \\mathrm M\\). Quanto vale il quoziente di reazione \\(Q=[\\mathrm{Ag^+}][\\mathrm{Cl^-}]\\) subito dopo il mescolamento?",
+   "explanation": "Il mescolamento raddoppia il volume e dimezza ciascuna concentrazione: \\(Q\\simeq{{risposta/pow(10,floor(log10(risposta)))|2}}\\cdot10^{{{floor(log10(risposta))}}}\\). Se supera il prodotto di solubilità, \\(1{,}77\\cdot10^{-10}\\), il cloruro d’argento precipita.",
+   "format": "\\({{valore/pow(10,floor(log10(valore)))|2}}\\cdot10^{{{floor(log10(valore))}}}\\)",
+   "distractors": [
+    {
+     "value": "c1m*pow(10,c1e)*c2m*pow(10,c2e)",
+     "why": "Il mescolamento dimezza le due concentrazioni."
+    },
+    {
+     "value": "c1m*pow(10,c1e)*c2m*pow(10,c2e)/2",
+     "why": "Si dimezzano entrambe le concentrazioni."
+    },
+    {
+     "value": "c1m*pow(10,c1e)*c2m*pow(10,c2e)*4",
+     "why": "Il mescolamento diluisce le soluzioni."
+    },
+    {
+     "value": "(c1m*pow(10,c1e)+c2m*pow(10,c2e))/2",
+     "why": "Il quoziente è il prodotto delle concentrazioni."
+    }
+   ]
+  },
+  {
+   "id": "pc13-frazionata",
+   "topic": "precipitazione frazionata",
+   "concepts": [
+    "precipitazione frazionata"
+   ],
+   "difficulty": "alta",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "km",
+     "values": [
+      1.0,
+      1.2,
+      1.5,
+      1.8,
+      2.0,
+      2.5,
+      3.0,
+      3.5,
+      4.0,
+      5.0,
+      6.0,
+      7.5,
+      8.0,
+      9.0
+     ]
+    },
+    {
+     "name": "ke",
+     "from": -17,
+     "to": -9
+    },
+    {
+     "name": "c",
+     "values": [
+      0.001,
+      0.005,
+      0.01,
+      0.02,
+      0.05,
+      0.1
+     ]
+    }
+   ],
+   "guards": [
+    "abs(c)"
+   ],
+   "answer": "km*pow(10,ke)/c",
+   "check": "risposta*c/(km*pow(10,ke))-1",
+   "prompt": "Una soluzione contiene \\({{c}}\\ \\mathrm M\\) di un anione X, che con l’argento forma il sale AgX con \\(K_\\mathrm{sp}={{km}}\\cdot10^{{{ke}}}\\). A quale concentrazione di ione argento comincia la precipitazione?",
+   "explanation": "Il sale comincia a precipitare quando \\([\\mathrm{Ag^+}][\\mathrm X]\\) raggiunge il prodotto di solubilità: \\([\\mathrm{Ag^+}]=K_\\mathrm{sp}/{{c}}\\simeq{{risposta/pow(10,floor(log10(risposta)))|2}}\\cdot10^{{{floor(log10(risposta))}}}\\ \\mathrm M\\). Precipita per primo il sale che richiede meno argento.",
+   "format": "\\({{valore/pow(10,floor(log10(valore)))|2}}\\cdot10^{{{floor(log10(valore))}}}\\ \\mathrm{M}\\)",
+   "distractors": [
+    {
+     "value": "sqrt(km*pow(10,ke))",
+     "why": "Quella è la concentrazione in una soluzione satura del solo sale."
+    },
+    {
+     "value": "km*pow(10,ke)*c",
+     "why": "Si divide il prodotto di solubilità per la concentrazione dell’anione."
+    },
+    {
+     "value": "sqrt(km*pow(10,ke)/c)",
+     "why": "Per un sale AgX l’argento entra con esponente uno."
+    },
+    {
+     "value": "c/(km*pow(10,ke))",
+     "why": "Il rapporto è rovesciato."
+    }
+   ]
+  },
+  {
+   "id": "pc13-acidi",
+   "topic": "solubilità e acidità",
+   "concepts": [
+    "solubilità e acidità"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "pH",
+     "from": 1,
+     "to": 4
+    },
+    {
+     "name": "ctx",
+     "from": 1,
+     "to": 6
+    }
+   ],
+   "guards": [
+    "abs(pH)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un campione di idrossido di magnesio, poco solubile, viene messo in una soluzione a pH \\({{pH}}\\) (esempio \\({{ctx}}\\)). Che cosa accade?",
+   "explanation": "Gli ioni idrogeno sottraggono gli ioni idrossido all’equilibrio di solubilità, formando acqua: altro solido si scioglie. Per questo gli antiacidi a base di idrossido di magnesio sciolgono nello stomaco.",
+   "choices": [
+    {
+     "text": "si scioglie, perché l’acido sottrae gli ioni idrossido",
+     "correct": true
+    },
+    {
+     "text": "resta indisciolto, perché il prodotto di solubilità è piccolo",
+     "why": "L’acido sposta l’equilibrio sottraendo un prodotto."
+    },
+    {
+     "text": "precipita di più, per l’effetto dello ione comune",
+     "why": "Lo ione idrogeno non è comune all’idrossido di magnesio."
+    },
+    {
+     "text": "si scioglie soltanto in ambiente basico",
+     "why": "In ambiente basico gli ioni idrossido in più ne riducono la solubilità."
+    },
+    {
+     "text": "si trasforma in magnesio metallico",
+     "why": "La reazione con l’acido dà ioni magnesio e acqua."
+    }
+   ]
+  },
+  {
+   "id": "pc13-complessi",
+   "topic": "ioni complessi",
+   "concepts": [
+    "ioni complessi"
+   ],
+   "difficulty": "alta",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "km",
+     "values": [
+      1.0,
+      1.5,
+      1.8,
+      2.5,
+      5.0,
+      8.0
+     ]
+    },
+    {
+     "name": "ke",
+     "from": -13,
+     "to": -9
+    },
+    {
+     "name": "fm",
+     "values": [
+      1.0,
+      1.6,
+      2.0,
+      5.0
+     ]
+    },
+    {
+     "name": "fe",
+     "from": 5,
+     "to": 9
+    }
+   ],
+   "guards": [
+    "abs(km)"
+   ],
+   "answer": "km*pow(10,ke)*fm*pow(10,fe)",
+   "check": "risposta/(km*pow(10,ke)*fm*pow(10,fe))-1",
+   "prompt": "Un sale d’argento poco solubile ha \\(K_\\mathrm{sp}={{km}}\\cdot10^{{{ke}}}\\), e lo ione argento forma con l’ammoniaca un complesso con costante di formazione \\(K_\\mathrm f={{fm}}\\cdot10^{{{fe}}}\\). Quanto vale la costante dell’equilibrio complessivo di dissoluzione in ammoniaca?",
+   "explanation": "Sommando le due reazioni le costanti si moltiplicano: \\(K=K_\\mathrm{sp}K_\\mathrm f\\simeq{{risposta/pow(10,floor(log10(risposta)))|2}}\\cdot10^{{{floor(log10(risposta))}}}\\). Il complesso sottrae ioni argento all’equilibrio di solubilità, e altro sale si scioglie.",
+   "format": "\\({{valore/pow(10,floor(log10(valore)))|2}}\\cdot10^{{{floor(log10(valore))}}}\\)",
+   "distractors": [
+    {
+     "value": "km*pow(10,ke)/(fm*pow(10,fe))",
+     "why": "Le reazioni si sommano: le costanti si moltiplicano."
+    },
+    {
+     "value": "fm*pow(10,fe)/(km*pow(10,ke))",
+     "why": "Le reazioni si sommano: le costanti si moltiplicano."
+    },
+    {
+     "value": "km*pow(10,ke)",
+     "why": "Quella è la sola costante di solubilità."
+    },
+    {
+     "value": "fm*pow(10,fe)",
+     "why": "Quella è la sola costante di formazione."
+    }
+   ]
+  },
+  {
+   "id": "pc13-analisi",
+   "topic": "analisi qualitativa dei cationi",
+   "concepts": [
+    "analisi qualitativa dei cationi"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "V",
+     "from": 1,
+     "to": 10
+    },
+    {
+     "name": "c",
+     "from": 1,
+     "to": 6
+    }
+   ],
+   "guards": [
+    "abs(V)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "A una soluzione incognita si aggiungono \\({{V}}\\ \\mathrm{mL}\\) di acido cloridrico \\({{c}}\\ \\mathrm M\\), e si forma un precipitato bianco. Quali cationi possono esserne la causa?",
+   "explanation": "L’acido cloridrico fa precipitare i soli cloruri poco solubili: quelli di argento, piombo e mercurio(I). È il primo gruppo dell’analisi qualitativa.",
+   "choices": [
+    {
+     "text": "argento, piombo o mercurio(I)",
+     "correct": true
+    },
+    {
+     "text": "sodio o potassio",
+     "why": "I cloruri dei metalli alcalini sono solubili."
+    },
+    {
+     "text": "bario o calcio",
+     "why": "I loro cloruri sono solubili; precipitano come solfati o carbonati."
+    },
+    {
+     "text": "ammonio",
+     "why": "I sali di ammonio sono solubili."
+    },
+    {
+     "text": "qualunque catione, perché tutti i cloruri sono poco solubili",
+     "why": "La maggior parte dei cloruri è solubile."
+    }
+   ]
+  },
+  {
+   "id": "pc13-coppie-ioniche",
+   "topic": "coppie ioniche e attività",
+   "concepts": [
+    "coppie ioniche e attività"
+   ],
+   "difficulty": "alta",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "sc",
+     "from": 4,
+     "to": 9
+    },
+    {
+     "name": "ctx",
+     "from": 1,
+     "to": 4
+    }
+   ],
+   "guards": [
+    "abs(sc)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Per il solfato di calcio la solubilità calcolata dal prodotto di solubilità vale circa \\({{sc}}\\cdot10^{-3}\\ \\mathrm{mol/L}\\), mentre quella misurata è quasi doppia (esempio \\({{ctx}}\\)). Quale fenomeno spiega la differenza?",
+   "explanation": "Una parte degli ioni disciolti resta associata in coppie neutre, che contano nella solubilità misurata ma non nel prodotto di solubilità; inoltre le attrazioni fra ioni riducono le attività rispetto alle concentrazioni.",
+   "avanzato": true,
+   "choices": [
+    {
+     "text": "una parte del sale disciolto forma coppie ioniche neutre",
+     "correct": true
+    },
+    {
+     "text": "il prodotto di solubilità del solfato di calcio cresce sciogliendolo",
+     "why": "Il prodotto di solubilità è una costante a temperatura fissata."
+    },
+    {
+     "text": "l’effetto dello ione comune",
+     "why": "In acqua pura non c’è alcuno ione comune aggiunto."
+    },
+    {
+     "text": "l’evaporazione dell’acqua durante la misura",
+     "why": "Il fenomeno riguarda gli ioni in soluzione."
+    },
+    {
+     "text": "la precipitazione frazionata",
+     "why": "Nella soluzione c’è un solo sale."
+    }
+   ]
+  },
+  {
+   "id": "pc13-ordini",
+   "topic": "ordini di grandezza",
+   "concepts": [
+    "ordini di grandezza",
+    "solubilità molare"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "km",
+     "values": [
+      1.0,
+      1.2,
+      1.5,
+      1.8,
+      2.0,
+      2.5,
+      3.0,
+      3.5,
+      4.0,
+      5.0,
+      6.0,
+      7.5,
+      8.0,
+      9.0
+     ]
+    },
+    {
+     "name": "ke",
+     "from": -17,
+     "to": -5
+    }
+   ],
+   "guards": [
+    "abs(km)"
+   ],
+   "answer": "floor(log10(sqrt(km*pow(10,ke))*6.02e23))",
+   "check": "risposta-floor(log10(sqrt(km*pow(10,ke))*6.02e23))",
+   "prompt": "Un sale MX ha \\(K_\\mathrm{sp}={{km}}\\cdot10^{{{ke}}}\\). Qual è l’ordine di grandezza del numero di cationi disciolti in un litro della sua soluzione satura?",
+   "explanation": "La solubilità è \\(\\sqrt{K_\\mathrm{sp}}\\) moli al litro; per la costante di Avogadro dà circa \\(10^{{{risposta}}}\\) cationi.",
+   "format": "\\(10^{{{valore}}}\\)",
+   "distractors": [
+    {
+     "value": "floor(log10(sqrt(km*pow(10,ke))*6.02e23))+1",
+     "why": "Il conto va rifatto con la radice del prodotto di solubilità."
+    },
+    {
+     "value": "floor(log10(km*pow(10,ke)*6.02e23))",
+     "why": "La solubilità è la radice quadrata del prodotto di solubilità."
+    },
+    {
+     "value": "floor(log10(sqrt(km*pow(10,ke))))",
+     "why": "Quella è la solubilità in moli al litro."
+    },
+    {
+     "value": "floor(log10(sqrt(km*pow(10,ke))*6.02e23))-1",
+     "why": "Il conto va rifatto con la radice del prodotto di solubilità."
+    }
+   ]
+  }
+ ]
+}

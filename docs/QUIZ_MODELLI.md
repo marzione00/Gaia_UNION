@@ -4,7 +4,7 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 1304 su 77 unità delle 125 con moduli, per una riserva di 9.481.249 quesiti concreti. I concetti coperti sono 1293 dei 1293 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 1321 su 78 unità delle 125 con moduli, per una riserva di 9.484.030 quesiti concreti. I concetti coperti sono 1307 dei 1307 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
@@ -20,6 +20,7 @@ Finora i modelli sono 1304 su 77 unità delle 125 con moduli, per una riserva di
 | chemistry-10 | 19 | 87.086 | 16 | 16 | nessuno |
 | chemistry-11 | 22 | 7677 | 16 | 16 | nessuno |
 | chemistry-12 | 20 | 70.669 | 15 | 15 | nessuno |
+| chemistry-13 | 17 | 2781 | 14 | 14 | nessuno |
 | math-a | 18 | 65.328 | 19 | 19 | nessuno |
 | math-b | 17 | 58.385 | 19 | 19 | nessuno |
 | math-c01 | 18 | 52.215 | 21 | 21 | nessuno |
@@ -406,6 +407,30 @@ Difficoltà: 9 base, 9 media, 4 alta.
 | `pc12-ordini` | ordini di grandezza | media | 100 | 100 | ordini di grandezza; diluizione |
 
 Difficoltà: 10 base, 9 media, 1 alta.
+
+## chemistry-13
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pc13-regole-solfato` | regole di solubilità | base | 70 | 29 | regole di solubilità |
+| `pc13-regole-cloruro` | regole di solubilità | base | 70 | 29 | regole di solubilità; analisi qualitativa dei cationi |
+| `pc13-equilibrio` | equilibrio di solubilità | base | 70 | 190 | equilibrio di solubilità |
+| `pc13-ksp-da-s` | prodotto di solubilità | media | 120 | 120 | prodotto di solubilità |
+| `pc13-s-da-ksp` | solubilità molare | media | 120 | 724 | solubilità molare |
+| `pc13-s-ab` | solubilità molare | base | 90 | 28 | solubilità molare |
+| `pc13-confronto` | confronto delle solubilità | media | 100 | 42 | confronto delle solubilità |
+| `pc13-temperatura` | prodotto di solubilità e temperatura | base | 70 | 40 | prodotto di solubilità e temperatura |
+| `pc13-ione-comune` | effetto dello ione comune | media | 110 | 260 | effetto dello ione comune |
+| `pc13-ione-comune-2` | effetto dello ione comune | alta | 120 | 265 | effetto dello ione comune |
+| `pc13-quoziente` | quoziente di reazione e precipitazione | media | 110 | 437 | quoziente di reazione e precipitazione |
+| `pc13-frazionata` | precipitazione frazionata | alta | 120 | 238 | precipitazione frazionata |
+| `pc13-acidi` | solubilità e acidità | base | 70 | 24 | solubilità e acidità |
+| `pc13-complessi` | ioni complessi | alta | 110 | 89 | ioni complessi |
+| `pc13-analisi` | analisi qualitativa dei cationi | base | 70 | 60 | analisi qualitativa dei cationi |
+| `pc13-coppie-ioniche` | coppie ioniche e attività | alta | 90 | 24 | coppie ioniche e attività |
+| `pc13-ordini` | ordini di grandezza | media | 100 | 182 | ordini di grandezza; solubilità molare |
+
+Difficoltà: 7 base, 6 media, 4 alta.
 
 ## math-a
 
