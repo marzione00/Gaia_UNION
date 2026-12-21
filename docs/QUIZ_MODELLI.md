@@ -4,10 +4,11 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 1564 su 90 unità delle 125 con moduli, per una riserva di 10.814.635 quesiti concreti. I concetti coperti sono 1541 dei 1541 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 1590 su 91 unità delle 125 con moduli, per una riserva di 10.821.958 quesiti concreti. I concetti coperti sono 1566 dei 1566 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
+| biology-01 | 26 | 7323 | 25 | 25 | nessuno |
 | chemistry-01 | 17 | 3893 | 20 | 20 | nessuno |
 | chemistry-02 | 22 | 39.776 | 20 | 20 | nessuno |
 | chemistry-03 | 18 | 1776 | 18 | 18 | nessuno |
@@ -98,6 +99,39 @@ Finora i modelli sono 1564 su 90 unità delle 125 con moduli, per una riserva di
 | physics-38 | 12 | 1012 | 12 | 12 | nessuno |
 | physics-39 | 12 | 1467 | 12 | 12 | nessuno |
 | physics-40 | 12 | 957 | 12 | 12 | nessuno |
+
+## biology-01
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pb01-fiamma` | proprietà dei viventi | base | 70 | 30 | proprietà dei viventi; casi limite |
+| `pb01-mulo` | riproduzione e casi limite | base | 70 | 29 | riproduzione; casi limite |
+| `pb01-nasa` | definizione operativa | base | 70 | 46 | definizione operativa della NASA; evoluzione per selezione naturale |
+| `pb01-virus` | virus | base | 70 | 30 | virus; metabolismo |
+| `pb01-genoma` | virus giganti e cellula minima | media | 90 | 39 | virus |
+| `pb01-omeostasi` | omeostasi | base | 70 | 25 | omeostasi |
+| `pb01-ordine` | metabolismo e termodinamica | media | 80 | 41 | metabolismo; fonti di energia per la vita |
+| `pb01-arricchimento` | arricchimento degli elementi | media | 90 | 74 | elementi della vita; carbonio |
+| `pb01-legami` | carbonio e silicio | media | 90 | 5262 | carbonio; silicio |
+| `pb01-silicio` | il silicio come alternativa | base | 70 | 21 | silicio |
+| `pb01-solvente` | acqua come solvente | base | 70 | 40 | acqua come solvente; legame a idrogeno |
+| `pb01-vaporizzazione` | calore di vaporizzazione | media | 100 | 40 | legame a idrogeno |
+| `pb01-iceberg` | densità del ghiaccio | media | 90 | 348 | densità del ghiaccio |
+| `pb01-titano` | solventi alternativi | base | 70 | 20 | solventi alternativi |
+| `pb01-intervallo` | intervallo di liquido | base | 70 | 426 | solventi alternativi |
+| `pb01-rallentamento` | reazioni al freddo | alta | 110 | 57 | solventi alternativi |
+| `pb01-triplo` | punto triplo | base | 80 | 59 | punto triplo; diagramma di fase |
+| `pb01-sublimazione` | sublimazione | base | 70 | 256 | sublimazione; diagramma di fase |
+| `pb01-ebollizione` | relazione di Clausius-Clapeyron | alta | 120 | 57 | relazione di Clausius-Clapeyron; pressione di vapore |
+| `pb01-bolle` | pressione di vapore | base | 70 | 35 | pressione di vapore |
+| `pb01-profondita` | acqua liquida in profondità | media | 90 | 40 | acqua liquida in profondità |
+| `pb01-attivita` | attività dell’acqua | media | 100 | 172 | attività dell'acqua |
+| `pb01-soglia` | soglia di attività dell’acqua | base | 70 | 70 | attività dell'acqua; ambiente abitabile |
+| `pb01-abitato` | abitabile e abitato | base | 70 | 38 | ambiente abitabile; ambiente abitato |
+| `pb01-energia` | fonti di energia per la vita | base | 70 | 29 | fonti di energia per la vita |
+| `pb01-selezione` | evoluzione per selezione naturale | base | 70 | 39 | evoluzione per selezione naturale |
+
+Difficoltà: 16 base, 8 media, 2 alta.
 
 ## chemistry-01
 

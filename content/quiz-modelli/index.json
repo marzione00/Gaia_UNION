@@ -2,6 +2,17 @@
  "schemaVersion": 1,
  "banche": [
   {
+   "unit": "biology-01",
+   "planet": 75,
+   "discipline": "Biologia",
+   "livello": "base",
+   "title": "Che cos'è la vita · modelli parametrici",
+   "path": "content/quiz-modelli/biology-01.json",
+   "modelli": 26,
+   "concetti": 25,
+   "riserva": 7323
+  },
+  {
    "unit": "chemistry-01",
    "planet": 50,
    "discipline": "Chimica",
