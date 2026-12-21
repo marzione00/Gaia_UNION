@@ -123,6 +123,17 @@
    "riserva": 21356
   },
   {
+   "unit": "biology-12",
+   "planet": 86,
+   "discipline": "Biologia",
+   "livello": "base",
+   "title": "Mutazioni e soglia d'errore · modelli parametrici",
+   "path": "content/quiz-modelli/biology-12.json",
+   "modelli": 23,
+   "concetti": 25,
+   "riserva": 73575
+  },
+  {
    "unit": "chemistry-01",
    "planet": 50,
    "discipline": "Chimica",

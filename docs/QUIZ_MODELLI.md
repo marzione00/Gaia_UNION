@@ -4,7 +4,7 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 1839 su 101 unità delle 125 con moduli, per una riserva di 11.923.413 quesiti concreti. I concetti coperti sono 1800 dei 1800 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 1862 su 102 unità delle 125 con moduli, per una riserva di 11.996.988 quesiti concreti. I concetti coperti sono 1825 dei 1825 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
@@ -19,6 +19,7 @@ Finora i modelli sono 1839 su 101 unità delle 125 con moduli, per una riserva d
 | biology-09 | 26 | 22.493 | 26 | 26 | nessuno |
 | biology-10 | 29 | 22.917 | 25 | 25 | nessuno |
 | biology-11 | 24 | 21.356 | 25 | 25 | nessuno |
+| biology-12 | 23 | 73.575 | 25 | 25 | nessuno |
 | chemistry-01 | 17 | 3893 | 20 | 20 | nessuno |
 | chemistry-02 | 22 | 39.776 | 20 | 20 | nessuno |
 | chemistry-03 | 18 | 1776 | 18 | 18 | nessuno |
@@ -461,6 +462,36 @@ Difficoltà: 6 base, 18 media, 5 alta.
 | `pb11-contaminazione` | contaminazione o parentela | media | 80 | 59 | contaminazione |
 
 Difficoltà: 5 base, 17 media, 2 alta.
+
+## biology-12
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pb12-sinonima` | mutazione sinonima | base | 70 | 399 | mutazione sinonima; sostituzione |
+| `pb12-senso` | mutazione di senso alterato | base | 70 | 399 | mutazione di senso alterato; mutazione |
+| `pb12-nonsenso` | mutazione nonsenso | base | 70 | 381 | mutazione nonsenso |
+| `pb12-transizioni` | transizioni e trasversioni | media | 90 | 1255 | transizione; trasversione |
+| `pb12-tipo` | classificare una sostituzione | base | 70 | 90 | trasversione; transizione |
+| `pb12-inserzione` | inserzione e cornice di lettura | base | 70 | 480 | inserzione; cornice di lettura |
+| `pb12-delezione` | delezione | media | 80 | 300 | delezione |
+| `pb12-duplicazione` | duplicazione genica e trasposoni | media | 80 | 29 | duplicazione genica; trasposone |
+| `pb12-depurinazione` | danni spontanei: la depurinazione | media | 90 | 29.484 | depurinazione |
+| `pb12-deamminazione` | la deamminazione | media | 80 | 41 | deamminazione; riparazione per escissione di base |
+| `pb12-dimero` | dimeri di timina e fotoliasi | base | 70 | 31 | dimero di timina; fotoliasi |
+| `pb12-marte` | rotture del doppio filamento su Marte | media | 90 | 640 | rottura del doppio filamento |
+| `pb12-filtri` | tre controlli in serie | media | 100 | 44 | riparazione degli appaiamenti scorretti |
+| `pb12-figlio` | il tasso di mutazione | base | 80 | 189 | tasso di mutazione |
+| `pb12-drake` | la regolarità di Drake | media | 90 | 287 | regolarità di Drake |
+| `pb12-almeno` | almeno un errore | media | 90 | 2737 | tasso di mutazione; mutazione |
+| `pb12-poisson` | la distribuzione di Poisson | alta | 110 | 27 | distribuzione di Poisson |
+| `pb12-soglia` | la soglia d’errore | alta | 110 | 270 | soglia d'errore |
+| `pb12-maestra` | la catastrofe d’errore | alta | 120 | 77 | catastrofe d'errore |
+| `pb12-mutagenesi` | la mutagenesi letale | media | 80 | 37 | catastrofe d'errore |
+| `pb12-viroide` | il vantaggio minimo | alta | 110 | 36.108 | soglia d'errore |
+| `pb12-luria` | mutazioni casuali | alta | 100 | 219 | mutazione vantaggiosa; distribuzione di Poisson |
+| `pb12-lenski` | mutazioni vantaggiose | base | 70 | 51 | mutazione vantaggiosa |
+
+Difficoltà: 8 base, 10 media, 5 alta.
 
 ## chemistry-01
 
