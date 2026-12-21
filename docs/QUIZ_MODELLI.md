@@ -4,7 +4,7 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 2061 su 111 unità delle 125 con moduli, per una riserva di 13.946.898 quesiti concreti. I concetti coperti sono 2024 dei 2024 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 2081 su 112 unità delle 125 con moduli, per una riserva di 14.034.894 quesiti concreti. I concetti coperti sono 2044 dei 2044 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
@@ -29,6 +29,7 @@ Finora i modelli sono 2061 su 111 unità delle 125 con moduli, per una riserva d
 | biology-19 | 24 | 2264 | 20 | 20 | nessuno |
 | biology-20 | 23 | 119.844 | 20 | 20 | nessuno |
 | biology-21 | 24 | 104.172 | 23 | 23 | nessuno |
+| biology-22 | 20 | 87.996 | 20 | 20 | nessuno |
 | chemistry-01 | 17 | 3893 | 20 | 20 | nessuno |
 | chemistry-02 | 22 | 39.776 | 20 | 20 | nessuno |
 | chemistry-03 | 18 | 1776 | 18 | 18 | nessuno |
@@ -763,6 +764,33 @@ Difficoltà: 6 base, 14 media, 3 alta.
 | `pb21-salamoie` | sopravvivere e crescere | media | 80 | 520 | protezione planetaria |
 
 Difficoltà: 7 base, 14 media, 3 alta.
+
+## biology-22
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pb22-flusso` | il flusso in unità terrestri | base | 80 | 2633 | flusso stellare; legge dell'inverso del quadrato |
+| `pb22-watt` | luminosità e flusso | media | 100 | 456 | luminosità; legge dell'inverso del quadrato |
+| `pb22-distanza` | dove cade un bordo | media | 90 | 248 | flusso efficace; zona abitabile |
+| `pb22-larghezza` | la larghezza della zona | media | 100 | 50 | limite interno; limite esterno |
+| `pb22-teq` | la temperatura di equilibrio | media | 100 | 798 | temperatura di equilibrio; albedo |
+| `pb22-stefan` | la legge di Stefan e Boltzmann | base | 80 | 58 | legge di Stefan e Boltzmann |
+| `pb22-strato` | il modello a uno strato | media | 100 | 325 | modello a uno strato; effetto serra |
+| `pb22-emissivita` | quanto infrarosso trattiene l’atmosfera | alta | 110 | 638 | emissività; modello a uno strato |
+| `pb22-venere` | albedo e bilancio radiativo | media | 80 | 21 | albedo; bilancio radiativo |
+| `pb22-interno` | il bordo interno | media | 80 | 25 | limite interno; serra umida |
+| `pb22-esterno` | il bordo esterno | media | 80 | 21 | limite esterno; serra massima |
+| `pb22-dentro` | dentro o fuori | media | 100 | 82.500 | zona abitabile; flusso efficace |
+| `pb22-sequenza` | quanto vive una stella | media | 90 | 24 | tempo di permanenza in sequenza principale |
+| `pb22-tipo` | il tipo spettrale | media | 80 | 25 | tipo spettrale |
+| `pb22-gough` | il Sole si accende lentamente | media | 100 | 29 | luminosità |
+| `pb22-giovane` | il Sole giovane e debole | media | 90 | 21 | temperatura di equilibrio; acqua liquida |
+| `pb22-scala` | distanza e temperatura | media | 80 | 31 | legge dell'inverso del quadrato; temperatura di equilibrio |
+| `pb22-galattica` | la zona abitabile galattica | media | 80 | 31 | zona abitabile galattica |
+| `pb22-maree` | acqua oltre il bordo esterno | base | 70 | 21 | acqua liquida |
+| `pb22-criterio` | un criterio sbagliato | media | 80 | 41 | bilancio radiativo; effetto serra |
+
+Difficoltà: 3 base, 16 media, 1 alta.
 
 ## chemistry-01
 

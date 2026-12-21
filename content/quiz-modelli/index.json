@@ -233,6 +233,17 @@
    "riserva": 104172
   },
   {
+   "unit": "biology-22",
+   "planet": 96,
+   "discipline": "Biologia",
+   "livello": "base",
+   "title": "La zona abitabile · modelli parametrici",
+   "path": "content/quiz-modelli/biology-22.json",
+   "modelli": 20,
+   "concetti": 20,
+   "riserva": 87996
+  },
+  {
    "unit": "chemistry-01",
    "planet": 50,
    "discipline": "Chimica",
