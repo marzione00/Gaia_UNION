@@ -299,6 +299,17 @@
    "riserva": 38125
   },
   {
+   "unit": "biology-28",
+   "planet": 102,
+   "discipline": "Biologia",
+   "livello": "base",
+   "title": "Europa e gli oceani sotto il ghiaccio · modelli parametrici",
+   "path": "content/quiz-modelli/biology-28.json",
+   "modelli": 26,
+   "concetti": 23,
+   "riserva": 724871
+  },
+  {
    "unit": "chemistry-01",
    "planet": 50,
    "discipline": "Chimica",

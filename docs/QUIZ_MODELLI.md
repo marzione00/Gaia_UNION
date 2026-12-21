@@ -4,7 +4,7 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 2206 su 117 unità delle 125 con moduli, per una riserva di 14.362.756 quesiti concreti. I concetti coperti sono 2156 dei 2156 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 2232 su 118 unità delle 125 con moduli, per una riserva di 15.087.627 quesiti concreti. I concetti coperti sono 2179 dei 2179 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
@@ -35,6 +35,7 @@ Finora i modelli sono 2206 su 117 unità delle 125 con moduli, per una riserva d
 | biology-25 | 25 | 8280 | 25 | 25 | nessuno |
 | biology-26 | 24 | 29.058 | 19 | 19 | nessuno |
 | biology-27 | 27 | 38.125 | 25 | 25 | nessuno |
+| biology-28 | 26 | 724.871 | 23 | 23 | nessuno |
 | chemistry-01 | 17 | 3893 | 20 | 20 | nessuno |
 | chemistry-02 | 22 | 39.776 | 20 | 20 | nessuno |
 | chemistry-03 | 18 | 1776 | 18 | 18 | nessuno |
@@ -956,6 +957,39 @@ Difficoltà: 7 base, 15 media, 2 alta.
 | `pb27-biofirme` | che cos’è una biofirma | base | 70 | 24 | biofirma |
 
 Difficoltà: 6 base, 19 media, 2 alta.
+
+## biology-28
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pb28-pressione` | la pressione nell’oceano | base | 80 | 800 | pressione idrostatica |
+| `pb28-profondita` | quanto in basso | media | 90 | 141 | ghiaccio ad alta pressione; pressione idrostatica |
+| `pb28-crosta` | il peso della crosta | media | 90 | 108 | crosta di ghiaccio; densità del ghiaccio |
+| `pb28-galleggia` | quanto ghiaccio sta sotto | base | 80 | 63 | densità del ghiaccio; salamoia |
+| `pb28-conduzione` | il calore attraverso il ghiaccio | media | 100 | 716.380 | conduzione del calore; flusso di calore |
+| `pb28-potenza` | quanto calore esce dalla luna | media | 90 | 30 | flusso di calore; riscaldamento mareale |
+| `pb28-sinodico` | il campo che cambia direzione | media | 100 | 1349 | campo magnetico indotto |
+| `pb28-penetrazione` | quanto penetra il campo | alta | 120 | 1794 | conducibilità elettrica dell'acqua salata |
+| `pb28-risonanza` | la risonanza 1:2:4 | base | 70 | 68 | risonanza orbitale; satelliti galileiani |
+| `pb28-marea` | eccentricità, distanza e calore | media | 100 | 248 | eccentricità orbitale; riscaldamento mareale |
+| `pb28-volume` | quanta acqua sotto il ghiaccio | media | 100 | 279 | mondo oceanico |
+| `pb28-gravita` | la gravità di una luna | base | 80 | 1131 | satelliti galileiani |
+| `pb28-pennacchio` | un pennacchio | base | 80 | 2162 | pennacchio |
+| `pb28-indotto` | una prova magnetica | media | 80 | 31 | campo magnetico indotto; conducibilità elettrica dell'acqua salata |
+| `pb28-momento` | il momento d’inerzia | media | 80 | 23 | momento d'inerzia normalizzato |
+| `pb28-ellittica` | perché l’orbita resta ellittica | media | 80 | 21 | risonanza orbitale; eccentricità orbitale |
+| `pb28-circolare` | nessuna marea variabile | media | 80 | 33 | eccentricità orbitale; riscaldamento mareale |
+| `pb28-superficie` | una superficie giovane | base | 70 | 21 | crosta di ghiaccio |
+| `pb28-convezione` | ghiaccio che si muove | media | 80 | 21 | convezione nel ghiaccio |
+| `pb28-radiolisi` | una superficie bombardata | base | 70 | 25 | radiolisi; ossidanti |
+| `pb28-torre` | energia sotto il ghiaccio | media | 80 | 23 | donatore e accettore di elettroni; serpentinizzazione |
+| `pb28-salamoia` | acqua salata che gela | base | 70 | 24 | salamoia |
+| `pb28-galileo` | una sonda gettata in Giove | base | 70 | 23 | protezione planetaria |
+| `pb28-abitabile` | abitabile non vuol dire abitato | base | 70 | 24 | ambiente abitabile; mondo oceanico |
+| `pb28-altapressione` | ghiacci più densi dell’acqua | media | 80 | 21 | ghiaccio ad alta pressione |
+| `pb28-mondi` | che cos’è un mondo oceanico | base | 70 | 28 | mondo oceanico |
+
+Difficoltà: 11 base, 14 media, 1 alta.
 
 ## chemistry-01
 
