@@ -68,6 +68,17 @@
    "riserva": 291598
   },
   {
+   "unit": "biology-07",
+   "planet": 81,
+   "discipline": "Biologia",
+   "livello": "base",
+   "title": "Miller-Urey e la sintesi prebiotica · modelli parametrici",
+   "path": "content/quiz-modelli/biology-07.json",
+   "modelli": 25,
+   "concetti": 24,
+   "riserva": 48171
+  },
+  {
    "unit": "chemistry-01",
    "planet": 50,
    "discipline": "Chimica",

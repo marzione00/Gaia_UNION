@@ -4,7 +4,7 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 1706 su 96 unità delle 125 con moduli, per una riserva di 11.198.341 quesiti concreti. I concetti coperti sono 1670 dei 1670 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 1731 su 97 unità delle 125 con moduli, per una riserva di 11.246.512 quesiti concreti. I concetti coperti sono 1694 dei 1694 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
@@ -14,6 +14,7 @@ Finora i modelli sono 1706 su 96 unità delle 125 con moduli, per una riserva di
 | biology-04 | 28 | 72.975 | 20 | 20 | nessuno |
 | biology-05 | 25 | 3794 | 20 | 20 | nessuno |
 | biology-06 | 25 | 291.598 | 24 | 24 | nessuno |
+| biology-07 | 25 | 48.171 | 24 | 24 | nessuno |
 | chemistry-01 | 17 | 3893 | 20 | 20 | nessuno |
 | chemistry-02 | 22 | 39.776 | 20 | 20 | nessuno |
 | chemistry-03 | 18 | 1776 | 18 | 18 | nessuno |
@@ -288,6 +289,38 @@ Difficoltà: 8 base, 14 media, 3 alta.
 | `pb06-soai` | la reazione di Soai | media | 80 | 38 | reazione di Soai |
 
 Difficoltà: 7 base, 11 media, 7 alta.
+
+## biology-07
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pb07-oparin` | l’ipotesi di Oparin e Haldane | base | 70 | 37 | ipotesi di Oparin e Haldane |
+| `pb07-glicina` | le rese di Miller | alta | 110 | 1049 | esperimento di Miller |
+| `pb07-miller` | l’esperimento del 1953 | base | 70 | 21 | esperimento di Miller |
+| `pb07-riducente` | atmosfera riducente | base | 70 | 36 | atmosfera riducente |
+| `pb07-neutra` | atmosfera neutra | media | 80 | 56 | atmosfera neutra |
+| `pb07-strecker` | la sintesi di Strecker | media | 100 | 195 | sintesi di Strecker; aldeidi |
+| `pb07-amminonitrile` | l’amminonitrile | media | 80 | 30 | amminonitrile |
+| `pb07-adenina` | adenina da acido cianidrico | media | 90 | 1755 | adenina da acido cianidrico; acido cianidrico |
+| `pb07-ghiaccio` | acido cianidrico nel freddo | media | 80 | 76 | acido cianidrico |
+| `pb07-formammide` | la formammide | media | 90 | 199 | formammide |
+| `pb07-formosio` | la reazione del formosio | media | 90 | 179 | reazione del formosio; glicolaldeide |
+| `pb07-zuccheri` | il ribosio nel formosio | base | 70 | 50 | reazione del formosio; ribosio |
+| `pb07-borato` | il borato | media | 80 | 30 | borato |
+| `pb07-ribosio` | il ribosio, una molecola fragile | media | 90 | 43 | ribosio; tempo di dimezzamento |
+| `pb07-temperatura` | la legge di Arrhenius e il ribosio | alta | 120 | 73 | legge di Arrhenius; ribosio |
+| `pb07-nucleotidi` | il problema dei nucleotidi | media | 80 | 22 | nucleotidi |
+| `pb07-cianosolfidica` | la chimica cianosolfidica | media | 80 | 51 | chimica cianosolfidica |
+| `pb07-evaporazione` | cicli di bagnato e asciutto | base | 80 | 29.051 | cicli di bagnato e asciutto; ambienti che concentrano |
+| `pb07-stazionario` | il valore stazionario | media | 90 | 9943 | valore stazionario |
+| `pb07-accumulo` | decomposizione del primo ordine | alta | 110 | 537 | decomposizione del primo ordine; valore stazionario |
+| `pb07-dimezzamento` | il tempo di dimezzamento | alta | 110 | 400 | tempo di dimezzamento; decomposizione del primo ordine |
+| `pb07-ricambio` | ambienti che concentrano | alta | 100 | 2605 | ambienti che concentrano; valore stazionario |
+| `pb07-termoforesi` | la termoforesi | media | 80 | 56 | termoforesi |
+| `pb07-montmorillonite` | la montmorillonite | media | 80 | 21 | montmorillonite |
+| `pb07-freddo` | il vantaggio del freddo | alta | 110 | 1656 | legge di Arrhenius |
+
+Difficoltà: 5 base, 14 media, 6 alta.
 
 ## chemistry-01
 

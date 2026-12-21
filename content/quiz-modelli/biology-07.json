@@ -1,0 +1,1198 @@
+{
+ "schemaVersion": 1,
+ "unit": "biology-07",
+ "planet": 81,
+ "discipline": "Biologia",
+ "livello": "base",
+ "title": "Miller-Urey e la sintesi prebiotica · modelli parametrici",
+ "nota": "Ogni modello dichiara i parametri, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente e la formula di ciascun distrattore. Un seme estrae un quesito concreto.",
+ "templates": [
+  {
+   "id": "pb07-oparin",
+   "topic": "l’ipotesi di Oparin e Haldane",
+   "concepts": [
+    "ipotesi di Oparin e Haldane"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "a",
+     "from": 1924,
+     "to": 1960
+    }
+   ],
+   "guards": [
+    "abs(a)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Nel \\({{a}}\\) uno studente rilegge Oparin e Haldane. Quale condizione dell’atmosfera primitiva era il punto chiave della loro ipotesi?",
+   "explanation": "L’atmosfera doveva essere priva di ossigeno libero e ricca di gas ridotti: l’ossigeno ossida le molecole organiche, e una «zuppa calda e diluita» si sarebbe accumulata soltanto senza di esso. Le rocce antiche confermano che l’ossigeno comparve circa 2,4 miliardi di anni fa.",
+   "choices": [
+    {
+     "text": "l’assenza di ossigeno libero",
+     "correct": true
+    },
+    {
+     "text": "un’atmosfera ricca di ossigeno",
+     "why": "L’ossigeno distrugge le molecole organiche."
+    },
+    {
+     "text": "un’atmosfera di solo elio",
+     "why": "L’ipotesi parlava di metano, ammoniaca e idrogeno."
+    },
+    {
+     "text": "la presenza di uno strato di ozono",
+     "why": "L’ozono si forma dall’ossigeno, allora assente."
+    },
+    {
+     "text": "l’assenza di acqua liquida",
+     "why": "Le molecole si accumulavano negli oceani."
+    }
+   ]
+  },
+  {
+   "id": "pb07-glicina",
+   "topic": "le rese di Miller",
+   "concepts": [
+    "esperimento di Miller"
+   ],
+   "difficulty": "alta",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "mc",
+     "from": 1,
+     "to": 50
+    },
+    {
+     "name": "f",
+     "from": 1.0,
+     "to": 3.0,
+     "step": 0.1
+    }
+   ],
+   "guards": [
+    "abs(mc)"
+   ],
+   "answer": "mc*12.011/16.043*f/100*75.07/24.022",
+   "check": "risposta-mc*12.011/16.043*f/100*75.07/24.022",
+   "prompt": "In un esperimento di tipo Miller il \\({{f|1}}\\%\\) del carbonio del metano finisce nella glicina, \\(\\mathrm{C_2H_5NO_2}\\), \\(75{,}07\\ \\mathrm{g/mol}\\). Quanti grammi di glicina si ottengono da \\({{mc}}\\ \\mathrm g\\) di metano, \\(16{,}043\\ \\mathrm{g/mol}\\)?",
+   "explanation": "Il carbonio del metano è \\({{mc}}\\cdot12{,}011/16{,}043\\simeq{{mc*12.011/16.043|2}}\\ \\mathrm g\\); nella glicina ne va il \\({{f|1}}\\%\\), e la glicina contiene \\(24{,}022\\ \\mathrm g\\) di carbonio ogni \\(75{,}07\\ \\mathrm g\\): \\({{risposta|2}}\\ \\mathrm g\\).",
+   "format": "\\({{valore|2}}\\ \\mathrm g\\)",
+   "distractors": [
+    {
+     "value": "mc*12.011/16.043*f/100",
+     "why": "Quella è la massa del carbonio nella glicina."
+    },
+    {
+     "value": "mc*f/100*75.07/24.022",
+     "why": "Solo una parte della massa del metano è carbonio."
+    },
+    {
+     "value": "mc*12.011/16.043*f/100*75.07/12.011",
+     "why": "La glicina contiene due atomi di carbonio."
+    },
+    {
+     "value": "mc*12.011/16.043*f*75.07/24.022",
+     "why": "La percentuale va divisa per cento."
+    }
+   ]
+  },
+  {
+   "id": "pb07-miller",
+   "topic": "l’esperimento del 1953",
+   "concepts": [
+    "esperimento di Miller"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "V",
+     "from": 2,
+     "to": 12,
+     "step": 0.5
+    }
+   ],
+   "guards": [
+    "abs(V)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "In un apparecchio di Miller il pallone dei gas misura \\({{V|1}}\\ \\mathrm L\\). Che cosa rappresentano le sue parti?",
+   "explanation": "L’acqua bollente rappresenta l’oceano, il pallone con i gas e gli elettrodi l’atmosfera con i suoi fulmini, il condensatore la pioggia che riporta nell’oceano le molecole formate nelle scariche.",
+   "choices": [
+    {
+     "text": "oceano, atmosfera con fulmini e pioggia",
+     "correct": true
+    },
+    {
+     "text": "una cellula con il suo nucleo",
+     "why": "L’apparecchio simula il ciclo dell’acqua di un pianeta."
+    },
+    {
+     "text": "il mantello e il nucleo della Terra",
+     "why": "L’apparecchio simula l’oceano e l’atmosfera."
+    },
+    {
+     "text": "una sorgente idrotermale profonda",
+     "why": "La sorgente di energia sono le scariche elettriche."
+    },
+    {
+     "text": "una nube interstellare",
+     "why": "L’apparecchio contiene acqua liquida e un’atmosfera."
+    }
+   ]
+  },
+  {
+   "id": "pb07-riducente",
+   "topic": "atmosfera riducente",
+   "concepts": [
+    "atmosfera riducente"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "h",
+     "from": 5,
+     "to": 40
+    }
+   ],
+   "guards": [
+    "abs(h)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un’atmosfera contiene metano, ammoniaca, vapore acqueo e il \\({{h}}\\%\\) di idrogeno. Come si classifica, e quali rese di amminoacidi dà una scarica elettrica?",
+   "explanation": "Idrogeno, metano e ammoniaca rendono l’atmosfera fortemente riducente, come quella scelta da Urey e Miller: le scariche producono amminoacidi pari a pochi per cento del carbonio e una grande varietà di molecole.",
+   "choices": [
+    {
+     "text": "riducente, con rese alte e molte molecole diverse",
+     "correct": true
+    },
+    {
+     "text": "neutra, con quasi soltanto glicina",
+     "why": "Metano, ammoniaca e idrogeno sono gas ridotti."
+    },
+    {
+     "text": "ossidante, senza amminoacidi",
+     "why": "Manca l’ossigeno libero."
+    },
+    {
+     "text": "riducente, senza alcuna molecola organica",
+     "why": "Proprio questa miscela diede gli amminoacidi di Miller."
+    },
+    {
+     "text": "neutra, con rese uguali a quelle del metano",
+     "why": "La composizione cambia molto le rese."
+    }
+   ]
+  },
+  {
+   "id": "pb07-neutra",
+   "topic": "atmosfera neutra",
+   "concepts": [
+    "atmosfera neutra"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "c",
+     "from": 5,
+     "to": 60
+    }
+   ],
+   "guards": [
+    "abs(c)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Una scarica attraversa un’atmosfera di azoto con il \\({{c}}\\%\\) di diossido di carbonio e poco idrogeno, sopra un’acqua tamponata con carbonato di calcio. Che cosa mostrò lo studio del 2008?",
+   "explanation": "Nelle miscele neutre le scariche producono nitriti e nitrati che acidificano la soluzione e ossidano i prodotti; con un tampone di carbonato di calcio, come quello fornito dalle rocce, anche queste miscele danno quantità apprezzabili di amminoacidi.",
+   "choices": [
+    {
+     "text": "con il tampone si formano quantità apprezzabili di amminoacidi",
+     "correct": true
+    },
+    {
+     "text": "nessuna molecola organica si forma mai",
+     "why": "Anche senza tampone si formava glicina."
+    },
+    {
+     "text": "si formano più amminoacidi che con il metano",
+     "why": "Le rese restano più basse di quelle con il metano."
+    },
+    {
+     "text": "il carbonato blocca tutte le reazioni",
+     "why": "Il carbonato neutralizza l’acidità prodotta."
+    },
+    {
+     "text": "l’azoto si trasforma in ossigeno",
+     "why": "L’azoto forma nitriti e nitrati, che il tampone neutralizza."
+    }
+   ]
+  },
+  {
+   "id": "pb07-strecker",
+   "topic": "la sintesi di Strecker",
+   "concepts": [
+    "sintesi di Strecker",
+    "aldeidi"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "n",
+     "from": 1,
+     "to": 5
+    },
+    {
+     "name": "g",
+     "from": 1.0,
+     "to": 20.0,
+     "step": 0.5
+    }
+   ],
+   "guards": [
+    "abs(g)"
+   ],
+   "answer": "g*(14.027*n+61.04)/(14.027*n+15.999)",
+   "check": "risposta-g*(14.027*n+61.04)/(14.027*n+15.999)",
+   "prompt": "Un’aldeide di formula \\(\\mathrm{C_{{{n}}}H_{{{2*n}}}O}\\), \\({{(14.027*n+15.999)|2}}\\ \\mathrm{g/mol}\\), reagisce con ammoniaca, acido cianidrico e acqua nella sintesi di Strecker: \\(\\mathrm{RCHO+HCN+H_2O\\to}\\) amminoacido. Quanti grammi di amminoacido si ottengono al massimo da \\({{g|1}}\\ \\mathrm g\\) di aldeide?",
+   "explanation": "L’amminoacido ha la massa dell’aldeide più quella di HCN, \\(27{,}03\\), e dell’acqua, \\(18{,}02\\ \\mathrm{g/mol}\\): \\({{(14.027*n+61.04)|2}}\\ \\mathrm{g/mol}\\). Mole per mole si ottengono \\({{risposta|2}}\\ \\mathrm g\\). La catena laterale viene dall’aldeide: la formaldeide dà la glicina.",
+   "format": "\\({{valore|2}}\\ \\mathrm g\\)",
+   "distractors": [
+    {
+     "value": "g",
+     "why": "La massa cresce, perché si aggiungono HCN e acqua."
+    },
+    {
+     "value": "g*(14.027*n+15.999)/(14.027*n+61.04)",
+     "why": "Il rapporto fra le masse molari è rovesciato."
+    },
+    {
+     "value": "g*(14.027*n+43.02)/(14.027*n+15.999)",
+     "why": "Nella sintesi entra anche una molecola d’acqua."
+    },
+    {
+     "value": "g*(14.027*n+61.04)/27.026",
+     "why": "Il rapporto si fa con la massa molare dell’aldeide."
+    }
+   ]
+  },
+  {
+   "id": "pb07-amminonitrile",
+   "topic": "l’amminonitrile",
+   "concepts": [
+    "amminonitrile"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "t",
+     "from": 2,
+     "to": 60,
+     "step": 2
+    }
+   ],
+   "guards": [
+    "abs(t)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Nella sintesi di Strecker si forma dopo \\({{t}}\\) minuti un intermedio con un gruppo amminico e un gruppo nitrile, \\(\\mathrm{C{\\equiv}N}\\), sullo stesso carbonio. Che cosa lo trasforma poi in un amminoacido?",
+   "explanation": "L’intermedio è un amminonitrile. Nella seconda tappa, più lenta, il gruppo nitrile reagisce con due molecole d’acqua e diventa un gruppo carbossilico, liberando ammoniaca.",
+   "choices": [
+    {
+     "text": "l’idrolisi del nitrile con due molecole d’acqua",
+     "correct": true
+    },
+    {
+     "text": "una scarica elettrica",
+     "why": "La seconda tappa è un’idrolisi in acqua."
+    },
+    {
+     "text": "l’ossidazione con ossigeno",
+     "why": "L’ambiente è privo di ossigeno libero."
+    },
+    {
+     "text": "l’aggiunta di un’altra aldeide",
+     "why": "L’aldeide è già entrata nella prima tappa."
+    },
+    {
+     "text": "un enzima",
+     "why": "La reazione avviene senza catalizzatori biologici."
+    }
+   ]
+  },
+  {
+   "id": "pb07-adenina",
+   "topic": "adenina da acido cianidrico",
+   "concepts": [
+    "adenina da acido cianidrico",
+    "acido cianidrico"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "g",
+     "from": 10,
+     "to": 200,
+     "step": 5
+    },
+    {
+     "name": "y",
+     "from": 0.5,
+     "to": 5.0,
+     "step": 0.1
+    }
+   ],
+   "guards": [
+    "abs(g)"
+   ],
+   "answer": "g*y/100",
+   "check": "risposta-g*y/100",
+   "prompt": "L’adenina, \\(\\mathrm{C_5H_5N_5}\\), ha la composizione di cinque molecole di HCN. Se il \\({{y|1}}\\%\\) di \\({{g}}\\ \\mathrm g\\) di acido cianidrico si trasforma in adenina, quanti grammi se ne ottengono?",
+   "explanation": "Cinque molecole di HCN, \\(5\\cdot27{,}03=135{,}13\\ \\mathrm{g/mol}\\), hanno la stessa massa di una molecola di adenina: la massa si conserva, e si ottengono \\({{risposta|2}}\\ \\mathrm g\\).",
+   "format": "\\({{valore|2}}\\ \\mathrm g\\)",
+   "distractors": [
+    {
+     "value": "g*y/100/5",
+     "why": "Cinque molecole di HCN hanno la stessa massa di una di adenina."
+    },
+    {
+     "value": "g*y/100*5",
+     "why": "La massa si conserva nella reazione."
+    },
+    {
+     "value": "g*y/100*135.13",
+     "why": "La massa si conserva: basta la massa iniziale."
+    },
+    {
+     "value": "g*y",
+     "why": "La percentuale va divisa per cento."
+    }
+   ]
+  },
+  {
+   "id": "pb07-ghiaccio",
+   "topic": "acido cianidrico nel freddo",
+   "concepts": [
+    "acido cianidrico"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "T",
+     "from": -80,
+     "to": -5
+    }
+   ],
+   "guards": [
+    "abs(T)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Una soluzione diluita di cianuro di ammonio viene conservata a \\({{T}}\\ ^\\circ\\mathrm C\\) per anni. Perché può formare adenina, che a quella diluizione in acqua liquida tiepida non si formerebbe?",
+   "explanation": "A basse concentrazioni HCN si idrolizza più in fretta di quanto si unisca a se stesso. Nel ghiaccio i soluti si concentrano nelle vene di liquido fra i cristalli, e il freddo rallenta la decomposizione dei prodotti: le fiale di Miller del 1972 contenevano adenina, guanina e amminoacidi.",
+   "choices": [
+    {
+     "text": "il ghiaccio concentra i soluti fra i cristalli e il freddo rallenta la decomposizione",
+     "correct": true
+    },
+    {
+     "text": "il freddo accelera tutte le reazioni",
+     "why": "Il freddo rallenta le reazioni, e soprattutto la decomposizione."
+    },
+    {
+     "text": "il ghiaccio produce scariche elettriche",
+     "why": "La spiegazione è la concentrazione dei soluti."
+    },
+    {
+     "text": "a basse temperature HCN diventa adenina in un solo passo",
+     "why": "La reazione passa per dimeri, trimeri e tetrameri."
+    },
+    {
+     "text": "il ghiaccio contiene ossigeno che catalizza la reazione",
+     "why": "La reazione avviene senza ossigeno."
+    }
+   ]
+  },
+  {
+   "id": "pb07-formammide",
+   "topic": "la formammide",
+   "concepts": [
+    "formammide"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "g",
+     "from": 1,
+     "to": 200
+    }
+   ],
+   "guards": [
+    "abs(g)"
+   ],
+   "answer": "g*45.041/27.026",
+   "check": "risposta-g*45.041/27.026",
+   "prompt": "In acqua l’acido cianidrico, \\(27{,}026\\ \\mathrm{g/mol}\\), si idrata a formammide, \\(\\mathrm{HCONH_2}\\), \\(45{,}041\\ \\mathrm{g/mol}\\). Quanti grammi di formammide si formano al massimo da \\({{g}}\\ \\mathrm g\\) di HCN?",
+   "explanation": "Ogni molecola di HCN acquista una molecola d’acqua: \\({{g}}\\cdot45{,}041/27{,}026\\simeq{{risposta|1}}\\ \\mathrm g\\). La formammide può chiudere il secondo anello dell’adenina, e da sola è un solvente prebiotico studiato.",
+   "format": "\\({{valore|1}}\\ \\mathrm g\\)",
+   "distractors": [
+    {
+     "value": "g*27.026/45.041",
+     "why": "Il rapporto fra le masse molari è rovesciato."
+    },
+    {
+     "value": "g",
+     "why": "Il prodotto incorpora una molecola d’acqua."
+    },
+    {
+     "value": "g*45.041/27.026/2",
+     "why": "Da una mole di HCN si forma una mole di formammide."
+    },
+    {
+     "value": "g+18.015",
+     "why": "Le masse si sommano mole per mole, in proporzione."
+    }
+   ]
+  },
+  {
+   "id": "pb07-formosio",
+   "topic": "la reazione del formosio",
+   "concepts": [
+    "reazione del formosio",
+    "glicolaldeide"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "a",
+     "from": 1,
+     "to": 20
+    },
+    {
+     "name": "n",
+     "from": 3,
+     "to": 12
+    }
+   ],
+   "guards": [
+    "abs(a)"
+   ],
+   "answer": "a*pow(2,n)",
+   "check": "risposta-a*pow(2,n)",
+   "prompt": "Nella reazione del formosio ogni giro del ciclo autocatalitico produce due molecole di glicolaldeide al posto di una. Partendo da \\({{a}}\\ \\mathrm{\\mu mol}\\) di glicolaldeide, quante micromoli ce ne sono dopo \\({{n}}\\) giri, finché la formaldeide abbonda?",
+   "explanation": "A ogni giro la quantità raddoppia: \\({{a}}\\cdot2^{ {{n}} }={{risposta}}\\ \\mathrm{\\mu mol}\\). Per questo la reazione accelera finché la formaldeide si esaurisce.",
+   "format": "\\({{valore}}\\ \\mathrm{\\mu mol}\\)",
+   "distractors": [
+    {
+     "value": "a*2*n",
+     "why": "La quantità raddoppia a ogni giro: cresce come una potenza."
+    },
+    {
+     "value": "a*pow(2,n-1)",
+     "why": "I giri sono \\(n\\), e ciascuno raddoppia la quantità."
+    },
+    {
+     "value": "a*pow(2,n+1)",
+     "why": "Si parte da \\(a\\) e si raddoppia \\(n\\) volte."
+    },
+    {
+     "value": "a+2*n",
+     "why": "La crescita è moltiplicativa."
+    }
+   ]
+  },
+  {
+   "id": "pb07-zuccheri",
+   "topic": "il ribosio nel formosio",
+   "concepts": [
+    "reazione del formosio",
+    "ribosio"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "g",
+     "from": 2,
+     "to": 100,
+     "step": 2
+    }
+   ],
+   "guards": [
+    "abs(g)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Da \\({{g}}\\ \\mathrm g\\) di formaldeide la reazione del formosio produce una miscela di zuccheri. Perché il risultato è deludente per l’origine dell’RNA?",
+   "explanation": "La miscela contiene decine di zuccheri, ramificati e lineari, nelle due forme speculari, e il ribosio ne è meno dell’uno per cento; se la reazione prosegue, gli zuccheri si trasformano in un materiale bruno e catramoso.",
+   "choices": [
+    {
+     "text": "il ribosio è meno dell’uno per cento di una miscela di decine di zuccheri",
+     "correct": true
+    },
+    {
+     "text": "si forma soltanto glucosio",
+     "why": "Si forma una miscela di decine di zuccheri."
+    },
+    {
+     "text": "si forma soltanto ribosio, ma nella forma L",
+     "why": "Il ribosio è una piccola frazione, nelle due forme."
+    },
+    {
+     "text": "la reazione richiede enzimi",
+     "why": "La reazione avviene con idrossido di calcio, senza enzimi."
+    },
+    {
+     "text": "gli zuccheri prodotti contengono azoto",
+     "why": "Formaldeide e zuccheri contengono soltanto C, H e O."
+    }
+   ]
+  },
+  {
+   "id": "pb07-borato",
+   "topic": "il borato",
+   "concepts": [
+    "borato"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "d",
+     "from": 1,
+     "to": 30
+    }
+   ],
+   "guards": [
+    "abs(d)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "In un lago arido, a \\({{d}}\\ \\mathrm{km}\\) da un vulcano, l’acqua contiene borato. Che effetto ha sui prodotti della reazione del formosio?",
+   "explanation": "Il borato si lega al ribosio e agli altri zuccheri a cinque atomi di carbonio e li stabilizza, rallentandone la decomposizione: attenua il problema della fragilità del ribosio.",
+   "choices": [
+    {
+     "text": "stabilizza il ribosio e gli altri zuccheri a cinque atomi di carbonio",
+     "correct": true
+    },
+    {
+     "text": "distrugge il ribosio",
+     "why": "Il borato rallenta la decomposizione."
+    },
+    {
+     "text": "trasforma gli zuccheri in amminoacidi",
+     "why": "Gli zuccheri sono privi di azoto."
+    },
+    {
+     "text": "produce formaldeide dal diossido di carbonio",
+     "why": "Il borato agisce sugli zuccheri già formati."
+    },
+    {
+     "text": "rende la reazione chirale",
+     "why": "Il borato stabilizza le due forme allo stesso modo."
+    }
+   ]
+  },
+  {
+   "id": "pb07-ribosio",
+   "topic": "il ribosio, una molecola fragile",
+   "concepts": [
+    "ribosio",
+    "tempo di dimezzamento"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "h",
+     "from": 0.5,
+     "to": 5.0,
+     "step": 0.1
+    }
+   ],
+   "guards": [
+    "max(0,abs(pow(0.5,h*60/73)*100-50)-3)",
+    "max(0,abs(pow(0.5,h)*100-100+pow(0.5,h*60/73)*100)-2)"
+   ],
+   "answer": "pow(0.5,h*60/73)*100",
+   "check": "risposta-pow(0.5,h*60/73)*100",
+   "prompt": "A \\(100\\ ^\\circ\\mathrm C\\) e pH neutro il ribosio ha un tempo di dimezzamento di \\(73\\) minuti. Quale percentuale ne resta dopo \\({{h|1}}\\) ore?",
+   "explanation": "In \\({{h|1}}\\) ore passano \\({{h*60/73|2}}\\) tempi di dimezzamento: resta \\(0{,}5^{ {{h*60/73|2}} }\\), cioè il \\({{risposta|1}}\\%\\). A \\(0\\ ^\\circ\\mathrm C\\) il tempo di dimezzamento sale a 44 anni.",
+   "format": "\\({{valore|1}}\\%\\)",
+   "distractors": [
+    {
+     "value": "pow(0.5,h/73)*100",
+     "why": "Il tempo va convertito in minuti."
+    },
+    {
+     "value": "(1-h*60/73/10)*100",
+     "why": "Il decadimento segue una legge esponenziale."
+    },
+    {
+     "value": "100-pow(0.5,h*60/73)*100",
+     "why": "Quella è la percentuale già decomposta."
+    },
+    {
+     "value": "pow(0.5,h)*100",
+     "why": "Il tempo di dimezzamento è di 73 minuti."
+    }
+   ]
+  },
+  {
+   "id": "pb07-temperatura",
+   "topic": "la legge di Arrhenius e il ribosio",
+   "concepts": [
+    "legge di Arrhenius",
+    "ribosio"
+   ],
+   "difficulty": "alta",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "T",
+     "from": 5,
+     "to": 90
+    }
+   ],
+   "guards": [
+    "abs(T)"
+   ],
+   "answer": "44*365.25*exp(107000/8.314*(1/(T+273.15)-1/273.15))",
+   "check": "risposta/(44*365.25*exp(107000/8.314*(1/(T+273.15)-1/273.15)))-1",
+   "prompt": "Il ribosio ha un tempo di dimezzamento di 44 anni a \\(0\\ ^\\circ\\mathrm C\\) e un’energia di attivazione di circa \\(107\\ \\mathrm{kJ/mol}\\). Con la legge di Arrhenius, quanti giorni dura il suo tempo di dimezzamento a \\({{T}}\\ ^\\circ\\mathrm C\\)?",
+   "explanation": "Il tempo di dimezzamento scala come \\(e^{E_a/(RT)}\\): \\(t_{1/2}(T)=44\\ \\mathrm{anni}\\cdot\\exp[\\frac{E_a}{R}(\\frac1T-\\frac1{273{,}15})]\\), con \\(T={{T+273.15|2}}\\ \\mathrm K\\). Si ottiene \\({{risposta/pow(10,floor(log10(risposta)))|2}}\\cdot10^{{{floor(log10(risposta))}}}\\) giorni.",
+   "avanzato": true,
+   "format": "\\({{valore/pow(10,floor(log10(valore)))|2}}\\cdot10^{{{floor(log10(valore))}}}\\) giorni",
+   "distractors": [
+    {
+     "value": "44*365.25*exp(107000/8.314*(1/T-1/273.15))",
+     "why": "La temperatura va in kelvin."
+    },
+    {
+     "value": "44*365.25*exp(-107000/8.314*(1/(T+273.15)-1/273.15))",
+     "why": "Scaldando il ribosio si decompone più in fretta, e il tempo cala."
+    },
+    {
+     "value": "44*365.25*exp(107/8.314*(1/(T+273.15)-1/273.15))",
+     "why": "L’energia va in joule per mole."
+    },
+    {
+     "value": "44*365.25*(273.15/(T+273.15))",
+     "why": "La dipendenza dalla temperatura è esponenziale."
+    }
+   ]
+  },
+  {
+   "id": "pb07-nucleotidi",
+   "topic": "il problema dei nucleotidi",
+   "concepts": [
+    "nucleotidi"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "a",
+     "from": 2009,
+     "to": 2030
+    }
+   ],
+   "guards": [
+    "abs(a)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Nel \\({{a}}\\) una tesi riassume il lavoro di Powner, Gerland e Sutherland del 2009. Come ottennero nucleotidi pirimidinici attivati?",
+   "explanation": "Costruirono insieme zucchero e base a partire da cianammide, cianoacetilene, glicolaldeide, gliceraldeide e fosfato, passando per un intermedio che conteneva già il legame fra i due: senza mai formare il ribosio libero né le basi libere.",
+   "choices": [
+    {
+     "text": "costruendo zucchero e base insieme, senza ribosio libero né basi libere",
+     "correct": true
+    },
+    {
+     "text": "unendo ribosio, base e fosfato già formati",
+     "why": "Il legame con le pirimidine non si forma in acqua per condensazione."
+    },
+    {
+     "text": "estraendoli da un meteorite",
+     "why": "Si tratta di una sintesi di laboratorio."
+    },
+    {
+     "text": "con enzimi moderni",
+     "why": "Lo scopo era una via senza enzimi."
+    },
+    {
+     "text": "facendo scoccare scintille nel metano",
+     "why": "La sintesi partiva da molecole come cianammide e cianoacetilene."
+    }
+   ]
+  },
+  {
+   "id": "pb07-cianosolfidica",
+   "topic": "la chimica cianosolfidica",
+   "concepts": [
+    "chimica cianosolfidica"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "l",
+     "from": 200,
+     "to": 300,
+     "step": 2
+    }
+   ],
+   "guards": [
+    "abs(l)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Nella chimica cianosolfidica una pozza viene illuminata con luce ultravioletta di \\({{l}}\\ \\mathrm{nm}\\). Da quali reagenti parte, e che cosa produce?",
+   "explanation": "Da acido cianidrico e acido solfidrico, con luce ultravioletta e sali di rame, una rete di reazioni produce insieme i precursori dei nucleotidi, di molti amminoacidi e del glicerolo-fosfato dei lipidi.",
+   "choices": [
+    {
+     "text": "da HCN e acido solfidrico, i precursori di nucleotidi, amminoacidi e lipidi",
+     "correct": true
+    },
+    {
+     "text": "da metano e ammoniaca, soltanto amminoacidi",
+     "why": "Quella è la miscela di Miller."
+    },
+    {
+     "text": "da formaldeide, soltanto zuccheri",
+     "why": "Quella è la reazione del formosio."
+    },
+    {
+     "text": "da glucosio, proteine complete",
+     "why": "La rete parte da molecole semplicissime."
+    },
+    {
+     "text": "da ossigeno e azoto, nitrati",
+     "why": "La rete si basa su cianuri e solfuri."
+    }
+   ]
+  },
+  {
+   "id": "pb07-evaporazione",
+   "topic": "cicli di bagnato e asciutto",
+   "concepts": [
+    "cicli di bagnato e asciutto",
+    "ambienti che concentrano"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "c",
+     "from": 0.5,
+     "to": 20.0,
+     "step": 0.5
+    },
+    {
+     "name": "V1",
+     "from": 100,
+     "to": 1000,
+     "step": 50
+    },
+    {
+     "name": "V2",
+     "from": 1,
+     "to": 50
+    }
+   ],
+   "guards": [
+    "abs(c)"
+   ],
+   "answer": "c*V1/V2",
+   "check": "risposta-c*V1/V2",
+   "prompt": "Una pozza contiene \\({{V1}}\\ \\mathrm L\\) d’acqua con \\({{c|1}}\\ \\mathrm{\\mu mol/L}\\) di un amminoacido. Evaporando si riduce a \\({{V2}}\\ \\mathrm L\\), senza perdere molecole. Quale concentrazione raggiunge?",
+   "explanation": "Le molecole restano, il volume si riduce di \\({{V1/V2|1}}\\) volte: \\(c={{c|1}}\\cdot{{V1}}/{{V2}}\\simeq{{risposta|1}}\\ \\mathrm{\\mu mol/L}\\). I cicli di bagnato e asciutto concentrano i soluti e favoriscono le condensazioni.",
+   "format": "\\({{valore|1}}\\ \\mathrm{\\mu mol/L}\\)",
+   "distractors": [
+    {
+     "value": "c*V1/(V1-V2)",
+     "why": "Il volume finale è quello rimasto dopo l’evaporazione."
+    },
+    {
+     "value": "c*(V1-V2)",
+     "why": "La concentrazione cresce in proporzione al rapporto dei volumi."
+    },
+    {
+     "value": "c*sqrt(V1/V2)",
+     "why": "La concentrazione cresce in proporzione al rapporto dei volumi."
+    },
+    {
+     "value": "c*V1/V2/2",
+     "why": "La quantità di soluto resta la stessa."
+    }
+   ]
+  },
+  {
+   "id": "pb07-stazionario",
+   "topic": "il valore stazionario",
+   "concepts": [
+    "valore stazionario"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "P",
+     "from": 0.1,
+     "to": 10.0,
+     "step": 0.1
+    },
+    {
+     "name": "t",
+     "from": 1,
+     "to": 100
+    }
+   ],
+   "guards": [
+    "abs(P)"
+   ],
+   "answer": "P*t/ln(2)",
+   "check": "risposta-P*t/ln(2)",
+   "prompt": "Una molecola viene prodotta al ritmo di \\({{P|1}}\\ \\mathrm{\\mu mol/(L\\,anno)}\\) e si decompone con un tempo di dimezzamento di \\({{t}}\\) anni. Quale concentrazione stazionaria raggiunge?",
+   "explanation": "Il valore stazionario è \\(c_\\infty=P\\,t_{1/2}/\\ln2\\simeq{{risposta|1}}\\ \\mathrm{\\mu mol/L}\\): raddoppiare la produzione o la stabilità ha lo stesso effetto.",
+   "format": "\\({{valore|1}}\\ \\mathrm{\\mu mol/L}\\)",
+   "distractors": [
+    {
+     "value": "P*t",
+     "why": "La costante di decomposizione è \\(\\ln2/t_{1/2}\\)."
+    },
+    {
+     "value": "P*t*ln(2)",
+     "why": "Il tempo di dimezzamento va diviso per \\(\\ln2\\)."
+    },
+    {
+     "value": "P*t/ln(10)",
+     "why": "La costante di decomposizione è \\(\\ln2/t_{1/2}\\)."
+    },
+    {
+     "value": "P*t/ln(2)/2",
+     "why": "La metà del valore si raggiunge dopo un tempo di dimezzamento."
+    }
+   ]
+  },
+  {
+   "id": "pb07-accumulo",
+   "topic": "decomposizione del primo ordine",
+   "concepts": [
+    "decomposizione del primo ordine",
+    "valore stazionario"
+   ],
+   "difficulty": "alta",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "t",
+     "from": 5,
+     "to": 100,
+     "step": 5
+    },
+    {
+     "name": "T",
+     "from": 5,
+     "to": 200,
+     "step": 5
+    }
+   ],
+   "guards": [
+    "max(0,abs(exp(-ln(2)*T/t)*100-50)-3)",
+    "max(0,92-(1-exp(-ln(2)*T/t))*100)"
+   ],
+   "answer": "(1-exp(-ln(2)*T/t))*100",
+   "check": "risposta-(1-exp(-ln(2)*T/t))*100",
+   "prompt": "Con produzione costante e decomposizione del primo ordine, \\(c(t)=c_\\infty(1-e^{-kt})\\), con \\(k=\\ln2/t_{1/2}\\). Se \\(t_{1/2}={{t}}\\) anni, quale percentuale del valore stazionario si raggiunge dopo \\({{T}}\\) anni?",
+   "explanation": "Si ha \\(kt=\\ln2\\cdot{{T}}/{{t}}\\simeq{{ln(2)*T/t|2}}\\), e \\(1-e^{-kt}\\simeq{{risposta|1}}\\%\\). Dopo un tempo di dimezzamento si è a metà, dopo 3,32 al 90%.",
+   "avanzato": true,
+   "format": "\\({{valore|1}}\\%\\)",
+   "distractors": [
+    {
+     "value": "exp(-ln(2)*T/t)*100",
+     "why": "Quella è la frazione che manca al valore stazionario."
+    },
+    {
+     "value": "(1-exp(-ln(2)*T/t))*50",
+     "why": "Il valore stazionario corrisponde al cento per cento."
+    },
+    {
+     "value": "(1-exp(-T/t))*100",
+     "why": "La costante è \\(\\ln2/t_{1/2}\\)."
+    },
+    {
+     "value": "(1-pow(0.25,T/t))*100",
+     "why": "In un tempo di dimezzamento si percorre metà della distanza dal valore stazionario."
+    }
+   ]
+  },
+  {
+   "id": "pb07-dimezzamento",
+   "topic": "il tempo di dimezzamento",
+   "concepts": [
+    "tempo di dimezzamento",
+    "decomposizione del primo ordine"
+   ],
+   "difficulty": "alta",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "f",
+     "values": [
+      0.5,
+      0.75,
+      0.8,
+      0.9,
+      0.95,
+      0.99
+     ]
+    },
+    {
+     "name": "t",
+     "from": 1,
+     "to": 100
+    }
+   ],
+   "guards": [
+    "abs(t)"
+   ],
+   "answer": "t*log2(1/(1-f))",
+   "check": "risposta-t*log2(1/(1-f))",
+   "prompt": "Una molecola con tempo di dimezzamento di \\({{t}}\\) anni viene prodotta a ritmo costante in un lago. Dopo quanti anni la concentrazione raggiunge il \\({{f*100}}\\%\\) del valore stazionario?",
+   "explanation": "Serve \\(1-e^{-kt}={{f}}\\), cioè \\(2^{-t/t_{1/2}}={{1-f|2}}\\): \\(t=t_{1/2}\\log_2(1/{{1-f|2}})\\simeq{{risposta|1}}\\) anni.",
+   "avanzato": true,
+   "format": "\\({{valore|1}}\\) anni",
+   "distractors": [
+    {
+     "value": "t*f",
+     "why": "L’avvicinamento è esponenziale."
+    },
+    {
+     "value": "t*ln(1/(1-f))",
+     "why": "Con il tempo di dimezzamento si usa il logaritmo in base due."
+    },
+    {
+     "value": "t/(1-f)",
+     "why": "Il tempo dipende dal logaritmo del rapporto."
+    },
+    {
+     "value": "t*log10(1/(1-f))",
+     "why": "Con il tempo di dimezzamento si usa il logaritmo in base due."
+    }
+   ]
+  },
+  {
+   "id": "pb07-ricambio",
+   "topic": "ambienti che concentrano",
+   "concepts": [
+    "ambienti che concentrano",
+    "valore stazionario"
+   ],
+   "difficulty": "alta",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "P",
+     "from": 0.5,
+     "to": 10.0,
+     "step": 0.5
+    },
+    {
+     "name": "t",
+     "from": 5,
+     "to": 100,
+     "step": 5
+    },
+    {
+     "name": "q",
+     "from": 0.01,
+     "to": 0.5,
+     "step": 0.01
+    }
+   ],
+   "guards": [
+    "max(0,q*t/ln(2)-0.3)*max(0,3-q*t/ln(2))"
+   ],
+   "answer": "P/(ln(2)/t+q)",
+   "check": "risposta-P/(ln(2)/t+q)",
+   "prompt": "Un lago riceve \\({{P|1}}\\ \\mathrm{\\mu mol/(L\\,anno)}\\) di una molecola con tempo di dimezzamento di \\({{t}}\\) anni, e un ricambio d’acqua ne porta via una frazione \\(q={{q|2}}\\) all’anno. Quale concentrazione stazionaria raggiunge?",
+   "explanation": "Il ricambio si somma alla decomposizione: \\(c_\\infty=P/(k+q)\\), con \\(k=\\ln2/{{t}}\\simeq{{ln(2)/t|3}}\\): \\({{risposta|1}}\\ \\mathrm{\\mu mol/L}\\).",
+   "format": "\\({{valore|1}}\\ \\mathrm{\\mu mol/L}\\)",
+   "distractors": [
+    {
+     "value": "P*t/ln(2)",
+     "why": "Il ricambio porta via molecole e abbassa il valore stazionario."
+    },
+    {
+     "value": "P/q",
+     "why": "Va considerata anche la decomposizione."
+    },
+    {
+     "value": "P*t/ln(2)+P/q",
+     "why": "Le due perdite si sommano nel denominatore."
+    },
+    {
+     "value": "P*t/ln(2)*q",
+     "why": "Il ricambio si somma alla costante di decomposizione."
+    }
+   ]
+  },
+  {
+   "id": "pb07-termoforesi",
+   "topic": "la termoforesi",
+   "concepts": [
+    "termoforesi"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "dT",
+     "from": 5,
+     "to": 60
+    }
+   ],
+   "guards": [
+    "abs(dT)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Una fessura stretta in una roccia porosa è attraversata da una differenza di temperatura di \\({{dT}}\\ ^\\circ\\mathrm C\\). Che cosa accade alle molecole organiche grandi disciolte nell’acqua?",
+   "explanation": "La convezione e la termoforesi, il moto delle molecole lungo il gradiente di temperatura, le accumulano nella parte fredda della fessura, anche di migliaia di volte.",
+   "choices": [
+    {
+     "text": "si concentrano nella parte fredda della fessura",
+     "correct": true
+    },
+    {
+     "text": "si concentrano nella parte calda",
+     "why": "Le molecole grandi migrano verso il freddo."
+    },
+    {
+     "text": "restano distribuite in modo uniforme",
+     "why": "Il gradiente sposta le molecole."
+    },
+    {
+     "text": "si decompongono tutte",
+     "why": "Il gradiente le sposta e le concentra."
+    },
+    {
+     "text": "evaporano",
+     "why": "Le molecole grandi restano in soluzione."
+    }
+   ]
+  },
+  {
+   "id": "pb07-montmorillonite",
+   "topic": "la montmorillonite",
+   "concepts": [
+    "montmorillonite"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "n",
+     "from": 10,
+     "to": 50,
+     "step": 2
+    }
+   ],
+   "guards": [
+    "abs(n)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Su un’argilla comune si formano catene di RNA lunghe fino a \\({{n}}\\) nucleotidi a partire da nucleotidi attivati, come negli esperimenti di Ferris del 1996. Di quale argilla si tratta, e che ruolo ha?",
+   "explanation": "È la montmorillonite: adsorbe le molecole organiche sulle sue superfici, le concentra e catalizza la polimerizzazione dei nucleotidi attivati.",
+   "choices": [
+    {
+     "text": "montmorillonite, che adsorbe i nucleotidi e ne catalizza la polimerizzazione",
+     "correct": true
+    },
+    {
+     "text": "calcite, che rende chirali le catene",
+     "why": "Le catene di Ferris si formarono sulla montmorillonite."
+    },
+    {
+     "text": "quarzo, che fornisce fosfato",
+     "why": "Il quarzo è silice, priva di fosfato."
+    },
+    {
+     "text": "ghiaccio, che concentra i soluti",
+     "why": "Il ghiaccio non è un’argilla."
+    },
+    {
+     "text": "magnetite, che produce idrogeno",
+     "why": "L’argilla di Ferris è la montmorillonite."
+    }
+   ]
+  },
+  {
+   "id": "pb07-freddo",
+   "topic": "il vantaggio del freddo",
+   "concepts": [
+    "legge di Arrhenius"
+   ],
+   "difficulty": "alta",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "Ea",
+     "from": 60,
+     "to": 130,
+     "step": 2
+    },
+    {
+     "name": "T",
+     "from": 15,
+     "to": 60
+    }
+   ],
+   "guards": [
+    "abs(T)"
+   ],
+   "answer": "exp(Ea*1000/8.314*(1/273.15-1/(T+273.15)))",
+   "check": "risposta-exp(Ea*1000/8.314*(1/273.15-1/(T+273.15)))",
+   "prompt": "Una molecola si decompone con energia di attivazione di \\({{Ea}}\\ \\mathrm{kJ/mol}\\). Quante volte più a lungo vive a \\(0\\ ^\\circ\\mathrm C\\) che a \\({{T}}\\ ^\\circ\\mathrm C\\)?",
+   "explanation": "Il rapporto dei tempi di dimezzamento è \\(\\exp[\\frac{E_a}{R}(\\frac1{273{,}15}-\\frac1{ {{T+273.15|2}} })]\\simeq{{risposta|1}}\\). Per il ribosio, con 107 kJ/mol, il freddo allunga la vita di cinquanta volte rispetto a 25 °C.",
+   "avanzato": true,
+   "format": "\\({{valore|1}}\\)",
+   "distractors": [
+    {
+     "value": "exp(Ea/8.314*(1/273.15-1/(T+273.15)))",
+     "why": "L’energia va in joule per mole."
+    },
+    {
+     "value": "(T+273.15)/273.15",
+     "why": "La dipendenza dalla temperatura è esponenziale."
+    },
+    {
+     "value": "exp(Ea*1000/8.314*(1/273.15-1/(T+273.15)))/2",
+     "why": "Il rapporto dei tempi è il rapporto delle costanti, senza fattori."
+    },
+    {
+     "value": "Ea*1000/8.314*(1/273.15-1/(T+273.15))",
+     "why": "Il rapporto è l’esponenziale di questo numero."
+    }
+   ]
+  }
+ ]
+}
