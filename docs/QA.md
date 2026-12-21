@@ -1,3 +1,25 @@
+# Collaudo GAIA 2.4.0
+
+Eseguito il 21 dicembre 2026 sul ramo `feat/2.4.0-chimica`, costruito sopra la 2.3.0 (pull request #130), con Node.js 22.
+
+| Controllo | Comando | Risultato |
+|---|---|---:|
+| Test Node | `node --test tests/*.test.mjs` | 966 / 966 |
+| Modelli parametrici: estrazioni verificate, riserva, concetti coperti, pianeta di ogni banca | `node --test tests/quiz-modelli.test.mjs` | 9 / 9 |
+| Banche di matematica, fisica e chimica | `node scripts/quiz-modelli.mjs --check` | 90 banche, 1564 modelli, 10.814.635 quesiti |
+| Indici aggiornati | `node scripts/ricerca.mjs --check`, `node scripts/moduli.mjs --check`, `node scripts/varieta-moduli.mjs --check` e `node scripts/quiz-modelli.mjs --check` | i file corrispondono al codice |
+| Segni accostati, coefficienti unitari, testo e spiegazione | `node tools/qa_quiz_segni.mjs` | nessuno |
+| Riferimenti e risorse | `node scripts/check.mjs` | 4417 / 4417 |
+| Distribuzione `dist/` servita via HTTP | `node scripts/http_smoke.mjs` | 362 controlli |
+| Flussi applicativi | `node tools/qa_application_curriculum.mjs` | 283 controlli |
+| Atlante in Chromium con WebGL 2 | `python3 tools/qa_atlas_browser.py --root dist` | 23 controlli |
+| Console e scelta della prova in Chromium, a 1600 × 1000 e 390 × 844 | `python3 tools/qa_console_browser.py` | 68 controlli |
+| Coerenza del sito in Chromium | `python3 tools/qa_coerenza_browser.py` | 44 controlli |
+
+Ogni banca di chimica è passata, appena scritta, per gli stessi controlli: tutti i concetti della carta coperti,
+almeno venti varianti valide per modello e novecento per banca, cinque alternative distinte a ogni estrazione, nessuna
+alternativa con quattro o più cifre decimali e nessun motivo d'errore più corto di venti caratteri.
+
 # Collaudo GAIA 2.3.0
 
 Eseguito il 20 dicembre 2026 sul ramo `feat/2.3.0-scelta`, costruito sopra la 2.2.0 (pull request #129), con Node.js 22.

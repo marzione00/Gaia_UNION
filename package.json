@@ -1,6 +1,6 @@
 {
   "name": "gaia-beyond-knowledge",
-  "version": "2.3.0",
+  "version": "2.4.0",
   "private": true,
   "type": "module",
   "description": "Atlante scientifico WebGL 2 con matematica, ricerca planetaria e Daisyworld",

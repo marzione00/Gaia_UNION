@@ -1,5 +1,5 @@
 {
-  "version": "2.3.0",
+  "version": "2.4.0",
   "passed": 362,
   "checks": [
     {
@@ -1649,7 +1649,7 @@
     {
       "path": "content/quiz-modelli/index.json",
       "status": 200,
-      "bytes": 18295,
+      "bytes": 25015,
       "type": "application/json; charset=utf-8"
     },
     {
@@ -1985,7 +1985,7 @@
     {
       "path": "src/app.js",
       "status": 200,
-      "bytes": 474514,
+      "bytes": 474515,
       "type": "text/javascript; charset=utf-8"
     },
     {
