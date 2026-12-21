@@ -4,7 +4,7 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 1786 su 99 unità delle 125 con moduli, per una riserva di 11.879.140 quesiti concreti. I concetti coperti sono 1750 dei 1750 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 1815 su 100 unità delle 125 con moduli, per una riserva di 11.903.315 quesiti concreti. I concetti coperti sono 1775 dei 1775 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
@@ -17,6 +17,7 @@ Finora i modelli sono 1786 su 99 unità delle 125 con moduli, per una riserva di
 | biology-07 | 25 | 48.171 | 24 | 24 | nessuno |
 | biology-08 | 29 | 610.135 | 30 | 30 | nessuno |
 | biology-09 | 26 | 22.493 | 26 | 26 | nessuno |
+| biology-10 | 29 | 24.175 | 25 | 25 | nessuno |
 | chemistry-01 | 17 | 3893 | 20 | 20 | nessuno |
 | chemistry-02 | 22 | 39.776 | 20 | 20 | nessuno |
 | chemistry-03 | 18 | 1776 | 18 | 18 | nessuno |
@@ -392,6 +393,42 @@ Difficoltà: 9 base, 13 media, 7 alta.
 | `pb09-encelado` | abitabilità | media | 90 | 333 | abitabilità |
 
 Difficoltà: 6 base, 17 media, 3 alta.
+
+## biology-10
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pb10-nucleotide` | il nucleotide | base | 70 | 39 | nucleotide; RNA |
+| `pb10-dna` | RNA e DNA | media | 80 | 59 | RNA |
+| `pb10-legami` | il legame fosfodiesterico | base | 70 | 36 | legame fosfodiesterico |
+| `pb10-forcina` | forcine e appaiamento delle basi | base | 80 | 132 | appaiamento delle basi; forcina |
+| `pb10-ribozima` | la scoperta dei ribozimi | media | 80 | 49 | ribozima |
+| `pb10-ribosoma` | il ribosoma | media | 90 | 26 | ribosoma |
+| `pb10-peptidil` | il centro della peptidil transferasi | media | 80 | 21 | centro della peptidil transferasi |
+| `pb10-fossili` | fossili molecolari | media | 80 | 26 | fossili molecolari |
+| `pb10-viroidi` | i viroidi | base | 70 | 81 | viroidi |
+| `pb10-stampo` | copiatura su stampo | media | 80 | 71 | copiatura su stampo |
+| `pb10-attivati` | nucleotidi attivati | media | 80 | 36 | nucleotidi attivati |
+| `pb10-geometrica` | crescita geometrica | media | 90 | 8252 | crescita geometrica |
+| `pb10-raddoppio` | il tempo di raddoppio | alta | 100 | 88 | crescita geometrica |
+| `pb10-mille` | quanti cicli per mille copie | alta | 100 | 66 | crescita geometrica |
+| `pb10-parabolica` | crescita parabolica | media | 100 | 4752 | crescita parabolica |
+| `pb10-coesistenza` | parabola e selezione | media | 80 | 39 | crescita parabolica |
+| `pb10-spiegelman` | evoluzione in provetta | alta | 100 | 65 | evoluzione in provetta |
+| `pb10-aptamero` | gli aptameri | base | 70 | 22 | aptamero |
+| `pb10-spazio` | lo spazio delle sequenze | media | 90 | 50 | spazio delle sequenze |
+| `pb10-miscela` | una miscela di sequenze | media | 100 | 130 | spazio delle sequenze; evoluzione in provetta |
+| `pb10-ligasi` | la ligasi di classe I | media | 80 | 21 | ligasi di classe I |
+| `pb10-precisione` | la precisione di copiatura | media | 100 | 1824 | precisione di copiatura |
+| `pb10-esatte` | copie esatte in una popolazione | alta | 100 | 7910 | precisione di copiatura; soglia d'errore |
+| `pb10-soglia` | la soglia d’errore | alta | 110 | 200 | soglia d'errore |
+| `pb10-polimerasi` | il ribozima polimerasi | media | 80 | 24 | ribozima polimerasi |
+| `pb10-tna` | il TNA | media | 80 | 27 | TNA |
+| `pb10-pna` | il PNA | media | 80 | 35 | PNA |
+| `pb10-mondo` | il mondo a RNA | base | 70 | 45 | mondo a RNA |
+| `pb10-compartimento` | la compartimentazione | media | 80 | 49 | compartimentazione |
+
+Difficoltà: 6 base, 18 media, 5 alta.
 
 ## chemistry-01
 

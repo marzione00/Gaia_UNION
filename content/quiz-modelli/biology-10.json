@@ -1,0 +1,1390 @@
+{
+ "schemaVersion": 1,
+ "unit": "biology-10",
+ "planet": 84,
+ "discipline": "Biologia",
+ "livello": "base",
+ "title": "Il mondo a RNA · modelli parametrici",
+ "nota": "Ogni modello dichiara i parametri, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente e la formula di ciascun distrattore. Un seme estrae un quesito concreto.",
+ "templates": [
+  {
+   "id": "pb10-nucleotide",
+   "topic": "il nucleotide",
+   "concepts": [
+    "nucleotide",
+    "RNA"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "n",
+     "from": 20,
+     "to": 400,
+     "step": 10
+    }
+   ],
+   "guards": [
+    "abs(n)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Una catena di RNA contiene \\({{n}}\\) nucleotidi. Di che cosa è fatto ciascuno di essi?",
+   "explanation": "Ogni nucleotide dell’RNA è formato da uno zucchero a cinque atomi di carbonio, il ribosio, da un gruppo fosfato e da una base azotata: adenina, guanina, citosina o uracile.",
+   "choices": [
+    {
+     "text": "ribosio, gruppo fosfato e base azotata",
+     "correct": true
+    },
+    {
+     "text": "desossiribosio, gruppo fosfato e timina",
+     "why": "Quelli sono componenti del DNA."
+    },
+    {
+     "text": "un amminoacido e un gruppo fosfato",
+     "why": "Gli amminoacidi formano le proteine."
+    },
+    {
+     "text": "glucosio e una base azotata",
+     "why": "Lo zucchero dell’RNA ha cinque atomi di carbonio."
+    },
+    {
+     "text": "un acido grasso e una base azotata",
+     "why": "Gli acidi grassi formano le membrane."
+    }
+   ]
+  },
+  {
+   "id": "pb10-dna",
+   "topic": "RNA e DNA",
+   "concepts": [
+    "RNA"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "a",
+     "from": 2,
+     "to": 60
+    }
+   ],
+   "guards": [
+    "abs(a)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un RNA conservato per \\({{a}}\\) giorni in acqua si spezza, mentre un DNA della stessa sequenza resta intatto. Quale differenza chimica lo spiega?",
+   "explanation": "Il ribosio dell’RNA porta un ossidrile in posizione 2′, che può attaccare il fosfato vicino e spezzare la catena. Il desossiribosio del DNA ne è privo: per questo il DNA è adatto a un archivio permanente.",
+   "choices": [
+    {
+     "text": "l’ossidrile in posizione 2′ del ribosio",
+     "correct": true
+    },
+    {
+     "text": "la timina al posto dell’uracile",
+     "why": "La timina aiuta la riparazione, senza rendere più stabile la catena."
+    },
+    {
+     "text": "il numero di gruppi fosfato",
+     "why": "Entrambi hanno un fosfato per nucleotide."
+    },
+    {
+     "text": "la presenza di zolfo nell’RNA",
+     "why": "L’RNA contiene C, H, O, N e P."
+    },
+    {
+     "text": "la doppia elica dell’RNA",
+     "why": "Nelle cellule l’RNA è quasi sempre a filamento singolo."
+    }
+   ]
+  },
+  {
+   "id": "pb10-legami",
+   "topic": "il legame fosfodiesterico",
+   "concepts": [
+    "legame fosfodiesterico"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "n",
+     "from": 5,
+     "to": 40
+    }
+   ],
+   "guards": [
+    "abs(n)"
+   ],
+   "answer": "n-1",
+   "check": "risposta-n+1",
+   "prompt": "Una catena lineare di RNA contiene \\({{n}}\\) nucleotidi. Quanti legami fosfodiesterici la tengono unita, e quante molecole d’acqua si sono liberate formandola?",
+   "explanation": "Ogni legame unisce il fosfato sul carbonio 5′ di un nucleotide all’ossidrile 3′ del precedente, liberando una molecola d’acqua: in una catena lineare i legami sono uno meno dei nucleotidi, cioè \\({{risposta}}\\), e altrettante le molecole d’acqua.",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "n",
+     "why": "In una catena lineare i legami sono uno meno dei nucleotidi."
+    },
+    {
+     "value": "2*n",
+     "why": "Ogni legame unisce due nucleotidi vicini."
+    },
+    {
+     "value": "n+1",
+     "why": "Le due estremità della catena sono libere."
+    },
+    {
+     "value": "n-2",
+     "why": "Fra \\(n\\) nucleotidi in fila ci sono \\(n-1\\) legami."
+    }
+   ]
+  },
+  {
+   "id": "pb10-forcina",
+   "topic": "forcine e appaiamento delle basi",
+   "concepts": [
+    "appaiamento delle basi",
+    "forcina"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "gc",
+     "from": 1,
+     "to": 12
+    },
+    {
+     "name": "au",
+     "from": 1,
+     "to": 12
+    }
+   ],
+   "guards": [
+    "abs(gc-au)"
+   ],
+   "answer": "3*gc+2*au",
+   "check": "risposta-3*gc-2*au",
+   "prompt": "Lo stelo di una forcina di RNA contiene \\({{gc}}\\) coppie G–C e \\({{au}}\\) coppie A–U. Quanti legami a idrogeno tengono unito lo stelo?",
+   "explanation": "Ogni coppia G–C ha tre legami a idrogeno, ogni coppia A–U due: \\(3\\cdot{{gc}}+2\\cdot{{au}}={{risposta}}\\). Per questo gli stampi ricchi di G e C trattengono meglio i monomeri nella copiatura senza enzimi.",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "2*gc+3*au",
+     "why": "G–C ha tre legami, A–U due."
+    },
+    {
+     "value": "2*(gc+au)",
+     "why": "Le coppie G–C hanno un legame in più."
+    },
+    {
+     "value": "gc+au",
+     "why": "Ogni coppia ha più di un legame a idrogeno."
+    },
+    {
+     "value": "3*(gc+au)",
+     "why": "Le coppie A–U hanno due legami."
+    }
+   ]
+  },
+  {
+   "id": "pb10-ribozima",
+   "topic": "la scoperta dei ribozimi",
+   "concepts": [
+    "ribozima"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "a",
+     "from": 1982,
+     "to": 2030
+    }
+   ],
+   "guards": [
+    "abs(a)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Nel \\({{a}}\\) un corso ricostruisce l’esperimento di Cech sull’introne di \\(\\textit{Tetrahymena}\\). Quale controllo escluse che il taglio fosse opera di una proteina contaminante?",
+   "explanation": "Il gruppo produsse l’RNA in provetta, con un enzima batterico, a partire da un DNA clonato: un RNA mai stato a contatto con le proteine del protozoo. Anche così l’introne si staccava: l’RNA era un catalizzatore, un ribozima.",
+   "choices": [
+    {
+     "text": "l’RNA, prodotto in provetta e mai a contatto con le proteine del protozoo, si tagliava lo stesso",
+     "correct": true
+    },
+    {
+     "text": "l’RNA si tagliava soltanto in presenza delle proteine del nucleo",
+     "why": "Il taglio avveniva in assenza di proteine."
+    },
+    {
+     "text": "si aggiunsero enzimi che digeriscono l’RNA",
+     "why": "Il controllo riguardava le proteine."
+    },
+    {
+     "text": "si scaldò l’RNA fino a distruggerlo",
+     "why": "Un RNA distrutto non si sarebbe potuto tagliare."
+    },
+    {
+     "text": "si usò DNA al posto dell’RNA",
+     "why": "L’esperimento riguardava l’RNA dell’introne."
+    }
+   ]
+  },
+  {
+   "id": "pb10-ribosoma",
+   "topic": "il ribosoma",
+   "concepts": [
+    "ribosoma"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "M",
+     "from": 2.0,
+     "to": 4.5,
+     "step": 0.1
+    }
+   ],
+   "guards": [
+    "abs(M)"
+   ],
+   "answer": "M*1e6*2/3/330",
+   "check": "risposta-M*1e6*2/3/330",
+   "prompt": "Un ribosoma batterico ha massa di circa \\({{M|1}}\\ \\mathrm{MDa}\\), e l’RNA ne costituisce circa due terzi. Con una massa media di \\(330\\ \\mathrm{Da}\\) per nucleotide, quanti nucleotidi contiene in tutto il suo RNA?",
+   "explanation": "La massa dell’RNA è \\({{M|1}}\\cdot10^6\\cdot2/3\\ \\mathrm{Da}\\), e divisa per 330 dà circa \\({{risposta|0}}\\) nucleotidi, distribuiti in tre molecole di RNA ribosomiale.",
+   "format": "\\({{valore|0}}\\)",
+   "distractors": [
+    {
+     "value": "M*1e6/330",
+     "why": "Soltanto due terzi della massa sono RNA."
+    },
+    {
+     "value": "M*1e6/3/330",
+     "why": "L’RNA costituisce due terzi della massa."
+    },
+    {
+     "value": "M*1e3*2/3/330",
+     "why": "Un megadalton vale un milione di dalton."
+    },
+    {
+     "value": "M*1e6*2/3/110",
+     "why": "La massa media di un nucleotide è 330 Da."
+    }
+   ]
+  },
+  {
+   "id": "pb10-peptidil",
+   "topic": "il centro della peptidil transferasi",
+   "concepts": [
+    "centro della peptidil transferasi"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "d",
+     "from": 1.0,
+     "to": 3.0,
+     "step": 0.1
+    }
+   ],
+   "guards": [
+    "abs(d)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Nella struttura del ribosoma del 2000 nessuna proteina si avvicina a meno di circa \\({{d|1}}\\ \\mathrm{nm}\\) dal punto in cui si forma il legame peptidico. Che cosa se ne conclude?",
+   "explanation": "Il centro della peptidil transferasi è circondato soltanto da RNA: il legame peptidico, da cui dipendono tutte le proteine, è catalizzato da RNA, e il ribosoma è un ribozima.",
+   "choices": [
+    {
+     "text": "il legame peptidico è catalizzato dall’RNA",
+     "correct": true
+    },
+    {
+     "text": "le proteine del ribosoma fanno tutto il lavoro chimico",
+     "why": "Nessuna proteina è abbastanza vicina al sito."
+    },
+    {
+     "text": "il ribosoma è privo di RNA",
+     "why": "L’RNA costituisce circa due terzi della massa."
+    },
+    {
+     "text": "il legame peptidico si forma senza catalizzatore",
+     "why": "Il ribosoma accelera molto la reazione."
+    },
+    {
+     "text": "il DNA catalizza la sintesi delle proteine",
+     "why": "Il DNA è assente dal ribosoma."
+    }
+   ]
+  },
+  {
+   "id": "pb10-fossili",
+   "topic": "fossili molecolari",
+   "concepts": [
+    "fossili molecolari"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "n",
+     "from": 5,
+     "to": 30
+    }
+   ],
+   "guards": [
+    "abs(n)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "La replicazione del DNA comincia sempre da un breve innesco di RNA di circa \\({{n}}\\) nucleotidi. Perché questo fatto è considerato un fossile molecolare?",
+   "explanation": "Le DNA polimerasi allungano una catena ma non sanno cominciarla, e l’inizio spetta all’RNA. Come la sintesi dei desossiribonucleotidi dai ribonucleotidi e della timina dall’uracile, suggerisce che il DNA sia un derivato dell’RNA, aggiunto in un secondo tempo.",
+   "choices": [
+    {
+     "text": "suggerisce che il DNA sia venuto dopo l’RNA",
+     "correct": true
+    },
+    {
+     "text": "dimostra che il DNA è più antico dell’RNA",
+     "why": "L’innesco di RNA indica il contrario."
+    },
+    {
+     "text": "è un errore della cellula senza significato",
+     "why": "Accade in tutti i viventi, in modo regolare."
+    },
+    {
+     "text": "mostra che l’RNA è più stabile del DNA",
+     "why": "L’RNA è meno stabile del DNA."
+    },
+    {
+     "text": "prova che le proteine sono inutili",
+     "why": "Le DNA polimerasi sono proteine indispensabili."
+    }
+   ]
+  },
+  {
+   "id": "pb10-viroidi",
+   "topic": "i viroidi",
+   "concepts": [
+    "viroidi"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "n",
+     "from": 240,
+     "to": 400,
+     "step": 2
+    }
+   ],
+   "guards": [
+    "abs(n)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un viroide è un RNA circolare di \\({{n}}\\) nucleotidi che infetta una pianta. Che cosa lo distingue da un virus?",
+   "explanation": "Un viroide è privo di geni per proteine e di involucro: si fa copiare dagli enzimi della cellula ospite, e alcuni contengono ribozimi a testa di martello che tagliano le copie alla lunghezza giusta. Diener li propose come relitti di un’epoca precellulare.",
+   "choices": [
+    {
+     "text": "è RNA nudo che non codifica alcuna proteina",
+     "correct": true
+    },
+    {
+     "text": "è un DNA a doppio filamento",
+     "why": "Il viroide è un RNA circolare."
+    },
+    {
+     "text": "ha un involucro di proteine più grande di quello di un virus",
+     "why": "Il viroide è privo di involucro."
+    },
+    {
+     "text": "ha un metabolismo proprio",
+     "why": "Si fa copiare dagli enzimi della pianta."
+    },
+    {
+     "text": "è un batterio molto piccolo",
+     "why": "È una molecola di RNA, senza cellula."
+    }
+   ]
+  },
+  {
+   "id": "pb10-stampo",
+   "topic": "copiatura su stampo",
+   "concepts": [
+    "copiatura su stampo"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "p",
+     "from": 20,
+     "to": 90
+    }
+   ],
+   "guards": [
+    "abs(p)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Uno stampo di RNA con il \\({{p}}\\%\\) di basi A e U viene copiato senza enzimi. Quali ostacoli rendono difficile la copiatura?",
+   "explanation": "Le coppie A–U, con due soli legami a idrogeno, trattengono poco i monomeri; gli errori sono frequenti; e la doppia elica formata tende a restare unita, perché le catene si riappaiano più in fretta di quanto si copi un nuovo filamento.",
+   "choices": [
+    {
+     "text": "A–U trattiene poco i monomeri e la doppia elica resta unita",
+     "correct": true
+    },
+    {
+     "text": "l’RNA si copia soltanto con enzimi proteici",
+     "why": "Copie senza enzimi sono state ottenute con nucleotidi attivati."
+    },
+    {
+     "text": "le coppie A–U sono troppo stabili",
+     "why": "A–U ha meno legami di G–C."
+    },
+    {
+     "text": "lo stampo si consuma a ogni copia",
+     "why": "Lo stampo resta e può essere riusato."
+    },
+    {
+     "text": "le basi A e U non si appaiano mai",
+     "why": "A e U si appaiano con due legami a idrogeno."
+    }
+   ]
+  },
+  {
+   "id": "pb10-attivati",
+   "topic": "nucleotidi attivati",
+   "concepts": [
+    "nucleotidi attivati"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "n",
+     "from": 5,
+     "to": 40
+    }
+   ],
+   "guards": [
+    "abs(n)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Su uno stampo di citosine, nucleotidi di guanina si uniscono spontaneamente in catene di circa \\({{n}}\\) unità. Che cosa fornisce loro l’energia per formare i legami in acqua?",
+   "explanation": "L’unione in acqua è sfavorevole, perché libera una molecola d’acqua. I nucleotidi attivati portano un gruppo imidazolico legato al fosfato, come il 2-metilimidazolo, e reagiscono spontaneamente con l’ossidrile del vicino.",
+   "choices": [
+    {
+     "text": "un gruppo imidazolico legato al fosfato",
+     "correct": true
+    },
+    {
+     "text": "la luce del Sole assorbita dalle basi",
+     "why": "L’energia è chimica, portata dal nucleotide stesso."
+    },
+    {
+     "text": "il calore dello stampo",
+     "why": "L’energia viene dal gruppo attivante."
+    },
+    {
+     "text": "un enzima polimerasi",
+     "why": "Gli esperimenti di Orgel sono senza enzimi."
+    },
+    {
+     "text": "l’ossidrile in 2′ del ribosio",
+     "why": "Il legame si forma con l’ossidrile 3′, e l’energia viene dal gruppo attivante."
+    }
+   ]
+  },
+  {
+   "id": "pb10-geometrica",
+   "topic": "crescita geometrica",
+   "concepts": [
+    "crescita geometrica"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "f",
+     "from": 0.1,
+     "to": 1.0,
+     "step": 0.05
+    },
+    {
+     "name": "n",
+     "from": 3,
+     "to": 25
+    },
+    {
+     "name": "N0",
+     "from": 1,
+     "to": 20
+    }
+   ],
+   "guards": [
+    "abs(f)"
+   ],
+   "answer": "N0*pow(1+f,n)",
+   "check": "risposta/(N0*pow(1+f,n))-1",
+   "prompt": "In ogni ciclo una frazione \\(f={{f|2}}\\) delle molecole presenti produce una copia. Partendo da \\({{N0}}\\) molecole, quante ce ne sono dopo \\({{n}}\\) cicli, senza limiti di risorse?",
+   "explanation": "Ogni ciclo moltiplica la popolazione per \\(1+f\\): \\(N={{N0}}\\cdot{{1+f|2}}^{ {{n}} }\\simeq{{risposta/pow(10,floor(log10(risposta)))|2}}\\cdot10^{{{floor(log10(risposta))}}}\\).",
+   "format": "\\({{valore/pow(10,floor(log10(valore)))|2}}\\cdot10^{{{floor(log10(valore))}}}\\)",
+   "distractors": [
+    {
+     "value": "N0*pow(2,n)",
+     "why": "Ogni molecola si copia con probabilità \\(f\\), e il fattore è \\(1+f\\)."
+    },
+    {
+     "value": "N0*(1+f*n)",
+     "why": "La crescita è moltiplicativa, ciclo dopo ciclo."
+    },
+    {
+     "value": "N0*pow(f,n)",
+     "why": "A ogni ciclo si aggiungono le copie alle molecole già presenti."
+    },
+    {
+     "value": "N0*pow(1+f,n-1)",
+     "why": "Il fattore si applica in ciascuno degli \\(n\\) cicli."
+    }
+   ]
+  },
+  {
+   "id": "pb10-raddoppio",
+   "topic": "il tempo di raddoppio",
+   "concepts": [
+    "crescita geometrica"
+   ],
+   "difficulty": "alta",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "f",
+     "from": 0.05,
+     "to": 0.95,
+     "step": 0.01
+    }
+   ],
+   "guards": [
+    "abs(f)"
+   ],
+   "answer": "ln(2)/ln(1+f)",
+   "check": "risposta-ln(2)/ln(1+f)",
+   "prompt": "Un replicatore copia a ogni ciclo una frazione \\(f={{f|2}}\\) delle molecole. Quanti cicli servono per raddoppiare la popolazione?",
+   "explanation": "Da \\((1+f)^{n_2}=2\\) si ricava \\(n_2=\\ln2/\\ln(1+f)\\simeq{{risposta|2}}\\) cicli. Con \\(f=0{,}5\\) servono circa 1,7 cicli.",
+   "avanzato": true,
+   "format": "\\({{valore|2}}\\)",
+   "distractors": [
+    {
+     "value": "1/f",
+     "why": "La crescita è composta: si usa il logaritmo."
+    },
+    {
+     "value": "ln(1+f)/ln(2)",
+     "why": "Il rapporto è rovesciato."
+    },
+    {
+     "value": "ln(2)/f",
+     "why": "Quella è un’approssimazione valida soltanto per \\(f\\) piccolo."
+    },
+    {
+     "value": "log10(2)/ln(1+f)",
+     "why": "Numeratore e denominatore vanno nella stessa base."
+    }
+   ]
+  },
+  {
+   "id": "pb10-mille",
+   "topic": "quanti cicli per mille copie",
+   "concepts": [
+    "crescita geometrica"
+   ],
+   "difficulty": "alta",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "f",
+     "from": 0.2,
+     "to": 1.0,
+     "step": 0.05
+    },
+    {
+     "name": "X",
+     "values": [
+      100,
+      500,
+      1000,
+      5000,
+      10000
+     ]
+    }
+   ],
+   "guards": [
+    "abs(ln(X)/ln(1+f)-round(ln(X)/ln(1+f)))"
+   ],
+   "answer": "ceil(ln(X)/ln(1+f))",
+   "check": "risposta-ceil(ln(X)/ln(1+f))",
+   "prompt": "Partendo da una molecola, con \\(f={{f|2}}\\), quanti cicli servono per superare le \\({{X}}\\) molecole?",
+   "explanation": "Serve \\((1+f)^n>{{X}}\\), cioè \\(n>\\ln{{X}}/\\ln{{1+f|2}}\\simeq{{ln(X)/ln(1+f)|2}}\\): \\({{risposta}}\\) cicli.",
+   "avanzato": true,
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "floor(ln(X)/ln(1+f))",
+     "why": "Con un ciclo in meno la popolazione resta sotto la soglia."
+    },
+    {
+     "value": "ceil(X/(1+f)/100)",
+     "why": "La crescita è esponenziale: si usa il logaritmo."
+    },
+    {
+     "value": "ceil(ln(X)/ln(2))",
+     "why": "Il fattore per ciclo è \\(1+f\\)."
+    },
+    {
+     "value": "ceil(ln(X)/ln(1+f))+2",
+     "why": "Basta il primo intero che supera il valore richiesto."
+    }
+   ]
+  },
+  {
+   "id": "pb10-parabolica",
+   "topic": "crescita parabolica",
+   "concepts": [
+    "crescita parabolica"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "N0",
+     "from": 1,
+     "to": 25
+    },
+    {
+     "name": "kk",
+     "from": 0.1,
+     "to": 2.0,
+     "step": 0.1
+    },
+    {
+     "name": "t",
+     "from": 2,
+     "to": 30
+    }
+   ],
+   "guards": [
+    "max(0,8-kk*t)"
+   ],
+   "answer": "pow(sqrt(N0)+kk*t/2,2)",
+   "check": "risposta-pow(sqrt(N0)+kk*t/2,2)",
+   "prompt": "Un replicatore i cui prodotti restano appaiati cresce secondo \\(\\mathrm dN/\\mathrm dt=k\\sqrt N\\), con \\(k={{kk|1}}\\) e \\(N_0={{N0}}\\). Quante molecole ci sono dopo \\(t={{t}}\\) unità di tempo?",
+   "explanation": "La soluzione è \\(N=(\\sqrt{N_0}+kt/2)^2=({{sqrt(N0)|2}}+{{kk*t/2|2}})^2\\simeq{{risposta|1}}\\): una crescita parabolica, molto più lenta di un’esponenziale.",
+   "format": "\\({{valore|1}}\\)",
+   "distractors": [
+    {
+     "value": "N0*exp(kk*t)",
+     "why": "Quella sarebbe la crescita esponenziale."
+    },
+    {
+     "value": "pow(sqrt(N0)+kk*t,2)",
+     "why": "Nella soluzione compare \\(kt/2\\)."
+    },
+    {
+     "value": "sqrt(N0)+kk*t/2",
+     "why": "La somma va elevata al quadrato."
+    },
+    {
+     "value": "N0+kk*t",
+     "why": "La crescita è quadratica nel tempo."
+    }
+   ]
+  },
+  {
+   "id": "pb10-coesistenza",
+   "topic": "parabola e selezione",
+   "concepts": [
+    "crescita parabolica"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "r",
+     "from": 2,
+     "to": 40
+    }
+   ],
+   "guards": [
+    "abs(r)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Due replicatori competono per le stesse risorse, e uno si copia \\({{r}}\\) per cento più in fretta dell’altro. Che cosa accade se la loro crescita è parabolica anziché esponenziale?",
+   "explanation": "Con la crescita esponenziale il più veloce elimina l’altro, perché il rapporto fra le popolazioni cresce esponenzialmente. Con la crescita parabolica replicatori diversi tendono a coesistere e la selezione non sceglie, come mostrarono Szathmáry e Gladkih nel 1989.",
+   "choices": [
+    {
+     "text": "tendono a coesistere, e la selezione non sceglie",
+     "correct": true
+    },
+    {
+     "text": "il più veloce elimina subito l’altro",
+     "why": "Così accade con la crescita esponenziale."
+    },
+    {
+     "text": "il più lento elimina il più veloce",
+     "why": "Il più lento non ha alcun vantaggio."
+    },
+    {
+     "text": "entrambi si estinguono",
+     "why": "Entrambi continuano a crescere."
+    },
+    {
+     "text": "si fondono in un’unica molecola",
+     "why": "Restano due popolazioni distinte."
+    }
+   ]
+  },
+  {
+   "id": "pb10-spiegelman",
+   "topic": "evoluzione in provetta",
+   "concepts": [
+    "evoluzione in provetta"
+   ],
+   "difficulty": "alta",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "r",
+     "values": [
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20,
+      25
+     ]
+    },
+    {
+     "name": "kk",
+     "from": 3,
+     "to": 12
+    }
+   ],
+   "guards": [
+    "abs(kk/log10(r)-round(kk/log10(r)))"
+   ],
+   "answer": "ceil(kk/log10(r))",
+   "check": "risposta-ceil(kk/log10(r))",
+   "prompt": "In un esperimento come quello di Spiegelman, a ogni trasferimento il rapporto fra una variante veloce e le molecole originali aumenta di \\({{r}}\\) volte. Partendo da una variante ogni \\(10^{ {{kk}} }\\) molecole, dopo quanti trasferimenti la variante supera le originali?",
+   "explanation": "Serve \\(10^{-{{kk}}}\\cdot{{r}}^n>1\\), cioè \\(n>{{kk}}/\\log_{10}{{r}}\\simeq{{kk/log10(r)|2}}\\): \\({{risposta}}\\) trasferimenti. Conta soltanto la velocità di copiatura, e vince la variante più corta.",
+   "avanzato": true,
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "floor(kk/log10(r))",
+     "why": "Con un trasferimento in meno la variante resta minoritaria."
+    },
+    {
+     "value": "kk",
+     "why": "Il numero di trasferimenti è \\(k/\\log_{10}r\\)."
+    },
+    {
+     "value": "ceil(kk/r)",
+     "why": "Il rapporto cresce in modo moltiplicativo."
+    },
+    {
+     "value": "ceil(kk/log10(r))*2",
+     "why": "Basta il primo intero che supera il valore richiesto."
+    }
+   ]
+  },
+  {
+   "id": "pb10-aptamero",
+   "topic": "gli aptameri",
+   "concepts": [
+    "aptamero"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "c",
+     "from": 4,
+     "to": 25
+    }
+   ],
+   "guards": [
+    "abs(c)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Dopo \\({{c}}\\) cicli di selezione su una colonna che porta una molecola bersaglio, una miscela di RNA casuali è dominata da poche sequenze che la legano in modo specifico. Come si chiamano?",
+   "explanation": "Sono aptameri: acidi nucleici ottenuti per selezione in provetta, capaci di legare in modo specifico una molecola bersaglio. I primi furono ottenuti nel 1990 dai gruppi di Gold e di Szostak.",
+   "choices": [
+    {
+     "text": "aptameri",
+     "correct": true
+    },
+    {
+     "text": "viroidi",
+     "why": "I viroidi sono RNA infettivi delle piante."
+    },
+    {
+     "text": "ribosomi",
+     "why": "I ribosomi sono macchine di RNA e proteine."
+    },
+    {
+     "text": "inneschi",
+     "why": "Gli inneschi avviano la replicazione del DNA."
+    },
+    {
+     "text": "cofattori",
+     "why": "I cofattori sono piccole molecole degli enzimi."
+    }
+   ]
+  },
+  {
+   "id": "pb10-spazio",
+   "topic": "lo spazio delle sequenze",
+   "concepts": [
+    "spazio delle sequenze"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "L",
+     "from": 10,
+     "to": 60
+    }
+   ],
+   "guards": [
+    "abs(L)"
+   ],
+   "answer": "pow(4,L)",
+   "check": "risposta/pow(4,L)-1",
+   "prompt": "Quante sequenze diverse di RNA lunghe \\({{L}}\\) nucleotidi esistono?",
+   "explanation": "Ogni posizione può avere quattro basi: \\(4^{ {{L}} }\\simeq{{risposta/pow(10,floor(log10(risposta)))|2}}\\cdot10^{{{floor(log10(risposta))}}}\\). Una miscela di \\(10^{15}\\) molecole esplora tutte le sequenze di 20 nucleotidi, e una frazione infinitesima di quelle di 220.",
+   "format": "\\({{valore/pow(10,floor(log10(valore)))|2}}\\cdot10^{{{floor(log10(valore))}}}\\)",
+   "distractors": [
+    {
+     "value": "4*L",
+     "why": "Le scelte delle posizioni si moltiplicano."
+    },
+    {
+     "value": "pow(L,4)",
+     "why": "Le basi sono quattro e le posizioni \\(L\\): \\(4^L\\)."
+    },
+    {
+     "value": "pow(2,L)",
+     "why": "Le basi possibili sono quattro."
+    },
+    {
+     "value": "pow(20,L)",
+     "why": "Gli amminoacidi sono venti, le basi quattro."
+    }
+   ]
+  },
+  {
+   "id": "pb10-miscela",
+   "topic": "una miscela di sequenze",
+   "concepts": [
+    "spazio delle sequenze",
+    "evoluzione in provetta"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "e",
+     "from": 12,
+     "to": 16
+    },
+    {
+     "name": "L",
+     "from": 50,
+     "to": 300,
+     "step": 10
+    }
+   ],
+   "guards": [
+    "abs(L)"
+   ],
+   "answer": "pow(10,e)/6.022e23*L*330*1e6",
+   "check": "risposta/(pow(10,e)/6.022e23*L*330*1e6)-1",
+   "prompt": "Una miscela contiene \\(10^{ {{e}} }\\) molecole di RNA lunghe \\({{L}}\\) nucleotidi, con \\(330\\ \\mathrm{g/mol}\\) per nucleotide. Quanti microgrammi pesa?",
+   "explanation": "Le moli sono \\(10^{ {{e}} }/6{,}022\\cdot10^{23}\\), la massa molare di una molecola \\({{L*330}}\\ \\mathrm{g/mol}\\): la massa è \\({{risposta/pow(10,floor(log10(risposta)))|2}}\\cdot10^{{{floor(log10(risposta))}}}\\ \\mathrm{\\mu g}\\). Un milione di miliardi di sequenze diverse sta in una goccia.",
+   "format": "\\({{valore/pow(10,floor(log10(valore)))|2}}\\cdot10^{{{floor(log10(valore))}}}\\ \\mathrm{\\mu g}\\)",
+   "distractors": [
+    {
+     "value": "pow(10,e)/6.022e23*330*1e6",
+     "why": "Ogni molecola contiene \\(L\\) nucleotidi."
+    },
+    {
+     "value": "pow(10,e)*L*330*1e6",
+     "why": "Le molecole vanno divise per il numero di Avogadro."
+    },
+    {
+     "value": "pow(10,e)/6.022e23*L*330",
+     "why": "Quella è la massa in grammi."
+    },
+    {
+     "value": "pow(10,e)/6.022e23*L*330*1e3",
+     "why": "Un grammo vale un milione di microgrammi."
+    }
+   ]
+  },
+  {
+   "id": "pb10-ligasi",
+   "topic": "la ligasi di classe I",
+   "concepts": [
+    "ligasi di classe I"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "L",
+     "from": 150,
+     "to": 250,
+     "step": 5
+    }
+   ],
+   "guards": [
+    "abs(L)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Nel 1993 Bartel e Szostak selezionarono da circa \\(10^{15}\\) RNA con \\({{L}}\\) nucleotidi casuali una famiglia di ribozimi molto attiva. Che cosa fa la ligasi di classe I?",
+   "explanation": "Unisce due catene di RNA con un legame fosfodiesterico, la reazione fondamentale della copiatura, milioni di volte più in fretta della reazione senza catalizzatore. Il suo nucleo catalitico conta circa novanta nucleotidi, emersi da sequenze casuali in una decina di cicli.",
+   "choices": [
+    {
+     "text": "unisce due catene di RNA con un legame fosfodiesterico",
+     "correct": true
+    },
+    {
+     "text": "taglia l’RNA in un punto preciso",
+     "why": "Così fa il ribozima a testa di martello."
+    },
+    {
+     "text": "forma legami peptidici",
+     "why": "Quello è il lavoro del ribosoma."
+    },
+    {
+     "text": "lega una molecola bersaglio senza trasformarla",
+     "why": "Così fanno gli aptameri."
+    },
+    {
+     "text": "trasforma l’RNA in DNA",
+     "why": "La trascrittasi inversa è un enzima proteico dei retrovirus."
+    }
+   ]
+  },
+  {
+   "id": "pb10-precisione",
+   "topic": "la precisione di copiatura",
+   "concepts": [
+    "precisione di copiatura"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "c",
+     "from": 960,
+     "to": 1095
+    },
+    {
+     "name": "t",
+     "values": [
+      1100
+     ]
+    },
+    {
+     "name": "L",
+     "from": 20,
+     "to": 220,
+     "step": 5
+    }
+   ],
+   "guards": [
+    "max(0,pow(c/t,L)*100-0.5)",
+    "max(0,abs(pow(c/t,L)*100-50)-4)",
+    "max(0,abs(100-pow(c/t,L)*100-c/t*100)-2)",
+    "max(0,abs(pow(c/t,L/2)*100-100+pow(c/t,L)*100)-2)",
+    "max(0,abs((1-c/t)*L*100-100+pow(c/t,L)*100)-2)"
+   ],
+   "answer": "pow(c/t,L)*100",
+   "check": "risposta-pow(c/t,L)*100",
+   "prompt": "Di \\({{t}}\\) nucleotidi aggiunti da un ribozima polimerasi, \\({{c}}\\) corrispondono allo stampo. Con quale probabilità il ribozima copia senza errori un RNA di \\({{L}}\\) nucleotidi?",
+   "explanation": "La precisione per nucleotide è \\(q={{c}}/{{t}}\\simeq{{c/t|4}}\\), e la probabilità di una copia esatta è \\(q^L\\simeq{{risposta|1}}\\%\\). Nel 2001, con 1088 su 1100, un RNA di 200 nucleotidi riusciva in un caso su nove.",
+   "format": "\\({{valore|1}}\\%\\)",
+   "distractors": [
+    {
+     "value": "c/t*100",
+     "why": "Quella è la precisione per un solo nucleotide."
+    },
+    {
+     "value": "(1-c/t)*L*100",
+     "why": "Quello è il numero medio di errori per copia, moltiplicato per cento."
+    },
+    {
+     "value": "pow(c/t,L/2)*100",
+     "why": "Ogni nucleotide della catena conta una volta."
+    },
+    {
+     "value": "(1-pow(c/t,L))*100",
+     "why": "Quella è la probabilità di almeno un errore."
+    }
+   ]
+  },
+  {
+   "id": "pb10-esatte",
+   "topic": "copie esatte in una popolazione",
+   "concepts": [
+    "precisione di copiatura",
+    "soglia d'errore"
+   ],
+   "difficulty": "alta",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "q",
+     "from": 0.98,
+     "to": 0.999,
+     "step": 0.001
+    },
+    {
+     "name": "L",
+     "from": 20,
+     "to": 200,
+     "step": 5
+    },
+    {
+     "name": "n",
+     "from": 5,
+     "to": 15
+    }
+   ],
+   "guards": [
+    "max(0,0.985-pow((1+pow(q,L))/2,n))",
+    "max(0,0.985-pow(q,L))"
+   ],
+   "answer": "pow(1+pow(q,L),n)",
+   "check": "risposta-pow(1+pow(q,L),n)",
+   "prompt": "Un ribozima di \\({{L}}\\) nucleotidi è copiato a ogni ciclo con precisione \\(q={{q|3}}\\) per nucleotide e \\(f=1\\). Partendo da una molecola, quante copie esatte ci sono dopo \\({{n}}\\) cicli?",
+   "explanation": "La probabilità di una copia esatta è \\(Q=q^L\\simeq{{pow(q,L)|3}}\\), e le copie esatte crescono come \\((1+Q)^n\\simeq{{risposta|1}}\\), mentre la popolazione totale arriva a \\(2^{ {{n}} }\\).",
+   "format": "\\({{valore|1}}\\)",
+   "distractors": [
+    {
+     "value": "pow(2,n)",
+     "why": "Quella è la popolazione totale, con errori compresi."
+    },
+    {
+     "value": "pow(2,n)*pow(q,L)",
+     "why": "Le copie esatte di copie esatte si accumulano ciclo dopo ciclo."
+    },
+    {
+     "value": "pow(1+q,n)",
+     "why": "Conta la probabilità di copiare esatta l’intera molecola."
+    },
+    {
+     "value": "pow(1+pow(q,L),n-1)",
+     "why": "Il fattore si applica in ciascuno degli \\(n\\) cicli."
+    }
+   ]
+  },
+  {
+   "id": "pb10-soglia",
+   "topic": "la soglia d’errore",
+   "concepts": [
+    "soglia d'errore"
+   ],
+   "difficulty": "alta",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "q",
+     "from": 0.98,
+     "to": 0.9995,
+     "step": 0.0005
+    },
+    {
+     "name": "s",
+     "values": [
+      2,
+      5,
+      10,
+      20,
+      50
+     ]
+    }
+   ],
+   "guards": [
+    "abs(s)"
+   ],
+   "answer": "ln(s)/(-ln(q))",
+   "check": "risposta-ln(s)/(-ln(q))",
+   "prompt": "Un replicatore è copiato con precisione \\(q={{q|4}}\\) per nucleotide, e le copie esatte hanno un vantaggio selettivo \\(s={{s}}\\). Quale lunghezza massima può conservare la popolazione, secondo la soglia d’errore di Eigen?",
+   "explanation": "La condizione è \\(L<\\ln s/(-\\ln q)\\simeq{{ln(s)|3}}/{{abs(ln(q))|4}}\\simeq{{risposta|0}}\\) nucleotidi. Ogni miglioramento della precisione allarga molto l’informazione conservabile.",
+   "avanzato": true,
+   "format": "\\({{valore|0}}\\)",
+   "distractors": [
+    {
+     "value": "s/(1-q)",
+     "why": "Il vantaggio selettivo entra con il suo logaritmo."
+    },
+    {
+     "value": "ln(s)/(1-q)/2",
+     "why": "La condizione è \\(\\ln s/(-\\ln q)\\), senza altri fattori."
+    },
+    {
+     "value": "log10(s)/(-ln(q))",
+     "why": "Numeratore e denominatore usano lo stesso logaritmo."
+    },
+    {
+     "value": "ln(s)/(-log10(q))",
+     "why": "Numeratore e denominatore usano lo stesso logaritmo."
+    }
+   ]
+  },
+  {
+   "id": "pb10-polimerasi",
+   "topic": "il ribozima polimerasi",
+   "concepts": [
+    "ribozima polimerasi"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "a",
+     "from": 2001,
+     "to": 2024
+    }
+   ],
+   "guards": [
+    "abs(a)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Una cronologia riassume i ribozimi polimerasi fino al \\({{a}}\\). Quale risultato del 2024, del gruppo di Joyce, è considerato un passaggio decisivo?",
+   "explanation": "Una polimerasi a RNA più precisa copiò ripetutamente un ribozima a testa di martello e il suo complementare, e in otto cicli di evoluzione catalizzata soltanto da RNA comparvero varianti ancora attive: l’evoluzione darwiniana con il solo RNA. Con una polimerasi meno precisa la funzione si perdeva.",
+   "choices": [
+    {
+     "text": "un’evoluzione darwiniana di un ribozima catalizzata soltanto da RNA",
+     "correct": true
+    },
+    {
+     "text": "la scoperta di una polimerasi a RNA in un batterio naturale",
+     "why": "Una polimerasi di questo tipo non è mai stata trovata in natura."
+    },
+    {
+     "text": "la copia di un intero genoma batterico",
+     "why": "Le catene copiate sono di centinaia di nucleotidi."
+    },
+    {
+     "text": "la sintesi di una proteina senza ribosoma",
+     "why": "Il risultato riguarda la copiatura dell’RNA."
+    },
+    {
+     "text": "la prova che l’RNA non può evolvere",
+     "why": "Le varianti comparse erano attive e più facili da copiare."
+    }
+   ]
+  },
+  {
+   "id": "pb10-tna",
+   "topic": "il TNA",
+   "concepts": [
+    "TNA"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "n",
+     "from": 4,
+     "to": 30
+    }
+   ],
+   "guards": [
+    "abs(n)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un polimero di \\({{n}}\\) unità sostituisce il ribosio con il treosio e forma doppie eliche con l’RNA. Come si chiama, e perché interessa?",
+   "explanation": "È il TNA: il treosio ha quattro atomi di carbonio ed è più facile da formare del ribosio. Il TNA si appaia con l’RNA e può evolvere aptameri in provetta: potrebbe aver preceduto l’RNA, ma nessuna sua traccia sopravvive nelle cellule.",
+   "choices": [
+    {
+     "text": "TNA, un possibile precursore più semplice dell’RNA",
+     "correct": true
+    },
+    {
+     "text": "PNA, con uno scheletro simile a quello delle proteine",
+     "why": "Il PNA sostituisce lo scheletro di zuccheri e fosfati."
+    },
+    {
+     "text": "DNA, con il desossiribosio",
+     "why": "Il treosio ha quattro atomi di carbonio."
+    },
+    {
+     "text": "un viroide",
+     "why": "I viroidi sono RNA naturali."
+    },
+    {
+     "text": "un cofattore",
+     "why": "I cofattori sono piccole molecole."
+    }
+   ]
+  },
+  {
+   "id": "pb10-pna",
+   "topic": "il PNA",
+   "concepts": [
+    "PNA"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "n",
+     "from": 6,
+     "to": 40
+    }
+   ],
+   "guards": [
+    "abs(n)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un polimero sintetico di \\({{n}}\\) basi ha uno scheletro simile a quello delle proteine al posto di zuccheri e fosfati, e si appaia con l’RNA. Di che cosa si tratta?",
+   "explanation": "È il PNA, uno dei candidati come polimero genetico precedente all’RNA: forma doppie eliche con l’RNA e potrebbe avergli trasmesso l’informazione. La sua esistenza nel passato resta un’ipotesi.",
+   "choices": [
+    {
+     "text": "PNA",
+     "correct": true
+    },
+    {
+     "text": "TNA",
+     "why": "Il TNA conserva uno zucchero, il treosio."
+    },
+    {
+     "text": "una proteina",
+     "why": "Il PNA porta basi azotate che si appaiano."
+    },
+    {
+     "text": "un aptamero",
+     "why": "Gli aptameri sono acidi nucleici ottenuti per selezione."
+    },
+    {
+     "text": "ATP",
+     "why": "L’ATP è un singolo nucleotide."
+    }
+   ]
+  },
+  {
+   "id": "pb10-mondo",
+   "topic": "il mondo a RNA",
+   "concepts": [
+    "mondo a RNA"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "a",
+     "from": 1986,
+     "to": 2030
+    }
+   ],
+   "guards": [
+    "abs(a)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Nel \\({{a}}\\) un manuale presenta l’ipotesi del mondo a RNA, così chiamata da Walter Gilbert nel 1986. Che cosa afferma?",
+   "explanation": "Nelle prime forme di vita l’RNA avrebbe svolto insieme il ruolo dei geni, portando informazione copiabile, e quello degli enzimi, catalizzando reazioni; DNA e proteine sarebbero arrivati dopo.",
+   "choices": [
+    {
+     "text": "l’RNA fece insieme da gene e da enzima prima di DNA e proteine",
+     "correct": true
+    },
+    {
+     "text": "il DNA comparve prima dell’RNA",
+     "why": "Le prove indicano il DNA come derivato dell’RNA."
+    },
+    {
+     "text": "le proteine si copiano da sole",
+     "why": "Le proteine non si copiano per complementarità."
+    },
+    {
+     "text": "la vita nacque su un mondo fatto di RNA solido",
+     "why": "È un’ipotesi sulla chimica delle prime cellule."
+    },
+    {
+     "text": "l’RNA è stabile come il DNA",
+     "why": "L’RNA è meno stabile."
+    }
+   ]
+  },
+  {
+   "id": "pb10-compartimento",
+   "topic": "la compartimentazione",
+   "concepts": [
+    "compartimentazione"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "n",
+     "from": 2,
+     "to": 50
+    }
+   ],
+   "guards": [
+    "abs(n)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "In una soluzione libera una variante migliore di ribozima polimerasi copia anche \\({{n}}\\) sequenze parassite che non fanno nulla. Perché la selezione richiede un compartimento?",
+   "explanation": "Senza contenitore le copie si disperdono, e il vantaggio di una variante aiuta tutta la popolazione invece che la propria discendenza. Una vescicola tiene il vantaggio con chi lo produce; le vescicole di acidi grassi si formano, crescono e si dividono con una chimica semplice.",
+   "choices": [
+    {
+     "text": "perché il vantaggio resti con la discendenza di chi lo produce",
+     "correct": true
+    },
+    {
+     "text": "perché l’RNA si copia soltanto dentro le cellule moderne",
+     "why": "L’RNA si copia anche in provetta."
+    },
+    {
+     "text": "perché il compartimento fornisce l’energia",
+     "why": "Il compartimento tiene insieme le molecole."
+    },
+    {
+     "text": "perché le membrane catalizzano la copiatura",
+     "why": "Il ruolo della membrana è di separare."
+    },
+    {
+     "text": "perché le vescicole proteggono dalla luce",
+     "why": "Il punto è la selezione delle varianti."
+    }
+   ]
+  }
+ ]
+}

@@ -101,6 +101,17 @@
    "riserva": 22493
   },
   {
+   "unit": "biology-10",
+   "planet": 84,
+   "discipline": "Biologia",
+   "livello": "base",
+   "title": "Il mondo a RNA · modelli parametrici",
+   "path": "content/quiz-modelli/biology-10.json",
+   "modelli": 29,
+   "concetti": 25,
+   "riserva": 24175
+  },
+  {
    "unit": "chemistry-01",
    "planet": 50,
    "discipline": "Chimica",
