@@ -134,6 +134,17 @@
    "riserva": 73575
   },
   {
+   "unit": "biology-13",
+   "planet": 87,
+   "discipline": "Biologia",
+   "livello": "base",
+   "title": "Ereditarietà e selezione naturale · modelli parametrici",
+   "path": "content/quiz-modelli/biology-13.json",
+   "modelli": 23,
+   "concetti": 25,
+   "riserva": 1373941
+  },
+  {
    "unit": "chemistry-01",
    "planet": 50,
    "discipline": "Chimica",

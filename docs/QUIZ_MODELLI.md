@@ -4,7 +4,7 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 1862 su 102 unità delle 125 con moduli, per una riserva di 11.996.988 quesiti concreti. I concetti coperti sono 1825 dei 1825 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 1885 su 103 unità delle 125 con moduli, per una riserva di 13.370.929 quesiti concreti. I concetti coperti sono 1850 dei 1850 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
@@ -20,6 +20,7 @@ Finora i modelli sono 1862 su 102 unità delle 125 con moduli, per una riserva d
 | biology-10 | 29 | 22.917 | 25 | 25 | nessuno |
 | biology-11 | 24 | 21.356 | 25 | 25 | nessuno |
 | biology-12 | 23 | 73.575 | 25 | 25 | nessuno |
+| biology-13 | 23 | 1.373.941 | 25 | 25 | nessuno |
 | chemistry-01 | 17 | 3893 | 20 | 20 | nessuno |
 | chemistry-02 | 22 | 39.776 | 20 | 20 | nessuno |
 | chemistry-03 | 18 | 1776 | 18 | 18 | nessuno |
@@ -492,6 +493,36 @@ Difficoltà: 5 base, 17 media, 2 alta.
 | `pb12-lenski` | mutazioni vantaggiose | base | 70 | 51 | mutazione vantaggiosa |
 
 Difficoltà: 8 base, 10 media, 5 alta.
+
+## biology-13
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pb13-monoibrido` | il quadrato di Punnett | base | 80 | 41 | quadrato di Punnett; legge della segregazione; recessività |
+| `pb13-reincrocio` | omozigote ed eterozigote | base | 80 | 491 | omozigote; eterozigote |
+| `pb13-rapporto` | la legge della segregazione | base | 80 | 1.199.899 | carattere; legge della segregazione |
+| `pb13-diibrido` | l’assortimento indipendente | media | 90 | 254 | legge dell'assortimento indipendente |
+| `pb13-chi` | il test del chi quadro | alta | 120 | 8900 | test del chi quadro |
+| `pb13-frequenze` | frequenza allelica | media | 90 | 98.918 | frequenza allelica; genotipo |
+| `pb13-portatori` | portatori sani | media | 90 | 133 | equilibrio di Hardy-Weinberg; eterozigote |
+| `pb13-hw` | l’equilibrio di Hardy-Weinberg | media | 90 | 3595 | equilibrio di Hardy-Weinberg |
+| `pb13-fenotipo` | genotipo e fenotipo | base | 70 | 59 | fenotipo; allele; dominanza |
+| `pb13-selezione` | fitness e coefficiente di selezione | media | 90 | 2034 | fitness; coefficiente di selezione |
+| `pb13-stima` | stimare il coefficiente di selezione | media | 100 | 2351 | coefficiente di selezione |
+| `pb13-tempo` | selezione direzionale | alta | 110 | 333 | selezione direzionale |
+| `pb13-dopo` | dieci generazioni di selezione | alta | 100 | 8588 | selezione direzionale; fitness |
+| `pb13-stabilizzante` | selezione stabilizzante | base | 70 | 31 | selezione stabilizzante |
+| `pb13-becchi` | la selezione osservata | base | 70 | 54 | selezione direzionale |
+| `pb13-falciforme` | vantaggio dell’eterozigote | alta | 110 | 378 | vantaggio dell'eterozigote; polimorfismo equilibrato |
+| `pb13-carico` | il prezzo del polimorfismo | alta | 110 | 351 | polimorfismo equilibrato |
+| `pb13-recessivo` | la lentezza dei recessivi | media | 90 | 165 | recessività |
+| `pb13-deriva` | deriva genetica | base | 70 | 36 | deriva genetica |
+| `pb13-efficace` | la popolazione efficace | media | 100 | 40.049 | popolazione efficace |
+| `pb13-risposta` | la risposta alla selezione | media | 90 | 4946 | risposta alla selezione; ereditabilità |
+| `pb13-ereditabilita` | l’ereditabilità | media | 90 | 2308 | ereditabilità |
+| `pb13-artificiale` | selezione artificiale | alta | 100 | 27 | selezione artificiale |
+
+Difficoltà: 7 base, 10 media, 6 alta.
 
 ## chemistry-01
 
