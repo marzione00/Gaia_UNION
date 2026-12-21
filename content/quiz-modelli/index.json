@@ -288,6 +288,17 @@
    "riserva": 29058
   },
   {
+   "unit": "biology-27",
+   "planet": 101,
+   "discipline": "Biologia",
+   "livello": "base",
+   "title": "Cercare la vita su Marte · modelli parametrici",
+   "path": "content/quiz-modelli/biology-27.json",
+   "modelli": 27,
+   "concetti": 25,
+   "riserva": 38125
+  },
+  {
    "unit": "chemistry-01",
    "planet": 50,
    "discipline": "Chimica",

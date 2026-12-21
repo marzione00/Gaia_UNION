@@ -4,7 +4,7 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 2179 su 116 unità delle 125 con moduli, per una riserva di 14.324.631 quesiti concreti. I concetti coperti sono 2131 dei 2131 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 2206 su 117 unità delle 125 con moduli, per una riserva di 14.362.756 quesiti concreti. I concetti coperti sono 2156 dei 2156 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
@@ -34,6 +34,7 @@ Finora i modelli sono 2179 su 116 unità delle 125 con moduli, per una riserva d
 | biology-24 | 25 | 210.916 | 22 | 22 | nessuno |
 | biology-25 | 25 | 8280 | 25 | 25 | nessuno |
 | biology-26 | 24 | 29.058 | 19 | 19 | nessuno |
+| biology-27 | 27 | 38.125 | 25 | 25 | nessuno |
 | chemistry-01 | 17 | 3893 | 20 | 20 | nessuno |
 | chemistry-02 | 22 | 39.776 | 20 | 20 | nessuno |
 | chemistry-03 | 18 | 1776 | 18 | 18 | nessuno |
@@ -921,6 +922,40 @@ Difficoltà: 8 base, 16 media, 1 alta.
 | `pb26-fossili` | perché si cercano i laghi | base | 70 | 27 | fossilizzazione |
 
 Difficoltà: 7 base, 15 media, 2 alta.
+
+## biology-27
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pb27-decadimento` | un gas senza sorgenti | media | 90 | 15.554 | tempo di vita di un gas; metano |
+| `pb27-dimezzamento` | tempo di vita e dimezzamento | base | 70 | 96 | tempo di vita di un gas |
+| `pb27-uno-per-cento` | quanto resta e quando | media | 90 | 84 | tempo di vita di un gas; metano |
+| `pb27-stagioni` | un tempo di vita dalle stagioni | alta | 110 | 9229 | tempo di vita di un gas; metano |
+| `pb27-produzione` | quanto produrre per mantenere un gas | media | 90 | 761 | tempo di vita di un gas |
+| `pb27-metano-totale` | tutto il metano di Marte | media | 110 | 5500 | metano |
+| `pb27-isotopi` | carbonio leggero | media | 90 | 25 | frazionamento isotopico del carbonio |
+| `pb27-perclorato` | ossigeno dal perclorato | media | 100 | 850 | perclorati; ossidanti del suolo |
+| `pb27-dose` | quanto dura una dose decimale | media | 100 | 64 | dose assorbita; dose decimale |
+| `pb27-esposizione` | l’età di esposizione | media | 100 | 4789 | età di esposizione; dose decimale |
+| `pb27-riassorbito` | il gas della seconda iniezione | base | 80 | 796 | rilascio marcato |
+| `pb27-scambio` | ossigeno appena bagnato | media | 80 | 30 | scambio gassoso; ossidanti del suolo |
+| `pb27-seconda` | una seconda iniezione | media | 80 | 24 | rilascio marcato; esperimento di controllo |
+| `pb27-controllo` | il controllo col calore | media | 80 | 21 | esperimento di controllo |
+| `pb27-pirolitico` | cercare chi fissa il carbonio | media | 80 | 23 | rilascio pirolitico |
+| `pb27-gcms` | molecole organiche bruciate | media | 80 | 36 | gascromatografia e spettrometria di massa; perclorati |
+| `pb27-meteorite` | rocce venute da Marte | base | 70 | 21 | meteorite marziano |
+| `pb27-alh` | la lezione di ALH84001 | media | 80 | 22 | biofirma potenziale; falso positivo |
+| `pb27-cherogene` | una materia organica antica | media | 80 | 21 | cherogene |
+| `pb27-alcani` | pari e dispari | media | 80 | 21 | molecole organiche; biofirma |
+| `pb27-serpentino` | metano senza vita | media | 80 | 21 | serpentinizzazione; metano |
+| `pb27-cheyava` | le macchie di leopardo | alta | 100 | 23 | ossidoriduzione nei sedimenti |
+| `pb27-scala` | la scala di confidenza | media | 80 | 25 | scala di confidenza |
+| `pb27-negativo` | assenza di prove | media | 80 | 21 | falso negativo |
+| `pb27-testimoni` | i tubi testimoni | base | 70 | 21 | contaminazione |
+| `pb27-protezione` | non portare la Terra su Marte | base | 70 | 23 | protezione planetaria; contaminazione |
+| `pb27-biofirme` | che cos’è una biofirma | base | 70 | 24 | biofirma |
+
+Difficoltà: 6 base, 19 media, 2 alta.
 
 ## chemistry-01
 
