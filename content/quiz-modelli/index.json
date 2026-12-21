@@ -266,6 +266,17 @@
    "riserva": 2229
   },
   {
+   "unit": "chemistry-25",
+   "planet": 74,
+   "discipline": "Chimica",
+   "livello": "base",
+   "title": "Polimeri e materiali · modelli parametrici",
+   "path": "content/quiz-modelli/chemistry-25.json",
+   "modelli": 26,
+   "concetti": 23,
+   "riserva": 1630
+  },
+  {
    "unit": "math-a",
    "planet": 11,
    "discipline": "Matematica",

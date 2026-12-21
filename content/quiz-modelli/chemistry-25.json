@@ -1,0 +1,1276 @@
+{
+ "schemaVersion": 1,
+ "unit": "chemistry-25",
+ "planet": 74,
+ "discipline": "Chimica",
+ "livello": "base",
+ "title": "Polimeri e materiali · modelli parametrici",
+ "nota": "Ogni modello dichiara i parametri, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente e la formula di ciascun distrattore. Un seme estrae un quesito concreto.",
+ "templates": [
+  {
+   "id": "pc25-polimero",
+   "topic": "polimero",
+   "concepts": [
+    "polimero",
+    "monomero"
+   ],
+   "difficulty": "base",
+   "seconds": 60,
+   "vars": [
+    {
+     "name": "M",
+     "from": 20,
+     "to": 500,
+     "step": 20
+    }
+   ],
+   "guards": [
+    "abs(M)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Una molecola di massa molare \\({{M}}\\ \\mathrm{kg/mol}\\) è formata da migliaia di piccole unità uguali, legate in sequenza da legami covalenti. Come si chiama?",
+   "explanation": "Un polimero è una molecola formata dall’unione di molte unità più piccole, legate in sequenza da legami covalenti; le piccole molecole di partenza sono i monomeri.",
+   "choices": [
+    {
+     "text": "polimero",
+     "correct": true
+    },
+    {
+     "text": "monomero",
+     "why": "Il monomero è la piccola molecola di partenza."
+    },
+    {
+     "text": "aggregato di molecole piccole",
+     "why": "Le unità sono unite da legami covalenti in un’unica molecola."
+    },
+    {
+     "text": "cristallo ionico",
+     "why": "Le unità sono legate da legami covalenti, senza ioni."
+    },
+    {
+     "text": "lega metallica",
+     "why": "La molecola è formata da unità organiche legate in catena."
+    }
+   ]
+  },
+  {
+   "id": "pc25-grado",
+   "topic": "grado di polimerizzazione",
+   "concepts": [
+    "grado di polimerizzazione",
+    "unità ripetuta"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "Mm",
+     "values": [
+      28.054,
+      42.081,
+      62.498,
+      104.152,
+      100.016
+     ]
+    },
+    {
+     "name": "M",
+     "from": 20,
+     "to": 800,
+     "step": 20
+    }
+   ],
+   "guards": [
+    "abs(M)"
+   ],
+   "answer": "M*1000/Mm",
+   "check": "risposta-M*1000/Mm",
+   "prompt": "Un polimero di addizione ha un monomero di massa molare \\({{Mm}}\\ \\mathrm{g/mol}\\). Quante unità ripetute contiene, in media, una catena da \\({{M}}\\ \\mathrm{kg/mol}\\)?",
+   "explanation": "Nell’addizione l’unità ripetuta ha la massa del monomero: \\({{M*1000}}/{{Mm}}\\simeq{{risposta|0}}\\) unità, il grado di polimerizzazione.",
+   "format": "\\({{valore|0}}\\)",
+   "distractors": [
+    {
+     "value": "M/Mm",
+     "why": "La massa della catena va espressa in grammi per mole."
+    },
+    {
+     "value": "M*1000/(Mm-18.015)",
+     "why": "Nella polimerizzazione per addizione l’unità ripetuta ha la massa del monomero intero."
+    },
+    {
+     "value": "M*1000/Mm/2",
+     "why": "Ogni molecola di monomero dà una sola unità ripetuta."
+    },
+    {
+     "value": "M*1000/Mm*2",
+     "why": "L’unità ripetuta contiene un monomero intero, con entrambi i carboni del doppio legame."
+    }
+   ]
+  },
+  {
+   "id": "pc25-pvc",
+   "topic": "unità ripetuta del PVC",
+   "concepts": [
+    "unità ripetuta"
+   ],
+   "difficulty": "base",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "g",
+     "from": 0.2,
+     "to": 10.0,
+     "step": 0.2
+    }
+   ],
+   "guards": [
+    "abs(g)"
+   ],
+   "answer": "g*1000*35.45/62.498",
+   "check": "risposta-g*1000*35.45/62.498",
+   "prompt": "L’unità ripetuta del PVC è \\(\\mathrm{CH_2{-}CHCl}\\), di \\(62{,}50\\ \\mathrm{g/mol}\\), con un atomo di cloro (35,45 g/mol). Quanti grammi di cloro contiene un tubo di PVC da \\({{g}}\\ \\mathrm{kg}\\)?",
+   "explanation": "Il cloro è \\(35{,}45/62{,}50\\simeq56{,}7\\%\\) della massa: \\({{g*1000}}\\cdot35{,}45/62{,}50\\simeq{{risposta|0}}\\ \\mathrm g\\). Per questo la combustione del PVC libera acido cloridrico.",
+   "format": "\\({{valore|0}}\\ \\mathrm g\\)",
+   "distractors": [
+    {
+     "value": "g*1000*35.45/(62.498-35.45)",
+     "why": "Si divide per la massa dell’intera unità ripetuta, cloro compreso."
+    },
+    {
+     "value": "g*1000*35.45/28.054",
+     "why": "L’unità del PVC contiene anche il cloro, oltre a carbonio e idrogeno."
+    },
+    {
+     "value": "g*35.45/62.498",
+     "why": "La massa va in grammi: un chilogrammo sono mille grammi."
+    },
+    {
+     "value": "g*1000*(1-35.45/62.498)",
+     "why": "Quella è la massa di carbonio e idrogeno."
+    }
+   ]
+  },
+  {
+   "id": "pc25-monomero",
+   "topic": "monomero",
+   "concepts": [
+    "monomero"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "M",
+     "from": 20,
+     "to": 500,
+     "step": 20
+    }
+   ],
+   "guards": [
+    "abs(M)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Una catena di polipropilene da \\({{M}}\\ \\mathrm{kg/mol}\\) si forma per addizione, con un gruppo metile ogni due atomi di carbonio. Qual è il monomero?",
+   "explanation": "Il polipropilene viene dal propilene, \\(\\mathrm{CH_2{=}CHCH_3}\\): il doppio legame si apre e ogni unità porta un metile sul secondo carbonio.",
+   "choices": [
+    {
+     "text": "\\(\\mathrm{CH_2{=}CHCH_3}\\)",
+     "correct": true
+    },
+    {
+     "text": "\\(\\mathrm{CH_3CH_2CH_3}\\)",
+     "why": "Il propano non ha il doppio legame che la polimerizzazione apre."
+    },
+    {
+     "text": "\\(\\mathrm{CH_2{=}CH_2}\\)",
+     "why": "Dall’etilene si ottiene il polietilene, senza metili."
+    },
+    {
+     "text": "\\(\\mathrm{CH_2{=}CHCl}\\)",
+     "why": "Dal cloruro di vinile si ottiene il PVC."
+    },
+    {
+     "text": "\\(\\mathrm{HOOC(CH_2)_4COOH}\\)",
+     "why": "L’acido adipico è un monomero di condensazione, del nylon."
+    }
+   ]
+  },
+  {
+   "id": "pc25-addizione",
+   "topic": "polimerizzazione per addizione",
+   "concepts": [
+    "polimerizzazione per addizione"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "n",
+     "from": 1000,
+     "to": 20000,
+     "step": 1000
+    }
+   ],
+   "guards": [
+    "abs(n)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "In una polimerizzazione per addizione circa \\({{n}}\\) molecole di etilene formano una sola catena. Quale affermazione è corretta?",
+   "explanation": "Nell’addizione i monomeri si uniscono interi, aprendo il doppio legame: l’unità ripetuta ha la stessa formula del monomero, senza perdita di piccole molecole.",
+   "choices": [
+    {
+     "text": "l’unità ripetuta ha la formula del monomero, senza perdita di atomi",
+     "correct": true
+    },
+    {
+     "text": "si libera una molecola d’acqua per ogni legame",
+     "why": "L’eliminazione di una piccola molecola caratterizza la condensazione."
+    },
+    {
+     "text": "i monomeri devono avere due gruppi funzionali diversi",
+     "why": "Basta un doppio legame carbonio-carbonio."
+    },
+    {
+     "text": "la catena cresce lentamente per incontri fra dimeri e trimeri",
+     "why": "Così cresce la condensazione; nell’addizione ogni catena cresce in una frazione di secondo."
+    },
+    {
+     "text": "i doppi legami restano intatti nella catena",
+     "why": "Il doppio legame di ogni monomero si apre e diventa semplice."
+    }
+   ]
+  },
+  {
+   "id": "pc25-iniziatore",
+   "topic": "iniziatore radicalico",
+   "concepts": [
+    "iniziatore radicalico"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "T",
+     "from": 60,
+     "to": 100,
+     "step": 2
+    }
+   ],
+   "guards": [
+    "abs(T)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Per polimerizzare lo stirene lo si scalda a \\({{T}}\\ ^\\circ\\mathrm C\\) con una piccola quantità di un perossido organico. A che cosa serve il perossido?",
+   "explanation": "Il perossido si scinde nel legame debole ossigeno-ossigeno e forma due radicali; ciascuno apre il doppio legame di un monomero e avvia una catena.",
+   "choices": [
+    {
+     "text": "si scinde nel legame O–O e forma i radicali che avviano le catene",
+     "correct": true
+    },
+    {
+     "text": "è il monomero principale della catena",
+     "why": "Il perossido è presente in piccola quantità e avvia soltanto le catene."
+    },
+    {
+     "text": "lega fra loro le catene già formate",
+     "why": "I ponti covalenti fra le catene sono la reticolazione."
+    },
+    {
+     "text": "elimina l’acqua che si forma",
+     "why": "Nella polimerizzazione per addizione non si forma acqua."
+    },
+    {
+     "text": "fa terminare le catene appena iniziate",
+     "why": "La terminazione avviene quando due radicali si incontrano."
+    }
+   ]
+  },
+  {
+   "id": "pc25-ziegler",
+   "topic": "catalizzatore Ziegler-Natta",
+   "concepts": [
+    "catalizzatore Ziegler-Natta"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "d",
+     "from": 0.95,
+     "to": 0.97,
+     "step": 0.001
+    }
+   ],
+   "guards": [
+    "abs(d)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un campione di polietilene ha densità \\({{d}}\\ \\mathrm{g/cm^3}\\), è rigido e opaco. Come è stato prodotto, con ogni probabilità?",
+   "explanation": "Il polietilene ad alta densità, fra circa 0,94 e 0,97 g/cm³, si ottiene a bassa pressione con i catalizzatori di titanio e alluminio di Ziegler e Natta: le catene, quasi prive di ramificazioni, si allineano in regioni cristalline.",
+   "choices": [
+    {
+     "text": "con un catalizzatore Ziegler-Natta: catene lineari e cristalline",
+     "correct": true
+    },
+    {
+     "text": "per via radicalica ad alta pressione, con molte ramificazioni",
+     "why": "Le ramificazioni abbassano la densità sotto circa 0,94 g/cm³."
+    },
+    {
+     "text": "per condensazione con perdita di acqua",
+     "why": "Il polietilene si forma per addizione."
+    },
+    {
+     "text": "per vulcanizzazione con zolfo",
+     "why": "La vulcanizzazione crea ponti fra le catene delle gomme."
+    },
+    {
+     "text": "per copolimerizzazione con lo stirene",
+     "why": "Il polietilene è un omopolimero dell’etilene."
+    }
+   ]
+  },
+  {
+   "id": "pc25-tatticita",
+   "topic": "tatticità",
+   "concepts": [
+    "tatticità"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "M",
+     "from": 100,
+     "to": 500,
+     "step": 20
+    }
+   ],
+   "guards": [
+    "abs(M)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Due campioni di polipropilene hanno la stessa massa molare media, \\({{M}}\\ \\mathrm{kg/mol}\\). Il primo è appiccicoso, il secondo cristallino e fonde intorno a \\(160\\ ^\\circ\\mathrm C\\). Che cosa li distingue?",
+   "explanation": "Nel polipropilene atattico i metili sono disposti a caso e le catene restano disordinate; in quello isotattico stanno tutti dalla stessa parte, e le catene cristallizzano. È la tatticità.",
+   "choices": [
+    {
+     "text": "la disposizione dei metili lungo la catena: casuale nel primo, regolare nel secondo",
+     "correct": true
+    },
+    {
+     "text": "la formula dell’unità ripetuta",
+     "why": "Entrambi sono catene di propilene, con la stessa unità."
+    },
+    {
+     "text": "il grado di polimerizzazione",
+     "why": "I due campioni hanno la stessa massa molare media."
+    },
+    {
+     "text": "i legami trasversali fra le catene",
+     "why": "Il secondo campione fonde: è un termoplastico, senza reticolazione."
+    },
+    {
+     "text": "il numero di doppi legami nella catena",
+     "why": "Dopo l’addizione la catena contiene soltanto legami semplici."
+    }
+   ]
+  },
+  {
+   "id": "pc25-condensazione",
+   "topic": "polimerizzazione per condensazione",
+   "concepts": [
+    "polimerizzazione per condensazione"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "g",
+     "from": 0.5,
+     "to": 20.0,
+     "step": 0.5
+    }
+   ],
+   "guards": [
+    "abs(g)"
+   ],
+   "answer": "g*1000*2*18.015/226.32",
+   "check": "risposta-g*1000*2*18.015/226.32",
+   "prompt": "L’unità ripetuta del nylon-6,6, di \\(226{,}32\\ \\mathrm{g/mol}\\), si forma liberando due molecole d’acqua (18,015 g/mol). Quanti grammi di acqua si liberano nel produrre \\({{g}}\\ \\mathrm{kg}\\) di nylon?",
+   "explanation": "Le moli di unità sono \\({{g*1000}}/226{,}32\\); ciascuna libera due moli d’acqua, e la massa è \\({{risposta|1}}\\ \\mathrm g\\). L’acqua va allontanata perché l’equilibrio si sposti verso il polimero.",
+   "format": "\\({{valore|1}}\\ \\mathrm g\\)",
+   "distractors": [
+    {
+     "value": "g*1000*18.015/226.32",
+     "why": "Ogni unità contiene due legami ammidici, e ciascuno libera una molecola d’acqua."
+    },
+    {
+     "value": "g*1000*2*18.015/262.35",
+     "why": "Le moli di unità si calcolano con la massa dell’unità ripetuta."
+    },
+    {
+     "value": "0",
+     "why": "Nella condensazione ogni legame libera una piccola molecola."
+    },
+    {
+     "value": "g*2*18.015/226.32",
+     "why": "La massa del nylon va espressa in grammi."
+    }
+   ]
+  },
+  {
+   "id": "pc25-glucosio",
+   "topic": "polimero naturale per condensazione",
+   "concepts": [
+    "polimero naturale",
+    "polimerizzazione per condensazione"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "n",
+     "from": 10,
+     "to": 500,
+     "step": 10
+    }
+   ],
+   "guards": [
+    "abs(n)"
+   ],
+   "answer": "n*180.16-(n-1)*18.015",
+   "check": "risposta-n*180.16+(n-1)*18.015",
+   "prompt": "Una catena lineare di \\({{n}}\\) unità di glucosio (180,16 g/mol) si forma per condensazione, con una molecola d’acqua (18,015 g/mol) per ogni legame fra due unità. Quale massa molare ha la catena?",
+   "explanation": "I legami sono \\({{n-1}}\\), uno in meno delle unità: \\({{n}}\\cdot180{,}16-{{n-1}}\\cdot18{,}015\\simeq{{risposta|1}}\\ \\mathrm{g/mol}\\).",
+   "format": "\\({{valore|1}}\\ \\mathrm{g/mol}\\)",
+   "distractors": [
+    {
+     "value": "n*180.16",
+     "why": "Ogni legame fra due unità libera una molecola d’acqua."
+    },
+    {
+     "value": "n*(180.16-18.015)",
+     "why": "Le molecole d’acqua liberate sono una in meno delle unità."
+    },
+    {
+     "value": "n*180.16+(n-1)*18.015",
+     "why": "L’acqua si libera, e la sua massa si sottrae."
+    },
+    {
+     "value": "(n-1)*180.16",
+     "why": "Ogni unità di glucosio resta nella catena."
+    }
+   ]
+  },
+  {
+   "id": "pc25-carothers",
+   "topic": "equazione di Carothers",
+   "concepts": [
+    "equazione di Carothers",
+    "grado di polimerizzazione"
+   ],
+   "difficulty": "alta",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "p",
+     "from": 80.0,
+     "to": 99.9,
+     "step": 0.1
+    }
+   ],
+   "guards": [
+    "abs(p)"
+   ],
+   "answer": "1/(1-(p/100))",
+   "check": "risposta*(1-(p/100))-1",
+   "prompt": "In una polimerizzazione per condensazione con gruppi funzionali in rapporto esatto ha reagito il \\({{p}}\\%\\) dei gruppi. Quante unità monomeriche contiene in media una catena?",
+   "explanation": "Con l’equazione di Carothers, \\(\\bar X_n=1/(1-p)=1/(1-{{p/100}})\\simeq{{risposta|1}}\\). Le catene diventano lunghe soltanto quando quasi tutti i gruppi hanno reagito.",
+   "avanzato": true,
+   "format": "\\({{valore|1}}\\)",
+   "distractors": [
+    {
+     "value": "1/(p/100)",
+     "why": "La lunghezza delle catene dipende dalla frazione di gruppi rimasti, \\(1-p\\)."
+    },
+    {
+     "value": "p",
+     "why": "Il grado di polimerizzazione cresce senza limite quando la conversione si avvicina al cento per cento."
+    },
+    {
+     "value": "1/pow(1-(p/100),2)",
+     "why": "La relazione è inversa alla prima potenza di \\(1-p\\)."
+    },
+    {
+     "value": "2/(1-(p/100))",
+     "why": "Il numero medio conta le unità monomeriche, una per monomero."
+    }
+   ]
+  },
+  {
+   "id": "pc25-carothers-conversione",
+   "topic": "conversione richiesta",
+   "concepts": [
+    "equazione di Carothers"
+   ],
+   "difficulty": "alta",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "X",
+     "from": 10,
+     "to": 400,
+     "step": 10
+    }
+   ],
+   "guards": [
+    "abs(X)"
+   ],
+   "answer": "100*(1-1/X)",
+   "check": "risposta-100*(1-1/X)",
+   "prompt": "Per un materiale utile servono catene con in media \\({{X}}\\) unità monomeriche. Quale percentuale dei gruppi funzionali deve reagire, secondo l’equazione di Carothers?",
+   "explanation": "Da \\(\\bar X_n=1/(1-p)\\) si ricava \\(p=1-1/\\bar X_n=1-1/{{X}}\\), cioè il \\({{risposta|2}}\\%\\) dei gruppi.",
+   "avanzato": true,
+   "format": "\\({{valore|2}}\\%\\)",
+   "distractors": [
+    {
+     "value": "100/X",
+     "why": "Quella è la frazione di gruppi rimasti."
+    },
+    {
+     "value": "100*(1-2/X)",
+     "why": "L’equazione conta le unità monomeriche, una per monomero."
+    },
+    {
+     "value": "100*(1-1/(2*X))",
+     "why": "Si ricava \\(p\\) da \\(\\bar X_n=1/(1-p)\\), senza fattori due."
+    },
+    {
+     "value": "95",
+     "why": "Il 95% dà catene di sole venti unità."
+    }
+   ]
+  },
+  {
+   "id": "pc25-mn",
+   "topic": "massa molare media numerale",
+   "concepts": [
+    "massa molare media numerale"
+   ],
+   "difficulty": "alta",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "M1",
+     "values": [
+      10,
+      20,
+      30
+     ]
+    },
+    {
+     "name": "M2",
+     "values": [
+      50,
+      80,
+      100,
+      150,
+      200
+     ]
+    },
+    {
+     "name": "n1",
+     "from": 1,
+     "to": 4
+    },
+    {
+     "name": "n2",
+     "from": 1,
+     "to": 4
+    }
+   ],
+   "guards": [
+    "abs(n1)"
+   ],
+   "answer": "(n1*M1+n2*M2)/(n1+n2)",
+   "check": "risposta-(n1*M1+n2*M2)/(n1+n2)",
+   "prompt": "Un campione contiene \\({{n1}}\\ \\mathrm{mol}\\) di catene da \\({{M1}}\\ \\mathrm{kg/mol}\\) e \\({{n2}}\\ \\mathrm{mol}\\) di catene da \\({{M2}}\\ \\mathrm{kg/mol}\\). Quanto vale la massa molare media numerale?",
+   "explanation": "La media numerale è la massa totale divisa per le moli di catene: \\(({{n1}}\\cdot{{M1}}+{{n2}}\\cdot{{M2}})/{{n1+n2}}\\simeq{{risposta|1}}\\ \\mathrm{kg/mol}\\).",
+   "avanzato": true,
+   "format": "\\({{valore|1}}\\ \\mathrm{kg/mol}\\)",
+   "distractors": [
+    {
+     "value": "(n1*M1*M1+n2*M2*M2)/(n1*M1+n2*M2)",
+     "why": "Quella è la media ponderale, che privilegia le catene lunghe."
+    },
+    {
+     "value": "(M1+M2)/2",
+     "why": "Ogni catena conta una volta: le moli fanno da pesi."
+    },
+    {
+     "value": "n1*M1+n2*M2",
+     "why": "La massa totale va divisa per le moli di catene."
+    },
+    {
+     "value": "(n1*M1+n2*M2)/2",
+     "why": "Si divide per il numero totale di moli di catene."
+    }
+   ]
+  },
+  {
+   "id": "pc25-mw",
+   "topic": "massa molare media ponderale",
+   "concepts": [
+    "massa molare media ponderale"
+   ],
+   "difficulty": "alta",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "M1",
+     "values": [
+      10,
+      20,
+      30
+     ]
+    },
+    {
+     "name": "M2",
+     "values": [
+      50,
+      80,
+      100,
+      150,
+      200
+     ]
+    },
+    {
+     "name": "n1",
+     "from": 1,
+     "to": 4
+    },
+    {
+     "name": "n2",
+     "from": 1,
+     "to": 4
+    }
+   ],
+   "guards": [
+    "abs(n1)"
+   ],
+   "answer": "(n1*M1*M1+n2*M2*M2)/(n1*M1+n2*M2)",
+   "check": "risposta-(n1*M1*M1+n2*M2*M2)/(n1*M1+n2*M2)",
+   "prompt": "Un campione contiene \\({{n1}}\\ \\mathrm{mol}\\) di catene da \\({{M1}}\\ \\mathrm{kg/mol}\\) e \\({{n2}}\\ \\mathrm{mol}\\) di catene da \\({{M2}}\\ \\mathrm{kg/mol}\\). Quanto vale la massa molare media ponderale?",
+   "explanation": "La media ponderale pesa ogni catena con la sua massa: \\(M_w=\\sum n_iM_i^2/\\sum n_iM_i\\simeq{{risposta|1}}\\ \\mathrm{kg/mol}\\), spostata verso le catene lunghe.",
+   "avanzato": true,
+   "format": "\\({{valore|1}}\\ \\mathrm{kg/mol}\\)",
+   "distractors": [
+    {
+     "value": "(n1*M1+n2*M2)/(n1+n2)",
+     "why": "Quella è la media numerale, che conta ogni catena una volta."
+    },
+    {
+     "value": "(M1*M1+M2*M2)/(M1+M2)",
+     "why": "Ogni famiglia pesa anche con le sue moli."
+    },
+    {
+     "value": "(n1*M1*M1+n2*M2*M2)/(n1+n2)",
+     "why": "Il denominatore è la massa totale, \\(\\sum n_iM_i\\)."
+    },
+    {
+     "value": "M2",
+     "why": "La media ponderale sta fra le masse delle due famiglie."
+    }
+   ]
+  },
+  {
+   "id": "pc25-dispersita",
+   "topic": "indice di polidispersione",
+   "concepts": [
+    "indice di polidispersione"
+   ],
+   "difficulty": "alta",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "M1",
+     "values": [
+      10,
+      20,
+      30
+     ]
+    },
+    {
+     "name": "M2",
+     "values": [
+      50,
+      80,
+      100,
+      150,
+      200
+     ]
+    },
+    {
+     "name": "n1",
+     "from": 1,
+     "to": 4
+    },
+    {
+     "name": "n2",
+     "from": 1,
+     "to": 4
+    }
+   ],
+   "guards": [
+    "abs(n1)"
+   ],
+   "answer": "((n1*M1*M1+n2*M2*M2)/(n1*M1+n2*M2))/((n1*M1+n2*M2)/(n1+n2))",
+   "check": "risposta-((n1*M1*M1+n2*M2*M2)/(n1*M1+n2*M2))/((n1*M1+n2*M2)/(n1+n2))",
+   "prompt": "Un campione contiene \\({{n1}}\\ \\mathrm{mol}\\) di catene da \\({{M1}}\\ \\mathrm{kg/mol}\\) e \\({{n2}}\\ \\mathrm{mol}\\) di catene da \\({{M2}}\\ \\mathrm{kg/mol}\\). Quanto vale l’indice di polidispersione, o dispersità?",
+   "explanation": "Si ha \\(M_n\\simeq{{(n1*M1+n2*M2)/(n1+n2)|1}}\\) e \\(M_w\\simeq{{(n1*M1*M1+n2*M2*M2)/(n1*M1+n2*M2)|1}}\\ \\mathrm{kg/mol}\\): la dispersità è \\(M_w/M_n\\simeq{{risposta|2}}\\), maggiore di 1 perché le catene hanno lunghezze diverse.",
+   "avanzato": true,
+   "format": "\\({{valore|2}}\\)",
+   "distractors": [
+    {
+     "value": "((n1*M1+n2*M2)/(n1+n2))/((n1*M1*M1+n2*M2*M2)/(n1*M1+n2*M2))",
+     "why": "La dispersità è almeno 1: la media ponderale supera quella numerale."
+    },
+    {
+     "value": "1",
+     "why": "Con catene di lunghezze diverse la dispersità supera 1."
+    },
+    {
+     "value": "M2/M1",
+     "why": "Si confrontano le due medie, ponderale e numerale."
+    },
+    {
+     "value": "2",
+     "why": "Il valore 2 è tipico della condensazione; qui va calcolato."
+    }
+   ]
+  },
+  {
+   "id": "pc25-tg-sotto",
+   "topic": "temperatura di transizione vetrosa",
+   "concepts": [
+    "temperatura di transizione vetrosa"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "Tg",
+     "from": 50,
+     "to": 150,
+     "step": 10
+    },
+    {
+     "name": "T",
+     "from": 0,
+     "to": 40,
+     "step": 10
+    }
+   ],
+   "guards": [
+    "abs(Tg)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un polimero amorfo ha temperatura di transizione vetrosa \\(T_\\mathrm g={{Tg}}\\ ^\\circ\\mathrm C\\). Come si presenta a \\({{T}}\\ ^\\circ\\mathrm C\\)?",
+   "explanation": "Sotto \\(T_\\mathrm g\\) i segmenti di catena delle regioni amorfe sono bloccati, e il materiale è rigido e fragile come un vetro, come il polistirene a temperatura ambiente.",
+   "choices": [
+    {
+     "text": "rigido e fragile come un vetro",
+     "correct": true
+    },
+    {
+     "text": "gommoso e flessibile",
+     "why": "Sotto \\(T_\\mathrm g\\) i segmenti di catena sono bloccati."
+    },
+    {
+     "text": "fuso e viscoso",
+     "why": "Un polimero amorfo diventa fluido ben sopra la transizione vetrosa."
+    },
+    {
+     "text": "decomposto",
+     "why": "La transizione vetrosa è reversibile, senza rottura di legami."
+    },
+    {
+     "text": "cristallino",
+     "why": "Il polimero è amorfo: la transizione vetrosa riguarda le regioni disordinate."
+    }
+   ]
+  },
+  {
+   "id": "pc25-tg-sopra",
+   "topic": "temperatura di transizione vetrosa",
+   "concepts": [
+    "temperatura di transizione vetrosa"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "Tg",
+     "from": -100,
+     "to": -20,
+     "step": 10
+    },
+    {
+     "name": "T",
+     "from": 0,
+     "to": 40,
+     "step": 10
+    }
+   ],
+   "guards": [
+    "abs(Tg)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un polimero amorfo ha temperatura di transizione vetrosa \\(T_\\mathrm g={{Tg}}\\ ^\\circ\\mathrm C\\). Come si presenta a \\({{T}}\\ ^\\circ\\mathrm C\\)?",
+   "explanation": "Sopra \\(T_\\mathrm g\\) i segmenti di catena si muovono, e il materiale è gommoso e flessibile, come la gomma naturale anche d’inverno.",
+   "choices": [
+    {
+     "text": "gommoso e flessibile",
+     "correct": true
+    },
+    {
+     "text": "rigido e fragile come un vetro",
+     "why": "Sopra \\(T_\\mathrm g\\) i segmenti di catena si muovono."
+    },
+    {
+     "text": "fuso e viscoso",
+     "why": "Un polimero amorfo diventa fluido ben sopra la transizione vetrosa."
+    },
+    {
+     "text": "decomposto",
+     "why": "La transizione vetrosa è reversibile, senza rottura di legami."
+    },
+    {
+     "text": "cristallino",
+     "why": "Il polimero è amorfo: la transizione vetrosa riguarda le regioni disordinate."
+    }
+   ]
+  },
+  {
+   "id": "pc25-cristallinita",
+   "topic": "cristallinità",
+   "concepts": [
+    "cristallinità"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "d1",
+     "from": 0.91,
+     "to": 0.93,
+     "step": 0.005
+    },
+    {
+     "name": "d2",
+     "from": 0.945,
+     "to": 0.97,
+     "step": 0.005
+    }
+   ],
+   "guards": [
+    "abs(d1)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Due campioni di polietilene hanno densità \\({{d1}}\\) e \\({{d2}}\\ \\mathrm{g/cm^3}\\). Quale è più cristallino?",
+   "explanation": "Le catene lineari si allineano in regioni cristalline, più compatte: il polietilene più cristallino è più denso, più rigido e più opaco.",
+   "choices": [
+    {
+     "text": "quello con densità \\({{d2}}\\ \\mathrm{g/cm^3}\\), a catene lineari",
+     "correct": true
+    },
+    {
+     "text": "quello con densità \\({{d1}}\\ \\mathrm{g/cm^3}\\), a catene ramificate",
+     "why": "Le ramificazioni ostacolano l’allineamento e abbassano la densità."
+    },
+    {
+     "text": "hanno la stessa cristallinità",
+     "why": "La densità cresce con la frazione cristallina."
+    },
+    {
+     "text": "nessuno dei due: il polietilene è sempre amorfo",
+     "why": "Le catene lineari del polietilene formano regioni cristalline."
+    },
+    {
+     "text": "il più trasparente, perché più ordinato",
+     "why": "Le regioni cristalline diffondono la luce: il polimero più cristallino è più opaco."
+    }
+   ]
+  },
+  {
+   "id": "pc25-termoplastico",
+   "topic": "termoplastico",
+   "concepts": [
+    "termoplastico"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "T",
+     "from": 100,
+     "to": 200,
+     "step": 5
+    }
+   ],
+   "guards": [
+    "abs(T)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un oggetto di plastica rammollisce intorno a \\({{T}}\\ ^\\circ\\mathrm C\\) e si può fondere e rimodellare più volte. Di che materiale si tratta?",
+   "explanation": "I polimeri a catene separate, lineari o ramificate, rammolliscono scaldando e si possono rifondere: sono termoplastici, e si riciclano per fusione.",
+   "choices": [
+    {
+     "text": "un termoplastico a catene separate, come il polipropilene",
+     "correct": true
+    },
+    {
+     "text": "un termoindurente reticolato",
+     "why": "I termoindurenti si decompongono prima di fondere."
+    },
+    {
+     "text": "una resina epossidica indurita",
+     "why": "Le resine epossidiche formano reti covalenti che non fondono."
+    },
+    {
+     "text": "una gomma vulcanizzata",
+     "why": "I ponti di zolfo fra le catene impediscono la fusione."
+    },
+    {
+     "text": "la bachelite",
+     "why": "La bachelite è un termoindurente."
+    }
+   ]
+  },
+  {
+   "id": "pc25-termoindurente",
+   "topic": "termoindurente",
+   "concepts": [
+    "termoindurente",
+    "reticolazione"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "T",
+     "from": 250,
+     "to": 400,
+     "step": 5
+    }
+   ],
+   "guards": [
+    "abs(T)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Il manico di una pentola resta rigido fino a \\({{T}}\\ ^\\circ\\mathrm C\\) e poi si decompone senza fondere. Che struttura hanno le sue molecole?",
+   "explanation": "Nei termoindurenti la reticolazione unisce le catene con legami covalenti trasversali in un’unica rete tridimensionale, che si decompone prima di fondere.",
+   "choices": [
+    {
+     "text": "una rete tridimensionale di catene unite da legami covalenti",
+     "correct": true
+    },
+    {
+     "text": "catene lineari separate",
+     "why": "Le catene separate scorrono le une sulle altre e fondono."
+    },
+    {
+     "text": "catene ramificate separate",
+     "why": "Anche le catene ramificate fondono scaldando."
+    },
+    {
+     "text": "molecole piccole tenute da forze di London",
+     "why": "Le molecole piccole fonderebbero a bassa temperatura."
+    },
+    {
+     "text": "un cristallo ionico",
+     "why": "I polimeri sono tenuti insieme da legami covalenti."
+    }
+   ]
+  },
+  {
+   "id": "pc25-elastomero",
+   "topic": "elastomero",
+   "concepts": [
+    "elastomero",
+    "reticolazione"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "Tg",
+     "from": -80,
+     "to": -50
+    }
+   ],
+   "guards": [
+    "abs(Tg)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Una gomma vulcanizzata, con \\(T_\\mathrm g={{Tg}}\\ ^\\circ\\mathrm C\\), viene stirata e poi lasciata a temperatura ambiente. Perché torna alla forma iniziale?",
+   "explanation": "Stirando, le catene aggrovigliate si distendono; lasciandole, tornano a disposizioni disordinate, più probabili, e i ponti di zolfo impediscono che scorrano: la forza di richiamo ha origine entropica.",
+   "choices": [
+    {
+     "text": "le catene tornano a disposizioni disordinate, più probabili, tenute dai ponti di zolfo",
+     "correct": true
+    },
+    {
+     "text": "i legami fra gli atomi di carbonio si accorciano come molle",
+     "why": "La forza di richiamo ha origine entropica: le catene tornano al disordine."
+    },
+    {
+     "text": "la gomma cristallizza appena viene lasciata",
+     "why": "A riposo le catene della gomma sono disordinate."
+    },
+    {
+     "text": "perché è sotto la sua transizione vetrosa",
+     "why": "Un elastomero lavora sopra la sua temperatura di transizione vetrosa."
+    },
+    {
+     "text": "perché le catene sono separate e scorrono",
+     "why": "Senza ponti fra le catene la gomma grezza scorre e resta deformata."
+    }
+   ]
+  },
+  {
+   "id": "pc25-copolimero",
+   "topic": "copolimero",
+   "concepts": [
+    "copolimero"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "w",
+     "from": 10,
+     "to": 50
+    }
+   ],
+   "guards": [
+    "abs(w)"
+   ],
+   "answer": "(w/104.15)/(w/104.15+(100-w)/54.09)*100",
+   "check": "risposta-(w/104.15)/(w/104.15+(100-w)/54.09)*100",
+   "prompt": "Un copolimero di stirene (104,15 g/mol) e butadiene (54,09 g/mol) contiene il \\({{w}}\\%\\) in massa di stirene. Quale percentuale delle unità della catena è di stirene?",
+   "explanation": "In 100 g ci sono \\({{w}}/104{,}15\\) mol di stirene e \\({{100-w}}/54{,}09\\) mol di butadiene: lo stirene è il \\({{risposta|1}}\\%\\) delle unità.",
+   "format": "\\({{valore|1}}\\%\\)",
+   "distractors": [
+    {
+     "value": "w",
+     "why": "La frazione in massa va convertita in moli con le masse molari."
+    },
+    {
+     "value": "100-(w/104.15)/(w/104.15+(100-w)/54.09)*100",
+     "why": "Quella è la frazione di unità di butadiene."
+    },
+    {
+     "value": "(w/54.09)/(w/54.09+(100-w)/104.15)*100",
+     "why": "Le masse molari dei due monomeri sono scambiate."
+    },
+    {
+     "value": "w*104.15/54.09",
+     "why": "Le moli di stirene si confrontano con le moli totali dei due monomeri."
+    }
+   ]
+  },
+  {
+   "id": "pc25-naturale",
+   "topic": "polimero naturale",
+   "concepts": [
+    "polimero naturale"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "n",
+     "from": 1000,
+     "to": 10000,
+     "step": 300
+    }
+   ],
+   "guards": [
+    "abs(n)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "L’amido e la cellulosa sono entrambi catene di circa \\({{n}}\\) unità di glucosio. Perché l’uomo digerisce l’amido e la cellulosa resta indigerita?",
+   "explanation": "Le due catene differiscono per la disposizione spaziale del legame fra un’unità e l’altra: gli enzimi umani riconoscono quella dell’amido, avvolto in eliche, e la cellulosa forma fibre diritte unite da legami a idrogeno.",
+   "choices": [
+    {
+     "text": "il legame fra le unità ha una disposizione spaziale diversa, riconosciuta dagli enzimi umani soltanto nell’amido",
+     "correct": true
+    },
+    {
+     "text": "la cellulosa contiene azoto",
+     "why": "Entrambe sono fatte soltanto di unità di glucosio."
+    },
+    {
+     "text": "l’amido è un polimero di addizione",
+     "why": "Entrambi si formano per condensazione, eliminando acqua."
+    },
+    {
+     "text": "la cellulosa ha catene più corte",
+     "why": "La differenza sta nel legame fra le unità."
+    },
+    {
+     "text": "l’amido è un monomero",
+     "why": "L’amido è un polimero del glucosio."
+    }
+   ]
+  },
+  {
+   "id": "pc25-degradazione",
+   "topic": "degradazione",
+   "concepts": [
+    "degradazione"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "a",
+     "from": 2,
+     "to": 31
+    }
+   ],
+   "guards": [
+    "abs(a)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un sacchetto di polietilene resta per \\({{a}}\\) anni sulla riva del mare. Come si degrada, soprattutto?",
+   "explanation": "Quasi nessun enzima naturale attacca i legami carbonio-carbonio del polietilene: la luce ultravioletta rompe lentamente le catene, e il sacchetto si frammenta in pezzi sempre più piccoli, fino alle microplastiche.",
+   "choices": [
+    {
+     "text": "la luce ultravioletta lo frammenta in pezzi sempre più piccoli, fino alle microplastiche",
+     "correct": true
+    },
+    {
+     "text": "i batteri lo trasformano in breve tempo in anidride carbonica e acqua",
+     "why": "Quasi nessun enzima naturale attacca le catene del polietilene."
+    },
+    {
+     "text": "si scioglie lentamente nell’acqua",
+     "why": "Il polietilene è apolare e insolubile in acqua."
+    },
+    {
+     "text": "si idrolizza come un poliestere",
+     "why": "Le catene del polietilene sono prive di legami estere."
+    },
+    {
+     "text": "resta del tutto inalterato",
+     "why": "La luce ultravioletta rompe lentamente le catene."
+    }
+   ]
+  },
+  {
+   "id": "pc25-riciclo",
+   "topic": "riciclo",
+   "concepts": [
+    "riciclo"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "g",
+     "from": 15,
+     "to": 45
+    }
+   ],
+   "guards": [
+    "abs(g)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Una bottiglia di PET da \\({{g}}\\ \\mathrm g\\) e un flacone di polietilene della stessa massa vanno al riciclo chimico, che rompe i polimeri nei loro monomeri. Quale si presta meglio, e perché?",
+   "explanation": "Il PET è un poliestere: i suoi legami estere si possono idrolizzare, restituendo l’acido tereftalico e il glicole etilenico. Le catene di soli atomi di carbonio del polietilene si rompono con molta più difficoltà.",
+   "choices": [
+    {
+     "text": "la bottiglia di PET, perché i legami estere si possono idrolizzare",
+     "correct": true
+    },
+    {
+     "text": "il flacone di polietilene, perché ha legami estere",
+     "why": "Le catene del polietilene sono di soli atomi di carbonio e idrogeno."
+    },
+    {
+     "text": "entrambi allo stesso modo, perché sono termoplastici",
+     "why": "Conta il tipo di legame lungo la catena."
+    },
+    {
+     "text": "nessuno dei due, perché i polimeri sintetici sono irreversibili",
+     "why": "L’idrolisi dei poliesteri restituisce i monomeri."
+    },
+    {
+     "text": "il flacone, perché si forma per condensazione",
+     "why": "Il polietilene si forma per addizione."
+    }
+   ]
+  },
+  {
+   "id": "pc25-pet",
+   "topic": "unità ripetute del PET",
+   "concepts": [
+    "unità ripetuta",
+    "riciclo"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "g",
+     "from": 10.0,
+     "to": 50.0,
+     "step": 0.5
+    }
+   ],
+   "guards": [
+    "abs(g)"
+   ],
+   "answer": "g/192.17",
+   "check": "risposta-g/192.17",
+   "prompt": "L’unità ripetuta del PET, \\(\\mathrm{C_{10}H_8O_4}\\), ha massa molare \\(192{,}17\\ \\mathrm{g/mol}\\) e contiene una molecola di acido tereftalico. Quante moli di acido si possono recuperare, al massimo, da una bottiglia da \\({{g}}\\ \\mathrm g\\)?",
+   "explanation": "Le unità ripetute sono \\({{g}}/192{,}17\\simeq{{risposta|3}}\\ \\mathrm{mol}\\), e ciascuna restituisce una molecola di acido tereftalico.",
+   "format": "\\({{valore|3}}\\ \\mathrm{mol}\\)",
+   "distractors": [
+    {
+     "value": "2*g/192.17",
+     "why": "Ogni unità ripetuta contiene una sola molecola di acido."
+    },
+    {
+     "value": "g/166.13",
+     "why": "Si divide per la massa dell’unità ripetuta, che contiene l’acido."
+    },
+    {
+     "value": "g/192.17/2",
+     "why": "Ogni unità contiene una molecola di acido e una di glicole."
+    },
+    {
+     "value": "g/192.17*1000",
+     "why": "La massa della bottiglia è già in grammi."
+    }
+   ]
+  }
+ ]
+}

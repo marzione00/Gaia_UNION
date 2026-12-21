@@ -4,7 +4,7 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 1538 su 89 unità delle 125 con moduli, per una riserva di 10.813.005 quesiti concreti. I concetti coperti sono 1518 dei 1518 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 1564 su 90 unità delle 125 con moduli, per una riserva di 10.814.635 quesiti concreti. I concetti coperti sono 1541 dei 1541 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
@@ -32,6 +32,7 @@ Finora i modelli sono 1538 su 89 unità delle 125 con moduli, per una riserva di
 | chemistry-22 | 20 | 3256 | 22 | 22 | nessuno |
 | chemistry-23 | 22 | 4919 | 25 | 25 | nessuno |
 | chemistry-24 | 28 | 2229 | 25 | 25 | nessuno |
+| chemistry-25 | 26 | 1630 | 23 | 23 | nessuno |
 | math-a | 18 | 65.328 | 19 | 19 | nessuno |
 | math-b | 17 | 58.385 | 19 | 19 | nessuno |
 | math-c01 | 18 | 52.215 | 21 | 21 | nessuno |
@@ -736,6 +737,39 @@ Difficoltà: 11 base, 10 media, 1 alta.
 | `pc24-catena` | catena carboniosa | base | 70 | 38 | catena carboniosa |
 
 Difficoltà: 17 base, 9 media, 2 alta.
+
+## chemistry-25
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pc25-polimero` | polimero | base | 60 | 25 | polimero; monomero |
+| `pc25-grado` | grado di polimerizzazione | base | 80 | 200 | grado di polimerizzazione; unità ripetuta |
+| `pc25-pvc` | unità ripetuta del PVC | base | 90 | 50 | unità ripetuta |
+| `pc25-monomero` | monomero | base | 70 | 25 | monomero |
+| `pc25-addizione` | polimerizzazione per addizione | base | 70 | 20 | polimerizzazione per addizione |
+| `pc25-iniziatore` | iniziatore radicalico | base | 70 | 21 | iniziatore radicalico |
+| `pc25-ziegler` | catalizzatore Ziegler-Natta | media | 80 | 21 | catalizzatore Ziegler-Natta |
+| `pc25-tatticita` | tatticità | media | 80 | 21 | tatticità |
+| `pc25-condensazione` | polimerizzazione per condensazione | media | 100 | 40 | polimerizzazione per condensazione |
+| `pc25-glucosio` | polimero naturale per condensazione | media | 100 | 49 | polimero naturale; polimerizzazione per condensazione |
+| `pc25-carothers` | equazione di Carothers | alta | 90 | 199 | equazione di Carothers; grado di polimerizzazione |
+| `pc25-carothers-conversione` | conversione richiesta | alta | 90 | 36 | equazione di Carothers |
+| `pc25-mn` | massa molare media numerale | alta | 100 | 97 | massa molare media numerale |
+| `pc25-mw` | massa molare media ponderale | alta | 110 | 161 | massa molare media ponderale |
+| `pc25-dispersita` | indice di polidispersione | alta | 120 | 240 | indice di polidispersione |
+| `pc25-tg-sotto` | temperatura di transizione vetrosa | base | 70 | 55 | temperatura di transizione vetrosa |
+| `pc25-tg-sopra` | temperatura di transizione vetrosa | base | 70 | 45 | temperatura di transizione vetrosa |
+| `pc25-cristallinita` | cristallinità | base | 70 | 30 | cristallinità |
+| `pc25-termoplastico` | termoplastico | base | 70 | 21 | termoplastico |
+| `pc25-termoindurente` | termoindurente | base | 70 | 31 | termoindurente; reticolazione |
+| `pc25-elastomero` | elastomero | media | 80 | 31 | elastomero; reticolazione |
+| `pc25-copolimero` | copolimero | media | 100 | 39 | copolimero |
+| `pc25-naturale` | polimero naturale | base | 70 | 31 | polimero naturale |
+| `pc25-degradazione` | degradazione | base | 70 | 30 | degradazione |
+| `pc25-riciclo` | riciclo | base | 70 | 31 | riciclo |
+| `pc25-pet` | unità ripetute del PET | base | 80 | 81 | unità ripetuta; riciclo |
+
+Difficoltà: 15 base, 6 media, 5 alta.
 
 ## math-a
 
