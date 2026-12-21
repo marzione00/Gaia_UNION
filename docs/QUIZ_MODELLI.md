@@ -4,7 +4,7 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 2397 su 124 unità delle 125 con moduli, per una riserva di 95.634.995 quesiti concreti. I concetti coperti sono 2321 dei 2321 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 2427 su 125 unità delle 125 con moduli, per una riserva di 124.208.823 quesiti concreti. I concetti coperti sono 2344 dei 2344 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
@@ -42,6 +42,7 @@ Finora i modelli sono 2397 su 124 unità delle 125 con moduli, per una riserva d
 | biology-32 | 30 | 22.555.808 | 22 | 22 | nessuno |
 | biology-33 | 29 | 2.148.025 | 23 | 23 | nessuno |
 | biology-34 | 27 | 50.402.385 | 23 | 23 | nessuno |
+| biology-35 | 30 | 28.573.828 | 23 | 23 | nessuno |
 | chemistry-01 | 17 | 3893 | 20 | 20 | nessuno |
 | chemistry-02 | 22 | 39.776 | 20 | 20 | nessuno |
 | chemistry-03 | 18 | 1776 | 18 | 18 | nessuno |
@@ -1203,6 +1204,43 @@ Difficoltà: 9 base, 17 media, 3 alta.
 | `pb34-dibattito` | regole eccessive? | media | 80 | 25 | protezione planetaria; contaminazione diretta |
 
 Difficoltà: 9 base, 16 media, 2 alta.
+
+## biology-35
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pb35-drake` | quante civiltà comunicanti | media | 100 | 7450 | equazione di Drake; durata di una civiltà |
+| `pb35-ritmo` | nascere e durare | base | 70 | 9.810.000 | durata di una civiltà; equazione di Drake |
+| `pb35-soli` | la probabilità di essere soli | alta | 100 | 46 | equazione di Drake; paradosso di Fermi |
+| `pb35-doppler` | lo spostamento dovuto al moto | media | 90 | 107.219 | segnale a banda stretta; SETI |
+| `pb35-deriva` | un segnale in deriva | media | 90 | 17.300 | segnale a banda stretta |
+| `pb35-blc1` | quale accelerazione | media | 90 | 110.100 | interferenza di origine umana; falso positivo |
+| `pb35-radiometro` | il segnale più debole che si sente | alta | 120 | 8.999.991 | equazione del radiometro; temperatura di sistema |
+| `pb35-portata` | fin dove si sente | media | 110 | 4.050.000 | potenza isotropa equivalente; rapporto segnale rumore |
+| `pb35-radice` | mille volte la potenza | base | 70 | 9902 | potenza isotropa equivalente |
+| `pb35-media` | mediare per vedere | base | 70 | 25.688 | rapporto segnale rumore |
+| `pb35-guadagno` | il guadagno di una parabola | alta | 120 | 5.424.510 | potenza isotropa equivalente |
+| `pb35-calore` | il calore di una civiltà | media | 90 | 857 | calore di scarto; eccesso infrarosso |
+| `pb35-bolla` | le stelle raggiunte dalla radio | media | 90 | 423 | tecnofirma |
+| `pb35-colonie` | attraversare la Galassia | base | 80 | 8754 | paradosso di Fermi |
+| `pb35-messaggi` | domanda e risposta | media | 100 | 1000 | durata di una civiltà |
+| `pb35-industria` | gas che la natura non produce | media | 80 | 100 | inquinante atmosferico artificiale; tecnofirma |
+| `pb35-biofirma` | tecnofirme e biofirme | base | 70 | 100 | biofirma; tecnofirma |
+| `pb35-stretta` | un segnale troppo stretto | base | 70 | 29 | segnale a banda stretta |
+| `pb35-pozza` | la pozza d’acqua | media | 80 | 39 | banda dell'acqua |
+| `pb35-onoff` | presente anche fuori dalla stella | media | 80 | 25 | interferenza di origine umana; falso positivo |
+| `pb35-verifica` | prima di annunciare | base | 70 | 24 | verifica indipendente |
+| `pb35-dyson` | una stella che scalda troppo | media | 80 | 23 | megastruttura; eccesso infrarosso |
+| `pb35-kic` | cali che dipendono dal colore | media | 80 | 20 | anomalia di transito; megastruttura |
+| `pb35-luci` | luci sul lato notturno | media | 80 | 20 | illuminazione artificiale |
+| `pb35-fermi` | dove sono tutti? | base | 70 | 21 | paradosso di Fermi |
+| `pb35-filtro` | un passaggio improbabile | media | 80 | 23 | grande filtro |
+| `pb35-soluzione` | un silenzio apparente | media | 80 | 20 | soluzione del paradosso |
+| `pb35-durata` | quanto dura una civiltà | base | 70 | 100 | durata di una civiltà |
+| `pb35-uso` | organizzare l’ignoranza | media | 80 | 21 | equazione di Drake |
+| `pb35-seti` | che cosa fa SETI | base | 70 | 23 | SETI |
+
+Difficoltà: 10 base, 17 media, 3 alta.
 
 ## chemistry-01
 

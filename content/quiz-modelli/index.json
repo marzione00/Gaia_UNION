@@ -376,6 +376,17 @@
    "riserva": 50402385
   },
   {
+   "unit": "biology-35",
+   "planet": 109,
+   "discipline": "Biologia",
+   "livello": "base",
+   "title": "Tecnofirme, SETI ed equazione di Drake · modelli parametrici",
+   "path": "content/quiz-modelli/biology-35.json",
+   "modelli": 30,
+   "concetti": 23,
+   "riserva": 28573828
+  },
+  {
    "unit": "chemistry-01",
    "planet": 50,
    "discipline": "Chimica",
