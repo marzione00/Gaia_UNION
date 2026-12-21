@@ -4,7 +4,7 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 2130 su 114 unità delle 125 con moduli, per una riserva di 14.287.293 quesiti concreti. I concetti coperti sono 2087 dei 2087 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 2155 su 115 unità delle 125 con moduli, per una riserva di 14.295.573 quesiti concreti. I concetti coperti sono 2112 dei 2112 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
@@ -32,6 +32,7 @@ Finora i modelli sono 2130 su 114 unità delle 125 con moduli, per una riserva d
 | biology-22 | 20 | 87.996 | 20 | 20 | nessuno |
 | biology-23 | 24 | 41.483 | 21 | 21 | nessuno |
 | biology-24 | 25 | 210.916 | 22 | 22 | nessuno |
+| biology-25 | 25 | 8280 | 25 | 25 | nessuno |
 | chemistry-01 | 17 | 3893 | 20 | 20 | nessuno |
 | chemistry-02 | 22 | 39.776 | 20 | 20 | nessuno |
 | chemistry-03 | 18 | 1776 | 18 | 18 | nessuno |
@@ -856,6 +857,38 @@ Difficoltà: 4 base, 18 media, 2 alta.
 | `pb24-ultravioletto` | proteggersi dall’ultravioletto | base | 70 | 23 | radiazione ultravioletta |
 
 Difficoltà: 7 base, 14 media, 4 alta.
+
+## biology-25
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pb25-grigio` | la temperatura di un pianeta ideale | media | 100 | 549 | bilancio radiativo; temperatura di equilibrio |
+| `pb25-misto` | l’albedo di un pianeta misto | base | 80 | 658 | albedo; copertura vegetale |
+| `pb25-beta` | la curva di crescita delle margherite | base | 80 | 54 | modello Daisyworld |
+| `pb25-portante` | quanto spazio occupano le margherite | media | 90 | 351 | capacità portante; punto di equilibrio |
+| `pb25-somma` | temperature simmetriche | media | 80 | 104 | punto di equilibrio; modello Daisyworld |
+| `pb25-albedo-necessaria` | quale albedo serve | media | 100 | 1678 | modello Daisyworld; parametro di controllo |
+| `pb25-locali` | le temperature locali | alta | 110 | 1092 | modello Daisyworld |
+| `pb25-neve` | neve e foresta | base | 80 | 2278 | copertura vegetale; albedo |
+| `pb25-sensibilita` | un punto di albedo | media | 100 | 1023 | retroazione fra ghiaccio e albedo; albedo |
+| `pb25-metano` | il metano da rinnovare | media | 100 | 105 | cicli biogeochimici; ciclo del carbonio |
+| `pb25-gaia` | l’idea di Lovelock | base | 70 | 21 | ipotesi Gaia |
+| `pb25-omeostatica` | le versioni dell’ipotesi Gaia | media | 80 | 31 | regolazione omeostatica; coevoluzione fra vita e ambiente |
+| `pb25-teleologico` | l’argomento teleologico | media | 80 | 22 | argomento teleologico |
+| `pb25-unita` | chi viene selezionato | media | 80 | 20 | unità di selezione; selezione naturale |
+| `pb25-margherita` | nessuna margherita ha uno scopo | base | 70 | 27 | selezione naturale; modello Daisyworld |
+| `pb25-negativa` | una retroazione stabilizzante | media | 80 | 24 | retroazione negativa; stabilità |
+| `pb25-positiva` | una retroazione che amplifica | media | 80 | 36 | retroazione positiva; retroazione fra ghiaccio e albedo |
+| `pb25-isteresi` | dipendere dalla storia | media | 90 | 26 | traiettoria del sistema; parametro di controllo |
+| `pb25-parametro` | il parametro di controllo | base | 70 | 23 | parametro di controllo |
+| `pb25-grigie` | margherite grigie | media | 80 | 21 | modello Daisyworld; regolazione omeostatica |
+| `pb25-serra` | un pianeta senza serra | media | 80 | 21 | effetto serra |
+| `pb25-silicati` | piante e rocce | media | 80 | 21 | alterazione delle rocce silicatiche; termostato geologico |
+| `pb25-carbonio` | il ciclo del carbonio e la vita | base | 70 | 51 | ciclo del carbonio; coevoluzione fra vita e ambiente |
+| `pb25-produttivita` | la produttività primaria | base | 70 | 23 | produttività primaria |
+| `pb25-medea` | Gaia e Medea | media | 80 | 21 | cicli biogeochimici; stabilità |
+
+Difficoltà: 8 base, 16 media, 1 alta.
 
 ## chemistry-01
 

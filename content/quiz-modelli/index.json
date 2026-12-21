@@ -266,6 +266,17 @@
    "riserva": 210916
   },
   {
+   "unit": "biology-25",
+   "planet": 99,
+   "discipline": "Biologia",
+   "livello": "base",
+   "title": "Biosfera, albedo e Daisyworld · modelli parametrici",
+   "path": "content/quiz-modelli/biology-25.json",
+   "modelli": 25,
+   "concetti": 25,
+   "riserva": 8280
+  },
+  {
    "unit": "chemistry-01",
    "planet": 50,
    "discipline": "Chimica",
