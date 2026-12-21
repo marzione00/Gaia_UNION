@@ -13,11 +13,13 @@ Il codice sta in otto file, nessuno dei quali tocca il canvas tranne `vista.js`:
 | `src/quiz/modelli.js` | estrae un quesito concreto da un modello e da un seme |
 | `src/quiz/simulazione.js` | compone la prova, la corregge e elenca gli errori |
 | `src/quiz/scelta.js` | tiene la scelta di una disciplina e delle sue unità, e ne ricava l'ambito della prova |
-| `src/quiz/terminale.js` | i comandi della console, il cronometro e il referto |
+| `src/quiz/terminale.js` | i comandi della console, il cronometro, il referto e la correzione |
 | `src/quiz/testo.js` | riduce le formule a testo per la griglia a spaziatura fissa |
-| `src/quiz/vista.js` | dispone le righe sullo schermo e disegna il prompt |
+| `src/quiz/vista.js` | dispone le righe sullo schermo, disegna il prompt, la barra di stato e la mappa della prova |
 | `src/quiz/banche.js` | legge il registro e scarica soltanto le banche dell'ambito chiesto |
-| `src/quiz/pioggia.js` | tiene lo stato della pioggia di glifi dietro il registro |
+| `src/quiz/mappa.js` | tiene lo stato di ogni quesito della prova per la mappa accanto al registro |
+| `src/quiz/referto.js` | compone, impagina e scrive il risultato della simulazione in PDF |
+| `src/quiz/metriche.js` | le larghezze dei caratteri standard del PDF, generate da `tools/metriche_pdf.py` |
 
 ## La scelta della prova
 
@@ -81,7 +83,12 @@ alle discipline dove la divisione non corre lungo i capitoli.
 passano avanti, `SKIP` e `BACK` si muovono fra i quesiti, `TIME` dice da quanto si è alla prova, `STOP` consegna,
 `REVIEW` ripassa gli errori, `SEED <n> [ambito] [quesiti]` ripete una prova identica, `LAST` ristampa l'ultima
 valutazione, `SCOPES` elenca gli ambiti, `CLEAR` pulisce lo schermo, `HELP` elenca tutto. Valgono anche le parole
-italiane: `AIUTO`, `AMBITI`, `SALTA`, `INDIETRO`, `TEMPO`, `CONSEGNA`, `RIPASSA`, `ESITO`.
+italiane: `AIUTO`, `AMBITI`, `SALTA`, `INDIETRO`, `TEMPO`, `CONSEGNA`, `RIPASSA`, `ESITO`, `STAMPA`.
+
+Dalla 2.5.0 `VAI <n>` porta al quesito n durante la prova; a prova chiusa `CORREZIONE` riporta nel registro ogni
+quesito con l'esito, la risposta data, il motivo per cui è sbagliata, quella esatta e la spiegazione, e
+`CORREZIONE <n>` fa lo stesso per un solo quesito. `PDF` (o `STAMPA`) scarica il risultato stampabile e `MAPPA` apre la mappa della
+prova sugli schermi che non hanno spazio per tenerla accanto al registro.
 
 ## La console sullo schermo
 
@@ -100,26 +107,71 @@ Si scrive con la tastiera; la riga passa per l'area di testo nascosta del sito, 
 appunti, così un telefono apre la sua tastiera sul prompt. Le alternative del quesito in corso si scelgono anche con
 un tocco: ogni riga della console che porta una lettera è un pulsante, e la risposta registrata resta segnata finché
 si torna indietro con `INDIETRO`. Sotto la console stanno gli stessi comandi come pulsanti, nell'ordine che serve in
-quel momento: le cinque lettere e la consegna durante la prova, l'avvio, gli ambiti e gli argomenti avanzati quando
-non ce n'è una in corso. Le frecce e PagSu/PagGiù scorrono il registro, Esc lascia la console. La guida dei tasti (H)
-ha la sua voce «Console delle simulazioni».
+quel momento: le cinque lettere e la consegna durante la prova; a prova chiusa una nuova prova, la correzione, il PDF,
+il ripasso e l'esito; l'avvio e gli argomenti avanzati quando non ce n'è una. Esc lascia la console. La guida dei
+tasti (H) ha la sua voce «Console delle simulazioni».
+
+## Rivedere tutto quello che si è fatto
+
+Il registro tiene l'intera sessione, fino a ottomila righe: una prova di sessanta quesiti con la sua correzione
+completa ci sta più volte. Si scorre con la rotella, trascinando il registro con il dito o con il mouse, con ↑ e ↓
+una riga per volta, con PagSu e PagGiù una schermata per volta, e con Inizio e Fine, a riga del comando vuota, ai due
+capi. A destra del registro una barra di scorrimento dice quanta parte se ne vede e dove; il suo cursore si afferra e
+si trascina. Lontano dal fondo compare una pastiglia, «ultime righe», che riporta all'ultima riga scritta. Ogni nuovo
+comando riporta comunque la finestra in fondo, dove arriva la risposta. Il registro si spezza in righe una sola volta:
+a ogni fotogramma la console aggiunge soltanto le righe nuove, così migliaia di righe non rallentano il disegno.
+
+In fondo alla console una barra di stato, come quella di un multiplexer di terminale, porta il marchio, la finestra in
+uso (console, prova con il numero del quesito, esito), l'ambito con il seme e, a destra, la posizione nel registro
+(«in fondo · 271 righe», oppure «↑ righe 179-197 di 269») con l'ora.
+
+## La mappa della prova
+
+Da 1180 pixel di larghezza in su la mappa sta accanto al registro; sotto quella soglia il pulsante MAPPA la apre sopra
+il registro e un tocco su una casella la richiude. In testa c'è il cronometro della prova, a prova chiusa la
+valutazione in centesimi; sotto, una barra fatta di un segmento per quesito e il conto delle risposte. La griglia ha
+una casella per quesito: durante la prova distingue il quesito sullo schermo, quelli con una risposta, quelli saltati
+e quelli ancora da vedere, e un tocco porta al quesito con `VAI`; a prova chiusa ogni casella è verde, rossa o ambra
+secondo l'esito, e un tocco stampa la correzione di quel quesito. Le caselle partono grandi e si stringono soltanto
+quando la prova è lunga. In basso il pannello confronta il tempo trascorso con quello indicativo di un test di
+ammissione, oppure, a prova chiusa, mostra gli esiti per difficoltà. Senza una prova il pannello elenca le ultime
+prove del diario e i comandi utili.
+
+## Il risultato della simulazione in PDF
+
+A prova chiusa il pulsante PDF, o il comando, scarica un file `GAIA-risultato-<ambito>-seme-<seme>.pdf`, intitolato «Risultato della simulazione» in formato A4.
+La prima pagina porta la testata, i dati della prova (ambito, data, quesiti, tempo impiegato e indicativo, argomenti,
+regola del punteggio, seme), la valutazione con la barra degli esiti, gli esiti per difficoltà, i concetti da
+riprendere e il modo di ripetere la stessa prova, con l'indirizzo che la riapre come collegamento attivo. Seguono
+tutti i quesiti: per ciascuno l'esito, il testo, le cinque alternative con la risposta data in rosso e quella esatta
+in verde, il motivo dell'errore e la spiegazione. Un quesito resta intero sulla sua pagina quando ci sta, e ogni
+pagina ha il suo numero.
+
+Il PDF è vettoriale e scritto da `src/quiz/referto.js` senza librerie: catalogo, pagine, flussi di disegno
+compressi, collegamenti e tabella dei riferimenti. Il progetto non porta file di caratteri e non disegna con il
+Canvas 2D, quindi il file usa i caratteri standard che ogni lettore PDF possiede: Helvetica e Helvetica grassetto
+per il testo, Symbol per le lettere greche, le radici, le frecce e le relazioni. Gli esponenti e i pedici della
+scrittura semplice (10⁻³, H₂O) si ricompongono in corpo minore, alzati o abbassati, e i pochi segni che nessuno dei
+tre caratteri possiede hanno una scrittura sostitutiva (ℝ diventa R, ⇌ diventa ↔). Le larghezze dei glifi vengono
+dai file AFM di Adobe, in `src/quiz/metriche.js`, così l'impaginazione misura il testo come lo disegnerà il lettore.
+Il testo resta vero testo, che si cerca e si copia. Il risultato di una prova di venti quesiti occupa otto pagine e meno di trenta
+kilobyte.
 
 ## L'aspetto della console
 
-Lo sfondo del pannello porta una pioggia di caratteri verdi che scende colonna per colonna, come nei terminali del
-cinema: i glifi si accendono in cima alla loro colonna, sbiadiscono mentre scendono e si spengono in fondo. La pioggia
-resta nello spazio vuoto, perché ogni cella confronta la propria colonna con la lunghezza della riga scritta a quella
-altezza e si cancella dove il testo arriva, mentre la fascia del quesito in corso la esclude del tutto; il registro
-resta quindi leggibile a ogni larghezza. Sopra la scena passa una trama di righe scure alte due pixel, nello stile
-del fosforo di uno schermo a tubo, e accanto all'intestazione un punto rosso pulsa finché la prova è aperta.
+Dalla 2.5.0 la console ha l'aspetto di uno schermo a fosfori, al posto della pioggia di caratteri delle versioni
+2.2.0-2.4.0. Arrivando sulla pagina lo schermo si accende come un tubo catodico: una linea luminosa si allarga al
+centro e il quadro si apre in alto e in basso in otto decimi di secondo. Una banda di ritraccia appena più chiara
+scende piano sul registro ogni sette secondi, gli angoli sono vignettati, e la riga del comando porta un velo verde.
+Sopra la scena passa una trama di righe scure alte due pixel, e accanto all'intestazione un punto rosso pulsa finché
+la prova è aperta.
 
 Le righe nuove arrivano come da una telescrivente, circa 1400 caratteri al secondo distribuiti sulle righe ancora da
 scrivere, quindi una conferma breve compare subito e un referto intero si stende in meno di un secondo. Il referto
 della prova sta dentro una cornice, verde da sessanta centesimi in su e ambra sotto quella soglia.
 
-La pioggia e la telescrivente si fermano da sé quando il sistema chiede movimento ridotto e quando il sito è in
-pausa, e la console torna al disegno essenziale senza perdere un comando. Sulla grafica leggera la pioggia resta,
-diradata a una colonna ogni due, perché costa poche decine di glifi di testo.
+L'accensione, la banda di ritraccia, la vignettatura e la telescrivente si fermano da sé quando il sistema chiede
+movimento ridotto, e la console torna al disegno essenziale senza perdere un comando.
 
 ## Il caricamento delle banche
 
@@ -144,9 +196,12 @@ identica su qualunque dispositivo.
 
 ## I test
 
-`tests/simulazione.test.mjs` (11) controlla composizione, giri, punteggio e ripasso; `tests/terminale.test.mjs` (13) i
-comandi, il cronometro che sale e la ripresa dal diario; `tests/testo.test.mjs` (5) che nessun comando TeX sopravviva
-nel testo letto a spaziatura fissa e che ogni consegna stia in poche righe; `tests/vista.test.mjs` (7) la griglia, lo
-scorrimento, la riga di stato, i pulsanti e i rettangoli delle alternative; `tests/banche.test.mjs` (6) che si scarichi solo quello che serve;
+`tests/simulazione.test.mjs` (11) controlla composizione, giri, punteggio e ripasso; `tests/terminale.test.mjs` (15) i
+comandi, il cronometro che sale, la ripresa dal diario, `VAI` e la correzione completa; `tests/testo.test.mjs` (6) che
+nessun comando TeX sopravviva nel testo letto a spaziatura fissa, nemmeno scritto per nome, e che ogni consegna stia in
+poche righe; `tests/vista.test.mjs` (12) la griglia, lo scorrimento con la sua barra e la pastiglia, la barra di stato,
+i pulsanti, la mappa e i rettangoli delle alternative; `tests/mappa.test.mjs` (3) gli stati delle caselle e la loro
+griglia; `tests/referto.test.mjs` (4) il contenuto del risultato in PDF, l'impaginazione dentro i margini, i caratteri
+standard che scrivono ogni simbolo delle banche e la struttura del file PDF con il suo testo; `tests/banche.test.mjs` (6) che si scarichi solo quello che serve;
 `tests/console.test.mjs` (8) la scena dentro il sito, i tasti, l'indirizzo, i campi del diario e la divisione fra
 argomenti di base e avanzati.

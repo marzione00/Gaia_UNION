@@ -331,7 +331,7 @@ export function paintMappa(R, C, color, rect, t, { now = Date.now(), hover = nul
         }
         // Sotto, i comandi che servono per muoversi nella console, come la scheda di un terminale.
         y += 10;
-        const voci = [['SCEGLI', 'scelta delle unità'], ['SIM <unità>', 'prova al volo'], ['AIUTO', 'tutti i comandi'], ['CORREZIONE', 'dopo la consegna'], ['PDF', 'referto stampabile'], ['Inizio Fine', 'capi del registro']];
+        const voci = [['SCEGLI', 'scelta delle unità'], ['SIM <unità>', 'prova al volo'], ['AIUTO', 'tutti i comandi'], ['CORREZIONE', 'dopo la consegna'], ['PDF', 'risultato stampabile'], ['Inizio Fine', 'capi del registro']];
         if (y + riga * 2 < rect.y + rect.h - riga - 10) {
             R.roundRect(x0, y, w0, 1, 0, color('#8ab8ff', .18));
             y += 10;

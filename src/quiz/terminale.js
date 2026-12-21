@@ -87,7 +87,7 @@ function showReport(t) {
     } else say(t, 'Nessun concetto lasciato indietro.', 'good');
     say(t, r.sbagliati ? `RIPASSA ripercorre ${r.sbagliati === 1 ? 'il quesito sbagliato' : `i ${r.sbagliati} quesiti sbagliati`}; SEED ${r.seed} ripete la stessa prova.` : `SEED ${r.seed} ripete la stessa prova.`, 'note');
     // 2.5.0: la correzione completa e il referto stampabile.
-    say(t, 'CORREZIONE riporta ogni quesito con la soluzione; PDF scarica il referto con risposte e correzioni.', 'note');
+    say(t, 'CORREZIONE riporta ogni quesito con la soluzione; PDF scarica il risultato con risposte e correzioni.', 'note');
 }
 
 /** Lo stato di un quesito a prova chiusa: esatta, errata oppure omessa. */
@@ -133,7 +133,7 @@ function correggi(t, n = null) {
     say(t, `Corrette ${t.report.correct} · errate ${t.report.wrong} · omesse ${t.report.unanswered}; scorri all’indietro per rileggere tutto.`, 'note');
     run.questions.forEach((q, i) => correzione(t, q, i + 1));
     say(t, '');
-    say(t, 'Fine della correzione; PDF scarica lo stesso contenuto in un referto stampabile.', 'note');
+    say(t, 'Fine della correzione; PDF scarica lo stesso contenuto in un risultato stampabile.', 'note');
     return t;
 }
 
@@ -200,7 +200,7 @@ export function help(t) {
         ['STOP', 'consegna la prova e mostra la valutazione'],
         ['REVIEW', 'ripercorre i quesiti sbagliati con la spiegazione'],
         ['CORREZIONE [n]', 'riporta ogni quesito con la soluzione, oppure il solo quesito n'],
-        ['PDF', 'scarica il referto della prova con risposte, soluzioni e spiegazioni'],
+        ['PDF', 'scarica il risultato della prova con risposte, soluzioni e spiegazioni'],
         ['MAPPA', 'apre la mappa dei quesiti, sul telefono; sullo schermo largo sta a destra'],
         ['SEED <n> [ambito]', 'ripete la prova di quel seme; un terzo numero fissa quanti quesiti'],
         ['LAST', 'ristampa l’ultima valutazione'],
@@ -355,10 +355,10 @@ export function execute(t, input, { banks = [], catalogo = null, now = Date.now(
             const n = Number(rest[0]);
             return correggi(t, rest.length && Number.isFinite(n) ? Math.floor(n) : null);
         }
-        // Il referto in PDF si compone sulla pagina, che ha la tela per disegnarlo: qui si segna soltanto la richiesta.
-        case 'PDF': case 'STAMPA': case 'REFERTO':
-            if (!t.report || !t.run?.ended) { say(t, t.run && !t.run.ended ? 'Il referto si stampa dopo la consegna: CONSEGNA chiude la prova.' : 'Nessuna prova consegnata da stampare.', 'note'); return t; }
-            t.stampa = true; say(t, 'Composizione del referto in PDF…', 'note'); return t;
+        // Il risultato in PDF si compone sulla pagina, che ha la tela per disegnarlo: qui si segna soltanto la richiesta.
+        case 'PDF': case 'STAMPA': case 'RISULTATO': case 'REFERTO':
+            if (!t.report || !t.run?.ended) { say(t, t.run && !t.run.ended ? 'Il risultato si stampa dopo la consegna: CONSEGNA chiude la prova.' : 'Nessuna prova consegnata da stampare.', 'note'); return t; }
+            t.stampa = true; say(t, 'Composizione del risultato in PDF…', 'note'); return t;
         case 'MAPPA': case 'MAP':
             if (!t.run) { say(t, 'La mappa compare con la prima prova.', 'note'); return t; }
             t.mappa = true; return t;

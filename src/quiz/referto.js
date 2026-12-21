@@ -1,17 +1,17 @@
-// Il referto della prova in PDF (2.5.0): la valutazione, ogni quesito con la risposta data, quella esatta, il motivo
+// Il risultato della prova in PDF (2.5.0): la valutazione, ogni quesito con la risposta data, quella esatta, il motivo
 // dell'errore e la spiegazione. Qui il contenuto, l'impaginazione e il file. Il PDF è vettoriale e usa soltanto i
 // caratteri standard che ogni lettore possiede: Helvetica per il testo e Symbol per le lettere greche e i segni della
 // matematica, con pedici ed esponenti composti in corpo minore. Così il sito non porta file di caratteri, il disegno
-// non passa da una tela e il testo del referto si cerca e si copia.
+// non passa da una tela e il testo del risultato si cerca e si copia.
 import { plain } from './testo.js';
 import { scopeLabel, SCORING } from './simulazione.js';
 import { esito } from './terminale.js';
 import { HELVETICA, HELVETICA_GRASSETTO, WINANSI, SYMBOL } from './metriche.js';
 
-/** A4 in punti tipografici, con i margini del referto. */
+/** A4 in punti tipografici, con i margini del risultato. */
 export const PAGINA = { w: 595.28, h: 841.89, margine: 46, piede: 34 };
 
-/** I caratteri del referto, per ruolo: corpo in punti e peso. */
+/** I caratteri del risultato, per ruolo: corpo in punti e peso. */
 export const FONT = {
     marchio: { size: 7.5, peso: 'grassetto' },
     titolo: { size: 18.5, peso: 'grassetto' },
@@ -76,7 +76,7 @@ export const durata = sec => {
 const num = v => String(v).replace('.', ',').replace('-', '−');
 
 /**
- * Il contenuto del referto di una prova consegnata, senza impaginazione: intestazione, sintesi e quesiti. `quando` è
+ * Il contenuto del risultato di una prova consegnata, senza impaginazione: intestazione, sintesi e quesiti. `quando` è
  * il momento della stampa, `indirizzo` quello che riapre la stessa prova.
  */
 export function contenuto(t, { quando = new Date(), indirizzo = '' } = {}) {
@@ -145,14 +145,14 @@ function paragrafo(testo, ruolo, x, w, misura, colore = COLORE.inchiostro, sopra
     return { h: sopra + righe.length * lh + sotto, ops: righe.map((s, i) => ({ t: 'testo', x, y: sopra + i * lh + lh * .74, s, f: ruolo, c: colore })) };
 }
 
-/** I blocchi del referto: la sintesi in testa, poi un blocco per quesito, ciascuno fatto di righe che non si spezzano. */
+/** I blocchi del risultato: la sintesi in testa, poi un blocco per quesito, ciascuno fatto di righe che non si spezzano. */
 export function blocchi(c, misura, P = PAGINA) {
     const x0 = P.margine, W = P.w - P.margine * 2, out = [];
     // La testata: una banda scura con il marchio e il titolo.
     out.push({ righe: [{ h: 52, ops: [
         { t: 'rett', x: 0, y: -P.margine, w: P.w, h: P.margine + 40, fill: COLORE.banda },
         { t: 'testo', x: x0, y: -14, s: 'GAIA · BEYOND KNOWLEDGE', f: 'marchio', c: COLORE.lime },
-        { t: 'testo', x: x0, y: 16, s: 'Referto della simulazione', f: 'titolo', c: COLORE.bandaTesto },
+        { t: 'testo', x: x0, y: 16, s: 'Risultato della simulazione', f: 'titolo', c: COLORE.bandaTesto },
         { t: 'testo', x: x0 + W, y: 16, s: c.ambito.length > 48 ? c.ambito.slice(0, 47) + '…' : c.ambito, f: 'forte', c: COLORE.bandaTesto, align: 'right' }
     ] }], dopo: 12 });
     // La sintesi: a sinistra i dati della prova, a destra la valutazione con le barre degli esiti.
@@ -243,7 +243,7 @@ export function impagina(c, misura, P = PAGINA) {
         pagine.push({ ops: [] });
         y = alto;
         // Dalla seconda pagina una testatina ricorda di che prova si tratta.
-        pagine.at(-1).ops.push({ t: 'testo', x: P.margine, y: y - 14, s: `GAIA · referto · ${c.ambito.length > 60 ? c.ambito.slice(0, 59) + '…' : c.ambito}`, f: 'piccolo', c: COLORE.tenue });
+        pagine.at(-1).ops.push({ t: 'testo', x: P.margine, y: y - 14, s: `GAIA · risultato della simulazione · ${c.ambito.length > 60 ? c.ambito.slice(0, 59) + '…' : c.ambito}`, f: 'piccolo', c: COLORE.tenue });
         pagine.at(-1).ops.push({ t: 'rett', x: P.margine, y: y - 8, w: P.w - 2 * P.margine, h: .6, fill: COLORE.riga });
         y += 4;
     };
@@ -335,7 +335,7 @@ async function comprimi(bytes) {
  * Il file PDF delle pagine impaginate: i caratteri standard per riferimento, i flussi di disegno compressi quando il
  * sistema lo sa fare, i collegamenti come annotazioni e le informazioni del documento.
  */
-export async function pdf(pagine, { titolo = 'Referto della simulazione', quando = new Date() } = {}, P = PAGINA) {
+export async function pdf(pagine, { titolo = 'Risultato della simulazione', quando = new Date() } = {}, P = PAGINA) {
     const parti = [], offset = [];
     let lunghezza = 0;
     const metti = x => { const b = typeof x === 'string' ? ascii(x) : x; parti.push(b); lunghezza += b.length; };
@@ -376,4 +376,4 @@ export async function pdf(pagine, { titolo = 'Referto della simulazione', quando
 }
 
 /** Il nome del file: ambito e seme, con i soli caratteri che ogni sistema accetta. */
-export const nomeFile = c => `GAIA-referto-${String(c.ambito.split(' (')[0]).replace(/[^A-Za-z0-9-]+/g, '-').replace(/^-+|-+$/g, '')}-seme-${c.seme}.pdf`;
+export const nomeFile = c => `GAIA-risultato-${String(c.ambito.split(' (')[0]).replace(/[^A-Za-z0-9-]+/g, '-').replace(/^-+|-+$/g, '')}-seme-${c.seme}.pdf`;

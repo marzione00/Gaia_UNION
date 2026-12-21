@@ -1,3 +1,26 @@
+# Collaudo GAIA 2.5.0
+
+Eseguito il 21 dicembre 2026 sul ramo `feat/2.5.0-terminale`, costruito sopra la 2.4.0 (pull request #131), con Node.js 22.
+
+| Controllo | Comando | Risultato |
+|---|---|---:|
+| Test Node | `node --test tests/*.test.mjs` | 976 / 976 |
+| Console: comandi, mappa, barra di stato, scorrimento, risultato in PDF | `node --test tests/terminale.test.mjs tests/vista.test.mjs tests/mappa.test.mjs tests/referto.test.mjs` | 34 / 34 |
+| Formule in testo semplice, comandi delle banche convertiti | `node --test tests/testo.test.mjs` | 6 / 6 |
+| Indici aggiornati | `node scripts/quiz-modelli.mjs --check`, `node scripts/ricerca.mjs --check`, `node scripts/moduli.mjs --check`, `node scripts/varieta-moduli.mjs --check` | i file corrispondono al codice |
+| Segni accostati, coefficienti unitari, testo e spiegazione | `node tools/qa_quiz_segni.mjs` | nessuno |
+| Riferimenti e risorse, nessun Canvas 2D e nessun file di carattere | `node scripts/check.mjs` | 4425 / 4425 |
+| Distribuzione `dist/` servita via HTTP | `node scripts/http_smoke.mjs` | 363 controlli |
+| Flussi applicativi | `node tools/qa_application_curriculum.mjs` | 283 controlli |
+| Atlante in Chromium con WebGL 2 | `python3 tools/qa_atlas_browser.py --root dist` | 23 controlli |
+| Console in Chromium, a 1600 × 1000 e 390 × 844: mappa, salto a un quesito, correzione, rotella, trascinamento, Inizio, pastiglia del fondo, PDF scaricato | `python3 tools/qa_console_browser.py` | 92 controlli |
+| Coerenza del sito in Chromium | `python3 tools/qa_coerenza_browser.py` | 44 controlli |
+| Risultato in PDF: struttura e caratteri | `qpdf --check`, `pdffonts`, `pdftotext` su prove di quaranta quesiti di matematica, fisica e chimica | nessun errore; Helvetica, Helvetica-Bold e Symbol per riferimento |
+
+Il risultato in PDF di una prova di venti quesiti scaricato da Chromium pesa 27 kilobyte per otto pagine; quelli di
+quaranta quesiti composti in Node fra 50 e 53 kilobyte per quattordici pagine. Le pagine sono state lette anche come
+immagini, a 100 punti per pollice, per controllare margini, alternative segnate e simboli della matematica.
+
 # Collaudo GAIA 2.4.0
 
 Eseguito il 21 dicembre 2026 sul ramo `feat/2.4.0-chimica`, costruito sopra la 2.3.0 (pull request #130), con Node.js 22.

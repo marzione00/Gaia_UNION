@@ -18,7 +18,7 @@ function consegnata(n = 12, scope = 'math-c04') {
 }
 
 test('referto: il contenuto porta la valutazione e ogni quesito con la sua correzione', () => {
-    assert.equal(contenuto(newTerminal()), null, 'senza prova consegnata non c’è referto');
+    assert.equal(contenuto(newTerminal()), null, 'senza prova consegnata non c’è risultato');
     const t = consegnata();
     const c = contenuto(t, { quando: new Date(2026, 11, 21, 5, 41), indirizzo: 'https://example.org/#/terminale?seme=1' });
     assert.equal(c.quesiti.length, 12);
@@ -35,7 +35,7 @@ test('referto: il contenuto porta la valutazione e ogni quesito con la sua corre
     assert.match(c.meta.find(m => m[0] === 'Punteggio')[1], /−0,25/);
     assert.equal(durata(754), '12:34');
     assert.equal(durata(3725), '1:02:05');
-    assert.equal(nomeFile(c), `GAIA-referto-math-c04-seme-${c.seme}.pdf`);
+    assert.equal(nomeFile(c), `GAIA-risultato-math-c04-seme-${c.seme}.pdf`);
 });
 
 test('referto: le righe stanno nella larghezza e le pagine nei margini', () => {
@@ -88,7 +88,7 @@ test('referto: il file PDF è vettoriale e il suo testo si legge nei flussi dell
     const t = consegnata(8);
     const c = contenuto(t, { indirizzo: 'https://example.org/#/terminale?ambito=math-c04&seme=12&quesiti=8' });
     const pagine = impagina(c, misura);
-    const bytes = await pdf(pagine, { titolo: 'Referto · è', quando: new Date(2026, 11, 21) });
+    const bytes = await pdf(pagine, { titolo: 'Risultato · è', quando: new Date(2026, 11, 21) });
     const testo = Buffer.from(bytes).toString('latin1');
     assert.ok(testo.startsWith('%PDF-1.4\n%'));
     assert.ok(testo.trimEnd().endsWith('%%EOF'));
@@ -97,7 +97,7 @@ test('referto: il file PDF è vettoriale e il suo testo si legge nei flussi dell
     for (const f of ['Helvetica', 'Helvetica-Bold', 'Symbol']) assert.match(testo, new RegExp(`/BaseFont /${f}[ >]`));
     assert.ok(!/FontFile|\/Image/.test(testo), 'nessun carattere incorporato e nessuna immagine');
     assert.match(testo, /\/Subtype \/Link .*\/URI \(https:\/\/example\.org\/#\/terminale\?ambito=math-c04&seme=12&quesiti=8\)/);
-    assert.ok(bytes.length < 60000, `referto di ${bytes.length} byte`);
+    assert.ok(bytes.length < 60000, `risultato di ${bytes.length} byte`);
     // Ogni voce della tabella punta all'inizio del suo oggetto.
     const xref = Number(testo.match(/startxref\n(\d+)/)[1]);
     assert.ok(testo.slice(xref).startsWith('xref\n'));

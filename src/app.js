@@ -3364,7 +3364,7 @@ function sceltaUI(rect, by, bh, rows, mobile) {
     R.text(fit(avviso, rect.w, 'mini'), rect.x, by + rows * (bh + 8) + 3, 'mini', C.dim);
 }
 /**
- * Il referto della prova consegnata in PDF (2.5.0): un documento vettoriale nei caratteri standard del formato,
+ * Il risultato della prova consegnata, in PDF (2.5.0): un documento vettoriale nei caratteri standard del formato,
  * composto sul posto senza scaricare nulla; il file si scarica con un nome che porta l'ambito e il seme.
  */
 async function stampaReferto() {
@@ -3373,15 +3373,15 @@ async function stampaReferto() {
     S.termStampa = true;
     try {
         const pagine = impaginaReferto(c, misuraReferto);
-        const bytes = await pdfReferto(pagine, { titolo: `Referto GAIA · ${c.ambito} · seme ${c.seme}` }), nome = nomeReferto(c);
+        const bytes = await pdfReferto(pagine, { titolo: `Risultato della simulazione GAIA · ${c.ambito} · seme ${c.seme}` }), nome = nomeReferto(c);
         const url = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }));
         const a = document.createElement('a');
         a.href = url; a.download = nome; document.body.appendChild(a); a.click(); a.remove();
         setTimeout(() => URL.revokeObjectURL(url), 120000);
         S.termReferto = { nome, pagine: pagine.length, byte: bytes.length };
-        scriviTerm(t, `Referto scaricato: ${nome} · ${pagine.length} ${pagine.length === 1 ? 'pagina' : 'pagine'} · ${Math.max(1, Math.round(bytes.length / 1024))} kB.`, 'good');
+        scriviTerm(t, `Risultato scaricato: ${nome} · ${pagine.length} ${pagine.length === 1 ? 'pagina' : 'pagine'} · ${Math.max(1, Math.round(bytes.length / 1024))} kB.`, 'good');
     } catch (e) {
-        scriviTerm(t, 'Composizione del referto fallita (' + (e?.message || 'errore sconosciuto') + ').', 'bad');
+        scriviTerm(t, 'Composizione del risultato fallita (' + (e?.message || 'errore sconosciuto') + ').', 'bad');
     }
     S.termStampa = false;
 }
@@ -3488,7 +3488,7 @@ function drawTermKeys(t, list, x, by, cw, bh, rows, mobile) {
         i0 += per;
     }
     const ky = by + rows * (bh + 8) + 3;
-    const avviso = S.termBusy ? 'Lettura della banca dei modelli…' : S.termStampa ? 'Composizione del referto in PDF…' : mobile ? 'Tocca la console per scrivere; trascina per scorrere il registro.' : 'Scrivi il comando e premi Invio; rotella, trascinamento, ↑ ↓ e PagSu PagGiù scorrono il registro, Inizio e Fine vanno ai due capi, Esc torna indietro.';
+    const avviso = S.termBusy ? 'Lettura della banca dei modelli…' : S.termStampa ? 'Composizione del risultato in PDF…' : mobile ? 'Tocca la console per scrivere; trascina per scorrere il registro.' : 'Scrivi il comando e premi Invio; rotella, trascinamento, ↑ ↓ e PagSu PagGiù scorrono il registro, Inizio e Fine vanno ai due capi, Esc torna indietro.';
     R.text(fit(avviso, cw, 'mini'), x, ky, 'mini', C.dim);
 }
 function quizUI() {

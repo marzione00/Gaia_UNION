@@ -189,18 +189,18 @@ async def main():
             check(f'{label}: Inizio porta alla prima riga', await page.evaluate('GAIA.state.termScroll === GAIA.state.termGrid.maxScroll && GAIA.state.termScroll > 0'))
             await tocca('term-fondo')
             check(f'{label}: la pastiglia riporta in fondo', await page.evaluate('GAIA.state.termScroll') == 0)
-            # Il referto in PDF: un file vero, con una pagina per la sintesi e quelle dei quesiti.
+            # Il risultato in PDF: un file vero, con una pagina per la sintesi e quelle dei quesiti.
             async with page.expect_download(timeout=60000) as scarico:
                 await tocca('term-PDF')
             file = await scarico.value
-            percorso = root / 'previews' / f'.referto-{label}.pdf'
+            percorso = root / 'previews' / f'.risultato-{label}.pdf'
             await file.save_as(str(percorso))
             dati = percorso.read_bytes()
             percorso.unlink()
             referto = await page.evaluate('GAIA.state.termReferto')
-            check(f'{label}: PDF scarica il referto della prova', dati[:5] == b'%PDF-' and file.suggested_filename.startswith('GAIA-referto-') and file.suggested_filename.endswith('.pdf'), file.suggested_filename)
-            check(f'{label}: il referto è vettoriale, con le sue pagine e un peso piccolo', referto and referto['pagine'] >= 2 and dati.count(b'/Type /Page ') == referto['pagine'] and len(dati) < 200_000 and b'/Image' not in dati and b'/BaseFont /Helvetica' in dati, str(referto))
-            check(f'{label}: la console annuncia il referto scaricato', 'Referto scaricato' in await page.evaluate('GAIA.state.terminal.lines.at(-1).text'))
+            check(f'{label}: PDF scarica il risultato della prova', dati[:5] == b'%PDF-' and file.suggested_filename.startswith('GAIA-risultato-') and file.suggested_filename.endswith('.pdf'), file.suggested_filename)
+            check(f'{label}: il risultato in PDF è vettoriale, con le sue pagine e un peso piccolo', referto and referto['pagine'] >= 2 and dati.count(b'/Type /Page ') == referto['pagine'] and len(dati) < 200_000 and b'/Image' not in dati and b'/BaseFont /Helvetica' in dati, str(referto))
+            check(f'{label}: la console annuncia il risultato scaricato', 'Risultato scaricato' in await page.evaluate('GAIA.state.terminal.lines.at(-1).text'))
             await type_line('AVANZATI NO')
             check(f'{label}: nessun errore in console', not errors, '; '.join(errors[:3]))
             await page.close()
