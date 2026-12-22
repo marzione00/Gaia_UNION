@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.867.981 parole, di cui 426.922 negli esercizi e nelle domande di autovalutazione (15%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.867.997 parole, di cui 426.922 negli esercizi e nelle domande di autovalutazione (15%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -102,7 +102,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 34. Quantità di moto e urti | 18 | 16 | 6 | 22.208 | 14% | 56 | 740 |
 | 35. Rotazione e momento d’inerzia | 18 | 16 | 6 | 22.313 | 14% | 65 | 785 |
 | 36. Momenti, leve ed equilibrio | 18 | 16 | 6 | 22.328 | 13% | 57 | 770 |
-| 37. Gravitazione | 18 | 16 | 6 | 22.327 | 14% | 67 | 785 |
+| 37. Gravitazione | 18 | 16 | 6 | 22.343 | 14% | 67 | 785 |
 | 38. Orbite circolari | 18 | 16 | 6 | 22.376 | 15% | 65 | 765 |
 | 39. Fluidi e pressione | 18 | 16 | 6 | 22.354 | 13% | 58 | 765 |
 | 40. Galleggiamento e Archimede | 18 | 16 | 6 | 22.134 | 14% | 55 | 765 |
@@ -2847,20 +2847,20 @@ Concetti: legge di gravitazione universale; costante di gravitazione; sovrapposi
 
 | N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
 |---:|---|---|---|---:|---:|---:|---|
-| 01 | La legge di gravitazione | Capitolo di campo | Base | 50 | 1787 | 108 | Nova Marorari |
-| 02 | Il campo nel pozzo della miniera | Capitolo di campo | Applica | 55 | 1559 | 123 | Fodina Caar |
+| 01 | La legge di gravitazione | Capitolo di campo | Base | 50 | 1788 | 108 | Nova Marorari |
+| 02 | Il campo nel pozzo della miniera | Capitolo di campo | Applica | 55 | 1560 | 123 | Fodina Caar |
 | 03 | L'energia della gravità | Capitolo di campo | Approfondisci | 60 | 1558 | 121 | Excubitorium Valo |
-| 04 | La lampada e il pianeta | Analogia guidata | Base | 30 | 1214 | 145 | Pharus Nesol |
+| 04 | La lampada e il pianeta | Analogia guidata | Base | 30 | 1218 | 145 | Pharus Nesol |
 | 05 | Il pendolo del campo | Laboratorio rapido | Base | 40 | 1097 | 151 | Terebra Lerter |
 | 06 | Pesare la stella | Stima di Fermi | Applica | 40 | 1130 | 83 | Statio tempestatum Rara |
-| 07 | Dal campo all'energia | Dimostrazione | Approfondisci | 45 | 1143 | 144 | Arcus Corton |
+| 07 | Dal campo all'energia | Dimostrazione | Approfondisci | 45 | 1145 | 144 | Arcus Corton |
 | 08 | La gravità che sembrava sparita | Errore del colono | Base | 30 | 1053 | 172 | Naufragium Sedu |
-| 09 | La bilancia nella grotta | Storia di una scoperta | Base | 35 | 1312 | 146 | Spelunca Giton |
-| 10 | Il gravimetro | Biografia di uno strumento | Applica | 40 | 1185 | 149 | Observatorium Vato |
+| 09 | La bilancia nella grotta | Storia di una scoperta | Base | 35 | 1313 | 146 | Spelunca Giton |
+| 10 | Il gravimetro | Biografia di uno strumento | Applica | 40 | 1189 | 149 | Observatorium Vato |
 | 11 | Il calendario delle maree | Dialogo | Applica | 30 | 1216 | 168 | Pagus Yarulu |
 | 12 | I cippi della montagna | Lettura di dati | Applica | 40 | 1117 | 133 | Cippus Fenmi |
 | 13 | Da dove lanciare | Caso della colonia | Applica | 45 | 1253 | 121 | Excubitorium Isis |
-| 14 | Fin dove arriva Newton | Modello e limiti | Approfondisci | 45 | 1283 | 115 | Bolis Pava |
+| 14 | Fin dove arriva Newton | Modello e limiti | Approfondisci | 45 | 1286 | 115 | Bolis Pava |
 | 15 | Orologi di pietra | Ponte fra discipline | Approfondisci | 40 | 1303 | 126 | Crustae Osqua |
 | 16 | Chi sorveglia il cielo | Scienza e società | Approfondisci | 45 | 1182 | 145 | Castrum primae expeditionis |
 | 17 | Le parole della gravità | Glossario ragionato | Base | 25 | 1052 | 154 | base delle stazioni |
