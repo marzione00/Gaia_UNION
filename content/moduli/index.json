@@ -61652,11 +61652,11 @@
     "filo": [
      "La colonia Portus Vanedu sorge su una costa di basalto, fra colate di lava raffreddata e terrazze di travertino. Il pianeta orbita molto vicino a una nana rossa, e sotto una coltre di nubi chiare la superficie resta intorno a 87 gradi. L'atmosfera ha una pressione di circa 45 bar, e la sua densità, circa 44 chilogrammi al metro cubo, la rende un fluido pesante, a metà strada fra l'aria terrestre e l'acqua. Gli abitanti vivono a pressione ambiente, come i sommozzatori in saturazione, respirando una miscela di elio e ossigeno, ed escono con tute refrigerate. La gravità vale 9,03 metri al secondo quadrato, il giorno dura circa 22,1 ore, e le tempeste arrivano dal mare con venti lenti e potentissimi.",
      "I moduli di questo pianeta applicano le leggi di Newton alle forze di contatto. Spiegano come si misura una forza, come l'attrito statico cresce fino a una soglia e poi cede il passo a quello dinamico, perché una ruota rotola con poca fatica e che cosa cambia con un lubrificante. Studiano la resistenza di un fluido, lineare a basse velocità e quadratica ad alte, la velocità limite e il modo di calcolare un moto a piccoli passi quando le formule non bastano. Trattano l'equilibrio e la sua stabilità, le oscillazioni di una massa appesa a una molla, i piani inclinati, i corpi collegati da fili e carrucole, le curve percorse con una forza centripeta e i riferimenti accelerati in cui compaiono forze apparenti.",
-     "Alcuni moduli raccontano la prima spedizione sul pianeta, la notte di una tempesta e la storia della legge di Stokes; altri seguono la colonia mentre progetta una misura di attrito volvente sul travertino, studia la caduta di sfere dai camini di roccia e discute la sopraelevazione di una curva costiera. Il percorso si chiude con un glossario ragionato e una banca di problemi distribuita su tre livelli."
+     "Alcuni moduli raccontano la prima spedizione sul pianeta, la notte di una tempesta e la storia della legge di Stokes; altri seguono la colonia mentre progetta una misura di attrito volvente sul travertino, studia la caduta di sfere dai camini di roccia e discute la sopraelevazione di una curva della strada per la miniera. Il percorso si chiude con un glossario ragionato e una banca di problemi distribuita su tre livelli."
     ]
    },
-   "parole": 22196,
-   "autovalutazione": 3005,
+   "parole": 22234,
+   "autovalutazione": 3008,
    "moduli": [
     {
      "id": "m01",
@@ -61701,7 +61701,7 @@
      "tipo": "capitolo",
      "livello": "applica",
      "minuti": 55,
-     "parole": 1772,
+     "parole": 1789,
      "autovalutazione": 183,
      "esercizi": 3,
      "sezioni": [
@@ -61735,7 +61735,7 @@
      "tipo": "capitolo",
      "livello": "approfondisci",
      "minuti": 55,
-     "parole": 2078,
+     "parole": 2085,
      "autovalutazione": 197,
      "esercizi": 3,
      "sezioni": [
@@ -61836,7 +61836,7 @@
      "tipo": "progetto",
      "livello": "applica",
      "minuti": 40,
-     "parole": 1219,
+     "parole": 1223,
      "autovalutazione": 114,
      "esercizi": 2,
      "sezioni": [
@@ -61900,7 +61900,7 @@
      "tipo": "diario",
      "livello": "base",
      "minuti": 30,
-     "parole": 1049,
+     "parole": 1050,
      "autovalutazione": 95,
      "esercizi": 2,
      "sezioni": [
@@ -61934,7 +61934,7 @@
      "tipo": "cronaca",
      "livello": "applica",
      "minuti": 30,
-     "parole": 1167,
+     "parole": 1172,
      "autovalutazione": 106,
      "esercizi": 2,
      "sezioni": [
@@ -61998,8 +61998,8 @@
      "tipo": "laboratorio",
      "livello": "base",
      "minuti": 35,
-     "parole": 1015,
-     "autovalutazione": 113,
+     "parole": 1013,
+     "autovalutazione": 112,
      "esercizi": 2,
      "sezioni": [
       "cassa",
@@ -62061,7 +62061,7 @@
      "tipo": "scoperta",
      "livello": "approfondisci",
      "minuti": 35,
-     "parole": 1247,
+     "parole": 1248,
      "autovalutazione": 103,
      "esercizi": 2,
      "sezioni": [
@@ -62128,8 +62128,8 @@
      "tipo": "ponte",
      "livello": "approfondisci",
      "minuti": 40,
-     "parole": 1201,
-     "autovalutazione": 166,
+     "parole": 1206,
+     "autovalutazione": 170,
      "esercizi": 2,
      "sezioni": [
       "arco",

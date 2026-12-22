@@ -61,9 +61,9 @@ Un'ultima osservazione riguarda l'aria. Su {{pianeta}}, con l'aria densa, l'ampi
 
 ## Contare bene le oscillazioni {#contare}
 
-Mei ha imparato a sue spese che contare le oscillazioni richiede un metodo. Se si avvia il cronometro quando la massa passa per il punto più basso e si comincia a contare da uno, alla decima volta si sono contate soltanto nove oscillazioni complete: l'errore è del dieci per cento, più grande di tutti gli altri. Il metodo corretto conta zero all'avvio e ferma il cronometro al decimo passaggio nello stesso punto e nello stesso verso.
+Mei ha imparato a sue spese che contare le oscillazioni richiede un metodo. Se si avvia il cronometro quando la massa passa per un certo punto e si comincia a contare da uno, alla decima volta si sono contate soltanto nove oscillazioni complete: l'errore è del dieci per cento, più grande di tutti gli altri. Il metodo corretto conta zero all'avvio e ferma il cronometro al decimo passaggio nello stesso punto e nello stesso verso.
 
-Anche la scelta del punto conta. Nel punto più basso la massa ha la velocità massima e passa davanti al riferimento in un istante preciso; agli estremi dell'oscillazione la massa rallenta e si ferma per un attimo, e l'istante del passaggio è più difficile da cogliere. Un riferimento sottile, un filo teso orizzontale dietro la massa nella posizione di equilibrio, rende la lettura più facile. Con questi accorgimenti, le tre misure di ciascuna serie differiscono fra loro di pochi centesimi di secondo su dieci periodi, molto meno del tempo di reazione stimato, perché gli errori di avvio e di arresto tendono a ripetersi uguali e in parte si compensano.
+Anche la scelta del punto conta. Nella posizione di equilibrio la massa ha la velocità massima e passa davanti al riferimento in un istante preciso; agli estremi dell'oscillazione la massa rallenta e si ferma per un attimo, e l'istante del passaggio è più difficile da cogliere. Un riferimento sottile, un filo teso orizzontale dietro la massa nella posizione di equilibrio, rende la lettura più facile. Con questi accorgimenti, le tre misure di ciascuna serie differiscono fra loro di pochi centesimi di secondo su dieci periodi, molto meno del tempo di reazione stimato, perché gli errori di avvio e di arresto tendono a ripetersi uguali e in parte si compensano.
 
 ## Che cosa ne ricava Mei {#conclusione}
 
@@ -78,7 +78,7 @@ $T = 2\pi\sqrt{(0{,}600 + 0{,}010)/40} \approx 0{,}776$ s.
 :::
 
 ::: esercizio Il cronometro e il periodo [medio]
-Con un tempo di reazione di 0,2 s all'avvio e all'arresto del cronometro, quale incertezza relativa ha il periodo misurato su dieci oscillazioni con la massa da 100 g? E su una sola oscillazione?
+Con un errore complessivo di 0,2 s nell'avvio e nell'arresto del cronometro, quale incertezza relativa ha il periodo misurato su dieci oscillazioni con la massa da 100 g? E su una sola oscillazione?
 >>> soluzione
 L'incertezza sul tempo misurato è di circa 0,2 s. Su dieci oscillazioni, circa 3,3 s, l'incertezza relativa è del 6 per cento circa; su una sola oscillazione, circa 0,33 s, supera il 50 per cento, e la misura perde senso.
 :::

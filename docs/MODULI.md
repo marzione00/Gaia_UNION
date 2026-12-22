@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.867.906 parole, di cui 426.919 negli esercizi e nelle domande di autovalutazione (15%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.867.944 parole, di cui 426.922 negli esercizi e nelle domande di autovalutazione (15%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -97,7 +97,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 29. Moto uniformemente accelerato | 18 | 16 | 6 | 22.018 | 14% | 53 | 705 |
 | 30. Traiettorie e lanci | 18 | 16 | 6 | 22.014 | 13% | 56 | 705 |
 | 31. Forze e leggi di Newton | 18 | 16 | 6 | 22.322 | 15% | 55 | 700 |
-| 32. Attrito e vincoli | 18 | 16 | 6 | 22.196 | 14% | 53 | 745 |
+| 32. Attrito e vincoli | 18 | 16 | 6 | 22.234 | 14% | 53 | 745 |
 | 33. Lavoro ed energia | 18 | 16 | 6 | 22.213 | 14% | 56 | 745 |
 | 34. Quantità di moto e urti | 18 | 16 | 6 | 22.192 | 14% | 56 | 740 |
 | 35. Rotazione e momento d’inerzia | 18 | 16 | 6 | 22.304 | 14% | 65 | 785 |
@@ -2713,20 +2713,20 @@ Concetti: misura delle forze; forze di contatto e forze di campo; reazioni vinco
 | N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
 |---:|---|---|---|---:|---:|---:|---|
 | 01 | La soglia dello scorrimento | Capitolo di campo | Base | 50 | 2076 | 177 | Portus Vanedu |
-| 02 | Cadere in un'aria densa | Capitolo di campo | Applica | 55 | 1772 | 183 | Statio tempestatum Verra |
-| 03 | Equilibri che reggono, equilibri che cedono | Capitolo di campo | Approfondisci | 55 | 2078 | 197 | Observatorium Elri |
+| 02 | Cadere in un'aria densa | Capitolo di campo | Applica | 55 | 1789 | 183 | Statio tempestatum Verra |
+| 03 | Equilibri che reggono, equilibri che cedono | Capitolo di campo | Approfondisci | 55 | 2085 | 197 | Observatorium Elri |
 | 04 | L'aria come un mare sottile | Analogia guidata | Base | 25 | 1070 | 156 | Pharus Isora |
 | 05 | La pioggia al rallentatore | Esempio svolto | Applica | 30 | 1176 | 99 | Domus vitreae Elca |
-| 06 | Progettare una misura di attrito volvente | Progetto di misura | Applica | 40 | 1219 | 114 | Scalae Corza |
+| 06 | Progettare una misura di attrito volvente | Progetto di misura | Applica | 40 | 1223 | 114 | Scalae Corza |
 | 07 | Da dove viene l'attrito | Questione aperta | Approfondisci | 35 | 1110 | 181 | Vena Ossil |
-| 08 | Il diario della prima spedizione | Diario del primo equipaggio | Base | 30 | 1049 | 95 | Castrum primae expeditionis |
-| 09 | La notte della tempesta | Cronaca della colonia | Applica | 30 | 1167 | 106 | Excubitorium Elar |
+| 08 | Il diario della prima spedizione | Diario del primo equipaggio | Base | 30 | 1050 | 95 | Castrum primae expeditionis |
+| 09 | La notte della tempesta | Cronaca della colonia | Applica | 30 | 1172 | 106 | Excubitorium Elar |
 | 10 | Frenare bloccando le ruote | Errore del colono | Base | 25 | 947 | 112 | Naufragium Elmo |
-| 11 | La molla che oscilla | Laboratorio rapido | Base | 35 | 1015 | 113 | Terebra Danor |
+| 11 | La molla che oscilla | Laboratorio rapido | Base | 35 | 1013 | 112 | Terebra Danor |
 | 12 | Tre sfere dai camini | Lettura di dati | Applica | 40 | 1016 | 123 | Obelisci Besil |
-| 13 | La legge di Stokes e la goccia di Millikan | Storia di una scoperta | Approfondisci | 35 | 1247 | 103 | Scaturigo Gimi |
+| 13 | La legge di Stokes e la goccia di Millikan | Storia di una scoperta | Approfondisci | 35 | 1248 | 103 | Scaturigo Gimi |
 | 14 | La curva della strada della miniera | Caso della colonia | Applica | 45 | 1135 | 90 | Fodina Orapa |
-| 15 | Volare in un'aria densa | Ponte fra discipline | Approfondisci | 40 | 1201 | 166 | Arcus Tonter |
+| 15 | Volare in un'aria densa | Ponte fra discipline | Approfondisci | 40 | 1206 | 170 | Arcus Tonter |
 | 16 | Relazione sui coni di carta | Relazione di campo | Base | 60 | 1085 | 127 | Cippus Rinnor |
 | 17 | Le parole dell'attrito e dei vincoli | Glossario ragionato | Base | 25 | 1027 | 148 | base delle stazioni |
 | 18 | Problemi di attrito e vincoli su F-07 | Banca di problemi | Applica | 90 | 806 | 715 | base delle stazioni |
