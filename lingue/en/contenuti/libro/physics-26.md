@@ -113,7 +113,7 @@ The total power $L$ of a star is called its **luminosity**; the intensity receiv
 
 The law has two opposite uses. If the distance is known, the measured intensity gives the luminosity; if the luminosity is known, the measured intensity gives the distance. The second use underlies the “standard candles” with which the distances of galaxies are measured, from Cepheids to type Ia supernovae, which return in the chapter [Particles, expansion and the Big Bang](unit:physics-40).
 
-For the Sun the quantity measured is the **total solar irradiance**, the intensity received at one astronomical unit, $1\ {\rm UA}=1.496\cdot10^{11}$ m, outside the atmosphere. The historical value of about $1366$ W/m² was corrected in 2011, when Greg Kopp and Judith Lean showed that the older instruments overestimated the radiation because of light scattered inside the radiometers: the current value, measured by the TIM instrument of the SORCE satellite and confirmed by later missions, is $1360.8\pm0.5$ W/m² at the minimum of the solar cycle. In 2015 the International Astronomical Union adopted the nominal value $S_0=1361$ W/m². During the eleven-year cycle the irradiance varies by about one part in a thousand.
+For the Sun the quantity measured is the **total solar irradiance**, the intensity received at one astronomical unit, $1\ {\rm AU}=1.496\cdot10^{11}$ m, outside the atmosphere. The historical value of about $1366$ W/m² was corrected in 2011, when Greg Kopp and Judith Lean showed that the older instruments overestimated the radiation because of light scattered inside the radiometers: the current value, measured by the TIM instrument of the SORCE satellite and confirmed by later missions, is $1360.8\pm0.5$ W/m² at the minimum of the solar cycle. In 2015 the International Astronomical Union adopted the nominal value $S_0=1361$ W/m². During the eleven-year cycle the irradiance varies by about one part in a thousand.
 
 From the solar constant and the distance follows the luminosity of the Sun:
 
@@ -175,7 +175,7 @@ Comets make this effect visible. When a comet approaches the Sun the ice sublima
 
 Light also produces a subtler effect. A grain in orbit absorbs the light that arrives from the Sun and re-emits it in all directions in its own reference frame; because of the aberration due to the orbital motion, the absorbed light has a small component opposite to the velocity. The grain thus loses angular momentum and slowly spirals towards the Sun: this is the **Poynting-Robertson effect**. The time to fall from a circular orbit of radius $r$ is about
 
-$$t\approx\frac{400\ {\rm years}}{\beta}\left(\frac{r}{1\ {\rm UA}}\right)^2,$$
+$$t\approx\frac{400\ {\rm years}}{\beta}\left(\frac{r}{1\ {\rm AU}}\right)^2,$$
 
 so a grain with $\beta=0.1$ starting from the Earth’s orbit reaches the Sun in about four thousand years. Interplanetary dust, seen at night as zodiacal light, must therefore be continually replenished by comets and asteroids.
 
@@ -183,7 +183,7 @@ so a grain with $\beta=0.1$ starting from the Earth’s orbit reaches the Sun in
 
 A solar sail is a thin, reflecting membrane that uses the pressure of light as propulsion. The thrust is small but continuous and requires no propellant; over long times it accumulates changes in velocity that no chemical engine could give with the same mass. For a perfectly reflecting sail perpendicular to the Sun, the force is $2IA/c$ and the acceleration depends on the ratio between the total mass and the area of the sail, the **areal density** $\sigma$:
 
-$$a=\frac{2S_0}{c\,\sigma}\left(\frac{1\ {\rm UA}}{r}\right)^2.$$
+$$a=\frac{2S_0}{c\,\sigma}\left(\frac{1\ {\rm AU}}{r}\right)^2.$$
 
 The value at one astronomical unit is called the **characteristic acceleration** of the sail. Figure 5 shows how it varies with distance for three areal densities: approaching the Sun increases the thrust considerably, and every gram per square metre saved counts.
 

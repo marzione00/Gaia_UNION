@@ -140,7 +140,7 @@
  "all'intersezione con l'asse minore": "where it crosses the minor axis",
  "La velocità cresce fino al punto più vicino alla stella.": "The speed grows up to the point closest to the star.",
  "più lontano, più lento": "farther, slower",
- "Un pianeta orbita a \\({{a}}\\ \\mathrm{UA}\\) dalla stella, un altro a distanza quadrupla. Quante volte più lungo è l'anno del secondo?": "A planet orbits \\({{a}}\\ \\mathrm{UA}\\) from its star, another at four times the distance. How many times as long is the year of the second?",
+ "Un pianeta orbita a \\({{a}}\\ \\mathrm{UA}\\) dalla stella, un altro a distanza quadrupla. Quante volte più lungo è l'anno del secondo?": "A planet orbits \\({{a}}\\ \\mathrm{AU}\\) from its star, another at four times the distance. How many times as long is the year of the second?",
  "La terza legge dice \\(T^2\\propto a^3\\): con \\(a\\) quadruplicato \\(T\\) cresce di \\(4^{3/2}=8\\) volte.": "The third law says \\(T^2\\propto a^3\\): with \\(a\\) four times as large \\(T\\) grows by \\(4^{3/2}=8\\) times.",
  "otto volte": "eight times",
  "quattro volte": "four times",

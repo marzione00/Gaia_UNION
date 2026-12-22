@@ -17,7 +17,7 @@
  "Quel valore è in grammi per metro cubo.": "That value is in grams per cubic metre.",
  "La densità è \\(pM/(RT)\\).": "The density is \\(pM/(RT)\\).",
  "la luce lontana dal Sole": "light far from the Sun",
- "Un corpo a \\({{d|1}}\\ \\mathrm{UA}\\) dal Sole, dove il flusso è \\(1361/d^2\\ \\mathrm{W/m^2}\\), ha albedo \\({{A|2}}\\). Quale temperatura di equilibrio ha, con \\(\\sigma T^4=S(1-A)/4\\)?": "A body \\({{d|1}}\\ \\mathrm{UA}\\) from the Sun, where the flux is \\(1361/d^2\\ \\mathrm{W/m^2}\\), has albedo \\({{A|2}}\\). What equilibrium temperature does it have, with \\(\\sigma T^4=S(1-A)/4\\)?",
+ "Un corpo a \\({{d|1}}\\ \\mathrm{UA}\\) dal Sole, dove il flusso è \\(1361/d^2\\ \\mathrm{W/m^2}\\), ha albedo \\({{A|2}}\\). Quale temperatura di equilibrio ha, con \\(\\sigma T^4=S(1-A)/4\\)?": "A body \\({{d|1}}\\ \\mathrm{AU}\\) from the Sun, where the flux is \\(1361/d^2\\ \\mathrm{W/m^2}\\), has albedo \\({{A|2}}\\). What equilibrium temperature does it have, with \\(\\sigma T^4=S(1-A)/4\\)?",
  "Il flusso è \\({{1361/(d*d)|2}}\\ \\mathrm{W/m^2}\\), e \\(T\\simeq{{risposta|1}}\\ \\mathrm K\\). Titano, a 9,54 UA con albedo 0,265, ha circa 83,5 K, una decina di gradi meno dei 94 K misurati: l’effetto serra supera l’anti-serra.": "The flux is \\({{1361/(d*d)|2}}\\ \\mathrm{W/m^2}\\), and \\(T\\simeq{{risposta|1}}\\ \\mathrm K\\). Titan, at 9.54 AU with albedo 0.265, has about 83.5 K, some ten degrees less than the 94 K measured: the greenhouse effect exceeds the anti-greenhouse one.",
  "Il fattore 4 confronta il disco illuminato con la sfera che irraggia.": "The factor 4 compares the lit disc with the sphere that radiates.",
  "Il corpo assorbe la frazione \\(1-A\\).": "The body absorbs the fraction \\(1-A\\).",

@@ -294,9 +294,9 @@ $1.56\times10^{-4}/2\times10^{-5}\simeq7.8$: the Earth’s water is almost eight
 :::
 
 ::: esercizio Where the snow line was [medio]
-The temperature of a black body at distance $d$ from the present Sun is about $278\un{K}\cdot(d/1\un{UA})^{-1/2}$. At what distance is it $170\un{K}$? Why is the result only indicative for the solar nebula?
+The temperature of a black body at distance $d$ from the present Sun is about $278\un{K}\cdot(d/1\un{AU})^{-1/2}$. At what distance is it $170\un{K}$? Why is the result only indicative for the solar nebula?
 >>> soluzione
-From $278/\sqrt d=170$ we obtain $\sqrt d\simeq1.64$, that is, $d\simeq2.7\un{UA}$, in the outer part of the present asteroid belt. The result is indicative because the young Sun had a different luminosity and the disc was opaque and also heated by the internal friction of the gas, which moved the snow line in time.
+From $278/\sqrt d=170$ we obtain $\sqrt d\simeq1.64$, that is, $d\simeq2.7\un{AU}$, in the outer part of the present asteroid belt. The result is indicative because the young Sun had a different luminosity and the disc was opaque and also heated by the internal friction of the gas, which moved the snow line in time.
 :::
 
 ::: esercizio A mixture of waters [medio]

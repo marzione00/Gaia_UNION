@@ -20,7 +20,7 @@ const RE=/\$\$[^$]*\$\$|\$[^$]+\$|\{\{[\s\S]*?\}\}|(?<=\])\([^()\s]*(?:\([^()\s]
 const mask=s=>{const L=[];return[s.replace(RE,m=>{L.push(m);return '#'+L.length}),L]};
 const sconosciute=new Set();
 const formula=m=>/^[`(]|^\{\{/.test(m)?m:m.replace(/(\d)\{,\}(?=\d)/g,'$1.').replace(/(\d+)((?:\\,\d{3})+)(?!\d)/g,(x,a,b)=>{const n=a+b.replace(/\\,/g,'');return n.length>4?a+b.replace(/\\,/g,'{,}'):n})
- .replace(/\\(text|mathrm|textrm|textbf|mathit|textit|operatorname)\{((?:[^{}]|\\[a-z]+\{[^{}]*\})*)\}/g,(x,k,t)=>'\\'+k+'{'+frase(t)+'}').replace(/\\(mathrm|rm) ([a-zà-ÿ]{3,})(?![a-z])/g,(x,k,w)=>'\\'+k+' '+(P[w]??w)).replace(/\\un\{([^{}]*)\}/g,(x,t)=>'\\un{'+t.replace(/(?<!\\)\b[A-Za-zà-ÿ]{3,}/g,w=>P[w]??w)+'}');
+ .replace(/\\(text|mathrm|textrm|textbf|mathit|textit|operatorname)\{((?:[^{}]|\\[a-z]+\{[^{}]*\})*)\}/g,(x,k,t)=>'\\'+k+'{'+frase(t)+'}').replace(/\\(mathrm|rm) ([a-zà-ÿ]{3,})(?![a-z])/g,(x,k,w)=>'\\'+k+' '+(P[w]??w)).replace(/\\un\{([^{}]*)\}/g,(x,t)=>'\\un{'+t.replace(/(?<!\\)\b[A-Za-zà-ÿ]{3,}/g,w=>P[w]??w)+'}').replace(/\bUA\b/g,'AU');
 const frase=t=>{const k=t.trim();if(P[k]!==undefined)return t.replace(k,P[k]);if((k.match(/[A-Za-zà-ÿ]{3,}/g)||[]).length>1)sconosciute.add('FRASE ‹'+k+'›');return t.replace(/(?<![\\A-Za-zà-ÿ])[A-Za-zà-ÿ’']{2,}/g,w=>{if(P[w]!==undefined)return P[w];if(w.length>2&&!/[A-Z]/.test(w.slice(1)))sconosciute.add(w+' ‹'+k+'›');return w})};
 const ignote=()=>[...sconosciute];
 const parole=t=>/[A-Za-zà-ÿ]{3,}/.test(mask(t)[0].replace(/#\d+/g,' '));

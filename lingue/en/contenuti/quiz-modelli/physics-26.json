@@ -85,7 +85,7 @@
  "la capacità di attraversare i tessuti senza effetti": "the ability to pass through tissue without effects",
  "I raggi X ionizzano i tessuti, le onde radio no.": "X-rays ionise tissue, radio waves do not.",
  "la luce che si dirada": "light thinning out",
- "Un pianeta a \\({{d}}\\ \\mathrm{UA}\\) dalla stella riceve un certo flusso. A distanza tripla il flusso è nove volte minore. Perché?": "A planet \\({{d}}\\ \\mathrm{UA}\\) from its star receives a certain flux. At three times the distance the flux is nine times smaller. Why?",
+ "Un pianeta a \\({{d}}\\ \\mathrm{UA}\\) dalla stella riceve un certo flusso. A distanza tripla il flusso è nove volte minore. Perché?": "A planet \\({{d}}\\ \\mathrm{AU}\\) from its star receives a certain flux. At three times the distance the flux is nine times smaller. Why?",
  "L'energia emessa si distribuisce su una sfera di area \\(4\\pi d^2\\): a distanza tripla l'area è nove volte maggiore. L'energia totale resta la stessa.": "The energy emitted is distributed over a sphere of area \\(4\\pi d^2\\): at three times the distance the area is nine times as large. The total energy stays the same.",
  "La luce di una stella attraversa un quadrato vicino e, a distanza tripla, ne copre nove.": "The light of a star passes through a nearby square and, at three times the distance, covers nine of them.",
  "la stessa energia si distribuisce su un'area nove volte maggiore": "the same energy is distributed over an area nine times as large",
