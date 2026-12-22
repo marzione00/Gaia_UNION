@@ -57,6 +57,12 @@ Rosa Larralde, Michael Robertson e Miller misurarono la decomposizione del ribos
 
 Il risultato fu un'obiezione seria al mondo a RNA, e ha orientato tutta la ricerca successiva.
 
+::: figura libro-ribosio
+{"w":720,"h":310,"items":[{"t":"axes","o":[90,280],"x":[600,"temperatura (°C)"],"y":[240,"t½"],"sx":4.2,"sy":34,"xt":[[0,"0"],[25,"25"],[50,"50"],[75,"75"],[100,"100"]],"yt":[[0,"5 min"],[1,"1 ora"],[2,"9 ore"],[3,"4 giorni"],[4,"1 mese"],[5,"1 anno"],[6,"10 anni"],[7,"100 anni"]]},{"t":"plot","o":[90,280],"sx":4.2,"sy":34,"pts":[[0,6.6434527],[2,6.4942447],[4,6.3471902],[6,6.2022428],[8,6.0593577],[10,5.918491],[12,5.7796004],[14,5.6426446],[16,5.5075833],[18,5.3743776],[20,5.2429895],[22,5.113382],[24,4.9855192],[26,4.859366],[28,4.7348885],[30,4.6120534],[32,4.4908285],[34,4.3711823],[36,4.2530842],[38,4.1365043],[40,4.0214135],[42,3.9077834],[44,3.7955866],[46,3.6847959],[48,3.5753851],[50,3.4673287],[52,3.3606015],[54,3.2551793],[56,3.1510382],[58,3.0481551],[60,2.9465073],[62,2.8460726],[64,2.7468294],[66,2.6487568],[68,2.5518341],[70,2.4560412],[72,2.3613584],[74,2.2677666],[76,2.175247],[78,2.0837814],[80,1.9933517],[82,1.9039405],[84,1.8155308],[86,1.7281056],[88,1.6416488],[90,1.5561443],[92,1.4715764],[94,1.3879298],[96,1.3051897],[98,1.2233412],[100,1.1423701]],"c":"force2","w":2.4},{"t":"circle","p":[90.0,54.1,6],"c":"force"},{"t":"text","p":[102.0,70.1],"s":"44 anni","c":"force","size":11,"a":"start"},{"t":"circle","p":[510.0,241.2,6],"c":"force"},{"t":"text","p":[500.0,233.2],"s":"73 minuti","c":"force","size":11,"a":"end"},{"t":"circle","p":[195.0,112.6,4],"c":"muted"},{"t":"text","p":[203.0,106.6],"s":"circa 10 mesi","c":"muted","size":10,"a":"start"}]}
+---
+Tempo di dimezzamento del ribosio a pH 7 in funzione della temperatura, in scala logaritmica. I due punti sono le misure di Larralde e collaboratori; la linea è l'interpolazione con la legge di Arrhenius. Ogni dieci gradi in più il ribosio si decompone da tre a quattro volte più in fretta.
+:::
+
 ## 2008: il riesame delle fiale {#riesame}
 
 Jeffrey Bada rianalizzò i campioni conservati di Miller con strumenti un milione di volte più sensibili, e trovò ventidue amminoacidi dove Miller ne aveva visti cinque.

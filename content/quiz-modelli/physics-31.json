@@ -899,6 +899,283 @@
      "why": "Un kilovolt vale mille volt."
     }
    ]
+  },
+  {
+   "id": "ag-p31-flusso",
+   "topic": "quanto conta la forma",
+   "concepts": [
+    "flusso di un campo",
+    "legge di Gauss"
+   ],
+   "difficulty": "base",
+   "seconds": 60,
+   "vars": [
+    {
+     "name": "q",
+     "from": 1,
+     "to": 40
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Una carica di \\({{q}}\\ \\mathrm{nC}\\) sta dentro una sfera immaginaria, poi dentro un cubo più grande. Come cambia il flusso del campo elettrico?",
+   "explanation": "Per la legge di Gauss il flusso attraverso una superficie chiusa dipende soltanto dalla carica interna: \\(q/\\varepsilon_0\\). Forma, dimensione e posizione della carica sono irrilevanti.",
+   "figura": {
+    "w": 260,
+    "h": 220,
+    "alt": "Una carica dentro una sfera, racchiusa a sua volta in un cubo più grande.",
+    "items": [
+     {
+      "t": "poly",
+      "pts": [
+       [
+        30,
+        15
+       ],
+       [
+        230,
+        15
+       ],
+       [
+        230,
+        205
+       ],
+       [
+        30,
+        205
+       ]
+      ],
+      "c": "force2",
+      "close": true
+     },
+     {
+      "t": "circle",
+      "p": [
+       130,
+       110,
+       60
+      ],
+      "s": "",
+      "c": "force3"
+     },
+     {
+      "t": "circle",
+      "p": [
+       130,
+       110,
+       10
+      ],
+      "s": "+",
+      "c": "force4"
+     }
+    ]
+   },
+   "choices": [
+    {
+     "text": "resta lo stesso",
+     "correct": true
+    },
+    {
+     "text": "diminuisce, perché le facce sono più lontane",
+     "why": "Il campo è più debole, l'area più grande: i due effetti si compensano."
+    },
+    {
+     "text": "aumenta, perché l'area è maggiore",
+     "why": "Con la distanza il campo si indebolisce nella stessa misura."
+    },
+    {
+     "text": "si annulla per la simmetria del cubo",
+     "why": "Il flusso si annulla quando la carica interna è nulla."
+    },
+    {
+     "text": "dipende da dove sta la carica nel cubo",
+     "why": "Conta soltanto che stia all'interno."
+    }
+   ]
+  },
+  {
+   "id": "ag-p31-fuori",
+   "topic": "una carica all'esterno",
+   "concepts": [
+    "legge di Gauss",
+    "flusso di un campo"
+   ],
+   "difficulty": "media",
+   "seconds": 75,
+   "vars": [
+    {
+     "name": "d",
+     "from": 5,
+     "to": 100,
+     "step": 5
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Una carica sta a \\({{d}}\\ \\mathrm{cm}\\) da una superficie sferica chiusa, all'esterno. Il flusso totale attraverso la superficie è:",
+   "explanation": "Le linee di campo che entrano da un lato escono dall'altro: il flusso totale è nullo. Il campo sulla superficie, invece, è diverso da zero.",
+   "choices": [
+    {
+     "text": "nullo, benché il campo sulla superficie sia diverso da zero",
+     "correct": true
+    },
+    {
+     "text": "nullo, perché il campo sulla superficie è nullo",
+     "why": "Il campo della carica esterna c'è; si compensano entrate e uscite."
+    },
+    {
+     "text": "positivo se la carica è positiva",
+     "why": "Quella regola vale per una carica interna."
+    },
+    {
+     "text": "negativo, perché le linee entrano",
+     "why": "Le linee entrano ed escono in ugual numero."
+    },
+    {
+     "text": "proporzionale a \\({{d}}\\ \\mathrm{cm}\\)",
+     "why": "Il flusso totale resta nullo a qualunque distanza."
+    }
+   ]
+  },
+  {
+   "id": "ag-p31-tunnelp",
+   "topic": "cadere verso il centro",
+   "concepts": [
+    "gravità all'interno dei pianeti",
+    "legge di Gauss per la gravità"
+   ],
+   "difficulty": "media",
+   "seconds": 75,
+   "vars": [
+    {
+     "name": "r",
+     "from": 1000,
+     "to": 6000,
+     "step": 200
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "In un pianeta di densità uniforme e raggio \\({{r}}\\ \\mathrm{km}\\) si scende in un pozzo verso il centro. La gravità:",
+   "explanation": "Per la legge di Gauss conta soltanto la massa più interna, che cala con il cubo del raggio, mentre il campo va con l'inverso del quadrato: la gravità diminuisce in proporzione alla distanza dal centro.",
+   "figura": {
+    "w": 300,
+    "h": 200,
+    "alt": "Un pianeta sferico con un pozzo che scende dalla superficie al centro.",
+    "items": [
+     {
+      "t": "circle",
+      "p": [
+       150,
+       105,
+       85
+      ],
+      "s": "",
+      "c": "body"
+     },
+     {
+      "t": "rect",
+      "p": [
+       144,
+       20,
+       12,
+       85
+      ],
+      "s": "",
+      "c": "ax",
+      "r": 1
+     },
+     {
+      "t": "circle",
+      "p": [
+       150,
+       105,
+       3
+      ],
+      "s": "",
+      "c": "force4"
+     },
+     {
+      "t": "text",
+      "p": [
+       172,
+       109
+      ],
+      "s": "centro",
+      "size": 13,
+      "a": "start"
+     }
+    ]
+   },
+   "choices": [
+    {
+     "text": "diminuisce in proporzione alla distanza dal centro, fino a zero",
+     "correct": true
+    },
+    {
+     "text": "aumenta fino a diventare infinita al centro",
+     "why": "Servirebbe tutta la massa concentrata nel centro."
+    },
+    {
+     "text": "resta uguale fino al centro",
+     "why": "La massa che attira diminuisce scendendo."
+    },
+    {
+     "text": "aumenta con l'inverso del quadrato",
+     "why": "Quella legge vale fuori dal pianeta."
+    },
+    {
+     "text": "si annulla appena sotto la superficie",
+     "why": "Appena sotto la superficie quasi tutta la massa è ancora più interna."
+    }
+   ]
+  },
+  {
+   "id": "ag-p31-auto",
+   "topic": "un fulmine sull'auto",
+   "concepts": [
+    "conduttori e gabbia di Faraday"
+   ],
+   "difficulty": "base",
+   "seconds": 60,
+   "vars": [
+    {
+     "name": "i",
+     "from": 10,
+     "to": 200,
+     "step": 5
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un fulmine da \\({{i}}\\ \\mathrm{kA}\\) colpisce un'automobile chiusa. Perché chi è dentro è in genere protetto?",
+   "explanation": "La carrozzeria metallica fa da gabbia di Faraday: la corrente percorre l'esterno e il campo interno resta quasi nullo. Gli pneumatici contano poco, perché il fulmine ha già attraversato chilometri d'aria.",
+   "choices": [
+    {
+     "text": "la corrente scorre sulla carrozzeria e l'interno è schermato",
+     "correct": true
+    },
+    {
+     "text": "gli pneumatici di gomma isolano l'auto",
+     "why": "Pochi centimetri di gomma sono poca cosa per un fulmine."
+    },
+    {
+     "text": "l'auto è troppo bassa per essere colpita",
+     "why": "L'auto qui viene colpita."
+    },
+    {
+     "text": "i vetri assorbono la scarica",
+     "why": "I vetri sono isolanti; la corrente segue il metallo."
+    },
+    {
+     "text": "il metallo respinge le cariche elettriche",
+     "why": "Il metallo le conduce verso terra."
+    }
+   ]
   }
  ]
 }

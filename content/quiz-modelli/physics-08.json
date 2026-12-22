@@ -1549,6 +1549,285 @@
      "why": "La frazione moltiplica l’energia potenziale acquistata."
     }
    ]
+  },
+  {
+   "id": "ag-p08-cerchio",
+   "topic": "un satellite senza lavoro",
+   "concepts": [
+    "lavoro di una forza costante",
+    "lavoro come prodotto scalare"
+   ],
+   "difficulty": "media",
+   "seconds": 75,
+   "vars": [
+    {
+     "name": "m",
+     "from": 100,
+     "to": 2000,
+     "step": 100
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un satellite di \\({{m}}\\ \\mathrm{kg}\\) percorre un'orbita circolare. Quanto lavoro compie la gravità in un quarto di giro?",
+   "explanation": "La gravità è diretta verso il centro, perpendicolare allo spostamento in ogni punto: il lavoro è nullo e l'energia cinetica resta costante. La forza cambia la direzione della velocità, lasciandone il modulo.",
+   "choices": [
+    {
+     "text": "zero",
+     "correct": true
+    },
+    {
+     "text": "un lavoro positivo, perché attira il satellite",
+     "why": "Il satellite resta alla stessa distanza dal centro."
+    },
+    {
+     "text": "un lavoro negativo, perché lo trattiene",
+     "why": "Forza e spostamento sono perpendicolari in ogni punto."
+    },
+    {
+     "text": "la forza per un quarto della circonferenza",
+     "why": "Quel prodotto vale per una forza parallela allo spostamento."
+    },
+    {
+     "text": "la forza per il raggio",
+     "why": "Lo spostamento lungo il raggio è nullo."
+    }
+   ]
+  },
+  {
+   "id": "ag-p08-doppia",
+   "topic": "velocità doppia",
+   "concepts": [
+    "energia cinetica",
+    "teorema dell'energia cinetica"
+   ],
+   "difficulty": "base",
+   "seconds": 60,
+   "vars": [
+    {
+     "name": "v",
+     "from": 5,
+     "to": 60
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un rover passa da \\({{v}}\\ \\mathrm{km/h}\\) a \\({{2*v}}\\ \\mathrm{km/h}\\). La sua energia cinetica diventa:",
+   "explanation": "L'energia cinetica è \\(\\tfrac12mv^2\\): raddoppiando la velocità quadruplica. Per questo servono il quadruplo del lavoro e il quadruplo dello spazio per fermarlo.",
+   "choices": [
+    {
+     "text": "quattro volte maggiore",
+     "correct": true
+    },
+    {
+     "text": "due volte maggiore",
+     "why": "La velocità compare al quadrato."
+    },
+    {
+     "text": "otto volte maggiore",
+     "why": "L'esponente della velocità è due."
+    },
+    {
+     "text": "uguale, perché la massa è la stessa",
+     "why": "Con la stessa massa conta la velocità."
+    },
+    {
+     "text": "\\(\\sqrt2\\) volte maggiore",
+     "why": "La velocità compare al quadrato, senza radici."
+    }
+   ]
+  },
+  {
+   "id": "ag-p08-scivoli",
+   "topic": "due scivoli, una quota",
+   "concepts": [
+    "conservazione dell'energia meccanica"
+   ],
+   "difficulty": "base",
+   "seconds": 60,
+   "vars": [
+    {
+     "name": "h",
+     "from": 2,
+     "to": 40
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Due scivoli senza attrito partono da \\({{h}}\\ \\mathrm{m}\\) di quota: uno è ripido, l'altro dolce e lungo. In fondo a quale si arriva più veloci?",
+   "explanation": "Senza attrito l'energia potenziale \\(mgh\\) diventa tutta cinetica: la velocità finale \\(\\sqrt{2gh}\\) dipende soltanto dal dislivello. Cambia il tempo di discesa, più breve sullo scivolo ripido.",
+   "choices": [
+    {
+     "text": "alla stessa velocità su entrambi",
+     "correct": true
+    },
+    {
+     "text": "sul più ripido, perché l'accelerazione è maggiore",
+     "why": "L'accelerazione maggiore agisce per un tratto più corto."
+    },
+    {
+     "text": "sul più lungo, perché si accelera più a lungo",
+     "why": "L'accelerazione minore compensa il tratto più lungo."
+    },
+    {
+     "text": "dipende dalla massa di chi scende",
+     "why": "La massa si semplifica nel bilancio dell'energia."
+    },
+    {
+     "text": "sul più ripido, ma soltanto per i corpi leggeri",
+     "why": "La velocità finale è indipendente dalla massa."
+    }
+   ]
+  },
+  {
+   "id": "ag-p08-buca",
+   "topic": "leggere un diagramma di energia",
+   "concepts": [
+    "diagrammi di energia potenziale",
+    "punti di inversione"
+   ],
+   "difficulty": "alta",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "e",
+     "from": 2,
+     "to": 24
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "La curva è l'energia potenziale di una particella, la linea tratteggiata la sua energia totale, \\({{e}}\\ \\mathrm{J}\\). Che cosa accade dove le due linee si incrociano?",
+   "explanation": "L'energia cinetica è la distanza verticale fra le due linee. Dove si incrociano è nulla: la particella si ferma un istante e torna indietro. Sono i punti di inversione.",
+   "figura": {
+    "w": 300,
+    "h": 200,
+    "alt": "Curva di energia potenziale a forma di buca, tagliata in due punti da una linea orizzontale tratteggiata.",
+    "items": [
+     {
+      "t": "axes",
+      "o": [
+       40,
+       165
+      ],
+      "x": [
+       235,
+       "x"
+      ],
+      "y": [
+       145,
+       "energia"
+      ],
+      "sx": 1,
+      "sy": 1,
+      "xt": [],
+      "yt": []
+     },
+     {
+      "t": "curva",
+      "o": [
+       40,
+       165
+      ],
+      "sx": 1,
+      "sy": 1,
+      "f": "15+(u-110)*(u-110)*0.0115",
+      "da": 8,
+      "a": 212,
+      "c": "force2"
+     },
+     {
+      "t": "line",
+      "p": [
+       40,
+       85,
+       255,
+       85
+      ],
+      "c": "force",
+      "dash": true
+     },
+     {
+      "t": "text",
+      "p": [
+       268,
+       80
+      ],
+      "s": "E",
+      "size": 13
+     }
+    ]
+   },
+   "choices": [
+    {
+     "text": "la particella si ferma un istante e inverte il moto",
+     "correct": true
+    },
+    {
+     "text": "la particella ha la velocità massima",
+     "why": "La velocità è massima dove la curva è più bassa."
+    },
+    {
+     "text": "la forza sulla particella è nulla",
+     "why": "La forza è nulla dove la curva è orizzontale."
+    },
+    {
+     "text": "la particella esce dalla buca",
+     "why": "Per uscire l'energia totale dovrebbe superare il bordo."
+    },
+    {
+     "text": "l'energia totale si annulla",
+     "why": "L'energia totale resta costante; si annulla quella cinetica."
+    }
+   ]
+  },
+  {
+   "id": "ag-p08-pot",
+   "topic": "stesso lavoro, tempi diversi",
+   "concepts": [
+    "potenza"
+   ],
+   "difficulty": "base",
+   "seconds": 60,
+   "vars": [
+    {
+     "name": "t",
+     "from": 4,
+     "to": 60,
+     "step": 2
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Due motori sollevano lo stesso carico alla stessa quota, il primo in \\({{t}}\\ \\mathrm{s}\\), il secondo in \\({{2*t}}\\ \\mathrm{s}\\). Che cosa hanno di diverso?",
+   "explanation": "Il lavoro è il peso per la quota, uguale per i due motori. La potenza è il lavoro diviso per il tempo: il primo ne sviluppa il doppio.",
+   "choices": [
+    {
+     "text": "la potenza: il primo ne sviluppa il doppio",
+     "correct": true
+    },
+    {
+     "text": "il lavoro: il primo ne compie il doppio",
+     "why": "Il lavoro dipende da carico e quota, uguali per entrambi."
+    },
+    {
+     "text": "il lavoro: il secondo ne compie il doppio",
+     "why": "Il tempo lascia invariato il lavoro."
+    },
+    {
+     "text": "l'energia acquistata dal carico",
+     "why": "Il carico arriva alla stessa quota."
+    },
+    {
+     "text": "nulla, sono equivalenti",
+     "why": "Compiono lo stesso lavoro in tempi diversi."
+    }
+   ]
   }
  ]
 }

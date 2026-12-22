@@ -10,6 +10,7 @@
  * The order of the five options is drawn too, so the correct answer falls on each letter with the same frequency
  * and no hand balancing is needed. */
 import { evaluate } from '../moduli/moduli.js';
+import { risolvi, controlla as controllaFigura } from './figura.js';
 
 export const OPTIONS = ['A', 'B', 'C', 'D', 'E'];
 export const DIFFICULTIES = ['base', 'media', 'alta'];
@@ -87,6 +88,8 @@ export function checkTemplate(t, concepts = null) {
         else if (!Number.isFinite(v.from) || !Number.isFinite(v.to) || v.from > v.to) throw Error(w + `intervallo di «${v.name}» non valido`);
     }
     if (t.guards && (!Array.isArray(t.guards) || t.guards.some(g => typeof g !== 'string'))) throw Error(w + 'vincoli non validi');
+    // 2.7.0: a template may carry a figure drawn from the same parameters (src/quiz/figura.js).
+    if (t.figura) try { controllaFigura(t.figura); } catch (e) { throw Error(w + e.message); }
     // A template offers either computed values («format» with four distractors) or written alternatives («choices»).
     if (t.choices) {
         if (t.format || t.distractors) throw Error(w + 'con «choices» non servono «format» e «distractors»');
@@ -155,7 +158,8 @@ export function drawQuestion(t, seed) {
     entries.forEach((e, i) => { if (!e.correct) distractors[OPTIONS[i]] = e.why; });
     return {
         id: `${t.id}-${seed}`, template: t.id, prompt: fill(t.prompt, vars), options, correctOptionId,
-        explanation: fill(t.explanation, vars), distractors, topic: t.topic, difficulty: t.difficulty, seconds: t.seconds
+        explanation: fill(t.explanation, vars), distractors, topic: t.topic, difficulty: t.difficulty, seconds: t.seconds,
+        ...(t.figura ? { figura: risolvi(t.figura, vars, fill) } : {})
     };
 }
 

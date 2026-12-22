@@ -911,6 +911,254 @@
      "why": "Il prodotto vale senza fattori."
     }
    ]
+  },
+  {
+   "id": "ag-p32-selet",
+   "topic": "passare dritti fra due campi",
+   "concepts": [
+    "selettore di velocità",
+    "forza di Lorentz"
+   ],
+   "difficulty": "media",
+   "seconds": 75,
+   "vars": [
+    {
+     "name": "b",
+     "from": 1,
+     "to": 40
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "In un selettore con campo magnetico di \\({{b}}\\ \\mathrm{mT}\\) e campo elettrico perpendicolare, una particella passa senza deviare. Che cosa ha di particolare?",
+   "explanation": "Passa dritta quando le due forze si equilibrano: \\(qE=qvB\\), cioè \\(v=E/B\\). Carica e massa si semplificano, e il selettore sceglie la sola velocità.",
+   "choices": [
+    {
+     "text": "la sua velocità vale \\(E/B\\)",
+     "correct": true
+    },
+    {
+     "text": "la sua carica è nulla",
+     "why": "Una particella neutra passa sempre; qui si selezionano quelle cariche."
+    },
+    {
+     "text": "la sua massa vale \\(qB\\)",
+     "why": "La massa si semplifica nell'equilibrio delle forze."
+    },
+    {
+     "text": "la sua energia è la massima possibile",
+     "why": "Passano le particelle con una velocità precisa, qualunque sia la massima."
+    },
+    {
+     "text": "la sua velocità vale \\(EB\\)",
+     "why": "Dall'equilibrio \\(qE=qvB\\) si ottiene un rapporto."
+    }
+   ]
+  },
+  {
+   "id": "ag-p32-ciclo",
+   "topic": "giri tutti uguali",
+   "concepts": [
+    "frequenza di ciclotrone",
+    "acceleratori circolari"
+   ],
+   "difficulty": "media",
+   "seconds": 75,
+   "vars": [
+    {
+     "name": "b",
+     "from": 1,
+     "to": 40
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Due protoni non relativistici girano nello stesso campo di \\({{b}}\\ \\mathrm{mT}\\); il secondo è due volte più veloce. Chi completa prima un giro?",
+   "explanation": "Il raggio cresce con la velocità, e il periodo \\(2\\pi m/(qB)\\) ne è indipendente: il più veloce percorre un cerchio doppio nello stesso tempo. Su questo si basa il ciclotrone.",
+   "choices": [
+    {
+     "text": "lo completano insieme",
+     "correct": true
+    },
+    {
+     "text": "il più veloce, in metà tempo",
+     "why": "Percorre un cerchio di raggio doppio."
+    },
+    {
+     "text": "il più lento, che ha un cerchio più piccolo",
+     "why": "La strada è metà e anche la velocità è metà."
+    },
+    {
+     "text": "il più veloce, in un quarto del tempo",
+     "why": "Il periodo è indipendente dalla velocità."
+    },
+    {
+     "text": "dipende dal verso di rotazione",
+     "why": "Il verso è lo stesso per entrambi e lascia uguale il periodo."
+    }
+   ]
+  },
+  {
+   "id": "ag-p32-elica",
+   "topic": "avvolgersi alle linee",
+   "concepts": [
+    "moto elicoidale",
+    "raggio di Larmor"
+   ],
+   "difficulty": "base",
+   "seconds": 60,
+   "vars": [
+    {
+     "name": "g",
+     "from": 10,
+     "to": 80,
+     "step": 2
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un elettrone entra in un campo magnetico uniforme con un angolo di \\({{g}}\\) gradi rispetto alle linee. La traiettoria è:",
+   "explanation": "La componente della velocità perpendicolare al campo gira in cerchio; quella parallela resta costante. La loro composizione è un'elica attorno alle linee di campo.",
+   "figura": {
+    "w": 320,
+    "h": 160,
+    "alt": "Linee di campo magnetico orizzontali e una velocità inclinata rispetto a esse.",
+    "items": [
+     {
+      "t": "arrow",
+      "p": [
+       20,
+       40,
+       300,
+       40
+      ],
+      "s": "",
+      "c": "muted"
+     },
+     {
+      "t": "arrow",
+      "p": [
+       20,
+       80,
+       300,
+       80
+      ],
+      "s": "",
+      "c": "muted"
+     },
+     {
+      "t": "arrow",
+      "p": [
+       20,
+       120,
+       300,
+       120
+      ],
+      "s": "",
+      "c": "muted"
+     },
+     {
+      "t": "circle",
+      "p": [
+       110,
+       80,
+       6
+      ],
+      "s": "",
+      "c": "force4"
+     },
+     {
+      "t": "arrow",
+      "p": [
+       110,
+       80,
+       "=110+75*cos(g*pi/180)",
+       "=80-60*sin(g*pi/180)"
+      ],
+      "s": "v",
+      "c": "force2"
+     },
+     {
+      "t": "text",
+      "p": [
+       292,
+       105
+      ],
+      "s": "B",
+      "size": 13
+     }
+    ]
+   },
+   "choices": [
+    {
+     "text": "un'elica attorno alle linee di campo",
+     "correct": true
+    },
+    {
+     "text": "una circonferenza",
+     "why": "Serve una velocità tutta perpendicolare al campo."
+    },
+    {
+     "text": "una retta lungo il campo",
+     "why": "Serve una velocità tutta parallela al campo."
+    },
+    {
+     "text": "una parabola",
+     "why": "La parabola si ha in un campo elettrico uniforme."
+    },
+    {
+     "text": "una spirale che si restringe",
+     "why": "In un campo uniforme il raggio resta costante."
+    }
+   ]
+  },
+  {
+   "id": "ag-p32-aurora",
+   "topic": "luci ai poli",
+   "concepts": [
+    "aurore e raggi cosmici",
+    "vento stellare e magnetosfera"
+   ],
+   "difficulty": "base",
+   "seconds": 60,
+   "vars": [
+    {
+     "name": "h",
+     "from": 100,
+     "to": 300,
+     "step": 5
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Le aurore compaiono a circa \\({{h}}\\ \\mathrm{km}\\) di quota, soprattutto vicino ai poli magnetici. Perché proprio lì?",
+   "explanation": "Le particelle cariche si avvolgono attorno alle linee del campo magnetico, che entrano nell'atmosfera nelle regioni polari. Lì urtano ossigeno e azoto, che emettono luce.",
+   "choices": [
+    {
+     "text": "le linee del campo vi guidano le particelle cariche",
+     "correct": true
+    },
+    {
+     "text": "lì l'aria è più fredda",
+     "why": "La luce viene dagli urti con particelle cariche, qualunque sia la temperatura."
+    },
+    {
+     "text": "i poli sono più vicini al Sole",
+     "why": "La differenza di distanza è trascurabile."
+    },
+    {
+     "text": "lì manca il campo magnetico",
+     "why": "Il campo ai poli è più intenso che all'equatore."
+    },
+    {
+     "text": "il ghiaccio riflette la luce solare",
+     "why": "L'aurora è emessa dai gas dell'alta atmosfera."
+    }
+   ]
   }
  ]
 }

@@ -1928,6 +1928,358 @@
      "why": "Il rapporto si legge direttamente, senza aggiunte."
     }
    ]
+  },
+  {
+   "id": "ag-p06-inerzia",
+   "topic": "senza forze",
+   "concepts": [
+    "primo principio e inerzia"
+   ],
+   "difficulty": "base",
+   "seconds": 60,
+   "vars": [
+    {
+     "name": "v",
+     "from": 1,
+     "to": 30
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Una sonda lontana da ogni corpo viaggia a \\({{v}}\\ \\mathrm{km/s}\\) con i motori spenti. Che cosa farà?",
+   "explanation": "Con forza risultante nulla la velocità resta costante in modulo, direzione e verso: è il primo principio. Una forza serve a cambiare il moto, mentre il moto prosegue da sé.",
+   "choices": [
+    {
+     "text": "continuerà in linea retta alla stessa velocità",
+     "correct": true
+    },
+    {
+     "text": "rallenterà fino a fermarsi",
+     "why": "Per rallentare serve una forza, come l'attrito, qui assente."
+    },
+    {
+     "text": "si fermerà appena finisce la spinta",
+     "why": "La spinta cambia la velocità; quando finisce, la velocità resta."
+    },
+    {
+     "text": "seguirà una curva",
+     "why": "Per curvare serve una forza trasversale."
+    },
+    {
+     "text": "accelererà lentamente",
+     "why": "Senza forze l'accelerazione è nulla."
+    }
+   ]
+  },
+  {
+   "id": "ag-p06-coppia",
+   "topic": "azione e reazione",
+   "concepts": [
+    "terzo principio e coppie di interazione"
+   ],
+   "difficulty": "media",
+   "seconds": 75,
+   "vars": [
+    {
+     "name": "m",
+     "from": 1,
+     "to": 40
+    },
+    {
+     "name": "k",
+     "from": 10,
+     "to": 90,
+     "step": 10
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un magnete di \\({{m}}\\ \\mathrm{kg}\\) attira un altro magnete, di \\({{k}}\\ \\mathrm{kg}\\). Come sono le due forze?",
+   "explanation": "Il terzo principio dice che le due forze hanno lo stesso modulo e versi opposti, e agiscono su corpi diversi. Le accelerazioni sono diverse, perché sono diverse le masse.",
+   "choices": [
+    {
+     "text": "uguali in modulo, opposte, applicate a corpi diversi",
+     "correct": true
+    },
+    {
+     "text": "più intensa quella esercitata dal più pesante",
+     "why": "I moduli sono uguali; con le masse cambiano le accelerazioni."
+    },
+    {
+     "text": "più intensa quella sul più leggero",
+     "why": "I moduli sono uguali; il più leggero accelera di più."
+    },
+    {
+     "text": "uguali e applicate allo stesso corpo",
+     "why": "Se agissero sullo stesso corpo nulla potrebbe accelerare."
+    },
+    {
+     "text": "uguali soltanto se i magneti sono fermi",
+     "why": "Il terzo principio vale anche durante il moto."
+    }
+   ]
+  },
+  {
+   "id": "ag-p06-asc",
+   "topic": "la bilancia nell'ascensore",
+   "concepts": [
+    "peso apparente",
+    "forza normale"
+   ],
+   "difficulty": "media",
+   "seconds": 75,
+   "vars": [
+    {
+     "name": "m",
+     "from": 40,
+     "to": 100,
+     "step": 2
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Una persona di \\({{m}}\\ \\mathrm{kg}\\) sta su una bilancia in un ascensore. Quando la bilancia segna più del peso a riposo?",
+   "explanation": "La bilancia misura la forza normale: \\(N=m(g+a)\\) con \\(a\\) positiva verso l'alto. Segna di più quando l'accelerazione è verso l'alto, cioè partendo in salita o frenando in discesa.",
+   "figura": {
+    "w": 220,
+    "h": 220,
+    "alt": "Una persona su una bilancia dentro un ascensore, con il peso verso il basso e la forza normale verso l’alto.",
+    "items": [
+     {
+      "t": "rect",
+      "p": [
+       50,
+       20,
+       120,
+       185
+      ],
+      "s": "",
+      "c": "muted"
+     },
+     {
+      "t": "circle",
+      "p": [
+       110,
+       85,
+       13
+      ],
+      "s": "",
+      "c": "body"
+     },
+     {
+      "t": "rect",
+      "p": [
+       97,
+       98,
+       26,
+       72
+      ],
+      "s": "",
+      "c": "body"
+     },
+     {
+      "t": "rect",
+      "p": [
+       85,
+       172,
+       50,
+       10
+      ],
+      "s": "",
+      "c": "ax"
+     },
+     {
+      "t": "arrow",
+      "p": [
+       110,
+       135,
+       110,
+       200
+      ],
+      "s": "P",
+      "c": "force",
+      "a": "start",
+      "dx": 12,
+      "dy": -22
+     },
+     {
+      "t": "arrow",
+      "p": [
+       140,
+       172,
+       140,
+       105
+      ],
+      "s": "N",
+      "c": "force2",
+      "dx": 8
+     }
+    ]
+   },
+   "choices": [
+    {
+     "text": "quando l'accelerazione è verso l'alto",
+     "correct": true
+    },
+    {
+     "text": "ogni volta che l'ascensore sale",
+     "why": "In salita a velocità costante la bilancia segna il peso a riposo."
+    },
+    {
+     "text": "quando l'ascensore scende a velocità costante",
+     "why": "Con accelerazione nulla la normale è uguale al peso."
+    },
+    {
+     "text": "quando l'ascensore è in caduta libera",
+     "why": "In caduta libera la bilancia segna zero."
+    },
+    {
+     "text": "mai, perché la massa resta la stessa",
+     "why": "La massa resta la stessa; cambia la forza normale."
+    }
+   ]
+  },
+  {
+   "id": "ag-p06-fune",
+   "topic": "la tensione di una fune",
+   "concepts": [
+    "tensione di fili e funi"
+   ],
+   "difficulty": "base",
+   "seconds": 60,
+   "vars": [
+    {
+     "name": "m",
+     "from": 2,
+     "to": 60
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Una cassa di \\({{m}}\\ \\mathrm{kg}\\) pende ferma da una fune leggera. Poi viene sollevata a velocità costante. Come cambia la tensione?",
+   "explanation": "In entrambi i casi l'accelerazione è nulla, quindi la risultante è nulla e la tensione uguaglia il peso. Cresce soltanto nell'istante in cui la cassa accelera verso l'alto.",
+   "choices": [
+    {
+     "text": "resta uguale al peso",
+     "correct": true
+    },
+    {
+     "text": "aumenta, perché la cassa sale",
+     "why": "Conta l'accelerazione, nulla a velocità costante."
+    },
+    {
+     "text": "diminuisce, perché la cassa si alleggerisce",
+     "why": "Il peso resta lo stesso durante la salita."
+    },
+    {
+     "text": "raddoppia, perché agisce anche la spinta",
+     "why": "La sola forza verso l'alto è la tensione."
+    },
+    {
+     "text": "diventa nulla",
+     "why": "Con tensione nulla la cassa cadrebbe."
+    }
+   ]
+  },
+  {
+   "id": "ag-p06-libero",
+   "topic": "un libro sul tavolo",
+   "concepts": [
+    "diagramma di corpo libero",
+    "forza normale"
+   ],
+   "difficulty": "media",
+   "seconds": 75,
+   "vars": [
+    {
+     "name": "m",
+     "from": 1,
+     "to": 30
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un blocco di \\({{m}}\\ \\mathrm{kg}\\) è fermo su un piano orizzontale. Nel disegno la forza verso l'alto è la normale. È la reazione al peso secondo il terzo principio?",
+   "explanation": "Le due forze del terzo principio agiscono su corpi diversi. La reazione al peso è l'attrazione del blocco sul pianeta; la normale uguaglia il peso qui per l'equilibrio, cioè per il secondo principio.",
+   "figura": {
+    "w": 260,
+    "h": 210,
+    "alt": "Un blocco su un piano, con il peso verso il basso e la forza normale verso l’alto, della stessa lunghezza.",
+    "items": [
+     {
+      "t": "ground",
+      "p": [
+       20,
+       130,
+       240
+      ]
+     },
+     {
+      "t": "rect",
+      "p": [
+       95,
+       85,
+       70,
+       45
+      ],
+      "s": "",
+      "c": "body"
+     },
+     {
+      "t": "arrow",
+      "p": [
+       130,
+       108,
+       130,
+       188
+      ],
+      "s": "P",
+      "c": "force",
+      "dx": 16,
+      "dy": -16
+     },
+     {
+      "t": "arrow",
+      "p": [
+       130,
+       108,
+       130,
+       28
+      ],
+      "s": "N",
+      "c": "force2",
+      "dx": 16,
+      "dy": 16
+     }
+    ]
+   },
+   "choices": [
+    {
+     "text": "no: agiscono entrambe sul blocco, e si equilibrano",
+     "correct": true
+    },
+    {
+     "text": "sì, perché sono uguali e opposte",
+     "why": "Le coppie di azione e reazione agiscono su corpi diversi."
+    },
+    {
+     "text": "sì, ma soltanto se il blocco è fermo",
+     "why": "Il terzo principio vale anche per corpi in moto."
+    },
+    {
+     "text": "no, perché la normale è sempre maggiore del peso",
+     "why": "Su un piano orizzontale in equilibrio sono uguali."
+    },
+    {
+     "text": "no, perché il peso agisce sul piano",
+     "why": "Il peso è la forza della gravità sul blocco."
+    }
+   ]
   }
  ]
 }

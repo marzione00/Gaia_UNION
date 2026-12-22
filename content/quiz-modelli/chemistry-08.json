@@ -1011,6 +1011,119 @@
      "why": "Il conto va rifatto con la frequenza data."
     }
    ]
+  },
+  {
+   "id": "ag-c08-angolo",
+   "topic": "perché l'acqua è piegata",
+   "concepts": [
+    "coppie solitarie e angoli di legame",
+    "modello VSEPR"
+   ],
+   "difficulty": "base",
+   "seconds": 60,
+   "vars": [
+    {
+     "name": "g",
+     "from": 103.5,
+     "to": 105.5,
+     "step": 0.1
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Una misura dell'angolo fra i legami dell'acqua dà \\({{g|1}}\\) gradi, meno dei 109,5 del tetraedro. Perché?",
+   "explanation": "Attorno all'ossigeno ci sono quattro coppie di elettroni disposte circa a tetraedro. Le due solitarie occupano più spazio delle coppie di legame e le spingono l'una verso l'altra.",
+   "figura": {
+    "w": 260,
+    "h": 180,
+    "alt": "Una molecola con un atomo O centrale e due atomi H disposti ad angolo.",
+    "items": [
+     {
+      "t": "line",
+      "p": [
+       130,
+       65,
+       65,
+       125
+      ],
+      "c": "ax",
+      "w": 4
+     },
+     {
+      "t": "line",
+      "p": [
+       130,
+       65,
+       195,
+       125
+      ],
+      "c": "ax",
+      "w": 4
+     },
+     {
+      "t": "circle",
+      "p": [
+       130,
+       65,
+       26
+      ],
+      "s": "O",
+      "c": "force4"
+     },
+     {
+      "t": "circle",
+      "p": [
+       65,
+       125,
+       18
+      ],
+      "s": "H",
+      "c": "body"
+     },
+     {
+      "t": "circle",
+      "p": [
+       195,
+       125,
+       18
+      ],
+      "s": "H",
+      "c": "body"
+     },
+     {
+      "t": "text",
+      "p": [
+       130,
+       120
+      ],
+      "s": "{{g|1}}°",
+      "size": 13
+     }
+    ]
+   },
+   "choices": [
+    {
+     "text": "le coppie solitarie respingono di più e stringono i legami",
+     "correct": true
+    },
+    {
+     "text": "gli idrogeni si attraggono fra loro",
+     "why": "I due idrogeni hanno la stessa carica parziale e si respingono."
+    },
+    {
+     "text": "la gravità piega la molecola",
+     "why": "Alla scala delle molecole la gravità è trascurabile."
+    },
+    {
+     "text": "l'ossigeno ha soltanto due coppie di elettroni",
+     "why": "Ne ha quattro: due di legame e due solitarie."
+    },
+    {
+     "text": "i legami dell'acqua sono ionici",
+     "why": "Sono legami covalenti polari."
+    }
+   ]
   }
  ]
 }

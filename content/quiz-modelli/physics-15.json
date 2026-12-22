@@ -1280,6 +1280,188 @@
      "why": "Quello è il coefficiente di resistenza."
     }
    ]
+  },
+  {
+   "id": "ag-p15-ferro",
+   "topic": "nave di ferro",
+   "concepts": [
+    "galleggiamento",
+    "densità relativa"
+   ],
+   "difficulty": "base",
+   "seconds": 60,
+   "vars": [
+    {
+     "name": "m",
+     "from": 100,
+     "to": 2000,
+     "step": 50
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un blocco di ferro affonda, una nave di ferro da \\({{m}}\\) tonnellate galleggia. Perché?",
+   "explanation": "Conta la densità media del corpo intero, aria compresa. Lo scafo racchiude un grande volume e sposta un peso d'acqua pari al proprio restando in parte emerso.",
+   "choices": [
+    {
+     "text": "la densità media della nave, aria compresa, è minore di quella dell'acqua",
+     "correct": true
+    },
+    {
+     "text": "il ferro della nave è più leggero",
+     "why": "Il materiale è lo stesso, con la stessa densità."
+    },
+    {
+     "text": "la nave è troppo grande per affondare",
+     "why": "Una nave allagata affonda, qualunque sia la sua mole."
+    },
+    {
+     "text": "il movimento la tiene a galla",
+     "why": "Galleggia anche da ferma."
+    },
+    {
+     "text": "l'acqua sotto la nave è più densa",
+     "why": "L'acqua è la stessa per il blocco e per la nave."
+    }
+   ]
+  },
+  {
+   "id": "ag-p15-ghiac",
+   "topic": "il ghiaccio che fonde",
+   "concepts": [
+    "volume spostato",
+    "frazione immersa"
+   ],
+   "difficulty": "media",
+   "seconds": 75,
+   "vars": [
+    {
+     "name": "m",
+     "from": 20,
+     "to": 400,
+     "step": 20
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un cubo di ghiaccio da \\({{m}}\\ \\mathrm{g}\\) galleggia in un bicchiere d'acqua pieno fino all'orlo. Quando è fuso, l'acqua:",
+   "explanation": "Il ghiaccio sposta un peso d'acqua pari al proprio. Fuso, diventa proprio quel volume d'acqua: il livello resta invariato. Il ghiaccio che sta sulla terraferma, invece, fondendo alza il livello del mare.",
+   "choices": [
+    {
+     "text": "resta allo stesso livello",
+     "correct": true
+    },
+    {
+     "text": "trabocca, perché si aggiunge acqua",
+     "why": "Quell'acqua occupa il volume che il ghiaccio già spostava."
+    },
+    {
+     "text": "scende, perché il ghiaccio occupava più spazio",
+     "why": "Il volume in più era quello emerso."
+    },
+    {
+     "text": "trabocca se il cubo pesa più di 100 g",
+     "why": "Il risultato è indipendente dalla massa."
+    },
+    {
+     "text": "scende della parte emersa",
+     "why": "La parte emersa è fuori dall'acqua e lascia invariato il livello."
+    }
+   ]
+  },
+  {
+   "id": "ag-p15-prof",
+   "topic": "due sfere immerse",
+   "concepts": [
+    "spinta di Archimede",
+    "origine della spinta dalla pressione"
+   ],
+   "difficulty": "base",
+   "seconds": 60,
+   "vars": [
+    {
+     "name": "h",
+     "from": 2,
+     "to": 60,
+     "step": 2
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Due sfere uguali sono immerse del tutto, una a \\({{h}}\\ \\mathrm{m}\\) di profondità e l'altra a profondità doppia. In un liquido incomprimibile, su quale la spinta è maggiore?",
+   "explanation": "La spinta è la differenza di pressione fra sotto e sopra, e dipende dal volume spostato. Scendendo aumentano entrambe le pressioni della stessa quantità, e la differenza resta uguale.",
+   "choices": [
+    {
+     "text": "è uguale su entrambe",
+     "correct": true
+    },
+    {
+     "text": "sulla più profonda, dove la pressione è maggiore",
+     "why": "Conta la differenza di pressione fra sotto e sopra, che resta la stessa."
+    },
+    {
+     "text": "sulla meno profonda, più vicina alla superficie",
+     "why": "La spinta è indipendente dalla distanza dalla superficie."
+    },
+    {
+     "text": "sulla più profonda, il doppio",
+     "why": "Raddoppia la pressione dell'acqua, mentre la differenza resta la stessa."
+    },
+    {
+     "text": "dipende dal peso delle sfere",
+     "why": "La spinta dipende dal volume spostato."
+    }
+   ]
+  },
+  {
+   "id": "ag-p15-metac",
+   "topic": "una barca che si raddrizza",
+   "concepts": [
+    "baricentro e centro di spinta",
+    "metacentro",
+    "stabilità del galleggiamento"
+   ],
+   "difficulty": "alta",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "g",
+     "from": 2,
+     "to": 20,
+     "step": 0.5
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Una barca si inclina di \\({{g|1}}\\) gradi e torna dritta da sola. Quale condizione lo garantisce?",
+   "explanation": "Inclinandosi la parte immersa cambia forma e il centro di spinta si sposta di lato. Se il metacentro sta sopra il baricentro, la coppia fra peso e spinta raddrizza lo scafo.",
+   "avanzato": true,
+   "choices": [
+    {
+     "text": "il metacentro sta sopra il baricentro",
+     "correct": true
+    },
+    {
+     "text": "il baricentro sta sopra il metacentro",
+     "why": "In quel caso la coppia rovescia lo scafo."
+    },
+    {
+     "text": "la spinta supera il peso",
+     "why": "A galla le due forze sono uguali."
+    },
+    {
+     "text": "il centro di spinta coincide con il baricentro",
+     "why": "Durante l'inclinazione il centro di spinta si sposta."
+    },
+    {
+     "text": "la barca è più densa dell'acqua",
+     "why": "Una barca più densa affonderebbe."
+    }
+   ]
   }
  ]
 }

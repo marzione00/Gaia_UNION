@@ -32,6 +32,12 @@ $$w = -\Delta n_{\text{gas}}\,R\,T .$$
 
 Kiran fa osservare che del volume e dell'area del pistone nel risultato resta nulla, e che vi compaiono soltanto le moli di gas che nascono o spariscono. Alla temperatura di {{pianeta}}, $RT$ vale {{rt|2}} kilojoule per mole, ed è il lavoro associato a ogni mole di gas che nasce o sparisce.
 
+::: figura libro-lavoro
+{"w":640,"h":270,"items":[{"t":"line","p":[60,60,60,230],"c":"ax","w":2.4},{"t":"line","p":[60,230,200,230],"c":"ax","w":2.4},{"t":"line","p":[200,60,200,230],"c":"ax","w":2.4},{"t":"rect","p":[62,120,136,14],"c":"muted","r":1},{"t":"line","p":[130,120,130,70],"c":"ax","w":2},{"t":"rect","p":[62,90,136,14],"c":"muted","r":1,"dash":true},{"t":"arrow","p":[215,127,215,97],"c":"force2","w":2,"head":7},{"t":"text","p":[222,116],"s":"Δh","c":"force2","size":13,"a":"start"},{"t":"text","p":[130,185],"s":"gas","c":"ax","size":14},{"t":"arrow","p":[100,40,100,86],"c":"force4","w":2,"head":7},{"t":"text","p":[106,40],"s":"Pₑₛₜ","c":"force4","size":13,"a":"start"},{"t":"text","p":[130,255],"s":"il pistone sale contro Pₑₛₜ","c":"muted","size":11},{"t":"axes","o":[320,230],"x":[300,"V"],"y":[190,"P"],"sx":28,"sy":40},{"t":"poly","pts":[[376,230],[376,130.0],[544,130.0],[544,230]],"close":true,"fill":true,"c":"muted"},{"t":"line","p":[376,130.0,544,130.0],"c":"force4","w":2.6},{"t":"text","p":[460,185.0],"s":"|w| = Pₑₛₜ ΔV","c":"ax","size":13},{"t":"text","p":[376,248],"s":"V₁","c":"muted","size":12},{"t":"text","p":[544,248],"s":"V₂","c":"muted","size":12},{"t":"text","p":[312,134.0],"s":"Pₑₛₜ","c":"force4","size":12,"a":"end"}]}
+---
+Il lavoro di espansione contro una pressione esterna costante. A sinistra il gas spinge il pistone verso l'alto; a destra, nel piano pressione-volume, il lavoro ceduto all'ambiente è l'area del rettangolo di altezza $P_\mathrm{est}$ e base $\Delta V$.
+:::
+
 ## Seconda: entalpia ed energia interna {#entalpia}
 
 L'entalpia è definita da $H = U + pV$. Per una trasformazione a pressione costante,

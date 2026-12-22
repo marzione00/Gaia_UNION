@@ -73,6 +73,26 @@ Molti circuiti si possono ridurre con le regole della serie e del parallelo, ma 
 
 La legge dei nodi dice che in ogni nodo la somma delle correnti entranti è uguale alla somma delle correnti uscenti: la carica si conserva e non si accumula nei fili. La legge delle maglie dice che lungo qualunque percorso chiuso la somma algebrica delle differenze di potenziale è nulla: il potenziale di un punto è uno solo, e chi fa il giro di una maglia torna al potenziale di partenza.
 
+::: figura libro-due-maglie
+{"w":560,"h":300,"items":[
+{"t":"line","p":[60,60,110,60],"c":"ax","w":2},{"t":"rect","p":[110,48,70,24],"c":"body","s":"R₁"},{"t":"line","p":[180,60,340,60],"c":"ax","w":2},
+{"t":"rect","p":[340,48,70,24],"c":"body","s":"R₂"},{"t":"line","p":[410,60,460,60],"c":"ax","w":2},
+{"t":"line","p":[60,60,60,163],"c":"ax","w":2},{"t":"line","p":[38,163,82,163],"c":"force","w":3},{"t":"line","p":[48,177,72,177],"c":"force","w":3},{"t":"line","p":[60,177,60,240],"c":"ax","w":2},
+{"t":"text","p":[30,174],"s":"E","sub":"1","c":"force","size":15,"a":"end","i":true},{"t":"text","p":[92,160],"s":"+","c":"force","size":14},
+{"t":"line","p":[460,60,460,163],"c":"ax","w":2},{"t":"line","p":[438,163,482,163],"c":"force","w":3},{"t":"line","p":[448,177,472,177],"c":"force","w":3},{"t":"line","p":[460,177,460,240],"c":"ax","w":2},
+{"t":"text","p":[492,174],"s":"E","sub":"2","c":"force","size":15,"a":"start","i":true},{"t":"text","p":[428,160],"s":"+","c":"force","size":14},
+{"t":"line","p":[260,60,260,115],"c":"ax","w":2},{"t":"rect","p":[248,115,24,70],"c":"body"},{"t":"text","p":[284,156],"s":"R₃","c":"ax","size":14,"a":"start","i":true},{"t":"line","p":[260,185,260,240],"c":"ax","w":2},
+{"t":"line","p":[60,240,460,240],"c":"ax","w":2},
+{"t":"circle","p":[260,60,5],"c":"ax"},{"t":"circle","p":[260,240,5],"c":"ax"},
+{"t":"text","p":[260,40],"s":"A","c":"ax","size":15,"i":true},{"t":"text","p":[260,268],"s":"B","c":"ax","size":15,"i":true},
+{"t":"arrow","p":[195,80,240,80],"c":"force3","w":2,"s":"I","sub":"1","off":[-22,22]},
+{"t":"arrow","p":[325,80,280,80],"c":"force3","w":2,"s":"I","sub":"2","off":[22,22]},
+{"t":"arrow","p":[290,195,290,235],"c":"force3","w":2,"s":"I","sub":"3","off":[18,-10]}
+]}
+---
+Circuito a due maglie: $\mathcal E_1=12\un{V}$, $\mathcal E_2=6{,}0\un{V}$, $R_1=4{,}0\un{\Omega}$, $R_2=2{,}0\un{\Omega}$, $R_3=6{,}0\un{\Omega}$. Le frecce indicano i versi scelti per le correnti; il segno delle soluzioni dice se il verso reale coincide.
+:::
+
 ## Due batterie in parallelo {#esempio}
 
 Ignacio propone a Pietro un caso reale. Due gruppi di batterie, uno appena caricato con $\mathcal{E}_1 = 50$ V e uno meno carico con $\mathcal{E}_2 = 48$ V, entrambi con resistenza interna di 0,5 Ω, sono collegati in parallelo a un carico di 10 Ω. Si prende come zero il polo negativo comune e si chiama $V$ il potenziale del polo positivo. Le correnti uscenti dalle batterie e quella nel carico valgono

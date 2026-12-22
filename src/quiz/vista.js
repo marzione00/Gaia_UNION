@@ -4,6 +4,7 @@
 import { wrapLines } from './testo.js';
 import { PROMPT, trascorso, current, num } from './terminale.js';
 import { scopeLabel } from './simulazione.js';
+import { dipingi } from './figura.js';
 import { stati, conta, griglia, comando, LEGENDA } from './mappa.js';
 
 /** Two monospaced sizes: the small one fits a telephone, the large one is what a wide screen reads. */
@@ -23,8 +24,9 @@ export const VELOCITA = 1400;
 
 /** Una riga del buffer spezzata nelle righe della griglia, ciascuna con i segni della sua riga. */
 function spezza(l, cols, rows) {
+    if (l.figura) return; // la figura si vede nel suo riquadro; la descrizione resta nel registro per chi la ascolta
     const pezzi = wrapLines(l.text, Math.max(8, cols));
-    pezzi.forEach((t, i) => rows.push({ text: t, tone: l.tone, answer: l.answer, question: l.question, head: l.head, esito: l.esito, first: i === 0 }));
+    pezzi.forEach((t, i) => rows.push({ text: t, tone: l.tone, studia: l.studia, elenco: l.elenco, answer: l.answer, question: l.question, head: l.head, esito: l.esito, first: i === 0 }));
 }
 // 2.5.0: il registro tiene una sessione intera, migliaia di righe; la console le spezza una volta sola e a ogni
 // fotogramma aggiunge soltanto quelle arrivate dopo.
@@ -105,9 +107,9 @@ export function keys(t, stretto = false) {
     const mappa = stretto && t.run ? [['MAPPA', 'MAPPA']] : [];
     const avanzati = [t.avanzati ? 'SOLO BASE' : 'AVANZATI', 'AVANZATI'];
     // 2.5.0: a prova consegnata vengono prima la correzione completa e il referto in PDF.
-    if (t.run?.ended && t.report) return [['NUOVA PROVA', 'SCEGLI'], ['CORREZIONE', 'CORREZIONE'], ['PDF', 'PDF'], ['RIPASSA', 'REVIEW'], ...mappa, ['ESITO', 'LAST'], avanzati, ['AIUTO', 'HELP']];
+    if (t.run?.ended && t.report) return [['NUOVA PROVA', 'SCEGLI'], ['CORREZIONE', 'CORREZIONE'], ['PDF', 'PDF'], ['RIPASSA', 'REVIEW'], ['RECUPERO', 'RECUPERO'], ...mappa, ['ESITO', 'LAST'], avanzati, ['AIUTO', 'HELP']];
     // 2.3.0: il primo pulsante apre la scelta, dove si prende una disciplina e dentro di essa le unità.
-    if (!t.run || t.run.ended) return [['SCEGLI LA PROVA', 'SCEGLI'], avanzati, ['AIUTO', 'HELP']];
+    if (!t.run || t.run.ended) return [['SCEGLI LA PROVA', 'SCEGLI'], ['PADRONANZA', 'PADRONANZA'], ['RECUPERO', 'RECUPERO'], avanzati, ['AIUTO', 'HELP']];
     return [['A', 'A'], ['B', 'B'], ['C', 'C'], ['D', 'D'], ['E', 'E'], ['SALTA', 'SKIP'], ['INDIETRO', 'BACK'], ...mappa, ['CONSEGNA', 'STOP']];
 }
 
@@ -197,7 +199,7 @@ export function paint(R, C, color, rect, t, { input = '', caret = true, scroll =
     }
 
     // Le righe: quelle scritte prima del quesito in corso restano in secondo piano.
-    const scelte = [];
+    const scelte = [], legami = [];
     // La scrittura a macchina: dalla riga `svela.righe` in poi il testo compare al ritmo di VELOCITA caratteri
     // al secondo, e la console dice quando ha finito (2.2.0).
     let budget = svela ? Math.max(0, (now - svela.da) / 1000 * VELOCITA) : Infinity;
@@ -219,6 +221,7 @@ export function paint(R, C, color, rect, t, { input = '', caret = true, scroll =
             return;
         }
         R.text(r.text, x0, y, style, dietro ? velato(tinta) : tinta);
+        if (r.studia) legami.push({ n: r.studia, elenco: r.elenco, x: x0 - 4, y: y - 2, w: rect.w - pad * 2 - gutter - fascia, h: riga, riga: indice });
         if (!r.answer) return;
         const ultima = scelte.at(-1);
         if (ultima && ultima.answer === r.answer && ultima.question === r.question && Math.abs(ultima.y + ultima.h - (y - 3)) < 2) { ultima.h += riga; return; }
@@ -241,16 +244,6 @@ export function paint(R, C, color, rect, t, { input = '', caret = true, scroll =
         R.roundRect(tx - 1, cima, 6, alto, 3, sc ? C.cyan : color('#8ab8ff', .45));
         guida = { x: tx - 8, y: ty0, w: 20, h: th, cima, alto, maxScroll: ms, height, righe: rows.length };
     }
-    // Lontano dal fondo una pastiglia riporta alle ultime righe.
-    let fondo = null;
-    if (sc > 0) {
-        const pos = posizione(rows.length, height, sc), etichetta = `↓ ultime righe · ${pos.sotto} sotto`;
-        const fw = (etichetta.length + 2) * ch, fx = rect.x + rect.w - pad - fascia - fw, fy = y0 + height * riga - riga - 6;
-        R.roundRect(fx, fy, fw, riga + 4, (riga + 4) / 2, color('#0c2a3d', .96), C.cyan, 1);
-        R.text(etichetta, fx + ch, fy + 2, style, C.cyan);
-        fondo = { x: fx, y: fy, w: fw, h: riga + 4 };
-    }
-
     // Il prompt, in basso, con il cursore che lampeggia, sopra la barra di stato.
     const by = rect.y + rect.h - pad / 2 - stato + 4;
     const py = by - riga - 6;
@@ -261,6 +254,17 @@ export function paint(R, C, color, rect, t, { input = '', caret = true, scroll =
     R.text(scritto, x1, py, style, C.pale);
     // Il cursore è un rettangolo disegnato, così nessun carattere deve esistere nell'atlante per rappresentarlo.
     if (caret) R.roundRect(x1 + scritto.length * ch + 1, py + 2, Math.max(2, ch * .62), riga * .76, 1, C.lime);
+
+    // Lontano dal fondo una pastiglia riporta alle ultime righe; dove le righe sono poche sta accanto al prompt,
+    // per non coprire il testo (2.7.0).
+    let fondo = null;
+    if (sc > 0) {
+        const pos = posizione(rows.length, height, sc), etichetta = `↓ ultime righe · ${pos.sotto} sotto`;
+        const fw = (etichetta.length + 2) * ch, fx = rect.x + rect.w - pad - fascia - fw, fy = height < 10 ? py - 2 : y0 + height * riga - riga - 6;
+        R.roundRect(fx, fy, fw, riga + 4, (riga + 4) / 2, color('#0c2a3d', .96), C.cyan, 1);
+        R.text(etichetta, fx + ch, fy + 2, style, C.cyan);
+        fondo = { x: fx, y: fy, w: fw, h: riga + 4 };
+    }
 
     // La barra di stato, come in un multiplexer: marchio e finestra in negativo, poi ambito, posizione e ora.
     const b = barra(t, { totale: rows.length, altezza: height, scroll: sc, ora, cols: Math.floor((rect.w - pad) / ch) });
@@ -293,13 +297,26 @@ export function paint(R, C, color, rect, t, { input = '', caret = true, scroll =
             if (apre > 0) R.roundRect(rect.x, centro - aperta, rect.w, aperta * 2, 0, color('#c9ffe6', .22 * (1 - apre)));
         }
     }
-    return { cols, height, rows: rows.length, maxScroll: ms, scelte, style, riga, testa, finito, guida, fondo, prompt: { y: py, h: riga } };
+    // 2.7.0: di quanto risalire perché un quesito più lungo dello schermo si legga dall'inizio. Vale quando il quesito è
+    // l'ultima cosa scritta: la risposta a un comando resta in fondo, dove la si aspetta.
+    const inizio = q && rows.at(-1)?.question === q.id ? rows.findLastIndex(r => r.head && r.first && r.question === q.id) : -1;
+    const capo = inizio < 0 ? 0 : Math.max(0, rows.length - inizio - height);
+    return { cols, height, capo, rows: rows.length, maxScroll: ms, scelte, legami, style, riga, testa, finito, guida, fondo, prompt: { y: py, h: riga } };
 }
 
 const TINTA = {
     corrente: ['#0f3048', 'cyan', 'pale'], data: ['#24597a', null, 'pale'], saltata: ['#2c200b', 'amber', 'amber'], nuova: ['#0b1626', 'dim', 'dim'],
     esatta: ['#1f7a4e', 'lime', 'pale'], errata: ['#8a2a22', 'red', 'pale'], omessa: ['#5a4310', 'amber', 'pale']
 };
+
+/** Il riquadro con la figura del quesito (2.7.0). */
+export function paintFigura(R, C, color, rect, spec) {
+    R.roundRect(rect.x, rect.y, rect.w, rect.h, 12, color('#030c12', 1), color('#8ab8ff', .4), 1);
+    // Dove lo spazio manca, sul telefono, il titolo del riquadro lascia il posto al disegno.
+    const testa = rect.h >= 170 ? 30 : 8;
+    if (testa > 8) R.text('FIGURA', rect.x + 14, rect.y + 7, MONO, C.cyan);
+    dipingi(R, color, spec, { x: rect.x + 10, y: rect.y + testa, w: rect.w - 20, h: rect.h - testa - 8 });
+}
 
 /**
  * La mappa della prova (2.5.0), accanto al registro o sopra di esso sul telefono: il cronometro, una barra fatta di

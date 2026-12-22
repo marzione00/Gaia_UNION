@@ -92,7 +92,15 @@ function conceptGroups(bank, rnd, avanzati = false) {
  * so a short test still touches the breadth of the programme. A template never appears twice in the same
  * simulation, and the difficulty least represented so far breaks the ties.
  */
-export function compose(banks, { scope = 'tutto', length = null, seed = 1, avanzati = false } = {}) {
+export function compose(banks, { scope = 'tutto', length = null, seed = 1, avanzati = false, modelli = null } = {}) {
+    // 2.7.0: una prova di ripasso nomina i suoi modelli, uno per uno, e il seme ne sorteggia l'ordine e i numeri.
+    if (modelli) {
+        const casa = new Map();
+        for (const b of banks) for (const t of b.templates) casa.set(t.id, { bank: b, template: t });
+        const presi = modelli.map(id => casa.get(id)).filter(Boolean);
+        if (!presi.length) throw Error('Nessun modello da ripassare');
+        return pronta(shuffled(presi, random(seedOf(String(scope), seed))), scope, seed, avanzati);
+    }
     const chosen = banksOf(banks, scope, avanzati);
     if (!chosen.length) throw Error(`Ambito sconosciuto: ${scope}`);
     const rnd = random(seedOf(String(scope) + (avanzati ? '+avanzati' : ''), seed));
@@ -123,6 +131,10 @@ export function compose(banks, { scope = 'tutto', length = null, seed = 1, avanz
             if (giro > want) break;
         }
     }
+    return pronta(picked, scope, seed, avanzati);
+}
+/** I quesiti concreti dei modelli scelti, con l'unità, la disciplina e i concetti di ciascuno. */
+function pronta(picked, scope, seed, avanzati) {
     const questions = picked.map(({ bank, template }, i) => ({
         ...drawQuestion(template, seed * 997 + i + 1),
         unita: bank.unit, disciplina: bank.discipline, concetti: template.concepts || []
@@ -143,8 +155,9 @@ export function score(questions, answers = {}) {
         const right = given === q.correctOptionId;
         if (!given) unanswered++; else if (right) correct++; else wrong++;
         for (const c of q.concetti || []) {
-            const e = byConcept.get(c) || { correct: 0, total: 0 };
-            e.total++; if (right) e.correct++; byConcept.set(c, e);
+            // Due unità possono dichiarare un concetto con lo stesso nome: il conto resta separato (2.7.0).
+            const k = `${q.unita || ''}|${c}`, e = byConcept.get(k) || { concetto: c, unita: q.unita || null, correct: 0, total: 0 };
+            e.total++; if (right) e.correct++; byConcept.set(k, e);
         }
         const d = byDifficulty[q.difficulty];
         if (d) { d.total++; if (right) d.correct++; }
@@ -154,7 +167,7 @@ export function score(questions, answers = {}) {
     return {
         correct, wrong, unanswered, total, raw,
         centesimi: total ? Math.round(1000 * Math.max(0, raw) / total) / 10 : 0,
-        concetti: [...byConcept.entries()].map(([concetto, v]) => ({ concetto, ...v })).sort((a, b) => a.correct / a.total - b.correct / b.total || a.concetto.localeCompare(b.concetto)),
+        concetti: [...byConcept.values()].sort((a, b) => a.correct / a.total - b.correct / b.total || a.concetto.localeCompare(b.concetto)),
         difficolta: DIFFICULTIES.map(d => ({ livello: d, ...byDifficulty[d] })).filter(d => d.total)
     };
 }

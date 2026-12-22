@@ -40,6 +40,11 @@ jobs:
           python -m playwright install --with-deps chromium
       - name: Real WebGL atlas interactions
         run: xvfb-run -a python tools/qa_atlas_browser.py --root dist
+      - name: Light edition and teacher page
+        run: |
+          python -m http.server 8137 -d dist &
+          sleep 2
+          python tools/qa_leggera_browser.py
       - name: Save browser report and screenshots
         if: always()
         uses: actions/upload-artifact@v7
@@ -47,6 +52,29 @@ jobs:
           name: atlas-browser-report
           path: qa-atlas/browser
           retention-days: 7
+  # WebKit is the engine of Safari. A failure here is reported and leaves the deployment alone: the package comes from
+  # the Ubuntu archive and may change under the tests.
+  webkit:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - run: npm run build
+      - name: Install WebKitGTK and its driver
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends webkit2gtk-driver xvfb
+          python -m pip install selenium==4.55.0
+      - name: Light edition, teacher page and console on WebKit
+        run: |
+          python -m http.server 8137 -d dist &
+          sleep 2
+          xvfb-run -a python tools/qa_webkit.py
   deploy:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     needs: [build, browser]
@@ -75,7 +103,7 @@ jobs:
           SITE_URL: ${{ steps.deployment.outputs.page_url }}
         run: |
           set -euo pipefail
-          for path in build-info.json src/navigation/atlas-model.js src/navigation/atlas-scene.js src/navigation/atlas-ui.js src/navigation/text.js index.html src/app.js src/education/curriculum-loader.js src/education/resource-loader.js src/scene/worker.js content/catalogue.json content/curriculum/index.json content/curriculum/bundle.json content/curriculum/sources.json content/curriculum/paths.json content/curriculum/math-c01.json content/curriculum/physics-01.json content/curriculum/chemistry-01.json content/curriculum/biology-01.json assets/glyph-atlas.png assets/scenes/manifest.json LICENSE LICENSE.md THIRD_PARTY_NOTICES.md; do
+          for path in build-info.json src/navigation/atlas-model.js src/navigation/atlas-scene.js src/navigation/atlas-ui.js src/navigation/text.js index.html src/app.js src/education/curriculum-loader.js src/education/resource-loader.js src/scene/worker.js content/catalogue.json leggera.html src/leggera/pagina.js content/curriculum/index.json content/curriculum/bundle.json content/curriculum/sources.json content/curriculum/paths.json content/curriculum/math-c01.json content/curriculum/physics-01.json content/curriculum/chemistry-01.json content/curriculum/biology-01.json assets/glyph-atlas.png assets/scenes/manifest.json LICENSE LICENSE.md THIRD_PARTY_NOTICES.md; do
             curl --fail --silent --show-error --retry 6 --retry-all-errors --retry-delay 10 \
               "${SITE_URL%/}/$path" --output /dev/null
           done

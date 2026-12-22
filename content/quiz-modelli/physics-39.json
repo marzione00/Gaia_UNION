@@ -903,6 +903,240 @@
      "why": "Il prodotto vale senza fattori."
     }
    ]
+  },
+  {
+   "id": "ag-p39-legame",
+   "topic": "fondere o spezzare",
+   "concepts": [
+    "fissione e reazione a catena",
+    "fusione controllata e criterio di Lawson"
+   ],
+   "difficulty": "base",
+   "seconds": 60,
+   "vars": [
+    {
+     "name": "e",
+     "from": 1,
+     "to": 40
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "La curva mostra l'energia di legame per nucleone: il massimo sta vicino al ferro. Un reattore da \\({{e}}\\ \\mathrm{GW}\\) può ricavare energia:",
+   "explanation": "Si libera energia ogni volta che i nucleoni finiscono in nuclei più legati, cioè verso il massimo della curva: fondendo nuclei leggeri o spezzando nuclei pesanti.",
+   "figura": {
+    "w": 320,
+    "h": 200,
+    "alt": "Curva dell’energia di legame per nucleone: sale ripida per i nuclei leggeri, ha il massimo vicino al ferro e scende piano.",
+    "items": [
+     {
+      "t": "axes",
+      "o": [
+       40,
+       165
+      ],
+      "x": [
+       255,
+       "numero di massa"
+      ],
+      "y": [
+       145,
+       "legame"
+      ],
+      "sx": 1,
+      "sy": 1,
+      "xt": [],
+      "yt": []
+     },
+     {
+      "t": "curva",
+      "o": [
+       40,
+       165
+      ],
+      "sx": 1,
+      "sy": 1,
+      "f": "122*(1-exp(-u/11))-u*0.12",
+      "da": 1,
+      "a": 240,
+      "c": "force2"
+     },
+     {
+      "t": "circle",
+      "p": [
+       83,
+       50,
+       4
+      ],
+      "s": "",
+      "c": "force4"
+     },
+     {
+      "t": "text",
+      "p": [
+       88,
+       38
+      ],
+      "s": "ferro",
+      "size": 13
+     }
+    ]
+   },
+   "choices": [
+    {
+     "text": "fondendo nuclei leggeri o spezzando nuclei pesanti",
+     "correct": true
+    },
+    {
+     "text": "fondendo nuclei di ferro",
+     "why": "Il ferro sta al massimo: la sua fusione assorbe energia."
+    },
+    {
+     "text": "spezzando nuclei di elio",
+     "why": "L'elio è molto legato rispetto ai frammenti più leggeri."
+    },
+    {
+     "text": "soltanto spezzando nuclei",
+     "why": "Anche la fusione di nuclei leggeri porta verso il massimo."
+    },
+    {
+     "text": "trasformando qualunque nucleo in uno più leggero",
+     "why": "Per i nuclei leggeri conviene la fusione."
+    }
+   ]
+  },
+  {
+   "id": "ag-p39-caldo",
+   "topic": "perché servono milioni di gradi",
+   "concepts": [
+    "barriera coulombiana ed effetto tunnel",
+    "picco di Gamow"
+   ],
+   "difficulty": "media",
+   "seconds": 75,
+   "vars": [
+    {
+     "name": "t",
+     "from": 10,
+     "to": 160,
+     "step": 5
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Nel plasma di un reattore a \\({{t}}\\) milioni di gradi due nuclei possono fondersi. A che cosa serve una temperatura così alta?",
+   "explanation": "I nuclei, tutti positivi, si respingono. L'agitazione termica li porta abbastanza vicini perché l'effetto tunnel attraversi la barriera residua, e la forza nucleare li leghi.",
+   "choices": [
+    {
+     "text": "ad avvicinare nuclei che si respingono elettricamente",
+     "correct": true
+    },
+    {
+     "text": "a sciogliere il guscio solido dei nuclei",
+     "why": "I nuclei mancano di un guscio solido."
+    },
+    {
+     "text": "a creare la massa che diventa energia",
+     "why": "L'energia viene dalla differenza di massa fra reagenti e prodotti."
+    },
+    {
+     "text": "a rendere neutri i nuclei",
+     "why": "I nuclei conservano la loro carica."
+    },
+    {
+     "text": "ad aumentare la gravità del plasma",
+     "why": "Nel reattore il confinamento è magnetico o inerziale."
+    }
+   ]
+  },
+  {
+   "id": "ag-p39-vita",
+   "topic": "grandi stelle, vita breve",
+   "concepts": [
+    "massa, luminosità e durata delle stelle"
+   ],
+   "difficulty": "base",
+   "seconds": 60,
+   "vars": [
+    {
+     "name": "m",
+     "from": 5,
+     "to": 40
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Una stella di \\({{m}}\\) masse solari ha molto più combustibile del Sole, eppure vive molto meno. Perché?",
+   "explanation": "La luminosità cresce circa come la massa alla potenza 3,5: il combustibile aumenta di \\({{m}}\\) volte, il consumo molto di più. La durata è il loro rapporto.",
+   "choices": [
+    {
+     "text": "la luminosità cresce molto più in fretta della massa",
+     "correct": true
+    },
+    {
+     "text": "le stelle grandi sono fatte di elementi più pesanti",
+     "why": "La composizione iniziale è simile."
+    },
+    {
+     "text": "le stelle grandi perdono subito il combustibile nello spazio",
+     "why": "Il combustibile si consuma soprattutto per fusione."
+    },
+    {
+     "text": "le stelle grandi sono più fredde e bruciano male",
+     "why": "Sono più calde, e fondono più in fretta."
+    },
+    {
+     "text": "la gravità spegne presto la fusione",
+     "why": "Una gravità maggiore comprime e scalda il centro."
+    }
+   ]
+  },
+  {
+   "id": "ag-p39-neut",
+   "topic": "messaggeri dal centro del Sole",
+   "concepts": [
+    "neutrini solari e oscillazioni"
+   ],
+   "difficulty": "media",
+   "seconds": 75,
+   "vars": [
+    {
+     "name": "n",
+     "from": 10,
+     "to": 400,
+     "step": 10
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un rivelatore registra \\({{n}}\\) neutrini solari al giorno. Che cosa raccontano che la luce tace?",
+   "explanation": "I neutrini attraversano il Sole quasi indisturbati e arrivano in otto minuti dal nocciolo: mostrano la fusione di adesso. La luce impiega migliaia di anni per diffondersi fino alla superficie.",
+   "choices": [
+    {
+     "text": "che cosa accade adesso nel nocciolo",
+     "correct": true
+    },
+    {
+     "text": "la temperatura della superficie",
+     "why": "La superficie si studia con la luce."
+    },
+    {
+     "text": "la composizione delle macchie solari",
+     "why": "Le macchie si studiano con gli spettri della luce."
+    },
+    {
+     "text": "che cosa accadeva nel nocciolo miliardi di anni fa",
+     "why": "I neutrini arrivano in circa otto minuti."
+    },
+    {
+     "text": "la distanza del Sole",
+     "why": "La distanza si misura con altri metodi."
+    }
+   ]
   }
  ]
 }

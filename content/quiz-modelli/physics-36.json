@@ -962,6 +962,289 @@
      "why": "Il prodotto vale senza fattori."
     }
    ]
+  },
+  {
+   "id": "ag-p36-luce",
+   "topic": "la luce di un'astronave",
+   "concepts": [
+    "postulati della relatività",
+    "composizione delle velocità"
+   ],
+   "difficulty": "base",
+   "seconds": 60,
+   "vars": [
+    {
+     "name": "v",
+     "from": 10,
+     "to": 90,
+     "step": 2
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un'astronave si avvicina al \\({{v}}\\)% della velocità della luce e accende i fari. A quale velocità misuriamo la sua luce?",
+   "explanation": "Secondo il postulato di Einstein la velocità della luce nel vuoto è la stessa per ogni osservatore inerziale, qualunque sia il moto della sorgente. Cambiano la frequenza e l'energia.",
+   "choices": [
+    {
+     "text": "alla velocità \\(c\\)",
+     "correct": true
+    },
+    {
+     "text": "a \\(c\\) più la velocità dell'astronave",
+     "why": "La somma delle velocità vale soltanto lontano da \\(c\\)."
+    },
+    {
+     "text": "a \\(c\\) meno la velocità dell'astronave",
+     "why": "La velocità della luce è la stessa per ogni osservatore."
+    },
+    {
+     "text": "dipende dal colore della luce",
+     "why": "Nel vuoto tutti i colori viaggiano a \\(c\\)."
+    },
+    {
+     "text": "a due volte \\(c\\)",
+     "why": "Nessun segnale supera la velocità \\(c\\) nel vuoto."
+    }
+   ]
+  },
+  {
+   "id": "ag-p36-muoni",
+   "topic": "muoni che arrivano al suolo",
+   "concepts": [
+    "dilatazione dei tempi",
+    "contrazione delle lunghezze"
+   ],
+   "difficulty": "media",
+   "seconds": 75,
+   "vars": [
+    {
+     "name": "h",
+     "from": 8,
+     "to": 20,
+     "step": 0.5
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "I muoni prodotti a \\({{h|1}}\\ \\mathrm{km}\\) di quota vivono in media due microsecondi, sufficienti per circa 600 m. Eppure molti arrivano al suolo. Come si spiega, visto da terra?",
+   "explanation": "Da terra l'orologio dei muoni, quasi veloci come la luce, va a rilento, e la loro vita si allunga. Visto dai muoni, è l'atmosfera a essere contratta: le due descrizioni concordano.",
+   "choices": [
+    {
+     "text": "il tempo dei muoni scorre più lento",
+     "correct": true
+    },
+    {
+     "text": "i muoni superano la velocità della luce",
+     "why": "Nessuna particella la supera."
+    },
+    {
+     "text": "i muoni si formano anche vicino al suolo",
+     "why": "La maggior parte nasce in alta quota."
+    },
+    {
+     "text": "l'atmosfera li rigenera",
+     "why": "La spiegazione è la dilatazione dei tempi, verificata negli acceleratori."
+    },
+    {
+     "text": "la gravità li accelera durante la caduta",
+     "why": "In quel tempo la gravità ha un effetto trascurabile."
+    }
+   ]
+  },
+  {
+   "id": "ag-p36-simul",
+   "topic": "due fulmini",
+   "concepts": [
+    "relatività della simultaneità"
+   ],
+   "difficulty": "media",
+   "seconds": 75,
+   "vars": [
+    {
+     "name": "l",
+     "from": 100,
+     "to": 1000,
+     "step": 25
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Due fulmini colpiscono le estremità di un treno lungo \\({{l}}\\ \\mathrm{m}\\), simultanei per chi sta a terra. Per chi viaggia al centro del treno:",
+   "explanation": "Il viaggiatore va incontro alla luce che viene dalla testa e la riceve prima. Poiché anche per lui le due luci viaggiano a \\(c\\) da distanze uguali, conclude che il fulmine in testa è caduto prima.",
+   "figura": {
+    "w": 320,
+    "h": 170,
+    "alt": "Un treno in moto verso destra con il viaggiatore al centro, un osservatore a terra e un fulmine a ciascuna estremità.",
+    "items": [
+     {
+      "t": "ground",
+      "p": [
+       10,
+       125,
+       310
+      ]
+     },
+     {
+      "t": "rect",
+      "p": [
+       60,
+       70,
+       200,
+       45
+      ],
+      "s": "",
+      "c": "body"
+     },
+     {
+      "t": "arrow",
+      "p": [
+       262,
+       92,
+       302,
+       92
+      ],
+      "s": "v",
+      "c": "force2",
+      "dy": -14,
+      "dx": -12
+     },
+     {
+      "t": "circle",
+      "p": [
+       160,
+       92,
+       6
+      ],
+      "s": "",
+      "c": "force"
+     },
+     {
+      "t": "circle",
+      "p": [
+       160,
+       150,
+       6
+      ],
+      "s": "",
+      "c": "force3"
+     },
+     {
+      "t": "poly",
+      "pts": [
+       [
+        60,
+        15
+       ],
+       [
+        52,
+        38
+       ],
+       [
+        64,
+        38
+       ],
+       [
+        58,
+        66
+       ]
+      ],
+      "c": "force4",
+      "w": 2.4
+     },
+     {
+      "t": "poly",
+      "pts": [
+       [
+        260,
+        15
+       ],
+       [
+        252,
+        38
+       ],
+       [
+        264,
+        38
+       ],
+       [
+        258,
+        66
+       ]
+      ],
+      "c": "force4",
+      "w": 2.4
+     }
+    ]
+   },
+   "choices": [
+    {
+     "text": "il fulmine in testa è caduto prima",
+     "correct": true
+    },
+    {
+     "text": "sono simultanei anche per lui",
+     "why": "Eventi simultanei in un riferimento, in luoghi diversi, sono in generale separati in un altro."
+    },
+    {
+     "text": "il fulmine in coda è caduto prima",
+     "why": "Il viaggiatore va incontro alla luce che viene dalla testa."
+    },
+    {
+     "text": "è impossibile stabilire un ordine",
+     "why": "Ogni osservatore assegna un ordine, valido nel suo riferimento."
+    },
+    {
+     "text": "dipende dal colore dei fulmini",
+     "why": "L'ordine dipende dal moto del riferimento."
+    }
+   ]
+  },
+  {
+   "id": "ag-p36-veloc",
+   "topic": "perché c è un limite",
+   "concepts": [
+    "quantità di moto ed energia relativistiche"
+   ],
+   "difficulty": "media",
+   "seconds": 75,
+   "vars": [
+    {
+     "name": "p",
+     "from": 90,
+     "to": 99,
+     "step": 0.25
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un protone viaggia al \\({{p|2}}\\)% della velocità della luce e si raddoppia la sua energia. La sua velocità:",
+   "explanation": "Vicino a \\(c\\) l'energia in più accresce la quantità di moto e quasi per nulla la velocità, che si avvicina a \\(c\\) senza raggiungerla. Per raggiungerla servirebbe un'energia infinita.",
+   "choices": [
+    {
+     "text": "cresce di poco e resta minore di \\(c\\)",
+     "correct": true
+    },
+    {
+     "text": "raddoppia",
+     "why": "Supererebbe la velocità della luce."
+    },
+    {
+     "text": "cresce di \\(\\sqrt2\\) volte",
+     "why": "Quella è la regola classica, valida a basse velocità."
+    },
+    {
+     "text": "raggiunge \\(c\\)",
+     "why": "Per una particella con massa servirebbe un'energia infinita."
+    },
+    {
+     "text": "resta identica",
+     "why": "Un piccolo aumento c'è sempre."
+    }
+   ]
   }
  ]
 }

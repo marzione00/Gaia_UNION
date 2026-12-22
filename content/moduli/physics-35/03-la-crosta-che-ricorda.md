@@ -24,6 +24,12 @@ Scendendo ancora di temperatura la magnetizzazione si blocca. Per invertire un d
 
 I sedimenti registrano il campo in un altro modo. I granelli magnetici che si depositano lentamente nell'acqua ferma di un lago si orientano come piccoli aghi di bussola prima di essere sepolti, e lo strato conserva una magnetizzazione più debole ma della stessa natura.
 
+::: figura libro-temperature
+{"w":760,"h":285,"items":[{"t":"axes","o":[90,250],"x":[660,""],"y":[225,"temperatura di Curie, K"],"sx":1,"sy":0.15,"xt":[],"yt":[[0,"0"],[500,"500"],[1000,"1000"]]},{"t":"rect","p":[140,206.1,52,43.9],"c":"force2","r":3},{"t":"text","p":[166,268],"s":"gadolinio","c":"ax","size":10},{"t":"text","p":[166,200.1],"s":"293","c":"ax","size":10},{"t":"rect","p":[235,155.9,52,94.1],"c":"force2","r":3},{"t":"text","p":[261,268],"s":"nichel","c":"ax","size":10},{"t":"text","p":[261,149.9],"s":"627","c":"ax","size":10},{"t":"rect","p":[330,122.1,52,127.9],"c":"force","r":3},{"t":"text","p":[356,268],"s":"magnetite","c":"ax","size":10},{"t":"text","p":[356,116.1],"s":"853","c":"ax","size":10},{"t":"rect","p":[425,107.8,52,142.2],"c":"force","r":3},{"t":"text","p":[451,268],"s":"ematite","c":"ax","size":10},{"t":"text","p":[451,101.8],"s":"948","c":"ax","size":10},{"t":"rect","p":[520,93.6,52,156.4],"c":"force2","r":3},{"t":"text","p":[546,268],"s":"ferro","c":"ax","size":10},{"t":"text","p":[546,87.6],"s":"1043","c":"ax","size":10},{"t":"rect","p":[615,41.8,52,208.2],"c":"force2","r":3},{"t":"text","p":[641,268],"s":"cobalto","c":"ax","size":10},{"t":"text","p":[641,35.8],"s":"1388","c":"ax","size":10},{"t":"line","p":[100,206.1,740,206.1],"c":"muted","w":1.2,"dash":true},{"t":"text","p":[742,200.1],"s":"ambiente","c":"muted","size":10,"a":"end"}]}
+---
+Temperature di Curie di alcuni materiali ferromagnetici e ferrimagnetici, in kelvin. La linea tratteggiata indica la temperatura ambiente, circa $293$ K. La magnetite e l'ematite, i minerali che registrano il campo nelle rocce, perdono la magnetizzazione sopra circa $850$ e $950$ K.
+:::
+
 ## Lo strato che può ricordare {#spessore}
 
 La temperatura di Curie fissa anche una profondità. Scendendo nella crosta la temperatura cresce; dove supera la temperatura di Curie dei minerali magnetici, la roccia perde la magnetizzazione spontanea e risponde ai campi soltanto in modo debole e paramagnetico. Soltanto lo strato più superficiale può quindi conservare un magnetismo fossile.

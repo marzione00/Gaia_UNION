@@ -41,6 +41,22 @@ Per applicare il secondo principio a un corpo bisogna conoscere tutte le forze c
 
 Nel caso del rover sul piazzale, il diagramma contiene quattro forze. Il peso, $m\vec g$, verticale verso il basso, esercitato dal pianeta. La reazione del suolo, perpendicolare al suolo, verso l'alto, chiamata forza normale. La tensione del cavo, orizzontale, nel verso dell'argano. La resistenza al rotolamento, orizzontale, contraria al moto, dovuta alla deformazione degli pneumatici e del suolo. Con l'asse $x$ orizzontale verso l'argano e l'asse $y$ verticale, il secondo principio si scrive componente per componente. In verticale l'accelerazione è nulla, e la normale equilibra il peso. In orizzontale la tensione meno la resistenza dà la massa per l'accelerazione.
 
+::: figura libro-corpo-libero
+{"w":560,"h":330,"items":[
+{"t":"rect","p":[200,150,120,70],"c":"body","s":"blocco"},
+{"t":"arrow","p":[260,150,260,70],"c":"force2","s":"N","off":[16,6]},
+{"t":"arrow","p":[260,220,260,305],"c":"force4","s":"P","off":[18,-6]},
+{"t":"arrow","p":[320,185,423.9,125],"c":"force","s":"T","off":[12,-4]},
+{"t":"line","p":[320,185,423.9,185],"c":"force","dash":true,"w":1.4},{"t":"line","p":[423.9,185,423.9,125],"c":"force","dash":true,"w":1.4},
+{"t":"text","p":[380,204],"s":"T","sub":"x","c":"force","v":true,"size":14},{"t":"text","p":[440,160],"s":"T","sub":"y","c":"force","v":true,"size":14},
+{"t":"arc","p":[320,185],"r":42,"a":[0,30],"s":"θ","c":"muted"},
+{"t":"arrow","p":[60,300,120,300],"c":"muted","w":1.4,"head":8},{"t":"text","p":[128,305],"s":"x","c":"muted","size":13,"a":"start"},
+{"t":"arrow","p":[60,300,60,240],"c":"muted","w":1.4,"head":8},{"t":"text","p":[60,230],"s":"y","c":"muted","size":13}
+]}
+---
+Diagramma di corpo libero di un blocco tirato da una fune inclinata di un angolo $\theta$ su un pavimento liscio: peso $\vect P$, reazione normale $\vect N$ e tensione $\vect T$, scomposta nelle componenti $T_x=T\cos\theta$ e $T_y=T\sin\theta$.
+:::
+
 ## I numeri della prova {#numeri}
 
 Con il rover vuoto, di 800 chilogrammi, l'argano tira con 2000 N. La resistenza al rotolamento sul cemento vale circa il 5 per cento della forza normale: con la gravità del pianeta, circa $0{,}05 \times 800 \times {{g|2}} \approx {{fr|0}}$ N. La forza risultante vale quindi circa $2000 - {{fr|0}}$ N, e l'accelerazione
@@ -64,6 +80,21 @@ L'attrito è il motivo per cui l'esperienza quotidiana sembra contraddire il pri
 ## Peso e bilance {#bilance}
 
 Una bilancia pesapersone misura la forza con cui la persona preme sulla piattaforma, cioè, per il terzo principio, la forza normale che la piattaforma esercita sulla persona. Se la persona è ferma, la normale equilibra il peso, e la bilancia segna il peso. Le bilance comuni sono tarate per mostrare una massa, dividendo la forza misurata per la gravità terrestre standard. Portata su {{pianeta}}, una bilancia tarata sulla Terra mostra per una persona di 70 chilogrammi un valore di circa $70 \times {{g|2}}/9{,}81$, cioè circa 65 chilogrammi: segna correttamente il peso, ma lo traduce in massa con la gravità sbagliata. Le bilance della colonia sono tarate con la gravità del pianeta, e segnano la massa giusta.
+
+::: figura libro-ascensore
+{"w":520,"h":330,"items":[
+{"t":"rect","p":[140,30,240,280],"c":"muted","r":6},
+{"t":"rect","p":[200,255,120,14],"c":"ax","s":""},{"t":"text","p":[260,292],"s":"bilancia","c":"muted","size":12},
+{"t":"rect","p":[225,150,70,105],"c":"body","s":"m"},
+{"t":"arrow","p":[245,150,245,80],"c":"force2","s":"N","off":[-18,6]},
+{"t":"arrow","p":[280,200,280,282],"c":"force4","s":"P","off":[18,-14]},
+{"t":"arrow","p":[440,230,440,140],"c":"force3","s":"a","off":[16,10]},
+{"t":"text","p":[440,260],"s":"accelerazione","c":"muted","size":12},
+{"t":"text","p":[440,276],"s":"della cabina","c":"muted","size":12}
+]}
+---
+Una persona su una bilancia in un ascensore che accelera verso l'alto. Sulla persona agiscono il peso $\vect P$ e la reazione normale $\vect N$ della bilancia; la bilancia indica il modulo di $\vect N$.
+:::
 
 ## Una cassa sul cassone {#cassone}
 

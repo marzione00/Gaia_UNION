@@ -1609,6 +1609,332 @@
      "why": "Le due forze hanno lo stesso modulo, senza raddoppi."
     }
    ]
+  },
+  {
+   "id": "ag-p07-statico",
+   "topic": "una spinta senza effetto",
+   "concepts": [
+    "attrito statico e soglia di scorrimento"
+   ],
+   "difficulty": "base",
+   "seconds": 60,
+   "vars": [
+    {
+     "name": "f",
+     "from": 4,
+     "to": 96,
+     "step": 2
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Una cassa resta ferma mentre la si spinge con \\({{f}}\\ \\mathrm{N}\\); l'attrito statico massimo è 100 N. Quanto vale l'attrito?",
+   "explanation": "L'attrito statico si adatta alla spinta fino al suo massimo. Con la cassa ferma la risultante è nulla, quindi l'attrito vale \\({{f}}\\ \\mathrm{N}\\).",
+   "choices": [
+    {
+     "text": "\\({{f}}\\ \\mathrm{N}\\)",
+     "correct": true
+    },
+    {
+     "text": "100 N, il valore massimo",
+     "why": "Il massimo si raggiunge soltanto un istante prima dello scorrimento."
+    },
+    {
+     "text": "zero, perché la cassa è ferma",
+     "why": "Senza attrito la spinta la farebbe accelerare."
+    },
+    {
+     "text": "\\({{100-f}}\\ \\mathrm{N}\\)",
+     "why": "Quella è la spinta che manca per farla scorrere."
+    },
+    {
+     "text": "poco più di \\({{f}}\\ \\mathrm{N}\\)",
+     "why": "Se superasse la spinta, la cassa si muoverebbe all'indietro."
+    }
+   ]
+  },
+  {
+   "id": "ag-p07-limite",
+   "topic": "cadere a velocità costante",
+   "concepts": [
+    "velocità limite",
+    "resistenza quadratica"
+   ],
+   "difficulty": "base",
+   "seconds": 60,
+   "vars": [
+    {
+     "name": "m",
+     "from": 50,
+     "to": 120,
+     "step": 2
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un paracadutista di \\({{m}}\\ \\mathrm{kg}\\) scende a velocità costante. Che relazione c'è fra la resistenza dell'aria e il peso?",
+   "explanation": "A velocità costante l'accelerazione è nulla, quindi resistenza e peso si equilibrano. La velocità limite è quella a cui la resistenza ha raggiunto il valore del peso.",
+   "figura": {
+    "w": 300,
+    "h": 200,
+    "alt": "Grafico della velocità di caduta: cresce sempre più lentamente e si avvicina a un valore limite.",
+    "items": [
+     {
+      "t": "axes",
+      "o": [
+       40,
+       165
+      ],
+      "x": [
+       235,
+       "t"
+      ],
+      "y": [
+       145,
+       "v"
+      ],
+      "sx": 1,
+      "sy": 1,
+      "xt": [],
+      "yt": []
+     },
+     {
+      "t": "curva",
+      "o": [
+       40,
+       165
+      ],
+      "sx": 1,
+      "sy": 1,
+      "f": "110*(1-exp(-u/45))",
+      "da": 0,
+      "a": 220,
+      "c": "force2"
+     },
+     {
+      "t": "line",
+      "p": [
+       40,
+       55,
+       262,
+       55
+      ],
+      "c": "muted",
+      "dash": true
+     },
+     {
+      "t": "text",
+      "p": [
+       225,
+       46
+      ],
+      "s": "velocità limite",
+      "size": 13
+     }
+    ]
+   },
+   "choices": [
+    {
+     "text": "hanno lo stesso modulo",
+     "correct": true
+    },
+    {
+     "text": "il peso è maggiore, perché il corpo scende",
+     "why": "Se il peso fosse maggiore la velocità crescerebbe ancora."
+    },
+    {
+     "text": "la resistenza è maggiore, perché il corpo rallenta",
+     "why": "La velocità è costante, senza rallentamento."
+    },
+    {
+     "text": "la resistenza è nulla",
+     "why": "Senza resistenza la caduta sarebbe accelerata."
+    },
+    {
+     "text": "il peso si è ridotto durante la caduta",
+     "why": "Il peso resta lo stesso; è cresciuta la resistenza."
+    }
+   ]
+  },
+  {
+   "id": "ag-p07-tipi",
+   "topic": "biglia, scodella e collina",
+   "concepts": [
+    "stabilità dell'equilibrio"
+   ],
+   "difficulty": "base",
+   "seconds": 60,
+   "vars": [
+    {
+     "name": "m",
+     "from": 5,
+     "to": 100,
+     "step": 5
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Una biglia di \\({{m}}\\ \\mathrm{g}\\) sta in equilibrio in cima a una collina liscia, come nel punto A del disegno. Che tipo di equilibrio è?",
+   "explanation": "Spostata di poco, la biglia riceve una forza che la allontana: l'equilibrio è instabile. In fondo a una valle la forza la riporta indietro; su un piano resta dove la si mette.",
+   "figura": {
+    "w": 320,
+    "h": 170,
+    "alt": "Un profilo con una biglia A in cima a una collina, una B in fondo a una valle e una C su un tratto piano.",
+    "items": [
+     {
+      "t": "curva",
+      "o": [
+       20,
+       90
+      ],
+      "sx": 1,
+      "sy": 1,
+      "f": "45*sin(u*pi/80)",
+      "da": 0,
+      "a": 200,
+      "c": "ax",
+      "w": 2.2
+     },
+     {
+      "t": "line",
+      "p": [
+       220,
+       45,
+       300,
+       45
+      ],
+      "c": "ax",
+      "w": 2.2
+     },
+     {
+      "t": "circle",
+      "p": [
+       60,
+       37,
+       8
+      ],
+      "s": "",
+      "c": "force"
+     },
+     {
+      "t": "text",
+      "p": [
+       60,
+       24
+      ],
+      "s": "A",
+      "size": 13
+     },
+     {
+      "t": "circle",
+      "p": [
+       140,
+       127,
+       8
+      ],
+      "s": "",
+      "c": "force2"
+     },
+     {
+      "t": "text",
+      "p": [
+       140,
+       112
+      ],
+      "s": "B",
+      "size": 13
+     },
+     {
+      "t": "circle",
+      "p": [
+       262,
+       37,
+       8
+      ],
+      "s": "",
+      "c": "force3"
+     },
+     {
+      "t": "text",
+      "p": [
+       262,
+       24
+      ],
+      "s": "C",
+      "size": 13
+     }
+    ]
+   },
+   "choices": [
+    {
+     "text": "instabile",
+     "correct": true
+    },
+    {
+     "text": "stabile",
+     "why": "È stabile l'equilibrio in fondo alla valle, dove la forza riporta indietro."
+    },
+    {
+     "text": "indifferente",
+     "why": "È indifferente l'equilibrio su un piano orizzontale."
+    },
+    {
+     "text": "impossibile, perché la biglia rotolerebbe",
+     "why": "Nel punto più alto la risultante è nulla: l'equilibrio esiste."
+    },
+    {
+     "text": "stabile se la biglia è pesante",
+     "why": "La stabilità dipende dalla forma del profilo."
+    }
+   ]
+  },
+  {
+   "id": "ag-p07-curva",
+   "topic": "spinti verso l'esterno",
+   "concepts": [
+    "riferimenti accelerati e forze apparenti",
+    "forza centripeta"
+   ],
+   "difficulty": "media",
+   "seconds": 75,
+   "vars": [
+    {
+     "name": "r",
+     "from": 20,
+     "to": 200,
+     "step": 5
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "In una curva di raggio \\({{r}}\\ \\mathrm{m}\\) il passeggero si sente spinto verso l'esterno. Visto da terra, che cosa accade?",
+   "explanation": "Da terra il passeggero tenderebbe a proseguire dritto, e il sedile lo spinge verso il centro. La spinta verso l'esterno è una forza apparente, che compare soltanto nel riferimento del veicolo.",
+   "choices": [
+    {
+     "text": "il sedile lo spinge verso il centro, e lui tenderebbe a proseguire dritto",
+     "correct": true
+    },
+    {
+     "text": "una forza reale lo spinge verso l'esterno",
+     "why": "Nessun corpo esercita quella forza: è apparente."
+    },
+    {
+     "text": "nessuna forza agisce su di lui",
+     "why": "Senza forze proseguirebbe dritto, fuori dalla curva."
+    },
+    {
+     "text": "la gravità lo spinge di lato",
+     "why": "La gravità è verticale."
+    },
+    {
+     "text": "il suo peso aumenta",
+     "why": "Il peso resta lo stesso; si aggiunge la spinta laterale del sedile."
+    }
+   ]
   }
  ]
 }

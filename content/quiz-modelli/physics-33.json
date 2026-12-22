@@ -971,6 +971,289 @@
      "why": "Il campo cala allontanandosi dal pianeta."
     }
    ]
+  },
+  {
+   "id": "ag-p33-fili",
+   "topic": "due fili paralleli",
+   "concepts": [
+    "forze fra correnti"
+   ],
+   "difficulty": "base",
+   "seconds": 60,
+   "vars": [
+    {
+     "name": "i",
+     "from": 1,
+     "to": 40
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Due fili paralleli portano correnti di \\({{i}}\\ \\mathrm{A}\\) nello stesso verso, come nel disegno. I fili:",
+   "explanation": "Ciascun filo sta nel campo magnetico dell'altro. Con correnti nello stesso verso le forze sono attrattive; con versi opposti repulsive. È il contrario di quanto accade fra cariche dello stesso segno.",
+   "figura": {
+    "w": 240,
+    "h": 200,
+    "alt": "Due fili verticali paralleli con le correnti nello stesso verso.",
+    "items": [
+     {
+      "t": "line",
+      "p": [
+       80,
+       20,
+       80,
+       185
+      ],
+      "c": "ax",
+      "w": 3
+     },
+     {
+      "t": "line",
+      "p": [
+       160,
+       20,
+       160,
+       185
+      ],
+      "c": "ax",
+      "w": 3
+     },
+     {
+      "t": "arrow",
+      "p": [
+       80,
+       130,
+       80,
+       60
+      ],
+      "s": "",
+      "c": "force"
+     },
+     {
+      "t": "arrow",
+      "p": [
+       160,
+       130,
+       160,
+       60
+      ],
+      "s": "",
+      "c": "force"
+     },
+     {
+      "t": "text",
+      "p": [
+       58,
+       100
+      ],
+      "s": "{{i}} A",
+      "size": 13
+     },
+     {
+      "t": "text",
+      "p": [
+       184,
+       100
+      ],
+      "s": "{{i}} A",
+      "size": 13
+     }
+    ]
+   },
+   "choices": [
+    {
+     "text": "si attraggono",
+     "correct": true
+    },
+    {
+     "text": "si respingono",
+     "why": "Si respingono correnti di verso opposto."
+    },
+    {
+     "text": "si ignorano, perché sono neutri",
+     "why": "La forza è magnetica e dipende dalle correnti."
+    },
+    {
+     "text": "ruotano fino a diventare perpendicolari",
+     "why": "Paralleli e concordi sono già in equilibrio di rotazione."
+    },
+    {
+     "text": "si attraggono soltanto se si toccano",
+     "why": "La forza agisce a distanza."
+    }
+   ]
+  },
+  {
+   "id": "ag-p33-spezza",
+   "topic": "spezzare un magnete",
+   "concepts": [
+    "momento magnetico e momento torcente",
+    "campo di dipolo"
+   ],
+   "difficulty": "base",
+   "seconds": 60,
+   "vars": [
+    {
+     "name": "l",
+     "from": 2,
+     "to": 41
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Si spezza a metà un magnete lungo \\({{l}}\\ \\mathrm{cm}\\), con i poli nord e sud agli estremi. Che cosa si ottiene?",
+   "explanation": "Il magnetismo nasce dai momenti magnetici degli atomi, distribuiti in tutto il materiale. Ogni pezzo ha i suoi due poli: poli isolati finora mancano all'osservazione.",
+   "figura": {
+    "w": 300,
+    "h": 120,
+    "alt": "Un magnete a barra con i poli N e S agli estremi e una linea di taglio a metà.",
+    "items": [
+     {
+      "t": "rect",
+      "p": [
+       50,
+       40,
+       100,
+       40
+      ],
+      "s": "N",
+      "c": "force4"
+     },
+     {
+      "t": "rect",
+      "p": [
+       150,
+       40,
+       100,
+       40
+      ],
+      "s": "S",
+      "c": "force2"
+     },
+     {
+      "t": "line",
+      "p": [
+       150,
+       20,
+       150,
+       100
+      ],
+      "c": "force",
+      "dash": true
+     }
+    ]
+   },
+   "choices": [
+    {
+     "text": "due magneti, ciascuno con un polo nord e un polo sud",
+     "correct": true
+    },
+    {
+     "text": "un pezzo tutto nord e uno tutto sud",
+     "why": "I poli isolati finora mancano all'osservazione."
+    },
+    {
+     "text": "due pezzi smagnetizzati",
+     "why": "I momenti atomici restano allineati in ciascun pezzo."
+    },
+    {
+     "text": "un magnete e un pezzo di ferro inerte",
+     "why": "I due pezzi sono equivalenti."
+    },
+    {
+     "text": "due magneti con quattro poli ciascuno",
+     "why": "Ogni pezzo ha due poli, uno per estremo."
+    }
+   ]
+  },
+  {
+   "id": "ag-p33-dinam",
+   "topic": "da dove viene il campo della Terra",
+   "concepts": [
+    "dinamo planetaria"
+   ],
+   "difficulty": "media",
+   "seconds": 75,
+   "vars": [
+    {
+     "name": "t",
+     "from": 3000,
+     "to": 6000,
+     "step": 100
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Il nucleo di un pianeta è a \\({{t}}\\ \\mathrm{K}\\), ben oltre la temperatura di Curie del ferro. Da dove viene allora il campo magnetico?",
+   "explanation": "A quelle temperature il ferro perde la magnetizzazione permanente. Il campo nasce dai moti convettivi del ferro liquido, conduttore, in un pianeta che ruota: è la dinamo.",
+   "choices": [
+    {
+     "text": "dalle correnti nel ferro liquido in movimento",
+     "correct": true
+    },
+    {
+     "text": "da un grande magnete permanente al centro",
+     "why": "Sopra la temperatura di Curie il ferro perde la magnetizzazione permanente."
+    },
+    {
+     "text": "dalle rocce magnetiche della crosta",
+     "why": "Il loro campo è debole e locale."
+    },
+    {
+     "text": "dal vento solare",
+     "why": "Il vento solare deforma il campo, che nasce all'interno."
+    },
+    {
+     "text": "dalla carica elettrica del pianeta",
+     "why": "Un pianeta è quasi neutro."
+    }
+   ]
+  },
+  {
+   "id": "ag-p33-invers",
+   "topic": "la bussola che cambia idea",
+   "concepts": [
+    "inversioni e paleomagnetismo"
+   ],
+   "difficulty": "base",
+   "seconds": 60,
+   "vars": [
+    {
+     "name": "n",
+     "from": 2,
+     "to": 41
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Lungo una dorsale oceanica si contano \\({{n}}\\) strisce di roccia magnetizzate in versi alternati, simmetriche ai due lati. Che cosa registrano?",
+   "explanation": "La lava che si raffredda fissa la direzione del campo del momento. L'alternanza registra le inversioni del campo terrestre, e la simmetria l'espansione del fondale dalla dorsale.",
+   "choices": [
+    {
+     "text": "le inversioni del campo terrestre mentre il fondale si espandeva",
+     "correct": true
+    },
+    {
+     "text": "i cambiamenti di verso della rotazione terrestre",
+     "why": "La rotazione ha mantenuto il suo verso; si inverte il campo magnetico."
+    },
+    {
+     "text": "strati di minerali diversi",
+     "why": "Le rocce sono simili; cambia il verso della magnetizzazione."
+    },
+    {
+     "text": "l'azione delle correnti marine",
+     "why": "La magnetizzazione si fissa durante il raffreddamento."
+    },
+    {
+     "text": "il passaggio di meteoriti ferrosi",
+     "why": "Le strisce sono regolari e simmetriche."
+    }
+   ]
   }
  ]
 }

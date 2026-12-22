@@ -400,8 +400,7 @@
      "name": "ang",
      "values": [
       30,
-      90,
-      150
+      90
      ]
     }
    ],
@@ -478,10 +477,7 @@
      "values": [
       30,
       45,
-      60,
-      120,
-      135,
-      150
+      60
      ]
     }
    ],
@@ -1369,6 +1365,309 @@
     {
      "value": "vx*t+g10*t*t/2",
      "why": "Le due direzioni restano separate, quindi non si sommano."
+    }
+   ]
+  },
+  {
+   "id": "ag-p05-apice",
+   "topic": "nel punto più alto della parabola",
+   "concepts": [
+    "moto parabolico",
+    "velocità lungo la traiettoria"
+   ],
+   "difficulty": "base",
+   "seconds": 60,
+   "vars": [
+    {
+     "name": "v",
+     "from": 10,
+     "to": 60
+    },
+    {
+     "name": "g",
+     "from": 30,
+     "to": 60,
+     "step": 5
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un proiettile parte a \\({{v}}\\ \\mathrm{m/s}\\) con angolo di \\({{g}}\\) gradi. Senza aria, nel punto più alto della traiettoria la sua velocità è:",
+   "explanation": "Nel punto più alto si annulla soltanto la componente verticale. Quella orizzontale resta costante per tutto il volo, e vale \\(v_0\\cos\\theta\\).",
+   "figura": {
+    "w": 320,
+    "h": 190,
+    "alt": "Traiettoria parabolica di un proiettile, con la velocità iniziale obliqua e il punto più alto segnato.",
+    "items": [
+     {
+      "t": "ground",
+      "p": [
+       10,
+       165,
+       310
+      ]
+     },
+     {
+      "t": "curva",
+      "o": [
+       30,
+       165
+      ],
+      "sx": 1,
+      "sy": 1,
+      "f": "1.8*u-u*u*0.0072",
+      "da": 0,
+      "a": 250,
+      "c": "force2"
+     },
+     {
+      "t": "arrow",
+      "p": [
+       30,
+       165,
+       62,
+       107
+      ],
+      "s": "v",
+      "c": "force"
+     },
+     {
+      "t": "circle",
+      "p": [
+       155,
+       52,
+       4
+      ],
+      "s": "",
+      "c": "force4"
+     },
+     {
+      "t": "text",
+      "p": [
+       155,
+       40
+      ],
+      "s": "punto più alto",
+      "size": 13
+     }
+    ]
+   },
+   "choices": [
+    {
+     "text": "orizzontale, pari a \\(v_0\\cos\\theta\\)",
+     "correct": true
+    },
+    {
+     "text": "nulla",
+     "why": "Si annulla la sola componente verticale."
+    },
+    {
+     "text": "verticale, pari a \\(v_0\\sin\\theta\\)",
+     "why": "La componente verticale si annulla proprio in quel punto."
+    },
+    {
+     "text": "orizzontale, pari a \\(v_0\\)",
+     "why": "La componente orizzontale è \\(v_0\\cos\\theta\\) dalla partenza."
+    },
+    {
+     "text": "diretta verso il basso, pari a \\(g\\)",
+     "why": "Verso il basso è diretta l'accelerazione."
+    }
+   ]
+  },
+  {
+   "id": "ag-p05-cade",
+   "topic": "una lasciata, una lanciata",
+   "concepts": [
+    "indipendenza dei moti orizzontale e verticale",
+    "lancio orizzontale"
+   ],
+   "difficulty": "base",
+   "seconds": 60,
+   "vars": [
+    {
+     "name": "h",
+     "from": 5,
+     "to": 80
+    },
+    {
+     "name": "v",
+     "from": 2,
+     "to": 20
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Da \\({{h}}\\ \\mathrm{m}\\) di quota una biglia viene lasciata cadere e, nello stesso istante, un'altra è lanciata in orizzontale a \\({{v}}\\ \\mathrm{m/s}\\). Senza aria, quale tocca prima il suolo?",
+   "explanation": "Il moto verticale è identico: stessa quota, stessa velocità verticale iniziale nulla, stessa gravità. La velocità orizzontale cambia soltanto il punto di arrivo.",
+   "choices": [
+    {
+     "text": "toccano il suolo insieme",
+     "correct": true
+    },
+    {
+     "text": "quella lasciata cadere, perché percorre meno strada",
+     "why": "Conta il moto verticale, uguale per le due biglie."
+    },
+    {
+     "text": "quella lanciata, perché è più veloce",
+     "why": "La velocità in più è orizzontale."
+    },
+    {
+     "text": "quella lanciata, se supera i \\({{v}}\\ \\mathrm{m/s}\\)",
+     "why": "Il tempo di caduta è indipendente dalla velocità orizzontale."
+    },
+    {
+     "text": "dipende dalle masse",
+     "why": "Nel vuoto la massa lascia invariata la caduta."
+    }
+   ]
+  },
+  {
+   "id": "ag-p05-compl",
+   "topic": "due angoli, una gittata",
+   "concepts": [
+    "angolo di lancio e gittata massima",
+    "gittata"
+   ],
+   "difficulty": "media",
+   "seconds": 75,
+   "vars": [
+    {
+     "name": "g",
+     "from": 10,
+     "to": 44
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Su un terreno piano, senza aria, un lancio a \\({{g}}\\) gradi raggiunge una certa distanza. Quale altro angolo dà la stessa gittata con la stessa velocità?",
+   "explanation": "La gittata è proporzionale a \\(\\sin2\\theta\\), che ha lo stesso valore per angoli complementari: \\({{g}}\\) e \\({{90-g}}\\) gradi. Il lancio più alto dura di più e avanza più lentamente.",
+   "choices": [
+    {
+     "text": "\\({{90-g}}\\) gradi",
+     "correct": true
+    },
+    {
+     "text": "\\({{2*g}}\\) gradi",
+     "why": "Il raddoppio compare dentro il seno; gli angoli con la stessa gittata sono complementari."
+    },
+    {
+     "text": "\\({{45+g}}\\) gradi",
+     "why": "La simmetria è attorno a 45 gradi: conta la distanza da quel valore."
+    },
+    {
+     "text": "\\({{180-g}}\\) gradi",
+     "why": "Quell'angolo lancia all'indietro."
+    },
+    {
+     "text": "nessuno: ogni angolo ha la propria gittata",
+     "why": "Soltanto 45 gradi, il massimo, ha un'unica soluzione."
+    }
+   ]
+  },
+  {
+   "id": "ag-p05-circ",
+   "topic": "accelerare a velocità costante",
+   "concepts": [
+    "moto circolare uniforme",
+    "accelerazione centripeta"
+   ],
+   "difficulty": "base",
+   "seconds": 60,
+   "vars": [
+    {
+     "name": "r",
+     "from": 5,
+     "to": 100,
+     "step": 5
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un rover percorre una curva di raggio \\({{r}}\\ \\mathrm{m}\\) con il tachimetro fisso. La sua accelerazione è:",
+   "explanation": "La velocità cambia direzione, quindi c'è accelerazione: è diretta verso il centro, con modulo \\(v^2/r\\). Il modulo della velocità resta costante perché l'accelerazione le è perpendicolare.",
+   "figura": {
+    "w": 240,
+    "h": 220,
+    "alt": "Un corpo su una circonferenza, con la freccia della velocità tangente e il centro segnato.",
+    "items": [
+     {
+      "t": "circle",
+      "p": [
+       120,
+       115,
+       75
+      ],
+      "s": "",
+      "c": "muted"
+     },
+     {
+      "t": "circle",
+      "p": [
+       120,
+       115,
+       3
+      ],
+      "s": "",
+      "c": "ax"
+     },
+     {
+      "t": "text",
+      "p": [
+       120,
+       135
+      ],
+      "s": "centro",
+      "size": 13
+     },
+     {
+      "t": "circle",
+      "p": [
+       195,
+       115,
+       7
+      ],
+      "s": "",
+      "c": "force2"
+     },
+     {
+      "t": "arrow",
+      "p": [
+       195,
+       115,
+       195,
+       45
+      ],
+      "s": "v",
+      "c": "force2"
+     }
+    ]
+   },
+   "choices": [
+    {
+     "text": "diretta verso il centro della curva",
+     "correct": true
+    },
+    {
+     "text": "nulla, perché il tachimetro è fisso",
+     "why": "Il tachimetro misura il modulo; la direzione cambia di continuo."
+    },
+    {
+     "text": "tangente alla curva",
+     "why": "Un'accelerazione tangente cambierebbe il modulo della velocità."
+    },
+    {
+     "text": "diretta verso l'esterno",
+     "why": "Verso l'esterno sembra spingere la forza apparente, nel riferimento del rover."
+    },
+    {
+     "text": "diretta come la velocità",
+     "why": "In quel caso il tachimetro salirebbe."
     }
    ]
   }

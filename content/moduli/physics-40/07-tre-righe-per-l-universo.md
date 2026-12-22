@@ -22,6 +22,12 @@ dove $x$ è una distanza fissa, misurata su una griglia che si espande con l'uni
 $$v=\frac{dr}{dt}=\dot a\,x=\frac{\dot a}{a}\,r.$$
 La velocità è proporzionale alla distanza, con un coefficiente $H=\dot a/a$ uguale per tutte le galassie: è la legge di Hubble-Lemaître, e la costante di Hubble misurata oggi è il valore di $H$ in questo istante. Kesaru nota che la stessa relazione vale scegliendo come origine qualunque galassia, perché la distanza $x$ fra due galassie è la stessa per chiunque la misuri, e per questo l'espansione è priva di centro.
 
+::: figura libro-hubble
+{"w":760,"h":285,"items":[{"t":"axes","o":[90,250],"x":[650,"distanza, Mpc"],"y":[225,"velocità, km/s"],"sx":0.56,"sy":0.0028,"xt":[[0,"0"],[250,"250"],[500,"500"],[750,"750"]],"yt":[[0,"0"],[20000,"20 000"],[40000,"40 000"],[60000,"60 000"]]},{"t":"plot","o":[90,250],"sx":0.56,"sy":0.0028,"pts":[[0,0],[1000,67400.0]],"c":"force2","w":2.4},{"t":"text","p":[492.0,135.9],"s":"H₀ = 67,4 dalla radiazione di fondo","c":"force2","size":10,"a":"start"},{"t":"plot","o":[90,250],"sx":0.56,"sy":0.0028,"pts":[[0,0],[1000,73000.0]],"c":"force","w":2.4},{"t":"text","p":[308.0,158.2],"s":"H₀ = 73,0 dalla scala delle distanze","c":"force","size":10,"a":"end"},{"t":"plot","o":[90,250],"sx":0.56,"sy":0.0028,"pts":[[500,33700.0],[500,36500]],"c":"ax","w":2},{"t":"text","p":[378.0,151.7],"s":"circa 2800 km/s","c":"ax","size":10,"a":"start"}]}
+---
+La velocità di allontanamento delle galassie in funzione della distanza secondo la legge di Hubble-Lemaître, per i due valori della costante di Hubble ricavati dalla radiazione di fondo e dalla scala delle distanze locali. A $500$ megaparsec le due rette differiscono di quasi $3000$ km/s.
+:::
+
 ## Seconda riga: lo spostamento verso il rosso {#rosso}
 
 La seconda riga riguarda la luce. Un'onda che viaggia fra le galassie ha i suoi massimi separati da una lunghezza d'onda; anche quella distanza, nell'espansione uniforme, cresce come il fattore di scala. Se l'onda è emessa con lunghezza d'onda $\lambda_e$ quando il fattore di scala vale $a_e$, e ricevuta quando vale $a_0$, si ha

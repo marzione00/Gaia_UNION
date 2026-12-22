@@ -1239,6 +1239,385 @@
      "why": "Il rapporto si legge direttamente, senza fattori."
     }
    ]
+  },
+  {
+   "id": "ag-p13-massa",
+   "topic": "satellite pesante, satellite leggero",
+   "concepts": [
+    "velocità orbitale circolare"
+   ],
+   "difficulty": "base",
+   "seconds": 60,
+   "vars": [
+    {
+     "name": "k",
+     "from": 2,
+     "to": 50
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Due satelliti percorrono la stessa orbita circolare; il secondo ha massa \\({{k}}\\) volte il primo. Come sono le velocità?",
+   "explanation": "La velocità orbitale \\(\\sqrt{GM/r}\\) dipende dalla massa del pianeta e dal raggio: quella del satellite si semplifica. È lo stesso motivo per cui le masse cadono insieme.",
+   "choices": [
+    {
+     "text": "uguali",
+     "correct": true
+    },
+    {
+     "text": "il più pesante è \\({{k}}\\) volte più veloce",
+     "why": "La massa del satellite si semplifica."
+    },
+    {
+     "text": "il più leggero è più veloce",
+     "why": "La massa del satellite si semplifica."
+    },
+    {
+     "text": "il più pesante è più veloce di un fattore \\(\\sqrt{ {{k}} }\\)",
+     "why": "Sotto la radice compare la massa del pianeta."
+    },
+    {
+     "text": "dipende dal verso di rotazione",
+     "why": "Il verso lascia invariato il modulo della velocità."
+    }
+   ]
+  },
+  {
+   "id": "ag-p13-frena",
+   "topic": "frenare per accelerare",
+   "concepts": [
+    "energia di un'orbita circolare",
+    "orbite basse"
+   ],
+   "difficulty": "alta",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "h",
+     "from": 200,
+     "to": 800,
+     "step": 20
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "L'attrito con l'alta atmosfera, a \\({{h}}\\ \\mathrm{km}\\), sottrae energia a un satellite in orbita quasi circolare. Che cosa accade alla sua velocità?",
+   "explanation": "Perdendo energia totale il satellite scende. L'energia potenziale cala del doppio di quanto cresce quella cinetica: su un'orbita più bassa si viaggia più veloci.",
+   "choices": [
+    {
+     "text": "aumenta, mentre l'orbita si abbassa",
+     "correct": true
+    },
+    {
+     "text": "diminuisce, mentre l'orbita si alza",
+     "why": "Per salire servirebbe energia in più."
+    },
+    {
+     "text": "diminuisce, mentre l'orbita si abbassa",
+     "why": "Le orbite più basse sono più veloci."
+    },
+    {
+     "text": "resta costante, mentre l'orbita si abbassa",
+     "why": "La velocità orbitale dipende dal raggio."
+    },
+    {
+     "text": "si annulla, e il satellite cade in verticale",
+     "why": "La perdita è graduale e il satellite spiraleggia."
+    }
+   ]
+  },
+  {
+   "id": "ag-p13-kepl",
+   "topic": "dove si corre di più",
+   "concepts": [
+    "leggi di Keplero",
+    "orbite ellittiche, paraboliche e iperboliche"
+   ],
+   "difficulty": "base",
+   "seconds": 60,
+   "vars": [
+    {
+     "name": "t",
+     "from": 1,
+     "to": 40
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Una cometa percorre un'orbita ellittica in \\({{t}}\\) anni. In quale punto è più veloce?",
+   "explanation": "La seconda legge di Keplero dice che il raggio spazza aree uguali in tempi uguali: vicino alla stella, dove il raggio è corto, la cometa corre di più. È la conservazione del momento angolare.",
+   "figura": {
+    "w": 320,
+    "h": 200,
+    "alt": "Un’orbita ellittica con la stella in un fuoco, vicina all’estremo sinistro.",
+    "items": [
+     {
+      "t": "poly",
+      "pts": [
+       [
+        295.0,
+        100.0
+       ],
+       [
+        293.3396072924778,
+        87.49153501798017
+       ],
+       [
+        288.39927219129186,
+        75.29075839208542
+       ],
+       [
+        280.3005190871787,
+        63.69778983395639
+       ],
+       [
+        269.24256443338436,
+        52.99779794288865
+       ],
+       [
+        255.49741633757196,
+        43.45398551157072
+       ],
+       [
+        239.40318359473565,
+        35.301115155749585
+       ],
+       [
+        221.35575874827344,
+        28.7397345270427
+       ],
+       [
+        201.79907976269828,
+        23.931243159482406
+       ],
+       [
+        181.21420985535832,
+        20.993922297526183
+       ],
+       [
+        160.107504105949,
+        20.000025365453226
+       ],
+       [
+        138.99815392641307,
+        20.974000647975274
+       ],
+       [
+        118.40541577747103,
+        23.89188990129371
+       ],
+       [
+        98.83583828505499,
+        28.681917687814945
+       ],
+       [
+        80.770801949279,
+        35.22625693782686
+       ],
+       [
+        64.6546779492993,
+        43.363927308125426
+       ],
+       [
+        50.883897318643136,
+        52.89475504257638
+       ],
+       [
+        39.79719937191838,
+        63.58429692833627
+       ],
+       [
+        31.66729925610639,
+        75.16960722623666
+       ],
+       [
+        26.69417959143206,
+        87.36570571801067
+       ],
+       [
+        25.000171216782178,
+        99.87258776668105
+       ],
+       [
+        26.626944045515984,
+        112.38260395376702
+       ],
+       [
+        31.534482051831702,
+        124.58802776596451
+       ],
+       [
+        39.60206760139482,
+        136.1886251782367
+       ],
+       [
+        50.63125091326009,
+        146.89903993360218
+       ],
+       [
+        64.35073160904312,
+        156.4558128534781
+       ],
+       [
+        80.42303227099178,
+        164.62386251469994
+       ],
+       [
+        98.45279985003637,
+        171.2022678788651
+       ],
+       [
+        117.9965307223759,
+        176.0292106305101
+       ],
+       [
+        138.57348017366655,
+        178.98595565045778
+       ],
+       [
+        159.67748795484198,
+        179.99977171101744
+       ],
+       [
+        180.78942901968958,
+        179.04572054857834
+       ],
+       [
+        201.38998317582835,
+        176.14727030525486
+       ],
+       [
+        220.97240953597287,
+        171.37571824989334
+       ],
+       [
+        239.05501153828652,
+        164.8484369785869
+       ],
+       [
+        255.19298591613708,
+        156.72598723537735
+       ],
+       [
+        268.98936415143334,
+        147.20816837316605
+       ],
+       [
+        280.1047772691811,
+        136.52910360721717
+       ],
+       [
+        288.26580377483515,
+        124.95148095620542
+       ],
+       [
+        293.2716953884564,
+        112.76009153450383
+       ]
+      ],
+      "c": "muted",
+      "close": true
+     },
+     {
+      "t": "circle",
+      "p": [
+       52,
+       100,
+       9
+      ],
+      "s": "",
+      "c": "force"
+     },
+     {
+      "t": "text",
+      "p": [
+       52,
+       82
+      ],
+      "s": "stella",
+      "size": 13
+     },
+     {
+      "t": "circle",
+      "p": [
+       295,
+       100,
+       5
+      ],
+      "s": "",
+      "c": "force2"
+     }
+    ]
+   },
+   "choices": [
+    {
+     "text": "nel punto più vicino alla stella",
+     "correct": true
+    },
+    {
+     "text": "nel punto più lontano dalla stella",
+     "why": "Lì il raggio è lungo e la velocità è minima."
+    },
+    {
+     "text": "in ogni punto allo stesso modo",
+     "why": "La velocità è costante soltanto su un'orbita circolare."
+    },
+    {
+     "text": "a metà fra i due estremi",
+     "why": "Lì la velocità ha un valore intermedio."
+    },
+    {
+     "text": "all'intersezione con l'asse minore",
+     "why": "La velocità cresce fino al punto più vicino alla stella."
+    }
+   ]
+  },
+  {
+   "id": "ag-p13-terza",
+   "topic": "più lontano, più lento",
+   "concepts": [
+    "terza legge di Keplero",
+    "periodo orbitale"
+   ],
+   "difficulty": "media",
+   "seconds": 75,
+   "vars": [
+    {
+     "name": "a",
+     "from": 1,
+     "to": 40
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un pianeta orbita a \\({{a}}\\ \\mathrm{UA}\\) dalla stella, un altro a distanza quadrupla. Quante volte più lungo è l'anno del secondo?",
+   "explanation": "La terza legge dice \\(T^2\\propto a^3\\): con \\(a\\) quadruplicato \\(T\\) cresce di \\(4^{3/2}=8\\) volte.",
+   "choices": [
+    {
+     "text": "otto volte",
+     "correct": true
+    },
+    {
+     "text": "quattro volte",
+     "why": "Il periodo cresce più in fretta della distanza."
+    },
+    {
+     "text": "due volte",
+     "why": "La radice del rapporto fra le distanze dà il rapporto fra le velocità."
+    },
+    {
+     "text": "sedici volte",
+     "why": "L'esponente è tre mezzi."
+    },
+    {
+     "text": "sessantaquattro volte",
+     "why": "Quello è il cubo; il periodo ne è la radice quadrata."
+    }
+   ]
   }
  ]
 }

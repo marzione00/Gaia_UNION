@@ -72,6 +72,8 @@ Un velivolo che vola più veloce del suono raggiunge le onde che esso stesso eme
 
 La stazione registra ogni tanto un'onda d'urto naturale: i meteoriti che entrano nell'atmosfera a una quindicina di chilometri al secondo, a un numero di Mach di circa {{ma|0}}. Il cono dell'onda d'urto è strettissimo, con un semiangolo al vertice di appena {{an|1}} gradi. Il suo passaggio sulla stazione, molto attenuato dall'aria sottile, è un colpo sordo che i sismografi di Kwabena Ofori registrano più chiaramente del microfono.
 
+![Sezione del cono di Mach per $M=2{,}5$. Ogni fronte ha raggio $c\Delta t$ e centro a distanza $v\Delta t$ dalla sorgente attuale: le rette sono tangenti a tutti i fronti, con $\sin\theta=c/v$.](../../libro/fig/physics-17-02.svg "618x239")
+
 ## Riassunto {#riassunto}
 
 Il suono è un'onda longitudinale di compressione, la cui velocità in un gas dipende dalla temperatura e dalla massa molare ed è indipendente dalla pressione; sul pianeta vale circa tre quarti di quella terrestre. L'intensità è la potenza per unità di superficie, e il livello sonoro la misura in decibel con una scala logaritmica; l'intensità di una sorgente puntiforme cala con il quadrato della distanza, e l'aria assorbe una parte dell'energia. L'impedenza acustica, prodotto della densità per la velocità del suono, decide quanta energia una vibrazione passa al mezzo e quanta ne attraversa un confine; nell'aria sottile del pianeta è undici volte più piccola che sulla Terra. L'effetto Doppler cambia la frequenza percepita di una sorgente in moto, e una sorgente più veloce del suono produce un'onda d'urto conica.

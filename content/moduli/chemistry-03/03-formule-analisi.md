@@ -36,6 +36,25 @@ La composizione percentuale di un composto è la frazione della sua massa dovuta
 
 Il ragionamento si basa su un'osservazione semplice. Le percentuali in massa dicono quanti grammi di ciascun elemento ci sono in cento grammi di composto; dividendo per le masse molari degli elementi si ottengono le moli di atomi; il rapporto fra le moli è il rapporto fra gli atomi nella formula. Ci vogliono quindi soltanto due ingredienti: le masse degli elementi in un campione e le loro masse molari.
 
+::: figura libro-procedura
+{"w":600,"h":250,"items":[
+{"t":"rect","p":[20,30,170,56],"c":"body","s":"percentuali in massa","size":13},
+{"t":"rect","p":[215,30,170,56],"c":"body","s":"grammi in 100 g","size":13},
+{"t":"rect","p":[410,30,170,56],"c":"body","s":"moli: m / M","size":13},
+{"t":"rect","p":[410,150,170,56],"c":"body","s":"dividi per il minimo","size":13},
+{"t":"rect","p":[215,150,170,56],"c":"body","s":"interi piccoli","size":13},
+{"t":"rect","p":[20,150,170,56],"c":"body","s":"formula minima","size":14},
+{"t":"arrow","p":[191,58,214,58],"c":"force","w":2.2,"head":9},
+{"t":"arrow","p":[386,58,409,58],"c":"force","w":2.2,"head":9},
+{"t":"arrow","p":[495,87,495,149],"c":"force","w":2.2,"head":9},
+{"t":"arrow","p":[409,178,386,178],"c":"force","w":2.2,"head":9},
+{"t":"arrow","p":[214,178,191,178],"c":"force","w":2.2,"head":9},
+{"t":"text","p":[300,232],"s":"× 2, 3, 4… se compaiono frazioni come 1,5 o 1,33","c":"muted","size":12}
+]}
+---
+La procedura per ricavare la formula minima dalla composizione percentuale in massa. Il passaggio decisivo è la divisione per la massa molare di ciascun elemento, che trasforma grammi in moli di atomi.
+:::
+
 ## Analisi per combustione {#combustione}
 
 Per un composto che contiene carbonio, idrogeno ed eventualmente ossigeno, le masse degli elementi si misurano bruciandolo. Il campione viene pesato con una microbilancia e bruciato in una corrente di ossigeno puro, ad alta temperatura. Tutto il carbonio diventa anidride carbonica e tutto l'idrogeno diventa acqua; i due prodotti vengono assorbiti in due trappole separate, o misurati con rivelatori, e pesati. L'ossigeno del campione non si può misurare così, perché si mescola con l'ossigeno della combustione: si ricava per differenza.
@@ -45,6 +64,25 @@ Bastien brucia 5,000 milligrammi del residuo e ottiene 7,333 milligrammi di anid
 $$m_C = 7{,}333 \times \frac{12{,}011}{44{,}009} \approx {{mc|4}}\un{mg} .$$
 
 Allo stesso modo ogni mole d'acqua contiene due moli di atomi di idrogeno, e l'idrogeno del campione è $3{,}002 \times 2{,}016/18{,}015 \approx {{mh|4}}$ milligrammi. Per differenza, l'ossigeno è {{mo|4}} milligrammi. La composizione percentuale risulta del {{pc|2}}% di carbonio, del {{ph|2}}% di idrogeno e del {{po|2}}% di ossigeno.
+
+::: figura libro-combustione
+{"w":640,"h":210,"items":[
+{"t":"arrow","p":[8,100,58,100],"c":"force2","w":2.4,"s":"O₂","v":false,"i":false,"at":"mid","off":[0,-12],"size":13},
+{"t":"rect","p":[60,70,170,60],"c":"muted","s":"campione in fornace","size":13,"r":6},
+{"t":"line","p":[230,100,285,100],"c":"ax","w":3},
+{"t":"rect","p":[285,70,130,60],"c":"body","s":"assorbe H₂O","size":13},
+{"t":"line","p":[415,100,460,100],"c":"ax","w":3},
+{"t":"rect","p":[460,70,130,60],"c":"body","s":"assorbe CO₂","size":13},
+{"t":"arrow","p":[590,100,632,100],"c":"muted","w":2},
+{"t":"text","p":[145,160],"s":"C → CO₂ ; H → H₂O","c":"ax","size":12},
+{"t":"text","p":[350,160],"s":"aumento di massa:","c":"muted","size":12},
+{"t":"text","p":[350,178],"s":"idrogeno del campione","c":"muted","size":12},
+{"t":"text","p":[525,160],"s":"aumento di massa:","c":"muted","size":12},
+{"t":"text","p":[525,178],"s":"carbonio del campione","c":"muted","size":12}
+]}
+---
+Schema di un'analisi per combustione. L'assorbitore dell'acqua precede quello del diossido di carbonio, perché il reagente che trattiene il $\mathrm{CO_2}$ trattiene anche l'acqua e falserebbe la misura.
+:::
 
 ## La formula minima {#minima}
 

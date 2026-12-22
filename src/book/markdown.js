@@ -48,8 +48,9 @@ export function inline(text, links = []) {
         return s;
     }).join('');
 }
-// Figure line: caption, path of an SVG in the chapter folder, optional natural size.
-const IMAGE = /^!\[(.*)\]\((fig\/[\w-]+\.svg)(?: "(\d{1,4})x(\d{1,4})")?\)\s*$/;
+// Figure line: caption, path of an SVG in the chapter folder, optional natural size. A teaching module may name a
+// figure of the book (2.7.0), with the one path that leads to its folder.
+const IMAGE = /^!\[(.*)\]\(((?:\.\.\/\.\.\/libro\/)?fig\/[\w-]+\.svg)(?: "(\d{1,4})x(\d{1,4})")?\)\s*$/;
 const wordsOf = s => (String(s).replace(/\$\$[\s\S]*?\$\$|\$[^$]+\$/g, ' ').match(/[\p{L}\p{N}]+/gu) || []).length;
 
 /** Parses a chapter. Returns metadata, the HTML, the table of contents and counters used by the tests. */
@@ -85,7 +86,7 @@ export function parseChapter(source) {
                 const cells = r => r.replace(/^\||\|$/g, '').split('|').map(c => c.trim());
                 const head = cells(rows[0]), rest = rows.slice(rows[1] && /^\|[\s:-]+\|/.test(rows[1]) ? 2 : 1).map(cells);
                 [head, ...rest].flat().forEach(c => { words += wordsOf(c); });
-                html.push(`<div class="libro-tabella"><table><thead><tr>${head.map(c => `<th>${inline(c, links)}</th>`).join('')}</tr></thead><tbody>${rest.map(r => `<tr>${r.map(c => `<td>${inline(c, links)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`); continue;
+                html.push(`<div class="libro-tabella"><table><thead><tr>${head.map(c => c.trim() ? `<th scope="col">${inline(c, links)}</th>` : '<td></td>').join('')}</tr></thead><tbody>${rest.map(r => `<tr>${r.map(c => `<td>${inline(c, links)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`); continue;
             }
             const para = [l]; k++;
             while (k < L.length && L[k].trim() && !structural(L[k])) para.push(L[k++]);

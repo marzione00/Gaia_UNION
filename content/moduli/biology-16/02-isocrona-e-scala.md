@@ -80,6 +80,12 @@ La terza riga fornisce il rapporto iniziale dello stronzio nel magma di origine,
 
 La seconda riga è la verifica che il quaderno delle età richiede prima di accettare un'età: due sistemi indipendenti che concordano escludono le violazioni del sistema chiuso, perché agirebbero in modo diverso sui due orologi.
 
+::: figura libro-isocrona
+{"w":740,"h":305,"items":[{"t":"axes","o":[90,270],"x":[640,"rubidio-87 / stronzio-86"],"y":[250,"stronzio-87 / stronzio-86"],"sx":150,"sy":1100,"xt":[[0,"0"],[1,"1"],[2,"2"],[3,"3"]],"yt":[[0.02,"0,70"],[0.07,"0,75"],[0.12,"0,80"],[0.17,"0,85"]]},{"t":"plot","o":[90,270],"sx":150,"sy":1100,"pts":[[0,0.0205],[3.3,0.18583]],"c":"force2","w":2.4},{"t":"plot","o":[90,270],"sx":150,"sy":1100,"pts":[[0,0.0205],[3.3,0.0205]],"c":"muted","w":1.4,"dash":true},{"t":"circle","p":[105.0,247.5,4],"c":"muted"},{"t":"circle","p":[105.0,241.9,5],"c":"force2"},{"t":"circle","p":[240.0,247.5,4],"c":"muted"},{"t":"arrow","p":[240.0,241.5,240.0,200.3],"c":"force3","w":1.4,"head":6},{"t":"circle","p":[240.0,192.3,5],"c":"force2"},{"t":"circle","p":[540.0,247.5,4],"c":"muted"},{"t":"arrow","p":[540.0,241.5,540.0,90.1],"c":"force3","w":1.4,"head":6},{"t":"circle","p":[540.0,82.1,5],"c":"force2"},{"t":"text","p":[390.0,239.5],"s":"all'inizio","c":"muted","size":11},{"t":"text","p":[579.0,55.6],"s":"oggi","c":"force2","size":11,"a":"end"},{"t":"text","p":[378.0,123.2],"s":"pendenza = e^(λt) − 1","c":"force2","size":11,"a":"end"},{"t":"text","p":[100,264.5],"s":"intercetta: composizione iniziale","c":"force4","size":11,"a":"start"},{"t":"circle","p":[90,247.5,5],"c":"force4"}]}
+---
+Isocrona rubidio-stronzio di tre minerali della stessa roccia. Al momento della cristallizzazione i tre punti erano su una retta orizzontale; con il tempo ciascuno sale in proporzione al proprio rubidio, e la retta ruota attorno all'intercetta. La pendenza misura l'età.
+:::
+
 ## La scala dei tempi {#scala}
 
 | Elemento della scala | Definizione |

@@ -30,6 +30,12 @@ $$\Delta H = -\frac{2760}{0{,}0500} \approx -55\,000\ \text{joule per mole},$$
 
 cioè circa 55 kilojoule per mole. Il valore di tabella per la neutralizzazione di un acido forte con una base forte è $-57{,}3$ kilojoule per mole: la misura è bassa del quattro per cento, e il motivo è la prima delle due correzioni.
 
+::: figura libro-tazza
+{"w":640,"h":270,"items":[{"t":"poly","pts":[[200,80],[230,250],[410,250],[440,80]],"c":"muted","w":2},{"t":"poly","pts":[[215,90],[242,238],[398,238],[425,90]],"c":"ax","w":2},{"t":"poly","pts":[[223,135],[247,225],[393,225],[417,135]],"close":true,"fill":true,"c":"body"},{"t":"rect","p":[190,64,260,18],"c":"muted","r":3},{"t":"line","p":[275,30,275,200],"c":"force4","w":3},{"t":"circle","p":[275,204,6],"c":"force4"},{"t":"line","p":[375,40,375,190],"c":"ax","w":2},{"t":"line","p":[355,190,395,190],"c":"ax","w":2.4},{"t":"text","p":[263,40],"s":"termometro","c":"force4","size":12,"a":"end"},{"t":"text","p":[383,44],"s":"agitatore","c":"ax","size":12,"a":"start"},{"t":"text","p":[460,72],"s":"coperchio","c":"muted","size":12,"a":"start"},{"t":"text","p":[460,120],"s":"due bicchieri di polistirene","c":"muted","size":12,"a":"start"},{"t":"text","p":[325,165],"s":"soluzione","c":"ax","size":13}]}
+---
+Il calorimetro a pressione costante. La reazione avviene in soluzione acquosa dentro due bicchieri isolanti; un termometro registra la temperatura, un agitatore la rende uniforme. Il coperchio non è a tenuta, e la pressione resta quella atmosferica.
+:::
+
 ## La costante del calorimetro {#costante}
 
 Il calorimetro stesso si scalda. Il bicchiere, il termometro e l'agitatore assorbono una parte del calore, che non compare nel conto fatto sulla sola soluzione. La loro capacità termica complessiva si chiama costante del calorimetro, $C_{\text{cal}}$, e va misurata prima delle campagne di misura, mescolando due masse d'acqua a temperature diverse e verificando di quanto la temperatura finale si discosti dalla media pesata.
@@ -65,6 +71,12 @@ Nella bomba non si calcola la capacità termica sommando quelle dell'acqua, dell
 $$C = \frac{26{,}43}{2{,}59} \approx 10{,}2\ \text{kilojoule per kelvin}.$$
 
 Da quel momento ogni misura è una moltiplicazione. Bruciando 1,50 grammi di zucchero delle serre la temperatura sale di 2,43 gradi, cioè $2{,}43 \times 10{,}2 = 24{,}8$ kilojoule, pari a 16,5 kilojoule per grammo: il potere calorifico degli zuccheri, che in dietetica si esprime come quattro chilocalorie per grammo.
+
+::: figura libro-bomba
+{"w":640,"h":280,"items":[{"t":"rect","p":[150,50,340,215],"c":"muted","r":8},{"t":"rect","p":[180,80,280,170],"c":"body","r":4},{"t":"rect","p":[270,140,100,90],"c":"muted","r":12},{"t":"line","p":[300,80,300,150],"c":"ax","w":1.6},{"t":"line","p":[340,80,340,150],"c":"ax","w":1.6},{"t":"line","p":[300,180,340,180],"c":"force4","w":2},{"t":"circle","p":[320,200,7],"c":"force"},{"t":"line","p":[220,30,220,200],"c":"force4","w":3},{"t":"circle","p":[220,204,6],"c":"force4"},{"t":"line","p":[420,30,420,215],"c":"ax","w":2},{"t":"line","p":[402,215,438,215],"c":"ax","w":2.4},{"t":"text","p":[212,40],"s":"termometro","c":"force4","size":12,"a":"end"},{"t":"text","p":[428,40],"s":"agitatore","c":"ax","size":12,"a":"start"},{"t":"text","p":[320,40],"s":"fili di accensione","c":"ax","size":12},{"t":"text","p":[505,110],"s":"acqua","c":"force2","size":12,"a":"start"},{"t":"line","p":[460,106,500,106],"c":"force2","w":1.2},{"t":"text","p":[505,170],"s":"bomba d'acciaio","c":"muted","size":12,"a":"start"},{"t":"line","p":[370,166,500,166],"c":"muted","w":1.2},{"t":"text","p":[505,215],"s":"campione e O₂","c":"force","size":12,"a":"start"},{"t":"line","p":[330,206,500,210],"c":"force","w":1.2},{"t":"text","p":[505,255],"s":"camicia isolante","c":"muted","size":12,"a":"start"},{"t":"line","p":[490,250,500,252],"c":"muted","w":1.2}]}
+---
+Schema della bomba calorimetrica. La combustione avviene nel recipiente d'acciaio chiuso, a volume costante; il calore passa all'acqua circostante, la cui temperatura viene misurata con precisione di millesimi di grado.
+:::
 
 ## Le correzioni della bomba {#correzioni}
 

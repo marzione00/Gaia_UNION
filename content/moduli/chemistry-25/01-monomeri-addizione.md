@@ -56,6 +56,12 @@ $$\mathrm{R{-}(CH_2CH_2)_n{-}CH_2CH_2{\cdot}} + \mathrm{CH_2{=}CH_2} \rightarrow
 
 **La terminazione.** Due radicali si incontrano e si combinano, oppure uno strappa un idrogeno all'altro, e in entrambi i casi la crescita si arresta.
 
+::: figura libro-radicalica
+{"w":660,"h":195,"items":[{"t":"rect","p":[20,40,190,62],"c":"body","r":6},{"t":"poly","pts":[[20,40],[210,40],[210,102],[20,102]],"close":true,"c":"force","w":1.6},{"t":"text","p":[115.0,62],"s":"iniziazione","c":"force","size":13},{"t":"text","p":[115.0,84],"s":"R–O–O–R → 2 R–O•","c":"ax","size":11},{"t":"rect","p":[235,40,190,62],"c":"body","r":6},{"t":"poly","pts":[[235,40],[425,40],[425,102],[235,102]],"close":true,"c":"force3","w":1.6},{"t":"text","p":[330.0,62],"s":"propagazione","c":"force3","size":13},{"t":"text","p":[330.0,84],"s":"R• + CH₂=CH₂ → R–CH₂–CH₂•","c":"ax","size":11},{"t":"rect","p":[450,40,190,62],"c":"body","r":6},{"t":"poly","pts":[[450,40],[640,40],[640,102],[450,102]],"close":true,"c":"force4","w":1.6},{"t":"text","p":[545.0,62],"s":"terminazione","c":"force4","size":13},{"t":"text","p":[545.0,84],"s":"R• + •R′ → R–R′","c":"ax","size":11},{"t":"arrow","p":[212,71,233,71],"c":"ax","w":1.8,"head":8},{"t":"arrow","p":[427,71,448,71],"c":"ax","w":1.8,"head":8},{"t":"poly","pts":[[330,104],[330,140],[300,140]],"c":"force3","w":1.6,"dash":true},{"t":"arrow","p":[300,140,300,106],"c":"force3","w":1.6,"head":8},{"t":"text","p":[330,162],"s":"il radicale si ricrea a ogni addizione:","c":"muted","size":11},{"t":"text","p":[330,178],"s":"migliaia di ripetizioni in una frazione di secondo","c":"muted","size":11}]}
+---
+Le tre fasi della polimerizzazione radicalica. La propagazione è il cuore del processo: ogni addizione di monomero ricrea il radicale all'estremità della catena, che continua a crescere finché non incontra un altro radicale.
+:::
+
 ## Che cosa decide la lunghezza {#lunghezza}
 
 La caratteristica della polimerizzazione per addizione è che le catene crescono una per volta, in tempi brevissimi, e la lunghezza media dipende dal rapporto fra la velocità di propagazione e quella di terminazione.

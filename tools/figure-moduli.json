@@ -1,0 +1,560 @@
+{
+ "biology-01": [
+  {"modulo": "03-carbonio-acqua", "sezione": "silicio", "figura": "legami", "punteggio": 0.405},
+  {"modulo": "03-carbonio-acqua", "sezione": "solventi", "figura": "solventi", "punteggio": 0.3688},
+  {"modulo": "09-dimostrazione-clausius", "sezione": "approssimazioni", "figura": "ebollizione", "punteggio": 0.4022}
+ ],
+ "biology-02": [
+  {"modulo": "01-teoria-cellulare", "sezione": "compartimentazione", "figura": "cellule", "punteggio": 0.3557},
+  {"modulo": "02-domini-scala", "sezione": "vedere", "figura": "scala", "punteggio": 0.2807},
+  {"modulo": "16-glossario", "sezione": "trasporto", "figura": "diffusione", "punteggio": 0.4009},
+  {"modulo": "17-relazione-minima", "sezione": "reali", "figura": "minima", "punteggio": 0.4674}
+ ],
+ "biology-03": [
+  {"modulo": "01-anfifili-aggregati", "sezione": "aggregati", "figura": "aggregati", "punteggio": 0.4723},
+  {"modulo": "01-anfifili-aggregati", "sezione": "aggregati", "figura": "anfifili", "punteggio": 0.5142},
+  {"modulo": "03-cmc-crescita", "sezione": "crescita", "figura": "competizione", "punteggio": 0.3734},
+  {"modulo": "03-cmc-crescita", "sezione": "soglia", "figura": "aggregazione", "punteggio": 0.3547},
+  {"modulo": "16-glossario", "sezione": "molecole", "figura": "anfifili", "punteggio": 0.5125},
+  {"modulo": "16-glossario", "sezione": "strutture", "figura": "aggregati", "punteggio": 0.4763}
+ ],
+ "biology-04": [
+  {"modulo": "01-elementi-origine", "sezione": "esplosioni", "figura": "nucleosintesi", "punteggio": 0.4653},
+  {"modulo": "02-abbondanze-mezzo", "sezione": "conto", "figura": "abbondanze", "punteggio": 0.304}
+ ],
+ "biology-05": [
+  {"modulo": "01-nascita-classificazione", "sezione": "disco", "figura": "disco", "punteggio": 0.2813},
+  {"modulo": "02-carbonacee-murchison", "sezione": "solubili", "figura": "inventario", "punteggio": 0.3866},
+  {"modulo": "03-comete-campioni", "sezione": "cometa", "figura": "cometa", "punteggio": 0.3677},
+  {"modulo": "03-comete-campioni", "sezione": "deuterio", "figura": "deuterio", "punteggio": 0.5642},
+  {"modulo": "16-glossario", "sezione": "classi", "figura": "meteoriti", "punteggio": 0.4684}
+ ],
+ "biology-06": [
+  {"modulo": "01-mani-specchi-molecole", "sezione": "quattro", "figura": "enantiomeri", "punteggio": 0.3854},
+  {"modulo": "02-attivita-ottica-eccesso", "sezione": "eccesso", "figura": "eccesso", "punteggio": 0.6951},
+  {"modulo": "02-attivita-ottica-eccesso", "sezione": "ruota", "figura": "polarimetro", "punteggio": 0.4237},
+  {"modulo": "03-omochiralita-origine-amplificazione", "sezione": "ipotesi", "figura": "origini", "punteggio": 0.4991},
+  {"modulo": "03-omochiralita-origine-amplificazione", "sezione": "perche", "figura": "inibizione", "punteggio": 0.5804},
+  {"modulo": "16-glossario", "sezione": "misura", "figura": "eccesso", "punteggio": 0.4751}
+ ],
+ "biology-07": [
+  {"modulo": "01-oparin-miller", "sezione": "apparecchio", "figura": "apparato", "punteggio": 0.3385},
+  {"modulo": "02-atmosfera-strecker-formosio", "sezione": "adenina", "figura": "adenina", "punteggio": 0.5892},
+  {"modulo": "02-atmosfera-strecker-formosio", "sezione": "strecker", "figura": "strecker", "punteggio": 0.6645},
+  {"modulo": "03-nucleotidi-accumulo", "sezione": "cianosolfidica", "figura": "cianosolfidica", "punteggio": 0.5256},
+  {"modulo": "03-nucleotidi-accumulo", "sezione": "meta", "figura": "accumulo", "punteggio": 0.4538},
+  {"modulo": "10-caso-ribosio-fragile", "sezione": "misura", "figura": "ribosio", "punteggio": 0.5809},
+  {"modulo": "13-scoperta-cronologia", "sezione": "ribosio", "figura": "ribosio", "punteggio": 0.4486},
+  {"modulo": "16-glossario", "sezione": "reazioni", "figura": "strecker", "punteggio": 0.4952}
+ ],
+ "biology-08": [
+  {"modulo": "02-gibbs-accoppiamento-velocita", "sezione": "accoppiamento", "figura": "accoppiamento", "punteggio": 0.6377},
+  {"modulo": "02-gibbs-accoppiamento-velocita", "sezione": "barriera", "figura": "accelerazione", "punteggio": 0.3768},
+  {"modulo": "03-enzimi-michaelis-primi", "sezione": "enzimi", "figura": "enzima", "punteggio": 0.5426},
+  {"modulo": "03-enzimi-michaelis-primi", "sezione": "michaelis", "figura": "michaelis", "punteggio": 0.4971},
+  {"modulo": "16-glossario", "sezione": "cinetica", "figura": "profilo", "punteggio": 0.3469},
+  {"modulo": "16-glossario", "sezione": "enzimi", "figura": "enzima", "punteggio": 0.4451}
+ ],
+ "biology-09": [
+  {"modulo": "01-camini-serpentinizzazione", "sezione": "fumarole", "figura": "camini", "punteggio": 0.4787},
+  {"modulo": "01-camini-serpentinizzazione", "sezione": "serpentinizzazione", "figura": "serpentinizzazione", "punteggio": 0.6296},
+  {"modulo": "02-chemiosintesi-metanogenesi", "sezione": "fuori", "figura": "metanogenesi", "punteggio": 0.3649},
+  {"modulo": "02-chemiosintesi-metanogenesi", "sezione": "temperatura", "figura": "temperatura", "punteggio": 0.3711},
+  {"modulo": "03-ferrozolfo-gradienti-luca", "sezione": "acetilcoa", "figura": "acetilcoa", "punteggio": 0.6016},
+  {"modulo": "03-ferrozolfo-gradienti-luca", "sezione": "gradienti", "figura": "gradiente", "punteggio": 0.3795},
+  {"modulo": "19-sintesi", "sezione": "prima", "figura": "serpentinizzazione", "punteggio": 0.4309}
+ ],
+ "biology-10": [
+  {"modulo": "01-rna-ribozimi-ribosoma", "sezione": "mestieri", "figura": "forcina", "punteggio": 0.5493},
+  {"modulo": "02-copiatura-crescita", "sezione": "geometrica", "figura": "crescita", "punteggio": 0.4939},
+  {"modulo": "02-copiatura-crescita", "sezione": "stampo", "figura": "stampo", "punteggio": 0.5233},
+  {"modulo": "03-evoluzione-polimerasi-soglia", "sezione": "polimerasi", "figura": "tappe", "punteggio": 0.4537},
+  {"modulo": "03-evoluzione-polimerasi-soglia", "sezione": "tecnica", "figura": "selezione", "punteggio": 0.3674},
+  {"modulo": "07-errore-mondo-riprodotto", "sezione": "crescita", "figura": "parabolica", "punteggio": 0.4422}
+ ],
+ "biology-11": [
+  {"modulo": "01-doppia-elica-replicazione", "sezione": "elica", "figura": "elica", "punteggio": 0.3366},
+  {"modulo": "01-doppia-elica-replicazione", "sezione": "forcella", "figura": "forcella", "punteggio": 0.3762},
+  {"modulo": "02-trascrizione-traduzione", "sezione": "modello", "figura": "mrna", "punteggio": 0.3962},
+  {"modulo": "02-trascrizione-traduzione", "sezione": "trascrizione", "figura": "dogma", "punteggio": 0.4039},
+  {"modulo": "03-codice-genetico", "sezione": "degenerazione", "figura": "ridondanza", "punteggio": 0.422}
+ ],
+ "biology-12": [
+  {"modulo": "01-tipi-e-cause", "sezione": "riparazione", "figura": "correzione", "punteggio": 0.4739},
+  {"modulo": "01-tipi-e-cause", "sezione": "tipi", "figura": "tipi", "punteggio": 0.5496},
+  {"modulo": "02-tassi-e-probabilita", "sezione": "probabilita", "figura": "probabilita", "punteggio": 0.3509},
+  {"modulo": "03-soglia-e-catastrofe", "sezione": "bilancio", "figura": "quasispecie", "punteggio": 0.3983},
+  {"modulo": "03-soglia-e-catastrofe", "sezione": "dove", "figura": "soglia", "punteggio": 0.3053},
+  {"modulo": "07-errore-mutazioni-casuali", "sezione": "bisogno", "figura": "luria", "punteggio": 0.3402},
+  {"modulo": "16-glossario-mutazioni", "sezione": "tipi", "figura": "tipi", "punteggio": 0.4653}
+ ],
+ "biology-13": [
+  {"modulo": "01-mendel-e-punnett", "sezione": "segregazione", "figura": "mendel", "punteggio": 0.4879},
+  {"modulo": "01-mendel-e-punnett", "sezione": "segregazione", "figura": "punnett", "punteggio": 0.5523},
+  {"modulo": "03-fitness-e-selezione", "sezione": "diploidi", "figura": "falciforme", "punteggio": 0.292},
+  {"modulo": "16-glossario-eredita", "sezione": "popolazioni", "figura": "hardy", "punteggio": 0.5683},
+  {"modulo": "19-sintesi-eredita", "sezione": "frequenze", "figura": "hardy", "punteggio": 0.431}
+ ],
+ "biology-14": [
+  {"modulo": "01-modello-della-deriva", "sezione": "campionamento", "figura": "binomiale", "punteggio": 0.488},
+  {"modulo": "02-eterozigosi-e-fissazione", "sezione": "eterozigosi", "figura": "eterozigosi", "punteggio": 0.4703},
+  {"modulo": "02-eterozigosi-e-fissazione", "sezione": "fissazione", "figura": "fissazione", "punteggio": 0.4114},
+  {"modulo": "03-deriva-selezione-coalescenza", "sezione": "neutrale", "figura": "orologio", "punteggio": 0.4106},
+  {"modulo": "16-glossario-deriva", "sezione": "dimensioni", "figura": "collo", "punteggio": 0.463}
+ ],
+ "biology-15": [
+  {"modulo": "01-leggere-un-albero", "sezione": "parti", "figura": "albero", "punteggio": 0.528},
+  {"modulo": "02-costruire-un-albero", "sezione": "jukes", "figura": "saturazione", "punteggio": 0.4871},
+  {"modulo": "03-radice-e-luca", "sezione": "duedomini", "figura": "domini", "punteggio": 0.4113},
+  {"modulo": "03-radice-e-luca", "sezione": "radice", "figura": "radice", "punteggio": 0.48},
+  {"modulo": "16-glossario-albero", "sezione": "parti", "figura": "albero", "punteggio": 0.5697},
+  {"modulo": "19-sintesi-albero", "sezione": "radica", "figura": "radice", "punteggio": 0.4947}
+ ],
+ "biology-16": [
+  {"modulo": "01-orologi-radioattivi", "sezione": "eta", "figura": "decadimento", "punteggio": 0.4803},
+  {"modulo": "01-orologi-radioattivi", "sezione": "eta", "figura": "eta", "punteggio": 0.4923},
+  {"modulo": "02-isocrona-e-scala", "sezione": "esempio", "figura": "isocrona", "punteggio": 0.4042},
+  {"modulo": "09-dimostrazione-eta", "sezione": "eta", "figura": "decadimento", "punteggio": 0.451},
+  {"modulo": "19-sintesi-tempo", "sezione": "orologi", "figura": "eta", "punteggio": 0.433}
+ ],
+ "biology-17": [
+  {"modulo": "03-endosimbiosi-e-complessita", "sezione": "prove", "figura": "genomi", "punteggio": 0.4252},
+  {"modulo": "03-endosimbiosi-e-complessita", "sezione": "sesso", "figura": "sesso", "punteggio": 0.5105}
+ ],
+ "biology-18": [
+  {"modulo": "01-che-cosa-vuol-dire-estremo", "sezione": "gruppi", "figura": "temperatura", "punteggio": 0.3431},
+  {"modulo": "02-freddo-e-acqua", "sezione": "attivita", "figura": "acqua", "punteggio": 0.3445}
+ ],
+ "biology-19": [
+  {"modulo": "01-energia-dagli-elettroni", "sezione": "base", "figura": "torre", "punteggio": 0.288},
+  {"modulo": "01-energia-dagli-elettroni", "sezione": "rese", "figura": "bilancio", "punteggio": 0.4577},
+  {"modulo": "02-glicolisi-e-respirazione", "sezione": "respirazione", "figura": "chemiosmosi", "punteggio": 0.4498},
+  {"modulo": "03-accettori-e-chemiosintesi", "sezione": "quoziente", "figura": "metanogenesi", "punteggio": 0.3468},
+  {"modulo": "03-accettori-e-chemiosintesi", "sezione": "scala", "figura": "sedimento", "punteggio": 0.3973}
+ ],
+ "biology-20": [
+  {"modulo": "01-fasi-e-fotoni", "sezione": "fasi", "figura": "schemaz", "punteggio": 0.411},
+  {"modulo": "02-pigmenti-e-curva", "sezione": "curva", "figura": "curva", "punteggio": 0.4313},
+  {"modulo": "02-pigmenti-e-curva", "sezione": "pigmenti", "figura": "assorbimento", "punteggio": 0.4209},
+  {"modulo": "03-luce-di-altre-stelle", "sezione": "bordorosso", "figura": "bordo", "punteggio": 0.4657},
+  {"modulo": "03-luce-di-altre-stelle", "sezione": "pigmentistelle", "figura": "assorbimento", "punteggio": 0.447}
+ ],
+ "biology-21": [
+  {"modulo": "01-esponenziale-e-raddoppio", "sezione": "semilog", "figura": "esponenziale", "punteggio": 0.3521},
+  {"modulo": "02-fasi-e-conteggi", "sezione": "quattro", "figura": "fasi", "punteggio": 0.5086},
+  {"modulo": "03-logistica-e-monod", "sezione": "logistico", "figura": "logistica", "punteggio": 0.6042},
+  {"modulo": "03-logistica-e-monod", "sezione": "monod", "figura": "monod", "punteggio": 0.541},
+  {"modulo": "09-dimostrazione-logistica", "sezione": "parametri", "figura": "logistica", "punteggio": 0.4966},
+  {"modulo": "16-glossario-crescita", "sezione": "parametri", "figura": "monod", "punteggio": 0.4278}
+ ],
+ "biology-22": [
+  {"modulo": "01-flusso-e-equilibrio", "sezione": "bilancio", "figura": "bilancio", "punteggio": 0.3554},
+  {"modulo": "03-limiti-della-zona", "sezione": "zona", "figura": "flusso", "punteggio": 0.3592},
+  {"modulo": "03-limiti-della-zona", "sezione": "zona", "figura": "tempo", "punteggio": 0.3007},
+  {"modulo": "10-caso-venere", "sezione": "dati", "figura": "temperature", "punteggio": 0.3487}
+ ],
+ "biology-23": [
+  {"modulo": "01-pressione-e-profondita", "sezione": "assorbe", "figura": "spettro", "punteggio": 0.3347},
+  {"modulo": "02-eddington-e-convezione", "sezione": "limiti", "figura": "eddington", "punteggio": 0.3803},
+  {"modulo": "02-eddington-e-convezione", "sezione": "livello", "figura": "profilo", "punteggio": 0.492},
+  {"modulo": "03-retroazioni-ed-equilibri", "sezione": "termostato", "figura": "carbonati", "punteggio": 0.3001}
+ ],
+ "biology-24": [
+  {"modulo": "01-nane-rosse-e-orbite", "sezione": "riferimento", "figura": "keplero", "punteggio": 0.4822},
+  {"modulo": "02-rotazione-sincrona", "sezione": "tempo", "figura": "marea", "punteggio": 0.4435},
+  {"modulo": "05-dati-brillamenti", "sezione": "altaenergia", "figura": "brillamento", "punteggio": 0.3966}
+ ],
+ "biology-25": [
+  {"modulo": "02-modello-daisyworld", "sezione": "impianto", "figura": "crescita", "punteggio": 0.2819}
+ ],
+ "biology-26": [
+  {"modulo": "01-acqua-che-non-resta", "sezione": "superficie", "figura": "fasi", "punteggio": 0.4572},
+  {"modulo": "02-pagine-acqua", "sezione": "argille", "figura": "ere", "punteggio": 0.3034},
+  {"modulo": "02-pagine-acqua", "sezione": "valli", "figura": "jezero", "punteggio": 0.297},
+  {"modulo": "04-quando-bolle", "sezione": "marte", "figura": "fasi", "punteggio": 0.4276}
+ ],
+ "biology-27": [
+  {"modulo": "02-esperimenti-viking", "sezione": "lander", "figura": "viking", "punteggio": 0.4816},
+  {"modulo": "03-perclorati-e-radiazione", "sezione": "dove", "figura": "dose", "punteggio": 0.3347},
+  {"modulo": "05-dati-metano", "sezione": "misure", "figura": "metano", "punteggio": 0.6063},
+  {"modulo": "05-dati-metano", "sezione": "sorgenti", "figura": "ciclo", "punteggio": 0.3864},
+  {"modulo": "13-scoperta-cheyava", "sezione": "chimica", "figura": "redox", "punteggio": 0.507}
+ ],
+ "biology-28": [
+  {"modulo": "01-mondi-oceanici", "sezione": "galileiani", "figura": "risonanza", "punteggio": 0.2829},
+  {"modulo": "02-prove-oceano", "sezione": "indotto", "figura": "induzione", "punteggio": 0.5391},
+  {"modulo": "02-prove-oceano", "sezione": "inerzia", "figura": "sezione", "punteggio": 0.2947},
+  {"modulo": "03-maree-e-crosta", "sezione": "perche", "figura": "marea", "punteggio": 0.5097},
+  {"modulo": "03-maree-e-crosta", "sezione": "spessore", "figura": "spessore", "punteggio": 0.5284},
+  {"modulo": "09-dimostrazione-pressione", "sezione": "valori", "figura": "pressione", "punteggio": 0.3741}
+ ],
+ "biology-29": [
+  {"modulo": "01-una-luna-attiva", "sezione": "struttura", "figura": "sezione", "punteggio": 0.502},
+  {"modulo": "01-una-luna-attiva", "sezione": "superficie", "figura": "strisce", "punteggio": 0.3492},
+  {"modulo": "03-oceano-e-chimica", "sezione": "organiche", "figura": "scoperte", "punteggio": 0.3751}
+ ],
+ "biology-30": [
+  {"modulo": "01-una-luna-con-aria", "sezione": "altezza", "figura": "pressione", "punteggio": 0.3869},
+  {"modulo": "03-clima-e-laghi", "sezione": "ciclo", "figura": "laghi", "punteggio": 0.5343},
+  {"modulo": "03-clima-e-laghi", "sezione": "profilo", "figura": "struttura", "punteggio": 0.5057}
+ ],
+ "biology-31": [
+  {"modulo": "02-velocita-radiali", "sezione": "misure", "figura": "ampiezze", "punteggio": 0.3252},
+  {"modulo": "03-transiti", "sezione": "forma", "figura": "transito", "punteggio": 0.4115},
+  {"modulo": "03-transiti", "sezione": "grandezze", "figura": "profondita", "punteggio": 0.3239},
+  {"modulo": "09-dimostrazione-semiampiezza", "sezione": "enunciato", "figura": "rv", "punteggio": 0.3804},
+  {"modulo": "12-stima-probabilita", "sezione": "schema", "figura": "geometria", "punteggio": 0.3444}
+ ],
+ "biology-32": [
+  {"modulo": "01-spettroscopia-trasmissione", "sezione": "geometria", "figura": "anello", "punteggio": 0.4178},
+  {"modulo": "01-spettroscopia-trasmissione", "sezione": "segnale", "figura": "segnali", "punteggio": 0.4167},
+  {"modulo": "02-molecole-bande", "sezione": "nubi", "figura": "nubi", "punteggio": 0.4073},
+  {"modulo": "03-emissione-eclissi", "sezione": "brillanza", "figura": "contrasto", "punteggio": 0.3341},
+  {"modulo": "03-emissione-eclissi", "sezione": "fase", "figura": "eclissi", "punteggio": 0.5287},
+  {"modulo": "11-strumenti-jwst", "sezione": "strumenti", "figura": "bande", "punteggio": 0.4293}
+ ],
+ "biology-33": [
+  {"modulo": "02-bilancio-gas", "sezione": "relazione", "figura": "approccio", "punteggio": 0.4363},
+  {"modulo": "02-bilancio-gas", "sezione": "terrestri", "figura": "bilancio", "punteggio": 0.4444},
+  {"modulo": "03-disequilibrio-falsi", "sezione": "falsi", "figura": "falsi", "punteggio": 0.498},
+  {"modulo": "03-disequilibrio-falsi", "sezione": "misura", "figura": "disequilibrio", "punteggio": 0.5906},
+  {"modulo": "11-strumenti-osservatore", "sezione": "bande", "figura": "gas", "punteggio": 0.3778},
+  {"modulo": "13-scoperta-disequilibrio", "sezione": "risultato", "figura": "disequilibrio", "punteggio": 0.5387},
+  {"modulo": "14-ponte-tecnofirme", "sezione": "formalismo", "figura": "bayes", "punteggio": 0.4387}
+ ],
+ "biology-34": [
+  {"modulo": "01-rocce-che-viaggiano", "sezione": "fatto", "figura": "fuga", "punteggio": 0.3366},
+  {"modulo": "01-rocce-che-viaggiano", "sezione": "traversata", "figura": "tempi", "punteggio": 0.3939},
+  {"modulo": "02-sopravvivere-spazio", "sezione": "legge", "figura": "sopravvivenza", "punteggio": 0.4979},
+  {"modulo": "03-protezione-planetaria", "sezione": "categorie", "figura": "categorie", "punteggio": 0.5953},
+  {"modulo": "16-glossario-panspermia", "sezione": "categorie", "figura": "categorie", "punteggio": 0.4874}
+ ],
+ "biology-35": [
+  {"modulo": "03-drake-e-fermi", "sezione": "fa", "figura": "drake", "punteggio": 0.3077},
+  {"modulo": "03-drake-e-fermi", "sezione": "fa", "figura": "fattori", "punteggio": 0.3039}
+ ],
+ "chemistry-01": [
+  {"modulo": "01-massa-volume", "sezione": "stati", "figura": "stati", "punteggio": 0.4467},
+  {"modulo": "01-massa-volume", "sezione": "valori", "figura": "densita", "punteggio": 0.3128},
+  {"modulo": "04-tre-metodi", "sezione": "idrostatica", "figura": "archimede", "punteggio": 0.4472},
+  {"modulo": "16-glossario", "sezione": "miscugli", "figura": "classificazione", "punteggio": 0.458}
+ ],
+ "chemistry-02": [
+  {"modulo": "01-dentro-atomo", "sezione": "numeri", "figura": "notazione", "punteggio": 0.6081},
+  {"modulo": "01-dentro-atomo", "sezione": "particelle", "figura": "atomo", "punteggio": 0.3004},
+  {"modulo": "02-pesare-atomi", "sezione": "spettrometro", "figura": "spettrometro", "punteggio": 0.3896},
+  {"modulo": "09-leva-isotopi", "sezione": "tre", "figura": "spettro-mg", "punteggio": 0.4032},
+  {"modulo": "13-lamina-neutrone", "sezione": "lampi", "figura": "rutherford", "punteggio": 0.4138},
+  {"modulo": "19-sintesi", "sezione": "numeri", "figura": "notazione", "punteggio": 0.5957}
+ ],
+ "chemistry-03": [
+  {"modulo": "01-contare-pesando", "sezione": "massa-molare", "figura": "entita", "punteggio": 0.5149},
+  {"modulo": "01-contare-pesando", "sezione": "mole", "figura": "ponte", "punteggio": 0.3692},
+  {"modulo": "03-formule-analisi", "sezione": "combustione", "figura": "combustione", "punteggio": 0.2802},
+  {"modulo": "03-formule-analisi", "sezione": "composizione", "figura": "procedura", "punteggio": 0.4544}
+ ],
+ "chemistry-04": [
+  {"modulo": "01-colori-righe", "sezione": "balmer", "figura": "righe-idrogeno", "punteggio": 0.3932},
+  {"modulo": "01-colori-righe", "sezione": "spettro", "figura": "spettro-em", "punteggio": 0.3187},
+  {"modulo": "02-fotoni-livelli", "sezione": "fotoelettrico", "figura": "fotoelettrico", "punteggio": 0.3417},
+  {"modulo": "02-fotoni-livelli", "sezione": "salti", "figura": "livelli", "punteggio": 0.3503},
+  {"modulo": "03-orbita-orbitale", "sezione": "nodi", "figura": "radiale", "punteggio": 0.5969},
+  {"modulo": "03-orbita-orbitale", "sezione": "scatola", "figura": "scatola", "punteggio": 0.4511}
+ ],
+ "chemistry-05": [
+  {"modulo": "01-tavola-prevede", "sezione": "moderna", "figura": "tavola", "punteggio": 0.4211},
+  {"modulo": "01-tavola-prevede", "sezione": "moseley", "figura": "moseley", "punteggio": 0.3093},
+  {"modulo": "02-carica-efficace", "sezione": "andamenti", "figura": "zeff", "punteggio": 0.5828},
+  {"modulo": "02-carica-efficace", "sezione": "penetrazione", "figura": "penetrazione", "punteggio": 0.4873},
+  {"modulo": "03-configurazioni-proprieta", "sezione": "hund", "figura": "caselle", "punteggio": 0.506},
+  {"modulo": "03-configurazioni-proprieta", "sezione": "isoelettroniche", "figura": "isoelettronici", "punteggio": 0.4733},
+  {"modulo": "16-glossario", "sezione": "tavola", "figura": "tavola", "punteggio": 0.4275}
+ ],
+ "chemistry-06": [
+  {"modulo": "01-sale-pianura", "sezione": "equilibrio", "figura": "coulomb", "punteggio": 0.5041},
+  {"modulo": "01-sale-pianura", "sezione": "valenza", "figura": "lewis", "punteggio": 0.6097},
+  {"modulo": "02-cristallo-energia", "sezione": "ciclo", "figura": "born-haber", "punteggio": 0.61},
+  {"modulo": "02-cristallo-energia", "sezione": "confronto", "figura": "tendenze", "punteggio": 0.56},
+  {"modulo": "03-cariche-raggi", "sezione": "tendenze", "figura": "tendenze", "punteggio": 0.4349}
+ ],
+ "chemistry-07": [
+  {"modulo": "01-coppia-condivisa", "sezione": "curva", "figura": "h2", "punteggio": 0.5284},
+  {"modulo": "01-coppia-condivisa", "sezione": "lewis", "figura": "lewis-molecole", "punteggio": 0.673},
+  {"modulo": "02-cariche-risonanza", "sezione": "polarita", "figura": "dipolo", "punteggio": 0.5261},
+  {"modulo": "03-coppie-orbitali", "sezione": "orbitali-molecolari", "figura": "mo-h2", "punteggio": 0.5243},
+  {"modulo": "03-coppie-orbitali", "sezione": "valenza", "figura": "sovrapposizione", "punteggio": 0.5473},
+  {"modulo": "05-lunghezze-energie", "sezione": "energie", "figura": "ordine", "punteggio": 0.5107},
+  {"modulo": "16-glossario", "sezione": "lewis", "figura": "lewis-molecole", "punteggio": 0.4892},
+  {"modulo": "16-glossario", "sezione": "quantistica", "figura": "sovrapposizione", "punteggio": 0.4229},
+  {"modulo": "18-oltre-lewis", "sezione": "ossigeno", "figura": "mo-h2", "punteggio": 0.4497}
+ ],
+ "chemistry-08": [
+  {"modulo": "01-contare-gruppi", "sezione": "disposizioni", "figura": "disposizioni", "punteggio": 0.5598},
+  {"modulo": "02-coppie-cinque-sei", "sezione": "cinque", "figura": "forme", "punteggio": 0.5568},
+  {"modulo": "02-coppie-cinque-sei", "sezione": "solitarie", "figura": "angoli", "punteggio": 0.611},
+  {"modulo": "03-polarita-ibridi", "sezione": "dipoli", "figura": "dipoli", "punteggio": 0.4783},
+  {"modulo": "03-polarita-ibridi", "sezione": "limiti", "figura": "idruri", "punteggio": 0.4877},
+  {"modulo": "05-tabella-angoli", "sezione": "coppie", "figura": "idruri", "punteggio": 0.4387},
+  {"modulo": "09-relazione-coulson", "sezione": "verifiche", "figura": "ibridi", "punteggio": 0.374},
+  {"modulo": "11-spettrometro-microonde", "sezione": "dipolo", "figura": "clorometani", "punteggio": 0.347},
+  {"modulo": "16-glossario", "sezione": "gruppi", "figura": "disposizioni", "punteggio": 0.5626},
+  {"modulo": "19-sintesi", "sezione": "forme", "figura": "forme", "punteggio": 0.6939},
+  {"modulo": "19-sintesi", "sezione": "regole", "figura": "angoli", "punteggio": 0.453}
+ ],
+ "chemistry-09": [
+  {"modulo": "01-forze-fra-molecole", "sezione": "dipoli", "figura": "polari", "punteggio": 0.5828},
+  {"modulo": "01-forze-fra-molecole", "sezione": "dispersione", "figura": "london", "punteggio": 0.4658},
+  {"modulo": "02-legame-idrogeno-acqua", "sezione": "idruri", "figura": "idruri", "punteggio": 0.4687},
+  {"modulo": "02-legame-idrogeno-acqua", "sezione": "isomeri", "figura": "polari", "punteggio": 0.4374},
+  {"modulo": "03-ebollizione-superfici", "sezione": "trouton", "figura": "trouton", "punteggio": 0.6877},
+  {"modulo": "17-relazione-pressione", "sezione": "etanolo", "figura": "trouton", "punteggio": 0.436}
+ ],
+ "chemistry-10": [
+  {"modulo": "01-pressione-volume", "sezione": "barometro", "figura": "barometro", "punteggio": 0.5602},
+  {"modulo": "01-pressione-volume", "sezione": "charles", "figura": "charles", "punteggio": 0.3614},
+  {"modulo": "02-densita-miscele", "sezione": "miscele", "figura": "aria", "punteggio": 0.3407},
+  {"modulo": "03-cinetico-reali", "sezione": "parametro", "figura": "vdw-a", "punteggio": 0.4371},
+  {"modulo": "03-cinetico-reali", "sezione": "reali", "figura": "z", "punteggio": 0.5239},
+  {"modulo": "13-storia-gas", "sezione": "torricelli", "figura": "barometro", "punteggio": 0.5456},
+  {"modulo": "16-glossario", "sezione": "miscele", "figura": "velocita", "punteggio": 0.3959},
+  {"modulo": "18-limiti-ideale", "sezione": "vdw", "figura": "z", "punteggio": 0.5098}
+ ],
+ "chemistry-11": [
+  {"modulo": "01-stati-ordine", "sezione": "calore", "figura": "riscaldamento", "punteggio": 0.3188},
+  {"modulo": "01-stati-ordine", "sezione": "classi", "figura": "solidi", "punteggio": 0.4321},
+  {"modulo": "02-tensione-vapore", "sezione": "clausius", "figura": "clapeyron", "punteggio": 0.5271},
+  {"modulo": "02-tensione-vapore", "sezione": "valori", "figura": "tensione", "punteggio": 0.3563},
+  {"modulo": "03-diagrammi-stato", "sezione": "critico", "figura": "diagramma-co2", "punteggio": 0.4851},
+  {"modulo": "03-diagrammi-stato", "sezione": "diagramma", "figura": "diagramma-acqua", "punteggio": 0.5382},
+  {"modulo": "16-glossario", "sezione": "diagrammi", "figura": "diagramma-acqua", "punteggio": 0.4758}
+ ],
+ "chemistry-12": [
+  {"modulo": "02-molarita", "sezione": "diluizione", "figura": "diluizione", "punteggio": 0.3661},
+  {"modulo": "02-molarita", "sezione": "solido", "figura": "matraccio", "punteggio": 0.4136},
+  {"modulo": "03-concentrazioni-solubilita", "sezione": "curve", "figura": "solubilita", "punteggio": 0.409},
+  {"modulo": "03-concentrazioni-solubilita", "sezione": "ppm", "figura": "concentrazioni", "punteggio": 0.3016},
+  {"modulo": "16-glossario", "sezione": "laboratorio", "figura": "matraccio", "punteggio": 0.4488},
+  {"modulo": "19-sintesi", "sezione": "solubilita", "figura": "solubilita", "punteggio": 0.4555}
+ ],
+ "chemistry-13": [
+  {"modulo": "01-sali-equilibrio", "sezione": "equilibrio", "figura": "equilibrio", "punteggio": 0.4263},
+  {"modulo": "01-sali-equilibrio", "sezione": "ksp", "figura": "ione-comune", "punteggio": 0.4394},
+  {"modulo": "02-calcolare-solubilita", "sezione": "ab2", "figura": "ksp-s", "punteggio": 0.391},
+  {"modulo": "03-ione-comune-precipitazione", "sezione": "complessi", "figura": "complessi", "punteggio": 0.47},
+  {"modulo": "03-ione-comune-precipitazione", "sezione": "frazionata", "figura": "frazionata", "punteggio": 0.5054},
+  {"modulo": "04-titolazione-mohr", "sezione": "frazionata", "figura": "frazionata", "punteggio": 0.458},
+  {"modulo": "07-argento-faro", "sezione": "errore", "figura": "ione-comune", "punteggio": 0.4803},
+  {"modulo": "16-glossario", "sezione": "equilibrio", "figura": "equilibrio", "punteggio": 0.453}
+ ],
+ "chemistry-14": [
+  {"modulo": "02-rapporti-moli", "sezione": "catena", "figura": "mappa", "punteggio": 0.4221},
+  {"modulo": "03-reagente-limitante", "sezione": "avanzamento", "figura": "avanzamento", "punteggio": 0.4566},
+  {"modulo": "03-reagente-limitante", "sezione": "limitante", "figura": "limitante", "punteggio": 0.3939},
+  {"modulo": "19-sintesi", "sezione": "percorso", "figura": "mappa", "punteggio": 0.4904}
+ ],
+ "chemistry-15": [
+  {"modulo": "01-resa-aspirina", "sezione": "percentuale", "figura": "perdite", "punteggio": 0.3241},
+  {"modulo": "02-conversione-selettivita", "sezione": "complessiva", "figura": "passaggi", "punteggio": 0.3775},
+  {"modulo": "02-conversione-selettivita", "sezione": "convergente", "figura": "convergente", "punteggio": 0.4282},
+  {"modulo": "03-bilanci-riciclo", "sezione": "economia", "figura": "economia", "punteggio": 0.324},
+  {"modulo": "09-dimostrazione-riciclo", "sezione": "moltiplicano", "figura": "passaggi", "punteggio": 0.4225}
+ ],
+ "chemistry-16": [
+  {"modulo": "01-calore-lavoro-entalpia", "sezione": "esoendo", "figura": "entalpia", "punteggio": 0.4179},
+  {"modulo": "01-calore-lavoro-entalpia", "sezione": "segni", "figura": "sistema", "punteggio": 0.3662},
+  {"modulo": "02-calorimetri", "sezione": "bomba", "figura": "bomba", "punteggio": 0.41},
+  {"modulo": "02-calorimetri", "sezione": "tazza", "figura": "tazza", "punteggio": 0.3624},
+  {"modulo": "03-hess-formazione-legami", "sezione": "formazione", "figura": "formazione", "punteggio": 0.3419},
+  {"modulo": "03-hess-formazione-legami", "sezione": "legami", "figura": "legami", "punteggio": 0.3317},
+  {"modulo": "09-dimostrazione-entalpia", "sezione": "lavoro", "figura": "lavoro", "punteggio": 0.4953}
+ ],
+ "chemistry-18": [
+  {"modulo": "01-barriera-energia", "sezione": "distribuzione", "figura": "maxwell", "punteggio": 0.3469},
+  {"modulo": "01-barriera-energia", "sezione": "profilo", "figura": "profilo", "punteggio": 0.391},
+  {"modulo": "02-arrhenius", "sezione": "dieci", "figura": "raddoppio", "punteggio": 0.3559},
+  {"modulo": "02-arrhenius", "sezione": "grafico", "figura": "arrhenius", "punteggio": 0.486}
+ ],
+ "chemistry-19": [
+  {"modulo": "01-equilibrio-dinamico", "sezione": "opposto", "figura": "avvicinamento", "punteggio": 0.4154},
+  {"modulo": "03-quoziente-calcoli", "sezione": "gibbs", "figura": "logk", "punteggio": 0.3958},
+  {"modulo": "03-quoziente-calcoli", "sezione": "verso", "figura": "quoziente", "punteggio": 0.3707}
+ ],
+ "chemistry-20": [
+  {"modulo": "03-temperatura-van-t-hoff", "sezione": "equazione", "figura": "vanthoff", "punteggio": 0.3628}
+ ],
+ "chemistry-21": [
+  {"modulo": "09-tre-formule", "sezione": "kakb", "figura": "coppie", "punteggio": 0.5407},
+  {"modulo": "16-glossario", "sezione": "definizioni", "figura": "coppie", "punteggio": 0.4881}
+ ],
+ "chemistry-22": [
+  {"modulo": "01-ione-comune-tampone", "sezione": "quanto", "figura": "aggiunta", "punteggio": 0.5275},
+  {"modulo": "02-henderson-preparare", "sezione": "dalla", "figura": "henderson", "punteggio": 0.3393},
+  {"modulo": "03-capacita-titolazioni", "sezione": "curva", "figura": "debole", "punteggio": 0.4349},
+  {"modulo": "03-capacita-titolazioni", "sezione": "massima", "figura": "capacita", "punteggio": 0.3372},
+  {"modulo": "16-glossario", "sezione": "titolazioni", "figura": "forte", "punteggio": 0.4151}
+ ],
+ "chemistry-23": [
+  {"modulo": "02-pile-potenziali", "sezione": "anodo", "figura": "daniell", "punteggio": 0.5373},
+  {"modulo": "02-pile-potenziali", "sezione": "serie", "figura": "potenziali", "punteggio": 0.3916},
+  {"modulo": "03-nernst-faraday", "sezione": "dice", "figura": "nernst", "punteggio": 0.4466},
+  {"modulo": "16-glossario", "sezione": "frequenti", "figura": "elettrolisi", "punteggio": 0.385}
+ ],
+ "chemistry-24": [
+  {"modulo": "01-carbonio-alcani", "sezione": "alcani", "figura": "ebollizione", "punteggio": 0.4641},
+  {"modulo": "01-carbonio-alcani", "sezione": "disegnare", "figura": "formule", "punteggio": 0.4572},
+  {"modulo": "02-isomeri-forme", "sezione": "stessa", "figura": "isomeri", "punteggio": 0.3967},
+  {"modulo": "03-chiralita-gruppi", "sezione": "aromatici", "figura": "benzene", "punteggio": 0.3622},
+  {"modulo": "03-chiralita-gruppi", "sezione": "mano", "figura": "chirale", "punteggio": 0.3452},
+  {"modulo": "16-glossario", "sezione": "rappresentazioni", "figura": "formule", "punteggio": 0.4328}
+ ],
+ "chemistry-25": [
+  {"modulo": "01-monomeri-addizione", "sezione": "addizione", "figura": "radicalica", "punteggio": 0.4932},
+  {"modulo": "02-natta-condensazione", "sezione": "carothers", "figura": "carothers", "punteggio": 0.4758},
+  {"modulo": "03-massa-proprieta", "sezione": "classi", "figura": "struttura", "punteggio": 0.3527},
+  {"modulo": "03-massa-proprieta", "sezione": "esempio", "figura": "distribuzione", "punteggio": 0.3545}
+ ],
+ "physics-06": [
+  {"modulo": "02-la-seconda-legge-in-officina", "sezione": "bilance", "figura": "ascensore", "punteggio": 0.293},
+  {"modulo": "02-la-seconda-legge-in-officina", "sezione": "diagramma", "figura": "corpo-libero", "punteggio": 0.3126},
+  {"modulo": "05-una-molla-e-qualche-massa", "sezione": "risultati", "figura": "molla", "punteggio": 0.4526},
+  {"modulo": "07-le-forze-interne-si-cancellano", "sezione": "atwood", "figura": "atwood", "punteggio": 0.3797}
+ ],
+ "physics-09": [
+  {"modulo": "17-la-quantita-di-moto-in-una-pagina", "sezione": "grandezze", "figura": "physics-09-02", "punteggio": 0.3786}
+ ],
+ "physics-13": [
+  {"modulo": "03-l-energia-delle-orbite", "sezione": "efficace", "figura": "physics-13-02", "punteggio": 0.2838}
+ ],
+ "physics-14": [
+  {"modulo": "02-un-oceano-d-aria", "sezione": "manometri", "figura": "manometro", "punteggio": 0.3554}
+ ],
+ "physics-15": [
+  {"modulo": "01-la-spinta-dei-fluidi", "sezione": "origine", "figura": "cubo-immerso", "punteggio": 0.5376}
+ ],
+ "physics-17": [
+  {"modulo": "02-il-suono-nell-aria-sottile", "sezione": "mach", "figura": "physics-17-02", "punteggio": 0.32}
+ ],
+ "physics-22": [
+  {"modulo": "02-le-superfici-di-uguale-potenziale", "sezione": "equipotenziali", "figura": "equipotenziali", "punteggio": 0.5108}
+ ],
+ "physics-23": [
+  {"modulo": "02-le-file-dei-pannelli", "sezione": "kirchhoff", "figura": "due-maglie", "punteggio": 0.3936}
+ ],
+ "physics-26": [
+  {"modulo": "01-la-luce-sulle-terrazze", "sezione": "campi", "figura": "onda", "punteggio": 0.4075},
+  {"modulo": "02-le-finestre-sulla-collina", "sezione": "terra", "figura": "spettro", "punteggio": 0.4083},
+  {"modulo": "03-la-vela-nella-camera-a-vuoto", "sezione": "vela", "figura": "vela", "punteggio": 0.3765}
+ ],
+ "physics-27": [
+  {"modulo": "02-le-immagini-della-lanterna", "sezione": "raggi", "figura": "lente", "punteggio": 0.4682},
+  {"modulo": "03-il-telescopio-di-raca", "sezione": "cannocchiale", "figura": "telescopio", "punteggio": 0.5799},
+  {"modulo": "03-il-telescopio-di-raca", "sezione": "luce", "figura": "raccolta", "punteggio": 0.5566},
+  {"modulo": "07-il-cammino-piu-breve", "sezione": "superficie", "figura": "snell", "punteggio": 0.3883},
+  {"modulo": "17-le-parole-dell-ottica", "sezione": "lenti", "figura": "specchio", "punteggio": 0.4621},
+  {"modulo": "17-le-parole-dell-ottica", "sezione": "telescopi", "figura": "telescopio", "punteggio": 0.54}
+ ],
+ "physics-28": [
+  {"modulo": "02-i-telescopi-che-diventano-uno", "sezione": "pianeta", "figura": "risoluzione", "punteggio": 0.406},
+  {"modulo": "03-il-braccio-di-tenten", "sezione": "michelson", "figura": "michelson", "punteggio": 0.6921},
+  {"modulo": "03-il-braccio-di-tenten", "sezione": "onde", "figura": "ligo", "punteggio": 0.5121},
+  {"modulo": "07-la-somma-di-due-onde", "sezione": "film", "figura": "film", "punteggio": 0.4202},
+  {"modulo": "07-la-somma-di-due-onde", "sezione": "intensita", "figura": "frange", "punteggio": 0.4891},
+  {"modulo": "08-piu-luce-meno-luce", "sezione": "dove", "figura": "michelson", "punteggio": 0.5356},
+  {"modulo": "17-le-parole-dell-interferenza", "sezione": "young", "figura": "frange", "punteggio": 0.4239},
+  {"modulo": "17-le-parole-dell-interferenza", "sezione": "young", "figura": "young", "punteggio": 0.5244}
+ ],
+ "physics-29": [
+  {"modulo": "02-la-doppia-di-mardu", "sezione": "rayleigh", "figura": "risoluzione", "punteggio": 0.315},
+  {"modulo": "03-lo-spettrografo-di-arora", "sezione": "pianeti", "figura": "velocita", "punteggio": 0.4257},
+  {"modulo": "03-lo-spettrografo-di-arora", "sezione": "potere", "figura": "reticolo", "punteggio": 0.3622},
+  {"modulo": "10-il-diffrattometro-di-arel", "sezione": "bragg", "figura": "bragg", "punteggio": 0.4383},
+  {"modulo": "17-le-parole-della-diffrazione", "sezione": "aperture", "figura": "fenditura", "punteggio": 0.4337}
+ ],
+ "physics-30": [
+  {"modulo": "01-il-calore-che-se-ne-va", "sezione": "corponero", "figura": "spettri", "punteggio": 0.3461},
+  {"modulo": "03-il-bilancio-del-pianeta", "sezione": "equilibrio", "figura": "equilibrio", "punteggio": 0.32},
+  {"modulo": "07-tre-leggi-da-una-formula", "sezione": "classica", "figura": "catastrofe", "punteggio": 0.4204},
+  {"modulo": "09-la-sequenza-delle-stelle", "sezione": "hr", "figura": "hr", "punteggio": 0.4219},
+  {"modulo": "15-il-cielo-a-tre-kelvin", "sezione": "cobe", "figura": "cmb", "punteggio": 0.3622},
+  {"modulo": "17-le-parole-della-radiazione", "sezione": "corponero", "figura": "catastrofe", "punteggio": 0.4854}
+ ],
+ "physics-31": [
+  {"modulo": "01-le-linee-che-escono", "sezione": "chiuse", "figura": "flusso", "punteggio": 0.4811},
+  {"modulo": "02-il-condensatore-del-pianeta", "sezione": "capacita", "figura": "condensatore", "punteggio": 0.4366},
+  {"modulo": "02-il-condensatore-del-pianeta", "sezione": "temporali", "figura": "circuito", "punteggio": 0.4312},
+  {"modulo": "03-la-gravita-sotto-i-piedi", "sezione": "massimo", "figura": "gravita", "punteggio": 0.447},
+  {"modulo": "07-tre-simmetrie", "sezione": "filo", "figura": "simmetrie", "punteggio": 0.4291},
+  {"modulo": "07-tre-simmetrie", "sezione": "sfera", "figura": "sfera", "punteggio": 0.605},
+  {"modulo": "17-le-parole-del-campo", "sezione": "aria", "figura": "circuito", "punteggio": 0.5254}
+ ],
+ "physics-32": [
+  {"modulo": "01-la-forza-che-curva", "sezione": "cerchio", "figura": "orbita", "punteggio": 0.3228},
+  {"modulo": "01-la-forza-che-curva", "sezione": "incrociati", "figura": "selettore", "punteggio": 0.4458},
+  {"modulo": "02-il-cerchio-e-la-spirale", "sezione": "elica", "figura": "elica", "punteggio": 0.4698},
+  {"modulo": "03-le-fasce-e-le-luci", "sezione": "bottiglia", "figura": "specchio", "punteggio": 0.3783},
+  {"modulo": "03-le-fasce-e-le-luci", "sezione": "cosmici", "figura": "taglio", "punteggio": 0.4525},
+  {"modulo": "12-i-registri-della-sonda-rasol", "sezione": "larmor", "figura": "larmor", "punteggio": 0.43},
+  {"modulo": "17-le-parole-delle-cariche-in-moto", "sezione": "moto", "figura": "elica", "punteggio": 0.533}
+ ],
+ "physics-33": [
+  {"modulo": "01-l-ago-che-si-volta", "sezione": "calamita", "figura": "dipolo", "punteggio": 0.4699},
+  {"modulo": "01-l-ago-che-si-volta", "sezione": "spira", "figura": "spira", "punteggio": 0.4933},
+  {"modulo": "02-il-percorso-chiuso", "sezione": "solenoide", "figura": "solenoide", "punteggio": 0.4951},
+  {"modulo": "03-il-motore-sotto-la-crosta", "sezione": "mondi", "figura": "campo", "punteggio": 0.4492},
+  {"modulo": "03-il-motore-sotto-la-crosta", "sezione": "mondi", "figura": "pianeti", "punteggio": 0.5733},
+  {"modulo": "07-dal-tratto-al-dipolo", "sezione": "dipolo", "figura": "spira", "punteggio": 0.5286},
+  {"modulo": "17-le-parole-delle-correnti-e-dei-campi", "sezione": "correnti", "figura": "filo", "punteggio": 0.3885},
+  {"modulo": "17-le-parole-delle-correnti-e-dei-campi", "sezione": "dipoli", "figura": "dipolo", "punteggio": 0.4483}
+ ],
+ "physics-34": [
+  {"modulo": "01-la-spira-che-si-accende", "sezione": "modi", "figura": "faraday", "punteggio": 0.3593},
+  {"modulo": "02-il-circuito-che-sceglie", "sezione": "risonanza", "figura": "risonanza", "punteggio": 0.3878},
+  {"modulo": "03-la-risposta-del-sottosuolo", "sezione": "europa", "figura": "europa", "punteggio": 0.5188}
+ ],
+ "physics-35": [
+  {"modulo": "02-il-campo-fra-le-armature", "sezione": "spostamento", "figura": "spostamento", "punteggio": 0.4913},
+  {"modulo": "03-la-crosta-che-ricorda", "sezione": "registra", "figura": "temperature", "punteggio": 0.3198},
+  {"modulo": "06-la-lana-d-acciaio-e-la-rana-sospesa", "sezione": "debole", "figura": "curie", "punteggio": 0.4128},
+  {"modulo": "09-il-sigaro-e-il-fascio-d-argento", "sezione": "domanda", "figura": "sterngerlach", "punteggio": 0.4102},
+  {"modulo": "17-le-parole-del-magnetismo", "sezione": "ferro", "figura": "isteresi", "punteggio": 0.5511}
+ ],
+ "physics-36": [
+  {"modulo": "01-l-orologio-di-luce", "sezione": "orologio", "figura": "gamma", "punteggio": 0.3046},
+  {"modulo": "01-l-orologio-di-luce", "sezione": "simultaneita", "figura": "simultaneita", "punteggio": 0.4672},
+  {"modulo": "03-i-muoni-sotto-sette-atmosfere", "sezione": "contrazione", "figura": "muoni", "punteggio": 0.42},
+  {"modulo": "17-le-parole-della-relativita", "sezione": "luce", "figura": "doppler", "punteggio": 0.4353},
+  {"modulo": "17-le-parole-della-relativita", "sezione": "luce", "figura": "getti", "punteggio": 0.3914}
+ ],
+ "physics-37": [
+  {"modulo": "01-la-luce-scomposta", "sezione": "idrogeno", "figura": "balmer", "punteggio": 0.3577},
+  {"modulo": "02-il-laser-delle-nubi-di-ghiaccio", "sezione": "einstein", "figura": "laser", "punteggio": 0.5328},
+  {"modulo": "07-perche-l-idrogeno-si-vede-poco", "sezione": "livello", "figura": "livelli", "punteggio": 0.422},
+  {"modulo": "07-perche-l-idrogeno-si-vede-poco", "sezione": "massimo", "figura": "saha", "punteggio": 0.4453},
+  {"modulo": "17-le-parole-degli-atomi", "sezione": "amplificata", "figura": "laser", "punteggio": 0.452}
+ ],
+ "physics-38": [
+  {"modulo": "01-il-vuoto-nella-roccia", "sezione": "isotopi", "figura": "valle", "punteggio": 0.5247},
+  {"modulo": "01-il-vuoto-nella-roccia", "sezione": "rutherford", "figura": "rutherford", "punteggio": 0.4936},
+  {"modulo": "03-l-eta-della-foresta-di-pietra", "sezione": "orologio", "figura": "datazione", "punteggio": 0.4154},
+  {"modulo": "07-la-lavagna-di-loca", "sezione": "figli", "figura": "decadimento", "punteggio": 0.4782},
+  {"modulo": "17-le-parole-del-nucleo", "sezione": "legame", "figura": "legame", "punteggio": 0.4011},
+  {"modulo": "17-le-parole-del-nucleo", "sezione": "legame", "figura": "valle", "punteggio": 0.4477}
+ ],
+ "physics-39": [
+  {"modulo": "01-il-nucleo-che-si-spezza", "sezione": "catena", "figura": "fissione", "punteggio": 0.5376},
+  {"modulo": "02-il-muro-e-il-tunnel", "sezione": "pp", "figura": "ppchain", "punteggio": 0.5635},
+  {"modulo": "02-il-muro-e-il-tunnel", "sezione": "tunnel", "figura": "gamow", "punteggio": 0.5747},
+  {"modulo": "03-la-stella-come-un-lago-di-lava", "sezione": "durata", "figura": "durata", "punteggio": 0.4061},
+  {"modulo": "03-la-stella-come-un-lago-di-lava", "sezione": "trasporto", "figura": "sole", "punteggio": 0.5176},
+  {"modulo": "17-le-parole-della-fusione", "sezione": "fissione", "figura": "fissione", "punteggio": 0.5831},
+  {"modulo": "17-le-parole-della-fusione", "sezione": "fusione", "figura": "gamow", "punteggio": 0.4797}
+ ],
+ "physics-40": [
+  {"modulo": "02-le-galassie-che-fuggono", "sezione": "centro", "figura": "griglia", "punteggio": 0.2982},
+  {"modulo": "02-le-galassie-che-fuggono", "sezione": "lemaitre", "figura": "hubble", "punteggio": 0.5133},
+  {"modulo": "03-le-stromatoliti-e-i-primi-minuti", "sezione": "elio", "figura": "neutroni", "punteggio": 0.3626},
+  {"modulo": "07-tre-righe-per-l-universo", "sezione": "hubble", "figura": "hubble", "punteggio": 0.5197},
+  {"modulo": "17-le-parole-del-cosmo", "sezione": "quark", "figura": "quark", "punteggio": 0.4684},
+  {"modulo": "17-le-parole-del-cosmo", "sezione": "standard", "figura": "modello", "punteggio": 0.492}
+ ]
+}

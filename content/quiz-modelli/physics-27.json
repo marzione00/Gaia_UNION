@@ -939,6 +939,357 @@
      "why": "L’inverso si legge direttamente, senza fattori."
     }
    ]
+  },
+  {
+   "id": "ag-p27-specchio",
+   "topic": "uno specchio per vedersi interi",
+   "concepts": [
+    "riflessione e specchi piani"
+   ],
+   "difficulty": "base",
+   "seconds": 60,
+   "vars": [
+    {
+     "name": "h",
+     "from": 150,
+     "to": 200,
+     "step": 2
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Una persona alta \\({{h}}\\ \\mathrm{cm}\\) vuole vedersi per intero in uno specchio piano verticale. Quanto deve essere alto lo specchio?",
+   "explanation": "I raggi dai piedi all'occhio si riflettono a metà altezza, e così quelli dalla testa: basta uno specchio alto metà della persona, \\({{h/2}}\\ \\mathrm{cm}\\), a qualunque distanza.",
+   "choices": [
+    {
+     "text": "\\({{h/2}}\\ \\mathrm{cm}\\), a qualunque distanza",
+     "correct": true
+    },
+    {
+     "text": "\\({{h}}\\ \\mathrm{cm}\\), a qualunque distanza",
+     "why": "Ogni raggio si riflette a metà strada fra il punto e l'occhio."
+    },
+    {
+     "text": "\\({{h/2}}\\ \\mathrm{cm}\\), soltanto da vicino",
+     "why": "Allontanandosi la proporzione resta la stessa."
+    },
+    {
+     "text": "\\({{2*h}}\\ \\mathrm{cm}\\)",
+     "why": "L'immagine dista il doppio, e l'altezza utile dello specchio è metà."
+    },
+    {
+     "text": "dipende da quanto ci si allontana",
+     "why": "La distanza si semplifica nella similitudine dei triangoli."
+    }
+   ]
+  },
+  {
+   "id": "ag-p27-snell",
+   "topic": "la cannuccia spezzata",
+   "concepts": [
+    "rifrazione e legge di Snell"
+   ],
+   "difficulty": "base",
+   "seconds": 60,
+   "vars": [
+    {
+     "name": "g",
+     "from": 20,
+     "to": 60,
+     "step": 2
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un raggio passa dall'aria all'acqua con angolo d'incidenza di \\({{g}}\\) gradi. Come si comporta?",
+   "explanation": "Nell'acqua la luce è più lenta e l'indice di rifrazione maggiore: il raggio si avvicina alla normale. In senso opposto se ne allontana, e per questo una cannuccia immersa sembra spezzata.",
+   "figura": {
+    "w": 260,
+    "h": 200,
+    "alt": "Un raggio che scende dall’aria verso la superficie dell’acqua, con la normale tratteggiata.",
+    "items": [
+     {
+      "t": "poly",
+      "pts": [
+       [
+        20,
+        100
+       ],
+       [
+        240,
+        100
+       ],
+       [
+        240,
+        185
+       ],
+       [
+        20,
+        185
+       ]
+      ],
+      "c": "muted",
+      "fill": true,
+      "close": true
+     },
+     {
+      "t": "line",
+      "p": [
+       130,
+       20,
+       130,
+       180
+      ],
+      "c": "muted",
+      "dash": true
+     },
+     {
+      "t": "arrow",
+      "p": [
+       "=130-95*sin(g*pi/180)",
+       "=100-95*cos(g*pi/180)",
+       130,
+       100
+      ],
+      "s": "",
+      "c": "force"
+     },
+     {
+      "t": "text",
+      "p": [
+       210,
+       85
+      ],
+      "s": "aria",
+      "size": 13
+     },
+     {
+      "t": "text",
+      "p": [
+       210,
+       125
+      ],
+      "s": "acqua",
+      "size": 13
+     },
+     {
+      "t": "text",
+      "p": [
+       148,
+       34
+      ],
+      "s": "normale",
+      "size": 13,
+      "a": "start"
+     }
+    ]
+   },
+   "choices": [
+    {
+     "text": "si avvicina alla normale",
+     "correct": true
+    },
+    {
+     "text": "si allontana dalla normale",
+     "why": "Accade passando dall'acqua all'aria."
+    },
+    {
+     "text": "prosegue dritto",
+     "why": "Prosegue dritto soltanto lungo la normale."
+    },
+    {
+     "text": "torna tutto indietro",
+     "why": "La riflessione totale richiede di passare a un mezzo con indice minore."
+    },
+    {
+     "text": "cambia frequenza",
+     "why": "La frequenza resta la stessa; cambiano velocità e lunghezza d'onda."
+    }
+   ]
+  },
+  {
+   "id": "ag-p27-fibra",
+   "topic": "luce prigioniera",
+   "concepts": [
+    "riflessione totale",
+    "indice di rifrazione e dispersione"
+   ],
+   "difficulty": "media",
+   "seconds": 75,
+   "vars": [
+    {
+     "name": "l",
+     "from": 1,
+     "to": 60
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Una fibra ottica guida la luce per \\({{l}}\\ \\mathrm{km}\\) senza farla uscire dai lati. Quale condizione serve?",
+   "explanation": "La riflessione totale avviene quando la luce arriva dal mezzo con indice maggiore con un angolo superiore a quello limite. Il nucleo deve avere indice maggiore del rivestimento.",
+   "choices": [
+    {
+     "text": "il nucleo ha indice maggiore del rivestimento",
+     "correct": true
+    },
+    {
+     "text": "il nucleo ha indice minore del rivestimento",
+     "why": "Con indice minore all'interno la luce uscirebbe in parte a ogni urto."
+    },
+    {
+     "text": "il rivestimento è uno specchio metallico",
+     "why": "Un metallo assorbirebbe un po' di luce a ogni riflessione."
+    },
+    {
+     "text": "la fibra è perfettamente dritta",
+     "why": "La luce segue anche le curve ampie."
+    },
+    {
+     "text": "la luce entra perpendicolare alle pareti laterali",
+     "why": "Un raggio perpendicolare alla parete uscirebbe."
+    }
+   ]
+  },
+  {
+   "id": "ag-p27-metalente",
+   "topic": "mezza lente coperta",
+   "concepts": [
+    "lenti sottili e punti coniugati",
+    "raccolta della luce e magnitudine limite"
+   ],
+   "difficulty": "media",
+   "seconds": 75,
+   "vars": [
+    {
+     "name": "f",
+     "from": 10,
+     "to": 200,
+     "step": 10
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Una lente con focale di \\({{f}}\\ \\mathrm{cm}\\) forma su uno schermo l'immagine di una candela. Si copre metà della lente. Che cosa si vede?",
+   "explanation": "Da ogni punto della candela partono raggi verso tutta la lente. Quelli che attraversano la metà scoperta formano ancora l'immagine intera, con metà della luce.",
+   "figura": {
+    "w": 320,
+    "h": 170,
+    "alt": "Una candela, una lente coperta nella metà superiore e uno schermo con l’immagine.",
+    "items": [
+     {
+      "t": "line",
+      "p": [
+       15,
+       85,
+       305,
+       85
+      ],
+      "c": "muted",
+      "dash": true
+     },
+     {
+      "t": "arrow",
+      "p": [
+       45,
+       85,
+       45,
+       45
+      ],
+      "s": "",
+      "c": "force"
+     },
+     {
+      "t": "poly",
+      "pts": [
+       [
+        150,
+        25
+       ],
+       [
+        160,
+        85
+       ],
+       [
+        150,
+        145
+       ],
+       [
+        140,
+        85
+       ]
+      ],
+      "c": "force2",
+      "fill": true,
+      "close": true
+     },
+     {
+      "t": "rect",
+      "p": [
+       134,
+       22,
+       32,
+       62
+      ],
+      "s": "",
+      "c": "force4"
+     },
+     {
+      "t": "line",
+      "p": [
+       270,
+       25,
+       270,
+       145
+      ],
+      "c": "ax",
+      "w": 3
+     },
+     {
+      "t": "text",
+      "p": [
+       45,
+       105
+      ],
+      "s": "candela",
+      "size": 13
+     },
+     {
+      "t": "text",
+      "p": [
+       270,
+       162
+      ],
+      "s": "schermo",
+      "size": 13
+     }
+    ]
+   },
+   "choices": [
+    {
+     "text": "l'immagine intera, meno luminosa",
+     "correct": true
+    },
+    {
+     "text": "metà immagine",
+     "why": "Ogni parte della lente contribuisce a tutta l'immagine."
+    },
+    {
+     "text": "l'immagine intera, più piccola",
+     "why": "L'ingrandimento dipende da distanze e focale."
+    },
+    {
+     "text": "nessuna immagine",
+     "why": "La parte scoperta continua a focalizzare."
+    },
+    {
+     "text": "l'immagine capovolta rispetto a prima",
+     "why": "L'orientamento dell'immagine resta lo stesso."
+    }
+   ]
   }
  ]
 }

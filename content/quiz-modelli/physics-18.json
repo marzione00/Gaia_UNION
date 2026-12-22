@@ -1268,6 +1268,253 @@
      "why": "Il rapporto si legge direttamente, senza fattori."
     }
    ]
+  },
+  {
+   "id": "ag-p18-assol",
+   "topic": "raddoppiare la temperatura",
+   "concepts": [
+    "temperatura e principio zero",
+    "scale termometriche",
+    "leggi dei gas"
+   ],
+   "difficulty": "base",
+   "seconds": 60,
+   "vars": [
+    {
+     "name": "t",
+     "from": 5,
+     "to": 60
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un gas in un recipiente rigido passa da \\({{t}}\\ ^\\circ\\mathrm{C}\\) a \\({{2*t}}\\ ^\\circ\\mathrm{C}\\). La sua pressione:",
+   "explanation": "A volume costante la pressione è proporzionale alla temperatura assoluta. Da \\({{273+t}}\\ \\mathrm{K}\\) a \\({{273+2*t}}\\ \\mathrm{K}\\) la crescita è di pochi punti percentuali: raddoppiano i gradi Celsius, che partono da uno zero convenzionale.",
+   "choices": [
+    {
+     "text": "cresce di poco, meno di un quarto",
+     "correct": true
+    },
+    {
+     "text": "raddoppia",
+     "why": "Raddoppia il numero di gradi Celsius; conta la temperatura assoluta."
+    },
+    {
+     "text": "resta uguale, perché il volume è lo stesso",
+     "why": "A volume costante la pressione segue la temperatura."
+    },
+    {
+     "text": "quadruplica",
+     "why": "La pressione è proporzionale alla temperatura assoluta."
+    },
+    {
+     "text": "diminuisce, perché il gas si dilata",
+     "why": "Il recipiente è rigido."
+    }
+   ]
+  },
+  {
+   "id": "ag-p18-isot",
+   "topic": "una curva nel piano pressione-volume",
+   "concepts": [
+    "leggi dei gas",
+    "equazione del gas ideale"
+   ],
+   "difficulty": "media",
+   "seconds": 75,
+   "vars": [
+    {
+     "name": "v",
+     "from": 2,
+     "to": 40
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un gas occupa \\({{v}}\\ \\mathrm{L}\\) e segue la curva del disegno a temperatura costante. Se il volume raddoppia, la pressione:",
+   "explanation": "A temperatura costante il prodotto \\(pV\\) resta costante: volume doppio, pressione dimezzata. La curva è un ramo di iperbole.",
+   "figura": {
+    "w": 300,
+    "h": 200,
+    "alt": "Grafico della pressione in funzione del volume: un ramo di iperbole che scende.",
+    "items": [
+     {
+      "t": "axes",
+      "o": [
+       40,
+       165
+      ],
+      "x": [
+       235,
+       "V (L)"
+      ],
+      "y": [
+       145,
+       "p"
+      ],
+      "sx": 1,
+      "sy": 1,
+      "xt": [
+       [
+        70,
+        "{{v}}"
+       ],
+       [
+        140,
+        "{{2*v}}"
+       ]
+      ],
+      "yt": []
+     },
+     {
+      "t": "curva",
+      "o": [
+       40,
+       165
+      ],
+      "sx": 1,
+      "sy": 1,
+      "f": "7000/u",
+      "da": 55,
+      "a": 215,
+      "c": "force2"
+     },
+     {
+      "t": "line",
+      "p": [
+       110,
+       65,
+       110,
+       165
+      ],
+      "c": "muted",
+      "dash": true
+     },
+     {
+      "t": "line",
+      "p": [
+       180,
+       115,
+       180,
+       165
+      ],
+      "c": "muted",
+      "dash": true
+     }
+    ]
+   },
+   "choices": [
+    {
+     "text": "si dimezza",
+     "correct": true
+    },
+    {
+     "text": "raddoppia",
+     "why": "Il prodotto fra pressione e volume resta costante."
+    },
+    {
+     "text": "diventa un quarto",
+     "why": "La proporzionalità inversa è semplice, senza quadrati."
+    },
+    {
+     "text": "resta uguale",
+     "why": "Resta uguale la temperatura."
+    },
+    {
+     "text": "diminuisce di \\({{v}}\\) unità",
+     "why": "La pressione cambia per un fattore, indipendente dal volume di partenza."
+    }
+   ]
+  },
+  {
+   "id": "ag-p18-legg",
+   "topic": "molecole leggere e pesanti",
+   "concepts": [
+    "velocità quadratica media",
+    "equipartizione dell'energia"
+   ],
+   "difficulty": "media",
+   "seconds": 75,
+   "vars": [
+    {
+     "name": "t",
+     "from": 200,
+     "to": 600,
+     "step": 10
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "In una miscela di idrogeno e ossigeno a \\({{t}}\\ \\mathrm{K}\\), quali molecole sono in media più veloci?",
+   "explanation": "Alla stessa temperatura l'energia cinetica media è la stessa. La massa dell'ossigeno è sedici volte quella dell'idrogeno, e la velocità tipica quattro volte minore.",
+   "choices": [
+    {
+     "text": "quelle di idrogeno, circa quattro volte",
+     "correct": true
+    },
+    {
+     "text": "quelle di ossigeno, perché hanno più energia",
+     "why": "L'energia cinetica media è la stessa per tutte."
+    },
+    {
+     "text": "le due specie hanno la stessa velocità",
+     "why": "È uguale l'energia media; le masse sono diverse."
+    },
+    {
+     "text": "quelle di idrogeno, circa sedici volte",
+     "why": "La velocità va con la radice del rapporto fra le masse."
+    },
+    {
+     "text": "quelle di ossigeno, circa quattro volte",
+     "why": "Le molecole più pesanti sono più lente."
+    }
+   ]
+  },
+  {
+   "id": "ag-p18-press",
+   "topic": "da dove viene la pressione",
+   "concepts": [
+    "teoria cinetica della pressione"
+   ],
+   "difficulty": "base",
+   "seconds": 60,
+   "vars": [
+    {
+     "name": "n",
+     "from": 1,
+     "to": 60
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un recipiente contiene \\({{n}}\\) grammi di gas. Che cosa produce la pressione sulle pareti?",
+   "explanation": "La pressione è la forza media degli urti delle molecole sulla parete, divisa per l'area. Cresce con il numero di molecole per unità di volume e con la loro energia media.",
+   "choices": [
+    {
+     "text": "gli urti delle molecole contro le pareti",
+     "correct": true
+    },
+    {
+     "text": "il peso del gas",
+     "why": "In un recipiente piccolo il peso conta pochissimo, e la pressione agisce in ogni direzione."
+    },
+    {
+     "text": "la repulsione fra le molecole",
+     "why": "In un gas ideale le molecole si ignorano fra un urto e l'altro."
+    },
+    {
+     "text": "l'attrito del gas con le pareti",
+     "why": "La pressione è perpendicolare alla parete ed esiste anche nel gas fermo."
+    },
+    {
+     "text": "la dilatazione delle pareti",
+     "why": "Le pareti subiscono la pressione del gas."
+    }
+   ]
   }
  ]
 }

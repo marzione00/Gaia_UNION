@@ -38,7 +38,7 @@ with sync_playwright() as p:
     try:
         page.goto(url,wait_until='domcontentloaded',timeout=90000);ready();frame()
         check('Welcome offers search, paths and map','GAIA.atlas.sheet==="welcome" && ["atlas-welcome-search","atlas-welcome-paths","atlas-welcome-map"].every(id=>GAIA.buttons.some(b=>b.id===id))')
-        action('atlas-close')
+        page.keyboard.press('Escape');page.wait_for_function('GAIA.atlas.sheet===null&&!GAIA.state.atlasIngresso',timeout=30000);frame()
         check('One million stars still rendered','GAIA.diagnostics().starsDrawn===1000000')
         check('30 thematic areas on four arms, permanent 3D markers','GAIA.world.systems.length===30 && new Set(GAIA.world.systems.map(s=>s.sector)).size===4 && GAIA.diagnostics().atlasMarkers>0')
         check('No initial visit awards progress','GAIA.store.data.atlas.visited.length===0')

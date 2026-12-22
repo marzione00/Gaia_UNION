@@ -85,6 +85,12 @@ Le voci seguono il percorso dei moduli del pianeta: il flusso e la legge di Gaus
 
 **Circuito elettrico globale.** Il circuito formato dal suolo e dalla ionosfera, che si comportano come un condensatore sferico, dalla corrente di bel tempo che lo scarica e dai temporali che lo ricaricano.
 
+::: figura libro-circuito
+{"w":760,"h":280,"items":[{"t":"rect","p":[40,230,680,30],"c":"body","r":2},{"t":"text","p":[380,250],"s":"superficie terrestre, carica negativa","c":"ax","size":11},{"t":"rect","p":[40,40,680,22],"c":"muted","r":2},{"t":"text","p":[380,56],"s":"ionosfera, circa +250 kV","c":"ax","size":11},{"t":"poly","pts":[[100,170],[110,140],[140,125],[170,118],[205,124],[235,140],[245,170]],"c":"ax","w":1.8,"close":true},{"t":"text","p":[170,160],"s":"temporale","c":"ax","size":11},{"t":"arrow","p":[170,116,170,66],"c":"force4","w":2.4,"head":9},{"t":"text","p":[178,95],"s":"corrente verso l'alto","c":"force4","size":10,"a":"start"},{"t":"poly","pts":[[155,172],[165,195],[155,198],[170,226]],"c":"force","w":2},{"t":"arrow","p":[480,66,480,226],"c":"force2","w":1.6,"head":8},{"t":"arrow","p":[570,66,570,226],"c":"force2","w":1.6,"head":8},{"t":"arrow","p":[660,66,660,226],"c":"force2","w":1.6,"head":8},{"t":"text","p":[290,140],"s":"bel tempo","c":"force2","size":11,"a":"start"},{"t":"text","p":[290,158],"s":"2 pA/m², in totale circa 1 kA","c":"force2","size":10,"a":"start"},{"t":"text","p":[290,205],"s":"E ≈ 130 V/m verso il basso","c":"force2","size":10,"a":"start"}]}
+---
+Il circuito elettrico globale. I temporali portano carica positiva verso la ionosfera, che si mantiene a circa $250$ kV rispetto al suolo; nelle regioni di bel tempo una corrente di circa $2$ pA/m² scende attraverso l'aria debolmente conduttrice, per un totale di circa $1$ kA su tutto il pianeta, e il campo vicino al suolo vale circa $130$ V/m.
+:::
+
 ## Per verificare le voci {#verifica}
 
 ::: esercizio Il flusso di un cubo [base]

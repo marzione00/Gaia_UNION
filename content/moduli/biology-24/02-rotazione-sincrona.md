@@ -54,6 +54,12 @@ La terza riga è la proporzionalità che il programma usa per i confronti, e la 
 
 L'ultima riga mostra che {{pianeta}} non è sincronizzato, e infatti il suo giorno dura {{dayh|2}} ore contro i {{year|1}} giorni terrestri dell'anno.
 
+::: figura libro-marea
+{"w":860,"h":300,"items":[{"t":"line","p":[250,40,250,250],"c":"ax","w":1.4},{"t":"text","p":[238,60],"s":"Terra, 1 UA dal Sole","c":"ax","size":11,"a":"end"},{"t":"text","p":[258.0,60],"s":"1","c":"force2","size":11,"a":"start"},{"t":"text","p":[238,100],"s":"Mercurio, 0,387 UA","c":"ax","size":11,"a":"end"},{"t":"rect","p":[250,87,123.7,16],"c":"force2","r":2},{"t":"text","p":[381.7,100],"s":"3·10⁻³","c":"force2","size":11,"a":"start"},{"t":"text","p":[238,140],"s":"Proxima b","c":"ax","size":11,"a":"end"},{"t":"rect","p":[250,127,302.9,16],"c":"force2","r":2},{"t":"text","p":[560.9,140],"s":"9·10⁻⁷","c":"force2","size":11,"a":"start"},{"t":"text","p":[238,180],"s":"TRAPPIST-1e","c":"ax","size":11,"a":"end"},{"t":"rect","p":[250,167,355.5,16],"c":"force2","r":2},{"t":"text","p":[613.5,180],"s":"8·10⁻⁸","c":"force2","size":11,"a":"start"},{"t":"text","p":[238,220],"s":"TRAPPIST-1b","c":"ax","size":11,"a":"end"},{"t":"rect","p":[250,207,476.7,16],"c":"force2","r":2},{"t":"text","p":[734.7,220],"s":"3·10⁻¹⁰","c":"force2","size":11,"a":"start"},{"t":"line","p":[250,250,250,255],"c":"muted","w":1},{"t":"text","p":[250,270],"s":"1","c":"muted","size":10},{"t":"line","p":[350,250,350,255],"c":"muted","w":1},{"t":"text","p":[350,270],"s":"10⁻²","c":"muted","size":10},{"t":"line","p":[450,250,450,255],"c":"muted","w":1},{"t":"text","p":[450,270],"s":"10⁻⁴","c":"muted","size":10},{"t":"line","p":[550,250,550,255],"c":"muted","w":1},{"t":"text","p":[550,270],"s":"10⁻⁶","c":"muted","size":10},{"t":"line","p":[650,250,650,255],"c":"muted","w":1},{"t":"text","p":[650,270],"s":"10⁻⁸","c":"muted","size":10},{"t":"line","p":[750,250,750,255],"c":"muted","w":1},{"t":"text","p":[750,270],"s":"10⁻¹⁰","c":"muted","size":10},{"t":"text","p":[500,290],"s":"tempo di sincronizzazione relativo alla Terra","c":"muted","size":10}]}
+---
+Tempo necessario per raggiungere la rotazione sincrona, relativo a quello di un pianeta uguale alla Terra a $1$ UA dal Sole, calcolato con la proporzionalità ad $a^6/M^2$ a parità di proprietà del pianeta. Per Proxima b e TRAPPIST-1e il tempo è da un milione a dieci milioni di volte più breve.
+:::
+
 ## Che cosa comporta la sincronia {#comporta}
 
 | Conseguenza | Contenuto |

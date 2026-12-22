@@ -84,7 +84,7 @@ export class AtlasScene {
             const at=alongRoute(this.routeParts,time*.05/Math.max(1,ids.length-1));
             if(at){const d=Math.hypot(...at.map((v,k)=>v-world.eye[k])),s=2*d*Math.tan(world.fov/2)*9/R.h,frame=billboard(at,world.eye,world.target,s);R.drawMesh('atlas-hex-fill',world.vp,frame,{eye:world.eye,tint:[1,.95,.78,1],material:16,opacity:.95});R.drawMesh('atlas-hex',world.vp,frame,{eye:world.eye,tint:[1,1,1,1],material:16,opacity:.9});}}
         if(!path)this.passages(world,passages,selected);
-        const selectedIds=new Set(ids),radius=layout.compact?14:18;
+        const selectedIds=new Set(ids),radius=layout.raggio||(layout.compact?14:18);
         for(const point of world.projections){if(point.type!=='system'||point.depth<=0)continue;
             point.r=24; // 48 CSS px hit diameter, kept consistent with the visible marker.
             if(!contains(layout.map,point.x,point.y))continue;

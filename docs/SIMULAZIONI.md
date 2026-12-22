@@ -2,11 +2,11 @@
 
 La voce SIMULAZIONI della barra del sito apre la scelta della prova e poi una console a riga di comando dove lo
 studente sostiene una prova a risposta multipla con il cronometro, la consegna e la valutazione in centesimi. Alla console si arriva da quattro
-parti: la barra del sito su ogni pagina, il menù del telefono, la prima scelta del benvenuto e il pulsante della
+parti: la barra del sito su ogni pagina, il menù del telefono, la carta «Mettiti alla prova» dell'ingresso e il pulsante della
 scheda di una unità, che apre subito la prova su quell'unità. I quesiti vengono estratti al momento dai
 modelli parametrici descritti in `docs/QUIZ_MODELLI.md`, quindi due prove non portano gli stessi numeri.
 
-Il codice sta in otto file, nessuno dei quali tocca il canvas tranne `vista.js`:
+Il codice sta in questi file, nessuno dei quali tocca il canvas tranne `vista.js` e `figura.js`:
 
 | File | Che cosa fa |
 |---|---|
@@ -19,6 +19,8 @@ Il codice sta in otto file, nessuno dei quali tocca il canvas tranne `vista.js`:
 | `src/quiz/banche.js` | legge il registro e scarica soltanto le banche dell'ambito chiesto |
 | `src/quiz/mappa.js` | tiene lo stato di ogni quesito della prova per la mappa accanto al registro |
 | `src/quiz/referto.js` | compone, impagina e scrive il risultato della simulazione in PDF |
+| `src/quiz/padronanza.js` | tiene gli esiti recenti di ogni concetto, sceglie i modelli del recupero e il modulo da studiare |
+| `src/quiz/figura.js` | calcola la figura di un quesito e la disegna sullo schermo, nel PDF e in SVG |
 | `src/quiz/metriche.js` | le larghezze dei caratteri standard del PDF, generate da `tools/metriche_pdf.py` |
 
 ## La scelta della prova
@@ -89,6 +91,50 @@ Dalla 2.5.0 `VAI <n>` porta al quesito n durante la prova; a prova chiusa `CORRE
 quesito con l'esito, la risposta data, il motivo per cui è sbagliata, quella esatta e la spiegazione, e
 `CORREZIONE <n>` fa lo stesso per un solo quesito. `PDF` (o `STAMPA`) scarica il risultato stampabile e `MAPPA` apre la mappa della
 prova sugli schermi che non hanno spazio per tenerla accanto al registro.
+
+Dalla 2.7.0 `STUDIA <n>` apre il modulo che spiega il concetto n dell'ultimo elenco, `PADRONANZA` elenca i concetti da
+riprendere in tutte le prove fatte e `RECUPERO` avvia la prova di ripasso. Sono pulsanti anche questi, e ogni riga di
+un concetto debole si tocca.
+
+## La padronanza dei concetti
+
+Ogni quesito dichiara i concetti della carta che mette alla prova. Alla consegna il diario aggiunge un esito a ciascuno,
+uno se la risposta è esatta e zero se è errata oppure omessa, e tiene soltanto gli ultimi sei: la misura segue lo studio
+recente. Sotto il 60 per cento il concetto è da riprendere; dall'80 per cento in su, con almeno tre esiti, è acquisito;
+negli altri casi è avviato. Il diario ricorda anche i modelli sbagliati, che escono dall'elenco alla prima risposta
+esatta. La prova di recupero prende prima quelli, dal più sbagliato, e poi un altro modello per ciascun concetto debole,
+fino a venti quesiti. I numeri cambiano, quindi si ripete il ragionamento.
+
+Il modulo da studiare si trova nell'indice dei moduli: fra quelli che dichiarano il concetto vince un capitolo di base in
+cui il concetto viene presto.
+
+## Le figure dei quesiti
+
+Un modello può portare una `figura`, scritta in `tools/figure_quiz.py` con espressioni nelle sue variabili: i numeri
+estratti decidono pendenze, angoli ed etichette. La stessa descrizione si disegna con i triangoli del sito, con i
+percorsi vettoriali del PDF e in SVG nella versione leggera. Nel registro resta la descrizione a parole.
+
+## La prova per la classe
+
+`leggera.html#/docente` prepara una prova da consegnare: unità, numero dei quesiti, argomenti avanzati, seme e da una a
+quattro versioni con semi consecutivi. Ne escono il collegamento alla versione leggera e quello alla console, un codice
+QR, un foglio per versione e le soluzioni a parte, che si stampano dal browser. «Tutta la disciplina» prende le unità di
+base; quelle avanzate si aggiungono con la loro casella. A mano si scelgono al più sessanta unità, il limite degli
+indirizzi.
+
+Il collegamento porta `v`, l'impronta dei quesiti composti. Quando una banca cambia e i quesiti con lei, la pagina avvisa
+chi lo apre. Chi conosce ambito, seme e lunghezza ricostruisce la prova, e la correzione compare alla consegna: per una
+verifica con voto convengono i fogli stampati senza codice QR.
+
+I quesiti dipendono soltanto da ambito, seme, lunghezza e argomenti avanzati. `src/quiz/banche.js` restituisce le banche
+nell'ordine del registro, qualunque sia quello di arrivo, e dichiara quelle mancanti, senza le quali la prova non parte.
+
+## La versione leggera
+
+`leggera.html`, con i file di `src/leggera/`, offre in HTML le stesse unità: elenco, moduli, capitoli, prove, ripasso e
+pagina del docente. Usa lo stesso diario, quindi una prova fatta lì entra nella storia e nella padronanza del sito 3D.
+Le risposte di una prova aperta restano nella scheda del browser, e una prova consegnata si rilegge tornando da un modulo
+oppure ricaricando, senza essere contata due volte.
 
 ## La console sullo schermo
 
@@ -175,9 +221,9 @@ movimento ridotto, e la console torna al disegno essenziale senza perdere un com
 
 ## Il caricamento delle banche
 
-Le banche pesano 3,7 megabyte per le quattro discipline, quindi la pagina non
+Le banche pesano 4 megabyte per le quattro discipline, quindi la pagina non
 le scarica tutte. La console legge prima il registro
-`content/quiz-modelli/index.json`, 34825 byte, generato da
+`content/quiz-modelli/index.json`, 34830 byte, generato da
 `node scripts/quiz-modelli.mjs` insieme a `docs/QUIZ_MODELLI.md`: per ogni banca dichiara unità, pianeta, disciplina,
 titolo, percorso, numero di modelli, numero di concetti e riserva. Da quel solo registro `AMBITI` elenca tutte le
 unità e le discipline. I file delle banche arrivano al primo comando che ne ha bisogno, soltanto quelli dell'ambito
@@ -188,11 +234,12 @@ scelto, e restano in memoria per la sessione (`src/quiz/banche.js`).
 Il diario conserva la prova aperta come ambito, seme, lunghezza, indice e risposte date: i quesiti non vengono
 salvati, perché lo stesso seme li ricostruisce uguali, e il diario resta piccolo. Rientrando nella console la prova
 riprende dal quesito dove era rimasta, e il cronometro conta anche il tempo passato fuori. Gli esiti consegnati finiscono nella
-scheda TACCUINO del diario, le ultime dodici prove, ciascuna con ambito, valutazione, conteggi e seme.
+scheda TACCUINO del diario, le ultime sessanta prove, ciascuna con ambito, valutazione, conteggi e seme.
 
 L'indirizzo porta `ambito`, `seme` e `quesiti` della prova in corso, quindi un docente può consegnare alla classe lo
 stesso compito copiando il collegamento: `#/terminale?ambito=math-c04&seme=1234&quesiti=30` riapre quella prova
-identica su qualunque dispositivo.
+identica su qualunque dispositivo. Dalla 2.7.0 vale anche per chi ha altre banche già in memoria o preferisce includere
+gli avanzati: conta l'indirizzo.
 
 ## I test
 
@@ -204,4 +251,6 @@ i pulsanti, la mappa e i rettangoli delle alternative; `tests/mappa.test.mjs` (3
 griglia; `tests/referto.test.mjs` (4) il contenuto del risultato in PDF, l'impaginazione dentro i margini, i caratteri
 standard che scrivono ogni simbolo delle banche e la struttura del file PDF con il suo testo; `tests/banche.test.mjs` (6) che si scarichi solo quello che serve;
 `tests/console.test.mjs` (8) la scena dentro il sito, i tasti, l'indirizzo, i campi del diario e la divisione fra
-argomenti di base e avanzati.
+argomenti di base e avanzati. Dalla 2.7.0 `tests/padronanza.test.mjs` e `tests/figura.test.mjs` controllano la misura dei
+concetti e le figure, `tests/leggera.test.mjs` la prova condivisa, l'impronta, i fogli, il codice QR e il diario fra due
+schede. `tools/qa_leggera_browser.py` percorre la versione leggera in Chromium e `tools/qa_webkit.py` in WebKit.

@@ -1179,6 +1179,279 @@
      "why": "Quello è lo spessore del film, in micrometri."
     }
    ]
+  },
+  {
+   "id": "ag-p25-soglia",
+   "topic": "luce rossa e luce violetta",
+   "concepts": [
+    "effetto fotoelettrico"
+   ],
+   "difficulty": "base",
+   "seconds": 60,
+   "vars": [
+    {
+     "name": "p",
+     "from": 1,
+     "to": 40
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Una lampada rossa da \\({{p}}\\ \\mathrm{W}\\) lascia intatto un metallo; una debole luce violetta ne estrae elettroni. Perché?",
+   "explanation": "Ogni elettrone assorbe un fotone, la cui energia \\(hf\\) dipende dalla frequenza. I fotoni rossi, per quanto numerosi, sono ciascuno sotto la soglia; quelli violetti la superano.",
+   "choices": [
+    {
+     "text": "ogni fotone violetto ha energia sufficiente, ogni fotone rosso ne ha troppo poca",
+     "correct": true
+    },
+    {
+     "text": "la luce violetta è più intensa",
+     "why": "Qui è più debole: conta l'energia del singolo fotone."
+    },
+    {
+     "text": "la luce rossa viene tutta riflessa",
+     "why": "Anche se assorbita, ogni suo fotone resta sotto la soglia."
+    },
+    {
+     "text": "gli elettroni accumulano energia dal violetto poco a poco",
+     "why": "L'emissione è immediata: un elettrone assorbe un fotone."
+    },
+    {
+     "text": "la luce rossa è troppo lenta",
+     "why": "Nel vuoto tutte le frequenze viaggiano alla stessa velocità."
+    }
+   ]
+  },
+  {
+   "id": "ag-p25-inten",
+   "topic": "aumentare l'intensità",
+   "concepts": [
+    "effetto fotoelettrico",
+    "energia e quantità di moto del fotone"
+   ],
+   "difficulty": "media",
+   "seconds": 75,
+   "vars": [
+    {
+     "name": "k",
+     "from": 2,
+     "to": 40
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Su un metallo arriva luce sopra la soglia. Se ne aumenta l'intensità di \\({{k}}\\) volte alla stessa frequenza. Gli elettroni emessi:",
+   "explanation": "L'intensità conta i fotoni al secondo: aumentano gli elettroni emessi. L'energia massima di ciascuno, \\(hf-W\\), dipende dalla frequenza e resta uguale.",
+   "choices": [
+    {
+     "text": "sono \\({{k}}\\) volte più numerosi, con la stessa energia massima",
+     "correct": true
+    },
+    {
+     "text": "hanno energia massima \\({{k}}\\) volte maggiore",
+     "why": "L'energia di ciascuno dipende dalla frequenza."
+    },
+    {
+     "text": "sono altrettanti, ma più veloci",
+     "why": "Aumentano i fotoni, e con essi gli elettroni."
+    },
+    {
+     "text": "sono \\({{k}}\\) volte più numerosi e più energetici",
+     "why": "Aumenta il numero; l'energia massima resta quella."
+    },
+    {
+     "text": "restano gli stessi in numero ed energia",
+     "why": "Più fotoni al secondo estraggono più elettroni."
+    }
+   ]
+  },
+  {
+   "id": "ag-p25-livelli",
+   "topic": "righe e livelli",
+   "concepts": [
+    "spettri atomici e livelli d'energia",
+    "modello di Bohr"
+   ],
+   "difficulty": "media",
+   "seconds": 75,
+   "vars": [
+    {
+     "name": "t",
+     "from": 1,
+     "to": 40
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Il disegno mostra quattro livelli d'energia di un atomo. In un gas eccitato per \\({{t}}\\) minuti, quante righe diverse possono comparire nell'emissione fra questi livelli?",
+   "explanation": "Ogni coppia di livelli dà una riga: con quattro livelli le coppie sono \\(4\\cdot3/2=6\\). Il numero è fissato dai livelli, indipendente dalla durata dell'eccitazione.",
+   "figura": {
+    "w": 240,
+    "h": 200,
+    "alt": "Quattro livelli d’energia orizzontali, più fitti verso l’alto.",
+    "items": [
+     {
+      "t": "line",
+      "p": [
+       50,
+       170,
+       190,
+       170
+      ],
+      "c": "force2",
+      "w": 2.4
+     },
+     {
+      "t": "line",
+      "p": [
+       50,
+       95,
+       190,
+       95
+      ],
+      "c": "force2",
+      "w": 2.4
+     },
+     {
+      "t": "line",
+      "p": [
+       50,
+       62,
+       190,
+       62
+      ],
+      "c": "force2",
+      "w": 2.4
+     },
+     {
+      "t": "line",
+      "p": [
+       50,
+       45,
+       190,
+       45
+      ],
+      "c": "force2",
+      "w": 2.4
+     },
+     {
+      "t": "arrow",
+      "p": [
+       30,
+       180,
+       30,
+       25
+      ],
+      "s": "E",
+      "c": "ax"
+     },
+     {
+      "t": "text",
+      "p": [
+       208,
+       174
+      ],
+      "s": "1",
+      "size": 13
+     },
+     {
+      "t": "text",
+      "p": [
+       208,
+       99
+      ],
+      "s": "2",
+      "size": 13
+     },
+     {
+      "t": "text",
+      "p": [
+       208,
+       66
+      ],
+      "s": "3",
+      "size": 13
+     },
+     {
+      "t": "text",
+      "p": [
+       208,
+       47
+      ],
+      "s": "4",
+      "size": 13
+     }
+    ]
+   },
+   "choices": [
+    {
+     "text": "6",
+     "correct": true
+    },
+    {
+     "text": "4",
+     "why": "Le righe corrispondono alle coppie di livelli, più numerose dei livelli."
+    },
+    {
+     "text": "3",
+     "why": "Quelle sono le sole transizioni che terminano sul livello più basso."
+    },
+    {
+     "text": "12",
+     "why": "In emissione ogni coppia conta una volta sola."
+    },
+    {
+     "text": "infinite",
+     "why": "Fra quattro livelli le coppie sono in numero finito."
+    }
+   ]
+  },
+  {
+   "id": "ag-p25-tunnel",
+   "topic": "attraversare una barriera",
+   "concepts": [
+    "effetto tunnel",
+    "funzione d'onda e probabilità"
+   ],
+   "difficulty": "alta",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "e",
+     "from": 1,
+     "to": 40
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Una particella di energia \\({{e}}\\ \\mathrm{meV}\\) incontra una barriera più alta. Che cosa prevede la meccanica quantistica?",
+   "explanation": "Dentro la barriera la funzione d'onda decresce esponenzialmente, senza annullarsi di colpo. Se la barriera è sottile resta una probabilità di trovare la particella oltre: è l'effetto tunnel.",
+   "choices": [
+    {
+     "text": "una piccola probabilità di trovarla oltre la barriera",
+     "correct": true
+    },
+    {
+     "text": "la certezza che rimbalzi",
+     "why": "È la previsione classica."
+    },
+    {
+     "text": "la certezza che passi, perdendo energia",
+     "why": "La particella che passa conserva la sua energia."
+    },
+    {
+     "text": "che scavalchi la barriera prendendo energia dal vuoto",
+     "why": "L'energia totale resta sotto la cima della barriera."
+    },
+    {
+     "text": "che si divida in due particelle più leggere",
+     "why": "Si divide l'onda di probabilità; la particella si rivela intera."
+    }
+   ]
   }
  ]
 }

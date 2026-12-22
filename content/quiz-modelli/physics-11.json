@@ -1271,6 +1271,313 @@
      "why": "Il braccio del muscolo sta al denominatore."
     }
    ]
+  },
+  {
+   "id": "ag-p11-porta",
+   "topic": "dove spingere una porta",
+   "concepts": [
+    "braccio e retta d'azione"
+   ],
+   "difficulty": "base",
+   "seconds": 60,
+   "vars": [
+    {
+     "name": "f",
+     "from": 5,
+     "to": 50
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Si spinge una porta con \\({{f}}\\ \\mathrm{N}\\). In quale caso il momento rispetto ai cardini è massimo?",
+   "explanation": "Il momento è la forza per il braccio, la distanza della retta d'azione dai cardini. È massimo spingendo sul bordo opposto ai cardini, perpendicolarmente alla porta.",
+   "figura": {
+    "w": 300,
+    "h": 160,
+    "alt": "Una porta vista dall’alto, con i cardini a sinistra e tre spinte: vicino ai cardini, a metà e sul bordo.",
+    "items": [
+     {
+      "t": "rect",
+      "p": [
+       40,
+       60,
+       200,
+       10
+      ],
+      "s": "",
+      "c": "body"
+     },
+     {
+      "t": "circle",
+      "p": [
+       40,
+       65,
+       6
+      ],
+      "s": "",
+      "c": "force4"
+     },
+     {
+      "t": "text",
+      "p": [
+       40,
+       95
+      ],
+      "s": "cardini",
+      "size": 13
+     },
+     {
+      "t": "arrow",
+      "p": [
+       75,
+       135,
+       75,
+       72
+      ],
+      "s": "",
+      "c": "force2"
+     },
+     {
+      "t": "arrow",
+      "p": [
+       140,
+       135,
+       140,
+       72
+      ],
+      "s": "",
+      "c": "force2"
+     },
+     {
+      "t": "arrow",
+      "p": [
+       232,
+       135,
+       232,
+       72
+      ],
+      "s": "",
+      "c": "force2"
+     }
+    ]
+   },
+   "choices": [
+    {
+     "text": "sul bordo lontano dai cardini, perpendicolarmente alla porta",
+     "correct": true
+    },
+    {
+     "text": "sul bordo lontano, in direzione dei cardini",
+     "why": "La retta d'azione passa per i cardini e il braccio è nullo."
+    },
+    {
+     "text": "vicino ai cardini, perpendicolarmente",
+     "why": "Il braccio è piccolo e il momento pure."
+    },
+    {
+     "text": "a metà porta, perpendicolarmente",
+     "why": "Il braccio è metà di quello massimo."
+    },
+    {
+     "text": "in qualunque punto, perché la forza è la stessa",
+     "why": "Il momento dipende anche dal braccio."
+    }
+   ]
+  },
+  {
+   "id": "ag-p11-polo",
+   "topic": "da dove calcolare i momenti",
+   "concepts": [
+    "scelta del polo",
+    "condizioni di equilibrio del corpo rigido"
+   ],
+   "difficulty": "media",
+   "seconds": 75,
+   "vars": [
+    {
+     "name": "n",
+     "from": 3,
+     "to": 40
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Una trave in equilibrio è soggetta a \\({{n}}\\) forze, una delle quali ignota per direzione e modulo. Perché conviene scegliere il polo nel suo punto di applicazione?",
+   "explanation": "All'equilibrio la somma dei momenti è nulla rispetto a qualunque polo. Scegliendo il punto di applicazione della forza ignota il suo braccio è nullo, e la forza esce dall'equazione.",
+   "choices": [
+    {
+     "text": "perché il suo momento è nullo, e la forza esce dall'equazione",
+     "correct": true
+    },
+    {
+     "text": "perché soltanto lì i momenti si equilibrano",
+     "why": "All'equilibrio la somma è nulla rispetto a qualunque polo."
+    },
+    {
+     "text": "perché quella forza smette di agire",
+     "why": "La forza agisce ancora; si annulla il suo braccio."
+    },
+    {
+     "text": "perché lì si trova il baricentro",
+     "why": "Il polo è una scelta di calcolo, indipendente dal baricentro."
+    },
+    {
+     "text": "perché le altre forze diventano parallele",
+     "why": "Le forze restano le stesse."
+    }
+   ]
+  },
+  {
+   "id": "ag-p11-ribalta",
+   "topic": "quando si rovescia",
+   "concepts": [
+    "stabilità e ribaltamento",
+    "baricentro"
+   ],
+   "difficulty": "base",
+   "seconds": 60,
+   "vars": [
+    {
+     "name": "h",
+     "from": 1.0,
+     "to": 5.0,
+     "step": 0.1
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Una torre alta \\({{h|1}}\\ \\mathrm{m}\\) viene inclinata. In quale momento comincia a rovesciarsi da sola?",
+   "explanation": "Finché la verticale del baricentro cade dentro la base, il peso la raddrizza. Quando esce oltre lo spigolo, il momento del peso cambia verso e la rovescia.",
+   "figura": {
+    "w": 260,
+    "h": 210,
+    "alt": "Una torre inclinata che appoggia su uno spigolo, con il baricentro e la verticale che ne scende.",
+    "items": [
+     {
+      "t": "ground",
+      "p": [
+       20,
+       185,
+       240
+      ]
+     },
+     {
+      "t": "rect",
+      "p": [
+       100,
+       45,
+       50,
+       140
+      ],
+      "rot": 14,
+      "rc": [
+       150,
+       185
+      ],
+      "c": "body"
+     },
+     {
+      "t": "circle",
+      "p": [
+       143,
+       111,
+       4
+      ],
+      "s": "",
+      "c": "force4"
+     },
+     {
+      "t": "text",
+      "p": [
+       128,
+       108
+      ],
+      "s": "G",
+      "size": 13
+     },
+     {
+      "t": "arrow",
+      "p": [
+       143,
+       111,
+       143,
+       180
+      ],
+      "s": "",
+      "c": "force"
+     }
+    ]
+   },
+   "choices": [
+    {
+     "text": "quando la verticale del baricentro esce dalla base",
+     "correct": true
+    },
+    {
+     "text": "appena la base si solleva da un lato",
+     "why": "Il peso la riporta giù finché la verticale resta dentro la base."
+    },
+    {
+     "text": "quando supera i 45 gradi, qualunque sia la forma",
+     "why": "L'angolo limite dipende da larghezza e quota del baricentro."
+    },
+    {
+     "text": "quando il baricentro si abbassa",
+     "why": "Inclinandola, il baricentro all'inizio si alza."
+    },
+    {
+     "text": "quando il peso supera la normale",
+     "why": "Durante una rotazione lenta le due forze restano uguali."
+    }
+   ]
+  },
+  {
+   "id": "ag-p11-terzo",
+   "topic": "la leva del braccio",
+   "concepts": [
+    "generi di leva",
+    "muscoli e articolazioni"
+   ],
+   "difficulty": "media",
+   "seconds": 75,
+   "vars": [
+    {
+     "name": "p",
+     "from": 5,
+     "to": 100,
+     "step": 5
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Il bicipite si attacca vicino al gomito, e la mano regge \\({{p}}\\ \\mathrm{N}\\) lontano dal gomito. Che cosa ne segue?",
+   "explanation": "Il muscolo ha un braccio molto più corto del carico, quindi la sua forza è molto maggiore. È una leva di terzo genere: svantaggiosa per la forza, vantaggiosa per l'ampiezza e la rapidità del movimento.",
+   "choices": [
+    {
+     "text": "il muscolo esercita una forza molto maggiore di \\({{p}}\\ \\mathrm{N}\\)",
+     "correct": true
+    },
+    {
+     "text": "il muscolo esercita una forza minore di \\({{p}}\\ \\mathrm{N}\\)",
+     "why": "Accadrebbe se il muscolo avesse il braccio più lungo."
+    },
+    {
+     "text": "il muscolo esercita esattamente \\({{p}}\\ \\mathrm{N}\\)",
+     "why": "Sono uguali i momenti; i bracci sono diversi."
+    },
+    {
+     "text": "l'osso annulla il momento del carico",
+     "why": "Il momento del carico è equilibrato da quello del muscolo."
+    },
+    {
+     "text": "la leva moltiplica la forza del muscolo",
+     "why": "Qui la leva moltiplica lo spostamento."
+    }
+   ]
   }
  ]
 }

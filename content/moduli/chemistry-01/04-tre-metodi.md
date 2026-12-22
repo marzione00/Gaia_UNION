@@ -71,6 +71,12 @@ Le due pesate hanno ciascuna un'incertezza di un decimo di grammo. La perdita di
 
 Tre precauzioni rendono la pesata affidabile. Il filo deve essere sottile, perché anche il suo volume immerso riceve una spinta. Le bolle d'aria che restano attaccate alla superficie del sasso vanno staccate con un pennello, perché aumentano il volume apparente. Le rocce porose assorbono acqua per qualche minuto dopo l'immersione: la lettura va presa quando si è stabilizzata.
 
+::: figura libro-archimede
+{"w":640,"h":290,"items":[{"t":"line","p":[150,20,150,40],"c":"ax","w":2},{"t":"rect","p":[130,40,40,70],"c":"muted","r":4},{"t":"line","p":[150,110,150,150],"c":"ax","w":1.6},{"t":"text","p":[180,80],"s":"152,4 g","c":"force","size":13,"a":"start"},{"t":"rect","p":[128,150,44,36],"c":"force","r":3},{"t":"text","p":[150,250],"s":"in aria","c":"ax","size":13},{"t":"line","p":[450,20,450,40],"c":"ax","w":2},{"t":"rect","p":[430,40,40,70],"c":"muted","r":4},{"t":"line","p":[450,110,450,150],"c":"ax","w":1.6},{"t":"text","p":[480,80],"s":"122,0 g","c":"force","size":13,"a":"start"},{"t":"rect","p":[428,150,44,36],"c":"force","r":3},{"t":"text","p":[450,250],"s":"immerso in acqua","c":"ax","size":13},{"t":"poly","pts":[[370,130],[370,232],[530,232],[530,130]],"c":"ax","w":2},{"t":"rect","p":[372,140,156,90],"c":"body","r":0},{"t":"rect","p":[428,150,44,36],"c":"force","r":3},{"t":"arrow","p":[495,205,495,165],"c":"force3","w":2,"head":8},{"t":"text","p":[502,190],"s":"spinta","c":"force3","size":12,"a":"start"},{"t":"text","p":[320,276],"s":"perdita apparente di massa: 30,4 g, cioè il volume del campione in cm³ (per ρ dell'acqua ≈ 1)","c":"muted","size":11}]}
+---
+La pesata idrostatica del campione di roccia del laboratorio. Immerso in acqua, il campione riceve una spinta verso l'alto, e la bilancia indica una massa apparente minore; la differenza fra le due letture è la massa dell'acqua spostata.
+:::
+
 ## Il confronto {#confronto}
 
 | Metodo | Densità (g/cm³) | Incertezza (g/cm³) | Incertezza relativa |

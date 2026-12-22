@@ -185,7 +185,8 @@ test('i calcoli non usano i nomi dei testi del pianeta e i numeri enormi restano
 test('nessun modulo mostra notazione JavaScript, numeri nulli in notazione scientifica o la colonia ripetuta', () => {
     const bad = [];
     for (const P of planets) for (const m of P.modules) {
-        const t = m.text.replace(/\$\$[\s\S]*?\$\$|\$[^$\n]+\$/g, ' ');
+        // Delle figure (2.7.0) si leggono le scritte: le coordinate dei loro punti restano fuori dallo schermo.
+        const t = m.text.replace(/^\{"w":\d.*\}$/gm, j => JSON.parse(j).items.flatMap(i => [i.s, ...(Array.isArray(i.x) ? [i.x[1], i.y[1]] : []), ...(i.xt || []).map(k => k[1]), ...(i.yt || []).map(k => k[1])]).filter(Boolean).join(' ')).replace(/\$\$[\s\S]*?\$\$|\$[^$\n]+\$/g, ' ');
         for (const [why, re] of [['notazione JavaScript', /\d[eE][+-]\d/], ['NaN', /\bNaN\b/], ['undefined', /\bundefined\b/], ['zero scientifico', /(^|[^\d,])0(,0+)? (·|×) 10/], ['colonia ripetuta', /colonia Colonia/i]])
             if (re.test(t)) bad.push(`${P.unit}/${m.id}: ${why}`);
     }

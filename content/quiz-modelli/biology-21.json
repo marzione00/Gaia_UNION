@@ -1265,6 +1265,238 @@
      "why": "L’attività dell’acqua è quella data nel testo."
     }
    ]
+  },
+  {
+   "id": "ag-b21-esse",
+   "topic": "leggere una curva a S",
+   "concepts": [
+    "crescita logistica",
+    "punto di flesso",
+    "capacità portante"
+   ],
+   "difficulty": "media",
+   "seconds": 75,
+   "vars": [
+    {
+     "name": "k",
+     "from": 2,
+     "to": 60,
+     "step": 2
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Una coltura segue la curva del disegno, con \\(K=\\)\\({{k}}\\) miliardi di cellule. A quale numero di cellule la popolazione cresce più in fretta?",
+   "explanation": "La velocità di crescita \\(rN(1-N/K)\\) è massima nel punto di flesso, dove \\(N=K/2\\): all'inizio le cellule sono poche, alla fine mancano le risorse.",
+   "figura": {
+    "w": 320,
+    "h": 200,
+    "alt": "Numero di cellule nel tempo: una curva a S che si ferma a un valore massimo, segnato con una linea.",
+    "items": [
+     {
+      "t": "axes",
+      "o": [
+       40,
+       165
+      ],
+      "x": [
+       255,
+       "t"
+      ],
+      "y": [
+       145,
+       "N"
+      ],
+      "sx": 1,
+      "sy": 1,
+      "xt": [],
+      "yt": []
+     },
+     {
+      "t": "curva",
+      "o": [
+       40,
+       165
+      ],
+      "sx": 1,
+      "sy": 1,
+      "f": "115/(1+exp(-(u-105)/20))",
+      "da": 0,
+      "a": 240,
+      "c": "force2"
+     },
+     {
+      "t": "line",
+      "p": [
+       40,
+       50,
+       285,
+       50
+      ],
+      "c": "muted",
+      "dash": true
+     },
+     {
+      "t": "text",
+      "p": [
+       262,
+       42
+      ],
+      "s": "K",
+      "size": 13
+     }
+    ]
+   },
+   "choices": [
+    {
+     "text": "\\({{k/2}}\\) miliardi",
+     "correct": true
+    },
+    {
+     "text": "\\({{k}}\\) miliardi",
+     "why": "Alla capacità portante la crescita netta è nulla."
+    },
+    {
+     "text": "all'inizio, quando le risorse abbondano",
+     "why": "Con poche cellule la crescita in numero è piccola."
+    },
+    {
+     "text": "\\({{k/4|1}}\\) miliardi",
+     "why": "Il massimo di \\(N(1-N/K)\\) cade a metà della capacità portante."
+    },
+    {
+     "text": "la velocità è sempre la stessa",
+     "why": "La pendenza della curva cambia lungo il grafico."
+    }
+   ]
+  },
+  {
+   "id": "ag-b21-monod",
+   "topic": "il nutriente che manca",
+   "concepts": [
+    "equazione di Monod",
+    "costante di semisaturazione"
+   ],
+   "difficulty": "media",
+   "seconds": 75,
+   "vars": [
+    {
+     "name": "k",
+     "from": 2,
+     "to": 60,
+     "step": 2
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Il grafico mostra il tasso di crescita di un batterio al variare del nutriente, con valore di metà a \\({{k}}\\) micromoli per litro. Che cosa accade a concentrazioni molto maggiori?",
+   "explanation": "È la legge di Monod: a concentrazioni alte il tasso si avvicina al massimo e aggiungere nutriente serve a poco. A concentrazioni basse è quasi proporzionale al nutriente.",
+   "figura": {
+    "w": 320,
+    "h": 200,
+    "alt": "Velocità di una reazione enzimatica in funzione della concentrazione: sale e si avvicina a un massimo.",
+    "items": [
+     {
+      "t": "axes",
+      "o": [
+       40,
+       165
+      ],
+      "x": [
+       255,
+       "[S]"
+      ],
+      "y": [
+       145,
+       "v"
+      ],
+      "sx": 1,
+      "sy": 1,
+      "xt": [
+       [
+        40,
+        "{{k}}"
+       ]
+      ],
+      "yt": [
+       [
+        60,
+        "metà"
+       ]
+      ]
+     },
+     {
+      "t": "curva",
+      "o": [
+       40,
+       165
+      ],
+      "sx": 1,
+      "sy": 1,
+      "f": "120*u/(40+u)",
+      "da": 0,
+      "a": 240,
+      "c": "force2"
+     },
+     {
+      "t": "line",
+      "p": [
+       40,
+       45,
+       285,
+       45
+      ],
+      "c": "muted",
+      "dash": true
+     },
+     {
+      "t": "line",
+      "p": [
+       80,
+       105,
+       80,
+       165
+      ],
+      "c": "muted",
+      "dash": true
+     },
+     {
+      "t": "line",
+      "p": [
+       40,
+       105,
+       80,
+       105
+      ],
+      "c": "muted",
+      "dash": true
+     }
+    ]
+   },
+   "choices": [
+    {
+     "text": "il tasso si avvicina a un massimo",
+     "correct": true
+    },
+    {
+     "text": "il tasso cresce senza limite",
+     "why": "La curva si appiattisce verso la linea tratteggiata."
+    },
+    {
+     "text": "il tasso torna a zero",
+     "why": "La legge di Monod prevede una saturazione."
+    },
+    {
+     "text": "il tasso resta a metà del massimo",
+     "why": "La metà si ha alla costante di semisaturazione."
+    },
+    {
+     "text": "il tasso è proporzionale al nutriente",
+     "why": "La proporzionalità vale alle concentrazioni basse."
+    }
+   ]
   }
  ]
 }

@@ -1147,6 +1147,243 @@
      "why": "Quella è la durata, in secondi."
     }
    ]
+  },
+  {
+   "id": "ag-p17-materia",
+   "topic": "che cosa viaggia in un'onda",
+   "concepts": [
+    "onda meccanica"
+   ],
+   "difficulty": "base",
+   "seconds": 60,
+   "vars": [
+    {
+     "name": "v",
+     "from": 2,
+     "to": 60
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un'onda percorre una corda a \\({{v}}\\ \\mathrm{m/s}\\). Che cosa si trasporta lungo la corda?",
+   "explanation": "Ogni punto della corda oscilla attorno alla propria posizione. Lungo la corda viaggiano la perturbazione e la sua energia.",
+   "choices": [
+    {
+     "text": "energia, mentre i punti della corda oscillano sul posto",
+     "correct": true
+    },
+    {
+     "text": "pezzi di corda, alla velocità dell'onda",
+     "why": "I punti della corda restano in media dove sono."
+    },
+    {
+     "text": "nulla, perché la corda resta ferma",
+     "why": "L'onda porta energia, capace di scuotere l'altro estremo."
+    },
+    {
+     "text": "la massa della corda, a velocità ridotta",
+     "why": "La materia resta in media dove si trova."
+    },
+    {
+     "text": "soltanto la forma, senza energia",
+     "why": "Per far oscillare la corda serve energia, che l'onda porta con sé."
+    }
+   ]
+  },
+  {
+   "id": "ag-p17-staz",
+   "topic": "nodi e ventri",
+   "concepts": [
+    "onde stazionarie e modi normali"
+   ],
+   "difficulty": "media",
+   "seconds": 75,
+   "vars": [
+    {
+     "name": "l",
+     "from": 40,
+     "to": 200,
+     "step": 5
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Una corda lunga \\({{l}}\\ \\mathrm{cm}\\), fissata agli estremi, vibra come nel disegno, con tre ventri. Quanto vale la lunghezza d'onda?",
+   "explanation": "Fra due nodi vicini c'è mezza lunghezza d'onda. Con tre ventri la corda contiene tre mezze lunghezze d'onda: \\(\\lambda=2\\ell/3\\).",
+   "figura": {
+    "w": 320,
+    "h": 150,
+    "alt": "Una corda fissata agli estremi che vibra con tre ventri e due nodi intermedi.",
+    "items": [
+     {
+      "t": "curva",
+      "o": [
+       25,
+       75
+      ],
+      "sx": 1,
+      "sy": 1,
+      "f": "38*sin(u*pi/90)",
+      "da": 0,
+      "a": 270,
+      "c": "force2"
+     },
+     {
+      "t": "curva",
+      "o": [
+       25,
+       75
+      ],
+      "sx": 1,
+      "sy": 1,
+      "f": "-38*sin(u*pi/90)",
+      "da": 0,
+      "a": 270,
+      "c": "force2",
+      "dash": true
+     },
+     {
+      "t": "circle",
+      "p": [
+       25,
+       75,
+       4
+      ],
+      "s": "",
+      "c": "ax"
+     },
+     {
+      "t": "circle",
+      "p": [
+       295,
+       75,
+       4
+      ],
+      "s": "",
+      "c": "ax"
+     },
+     {
+      "t": "text",
+      "p": [
+       160,
+       140
+      ],
+      "s": "{{l}} cm",
+      "size": 13
+     }
+    ]
+   },
+   "choices": [
+    {
+     "text": "\\({{2*l/3|1}}\\ \\mathrm{cm}\\)",
+     "correct": true
+    },
+    {
+     "text": "\\({{l/3|1}}\\ \\mathrm{cm}\\)",
+     "why": "Quella è la distanza fra due nodi, cioè mezza lunghezza d'onda."
+    },
+    {
+     "text": "\\({{l|1}}\\ \\mathrm{cm}\\)",
+     "why": "La corda contiene una lunghezza d'onda e mezza."
+    },
+    {
+     "text": "\\({{2*l|1}}\\ \\mathrm{cm}\\)",
+     "why": "Quella è la lunghezza d'onda del modo fondamentale."
+    },
+    {
+     "text": "\\({{3*l/2|1}}\\ \\mathrm{cm}\\)",
+     "why": "Il rapporto va invertito: \\(\\ell=3\\lambda/2\\)."
+    }
+   ]
+  },
+  {
+   "id": "ag-p17-dopp",
+   "topic": "la sirena che passa",
+   "concepts": [
+    "effetto Doppler"
+   ],
+   "difficulty": "base",
+   "seconds": 60,
+   "vars": [
+    {
+     "name": "f",
+     "from": 300,
+     "to": 1200,
+     "step": 25
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Una sirena da \\({{f}}\\ \\mathrm{Hz}\\) si avvicina, passa e si allontana. Che cosa sente chi sta fermo sulla strada?",
+   "explanation": "Avvicinandosi la sorgente accorcia la lunghezza d'onda davanti a sé e il suono è più acuto; allontanandosi la allunga e il suono è più grave. L'altezza cambia al passaggio, mentre il volume cresce e poi cala.",
+   "choices": [
+    {
+     "text": "un suono più acuto prima del passaggio e più grave dopo",
+     "correct": true
+    },
+    {
+     "text": "un suono più grave prima e più acuto dopo",
+     "why": "Avvicinandosi la sorgente rincorre le proprie onde e le addensa."
+    },
+    {
+     "text": "un suono sempre di \\({{f}}\\ \\mathrm{Hz}\\), prima debole e poi forte",
+     "why": "Cambia anche l'altezza, oltre al volume."
+    },
+    {
+     "text": "un suono che diventa via via più acuto senza mai scendere",
+     "why": "Dopo il passaggio la frequenza scende sotto quella della sirena."
+    },
+    {
+     "text": "nessun cambiamento, perché chi ascolta è fermo",
+     "why": "Basta il moto della sorgente."
+    }
+   ]
+  },
+  {
+   "id": "ag-p17-decibel",
+   "topic": "due macchine invece di una",
+   "concepts": [
+    "intensità e livello sonoro"
+   ],
+   "difficulty": "media",
+   "seconds": 75,
+   "vars": [
+    {
+     "name": "b",
+     "from": 50,
+     "to": 90
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Una macchina produce \\({{b}}\\ \\mathrm{dB}\\). Accendendone una seconda uguale accanto, il livello diventa circa:",
+   "explanation": "L'intensità raddoppia, e il livello cresce di \\(10\\log_{10}2\\simeq3\\ \\mathrm{dB}\\). La scala è logaritmica: per aggiungere 10 dB servirebbero dieci macchine.",
+   "choices": [
+    {
+     "text": "\\({{b+3}}\\ \\mathrm{dB}\\)",
+     "correct": true
+    },
+    {
+     "text": "\\({{2*b}}\\ \\mathrm{dB}\\)",
+     "why": "I decibel si sommano attraverso le intensità, con il logaritmo."
+    },
+    {
+     "text": "\\({{b}}\\ \\mathrm{dB}\\)",
+     "why": "L'intensità raddoppia e il livello sale di poco."
+    },
+    {
+     "text": "\\({{b+10}}\\ \\mathrm{dB}\\)",
+     "why": "Servirebbero dieci macchine uguali."
+    },
+    {
+     "text": "\\({{b+20}}\\ \\mathrm{dB}\\)",
+     "why": "Servirebbero cento macchine uguali."
+    }
+   ]
   }
  ]
 }

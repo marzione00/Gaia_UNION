@@ -59,6 +59,12 @@ Le voci seguono il percorso dei moduli del pianeta: la riflessione e la rifrazio
 
 **Diottria.** L'unità del potere di una lente, l'inverso della distanza focale in metri; i poteri di lenti sottili a contatto si sommano.
 
+::: figura libro-specchio
+{"w":760,"h":310,"items":[{"t":"line","p":[60,170,720,170],"c":"ax","w":1.2},{"t":"poly","pts":[[622.4,40],[623.7,45],[625.0,50],[626.2,55],[627.4,60],[628.5,65],[629.6,70],[630.6,75],[631.6,80],[632.5,85],[633.3,90],[634.1,95],[634.9,100],[635.6,105],[636.2,110],[636.8,115],[637.4,120],[637.9,125],[638.3,130],[638.7,135],[639.1,140],[639.3,145],[639.6,150],[639.8,155],[639.9,160],[640.0,165],[640.0,170],[640.0,175],[639.9,180],[639.8,185],[639.6,190],[639.3,195],[639.1,200],[638.7,205],[638.3,210],[637.9,215],[637.4,220],[636.8,225],[636.2,230],[635.6,235],[634.9,240],[634.1,245],[633.3,250],[632.5,255],[631.6,260],[630.6,265],[629.6,270],[628.5,275],[627.4,280],[626.2,285],[625.0,290],[623.7,295],[622.4,300]],"c":"body","w":3.2},{"t":"circle","p":[520,170,3.5],"c":"ax"},{"t":"text","p":[520,190],"s":"F","c":"ax","size":12},{"t":"circle","p":[400,170,3.5],"c":"ax"},{"t":"text","p":[400,190],"s":"C","c":"ax","size":12},{"t":"arrow","p":[280,170,280,110],"c":"force","w":2.6,"head":8},{"t":"text","p":[280,100],"s":"oggetto","c":"force","size":11},{"t":"arrow","p":[460.0,170,460.0,200],"c":"force2","w":2.6,"head":8},{"t":"text","p":[464.0,218],"s":"immagine","c":"force2","size":11,"a":"start"},{"t":"line","p":[280,110,640,110],"c":"force3","w":1.4},{"t":"line","p":[640,110,460.0,200],"c":"force3","w":1.4},{"t":"line","p":[280,110,640,200.0],"c":"force4","w":1.4},{"t":"line","p":[640,200.0,420.0,200.0],"c":"force4","w":1.4},{"t":"line","p":[280,110,625.0,282.5],"c":"muted","w":1.4},{"t":"text","p":[648,38],"s":"specchio concavo","c":"body","size":11,"a":"start"},{"t":"text","p":[280,190],"s":"3f","c":"muted","size":11}]}
+---
+Formazione dell'immagine in uno specchio concavo di distanza focale $f$ per un oggetto posto a $3f$. I tre raggi principali si incontrano nell'immagine reale e capovolta, a $1{,}5f$ dallo specchio e grande la metà dell'oggetto.
+:::
+
 ## I telescopi {#telescopi}
 
 **Obiettivo.** La lente o lo specchio principale di un telescopio, che raccoglie la luce e forma l'immagine reale degli oggetti lontani.
@@ -72,6 +78,12 @@ Le voci seguono il percorso dei moduli del pianeta: la riflessione e la rifrazio
 **Magnitudine.** La scala della luminosità delle stelle, in cui cinque magnitudini corrispondono a un fattore cento nel flusso e le stelle più deboli hanno numeri maggiori.
 
 **Telescopio riflettore.** Un telescopio con uno specchio concavo come obiettivo; privo di aberrazione cromatica, è lo schema di tutti i grandi telescopi moderni.
+
+::: figura libro-telescopio
+{"w":760,"h":330,"items":[{"t":"line","p":[40,150,740,150],"c":"ax","w":1.2},{"t":"poly","pts":[[112,55],[120,47],[128,55],[128,245],[120,253],[112,245]],"c":"body","w":2.2,"close":true},{"t":"poly","pts":[[642,105],[650,97],[658,105],[658,195],[650,203],[642,195]],"c":"body","w":2.2,"close":true},{"t":"line","p":[540,40,540,260],"c":"muted","w":1.2,"dash":true},{"t":"line","p":[40,73.7,120,80],"c":"force","w":1.4},{"t":"line","p":[120,80,540,183.1],"c":"force","w":1.4},{"t":"line","p":[40,143.7,120,150],"c":"force","w":1.4},{"t":"line","p":[120,150,540,183.1],"c":"force","w":1.4},{"t":"line","p":[40,213.7,120,220],"c":"force","w":1.4},{"t":"line","p":[120,220,540,183.1],"c":"force","w":1.4},{"t":"line","p":[540,183.1,650,120],"c":"force2","w":1.4},{"t":"line","p":[650,120,770,83.9],"c":"force2","w":1.4},{"t":"line","p":[540,183.1,650,150],"c":"force2","w":1.4},{"t":"line","p":[650,150,770,113.9],"c":"force2","w":1.4},{"t":"line","p":[540,183.1,650,180],"c":"force2","w":1.4},{"t":"line","p":[650,180,770,143.9],"c":"force2","w":1.4},{"t":"text","p":[120,35],"s":"obiettivo, f_ob","c":"body","size":11},{"t":"text","p":[650,88],"s":"oculare, f_oc","c":"body","size":11},{"t":"text","p":[540,278],"s":"fuoco comune","c":"muted","size":10},{"t":"line","p":[120,315,540,315],"c":"muted","w":1.2},{"t":"text","p":[330.0,308],"s":"f_ob","c":"muted","size":11},{"t":"line","p":[540,315,650,315],"c":"muted","w":1.2},{"t":"text","p":[595.0,308],"s":"f_oc","c":"muted","size":11},{"t":"text","p":[40,255],"s":"luce da una stella","c":"force","size":11,"a":"start"}]}
+---
+Schema di un telescopio kepleriano. L'obiettivo forma nel fuoco comune un'immagine reale e capovolta di un oggetto lontano; l'oculare la trasforma di nuovo in raggi paralleli, inclinati di un angolo maggiore. L'ingrandimento angolare è il rapporto fra le due distanze focali.
+:::
 
 ## Difetti e limiti {#difetti}
 

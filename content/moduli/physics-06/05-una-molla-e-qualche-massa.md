@@ -47,6 +47,23 @@ Quando la massa appesa è ferma, il suo diagramma di corpo libero contiene due f
 
 Riportando la forza in funzione dell'allungamento, i cinque punti stanno su una retta che passa, entro le incertezze, per l'origine. La pendenza, cioè la costante elastica, vale circa {{k1|1}} N/m. Le letture fatte togliendo le masse coincidono con quelle fatte aggiungendole, entro un millimetro: la molla lavora nel suo campo elastico, e la legge di Hooke la descrive bene.
 
+::: figura libro-molla
+{"w":720,"h":310,"items":[
+{"t":"line","p":[60,30,180,30],"c":"ax","w":3},
+{"t":"spring","p":[120,30,120,160],"n":9,"amp":11,"c":"force2"},
+{"t":"rect","p":[90,160,60,50],"c":"body","s":"m"},
+{"t":"line","p":[70,110,175,110],"c":"muted","dash":true,"w":1.2},{"t":"text","p":[182,114],"s":"lunghezza naturale","c":"muted","size":12,"a":"start"},
+{"t":"arrow","p":[200,110,200,160],"c":"force3","w":2,"head":9},{"t":"text","p":[210,142],"s":"x","c":"force3","a":"start","size":15},
+{"t":"arrow","p":[60,185,60,125],"c":"force","s":"F","sub":"e","off":[-16,10]},
+{"t":"axes","o":[350,270],"x":[340,"x (cm)"],"y":[230,"F (N)"],"sx":30,"sy":10,"xt":[[2,"2"],[4,"4"],[6,"6"],[8,"8"]],"yt":[[5,"5"],[10,"10"],[15,"15"]]},
+{"t":"plot","o":[350,270],"sx":30,"sy":10,"pts":[[0,0],[8,16]],"c":"force"},
+{"t":"plot","o":[350,270],"sx":30,"sy":10,"pts":[[8,16],[9,17.2],[10,17.9],[10.6,18.2]],"c":"force4","dash":true,"s":"oltre il limite elastico","dx":-20,"dy":-14,"a":"end"},
+{"t":"text","p":[470,150],"s":"pendenza k","c":"force","size":13}
+]}
+---
+A sinistra una molla allungata di $x$ rispetto alla lunghezza naturale da una massa appesa; la forza elastica $\vect F_e$ è diretta verso l'alto. A destra il modulo della forza in funzione dell'allungamento: una retta di pendenza $k$ finché vale la legge di Hooke, poi una curva quando si supera il limite elastico.
+:::
+
 ## Il dinamometro {#dinamometro}
 
 Con la costante nota, la molla diventa uno strumento per misurare forze. Léo incolla accanto al righello una scala in newton: ogni centimetro di allungamento corrisponde a circa 0,25 N. Il dinamometro così tarato misura forze su qualunque pianeta, perché la legge di Hooke dipende soltanto dalla molla. Se Léo vuole usarlo per misurare masse, invece, deve dividere la forza per la gravità del luogo: tarato in chilogrammi con la gravità del pianeta, segnerebbe valori sbagliati sulla Terra.

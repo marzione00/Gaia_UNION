@@ -112,6 +112,12 @@ perché le sostituzioni si accumulano in entrambe le linee.
 
 L'ultima riga segnala il limite del metodo: oltre una divergenza di qualche decimo le sostituzioni multiple nello stesso sito nascondono una parte degli eventi, e la relazione lineare cade.
 
+::: figura libro-orologio
+{"w":730,"h":135,"items":[{"t":"rect","p":[20,30,200,56],"c":"body","r":4},{"t":"poly","pts":[[20,30],[220,30],[220,86],[20,86]],"close":true,"c":"force2","w":1.6},{"t":"text","p":[120.0,55.0],"s":"mutazioni nuove","c":"force2","size":12},{"t":"text","p":[120.0,69.0],"s":"per generazione: 2Nμ","c":"force2","size":12},{"t":"text","p":[250,64],"s":"×","c":"ax","size":20},{"t":"rect","p":[280,30,200,56],"c":"body","r":4},{"t":"poly","pts":[[280,30],[480,30],[480,86],[280,86]],"close":true,"c":"force4","w":1.6},{"t":"text","p":[380.0,55.0],"s":"probabilità di","c":"force4","size":12},{"t":"text","p":[380.0,69.0],"s":"fissazione: 1/(2N)","c":"force4","size":12},{"t":"text","p":[510,64],"s":"=","c":"ax","size":20},{"t":"rect","p":[540,30,170,56],"c":"body","r":4},{"t":"poly","pts":[[540,30],[710,30],[710,86],[540,86]],"close":true,"c":"force","w":1.6},{"t":"text","p":[625.0,55.0],"s":"sostituzioni per","c":"force","size":12},{"t":"text","p":[625.0,69.0],"s":"generazione: μ","c":"force","size":12},{"t":"text","p":[365,120],"s":"le popolazioni grandi producono più mutazioni, ma ciascuna si fissa più di rado","c":"muted","size":11}]}
+---
+Perché il tasso di sostituzione neutra è uguale al tasso di mutazione. In una popolazione di $N$ individui compaiono $2N\mu$ mutazioni nuove per generazione, ognuna con probabilità $1/(2N)$ di fissarsi: il prodotto è $\mu$, qualunque sia $N$.
+:::
+
 ## Il confronto nelle colture {#colture}
 
 | Coltura | Tasso di sostituzione atteso | Misurato |

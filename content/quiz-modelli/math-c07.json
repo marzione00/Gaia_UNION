@@ -996,6 +996,140 @@
      "why": "Il segno dell'ordinata risulta invertito."
     }
    ]
+  },
+  {
+   "id": "ag-mc07-leggi",
+   "topic": "dal grafico all'equazione",
+   "concepts": [
+    "equazione della retta",
+    "coefficiente angolare e intercetta"
+   ],
+   "difficulty": "base",
+   "seconds": 60,
+   "vars": [
+    {
+     "name": "k",
+     "from": 2,
+     "to": 5
+    },
+    {
+     "name": "q",
+     "from": 1,
+     "to": 9
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "La retta del disegno passa per i due punti segnati. Quale equazione la descrive?",
+   "explanation": "Con \\(x=0\\) si legge l'ordinata all'origine, \\({{q}}\\). Fra \\(x=0\\) e \\(x=4\\) la \\(y\\) sale di \\({{4*k}}\\), quindi il coefficiente angolare è \\({{4*k}}/4={{k}}\\).",
+   "figura": {
+    "w": 280,
+    "h": 220,
+    "alt": "Una retta nel piano cartesiano, con due punti segnati e le loro coordinate leggibili sugli assi.",
+    "items": [
+     {
+      "t": "axes",
+      "o": [
+       60,
+       180
+      ],
+      "x": [
+       200,
+       "x"
+      ],
+      "y": [
+       165,
+       "y"
+      ],
+      "sx": 40,
+      "sy": "=120/(q+4*k)",
+      "xt": [
+       [
+        1,
+        "1"
+       ],
+       [
+        2,
+        "2"
+       ],
+       [
+        3,
+        "3"
+       ],
+       [
+        4,
+        "4"
+       ]
+      ],
+      "yt": [
+       [
+        "=q",
+        "{{q}}"
+       ],
+       [
+        "=q+4*k",
+        "{{q+4*k}}"
+       ]
+      ]
+     },
+     {
+      "t": "curva",
+      "o": [
+       60,
+       180
+      ],
+      "sx": 40,
+      "sy": "=120/(q+4*k)",
+      "f": "q+k*u",
+      "da": 0,
+      "a": 4.4,
+      "c": "force2"
+     },
+     {
+      "t": "circle",
+      "p": [
+       60,
+       "=180-q*120/(q+4*k)",
+       4
+      ],
+      "s": "",
+      "c": "force4"
+     },
+     {
+      "t": "circle",
+      "p": [
+       220,
+       60,
+       4
+      ],
+      "s": "",
+      "c": "force4"
+     }
+    ]
+   },
+   "choices": [
+    {
+     "text": "\\(y={{k}}\\,x+{{q}}\\)",
+     "correct": true
+    },
+    {
+     "text": "\\(y={{4*k}}\\,x+{{q}}\\)",
+     "why": "Quella è la salita su quattro unità: va divisa per la variazione di \\(x\\)."
+    },
+    {
+     "text": "\\(y={{q}}\\,x+{{k+10}}\\)",
+     "why": "L'ordinata all'origine si legge dove la retta taglia l'asse verticale."
+    },
+    {
+     "text": "\\(y=-{{k}}\\,x+{{q}}\\)",
+     "why": "La retta sale, quindi il coefficiente angolare è positivo."
+    },
+    {
+     "text": "\\(y={{k}}\\,x+{{q+4*k}}\\)",
+     "why": "Quel valore è l'ordinata del secondo punto."
+    }
+   ]
   }
  ]
 }

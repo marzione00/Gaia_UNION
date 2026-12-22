@@ -1,0 +1,69 @@
+# math-c07
+@leggi | dal grafico all'equazione | equazione della retta; coefficiente angolare | base | k 2 5; q 1 9
+F: retta
+Q: La retta del disegno passa per i due punti segnati. Quale equazione la descrive?
+E: Con \(x=0\) si legge l'ordinata all'origine, [q]. Fra \(x=0\) e \(x=4\) la \(y\) sale di [4*k], quindi il coefficiente angolare è \({{4*k}}/4={{k}}\).
++ \(y={{k}}\,x+{{q}}\)
+- \(y={{4*k}}\,x+{{q}}\) :: Quella è la salita su quattro unità: va divisa per la variazione di \(x\).
+- \(y={{q}}\,x+{{k+10}}\) :: L'ordinata all'origine si legge dove la retta taglia l'asse verticale.
+- \(y=-{{k}}\,x+{{q}}\) :: La retta sale, quindi il coefficiente angolare è positivo.
+- \(y={{k}}\,x+{{q+4*k}}\) :: Quel valore è l'ordinata del secondo punto.
+# math-c09
+@onda | leggere una sinusoide | sinusoidi | media | a 2 9; p 2 9
+F: seno
+Q: La curva del disegno è una sinusoide. Quali sono la sua ampiezza e il suo periodo?
+E: L'ampiezza è la distanza fra l'asse e il massimo, [a]. Il periodo è la lunghezza di un'oscillazione completa: la curva torna al punto di partenza, con lo stesso verso, in \(x=\)[p].
++ ampiezza [a], periodo [p]
+- ampiezza [2*a], periodo [p] :: Quella è la distanza fra massimo e minimo.
+- ampiezza [a], periodo [2*p] :: In quell'intervallo la curva compie due oscillazioni.
+- ampiezza [a], periodo [p/2|1] :: Dopo mezzo periodo la curva attraversa l'asse nel verso opposto.
+- ampiezza [2*a], periodo [2*p] :: Vanno dimezzati entrambi i valori.
+# chemistry-08
+@angolo | perché l'acqua è piegata | coppie solitarie; modello VSEPR | base | g 103.5 105.5 0.1
+F: acqua
+Q: Una misura dell'angolo fra i legami dell'acqua dà [g|1] gradi, meno dei 109,5 del tetraedro. Perché?
+E: Attorno all'ossigeno ci sono quattro coppie di elettroni disposte circa a tetraedro. Le due solitarie occupano più spazio delle coppie di legame e le spingono l'una verso l'altra.
++ le coppie solitarie respingono di più e stringono i legami
+- gli idrogeni si attraggono fra loro :: I due idrogeni hanno la stessa carica parziale e si respingono.
+- la gravità piega la molecola :: Alla scala delle molecole la gravità è trascurabile.
+- l'ossigeno ha soltanto due coppie di elettroni :: Ne ha quattro: due di legame e due solitarie.
+- i legami dell'acqua sono ionici :: Sono legami covalenti polari.
+# chemistry-18
+@cata | che cosa cambia un catalizzatore | catalizzatori; barriera | base | e 40 200 5
+F: attivazione
+Q: Nel profilo del disegno la cima sta [e kJ/mol] sopra i reagenti. Che cosa cambia aggiungendo un catalizzatore?
+E: Il catalizzatore offre un percorso con una barriera più bassa: accelera la reazione diretta e quella inversa. Reagenti e prodotti restano alle stesse energie, e l'equilibrio è lo stesso.
++ si abbassa la cima, mentre reagenti e prodotti restano dove sono
+- si abbassano i prodotti :: L'energia dei prodotti è indipendente dal percorso.
+- si alzano i reagenti :: L'energia dei reagenti è indipendente dal percorso.
+- si abbassa la cima e l'equilibrio si sposta verso i prodotti :: Le due reazioni accelerano nella stessa misura.
+- la reazione libera più calore :: Il calore dipende dalla differenza fra reagenti e prodotti.
+# biology-21
+@esse | leggere una curva a S | crescita logistica; punto di flesso; capacità portante | media | k 2 60 2
+F: logistica
+Q: Una coltura segue la curva del disegno, con \(K=\)[k] miliardi di cellule. A quale numero di cellule la popolazione cresce più in fretta?
+E: La velocità di crescita \(rN(1-N/K)\) è massima nel punto di flesso, dove \(N=K/2\): all'inizio le cellule sono poche, alla fine mancano le risorse.
++ [k/2] miliardi
+- [k] miliardi :: Alla capacità portante la crescita netta è nulla.
+- all'inizio, quando le risorse abbondano :: Con poche cellule la crescita in numero è piccola.
+- [k/4|1] miliardi :: Il massimo di \(N(1-N/K)\) cade a metà della capacità portante.
+- la velocità è sempre la stessa :: La pendenza della curva cambia lungo il grafico.
+@monod | il nutriente che manca | equazione di Monod; costante di semisaturazione | media | k 2 60 2
+F: enzima
+Q: Il grafico mostra il tasso di crescita di un batterio al variare del nutriente, con valore di metà a [k] micromoli per litro. Che cosa accade a concentrazioni molto maggiori?
+E: È la legge di Monod: a concentrazioni alte il tasso si avvicina al massimo e aggiungere nutriente serve a poco. A concentrazioni basse è quasi proporzionale al nutriente.
++ il tasso si avvicina a un massimo
+- il tasso cresce senza limite :: La curva si appiattisce verso la linea tratteggiata.
+- il tasso torna a zero :: La legge di Monod prevede una saturazione.
+- il tasso resta a metà del massimo :: La metà si ha alla costante di semisaturazione.
+- il tasso è proporzionale al nutriente :: La proporzionalità vale alle concentrazioni basse.
+# biology-31
+@fondo | che cosa dice il calo | curva di luce; profondità del transito | base | d 0.10 2.00 0.05
+F: curva-transito
+Q: La luce di una stella cala dello [d|2]% per poche ore, come nel disegno, e il calo si ripete a intervalli regolari. Che cosa si ricava dalla sua profondità?
+E: La profondità è il rapporto fra l'area del disco del pianeta e quella della stella: dà il raggio del pianeta in unità di quello della stella. L'intervallo fra i cali dà il periodo.
++ il raggio del pianeta rispetto a quello della stella
+- la massa del pianeta :: La massa richiede le velocità radiali.
+- la temperatura del pianeta :: La temperatura si studia con le eclissi secondarie.
+- la distanza della stella da noi :: La profondità è un rapporto, indipendente dalla distanza.
+- la composizione dell'atmosfera :: Serve lo spettro durante il transito.

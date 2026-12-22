@@ -69,6 +69,27 @@ Un barometro misura la pressione assoluta dell'aria; un manometro misura la pres
 
 Per pressioni grandi un tubo a U sarebbe troppo alto, e si usano manometri meccanici, come il manometro di Bourdon, un tubo metallico ricurvo e schiacciato che tende a raddrizzarsi quando la pressione interna cresce, muovendo una lancetta. È lo strumento sul quadrante dei compressori del porto e delle bombole dei palombari.
 
+::: figura libro-manometro
+{"w":520,"h":310,"items":[
+{"t":"rect","p":[30,30,110,70],"c":"muted","s":"gas"},
+{"t":"poly","pts":[[140,65],[170,65],[170,40]],"c":"ax","w":2},
+{"t":"rect","p":[150,160,40,95],"c":"force2","r":0},
+{"t":"rect","p":[290,105,40,150],"c":"force2","r":0},
+{"t":"rect","p":[150,225,180,40],"c":"force2","r":0},
+{"t":"poly","pts":[[150,40],[150,265],[160,280],[320,280],[330,265],[330,30]],"c":"ax","w":2.4},
+{"t":"poly","pts":[[190,40],[190,225],[290,225],[290,30]],"c":"ax","w":2.4},
+{"t":"arrow","p":[310,8,310,95],"c":"muted","w":1.6,"s":"p","sub":"0","off":[18,-60]},
+{"t":"line","p":[190,160,420,160],"c":"muted","dash":true,"w":1.2},
+{"t":"line","p":[330,105,420,105],"c":"muted","dash":true,"w":1.2},
+{"t":"arrow","p":[405,160,405,108],"c":"accent","w":1.8,"head":8},
+{"t":"arrow","p":[405,108,405,157],"c":"accent","w":1.8,"head":8},
+{"t":"text","p":[418,138],"s":"Δh","c":"accent","size":15,"a":"start","i":true},
+{"t":"text","p":[85,125],"s":"pressione del gas","c":"muted","size":12}
+]}
+---
+Manometro a tubo a U: il liquido sale nel ramo aperto finché la differenza di quota $\Delta h$ compensa la differenza fra la pressione del gas e quella atmosferica, $p_\mathrm{gas}-p_0=\rho_\ell g\,\Delta h$.
+:::
+
 ## Il principio di Pascal {#pascal}
 
 Blaise Pascal, che negli stessi anni di Torricelli studiò il vuoto e il peso dell'aria, descrisse una seconda proprietà dei fluidi in quiete: una variazione di pressione applicata in un punto di un fluido chiuso si trasmette invariata in ogni punto del fluido e sulle pareti del recipiente. Se si spinge il pistone di una siringa piena d'acqua, la pressione aumenta della stessa quantità vicino al pistone, all'ago e in ogni goccia intermedia. È il [principio di Pascal](unit:physics-14#g-pascal).

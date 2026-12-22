@@ -39,6 +39,12 @@ L'intensità di queste forze dipende dalla polarizzabilità, cioè dalla facilit
 
 La stessa tendenza vale per gli alogeni: il fluoro bolle a $-188$ gradi, il cloro a $-34$, il bromo a 59, e lo iodio, con le sue grandi molecole ricche di elettroni, è solido a temperatura ambiente. Ecco una prima risposta alla domanda di Tavita: le molecole di iodio sono tenute insieme da forze di dispersione intense, quelle del metano, piccole e con pochi elettroni, da forze di dispersione deboli.
 
+::: figura libro-london
+{"w":640,"h":330,"items":[{"t":"circle","p":[200,60,34],"c":"body"},{"t":"circle","p":[200,60,4],"c":"force"},{"t":"circle","p":[440,60,34],"c":"body"},{"t":"circle","p":[440,60,4],"c":"force"},{"t":"text","p":[320,112],"s":"atomi lontani: nubi simmetriche, nessun dipolo","c":"muted","size":11},{"t":"circle","p":[200,165,34],"c":"body"},{"t":"circle","p":[212,165,4],"c":"force"},{"t":"circle","p":[440,165,34],"c":"body"},{"t":"circle","p":[440,165,4],"c":"force"},{"t":"text","p":[174,170],"s":"δ−","c":"force4","size":13},{"t":"text","p":[232,170],"s":"δ+","c":"force2","size":13},{"t":"text","p":[320,217],"s":"un dipolo istantaneo nell'atomo di sinistra","c":"muted","size":11},{"t":"circle","p":[200,270,34],"c":"body"},{"t":"circle","p":[212,270,4],"c":"force"},{"t":"circle","p":[440,270,34],"c":"body"},{"t":"circle","p":[452,270,4],"c":"force"},{"t":"text","p":[174,275],"s":"δ−","c":"force4","size":13},{"t":"text","p":[232,275],"s":"δ+","c":"force2","size":13},{"t":"text","p":[414,275],"s":"δ−","c":"force4","size":13},{"t":"text","p":[472,275],"s":"δ+","c":"force2","size":13},{"t":"arrow","p":[286,270,314,270],"c":"force3","w":2.2,"head":8},{"t":"arrow","p":[354,270,326,270],"c":"force3","w":2.2,"head":8},{"t":"text","p":[320,322],"s":"il dipolo induce un dipolo nel vicino: i due si attraggono","c":"muted","size":11}]}
+---
+Origine delle forze di dispersione. Il punto giallo è il nucleo; quando la nube elettronica di un atomo si sposta rispetto al nucleo, l'atomo diventa per un istante un dipolo, e il suo campo induce nel vicino un dipolo allineato.
+:::
+
 ## La forma conta {#forma}
 
 Le forze di dispersione agiscono soltanto a distanze brevissime: la loro energia diminuisce con la sesta potenza della distanza, e raddoppiando la distanza si riduce di 64 volte. Due molecole si attraggono di più se possono avvicinarsi su un'ampia superficie di contatto. Il pentano, una catena di cinque atomi di carbonio, bolle a 36 gradi; il neopentano, con la stessa formula, $\mathrm{C_5H_{12}}$, ma con un carbonio centrale circondato da quattro gruppi metilici, quasi una sfera, bolle a 9,5 gradi. Le catene lunghe si affiancano come matite in una scatola; le sfere si toccano in pochi punti.
@@ -59,6 +65,12 @@ Le molecole polari, che hanno un dipolo permanente, si attraggono anche perché 
 | acetonitrile | 41 g/mol | 3,92 D | 82 °C |
 
 A parità di dimensioni, più la molecola è polare, più in alto bolle.
+
+::: figura libro-polari
+{"w":640,"h":306,"items":[{"t":"axes","o":[80,250],"x":[530,""],"y":[190,""],"sx":120,"sy":1.1,"xt":[[0,"0"],[1,"1"],[2,"2"],[3,"3"],[4,"4"]],"yt":[[20,"−40"],[60,"0"],[100,"40"],[140,"80"]]},{"t":"text","p":[40,40],"s":"temperatura di ebollizione (°C)","c":"ax","size":12,"a":"start"},{"t":"text","p":[610,292],"s":"momento dipolare (D)","c":"ax","size":13,"a":"end"},{"t":"plot","o":[80,250],"sx":120,"sy":1.1,"pts":[[0.08,17.9],[1.3,35.2],[2.75,80.1],[3.92,141.6]],"c":"force2","w":1.6,"dash":true},{"t":"circle","p":[89.6,230.3,5],"c":"force2"},{"t":"text","p":[103.6,218.3],"s":"propano","c":"ax","size":12,"a":"start"},{"t":"circle","p":[236.0,211.3,5],"c":"force2"},{"t":"text","p":[246.0,227.3],"s":"etere dimetilico","c":"ax","size":12,"a":"start"},{"t":"circle","p":[410.0,161.9,5],"c":"force2"},{"t":"text","p":[420.0,177.9],"s":"acetaldeide","c":"ax","size":12,"a":"start"},{"t":"circle","p":[550.4,94.2,5],"c":"force2"},{"t":"text","p":[540.4,98.2],"s":"acetonitrile","c":"ax","size":12,"a":"end"},{"t":"circle","p":[282.8,97.9,6],"c":"force4"},{"t":"text","p":[292.8,89.9],"s":"etanolo, legame a idrogeno","c":"force4","size":12,"a":"start"}]}
+---
+Temperature di ebollizione di quattro sostanze con massa molare fra $41$ e $46\un{g/mol}$, in funzione del momento dipolare. L'etanolo, isomero dell'etere dimetilico, esce dalla serie: bolle a $78\,^\circ\mathrm{C}$, cento gradi più dell'etere, perché le sue molecole formano legami a idrogeno.
+:::
 
 ## Il legame a idrogeno {#idrogeno}
 

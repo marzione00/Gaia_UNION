@@ -44,6 +44,12 @@ L'equazione ha la stessa struttura di quella di Arrhenius del pianeta della temp
 
 Il segno dell'entalpia decide il verso. Con $\Delta H^\circ$ negativo, cioè esotermica, un aumento di temperatura rende negativo il logaritmo del rapporto, quindi la costante diminuisce. Con $\Delta H^\circ$ positivo, la costante aumenta.
 
+::: figura libro-vanthoff
+{"w":640,"h":306,"items":[{"t":"axes","o":[80,250],"x":[340,""],"y":[215,""],"sx":420,"sy":15.5,"xt":[[0.2,"1,2"],[0.4,"1,4"],[0.6,"1,6"]],"yt":[[0.5,"−14"],[2.5,"−12"],[4.5,"−10"],[6.5,"−8"],[8.5,"−6"]]},{"t":"text","p":[40,28],"s":"ln Kₚ","c":"ax","size":12,"a":"start"},{"t":"text","p":[420,292],"s":"1000/T (1/K)","c":"ax","size":13,"a":"end"},{"t":"plot","o":[80,250],"sx":420,"sy":15.5,"pts":[[0.12,1.1725231],[0.77,9.3776111]],"c":"force3","w":1.6,"dash":true},{"t":"circle","p":[392.8,109.6,5],"c":"force2"},{"t":"text","p":[400.8,125.6],"s":"300 °C","c":"ax","size":11,"a":"start"},{"t":"circle","p":[283.9,160.3,5],"c":"force2"},{"t":"text","p":[291.9,176.3],"s":"400 °C","c":"ax","size":11,"a":"start"},{"t":"circle","p":[240.8,180.4,5],"c":"force2"},{"t":"text","p":[248.8,196.4],"s":"450 °C","c":"ax","size":11,"a":"start"},{"t":"circle","p":[203.2,197.9,5],"c":"force2"},{"t":"text","p":[211.2,213.9],"s":"500 °C","c":"ax","size":11,"a":"start"},{"t":"circle","p":[170.2,213.3,5],"c":"force2"},{"t":"text","p":[178.2,229.3],"s":"550 °C","c":"ax","size":11,"a":"start"},{"t":"circle","p":[141.0,226.8,5],"c":"force2"},{"t":"text","p":[149.0,242.8],"s":"600 °C","c":"ax","size":11,"a":"start"},{"t":"text","p":[440,200],"s":"pendenza = −ΔH°/R","c":"force3","size":12,"a":"start"},{"t":"text","p":[440,222],"s":"ΔH° ≈ −105 kJ","c":"force3","size":12,"a":"start"}]}
+---
+Grafico di van 't Hoff per la sintesi dell'ammoniaca, con le costanti misurate fra $300$ e $600\,^\circ\mathrm C$ (pressioni in atmosfere). I punti stanno quasi su una retta di pendenza positiva, come si attende per una reazione esotermica; la pendenza corrisponde a $\Delta H^\circ\simeq-105\un{kJ}$.
+:::
+
 ## Quanto cambia la costante {#quanto}
 
 L'entità si calcola, e conviene avere in testa qualche ordine di grandezza.

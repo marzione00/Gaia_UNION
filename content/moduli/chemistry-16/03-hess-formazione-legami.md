@@ -76,6 +76,12 @@ fortemente endotermica, come conferma il consumo del forno della calce.
 
 Gli studenti notano il segno positivo dell'acetilene, che è una delle poche sostanze con entalpia di formazione maggiore di zero: formarla dagli elementi richiede energia, e quella energia resta immagazzinata nella molecola, che la restituisce bruciando.
 
+::: figura libro-formazione
+{"w":640,"h":290,"items":[{"t":"arrow","p":[40,270,40,25],"c":"muted","w":1.4,"head":7},{"t":"text","p":[46,30],"s":"H","c":"muted","size":13,"a":"start"},{"t":"line","p":[80,60,330,60],"c":"ax","w":2.6},{"t":"text","p":[338,65],"s":"C(grafite) + 2 H₂(g) + 2 O₂(g)   (H = 0)","c":"ax","size":12,"a":"start"},{"t":"line","p":[80,76.4582,250,76.4582],"c":"ax","w":2.6},{"t":"text","p":[258,81.4582],"s":"CH₄(g) + 2 O₂(g)","c":"ax","size":12,"a":"start"},{"t":"line","p":[80,272.322,330,272.322],"c":"ax","w":2.6},{"t":"text","p":[338,277.322],"s":"CO₂(g) + 2 H₂O(l)","c":"ax","size":12,"a":"start"},{"t":"arrow","p":[200,63,200,73.4582],"c":"force2","w":2,"head":6},{"t":"text","p":[188,72],"s":"−74,8","c":"force2","size":11,"a":"end"},{"t":"arrow","p":[300,64,300,268.322],"c":"force3","w":2.4,"head":9},{"t":"text","p":[308,206.2],"s":"−393,5 + 2(−285,8) = −965,1","c":"force3","size":12,"a":"start"},{"t":"arrow","p":[140,80.4582,140,268.322],"c":"force4","w":2.4,"head":9},{"t":"text","p":[148,174.4],"s":"ΔH° = −890,3 kJ","c":"force4","size":13,"a":"start"}]}
+---
+Il calcolo dell'entalpia di combustione del metano passando per gli elementi. Il livello zero è quello degli elementi nelle forme di riferimento; il metano si trova $74{,}8\un{kJ}$ più in basso, i prodotti $965{,}1\un{kJ}$ più in basso. La differenza è l'entalpia di reazione.
+:::
+
 ## Lo stato conta {#stato}
 
 La tabella elenca l'acqua due volte, liquida e gassosa, con una differenza di 44 kilojoule per mole: è l'entalpia di vaporizzazione. La distinzione produce i due poteri calorifici dei combustibili. Il potere calorifico superiore conta l'acqua prodotta come liquida, cioè include il calore che si recupera condensando il vapore; quello inferiore la conta come vapore, perché nelle caldaie comuni il vapore esce dal camino. Per il metano i due valori differiscono del dieci per cento, e confondere l'uno con l'altro è l'errore più frequente nei conti sui combustibili.
@@ -91,6 +97,12 @@ $$\Delta H \approx \sum E(\text{legami rotti}) - \sum E(\text{legami formati}) .
 Kiran avverte subito che si tratta di una stima: le energie di legame sono medie, e il valore di un legame carbonio-idrogeno cambia di qualche decina di kilojoule a seconda della molecola che lo contiene. Applicata alla combustione del metano, la stima dà un risultato che si discosta di alcune decine di kilojoule dal valore esatto, perché usa medie e trascura gli stati di aggregazione. Serve per capire perché una reazione è esotermica, più che per calcolare quanto.
 
 La regola generale che se ne ricava è utile: una reazione è esotermica quando i legami che si formano sono complessivamente più forti di quelli che si rompono. Le combustioni liberano molta energia perché i legami dell'anidride carbonica e dell'acqua sono fra i più forti della chimica del carbonio.
+
+::: figura libro-legami
+{"w":640,"h":295,"items":[{"t":"arrow","p":[40,280,40,15],"c":"muted","w":1.4,"head":7},{"t":"text","p":[46,22],"s":"H","c":"muted","size":13,"a":"start"},{"t":"line","p":[80,55.3,380,55.3],"c":"ax","w":2.6},{"t":"text","p":[388,60.3],"s":"C(g) + 4 H(g) + 4 O(g)","c":"ax","size":12,"a":"start"},{"t":"line","p":[80,220.3,220,220.3],"c":"ax","w":2.6},{"t":"text","p":[228,225.3],"s":"CH₄ + 2 O₂","c":"ax","size":12,"a":"start"},{"t":"line","p":[240,270,380,270],"c":"ax","w":2.6},{"t":"text","p":[388,275],"s":"CO₂ + 2 H₂O(g)","c":"ax","size":12,"a":"start"},{"t":"arrow","p":[120,216.3,120,59.3],"c":"force2","w":2.4,"head":9},{"t":"text","p":[112,137.8],"s":"+2660","c":"force2","size":12,"a":"end"},{"t":"text","p":[112,153.8],"s":"legami rotti","c":"muted","size":11,"a":"end"},{"t":"arrow","p":[330,59.3,330,266],"c":"force4","w":2.4,"head":9},{"t":"text","p":[338,162.7],"s":"−3463","c":"force4","size":12,"a":"start"},{"t":"text","p":[338,178.7],"s":"legami formati","c":"muted","size":11,"a":"start"},{"t":"arrow","p":[200,224.3,200,266],"c":"force3","w":2,"head":7},{"t":"text","p":[208,263.1],"s":"−802","c":"force3","size":12,"a":"start"}]}
+---
+La combustione del metano scomposta in due passaggi immaginari: la rottura di tutti i legami dei reagenti, fino agli atomi gassosi, e la formazione dei legami dei prodotti. I valori in kilojoule si riferiscono alla reazione con acqua allo stato di vapore.
+:::
 
 ## I combustibili della colonia {#combustibili}
 

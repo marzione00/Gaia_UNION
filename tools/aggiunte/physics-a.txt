@@ -1,0 +1,715 @@
+# physics-01
+@compat | due misure a confronto | compatibilità fra misure | media | d 2 60 2
+Q: Due squadre misurano la stessa lunghezza. I valori differiscono di [d mm], e l'incertezza di quella differenza è il doppio, [2*d mm]. Che cosa si conclude?
+E: La differenza va confrontata con la propria incertezza: qui ne vale metà, quindi le due misure sono compatibili. Compatibili significa che i dati reggono l'ipotesi di uno stesso valore, senza dimostrarla.
++ le due misure sono compatibili
+- una delle due squadre ha sbagliato di sicuro :: Una differenza più piccola della sua incertezza è attesa anche fra misure corrette.
+- le due misure sono identiche :: I valori sono diversi; è la differenza a essere piccola rispetto all'incertezza.
+- la media dei due valori è esatta :: Anche la media porta con sé un'incertezza.
+- gli strumenti hanno la stessa sensibilità :: Il confronto fra i valori lascia aperta la sensibilità degli strumenti.
+@sistem | un cronometro che anticipa | errori casuali ed errori | base | n 10 200 5
+Q: Un cronometro parte sempre con lo stesso ritardo. Un gruppo ripete la misura [n] volte e fa la media. Che cosa accade all'errore dovuto al ritardo?
+E: Il ritardo è un errore sistematico: si ripete identico in ogni misura e resta intero nella media. Le ripetizioni riducono soltanto l'incertezza dei contributi casuali.
++ resta uguale, perché è sistematico
+- diminuisce come la radice del numero di misure :: Quella legge vale per gli errori casuali, che si compensano in parte.
+- si annulla con un numero pari di misure :: Un errore sempre dello stesso segno si somma, invece di compensarsi.
+- cresce in proporzione al numero di misure :: Nella media la somma si divide per il numero di misure, e il ritardo resta quello.
+- diventa un errore casuale :: Ripetere una misura lascia invariata la natura dell'errore.
+@logl | una retta sul grafico logaritmico | leggi di potenza; linearizzazione | media | p 1.5 4.0 0.1
+F: loglog
+Q: In un grafico con entrambi gli assi logaritmici i dati stanno su una retta di pendenza [p|1]. Quale legge lega le due grandezze?
+E: Passando ai logaritmi, \(y=Cx^{k}\) diventa \(\log y=\log C+k\log x\), cioè una retta la cui pendenza è l'esponente. Qui l'esponente vale [p|1].
++ una legge di potenza, con esponente [p|1]
+- una proporzionalità diretta, con costante [p|1] :: Una proporzionalità diretta darebbe pendenza uno, qualunque sia la costante.
+- una legge esponenziale, con base [p|1] :: Un'esponenziale diventa una retta quando è logaritmico soltanto l'asse verticale.
+- una retta, con coefficiente angolare [p|1] :: La retta sta nel grafico dei logaritmi; fra le grandezze il legame è curvo.
+- un logaritmo, moltiplicato per [p|1] :: Un logaritmo diventa una retta quando è logaritmico soltanto l'asse orizzontale.
+@dimens | un controllo prima dei conti | analisi dimensionale | base | v 5 60
+Q: Per lo spazio di frenata di un rover che viaggia a [v m/s], con decelerazione \(a\), un allievo propone cinque formule. Quale supera il controllo delle dimensioni?
+E: Una velocità al quadrato divisa per un'accelerazione ha le dimensioni di una lunghezza: \((\mathrm{m^2/s^2})/(\mathrm{m/s^2})=\mathrm m\). Il controllo elimina le formule impossibili, e il fattore numerico va trovato con la fisica.
++ \(v^2/(2a)\)
+- \(v/a\) :: Una velocità divisa per un'accelerazione è un tempo.
+- \(v\,a\) :: Il prodotto ha dimensioni di metri quadrati su secondi al cubo.
+- \(a/v^2\) :: Il rapporto è l'inverso di una lunghezza.
+- \(v^2 a\) :: Il prodotto ha dimensioni di metri al cubo su secondi alla quarta.
+# physics-02
+@somma | quanto può valere una somma | somma e differenza di vettori; modulo, direzione | base | a 4 40
+Q: Due spostamenti hanno moduli [a+3 m] e [a m], con direzioni ignote. Quale valore è impossibile per il modulo della loro somma?
+E: Il modulo della somma sta fra la differenza dei moduli, [3 m], e la loro somma, [2*a+3 m]. Un valore di [1 m] cade fuori da questo intervallo.
++ [1 m]
+- [3 m] :: Si ottiene quando i due spostamenti sono opposti.
+- [2*a+3 m] :: Si ottiene quando i due spostamenti hanno lo stesso verso.
+- [a+3 m] :: Sta fra la differenza e la somma dei moduli.
+- [a+1 m] :: Sta fra la differenza e la somma dei moduli.
+@scal | un prodotto nullo | prodotto scalare | base | f 5 100 5
+F: perpendicolari
+Q: Una forza di [f N] agisce su un corpo che si sposta, e il prodotto scalare fra forza e spostamento vale zero. Che cosa si può dire, se lo spostamento è diverso da zero?
+E: Il prodotto scalare \(Fs\cos\theta\) si annulla quando \(\cos\theta=0\): forza e spostamento sono perpendicolari, e la forza compie lavoro nullo.
++ forza e spostamento sono perpendicolari
+- forza e spostamento sono paralleli :: Con vettori paralleli il coseno vale uno e il prodotto è massimo.
+- forza e spostamento sono opposti :: Con vettori opposti il prodotto è negativo.
+- la forza è nulla :: La forza data è diversa da zero; si annulla il coseno dell'angolo.
+- la forza cresce durante lo spostamento :: Il valore nullo del prodotto dipende dall'angolo.
+@assi | girare gli assi | cambio di assi; invarianza | media | g 5 85 5; m 3 20
+Q: Un vettore ha modulo [m]. Si ruotano gli assi di [g] gradi e si ricalcolano le componenti. Che cosa resta invariato?
+E: Ruotare gli assi cambia la descrizione, cioè le componenti; il vettore resta lo stesso, con il suo modulo. Per questo le leggi fisiche scritte con vettori valgono in ogni orientamento degli assi.
++ il modulo, mentre le componenti cambiano
+- le componenti, mentre il modulo cambia :: Le componenti sono proiezioni sugli assi e cambiano con essi.
+- sia il modulo sia ciascuna componente :: Le componenti dipendono dalla scelta degli assi.
+- soltanto la componente orizzontale :: Entrambe le componenti cambiano in generale.
+- l'angolo con l'asse orizzontale :: L'angolo si misura dall'asse, che è stato ruotato.
+@strada | strada e spostamento | spostamento e distanza percorsa | base | r 50 1000 50
+Q: Un rover percorre un giro intero di una pista circolare di raggio [r m] e torna al punto di partenza. Quanto vale il modulo dello spostamento?
+E: Lo spostamento unisce la posizione iniziale a quella finale: se coincidono, è nullo. La distanza percorsa è invece la lunghezza della pista, \(2\pi r\).
++ zero
+- \(2\pi\cdot\)[r m] :: Quella è la distanza percorsa.
+- [2*r m] :: Quello è lo spostamento dopo mezzo giro.
+- [r m] :: Quello è il raggio della pista.
+- \(\pi\cdot\)[r m] :: Quella è la distanza percorsa in mezzo giro.
+# physics-03
+@pend | che cosa dice la pendenza | grafico posizione-tempo | base | a 2 20; b 1 3
+F: xt
+Q: Nel grafico posizione-tempo il tratto A sale da 0 a [a*b m] in [b s], e il tratto B resta orizzontale. Che cosa fa il corpo nel tratto B?
+E: La pendenza del grafico posizione-tempo è la velocità. Nel tratto orizzontale la pendenza è nulla: il corpo resta fermo alla posizione raggiunta.
++ resta fermo
+- si muove con velocità costante di [a m/s] :: Quella è la velocità nel tratto A.
+- torna indietro :: Per tornare indietro la posizione dovrebbe diminuire.
+- rallenta gradualmente :: La pendenza è nulla lungo tutto il tratto, senza variazioni.
+- avanza in orizzontale :: L'asse orizzontale è il tempo; la posizione resta costante.
+@media | media delle velocità | velocità media | media | v 20 80 2
+Q: Un rover percorre metà della strada a [v km/h] e l'altra metà a [3*v km/h]. La sua velocità media è:
+E: La velocità media è lo spazio totale diviso per il tempo totale. Il tratto lento dura di più e pesa di più: \(\bar v=2v_1v_2/(v_1+v_2)=\)[1.5*v km/h], meno della media aritmetica [2*v km/h].
++ minore di [2*v km/h], perché il tratto lento dura di più
+- uguale a [2*v km/h], perché le due metà sono uguali :: Sono uguali le distanze; i tempi sono diversi.
+- maggiore di [2*v km/h], perché il tratto veloce conta di più :: Il tratto veloce dura meno e pesa meno.
+- uguale a [4*v km/h], la somma delle due :: La media sta sempre fra le due velocità.
+- impossibile da stabilire senza conoscere la strada :: La lunghezza si semplifica nel rapporto fra spazio e tempo.
+@area | l'area sotto il grafico | grafico velocità-tempo | base | v 2 30; t 2 12
+F: vt-costante
+Q: Nel grafico velocità-tempo una retta orizzontale sta a [v m/s] per [t s]. Che cosa rappresenta l'area sotto la retta?
+E: L'area è velocità per tempo, cioè lo spostamento: [v*t m]. La regola vale anche per velocità variabili, sommando tante strisce sottili.
++ lo spostamento del corpo
+- l'accelerazione del corpo :: L'accelerazione è la pendenza del grafico, qui nulla.
+- la velocità media :: La velocità media è lo spostamento diviso per il tempo.
+- il tempo impiegato :: Il tempo si legge sull'asse orizzontale.
+- la posizione iniziale :: Il grafico della velocità lascia ignota la posizione di partenza.
+@incontro | due rette che si incrociano | incontro e sorpasso | base | d 10 200 10
+F: incontro
+Q: Nel grafico posizione-tempo le rette di due rover, partiti a [d m] di distanza, si incrociano in un punto. Che cosa accade in quel momento?
+E: Il punto comune indica stessa posizione allo stesso istante: i rover si incontrano. Le velocità sono le pendenze, che restano diverse.
++ i rover sono nello stesso posto allo stesso istante
+- i rover hanno la stessa velocità :: Le velocità sono le pendenze, diverse in un incrocio.
+- i rover si fermano :: Le rette proseguono con la stessa pendenza.
+- i rover hanno percorso la stessa distanza :: Sono partiti da posizioni diverse.
+- i rover invertono il moto :: Il verso cambia quando cambia il segno della pendenza.
+# physics-04
+@cima | in cima al lancio | lancio verso l'alto | base | v 5 50
+Q: Una pietra è lanciata verso l'alto a [v m/s]. Nel punto più alto, trascurando l'aria, la sua accelerazione è:
+E: Nel punto più alto si annulla la velocità; la gravità agisce sempre, e l'accelerazione resta \(g\) verso il basso. Se fosse nulla anche l'accelerazione, la pietra resterebbe sospesa.
++ uguale a \(g\), verso il basso
+- nulla, perché la pietra è ferma :: È nulla la velocità; l'accelerazione dice come sta cambiando.
+- uguale a \(g\), verso l'alto :: La gravità è diretta verso il basso in tutto il volo.
+- massima, perché il verso si inverte :: L'accelerazione resta costante per tutto il volo.
+- variabile, perché la velocità cambia segno :: La velocità cambia con ritmo costante.
+@masse | due masse che cadono | caduta libera | base | k 2 40
+Q: Nel vuoto si lasciano cadere insieme due sfere, una con massa [k] volte l'altra. Quale arriva prima?
+E: La forza di gravità è proporzionale alla massa, e lo è anche l'inerzia: il rapporto dà la stessa accelerazione \(g\) per entrambe. Nell'aria le differenze vengono dalla resistenza.
++ arrivano insieme
+- la più pesante, [k] volte prima :: La forza maggiore è compensata dall'inerzia maggiore.
+- la più pesante, di poco :: Nel vuoto manca la resistenza dell'aria che crea la differenza.
+- la più leggera, perché ha meno inerzia :: Ha anche meno peso, nello stesso rapporto.
+- dipende dall'altezza di caduta :: L'altezza fissa il tempo comune alle due sfere.
+@frena | velocità doppia, frenata quadrupla | relazione fra velocità; tempo di reazione | media | v 10 60 2
+Q: Un rover che frena da [v km/h] si ferma in un certo spazio. Con la stessa decelerazione, da [2*v km/h] lo spazio di frenata diventa:
+E: Da \(v^2=2as\) lo spazio di frenata è proporzionale al quadrato della velocità: raddoppiando la velocità quadruplica. Lo spazio di reazione, invece, raddoppia soltanto.
++ quattro volte più lungo
+- due volte più lungo :: Raddoppia il tempo di frenata; lo spazio va con il quadrato.
+- otto volte più lungo :: L'esponente della velocità è due.
+- uguale, perché la decelerazione è la stessa :: Parte da una velocità maggiore e impiega più spazio.
+- \(\sqrt2\) volte più lungo :: La velocità compare al quadrato, senza radici.
+@segno | decelerare o accelerare | decelerazione e segno | media | v 2 40; a 1 3
+Q: Su un asse orientato verso destra un corpo ha velocità \(-\)[v m/s] e accelerazione \(-\)[a m/s^2]. Il corpo:
+E: Velocità e accelerazione hanno lo stesso segno, quindi il modulo della velocità cresce: il corpo accelera verso sinistra. Il segno dell'accelerazione, da solo, lascia aperta la risposta.
++ si muove verso sinistra sempre più in fretta
+- si muove verso sinistra rallentando :: Rallenterebbe se velocità e accelerazione avessero segni opposti.
+- si muove verso destra rallentando :: La velocità negativa indica moto verso sinistra.
+- si muove verso destra sempre più in fretta :: La velocità negativa indica moto verso sinistra.
+- è fermo e poi parte verso sinistra :: Ha già una velocità diversa da zero.
+@vtgraf | una retta che scende | grafico velocità-tempo e area | media | v 4 24 2; t 2 6
+F: vt-frena
+Q: Nel grafico la velocità scende da [v m/s] a zero in [t s], lungo una retta. Quanto vale lo spostamento?
+E: Lo spostamento è l'area del triangolo sotto la retta: base per altezza diviso due, \(\tfrac12\cdot\)[v]\(\cdot\)[t]\(=\)[v*t/2 m].
++ [v*t/2 m]
+- [v*t m] :: Quella è l'area del rettangolo, cioè lo spostamento a velocità costante.
+- [v/t|2 m] :: Il rapporto è la pendenza, cioè l'accelerazione in modulo.
+- [2*v*t m] :: L'area del triangolo è metà di quella del rettangolo.
+- zero, perché alla fine il corpo è fermo :: Il corpo ha avanzato mentre rallentava.
+# physics-05
+@apice | nel punto più alto della parabola | moto parabolico; velocità lungo | base | v 10 60; g 30 60 5
+F: parabola
+Q: Un proiettile parte a [v m/s] con angolo di [g] gradi. Senza aria, nel punto più alto della traiettoria la sua velocità è:
+E: Nel punto più alto si annulla soltanto la componente verticale. Quella orizzontale resta costante per tutto il volo, e vale \(v_0\cos\theta\).
++ orizzontale, pari a \(v_0\cos\theta\)
+- nulla :: Si annulla la sola componente verticale.
+- verticale, pari a \(v_0\sin\theta\) :: La componente verticale si annulla proprio in quel punto.
+- orizzontale, pari a \(v_0\) :: La componente orizzontale è \(v_0\cos\theta\) dalla partenza.
+- diretta verso il basso, pari a \(g\) :: Verso il basso è diretta l'accelerazione.
+@cade | una lasciata, una lanciata | indipendenza dei moti; lancio orizzontale | base | h 5 80; v 2 20
+Q: Da [h m] di quota una biglia viene lasciata cadere e, nello stesso istante, un'altra è lanciata in orizzontale a [v m/s]. Senza aria, quale tocca prima il suolo?
+E: Il moto verticale è identico: stessa quota, stessa velocità verticale iniziale nulla, stessa gravità. La velocità orizzontale cambia soltanto il punto di arrivo.
++ toccano il suolo insieme
+- quella lasciata cadere, perché percorre meno strada :: Conta il moto verticale, uguale per le due biglie.
+- quella lanciata, perché è più veloce :: La velocità in più è orizzontale.
+- quella lanciata, se supera i [v m/s] :: Il tempo di caduta è indipendente dalla velocità orizzontale.
+- dipende dalle masse :: Nel vuoto la massa lascia invariata la caduta.
+@compl | due angoli, una gittata | angolo di lancio; gittata | media | g 10 44
+Q: Su un terreno piano, senza aria, un lancio a [g] gradi raggiunge una certa distanza. Quale altro angolo dà la stessa gittata con la stessa velocità?
+E: La gittata è proporzionale a \(\sin2\theta\), che ha lo stesso valore per angoli complementari: [g] e [90-g] gradi. Il lancio più alto dura di più e avanza più lentamente.
++ [90-g] gradi
+- [2*g] gradi :: Il raddoppio compare dentro il seno; gli angoli con la stessa gittata sono complementari.
+- [45+g] gradi :: La simmetria è attorno a 45 gradi: conta la distanza da quel valore.
+- [180-g] gradi :: Quell'angolo lancia all'indietro.
+- nessuno: ogni angolo ha la propria gittata :: Soltanto 45 gradi, il massimo, ha un'unica soluzione.
+@circ | accelerare a velocità costante | moto circolare uniforme; accelerazione centripeta | base | r 5 100 5
+F: circolare
+Q: Un rover percorre una curva di raggio [r m] con il tachimetro fisso. La sua accelerazione è:
+E: La velocità cambia direzione, quindi c'è accelerazione: è diretta verso il centro, con modulo \(v^2/r\). Il modulo della velocità resta costante perché l'accelerazione le è perpendicolare.
++ diretta verso il centro della curva
+- nulla, perché il tachimetro è fisso :: Il tachimetro misura il modulo; la direzione cambia di continuo.
+- tangente alla curva :: Un'accelerazione tangente cambierebbe il modulo della velocità.
+- diretta verso l'esterno :: Verso l'esterno sembra spingere la forza apparente, nel riferimento del rover.
+- diretta come la velocità :: In quel caso il tachimetro salirebbe.
+# physics-06
+@inerzia | senza forze | primo principio | base | v 1 30
+Q: Una sonda lontana da ogni corpo viaggia a [v km/s] con i motori spenti. Che cosa farà?
+E: Con forza risultante nulla la velocità resta costante in modulo, direzione e verso: è il primo principio. Una forza serve a cambiare il moto, mentre il moto prosegue da sé.
++ continuerà in linea retta alla stessa velocità
+- rallenterà fino a fermarsi :: Per rallentare serve una forza, come l'attrito, qui assente.
+- si fermerà appena finisce la spinta :: La spinta cambia la velocità; quando finisce, la velocità resta.
+- seguirà una curva :: Per curvare serve una forza trasversale.
+- accelererà lentamente :: Senza forze l'accelerazione è nulla.
+@coppia | azione e reazione | terzo principio | media | m 1 40; k 10 90 10
+Q: Un magnete di [m kg] attira un altro magnete, di [k kg]. Come sono le due forze?
+E: Il terzo principio dice che le due forze hanno lo stesso modulo e versi opposti, e agiscono su corpi diversi. Le accelerazioni sono diverse, perché sono diverse le masse.
++ uguali in modulo, opposte, applicate a corpi diversi
+- più intensa quella esercitata dal più pesante :: I moduli sono uguali; con le masse cambiano le accelerazioni.
+- più intensa quella sul più leggero :: I moduli sono uguali; il più leggero accelera di più.
+- uguali e applicate allo stesso corpo :: Se agissero sullo stesso corpo nulla potrebbe accelerare.
+- uguali soltanto se i magneti sono fermi :: Il terzo principio vale anche durante il moto.
+@asc | la bilancia nell'ascensore | peso apparente; forza normale | media | m 40 100 2
+F: ascensore
+Q: Una persona di [m kg] sta su una bilancia in un ascensore. Quando la bilancia segna più del peso a riposo?
+E: La bilancia misura la forza normale: \(N=m(g+a)\) con \(a\) positiva verso l'alto. Segna di più quando l'accelerazione è verso l'alto, cioè partendo in salita o frenando in discesa.
++ quando l'accelerazione è verso l'alto
+- ogni volta che l'ascensore sale :: In salita a velocità costante la bilancia segna il peso a riposo.
+- quando l'ascensore scende a velocità costante :: Con accelerazione nulla la normale è uguale al peso.
+- quando l'ascensore è in caduta libera :: In caduta libera la bilancia segna zero.
+- mai, perché la massa resta la stessa :: La massa resta la stessa; cambia la forza normale.
+@fune | la tensione di una fune | tensione di fili | base | m 2 60
+Q: Una cassa di [m kg] pende ferma da una fune leggera. Poi viene sollevata a velocità costante. Come cambia la tensione?
+E: In entrambi i casi l'accelerazione è nulla, quindi la risultante è nulla e la tensione uguaglia il peso. Cresce soltanto nell'istante in cui la cassa accelera verso l'alto.
++ resta uguale al peso
+- aumenta, perché la cassa sale :: Conta l'accelerazione, nulla a velocità costante.
+- diminuisce, perché la cassa si alleggerisce :: Il peso resta lo stesso durante la salita.
+- raddoppia, perché agisce anche la spinta :: La sola forza verso l'alto è la tensione.
+- diventa nulla :: Con tensione nulla la cassa cadrebbe.
+@libero | un libro sul tavolo | diagramma di corpo libero; forza normale | media | m 1 30
+F: corpo-libero
+Q: Un blocco di [m kg] è fermo su un piano orizzontale. Nel disegno la forza verso l'alto è la normale. È la reazione al peso secondo il terzo principio?
+E: Le due forze del terzo principio agiscono su corpi diversi. La reazione al peso è l'attrazione del blocco sul pianeta; la normale uguaglia il peso qui per l'equilibrio, cioè per il secondo principio.
++ no: agiscono entrambe sul blocco, e si equilibrano
+- sì, perché sono uguali e opposte :: Le coppie di azione e reazione agiscono su corpi diversi.
+- sì, ma soltanto se il blocco è fermo :: Il terzo principio vale anche per corpi in moto.
+- no, perché la normale è sempre maggiore del peso :: Su un piano orizzontale in equilibrio sono uguali.
+- no, perché il peso agisce sul piano :: Il peso è la forza della gravità sul blocco.
+# physics-07
+@statico | una spinta senza effetto | attrito statico e soglia | base | f 4 96 2
+Q: Una cassa resta ferma mentre la si spinge con [f N]; l'attrito statico massimo è 100 N. Quanto vale l'attrito?
+E: L'attrito statico si adatta alla spinta fino al suo massimo. Con la cassa ferma la risultante è nulla, quindi l'attrito vale [f N].
++ [f N]
+- 100 N, il valore massimo :: Il massimo si raggiunge soltanto un istante prima dello scorrimento.
+- zero, perché la cassa è ferma :: Senza attrito la spinta la farebbe accelerare.
+- [100-f N] :: Quella è la spinta che manca per farla scorrere.
+- poco più di [f N] :: Se superasse la spinta, la cassa si muoverebbe all'indietro.
+@limite | cadere a velocità costante | velocità limite; resistenza quadratica | base | m 50 120 2
+F: limite
+Q: Un paracadutista di [m kg] scende a velocità costante. Che relazione c'è fra la resistenza dell'aria e il peso?
+E: A velocità costante l'accelerazione è nulla, quindi resistenza e peso si equilibrano. La velocità limite è quella a cui la resistenza ha raggiunto il valore del peso.
++ hanno lo stesso modulo
+- il peso è maggiore, perché il corpo scende :: Se il peso fosse maggiore la velocità crescerebbe ancora.
+- la resistenza è maggiore, perché il corpo rallenta :: La velocità è costante, senza rallentamento.
+- la resistenza è nulla :: Senza resistenza la caduta sarebbe accelerata.
+- il peso si è ridotto durante la caduta :: Il peso resta lo stesso; è cresciuta la resistenza.
+@tipi | biglia, scodella e collina | stabilità dell'equilibrio | base | m 5 100 5
+F: equilibri
+Q: Una biglia di [m g] sta in equilibrio in cima a una collina liscia, come nel punto A del disegno. Che tipo di equilibrio è?
+E: Spostata di poco, la biglia riceve una forza che la allontana: l'equilibrio è instabile. In fondo a una valle la forza la riporta indietro; su un piano resta dove la si mette.
++ instabile
+- stabile :: È stabile l'equilibrio in fondo alla valle, dove la forza riporta indietro.
+- indifferente :: È indifferente l'equilibrio su un piano orizzontale.
+- impossibile, perché la biglia rotolerebbe :: Nel punto più alto la risultante è nulla: l'equilibrio esiste.
+- stabile se la biglia è pesante :: La stabilità dipende dalla forma del profilo.
+@curva | spinti verso l'esterno | riferimenti accelerati; forza centripeta | media | r 20 200 5
+Q: In una curva di raggio [r m] il passeggero si sente spinto verso l'esterno. Visto da terra, che cosa accade?
+E: Da terra il passeggero tenderebbe a proseguire dritto, e il sedile lo spinge verso il centro. La spinta verso l'esterno è una forza apparente, che compare soltanto nel riferimento del veicolo.
++ il sedile lo spinge verso il centro, e lui tenderebbe a proseguire dritto
+- una forza reale lo spinge verso l'esterno :: Nessun corpo esercita quella forza: è apparente.
+- nessuna forza agisce su di lui :: Senza forze proseguirebbe dritto, fuori dalla curva.
+- la gravità lo spinge di lato :: La gravità è verticale.
+- il suo peso aumenta :: Il peso resta lo stesso; si aggiunge la spinta laterale del sedile.
+# physics-08
+@cerchio | un satellite senza lavoro | lavoro di una forza costante; lavoro come prodotto | media | m 100 2000 100
+Q: Un satellite di [m kg] percorre un'orbita circolare. Quanto lavoro compie la gravità in un quarto di giro?
+E: La gravità è diretta verso il centro, perpendicolare allo spostamento in ogni punto: il lavoro è nullo e l'energia cinetica resta costante. La forza cambia la direzione della velocità, lasciandone il modulo.
++ zero
+- un lavoro positivo, perché attira il satellite :: Il satellite resta alla stessa distanza dal centro.
+- un lavoro negativo, perché lo trattiene :: Forza e spostamento sono perpendicolari in ogni punto.
+- la forza per un quarto della circonferenza :: Quel prodotto vale per una forza parallela allo spostamento.
+- la forza per il raggio :: Lo spostamento lungo il raggio è nullo.
+@doppia | velocità doppia | energia cinetica; teorema dell'energia | base | v 5 60
+Q: Un rover passa da [v km/h] a [2*v km/h]. La sua energia cinetica diventa:
+E: L'energia cinetica è \(\tfrac12mv^2\): raddoppiando la velocità quadruplica. Per questo servono il quadruplo del lavoro e il quadruplo dello spazio per fermarlo.
++ quattro volte maggiore
+- due volte maggiore :: La velocità compare al quadrato.
+- otto volte maggiore :: L'esponente della velocità è due.
+- uguale, perché la massa è la stessa :: Con la stessa massa conta la velocità.
+- \(\sqrt2\) volte maggiore :: La velocità compare al quadrato, senza radici.
+@scivoli | due scivoli, una quota | conservazione dell'energia meccanica | base | h 2 40
+Q: Due scivoli senza attrito partono da [h m] di quota: uno è ripido, l'altro dolce e lungo. In fondo a quale si arriva più veloci?
+E: Senza attrito l'energia potenziale \(mgh\) diventa tutta cinetica: la velocità finale \(\sqrt{2gh}\) dipende soltanto dal dislivello. Cambia il tempo di discesa, più breve sullo scivolo ripido.
++ alla stessa velocità su entrambi
+- sul più ripido, perché l'accelerazione è maggiore :: L'accelerazione maggiore agisce per un tratto più corto.
+- sul più lungo, perché si accelera più a lungo :: L'accelerazione minore compensa il tratto più lungo.
+- dipende dalla massa di chi scende :: La massa si semplifica nel bilancio dell'energia.
+- sul più ripido, ma soltanto per i corpi leggeri :: La velocità finale è indipendente dalla massa.
+@buca | leggere un diagramma di energia | diagrammi di energia; punti di inversione | alta | e 2 24
+F: energia-potenziale
+Q: La curva è l'energia potenziale di una particella, la linea tratteggiata la sua energia totale, [e J]. Che cosa accade dove le due linee si incrociano?
+E: L'energia cinetica è la distanza verticale fra le due linee. Dove si incrociano è nulla: la particella si ferma un istante e torna indietro. Sono i punti di inversione.
++ la particella si ferma un istante e inverte il moto
+- la particella ha la velocità massima :: La velocità è massima dove la curva è più bassa.
+- la forza sulla particella è nulla :: La forza è nulla dove la curva è orizzontale.
+- la particella esce dalla buca :: Per uscire l'energia totale dovrebbe superare il bordo.
+- l'energia totale si annulla :: L'energia totale resta costante; si annulla quella cinetica.
+@pot | stesso lavoro, tempi diversi | potenza | base | t 4 60 2
+Q: Due motori sollevano lo stesso carico alla stessa quota, il primo in [t s], il secondo in [2*t s]. Che cosa hanno di diverso?
+E: Il lavoro è il peso per la quota, uguale per i due motori. La potenza è il lavoro diviso per il tempo: il primo ne sviluppa il doppio.
++ la potenza: il primo ne sviluppa il doppio
+- il lavoro: il primo ne compie il doppio :: Il lavoro dipende da carico e quota, uguali per entrambi.
+- il lavoro: il secondo ne compie il doppio :: Il tempo lascia invariato il lavoro.
+- l'energia acquistata dal carico :: Il carico arriva alla stessa quota.
+- nulla, sono equivalenti :: Compiono lo stesso lavoro in tempi diversi.
+# physics-09
+@guscio | due pattinatori | conservazione della quantità di moto; rinculo | base | a 30 60; b 65 95 5
+Q: Due pattinatori fermi, di [a kg] e [b kg], si spingono a vicenda e si allontanano. Che cosa hanno in comune, a parte il segno?
+E: La quantità di moto totale era nulla e resta nulla: le due quantità di moto sono uguali e opposte. Il più leggero ha velocità maggiore e anche energia cinetica maggiore.
++ il modulo della quantità di moto
+- il modulo della velocità :: Il più leggero parte più veloce.
+- l'energia cinetica :: A parità di quantità di moto il più leggero ha più energia.
+- l'accelerazione durante la spinta :: Sono uguali le forze; con masse diverse le accelerazioni differiscono.
+- lo spazio percorso in un secondo :: Dipende dalla velocità, diversa per i due.
+@airbag | perché l'airbag protegge | teorema dell'impulso; forza media | base | v 30 130 5
+Q: In un urto a [v km/h] l'airbag riduce le lesioni. Su che cosa agisce?
+E: La variazione di quantità di moto è la stessa, con o senza airbag. L'airbag allunga la durata dell'urto e riduce la forza media, \(F=\Delta p/\Delta t\).
++ allunga l'urto, e la forza media diminuisce
+- riduce la variazione di quantità di moto :: Il passeggero passa comunque dalla velocità iniziale a zero.
+- annulla l'impulso :: L'impulso uguaglia la variazione di quantità di moto, diversa da zero.
+- accorcia l'urto, e l'energia diminuisce :: Un urto più breve richiede una forza maggiore.
+- aumenta la massa del passeggero :: La massa resta la stessa.
+@anel | dove finisce l'energia | urti completamente anelastici; energia cinetica negli urti | media | m 1 40
+Q: Due blocchi di creta di [m kg] ciascuno, con velocità opposte, si urtano e restano attaccati fermi. Quale bilancio è corretto?
+E: La quantità di moto totale era nulla prima e lo è dopo. L'energia cinetica si trasforma tutta in deformazione e calore: è un urto completamente anelastico.
++ la quantità di moto si conserva, l'energia cinetica si trasforma
+- si conservano entrambe :: Alla fine tutto è fermo: l'energia cinetica è diventata calore e deformazione.
+- nessuna delle due si conserva :: La quantità di moto totale era già nulla prima dell'urto.
+- si conserva l'energia cinetica, la quantità di moto si perde :: La quantità di moto si conserva in ogni sistema isolato.
+- l'energia totale diminuisce :: L'energia totale si conserva; cambia forma.
+@cm | il centro di massa di una granata | centro di massa; moto del centro | media | n 3 40
+Q: Una sonda in volo parabolico, senza aria, si divide in [n] pezzi per un'esplosione interna. Che cosa fa il centro di massa, finché nessun pezzo tocca il suolo?
+E: Le forze dell'esplosione sono interne e si annullano a coppie. Sul sistema agisce soltanto il peso, e il centro di massa prosegue lungo la stessa parabola.
++ prosegue sulla stessa parabola
+- si ferma nel punto dell'esplosione :: Le forze interne lasciano invariata la quantità di moto totale.
+- segue il pezzo più pesante :: Il centro di massa tiene conto di tutti i pezzi.
+- cade in verticale :: La velocità orizzontale del sistema resta la stessa.
+- risale, spinto dall'esplosione :: L'esplosione dà spinte opposte, con somma nulla.
+# physics-10
+@patt | la pattinatrice raccoglie le braccia | conservazione del momento angolare; momento d'inerzia | base | w 1 6 0.2
+Q: Una pattinatrice gira a [w|1] giri al secondo e raccoglie le braccia, senza attrito. Che cosa resta costante?
+E: Senza momenti esterni si conserva il momento angolare \(L=I\omega\). Raccogliendo le braccia \(I\) diminuisce e \(\omega\) cresce; l'energia cinetica \(L^2/2I\) aumenta, grazie al lavoro dei muscoli.
++ il momento angolare
+- la velocità angolare :: Cresce quando diminuisce il momento d'inerzia.
+- il momento d'inerzia :: Diminuisce, perché la massa si avvicina all'asse.
+- l'energia cinetica :: Aumenta, per il lavoro compiuto dai muscoli.
+- la velocità delle mani :: Cambiano sia il raggio sia la velocità angolare.
+@discesa | sfera contro anello | energia nel rotolamento; momenti d'inerzia notevoli | media | m 1 40
+Q: Una sfera piena e un anello, entrambi di [m kg] e con lo stesso raggio, rotolano senza strisciare lungo lo stesso piano inclinato. Chi arriva prima?
+E: L'energia potenziale si divide fra traslazione e rotazione. L'anello ha la massa tutta lontana dall'asse, un momento d'inerzia maggiore, e ne spende di più per ruotare: arriva dopo.
++ la sfera, perché ha un momento d'inerzia minore
+- l'anello, perché ha un momento d'inerzia maggiore :: Un momento d'inerzia maggiore toglie energia alla traslazione.
+- insieme, perché hanno la stessa massa :: Conta come la massa è distribuita attorno all'asse.
+- insieme, perché hanno lo stesso raggio :: A parità di raggio contano le distribuzioni di massa.
+- la sfera, perché pesa di più :: Le masse sono uguali.
+@giostra | due bambini sulla giostra | relazione fra grandezze angolari | base | r 1.0 4.0 0.1
+Q: Su una giostra un bambino sta a [r|1 m] dal centro, un altro a distanza doppia. Che cosa li distingue?
+E: La giostra è un corpo rigido: la velocità angolare è la stessa per tutti. La velocità lineare \(v=\omega r\) è doppia per il bambino più lontano.
++ il secondo ha velocità lineare doppia e uguale velocità angolare
+- il secondo ha velocità angolare doppia :: In un corpo rigido la velocità angolare è comune.
+- hanno la stessa velocità lineare :: Nello stesso tempo il più lontano percorre una circonferenza doppia.
+- il primo ha velocità lineare doppia :: Il più vicino al centro percorre meno strada.
+- il secondo impiega il doppio del tempo per un giro :: Il periodo è lo stesso per tutta la giostra.
+@giro | la ruota che resta in piedi | giroscopi e precessione | alta! | n 5 60
+Q: Una ruota che gira a [n] giri al secondo è appesa per un estremo dell'asse, orizzontale. Invece di cadere, l'asse ruota lentamente in orizzontale. Perché?
+E: Il momento del peso è orizzontale e perpendicolare al momento angolare: ne cambia la direzione, lasciandone quasi invariato il modulo. È la precessione, più lenta quanto più veloce gira la ruota.
++ il momento del peso cambia la direzione del momento angolare
+- la rotazione annulla il peso della ruota :: Il peso resta, ed è sostenuto dal punto di sospensione.
+- l'aria sostiene la ruota :: Il fenomeno avviene anche nel vuoto.
+- la forza centrifuga equilibra il peso :: Le forze sulla ruota si annullano per simmetria attorno all'asse.
+- il momento del peso è nullo :: Il peso è applicato lontano dal punto di sospensione e ha un momento.
+# physics-11
+@porta | dove spingere una porta | braccio e retta | base | f 5 50
+F: porta
+Q: Si spinge una porta con [f N]. In quale caso il momento rispetto ai cardini è massimo?
+E: Il momento è la forza per il braccio, la distanza della retta d'azione dai cardini. È massimo spingendo sul bordo opposto ai cardini, perpendicolarmente alla porta.
++ sul bordo lontano dai cardini, perpendicolarmente alla porta
+- sul bordo lontano, in direzione dei cardini :: La retta d'azione passa per i cardini e il braccio è nullo.
+- vicino ai cardini, perpendicolarmente :: Il braccio è piccolo e il momento pure.
+- a metà porta, perpendicolarmente :: Il braccio è metà di quello massimo.
+- in qualunque punto, perché la forza è la stessa :: Il momento dipende anche dal braccio.
+@polo | da dove calcolare i momenti | scelta del polo; condizioni di equilibrio | media | n 3 40
+Q: Una trave in equilibrio è soggetta a [n] forze, una delle quali ignota per direzione e modulo. Perché conviene scegliere il polo nel suo punto di applicazione?
+E: All'equilibrio la somma dei momenti è nulla rispetto a qualunque polo. Scegliendo il punto di applicazione della forza ignota il suo braccio è nullo, e la forza esce dall'equazione.
++ perché il suo momento è nullo, e la forza esce dall'equazione
+- perché soltanto lì i momenti si equilibrano :: All'equilibrio la somma è nulla rispetto a qualunque polo.
+- perché quella forza smette di agire :: La forza agisce ancora; si annulla il suo braccio.
+- perché lì si trova il baricentro :: Il polo è una scelta di calcolo, indipendente dal baricentro.
+- perché le altre forze diventano parallele :: Le forze restano le stesse.
+@ribalta | quando si rovescia | stabilità e ribaltamento; baricentro | base | h 1.0 5.0 0.1
+F: ribalta
+Q: Una torre alta [h|1 m] viene inclinata. In quale momento comincia a rovesciarsi da sola?
+E: Finché la verticale del baricentro cade dentro la base, il peso la raddrizza. Quando esce oltre lo spigolo, il momento del peso cambia verso e la rovescia.
++ quando la verticale del baricentro esce dalla base
+- appena la base si solleva da un lato :: Il peso la riporta giù finché la verticale resta dentro la base.
+- quando supera i 45 gradi, qualunque sia la forma :: L'angolo limite dipende da larghezza e quota del baricentro.
+- quando il baricentro si abbassa :: Inclinandola, il baricentro all'inizio si alza.
+- quando il peso supera la normale :: Durante una rotazione lenta le due forze restano uguali.
+@terzo | la leva del braccio | generi di leva; muscoli | media | p 5 100 5
+Q: Il bicipite si attacca vicino al gomito, e la mano regge [p N] lontano dal gomito. Che cosa ne segue?
+E: Il muscolo ha un braccio molto più corto del carico, quindi la sua forza è molto maggiore. È una leva di terzo genere: svantaggiosa per la forza, vantaggiosa per l'ampiezza e la rapidità del movimento.
++ il muscolo esercita una forza molto maggiore di [p N]
+- il muscolo esercita una forza minore di [p N] :: Accadrebbe se il muscolo avesse il braccio più lungo.
+- il muscolo esercita esattamente [p N] :: Sono uguali i momenti; i bracci sono diversi.
+- l'osso annulla il momento del carico :: Il momento del carico è equilibrato da quello del muscolo.
+- la leva moltiplica la forza del muscolo :: Qui la leva moltiplica lo spostamento.
+# physics-12
+@astro | senza peso in orbita | massa e peso; campo gravitazionale | base | h 200 600 20
+Q: Un'astronauta fluttua in una stazione a [h km] di quota. Perché?
+E: A quella quota la gravità è ancora circa nove decimi di quella al suolo. Stazione e astronauta cadono insieme attorno al pianeta: manca la forza di contatto, e con essa la sensazione di peso.
++ perché cade insieme alla stazione
+- perché lassù la gravità è nulla :: A quella quota la gravità vale ancora circa nove decimi.
+- perché manca l'aria :: Dentro la stazione l'aria c'è.
+- perché la forza centrifuga annulla la sua massa :: La massa resta la stessa ovunque.
+- perché la stazione la scherma dalla gravità :: La gravità attraversa qualunque materiale.
+@invq | tre raggi più in là | legge di gravitazione; variazione del campo | base | g 2.0 24.0 0.5
+Q: Sulla superficie di un pianeta la gravità è [g|1 m/s^2]. A una quota pari al doppio del raggio, quanto vale?
+E: La distanza va presa dal centro: un raggio più due di quota fa tre raggi. Il campo diminuisce di nove volte.
++ un nono di quella in superficie
+- un quarto di quella in superficie :: Dal centro la distanza è di tre raggi, invece di due.
+- metà di quella in superficie :: Il campo diminuisce con il quadrato della distanza dal centro.
+- un terzo di quella in superficie :: La distanza triplica, e il campo va con il suo quadrato.
+- la stessa, perché la massa è uguale :: Il campo dipende anche dalla distanza.
+@guscio | dentro un guscio cavo | teorema dei gusci; campo all'interno | alta | r 100 3000 100
+Q: In un ipotetico guscio sferico cavo di raggio [r km], quale campo gravitazionale produce il guscio al suo interno?
+E: Per il teorema dei gusci i contributi delle parti vicine e lontane si compensano in ogni punto interno: il campo è nullo ovunque, anche lontano dal centro.
++ nullo in ogni punto interno
+- nullo soltanto al centro :: La compensazione vale in ogni punto interno.
+- diretto verso la parete più vicina :: La parete più vicina è compensata dalla parte lontana, più estesa.
+- diretto verso il centro :: Il centro è vuoto; la massa sta tutta sul guscio.
+- uguale a quello in superficie :: Attraversando il guscio il campo passa dal valore esterno a zero.
+@maree | due rigonfiamenti | maree | media | d 300 460 5
+Q: Un satellite a [d] mila chilometri solleva due rigonfiamenti opposti negli oceani di un pianeta. Perché due?
+E: La marea nasce dalla differenza di attrazione: la parte vicina è attirata più del centro, il centro più della parte lontana. Rispetto al centro, l'acqua si alza da entrambi i lati.
++ perché l'attrazione è diversa sul lato vicino, al centro e sul lato lontano
+- perché il satellite attira soltanto il lato vicino :: In quel caso il rigonfiamento sarebbe uno.
+- perché il pianeta ruota su sé stesso :: La rotazione fa passare i luoghi sotto i rigonfiamenti già presenti.
+- perché il Sole ne solleva uno e il satellite l'altro :: Ciascun corpo ne solleva due.
+- perché l'acqua rimbalza sul fondo :: Il fenomeno è una deformazione gravitazionale.
+# physics-13
+@massa | satellite pesante, satellite leggero | velocità orbitale | base | k 2 50
+Q: Due satelliti percorrono la stessa orbita circolare; il secondo ha massa [k] volte il primo. Come sono le velocità?
+E: La velocità orbitale \(\sqrt{GM/r}\) dipende dalla massa del pianeta e dal raggio: quella del satellite si semplifica. È lo stesso motivo per cui le masse cadono insieme.
++ uguali
+- il più pesante è [k] volte più veloce :: La massa del satellite si semplifica.
+- il più leggero è più veloce :: La massa del satellite si semplifica.
+- il più pesante è più veloce di un fattore \(\sqrt{ {{k}} }\) :: Sotto la radice compare la massa del pianeta.
+- dipende dal verso di rotazione :: Il verso lascia invariato il modulo della velocità.
+@frena | frenare per accelerare | energia di un'orbita; orbite basse | alta | h 200 800 20
+Q: L'attrito con l'alta atmosfera, a [h km], sottrae energia a un satellite in orbita quasi circolare. Che cosa accade alla sua velocità?
+E: Perdendo energia totale il satellite scende. L'energia potenziale cala del doppio di quanto cresce quella cinetica: su un'orbita più bassa si viaggia più veloci.
++ aumenta, mentre l'orbita si abbassa
+- diminuisce, mentre l'orbita si alza :: Per salire servirebbe energia in più.
+- diminuisce, mentre l'orbita si abbassa :: Le orbite più basse sono più veloci.
+- resta costante, mentre l'orbita si abbassa :: La velocità orbitale dipende dal raggio.
+- si annulla, e il satellite cade in verticale :: La perdita è graduale e il satellite spiraleggia.
+@kepl | dove si corre di più | leggi di Keplero; orbite ellittiche | base | t 1 40
+F: ellisse
+Q: Una cometa percorre un'orbita ellittica in [t] anni. In quale punto è più veloce?
+E: La seconda legge di Keplero dice che il raggio spazza aree uguali in tempi uguali: vicino alla stella, dove il raggio è corto, la cometa corre di più. È la conservazione del momento angolare.
++ nel punto più vicino alla stella
+- nel punto più lontano dalla stella :: Lì il raggio è lungo e la velocità è minima.
+- in ogni punto allo stesso modo :: La velocità è costante soltanto su un'orbita circolare.
+- a metà fra i due estremi :: Lì la velocità ha un valore intermedio.
+- all'intersezione con l'asse minore :: La velocità cresce fino al punto più vicino alla stella.
+@terza | più lontano, più lento | terza legge di Keplero; periodo orbitale | media | a 1 40
+Q: Un pianeta orbita a [a UA] dalla stella, un altro a distanza quadrupla. Quante volte più lungo è l'anno del secondo?
+E: La terza legge dice \(T^2\propto a^3\): con \(a\) quadruplicato \(T\) cresce di \(4^{3/2}=8\) volte.
++ otto volte
+- quattro volte :: Il periodo cresce più in fretta della distanza.
+- due volte :: La radice del rapporto fra le distanze dà il rapporto fra le velocità.
+- sedici volte :: L'esponente è tre mezzi.
+- sessantaquattro volte :: Quello è il cubo; il periodo ne è la radice quadrata.
+# physics-14
+@vasi | recipienti di forma diversa | legge di Stevino; vasi comunicanti | base | h 10 200 10
+F: vasi
+Q: Tre recipienti di forma diversa contengono acqua fino alla stessa altezza, [h cm]. In quale la pressione sul fondo è maggiore?
+E: La pressione \(\rho gh\) dipende dalla profondità, dalla densità e dalla gravità: forma e quantità di liquido sono irrilevanti. È il paradosso idrostatico.
++ è uguale in tutti
+- nel più largo, che contiene più acqua :: La quantità totale di liquido è irrilevante per la pressione.
+- nel più stretto, dove l'acqua è compressa :: Alla stessa profondità la pressione è la stessa.
+- in quello che si allarga verso l'alto :: Le pareti inclinate reggono il peso in più.
+- dipende dall'area del fondo :: Dall'area dipende la forza; la pressione è la stessa.
+@strett | il tubo che si restringe | equazione di Bernoulli; effetto Venturi; portata | media | v 1 40
+F: venturi
+Q: In un tubo orizzontale l'acqua entra a [v dm/s] e attraversa una strozzatura. Nella strozzatura, trascurando la viscosità:
+E: La portata è la stessa, quindi dove la sezione è minore la velocità è maggiore. Per Bernoulli, alla stessa quota, una velocità maggiore corrisponde a una pressione minore.
++ la velocità aumenta e la pressione diminuisce
+- la velocità aumenta e la pressione pure :: Il fluido accelera verso la zona a pressione minore.
+- la velocità diminuisce e la pressione aumenta :: La portata costante impone una velocità maggiore.
+- la velocità resta uguale e la pressione aumenta :: Con sezione minore la velocità cresce.
+- la portata diminuisce :: Ogni secondo entra ed esce la stessa quantità d'acqua.
+@pascal | sollevare un'auto con una mano | principio di Pascal; macchine idrauliche | base | k 5 100 5
+Q: In un torchio idraulico il pistone grande ha area [k] volte il piccolo. La forza si moltiplica per [k]. Che cosa si paga in cambio?
+E: La pressione si trasmette uguale, e la forza cresce con l'area. Il volume spostato è lo stesso: il pistone grande si alza [k] volte meno di quanto scende il piccolo, e il lavoro si conserva.
++ il pistone grande si sposta [k] volte meno
+- nulla: l'energia si moltiplica per [k] :: Il lavoro in uscita uguaglia, al più, quello in entrata.
+- la pressione sul pistone grande è [k] volte minore :: La pressione si trasmette uguale in tutto il liquido.
+- il liquido si comprime di [k] volte :: Il liquido è quasi incomprimibile.
+- il pistone grande si sposta [k] volte di più :: In quel caso il lavoro crescerebbe dal nulla.
+@reyn | miele e acqua | numero di Reynolds; moto laminare; viscosità | media | d 1 40
+Q: Acqua e miele scorrono alla stessa velocità in tubi uguali, di [d mm]. In quale caso è più probabile un moto turbolento?
+E: Il numero di Reynolds \(\rho vD/\eta\) confronta inerzia e viscosità. La viscosità del miele è migliaia di volte maggiore: il suo numero di Reynolds è molto più piccolo, e il moto resta laminare.
++ con l'acqua, che ha viscosità molto minore
+- con il miele, che è più denso :: La densità è poco diversa, mentre la viscosità cambia di migliaia di volte.
+- con il miele, che è più viscoso :: La viscosità smorza i vortici.
+- in entrambi allo stesso modo :: Velocità e diametro sono uguali; la viscosità è diversa.
+- in nessuno, se i tubi sono lisci :: Oltre un certo numero di Reynolds la turbolenza nasce anche in tubi lisci.
+# physics-15
+@ferro | nave di ferro | galleggiamento; densità relativa | base | m 100 2000 50
+Q: Un blocco di ferro affonda, una nave di ferro da [m] tonnellate galleggia. Perché?
+E: Conta la densità media del corpo intero, aria compresa. Lo scafo racchiude un grande volume e sposta un peso d'acqua pari al proprio restando in parte emerso.
++ la densità media della nave, aria compresa, è minore di quella dell'acqua
+- il ferro della nave è più leggero :: Il materiale è lo stesso, con la stessa densità.
+- la nave è troppo grande per affondare :: Una nave allagata affonda, qualunque sia la sua mole.
+- il movimento la tiene a galla :: Galleggia anche da ferma.
+- l'acqua sotto la nave è più densa :: L'acqua è la stessa per il blocco e per la nave.
+@ghiac | il ghiaccio che fonde | volume spostato; frazione immersa | media | m 20 400 20
+Q: Un cubo di ghiaccio da [m g] galleggia in un bicchiere d'acqua pieno fino all'orlo. Quando è fuso, l'acqua:
+E: Il ghiaccio sposta un peso d'acqua pari al proprio. Fuso, diventa proprio quel volume d'acqua: il livello resta invariato. Il ghiaccio che sta sulla terraferma, invece, fondendo alza il livello del mare.
++ resta allo stesso livello
+- trabocca, perché si aggiunge acqua :: Quell'acqua occupa il volume che il ghiaccio già spostava.
+- scende, perché il ghiaccio occupava più spazio :: Il volume in più era quello emerso.
+- trabocca se il cubo pesa più di 100 g :: Il risultato è indipendente dalla massa.
+- scende della parte emersa :: La parte emersa è fuori dall'acqua e lascia invariato il livello.
+@prof | due sfere immerse | spinta di Archimede; origine della spinta | base | h 2 60 2
+Q: Due sfere uguali sono immerse del tutto, una a [h m] di profondità e l'altra a profondità doppia. In un liquido incomprimibile, su quale la spinta è maggiore?
+E: La spinta è la differenza di pressione fra sotto e sopra, e dipende dal volume spostato. Scendendo aumentano entrambe le pressioni della stessa quantità, e la differenza resta uguale.
++ è uguale su entrambe
+- sulla più profonda, dove la pressione è maggiore :: Conta la differenza di pressione fra sotto e sopra, che resta la stessa.
+- sulla meno profonda, più vicina alla superficie :: La spinta è indipendente dalla distanza dalla superficie.
+- sulla più profonda, il doppio :: Raddoppia la pressione dell'acqua, mentre la differenza resta la stessa.
+- dipende dal peso delle sfere :: La spinta dipende dal volume spostato.
+@metac | una barca che si raddrizza | baricentro e centro di spinta; metacentro; stabilità del galleggiamento | alta! | g 2 20 0.5
+Q: Una barca si inclina di [g|1] gradi e torna dritta da sola. Quale condizione lo garantisce?
+E: Inclinandosi la parte immersa cambia forma e il centro di spinta si sposta di lato. Se il metacentro sta sopra il baricentro, la coppia fra peso e spinta raddrizza lo scafo.
++ il metacentro sta sopra il baricentro
+- il baricentro sta sopra il metacentro :: In quel caso la coppia rovescia lo scafo.
+- la spinta supera il peso :: A galla le due forze sono uguali.
+- il centro di spinta coincide con il baricentro :: Durante l'inclinazione il centro di spinta si sposta.
+- la barca è più densa dell'acqua :: Una barca più densa affonderebbe.
+# physics-16
+@isocr | oscillazioni più ampie | isocronismo; periodo e frequenza | base | a 1 20
+F: oscillazione
+Q: Una massa su una molla oscilla con ampiezza [a cm]. Se l'ampiezza raddoppia, il periodo:
+E: Con ampiezza doppia la strada raddoppia, e raddoppiano anche forza e velocità: il periodo \(2\pi\sqrt{m/k}\) resta lo stesso. È l'isocronismo.
++ resta uguale
+- raddoppia, perché la strada è doppia :: Raddoppia anche la velocità media.
+- si dimezza, perché la forza è doppia :: La strada da percorrere è doppia a sua volta.
+- quadruplica, come l'energia :: L'energia quadruplica, mentre il periodo resta uguale.
+- aumenta di \(\sqrt2\) :: Il fattore \(\sqrt2\) compare raddoppiando la massa.
+@dove | dove si corre di più | velocità e accelerazione nel moto; energia cinetica e potenziale | base | a 2 30
+Q: Una massa oscilla fra \(-\)[a cm] e \(+\)[a cm]. Dove sono massime velocità e accelerazione?
+E: Al centro la molla è a riposo: forza nulla, energia tutta cinetica, velocità massima. Agli estremi la massa è ferma un istante e la forza di richiamo è massima.
++ velocità al centro, accelerazione agli estremi
+- velocità agli estremi, accelerazione al centro :: Agli estremi la massa si ferma un istante.
+- entrambe al centro :: Al centro la forza è nulla, e con essa l'accelerazione.
+- entrambe agli estremi :: Agli estremi la velocità è nulla.
+- velocità al centro, accelerazione costante ovunque :: L'accelerazione è proporzionale allo spostamento dal centro.
+@luna | il pendolo sulla Luna | pendolo semplice; dipendenza del periodo | media | l 20 200 5
+Q: Un pendolo lungo [l cm] viene portato su un corpo con gravità quattro volte minore. Il suo periodo:
+E: Il periodo è \(2\pi\sqrt{\ell/g}\): con \(g\) quattro volte minore cresce di \(\sqrt4=2\) volte. Una massa su una molla, invece, manterrebbe il suo periodo.
++ raddoppia
+- quadruplica :: La gravità sta sotto radice.
+- si dimezza :: Con gravità minore il richiamo è più debole e l'oscillazione più lenta.
+- resta uguale, perché la massa è la stessa :: Il periodo dipende dalla gravità; dalla massa è indipendente.
+- diventa quattro volte più breve :: Con gravità minore il periodo si allunga.
+@riso | l'altalena | frequenza propria e risonanza | base | t 1.5 4.0 0.1
+Q: Un'altalena oscilla con periodo di [t|1 s]. Per aumentarne l'ampiezza con piccole spinte conviene:
+E: Una spinta al periodo proprio arriva sempre nella stessa fase e aggiunge energia a ogni giro: è la risonanza. Con un altro ritmo alcune spinte frenano.
++ spingere una volta ogni [t|1 s]
+- spingere il più spesso possibile :: Molte spinte arriverebbero contro il moto.
+- spingere una volta ogni [t/3|1 s] :: Due spinte su tre arriverebbero nella fase sbagliata.
+- spingere a intervalli casuali :: Le spinte si compenserebbero in media.
+- dare una spinta continua :: Una spinta costante sposta il centro dell'oscillazione.
+# physics-17
+@materia | che cosa viaggia in un'onda | onda meccanica | base | v 2 60
+Q: Un'onda percorre una corda a [v m/s]. Che cosa si trasporta lungo la corda?
+E: Ogni punto della corda oscilla attorno alla propria posizione. Lungo la corda viaggiano la perturbazione e la sua energia.
++ energia, mentre i punti della corda oscillano sul posto
+- pezzi di corda, alla velocità dell'onda :: I punti della corda restano in media dove sono.
+- nulla, perché la corda resta ferma :: L'onda porta energia, capace di scuotere l'altro estremo.
+- la massa della corda, a velocità ridotta :: La materia resta in media dove si trova.
+- soltanto la forma, senza energia :: Per far oscillare la corda serve energia, che l'onda porta con sé.
+@staz | nodi e ventri | onde stazionarie | media | l 40 200 5
+F: stazionaria
+Q: Una corda lunga [l cm], fissata agli estremi, vibra come nel disegno, con tre ventri. Quanto vale la lunghezza d'onda?
+E: Fra due nodi vicini c'è mezza lunghezza d'onda. Con tre ventri la corda contiene tre mezze lunghezze d'onda: \(\lambda=2\ell/3\).
++ [2*l/3|1 cm]
+- [l/3|1 cm] :: Quella è la distanza fra due nodi, cioè mezza lunghezza d'onda.
+- [l|1 cm] :: La corda contiene una lunghezza d'onda e mezza.
+- [2*l|1 cm] :: Quella è la lunghezza d'onda del modo fondamentale.
+- [3*l/2|1 cm] :: Il rapporto va invertito: \(\ell=3\lambda/2\).
+@dopp | la sirena che passa | effetto Doppler | base | f 300 1200 25
+Q: Una sirena da [f Hz] si avvicina, passa e si allontana. Che cosa sente chi sta fermo sulla strada?
+E: Avvicinandosi la sorgente accorcia la lunghezza d'onda davanti a sé e il suono è più acuto; allontanandosi la allunga e il suono è più grave. L'altezza cambia al passaggio, mentre il volume cresce e poi cala.
++ un suono più acuto prima del passaggio e più grave dopo
+- un suono più grave prima e più acuto dopo :: Avvicinandosi la sorgente rincorre le proprie onde e le addensa.
+- un suono sempre di [f Hz], prima debole e poi forte :: Cambia anche l'altezza, oltre al volume.
+- un suono che diventa via via più acuto senza mai scendere :: Dopo il passaggio la frequenza scende sotto quella della sirena.
+- nessun cambiamento, perché chi ascolta è fermo :: Basta il moto della sorgente.
+@decibel | due macchine invece di una | intensità e livello | media | b 50 90
+Q: Una macchina produce [b dB]. Accendendone una seconda uguale accanto, il livello diventa circa:
+E: L'intensità raddoppia, e il livello cresce di \(10\log_{10}2\simeq3\ \mathrm{dB}\). La scala è logaritmica: per aggiungere 10 dB servirebbero dieci macchine.
++ [b+3 dB]
+- [2*b dB] :: I decibel si sommano attraverso le intensità, con il logaritmo.
+- [b dB] :: L'intensità raddoppia e il livello sale di poco.
+- [b+10 dB] :: Servirebbero dieci macchine uguali.
+- [b+20 dB] :: Servirebbero cento macchine uguali.
+# physics-18
+@assol | raddoppiare la temperatura | temperatura e principio zero; scale termometriche; leggi dei gas | base | t 5 60
+Q: Un gas in un recipiente rigido passa da [t °C] a [2*t °C]. La sua pressione:
+E: A volume costante la pressione è proporzionale alla temperatura assoluta. Da [273+t K] a [273+2*t K] la crescita è di pochi punti percentuali: raddoppiano i gradi Celsius, che partono da uno zero convenzionale.
++ cresce di poco, meno di un quarto
+- raddoppia :: Raddoppia il numero di gradi Celsius; conta la temperatura assoluta.
+- resta uguale, perché il volume è lo stesso :: A volume costante la pressione segue la temperatura.
+- quadruplica :: La pressione è proporzionale alla temperatura assoluta.
+- diminuisce, perché il gas si dilata :: Il recipiente è rigido.
+@isot | una curva nel piano pressione-volume | leggi dei gas; equazione del gas | media | v 2 40
+F: isoterma
+Q: Un gas occupa [v L] e segue la curva del disegno a temperatura costante. Se il volume raddoppia, la pressione:
+E: A temperatura costante il prodotto \(pV\) resta costante: volume doppio, pressione dimezzata. La curva è un ramo di iperbole.
++ si dimezza
+- raddoppia :: Il prodotto fra pressione e volume resta costante.
+- diventa un quarto :: La proporzionalità inversa è semplice, senza quadrati.
+- resta uguale :: Resta uguale la temperatura.
+- diminuisce di [v] unità :: La pressione cambia per un fattore, indipendente dal volume di partenza.
+@legg | molecole leggere e pesanti | velocità quadratica media; equipartizione | media | t 200 600 10
+Q: In una miscela di idrogeno e ossigeno a [t K], quali molecole sono in media più veloci?
+E: Alla stessa temperatura l'energia cinetica media è la stessa. La massa dell'ossigeno è sedici volte quella dell'idrogeno, e la velocità tipica quattro volte minore.
++ quelle di idrogeno, circa quattro volte
+- quelle di ossigeno, perché hanno più energia :: L'energia cinetica media è la stessa per tutte.
+- le due specie hanno la stessa velocità :: È uguale l'energia media; le masse sono diverse.
+- quelle di idrogeno, circa sedici volte :: La velocità va con la radice del rapporto fra le masse.
+- quelle di ossigeno, circa quattro volte :: Le molecole più pesanti sono più lente.
+@press | da dove viene la pressione | teoria cinetica | base | n 1 60
+Q: Un recipiente contiene [n] grammi di gas. Che cosa produce la pressione sulle pareti?
+E: La pressione è la forza media degli urti delle molecole sulla parete, divisa per l'area. Cresce con il numero di molecole per unità di volume e con la loro energia media.
++ gli urti delle molecole contro le pareti
+- il peso del gas :: In un recipiente piccolo il peso conta pochissimo, e la pressione agisce in ogni direzione.
+- la repulsione fra le molecole :: In un gas ideale le molecole si ignorano fra un urto e l'altro.
+- l'attrito del gas con le pareti :: La pressione è perpendicolare alla parete ed esiste anche nel gas fermo.
+- la dilatazione delle pareti :: Le pareti subiscono la pressione del gas.
+# physics-19
+@tocco | il metallo sembra freddo | conduzione termica; calore e temperatura | base | t 5 24 0.5
+Q: In una stanza a [t|1 °C] un tavolo di legno e uno di metallo stanno lì da giorni. Al tatto il metallo sembra più freddo. Perché?
+E: I due tavoli hanno la stessa temperatura. Il metallo conduce meglio e sottrae calore alla mano più in fretta: la pelle sente il flusso di calore più che la temperatura.
++ sottrae calore alla mano più in fretta
+- ha una temperatura più bassa :: Dopo giorni nella stessa stanza le temperature sono uguali.
+- contiene meno calore :: Il calore è energia in transito; conta quanto rapidamente passa.
+- produce freddo per conduzione :: Il calore passa dalla mano al metallo.
+- riflette il calore della mano :: Un corpo che riflettesse il calore sembrerebbe caldo.
+@fus | il ghiaccio che resta a zero | calore latente; curve di riscaldamento | base | m 50 1000 50
+F: riscaldamento
+Q: Si scaldano [m g] di ghiaccio a 0 °C, e per alcuni minuti il termometro resta fermo. Dove va il calore?
+E: Durante la fusione il calore rompe parte dei legami del cristallo: cresce l'energia potenziale delle molecole, e la temperatura resta costante finché c'è ghiaccio. È il calore latente.
++ serve a fondere il ghiaccio, a temperatura costante
+- si disperde tutto nell'ambiente :: Senza dispersioni la temperatura resterebbe ferma lo stesso.
+- aumenta la velocità media delle molecole :: Se crescesse, la temperatura salirebbe.
+- viene distrutto :: L'energia si conserva: diventa energia potenziale.
+- raffredda il termometro :: Il termometro è in equilibrio con il miscuglio a 0 °C.
+@mare | coste miti | calore specifico; inerzia termica | base | d 1 40
+Q: A [d km] dal mare le escursioni di temperatura sono più piccole che nell'entroterra. Quale proprietà dell'acqua lo spiega?
+E: L'acqua ha un calore specifico molto grande: assorbe e cede molta energia con piccole variazioni di temperatura, e il mare fa da volano termico.
++ il grande calore specifico
+- la piccola conducibilità :: Il mare si rimescola; conta quanta energia serve per scaldarlo.
+- la bassa temperatura di fusione :: Il mare resta liquido durante le escursioni comuni.
+- la trasparenza alla luce :: La trasparenza distribuisce il calore, ma l'effetto principale è la quantità di energia accumulata.
+- la densità minore di quella del ghiaccio :: L'acqua è più densa del ghiaccio, e qui il ghiaccio è assente.
+@misc | mescolare masse diverse | calorimetria | media | a 10 40; k 2 6
+Q: Si mescolano acqua a [a °C] e una massa [k] volte maggiore di acqua a [a+30 °C], senza dispersioni. La temperatura finale è:
+E: Il calore ceduto uguaglia quello assorbito: la temperatura finale è la media pesata con le masse, [(a+k*(a+30))/(1+k)|1 °C], più vicina a quella della massa maggiore.
++ più vicina a [a+30 °C], la temperatura della massa maggiore
+- esattamente a metà, [a+15 °C] :: La media semplice vale per masse uguali.
+- più vicina a [a °C], perché l'acqua fredda raffredda di più :: Conta la massa, maggiore per l'acqua calda.
+- uguale a [2*a+30 °C] :: Le temperature si mediano, invece di sommarsi.
+- superiore a [a+30 °C] :: La temperatura finale sta sempre fra le due iniziali.
+# physics-20
+@frigo | il frigorifero aperto | frigoriferi e pompe; secondo principio | media | p 50 400 10
+Q: In una stanza isolata si lascia aperto lo sportello di un frigorifero da [p W]. La temperatura della stanza:
+E: Il frigorifero sposta calore dall'interno alle serpentine, nella stessa stanza, e aggiunge l'energia elettrica che consuma. Il bilancio è positivo: la stanza si scalda.
++ aumenta, per l'energia elettrica consumata
+- diminuisce, perché esce aria fredda :: Le serpentine restituiscono alla stanza più calore di quello sottratto.
+- resta uguale, perché il calore si sposta soltanto :: Al calore spostato si aggiunge l'energia elettrica.
+- diminuisce fino a quella interna del frigorifero :: Il motore immette energia nella stanza.
+- oscilla attorno al valore iniziale :: L'energia entra di continuo e la temperatura sale.
+@carnot | un motore perfetto | ciclo di Carnot; motori termici | base | t 400 1200 20
+Q: Un motore senza attriti lavora fra una sorgente a [t K] e l'ambiente a 300 K. Può trasformare in lavoro tutto il calore assorbito?
+E: Anche il motore ideale cede calore alla sorgente fredda: il rendimento massimo è \(1-T_f/T_c=\)[100*(1-300/t)|0]%. Il limite viene dal secondo principio, prima di ogni attrito.
++ no: il limite è fissato dalle due temperature
+- sì, perché mancano gli attriti :: Il limite vale anche per un motore senza attriti.
+- sì, se il gas è ideale :: Il rendimento massimo è indipendente dalla sostanza.
+- no, perché l'energia si distrugge :: L'energia si conserva: una parte passa alla sorgente fredda.
+- sì, se il ciclo è abbastanza lento :: La lentezza porta al rendimento di Carnot, minore di uno.
+@pv | l'area di un ciclo | cicli termodinamici; lavoro termodinamico | media | p 1 40
+F: ciclo
+Q: Un gas percorre in senso orario il ciclo rettangolare del disegno, fra le pressioni di [p kPa] e [2*p kPa]. Che cosa rappresenta l'area racchiusa?
+E: In espansione il gas compie lavoro a pressione alta, in compressione lo riceve a pressione bassa. La differenza, l'area del ciclo, è il lavoro netto compiuto.
++ il lavoro netto compiuto dal gas
+- il calore assorbito dalla sorgente calda :: Il calore assorbito supera il lavoro: una parte viene ceduta.
+- la variazione di energia interna :: Dopo un ciclo l'energia interna torna al valore iniziale.
+- la variazione di temperatura :: Dopo un ciclo la temperatura torna quella iniziale.
+- il rendimento :: Il rendimento è il rapporto fra lavoro e calore assorbito.
+@adiab | la pompa che scotta | trasformazioni adiabatiche; primo principio | base | n 5 60
+Q: Dopo [n] colpi rapidi la pompa di una bicicletta è calda. Da dove viene l'energia?
+E: La compressione è così rapida che il calore ha poco tempo per uscire: il lavoro compiuto sul gas ne aumenta l'energia interna, e la temperatura sale. L'attrito contribuisce poco.
++ dal lavoro compiuto sul gas nella compressione
+- dal calore assorbito dall'aria esterna :: L'aria esterna è più fredda della pompa.
+- dalla reazione chimica dell'ossigeno :: L'aria viene compressa senza reazioni.
+- dalla dilatazione del gas :: Espandendosi il gas si raffredderebbe.
+- dall'energia nucleare delle molecole :: I nuclei restano estranei a questi processi.
+@entro | una stanza in ordine | entropia di Clausius; secondo principio | media | m 1 40
+Q: Un congelatore trasforma [m kg] d'acqua in ghiaccio, più ordinato, e l'entropia dell'acqua diminuisce. Il secondo principio è violato?
+E: Il secondo principio riguarda il sistema isolato intero. Il congelatore cede all'ambiente calore che ne aumenta l'entropia più di quanto diminuisca quella dell'acqua.
++ no: l'entropia dell'ambiente aumenta di più
+- sì, perché l'entropia aumenta sempre :: Aumenta quella totale; una parte del sistema può perderne.
+- no, perché il ghiaccio ha più entropia dell'acqua :: Il ghiaccio ne ha meno, perché è più ordinato.
+- sì, ma soltanto per breve tempo :: Il secondo principio vale in ogni istante per il totale.
+- no, perché l'entropia si conserva :: Si conserva l'energia; l'entropia totale cresce nei processi reali.

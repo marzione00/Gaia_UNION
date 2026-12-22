@@ -27,6 +27,12 @@ Ogni voce dà il significato del termine, il modo in cui si usa nei moduli di qu
 
 **Acido e base di Lewis.** Un acido accetta una coppia di elettroni, una base la cede. Comprende acidi privi di protoni, come l'anidride carbonica, l'anidride solforosa e molti ioni metallici. *Equivoco:* pensare che la definizione di Lewis sostituisca quella di Brønsted nei calcoli di pH. Per le soluzioni acquose si continua a ragionare con i protoni.
 
+::: figura libro-coppie
+{"w":660,"h":250,"items":[{"t":"text","p":[90,130],"s":"HA","c":"force4","size":20},{"t":"text","p":[90,158],"s":"acido","c":"muted","size":11},{"t":"text","p":[240,130],"s":"H₂O","c":"force2","size":20},{"t":"text","p":[240,158],"s":"base","c":"muted","size":11},{"t":"text","p":[420,130],"s":"A⁻","c":"force2","size":20},{"t":"text","p":[420,158],"s":"base coniugata","c":"muted","size":11},{"t":"text","p":[570,130],"s":"H₃O⁺","c":"force4","size":20},{"t":"text","p":[570,158],"s":"acido coniugato","c":"muted","size":11},{"t":"text","p":[165,130],"s":"+","c":"ax","size":18},{"t":"text","p":[495,130],"s":"+","c":"ax","size":18},{"t":"text","p":[330,130],"s":"⇌","c":"ax","size":22},{"t":"poly","pts":[[90,100],[90,70],[420,70],[420,100]],"c":"force3","w":1.6},{"t":"text","p":[255,62],"s":"coppia coniugata 1","c":"force3","size":12},{"t":"poly","pts":[[240,176],[240,206],[570,206],[570,176]],"c":"force","w":1.6},{"t":"text","p":[405,226],"s":"coppia coniugata 2","c":"force","size":12},{"t":"arrow","p":[110,112,220,112],"c":"accent","w":1.6,"head":7},{"t":"text","p":[165,96],"s":"H⁺","c":"accent","size":12}]}
+---
+Le due coppie coniugate nella reazione di un acido $\mathrm{HA}$ con l'acqua. L'acido cede il protone all'acqua, che si comporta da base; i prodotti sono la base coniugata dell'acido e l'acido coniugato dell'acqua.
+:::
+
 ## L'acqua e la scala del pH {#acqua}
 
 **Ione ossonio.** $\mathrm{H_3O^+}$, la forma in cui il protone esiste in acqua. La notazione $\mathrm{H^+(aq)}$ è un'abbreviazione dello stesso ione.

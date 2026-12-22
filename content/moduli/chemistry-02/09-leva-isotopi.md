@@ -49,6 +49,12 @@ Per un elemento con tre isotopi le incognite sono tre, $x_1$, $x_2$ e $x_3$, e l
 
 La dimostrazione chiarisce perché la scoperta degli isotopi richiese lo spettrometro di massa. Le analisi chimiche danno una sola informazione per elemento, la massa media; per conoscere le abbondanze di più di due isotopi servono misure che separino gli atomi in base alla massa. La massa media basta ai chimici, che pesano miliardi di miliardi di atomi alla volta; le abbondanze servono ai geologi, ai fisici e a chiunque usi gli isotopi come traccianti.
 
+::: figura libro-spettro-mg
+{"w":560,"h":285,"items":[{"t":"axes","o":[90,250],"x":[470,"massa (u)"],"y":[225,"abbondanza (%)"],"sx":90,"sy":2.0,"xt":[[0.5,"23"],[1.5,"24"],[2.5,"25"],[3.5,"26"]],"yt":[[20,"20"],[40,"40"],[60,"60"],[80,"80"]]},{"t":"rect","p":[216.7,92.0,14,158.0],"c":"force2","r":1},{"t":"text","p":[211.7,114.0],"s":"²⁴Mg 78,99%","c":"ax","size":12,"a":"end"},{"t":"rect","p":[306.7,230.0,14,20.0],"c":"force2","r":1},{"t":"text","p":[313.7,222.0],"s":"²⁵Mg 10,00%","c":"ax","size":12},{"t":"rect","p":[396.4,228.0,14,22.0],"c":"force2","r":1},{"t":"text","p":[403.4,220.0],"s":"²⁶Mg 11,01%","c":"ax","size":12},{"t":"line","p":[252.4,40,252.4,250],"c":"force","w":1.6,"dash":true},{"t":"text","p":[258.4,52],"s":"media 24,305","c":"force","size":12,"a":"start"}]}
+---
+Lo spettro di massa del magnesio naturale. Tre isotopi, di masse vicine a $24$, $25$ e $26\un{u}$, con abbondanze del $78{,}99$, del $10{,}00$ e dell'$11{,}01\%$; la massa media, $24{,}305\un{u}$, è vicina a quella dell'isotopo più abbondante.
+:::
+
 ## La leva al lavoro: la diluizione isotopica {#diluizione}
 
 La regola della leva ha un'applicazione pratica che il laboratorio di {{colonia}} usa per le analisi più accurate, la diluizione isotopica. Si vuole sapere quanto rame contiene un campione. Gli si aggiunge una quantità nota di rame arricchito artificialmente in rame 65, lo spike, si mescola bene e si misura con lo spettrometro l'abbondanza del rame 65 nella miscela. Il campione ha abbondanza $a$, lo spike $b$, la miscela $c$, compresa fra le due. Le moli di rame del campione, $n_x$, e quelle dello spike, $n_s$, stanno nel rapporto dato dalla leva:

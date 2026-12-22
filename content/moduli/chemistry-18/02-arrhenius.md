@@ -47,6 +47,12 @@ $$\frac{5{,}119 - (-1{,}071)}{(2{,}833 - 3{,}663)\times 10^{-3}} = -7457\ \text{
 
 e quindi $E_a = 7457 \times 8{,}314 = 62\,000$ joule per mole, cioè 62 kilojoule per mole. L'intercetta dà $\ln A = 26{,}2$, cioè $A = 2{,}4 \times 10^{11}$ litri per mole al secondo.
 
+::: figura libro-arrhenius
+{"w":640,"h":306,"items":[{"t":"axes","o":[80,250],"x":[520,""],"y":[205,""],"sx":1300,"sy":40,"xt":[[0.05,"2,9"],[0.15,"3,0"],[0.25,"3,1"],[0.35,"3,2"],[0.45,"3,3"]],"yt":[[1.0,"−1"],[2.0,"0"],[3.0,"1"],[4.0,"2"]]},{"t":"text","p":[40,30],"s":"ln k","c":"ax","size":12,"a":"start"},{"t":"text","p":[610,292],"s":"1000/T (1/K)","c":"ax","size":13,"a":"end"},{"t":"plot","o":[80,250],"sx":1300,"sy":40,"pts":[[0.03,4.242788],[0.4,1.5727417]],"c":"force3","w":1.6,"dash":true},{"t":"circle","p":[708.3,211.1,5],"c":"force2"},{"t":"text","p":[716.3,205.1],"s":"300 K","c":"ax","size":11,"a":"start"},{"t":"circle","p":[568.5,180.1,5],"c":"force2"},{"t":"text","p":[576.5,174.1],"s":"310 K","c":"ax","size":11,"a":"start"},{"t":"circle","p":[437.5,151.0,5],"c":"force2"},{"t":"text","p":[445.5,145.0],"s":"320 K","c":"ax","size":11,"a":"start"},{"t":"circle","p":[314.4,123.7,5],"c":"force2"},{"t":"text","p":[322.4,117.7],"s":"330 K","c":"ax","size":11,"a":"start"},{"t":"circle","p":[198.5,97.9,5],"c":"force2"},{"t":"text","p":[206.5,91.9],"s":"340 K","c":"ax","size":11,"a":"start"},{"t":"text","p":[430,190],"s":"pendenza = −Eₐ/R","c":"force3","size":12}]}
+---
+Grafico di Arrhenius per una reazione unimolecolare con $E_\mathrm a=60\un{kJ/mol}$ e $A=1\times10^{10}\un{s^{-1}}$ (valori illustrativi), fra $310$ e $340\un{K}$. In ascissa $1000/T$, per avere numeri comodi: la temperatura cresce verso sinistra. La pendenza della retta è $-E_\mathrm a/R$.
+:::
+
 ## Perché il grafico è utile {#utile}
 
 Il grafico ha tre pregi che Olof elenca.
@@ -81,6 +87,12 @@ Imponendo $k_2/k_1 = 2$ fra 288 e 298 kelvin si ricava $E_a \approx 49$ kilojoul
 | 120 | 5,07 |
 
 La tabella mostra anche l'altra dipendenza, che la regola nasconde: lo stesso salto di dieci gradi vale di più a bassa temperatura che ad alta, perché nell'esponente compare $1/T$. Fra 0 e 10 gradi una reazione con 50 kilojoule per mole accelera di 2,18 volte; fra 90 e 100 gradi, di 1,56.
+
+::: figura libro-raddoppio
+{"w":640,"h":306,"items":[{"t":"axes","o":[80,250],"x":[520,""],"y":[222,""],"sx":3.2,"sy":26,"xt":[[25,"25"],[50,"50"],[75,"75"],[100,"100"],[125,"125"],[150,"150"]],"yt":[[2,"2"],[4,"4"],[6,"6"],[8,"8"]]},{"t":"text","p":[96,30],"s":"aumento di velocità da 25 a 35 °C","c":"ax","size":12,"a":"start"},{"t":"text","p":[610,292],"s":"energia di attivazione (kJ/mol)","c":"ax","size":13,"a":"end"},{"t":"plot","o":[80,250],"sx":3.2,"sy":26,"pts":[[0,1.0],[2,1.0265275],[4,1.0537587],[6,1.0817123],[8,1.1104075],[10,1.1398638],[12,1.1701016],[14,1.2011415],[16,1.2330047],[18,1.2657133],[20,1.2992895],[22,1.3337564],[24,1.3691377],[26,1.4054575],[28,1.4427408],[30,1.4810131],[32,1.5203007],[34,1.5606305],[36,1.6020301],[38,1.644528],[40,1.6881533],[42,1.7329358],[44,1.7789062],[46,1.8260962],[48,1.874538],[50,1.9242648],[52,1.9753108],[54,2.0277109],[56,2.081501],[58,2.136718],[60,2.1933998],[62,2.2515853],[64,2.3113142],[66,2.3726277],[68,2.4355676],[70,2.5001771],[72,2.5665006],[74,2.6345835],[76,2.7044724],[78,2.7762153],[80,2.8498614],[82,2.9254612],[84,3.0030664],[86,3.0827302],[88,3.1645074],[90,3.2484539],[92,3.3346273],[94,3.4230867],[96,3.5138927],[98,3.6071075],[100,3.7027951],[102,3.801021],[104,3.9018527],[106,4.0053591],[108,4.1116113],[110,4.2206821],[112,4.3326463],[114,4.4475807],[116,4.5655639],[118,4.686677],[120,4.8110028],[122,4.9386268],[124,5.0696363],[126,5.2041211],[128,5.3421735],[130,5.4838881],[132,5.629362],[134,5.7786949],[136,5.9319893],[138,6.0893503],[140,6.2508856],[142,6.416706],[144,6.5869253],[146,6.76166],[148,6.94103],[150,7.1251583],[152,7.314171],[154,7.5081978]],"c":"force2","w":2.6},{"t":"plot","o":[80,250],"sx":3.2,"sy":26,"pts":[[0,2],[53,2]],"c":"muted","w":1.1,"dash":true},{"t":"plot","o":[80,250],"sx":3.2,"sy":26,"pts":[[53,0],[53,2]],"c":"muted","w":1.1,"dash":true},{"t":"circle","p":[249.6,198,5],"c":"force4"},{"t":"text","p":[241.6,184],"s":"raddoppio: Eₐ ≈ 53 kJ/mol","c":"ax","size":11,"a":"end"}]}
+---
+Fattore di aumento della costante di velocità per un riscaldamento da $25$ a $35\,^\circ\mathrm C$, in funzione dell'energia di attivazione. Il raddoppio della regola pratica corrisponde a una barriera di circa $53\un{kJ/mol}$; le reazioni con barriera più alta sono molto più sensibili alla temperatura.
+:::
 
 ## Che cosa significa il fattore preesponenziale {#fattore}
 

@@ -24,6 +24,12 @@ I moduli di {{pianeta}} hanno seguito l'atomo dalle leggi delle combinazioni di 
 
 Un nuclide si scrive $^{A}_{Z}\mathrm{X}$. Isotopi: stesso $Z$, diverso $A$. Isobari: stesso $A$, diverso $Z$. In un atomo neutro gli elettroni sono $Z$; in uno ione di carica $q$ sono $Z - q$.
 
+::: figura libro-notazione
+{"w":640,"h":220,"items":[{"t":"text","p":[330,150],"s":"Cl","c":"ax","size":64},{"t":"text","p":[276,96],"s":"35","c":"force","size":30,"a":"end"},{"t":"text","p":[276,168],"s":"17","c":"force2","size":30,"a":"end"},{"t":"arrow","p":[200,85,250,88],"c":"force","w":1.6,"head":7},{"t":"text","p":[194,82],"s":"numero di massa A","c":"force","size":13,"a":"end"},{"t":"text","p":[194,100],"s":"protoni + neutroni","c":"muted","size":11,"a":"end"},{"t":"arrow","p":[200,175,250,162],"c":"force2","w":1.6,"head":7},{"t":"text","p":[194,178],"s":"numero atomico Z","c":"force2","size":13,"a":"end"},{"t":"text","p":[194,196],"s":"protoni","c":"muted","size":11,"a":"end"},{"t":"text","p":[410,100],"s":"cloro-35","c":"ax","size":14,"a":"start"},{"t":"text","p":[410,126],"s":"17 protoni","c":"muted","size":12,"a":"start"},{"t":"text","p":[410,146],"s":"18 neutroni (A − Z)","c":"muted","size":12,"a":"start"},{"t":"text","p":[410,166],"s":"17 elettroni nell'atomo","c":"muted","size":12,"a":"start"},{"t":"text","p":[410,184],"s":"neutro","c":"muted","size":12,"a":"start"}]}
+---
+La notazione dei nuclidi. Il numero di massa, in alto, conta protoni e neutroni; il numero atomico, in basso, conta i protoni e identifica l'elemento.
+:::
+
 ## Le particelle {#particelle}
 
 | Particella | Carica | Massa (u) |

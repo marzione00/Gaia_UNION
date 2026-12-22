@@ -1,4 +1,6 @@
 import './compat.js';
+import { avanza, concludi, annulla } from './avvio.js';
+import { aggiorna as aggiornaPadronanza, unitaDaRipassare, deboli as concettiDeboli, conta as contaPadronanza, moduloPer } from './quiz/padronanza.js';
 import { AtlasUI } from './navigation/atlas-ui.js';
 import { CourseUI } from './education/course-ui.js';
 import { loadCurriculum } from './education/curriculum-loader.js';
@@ -22,7 +24,7 @@ import { FrameMeter, diagnosticLines, mountDiagnostics } from './ui/diagnostics.
 import { adaptStep, startGraphics, NAMES as GRAPHICS_NAMES } from './ui/adaptive.js';
 import { DOCUMENTS, docOf, docKey, printedLabel } from './documents.js';
 import { newTerminal, execute as runCommand, tick as tickTerminal, snapshot as termSnapshot, resume as termResume, say as scriviTerm, trascorso as termTrascorso } from './quiz/terminale.js';
-import { paint as paintConsole, paintMappa, keys as consoleKeys } from './quiz/vista.js';
+import { paint as paintConsole, paintMappa, paintFigura, keys as consoleKeys } from './quiz/vista.js';
 import { contenuto as contenutoReferto, impagina as impaginaReferto, pdf as pdfReferto, nomeFile as nomeReferto, misura as misuraReferto } from './quiz/referto.js';
 import { DISCIPLINE as SCELTA_DISCIPLINE, unitaDi, nuovaScelta, riallinea, alterna, tutteNessuna, ambitoDi, quesitiDi } from './quiz/scelta.js';
 import { scopeLabel } from './quiz/simulazione.js';
@@ -73,7 +75,7 @@ import { planetChart, chartPixels, regionsSeen, markRegion, regionPlaces, region
 import { AUTHOR, LICENCE, CREDIT, LICENCE_ROW } from './licenza.js';
 import { simulate, sweep, DEFAULTS } from './models/daisyworld.js';
 import { rectangleModel, transformFunction, radicalValue, intersectLines, exponentialReserve, halfLife, rationalValue, rationalSignAnalysis } from './models/math.js';
-const VERSION = '2.6.0-biologia';
+const VERSION = '2.8.0-ingresso';
 const canvas = document.querySelector('#gaia'), error = document.querySelector('#error'), editor = document.querySelector('#editor'), semantic = document.querySelector('#semantic');
 const files = globalThis.__GAIA_FILES__ || {};
 const initialHash = location.hash;
@@ -89,7 +91,7 @@ const store = openStore();
 setShip(store.data.preferences.ship);
 const S = { scene: 'galaxy', selected: 7, system: systemForPlanet(7), hoveredTarget: null, observedBody: null, sector: -1, node: 0, station: 0, quality: MIN_STARS, graphics: startGraphics(store.data.preferences.graphics, store.data.preferences.graphicsSet, matchMedia('(pointer: coarse)').matches, Math.min(globalThis.innerWidth || 1280, globalThis.innerHeight || 800)), yaw: 0, pitch: .45, distance: 60, time: 0, paused: !store.data.preferences.motion || matchMedia('(prefers-reduced-motion: reduce)').matches, scroll: 0, maxScroll: 0, reader: 'math-c08', section: 0, light: false, pdfPage: 245, pdfZoom: 1, lab: 'daisyworld', lum: 1, death: .3, sim: null, sweep: null, labValues: { p: 80, x: 13, base: 'quadratic', a: 1, b: 1, h: 0, k: 0, index: 2, mode: 'root', m1: 1, q1: 0, m2: -1, q2: 5, initial: 100, loss: .1, t: 10, zeroA: -2, zeroB: 1, pole: 3 }, labCompare: null, quizIndex: 0, quizFilter: null, quizMode: 'training', examSubmitted: false, exam: {}, quizSolution: false, catalogPage: 0, query: '', editing: null, journalTab: 'general', menu: false, settings: false, popup: null, loaded: false, contextLost: false, lastFrameMs: 0, toast: '', toastUntil: 0, focusId: null, explore: false, exploreEntry: 0, exploreTrait: 0, exploreFocus: null, exploreGoal: null, exploreTarget: null, exploreBlend: 0,
     // The console of the simulations (2.1.0): the typed line, how far the buffer is scrolled back, and the pending reading of a bank.
-    terminal: null, termInput: '', termScroll: 0, termBusy: false, termGrid: null, termQueue: null, termAvanzati: false, termSvela: null, termRighe: 0, termScelta: null, termMappa: false, termAcceso: 0, termVisto: 0, termStampa: false, termReferto: null, termRuota: 0 };
+    terminal: null, termInput: '', termScroll: 0, termBusy: false, termGrid: null, termQueue: null, termAvanzati: null, termSvela: null, termRighe: 0, termScelta: null, termMappa: false, termAcceso: 0, termVisto: 0, termStampa: false, termReferto: null, termRuota: 0, termFigura: null, termCapo: false };
 let education, pilotEducation, atlas;
 /** State of the graphics that adapt to the device (1.77.0). */
 const adaptive = {};
@@ -116,11 +118,12 @@ const CRAFT_STYLE = { matematica: [DISCIPLINE[0], 'Matematica', '#f2b766'], fisi
     plant: [color('#8fd88a'), 'Piante', '#8fd88a'], animal: [color('#e6b878'), 'Animali', '#e6b878'], fungus: [color('#c9a2e6'), 'Funghi', '#c9a2e6'], sigillato: [color('#cfd8e0'), 'Avamposti sigillati', '#cfd8e0'], simbiotico: [color('#7fd6b0'), 'Insediamenti simbiotici', '#7fd6b0'], adattato: [color('#e0a070'), 'Città adattate', '#e0a070'], villaggio: [color('#d9b46a'), 'Villaggi nativi', '#d9b46a'] };
 const nav = [['galaxy', 'MAPPA'], ['catalogue', 'ARGOMENTI'], ['terminale', 'SIMULAZIONI'], ['moduli', 'MODULI'], ['paths', 'PERCORSI'], ['lab', 'LABORATORI'], ['journal', 'DIARIO']];
 const navGroups = { galaxy: ['galaxy', 'system', 'orbit', 'surface', 'outpost', 'region', 'craft'], catalogue: ['catalogue', 'mission', 'briefing', 'theory', 'pdf', 'quiz', 'sources', 'research', 'pilot', 'libro'], terminale: ['terminale'], moduli: ['moduli'], paths: ['paths'], lab: ['lab'], journal: ['journal', 'ship', 'gaia'] };
-/** The line under each entry of the menu (1.92.0): what the page holds. */
-const NAV_NOTES = { galaxy: 'galassia', catalogue: 'unità di studio', terminale: 'mettiti alla prova', moduli: 'moduli dei pianeti', paths: 'itinerari', lab: 'modelli', journal: 'le tue note' };
-const navNote = id => id === 'catalogue' ? `${UNIT_COUNT} unità` : id === 'moduli' && library ? `${library.list.length} moduli` : NAV_NOTES[id] || '';
+/** The line under each entry of the menu (1.92.0): since 2.8.0 what one does there, where it used to count units and
+ * modules, which said nothing to a first visitor. */
+const NAV_NOTES = { galaxy: 'esplora', catalogue: 'studia', terminale: 'mettiti alla prova', moduli: 'leggi', paths: 'passo passo', lab: 'sperimenta', journal: 'progressi' };
+const navNote = id => NAV_NOTES[id] || '';
 /** The entry of the menu of the page on screen; the thematic paths of the library belong to PERCORSI (1.92.0). */
-const navActive = id => id === 'paths' ? S.scene === 'paths' || (S.scene === 'moduli' && library?.tab === 'percorsi') : id === 'moduli' ? S.scene === 'moduli' && library?.tab !== 'percorsi' : (navGroups[id] || [id]).includes(S.scene);
+const navActive = id => id === 'galaxy' && atlas?.sheet === 'welcome' ? false : id === 'paths' ? S.scene === 'paths' || (S.scene === 'moduli' && library?.tab === 'percorsi') : id === 'moduli' ? S.scene === 'moduli' && library?.tab !== 'percorsi' : (navGroups[id] || [id]).includes(S.scene);
 const sceneNames = { ship: 'NAVE', gaia: 'NUCLEO DI GAIA', craft: 'CATALOGO DEI MODELLI', outpost: 'MAPPA', region: 'MAPPA', system: 'MAPPA', orbit: 'MAPPA', surface: 'MAPPA', mission: 'UNITÀ', briefing: 'UNITÀ', theory: 'TEORIA', pdf: 'DISPENSA', quiz: 'VERIFICA', terminale: 'TERMINALE', sources: 'FONTI', research: 'RICERCA', pilot: 'MISSIONE' };
 const labNames = { daisyworld: 'Daisyworld', transform: 'Trasformazioni', rectangle: 'Area a perimetro fissato', radical: 'Dominio dei radicali', linear: 'Due vincoli lineari', reserve: 'Riserve e decadimento', rational: 'Zeri, segni e punti esclusi' };
 const labIds = Object.keys(labNames);
@@ -234,13 +237,18 @@ function updateHash(mode = 'replace') {
         q.set('page', String(S.pdfPage));
     }
     // The simulation in progress travels in the address (2.1.0), so the same prova can be shared or reopened.
-    if (S.scene === 'terminale' && S.terminal?.run) { q.set('ambito', S.terminal.run.scope); q.set('seme', String(S.terminal.run.seed)); q.set('quesiti', String(S.terminal.run.questions.length)); if (S.terminal.run.avanzati) q.set('avanzati', '1'); }
+    if (S.scene === 'terminale' && S.terminal?.run && !S.terminal.run.modelli) { q.set('ambito', S.terminal.run.scope); q.set('seme', String(S.terminal.run.seed)); q.set('quesiti', String(S.terminal.run.questions.length)); if (S.terminal.run.avanzati) q.set('avanzati', '1'); }
     if (moduleShelf?.open && moduleShelf.moduleId) q.set('modulo', moduleKey(moduleShelf.unit, moduleShelf.moduleId));
     const hash = `#/${S.scene}?${q}`;
     if (location.hash !== hash)
         history[mode === 'push' ? 'pushState' : 'replaceState'](null, '', hash);
 }
-function parseHash() { const p = resolveRoute(location.hash, data.modules, Object.keys(lessons)), was = S.explore; if (WORLD_SCENES.includes(p.scene)) S.back = []; if (was && !p.explore && S.scene === 'surface' && p.scene === 'surface') saveExplorer(); const moved = navigation.move(S,p.scene,p); if (W) leaveView(moved, p); hover.clear(); S.hoveredTarget=null; S.section = clamp(S.section, 0, (lessons[S.reader]?.sections.length || 1) - 1); if(education && p.courseStage!==null){education.select(selected().id);education.setStage(p.courseStage);} openModuleOfHash(p.modulo); if (p.scene === 'terminale' && p.ambito) { S.termAvanzati = !!p.avanzati; S.termQueue = `SEED ${p.seme ?? Math.floor(Date.now() / 1000) % 100000} ${p.ambito}` + (p.quesiti ? ' ' + p.quesiti : ''); } }
+/** L'indirizzo nomina la prova già aperta, nella console o nel diario (2.7.0): allora si riprende, con le sue risposte. */
+function stessaProva(p) {
+    const r = S.terminal ? (S.terminal.run && !S.terminal.run.ended ? S.terminal.run : null) : store?.data.simulazione;
+    return !!r && !r.modelli && p.seme != null && String(r.scope).toLowerCase() === String(p.ambito).toLowerCase() && Number(r.seed) === Number(p.seme) && (p.quesiti == null || Number(p.quesiti) === (r.questions?.length ?? r.length)) && !!r.avanzati === !!p.avanzati;
+}
+function parseHash() { const p = resolveRoute(location.hash, data.modules, Object.keys(lessons)), was = S.explore; if (WORLD_SCENES.includes(p.scene)) S.back = []; if (was && !p.explore && S.scene === 'surface' && p.scene === 'surface') saveExplorer(); const moved = navigation.move(S,p.scene,p); if (W) leaveView(moved, p); hover.clear(); S.hoveredTarget=null; S.section = clamp(S.section, 0, (lessons[S.reader]?.sections.length || 1) - 1); if(education && p.courseStage!==null){education.select(selected().id);education.setStage(p.courseStage);} openModuleOfHash(p.modulo); if (p.scene === 'terminale' && p.ambito && !stessaProva(p)) { S.termAvanzati = !!p.avanzati; S.termQueue = `SEED ${p.seme ?? Math.floor(Date.now() / 1000) % 100000} ${p.ambito}` + (p.quesiti ? ' ' + p.quesiti : ''); } }
 /** The module named by the address (1.106.0), opened once the shelf of the modules exists. */
 let pendingModule = null;
 function openModuleOfHash(key) { if (!key) return; if (!moduleShelf) { pendingModule = key; return; } if (moduleShelf.open && moduleKey(moduleShelf.unit, moduleShelf.moduleId) === key) return; moduleShelf.openModule(key, { from: 'ricerca' }); }
@@ -368,6 +376,7 @@ function buttonsModule(m, x, y, w) {
     if (book?.has(m.id)) { U.button('read-chapter', 'LEGGI IL CAPITOLO', x, y, w, 42, () => openChapter(m.id), { active: true }); U.button('read-unit', 'APRI L’UNITÀ', x, y + 51, (w - 8) / 2, 42, () => m.curriculum ? openCourse(m.id) : openTheory(m.id), { disabled: m.status === 'planned' }); U.button('briefing', 'SCHEDA', x + (w + 8) / 2, y + 51, (w - 8) / 2, 42, () => route('briefing')); return; }
     U.button('read-unit', m.curriculum ? 'APRI L’UNITÀ' : m.lesson ? 'LEGGI LA TEORIA' : 'CONSULTA LA FONTE', x, y, w, 42, () => m.curriculum?openCourse(m.id):openTheory(m.id), { active: true, disabled: m.status === 'planned' }); U.button('briefing', 'SCHEDA DELL’UNITÀ', x, y + 51, w, 42, () => route('briefing'));
 }
+function goHome() { S.menu = false; S.settings = false; if (S.scene !== 'galaxy') route('galaxy'); atlas?.open('welcome'); }
 function common() {
     const w = R.w, h = R.h, mobile = w < 850;
     U.begin();
@@ -375,12 +384,14 @@ function common() {
     U.keys = !mobile && !S.touch; const place = keyPlace(S); U.keyOf = id => buttonKey(place, id);
     R.rect(0, 0, w, mobile ? 98 : 82, color(T.bg, .97));
     R.line([0, mobile ? 97.5 : 81.5], [w, mobile ? 97.5 : 81.5], color(T.line, .9), 1);
-    U.text('GAIA', 26, 12, mobile ? 'head' : 'number', C.pale, { track: 4 });
+    // The name of the site leads back to the entrance from every page (2.8.0).
+    U.text('GAIA', 26, 12, mobile ? 'head' : 'number', U.hover === 'home' || U.focus === 'home' ? C.cyan : C.pale, { track: 4 });
+    U.buttons.push({ id: 'home', label: 'GAIA: torna all’ingresso', x: 18, y: mobile ? 8 : 10, w: mobile ? Math.min(120, w - 206) : 176, h: mobile ? 50 : 68, action: goHome, disabled: false, key: '' });
     if (!mobile)
         U.tag('BEYOND KNOWLEDGE', 28, 63, C.lime);
     if (mobile) {
         U.button('menu', 'MENU', w - 90, 16, 66, 35, () => S.menu = !S.menu);
-        U.text(nav.find(x => x[0] === S.scene)?.[1] || sceneNames[S.scene] || S.scene.toUpperCase(), 28, 69, 'mini', C.lime, { track: 1.1 });
+        U.text(atlas?.sheet === 'welcome' ? 'INGRESSO' : nav.find(x => x[0] === S.scene)?.[1] || sceneNames[S.scene] || S.scene.toUpperCase(), 28, 69, 'mini', C.lime, { track: 1.1 });
         U.button('settings', '⚙', w - 136, 16, 38, 35, () => S.settings = !S.settings);
         // The search of the whole site (1.92.0).
         U.button('site-search', '', w - 182, 16, 38, 35, () => openSearch(), { active: !!siteSearch?.visible }); U.buttons.at(-1).label = 'Cerca in tutto il sito';
@@ -403,7 +414,7 @@ function common() {
         // On a page the way back to the view it was opened from (1.104.2), the cruiser included (1.104.1), takes the
         // place of «Riprendi».
         if (backBar() && sx - 8 - (x + 8) >= 200) { const bw = Math.min(sx - 16 - x, 280); U.button('back-page', backLabel(), sx - 8 - bw, 23, bw, 36, goBack, { active: true }); U.buttons.at(-1).label = backHint(); }
-        else resumeButton(x + 8, sx - 8);
+        else if (atlas?.sheet !== 'welcome') resumeButton(x + 8, sx - 8);
         U.button('site-search', w >= 1100 ? 'CERCA' : '', sx, 23, sw, 36, () => openSearch(), { active: !!siteSearch?.visible }); U.buttons.at(-1).label = 'Cerca in tutto il sito (tasto / oppure Ctrl+K)';
         lens(w >= 1100 ? sx + 17 : sx + sw / 2, 41, siteSearch?.visible ? color(T.ink) : C.pale);
         U.button('settings', '⚙', w - 60, 23, 38, 36, () => S.settings = !S.settings);
@@ -813,6 +824,11 @@ function notebookUI(x, by, ww, hh) {
     else grid(plates, 236, 86, ({ sp, i }, cx, y) => { R.roundRect(cx, y + 4, 224, 74, 10, color(T.raised, .7), color(T.line, 1)); lifeGlyph(sp.kind, cx + 34, y + 40, [...sp.color.map(v => Math.min(1, v * 1.35)), 1]); U.text(fit(sp.name, 150, 'mini'), cx + 66, y + 14, 'mini', C.pale); U.text(fit(sp.label, 150, 'micro'), cx + 66, y + 36, 'micro', C.muted); U.text(fit(`pianeta ${i + 1} · ${genomes[i] ? data.modules.find(u => u.planetIndex === i)?.title || '' : ''}`, 150, 'micro'), cx + 66, y + 54, 'micro', C.dim); });
     // The results of the console of the simulations (2.1.0), most recent first, with the seed that repeats the prova.
     const prove = [...store.data.simulazioni].reverse();
+    // 2.7.0: la padronanza dei concetti, misurata sugli ultimi esiti di ciascuno.
+    const pn = contaPadronanza(store.data.padronanza), pd = concettiDeboli(store.data.padronanza);
+    head(`Padronanza dei concetti · ${pn.debole} da riprendere · ${pn.avviato} avviati · ${pn.saldo} acquisiti`);
+    if (!pd.length) note(pn.avviato + pn.saldo ? 'Nessun concetto debole: gli ultimi esiti reggono.' : 'Ogni prova consegnata misura qui i concetti delle sue unità.');
+    else grid(pd.slice(0, 12), 236, 62, (c, cx, y) => { R.roundRect(cx, y + 4, 224, 50, 10, color(T.raised, .7), color(T.line, 1)); U.text(fit(c.concetto, 200, 'mini'), cx + 12, y + 11, 'mini', C.pale); U.text(fit(`${moduleById(c.unita)?.title || c.unita} · ${Math.round(c.quota * c.esiti)}/${c.esiti}`, 200, 'micro'), cx + 12, y + 32, 'micro', C.amber); const m = moduloPer(moduleShelf?.index, c.unita, c.concetto); if (m) U.buttons.push({ id: 'studia-' + c.unita + '-' + c.concetto, label: 'Studia ' + c.concetto, x: cx, y: y + 4, w: 224, h: 50, action: () => moduleShelf.openModule(m.key, { from: 'ricerca' }) }); });
     head(`Simulazioni · ${prove.length ? prove.length + (prove.length === 1 ? ' prova' : ' prove') : 'nessuna prova'}`);
     if (!prove.length) note('Le simulazioni consegnate nella console (pagina SIMULAZIONI del catalogo) lasciano qui il loro esito.');
     else grid(prove, 236, 86, (p, cx, y) => {
@@ -2723,7 +2739,7 @@ function dockButton(id, label, kind, x, y, bw, bh, action, { tint = C.pale, acti
  * suggests turning it, without covering the commands. */
 function sidewaysHint() {
     const w = R.w, h = R.h;
-    if (!(S.touch || w < 850) || h >= 460 || w <= h || !WORLD_SCENES.includes(S.scene) || S.menu || S.settings) return;
+    if (!(S.touch || w < 850) || h >= 460 || w <= h || !WORLD_SCENES.includes(S.scene) || S.menu || S.settings || atlas?.sheet === 'welcome') return;
     const t = 'Meglio in verticale: ruota il telefono', tw = R.textWidth(t, 'micro') + 28, x = Math.round(w / 2 - tw / 2);
     R.roundRect(x, 100, tw, 26, 13, color(T.bg, .9), color(T.line, 1)); U.text(t, w / 2, 106, 'micro', C.pale, { align: 'center' });
 }
@@ -2957,7 +2973,7 @@ function catalogueUI() {
     const x = 34, ww = w - 68;
     // The console of the simulations sits beside the search, where a student looks for what to do next (2.1.0).
     const pathsW=mobile?96:150,simW=mobile?110:170,searchW=ww-pathsW-simW-16;
-    U.button('search',education.short('CERCA: '+(S.query||'argomento o codice'),searchW-18,'mini'),x,245,searchW,42,()=>startEdit('search'),{active:S.editing==='search'});
+    U.button('search',education.short(mobile?(S.query||'CERCA'):'CERCA: '+(S.query||'argomento o codice'),searchW-18,'mini'),x,245,searchW,42,()=>startEdit('search'),{active:S.editing==='search'});
     U.button('open-paths','PERCORSI',x+searchW+8,245,pathsW,42,()=>route('paths'),{small:mobile});
     U.button('open-terminal',mobile?'SIMULA':'SIMULAZIONI',x+searchW+pathsW+16,245,simW,42,()=>route('terminale'),{small:mobile});
     U.buttons.at(-1).label='Apri la console delle simulazioni';
@@ -2969,7 +2985,7 @@ function catalogueUI() {
     const cols = mobile ? 1 : w > 1400 ? 3 : 2, rows = Math.max(1, Math.floor((h - 449) / 94)), per = cols * rows, pages = Math.max(1, Math.ceil(items.length / per));
     S.catalogPage = clamp(S.catalogPage, 0, pages - 1);
     const tileW = (ww - (cols - 1) * 12) / cols;
-    items.slice(S.catalogPage * per, (S.catalogPage + 1) * per).forEach((m, i) => { const xx = x + (i % cols) * (tileW + 12), yy = 348 + Math.floor(i / cols) * 94; U.panel(xx, yy, tileW, 82, sectorColors[m.sector], m.planetIndex === S.selected ? .82 : .55); U.text(/^\d/.test(m.code) ? 'M' + m.code : m.code, xx + 14, yy + 14, 'sub', sectorColors[m.sector]); const tx = mobile ? xx + 56 : xx + 66, tw = tileW - (tx - xx) - 54; if (mobile) wrapClipText(m.title, tx, yy + 10, tw, 'mini', C.pale, 2); else wrapClipText(m.title, tx, yy + 13, tw, 'body', C.pale, 1); U.text(fitText((sectors[m.sector] + ' · ' + areaOf(m.planetIndex).name).toUpperCase(), tw, 'micro', mobile ? 0 : .4), tx, mobile ? yy + 56 : yy + 50, 'micro', C.muted, { track: mobile ? 0 : .4 }); const chapter = !!book?.has(m.id), go = () => { if (chapter) openChapter(m.id); else if (m.curriculum) openCourse(m.id); else { selectIndex(m.planetIndex); route('briefing'); } }; U.button('catalog-unit-' + m.id, '▸', xx + tileW - 44, yy + 24, 32, 32, go, { small: true }); U.buttons.at(-1).label = (chapter ? 'Leggi il capitolo ' : 'Apri l’unità ') + m.title; U.buttons.push({ id: 'catalog-row-' + m.id, label: m.title + ', ' + sectors[m.sector] + ', area ' + areaOf(m.planetIndex).name, x: xx, y: yy, w: tileW - 50, h: 82, action: go }); });
+    items.slice(S.catalogPage * per, (S.catalogPage + 1) * per).forEach((m, i) => { const xx = x + (i % cols) * (tileW + 12), yy = 348 + Math.floor(i / cols) * 94; U.panel(xx, yy, tileW, 82, sectorColors[m.sector], m.planetIndex === S.selected ? .82 : .55); U.text(/^\d/.test(m.code) ? 'M' + m.code : m.code, xx + (mobile ? 12 : 14), yy + (mobile ? 12 : 14), mobile ? 'body' : 'sub', sectorColors[m.sector]); const tx = mobile ? xx + 56 : xx + 66, tw = tileW - (tx - xx) - 54; if (mobile) wrapClipText(m.title, tx, yy + 10, tw, 'mini', C.pale, 2); else wrapClipText(m.title, tx, yy + 13, tw, 'body', C.pale, 1); U.text(fitText((sectors[m.sector] + ' · ' + areaOf(m.planetIndex).name).toUpperCase(), tw, 'micro', mobile ? 0 : .4), tx, mobile ? yy + 56 : yy + 50, 'micro', C.muted, { track: mobile ? 0 : .4 }); const chapter = !!book?.has(m.id), go = () => { if (chapter) openChapter(m.id); else if (m.curriculum) openCourse(m.id); else { selectIndex(m.planetIndex); route('briefing'); } }; U.button('catalog-unit-' + m.id, '▸', xx + tileW - 44, yy + 24, 32, 32, go, { small: true }); U.buttons.at(-1).label = (chapter ? 'Leggi il capitolo ' : 'Apri l’unità ') + m.title; U.buttons.push({ id: 'catalog-row-' + m.id, label: m.title + ', ' + sectors[m.sector] + ', area ' + areaOf(m.planetIndex).name, x: xx, y: yy, w: tileW - 50, h: 82, action: go }); });
     U.button('catalog-prev', 'PRECEDENTI', x, h - 85, 126, 36, () => S.catalogPage--, { disabled: S.catalogPage === 0 });
     U.button('catalog-next', 'SUCCESSIVE', w - 160, h - 85, 126, 36, () => S.catalogPage++, { disabled: S.catalogPage >= pages - 1 });
     // On phones the count stands above the two buttons, which it covered (1.104.3).
@@ -3228,8 +3244,8 @@ function openTerminal() {
     S.termScroll = 0;
     banche.register().then(() => {
         const saved = store.data.simulazione;
-        if (!saved || !knownScope(banche.registerData, saved.scope)) return;
-        return banche.need(saved.scope).then(banks => { if (termResume(S.terminal, saved, banks, Date.now())) say('Simulazione ripresa dove l’avevi lasciata.'); });
+        if (!saved || (!saved.modelli && !knownScope(banche.registerData, saved.scope))) return;
+        return banche.need(saved.modelli ? saved.unita.join(',') : saved.scope, !!saved.avanzati).then(banks => { if (!saved.modelli && banche.manca(saved.scope, !!saved.avanzati).length) throw Error('banche mancanti'); if (termResume(S.terminal, saved, banks, Date.now())) say('Simulazione ripresa dove l’avevi lasciata.'); });
     }).catch(() => say('Registro delle simulazioni irraggiungibile. Riprova più tardi.'));
     startEdit('terminale');
 }
@@ -3240,8 +3256,12 @@ function saveRun() {
     store.data.simulazione = t.run && !t.run.ended ? termSnapshot(t) : null;
     store.data.preferences.avanzati = !!t.avanzati;
     const r = t.report;
-    if (r && store.data.simulazioni.at(-1)?.seed !== r.seed)
-        store.data.simulazioni = [...store.data.simulazioni, { scope: r.scope, centesimi: r.centesimi, total: r.total, correct: r.correct, wrong: r.wrong, unanswered: r.unanswered, seed: r.seed, at: new Date().toISOString().slice(0, 10) }].slice(-12);
+    // 2.7.0: la prova consegnata entra una volta sola nella padronanza dei concetti e nella storia degli esiti.
+    if (r && t.run?.ended && !r.registrata) { 
+        r.registrata = true;
+        aggiornaPadronanza(store.data.padronanza, t.run.questions, t.run.answers, new Date().toISOString().slice(0, 10));
+        store.data.simulazioni = [...store.data.simulazioni, { scope: r.scope, centesimi: r.centesimi, total: r.total, correct: r.correct, wrong: r.wrong, unanswered: r.unanswered, seed: r.seed, at: new Date().toISOString().slice(0, 10) }].slice(-60);
+    }
     store.save();
 }
 /** Runs one line of the console, reading the banks the command needs before handing it over. */
@@ -3254,12 +3274,22 @@ async function termCommand(text) {
         S.termBusy = true;
         try {
             if (['SCOPES', 'AMBITI', 'AVANZATI', 'ADVANCED'].includes(head)) await banche.register();
-            else await banche.need(head === 'SIM' ? (parts[1] || 'tutto') : (parts[2] || t.run?.scope || t.report?.scope || 'tutto'), t.avanzati);
+            else {
+                const ambito = head === 'SIM' ? (parts[1] || 'tutto') : (parts[2] || t.run?.scope || t.report?.scope || 'tutto');
+                await banche.need(ambito, t.avanzati);
+                // 2.7.0: con una banca di meno lo stesso seme darebbe altri quesiti, quindi la prova aspetta la rete.
+                const n = banche.manca(ambito, t.avanzati).length;
+                if (n) { S.termBusy = false; scriviTerm(t, n === 1 ? 'Una banca della prova è irraggiungibile: controlla la rete e ripeti il comando.' : `${n} banche della prova sono irraggiungibili: controlla la rete e ripeti il comando.`, 'bad'); return; }
+            }
         } catch { say('Banca dei modelli non raggiungibile.'); }
         S.termBusy = false;
+    } else if (head === 'RECUPERO' || head === 'RECUPERA') {
+        const u = unitaDaRipassare(store.data.padronanza);
+        if (u.length) { S.termBusy = true; try { await banche.need(u.join(','), true); } catch { say('Banca dei modelli non raggiungibile.'); } S.termBusy = false; }
     }
     const prima = t.run?.seed ?? null;
-    runCommand(t, text, { banks: banche.loaded(), catalogo: banche.registerData ? scopesFromRegister(banche.registerData, t.avanzati) : null, now: Date.now() });
+    runCommand(t, text, { banks: banche.loaded(), catalogo: banche.registerData ? scopesFromRegister(banche.registerData, t.avanzati) : null, now: Date.now(), padronanza: store.data.padronanza, moduli: moduleShelf?.index || null });
+    if (t.studia) { const k = t.studia; t.studia = null; moduleShelf?.openModule(k, { from: 'ricerca' }); }
     // 2.3.0: una prova che parte chiude la scelta; il comando SCEGLI la riapre.
     if (t.run && !t.run.ended && S.termScelta) S.termScelta.aperta = false;
     if (t.scegli) { t.scegli = false; apriScelta(); }
@@ -3289,7 +3319,7 @@ function nomeScelta(id) {
  * La scelta della prova sulla pagina della console (2.3.0): in alto le quattro discipline, sotto le unità della
  * disciplina in vista, ciascuna con la sua casella, e in fondo il pulsante che avvia la prova su quelle prese.
  */
-function sceltaUI(rect, by, bh, rows, mobile) {
+function sceltaUI(rect, by, bh, rows, mobile, bassa = false) {
     const reg = banche.registerData, sc = S.termScelta, t = S.terminal;
     riallinea(sc, reg, !!t.avanzati);
     U.panel(rect.x, rect.y, rect.w, rect.h, C.cyan, .9);
@@ -3312,15 +3342,15 @@ function sceltaUI(rect, by, bh, rows, mobile) {
         : quante === 1 ? `Una sola unità: prova di ${nq} quesiti su quell'unità.`
         : `Tutte le ${tutte.length} unità: prova complessiva di ${nq} quesiti su tutta la disciplina.`;
     const ry = rect.y + pad + 38 + 14;
-    if (mobile) U.wrap(spiega, x0, ry, w0, ambito ? C.lime : C.amber, 17, 2, 'micro');
+    if (mobile) U.wrap(bassa ? fit(spiega, w0 - 210, 'micro') : spiega, x0, ry, w0, ambito ? C.lime : C.amber, 17, 2, 'micro');
     else U.text(fit(spiega, w0 - 250, 'mini'), x0, ry + 6, 'mini', ambito ? C.lime : C.amber);
     if (!mobile) {
         U.button('scelta-tutte', 'TUTTE', x0 + w0 - 236, ry, 112, 30, () => tutteNessuna(sc, reg, true), { small: true, disabled: quante === tutte.length });
         U.button('scelta-nessuna', 'NESSUNA', x0 + w0 - 116, ry, 116, 30, () => tutteNessuna(sc, reg, false), { small: true, disabled: !quante });
     }
     // Le unità, una casella ciascuna, a pagine quando non ci stanno tutte.
-    const cols = mobile ? 1 : rect.w >= 1050 ? 3 : 2, gy = ry + (mobile ? 42 : 44), th = mobile ? 40 : 44, gap = 8;
-    const righe = Math.max(1, Math.floor((rect.y + rect.h - pad - 40 - gy) / (th + gap)));
+    const cols = bassa ? (rect.w >= 700 ? 3 : 2) : mobile ? 1 : rect.w >= 1050 ? 3 : 2, gy = ry + (mobile ? (bassa ? 24 : 42) : bassa ? 38 : 44), th = bassa ? 34 : mobile ? 40 : 44, gap = bassa ? 6 : 8;
+    const righe = Math.max(1, Math.floor((rect.y + rect.h - (bassa ? 2 : pad + 40) - gy) / (th + gap)));
     const per = righe * cols, pagine = Math.max(1, Math.ceil(tutte.length / per));
     sc.pagina = clamp(sc.pagina, 0, pagine - 1);
     const cw = (w0 - (cols - 1) * gap) / cols;
@@ -3335,20 +3365,22 @@ function sceltaUI(rect, by, bh, rows, mobile) {
         R.text(fit(nomeScelta(u), cw - 50, mobile ? 'micro' : 'mini'), cx + 28, byy + th / 2 - 8, mobile ? 'micro' : 'mini', presa ? C.pale : C.muted);
     });
     if (pagine > 1) {
-        const py = rect.y + rect.h - pad - 32;
-        U.button('scelta-prec', '◂', x0, py, 44, 32, () => sc.pagina--, { disabled: sc.pagina === 0, small: true });
-        U.button('scelta-succ', '▸', x0 + 52, py, 44, 32, () => sc.pagina++, { disabled: sc.pagina >= pagine - 1, small: true });
-        U.text(`pagina ${sc.pagina + 1} di ${pagine}`, x0 + 108, py + 9, 'micro', C.muted);
+        // Con poca altezza le pagine si girano accanto alla spiegazione invece che in fondo al riquadro.
+        const py = bassa ? ry - 10 : rect.y + rect.h - pad - 32, px = bassa ? x0 + w0 - (mobile ? 196 : 446) : x0, ph = bassa ? 28 : 32;
+        U.button('scelta-prec', '◂', px, py, 44, ph, () => sc.pagina--, { disabled: sc.pagina === 0, small: true });
+        U.button('scelta-succ', '▸', px + 52, py, 44, ph, () => sc.pagina++, { disabled: sc.pagina >= pagine - 1, small: true });
+        U.text(`pagina ${sc.pagina + 1} di ${pagine}`, px + 108, py + (bassa ? 7 : 9), 'micro', C.muted);
     }
     // In fondo, al posto dei pulsanti della console: avvia, tutte o nessuna sul telefono, avanzati, terminale.
     const azioni = [
         [ambito ? `AVVIA LA PROVA · ${nq} QUESITI` : 'AVVIA LA PROVA', () => { sc.aperta = false; termCommand('SIM ' + ambito); startEdit('terminale'); }, { active: !!ambito, disabled: !ambito }, 2.4, 'scelta-avvia'],
         ...(mobile ? [[quante === tutte.length ? 'NESSUNA' : 'TUTTE', () => tutteNessuna(sc, reg, quante !== tutte.length), {}, 1, 'scelta-tutte']] : []),
         [t.avanzati ? 'SOLO BASE' : 'AVANZATI', () => termCommand('AVANZATI'), {}, 1, 'scelta-avanzati'],
+        ['DOCENTE', () => { location.href = asset('leggera.html') + '#/docente'; }, {}, 1, 'scelta-docente'],
         ['TERMINALE', () => { sc.aperta = false; startEdit('terminale'); }, {}, 1, 'scelta-terminale'],
     ];
     // Sul telefono l'avvio prende da solo la prima riga e gli altri tre stanno sotto.
-    const file = mobile ? [azioni.slice(0, 1), azioni.slice(1)] : [azioni];
+    const file = mobile && !bassa ? [azioni.slice(0, 1), azioni.slice(1)] : [azioni];
     file.forEach((fila, r) => {
         const somma = fila.reduce((n, a) => n + a[3], 0), spazio = rect.w - (fila.length - 1) * 8;
         let bx = rect.x;
@@ -3359,9 +3391,10 @@ function sceltaUI(rect, by, bh, rows, mobile) {
         }
     });
     U.buttons.find(b => b.id === 'scelta-avvia').label = ambito ? `Avvia la prova: ${nq} quesiti su ${scopeLabel(ambito)}` : 'Prendi almeno una unità';
+    U.buttons.find(b => b.id === 'scelta-docente').label = 'Prova per la classe: collegamento, codice QR e fogli da stampare';
     U.buttons.find(b => b.id === 'scelta-terminale').label = 'Torna al terminale e scrivi i comandi';
     const avviso = mobile ? 'Tocca le unità da prendere, poi avvia la prova.' : 'Prendi una disciplina e, dentro di essa, le unità che vuoi; con tutte le unità la prova è quella complessiva della materia.';
-    R.text(fit(avviso, rect.w, 'mini'), rect.x, by + rows * (bh + 8) + 3, 'mini', C.dim);
+    if (!bassa) R.text(fit(avviso, rect.w, 'mini'), rect.x, by + rows * (bh + 8) + 3, 'mini', C.dim);
 }
 /**
  * Il risultato della prova consegnata, in PDF (2.5.0): un documento vettoriale nei caratteri standard del formato,
@@ -3397,26 +3430,35 @@ function openSimulation(scope) { S.termQueue = 'SIM ' + scope; route('terminale'
 function terminaleUI() {
     const w = R.w, h = R.h, mobile = w < 850, t = S.terminal;
     if (!t) { openTerminal(); return; }
-    if (S.termQueue && !S.termBusy) { const line = S.termQueue; S.termQueue = null; if (S.termAvanzati) { t.avanzati = true; S.termAvanzati = false; } termCommand(line); }
+    if (S.termQueue && !S.termBusy) { const line = S.termQueue; S.termQueue = null; if (S.termAvanzati !== null) { t.avanzati = S.termAvanzati; S.termAvanzati = null; } termCommand(line); }
     if (tickTerminal(t, Date.now())) saveRun();
     const run = t.run && !t.run.ended;
     const scegliendo = !run && !!S.termScelta?.aperta;
-    title('SIMULAZIONI / CONSOLE', scegliendo ? 'SCEGLI LA PROVA' : 'TERMINALE', mobile ? '' : scegliendo ? 'Una disciplina intera, oppure soltanto le unità che ti servono.' : run ? 'Rispondi con una lettera; CONSEGNA chiude la prova e dà la valutazione.' : 'SIM <codice unità> prova una sola unità, SIM <disciplina> una materia intera; SCEGLI apre la scelta delle unità.');
+    const corrente = run ? t.run.questions[t.run.index] : null, data = corrente ? t.run.answers[corrente.id] : null;
+    const consultato = run ? corrente : t.run?.ended ? t.run.questions.find(q => q.id === t.lines.findLast?.(l => l.question)?.question) : null, figura = consultato?.figura || null;
+    // 2.7.0: sul telefono la figura prende il posto del titolo, così la domanda resta sullo schermo con le alternative.
+    // Su un telefono tenuto in orizzontale il titolo e la seconda fila di pulsanti coprirebbero la console: ne resta una.
+    const bassa = h < 560, stretta = bassa || (mobile && !!figura && run);
+    if (!stretta) title('SIMULAZIONI / CONSOLE', scegliendo ? 'SCEGLI LA PROVA' : 'TERMINALE', mobile ? '' : scegliendo ? 'Una disciplina intera, oppure soltanto le unità che ti servono.' : run ? 'Rispondi con una lettera; CONSEGNA chiude la prova e dà la valutazione.' : 'SIM <codice unità> prova una sola unità, SIM <disciplina> una materia intera; SCEGLI apre la scelta delle unità.');
     // La console tiene una colonna di lettura comoda invece di allargarsi a tutto lo schermo (2.1.0). 2.5.0: sugli
     // schermi larghi le sta accanto la mappa della prova, sugli altri la mappa si apre sopra il registro.
-    const affianco = !mobile && w >= 1180, lato = affianco ? (w >= 1500 ? 320 : 290) : 0;
+    const affianco = !mobile && !bassa && w >= 1180, lato = affianco ? (w >= 1500 ? 320 : 290) : 0;
     const larga = Math.min(w - 80, 1180 + (lato ? lato + 14 : 0)), x = mobile ? 12 : Math.max(40, Math.round((w - larga) / 2));
-    const cw = mobile ? w - 24 : larga, y = mobile ? 196 : 236;
-    const tasti = consoleKeys(t, !affianco), rows = mobile ? Math.ceil(tasti.length / 5) : 1;
-    const bh = mobile ? 42 : 44, by = h - (mobile ? 118 : 110) - (rows - 1) * (bh + 8);
-    const corrente = run ? t.run.questions[t.run.index] : null, data = corrente ? t.run.answers[corrente.id] : null;
-    const rect = { x, y, w: cw, h: Math.max(160, by - y - 16) };
-    const registro = lato ? { ...rect, w: cw - lato - 14 } : rect;
+    const cw = mobile ? w - 24 : larga, y = stretta ? 108 : mobile ? 196 : 236;
+    const tasti = consoleKeys(t, !affianco), rows = mobile && !bassa ? Math.ceil(tasti.length / (run ? 5 : 4)) : 1;
+    const bh = mobile ? 42 : 44, by = h - (bassa ? 84 : mobile ? 118 : 110) - (rows - 1) * (bh + 8);
+    const rect = { x, y, w: cw, h: Math.max(bassa ? 110 : 160, by - y - (bassa ? 8 : 16)) };
+    const registro = lato ? { ...rect, w: cw - lato - 14 } : { ...rect };
+    // 2.7.0: la figura del quesito: sotto la mappa sullo schermo largo, sopra il registro sugli altri.
+    const altaFigura = figura ? (lato ? Math.min(Math.round(rect.h * .42), 250) : Math.min(Math.round(rect.h * (stretta ? .3 : .38)), 220)) : 0;
+    const fianco = bassa && figura ? Math.min(260, Math.round(cw * .34)) : 0;
+    if (fianco) registro.w -= fianco + 8;
+    else if (altaFigura && !lato) { registro.y += altaFigura + 8; registro.h -= altaFigura + 8; }
     // 2.3.0: alla prima apertura, senza una prova in corso né un comando in arrivo, la pagina mostra la scelta.
     // Una prova in corso la chiude, perché la scelta vale soltanto prima di cominciare.
     if (!S.termScelta && !run && !S.termQueue && banche.registerData) apriScelta();
     if (run && S.termScelta) S.termScelta.aperta = false;
-    if (S.termScelta?.aperta && banche.registerData) { sceltaUI(rect, by, bh, mobile ? 2 : 1, mobile); return; }
+    if (S.termScelta?.aperta && banche.registerData) { sceltaUI(rect, by, bh, mobile && !bassa ? 2 : 1, mobile, bassa); return; }
     // 2.5.0: al posto della pioggia di glifi, gli effetti di uno schermo a fosfori: l'accensione quando si arriva
     // sulla pagina, la banda di ritraccia e la vignettatura. Con il moto disattivato restano soltanto le righe fisse.
     const vivo = !motionReduced(), adesso = Date.now();
@@ -3428,6 +3470,7 @@ function terminaleUI() {
         S.termSvela = vivo && quante > S.termRighe ? { righe: S.termGrid?.rows ?? 0, da: Date.now() } : null;
         S.termRighe = quante;
         S.termScroll = 0;
+        S.termCapo = true;
     }
     if (S.termSvela && S.termGrid?.finito) S.termSvela = null;
     const due = v => String(v).padStart(2, '0'), oggi = new Date(adesso);
@@ -3436,6 +3479,7 @@ function terminaleUI() {
         scroll: S.termScroll, now: adesso, answered: data || null, svela: S.termSvela,
         crt: vivo ? { fase: performance.now() / 1000, acceso: S.termAcceso } : null, ora: `${due(oggi.getHours())}:${due(oggi.getMinutes())}`
     });
+    if (S.termCapo) { S.termCapo = false; S.termScroll = S.termGrid.capo; }
     S.termScroll = clamp(S.termScroll, 0, S.termGrid.maxScroll);
     // Il tocco sulla console porta a scrivere. Questo rettangolo entra nell'elenco prima delle alternative, perché
     // l'ultimo pulsante aggiunto è quello che risponde al tocco: messo in fondo, copriva le alternative e un tocco
@@ -3450,9 +3494,11 @@ function terminaleUI() {
     const sec = run ? termTrascorso(t, adesso) : 0, ore = Math.floor(sec / 3600);
     const orologio = run ? (ore ? ore + ':' : '') + due(ore ? Math.floor(sec / 60) % 60 : Math.floor(sec / 60)) + ':' + due(sec % 60) : '';
     const storia = store.data.simulazioni || [];
+    S.termFigura = altaFigura && !(S.termMappa && !lato) ? (lato ? { x: x + cw - lato, y: y + rect.h - altaFigura, w: lato, h: altaFigura } : fianco ? { x: x + cw - fianco, y: rect.y, w: fianco, h: rect.h } : { x: rect.x, y: rect.y, w: rect.w, h: altaFigura }) : null;
+    if (S.termFigura) paintFigura(R, C, color, S.termFigura, figura);
     const vediMappa = lato || (S.termMappa && t.run);
     if (vediMappa) {
-        const mr = lato ? { x: x + cw - lato, y, w: lato, h: rect.h } : { x: rect.x + 6, y: rect.y + 6, w: rect.w - 12, h: rect.h - 12 };
+        const mr = lato ? { x: x + cw - lato, y, w: lato, h: rect.h - (altaFigura ? altaFigura + 8 : 0) } : { x: rect.x + 6, y: rect.y + 6, w: rect.w - 12, h: rect.h - 12 };
         const m = paintMappa(R, C, color, mr, t, { now: adesso, hover: U.hover, storia, orologio, sopra: !lato });
         if (!lato) {
             U.buttons.push({ id: 'term-mappa-sfondo', label: 'Mappa della prova', ...mr, action: () => {} });
@@ -3468,6 +3514,12 @@ function terminaleUI() {
     for (const s of ultime.values()) {
         if (U.hover === 'term-scelta-' + s.answer && data !== s.answer) R.roundRect(s.x, s.y, s.w, s.h, 7, color('#8ab8ff', .12));
         U.buttons.push({ id: 'term-scelta-' + s.answer, label: 'Risposta ' + s.answer, x: s.x, y: s.y, w: s.w, h: s.h, action: () => { termCommand(s.answer); startEdit('terminale'); } });
+    }
+    // 2.7.0: i concetti da riprendere aprono il loro modulo con un tocco; ogni riga vale per l'elenco in cui sta.
+    for (const l of S.termGrid.legami) {
+        const id = `term-studia-${l.n}-${l.riga}`;
+        if (U.hover === id) R.roundRect(l.x, l.y, l.w, l.h, 6, color('#ff9c8a', .14));
+        U.buttons.push({ id, label: 'Studia il concetto ' + l.n, x: l.x, y: l.y, w: l.w, h: l.h, action: () => { t.daStudiare = l.elenco; termCommand('STUDIA ' + l.n); } });
     }
     drawTermKeys(t, tasti, x, by, cw, bh, rows, mobile);
 }
@@ -3487,6 +3539,7 @@ function drawTermKeys(t, list, x, by, cw, bh, rows, mobile) {
         });
         i0 += per;
     }
+    if (R.h < 560) return; // in orizzontale l'avviso starebbe sopra il piè di pagina
     const ky = by + rows * (bh + 8) + 3;
     const avviso = S.termBusy ? 'Lettura della banca dei modelli…' : S.termStampa ? 'Composizione del risultato in PDF…' : mobile ? 'Tocca la console per scrivere; trascina per scorrere il registro.' : 'Scrivi il comando e premi Invio; rotella, trascinamento, ↑ ↓ e PagSu PagGiù scorrono il registro, Inizio e Fine vanno ai due capi, Esc torna indietro.';
     R.text(fit(avviso, cw, 'mini'), x, ky, 'mini', C.dim);
@@ -4146,7 +4199,7 @@ function journalUI() {
         U.button('import-journal', 'IMPORTA JSON', x, h - 79, ww, 30, () => document.querySelector('#fileInput').click(), { small: true });
     if (!mobile)
         U.button('import-journal', 'IMPORTA JSON', x + 3 * (bw + 8), bottom, bw, 38, () => document.querySelector('#fileInput').click());
-    U.text(`${store.data.read.length} sezioni segnate come studiate · ${store.data.scenarios.length} scenari conservati`, x, mobile ? h - 113 : h - 95, 'mini', C.muted);
+    U.text(mobile ? `${store.data.read.length} sezioni studiate · ${store.data.scenarios.length} scenari` : `${store.data.read.length} sezioni segnate come studiate · ${store.data.scenarios.length} scenari conservati`, x, mobile ? h - 113 : h - 95, 'mini', C.muted);
     if (!mobile) {
         U.button('import-old', 'IMPORTA REGISTRO V7', w - 300, h - 85, 240, 34, () => {
             try {
@@ -4224,9 +4277,10 @@ function overlay() {
         // «Riprendi» and the search of the whole site (1.92.0) come first; each page has its line on one column.
         const L=store.data.ultimo,entries=[...(L?[['resume','RIPRENDI · '+L.t]]:[]),['site-search','CERCA NEL SITO'],...nav,['sources','FONTI'],['access','ACCESSIBILITÀ'],['tour','VISITA GUIDATA']],rows=Math.max(1,Math.floor((h-195)/50)),columns=Math.ceil(entries.length/rows),bw=(w-70-(columns-1)*8)/columns;
         entries.forEach(([id,label],i)=>{const bx=35+Math.floor(i/rows)*(bw+8),by=132+(i%rows)*50,note=columns===1&&nav.some(n=>n[0]===id)?navNote(id):'';
-            U.button('mobile-'+id,label,bx,by,bw,44,()=>id==='access'?atlas.open('access'):id==='site-search'?openSearch():id==='resume'?resumeLast():id==='tour'?openTour():route(id),{active:['resume','site-search','tour'].includes(id)?false:navActive(id),small:columns>1});
-            if(id==='resume')U.buttons.at(-1).label=resumeText(L);
-            if(note&&R.textWidth(note,'micro')<bw/2-60)U.text(note,bx+bw-14,by+15,'micro',navActive(id)?color(T.ink):C.dim,{align:'right'});});
+            U.button('mobile-'+id,columns===1?'':label,bx,by,bw,44,()=>id==='access'?atlas.open('access'):id==='site-search'?openSearch():id==='resume'?resumeLast():id==='tour'?openTour():route(id),{active:['resume','site-search','tour'].includes(id)?false:navActive(id),small:columns>1});
+            // On one column the names line up at the left and what one does there at the right (2.8.0).
+            if(columns===1){const on=!['resume','site-search','tour'].includes(id)&&navActive(id),room=bw-32-(note?R.textWidth(note,'micro')+12:0);U.buttons.at(-1).label=label+(note?': '+note:'');U.text(education.short(caseLabel(label),room,'mini'),bx+16,by+14,'mini',on?color(T.ink):C.pale);if(note)U.text(note,bx+bw-16,by+15,'micro',on?color(T.ink):C.muted,{align:'right'});}
+            if(id==='resume')U.buttons.at(-1).label=resumeText(L);});
     }
     if (S.settings) {
         const pw = Math.min(480, w - 32), x = w - pw - 16, y = 111;
@@ -4505,6 +4559,7 @@ function events() {
             else if (S.chart) chartTap(x, y);
             // With the cruiser (1.100.0) a tap on a mark of the view makes it the target.
             else if (S.cruise && S.scene === 'system') cruiseTap(x, y);
+            else if (!b && atlas?.tocco(x, y)) { /* dall'ingresso alla mappa (2.8.0) */ }
             else if(!pointer.blocked){
                 const hit=W.pick(x,y,S);
                 if(hit?.type==='system'||hit?.type==='planet'){
@@ -4752,17 +4807,15 @@ function events() {
     window.addEventListener('hashchange', () => { parseHash(); S.scroll = 0; computeLab(); });
     document.addEventListener('visibilitychange', () => { prevTime = performance.now(); });
 }
-function failure(msg) { error.style.display = 'block'; error.replaceChildren(); const p = document.createElement('p'); p.textContent = msg; error.append(p); const link = document.createElement('a'); link.href = asset('materials/matematica-di-base.pdf'); link.textContent = 'Consulta la dispensa originale'; error.append(link); const reload = document.createElement('button'); reload.textContent = 'Ricarica'; reload.onclick = () => location.reload(); error.append(document.createElement('br'), reload); }
+function failure(msg) { annulla(); error.style.display = 'block'; error.replaceChildren(); const p = document.createElement('p'); p.textContent = msg; error.append(p); const link = document.createElement('a'); link.href = asset('materials/matematica-di-base.pdf'); link.textContent = 'Consulta la dispensa originale'; const lieve = document.createElement('a'); lieve.href = asset('leggera.html'); lieve.textContent = 'Apri la versione leggera, con lezioni e prove senza grafica 3D'; error.append(lieve, document.createElement('br'), link); const reload = document.createElement('button'); reload.textContent = 'Ricarica'; reload.onclick = () => location.reload(); error.append(document.createElement('br'), reload); }
 async function init() {
     try {
         R = new GPU(canvas);
         const [metrics, fontAtlas] = await Promise.all([json('assets/glyphs.json'), image('assets/glyph-atlas.png')]);
         R.setFontAtlas(fontAtlas, metrics);
-        R.begin();
-        R.text('GAIA', 42, 40, 'display', C.pale);
-        R.text('PREPARAZIONE DELLA SPEDIZIONE…', 44, 150, 'sub', C.cyan);
-        R.drawUI();
+        avanza(.2, 'Apertura delle carte stellari');
         [data, readerIndex, pdfIndexes.mat, textureManifest, worlds] = await Promise.all([json('content/catalogue.json'), json('assets/reader/index.json'), json('assets/pdf/index.json'), json('assets/planets/manifest.json'), json('content/worlds/catalogue.json')]);
+        avanza(.26, 'Lezioni e missioni');
         lessons = {};
         await Promise.all(data.modules.filter(m => m.lesson).map(async (m) => { lessons[m.id] = await json(m.lesson); }));
         lessons.gaia = await json('content/gaia.json');
@@ -4774,10 +4827,14 @@ async function init() {
         const missionDefinition = await json(missionEntry.path);
         const curriculum = await loadCurriculum(json, { onFallback: reason => console.warn('GAIA: caricamento alternativo del curriculum:', reason) });
         const textures = {};
+        // Le superfici dei pianeti sono il grosso dei dati: la barra ne segue una per una (2.8.0).
+        let pronte = 0;
         for(const m of textureManifest){
+            avanza(.34 + .44 * pronte++ / textureManifest.length, 'Superfici dei pianeti');
             textures[m.id]=R.uploadTexture(await image(m.path));
             if(m.mesh){const buffers=await Promise.all([m.mesh.vertices,m.mesh.indices].map(async p=>{const r=await fetch(asset(p));if(!r.ok)throw Error('Geometria planetaria mancante: '+p);return r.arrayBuffer();}));R.makeMesh(m.mesh.id,{v:new Float32Array(buffers[0]),i:new Uint32Array(buffers[1]),stride:12});}
         }
+        avanza(.78, 'Capitoli, moduli e percorsi');
         // Book chapters written so far (content/libro/index.json) and the reading layer over the canvas.
         const bookIndex = await json('content/libro/index.json');
         // Passages between systems, opened by reading the chapters and following the guided paths.
@@ -4830,6 +4887,7 @@ async function init() {
         // The search of the whole site (1.92.0): pages, units, chapters, modules, paths, laboratories, areas, places
         // and species, with «Riprendi» while the field is empty.
         siteSearch = new SiteSearch({ entries: () => searchEntries(), load: () => loadSearch(), onGo: g => searchGo(g), onClose: () => closeSearch(), resume: () => resumeEntry(), recent: () => recentEntries(), top: () => R.w < 850 ? 98 : 82 });
+        avanza(.88, 'Un milione di stelle');
         const sceneManifest = await json('assets/scenes/manifest.json');
         // Only the scene metadata: the landing surfaces are generated, the Blender geometry (about 52 MB) is not needed.
         const biomes = sceneMetadata(sceneManifest);
@@ -4867,7 +4925,7 @@ async function init() {
         pilotEducation = new MissionUI(R, store, missionDefinition, { state:S, route, openTheory, openPDF, download, say });
         education = new CourseUI(R,store,curriculum,{state:S,route,openCourse,openTheory,openPDF,openExternal,download,say,currentUnit:()=>selected().id,labsOf:labsOfUnit,labName:id=>labNames[id]||id,openLab:id=>{S.lab=id;S.labCompare=null;route('lab');}});
         education.select(selected().id);
-        atlas = new AtlasUI(R,W,store,data,curriculum,{state:S,passages,selectIndex,enterSystem,openCourse,openChapter,openSearch:()=>openSearch(),resumeLast:()=>resumeLast(),lastActivity:()=>store.data.ultimo,startTour:p=>openTour(p),tourDone:()=>store.data.preferences.tourDone===true,thematicPaths:()=>library?.paths||null,loadThematic:()=>library?.loadPaths(),light:()=>mapLight(),openModule:key=>moduleShelf?.openModule(key,{from:'ricerca'}),openStationDrill:openUnitStationDrill,hasChapter:id=>!!book?.has(id),riservaQuiz:()=>reserveFor(banche.registerData,'tutto'),route,zoom:changeZoom,updateHash,say,
+        atlas = new AtlasUI(R,W,store,data,curriculum,{state:S,passages,selectIndex,enterSystem,openCourse,openChapter,openSearch:()=>openSearch(),resumeLast:()=>resumeLast(),lastActivity:()=>store.data.ultimo,annuncia:t=>{document.querySelector('#status').textContent=t;},startTour:p=>openTour(p),openTeacher:()=>{location.href=asset('leggera.html')+'#/docente';},tourDone:()=>store.data.preferences.tourDone===true,thematicPaths:()=>library?.paths||null,loadThematic:()=>library?.loadPaths(),light:()=>mapLight(),openModule:key=>moduleShelf?.openModule(key,{from:'ricerca'}),openStationDrill:openUnitStationDrill,hasChapter:id=>!!book?.has(id),riservaQuiz:()=>reserveFor(banche.registerData,'tutto'),route,zoom:changeZoom,updateHash,say,
             invalidate:()=>{semanticSignature='';textSignature='';},focusCanvas:()=>canvas.focus(),reducedMotion:()=>matchMedia('(prefers-reduced-motion: reduce)').matches});
         atlas.onRoute(S.scene);
         // Il registro delle banche arriva subito, 18 kilobyte, così il benvenuto dice quanti quesiti ci sono (2.2.0).
@@ -4902,6 +4960,7 @@ async function init() {
             raf = requestAnimationFrame(frame);
         };
         raf = requestAnimationFrame(frame);
+        concludi();
     }
     catch (e) {
         console.error(e);

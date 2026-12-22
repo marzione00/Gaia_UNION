@@ -67,7 +67,7 @@ test('console: la cronologia degli esiti resta corta e pulita', () => {
     assert.equal(cleanResult({ scope: 'x' }), null);
     assert.equal(cleanResult({ centesimi: 10, total: 5 }), null);
     const molte = Array.from({ length: 30 }, (_, i) => ({ ...uno, seed: i }));
-    assert.equal(cleanState({ schema: 1, simulazioni: molte }).simulazioni.length, 12);
+    assert.equal(cleanState({ schema: 1, simulazioni: molte }).simulazioni.length, 30);
     assert.equal(cleanState({ schema: 1, simulazioni: molte }).simulazioni.at(-1).seed, 29);
     assert.deepEqual(cleanState({ schema: 1, simulazioni: 'no' }).simulazioni, []);
 });

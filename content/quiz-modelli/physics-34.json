@@ -957,6 +957,283 @@
      "why": "Quello è il numero delle profondità di dimezzamento."
     }
    ]
+  },
+  {
+   "id": "ag-p34-energl",
+   "topic": "l'energia che rimbalza",
+   "concepts": [
+    "oscillazioni LC",
+    "energia del campo magnetico"
+   ],
+   "difficulty": "base",
+   "seconds": 60,
+   "vars": [
+    {
+     "name": "f",
+     "from": 1,
+     "to": 40
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un circuito LC senza resistenza oscilla a \\({{f}}\\ \\mathrm{kHz}\\). Quando il condensatore è scarico, dove sta l'energia?",
+   "explanation": "L'energia passa dal campo elettrico del condensatore a quello magnetico della bobina e viceversa, come in un pendolo fra potenziale e cinetica. A condensatore scarico la corrente è massima.",
+   "figura": {
+    "w": 280,
+    "h": 170,
+    "alt": "Circuito chiuso con un condensatore a sinistra e una bobina a destra.",
+    "items": [
+     {
+      "t": "poly",
+      "pts": [
+       [
+        60,
+        78
+       ],
+       [
+        60,
+        30
+       ],
+       [
+        220,
+        30
+       ],
+       [
+        220,
+        50
+       ]
+      ],
+      "c": "ax"
+     },
+     {
+      "t": "poly",
+      "pts": [
+       [
+        60,
+        90
+       ],
+       [
+        60,
+        140
+       ],
+       [
+        220,
+        140
+       ],
+       [
+        220,
+        120
+       ]
+      ],
+      "c": "ax"
+     },
+     {
+      "t": "line",
+      "p": [
+       42,
+       78,
+       78,
+       78
+      ],
+      "c": "ax",
+      "w": 3
+     },
+     {
+      "t": "line",
+      "p": [
+       42,
+       90,
+       78,
+       90
+      ],
+      "c": "ax",
+      "w": 3
+     },
+     {
+      "t": "spring",
+      "p": [
+       220,
+       50,
+       220,
+       120
+      ],
+      "n": 5
+     },
+     {
+      "t": "text",
+      "p": [
+       28,
+       88
+      ],
+      "s": "C",
+      "size": 13
+     },
+     {
+      "t": "text",
+      "p": [
+       246,
+       88
+      ],
+      "s": "L",
+      "size": 13
+     }
+    ]
+   },
+   "choices": [
+    {
+     "text": "tutta nel campo magnetico della bobina",
+     "correct": true
+    },
+    {
+     "text": "tutta nel campo elettrico del condensatore",
+     "why": "A condensatore scarico quel campo è nullo."
+    },
+    {
+     "text": "dissipata in calore",
+     "why": "Manca la resistenza che la dissiperebbe."
+    },
+    {
+     "text": "metà nella bobina e metà nel condensatore",
+     "why": "La divisione a metà capita a istanti intermedi."
+    },
+    {
+     "text": "è nulla",
+     "why": "L'energia totale resta costante."
+    }
+   ]
+  },
+  {
+   "id": "ag-p34-radio",
+   "topic": "scegliere una stazione",
+   "concepts": [
+    "risonanza e fattore di qualità",
+    "ricevitori radio"
+   ],
+   "difficulty": "base",
+   "seconds": 60,
+   "vars": [
+    {
+     "name": "f",
+     "from": 88,
+     "to": 108
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Per ascoltare una stazione a \\({{f}}\\ \\mathrm{MHz}\\) si gira la manopola della radio. Che cosa cambia nel circuito?",
+   "explanation": "La manopola cambia la capacità, e con essa la frequenza propria \\(1/(2\\pi\\sqrt{LC})\\). Il segnale con quella frequenza entra in risonanza ed emerge sugli altri.",
+   "choices": [
+    {
+     "text": "la frequenza propria, che va in risonanza con la stazione",
+     "correct": true
+    },
+    {
+     "text": "la potenza dell'antenna trasmittente",
+     "why": "Il ricevitore agisce sul proprio circuito."
+    },
+    {
+     "text": "la velocità delle onde ricevute",
+     "why": "Tutte le onde radio viaggiano alla velocità della luce."
+    },
+    {
+     "text": "la frequenza emessa dalla stazione",
+     "why": "La stazione trasmette sempre alla sua frequenza."
+    },
+    {
+     "text": "la polarità della batteria",
+     "why": "La sintonia dipende da induttanza e capacità."
+    }
+   ]
+  },
+  {
+   "id": "ag-p34-scint",
+   "topic": "la scintilla dell'interruttore",
+   "concepts": [
+    "induttanza e circuiti RL",
+    "legge di Lenz"
+   ],
+   "difficulty": "media",
+   "seconds": 75,
+   "vars": [
+    {
+     "name": "i",
+     "from": 1,
+     "to": 40
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Aprendo di colpo un circuito con una grande bobina percorsa da \\({{i}}\\ \\mathrm{A}\\) scocca una scintilla. Perché?",
+   "explanation": "La bobina si oppone alle variazioni di corrente: interrompendola in un tempo brevissimo, la forza elettromotrice \\(L\\,\\Delta i/\\Delta t\\) diventa enorme e ionizza l'aria dell'interruttore.",
+   "choices": [
+    {
+     "text": "la corrente crolla in un attimo e la tensione indotta è enorme",
+     "correct": true
+    },
+    {
+     "text": "la bobina si carica come un condensatore",
+     "why": "La bobina accumula energia nel campo magnetico."
+    },
+    {
+     "text": "la batteria aumenta la sua tensione",
+     "why": "La tensione in più nasce nella bobina."
+    },
+    {
+     "text": "la resistenza della bobina si annulla",
+     "why": "La resistenza resta quella del filo."
+    },
+    {
+     "text": "l'interruttore si scalda per attrito",
+     "why": "La scintilla è una scarica nell'aria."
+    }
+   ]
+  },
+  {
+   "id": "ag-p34-impe",
+   "topic": "bobina e condensatore in alternata",
+   "concepts": [
+    "corrente alternata e impedenza"
+   ],
+   "difficulty": "media",
+   "seconds": 75,
+   "vars": [
+    {
+     "name": "f",
+     "from": 50,
+     "to": 1000,
+     "step": 50
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un condensatore è collegato a un generatore alternato da \\({{f}}\\ \\mathrm{Hz}\\). Aumentando la frequenza, a tensione uguale, la corrente:",
+   "explanation": "La reattanza del condensatore è \\(1/(2\\pi fC)\\) e diminuisce al crescere della frequenza: passa più corrente. In una bobina, con reattanza \\(2\\pi fL\\), accade il contrario.",
+   "choices": [
+    {
+     "text": "aumenta",
+     "correct": true
+    },
+    {
+     "text": "diminuisce",
+     "why": "Diminuisce in una bobina, la cui reattanza cresce con la frequenza."
+    },
+    {
+     "text": "resta uguale",
+     "why": "Resta uguale in una resistenza."
+    },
+    {
+     "text": "si annulla, perché il condensatore è un circuito aperto",
+     "why": "È un circuito aperto soltanto in corrente continua."
+    },
+    {
+     "text": "diventa continua",
+     "why": "Il generatore resta alternato."
+    }
+   ]
   }
  ]
 }

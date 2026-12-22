@@ -947,6 +947,120 @@
      "why": "Quello è il numero di intervalli di dieci gradi."
     }
    ]
+  },
+  {
+   "id": "ag-c18-cata",
+   "topic": "che cosa cambia un catalizzatore",
+   "concepts": [
+    "catalizzatori",
+    "barriera di energia"
+   ],
+   "difficulty": "base",
+   "seconds": 60,
+   "vars": [
+    {
+     "name": "e",
+     "from": 40,
+     "to": 200,
+     "step": 5
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Nel profilo del disegno la cima sta \\({{e}}\\ \\mathrm{kJ/mol}\\) sopra i reagenti. Che cosa cambia aggiungendo un catalizzatore?",
+   "explanation": "Il catalizzatore offre un percorso con una barriera più bassa: accelera la reazione diretta e quella inversa. Reagenti e prodotti restano alle stesse energie, e l'equilibrio è lo stesso.",
+   "figura": {
+    "w": 320,
+    "h": 200,
+    "alt": "Profilo di energia di una reazione: reagenti, una cima e prodotti più in basso dei reagenti.",
+    "items": [
+     {
+      "t": "axes",
+      "o": [
+       40,
+       165
+      ],
+      "x": [
+       255,
+       "avanzamento"
+      ],
+      "y": [
+       145,
+       "energia"
+      ],
+      "sx": 1,
+      "sy": 1,
+      "xt": [],
+      "yt": []
+     },
+     {
+      "t": "curva",
+      "o": [
+       40,
+       165
+      ],
+      "sx": 1,
+      "sy": 1,
+      "f": "60-38/(1+exp(-(u-135)/9))+62*exp(-(u-105)*(u-105)/900)",
+      "da": 0,
+      "a": 240,
+      "c": "force2",
+      "n": 110
+     },
+     {
+      "t": "text",
+      "p": [
+       66,
+       92
+      ],
+      "s": "reagenti",
+      "size": 13
+     },
+     {
+      "t": "text",
+      "p": [
+       236,
+       130
+      ],
+      "s": "prodotti",
+      "size": 13
+     },
+     {
+      "t": "arrow",
+      "p": [
+       145,
+       105,
+       145,
+       52
+      ],
+      "s": "",
+      "c": "force"
+     }
+    ]
+   },
+   "choices": [
+    {
+     "text": "si abbassa la cima, mentre reagenti e prodotti restano dove sono",
+     "correct": true
+    },
+    {
+     "text": "si abbassano i prodotti",
+     "why": "L'energia dei prodotti è indipendente dal percorso."
+    },
+    {
+     "text": "si alzano i reagenti",
+     "why": "L'energia dei reagenti è indipendente dal percorso."
+    },
+    {
+     "text": "si abbassa la cima e l'equilibrio si sposta verso i prodotti",
+     "why": "Le due reazioni accelerano nella stessa misura."
+    },
+    {
+     "text": "la reazione libera più calore",
+     "why": "Il calore dipende dalla differenza fra reagenti e prodotti."
+    }
+   ]
   }
  ]
 }
