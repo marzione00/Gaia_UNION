@@ -58,24 +58,24 @@ Iacopo asks whether on this planet, with a gravity {{gRel|2}} times that of the 
 
 ## What remains {#bilancio}
 
-What remains
+A physical threshold, at which a yes-or-no answer changes only once, is found with bisection like a root: every trial halves the interval, and after $n$ trials from an interval of length $L$ the error is at most $L/2^{n+1}$. When the answers near the threshold become uncertain, like signs calculated with few digits, going on halving does not improve the result. The useful precision is decided by the variability of the data and by the measuring instruments, even before the number of steps that could be made. The Velton sand has an angle of repose of about $33.5°$, and the road will be designed with slopes below $30°$.
 
 ## Check questions {#controllo}
 
-::: esercizio A physical threshold, at which a yes-or-no answer changes only once, is found with bisection like a root: every trial halves the interval, and after #1 trials from an interval of length #2 the error is at most #3. When the answers near the threshold become uncertain, like signs calculated with few digits, going on halving does not improve the result. The useful precision is decided by the variability of the data and by the measuring instruments, even before the number of steps that could be made. The Velton sand has an angle of repose of about #4, and the road will be designed with slopes below #5. [medio]
-Check questions
+::: esercizio Trials for a quarter of a degree [medio]
+How many trials are needed, starting from $[20°;45°]$, to have an error of the midpoint not greater than $0.25°$?
 >>> soluzione
-Trials for a quarter of a degree
+$25/2^{n+1}\le0.25$, that is, $2^{n+1}\ge100$: $n+1=7$, $n=6$ trials.
 :::
 
-::: esercizio How many trials are needed, starting from #1, to have an error of the midpoint not greater than #2? [medio]
-$[20°;40°]$, that is, $30°$: $35°$, $32.5°$ trials.
+::: esercizio Another sand [medio]
+For a finer sand, the first three trials from $[20°;40°]$ give: at $30°$ still, at $35°$ slides, at $32.5°$ still. What is the interval kept and the error of its midpoint?
 >>> soluzione
-Another sand
+$[32.5°;35°]$, $2.5°$ long. Midpoint $33.75°$, error at most $1.25°$.
 :::
 
-::: esercizio For a finer sand, the first three trials from #1 give: at #2 still, at #3 slides, at #4 still. What is the interval kept and the error of its midpoint? [medio]
-#1, #2 long. Midpoint #3, error at most #4.
+::: esercizio A wrong answer [medio]
+In the laboratory table, if at trial 3 the sand had by chance stayed still, which interval would have been kept? What would have happened to the later trials?
 >>> soluzione
-A wrong answer
+$[35.6°;38.75°]$, which does not contain the threshold. All the later trials would have given “slides”, and the interval would have narrowed towards $35.6°$, without ever including the true value, $33.5°$ or so.
 :::
