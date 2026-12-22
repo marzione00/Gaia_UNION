@@ -23,14 +23,17 @@ export const TITOLI = new Set(['title', 'titolo', 'label', 'name', 'area', 'unit
  * concetti delle banche sono anche le chiavi della padronanza nel diario, comune alle due edizioni. */
 export const INTERNI = new Set(['id', 'unit', 'discipline', 'disciplina', 'sezioni', 'concepts', 'file', 'kind', 'type', 'tipo', 'livello', 'category', 'impronta']);
 export const testo = o => /[a-zà-ÿ]{3,} [a-zà-ÿ]{2,}/i.test(o) && !/^(https?:|assets\/|content\/)/.test(o);
+/** Un valore senza parole prende da solo la scrittura inglese: punto decimale, virgola ogni tre cifre. Le formule
+ * delle banche e quelle in LaTeX restano com'erano. */
+export const numeri = o => o.replace(/(?<=\d),(?=\d)/g, '.').replace(/(?<=\d) (?=\d{3}(?!\d))/g, ',');
 export function traduciValori(o, dizio, com = {}, conto = { si: 0, no: 0 }, chiave = '') {
     if (Array.isArray(o)) return o.map(v => traduciValori(v, dizio, com, conto, chiave));
     if (o && typeof o === 'object') return Object.fromEntries(Object.entries(o).map(([k, v]) => [k, traduciValori(v, dizio, com, conto, k)]));
     if (typeof o !== 'string' || INTERNI.has(chiave)) return o;
     const d = o in dizio ? dizio : TITOLI.has(chiave) && o in com ? com : null;
     if (d) { conto.si++; return d[o] ?? o; }
-    if (testo(o)) conto.no++;
-    return o;
+    if (testo(o)) { conto.no++; return o; }
+    return /[a-zà-ÿ]{4,}|^(https?:|assets\/|content\/)|[\\*]|(pow|max|min|abs|exp)\(/i.test(o) ? o : numeri(o);
 }
 /** Un'unità, una lezione, una banca: tradotta quando i suoi testi lo sono tutti, altrimenti porta il segno. */
 function voce(o, dizio, com, conto) { const c = { si: 0, no: 0 }, t = traduciValori(o, dizio, com, c); conto.si += c.si; conto.no += c.no; return c.no ? { ...t, italiano: true } : t; }
