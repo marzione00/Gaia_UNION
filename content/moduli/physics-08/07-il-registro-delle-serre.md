@@ -11,7 +11,7 @@ fonti: Libro della galassia, capitolo «Lavoro ed energia», paragrafo «Potenza
 ---
 ## Il registro {#registro}
 
-Le serre a nord della colonia, due capannoni trasparenti collegati ai moduli da un corridoio pressurizzato, sono il carico elettrico più grande dopo il riscaldamento delle abitazioni. Il loro quadro elettrico registra ogni ora la potenza media assorbita, e Oksana Hrytsenko consulta il registro ogni settimana. Il giorno scelto per il modulo contiene un evento particolare: dalle tredici alle sedici la stella è stata nascosta da un'eclissi, e le serre, private della poca luce naturale che le scaldava, hanno chiesto più energia.
+Le serre a nord della colonia, due capannoni trasparenti collegati ai moduli da un corridoio pressurizzato, sono il carico elettrico più grande, davanti al riscaldamento delle abitazioni. Il loro quadro elettrico registra ogni ora la potenza media assorbita, e Oksana Hrytsenko consulta il registro ogni settimana. Il giorno scelto per il modulo contiene un evento particolare: dalle tredici alle sedici la stella è stata nascosta da un'eclissi, e le serre, private della poca luce naturale che le scaldava, hanno chiesto più energia.
 
 La tabella riporta, per ogni ora, la potenza media assorbita, in kilowatt. Le lampade si accendono alle sei e si spengono alle venti; il resto della potenza va al riscaldamento e ai ventilatori.
 

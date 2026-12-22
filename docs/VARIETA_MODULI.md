@@ -6,12 +6,12 @@ Il programma dei moduli chiede venti moduli per pianeta scritti per quel pianeta
 
 ## Quanto è grande il programma
 
-I 125 pianeti con moduli portano 2365 moduli e 2.867.944 parole, di cui 426.922 nell'autovalutazione (15%), con 8539 esercizi e domande di controllo, 19.004 sezioni e 102.890 minuti di lavoro dichiarati. Le 30 aree della galassia hanno tutte almeno un pianeta con moduli.
+I 125 pianeti con moduli portano 2365 moduli e 2.867.949 parole, di cui 426.922 nell'autovalutazione (15%), con 8539 esercizi e domande di controllo, 19.004 sezioni e 102.890 minuti di lavoro dichiarati. Le 30 aree della galassia hanno tutte almeno un pianeta con moduli.
 
 | Disciplina | Pianeti | Moduli | Parole | Autovalutazione | Esercizi | Concetti distinti |
 |---|---:|---:|---:|---:|---:|---:|
 | Matematica | 25 | 450 | 559.260 | 14% | 1702 | 466 |
-| Fisica | 40 | 720 | 895.183 | 14% | 2658 | 597 |
+| Fisica | 40 | 720 | 895.188 | 14% | 2658 | 597 |
 | Chimica | 25 | 497 | 570.572 | 15% | 1639 | 437 |
 | Biologia | 35 | 698 | 842.929 | 17% | 2540 | 711 |
 
@@ -76,7 +76,7 @@ Parole del modulo più corto e del più lungo nell'ultima colonna.
 | 30. Traiettorie e lanci | Fisica | 18 | 16 | 22.014 | 13% | 56 | 18 | 17 | 623 / 1631 |
 | 31. Forze e leggi di Newton | Fisica | 18 | 16 | 22.322 | 15% | 55 | 19 | 17 | 967 / 1894 |
 | 32. Attrito e vincoli | Fisica | 18 | 16 | 22.234 | 14% | 53 | 19 | 17 | 806 / 2085 |
-| 33. Lavoro ed energia | Fisica | 18 | 16 | 22.213 | 14% | 56 | 17 | 17 | 761 / 1840 |
+| 33. Lavoro ed energia | Fisica | 18 | 16 | 22.218 | 14% | 56 | 17 | 17 | 761 / 1840 |
 | 34. Quantità di moto e urti | Fisica | 18 | 16 | 22.192 | 14% | 56 | 18 | 17 | 821 / 1925 |
 | 35. Rotazione e momento d’inerzia | Fisica | 18 | 16 | 22.304 | 14% | 65 | 16 | 17 | 824 / 2015 |
 | 36. Momenti, leve ed equilibrio | Fisica | 18 | 16 | 22.321 | 13% | 57 | 16 | 17 | 974 / 1795 |

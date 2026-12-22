@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.867.944 parole, di cui 426.922 negli esercizi e nelle domande di autovalutazione (15%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.867.949 parole, di cui 426.922 negli esercizi e nelle domande di autovalutazione (15%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -98,7 +98,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 30. Traiettorie e lanci | 18 | 16 | 6 | 22.014 | 13% | 56 | 705 |
 | 31. Forze e leggi di Newton | 18 | 16 | 6 | 22.322 | 15% | 55 | 700 |
 | 32. Attrito e vincoli | 18 | 16 | 6 | 22.234 | 14% | 53 | 745 |
-| 33. Lavoro ed energia | 18 | 16 | 6 | 22.213 | 14% | 56 | 745 |
+| 33. Lavoro ed energia | 18 | 16 | 6 | 22.218 | 14% | 56 | 745 |
 | 34. Quantità di moto e urti | 18 | 16 | 6 | 22.192 | 14% | 56 | 740 |
 | 35. Rotazione e momento d’inerzia | 18 | 16 | 6 | 22.304 | 14% | 65 | 785 |
 | 36. Momenti, leve ed equilibrio | 18 | 16 | 6 | 22.321 | 13% | 57 | 770 |
@@ -2740,19 +2740,19 @@ Concetti: lavoro di una forza costante; lavoro come prodotto scalare; lavoro di 
 | N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
 |---:|---|---|---|---:|---:|---:|---|
 | 01 | Il lavoro di una forza | Capitolo di campo | Base | 50 | 1840 | 153 | Appulsus Necato |
-| 02 | Energia in moto ed energia in attesa | Capitolo di campo | Applica | 55 | 1748 | 165 | Fodina Marto |
-| 03 | Potenza, perdite e paesaggi di energia | Capitolo di campo | Approfondisci | 55 | 1752 | 183 | Observatorium Pamar |
+| 02 | Energia in moto ed energia in attesa | Capitolo di campo | Applica | 55 | 1746 | 165 | Fodina Marto |
+| 03 | Potenza, perdite e paesaggi di energia | Capitolo di campo | Approfondisci | 55 | 1755 | 183 | Observatorium Pamar |
 | 04 | I chilowattora di una giornata | Stima di Fermi | Applica | 35 | 1032 | 105 | Statio tempestatum Oraca |
 | 05 | Il lavoro del peso e il percorso | Dimostrazione | Approfondisci | 40 | 1325 | 222 | Scopuli Miza |
-| 06 | La rampa del magazzino | Esperimento sul campo | Applica | 45 | 1138 | 120 | Excubitorium Lomar |
+| 06 | La rampa del magazzino | Esperimento sul campo | Applica | 45 | 1137 | 120 | Excubitorium Lomar |
 | 07 | Il registro delle serre | Lettura di dati | Applica | 35 | 1055 | 122 | Domus vitreae Nese |
 | 08 | Il doppio della velocità | Errore del colono | Base | 25 | 1042 | 90 | Naufragium Elora |
 | 09 | Chi fa più lavoro? | Dialogo | Applica | 30 | 1121 | 129 | Pharus Seto |
-| 10 | Fin dove valgono le formule dell'energia | Modello e limiti | Approfondisci | 40 | 1143 | 78 | Bolis Vari |
+| 10 | Fin dove valgono le formule dell'energia | Modello e limiti | Approfondisci | 40 | 1145 | 78 | Bolis Vari |
 | 11 | Come nacque l'energia | Storia di una scoperta | Base | 30 | 1201 | 151 | Cippus Silrin |
 | 12 | Il contatore di energia | Biografia di uno strumento | Applica | 30 | 1150 | 104 | Terebra Velfen |
-| 13 | Il geyser freddo | Cronaca della colonia | Applica | 35 | 1217 | 131 | Aranei Daqua |
-| 14 | Un accumulo per l'eclissi | Caso della colonia | Applica | 45 | 1227 | 155 | Fodina Lone |
+| 13 | Il geyser freddo | Cronaca della colonia | Applica | 35 | 1218 | 131 | Aranei Daqua |
+| 14 | Un accumulo per l'eclissi | Caso della colonia | Applica | 45 | 1229 | 155 | Fodina Lone |
 | 15 | Il corpo come macchina | Ponte fra discipline | Approfondisci | 40 | 1201 | 122 | Saxum Fenos |
 | 16 | I consumi nascosti | Scienza e società | Approfondisci | 40 | 1225 | 193 | Excubitorium Verne |
 | 17 | L'energia come un conto | Analogia guidata | Base | 25 | 1035 | 151 | base delle stazioni |

@@ -39,7 +39,7 @@ La colonia ospita duecento persone in quaranta moduli abitativi sigillati, ha un
 
 **Miniera.** L'argano, come mostra il capitolo sulla potenza, consuma circa 11 kWh al giorno. Le altre macchine della miniera sono escluse dalla stima.
 
-**Acqua.** Ogni persona usa circa trenta litri d'acqua al giorno, ricavati fondendo ghiaccio del ghiacciaio. Fondere un chilogrammo di ghiaccio, riscaldandolo prima da {{Tc|0}} a zero gradi, richiede circa un decimo di chilowattora, compreso il rendimento del fusore. Per duecento persone servono circa {{ww|0}} kWh.
+**Acqua.** Ogni persona usa circa trenta litri d'acqua al giorno, ricavati fondendo ghiaccio del ghiacciaio. Fondere un chilogrammo di ghiaccio, riscaldandolo prima da {{Tc|0}} a zero gradi, richiede circa 0,12 chilowattora, con un fusore elettrico ben isolato. Per duecento persone servono circa {{ww|0}} kWh.
 
 **Servizi.** Ventilazione, riciclo dell'aria, illuminazione, cucine, calcolatori e laboratori: circa trecento watt per persona, in media, giorno e notte, cioè circa {{ss|0}} kWh.
 
@@ -53,7 +53,7 @@ Un modo di rendere concreto il numero è tradurlo in lavoro meccanico. Con l'ene
 
 ## Quanti pannelli servono {#pannelli}
 
-La luce della stella, sopra l'atmosfera, arriva con un'intensità di circa {{sf|0}} watt per metro quadrato. I pannelli solari della colonia convertono in elettricità circa il 22 per cento della luce che li colpisce. Fra il giorno e la notte, l'inclinazione della luce, le nubi di brina e le eclissi, un pannello riceve in media circa un quarto della luce che riceverebbe se fosse sempre esposto perpendicolarmente al sole. Ogni metro quadrato di pannello produce quindi, in media, circa {{pp|0}} watt. Per una potenza media di {{pm|0}} kW servono circa {{ap|0}} metri quadrati di pannelli, senza contare le perdite degli accumulatori che coprono le notti e le eclissi.
+La luce della stella, sopra l'atmosfera, arriva con un'intensità di circa {{sf|0}} watt per metro quadrato. I pannelli solari della colonia convertono in elettricità circa il 22 per cento della luce che li colpisce. Fra il giorno e la notte, l'inclinazione della luce, le nubi di brina e le eclissi, un pannello riceve in media circa un quarto della luce che riceverebbe se fosse sempre rivolto verso la stella. Ogni metro quadrato di pannello produce quindi, in media, circa {{pp|0}} watt. Per una potenza media di {{pm|0}} kW servono circa {{ap|0}} metri quadrati di pannelli, senza contare le perdite degli accumulatori che coprono le notti e le eclissi.
 
 La superficie è grande, e spiega una scelta della colonia che a prima vista sorprende: la centrale affianca ai pannelli un piccolo reattore a fissione, che fornisce di notte la potenza di base. Il bilancio dell'energia, anche così approssimato, aiuta a capire scelte che altrimenti sembrerebbero arbitrarie.
 
