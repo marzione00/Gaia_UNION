@@ -64,7 +64,7 @@ Ravi confronta le sue misure con la formula. Per ogni foro cronometra dieci osci
 
 | distanza dal centro (cm) | periodo previsto (s) | periodo misurato (s) |
 |---:|---:|---:|
-| 10 | {{t2|2}} | 1,97 |
+| 10 | {{t2|2}} | 1,98 |
 | 20 | {{q2|2}} | 1,60 |
 | 25 | {{t4|2}} | 1,56 |
 | 30 | {{q3|2}} | 1,55 |

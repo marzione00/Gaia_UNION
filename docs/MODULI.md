@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.867.965 parole, di cui 426.922 negli esercizi e nelle domande di autovalutazione (15%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.867.974 parole, di cui 426.922 negli esercizi e nelle domande di autovalutazione (15%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -100,7 +100,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 32. Attrito e vincoli | 18 | 16 | 6 | 22.234 | 14% | 53 | 745 |
 | 33. Lavoro ed energia | 18 | 16 | 6 | 22.218 | 14% | 56 | 745 |
 | 34. Quantità di moto e urti | 18 | 16 | 6 | 22.208 | 14% | 56 | 740 |
-| 35. Rotazione e momento d’inerzia | 18 | 16 | 6 | 22.304 | 14% | 65 | 785 |
+| 35. Rotazione e momento d’inerzia | 18 | 16 | 6 | 22.313 | 14% | 65 | 785 |
 | 36. Momenti, leve ed equilibrio | 18 | 16 | 6 | 22.321 | 13% | 57 | 770 |
 | 37. Gravitazione | 18 | 16 | 6 | 22.327 | 14% | 67 | 785 |
 | 38. Orbite circolari | 18 | 16 | 6 | 22.376 | 15% | 65 | 765 |
@@ -2794,15 +2794,15 @@ Concetti: posizione e velocità angolare; accelerazione angolare; relazione fra 
 | N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
 |---:|---|---|---|---:|---:|---:|---|
 | 01 | Girare | Capitolo di campo | Base | 50 | 1609 | 134 | Portus Marnene |
-| 02 | Il momento d'inerzia | Capitolo di campo | Applica | 55 | 1804 | 160 | Fodina Verca |
+| 02 | Il momento d'inerzia | Capitolo di campo | Applica | 55 | 1806 | 160 | Fodina Verca |
 | 03 | Il momento angolare | Capitolo di campo | Approfondisci | 60 | 2015 | 143 | Observatorium Oramo |
 | 04 | Un dizionario per la rotazione | Analogia guidata | Base | 35 | 1208 | 162 | Pharus Aris |
 | 05 | La gara nel cratere | Esperimento sul campo | Applica | 45 | 1197 | 138 | Crater Corter |
-| 06 | L'energia di un pianeta che gira | Stima di Fermi | Applica | 35 | 1088 | 156 | Statio tempestatum Vaar |
+| 06 | L'energia di un pianeta che gira | Stima di Fermi | Applica | 35 | 1090 | 156 | Statio tempestatum Vaar |
 | 07 | Il teorema degli assi paralleli | Dimostrazione | Approfondisci | 40 | 1125 | 132 | Monolithus Fengi |
 | 08 | Il volano che scoppiò | Errore del colono | Base | 30 | 1056 | 107 | Naufragium Para |
-| 09 | Il pendolo nella grotta | Storia di una scoperta | Base | 35 | 1246 | 100 | Spelunca Quaal |
-| 10 | Il giroscopio | Biografia di uno strumento | Applica | 40 | 1153 | 153 | Terebra Alfen |
+| 09 | Il pendolo nella grotta | Storia di una scoperta | Base | 35 | 1248 | 100 | Spelunca Quaal |
+| 10 | Il giroscopio | Biografia di uno strumento | Applica | 40 | 1156 | 153 | Terebra Alfen |
 | 11 | Trottole sul ghiaccio | Dialogo | Applica | 30 | 1047 | 107 | Excubitorium Cadu |
 | 12 | Il registro della turbina | Lettura di dati | Applica | 40 | 1147 | 156 | Domus vitreae Moto |
 | 13 | Un volano per l'avamposto | Caso della colonia | Applica | 45 | 1288 | 129 | Excubitorium Duca |

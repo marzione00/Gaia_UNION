@@ -92,7 +92,7 @@ Per una trottola che gira in fretta, la velocità angolare di precessione vale
 
 $$ \Omega \simeq \frac{m g d}{I \omega} , $$
 
-dove $m$ è la massa, $d$ la distanza fra perno e centro di massa, $I$ il momento d'inerzia attorno all'asse e $\omega$ la velocità angolare di rotazione propria. La trottola di Ravi ha 150 grammi di massa, ha il corpo a forma di disco, di 3,5 centimetri di raggio,, e gira a 120 radianti al secondo, poco più di diciannove giri al secondo. Il suo momento d'inerzia vale circa {{it|2}} centomillesimi di kg·m², il momento angolare circa {{lt|2}} millesimi di kg·m²/s, e l'asse precede a circa {{om|1}} rad/s, compiendo un giro in circa {{pt|2}} s.
+dove $m$ è la massa, $d$ la distanza fra perno e centro di massa, $I$ il momento d'inerzia attorno all'asse e $\omega$ la velocità angolare di rotazione propria. La trottola di Ravi ha 150 grammi di massa e il corpo a forma di disco, di 3,5 centimetri di raggio, e gira a 120 radianti al secondo, poco più di diciannove giri al secondo. Il suo momento d'inerzia vale circa {{it|2}} centomillesimi di kg·m², il momento angolare circa {{lt|2}} millesimi di kg·m²/s, e l'asse precede a circa {{om|1}} rad/s, compiendo un giro in circa {{pt|2}} s.
 
 La formula contiene una previsione che Ravi verifica con il cronometro: quando l'attrito sul perno dimezza la velocità di rotazione, la precessione raddoppia, fino a circa {{o2|1}} rad/s. La trottola che rallenta precede sempre più in fretta e oscilla sempre di più, finché l'approssimazione smette di valere e la trottola cade. Il momento angolare spiega dunque ciò che si vede: la trottola in rotazione cade comunque, ma la sua caduta si trasforma in una rotazione dell'asse.
 

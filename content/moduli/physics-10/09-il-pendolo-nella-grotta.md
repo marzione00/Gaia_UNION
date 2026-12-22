@@ -26,7 +26,7 @@ Léon Foucault, fisico parigino che fino ad allora si era occupato di fotografia
 
 ## Perché il piano gira {#perche}
 
-Un pendolo appeso a un sostegno che gli permette di oscillare in qualsiasi direzione mantiene il proprio piano di oscillazione fisso rispetto alle stelle, perché nessuna forza orizzontale lo spinge a cambiarlo: il peso e la tensione del filo stanno entrambi in quel piano. Se il pendolo fosse al polo nord, il pianeta girerebbe sotto di lui, e chi sta sul pavimento vedrebbe il piano ruotare di un giro completo in un giorno siderale, molto vicino al giorno solare.
+Un pendolo appeso a un sostegno che gli permette di oscillare in qualsiasi direzione è libero da forze che ne girino il piano di oscillazione: il peso e la tensione del filo stanno entrambi in quel piano. Se il pendolo fosse al polo nord, il piano resterebbe fisso rispetto alle stelle, il pianeta girerebbe sotto di lui, e chi sta sul pavimento vedrebbe il piano ruotare di un giro completo in un giorno siderale, molto vicino al giorno solare.
 
 Lontano dal polo l'effetto si riduce. Conta soltanto la componente della rotazione del pianeta lungo la verticale del luogo, che vale la velocità angolare di rotazione per il seno della latitudine. All'equatore la verticale è perpendicolare all'asse del pianeta, e il piano del pendolo resta fermo. A Parigi, a quasi 49 gradi di latitudine, il seno vale circa 0,75, e il giro completo richiede circa trentadue ore, come Foucault osservò.
 
@@ -38,7 +38,7 @@ Ravi segna sul pavimento di sabbia, ogni ora, la direzione del piano di oscillaz
 
 ## Due modi di guardare {#guardare}
 
-Amani chiede a Ravi chi faccia girare il piano del pendolo, se nessuna forza lo spinge. Ravi risponde che dipende da chi guarda. Per un osservatore che guarda il pendolo dalle stelle, il piano resta fermo e il pianeta gira sotto di lui: nessuna forza serve a spiegare il fenomeno. Per chi sta sul pavimento della grotta, che ruota insieme al pianeta, il piano gira, e per descriverlo bisogna introdurre la forza di Coriolis, una forza apparente che compare nei sistemi di riferimento in rotazione e che devia lateralmente i corpi in moto. La stessa forza fa girare i venti attorno ai centri di bassa pressione in versi opposti nei due emisferi, e su un pianeta che ruota in fretta come questo ha un effetto più marcato che sulla Terra.
+Amani chiede a Ravi chi faccia girare il piano del pendolo, se nessuna forza lo spinge. Ravi risponde che dipende da chi guarda. Per un osservatore che guarda dalle stelle un pendolo al polo, il piano resta fermo e il pianeta gira sotto di lui: nessuna forza serve a spiegare il fenomeno. Per chi sta sul pavimento della grotta, che ruota insieme al pianeta, il piano gira, e per descriverlo bisogna introdurre la forza di Coriolis, una forza apparente che compare nei sistemi di riferimento in rotazione e che devia lateralmente i corpi in moto. La stessa forza fa girare i venti attorno ai centri di bassa pressione in versi opposti nei due emisferi, e su un pianeta che ruota in fretta come questo ha un effetto più marcato che sulla Terra.
 
 Le due descrizioni danno gli stessi numeri. La prima è più semplice da capire, la seconda più comoda per chi vive sul pianeta e misura tutto rispetto al suolo. Il pendolo della grotta è il modo più diretto per sentire che il suolo, a rigore, è un sistema di riferimento in rotazione.
 

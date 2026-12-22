@@ -45,7 +45,7 @@ Il momento angolare vale $I\omega$, circa {{lp|1}} × 10³³ kg·m²/s. Per la T
 
 ## I confronti {#confronti}
 
-Il numero è difficile da immaginare, e Henrik lo confronta con due grandezze più familiari. La prima è il rotore di una turbina della centrale: tre pale lunghe cinquanta metri, di circa dodici tonnellate ciascuna, che girano a quindici giri al minuto. Trattando ogni pala come un'asta omogenea che ruota attorno a un estremo, con momento d'inerzia $\tfrac13 m L^2$, il rotore ha un momento d'inerzia di circa {{it|1}} × 10⁷ kg·m² e un'energia di rotazione di circa {{kt|0}} MJ, cioè circa {{kh|0}} kWh. È la stima di un valore massimo, perché le pale vere hanno la massa concentrata verso il mozzo, dove sono più spesse.
+Il numero è difficile da immaginare, e Henrik lo confronta con due grandezze più familiari. La prima è il rotore di una delle grandi turbine della centrale: tre pale lunghe cinquanta metri, di circa dodici tonnellate ciascuna, che girano a quindici giri al minuto. Trattando ogni pala come un'asta omogenea che ruota attorno a un estremo, con momento d'inerzia $\tfrac13 m L^2$, il rotore ha un momento d'inerzia di circa {{it|1}} × 10⁷ kg·m² e un'energia di rotazione di circa {{kt|0}} MJ, cioè circa {{kh|0}} kWh. È la stima di un valore massimo, perché le pale vere hanno la massa concentrata verso il mozzo, dove sono più spesse.
 
 La seconda grandezza è l'energia che l'umanità consuma. Nel 2025, secondo la rassegna statistica dell'Energy Institute, il consumo mondiale di energia primaria ha superato per la prima volta i seicento exajoule, $6 \times 10^{20}$ J. L'energia di rotazione del pianeta basterebbe per circa {{ra|0}} milioni di anni di quel consumo.
 
