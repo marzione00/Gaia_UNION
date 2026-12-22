@@ -43,7 +43,7 @@ La risposta alla domanda di Ilde è dunque sì, con una condizione: per $n+1$ pu
 
 Graziella sottolinea l'ipotesi $Q(a)\neq0$: è ciò che garantisce che $m$ sia la molteplicità esatta. Se fosse $Q(a)=0$, il fattore $x-a$ comparirebbe più volte di quanto dichiarato, e la parità andrebbe contata sul numero vero.
 
-## Un'applicazione: costruire dai zeri {#lagrange}
+## Un'applicazione: costruire dagli zeri {#lagrange}
 
 Ilde chiede come gli astronomi della spedizione trovassero il polinomio per le loro misure. Graziella mostra il metodo per tre punti, che usa proprio gli zeri. Per i punti $(0;1)$, $(1;4)$ e $(2;9)$ si cercano tre polinomi di secondo grado, ciascuno uguale a 1 in uno dei tre punti e a 0 negli altri due. Il primo deve annullarsi in 1 e in 2, quindi è un multiplo di $(x-1)(x-2)$; la costante si sceglie perché valga 1 in 0: $L_0(x)=\tfrac{(x-1)(x-2)}{2}$. Allo stesso modo $L_1(x)=-x(x-2)$ e $L_2(x)=\tfrac{x(x-1)}{2}$. Il polinomio cercato è $1\cdot L_0+4\cdot L_1+9\cdot L_2$, che sviluppato dà $x^2+2x+1=(x+1)^2$. Per il principio di identità è l'unico di grado al più due per quei tre punti. Il metodo porta il nome di Joseph-Louis Lagrange, e funziona per qualunque numero di punti: ogni polinomio della base è costruito dai suoi zeri.
 

@@ -43442,8 +43442,8 @@
      "Alcuni moduli raccontano la storia della logica, da Aristotele a Boole e Shannon, e quella del metro; altri discutono un incidente, un errore di ragionamento, le scorte d'inverno e un masso in bilico che testimonia l'assenza di grandi terremoti. Quindici problemi su tre livelli, nell'ultimo modulo, mettono alla prova l'intero percorso."
     ]
    },
-   "parole": 22145,
-   "autovalutazione": 3279,
+   "parole": 22148,
+   "autovalutazione": 3282,
    "moduli": [
     {
      "id": "m01",
@@ -43677,8 +43677,8 @@
      "tipo": "errore",
      "livello": "base",
      "minuti": 30,
-     "parole": 1196,
-     "autovalutazione": 146,
+     "parole": 1199,
+     "autovalutazione": 149,
      "esercizi": 3,
      "sezioni": [
       "registro",

@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.867.683 parole, di cui 426.893 negli esercizi e nelle domande di autovalutazione (15%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.867.686 parole, di cui 426.896 negli esercizi e nelle domande di autovalutazione (15%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -68,7 +68,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 75. Polimeri e materiali | 20 | 18 | 6 | 22.346 | 18% | 86 | 900 |
 | 12. Dagli zeri alla struttura di un polinomio | 18 | 16 | 6 | 22.153 | 12% | 81 | 705 |
 | 13. Esistenza, unicità e approssimazione | 18 | 16 | 6 | 22.131 | 13% | 66 | 705 |
-| 1. Linguaggio e ragionamento matematico | 18 | 16 | 6 | 22.145 | 15% | 59 | 660 |
+| 1. Linguaggio e ragionamento matematico | 18 | 16 | 6 | 22.148 | 15% | 59 | 660 |
 | 2. Algebra | 18 | 16 | 6 | 22.139 | 15% | 62 | 665 |
 | 3. Radicali | 18 | 16 | 6 | 22.158 | 17% | 65 | 660 |
 | 4. Equazioni e sistemi | 18 | 16 | 6 | 22.154 | 15% | 65 | 675 |
@@ -1936,7 +1936,7 @@ Concetti: insiemi numerici; frazioni e operazioni; ordine delle operazioni; insi
 | 05 | Due sensori su tre | Laboratorio rapido | Applica | 30 | 1089 | 166 | Excubitorium Mosol |
 | 06 | Quanta acqua nei penitenti | Stima di Fermi | Applica | 30 | 1449 | 215 | Paenitentes Zaza |
 | 07 | Tre dimostrazioni sotto la cupola | Dimostrazione | Approfondisci | 40 | 1203 | 147 | Observatorium Tenmo |
-| 08 | Il registro delle serre chiuse | Errore del colono | Base | 30 | 1196 | 146 | Domus vitreae Vadu |
+| 08 | Il registro delle serre chiuse | Errore del colono | Base | 30 | 1199 | 149 | Domus vitreae Vadu |
 | 09 | Dal sillogismo al relè | Storia di una scoperta | Base | 30 | 1183 | 86 | Castrum primae expeditionis |
 | 10 | La vita del metro | Biografia di uno strumento | Applica | 30 | 1263 | 154 | Pharus Cava |
 | 11 | Che cosa dice il rapporto | Dialogo | Approfondisci | 30 | 1211 | 140 | Naufragium Semo |
