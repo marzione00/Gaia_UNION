@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.867.797 parole, di cui 426.915 negli esercizi e nelle domande di autovalutazione (15%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.867.796 parole, di cui 426.915 negli esercizi e nelle domande di autovalutazione (15%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -87,7 +87,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 19. Geometrie, trasformazioni e simmetrie | 18 | 16 | 6 | 22.165 | 14% | 69 | 785 |
 | 20. Probabilità, informazione e fenomeni collettivi | 18 | 16 | 6 | 22.165 | 14% | 68 | 790 |
 | 21. Iterazioni, stabilità e precisione numerica | 18 | 16 | 6 | 22.249 | 13% | 76 | 790 |
-| 22. Onde, frequenze e ricostruzione | 18 | 16 | 6 | 22.120 | 14% | 68 | 790 |
+| 22. Onde, frequenze e ricostruzione | 18 | 16 | 6 | 22.119 | 14% | 68 | 790 |
 | 23. Reti, conservazione e strategie | 18 | 16 | 6 | 26.068 | 17% | 68 | 795 |
 | 24. Scala, energia, equilibrio e trasformazioni | 18 | 16 | 6 | 22.444 | 17% | 68 | 795 |
 | 25. Oscillazioni, molecole e quantizzazione | 18 | 16 | 6 | 22.316 | 15% | 66 | 735 |
@@ -2447,7 +2447,7 @@ Concetti: radici dell'unità e ortogonalità; trasformata discreta di Fourier; r
 | 03 | I raggi X sui cristalli di Lervel | Capitolo di campo | Approfondisci | 55 | 1518 | 156 | Crystalli Lervel |
 | 04 | Il ricevitore del faro Isver | Analogia guidata | Base | 35 | 1152 | 134 | Pharus Isver |
 | 05 | Il vaglio vibrante della miniera Tenmar | Laboratorio rapido | Applica | 45 | 1152 | 117 | Fodina Tenmar |
-| 06 | Il calore nel fondo del cratere Ossa | Stima di Fermi | Applica | 40 | 1142 | 104 | Crater Ossa |
+| 06 | Il calore nel fondo del cratere Ossa | Stima di Fermi | Applica | 40 | 1141 | 104 | Crater Ossa |
 | 07 | Tre identità sotto il monolite Zaza | Dimostrazione | Approfondisci | 50 | 1102 | 122 | Monolithus Zaza |
 | 08 | I quaderni salati dell'avamposto Arra | Errore del colono | Base | 35 | 1095 | 106 | Excubitorium Arra |
 | 09 | Dal calore di Fourier ai cristalli dei Bragg | Storia di una scoperta | Base | 35 | 1132 | 127 | Castrum primae expeditionis |
