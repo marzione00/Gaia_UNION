@@ -486,7 +486,7 @@
     "A": "Con \\(k=2\\) il determinante vale \\(2\\cdot 6-2\\cdot 4=4\\), diverso da zero, quindi la soluzione è unica.",
     "B": "Si ottiene copiando il coefficiente della seconda equazione senza dividerlo per il fattore di proporzionalità.",
     "C": "Si ottiene moltiplicando per \\(2\\) invece di dividere.",
-    "D": "Con \\(k=-3\\) il determinante vale \\(-18-12=-30\\), diverso da zero."
+    "D": "Con \\(k=-3\\) il determinante vale \\(2\\cdot 6-(-3)\\cdot 4=24\\), diverso da zero."
    },
    "topic": "sistemi lineari parametrici",
    "difficulty": "media",

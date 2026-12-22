@@ -1452,7 +1452,6 @@
  "sito": null,
  "raro": null,
  "minore": null,
- "sereno": null,
  "rover": null,
  "mobile": null,
  "valore": "value",
@@ -1471,5 +1470,6 @@
  "Leggi il sito in italiano": null,
  "VERSIONE ITALIANA": null,
  "Read the site in English": null,
- "ENGLISH VERSION": null
+ "ENGLISH VERSION": null,
+ "!assets/reader/index.json": "assets/reader/en/index.json"
 }

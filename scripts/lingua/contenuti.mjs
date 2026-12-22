@@ -18,7 +18,7 @@ export function dizionariDi(cartella) {
     return out;
 }
 /** Campi che portano titoli e nomi: li traduce anche il dizionario comune. */
-export const TITOLI = new Set(['title', 'titolo', 'label', 'name', 'area', 'unitTitle', 'styleName', 'events', 'volume', 'description', 'descrizione', 'sections', 'tags', 'status', 'editorialNote', 'note', 'coverage', 'phenomenon', 'authors']);
+export const TITOLI = new Set(['title', 'titolo', 'label', 'name', 'area', 'unitTitle', 'styleName', 'events', 'volume', 'description', 'descrizione', 'sections', 'tags', 'status', 'editorialNote', 'note', 'coverage', 'phenomenon', 'authors', 'prerequisites', 'scope']);
 /** Campi che il programma confronta o ritrova: restano in italiano, e a mostrarli pensa parola() (src/lingua.js). I
  * concetti delle banche sono anche le chiavi della padronanza nel diario, comune alle due edizioni. */
 export const INTERNI = new Set(['id', 'unit', 'discipline', 'disciplina', 'sezioni', 'concepts', 'file', 'kind', 'type', 'tipo', 'livello', 'category', 'impronta']);

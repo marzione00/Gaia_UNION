@@ -1,3 +1,26 @@
+# Collaudo GAIA 3.0.0, prima tappa delle due lingue
+
+Eseguito il 22 dicembre 2026 sul ramo `feat/3.0.0-bilingue`, costruito sopra la 2.8.0 (pull request #134), con Node.js 22.
+
+| Controllo | Comando | Risultato |
+|---|---|---:|
+| Test Node | `node --test tests/*.test.mjs` | 1022 / 1022 |
+| Edizione inglese: lettore del codice, traduzioni complete, segnaposto, glifi, struttura dei contenuti, pagine disegnate | `node --test tests/lingua.test.mjs` | 11 / 11 |
+| Edizione inglese in Chromium, su computer e telefono: sedici viste, avvisi, cambio di lingua, diario comune | `python3 tools/qa_inglese_browser.py` | 50 controlli |
+| Riferimenti e risorse | `node scripts/check.mjs` | 5087 / 5087 |
+| Distribuzione `dist/` servita via HTTP | `node scripts/http_smoke.mjs` | 377 controlli |
+| Flussi applicativi | `node tools/qa_application_curriculum.mjs` | 283 controlli |
+| Atlante in Chromium con WebGL 2 | `python3 tools/qa_atlas_browser.py --root dist` | 23 controlli |
+| Avvio e ingresso in Chromium | `python3 tools/qa_ingresso_browser.py` | 55 controlli |
+| Console in Chromium | `python3 tools/qa_console_browser.py` | 116 controlli |
+| Versione leggera in Chromium | `python3 tools/qa_leggera_browser.py` | 83 controlli |
+| Coerenza del sito in Chromium | `python3 tools/qa_coerenza_browser.py` | 44 controlli |
+| Versione leggera e sito 3D in WebKitGTK 2.52 | `xvfb-run -a python3 tools/qa_webkit.py` | 13 controlli |
+
+Il controllo delle viste cerca nelle scritte le parole che compaiono soltanto nei testi italiani dell'interfaccia: trova
+una frase dimenticata, e lascia alla lettura il giudizio sulla qualità dell'inglese. Le traduzioni sono state riviste dai
+controlli automatici; la rilettura di un madrelingua resta da fare.
+
 # Collaudo GAIA 2.8.0
 
 Eseguito il 22 dicembre 2026 sul ramo `feat/2.7.0-ripasso`, che porta insieme la 2.7.0 e la 2.8.0, con Node.js 22.

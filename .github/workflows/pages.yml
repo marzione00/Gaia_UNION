@@ -40,11 +40,12 @@ jobs:
           python -m playwright install --with-deps chromium
       - name: Real WebGL atlas interactions
         run: xvfb-run -a python tools/qa_atlas_browser.py --root dist
-      - name: Light edition and teacher page
+      - name: Light edition, teacher page and English edition
         run: |
           python -m http.server 8137 -d dist &
           sleep 2
           python tools/qa_leggera_browser.py
+          GAIA_URL=http://127.0.0.1:8137 python tools/qa_inglese_browser.py
       - name: Save browser report and screenshots
         if: always()
         uses: actions/upload-artifact@v7
@@ -105,7 +106,7 @@ jobs:
           SITE_URL: ${{ steps.deployment.outputs.page_url }}
         run: |
           set -euo pipefail
-          for path in build-info.json src/navigation/atlas-model.js src/navigation/atlas-scene.js src/navigation/atlas-ui.js src/navigation/text.js index.html src/app.js src/education/curriculum-loader.js src/education/resource-loader.js src/scene/worker.js content/catalogue.json leggera.html src/leggera/pagina.js content/curriculum/index.json content/curriculum/bundle.json content/curriculum/sources.json content/curriculum/paths.json content/curriculum/math-c01.json content/curriculum/physics-01.json content/curriculum/chemistry-01.json content/curriculum/biology-01.json assets/glyph-atlas.png assets/scenes/manifest.json LICENSE LICENSE.md THIRD_PARTY_NOTICES.md; do
+          for path in build-info.json src/navigation/atlas-model.js src/navigation/atlas-scene.js src/navigation/atlas-ui.js src/navigation/text.js index.html en/index.html en/leggera.html en/src/app.js src/app.js src/education/curriculum-loader.js src/education/resource-loader.js src/scene/worker.js content/catalogue.json leggera.html src/leggera/pagina.js content/curriculum/index.json content/curriculum/bundle.json content/curriculum/sources.json content/curriculum/paths.json content/curriculum/math-c01.json content/curriculum/physics-01.json content/curriculum/chemistry-01.json content/curriculum/biology-01.json assets/glyph-atlas.png assets/scenes/manifest.json LICENSE LICENSE.md THIRD_PARTY_NOTICES.md; do
             curl --fail --silent --show-error --retry 6 --retry-all-errors --retry-delay 10 \
               "${SITE_URL%/}/$path" --output /dev/null
           done

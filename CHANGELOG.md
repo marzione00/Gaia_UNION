@@ -1,3 +1,14 @@
+# 3.0.0: GAIA in due lingue, prima tappa
+
+- Il sito ha un'edizione inglese all'indirizzo `en/`, con lo stesso diario e gli stessi collegamenti di quella italiana. Il pulsante EN nella barra, o la voce «English» del menù sul telefono, apre la stessa vista nell'altra lingua, e il browser ricorda la scelta. Anche la schermata di caricamento e la versione leggera portano da una lingua all'altra.
+- In inglese ci sono già tutta l'interfaccia, dal terminale delle prove ai cartelli in superficie; il catalogo con titoli, descrizioni e ambiti delle 125 unità; i titoli delle tappe; i titoli e i concetti dei 2.365 moduli; i sedici percorsi tematici; i fenomeni dei 125 mondi; il Nucleo di Gaia; la missione del segnale; le quattro lezioni narrative di matematica e i loro 70 quesiti, con le 119 pagine disegnate che li mostrano nel sito 3D. In tutto sono 76.382 parole.
+- Restano in italiano, con un avviso accanto, i testi delle unità (328.177 parole), i modelli dei quesiti (190.118), i capitoli del libro (558.947) e i moduli (2.879.600). Arriveranno nelle tappe successive; `node scripts/lingua/stato.mjs` ne tiene il conto.
+- I sorgenti restano soltanto in italiano. La costruzione ricava l'inglese dai dizionari in `lingue/en` e si ferma se a un testo dell'interfaccia manca la traduzione, così una frase nuova non può sfuggire. Immagini, dispense e librerie sono comuni alle due edizioni: l’edizione italiana pesa sei kilobyte e mezzo in più.
+- In inglese i numeri hanno il punto decimale, le unità e le date seguono l'uso britannico, i comandi della console si scrivono anche in inglese (`CHOOSE`, `UNIT`, `ANSWERS`, `SUBMIT`) e la ricerca lavora sulle parole inglesi. I nomi dei concetti nel diario restano gli stessi, quindi la padronanza si ritrova in tutte e due le lingue.
+- Un'alternativa delle Equazioni riportava un determinante sbagliato, −30 al posto di 24: è corretta.
+- La pubblicazione prova anche l'edizione inglese, e il controllo su WebKit usa il nuovo nome del pacchetto di Ubuntu.
+- Collaudo: `tests/lingua.test.mjs` e `tools/qa_inglese_browser.py`.
+
 # 2.8.0: la galassia dal primo istante e un ingresso che spiega il sito
 
 - L'avvio: al posto di alcuni secondi di schermo nero compare subito una galassia a quattro bracci, con la stessa spirale e gli stessi colori della mappa, che gira piano mentre il sito si carica. Ogni quarto dell'avanzamento accende il braccio di una disciplina e il suo nome; una barra riporta la percentuale e la fase, contata sui file davvero arrivati. A sito pronto la galassia viene incontro e lascia il posto a quella vera. Dopo dodici secondi appare il collegamento alla versione leggera.

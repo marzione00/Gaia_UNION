@@ -1,6 +1,6 @@
 {
-  "version": "2.8.0",
-  "passed": 363,
+  "version": "3.0.0",
+  "passed": 377,
   "checks": [
     {
       "path": "content/curriculum/math-c01.json",
@@ -881,7 +881,7 @@
     {
       "path": "src/education/course-ui.js",
       "status": 200,
-      "bytes": 33997,
+      "bytes": 34191,
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1637,13 +1637,13 @@
     {
       "path": "src/book/reader.js",
       "status": 200,
-      "bytes": 18160,
+      "bytes": 18387,
       "type": "text/javascript; charset=utf-8"
     },
     {
       "path": "src/book/reader.css",
       "status": 200,
-      "bytes": 16364,
+      "bytes": 16520,
       "type": "text/css; charset=utf-8"
     },
     {
@@ -1673,19 +1673,19 @@
     {
       "path": "src/quiz/modelli.js",
       "status": 200,
-      "bytes": 14244,
+      "bytes": 14700,
       "type": "text/javascript; charset=utf-8"
     },
     {
       "path": "src/quiz/simulazione.js",
       "status": 200,
-      "bytes": 9853,
+      "bytes": 10243,
       "type": "text/javascript; charset=utf-8"
     },
     {
       "path": "src/quiz/terminale.js",
       "status": 200,
-      "bytes": 27351,
+      "bytes": 27606,
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1733,7 +1733,7 @@
     {
       "path": "src/moduli/vista.js",
       "status": 200,
-      "bytes": 12111,
+      "bytes": 12441,
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1985,13 +1985,13 @@
     {
       "path": "index.html",
       "status": 200,
-      "bytes": 7777,
+      "bytes": 8374,
       "type": "text/html; charset=utf-8"
     },
     {
       "path": "src/app.js",
       "status": 200,
-      "bytes": 488441,
+      "bytes": 489229,
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -2173,6 +2173,90 @@
       "status": 200,
       "bytes": 11358,
       "type": "application/octet-stream"
+    },
+    {
+      "path": "leggera.html",
+      "status": 200,
+      "bytes": 1602,
+      "type": "text/html; charset=utf-8"
+    },
+    {
+      "path": "src/lingua.js",
+      "status": 200,
+      "bytes": 1995,
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "en/index.html",
+      "status": 200,
+      "bytes": 8299,
+      "type": "text/html; charset=utf-8"
+    },
+    {
+      "path": "en/leggera.html",
+      "status": 200,
+      "bytes": 1614,
+      "type": "text/html; charset=utf-8"
+    },
+    {
+      "path": "en/src/app.js",
+      "status": 200,
+      "bytes": 487228,
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "en/src/lingua.js",
+      "status": 200,
+      "bytes": 2794,
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "en/src/leggera/pagina.js",
+      "status": 200,
+      "bytes": 25512,
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "en/src/book/reader.css",
+      "status": 200,
+      "bytes": 16520,
+      "type": "text/css; charset=utf-8"
+    },
+    {
+      "path": "en/content/catalogue.json",
+      "status": 200,
+      "bytes": 102954,
+      "type": "application/json; charset=utf-8"
+    },
+    {
+      "path": "en/content/curriculum/bundle.json",
+      "status": 200,
+      "bytes": 2893377,
+      "type": "application/json; charset=utf-8"
+    },
+    {
+      "path": "en/content/moduli/index.json",
+      "status": 200,
+      "bytes": 2028522,
+      "type": "application/json; charset=utf-8"
+    },
+    {
+      "path": "en/content/quiz-modelli/index.json",
+      "status": 200,
+      "bytes": 30674,
+      "type": "application/json; charset=utf-8"
+    },
+    {
+      "path": "en/content/libro/physics-05.md",
+      "status": 200,
+      "bytes": 46323,
+      "type": "text/markdown; charset=utf-8"
+    },
+    {
+      "path": "en/content/ricerca/indice.json",
+      "status": 200,
+      "bytes": 338652,
+      "type": "application/json; charset=utf-8"
     },
     {
       "path": "missing-resource.json",

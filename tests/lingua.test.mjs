@@ -35,7 +35,8 @@ test('le traduzioni conservano segnaposto e tag, e la grafia inglese', () => {
         assert.ok(!/[«»]/.test(en), dove); assert.ok(!/—/.test(en) || /—/.test(it), dove);
         assert.ok(!/\b(della|delle|degli|dello|nella|nelle|questa|quella|perché|dalla|dalle)\b/.test(en.replace(/<[^>]*>/g, ' ')), dove);
         // La virgola decimale diventa punto; restano le migliaia e i nomi come nylon-6,6.
-        assert.ok(!/\d,\d(?!\d\d(?!\d))/.test(en.replace('nylon-6,6', '').replace(/\{0,1/g, '')), dove);
+        assert.ok(!/\{,\}/.test(en), dove);
+        assert.ok(!/\d,\d(?!\d\d(?!\d))/.test(en.replace('nylon-6,6', '').replace(/\\\(.*?\\\)|\\\[.*?\\\]/gs, ' ')), dove);
     }
 });
 test('ogni segno dei testi dell’interfaccia ha il suo glifo', () => {
@@ -83,4 +84,13 @@ test('un concetto del diario ritrova il suo modulo anche in inglese', () => {
     const it = json('content/moduli/index.json'), en = jsonEn('content/moduli/index.json'); let n = 0;
     for (const [u, p] of Object.entries(it.pianeti)) for (const c of new Set(p.moduli.flatMap(m => m.concetti))) { n++; assert.equal(moduloPer(en, u, c).key, moduloPer(it, u, c).key, `${u} ${c}`); }
     assert.ok(n > 2000, String(n));
+});
+test('le pagine disegnate delle lezioni inglesi corrispondono ai testi inglesi', () => {
+    // scripts/render_reader.py con GAIA_READER_LANG=en le disegna da dist/en: un testo ritoccato chiede di ridisegnarle.
+    const en = json('assets/reader/en/index.json'), it = json('assets/reader/index.json'); assert.deepEqual(Object.keys(en).sort(), Object.keys(it).sort());
+    const senza = t => t.replace(/<[^>]*>/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#x27;/g, "'").replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim(), n = t => senza(t), g = t => n(t.replace(/&/g, '&amp;').replace(/</g, '&lt;'));
+    for (const l of ['math-c01', 'math-c03', 'math-c04', 'math-c08']) for (const s of jsonEn(`content/lessons/${l}.json`).sections) assert.ok(n(en[s.id].plainSource).includes(n(s.html)), s.id);
+    for (const s of jsonEn('content/gaia.json').sections) assert.ok(n(en[s.id].plainSource).includes(n(s.html)), s.id);
+    for (const q of jsonEn('content/quizzes/math-c08.json').questions) { assert.ok(n(en[q.id + '-question'].plainSource).includes(g(q.prompt)), q.id); assert.ok(n(en[q.id + '-solution'].plainSource).includes(g(q.explanation)), q.id); }
+    assert.match(inglese('src/app.js'), /assets\/reader\/en\/index\.json/);
 });

@@ -7,6 +7,7 @@ from playwright.async_api import async_playwright
 
 URL = os.environ.get('GAIA_URL', 'http://127.0.0.1:8155').rstrip('/')
 RADICE = Path(__file__).resolve().parent.parent
+CHROME = os.environ.get('CHROMIUM_BIN') or ('/usr/bin/google-chrome' if os.path.exists('/usr/bin/google-chrome') else None)
 out = []
 
 
@@ -32,13 +33,15 @@ VISTE = [('ingresso', "GAIA.atlas.open('welcome')"), ('mappa', "GAIA.atlas.close
 
 async def main():
     async with async_playwright() as p:
-        b = await p.chromium.launch(headless=True, executable_path=os.environ.get('CHROMIUM_BIN', '/usr/bin/google-chrome'), args=['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--no-sandbox'])
+        b = await p.chromium.launch(headless=True, executable_path=CHROME, args=['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--no-sandbox'])
         for dove, (w, h), touch in [('computer', (1440, 900), False), ('telefono', (390, 844), True)]:
             cx = await b.new_context(viewport={'width': w, 'height': h}, has_touch=touch)
             page = await cx.new_page()
             errori = []
             page.on('pageerror', lambda e: errori.append(str(e)))
             page.on('console', lambda m: errori.append(m.text) if m.type == 'error' else None)
+            disegni = []
+            page.on('request', lambda r: disegni.append(r.url) if '/assets/reader/' in r.url and '/en/' in page.url else None)
             page.on('response', lambda r: errori.append(f'{r.status} {r.url}') if r.status >= 400 else None)
 
             async def pronto():
@@ -59,6 +62,12 @@ async def main():
                 testi = await page.evaluate("[...window.__t,...GAIA.buttons.map(b=>String(b.label||'')),...[...document.querySelectorAll('.libro:not([hidden]) *')].filter(e=>!e.children.length&&!e.closest('[lang=it]')).map(e=>e.textContent)]")
                 brutti = [t for t in dict.fromkeys(testi) if FUNZIONI & set(PAROLA.findall(t.lower()))]
                 check(f'{dove}, {nome}: {len(set(testi))} testi, tutti in inglese', len(testi) > 8 and not brutti, str(brutti[:4])[:400])
+            # Le lezioni narrative e i loro quesiti sono pagine disegnate: arrivano quelle inglesi.
+            await page.evaluate("GAIA.route('theory',{reader:'math-c08',section:0})")
+            await page.wait_for_timeout(2500)
+            await page.evaluate("GAIA.route('quiz')")
+            await page.wait_for_timeout(2500)
+            check(f'{dove}: le pagine disegnate delle lezioni sono quelle inglesi', disegni and all('/reader/en/' in u for u in disegni), str(disegni[:3]))
             # Un'unità ancora in italiano lo dice; il segno manca quando la traduzione c'è.
             it = await page.evaluate("GAIA.education.bundle.courses.find(c=>c.italiano)?.id||null")
             if it:
