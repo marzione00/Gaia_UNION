@@ -3,6 +3,7 @@
 // caratteri standard che ogni lettore possiede: Helvetica per il testo e Symbol per le lettere greche e i segni della
 // matematica, con pedici ed esponenti composti in corpo minore. Così il sito non porta file di caratteri, il disegno
 // non passa da una tela e il testo del risultato si cerca e si copia.
+import { tratti, trattini } from './figura.js';
 import { plain } from './testo.js';
 import { scopeLabel, SCORING } from './simulazione.js';
 import { esito } from './terminale.js';
@@ -99,13 +100,13 @@ export function contenuto(t, { quando = new Date(), indirizzo = '' } = {}) {
         conti: { esatte: r.correct, errate: r.wrong, omesse: r.unanswered, grezzo: r.raw, totale: r.total },
         difficolta: r.difficolta.map(d => `${d.livello} ${d.correct}/${d.total}`).join(' · '),
         deboli: r.concetti.filter(c => c.correct < c.total).slice(0, 10).map(c => `${c.concetto} · ${c.correct}/${c.total}`),
-        ripeti: `SEED ${r.seed} ${r.scope} ${r.total}`,
+        ripeti: run.modelli ? 'RECUPERO' : `SEED ${r.seed} ${r.scope} ${r.total}`,
         indirizzo,
         quesiti: run.questions.map((q, i) => {
             const stato = esito(q, run.answers), data = run.answers[q.id] || null;
             return {
                 n: i + 1, stato, testa: `${q.unita} · ${q.topic} · ${q.difficulty}`,
-                domanda: plain(q.prompt),
+                domanda: plain(q.prompt), figura: q.figura || null,
                 opzioni: q.options.map(o => ({ id: o.id, testo: plain(o.text), esatta: o.id === q.correctOptionId, scelta: o.id === data })),
                 perche: stato === 'errata' ? plain(q.distractors[data] || 'risposta errata.') : '',
                 spiegazione: plain(q.explanation)
@@ -143,6 +144,19 @@ const STATO = { esatta: ['ESATTA', 'verde'], errata: ['ERRATA', 'rosso'], omessa
 function paragrafo(testo, ruolo, x, w, misura, colore = COLORE.inchiostro, sopra = 0, sotto = 4) {
     const righe = avvolgi(testo, ruolo, w, misura), lh = passo(ruolo);
     return { h: sopra + righe.length * lh + sotto, ops: righe.map((s, i) => ({ t: 'testo', x, y: sopra + i * lh + lh * .74, s, f: ruolo, c: colore })) };
+}
+
+/** La figura di un quesito come riga di impaginazione (2.7.0), in tinte leggibili sulla carta bianca. */
+const TINTA_FIGURA = { ax: '#15212c', muted: '#5a6a79', force: '#a86400', force2: '#1f5fae', force3: '#11703f', force4: '#ad2a20', body: '#1f5fae', accent: '#6a4bb5', corpo: '#eaf0f6' };
+function disegno(spec, x0, W) {
+    const k = Math.min(.72, (W - 20) / spec.w), dx = x0 + (W - spec.w * k) / 2, P = ([x, y]) => [dx + x * k, 4 + y * k], ops = [];
+    for (const o of tratti(spec)) {
+        const c = TINTA_FIGURA[o.c] || TINTA_FIGURA.ax;
+        if (o.t === 'linea') for (const pts of o.dash ? trattini(o.pts) : [o.pts]) ops.push({ t: 'via', y: 0, pts: pts.map(P), stroke: c, spessore: Math.max(.6, o.w * k) });
+        else if (o.t === 'area') ops.push({ t: 'via', y: 0, pts: o.pts.map(P), fill: c });
+        else { const [x, y] = P([o.x, o.y]); ops.push({ t: 'testo', x, y, s: plain(o.s), f: 'piccolo', c, align: o.a === 'middle' ? 'center' : o.a === 'end' ? 'right' : undefined }); }
+    }
+    return { h: spec.h * k + 12, ops };
 }
 
 /** I blocchi del risultato: la sintesi in testa, poi un blocco per quesito, ciascuno fatto di righe che non si spezzano. */
@@ -210,6 +224,7 @@ export function blocchi(c, misura, P = PAGINA) {
             { t: 'testo', x: x0 + W - pill / 2 - 5, y: 12.4, s: parola, f: 'etichetta', c: '#ffffff', align: 'center' }
         ] });
         righe.push(paragrafo(q.domanda, 'testo', x0 + 4, W - 8, misura, COLORE.inchiostro, 0, 5));
+        if (q.figura) righe.push(disegno(q.figura, x0, W));
         for (const o of q.opzioni) {
             const tag = o.esatta && o.scelta ? 'la tua risposta, esatta' : o.esatta ? 'risposta esatta' : o.scelta ? 'la tua risposta' : '';
             const tagW = tag ? misura(tag, 'etichetta') + 8 : 0;
@@ -296,6 +311,9 @@ export function flusso(pagina, P = PAGINA) {
             if (o.fill && o.stroke) out.push(`${rgb(o.fill)} rg ${rgb(o.stroke)} RG 0.8 w ${via} B`);
             else if (o.fill) out.push(`${rgb(o.fill)} rg ${via} f`);
             else if (o.stroke) out.push(`${rgb(o.stroke)} RG 0.8 w ${via} S`);
+        } else if (o.t === 'via') {
+            const via = o.pts.map(([x, y], i) => `${fisso(x)} ${fisso(P.h - y - o.y)} ${i ? 'l' : 'm'}`).join(' ');
+            out.push(o.fill ? `${rgb(o.fill)} rg ${via} h f` : `${rgb(o.stroke)} RG ${fisso(o.spessore)} w ${via} S`);
         } else if (o.t === 'testo') {
             const r = FONT[o.f] || FONT.testo, lista = pezzi(o.s, r.peso);
             const largo = lista.reduce((s, p) => s + p.w, 0) * r.size / 1000;

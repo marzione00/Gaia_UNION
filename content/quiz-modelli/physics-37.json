@@ -892,6 +892,298 @@
      "why": "Il prodotto vale senza fattori."
     }
    ]
+  },
+  {
+   "id": "ag-p37-debro",
+   "topic": "perché un pallone va dritto",
+   "concepts": [
+    "onde di materia e diffrazione degli elettroni"
+   ],
+   "difficulty": "base",
+   "seconds": 60,
+   "vars": [
+    {
+     "name": "m",
+     "from": 100,
+     "to": 600,
+     "step": 10
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un pallone da \\({{m}}\\ \\mathrm{g}\\) ha anch'esso una lunghezza d'onda di de Broglie. Perché la sua diffrazione resta invisibile?",
+   "explanation": "La lunghezza d'onda \\(h/(mv)\\) di un oggetto comune è di circa \\(10^{-34}\\ \\mathrm m\\), enormemente più piccola di qualunque ostacolo o fenditura. Per un elettrone è confrontabile con le distanze fra gli atomi.",
+   "choices": [
+    {
+     "text": "la sua lunghezza d'onda è troppo piccola rispetto a ogni ostacolo",
+     "correct": true
+    },
+    {
+     "text": "le onde di materia riguardano soltanto le cariche",
+     "why": "Anche neutroni e molecole neutre mostrano diffrazione."
+    },
+    {
+     "text": "il pallone è fatto di troppi colori",
+     "why": "Il colore riguarda la luce riflessa."
+    },
+    {
+     "text": "la sua lunghezza d'onda è troppo grande",
+     "why": "Cresce al diminuire della quantità di moto; qui è minuscola."
+    },
+    {
+     "text": "il pallone si muove troppo lentamente",
+     "why": "Rallentando la lunghezza d'onda cresce, restando comunque minuscola."
+    }
+   ]
+  },
+  {
+   "id": "ag-p37-pauli",
+   "topic": "perché gli atomi hanno strati",
+   "concepts": [
+    "principio di esclusione e tavola periodica"
+   ],
+   "difficulty": "base",
+   "seconds": 60,
+   "vars": [
+    {
+     "name": "z",
+     "from": 3,
+     "to": 40
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Perché i \\({{z}}\\) elettroni di un atomo, nello stato di energia minima, si dispongono su livelli diversi invece di stare tutti sul più basso?",
+   "explanation": "Il principio di esclusione vieta a due elettroni di avere gli stessi numeri quantici: il livello più basso ne ospita due, con spin opposti. Da qui nascono gli strati e la tavola periodica.",
+   "choices": [
+    {
+     "text": "due elettroni hanno sempre numeri quantici diversi",
+     "correct": true
+    },
+    {
+     "text": "la repulsione elettrica li allontana dal nucleo",
+     "why": "La repulsione sposta le energie; gli strati nascono dal principio di esclusione."
+    },
+    {
+     "text": "il nucleo attira soltanto due elettroni",
+     "why": "Il nucleo li attira tutti."
+    },
+    {
+     "text": "la forza centrifuga li distribuisce",
+     "why": "Gli elettroni negli atomi mancano di traiettorie come i pianeti."
+    },
+    {
+     "text": "gli elettroni più pesanti stanno più in basso",
+     "why": "Gli elettroni sono tutti identici."
+    }
+   ]
+  },
+  {
+   "id": "ag-p37-laser",
+   "topic": "luce ordinata",
+   "concepts": [
+    "emissione stimolata e laser"
+   ],
+   "difficulty": "media",
+   "seconds": 75,
+   "vars": [
+    {
+     "name": "p",
+     "from": 1,
+     "to": 40
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un laser da \\({{p}}\\ \\mathrm{mW}\\) emette fotoni con la stessa frequenza, fase e direzione. Quale processo li rende uguali?",
+   "explanation": "Nell'emissione stimolata un fotone induce un atomo eccitato a emetterne uno identico. Per prevalere sull'assorbimento serve un'inversione di popolazione: più atomi nel livello alto che in quello basso.",
+   "choices": [
+    {
+     "text": "l'emissione stimolata",
+     "correct": true
+    },
+    {
+     "text": "l'emissione spontanea",
+     "why": "I fotoni spontanei hanno fasi e direzioni casuali."
+    },
+    {
+     "text": "l'assorbimento",
+     "why": "L'assorbimento toglie fotoni dal fascio."
+    },
+    {
+     "text": "la riflessione totale",
+     "why": "Gli specchi rimandano la luce nel mezzo; i fotoni uguali nascono dagli atomi."
+    },
+    {
+     "text": "l'effetto fotoelettrico",
+     "why": "L'effetto fotoelettrico estrae elettroni."
+    }
+   ]
+  },
+  {
+   "id": "ag-p37-righe",
+   "topic": "righe scure nel Sole",
+   "concepts": [
+    "righe delle stelle e temperatura",
+    "serie spettrali e formula di Rydberg"
+   ],
+   "difficulty": "media",
+   "seconds": 75,
+   "vars": [
+    {
+     "name": "n",
+     "from": 20,
+     "to": 400,
+     "step": 20
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Nello spettro continuo di una stella si contano \\({{n}}\\) righe scure. Come si formano?",
+   "explanation": "Il gas più freddo degli strati esterni assorbe le frequenze corrispondenti ai salti fra i livelli dei suoi atomi, e le riemette in tutte le direzioni. La posizione delle righe rivela gli elementi.",
+   "figura": {
+    "w": 320,
+    "h": 120,
+    "alt": "Uno spettro continuo attraversato da alcune righe scure verticali.",
+    "items": [
+     {
+      "t": "poly",
+      "pts": [
+       [
+        20,
+        30
+       ],
+       [
+        300,
+        30
+       ],
+       [
+        300,
+        80
+       ],
+       [
+        20,
+        80
+       ]
+      ],
+      "c": "force",
+      "close": true,
+      "w": 2
+     },
+     {
+      "t": "line",
+      "p": [
+       58,
+       30,
+       58,
+       80
+      ],
+      "c": "ax",
+      "w": 3
+     },
+     {
+      "t": "line",
+      "p": [
+       92,
+       30,
+       92,
+       80
+      ],
+      "c": "ax",
+      "w": 3
+     },
+     {
+      "t": "line",
+      "p": [
+       101,
+       30,
+       101,
+       80
+      ],
+      "c": "ax",
+      "w": 3
+     },
+     {
+      "t": "line",
+      "p": [
+       150,
+       30,
+       150,
+       80
+      ],
+      "c": "ax",
+      "w": 3
+     },
+     {
+      "t": "line",
+      "p": [
+       187,
+       30,
+       187,
+       80
+      ],
+      "c": "ax",
+      "w": 3
+     },
+     {
+      "t": "line",
+      "p": [
+       240,
+       30,
+       240,
+       80
+      ],
+      "c": "ax",
+      "w": 3
+     },
+     {
+      "t": "line",
+      "p": [
+       266,
+       30,
+       266,
+       80
+      ],
+      "c": "ax",
+      "w": 3
+     },
+     {
+      "t": "text",
+      "p": [
+       160,
+       104
+      ],
+      "s": "lunghezza d’onda",
+      "size": 13
+     }
+    ]
+   },
+   "choices": [
+    {
+     "text": "gli atomi degli strati esterni assorbono frequenze precise",
+     "correct": true
+    },
+    {
+     "text": "la stella emette soltanto alcune frequenze",
+     "why": "Il fondo dello spettro è continuo."
+    },
+    {
+     "text": "la polvere del telescopio le oscura",
+     "why": "La polvere attenua tutte le frequenze, senza righe sottili."
+    },
+    {
+     "text": "lo spazio vuoto assorbe quei colori",
+     "why": "Il vuoto è trasparente."
+    },
+    {
+     "text": "le frequenze mancanti hanno lasciato la stella prima",
+     "why": "Tutte viaggiano alla stessa velocità."
+    }
+   ]
   }
  ]
 }

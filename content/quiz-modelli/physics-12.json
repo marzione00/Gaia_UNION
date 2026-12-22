@@ -1256,6 +1256,185 @@
      "why": "Lo scarto cresce in proporzione, senza fattori."
     }
    ]
+  },
+  {
+   "id": "ag-p12-astro",
+   "topic": "senza peso in orbita",
+   "concepts": [
+    "massa e peso",
+    "campo gravitazionale"
+   ],
+   "difficulty": "base",
+   "seconds": 60,
+   "vars": [
+    {
+     "name": "h",
+     "from": 200,
+     "to": 600,
+     "step": 20
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un'astronauta fluttua in una stazione a \\({{h}}\\ \\mathrm{km}\\) di quota. Perché?",
+   "explanation": "A quella quota la gravità è ancora circa nove decimi di quella al suolo. Stazione e astronauta cadono insieme attorno al pianeta: manca la forza di contatto, e con essa la sensazione di peso.",
+   "choices": [
+    {
+     "text": "perché cade insieme alla stazione",
+     "correct": true
+    },
+    {
+     "text": "perché lassù la gravità è nulla",
+     "why": "A quella quota la gravità vale ancora circa nove decimi."
+    },
+    {
+     "text": "perché manca l'aria",
+     "why": "Dentro la stazione l'aria c'è."
+    },
+    {
+     "text": "perché la forza centrifuga annulla la sua massa",
+     "why": "La massa resta la stessa ovunque."
+    },
+    {
+     "text": "perché la stazione la scherma dalla gravità",
+     "why": "La gravità attraversa qualunque materiale."
+    }
+   ]
+  },
+  {
+   "id": "ag-p12-invq",
+   "topic": "tre raggi più in là",
+   "concepts": [
+    "legge di gravitazione universale",
+    "variazione del campo con la quota"
+   ],
+   "difficulty": "base",
+   "seconds": 60,
+   "vars": [
+    {
+     "name": "g",
+     "from": 2.0,
+     "to": 24.0,
+     "step": 0.5
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Sulla superficie di un pianeta la gravità è \\({{g|1}}\\ \\mathrm{m/s^2}\\). A una quota pari al doppio del raggio, quanto vale?",
+   "explanation": "La distanza va presa dal centro: un raggio più due di quota fa tre raggi. Il campo diminuisce di nove volte.",
+   "choices": [
+    {
+     "text": "un nono di quella in superficie",
+     "correct": true
+    },
+    {
+     "text": "un quarto di quella in superficie",
+     "why": "Dal centro la distanza è di tre raggi, invece di due."
+    },
+    {
+     "text": "metà di quella in superficie",
+     "why": "Il campo diminuisce con il quadrato della distanza dal centro."
+    },
+    {
+     "text": "un terzo di quella in superficie",
+     "why": "La distanza triplica, e il campo va con il suo quadrato."
+    },
+    {
+     "text": "la stessa, perché la massa è uguale",
+     "why": "Il campo dipende anche dalla distanza."
+    }
+   ]
+  },
+  {
+   "id": "ag-p12-guscio",
+   "topic": "dentro un guscio cavo",
+   "concepts": [
+    "teorema dei gusci",
+    "campo all'interno di un pianeta"
+   ],
+   "difficulty": "alta",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "r",
+     "from": 100,
+     "to": 3000,
+     "step": 100
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "In un ipotetico guscio sferico cavo di raggio \\({{r}}\\ \\mathrm{km}\\), quale campo gravitazionale produce il guscio al suo interno?",
+   "explanation": "Per il teorema dei gusci i contributi delle parti vicine e lontane si compensano in ogni punto interno: il campo è nullo ovunque, anche lontano dal centro.",
+   "choices": [
+    {
+     "text": "nullo in ogni punto interno",
+     "correct": true
+    },
+    {
+     "text": "nullo soltanto al centro",
+     "why": "La compensazione vale in ogni punto interno."
+    },
+    {
+     "text": "diretto verso la parete più vicina",
+     "why": "La parete più vicina è compensata dalla parte lontana, più estesa."
+    },
+    {
+     "text": "diretto verso il centro",
+     "why": "Il centro è vuoto; la massa sta tutta sul guscio."
+    },
+    {
+     "text": "uguale a quello in superficie",
+     "why": "Attraversando il guscio il campo passa dal valore esterno a zero."
+    }
+   ]
+  },
+  {
+   "id": "ag-p12-maree",
+   "topic": "due rigonfiamenti",
+   "concepts": [
+    "maree"
+   ],
+   "difficulty": "media",
+   "seconds": 75,
+   "vars": [
+    {
+     "name": "d",
+     "from": 300,
+     "to": 460,
+     "step": 5
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un satellite a \\({{d}}\\) mila chilometri solleva due rigonfiamenti opposti negli oceani di un pianeta. Perché due?",
+   "explanation": "La marea nasce dalla differenza di attrazione: la parte vicina è attirata più del centro, il centro più della parte lontana. Rispetto al centro, l'acqua si alza da entrambi i lati.",
+   "choices": [
+    {
+     "text": "perché l'attrazione è diversa sul lato vicino, al centro e sul lato lontano",
+     "correct": true
+    },
+    {
+     "text": "perché il satellite attira soltanto il lato vicino",
+     "why": "In quel caso il rigonfiamento sarebbe uno."
+    },
+    {
+     "text": "perché il pianeta ruota su sé stesso",
+     "why": "La rotazione fa passare i luoghi sotto i rigonfiamenti già presenti."
+    },
+    {
+     "text": "perché il Sole ne solleva uno e il satellite l'altro",
+     "why": "Ciascun corpo ne solleva due."
+    },
+    {
+     "text": "perché l'acqua rimbalza sul fondo",
+     "why": "Il fenomeno è una deformazione gravitazionale."
+    }
+   ]
   }
  ]
 }

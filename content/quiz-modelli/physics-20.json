@@ -1215,6 +1215,310 @@
      "why": "Anche l’energia interna entra nel conto."
     }
    ]
+  },
+  {
+   "id": "ag-p20-frigo",
+   "topic": "il frigorifero aperto",
+   "concepts": [
+    "frigoriferi e pompe di calore",
+    "secondo principio"
+   ],
+   "difficulty": "media",
+   "seconds": 75,
+   "vars": [
+    {
+     "name": "p",
+     "from": 50,
+     "to": 400,
+     "step": 10
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "In una stanza isolata si lascia aperto lo sportello di un frigorifero da \\({{p}}\\ \\mathrm{W}\\). La temperatura della stanza:",
+   "explanation": "Il frigorifero sposta calore dall'interno alle serpentine, nella stessa stanza, e aggiunge l'energia elettrica che consuma. Il bilancio è positivo: la stanza si scalda.",
+   "choices": [
+    {
+     "text": "aumenta, per l'energia elettrica consumata",
+     "correct": true
+    },
+    {
+     "text": "diminuisce, perché esce aria fredda",
+     "why": "Le serpentine restituiscono alla stanza più calore di quello sottratto."
+    },
+    {
+     "text": "resta uguale, perché il calore si sposta soltanto",
+     "why": "Al calore spostato si aggiunge l'energia elettrica."
+    },
+    {
+     "text": "diminuisce fino a quella interna del frigorifero",
+     "why": "Il motore immette energia nella stanza."
+    },
+    {
+     "text": "oscilla attorno al valore iniziale",
+     "why": "L'energia entra di continuo e la temperatura sale."
+    }
+   ]
+  },
+  {
+   "id": "ag-p20-carnot",
+   "topic": "un motore perfetto",
+   "concepts": [
+    "ciclo di Carnot",
+    "motori termici e rendimento"
+   ],
+   "difficulty": "base",
+   "seconds": 60,
+   "vars": [
+    {
+     "name": "t",
+     "from": 400,
+     "to": 1200,
+     "step": 20
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un motore senza attriti lavora fra una sorgente a \\({{t}}\\ \\mathrm{K}\\) e l'ambiente a 300 K. Può trasformare in lavoro tutto il calore assorbito?",
+   "explanation": "Anche il motore ideale cede calore alla sorgente fredda: il rendimento massimo è \\(1-T_f/T_c=\\)\\({{100*(1-300/t)|0}}\\)%. Il limite viene dal secondo principio, prima di ogni attrito.",
+   "choices": [
+    {
+     "text": "no: il limite è fissato dalle due temperature",
+     "correct": true
+    },
+    {
+     "text": "sì, perché mancano gli attriti",
+     "why": "Il limite vale anche per un motore senza attriti."
+    },
+    {
+     "text": "sì, se il gas è ideale",
+     "why": "Il rendimento massimo è indipendente dalla sostanza."
+    },
+    {
+     "text": "no, perché l'energia si distrugge",
+     "why": "L'energia si conserva: una parte passa alla sorgente fredda."
+    },
+    {
+     "text": "sì, se il ciclo è abbastanza lento",
+     "why": "La lentezza porta al rendimento di Carnot, minore di uno."
+    }
+   ]
+  },
+  {
+   "id": "ag-p20-pv",
+   "topic": "l'area di un ciclo",
+   "concepts": [
+    "cicli termodinamici",
+    "lavoro termodinamico"
+   ],
+   "difficulty": "media",
+   "seconds": 75,
+   "vars": [
+    {
+     "name": "p",
+     "from": 1,
+     "to": 40
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un gas percorre in senso orario il ciclo rettangolare del disegno, fra le pressioni di \\({{p}}\\ \\mathrm{kPa}\\) e \\({{2*p}}\\ \\mathrm{kPa}\\). Che cosa rappresenta l'area racchiusa?",
+   "explanation": "In espansione il gas compie lavoro a pressione alta, in compressione lo riceve a pressione bassa. La differenza, l'area del ciclo, è il lavoro netto compiuto.",
+   "figura": {
+    "w": 300,
+    "h": 200,
+    "alt": "Ciclo rettangolare nel piano pressione-volume, percorso in senso orario.",
+    "items": [
+     {
+      "t": "axes",
+      "o": [
+       40,
+       165
+      ],
+      "x": [
+       235,
+       "V"
+      ],
+      "y": [
+       145,
+       "p (kPa)"
+      ],
+      "sx": 1,
+      "sy": 1,
+      "xt": [],
+      "yt": [
+       [
+        45,
+        "{{p}}"
+       ],
+       [
+        90,
+        "{{2*p}}"
+       ]
+      ]
+     },
+     {
+      "t": "poly",
+      "pts": [
+       [
+        90,
+        75
+       ],
+       [
+        210,
+        75
+       ],
+       [
+        210,
+        120
+       ],
+       [
+        90,
+        120
+       ]
+      ],
+      "c": "force2",
+      "fill": true,
+      "close": true,
+      "w": 2.4
+     },
+     {
+      "t": "arrow",
+      "p": [
+       130,
+       75,
+       160,
+       75
+      ],
+      "s": "",
+      "c": "force2"
+     },
+     {
+      "t": "arrow",
+      "p": [
+       170,
+       120,
+       140,
+       120
+      ],
+      "s": "",
+      "c": "force2"
+     }
+    ]
+   },
+   "choices": [
+    {
+     "text": "il lavoro netto compiuto dal gas",
+     "correct": true
+    },
+    {
+     "text": "il calore assorbito dalla sorgente calda",
+     "why": "Il calore assorbito supera il lavoro: una parte viene ceduta."
+    },
+    {
+     "text": "la variazione di energia interna",
+     "why": "Dopo un ciclo l'energia interna torna al valore iniziale."
+    },
+    {
+     "text": "la variazione di temperatura",
+     "why": "Dopo un ciclo la temperatura torna quella iniziale."
+    },
+    {
+     "text": "il rendimento",
+     "why": "Il rendimento è il rapporto fra lavoro e calore assorbito."
+    }
+   ]
+  },
+  {
+   "id": "ag-p20-adiab",
+   "topic": "la pompa che scotta",
+   "concepts": [
+    "trasformazioni adiabatiche",
+    "primo principio della termodinamica"
+   ],
+   "difficulty": "base",
+   "seconds": 60,
+   "vars": [
+    {
+     "name": "n",
+     "from": 5,
+     "to": 60
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Dopo \\({{n}}\\) colpi rapidi la pompa di una bicicletta è calda. Da dove viene l'energia?",
+   "explanation": "La compressione è così rapida che il calore ha poco tempo per uscire: il lavoro compiuto sul gas ne aumenta l'energia interna, e la temperatura sale. L'attrito contribuisce poco.",
+   "choices": [
+    {
+     "text": "dal lavoro compiuto sul gas nella compressione",
+     "correct": true
+    },
+    {
+     "text": "dal calore assorbito dall'aria esterna",
+     "why": "L'aria esterna è più fredda della pompa."
+    },
+    {
+     "text": "dalla reazione chimica dell'ossigeno",
+     "why": "L'aria viene compressa senza reazioni."
+    },
+    {
+     "text": "dalla dilatazione del gas",
+     "why": "Espandendosi il gas si raffredderebbe."
+    },
+    {
+     "text": "dall'energia nucleare delle molecole",
+     "why": "I nuclei restano estranei a questi processi."
+    }
+   ]
+  },
+  {
+   "id": "ag-p20-entro",
+   "topic": "una stanza in ordine",
+   "concepts": [
+    "entropia di Clausius",
+    "secondo principio"
+   ],
+   "difficulty": "media",
+   "seconds": 75,
+   "vars": [
+    {
+     "name": "m",
+     "from": 1,
+     "to": 40
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un congelatore trasforma \\({{m}}\\ \\mathrm{kg}\\) d'acqua in ghiaccio, più ordinato, e l'entropia dell'acqua diminuisce. Il secondo principio è violato?",
+   "explanation": "Il secondo principio riguarda il sistema isolato intero. Il congelatore cede all'ambiente calore che ne aumenta l'entropia più di quanto diminuisca quella dell'acqua.",
+   "choices": [
+    {
+     "text": "no: l'entropia dell'ambiente aumenta di più",
+     "correct": true
+    },
+    {
+     "text": "sì, perché l'entropia aumenta sempre",
+     "why": "Aumenta quella totale; una parte del sistema può perderne."
+    },
+    {
+     "text": "no, perché il ghiaccio ha più entropia dell'acqua",
+     "why": "Il ghiaccio ne ha meno, perché è più ordinato."
+    },
+    {
+     "text": "sì, ma soltanto per breve tempo",
+     "why": "Il secondo principio vale in ogni istante per il totale."
+    },
+    {
+     "text": "no, perché l'entropia si conserva",
+     "why": "Si conserva l'energia; l'entropia totale cresce nei processi reali."
+    }
+   ]
   }
  ]
 }

@@ -919,6 +919,249 @@
      "why": "Il numero totale supera quello dei soli nucleoni magici."
     }
    ]
+  },
+  {
+   "id": "ag-p38-dimez",
+   "topic": "metà di che cosa",
+   "concepts": [
+    "legge del decadimento e tempo di dimezzamento"
+   ],
+   "difficulty": "base",
+   "seconds": 60,
+   "vars": [
+    {
+     "name": "t",
+     "from": 2,
+     "to": 60
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un nuclide ha tempo di dimezzamento di \\({{t}}\\) giorni. Dopo \\({{2*t}}\\) giorni, quanti nuclei iniziali restano?",
+   "explanation": "In ogni tempo di dimezzamento decade metà dei nuclei rimasti: dopo due resta un quarto. Ogni nucleo ha sempre la stessa probabilità di decadere, qualunque sia la sua età.",
+   "figura": {
+    "w": 300,
+    "h": 200,
+    "alt": "Grafico dei nuclei rimasti nel tempo: una curva che scende sempre più lentamente.",
+    "items": [
+     {
+      "t": "axes",
+      "o": [
+       40,
+       165
+      ],
+      "x": [
+       235,
+       "giorni"
+      ],
+      "y": [
+       145,
+       "nuclei"
+      ],
+      "sx": 1,
+      "sy": 1,
+      "xt": [
+       [
+        60,
+        "{{t}}"
+       ],
+       [
+        120,
+        "{{2*t}}"
+       ]
+      ],
+      "yt": []
+     },
+     {
+      "t": "curva",
+      "o": [
+       40,
+       165
+      ],
+      "sx": 1,
+      "sy": 1,
+      "f": "120*pow(2,-u/60)",
+      "da": 0,
+      "a": 220,
+      "c": "force2"
+     },
+     {
+      "t": "line",
+      "p": [
+       100,
+       105,
+       100,
+       165
+      ],
+      "c": "muted",
+      "dash": true
+     },
+     {
+      "t": "line",
+      "p": [
+       160,
+       135,
+       160,
+       165
+      ],
+      "c": "muted",
+      "dash": true
+     }
+    ]
+   },
+   "choices": [
+    {
+     "text": "un quarto",
+     "correct": true
+    },
+    {
+     "text": "nessuno",
+     "why": "Decade metà dei nuclei rimasti, invece di metà di quelli iniziali."
+    },
+    {
+     "text": "metà",
+     "why": "Metà resta dopo un solo tempo di dimezzamento."
+    },
+    {
+     "text": "un ottavo",
+     "why": "Un ottavo resta dopo tre tempi di dimezzamento."
+    },
+    {
+     "text": "tre quarti",
+     "why": "Tre quarti è la frazione già decaduta."
+    }
+   ]
+  },
+  {
+   "id": "ag-p38-ruther",
+   "topic": "palline che tornano indietro",
+   "concepts": [
+    "scoperta del nucleo e diffusione di Rutherford"
+   ],
+   "difficulty": "base",
+   "seconds": 60,
+   "vars": [
+    {
+     "name": "e",
+     "from": 4.0,
+     "to": 8.0,
+     "step": 0.2
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Particelle alfa da \\({{e|1}}\\ \\mathrm{MeV}\\) colpiscono una lamina d'oro: quasi tutte passano, pochissime rimbalzano. Che cosa ne dedusse Rutherford?",
+   "explanation": "Se quasi tutte passano, l'atomo è in gran parte vuoto; se alcune rimbalzano, carica positiva e massa sono concentrate in un volume minuscolo: il nucleo.",
+   "choices": [
+    {
+     "text": "carica positiva e massa stanno in un nucleo minuscolo",
+     "correct": true
+    },
+    {
+     "text": "la carica positiva è diffusa in tutto l'atomo",
+     "why": "Una carica diffusa devierebbe di poco ogni particella."
+    },
+    {
+     "text": "gli elettroni respingono le particelle alfa",
+     "why": "Gli elettroni sono troppo leggeri per farle rimbalzare."
+    },
+    {
+     "text": "gli atomi d'oro sono sfere piene",
+     "why": "Sfere piene fermerebbero quasi tutte le particelle."
+    },
+    {
+     "text": "le particelle alfa sono onde",
+     "why": "L'esperimento si spiega con la repulsione elettrica."
+    }
+   ]
+  },
+  {
+   "id": "ag-p38-neutr",
+   "topic": "nuclei pesanti e neutroni",
+   "concepts": [
+    "isotopi e valle di stabilità"
+   ],
+   "difficulty": "media",
+   "seconds": 75,
+   "vars": [
+    {
+     "name": "z",
+     "from": 50,
+     "to": 90
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un nucleo stabile con \\({{z}}\\) protoni ha più neutroni che protoni. Perché?",
+   "explanation": "La repulsione elettrica cresce con ogni coppia di protoni, mentre la forza nucleare lega soltanto i vicini. Neutroni in più aggiungono legame senza aggiungere repulsione.",
+   "choices": [
+    {
+     "text": "i neutroni aggiungono attrazione nucleare senza repulsione elettrica",
+     "correct": true
+    },
+    {
+     "text": "i neutroni hanno carica negativa e attirano i protoni",
+     "why": "I neutroni sono neutri."
+    },
+    {
+     "text": "i protoni si trasformano in neutroni per gravità",
+     "why": "La gravità nel nucleo è trascurabile."
+    },
+    {
+     "text": "i neutroni sono più leggeri",
+     "why": "Il neutrone è un poco più pesante del protone."
+    },
+    {
+     "text": "i neutroni stanno fuori dal nucleo",
+     "why": "Neutroni e protoni formano insieme il nucleo."
+    }
+   ]
+  },
+  {
+   "id": "ag-p38-dose",
+   "topic": "irradiare e contaminare",
+   "concepts": [
+    "dose di radiazione e protezione"
+   ],
+   "difficulty": "media",
+   "seconds": 75,
+   "vars": [
+    {
+     "name": "d",
+     "from": 1,
+     "to": 40
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Una mela riceve \\({{d}}\\ \\mathrm{kGy}\\) di raggi gamma per essere conservata. Diventa radioattiva?",
+   "explanation": "I raggi gamma di queste sorgenti danneggiano i microrganismi e lasciano intatti i nuclei: la mela è irradiata, senza contenere sostanze radioattive. Sarebbe contaminata se queste vi si depositassero.",
+   "choices": [
+    {
+     "text": "no: è stata irradiata, senza essere contaminata",
+     "correct": true
+    },
+    {
+     "text": "sì, perché ha assorbito radiazione",
+     "why": "L'energia assorbita rompe molecole, lasciando intatti i nuclei."
+    },
+    {
+     "text": "sì, per un tempo di dimezzamento",
+     "why": "Mancano nuclei radioattivi che decadano."
+    },
+    {
+     "text": "no, perché i raggi gamma si fermano sulla buccia",
+     "why": "I raggi gamma attraversano la mela."
+    },
+    {
+     "text": "sì, ma soltanto la buccia",
+     "why": "Nessuna parte contiene nuclei radioattivi in più."
+    }
+   ]
   }
  ]
 }

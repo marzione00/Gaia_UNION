@@ -961,6 +961,287 @@
      "why": "Il fattore vale due, dal doppio passaggio."
     }
    ]
+  },
+  {
+   "id": "ag-p28-fase",
+   "topic": "dove le onde si spengono",
+   "concepts": [
+    "sovrapposizione e fase",
+    "differenza di cammino"
+   ],
+   "difficulty": "base",
+   "seconds": 60,
+   "vars": [
+    {
+     "name": "l",
+     "from": 400,
+     "to": 700,
+     "step": 10
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Due fasci coerenti di \\({{l}}\\ \\mathrm{nm}\\), uguali in intensità, arrivano in un punto con una differenza di cammino di mezza lunghezza d'onda. Che cosa si vede?",
+   "explanation": "Mezza lunghezza d'onda di differenza mette le onde in opposizione di fase: una cresta su un ventre. Si cancellano, e l'energia mancante si trova nelle frange luminose.",
+   "choices": [
+    {
+     "text": "buio",
+     "correct": true
+    },
+    {
+     "text": "luce quattro volte più intensa di un solo fascio",
+     "why": "Accade quando le onde arrivano in fase."
+    },
+    {
+     "text": "luce doppia di un solo fascio",
+     "why": "Le intensità si sommano quando i fasci sono incoerenti."
+    },
+    {
+     "text": "la stessa luce di un solo fascio",
+     "why": "Le ampiezze si sommano con segno opposto."
+    },
+    {
+     "text": "luce di un altro colore",
+     "why": "La sovrapposizione lascia invariata la frequenza."
+    }
+   ]
+  },
+  {
+   "id": "ag-p28-fend",
+   "topic": "fenditure più vicine",
+   "concepts": [
+    "esperimento di Young"
+   ],
+   "difficulty": "media",
+   "seconds": 75,
+   "vars": [
+    {
+     "name": "d",
+     "from": 100,
+     "to": 500,
+     "step": 10
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Nell'esperimento di Young due fenditure distano \\({{d}}\\ \\mathrm{\\mu m}\\). Se si avvicinano, le frange sullo schermo:",
+   "explanation": "La distanza fra le frange è \\(\\lambda L/d\\): riducendo la distanza fra le fenditure le frange si allargano.",
+   "figura": {
+    "w": 320,
+    "h": 170,
+    "alt": "Due fenditure vicine da cui partono due raggi verso lo stesso punto di uno schermo.",
+    "items": [
+     {
+      "t": "poly",
+      "pts": [
+       [
+        110,
+        15
+       ],
+       [
+        110,
+        65
+       ]
+      ],
+      "c": "ax",
+      "w": 4
+     },
+     {
+      "t": "poly",
+      "pts": [
+       [
+        110,
+        73
+       ],
+       [
+        110,
+        97
+       ]
+      ],
+      "c": "ax",
+      "w": 4
+     },
+     {
+      "t": "poly",
+      "pts": [
+       [
+        110,
+        105
+       ],
+       [
+        110,
+        155
+       ]
+      ],
+      "c": "ax",
+      "w": 4
+     },
+     {
+      "t": "line",
+      "p": [
+       110,
+       69,
+       285,
+       45
+      ],
+      "c": "force"
+     },
+     {
+      "t": "line",
+      "p": [
+       110,
+       101,
+       285,
+       45
+      ],
+      "c": "force2"
+     },
+     {
+      "t": "line",
+      "p": [
+       285,
+       15,
+       285,
+       155
+      ],
+      "c": "ax",
+      "w": 3
+     },
+     {
+      "t": "arrow",
+      "p": [
+       30,
+       85,
+       90,
+       85
+      ],
+      "s": "",
+      "c": "force"
+     },
+     {
+      "t": "text",
+      "p": [
+       92,
+       112
+      ],
+      "s": "d",
+      "size": 13
+     }
+    ]
+   },
+   "choices": [
+    {
+     "text": "si allontanano fra loro",
+     "correct": true
+    },
+    {
+     "text": "si avvicinano fra loro",
+     "why": "La distanza fra le fenditure sta al denominatore."
+    },
+    {
+     "text": "restano dove sono, più deboli",
+     "why": "Cambia la differenza di cammino in ogni punto dello schermo."
+    },
+    {
+     "text": "cambiano colore",
+     "why": "Il colore dipende dalla sorgente."
+    },
+    {
+     "text": "scompaiono",
+     "why": "Le frange restano finché i fasci sono coerenti."
+    }
+   ]
+  },
+  {
+   "id": "ag-p28-sapone",
+   "topic": "i colori di una bolla",
+   "concepts": [
+    "interferenza nei film sottili",
+    "colori strutturali"
+   ],
+   "difficulty": "base",
+   "seconds": 60,
+   "vars": [
+    {
+     "name": "s",
+     "from": 100,
+     "to": 800,
+     "step": 20
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Una bolla di sapone spessa circa \\({{s}}\\ \\mathrm{nm}\\) mostra colori cangianti, benché l'acqua sia trasparente. Da dove vengono?",
+   "explanation": "La luce riflessa dalla faccia esterna interferisce con quella riflessa dalla faccia interna. Lo spessore decide quali colori si rinforzano, e per questo cambiano dove la bolla è più sottile.",
+   "choices": [
+    {
+     "text": "dall'interferenza fra le riflessioni sulle due facce",
+     "correct": true
+    },
+    {
+     "text": "da pigmenti nel sapone",
+     "why": "Il liquido è quasi incolore; i colori cambiano con lo spessore."
+    },
+    {
+     "text": "dalla dispersione, come in un prisma",
+     "why": "Un film così sottile disperde pochissimo."
+    },
+    {
+     "text": "dalla diffusione dell'aria interna",
+     "why": "L'aria dentro la bolla è trasparente."
+    },
+    {
+     "text": "dalla polarizzazione della luce del Sole",
+     "why": "I colori compaiono anche con luce artificiale."
+    }
+   ]
+  },
+  {
+   "id": "ag-p28-coer",
+   "topic": "due lampadine senza frange",
+   "concepts": [
+    "coerenza"
+   ],
+   "difficulty": "media",
+   "seconds": 75,
+   "vars": [
+    {
+     "name": "p",
+     "from": 5,
+     "to": 100,
+     "step": 5
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Due lampadine da \\({{p}}\\ \\mathrm{W}\\) illuminano la stessa parete, e le frange di interferenza mancano. Perché?",
+   "explanation": "Gli atomi delle lampadine emettono con fasi casuali, che cambiano miliardi di volte al secondo: le frange si spostano di continuo e l'occhio vede la media. Serve luce coerente.",
+   "choices": [
+    {
+     "text": "le loro fasi cambiano in modo casuale e le frange si cancellano in media",
+     "correct": true
+    },
+    {
+     "text": "la loro luce è troppo debole",
+     "why": "L'interferenza è indipendente dall'intensità."
+    },
+    {
+     "text": "la luce bianca è incapace di interferire",
+     "why": "Interferisce: lo mostrano le bolle di sapone."
+    },
+    {
+     "text": "le lampadine sono troppo vicine",
+     "why": "Conta la relazione di fase fra le sorgenti."
+    },
+    {
+     "text": "la parete assorbe le frange",
+     "why": "Le frange stabili sarebbero visibili su qualunque parete chiara."
+    }
+   ]
   }
  ]
 }

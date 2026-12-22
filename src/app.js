@@ -1,4 +1,5 @@
 import './compat.js';
+import { aggiorna as aggiornaPadronanza, unitaDaRipassare, deboli as concettiDeboli, conta as contaPadronanza, moduloPer } from './quiz/padronanza.js';
 import { AtlasUI } from './navigation/atlas-ui.js';
 import { CourseUI } from './education/course-ui.js';
 import { loadCurriculum } from './education/curriculum-loader.js';
@@ -234,7 +235,7 @@ function updateHash(mode = 'replace') {
         q.set('page', String(S.pdfPage));
     }
     // The simulation in progress travels in the address (2.1.0), so the same prova can be shared or reopened.
-    if (S.scene === 'terminale' && S.terminal?.run) { q.set('ambito', S.terminal.run.scope); q.set('seme', String(S.terminal.run.seed)); q.set('quesiti', String(S.terminal.run.questions.length)); if (S.terminal.run.avanzati) q.set('avanzati', '1'); }
+    if (S.scene === 'terminale' && S.terminal?.run && !S.terminal.run.modelli) { q.set('ambito', S.terminal.run.scope); q.set('seme', String(S.terminal.run.seed)); q.set('quesiti', String(S.terminal.run.questions.length)); if (S.terminal.run.avanzati) q.set('avanzati', '1'); }
     if (moduleShelf?.open && moduleShelf.moduleId) q.set('modulo', moduleKey(moduleShelf.unit, moduleShelf.moduleId));
     const hash = `#/${S.scene}?${q}`;
     if (location.hash !== hash)
@@ -813,6 +814,11 @@ function notebookUI(x, by, ww, hh) {
     else grid(plates, 236, 86, ({ sp, i }, cx, y) => { R.roundRect(cx, y + 4, 224, 74, 10, color(T.raised, .7), color(T.line, 1)); lifeGlyph(sp.kind, cx + 34, y + 40, [...sp.color.map(v => Math.min(1, v * 1.35)), 1]); U.text(fit(sp.name, 150, 'mini'), cx + 66, y + 14, 'mini', C.pale); U.text(fit(sp.label, 150, 'micro'), cx + 66, y + 36, 'micro', C.muted); U.text(fit(`pianeta ${i + 1} · ${genomes[i] ? data.modules.find(u => u.planetIndex === i)?.title || '' : ''}`, 150, 'micro'), cx + 66, y + 54, 'micro', C.dim); });
     // The results of the console of the simulations (2.1.0), most recent first, with the seed that repeats the prova.
     const prove = [...store.data.simulazioni].reverse();
+    // 2.7.0: la padronanza dei concetti, misurata sugli ultimi esiti di ciascuno.
+    const pn = contaPadronanza(store.data.padronanza), pd = concettiDeboli(store.data.padronanza);
+    head(`Padronanza dei concetti · ${pn.debole} da riprendere · ${pn.avviato} avviati · ${pn.saldo} acquisiti`);
+    if (!pd.length) note(pn.avviato + pn.saldo ? 'Nessun concetto debole: gli ultimi esiti reggono.' : 'Ogni prova consegnata misura qui i concetti delle sue unità.');
+    else grid(pd.slice(0, 12), 236, 62, (c, cx, y) => { R.roundRect(cx, y + 4, 224, 50, 10, color(T.raised, .7), color(T.line, 1)); U.text(fit(c.concetto, 200, 'mini'), cx + 12, y + 11, 'mini', C.pale); U.text(fit(`${moduleById(c.unita)?.title || c.unita} · ${Math.round(c.quota * c.esiti)}/${c.esiti}`, 200, 'micro'), cx + 12, y + 32, 'micro', C.amber); const m = moduloPer(moduleShelf?.index, c.unita, c.concetto); if (m) U.buttons.push({ id: 'studia-' + c.unita + '-' + c.concetto, label: 'Studia ' + c.concetto, x: cx, y: y + 4, w: 224, h: 50, action: () => moduleShelf.openModule(m.key, { from: 'ricerca' }) }); });
     head(`Simulazioni · ${prove.length ? prove.length + (prove.length === 1 ? ' prova' : ' prove') : 'nessuna prova'}`);
     if (!prove.length) note('Le simulazioni consegnate nella console (pagina SIMULAZIONI del catalogo) lasciano qui il loro esito.');
     else grid(prove, 236, 86, (p, cx, y) => {
@@ -3228,8 +3234,8 @@ function openTerminal() {
     S.termScroll = 0;
     banche.register().then(() => {
         const saved = store.data.simulazione;
-        if (!saved || !knownScope(banche.registerData, saved.scope)) return;
-        return banche.need(saved.scope).then(banks => { if (termResume(S.terminal, saved, banks, Date.now())) say('Simulazione ripresa dove l’avevi lasciata.'); });
+        if (!saved || (!saved.modelli && !knownScope(banche.registerData, saved.scope))) return;
+        return banche.need(saved.modelli ? unitaDaRipassare(store.data.padronanza).join(',') : saved.scope).then(banks => { if (termResume(S.terminal, saved, banks, Date.now())) say('Simulazione ripresa dove l’avevi lasciata.'); });
     }).catch(() => say('Registro delle simulazioni irraggiungibile. Riprova più tardi.'));
     startEdit('terminale');
 }
@@ -3240,8 +3246,10 @@ function saveRun() {
     store.data.simulazione = t.run && !t.run.ended ? termSnapshot(t) : null;
     store.data.preferences.avanzati = !!t.avanzati;
     const r = t.report;
+    // 2.7.0: la prova consegnata entra una volta sola nella padronanza dei concetti.
+    if (r && t.run?.ended && !r.registrata) { aggiornaPadronanza(store.data.padronanza, t.run.questions, t.run.answers, new Date().toISOString().slice(0, 10)); r.registrata = true; }
     if (r && store.data.simulazioni.at(-1)?.seed !== r.seed)
-        store.data.simulazioni = [...store.data.simulazioni, { scope: r.scope, centesimi: r.centesimi, total: r.total, correct: r.correct, wrong: r.wrong, unanswered: r.unanswered, seed: r.seed, at: new Date().toISOString().slice(0, 10) }].slice(-12);
+        store.data.simulazioni = [...store.data.simulazioni, { scope: r.scope, centesimi: r.centesimi, total: r.total, correct: r.correct, wrong: r.wrong, unanswered: r.unanswered, seed: r.seed, at: new Date().toISOString().slice(0, 10) }].slice(-60);
     store.save();
 }
 /** Runs one line of the console, reading the banks the command needs before handing it over. */
@@ -3257,9 +3265,13 @@ async function termCommand(text) {
             else await banche.need(head === 'SIM' ? (parts[1] || 'tutto') : (parts[2] || t.run?.scope || t.report?.scope || 'tutto'), t.avanzati);
         } catch { say('Banca dei modelli non raggiungibile.'); }
         S.termBusy = false;
+    } else if (head === 'RECUPERO' || head === 'RECUPERA') {
+        const u = unitaDaRipassare(store.data.padronanza);
+        if (u.length) { S.termBusy = true; try { await banche.need(u.join(','), true); } catch { say('Banca dei modelli non raggiungibile.'); } S.termBusy = false; }
     }
     const prima = t.run?.seed ?? null;
-    runCommand(t, text, { banks: banche.loaded(), catalogo: banche.registerData ? scopesFromRegister(banche.registerData, t.avanzati) : null, now: Date.now() });
+    runCommand(t, text, { banks: banche.loaded(), catalogo: banche.registerData ? scopesFromRegister(banche.registerData, t.avanzati) : null, now: Date.now(), padronanza: store.data.padronanza, moduli: moduleShelf?.index || null });
+    if (t.studia) { const k = t.studia; t.studia = null; moduleShelf?.openModule(k, { from: 'ricerca' }); }
     // 2.3.0: una prova che parte chiude la scelta; il comando SCEGLI la riapre.
     if (t.run && !t.run.ended && S.termScelta) S.termScelta.aperta = false;
     if (t.scegli) { t.scegli = false; apriScelta(); }
@@ -3411,7 +3423,11 @@ function terminaleUI() {
     const bh = mobile ? 42 : 44, by = h - (mobile ? 118 : 110) - (rows - 1) * (bh + 8);
     const corrente = run ? t.run.questions[t.run.index] : null, data = corrente ? t.run.answers[corrente.id] : null;
     const rect = { x, y, w: cw, h: Math.max(160, by - y - 16) };
-    const registro = lato ? { ...rect, w: cw - lato - 14 } : rect;
+    const registro = lato ? { ...rect, w: cw - lato - 14 } : { ...rect };
+    // 2.7.0: la figura del quesito: sotto la mappa sullo schermo largo, sopra il registro sugli altri.
+    const consultato = run ? corrente : t.run?.ended ? t.run.questions.find(q => q.id === t.lines.findLast?.(l => l.question)?.question) : null, figura = consultato?.figura || null;
+    const altaFigura = figura ? (lato ? Math.min(Math.round(rect.h * .42), 250) : Math.min(Math.round(rect.h * .38), 220)) : 0;
+    if (altaFigura && !lato) { registro.y += altaFigura + 8; registro.h -= altaFigura + 8; }
     // 2.3.0: alla prima apertura, senza una prova in corso né un comando in arrivo, la pagina mostra la scelta.
     // Una prova in corso la chiude, perché la scelta vale soltanto prima di cominciare.
     if (!S.termScelta && !run && !S.termQueue && banche.registerData) apriScelta();
@@ -3450,9 +3466,10 @@ function terminaleUI() {
     const sec = run ? termTrascorso(t, adesso) : 0, ore = Math.floor(sec / 3600);
     const orologio = run ? (ore ? ore + ':' : '') + due(ore ? Math.floor(sec / 60) % 60 : Math.floor(sec / 60)) + ':' + due(sec % 60) : '';
     const storia = store.data.simulazioni || [];
+    if (altaFigura && !(S.termMappa && !lato)) paintFigura(R, C, color, lato ? { x: x + cw - lato, y: y + rect.h - altaFigura, w: lato, h: altaFigura } : { x: rect.x, y: rect.y, w: rect.w, h: altaFigura }, figura);
     const vediMappa = lato || (S.termMappa && t.run);
     if (vediMappa) {
-        const mr = lato ? { x: x + cw - lato, y, w: lato, h: rect.h } : { x: rect.x + 6, y: rect.y + 6, w: rect.w - 12, h: rect.h - 12 };
+        const mr = lato ? { x: x + cw - lato, y, w: lato, h: rect.h - (altaFigura ? altaFigura + 8 : 0) } : { x: rect.x + 6, y: rect.y + 6, w: rect.w - 12, h: rect.h - 12 };
         const m = paintMappa(R, C, color, mr, t, { now: adesso, hover: U.hover, storia, orologio, sopra: !lato });
         if (!lato) {
             U.buttons.push({ id: 'term-mappa-sfondo', label: 'Mappa della prova', ...mr, action: () => {} });
@@ -3468,6 +3485,13 @@ function terminaleUI() {
     for (const s of ultime.values()) {
         if (U.hover === 'term-scelta-' + s.answer && data !== s.answer) R.roundRect(s.x, s.y, s.w, s.h, 7, color('#8ab8ff', .12));
         U.buttons.push({ id: 'term-scelta-' + s.answer, label: 'Risposta ' + s.answer, x: s.x, y: s.y, w: s.w, h: s.h, action: () => { termCommand(s.answer); startEdit('terminale'); } });
+    }
+    // 2.7.0: i concetti da riprendere aprono il loro modulo con un tocco; vale l'ultimo elenco scritto.
+    const concetti = new Map();
+    for (const l of S.termGrid.legami) concetti.set(l.n, l);
+    for (const l of concetti.values()) {
+        if (U.hover === 'term-studia-' + l.n) R.roundRect(l.x, l.y, l.w, l.h, 6, color('#ff9c8a', .14));
+        U.buttons.push({ id: 'term-studia-' + l.n, label: 'Studia il concetto ' + l.n, x: l.x, y: l.y, w: l.w, h: l.h, action: () => termCommand('STUDIA ' + l.n) });
     }
     drawTermKeys(t, tasti, x, by, cw, bh, rows, mobile);
 }

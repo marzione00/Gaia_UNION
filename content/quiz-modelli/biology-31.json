@@ -1251,6 +1251,112 @@
      "why": "Hubble è nello spazio."
     }
    ]
+  },
+  {
+   "id": "ag-b31-fondo",
+   "topic": "che cosa dice il calo",
+   "concepts": [
+    "curva di luce",
+    "profondità del transito"
+   ],
+   "difficulty": "base",
+   "seconds": 60,
+   "vars": [
+    {
+     "name": "d",
+     "from": 0.1,
+     "to": 2.0,
+     "step": 0.05
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "La luce di una stella cala dello \\({{d|2}}\\)% per poche ore, come nel disegno, e il calo si ripete a intervalli regolari. Che cosa si ricava dalla sua profondità?",
+   "explanation": "La profondità è il rapporto fra l'area del disco del pianeta e quella della stella: dà il raggio del pianeta in unità di quello della stella. L'intervallo fra i cali dà il periodo.",
+   "figura": {
+    "w": 320,
+    "h": 170,
+    "alt": "Luce di una stella nel tempo: costante, poi un calo con il fondo quasi piatto, poi di nuovo costante.",
+    "items": [
+     {
+      "t": "axes",
+      "o": [
+       40,
+       145
+      ],
+      "x": [
+       255,
+       "ore"
+      ],
+      "y": [
+       125,
+       "luce"
+      ],
+      "sx": 1,
+      "sy": 1,
+      "xt": [],
+      "yt": []
+     },
+     {
+      "t": "poly",
+      "pts": [
+       [
+        40,
+        50
+       ],
+       [
+        110,
+        50
+       ],
+       [
+        126,
+        98
+       ],
+       [
+        160,
+        102
+       ],
+       [
+        194,
+        98
+       ],
+       [
+        210,
+        50
+       ],
+       [
+        285,
+        50
+       ]
+      ],
+      "c": "force2",
+      "w": 2.6
+     }
+    ]
+   },
+   "choices": [
+    {
+     "text": "il raggio del pianeta rispetto a quello della stella",
+     "correct": true
+    },
+    {
+     "text": "la massa del pianeta",
+     "why": "La massa richiede le velocità radiali."
+    },
+    {
+     "text": "la temperatura del pianeta",
+     "why": "La temperatura si studia con le eclissi secondarie."
+    },
+    {
+     "text": "la distanza della stella da noi",
+     "why": "La profondità è un rapporto, indipendente dalla distanza."
+    },
+    {
+     "text": "la composizione dell'atmosfera",
+     "why": "Serve lo spettro durante il transito."
+    }
+   ]
   }
  ]
 }

@@ -1368,6 +1368,404 @@
      "why": "La derivata moltiplica il coefficiente per il tempo invece di sommarli."
     }
    ]
+  },
+  {
+   "id": "ag-p03-pend",
+   "topic": "che cosa dice la pendenza",
+   "concepts": [
+    "grafico posizione-tempo e pendenza"
+   ],
+   "difficulty": "base",
+   "seconds": 60,
+   "vars": [
+    {
+     "name": "a",
+     "from": 2,
+     "to": 20
+    },
+    {
+     "name": "b",
+     "from": 1,
+     "to": 3
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Nel grafico posizione-tempo il tratto A sale da 0 a \\({{a*b}}\\ \\mathrm{m}\\) in \\({{b}}\\ \\mathrm{s}\\), e il tratto B resta orizzontale. Che cosa fa il corpo nel tratto B?",
+   "explanation": "La pendenza del grafico posizione-tempo è la velocità. Nel tratto orizzontale la pendenza è nulla: il corpo resta fermo alla posizione raggiunta.",
+   "figura": {
+    "w": 300,
+    "h": 200,
+    "alt": "Grafico posizione-tempo: un tratto A che sale e un tratto B orizzontale.",
+    "items": [
+     {
+      "t": "axes",
+      "o": [
+       40,
+       165
+      ],
+      "x": [
+       235,
+       "t (s)"
+      ],
+      "y": [
+       145,
+       "x (m)"
+      ],
+      "sx": 1,
+      "sy": 1,
+      "xt": [
+       [
+        90,
+        "{{b}}"
+       ]
+      ],
+      "yt": [
+       [
+        90,
+        "{{a*b}}"
+       ]
+      ]
+     },
+     {
+      "t": "poly",
+      "pts": [
+       [
+        40,
+        165
+       ],
+       [
+        130,
+        75
+       ],
+       [
+        250,
+        75
+       ]
+      ],
+      "c": "force2",
+      "w": 2.6
+     },
+     {
+      "t": "text",
+      "p": [
+       80,
+       105
+      ],
+      "s": "A",
+      "size": 13
+     },
+     {
+      "t": "text",
+      "p": [
+       190,
+       65
+      ],
+      "s": "B",
+      "size": 13
+     }
+    ]
+   },
+   "choices": [
+    {
+     "text": "resta fermo",
+     "correct": true
+    },
+    {
+     "text": "si muove con velocità costante di \\({{a}}\\ \\mathrm{m/s}\\)",
+     "why": "Quella è la velocità nel tratto A."
+    },
+    {
+     "text": "torna indietro",
+     "why": "Per tornare indietro la posizione dovrebbe diminuire."
+    },
+    {
+     "text": "rallenta gradualmente",
+     "why": "La pendenza è nulla lungo tutto il tratto, senza variazioni."
+    },
+    {
+     "text": "avanza in orizzontale",
+     "why": "L'asse orizzontale è il tempo; la posizione resta costante."
+    }
+   ]
+  },
+  {
+   "id": "ag-p03-media",
+   "topic": "media delle velocità",
+   "concepts": [
+    "velocità media"
+   ],
+   "difficulty": "media",
+   "seconds": 75,
+   "vars": [
+    {
+     "name": "v",
+     "from": 20,
+     "to": 80,
+     "step": 2
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un rover percorre metà della strada a \\({{v}}\\ \\mathrm{km/h}\\) e l'altra metà a \\({{3*v}}\\ \\mathrm{km/h}\\). La sua velocità media è:",
+   "explanation": "La velocità media è lo spazio totale diviso per il tempo totale. Il tratto lento dura di più e pesa di più: \\(\\bar v=2v_1v_2/(v_1+v_2)=\\)\\({{1.5*v}}\\ \\mathrm{km/h}\\), meno della media aritmetica \\({{2*v}}\\ \\mathrm{km/h}\\).",
+   "choices": [
+    {
+     "text": "minore di \\({{2*v}}\\ \\mathrm{km/h}\\), perché il tratto lento dura di più",
+     "correct": true
+    },
+    {
+     "text": "uguale a \\({{2*v}}\\ \\mathrm{km/h}\\), perché le due metà sono uguali",
+     "why": "Sono uguali le distanze; i tempi sono diversi."
+    },
+    {
+     "text": "maggiore di \\({{2*v}}\\ \\mathrm{km/h}\\), perché il tratto veloce conta di più",
+     "why": "Il tratto veloce dura meno e pesa meno."
+    },
+    {
+     "text": "uguale a \\({{4*v}}\\ \\mathrm{km/h}\\), la somma delle due",
+     "why": "La media sta sempre fra le due velocità."
+    },
+    {
+     "text": "impossibile da stabilire senza conoscere la strada",
+     "why": "La lunghezza si semplifica nel rapporto fra spazio e tempo."
+    }
+   ]
+  },
+  {
+   "id": "ag-p03-area",
+   "topic": "l'area sotto il grafico",
+   "concepts": [
+    "grafico velocità-tempo e area"
+   ],
+   "difficulty": "base",
+   "seconds": 60,
+   "vars": [
+    {
+     "name": "v",
+     "from": 2,
+     "to": 30
+    },
+    {
+     "name": "t",
+     "from": 2,
+     "to": 12
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Nel grafico velocità-tempo una retta orizzontale sta a \\({{v}}\\ \\mathrm{m/s}\\) per \\({{t}}\\ \\mathrm{s}\\). Che cosa rappresenta l'area sotto la retta?",
+   "explanation": "L'area è velocità per tempo, cioè lo spostamento: \\({{v*t}}\\ \\mathrm{m}\\). La regola vale anche per velocità variabili, sommando tante strisce sottili.",
+   "figura": {
+    "w": 300,
+    "h": 200,
+    "alt": "Grafico velocità-tempo: una retta orizzontale, con l’area fra la retta e l’asse del tempo.",
+    "items": [
+     {
+      "t": "poly",
+      "pts": [
+       [
+        40,
+        165
+       ],
+       [
+        40,
+        75
+       ],
+       [
+        220,
+        75
+       ],
+       [
+        220,
+        165
+       ]
+      ],
+      "c": "muted",
+      "fill": true
+     },
+     {
+      "t": "axes",
+      "o": [
+       40,
+       165
+      ],
+      "x": [
+       235,
+       "t (s)"
+      ],
+      "y": [
+       145,
+       "v (m/s)"
+      ],
+      "sx": 1,
+      "sy": 1,
+      "xt": [
+       [
+        180,
+        "{{t}}"
+       ]
+      ],
+      "yt": [
+       [
+        90,
+        "{{v}}"
+       ]
+      ]
+     },
+     {
+      "t": "line",
+      "p": [
+       40,
+       75,
+       220,
+       75
+      ],
+      "c": "force2",
+      "w": 2.6
+     }
+    ]
+   },
+   "choices": [
+    {
+     "text": "lo spostamento del corpo",
+     "correct": true
+    },
+    {
+     "text": "l'accelerazione del corpo",
+     "why": "L'accelerazione è la pendenza del grafico, qui nulla."
+    },
+    {
+     "text": "la velocità media",
+     "why": "La velocità media è lo spostamento diviso per il tempo."
+    },
+    {
+     "text": "il tempo impiegato",
+     "why": "Il tempo si legge sull'asse orizzontale."
+    },
+    {
+     "text": "la posizione iniziale",
+     "why": "Il grafico della velocità lascia ignota la posizione di partenza."
+    }
+   ]
+  },
+  {
+   "id": "ag-p03-incontro",
+   "topic": "due rette che si incrociano",
+   "concepts": [
+    "incontro e sorpasso di due corpi"
+   ],
+   "difficulty": "base",
+   "seconds": 60,
+   "vars": [
+    {
+     "name": "d",
+     "from": 10,
+     "to": 200,
+     "step": 10
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Nel grafico posizione-tempo le rette di due rover, partiti a \\({{d}}\\ \\mathrm{m}\\) di distanza, si incrociano in un punto. Che cosa accade in quel momento?",
+   "explanation": "Il punto comune indica stessa posizione allo stesso istante: i rover si incontrano. Le velocità sono le pendenze, che restano diverse.",
+   "figura": {
+    "w": 300,
+    "h": 200,
+    "alt": "Grafico posizione-tempo con due rette di pendenza diversa che si incrociano.",
+    "items": [
+     {
+      "t": "axes",
+      "o": [
+       40,
+       165
+      ],
+      "x": [
+       235,
+       "t"
+      ],
+      "y": [
+       145,
+       "x"
+      ],
+      "sx": 1,
+      "sy": 1,
+      "xt": [],
+      "yt": [
+       [
+        60,
+        "{{d}} m"
+       ]
+      ]
+     },
+     {
+      "t": "poly",
+      "pts": [
+       [
+        40,
+        165
+       ],
+       [
+        240,
+        45
+       ]
+      ],
+      "c": "force2",
+      "w": 2.6
+     },
+     {
+      "t": "poly",
+      "pts": [
+       [
+        40,
+        105
+       ],
+       [
+        240,
+        75
+       ]
+      ],
+      "c": "force",
+      "w": 2.6
+     },
+     {
+      "t": "circle",
+      "p": [
+       173,
+       85,
+       4
+      ],
+      "s": "",
+      "c": "force4"
+     }
+    ]
+   },
+   "choices": [
+    {
+     "text": "i rover sono nello stesso posto allo stesso istante",
+     "correct": true
+    },
+    {
+     "text": "i rover hanno la stessa velocità",
+     "why": "Le velocità sono le pendenze, diverse in un incrocio."
+    },
+    {
+     "text": "i rover si fermano",
+     "why": "Le rette proseguono con la stessa pendenza."
+    },
+    {
+     "text": "i rover hanno percorso la stessa distanza",
+     "why": "Sono partiti da posizioni diverse."
+    },
+    {
+     "text": "i rover invertono il moto",
+     "why": "Il verso cambia quando cambia il segno della pendenza."
+    }
+   ]
   }
  ]
 }

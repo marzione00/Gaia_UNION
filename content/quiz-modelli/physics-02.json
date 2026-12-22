@@ -1919,6 +1919,236 @@
      "why": "Il tempo totale è già quello dichiarato, senza raddoppiarlo."
     }
    ]
+  },
+  {
+   "id": "ag-p02-somma",
+   "topic": "quanto può valere una somma",
+   "concepts": [
+    "somma e differenza di vettori",
+    "modulo, direzione e verso"
+   ],
+   "difficulty": "base",
+   "seconds": 60,
+   "vars": [
+    {
+     "name": "a",
+     "from": 4,
+     "to": 40
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Due spostamenti hanno moduli \\({{a+3}}\\ \\mathrm{m}\\) e \\({{a}}\\ \\mathrm{m}\\), con direzioni ignote. Quale valore è impossibile per il modulo della loro somma?",
+   "explanation": "Il modulo della somma sta fra la differenza dei moduli, \\({{3}}\\ \\mathrm{m}\\), e la loro somma, \\({{2*a+3}}\\ \\mathrm{m}\\). Un valore di \\({{1}}\\ \\mathrm{m}\\) cade fuori da questo intervallo.",
+   "choices": [
+    {
+     "text": "\\({{1}}\\ \\mathrm{m}\\)",
+     "correct": true
+    },
+    {
+     "text": "\\({{3}}\\ \\mathrm{m}\\)",
+     "why": "Si ottiene quando i due spostamenti sono opposti."
+    },
+    {
+     "text": "\\({{2*a+3}}\\ \\mathrm{m}\\)",
+     "why": "Si ottiene quando i due spostamenti hanno lo stesso verso."
+    },
+    {
+     "text": "\\({{a+3}}\\ \\mathrm{m}\\)",
+     "why": "Sta fra la differenza e la somma dei moduli."
+    },
+    {
+     "text": "\\({{a+1}}\\ \\mathrm{m}\\)",
+     "why": "Sta fra la differenza e la somma dei moduli."
+    }
+   ]
+  },
+  {
+   "id": "ag-p02-scal",
+   "topic": "un prodotto nullo",
+   "concepts": [
+    "prodotto scalare"
+   ],
+   "difficulty": "base",
+   "seconds": 60,
+   "vars": [
+    {
+     "name": "f",
+     "from": 5,
+     "to": 100,
+     "step": 5
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Una forza di \\({{f}}\\ \\mathrm{N}\\) agisce su un corpo che si sposta, e il prodotto scalare fra forza e spostamento vale zero. Che cosa si può dire, se lo spostamento è diverso da zero?",
+   "explanation": "Il prodotto scalare \\(Fs\\cos\\theta\\) si annulla quando \\(\\cos\\theta=0\\): forza e spostamento sono perpendicolari, e la forza compie lavoro nullo.",
+   "figura": {
+    "w": 300,
+    "h": 180,
+    "alt": "Un corpo con due frecce perpendicolari: lo spostamento in orizzontale e la forza in verticale.",
+    "items": [
+     {
+      "t": "ground",
+      "p": [
+       20,
+       140,
+       280
+      ]
+     },
+     {
+      "t": "rect",
+      "p": [
+       60,
+       100,
+       50,
+       40
+      ],
+      "s": "",
+      "c": "body"
+     },
+     {
+      "t": "arrow",
+      "p": [
+       110,
+       120,
+       230,
+       120
+      ],
+      "s": "s",
+      "c": "force2"
+     },
+     {
+      "t": "arrow",
+      "p": [
+       85,
+       100,
+       85,
+       35
+      ],
+      "s": "F",
+      "c": "force"
+     }
+    ]
+   },
+   "choices": [
+    {
+     "text": "forza e spostamento sono perpendicolari",
+     "correct": true
+    },
+    {
+     "text": "forza e spostamento sono paralleli",
+     "why": "Con vettori paralleli il coseno vale uno e il prodotto è massimo."
+    },
+    {
+     "text": "forza e spostamento sono opposti",
+     "why": "Con vettori opposti il prodotto è negativo."
+    },
+    {
+     "text": "la forza è nulla",
+     "why": "La forza data è diversa da zero; si annulla il coseno dell'angolo."
+    },
+    {
+     "text": "la forza cresce durante lo spostamento",
+     "why": "Il valore nullo del prodotto dipende dall'angolo."
+    }
+   ]
+  },
+  {
+   "id": "ag-p02-assi",
+   "topic": "girare gli assi",
+   "concepts": [
+    "cambio di assi e rotazioni",
+    "invarianza del modulo e del prodotto scalare"
+   ],
+   "difficulty": "media",
+   "seconds": 75,
+   "vars": [
+    {
+     "name": "g",
+     "from": 5,
+     "to": 85,
+     "step": 5
+    },
+    {
+     "name": "m",
+     "from": 3,
+     "to": 20
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un vettore ha modulo \\({{m}}\\). Si ruotano gli assi di \\({{g}}\\) gradi e si ricalcolano le componenti. Che cosa resta invariato?",
+   "explanation": "Ruotare gli assi cambia la descrizione, cioè le componenti; il vettore resta lo stesso, con il suo modulo. Per questo le leggi fisiche scritte con vettori valgono in ogni orientamento degli assi.",
+   "choices": [
+    {
+     "text": "il modulo, mentre le componenti cambiano",
+     "correct": true
+    },
+    {
+     "text": "le componenti, mentre il modulo cambia",
+     "why": "Le componenti sono proiezioni sugli assi e cambiano con essi."
+    },
+    {
+     "text": "sia il modulo sia ciascuna componente",
+     "why": "Le componenti dipendono dalla scelta degli assi."
+    },
+    {
+     "text": "soltanto la componente orizzontale",
+     "why": "Entrambe le componenti cambiano in generale."
+    },
+    {
+     "text": "l'angolo con l'asse orizzontale",
+     "why": "L'angolo si misura dall'asse, che è stato ruotato."
+    }
+   ]
+  },
+  {
+   "id": "ag-p02-strada",
+   "topic": "strada e spostamento",
+   "concepts": [
+    "spostamento e distanza percorsa"
+   ],
+   "difficulty": "base",
+   "seconds": 60,
+   "vars": [
+    {
+     "name": "r",
+     "from": 50,
+     "to": 1000,
+     "step": 50
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un rover percorre un giro intero di una pista circolare di raggio \\({{r}}\\ \\mathrm{m}\\) e torna al punto di partenza. Quanto vale il modulo dello spostamento?",
+   "explanation": "Lo spostamento unisce la posizione iniziale a quella finale: se coincidono, è nullo. La distanza percorsa è invece la lunghezza della pista, \\(2\\pi r\\).",
+   "choices": [
+    {
+     "text": "zero",
+     "correct": true
+    },
+    {
+     "text": "\\(2\\pi\\cdot\\)\\({{r}}\\ \\mathrm{m}\\)",
+     "why": "Quella è la distanza percorsa."
+    },
+    {
+     "text": "\\({{2*r}}\\ \\mathrm{m}\\)",
+     "why": "Quello è lo spostamento dopo mezzo giro."
+    },
+    {
+     "text": "\\({{r}}\\ \\mathrm{m}\\)",
+     "why": "Quello è il raggio della pista."
+    },
+    {
+     "text": "\\(\\pi\\cdot\\)\\({{r}}\\ \\mathrm{m}\\)",
+     "why": "Quella è la distanza percorsa in mezzo giro."
+    }
+   ]
   }
  ]
 }

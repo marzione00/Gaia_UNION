@@ -1149,6 +1149,272 @@
      "why": "Anche il flusso entra nel conto."
     }
    ]
+  },
+  {
+   "id": "ag-p26-spettro",
+   "topic": "radio e raggi X",
+   "concepts": [
+    "spettro elettromagnetico",
+    "velocità della luce e costanti del vuoto"
+   ],
+   "difficulty": "base",
+   "seconds": 60,
+   "vars": [
+    {
+     "name": "f",
+     "from": 80,
+     "to": 1000,
+     "step": 20
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un'onda radio da \\({{f}}\\ \\mathrm{MHz}\\) e un raggio X viaggiano nel vuoto. Che cosa hanno in comune?",
+   "explanation": "Sono entrambi onde elettromagnetiche e nel vuoto viaggiano a \\(c\\). Cambiano frequenza, lunghezza d'onda ed energia dei fotoni.",
+   "choices": [
+    {
+     "text": "la velocità",
+     "correct": true
+    },
+    {
+     "text": "la frequenza",
+     "why": "La frequenza dei raggi X è miliardi di volte maggiore."
+    },
+    {
+     "text": "la lunghezza d'onda",
+     "why": "È dell'ordine dei metri per la radio, dei decimi di nanometro per i raggi X."
+    },
+    {
+     "text": "l'energia dei fotoni",
+     "why": "L'energia è proporzionale alla frequenza."
+    },
+    {
+     "text": "la capacità di attraversare i tessuti senza effetti",
+     "why": "I raggi X ionizzano i tessuti, le onde radio no."
+    }
+   ]
+  },
+  {
+   "id": "ag-p26-inverso",
+   "topic": "la luce che si dirada",
+   "concepts": [
+    "legge dell'inverso del quadrato",
+    "costante solare e flusso dei pianeti"
+   ],
+   "difficulty": "base",
+   "seconds": 60,
+   "vars": [
+    {
+     "name": "d",
+     "from": 1,
+     "to": 40
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un pianeta a \\({{d}}\\ \\mathrm{UA}\\) dalla stella riceve un certo flusso. A distanza tripla il flusso è nove volte minore. Perché?",
+   "explanation": "L'energia emessa si distribuisce su una sfera di area \\(4\\pi d^2\\): a distanza tripla l'area è nove volte maggiore. L'energia totale resta la stessa.",
+   "figura": {
+    "w": 320,
+    "h": 180,
+    "alt": "La luce di una stella attraversa un quadrato vicino e, a distanza tripla, ne copre nove.",
+    "items": [
+     {
+      "t": "circle",
+      "p": [
+       25,
+       90,
+       9
+      ],
+      "s": "",
+      "c": "force"
+     },
+     {
+      "t": "line",
+      "p": [
+       25,
+       90,
+       280,
+       15
+      ],
+      "c": "muted"
+     },
+     {
+      "t": "line",
+      "p": [
+       25,
+       90,
+       280,
+       165
+      ],
+      "c": "muted"
+     },
+     {
+      "t": "poly",
+      "pts": [
+       [
+        110,
+        65
+       ],
+       [
+        110,
+        115
+       ]
+      ],
+      "c": "force2",
+      "w": 4
+     },
+     {
+      "t": "poly",
+      "pts": [
+       [
+        280,
+        15
+       ],
+       [
+        280,
+        165
+       ]
+      ],
+      "c": "force2",
+      "w": 4
+     },
+     {
+      "t": "text",
+      "p": [
+       110,
+       140
+      ],
+      "s": "d",
+      "size": 13
+     },
+     {
+      "t": "text",
+      "p": [
+       268,
+       90
+      ],
+      "s": "3d",
+      "size": 13,
+      "a": "end"
+     }
+    ]
+   },
+   "choices": [
+    {
+     "text": "la stessa energia si distribuisce su un'area nove volte maggiore",
+     "correct": true
+    },
+    {
+     "text": "la luce si stanca lungo il viaggio",
+     "why": "Nel vuoto ogni fotone conserva la sua energia."
+    },
+    {
+     "text": "lo spazio assorbe otto noni della luce",
+     "why": "Nel vuoto l'assorbimento è trascurabile."
+    },
+    {
+     "text": "la luce rallenta di nove volte",
+     "why": "La velocità della luce resta la stessa."
+    },
+    {
+     "text": "la stella emette meno verso i pianeti lontani",
+     "why": "La stella emette in modo uguale in ogni direzione."
+    }
+   ]
+  },
+  {
+   "id": "ag-p26-vela",
+   "topic": "specchio o tela nera",
+   "concepts": [
+    "pressione di radiazione",
+    "quantità di moto della luce",
+    "vele solari"
+   ],
+   "difficulty": "media",
+   "seconds": 75,
+   "vars": [
+    {
+     "name": "a",
+     "from": 10,
+     "to": 400,
+     "step": 10
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Due vele solari da \\({{a}}\\ \\mathrm{m^2}\\) ricevono la stessa luce: una è uno specchio, l'altra è nera. Quale riceve la spinta maggiore?",
+   "explanation": "Il fotone assorbito cede la sua quantità di moto; quello riflesso inverte la propria e ne cede il doppio. Lo specchio riceve quasi il doppio della spinta.",
+   "choices": [
+    {
+     "text": "quella a specchio, quasi il doppio",
+     "correct": true
+    },
+    {
+     "text": "quella nera, che assorbe tutta l'energia",
+     "why": "Conta la quantità di moto ceduta, doppia nella riflessione."
+    },
+    {
+     "text": "la stessa spinta",
+     "why": "La variazione di quantità di moto dei fotoni è diversa."
+    },
+    {
+     "text": "quella a specchio, quattro volte",
+     "why": "La quantità di moto ceduta raddoppia."
+    },
+    {
+     "text": "nessuna: la luce è priva di massa",
+     "why": "Anche senza massa la luce porta quantità di moto."
+    }
+   ]
+  },
+  {
+   "id": "ag-p26-polar",
+   "topic": "tre filtri invece di due",
+   "concepts": [
+    "polarizzazione",
+    "legge di Malus"
+   ],
+   "difficulty": "alta",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "i",
+     "from": 10,
+     "to": 400,
+     "step": 10
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Due polarizzatori incrociati bloccano un fascio da \\({{i}}\\ \\mathrm{mW}\\). Se ne inserisce un terzo in mezzo, a 45 gradi. Che cosa accade?",
+   "explanation": "Il filtro intermedio ruota la polarizzazione di 45 gradi, e il terzo ne lascia passare una parte: per la legge di Malus l'intensità finale è un ottavo di quella iniziale, se la luce era naturale.",
+   "choices": [
+    {
+     "text": "passa un po' di luce",
+     "correct": true
+    },
+    {
+     "text": "resta tutto buio, perché un filtro toglie soltanto",
+     "why": "Il filtro cambia anche la direzione della polarizzazione."
+    },
+    {
+     "text": "passa tutta la luce",
+     "why": "Ogni filtro ne riduce l'intensità."
+    },
+    {
+     "text": "passa metà della luce",
+     "why": "Metà è già la frazione dopo il primo filtro."
+    },
+    {
+     "text": "la luce cambia colore",
+     "why": "I filtri agiscono sulla polarizzazione, lasciando la frequenza."
+    }
+   ]
   }
  ]
 }

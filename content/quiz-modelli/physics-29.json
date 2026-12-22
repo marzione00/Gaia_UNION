@@ -893,6 +893,222 @@
      "why": "Anche la distanza fra i piani entra nel conto."
     }
    ]
+  },
+  {
+   "id": "ag-p29-stretta",
+   "topic": "una fenditura più stretta",
+   "concepts": [
+    "diffrazione da una fenditura"
+   ],
+   "difficulty": "base",
+   "seconds": 60,
+   "vars": [
+    {
+     "name": "a",
+     "from": 10,
+     "to": 200,
+     "step": 5
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "La luce attraversa una fenditura larga \\({{a}}\\ \\mathrm{\\mu m}\\) e forma una macchia centrale. Se si stringe la fenditura, la macchia:",
+   "explanation": "Il primo minimo sta a \\(\\sin\\theta=\\lambda/a\\): una fenditura più stretta apre di più il fascio. È il comportamento opposto a quello di un'ombra.",
+   "figura": {
+    "w": 300,
+    "h": 180,
+    "alt": "Grafico dell’intensità sullo schermo: un massimo centrale alto e due massimi laterali piccoli.",
+    "items": [
+     {
+      "t": "axes",
+      "o": [
+       20,
+       150
+      ],
+      "x": [
+       265,
+       "posizione"
+      ],
+      "y": [
+       125,
+       "intensità"
+      ],
+      "sx": 1,
+      "sy": 1,
+      "xt": [],
+      "yt": []
+     },
+     {
+      "t": "curva",
+      "o": [
+       150,
+       150
+      ],
+      "sx": 1,
+      "sy": 1,
+      "f": "110*pow(sin(u/14+0.0001)/(u/14+0.0001),2)",
+      "da": -118,
+      "a": 118,
+      "c": "force2",
+      "n": 110
+     }
+    ]
+   },
+   "choices": [
+    {
+     "text": "si allarga",
+     "correct": true
+    },
+    {
+     "text": "si restringe, come un'ombra",
+     "why": "L'ombra geometrica vale per aperture molto più grandi della lunghezza d'onda."
+    },
+    {
+     "text": "resta uguale, più debole",
+     "why": "La larghezza angolare dipende dalla fenditura."
+    },
+    {
+     "text": "cambia colore",
+     "why": "Il colore dipende dalla sorgente."
+    },
+    {
+     "text": "si divide in due macchie uguali",
+     "why": "Il massimo centrale resta uno solo."
+    }
+   ]
+  },
+  {
+   "id": "ag-p29-ray",
+   "topic": "telescopi più grandi",
+   "concepts": [
+    "criterio di Rayleigh",
+    "risoluzione dell'occhio e degli strumenti"
+   ],
+   "difficulty": "base",
+   "seconds": 60,
+   "vars": [
+    {
+     "name": "d",
+     "from": 1,
+     "to": 40
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un telescopio spaziale ha uno specchio di \\({{d}}\\ \\mathrm{m}\\). Uno di diametro doppio, alla stessa lunghezza d'onda, distingue:",
+   "explanation": "L'angolo minimo è \\(1{,}22\\,\\lambda/D\\): con diametro doppio si dimezza. Uno specchio più grande raccoglie anche quattro volte più luce.",
+   "choices": [
+    {
+     "text": "dettagli due volte più fini",
+     "correct": true
+    },
+    {
+     "text": "dettagli quattro volte più fini",
+     "why": "Quadruplica la luce raccolta; l'angolo si dimezza."
+    },
+    {
+     "text": "gli stessi dettagli, più luminosi",
+     "why": "Il diametro cambia anche la diffrazione."
+    },
+    {
+     "text": "dettagli due volte più grossolani",
+     "why": "Un'apertura maggiore riduce la diffrazione."
+    },
+    {
+     "text": "colori in più",
+     "why": "La gamma dei colori dipende dal rivelatore."
+    }
+   ]
+  },
+  {
+   "id": "ag-p29-retic",
+   "topic": "molte fenditure",
+   "concepts": [
+    "reticoli di diffrazione",
+    "potere risolutivo di un reticolo"
+   ],
+   "difficulty": "media",
+   "seconds": 75,
+   "vars": [
+    {
+     "name": "n",
+     "from": 100,
+     "to": 1200,
+     "step": 50
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un reticolo ha \\({{n}}\\) righe per millimetro. Che cosa si guadagna illuminandone una zona più larga?",
+   "explanation": "Le posizioni dei massimi dipendono dal passo. Il numero totale di righe illuminate ne decide la finezza: con più fenditure i massimi si restringono, e il potere risolutivo cresce.",
+   "choices": [
+    {
+     "text": "massimi più stretti, che separano meglio i colori",
+     "correct": true
+    },
+    {
+     "text": "massimi più lontani fra loro",
+     "why": "Le posizioni dipendono dal passo del reticolo."
+    },
+    {
+     "text": "massimi più larghi e luminosi",
+     "why": "Con più fenditure i massimi si restringono."
+    },
+    {
+     "text": "un maggior numero di ordini",
+     "why": "Gli ordini visibili dipendono dal passo e dalla lunghezza d'onda."
+    },
+    {
+     "text": "luce di frequenza maggiore",
+     "why": "Il reticolo lascia invariata la frequenza."
+    }
+   ]
+  },
+  {
+   "id": "ag-p29-bragg",
+   "topic": "raggi X e cristalli",
+   "concepts": [
+    "legge di Bragg e raggi X"
+   ],
+   "difficulty": "media",
+   "seconds": 75,
+   "vars": [
+    {
+     "name": "d",
+     "from": 1,
+     "to": 60
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Una polvere cristallina studiata per \\({{d}}\\) minuti diffrange i raggi X. Perché la luce visibile sarebbe inutile per vedere i piani di atomi?",
+   "explanation": "Per avere diffrazione la lunghezza d'onda deve essere confrontabile con la distanza fra i piani, decimi di nanometro. La luce visibile ha lunghezze d'onda migliaia di volte maggiori.",
+   "choices": [
+    {
+     "text": "la sua lunghezza d'onda è migliaia di volte maggiore della distanza fra gli atomi",
+     "correct": true
+    },
+    {
+     "text": "è troppo poco intensa",
+     "why": "Anche un laser potente avrebbe la lunghezza d'onda sbagliata."
+    },
+    {
+     "text": "i cristalli sono sempre opachi",
+     "why": "Molti cristalli sono trasparenti alla luce visibile."
+    },
+    {
+     "text": "viaggia più lentamente dei raggi X",
+     "why": "Nel vuoto la velocità è la stessa."
+    },
+    {
+     "text": "è priva di fotoni",
+     "why": "Tutta la luce è fatta di fotoni."
+    }
+   ]
   }
  ]
 }

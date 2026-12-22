@@ -1337,6 +1337,285 @@
      "why": "Il quadrato cresce più in fretta di una unità in più."
     }
    ]
+  },
+  {
+   "id": "ag-p04-cima",
+   "topic": "in cima al lancio",
+   "concepts": [
+    "lancio verso l'alto"
+   ],
+   "difficulty": "base",
+   "seconds": 60,
+   "vars": [
+    {
+     "name": "v",
+     "from": 5,
+     "to": 50
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Una pietra è lanciata verso l'alto a \\({{v}}\\ \\mathrm{m/s}\\). Nel punto più alto, trascurando l'aria, la sua accelerazione è:",
+   "explanation": "Nel punto più alto si annulla la velocità; la gravità agisce sempre, e l'accelerazione resta \\(g\\) verso il basso. Se fosse nulla anche l'accelerazione, la pietra resterebbe sospesa.",
+   "choices": [
+    {
+     "text": "uguale a \\(g\\), verso il basso",
+     "correct": true
+    },
+    {
+     "text": "nulla, perché la pietra è ferma",
+     "why": "È nulla la velocità; l'accelerazione dice come sta cambiando."
+    },
+    {
+     "text": "uguale a \\(g\\), verso l'alto",
+     "why": "La gravità è diretta verso il basso in tutto il volo."
+    },
+    {
+     "text": "massima, perché il verso si inverte",
+     "why": "L'accelerazione resta costante per tutto il volo."
+    },
+    {
+     "text": "variabile, perché la velocità cambia segno",
+     "why": "La velocità cambia con ritmo costante."
+    }
+   ]
+  },
+  {
+   "id": "ag-p04-masse",
+   "topic": "due masse che cadono",
+   "concepts": [
+    "caduta libera e accelerazione di gravità"
+   ],
+   "difficulty": "base",
+   "seconds": 60,
+   "vars": [
+    {
+     "name": "k",
+     "from": 2,
+     "to": 40
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Nel vuoto si lasciano cadere insieme due sfere, una con massa \\({{k}}\\) volte l'altra. Quale arriva prima?",
+   "explanation": "La forza di gravità è proporzionale alla massa, e lo è anche l'inerzia: il rapporto dà la stessa accelerazione \\(g\\) per entrambe. Nell'aria le differenze vengono dalla resistenza.",
+   "choices": [
+    {
+     "text": "arrivano insieme",
+     "correct": true
+    },
+    {
+     "text": "la più pesante, \\({{k}}\\) volte prima",
+     "why": "La forza maggiore è compensata dall'inerzia maggiore."
+    },
+    {
+     "text": "la più pesante, di poco",
+     "why": "Nel vuoto manca la resistenza dell'aria che crea la differenza."
+    },
+    {
+     "text": "la più leggera, perché ha meno inerzia",
+     "why": "Ha anche meno peso, nello stesso rapporto."
+    },
+    {
+     "text": "dipende dall'altezza di caduta",
+     "why": "L'altezza fissa il tempo comune alle due sfere."
+    }
+   ]
+  },
+  {
+   "id": "ag-p04-frena",
+   "topic": "velocità doppia, frenata quadrupla",
+   "concepts": [
+    "relazione fra velocità e spostamento",
+    "tempo di reazione e distanza di arresto"
+   ],
+   "difficulty": "media",
+   "seconds": 75,
+   "vars": [
+    {
+     "name": "v",
+     "from": 10,
+     "to": 60,
+     "step": 2
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un rover che frena da \\({{v}}\\ \\mathrm{km/h}\\) si ferma in un certo spazio. Con la stessa decelerazione, da \\({{2*v}}\\ \\mathrm{km/h}\\) lo spazio di frenata diventa:",
+   "explanation": "Da \\(v^2=2as\\) lo spazio di frenata è proporzionale al quadrato della velocità: raddoppiando la velocità quadruplica. Lo spazio di reazione, invece, raddoppia soltanto.",
+   "choices": [
+    {
+     "text": "quattro volte più lungo",
+     "correct": true
+    },
+    {
+     "text": "due volte più lungo",
+     "why": "Raddoppia il tempo di frenata; lo spazio va con il quadrato."
+    },
+    {
+     "text": "otto volte più lungo",
+     "why": "L'esponente della velocità è due."
+    },
+    {
+     "text": "uguale, perché la decelerazione è la stessa",
+     "why": "Parte da una velocità maggiore e impiega più spazio."
+    },
+    {
+     "text": "\\(\\sqrt2\\) volte più lungo",
+     "why": "La velocità compare al quadrato, senza radici."
+    }
+   ]
+  },
+  {
+   "id": "ag-p04-segno",
+   "topic": "decelerare o accelerare",
+   "concepts": [
+    "decelerazione e segno dell'accelerazione"
+   ],
+   "difficulty": "media",
+   "seconds": 75,
+   "vars": [
+    {
+     "name": "v",
+     "from": 2,
+     "to": 40
+    },
+    {
+     "name": "a",
+     "from": 1,
+     "to": 3
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Su un asse orientato verso destra un corpo ha velocità \\(-\\)\\({{v}}\\ \\mathrm{m/s}\\) e accelerazione \\(-\\)\\({{a}}\\ \\mathrm{m/s^2}\\). Il corpo:",
+   "explanation": "Velocità e accelerazione hanno lo stesso segno, quindi il modulo della velocità cresce: il corpo accelera verso sinistra. Il segno dell'accelerazione, da solo, lascia aperta la risposta.",
+   "choices": [
+    {
+     "text": "si muove verso sinistra sempre più in fretta",
+     "correct": true
+    },
+    {
+     "text": "si muove verso sinistra rallentando",
+     "why": "Rallenterebbe se velocità e accelerazione avessero segni opposti."
+    },
+    {
+     "text": "si muove verso destra rallentando",
+     "why": "La velocità negativa indica moto verso sinistra."
+    },
+    {
+     "text": "si muove verso destra sempre più in fretta",
+     "why": "La velocità negativa indica moto verso sinistra."
+    },
+    {
+     "text": "è fermo e poi parte verso sinistra",
+     "why": "Ha già una velocità diversa da zero."
+    }
+   ]
+  },
+  {
+   "id": "ag-p04-vtgraf",
+   "topic": "una retta che scende",
+   "concepts": [
+    "grafico velocità-tempo e area del trapezio"
+   ],
+   "difficulty": "media",
+   "seconds": 75,
+   "vars": [
+    {
+     "name": "v",
+     "from": 4,
+     "to": 24,
+     "step": 2
+    },
+    {
+     "name": "t",
+     "from": 2,
+     "to": 6
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Nel grafico la velocità scende da \\({{v}}\\ \\mathrm{m/s}\\) a zero in \\({{t}}\\ \\mathrm{s}\\), lungo una retta. Quanto vale lo spostamento?",
+   "explanation": "Lo spostamento è l'area del triangolo sotto la retta: base per altezza diviso due, \\(\\tfrac12\\cdot\\)\\({{v}}\\)\\(\\cdot\\)\\({{t}}\\)\\(=\\)\\({{v*t/2}}\\ \\mathrm{m}\\).",
+   "figura": {
+    "w": 300,
+    "h": 200,
+    "alt": "Grafico velocità-tempo: la velocità scende a zero lungo una retta.",
+    "items": [
+     {
+      "t": "axes",
+      "o": [
+       40,
+       165
+      ],
+      "x": [
+       235,
+       "t (s)"
+      ],
+      "y": [
+       145,
+       "v (m/s)"
+      ],
+      "sx": 1,
+      "sy": 1,
+      "xt": [
+       [
+        180,
+        "{{t}}"
+       ]
+      ],
+      "yt": [
+       [
+        110,
+        "{{v}}"
+       ]
+      ]
+     },
+     {
+      "t": "poly",
+      "pts": [
+       [
+        40,
+        55
+       ],
+       [
+        220,
+        165
+       ]
+      ],
+      "c": "force2",
+      "w": 2.6
+     }
+    ]
+   },
+   "choices": [
+    {
+     "text": "\\({{v*t/2}}\\ \\mathrm{m}\\)",
+     "correct": true
+    },
+    {
+     "text": "\\({{v*t}}\\ \\mathrm{m}\\)",
+     "why": "Quella è l'area del rettangolo, cioè lo spostamento a velocità costante."
+    },
+    {
+     "text": "\\({{v/t|2}}\\ \\mathrm{m}\\)",
+     "why": "Il rapporto è la pendenza, cioè l'accelerazione in modulo."
+    },
+    {
+     "text": "\\({{2*v*t}}\\ \\mathrm{m}\\)",
+     "why": "L'area del triangolo è metà di quella del rettangolo."
+    },
+    {
+     "text": "zero, perché alla fine il corpo è fermo",
+     "why": "Il corpo ha avanzato mentre rallentava."
+    }
+   ]
   }
  ]
 }

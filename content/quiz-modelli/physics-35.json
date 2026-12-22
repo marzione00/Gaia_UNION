@@ -911,6 +911,183 @@
      "why": "Quello è il numero dei dimezzamenti."
     }
    ]
+  },
+  {
+   "id": "ag-p35-mono",
+   "topic": "linee senza inizio",
+   "concepts": [
+    "legge di Gauss per il magnetismo",
+    "monopoli magnetici"
+   ],
+   "difficulty": "base",
+   "seconds": 60,
+   "vars": [
+    {
+     "name": "b",
+     "from": 1,
+     "to": 40
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un magnete produce \\({{b}}\\ \\mathrm{mT}\\) sulla superficie di una scatola chiusa che lo contiene. Il flusso magnetico totale attraverso la scatola è:",
+   "explanation": "Le linee del campo magnetico sono chiuse: quante escono dalla scatola, tante vi rientrano. Il flusso totale è nullo, qualunque magnete ci sia dentro, perché mancano i poli isolati.",
+   "choices": [
+    {
+     "text": "nullo",
+     "correct": true
+    },
+    {
+     "text": "positivo se il polo nord è vicino alla parete",
+     "why": "Il flusso uscente da un lato rientra dagli altri."
+    },
+    {
+     "text": "proporzionale all'intensità del magnete",
+     "why": "Con qualunque magnete entrate e uscite si compensano."
+    },
+    {
+     "text": "uguale a \\({{b}}\\ \\mathrm{mT}\\) per l'area della scatola",
+     "why": "Il campo attraversa la superficie in versi diversi."
+    },
+    {
+     "text": "nullo soltanto se il magnete è al centro",
+     "why": "Vale in qualunque posizione."
+    }
+   ]
+  },
+  {
+   "id": "ag-p35-luce",
+   "topic": "da due costanti alla luce",
+   "concepts": [
+    "velocità della luce dalle costanti",
+    "equazioni di Maxwell"
+   ],
+   "difficulty": "media",
+   "seconds": 75,
+   "vars": [
+    {
+     "name": "f",
+     "from": 1,
+     "to": 40
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un'onda radio da \\({{f}}\\ \\mathrm{MHz}\\) viaggia alla velocità \\(1/\\sqrt{\\varepsilon_0\\mu_0}\\). Che cosa concluse Maxwell da questo valore?",
+   "explanation": "La velocità calcolata da due costanti misurate con cariche e correnti coincideva con quella della luce. Maxwell ne concluse che la luce è un'onda elettromagnetica.",
+   "choices": [
+    {
+     "text": "che la luce è un'onda elettromagnetica",
+     "correct": true
+    },
+    {
+     "text": "che la luce è fatta di elettroni",
+     "why": "Gli elettroni furono scoperti decenni dopo."
+    },
+    {
+     "text": "che il vuoto conduce la corrente",
+     "why": "Nel vuoto agisce la corrente di spostamento, senza cariche in moto."
+    },
+    {
+     "text": "che la velocità della luce dipende dalla frequenza",
+     "why": "Le due costanti sono indipendenti dalla frequenza."
+    },
+    {
+     "text": "che esistono i monopoli magnetici",
+     "why": "Le equazioni li escludono, in accordo con le osservazioni."
+    }
+   ]
+  },
+  {
+   "id": "ag-p35-curie",
+   "topic": "un magnete sul fornello",
+   "concepts": [
+    "isteresi e temperatura di Curie",
+    "ferromagnetismo e domini"
+   ],
+   "difficulty": "base",
+   "seconds": 60,
+   "vars": [
+    {
+     "name": "t",
+     "from": 780,
+     "to": 1200,
+     "step": 20
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un magnete di ferro viene scaldato a \\({{t}}\\ ^\\circ\\mathrm{C}\\), oltre i 770 °C della temperatura di Curie. Che cosa gli accade?",
+   "explanation": "L'agitazione termica vince l'interazione che allinea i momenti atomici: il ferro diventa paramagnetico e perde la magnetizzazione. Raffreddandosi senza campo esterno i domini si orientano a caso.",
+   "choices": [
+    {
+     "text": "perde la magnetizzazione permanente",
+     "correct": true
+    },
+    {
+     "text": "diventa un magnete più intenso",
+     "why": "L'agitazione termica disordina i momenti."
+    },
+    {
+     "text": "inverte i suoi poli",
+     "why": "L'allineamento si perde, invece di invertirsi."
+    },
+    {
+     "text": "fonde e conserva i poli",
+     "why": "Il ferro fonde a 1538 °C, molto più in alto."
+    },
+    {
+     "text": "nulla, perché il magnetismo è indipendente dal calore",
+     "why": "Sopra la temperatura di Curie l'ordine magnetico scompare."
+    }
+   ]
+  },
+  {
+   "id": "ag-p35-tipi",
+   "topic": "attratti e respinti",
+   "concepts": [
+    "diamagnetismo",
+    "paramagnetismo e legge di Curie"
+   ],
+   "difficulty": "media",
+   "seconds": 75,
+   "vars": [
+    {
+     "name": "b",
+     "from": 1,
+     "to": 40
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Vicino a un magnete da \\({{b}}\\ \\mathrm{T}\\) un campione d'acqua viene debolmente respinto, uno di alluminio debolmente attratto. Come si chiamano i due comportamenti?",
+   "explanation": "Il diamagnetismo nasce da correnti atomiche indotte che si oppongono al campo; il paramagnetismo dall'allineamento parziale di momenti già presenti. Entrambi sono migliaia di volte più deboli del ferromagnetismo.",
+   "choices": [
+    {
+     "text": "diamagnetico il primo, paramagnetico il secondo",
+     "correct": true
+    },
+    {
+     "text": "paramagnetico il primo, diamagnetico il secondo",
+     "why": "È respinto il materiale diamagnetico."
+    },
+    {
+     "text": "ferromagnetici entrambi",
+     "why": "Un materiale ferromagnetico è attratto con grande intensità."
+    },
+    {
+     "text": "isolante il primo, conduttore il secondo",
+     "why": "La conduzione è un'altra proprietà."
+    },
+    {
+     "text": "carico negativo il primo, positivo il secondo",
+     "why": "I campioni sono neutri."
+    }
+   ]
   }
  ]
 }

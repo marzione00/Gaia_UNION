@@ -1555,6 +1555,267 @@
      "why": "Lo scarto si legge in millisecondi, con la durata del giorno in decimi."
     }
    ]
+  },
+  {
+   "id": "ag-p16-isocr",
+   "topic": "oscillazioni più ampie",
+   "concepts": [
+    "isocronismo",
+    "periodo e frequenza"
+   ],
+   "difficulty": "base",
+   "seconds": 60,
+   "vars": [
+    {
+     "name": "a",
+     "from": 1,
+     "to": 20
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Una massa su una molla oscilla con ampiezza \\({{a}}\\ \\mathrm{cm}\\). Se l'ampiezza raddoppia, il periodo:",
+   "explanation": "Con ampiezza doppia la strada raddoppia, e raddoppiano anche forza e velocità: il periodo \\(2\\pi\\sqrt{m/k}\\) resta lo stesso. È l'isocronismo.",
+   "figura": {
+    "w": 300,
+    "h": 150,
+    "alt": "Una massa attaccata a una molla su un piano, con le due posizioni estreme e quella di equilibrio.",
+    "items": [
+     {
+      "t": "ground",
+      "p": [
+       20,
+       110,
+       285
+      ]
+     },
+     {
+      "t": "line",
+      "p": [
+       24,
+       50,
+       24,
+       110
+      ],
+      "c": "ax",
+      "w": 3
+     },
+     {
+      "t": "spring",
+      "p": [
+       24,
+       88,
+       150,
+       88
+      ]
+     },
+     {
+      "t": "rect",
+      "p": [
+       150,
+       68,
+       40,
+       42
+      ],
+      "s": "",
+      "c": "body"
+     },
+     {
+      "t": "line",
+      "p": [
+       170,
+       40,
+       170,
+       62
+      ],
+      "c": "muted",
+      "dash": true
+     },
+     {
+      "t": "text",
+      "p": [
+       170,
+       32
+      ],
+      "s": "0",
+      "size": 13
+     },
+     {
+      "t": "text",
+      "p": [
+       115,
+       32
+      ],
+      "s": "−{{a}} cm",
+      "size": 13
+     },
+     {
+      "t": "text",
+      "p": [
+       228,
+       32
+      ],
+      "s": "+{{a}} cm",
+      "size": 13
+     }
+    ]
+   },
+   "choices": [
+    {
+     "text": "resta uguale",
+     "correct": true
+    },
+    {
+     "text": "raddoppia, perché la strada è doppia",
+     "why": "Raddoppia anche la velocità media."
+    },
+    {
+     "text": "si dimezza, perché la forza è doppia",
+     "why": "La strada da percorrere è doppia a sua volta."
+    },
+    {
+     "text": "quadruplica, come l'energia",
+     "why": "L'energia quadruplica, mentre il periodo resta uguale."
+    },
+    {
+     "text": "aumenta di \\(\\sqrt2\\)",
+     "why": "Il fattore \\(\\sqrt2\\) compare raddoppiando la massa."
+    }
+   ]
+  },
+  {
+   "id": "ag-p16-dove",
+   "topic": "dove si corre di più",
+   "concepts": [
+    "velocità e accelerazione nel moto armonico",
+    "energia cinetica e potenziale elastica"
+   ],
+   "difficulty": "base",
+   "seconds": 60,
+   "vars": [
+    {
+     "name": "a",
+     "from": 2,
+     "to": 30
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Una massa oscilla fra \\(-\\)\\({{a}}\\ \\mathrm{cm}\\) e \\(+\\)\\({{a}}\\ \\mathrm{cm}\\). Dove sono massime velocità e accelerazione?",
+   "explanation": "Al centro la molla è a riposo: forza nulla, energia tutta cinetica, velocità massima. Agli estremi la massa è ferma un istante e la forza di richiamo è massima.",
+   "choices": [
+    {
+     "text": "velocità al centro, accelerazione agli estremi",
+     "correct": true
+    },
+    {
+     "text": "velocità agli estremi, accelerazione al centro",
+     "why": "Agli estremi la massa si ferma un istante."
+    },
+    {
+     "text": "entrambe al centro",
+     "why": "Al centro la forza è nulla, e con essa l'accelerazione."
+    },
+    {
+     "text": "entrambe agli estremi",
+     "why": "Agli estremi la velocità è nulla."
+    },
+    {
+     "text": "velocità al centro, accelerazione costante ovunque",
+     "why": "L'accelerazione è proporzionale allo spostamento dal centro."
+    }
+   ]
+  },
+  {
+   "id": "ag-p16-luna",
+   "topic": "il pendolo sulla Luna",
+   "concepts": [
+    "pendolo semplice",
+    "dipendenza del periodo da g e dalla lunghezza"
+   ],
+   "difficulty": "media",
+   "seconds": 75,
+   "vars": [
+    {
+     "name": "l",
+     "from": 20,
+     "to": 200,
+     "step": 5
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un pendolo lungo \\({{l}}\\ \\mathrm{cm}\\) viene portato su un corpo con gravità quattro volte minore. Il suo periodo:",
+   "explanation": "Il periodo è \\(2\\pi\\sqrt{\\ell/g}\\): con \\(g\\) quattro volte minore cresce di \\(\\sqrt4=2\\) volte. Una massa su una molla, invece, manterrebbe il suo periodo.",
+   "choices": [
+    {
+     "text": "raddoppia",
+     "correct": true
+    },
+    {
+     "text": "quadruplica",
+     "why": "La gravità sta sotto radice."
+    },
+    {
+     "text": "si dimezza",
+     "why": "Con gravità minore il richiamo è più debole e l'oscillazione più lenta."
+    },
+    {
+     "text": "resta uguale, perché la massa è la stessa",
+     "why": "Il periodo dipende dalla gravità; dalla massa è indipendente."
+    },
+    {
+     "text": "diventa quattro volte più breve",
+     "why": "Con gravità minore il periodo si allunga."
+    }
+   ]
+  },
+  {
+   "id": "ag-p16-riso",
+   "topic": "l'altalena",
+   "concepts": [
+    "frequenza propria e risonanza"
+   ],
+   "difficulty": "base",
+   "seconds": 60,
+   "vars": [
+    {
+     "name": "t",
+     "from": 1.5,
+     "to": 4.0,
+     "step": 0.1
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un'altalena oscilla con periodo di \\({{t|1}}\\ \\mathrm{s}\\). Per aumentarne l'ampiezza con piccole spinte conviene:",
+   "explanation": "Una spinta al periodo proprio arriva sempre nella stessa fase e aggiunge energia a ogni giro: è la risonanza. Con un altro ritmo alcune spinte frenano.",
+   "choices": [
+    {
+     "text": "spingere una volta ogni \\({{t|1}}\\ \\mathrm{s}\\)",
+     "correct": true
+    },
+    {
+     "text": "spingere il più spesso possibile",
+     "why": "Molte spinte arriverebbero contro il moto."
+    },
+    {
+     "text": "spingere una volta ogni \\({{t/3|1}}\\ \\mathrm{s}\\)",
+     "why": "Due spinte su tre arriverebbero nella fase sbagliata."
+    },
+    {
+     "text": "spingere a intervalli casuali",
+     "why": "Le spinte si compenserebbero in media."
+    },
+    {
+     "text": "dare una spinta continua",
+     "why": "Una spinta costante sposta il centro dell'oscillazione."
+    }
+   ]
   }
  ]
 }

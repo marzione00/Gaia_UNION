@@ -4,6 +4,7 @@
 import { wrapLines } from './testo.js';
 import { PROMPT, trascorso, current, num } from './terminale.js';
 import { scopeLabel } from './simulazione.js';
+import { dipingi } from './figura.js';
 import { stati, conta, griglia, comando, LEGENDA } from './mappa.js';
 
 /** Two monospaced sizes: the small one fits a telephone, the large one is what a wide screen reads. */
@@ -24,7 +25,7 @@ export const VELOCITA = 1400;
 /** Una riga del buffer spezzata nelle righe della griglia, ciascuna con i segni della sua riga. */
 function spezza(l, cols, rows) {
     const pezzi = wrapLines(l.text, Math.max(8, cols));
-    pezzi.forEach((t, i) => rows.push({ text: t, tone: l.tone, answer: l.answer, question: l.question, head: l.head, esito: l.esito, first: i === 0 }));
+    pezzi.forEach((t, i) => rows.push({ text: t, tone: l.tone, studia: l.studia, answer: l.answer, question: l.question, head: l.head, esito: l.esito, first: i === 0 }));
 }
 // 2.5.0: il registro tiene una sessione intera, migliaia di righe; la console le spezza una volta sola e a ogni
 // fotogramma aggiunge soltanto quelle arrivate dopo.
@@ -105,9 +106,9 @@ export function keys(t, stretto = false) {
     const mappa = stretto && t.run ? [['MAPPA', 'MAPPA']] : [];
     const avanzati = [t.avanzati ? 'SOLO BASE' : 'AVANZATI', 'AVANZATI'];
     // 2.5.0: a prova consegnata vengono prima la correzione completa e il referto in PDF.
-    if (t.run?.ended && t.report) return [['NUOVA PROVA', 'SCEGLI'], ['CORREZIONE', 'CORREZIONE'], ['PDF', 'PDF'], ['RIPASSA', 'REVIEW'], ...mappa, ['ESITO', 'LAST'], avanzati, ['AIUTO', 'HELP']];
+    if (t.run?.ended && t.report) return [['NUOVA PROVA', 'SCEGLI'], ['CORREZIONE', 'CORREZIONE'], ['PDF', 'PDF'], ['RIPASSA', 'REVIEW'], ['RECUPERO', 'RECUPERO'], ...mappa, ['ESITO', 'LAST'], avanzati, ['AIUTO', 'HELP']];
     // 2.3.0: il primo pulsante apre la scelta, dove si prende una disciplina e dentro di essa le unità.
-    if (!t.run || t.run.ended) return [['SCEGLI LA PROVA', 'SCEGLI'], avanzati, ['AIUTO', 'HELP']];
+    if (!t.run || t.run.ended) return [['SCEGLI LA PROVA', 'SCEGLI'], ['PADRONANZA', 'PADRONANZA'], ['RECUPERO', 'RECUPERO'], avanzati, ['AIUTO', 'HELP']];
     return [['A', 'A'], ['B', 'B'], ['C', 'C'], ['D', 'D'], ['E', 'E'], ['SALTA', 'SKIP'], ['INDIETRO', 'BACK'], ...mappa, ['CONSEGNA', 'STOP']];
 }
 
@@ -197,7 +198,7 @@ export function paint(R, C, color, rect, t, { input = '', caret = true, scroll =
     }
 
     // Le righe: quelle scritte prima del quesito in corso restano in secondo piano.
-    const scelte = [];
+    const scelte = [], legami = [];
     // La scrittura a macchina: dalla riga `svela.righe` in poi il testo compare al ritmo di VELOCITA caratteri
     // al secondo, e la console dice quando ha finito (2.2.0).
     let budget = svela ? Math.max(0, (now - svela.da) / 1000 * VELOCITA) : Infinity;
@@ -219,6 +220,7 @@ export function paint(R, C, color, rect, t, { input = '', caret = true, scroll =
             return;
         }
         R.text(r.text, x0, y, style, dietro ? velato(tinta) : tinta);
+        if (r.studia) legami.push({ n: r.studia, x: x0 - 4, y: y - 2, w: rect.w - pad * 2 - gutter - fascia, h: riga, riga: indice });
         if (!r.answer) return;
         const ultima = scelte.at(-1);
         if (ultima && ultima.answer === r.answer && ultima.question === r.question && Math.abs(ultima.y + ultima.h - (y - 3)) < 2) { ultima.h += riga; return; }
@@ -293,13 +295,20 @@ export function paint(R, C, color, rect, t, { input = '', caret = true, scroll =
             if (apre > 0) R.roundRect(rect.x, centro - aperta, rect.w, aperta * 2, 0, color('#c9ffe6', .22 * (1 - apre)));
         }
     }
-    return { cols, height, rows: rows.length, maxScroll: ms, scelte, style, riga, testa, finito, guida, fondo, prompt: { y: py, h: riga } };
+    return { cols, height, rows: rows.length, maxScroll: ms, scelte, legami, style, riga, testa, finito, guida, fondo, prompt: { y: py, h: riga } };
 }
 
 const TINTA = {
     corrente: ['#0f3048', 'cyan', 'pale'], data: ['#24597a', null, 'pale'], saltata: ['#2c200b', 'amber', 'amber'], nuova: ['#0b1626', 'dim', 'dim'],
     esatta: ['#1f7a4e', 'lime', 'pale'], errata: ['#8a2a22', 'red', 'pale'], omessa: ['#5a4310', 'amber', 'pale']
 };
+
+/** Il riquadro con la figura del quesito (2.7.0). */
+export function paintFigura(R, C, color, rect, spec) {
+    R.roundRect(rect.x, rect.y, rect.w, rect.h, 12, color('#030c12', 1), color('#8ab8ff', .4), 1);
+    R.text('FIGURA', rect.x + 14, rect.y + 7, MONO, C.cyan);
+    dipingi(R, color, spec, { x: rect.x + 10, y: rect.y + 30, w: rect.w - 20, h: rect.h - 40 });
+}
 
 /**
  * La mappa della prova (2.5.0), accanto al registro o sopra di esso sul telefono: il cronometro, una barra fatta di

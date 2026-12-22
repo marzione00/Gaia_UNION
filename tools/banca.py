@@ -55,7 +55,7 @@ class Banca:
         }
 
     def modello(self, id, topic, concepts, difficulty, seconds, vars, guards, answer, check, prompt, explanation,
-                format=None, distractors=None, choices=None, avanzato=False):
+                format=None, distractors=None, choices=None, avanzato=False, figura=None):
         # Il testo del quesito e la spiegazione sono facili da scambiare, e lo scambio passerebbe inosservato:
         # la risposta finirebbe dentro la domanda. Qui il controllo ferma la generazione.
         if '{{risposta}}' in prompt:
@@ -66,6 +66,7 @@ class Banca:
              'vars': vars, 'guards': guards, 'answer': answer, 'check': check, 'prompt': prompt, 'explanation': explanation}
         # Un argomento che il liceo non affronta resta fuori dalle prove di base, anche dentro un'unità di base.
         if avanzato: t['avanzato'] = True
+        if figura: t['figura'] = figura
         if choices is not None:
             t['choices'] = [{'text': c[0], 'correct': True} if c[1] is None else {'text': c[0], 'why': c[1]} for c in choices]
         else:
@@ -74,6 +75,9 @@ class Banca:
         self.dati['templates'].append(t)
 
     def scrivi(self):
+        # 2.7.0: i modelli di tools/aggiunte/ tornano nella banca a ogni riscrittura.
+        from aggiunte import applica
+        applica(self)
         p = RADICE / 'content/quiz-modelli' / (self.dati['unit'] + '.json')
         p.write_text(json.dumps(self.dati, ensure_ascii=False, indent=1) + '\n')
         return p

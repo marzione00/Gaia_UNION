@@ -1122,6 +1122,670 @@
      "why": "Quello è il lato, in metri."
     }
    ]
+  },
+  {
+   "id": "ag-p21-indu",
+   "topic": "pezzetti di carta",
+   "concepts": [
+    "elettrizzazione per strofinio e per induzione",
+    "conduttori e isolanti"
+   ],
+   "difficulty": "base",
+   "seconds": 60,
+   "vars": [
+    {
+     "name": "n",
+     "from": 2,
+     "to": 41
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Una bacchetta carica attira \\({{n}}\\) pezzetti di carta neutri. Come è possibile?",
+   "explanation": "La bacchetta sposta leggermente le cariche dentro la carta: quelle di segno opposto si avvicinano, quelle dello stesso segno si allontanano. L'attrazione sulle vicine supera la repulsione sulle lontane.",
+   "choices": [
+    {
+     "text": "le cariche della carta si separano, e quelle vicine sono attirate di più",
+     "correct": true
+    },
+    {
+     "text": "la carta diventa carica prima del contatto",
+     "why": "La carica totale della carta resta nulla; si spostano le cariche al suo interno."
+    },
+    {
+     "text": "la gravità della bacchetta attira la carta",
+     "why": "L'attrazione gravitazionale fra oggetti così piccoli è trascurabile."
+    },
+    {
+     "text": "la carta ha sempre un eccesso di cariche positive",
+     "why": "La carta è neutra."
+    },
+    {
+     "text": "l'aria spinge la carta verso la bacchetta",
+     "why": "Il fenomeno avviene anche nel vuoto."
+    }
+   ]
+  },
+  {
+   "id": "ag-p21-coul",
+   "topic": "cariche a distanza doppia",
+   "concepts": [
+    "legge di Coulomb"
+   ],
+   "difficulty": "base",
+   "seconds": 60,
+   "vars": [
+    {
+     "name": "f",
+     "from": 4,
+     "to": 200,
+     "step": 4
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Due cariche si respingono con \\({{f}}\\ \\mathrm{mN}\\). Si raddoppiano entrambe le cariche e anche la distanza. La forza diventa:",
+   "explanation": "Il prodotto delle cariche quadruplica, il quadrato della distanza pure: i due effetti si compensano e la forza resta \\({{f}}\\ \\mathrm{mN}\\).",
+   "choices": [
+    {
+     "text": "\\({{f}}\\ \\mathrm{mN}\\), come prima",
+     "correct": true
+    },
+    {
+     "text": "\\({{4*f}}\\ \\mathrm{mN}\\)",
+     "why": "Conta anche la distanza, il cui quadrato quadruplica."
+    },
+    {
+     "text": "\\({{2*f}}\\ \\mathrm{mN}\\)",
+     "why": "Raddoppiano entrambe le cariche, e il loro prodotto quadruplica."
+    },
+    {
+     "text": "\\({{f/4|1}}\\ \\mathrm{mN}\\)",
+     "why": "Conta anche il prodotto delle cariche, che quadruplica."
+    },
+    {
+     "text": "\\({{f/2|1}}\\ \\mathrm{mN}\\)",
+     "why": "La distanza compare al quadrato e le cariche sono raddoppiate entrambe."
+    }
+   ]
+  },
+  {
+   "id": "ag-p21-linee",
+   "topic": "leggere le linee di campo",
+   "concepts": [
+    "linee di campo",
+    "campo elettrico"
+   ],
+   "difficulty": "base",
+   "seconds": 60,
+   "vars": [
+    {
+     "name": "q",
+     "from": 1,
+     "to": 40
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Nel disegno due cariche di \\({{q}}\\ \\mathrm{nC}\\) in modulo hanno segno opposto. Che cosa indicano le linee dove sono più fitte?",
+   "explanation": "La tangente alla linea dà la direzione del campo, e la densità delle linee ne rappresenta l'intensità. Le linee escono dalla carica positiva ed entrano nella negativa.",
+   "figura": {
+    "w": 320,
+    "h": 190,
+    "alt": "Una carica positiva e una negativa con le linee di campo che vanno dalla prima alla seconda.",
+    "items": [
+     {
+      "t": "poly",
+      "pts": [
+       [
+        90.0,
+        95.0
+       ],
+       [
+        97.0,
+        80.75
+       ],
+       [
+        104.0,
+        68.0
+       ],
+       [
+        111.0,
+        56.75
+       ],
+       [
+        118.0,
+        47.0
+       ],
+       [
+        125.0,
+        38.75
+       ],
+       [
+        132.0,
+        32.00000000000001
+       ],
+       [
+        139.0,
+        26.75
+       ],
+       [
+        146.0,
+        23.0
+       ],
+       [
+        153.0,
+        20.75
+       ],
+       [
+        160.0,
+        20.0
+       ],
+       [
+        167.0,
+        20.750000000000014
+       ],
+       [
+        174.0,
+        23.0
+       ],
+       [
+        181.0,
+        26.75
+       ],
+       [
+        188.0,
+        31.999999999999993
+       ],
+       [
+        195.0,
+        38.75
+       ],
+       [
+        202.0,
+        47.000000000000014
+       ],
+       [
+        209.0,
+        56.74999999999999
+       ],
+       [
+        216.0,
+        68.0
+       ],
+       [
+        223.0,
+        80.74999999999999
+       ],
+       [
+        230.0,
+        95.0
+       ]
+      ],
+      "c": "force2"
+     },
+     {
+      "t": "poly",
+      "pts": [
+       [
+        90.0,
+        95.0
+       ],
+       [
+        97.0,
+        87.78
+       ],
+       [
+        104.0,
+        81.32
+       ],
+       [
+        111.0,
+        75.62
+       ],
+       [
+        118.0,
+        70.67999999999999
+       ],
+       [
+        125.0,
+        66.5
+       ],
+       [
+        132.0,
+        63.08
+       ],
+       [
+        139.0,
+        60.42
+       ],
+       [
+        146.0,
+        58.519999999999996
+       ],
+       [
+        153.0,
+        57.379999999999995
+       ],
+       [
+        160.0,
+        57.0
+       ],
+       [
+        167.0,
+        57.38
+       ],
+       [
+        174.0,
+        58.519999999999996
+       ],
+       [
+        181.0,
+        60.42
+       ],
+       [
+        188.0,
+        63.08
+       ],
+       [
+        195.0,
+        66.5
+       ],
+       [
+        202.0,
+        70.68
+       ],
+       [
+        209.0,
+        75.62
+       ],
+       [
+        216.0,
+        81.32000000000001
+       ],
+       [
+        223.0,
+        87.77999999999999
+       ],
+       [
+        230.0,
+        95.0
+       ]
+      ],
+      "c": "force2"
+     },
+     {
+      "t": "poly",
+      "pts": [
+       [
+        90.0,
+        95.0
+       ],
+       [
+        97.0,
+        95.0
+       ],
+       [
+        104.0,
+        95.0
+       ],
+       [
+        111.0,
+        95.0
+       ],
+       [
+        118.0,
+        95.0
+       ],
+       [
+        125.0,
+        95.0
+       ],
+       [
+        132.0,
+        95.0
+       ],
+       [
+        139.0,
+        95.0
+       ],
+       [
+        146.0,
+        95.0
+       ],
+       [
+        153.0,
+        95.0
+       ],
+       [
+        160.0,
+        95.0
+       ],
+       [
+        167.0,
+        95.0
+       ],
+       [
+        174.0,
+        95.0
+       ],
+       [
+        181.0,
+        95.0
+       ],
+       [
+        188.0,
+        95.0
+       ],
+       [
+        195.0,
+        95.0
+       ],
+       [
+        202.0,
+        95.0
+       ],
+       [
+        209.0,
+        95.0
+       ],
+       [
+        216.0,
+        95.0
+       ],
+       [
+        223.0,
+        95.0
+       ],
+       [
+        230.0,
+        95.0
+       ]
+      ],
+      "c": "force2"
+     },
+     {
+      "t": "poly",
+      "pts": [
+       [
+        90.0,
+        95.0
+       ],
+       [
+        97.0,
+        102.22
+       ],
+       [
+        104.0,
+        108.68
+       ],
+       [
+        111.0,
+        114.38
+       ],
+       [
+        118.0,
+        119.32000000000001
+       ],
+       [
+        125.0,
+        123.5
+       ],
+       [
+        132.0,
+        126.92
+       ],
+       [
+        139.0,
+        129.57999999999998
+       ],
+       [
+        146.0,
+        131.48000000000002
+       ],
+       [
+        153.0,
+        132.62
+       ],
+       [
+        160.0,
+        133.0
+       ],
+       [
+        167.0,
+        132.62
+       ],
+       [
+        174.0,
+        131.48000000000002
+       ],
+       [
+        181.0,
+        129.57999999999998
+       ],
+       [
+        188.0,
+        126.92
+       ],
+       [
+        195.0,
+        123.5
+       ],
+       [
+        202.0,
+        119.32
+       ],
+       [
+        209.0,
+        114.38
+       ],
+       [
+        216.0,
+        108.67999999999999
+       ],
+       [
+        223.0,
+        102.22000000000001
+       ],
+       [
+        230.0,
+        95.0
+       ]
+      ],
+      "c": "force2"
+     },
+     {
+      "t": "poly",
+      "pts": [
+       [
+        90.0,
+        95.0
+       ],
+       [
+        97.0,
+        109.25
+       ],
+       [
+        104.0,
+        122.0
+       ],
+       [
+        111.0,
+        133.25
+       ],
+       [
+        118.0,
+        143.0
+       ],
+       [
+        125.0,
+        151.25
+       ],
+       [
+        132.0,
+        158.0
+       ],
+       [
+        139.0,
+        163.25
+       ],
+       [
+        146.0,
+        167.0
+       ],
+       [
+        153.0,
+        169.25
+       ],
+       [
+        160.0,
+        170.0
+       ],
+       [
+        167.0,
+        169.25
+       ],
+       [
+        174.0,
+        167.0
+       ],
+       [
+        181.0,
+        163.25
+       ],
+       [
+        188.0,
+        158.0
+       ],
+       [
+        195.0,
+        151.25
+       ],
+       [
+        202.0,
+        143.0
+       ],
+       [
+        209.0,
+        133.25
+       ],
+       [
+        216.0,
+        122.0
+       ],
+       [
+        223.0,
+        109.25000000000001
+       ],
+       [
+        230.0,
+        95.0
+       ]
+      ],
+      "c": "force2"
+     },
+     {
+      "t": "circle",
+      "p": [
+       90,
+       95,
+       13
+      ],
+      "s": "+",
+      "c": "force4"
+     },
+     {
+      "t": "circle",
+      "p": [
+       230,
+       95,
+       13
+      ],
+      "s": "−",
+      "c": "force2"
+     },
+     {
+      "t": "arrow",
+      "p": [
+       150,
+       95,
+       166,
+       95
+      ],
+      "s": "",
+      "c": "force2"
+     }
+    ]
+   },
+   "choices": [
+    {
+     "text": "un campo più intenso",
+     "correct": true
+    },
+    {
+     "text": "un campo più debole",
+     "why": "La densità delle linee cresce con l'intensità del campo."
+    },
+    {
+     "text": "la traiettoria di una carica lasciata libera",
+     "why": "La tangente dà la forza; la traiettoria dipende anche dalla velocità."
+    },
+    {
+     "text": "la presenza di altre cariche nascoste",
+     "why": "Le linee si infittiscono vicino alle due cariche date."
+    },
+    {
+     "text": "un campo nullo",
+     "why": "Dove il campo è nullo le linee si diradano."
+    }
+   ]
+  },
+  {
+   "id": "ag-p21-schermo",
+   "topic": "dentro una scatola di metallo",
+   "concepts": [
+    "conduttori in equilibrio e schermatura",
+    "legge di Gauss"
+   ],
+   "difficulty": "media",
+   "seconds": 75,
+   "vars": [
+    {
+     "name": "v",
+     "from": 1,
+     "to": 40
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Una scatola metallica chiusa e vuota viene portata a \\({{v}}\\ \\mathrm{kV}\\). Quanto vale il campo elettrico al suo interno?",
+   "explanation": "In equilibrio le cariche si dispongono sulla superficie esterna in modo da annullare il campo interno. Tutto l'interno sta allo stesso potenziale, \\({{v}}\\ \\mathrm{kV}\\): potenziale costante, campo nullo.",
+   "choices": [
+    {
+     "text": "zero, e l'interno sta tutto a \\({{v}}\\ \\mathrm{kV}\\)",
+     "correct": true
+    },
+    {
+     "text": "zero, e anche il potenziale interno è zero",
+     "why": "Il potenziale interno è uguale a quello del metallo."
+    },
+    {
+     "text": "massimo al centro",
+     "why": "Il campo è nullo in ogni punto interno."
+    },
+    {
+     "text": "uguale a quello esterno",
+     "why": "Le cariche sul metallo schermano l'interno."
+    },
+    {
+     "text": "\\({{v}}\\ \\mathrm{kV}\\) diviso il lato della scatola",
+     "why": "Fra le pareti la differenza di potenziale è nulla."
+    }
+   ]
   }
  ]
 }

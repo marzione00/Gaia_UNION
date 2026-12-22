@@ -1232,6 +1232,379 @@
      "why": "Gli attriti riducono la portata."
     }
    ]
+  },
+  {
+   "id": "ag-p14-vasi",
+   "topic": "recipienti di forma diversa",
+   "concepts": [
+    "legge di Stevino",
+    "vasi comunicanti"
+   ],
+   "difficulty": "base",
+   "seconds": 60,
+   "vars": [
+    {
+     "name": "h",
+     "from": 10,
+     "to": 200,
+     "step": 10
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Tre recipienti di forma diversa contengono acqua fino alla stessa altezza, \\({{h}}\\ \\mathrm{cm}\\). In quale la pressione sul fondo è maggiore?",
+   "explanation": "La pressione \\(\\rho gh\\) dipende dalla profondità, dalla densità e dalla gravità: forma e quantità di liquido sono irrilevanti. È il paradosso idrostatico.",
+   "figura": {
+    "w": 320,
+    "h": 180,
+    "alt": "Tre recipienti di forma diversa, uno dritto, uno che si allarga e uno che si stringe, pieni fino alla stessa altezza.",
+    "items": [
+     {
+      "t": "ground",
+      "p": [
+       10,
+       150,
+       310
+      ]
+     },
+     {
+      "t": "poly",
+      "pts": [
+       [
+        35,
+        60
+       ],
+       [
+        35,
+        150
+       ],
+       [
+        75,
+        150
+       ],
+       [
+        75,
+        60
+       ]
+      ],
+      "c": "force2",
+      "w": 2.2
+     },
+     {
+      "t": "poly",
+      "pts": [
+       [
+        110,
+        60
+       ],
+       [
+        140,
+        150
+       ],
+       [
+        180,
+        150
+       ],
+       [
+        210,
+        60
+       ]
+      ],
+      "c": "force2",
+      "w": 2.2
+     },
+     {
+      "t": "poly",
+      "pts": [
+       [
+        250,
+        60
+       ],
+       [
+        232,
+        150
+       ],
+       [
+        292,
+        150
+       ],
+       [
+        274,
+        60
+       ]
+      ],
+      "c": "force2",
+      "w": 2.2
+     },
+     {
+      "t": "line",
+      "p": [
+       20,
+       72,
+       305,
+       72
+      ],
+      "c": "muted",
+      "dash": true
+     },
+     {
+      "t": "text",
+      "p": [
+       160,
+       45
+      ],
+      "s": "{{h}} cm",
+      "size": 13
+     }
+    ]
+   },
+   "choices": [
+    {
+     "text": "è uguale in tutti",
+     "correct": true
+    },
+    {
+     "text": "nel più largo, che contiene più acqua",
+     "why": "La quantità totale di liquido è irrilevante per la pressione."
+    },
+    {
+     "text": "nel più stretto, dove l'acqua è compressa",
+     "why": "Alla stessa profondità la pressione è la stessa."
+    },
+    {
+     "text": "in quello che si allarga verso l'alto",
+     "why": "Le pareti inclinate reggono il peso in più."
+    },
+    {
+     "text": "dipende dall'area del fondo",
+     "why": "Dall'area dipende la forza; la pressione è la stessa."
+    }
+   ]
+  },
+  {
+   "id": "ag-p14-strett",
+   "topic": "il tubo che si restringe",
+   "concepts": [
+    "equazione di Bernoulli",
+    "effetto Venturi",
+    "portata ed equazione di continuità"
+   ],
+   "difficulty": "media",
+   "seconds": 75,
+   "vars": [
+    {
+     "name": "v",
+     "from": 1,
+     "to": 40
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "In un tubo orizzontale l'acqua entra a \\({{v}}\\ \\mathrm{dm/s}\\) e attraversa una strozzatura. Nella strozzatura, trascurando la viscosità:",
+   "explanation": "La portata è la stessa, quindi dove la sezione è minore la velocità è maggiore. Per Bernoulli, alla stessa quota, una velocità maggiore corrisponde a una pressione minore.",
+   "figura": {
+    "w": 320,
+    "h": 160,
+    "alt": "Un tubo orizzontale che si restringe al centro e torna largo, con la freccia della corrente.",
+    "items": [
+     {
+      "t": "poly",
+      "pts": [
+       [
+        20,
+        40
+       ],
+       [
+        110,
+        40
+       ],
+       [
+        140,
+        62
+       ],
+       [
+        190,
+        62
+       ],
+       [
+        220,
+        40
+       ],
+       [
+        300,
+        40
+       ]
+      ],
+      "c": "ax",
+      "w": 2.2
+     },
+     {
+      "t": "poly",
+      "pts": [
+       [
+        20,
+        120
+       ],
+       [
+        110,
+        120
+       ],
+       [
+        140,
+        98
+       ],
+       [
+        190,
+        98
+       ],
+       [
+        220,
+        120
+       ],
+       [
+        300,
+        120
+       ]
+      ],
+      "c": "ax",
+      "w": 2.2
+     },
+     {
+      "t": "arrow",
+      "p": [
+       35,
+       80,
+       85,
+       80
+      ],
+      "s": "",
+      "c": "force2"
+     },
+     {
+      "t": "text",
+      "p": [
+       165,
+       145
+      ],
+      "s": "strozzatura",
+      "size": 13
+     }
+    ]
+   },
+   "choices": [
+    {
+     "text": "la velocità aumenta e la pressione diminuisce",
+     "correct": true
+    },
+    {
+     "text": "la velocità aumenta e la pressione pure",
+     "why": "Il fluido accelera verso la zona a pressione minore."
+    },
+    {
+     "text": "la velocità diminuisce e la pressione aumenta",
+     "why": "La portata costante impone una velocità maggiore."
+    },
+    {
+     "text": "la velocità resta uguale e la pressione aumenta",
+     "why": "Con sezione minore la velocità cresce."
+    },
+    {
+     "text": "la portata diminuisce",
+     "why": "Ogni secondo entra ed esce la stessa quantità d'acqua."
+    }
+   ]
+  },
+  {
+   "id": "ag-p14-pascal",
+   "topic": "sollevare un'auto con una mano",
+   "concepts": [
+    "principio di Pascal",
+    "macchine idrauliche"
+   ],
+   "difficulty": "base",
+   "seconds": 60,
+   "vars": [
+    {
+     "name": "k",
+     "from": 5,
+     "to": 100,
+     "step": 5
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "In un torchio idraulico il pistone grande ha area \\({{k}}\\) volte il piccolo. La forza si moltiplica per \\({{k}}\\). Che cosa si paga in cambio?",
+   "explanation": "La pressione si trasmette uguale, e la forza cresce con l'area. Il volume spostato è lo stesso: il pistone grande si alza \\({{k}}\\) volte meno di quanto scende il piccolo, e il lavoro si conserva.",
+   "choices": [
+    {
+     "text": "il pistone grande si sposta \\({{k}}\\) volte meno",
+     "correct": true
+    },
+    {
+     "text": "nulla: l'energia si moltiplica per \\({{k}}\\)",
+     "why": "Il lavoro in uscita uguaglia, al più, quello in entrata."
+    },
+    {
+     "text": "la pressione sul pistone grande è \\({{k}}\\) volte minore",
+     "why": "La pressione si trasmette uguale in tutto il liquido."
+    },
+    {
+     "text": "il liquido si comprime di \\({{k}}\\) volte",
+     "why": "Il liquido è quasi incomprimibile."
+    },
+    {
+     "text": "il pistone grande si sposta \\({{k}}\\) volte di più",
+     "why": "In quel caso il lavoro crescerebbe dal nulla."
+    }
+   ]
+  },
+  {
+   "id": "ag-p14-reyn",
+   "topic": "miele e acqua",
+   "concepts": [
+    "numero di Reynolds",
+    "moto laminare e turbolento",
+    "viscosità"
+   ],
+   "difficulty": "media",
+   "seconds": 75,
+   "vars": [
+    {
+     "name": "d",
+     "from": 1,
+     "to": 40
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Acqua e miele scorrono alla stessa velocità in tubi uguali, di \\({{d}}\\ \\mathrm{mm}\\). In quale caso è più probabile un moto turbolento?",
+   "explanation": "Il numero di Reynolds \\(\\rho vD/\\eta\\) confronta inerzia e viscosità. La viscosità del miele è migliaia di volte maggiore: il suo numero di Reynolds è molto più piccolo, e il moto resta laminare.",
+   "choices": [
+    {
+     "text": "con l'acqua, che ha viscosità molto minore",
+     "correct": true
+    },
+    {
+     "text": "con il miele, che è più denso",
+     "why": "La densità è poco diversa, mentre la viscosità cambia di migliaia di volte."
+    },
+    {
+     "text": "con il miele, che è più viscoso",
+     "why": "La viscosità smorza i vortici."
+    },
+    {
+     "text": "in entrambi allo stesso modo",
+     "why": "Velocità e diametro sono uguali; la viscosità è diversa."
+    },
+    {
+     "text": "in nessuno, se i tubi sono lisci",
+     "why": "Oltre un certo numero di Reynolds la turbolenza nasce anche in tubi lisci."
+    }
+   ]
   }
  ]
 }

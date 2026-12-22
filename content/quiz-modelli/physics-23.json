@@ -1362,6 +1362,428 @@
      "why": "Il fattore entra una volta sola."
     }
    ]
+  },
+  {
+   "id": "ag-p23-serie",
+   "topic": "due lampadine in fila",
+   "concepts": [
+    "resistori in serie e in parallelo",
+    "potenza ed effetto Joule"
+   ],
+   "difficulty": "base",
+   "seconds": 60,
+   "vars": [
+    {
+     "name": "r",
+     "from": 10,
+     "to": 200,
+     "step": 10
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Due lampadine, di \\({{r}}\\ \\Omega\\) e \\({{2*r}}\\ \\Omega\\), sono in serie su una batteria. Quale dissipa più potenza?",
+   "explanation": "In serie la corrente è la stessa, e la potenza \\(RI^2\\) è maggiore dove la resistenza è maggiore. In parallelo accadrebbe il contrario, perché sarebbe uguale la tensione.",
+   "figura": {
+    "w": 320,
+    "h": 160,
+    "alt": "Circuito con una batteria e due lampadine una dopo l’altra.",
+    "items": [
+     {
+      "t": "poly",
+      "pts": [
+       [
+        40,
+        90
+       ],
+       [
+        40,
+        35
+       ],
+       [
+        270,
+        35
+       ],
+       [
+        270,
+        125
+       ],
+       [
+        40,
+        125
+       ],
+       [
+        40,
+        100
+       ]
+      ],
+      "c": "ax"
+     },
+     {
+      "t": "line",
+      "p": [
+       28,
+       90,
+       52,
+       90
+      ],
+      "c": "ax",
+      "w": 2
+     },
+     {
+      "t": "line",
+      "p": [
+       34,
+       100,
+       46,
+       100
+      ],
+      "c": "ax",
+      "w": 4
+     },
+     {
+      "t": "circle",
+      "p": [
+       115,
+       35,
+       15
+      ],
+      "s": "1",
+      "c": "body"
+     },
+     {
+      "t": "circle",
+      "p": [
+       200,
+       35,
+       15
+      ],
+      "s": "2",
+      "c": "body"
+     },
+     {
+      "t": "text",
+      "p": [
+       115,
+       70
+      ],
+      "s": "{{r}} Ω",
+      "size": 13
+     },
+     {
+      "t": "text",
+      "p": [
+       200,
+       70
+      ],
+      "s": "{{2*r}} Ω",
+      "size": 13
+     }
+    ]
+   },
+   "choices": [
+    {
+     "text": "quella da \\({{2*r}}\\ \\Omega\\)",
+     "correct": true
+    },
+    {
+     "text": "quella da \\({{r}}\\ \\Omega\\), attraversata da più corrente",
+     "why": "In serie la corrente è la stessa."
+    },
+    {
+     "text": "dissipano la stessa potenza",
+     "why": "La corrente è uguale, le resistenze sono diverse."
+    },
+    {
+     "text": "la prima che la corrente incontra",
+     "why": "La corrente è la stessa in ogni punto del circuito."
+    },
+    {
+     "text": "quella da \\({{r}}\\ \\Omega\\), perché \\(P=V^2/R\\)",
+     "why": "In serie le tensioni sulle due lampadine sono diverse."
+    }
+   ]
+  },
+  {
+   "id": "ag-p23-paral",
+   "topic": "aggiungere un ramo",
+   "concepts": [
+    "resistori in serie e in parallelo"
+   ],
+   "difficulty": "base",
+   "seconds": 60,
+   "vars": [
+    {
+     "name": "r",
+     "from": 10,
+     "to": 200,
+     "step": 10
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Fra due punti c'è una resistenza da \\({{r}}\\ \\Omega\\). In parallelo se ne aggiunge un'altra, da \\({{5*r}}\\ \\Omega\\). La resistenza equivalente:",
+   "explanation": "Un ramo in più offre alla corrente un'altra strada: la resistenza equivalente diminuisce sempre, anche con un ramo molto resistente. Qui vale \\({{5*r/6|1}}\\ \\Omega\\).",
+   "figura": {
+    "w": 320,
+    "h": 180,
+    "alt": "Due resistenze collegate fra gli stessi due punti A e B.",
+    "items": [
+     {
+      "t": "poly",
+      "pts": [
+       [
+        30,
+        90
+       ],
+       [
+        80,
+        90
+       ],
+       [
+        80,
+        45
+       ],
+       [
+        240,
+        45
+       ],
+       [
+        240,
+        90
+       ],
+       [
+        290,
+        90
+       ]
+      ],
+      "c": "ax"
+     },
+     {
+      "t": "poly",
+      "pts": [
+       [
+        80,
+        90
+       ],
+       [
+        80,
+        135
+       ],
+       [
+        240,
+        135
+       ],
+       [
+        240,
+        90
+       ]
+      ],
+      "c": "ax"
+     },
+     {
+      "t": "rect",
+      "p": [
+       130,
+       33,
+       60,
+       24
+      ],
+      "s": "{{r}} Ω",
+      "c": "body"
+     },
+     {
+      "t": "rect",
+      "p": [
+       130,
+       123,
+       60,
+       24
+      ],
+      "s": "{{5*r}} Ω",
+      "c": "body"
+     },
+     {
+      "t": "text",
+      "p": [
+       26,
+       80
+      ],
+      "s": "A",
+      "size": 13
+     },
+     {
+      "t": "text",
+      "p": [
+       294,
+       80
+      ],
+      "s": "B",
+      "size": 13
+     }
+    ]
+   },
+   "choices": [
+    {
+     "text": "diventa minore di \\({{r}}\\ \\Omega\\)",
+     "correct": true
+    },
+    {
+     "text": "diventa \\({{6*r}}\\ \\Omega\\)",
+     "why": "Le resistenze si sommano in serie."
+    },
+    {
+     "text": "diventa la media, \\({{3*r}}\\ \\Omega\\)",
+     "why": "In parallelo si sommano gli inversi delle resistenze."
+    },
+    {
+     "text": "resta \\({{r}}\\ \\Omega\\)",
+     "why": "Il secondo ramo porta comunque una parte della corrente."
+    },
+    {
+     "text": "diventa \\({{5*r}}\\ \\Omega\\)",
+     "why": "L'equivalente è minore della più piccola delle due."
+    }
+   ]
+  },
+  {
+   "id": "ag-p23-deriva",
+   "topic": "elettroni lenti, luce immediata",
+   "concepts": [
+    "velocità di deriva",
+    "corrente elettrica e densità di corrente"
+   ],
+   "difficulty": "media",
+   "seconds": 75,
+   "vars": [
+    {
+     "name": "l",
+     "from": 2,
+     "to": 60
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Gli elettroni in un filo avanzano di pochi decimi di millimetro al secondo. Perché una lampada a \\({{l}}\\ \\mathrm{m}\\) si accende subito?",
+   "explanation": "Chiudendo l'interruttore il campo elettrico si stabilisce lungo il circuito a velocità vicina a quella della luce, e tutti gli elettroni di conduzione cominciano a derivare quasi insieme.",
+   "choices": [
+    {
+     "text": "il campo si propaga veloce e muove insieme tutti gli elettroni",
+     "correct": true
+    },
+    {
+     "text": "gli elettroni accelerano fino alla velocità della luce",
+     "why": "La velocità di deriva resta di frazioni di millimetro al secondo."
+    },
+    {
+     "text": "la lampada contiene una riserva di elettroni già veloci",
+     "why": "Gli elettroni del filamento sono come quelli del filo."
+    },
+    {
+     "text": "la corrente percorre l'aria",
+     "why": "La corrente percorre il circuito."
+    },
+    {
+     "text": "il filo è già pieno di luce",
+     "why": "Nel filo si propaga il campo elettrico."
+    }
+   ]
+  },
+  {
+   "id": "ag-p23-rcq",
+   "topic": "un condensatore che si carica",
+   "concepts": [
+    "transitori RC"
+   ],
+   "difficulty": "media",
+   "seconds": 75,
+   "vars": [
+    {
+     "name": "r",
+     "from": 1,
+     "to": 40
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un condensatore si carica attraverso una resistenza da \\({{r}}\\ \\mathrm{k}\\Omega\\), come nel grafico della tensione. All'inizio la corrente è:",
+   "explanation": "All'inizio la tensione sul condensatore è nulla e tutta quella del generatore cade sulla resistenza: la corrente è massima. Poi il condensatore si carica e la corrente si spegne con costante di tempo \\(RC\\).",
+   "figura": {
+    "w": 300,
+    "h": 200,
+    "alt": "Grafico della tensione sul condensatore: parte da zero e si avvicina a un valore massimo.",
+    "items": [
+     {
+      "t": "axes",
+      "o": [
+       40,
+       165
+      ],
+      "x": [
+       235,
+       "t"
+      ],
+      "y": [
+       145,
+       "V"
+      ],
+      "sx": 1,
+      "sy": 1,
+      "xt": [],
+      "yt": []
+     },
+     {
+      "t": "curva",
+      "o": [
+       40,
+       165
+      ],
+      "sx": 1,
+      "sy": 1,
+      "f": "110*(1-exp(-u/50))",
+      "da": 0,
+      "a": 220,
+      "c": "force2"
+     },
+     {
+      "t": "line",
+      "p": [
+       40,
+       55,
+       262,
+       55
+      ],
+      "c": "muted",
+      "dash": true
+     }
+    ]
+   },
+   "choices": [
+    {
+     "text": "massima, e poi diminuisce fino a zero",
+     "correct": true
+    },
+    {
+     "text": "nulla, e poi cresce",
+     "why": "Cresce la tensione sul condensatore."
+    },
+    {
+     "text": "costante per tutta la carica",
+     "why": "La tensione sulla resistenza diminuisce mentre il condensatore si carica."
+    },
+    {
+     "text": "massima alla fine, a condensatore carico",
+     "why": "A carica finita la corrente è nulla."
+    },
+    {
+     "text": "alternata",
+     "why": "Il generatore è continuo e la corrente mantiene lo stesso verso."
+    }
+   ]
   }
  ]
 }

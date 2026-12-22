@@ -1,0 +1,686 @@
+# physics-21
+@indu | pezzetti di carta | elettrizzazione per strofinio; conduttori e isolanti | base | n 2 41
+Q: Una bacchetta carica attira [n] pezzetti di carta neutri. Come è possibile?
+E: La bacchetta sposta leggermente le cariche dentro la carta: quelle di segno opposto si avvicinano, quelle dello stesso segno si allontanano. L'attrazione sulle vicine supera la repulsione sulle lontane.
++ le cariche della carta si separano, e quelle vicine sono attirate di più
+- la carta diventa carica prima del contatto :: La carica totale della carta resta nulla; si spostano le cariche al suo interno.
+- la gravità della bacchetta attira la carta :: L'attrazione gravitazionale fra oggetti così piccoli è trascurabile.
+- la carta ha sempre un eccesso di cariche positive :: La carta è neutra.
+- l'aria spinge la carta verso la bacchetta :: Il fenomeno avviene anche nel vuoto.
+@coul | cariche a distanza doppia | legge di Coulomb | base | f 4 200 4
+Q: Due cariche si respingono con [f mN]. Si raddoppiano entrambe le cariche e anche la distanza. La forza diventa:
+E: Il prodotto delle cariche quadruplica, il quadrato della distanza pure: i due effetti si compensano e la forza resta [f mN].
++ [f mN], come prima
+- [4*f mN] :: Conta anche la distanza, il cui quadrato quadruplica.
+- [2*f mN] :: Raddoppiano entrambe le cariche, e il loro prodotto quadruplica.
+- [f/4|1 mN] :: Conta anche il prodotto delle cariche, che quadruplica.
+- [f/2|1 mN] :: La distanza compare al quadrato e le cariche sono raddoppiate entrambe.
+@linee | leggere le linee di campo | linee di campo; campo elettrico | base | q 1 40
+F: dipolo
+Q: Nel disegno due cariche di [q nC] in modulo hanno segno opposto. Che cosa indicano le linee dove sono più fitte?
+E: La tangente alla linea dà la direzione del campo, e la densità delle linee ne rappresenta l'intensità. Le linee escono dalla carica positiva ed entrano nella negativa.
++ un campo più intenso
+- un campo più debole :: La densità delle linee cresce con l'intensità del campo.
+- la traiettoria di una carica lasciata libera :: La tangente dà la forza; la traiettoria dipende anche dalla velocità.
+- la presenza di altre cariche nascoste :: Le linee si infittiscono vicino alle due cariche date.
+- un campo nullo :: Dove il campo è nullo le linee si diradano.
+@schermo | dentro una scatola di metallo | conduttori in equilibrio; legge di Gauss | media | v 1 40
+Q: Una scatola metallica chiusa e vuota viene portata a [v kV]. Quanto vale il campo elettrico al suo interno?
+E: In equilibrio le cariche si dispongono sulla superficie esterna in modo da annullare il campo interno. Tutto l'interno sta allo stesso potenziale, [v kV]: potenziale costante, campo nullo.
++ zero, e l'interno sta tutto a [v kV]
+- zero, e anche il potenziale interno è zero :: Il potenziale interno è uguale a quello del metallo.
+- massimo al centro :: Il campo è nullo in ogni punto interno.
+- uguale a quello esterno :: Le cariche sul metallo schermano l'interno.
+- [v kV] diviso il lato della scatola :: Fra le pareti la differenza di potenziale è nulla.
+# physics-22
+@equip | muoversi su una superficie equipotenziale | superfici equipotenziali; lavoro del campo | base | v 10 400 10
+F: equipotenziali
+Q: Una carica viene spostata lungo una superficie equipotenziale a [v V]. Quanto lavoro compie il campo elettrico?
+E: Il lavoro è la carica per la differenza di potenziale, nulla lungo la superficie. Il campo è perpendicolare alla superficie, quindi allo spostamento.
++ zero
+- la carica per [v V] :: Conta la differenza di potenziale fra partenza e arrivo.
+- dipende dalla strada percorsa :: Il campo elettrostatico è conservativo.
+- un lavoro positivo se la carica è positiva :: Qualunque sia il segno, la differenza di potenziale è nulla.
+- un lavoro proporzionale alla lunghezza del percorso :: La forza è perpendicolare allo spostamento in ogni punto.
+@capac | allontanare le armature | condensatore piano; energia del condensatore | alta | d 1 40
+F: condensatore
+Q: Un condensatore piano carico, con armature a [d mm], viene staccato dal generatore. Si raddoppia la distanza fra le armature. Che cosa accade?
+E: La carica resta intrappolata. La capacità si dimezza, quindi tensione ed energia raddoppiano: l'energia in più è il lavoro compiuto contro l'attrazione fra le armature.
++ la carica resta uguale e la tensione raddoppia
+- la tensione resta uguale e la carica si dimezza :: Accadrebbe con il generatore ancora collegato.
+- la capacità raddoppia :: La capacità è inversamente proporzionale alla distanza.
+- l'energia si dimezza :: Con carica costante l'energia cresce, a spese di chi separa le armature.
+- nulla, perché il circuito è aperto :: La geometria è cambiata, e con essa la capacità.
+@punte | perché il parafulmine è appuntito | conduttori in equilibrio e potere; rigidità dielettrica | base | h 5 80 2
+Q: Su un edificio di [h m] il parafulmine termina a punta. Quale effetto sfrutta?
+E: Su un conduttore la carica si addensa dove la curvatura è maggiore, e lì il campo è più intenso. Superata la rigidità dell'aria, questa si ionizza e offre alla scarica una strada verso terra.
++ vicino a una punta il campo elettrico è più intenso
+- la punta respinge i fulmini :: La punta offre alla scarica una strada sicura verso terra.
+- la punta ha un potenziale più alto del resto del conduttore :: In equilibrio il conduttore sta tutto allo stesso potenziale.
+- la punta è un isolante :: Il parafulmine è un conduttore collegato a terra.
+- la punta raffredda l'aria :: L'effetto è elettrico, dovuto alla curvatura.
+@diel | infilare una lastra | dielettrici e costante | media | k 2 10; v 5 25 5
+Q: Fra le armature di un condensatore, tenuto collegato a un generatore da [v V], si infila un dielettrico con costante relativa [k]. Che cosa cambia?
+E: Il generatore mantiene la tensione. La capacità cresce [k] volte e con essa la carica: il dielettrico polarizzato indebolisce il campo delle cariche libere, e il generatore ne aggiunge altre.
++ la carica aumenta di [k] volte
+- la tensione aumenta di [k] volte :: La tensione è fissata dal generatore.
+- la carica diminuisce di [k] volte :: La capacità aumenta, e a tensione fissa aumenta la carica.
+- la capacità diminuisce di [k] volte :: Il dielettrico aumenta la capacità.
+- nulla, perché il dielettrico è isolante :: Il dielettrico si polarizza pur senza condurre.
+# physics-23
+@serie | due lampadine in fila | resistori in serie; potenza ed effetto | base | r 10 200 10
+F: serie
+Q: Due lampadine, di [r ohm] e [2*r ohm], sono in serie su una batteria. Quale dissipa più potenza?
+E: In serie la corrente è la stessa, e la potenza \(RI^2\) è maggiore dove la resistenza è maggiore. In parallelo accadrebbe il contrario, perché sarebbe uguale la tensione.
++ quella da [2*r ohm]
+- quella da [r ohm], attraversata da più corrente :: In serie la corrente è la stessa.
+- dissipano la stessa potenza :: La corrente è uguale, le resistenze sono diverse.
+- la prima che la corrente incontra :: La corrente è la stessa in ogni punto del circuito.
+- quella da [r ohm], perché \(P=V^2/R\) :: In serie le tensioni sulle due lampadine sono diverse.
+@paral | aggiungere un ramo | resistori in serie e in parallelo | base | r 10 200 10
+F: parallelo
+Q: Fra due punti c'è una resistenza da [r ohm]. In parallelo se ne aggiunge un'altra, da [5*r ohm]. La resistenza equivalente:
+E: Un ramo in più offre alla corrente un'altra strada: la resistenza equivalente diminuisce sempre, anche con un ramo molto resistente. Qui vale [5*r/6|1 ohm].
++ diventa minore di [r ohm]
+- diventa [6*r ohm] :: Le resistenze si sommano in serie.
+- diventa la media, [3*r ohm] :: In parallelo si sommano gli inversi delle resistenze.
+- resta [r ohm] :: Il secondo ramo porta comunque una parte della corrente.
+- diventa [5*r ohm] :: L'equivalente è minore della più piccola delle due.
+@deriva | elettroni lenti, luce immediata | velocità di deriva; corrente elettrica | media | l 2 60
+Q: Gli elettroni in un filo avanzano di pochi decimi di millimetro al secondo. Perché una lampada a [l m] si accende subito?
+E: Chiudendo l'interruttore il campo elettrico si stabilisce lungo il circuito a velocità vicina a quella della luce, e tutti gli elettroni di conduzione cominciano a derivare quasi insieme.
++ il campo si propaga veloce e muove insieme tutti gli elettroni
+- gli elettroni accelerano fino alla velocità della luce :: La velocità di deriva resta di frazioni di millimetro al secondo.
+- la lampada contiene una riserva di elettroni già veloci :: Gli elettroni del filamento sono come quelli del filo.
+- la corrente percorre l'aria :: La corrente percorre il circuito.
+- il filo è già pieno di luce :: Nel filo si propaga il campo elettrico.
+@rcq | un condensatore che si carica | transitori RC | media | r 1 40
+F: rc
+Q: Un condensatore si carica attraverso una resistenza da [r kohm], come nel grafico della tensione. All'inizio la corrente è:
+E: All'inizio la tensione sul condensatore è nulla e tutta quella del generatore cade sulla resistenza: la corrente è massima. Poi il condensatore si carica e la corrente si spegne con costante di tempo \(RC\).
++ massima, e poi diminuisce fino a zero
+- nulla, e poi cresce :: Cresce la tensione sul condensatore.
+- costante per tutta la carica :: La tensione sulla resistenza diminuisce mentre il condensatore si carica.
+- massima alla fine, a condensatore carico :: A carica finita la corrente è nulla.
+- alternata :: Il generatore è continuo e la corrente mantiene lo stesso verso.
+# physics-24
+@fermo | un magnete fermo nella bobina | flusso magnetico | base | n 50 1000 50
+Q: Un magnete intenso sta fermo dentro una bobina di [n] spire chiusa su una lampadina. La lampadina:
+E: La forza elettromotrice nasce dalla variazione del flusso magnetico, qualunque sia il suo valore. Con il magnete fermo il flusso è costante e la corrente è nulla.
++ resta spenta, perché il flusso è costante
+- si accende, perché il campo è intenso :: Serve un flusso che cambia, più che un campo intenso.
+- si accende, se le spire sono più di cento :: Le spire moltiplicano una variazione, qui nulla.
+- si accende e poi si spegne lentamente :: Con il magnete già fermo manca ogni variazione.
+- lampeggia :: Per una corrente alternata il flusso dovrebbe oscillare.
+@tubo | il magnete che cade piano | legge di Lenz | media | l 20 200 5
+Q: Un magnete lasciato cadere in un tubo di rame lungo [l cm] scende lentamente, benché il rame sia privo di attrazione magnetica. Perché?
+E: Il magnete che scende cambia il flusso nelle pareti e vi induce correnti. Per la legge di Lenz il loro campo si oppone al moto: l'energia potenziale diventa calore nel rame.
++ le correnti indotte nel rame si oppongono al suo moto
+- il rame si magnetizza in modo permanente :: Il rame resta privo di magnetizzazione permanente.
+- l'aria nel tubo lo frena :: Un corpo uguale, privo di magnetizzazione, cade in fretta.
+- il magnete striscia sulle pareti :: L'effetto c'è anche senza contatto.
+- la gravità è schermata dal rame :: Nessun materiale scherma la gravità.
+@lor | una forza che curva | campo magnetico e forza; moto di cariche | base | b 1 40
+F: carica-b
+Q: Una carica entra in un campo magnetico uniforme di [b mT], perpendicolare alla sua velocità. Come cambia la sua energia cinetica?
+E: La forza di Lorentz è sempre perpendicolare alla velocità: compie lavoro nullo, e il modulo della velocità resta costante. La traiettoria è una circonferenza.
++ resta costante, mentre la traiettoria si curva
+- aumenta, perché una forza agisce :: La forza è perpendicolare allo spostamento e il lavoro è nullo.
+- diminuisce, perché la carica rallenta :: Il modulo della velocità resta costante.
+- aumenta se la carica è positiva :: Il segno decide il verso della curva.
+- si annulla dopo un giro :: La carica continua a girare alla stessa velocità.
+@trasf | perché l'alta tensione | autoinduzione e trasformatori; generatori | media | v 100 400 10
+Q: Una centrale trasmette la stessa potenza su una linea a [v kV] invece che a tensione dieci volte minore. Quale vantaggio ottiene?
+E: A parità di potenza una tensione dieci volte maggiore richiede una corrente dieci volte minore, e le perdite \(RI^2\) nella linea si riducono di cento volte.
++ perdite nella linea cento volte minori
+- perdite nella linea dieci volte minori :: Le perdite vanno con il quadrato della corrente.
+- una corrente dieci volte maggiore :: A parità di potenza la corrente diminuisce.
+- una resistenza della linea più piccola :: La resistenza dipende dal conduttore.
+- una potenza dieci volte maggiore :: La potenza trasmessa è la stessa per ipotesi.
+# physics-25
+@soglia | luce rossa e luce violetta | effetto fotoelettrico | base | p 1 40
+Q: Una lampada rossa da [p W] lascia intatto un metallo; una debole luce violetta ne estrae elettroni. Perché?
+E: Ogni elettrone assorbe un fotone, la cui energia \(hf\) dipende dalla frequenza. I fotoni rossi, per quanto numerosi, sono ciascuno sotto la soglia; quelli violetti la superano.
++ ogni fotone violetto ha energia sufficiente, ogni fotone rosso ne ha troppo poca
+- la luce violetta è più intensa :: Qui è più debole: conta l'energia del singolo fotone.
+- la luce rossa viene tutta riflessa :: Anche se assorbita, ogni suo fotone resta sotto la soglia.
+- gli elettroni accumulano energia dal violetto poco a poco :: L'emissione è immediata: un elettrone assorbe un fotone.
+- la luce rossa è troppo lenta :: Nel vuoto tutte le frequenze viaggiano alla stessa velocità.
+@inten | aumentare l'intensità | effetto fotoelettrico; energia e quantità | media | k 2 40
+Q: Su un metallo arriva luce sopra la soglia. Se ne aumenta l'intensità di [k] volte alla stessa frequenza. Gli elettroni emessi:
+E: L'intensità conta i fotoni al secondo: aumentano gli elettroni emessi. L'energia massima di ciascuno, \(hf-W\), dipende dalla frequenza e resta uguale.
++ sono [k] volte più numerosi, con la stessa energia massima
+- hanno energia massima [k] volte maggiore :: L'energia di ciascuno dipende dalla frequenza.
+- sono altrettanti, ma più veloci :: Aumentano i fotoni, e con essi gli elettroni.
+- sono [k] volte più numerosi e più energetici :: Aumenta il numero; l'energia massima resta quella.
+- restano gli stessi in numero ed energia :: Più fotoni al secondo estraggono più elettroni.
+@livelli | righe e livelli | spettri atomici; modello di Bohr | media | t 1 40
+F: livelli
+Q: Il disegno mostra quattro livelli d'energia di un atomo. In un gas eccitato per [t] minuti, quante righe diverse possono comparire nell'emissione fra questi livelli?
+E: Ogni coppia di livelli dà una riga: con quattro livelli le coppie sono \(4\cdot3/2=6\). Il numero è fissato dai livelli, indipendente dalla durata dell'eccitazione.
++ 6
+- 4 :: Le righe corrispondono alle coppie di livelli, più numerose dei livelli.
+- 3 :: Quelle sono le sole transizioni che terminano sul livello più basso.
+- 12 :: In emissione ogni coppia conta una volta sola.
+- infinite :: Fra quattro livelli le coppie sono in numero finito.
+@tunnel | attraversare una barriera | effetto tunnel; funzione d'onda | alta | e 1 40
+Q: Una particella di energia [e meV] incontra una barriera più alta. Che cosa prevede la meccanica quantistica?
+E: Dentro la barriera la funzione d'onda decresce esponenzialmente, senza annullarsi di colpo. Se la barriera è sottile resta una probabilità di trovare la particella oltre: è l'effetto tunnel.
++ una piccola probabilità di trovarla oltre la barriera
+- la certezza che rimbalzi :: È la previsione classica.
+- la certezza che passi, perdendo energia :: La particella che passa conserva la sua energia.
+- che scavalchi la barriera prendendo energia dal vuoto :: L'energia totale resta sotto la cima della barriera.
+- che si divida in due particelle più leggere :: Si divide l'onda di probabilità; la particella si rivela intera.
+# physics-26
+@spettro | radio e raggi X | spettro elettromagnetico; velocità della luce | base | f 80 1000 20
+Q: Un'onda radio da [f MHz] e un raggio X viaggiano nel vuoto. Che cosa hanno in comune?
+E: Sono entrambi onde elettromagnetiche e nel vuoto viaggiano a \(c\). Cambiano frequenza, lunghezza d'onda ed energia dei fotoni.
++ la velocità
+- la frequenza :: La frequenza dei raggi X è miliardi di volte maggiore.
+- la lunghezza d'onda :: È dell'ordine dei metri per la radio, dei decimi di nanometro per i raggi X.
+- l'energia dei fotoni :: L'energia è proporzionale alla frequenza.
+- la capacità di attraversare i tessuti senza effetti :: I raggi X ionizzano i tessuti, le onde radio no.
+@inverso | la luce che si dirada | legge dell'inverso; costante solare | base | d 1 40
+F: inverso-quadrato
+Q: Un pianeta a [d UA] dalla stella riceve un certo flusso. A distanza tripla il flusso è nove volte minore. Perché?
+E: L'energia emessa si distribuisce su una sfera di area \(4\pi d^2\): a distanza tripla l'area è nove volte maggiore. L'energia totale resta la stessa.
++ la stessa energia si distribuisce su un'area nove volte maggiore
+- la luce si stanca lungo il viaggio :: Nel vuoto ogni fotone conserva la sua energia.
+- lo spazio assorbe otto noni della luce :: Nel vuoto l'assorbimento è trascurabile.
+- la luce rallenta di nove volte :: La velocità della luce resta la stessa.
+- la stella emette meno verso i pianeti lontani :: La stella emette in modo uguale in ogni direzione.
+@vela | specchio o tela nera | pressione di radiazione; quantità di moto della luce; vele solari | media | a 10 400 10
+Q: Due vele solari da [a m^2] ricevono la stessa luce: una è uno specchio, l'altra è nera. Quale riceve la spinta maggiore?
+E: Il fotone assorbito cede la sua quantità di moto; quello riflesso inverte la propria e ne cede il doppio. Lo specchio riceve quasi il doppio della spinta.
++ quella a specchio, quasi il doppio
+- quella nera, che assorbe tutta l'energia :: Conta la quantità di moto ceduta, doppia nella riflessione.
+- la stessa spinta :: La variazione di quantità di moto dei fotoni è diversa.
+- quella a specchio, quattro volte :: La quantità di moto ceduta raddoppia.
+- nessuna: la luce è priva di massa :: Anche senza massa la luce porta quantità di moto.
+@polar | tre filtri invece di due | polarizzazione; legge di Malus | alta | i 10 400 10
+Q: Due polarizzatori incrociati bloccano un fascio da [i mW]. Se ne inserisce un terzo in mezzo, a 45 gradi. Che cosa accade?
+E: Il filtro intermedio ruota la polarizzazione di 45 gradi, e il terzo ne lascia passare una parte: per la legge di Malus l'intensità finale è un ottavo di quella iniziale, se la luce era naturale.
++ passa un po' di luce
+- resta tutto buio, perché un filtro toglie soltanto :: Il filtro cambia anche la direzione della polarizzazione.
+- passa tutta la luce :: Ogni filtro ne riduce l'intensità.
+- passa metà della luce :: Metà è già la frazione dopo il primo filtro.
+- la luce cambia colore :: I filtri agiscono sulla polarizzazione, lasciando la frequenza.
+# physics-27
+@specchio | uno specchio per vedersi interi | riflessione e specchi piani | base | h 150 200 2
+Q: Una persona alta [h cm] vuole vedersi per intero in uno specchio piano verticale. Quanto deve essere alto lo specchio?
+E: I raggi dai piedi all'occhio si riflettono a metà altezza, e così quelli dalla testa: basta uno specchio alto metà della persona, [h/2 cm], a qualunque distanza.
++ [h/2 cm], a qualunque distanza
+- [h cm], a qualunque distanza :: Ogni raggio si riflette a metà strada fra il punto e l'occhio.
+- [h/2 cm], soltanto da vicino :: Allontanandosi la proporzione resta la stessa.
+- [2*h cm] :: L'immagine dista il doppio, e l'altezza utile dello specchio è metà.
+- dipende da quanto ci si allontana :: La distanza si semplifica nella similitudine dei triangoli.
+@snell | la cannuccia spezzata | rifrazione e legge | base | g 20 60 2
+F: rifrazione
+Q: Un raggio passa dall'aria all'acqua con angolo d'incidenza di [g] gradi. Come si comporta?
+E: Nell'acqua la luce è più lenta e l'indice di rifrazione maggiore: il raggio si avvicina alla normale. In senso opposto se ne allontana, e per questo una cannuccia immersa sembra spezzata.
++ si avvicina alla normale
+- si allontana dalla normale :: Accade passando dall'acqua all'aria.
+- prosegue dritto :: Prosegue dritto soltanto lungo la normale.
+- torna tutto indietro :: La riflessione totale richiede di passare a un mezzo con indice minore.
+- cambia frequenza :: La frequenza resta la stessa; cambiano velocità e lunghezza d'onda.
+@fibra | luce prigioniera | riflessione totale; indice di rifrazione | media | l 1 60
+Q: Una fibra ottica guida la luce per [l km] senza farla uscire dai lati. Quale condizione serve?
+E: La riflessione totale avviene quando la luce arriva dal mezzo con indice maggiore con un angolo superiore a quello limite. Il nucleo deve avere indice maggiore del rivestimento.
++ il nucleo ha indice maggiore del rivestimento
+- il nucleo ha indice minore del rivestimento :: Con indice minore all'interno la luce uscirebbe in parte a ogni urto.
+- il rivestimento è uno specchio metallico :: Un metallo assorbirebbe un po' di luce a ogni riflessione.
+- la fibra è perfettamente dritta :: La luce segue anche le curve ampie.
+- la luce entra perpendicolare alle pareti laterali :: Un raggio perpendicolare alla parete uscirebbe.
+@metalente | mezza lente coperta | lenti sottili; raccolta della luce | media | f 10 200 10
+F: lente
+Q: Una lente con focale di [f cm] forma su uno schermo l'immagine di una candela. Si copre metà della lente. Che cosa si vede?
+E: Da ogni punto della candela partono raggi verso tutta la lente. Quelli che attraversano la metà scoperta formano ancora l'immagine intera, con metà della luce.
++ l'immagine intera, meno luminosa
+- metà immagine :: Ogni parte della lente contribuisce a tutta l'immagine.
+- l'immagine intera, più piccola :: L'ingrandimento dipende da distanze e focale.
+- nessuna immagine :: La parte scoperta continua a focalizzare.
+- l'immagine capovolta rispetto a prima :: L'orientamento dell'immagine resta lo stesso.
+# physics-28
+@fase | dove le onde si spengono | sovrapposizione e fase; differenza di cammino | base | l 400 700 10
+Q: Due fasci coerenti di [l nm], uguali in intensità, arrivano in un punto con una differenza di cammino di mezza lunghezza d'onda. Che cosa si vede?
+E: Mezza lunghezza d'onda di differenza mette le onde in opposizione di fase: una cresta su un ventre. Si cancellano, e l'energia mancante si trova nelle frange luminose.
++ buio
+- luce quattro volte più intensa di un solo fascio :: Accade quando le onde arrivano in fase.
+- luce doppia di un solo fascio :: Le intensità si sommano quando i fasci sono incoerenti.
+- la stessa luce di un solo fascio :: Le ampiezze si sommano con segno opposto.
+- luce di un altro colore :: La sovrapposizione lascia invariata la frequenza.
+@fend | fenditure più vicine | esperimento di Young | media | d 100 500 10
+F: young
+Q: Nell'esperimento di Young due fenditure distano [d um]. Se si avvicinano, le frange sullo schermo:
+E: La distanza fra le frange è \(\lambda L/d\): riducendo la distanza fra le fenditure le frange si allargano.
++ si allontanano fra loro
+- si avvicinano fra loro :: La distanza fra le fenditure sta al denominatore.
+- restano dove sono, più deboli :: Cambia la differenza di cammino in ogni punto dello schermo.
+- cambiano colore :: Il colore dipende dalla sorgente.
+- scompaiono :: Le frange restano finché i fasci sono coerenti.
+@sapone | i colori di una bolla | interferenza nei film; colori strutturali | base | s 100 800 20
+Q: Una bolla di sapone spessa circa [s nm] mostra colori cangianti, benché l'acqua sia trasparente. Da dove vengono?
+E: La luce riflessa dalla faccia esterna interferisce con quella riflessa dalla faccia interna. Lo spessore decide quali colori si rinforzano, e per questo cambiano dove la bolla è più sottile.
++ dall'interferenza fra le riflessioni sulle due facce
+- da pigmenti nel sapone :: Il liquido è quasi incolore; i colori cambiano con lo spessore.
+- dalla dispersione, come in un prisma :: Un film così sottile disperde pochissimo.
+- dalla diffusione dell'aria interna :: L'aria dentro la bolla è trasparente.
+- dalla polarizzazione della luce del Sole :: I colori compaiono anche con luce artificiale.
+@coer | due lampadine senza frange | coerenza | media | p 5 100 5
+Q: Due lampadine da [p W] illuminano la stessa parete, e le frange di interferenza mancano. Perché?
+E: Gli atomi delle lampadine emettono con fasi casuali, che cambiano miliardi di volte al secondo: le frange si spostano di continuo e l'occhio vede la media. Serve luce coerente.
++ le loro fasi cambiano in modo casuale e le frange si cancellano in media
+- la loro luce è troppo debole :: L'interferenza è indipendente dall'intensità.
+- la luce bianca è incapace di interferire :: Interferisce: lo mostrano le bolle di sapone.
+- le lampadine sono troppo vicine :: Conta la relazione di fase fra le sorgenti.
+- la parete assorbe le frange :: Le frange stabili sarebbero visibili su qualunque parete chiara.
+# physics-29
+@stretta | una fenditura più stretta | diffrazione da una fenditura | base | a 10 200 5
+F: diffrazione
+Q: La luce attraversa una fenditura larga [a um] e forma una macchia centrale. Se si stringe la fenditura, la macchia:
+E: Il primo minimo sta a \(\sin\theta=\lambda/a\): una fenditura più stretta apre di più il fascio. È il comportamento opposto a quello di un'ombra.
++ si allarga
+- si restringe, come un'ombra :: L'ombra geometrica vale per aperture molto più grandi della lunghezza d'onda.
+- resta uguale, più debole :: La larghezza angolare dipende dalla fenditura.
+- cambia colore :: Il colore dipende dalla sorgente.
+- si divide in due macchie uguali :: Il massimo centrale resta uno solo.
+@ray | telescopi più grandi | criterio di Rayleigh; risoluzione dell'occhio | base | d 1 40
+Q: Un telescopio spaziale ha uno specchio di [d m]. Uno di diametro doppio, alla stessa lunghezza d'onda, distingue:
+E: L'angolo minimo è \(1{,}22\,\lambda/D\): con diametro doppio si dimezza. Uno specchio più grande raccoglie anche quattro volte più luce.
++ dettagli due volte più fini
+- dettagli quattro volte più fini :: Quadruplica la luce raccolta; l'angolo si dimezza.
+- gli stessi dettagli, più luminosi :: Il diametro cambia anche la diffrazione.
+- dettagli due volte più grossolani :: Un'apertura maggiore riduce la diffrazione.
+- colori in più :: La gamma dei colori dipende dal rivelatore.
+@retic | molte fenditure | reticoli di diffrazione; potere risolutivo di un reticolo | media | n 100 1200 50
+Q: Un reticolo ha [n] righe per millimetro. Che cosa si guadagna illuminandone una zona più larga?
+E: Le posizioni dei massimi dipendono dal passo. Il numero totale di righe illuminate ne decide la finezza: con più fenditure i massimi si restringono, e il potere risolutivo cresce.
++ massimi più stretti, che separano meglio i colori
+- massimi più lontani fra loro :: Le posizioni dipendono dal passo del reticolo.
+- massimi più larghi e luminosi :: Con più fenditure i massimi si restringono.
+- un maggior numero di ordini :: Gli ordini visibili dipendono dal passo e dalla lunghezza d'onda.
+- luce di frequenza maggiore :: Il reticolo lascia invariata la frequenza.
+@bragg | raggi X e cristalli | legge di Bragg | media | d 1 60
+Q: Una polvere cristallina studiata per [d] minuti diffrange i raggi X. Perché la luce visibile sarebbe inutile per vedere i piani di atomi?
+E: Per avere diffrazione la lunghezza d'onda deve essere confrontabile con la distanza fra i piani, decimi di nanometro. La luce visibile ha lunghezze d'onda migliaia di volte maggiori.
++ la sua lunghezza d'onda è migliaia di volte maggiore della distanza fra gli atomi
+- è troppo poco intensa :: Anche un laser potente avrebbe la lunghezza d'onda sbagliata.
+- i cristalli sono sempre opachi :: Molti cristalli sono trasparenti alla luce visibile.
+- viaggia più lentamente dei raggi X :: Nel vuoto la velocità è la stessa.
+- è priva di fotoni :: Tutta la luce è fatta di fotoni.
+# physics-30
+@colore | stelle rosse, stelle blu | legge di Wien; indice di colore | base | t 3000 5000 100
+F: corpo-nero
+Q: Una stella a [t K] e una a temperatura tripla hanno le curve del disegno. Come appare la più calda?
+E: Il massimo dell'emissione si sposta verso lunghezze d'onda più corte al crescere della temperatura: la stella più calda è azzurra. Il linguaggio comune, che chiama caldo il rosso, dice il contrario.
++ più azzurra
+- più rossa :: Le stelle rosse sono le più fredde.
+- dello stesso colore, più luminosa :: Con la temperatura si sposta anche il massimo dello spettro.
+- più rossa e più debole :: Una stella più calda emette di più a ogni lunghezza d'onda.
+- invisibile, perché emette soltanto ultravioletto :: Emette su tutto lo spettro, visibile compreso.
+@hr | fredda e luminosa | diagramma di Hertzsprung; temperatura, raggio | media | l 100 2000 50
+Q: Una stella ha la temperatura superficiale di una nana rossa e una luminosità di [l] Soli. Che cosa se ne deduce?
+E: Ogni metro quadrato di una stella fredda emette poco. Per essere tanto luminosa deve avere una superficie enorme: è una gigante rossa.
++ è molto grande, una gigante
+- è molto vicina :: La luminosità è la potenza emessa, indipendente dalla distanza.
+- è molto piccola e densa :: Una stella fredda e piccola sarebbe debolissima.
+- il suo nucleo è spento :: La luminosità richiede una sorgente di energia.
+- la sua temperatura è stata misurata male :: Le giganti rosse sono fredde in superficie e luminose.
+@serra | coperte e pianeti | effetto serra; temperatura di equilibrio | base | a 1 40
+Q: Un pianeta con atmosfera ricca di anidride carbonica viene osservato per [a] anni. Come scalda la superficie l'effetto serra?
+E: Il gas lascia passare gran parte della luce visibile e assorbe l'infrarosso emesso dal suolo, riemettendone una parte verso il basso. La superficie si scalda finché il flusso uscente torna uguale a quello assorbito.
++ assorbe l'infrarosso del suolo e ne rimanda una parte verso il basso
+- riflette verso il suolo la luce visibile della stella :: La luce visibile attraversa in gran parte l'atmosfera.
+- impedisce al pianeta di emettere energia nello spazio :: A regime il pianeta emette quanto assorbe.
+- produce calore con reazioni chimiche :: L'energia viene dalla stella.
+- scherma il pianeta dal freddo dello spazio :: Lo spazio è vuoto; il pianeta perde energia per irraggiamento.
+@emiss | nero che assorbe, nero che emette | irraggiamento ed emissività; corpo nero | media | t 400 1200 20
+Q: Due piastre uguali, una nera e una lucida, sono a [t K]. Quale irraggia di più?
+E: Un buon assorbitore è anche un buon emettitore, alla stessa lunghezza d'onda: è la legge di Kirchhoff. La piastra nera, con emissività vicina a uno, irraggia di più.
++ quella nera
+- quella lucida, che riflette il calore :: La superficie lucida emette poco, proprio perché assorbe poco.
+- irraggiano allo stesso modo, perché la temperatura è uguale :: L'emissione dipende anche dall'emissività.
+- nessuna: il nero assorbe soltanto :: Ogni corpo sopra lo zero assoluto irraggia.
+- quella lucida, ma soltanto al buio :: L'illuminazione lascia invariata l'emissività.
+# physics-31
+@flusso | quanto conta la forma | flusso di un campo; legge di Gauss | base | q 1 40
+F: gauss
+Q: Una carica di [q nC] sta dentro una sfera immaginaria, poi dentro un cubo più grande. Come cambia il flusso del campo elettrico?
+E: Per la legge di Gauss il flusso attraverso una superficie chiusa dipende soltanto dalla carica interna: \(q/\varepsilon_0\). Forma, dimensione e posizione della carica sono irrilevanti.
++ resta lo stesso
+- diminuisce, perché le facce sono più lontane :: Il campo è più debole, l'area più grande: i due effetti si compensano.
+- aumenta, perché l'area è maggiore :: Con la distanza il campo si indebolisce nella stessa misura.
+- si annulla per la simmetria del cubo :: Il flusso si annulla quando la carica interna è nulla.
+- dipende da dove sta la carica nel cubo :: Conta soltanto che stia all'interno.
+@fuori | una carica all'esterno | legge di Gauss; flusso di un campo | media | d 5 100 5
+Q: Una carica sta a [d cm] da una superficie sferica chiusa, all'esterno. Il flusso totale attraverso la superficie è:
+E: Le linee di campo che entrano da un lato escono dall'altro: il flusso totale è nullo. Il campo sulla superficie, invece, è diverso da zero.
++ nullo, benché il campo sulla superficie sia diverso da zero
+- nullo, perché il campo sulla superficie è nullo :: Il campo della carica esterna c'è; si compensano entrate e uscite.
+- positivo se la carica è positiva :: Quella regola vale per una carica interna.
+- negativo, perché le linee entrano :: Le linee entrano ed escono in ugual numero.
+- proporzionale a [d cm] :: Il flusso totale resta nullo a qualunque distanza.
+@tunnelp | cadere verso il centro | gravità all'interno; legge di Gauss per la gravità | media | r 1000 6000 200
+F: gravita-interna
+Q: In un pianeta di densità uniforme e raggio [r km] si scende in un pozzo verso il centro. La gravità:
+E: Per la legge di Gauss conta soltanto la massa più interna, che cala con il cubo del raggio, mentre il campo va con l'inverso del quadrato: la gravità diminuisce in proporzione alla distanza dal centro.
++ diminuisce in proporzione alla distanza dal centro, fino a zero
+- aumenta fino a diventare infinita al centro :: Servirebbe tutta la massa concentrata nel centro.
+- resta uguale fino al centro :: La massa che attira diminuisce scendendo.
+- aumenta con l'inverso del quadrato :: Quella legge vale fuori dal pianeta.
+- si annulla appena sotto la superficie :: Appena sotto la superficie quasi tutta la massa è ancora più interna.
+@auto | un fulmine sull'auto | conduttori e gabbia | base | i 10 200 5
+Q: Un fulmine da [i kA] colpisce un'automobile chiusa. Perché chi è dentro è in genere protetto?
+E: La carrozzeria metallica fa da gabbia di Faraday: la corrente percorre l'esterno e il campo interno resta quasi nullo. Gli pneumatici contano poco, perché il fulmine ha già attraversato chilometri d'aria.
++ la corrente scorre sulla carrozzeria e l'interno è schermato
+- gli pneumatici di gomma isolano l'auto :: Pochi centimetri di gomma sono poca cosa per un fulmine.
+- l'auto è troppo bassa per essere colpita :: L'auto qui viene colpita.
+- i vetri assorbono la scarica :: I vetri sono isolanti; la corrente segue il metallo.
+- il metallo respinge le cariche elettriche :: Il metallo le conduce verso terra.
+# physics-32
+@selet | passare dritti fra due campi | selettore di velocità; forza di Lorentz | media | b 1 40
+Q: In un selettore con campo magnetico di [b mT] e campo elettrico perpendicolare, una particella passa senza deviare. Che cosa ha di particolare?
+E: Passa dritta quando le due forze si equilibrano: \(qE=qvB\), cioè \(v=E/B\). Carica e massa si semplificano, e il selettore sceglie la sola velocità.
++ la sua velocità vale \(E/B\)
+- la sua carica è nulla :: Una particella neutra passa sempre; qui si selezionano quelle cariche.
+- la sua massa vale \(qB\) :: La massa si semplifica nell'equilibrio delle forze.
+- la sua energia è la massima possibile :: Passano le particelle con una velocità precisa, qualunque sia la massima.
+- la sua velocità vale \(EB\) :: Dall'equilibrio \(qE=qvB\) si ottiene un rapporto.
+@ciclo | giri tutti uguali | frequenza di ciclotrone; acceleratori circolari | media | b 1 40
+Q: Due protoni non relativistici girano nello stesso campo di [b mT]; il secondo è due volte più veloce. Chi completa prima un giro?
+E: Il raggio cresce con la velocità, e il periodo \(2\pi m/(qB)\) ne è indipendente: il più veloce percorre un cerchio doppio nello stesso tempo. Su questo si basa il ciclotrone.
++ lo completano insieme
+- il più veloce, in metà tempo :: Percorre un cerchio di raggio doppio.
+- il più lento, che ha un cerchio più piccolo :: La strada è metà e anche la velocità è metà.
+- il più veloce, in un quarto del tempo :: Il periodo è indipendente dalla velocità.
+- dipende dal verso di rotazione :: Il verso è lo stesso per entrambi e lascia uguale il periodo.
+@elica | avvolgersi alle linee | moto elicoidale; raggio di Larmor | base | g 10 80 2
+F: elica
+Q: Un elettrone entra in un campo magnetico uniforme con un angolo di [g] gradi rispetto alle linee. La traiettoria è:
+E: La componente della velocità perpendicolare al campo gira in cerchio; quella parallela resta costante. La loro composizione è un'elica attorno alle linee di campo.
++ un'elica attorno alle linee di campo
+- una circonferenza :: Serve una velocità tutta perpendicolare al campo.
+- una retta lungo il campo :: Serve una velocità tutta parallela al campo.
+- una parabola :: La parabola si ha in un campo elettrico uniforme.
+- una spirale che si restringe :: In un campo uniforme il raggio resta costante.
+@aurora | luci ai poli | aurore e raggi cosmici; vento stellare | base | h 100 300 5
+Q: Le aurore compaiono a circa [h km] di quota, soprattutto vicino ai poli magnetici. Perché proprio lì?
+E: Le particelle cariche si avvolgono attorno alle linee del campo magnetico, che entrano nell'atmosfera nelle regioni polari. Lì urtano ossigeno e azoto, che emettono luce.
++ le linee del campo vi guidano le particelle cariche
+- lì l'aria è più fredda :: La luce viene dagli urti con particelle cariche, qualunque sia la temperatura.
+- i poli sono più vicini al Sole :: La differenza di distanza è trascurabile.
+- lì manca il campo magnetico :: Il campo ai poli è più intenso che all'equatore.
+- il ghiaccio riflette la luce solare :: L'aurora è emessa dai gas dell'alta atmosfera.
+# physics-33
+@fili | due fili paralleli | forze fra correnti | base | i 1 40
+F: fili
+Q: Due fili paralleli portano correnti di [i A] nello stesso verso, come nel disegno. I fili:
+E: Ciascun filo sta nel campo magnetico dell'altro. Con correnti nello stesso verso le forze sono attrattive; con versi opposti repulsive. È il contrario di quanto accade fra cariche dello stesso segno.
++ si attraggono
+- si respingono :: Si respingono correnti di verso opposto.
+- si ignorano, perché sono neutri :: La forza è magnetica e dipende dalle correnti.
+- ruotano fino a diventare perpendicolari :: Paralleli e concordi sono già in equilibrio di rotazione.
+- si attraggono soltanto se si toccano :: La forza agisce a distanza.
+@spezza | spezzare un magnete | momento magnetico; campo di dipolo | base | l 2 41
+F: magnete
+Q: Si spezza a metà un magnete lungo [l cm], con i poli nord e sud agli estremi. Che cosa si ottiene?
+E: Il magnetismo nasce dai momenti magnetici degli atomi, distribuiti in tutto il materiale. Ogni pezzo ha i suoi due poli: poli isolati finora mancano all'osservazione.
++ due magneti, ciascuno con un polo nord e un polo sud
+- un pezzo tutto nord e uno tutto sud :: I poli isolati finora mancano all'osservazione.
+- due pezzi smagnetizzati :: I momenti atomici restano allineati in ciascun pezzo.
+- un magnete e un pezzo di ferro inerte :: I due pezzi sono equivalenti.
+- due magneti con quattro poli ciascuno :: Ogni pezzo ha due poli.
+@dinam | da dove viene il campo della Terra | dinamo planetaria | media | t 3000 6000 100
+Q: Il nucleo di un pianeta è a [t K], ben oltre la temperatura di Curie del ferro. Da dove viene allora il campo magnetico?
+E: A quelle temperature il ferro perde la magnetizzazione permanente. Il campo nasce dai moti convettivi del ferro liquido, conduttore, in un pianeta che ruota: è la dinamo.
++ dalle correnti nel ferro liquido in movimento
+- da un grande magnete permanente al centro :: Sopra la temperatura di Curie il ferro perde la magnetizzazione permanente.
+- dalle rocce magnetiche della crosta :: Il loro campo è debole e locale.
+- dal vento solare :: Il vento solare deforma il campo, che nasce all'interno.
+- dalla carica elettrica del pianeta :: Un pianeta è quasi neutro.
+@invers | la bussola che cambia idea | inversioni e paleomagnetismo | base | n 2 41
+Q: Lungo una dorsale oceanica si contano [n] strisce di roccia magnetizzate in versi alternati, simmetriche ai due lati. Che cosa registrano?
+E: La lava che si raffredda fissa la direzione del campo del momento. L'alternanza registra le inversioni del campo terrestre, e la simmetria l'espansione del fondale dalla dorsale.
++ le inversioni del campo terrestre mentre il fondale si espandeva
+- i cambiamenti di verso della rotazione terrestre :: La rotazione ha mantenuto il suo verso; si inverte il campo magnetico.
+- strati di minerali diversi :: Le rocce sono simili; cambia il verso della magnetizzazione.
+- l'azione delle correnti marine :: La magnetizzazione si fissa durante il raffreddamento.
+- il passaggio di meteoriti ferrosi :: Le strisce sono regolari e simmetriche.
+# physics-34
+@energl | l'energia che rimbalza | oscillazioni LC; energia del campo magnetico | base | f 1 40
+F: lc
+Q: Un circuito LC senza resistenza oscilla a [f kHz]. Quando il condensatore è scarico, dove sta l'energia?
+E: L'energia passa dal campo elettrico del condensatore a quello magnetico della bobina e viceversa, come in un pendolo fra potenziale e cinetica. A condensatore scarico la corrente è massima.
++ tutta nel campo magnetico della bobina
+- tutta nel campo elettrico del condensatore :: A condensatore scarico quel campo è nullo.
+- dissipata in calore :: Manca la resistenza che la dissiperebbe.
+- metà nella bobina e metà nel condensatore :: La divisione a metà capita a istanti intermedi.
+- è nulla :: L'energia totale resta costante.
+@radio | scegliere una stazione | risonanza e fattore; ricevitori radio | base | f 88 108
+Q: Per ascoltare una stazione a [f MHz] si gira la manopola della radio. Che cosa cambia nel circuito?
+E: La manopola cambia la capacità, e con essa la frequenza propria \(1/(2\pi\sqrt{LC})\). Il segnale con quella frequenza entra in risonanza ed emerge sugli altri.
++ la frequenza propria, che va in risonanza con la stazione
+- la potenza dell'antenna trasmittente :: Il ricevitore agisce sul proprio circuito.
+- la velocità delle onde ricevute :: Tutte le onde radio viaggiano alla velocità della luce.
+- la frequenza emessa dalla stazione :: La stazione trasmette sempre alla sua frequenza.
+- la polarità della batteria :: La sintonia dipende da induttanza e capacità.
+@scint | la scintilla dell'interruttore | induttanza e circuiti RL; legge di Lenz | media | i 1 40
+Q: Aprendo di colpo un circuito con una grande bobina percorsa da [i A] scocca una scintilla. Perché?
+E: La bobina si oppone alle variazioni di corrente: interrompendola in un tempo brevissimo, la forza elettromotrice \(L\,\Delta i/\Delta t\) diventa enorme e ionizza l'aria dell'interruttore.
++ la corrente crolla in un attimo e la tensione indotta è enorme
+- la bobina si carica come un condensatore :: La bobina accumula energia nel campo magnetico.
+- la batteria aumenta la sua tensione :: La tensione in più nasce nella bobina.
+- la resistenza della bobina si annulla :: La resistenza resta quella del filo.
+- l'interruttore si scalda per attrito :: La scintilla è una scarica nell'aria.
+@impe | bobina e condensatore in alternata | corrente alternata e impedenza | media | f 50 1000 50
+Q: Un condensatore è collegato a un generatore alternato da [f Hz]. Aumentando la frequenza, a tensione uguale, la corrente:
+E: La reattanza del condensatore è \(1/(2\pi fC)\) e diminuisce al crescere della frequenza: passa più corrente. In una bobina, con reattanza \(2\pi fL\), accade il contrario.
++ aumenta
+- diminuisce :: Diminuisce in una bobina, la cui reattanza cresce con la frequenza.
+- resta uguale :: Resta uguale in una resistenza.
+- si annulla, perché il condensatore è un circuito aperto :: È un circuito aperto soltanto in corrente continua.
+- diventa continua :: Il generatore resta alternato.
+# physics-35
+@mono | linee senza inizio | legge di Gauss per il magnetismo; monopoli | base | b 1 40
+Q: Un magnete produce [b mT] sulla superficie di una scatola chiusa che lo contiene. Il flusso magnetico totale attraverso la scatola è:
+E: Le linee del campo magnetico sono chiuse: quante escono dalla scatola, tante vi rientrano. Il flusso totale è nullo, qualunque magnete ci sia dentro, perché mancano i poli isolati.
++ nullo
+- positivo se il polo nord è vicino alla parete :: Il flusso uscente da un lato rientra dagli altri.
+- proporzionale all'intensità del magnete :: Con qualunque magnete entrate e uscite si compensano.
+- uguale a [b mT] per l'area della scatola :: Il campo attraversa la superficie in versi diversi.
+- nullo soltanto se il magnete è al centro :: Vale in qualunque posizione.
+@luce | da due costanti alla luce | velocità della luce dalle costanti; equazioni di Maxwell | media | f 1 40
+Q: Un'onda radio da [f MHz] viaggia alla velocità \(1/\sqrt{\varepsilon_0\mu_0}\). Che cosa concluse Maxwell da questo valore?
+E: La velocità calcolata da due costanti misurate con cariche e correnti coincideva con quella della luce. Maxwell ne concluse che la luce è un'onda elettromagnetica.
++ che la luce è un'onda elettromagnetica
+- che la luce è fatta di elettroni :: Gli elettroni furono scoperti decenni dopo.
+- che il vuoto conduce la corrente :: Nel vuoto agisce la corrente di spostamento, senza cariche in moto.
+- che la velocità della luce dipende dalla frequenza :: Le due costanti sono indipendenti dalla frequenza.
+- che esistono i monopoli magnetici :: Le equazioni li escludono, in accordo con le osservazioni.
+@curie | un magnete sul fornello | isteresi e temperatura; ferromagnetismo | base | t 780 1200 20
+Q: Un magnete di ferro viene scaldato a [t °C], oltre i 770 °C della temperatura di Curie. Che cosa gli accade?
+E: L'agitazione termica vince l'interazione che allinea i momenti atomici: il ferro diventa paramagnetico e perde la magnetizzazione. Raffreddandosi senza campo esterno i domini si orientano a caso.
++ perde la magnetizzazione permanente
+- diventa un magnete più intenso :: L'agitazione termica disordina i momenti.
+- inverte i suoi poli :: L'allineamento si perde, invece di invertirsi.
+- fonde e conserva i poli :: Il ferro fonde a 1538 °C, molto più in alto.
+- nulla, perché il magnetismo è indipendente dal calore :: Sopra la temperatura di Curie l'ordine magnetico scompare.
+@tipi | attratti e respinti | diamagnetismo; paramagnetismo | media | b 1 40
+Q: Vicino a un magnete da [b T] un campione d'acqua viene debolmente respinto, uno di alluminio debolmente attratto. Come si chiamano i due comportamenti?
+E: Il diamagnetismo nasce da correnti atomiche indotte che si oppongono al campo; il paramagnetismo dall'allineamento parziale di momenti già presenti. Entrambi sono migliaia di volte più deboli del ferromagnetismo.
++ diamagnetico il primo, paramagnetico il secondo
+- paramagnetico il primo, diamagnetico il secondo :: È respinto il materiale diamagnetico.
+- ferromagnetici entrambi :: Un materiale ferromagnetico è attratto con grande intensità.
+- isolante il primo, conduttore il secondo :: La conduzione è un'altra proprietà.
+- carico negativo il primo, positivo il secondo :: I campioni sono neutri.
+# physics-36
+@luce | la luce di un'astronave | postulati della relatività; composizione | base | v 10 90 2
+Q: Un'astronave si avvicina al [v]% della velocità della luce e accende i fari. A quale velocità misuriamo la sua luce?
+E: Secondo il postulato di Einstein la velocità della luce nel vuoto è la stessa per ogni osservatore inerziale, qualunque sia il moto della sorgente. Cambiano la frequenza e l'energia.
++ alla velocità \(c\)
+- a \(c\) più la velocità dell'astronave :: La somma delle velocità vale soltanto lontano da \(c\).
+- a \(c\) meno la velocità dell'astronave :: La velocità della luce è la stessa per ogni osservatore.
+- dipende dal colore della luce :: Nel vuoto tutti i colori viaggiano a \(c\).
+- a due volte \(c\) :: Nessun segnale supera \(c\).
+@muoni | muoni che arrivano al suolo | dilatazione dei tempi; contrazione | media | h 8 20 0.5
+Q: I muoni prodotti a [h|1 km] di quota vivono in media due microsecondi, sufficienti per circa 600 m. Eppure molti arrivano al suolo. Come si spiega, visto da terra?
+E: Da terra l'orologio dei muoni, quasi veloci come la luce, va a rilento, e la loro vita si allunga. Visto dai muoni, è l'atmosfera a essere contratta: le due descrizioni concordano.
++ il tempo dei muoni scorre più lento
+- i muoni superano la velocità della luce :: Nessuna particella la supera.
+- i muoni si formano anche vicino al suolo :: La maggior parte nasce in alta quota.
+- l'atmosfera li rigenera :: La spiegazione è la dilatazione dei tempi, verificata negli acceleratori.
+- la gravità li accelera durante la caduta :: In quel tempo la gravità ha un effetto trascurabile.
+@simul | due fulmini | relatività della simultaneità | media | l 100 1000 25
+F: treno
+Q: Due fulmini colpiscono le estremità di un treno lungo [l m], simultanei per chi sta a terra. Per chi viaggia al centro del treno:
+E: Il viaggiatore va incontro alla luce che viene dalla testa e la riceve prima. Poiché anche per lui le due luci viaggiano a \(c\) da distanze uguali, conclude che il fulmine in testa è caduto prima.
++ il fulmine in testa è caduto prima
+- sono simultanei anche per lui :: Eventi simultanei in un riferimento, in luoghi diversi, sono in generale separati in un altro.
+- il fulmine in coda è caduto prima :: Il viaggiatore va incontro alla luce che viene dalla testa.
+- è impossibile stabilire un ordine :: Ogni osservatore assegna un ordine, valido nel suo riferimento.
+- dipende dal colore dei fulmini :: L'ordine dipende dal moto del riferimento.
+@veloc | perché c è un limite | quantità di moto ed energia relativistiche | media | p 90 99 0.25
+Q: Un protone viaggia al [p|2]% della velocità della luce e si raddoppia la sua energia. La sua velocità:
+E: Vicino a \(c\) l'energia in più accresce la quantità di moto e quasi per nulla la velocità, che si avvicina a \(c\) senza raggiungerla. Per raggiungerla servirebbe un'energia infinita.
++ cresce di poco e resta minore di \(c\)
+- raddoppia :: Supererebbe la velocità della luce.
+- cresce di \(\sqrt2\) volte :: Quella è la regola classica, valida a basse velocità.
+- raggiunge \(c\) :: Per una particella con massa servirebbe un'energia infinita.
+- resta identica :: Un piccolo aumento c'è sempre.
+# physics-37
+@debro | perché un pallone va dritto | onde di materia | base | m 100 600 10
+Q: Un pallone da [m g] ha anch'esso una lunghezza d'onda di de Broglie. Perché la sua diffrazione resta invisibile?
+E: La lunghezza d'onda \(h/(mv)\) di un oggetto comune è di circa \(10^{-34}\ \mathrm m\), enormemente più piccola di qualunque ostacolo o fenditura. Per un elettrone è confrontabile con le distanze fra gli atomi.
++ la sua lunghezza d'onda è troppo piccola rispetto a ogni ostacolo
+- le onde di materia riguardano soltanto le cariche :: Anche neutroni e molecole neutre mostrano diffrazione.
+- il pallone è fatto di troppi colori :: Il colore riguarda la luce riflessa.
+- la sua lunghezza d'onda è troppo grande :: Cresce al diminuire della quantità di moto; qui è minuscola.
+- il pallone si muove troppo lentamente :: Rallentando la lunghezza d'onda cresce, restando comunque minuscola.
+@pauli | perché gli atomi hanno strati | principio di esclusione | base | z 3 40
+Q: Perché i [z] elettroni di un atomo, nello stato di energia minima, si dispongono su livelli diversi invece di stare tutti sul più basso?
+E: Il principio di esclusione vieta a due elettroni di avere gli stessi numeri quantici: il livello più basso ne ospita due, con spin opposti. Da qui nascono gli strati e la tavola periodica.
++ due elettroni hanno sempre numeri quantici diversi
+- la repulsione elettrica li allontana dal nucleo :: La repulsione sposta le energie; gli strati nascono dal principio di esclusione.
+- il nucleo attira soltanto due elettroni :: Il nucleo li attira tutti.
+- la forza centrifuga li distribuisce :: Gli elettroni negli atomi mancano di traiettorie come i pianeti.
+- gli elettroni più pesanti stanno più in basso :: Gli elettroni sono tutti identici.
+@laser | luce ordinata | emissione stimolata | media | p 1 40
+Q: Un laser da [p mW] emette fotoni con la stessa frequenza, fase e direzione. Quale processo li rende uguali?
+E: Nell'emissione stimolata un fotone induce un atomo eccitato a emetterne uno identico. Per prevalere sull'assorbimento serve un'inversione di popolazione: più atomi nel livello alto che in quello basso.
++ l'emissione stimolata
+- l'emissione spontanea :: I fotoni spontanei hanno fasi e direzioni casuali.
+- l'assorbimento :: L'assorbimento toglie fotoni dal fascio.
+- la riflessione totale :: Gli specchi rimandano la luce nel mezzo; i fotoni uguali nascono dagli atomi.
+- l'effetto fotoelettrico :: L'effetto fotoelettrico estrae elettroni.
+@righe | righe scure nel Sole | righe delle stelle; serie spettrali | media | n 20 400 20
+F: righe
+Q: Nello spettro continuo di una stella si contano [n] righe scure. Come si formano?
+E: Il gas più freddo degli strati esterni assorbe le frequenze corrispondenti ai salti fra i livelli dei suoi atomi, e le riemette in tutte le direzioni. La posizione delle righe rivela gli elementi.
++ gli atomi degli strati esterni assorbono frequenze precise
+- la stella emette soltanto alcune frequenze :: Il fondo dello spettro è continuo.
+- la polvere del telescopio le oscura :: La polvere attenua tutte le frequenze, senza righe sottili.
+- lo spazio vuoto assorbe quei colori :: Il vuoto è trasparente.
+- le frequenze mancanti hanno lasciato la stella prima :: Tutte viaggiano alla stessa velocità.
+# physics-38
+@dimez | metà di che cosa | legge del decadimento | base | t 2 60
+F: decadimento
+Q: Un nuclide ha tempo di dimezzamento di [t] giorni. Dopo [2*t] giorni, quanti nuclei iniziali restano?
+E: In ogni tempo di dimezzamento decade metà dei nuclei rimasti: dopo due resta un quarto. Ogni nucleo ha sempre la stessa probabilità di decadere, qualunque sia la sua età.
++ un quarto
+- nessuno :: Decade metà dei nuclei rimasti, invece di metà di quelli iniziali.
+- metà :: Metà resta dopo un solo tempo di dimezzamento.
+- un ottavo :: Un ottavo resta dopo tre tempi di dimezzamento.
+- tre quarti :: Tre quarti è la frazione già decaduta.
+@ruther | palline che tornano indietro | scoperta del nucleo | base | e 4.0 8.0 0.2
+Q: Particelle alfa da [e|1 MeV] colpiscono una lamina d'oro: quasi tutte passano, pochissime rimbalzano. Che cosa ne dedusse Rutherford?
+E: Se quasi tutte passano, l'atomo è in gran parte vuoto; se alcune rimbalzano, carica positiva e massa sono concentrate in un volume minuscolo: il nucleo.
++ carica positiva e massa stanno in un nucleo minuscolo
+- la carica positiva è diffusa in tutto l'atomo :: Una carica diffusa devierebbe di poco ogni particella.
+- gli elettroni respingono le particelle alfa :: Gli elettroni sono troppo leggeri per farle rimbalzare.
+- gli atomi d'oro sono sfere piene :: Sfere piene fermerebbero quasi tutte le particelle.
+- le particelle alfa sono onde :: L'esperimento si spiega con la repulsione elettrica.
+@neutr | nuclei pesanti e neutroni | isotopi e valle | media | z 50 90
+Q: Un nucleo stabile con [z] protoni ha più neutroni che protoni. Perché?
+E: La repulsione elettrica cresce con ogni coppia di protoni, mentre la forza nucleare lega soltanto i vicini. Neutroni in più aggiungono legame senza aggiungere repulsione.
++ i neutroni aggiungono attrazione nucleare senza repulsione elettrica
+- i neutroni hanno carica negativa e attirano i protoni :: I neutroni sono neutri.
+- i protoni si trasformano in neutroni per gravità :: La gravità nel nucleo è trascurabile.
+- i neutroni sono più leggeri :: Il neutrone è un poco più pesante del protone.
+- i neutroni stanno fuori dal nucleo :: Neutroni e protoni formano insieme il nucleo.
+@dose | irradiare e contaminare | dose di radiazione | media | d 1 40
+Q: Una mela riceve [d kGy] di raggi gamma per essere conservata. Diventa radioattiva?
+E: I raggi gamma di queste sorgenti danneggiano i microrganismi e lasciano intatti i nuclei: la mela è irradiata, senza contenere sostanze radioattive. Sarebbe contaminata se queste vi si depositassero.
++ no: è stata irradiata, senza essere contaminata
+- sì, perché ha assorbito radiazione :: L'energia assorbita rompe molecole, lasciando intatti i nuclei.
+- sì, per un tempo di dimezzamento :: Mancano nuclei radioattivi che decadano.
+- no, perché i raggi gamma si fermano sulla buccia :: I raggi gamma attraversano la mela.
+- sì, ma soltanto la buccia :: Nessuna parte contiene nuclei radioattivi in più.
+# physics-39
+@legame | fondere o spezzare | fissione e reazione; fusione controllata | base | e 1 40
+F: legame
+Q: La curva mostra l'energia di legame per nucleone: il massimo sta vicino al ferro. Un reattore da [e GW] può ricavare energia:
+E: Si libera energia ogni volta che i nucleoni finiscono in nuclei più legati, cioè verso il massimo della curva: fondendo nuclei leggeri o spezzando nuclei pesanti.
++ fondendo nuclei leggeri o spezzando nuclei pesanti
+- fondendo nuclei di ferro :: Il ferro sta al massimo: la sua fusione assorbe energia.
+- spezzando nuclei di elio :: L'elio è molto legato rispetto ai frammenti più leggeri.
+- soltanto spezzando nuclei :: Anche la fusione di nuclei leggeri porta verso il massimo.
+- trasformando qualunque nucleo in uno più leggero :: Per i nuclei leggeri conviene la fusione.
+@caldo | perché servono milioni di gradi | barriera coulombiana; picco di Gamow | media | t 10 160 5
+Q: Nel plasma di un reattore a [t] milioni di gradi due nuclei possono fondersi. A che cosa serve una temperatura così alta?
+E: I nuclei, tutti positivi, si respingono. L'agitazione termica li porta abbastanza vicini perché l'effetto tunnel attraversi la barriera residua, e la forza nucleare li leghi.
++ ad avvicinare nuclei che si respingono elettricamente
+- a sciogliere il guscio solido dei nuclei :: I nuclei mancano di un guscio solido.
+- a creare la massa che diventa energia :: L'energia viene dalla differenza di massa fra reagenti e prodotti.
+- a rendere neutri i nuclei :: I nuclei conservano la loro carica.
+- ad aumentare la gravità del plasma :: Nel reattore il confinamento è magnetico o inerziale.
+@vita | grandi stelle, vita breve | massa, luminosità | base | m 5 40
+Q: Una stella di [m] masse solari ha molto più combustibile del Sole, eppure vive molto meno. Perché?
+E: La luminosità cresce circa come la massa alla potenza 3,5: il combustibile aumenta di [m] volte, il consumo molto di più. La durata è il loro rapporto.
++ la luminosità cresce molto più in fretta della massa
+- le stelle grandi sono fatte di elementi più pesanti :: La composizione iniziale è simile.
+- le stelle grandi perdono subito il combustibile nello spazio :: Il combustibile si consuma soprattutto per fusione.
+- le stelle grandi sono più fredde e bruciano male :: Sono più calde, e fondono più in fretta.
+- la gravità spegne presto la fusione :: Una gravità maggiore comprime e scalda il centro.
+@neut | messaggeri dal centro del Sole | neutrini solari | media | n 10 400 10
+Q: Un rivelatore registra [n] neutrini solari al giorno. Che cosa raccontano che la luce tace?
+E: I neutrini attraversano il Sole quasi indisturbati e arrivano in otto minuti dal nocciolo: mostrano la fusione di adesso. La luce impiega migliaia di anni per diffondersi fino alla superficie.
++ che cosa accade adesso nel nocciolo
+- la temperatura della superficie :: La superficie si studia con la luce.
+- la composizione delle macchie solari :: Le macchie si studiano con gli spettri della luce.
+- che cosa accadeva nel nocciolo miliardi di anni fa :: I neutrini arrivano in circa otto minuti.
+- la distanza del Sole :: La distanza si misura con altri metodi.
+# physics-40
+@annic | materia contro antimateria | annichilazione; particelle e antiparticelle | base | e 1 40
+Q: Un elettrone e un positrone quasi fermi si annichilano in un esperimento durato [e] ore. Perché nascono almeno due fotoni?
+E: La quantità di moto totale è quasi nulla. Un solo fotone ne porterebbe una diversa da zero; due fotoni opposti, da 511 keV ciascuno, conservano sia l'energia sia la quantità di moto.
++ per conservare la quantità di moto
+- per conservare il numero di fotoni :: Il numero di fotoni può cambiare liberamente.
+- perché le particelle sono due :: Il numero dei fotoni segue dalle leggi di conservazione.
+- per conservare la carica :: La carica totale è nulla, e un fotone solo basterebbe.
+- perché un fotone può portare al più 511 keV :: Un fotone può avere qualunque energia.
+@hubble | tutti si allontanano da noi | espansione e legge | base | h 66 74 0.4
+F: hubble
+Q: Con una costante di Hubble di [h|1] km/s per megaparsec le galassie lontane si allontanano tutte da noi. Siamo al centro dell'universo?
+E: Nell'espansione uniforme ogni distanza cresce nella stessa proporzione: da qualunque galassia si vedono le altre allontanarsi, tanto più in fretta quanto più sono lontane. Un centro manca.
++ no: da ogni galassia si vede lo stesso
+- sì, perché tutte si allontanano da noi :: La stessa cosa si vede da ogni altra galassia.
+- no, perché il centro è nella galassia più lontana :: L'espansione uniforme è priva di centro.
+- sì, ma ci stiamo spostando :: Nessun punto è privilegiato.
+- no, perché le galassie vicine si avvicinano :: Alcune vicine si avvicinano per gravità; l'argomento riguarda l'espansione.
+@fondo | la luce più antica | radiazione cosmica; spostamento verso il rosso | media | f 50 250 5
+Q: A [f GHz] un'antenna riceve lo stesso segnale debole da ogni direzione del cielo. Se è la radiazione cosmica di fondo, da dove viene?
+E: È la luce liberata quando l'universo, dopo circa 380 000 anni, si raffreddò abbastanza da formare atomi neutri. L'espansione ne ha allungato le onde di circa 1100 volte, fino alle microonde.
++ dall'epoca in cui l'universo diventò trasparente
+- dalle prime stelle :: Le prime stelle nacquero centinaia di milioni di anni dopo.
+- dal centro della Galassia :: Verrebbe da una sola direzione.
+- dall'istante iniziale del Big Bang :: Prima di circa 380 000 anni l'universo era opaco.
+- dall'atmosfera terrestre :: Il segnale si misura anche dallo spazio.
+@scura | stelle troppo veloci | materia oscura | media | r 5 60
+F: rotazione
+Q: Oltre [r] mila anni luce dal centro di una galassia la velocità delle stelle resta costante, come nella curva misurata del disegno. Perché è sorprendente?
+E: Se la massa fosse quella visibile, concentrata al centro, la velocità dovrebbe diminuire con la distanza, come per i pianeti. Una velocità costante indica altra massa, che emette poca o nessuna luce.
++ la massa visibile prevede velocità decrescenti
+- le stelle lontane dovrebbero essere ferme :: Dovrebbero orbitare, soltanto più lentamente.
+- la velocità dovrebbe crescere con la distanza :: Crescerebbe in un disco rigido; qui ogni stella orbita da sé.
+- le stelle superano la velocità della luce :: Le velocità sono di centinaia di chilometri al secondo.
+- la galassia dovrebbe essersi già dispersa per l'espansione :: La gravità tiene insieme la galassia contro l'espansione.

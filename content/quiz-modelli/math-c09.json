@@ -827,6 +827,118 @@
      "why": "I due termini sono stati sottratti invece che sommati."
     }
    ]
+  },
+  {
+   "id": "ag-mc09-onda",
+   "topic": "leggere una sinusoide",
+   "concepts": [
+    "sinusoidi, ampiezza, periodo e fase"
+   ],
+   "difficulty": "media",
+   "seconds": 75,
+   "vars": [
+    {
+     "name": "a",
+     "from": 2,
+     "to": 9
+    },
+    {
+     "name": "p",
+     "from": 2,
+     "to": 9
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "La curva del disegno è una sinusoide. Quali sono la sua ampiezza e il suo periodo?",
+   "explanation": "L'ampiezza è la distanza fra l'asse e il massimo, \\({{a}}\\). Il periodo è la lunghezza di un'oscillazione completa: la curva torna al punto di partenza, con lo stesso verso, in \\(x=\\)\\({{p}}\\).",
+   "figura": {
+    "w": 320,
+    "h": 180,
+    "alt": "Un’onda sinusoidale con ampiezza e periodo leggibili sugli assi.",
+    "items": [
+     {
+      "t": "axes",
+      "o": [
+       40,
+       90
+      ],
+      "x": [
+       265,
+       "x"
+      ],
+      "y": [
+       75,
+       "y"
+      ],
+      "sx": 1,
+      "sy": 1,
+      "xt": [
+       [
+        120,
+        "{{p}}"
+       ],
+       [
+        240,
+        "{{2*p}}"
+       ]
+      ],
+      "yt": [
+       [
+        55,
+        "{{a}}"
+       ]
+      ]
+     },
+     {
+      "t": "curva",
+      "o": [
+       40,
+       90
+      ],
+      "sx": 1,
+      "sy": 1,
+      "f": "55*sin(u*pi/60)",
+      "da": 0,
+      "a": 250,
+      "c": "force2"
+     },
+     {
+      "t": "line",
+      "p": [
+       40,
+       35,
+       285,
+       35
+      ],
+      "c": "muted",
+      "dash": true
+     }
+    ]
+   },
+   "choices": [
+    {
+     "text": "ampiezza \\({{a}}\\), periodo \\({{p}}\\)",
+     "correct": true
+    },
+    {
+     "text": "ampiezza \\({{2*a}}\\), periodo \\({{p}}\\)",
+     "why": "Quella è la distanza fra massimo e minimo."
+    },
+    {
+     "text": "ampiezza \\({{a}}\\), periodo \\({{2*p}}\\)",
+     "why": "In quell'intervallo la curva compie due oscillazioni."
+    },
+    {
+     "text": "ampiezza \\({{a}}\\), periodo \\({{p/2|1}}\\)",
+     "why": "Dopo mezzo periodo la curva attraversa l'asse nel verso opposto."
+    },
+    {
+     "text": "ampiezza \\({{2*a}}\\), periodo \\({{2*p}}\\)",
+     "why": "Vanno dimezzati entrambi i valori."
+    }
+   ]
   }
  ]
 }

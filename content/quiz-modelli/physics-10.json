@@ -1283,6 +1283,183 @@
      "why": "La durata del giorno cambia da un pianeta all’altro."
     }
    ]
+  },
+  {
+   "id": "ag-p10-patt",
+   "topic": "la pattinatrice raccoglie le braccia",
+   "concepts": [
+    "conservazione del momento angolare",
+    "momento d'inerzia"
+   ],
+   "difficulty": "base",
+   "seconds": 60,
+   "vars": [
+    {
+     "name": "w",
+     "from": 1,
+     "to": 6,
+     "step": 0.2
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Una pattinatrice gira a \\({{w|1}}\\) giri al secondo e raccoglie le braccia, senza attrito. Che cosa resta costante?",
+   "explanation": "Senza momenti esterni si conserva il momento angolare \\(L=I\\omega\\). Raccogliendo le braccia \\(I\\) diminuisce e \\(\\omega\\) cresce; l'energia cinetica \\(L^2/2I\\) aumenta, grazie al lavoro dei muscoli.",
+   "choices": [
+    {
+     "text": "il momento angolare",
+     "correct": true
+    },
+    {
+     "text": "la velocità angolare",
+     "why": "Cresce quando diminuisce il momento d'inerzia."
+    },
+    {
+     "text": "il momento d'inerzia",
+     "why": "Diminuisce, perché la massa si avvicina all'asse."
+    },
+    {
+     "text": "l'energia cinetica",
+     "why": "Aumenta, per il lavoro compiuto dai muscoli."
+    },
+    {
+     "text": "la velocità delle mani",
+     "why": "Cambiano sia il raggio sia la velocità angolare."
+    }
+   ]
+  },
+  {
+   "id": "ag-p10-discesa",
+   "topic": "sfera contro anello",
+   "concepts": [
+    "energia nel rotolamento",
+    "momenti d'inerzia notevoli"
+   ],
+   "difficulty": "media",
+   "seconds": 75,
+   "vars": [
+    {
+     "name": "m",
+     "from": 1,
+     "to": 40
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Una sfera piena e un anello, entrambi di \\({{m}}\\ \\mathrm{kg}\\) e con lo stesso raggio, rotolano senza strisciare lungo lo stesso piano inclinato. Chi arriva prima?",
+   "explanation": "L'energia potenziale si divide fra traslazione e rotazione. L'anello ha la massa tutta lontana dall'asse, un momento d'inerzia maggiore, e ne spende di più per ruotare: arriva dopo.",
+   "choices": [
+    {
+     "text": "la sfera, perché ha un momento d'inerzia minore",
+     "correct": true
+    },
+    {
+     "text": "l'anello, perché ha un momento d'inerzia maggiore",
+     "why": "Un momento d'inerzia maggiore toglie energia alla traslazione."
+    },
+    {
+     "text": "insieme, perché hanno la stessa massa",
+     "why": "Conta come la massa è distribuita attorno all'asse."
+    },
+    {
+     "text": "insieme, perché hanno lo stesso raggio",
+     "why": "A parità di raggio contano le distribuzioni di massa."
+    },
+    {
+     "text": "la sfera, perché pesa di più",
+     "why": "Le masse sono uguali."
+    }
+   ]
+  },
+  {
+   "id": "ag-p10-giostra",
+   "topic": "due bambini sulla giostra",
+   "concepts": [
+    "relazione fra grandezze angolari e lineari"
+   ],
+   "difficulty": "base",
+   "seconds": 60,
+   "vars": [
+    {
+     "name": "r",
+     "from": 1.0,
+     "to": 4.0,
+     "step": 0.1
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Su una giostra un bambino sta a \\({{r|1}}\\ \\mathrm{m}\\) dal centro, un altro a distanza doppia. Che cosa li distingue?",
+   "explanation": "La giostra è un corpo rigido: la velocità angolare è la stessa per tutti. La velocità lineare \\(v=\\omega r\\) è doppia per il bambino più lontano.",
+   "choices": [
+    {
+     "text": "il secondo ha velocità lineare doppia e uguale velocità angolare",
+     "correct": true
+    },
+    {
+     "text": "il secondo ha velocità angolare doppia",
+     "why": "In un corpo rigido la velocità angolare è comune."
+    },
+    {
+     "text": "hanno la stessa velocità lineare",
+     "why": "Nello stesso tempo il più lontano percorre una circonferenza doppia."
+    },
+    {
+     "text": "il primo ha velocità lineare doppia",
+     "why": "Il più vicino al centro percorre meno strada."
+    },
+    {
+     "text": "il secondo impiega il doppio del tempo per un giro",
+     "why": "Il periodo è lo stesso per tutta la giostra."
+    }
+   ]
+  },
+  {
+   "id": "ag-p10-giro",
+   "topic": "la ruota che resta in piedi",
+   "concepts": [
+    "giroscopi e precessione"
+   ],
+   "difficulty": "alta",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "n",
+     "from": 5,
+     "to": 60
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Una ruota che gira a \\({{n}}\\) giri al secondo è appesa per un estremo dell'asse, orizzontale. Invece di cadere, l'asse ruota lentamente in orizzontale. Perché?",
+   "explanation": "Il momento del peso è orizzontale e perpendicolare al momento angolare: ne cambia la direzione, lasciandone quasi invariato il modulo. È la precessione, più lenta quanto più veloce gira la ruota.",
+   "avanzato": true,
+   "choices": [
+    {
+     "text": "il momento del peso cambia la direzione del momento angolare",
+     "correct": true
+    },
+    {
+     "text": "la rotazione annulla il peso della ruota",
+     "why": "Il peso resta, ed è sostenuto dal punto di sospensione."
+    },
+    {
+     "text": "l'aria sostiene la ruota",
+     "why": "Il fenomeno avviene anche nel vuoto."
+    },
+    {
+     "text": "la forza centrifuga equilibra il peso",
+     "why": "Le forze sulla ruota si annullano per simmetria attorno all'asse."
+    },
+    {
+     "text": "il momento del peso è nullo",
+     "why": "Il peso è applicato lontano dal punto di sospensione e ha un momento."
+    }
+   ]
   }
  ]
 }

@@ -1436,6 +1436,189 @@
      "why": "Il guadagno segue il logaritmo, che cresce assai più lentamente."
     }
    ]
+  },
+  {
+   "id": "ag-p09-guscio",
+   "topic": "due pattinatori",
+   "concepts": [
+    "conservazione della quantità di moto",
+    "rinculo e propulsione"
+   ],
+   "difficulty": "base",
+   "seconds": 60,
+   "vars": [
+    {
+     "name": "a",
+     "from": 30,
+     "to": 60
+    },
+    {
+     "name": "b",
+     "from": 65,
+     "to": 95,
+     "step": 5
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Due pattinatori fermi, di \\({{a}}\\ \\mathrm{kg}\\) e \\({{b}}\\ \\mathrm{kg}\\), si spingono a vicenda e si allontanano. Che cosa hanno in comune, a parte il segno?",
+   "explanation": "La quantità di moto totale era nulla e resta nulla: le due quantità di moto sono uguali e opposte. Il più leggero ha velocità maggiore e anche energia cinetica maggiore.",
+   "choices": [
+    {
+     "text": "il modulo della quantità di moto",
+     "correct": true
+    },
+    {
+     "text": "il modulo della velocità",
+     "why": "Il più leggero parte più veloce."
+    },
+    {
+     "text": "l'energia cinetica",
+     "why": "A parità di quantità di moto il più leggero ha più energia."
+    },
+    {
+     "text": "l'accelerazione durante la spinta",
+     "why": "Sono uguali le forze; con masse diverse le accelerazioni differiscono."
+    },
+    {
+     "text": "lo spazio percorso in un secondo",
+     "why": "Dipende dalla velocità, diversa per i due."
+    }
+   ]
+  },
+  {
+   "id": "ag-p09-airbag",
+   "topic": "perché l'airbag protegge",
+   "concepts": [
+    "teorema dell'impulso",
+    "forza media in un urto"
+   ],
+   "difficulty": "base",
+   "seconds": 60,
+   "vars": [
+    {
+     "name": "v",
+     "from": 30,
+     "to": 130,
+     "step": 5
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "In un urto a \\({{v}}\\ \\mathrm{km/h}\\) l'airbag riduce le lesioni. Su che cosa agisce?",
+   "explanation": "La variazione di quantità di moto è la stessa, con o senza airbag. L'airbag allunga la durata dell'urto e riduce la forza media, \\(F=\\Delta p/\\Delta t\\).",
+   "choices": [
+    {
+     "text": "allunga l'urto, e la forza media diminuisce",
+     "correct": true
+    },
+    {
+     "text": "riduce la variazione di quantità di moto",
+     "why": "Il passeggero passa comunque dalla velocità iniziale a zero."
+    },
+    {
+     "text": "annulla l'impulso",
+     "why": "L'impulso uguaglia la variazione di quantità di moto, diversa da zero."
+    },
+    {
+     "text": "accorcia l'urto, e l'energia diminuisce",
+     "why": "Un urto più breve richiede una forza maggiore."
+    },
+    {
+     "text": "aumenta la massa del passeggero",
+     "why": "La massa resta la stessa."
+    }
+   ]
+  },
+  {
+   "id": "ag-p09-anel",
+   "topic": "dove finisce l'energia",
+   "concepts": [
+    "urti completamente anelastici",
+    "energia cinetica negli urti"
+   ],
+   "difficulty": "media",
+   "seconds": 75,
+   "vars": [
+    {
+     "name": "m",
+     "from": 1,
+     "to": 40
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Due blocchi di creta di \\({{m}}\\ \\mathrm{kg}\\) ciascuno, con velocità opposte, si urtano e restano attaccati fermi. Quale bilancio è corretto?",
+   "explanation": "La quantità di moto totale era nulla prima e lo è dopo. L'energia cinetica si trasforma tutta in deformazione e calore: è un urto completamente anelastico.",
+   "choices": [
+    {
+     "text": "la quantità di moto si conserva, l'energia cinetica si trasforma",
+     "correct": true
+    },
+    {
+     "text": "si conservano entrambe",
+     "why": "Alla fine tutto è fermo: l'energia cinetica è diventata calore e deformazione."
+    },
+    {
+     "text": "nessuna delle due si conserva",
+     "why": "La quantità di moto totale era già nulla prima dell'urto."
+    },
+    {
+     "text": "si conserva l'energia cinetica, la quantità di moto si perde",
+     "why": "La quantità di moto si conserva in ogni sistema isolato."
+    },
+    {
+     "text": "l'energia totale diminuisce",
+     "why": "L'energia totale si conserva; cambia forma."
+    }
+   ]
+  },
+  {
+   "id": "ag-p09-cm",
+   "topic": "il centro di massa di una granata",
+   "concepts": [
+    "centro di massa",
+    "moto del centro di massa"
+   ],
+   "difficulty": "media",
+   "seconds": 75,
+   "vars": [
+    {
+     "name": "n",
+     "from": 3,
+     "to": 40
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Una sonda in volo parabolico, senza aria, si divide in \\({{n}}\\) pezzi per un'esplosione interna. Che cosa fa il centro di massa, finché nessun pezzo tocca il suolo?",
+   "explanation": "Le forze dell'esplosione sono interne e si annullano a coppie. Sul sistema agisce soltanto il peso, e il centro di massa prosegue lungo la stessa parabola.",
+   "choices": [
+    {
+     "text": "prosegue sulla stessa parabola",
+     "correct": true
+    },
+    {
+     "text": "si ferma nel punto dell'esplosione",
+     "why": "Le forze interne lasciano invariata la quantità di moto totale."
+    },
+    {
+     "text": "segue il pezzo più pesante",
+     "why": "Il centro di massa tiene conto di tutti i pezzi."
+    },
+    {
+     "text": "cade in verticale",
+     "why": "La velocità orizzontale del sistema resta la stessa."
+    },
+    {
+     "text": "risale, spinto dall'esplosione",
+     "why": "L'esplosione dà spinte opposte, con somma nulla."
+    }
+   ]
   }
  ]
 }

@@ -4,11 +4,12 @@ import { cleanMissionRecords } from './education/mission-engine.js';
 import { INSTRUMENTS } from './navigation/instruments.js';
 import { UNIT_COUNT } from './scene/systems.js';
 import { cleanSolved } from './navigation/expeditions.js';
+import { vuota as padronanzaVuota, pulisci as pulisciPadronanza } from './quiz/padronanza.js';
 import { BIOME } from './worlds/biomes.js';
 /** Kinds of weather of the zone (1.79.0), as in src/worlds/weather.js. */
 const WEATHER = ['sereno', 'nuvoloso', 'pioggia', 'neve', 'nebbia', 'polvere', 'cenere'];
 export const STORE_KEY = 'gaia.beyond-knowledge.v1';
-export function fresh() { return { schema: 1, notes: {}, read: [], quiz: {}, missions: {}, courses: {}, atlas: cleanAtlas(), bookmarks: [], scenarios: [], explore: {}, solved: [], moduli: { recenti: [], rivedere: [] }, simulazione: null, simulazioni: [], ultimo: null, attracchi: [], porti: [], preferences: { quality: 1000000, graphics: 'high', motion: true, explorer: true }, updatedAt: null }; }
+export function fresh() { return { schema: 1, notes: {}, read: [], quiz: {}, missions: {}, courses: {}, atlas: cleanAtlas(), bookmarks: [], scenarios: [], explore: {}, solved: [], moduli: { recenti: [], rivedere: [] }, simulazione: null, simulazioni: [], padronanza: padronanzaVuota(), ultimo: null, attracchi: [], porti: [], preferences: { quality: 1000000, graphics: 'high', motion: true, explorer: true }, updatedAt: null }; }
 /** Exploration diary: per planet index, the registered species (s0, s1…), places (l0, l1…), the
  * instruments whose measurements are in the log (m), the biomes crossed (b), the sites (r) and the rare places (n)
  * registered, those the scanner has detected (k), and the landings of the ship (t). Planet indices run up to
@@ -78,7 +79,8 @@ export function cleanRun(v) {
     if (v.answers && typeof v.answers === 'object' && !Array.isArray(v.answers))
         for (const [k, a] of Object.entries(v.answers).slice(0, 400))
             if (word(k) && ['A', 'B', 'C', 'D', 'E'].includes(a) && !['__proto__', 'constructor', 'prototype'].includes(k)) answers[k] = a;
-    return { scope, seed, avanzati: v.avanzati === true, length, index: whole(v.index, 400) ?? 0, answers, startedAt: whole(v.startedAt, 1e15) ?? 0, indicativo: whole(v.indicativo, 1e6) ?? 0 };
+    const modelli = Array.isArray(v.modelli) ? v.modelli.filter(x => typeof x === 'string' && /^[a-z][\w-]{3,40}$/.test(x)).slice(0, 60) : [];
+    return { scope, seed, avanzati: v.avanzati === true, ...(modelli.length ? { modelli } : {}), length, index: whole(v.index, 400) ?? 0, answers, startedAt: whole(v.startedAt, 1e15) ?? 0, indicativo: whole(v.indicativo, 1e6) ?? 0 };
 }
 /** One result in the short history of the console (2.1.0). */
 export function cleanResult(v) {
@@ -107,7 +109,8 @@ export function cleanState(value) {
             if (/^08\.\d{2}$/.test(k) && ['A', 'B', 'C', 'D'].includes(v?.answer))
                 o.quiz[k] = { answer: v.answer, checked: Boolean(v.checked) };
     o.simulazione = cleanRun(value.simulazione);
-    o.simulazioni = Array.isArray(value.simulazioni) ? value.simulazioni.map(cleanResult).filter(Boolean).slice(-12) : [];
+    o.simulazioni = Array.isArray(value.simulazioni) ? value.simulazioni.map(cleanResult).filter(Boolean).slice(-60) : [];
+    o.padronanza = pulisciPadronanza(value.padronanza);
     o.scenarios = Array.isArray(value.scenarios) ? value.scenarios.filter(x => x && typeof x === 'object' && typeof x.label === 'string').slice(-30) : [];
     // Migrate old point budgets without reducing the galaxy's million stars.
     o.preferences.quality = 1000000;

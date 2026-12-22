@@ -1267,6 +1267,397 @@
      "why": "Un polarizzatore riduce l’intensità della luce che lo attraversa."
     }
    ]
+  },
+  {
+   "id": "ag-p24-fermo",
+   "topic": "un magnete fermo nella bobina",
+   "concepts": [
+    "flusso magnetico e legge di Faraday"
+   ],
+   "difficulty": "base",
+   "seconds": 60,
+   "vars": [
+    {
+     "name": "n",
+     "from": 50,
+     "to": 1000,
+     "step": 50
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un magnete intenso sta fermo dentro una bobina di \\({{n}}\\) spire chiusa su una lampadina. La lampadina:",
+   "explanation": "La forza elettromotrice nasce dalla variazione del flusso magnetico, qualunque sia il suo valore. Con il magnete fermo il flusso è costante e la corrente è nulla.",
+   "choices": [
+    {
+     "text": "resta spenta, perché il flusso è costante",
+     "correct": true
+    },
+    {
+     "text": "si accende, perché il campo è intenso",
+     "why": "Serve un flusso che cambia, più che un campo intenso."
+    },
+    {
+     "text": "si accende, se le spire sono più di cento",
+     "why": "Le spire moltiplicano una variazione, qui nulla."
+    },
+    {
+     "text": "si accende e poi si spegne lentamente",
+     "why": "Con il magnete già fermo manca ogni variazione."
+    },
+    {
+     "text": "lampeggia",
+     "why": "Per una corrente alternata il flusso dovrebbe oscillare."
+    }
+   ]
+  },
+  {
+   "id": "ag-p24-tubo",
+   "topic": "il magnete che cade piano",
+   "concepts": [
+    "legge di Lenz e correnti parassite"
+   ],
+   "difficulty": "media",
+   "seconds": 75,
+   "vars": [
+    {
+     "name": "l",
+     "from": 20,
+     "to": 200,
+     "step": 5
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un magnete lasciato cadere in un tubo di rame lungo \\({{l}}\\ \\mathrm{cm}\\) scende lentamente, benché il rame sia privo di attrazione magnetica. Perché?",
+   "explanation": "Il magnete che scende cambia il flusso nelle pareti e vi induce correnti. Per la legge di Lenz il loro campo si oppone al moto: l'energia potenziale diventa calore nel rame.",
+   "choices": [
+    {
+     "text": "le correnti indotte nel rame si oppongono al suo moto",
+     "correct": true
+    },
+    {
+     "text": "il rame si magnetizza in modo permanente",
+     "why": "Il rame resta privo di magnetizzazione permanente."
+    },
+    {
+     "text": "l'aria nel tubo lo frena",
+     "why": "Un corpo uguale, privo di magnetizzazione, cade in fretta."
+    },
+    {
+     "text": "il magnete striscia sulle pareti",
+     "why": "L'effetto c'è anche senza contatto."
+    },
+    {
+     "text": "la gravità è schermata dal rame",
+     "why": "Nessun materiale scherma la gravità."
+    }
+   ]
+  },
+  {
+   "id": "ag-p24-lor",
+   "topic": "una forza che curva",
+   "concepts": [
+    "campo magnetico e forza di Lorentz",
+    "moto di cariche nel campo magnetico"
+   ],
+   "difficulty": "base",
+   "seconds": 60,
+   "vars": [
+    {
+     "name": "b",
+     "from": 1,
+     "to": 40
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Una carica entra in un campo magnetico uniforme di \\({{b}}\\ \\mathrm{mT}\\), perpendicolare alla sua velocità. Come cambia la sua energia cinetica?",
+   "explanation": "La forza di Lorentz è sempre perpendicolare alla velocità: compie lavoro nullo, e il modulo della velocità resta costante. La traiettoria è una circonferenza.",
+   "figura": {
+    "w": 260,
+    "h": 200,
+    "alt": "Una carica entra da sinistra in una regione di campo magnetico uscente dal foglio, segnato con puntini.",
+    "items": [
+     {
+      "t": "circle",
+      "p": [
+       110,
+       35,
+       2
+      ],
+      "s": "",
+      "c": "muted"
+     },
+     {
+      "t": "circle",
+      "p": [
+       110,
+       75,
+       2
+      ],
+      "s": "",
+      "c": "muted"
+     },
+     {
+      "t": "circle",
+      "p": [
+       110,
+       115,
+       2
+      ],
+      "s": "",
+      "c": "muted"
+     },
+     {
+      "t": "circle",
+      "p": [
+       110,
+       155,
+       2
+      ],
+      "s": "",
+      "c": "muted"
+     },
+     {
+      "t": "circle",
+      "p": [
+       145,
+       35,
+       2
+      ],
+      "s": "",
+      "c": "muted"
+     },
+     {
+      "t": "circle",
+      "p": [
+       145,
+       75,
+       2
+      ],
+      "s": "",
+      "c": "muted"
+     },
+     {
+      "t": "circle",
+      "p": [
+       145,
+       115,
+       2
+      ],
+      "s": "",
+      "c": "muted"
+     },
+     {
+      "t": "circle",
+      "p": [
+       145,
+       155,
+       2
+      ],
+      "s": "",
+      "c": "muted"
+     },
+     {
+      "t": "circle",
+      "p": [
+       180,
+       35,
+       2
+      ],
+      "s": "",
+      "c": "muted"
+     },
+     {
+      "t": "circle",
+      "p": [
+       180,
+       75,
+       2
+      ],
+      "s": "",
+      "c": "muted"
+     },
+     {
+      "t": "circle",
+      "p": [
+       180,
+       115,
+       2
+      ],
+      "s": "",
+      "c": "muted"
+     },
+     {
+      "t": "circle",
+      "p": [
+       180,
+       155,
+       2
+      ],
+      "s": "",
+      "c": "muted"
+     },
+     {
+      "t": "circle",
+      "p": [
+       215,
+       35,
+       2
+      ],
+      "s": "",
+      "c": "muted"
+     },
+     {
+      "t": "circle",
+      "p": [
+       215,
+       75,
+       2
+      ],
+      "s": "",
+      "c": "muted"
+     },
+     {
+      "t": "circle",
+      "p": [
+       215,
+       115,
+       2
+      ],
+      "s": "",
+      "c": "muted"
+     },
+     {
+      "t": "circle",
+      "p": [
+       215,
+       155,
+       2
+      ],
+      "s": "",
+      "c": "muted"
+     },
+     {
+      "t": "poly",
+      "pts": [
+       [
+        90,
+        18
+       ],
+       [
+        235,
+        18
+       ],
+       [
+        235,
+        173
+       ],
+       [
+        90,
+        173
+       ]
+      ],
+      "c": "muted",
+      "close": true,
+      "dash": true
+     },
+     {
+      "t": "circle",
+      "p": [
+       40,
+       95,
+       8
+      ],
+      "s": "",
+      "c": "force4"
+     },
+     {
+      "t": "arrow",
+      "p": [
+       48,
+       95,
+       88,
+       95
+      ],
+      "s": "v",
+      "c": "force2",
+      "dy": -12,
+      "dx": -20
+     }
+    ]
+   },
+   "choices": [
+    {
+     "text": "resta costante, mentre la traiettoria si curva",
+     "correct": true
+    },
+    {
+     "text": "aumenta, perché una forza agisce",
+     "why": "La forza è perpendicolare allo spostamento e il lavoro è nullo."
+    },
+    {
+     "text": "diminuisce, perché la carica rallenta",
+     "why": "Il modulo della velocità resta costante."
+    },
+    {
+     "text": "aumenta se la carica è positiva",
+     "why": "Il segno decide il verso della curva."
+    },
+    {
+     "text": "si annulla dopo un giro",
+     "why": "La carica continua a girare alla stessa velocità."
+    }
+   ]
+  },
+  {
+   "id": "ag-p24-trasf",
+   "topic": "perché l'alta tensione",
+   "concepts": [
+    "autoinduzione e trasformatori",
+    "generatori e corrente alternata"
+   ],
+   "difficulty": "media",
+   "seconds": 75,
+   "vars": [
+    {
+     "name": "v",
+     "from": 100,
+     "to": 400,
+     "step": 10
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Una centrale trasmette la stessa potenza su una linea a \\({{v}}\\ \\mathrm{kV}\\) invece che a tensione dieci volte minore. Quale vantaggio ottiene?",
+   "explanation": "A parità di potenza una tensione dieci volte maggiore richiede una corrente dieci volte minore, e le perdite \\(RI^2\\) nella linea si riducono di cento volte.",
+   "choices": [
+    {
+     "text": "perdite nella linea cento volte minori",
+     "correct": true
+    },
+    {
+     "text": "perdite nella linea dieci volte minori",
+     "why": "Le perdite vanno con il quadrato della corrente."
+    },
+    {
+     "text": "una corrente dieci volte maggiore",
+     "why": "A parità di potenza la corrente diminuisce."
+    },
+    {
+     "text": "una resistenza della linea più piccola",
+     "why": "La resistenza dipende dal conduttore."
+    },
+    {
+     "text": "una potenza dieci volte maggiore",
+     "why": "La potenza trasmessa è la stessa per ipotesi."
+    }
+   ]
   }
  ]
 }

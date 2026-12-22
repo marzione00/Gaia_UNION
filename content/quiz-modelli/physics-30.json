@@ -912,6 +912,255 @@
      "why": "Il rapporto si legge direttamente, senza fattori."
     }
    ]
+  },
+  {
+   "id": "ag-p30-colore",
+   "topic": "stelle rosse, stelle blu",
+   "concepts": [
+    "legge di Wien",
+    "indice di colore e classi spettrali"
+   ],
+   "difficulty": "base",
+   "seconds": 60,
+   "vars": [
+    {
+     "name": "t",
+     "from": 3000,
+     "to": 5000,
+     "step": 100
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Una stella a \\({{t}}\\ \\mathrm{K}\\) e una a temperatura tripla hanno le curve del disegno. Come appare la più calda?",
+   "explanation": "Il massimo dell'emissione si sposta verso lunghezze d'onda più corte al crescere della temperatura: la stella più calda è azzurra. Il linguaggio comune, che chiama caldo il rosso, dice il contrario.",
+   "figura": {
+    "w": 320,
+    "h": 200,
+    "alt": "Due curve di emissione: una bassa con il massimo a destra, una alta con il massimo spostato a sinistra.",
+    "items": [
+     {
+      "t": "axes",
+      "o": [
+       40,
+       165
+      ],
+      "x": [
+       255,
+       "λ"
+      ],
+      "y": [
+       145,
+       "emissione"
+      ],
+      "sx": 1,
+      "sy": 1,
+      "xt": [],
+      "yt": []
+     },
+     {
+      "t": "curva",
+      "o": [
+       40,
+       165
+      ],
+      "sx": 1,
+      "sy": 1,
+      "f": "45*pow(u/120,2)*exp(2*(1-u/120))",
+      "da": 0,
+      "a": 240,
+      "c": "force4"
+     },
+     {
+      "t": "curva",
+      "o": [
+       40,
+       165
+      ],
+      "sx": 1,
+      "sy": 1,
+      "f": "128*pow(u/40,2)*exp(2*(1-u/40))",
+      "da": 0,
+      "a": 240,
+      "c": "force2"
+     },
+     {
+      "t": "text",
+      "p": [
+       225,
+       118
+      ],
+      "s": "fredda",
+      "size": 13
+     },
+     {
+      "t": "text",
+      "p": [
+       118,
+       45
+      ],
+      "s": "calda",
+      "size": 13
+     }
+    ]
+   },
+   "choices": [
+    {
+     "text": "più azzurra",
+     "correct": true
+    },
+    {
+     "text": "più rossa",
+     "why": "Le stelle rosse sono le più fredde."
+    },
+    {
+     "text": "dello stesso colore, più luminosa",
+     "why": "Con la temperatura si sposta anche il massimo dello spettro."
+    },
+    {
+     "text": "più rossa e più debole",
+     "why": "Una stella più calda emette di più a ogni lunghezza d'onda."
+    },
+    {
+     "text": "invisibile, perché emette soltanto ultravioletto",
+     "why": "Emette su tutto lo spettro, visibile compreso."
+    }
+   ]
+  },
+  {
+   "id": "ag-p30-hr",
+   "topic": "fredda e luminosa",
+   "concepts": [
+    "diagramma di Hertzsprung-Russell",
+    "temperatura, raggio e luminosità delle stelle"
+   ],
+   "difficulty": "media",
+   "seconds": 75,
+   "vars": [
+    {
+     "name": "l",
+     "from": 100,
+     "to": 2000,
+     "step": 50
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Una stella ha la temperatura superficiale di una nana rossa e una luminosità di \\({{l}}\\) Soli. Che cosa se ne deduce?",
+   "explanation": "Ogni metro quadrato di una stella fredda emette poco. Per essere tanto luminosa deve avere una superficie enorme: è una gigante rossa.",
+   "choices": [
+    {
+     "text": "è molto grande, una gigante",
+     "correct": true
+    },
+    {
+     "text": "è molto vicina",
+     "why": "La luminosità è la potenza emessa, indipendente dalla distanza."
+    },
+    {
+     "text": "è molto piccola e densa",
+     "why": "Una stella fredda e piccola sarebbe debolissima."
+    },
+    {
+     "text": "il suo nucleo è spento",
+     "why": "La luminosità richiede una sorgente di energia."
+    },
+    {
+     "text": "la sua temperatura è stata misurata male",
+     "why": "Le giganti rosse sono fredde in superficie e luminose."
+    }
+   ]
+  },
+  {
+   "id": "ag-p30-serra",
+   "topic": "coperte e pianeti",
+   "concepts": [
+    "effetto serra",
+    "temperatura di equilibrio dei pianeti"
+   ],
+   "difficulty": "base",
+   "seconds": 60,
+   "vars": [
+    {
+     "name": "a",
+     "from": 1,
+     "to": 40
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un pianeta con atmosfera ricca di anidride carbonica viene osservato per \\({{a}}\\) anni. Come scalda la superficie l'effetto serra?",
+   "explanation": "Il gas lascia passare gran parte della luce visibile e assorbe l'infrarosso emesso dal suolo, riemettendone una parte verso il basso. La superficie si scalda finché il flusso uscente torna uguale a quello assorbito.",
+   "choices": [
+    {
+     "text": "assorbe l'infrarosso del suolo e ne rimanda una parte verso il basso",
+     "correct": true
+    },
+    {
+     "text": "riflette verso il suolo la luce visibile della stella",
+     "why": "La luce visibile attraversa in gran parte l'atmosfera."
+    },
+    {
+     "text": "impedisce al pianeta di emettere energia nello spazio",
+     "why": "A regime il pianeta emette quanto assorbe."
+    },
+    {
+     "text": "produce calore con reazioni chimiche",
+     "why": "L'energia viene dalla stella."
+    },
+    {
+     "text": "scherma il pianeta dal freddo dello spazio",
+     "why": "Lo spazio è vuoto; il pianeta perde energia per irraggiamento."
+    }
+   ]
+  },
+  {
+   "id": "ag-p30-emiss",
+   "topic": "nero che assorbe, nero che emette",
+   "concepts": [
+    "irraggiamento ed emissività",
+    "corpo nero"
+   ],
+   "difficulty": "media",
+   "seconds": 75,
+   "vars": [
+    {
+     "name": "t",
+     "from": 400,
+     "to": 1200,
+     "step": 20
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Due piastre uguali, una nera e una lucida, sono a \\({{t}}\\ \\mathrm{K}\\). Quale irraggia di più?",
+   "explanation": "Un buon assorbitore è anche un buon emettitore, alla stessa lunghezza d'onda: è la legge di Kirchhoff. La piastra nera, con emissività vicina a uno, irraggia di più.",
+   "choices": [
+    {
+     "text": "quella nera",
+     "correct": true
+    },
+    {
+     "text": "quella lucida, che riflette il calore",
+     "why": "La superficie lucida emette poco, proprio perché assorbe poco."
+    },
+    {
+     "text": "irraggiano allo stesso modo, perché la temperatura è uguale",
+     "why": "L'emissione dipende anche dall'emissività."
+    },
+    {
+     "text": "nessuna: il nero assorbe soltanto",
+     "why": "Ogni corpo sopra lo zero assoluto irraggia."
+    },
+    {
+     "text": "quella lucida, ma soltanto al buio",
+     "why": "L'illuminazione lascia invariata l'emissività."
+    }
+   ]
   }
  ]
 }

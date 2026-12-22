@@ -2,6 +2,7 @@
 // No drawing and no DOM here, so the whole behaviour of the terminal can be exercised in the tests.
 import { compose, score, mistakes, scopesOf, banksOf, defaultLength, scopeLabel, unitsOf, SCORING, PER_UNIT, PER_DISCIPLINE } from './simulazione.js';
 import { plain } from './testo.js';
+import { AMBITO_RIPASSO, modelliDaRipassare, unitaDaRipassare, deboli as concettiDeboli, conta as contaPadronanza, moduloPer } from './padronanza.js';
 
 export const PROMPT = 'gaia:~$';
 /**
@@ -63,6 +64,8 @@ function showQuestion(t) {
     say(t, '');
     say(t, `[${n}/${tot}] ${q.unita} · ${q.topic} · ${q.difficulty}`, 'note', { question: q.id, head: true });
     say(t, plain(q.prompt), 'ask', { question: q.id });
+    // 2.7.0: la figura sta accanto al registro; qui la sua descrizione, per chi la ascolta.
+    if (q.figura) say(t, `[figura] ${plain(q.figura.alt)}`, 'note', { question: q.id });
     // Each alternative carries its letter and its question, so the page can turn the line into a button (2.1.0).
     for (const o of q.options) say(t, `${plain(o.text)}`, 'opt', { answer: o.id, question: q.id });
     const given = t.run.answers[q.id];
@@ -83,7 +86,9 @@ function showReport(t) {
     const deboli = r.concetti.filter(c => c.correct < c.total).slice(0, 6);
     if (deboli.length) {
         say(t, 'Concetti da riprendere:');
-        for (const c of deboli) say(t, `  ${c.concetto} · ${c.correct}/${c.total}`, 'bad');
+        t.daStudiare = deboli.map(c => ({ unita: c.unita, concetto: c.concetto }));
+        deboli.forEach((c, i) => say(t, `  ${i + 1}. ${c.concetto} · ${c.correct}/${c.total}`, 'bad', { studia: i + 1 }));
+        say(t, 'STUDIA <n> apre il modulo che spiega il concetto n; un tocco sulla riga fa lo stesso.', 'note');
     } else say(t, 'Nessun concetto lasciato indietro.', 'good');
     say(t, r.sbagliati ? `RIPASSA ripercorre ${r.sbagliati === 1 ? 'il quesito sbagliato' : `i ${r.sbagliati} quesiti sbagliati`}; SEED ${r.seed} ripete la stessa prova.` : `SEED ${r.seed} ripete la stessa prova.`, 'note');
     // 2.5.0: la correzione completa e il referto stampabile.
@@ -157,7 +162,7 @@ function finish(t, now) {
 export function snapshot(t) {
     if (!t.run || t.run.ended) return null;
     const r = t.run;
-    return { scope: r.scope, seed: r.seed, avanzati: !!r.avanzati, length: r.questions.length, index: r.index, massimo: r.massimo || r.index, answers: r.answers, startedAt: r.startedAt, indicativo: r.indicativo };
+    return { scope: r.scope, seed: r.seed, avanzati: !!r.avanzati, ...(r.modelli ? { modelli: r.modelli } : {}), length: r.questions.length, index: r.index, massimo: r.massimo || r.index, answers: r.answers, startedAt: r.startedAt, indicativo: r.indicativo };
 }
 
 /** A run rebuilt from a snapshot: the seed gives back the same questions. */
@@ -165,22 +170,23 @@ export function resume(t, saved, banks, now) {
     if (!saved || !banks?.length) return false;
     try {
         const avanzati = !!saved.avanzati;
-        const sim = compose(banks, { scope: saved.scope, length: saved.length, seed: saved.seed, avanzati });
+        const sim = compose(banks, { scope: saved.scope, length: saved.length, seed: saved.seed, avanzati, modelli: saved.modelli || null });
         t.avanzati = avanzati || t.avanzati;
-        t.run = { scope: saved.scope, seed: saved.seed, avanzati, questions: sim.questions, index: Math.min(saved.index || 0, sim.questions.length - 1), massimo: Math.min(Math.max(saved.massimo || 0, saved.index || 0), sim.questions.length - 1), answers: { ...(saved.answers || {}) }, startedAt: saved.startedAt, indicativo: saved.indicativo || sim.secondi, ended: false };
+        t.run = { scope: saved.scope, seed: saved.seed, avanzati, modelli: saved.modelli || null, questions: sim.questions, index: Math.min(saved.index || 0, sim.questions.length - 1), massimo: Math.min(Math.max(saved.massimo || 0, saved.index || 0), sim.questions.length - 1), answers: { ...(saved.answers || {}) }, startedAt: saved.startedAt, indicativo: saved.indicativo || sim.secondi, ended: false };
         say(t, `Ripresa della prova su ${scopeLabel(saved.scope)}, seme ${saved.seed}: ne hai già fatti ${clock(trascorso(t, now))}.`, 'note');
         showQuestion(t);
         return true;
     } catch { return false; }
 }
 
-function start(t, banks, scope, length, seed, now, avanzati = false) {
-    const sim = compose(banks, { scope, length, seed, avanzati });
-    t.run = { scope, seed, avanzati, questions: sim.questions, index: 0, massimo: 0, answers: {}, startedAt: now, indicativo: sim.secondi, ended: false };
+function start(t, banks, scope, length, seed, now, avanzati = false, modelli = null) {
+    const sim = compose(banks, { scope, length, seed, avanzati, modelli });
+    t.run = { scope, seed, avanzati, modelli, questions: sim.questions, index: 0, massimo: 0, answers: {}, startedAt: now, indicativo: sim.secondi, ended: false };
     t.report = null; t.review = null;
     say(t, `Simulazione su ${scopeLabel(scope)}: ${sim.questions.length} quesiti da ${sim.unita.length} unità, seme ${seed}.`, 'title');
     say(t, `Nessun limite di tempo; a un test di ammissione serviresti ${clock(sim.secondi)}, e il cronometro conta quanto ne impieghi.`, 'note');
-    say(t, avanzati ? 'Argomenti avanzati inclusi.' : 'Soltanto gli argomenti di base; AVANZATI include anche gli altri.', 'note');
+    if (modelli) say(t, 'Sono i quesiti che hai sbagliato e i concetti deboli, con numeri nuovi.', 'note');
+    else say(t, avanzati ? 'Argomenti avanzati inclusi.' : 'Soltanto gli argomenti di base; AVANZATI include anche gli altri.', 'note');
     say(t, 'Rispondi con una lettera. SALTA passa oltre, INDIETRO torna al quesito prima, VAI <n> salta al quesito n, CONSEGNA chiude la prova.', 'note');
     showQuestion(t);
 }
@@ -199,6 +205,9 @@ export function help(t) {
         ['TIME', 'da quanto sei alla prova'],
         ['STOP', 'consegna la prova e mostra la valutazione'],
         ['REVIEW', 'ripercorre i quesiti sbagliati con la spiegazione'],
+        ['STUDIA <n>', 'apre il modulo che spiega il concetto debole n'],
+        ['PADRONANZA', 'i concetti da riprendere in tutte le prove fatte'],
+        ['RECUPERO', 'una prova sui quesiti sbagliati in passato, con numeri nuovi'],
         ['CORREZIONE [n]', 'riporta ogni quesito con la soluzione, oppure il solo quesito n'],
         ['PDF', 'scarica il risultato della prova con risposte, soluzioni e spiegazioni'],
         ['MAPPA', 'apre la mappa dei quesiti, sul telefono; sullo schermo largo sta a destra'],
@@ -281,7 +290,7 @@ function reviewStep(t) {
  * One line typed at the prompt. `ctx` carries the banks and the clock, so the terminal stays free of
  * globals: every command answers in the buffer, and nothing is thrown at the person.
  */
-export function execute(t, input, { banks = [], catalogo = null, now = Date.now() } = {}) {
+export function execute(t, input, { banks = [], catalogo = null, now = Date.now(), padronanza = null, moduli = null } = {}) {
     const raw = String(input || '').trim();
     if (raw) { t.history.push(raw); if (t.history.length > 50) t.history.shift(); }
     say(t, `${PROMPT} ${raw}`, 'cmd');
@@ -328,6 +337,7 @@ export function execute(t, input, { banks = [], catalogo = null, now = Date.now(
             const seed = Number(rest[0]);
             if (!Number.isFinite(seed)) { say(t, 'Indica il seme: SEED 12345.', 'bad'); return t; }
             const scope = rest[1] || t.report?.scope || t.run?.scope || 'tutto';
+            if (scope === AMBITO_RIPASSO && t.run?.modelli) { start(t, banks, scope, t.run.modelli.length, Math.floor(seed), now, false, t.run.modelli); return t; }
             if (!banksOf(banks, scope, t.avanzati).length) { say(t, `Ambito sconosciuto: ${scope}.`, 'bad'); return t; }
             // A third number repeats a prova of a given length, which is how a shared address reopens it (2.1.0).
             const quanti = Number(rest[2]);
@@ -375,6 +385,32 @@ export function execute(t, input, { banks = [], catalogo = null, now = Date.now(
             const run = t.run;
             t.review = { queue: mistakes(run.questions, run.answers), answers: run.answers };
             return reviewStep(t);
+        }
+        // 2.7.0: dall'errore allo studio. La pagina apre il modulo; qui si trova quale.
+        case 'STUDIA': case 'STUDY': {
+            const n = Number(rest[0] || 1), c = t.daStudiare?.[Math.floor(n) - 1];
+            if (!c) { say(t, t.daStudiare?.length ? `I concetti da riprendere vanno da 1 a ${t.daStudiare.length}.` : 'Nessun concetto in elenco: arriva con CONSEGNA o con PADRONANZA.', 'note'); return t; }
+            const m = moduloPer(moduli, c.unita, c.concetto);
+            if (!m) { say(t, 'L’indice dei moduli è ancora in arrivo; riprova fra un momento.', 'note'); return t; }
+            t.studia = m.key; say(t, `${c.concetto}: apro il modulo «${m.titolo}», ${m.minuti} minuti.`, 'good'); return t;
+        }
+        case 'PADRONANZA': case 'CONCETTI': {
+            const n = padronanza ? contaPadronanza(padronanza) : null, d = padronanza ? concettiDeboli(padronanza) : [];
+            if (!n || !(n.debole + n.avviato + n.saldo)) { say(t, 'Nessuna prova nel diario: la padronanza si misura dalla prima consegna.', 'note'); return t; }
+            say(t, ''); say(t, 'PADRONANZA DEI CONCETTI', 'title');
+            say(t, `Da riprendere ${n.debole} · avviati ${n.avviato} · acquisiti ${n.saldo}; contano gli ultimi sei esiti di ciascuno.`);
+            t.daStudiare = d.slice(0, 12).map(c => ({ unita: c.unita, concetto: c.concetto }));
+            d.slice(0, 12).forEach((c, i) => say(t, `  ${i + 1}. ${c.concetto} · ${c.unita} · ${Math.round(c.quota * c.esiti)}/${c.esiti}`, 'bad', { studia: i + 1 }));
+            say(t, d.length ? 'STUDIA <n> apre il modulo; RECUPERO avvia la prova di ripasso.' : 'Nessun concetto debole.', 'note');
+            return t;
+        }
+        case 'RECUPERO': case 'RECUPERA': {
+            if (t.run && !t.run.ended) { say(t, 'C’è una prova in corso: CONSEGNA la chiude, poi RECUPERO avvia il ripasso.', 'note'); return t; }
+            if (!padronanza || !unitaDaRipassare(padronanza).length) { say(t, 'Nessun errore da recuperare.', 'good'); return t; }
+            const quali = modelliDaRipassare(padronanza, banks);
+            if (!quali.length) { say(t, 'Banche del ripasso irraggiungibili.', 'bad'); return t; }
+            start(t, banks, AMBITO_RIPASSO, quali.length, Math.floor(now / 1000) % 100000, now, false, quali);
+            return t;
         }
         case 'LAST': case 'ESITO':
             if (!t.report) { say(t, 'Nessuna valutazione in archivio.', 'note'); return t; }

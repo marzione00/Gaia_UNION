@@ -1216,6 +1216,271 @@
      "why": "La media delle due incertezze non ha giustificazione statistica."
     }
    ]
+  },
+  {
+   "id": "ag-p01-compat",
+   "topic": "due misure a confronto",
+   "concepts": [
+    "compatibilità fra misure"
+   ],
+   "difficulty": "media",
+   "seconds": 75,
+   "vars": [
+    {
+     "name": "d",
+     "from": 2,
+     "to": 60,
+     "step": 2
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Due squadre misurano la stessa lunghezza. I valori differiscono di \\({{d}}\\ \\mathrm{mm}\\), e l'incertezza di quella differenza è il doppio, \\({{2*d}}\\ \\mathrm{mm}\\). Che cosa si conclude?",
+   "explanation": "La differenza va confrontata con la propria incertezza: qui ne vale metà, quindi le due misure sono compatibili. Compatibili significa che i dati reggono l'ipotesi di uno stesso valore, senza dimostrarla.",
+   "choices": [
+    {
+     "text": "le due misure sono compatibili",
+     "correct": true
+    },
+    {
+     "text": "una delle due squadre ha sbagliato di sicuro",
+     "why": "Una differenza più piccola della sua incertezza è attesa anche fra misure corrette."
+    },
+    {
+     "text": "le due misure sono identiche",
+     "why": "I valori sono diversi; è la differenza a essere piccola rispetto all'incertezza."
+    },
+    {
+     "text": "la media dei due valori è esatta",
+     "why": "Anche la media porta con sé un'incertezza."
+    },
+    {
+     "text": "gli strumenti hanno la stessa sensibilità",
+     "why": "Il confronto fra i valori lascia aperta la sensibilità degli strumenti."
+    }
+   ]
+  },
+  {
+   "id": "ag-p01-sistem",
+   "topic": "un cronometro che anticipa",
+   "concepts": [
+    "errori casuali ed errori sistematici"
+   ],
+   "difficulty": "base",
+   "seconds": 60,
+   "vars": [
+    {
+     "name": "n",
+     "from": 10,
+     "to": 200,
+     "step": 5
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un cronometro parte sempre con lo stesso ritardo. Un gruppo ripete la misura \\({{n}}\\) volte e fa la media. Che cosa accade all'errore dovuto al ritardo?",
+   "explanation": "Il ritardo è un errore sistematico: si ripete identico in ogni misura e resta intero nella media. Le ripetizioni riducono soltanto l'incertezza dei contributi casuali.",
+   "choices": [
+    {
+     "text": "resta uguale, perché è sistematico",
+     "correct": true
+    },
+    {
+     "text": "diminuisce come la radice del numero di misure",
+     "why": "Quella legge vale per gli errori casuali, che si compensano in parte."
+    },
+    {
+     "text": "si annulla con un numero pari di misure",
+     "why": "Un errore sempre dello stesso segno si somma, invece di compensarsi."
+    },
+    {
+     "text": "cresce in proporzione al numero di misure",
+     "why": "Nella media la somma si divide per il numero di misure, e il ritardo resta quello."
+    },
+    {
+     "text": "diventa un errore casuale",
+     "why": "Ripetere una misura lascia invariata la natura dell'errore."
+    }
+   ]
+  },
+  {
+   "id": "ag-p01-logl",
+   "topic": "una retta sul grafico logaritmico",
+   "concepts": [
+    "leggi di potenza e grafici logaritmici",
+    "linearizzazione e retta dei minimi quadrati"
+   ],
+   "difficulty": "media",
+   "seconds": 75,
+   "vars": [
+    {
+     "name": "p",
+     "from": 1.5,
+     "to": 4.0,
+     "step": 0.1
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "In un grafico con entrambi gli assi logaritmici i dati stanno su una retta di pendenza \\({{p|1}}\\). Quale legge lega le due grandezze?",
+   "explanation": "Passando ai logaritmi, \\(y=Cx^{k}\\) diventa \\(\\log y=\\log C+k\\log x\\), cioè una retta la cui pendenza è l'esponente. Qui l'esponente vale \\({{p|1}}\\).",
+   "figura": {
+    "w": 300,
+    "h": 200,
+    "alt": "Grafico con assi logaritmici: cinque dati allineati su una retta crescente.",
+    "items": [
+     {
+      "t": "axes",
+      "o": [
+       40,
+       165
+      ],
+      "x": [
+       235,
+       "log x"
+      ],
+      "y": [
+       145,
+       "log y"
+      ],
+      "sx": 1,
+      "sy": 1,
+      "xt": [],
+      "yt": []
+     },
+     {
+      "t": "curva",
+      "o": [
+       40,
+       165
+      ],
+      "sx": 1,
+      "sy": 1,
+      "f": "15+u*0.55",
+      "da": 10,
+      "a": 205,
+      "c": "force2"
+     },
+     {
+      "t": "circle",
+      "p": [
+       70,
+       133.5,
+       3.5
+      ],
+      "s": "",
+      "c": "force"
+     },
+     {
+      "t": "circle",
+      "p": [
+       110,
+       111.5,
+       3.5
+      ],
+      "s": "",
+      "c": "force"
+     },
+     {
+      "t": "circle",
+      "p": [
+       150,
+       89.5,
+       3.5
+      ],
+      "s": "",
+      "c": "force"
+     },
+     {
+      "t": "circle",
+      "p": [
+       190,
+       67.5,
+       3.5
+      ],
+      "s": "",
+      "c": "force"
+     },
+     {
+      "t": "circle",
+      "p": [
+       230,
+       45.499999999999986,
+       3.5
+      ],
+      "s": "",
+      "c": "force"
+     }
+    ]
+   },
+   "choices": [
+    {
+     "text": "una legge di potenza, con esponente \\({{p|1}}\\)",
+     "correct": true
+    },
+    {
+     "text": "una proporzionalità diretta, con costante \\({{p|1}}\\)",
+     "why": "Una proporzionalità diretta darebbe pendenza uno, qualunque sia la costante."
+    },
+    {
+     "text": "una legge esponenziale, con base \\({{p|1}}\\)",
+     "why": "Un'esponenziale diventa una retta quando è logaritmico soltanto l'asse verticale."
+    },
+    {
+     "text": "una retta, con coefficiente angolare \\({{p|1}}\\)",
+     "why": "La retta sta nel grafico dei logaritmi; fra le grandezze il legame è curvo."
+    },
+    {
+     "text": "un logaritmo, moltiplicato per \\({{p|1}}\\)",
+     "why": "Un logaritmo diventa una retta quando è logaritmico soltanto l'asse orizzontale."
+    }
+   ]
+  },
+  {
+   "id": "ag-p01-dimens",
+   "topic": "un controllo prima dei conti",
+   "concepts": [
+    "analisi dimensionale"
+   ],
+   "difficulty": "base",
+   "seconds": 60,
+   "vars": [
+    {
+     "name": "v",
+     "from": 5,
+     "to": 60
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Per lo spazio di frenata di un rover che viaggia a \\({{v}}\\ \\mathrm{m/s}\\), con decelerazione \\(a\\), un allievo propone cinque formule. Quale supera il controllo delle dimensioni?",
+   "explanation": "Una velocità al quadrato divisa per un'accelerazione ha le dimensioni di una lunghezza: \\((\\mathrm{m^2/s^2})/(\\mathrm{m/s^2})=\\mathrm m\\). Il controllo elimina le formule impossibili, e il fattore numerico va trovato con la fisica.",
+   "choices": [
+    {
+     "text": "\\(v^2/(2a)\\)",
+     "correct": true
+    },
+    {
+     "text": "\\(v/a\\)",
+     "why": "Una velocità divisa per un'accelerazione è un tempo."
+    },
+    {
+     "text": "\\(v\\,a\\)",
+     "why": "Il prodotto ha dimensioni di metri quadrati su secondi al cubo."
+    },
+    {
+     "text": "\\(a/v^2\\)",
+     "why": "Il rapporto è l'inverso di una lunghezza."
+    },
+    {
+     "text": "\\(v^2 a\\)",
+     "why": "Il prodotto ha dimensioni di metri al cubo su secondi alla quarta."
+    }
+   ]
   }
  ]
 }

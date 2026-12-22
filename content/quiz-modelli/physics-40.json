@@ -886,6 +886,363 @@
      "why": "La misura locale risulta la maggiore."
     }
    ]
+  },
+  {
+   "id": "ag-p40-annic",
+   "topic": "materia contro antimateria",
+   "concepts": [
+    "annichilazione e produzione di coppie",
+    "particelle e antiparticelle"
+   ],
+   "difficulty": "base",
+   "seconds": 60,
+   "vars": [
+    {
+     "name": "e",
+     "from": 1,
+     "to": 40
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un elettrone e un positrone quasi fermi si annichilano in un esperimento durato \\({{e}}\\) ore. Perché nascono almeno due fotoni?",
+   "explanation": "La quantità di moto totale è quasi nulla. Un solo fotone ne porterebbe una diversa da zero; due fotoni opposti, da 511 keV ciascuno, conservano sia l'energia sia la quantità di moto.",
+   "choices": [
+    {
+     "text": "per conservare la quantità di moto",
+     "correct": true
+    },
+    {
+     "text": "per conservare il numero di fotoni",
+     "why": "Il numero di fotoni può cambiare liberamente."
+    },
+    {
+     "text": "perché le particelle sono due",
+     "why": "Il numero dei fotoni segue dalle leggi di conservazione."
+    },
+    {
+     "text": "per conservare la carica",
+     "why": "La carica totale è nulla, e un fotone solo basterebbe."
+    },
+    {
+     "text": "perché un fotone può portare al più 511 keV",
+     "why": "Un fotone può avere qualunque energia."
+    }
+   ]
+  },
+  {
+   "id": "ag-p40-hubble",
+   "topic": "tutti si allontanano da noi",
+   "concepts": [
+    "espansione e legge di Hubble-Lemaître"
+   ],
+   "difficulty": "base",
+   "seconds": 60,
+   "vars": [
+    {
+     "name": "h",
+     "from": 66,
+     "to": 74,
+     "step": 0.4
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Con una costante di Hubble di \\({{h|1}}\\) km/s per megaparsec le galassie lontane si allontanano tutte da noi. Siamo al centro dell'universo?",
+   "explanation": "Nell'espansione uniforme ogni distanza cresce nella stessa proporzione: da qualunque galassia si vedono le altre allontanarsi, tanto più in fretta quanto più sono lontane. Un centro manca.",
+   "figura": {
+    "w": 300,
+    "h": 200,
+    "alt": "Velocità di allontanamento in funzione della distanza: punti sparsi attorno a una retta crescente.",
+    "items": [
+     {
+      "t": "axes",
+      "o": [
+       40,
+       165
+      ],
+      "x": [
+       235,
+       "distanza"
+      ],
+      "y": [
+       145,
+       "velocità"
+      ],
+      "sx": 1,
+      "sy": 1,
+      "xt": [],
+      "yt": []
+     },
+     {
+      "t": "curva",
+      "o": [
+       40,
+       165
+      ],
+      "sx": 1,
+      "sy": 1,
+      "f": "u*0.6",
+      "da": 0,
+      "a": 215,
+      "c": "muted",
+      "dash": true
+     },
+     {
+      "t": "circle",
+      "p": [
+       65,
+       146,
+       3.5
+      ],
+      "s": "",
+      "c": "force2"
+     },
+     {
+      "t": "circle",
+      "p": [
+       90,
+       139,
+       3.5
+      ],
+      "s": "",
+      "c": "force2"
+     },
+     {
+      "t": "circle",
+      "p": [
+       118,
+       113,
+       3.5
+      ],
+      "s": "",
+      "c": "force2"
+     },
+     {
+      "t": "circle",
+      "p": [
+       145,
+       105,
+       3.5
+      ],
+      "s": "",
+      "c": "force2"
+     },
+     {
+      "t": "circle",
+      "p": [
+       170,
+       83,
+       3.5
+      ],
+      "s": "",
+      "c": "force2"
+     },
+     {
+      "t": "circle",
+      "p": [
+       202,
+       73,
+       3.5
+      ],
+      "s": "",
+      "c": "force2"
+     },
+     {
+      "t": "circle",
+      "p": [
+       230,
+       47,
+       3.5
+      ],
+      "s": "",
+      "c": "force2"
+     }
+    ]
+   },
+   "choices": [
+    {
+     "text": "no: da ogni galassia si vede lo stesso",
+     "correct": true
+    },
+    {
+     "text": "sì, perché tutte si allontanano da noi",
+     "why": "La stessa cosa si vede da ogni altra galassia."
+    },
+    {
+     "text": "no, perché il centro è nella galassia più lontana",
+     "why": "L'espansione uniforme è priva di centro."
+    },
+    {
+     "text": "sì, ma ci stiamo spostando",
+     "why": "Nessun punto è privilegiato."
+    },
+    {
+     "text": "no, perché le galassie vicine si avvicinano",
+     "why": "Alcune vicine si avvicinano per gravità; l'argomento riguarda l'espansione."
+    }
+   ]
+  },
+  {
+   "id": "ag-p40-fondo",
+   "topic": "la luce più antica",
+   "concepts": [
+    "radiazione cosmica di fondo",
+    "spostamento verso il rosso cosmologico"
+   ],
+   "difficulty": "media",
+   "seconds": 75,
+   "vars": [
+    {
+     "name": "f",
+     "from": 50,
+     "to": 250,
+     "step": 5
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "A \\({{f}}\\ \\mathrm{GHz}\\) un'antenna riceve lo stesso segnale debole da ogni direzione del cielo. Se è la radiazione cosmica di fondo, da dove viene?",
+   "explanation": "È la luce liberata quando l'universo, dopo circa 380 000 anni, si raffreddò abbastanza da formare atomi neutri. L'espansione ne ha allungato le onde di circa 1100 volte, fino alle microonde.",
+   "choices": [
+    {
+     "text": "dall'epoca in cui l'universo diventò trasparente",
+     "correct": true
+    },
+    {
+     "text": "dalle prime stelle",
+     "why": "Le prime stelle nacquero centinaia di milioni di anni dopo."
+    },
+    {
+     "text": "dal centro della Galassia",
+     "why": "Verrebbe da una sola direzione."
+    },
+    {
+     "text": "dall'istante iniziale del Big Bang",
+     "why": "Prima di circa 380 000 anni l'universo era opaco."
+    },
+    {
+     "text": "dall'atmosfera terrestre",
+     "why": "Il segnale si misura anche dallo spazio."
+    }
+   ]
+  },
+  {
+   "id": "ag-p40-scura",
+   "topic": "stelle troppo veloci",
+   "concepts": [
+    "materia oscura ed energia oscura"
+   ],
+   "difficulty": "media",
+   "seconds": 75,
+   "vars": [
+    {
+     "name": "r",
+     "from": 5,
+     "to": 60
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Oltre \\({{r}}\\) mila anni luce dal centro di una galassia la velocità delle stelle resta costante, come nella curva misurata del disegno. Perché è sorprendente?",
+   "explanation": "Se la massa fosse quella visibile, concentrata al centro, la velocità dovrebbe diminuire con la distanza, come per i pianeti. Una velocità costante indica altra massa, che emette poca o nessuna luce.",
+   "figura": {
+    "w": 320,
+    "h": 200,
+    "alt": "Velocità delle stelle in funzione della distanza dal centro: la curva misurata resta piatta, quella prevista scende.",
+    "items": [
+     {
+      "t": "axes",
+      "o": [
+       40,
+       165
+      ],
+      "x": [
+       255,
+       "distanza"
+      ],
+      "y": [
+       145,
+       "velocità"
+      ],
+      "sx": 1,
+      "sy": 1,
+      "xt": [],
+      "yt": []
+     },
+     {
+      "t": "curva",
+      "o": [
+       40,
+       165
+      ],
+      "sx": 1,
+      "sy": 1,
+      "f": "105*(1-exp(-u/16))",
+      "da": 0,
+      "a": 240,
+      "c": "force2"
+     },
+     {
+      "t": "curva",
+      "o": [
+       40,
+       165
+      ],
+      "sx": 1,
+      "sy": 1,
+      "f": "105*sqrt(30/u)",
+      "da": 31,
+      "a": 240,
+      "c": "muted",
+      "dash": true
+     },
+     {
+      "t": "text",
+      "p": [
+       235,
+       48
+      ],
+      "s": "misurata",
+      "size": 13
+     },
+     {
+      "t": "text",
+      "p": [
+       235,
+       145
+      ],
+      "s": "prevista",
+      "size": 13
+     }
+    ]
+   },
+   "choices": [
+    {
+     "text": "la massa visibile prevede velocità decrescenti",
+     "correct": true
+    },
+    {
+     "text": "le stelle lontane dovrebbero essere ferme",
+     "why": "Dovrebbero orbitare, soltanto più lentamente."
+    },
+    {
+     "text": "la velocità dovrebbe crescere con la distanza",
+     "why": "Crescerebbe in un disco rigido; qui ogni stella orbita da sé."
+    },
+    {
+     "text": "le stelle superano la velocità della luce",
+     "why": "Le velocità sono di centinaia di chilometri al secondo."
+    },
+    {
+     "text": "la galassia dovrebbe essersi già dispersa per l'espansione",
+     "why": "La gravità tiene insieme la galassia contro l'espansione."
+    }
+   ]
   }
  ]
 }

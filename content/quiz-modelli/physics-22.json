@@ -1186,6 +1186,347 @@
      "why": "Il prodotto vale senza fattori."
     }
    ]
+  },
+  {
+   "id": "ag-p22-equip",
+   "topic": "muoversi su una superficie equipotenziale",
+   "concepts": [
+    "superfici equipotenziali",
+    "lavoro del campo e forza conservativa"
+   ],
+   "difficulty": "base",
+   "seconds": 60,
+   "vars": [
+    {
+     "name": "v",
+     "from": 10,
+     "to": 400,
+     "step": 10
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Una carica viene spostata lungo una superficie equipotenziale a \\({{v}}\\ \\mathrm{V}\\). Quanto lavoro compie il campo elettrico?",
+   "explanation": "Il lavoro è la carica per la differenza di potenziale, nulla lungo la superficie. Il campo è perpendicolare alla superficie, quindi allo spostamento.",
+   "figura": {
+    "w": 260,
+    "h": 220,
+    "alt": "Una carica al centro, tre superfici equipotenziali circolari e uno spostamento lungo quella intermedia.",
+    "items": [
+     {
+      "t": "circle",
+      "p": [
+       130,
+       110,
+       95
+      ],
+      "s": "",
+      "c": "muted"
+     },
+     {
+      "t": "circle",
+      "p": [
+       130,
+       110,
+       65
+      ],
+      "s": "",
+      "c": "muted"
+     },
+     {
+      "t": "circle",
+      "p": [
+       130,
+       110,
+       36
+      ],
+      "s": "",
+      "c": "muted"
+     },
+     {
+      "t": "circle",
+      "p": [
+       130,
+       110,
+       9
+      ],
+      "s": "+",
+      "c": "force4"
+     },
+     {
+      "t": "arc",
+      "p": [
+       130,
+       110
+      ],
+      "r": 65,
+      "a": [
+       10,
+       80
+      ],
+      "c": "force"
+     },
+     {
+      "t": "text",
+      "p": [
+       215,
+       60
+      ],
+      "s": "{{v}} V",
+      "size": 13
+     }
+    ]
+   },
+   "choices": [
+    {
+     "text": "zero",
+     "correct": true
+    },
+    {
+     "text": "la carica per \\({{v}}\\ \\mathrm{V}\\)",
+     "why": "Conta la differenza di potenziale fra partenza e arrivo."
+    },
+    {
+     "text": "dipende dalla strada percorsa",
+     "why": "Il campo elettrostatico è conservativo."
+    },
+    {
+     "text": "un lavoro positivo se la carica è positiva",
+     "why": "Qualunque sia il segno, la differenza di potenziale è nulla."
+    },
+    {
+     "text": "un lavoro proporzionale alla lunghezza del percorso",
+     "why": "La forza è perpendicolare allo spostamento in ogni punto."
+    }
+   ]
+  },
+  {
+   "id": "ag-p22-capac",
+   "topic": "allontanare le armature",
+   "concepts": [
+    "condensatore piano",
+    "energia del condensatore"
+   ],
+   "difficulty": "alta",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "d",
+     "from": 1,
+     "to": 40
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un condensatore piano carico, con armature a \\({{d}}\\ \\mathrm{mm}\\), viene staccato dal generatore. Si raddoppia la distanza fra le armature. Che cosa accade?",
+   "explanation": "La carica resta intrappolata. La capacità si dimezza, quindi tensione ed energia raddoppiano: l'energia in più è il lavoro compiuto contro l'attrazione fra le armature.",
+   "figura": {
+    "w": 260,
+    "h": 170,
+    "alt": "Due armature parallele e cariche, a distanza d, con il campo fra di esse.",
+    "items": [
+     {
+      "t": "line",
+      "p": [
+       50,
+       45,
+       210,
+       45
+      ],
+      "c": "force4",
+      "w": 4
+     },
+     {
+      "t": "line",
+      "p": [
+       50,
+       125,
+       210,
+       125
+      ],
+      "c": "force2",
+      "w": 4
+     },
+     {
+      "t": "arrow",
+      "p": [
+       80,
+       50,
+       80,
+       119
+      ],
+      "s": "",
+      "c": "muted"
+     },
+     {
+      "t": "arrow",
+      "p": [
+       130,
+       50,
+       130,
+       119
+      ],
+      "s": "",
+      "c": "muted"
+     },
+     {
+      "t": "arrow",
+      "p": [
+       180,
+       50,
+       180,
+       119
+      ],
+      "s": "",
+      "c": "muted"
+     },
+     {
+      "t": "text",
+      "p": [
+       130,
+       35
+      ],
+      "s": "+ Q",
+      "size": 13
+     },
+     {
+      "t": "text",
+      "p": [
+       130,
+       148
+      ],
+      "s": "− Q",
+      "size": 13
+     },
+     {
+      "t": "text",
+      "p": [
+       232,
+       88
+      ],
+      "s": "d",
+      "size": 13
+     }
+    ]
+   },
+   "choices": [
+    {
+     "text": "la carica resta uguale e la tensione raddoppia",
+     "correct": true
+    },
+    {
+     "text": "la tensione resta uguale e la carica si dimezza",
+     "why": "Accadrebbe con il generatore ancora collegato."
+    },
+    {
+     "text": "la capacità raddoppia",
+     "why": "La capacità è inversamente proporzionale alla distanza."
+    },
+    {
+     "text": "l'energia si dimezza",
+     "why": "Con carica costante l'energia cresce, a spese di chi separa le armature."
+    },
+    {
+     "text": "nulla, perché il circuito è aperto",
+     "why": "La geometria è cambiata, e con essa la capacità."
+    }
+   ]
+  },
+  {
+   "id": "ag-p22-punte",
+   "topic": "perché il parafulmine è appuntito",
+   "concepts": [
+    "conduttori in equilibrio e potere delle punte",
+    "rigidità dielettrica e scarica nei gas"
+   ],
+   "difficulty": "base",
+   "seconds": 60,
+   "vars": [
+    {
+     "name": "h",
+     "from": 5,
+     "to": 80,
+     "step": 2
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Su un edificio di \\({{h}}\\ \\mathrm{m}\\) il parafulmine termina a punta. Quale effetto sfrutta?",
+   "explanation": "Su un conduttore la carica si addensa dove la curvatura è maggiore, e lì il campo è più intenso. Superata la rigidità dell'aria, questa si ionizza e offre alla scarica una strada verso terra.",
+   "choices": [
+    {
+     "text": "vicino a una punta il campo elettrico è più intenso",
+     "correct": true
+    },
+    {
+     "text": "la punta respinge i fulmini",
+     "why": "La punta offre alla scarica una strada sicura verso terra."
+    },
+    {
+     "text": "la punta ha un potenziale più alto del resto del conduttore",
+     "why": "In equilibrio il conduttore sta tutto allo stesso potenziale."
+    },
+    {
+     "text": "la punta è un isolante",
+     "why": "Il parafulmine è un conduttore collegato a terra."
+    },
+    {
+     "text": "la punta raffredda l'aria",
+     "why": "L'effetto è elettrico, dovuto alla curvatura."
+    }
+   ]
+  },
+  {
+   "id": "ag-p22-diel",
+   "topic": "infilare una lastra",
+   "concepts": [
+    "dielettrici e costante dielettrica"
+   ],
+   "difficulty": "media",
+   "seconds": 75,
+   "vars": [
+    {
+     "name": "k",
+     "from": 2,
+     "to": 10
+    },
+    {
+     "name": "v",
+     "from": 5,
+     "to": 25,
+     "step": 5
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Fra le armature di un condensatore, tenuto collegato a un generatore da \\({{v}}\\ \\mathrm{V}\\), si infila un dielettrico con costante relativa \\({{k}}\\). Che cosa cambia?",
+   "explanation": "Il generatore mantiene la tensione. La capacità cresce \\({{k}}\\) volte e con essa la carica: il dielettrico polarizzato indebolisce il campo delle cariche libere, e il generatore ne aggiunge altre.",
+   "choices": [
+    {
+     "text": "la carica aumenta di \\({{k}}\\) volte",
+     "correct": true
+    },
+    {
+     "text": "la tensione aumenta di \\({{k}}\\) volte",
+     "why": "La tensione è fissata dal generatore."
+    },
+    {
+     "text": "la carica diminuisce di \\({{k}}\\) volte",
+     "why": "La capacità aumenta, e a tensione fissa aumenta la carica."
+    },
+    {
+     "text": "la capacità diminuisce di \\({{k}}\\) volte",
+     "why": "Il dielettrico aumenta la capacità."
+    },
+    {
+     "text": "nulla, perché il dielettrico è isolante",
+     "why": "Il dielettrico si polarizza pur senza condurre."
+    }
+   ]
   }
  ]
 }

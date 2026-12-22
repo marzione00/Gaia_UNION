@@ -1256,6 +1256,247 @@
      "why": "Alla differenza residua va aggiunta la temperatura dell’ambiente."
     }
    ]
+  },
+  {
+   "id": "ag-p19-tocco",
+   "topic": "il metallo sembra freddo",
+   "concepts": [
+    "conduzione termica",
+    "calore e temperatura"
+   ],
+   "difficulty": "base",
+   "seconds": 60,
+   "vars": [
+    {
+     "name": "t",
+     "from": 5,
+     "to": 24,
+     "step": 0.5
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "In una stanza a \\({{t|1}}\\ ^\\circ\\mathrm{C}\\) un tavolo di legno e uno di metallo stanno lì da giorni. Al tatto il metallo sembra più freddo. Perché?",
+   "explanation": "I due tavoli hanno la stessa temperatura. Il metallo conduce meglio e sottrae calore alla mano più in fretta: la pelle sente il flusso di calore più che la temperatura.",
+   "choices": [
+    {
+     "text": "sottrae calore alla mano più in fretta",
+     "correct": true
+    },
+    {
+     "text": "ha una temperatura più bassa",
+     "why": "Dopo giorni nella stessa stanza le temperature sono uguali."
+    },
+    {
+     "text": "contiene meno calore",
+     "why": "Il calore è energia in transito; conta quanto rapidamente passa."
+    },
+    {
+     "text": "produce freddo per conduzione",
+     "why": "Il calore passa dalla mano al metallo."
+    },
+    {
+     "text": "riflette il calore della mano",
+     "why": "Un corpo che riflettesse il calore sembrerebbe caldo."
+    }
+   ]
+  },
+  {
+   "id": "ag-p19-fus",
+   "topic": "il ghiaccio che resta a zero",
+   "concepts": [
+    "calore latente e cambiamenti di fase",
+    "curve di riscaldamento"
+   ],
+   "difficulty": "base",
+   "seconds": 60,
+   "vars": [
+    {
+     "name": "m",
+     "from": 50,
+     "to": 1000,
+     "step": 50
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Si scaldano \\({{m}}\\ \\mathrm{g}\\) di ghiaccio a 0 °C, e per alcuni minuti il termometro resta fermo. Dove va il calore?",
+   "explanation": "Durante la fusione il calore rompe parte dei legami del cristallo: cresce l'energia potenziale delle molecole, e la temperatura resta costante finché c'è ghiaccio. È il calore latente.",
+   "figura": {
+    "w": 300,
+    "h": 200,
+    "alt": "Grafico della temperatura nel tempo: un tratto orizzontale a zero gradi, poi una salita.",
+    "items": [
+     {
+      "t": "axes",
+      "o": [
+       40,
+       165
+      ],
+      "x": [
+       235,
+       "t"
+      ],
+      "y": [
+       145,
+       "T (°C)"
+      ],
+      "sx": 1,
+      "sy": 1,
+      "xt": [],
+      "yt": [
+       [
+        40,
+        "0"
+       ]
+      ]
+     },
+     {
+      "t": "poly",
+      "pts": [
+       [
+        40,
+        125
+       ],
+       [
+        170,
+        125
+       ],
+       [
+        250,
+        45
+       ]
+      ],
+      "c": "force",
+      "w": 2.6
+     },
+     {
+      "t": "text",
+      "p": [
+       105,
+       115
+      ],
+      "s": "fusione",
+      "size": 13
+     }
+    ]
+   },
+   "choices": [
+    {
+     "text": "serve a fondere il ghiaccio, a temperatura costante",
+     "correct": true
+    },
+    {
+     "text": "si disperde tutto nell'ambiente",
+     "why": "Senza dispersioni la temperatura resterebbe ferma lo stesso."
+    },
+    {
+     "text": "aumenta la velocità media delle molecole",
+     "why": "Se crescesse, la temperatura salirebbe."
+    },
+    {
+     "text": "viene distrutto",
+     "why": "L'energia si conserva: diventa energia potenziale."
+    },
+    {
+     "text": "raffredda il termometro",
+     "why": "Il termometro è in equilibrio con il miscuglio a 0 °C."
+    }
+   ]
+  },
+  {
+   "id": "ag-p19-mare",
+   "topic": "coste miti",
+   "concepts": [
+    "calore specifico e capacità termica",
+    "inerzia termica"
+   ],
+   "difficulty": "base",
+   "seconds": 60,
+   "vars": [
+    {
+     "name": "d",
+     "from": 1,
+     "to": 40
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "A \\({{d}}\\ \\mathrm{km}\\) dal mare le escursioni di temperatura sono più piccole che nell'entroterra. Quale proprietà dell'acqua lo spiega?",
+   "explanation": "L'acqua ha un calore specifico molto grande: assorbe e cede molta energia con piccole variazioni di temperatura, e il mare fa da volano termico.",
+   "choices": [
+    {
+     "text": "il grande calore specifico",
+     "correct": true
+    },
+    {
+     "text": "la piccola conducibilità",
+     "why": "Il mare si rimescola; conta quanta energia serve per scaldarlo."
+    },
+    {
+     "text": "la bassa temperatura di fusione",
+     "why": "Il mare resta liquido durante le escursioni comuni."
+    },
+    {
+     "text": "la trasparenza alla luce",
+     "why": "La trasparenza distribuisce il calore, ma l'effetto principale è la quantità di energia accumulata."
+    },
+    {
+     "text": "la densità minore di quella del ghiaccio",
+     "why": "L'acqua è più densa del ghiaccio, e qui il ghiaccio è assente."
+    }
+   ]
+  },
+  {
+   "id": "ag-p19-misc",
+   "topic": "mescolare masse diverse",
+   "concepts": [
+    "calorimetria e bilancio energetico"
+   ],
+   "difficulty": "media",
+   "seconds": 75,
+   "vars": [
+    {
+     "name": "a",
+     "from": 10,
+     "to": 40
+    },
+    {
+     "name": "k",
+     "from": 2,
+     "to": 6
+    }
+   ],
+   "guards": [],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Si mescolano acqua a \\({{a}}\\ ^\\circ\\mathrm{C}\\) e una massa \\({{k}}\\) volte maggiore di acqua a \\({{a+30}}\\ ^\\circ\\mathrm{C}\\), senza dispersioni. La temperatura finale è:",
+   "explanation": "Il calore ceduto uguaglia quello assorbito: la temperatura finale è la media pesata con le masse, \\({{(a+k*(a+30))/(1+k)|1}}\\ ^\\circ\\mathrm{C}\\), più vicina a quella della massa maggiore.",
+   "choices": [
+    {
+     "text": "più vicina a \\({{a+30}}\\ ^\\circ\\mathrm{C}\\), la temperatura della massa maggiore",
+     "correct": true
+    },
+    {
+     "text": "esattamente a metà, \\({{a+15}}\\ ^\\circ\\mathrm{C}\\)",
+     "why": "La media semplice vale per masse uguali."
+    },
+    {
+     "text": "più vicina a \\({{a}}\\ ^\\circ\\mathrm{C}\\), perché l'acqua fredda raffredda di più",
+     "why": "Conta la massa, maggiore per l'acqua calda."
+    },
+    {
+     "text": "uguale a \\({{2*a+30}}\\ ^\\circ\\mathrm{C}\\)",
+     "why": "Le temperature si mediano, invece di sommarsi."
+    },
+    {
+     "text": "superiore a \\({{a+30}}\\ ^\\circ\\mathrm{C}\\)",
+     "why": "La temperatura finale sta sempre fra le due iniziali."
+    }
+   ]
   }
  ]
 }
