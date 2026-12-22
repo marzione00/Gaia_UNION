@@ -41,7 +41,7 @@ Il drone e i geologi si incontrano quando le due posizioni coincidono: $60\tau -
 
 ## Ore 14.55 {#ore-1455}
 
-Comincia l'eclissi. Il disco scuro della luna morde quello della stella, e la luce si abbassa fino a un crepuscolo grigio. Tariq accende i fari e riduce la velocità a 16 km/h anche nei tratti in cui avrebbe potuto accelerare. Il diagramma non cambia.
+Comincia l'eclissi. Il disco scuro della luna morde quello della stella, e la luce si abbassa fino a un crepuscolo grigio. Tariq accende i fari e mantiene la velocità a 16 km/h anche nei tratti in cui avrebbe potuto accelerare. Il diagramma non cambia.
 
 ## Ore 15.01 {#ore-1501}
 

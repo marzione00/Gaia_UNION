@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.867.813 parole, di cui 426.915 negli esercizi e nelle domande di autovalutazione (15%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.867.844 parole, di cui 426.915 negli esercizi e nelle domande di autovalutazione (15%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -93,7 +93,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 25. Oscillazioni, molecole e quantizzazione | 18 | 16 | 6 | 22.315 | 15% | 66 | 735 |
 | 26. Misure, unità e incertezza | 18 | 16 | 6 | 22.444 | 16% | 55 | 670 |
 | 27. Vettori e sistemi di riferimento | 18 | 16 | 6 | 22.729 | 14% | 56 | 735 |
-| 28. Moto rettilineo uniforme | 18 | 16 | 6 | 22.044 | 13% | 51 | 705 |
+| 28. Moto rettilineo uniforme | 18 | 16 | 6 | 22.075 | 13% | 51 | 705 |
 | 29. Moto uniformemente accelerato | 18 | 16 | 6 | 22.001 | 14% | 53 | 705 |
 | 30. Traiettorie e lanci | 18 | 16 | 6 | 22.000 | 13% | 56 | 705 |
 | 31. Forze e leggi di Newton | 18 | 16 | 6 | 22.291 | 15% | 55 | 700 |
@@ -2598,29 +2598,29 @@ Concetti: grandezze scalari e grandezze vettoriali; modulo, direzione e verso; c
 
 ## 28. Moto rettilineo uniforme
 
-*Su un pianeta freddo, dove il ghiaccio scorre di qualche metro al giorno e meduse leggere galleggiano nel vento, tutto si muove a una propria velocità: la colonia impara a descrivere il moto con una posizione, un orologio e un grafico, prima ancora di chiederne le cause.* Pianeta F-03, area «Misura e moto». Voci: Mirela Popescu, glaciologa, che pianta paline nel ghiaccio e le misura con pazienza ogni mattina; Tariq Haddad, macchinista del trenino della miniera, che pensa per orari e incroci; Noah Brandt, ragazzo della colonia che filma ogni cosa in movimento e poi la mette in tabella; il quaderno delle paline, dove la glaciologa annota posizioni e date.
+*Su un pianeta freddo, dove il ghiaccio scorre di una decina di centimetri al giorno e meduse leggere galleggiano nel vento, tutto si muove a una propria velocità: la colonia impara a descrivere il moto con una posizione, un orologio e un grafico, prima ancora di chiederne le cause.* Pianeta F-03, area «Misura e moto». Voci: Mirela Popescu, glaciologa, che pianta paline nel ghiaccio e le misura con pazienza ogni mattina; Tariq Haddad, macchinista del trenino della miniera, che pensa per orari e incroci; Noah Brandt, ragazzo della colonia che filma ogni cosa in movimento e poi la mette in tabella; il quaderno delle paline, dove la glaciologa annota posizioni e date.
 
 Concetti: posizione e origine sulla retta; legge oraria e traiettoria; spostamento e distanza percorsa sulla retta; velocità media; velocità istantanea; moto rettilineo uniforme; grafico posizione-tempo e pendenza; grafico velocità-tempo e area; incontro e sorpasso di due corpi; diagrammi spazio-tempo e orari; campionamento e differenze finite; rumore e derivata numerica; retta dei minimi quadrati per la legge oraria; unità di velocità e conversioni; moti uniformi del suono e della luce; moto relativo sulla retta; limite e derivata; modelli e dominio di validità.
 
 | N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
 |---:|---|---|---|---:|---:|---:|---|
-| 01 | Dove e quando | Capitolo di campo | Base | 45 | 1658 | 100 | Vicus Isri |
+| 01 | Dove e quando | Capitolo di campo | Base | 45 | 1652 | 100 | Vicus Isri |
 | 02 | Grafici, incontri e orari | Capitolo di campo | Applica | 50 | 1569 | 128 | Fodina Neis |
 | 03 | Dal filmato alla velocità | Capitolo di campo | Approfondisci | 55 | 1518 | 89 | Excubitorium Solten |
 | 04 | Quanto corre il ghiacciaio | Esperimento sul campo | Applica | 40 | 1228 | 136 | Scopuli Sasa |
 | 05 | Il ritardo del geyser | Laboratorio rapido | Base | 30 | 1186 | 102 | Pharus Vadu |
-| 06 | La scala delle velocità | Stima di Fermi | Applica | 30 | 1134 | 163 | Lapis Tonda |
-| 07 | L'area sotto la velocità | Dimostrazione | Approfondisci | 40 | 1313 | 149 | Monolithus Silvel |
-| 08 | La media delle velocità | Errore del colono | Base | 25 | 1063 | 114 | Naufragium Oraten |
+| 06 | La scala delle velocità | Stima di Fermi | Applica | 30 | 1133 | 163 | Lapis Tonda |
+| 07 | L'area sotto la velocità | Dimostrazione | Approfondisci | 40 | 1318 | 149 | Monolithus Silvel |
+| 08 | La media delle velocità | Errore del colono | Base | 25 | 1070 | 114 | Naufragium Oraten |
 | 09 | Fotografare il moto | Storia di una scoperta | Base | 30 | 1119 | 152 | Observatorium Moora |
 | 10 | Biografia del contachilometri | Biografia di uno strumento | Applica | 35 | 1245 | 114 | Terebra Ulpe |
-| 11 | Chi arriva prima | Dialogo | Applica | 30 | 1249 | 105 | Domus vitreae Mora |
+| 11 | Chi arriva prima | Dialogo | Applica | 30 | 1250 | 105 | Domus vitreae Mora |
 | 12 | La migrazione dei saltatori | Lettura di dati | Applica | 35 | 1190 | 121 | Paenitentes Mipe |
 | 13 | Il soccorso al vecchio avamposto | Cronaca della colonia | Applica | 30 | 1095 | 93 | Excubitorium Duver |
 | 14 | Parole del moto | Glossario ragionato | Base | 25 | 1014 | 126 | base delle stazioni |
 | 15 | Un moto ideale | Modello e limiti | Approfondisci | 40 | 1125 | 115 | Crystalli Osal |
-| 16 | Orologi che scorrono | Ponte fra discipline | Applica | 35 | 1209 | 183 | Vena Terza |
-| 17 | Multati dalla velocità media | Scienza e società | Approfondisci | 40 | 1311 | 199 | Statio tempestatum Rato |
+| 16 | Orologi che scorrono | Ponte fra discipline | Applica | 35 | 1210 | 183 | Vena Terza |
+| 17 | Multati dalla velocità media | Scienza e società | Approfondisci | 40 | 1335 | 199 | Statio tempestatum Rato |
 | 18 | Problemi di moto su F-03 | Banca di problemi | Applica | 90 | 818 | 721 | base delle stazioni |
 
 ## 29. Moto uniformemente accelerato

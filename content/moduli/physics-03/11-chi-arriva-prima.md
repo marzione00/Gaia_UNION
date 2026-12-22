@@ -34,7 +34,7 @@ Nelle serre abitate di {{colonia}} fa caldo, e d'inverno ci si rifugia anche chi
 
 **Noah.** Però mi sembra strano. La staffetta va sempre a 10 metri al secondo rispetto alla pista. Come mai all'andata ci mette tre volte più che al ritorno?
 
-**Tariq.** Perché all'andata la testa della carovana scappa davanti a lei, e al ritorno la coda le viene incontro. Rispetto alla pista, all'andata la staffetta percorre $10 \times 120 = 1200$ metri, il doppio della lunghezza della carovana, e al ritorno ne percorre $10 \times 40 = 400$. Nel grafico posizione-tempo la retta della testa e quella della staffetta sono quasi parallele, e si incontrano tardi; al ritorno la retta della staffetta scende mentre quella della coda sale, e si incontrano presto.
+**Tariq.** Perché all'andata la testa della carovana scappa davanti a lei, e al ritorno la coda le viene incontro. Rispetto alla pista, all'andata la staffetta percorre $10 \times 120 = 1200$ metri, il doppio della lunghezza della carovana, e al ritorno ne percorre $10 \times 40 = 400$. Nel grafico posizione-tempo la retta della testa e quella della staffetta formano un angolo piccolo, e si incontrano tardi; al ritorno la retta della staffetta scende mentre quella della coda sale, e si incontrano presto.
 
 **Noah.** Allora la velocità media della staffetta rispetto alla carovana, sull'andata e ritorno, quanto vale?
 

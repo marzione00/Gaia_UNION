@@ -59,7 +59,7 @@ Nel grafico velocità-tempo la media pesata ha un'interpretazione immediata. Il 
 
 Ai ragazzi della scuola Tariq Haddad propone ogni anno un indovinello. Un rover va al deposito, a 18 km, a 18 km/h. A che velocità deve tornare perché la velocità media del viaggio di andata e ritorno sia di 36 km/h? Quasi tutti rispondono 54 km/h, perché la media aritmetica di 18 e 54 è 36. La risposta vera è che nessuna velocità basta. Per una media di 36 km/h su 36 km il viaggio intero deve durare un'ora, e l'andata, da sola, ha già consumato un'ora. Il ritorno dovrebbe durare zero, cioè avvenire a velocità infinita.
 
-Il grafico posizione-tempo mostra l'errore a colpo d'occhio. La velocità media dell'intero viaggio è la pendenza della retta che congiunge il punto di partenza e il punto di arrivo; ogni tratto lento allunga la base del grafico in orizzontale, e nessun tratto veloce, per quanto ripido, può accorciare il tempo già trascorso.
+Il grafico posizione-tempo, con la distanza percorsa sull'asse verticale, mostra l'errore a colpo d'occhio. La velocità media dell'intero viaggio è la pendenza della retta che congiunge il punto di partenza e il punto di arrivo; ogni tratto lento allunga la base del grafico in orizzontale, e nessun tratto veloce, per quanto ripido, può accorciare il tempo già trascorso.
 
 ## Le regole del deposito {#regole}
 

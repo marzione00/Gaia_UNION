@@ -351,5 +351,8 @@
  "matematico": "mathematical",
  "rotta": "course",
  "suolo": "ground",
- "apparente": "apparent"
+ "apparente": "apparent",
+ "drone": "drone",
+ "geologi": "geologists",
+ "m/giorno": "m/day"
 }
