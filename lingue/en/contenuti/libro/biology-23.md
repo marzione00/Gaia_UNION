@@ -278,7 +278,7 @@ $p=1.013\cdot\mathrm e^{-5/8.4}$ bar, that is, about $1.013\cdot0.55\approx0.56$
 ::: esercizio Opaque layers [base]
 What fraction of a radiation passes through layers with optical depth $0.5$, $1$ and $2$?
 >>> soluzione
-$\mathrm e^{-0.5}\approx0.61$, $\mathrm e^{-1}\approx0.37$ and $\mathrm e^{-2}\approx0.14$: il $61\%$, il $37\%$ and il $14\%$.
+$\mathrm e^{-0.5}\approx0.61$, $\mathrm e^{-1}\approx0.37$ and $\mathrm e^{-2}\approx0.14$: $61\%$, $37\%$ and $14\%$.
 :::
 
 ::: esercizio The grey Earth [base]
