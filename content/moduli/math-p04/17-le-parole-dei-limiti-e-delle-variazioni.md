@@ -41,7 +41,7 @@ L'ordine è quello in cui i termini compaiono nei capitoli. Il primo gruppo racc
 
 **Derivata.** Il limite dei rapporti incrementali, la velocità istantanea di variazione: per la piastra della stazione Lomar, $-0{,}3$ gradi al minuto all'inizio dell'eclissi. È la parte lineare della variazione, e la tangente è la migliore retta vicino al punto di contatto.
 
-**Regola della catena.** La derivata di una funzione composta è il prodotto delle derivate: $(f\circ g)'=f'(g)\cdot g'$. Dimenticare il fattore interno, come nel quaderno dell'Excubitorium Elli, dimezzava il risultato.
+**Regola della catena.** La derivata di una funzione composta è il prodotto delle derivate: $(f\circ g)'=f'(g)\cdot g'$. Dimenticare il fattore interno, come nel quaderno dell'Excubitorium Elli, dava nell'istante controllato metà del valore giusto.
 
 ## Stime e approssimazioni {#stime}
 

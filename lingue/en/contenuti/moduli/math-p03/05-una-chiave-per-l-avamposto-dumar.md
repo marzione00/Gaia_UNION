@@ -43,7 +43,7 @@ Dalila carries out the second road, which works with two smaller remainders. Mod
 $$34\cdot9+154\cdot8=1538\equiv42 \pmod{187}.$$
 The two roads coincide. Remigio explains that with large moduli the second is much faster, because it works with numbers of half the length, and that the comparison between the two is a valuable check: a disagreement would signal an error of calculation or a badly built key.
 
-## Fifth stage: the outpost’s answer {#risposta}
+## Fifth stage: the colony’s answer {#risposta}
 
 Dalila asks how the colony would answer the outpost. Remigio explains that two keys are needed: whoever wants to receive encrypted messages builds their own and publishes its public part. The class prepares the outpost’s key with $p=7$ and $q=13$: $n=91$, $\varphi(91)=6\cdot12=72$, $e=5$, which is coprime with 72, and $d=29$, because $5\cdot29=145=2\cdot72+1$. The colony encrypts block 10 for the outpost: $10^2=100\equiv9$, $10^4\equiv81$, and $10^5\equiv81\cdot10=810\equiv82 \pmod{91}$. Dalila decrypts with exponent 29 and the chain of squares, and finds 10 again. Each of the two parties keeps only its own private exponent, and neither of the two ever has to be transmitted.
 

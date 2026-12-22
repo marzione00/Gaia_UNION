@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.867.759 parole, di cui 426.898 negli esercizi e nelle domande di autovalutazione (15%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.867.775 parole, di cui 426.908 negli esercizi e nelle domande di autovalutazione (15%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -82,7 +82,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 14. Ragionamento, conteggio e infinito | 18 | 16 | 6 | 22.173 | 12% | 65 | 710 |
 | 15. Vettori, matrici, dati e vincoli | 18 | 16 | 6 | 22.182 | 13% | 65 | 710 |
 | 16. Complessi, aritmetica e polinomi | 18 | 16 | 6 | 22.177 | 13% | 68 | 785 |
-| 17. Limiti, variazione e accumulazione | 18 | 16 | 6 | 22.176 | 13% | 73 | 785 |
+| 17. Limiti, variazione e accumulazione | 18 | 16 | 6 | 22.192 | 13% | 73 | 785 |
 | 18. Radici, campi e nuovi sistemi numerici | 18 | 16 | 6 | 22.746 | 14% | 69 | 785 |
 | 19. Geometrie, trasformazioni e simmetrie | 18 | 16 | 6 | 22.149 | 14% | 69 | 785 |
 | 20. Probabilità, informazione e fenomeni collettivi | 18 | 16 | 6 | 22.154 | 15% | 68 | 790 |
@@ -2301,7 +2301,7 @@ Concetti: congruenze e classi di resti; operazioni modulo n; algoritmo di Euclid
 
 ## 17. Limiti, variazione e accumulazione
 
-*In una città adattata su un pianeta caldo e vulcanico, con un'aria poco più densa di quella terrestre, laghi di lava, geyser e aurore, attorno a una stella arancione vicinissima che dà un anno di poche settimane, la colonia impara a controllare un'approssimazione con una precisione fissata in anticipo, a leggere la variazione istantanea come derivata e a ricostruire una grandezza accumulata con l'integrale e con le equazioni differenziali.* Pianeta ECHO-17, area «Funzioni e variazione». Voci: Gilberta Mazzocchi, insegnante della scuola, che davanti a ogni approssimazione chiede quale errore si stia promettendo; Tarcisio Pignatelli, tecnico che cura i processori atmosferici, i serbatoi e gli impianti di raffreddamento della città; Olimpia Sbaraglia, vulcanologa dell'avamposto che studia i coni vulcanici e il lago di lava; Venanzio Ruggerini, responsabile della miniera che estrae minerale ricco di zolfo; Ninfa Bellagamba, studentessa che a ogni formula chiede che cosa succede quando una grandezza diventa molto piccola o molto grande.
+*In una città adattata su un pianeta caldo e vulcanico, con una pressione dell'aria poco superiore a quella terrestre, laghi di lava, geyser e aurore, attorno a una stella arancione vicinissima che dà un anno di poche settimane, la colonia impara a controllare un'approssimazione con una precisione fissata in anticipo, a leggere la variazione istantanea come derivata e a ricostruire una grandezza accumulata con l'integrale e con le equazioni differenziali.* Pianeta ECHO-17, area «Funzioni e variazione». Voci: Gilberta Mazzocchi, insegnante della scuola, che davanti a ogni approssimazione chiede quale errore si stia promettendo; Tarcisio Pignatelli, tecnico che cura i processori atmosferici, i serbatoi e gli impianti di raffreddamento della città; Olimpia Sbaraglia, vulcanologa dell'avamposto che studia i coni vulcanici e il lago di lava; Venanzio Ruggerini, responsabile della miniera che estrae minerale ricco di zolfo; Ninfa Bellagamba, studentessa che a ogni formula chiede che cosa succede quando una grandezza diventa molto piccola o molto grande.
 
 Concetti: convergenza e tolleranza; limite di una funzione; completezza dei reali; continuità e teorema dei valori intermedi; massimi e minimi su un intervallo chiuso; derivata come approssimazione lineare; regole di derivazione e regola della catena; teorema del valor medio e stime; derivata seconda e convessità; formula di Taylor e ordine dell'errore; esponenziale e legge di composizione; somme di Riemann e integrale; teorema fondamentale del calcolo; sostituzione e integrazione per parti; equazioni differenziali del primo ordine; equazioni separabili, esistenza e unicità; oscillazioni ed equazioni del secondo ordine; derivate parziali e gradiente.
 
@@ -2315,15 +2315,15 @@ Concetti: convergenza e tolleranza; limite di una funzione; completezza dei real
 | 06 | La corsa delle Arenae Saza | Stima di Fermi | Applica | 40 | 1219 | 161 | Arenae Saza |
 | 07 | Tre prove davanti al Monolithus Quada | Dimostrazione | Approfondisci | 45 | 1115 | 115 | Monolithus Quada |
 | 08 | I quaderni dell'Excubitorium Elli | Errore del colono | Base | 35 | 1057 | 132 | Excubitorium Elli |
-| 09 | Da Archimede a Riemann | Storia di una scoperta | Base | 35 | 1103 | 151 | Castrum primae expeditionis |
+| 09 | Da Archimede a Riemann | Storia di una scoperta | Base | 35 | 1113 | 161 | Castrum primae expeditionis |
 | 10 | L'accelerometro del rover della Fodina Lose | Biografia di uno strumento | Applica | 40 | 1182 | 154 | Fodina Lose |
 | 11 | Il paracadute della Bolis Loel | Dialogo | Approfondisci | 35 | 1141 | 132 | Bolis Loel |
 | 12 | La curva di luce dell'Observatorium Marmar | Lettura di dati | Applica | 45 | 1293 | 151 | Observatorium Marmar |
 | 13 | Il serbatoio della Fodina Marora | Caso della colonia | Approfondisci | 45 | 1304 | 161 | Fodina Marora |
 | 14 | Sei limiti fra gli Obelisci Ulter | Modello e limiti | Approfondisci | 40 | 1198 | 158 | Obelisci Ulter |
 | 15 | Il sismometro accanto al Saxum Velsil | Ponte fra discipline | Applica | 40 | 1220 | 114 | Saxum Velsil |
-| 16 | L'acqua delle Domus vitreae Casol | Scienza e società | Base | 35 | 1240 | 170 | Domus vitreae Casol |
-| 17 | Le parole dei limiti e delle variazioni | Glossario ragionato | Base | 25 | 1365 | 141 | base delle stazioni |
+| 16 | L'acqua delle Domus vitreae Casol | Scienza e società | Base | 35 | 1241 | 170 | Domus vitreae Casol |
+| 17 | Le parole dei limiti e delle variazioni | Glossario ragionato | Base | 25 | 1370 | 141 | base delle stazioni |
 | 18 | Problemi | Banca di problemi | Applica | 90 | 715 | 502 | base delle stazioni |
 
 ## 18. Radici, campi e nuovi sistemi numerici

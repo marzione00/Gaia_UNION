@@ -37,7 +37,7 @@ Gilberta fa notare che l'equazione ha guidato la decisione in ogni passo: ha dat
 
 ## La decisione {#decisione}
 
-Il consiglio adotta lo svuotamento in due fasi. Il cambio di valvola avverrà quando il sensore di livello segnerà 1,2 m, con un piccolo margine rispetto al valore calcolato, e la pompa resterà pronta come riserva. Tarcisio aggiunge un controllo: ogni mezz'ora si confronterà il livello misurato con quello previsto, e una discrepanza segnalerà un intasamento della valvola o una perdita.
+Il consiglio adotta lo svuotamento in due fasi. Il cambio di valvola avverrà quando il sensore di livello segnerà 1,1 m, con un piccolo margine rispetto al valore calcolato, e la pompa resterà pronta come riserva. Tarcisio aggiunge un controllo: ogni mezz'ora si confronterà il livello misurato con quello previsto, e una discrepanza segnalerà un intasamento della valvola o una perdita.
 
 Ninfa propone di usare la prima ora di svuotamento per controllare il modello. Se la legge di Torricelli vale, la radice quadrata del livello deve scendere in modo lineare: con la valvola piccola, partendo da $\sqrt4=2$, dopo un'ora dovrebbe valere circa $2-0{,}33=1{,}67$, cioè un livello di circa 2,8 m. Se il livello misurato fosse più alto, la valvola sarebbe in parte intasata, o il coefficiente di efflusso più piccolo del previsto; se fosse più basso, il serbatoio perderebbe anche da qualche altra parte. Gilberta osserva che trasformare i dati, qui con una radice quadrata, come per il campione di basalto con un logaritmo, rende evidente se un modello regge: una retta si riconosce a occhio, una curva molto meno.
 

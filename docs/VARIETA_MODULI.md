@@ -6,11 +6,11 @@ Il programma dei moduli chiede venti moduli per pianeta scritti per quel pianeta
 
 ## Quanto è grande il programma
 
-I 125 pianeti con moduli portano 2365 moduli e 2.867.759 parole, di cui 426.898 nell'autovalutazione (15%), con 8539 esercizi e domande di controllo, 19.004 sezioni e 102.890 minuti di lavoro dichiarati. Le 30 aree della galassia hanno tutte almeno un pianeta con moduli.
+I 125 pianeti con moduli portano 2365 moduli e 2.867.775 parole, di cui 426.908 nell'autovalutazione (15%), con 8539 esercizi e domande di controllo, 19.004 sezioni e 102.890 minuti di lavoro dichiarati. Le 30 aree della galassia hanno tutte almeno un pianeta con moduli.
 
 | Disciplina | Pianeti | Moduli | Parole | Autovalutazione | Esercizi | Concetti distinti |
 |---|---:|---:|---:|---:|---:|---:|
-| Matematica | 25 | 450 | 559.209 | 14% | 1702 | 466 |
+| Matematica | 25 | 450 | 559.225 | 14% | 1702 | 466 |
 | Fisica | 40 | 720 | 895.049 | 14% | 2658 | 597 |
 | Chimica | 25 | 497 | 570.572 | 15% | 1639 | 437 |
 | Biologia | 35 | 698 | 842.929 | 17% | 2540 | 711 |
@@ -60,7 +60,7 @@ Parole del modulo più corto e del più lungo nell'ultima colonna.
 | 14. Ragionamento, conteggio e infinito | Matematica | 18 | 16 | 22.173 | 12% | 65 | 19 | 17 | 866 / 1639 |
 | 15. Vettori, matrici, dati e vincoli | Matematica | 18 | 16 | 22.182 | 13% | 65 | 19 | 17 | 711 / 1544 |
 | 16. Complessi, aritmetica e polinomi | Matematica | 18 | 16 | 22.177 | 13% | 68 | 20 | 17 | 903 / 1629 |
-| 17. Limiti, variazione e accumulazione | Matematica | 18 | 16 | 22.176 | 13% | 73 | 18 | 17 | 715 / 1591 |
+| 17. Limiti, variazione e accumulazione | Matematica | 18 | 16 | 22.192 | 13% | 73 | 18 | 17 | 715 / 1591 |
 | 18. Radici, campi e nuovi sistemi numerici | Matematica | 18 | 16 | 22.746 | 14% | 69 | 18 | 17 | 1014 / 1637 |
 | 19. Geometrie, trasformazioni e simmetrie | Matematica | 18 | 16 | 22.149 | 14% | 69 | 18 | 17 | 995 / 1572 |
 | 20. Probabilità, informazione e fenomeni collettivi | Matematica | 18 | 16 | 22.154 | 15% | 68 | 18 | 17 | 1064 / 1677 |

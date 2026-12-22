@@ -58,7 +58,7 @@ La frazione mancante è $4^{-(n+1)}$, se si contano $n+1$ generazioni a partire 
 :::
 
 ::: esercizio Sezioni uguali [medio]
-Un cilindro di raggio 1 e altezza 1 e una pila di monete di raggio 1, spostate di lato l'una rispetto all'altra, hanno lo stesso volume? Quale principio lo garantisce?
+Un cilindro di raggio 1 e altezza 1 e una pila di monete di raggio 1, alta anch'essa 1 in tutto e con le monete spostate di lato l'una rispetto all'altra, hanno lo stesso volume? Quale principio lo garantisce?
 >>> soluzione
 Sì: a ogni altezza le sezioni sono cerchi di raggio 1, con la stessa area. Il principio di Cavalieri garantisce che i volumi coincidono, pari a $\pi$.
 :::

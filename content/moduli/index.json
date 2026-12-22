@@ -52335,15 +52335,15 @@
    "colonia": "Appulsus Marelver",
    "villaggio": "",
    "carta": {
-    "angolo": "In una città adattata su un pianeta caldo e vulcanico, con un'aria poco più densa di quella terrestre, laghi di lava, geyser e aurore, attorno a una stella arancione vicinissima che dà un anno di poche settimane, la colonia impara a controllare un'approssimazione con una precisione fissata in anticipo, a leggere la variazione istantanea come derivata e a ricostruire una grandezza accumulata con l'integrale e con le equazioni differenziali.",
+    "angolo": "In una città adattata su un pianeta caldo e vulcanico, con una pressione dell'aria poco superiore a quella terrestre, laghi di lava, geyser e aurore, attorno a una stella arancione vicinissima che dà un anno di poche settimane, la colonia impara a controllare un'approssimazione con una precisione fissata in anticipo, a leggere la variazione istantanea come derivata e a ricostruire una grandezza accumulata con l'integrale e con le equazioni differenziali.",
     "filo": [
      "La colonia Appulsus Marelver è una città adattata: blocchi d'acciaio su piloni e a gradoni, processori atmosferici, serbatoi sferici e serre industriali, su un pianeta più piccolo della Terra e segnato dai vulcani. L'aria al suolo ha una pressione di 1,19 bar e una temperatura media di 86 gradi, alzata dall'effetto serra, e chi esce dai blocchi porta una maschera. Al suolo la gravità è 0,79 volte quella della Terra. Una stella arancione, più piccola e più fredda del Sole, è così vicina, appena 0,24 unità astronomiche, che il pianeta ne riceve più di sei volte l'energia che la Terra riceve dal Sole, e un anno dura soltanto 47 giorni terrestri; un giorno dura 20,4 ore. Una luna eclissa a volte la stella, le aurore attraversano il cielo notturno, e nei campi di geyser i getti d'acqua bollente si alzano a intervalli irregolari. Fra le colate di lava crescono specie che esistono soltanto su questo pianeta.",
      "I moduli di questo pianeta insegnano a controllare le approssimazioni: la convergenza di una successione con una tolleranza fissata in anticipo, il limite di una funzione, la completezza dei reali, la continuità e il teorema dei valori intermedi con il metodo di bisezione, i massimi e i minimi su un intervallo chiuso; la derivata come parte lineare della variazione, le regole di derivazione e la regola della catena, il teorema del valor medio che trasforma una pendenza in una stima, la derivata seconda e la formula di Taylor con l'ordine dell'errore; l'esponenziale ricostruito dalla legge di composizione del tempo, le somme di Riemann e l'integrale, il teorema fondamentale del calcolo, la sostituzione e l'integrazione per parti; le equazioni differenziali del primo ordine, le equazioni separabili con i loro limiti di esistenza e di unicità, le oscillazioni descritte da equazioni del secondo ordine e le derivate parziali di una grandezza che dipende da più variabili.",
      "Alcuni moduli raccontano come le aree, le tangenti e i limiti entrarono nella matematica, da Archimede a Riemann, e come un accelerometro ricostruisce la posizione di un rover integrando due volte; altri discutono gli errori più frequenti, le terrazze di travertino che spiegano le somme di Riemann, un campione di lava che si raffredda in laboratorio, la velocità delle dune a mezzaluna, la discesa col paracadute di una sonda, la curva di luce di un'eclissi, un serbatoio che si svuota, ciò che il calcolo non garantisce, il sismometro accanto a un masso in bilico e la riserva d'acqua di una serra. In fondo al percorso si trovano un glossario di trenta voci e quindici problemi distribuiti su tre livelli di difficoltà."
     ]
    },
-   "parole": 22176,
-   "autovalutazione": 2796,
+   "parole": 22192,
+   "autovalutazione": 2806,
    "moduli": [
     {
      "id": "m01",
@@ -52610,8 +52610,8 @@
      "tipo": "scoperta",
      "livello": "base",
      "minuti": 35,
-     "parole": 1103,
-     "autovalutazione": 151,
+     "parole": 1113,
+     "autovalutazione": 161,
      "esercizi": 4,
      "sezioni": [
       "campo",
@@ -52832,7 +52832,7 @@
      "tipo": "societa",
      "livello": "base",
      "minuti": 35,
-     "parole": 1240,
+     "parole": 1241,
      "autovalutazione": 170,
      "esercizi": 3,
      "sezioni": [
@@ -52863,7 +52863,7 @@
      "tipo": "glossario",
      "livello": "base",
      "minuti": 25,
-     "parole": 1365,
+     "parole": 1370,
      "autovalutazione": 141,
      "esercizi": 2,
      "sezioni": [

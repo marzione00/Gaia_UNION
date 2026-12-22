@@ -311,5 +311,8 @@
  "sfera": "sphere",
  "peso": "weight",
  "sezione": "cross-section",
- "intero": "integer"
+ "intero": "integer",
+ "tale che, per ogni": "such that, for every",
+ "esiste": "there is",
+ "fra": "between"
 }
