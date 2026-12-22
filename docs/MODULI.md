@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.867.698 parole, di cui 426.896 negli esercizi e nelle domande di autovalutazione (15%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.867.705 parole, di cui 426.896 negli esercizi e nelle domande di autovalutazione (15%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -70,7 +70,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 13. Esistenza, unicità e approssimazione | 18 | 16 | 6 | 22.131 | 13% | 66 | 705 |
 | 1. Linguaggio e ragionamento matematico | 18 | 16 | 6 | 22.148 | 15% | 59 | 660 |
 | 2. Algebra | 18 | 16 | 6 | 22.151 | 15% | 62 | 665 |
-| 3. Radicali | 18 | 16 | 6 | 22.158 | 17% | 65 | 660 |
+| 3. Radicali | 18 | 16 | 6 | 22.165 | 17% | 65 | 660 |
 | 4. Equazioni e sistemi | 18 | 16 | 6 | 22.154 | 15% | 65 | 675 |
 | 5. Disequazioni | 18 | 16 | 6 | 22.149 | 14% | 65 | 670 |
 | 6. Esponenziali e logaritmi | 18 | 16 | 6 | 22.190 | 14% | 58 | 640 |
@@ -1990,7 +1990,7 @@ Concetti: radice quadrata e radice n-esima; indice pari e indice dispari; domini
 | 05 | Il metodo di Erone | Laboratorio rapido | Applica | 30 | 1042 | 178 | Statio tempestatum Marsol |
 | 06 | Quanto lontano dalla cima | Stima di Fermi | Applica | 30 | 1152 | 224 | Monolithus Mifen |
 | 07 | Tre prove in miniera | Dimostrazione | Approfondisci | 40 | 1257 | 184 | Fodina Cari |
-| 08 | Il quaderno delle Domus vitreae Tense | Errore del colono | Base | 25 | 1080 | 127 | Domus vitreae Tense |
+| 08 | Il quaderno delle Domus vitreae Tense | Errore del colono | Base | 25 | 1087 | 127 | Domus vitreae Tense |
 | 09 | La diagonale senza misura comune | Storia di una scoperta | Base | 25 | 1259 | 193 | Castrum primae expeditionis |
 | 10 | Il compasso di proporzione | Biografia di uno strumento | Applica | 30 | 1221 | 234 | Pharus Tone |
 | 11 | Esponenti accanto al relitto | Dialogo | Approfondisci | 30 | 1155 | 184 | Naufragium Vaora |

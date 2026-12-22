@@ -1,7 +1,7 @@
 ---
 id: m08
 titolo: Il quaderno delle Domus vitreae Tense
-sottotitolo: Fra i telai rotti di una serra abbandonata, il quaderno di calcolo di un tecnico dell'irrigazione mostra sei errori frequenti con i radicali, ciascuno con la sua causa e il controllo che l'avrebbe scoperto
+sottotitolo: Fra i telai rotti di una serra abbandonata, il quaderno di calcolo di un tecnico dell'irrigazione mostra sette errori frequenti con i radicali, ciascuno con la sua causa e il controllo che l'avrebbe scoperto
 tipo: errore
 livello: base
 minuti: 25
@@ -56,7 +56,7 @@ Bergonzi se n'era accorto e aveva aggiunto in margine la condizione $x\ge4$. L'e
 
 ## Da dove vengono gli errori {#origine}
 
-Elena raggruppa i sei errori in tre famiglie. Il primo, il terzo e il quinto applicano una regola fuori dal suo campo: la radice di una somma trattata come quella di un prodotto, un quadrato trattato come una proporzione, la proprietà del prodotto usata con fattori negativi. Il secondo e il quarto dimenticano che la radice principale è positiva o nulla, e che l'elevamento al quadrato perde l'informazione sul segno. Il sesto confonde due espressioni simili nella scrittura.
+Elena raggruppa i sette errori in tre famiglie. Il primo, il terzo, il quinto e il settimo applicano una regola fuori dal suo campo: la radice di una somma trattata come quella di un prodotto, un quadrato trattato come una proporzione, la proprietà del prodotto usata con fattori negativi o senza il suo dominio. Il secondo e il quarto dimenticano che la radice principale è positiva o nulla, e che l'elevamento al quadrato perde l'informazione sul segno. Il sesto confonde due espressioni simili nella scrittura.
 
 ## Che cosa resta {#bilancio}
 
