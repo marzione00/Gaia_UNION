@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.867.861 parole, di cui 426.915 negli esercizi e nelle domande di autovalutazione (15%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.867.875 parole, di cui 426.914 negli esercizi e nelle domande di autovalutazione (15%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -95,7 +95,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 27. Vettori e sistemi di riferimento | 18 | 16 | 6 | 22.729 | 14% | 56 | 735 |
 | 28. Moto rettilineo uniforme | 18 | 16 | 6 | 22.075 | 13% | 51 | 705 |
 | 29. Moto uniformemente accelerato | 18 | 16 | 6 | 22.018 | 14% | 53 | 705 |
-| 30. Traiettorie e lanci | 18 | 16 | 6 | 22.000 | 13% | 56 | 705 |
+| 30. Traiettorie e lanci | 18 | 16 | 6 | 22.014 | 13% | 56 | 705 |
 | 31. Forze e leggi di Newton | 18 | 16 | 6 | 22.291 | 15% | 55 | 700 |
 | 32. Attrito e vincoli | 18 | 16 | 6 | 22.196 | 14% | 53 | 745 |
 | 33. Lavoro ed energia | 18 | 16 | 6 | 22.213 | 14% | 56 | 745 |
@@ -2661,20 +2661,20 @@ Concetti: composizione di moti; indipendenza dei moti orizzontale e verticale; l
 | 01 | Due moti insieme | Capitolo di campo | Base | 45 | 1520 | 114 | Colonia Casene |
 | 02 | Lanciare una sagola | Capitolo di campo | Applica | 50 | 1514 | 90 | Pharus Toora |
 | 03 | Girare in tondo | Capitolo di campo | Approfondisci | 55 | 1631 | 166 | Observatorium Tenmo |
-| 04 | Il getto della sorgente | Esperimento sul campo | Applica | 40 | 1145 | 95 | Scaturigo Corter |
+| 04 | Il getto della sorgente | Esperimento sul campo | Applica | 40 | 1142 | 95 | Scaturigo Corter |
 | 05 | Due monete dal tavolo | Laboratorio rapido | Base | 25 | 1060 | 154 | Cippus Zaler |
 | 06 | Lanciare su altri mondi | Stima di Fermi | Applica | 30 | 1128 | 93 | Obelisci Saler |
-| 07 | La parabola di sicurezza | Dimostrazione | Approfondisci | 40 | 1155 | 191 | Arcus Corda |
-| 08 | Il pacco che cadde lontano | Errore del colono | Base | 25 | 1191 | 122 | Naufragium Elel |
+| 07 | La parabola di sicurezza | Dimostrazione | Approfondisci | 40 | 1153 | 189 | Arcus Corda |
+| 08 | Il pacco che cadde lontano | Errore del colono | Base | 25 | 1186 | 122 | Naufragium Elel |
 | 09 | Da Tartaglia a Galileo | Storia di una scoperta | Base | 30 | 1185 | 164 | Castrum primae expeditionis |
 | 10 | Biografia della centrifuga | Biografia di uno strumento | Applica | 35 | 1272 | 121 | Terebra Pevel |
-| 11 | La pioggia vista dal rover | Dialogo | Applica | 30 | 1223 | 117 | Excubitorium Loora |
-| 12 | Gli irrigatori delle serre | Lettura di dati | Applica | 35 | 1178 | 155 | Domus vitreae Ismo |
-| 13 | La curva del masso | Caso della colonia | Applica | 35 | 1293 | 174 | Saxum Corter |
-| 14 | Le traiettorie vere | Modello e limiti | Approfondisci | 40 | 1441 | 211 | Crystalli Silcor |
-| 15 | Parole delle traiettorie | Glossario ragionato | Base | 25 | 891 | 162 | base delle stazioni |
+| 11 | La pioggia vista dal rover | Dialogo | Applica | 30 | 1230 | 117 | Excubitorium Loora |
+| 12 | Gli irrigatori delle serre | Lettura di dati | Applica | 35 | 1179 | 155 | Domus vitreae Ismo |
+| 13 | La curva del masso | Caso della colonia | Applica | 35 | 1295 | 174 | Saxum Corter |
+| 14 | Le traiettorie vere | Modello e limiti | Approfondisci | 40 | 1448 | 212 | Crystalli Silcor |
+| 15 | Parole delle traiettorie | Glossario ragionato | Base | 25 | 890 | 162 | base delle stazioni |
 | 16 | Lanci nel mondo vivente | Ponte fra discipline | Applica | 35 | 1277 | 98 | Silva lapidea Noral |
-| 17 | Record su un altro mondo | Scienza e società | Approfondisci | 40 | 1273 | 126 | Castrum Tisha |
+| 17 | Record su un altro mondo | Scienza e società | Approfondisci | 40 | 1281 | 126 | Castrum Tisha |
 | 18 | Problemi di traiettorie su F-05 | Banca di problemi | Applica | 90 | 623 | 555 | base delle stazioni |
 
 ## 31. Forze e leggi di Newton

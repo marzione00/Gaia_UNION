@@ -15,7 +15,7 @@ c-dw: 12*tw
 ---
 ## La cassa sugli scogli {#scogli}
 
-Su una scogliera bassa a nord della colonia, accanto al relitto di una vecchia chiatta incagliata, è rimasta per mesi una cassa di plastica gialla, spaccata, con dentro quel che restava di un carico di batterie. Era destinata a una squadra di geologi accampata sulla spiaggia, una cinquantina di metri più indietro. L'aveva sganciata un drone da carico, con un pilota esperto ai comandi, e l'errore che la mandò sugli scogli è uno dei più istruttivi del registro dei soccorsi.
+Su una scogliera bassa a nord della colonia, accanto al relitto di una vecchia chiatta incagliata, è rimasta per mesi una cassa di plastica gialla, spaccata, con dentro quel che restava di un carico di batterie. Era destinata a una squadra di geologi accampata sulla spiaggia, una quarantina di metri più indietro. L'aveva sganciata un drone da carico, con un pilota esperto ai comandi, e l'errore che la mandò sugli scogli è uno dei più istruttivi del registro dei soccorsi.
 
 ## Che cosa fece il pilota {#pilota}
 
@@ -39,7 +39,7 @@ C'è un dettaglio che il pilota avrebbe potuto notare. Nella registrazione della
 
 ## Il punto giusto di sgancio {#giusto}
 
-Per far cadere il pacco sul bersaglio, bisogna sganciarlo quando il drone si trova ancora {{dx|0}} metri prima del bersaglio, nella direzione di provenienza. In quel momento il bersaglio si trova più avanti, invece che sotto il drone: guardato dal drone, si trova in una direzione inclinata in avanti di un angolo $\alpha$ sotto l'orizzontale, con $\tan\alpha = 40/{{dx|0}}$, cioè di circa 47 gradi. I sistemi di sgancio dei droni della colonia, dopo l'incidente, calcolano automaticamente questo punto dalla quota e dalla velocità del drone, e mostrano al pilota un cerchio sull'immagine della telecamera: lo sgancio va azionato quando il bersaglio entra nel cerchio.
+Per far cadere il pacco sul bersaglio, bisogna sganciarlo quando il drone si trova ancora {{dx|0}} metri prima del bersaglio. In quel momento il bersaglio si trova più avanti, invece che sotto il drone: guardato dal drone, si trova in una direzione inclinata in avanti di un angolo $\alpha$ sotto l'orizzontale, con $\tan\alpha = 40/{{dx|0}}$, cioè di circa 47 gradi. I sistemi di sgancio dei droni della colonia, dopo l'incidente, calcolano automaticamente questo punto dalla quota e dalla velocità del drone, e mostrano al pilota un cerchio sull'immagine della telecamera: lo sgancio va azionato quando il bersaglio entra nel cerchio.
 
 Un pilota che non abbia questo aiuto può ridurre l'errore in due modi. Volando più basso, il tempo di caduta si accorcia, e con esso lo spostamento in avanti: a 20 metri di quota, alla stessa velocità, il pacco avanzerebbe di circa {{dw|0}} metri. Volando più piano, lo spostamento cala in proporzione alla velocità. Il modo più semplice di tutti è fermare il drone in volo stazionario sopra il bersaglio prima di sganciare: con velocità orizzontale nulla, il pacco cade davvero in verticale.
 
@@ -51,7 +51,7 @@ C'è un ultimo elemento, che il calcolo semplice trascura. Il pacco cade nell'ar
 
 Per i carichi fragili, la colonia usa pacchi con un piccolo paracadute, che si apre subito dopo lo sgancio. Il paracadute cambia completamente il problema. Il pacco, invece di cadere in un arco di parabola, perde rapidamente sia la velocità orizzontale ricevuta dal drone sia la velocità verticale acquistata nei primi istanti, e scende quasi alla sua velocità limite, qualche metro al secondo. Il suo moto orizzontale, dopo i primi secondi, segue quello dell'aria: con aria ferma il pacco scende quasi in verticale, con il vento viene trasportato come una medusa.
 
-Lo sgancio di un pacco con il paracadute richiede quindi un calcolo diverso: lo spostamento in avanti dovuto alla velocità del drone si riduce a pochi metri, perché il paracadute frena il pacco in un tempo breve, mentre diventa importante la deriva dovuta al vento durante la lunga discesa. Da 40 metri, con una velocità di discesa di quattro metri al secondo, il pacco resta in aria una decina di secondi, e un vento di tre metri al secondo lo sposta di circa trenta metri. Il pilota deve sganciare sopravvento, a monte del bersaglio. Il sistema di bordo dei droni usa per questo il vento misurato dalla stazione meteorologica, e lo combina con un modello della discesa del pacco ricavato dalle prove.
+Lo sgancio di un pacco con il paracadute richiede quindi un calcolo diverso: lo spostamento in avanti dovuto alla velocità del drone si riduce a pochi metri, perché il paracadute frena il pacco in un tempo breve, mentre diventa importante la deriva dovuta al vento durante la lunga discesa. Da 40 metri, con una velocità di discesa di quattro metri al secondo, il pacco resta in aria una decina di secondi, e un vento di tre metri al secondo lo sposta di circa trenta metri. Il pilota deve sganciare sopravvento rispetto al bersaglio. Il sistema di bordo dei droni usa per questo il vento misurato dalla stazione meteorologica, e lo combina con un modello della discesa del pacco ricavato dalle prove.
 
 ## Le regole dello sgancio {#regole}
 

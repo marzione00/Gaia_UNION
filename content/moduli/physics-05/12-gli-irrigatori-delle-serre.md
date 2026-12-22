@@ -40,7 +40,7 @@ La terza osservazione riguarda l'angolo migliore. La gittata misurata più lunga
 
 ## La causa {#causa}
 
-Le tre osservazioni hanno una spiegazione comune: la resistenza dell'aria, che sottrae velocità al getto durante il volo. L'effetto cresce con la durata del volo, perché l'aria agisce tanto più a lungo quanto più il getto resta sospeso. Nella formula ideale il tempo di volo vale $2v_0\sin\theta/g$, e cresce con l'angolo: un getto a 75 gradi resta in aria circa tre volte e mezzo più a lungo di uno a 15 gradi. È proprio l'ordine in cui il rapporto fra misura e teoria peggiora.
+Le tre osservazioni hanno una spiegazione comune: la resistenza dell'aria, che sottrae velocità al getto durante il volo. L'effetto cresce con la durata del volo, perché l'aria agisce tanto più a lungo quanto più il getto resta sospeso. Nella formula ideale il tempo di volo vale $2v_0\sin\theta/g$, e cresce con l'angolo: un getto a 75 gradi resta in aria più di tre volte e mezzo più a lungo di uno a 15 gradi. È proprio l'ordine in cui il rapporto fra misura e teoria peggiora.
 
 L'aria spiega anche la rottura della simmetria. Due getti gemelli hanno la stessa gittata ideale, ma quello più alto vola più a lungo e perde più velocità; arriva quindi meno lontano. E sposta l'angolo ottimale verso il basso: conviene rinunciare a un poco della gittata ideale, che a 40 gradi è appena inferiore a quella a 45, per guadagnare un volo più breve e meno frenato.
 
@@ -48,7 +48,7 @@ Matteo osserva un dettaglio che conferma la spiegazione. I getti ad angolo alto,
 
 ## Dalla prova alla scelta {#scelta}
 
-Per le aiuole più grandi, larghe quattordici metri, Matteo vuole due file di ugelli, una per lato, con getti che arrivino al centro dell'aiuola, a sette metri. Con 8,0 m/s, la tabella dice che soltanto gli angoli fra 40 e 45 gradi arrivano quasi a sette metri, con poco margine. Matteo sceglie di montare gli ugelli a 40 gradi e di aumentare un poco la pressione della pompa, in modo che la velocità di uscita salga a circa 8,3 m/s: con la gittata proporzionale al quadrato della velocità, il getto guadagna quasi l'otto per cento, e arriva al centro con un margine di qualche decimetro.
+Per le aiuole più grandi, larghe quattordici metri, Matteo vuole due file di ugelli, una per lato, con getti che arrivino al centro dell'aiuola, a sette metri. Con 8,0 m/s, la tabella dice che soltanto gli angoli fra 40 e 45 gradi arrivano quasi a sette metri, senza alcun margine. Matteo sceglie di montare gli ugelli a 40 gradi e di aumentare un poco la pressione della pompa, in modo che la velocità di uscita salga a circa 8,3 m/s: con la gittata proporzionale al quadrato della velocità, il getto guadagna quasi l'otto per cento, e arriva al centro con un margine di qualche decimetro.
 
 La prova illustra un uso tipico dei modelli ideali. La formula della gittata dà l'ordine di grandezza e le dipendenze principali, dal quadrato della velocità e dal seno del doppio dell'angolo. Le misure dicono di quanto la realtà se ne discosta, e in quale direzione. La scelta finale si fa con entrambi.
 

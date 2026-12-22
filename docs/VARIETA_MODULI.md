@@ -6,12 +6,12 @@ Il programma dei moduli chiede venti moduli per pianeta scritti per quel pianeta
 
 ## Quanto è grande il programma
 
-I 125 pianeti con moduli portano 2365 moduli e 2.867.861 parole, di cui 426.915 nell'autovalutazione (15%), con 8539 esercizi e domande di controllo, 19.004 sezioni e 102.890 minuti di lavoro dichiarati. Le 30 aree della galassia hanno tutte almeno un pianeta con moduli.
+I 125 pianeti con moduli portano 2365 moduli e 2.867.875 parole, di cui 426.914 nell'autovalutazione (15%), con 8539 esercizi e domande di controllo, 19.004 sezioni e 102.890 minuti di lavoro dichiarati. Le 30 aree della galassia hanno tutte almeno un pianeta con moduli.
 
 | Disciplina | Pianeti | Moduli | Parole | Autovalutazione | Esercizi | Concetti distinti |
 |---|---:|---:|---:|---:|---:|---:|
 | Matematica | 25 | 450 | 559.260 | 14% | 1702 | 466 |
-| Fisica | 40 | 720 | 895.100 | 14% | 2658 | 597 |
+| Fisica | 40 | 720 | 895.114 | 14% | 2658 | 597 |
 | Chimica | 25 | 497 | 570.572 | 15% | 1639 | 437 |
 | Biologia | 35 | 698 | 842.929 | 17% | 2540 | 711 |
 
@@ -36,7 +36,7 @@ Ogni modulo è collocato in un luogo della zona del pianeta. I moduli dei 125 pi
 
 ## Quanto sono lunghi i moduli
 
-I moduli vanno da 507 a 3013 parole. Per pianeta la somma va da 22.000 a 30.105 parole, in mediana 22.366, e l'autovalutazione resta fra 12% e 18% delle parole.
+I moduli vanno da 507 a 3013 parole. Per pianeta la somma va da 22.009 a 30.105 parole, in mediana 22.366, e l'autovalutazione resta fra 12% e 18% delle parole.
 
 ## Pianeti
 
@@ -73,7 +73,7 @@ Parole del modulo più corto e del più lungo nell'ultima colonna.
 | 27. Vettori e sistemi di riferimento | Fisica | 18 | 16 | 22.729 | 14% | 56 | 20 | 18 | 839 / 1988 |
 | 28. Moto rettilineo uniforme | Fisica | 18 | 16 | 22.075 | 13% | 51 | 18 | 17 | 818 / 1652 |
 | 29. Moto uniformemente accelerato | Fisica | 18 | 16 | 22.018 | 14% | 53 | 18 | 18 | 806 / 1560 |
-| 30. Traiettorie e lanci | Fisica | 18 | 16 | 22.000 | 13% | 56 | 18 | 17 | 623 / 1631 |
+| 30. Traiettorie e lanci | Fisica | 18 | 16 | 22.014 | 13% | 56 | 18 | 17 | 623 / 1631 |
 | 31. Forze e leggi di Newton | Fisica | 18 | 16 | 22.291 | 15% | 55 | 19 | 17 | 967 / 1891 |
 | 32. Attrito e vincoli | Fisica | 18 | 16 | 22.196 | 14% | 53 | 19 | 17 | 806 / 2078 |
 | 33. Lavoro ed energia | Fisica | 18 | 16 | 22.213 | 14% | 56 | 17 | 17 | 761 / 1840 |

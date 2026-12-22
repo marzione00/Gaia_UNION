@@ -60391,8 +60391,8 @@
      "Alcuni moduli raccontano come si è passati dalle traiettorie spezzate dei trattati del Cinquecento alla parabola di Galileo, e come è nata la centrifuga; altri seguono la colonia mentre fotografa il getto di una sorgente, regola gli irrigatori delle serre, lancia sagole dal faro e discute se un salto fatto qui valga quanto uno fatto sulla Terra. Chiude il percorso una banca di problemi organizzata su tre livelli di difficoltà."
     ]
    },
-   "parole": 22000,
-   "autovalutazione": 2908,
+   "parole": 22014,
+   "autovalutazione": 2907,
    "moduli": [
     {
      "id": "m01",
@@ -60511,7 +60511,7 @@
      "tipo": "esperimento",
      "livello": "applica",
      "minuti": 40,
-     "parole": 1145,
+     "parole": 1142,
      "autovalutazione": 95,
      "esercizi": 2,
      "sezioni": [
@@ -60614,8 +60614,8 @@
      "tipo": "dimostrazione",
      "livello": "approfondisci",
      "minuti": 40,
-     "parole": 1155,
-     "autovalutazione": 191,
+     "parole": 1153,
+     "autovalutazione": 189,
      "esercizi": 3,
      "sezioni": [
       "domanda",
@@ -60648,7 +60648,7 @@
      "tipo": "errore",
      "livello": "base",
      "minuti": 25,
-     "parole": 1191,
+     "parole": 1186,
      "autovalutazione": 122,
      "esercizi": 2,
      "sezioni": [
@@ -60749,7 +60749,7 @@
      "tipo": "dialogo",
      "livello": "applica",
      "minuti": 30,
-     "parole": 1223,
+     "parole": 1230,
      "autovalutazione": 117,
      "esercizi": 2,
      "sezioni": [
@@ -60779,7 +60779,7 @@
      "tipo": "dati",
      "livello": "applica",
      "minuti": 35,
-     "parole": 1178,
+     "parole": 1179,
      "autovalutazione": 155,
      "esercizi": 3,
      "sezioni": [
@@ -60812,7 +60812,7 @@
      "tipo": "caso",
      "livello": "applica",
      "minuti": 35,
-     "parole": 1293,
+     "parole": 1295,
      "autovalutazione": 174,
      "esercizi": 3,
      "sezioni": [
@@ -60846,8 +60846,8 @@
      "tipo": "limiti",
      "livello": "approfondisci",
      "minuti": 40,
-     "parole": 1441,
-     "autovalutazione": 211,
+     "parole": 1448,
+     "autovalutazione": 212,
      "esercizi": 3,
      "sezioni": [
       "volano",
@@ -60880,7 +60880,7 @@
      "tipo": "glossario",
      "livello": "base",
      "minuti": 25,
-     "parole": 891,
+     "parole": 890,
      "autovalutazione": 162,
      "esercizi": 3,
      "sezioni": [
@@ -60950,7 +60950,7 @@
      "tipo": "societa",
      "livello": "approfondisci",
      "minuti": 40,
-     "parole": 1273,
+     "parole": 1281,
      "autovalutazione": 126,
      "esercizi": 2,
      "sezioni": [

@@ -60,7 +60,7 @@ Il rover della stazione meteorologica viaggia sulla pista costiera verso l'avamp
 
 **Tavi.** Un'ultima cosa. La pioggia obliqua che vedo dal finestrino: se tengo un ombrello fuori dal finestrino, come lo devo inclinare?
 
-**Ines.** In avanti, verso la direzione da cui la pioggia sembra arrivare, cioè verso il parabrezza, di circa {{ap|0}} gradi. E se cammini sotto la pioggia a un metro e mezzo al secondo, inclini l'ombrello in avanti di circa {{ao|0}} gradi. Gli ombrelli si inclinano sempre verso la direzione della velocità relativa della pioggia, mai verso quella vera.
+**Ines.** In avanti, verso la direzione da cui la pioggia sembra arrivare, cioè verso il parabrezza, di circa {{ap|0}} gradi. E se cammini sotto la pioggia a un metro e mezzo al secondo, inclini l'ombrello in avanti di circa {{ao|0}} gradi. Gli ombrelli si inclinano sempre verso la direzione da cui la pioggia arriva nel suo moto relativo, mai verso quella del suo moto vero.
 
 ## Che cosa resta del dialogo {#resta}
 
