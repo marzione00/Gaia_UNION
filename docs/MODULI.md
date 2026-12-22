@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.867.797 parole, di cui 426.915 negli esercizi e nelle domande di autovalutazione (15%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.867.811 parole, di cui 426.915 negli esercizi e nelle domande di autovalutazione (15%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -89,7 +89,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 21. Iterazioni, stabilità e precisione numerica | 18 | 16 | 6 | 22.249 | 13% | 76 | 790 |
 | 22. Onde, frequenze e ricostruzione | 18 | 16 | 6 | 22.119 | 14% | 68 | 790 |
 | 23. Reti, conservazione e strategie | 18 | 16 | 6 | 26.069 | 17% | 68 | 795 |
-| 24. Scala, energia, equilibrio e trasformazioni | 18 | 16 | 6 | 22.444 | 17% | 68 | 795 |
+| 24. Scala, energia, equilibrio e trasformazioni | 18 | 16 | 6 | 22.458 | 17% | 68 | 795 |
 | 25. Oscillazioni, molecole e quantizzazione | 18 | 16 | 6 | 22.316 | 15% | 66 | 735 |
 | 26. Misure, unità e incertezza | 18 | 16 | 6 | 22.444 | 16% | 55 | 670 |
 | 27. Vettori e sistemi di riferimento | 18 | 16 | 6 | 22.726 | 14% | 56 | 735 |
@@ -2496,7 +2496,7 @@ Concetti: dimensioni e omogeneità delle leggi; gruppi adimensionali e teorema d
 
 | N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
 |---:|---|---|---|---:|---:|---:|---|
-| 01 | Il pendolo del nodo di comando | Capitolo di campo | Base | 50 | 1879 | 296 | Nova Vertomo |
+| 01 | Il pendolo del nodo di comando | Capitolo di campo | Base | 50 | 1878 | 296 | Nova Vertomo |
 | 02 | La luce nelle vasche delle serre di Tenva | Capitolo di campo | Applica | 55 | 1589 | 213 | Domus vitreae Tenva |
 | 03 | Le orbite dall'osservatorio Marver | Capitolo di campo | Approfondisci | 55 | 1516 | 188 | Observatorium Marver |
 | 04 | Due stanze e le lame di Ulnor | Analogia guidata | Base | 35 | 1093 | 167 | Paenitentes Ulnor |
@@ -2507,7 +2507,7 @@ Concetti: dimensioni e omogeneità delle leggi; gruppi adimensionali e teorema d
 | 09 | Da Keplero a Sørensen | Storia di una scoperta | Base | 35 | 1068 | 145 | Castrum primae expeditionis |
 | 10 | L'elettrodo delle serre di Dumo | Biografia di uno strumento | Applica | 40 | 1090 | 152 | Domus vitreae Dumo |
 | 11 | L'aria attraversata dalla sonda Elver | Dialogo | Approfondisci | 35 | 1216 | 152 | Bolis Elver |
-| 12 | Le lune dell'osservatorio Camar | Lettura di dati | Applica | 40 | 1176 | 126 | Observatorium Camar |
+| 12 | Le lune dell'osservatorio Camar | Lettura di dati | Applica | 40 | 1191 | 126 | Observatorium Camar |
 | 13 | L'acqua acida della miniera Dumar | Caso della colonia | Approfondisci | 45 | 1280 | 206 | Fodina Dumar |
 | 14 | I limiti dell'equilibrio fra i ragni di Daul | Modello e limiti | Approfondisci | 40 | 1268 | 238 | Aranei Daul |
 | 15 | La vita viscosa studiata all'avamposto Pase | Ponte fra discipline | Applica | 40 | 1131 | 204 | Excubitorium Pase |
