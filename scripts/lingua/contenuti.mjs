@@ -7,6 +7,7 @@ import fs from 'node:fs'; import path from 'node:path';
 import { radice } from './estrai.mjs';
 import { parseChapter } from '../../src/book/markdown.js';
 import { plainTitle } from '../../src/book/reader.js';
+import { splitModule, calculate, fill, planetVars } from '../../src/moduli/moduli.js';
 const LING = path.join(radice, 'lingue/en/contenuti');
 const cammina = d => fs.readdirSync(path.join(radice, d), { withFileTypes: true }).flatMap(e => e.isDirectory() ? cammina(d + '/' + e.name) : [d + '/' + e.name]).sort();
 const json = p => JSON.parse(fs.readFileSync(p, 'utf8'));
@@ -41,6 +42,13 @@ const conFormule = (t, o) => ({ ...t, templates: t.templates.map((x, i) => { con
     return { ...x, vars, ...(guards && { guards }), answer, check, ...(x.distractors && { distractors: x.distractors.map((y, j) => ({ ...y, value: distractors[j].value })) }) }; }) });
 /** Un'unità, una lezione, una banca: tradotta quando i suoi testi lo sono tutti, altrimenti porta il segno. */
 function voce(o, dizio, com, conto) { const c = { si: 0, no: 0 }, t = traduciValori(o, dizio, com, c); conto.si += c.si; conto.no += c.no; return c.no ? { ...t, italiano: true } : t; }
+/** La carta di un pianeta dal suo testo inglese, con i numeri e i nomi al loro posto, come scripts/moduli.mjs fa per
+ * quella italiana. */
+export function cartaInglese(u, { indice, pianeta, colonia, villaggio }) {
+    const f = path.join(LING, 'moduli', u, 'carta.md'); if (!fs.existsSync(f)) return null;
+    const { meta, calc, body } = splitModule(fs.readFileSync(f, 'utf8')), vars = planetVars(indice, { pianeta, colonia, villaggio }), pieno = t => fill(t, calculate(calc, vars.num), vars.text, true);
+    return { angolo: pieno(meta.angolo), filo: pieno(body).split(/\n\s*\n/).map(p => p.replace(/\s+/g, ' ').trim()).filter(Boolean) };
+}
 export function traduciContenuti(base) {
     const resoconto = {}, com = comune(), perCartella = new Map(), tradotto = p => fs.existsSync(path.join(LING, p.slice('content/'.length)));
     const intero = d => { if (!perCartella.has(d)) perCartella.set(d, dizionariDi(d)); return perCartella.get(d); };
@@ -51,11 +59,17 @@ export function traduciContenuti(base) {
         'content/libro/index.json': (o, d, c) => { const t = traduciValori(o, d, com, c); return { ...t, capitoli: t.capitoli.map(x => tradotto(x.file) ? x : { ...x, italiano: true }) }; },
         'content/moduli/index.json': (o, d, c) => {
             const t = traduciValori(o, d, com, c);
-            for (const [u, p] of Object.entries(t.pianeti)) p.moduli = p.moduli.map((m, i) => ({ ...m, chiavi: o.pianeti[u].moduli[i].concetti, ...(tradotto(m.file) ? {} : { italiano: true }) }));
+            for (const [u, p] of Object.entries(t.pianeti)) {
+                p.moduli = p.moduli.map((m, i) => ({ ...m, chiavi: o.pianeti[u].moduli[i].concetti, ...(tradotto(m.file) ? {} : { italiano: true }) }));
+                p.carta = cartaInglese(u, o.pianeti[u]) || p.carta;
+            }
             return t;
         },
-        // I sottotitoli servono alla ricerca della biblioteca: in inglese entrano quelli tradotti.
-        'content/moduli/ricerca.json': (o, d) => ({ ...o, sottotitoli: Object.fromEntries(Object.entries(o.sottotitoli).filter(([, s]) => d[s]).map(([k, s]) => [k, d[s]])) }),
+        // I sottotitoli servono alla ricerca della biblioteca: in inglese entrano quelli dei moduli tradotti.
+        'content/moduli/ricerca.json': o => {
+            const file = Object.fromEntries(Object.entries(json(path.join(radice, 'content/moduli/index.json')).pianeti).flatMap(([u, p]) => p.moduli.map(m => [u + '/' + m.id, m.file])));
+            return { ...o, sottotitoli: Object.fromEntries(Object.keys(o.sottotitoli).filter(k => tradotto(file[k])).map(k => [k, splitModule(fs.readFileSync(path.join(LING, file[k].slice('content/'.length)), 'utf8')).meta.sottotitolo])) };
+        },
         // Le sezioni di un capitolo tradotto si rileggono dal testo inglese; luoghi e specie hanno il loro dizionario.
         'content/ricerca/indice.json': (o, d, c) => {
             const file = Object.fromEntries(json(path.join(radice, 'content/libro/index.json')).capitoli.map(x => [x.unit, x.file]));

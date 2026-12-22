@@ -12,6 +12,7 @@
 import fs from 'node:fs'; import path from 'node:path'; import os from 'node:os'; import { fileURLToPath } from 'node:url';
 import { comune, dizionariDi } from '../scripts/lingua/contenuti.mjs';
 import { slug, parseChapter } from '../src/book/markdown.js';
+import { splitModule } from '../src/moduli/moduli.js';
 const R = path.join(path.dirname(fileURLToPath(import.meta.url)), '..') + '/';
 const IT = R + 'content/', EN = R + 'lingue/en/contenuti/', LAVORO = path.join(os.tmpdir(), 'gaia-capitoli');
 const P = JSON.parse(fs.readFileSync(R + 'lingue/en/formule.json', 'utf8'));
@@ -30,7 +31,7 @@ const numeri=t=>t.replace(/(\d),(?=\d)/g,'$1.').replace(/(\d{2,3}) (?=\d{3}(?!\d
 /** Il capitolo come lista di pezzi: {pre, t, post, tipo} oppure testo già pronto. */
 function pezzi(src,dizTit){const l=src.split('\n'),out=[];let i=0;const fisso=x=>out.push({x}),txt=(pre,t,post='',k='')=>out.push(parole(t)?{pre,t,post,k}:{x:pre+auto(t)+post});
  const auto=t=>{const[m,L]=mask(t);return numeri(BREVI.reduce((v,[r,e])=>v.replace(r,e),m)).replace(/#(\d+)/g,(x,i)=>formula(L[i-1]))};
- if(l[0]==='---'){fisso('---');i=1;for(;l[i]!=='---';i++){const m=/^([\w-]+):\s*(.*)$/.exec(l[i]);if(m&&/^(titolo|sottotitolo|volume|fonte|fonti|note|luogo-nota|concetti)$/.test(m[1])){txt(m[1]+': ',m[2],'',m[1])}else fisso(l[i])}fisso('---');i++}
+ if(l[0]==='---'){fisso('---');i=1;for(;l[i]!=='---';i++){const m=/^([\w-]+):\s*(.*)$/.exec(l[i]);if(m&&/^(titolo|sottotitolo|volume|fonte|fonti|note|luogo-nota|concetti|angolo)$/.test(m[1])){txt(m[1]+': ',m[2],'',m[1])}else fisso(l[i])}fisso('---');i++}
  for(;i<l.length;i++){const r=l[i];let m;
   if(!r.trim()||r===':::'||/^>>> /.test(r)||/^\|[\s:|-]+\|$/.test(r)){fisso(r);continue}
   if(r.trim().startsWith('$$')){const b=[r];if(!(r.trim().length>2&&r.trim().endsWith('$$'))){do{i++;b.push(l[i])}while(!l[i].trim().endsWith('$$'))}fisso(formula(b.join('\n')));continue}
@@ -129,9 +130,16 @@ function unisci(file) {
         const manca = scrivi(f); console.log(`${f}: ${Object.keys(S).length} righe, ne mancano ${manca.length}`); note.forEach(x => console.log(x));
     }
 }
-/** Stesse ancore, figure, esercizi, rimandi e numero di formule dell'originale: le differenze di ogni capitolo del libro. */
+/** Stesse ancore, figure, esercizi, rimandi e numero di formule dell'originale: le differenze di ogni capitolo del libro.
+ * Un modulo ha in più l'intestazione, i calcoli e i segnaposto {{…}} con i numeri del pianeta. */
 export function differenze(f) {
-    const a = fs.readFileSync(IT + f, 'utf8'), b = fs.readFileSync(EN + f, 'utf8'), x = parseChapter(a), y = parseChapter(b), out = [];
+    let a = fs.readFileSync(IT + f, 'utf8'), b = fs.readFileSync(EN + f, 'utf8'); const out = [];
+    if (f.startsWith('moduli/')) {
+        const p = splitModule(a), q = splitModule(b), segni = t => (t.match(/\{\{[^{}]*\}\}/g) || []).sort(), fissi = ({ titolo, sottotitolo, fonti, concetti, angolo, ...m }) => [m, (concetti || '').split(';').length];
+        if (JSON.stringify([p.calc, segni(a), fissi(p.meta)]) !== JSON.stringify([q.calc, segni(b), fissi(q.meta)])) out.push('intestazione o segnaposto');
+        a = p.body; b = q.body;
+    }
+    const x = parseChapter(a), y = parseChapter(b);
     const pari = (k, p, q) => { if (JSON.stringify(p) !== JSON.stringify(q)) out.push(k); }, formule = t => (t.match(/\$[^$]+\$/g) || []).length;
     pari('ancore', x.toc.map(t => [t.id, t.level]), y.toc.map(t => [t.id, t.level])); pari('figure', x.figures.length, y.figures.length); pari('immagini', x.images, y.images);
     pari('esercizi', x.exercises.map(e => [e.level, e.solution]), y.exercises.map(e => [e.level, e.solution])); pari('rimandi', [...x.links].sort(), [...y.links].sort()); pari('formule', formule(a), formule(b));
@@ -141,6 +149,6 @@ export function differenze(f) {
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
     const [, , c, ...a] = process.argv; tradotti().forEach(coppie);
     if (c === 'elenca') elenca(a); else if (c === 'unisci') a.forEach(unisci);
-    else if (c === 'controlla') { let n = 0; for (const f of elencoMd('libro')) { const d = differenze(f); n++; if (d.length) console.log(f + ': ' + d.join(', ')); const m = mancanti(f).size; if (m) console.log(`${f}: ${m} testi cambiati in italiano dopo la traduzione`); } console.log(n + ' capitoli confrontati'); }
+    else if (c === 'controlla') { let n = 0; for (const f of tradotti()) { const d = differenze(f); n++; if (d.length) console.log(f + ': ' + d.join(', ')); const m = mancanti(f).size; if (m) console.log(`${f}: ${m} testi cambiati in italiano dopo la traduzione`); } console.log(n + ' testi confrontati'); }
     else console.log('Uso: node tools/capitoli_inglesi.mjs elenca|unisci|controlla');
 }

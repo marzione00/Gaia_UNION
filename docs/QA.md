@@ -5,7 +5,7 @@ Eseguito il 22 dicembre 2026 sul ramo `feat/3.0.0-bilingue`, costruito sopra la 
 | Controllo | Comando | Risultato |
 |---|---|---:|
 | Test Node | `node --test tests/*.test.mjs` | 1025 / 1025 |
-| Edizione inglese: lettore del codice, traduzioni complete, segnaposto, glifi, struttura dei contenuti e dei capitoli, pagine disegnate | `node --test tests/lingua.test.mjs` | 14 / 14 |
+| Edizione inglese: lettore del codice, traduzioni complete, segnaposto, glifi, struttura dei contenuti e dei capitoli, pagine disegnate | `node --test tests/lingua.test.mjs` | 15 / 15 |
 | Capitoli inglesi: ancore, figure, esercizi, rimandi e formule uguali all'originale | `node tools/capitoli_inglesi.mjs controlla` | 100 / 100 |
 | Edizione inglese in Chromium, su computer e telefono: sedici viste, avvisi, cambio di lingua, diario comune | `python3 tools/qa_inglese_browser.py` | 48 controlli |
 | Riferimenti e risorse | `node scripts/check.mjs` | 5091 / 5091 |
@@ -252,7 +252,7 @@ Eseguito il 19 dicembre 2026 sul ramo `feat/2.0.0-collaudo-moduli`, costruito so
 | Controllo | Comando | Risultato |
 |---|---|---:|
 | Test Node | `node --test tests/*.test.mjs` | 891 / 891 |
-| Moduli: tipi e famiglie, soglie dei centoventicinque pianeti con moduli, intestazioni e segnaposti, esercizi, luoghi, rimandi al libro, stile, caratteri di controllo, frasi ripetute fra pianeti, indice e documento | `node --test tests/moduli.test.mjs` | 14 / 14 |
+| Moduli: tipi e famiglie, soglie dei centoventicinque pianeti con moduli, intestazioni e segnaposti, esercizi, luoghi, rimandi al libro, stile, caratteri di controllo, frasi ripetute fra pianeti, indice e documento | `node --test tests/moduli.test.mjs` | 15 / 15 |
 | Collaudo della serie: misure di varietà, numeri del riassunto, sedici percorsi tematici, pagine della serie e della guida | `node --test tests/collaudo-moduli.test.mjs` | 4 / 4 |
 | Indici aggiornati | `node scripts/ricerca.mjs --check`, `node scripts/moduli.mjs --check` e `node scripts/varieta-moduli.mjs --check` | i file corrispondono al codice |
 | Riferimenti e risorse | `node scripts/check.mjs` | 4360 / 4360 |

@@ -9,6 +9,7 @@ import { INTERNI, comune, dizionariDi, traduciValori } from '../scripts/lingua/c
 import { LINGUA, altraLingua, risorsa, avviso, parola } from '../src/lingua.js';
 import { caseLabel } from '../src/ui/toolkit.js';
 import { moduloPer } from '../src/quiz/padronanza.js';
+import { formatNumber, fill } from '../src/moduli/moduli.js';
 import { drawQuestion } from '../src/quiz/modelli.js';
 
 const leggi = p => fs.readFileSync(path.join(radice, p), 'utf8'), json = p => JSON.parse(leggi(p));
@@ -91,10 +92,10 @@ test('ogni quesito inglese ha i numeri e la risposta giusta del quesito italiano
         });
     }
 });
-test('i capitoli inglesi conservano ancore, figure, esercizi, rimandi e formule', async () => {
-    const { tradotti, differenze } = await import('../tools/capitoli_inglesi.mjs'), libro = tradotti().filter(f => f.startsWith('libro/'));
-    assert.ok(libro.length > 0);
-    for (const f of libro) assert.deepEqual(differenze(f), [], f);
+test('i capitoli e i moduli inglesi conservano ancore, figure, esercizi, rimandi, formule, calcoli e segnaposto', async () => {
+    const { tradotti, differenze } = await import('../tools/capitoli_inglesi.mjs'), testi = tradotti();
+    assert.equal(testi.filter(f => f.startsWith('libro/')).length, 100);
+    for (const f of testi) assert.deepEqual(differenze(f), [], f);
 });
 test('i titoli delle 125 unità, delle aree e dei 2.365 moduli sono tradotti', () => {
     const it = json('content/moduli/index.json').pianeti, com = { ...comune(), ...dizionariDi('moduli') };
@@ -115,4 +116,11 @@ test('le pagine disegnate delle lezioni inglesi corrispondono ai testi inglesi',
     for (const s of jsonEn('content/gaia.json').sections) assert.ok(n(en[s.id].plainSource).includes(n(s.html)), s.id);
     for (const q of jsonEn('content/quizzes/math-c08.json').questions) { assert.ok(n(en[q.id + '-question'].plainSource).includes(g(q.prompt)), q.id); assert.ok(n(en[q.id + '-solution'].plainSource).includes(g(q.explanation)), q.id); }
     assert.match(inglese('src/app.js'), /assets\/reader\/en\/index\.json/);
+});
+test('un modulo inglese scrive i numeri e i nomi del pianeta all’inglese', () => {
+    assert.equal(formatNumber(12345.678, 1, false, true), '12,345.7'); assert.equal(formatNumber(12345.678, 1, true, true), '12{,}345.7'); assert.equal(formatNumber(2.4e-5, null, false, true), '2.4 · 10⁻⁵');
+    assert.equal(fill('The colony {{colonia}} grows, and the colony {{colonia}} lasts {{x|1}} years.', { x: 2.5 }, { colonia: 'Colonia Casol' }, true), 'Colonia Casol grows, and Colonia Casol lasts 2.5 years.');
+    assert.equal(fill('the colony {{colonia}}', {}, { colonia: 'Portus Sepa' }, true), 'the colony Portus Sepa');
+    const it = json('content/moduli/index.json').pianeti['math-a'].carta, en = jsonEn('content/moduli/index.json').pianeti['math-a'].carta;
+    assert.equal(en.filo.length, it.filo.length); assert.match(en.filo[0], /0\.45 bar/); assert.ok(!/\{\{/.test(en.angolo + en.filo.join('')));
 });
