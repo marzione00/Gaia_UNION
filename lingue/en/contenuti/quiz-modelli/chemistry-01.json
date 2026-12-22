@@ -96,5 +96,6 @@
  "L’intervallo nasce da una differenza.": "The range arises from a difference.",
  "Quella è la temperatura di ebollizione.": "That is the boiling temperature.",
  "Quella è la temperatura del campione.": "That is the temperature of the sample.",
- "Quella è la temperatura di fusione.": "That is the melting temperature."
+ "Quella è la temperatura di fusione.": "That is the melting temperature.",
+ "Un gas pesa \\({{massa}}\\) grammi in \\({{volume}}\\) litri. Quanto vale la sua densità, in milligrammi al litro?": "A gas weighs \\({{massa}}\\) grams in \\({{volume}}\\) litres. What is its density, in milligrams per litre?"
 }
