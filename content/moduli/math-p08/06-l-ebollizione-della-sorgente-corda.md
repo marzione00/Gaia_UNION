@@ -19,7 +19,7 @@ L'acqua bolle quando la pressione del suo vapore uguaglia quella dell'aria. Sull
 $$\frac1T=\frac1{T_0}-\frac RL\ln\frac p{p_0},$$
 dove $T$ è la temperatura assoluta di ebollizione alla pressione $p$, $T_0=373{,}15$ kelvin è quella alla pressione $p_0=1{,}013$ bar, $R=8{,}314$ joule per mole e per kelvin è la costante dei gas e $L\approx40{,}7$ chilojoule per mole è il calore di vaporizzazione dell'acqua vicino a 100 gradi.
 
-Il barometro di Ludovina segna 0,736 bar. Il logaritmo del rapporto delle pressioni vale circa $-0{,}320$, il termine $R/L$ circa $2{,}04\cdot10^{-4}$ per kelvin, e la formula dà $T\approx364{,}3$ kelvin, cioè circa 91,1 gradi. Il termometro, immerso nel punto in cui l'acqua bolle, segna 91,0 gradi. Soravi, studente che viene dal {{villaggio}}, chiede se la differenza di un decimo di grado sia un errore della formula o delle misure. Benvenuta propone di stimare quanto ciascun dato possa spostare il risultato.
+Il barometro di Ludovina segna 0,736 bar. Il logaritmo del rapporto delle pressioni vale circa $-0{,}319$, il termine $R/L$ circa $2{,}04\cdot10^{-4}$ per kelvin, e la formula dà $T\approx364{,}3$ kelvin, cioè circa 91,1 gradi. Il termometro, immerso nel punto in cui l'acqua bolle, segna 91,0 gradi. Soravi, studente che viene dal {{villaggio}}, chiede se la differenza di un decimo di grado sia un errore della formula o delle misure. Benvenuta propone di stimare quanto ciascun dato possa spostare il risultato.
 
 ## Il peso della pressione {#pressione}
 

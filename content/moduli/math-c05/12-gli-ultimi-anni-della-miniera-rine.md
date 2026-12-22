@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, capitolo «Disequazioni», paragr
 ---
 ## La miniera chiusa {#miniera}
 
-La Fodina Rine è stata abbandonata trentadue anni fa, quando il filone di ghiaccio d'acqua si è esaurito. Portare il ghiaccio in orbita richiedeva di raggiungere la velocità di fuga del pianeta, {{vesc|1}} km/s, e la miniera vendeva soltanto alla colonia; quando la produzione calò, il costo superò il valore del carico. Nel piazzale sono rimasti serbatoi vuoti, container impilati e scavatrici spente da tre decenni.
+La Fodina Rine è stata abbandonata trentadue anni fa, quando il filone di ghiaccio d'acqua si è esaurito. Portare il ghiaccio lontano dal pianeta richiedeva di raggiungere la velocità di fuga, {{vesc|1}} km/s, e la miniera vendeva soltanto alla colonia; quando la produzione calò, il costo superò il valore del carico. Nel piazzale sono rimasti serbatoi vuoti, container impilati e scavatrici spente da tre decenni.
 
 Fiammetta Folengo ha ritrovato nell'archivio di {{colonia}} il registro della produzione degli ultimi otto anni di attività, e lo porta a Galeazzo Malaspina per un esercizio. La miniera copriva i costi se estraeva almeno 280 tonnellate di ghiaccio all'anno, tra stipendi, energia e manutenzione dei rover. Galeazzo deve capire fino a quale anno la miniera è rimasta in pareggio, e se la chiusura era prevedibile.
 

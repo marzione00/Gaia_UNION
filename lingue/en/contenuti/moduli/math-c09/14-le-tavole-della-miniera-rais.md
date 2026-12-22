@@ -12,7 +12,7 @@ c-exc: 433000/(R*R)*180/3.14159265
 ---
 ## The idle machines {#miniera}
 
-The Fodina Rais was abandoned six years ago, when the vein of ore in the coastal sea floor ran out. Taking the ore into orbit required reaching the planet’s escape velocity, about {{vesc|1}} km/s, and the cost had by then exceeded the value of the load. The tanks, the containers and the idle machines remain, and in one container the archive of the mine.
+The Fodina Rais was abandoned six years ago, when the vein of ore in the coastal sea floor ran out. Taking the ore away from the planet required reaching the escape velocity, about {{vesc|1}} km/s, and the cost had by then exceeded the value of the load. The tanks, the containers and the idle machines remain, and in one container the archive of the mine.
 
 Corrado Pallavicini found there the tide tables used by the miners, and a register of breakdowns: twice, in a few years, the tide had submerged the rovers on the sea floor at a time when the tables gave it as low. Ottavia Lanzoni takes the class to understand what had gone wrong, and the search becomes a review of the limits of the tools studied.
 

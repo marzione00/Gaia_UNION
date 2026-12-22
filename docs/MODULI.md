@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.867.814 parole, di cui 426.915 negli esercizi e nelle domande di autovalutazione (15%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.867.797 parole, di cui 426.915 negli esercizi e nelle domande di autovalutazione (15%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -66,29 +66,29 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 73. Ossidazione, riduzione ed elettrochimica | 20 | 18 | 6 | 23.868 | 18% | 89 | 900 |
 | 74. Chimica organica e scheletri carboniosi | 20 | 18 | 6 | 24.066 | 18% | 90 | 900 |
 | 75. Polimeri e materiali | 20 | 18 | 6 | 22.346 | 18% | 86 | 900 |
-| 12. Dagli zeri alla struttura di un polinomio | 18 | 16 | 6 | 22.153 | 12% | 81 | 705 |
+| 12. Dagli zeri alla struttura di un polinomio | 18 | 16 | 6 | 22.152 | 12% | 81 | 705 |
 | 13. Esistenza, unicità e approssimazione | 18 | 16 | 6 | 22.131 | 13% | 66 | 705 |
 | 1. Linguaggio e ragionamento matematico | 18 | 16 | 6 | 22.148 | 15% | 59 | 660 |
-| 2. Algebra | 18 | 16 | 6 | 22.151 | 15% | 62 | 665 |
-| 3. Radicali | 18 | 16 | 6 | 22.165 | 17% | 65 | 660 |
-| 4. Equazioni e sistemi | 18 | 16 | 6 | 22.158 | 15% | 65 | 675 |
-| 5. Disequazioni | 18 | 16 | 6 | 22.158 | 14% | 65 | 670 |
+| 2. Algebra | 18 | 16 | 6 | 22.150 | 15% | 62 | 665 |
+| 3. Radicali | 18 | 16 | 6 | 22.164 | 17% | 65 | 660 |
+| 4. Equazioni e sistemi | 18 | 16 | 6 | 22.157 | 15% | 65 | 675 |
+| 5. Disequazioni | 18 | 16 | 6 | 22.157 | 14% | 65 | 670 |
 | 6. Esponenziali e logaritmi | 18 | 16 | 6 | 22.200 | 14% | 58 | 640 |
 | 7. Geometria analitica | 18 | 16 | 6 | 22.218 | 14% | 69 | 680 |
-| 8. Funzioni | 18 | 16 | 6 | 22.192 | 13% | 69 | 705 |
-| 9. Trigonometria | 18 | 16 | 6 | 22.155 | 12% | 83 | 705 |
+| 8. Funzioni | 18 | 16 | 6 | 22.190 | 13% | 69 | 705 |
+| 9. Trigonometria | 18 | 16 | 6 | 22.154 | 12% | 83 | 705 |
 | 10. Combinatoria, probabilità e statistica | 18 | 16 | 6 | 22.193 | 14% | 68 | 705 |
-| 11. Geometria elementare | 18 | 16 | 6 | 22.230 | 13% | 69 | 705 |
-| 14. Ragionamento, conteggio e infinito | 18 | 16 | 6 | 22.173 | 12% | 65 | 710 |
-| 15. Vettori, matrici, dati e vincoli | 18 | 16 | 6 | 22.182 | 13% | 65 | 710 |
-| 16. Complessi, aritmetica e polinomi | 18 | 16 | 6 | 22.177 | 13% | 68 | 785 |
-| 17. Limiti, variazione e accumulazione | 18 | 16 | 6 | 22.192 | 13% | 73 | 785 |
+| 11. Geometria elementare | 18 | 16 | 6 | 22.229 | 13% | 69 | 705 |
+| 14. Ragionamento, conteggio e infinito | 18 | 16 | 6 | 22.171 | 12% | 65 | 710 |
+| 15. Vettori, matrici, dati e vincoli | 18 | 16 | 6 | 22.180 | 13% | 65 | 710 |
+| 16. Complessi, aritmetica e polinomi | 18 | 16 | 6 | 22.176 | 13% | 68 | 785 |
+| 17. Limiti, variazione e accumulazione | 18 | 16 | 6 | 22.191 | 13% | 73 | 785 |
 | 18. Radici, campi e nuovi sistemi numerici | 18 | 16 | 6 | 22.759 | 14% | 69 | 785 |
-| 19. Geometrie, trasformazioni e simmetrie | 18 | 16 | 6 | 22.164 | 14% | 69 | 785 |
+| 19. Geometrie, trasformazioni e simmetrie | 18 | 16 | 6 | 22.165 | 14% | 69 | 785 |
 | 20. Probabilità, informazione e fenomeni collettivi | 18 | 16 | 6 | 22.165 | 14% | 68 | 790 |
-| 21. Iterazioni, stabilità e precisione numerica | 18 | 16 | 6 | 22.250 | 13% | 76 | 790 |
-| 22. Onde, frequenze e ricostruzione | 18 | 16 | 6 | 22.121 | 14% | 68 | 790 |
-| 23. Reti, conservazione e strategie | 18 | 16 | 6 | 26.069 | 17% | 68 | 795 |
+| 21. Iterazioni, stabilità e precisione numerica | 18 | 16 | 6 | 22.249 | 13% | 76 | 790 |
+| 22. Onde, frequenze e ricostruzione | 18 | 16 | 6 | 22.120 | 14% | 68 | 790 |
+| 23. Reti, conservazione e strategie | 18 | 16 | 6 | 26.068 | 17% | 68 | 795 |
 | 24. Scala, energia, equilibrio e trasformazioni | 18 | 16 | 6 | 22.444 | 17% | 68 | 795 |
 | 25. Oscillazioni, molecole e quantizzazione | 18 | 16 | 6 | 22.316 | 15% | 66 | 735 |
 | 26. Misure, unità e incertezza | 18 | 16 | 6 | 22.444 | 16% | 55 | 670 |
@@ -1887,7 +1887,7 @@ Concetti: zeri di un polinomio; teorema del resto; regola di Ruffini; fattorizza
 | 10 | Lo schema di Ruffini nell'avamposto Mois | Biografia di uno strumento | Applica | 35 | 1222 | 115 | Excubitorium Mois |
 | 11 | Cinque radici al faro Toto | Dialogo | Approfondisci | 35 | 1193 | 152 | Pharus Toto |
 | 12 | Gli ultimi dieci secondi del relitto Paver | Lettura di dati | Applica | 35 | 1188 | 168 | Naufragium Paver |
-| 13 | Riaprire la miniera Cadu | Caso della colonia | Approfondisci | 40 | 1197 | 141 | Fodina Cadu |
+| 13 | Riaprire la miniera Cadu | Caso della colonia | Approfondisci | 40 | 1196 | 141 | Fodina Cadu |
 | 14 | I polinomi della stazione Raten | Modello e limiti | Approfondisci | 35 | 1296 | 152 | Statio tempestatum Raten |
 | 15 | Polinomi sotto l'arco di Peton | Ponte fra discipline | Applica | 35 | 1244 | 141 | Arcus Peton |
 | 16 | I conti delle serre di Dune | Scienza e società | Base | 30 | 1148 | 100 | Domus vitreae Dune |
@@ -1968,7 +1968,7 @@ Concetti: monomi e grado; monomi simili e riduzione; polinomi e grado; operazion
 | 10 | La macchina delle differenze | Biografia di uno strumento | Applica | 30 | 1255 | 208 | Bolis Oraar |
 | 11 | Tre forme per una buca | Dialogo | Approfondisci | 30 | 1317 | 202 | Naufragium Dumar |
 | 12 | Il profilo dell'arco | Lettura di dati | Applica | 30 | 1145 | 193 | Arcus Lernor |
-| 13 | Vassoi dalla miniera chiusa | Caso della colonia | Approfondisci | 40 | 1143 | 214 | Fodina Veris |
+| 13 | Vassoi dalla miniera chiusa | Caso della colonia | Approfondisci | 40 | 1142 | 214 | Fodina Veris |
 | 14 | Dove i polinomi si fermano | Modello e limiti | Approfondisci | 35 | 1222 | 215 | Excubitorium Marca |
 | 15 | Tre punti bastano | Ponte fra discipline | Applica | 30 | 1496 | 215 | Saxum Peler |
 | 16 | Una formula per dividere la spesa | Scienza e società | Base | 25 | 1156 | 176 | Excubitorium Lolo |
@@ -1995,7 +1995,7 @@ Concetti: radice quadrata e radice n-esima; indice pari e indice dispari; domini
 | 10 | Il compasso di proporzione | Biografia di uno strumento | Applica | 30 | 1221 | 234 | Pharus Tone |
 | 11 | Esponenti accanto al relitto | Dialogo | Approfondisci | 30 | 1155 | 184 | Naufragium Vaora |
 | 12 | Cadute dalle creste | Lettura di dati | Applica | 35 | 1234 | 196 | Arenae Ulton |
-| 13 | Le lamiere della Fodina Duli | Caso della colonia | Approfondisci | 40 | 1159 | 230 | Fodina Duli |
+| 13 | Le lamiere della Fodina Duli | Caso della colonia | Approfondisci | 40 | 1158 | 230 | Fodina Duli |
 | 14 | Dove le radici si inceppano | Modello e limiti | Approfondisci | 35 | 1280 | 155 | Excubitorium Rira |
 | 15 | Quanto può crescere un tronco | Ponte fra discipline | Applica | 35 | 1173 | 160 | Silva lapidea Dabe |
 | 16 | Un foglio che si dimezza | Scienza e società | Base | 25 | 1230 | 163 | Excubitorium Elver |
@@ -2014,7 +2014,7 @@ Concetti: uguaglianza, identità ed equazione; insieme soluzione; trasformazioni
 | 02 | Il bordo del lago di lava | Capitolo di campo | Applica | 45 | 1650 | 130 | Lacus ignis Coros |
 | 03 | La miscela della Fodina Lora | Capitolo di campo | Approfondisci | 50 | 1628 | 126 | Fodina Lora |
 | 04 | La bilancia delle serre | Analogia guidata | Base | 25 | 1202 | 212 | Domus vitreae Solora |
-| 05 | Il livello nel serbatoio sferico | Laboratorio rapido | Applica | 40 | 1242 | 187 | Fodina Duar |
+| 05 | Il livello nel serbatoio sferico | Laboratorio rapido | Applica | 40 | 1241 | 187 | Fodina Duar |
 | 06 | La discesa della Bolis Nemo | Stima di Fermi | Applica | 30 | 1180 | 218 | Bolis Nemo |
 | 07 | Tre prove sotto la cupola crollata | Dimostrazione | Approfondisci | 45 | 1149 | 156 | Observatorium Sedu |
 | 08 | Il registro dell'evacuazione | Errore del colono | Base | 25 | 1098 | 103 | Excubitorium Arne |
@@ -2048,7 +2048,7 @@ Concetti: ordine e verso della disuguaglianza; trasformazioni che conservano o i
 | 09 | Pi greco fra due frazioni | Storia di una scoperta | Base | 25 | 1230 | 162 | Pharus Isri |
 | 10 | Il termostato dell'Excubitorium Solmar | Biografia di uno strumento | Applica | 30 | 1322 | 194 | Excubitorium Solmar |
 | 11 | Parametri nelle serre di Arva | Dialogo | Approfondisci | 30 | 1110 | 138 | Domus vitreae Arva |
-| 12 | Gli ultimi anni della Fodina Rine | Lettura di dati | Applica | 35 | 1126 | 181 | Fodina Rine |
+| 12 | Gli ultimi anni della Fodina Rine | Lettura di dati | Applica | 35 | 1125 | 181 | Fodina Rine |
 | 13 | La regione dei siti possibili | Caso della colonia | Approfondisci | 40 | 1226 | 139 | Castrum primae expeditionis |
 | 14 | Soglie che si sfumano | Modello e limiti | Approfondisci | 35 | 1250 | 211 | Scopuli Gisil |
 | 15 | Il margine del Monolithus Lergi | Ponte fra discipline | Applica | 35 | 1160 | 168 | Monolithus Lergi |
@@ -2127,7 +2127,7 @@ Concetti: funzione, dominio e codominio; immagine; dominio naturale; grafico di 
 | 07 | Tre prove sotto l'arco di Osfen | Dimostrazione | Approfondisci | 40 | 1103 | 137 | Arcus Osfen |
 | 08 | Il quaderno dell'avamposto Mova | Errore del colono | Base | 30 | 1063 | 70 | Excubitorium Mova |
 | 09 | Da Oresme a Dirichlet | Storia di una scoperta | Base | 30 | 1272 | 185 | Observatorium Mardu |
-| 10 | Il registratore del relitto Dudu | Biografia di uno strumento | Applica | 35 | 1257 | 184 | Naufragium Dudu |
+| 10 | Il registratore del relitto Dudu | Biografia di uno strumento | Applica | 35 | 1255 | 184 | Naufragium Dudu |
 | 11 | La luce che fa crescere la foresta | Dialogo | Approfondisci | 35 | 1136 | 97 | Excubitorium Tova |
 | 12 | Il carico del rover di Versol | Lettura di dati | Applica | 35 | 1174 | 71 | Fodina Versol |
 | 13 | Il recinto delle stromatoliti | Caso della colonia | Approfondisci | 40 | 1167 | 154 | Crustae Ulza |
@@ -2158,7 +2158,7 @@ Concetti: angoli orientati; radianti e lunghezza dell'arco; circonferenza goniom
 | 11 | La temperatura delle saline | Dialogo | Approfondisci | 35 | 1160 | 160 | Excubitorium Tomar |
 | 12 | La luce delle serre di Solsol | Lettura di dati | Applica | 35 | 1188 | 117 | Domus vitreae Solsol |
 | 13 | La rampa delle terrazze di Tersil | Caso della colonia | Approfondisci | 40 | 1217 | 134 | Scalae Tersil |
-| 14 | Le tavole della miniera Rais | Modello e limiti | Approfondisci | 35 | 1255 | 173 | Fodina Rais |
+| 14 | Le tavole della miniera Rais | Modello e limiti | Approfondisci | 35 | 1254 | 173 | Fodina Rais |
 | 15 | La deriva della sonda Marca | Ponte fra discipline | Applica | 35 | 1175 | 198 | Bolis Marca |
 | 16 | L'ombra sul cortile della scuola | Scienza e società | Base | 30 | 1221 | 117 | Domus vitreae Solse |
 | 17 | Le parole della trigonometria | Glossario ragionato | Base | 25 | 1196 | 51 | base delle stazioni |
@@ -2211,7 +2211,7 @@ Concetti: rette parallele e trasversali; somma degli angoli di un triangolo; dis
 | 10 | La corda a dodici nodi dell'avamposto Dune | Biografia di uno strumento | Applica | 35 | 1161 | 114 | Excubitorium Dune |
 | 11 | Le colonne dell'avamposto Tenne | Dialogo | Approfondisci | 35 | 1230 | 175 | Excubitorium Tenne |
 | 12 | I frammenti del relitto Toora | Lettura di dati | Applica | 35 | 1208 | 183 | Naufragium Toora |
-| 13 | I serbatoi della miniera Neri | Caso della colonia | Approfondisci | 40 | 1199 | 140 | Fodina Neri |
+| 13 | I serbatoi della miniera Neri | Caso della colonia | Approfondisci | 40 | 1198 | 140 | Fodina Neri |
 | 14 | Triangoli troppo grandi al faro Solis | Modello e limiti | Approfondisci | 35 | 1182 | 183 | Pharus Solis |
 | 15 | Perché l'arco di Dasil resta piccolo | Ponte fra discipline | Applica | 35 | 1099 | 122 | Arcus Dasil |
 | 16 | Dividere il pavimento delle serre di Lilo | Scienza e società | Base | 30 | 1203 | 156 | Domus vitreae Lilo |
@@ -2237,7 +2237,7 @@ Concetti: algebra booleana; sommatore binario; controllo esaustivo su un dominio
 | 09 | Dai dispari di Maurolico agli infiniti di Cantor | Storia di una scoperta | Base | 30 | 1087 | 91 | Castrum primae expeditionis |
 | 10 | Il contatore della miniera Ismo | Biografia di uno strumento | Applica | 35 | 1108 | 111 | Fodina Ismo |
 | 11 | Un albergo infinito all'avamposto Maris | Dialogo | Approfondisci | 35 | 1169 | 147 | Excubitorium Maris |
-| 12 | I bit di controllo del relitto Mois | Lettura di dati | Applica | 35 | 1135 | 120 | Naufragium Mois |
+| 12 | I bit di controllo del relitto Mois | Lettura di dati | Applica | 35 | 1133 | 120 | Naufragium Mois |
 | 13 | I container della miniera Marse | Caso della colonia | Approfondisci | 40 | 1325 | 109 | Fodina Marse |
 | 14 | Sei limiti alla stazione Capa | Modello e limiti | Approfondisci | 35 | 1132 | 128 | Statio tempestatum Capa |
 | 15 | Le molecole della sorgente Tonsa | Ponte fra discipline | Applica | 35 | 1192 | 135 | Scaturigo Tonsa |
@@ -2264,7 +2264,7 @@ Concetti: grandezze, unità e scale; eliminazione e matrici; vettori e combinazi
 | 09 | Dalle bacchette di calcolo a Cerere | Storia di una scoperta | Base | 30 | 1219 | 133 | Castrum primae expeditionis |
 | 10 | La camera della stazione Marlo | Biografia di uno strumento | Applica | 35 | 1088 | 109 | Statio tempestatum Marlo |
 | 11 | L'energia della stazione Dulo | Dialogo | Approfondisci | 35 | 1109 | 128 | Statio tempestatum Dulo |
-| 12 | La scia del relitto Caora | Lettura di dati | Applica | 35 | 1034 | 144 | Naufragium Caora |
+| 12 | La scia del relitto Caora | Lettura di dati | Applica | 35 | 1032 | 144 | Naufragium Caora |
 | 13 | L'acqua della miniera Marora | Caso della colonia | Approfondisci | 40 | 1227 | 136 | Fodina Marora |
 | 14 | Sei limiti davanti ai ragni di Micor | Modello e limiti | Approfondisci | 35 | 1251 | 129 | Aranei Micor |
 | 15 | Il reticolo dei cristalli di Corbe | Ponte fra discipline | Applica | 35 | 1136 | 143 | Crystalli Corbe |
@@ -2292,7 +2292,7 @@ Concetti: congruenze e classi di resti; operazioni modulo n; algoritmo di Euclid
 | 10 | Le etichette della Fodina Casol | Biografia di uno strumento | Applica | 40 | 1112 | 152 | Fodina Casol |
 | 11 | L'ultima trasmissione della Bolis Ridu | Dialogo | Approfondisci | 35 | 1044 | 129 | Bolis Ridu |
 | 12 | La luce sui banconi delle Domus vitreae Isto II | Lettura di dati | Applica | 45 | 1251 | 127 | Domus vitreae Isto II |
-| 13 | Il codice della Fodina Elto | Caso della colonia | Approfondisci | 45 | 1186 | 139 | Fodina Elto |
+| 13 | Il codice della Fodina Elto | Caso della colonia | Approfondisci | 45 | 1185 | 139 | Fodina Elto |
 | 14 | Sei limiti sotto l'Arcus Zasa | Modello e limiti | Approfondisci | 40 | 1171 | 131 | Arcus Zasa |
 | 15 | Le simmetrie dei cristalli di Ulter | Ponte fra discipline | Applica | 40 | 1179 | 113 | Crystalli Ulter |
 | 16 | Il voto delle Domus vitreae Nepa | Scienza e società | Base | 35 | 1245 | 160 | Domus vitreae Nepa |
@@ -2319,7 +2319,7 @@ Concetti: convergenza e tolleranza; limite di una funzione; completezza dei real
 | 10 | L'accelerometro del rover della Fodina Lose | Biografia di uno strumento | Applica | 40 | 1182 | 154 | Fodina Lose |
 | 11 | Il paracadute della Bolis Loel | Dialogo | Approfondisci | 35 | 1141 | 132 | Bolis Loel |
 | 12 | La curva di luce dell'Observatorium Marmar | Lettura di dati | Applica | 45 | 1293 | 151 | Observatorium Marmar |
-| 13 | Il serbatoio della Fodina Marora | Caso della colonia | Approfondisci | 45 | 1304 | 161 | Fodina Marora |
+| 13 | Il serbatoio della Fodina Marora | Caso della colonia | Approfondisci | 45 | 1303 | 161 | Fodina Marora |
 | 14 | Sei limiti fra gli Obelisci Ulter | Modello e limiti | Approfondisci | 40 | 1198 | 158 | Obelisci Ulter |
 | 15 | Il sismometro accanto al Saxum Velsil | Ponte fra discipline | Applica | 40 | 1220 | 114 | Saxum Velsil |
 | 16 | L'acqua delle Domus vitreae Casol | Scienza e società | Base | 35 | 1241 | 170 | Domus vitreae Casol |
@@ -2373,7 +2373,7 @@ Concetti: coniche e forme quadratiche; celle di Voronoi; retta di Eulero; punti 
 | 10 | L'astrolabio dell'osservatorio Isne | Biografia di uno strumento | Applica | 40 | 1231 | 132 | Observatorium Isne |
 | 11 | I comandi della sonda Orase | Dialogo | Approfondisci | 35 | 1142 | 120 | Bolis Orase |
 | 12 | I vortici della stazione Rase | Lettura di dati | Applica | 45 | 1138 | 103 | Statio tempestatum Rase |
-| 13 | Il binario curvo della miniera Elra | Caso della colonia | Approfondisci | 45 | 1192 | 87 | Fodina Elra |
+| 13 | Il binario curvo della miniera Elra | Caso della colonia | Approfondisci | 45 | 1193 | 87 | Fodina Elra |
 | 14 | Sei limiti fra i camini di Bebe | Modello e limiti | Approfondisci | 40 | 1238 | 128 | Obelisci Bebe |
 | 15 | Le simmetrie dei cristalli di Fenton | Ponte fra discipline | Applica | 40 | 1120 | 142 | Crystalli Fenton |
 | 16 | I rifugi e le serre di Riri | Scienza e società | Base | 35 | 1192 | 159 | Domus vitreae Riri |
@@ -2426,13 +2426,13 @@ Concetti: orbite e punti fissi; costruzione a ragnatela; contrazioni e stime del
 | 09 | Dalle tavolette babilonesi al caos | Storia di una scoperta | Base | 35 | 1168 | 126 | Castrum primae expeditionis |
 | 10 | Il calcolatore di orbite dell'osservatorio Arca | Biografia di uno strumento | Applica | 40 | 1184 | 137 | Observatorium Arca |
 | 11 | Il software della sonda Duver | Dialogo | Approfondisci | 35 | 1105 | 97 | Bolis Duver |
-| 12 | Il termometro della stazione Elsol | Lettura di dati | Applica | 40 | 1176 | 137 | Statio tempestatum Elsol |
-| 13 | Le pompe della miniera Riri | Caso della colonia | Approfondisci | 45 | 1097 | 136 | Fodina Riri |
+| 12 | Il termometro della stazione Elsol | Lettura di dati | Applica | 40 | 1175 | 137 | Statio tempestatum Elsol |
+| 13 | Le pompe della miniera Riri | Caso della colonia | Approfondisci | 45 | 1096 | 136 | Fodina Riri |
 | 14 | Sei confini sulle terrazze di Velza | Modello e limiti | Approfondisci | 45 | 1289 | 129 | Scalae Velza |
 | 15 | Dalle iterazioni all'apprendimento automatico | Ponte fra discipline | Applica | 40 | 1180 | 117 | Excubitorium Verora |
 | 16 | La decisione sulle serre di Solse | Scienza e società | Base | 35 | 1158 | 136 | Domus vitreae Solse |
 | 17 | Le parole delle iterazioni | Glossario ragionato | Base | 25 | 1639 | 88 | base delle stazioni |
-| 18 | Problemi | Banca di problemi | Applica | 90 | 949 | 681 | base delle stazioni |
+| 18 | Problemi | Banca di problemi | Applica | 90 | 950 | 681 | base delle stazioni |
 
 ## 22. Onde, frequenze e ricostruzione
 
@@ -2454,7 +2454,7 @@ Concetti: radici dell'unità e ortogonalità; trasformata discreta di Fourier; r
 | 10 | Il fotometro dell'osservatorio Lora | Biografia di uno strumento | Applica | 40 | 1117 | 117 | Observatorium Lora |
 | 11 | La discesa della sonda Moca | Dialogo | Approfondisci | 35 | 1255 | 172 | Bolis Moca |
 | 12 | Le sonde nel suolo della stazione Raora | Lettura di dati | Applica | 40 | 1114 | 130 | Statio tempestatum Raora |
-| 13 | Il guasto nascosto della miniera Vaora | Caso della colonia | Approfondisci | 45 | 1205 | 162 | Fodina Vaora |
+| 13 | Il guasto nascosto della miniera Vaora | Caso della colonia | Approfondisci | 45 | 1204 | 162 | Fodina Vaora |
 | 14 | Sei cautele fra i camini di Norton | Modello e limiti | Approfondisci | 45 | 1260 | 141 | Obelisci Norton |
 | 15 | Le increspature delle barcane di Lerbe | Ponte fra discipline | Applica | 40 | 1128 | 123 | Arenae Lerbe |
 | 16 | Un'antenna sulle serre di Islo | Scienza e società | Base | 35 | 1134 | 151 | Domus vitreae Islo |
@@ -2481,7 +2481,7 @@ Concetti: grafo pesato e matrice laplaciana; matrice di incidenza e fattorizzazi
 | 10 | Il ponte di misura della stazione Ardu | Biografia di uno strumento | Applica | 40 | 1124 | 175 | Statio tempestatum Ardu |
 | 11 | Fra i cavi del relitto Arne | Dialogo | Approfondisci | 35 | 1148 | 161 | Naufragium Arne |
 | 12 | Il quoziente delle serre di Line | Lettura di dati | Applica | 40 | 1267 | 226 | Domus vitreae Line |
-| 13 | L'aria della miniera Moel | Caso della colonia | Approfondisci | 45 | 1490 | 207 | Fodina Moel |
+| 13 | L'aria della miniera Moel | Caso della colonia | Approfondisci | 45 | 1489 | 207 | Fodina Moel |
 | 14 | I limiti dei bilanci accanto alla sorgente Mifen | Modello e limiti | Approfondisci | 40 | 1242 | 205 | Scaturigo Mifen |
 | 15 | Le strategie degli animali all'avamposto Verar | Ponte fra discipline | Applica | 40 | 1171 | 141 | Excubitorium Verar |
 | 16 | Un cavo nuovo presso le serre di Lover | Scienza e società | Base | 35 | 1125 | 194 | Domus vitreae Lover |

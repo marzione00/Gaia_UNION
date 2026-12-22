@@ -12,7 +12,7 @@ c-vt: 4/3*3.14159265*8
 ---
 ## Tanks to be reused {#serbatoi}
 
-The Fodina Duar was abandoned fourteen years ago, when the vein of sulphur-rich ore ran out. Taking the ore into orbit required reaching the planet’s escape velocity, 14.4 kilometres per second, and the cost by then exceeded the value of the load. The containers, the idle machines and a row of spherical steel tanks were left, of the same type that can be seen on the terraces of {{colonia}}.
+The Fodina Duar was abandoned fourteen years ago, when the vein of sulphur-rich ore ran out. Taking the ore away from the planet required reaching the escape velocity, 14.4 kilometres per second, and the cost by then exceeded the value of the load. The containers, the idle machines and a row of spherical steel tanks were left, of the same type that can be seen on the terraces of {{colonia}}.
 
 The council wants to reuse the tanks as water reserves for the greenhouses. Clelia Tornabuoni, the engineer of the sulphur mine that is still active, takes Livia Righini to inspect them. Each tank is a sphere with an internal radius of 2 metres and a volume of about {{vt|1}} cubic metres. A sensor at the bottom measures the water level, that is the height $h$ of the surface above the lowest point; the growers, on the other hand, need the volume. The laboratory consists in building the table that converts one into the other, and in marking on the level gauge the notches corresponding to 5, 10, 20 and 30 cubic metres.
 

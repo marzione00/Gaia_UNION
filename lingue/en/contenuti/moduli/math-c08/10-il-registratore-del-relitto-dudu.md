@@ -11,7 +11,7 @@ fonti: Matematica di base, course book, chapter “Funzioni”, paragraphs “Le
 ---
 ## The rescue ship {#relitto}
 
-The Naufragium Dudu is a rescue ship that crashed thirty years ago during the descent towards {{colonia}}, through a failure of the braking engines. The air, {{pBar|2}} bar at the surface, slowed the fall, and the hull reached the ground broken in two but recognisable. To put it back into orbit one would have to exceed the planet’s escape velocity, about {{vesc|1}} km/s, and nobody has ever tried.
+The Naufragium Dudu is a rescue ship that crashed thirty years ago during the descent towards {{colonia}}, through a failure of the braking engines. The air, {{pBar|2}} bar at the surface, slowed the fall, and the hull reached the ground broken in two but recognisable. To take it away from the planet one would have to exceed the escape velocity, about {{vesc|1}} km/s, and nobody has ever tried.
 
 Ginevra Salimbeni has recovered from the wreck the flight recorder, an armoured box that stores the altitude, the speed and the state of the engines. Benedetta Marangoni takes the class to see how the instrument turns a flight into a function.
 

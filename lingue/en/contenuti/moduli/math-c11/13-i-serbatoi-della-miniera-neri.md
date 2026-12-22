@@ -11,7 +11,7 @@ fonti: Matematica di base, course book, chapter “Geometria elementare”, para
 ---
 ## A closed mine {#miniera}
 
-The Fodina Neri was abandoned seventeen years ago, when the vein of ore and rare earths ran out. Every load sent into orbit had to exceed the planet’s escape velocity, and in the end shipping cost more than the ore was worth. On the yard containers, idle machines and tanks were left. Agostina Ferrante, who worked here before moving to the Fodina Neel, knows the tanks: three steel cylinders lying on their sides, each with an inner radius of 1.5 m and a length of 7.0 m.
+The Fodina Neri was abandoned seventeen years ago, when the vein of ore and rare earths ran out. Every load sent away from the planet had to exceed the escape velocity, and in the end shipping cost more than the ore was worth. On the yard containers, idle machines and tanks were left. Agostina Ferrante, who worked here before moving to the Fodina Neel, knows the tanks: three steel cylinders lying on their sides, each with an inner radius of 1.5 m and a length of 7.0 m.
 
 The colony {{colonia}} needs a water reserve of 100 m³ for the school’s new module. Ottorino Pagliarini has to decide whether to reuse two of the old tanks or build new ones, and asks Ersilia Mancuso’s class to prepare the comparison. Outside, the mean temperature is {{Tc|0}} degrees, and the water has to be kept liquid: the heat lost through the walls will have to be replaced, and for the same insulation it is proportional to the surface of the tank.
 

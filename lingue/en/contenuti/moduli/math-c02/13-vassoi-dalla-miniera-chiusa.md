@@ -14,7 +14,7 @@ c-lb: 12-2*xb
 ---
 ## Sheets to be salvaged {#lamiere}
 
-The Fodina Veris was abandoned twelve years ago, when the vein of ore in the coastal seabed ran out. Taking the ore into orbit required exceeding the planet’s escape velocity, {{vesc|1}} km/s, and the cost had by then exceeded the value of the load. The tanks, the containers and the idle machines are left. Gianmaria Tavernari, the storekeeper of {{colonia}}, has an idea: the walls of the containers are stainless steel sheets in excellent condition, and the greenhouses need trays for growing seedlings. The sheets, cut into squares with a side of 12 decimetres, could become trays without a lid: cut an equal small square out of each corner and fold the flaps upwards.
+The Fodina Veris was abandoned twelve years ago, when the vein of ore in the coastal seabed ran out. Taking the ore away from the planet required exceeding the escape velocity, {{vesc|1}} km/s, and the cost had by then exceeded the value of the load. The tanks, the containers and the idle machines are left. Gianmaria Tavernari, the storekeeper of {{colonia}}, has an idea: the walls of the containers are stainless steel sheets in excellent condition, and the greenhouses need trays for growing seedlings. The sheets, cut into squares with a side of 12 decimetres, could become trays without a lid: cut an equal small square out of each corner and fold the flaps upwards.
 
 Ermanno Castelvetro and Lucilla Arcangeli join him at the mine to study the project. Gianmaria’s question is precise: the greenhouses ask for trays of 100 litres. How big should the small squares to be cut out be?
 

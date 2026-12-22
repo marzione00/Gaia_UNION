@@ -11,7 +11,7 @@ fonti: Matematica di base, course book, in-depth section “From zeros to the st
 ---
 ## A mine to be reopened {#miniera}
 
-The Fodina Cadu was closed seven years ago, when the vein of copper and iron ran out. Sending the ore into orbit meant overcoming the escape velocity of the planet, and the operation had become more expensive than the load. In the waste heaped up around the shafts, however, there remains an appreciable amount of copper, which the colony {{colonia}} could use for its own cables, without sending it anywhere. Orsola Zanetti proposes reopening the mine with a reduced crew, and the planning office hands her a model of the daily balance. Graziella Ingrassia makes it a case for the class.
+The Fodina Cadu was closed seven years ago, when the vein of copper and iron ran out. Sending the ore away from the planet meant overcoming the escape velocity, and the operation had become more expensive than the load. In the waste heaped up around the shafts, however, there remains an appreciable amount of copper, which the colony {{colonia}} could use for its own cables, without sending it anywhere. Orsola Zanetti proposes reopening the mine with a reduced crew, and the planning office hands her a model of the daily balance. Graziella Ingrassia makes it a case for the class.
 
 ## The model {#modello}
 

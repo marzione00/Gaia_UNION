@@ -11,7 +11,7 @@ fonti: Matematica di base, course book, advanced topic P02 “Vettori, matrici, 
 ---
 ## A crashed courier {#corriere}
 
-The Naufragium Caora is what remains of a courier that crashed thirty-three years ago while it was descending towards the colony {{colonia}}. In so thin an air only the engines could slow the descent, and when they failed the hull hit the ground at high speed and broke in two. Taking it back into orbit would require exceeding the planet’s escape velocity, almost twelve kilometres per second, and nobody has ever tried. Around the two halves of the hull the fragments are scattered, and Agenore Mancinelli, who has to mark out a new track for the mine’s rovers, wants to know in which direction the debris field stretches.
+The Naufragium Caora is what remains of a courier that crashed thirty-three years ago while it was descending towards the colony {{colonia}}. In so thin an air only the engines could slow the descent, and when they failed the hull hit the ground at high speed and broke in two. Taking it away from the planet would require exceeding the escape velocity, almost twelve kilometres per second, and nobody has ever tried. Around the two halves of the hull the fragments are scattered, and Agenore Mancinelli, who has to mark out a new track for the mine’s rovers, wants to know in which direction the debris field stretches.
 
 ## The data {#dati}
 

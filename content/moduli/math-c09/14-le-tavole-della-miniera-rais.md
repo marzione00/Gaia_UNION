@@ -12,7 +12,7 @@ c-exc: 433000/(R*R)*180/3.14159265
 ---
 ## Le macchine ferme {#miniera}
 
-La Fodina Rais fu abbandonata sei anni fa, quando il filone di minerale dei fondali costieri si esaurì. Portare il minerale in orbita richiedeva di raggiungere la velocità di fuga del pianeta, circa {{vesc|1}} km/s, e il costo aveva ormai superato il valore del carico. Restano i serbatoi, i container e le macchine ferme, e in un container l'archivio della miniera.
+La Fodina Rais fu abbandonata sei anni fa, quando il filone di minerale dei fondali costieri si esaurì. Portare il minerale lontano dal pianeta richiedeva di raggiungere la velocità di fuga, circa {{vesc|1}} km/s, e il costo aveva ormai superato il valore del carico. Restano i serbatoi, i container e le macchine ferme, e in un container l'archivio della miniera.
 
 Corrado Pallavicini vi ha trovato le tavole delle maree usate dai minatori, e un registro dei guasti: due volte, in pochi anni, la marea aveva sommerso i rover sui fondali in un momento in cui le tavole la davano bassa. Ottavia Lanzoni porta la classe a capire che cosa fosse andato storto, e la ricerca diventa una rassegna dei limiti degli strumenti studiati.
 

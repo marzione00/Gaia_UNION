@@ -6,11 +6,11 @@ Il programma dei moduli chiede venti moduli per pianeta scritti per quel pianeta
 
 ## Quanto è grande il programma
 
-I 125 pianeti con moduli portano 2365 moduli e 2.867.814 parole, di cui 426.915 nell'autovalutazione (15%), con 8539 esercizi e domande di controllo, 19.004 sezioni e 102.890 minuti di lavoro dichiarati. Le 30 aree della galassia hanno tutte almeno un pianeta con moduli.
+I 125 pianeti con moduli portano 2365 moduli e 2.867.797 parole, di cui 426.915 nell'autovalutazione (15%), con 8539 esercizi e domande di controllo, 19.004 sezioni e 102.890 minuti di lavoro dichiarati. Le 30 aree della galassia hanno tutte almeno un pianeta con moduli.
 
 | Disciplina | Pianeti | Moduli | Parole | Autovalutazione | Esercizi | Concetti distinti |
 |---|---:|---:|---:|---:|---:|---:|
-| Matematica | 25 | 450 | 559.264 | 14% | 1702 | 466 |
+| Matematica | 25 | 450 | 559.247 | 14% | 1702 | 466 |
 | Fisica | 40 | 720 | 895.049 | 14% | 2658 | 597 |
 | Chimica | 25 | 497 | 570.572 | 15% | 1639 | 437 |
 | Biologia | 35 | 698 | 842.929 | 17% | 2540 | 711 |
@@ -45,28 +45,28 @@ Parole del modulo più corto e del più lungo nell'ultima colonna.
 | Pianeta | Disciplina | Moduli | Tipi | Parole | Autovalutazione | Esercizi | Concetti | Luoghi | Corto / lungo |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---|
 | 1. Linguaggio e ragionamento matematico | Matematica | 18 | 16 | 22.148 | 15% | 59 | 21 | 17 | 774 / 1624 |
-| 2. Algebra | Matematica | 18 | 16 | 22.151 | 15% | 62 | 20 | 17 | 677 / 1714 |
-| 3. Radicali | Matematica | 18 | 16 | 22.165 | 17% | 65 | 19 | 17 | 1011 / 1526 |
-| 4. Equazioni e sistemi | Matematica | 18 | 16 | 22.158 | 15% | 65 | 19 | 17 | 757 / 1694 |
-| 5. Disequazioni | Matematica | 18 | 16 | 22.158 | 14% | 65 | 19 | 17 | 776 / 1616 |
+| 2. Algebra | Matematica | 18 | 16 | 22.150 | 15% | 62 | 20 | 17 | 677 / 1714 |
+| 3. Radicali | Matematica | 18 | 16 | 22.164 | 17% | 65 | 19 | 17 | 1011 / 1526 |
+| 4. Equazioni e sistemi | Matematica | 18 | 16 | 22.157 | 15% | 65 | 19 | 17 | 757 / 1694 |
+| 5. Disequazioni | Matematica | 18 | 16 | 22.157 | 14% | 65 | 19 | 17 | 776 / 1616 |
 | 6. Esponenziali e logaritmi | Matematica | 18 | 16 | 22.200 | 14% | 58 | 20 | 17 | 759 / 1987 |
 | 7. Geometria analitica | Matematica | 18 | 16 | 22.218 | 14% | 69 | 19 | 17 | 927 / 1729 |
-| 8. Funzioni | Matematica | 18 | 16 | 22.192 | 13% | 69 | 19 | 17 | 964 / 1726 |
-| 9. Trigonometria | Matematica | 18 | 16 | 22.155 | 12% | 83 | 19 | 17 | 646 / 1700 |
+| 8. Funzioni | Matematica | 18 | 16 | 22.190 | 13% | 69 | 19 | 17 | 964 / 1726 |
+| 9. Trigonometria | Matematica | 18 | 16 | 22.154 | 12% | 83 | 19 | 17 | 646 / 1700 |
 | 10. Combinatoria, probabilità e statistica | Matematica | 18 | 16 | 22.193 | 14% | 68 | 19 | 17 | 980 / 1543 |
-| 11. Geometria elementare | Matematica | 18 | 16 | 22.230 | 13% | 69 | 19 | 17 | 842 / 1636 |
-| 12. Dagli zeri alla struttura di un polinomio | Matematica | 18 | 16 | 22.153 | 12% | 81 | 19 | 17 | 576 / 1532 |
+| 11. Geometria elementare | Matematica | 18 | 16 | 22.229 | 13% | 69 | 19 | 17 | 842 / 1636 |
+| 12. Dagli zeri alla struttura di un polinomio | Matematica | 18 | 16 | 22.152 | 12% | 81 | 19 | 17 | 576 / 1532 |
 | 13. Esistenza, unicità e approssimazione | Matematica | 18 | 16 | 22.131 | 13% | 66 | 19 | 17 | 880 / 1534 |
-| 14. Ragionamento, conteggio e infinito | Matematica | 18 | 16 | 22.173 | 12% | 65 | 19 | 17 | 866 / 1639 |
-| 15. Vettori, matrici, dati e vincoli | Matematica | 18 | 16 | 22.182 | 13% | 65 | 19 | 17 | 711 / 1544 |
-| 16. Complessi, aritmetica e polinomi | Matematica | 18 | 16 | 22.177 | 13% | 68 | 20 | 17 | 903 / 1629 |
-| 17. Limiti, variazione e accumulazione | Matematica | 18 | 16 | 22.192 | 13% | 73 | 18 | 17 | 715 / 1591 |
+| 14. Ragionamento, conteggio e infinito | Matematica | 18 | 16 | 22.171 | 12% | 65 | 19 | 17 | 866 / 1639 |
+| 15. Vettori, matrici, dati e vincoli | Matematica | 18 | 16 | 22.180 | 13% | 65 | 19 | 17 | 711 / 1544 |
+| 16. Complessi, aritmetica e polinomi | Matematica | 18 | 16 | 22.176 | 13% | 68 | 20 | 17 | 903 / 1629 |
+| 17. Limiti, variazione e accumulazione | Matematica | 18 | 16 | 22.191 | 13% | 73 | 18 | 17 | 715 / 1591 |
 | 18. Radici, campi e nuovi sistemi numerici | Matematica | 18 | 16 | 22.759 | 14% | 69 | 18 | 17 | 1014 / 1637 |
-| 19. Geometrie, trasformazioni e simmetrie | Matematica | 18 | 16 | 22.164 | 14% | 69 | 18 | 17 | 995 / 1572 |
+| 19. Geometrie, trasformazioni e simmetrie | Matematica | 18 | 16 | 22.165 | 14% | 69 | 18 | 17 | 995 / 1572 |
 | 20. Probabilità, informazione e fenomeni collettivi | Matematica | 18 | 16 | 22.165 | 14% | 68 | 18 | 17 | 1064 / 1677 |
-| 21. Iterazioni, stabilità e precisione numerica | Matematica | 18 | 16 | 22.250 | 13% | 76 | 18 | 17 | 949 / 1639 |
-| 22. Onde, frequenze e ricostruzione | Matematica | 18 | 16 | 22.121 | 14% | 68 | 18 | 17 | 959 / 1613 |
-| 23. Reti, conservazione e strategie | Matematica | 18 | 16 | 26.069 | 17% | 68 | 18 | 17 | 1073 / 2290 |
+| 21. Iterazioni, stabilità e precisione numerica | Matematica | 18 | 16 | 22.249 | 13% | 76 | 18 | 17 | 950 / 1639 |
+| 22. Onde, frequenze e ricostruzione | Matematica | 18 | 16 | 22.120 | 14% | 68 | 18 | 17 | 959 / 1613 |
+| 23. Reti, conservazione e strategie | Matematica | 18 | 16 | 26.068 | 17% | 68 | 18 | 17 | 1073 / 2290 |
 | 24. Scala, energia, equilibrio e trasformazioni | Matematica | 18 | 16 | 22.444 | 17% | 68 | 18 | 17 | 963 / 1879 |
 | 25. Oscillazioni, molecole e quantizzazione | Matematica | 18 | 16 | 22.316 | 15% | 66 | 18 | 17 | 1052 / 1750 |
 | 26. Misure, unità e incertezza | Fisica | 18 | 16 | 22.444 | 16% | 55 | 18 | 17 | 866 / 1788 |

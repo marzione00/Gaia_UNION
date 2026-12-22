@@ -61,7 +61,7 @@ Con le letture dei minuti 2, 3 e 4 si ottiene circa 19,14; con quelle dei minuti
 
 Soravi nota che i risultati saltano in modo irregolare. Benvenuta indica il denominatore: è la differenza fra due differenze, e verso la fine vale pochi centesimi, dello stesso ordine del rumore. Una differenza seconda di numeri quasi uguali è ancora più esposta alla cancellazione di una differenza prima. La formula di Aitken è esatta per una successione geometrica senza rumore, e diventa inaffidabile quando il rumore pesa sulle differenze seconde. Il metodo che usa tutte le letture per stimare $q$, e poi due letture per il limite, è più robusto.
 
-Ludovina aggiunge un'osservazione pratica sul momento in cui fermarsi. Dopo una cinquantina di minuti le differenze fra letture successive diventano di qualche centesimo, dello stesso ordine del rumore del termometro, e la stima a posteriori perde significato: una differenza dovuta al rumore, moltiplicata per 4, darebbe una garanzia falsa. Da quel momento conviene fare la media di molte letture, che riduce il rumore, invece di confrontare due letture consecutive.
+Ludovina aggiunge un'osservazione pratica sul momento in cui fermarsi. Dopo circa venticinque minuti le differenze fra letture successive scendono a un centesimo, dello stesso ordine del rumore del termometro, e la stima a posteriori perde significato: una differenza dovuta al rumore, moltiplicata per 4, darebbe una garanzia falsa. Da quel momento conviene fare la media di molte letture, che riduce il rumore, invece di confrontare due letture consecutive.
 
 ## Che cosa resta {#bilancio}
 

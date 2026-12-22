@@ -11,7 +11,7 @@ fonti: Matematica di base, course book, chapter “Inequalities”, paragraphs �
 ---
 ## The closed mine {#miniera}
 
-The Fodina Rine was abandoned thirty-two years ago, when the vein of water ice ran out. Taking the ice into orbit required reaching the planet’s escape velocity, {{vesc|1}} km/s, and the mine sold only to the colony; when output fell, the cost exceeded the value of the load. In the yard there are still empty tanks, stacked containers and excavators that have been idle for three decades.
+The Fodina Rine was abandoned thirty-two years ago, when the vein of water ice ran out. Taking the ice away from the planet required reaching the escape velocity, {{vesc|1}} km/s, and the mine sold only to the colony; when output fell, the cost exceeded the value of the load. In the yard there are still empty tanks, stacked containers and excavators that have been idle for three decades.
 
 Fiammetta Folengo has found in the archive of {{colonia}} the production register of the last eight years of activity, and takes it to Galeazzo Malaspina for an exercise. The mine covered its costs if it extracted at least 280 tonnes of ice a year, between wages, energy and rover maintenance. Galeazzo has to understand until which year the mine stayed at break-even, and whether the closure could have been foreseen.
 

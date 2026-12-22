@@ -12,7 +12,7 @@ c-ve: vesc
 ---
 ## The problem {#problema}
 
-The Fodina Duli was abandoned twenty-seven years ago, when the vein of silicates ran out. Taking the ore into orbit required reaching the planet’s escape velocity, {{ve|1}} km/s, and the cost had exceeded the value of the load. The tanks, the containers and the idle machines were left. For the same reason, sending those steel sheets into orbit is not worthwhile; reusing them on the planet is.
+The Fodina Duli was abandoned twenty-seven years ago, when the vein of silicates ran out. Taking the ore away from the planet required reaching the escape velocity, {{ve|1}} km/s, and the cost had exceeded the value of the load. The tanks, the containers and the idle machines were left. For the same reason, sending those steel sheets into orbit is not worthwhile; reusing them on the planet is.
 
 The council of {{colonia}} wants to turn them into storehouses for the expeditions’ equipment. Corrado Bentivoglio, the geologist who knows the mine, has drawn up the inventory: once the containers are dismantled and the corroded sheets discarded, about 300 square metres of usable surface are left. The walls of the storehouses must be 2.5 metres high. The floor is the rock itself, levelled, without sheets. Elena Castagnola and her class are given the task of preparing the calculations for the council.
 

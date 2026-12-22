@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, argomento avanzato P08 «Iterazio
 ---
 ## I dati {#dati}
 
-Alcuni problemi riprendono situazioni incontrate nella colonia {{colonia}} e nei siti vicini: la vasca dei bioreattori, gli impollinatori delle serre di Vapa, il calcolatore di orbite dell'osservatorio Arca, il regolatore delle pompe della miniera Riri, i regolatori di albedo che imparano dai dati. Gli altri sono problemi astratti. Gli angoli sono in radianti. Quando un problema parla di cifre significative, ogni risultato intermedio va arrotondato a quel numero di cifre prima di proseguire.
+Alcuni problemi riprendono situazioni incontrate nella colonia {{colonia}} e nei siti vicini: la vasca dei bioreattori, gli impollinatori delle serre di Vapa, il calcolatore di orbite dell'osservatorio Arca, il regolatore delle pompe della miniera Riri, il programma dell'avamposto Verora che impara dai dati. Gli altri sono problemi astratti. Gli angoli sono in radianti. Quando un problema parla di cifre significative, ogni risultato intermedio va arrotondato a quel numero di cifre prima di proseguire.
 
 ## Come verificare un risultato {#verifica}
 

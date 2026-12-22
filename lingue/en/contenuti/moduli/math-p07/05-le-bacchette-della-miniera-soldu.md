@@ -25,10 +25,10 @@ After an hour of throws the class has recorded 120 chords. The distances fall in
 
 | distance $t$ | observed | uniform end points | uniform distance | uniform midpoint |
 |---|---|---|---|---|
-| da 0 a 0.25 | 32 | 19.3 | 30 | 7.5 |
-| da 0.25 a 0.5 | 26 | 20.7 | 30 | 22.5 |
-| da 0.5 a 0.75 | 31 | 24.8 | 30 | 37.5 |
-| da 0.75 a 1 | 31 | 55.2 | 30 | 52.5 |
+| 0 to 0.25 | 32 | 19.3 | 30 | 7.5 |
+| 0.25 to 0.5 | 26 | 20.7 | 30 | 22.5 |
+| 0.5 to 0.75 | 31 | 24.8 | 30 | 37.5 |
+| 0.75 to 1 | 31 | 55.2 | 30 | 52.5 |
 
 The columns of the models give the counts expected for 120 chords. The observations closely follow the second model. The first and the third predict many chords near the edge, more than 50 in the last class, while the throws produced 31 of them; the third also predicts only 7 or 8 chords in the class nearest the centre, against the 32 observed. The chords longer than the side are $32+26=58$, a fraction of $0.483$.
 
