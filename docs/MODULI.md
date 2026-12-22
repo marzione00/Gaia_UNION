@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.867.686 parole, di cui 426.896 negli esercizi e nelle domande di autovalutazione (15%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.867.698 parole, di cui 426.896 negli esercizi e nelle domande di autovalutazione (15%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -69,7 +69,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 12. Dagli zeri alla struttura di un polinomio | 18 | 16 | 6 | 22.153 | 12% | 81 | 705 |
 | 13. Esistenza, unicità e approssimazione | 18 | 16 | 6 | 22.131 | 13% | 66 | 705 |
 | 1. Linguaggio e ragionamento matematico | 18 | 16 | 6 | 22.148 | 15% | 59 | 660 |
-| 2. Algebra | 18 | 16 | 6 | 22.139 | 15% | 62 | 665 |
+| 2. Algebra | 18 | 16 | 6 | 22.151 | 15% | 62 | 665 |
 | 3. Radicali | 18 | 16 | 6 | 22.158 | 17% | 65 | 660 |
 | 4. Equazioni e sistemi | 18 | 16 | 6 | 22.154 | 15% | 65 | 675 |
 | 5. Disequazioni | 18 | 16 | 6 | 22.149 | 14% | 65 | 670 |
@@ -1967,11 +1967,11 @@ Concetti: monomi e grado; monomi simili e riduzione; polinomi e grado; operazion
 | 09 | Dalle parole alle lettere | Storia di una scoperta | Base | 30 | 1249 | 197 | Castrum primae expeditionis |
 | 10 | La macchina delle differenze | Biografia di uno strumento | Applica | 30 | 1255 | 208 | Bolis Oraar |
 | 11 | Tre forme per una buca | Dialogo | Approfondisci | 30 | 1317 | 202 | Naufragium Dumar |
-| 12 | Il profilo dell'arco | Lettura di dati | Applica | 30 | 1131 | 193 | Arcus Lernor |
+| 12 | Il profilo dell'arco | Lettura di dati | Applica | 30 | 1145 | 193 | Arcus Lernor |
 | 13 | Vassoi dalla miniera chiusa | Caso della colonia | Approfondisci | 40 | 1143 | 214 | Fodina Veris |
 | 14 | Dove i polinomi si fermano | Modello e limiti | Approfondisci | 35 | 1222 | 215 | Excubitorium Marca |
 | 15 | Tre punti bastano | Ponte fra discipline | Applica | 30 | 1496 | 215 | Saxum Peler |
-| 16 | Una formula per dividere la spesa | Scienza e società | Base | 25 | 1158 | 176 | Excubitorium Lolo |
+| 16 | Una formula per dividere la spesa | Scienza e società | Base | 25 | 1156 | 176 | Excubitorium Lolo |
 | 17 | Le parole dell'algebra | Glossario ragionato | Base | 25 | 919 | 120 | base delle stazioni |
 | 18 | Problemi | Banca di problemi | Applica | 90 | 677 | 540 | base delle stazioni |
 
