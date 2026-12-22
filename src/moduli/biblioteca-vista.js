@@ -19,7 +19,6 @@ export class ModuleLibrary {
         this.list = catalogueOf(index); this.planets = planetsOf(index); this.byKey = new Map(this.list.map(e => [e.key, e]));
         this.tab = 'cerca'; this.query = ''; this.filters = {}; this.limit = STEP; this.visible = false; this.subtitles = null; this.paths = null; this.pathError = '';
         this.root = Object.assign(document.createElement('div'), { className: 'libro moduli biblioteca', hidden: true });
-        this.root.setAttribute?.('role', 'group'); this.root.setAttribute?.('aria-label', 'Biblioteca dei moduli');
         document.body?.append?.(this.root);
         this.root.addEventListener?.('click', e => this.click(e));
         this.root.addEventListener?.('input', e => this.input(e));
@@ -53,7 +52,7 @@ export class ModuleLibrary {
         const read = this.list.filter(e => this.state(e) === 'letto').length;
         const tabs = [['cerca', 'Cerca'], ['percorsi', 'Percorsi tematici'], ['avanzamento', 'Avanzamento']].map(([k, v]) => `<button data-scheda="${k}" role="tab" aria-selected="${this.tab === k}">${v}</button>`).join('');
         const body = this.tab === 'percorsi' ? this.pathsHtml() : this.tab === 'avanzamento' ? this.progressHtml() : this.searchHtml();
-        this.root.innerHTML = `<main class="libro-pagina" tabindex="-1"><div class="libro-colonna">
+        this.root.innerHTML = `<main class="libro-pagina" tabindex="-1" aria-label="Biblioteca dei moduli"><div class="libro-colonna">
  <div class="libro-strumenti-mobile"><button data-azione="chiudi">Chiudi</button></div>
  <header class="libro-testata"><p class="libro-occhiello">Biblioteca dei moduli</p><h1>I moduli dei pianeti</h1>
  <p class="libro-sottotitolo">Tutti i moduli didattici della galassia in un unico luogo: cerca un argomento, segui un percorso fra le discipline o riprendi da dove eri rimasto. Ogni modulo si apre qui, e «Vai al luogo» porta nel punto del pianeta dove è ambientato.</p>

@@ -1,3 +1,38 @@
+# Collaudo GAIA 2.7.0
+
+Eseguito il 22 dicembre 2026 sul ramo `feat/2.7.0-ripasso`, costruito sopra la 2.6.0 (pull request #133), con Node.js 22.
+
+| Controllo | Comando | Risultato |
+|---|---|---:|
+| Test Node | `node --test tests/*.test.mjs` | 1002 / 1002 |
+| Prova condivisa, impronta, fogli, codice QR, diario fra due schede | `node --test tests/leggera.test.mjs` | 10 / 10 |
+| Figure nei moduli: scelte, calcoli, didascalie, SVG presenti | `node --test tests/figure-moduli.test.mjs` | 4 / 4 |
+| Indici aggiornati | `node scripts/quiz-modelli.mjs --check`, `node scripts/ricerca.mjs --check`, `node scripts/moduli.mjs --check`, `node scripts/varieta-moduli.mjs --check` | i file corrispondono al codice |
+| Segni accostati, coefficienti unitari, testo e spiegazione | `node tools/qa_quiz_segni.mjs` | nessuno |
+| Riferimenti e risorse, nessun Canvas 2D e nessun file di carattere | `node scripts/check.mjs` | 4463 / 4463 |
+| Distribuzione `dist/` servita via HTTP | `node scripts/http_smoke.mjs` | 363 controlli |
+| Flussi applicativi | `node tools/qa_application_curriculum.mjs` | 283 controlli |
+| Atlante in Chromium con WebGL 2 | `python3 tools/qa_atlas_browser.py --root dist` | 23 controlli |
+| Console in Chromium: figure, STUDIA, PADRONANZA, RECUPERO, ripresa con la rete lenta, DOCENTE | `python3 tools/qa_console_browser.py` | 116 controlli |
+| Versione leggera e pagina del docente in Chromium, a 1280 × 900 e 390 × 844 | `python3 tools/qa_leggera_browser.py` | 83 controlli |
+| Versione leggera, pagina del docente e sito 3D in WebKitGTK 2.52 | `xvfb-run -a python3 tools/qa_webkit.py` | 13 controlli |
+| Coerenza del sito in Chromium | `python3 tools/qa_coerenza_browser.py` | 44 controlli |
+
+Oltre alle suite, una passata unica ha aperto l'elenco dei moduli di tutte le 125 unità nella versione leggera e ha
+composto un quesito per ciascuno dei 2598 modelli a 390 pixel di larghezza: nessun errore di TeX, nessun comando rimasto
+nel testo, nessun quesito più largo dello schermo. I codici QR sono stati letti con ZXing in 67 lunghezze fra 1 e 2300
+caratteri, tutte esatte; OpenCV ne legge 53, perché sui codici grandi il suo lettore si ferma. axe 4.14 non segnala
+violazioni nelle pagine della versione leggera, tranne una cella d'intestazione che contiene soltanto una formula, che
+il lettore di schermo trova in MathML.
+
+Le 394 figure portate nei moduli sono state rilette a campione, oltre duecento coppie di didascalia e sezione, fra cui
+tutte quelle con il punteggio più basso: ne sono uscite undici, per didascalie generiche, etichette sovrapposte o
+sezioni poco pertinenti. Le 25 figure di matematica confrontano i propri calcoli con i numeri del testo prima di
+disegnare.
+
+L'avvio del sito 3D scarica gli stessi file di prima più due moduli di codice: 255 richieste e 37,58 megabyte, contro 253
+e 37,56. WebKitGTK condivide con Safari il motore delle pagine; una prova su iPhone resta da fare.
+
 # Collaudo GAIA 2.6.0
 
 Eseguito il 21 dicembre 2026 sul ramo `feat/2.6.0-biologia`, costruito sopra la 2.5.0 (pull request #132), con Node.js 22.

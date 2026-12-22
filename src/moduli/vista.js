@@ -21,7 +21,6 @@ export class ModuleView {
         this.labels = { chiudi: 'Torna alle stazioni', chiudiBreve: 'Stazioni', biblioteca: 'Tutti i moduli della galassia', ...labels };
         this.unit = null; this.open = false; this.moduleId = null; this.filter = 'tutti'; this.from = null;
         this.root = Object.assign(document.createElement('div'), { className: 'libro moduli', hidden: true });
-        this.root.setAttribute?.('role', 'group'); this.root.setAttribute?.('aria-label', 'Moduli del pianeta');
         document.body?.append?.(this.root);
         this.root.addEventListener?.('click', e => this.click(e));
         this.root.addEventListener?.('keydown', e => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); this.back(); } });
@@ -62,7 +61,7 @@ export class ModuleView {
             return `<li class="moduli-voce" data-famiglia="${t.family}" data-livello="${m.livello}"><button class="moduli-apri" data-modulo="${key}"><span class="moduli-tipo">${escapeHtml(t.name)} · ${LEVELS[m.livello]} · ${m.minuti} min · ${m.parole.toLocaleString('it-IT')} parole</span><span class="moduli-titolo">${escapeHtml(m.titolo)}</span><span class="moduli-luogo">${escapeHtml(place)}</span><span class="moduli-stato">${state}</span></button>${go && m.luogo.type !== 'base' ? `<button class="moduli-vai" data-vai="${key}">Vai al luogo</button>` : ''}</li>`;
         };
         const groups = Object.entries(FAMILIES).map(([f, name]) => { const list = P.moduli.filter(m => TYPES[m.tipo].family === f); return list.length ? `<section class="moduli-famiglia" data-famiglia="${f}"><h2>${escapeHtml(name)}</h2><ul class="moduli-elenco">${list.map(card).join('')}</ul></section>` : ''; }).join('');
-        this.root.innerHTML = `<main class="libro-pagina" tabindex="-1"><div class="libro-colonna">
+        this.root.innerHTML = `<main class="libro-pagina" tabindex="-1" aria-label="Moduli del pianeta"><div class="libro-colonna">
  <div class="libro-strumenti-mobile"><button data-azione="chiudi">${escapeHtml(this.labels.chiudiBreve)}</button></div>
  <header class="libro-testata"><p class="libro-occhiello">Moduli del pianeta · ${escapeHtml(P.area)}</p><h1>${escapeHtml(P.titolo)}</h1><p class="libro-sottotitolo">${escapeHtml(P.carta.angolo)}</p>
  <p class="libro-dati">${P.moduli.length} moduli di ${new Set(P.moduli.map(m => m.tipo)).size} tipi · ${P.parole.toLocaleString('it-IT')} parole · circa ${Math.round(hours)} ore · letti ${done} di ${P.moduli.length}</p></header>

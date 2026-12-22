@@ -40,7 +40,6 @@ export class BookReader {
         // Minimal DOMs (the Node application checks) may lack head, body or window events: the reader then stays inert.
         const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'src/book/reader.css'; (document.head || document.body)?.append?.(css);
         this.root = Object.assign(document.createElement('div'), { className: 'libro', hidden: true });
-        this.root.setAttribute?.('role', 'group'); this.root.setAttribute?.('aria-label', this.labels.region);
         document.body?.append?.(this.root);
         this.root.addEventListener?.('click', e => this.click(e));
         this.root.addEventListener?.('keydown', e => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); this.onClose?.(); } });
@@ -83,7 +82,7 @@ export class BookReader {
 <nav class="libro-indice" aria-label="${escapeHtml(this.labels.toc)}"><h2>${escapeHtml(this.labels.toc)}</h2><ol>${toc}</ol>
  <div class="libro-avanzamento"><span data-avanzamento></span><div class="libro-barra-progresso"><span data-barra></span></div></div>
  <div class="libro-azioni"><button data-azione="chiudi">${escapeHtml(this.labels.close)}</button><button data-azione="stampa">Stampa</button></div></nav>
-<main class="libro-pagina" tabindex="-1"><div class="libro-colonna">
+<main class="libro-pagina" tabindex="-1" aria-label="${escapeHtml(this.labels.region)}"><div class="libro-colonna">
  <div class="libro-strumenti-mobile"><button class="libro-indice-mobile" data-azione="indice">Indice</button><button class="libro-chiudi-mobile" data-azione="chiudi">${escapeHtml(this.labels.closeShort)}</button></div>
  <header class="libro-testata"><p class="libro-occhiello">${escapeHtml(ch.meta.volume || 'Il libro della galassia')}${info.area ? ' · ' + escapeHtml(info.area) : ''}</p><h1>${escapeHtml(ch.meta.titolo || info.title || unit)}</h1>${ch.meta.sottotitolo ? `<p class="libro-sottotitolo">${escapeHtml(ch.meta.sottotitolo)}</p>` : ''}
  ${this.onMission ? `<p class="libro-missione"><button data-azione="missione">Apri la missione dell’unità: lezione guidata, laboratorio e verifica</button></p>` : ''}
