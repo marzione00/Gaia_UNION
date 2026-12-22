@@ -34,7 +34,7 @@ L'ultima proprietà è la chiave per evitare l'errore più comune. Le due forze 
 
 ## Masse diverse, forze uguali {#masse}
 
-Léo pesa più della compagna, e dopo la spinta lui si muove più lentamente di lei. La forza che ciascuno dei due ha ricevuto è la stessa, per il terzo principio; le accelerazioni sono diverse, per il secondo, perché le masse sono diverse. Se la spinta vale 300 N, Léo, con una massa di 90 chilogrammi compresa l'attrezzatura, accelera all'indietro con circa {{at|2}} m/s²; la compagna, con 60 chilogrammi, accelera in avanti con 5 m/s². Il prodotto della massa per l'accelerazione è lo stesso per entrambi, ed è uguale alla forza.
+Léo ha una massa maggiore di quella della compagna, e dopo la spinta lui si muove più lentamente di lei. La forza che ciascuno dei due ha ricevuto è la stessa, per il terzo principio; le accelerazioni sono diverse, per il secondo, perché le masse sono diverse. Se la spinta vale 300 N, Léo, che ha ancora addosso la tuta con le bombole e arriva così a 90 chilogrammi, accelera all'indietro con circa {{at|2}} m/s²; la compagna, con 60 chilogrammi, accelera nel verso opposto con 5 m/s². Il prodotto della massa per l'accelerazione è lo stesso per entrambi, ed è uguale alla forza.
 
 Il caso estremo è la caduta di un oggetto. Una pietra di mezzo chilogrammo lasciata cadere è attirata dal pianeta con il suo peso, circa 4,6 N. Per il terzo principio, la pietra attira il pianeta con una forza uguale, verso l'alto. Il pianeta accelera verso la pietra, ma la sua massa, circa {{mp}} chilogrammi, è così grande che l'accelerazione vale circa {{ap}} m/s², un numero che nessuno strumento potrebbe misurare. La coppia di forze è perfettamente simmetrica; gli effetti no.
 
@@ -50,7 +50,7 @@ Il terzo principio spiega come ci si muove. Una persona che cammina spinge il su
 
 Lo stesso vale per un rover. Le ruote motrici girano e spingono all'indietro il suolo nel punto di contatto; il suolo spinge in avanti le ruote, e quindi il rover. Il motore, da solo, è incapace di far avanzare il rover: produce forze interne, che fanno girare le ruote, e soltanto il suolo, con l'attrito, trasforma quella rotazione in una spinta in avanti. Sulla sabbia molle delle dune, che cede sotto le ruote, il suolo non riesce a spingere abbastanza, e le ruote scavano invece di avanzare. Per questo Yusuf monta sui rover del deserto pneumatici larghi a bassa pressione, che distribuiscono la spinta su una superficie più grande.
 
-In un ambiente quasi senz'aria, come quello del pianeta, il terzo principio è anche il principio dei propulsori delle tute. Un piccolo getto di gas compresso, espulso all'indietro dallo zaino di un tecnico che lavora sulla cupola, spinge il gas all'indietro; il gas spinge il tecnico in avanti. Il gas fa a meno di appoggiarsi all'aria, perché si appoggia al tecnico stesso. È la ragione per cui un razzo funziona nel vuoto.
+In un ambiente quasi senz'aria, come quello del pianeta, il terzo principio è anche il principio dei propulsori delle tute. Un piccolo getto di gas compresso, espulso all'indietro dallo zaino di un tecnico che lavora sulla cupola, mostra come: lo zaino spinge il gas all'indietro, e il gas spinge il tecnico in avanti. Il gas fa a meno di appoggiarsi all'aria, perché si appoggia al tecnico stesso. È la ragione per cui un razzo funziona nel vuoto.
 
 ## Un rover e il suo rimorchio {#rimorchio}
 

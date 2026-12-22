@@ -33,7 +33,7 @@ Il principio d'inerzia ne è un caso particolare: se la risultante è nulla, l'a
 
 ## La massa come inerzia {#massa}
 
-La massa che compare nel secondo principio si chiama massa inerziale: misura quanto un corpo resiste a cambiare velocità. Si può misurare senza bilance, con la sola dinamica. Yusuf lo mostra ai ragazzi della scuola con un carrello su rotaie quasi senza attrito: tirando con la stessa forza nota un carrello vuoto e lo stesso carrello con un carico, e misurando le due accelerazioni, il rapporto fra le accelerazioni dà l'inverso del rapporto fra le masse. Il metodo funziona allo stesso modo su qualunque pianeta e anche nello spazio, dove una bilancia comune non funziona, perché nulla pesa. Gli astronauti in orbita misurano la propria massa proprio così, con un sedile collegato a una molla che oscilla con un periodo che dipende dalla massa.
+La massa che compare nel secondo principio si chiama massa inerziale: misura quanto un corpo resiste a cambiare velocità. Si può misurare senza bilance, con la sola dinamica. Yusuf lo mostra ai ragazzi della scuola con un carrello su rotaie quasi senza attrito: tirando con la stessa forza nota un carrello vuoto e lo stesso carrello con un carico, e misurando le due accelerazioni, il rapporto fra le accelerazioni dà l'inverso del rapporto fra le masse. Il metodo funziona allo stesso modo su qualunque pianeta e anche nello spazio, dove una bilancia comune non funziona, perché tutto a bordo cade insieme. Gli astronauti in orbita misurano la propria massa proprio così, con un sedile collegato a una molla che oscilla con un periodo che dipende dalla massa.
 
 ## Il diagramma delle forze {#diagramma}
 

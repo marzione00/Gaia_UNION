@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.867.875 parole, di cui 426.914 negli esercizi e nelle domande di autovalutazione (15%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.867.906 parole, di cui 426.919 negli esercizi e nelle domande di autovalutazione (15%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -96,7 +96,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 28. Moto rettilineo uniforme | 18 | 16 | 6 | 22.075 | 13% | 51 | 705 |
 | 29. Moto uniformemente accelerato | 18 | 16 | 6 | 22.018 | 14% | 53 | 705 |
 | 30. Traiettorie e lanci | 18 | 16 | 6 | 22.014 | 13% | 56 | 705 |
-| 31. Forze e leggi di Newton | 18 | 16 | 6 | 22.291 | 15% | 55 | 700 |
+| 31. Forze e leggi di Newton | 18 | 16 | 6 | 22.322 | 15% | 55 | 700 |
 | 32. Attrito e vincoli | 18 | 16 | 6 | 22.196 | 14% | 53 | 745 |
 | 33. Lavoro ed energia | 18 | 16 | 6 | 22.213 | 14% | 56 | 745 |
 | 34. Quantità di moto e urti | 18 | 16 | 6 | 22.192 | 14% | 56 | 740 |
@@ -2685,23 +2685,23 @@ Concetti: forza come interazione; forza come vettore e risultante; primo princip
 
 | N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
 |---:|---|---|---|---:|---:|---:|---|
-| 01 | Che cos'è una forza | Capitolo di campo | Base | 45 | 1891 | 135 | Statio Liriva |
-| 02 | La seconda legge in officina | Capitolo di campo | Applica | 50 | 1859 | 141 | Excubitorium Moel |
-| 03 | Azione e reazione | Capitolo di campo | Approfondisci | 55 | 1624 | 102 | Observatorium Isora |
-| 04 | L'attrito della sabbia | Esperimento sul campo | Applica | 40 | 1284 | 61 | Arenae Velter |
+| 01 | Che cos'è una forza | Capitolo di campo | Base | 45 | 1894 | 135 | Statio Liriva |
+| 02 | La seconda legge in officina | Capitolo di campo | Applica | 50 | 1862 | 141 | Excubitorium Moel |
+| 03 | Azione e reazione | Capitolo di campo | Approfondisci | 55 | 1640 | 102 | Observatorium Isora |
+| 04 | L'attrito della sabbia | Esperimento sul campo | Applica | 40 | 1279 | 61 | Arenae Velter |
 | 05 | Una molla e qualche massa | Laboratorio rapido | Base | 30 | 1138 | 116 | Cippus Fengi |
-| 06 | Quanto spinge | Stima di Fermi | Applica | 30 | 1087 | 88 | Lapis Zaler |
-| 07 | Le forze interne si cancellano | Dimostrazione | Approfondisci | 40 | 1096 | 110 | Arcus Zacor |
-| 08 | Il cavo spezzato | Errore del colono | Base | 25 | 1022 | 148 | Naufragium Arca |
+| 06 | Quanto spinge | Stima di Fermi | Applica | 30 | 1089 | 88 | Lapis Zaler |
+| 07 | Le forze interne si cancellano | Dimostrazione | Approfondisci | 40 | 1095 | 110 | Arcus Zacor |
+| 08 | Il cavo spezzato | Errore del colono | Base | 25 | 1019 | 148 | Naufragium Arca |
 | 09 | Da Aristotele a Newton | Storia di una scoperta | Base | 25 | 1267 | 173 | Castrum primae expeditionis |
 | 10 | Il dinamometro e la cella di carico | Biografia di uno strumento | Applica | 30 | 1123 | 170 | Terebra Beal |
-| 11 | Il carretto che tira indietro | Dialogo | Applica | 30 | 1053 | 186 | Pharus Marora |
-| 12 | La bilancia nella gabbia | Lettura di dati | Applica | 35 | 1207 | 199 | Fodina Raora |
-| 13 | Calare un rover nel cratere | Caso della colonia | Applica | 40 | 1030 | 138 | Crater Norrin |
-| 14 | Dove Newton smette di bastare | Modello e limiti | Approfondisci | 40 | 1250 | 113 | Bolis Vapa |
+| 11 | Il carretto che tira indietro | Dialogo | Applica | 30 | 1056 | 190 | Pharus Marora |
+| 12 | La bilancia nella gabbia | Lettura di dati | Applica | 35 | 1205 | 199 | Fodina Raora |
+| 13 | Calare un rover nel cratere | Caso della colonia | Applica | 40 | 1031 | 138 | Crater Norrin |
+| 14 | Dove Newton smette di bastare | Modello e limiti | Approfondisci | 40 | 1260 | 113 | Bolis Vapa |
 | 15 | La dinamica su un foglio | Sintesi | Base | 20 | 967 | 242 | base delle stazioni |
-| 16 | Le forze dentro il corpo | Ponte fra discipline | Applica | 35 | 1247 | 144 | Domus vitreae Neca |
-| 17 | La cintura di sicurezza | Scienza e società | Approfondisci | 40 | 1147 | 167 | Excubitorium Tenpa |
+| 16 | Le forze dentro il corpo | Ponte fra discipline | Applica | 35 | 1248 | 145 | Domus vitreae Neca |
+| 17 | La cintura di sicurezza | Scienza e società | Approfondisci | 40 | 1150 | 167 | Excubitorium Tenpa |
 | 18 | Problemi di dinamica su F-06 | Banca di problemi | Applica | 90 | 999 | 903 | base delle stazioni |
 
 ## 32. Attrito e vincoli

@@ -7,7 +7,7 @@ livello: approfondisci
 minuti: 40
 luogo: sito:sonda
 concetti: limiti del modello newtoniano; sistemi di riferimento inerziali; terzo principio e coppie di interazione; secondo principio della dinamica; massa inerziale
-fonti: Libro della galassia, capitolo «Forze e leggi di Newton», paragrafo «Fin dove valgono le leggi di Newton»; U. Le Verrier, Théorie du mouvement de Mercure, Annales de l'Observatoire de Paris (1859); A. Einstein, Erklärung der Perihelbewegung des Merkur aus der allgemeinen Relativitätstheorie, Sitzungsberichte der Preußischen Akademie der Wissenschaften (1915); N. Ashby, Relativity in the Global Positioning System, Living Reviews in Relativity (2003); R. P. Feynman, R. B. Leighton, M. Sands, The Feynman Lectures on Physics, volume II, capitolo 27
+fonti: Libro della galassia, capitolo «Forze e leggi di Newton», paragrafo «Fin dove vale il modello newtoniano»; U. Le Verrier, Théorie du mouvement de Mercure, Annales de l'Observatoire de Paris (1859); A. Einstein, Erklärung der Perihelbewegung des Merkur aus der allgemeinen Relativitätstheorie, Sitzungsberichte der Preußischen Akademie der Wissenschaften (1915); N. Ashby, Relativity in the Global Positioning System, Living Reviews in Relativity (2003); R. P. Feynman, R. B. Leighton, M. Sands, The Feynman Lectures on Physics, volume II, capitolo 27
 c-gam1: 1/sqrt(1-0.1^2)
 c-gam5: 1/sqrt(1-0.5^2)
 c-gam9: 1/sqrt(1-0.9^2)
@@ -45,9 +45,9 @@ Per la maggior parte dei problemi dell'officina, l'effetto è trascurabile. All'
 
 ## Quarto confine: la gravità forte e le orbite che ruotano {#gravita}
 
-La legge di gravitazione di Newton prevede che un pianeta isolato attorno a una stella percorra un'ellisse fissa, che ritorna sempre uguale a sé stessa. Le perturbazioni degli altri pianeti fanno ruotare lentamente l'ellisse, e il punto di minima distanza dalla stella, il perielio, avanza a ogni giro. Nel 1859 Urbain Le Verrier mostrò che il perielio di Mercurio avanza più di quanto le perturbazioni degli altri pianeti spieghino. L'eccesso, nella stima moderna, vale circa 43 secondi d'arco per secolo. Nel novembre 1915 Einstein calcolò l'avanzamento previsto dalla relatività generale, la sua nuova teoria della gravità, e trovò esattamente quell'eccesso.
+La legge di gravitazione di Newton prevede che un pianeta isolato attorno a una stella percorra un'ellisse fissa, che ritorna sempre uguale a sé stessa. Le perturbazioni degli altri pianeti fanno ruotare lentamente l'ellisse, e il punto di minima distanza dalla stella, il periastro, che per i pianeti del Sole si chiama perielio, avanza a ogni giro. Nel 1859 Urbain Le Verrier mostrò che il perielio di Mercurio avanza più di quanto le perturbazioni degli altri pianeti spieghino. L'eccesso, nella stima moderna, vale circa 43 secondi d'arco per secolo. Nel novembre 1915 Einstein calcolò l'avanzamento previsto dalla relatività generale, la sua nuova teoria della gravità, e trovò esattamente quell'eccesso.
 
-La correzione relativistica cresce quando l'orbita è stretta e la stella è massiccia. {{pianeta}} orbita a circa {{a|3}} unità astronomiche da una stella di tipo {{stella}}, con una massa di circa {{ms|2}} masse solari, e compie un giro in circa {{year|1}} giorni. Supponendo un'orbita circolare, la formula della relatività generale prevede un avanzamento del perielio di circa {{prec|0}} secondi d'arco per secolo, parecchie volte quello di Mercurio. Il programma della sonda lo includeva nelle effemeridi del pianeta.
+La correzione relativistica cresce quando l'orbita è stretta e la stella è massiccia. {{pianeta}} orbita a circa {{a|3}} unità astronomiche da una stella di tipo {{stella}}, con una massa di circa {{ms|2}} masse solari, e compie un giro in circa {{year|1}} giorni. Per un'orbita quasi circolare, la formula della relatività generale prevede un avanzamento del periastro di circa {{prec|0}} secondi d'arco per secolo, parecchie volte quello di Mercurio. Il programma della sonda lo includeva nelle effemeridi del pianeta.
 
 ## Una crepa nel terzo principio {#terzo}
 

@@ -60,7 +60,7 @@ $$ P = m\,g , $$
 
 dove $g$ è l'accelerazione di gravità del luogo, {{g|2}} m/s² sul pianeta. Una persona di 70 chilogrammi pesa qui circa {{pw|0}} newton; sulla Terra peserebbe circa {{pe|0}} newton. La massa resta la stessa ovunque; il peso cambia da un pianeta all'altro.
 
-Nel linguaggio comune peso e massa si confondono, perché sulla Terra si misura la massa pesando e si dice che una persona pesa settanta chili. La fisica li distingue con cura. La massa misura l'inerzia di un corpo, cioè la sua resistenza a cambiare velocità: un carrello carico è più difficile da mettere in moto e da fermare di uno vuoto, su qualunque pianeta e anche nello spazio, dove nulla pesa. Il peso è una forza, e dipende dal corpo che attira. Un modulo successivo mostra che cosa segna una bilancia tarata sulla Terra quando la si porta su un altro pianeta.
+Nel linguaggio comune peso e massa si confondono, perché sulla Terra si misura la massa pesando e si dice che una persona pesa settanta chili. La fisica li distingue con cura. La massa misura l'inerzia di un corpo, cioè la sua resistenza a cambiare velocità: un carrello carico è più difficile da mettere in moto e da fermare di uno vuoto, su qualunque pianeta e anche nello spazio, dove nessuno avverte il proprio peso. Il peso è una forza, e dipende dal corpo che attira. Un modulo successivo mostra che cosa segna una bilancia tarata sulla Terra quando la si porta su un altro pianeta.
 
 ## Quattro interazioni per tutte le forze {#fondamentali}
 

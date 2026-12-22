@@ -46,7 +46,7 @@ Il risultato ha una forma ancora più compatta. Se si definisce il centro di mas
 
 ## Le casse sulla carrucola {#atwood}
 
-Sulla fune della carrucola pendono due casse, di 12 e di 8 chilogrammi. La fune è leggera e inestensibile, e la carrucola è leggera e scorre senza attrito: tre idealizzazioni che rendono la tensione uguale in tutti i punti della fune e le due accelerazioni uguali in modulo. È la macchina che George Atwood descrisse nel 1784 per rallentare la caduta libera.
+Sulla fune della carrucola pendono due casse, di 12 e di 8 chilogrammi. La fune è leggera e inestensibile, e la carrucola è leggera e scorre senza attrito: idealizzazioni che rendono la tensione uguale in tutti i punti della fune e le due accelerazioni uguali in modulo. È la macchina che George Atwood descrisse nel 1784 per rallentare la caduta libera.
 
 Si sceglie come verso positivo, per ciascuna cassa, quello del suo moto: verso il basso per la cassa più pesante, verso l'alto per la più leggera. Il sistema delle due casse e della fune ha forze esterne lungo la direzione del moto: il peso della cassa pesante, che spinge nel verso positivo, e il peso della cassa leggera, che si oppone. La tensione della fune è una forza interna: tira in su entrambe le casse, ed è per il sistema una forza che si cancella, perché la fune, passando sulla carrucola, trasmette lo stesso tiro da una parte all'altra. Applicando la regola lungo la fune:
 

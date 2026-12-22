@@ -7,7 +7,7 @@ livello: applica
 minuti: 30
 luogo: sito:faro
 concetti: terzo principio e coppie di interazione; diagramma di corpo libero; attrito statico e dinamico; secondo principio della dinamica; tensione di fili e funi
-fonti: Libro della galassia, capitolo «Forze e leggi di Newton», paragrafi «Terzo principio» e «Il diagramma di corpo libero»; I. Newton, Philosophiae Naturalis Principia Mathematica (1687), esempio del cavallo che tira una pietra nel commento alla terza legge; il dialogo è di fantasia
+fonti: Libro della galassia, capitolo «Forze e leggi di Newton», paragrafi «Terzo principio: le interazioni sono reciproche» e «Il diagramma di corpo libero»; I. Newton, Philosophiae Naturalis Principia Mathematica (1687), esempio del cavallo che tira una pietra nel commento alla terza legge; il dialogo è di fantasia
 c-rr: 0.05*30*g
 c-ac: (60-0.05*30*g)/30
 c-fs: 50*(60-0.05*30*g)/30+60
@@ -17,7 +17,7 @@ c-atot: (0.6*50*g-0.05*30*g)/80
 ---
 ## La scena {#scena}
 
-La strada del faro corre in piano lungo la cresta, per due chilometri, dalla colonia fino alla torre che segnala il passo ai rover nelle notti di tempesta di polvere. Léo Marchand deve portare al faro un carretto con le lenti di ricambio, trenta chilogrammi in tutto, e lo tira con una corda. Yusuf Demir cammina accanto a lui, con le mani in tasca, e lo lascia faticare.
+La strada del faro corre in piano lungo la cresta, per due chilometri, dalla colonia fino alla torre che segnala il passo ai rover nelle notti di tempesta di polvere. Léo Marchand deve portare al faro un carretto con le lenti di ricambio, trenta chilogrammi in tutto, e lo tira con una corda. Yusuf Demir cammina accanto a lui, con le mani libere, e lo lascia faticare.
 
 ## Il dialogo {#dialogo}
 
@@ -84,5 +84,5 @@ Si studia il sistema: $(50 + 30)\,a = 0{,}6 \times 50 \times {{g|2}} - 0{,}05 \t
 ::: esercizio La bilancia sotto i piedi [base]
 Léo sta fermo, in piedi, sul pavimento dell'officina. Elenca le forze che agiscono su di lui e, per ciascuna, la forza che le fa coppia nel senso del terzo principio. Il peso e la forza normale formano una coppia?
 >>> soluzione
-Su Léo agiscono il peso, esercitato dal pianeta, e la forza normale, esercitata dal pavimento. La coppia del peso è l'attrazione che Léo esercita sul pianeta; la coppia della forza normale è la spinta che i piedi di Léo esercitano sul pavimento. Peso e forza normale agiscono sullo stesso corpo e sono uguali perché Léo è fermo: si equilibrano per il primo principio, e la loro uguaglianza ha un'origine diversa da quella del terzo. Se Léo salta, la forza normale supera il peso, e le due forze smettono di essere uguali.
+Su Léo agiscono il peso, esercitato dal pianeta, e la forza normale, esercitata dal pavimento. La coppia del peso è l'attrazione che Léo esercita sul pianeta; la coppia della forza normale è la spinta che i piedi di Léo esercitano sul pavimento. Peso e forza normale agiscono sullo stesso corpo e sono uguali perché Léo è fermo: si equilibrano per il primo principio, e la loro uguaglianza ha un'origine diversa da quella del terzo. Se Léo salta, nel momento della spinta la forza normale supera il peso, e le due forze smettono di essere uguali.
 :::

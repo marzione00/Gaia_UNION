@@ -7,7 +7,7 @@ livello: applica
 minuti: 35
 luogo: sito:miniera
 concetti: peso apparente; secondo principio della dinamica; forza normale; peso e massa; sistemi di riferimento inerziali
-fonti: Libro della galassia, capitolo «Forze e leggi di Newton», paragrafi «Il secondo principio» e «Le forze di tutti i giorni»; registro di collaudo dell'impianto di estrazione, dati di fantasia costruiti per l'esercizio
+fonti: Libro della galassia, capitolo «Forze e leggi di Newton», paragrafi «Secondo principio: forza, massa e accelerazione» e «Le forze che incontrerai più spesso»; registro di collaudo dell'impianto di estrazione, dati di fantasia costruiti per l'esercizio
 c-pw: 10*g
 c-a1: g-76.6/10
 c-a3: 106.6/10-g
@@ -25,7 +25,7 @@ La bilancia misura la forza normale che il suo piatto esercita sulla massa, e la
 
 ## I dati {#dati}
 
-Il registratore campiona la lettura dieci volte al secondo. La tabella riporta una lettura ogni due secondi, arrotondata al decimo di newton. Il tempo zero corrisponde all'avvio dell'argano.
+Il registratore campiona la lettura dieci volte al secondo. La tabella riporta alcune delle letture, arrotondate al decimo di newton. Il tempo zero corrisponde all'avvio dell'argano.
 
 | tempo (s) | lettura (N) |
 |---:|---:|

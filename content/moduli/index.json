@@ -61031,8 +61031,8 @@
      "Alcuni moduli raccontano come si è passati dall'idea antica che ogni moto richieda un motore all'inerzia di Galileo e di Newton, e come è nato lo strumento che misura le forze; altri seguono la colonia mentre misura l'attrito della sabbia, tara un dinamometro, rimorchia un rover in salita e discute se rendere obbligatorie le cinture di sicurezza. Il percorso termina con una banca di problemi divisa in tre livelli."
     ]
    },
-   "parole": 22291,
-   "autovalutazione": 3336,
+   "parole": 22322,
+   "autovalutazione": 3341,
    "moduli": [
     {
      "id": "m01",
@@ -61041,7 +61041,7 @@
      "tipo": "capitolo",
      "livello": "base",
      "minuti": 45,
-     "parole": 1891,
+     "parole": 1894,
      "autovalutazione": 135,
      "esercizi": 2,
      "sezioni": [
@@ -61077,7 +61077,7 @@
      "tipo": "capitolo",
      "livello": "applica",
      "minuti": 50,
-     "parole": 1859,
+     "parole": 1862,
      "autovalutazione": 141,
      "esercizi": 2,
      "sezioni": [
@@ -61117,7 +61117,7 @@
      "tipo": "capitolo",
      "livello": "approfondisci",
      "minuti": 55,
-     "parole": 1624,
+     "parole": 1640,
      "autovalutazione": 102,
      "esercizi": 2,
      "sezioni": [
@@ -61153,7 +61153,7 @@
      "tipo": "esperimento",
      "livello": "applica",
      "minuti": 40,
-     "parole": 1284,
+     "parole": 1279,
      "autovalutazione": 61,
      "esercizi": 2,
      "sezioni": [
@@ -61221,7 +61221,7 @@
      "tipo": "stima",
      "livello": "applica",
      "minuti": 30,
-     "parole": 1087,
+     "parole": 1089,
      "autovalutazione": 88,
      "esercizi": 2,
      "sezioni": [
@@ -61255,7 +61255,7 @@
      "tipo": "dimostrazione",
      "livello": "approfondisci",
      "minuti": 40,
-     "parole": 1096,
+     "parole": 1095,
      "autovalutazione": 110,
      "esercizi": 2,
      "sezioni": [
@@ -61288,7 +61288,7 @@
      "tipo": "errore",
      "livello": "base",
      "minuti": 25,
-     "parole": 1022,
+     "parole": 1019,
      "autovalutazione": 148,
      "esercizi": 3,
      "sezioni": [
@@ -61380,8 +61380,8 @@
      "tipo": "dialogo",
      "livello": "applica",
      "minuti": 30,
-     "parole": 1053,
-     "autovalutazione": 186,
+     "parole": 1056,
+     "autovalutazione": 190,
      "esercizi": 2,
      "sezioni": [
       "scena",
@@ -61409,7 +61409,7 @@
      "tipo": "dati",
      "livello": "applica",
      "minuti": 35,
-     "parole": 1207,
+     "parole": 1205,
      "autovalutazione": 199,
      "esercizi": 3,
      "sezioni": [
@@ -61441,7 +61441,7 @@
      "tipo": "caso",
      "livello": "applica",
      "minuti": 40,
-     "parole": 1030,
+     "parole": 1031,
      "autovalutazione": 138,
      "esercizi": 3,
      "sezioni": [
@@ -61474,7 +61474,7 @@
      "tipo": "limiti",
      "livello": "approfondisci",
      "minuti": 40,
-     "parole": 1250,
+     "parole": 1260,
      "autovalutazione": 113,
      "esercizi": 2,
      "sezioni": [
@@ -61545,8 +61545,8 @@
      "tipo": "ponte",
      "livello": "applica",
      "minuti": 35,
-     "parole": 1247,
-     "autovalutazione": 144,
+     "parole": 1248,
+     "autovalutazione": 145,
      "esercizi": 2,
      "sezioni": [
       "serre",
@@ -61578,7 +61578,7 @@
      "tipo": "societa",
      "livello": "approfondisci",
      "minuti": 40,
-     "parole": 1147,
+     "parole": 1150,
      "autovalutazione": 167,
      "esercizi": 2,
      "sezioni": [

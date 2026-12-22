@@ -22,7 +22,7 @@ c-td: 20000*(g+100^2/(2*1000))/1000
 ---
 ## Un meteorite nella sabbia {#meteorite}
 
-Sulla piana a est dell'altopiano, i ragazzi della colonia hanno trovato un meteorite di ferro grande come un melone, conficcato per metà nel suolo duro, al centro di una piccola conca. Léo Marchand si chiede con quanta forza abbia colpito il suolo. La domanda è difficile da misurare e facile da stimare, con il secondo principio e un'ipotesi sullo spazio in cui il meteorite si è fermato. Da lì il gruppo allarga la domanda a una scala di forze, dalla più piccola che la colonia conosca alla più grande.
+Sulla piana a est dell'altopiano, i ragazzi della colonia hanno trovato un meteorite di ferro grande come un mandarino, conficcato per metà nel suolo duro, al centro di una piccola conca. Léo Marchand si chiede con quanta forza abbia colpito il suolo. La domanda è difficile da misurare e facile da stimare, con il secondo principio e un'ipotesi sullo spazio in cui il meteorite si è fermato. Da lì il gruppo allarga la domanda a una scala di forze, dalla più piccola che la colonia conosca alla più grande.
 
 ## L'urto {#urto}
 
@@ -50,7 +50,7 @@ La discesa richiede di più. La navetta arriva sopra la colonia a circa cento me
 
 ## Le forze minuscole {#minuscole}
 
-Sotto la soglia del vento sui pannelli ci sono forze che nessuno sente. Due coloni di settanta chilogrammi, seduti a un metro di distanza, si attirano per gravità con una forza di circa {{gc}} N: meno di un milionesimo di newton. È la gravitazione universale, che agisce fra tutti i corpi dotati di massa, ma che diventa importante soltanto quando almeno uno dei due corpi ha una massa enorme, come un pianeta. Nel Settecento Henry Cavendish riuscì a misurare forze di questo ordine fra sfere di piombo, con una bilancia di torsione chiusa in una stanza per evitare le correnti d'aria.
+Sotto la soglia del vento sui pannelli ci sono forze che nessuno sente. Due coloni di settanta chilogrammi, seduti a un metro di distanza, si attirano per gravità con una forza di circa {{gc}} N: meno di un milionesimo di newton. È la gravitazione universale, che agisce fra tutti i corpi dotati di massa, ma che diventa importante soltanto quando almeno uno dei due corpi ha una massa enorme, come un pianeta. Alla fine del Settecento Henry Cavendish riuscì a misurare forze di questo ordine fra sfere di piombo, con una bilancia di torsione chiusa in una stanza per evitare le correnti d'aria.
 
 ## Le forze gigantesche {#gigantesche}
 
