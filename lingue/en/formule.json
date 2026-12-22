@@ -310,5 +310,6 @@
  "mezza sfera": "hemisphere",
  "sfera": "sphere",
  "peso": "weight",
- "sezione": "cross-section"
+ "sezione": "cross-section",
+ "intero": "integer"
 }

@@ -2292,10 +2292,10 @@ Concetti: congruenze e classi di resti; operazioni modulo n; algoritmo di Euclid
 | 10 | Le etichette della Fodina Casol | Biografia di uno strumento | Applica | 40 | 1112 | 152 | Fodina Casol |
 | 11 | L'ultima trasmissione della Bolis Ridu | Dialogo | Approfondisci | 35 | 1044 | 129 | Bolis Ridu |
 | 12 | La luce sui banconi delle Domus vitreae Isto II | Lettura di dati | Applica | 45 | 1251 | 127 | Domus vitreae Isto II |
-| 13 | Il codice della Fodina Elto | Caso della colonia | Approfondisci | 45 | 1188 | 139 | Fodina Elto |
+| 13 | Il codice della Fodina Elto | Caso della colonia | Approfondisci | 45 | 1186 | 139 | Fodina Elto |
 | 14 | Sei limiti sotto l'Arcus Zasa | Modello e limiti | Approfondisci | 40 | 1171 | 131 | Arcus Zasa |
 | 15 | Le simmetrie dei cristalli di Ulter | Ponte fra discipline | Applica | 40 | 1179 | 113 | Crystalli Ulter |
-| 16 | Il voto delle Domus vitreae Nepa | Scienza e società | Base | 35 | 1243 | 160 | Domus vitreae Nepa |
+| 16 | Il voto delle Domus vitreae Nepa | Scienza e società | Base | 35 | 1245 | 160 | Domus vitreae Nepa |
 | 17 | Le parole dei resti e dei polinomi | Glossario ragionato | Base | 25 | 1461 | 122 | base delle stazioni |
 | 18 | Problemi | Banca di problemi | Applica | 90 | 903 | 752 | base delle stazioni |
 

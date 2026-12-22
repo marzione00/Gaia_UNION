@@ -31,7 +31,7 @@ Smeralda spiega perché il conto funziona. Ogni voto è la somma dei suoi tre pe
 
 ## Che cosa vede uno scrutatore {#segreto}
 
-Dalila chiede che cosa sappia Gaudenzio, lo scrutatore A, dopo aver aperto le sue buste. Ha nove numeri scelti a caso, ugualmente probabili fra 0 e 10, che sarebbero stati gli stessi con qualunque voto: non sa nulla. Remigio, lo scrutatore C, riceve numeri calcolati a partire dal voto, ma ciascuno di essi contiene il numero di B, scelto a caso, e si distribuisce anch'esso uniformemente fra 0 e 10. Anche lui non impara nulla.
+Dalila chiede che cosa sappia Gaudenzio, lo scrutatore A, dopo aver aperto le sue buste. Ha nove numeri scelti a caso, ugualmente probabili fra 0 e 10, che sarebbero stati gli stessi con qualunque voto: non sa nulla. Ottavina, che fa da scrutatore C, riceve numeri calcolati a partire dal voto, ma ciascuno di essi contiene il numero di B, scelto a caso, e si distribuisce anch'esso uniformemente fra 0 e 10. Anche lei non impara nulla.
 
 E se due scrutatori si accordassero? A e B insieme vedono i due numeri casuali di ogni coltivatore, indipendenti dal voto. A e C vedono il primo numero e il terzo, che dipende dal voto e dal numero di B, ignoto ad entrambi: per ogni voto possibile c'è esattamente un numero di B che spiega ciò che vedono. Due scrutatori, anche d'accordo, restano all'oscuro. Soltanto tutti e tre insieme potrebbero ricomporre una scheda. È la stessa idea della condivisione di un segreto vista per la Stazione Rava, nella forma più semplice: un polinomio di grado zero diviso in pezzi che si sommano.
 

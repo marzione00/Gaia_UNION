@@ -43,9 +43,9 @@ Dalila esegue la seconda strada, che lavora con due resti più piccoli. Modulo 1
 $$34\cdot9+154\cdot8=1538\equiv42 \pmod{187}.$$
 Le due strade coincidono. Remigio spiega che con moduli grandi la seconda è molto più rapida, perché lavora con numeri di metà lunghezza, e che il confronto fra le due è un controllo prezioso: una discordanza segnalerebbe un errore di calcolo o una chiave costruita male.
 
-## Quinta fase: la risposta dell'avamposto {#risposta}
+## Quinta fase: la risposta della colonia {#risposta}
 
-Dalila chiede come risponderebbe l'avamposto alla colonia. Remigio spiega che servono due chiavi: chi vuole ricevere messaggi cifrati costruisce la propria e ne pubblica la parte pubblica. La classe prepara la chiave dell'avamposto con $p=7$ e $q=13$: $n=91$, $\varphi(91)=6\cdot12=72$, $e=5$, che è primo con 72, e $d=29$, perché $5\cdot29=145=2\cdot72+1$. La colonia cifra il blocco 10 per l'avamposto: $10^2=100\equiv9$, $10^4\equiv81$, e $10^5\equiv81\cdot10=810\equiv82 \pmod{91}$. Dalila decifra con l'esponente 29 e la catena dei quadrati, e ritrova 10. Ognuna delle due parti custodisce soltanto il proprio esponente privato, e nessuno dei due deve mai essere trasmesso.
+Dalila chiede come risponderebbe la colonia all'avamposto. Remigio spiega che servono due chiavi: chi vuole ricevere messaggi cifrati costruisce la propria e ne pubblica la parte pubblica. La classe prepara la chiave dell'avamposto con $p=7$ e $q=13$: $n=91$, $\varphi(91)=6\cdot12=72$, $e=5$, che è primo con 72, e $d=29$, perché $5\cdot29=145=2\cdot72+1$. La colonia cifra il blocco 10 per l'avamposto: $10^2=100\equiv9$, $10^4\equiv81$, e $10^5\equiv81\cdot10=810\equiv82 \pmod{91}$. Dalila decifra con l'esponente 29 e la catena dei quadrati, e ritrova 10. Ognuna delle due parti custodisce soltanto il proprio esponente privato, e nessuno dei due deve mai essere trasmesso.
 
 ## Un messaggio che resta uguale {#fisso}
 

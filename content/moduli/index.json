@@ -51712,7 +51712,7 @@
     "filo": [
      "La colonia Statio Nemo è un insediamento sigillato: moduli pressurizzati collegati da gallerie, perché il pianeta è quasi privo di atmosfera. La pressione al suolo vale 0,000 bar e la temperatura media −57 gradi, vicina a quella che il suolo raggiungerebbe scambiando con lo spazio soltanto radiazione. La gravità è 1,27 volte quella terrestre, e un giorno dura 21,8 ore. Una stella bianco-gialla, più calda e molto più luminosa del Sole, illumina il pianeta da 4,14 unità astronomiche, e un anno dura 2421 giorni terrestri. Attorno al pianeta gira una luna, che a volte passa davanti alla stella e la eclissa. Senza un'aria che li freni, anche i meteoroidi più piccoli arrivano al suolo, e durante le piogge di meteoriti la colonia sospende le uscite.",
      "I moduli di questo pianeta insegnano a scegliere l'insieme di numeri adatto a un problema: le congruenze e le classi di resti, le operazioni che si possono compiere conservando soltanto il resto, l'algoritmo di Euclide e l'identità di Bézout, gli inversi modulari e i divisori dello zero, i teoremi di Eulero e di Fermat sulle potenze che ritornano all'unità, il teorema cinese del resto e le potenze calcolate per quadrati successivi, fino alla costruzione di RSA, alla prova della sua correttezza e ai suoi limiti; i numeri complessi come punti del piano, il prodotto che ruota e dilata, l'esponenziale complesso, le radici dell'unità disposte sui poligoni regolari e i polinomi di Chebyshev nascosti negli angoli multipli; l'algoritmo di Euclide fra polinomi, i campi finiti, l'interpolazione di Lagrange, la condivisione di un segreto fra più persone e i codici che correggono gli errori di trasmissione.",
-     "Alcuni moduli raccontano come l'algoritmo di Euclide, le congruenze, i numeri complessi e la crittografia a chiave pubblica entrarono nella matematica, e come un codice di controllo protegge le etichette dei campioni di una miniera; altri discutono gli errori più frequenti, gli ingranaggi di un nastro trasportatore che spiegano il teorema cinese del resto, una chiave costruita a mano per il ponte radio di un avamposto, la grandezza dei numeri che proteggono un messaggio vero, le trasmissioni incomplete di una sonda caduta, le misure di una serra interpolate con un polinomio, un codice d'accesso diviso fra cinque persone, ciò che questi strumenti non garantiscono, le simmetrie permesse ai cristalli e un voto contato senza leggere le schede. In fondo al percorso si trovano un glossario di trenta voci e quindici problemi ordinati su tre livelli di difficoltà."
+     "Alcuni moduli raccontano come l'algoritmo di Euclide, le congruenze, i numeri complessi e la crittografia a chiave pubblica entrarono nella matematica, e come un codice di controllo protegge le etichette dei campioni di una miniera; altri discutono gli errori più frequenti, i tamburi e gli ingranaggi di un vaglio che spiegano il teorema cinese del resto, una chiave costruita a mano per il ponte radio di un avamposto, la grandezza dei numeri che proteggono un messaggio vero, le trasmissioni incomplete di una sonda caduta, le misure di una serra interpolate con un polinomio, un codice d'accesso diviso fra cinque persone, ciò che questi strumenti non garantiscono, le simmetrie permesse ai cristalli e un voto contato senza leggere le schede. In fondo al percorso si trovano un glossario di trenta voci e quindici problemi ordinati su tre livelli di difficoltà."
     ]
    },
    "parole": 22177,
@@ -52115,7 +52115,7 @@
      "tipo": "caso",
      "livello": "approfondisci",
      "minuti": 45,
-     "parole": 1188,
+     "parole": 1186,
      "autovalutazione": 139,
      "esercizi": 3,
      "sezioni": [
@@ -52213,7 +52213,7 @@
      "tipo": "societa",
      "livello": "base",
      "minuti": 35,
-     "parole": 1243,
+     "parole": 1245,
      "autovalutazione": 160,
      "esercizi": 3,
      "sezioni": [
