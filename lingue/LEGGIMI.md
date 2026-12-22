@@ -27,5 +27,5 @@ Un testo dei contenuti senza traduzione entra in italiano con il segno `italiano
 
 Grafia britannica, con le forme della IUPAC per la chimica (*sulfur*). Punto decimale, virgolette “ ”, nessuna lineetta
 lunga. Unità è *unit*, modulo *module*, tappa *stage*, percorso *path*, dispensa *course book*, diario *journal*,
-verifica *quiz*, simulazione *test* o *practice test*, quesito *question*, laboratorio *lab*. I nomi latini delle navi e
+verifica *quiz*, simulazione *test* o *practice test*, quesito *question*, laboratorio *lab*. I valori senza parole, come «0,5 m», prendono la scrittura inglese da soli. Le dispense in PDF restano in italiano. I nomi latini delle navi e
 dei luoghi restano gli stessi.

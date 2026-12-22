@@ -5,7 +5,7 @@ import { execFileSync } from 'node:child_process';
 import { radice, sorgenti, testiDi, dizionario } from '../scripts/lingua/estrai.mjs';
 import { riscrivi } from '../scripts/lingua/lettore.mjs';
 import { codiceInglese, paginaInglese, costruisci } from '../scripts/lingua/costruisci.mjs';
-import { INTERNI, comune, dizionariDi } from '../scripts/lingua/contenuti.mjs';
+import { INTERNI, comune, dizionariDi, traduciValori } from '../scripts/lingua/contenuti.mjs';
 import { LINGUA, altraLingua, risorsa, avviso, parola } from '../src/lingua.js';
 import { caseLabel } from '../src/ui/toolkit.js';
 import { moduloPer } from '../src/quiz/padronanza.js';
@@ -36,8 +36,14 @@ test('le traduzioni conservano segnaposto e tag, e la grafia inglese', () => {
         assert.ok(!/\b(della|delle|degli|dello|nella|nelle|questa|quella|perché|dalla|dalle)\b/.test(en.replace(/<[^>]*>/g, ' ')), dove);
         // La virgola decimale diventa punto; restano le migliaia e i nomi come nylon-6,6.
         assert.ok(!/\{,\}/.test(en), dove);
-        assert.ok(!/\d,\d(?!\d\d(?!\d))/.test(en.replace('nylon-6,6', '').replace(/\\\(.*?\\\)|\\\[.*?\\\]/gs, ' ')), dove);
+        assert.ok(!/\d,\d(?!\d\d(?!\d))/.test(en.replace(/nylon-6,6|1;24,51,10/g, '').replace(/\\\(.*?\\\)|\\\[.*?\\\]/gs, ' ')), dove);
     }
+});
+test('nelle unità i rimandi portano i titoli inglesi e i valori prendono la scrittura inglese', () => {
+    const com = comune(), titoli = JSON.parse(leggi('content/curriculum/bundle.json')).courses.map(c => c.title).filter(t => t.length > 12);
+    for (const [f, it, en] of voci) if (f.includes('/contenuti/curriculum/')) for (const t of titoli) if (it.includes('«' + t + '»')) assert.ok(en.includes('“' + (com[t] ?? t)), `${f}: ${t} → ${com[t]}: ${en.slice(0, 90)}`);
+    const v = o => traduciValori(o, {});
+    assert.deepEqual(v({ text: '(−1,5; 0,25)', result: '10 000 m', formula: 'pow(2,3)*4', tex: '\\([0,4]\\)' }), { text: '(−1.5; 0.25)', result: '10,000 m', formula: 'pow(2,3)*4', tex: '\\([0,4]\\)' });
 });
 test('ogni segno dei testi dell’interfaccia ha il suo glifo', () => {
     for (const [f, , en] of voci) if (f.includes('/codice/') && !/leggera|book|vista|referto|qr/.test(f)) for (const c of en.replace(/<[^>]*>/g, '')) assert.ok(c in glifi || c === '\n' || c === '\u00b5', `${f}: «${c}» in ${en.slice(0, 80)}`);

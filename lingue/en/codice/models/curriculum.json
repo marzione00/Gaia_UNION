@@ -412,5 +412,7 @@
  "10¹⁵ kg": null,
  "constant": null,
  "increases": null,
- "decreases": null
+ "decreases": null,
+ "!u.E.": "e.u.",
+ "!u.l.": "l.u."
 }
