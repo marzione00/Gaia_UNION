@@ -43,7 +43,7 @@ Le memorie del 1668 non chiusero la discussione. Gli urti elastici conservano du
 
 ## Che cosa insegna la storia {#lezione}
 
-La storia delle leggi degli urti mostra due cose. La prima riguarda il segno: la differenza fra la quantità di moto di Descartes e quella di Wallis è soltanto il verso del moto, ma quella differenza separa sette regole sbagliate da una legge esatta. La seconda riguarda il metodo: le regole giuste arrivarono quando si cominciò a confrontarle con esperimenti accurati, e quando Huygens usò un principio di simmetria, la relatività del moto, per estendere un caso semplice a tutti gli altri. Entrambe le idee, le grandezze con il segno e i principi di simmetria, sono al centro della fisica di oggi.
+La storia delle leggi degli urti mostra due cose. La prima riguarda il segno: la differenza fra la quantità di moto di Descartes e quella di Wallis è soltanto il verso del moto, ma quella differenza separa sette regole, quasi tutte sbagliate, da una legge esatta. La seconda riguarda il metodo: le regole giuste arrivarono quando si cominciò a confrontarle con esperimenti accurati, e quando Huygens usò un principio di simmetria, la relatività del moto, per estendere un caso semplice a tutti gli altri. Entrambe le idee, le grandezze con il segno e i principi di simmetria, sono al centro della fisica di oggi.
 
 Teodora chiude la lezione davanti al cippo leggendo la placca dell'approdo. L'urto della prima chiatta contro gli scogli, completamente anelastico, conservò la quantità di moto della chiatta trasferendola alla riva, e quindi al pianeta, e trasformò in calore e in legno scheggiato quasi tutta la sua energia cinetica.
 

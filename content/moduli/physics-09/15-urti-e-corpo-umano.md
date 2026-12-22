@@ -7,7 +7,7 @@ livello: approfondisci
 minuti: 40
 luogo: sito:spedizione
 concetti: impulso di una forza; teorema dell'impulso; forza media in un urto; quantità di moto; energia cinetica negli urti
-fonti: Libro della galassia, capitolo «Quantità di moto e urti», paragrafo «Quantità di moto e impulso»; J. Olivier, P. Creighton, Bicycle Injuries and Helmet Use: A Systematic Review and Meta-Analysis, International Journal of Epidemiology 46 (2017); R. Høye, Bicycle Helmets: To Wear or Not to Wear? A Meta-Analysis, Accident Analysis and Prevention 117 (2018); norma EN 1078 sui caschi per ciclisti
+fonti: Libro della galassia, capitolo «Quantità di moto e urti», paragrafo «Quantità di moto e impulso»; J. Olivier, P. Creighton, Bicycle Injuries and Helmet Use: A Systematic Review and Meta-Analysis, International Journal of Epidemiology 46 (2017); A. Høye, Bicycle Helmets: To Wear or Not to Wear? A Meta-Analysis, Accident Analysis and Prevention 117 (2018); norma EN 1078 sui caschi per ciclisti
 c-vh: sqrt(2*g*1.5)
 c-vhe: sqrt(2*9.80665*1.5)
 c-a0: 2*g*1.5/(2*0.005)/9.80665
@@ -35,7 +35,7 @@ Le norme fissano i limiti delle prove. La norma europea sui caschi per ciclisti,
 
 ## Che cosa dice la medicina {#medicina}
 
-Che i caschi riducano le ferite alla testa nelle cadute reali è una domanda di epidemiologia, e la risposta viene dal confronto fra molti studi. Una revisione pubblicata nel 2017 da Jake Olivier e Prudence Creighton, che ha raccolto 40 studi su circa 64 000 ciclisti feriti, ha trovato che l'uso del casco si associa a una riduzione delle probabilità di ferite alla testa di circa la metà, di ferite gravi alla testa di circa il 69 per cento e di ferite mortali alla testa di circa il 65 per cento. Una revisione successiva, di Rune Høye, ha ottenuto stime simili.
+Che i caschi riducano le ferite alla testa nelle cadute reali è una domanda di epidemiologia, e la risposta viene dal confronto fra molti studi. Una revisione pubblicata nel 2017 da Jake Olivier e Prudence Creighton, che ha raccolto 40 studi su circa 64 000 ciclisti feriti, ha trovato che l'uso del casco si associa a una riduzione delle probabilità di ferite alla testa di circa la metà, di ferite gravi alla testa di circa il 69 per cento e di ferite mortali alla testa di circa il 65 per cento. Una revisione successiva, di Alena Høye, ha ottenuto stime simili.
 
 Il dibattito sui caschi riguarda però anche altre questioni. Alcuni studiosi sostengono che rendere obbligatorio il casco riduca il numero di persone che vanno in bicicletta, con un danno per la salute pubblica che potrebbe superare il beneficio delle ferite evitate; altri ritengono questo effetto piccolo. La fisica dell'urto dice che il casco riduce la forza sul cervello; quanto questo conti per la salute di una popolazione dipende da comportamenti e scelte che la fisica da sola non decide.
 

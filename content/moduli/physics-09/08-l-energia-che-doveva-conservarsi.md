@@ -52,7 +52,7 @@ La ricostruzione corretta, quindi, usa le due leggi in due fasi diverse: il teor
 
 L'errore del tecnico è frequente anche fra chi conosce bene la fisica, e Teodora Lungu, che ha rivisto la perizia, ne individua tre ragioni. La prima è la forza dell'abitudine: nei problemi di caduta, di piani inclinati e di molle, la conservazione dell'energia meccanica è lo strumento principale, e viene spontaneo usarla anche negli urti. La seconda è un equivoco sulla parola conservazione: si sente dire che l'energia si conserva sempre, ed è vero, ma l'energia che si conserva sempre è quella totale, mentre quella cinetica, che sola entra nel calcolo delle velocità, cambia ogni volta che qualcosa si deforma. La terza è la mancanza di un controllo: il tecnico avrebbe potuto calcolare la quantità di moto dei due rover con la velocità che aveva trovato, e accorgersi che quella dopo l'urto era più grande di quella prima, un risultato impossibile per un sistema isolato.
 
-Il controllo è semplice e vale per ogni ricostruzione: con le velocità trovate, la quantità di moto deve essere la stessa prima e dopo l'urto, e l'energia cinetica dopo l'urto non deve superare quella prima. Il risultato del tecnico superava il primo controllo; quello corretto li supera entrambi.
+Il controllo è semplice e vale per ogni ricostruzione: con le velocità trovate, la quantità di moto deve essere la stessa prima e dopo l'urto, e l'energia cinetica dopo l'urto non deve superare quella prima. Il risultato del tecnico falliva il primo controllo; quello corretto li supera entrambi.
 
 ## Esercizi {#esercizi}
 

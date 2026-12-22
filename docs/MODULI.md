@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.867.949 parole, di cui 426.922 negli esercizi e nelle domande di autovalutazione (15%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.867.965 parole, di cui 426.922 negli esercizi e nelle domande di autovalutazione (15%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -99,7 +99,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 31. Forze e leggi di Newton | 18 | 16 | 6 | 22.322 | 15% | 55 | 700 |
 | 32. Attrito e vincoli | 18 | 16 | 6 | 22.234 | 14% | 53 | 745 |
 | 33. Lavoro ed energia | 18 | 16 | 6 | 22.218 | 14% | 56 | 745 |
-| 34. Quantità di moto e urti | 18 | 16 | 6 | 22.192 | 14% | 56 | 740 |
+| 34. Quantità di moto e urti | 18 | 16 | 6 | 22.208 | 14% | 56 | 740 |
 | 35. Rotazione e momento d’inerzia | 18 | 16 | 6 | 22.304 | 14% | 65 | 785 |
 | 36. Momenti, leve ed equilibrio | 18 | 16 | 6 | 22.321 | 13% | 57 | 770 |
 | 37. Gravitazione | 18 | 16 | 6 | 22.327 | 14% | 67 | 785 |
@@ -2767,18 +2767,18 @@ Concetti: quantità di moto; impulso di una forza; teorema dell'impulso; forza m
 | N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
 |---:|---|---|---|---:|---:|---:|---|
 | 01 | Quanto spinge un urto | Capitolo di campo | Base | 50 | 1730 | 193 | Portus Marra |
-| 02 | La quantità di moto che resta | Capitolo di campo | Applica | 55 | 1613 | 224 | Excubitorium Calo |
-| 03 | Urti, energia e razzi | Capitolo di campo | Approfondisci | 55 | 1925 | 152 | Statio tempestatum Orara |
+| 02 | La quantità di moto che resta | Capitolo di campo | Applica | 55 | 1616 | 224 | Excubitorium Calo |
+| 03 | Urti, energia e razzi | Capitolo di campo | Approfondisci | 55 | 1927 | 152 | Statio tempestatum Orara |
 | 04 | Carrelli sulla rotaia | Laboratorio rapido | Base | 40 | 1096 | 90 | Terebra Giqua |
 | 05 | Rimbalzi sul travertino | Esperimento sul campo | Applica | 40 | 1130 | 80 | Scalae Giza |
-| 06 | Quanto spinge la pioggia | Stima di Fermi | Applica | 30 | 1098 | 132 | Domus vitreae Arli |
+| 06 | Quanto spinge la pioggia | Stima di Fermi | Applica | 30 | 1106 | 132 | Domus vitreae Arli |
 | 07 | Le formule dell'urto elastico | Dimostrazione | Approfondisci | 40 | 1097 | 157 | Scaturigo Minor |
 | 08 | L'energia che doveva conservarsi | Errore del colono | Base | 25 | 1016 | 99 | Naufragium Pato |
-| 09 | Le leggi degli urti | Storia di una scoperta | Base | 30 | 1202 | 144 | Cippus Saal |
+| 09 | Le leggi degli urti | Storia di una scoperta | Base | 30 | 1204 | 144 | Cippus Saal |
 | 10 | Il pendolo balistico | Biografia di uno strumento | Applica | 35 | 1102 | 72 | Arcus Osgi |
 | 11 | La canoa nello stretto | Dialogo | Applica | 30 | 1188 | 135 | Pagus Hatalok |
 | 12 | Gli agganci dei vagoni | Lettura di dati | Applica | 35 | 1117 | 94 | Fodina Lose |
-| 13 | Le reti del cantiere | Caso della colonia | Applica | 45 | 1178 | 91 | Excubitorium Marra |
+| 13 | Le reti del cantiere | Caso della colonia | Applica | 45 | 1179 | 91 | Excubitorium Marra |
 | 14 | Fin dove vale mv | Modello e limiti | Approfondisci | 40 | 1143 | 94 | Bolis Riora |
 | 15 | Urti e corpo umano | Ponte fra discipline | Approfondisci | 40 | 1259 | 135 | Castrum primae expeditionis |
 | 16 | Detriti in orbita | Scienza e società | Approfondisci | 40 | 1417 | 280 | Observatorium Lodu |
