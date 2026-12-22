@@ -552,7 +552,7 @@ $$\partial_t^2u=c^2\nabla^2u.$$
 
 Time-dependent Schrödinger equation:
 
-$$i\hbar\partial_t\psi=-\frac{\hbar^2}{2m}\nabla^2\psi+V\psi\quad\text{(particle non relativistic, potential scalar)}.$$
+$$i\hbar\partial_t\psi=-\frac{\hbar^2}{2m}\nabla^2\psi+V\psi\quad\text{(non-relativistic particle, scalar potential)}.$$
 
 Second difference in one dimension:
 

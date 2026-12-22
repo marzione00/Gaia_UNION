@@ -73,8 +73,8 @@ la legge di Ampère nei materiali può essere espressa in termini delle sole cor
 Alcune parti di questa sezione usano strumenti dei corsi universitari, come derivate parziali e operatori differenziali. Per il liceo bastano le leggi, gli esempi e i loro significati; le derivazioni con questi strumenti si possono saltare.
 :::
 
-::: storia Da Œ rsted a Maxwell: mezzo secolo decisivo
-Nell'aprile del 1820 Œ rsted mostrò che una corrente devia un ago magnetico: elettricità e magnetismo non erano fenomeni separati. Il 29 agosto 1831 Faraday osservò che una corrente variabile in un avvolgimento ne induce una in un secondo avvolgimento sullo stesso anello di ferro, e nelle settimane successive ottenne correnti muovendo un magnete: nasceva l'induzione elettromagnetica. Nel 1865 Maxwell riorganizzò questi risultati in un sistema di equazioni di campo e ne dedusse onde elettromagnetiche con la velocità della luce, identificando la luce stessa come fenomeno elettromagnetico.
+::: storia Da Ørsted a Maxwell: mezzo secolo decisivo
+Nell'aprile del 1820 Ørsted mostrò che una corrente devia un ago magnetico: elettricità e magnetismo non erano fenomeni separati. Il 29 agosto 1831 Faraday osservò che una corrente variabile in un avvolgimento ne induce una in un secondo avvolgimento sullo stesso anello di ferro, e nelle settimane successive ottenne correnti muovendo un magnete: nasceva l'induzione elettromagnetica. Nel 1865 Maxwell riorganizzò questi risultati in un sistema di equazioni di campo e ne dedusse onde elettromagnetiche con la velocità della luce, identificando la luce stessa come fenomeno elettromagnetico.
 :::
 
 ### Faraday: un campo elettrico non conservativo

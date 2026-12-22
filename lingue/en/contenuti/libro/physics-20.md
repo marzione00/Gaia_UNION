@@ -511,7 +511,7 @@ $$\Delta S=\int_i^f\frac{\delta Q_{\mathrm{rev}}}{T},
 \qquad
 \Delta S_{\mathrm{isolated}}\geq0,$$
 
-$$\Delta S_{\mathrm{gas\ ideal}}=nC_{V,m}\ln\frac{T_f}{T_i}+nR\ln\frac{V_f}{V_i},
+$$\Delta S_{\mathrm{ideal\ gas}}=nC_{V,m}\ln\frac{T_f}{T_i}+nR\ln\frac{V_f}{V_i},
 \qquad
 \Delta S_{\mathrm{phase}}=\frac{mL}{T}.$$
 :::
