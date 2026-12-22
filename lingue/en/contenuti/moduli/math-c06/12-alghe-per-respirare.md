@@ -70,7 +70,7 @@ The estimate also has an obvious limit: exponential growth has been assumed for 
 ::: esercizio [blocco] The larger test tube [base]
 By how many days would the wait be shortened if the ship brought a hundred grams of algae instead of one?
 >>> soluzione
-The factor to be covered is reduced a hundredfold, that is by $\log_2 100 \approx 6.6$ doublings. With one doubling every {{t2|2}} days about seventeen and a half days are saved.
+The factor to be covered is reduced a hundredfold, that is by $\log_2 100 \approx 6.6$ doublings. With one doubling every {{t2|2}} days about 17 and a half days are saved.
 :::
 
 ::: esercizio [blocco] The assumption that weighs most [base]
