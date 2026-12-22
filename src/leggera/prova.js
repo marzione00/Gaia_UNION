@@ -1,0 +1,47 @@
+// Le prove fuori dalla console (2.7.0): l'indirizzo di una prova, l'impronta delle sue banche e i quesiti in HTML. Gli
+// stessi ambito, seme e lunghezza danno gli stessi quesiti nella console, nella pagina leggera e nei fogli stampati.
+import { entriesFor } from '../quiz/banche.js';
+import { seedOf } from '../quiz/modelli.js';
+import { svg } from '../quiz/figura.js';
+import { escapeHtml } from '../book/markdown.js';
+
+/** Un testo dei quesiti in HTML: le formule fra dollari, come le vuole il compositore del libro. */
+export const matematica = s => escapeHtml(s).replace(/\\textit\{([^}]*)\}/g, '<em>$1</em>').replace(/\\\(([\s\S]*?)\\\)/g, (_, f) => '$' + f.replace(/(\d),(?=\d)/g, '$1{,}') + '$');
+
+/** L'impronta delle banche di un ambito: cambia quando i loro modelli cambiano, e con essi i quesiti di un seme. */
+export function impronta(registro, ambito, avanzati = false) {
+    return seedOf(entriesFor(registro, ambito, avanzati).map(e => `${e.unit}:${e.modelli}:${e.riserva}`).join('|'), 1).toString(36);
+}
+/** L'indirizzo che apre la prova, nella pagina leggera oppure nella console. */
+export function indirizzo(base, p, dove = 'leggera') {
+    const q = new URLSearchParams({ ambito: p.ambito, seme: String(p.seme), quesiti: String(p.quesiti) });
+    if (p.avanzati) q.set('avanzati', '1');
+    if (p.impronta && dove === 'leggera') q.set('v', p.impronta);
+    const testo = q.toString().replace(/%2C/g, ',');
+    return dove === 'leggera' ? `${base}leggera.html#/prova?${testo}` : `${base}#/terminale?${testo}`;
+}
+/** I parametri di una prova letti da un indirizzo, oppure null. */
+export function leggi(q) {
+    const ambito = q.get('ambito') || '', intero = (k, a, b) => { const n = Number(q.get(k)); return q.get(k) !== null && Number.isInteger(n) && n >= a && n <= b ? n : null; };
+    if (!/^[A-Za-z][A-Za-z0-9-]{1,30}(,[A-Za-z][A-Za-z0-9-]{1,30}){0,59}$/.test(ambito)) return null;
+    return { ambito, seme: intero('seme', 0, 999999), quesiti: intero('quesiti', 1, 200), avanzati: q.get('avanzati') === '1', impronta: /^[a-z0-9]{1,8}$/.test(q.get('v') || '') ? q.get('v') : null };
+}
+/** L'ambito più breve che nomina le unità prese: una disciplina intera si scrive con il suo nome. */
+export function ambitoBreve(registro, unita, avanzati = false) {
+    const prese = new Set(unita), tutte = registro.banche.filter(b => avanzati || b.livello !== 'avanzato');
+    if (!prese.size) return null;
+    for (const d of new Set(tutte.map(b => b.discipline))) { const l = tutte.filter(b => b.discipline === d); if (l.length === prese.size && l.every(b => prese.has(b.unit))) return d.toLowerCase(); }
+    if (tutte.length === prese.size) return 'tutto';
+    return tutte.filter(b => prese.has(b.unit)).map(b => b.unit).join(',');
+}
+
+/** Un quesito come gruppo di pulsanti di scelta; a prova consegnata porta l'esito, il motivo e la spiegazione. */
+export function quesito(q, i, { data = null, corretto = false, studia = null } = {}) {
+    const nome = 'q' + i, stato = !data ? 'omessa' : data === q.correctOptionId ? 'esatta' : 'errata';
+    const voci = q.options.map(o => {
+        const cl = corretto ? (o.id === q.correctOptionId ? 'giusta' : o.id === data ? 'sbagliata' : '') : '', nota = corretto && o.id === q.correctOptionId ? ' <span class="ok">(esatta)</span>' : corretto && o.id === data ? ' <span class="no">(la tua risposta)</span>' : '';
+        return `<label class="${cl}"><input type="radio" name="${nome}" value="${o.id}"${data === o.id ? ' checked' : ''}${corretto ? ' disabled' : ''}><span><b>${o.id}.</b> ${matematica(o.text)}${nota}</span></label>`;
+    }).join('');
+    const dopo = corretto ? `<p class="esito ${stato === 'esatta' ? 'ok' : 'no'}">Risposta ${stato}</p>${stato === 'errata' ? `<p>${matematica(q.distractors[data] || '')}</p>` : ''}<p>${matematica(q.explanation)}</p>${stato !== 'esatta' && studia ? `<p><a href="${studia.href}">Studia: ${escapeHtml(studia.titolo)}</a></p>` : ''}` : '';
+    return `<fieldset data-quesito="${i}"><legend>Quesito ${i + 1}</legend><p>${matematica(q.prompt)}</p>${q.figura ? svg(q.figura) : ''}<div class="scelte">${voci}</div>${dopo}</fieldset>`;
+}

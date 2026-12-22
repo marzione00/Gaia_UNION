@@ -5,7 +5,7 @@ E: La bacchetta sposta leggermente le cariche dentro la carta: quelle di segno o
 + le cariche della carta si separano, e quelle vicine sono attirate di più
 - la carta diventa carica prima del contatto :: La carica totale della carta resta nulla; si spostano le cariche al suo interno.
 - la gravità della bacchetta attira la carta :: L'attrazione gravitazionale fra oggetti così piccoli è trascurabile.
-- la carta ha sempre un eccesso di cariche positive :: La carta è neutra.
+- la carta ha sempre un eccesso di cariche positive :: La carta è neutra: ha tante cariche positive quante negative.
 - l'aria spinge la carta verso la bacchetta :: Il fenomeno avviene anche nel vuoto.
 @coul | cariche a distanza doppia | legge di Coulomb | base | f 4 200 4
 Q: Due cariche si respingono con [f mN]. Si raddoppiano entrambe le cariche e anche la distanza. La forza diventa:
@@ -429,7 +429,7 @@ E: Il magnetismo nasce dai momenti magnetici degli atomi, distribuiti in tutto i
 - un pezzo tutto nord e uno tutto sud :: I poli isolati finora mancano all'osservazione.
 - due pezzi smagnetizzati :: I momenti atomici restano allineati in ciascun pezzo.
 - un magnete e un pezzo di ferro inerte :: I due pezzi sono equivalenti.
-- due magneti con quattro poli ciascuno :: Ogni pezzo ha due poli.
+- due magneti con quattro poli ciascuno :: Ogni pezzo ha due poli, uno per estremo.
 @dinam | da dove viene il campo della Terra | dinamo planetaria | media | t 3000 6000 100
 Q: Il nucleo di un pianeta è a [t K], ben oltre la temperatura di Curie del ferro. Da dove viene allora il campo magnetico?
 E: A quelle temperature il ferro perde la magnetizzazione permanente. Il campo nasce dai moti convettivi del ferro liquido, conduttore, in un pianeta che ruota: è la dinamo.
@@ -512,7 +512,7 @@ E: Il diamagnetismo nasce da correnti atomiche indotte che si oppongono al campo
 - paramagnetico il primo, diamagnetico il secondo :: È respinto il materiale diamagnetico.
 - ferromagnetici entrambi :: Un materiale ferromagnetico è attratto con grande intensità.
 - isolante il primo, conduttore il secondo :: La conduzione è un'altra proprietà.
-- carico negativo il primo, positivo il secondo :: I campioni sono neutri.
+- carico negativo il primo, positivo il secondo :: I campioni sono elettricamente neutri.
 # physics-36
 @luce | la luce di un'astronave | postulati della relatività; composizione | base | v 10 90 2
 Q: Un'astronave si avvicina al [v]% della velocità della luce e accende i fari. A quale velocità misuriamo la sua luce?
@@ -521,7 +521,7 @@ E: Secondo il postulato di Einstein la velocità della luce nel vuoto è la stes
 - a \(c\) più la velocità dell'astronave :: La somma delle velocità vale soltanto lontano da \(c\).
 - a \(c\) meno la velocità dell'astronave :: La velocità della luce è la stessa per ogni osservatore.
 - dipende dal colore della luce :: Nel vuoto tutti i colori viaggiano a \(c\).
-- a due volte \(c\) :: Nessun segnale supera \(c\).
+- a due volte \(c\) :: Nessun segnale supera la velocità \(c\) nel vuoto.
 @muoni | muoni che arrivano al suolo | dilatazione dei tempi; contrazione | media | h 8 20 0.5
 Q: I muoni prodotti a [h|1 km] di quota vivono in media due microsecondi, sufficienti per circa 600 m. Eppure molti arrivano al suolo. Come si spiega, visto da terra?
 E: Da terra l'orologio dei muoni, quasi veloci come la luce, va a rilento, e la loro vita si allunga. Visto dai muoni, è l'atmosfera a essere contratta: le due descrizioni concordano.
@@ -579,7 +579,7 @@ E: Il gas più freddo degli strati esterni assorbe le frequenze corrispondenti a
 + gli atomi degli strati esterni assorbono frequenze precise
 - la stella emette soltanto alcune frequenze :: Il fondo dello spettro è continuo.
 - la polvere del telescopio le oscura :: La polvere attenua tutte le frequenze, senza righe sottili.
-- lo spazio vuoto assorbe quei colori :: Il vuoto è trasparente.
+- lo spazio vuoto assorbe quei colori :: Il vuoto è trasparente a ogni frequenza.
 - le frequenze mancanti hanno lasciato la stella prima :: Tutte viaggiano alla stessa velocità.
 # physics-38
 @dimez | metà di che cosa | legge del decadimento | base | t 2 60

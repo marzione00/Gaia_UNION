@@ -1,0 +1,96 @@
+#!/usr/bin/env python3
+"""Collaudo della versione leggera (2.7.0): unità, moduli, capitoli, prova, ripasso, pagina del docente, tastiera e
+telefono. GAIA_BROWSER=webkit o firefox cambia motore; GAIA_URL cambia indirizzo."""
+import asyncio, os, sys
+from pathlib import Path
+from playwright.async_api import async_playwright
+URL = os.environ.get('GAIA_URL', 'http://127.0.0.1:8137').rstrip('/') + '/leggera.html'
+MOTORE = os.environ.get('GAIA_BROWSER', 'chromium')
+SCATTI = Path(os.environ.get('GAIA_SCATTI', '/tmp/leggera')); SCATTI.mkdir(parents=True, exist_ok=True)
+esiti = []
+
+
+def check(nome, ok, nota=''):
+    esiti.append(bool(ok)); print('PASS' if ok else 'FAIL', nome, '' if ok else nota)
+
+A11Y = """() => { const g = [], nome = x => (x.getAttribute('aria-label') || x.textContent || x.closest('label')?.textContent || '').trim();
+ const vis = x => x.offsetParent !== null || x.getClientRects().length;
+ document.querySelectorAll('a,button,input,select').forEach(x => { if (vis(x) && !nome(x)) g.push('senza nome: ' + x.outerHTML.slice(0, 90)); });
+ document.querySelectorAll('svg[role=img]').forEach(x => { if (!x.closest('mjx-container') && !x.getAttribute('aria-label')) g.push('figura senza descrizione'); });
+ const ids = [...document.querySelectorAll('main [id]')].map(x => x.id); if (new Set(ids).size !== ids.length) g.push('id ripetuti');
+ if (document.querySelectorAll('main h1').length !== 1) g.push('titoli di primo livello: ' + document.querySelectorAll('main h1').length);
+ if (document.documentElement.scrollWidth > innerWidth + 1) g.push('scorrimento laterale ' + document.documentElement.scrollWidth);
+ const lum = c => { const v = c.match(/[\\d.]+/g).slice(0, 3).map(x => x / 255).map(x => x <= .03928 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4); return .2126 * v[0] + .7152 * v[1] + .0722 * v[2]; };
+ const fondo = x => { while (x) { const b = getComputedStyle(x).backgroundColor; if (!/rgba\\(.*, 0\\)|transparent/.test(b)) return b; x = x.parentElement; } return 'rgb(255,255,255)'; };
+ document.querySelectorAll('main p, main a, main button, main label, main legend, main h1, main h2, main summary, main span, nav a').forEach(x => { if (!vis(x) || !x.innerText?.trim()) return; const a = lum(getComputedStyle(x).color), b = lum(fondo(x)), k = (Math.max(a, b) + .05) / (Math.min(a, b) + .05); if (k < 4.5) g.push('contrasto ' + k.toFixed(2) + ' ' + x.innerText.slice(0, 30)); });
+ return [...new Set(g)].slice(0, 6); }"""
+
+
+async def giro(b, nome, vista):
+    ctx = await b.new_context(viewport=vista); pg = await ctx.new_page(); errori, pesi = [], []
+    pg.on('pageerror', lambda e: errori.append(str(e))); pg.on('console', lambda m: errori.append(m.text) if m.type == 'error' else None)
+    pg.on('response', lambda r: pesi.append(int(r.headers.get('content-length', 0))))
+    await pg.goto(URL); await pg.wait_for_selector('summary')
+    check(f'{nome}: la pagina delle unità elenca le quattro discipline', await pg.locator('summary').count() == 4)
+    peso = sum(pesi) / 1e6; check(f'{nome}: la prima pagina pesa meno di 1,5 MB', peso < 1.5, f'{peso:.2f}'); print('   peso', round(peso, 2), 'MB in', len(pesi), 'richieste')
+    a = await pg.evaluate(A11Y); check(f'{nome}: accessibilità delle unità', not a, str(a))
+    await pg.screenshot(path=SCATTI / f'{nome}-unita.png')
+    # Tastiera: il primo tabulatore porta al salto, poi si apre una disciplina con Invio.
+    if MOTORE != 'webkit':
+        await pg.reload(); await pg.wait_for_selector('summary'); await pg.evaluate('document.activeElement.blur()')
+        await pg.locator('summary').nth(1).focus(); await pg.keyboard.press('Enter')
+        check(f'{nome}: la tastiera apre una disciplina', await pg.locator('details').nth(1).evaluate('x=>x.open'))
+    # Una prova con una figura, risposta per metà e consegnata.
+    await pg.goto(URL + '#/prova?ambito=physics-04&seme=11&quesiti=12'); await pg.reload(); await pg.wait_for_selector('fieldset')
+    check(f'{nome}: la prova mostra i suoi quesiti', await pg.locator('fieldset').count() == 12)
+    await pg.wait_for_function("document.querySelectorAll('mjx-container').length > 5", timeout=30000)
+    check(f'{nome}: le formule sono composte', '\\(' not in await pg.inner_text('main') and await pg.locator('mjx-merror').count() == 0)
+    a = await pg.evaluate(A11Y); check(f'{nome}: accessibilità della prova', not a, str(a))
+    for i in range(6): await pg.locator(f'input[name=q{i}]').first.check()
+    check(f'{nome}: il conto delle risposte segue le scelte', 'date: 6 su 12' in await pg.inner_text('#conto'))
+    await pg.reload(); await pg.wait_for_selector('fieldset')
+    check(f'{nome}: ricaricando la pagina le risposte restano', await pg.locator('input[type=radio]:checked').count() == 6)
+    await pg.screenshot(path=SCATTI / f'{nome}-prova.png', full_page=True)
+    await pg.click('main form button'); await pg.wait_for_selector('.voto')
+    check(f'{nome}: la correzione porta esito e spiegazione di ogni quesito', await pg.locator('.esito').count() == 12)
+    link = pg.locator('main ul a').first; check(f'{nome}: un concetto debole porta a un modulo', '#/moduli?unit=physics-04' in (await link.get_attribute('href')))
+    a = await pg.evaluate(A11Y); check(f'{nome}: accessibilità della correzione', not a, str(a))
+    await pg.screenshot(path=SCATTI / f'{nome}-esito.png')
+    await link.click(); await pg.wait_for_selector('.libro:not([hidden]) h1', timeout=30000)
+    check(f'{nome}: il modulo si apre', len(await pg.inner_text('.libro:not([hidden])')) > 2000)
+    await pg.wait_for_timeout(1500); await pg.screenshot(path=SCATTI / f'{nome}-modulo.png')
+    await pg.goto(URL + '#/ripasso'); await pg.wait_for_selector('a.bottone')
+    check(f'{nome}: il ripasso elenca i concetti deboli', await pg.locator('ul.unita li').count() > 2)
+    await pg.click('a.bottone'); await pg.wait_for_selector('fieldset'); check(f'{nome}: la prova di ripasso parte', await pg.locator('fieldset').count() >= 6)
+    await pg.goto(URL + '#/capitolo?unit=biology-01'); await pg.wait_for_selector('.libro:not([hidden]) h1'); check(f'{nome}: il capitolo del libro si apre', await pg.locator('.libro-sezione').count() > 3)
+    # Il docente: due versioni da due unità, con QR, testi e soluzioni.
+    await pg.goto(URL + '#/docente'); await pg.wait_for_selector('main form'); await pg.locator('summary').nth(1).click()
+    for u in ('physics-05', 'physics-23'): await pg.check(f'input[value={u}]')
+    await pg.fill('[name=seme]', '4321'); await pg.fill('[name=quesiti]', '10'); await pg.select_option('[name=versioni]', '2'); await pg.click('main form button')
+    await pg.wait_for_selector('.foglio.soluzioni'); check(f'{nome}: due testi e un foglio di soluzioni', await pg.locator('.foglio.testo').count() == 2 and await pg.locator('.foglio.soluzioni').count() == 1)
+    a = await pg.evaluate(A11Y); check(f'{nome}: accessibilità della pagina del docente', not a, str(a))
+    await pg.evaluate("document.querySelector('.testa').style.position = 'static'")
+    href = await pg.locator('.link a').first.get_attribute('href')
+    try:
+        import cv2
+        await pg.locator('.riga svg.qr').first.screenshot(path=str(SCATTI / 'qr.png')); im = cv2.imread(str(SCATTI / 'qr.png')); im = cv2.resize(im, None, fx=4, fy=4, interpolation=cv2.INTER_CUBIC)
+        letto = cv2.QRCodeDetector().detectAndDecode(im)[0]; check(f'{nome}: il codice QR porta al collegamento', letto == href, letto)
+    except ImportError: print('   cv2 assente: lettura del QR saltata')
+    await pg.wait_for_timeout(2500); await pg.screenshot(path=SCATTI / f'{nome}-docente.png')
+    await pg.evaluate("document.querySelector('.testa').style.position = ''")
+    primo = await pg.locator('.foglio.testo').first.locator('ol.quesiti > li').first.inner_text()
+    if MOTORE == 'chromium' and vista['width'] > 900:
+        await pg.evaluate("document.body.classList.add('solo-testi')"); await pg.pdf(path=str(SCATTI / 'testi.pdf'), format='A4', margin=dict(top='14mm', bottom='14mm', left='14mm', right='14mm'))
+        await pg.evaluate("document.body.className='pagina solo-soluzioni'"); await pg.pdf(path=str(SCATTI / 'soluzioni.pdf'), format='A4', margin=dict(top='14mm', bottom='14mm', left='14mm', right='14mm'))
+    altra = await ctx.new_page(); await altra.goto(href); await altra.wait_for_selector('fieldset')
+    check(f'{nome}: il collegamento dà i quesiti stampati', await altra.locator('fieldset').count() == 10 and (await altra.locator('fieldset p').first.inner_text())[:12] == primo[:12] and await altra.locator('.avviso').count() == 0)
+    await altra.goto(href.replace('&v=', '&v=z')); await altra.reload(); await altra.wait_for_selector('.avviso'); check(f'{nome}: una banca cambiata viene segnalata', True)
+    check(f'{nome}: nessun errore in console', not errori, str(errori[:3])); await ctx.close()
+
+
+async def main():
+    async with async_playwright() as p:
+        b = await getattr(p, MOTORE).launch()
+        await giro(b, 'scrivania', dict(width=1280, height=900)); await giro(b, 'telefono', dict(width=390, height=844)); await b.close()
+    print(('TUTTO PASSA' if all(esiti) else 'CI SONO ERRORI') + f' ({sum(esiti)}/{len(esiti)})'); sys.exit(0 if all(esiti) else 1)
+asyncio.run(main())

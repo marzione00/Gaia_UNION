@@ -23,7 +23,7 @@ import { FrameMeter, diagnosticLines, mountDiagnostics } from './ui/diagnostics.
 import { adaptStep, startGraphics, NAMES as GRAPHICS_NAMES } from './ui/adaptive.js';
 import { DOCUMENTS, docOf, docKey, printedLabel } from './documents.js';
 import { newTerminal, execute as runCommand, tick as tickTerminal, snapshot as termSnapshot, resume as termResume, say as scriviTerm, trascorso as termTrascorso } from './quiz/terminale.js';
-import { paint as paintConsole, paintMappa, keys as consoleKeys } from './quiz/vista.js';
+import { paint as paintConsole, paintMappa, paintFigura, keys as consoleKeys } from './quiz/vista.js';
 import { contenuto as contenutoReferto, impagina as impaginaReferto, pdf as pdfReferto, nomeFile as nomeReferto, misura as misuraReferto } from './quiz/referto.js';
 import { DISCIPLINE as SCELTA_DISCIPLINE, unitaDi, nuovaScelta, riallinea, alterna, tutteNessuna, ambitoDi, quesitiDi } from './quiz/scelta.js';
 import { scopeLabel } from './quiz/simulazione.js';
@@ -3357,6 +3357,7 @@ function sceltaUI(rect, by, bh, rows, mobile) {
         [ambito ? `AVVIA LA PROVA · ${nq} QUESITI` : 'AVVIA LA PROVA', () => { sc.aperta = false; termCommand('SIM ' + ambito); startEdit('terminale'); }, { active: !!ambito, disabled: !ambito }, 2.4, 'scelta-avvia'],
         ...(mobile ? [[quante === tutte.length ? 'NESSUNA' : 'TUTTE', () => tutteNessuna(sc, reg, quante !== tutte.length), {}, 1, 'scelta-tutte']] : []),
         [t.avanzati ? 'SOLO BASE' : 'AVANZATI', () => termCommand('AVANZATI'), {}, 1, 'scelta-avanzati'],
+        ['DOCENTE', () => { location.href = asset('leggera.html') + '#/docente'; }, {}, 1, 'scelta-docente'],
         ['TERMINALE', () => { sc.aperta = false; startEdit('terminale'); }, {}, 1, 'scelta-terminale'],
     ];
     // Sul telefono l'avvio prende da solo la prima riga e gli altri tre stanno sotto.
@@ -3371,6 +3372,7 @@ function sceltaUI(rect, by, bh, rows, mobile) {
         }
     });
     U.buttons.find(b => b.id === 'scelta-avvia').label = ambito ? `Avvia la prova: ${nq} quesiti su ${scopeLabel(ambito)}` : 'Prendi almeno una unità';
+    U.buttons.find(b => b.id === 'scelta-docente').label = 'Prova per la classe: collegamento, codice QR e fogli da stampare';
     U.buttons.find(b => b.id === 'scelta-terminale').label = 'Torna al terminale e scrivi i comandi';
     const avviso = mobile ? 'Tocca le unità da prendere, poi avvia la prova.' : 'Prendi una disciplina e, dentro di essa, le unità che vuoi; con tutte le unità la prova è quella complessiva della materia.';
     R.text(fit(avviso, rect.w, 'mini'), rect.x, by + rows * (bh + 8) + 3, 'mini', C.dim);
@@ -4776,7 +4778,7 @@ function events() {
     window.addEventListener('hashchange', () => { parseHash(); S.scroll = 0; computeLab(); });
     document.addEventListener('visibilitychange', () => { prevTime = performance.now(); });
 }
-function failure(msg) { error.style.display = 'block'; error.replaceChildren(); const p = document.createElement('p'); p.textContent = msg; error.append(p); const link = document.createElement('a'); link.href = asset('materials/matematica-di-base.pdf'); link.textContent = 'Consulta la dispensa originale'; error.append(link); const reload = document.createElement('button'); reload.textContent = 'Ricarica'; reload.onclick = () => location.reload(); error.append(document.createElement('br'), reload); }
+function failure(msg) { error.style.display = 'block'; error.replaceChildren(); const p = document.createElement('p'); p.textContent = msg; error.append(p); const link = document.createElement('a'); link.href = asset('materials/matematica-di-base.pdf'); link.textContent = 'Consulta la dispensa originale'; const lieve = document.createElement('a'); lieve.href = asset('leggera.html'); lieve.textContent = 'Apri la versione leggera, con lezioni e prove senza grafica 3D'; error.append(lieve, document.createElement('br'), link); const reload = document.createElement('button'); reload.textContent = 'Ricarica'; reload.onclick = () => location.reload(); error.append(document.createElement('br'), reload); }
 async function init() {
     try {
         R = new GPU(canvas);

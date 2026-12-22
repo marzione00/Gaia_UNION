@@ -9,7 +9,7 @@ import { parseChapter, escapeHtml } from './markdown.js';
 
 let mathjax = null;
 /** Loads MathJax once, with the macros of the physics handout (\vect, \dd) and \un{…} for units. */
-function loadMathJax(base = 'vendor/mathjax/') {
+export function loadMathJax(base = 'vendor/mathjax/') {
     if (mathjax) return mathjax;
     globalThis.MathJax = {
         tex: { inlineMath: [['$', '$']], displayMath: [['$$', '$$']], macros: { vect: ['\\boldsymbol{#1}', 1], vers: ['\\hat{\\boldsymbol{#1}}', 1], dd: '\\,\\mathrm{d}', un: ['\\,\\mathrm{#1}', 1], ket: ['\\lvert #1\\rangle', 1], bra: ['\\langle #1\\rvert', 1], braket: ['\\langle #1\\,\\vert\\,#2\\rangle', 2], oiint: '\\mathop{\\unicode{x222F}}\\nolimits' }, packages: { '[+]': ['boldsymbol'] } },

@@ -27,7 +27,7 @@ E: Attorno all'ossigeno ci sono quattro coppie di elettroni disposte circa a tet
 - gli idrogeni si attraggono fra loro :: I due idrogeni hanno la stessa carica parziale e si respingono.
 - la gravità piega la molecola :: Alla scala delle molecole la gravità è trascurabile.
 - l'ossigeno ha soltanto due coppie di elettroni :: Ne ha quattro: due di legame e due solitarie.
-- i legami dell'acqua sono ionici :: Sono covalenti polari.
+- i legami dell'acqua sono ionici :: Sono legami covalenti polari.
 # chemistry-18
 @cata | che cosa cambia un catalizzatore | catalizzatori; barriera | base | e 40 200 5
 F: attivazione

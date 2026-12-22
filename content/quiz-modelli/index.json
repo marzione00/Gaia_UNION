@@ -228,9 +228,9 @@
    "livello": "base",
    "title": "Crescita delle popolazioni microbiche · modelli parametrici",
    "path": "content/quiz-modelli/biology-21.json",
-   "modelli": 24,
+   "modelli": 26,
    "concetti": 23,
-   "riserva": 104172
+   "riserva": 104232
   },
   {
    "unit": "biology-22",
@@ -338,9 +338,9 @@
    "livello": "base",
    "title": "Scoprire gli esopianeti · modelli parametrici",
    "path": "content/quiz-modelli/biology-31.json",
-   "modelli": 25,
+   "modelli": 26,
    "concetti": 24,
-   "riserva": 5341775
+   "riserva": 5341813
   },
   {
    "unit": "biology-32",
@@ -470,9 +470,9 @@
    "livello": "base",
    "title": "Geometria molecolare e VSEPR · modelli parametrici",
    "path": "content/quiz-modelli/chemistry-08.json",
-   "modelli": 17,
+   "modelli": 18,
    "concetti": 17,
-   "riserva": 979
+   "riserva": 1000
   },
   {
    "unit": "chemistry-09",
@@ -580,9 +580,9 @@
    "livello": "base",
    "title": "Temperatura e attivazione · modelli parametrici",
    "path": "content/quiz-modelli/chemistry-18.json",
-   "modelli": 18,
+   "modelli": 19,
    "concetti": 16,
-   "riserva": 10108
+   "riserva": 10141
   },
   {
    "unit": "chemistry-19",
@@ -756,9 +756,9 @@
    "livello": "base",
    "title": "Geometria analitica e coniche · modelli parametrici",
    "path": "content/quiz-modelli/math-c07.json",
-   "modelli": 16,
+   "modelli": 17,
    "concetti": 19,
-   "riserva": 35125
+   "riserva": 35161
   },
   {
    "unit": "math-c08",
@@ -778,9 +778,9 @@
    "livello": "base",
    "title": "Goniometria e trigonometria · modelli parametrici",
    "path": "content/quiz-modelli/math-c09.json",
-   "modelli": 16,
+   "modelli": 17,
    "concetti": 19,
-   "riserva": 4247
+   "riserva": 4311
   },
   {
    "unit": "math-c10",
@@ -943,9 +943,9 @@
    "livello": "base",
    "title": "Misure, unità e incertezza · modelli parametrici",
    "path": "content/quiz-modelli/physics-01.json",
-   "modelli": 20,
+   "modelli": 24,
    "concetti": 18,
-   "riserva": 3816
+   "riserva": 3967
   },
   {
    "unit": "physics-02",
@@ -954,9 +954,9 @@
    "livello": "base",
    "title": "Vettori e sistemi di riferimento · modelli parametrici",
    "path": "content/quiz-modelli/physics-02.json",
-   "modelli": 19,
+   "modelli": 23,
    "concetti": 20,
-   "riserva": 370769
+   "riserva": 371152
   },
   {
    "unit": "physics-03",
@@ -965,9 +965,9 @@
    "livello": "base",
    "title": "Moto rettilineo uniforme · modelli parametrici",
    "path": "content/quiz-modelli/physics-03.json",
-   "modelli": 18,
+   "modelli": 22,
    "concetti": 18,
-   "riserva": 2474
+   "riserva": 2901
   },
   {
    "unit": "physics-04",
@@ -976,9 +976,9 @@
    "livello": "base",
    "title": "Moto uniformemente accelerato · modelli parametrici",
    "path": "content/quiz-modelli/physics-04.json",
-   "modelli": 18,
+   "modelli": 23,
    "concetti": 18,
-   "riserva": 1486
+   "riserva": 1769
   },
   {
    "unit": "physics-05",
@@ -987,9 +987,9 @@
    "livello": "base",
    "title": "Traiettorie e lanci · modelli parametrici",
    "path": "content/quiz-modelli/physics-05.json",
-   "modelli": 17,
+   "modelli": 21,
    "concetti": 18,
-   "riserva": 1566
+   "riserva": 3421
   },
   {
    "unit": "physics-06",
@@ -998,9 +998,9 @@
    "livello": "base",
    "title": "Forze e leggi di Newton · modelli parametrici",
    "path": "content/quiz-modelli/physics-06.json",
-   "modelli": 23,
+   "modelli": 28,
    "concetti": 19,
-   "riserva": 3738
+   "riserva": 4248
   },
   {
    "unit": "physics-07",
@@ -1009,9 +1009,9 @@
    "livello": "base",
    "title": "Attrito e vincoli · modelli parametrici",
    "path": "content/quiz-modelli/physics-07.json",
-   "modelli": 19,
+   "modelli": 23,
    "concetti": 19,
-   "riserva": 2393
+   "riserva": 2532
   },
   {
    "unit": "physics-08",
@@ -1020,9 +1020,9 @@
    "livello": "base",
    "title": "Lavoro ed energia · modelli parametrici",
    "path": "content/quiz-modelli/physics-08.json",
-   "modelli": 18,
+   "modelli": 23,
    "concetti": 17,
-   "riserva": 202040
+   "riserva": 202207
   },
   {
    "unit": "physics-09",
@@ -1031,9 +1031,9 @@
    "livello": "base",
    "title": "Quantità di moto e urti · modelli parametrici",
    "path": "content/quiz-modelli/physics-09.json",
-   "modelli": 17,
+   "modelli": 21,
    "concetti": 18,
-   "riserva": 10290
+   "riserva": 10606
   },
   {
    "unit": "physics-10",
@@ -1042,9 +1042,9 @@
    "livello": "base",
    "title": "Rotazioni e corpo rigido · modelli parametrici",
    "path": "content/quiz-modelli/physics-10.json",
-   "modelli": 16,
+   "modelli": 20,
    "concetti": 16,
-   "riserva": 1958
+   "riserva": 2111
   },
   {
    "unit": "physics-11",
@@ -1053,9 +1053,9 @@
    "livello": "base",
    "title": "Statica ed equilibrio del corpo rigido · modelli parametrici",
    "path": "content/quiz-modelli/physics-11.json",
-   "modelli": 15,
+   "modelli": 19,
    "concetti": 16,
-   "riserva": 138739
+   "riserva": 138884
   },
   {
    "unit": "physics-12",
@@ -1064,9 +1064,9 @@
    "livello": "base",
    "title": "Gravitazione · modelli parametrici",
    "path": "content/quiz-modelli/physics-12.json",
-   "modelli": 16,
+   "modelli": 20,
    "concetti": 16,
-   "riserva": 1980
+   "riserva": 2109
   },
   {
    "unit": "physics-13",
@@ -1075,9 +1075,9 @@
    "livello": "base",
    "title": "Orbite e meccanica celeste · modelli parametrici",
    "path": "content/quiz-modelli/physics-13.json",
-   "modelli": 16,
+   "modelli": 20,
    "concetti": 16,
-   "riserva": 1707
+   "riserva": 1867
   },
   {
    "unit": "physics-14",
@@ -1086,9 +1086,9 @@
    "livello": "base",
    "title": "Fluidi in quiete e in moto · modelli parametrici",
    "path": "content/quiz-modelli/physics-14.json",
-   "modelli": 15,
+   "modelli": 19,
    "concetti": 16,
-   "riserva": 5013
+   "riserva": 5133
   },
   {
    "unit": "physics-15",
@@ -1097,9 +1097,9 @@
    "livello": "base",
    "title": "Galleggiamento e spinta di Archimede · modelli parametrici",
    "path": "content/quiz-modelli/physics-15.json",
-   "modelli": 16,
+   "modelli": 20,
    "concetti": 16,
-   "riserva": 2633
+   "riserva": 2759
   },
   {
    "unit": "physics-16",
@@ -1108,9 +1108,9 @@
    "livello": "base",
    "title": "Oscillazioni · modelli parametrici",
    "path": "content/quiz-modelli/physics-16.json",
-   "modelli": 20,
+   "modelli": 24,
    "concetti": 20,
-   "riserva": 1380
+   "riserva": 1492
   },
   {
    "unit": "physics-17",
@@ -1119,9 +1119,9 @@
    "livello": "base",
    "title": "Onde e suono · modelli parametrici",
    "path": "content/quiz-modelli/physics-17.json",
-   "modelli": 15,
+   "modelli": 19,
    "concetti": 16,
-   "riserva": 1125
+   "riserva": 1295
   },
   {
    "unit": "physics-18",
@@ -1130,9 +1130,9 @@
    "livello": "base",
    "title": "Gas e teoria cinetica · modelli parametrici",
    "path": "content/quiz-modelli/physics-18.json",
-   "modelli": 16,
+   "modelli": 20,
    "concetti": 16,
-   "riserva": 3041
+   "riserva": 3237
   },
   {
    "unit": "physics-19",
@@ -1141,9 +1141,9 @@
    "livello": "base",
    "title": "Calore e trasporto dell’energia · modelli parametrici",
    "path": "content/quiz-modelli/physics-19.json",
-   "modelli": 16,
+   "modelli": 20,
    "concetti": 16,
-   "riserva": 6264
+   "riserva": 6518
   },
   {
    "unit": "physics-20",
@@ -1152,9 +1152,9 @@
    "livello": "base",
    "title": "Termodinamica ed entropia · modelli parametrici",
    "path": "content/quiz-modelli/physics-20.json",
-   "modelli": 16,
+   "modelli": 21,
    "concetti": 16,
-   "riserva": 4002
+   "riserva": 4215
   },
   {
    "unit": "physics-21",
@@ -1163,9 +1163,9 @@
    "livello": "base",
    "title": "Carica, campo elettrico e legge di Gauss · modelli parametrici",
    "path": "content/quiz-modelli/physics-21.json",
-   "modelli": 16,
+   "modelli": 20,
    "concetti": 16,
-   "riserva": 7559
+   "riserva": 7729
   },
   {
    "unit": "physics-22",
@@ -1174,9 +1174,9 @@
    "livello": "base",
    "title": "Potenziale elettrico e condensatori · modelli parametrici",
    "path": "content/quiz-modelli/physics-22.json",
-   "modelli": 16,
+   "modelli": 20,
    "concetti": 16,
-   "riserva": 1465
+   "riserva": 1628
   },
   {
    "unit": "physics-23",
@@ -1185,9 +1185,9 @@
    "livello": "base",
    "title": "Corrente e circuiti · modelli parametrici",
    "path": "content/quiz-modelli/physics-23.json",
-   "modelli": 17,
+   "modelli": 21,
    "concetti": 16,
-   "riserva": 2517
+   "riserva": 2656
   },
   {
    "unit": "physics-24",
@@ -1196,9 +1196,9 @@
    "livello": "base",
    "title": "Magnetismo, induzione e onde elettromagnetiche · modelli parametrici",
    "path": "content/quiz-modelli/physics-24.json",
-   "modelli": 16,
+   "modelli": 20,
    "concetti": 16,
-   "riserva": 2192
+   "riserva": 2320
   },
   {
    "unit": "physics-25",
@@ -1207,9 +1207,9 @@
    "livello": "base",
    "title": "Fisica quantistica · modelli parametrici",
    "path": "content/quiz-modelli/physics-25.json",
-   "modelli": 16,
+   "modelli": 20,
    "concetti": 16,
-   "riserva": 1253
+   "riserva": 1412
   },
   {
    "unit": "physics-26",
@@ -1218,9 +1218,9 @@
    "livello": "base",
    "title": "Luce, radiazione e vele solari · modelli parametrici",
    "path": "content/quiz-modelli/physics-26.json",
-   "modelli": 14,
+   "modelli": 18,
    "concetti": 14,
-   "riserva": 1322
+   "riserva": 1489
   },
   {
    "unit": "physics-27",
@@ -1229,9 +1229,9 @@
    "livello": "base",
    "title": "Ottica geometrica e strumenti · modelli parametrici",
    "path": "content/quiz-modelli/physics-27.json",
-   "modelli": 12,
+   "modelli": 16,
    "concetti": 12,
-   "riserva": 1121
+   "riserva": 1248
   },
   {
    "unit": "physics-28",
@@ -1240,9 +1240,9 @@
    "livello": "base",
    "title": "Interferenza e interferometri · modelli parametrici",
    "path": "content/quiz-modelli/physics-28.json",
-   "modelli": 13,
+   "modelli": 17,
    "concetti": 12,
-   "riserva": 1059
+   "riserva": 1187
   },
   {
    "unit": "physics-29",
@@ -1251,9 +1251,9 @@
    "livello": "base",
    "title": "Diffrazione e potere risolutivo · modelli parametrici",
    "path": "content/quiz-modelli/physics-29.json",
-   "modelli": 12,
+   "modelli": 16,
    "concetti": 12,
-   "riserva": 1197
+   "riserva": 1359
   },
   {
    "unit": "physics-30",
@@ -1262,9 +1262,9 @@
    "livello": "base",
    "title": "Corpo nero, stelle e temperature planetarie · modelli parametrici",
    "path": "content/quiz-modelli/physics-30.json",
-   "modelli": 12,
+   "modelli": 16,
    "concetti": 12,
-   "riserva": 988
+   "riserva": 1129
   },
   {
    "unit": "physics-31",
@@ -1273,9 +1273,9 @@
    "livello": "base",
    "title": "Flusso, legge di Gauss e struttura dei pianeti · modelli parametrici",
    "path": "content/quiz-modelli/physics-31.json",
-   "modelli": 12,
+   "modelli": 16,
    "concetti": 12,
-   "riserva": 983
+   "riserva": 1108
   },
   {
    "unit": "physics-32",
@@ -1284,9 +1284,9 @@
    "livello": "base",
    "title": "Cariche nei campi magnetici · modelli parametrici",
    "path": "content/quiz-modelli/physics-32.json",
-   "modelli": 12,
+   "modelli": 16,
    "concetti": 12,
-   "riserva": 1322
+   "riserva": 1479
   },
   {
    "unit": "physics-33",
@@ -1295,9 +1295,9 @@
    "livello": "base",
    "title": "Sorgenti del campo magnetico e magnetismo planetario · modelli parametrici",
    "path": "content/quiz-modelli/physics-33.json",
-   "modelli": 12,
+   "modelli": 16,
    "concetti": 12,
-   "riserva": 2946
+   "riserva": 3097
   },
   {
    "unit": "physics-34",
@@ -1306,9 +1306,9 @@
    "livello": "base",
    "title": "Induzione, circuiti oscillanti e radio · modelli parametrici",
    "path": "content/quiz-modelli/physics-34.json",
-   "modelli": 12,
+   "modelli": 16,
    "concetti": 12,
-   "riserva": 1604
+   "riserva": 1725
   },
   {
    "unit": "physics-35",
@@ -1317,9 +1317,9 @@
    "livello": "base",
    "title": "Equazioni di Maxwell e materiali magnetici · modelli parametrici",
    "path": "content/quiz-modelli/physics-35.json",
-   "modelli": 12,
+   "modelli": 16,
    "concetti": 12,
-   "riserva": 1115
+   "riserva": 1257
   },
   {
    "unit": "physics-36",
@@ -1328,9 +1328,9 @@
    "livello": "base",
    "title": "Relatività ristretta · modelli parametrici",
    "path": "content/quiz-modelli/physics-36.json",
-   "modelli": 12,
+   "modelli": 16,
    "concetti": 12,
-   "riserva": 904
+   "riserva": 1044
   },
   {
    "unit": "physics-37",
@@ -1339,9 +1339,9 @@
    "livello": "base",
    "title": "Atomi, righe spettrali e laser · modelli parametrici",
    "path": "content/quiz-modelli/physics-37.json",
-   "modelli": 12,
+   "modelli": 16,
    "concetti": 12,
-   "riserva": 1027
+   "riserva": 1176
   },
   {
    "unit": "physics-38",
@@ -1350,9 +1350,9 @@
    "livello": "base",
    "title": "Nuclei e radioattività · modelli parametrici",
    "path": "content/quiz-modelli/physics-38.json",
-   "modelli": 12,
+   "modelli": 16,
    "concetti": 12,
-   "riserva": 1012
+   "riserva": 1173
   },
   {
    "unit": "physics-39",
@@ -1361,9 +1361,9 @@
    "livello": "base",
    "title": "Fissione, fusione e stelle · modelli parametrici",
    "path": "content/quiz-modelli/physics-39.json",
-   "modelli": 12,
+   "modelli": 16,
    "concetti": 12,
-   "riserva": 1467
+   "riserva": 1614
   },
   {
    "unit": "physics-40",
@@ -1372,9 +1372,9 @@
    "livello": "base",
    "title": "Particelle e cosmologia · modelli parametrici",
    "path": "content/quiz-modelli/physics-40.json",
-   "modelli": 12,
+   "modelli": 16,
    "concetti": 12,
-   "riserva": 957
+   "riserva": 1115
   }
  ]
 }

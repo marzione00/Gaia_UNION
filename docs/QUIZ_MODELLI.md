@@ -4,7 +4,7 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 2427 su 125 unità delle 125 con moduli, per una riserva di 124.208.823 quesiti concreti. I concetti coperti sono 2344 dei 2344 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 2598 su 125 unità delle 125 con moduli, per una riserva di 124.218.019 quesiti concreti. I concetti coperti sono 2344 dei 2344 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
@@ -28,7 +28,7 @@ Finora i modelli sono 2427 su 125 unità delle 125 con moduli, per una riserva d
 | biology-18 | 21 | 5516 | 20 | 20 | nessuno |
 | biology-19 | 24 | 2264 | 20 | 20 | nessuno |
 | biology-20 | 23 | 119.844 | 20 | 20 | nessuno |
-| biology-21 | 24 | 104.172 | 23 | 23 | nessuno |
+| biology-21 | 26 | 104.232 | 23 | 23 | nessuno |
 | biology-22 | 20 | 87.996 | 20 | 20 | nessuno |
 | biology-23 | 24 | 41.483 | 21 | 21 | nessuno |
 | biology-24 | 25 | 210.916 | 22 | 22 | nessuno |
@@ -38,7 +38,7 @@ Finora i modelli sono 2427 su 125 unità delle 125 con moduli, per una riserva d
 | biology-28 | 26 | 724.871 | 23 | 23 | nessuno |
 | biology-29 | 28 | 27.833 | 25 | 25 | nessuno |
 | biology-30 | 26 | 71.542 | 25 | 25 | nessuno |
-| biology-31 | 25 | 5.341.775 | 24 | 24 | nessuno |
+| biology-31 | 26 | 5.341.813 | 24 | 24 | nessuno |
 | biology-32 | 30 | 22.555.808 | 22 | 22 | nessuno |
 | biology-33 | 29 | 2.148.025 | 23 | 23 | nessuno |
 | biology-34 | 27 | 50.402.385 | 23 | 23 | nessuno |
@@ -50,7 +50,7 @@ Finora i modelli sono 2427 su 125 unità delle 125 con moduli, per una riserva d
 | chemistry-05 | 21 | 1619 | 21 | 21 | nessuno |
 | chemistry-06 | 17 | 30.516 | 18 | 18 | nessuno |
 | chemistry-07 | 20 | 54.958 | 16 | 16 | nessuno |
-| chemistry-08 | 17 | 979 | 17 | 17 | nessuno |
+| chemistry-08 | 18 | 1000 | 17 | 17 | nessuno |
 | chemistry-09 | 21 | 1950 | 15 | 15 | nessuno |
 | chemistry-10 | 19 | 87.086 | 16 | 16 | nessuno |
 | chemistry-11 | 22 | 7677 | 16 | 16 | nessuno |
@@ -60,7 +60,7 @@ Finora i modelli sono 2427 su 125 unità delle 125 con moduli, per una riserva d
 | chemistry-15 | 17 | 69.555 | 13 | 13 | nessuno |
 | chemistry-16 | 16 | 1.038.368 | 15 | 15 | nessuno |
 | chemistry-17 | 19 | 15.521 | 16 | 16 | nessuno |
-| chemistry-18 | 18 | 10.108 | 16 | 16 | nessuno |
+| chemistry-18 | 19 | 10.141 | 16 | 16 | nessuno |
 | chemistry-19 | 21 | 26.134 | 23 | 23 | nessuno |
 | chemistry-20 | 19 | 4243 | 23 | 23 | nessuno |
 | chemistry-21 | 22 | 1662 | 20 | 20 | nessuno |
@@ -76,9 +76,9 @@ Finora i modelli sono 2427 su 125 unità delle 125 con moduli, per una riserva d
 | math-c04 | 25 | 6.215.726 | 19 | 19 | nessuno |
 | math-c05 | 17 | 124.099 | 19 | 19 | nessuno |
 | math-c06 | 20 | 3796 | 20 | 20 | nessuno |
-| math-c07 | 16 | 35.125 | 19 | 19 | nessuno |
+| math-c07 | 17 | 35.161 | 19 | 19 | nessuno |
 | math-c08 | 18 | 240.355 | 19 | 19 | nessuno |
-| math-c09 | 16 | 4247 | 19 | 19 | nessuno |
+| math-c09 | 17 | 4311 | 19 | 19 | nessuno |
 | math-c10 | 18 | 3970 | 19 | 19 | nessuno |
 | math-c11 | 18 | 55.877 | 19 | 19 | nessuno |
 | math-p01 | 19 | 1108 | 19 | 19 | nessuno |
@@ -93,46 +93,46 @@ Finora i modelli sono 2427 su 125 unità delle 125 con moduli, per una riserva d
 | math-p10 | 18 | 7569 | 18 | 18 | nessuno |
 | math-p11 | 18 | 19.540 | 18 | 18 | nessuno |
 | math-p12 | 18 | 5828 | 18 | 18 | nessuno |
-| physics-01 | 20 | 3816 | 18 | 18 | nessuno |
-| physics-02 | 19 | 370.769 | 20 | 20 | nessuno |
-| physics-03 | 18 | 2474 | 18 | 18 | nessuno |
-| physics-04 | 18 | 1486 | 18 | 18 | nessuno |
-| physics-05 | 17 | 1566 | 18 | 18 | nessuno |
-| physics-06 | 23 | 3738 | 19 | 19 | nessuno |
-| physics-07 | 19 | 2393 | 19 | 19 | nessuno |
-| physics-08 | 18 | 202.040 | 17 | 17 | nessuno |
-| physics-09 | 17 | 10.290 | 18 | 18 | nessuno |
-| physics-10 | 16 | 1958 | 16 | 16 | nessuno |
-| physics-11 | 15 | 138.739 | 16 | 16 | nessuno |
-| physics-12 | 16 | 1980 | 16 | 16 | nessuno |
-| physics-13 | 16 | 1707 | 16 | 16 | nessuno |
-| physics-14 | 15 | 5013 | 16 | 16 | nessuno |
-| physics-15 | 16 | 2633 | 16 | 16 | nessuno |
-| physics-16 | 20 | 1380 | 20 | 20 | nessuno |
-| physics-17 | 15 | 1125 | 16 | 16 | nessuno |
-| physics-18 | 16 | 3041 | 16 | 16 | nessuno |
-| physics-19 | 16 | 6264 | 16 | 16 | nessuno |
-| physics-20 | 16 | 4002 | 16 | 16 | nessuno |
-| physics-21 | 16 | 7559 | 16 | 16 | nessuno |
-| physics-22 | 16 | 1465 | 16 | 16 | nessuno |
-| physics-23 | 17 | 2517 | 16 | 16 | nessuno |
-| physics-24 | 16 | 2192 | 16 | 16 | nessuno |
-| physics-25 | 16 | 1253 | 16 | 16 | nessuno |
-| physics-26 | 14 | 1322 | 14 | 14 | nessuno |
-| physics-27 | 12 | 1121 | 12 | 12 | nessuno |
-| physics-28 | 13 | 1059 | 12 | 12 | nessuno |
-| physics-29 | 12 | 1197 | 12 | 12 | nessuno |
-| physics-30 | 12 | 988 | 12 | 12 | nessuno |
-| physics-31 | 12 | 983 | 12 | 12 | nessuno |
-| physics-32 | 12 | 1322 | 12 | 12 | nessuno |
-| physics-33 | 12 | 2946 | 12 | 12 | nessuno |
-| physics-34 | 12 | 1604 | 12 | 12 | nessuno |
-| physics-35 | 12 | 1115 | 12 | 12 | nessuno |
-| physics-36 | 12 | 904 | 12 | 12 | nessuno |
-| physics-37 | 12 | 1027 | 12 | 12 | nessuno |
-| physics-38 | 12 | 1012 | 12 | 12 | nessuno |
-| physics-39 | 12 | 1467 | 12 | 12 | nessuno |
-| physics-40 | 12 | 957 | 12 | 12 | nessuno |
+| physics-01 | 24 | 3967 | 18 | 18 | nessuno |
+| physics-02 | 23 | 371.152 | 20 | 20 | nessuno |
+| physics-03 | 22 | 2901 | 18 | 18 | nessuno |
+| physics-04 | 23 | 1769 | 18 | 18 | nessuno |
+| physics-05 | 21 | 3421 | 18 | 18 | nessuno |
+| physics-06 | 28 | 4248 | 19 | 19 | nessuno |
+| physics-07 | 23 | 2532 | 19 | 19 | nessuno |
+| physics-08 | 23 | 202.207 | 17 | 17 | nessuno |
+| physics-09 | 21 | 10.606 | 18 | 18 | nessuno |
+| physics-10 | 20 | 2111 | 16 | 16 | nessuno |
+| physics-11 | 19 | 138.884 | 16 | 16 | nessuno |
+| physics-12 | 20 | 2109 | 16 | 16 | nessuno |
+| physics-13 | 20 | 1867 | 16 | 16 | nessuno |
+| physics-14 | 19 | 5133 | 16 | 16 | nessuno |
+| physics-15 | 20 | 2759 | 16 | 16 | nessuno |
+| physics-16 | 24 | 1492 | 20 | 20 | nessuno |
+| physics-17 | 19 | 1295 | 16 | 16 | nessuno |
+| physics-18 | 20 | 3237 | 16 | 16 | nessuno |
+| physics-19 | 20 | 6518 | 16 | 16 | nessuno |
+| physics-20 | 21 | 4215 | 16 | 16 | nessuno |
+| physics-21 | 20 | 7729 | 16 | 16 | nessuno |
+| physics-22 | 20 | 1628 | 16 | 16 | nessuno |
+| physics-23 | 21 | 2656 | 16 | 16 | nessuno |
+| physics-24 | 20 | 2320 | 16 | 16 | nessuno |
+| physics-25 | 20 | 1412 | 16 | 16 | nessuno |
+| physics-26 | 18 | 1489 | 14 | 14 | nessuno |
+| physics-27 | 16 | 1248 | 12 | 12 | nessuno |
+| physics-28 | 17 | 1187 | 12 | 12 | nessuno |
+| physics-29 | 16 | 1359 | 12 | 12 | nessuno |
+| physics-30 | 16 | 1129 | 12 | 12 | nessuno |
+| physics-31 | 16 | 1108 | 12 | 12 | nessuno |
+| physics-32 | 16 | 1479 | 12 | 12 | nessuno |
+| physics-33 | 16 | 3097 | 12 | 12 | nessuno |
+| physics-34 | 16 | 1725 | 12 | 12 | nessuno |
+| physics-35 | 16 | 1257 | 12 | 12 | nessuno |
+| physics-36 | 16 | 1044 | 12 | 12 | nessuno |
+| physics-37 | 16 | 1176 | 12 | 12 | nessuno |
+| physics-38 | 16 | 1173 | 12 | 12 | nessuno |
+| physics-39 | 16 | 1614 | 12 | 12 | nessuno |
+| physics-40 | 16 | 1115 | 12 | 12 | nessuno |
 
 ## biology-01
 
@@ -775,8 +775,10 @@ Difficoltà: 6 base, 14 media, 3 alta.
 | `pb21-rallentatore` | la vita al rallentatore | media | 90 | 37 | vita al rallentatore |
 | `pb21-speciale` | regioni speciali su Marte | media | 80 | 989 | protezione planetaria |
 | `pb21-salamoie` | sopravvivere e crescere | media | 80 | 520 | protezione planetaria |
+| `ag-b21-esse` | leggere una curva a S | media | 75 | 30 | crescita logistica; punto di flesso; capacità portante |
+| `ag-b21-monod` | il nutriente che manca | media | 75 | 30 | equazione di Monod; costante di semisaturazione |
 
-Difficoltà: 7 base, 14 media, 3 alta.
+Difficoltà: 7 base, 16 media, 3 alta.
 
 ## biology-22
 
@@ -1095,8 +1097,9 @@ Difficoltà: 9 base, 13 media, 4 alta.
 | `pb31-sismologia` | stelle che vibrano | media | 80 | 28 | astrosismologia |
 | `pb31-zona` | nella zona abitabile non basta | base | 70 | 31 | zona abitabile |
 | `pb31-hubble` | risoluzione e contrasto | media | 80 | 25 | contrasto; immagine diretta |
+| `ag-b31-fondo` | che cosa dice il calo | base | 60 | 38 | curva di luce; profondità del transito |
 
-Difficoltà: 6 base, 19 media, 0 alta.
+Difficoltà: 7 base, 19 media, 0 alta.
 
 ## biology-32
 
@@ -1450,8 +1453,9 @@ Difficoltà: 4 base, 10 media, 6 alta.
 | `pc08-chiralita` | carbonio tetraedrico e chiralità | base | 80 | 40 | carbonio tetraedrico e chiralità |
 | `pc08-stereoisomeri` | carbonio tetraedrico e chiralità | media | 90 | 30 | carbonio tetraedrico e chiralità; molecole con più atomi centrali |
 | `pc08-ordini` | ordini di grandezza | media | 90 | 72 | ordini di grandezza; misura della forma molecolare |
+| `ag-c08-angolo` | perché l'acqua è piegata | base | 60 | 21 | coppie solitarie e angoli di legame; modello VSEPR |
 
-Difficoltà: 4 base, 10 media, 3 alta.
+Difficoltà: 5 base, 10 media, 3 alta.
 
 ## chemistry-09
 
@@ -1704,8 +1708,9 @@ Difficoltà: 7 base, 10 media, 2 alta.
 | `pc18-eterogenea` | catalisi eterogenea | base | 70 | 52 | catalisi eterogenea |
 | `pc18-enzimi` | enzimi | base | 70 | 21 | enzimi |
 | `pc18-ordini` | ordini di grandezza | media | 90 | 25 | ordini di grandezza; regola dei dieci gradi |
+| `ag-c18-cata` | che cosa cambia un catalizzatore | base | 60 | 33 | catalizzatori; barriera di energia |
 
-Difficoltà: 11 base, 3 media, 4 alta.
+Difficoltà: 12 base, 3 media, 4 alta.
 
 ## chemistry-19
 
@@ -2141,8 +2146,9 @@ Difficoltà: 6 base, 11 media, 3 alta.
 | `mc07-luogo` | luogo geometrico | media | 90 | 3366 | luogo geometrico; circonferenza, centro e raggio |
 | `mc07-classificazione` | classificazione delle coniche | alta | 110 | 1210 | classificazione delle coniche; riduzione a forma canonica |
 | `mc07-retta-equazione` | equazione della retta | base | 75 | 5813 | equazione della retta; coefficiente angolare e intercetta |
+| `ag-mc07-leggi` | dal grafico all'equazione | base | 60 | 36 | equazione della retta; coefficiente angolare e intercetta |
 
-Difficoltà: 4 base, 10 media, 2 alta.
+Difficoltà: 5 base, 10 media, 2 alta.
 
 ## math-c08
 
@@ -2189,8 +2195,9 @@ Difficoltà: 4 base, 12 media, 2 alta.
 | `mc09-inverse` | funzioni goniometriche inverse | media | 95 | 237 | funzioni goniometriche inverse; valori notevoli |
 | `mc09-tangente` | tangente | media | 90 | 45 | tangente; relazione fondamentale |
 | `mc09-valori-notevoli` | valori notevoli | base | 80 | 324 | valori notevoli; circonferenza goniometrica |
+| `ag-mc09-onda` | leggere una sinusoide | media | 75 | 64 | sinusoidi, ampiezza, periodo e fase |
 
-Difficoltà: 3 base, 8 media, 5 alta.
+Difficoltà: 3 base, 9 media, 5 alta.
 
 ## math-c10
 
@@ -2570,8 +2577,12 @@ Difficoltà: 0 base, 7 media, 11 alta.
 | `pf01-tempo-frequenza` | tempo e frequenza | base | 70 | 55 | tempo e frequenza |
 | `pf01-unita-derivata` | unità derivate | media | 90 | 30 | grandezze fisiche e unità di misura; Sistema internazionale e costanti di definizione |
 | `pf01-propagazione-prodotto` | propagazione in un prodotto | alta | 100 | 51 | propagazione delle incertezze; incertezza relativa |
+| `ag-p01-compat` | due misure a confronto | media | 75 | 30 | compatibilità fra misure |
+| `ag-p01-sistem` | un cronometro che anticipa | base | 60 | 39 | errori casuali ed errori sistematici |
+| `ag-p01-logl` | una retta sul grafico logaritmico | media | 75 | 26 | leggi di potenza e grafici logaritmici; linearizzazione e retta dei minimi quadrati |
+| `ag-p01-dimens` | un controllo prima dei conti | base | 60 | 56 | analisi dimensionale |
 
-Difficoltà: 7 base, 9 media, 4 alta.
+Difficoltà: 9 base, 11 media, 4 alta.
 
 ## physics-02
 
@@ -2596,8 +2607,12 @@ Difficoltà: 7 base, 9 media, 4 alta.
 | `pf02-incertezza-vettore` | incertezza di un vettore | alta | 90 | 35 | incertezza delle misure vettoriali; componenti cartesiane |
 | `pf02-riferimento` | sistemi di riferimento | media | 80 | 23 | sistemi di riferimento; velocità relativa |
 | `pf02-stimata` | navigazione stimata | alta | 100 | 176 | navigazione stimata; somma e differenza di vettori |
+| `ag-p02-somma` | quanto può valere una somma | base | 60 | 37 | somma e differenza di vettori; modulo, direzione e verso |
+| `ag-p02-scal` | un prodotto nullo | base | 60 | 20 | prodotto scalare |
+| `ag-p02-assi` | girare gli assi | media | 75 | 306 | cambio di assi e rotazioni; invarianza del modulo e del prodotto scalare |
+| `ag-p02-strada` | strada e spostamento | base | 60 | 20 | spostamento e distanza percorsa |
 
-Difficoltà: 7 base, 8 media, 4 alta.
+Difficoltà: 10 base, 9 media, 4 alta.
 
 ## physics-03
 
@@ -2621,8 +2636,12 @@ Difficoltà: 7 base, 8 media, 4 alta.
 | `pf03-luce` | moto uniforme della luce | alta | 90 | 40 | moti uniformi del suono e della luce; modelli e dominio di validità |
 | `pf03-dominio` | dominio di validità | media | 90 | 168 | modelli e dominio di validità; moto rettilineo uniforme |
 | `pf03-limite` | limite e derivata | alta | 100 | 54 | limite e derivata; velocità istantanea |
+| `ag-p03-pend` | che cosa dice la pendenza | base | 60 | 57 | grafico posizione-tempo e pendenza |
+| `ag-p03-media` | media delle velocità | media | 75 | 31 | velocità media |
+| `ag-p03-area` | l'area sotto il grafico | base | 60 | 319 | grafico velocità-tempo e area |
+| `ag-p03-incontro` | due rette che si incrociano | base | 60 | 20 | incontro e sorpasso di due corpi |
 
-Difficoltà: 6 base, 9 media, 3 alta.
+Difficoltà: 9 base, 10 media, 3 alta.
 
 ## physics-04
 
@@ -2646,8 +2665,13 @@ Difficoltà: 6 base, 9 media, 3 alta.
 | `pf04-tratti` | moti a tratti | media | 90 | 90 | moti a tratti; grafico velocità-tempo e area del trapezio |
 | `pf04-accelerazione-istantanea` | accelerazione istantanea | alta | 90 | 40 | accelerazione istantanea; accelerazione media |
 | `pf04-parabola` | grafico parabolico | media | 90 | 72 | grafico posizione-tempo parabolico; legge oraria del moto accelerato |
+| `ag-p04-cima` | in cima al lancio | base | 60 | 46 | lancio verso l'alto |
+| `ag-p04-masse` | due masse che cadono | base | 60 | 39 | caduta libera e accelerazione di gravità |
+| `ag-p04-frena` | velocità doppia, frenata quadrupla | media | 75 | 26 | relazione fra velocità e spostamento; tempo di reazione e distanza di arresto |
+| `ag-p04-segno` | decelerare o accelerare | media | 75 | 117 | decelerazione e segno dell'accelerazione |
+| `ag-p04-vtgraf` | una retta che scende | media | 75 | 55 | grafico velocità-tempo e area del trapezio |
 
-Difficoltà: 4 base, 9 media, 5 alta.
+Difficoltà: 6 base, 12 media, 5 alta.
 
 ## physics-05
 
@@ -2670,8 +2694,12 @@ Difficoltà: 4 base, 9 media, 5 alta.
 | `pf05-sensibilita` | sensibilità della gittata | alta | 100 | 20 | incertezza e sensibilità della gittata |
 | `pf05-idealizzazioni` | limiti delle idealizzazioni | media | 90 | 30 | limiti delle idealizzazioni cinematiche; resistenza dell'aria nelle traiettorie |
 | `pf05-composizione` | composizione di moti | base | 80 | 106 | composizione di moti; indipendenza dei moti orizzontale e verticale |
+| `ag-p05-apice` | nel punto più alto della parabola | base | 60 | 357 | moto parabolico; velocità lungo la traiettoria |
+| `ag-p05-cade` | una lasciata, una lanciata | base | 60 | 1444 | indipendenza dei moti orizzontale e verticale; lancio orizzontale |
+| `ag-p05-compl` | due angoli, una gittata | media | 75 | 34 | angolo di lancio e gittata massima; gittata |
+| `ag-p05-circ` | accelerare a velocità costante | base | 60 | 20 | moto circolare uniforme; accelerazione centripeta |
 
-Difficoltà: 3 base, 11 media, 3 alta.
+Difficoltà: 6 base, 12 media, 3 alta.
 
 ## physics-06
 
@@ -2700,8 +2728,13 @@ Difficoltà: 3 base, 11 media, 3 alta.
 | `pf06-velocita-limite` | resistenza del mezzo | alta | 110 | 21 | resistenza del mezzo; secondo principio della dinamica |
 | `pf06-piano-inclinato` | piano inclinato con attrito | alta | 140 | 127 | piano inclinato con attrito; attrito statico e dinamico; diagramma di corpo libero |
 | `pf06-limiti-newtoniano` | limiti del modello newtoniano | media | 90 | 46 | limiti del modello newtoniano |
+| `ag-p06-inerzia` | senza forze | base | 60 | 30 | primo principio e inerzia |
+| `ag-p06-coppia` | azione e reazione | media | 75 | 360 | terzo principio e coppie di interazione |
+| `ag-p06-asc` | la bilancia nell'ascensore | media | 75 | 31 | peso apparente; forza normale |
+| `ag-p06-fune` | la tensione di una fune | base | 60 | 59 | tensione di fili e funi |
+| `ag-p06-libero` | un libro sul tavolo | media | 75 | 30 | diagramma di corpo libero; forza normale |
 
-Difficoltà: 6 base, 10 media, 7 alta.
+Difficoltà: 8 base, 13 media, 7 alta.
 
 ## physics-07
 
@@ -2726,8 +2759,12 @@ Difficoltà: 6 base, 10 media, 7 alta.
 | `pf07-curva-sopraelevata` | curve sopraelevate | alta | 140 | 42 | curve sopraelevate; forza centripeta |
 | `pf07-forze-apparenti` | riferimenti accelerati | alta | 130 | 77 | riferimenti accelerati e forze apparenti; piano inclinato e scomposizione delle forze |
 | `pf07-contatto-campo` | forze di contatto e forze di campo | base | 70 | 61 | forze di contatto e forze di campo; misura delle forze |
+| `ag-p07-statico` | una spinta senza effetto | base | 60 | 46 | attrito statico e soglia di scorrimento |
+| `ag-p07-limite` | cadere a velocità costante | base | 60 | 36 | velocità limite; resistenza quadratica |
+| `ag-p07-tipi` | biglia, scodella e collina | base | 60 | 20 | stabilità dell'equilibrio |
+| `ag-p07-curva` | spinti verso l'esterno | media | 75 | 37 | riferimenti accelerati e forze apparenti; forza centripeta |
 
-Difficoltà: 5 base, 8 media, 6 alta.
+Difficoltà: 8 base, 9 media, 6 alta.
 
 ## physics-08
 
@@ -2751,8 +2788,13 @@ Difficoltà: 5 base, 8 media, 6 alta.
 | `pf08-punti-inversione` | punti di inversione | alta | 120 | 128 | punti di inversione; diagrammi di energia potenziale |
 | `pf08-velocita-fuga` | velocità di fuga | alta | 140 | 80 | energia potenziale gravitazionale e velocità di fuga |
 | `pf08-scelta-sistema` | scelta del sistema | media | 100 | 1515 | scelta del sistema nei bilanci energetici; lavoro delle forze dissipative |
+| `ag-p08-cerchio` | un satellite senza lavoro | media | 75 | 20 | lavoro di una forza costante; lavoro come prodotto scalare |
+| `ag-p08-doppia` | velocità doppia | base | 60 | 56 | energia cinetica; teorema dell'energia cinetica |
+| `ag-p08-scivoli` | due scivoli, una quota | base | 60 | 39 | conservazione dell'energia meccanica |
+| `ag-p08-buca` | leggere un diagramma di energia | alta | 90 | 23 | diagrammi di energia potenziale; punti di inversione |
+| `ag-p08-pot` | stesso lavoro, tempi diversi | base | 60 | 29 | potenza |
 
-Difficoltà: 4 base, 8 media, 6 alta.
+Difficoltà: 7 base, 9 media, 7 alta.
 
 ## physics-09
 
@@ -2775,8 +2817,12 @@ Difficoltà: 4 base, 8 media, 6 alta.
 | `pf09-rinculo` | rinculo e propulsione | media | 110 | 274 | rinculo e propulsione |
 | `pf09-massa-variabile` | sistemi a massa variabile | alta | 120 | 84 | sistemi a massa variabile; rinculo e propulsione |
 | `pf09-equazione-razzo` | equazione del razzo | alta | 150 | 31 | equazione del razzo; sistemi a massa variabile |
+| `ag-p09-guscio` | due pattinatori | base | 60 | 217 | conservazione della quantità di moto; rinculo e propulsione |
+| `ag-p09-airbag` | perché l'airbag protegge | base | 60 | 21 | teorema dell'impulso; forza media in un urto |
+| `ag-p09-anel` | dove finisce l'energia | media | 75 | 40 | urti completamente anelastici; energia cinetica negli urti |
+| `ag-p09-cm` | il centro di massa di una granata | media | 75 | 38 | centro di massa; moto del centro di massa |
 
-Difficoltà: 2 base, 7 media, 8 alta.
+Difficoltà: 4 base, 9 media, 8 alta.
 
 ## physics-10
 
@@ -2798,8 +2844,12 @@ Difficoltà: 2 base, 7 media, 8 alta.
 | `pf10-volano` | volani e accumulo di energia | alta | 120 | 93 | volani e accumulo di energia; energia cinetica di rotazione |
 | `pf10-precessione` | giroscopi e precessione | alta | 140 | 57 | giroscopi e precessione; momento angolare |
 | `pf10-rotazione-pianeta` | rotazione del pianeta | media | 100 | 90 | rotazione del pianeta; posizione e velocità angolare |
+| `ag-p10-patt` | la pattinatrice raccoglie le braccia | base | 60 | 26 | conservazione del momento angolare; momento d'inerzia |
+| `ag-p10-discesa` | sfera contro anello | media | 75 | 40 | energia nel rotolamento; momenti d'inerzia notevoli |
+| `ag-p10-giostra` | due bambini sulla giostra | base | 60 | 31 | relazione fra grandezze angolari e lineari |
+| `ag-p10-giro` | la ruota che resta in piedi | alta | 90 | 56 | giroscopi e precessione |
 
-Difficoltà: 5 base, 6 media, 5 alta.
+Difficoltà: 7 base, 7 media, 6 alta.
 
 ## physics-11
 
@@ -2820,8 +2870,12 @@ Difficoltà: 5 base, 6 media, 5 alta.
 | `pf11-equilibrio-stabile` | equilibrio stabile, instabile e indifferente | media | 110 | 380 | equilibrio stabile, instabile e indifferente |
 | `pf11-attrito-equilibrio` | attrito nell’equilibrio | media | 110 | 245 | attrito nell'equilibrio |
 | `pf11-muscoli` | muscoli e articolazioni | alta | 120 | 170 | muscoli e articolazioni; generi di leva |
+| `ag-p11-porta` | dove spingere una porta | base | 60 | 46 | braccio e retta d'azione |
+| `ag-p11-polo` | da dove calcolare i momenti | media | 75 | 38 | scelta del polo; condizioni di equilibrio del corpo rigido |
+| `ag-p11-ribalta` | quando si rovescia | base | 60 | 41 | stabilità e ribaltamento; baricentro |
+| `ag-p11-terzo` | la leva del braccio | media | 75 | 20 | generi di leva; muscoli e articolazioni |
 
-Difficoltà: 1 base, 11 media, 3 alta.
+Difficoltà: 3 base, 13 media, 3 alta.
 
 ## physics-12
 
@@ -2843,8 +2897,12 @@ Difficoltà: 1 base, 11 media, 3 alta.
 | `pf12-maree` | maree | alta | 130 | 21 | maree; legge di gravitazione universale |
 | `pf12-equivalenza` | principio di equivalenza | media | 100 | 441 | principio di equivalenza; massa inerziale e massa gravitazionale |
 | `pf12-limiti-newton` | limiti della gravitazione newtoniana | media | 110 | 69 | limiti della gravitazione newtoniana |
+| `ag-p12-astro` | senza peso in orbita | base | 60 | 21 | massa e peso; campo gravitazionale |
+| `ag-p12-invq` | tre raggi più in là | base | 60 | 45 | legge di gravitazione universale; variazione del campo con la quota |
+| `ag-p12-guscio` | dentro un guscio cavo | alta | 90 | 30 | teorema dei gusci; campo all'interno di un pianeta |
+| `ag-p12-maree` | due rigonfiamenti | media | 75 | 33 | maree |
 
-Difficoltà: 2 base, 7 media, 7 alta.
+Difficoltà: 4 base, 8 media, 8 alta.
 
 ## physics-13
 
@@ -2866,8 +2924,12 @@ Difficoltà: 2 base, 7 media, 7 alta.
 | `pf13-incontro` | incontro in orbita | alta | 140 | 26 | incontro in orbita; periodo orbitale |
 | `pf13-perturbazioni` | perturbazioni e problema dei tre corpi | alta | 130 | 60 | perturbazioni e problema dei tre corpi |
 | `pf13-lagrange` | punti di Lagrange | alta | 150 | 74 | punti di Lagrange |
+| `ag-p13-massa` | satellite pesante, satellite leggero | base | 60 | 49 | velocità orbitale circolare |
+| `ag-p13-frena` | frenare per accelerare | alta | 90 | 31 | energia di un'orbita circolare; orbite basse |
+| `ag-p13-kepl` | dove si corre di più | base | 60 | 40 | leggi di Keplero; orbite ellittiche, paraboliche e iperboliche |
+| `ag-p13-terza` | più lontano, più lento | media | 75 | 40 | terza legge di Keplero; periodo orbitale |
 
-Difficoltà: 0 base, 4 media, 12 alta.
+Difficoltà: 2 base, 5 media, 13 alta.
 
 ## physics-14
 
@@ -2888,8 +2950,12 @@ Difficoltà: 0 base, 4 media, 12 alta.
 | `pf14-venturi` | effetto Venturi | alta | 130 | 68 | effetto Venturi; equazione di Bernoulli |
 | `pf14-efflusso` | velocità di efflusso | alta | 120 | 60 | velocità di efflusso; equazione di Bernoulli |
 | `pf14-limiti-fluido-ideale` | limiti del fluido ideale | media | 110 | 49 | limiti del fluido ideale |
+| `ag-p14-vasi` | recipienti di forma diversa | base | 60 | 20 | legge di Stevino; vasi comunicanti |
+| `ag-p14-strett` | il tubo che si restringe | media | 75 | 40 | equazione di Bernoulli; effetto Venturi; portata ed equazione di continuità |
+| `ag-p14-pascal` | sollevare un'auto con una mano | base | 60 | 20 | principio di Pascal; macchine idrauliche |
+| `ag-p14-reyn` | miele e acqua | media | 75 | 40 | numero di Reynolds; moto laminare e turbolento; viscosità |
 
-Difficoltà: 2 base, 6 media, 7 alta.
+Difficoltà: 4 base, 8 media, 7 alta.
 
 ## physics-15
 
@@ -2911,8 +2977,12 @@ Difficoltà: 2 base, 6 media, 7 alta.
 | `pf15-metacentro` | metacentro | alta | 130 | 115 | metacentro; stabilità del galleggiamento |
 | `pf15-stabilita-galleggiamento` | stabilità del galleggiamento | alta | 130 | 619 | stabilità del galleggiamento; metacentro |
 | `pf15-velocita-limite-immerso` | velocità limite di un corpo immerso | alta | 130 | 720 | velocità limite di un corpo immerso; peso efficace |
+| `ag-p15-ferro` | nave di ferro | base | 60 | 39 | galleggiamento; densità relativa |
+| `ag-p15-ghiac` | il ghiaccio che fonde | media | 75 | 20 | volume spostato; frazione immersa |
+| `ag-p15-prof` | due sfere immerse | base | 60 | 30 | spinta di Archimede; origine della spinta dalla pressione |
+| `ag-p15-metac` | una barca che si raddrizza | alta | 90 | 37 | baricentro e centro di spinta; metacentro; stabilità del galleggiamento |
 
-Difficoltà: 2 base, 7 media, 7 alta.
+Difficoltà: 4 base, 8 media, 8 alta.
 
 ## physics-16
 
@@ -2938,8 +3008,12 @@ Difficoltà: 2 base, 7 media, 7 alta.
 | `pf16-risonanza` | frequenza propria e risonanza | alta | 130 | 26 | frequenza propria e risonanza |
 | `pf16-oscillazioni-molecolari` | oscillazioni molecolari | alta | 140 | 30 | oscillazioni molecolari; frequenza propria e risonanza |
 | `pf16-orologi` | orologi, dal pendolo al quarzo | media | 120 | 50 | orologi, dal pendolo al quarzo e all'atomo |
+| `ag-p16-isocr` | oscillazioni più ampie | base | 60 | 20 | isocronismo; periodo e frequenza |
+| `ag-p16-dove` | dove si corre di più | base | 60 | 29 | velocità e accelerazione nel moto armonico; energia cinetica e potenziale elastica |
+| `ag-p16-luna` | il pendolo sulla Luna | media | 75 | 37 | pendolo semplice; dipendenza del periodo da g e dalla lunghezza |
+| `ag-p16-riso` | l'altalena | base | 60 | 26 | frequenza propria e risonanza |
 
-Difficoltà: 3 base, 11 media, 6 alta.
+Difficoltà: 6 base, 12 media, 6 alta.
 
 ## physics-17
 
@@ -2960,8 +3034,12 @@ Difficoltà: 3 base, 11 media, 6 alta.
 | `pf17-dispersione` | dispersione, velocità di fase e di gruppo | alta | 130 | 113 | dispersione, velocità di fase e di gruppo |
 | `pf17-impedenza` | impedenza | media | 110 | 59 | impedenza |
 | `pf17-campionamento` | analisi di Fourier e campionamento | media | 120 | 65 | analisi di Fourier e campionamento |
+| `ag-p17-materia` | che cosa viaggia in un'onda | base | 60 | 59 | onda meccanica |
+| `ag-p17-staz` | nodi e ventri | media | 75 | 33 | onde stazionarie e modi normali |
+| `ag-p17-dopp` | la sirena che passa | base | 60 | 37 | effetto Doppler |
+| `ag-p17-decibel` | due macchine invece di una | media | 75 | 41 | intensità e livello sonoro |
 
-Difficoltà: 2 base, 7 media, 6 alta.
+Difficoltà: 4 base, 9 media, 6 alta.
 
 ## physics-18
 
@@ -2983,8 +3061,12 @@ Difficoltà: 2 base, 7 media, 6 alta.
 | `pf18-barometrica` | distribuzione barometrica | alta | 130 | 60 | distribuzione barometrica |
 | `pf18-gas-reali` | gas reali | media | 120 | 98 | gas reali |
 | `pf18-limite-classico` | limite classico | alta | 130 | 50 | limite classico |
+| `ag-p18-assol` | raddoppiare la temperatura | base | 60 | 56 | temperatura e principio zero; scale termometriche; leggi dei gas |
+| `ag-p18-isot` | una curva nel piano pressione-volume | media | 75 | 39 | leggi dei gas; equazione del gas ideale |
+| `ag-p18-legg` | molecole leggere e pesanti | media | 75 | 41 | velocità quadratica media; equipartizione dell'energia |
+| `ag-p18-press` | da dove viene la pressione | base | 60 | 60 | teoria cinetica della pressione |
 
-Difficoltà: 2 base, 6 media, 8 alta.
+Difficoltà: 4 base, 8 media, 8 alta.
 
 ## physics-19
 
@@ -3006,8 +3088,12 @@ Difficoltà: 2 base, 6 media, 8 alta.
 | `pf19-convezione` | convezione | media | 120 | 708 | convezione |
 | `pf19-irraggiamento` | irraggiamento termico | alta | 140 | 22 | irraggiamento termico |
 | `pf19-raffreddamento` | raffreddamento di Newton | alta | 130 | 63 | raffreddamento di Newton |
+| `ag-p19-tocco` | il metallo sembra freddo | base | 60 | 39 | conduzione termica; calore e temperatura |
+| `ag-p19-fus` | il ghiaccio che resta a zero | base | 60 | 20 | calore latente e cambiamenti di fase; curve di riscaldamento |
+| `ag-p19-mare` | coste miti | base | 60 | 40 | calore specifico e capacità termica; inerzia termica |
+| `ag-p19-misc` | mescolare masse diverse | media | 75 | 155 | calorimetria e bilancio energetico |
 
-Difficoltà: 1 base, 5 media, 10 alta.
+Difficoltà: 4 base, 6 media, 10 alta.
 
 ## physics-20
 
@@ -3029,8 +3115,13 @@ Difficoltà: 1 base, 5 media, 10 alta.
 | `pf20-produzione-entropia` | produzione di entropia | alta | 140 | 77 | produzione di entropia e qualità dell'energia |
 | `pf20-helmholtz` | energia libera di Helmholtz | alta | 130 | 127 | energia libera di Helmholtz |
 | `pf20-gibbs` | entalpia ed energia libera di Gibbs | alta | 140 | 2743 | entalpia ed energia libera di Gibbs |
+| `ag-p20-frigo` | il frigorifero aperto | media | 75 | 36 | frigoriferi e pompe di calore; secondo principio |
+| `ag-p20-carnot` | un motore perfetto | base | 60 | 41 | ciclo di Carnot; motori termici e rendimento |
+| `ag-p20-pv` | l'area di un ciclo | media | 75 | 40 | cicli termodinamici; lavoro termodinamico |
+| `ag-p20-adiab` | la pompa che scotta | base | 60 | 56 | trasformazioni adiabatiche; primo principio della termodinamica |
+| `ag-p20-entro` | una stanza in ordine | media | 75 | 40 | entropia di Clausius; secondo principio |
 
-Difficoltà: 1 base, 7 media, 8 alta.
+Difficoltà: 3 base, 10 media, 8 alta.
 
 ## physics-21
 
@@ -3052,8 +3143,12 @@ Difficoltà: 1 base, 7 media, 8 alta.
 | `pf21-gradiente` | derivate parziali e gradiente | alta | 130 | 44 | derivate parziali e gradiente |
 | `pf21-divergenza` | divergenza e rotore | alta | 140 | 6262 | divergenza e rotore |
 | `pf21-integrali-linea` | integrali di linea e teoremi integrali | alta | 140 | 63 | integrali di linea e teoremi integrali; flusso del campo elettrico |
+| `ag-p21-indu` | pezzetti di carta | base | 60 | 40 | elettrizzazione per strofinio e per induzione; conduttori e isolanti |
+| `ag-p21-coul` | cariche a distanza doppia | base | 60 | 50 | legge di Coulomb |
+| `ag-p21-linee` | leggere le linee di campo | base | 60 | 40 | linee di campo; campo elettrico |
+| `ag-p21-schermo` | dentro una scatola di metallo | media | 75 | 40 | conduttori in equilibrio e schermatura; legge di Gauss |
 
-Difficoltà: 2 base, 9 media, 5 alta.
+Difficoltà: 5 base, 10 media, 5 alta.
 
 ## physics-22
 
@@ -3075,8 +3170,12 @@ Difficoltà: 2 base, 9 media, 5 alta.
 | `pf22-dielettrico` | dielettrici e costante dielettrica | media | 120 | 29 | dielettrici e costante dielettrica |
 | `pf22-polarizzazione` | polarizzazione e campo di spostamento | alta | 130 | 37 | polarizzazione e campo di spostamento |
 | `pf22-rigidita` | rigidità dielettrica e scarica nei gas | media | 120 | 82 | rigidità dielettrica e scarica nei gas |
+| `ag-p22-equip` | muoversi su una superficie equipotenziale | base | 60 | 40 | superfici equipotenziali; lavoro del campo e forza conservativa |
+| `ag-p22-capac` | allontanare le armature | alta | 90 | 40 | condensatore piano; energia del condensatore |
+| `ag-p22-punte` | perché il parafulmine è appuntito | base | 60 | 38 | conduttori in equilibrio e potere delle punte; rigidità dielettrica e scarica nei gas |
+| `ag-p22-diel` | infilare una lastra | media | 75 | 45 | dielettrici e costante dielettrica |
 
-Difficoltà: 3 base, 9 media, 4 alta.
+Difficoltà: 5 base, 10 media, 5 alta.
 
 ## physics-23
 
@@ -3099,8 +3198,12 @@ Difficoltà: 3 base, 9 media, 4 alta.
 | `pf23-drude` | modello di Drude | alta | 140 | 79 | modello di Drude |
 | `pf23-sommerfeld` | gas di Fermi di Sommerfeld | alta | 150 | 65 | gas di Fermi di Sommerfeld |
 | `pf23-plasma` | frequenza di plasma e profondità di pelle | alta | 150 | 44 | frequenza di plasma e profondità di pelle |
+| `ag-p23-serie` | due lampadine in fila | base | 60 | 20 | resistori in serie e in parallelo; potenza ed effetto Joule |
+| `ag-p23-paral` | aggiungere un ramo | base | 60 | 20 | resistori in serie e in parallelo |
+| `ag-p23-deriva` | elettroni lenti, luce immediata | media | 75 | 59 | velocità di deriva; corrente elettrica e densità di corrente |
+| `ag-p23-rcq` | un condensatore che si carica | media | 75 | 40 | transitori RC |
 
-Difficoltà: 2 base, 5 media, 10 alta.
+Difficoltà: 4 base, 7 media, 10 alta.
 
 ## physics-24
 
@@ -3122,8 +3225,12 @@ Difficoltà: 2 base, 5 media, 10 alta.
 | `pf24-rifrazione` | riflessione e rifrazione | alta | 130 | 50 | riflessione, rifrazione e principio di Fermat |
 | `pf24-interferenza` | interferenza e diffrazione | alta | 130 | 59 | interferenza e diffrazione |
 | `pf24-malus` | polarizzazione | media | 120 | 25 | polarizzazione |
+| `ag-p24-fermo` | un magnete fermo nella bobina | base | 60 | 20 | flusso magnetico e legge di Faraday |
+| `ag-p24-tubo` | il magnete che cade piano | media | 75 | 37 | legge di Lenz e correnti parassite |
+| `ag-p24-lor` | una forza che curva | base | 60 | 40 | campo magnetico e forza di Lorentz; moto di cariche nel campo magnetico |
+| `ag-p24-trasf` | perché l'alta tensione | media | 75 | 31 | autoinduzione e trasformatori; generatori e corrente alternata |
 
-Difficoltà: 1 base, 10 media, 5 alta.
+Difficoltà: 3 base, 12 media, 5 alta.
 
 ## physics-25
 
@@ -3145,8 +3252,12 @@ Difficoltà: 1 base, 10 media, 5 alta.
 | `pf25-idrogeno` | atomo di idrogeno e numeri quantici | alta | 130 | 24 | atomo di idrogeno e numeri quantici |
 | `pf25-spin` | spin e principio di esclusione | media | 120 | 31 | spin e principio di esclusione |
 | `pf25-bande` | bande nei solidi | media | 120 | 66 | bande nei solidi e tecnologie quantistiche |
+| `ag-p25-soglia` | luce rossa e luce violetta | base | 60 | 40 | effetto fotoelettrico |
+| `ag-p25-inten` | aumentare l'intensità | media | 75 | 39 | effetto fotoelettrico; energia e quantità di moto del fotone |
+| `ag-p25-livelli` | righe e livelli | media | 75 | 40 | spettri atomici e livelli d'energia; modello di Bohr |
+| `ag-p25-tunnel` | attraversare una barriera | alta | 90 | 40 | effetto tunnel; funzione d'onda e probabilità |
 
-Difficoltà: 0 base, 8 media, 8 alta.
+Difficoltà: 1 base, 10 media, 9 alta.
 
 ## physics-26
 
@@ -3166,8 +3277,12 @@ Difficoltà: 0 base, 8 media, 8 alta.
 | `pf26-polarizzazione` | polarizzazione | media | 110 | 162 | polarizzazione |
 | `pf26-malus` | legge di Malus | media | 120 | 174 | legge di Malus |
 | `pf26-luminosita` | luminosità delle stelle | alta | 140 | 75 | luminosità delle stelle; legge dell'inverso del quadrato |
+| `ag-p26-spettro` | radio e raggi X | base | 60 | 47 | spettro elettromagnetico; velocità della luce e costanti del vuoto |
+| `ag-p26-inverso` | la luce che si dirada | base | 60 | 40 | legge dell'inverso del quadrato; costante solare e flusso dei pianeti |
+| `ag-p26-vela` | specchio o tela nera | media | 75 | 40 | pressione di radiazione; quantità di moto della luce; vele solari |
+| `ag-p26-polar` | tre filtri invece di due | alta | 90 | 40 | polarizzazione; legge di Malus |
 
-Difficoltà: 0 base, 8 media, 6 alta.
+Difficoltà: 2 base, 9 media, 7 alta.
 
 ## physics-27
 
@@ -3185,8 +3300,12 @@ Difficoltà: 0 base, 8 media, 6 alta.
 | `pf27-raccolta-luce` | raccolta della luce e magnitudine limite | alta | 130 | 114 | raccolta della luce e magnitudine limite |
 | `pf27-aberrazioni` | aberrazioni | media | 120 | 90 | aberrazioni |
 | `pf27-occhio` | occhio come strumento ottico | alta | 130 | 64 | occhio come strumento ottico |
+| `ag-p27-specchio` | uno specchio per vedersi interi | base | 60 | 26 | riflessione e specchi piani |
+| `ag-p27-snell` | la cannuccia spezzata | base | 60 | 21 | rifrazione e legge di Snell |
+| `ag-p27-fibra` | luce prigioniera | media | 75 | 60 | riflessione totale; indice di rifrazione e dispersione |
+| `ag-p27-metalente` | mezza lente coperta | media | 75 | 20 | lenti sottili e punti coniugati; raccolta della luce e magnitudine limite |
 
-Difficoltà: 1 base, 7 media, 4 alta.
+Difficoltà: 3 base, 9 media, 4 alta.
 
 ## physics-28
 
@@ -3205,8 +3324,12 @@ Difficoltà: 1 base, 7 media, 4 alta.
 | `pf28-onde-gravitazionali` | onde gravitazionali | alta | 140 | 85 | onde gravitazionali |
 | `pf28-interferometri-astronomici` | interferometri astronomici | alta | 140 | 62 | interferometri astronomici |
 | `pf28-colori-strutturali` | colori strutturali | media | 130 | 60 | colori strutturali; interferenza nei film sottili |
+| `ag-p28-fase` | dove le onde si spengono | base | 60 | 31 | sovrapposizione e fase; differenza di cammino |
+| `ag-p28-fend` | fenditure più vicine | media | 75 | 41 | esperimento di Young |
+| `ag-p28-sapone` | i colori di una bolla | base | 60 | 36 | interferenza nei film sottili; colori strutturali |
+| `ag-p28-coer` | due lampadine senza frange | media | 75 | 20 | coerenza |
 
-Difficoltà: 1 base, 5 media, 7 alta.
+Difficoltà: 3 base, 7 media, 7 alta.
 
 ## physics-29
 
@@ -3224,8 +3347,12 @@ Difficoltà: 1 base, 5 media, 7 alta.
 | `pf29-potere-risolutivo` | potere risolutivo di un reticolo | media | 120 | 30 | potere risolutivo di un reticolo |
 | `pf29-velocita-radiali` | spettrografi e velocità radiali | alta | 140 | 77 | spettrografi e velocità radiali |
 | `pf29-bragg` | legge di Bragg e raggi X | alta | 130 | 42 | legge di Bragg e raggi X |
+| `ag-p29-stretta` | una fenditura più stretta | base | 60 | 39 | diffrazione da una fenditura |
+| `ag-p29-ray` | telescopi più grandi | base | 60 | 40 | criterio di Rayleigh; risoluzione dell'occhio e degli strumenti |
+| `ag-p29-retic` | molte fenditure | media | 75 | 23 | reticoli di diffrazione; potere risolutivo di un reticolo |
+| `ag-p29-bragg` | raggi X e cristalli | media | 75 | 60 | legge di Bragg e raggi X |
 
-Difficoltà: 0 base, 5 media, 7 alta.
+Difficoltà: 2 base, 7 media, 7 alta.
 
 ## physics-30
 
@@ -3243,8 +3370,12 @@ Difficoltà: 0 base, 5 media, 7 alta.
 | `pf30-temperatura-equilibrio` | temperatura di equilibrio dei pianeti | alta | 140 | 192 | temperatura di equilibrio dei pianeti |
 | `pf30-serra` | effetto serra | media | 130 | 72 | effetto serra |
 | `pf30-fondo-cosmico` | fondo cosmico di microonde | alta | 140 | 70 | fondo cosmico di microonde |
+| `ag-p30-colore` | stelle rosse, stelle blu | base | 60 | 21 | legge di Wien; indice di colore e classi spettrali |
+| `ag-p30-hr` | fredda e luminosa | media | 75 | 39 | diagramma di Hertzsprung-Russell; temperatura, raggio e luminosità delle stelle |
+| `ag-p30-serra` | coperte e pianeti | base | 60 | 40 | effetto serra; temperatura di equilibrio dei pianeti |
+| `ag-p30-emiss` | nero che assorbe, nero che emette | media | 75 | 41 | irraggiamento ed emissività; corpo nero |
 
-Difficoltà: 0 base, 6 media, 6 alta.
+Difficoltà: 2 base, 8 media, 6 alta.
 
 ## physics-31
 
@@ -3262,8 +3393,12 @@ Difficoltà: 0 base, 6 media, 6 alta.
 | `pf31-energia-campo` | energia nel campo elettrico | media | 120 | 62 | energia nel campo elettrico |
 | `pf31-dielettrici` | dielettrici | media | 120 | 91 | dielettrici |
 | `pf31-circuito-globale` | circuito elettrico globale | alta | 140 | 42 | circuito elettrico globale |
+| `ag-p31-flusso` | quanto conta la forma | base | 60 | 40 | flusso di un campo; legge di Gauss |
+| `ag-p31-fuori` | una carica all'esterno | media | 75 | 20 | legge di Gauss; flusso di un campo |
+| `ag-p31-tunnelp` | cadere verso il centro | media | 75 | 26 | gravità all'interno dei pianeti; legge di Gauss per la gravità |
+| `ag-p31-auto` | un fulmine sull'auto | base | 60 | 39 | conduttori e gabbia di Faraday |
 
-Difficoltà: 1 base, 5 media, 6 alta.
+Difficoltà: 3 base, 7 media, 6 alta.
 
 ## physics-32
 
@@ -3281,8 +3416,12 @@ Difficoltà: 1 base, 5 media, 6 alta.
 | `pf32-magnetosfera` | vento stellare e magnetosfera | alta | 140 | 55 | vento stellare e magnetosfera |
 | `pf32-specchi-magnetici` | specchi magnetici e fasce di radiazione | alta | 140 | 63 | specchi magnetici e fasce di radiazione |
 | `pf32-aurore` | aurore e raggi cosmici | alta | 140 | 81 | aurore e raggi cosmici |
+| `ag-p32-selet` | passare dritti fra due campi | media | 75 | 40 | selettore di velocità; forza di Lorentz |
+| `ag-p32-ciclo` | giri tutti uguali | media | 75 | 40 | frequenza di ciclotrone; acceleratori circolari |
+| `ag-p32-elica` | avvolgersi alle linee | base | 60 | 36 | moto elicoidale; raggio di Larmor |
+| `ag-p32-aurora` | luci ai poli | base | 60 | 41 | aurore e raggi cosmici; vento stellare e magnetosfera |
 
-Difficoltà: 1 base, 1 media, 10 alta.
+Difficoltà: 3 base, 3 media, 10 alta.
 
 ## physics-33
 
@@ -3300,8 +3439,12 @@ Difficoltà: 1 base, 1 media, 10 alta.
 | `pf33-paleomagnetismo` | inversioni e paleomagnetismo | media | 130 | 61 | inversioni e paleomagnetismo |
 | `pf33-dinamo` | dinamo planetaria | alta | 140 | 104 | dinamo planetaria |
 | `pf33-magnetosfere-pianeti` | campi e magnetosfere dei pianeti | alta | 140 | 41 | campi e magnetosfere dei pianeti; campo di dipolo |
+| `ag-p33-fili` | due fili paralleli | base | 60 | 40 | forze fra correnti |
+| `ag-p33-spezza` | spezzare un magnete | base | 60 | 40 | momento magnetico e momento torcente; campo di dipolo |
+| `ag-p33-dinam` | da dove viene il campo della Terra | media | 75 | 31 | dinamo planetaria |
+| `ag-p33-invers` | la bussola che cambia idea | base | 60 | 40 | inversioni e paleomagnetismo |
 
-Difficoltà: 0 base, 7 media, 5 alta.
+Difficoltà: 3 base, 8 media, 5 alta.
 
 ## physics-34
 
@@ -3319,8 +3462,12 @@ Difficoltà: 0 base, 7 media, 5 alta.
 | `pf34-impedenza` | corrente alternata e impedenza | alta | 130 | 26 | corrente alternata e impedenza |
 | `pf34-radio` | ricevitori radio | media | 130 | 112 | ricevitori radio |
 | `pf34-sondaggi` | sondaggi a induzione | alta | 140 | 72 | sondaggi a induzione |
+| `ag-p34-energl` | l'energia che rimbalza | base | 60 | 40 | oscillazioni LC; energia del campo magnetico |
+| `ag-p34-radio` | scegliere una stazione | base | 60 | 21 | risonanza e fattore di qualità; ricevitori radio |
+| `ag-p34-scint` | la scintilla dell'interruttore | media | 75 | 40 | induttanza e circuiti RL; legge di Lenz |
+| `ag-p34-impe` | bobina e condensatore in alternata | media | 75 | 20 | corrente alternata e impedenza |
 
-Difficoltà: 1 base, 6 media, 5 alta.
+Difficoltà: 3 base, 8 media, 5 alta.
 
 ## physics-35
 
@@ -3338,8 +3485,12 @@ Difficoltà: 1 base, 6 media, 5 alta.
 | `pf35-isteresi` | isteresi e temperatura di Curie | alta | 130 | 76 | isteresi e temperatura di Curie |
 | `pf35-paleomagnetismo` | paleomagnetismo | media | 130 | 54 | paleomagnetismo |
 | `pf35-magnetismo-fossile` | magnetismo fossile dei pianeti | alta | 140 | 100 | magnetismo fossile dei pianeti |
+| `ag-p35-mono` | linee senza inizio | base | 60 | 40 | legge di Gauss per il magnetismo; monopoli magnetici |
+| `ag-p35-luce` | da due costanti alla luce | media | 75 | 40 | velocità della luce dalle costanti; equazioni di Maxwell |
+| `ag-p35-curie` | un magnete sul fornello | base | 60 | 22 | isteresi e temperatura di Curie; ferromagnetismo e domini |
+| `ag-p35-tipi` | attratti e respinti | media | 75 | 40 | diamagnetismo; paramagnetismo e legge di Curie |
 
-Difficoltà: 0 base, 6 media, 6 alta.
+Difficoltà: 2 base, 8 media, 6 alta.
 
 ## physics-36
 
@@ -3357,8 +3508,12 @@ Difficoltà: 0 base, 6 media, 6 alta.
 | `pf36-massa-energia` | equivalenza fra massa ed energia | alta | 140 | 187 | equivalenza fra massa ed energia |
 | `pf36-gemelli` | paradosso dei gemelli | alta | 140 | 20 | paradosso dei gemelli |
 | `pf36-satellitare` | relatività e navigazione satellitare | alta | 140 | 64 | relatività e navigazione satellitare |
+| `ag-p36-luce` | la luce di un'astronave | base | 60 | 41 | postulati della relatività; composizione delle velocità |
+| `ag-p36-muoni` | muoni che arrivano al suolo | media | 75 | 25 | dilatazione dei tempi; contrazione delle lunghezze |
+| `ag-p36-simul` | due fulmini | media | 75 | 37 | relatività della simultaneità |
+| `ag-p36-veloc` | perché c è un limite | media | 75 | 37 | quantità di moto ed energia relativistiche |
 
-Difficoltà: 1 base, 1 media, 10 alta.
+Difficoltà: 2 base, 4 media, 10 alta.
 
 ## physics-37
 
@@ -3376,8 +3531,12 @@ Difficoltà: 1 base, 1 media, 10 alta.
 | `pf37-maser` | maser e laser naturali | alta | 140 | 166 | maser e laser naturali |
 | `pf37-righe-stelle` | righe delle stelle e temperatura | alta | 140 | 76 | righe delle stelle e temperatura |
 | `pf37-righe-proibite` | righe proibite e aurore | alta | 140 | 54 | righe proibite e aurore |
+| `ag-p37-debro` | perché un pallone va dritto | base | 60 | 51 | onde di materia e diffrazione degli elettroni |
+| `ag-p37-pauli` | perché gli atomi hanno strati | base | 60 | 38 | principio di esclusione e tavola periodica |
+| `ag-p37-laser` | luce ordinata | media | 75 | 40 | emissione stimolata e laser |
+| `ag-p37-righe` | righe scure nel Sole | media | 75 | 20 | righe delle stelle e temperatura; serie spettrali e formula di Rydberg |
 
-Difficoltà: 0 base, 2 media, 10 alta.
+Difficoltà: 2 base, 4 media, 10 alta.
 
 ## physics-38
 
@@ -3395,8 +3554,12 @@ Difficoltà: 0 base, 2 media, 10 alta.
 | `pf38-carbonio` | carbonio-14 e isotopi cosmogenici | alta | 130 | 53 | carbonio-14 e isotopi cosmogenici |
 | `pf38-dose` | dose di radiazione e protezione | media | 130 | 141 | dose di radiazione e protezione |
 | `pf38-goccia` | modello a goccia e numeri magici | alta | 140 | 43 | modello a goccia e numeri magici |
+| `ag-p38-dimez` | metà di che cosa | base | 60 | 59 | legge del decadimento e tempo di dimezzamento |
+| `ag-p38-ruther` | palline che tornano indietro | base | 60 | 21 | scoperta del nucleo e diffusione di Rutherford |
+| `ag-p38-neutr` | nuclei pesanti e neutroni | media | 75 | 41 | isotopi e valle di stabilità |
+| `ag-p38-dose` | irradiare e contaminare | media | 75 | 40 | dose di radiazione e protezione |
 
-Difficoltà: 1 base, 7 media, 4 alta.
+Difficoltà: 3 base, 9 media, 4 alta.
 
 ## physics-39
 
@@ -3414,8 +3577,12 @@ Difficoltà: 1 base, 7 media, 4 alta.
 | `pf39-massa-luminosita` | massa, luminosità e durata delle stelle | alta | 140 | 38 | massa, luminosità e durata delle stelle |
 | `pf39-elio` | fusione dell’elio e nucleosintesi | media | 130 | 22 | fusione dell'elio e nucleosintesi |
 | `pf39-lawson` | fusione controllata e criterio di Lawson | alta | 140 | 82 | fusione controllata e criterio di Lawson |
+| `ag-p39-legame` | fondere o spezzare | base | 60 | 40 | fissione e reazione a catena; fusione controllata e criterio di Lawson |
+| `ag-p39-caldo` | perché servono milioni di gradi | media | 75 | 31 | barriera coulombiana ed effetto tunnel; picco di Gamow |
+| `ag-p39-vita` | grandi stelle, vita breve | base | 60 | 36 | massa, luminosità e durata delle stelle |
+| `ag-p39-neut` | messaggeri dal centro del Sole | media | 75 | 40 | neutrini solari e oscillazioni |
 
-Difficoltà: 0 base, 3 media, 9 alta.
+Difficoltà: 2 base, 5 media, 9 alta.
 
 ## physics-40
 
@@ -3433,5 +3600,9 @@ Difficoltà: 0 base, 3 media, 9 alta.
 | `pf40-nucleosintesi` | nucleosintesi primordiale | alta | 140 | 92 | nucleosintesi primordiale |
 | `pf40-materia-oscura` | materia oscura ed energia oscura | media | 130 | 75 | materia oscura ed energia oscura |
 | `pf40-tensione-hubble` | tensione sulla costante di Hubble | alta | 140 | 120 | tensione sulla costante di Hubble |
+| `ag-p40-annic` | materia contro antimateria | base | 60 | 40 | annichilazione e produzione di coppie; particelle e antiparticelle |
+| `ag-p40-hubble` | tutti si allontanano da noi | base | 60 | 21 | espansione e legge di Hubble-Lemaître |
+| `ag-p40-fondo` | la luce più antica | media | 75 | 41 | radiazione cosmica di fondo; spostamento verso il rosso cosmologico |
+| `ag-p40-scura` | stelle troppo veloci | media | 75 | 56 | materia oscura ed energia oscura |
 
-Difficoltà: 1 base, 6 media, 5 alta.
+Difficoltà: 3 base, 8 media, 5 alta.
