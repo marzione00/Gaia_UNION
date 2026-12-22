@@ -250,5 +250,16 @@
  "marea lunare": "lunar tide",
  "se assorbe tutta la luce": "if it absorbs all the light",
  "se la riflette tutta": "if it reflects it all",
- "miliardi di anni": "billion years"
+ "miliardi di anni": "billion years",
+ "(valore esatto)": "(exact value)",
+ "CuSO_4\\cdot5H_2O": "CuSO_4\\cdot5H_2O",
+ "carattere ionico": "ionic character",
+ "elettroni di valenza": "valence electrons",
+ "elettroni non condivisi": "unshared electrons",
+ "elettroni condivisi": "shared electrons",
+ "solitaria–solitaria": "lone–lone",
+ "solitaria–legame": "lone–bond",
+ "legame–legame": "bond–bond",
+ "velocità di effusione di A": "rate of effusion of A",
+ "velocità di effusione di B": "rate of effusion of B"
 }
