@@ -30,7 +30,7 @@ const BREVI=[[/^Si ha(?![\wà-ÿ])/,'We have'],[/(?<![\wà-ÿ])[Ss]i ha(?![\wà-
 const numeri=t=>t.replace(/(\d),(?=\d)/g,'$1.').replace(/(\d{2,3}) (?=\d{3}(?!\d))/g,'$1,');
 /** Il capitolo come lista di pezzi: {pre, t, post, tipo} oppure testo già pronto. */
 function pezzi(src,dizTit){const l=src.split('\n'),out=[];let i=0;const fisso=x=>out.push({x}),txt=(pre,t,post='',k='')=>out.push(parole(t)?{pre,t,post,k}:{x:pre+auto(t)+post});
- const auto=t=>{const[m,L]=mask(t);return numeri(BREVI.reduce((v,[r,e])=>v.replace(r,e),m)).replace(/#(\d+)/g,(x,i)=>formula(L[i-1]))};
+ const auto=t=>{if(/^\|(?:\s*[VF]\s*\|)+\s*$/.test(t))return t.replace(/V/g,'T');/* tavole di verità */const[m,L]=mask(t);return numeri(BREVI.reduce((v,[r,e])=>v.replace(r,e),m)).replace(/#(\d+)/g,(x,i)=>formula(L[i-1]))};
  if(l[0]==='---'){fisso('---');i=1;for(;l[i]!=='---';i++){const m=/^([\w-]+):\s*(.*)$/.exec(l[i]);if(m&&/^(titolo|sottotitolo|volume|fonte|fonti|note|luogo-nota|concetti|angolo)$/.test(m[1])){txt(m[1]+': ',m[2],'',m[1])}else fisso(l[i])}fisso('---');i++}
  for(;i<l.length;i++){const r=l[i];let m;
   if(!r.trim()||r===':::'||/^>>> /.test(r)||/^\|[\s:|-]+\|$/.test(r)){fisso(r);continue}

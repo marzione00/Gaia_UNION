@@ -74,7 +74,7 @@ Dal bancale freddo nulla di certo: il freddo può avere altre cause, e concluder
 ::: esercizio Calo e recupero [base]
 Un raccolto cala del 20% e poi aumenta del 25%. È tornato al valore iniziale?
 >>> soluzione
-Sì: $0{,}8\cdot1{,}25=1$. Il recupero richiede un aumento percentuale più grande del calo, perché si calcola sulla base ridotta. Chi risponde «manca il 5%» sottrae le percentuali come se si riferissero alla stessa base.
+Sì: $0{,}8\cdot1{,}25=1$. Il recupero richiede un aumento percentuale più grande del calo, perché si calcola sulla base ridotta. Chi risponde «c'è il 5% in più» somma le percentuali come se si riferissero alla stessa base.
 :::
 
 ::: esercizio La divisione prudente [base]
