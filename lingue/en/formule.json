@@ -238,5 +238,14 @@
  "vap": "vap",
  "velocità": "velocity",
  "vento": "wind",
- "vib": "vib"
+ "vib": "vib",
+ "atan": "atan",
+ "var": "var",
+ "proj": "proj",
+ "(resistenza lineare)": "(linear drag)",
+ "(resistenza quadratica)": "(quadratic drag)",
+ "se il fluido è incomprimibile": "if the fluid is incompressible",
+ "giri/min": "rpm",
+ "marea solare": "solar tide",
+ "marea lunare": "lunar tide"
 }
