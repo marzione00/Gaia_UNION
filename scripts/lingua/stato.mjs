@@ -15,6 +15,8 @@ export function stato() {
     for (const f of cammina('content')) {
         // I sottotitoli e le sezioni degli indici ripetono i testi dei moduli e dei capitoli.
         if (/^content\/(ricerca\/indice|moduli\/ricerca)\.json$/.test(f)) continue;
+        // Materiali da cui tools/build_curriculum.mjs compone il bundle: il sito legge soltanto il bundle.
+        if (/^content\/curriculum\/(authored|levels|prototypes)\.json$/.test(f)) continue;
         const rel = f.slice(8), g = GRUPPO[rel.split('/')[0]] || 'navigazione e lezioni', dir = path.dirname(rel);
         if (f.endsWith('.md')) { const si = fs.existsSync(path.join(radice, 'lingue/en/contenuti', rel)); for (const t of fs.readFileSync(path.join(radice, f), 'utf8').split('\n\n')) metti(g, t, si); }
         else if (f.endsWith('.json')) { if (!diz.has(dir)) diz.set(dir, { ...com, ...dizionariDi(dir) }); giro(JSON.parse(fs.readFileSync(path.join(radice, f), 'utf8')), '', /^moduli\/(index|percorsi)/.test(rel) ? 'navigazione e lezioni' : g, diz.get(dir)); }
