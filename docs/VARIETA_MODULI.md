@@ -6,11 +6,11 @@ Il programma dei moduli chiede venti moduli per pianeta scritti per quel pianeta
 
 ## Quanto è grande il programma
 
-I 125 pianeti con moduli portano 2365 moduli e 2.867.754 parole, di cui 426.898 nell'autovalutazione (15%), con 8539 esercizi e domande di controllo, 19.004 sezioni e 102.890 minuti di lavoro dichiarati. Le 30 aree della galassia hanno tutte almeno un pianeta con moduli.
+I 125 pianeti con moduli portano 2365 moduli e 2.867.756 parole, di cui 426.898 nell'autovalutazione (15%), con 8539 esercizi e domande di controllo, 19.004 sezioni e 102.890 minuti di lavoro dichiarati. Le 30 aree della galassia hanno tutte almeno un pianeta con moduli.
 
 | Disciplina | Pianeti | Moduli | Parole | Autovalutazione | Esercizi | Concetti distinti |
 |---|---:|---:|---:|---:|---:|---:|
-| Matematica | 25 | 450 | 559.204 | 14% | 1702 | 466 |
+| Matematica | 25 | 450 | 559.206 | 14% | 1702 | 466 |
 | Fisica | 40 | 720 | 895.049 | 14% | 2658 | 597 |
 | Chimica | 25 | 497 | 570.572 | 15% | 1639 | 437 |
 | Biologia | 35 | 698 | 842.929 | 17% | 2540 | 711 |
@@ -57,7 +57,7 @@ Parole del modulo più corto e del più lungo nell'ultima colonna.
 | 11. Geometria elementare | Matematica | 18 | 16 | 22.230 | 13% | 69 | 19 | 17 | 842 / 1636 |
 | 12. Dagli zeri alla struttura di un polinomio | Matematica | 18 | 16 | 22.153 | 12% | 81 | 19 | 17 | 576 / 1532 |
 | 13. Esistenza, unicità e approssimazione | Matematica | 18 | 16 | 22.131 | 13% | 66 | 19 | 17 | 880 / 1534 |
-| 14. Ragionamento, conteggio e infinito | Matematica | 18 | 16 | 22.171 | 12% | 65 | 19 | 17 | 866 / 1639 |
+| 14. Ragionamento, conteggio e infinito | Matematica | 18 | 16 | 22.173 | 12% | 65 | 19 | 17 | 866 / 1639 |
 | 15. Vettori, matrici, dati e vincoli | Matematica | 18 | 16 | 22.179 | 13% | 65 | 19 | 17 | 711 / 1544 |
 | 16. Complessi, aritmetica e polinomi | Matematica | 18 | 16 | 22.177 | 13% | 68 | 20 | 17 | 903 / 1629 |
 | 17. Limiti, variazione e accumulazione | Matematica | 18 | 16 | 22.176 | 13% | 73 | 18 | 17 | 715 / 1591 |

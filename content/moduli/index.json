@@ -50454,10 +50454,10 @@
     "filo": [
      "La Colonia Casol è un insediamento simbiotico: baccelli abitativi e bioreattori raccolti attorno a una sala comune, a poca distanza dal mare. Il pianeta ha una massa di 2,20 volte quella terrestre, e la gravità vale 1,30 volte quella della Terra. L'aria al suolo ha una pressione di 12,5 bar e una temperatura media di 23 gradi, tenuta alta da un forte effetto serra. Una stella arancione, più piccola del Sole, dà al pianeta un anno di 235 giorni terrestri, e un giorno dura 17,3 ore. Nel cielo girano due lune, che a volte eclissano la stella; di notte compaiono aurore, e dal mare risalgono tempeste. Nella stessa regione sorge il Pagus Lurumo, i cui ragazzi possono frequentare la scuola della colonia.",
      "I moduli di questo pianeta insegnano a ragionare sugli insiemi finiti e su quelli infiniti: l'algebra booleana e il sommatore binario, il controllo esaustivo quando i casi sono pochi, il principio di induzione e l'induzione forte, le definizioni ricorsive e le torri di Hanoi con la prova che nessuna strategia fa meglio; gli invarianti e la differenza fra condizione necessaria e condizione sufficiente, l'albero delle decisioni che limita il numero di domande e la ricerca binaria; i numeri di Catalan con i cammini di Dyck, il principio di riflessione e le corrispondenze biunivoche, le serie formali che conservano i conteggi, gli insiemi numerabili, l'argomento diagonale, i numeri algebrici e quelli trascendenti, e il limite di ciò che una descrizione finita può nominare.",
-     "Alcuni moduli raccontano come l'induzione, le torri di Hanoi, i numeri di Catalan e l'argomento diagonale entrarono nella matematica, e come il contatore della miniera somma con porte logiche; altri discutono gli errori più frequenti, le vasche di travertino che si riempiono una dopo l'altra, la ricerca di una provetta contaminata fra mille, i granelli di una duna, i bit di controllo nel registro di una navetta precipitata, i container impilati in una banchina, ciò che il conteggio non sa dire, le molecole che si ripiegano senza incrociarsi e lo spoglio di una votazione in cui un candidato resta sempre in testa. Chiudono il percorso trenta voci di glossario e quindici problemi su tre livelli di difficoltà."
+     "Alcuni moduli raccontano come l'induzione, le torri di Hanoi, i numeri di Catalan e l'argomento diagonale entrarono nella matematica, e come il contatore della miniera somma con porte logiche; altri discutono gli errori più frequenti, le vasche di travertino che si riempiono una dopo l'altra, la ricerca di una provetta contaminata fra mille, i granelli di una duna, i bit di controllo nel registro di una navetta precipitata, i container da far passare per un binario a fondo cieco, ciò che il conteggio non sa dire, le molecole che si ripiegano senza incrociarsi e lo spoglio di una votazione in cui un candidato resta sempre in testa. Chiudono il percorso trenta voci di glossario e quindici problemi su tre livelli di difficoltà."
     ]
    },
-   "parole": 22171,
+   "parole": 22173,
    "autovalutazione": 2747,
    "moduli": [
     {
@@ -50833,7 +50833,7 @@
      "tipo": "dati",
      "livello": "applica",
      "minuti": 35,
-     "parole": 1133,
+     "parole": 1135,
      "autovalutazione": 120,
      "esercizi": 3,
      "sezioni": [

@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.867.754 parole, di cui 426.898 negli esercizi e nelle domande di autovalutazione (15%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.867.756 parole, di cui 426.898 negli esercizi e nelle domande di autovalutazione (15%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -79,7 +79,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 9. Trigonometria | 18 | 16 | 6 | 22.155 | 12% | 83 | 705 |
 | 10. Combinatoria, probabilità e statistica | 18 | 16 | 6 | 22.193 | 14% | 68 | 705 |
 | 11. Geometria elementare | 18 | 16 | 6 | 22.230 | 13% | 69 | 705 |
-| 14. Ragionamento, conteggio e infinito | 18 | 16 | 6 | 22.171 | 12% | 65 | 710 |
+| 14. Ragionamento, conteggio e infinito | 18 | 16 | 6 | 22.173 | 12% | 65 | 710 |
 | 15. Vettori, matrici, dati e vincoli | 18 | 16 | 6 | 22.179 | 13% | 65 | 710 |
 | 16. Complessi, aritmetica e polinomi | 18 | 16 | 6 | 22.177 | 13% | 68 | 785 |
 | 17. Limiti, variazione e accumulazione | 18 | 16 | 6 | 22.176 | 13% | 73 | 785 |
@@ -2237,7 +2237,7 @@ Concetti: algebra booleana; sommatore binario; controllo esaustivo su un dominio
 | 09 | Dai dispari di Maurolico agli infiniti di Cantor | Storia di una scoperta | Base | 30 | 1087 | 91 | Castrum primae expeditionis |
 | 10 | Il contatore della miniera Ismo | Biografia di uno strumento | Applica | 35 | 1108 | 111 | Fodina Ismo |
 | 11 | Un albergo infinito all'avamposto Maris | Dialogo | Approfondisci | 35 | 1169 | 147 | Excubitorium Maris |
-| 12 | I bit di controllo del relitto Mois | Lettura di dati | Applica | 35 | 1133 | 120 | Naufragium Mois |
+| 12 | I bit di controllo del relitto Mois | Lettura di dati | Applica | 35 | 1135 | 120 | Naufragium Mois |
 | 13 | I container della miniera Marse | Caso della colonia | Approfondisci | 40 | 1325 | 109 | Fodina Marse |
 | 14 | Sei limiti alla stazione Capa | Modello e limiti | Approfondisci | 35 | 1132 | 128 | Statio tempestatum Capa |
 | 15 | Le molecole della sorgente Tonsa | Ponte fra discipline | Applica | 35 | 1192 | 135 | Scaturigo Tonsa |

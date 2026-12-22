@@ -59,7 +59,7 @@ Una definizione ricorsiva dà uno o più valori iniziali e una regola per ricava
 
 Nazzareno ha in laboratorio un gioco con tre pioli e una pila di dischi di diametri diversi, dal più grande in basso al più piccolo in alto: le torri di Hanoi. Si sposta un disco alla volta, senza mai mettere un disco sopra uno più piccolo, e si vuole portare l'intera torre dal primo al terzo piolo. Il procedimento ricorsivo è questo: si portano i primi $n-1$ dischi sul piolo di mezzo, si sposta il disco più grande sul terzo, si riportano gli $n-1$ dischi sopra di esso. Se $T_n$ è il numero di mosse, allora $T_0=0$ e $T_n=2T_{n-1}+1$.
 
-Taoni calcola 1, 3, 7, 15, 31 e riconosce la regola: aggiungendo 1 si ottengono le potenze di 2. Infatti, posto $U_n=T_n+1$, la relazione diventa $U_n=2U_{n-1}$ con $U_0=1$, e quindi $T_n=2^n-1$. Tre dischi richiedono sette mosse, dieci dischi 1023. Il modulo all'osservatorio dimostrerà anche che nessuna strategia può usare meno mosse.
+Taoni calcola 1, 3, 7, 15, 31 e riconosce la regola: aggiungendo 1 si ottengono le potenze di 2. Infatti, posto $U_n=T_n+1$, la relazione diventa $U_n=2U_{n-1}$ con $U_0=1$, e quindi $T_n=2^n-1$. Tre dischi richiedono sette mosse, dieci dischi 1023. Il modulo sulle stromatoliti dimostrerà anche che nessuna strategia può usare meno mosse.
 
 ## Che cosa resta {#bilancio}
 

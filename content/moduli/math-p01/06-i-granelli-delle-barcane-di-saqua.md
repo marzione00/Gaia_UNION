@@ -47,7 +47,7 @@ Nazzareno porta poi un confronto che riguarda i calcolatori. Un programma che es
 
 ## Sessantaquattro dischi {#hanoi}
 
-Il discorso sulle potenze di 2 porta la classe alle torri di Hanoi. Con 64 dischi il procedimento ricorsivo richiede $2^{64}-1$ mosse, e il modulo all'osservatorio dimostra che nessun procedimento può fare meglio. Con la regola $2^{10}\approx10^3$ si ha $2^{64}=2^4\cdot2^{60}\approx16\cdot10^{18}$; il valore esatto è circa $1{,}8\cdot10^{19}$.
+Il discorso sulle potenze di 2 porta la classe alle torri di Hanoi. Con 64 dischi il procedimento ricorsivo richiede $2^{64}-1$ mosse, e il modulo sulle stromatoliti dimostra che nessun procedimento può fare meglio. Con la regola $2^{10}\approx10^3$ si ha $2^{64}=2^4\cdot2^{60}\approx16\cdot10^{18}$; il valore esatto è circa $1{,}8\cdot10^{19}$.
 
 A una mossa al secondo, senza mai fermarsi, servirebbero $1{,}8\cdot10^{19}$ secondi. Un anno terrestre ha circa $3{,}16\cdot10^7$ secondi, quindi il gioco durerebbe circa $5{,}8\cdot10^{11}$ anni terrestri, quasi seicento miliardi di anni, più di quaranta volte l'età dell'universo, stimata in circa 13,8 miliardi di anni. Sul pianeta, dove un anno dura {{year|0}} giorni, gli anni sarebbero più di novecento miliardi. Taoni nota il contrasto con la duna: 49 domande bastano per un granello fra cinquecentomila miliardi, perché ogni domanda dimezza i casi; 64 dischi bastano per un gioco che non finirebbe mai, perché ogni disco in più raddoppia le mosse.
 
