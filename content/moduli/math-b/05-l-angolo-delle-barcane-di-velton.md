@@ -36,13 +36,13 @@ Dopo sei prove l'intervallo è lungo circa $0{,}4°$, e il suo punto medio, $33{
 
 ## Quante prove ha senso fare {#quante}
 
-Iacopo vorrebbe continuare fino al decimo di grado: servirebbero $\tfrac{25}{2^{n+1}}\le0{,}1$, cioè $2^{n+1}\ge250$, otto prove in tutto, due in più. Nerina propone prima un controllo: ripetere la prova a $33{,}5°$ cinque volte, con sabbia presa ogni volta dalla cresta. La sabbia scivola tre volte e resta ferma due. Vicino alla soglia la risposta diventa inaffidabile, perché dipende da come i granelli si sono disposti, da quanto è stata versata la sabbia, da piccole vibrazioni.
+Iacopo vorrebbe continuare fino al decimo di grado: servirebbero $\tfrac{25}{2^{n+1}}\le0{,}1$, cioè $2^{n+1}\ge250$, sette prove in tutto, una in più. Nerina propone prima un controllo: ripetere la prova a $33{,}5°$ cinque volte, con sabbia presa ogni volta dalla cresta. La sabbia scivola tre volte e resta ferma due. Vicino alla soglia la risposta diventa inaffidabile, perché dipende da come i granelli si sono disposti, da quanto è stata versata la sabbia, da piccole vibrazioni.
 
 Nella bisezione numerica succede lo stesso quando il valore di $f$ nel punto medio è così piccolo che gli errori di arrotondamento ne rendono incerto il segno. Continuare a dimezzare, in quelle condizioni, produce intervalli sempre più stretti che possono non contenere più la soglia. Il criterio di arresto, quindi, tiene conto della precisione desiderata e anche di quanto è affidabile ogni singola risposta.
 
 ## La variabilità della sabbia {#variabilita}
 
-Per capire quanto varia la soglia, la classe ripete l'intera ricerca con sabbia presa ai piedi della duna più alta e con sabbia della duna più bassa. Le due nuove ricerche si fermano a $33{,}1°$ e a $34{,}0°$. La soglia della sabbia di Velton sta quindi intorno ai $33{,}5°$, con una variabilità di circa mezzo grado da un campione all'altro, più grande dell'errore di $0{,}2°$ di una singola ricerca. Il goniometro, poi, si legge al mezzo grado. Nerina conclude che otto prove avrebbero dato un risultato utile quanto sei, perché la precisione del metodo aveva già superato quella dei dati.
+Per capire quanto varia la soglia, la classe ripete l'intera ricerca con sabbia presa ai piedi della duna più alta e con sabbia della duna più bassa. Le due nuove ricerche si fermano a $33{,}1°$ e a $34{,}0°$. La soglia della sabbia di Velton sta quindi intorno ai $33{,}5°$, con una variabilità di circa mezzo grado da un campione all'altro, più grande dell'errore di $0{,}2°$ di una singola ricerca. Il goniometro, poi, si legge al mezzo grado. Nerina conclude che sette prove avrebbero dato un risultato utile quanto sei, perché la precisione del metodo aveva già superato quella dei dati.
 
 Baldassarre confronta il risultato con il fianco ripido della duna più alta, misurato con un clinometro: $33°$. Il fianco sottovento di una barcana sta proprio sull'angolo di riposo, perché la sabbia che il vento porta oltre la cresta vi si accumula fino a franare.
 
