@@ -57,7 +57,7 @@ Damiano osserva che la circonferenza più piccola che contiene tutti i frammenti
 
 ## Che cosa i dati non dicono {#limiti}
 
-Damiano vorrebbe ricostruire da quale direzione arrivava il corriere. I tre pezzi maggiori sono allineati circa da ovest a est-sud-est, e i frammenti leggeri stanno sparsi a nord. La disposizione suggerisce un moto verso est, ma per affermarlo mancano dati essenziali, a cominciare dal punto del primo contatto con il suolo, e senza atmosfera i frammenti leggeri sono volati in linea retta in tutte le direzioni dopo l'urto, guidati soltanto dalla velocità che avevano al momento della rottura. Per ricostruire la traiettoria servirebbero il cratere dello schianto e l'orientamento dei solchi nel terreno. Ersilia fa notare che riconoscere quando i dati non bastano è parte del lavoro, quanto il calcolo.
+Damiano vorrebbe ricostruire da quale direzione arrivava il corriere. I tre pezzi maggiori sono allineati circa da ovest a est-sud-est, e i frammenti leggeri stanno sparsi a nord. La disposizione suggerisce un moto verso est, ma per affermarlo mancano dati essenziali, a cominciare dal punto del primo contatto con il suolo, e senza atmosfera i frammenti leggeri sono volati in tutte le direzioni dopo l'urto, guidati soltanto dalla velocità che avevano al momento della rottura. Per ricostruire la traiettoria servirebbero il cratere dello schianto e l'orientamento dei solchi nel terreno. Ersilia fa notare che riconoscere quando i dati non bastano è parte del lavoro, quanto il calcolo.
 
 ## Che cosa dicono i dati {#bilancio}
 

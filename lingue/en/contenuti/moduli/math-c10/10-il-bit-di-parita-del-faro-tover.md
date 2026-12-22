@@ -63,7 +63,7 @@ Repetition corrects the error without asking for a new transmission, and the par
 
 The calculation assumes that the errors on the different bits are independent. During an electrical discharge of the storm, however, the disturbance lasts longer than the time of one bit and spoils several of them in a row. The errors then arrive in bursts, and two errors close together become much more probable than the binomial distribution says: the parity bit lets more of them through. Leopoldo recalls that for this reason the lighthouse interleaved the words, transmitting the bits of different words one after the other, so that a burst would hit one bit of each word and the check could reveal it.
 
-The distance between lighthouse and colony, 0.8 km, matters little: the signal covers it in 2.7 µs, a time that is negligible compared with the duration of a bit. The noise along the path matters much more than the length of the path.
+The distance between lighthouse and colony, a little less than 0.8 km, matters little: the signal covers it in 2.6 µs, a time that is negligible compared with the duration of a bit. The noise along the path matters much more than the length of the path.
 
 ## What remains {#bilancio}
 

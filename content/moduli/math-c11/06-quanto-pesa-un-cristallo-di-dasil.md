@@ -9,7 +9,7 @@ luogo: raro:cristalli
 concetti: aree dei poligoni; prismi e cilindri; piramidi e coni; similitudine e rapporto di scala; leggi di scala per aree e volumi
 fonti: Matematica di base, dispensa del corso, capitolo «Geometria elementare», paragrafi «Aree: ricondurre a forme conosciute», «Solidi: superfici e volumi», con il sottoparagrafo «Tronchi di piramide e di cono», e «Progettare una misura e controllare le unità»; per la densità del gesso, circa 2,3 g/cm³, le tabelle di mineralogia; le misure del cristallo sono di fantasia
 c-wt: 8500*g/1000
-c-wf: 0.072*2300*g/1000
+c-wf: 164*g/1000
 ---
 ## I cristalli all'aperto {#cristalli}
 

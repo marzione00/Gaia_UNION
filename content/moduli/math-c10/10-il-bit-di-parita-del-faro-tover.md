@@ -63,7 +63,7 @@ La ripetizione corregge l'errore senza chiedere di ritrasmettere, e il bit di pa
 
 Il calcolo assume che gli errori sui diversi bit siano indipendenti. Durante una scarica elettrica della tempesta, però, il disturbo dura più del tempo di un bit e ne guasta parecchi di fila. Gli errori arrivano allora a raffiche, e due errori vicini diventano molto più probabili di quanto dica la binomiale: il bit di parità ne lascia passare di più. Leopoldo ricorda che per questo il faro intercalava le parole, trasmettendo i bit di parole diverse uno dopo l'altro, in modo che una raffica colpisse un bit di ciascuna parola e il controllo potesse rivelarla.
 
-La distanza fra faro e colonia, 0,8 km, conta poco: il segnale la percorre in 2,7 µs, un tempo trascurabile rispetto alla durata di un bit. Il rumore lungo il percorso conta molto di più della lunghezza del percorso.
+La distanza fra faro e colonia, poco meno di 0,8 km, conta poco: il segnale la percorre in 2,6 µs, un tempo trascurabile rispetto alla durata di un bit. Il rumore lungo il percorso conta molto di più della lunghezza del percorso.
 
 ## Che cosa resta {#bilancio}
 

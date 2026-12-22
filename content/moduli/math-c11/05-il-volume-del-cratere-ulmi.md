@@ -50,7 +50,7 @@ Damiano chiede se la stima sia per eccesso o per difetto. Nella sezione vertical
 
 La classe confronta il risultato con tre solidi semplici con lo stesso raggio, 40,5 m, e la stessa profondità, 8 m. Un cono avrebbe volume $\pi\cdot40{,}5^2\cdot8/3\approx13\,700$ m³, troppo poco: le pareti del cratere sono più ripide di quelle di un cono vicino al bordo. Un cilindro avrebbe $\pi\cdot40{,}5^2\cdot8\approx41\,200$ m³, troppo: le sue pareti sono verticali. La forma più vicina è una calotta sferica, una fetta di sfera tagliata da un piano, il cui volume, che qui si assume, è
 $$V=\frac{\pi h}{6}\left(3a^2+h^2\right),$$
-con $a$ raggio della base e $h$ altezza della calotta. Con $a=40{,}5$ m e $h=8$ m si ottiene circa 20 880 m³. La somma dei tronchi è inferiore del 3%, come previsto. Ersilia fa notare che i raggi misurati sono compatibili con una sfera di raggio circa 106 m: per il teorema di Pitagora, su quella sfera il raggio dell'anello a quota $z$ dal fondo vale $\sqrt{2\cdot106{,}5\,z-z^2}$, e a quota 4 m dà 28,9 m, come la misura.
+con $a$ raggio della base e $h$ altezza della calotta. Con $a=40{,}5$ m e $h=8$ m si ottiene circa 20 880 m³. La somma dei tronchi è inferiore del 3%, come previsto. Ersilia fa notare che i raggi misurati sono compatibili con una sfera di raggio circa 106,5 m: per il teorema di Pitagora, su quella sfera il raggio dell'anello a quota $z$ dal fondo vale $\sqrt{2\cdot106{,}5\,z-z^2}$, e a quota 4 m dà 28,9 m, come la misura.
 
 ## Sesto passo: la roccia e il proiettile {#massa}
 
@@ -77,7 +77,7 @@ Rapporto lineare $27/81=1/3$. Profondità $8/3\approx2{,}7$ m, volume circa $20\
 ::: esercizio Lo strato più alto [medio]
 Ricalcola il volume dello strato fra 6 e 8 m come se fosse un cilindro con il raggio medio, 37,85 m. Di quanto differisce dal tronco?
 >>> soluzione
-$\pi\cdot37{,}85^2\cdot2\approx9\,002$ m³, circa 14 m³ meno del tronco, 9016 m³: con raggi vicini il cilindro medio approssima bene il tronco.
+$\pi\cdot37{,}85^2\cdot2\approx9\,001$ m³, circa 15 m³ meno del tronco, 9016 m³: con raggi vicini il cilindro medio approssima bene il tronco.
 :::
 
 ::: esercizio La roccia espulsa [medio]

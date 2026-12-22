@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.867.747 parole, di cui 426.898 negli esercizi e nelle domande di autovalutazione (15%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.867.754 parole, di cui 426.898 negli esercizi e nelle domande di autovalutazione (15%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -77,8 +77,8 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 7. Geometria analitica | 18 | 16 | 6 | 22.218 | 14% | 69 | 680 |
 | 8. Funzioni | 18 | 16 | 6 | 22.192 | 13% | 69 | 705 |
 | 9. Trigonometria | 18 | 16 | 6 | 22.155 | 12% | 83 | 705 |
-| 10. Combinatoria, probabilità e statistica | 18 | 16 | 6 | 22.190 | 14% | 68 | 705 |
-| 11. Geometria elementare | 18 | 16 | 6 | 22.226 | 13% | 69 | 705 |
+| 10. Combinatoria, probabilità e statistica | 18 | 16 | 6 | 22.193 | 14% | 68 | 705 |
+| 11. Geometria elementare | 18 | 16 | 6 | 22.230 | 13% | 69 | 705 |
 | 14. Ragionamento, conteggio e infinito | 18 | 16 | 6 | 22.171 | 12% | 65 | 710 |
 | 15. Vettori, matrici, dati e vincoli | 18 | 16 | 6 | 22.179 | 13% | 65 | 710 |
 | 16. Complessi, aritmetica e polinomi | 18 | 16 | 6 | 22.177 | 13% | 68 | 785 |
@@ -2181,7 +2181,7 @@ Concetti: principio del prodotto; disposizioni; permutazioni; permutazioni con r
 | 07 | Tre prove sotto l'arco di Alcor | Dimostrazione | Approfondisci | 40 | 1006 | 116 | Arcus Alcor |
 | 08 | Sei errori nel registro di Ismar | Errore del colono | Base | 30 | 1073 | 99 | Excubitorium Ismar |
 | 09 | Dalla posta interrotta alla legge dei grandi numeri | Storia di una scoperta | Base | 30 | 1289 | 148 | Observatorium Paora |
-| 10 | Il bit di parità del faro Tover | Biografia di uno strumento | Applica | 35 | 1238 | 160 | Pharus Tover |
+| 10 | Il bit di parità del faro Tover | Biografia di uno strumento | Applica | 35 | 1241 | 160 | Pharus Tover |
 | 11 | Il livello del mare all'avamposto Riva | Dialogo | Approfondisci | 35 | 1269 | 264 | Excubitorium Riva |
 | 12 | Due metodi nelle serre di Elva | Lettura di dati | Applica | 35 | 1304 | 202 | Domus vitreae Elva |
 | 13 | Il registratore del relitto Oraten | Caso della colonia | Approfondisci | 40 | 1183 | 151 | Naufragium Oraten |
@@ -2203,18 +2203,18 @@ Concetti: rette parallele e trasversali; somma degli angoli di un triangolo; dis
 | 02 | Ombre nette alla miniera Neel | Capitolo di campo | Applica | 45 | 1593 | 145 | Fodina Neel |
 | 03 | Cupole e tunnel nelle serre di Orato | Capitolo di campo | Approfondisci | 50 | 1530 | 137 | Domus vitreae Orato |
 | 04 | Le lastre del monolite Rinbe | Analogia guidata | Base | 30 | 1147 | 145 | Monolithus Rinbe |
-| 05 | Il volume del cratere Ulmi | Laboratorio rapido | Applica | 40 | 1167 | 159 | Crater Ulmi |
+| 05 | Il volume del cratere Ulmi | Laboratorio rapido | Applica | 40 | 1168 | 159 | Crater Ulmi |
 | 06 | Quanto pesa un cristallo di Dasil | Stima di Fermi | Applica | 35 | 1166 | 113 | Crystalli Dasil |
 | 07 | Tre prove sul binario dell'osservatorio | Dimostrazione | Approfondisci | 40 | 1271 | 110 | Observatorium Ramar |
 | 08 | Il progetto di riparazione dell'avamposto Isar | Errore del colono | Base | 30 | 1100 | 98 | Excubitorium Isar |
-| 09 | Dai campi del Nilo agli indivisibili | Storia di una scoperta | Base | 30 | 1154 | 110 | Castrum primae expeditionis |
+| 09 | Dai campi del Nilo agli indivisibili | Storia di una scoperta | Base | 30 | 1155 | 110 | Castrum primae expeditionis |
 | 10 | La corda a dodici nodi dell'avamposto Dune | Biografia di uno strumento | Applica | 35 | 1161 | 114 | Excubitorium Dune |
 | 11 | Le colonne dell'avamposto Tenne | Dialogo | Approfondisci | 35 | 1230 | 175 | Excubitorium Tenne |
-| 12 | I frammenti del relitto Toora | Lettura di dati | Applica | 35 | 1211 | 183 | Naufragium Toora |
-| 13 | I serbatoi della miniera Neri | Caso della colonia | Approfondisci | 40 | 1198 | 140 | Fodina Neri |
-| 14 | Triangoli troppo grandi al faro Solis | Modello e limiti | Approfondisci | 35 | 1179 | 183 | Pharus Solis |
+| 12 | I frammenti del relitto Toora | Lettura di dati | Applica | 35 | 1208 | 183 | Naufragium Toora |
+| 13 | I serbatoi della miniera Neri | Caso della colonia | Approfondisci | 40 | 1199 | 140 | Fodina Neri |
+| 14 | Triangoli troppo grandi al faro Solis | Modello e limiti | Approfondisci | 35 | 1182 | 183 | Pharus Solis |
 | 15 | Perché l'arco di Dasil resta piccolo | Ponte fra discipline | Applica | 35 | 1099 | 122 | Arcus Dasil |
-| 16 | Dividere il pavimento delle serre di Lilo | Scienza e società | Base | 30 | 1202 | 156 | Domus vitreae Lilo |
+| 16 | Dividere il pavimento delle serre di Lilo | Scienza e società | Base | 30 | 1203 | 156 | Domus vitreae Lilo |
 | 17 | Le parole delle figure | Glossario ragionato | Base | 25 | 1340 | 54 | base delle stazioni |
 | 18 | Problemi | Banca di problemi | Applica | 90 | 842 | 647 | base delle stazioni |
 

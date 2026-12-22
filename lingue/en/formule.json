@@ -306,5 +306,9 @@
  "t al giorno": "t per day",
  "angolo in radianti": "angle in radians",
  "MCD": "GCD",
- "mcm": "LCM"
+ "mcm": "LCM",
+ "mezza sfera": "hemisphere",
+ "sfera": "sphere",
+ "peso": "weight",
+ "sezione": "cross-section"
 }

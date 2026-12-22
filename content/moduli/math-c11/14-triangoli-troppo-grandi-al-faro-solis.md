@@ -17,7 +17,7 @@ c-e1: 1000/(R*R)*206265
 ---
 ## Il faro e il suo orizzonte {#faro}
 
-Il Pharus Solis guidava le navi della prima spedizione verso il sito della colonia {{colonia}}. È crollato ventun anni fa, quando la colonia ha acceso il proprio faro, e nessuno lo ha più riparato. Il suo segnale, che viaggiava alla velocità della luce, copriva in 2,4 µs i 0,7 km fino alla base. Del traliccio resta il basamento, e accanto un'antenna di riserva alta 20 m, ancora in piedi.
+Il Pharus Solis guidava le navi della prima spedizione verso il sito della colonia {{colonia}}. È crollato ventun anni fa, quando la colonia ha acceso il proprio faro, e nessuno lo ha più riparato. Il suo segnale, che viaggiava alla velocità della luce, copriva in 2,4 µs i poco più di 0,7 km fino alla base. Del traliccio resta il basamento, e accanto un'antenna di riserva alta 20 m, ancora in piedi.
 
 Ersilia Mancuso porta qui la classe con una domanda: fin dove arriva la geometria che la classe ha studiato? Tutti i teoremi del percorso valgono in un piano. Il pianeta, invece, è una sfera di {{R|0}} km di raggio, e il terreno è pieno di crateri.
 

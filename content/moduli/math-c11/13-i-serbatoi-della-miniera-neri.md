@@ -50,7 +50,7 @@ Ottorino ricorda un ultimo dato. I serbatoi vanno avvolti in uno strato di schiu
 
 ## Quanto calore se ne va {#calore}
 
-Ottorino traduce le superfici in potenza. Una schiuma isolante tipica ha una conducibilità di circa 0,03 W per metro e per kelvin; con uno strato di 15 cm e una differenza di temperatura di circa 75 gradi fra l'acqua, tenuta poco sopra lo zero, e l'esterno, ogni metro quadrato disperde circa $0{,}03\cdot75/0{,}15=15$ W. I due vecchi serbatoi, con 160 m², disperdono circa 2,4 kW, giorno e notte; il serbatoio unico ne disperderebbe circa 1,9 kW. La differenza, mezzo kilowatt, è l'energia che la colonia pagherà ogni ora per aver scelto serbatoi trasportabili e già pronti. La geometria fissa il rapporto fra le due soluzioni, la fisica dell'isolante ne fissa il valore assoluto.
+Ottorino traduce le superfici in potenza. Una schiuma isolante tipica ha una conducibilità di circa 0,03 W per metro e per kelvin; con uno strato di 15 cm e una differenza di temperatura di circa 75 gradi fra l'acqua, tenuta poco sopra lo zero, e l'esterno, ogni metro quadrato disperde circa $0{,}03\cdot75/0{,}15=15$ W. I due vecchi serbatoi, con 160 m², disperdono circa 2,4 kW, giorno e notte; il serbatoio unico ne disperderebbe circa 1,9 kW. La differenza, mezzo kilowatt, è la potenza che la colonia pagherà in ogni momento per aver scelto serbatoi trasportabili e già pronti. La geometria fissa il rapporto fra le due soluzioni, la fisica dell'isolante ne fissa il valore assoluto.
 
 ## La decisione {#decisione}
 

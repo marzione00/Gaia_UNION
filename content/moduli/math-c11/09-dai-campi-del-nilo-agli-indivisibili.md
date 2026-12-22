@@ -33,7 +33,7 @@ Il quinto postulato, quello delle parallele, fu discusso fin dall'antichità: se
 
 Archimede di Siracusa, nel III secolo a.C., dimostrò nel trattato Sulla sfera e il cilindro che una sfera ha due terzi del volume del cilindro che la contiene, e due terzi della sua superficie totale. Era così orgoglioso del risultato da chiedere che sulla sua tomba fossero scolpiti una sfera e un cilindro. Cicerone racconta di aver ritrovato la tomba, abbandonata e coperta di rovi, quando era questore in Sicilia, riconoscendola proprio da quella figura. In un altro scritto, il Metodo, ritrovato soltanto nel Novecento, Archimede spiega come aveva intuito il risultato tagliando i solidi in strati sottili.
 
-Due secoli più tardi Erone di Alessandria, nella Metrica, scrisse la formula che dà l'area di un triangolo dai tre lati, $K=\sqrt{s(s-a)(s-b)(s-c)}$; secondo il matematico persiano al-Biruni, era già nota ad Archimede.
+Circa tre secoli più tardi Erone di Alessandria, nella Metrica, scrisse la formula che dà l'area di un triangolo dai tre lati, $K=\sqrt{s(s-a)(s-b)(s-c)}$; secondo il matematico persiano al-Biruni, era già nota ad Archimede.
 
 ## Il viaggio degli Elementi {#viaggio}
 
