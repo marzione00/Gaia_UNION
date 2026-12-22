@@ -273,7 +273,8 @@ We have $T=2\pi m_p/(eB)\approx13.1$ s and $f\approx0.076$ Hz. Doubling the velo
 A copper plate $0.10$ mm thick carries a current of $5.0$ A in a field of $1.0$ T perpendicular to the plate. With $n=8.5\cdot10^{28}$ electrons per cubic metre, calculate the Hall voltage.
 >>> soluzione
 Si ha
-$$\begin{aligned}V_H&=\frac{IB}{net}\\&=\frac{5\cdot1}{8.5\cdot10^{28}\cdot1.60\cdot10^{-19}\cdot10^{-4}}\ {\rm V}\\&\approx3.7\ \mu{\rm V}.\end{aligned}$$ Per questo i sensori di Hall si fanno con semiconduttori, dove $n$ è molto più piccolo.
+$$\begin{aligned}V_H&=\frac{IB}{net}\\&=\frac{5\cdot1}{8.5\cdot10^{28}\cdot1.60\cdot10^{-19}\cdot10^{-4}}\ {\rm V}\\&\approx3.7\ \mu{\rm V}.\end{aligned}$$
+This is why Hall sensors are made with semiconductors, where $n$ is much smaller.
 :::
 
 ::: esercizio Gli isotopi del neon [medio]
