@@ -34,9 +34,9 @@ test('le traduzioni conservano segnaposto e tag, e la grafia inglese', () => {
         assert.equal(segnaposto(en), segnaposto(it), dove); assert.equal(tag(en), tag(it), dove); assert.ok(en.trim() || !it.trim(), dove);
         assert.ok(!/[«»]/.test(en), dove); assert.ok(!/—/.test(en) || /—/.test(it), dove);
         assert.ok(!/\b(della|delle|degli|dello|nella|nelle|questa|quella|perché|dalla|dalle)\b/.test(en.replace(/<[^>]*>/g, ' ')), dove);
-        // La virgola decimale diventa punto; restano le migliaia e i nomi come nylon-6,6.
+        // La virgola decimale diventa punto; restano le migliaia e i nomi come nylon-6,6 e 2,2-dimethylpropane.
         assert.ok(!/\{,\}/.test(en), dove);
-        assert.ok(!/\d,\d(?!\d\d(?!\d))/.test(en.replace(/nylon-6,6|1;24,51,10/g, '').replace(/\\\(.*?\\\)|\\\[.*?\\\]/gs, ' ')), dove);
+        assert.ok(!/\d,\d(?!\d\d(?!\d))/.test(en.replace(/nylon-6,6|\d(,\d)+-(?=di|tri|tetra)|1;24,51,10/gi, '').replace(/\\\(.*?\\\)|\\\[.*?\\\]/gs, ' ')), dove);
     }
 });
 test('nelle unità i rimandi portano i titoli inglesi e i valori prendono la scrittura inglese', () => {
