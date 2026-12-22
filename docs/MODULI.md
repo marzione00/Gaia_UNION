@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.867.775 parole, di cui 426.908 negli esercizi e nelle domande di autovalutazione (15%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.867.788 parole, di cui 426.915 negli esercizi e nelle domande di autovalutazione (15%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -83,7 +83,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 15. Vettori, matrici, dati e vincoli | 18 | 16 | 6 | 22.182 | 13% | 65 | 710 |
 | 16. Complessi, aritmetica e polinomi | 18 | 16 | 6 | 22.177 | 13% | 68 | 785 |
 | 17. Limiti, variazione e accumulazione | 18 | 16 | 6 | 22.192 | 13% | 73 | 785 |
-| 18. Radici, campi e nuovi sistemi numerici | 18 | 16 | 6 | 22.746 | 14% | 69 | 785 |
+| 18. Radici, campi e nuovi sistemi numerici | 18 | 16 | 6 | 22.759 | 14% | 69 | 785 |
 | 19. Geometrie, trasformazioni e simmetrie | 18 | 16 | 6 | 22.149 | 14% | 69 | 785 |
 | 20. Probabilità, informazione e fenomeni collettivi | 18 | 16 | 6 | 22.154 | 15% | 68 | 790 |
 | 21. Iterazioni, stabilità e precisione numerica | 18 | 16 | 6 | 22.250 | 13% | 76 | 790 |
@@ -2335,7 +2335,7 @@ Concetti: frazioni continue e convergenti; equazione di Pell e discesa; campi qu
 | N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
 |---:|---|---|---|---:|---:|---:|---|
 | 01 | La diagonale della sala comune | Capitolo di campo | Base | 50 | 1637 | 124 | Colonia Vasene |
-| 02 | I telai cubici delle serre di Vasol | Capitolo di campo | Applica | 50 | 1600 | 177 | Domus vitreae Vasol |
+| 02 | I telai cubici delle serre di Vasol | Capitolo di campo | Applica | 50 | 1603 | 177 | Domus vitreae Vasol |
 | 03 | I picchetti dell'avamposto Cael | Capitolo di campo | Approfondisci | 55 | 1553 | 162 | Excubitorium Cael |
 | 04 | I tronchi della foresta pietrificata di Sarin | Analogia guidata | Base | 35 | 1206 | 112 | Silva lapidea Sarin |
 | 05 | I tiranti della miniera Tose | Laboratorio rapido | Applica | 45 | 1176 | 123 | Fodina Tose |
@@ -2345,8 +2345,8 @@ Concetti: frazioni continue e convergenti; equazione di Pell e discesa; campi qu
 | 09 | Da Brahmagupta a Hensel | Storia di una scoperta | Base | 35 | 1141 | 113 | Castrum primae expeditionis |
 | 10 | Il compasso graduato dell'osservatorio Duse | Biografia di uno strumento | Applica | 40 | 1263 | 159 | Observatorium Duse |
 | 11 | Il contatore della sonda Rane | Dialogo | Approfondisci | 35 | 1168 | 105 | Bolis Rane |
-| 12 | Il calendario della stazione Toto | Lettura di dati | Applica | 45 | 1225 | 168 | Statio tempestatum Toto |
-| 13 | Un serbatoio doppio per la miniera Raten | Caso della colonia | Approfondisci | 45 | 1251 | 143 | Fodina Raten |
+| 12 | Il calendario della stazione Toto | Lettura di dati | Applica | 45 | 1227 | 168 | Statio tempestatum Toto |
+| 13 | Un serbatoio doppio per la miniera Raten | Caso della colonia | Approfondisci | 45 | 1259 | 150 | Fodina Raten |
 | 14 | Sei limiti attorno ai camini di Osos | Modello e limiti | Approfondisci | 40 | 1312 | 149 | Obelisci Osos |
 | 15 | Le terne pitagoriche sotto l'arco di Terfen | Ponte fra discipline | Applica | 40 | 1138 | 125 | Arcus Terfen |
 | 16 | I fogli delle serre di Pamar | Scienza e società | Base | 35 | 1184 | 129 | Domus vitreae Pamar |

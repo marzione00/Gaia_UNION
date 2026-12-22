@@ -52957,8 +52957,8 @@
      "Alcuni moduli raccontano come queste idee entrarono nella matematica, da Brahmagupta a Hensel, e come un compasso graduato del Seicento portava sulle gambe le radici cubiche; altri presentano gli errori più frequenti, i tronchi pietrificati che illustrano una sostituzione rispettosa della forma, i telai di una miniera chiusi da tiranti di lunghezza intera, i picchetti piantati in un cratere, il contatore di una sonda che segnava meno uno, un calendario ricavato dalle misure della stazione meteorologica, un serbatoio di volume doppio, ciò che questi metodi non garantiscono, le terne pitagoriche usate per rilevare un arco di roccia e i fogli di membrana da recuperare in serre abbandonate. Chiudono il percorso trenta voci di glossario e quindici problemi, cinque per ciascuno dei tre livelli di difficoltà."
     ]
    },
-   "parole": 22746,
-   "autovalutazione": 3100,
+   "parole": 22759,
+   "autovalutazione": 3107,
    "moduli": [
     {
      "id": "m01",
@@ -53000,7 +53000,7 @@
      "tipo": "capitolo",
      "livello": "applica",
      "minuti": 50,
-     "parole": 1600,
+     "parole": 1603,
      "autovalutazione": 177,
      "esercizi": 4,
      "sezioni": [
@@ -53313,7 +53313,7 @@
      "tipo": "dati",
      "livello": "applica",
      "minuti": 45,
-     "parole": 1225,
+     "parole": 1227,
      "autovalutazione": 168,
      "esercizi": 3,
      "sezioni": [
@@ -53343,8 +53343,8 @@
      "tipo": "caso",
      "livello": "approfondisci",
      "minuti": 45,
-     "parole": 1251,
-     "autovalutazione": 143,
+     "parole": 1259,
+     "autovalutazione": 150,
      "esercizi": 3,
      "sezioni": [
       "serbatoi",

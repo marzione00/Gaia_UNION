@@ -49,7 +49,7 @@ Il sollevamento di Hensel richiede che la derivata nella radice iniziale non sia
 
 L'equazione $x^2=-1$ ha una radice fra gli interi 5-adici, costruita cifra per cifra, e nessuna radice razionale. Una soluzione in un campo $p$-adico non garantisce quindi una soluzione razionale. Viceversa, una soluzione razionale dà soluzioni in tutti i campi $p$-adici e nei reali. Il principio locale e globale chiede quando valga il ritorno. Per le equazioni quadratiche omogenee il ritorno vale, per il teorema di Hasse e Minkowski: se l'equazione ha soluzioni non nulle nei reali e in ogni campo $p$-adico, ne ha una razionale.
 
-Per le cubiche il ritorno può mancare. Nel 1957 Ernst Selmer mostrò che l'equazione
+Per le cubiche il ritorno può mancare. Nel 1951 Ernst Selmer mostrò che l'equazione
 $$3x^3+4y^3+5z^3=0$$
 ha soluzioni non nulle nei reali e in ogni campo $p$-adico, e soltanto la soluzione nulla fra i razionali. Le soluzioni locali si costruiscono quasi tutte con il sollevamento di Hensel; l'assenza della soluzione razionale richiede invece la teoria dei numeri algebrici. Controllare tutte le congruenze non basta a trovare una soluzione razionale.
 
