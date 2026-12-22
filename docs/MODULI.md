@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.867.715 parole, di cui 426.896 negli esercizi e nelle domande di autovalutazione (15%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.867.718 parole, di cui 426.896 negli esercizi e nelle domande di autovalutazione (15%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -72,7 +72,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 2. Algebra | 18 | 16 | 6 | 22.151 | 15% | 62 | 665 |
 | 3. Radicali | 18 | 16 | 6 | 22.165 | 17% | 65 | 660 |
 | 4. Equazioni e sistemi | 18 | 16 | 6 | 22.158 | 15% | 65 | 675 |
-| 5. Disequazioni | 18 | 16 | 6 | 22.155 | 14% | 65 | 670 |
+| 5. Disequazioni | 18 | 16 | 6 | 22.158 | 14% | 65 | 670 |
 | 6. Esponenziali e logaritmi | 18 | 16 | 6 | 22.190 | 14% | 58 | 640 |
 | 7. Geometria analitica | 18 | 16 | 6 | 22.215 | 14% | 69 | 680 |
 | 8. Funzioni | 18 | 16 | 6 | 22.181 | 13% | 69 | 705 |
@@ -2039,7 +2039,7 @@ Concetti: ordine e verso della disuguaglianza; trasformazioni che conservano o i
 |---:|---|---|---|---:|---:|---:|---|
 | 01 | Soglie nella colonia sigillata | Capitolo di campo | Base | 45 | 1616 | 132 | Nova Arrili |
 | 02 | Blocchi di ghiaccio alla Fodina Dune | Capitolo di campo | Applica | 45 | 1584 | 106 | Fodina Dune |
-| 03 | La fascia delle Domus vitreae Liva | Capitolo di campo | Approfondisci | 50 | 1575 | 103 | Domus vitreae Liva |
+| 03 | La fascia delle Domus vitreae Liva | Capitolo di campo | Approfondisci | 50 | 1578 | 103 | Domus vitreae Liva |
 | 04 | Lo specchio dell'Excubitorium Paora | Analogia guidata | Base | 25 | 1235 | 160 | Excubitorium Paora |
 | 05 | Gli allarmi della stazione Duli | Laboratorio rapido | Applica | 40 | 1284 | 184 | Statio tempestatum Duli |
 | 06 | Un paracadute impossibile | Stima di Fermi | Applica | 30 | 1204 | 215 | Bolis Tenmar |

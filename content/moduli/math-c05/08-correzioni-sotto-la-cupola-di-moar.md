@@ -42,7 +42,7 @@ Il quinto compito risolve $x^2>9$ e scrive «$x>3$ e $x<-3$», concludendo che n
 
 ## Sesto errore: il punto vietato incluso {#vietato}
 
-L'ultimo compito risolve $\dfrac{x-1}{x+2}\ge0$ con una tabella dei segni corretta, e scrive la risposta $(-\infty;-2]\cup[1;+\infty)$. La parentesi quadra su $-2$ è sbagliata: in $-2$ il denominatore si annulla e l'espressione non esiste, quindi il punto è escluso anche se la richiesta comprende l'uguaglianza. La risposta corretta è $(-\infty;-2)\cup[1;+\infty)$. Il controllo è sostituire ogni estremo incluso nella disequazione di partenza.
+Il compito successivo risolve $\dfrac{x-1}{x+2}\ge0$ con una tabella dei segni corretta, e scrive la risposta $(-\infty;-2]\cup[1;+\infty)$. La parentesi quadra su $-2$ è sbagliata: in $-2$ il denominatore si annulla e l'espressione non esiste, quindi il punto è escluso anche se la richiesta comprende l'uguaglianza. La risposta corretta è $(-\infty;-2)\cup[1;+\infty)$. Il controllo è sostituire ogni estremo incluso nella disequazione di partenza.
 
 ## Settimo errore: l'estremo arrotondato {#arrotondato}
 
