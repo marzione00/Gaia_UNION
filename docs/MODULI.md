@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.867.974 parole, di cui 426.922 negli esercizi e nelle domande di autovalutazione (15%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.867.981 parole, di cui 426.922 negli esercizi e nelle domande di autovalutazione (15%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -101,7 +101,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 33. Lavoro ed energia | 18 | 16 | 6 | 22.218 | 14% | 56 | 745 |
 | 34. Quantità di moto e urti | 18 | 16 | 6 | 22.208 | 14% | 56 | 740 |
 | 35. Rotazione e momento d’inerzia | 18 | 16 | 6 | 22.313 | 14% | 65 | 785 |
-| 36. Momenti, leve ed equilibrio | 18 | 16 | 6 | 22.321 | 13% | 57 | 770 |
+| 36. Momenti, leve ed equilibrio | 18 | 16 | 6 | 22.328 | 13% | 57 | 770 |
 | 37. Gravitazione | 18 | 16 | 6 | 22.327 | 14% | 67 | 785 |
 | 38. Orbite circolari | 18 | 16 | 6 | 22.376 | 15% | 65 | 765 |
 | 39. Fluidi e pressione | 18 | 16 | 6 | 22.354 | 13% | 58 | 765 |
@@ -2829,7 +2829,7 @@ Concetti: momento di una forza; braccio e retta d'azione; momento come prodotto 
 | 07 | Il traliccio nella tempesta | Stima di Fermi | Applica | 40 | 1176 | 105 | Statio tempestatum Orane |
 | 08 | Il teorema delle tre forze | Dimostrazione | Approfondisci | 40 | 1203 | 159 | Arcus Tonfen |
 | 09 | La gru che si ribaltò | Errore del colono | Base | 30 | 1121 | 134 | Naufragium Mosol |
-| 10 | La leva e la collana | Storia di una scoperta | Base | 35 | 1270 | 109 | Observatorium Dusol |
+| 10 | La leva e la collana | Storia di una scoperta | Base | 35 | 1277 | 109 | Observatorium Dusol |
 | 11 | La stadera | Biografia di uno strumento | Applica | 40 | 1071 | 99 | Domus vitreae Seten |
 | 12 | Perché il faro sta in piedi | Dialogo | Applica | 30 | 1153 | 123 | Pharus Isel |
 | 13 | Le celle di carico del ponte | Lettura di dati | Applica | 40 | 1135 | 119 | Fodina Vais |

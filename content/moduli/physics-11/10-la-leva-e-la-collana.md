@@ -39,7 +39,7 @@ Tornato in colonia, Kofi costruisce la collana di Stevin con un prisma di legno,
 
 ## La leva nella colonia {#colonia}
 
-Marta e Kofi contano, tornando dalla biblioteca, le leve che incontrano lungo la strada. La stadera delle serre e il piede di porco del magazzino, leve di primo genere; le carriole del cantiere, di secondo; le pinze dei tecnici e le braccia di chi le usa, di terzo. Il braccio della gru a bandiera, con il suo tirante, è una leva di primo genere che porta il carico oltre il fulcro. Le forbici, i rubinetti, i pedali dei rover, le maniglie delle porte, la stessa chiave dinamometrica di Diego: tutte macchine che si capiscono con la regola che Archimede scrisse ventidue secoli fa. Kofi annota che di tutte quelle leve soltanto la stadera è un vero strumento di misura, e che per questo la sua storia, a Pompei, passa per le leggi e per i controlli degli edili.
+Marta e Kofi contano, tornando dalla biblioteca, le leve che incontrano lungo la strada. La stadera delle serre e il piede di porco del magazzino, leve di primo genere; le carriole del cantiere, di secondo; le pinze dei tecnici e le braccia di chi le usa, di terzo. Il braccio della gru a bandiera, con la cerniera a un estremo e il tirante dalla stessa parte del carico, è una leva con il fulcro in fondo all'asta. Le forbici, i rubinetti, i pedali dei rover, le maniglie delle porte, la stessa chiave dinamometrica di Diego: tutte macchine che si capiscono con la regola che Archimede scrisse ventidue secoli fa. Kofi annota che di tutte quelle leve soltanto la stadera è un vero strumento di misura, e che per questo la sua storia, a Pompei, passa per le leggi e per i controlli degli edili.
 
 ## Che cosa resta {#resta}
 
