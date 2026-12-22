@@ -19,7 +19,7 @@ const main = document.querySelector('#contenuto'), annuncio = document.querySele
 const json = async p => { const r = await fetch(p); if (!r.ok) throw Error('Risorsa mancante: ' + p); return r.json(); };
 const testo = async p => { const r = await fetch(p); if (!r.ok) throw Error('Risorsa mancante: ' + p); return r.text(); };
 const diario = openStore(), banche = bankStore(json), oggi = () => new Date().toISOString().slice(0, 10);
-const DISCIPLINE = [['math', 'Matematica'], ['physics', 'Fisica'], ['chemistry', 'Chimica'], ['biology', 'Biologia']];
+const DISCIPLINE = [['math-', 'Matematica'], ['physics-', 'Fisica'], ['chemistry-', 'Chimica'], ['biology-', 'Biologia']];
 const num = v => String(v).replace('.', ',').replace('-', '−'), aCaso = () => Math.floor(Math.random() * 1e6);
 const base = location.href.replace(/[?#].*$/, '').replace(/leggera(\.html)?$/, '');
 let catalogo, capitoli, lettore = null, scaffale = null, indiceModuli = null, giro = 0, composizione = Promise.resolve();
@@ -27,10 +27,12 @@ const di = s => { annuncio.textContent = ''; setTimeout(() => { annuncio.textCon
 const titoloDi = u => catalogo.modules.find(m => m.id === u)?.title || u;
 const viaModulo = (indice, u, c) => { const m = moduloPer(indice, u, c); return m ? { titolo: m.titolo, href: `#/moduli?unit=${m.key.replace('/', '&m=')}` } : null; };
 
+/** Una formula più larga della sua riga, sul telefono, scorre da sola di lato invece di uscire dallo schermo. */
+function formuleLarghe(nodo) { for (const c of nodo.querySelectorAll('mjx-container')) { const riga = c.closest('p,span,li,td') || nodo; if (c.getBoundingClientRect().width > riga.clientWidth && riga.clientWidth || c.getBoundingClientRect().right > innerWidth) c.classList.add('larga'); } }
 /** Compone le formule di un nodo, un nodo alla volta; senza il compositore il testo resta leggibile in TeX. */
 function componi(nodo) {
     if (!/\$[^$]+\$/.test(nodo.textContent)) return Promise.resolve();
-    return composizione = composizione.then(async () => { if (nodo.isConnected) await (await loadMathJax()).typesetPromise([nodo]); }).catch(err => console.warn('GAIA leggera:', err.message));
+    return composizione = composizione.then(async () => { if (!nodo.isConnected) return; await (await loadMathJax()).typesetPromise([nodo]); formuleLarghe(nodo); }).catch(err => console.warn('GAIA leggera:', err.message));
 }
 /** Scrive una pagina. Le formule si compongono dopo, così i pulsanti rispondono subito. */
 function mostra(titolo, html) {
@@ -78,8 +80,8 @@ function apriCapitolo(unit, sezione) {
 }
 
 function unita() {
-    const gruppi = DISCIPLINE.map(([id, nome]) => {
-        const l = catalogo.modules.filter(m => m.disciplineId === id);
+    const gruppi = DISCIPLINE.map(([codice, nome]) => {
+        const l = catalogo.modules.filter(m => m.id.startsWith(codice));
         return `<details><summary>${nome} · ${l.length} unità</summary><ul class="unita">${l.map(m => `<li><strong>${e(m.title)}</strong><div class="azioni"><a href="#/moduli?unit=${m.id}" aria-label="Moduli: ${e(m.title)}">Moduli</a>${capitoli.some(c => c.unit === m.id) ? `<a href="#/capitolo?unit=${m.id}" aria-label="Capitolo del libro: ${e(m.title)}">Capitolo del libro</a>` : ''}<a href="#/prova?ambito=${m.id}" aria-label="Prova di 20 quesiti: ${e(m.title)}">Prova di 20 quesiti</a></div></li>`).join('')}</ul></details>`;
     }).join('');
     const n = conta(diario.data.padronanza).debole;

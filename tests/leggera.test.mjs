@@ -57,6 +57,7 @@ test('impronta: segue i quesiti, uno per uno', async () => {
 });
 test('quesiti in HTML: testo protetto, virgole decimali, esito e modulo', async () => {
     assert.equal(matematica('a < b \\(12,5\\ \\mathrm{m}\\)'), 'a &lt; b $12{,}5\\ \\mathrm{m}$');
+    assert.equal(matematica('Per \\(\\textit{E. coli}\\) valgono \\(3\\) e \\textit{in vitro}'), 'Per <em>E. coli</em> valgono $3$ e <em>in vitro</em>');
     const l = await store(read).need('tutto', true);
     for (const unit of ['math-c04', 'physics-08', 'chemistry-08', 'biology-12']) for (const q of compose(l, { scope: unit, seed: 9, length: 30, avanzati: true }).questions) {
         const h = quesito(q, 0), c = quesito(q, 0, { data: q.options.find(o => o.id !== q.correctOptionId).id, corretto: true, studia: { href: '#/x', titolo: 'T' } });

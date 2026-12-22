@@ -5,7 +5,12 @@ import { svg } from '../quiz/figura.js';
 import { escapeHtml } from '../book/markdown.js';
 
 /** Un testo dei quesiti in HTML: le formule fra dollari, come le vuole il compositore del libro. */
-export const matematica = s => escapeHtml(s).replace(/\\textit\{([^}]*)\}/g, '<em>$1</em>').replace(/\\\(([\s\S]*?)\\\)/g, (_, f) => '$' + f.replace(/(\d),(?=\d)/g, '$1{,}') + '$');
+export const matematica = s => escapeHtml(s).split(/(\\\([\s\S]*?\\\))/).map((p, i) => {
+    const corsivo = t => t.replace(/\\textit\{([^}]*)\}/g, '<em>$1</em>');
+    if (i % 2 === 0) return corsivo(p);
+    // Un nome latino da solo fra i segni di formula è testo in corsivo; dentro una formula vera lo compone MathJax.
+    const f = p.slice(2, -2); return /^\s*\\textit\{[^}]*\}\s*$/.test(f) ? corsivo(f.trim()) : '$' + f.replace(/(\d),(?=\d)/g, '$1{,}') + '$';
+}).join('');
 
 /** L'impronta di una prova: cambia se anche un solo quesito, una sola alternativa o una sola soluzione cambia. */
 export function impronta(sim) {

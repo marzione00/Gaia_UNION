@@ -61,7 +61,7 @@ def main():
     try:
         print('  ', js('return navigator.userAgent'))
         vai('/leggera.html')
-        check('leggera: le quattro discipline', attendi("document.querySelectorAll('summary').length === 4"))
+        check('leggera: le 125 unità delle quattro discipline', attendi("document.querySelectorAll('summary').length === 4") and js("return document.querySelectorAll('ul.unita li').length === 125"))
         vai('/leggera.html#/prova?ambito=physics-05&seme=1&quesiti=8')
         check('leggera: i quesiti di una prova', attendi("document.querySelectorAll('fieldset').length === 8"))
         check('leggera: la figura del primo quesito', js("const f = document.querySelector('.q-figura'); return f && f.getBoundingClientRect().height > 120"))
