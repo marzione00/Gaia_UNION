@@ -102,7 +102,7 @@ $$\begin{aligned}F&=\sigma T^4,\\ \sigma&=\frac{2\pi^5k^4}{15h^3c^2}\\&=5.670\cd
 Since 2019 $h$, $k$ and $c$ have had exact values in the International System, and so $\sigma$ is exact too. The photosphere of the Sun, at $5772$ K, emits $6.29\cdot10^7$ W per square metre, about sixty-three megawatts: the power of a small power station from every square metre of surface. Multiplying by the area of the solar sphere, $4\pi R^2$ with $R=6.957\cdot10^8$ m, we obtain the **luminosity** of the Sun, the total power emitted:
 $$L=4\pi R^2\sigma T^4\approx3.828\cdot10^{26}\ {\rm W}.$$
 
-This power is spread over ever larger spheres. At the distance of the Earth, $1$ AU, every square metre perpendicular to the rays receives $L/(4\pi d^2)\approx1361$ W, the **solar constant** already met in the chapter [Electromagnetic waves and the pressure of light](unit:physics-26). The three numbers, temperature, radius and solar constant, are consistent with one another: the International Astronomical Union adopted them in 2015 as nominal values, choosing the temperature so that the relation is satisfied.
+This power is spread over ever larger spheres. At the distance of the Earth, $1$ AU, every square metre perpendicular to the rays receives $L/(4\pi d^2)\approx1361$ W, the **solar constant** already met in the chapter [Electromagnetic waves and light pressure](unit:physics-26). The three numbers, temperature, radius and solar constant, are consistent with one another: the International Astronomical Union adopted them in 2015 as nominal values, choosing the temperature so that the relation is satisfied.
 
 ## Photons: how many there are {#fotoni}
 

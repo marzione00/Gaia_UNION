@@ -65,7 +65,7 @@ In empty space, without charges and currents, the equations become almost symmet
 
 $$c=\frac1{\sqrt{\mu_0\varepsilon_0}}\approx2.998\cdot10^8\ {\rm m/s}.$$
 
-Maxwell used the values of $\varepsilon_0$ and $\mu_0$ obtained from measurements of capacitors and currents, without any reference to light, and found a number close to the measurements of the speed of light made by Fizeau and Foucault. Electromagnetic waves, studied in the chapter [Electromagnetic waves and radiation pressure](unit:physics-26), cover the whole spectrum from Jansky’s radio waves to gamma rays; the same equations describe the field of neutron stars, aurorae and the circuits of radio telescopes. Today the relation is reversed: the speed of light has an exact value by definition, and $\varepsilon_0$ is obtained from $\mu_0$, which is measured, and from $c$.
+Maxwell used the values of $\varepsilon_0$ and $\mu_0$ obtained from measurements of capacitors and currents, without any reference to light, and found a number close to the measurements of the speed of light made by Fizeau and Foucault. Electromagnetic waves, studied in the chapter [Electromagnetic waves and light pressure](unit:physics-26), cover the whole spectrum from Jansky’s radio waves to gamma rays; the same equations describe the field of neutron stars, aurorae and the circuits of radio telescopes. Today the relation is reversed: the speed of light has an exact value by definition, and $\varepsilon_0$ is obtained from $\mu_0$, which is measured, and from $c$.
 
 ## The magnetic moment of the electron {#elettrone}
 

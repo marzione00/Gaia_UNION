@@ -111,7 +111,7 @@ $$I=\frac{L}{4\pi d^2}.$$
 The total power $L$ of a star is called its **luminosity**; the intensity received is also called the **flux**.
 :::
 
-The law has two opposite uses. If the distance is known, the measured intensity gives the luminosity; if the luminosity is known, the measured intensity gives the distance. The second use underlies the “standard candles” with which the distances of galaxies are measured, from Cepheids to type Ia supernovae, which return in the chapter [Particles, expansion and Big Bang](unit:physics-40).
+The law has two opposite uses. If the distance is known, the measured intensity gives the luminosity; if the luminosity is known, the measured intensity gives the distance. The second use underlies the “standard candles” with which the distances of galaxies are measured, from Cepheids to type Ia supernovae, which return in the chapter [Particles, expansion and the Big Bang](unit:physics-40).
 
 For the Sun the quantity measured is the **total solar irradiance**, the intensity received at one astronomical unit, $1\ {\rm UA}=1.496\cdot10^{11}$ m, outside the atmosphere. The historical value of about $1366$ W/m² was corrected in 2011, when Greg Kopp and Judith Lean showed that the older instruments overestimated the radiation because of light scattered inside the radiometers: the current value, measured by the TIM instrument of the SORCE satellite and confirmed by later missions, is $1360.8\pm0.5$ W/m² at the minimum of the solar cycle. In 2015 the International Astronomical Union adopted the nominal value $S_0=1361$ W/m². During the eleven-year cycle the irradiance varies by about one part in a thousand.
 
