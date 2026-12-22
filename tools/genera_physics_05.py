@@ -60,7 +60,7 @@ m('pf05-traiettoria', 'equazione della traiettoria', ['equazione della traiettor
 
 m('pf05-tempo-volo', 'tempo di volo obliquo', ['tempo di volo', 'moto parabolico', 'angolo di lancio e gittata massima'],
   'media', 90,
-  [vs('v0', [10, 20, 30, 40, 50, 60]), vs('g10', [2, 4, 5, 10, 20]), vs('ang', [30, 90, 150])],
+  [vs('v0', [10, 20, 30, 40, 50, 60]), vs('g10', [2, 4, 5, 10, 20]), vs('ang', [30, 90])],
   ['abs(v0)', 'abs(g10)', 'abs(sin(ang*3.14159265358979/180))-0.01', 'abs(2*v0*sin(ang*3.14159265358979/180)/g10-v0)'],
   '2*v0*sin(ang*3.14159265358979/180)/g10', 'risposta*g10-2*v0*sin(ang*3.14159265358979/180)',
   'Una sonda parte a \\({{v0}}\\) metri al secondo con un angolo di \\({{ang}}^\\circ\\) sull\'orizzonte, con gravità \\({{g10}}\\) metri al secondo quadrato. Quanto dura il volo fino al suolo?',
@@ -73,7 +73,7 @@ m('pf05-tempo-volo', 'tempo di volo obliquo', ['tempo di volo', 'moto parabolico
 
 m('pf05-altezza-max', 'altezza massima', ['altezza massima', 'moto parabolico'],
   'media', 90,
-  [vs('v0', [10, 12, 15, 18, 20, 24, 30, 36, 40, 50, 60]), vs('g10', [2, 4, 5, 8, 10, 16, 20]), vs('ang', [30, 45, 60, 120, 135, 150])],
+  [vs('v0', [10, 12, 15, 18, 20, 24, 30, 36, 40, 50, 60]), vs('g10', [2, 4, 5, 8, 10, 16, 20]), vs('ang', [30, 45, 60])],
   ['abs(v0)', 'abs(g10)', 'abs(sin(ang*3.14159265358979/180))-0.01', 'abs(v0*v0*sin(ang*3.14159265358979/180)*sin(ang*3.14159265358979/180)/(2*g10)-v0)'],
   'v0*v0*sin(ang*3.14159265358979/180)*sin(ang*3.14159265358979/180)/(2*g10)',
   'risposta*2*g10-v0*v0*sin(ang*3.14159265358979/180)*sin(ang*3.14159265358979/180)',

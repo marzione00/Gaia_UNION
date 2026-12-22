@@ -174,3 +174,5 @@ La 1.117.0 chiude il programma dei moduli di biologia con il quinto lotto, dai p
 La 2.0.0 chiude il programma dei moduli didattici: 125 pianeti con 2365 moduli e 2 849 735 parole. La serie è descritta in `docs/MODULI_PROGRAMMA.md`, la sua eterogeneità è misurata in `docs/VARIETA_MODULI.md` e l'uso in classe è spiegato in `docs/GUIDA_DOCENTE_MODULI.md`; i percorsi tematici passano da dieci a sedici e coprono le quattro discipline.
 
 La 2.1.0 apre le simulazioni dei test: venticinque unità di matematica hanno 457 modelli parametrici che coprono tutti i 471 concetti delle loro carte, per una riserva di 8.378.694 quesiti, e la pagina SIMULAZIONI del catalogo li estrae in prove con cronometro, consegna e valutazione in centesimi. I modelli sono descritti in `docs/QUIZ_MODELLI.md` e la console in `docs/SIMULAZIONI.md`.
+
+La 2.7.0 collega l'errore allo studio: la padronanza dei concetti, i moduli da riprendere e la prova di recupero. Aggiunge `leggera.html`, la versione in HTML senza grafica 3D, con la pagina che prepara una prova per la classe (collegamento, codice QR, fogli e soluzioni), e porta 419 figure nei moduli. Tutto è descritto in `docs/SIMULAZIONI.md`.

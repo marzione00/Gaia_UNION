@@ -4,7 +4,7 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 2598 su 125 unità delle 125 con moduli, per una riserva di 124.218.019 quesiti concreti. I concetti coperti sono 2344 dei 2344 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 2598 su 125 unità delle 125 con moduli, per una riserva di 124.217.918 quesiti concreti. I concetti coperti sono 2344 dei 2344 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
@@ -97,7 +97,7 @@ Finora i modelli sono 2598 su 125 unità delle 125 con moduli, per una riserva d
 | physics-02 | 23 | 371.152 | 20 | 20 | nessuno |
 | physics-03 | 22 | 2901 | 18 | 18 | nessuno |
 | physics-04 | 23 | 1769 | 18 | 18 | nessuno |
-| physics-05 | 21 | 3421 | 18 | 18 | nessuno |
+| physics-05 | 21 | 3320 | 18 | 18 | nessuno |
 | physics-06 | 28 | 4248 | 19 | 19 | nessuno |
 | physics-07 | 23 | 2532 | 19 | 19 | nessuno |
 | physics-08 | 23 | 202.207 | 17 | 17 | nessuno |
@@ -2681,8 +2681,8 @@ Difficoltà: 6 base, 12 media, 5 alta.
 | `pf05-lancio-orizzontale` | lancio orizzontale | media | 90 | 36 | lancio orizzontale; tempo di volo |
 | `pf05-gittata` | gittata | media | 90 | 320 | gittata; lancio orizzontale |
 | `pf05-traiettoria` | equazione della traiettoria | alta | 100 | 121 | equazione della traiettoria; moto parabolico |
-| `pf05-tempo-volo` | tempo di volo obliquo | media | 90 | 48 | tempo di volo; moto parabolico; angolo di lancio e gittata massima |
-| `pf05-altezza-max` | altezza massima | media | 90 | 154 | altezza massima; moto parabolico |
+| `pf05-tempo-volo` | tempo di volo obliquo | media | 90 | 24 | tempo di volo; moto parabolico; angolo di lancio e gittata massima |
+| `pf05-altezza-max` | altezza massima | media | 90 | 77 | altezza massima; moto parabolico |
 | `pf05-gittata-massima` | angolo di gittata massima | media | 80 | 21 | angolo di lancio e gittata massima |
 | `pf05-velocita-traiettoria` | velocità lungo la traiettoria | media | 90 | 24 | velocità lungo la traiettoria; composizione di moti |
 | `pf05-periodo` | periodo e frequenza | base | 70 | 57 | periodo, frequenza e velocità angolare; moto circolare uniforme |

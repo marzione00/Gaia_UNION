@@ -204,3 +204,15 @@ test('vista: l’intestazione sta nella sua riga a ogni larghezza', () => {
         assert.equal(h.tempo, null, 'a prova chiusa il cronometro non corre');
     }
 });
+
+test('vista: un quesito più lungo dello schermo si apre dalla sua prima riga, e la figura resta fuori dalle righe (2.7.0)', () => {
+    const t = newTerminal();
+    execute(t, 'SIM matematica 5', { banks, now: 0 });
+    const R = new Proxy({}, { get: (_, k) => k === 'measure' || k === 'textWidth' ? s => String(s).length * 9 : () => ({ w: 9 }) });
+    const C = new Proxy({}, { get: () => [1, 1, 1, 1] }), color = () => [1, 1, 1, 1];
+    const basso = paint(R, C, color, { x: 0, y: 0, w: 390, h: 200 }, t, { now: 0 }), alto = paint(R, C, color, { x: 0, y: 0, w: 390, h: 1200 }, t, { now: 0 });
+    assert.ok(basso.capo > 0 && basso.capo <= basso.maxScroll); assert.equal(alto.capo, 0);
+    execute(t, 'TEMPO', { banks, now: 1000 });
+    assert.equal(paint(R, C, color, { x: 0, y: 0, w: 390, h: 200 }, t, { now: 1000 }).capo, 0, 'la risposta a un comando resta in fondo');
+    assert.equal(layout([{ text: '[figura] prova', figura: true }, { text: 'x' }], 40).length, 1);
+});

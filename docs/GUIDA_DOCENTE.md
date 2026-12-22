@@ -87,3 +87,7 @@ Uno spunto per la lezione: tracciare su un grafico la crescita lineare e quella 
 ## File
 
 Gli esercizi sono in `src/craft/esercizi.js`, `src/craft/esercizi-catene.js`, `src/craft/esercizi-energia.js` e `src/craft/esercizi-crescita.js`; l'indice delle serie è in `src/craft/esercizi-indice.js`. I controlli sono in `tests/esercizi.test.mjs`, `tests/catene.test.mjs`, `tests/energia.test.mjs`, `tests/crescita.test.mjs` e, per la serie intera, in `tests/serie.test.mjs`. Gli esempi si rigenerano con `node scripts/esercizi-esempi.mjs`.
+
+## Una prova per la classe
+
+Dalla 2.7.0 il pulsante DOCENTE della scelta della prova, oppure `leggera.html#/docente`, prepara una prova a risposta multipla sulle unità volute, in una o più versioni: un collegamento e un codice QR per chi la svolge sul proprio dispositivo, i fogli da stampare e le soluzioni a parte. Il voto resta sul dispositivo dello studente. La descrizione completa sta in `docs/SIMULAZIONI.md`.

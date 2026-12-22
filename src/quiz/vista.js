@@ -24,6 +24,7 @@ export const VELOCITA = 1400;
 
 /** Una riga del buffer spezzata nelle righe della griglia, ciascuna con i segni della sua riga. */
 function spezza(l, cols, rows) {
+    if (l.figura) return; // la figura si vede nel suo riquadro; la descrizione resta nel registro per chi la ascolta
     const pezzi = wrapLines(l.text, Math.max(8, cols));
     pezzi.forEach((t, i) => rows.push({ text: t, tone: l.tone, studia: l.studia, elenco: l.elenco, answer: l.answer, question: l.question, head: l.head, esito: l.esito, first: i === 0 }));
 }
@@ -243,16 +244,6 @@ export function paint(R, C, color, rect, t, { input = '', caret = true, scroll =
         R.roundRect(tx - 1, cima, 6, alto, 3, sc ? C.cyan : color('#8ab8ff', .45));
         guida = { x: tx - 8, y: ty0, w: 20, h: th, cima, alto, maxScroll: ms, height, righe: rows.length };
     }
-    // Lontano dal fondo una pastiglia riporta alle ultime righe.
-    let fondo = null;
-    if (sc > 0) {
-        const pos = posizione(rows.length, height, sc), etichetta = `↓ ultime righe · ${pos.sotto} sotto`;
-        const fw = (etichetta.length + 2) * ch, fx = rect.x + rect.w - pad - fascia - fw, fy = y0 + height * riga - riga - 6;
-        R.roundRect(fx, fy, fw, riga + 4, (riga + 4) / 2, color('#0c2a3d', .96), C.cyan, 1);
-        R.text(etichetta, fx + ch, fy + 2, style, C.cyan);
-        fondo = { x: fx, y: fy, w: fw, h: riga + 4 };
-    }
-
     // Il prompt, in basso, con il cursore che lampeggia, sopra la barra di stato.
     const by = rect.y + rect.h - pad / 2 - stato + 4;
     const py = by - riga - 6;
@@ -263,6 +254,17 @@ export function paint(R, C, color, rect, t, { input = '', caret = true, scroll =
     R.text(scritto, x1, py, style, C.pale);
     // Il cursore è un rettangolo disegnato, così nessun carattere deve esistere nell'atlante per rappresentarlo.
     if (caret) R.roundRect(x1 + scritto.length * ch + 1, py + 2, Math.max(2, ch * .62), riga * .76, 1, C.lime);
+
+    // Lontano dal fondo una pastiglia riporta alle ultime righe; dove le righe sono poche sta accanto al prompt,
+    // per non coprire il testo (2.7.0).
+    let fondo = null;
+    if (sc > 0) {
+        const pos = posizione(rows.length, height, sc), etichetta = `↓ ultime righe · ${pos.sotto} sotto`;
+        const fw = (etichetta.length + 2) * ch, fx = rect.x + rect.w - pad - fascia - fw, fy = height < 10 ? py - 2 : y0 + height * riga - riga - 6;
+        R.roundRect(fx, fy, fw, riga + 4, (riga + 4) / 2, color('#0c2a3d', .96), C.cyan, 1);
+        R.text(etichetta, fx + ch, fy + 2, style, C.cyan);
+        fondo = { x: fx, y: fy, w: fw, h: riga + 4 };
+    }
 
     // La barra di stato, come in un multiplexer: marchio e finestra in negativo, poi ambito, posizione e ora.
     const b = barra(t, { totale: rows.length, altezza: height, scroll: sc, ora, cols: Math.floor((rect.w - pad) / ch) });
@@ -295,7 +297,11 @@ export function paint(R, C, color, rect, t, { input = '', caret = true, scroll =
             if (apre > 0) R.roundRect(rect.x, centro - aperta, rect.w, aperta * 2, 0, color('#c9ffe6', .22 * (1 - apre)));
         }
     }
-    return { cols, height, rows: rows.length, maxScroll: ms, scelte, legami, style, riga, testa, finito, guida, fondo, prompt: { y: py, h: riga } };
+    // 2.7.0: di quanto risalire perché un quesito più lungo dello schermo si legga dall'inizio. Vale quando il quesito è
+    // l'ultima cosa scritta: la risposta a un comando resta in fondo, dove la si aspetta.
+    const inizio = q && rows.at(-1)?.question === q.id ? rows.findLastIndex(r => r.head && r.first && r.question === q.id) : -1;
+    const capo = inizio < 0 ? 0 : Math.max(0, rows.length - inizio - height);
+    return { cols, height, capo, rows: rows.length, maxScroll: ms, scelte, legami, style, riga, testa, finito, guida, fondo, prompt: { y: py, h: riga } };
 }
 
 const TINTA = {
@@ -306,8 +312,10 @@ const TINTA = {
 /** Il riquadro con la figura del quesito (2.7.0). */
 export function paintFigura(R, C, color, rect, spec) {
     R.roundRect(rect.x, rect.y, rect.w, rect.h, 12, color('#030c12', 1), color('#8ab8ff', .4), 1);
-    R.text('FIGURA', rect.x + 14, rect.y + 7, MONO, C.cyan);
-    dipingi(R, color, spec, { x: rect.x + 10, y: rect.y + 30, w: rect.w - 20, h: rect.h - 40 });
+    // Dove lo spazio manca, sul telefono, il titolo del riquadro lascia il posto al disegno.
+    const testa = rect.h >= 170 ? 30 : 8;
+    if (testa > 8) R.text('FIGURA', rect.x + 14, rect.y + 7, MONO, C.cyan);
+    dipingi(R, color, spec, { x: rect.x + 10, y: rect.y + testa, w: rect.w - 20, h: rect.h - testa - 8 });
 }
 
 /**

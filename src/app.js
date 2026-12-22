@@ -74,7 +74,7 @@ import { planetChart, chartPixels, regionsSeen, markRegion, regionPlaces, region
 import { AUTHOR, LICENCE, CREDIT, LICENCE_ROW } from './licenza.js';
 import { simulate, sweep, DEFAULTS } from './models/daisyworld.js';
 import { rectangleModel, transformFunction, radicalValue, intersectLines, exponentialReserve, halfLife, rationalValue, rationalSignAnalysis } from './models/math.js';
-const VERSION = '2.6.0-biologia';
+const VERSION = '2.7.0-ripasso';
 const canvas = document.querySelector('#gaia'), error = document.querySelector('#error'), editor = document.querySelector('#editor'), semantic = document.querySelector('#semantic');
 const files = globalThis.__GAIA_FILES__ || {};
 const initialHash = location.hash;
@@ -90,7 +90,7 @@ const store = openStore();
 setShip(store.data.preferences.ship);
 const S = { scene: 'galaxy', selected: 7, system: systemForPlanet(7), hoveredTarget: null, observedBody: null, sector: -1, node: 0, station: 0, quality: MIN_STARS, graphics: startGraphics(store.data.preferences.graphics, store.data.preferences.graphicsSet, matchMedia('(pointer: coarse)').matches, Math.min(globalThis.innerWidth || 1280, globalThis.innerHeight || 800)), yaw: 0, pitch: .45, distance: 60, time: 0, paused: !store.data.preferences.motion || matchMedia('(prefers-reduced-motion: reduce)').matches, scroll: 0, maxScroll: 0, reader: 'math-c08', section: 0, light: false, pdfPage: 245, pdfZoom: 1, lab: 'daisyworld', lum: 1, death: .3, sim: null, sweep: null, labValues: { p: 80, x: 13, base: 'quadratic', a: 1, b: 1, h: 0, k: 0, index: 2, mode: 'root', m1: 1, q1: 0, m2: -1, q2: 5, initial: 100, loss: .1, t: 10, zeroA: -2, zeroB: 1, pole: 3 }, labCompare: null, quizIndex: 0, quizFilter: null, quizMode: 'training', examSubmitted: false, exam: {}, quizSolution: false, catalogPage: 0, query: '', editing: null, journalTab: 'general', menu: false, settings: false, popup: null, loaded: false, contextLost: false, lastFrameMs: 0, toast: '', toastUntil: 0, focusId: null, explore: false, exploreEntry: 0, exploreTrait: 0, exploreFocus: null, exploreGoal: null, exploreTarget: null, exploreBlend: 0,
     // The console of the simulations (2.1.0): the typed line, how far the buffer is scrolled back, and the pending reading of a bank.
-    terminal: null, termInput: '', termScroll: 0, termBusy: false, termGrid: null, termQueue: null, termAvanzati: null, termSvela: null, termRighe: 0, termScelta: null, termMappa: false, termAcceso: 0, termVisto: 0, termStampa: false, termReferto: null, termRuota: 0 };
+    terminal: null, termInput: '', termScroll: 0, termBusy: false, termGrid: null, termQueue: null, termAvanzati: null, termSvela: null, termRighe: 0, termScelta: null, termMappa: false, termAcceso: 0, termVisto: 0, termStampa: false, termReferto: null, termRuota: 0, termFigura: null, termCapo: false };
 let education, pilotEducation, atlas;
 /** State of the graphics that adapt to the device (1.77.0). */
 const adaptive = {};
@@ -241,7 +241,12 @@ function updateHash(mode = 'replace') {
     if (location.hash !== hash)
         history[mode === 'push' ? 'pushState' : 'replaceState'](null, '', hash);
 }
-function parseHash() { const p = resolveRoute(location.hash, data.modules, Object.keys(lessons)), was = S.explore; if (WORLD_SCENES.includes(p.scene)) S.back = []; if (was && !p.explore && S.scene === 'surface' && p.scene === 'surface') saveExplorer(); const moved = navigation.move(S,p.scene,p); if (W) leaveView(moved, p); hover.clear(); S.hoveredTarget=null; S.section = clamp(S.section, 0, (lessons[S.reader]?.sections.length || 1) - 1); if(education && p.courseStage!==null){education.select(selected().id);education.setStage(p.courseStage);} openModuleOfHash(p.modulo); if (p.scene === 'terminale' && p.ambito) { S.termAvanzati = !!p.avanzati; S.termQueue = `SEED ${p.seme ?? Math.floor(Date.now() / 1000) % 100000} ${p.ambito}` + (p.quesiti ? ' ' + p.quesiti : ''); } }
+/** L'indirizzo nomina la prova già aperta, nella console o nel diario (2.7.0): allora si riprende, con le sue risposte. */
+function stessaProva(p) {
+    const r = S.terminal ? (S.terminal.run && !S.terminal.run.ended ? S.terminal.run : null) : store?.data.simulazione;
+    return !!r && !r.modelli && p.seme != null && String(r.scope).toLowerCase() === String(p.ambito).toLowerCase() && Number(r.seed) === Number(p.seme) && (p.quesiti == null || Number(p.quesiti) === (r.questions?.length ?? r.length)) && !!r.avanzati === !!p.avanzati;
+}
+function parseHash() { const p = resolveRoute(location.hash, data.modules, Object.keys(lessons)), was = S.explore; if (WORLD_SCENES.includes(p.scene)) S.back = []; if (was && !p.explore && S.scene === 'surface' && p.scene === 'surface') saveExplorer(); const moved = navigation.move(S,p.scene,p); if (W) leaveView(moved, p); hover.clear(); S.hoveredTarget=null; S.section = clamp(S.section, 0, (lessons[S.reader]?.sections.length || 1) - 1); if(education && p.courseStage!==null){education.select(selected().id);education.setStage(p.courseStage);} openModuleOfHash(p.modulo); if (p.scene === 'terminale' && p.ambito && !stessaProva(p)) { S.termAvanzati = !!p.avanzati; S.termQueue = `SEED ${p.seme ?? Math.floor(Date.now() / 1000) % 100000} ${p.ambito}` + (p.quesiti ? ' ' + p.quesiti : ''); } }
 /** The module named by the address (1.106.0), opened once the shelf of the modules exists. */
 let pendingModule = null;
 function openModuleOfHash(key) { if (!key) return; if (!moduleShelf) { pendingModule = key; return; } if (moduleShelf.open && moduleKey(moduleShelf.unit, moduleShelf.moduleId) === key) return; moduleShelf.openModule(key, { from: 'ricerca' }); }
@@ -3309,7 +3314,7 @@ function nomeScelta(id) {
  * La scelta della prova sulla pagina della console (2.3.0): in alto le quattro discipline, sotto le unità della
  * disciplina in vista, ciascuna con la sua casella, e in fondo il pulsante che avvia la prova su quelle prese.
  */
-function sceltaUI(rect, by, bh, rows, mobile) {
+function sceltaUI(rect, by, bh, rows, mobile, bassa = false) {
     const reg = banche.registerData, sc = S.termScelta, t = S.terminal;
     riallinea(sc, reg, !!t.avanzati);
     U.panel(rect.x, rect.y, rect.w, rect.h, C.cyan, .9);
@@ -3332,15 +3337,15 @@ function sceltaUI(rect, by, bh, rows, mobile) {
         : quante === 1 ? `Una sola unità: prova di ${nq} quesiti su quell'unità.`
         : `Tutte le ${tutte.length} unità: prova complessiva di ${nq} quesiti su tutta la disciplina.`;
     const ry = rect.y + pad + 38 + 14;
-    if (mobile) U.wrap(spiega, x0, ry, w0, ambito ? C.lime : C.amber, 17, 2, 'micro');
+    if (mobile) U.wrap(bassa ? fit(spiega, w0 - 210, 'micro') : spiega, x0, ry, w0, ambito ? C.lime : C.amber, 17, 2, 'micro');
     else U.text(fit(spiega, w0 - 250, 'mini'), x0, ry + 6, 'mini', ambito ? C.lime : C.amber);
     if (!mobile) {
         U.button('scelta-tutte', 'TUTTE', x0 + w0 - 236, ry, 112, 30, () => tutteNessuna(sc, reg, true), { small: true, disabled: quante === tutte.length });
         U.button('scelta-nessuna', 'NESSUNA', x0 + w0 - 116, ry, 116, 30, () => tutteNessuna(sc, reg, false), { small: true, disabled: !quante });
     }
     // Le unità, una casella ciascuna, a pagine quando non ci stanno tutte.
-    const cols = mobile ? 1 : rect.w >= 1050 ? 3 : 2, gy = ry + (mobile ? 42 : 44), th = mobile ? 40 : 44, gap = 8;
-    const righe = Math.max(1, Math.floor((rect.y + rect.h - pad - 40 - gy) / (th + gap)));
+    const cols = bassa ? (rect.w >= 700 ? 3 : 2) : mobile ? 1 : rect.w >= 1050 ? 3 : 2, gy = ry + (mobile ? (bassa ? 24 : 42) : bassa ? 38 : 44), th = bassa ? 34 : mobile ? 40 : 44, gap = bassa ? 6 : 8;
+    const righe = Math.max(1, Math.floor((rect.y + rect.h - (bassa ? 2 : pad + 40) - gy) / (th + gap)));
     const per = righe * cols, pagine = Math.max(1, Math.ceil(tutte.length / per));
     sc.pagina = clamp(sc.pagina, 0, pagine - 1);
     const cw = (w0 - (cols - 1) * gap) / cols;
@@ -3355,10 +3360,11 @@ function sceltaUI(rect, by, bh, rows, mobile) {
         R.text(fit(nomeScelta(u), cw - 50, mobile ? 'micro' : 'mini'), cx + 28, byy + th / 2 - 8, mobile ? 'micro' : 'mini', presa ? C.pale : C.muted);
     });
     if (pagine > 1) {
-        const py = rect.y + rect.h - pad - 32;
-        U.button('scelta-prec', '◂', x0, py, 44, 32, () => sc.pagina--, { disabled: sc.pagina === 0, small: true });
-        U.button('scelta-succ', '▸', x0 + 52, py, 44, 32, () => sc.pagina++, { disabled: sc.pagina >= pagine - 1, small: true });
-        U.text(`pagina ${sc.pagina + 1} di ${pagine}`, x0 + 108, py + 9, 'micro', C.muted);
+        // Con poca altezza le pagine si girano accanto alla spiegazione invece che in fondo al riquadro.
+        const py = bassa ? ry - 10 : rect.y + rect.h - pad - 32, px = bassa ? x0 + w0 - (mobile ? 196 : 446) : x0, ph = bassa ? 28 : 32;
+        U.button('scelta-prec', '◂', px, py, 44, ph, () => sc.pagina--, { disabled: sc.pagina === 0, small: true });
+        U.button('scelta-succ', '▸', px + 52, py, 44, ph, () => sc.pagina++, { disabled: sc.pagina >= pagine - 1, small: true });
+        U.text(`pagina ${sc.pagina + 1} di ${pagine}`, px + 108, py + (bassa ? 7 : 9), 'micro', C.muted);
     }
     // In fondo, al posto dei pulsanti della console: avvia, tutte o nessuna sul telefono, avanzati, terminale.
     const azioni = [
@@ -3369,7 +3375,7 @@ function sceltaUI(rect, by, bh, rows, mobile) {
         ['TERMINALE', () => { sc.aperta = false; startEdit('terminale'); }, {}, 1, 'scelta-terminale'],
     ];
     // Sul telefono l'avvio prende da solo la prima riga e gli altri tre stanno sotto.
-    const file = mobile ? [azioni.slice(0, 1), azioni.slice(1)] : [azioni];
+    const file = mobile && !bassa ? [azioni.slice(0, 1), azioni.slice(1)] : [azioni];
     file.forEach((fila, r) => {
         const somma = fila.reduce((n, a) => n + a[3], 0), spazio = rect.w - (fila.length - 1) * 8;
         let bx = rect.x;
@@ -3383,7 +3389,7 @@ function sceltaUI(rect, by, bh, rows, mobile) {
     U.buttons.find(b => b.id === 'scelta-docente').label = 'Prova per la classe: collegamento, codice QR e fogli da stampare';
     U.buttons.find(b => b.id === 'scelta-terminale').label = 'Torna al terminale e scrivi i comandi';
     const avviso = mobile ? 'Tocca le unità da prendere, poi avvia la prova.' : 'Prendi una disciplina e, dentro di essa, le unità che vuoi; con tutte le unità la prova è quella complessiva della materia.';
-    R.text(fit(avviso, rect.w, 'mini'), rect.x, by + rows * (bh + 8) + 3, 'mini', C.dim);
+    if (!bassa) R.text(fit(avviso, rect.w, 'mini'), rect.x, by + rows * (bh + 8) + 3, 'mini', C.dim);
 }
 /**
  * Il risultato della prova consegnata, in PDF (2.5.0): un documento vettoriale nei caratteri standard del formato,
@@ -3423,26 +3429,31 @@ function terminaleUI() {
     if (tickTerminal(t, Date.now())) saveRun();
     const run = t.run && !t.run.ended;
     const scegliendo = !run && !!S.termScelta?.aperta;
-    title('SIMULAZIONI / CONSOLE', scegliendo ? 'SCEGLI LA PROVA' : 'TERMINALE', mobile ? '' : scegliendo ? 'Una disciplina intera, oppure soltanto le unità che ti servono.' : run ? 'Rispondi con una lettera; CONSEGNA chiude la prova e dà la valutazione.' : 'SIM <codice unità> prova una sola unità, SIM <disciplina> una materia intera; SCEGLI apre la scelta delle unità.');
+    const corrente = run ? t.run.questions[t.run.index] : null, data = corrente ? t.run.answers[corrente.id] : null;
+    const consultato = run ? corrente : t.run?.ended ? t.run.questions.find(q => q.id === t.lines.findLast?.(l => l.question)?.question) : null, figura = consultato?.figura || null;
+    // 2.7.0: sul telefono la figura prende il posto del titolo, così la domanda resta sullo schermo con le alternative.
+    // Su un telefono tenuto in orizzontale il titolo e la seconda fila di pulsanti coprirebbero la console: ne resta una.
+    const bassa = h < 560, stretta = bassa || (mobile && !!figura && run);
+    if (!stretta) title('SIMULAZIONI / CONSOLE', scegliendo ? 'SCEGLI LA PROVA' : 'TERMINALE', mobile ? '' : scegliendo ? 'Una disciplina intera, oppure soltanto le unità che ti servono.' : run ? 'Rispondi con una lettera; CONSEGNA chiude la prova e dà la valutazione.' : 'SIM <codice unità> prova una sola unità, SIM <disciplina> una materia intera; SCEGLI apre la scelta delle unità.');
     // La console tiene una colonna di lettura comoda invece di allargarsi a tutto lo schermo (2.1.0). 2.5.0: sugli
     // schermi larghi le sta accanto la mappa della prova, sugli altri la mappa si apre sopra il registro.
-    const affianco = !mobile && w >= 1180, lato = affianco ? (w >= 1500 ? 320 : 290) : 0;
+    const affianco = !mobile && !bassa && w >= 1180, lato = affianco ? (w >= 1500 ? 320 : 290) : 0;
     const larga = Math.min(w - 80, 1180 + (lato ? lato + 14 : 0)), x = mobile ? 12 : Math.max(40, Math.round((w - larga) / 2));
-    const cw = mobile ? w - 24 : larga, y = mobile ? 196 : 236;
-    const tasti = consoleKeys(t, !affianco), rows = mobile ? Math.ceil(tasti.length / 5) : 1;
-    const bh = mobile ? 42 : 44, by = h - (mobile ? 118 : 110) - (rows - 1) * (bh + 8);
-    const corrente = run ? t.run.questions[t.run.index] : null, data = corrente ? t.run.answers[corrente.id] : null;
-    const rect = { x, y, w: cw, h: Math.max(160, by - y - 16) };
+    const cw = mobile ? w - 24 : larga, y = stretta ? 108 : mobile ? 196 : 236;
+    const tasti = consoleKeys(t, !affianco), rows = mobile && !bassa ? Math.ceil(tasti.length / (run ? 5 : 4)) : 1;
+    const bh = mobile ? 42 : 44, by = h - (bassa ? 84 : mobile ? 118 : 110) - (rows - 1) * (bh + 8);
+    const rect = { x, y, w: cw, h: Math.max(bassa ? 110 : 160, by - y - (bassa ? 8 : 16)) };
     const registro = lato ? { ...rect, w: cw - lato - 14 } : { ...rect };
     // 2.7.0: la figura del quesito: sotto la mappa sullo schermo largo, sopra il registro sugli altri.
-    const consultato = run ? corrente : t.run?.ended ? t.run.questions.find(q => q.id === t.lines.findLast?.(l => l.question)?.question) : null, figura = consultato?.figura || null;
-    const altaFigura = figura ? (lato ? Math.min(Math.round(rect.h * .42), 250) : Math.min(Math.round(rect.h * .38), 220)) : 0;
-    if (altaFigura && !lato) { registro.y += altaFigura + 8; registro.h -= altaFigura + 8; }
+    const altaFigura = figura ? (lato ? Math.min(Math.round(rect.h * .42), 250) : Math.min(Math.round(rect.h * (stretta ? .3 : .38)), 220)) : 0;
+    const fianco = bassa && figura ? Math.min(260, Math.round(cw * .34)) : 0;
+    if (fianco) registro.w -= fianco + 8;
+    else if (altaFigura && !lato) { registro.y += altaFigura + 8; registro.h -= altaFigura + 8; }
     // 2.3.0: alla prima apertura, senza una prova in corso né un comando in arrivo, la pagina mostra la scelta.
     // Una prova in corso la chiude, perché la scelta vale soltanto prima di cominciare.
     if (!S.termScelta && !run && !S.termQueue && banche.registerData) apriScelta();
     if (run && S.termScelta) S.termScelta.aperta = false;
-    if (S.termScelta?.aperta && banche.registerData) { sceltaUI(rect, by, bh, mobile ? 2 : 1, mobile); return; }
+    if (S.termScelta?.aperta && banche.registerData) { sceltaUI(rect, by, bh, mobile && !bassa ? 2 : 1, mobile, bassa); return; }
     // 2.5.0: al posto della pioggia di glifi, gli effetti di uno schermo a fosfori: l'accensione quando si arriva
     // sulla pagina, la banda di ritraccia e la vignettatura. Con il moto disattivato restano soltanto le righe fisse.
     const vivo = !motionReduced(), adesso = Date.now();
@@ -3454,6 +3465,7 @@ function terminaleUI() {
         S.termSvela = vivo && quante > S.termRighe ? { righe: S.termGrid?.rows ?? 0, da: Date.now() } : null;
         S.termRighe = quante;
         S.termScroll = 0;
+        S.termCapo = true;
     }
     if (S.termSvela && S.termGrid?.finito) S.termSvela = null;
     const due = v => String(v).padStart(2, '0'), oggi = new Date(adesso);
@@ -3462,6 +3474,7 @@ function terminaleUI() {
         scroll: S.termScroll, now: adesso, answered: data || null, svela: S.termSvela,
         crt: vivo ? { fase: performance.now() / 1000, acceso: S.termAcceso } : null, ora: `${due(oggi.getHours())}:${due(oggi.getMinutes())}`
     });
+    if (S.termCapo) { S.termCapo = false; S.termScroll = S.termGrid.capo; }
     S.termScroll = clamp(S.termScroll, 0, S.termGrid.maxScroll);
     // Il tocco sulla console porta a scrivere. Questo rettangolo entra nell'elenco prima delle alternative, perché
     // l'ultimo pulsante aggiunto è quello che risponde al tocco: messo in fondo, copriva le alternative e un tocco
@@ -3476,7 +3489,8 @@ function terminaleUI() {
     const sec = run ? termTrascorso(t, adesso) : 0, ore = Math.floor(sec / 3600);
     const orologio = run ? (ore ? ore + ':' : '') + due(ore ? Math.floor(sec / 60) % 60 : Math.floor(sec / 60)) + ':' + due(sec % 60) : '';
     const storia = store.data.simulazioni || [];
-    if (altaFigura && !(S.termMappa && !lato)) paintFigura(R, C, color, lato ? { x: x + cw - lato, y: y + rect.h - altaFigura, w: lato, h: altaFigura } : { x: rect.x, y: rect.y, w: rect.w, h: altaFigura }, figura);
+    S.termFigura = altaFigura && !(S.termMappa && !lato) ? (lato ? { x: x + cw - lato, y: y + rect.h - altaFigura, w: lato, h: altaFigura } : fianco ? { x: x + cw - fianco, y: rect.y, w: fianco, h: rect.h } : { x: rect.x, y: rect.y, w: rect.w, h: altaFigura }) : null;
+    if (S.termFigura) paintFigura(R, C, color, S.termFigura, figura);
     const vediMappa = lato || (S.termMappa && t.run);
     if (vediMappa) {
         const mr = lato ? { x: x + cw - lato, y, w: lato, h: rect.h - (altaFigura ? altaFigura + 8 : 0) } : { x: rect.x + 6, y: rect.y + 6, w: rect.w - 12, h: rect.h - 12 };
@@ -3520,6 +3534,7 @@ function drawTermKeys(t, list, x, by, cw, bh, rows, mobile) {
         });
         i0 += per;
     }
+    if (R.h < 560) return; // in orizzontale l'avviso starebbe sopra il piè di pagina
     const ky = by + rows * (bh + 8) + 3;
     const avviso = S.termBusy ? 'Lettura della banca dei modelli…' : S.termStampa ? 'Composizione del risultato in PDF…' : mobile ? 'Tocca la console per scrivere; trascina per scorrere il registro.' : 'Scrivi il comando e premi Invio; rotella, trascinamento, ↑ ↓ e PagSu PagGiù scorrono il registro, Inizio e Fine vanno ai due capi, Esc torna indietro.';
     R.text(fit(avviso, cw, 'mini'), x, ky, 'mini', C.dim);

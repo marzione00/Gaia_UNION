@@ -1,5 +1,5 @@
 {
-  "version": "2.6.0",
+  "version": "2.7.0",
   "passed": 363,
   "checks": [
     {
@@ -1625,7 +1625,7 @@
     {
       "path": "src/book/markdown.js",
       "status": 200,
-      "bytes": 11143,
+      "bytes": 11308,
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1637,7 +1637,7 @@
     {
       "path": "src/book/reader.js",
       "status": 200,
-      "bytes": 18144,
+      "bytes": 18224,
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1649,7 +1649,7 @@
     {
       "path": "content/quiz-modelli/index.json",
       "status": 200,
-      "bytes": 34825,
+      "bytes": 34830,
       "type": "application/json; charset=utf-8"
     },
     {
@@ -1673,19 +1673,19 @@
     {
       "path": "src/quiz/modelli.js",
       "status": 200,
-      "bytes": 13911,
+      "bytes": 14244,
       "type": "text/javascript; charset=utf-8"
     },
     {
       "path": "src/quiz/simulazione.js",
       "status": 200,
-      "bytes": 8990,
+      "bytes": 9853,
       "type": "text/javascript; charset=utf-8"
     },
     {
       "path": "src/quiz/terminale.js",
       "status": 200,
-      "bytes": 23416,
+      "bytes": 27351,
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1697,13 +1697,13 @@
     {
       "path": "src/quiz/vista.js",
       "status": 200,
-      "bytes": 27782,
+      "bytes": 29302,
       "type": "text/javascript; charset=utf-8"
     },
     {
       "path": "src/quiz/banche.js",
       "status": 200,
-      "bytes": 3927,
+      "bytes": 4345,
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1715,7 +1715,7 @@
     {
       "path": "src/quiz/referto.js",
       "status": 200,
-      "bytes": 24895,
+      "bytes": 26374,
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1733,7 +1733,7 @@
     {
       "path": "src/moduli/vista.js",
       "status": 200,
-      "bytes": 11775,
+      "bytes": 12192,
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1745,7 +1745,7 @@
     {
       "path": "src/moduli/biblioteca-vista.js",
       "status": 200,
-      "bytes": 18853,
+      "bytes": 18852,
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1889,7 +1889,7 @@
     {
       "path": "content/moduli/index.json",
       "status": 200,
-      "bytes": 2177886,
+      "bytes": 2177893,
       "type": "application/json; charset=utf-8"
     },
     {
@@ -1985,13 +1985,13 @@
     {
       "path": "index.html",
       "status": 200,
-      "bytes": 2112,
+      "bytes": 2373,
       "type": "text/html; charset=utf-8"
     },
     {
       "path": "src/app.js",
       "status": 200,
-      "bytes": 480493,
+      "bytes": 486771,
       "type": "text/javascript; charset=utf-8"
     },
     {

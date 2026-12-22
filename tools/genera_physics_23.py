@@ -128,11 +128,11 @@ m('pf23-kirchhoff', 'leggi di Kirchhoff', [k('Kirchhoff')],
    'max(0,1-abs(e1+e2-round((e1+e2)/res)*res))',
    'abs((e1+e2)/res-e1-e2)', 'abs((e1+e2)/res-e1)', 'abs((e1+e2)/res-e2)'],
   '(e1+e2)/res', 'risposta*res-e1-e2',
-  'In una maglia due generatori danno \\({{e1}}\\) e \\({{e2}}\\) volt, concordi nel verso scelto, su una resistenza totale di \\({{res}}\\) ohm. Quanta corrente scorre?',
+  'In una maglia due generatori danno \\({{e1}}\\) e \\({{e2}}\\) volt, contando positivo il verso scelto per la corrente, su una resistenza totale di \\({{res}}\\) ohm. Quanta corrente scorre?',
   'La seconda legge di Kirchhoff somma le forze elettromotrici e le cadute: \\(({{e1}}{{sign(e2)}})/{{res}}={{risposta}}\\) ampere.',
   format='\\({{valore}}\\ \\mathrm{A}\\)',
   distractors=[('e1+e2', 'Quella è la somma delle forze elettromotrici, in volt.'),
-               ('(e1-e2)/res', 'I due generatori sono concordi nel verso scelto.'),
+               ('(e1-e2)/res', 'Le due tensioni si sommano, ciascuna con il proprio segno.'),
                ('e1/res', 'Anche il secondo generatore entra nella maglia.'),
                ('e2/res', 'Anche il primo generatore entra nella maglia.')])
 

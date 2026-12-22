@@ -65,7 +65,7 @@ function showQuestion(t) {
     say(t, `[${n}/${tot}] ${q.unita} · ${q.topic} · ${q.difficulty}`, 'note', { question: q.id, head: true });
     say(t, plain(q.prompt), 'ask', { question: q.id });
     // 2.7.0: la figura sta accanto al registro; qui la sua descrizione, per chi la ascolta.
-    if (q.figura) say(t, `[figura] ${plain(q.figura.alt)}`, 'note', { question: q.id });
+    if (q.figura) say(t, `[figura] ${plain(q.figura.alt)}`, 'note', { question: q.id, figura: true });
     // Each alternative carries its letter and its question, so the page can turn the line into a button (2.1.0).
     for (const o of q.options) say(t, `${plain(o.text)}`, 'opt', { answer: o.id, question: q.id });
     const given = t.run.answers[q.id];
