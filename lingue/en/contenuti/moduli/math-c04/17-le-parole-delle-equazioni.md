@@ -1,13 +1,13 @@
 ---
 id: m17
 titolo: The words of equations
-sottotitolo: [sottotitolo] Reasoned glossary of the terms met in the modules of the planet, from the solution set to the ill-conditioned system, with the correct use of each and the mistake that most often goes with it
+sottotitolo: Reasoned glossary of the terms met in the modules of the planet, from the solution set to the ill-conditioned system, with the correct use of each and the mistake that most often goes with it
 tipo: glossario
 livello: base
 minuti: 25
 luogo: base
 concetti: equality, identity and equation; solution set; equivalent transformations; linear equations; equations with a parameter; rational equations and domain; completing the square; quadratic formula and discriminant; relations between coefficients and roots; equations of higher degree and substitution; absolute-value equations; radical equations and checking; proportions; linear systems and position of the lines; substitution, comparison and elimination; Cramer's method; non-linear systems; parameter that changes the degree; from the text to the equation
-fonti: [fonti] Matematica di base, course book, chapter “Equations and systems”, paragraphs from “Equality, identity and solution set” to “Review and connections”; unit “Equations and systems” of the guided path
+fonti: Matematica di base, course book, chapter “Equations and systems”, paragraphs from “Equality, identity and solution set” to “Review and connections”; unit “Equations and systems” of the guided path
 ---
 Ortensia Balestrieri has collected these entries for the school of {{colonia}}, starting from the words that Livia Righini had noted down between the mine, the lava lake and the greenhouses. Each term comes with a definition, a short example and, where needed, the mistake that turns up most often.
 
@@ -15,7 +15,7 @@ Ortensia Balestrieri has collected these entries for the school of {{colonia}}, 
 
 The entries follow the order in which the words are needed by someone solving a problem: first the names of things, then the legitimate transformations, then equations of the first and second degree, then the special structures that require conditions, and finally systems. Each group collects six terms.
 
-## [tit] The basic words {#base}
+## The basic words {#base}
 
 **Equality.** The statement that two expressions have the same value, written with the sign $=$. It may be true always, sometimes or never, depending on the values of the letters.
 
@@ -29,7 +29,7 @@ The entries follow the order in which the words are needed by someone solving a 
 
 **Domain of an equation.** The set of the values for which both sides have a meaning, intersected with the conditions of the problem. For $\frac{3+x}{10+x}=\frac12$ the algebraic domain excludes $-10$, and a problem about masses also requires $x\ge0$.
 
-## [tit] Transforming without mistakes {#trasformare}
+## Transforming without mistakes {#trasformare}
 
 **Equivalent equations.** Equations with the same solution set in the same domain. Solving means passing through simpler and simpler equivalent equations.
 
@@ -43,7 +43,7 @@ The entries follow the order in which the words are needed by someone solving a 
 
 **Check by substitution.** Testing a result by inserting it into the starting equation, before any transformation. It reveals extraneous solutions and mistakes in calculation; for lost solutions the separation of the cases is needed instead.
 
-## [tit] First and second degree {#gradi}
+## First and second degree {#gradi}
 
 **Linear equation.** An equation that can be reduced to the form $ax+b=0$. If $a\neq0$ it has the single solution $-b/a$; if $a=0$ it is impossible or indeterminate depending on the value of $b$.
 
@@ -57,7 +57,7 @@ The entries follow the order in which the words are needed by someone solving a 
 
 **Relations between coefficients and roots.** For the real roots $r_1$ and $r_2$ of $ax^2+bx+c=0$ we have $r_1+r_2=-b/a$ and $r_1r_2=c/a$. If $c/a$ is negative the roots are real and of opposite sign.
 
-## [tit] Structures that call for conditions {#strutture}
+## Structures that call for conditions {#strutture}
 
 **Fractional equation.** An equation with the unknown in the denominator. Before multiplying by the denominators we write the domain, and at the end we discard the excluded values.
 
@@ -71,7 +71,7 @@ The entries follow the order in which the words are needed by someone solving a 
 
 **Remainder theorem.** Dividing a polynomial $P(x)$ by the binomial $x-r$, we obtain as remainder the number $P(r)$. It follows that $r$ is a zero if and only if $x-r$ divides the polynomial, and that a polynomial of degree $n$ has at most $n$ zeros.
 
-## [tit] Systems {#sistemi}
+## Systems {#sistemi}
 
 **Linear system.** A set of equations of the first degree that must hold together. With two unknowns each equation is a straight line, and the solutions are the common points: one, none or infinitely many.
 
@@ -87,13 +87,13 @@ The entries follow the order in which the words are needed by someone solving a 
 
 ## To check the entries {#verifica}
 
-::: esercizio [blocco] Equivalent or not [base]
+::: esercizio Equivalent or not [base]
 Are the equations $x^2=4x$ and $x=4$ equivalent? Which entry of the glossary explains the answer?
 >>> soluzione
 No: the first has the solutions 0 and 4, the second only 4. We pass from the first to the second by dividing by $x$, which may be zero; the entry “Multiplication principle” explains that division is legitimate only by quantities certainly different from zero, and the “Zero product law” gives the correct procedure.
 :::
 
-::: esercizio [blocco] The discriminant and the signs [base]
+::: esercizio The discriminant and the signs [base]
 Without solving, what can you say about the roots of $2x^2-3x-5=0$? State the entries used.
 >>> soluzione
 The product of the roots is $c/a=-5/2$, negative: the roots are real and of opposite sign. The sum is $-b/a=3/2$, positive, so the positive root has the greater absolute value. The entries used are “Relations between coefficients and roots” and “Discriminant”, which here equals $9+40=49$ and confirms two distinct roots, $-1$ and $5/2$.

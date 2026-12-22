@@ -1,25 +1,25 @@
 ---
 id: m02
 titolo: Distributivity does the sums
-sottotitolo: [sottotitolo] Field chapter at an automatic weather station, where a technician has to work out by hand the areas of panels and frames, to see how the distributive property generates the product of two polynomials, where the special products come from and how Pascal’s triangle gives the powers of a binomial
+sottotitolo: Field chapter at an automatic weather station, where a technician has to work out by hand the areas of panels and frames, to see how the distributive property generates the product of two polynomials, where the special products come from and how Pascal’s triangle gives the powers of a binomial
 tipo: capitolo
 livello: applica
 minuti: 45
 luogo: sito:stazione
 concetti: distributive property; operations with monomials and polynomials; notable products; Pascal's triangle and powers of a binomial; identity and checking by expansion
-fonti: [fonti] Matematica di base, course book, chapter “Algebra”, paragraph “Distributivity generates products”; B. Pascal, Traité du triangle arithmétique, Paris, 1665; N. Tartaglia, General trattato di numeri et misure, Venice, 1556
+fonti: Matematica di base, course book, chapter “Algebra”, paragraph “Distributivity generates products”; B. Pascal, Traité du triangle arithmétique, Paris, 1665; N. Tartaglia, General trattato di numeri et misure, Venice, 1556
 c-te: Teq-273.15
 c-gh: Tc-te
 c-fr: (1.2+0.2)^2-1.2^2
 c-fr2: 4*1.2*0.1+4*0.1^2
 ---
-## [tit] A broken calculator {#stazione}
+## A broken calculator {#stazione}
 
 The Statio tempestatum Paar works on its own on an islet north of the lagoon, and the technicians of {{colonia}} visit it once a month. It records a mean ground temperature of {{Tc|0}} °C and a pressure of {{pBar|2}} bar; the greenhouse effect of such a dense atmosphere raises the temperature by about {{gh|0}} degrees above the radiative equilibrium value, which would be around {{te|0}} °C. This time Ermanno Castelvetro is accompanied by Lucilla Arcangeli, who has to write a report for school. The job is to replace the solar panels damaged by the last storm and to remake the protective frames.
 
 The calculator in the maintenance kit has got wet and will not turn on. Ermanno stays calm: for the day’s calculations paper, a pencil and a property that Lucilla has known since primary school are enough.
 
-## [tit] From distributivity to the product of polynomials {#distributiva}
+## From distributivity to the product of polynomials {#distributiva}
 
 The distributive property says that multiplying a number by a sum is the same as multiplying it by each addend and adding: $a(b+c)=ab+ac$. Applied twice, it gives the rule for multiplying two polynomials: multiply every term of the first by every term of the second, then collect like terms. For example
 $$(x+2)(x+3)=x(x+3)+2(x+3)=x^2+3x+2x+6=x^2+5x+6.$$
@@ -27,7 +27,7 @@ There are four partial products, because each of the two polynomials has two ter
 
 The number of partial products grows with the number of terms: a trinomial times a trinomial gives nine. It is then best to organise the calculation in a table, with the terms of one polynomial along the rows and those of the other along the columns, and to fill each cell with the corresponding product. The degree of the product is the sum of the degrees of the factors: $(2x^2-x+1)(x^3+4)$ has degree five, because the term of highest degree is $2x^2\cdot x^3=2x^5$, and no other partial product can cancel it.
 
-## [tit] The square of a binomial {#quadrato}
+## The square of a binomial {#quadrato}
 
 The frames of the station’s panels are square: a square panel of side $a$ is edged by a strip of width $b$ on two sides, and the whole forms a square of side $a+b$. The total area is
 $$(a+b)^2=(a+b)(a+b)=a^2+ab+ba+b^2=a^2+2ab+b^2.$$
@@ -42,7 +42,7 @@ With these formulas Ermanno works out in his head the squares he needs. An area 
 The square of side $a+b$ is divided into a square $a^2$, two rectangles $ab$ and a square $b^2$. The two regions $ab$ are the double product.
 :::
 
-## [tit] Sum times difference {#differenza}
+## Sum times difference {#differenza}
 
 Another product turns up often:
 $$(a+b)(a-b)=a^2-ab+ab-b^2=a^2-b^2.$$
@@ -50,13 +50,13 @@ The two mixed products cancel, and the difference of the squares is left. Ermann
 
 The product also has a geometric interpretation, for $a>b>0$. From a square of side $a$ a small square of side $b$ is removed at one corner; the figure that remains is cut into two rectangles which, put back together, form a rectangle with sides $a+b$ and $a-b$. The areas coincide, and it is the same identity read with a pair of scissors.
 
-## [tit] Special products in disguise {#travestiti}
+## Special products in disguise {#travestiti}
 
 In real calculations the special products rarely turn up with the letters $a$ and $b$. The square $(3x-2y)^2$ is the square of a difference with $a=3x$ and $b=2y$, and equals $9x^2-12xy+4y^2$: the double product is $2\cdot3x\cdot2y$, and anyone who works it out as $2\cdot3\cdot2$ has forgotten the letters. The product $(x^2-3)(x^2+3)$ is a sum times a difference with $a=x^2$, and equals $x^4-9$. The square of a trinomial is obtained as the square of a binomial in which one of the two terms is itself a sum: setting $a+b=s$, we have $(s+c)^2=s^2+2sc+c^2$, and expanding
 $$(a+b+c)^2=a^2+b^2+c^2+2ab+2ac+2bc.$$
 There are three double products, one for each pair of terms. Recognising the structure before starting saves lines of calculation and reduces sign errors, because a known formula is expanded instead of multiplying term by term.
 
-## [tit] The cube of a binomial and the triangle {#cubo}
+## The cube of a binomial and the triangle {#cubo}
 
 The cubic tanks of the station call for the cube of a binomial. Multiplying the square by one more factor $a+b$:
 $$(a+b)^3=(a^2+2ab+b^2)(a+b)=a^3+3a^2b+3ab^2+b^3.$$
@@ -77,7 +77,7 @@ In Italy the table is called Tartaglia’s triangle, after the mathematician fro
 
 With the triangle one can write at once $(a+b)^4=a^4+4a^3b+6a^2b^2+4ab^3+b^4$, and work out $11^4=(10+1)^4=10{,}000+4000+600+40+1=14{,}641$. Lucilla notices that the digits of $11^4$ are exactly the numbers in the fourth row.
 
-## [tit] The area of a frame {#cornice}
+## The area of a frame {#cornice}
 
 The first real calculation of the day concerns the frames. Each square panel has a side of 1.2 m and has to be edged by a frame 0.1 m wide on all four sides. The outer square therefore has a side of $1.2+2\cdot0.1=1.4$ m, and the area of the frame is the difference between the outer square and the panel:
 $$1.4^2-1.2^2\approx{{fr|2}}\ \text{m}^2.$$
@@ -85,7 +85,7 @@ Ermanno prefers a general formula. With panel side $a$ and frame width $b$, the 
 $$(a+2b)^2-a^2=a^2+4ab+4b^2-a^2=4ab+4b^2.$$
 The term $4ab$ counts the four strips along the sides, the term $4b^2$ the four small squares in the corners. With $a=1.2$ and $b=0.1$ we find again $0.48+0.04$, that is about {{fr2|2}} square metres. The formula also shows that, if the width of the frame is doubled, the area more than doubles, because the term $4b^2$ is multiplied by four. For the station’s twenty-four frames Lucilla multiplies by 24 and obtains the material to order from the store.
 
-## [tit] Identities and checks {#verifica}
+## Identities and checks {#verifica}
 
 An equality between two expressions that holds for every value of the letters is called an identity. The special products are identities, and this is proved by expanding one side until the other is obtained. Substituting a number is a useful but incomplete check. The false equality $(x+1)^2=x^2+1$ is true for $x=0$, and a check made only with zero would let it pass; with $x=1$, however, it gives $4=2$, and it falls. An equality that is true for one value may be false for the others; an identity requires the expansion, or an argument that holds for every value.
 
@@ -97,19 +97,19 @@ At the end of the day Lucilla has filled in a table of panels and frames with so
 
 ## Check questions {#controllo}
 
-::: esercizio [blocco] Expanding in order [medio]
+::: esercizio Expanding in order [medio]
 Expand $(2x-3)(x^2+x-4)$ and state the degree of the result.
 >>> soluzione
 The six partial products are $2x^3$, $2x^2$, $-8x$, $-3x^2$, $-3x$, $12$. Collecting terms: $2x^3-x^2-11x+12$, of degree three. The check with $x=2$ gives $1\cdot2=2$ on the left and $16-4-22+12=2$ on the right.
 :::
 
-::: esercizio [blocco] Special products in your head [medio]
+::: esercizio Special products in your head [medio]
 Work out $61^2$, $39^2$ and $62\cdot58$ in your head, writing down the special product you used.
 >>> soluzione
 $61^2=(60+1)^2=3600+120+1=3721$; $39^2=(40-1)^2=1600-80+1=1521$; $62\cdot58=(60+2)(60-2)=3600-4=3596$.
 :::
 
-::: esercizio [blocco] The fifth row [medio]
+::: esercizio The fifth row [medio]
 Use the triangle to expand $(x-1)^5$.
 >>> soluzione
 The coefficients are 1, 5, 10, 10, 5, 1, with alternating signs because $b=-1$: $x^5-5x^4+10x^3-10x^2+5x-1$. The check with $x=2$ gives 1 on the left and $32-80+80-40+10-1=1$ on the right.

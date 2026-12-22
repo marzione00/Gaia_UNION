@@ -1,13 +1,13 @@
 ---
 id: m17
 titolo: The words of chance and data
-sottotitolo: [sottotitolo] A reasoned glossary of the terms met in the modules of the planet, from the product principle to the standard deviation, with the definition of each term, a short example and the most frequent mistake
+sottotitolo: A reasoned glossary of the terms met in the modules of the planet, from the product principle to the standard deviation, with the definition of each term, a short example and the most frequent mistake
 tipo: glossario
 livello: base
 minuti: 25
 luogo: base
 concetti: product rule for counting; permutations of k objects; permutations; permutations with repetition; combinations; combinations with repetition; binomials and Pascal's triangle; sample space and events; classical probability; union and complement; conditional probability; independence; Bayes' formula; binomial distribution; relative frequency and the law of large numbers; frequency distributions and histograms; mean, median and mode; variance and standard deviation; conclusions proportionate to the data
-fonti: [fonti] Matematica di base, course book, chapter “Combinatoria, probabilità e statistica”, paragraphs from “Conteggio di esiti e configurazioni” to “Ripasso e collegamenti”; unit “Combinatorics, probability and statistics” of the guided path
+fonti: Matematica di base, course book, chapter “Combinatoria, probabilità e statistica”, paragraphs from “Conteggio di esiti e configurazioni” to “Ripasso e collegamenti”; unit “Combinatorics, probability and statistics” of the guided path
 ---
 For the school of {{colonia}} Annunziata Varchi has collected in thirty entries the words that Ippolito Gualandi noted in the margin during the year, from the codes of the radio room to the filters of the mine, from the readings of the tide staff to the draw for the allotments. Each entry gives a definition, an example taken from the modules and, where the class often went wrong, the mistake to avoid.
 
@@ -15,7 +15,7 @@ For the school of {{colonia}} Annunziata Varchi has collected in thirty entries 
 
 The entries follow the path of the chapter, from counting to the reading of data. The first group collects the ways of counting, the second the binomial and the language of events, the third conditioning. The fourth group concerns repeated trials and the link between probability and frequency, the fifth the summing up of data and their interpretation. Each group contains six entries.
 
-## [tit] Counting {#contare}
+## Counting {#contare}
 
 **Product principle.** If a choice is made up of successive steps, with $n_1$ possibilities for the first, $n_2$ for the second and so on, the overall choices are $n_1n_2\cdots$. The three-digit codes of the radio room are $10\cdot10\cdot10=1000$. It holds when the number of possibilities at each step is always the same, whatever the choice made before.
 
@@ -29,7 +29,7 @@ The entries follow the path of the chapter, from counting to the reading of data
 
 **Combinations with repetition.** The ways of choosing $k$ elements from $n$ types, with repetition allowed and without order, in number $\binom{n+k-1}{k}$; they are counted by the method of stars and bars. Distributing three equal shifts among four operators can be done in $\binom63=20$ ways.
 
-## [tit] The binomial and events {#eventi}
+## The binomial and events {#eventi}
 
 **Binomial coefficient.** The number $\binom nk$, which counts combinations and appears in the expansion of $(a+b)^n$ as the coefficient of $a^{n-k}b^k$. The symmetry $\binom nk=\binom n{n-k}$ holds: choosing who goes in is equivalent to choosing who stays out.
 
@@ -43,7 +43,7 @@ The entries follow the path of the chapter, from counting to the reading of data
 
 **Classical probability.** The ratio between favourable cases and possible cases, valid when the outcomes are equally probable. Twelve allotments among forty families give each a probability of $12/40$. The formula loses its meaning when equal probability is missing, as in a badly mixed urn.
 
-## [tit] Conditioning {#condizionamento}
+## Conditioning {#condizionamento}
 
 **Conditional probability.** The probability of $A$ knowing that $B$ has occurred, $P(A\mid B)=P(A\cap B)/P(B)$, with $P(B)>0$. It narrows the reference group to the outcomes of $B$. Swapping $P(A\mid B)$ and $P(B\mid A)$ is the most frequent mistake: nine storm surges out of ten follow a drop in pressure, and only nine drops out of forty bring a storm surge.
 
@@ -57,7 +57,7 @@ The entries follow the path of the chapter, from counting to the reading of data
 
 **False positive.** A result that signals a condition that is absent, like a storm alarm with a calm sea. Its frequency depends on the accuracy of the test and on the base rate, and it should be distinguished from the probability that an alarm is true.
 
-## [tit] Repeated trials and frequencies {#frequenze}
+## Repeated trials and frequencies {#frequenze}
 
 **Binomial distribution.** The distribution of the number of successes in $n$ independent trials with the same probability $p$, $P(X=k)=\binom nkp^k(1-p)^{n-k}$. It describes the wrong bits in a word of eight bits. It requires independence and constant probability, hypotheses that are lost with errors in bursts.
 
@@ -71,7 +71,7 @@ The entries follow the path of the chapter, from counting to the reading of data
 
 **Random walk.** A succession of steps in directions chosen at random; in one dimension, after $n$ steps of length $\ell$ the mean displacement is zero and the typical distance is $\sqrt n\,\ell$. It models the diffusion of the gas in the travertine pools.
 
-## [tit] Data and conclusions {#dati}
+## Data and conclusions {#dati}
 
 **Histogram.** The graph of a frequency distribution grouped into classes, with adjacent rectangles. With classes of different widths the height must be the density, frequency divided by width, so that the area represents the frequency.
 
@@ -87,13 +87,13 @@ The entries follow the path of the chapter, from counting to the reading of data
 
 ## To check the entries {#verifica}
 
-::: esercizio [blocco] Counting with the entries [base]
+::: esercizio Counting with the entries [base]
 How many anagrams does the Italian word MAREA, tide, have? How many teams of two people can be formed from six?
 >>> soluzione
 MAREA has five letters with the A repeated twice: $5!/2!=60$ anagrams. The teams are $\binom62=15$.
 :::
 
-::: esercizio [blocco] Mean, median and mode [base]
+::: esercizio Mean, median and mode [base]
 Work out the mean, median and mode of the values 3, 5, 5, 6, 11.
 >>> soluzione
 Mean $30/5=6$, median 5, mode 5. The value 11 raises the mean above the median.

@@ -1,13 +1,13 @@
 ---
 id: m11
 titolo: The sea level at the Riva outpost
-sottotitolo: [sottotitolo] At the outpost that studies the atolls, a dialogue on eleven readings of the tide staff: the storm surge that shifts the mean and leaves the median where it was, the standard deviation that becomes five times as large because of a single value, the readings taken only on calm days, the seasons of a year almost three Earth years long and a benchmark that may be sinking
+sottotitolo: At the outpost that studies the atolls, a dialogue on eleven readings of the tide staff: the storm surge that shifts the mean and leaves the median where it was, the standard deviation that becomes five times as large because of a single value, the readings taken only on calm days, the seasons of a year almost three Earth years long and a benchmark that may be sinking
 tipo: dialogo
 livello: approfondisci
 minuti: 35
 luogo: sito:avamposto
 concetti: mean, median and mode; variance and standard deviation; frequency distributions and histograms; conclusions proportionate to the data
-fonti: [fonti] Matematica di base, course book, chapter “Combinatoria, probabilità e statistica”, paragraphs “Raccolta e rappresentazione dei dati”, “Centro e dispersione” and “Scegliere una conclusione proporzionata ai dati”; the readings of the staff are invented and the dialogue is invented
+fonti: Matematica di base, course book, chapter “Combinatoria, probabilità e statistica”, paragraphs “Raccolta e rappresentazione dei dati”, “Centro e dispersione” and “Scegliere una conclusione proporzionata ai dati”; the readings of the staff are invented and the dialogue is invented
 ---
 ## The scene {#scena}
 
@@ -67,19 +67,19 @@ The mean responds to every value, and an extreme value shifts it; the median dep
 
 ## Check questions {#controllo}
 
-::: esercizio [blocco] The mode and the mean without extremes [avanzato]
+::: esercizio The mode and the mean without extremes [avanzato]
 Work out the mean of the eleven readings after removing the highest and the lowest value. Compare it with the mean and with the median.
 >>> soluzione
 Removing 175 and 260 leaves nine readings with sum $2076-175-260=1641$: mean $1641/9\approx182.3$ centimetres. It is close to the median, 182, and far from the mean of all the readings, 188.7. The eleven readings are all different, and the mode has no meaning.
 :::
 
-::: esercizio [blocco] The deviation of the storm surge [avanzato]
+::: esercizio The deviation of the storm surge [avanzato]
 Check that the squared deviation of the storm surge from the mean of the eleven readings exceeds the sum of the squared deviations of the other ten.
 >>> soluzione
 The deviation is $260-188.7\approx71.3$, its square about 5080. For the other ten readings the sum of the squares of the deviations from their mean 181.6 is 208.4; with respect to 188.7 we add $10\cdot7.13^2\approx508$, for a total of about 717. The square of the storm surge is about seven times this sum.
 :::
 
-::: esercizio [blocco] A credible difference [avanzato]
+::: esercizio A credible difference [avanzato]
 Suppose that the two series of readings, that of eighteen years ago and today’s, were taken in the same season and with the staff fixed. How many times does the difference between the means, 9.6 centimetres, exceed the standard deviation of each group? Is it enough to speak of a trend?
 >>> soluzione
 About twice the standard deviation of the single groups, 4.6 and 5 centimetres; the uncertainty of a mean of ten readings is about $5/\sqrt{10}\approx1.6$ centimetres, that of the difference between two means about $\sqrt{1.45^2+1.58^2}\approx2.1$ centimetres, and the observed difference is more than four times as large. It indicates a real change between the two periods. Only two periods, however, make it hard to tell a constant trend from a long oscillation, and intermediate readings are needed.

@@ -1,21 +1,21 @@
 ---
 id: m07
 titolo: Three proofs at the Tenmar observatory
-sottotitolo: [sottotitolo] On the floor of the first expedition’s observatory, three proofs of trigonometry: the addition formulas derived from a rotation, the sine rule with the diameter of the circumscribed circle, and the chain of inequalities between sine, arc and tangent obtained by comparing three areas
+sottotitolo: On the floor of the first expedition’s observatory, three proofs of trigonometry: the addition formulas derived from a rotation, the sine rule with the diameter of the circumscribed circle, and the chain of inequalities between sine, arc and tangent obtained by comparing three areas
 tipo: dimostrazione
 livello: approfondisci
 minuti: 40
 luogo: sito:osservatorio
 concetti: addition formulas; law of sines; unit circle; radians and arc length; sine and cosine; tangent
-fonti: [fonti] Matematica di base, course book, chapter “Trigonometria”, paragraphs “Angoli orientati e radianti”, “La circonferenza goniometrica”, “Triangoli qualunque: area, seni e coseni” and “Le identità come conseguenze delle rotazioni”; Euclid, Elements, book III, propositions 20, 21 and 31
+fonti: Matematica di base, course book, chapter “Trigonometria”, paragraphs “Angoli orientati e radianti”, “La circonferenza goniometrica”, “Triangoli qualunque: area, seni e coseni” and “Le identità come conseguenze delle rotazioni”; Euclid, Elements, book III, propositions 20, 21 and 31
 ---
-## [tit] The observatory {#osservatorio}
+## The observatory {#osservatorio}
 
 The Observatorium Tenmar was built by the first expedition, which arrived twenty-seven years ago to prepare the foundation of {{colonia}}. From here the astronomers measured the length of the year, about {{year|0}} Earth days, and the distance from the star, about {{a|2}} astronomical units. When the colony had an observatory of its own, the telescope was moved, and later the dome collapsed. On the floor there is still, engraved, the graduated circle on which the instrument rotated.
 
 Ottavia Lanzoni takes the class inside the circle. The astronomers of the expedition, she explains, used every day formulas that at school are learned by heart: today the class will prove them, one by one, starting from the definitions.
 
-## [tit] First proof: the addition formulas {#addizione}
+## First proof: the addition formulas {#addizione}
 
 **Statement.** For every pair of angles $\alpha$ and $\beta$,
 $$\cos(\alpha+\beta)=\cos\alpha\cos\beta-\sin\alpha\sin\beta,\qquad\sin(\alpha+\beta)=\sin\alpha\cos\beta+\cos\alpha\sin\beta.$$
@@ -28,7 +28,7 @@ Let us apply the formula to the point of the unit circle at angle $\alpha$, that
 
 Nicolò Fabbriani derives the formulas for the difference by substituting $\beta$ with $-\beta$: since $\cos(-\beta)=\cos\beta$ and $\sin(-\beta)=-\sin\beta$, we obtain $\cos(\alpha-\beta)=\cos\alpha\cos\beta+\sin\alpha\sin\beta$ and $\sin(\alpha-\beta)=\sin\alpha\cos\beta-\cos\alpha\sin\beta$. Ottavia points out that the proof holds for any angles, even obtuse or negative ones, because it uses only coordinates and never the figure of a triangle.
 
-## [tit] Second proof: the sine rule and the circle {#seni}
+## Second proof: the sine rule and the circle {#seni}
 
 **Statement.** In a triangle $ABC$ inscribed in a circle of radius $R$, we have
 $$\frac a{\sin A}=\frac b{\sin B}=\frac c{\sin C}=2R.$$
@@ -39,7 +39,7 @@ If $A$ is obtuse, $A$ and $D$ lie on opposite sides of $BC$, and the angle at $D
 
 Corrado Pallavicini, who has come to listen, notes the practical meaning: from the ratio between a side and the sine of the opposite angle we obtain at once the radius of the circle that passes through the three vertices. For a triangle with $a=10$ and $A=30°$ the radius is $10/(2\cdot0.5)=10$.
 
-## [tit] Third proof: sine, arc and tangent {#aree}
+## Third proof: sine, arc and tangent {#aree}
 
 **Statement.** For every angle $x$ in radians with $0<x<\pi/2$,
 $$\sin x<x<\tan x.$$
@@ -50,11 +50,11 @@ The triangle $OAP$ has base $OA=1$ and height equal to the ordinate of $P$, and 
 
 Ottavia derives a consequence. Dividing by $\sin x$, positive, and taking the reciprocals, we obtain $\cos x<\dfrac{\sin x}x<1$. When $x$ approaches zero the cosine approaches 1, and the ratio $\sin x/x$, squeezed between the two, approaches 1 as well: it is the justification of the small-angle approximation used at the Silsa spring, and one of the starting points of differential calculus.
 
-## [tit] The proofs and the engraved circle {#cerchio}
+## The proofs and the engraved circle {#cerchio}
 
 Before leaving the observatory Ottavia proposes checking the addition formulas on the graduated circle engraved in the floor. The radius of the circle is 2 metres. Nicolò puts one mark in the direction of $30°$ and another in that of $75°$, and measures with the tape the coordinates of the two points with respect to the centre: about $(1.73;1.00)$ and $(0.52;1.93)$. Divided by the radius they give the cosines and the sines of the two angles. Corrado then measures the direction of $105°$, the sum, and finds about $(-0.52;1.93)$. The formula predicts $2\cos105°=2(\cos30°\cos75°-\sin30°\sin75°)\approx2(0.866\cdot0.259-0.5\cdot0.966)\approx-0.52$, and the measurement confirms it to within a centimetre. The numerical check leaves intact the need for the proof, and uncovers a wrong sign at once.
 
-## [tit] Two consequences {#conseguenze}
+## Two consequences {#conseguenze}
 
 From the proofs of the day the class derives two formulas. Setting $\alpha=\beta=x$ in the addition formulas we obtain at once the double-angle formulas, $\sin2x=2\sin x\cos x$ and $\cos2x=\cos^2x-\sin^2x$: no new proof is needed.
 
@@ -68,25 +68,25 @@ The addition formulas come from the way in which a rotation transforms the two u
 
 ## Check questions {#controllo}
 
-::: esercizio [blocco] The formula for the difference [avanzato]
+::: esercizio The formula for the difference [avanzato]
 Use the formula for the cosine of the difference to work out $\cos15°$ as $\cos(45°-30°)$, and compare with the value obtained with the half-angle formula.
 >>> soluzione
 $\cos15°=\cos45°\cos30°+\sin45°\sin30°=\tfrac{\sqrt2}2\cdot\tfrac{\sqrt3}2+\tfrac{\sqrt2}2\cdot\tfrac12=\tfrac{\sqrt6+\sqrt2}4\approx0.966$, as with the half-angle formula.
 :::
 
-::: esercizio [blocco] The radius of the circumscribed circle [avanzato]
+::: esercizio The radius of the circumscribed circle [avanzato]
 A triangle has sides 7, 8 and 13, and the angle opposite the side 13 measures $120°$. Find the radius of the circumscribed circle.
 >>> soluzione
 $2R=13/\sin120°=13/(\sqrt3/2)=26/\sqrt3$, so $R=13/\sqrt3\approx7.51$.
 :::
 
-::: esercizio [blocco] A numerical chain [avanzato]
+::: esercizio A numerical chain [avanzato]
 Check the chain $\sin x<x<\tan x$ for $x=\pi/6$ and work out the ratio $\sin x/x$.
 >>> soluzione
 $\sin\tfrac\pi6=0.5$, $\tfrac\pi6\approx0.524$, $\tan\tfrac\pi6\approx0.577$: the chain holds. The ratio is about $0.955$, between $\cos\tfrac\pi6\approx0.866$ and 1.
 :::
 
-::: esercizio [blocco] Area and radius [avanzato]
+::: esercizio Area and radius [avanzato]
 A triangle has sides 13, 14 and 15 and area 84. Find the radius of the circumscribed circle.
 >>> soluzione
 $R=abc/(4K)=13\cdot14\cdot15/336=2730/336=8.125$.

@@ -1,13 +1,13 @@
 ---
 id: m11
 titolo: The light that makes the forest grow
-sottotitolo: [sottotitolo] At the outpost that studies the forest, a dialogue on the curve that links light to the photosynthesis of leaves: a piecewise model and a model that approaches the maximum without reaching it, the translation due to respiration, the compensation point as a zero, the inverse and the composition with the light of the day
+sottotitolo: At the outpost that studies the forest, a dialogue on the curve that links light to the photosynthesis of leaves: a piecewise model and a model that approaches the maximum without reaching it, the translation due to respiration, the compensation point as a zero, the inverse and the composition with the light of the day
 tipo: dialogo
 livello: approfondisci
 minuti: 35
 luogo: sito:avamposto
 concetti: increase and decrease; image; piecewise-defined functions; translations and reflections; zeros and sign; inverse function; composition of functions
-fonti: [fonti] Matematica di base, course book, chapter “Funzioni”, paragraphs “Dominio, codominio e immagine”, “Crescita, simmetrie e trasformazioni”, “Iniettività, suriettività e possibilità di invertire”, “Comporre funzioni e controllare gli ingressi” and “Funzioni definite a tratti”; F. F. Blackman, Optima and limiting factors, Annals of Botany 19, 1905; the numerical values are indicative and the dialogue is invented
+fonti: Matematica di base, course book, chapter “Funzioni”, paragraphs “Dominio, codominio e immagine”, “Crescita, simmetrie e trasformazioni”, “Iniettività, suriettività e possibilità di invertire”, “Comporre funzioni e controllare gli ingressi” and “Funzioni definite a tratti”; F. F. Blackman, Optima and limiting factors, Annals of Botany 19, 1905; the numerical values are indicative and the dialogue is invented
 c-co2p: co2*100
 ---
 ## The scene {#scena}
@@ -90,7 +90,7 @@ The photosynthesis of a leaf is an increasing function of light. Blackman’s mo
 
 ## Check questions {#controllo}
 
-::: esercizio [blocco] Half of the maximum [avanzato]
+::: esercizio Half of the maximum [avanzato]
 With the model $P(I)=\dfrac{P_{max}\,I}{I+K}$, prove that half of the limiting value is reached for $I=K$.
 >>> soluzione
 $P(K)=\dfrac{P_{max}K}{2K}=\dfrac{P_{max}}2$. The constant $K$ is the half-saturation intensity.
@@ -102,7 +102,7 @@ With $P_{max}=20$, $K=300$ and a respiration of 3 units, find the compensation p
 $20I/(I+300)=3$ gives $17I=900$, $I\approx53$. The point rises: a leaf that respires more needs more light to break even.
 :::
 
-::: esercizio [blocco] Blackman’s model inverted [avanzato]
+::: esercizio Blackman’s model inverted [avanzato]
 On what domain is Blackman’s model invertible? Write the inverse on that domain.
 >>> soluzione
 On the first piece, $[0;400]$, where $P=0.05\,I$ is strictly increasing. The inverse is $I=20\,P$, defined for $0\le P\le20$.

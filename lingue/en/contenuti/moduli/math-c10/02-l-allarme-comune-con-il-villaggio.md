@@ -1,21 +1,21 @@
 ---
 id: m02
 titolo: The alarm shared with the village
-sottotitolo: [sottotitolo] A field chapter on the storm alarm system that the colony shares with the village, with two stations that may be wrong, to learn the sample space and events, classical probability with its hypotheses, union and complement, conditional probability, independence and draws without replacement
+sottotitolo: A field chapter on the storm alarm system that the colony shares with the village, with two stations that may be wrong, to learn the sample space and events, classical probability with its hypotheses, union and complement, conditional probability, independence and draws without replacement
 tipo: capitolo
 livello: applica
 minuti: 45
 luogo: villaggio
 concetti: sample space and events; classical probability; union and complement; conditional probability; independence
-fonti: [fonti] Matematica di base, course book, chapter “Combinatoria, probabilità e statistica”, paragraphs “Modelli di probabilità”, with the sub-paragraph “Spazio campionario ed eventi”, and “Condizionamento e indipendenza”, with the sub-paragraph “Il gruppo di riferimento”; unit “Combinatorics, probability and statistics” of the guided path
+fonti: Matematica di base, course book, chapter “Combinatoria, probabilità e statistica”, paragraphs “Modelli di probabilità”, with the sub-paragraph “Spazio campionario ed eventi”, and “Condizionamento e indipendenza”, with the sub-paragraph “Il gruppo di riferimento”; unit “Combinatorics, probability and statistics” of the guided path
 ---
-## [tit] The shared alarm {#allarme}
+## The shared alarm {#allarme}
 
 Storms arrive from the sea, and the colony {{colonia}} and the {{villaggio}} have built an alarm system together: two stations on the coast, each with its own sensors for pressure and wind, send a signal when a storm approaches, and the sirens sound in the colony and in the village. The village has put Oseme in charge of following the system, and Leopoldo Cicognani runs it from the colony’s radio room. Oseme asks a simple question: how far can the sirens be trusted?
 
 Annunziata Varchi accompanies the class to the meeting. To answer, she says, we must first build a model: which outcomes are possible, which probabilities to assign to each, which hypotheses are made.
 
-## [tit] Sample space and events {#spazio}
+## Sample space and events {#spazio}
 
 The set of all the possible outcomes of an experiment is called the sample space, and is indicated by $\Omega$. An event is a set of outcomes. For the throw of a die the sample space is $\{1,2,3,4,5,6\}$, and the event “an even number comes up” is the set $\{2,4,6\}$. The certain event is $\Omega$, the impossible one the empty set.
 
@@ -25,7 +25,7 @@ A probability assigns to each event a number between 0 and 1, with $P(\Omega)=1$
 $$P(\bar A)=1-P(A),\qquad P(A\cup B)=P(A)+P(B)-P(A\cap B).$$
 In the second the intersection is subtracted because the outcomes common to the two events have been counted both in $A$ and in $B$.
 
-## [tit] Classical probability and its hypotheses {#classica}
+## Classical probability and its hypotheses {#classica}
 
 Ippolito Gualandi recalls the formula learned at lower secondary school: favourable divided by possible. Annunziata writes it with its condition:
 $$P(A)=\frac{\text{number of favourable outcomes}}{\text{number of possible outcomes}},$$
@@ -35,7 +35,7 @@ To show this, the class throws two dice. The ordered pairs of outcomes are 36, a
 
 Annunziata adds an example of the formula for the union. On the die, let $A$ be the event “even” and $B$ the event “greater than four”, that is $\{5,6\}$. The intersection is $\{6\}$, and $P(A\cup B)=\tfrac36+\tfrac26-\tfrac16=\tfrac23$. Ippolito checks by counting: the union is $\{2,4,5,6\}$, four outcomes out of six.
 
-## [tit] Two stations and the complement {#stazioni}
+## Two stations and the complement {#stazioni}
 
 Leopoldo supplies the data of the tests. When a storm really arrives, the first station gives the alarm in 90% of cases, the second in 80%: the sensors may break down, or the storm may arrive from a badly covered direction. The two stations have separate power supplies and sensors, and their failures can be considered independent.
 
@@ -43,17 +43,17 @@ Two events are called independent when $P(A\cap B)=P(A)\,P(B)$. With this hypoth
 $$1-0.02=0.98.$$
 Oseme remarks that two mediocre stations together do better than one good one. Annunziata recalls that the result depends on independence: if the two stations were powered by the same line, a single failure would switch them both off, and the calculation would be wrong.
 
-## [tit] False alarms {#falsi}
+## False alarms {#falsi}
 
 Oseme has a second worry: sirens that sound without a storm. Leopoldo estimates that, on a calm day, each station gives a false alarm with probability 0.05, because of an isolated gust or a disturbed sensor, and these errors too are independent between the two stations. The siren sounds by mistake if at least one of the two is wrong, and the complement gives
 $$1-0.95\cdot0.95=1-0.9025\approx0.098.$$
 Almost one calm day in ten would have a useless siren. The system that sounds the siren at the first signal protects better from storms and is wrong more often on calm days. Leopoldo proposes the opposite alternative, the siren only when both stations sound: false alarms would fall to $0.05^2=0.0025$, one every four hundred calm days, but a storm would be left without a siren with probability $1-0.72=0.28$. Oseme and Leopoldo choose the rule of the first signal, because a storm without an alarm costs much more than a useless siren, and they decide to explain to the families of the colony and of the village that some alarms will be false.
 
-## [tit] Frequencies and probabilities {#frequenze}
+## Frequencies and probabilities {#frequenze}
 
 Annunziata points out that the numbers in the register are frequencies observed over 120 days, and that the probabilities of the model are an idealisation of them. With another season the register would give slightly different numbers: 29 or 32 days instead of 30. Frequencies estimate probabilities the better the longer the period observed, provided that the conditions stay the same; an unusually stormy season would shift all the estimates.
 
-## [tit] Conditional probability {#condizionata}
+## Conditional probability {#condizionata}
 
 Oseme brings the register of the past season: 120 days of observation. The first station gave the alarm on 30 days, the second on 24, both on 18. Choosing one of the 120 days at random, the probability that both sounded is $18/120=0.15$.
 
@@ -63,11 +63,11 @@ With the frequencies of the register, $P(A\mid B)=0.15/0.20=0.75$. In the opposi
 
 Are the alarms of the register independent? Without information, the first station sounds with probability $30/120=0.25$; knowing that the second sounded, with probability $0.75$. The two probabilities are very different, and indeed $P(A)\,P(B)=0.25\cdot0.20=0.05$, far from $0.15$. The alarms are strongly dependent, and rightly so: they respond to the same storms. Ippolito finds the difference from the previous calculation. The failures of the two stations are independent given a storm; the alarms, considered over all days, depend on the presence of the storm, which makes them sound together.
 
-## [tit] Incompatible and independent {#incompatibili}
+## Incompatible and independent {#incompatibili}
 
 Ippolito confuses two words for a moment, and Annunziata separates them. Two incompatible events exclude each other, like “the storm arrives before noon” and “the storm arrives after noon”, for one and the same storm. Two independent events have nothing to do with each other, in the sense that knowing that one has occurred leaves the probability of the other unchanged. If two incompatible events both have positive probability, they are dependent: knowing that one has occurred makes the other impossible, and the conditional probability falls to zero.
 
-## [tit] A draw without replacement {#urna}
+## A draw without replacement {#urna}
 
 For the annual test of the stations two inspectors are drawn from eight volunteers, five from the colony and three from the village. Oseme wants to know how likely it is that the village will be left without inspectors. One name is drawn, then a second from those left. The probability that the first is from the colony is $5/8$; knowing that it is, seven names are left, four of them from the colony, and the probability that the second is too is $4/7$. Along a path of the tree the probabilities are multiplied:
 $$P(\text{two from the colony})=\frac58\cdot\frac47=\frac{20}{56}=\frac5{14}.$$
@@ -79,19 +79,19 @@ A model of probability starts from the sample space and from the events; the for
 
 ## Check questions {#controllo}
 
-::: esercizio [blocco] The sum 10 [medio]
+::: esercizio The sum 10 [medio]
 With two fair dice, what is the probability that the sum is 10? And that it is at least 10?
 >>> soluzione
 The sum 10 comes from $(4,6)$, $(5,5)$, $(6,4)$: $3/36=1/12$. At least 10: adding the sums 11, two pairs, and 12, one pair, we obtain $6/36=1/6$.
 :::
 
-::: esercizio [blocco] Three stations [medio]
+::: esercizio Three stations [medio]
 If a third independent station were added, which gives the alarm with probability 0.7, what would be the probability that at least one of the three sounds during a storm?
 >>> soluzione
 All stay silent with probability $0.1\cdot0.2\cdot0.3=0.006$; at least one sounds with probability $0.994$.
 :::
 
-::: esercizio [blocco] From the register [medio]
+::: esercizio From the register [medio]
 With the data of the register, what is the probability that neither of the two stations sounded on a day chosen at random?
 >>> soluzione
 At least one sounded on $30+24-18=36$ days. Neither on $120-36=84$ days: probability $84/120=0.7$.

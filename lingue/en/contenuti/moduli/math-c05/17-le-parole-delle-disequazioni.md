@@ -1,13 +1,13 @@
 ---
 id: m17
 titolo: The words of inequalities
-sottotitolo: [sottotitolo] Reasoned glossary of the terms met in the modules of the planet, from the direction of an inequality to the convex region, with the correct use of each and the mistake that most often goes with it
+sottotitolo: Reasoned glossary of the terms met in the modules of the planet, from the direction of an inequality to the convex region, with the correct use of each and the mistake that most often goes with it
 tipo: glossario
 livello: base
 minuti: 25
 luogo: base
 concetti: order and direction of the inequality; transformations that keep or reverse the direction; intervals, intersection and union; linear inequalities; inequalities with a parameter; sign of a product; sign table; simple zeros and double zeros; quadratic inequalities; sign of the quadratic and discriminant; rational inequalities and excluded points; absolute value as distance; absolute-value inequalities; inequalities with radicals; systems of inequalities; geometric constraints; discrete quantities and integer solutions; regions of the plane and linear constraints; notable inequalities
-fonti: [fonti] Matematica di base, course book, chapter “Inequalities”, paragraphs from “Order, transformations and domain” to “Review and connections”; unit “Inequalities” of the guided path
+fonti: Matematica di base, course book, chapter “Inequalities”, paragraphs from “Order, transformations and domain” to “Review and connections”; unit “Inequalities” of the guided path
 ---
 Sveva Chiaramonti has collected these entries for the school of {{colonia}}, starting from the words that Galeazzo Malaspina had noted down between the ice mine, the greenhouses and the weather station. Each entry carries a definition, a short example and, where needed, the mistake most often met in homework.
 
@@ -15,7 +15,7 @@ Sveva Chiaramonti has collected these entries for the school of {{colonia}}, sta
 
 The entries follow the path of someone solving an inequality: first the words of order, then those of the intervals with which the solutions are written, then the tools for studying the sign, then the structures that require special conditions, and finally the systems and regions of the plane. Each group collects six terms.
 
-## [tit] Order {#ordine-retta}
+## Order {#ordine-retta}
 
 **Numerical inequality.** The comparison of two numbers according to their position on the line: $a<b$ means that $a$ lies to the left of $b$. It is true or false, like an equality.
 
@@ -29,7 +29,7 @@ The entries follow the path of someone solving an inequality: first the words of
 
 **Solution set of an inequality.** The set of the values in the domain that make the inequality true. It is checked with one test number inside and one outside, and by substituting every included end point.
 
-## [tit] Intervals {#intervalli}
+## Intervals {#intervalli}
 
 **Closed interval.** The set of the numbers between two end points, both included: $[a;b]$ means $a\le x\le b$. On the line it is drawn with two filled dots.
 
@@ -43,7 +43,7 @@ The entries follow the path of someone solving an inequality: first the words of
 
 **End point.** The number that bounds an interval. Each end point has to be decided separately, included or excluded; in a chain multiplied by a negative number the end points change places and each keeps its own type.
 
-## [tit] The sign {#segno}
+## The sign {#segno}
 
 **Sign table.** A scheme that gives the sign of each factor on the stretches of the line separated by the zeros, and derives from it the sign of the product or of the quotient. It rests on the fact that a linear factor has a constant sign on each stretch.
 
@@ -57,7 +57,7 @@ The entries follow the path of someone solving an inequality: first the words of
 
 **Parabola.** The graph of $y=ax^2+bx+c$, opening upwards if $a>0$. The stretches below the horizontal axis correspond to the negative values of the trinomial, and the vertex to its maximum or minimum.
 
-## [tit] Structures that call for conditions {#strutture}
+## Structures that call for conditions {#strutture}
 
 **Fractional inequality.** An inequality with the unknown in the denominator. We bring everything to one side and study the sign of a single quotient; multiplying by a denominator of unknown sign is a mistake.
 
@@ -71,7 +71,7 @@ The entries follow the path of someone solving an inequality: first the words of
 
 **Parameter.** A number left variable that describes a family of inequalities. The discussion separates the values that make the coefficient of the unknown zero or that make special points coincide.
 
-## [tit] Systems and regions {#regioni}
+## Systems and regions {#regioni}
 
 **System of inequalities.** Several inequalities that must hold together; the solution is the intersection of the single solutions, and may be empty.
 
@@ -87,7 +87,7 @@ The entries follow the path of someone solving an inequality: first the words of
 
 ## To check the entries {#verifica}
 
-::: esercizio [blocco] Strict or not [base]
+::: esercizio Strict or not [base]
 Translate into an inequality “the pressure must be at least 0.7 bar and less than 1.1 bar”, write the interval and state the entries used.
 >>> soluzione
 The condition is $0.7\le p<1.1$, that is the interval $[0.7;1.1)$: “at least” gives a non-strict inequality, “less than” a strict one. The entries used are “Non-strict inequality”, “Strict inequality”, “Intersection” and “End point”.

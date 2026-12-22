@@ -1,13 +1,13 @@
 ---
 id: m17
 titolo: The words of trigonometry
-sottotitolo: [sottotitolo] A reasoned glossary of the terms met in the modules of the planet, from the directed angle to the phase of a sinusoid, with the definition of each term, a short example and the most frequent slip
+sottotitolo: A reasoned glossary of the terms met in the modules of the planet, from the directed angle to the phase of a sinusoid, with the definition of each term, a short example and the most frequent slip
 tipo: glossario
 livello: base
 minuti: 25
 luogo: base
 concetti: directed angles; radians and arc length; unit circle; sine and cosine; tangent; fundamental relation; related angles; notable values; right-angled triangle; inverse trigonometric functions; area of a triangle; law of sines; law of cosines; addition formulas; duplication and bisection; trigonometric equations; selecting solutions in an interval; trigonometric inequalities; sinusoids, amplitude, period and phase
-fonti: [fonti] Matematica di base, course book, chapter “Trigonometria”, paragraphs from “Angoli orientati e radianti” to “Ripasso e collegamenti”; unit “Trigonometry” of the guided path
+fonti: Matematica di base, course book, chapter “Trigonometria”, paragraphs from “Angoli orientati e radianti” to “Ripasso e collegamenti”; unit “Trigonometry” of the guided path
 ---
 Ottavia Lanzoni has written these thirty entries for the school of {{colonia}}, collecting the terms that Nicolò Fabbriani had underlined in the notebooks of the radar, the gorge, the tide and the sextant. For each term the entry gives the definition, an example and, when it is useful, the slip that the class has made most often.
 
@@ -15,7 +15,7 @@ Ottavia Lanzoni has written these thirty entries for the school of {{colonia}}, 
 
 The order goes from angles to periodic functions. The first group concerns the measure of angles, the second the unit circle and the functions defined on it, the third right-angled triangles and the inverse functions. The fourth group collects the theorems about general triangles and the identities, the fifth equations, inequalities and sinusoids. Each group comprises six entries.
 
-## [tit] Angles and measures {#angoli}
+## Angles and measures {#angoli}
 
 **Directed angle.** A rotation with a direction: positive anticlockwise, negative clockwise. Angles that differ by one turn indicate the same direction and remain different rotations.
 
@@ -29,7 +29,7 @@ The order goes from angles to periodic functions. The first group concerns the m
 
 **Small-angle approximation.** For a small angle $x$ in radians, $\sin x\approx x\approx\tan x$, with relative errors of about $x^2/6$ and $x^2/3$. It holds with the angle in radians, and above 10 or 15 degrees it has to be abandoned.
 
-## [tit] The unit circle {#circonferenza}
+## The unit circle {#circonferenza}
 
 **Unit circle.** The circle of radius 1 with centre at the origin, on which a rotation $\theta$ from the positive half of the $x$ axis identifies the point $(\cos\theta;\sin\theta)$. On the graph of the sine the abscissa is the angle, on the circle the abscissa is the cosine.
 
@@ -43,7 +43,7 @@ The order goes from angles to periodic functions. The first group concerns the m
 
 **Related angles.** Angles such as $-\theta$, $\pi-\theta$, $\pi+\theta$ and $\theta+\pi/2$, linked to $\theta$ by symmetries or rotations of the circle. They have sine and cosine equal to those of $\theta$ in absolute value, with signs dictated by the quadrant, or exchanged with each other.
 
-## [tit] Triangles and inverse functions {#triangoli}
+## Triangles and inverse functions {#triangoli}
 
 **Exact values.** The exact values of sine, cosine and tangent for 0, 30, 45, 60 and 90 degrees, obtained from the isosceles right-angled triangle and from half of the equilateral triangle. Using them avoids intermediate rounding.
 
@@ -57,7 +57,7 @@ The order goes from angles to periodic functions. The first group concerns the m
 
 **Triangulation.** The method that obtains the position of an unreachable point from a base of known length and from two angles measured at its ends, with the sine rule. The base has to be chosen so that the triangle has no angles that are too small.
 
-## [tit] Theorems and identities {#teoremi}
+## Theorems and identities {#teoremi}
 
 **Formula for the area.** The area of a triangle is half of the product of two sides times the sine of the included angle, $K=\tfrac12bc\sin A$. Supplementary angles give the same area.
 
@@ -71,7 +71,7 @@ The order goes from angles to periodic functions. The first group concerns the m
 
 **Double-angle and half-angle formulas.** The identities $\sin2x=2\sin x\cos x$ and $\cos2x=1-2\sin^2x=2\cos^2x-1$, and those derived from them for half of an angle, $\cos^2(x/2)=(1+\cos x)/2$. In the half-angle formulas the sign of the root is chosen from the quadrant of $x/2$.
 
-## [tit] Equations and sinusoids {#sinusoidi}
+## Equations and sinusoids {#sinusoidi}
 
 **Trigonometric equation.** An equation in which the unknown appears in the argument of trigonometric functions. It is solved by finding the angles of one turn and adding the periodicity; before dividing by an expression the values that make it vanish are checked.
 
@@ -87,13 +87,13 @@ The order goes from angles to periodic functions. The first group concerns the m
 
 ## To check the entries {#verifica}
 
-::: esercizio [blocco] A related angle [base]
+::: esercizio A related angle [base]
 Work out the sine and cosine of $5\pi/6$ with the related angle in the first quadrant, and check the fundamental identity.
 >>> soluzione
 $5\pi/6=\pi-\pi/6$: the sine stays, the cosine changes sign. $\sin\tfrac{5\pi}6=\tfrac12$, $\cos\tfrac{5\pi}6=-\tfrac{\sqrt3}2$, and $\tfrac14+\tfrac34=1$.
 :::
 
-::: esercizio [blocco] Amplitude and period [base]
+::: esercizio Amplitude and period [base]
 Give the mean level, amplitude and period of $y=4+3\sin(2t)$.
 >>> soluzione
 Mean level 4, amplitude 3, period $2\pi/2=\pi$. The function oscillates between 1 and 7.

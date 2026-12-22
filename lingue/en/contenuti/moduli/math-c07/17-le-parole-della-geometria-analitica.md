@@ -1,13 +1,13 @@
 ---
 id: m17
 titolo: The words of analytic geometry
-sottotitolo: [sottotitolo] A reasoned glossary of the terms met in the modules of the planet, from coordinates to the classification of conics, with the formula for each term and the slip that most often goes with it
+sottotitolo: A reasoned glossary of the terms met in the modules of the planet, from coordinates to the classification of conics, with the formula for each term and the slip that most often goes with it
 tipo: glossario
 livello: base
 minuti: 25
 luogo: base
 concetti: Cartesian coordinates; distance between two points; midpoint; geometric locus; perpendicular bisector of a segment; equation of the line; slope and intercept; parallel and perpendicular lines; line through two points; distance of a point from a line; circle, centre and radius; position of a line relative to a circle; tangent lines; parabola, focus and directrix; ellipse, foci and semi-axes; eccentricity; hyperbola and asymptotes; classification of conics; reduction to canonical form
-fonti: [fonti] Matematica di base, course book, chapter “Geometria analitica”, paragraphs from “Pitagora e distanza cartesiana” to “Ripasso e collegamenti”; unit “Analytic geometry” of the guided path
+fonti: Matematica di base, course book, chapter “Geometria analitica”, paragraphs from “Pitagora e distanza cartesiana” to “Ripasso e collegamenti”; unit “Analytic geometry” of the guided path
 ---
 Ludmilla Ghislieri has prepared these thirty entries for the school of {{colonia}}, starting from the notebook in which Fulvio Gherardesca has noted the words met between the colony’s grid, the village pipeline, the spring and the sites of the steppe. For each term the entry gives the definition, the formula when there is one and, if useful, the most frequent slip in the class’s homework.
 
@@ -15,7 +15,7 @@ Ludmilla Ghislieri has prepared these thirty entries for the school of {{colonia
 
 The order follows the construction of the subject. The first group collects the words of the plane and of distances, the second those of the line, the third those of the circle and of its positions with respect to a line. The last two groups concern the conics defined by foci and their classification. Each group contains six entries.
 
-## [tit] The plane and distances {#piano}
+## The plane and distances {#piano}
 
 **Cartesian coordinates.** The ordered pair $(x,y)$ that identifies a point with respect to two perpendicular axes with the same unit of measurement. The order matters, because $(3,5)$ and $(5,3)$ are different points, and swapping the two coordinates is the most common slip in reading a map.
 
@@ -29,7 +29,7 @@ The order follows the construction of the subject. The first group collects the 
 
 **Perpendicular bisector of a segment.** The locus of the points equidistant from the ends of the segment, that is the line perpendicular to the segment at its midpoint. When the squares of the two distances are equated, the second-degree terms cancel and an equation of the first degree is left.
 
-## [tit] The line {#retta}
+## The line {#retta}
 
 **General equation of the line.** The form $ax+by+c=0$, with $a$ and $b$ never both zero. It describes every line of the plane, including the vertical ones, which are excluded from the explicit form; multiplying all the coefficients by the same number different from zero we obtain an equation of the same line.
 
@@ -43,7 +43,7 @@ The order follows the construction of the subject. The first group collects the 
 
 **Distance of a point from a line.** The length of the perpendicular segment drawn from the point to the line, $|ax_0+by_0+c|/\sqrt{a^2+b^2}$. Both the absolute value in the numerator and the root in the denominator are needed; without the first the distance might turn out negative.
 
-## [tit] The circle {#circonferenza}
+## The circle {#circonferenza}
 
 **Circle.** The locus of the points at distance $r$ from a centre $(x_0,y_0)$, with equation $(x-x_0)^2+(y-y_0)^2=r^2$. Expanded, it takes the form $x^2+y^2+Dx+Ey+F=0$, with equal coefficients for $x^2$ and $y^2$ and without a term in $xy$.
 
@@ -57,7 +57,7 @@ The order follows the construction of the subject. The first group collects the 
 
 **Circle through three points.** The only circle that passes through three points not all on one line; its centre is the intersection of the perpendicular bisectors of two chords. For three points in line the bisectors are parallel and there is no circle.
 
-## [tit] Parabola and ellipse {#parabola-ellisse}
+## Parabola and ellipse {#parabola-ellisse}
 
 **Parabola.** The locus of the points equidistant from a point, the focus, and from a line, the directrix. With its vertex at the origin and its focus at $(0,p)$ it has equation $x^2=4py$; every graph of the type $y=ax^2+bx+c$ is a parabola with a vertical axis.
 
@@ -71,7 +71,7 @@ The order follows the construction of the subject. The first group collects the 
 
 **Eccentricity.** The ratio $e=c/a$ between half the distance between the foci and the semi-major axis. For the ellipse it lies between 0, the value for the circle, and 1 excluded; for the parabola it is 1, for the hyperbola it exceeds 1.
 
-## [tit] Hyperbola and conics {#coniche}
+## Hyperbola and conics {#coniche}
 
 **Hyperbola.** The locus of the points for which the absolute value of the difference of the distances from two foci is constant and equals $2a$. With its foci on the $x$ axis it has equation $x^2/a^2-y^2/b^2=1$, with $b^2=c^2-a^2$, and two branches.
 
@@ -87,13 +87,13 @@ The order follows the construction of the subject. The first group collects the 
 
 ## To check the entries {#verifica}
 
-::: esercizio [blocco] Centre and radius [base]
+::: esercizio Centre and radius [base]
 Use the completion of the square to read the centre and radius of the circle $x^2+y^2-6x+8y=0$.
 >>> soluzione
 $(x-3)^2-9+(y+4)^2-16=0$, that is $(x-3)^2+(y+4)^2=25$: centre $(3,-4)$, radius 5. The origin satisfies the equation, and indeed it is at distance 5 from the centre.
 :::
 
-::: esercizio [blocco] Semi-axes and foci [base]
+::: esercizio Semi-axes and foci [base]
 Classify the conic $x^2/25+y^2/9=1$ and find semi-axes, foci and eccentricity.
 >>> soluzione
 The coefficients of $x^2$ and $y^2$ are positive: it is an ellipse. $a=5$, $b=3$, $c=\sqrt{25-9}=4$; foci $(\pm4,0)$; $e=4/5=0.8$.

@@ -1,13 +1,13 @@
 ---
 id: m08
 titolo: A misleading scale?
-sottotitolo: [sottotitolo] A dialogue at the weather station on the advantages and traps of logarithmic scales
+sottotitolo: A dialogue at the weather station on the advantages and traps of logarithmic scales
 tipo: dialogo
 livello: applica
 minuti: 25
 luogo: sito:stazione
 concetti: logarithmic scales (decibels, magnitudes, pH); semi-logarithmic graphs; definition of logarithm; properties of logarithms
-fonti: [fonti] Matematica di base, course book; Book of the galaxy, chapter “Acids, bases and pH”, section on the pH scale; the characters are invented
+fonti: Matematica di base, course book; Book of the galaxy, chapter “Acids, bases and pH”, section on the pH scale; the characters are invented
 c-db: 10*log10(1000)
 c-m3: 10^(6-3)
 c-e3: 10^(1.5*3)
@@ -50,7 +50,7 @@ In the weather station of the area, during a sandstorm that prevents them from g
 
 **Pavel.** Excellent remark. On a logarithmic axis zero is ruled out, because the logarithm of zero does not exist, and on approaching zero the graph goes down without end. A day with exactly no dust cannot be represented, nor can a negative value. For data that can vanish logarithmic scales should not be used, or else we shift the zero by adding a constant and say so.
 
-## [tit] The verdict {#giudizio}
+## The verdict {#giudizio}
 
 The dialogue contains correct statements, wrong statements and statements that are only partly correct. Here is a possible assessment.
 
@@ -65,13 +65,13 @@ The dialogue shows that logarithmic scales are a powerful tool with one conditio
 
 ## Check questions {#controllo}
 
-::: esercizio [blocco] Two marks higher [base]
+::: esercizio Two marks higher [base]
 On a logarithmic axis with marks 1, 10, 100, 1000, a point lies halfway between the marks 10 and 100. Which value does it represent?
 >>> soluzione
 The value whose logarithm is halfway between 1 and 2, that is $10^{1.5} \approx 31.6$. On a logarithmic axis the midpoint between two values is their geometric mean, $\sqrt{10\cdot 100}$, and the arithmetic mean 55 falls higher up.
 :::
 
-::: esercizio [blocco] The pH of the melted ice [medio]
+::: esercizio The pH of the melted ice [medio]
 A sample of water obtained by melting the ice from underground has pH 4, the water of the tanks pH 7. How many times higher is the concentration of hydrogen ions in the sample?
 >>> soluzione
 Three units of pH correspond to a factor $10^3 = 1000$: the sample has a concentration of hydrogen ions a thousand times higher.

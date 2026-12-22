@@ -1,13 +1,13 @@
 ---
 id: m03
 titolo: The number e and continuous growth
-sottotitolo: [sottotitolo] From compound interest to the pressure of the air above the monolith
+sottotitolo: From compound interest to the pressure of the air above the monolith
 tipo: capitolo
 livello: approfondisci
 minuti: 45
 luogo: raro:inselberg, raro:cratere
 concetti: the number e and continuous growth; natural logarithm; exponential function and its graph; exponential atmosphere and scale height; Beer–Lambert law; half-life
-fonti: [fonti] Matematica di base, course book; J. Bernoulli, Quæstiones nonnullæ de usuris (1690), problem of compound interest posed in 1683; L. Euler, Introductio in analysin infinitorum (1748); Book of the galaxy, chapter “Planetary atmospheres” for the barometric formula
+fonti: Matematica di base, course book; J. Bernoulli, Quæstiones nonnullæ de usuris (1690), problem of compound interest posed in 1683; L. Euler, Introductio in analysin infinitorum (1748); Book of the galaxy, chapter “Planetary atmospheres” for the barometric formula
 c-n2: (1+1/2)^2
 c-n12: (1+1/12)^12
 c-n365: (1+1/365)^365
@@ -35,7 +35,7 @@ c-e365: exp(1)-n365
 c-n1m: (1+1/1000000)^1000000
 c-e1m: exp(1)-n1m
 ---
-## [tit] A question of interest {#interessi}
+## A question of interest {#interessi}
 
 The colony’s supply officer, Amira Selassié, has to decide how to reward the colonists who lend the colony the shares of water and energy they have saved. The regulations provide for an interest of 100% a year, an unrealistic figure chosen on purpose to make the effects evident. Amira asks herself a question that, on Earth, the Swiss mathematician Jacob Bernoulli asked in 1683: what changes if the interest is credited more often?
 
@@ -55,7 +55,7 @@ $$e = \lim_{n\to\infty}\left(1 + \frac1n\right)^n = 2.718281828\ldots$$
 
 The number $e$ is irrational, like $\pi$. Its meaning, in this first reading, is clear: it is the growth factor in one year of a quantity that grows continuously, instant by instant, at a rate of 100% a year.
 
-## [tit] Continuous growth {#continua}
+## Continuous growth {#continua}
 
 The reasoning extends to any rate. A quantity that grows continuously at rate $k$ per unit of time, that is a quantity that in every very short interval $\Delta t$ increases by a fraction $k\,\Delta t$ of itself, after a time $t$ equals
 
@@ -65,13 +65,13 @@ It is still an exponential function, with base $e^k$. The comparison with the fo
 
 Writing exponentials with base $e$ has a practical advantage and a theoretical one. The practical one is that the rate $k$ is read directly in the formula and has an immediate meaning: for short times the quantity grows by about $k$ per unit of time. The theoretical one concerns the slope of the graph.
 
-## [tit] Why e of all numbers: the slope {#pendenza}
+## Why e of all numbers: the slope {#pendenza}
 
 Among all the exponential functions $a^x$, the one with base $e$ has a property that makes it special: at every point the slope of its graph is equal to the value of the function. In particular, at the point $(0; 1)$ the tangent to the graph of $e^x$ has slope exactly 1. For a different base the slope is proportional to the value, but with a factor different from 1: for $2^x$ the factor is $\ln 2 \approx 0.693$, for $10^x$ it is $\ln 10 \approx 2.303$.
 
 This property gives a second definition of exponential growth, perhaps the most important in the sciences: a quantity grows exponentially when its rate of change is proportional to the quantity itself. Algae multiply the faster the more of them there are; a radioactive sample decays the faster the more nuclei it contains; the pressure of the atmosphere decreases with altitude the more quickly the higher it is. In all these cases a relation of the type “variation equal to a constant times the quantity” holds, and the solution is $N_0 e^{kt}$, with $k$ positive for growth and negative for decay.
 
-## [tit] The natural logarithm {#ln}
+## The natural logarithm {#ln}
 
 The logarithm to base $e$ is called the natural logarithm and is written $\ln$. It is the inverse function of $e^x$: $\ln(e^x) = x$ and $e^{\ln x} = x$ for $x > 0$. Its graph is symmetric to that of $e^x$ about the bisector of the first quadrant, passes through $(1; 0)$ and has slope 1 at that point.
 
@@ -81,7 +81,7 @@ $$\ln(1 + r) \approx r \qquad \text{for } r \text{ small}.$$
 
 The table shows the quality of the approximation: $\ln 1.01 \approx {{l1|3}}$ hundredths, almost exactly 1; $\ln 1.1 \approx {{l10|2}}$ hundredths against 10; $\ln 1.3 \approx {{l30|1}}$ hundredths against 30. For rates of a few percentage points the error is negligible; for rates of 30% it no longer is.
 
-## [tit] The air above the monolith {#atmosfera}
+## The air above the monolith {#atmosfera}
 
 The great monolith of the area, an isolated rise of rock that dominates the plain, offers an example of continuous growth in reverse. Going up, the pressure of the air decreases, because there is less air left above to press down. The reasoning, set out in the chapter of the book on atmospheres, is this. Between height $h$ and height $h + \Delta h$ the pressure decreases by the weight of the layer of air per unit of area, $\rho g\,\Delta h$. The density of the air, for an ideal gas, is proportional to the pressure: $\rho = pM/(RT)$, where $M$ is the molar mass of the air and $R$ the gas constant. So
 
@@ -95,7 +95,7 @@ The quantity $H$, with the dimensions of a length, is called the scale height: o
 
 The top of the monolith is about {{h1}} metres above the plain. Up there the pressure is $p_0 e^{-{{h1}}/H} \approx {{p1|0}}$ Pa, against {{pPa|0}} Pa at the bottom: a decrease of {{loss1|1}}%. An explorer climbing a rise {{h2}} m high would find {{p2|0}} Pa. The pressure halves every $H\ln 2 \approx {{hhalf|0}}$ metres of ascent, a halving height analogous to the half-life of a decay.
 
-## [tit] Light in the dust {#polvere}
+## Light in the dust {#polvere}
 
 In the planet’s dust storms the light of the star is attenuated as it crosses the air loaded with particles. Every thin layer of dust absorbs or deflects a fixed fraction of the light that reaches it, and so the intensity decreases at a rate proportional to the intensity itself. Once again the solution is exponential: this is the Beer–Lambert law,
 
@@ -103,7 +103,7 @@ $$I = I_0\, e^{-\tau},$$
 
 where $\tau$, the optical depth, is a pure number that measures how much dust there is along the path of the light. With $\tau = 1$ {{t1|0}}% of the light reaches the ground; with $\tau = 2$ {{t2|0}}%; with $\tau = 3$ just {{t3|0}}%. The law also holds in chemistry, where it is used to measure the concentration of a substance in solution from the light it absorbs, and in the biology of aquatic environments, where it fixes the depth reached by the light useful for photosynthesis.
 
-## [tit] An exponential that dies away: cooling {#raffreddamento}
+## An exponential that dies away: cooling {#raffreddamento}
 
 The model of continuous growth also describes the way in which a hot body comes to the temperature of its surroundings. In the colony’s canteen the air is kept at 20 degrees; a cup of tea made at 80 degrees cools down, and the rate at which it loses heat is proportional to the difference between its temperature and that of the air. This is the law of cooling formulated by Newton at the beginning of the eighteenth century, valid to a good approximation when the difference in temperature is not too large. The difference $D$ between the temperature of the tea and that of the air then follows
 
@@ -113,7 +113,7 @@ where $\tau$, the characteristic time, depends on the shape of the cup, on the m
 
 The same reasoning serves the colony’s engineers for a less everyday problem: if the heating of a living module breaks down during the night, how much time is left before the inside reaches a dangerous temperature? The answer requires the external temperature, which on the planet exceeds {{Tc|0}} degrees on average during the day and falls a great deal at night, and the characteristic time of the module, which is measured by switching off the heating for an hour under controlled conditions and observing how the difference in temperature changes.
 
-## [tit] Calculating e digit by digit {#cifre}
+## Calculating e digit by digit {#cifre}
 
 The limit $(1 + 1/n)^n$ defines $e$, but it is a slow way of calculating it. With $n = 365$ we obtain {{n365|5}}, which differs from the true value by about {{e365|4}}; with a million periods, {{n1m|7}}, the error is still about one unit in the sixth decimal place. For each additional correct digit $n$ has to be multiplied by about ten.
 
@@ -125,11 +125,11 @@ The denominators are the factorials, $k! = 1 \cdot 2 \cdots k$, which grow very 
 
 The series also has a meaning that links up with the rest of the chapter. The function $e^x$ is written in the same way, $1 + x + x^2/2! + x^3/3! + \cdots$, and differentiating each term we obtain the previous one: the series reproduces itself, just as the function $e^x$ coincides with its own slope. For the colonists of {{pianeta}} the series has a practical use. A portable computer with flat batteries leaves only paper and pencil, and for small rates the first two or three terms are enough: $e^{0.05} \approx 1 + 0.05 + 0.00125 = 1.05125$, against the true value of 1.05127.
 
-## [tit] The common thread {#filo}
+## The common thread {#filo}
 
 Compound interest, the growth of algae, the pressure of the air and light in the dust are phenomena very far apart. The number $e$ unites them because they all obey the same rule: the variation is proportional to the quantity present. Once this rule is recognised, the exponential function with base $e$ and the natural logarithm are the tools with which to write and solve the problem. The “Bridge between disciplines” module of this planet collects other examples, from the dating of rocks to the pH of solutions.
 
-::: sintesi [blocco] What to take away
+::: sintesi What to take away
 - $e = \lim (1 + 1/n)^n \approx 2.718$ is the growth factor of continuous growth at a rate of 100%.
 - Continuous growth at rate $k$ is written $N_0 e^{kt}$; it is equivalent to $N_0 q^t$ with $q = e^k$, $k = \ln q$.
 - The function $e^x$ has a slope equal to its own value; a quantity whose variation is proportional to itself grows or decreases exponentially.
@@ -139,19 +139,19 @@ Compound interest, the growth of algae, the pressure of the air and light in the
 
 ## Check questions {#controllo}
 
-::: esercizio [blocco] The continuous rate [medio]
+::: esercizio The continuous rate [medio]
 A population grows continuously at rate $k = 0.05$ a year. By what percentage does it grow in one year? And in how long does it double?
 >>> soluzione
 In one year it is multiplied by $e^{0.05} \approx 1.0513$, that is it grows by 5.13%, a little more than 5%. It doubles when $e^{0.05\,t} = 2$, that is after $t = \ln 2/0.05 \approx 13.9$ years.
 :::
 
-::: esercizio [blocco] The scale height [medio]
+::: esercizio The scale height [medio]
 Why is the scale height of the atmosphere of {{pianeta}} similar to the Earth’s, even though the air is a hundred times thinner?
 >>> soluzione
 The scale height $H = RT/(Mg)$ depends on the temperature, on the molar mass and on gravity, and the surface pressure has no influence. The surface pressure fixes the starting value $p_0$, while the rate at which the pressure decreases with height depends only on $H$.
 :::
 
-::: esercizio [blocco] Two storms [avanzato]
+::: esercizio Two storms [avanzato]
 In one dust storm the optical depth is 2; in a second storm there is twice as much dust. What fraction of the light reaches the ground in the second, and why is it not half of the first?
 >>> soluzione
 With twice the dust the optical depth doubles, $\tau = 4$, and $e^{-4} \approx 1.8\%$ of the light arrives, against {{t2|1}}% in the first storm. The ratio of the two is $e^{-2}$, about 0.14: each layer of dust takes away a fraction of what is left, and the effects multiply instead of adding up.

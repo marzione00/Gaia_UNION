@@ -1,13 +1,13 @@
 ---
 id: m11
 titolo: The focus of reflectors
-sottotitolo: [sottotitolo] A dialogue in the abandoned greenhouses, among lamps that consumed more energy than the harvest was worth, on the shape of their reflectors: the parabola as the locus of the points equidistant from a focus and a directrix, the position of the lamp and the completion of the square that finds vertex and focus
+sottotitolo: A dialogue in the abandoned greenhouses, among lamps that consumed more energy than the harvest was worth, on the shape of their reflectors: the parabola as the locus of the points equidistant from a focus and a directrix, the position of the lamp and the completion of the square that finds vertex and focus
 tipo: dialogo
 livello: approfondisci
 minuti: 30
 luogo: sito:serre-abbandonate
 concetti: parabola, focus and directrix; reduction to canonical form; geometric locus; distance between two points; distance of a point from a line
-fonti: [fonti] Matematica di base, course book, chapter “Geometria analitica”, paragraphs “Parabola: equidistanza da punto e retta” and “Riduzione delle coniche alla forma canonica”; the dialogue is invented
+fonti: Matematica di base, course book, chapter “Geometria analitica”, paragraphs “Parabola: equidistanza da punto e retta” and “Riduzione delle coniche alla forma canonica”; the dialogue is invented
 c-fl: flux
 ---
 ## The scene {#scena}
@@ -86,19 +86,19 @@ The parabola is the locus of the points equidistant from a focus and from a dire
 
 ## Check questions {#controllo}
 
-::: esercizio [blocco] A deeper reflector [avanzato]
+::: esercizio A deeper reflector [avanzato]
 A parabolic reflector is 40 cm wide and 20 cm deep. At what height above the vertex is the focus? Is it above or below the rim?
 >>> soluzione
 With $p=L^2/(16h)=1600/320=5$ cm, the focus is 5 cm above the vertex, below the rim, which is at 20 cm. The deeper the reflector, the further inside the shell the focus lies.
 :::
 
-::: esercizio [blocco] Vertex and focus [avanzato]
+::: esercizio Vertex and focus [avanzato]
 Find the vertex, focus and directrix of the parabola $y=x^2-6x+11$.
 >>> soluzione
 Completing the square: $y=(x-3)^2+2$, with vertex $(3,2)$. With $a=1$, $p=1/4$: the focus is $(3;2.25)$ and the directrix $y=1.75$.
 :::
 
-::: esercizio [blocco] The definition [avanzato]
+::: esercizio The definition [avanzato]
 Check that the point $(20,10)$ is equidistant from the focus $(0,10)$ and from the directrix $y=-10$ of the parabola $x^2=40y$.
 >>> soluzione
 The distance from the focus is $\sqrt{400+0}=20$. The distance from the directrix is $|10-(-10)|=20$. The two distances are equal, as the definition requires.

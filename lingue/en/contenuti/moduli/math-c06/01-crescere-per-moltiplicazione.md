@@ -1,13 +1,13 @@
 ---
 id: m01
 titolo: Growing by multiplication
-sottotitolo: [sottotitolo] Powers, exponents of every kind and the exponential function, starting from a tank of algae
+sottotitolo: Powers, exponents of every kind and the exponential function, starting from a tank of algae
 tipo: capitolo
 livello: base
 minuti: 40
 luogo: sito:serre
 concetti: powers with integer, negative and fractional exponents; properties of powers; additive growth and multiplicative growth; growth factor and percentage rate; exponential function and its graph; doubling time
-fonti: [fonti] Matematica di base, course book (chapter on powers and exponentials); unit “Exponentials and logarithms” of the guided path
+fonti: Matematica di base, course book (chapter on powers and exponentials); unit “Exponentials and logarithms” of the guided path
 c-m0: 40
 c-q: 1.3
 c-d: 50
@@ -27,7 +27,7 @@ c-m1: m0*q
 c-m2: m0*q^2
 c-mneg: m0/q^2
 ---
-## [tit] Two tanks in the greenhouse {#vasche}
+## Two tanks in the greenhouse {#vasche}
 
 In the main greenhouse of the colony {{colonia}}, under the transparent dome, the agronomist Lina Ostrova grows green algae in tanks of heated water. The algae serve to produce oxygen and food, and their growth has to be predicted with care: too slow and it leaves the colony without supplies, too fast and it exhausts the nutrients. Lina has prepared for the students of the school a comparison between two tanks.
 
@@ -43,7 +43,7 @@ In the first tank, every day, a technician adds {{d}} grams of algae taken from 
 
 At the beginning the first tank grows faster: fifty grams a day are a lot compared with 30% of forty grams. After a week the first tank is still ahead, but the gap is shrinking. On the tenth day the second tank has overtaken the first, and from that moment the difference increases every day. The comparison illustrates the difference between two ways of growing. In additive, or linear, growth the same quantity is added each time. In multiplicative, or exponential, growth we multiply each time by the same factor, and the quantity added grows together with the quantity present. This chapter builds the tools for describing the second.
 
-## [tit] Powers {#potenze}
+## Powers {#potenze}
 
 Multiplying a number $a$ by itself $n$ times is written $a^n$, and read “$a$ to the power $n$”. The number $a$ is called the base, the number $n$ the exponent. The mass of the second tank after $n$ days is therefore
 
@@ -51,14 +51,14 @@ $$m(n) = m_0 \cdot q^n = {{m0}} \cdot {{q|1}}^n \text{ grams}.$$
 
 From the definition come the properties of powers, which it is better to derive than to memorise. Multiplying $a^m$ by $a^n$ means lining up $m$ factors equal to $a$ and then another $n$: in all $m + n$ factors. Raising $a^m$ to the power $n$ means repeating $n$ times a group of $m$ factors: in all $m \cdot n$ factors. Multiplying $a^n$ by $b^n$ means forming $n$ pairs $a \cdot b$.
 
-::: legge [blocco] Properties of powers
+::: legge Properties of powers
 For $a, b > 0$ and for any exponents:
 $$a^m \cdot a^n = a^{m+n}, \qquad \frac{a^m}{a^n} = a^{m-n}, \qquad (a^m)^n = a^{mn}, \qquad (ab)^n = a^n b^n .$$
 :::
 
 The properties have a concrete meaning in the tank. Three days of growth followed by another two are equivalent to five days: ${{q|1}}^3 \cdot {{q|1}}^2 = {{q|1}}^5$. A growth by a factor ${{q|1}}^5$ repeated twice is equivalent to ten days: $({{q|1}}^5)^2 = {{q|1}}^{10}$. The rules of powers are the bookkeeping of multiplicative factors.
 
-## [tit] Zero exponent and negative exponents {#negativi}
+## Zero exponent and negative exponents {#negativi}
 
 The definition as a repeated product makes sense only for positive integer exponents. It is useful to extend it, however, and there is a natural way of doing so: we ask that the properties of powers should go on holding. From the quotient rule, $a^n/a^n = a^{n-n} = a^0$; but a number divided by itself makes 1. So, for every positive base,
 
@@ -70,7 +70,7 @@ $$a^{-n} = \frac{1}{a^n} .$$
 
 A negative exponent indicates a time in the past. Two days before the beginning of the experiment the mass of the second tank was $m_0 \cdot {{q|1}}^{-2} = {{mneg|1}}$ grams: to go back two days we divide twice by the growth factor. The formula $m(n) = m_0 q^n$ therefore works for all days, past and future.
 
-## [tit] Fractional exponents {#frazionari}
+## Fractional exponents {#frazionari}
 
 What happens in half a day? If in one day the mass is multiplied by ${{q|1}}$, in half a day it is multiplied by a factor $f$ such that two half days give one day: $f \cdot f = {{q|1}}$. The factor we are looking for is the square root of ${{q|1}}$, that is ${{half|4}}$: in twelve hours the mass grows by {{halfp|1}}%, a little less than half of 30%. The property $(a^m)^n = a^{mn}$, applied with $m = 1/2$ and $n = 2$, says that $(a^{1/2})^2 = a^1$, and so suggests the definition
 
@@ -78,7 +78,7 @@ $$a^{1/n} = \sqrt[n]{a}, \qquad a^{m/n} = \left(\sqrt[n]{a}\right)^m .$$
 
 A fractional exponent describes growth over a fraction of the period. With this definition $a^x$ makes sense for every rational exponent $x$. For irrational exponents, such as $\sqrt2$ or $\pi$, $a^x$ is defined as the limit of the values $a^{r}$ with $r$ rational and closer and closer to $x$: for example $2^{\sqrt2}$ is the value approached by $2^{1.4}$, $2^{1.41}$, $2^{1.414}$ and so on. The result is that for every positive base $a$ the power $a^x$ is defined for every real number $x$, and the properties of powers go on holding.
 
-::: errore [blocco] The negative base
+::: errore The negative base
 Powers with a real exponent are defined only for positive bases. With a negative base, $(-8)^{1/3} = -2$ makes sense, but $(-8)^{1/2}$ is not a real number, and $(-8)^{2/6}$ would give a result different from $(-8)^{1/3}$ if the square were worked out first. To avoid these ambiguities the exponential function uses only positive bases.
 :::
 
@@ -94,7 +94,7 @@ Once we fix a base $a > 0$, different from 1, the function that assigns to every
 
 The last property is the key to recognising an exponential phenomenon in data. In linear growth, equal intervals of time correspond to equal differences. In exponential growth, equal intervals of time correspond to equal ratios. In the table of the tanks, the first column grows by {{d}} grams every day; in the second the ratio between two successive days is always {{q|1}}.
 
-## [tit] Growth factor and percentage rate {#tasso}
+## Growth factor and percentage rate {#tasso}
 
 A percentage variation translates into a factor. Growing by 30% means going from $m$ to $m + 0.30\,m = 1.30\,m$: the factor is $q = 1 + r$, with $r$ the rate written as a decimal number. Decreasing by 10% means multiplying by $0.90$. A decrease is therefore described by an exponential function with a base less than 1, and the same mathematics describes growth and decay.
 
@@ -102,7 +102,7 @@ Reasoning with factors avoids a frequent mistake. An increase of 10% followed by
 
 Another consequence concerns intervals of time. If a quantity grows by 30% a day, in two days it grows by a factor ${{q|1}}^2 = 1.69$, that is by 69%, more than the 60% that the sum of the rates would give. In ten days it grows by a factor ${{q|1}}^{10}$, about 13.8, that is by 1279%. The compound rate over many periods always exceeds the sum of the rates, and the difference grows with the number of periods.
 
-## [tit] The doubling time {#raddoppio}
+## The doubling time {#raddoppio}
 
 For exponential growth there is an interval of time, always the same, after which the quantity doubles. It is called the doubling time. That it is constant follows from the characteristic property: if $q^{t_2} = 2$, then from whatever instant we start, after a time $t_2$ the quantity is multiplied by 2. For the second tank the doubling time can already be estimated from the table: between day 0 and day 3 the mass goes from {{m0}} to about {{m3|0}} grams, a little more than double. The exact value, which the second field chapter teaches how to calculate with logarithms, is about {{t2|2}} days.
 
@@ -110,7 +110,7 @@ The doubling time makes it possible to do sums in your head. Ten doublings multi
 
 By the same reasoning we define, for a quantity that decreases, the halving time: the interval after which the quantity is reduced to half. For a radioactive substance it is called the half-life, and it is a characteristic of the isotope, independent of how much substance there is and of how much time has already passed.
 
-## [tit] Exponential against power {#potenza}
+## Exponential against power {#potenza}
 
 The functions $x^2$ and $2^x$ look alike on the page and are very different in behaviour. In the first the base varies and the exponent is fixed; in the second the base is fixed and the exponent varies. A table shows what happens. For $x = 2$ and for $x = 4$ the two functions have the same value, 4 and 16. For $x = 3$ the square wins, 9 against 8. From $x = 5$ onwards the exponential takes the lead and stays ahead for ever. For $x = 10$ we compare 1024 and 100, for $x = 20$ about a million and 400.
 
@@ -118,7 +118,7 @@ The result holds in general. Any exponential with a base greater than 1 ends up 
 
 In the greenhouse the difference has practical consequences. Imagine widening a square tank, one metre long and one metre wide, by one metre of side every day: after $t$ days its area is $(1 + t)^2$ square metres, a growth like the square of time. The algae of the second tank, which start from {{m0}} grams and grow by 30% a day, need one square metre for every three hundred grams or so. At the beginning the tank is enormously larger than necessary; after about 35 days the algae no longer fit, even though the tank has reached over one thousand three hundred square metres. Every project that has to contain exponential growth with means that grow like a power has an expiry date, and it is useful to work it out in advance.
 
-::: sintesi [blocco] What to take away
+::: sintesi What to take away
 - In additive growth the same quantity is always added; in exponential growth we always multiply by the same factor.
 - The properties of powers count the factors: $a^m a^n = a^{m+n}$, $(a^m)^n = a^{mn}$; from them follow $a^0 = 1$, $a^{-n} = 1/a^n$, $a^{1/n} = \sqrt[n]{a}$.
 - The exponential function $a^x$, with $a > 0$, is positive, passes through $(0; 1)$ and at equal steps multiplies by equal factors.
@@ -135,19 +135,19 @@ The functions $x^2$ and $2^x$ coincide for $x=2$ and for $x=4$. Between the two 
 
 ## Check questions {#controllo}
 
-::: esercizio [blocco] The day before [base]
+::: esercizio The day before [base]
 How many grams of algae were there in the second tank the day before the experiment began?
 >>> soluzione
 $m(-1) = m_0 \cdot q^{-1} = {{m0}}/{{q|1}} \approx 30.8$ grams. A frequent mistake is to take 30% off 40 grams, obtaining 28: but the 30% has to be worked out on the mass of the day before, which is the unknown. Dividing by the factor is the correct way to go back.
 :::
 
-::: esercizio [blocco] Half a day and a day and a half [medio]
+::: esercizio Half a day and a day and a half [medio]
 By what factor does the mass of the second tank grow in a day and a half? Write it as a power of {{q|1}} and work it out.
 >>> soluzione
 A day and a half corresponds to the exponent $3/2$: the factor is ${{q|1}}^{3/2} = {{q|1}} \cdot \sqrt{{{q|1}}} \approx 1.48$. The mass therefore grows by about 48%, more than the 45% we would obtain by adding the 30% of one day and the 15% of half a day: the factors multiply, and the growth of each period also applies to that of the previous periods.
 :::
 
-::: esercizio [blocco] Recognising growth [base]
+::: esercizio Recognising growth [base]
 A quantity equals 5, 7.5, 11.25, 16.875 in four measurements made at intervals of one hour. Is the growth linear or exponential? With which factor or with which increment?
 >>> soluzione
 The differences are 2.5, 3.75, 5.625: they are not constant, so the growth is not linear. The ratios are all 1.5: the growth is exponential with a factor of 1.5 per hour, that is with a rate of 50% per hour.

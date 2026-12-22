@@ -1,13 +1,13 @@
 ---
 id: m11
 titolo: The columns of the Tenne outpost
-sottotitolo: [sottotitolo] At the outpost that studies the ancient basalt flows, a dialogue on the columns with polygonal cross-sections: the interior angle of a regular polygon, the only three regular polygons that cover the plane, the area with the apothem, the hexagon that for equal area has the smallest perimeter, and the real columns, which have from four to eight sides
+sottotitolo: At the outpost that studies the ancient basalt flows, a dialogue on the columns with polygonal cross-sections: the interior angle of a regular polygon, the only three regular polygons that cover the plane, the area with the apothem, the hexagon that for equal area has the smallest perimeter, and the real columns, which have from four to eight sides
 tipo: dialogo
 livello: approfondisci
 minuti: 35
 luogo: sito:avamposto
 concetti: areas of polygons; sum of the angles of a triangle; classification of triangles; circumference and circle; sufficient data and auxiliary constructions
-fonti: [fonti] Matematica di base, course book, chapter “Geometria elementare”, paragraphs “Triangoli: esistenza e classificazione” and “Aree: ricondurre a forme conosciute”; Thomas C. Hales, The honeycomb conjecture, Discrete and Computational Geometry, volume 25, 2001; the count of the columns is invented and the dialogue is invented
+fonti: Matematica di base, course book, chapter “Geometria elementare”, paragraphs “Triangoli: esistenza e classificazione” and “Aree: ricondurre a forme conosciute”; Thomas C. Hales, The honeycomb conjecture, Discrete and Computational Geometry, volume 25, 2001; the count of the columns is invented and the dialogue is invented
 ---
 ## The scene {#scena}
 
@@ -65,7 +65,7 @@ The Excubitorium Tenne stands 1.9 km from the base of {{colonia}}, on the margin
 
 **Ottorino.** I shall count the metres of joint and the cuts, and decide on the numbers.
 
-## [tit] The tile count {#conto}
+## The tile count {#conto}
 
 Back at the colony, Ottorino does the count for the floor of the school, a rectangle of 6 m by 8 m, that is 48 m². With regular hexagons with sides of 20 cm, each tile has an area of $\tfrac{3\sqrt3}{2}\cdot0.2^2\approx0.104$ m², and about 462 are needed, plus those to be cut along the edges. Each tile has a perimeter of 1.2 m, and each joint is shared by two tiles: the inner joints measure in all about $462\cdot0.6\approx277$ m. With square tiles of the same area, with sides of about 32.2 cm, the joints would measure about 298 m, seven per cent more; with 40 cm squares, which fit a whole number of times into both the 6 m and the 8 m, the cuts along the walls would disappear altogether. Ottorino notes both numbers and refers the choice to the school council.
 
@@ -75,25 +75,25 @@ The interior angle of a regular polygon with $n$ sides is $(n-2)\cdot180°/n$, o
 
 ## Check questions {#controllo}
 
-::: esercizio [blocco] The angle of the octagon [avanzato]
+::: esercizio The angle of the octagon [avanzato]
 Work out the interior angle of a regular octagon. Can regular octagons and squares cover the plane together?
 >>> soluzione
 $(8-2)\cdot180°/8=135°$. Around a vertex two octagons and one square give $135°+135°+90°=360°$: the combination covers the plane, as in many floors.
 :::
 
-::: esercizio [blocco] A hexagon of given area [avanzato]
+::: esercizio A hexagon of given area [avanzato]
 A regular hexagonal column has a cross-section of 0.50 m². How long are its side and its perimeter?
 >>> soluzione
 $\tfrac{3\sqrt3}2l^2=0.50$ gives $l^2\approx0.192$ and $l\approx0.44$ m; perimeter about 2.63 m.
 :::
 
-::: esercizio [blocco] Radius and apothem [avanzato]
+::: esercizio Radius and apothem [avanzato]
 In a regular hexagon inscribed in a circle of radius $R$, how long are the side and the apothem? Check with the formulas $l=2R\sin(\pi/n)$ and $a=R\cos(\pi/n)$.
 >>> soluzione
 The six triangles are equilateral, so $l=R$ and $a=R\sqrt3/2$. With $n=6$: $2R\sin30°=R$ and $R\cos30°=R\sqrt3/2$.
 :::
 
-::: esercizio [blocco] Triangular tiles [avanzato]
+::: esercizio Triangular tiles [avanzato]
 How many equilateral triangular tiles with sides of 20 cm are needed for a floor of 48 m², neglecting the cuts? How many metres of joint do they require, counting each shared side only once?
 >>> soluzione
 Area of a tile $\tfrac{\sqrt3}4\cdot0.04\approx0.0173$ m²: about 2770 tiles. Each tile has a perimeter of 0.6 m, and the joints measure about $2770\cdot0.3\approx831$ m, three times those of the hexagons with sides of 20 cm, which however are six times as large.

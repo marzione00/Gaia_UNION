@@ -1,17 +1,17 @@
 ---
 id: m01
 titolo: The tank of the central hall
-sottotitolo: [sottotitolo] A field chapter in the symbiotic colony, where the level of a tank and the volume of the water become the input and output of a function, to learn domain, codomain and image, the natural domain of a formula, the graph with the vertical line test, zeros, sign and the intersections between two graphs
+sottotitolo: A field chapter in the symbiotic colony, where the level of a tank and the volume of the water become the input and output of a function, to learn domain, codomain and image, the natural domain of a formula, the graph with the vertical line test, zeros, sign and the intersections between two graphs
 tipo: capitolo
 livello: base
 minuti: 45
 luogo: colonia
 concetti: function, domain and codomain; image; natural domain; graph of a function; zeros and sign; intersections of graphs
-fonti: [fonti] Matematica di base, course book, chapter “Funzioni”, paragraphs “Dominio, codominio e immagine” and “Leggere un grafico”, with the sub-paragraph “Collegare tabella, formula e curva”; unit “Functions” of the guided path
+fonti: Matematica di base, course book, chapter “Funzioni”, paragraphs “Dominio, codominio e immagine” and “Leggere un grafico”, with the sub-paragraph “Collegare tabella, formula e curva”; unit “Functions” of the guided path
 c-k: 3.14159265*9
 c-vmax: 3.14159265*9*4
 ---
-## [tit] A table on the door {#tabella}
+## A table on the door {#tabella}
 
 Under the central hall of {{colonia}} there is a cylindrical water tank, 4 metres high and with a radius of 3 metres. On the door of the pump room Ginevra Salimbeni, the engineer who looks after the colony’s systems, has hung a table: for each water level, read on a graduated staff, it gives the volume contained.
 
@@ -25,7 +25,7 @@ $$V(h)=\pi\cdot3^2\cdot h\approx{{k|2}}\,h\ \text{m}^3.$$
 
 With a level of 2.5 metres the tank contains about 70.7 cubic metres; with 3.8 metres about 107.4. The formula answers for every level, the table only for five.
 
-## [tit] What a function is {#definizione}
+## What a function is {#definizione}
 
 Benedetta writes the definition on the board. A function $f\colon A\to B$ associates with each element of the set $A$, called the domain, exactly one element of the set $B$, called the codomain. The elements of the domain are the inputs, those that the function gives back the outputs. The decisive word is “exactly”: to each input there corresponds one and only one output.
 
@@ -37,7 +37,7 @@ Tobia proposes an example with a finite set. With each living pod of the colony 
 
 Benedetta adds a numerical example. The function $f\colon\mathbb R\to\mathbb R$ with $f(x)=x^2$ has domain and codomain equal to $\mathbb R$, and image $[0;+\infty)$: squares are always greater than or equal to zero, and every number $y\ge0$ is obtained as the square of $\sqrt y$. The inputs 3 and $-3$ have the same output, 9, and this too is compatible with the definition.
 
-## [tit] The formula and the domain {#dominio}
+## The formula and the domain {#dominio}
 
 A formula on its own describes a function only when we know to which inputs to apply it. The same expression $\pi\cdot9\cdot h$ can be calculated for every real number, even for $h=-2$ or for $h=7$, but those values have lost their physical meaning: the level cannot be negative or exceed the rim. The domain of the problem, $[0;4]$, is narrower than the domain of the formula.
 
@@ -49,7 +49,7 @@ The root requires $6-x\ge0$, that is $x\le6$; the fraction requires $x\neq-1$. T
 
 If the same formula described a physical quantity as a function of time, measured in hours from an initial instant, the negative values of $x$ would lose their meaning, and the domain of the problem would become $[0;6]$. Benedetta insists on this order of work: first the conditions of algebra, then those of the problem, and only at the end the calculations. A value calculated outside the domain may look correct and describe an impossible situation.
 
-## [tit] The graph and the vertical line test {#grafico}
+## The graph and the vertical line test {#grafico}
 
 The graph of a function is the set of the pairs $(x;f(x))$, drawn as points of the plane. For the tank it is a segment: it starts from the origin, rises with gradient ${{k|2}}$ and stops at the point $(4;{{vmax|1}})$. The segment is closed at both ends, because the levels 0 and 4 belong to the domain.
 
@@ -57,7 +57,7 @@ A simple test follows from the definition. Every vertical line meets the graph o
 
 A horizontal line, on the contrary, may meet the graph several times. The meeting points are the inputs that produce the same output: the line $y=9$ meets the parabola $y=x^2$ at $x=-3$ and at $x=3$.
 
-## [tit] Zeros, sign and intersections {#zeri}
+## Zeros, sign and intersections {#zeri}
 
 Ginevra shows the register of the energy balance of a bioreactor: the difference between the energy produced and that consumed by the pumps, in kilowatts, as a function of the internal temperature $x$ expressed in degrees above a reference value. In the working range the balance follows the formula
 $$b(x)=-x^2+2x+8=-(x-4)(x+2).$$
@@ -68,13 +68,13 @@ Completing the square we obtain $b(x)=9-(x-1)^2$. The square is always greater t
 
 The intersections between two graphs solve the equation $f(x)=g(x)$ on the common domain. Two smaller tanks of the colony work as a pair: during the night the first fills up, and its level grows according to $h_1(t)=1+0.25\,t$ metres, while the second empties according to $h_2(t)=3-0.15\,t$, with $t$ in hours between 0 and 10. The levels are equal when $1+0.25\,t=3-0.15\,t$, that is $0.4\,t=2$ and $t=5$: after five hours both tanks read 2.25 metres. On the graph the two segments cross at the point $(5;2.25)$, and before that point the second tank is the fuller.
 
-## [tit] The level during a day {#giornata}
+## The level during a day {#giornata}
 
 Ginevra also shows the graph that the tank’s sensor traces every day: the level as a function of the time on the colony’s clock, from 0 to 15. The graph starts from 3.6 metres, falls during the hours of consumption to a minimum of 1.8 metres around hour 9, and rises again when the night pumps bring the water back, up to 3.5 metres at the end of the day.
 
 Tobia reads the graph with the words of the lesson. The domain is the interval of the hours, $[0;15]$; the image is the interval of the levels reached, $[1.8;3.6]$. The function has no zeros, because the tank never empties. The alarm level, 2 metres, is a horizontal line: the graph crosses it twice, around hour 7.5 on the way down and around hour 11 on the way up, and between those two instants the level stays below the alarm. Ginevra confirms that in those hours the system reduces the water for the greenhouses. The answers read on the graph are approximate, but they are enough to organise the day’s work.
 
-## [tit] Table, formula and curve {#tre}
+## Table, formula and curve {#tre}
 
 Benedetta sums up the three descriptions of a function. The table lists some pairs, and is useful for reading values and for checking calculations. The formula describes all the inputs of the domain, often infinitely many, and makes it possible to prove properties: the maximum balance of 9 kilowatts follows from the square, and holds for every temperature. The graph brings the information together in an overall view, but a drawing on a limited window suggests properties without proving them: a stretch that seems to reach a point may represent an excluded value, and a curve that seems always to grow may change its behaviour outside the window.
 
@@ -86,19 +86,19 @@ A function associates with each input of the domain a single output in the codom
 
 ## Check questions {#controllo}
 
-::: esercizio [blocco] Domain, image, values [base]
+::: esercizio Domain, image, values [base]
 For the tank, which level corresponds to a volume of 50 cubic metres? Is there a level that gives 120 cubic metres?
 >>> soluzione
 From ${{k|2}}\,h=50$ we obtain $h\approx1.77$ metres. A volume of 120 cubic metres exceeds the capacity, about {{vmax|1}} cubic metres: the value lies in the codomain but outside the image.
 :::
 
-::: esercizio [blocco] A natural domain [base]
+::: esercizio A natural domain [base]
 Find the natural domain of $f(x)=\sqrt{x+3}-\dfrac2{x-5}$.
 >>> soluzione
 The root requires $x\ge-3$, the fraction $x\neq5$: the domain is $[-3;5)\cup(5;+\infty)$.
 :::
 
-::: esercizio [blocco] Zeros and sign [base]
+::: esercizio Zeros and sign [base]
 Find the zeros, the sign and the minimum value of $f(x)=x^2-6x+5$.
 >>> soluzione
 $f(x)=(x-1)(x-5)$: zeros 1 and 5, negative between the zeros and positive outside. Completing the square, $f(x)=(x-3)^2-4$: the minimum is $-4$, reached at $x=3$.

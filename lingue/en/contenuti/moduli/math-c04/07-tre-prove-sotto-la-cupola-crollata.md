@@ -1,16 +1,16 @@
 ---
 id: m07
 titolo: Three proofs under the collapsed dome
-sottotitolo: [sottotitolo] Among the ruins of the first expedition’s observatory, the calibration of a micrometer introduces three proofs: Cramer’s rule with the full discussion of the cases, the limit on the number of roots of a polynomial and the reason why squaring adds solutions without ever removing any
+sottotitolo: Among the ruins of the first expedition’s observatory, the calibration of a micrometer introduces three proofs: Cramer’s rule with the full discussion of the cases, the limit on the number of roots of a polynomial and the reason why squaring adds solutions without ever removing any
 tipo: dimostrazione
 livello: approfondisci
 minuti: 45
 luogo: sito:osservatorio
 concetti: Cramer's method; linear systems and position of the lines; equations of higher degree and substitution; radical equations and checking; equivalent transformations
-fonti: [fonti] Matematica di base, course book, chapter “Equations and systems”, paragraphs “Proportions and systems”, “Higher degree: reducing the structure” and “Candidates and actual solutions”
+fonti: Matematica di base, course book, chapter “Equations and systems”, paragraphs “Proportions and systems”, “Higher degree: reducing the structure” and “Candidates and actual solutions”
 c-yr: year
 ---
-## [tit] The calibration of the micrometer {#micrometro}
+## The calibration of the micrometer {#micrometro}
 
 The Observatorium Sedu was built by the first expedition and left behind when {{colonia}} had one of its own. From here the planet’s year was measured, about {{yr|0}} Earth days, and its distance from the star, 0.93 astronomical units, two numbers that Kepler’s third law links together. The dome has collapsed and the telescope has been taken to the colony; the stone base remains, with a slate board set into the wall, where the astronomers wrote down their sums.
 
@@ -18,7 +18,7 @@ Ortensia Balestrieri brings her class here, and writes on the board a problem th
 $$\begin{cases}120k+c=31\\200k+c=51\end{cases}$$
 is solved by subtracting the first equation from the second: $80k=20$, so $k=0.25$ and $c=1$. Livia Righini asks whether one can know in advance, for any system, if the solution exists and is unique. Ortensia answers with the first proof.
 
-## [tit] First proof: Cramer’s rule {#cramer}
+## First proof: Cramer’s rule {#cramer}
 
 **Statement.** Consider the system $a_1x+b_1y=c_1$, $a_2x+b_2y=c_2$, and set $D=a_1b_2-a_2b_1$, $D_x=c_1b_2-c_2b_1$, $D_y=a_1c_2-a_2c_1$. If $D\neq0$ the system has the single solution $x=D_x/D$, $y=D_y/D$.
 
@@ -36,7 +36,7 @@ Ortensia stresses the structure of the proof, which recurs throughout mathematic
 
 For the micrometer, $D=120-200=-80$, different from zero: the calibration was determined by two pairs of stars. If the astronomers had used two pairs read with the same number of divisions, the determinant would have been zero, and two measurements would have been too few to separate $k$ from $c$.
 
-## [tit] Second proof: at most $n$ roots {#radici}
+## Second proof: at most $n$ roots {#radici}
 
 **Statement.** A polynomial of degree $n\ge1$ has at most $n$ distinct real zeros.
 
@@ -48,11 +48,11 @@ where $Q_k$ has degree $n-k$. A degree cannot be negative, so $k\le n$.
 
 The consequence is a valuable check. An equation of the third degree has at most three solutions, and anyone who finds four has made a mistake in the calculation. The statement says “at most”: a polynomial may have fewer real zeros than its degree, like $x^2+1$, which has none.
 
-## [tit] A consequence: the identity principle {#identita}
+## A consequence: the identity principle {#identita}
 
 The second proof has a useful corollary. If two polynomials of degree at most $n$ take the same value at $n+1$ distinct points, then they are identical. Indeed their difference is a polynomial of degree at most $n$ with $n+1$ zeros, and the only polynomial with this property is the zero polynomial. The principle makes it possible to verify a polynomial identity with a few numerical checks: to check that two expressions of the second degree coincide, it is enough that they give the same value at three points. Ortensia shows it with $(x+1)^2$ and $x^2+2x+1$, which equal 1, 4 and 9 at 0, 1 and 2.
 
-## [tit] Third proof: squaring adds and never removes {#quadrato}
+## Third proof: squaring adds and never removes {#quadrato}
 
 **Statement.** Let $A$ and $B$ be two expressions in the same unknown. Every solution of $A=B$ is a solution of $A^2=B^2$; the solutions of $A^2=B^2$ are exactly those of $A=B$ together with those of $A=-B$.
 
@@ -68,19 +68,19 @@ The three proofs share one lesson: a calculation that produces candidates has to
 
 ## Check questions {#controllo}
 
-::: esercizio [blocco] A degenerate system [avanzato]
+::: esercizio A degenerate system [avanzato]
 Work out $D$, $D_x$ and $D_y$ for the system $2x+4y=6$, $3x+6y=9$, and decide whether it is impossible or indeterminate.
 >>> soluzione
 $D=2\cdot6-3\cdot4=0$, $D_x=6\cdot6-9\cdot4=0$, $D_y=2\cdot9-3\cdot6=0$. The three determinants are zero and each equation has at least one coefficient different from zero. The second is the first multiplied by 1.5, and the system is indeterminate, with infinitely many solutions of the type $x=3-2y$.
 :::
 
-::: esercizio [blocco] Four roots? [avanzato]
+::: esercizio Four roots? [avanzato]
 A classmate claims that $x^3-7x+6=0$ has the solutions $1$, $2$, $-3$ and $3$. Without solving the equation, what can you say? Then check by substitution which value is wrong.
 >>> soluzione
 A polynomial of the third degree has at most three distinct zeros, so at least one of the four values is wrong. Substituting: $1-7+6=0$, $8-14+6=0$, $-27+21+6=0$, while $27-21+6=12$. The value 3 is wrong; the solutions are 1, 2 and $-3$.
 :::
 
-::: esercizio [blocco] The twin [avanzato]
+::: esercizio The twin [avanzato]
 Squaring $\sqrt{2x+3}=x$ we find 3 and $-1$. Write the twin equation $A=-B$ and show which of the two values solves it.
 >>> soluzione
 The twin is $\sqrt{2x+3}=-x$. For $x=-1$ we have $\sqrt1=1=-(-1)$: the value $-1$ solves the twin and is extraneous to the given equation. For $x=3$ we have $\sqrt9=3$, and the value solves the starting equation.

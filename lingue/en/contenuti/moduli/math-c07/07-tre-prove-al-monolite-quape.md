@@ -1,21 +1,21 @@
 ---
 id: m07
 titolo: Three proofs at the Monolithus Quape
-sottotitolo: [sottotitolo] During the survey of a granite monolith, three proofs that support analytic geometry: why two perpendicular lines have gradients with product minus one, where the formula for the distance of a point from a line comes from, and how the definition of the ellipse becomes its equation, checked in both directions
+sottotitolo: During the survey of a granite monolith, three proofs that support analytic geometry: why two perpendicular lines have gradients with product minus one, where the formula for the distance of a point from a line comes from, and how the definition of the ellipse becomes its equation, checked in both directions
 tipo: dimostrazione
 livello: approfondisci
 minuti: 45
 luogo: raro:inselberg
 concetti: parallel and perpendicular lines; distance of a point from a line; ellipse, foci and semi-axes; geometric locus; distance between two points
-fonti: [fonti] Matematica di base, course book, chapter “Geometria analitica”, paragraphs “La retta e la scelta della forma”, with the sub-paragraph “Distanza di un punto da una retta”, and “Ellisse: somma di distanze costante”, with the sub-paragraph “Dalle distanze all’equazione dell’ellisse”
+fonti: Matematica di base, course book, chapter “Geometria analitica”, paragraphs “La retta e la scelta della forma”, with the sub-paragraph “Distanza di un punto da una retta”, and “Ellisse: somma di distanze costante”, with the sub-paragraph “Dalle distanze all’equazione dell’ellisse”
 ---
-## [tit] The survey of the monolith {#rilievo}
+## The survey of the monolith {#rilievo}
 
 The Monolithus Quape is a block of granite 59 metres high and 147 long, left standing while erosion removed the more fractured rocks around it. At its base the rock bears the weight of the column above, with a pressure of about 1.4 megapascals, and the granite, relieved of the weight of the eroded rocks, comes away in curved slabs, like the layers of an onion. The council of {{colonia}} wants a precise plan of the monolith and its surroundings, to decide where to run a path.
 
 Ercole Canossa works on the survey with Fulvio Gherardesca, and every time he uses a formula Fulvio asks where it comes from. Ercole decides to answer with three proofs, to be written in the evening in the survey notebook. Ludmilla Ghislieri will then use them in class.
 
-## [tit] First proof: perpendicular lines {#perpendicolari}
+## First proof: perpendicular lines {#perpendicolari}
 
 **Statement.** Two lines that are not vertical are perpendicular if and only if the product of their gradients is $-1$.
 
@@ -27,7 +27,7 @@ The proof uses Pythagoras’ theorem in both directions: the direct theorem to s
 
 In the survey the rule serves to trace the access paths perpendicular to the base of the monolith. The east wall, on Ercole’s map, follows the line $y=2x-30$; a perpendicular path has gradient $-\tfrac12$.
 
-## [tit] Second proof: the distance from a line {#distanza}
+## Second proof: the distance from a line {#distanza}
 
 **Statement.** The distance of the point $P(x_0,y_0)$ from the line $Ax+By+C=0$ is
 $$d=\frac{|Ax_0+By_0+C|}{\sqrt{A^2+B^2}}.$$
@@ -40,7 +40,7 @@ Fulvio remarks that the proof does without vectors and angles, and uses only the
 
 Ercole uses the formula for the boulder closest to the east wall, at $(40,40)$: the line $2x-y-30=0$ is $|80-40-30|/\sqrt5=10/\sqrt5\approx4.5$ metres from the boulder. The path has to pass between the boulder and the wall, and there is enough room.
 
-## [tit] Third proof: the equation of the ellipse {#ellisse}
+## Third proof: the equation of the ellipse {#ellisse}
 
 **Statement.** The points whose sum of the distances from the foci $F_\pm(\pm c,0)$ is $2a$, with $a>c\ge0$, are all the points of the ellipse $\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=1$, with $b^2=a^2-c^2$, and no others.
 
@@ -54,7 +54,7 @@ and simplifying $x^2\left(1-\tfrac{c^2}{a^2}\right)+y^2=a^2-c^2=b^2$, which divi
 
 Ercole stresses that the second direction is the part most often forgotten, and that without it the proof is left half done: we would know that the points with the property lie on the curve, and it would remain open whether all the points of the curve have the property. The same check of the signs, with the opposite inequalities, works for the hyperbola.
 
-## [tit] Examples and proofs {#esempi}
+## Examples and proofs {#esempi}
 
 Before starting, Fulvio had checked the rule of perpendicular lines on five pairs of lines drawn on graph paper, and he asked whether five successful checks were enough. Ludmilla answers with a famous example, studied by Euler. The expression $n^2+n+41$ gives a prime number for $n=0,1,2,\dots$ up to $n=39$: forty successful checks in a row. For $n=40$ it gives $1681=41^2$, which is composite. A finite number of examples can support a conjecture and suggest the way to a proof; the rule holds for all lines only when a proof covers the general case.
 
@@ -66,19 +66,19 @@ The three proofs show that the formulas of analytic geometry follow from Pythago
 
 ## Check questions {#controllo}
 
-::: esercizio [blocco] Perpendiculars [avanzato]
+::: esercizio Perpendiculars [avanzato]
 Are the lines $y=\tfrac23x+1$ and $3x+2y-6=0$ perpendicular? Use the first proof.
 >>> soluzione
 The second line has gradient $-\tfrac32$. The product is $\tfrac23\cdot\left(-\tfrac32\right)=-1$: the lines are perpendicular.
 :::
 
-::: esercizio [blocco] The foot of the perpendicular [avanzato]
+::: esercizio The foot of the perpendicular [avanzato]
 With the method of the second proof find the foot of the perpendicular from $P(0,4)$ to the line $x-y=0$.
 >>> soluzione
 With $A=1$, $B=-1$, $C=0$: $t=(0-4)/2=-2$, and $H=(0-1\cdot(-2),\;4-(-1)(-2))=(2,2)$. The distance is $|t|\sqrt2=2\sqrt2$.
 :::
 
-::: esercizio [blocco] The converse check [avanzato]
+::: esercizio The converse check [avanzato]
 For the ellipse $x^2/25+y^2/9=1$, with foci $(\pm4,0)$, check that the point $(3;\tfrac{12}5)$ has a sum of distances equal to 10.
 >>> soluzione
 The point lies on the ellipse: $9/25+(144/25)/9=9/25+16/25=1$. With $a=5$, $c=4$ and $x=3$: $d_-=5+12/5=37/5$ and $d_+=5-12/5=13/5$, and the sum is $50/5=10$. The direct calculation confirms it: $d_-=\sqrt{49+144/25}=\sqrt{1369/25}=37/5$.

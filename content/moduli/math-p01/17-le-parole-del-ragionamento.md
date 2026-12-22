@@ -69,7 +69,7 @@ Le voci seguono il cammino del percorso, dai casi finiti a quelli infiniti. Il p
 
 **Pila.** Una struttura in cui l'ultimo elemento inserito è il primo a uscire, come il tronchino della miniera Marse. Con $n$ elementi in ingresso ordinato produce $C_n$ ordini di uscita, e mai un ordine che contenga lo schema 3, 1, 2.
 
-**Serie formale.** Una scrittura $a_0+a_1z+a_2z^2+\dots$ in cui $z$ è un simbolo e i coefficienti conservano dei conteggi. Si somma e si moltiplica coefficiente per coefficiente con somme finite; il suo valore numerico, se esiste, è una questione separata.
+**Serie formale.** Una scrittura $a_0+a_1z+a_2z^2+\dots$ in cui $z$ è un simbolo e i coefficienti conservano dei conteggi. Si somma e si moltiplica calcolando ogni coefficiente con somme finite; il suo valore numerico, se esiste, è una questione separata.
 
 ## Insiemi infiniti {#infinito}
 

@@ -1,13 +1,13 @@
 ---
 id: m11
 titolo: Parameters in the Arva greenhouses
-sottotitolo: [sottotitolo] Dialogue among the frames of the abandoned greenhouses, where three rules of the old control program, each with a parameter, show how the solution set of an inequality changes when a number other than the unknown changes
+sottotitolo: Dialogue among the frames of the abandoned greenhouses, where three rules of the old control program, each with a parameter, show how the solution set of an inequality changes when a number other than the unknown changes
 tipo: dialogo
 livello: approfondisci
 minuti: 30
 luogo: sito:serre-abbandonate
 concetti: inequalities with a parameter; sign of the quadratic and discriminant; rational inequalities and excluded points; quadratic inequalities; absolute value as distance
-fonti: [fonti] Matematica di base, course book, chapter “Inequalities”, paragraphs “Order, transformations and domain”, “Quadratics: factors, vertex and discriminant” and “Fractions: distinguishing zeros and forbidden points”; the dialogue is invented
+fonti: Matematica di base, course book, chapter “Inequalities”, paragraphs “Order, transformations and domain”, “Quadratics: factors, vertex and discriminant” and “Fractions: distinguishing zeros and forbidden points”; the dialogue is invented
 c-fl: flux
 ---
 ## The scene {#scena}
@@ -70,7 +70,7 @@ Mirella Scarabelli, who worked here as an apprentice, goes with Sveva Chiaramont
 
 **Sveva.** And here too the forbidden point stays forbidden, even when the quotient can be simplified. It is the same principle as in the first rule: the values of the parameter that make two special points coincide, or make a coefficient zero, have to be treated separately.
 
-## [tit] A check with the graph {#grafico}
+## A check with the graph {#grafico}
 
 Back at the colony, Galeazzo draws the graphs of the three cases of the last rule. For $a=0$, the graph of $y=x/(x-2)$ cuts the horizontal axis at the origin and has a vertical asymptote at $x=2$: it is above the axis before 0 and after 2, below between the two. For $a=4$ the crossing point moves to the right of the asymptote, and the zone below the axis becomes the interval between 2 and 4. For $a=2$ the graph is the horizontal line $y=1$ with a hole at $x=2$, always above the axis where it exists.
 
@@ -86,19 +86,19 @@ An inequality with a parameter is a family of inequalities, and its discussion l
 
 ## Check questions {#controllo}
 
-::: esercizio [blocco] A parameter and a coefficient [avanzato]
+::: esercizio A parameter and a coefficient [avanzato]
 Discuss the inequality $(k+3)\,x>k+3$ as $k$ varies.
 >>> soluzione
 For $k>-3$ the coefficient is positive and we obtain $x>1$. For $k<-3$ it is negative, the direction is reversed and we obtain $x<1$. For $k=-3$ the inequality becomes $0>0$, false for every $x$: the solution set is empty.
 :::
 
-::: esercizio [blocco] Always positive [avanzato]
+::: esercizio Always positive [avanzato]
 For which values of $m$ is the trinomial $x^2+mx+9$ positive for every $x$? And for which is it positive or zero for every $x$?
 >>> soluzione
 The coefficient of $x^2$ is positive. The discriminant is $m^2-36$: negative for $-6<m<6$, and then the trinomial is always positive. For $m=\pm6$ the discriminant is zero and the trinomial is a square, positive or zero everywhere. So “positive or zero for every $x$” holds for $-6\le m\le6$.
 :::
 
-::: esercizio [blocco] The quotient with a parameter [avanzato]
+::: esercizio The quotient with a parameter [avanzato]
 Solve $\dfrac{x-a}{x+1}<0$ in the cases $a=3$, $a=-1$ and $a=-4$.
 >>> soluzione
 With $a=3$ the quotient is negative between $-1$ and 3: $(-1;3)$. With $a=-1$ the quotient equals 1 where it exists, and the inequality has no solutions. With $a=-4$ the quotient is negative between $-4$ and $-1$: $(-4;-1)$.

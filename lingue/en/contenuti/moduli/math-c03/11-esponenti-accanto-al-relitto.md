@@ -1,13 +1,13 @@
 ---
 id: m11
 titolo: Exponents beside the wreck
-sottotitolo: [sottotitolo] Dialogue between the two halves of a crashed mining tug, on how powers with a fractional exponent turn the formulas of escape velocity and of falling into scaling laws, and on why a calculator refuses the cube root of a negative number
+sottotitolo: Dialogue between the two halves of a crashed mining tug, on how powers with a fractional exponent turn the formulas of escape velocity and of falling into scaling laws, and on why a calculator refuses the cube root of a negative number
 tipo: dialogo
 livello: approfondisci
 minuti: 30
 luogo: sito:relitto
 concetti: powers with rational exponents; scaling laws; even index and odd index; properties of product and quotient; approximation and significant figures
-fonti: [fonti] Matematica di base, course book, chapter “Radicals”, paragraphs “Powers with rational exponents” and “Even index and odd index”; the dialogue is invented
+fonti: Matematica di base, course book, chapter “Radicals”, paragraphs “Powers with rational exponents” and “Even index and odd index”; the dialogue is invented
 c-ek: vesc^2/2
 c-rr: R/6371
 c-vt: 11.19*R/6371
@@ -68,11 +68,11 @@ Tiziano Ravizza is measuring the distance between the two sections for the map o
 
 **Elena.** The kinetic energy per kilogram is $v^2/2$. With {{vesc|1}} km/s that makes about {{ek|0}} million joules for each kilogram of hull. It is one of the reasons why the wreck stays here.
 
-## [tit] Why one half {#mezzo}
+## Why one half {#mezzo}
 
 Rereading her exercise book, Nora asks why the square root should be precisely the power one half, and Elena shows her with the rules of powers. If we want the rule $(a^r)^s=a^{rs}$ to go on holding with fractional exponents too, then $(a^{1/2})^2$ must give $a^1=a$. The number $a^{1/2}$ is therefore a number whose square is $a$, and for $a>0$ we choose the positive one, that is $\sqrt a$. By the same reasoning $a^{1/n}=\sqrt[n]a$ and $a^{m/n}=(\sqrt[n]a)^m$. The definition comes from the rules already known, because it is the only one compatible with them, and this is why the rules go on working.
 
-## [tit] The check on the units {#unita}
+## The check on the units {#unita}
 
 Before leaving, Elena asks Nora to check that the formula for escape velocity really gives a velocity. The constant $G$ is measured in $\text{m}^3\,\text{kg}^{-1}\,\text{s}^{-2}$; multiplied by a mass and divided by a length it gives $\text{m}^2\,\text{s}^{-2}$, and the power one half of this unit is $\text{m}\,\text{s}^{-1}$. Fractional exponents apply to units with the same rules that hold for numbers, and the check on the units becomes a check on the exponents: if in the end a velocity came out in metres to the three halves per second, there would be a mistake in the steps.
 
@@ -84,19 +84,19 @@ Writing roots as powers with a fractional exponent makes it possible to apply al
 
 ## Check questions {#controllo}
 
-::: esercizio [blocco] A double planet [avanzato]
+::: esercizio A double planet [avanzato]
 A planet has the same radius as the Earth and twice the mass. What is its escape velocity? And that of a planet with the same density as the Earth and twice the radius?
 >>> soluzione
 In the first case $v\propto M^{1/2}$ at fixed radius, so the velocity grows by $\sqrt2\approx1.41$: about 15.8 km/s. In the second case, at fixed density, $v\propto R$, so the velocity doubles: about 22.4 km/s. The mass of that planet would be eight times the Earth’s.
 :::
 
-::: esercizio [blocco] Exponents and units [avanzato]
+::: esercizio Exponents and units [avanzato]
 The time to fall from a height $h$ is $t=(2h/g)^{1/2}$. Write how $t$ changes if $h$ becomes nine times as great, and check that the expression has the units of a time.
 >>> soluzione
 Since $t\propto h^{1/2}$, multiplying the height by nine triples the time. For the units: $h/g$ has units $\text{m}/(\text{m}\,\text{s}^{-2})=\text{s}^2$, and the power one half gives seconds.
 :::
 
-::: esercizio [blocco] Two ways of writing the same fraction [avanzato]
+::: esercizio Two ways of writing the same fraction [avanzato]
 Work out $64^{1/3}$ and $64^{2/6}$, then $(-64)^{1/3}$ as a cube root and $\sqrt[6]{(-64)^2}$. What does the comparison show?
 >>> soluzione
 For the positive base the two forms both give 4. For the negative base the cube root gives $-4$, while $\sqrt[6]{(-64)^2}=\sqrt[6]{4096}=4$. With negative bases the form of the exponent changes the result, and this is why powers with a fractional exponent are defined for positive bases.

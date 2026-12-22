@@ -1,22 +1,22 @@
 ---
 id: m02
 titolo: The rim of the lava lake
-sottotitolo: [sottotitolo] Field chapter on the rim of a pit crater, where a safety strip, a platform for the instruments and the floating plates of crust lead to quadratic equations, completing the square, the discriminant, the relations between coefficients and roots and biquadratic equations
+sottotitolo: Field chapter on the rim of a pit crater, where a safety strip, a platform for the instruments and the floating plates of crust lead to quadratic equations, completing the square, the discriminant, the relations between coefficients and roots and biquadratic equations
 tipo: capitolo
 livello: applica
 minuti: 45
 luogo: raro:lava
 concetti: completing the square; quadratic formula and discriminant; relations between coefficients and roots; equations of higher degree and substitution; from the text to the equation
-fonti: [fonti] Matematica di base, course book, chapter “Equations and systems”, paragraphs “Completing the square”, “Relations between coefficients and roots” and “Higher degree: reducing the structure”
+fonti: Matematica di base, course book, chapter “Equations and systems”, paragraphs “Completing the square”, “Relations between coefficients and roots” and “Higher degree: reducing the structure”
 c-x: 26*(sqrt(2)-1)
 ---
-## [tit] The lava lake {#lago}
+## The lava lake {#lago}
 
 The Lacus ignis Coros fills the bottom of a pit crater 13 metres deep, and is 52 metres wide. Its surface cools into plates of dark crust; the convection of the lava beneath pushes them, breaks them and makes them sink, and in the fractures the lava stays incandescent. At about 1130 degrees one square metre of exposed lava radiates about 218 kilowatts, nineteen times the light that the star brings to one square metre of the planet. A lake like this stays liquid for years only if magma keeps rising and sinking back in the conduit.
 
 Arrigo Sacchetti, the volcanologist of the outpost of {{colonia}} that studies the cooling of lava flows, has to prepare the rim of the pit for a round of measurements. He takes Livia Righini with him, and entrusts the sums to her. There are three problems, simple to state, and all three lead to a quadratic equation.
 
-## [tit] A safety strip {#fascia}
+## A safety strip {#fascia}
 
 The first problem concerns a safety strip around the lake, where nobody may linger without protection. The regulations ask for the strip to have the same area as the lake. The lake is roughly a circle of radius 26 metres; writing $x$ for the width of the strip, the outer circle has radius $26+x$, and the condition is
 $$\pi(26+x)^2-\pi\cdot26^2=\pi\cdot26^2,\qquad\text{that is}\qquad(26+x)^2=2\cdot26^2.$$
@@ -26,7 +26,7 @@ The factor $\pi$ disappeared in the first step, and with it every dependence on 
 
 Livia notes that the calculation was easy because the unknown appeared only inside a square. Arrigo answers that every quadratic equation can be brought to that form, and that the procedure has a name: completing the square.
 
-## [tit] Completing the square {#completare}
+## Completing the square {#completare}
 
 Consider the equation $x^2+6x+5=0$. The first step isolates the terms that will have to form a square: $x^2+6x=-5$. A square of the type $(x+h)^2$ expands into $x^2+2hx+h^2$; to obtain the term $6x$ we need $h=3$, and the term $h^2=9$ is missing. Adding 9 to both sides,
 $$x^2+6x+9=4,\qquad\text{that is}\qquad(x+3)^2=4.$$
@@ -40,7 +40,7 @@ The number $\Delta=b^2-4ac$ is called the discriminant. When it is positive or z
 $$x=\frac{-b\pm\sqrt\Delta}{2a}.$$
 Every step is an equivalent transformation: we divided by $a\neq0$ and added the same quantity to both sides.
 
-## [tit] Shortcuts worth recognising {#scorciatoie}
+## Shortcuts worth recognising {#scorciatoie}
 
 The quadratic formula always works, but the structure of the equation often suggests a shorter road. If the constant term is missing, as in $3x^2-12x=0$, we take out $x$ and use the zero product law: $3x(x-4)=0$, so $x=0$ or $x=4$. If the term of the first degree is missing, as in $2x^2-50=0$, we isolate the square: $x^2=25$, and the solutions are $\pm5$. If the trinomial factorises at sight, like $x^2-5x+6=(x-2)(x-3)$, the solutions can be read in the factors.
 
@@ -48,7 +48,7 @@ When the coefficient of $x$ is even it is convenient to use the reduced formula,
 $$x=\frac{-k\pm\sqrt{k^2-ac}}{a}.$$
 For the equation of the safety strip, expanded, $x^2+52x-676=0$, we have $k=26$ and $k^2-ac=676+676=1352$, from which $x=-26\pm\sqrt{1352}=-26\pm26\sqrt2$, the same result obtained before. Livia concludes that the choice of method is part of the solution: every correct road leads to the same solution set, but some are shorter and leave less room for mistakes in the calculation.
 
-## [tit] The discriminant decides {#discriminante}
+## The discriminant decides {#discriminante}
 
 The second problem concerns a rectangular platform for the instruments, to be mounted on the rim of the pit. The frame available is 40 metres long, and has to become the perimeter of the platform; Arrigo asks what area can be obtained. If one side is $x$, the other is $20-x$, and for a fixed area $A$ we have
 $$x(20-x)=A,\qquad\text{that is}\qquad x^2-20x+A=0.$$
@@ -64,17 +64,17 @@ On the graph the situation is clear. The graph of the function $y=x^2-20x+A$ is 
 The parabola $y=x^2-20x+A$ for three areas of the platform. With $A=96$ it cuts the axis at 8 and at 12, with $A=100$ it touches it at 10, with $A=110$ it stays entirely above: with 40 metres of frame that area is out of reach.
 :::
 
-## [tit] A check without a calculator {#verifica}
+## A check without a calculator {#verifica}
 
 Livia asks how the result for the strip, $x=26(\sqrt2-1)$, can be checked without a calculator. Arrigo suggests comparing the areas in another way: the strip has the same area as the lake if the outer circle has twice the area, that is if its radius is $\sqrt2$ times the inner one. Since $1.4^2=1.96$ and $1.42^2\approx2.02$, the factor lies between 1.4 and 1.42, and the outer radius between 36.4 and 36.9 metres. The width of the strip therefore lies between 10.4 and 10.9 metres, in agreement with the value calculated. Estimates of this kind go hand in hand with the calculation and immediately reveal a gross mistake, such as a strip of a hundred metres or of one metre.
 
-## [tit] Sum and product of the roots {#vieta}
+## Sum and product of the roots {#vieta}
 
 Livia remarks that the two solutions found for $A=96$, that is 8 and 12, are precisely the two sides of the platform, and that their sum is 20 and their product is 96: the coefficients of the equation, apart from the sign. This is a general fact. If a trinomial $ax^2+bx+c$ has the real roots $r_1$ and $r_2$, then it factorises into $a(x-r_1)(x-r_2)$; expanding and comparing the coefficients we obtain
 $$r_1+r_2=-\frac ba,\qquad r_1\,r_2=\frac ca.$$
 These relations make it possible to say a great deal about the roots without calculating them. If $c/a$ is negative, the roots always exist and have opposite signs: the discriminant $b^2-4ac$ is then greater than $b^2$, hence positive. If the product is positive, we must first check that the discriminant is not negative, and then the sign of the sum distinguishes two positive roots from two negative ones. In the case of the platform, a positive sum and a positive product say that, if the roots exist, they are both positive: exactly what is needed for two sides.
 
-## [tit] Plates of crust and degree four {#superiore}
+## Plates of crust and degree four {#superiore}
 
 The third problem comes from a photograph. An almost rectangular plate of crust, seen from above, has a diagonal of 5 metres and an area of 12 square metres, and Arrigo wants its sides. With positive sides $x$ and $y$ we have $x^2+y^2=25$ and $xy=12$. Obtaining $y=12/x$ and substituting,
 $$x^2+\frac{144}{x^2}=25,\qquad\text{that is}\qquad x^4-25x^2+144=0.$$
@@ -88,13 +88,13 @@ A quadratic equation is solved by completing the square, and the quadratic formu
 
 ## Check questions {#controllo}
 
-::: esercizio [tit] Completing the square [medio]
+::: esercizio Completing the square [medio]
 Solve $x^2-8x+7=0$ by completing the square, and check with the sum and the product of the roots.
 >>> soluzione
 We write $x^2-8x=-7$ and add 16: $(x-4)^2=9$, so $x-4=\pm3$ and the solutions are 1 and 7. Sum $1+7=8=-b/a$ and product $7=c/a$: the check works.
 :::
 
-::: esercizio [blocco] An impossible area [medio]
+::: esercizio An impossible area [medio]
 With 30 metres of frame, can a rectangular platform of 60 square metres be built? Answer with the discriminant.
 >>> soluzione
 With sides $x$ and $15-x$ the equation is $x^2-15x+60=0$, with discriminant $225-240=-15$, negative: no real solution. The greatest area with 30 metres of perimeter is that of the square of side 7.5 m, about 56 square metres, less than 60.

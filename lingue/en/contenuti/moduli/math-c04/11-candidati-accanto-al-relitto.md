@@ -1,13 +1,13 @@
 ---
 id: m11
 titolo: Candidates beside the wreck
-sottotitolo: [sottotitolo] Dialogue between the two halves of a crashed exploration ship, where the position of a radio beacon, the length of a cable and a family of equations with a parameter show the difference between the candidates found by calculation and the actual solutions
+sottotitolo: Dialogue between the two halves of a crashed exploration ship, where the position of a radio beacon, the length of a cable and a family of equations with a parameter show the difference between the candidates found by calculation and the actual solutions
 tipo: dialogo
 livello: approfondisci
 minuti: 30
 luogo: sito:relitto
 concetti: absolute-value equations; radical equations and checking; parameter that changes the degree; quadratic formula and discriminant; solution set
-fonti: [fonti] Matematica di base, course book, chapter “Equations and systems”, paragraphs “Absolute values and radicals”, “Candidates and actual solutions” and “When a parameter changes the degree”; the dialogue is invented
+fonti: Matematica di base, course book, chapter “Equations and systems”, paragraphs “Absolute values and radicals”, “Candidates and actual solutions” and “When a parameter changes the degree”; the dialogue is invented
 c-ve: vesc
 ---
 ## The scene {#scena}
@@ -66,7 +66,7 @@ Arrigo Sacchetti has to install a radio beacon and a camera for a survey, and ha
 
 **Ortensia.** It is the case in which a parameter changes the degree. The discussion must begin with the coefficient of the term of highest degree, and separate the value that makes it zero, before using any formula designed for the full degree.
 
-## [tit] A check with the graph {#grafico}
+## A check with the graph {#grafico}
 
 Back at the colony, Livia draws the two situations. For the radio beacon she traces the graphs of $y=|x|$ and of $y=2|x-12|$: the first is a V with its vertex at the origin, the second a steeper V with its vertex at 12. The two figures meet at two points, with abscissae 8 and 24, as the calculation had found. The graph also shows why there are no solutions to the left of the origin, since there the steep V always lies above the other.
 
@@ -78,19 +78,19 @@ The three situations in the dialogue have the same structure. The calculation pr
 
 ## Check questions {#controllo}
 
-::: esercizio [blocco] An absolute value with three intervals [avanzato]
+::: esercizio An absolute value with three intervals [avanzato]
 Solve $|x-2|+|x+1|=5$, dividing the axis into the three intervals defined by $-1$ and $2$.
 >>> soluzione
 For $x<-1$: $-(x-2)-(x+1)=5$, that is $-2x+1=5$, $x=-2$, acceptable. For $-1\le x\le2$: $-(x-2)+(x+1)=3$, and $3=5$ is false: no solution. For $x>2$: $2x-1=5$, $x=3$, acceptable. The solutions are $-2$ and 3. Geometrically, the sum of the distances from 2 and from $-1$ is at least 3, and equals 5 at two points outside the interval.
 :::
 
-::: esercizio [blocco] The condition on the sign [avanzato]
+::: esercizio The condition on the sign [avanzato]
 Solve $\sqrt{x+5}=x-1$, imposing the condition before squaring.
 >>> soluzione
 We need $x-1\ge0$, that is $x\ge1$, besides the domain $x\ge-5$. Squaring: $x+5=x^2-2x+1$, that is $x^2-3x-4=0$, with candidates 4 and $-1$. The value $-1$ violates $x\ge1$; $x=4$ is left, and the check gives $\sqrt9=3=4-1$.
 :::
 
-::: esercizio [blocco] The parameter and the degree [avanzato]
+::: esercizio The parameter and the degree [avanzato]
 Discuss the equation $(k+2)x^2-4x+1=0$ as $k$ varies.
 >>> soluzione
 For $k=-2$ the equation is of the first degree, $-4x+1=0$, with the solution $x=1/4$. For $k\neq-2$ the discriminant is $16-4(k+2)=8-4k$: two real solutions for $k<2$, a double one for $k=2$, none for $k>2$. The case $k=-2$ has to be treated separately, because the formula would have a zero denominator.

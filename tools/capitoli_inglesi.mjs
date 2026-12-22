@@ -26,7 +26,9 @@ const frase=t=>{const k=t.trim();if(P[k]!==undefined)return t.replace(k,P[k]);if
 const ignote=()=>[...sconosciute];
 const parole=t=>/[A-Za-zà-ÿ]{3,}/.test(mask(t)[0].replace(/#\d+/g,' '));
 /** Parole di una o due lettere: una riga che ha soltanto queste e formule non arriva a chi traduce. */
-const BREVI=[[/^Si ha(?![\wà-ÿ])/,'We have'],[/(?<![\wà-ÿ])[Ss]i ha(?![\wà-ÿ])/g,'we have'],[/^Da(?= #)/,'From'],[/^Se(?= #)/,'If'],[/^È(?![\wà-ÿ])/,'It is'],[/(?<![\wà-ÿ.])ed?(?![\wà-ÿ.])/g,'and'],[/(?<![\wà-ÿ])o(?![\wà-ÿ])/g,'or'],[/(?<![\wà-ÿ])se(?= #)/g,'if'],[/(?<![\wà-ÿ])a(?= #)/g,'at']];
+const BREVI=[[/^Si ha(?![\wà-ÿ])/,'We have'],[/(?<![\wà-ÿ])[Ss]i ha(?![\wà-ÿ])/g,'we have'],[/^Da(?= #)/,'From'],[/^Se(?= #)/,'If'],[/^È(?![\wà-ÿ])/,'It is'],[/(?<![\wà-ÿ.])ed?(?![\wà-ÿ.])/g,'and'],[/(?<![\wà-ÿ])o(?![\wà-ÿ])/g,'or'],[/(?<![\wà-ÿ])se(?= #)/g,'if'],[/(?<![\wà-ÿ])a(?= #)/g,'at'],[/^da(?= \d)/,'from'],[/(?<=^from [\d,.]+ )a(?= \d)/,'to'],[/(?<![\wà-ÿ])sì(?![\wà-ÿ])/g,'yes'],[/(?<![\wà-ÿ])è(?= #)/g,'is']];
+/** I segni con cui l'elenco dice di che testo si tratta: chi traduce può lasciarli, nel file non entrano. */
+const SEGNO=/^\[(?:tit|blocco|fig|sottotitolo|fonti|angolo)\] /;
 const numeri=t=>t.replace(/(\d),(?=\d)/g,'$1.').replace(/(\d{2,3}) (?=\d{3}(?!\d))/g,'$1,');
 /** Il capitolo come lista di pezzi: {pre, t, post, tipo} oppure testo già pronto. */
 function pezzi(src,dizTit){const l=src.split('\n'),out=[];let i=0;const fisso=x=>out.push({x}),txt=(pre,t,post='',k='')=>out.push(parole(t)?{pre,t,post,k}:{x:pre+auto(t)+post});
@@ -46,7 +48,7 @@ function pezzi(src,dizTit){const l=src.split('\n'),out=[];let i=0;const fisso=x=
 /** Le scritte di una figura. */
 const NO=new Set(['t','c','lc','a','fill','dash']);
 function scritte(o,f,k=''){if(Array.isArray(o))return o.map(v=>scritte(v,f,k));if(o&&typeof o==='object')return Object.fromEntries(Object.entries(o).map(([q,v])=>[q,NO.has(q)&&typeof v!=='object'?v:scritte(v,f,q)]));return typeof o==='string'&&k!=='c'?f(o):o}
-const numFig=numeri;
+const numFig=t=>numeri(t).replace(/^sì$/,'yes').replace(/^Sì$/,'Yes');
 const titoli=()=>({...comune(),...dizionariDi('curriculum'),...dizionariDi('moduli')});
 
 /** Frasi che tornano in molti capitoli con numeri diversi. */
@@ -118,7 +120,7 @@ function dubbi(n, mt, L, e) {
 }
 function unisci(file) {
     const B = {}; let u = null;
-    for (const r of fs.readFileSync(file, 'utf8').split('\n')) { if (!r.trim()) continue; const h = /^## (\S+\.md)$/.exec(r), k = /^(\d+)\t([\s\S]*)$/.exec(r); if (h) B[u = h[1]] ||= {}; else if (k) B[u][k[1]] = k[2]; else console.log('  riga non letta: ' + r.slice(0, 80)); }
+    for (const r of fs.readFileSync(file, 'utf8').split('\n')) { if (!r.trim()) continue; const h = /^## (\S+\.md)$/.exec(r), k = /^(\d+)\t([\s\S]*)$/.exec(r); if (h) B[u = h[1]] ||= {}; else if (k) B[u][k[1]] = k[2].replace(SEGNO, ''); else console.log('  riga non letta: ' + r.slice(0, 80)); }
     for (const [f, S] of Object.entries(B)) {
         const N = JSON.parse(fs.readFileSync(memoria(f), 'utf8')), note = [];
         for (const [n, scritto] of Object.entries(S)) {
@@ -144,6 +146,7 @@ export function differenze(f) {
     pari('ancore', x.toc.map(t => [t.id, t.level]), y.toc.map(t => [t.id, t.level])); pari('figure', x.figures.length, y.figures.length); pari('immagini', x.images, y.images);
     pari('esercizi', x.exercises.map(e => [e.level, e.solution]), y.exercises.map(e => [e.level, e.solution])); pari('rimandi', [...x.links].sort(), [...y.links].sort()); pari('formule', formule(a), formule(b));
     if (/\d\{,\}\d(?!\d\d)/.test(b)) out.push('virgola decimale in una formula');
+    if (/(?:^|[ :#])\[(?:tit|blocco|fig|sottotitolo|fonti|angolo)\] /m.test(b)) out.push('segno dell’elenco rimasto nel testo');
     return out;
 }
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

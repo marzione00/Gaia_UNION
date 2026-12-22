@@ -1,13 +1,13 @@
 ---
 id: m17
 titolo: The words of figures
-sottotitolo: [sottotitolo] A reasoned glossary of the terms met in the modules of the planet, from parallel lines to the square-cube law, with the definition of each term, a short example and the most frequent mistake
+sottotitolo: A reasoned glossary of the terms met in the modules of the planet, from parallel lines to the square-cube law, with the definition of each term, a short example and the most frequent mistake
 tipo: glossario
 livello: base
 minuti: 25
 luogo: base
 concetti: parallel lines and transversals; sum of the angles of a triangle; triangle inequality; classification of triangles; congruence criteria; similarity and scale ratio; Pythagorean theorem; Euclid's theorems; medians and centroid; perpendicular bisectors, angle bisectors and circles; areas of polygons; Heron's formula; circumference and circle; central and inscribed angles; prisms and cylinders; pyramids and cones; sphere and Cavalieri's principle; scaling laws for areas and volumes; sufficient data and auxiliary constructions
-fonti: [fonti] Matematica di base, course book, chapter “Geometria elementare”, paragraphs from “Rette e angoli: riconoscere le ipotesi” to “Ripasso e collegamenti”; unit “Elementary geometry” of the guided path
+fonti: Matematica di base, course book, chapter “Geometria elementare”, paragraphs from “Rette e angoli: riconoscere le ipotesi” to “Ripasso e collegamenti”; unit “Elementary geometry” of the guided path
 ---
 Damiano Casadei has kept all year a list of the words of geometry that had put him in difficulty, from the corridors of the colony to the greenhouses of {{colonia}}, from the mine to the crater. Ersilia Mancuso has ordered them into thirty entries: for each one a definition, an example taken from the modules and, where the class went wrong most often, the mistake to avoid.
 
@@ -15,7 +15,7 @@ Damiano Casadei has kept all year a list of the words of geometry that had put h
 
 The entries follow the path of the chapter, from lines to solids. The first group concerns lines and angles, the second triangles, their existence and their comparisons, the third the theorems of the right-angled triangle and the notable points. The fourth group collects areas and the properties of the circle, the fifth solids and the scale laws. Each group has six entries.
 
-## [tit] Lines and angles {#rette}
+## Lines and angles {#rette}
 
 **Parallel lines.** Two lines of a plane that do not meet. Through a point outside a line passes only one parallel: it is Euclid’s fifth postulate, on which the sum of the angles of a triangle depends. On a sphere, where the shortest lines are arcs of great circles, there are no parallels.
 
@@ -29,7 +29,7 @@ The entries follow the path of the chapter, from lines to solids. The first grou
 
 **Exterior angle.** The angle formed by one side of a triangle and the extension of an adjacent side. It is supplementary to the interior angle next to it and equal to the sum of the two remote interior angles.
 
-## [tit] Triangles {#triangoli}
+## Triangles {#triangoli}
 
 **Triangle inequality.** In a non-degenerate triangle every side is less than the sum of the other two. Three rods of 2, 3 and 6 m do not close a triangle; with the equals sign the three vertices are in line.
 
@@ -43,7 +43,7 @@ The entries follow the path of the chapter, from lines to solids. The first grou
 
 **Similarity ratio.** The number $k$ by which all lengths are multiplied when passing from a figure to a similar one. Areas are multiplied by $k^2$, volumes by $k^3$; using $k$ for an area is the most frequent mistake.
 
-## [tit] Theorems and notable points {#teoremi}
+## Theorems and notable points {#teoremi}
 
 **Pythagoras’ theorem.** The relation $c^2=a^2+b^2$ between the hypotenuse $c$ and the shorter sides $a$ and $b$ of a right-angled triangle. The converse holds too: three lengths with $a^2+b^2=c^2$ form a right angle, like the twelve-knot rope. Without a right angle the theorem does not apply.
 
@@ -57,7 +57,7 @@ The entries follow the path of the chapter, from lines to solids. The first grou
 
 **Angle bisector.** The half-line that divides an angle into two equal angles; its points are equidistant from the sides of the angle. The bisectors of a triangle meet at the incentre, the centre of the inscribed circle, and the area is the semiperimeter times the inscribed radius.
 
-## [tit] Areas and the circle {#aree}
+## Areas and the circle {#aree}
 
 **Height.** The perpendicular distance between a vertex and the line of the opposite side, or between two parallel sides. The areas of triangles, parallelograms and trapezia use it in place of the slanting side, which is longer.
 
@@ -71,7 +71,7 @@ The entries follow the path of the chapter, from lines to solids. The first grou
 
 **Tangent line.** A line that meets the circle at only one point, perpendicular to the radius at that point. The line of sight towards the horizon is tangent to the planet, and with the radius it forms the right angle that makes it possible to calculate the distance of the horizon.
 
-## [tit] Solids and scales {#solidi}
+## Solids and scales {#solidi}
 
 **Net.** The plane figure obtained by opening up the faces of a solid. The lateral net of a cylinder is a rectangle, that of a cone a circular sector with radius equal to the slant height.
 
@@ -87,13 +87,13 @@ The entries follow the path of the chapter, from lines to solids. The first grou
 
 ## To check the entries {#verifica}
 
-::: esercizio [blocco] Sides and angles [base]
+::: esercizio Sides and angles [base]
 A triangle has sides 9, 12 and 15. Is it right-angled? Which side is the hypotenuse?
 >>> soluzione
 $81+144=225=15^2$: the triangle is right-angled, and the hypotenuse is the side of 15.
 :::
 
-::: esercizio [blocco] Scale and area [base]
+::: esercizio Scale and area [base]
 Two similar triangles have similarity ratio 3. The small one has an area of 5 cm². What is the area of the large one?
 >>> soluzione
 $5\cdot3^2=45$ cm².

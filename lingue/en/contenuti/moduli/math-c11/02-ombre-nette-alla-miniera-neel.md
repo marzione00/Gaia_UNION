@@ -1,33 +1,33 @@
 ---
 id: m02
 titolo: Sharp shadows at the Neel mine
-sottotitolo: [sottotitolo] A field chapter in the rare earth mine, where shadows without penumbra measure the height of the headframe, a ramp and a conveyor belt call for Pythagoras’ theorem and Euclid’s theorems, and a scale model shows how lengths and areas change, to learn similarity, its criteria and the scale ratio
+sottotitolo: A field chapter in the rare earth mine, where shadows without penumbra measure the height of the headframe, a ramp and a conveyor belt call for Pythagoras’ theorem and Euclid’s theorems, and a scale model shows how lengths and areas change, to learn similarity, its criteria and the scale ratio
 tipo: capitolo
 livello: applica
 minuti: 45
 luogo: sito:miniera
 concetti: similarity and scale ratio; congruence criteria; Pythagorean theorem; Euclid's theorems; scaling laws for areas and volumes
-fonti: [fonti] Matematica di base, course book, chapter “Geometria elementare”, paragraphs “Congruenza e similitudine”, with the example “Similitudine e rapporto fra aree”, and “Pitagora e teoremi di Euclide”
+fonti: Matematica di base, course book, chapter “Geometria elementare”, paragraphs “Congruenza e similitudine”, with the example “Similitudine e rapporto fra aree”, and “Pitagora e teoremi di Euclide”
 ---
-## [tit] The headframe and its shadow {#ombra}
+## The headframe and its shadow {#ombra}
 
 In the Fodina Neel ten people extract ore and rare earths, and a rover carries the load to the colony {{colonia}}, 1.1 km away. Above the main shaft rises the headframe, the steel tower that holds the pulleys of the lift. Agostina Ferrante, the head of the mine, has to replace the cables and wants to know the height of the tower, but the original drawings have been lost. Ersilia Mancuso suggests that the class measure it with a shadow.
 
 On a planet without air shadows are almost black, because the bright sky that lightens them on Earth is missing, and their edge is sharp: seen from here the star has an apparent diameter of about half that of the Sun seen from the Earth, and the penumbra is thin. Damiano Casadei plants a rod 1.50 m long vertically and measures its shadow: 2.10 m. At the same moment the shadow of the headframe measures 25.2 m.
 
-## [tit] Similar triangles {#simili}
+## Similar triangles {#simili}
 
 The rod, its shadow and the ray of light that grazes its tip form a right-angled triangle; the headframe, its shadow and the ray that grazes the top form another. The rays of the star arrive parallel, because the star is very far away, and form the same angle with the ground in both triangles; the rod and the headframe are vertical, and the right angle at the base is common. Two triangles with two pairs of equal angles are similar: they have the same shape, and all the sides of one are obtained from those of the other by multiplying them by one and the same number $k$, the similarity ratio.
 
 Here $k=25.2/2.10=12$, and the height of the headframe is $12\cdot1.50=18.0$ m. The method is ancient: a tradition credits Thales with measuring the height of an Egyptian pyramid with the shadow of a stick.
 
-## [tit] Congruence and similarity {#criteri}
+## Congruence and similarity {#criteri}
 
 Two congruent figures can be superimposed by a rigid motion: they have the same shape and the same measurements. Two similar figures have the same shape and proportional measurements; congruence is the special case $k=1$. To recognise two similar triangles there are three criteria, twins of those of congruence: two pairs of equal corresponding angles; three pairs of proportional sides; two pairs of proportional sides with the included angle equal. The first is the most convenient in the field, because angles are preserved even when lengths are difficult to measure, and it is the one used with the shadow.
 
 Agostina asks for the result to be checked in another way. Damiano repeats the measurement an hour later, when the star is higher: the rod casts a shadow of 1.20 m, the headframe one of 14.4 m. The ratio is still 12, and the height still 18.0 m. Two independent measurements that agree make the result credible.
 
-## [tit] The ramp and Pythagoras’ theorem {#rampa}
+## The ramp and Pythagoras’ theorem {#rampa}
 
 From the yard, a ramp goes down towards the working face: it covers 48 m horizontally and 14 m vertically. Agostina has to order the track, and she needs the length of the ramp. The profile of the ramp, with the horizontal stretch and the drop, forms a right-angled triangle, and Pythagoras’ theorem links the three sides: the square of the hypotenuse is equal to the sum of the squares of the other two sides,
 $$c^2=a^2+b^2.$$
@@ -35,7 +35,7 @@ The ramp measures $\sqrt{48^2+14^2}=\sqrt{2304+196}=\sqrt{2500}=50$ m. The numbe
 
 The theorem also holds in reverse: if three sides satisfy $a^2+b^2=c^2$, the angle opposite the side $c$ is a right angle. The miners use it to check that the galleries are square: three marks at 3, 4 and 5 m guarantee a right angle without the need for a set square.
 
-## [tit] The belt and Euclid’s theorems {#euclide}
+## The belt and Euclid’s theorems {#euclide}
 
 The ore rises towards the yard on an inclined conveyor belt, 13 m long, which is the hypotenuse of a triangular frame with the right angle at the foot of the main support. A strut goes from the vertex of the right angle to the belt, perpendicular to it, and divides it into two stretches of 9 m and 4 m. Agostina wants to know how long the strut is and how long the two sides of the frame are.
 
@@ -51,7 +51,7 @@ With the numbers of the frame, $h=\sqrt{9\cdot4}=6$ m, $AC=\sqrt{13\cdot9}=\sqrt
 The frame, right-angled at $C$, to scale. The altitude $CH$ divides the 13-metre hypotenuse into two stretches of 9 and 4 metres and measures 6 metres; the three triangles $ABC$, $ACH$ and $CBH$ are similar.
 :::
 
-## [tit] Where the shadow does not reach {#pozzo}
+## Where the shadow does not reach {#pozzo}
 
 The lift shaft is always in the dark, and its depth has to be measured in another way. The shaft has a square cross-section, 4.0 m wide. Damiano stands at the edge with his eye 1.60 m above the level of the edge and moves back until the line of sight that grazes the near edge reaches exactly the corner at the bottom of the opposite wall. In that position his eye is 0.25 m, horizontally, from the edge. The line of sight is the common hypotenuse of two similar right-angled triangles: a small one, with sides 1.60 m and 0.25 m above the edge, and a large one, with sides equal to the depth $D$ and to the width of the shaft, inside the shaft. The angles are equal because the line is the same and the sides are vertical and horizontal in both. Therefore
 $$\frac{D}{4.0}=\frac{1.60}{0.25},\qquad D=25.6\ \text{m}.$$
@@ -59,7 +59,7 @@ Ersilia asks how much an error of one centimetre on the smallest distance weighs
 
 In the tool store, a room in the shape of a cuboid 6 m by 4 m by 3 m, Agostina has to fit a rigid pipe. The longest pipe that fits goes from a corner of the floor to the opposite corner of the ceiling. Pythagoras, applied twice, gives first the diagonal of the floor, $\sqrt{36+16}=\sqrt{52}$ m, then that of the room, $\sqrt{52+9}=\sqrt{61}\approx7.81$ m.
 
-## [tit] The model of the mine {#plastico}
+## The model of the mine {#plastico}
 
 In Agostina’s office there is a model of the mine on a scale of 1 to 200: every length of the model is two hundred times smaller than the real one. The headframe of the model is $18/200=0.09$ m high, nine centimetres. The cross-section of a gallery, which in reality is a rectangle of 4 m by 3 m, in the model measures 2 cm by 1.5 cm.
 
@@ -73,19 +73,19 @@ Two triangles with two equal angles are similar, and their sides are in a fixed 
 
 ## Check questions {#controllo}
 
-::: esercizio [blocco] Another shadow [medio]
+::: esercizio Another shadow [medio]
 A rod 2.0 m long casts a shadow of 3.5 m, and at the same moment the shadow of an aerial measures 21.0 m. How tall is the aerial?
 >>> soluzione
 Ratio $21.0/3.5=6$: the aerial is $6\cdot2.0=12$ m tall.
 :::
 
-::: esercizio [blocco] A frame with a known altitude [medio]
+::: esercizio A frame with a known altitude [medio]
 In a right-angled triangle the altitude to the hypotenuse measures 12 cm and divides the hypotenuse into two stretches, one of which measures 9 cm. Find the other stretch and the two shorter sides.
 >>> soluzione
 From the second theorem $q=h^2/p=144/9=16$ cm; the hypotenuse is 25 cm. Shorter sides: $\sqrt{25\cdot9}=15$ cm and $\sqrt{25\cdot16}=20$ cm. Check: $225+400=625=25^2$.
 :::
 
-::: esercizio [blocco] A model on a scale of 1 to 50 [medio]
+::: esercizio A model on a scale of 1 to 50 [medio]
 A model on a scale of 1 to 50 reproduces a tank of 2 m³. What volume does the tank of the model have? And if the inner surface of the real tank is 9 m², how much does that of the model measure?
 >>> soluzione
 Volume: $2/50^3=2/125{,}000=1.6\cdot10^{-5}$ m³, that is 16 cm³. Surface: $9/50^2=0.0036$ m², that is 36 cm².

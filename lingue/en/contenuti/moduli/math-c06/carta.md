@@ -1,5 +1,5 @@
 ---
-angolo: [angolo] On a desert planet with very thin air, the pressure, the light, the crops and the rocks all change by multiplication.
+angolo: On a desert planet with very thin air, the pressure, the light, the crops and the rocks all change by multiplication.
 voci: Lina Ostrova, agronoma delle serre della colonia, che conta le alghe al microscopio; Pavel Okonkwo, geologo che data le rocce con gli isotopi; Amira Selassié, responsabile delle scorte, che ragiona per percentuali; l'archivista della prima spedizione, che custodisce un vecchio regolo calcolatore
 concetti: powers with integer, negative and fractional exponents; properties of powers; additive growth and multiplicative growth; growth factor and percentage rate; exponential function and its graph; doubling time; half-life; rule of 70; definition of logarithm; properties of logarithms; change of base; exponential equations; the number e and continuous growth; natural logarithm; semi-logarithmic graphs; logarithmic scales (decibels, magnitudes, pH); radioactive decay and dating; Beer–Lambert law; exponential atmosphere and scale height; limits of exponential growth and logistic model
 c-Mm: 0.387*0.044+0.613*0.028

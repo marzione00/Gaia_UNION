@@ -1,15 +1,15 @@
 ---
 id: m12
 titolo: The last years of the Fodina Rine
-sottotitolo: [sottotitolo] Eight years of output from an ice mine now closed; a linear model and one of the second degree, each with its own inequality, say until when the extraction covered the costs, and the requirement of a whole year turns an interval into a number
+sottotitolo: Eight years of output from an ice mine now closed; a linear model and one of the second degree, each with its own inequality, say until when the extraction covered the costs, and the requirement of a whole year turns an interval into a number
 tipo: dati
 livello: applica
 minuti: 35
 luogo: sito:miniera-abbandonata
 concetti: linear inequalities; quadratic inequalities; discrete quantities and integer solutions; sign of the quadratic and discriminant; intervals, intersection and union
-fonti: [fonti] Matematica di base, course book, chapter “Inequalities”, paragraphs “Quadratics: factors, vertex and discriminant” and “Geometric constraints and discrete quantities”; the data are invented, reconstructed for the lesson
+fonti: Matematica di base, course book, chapter “Inequalities”, paragraphs “Quadratics: factors, vertex and discriminant” and “Geometric constraints and discrete quantities”; the data are invented, reconstructed for the lesson
 ---
-## [tit] The closed mine {#miniera}
+## The closed mine {#miniera}
 
 The Fodina Rine was abandoned thirty-two years ago, when the vein of water ice ran out. Taking the ice into orbit required reaching the planet’s escape velocity, {{vesc|1}} km/s, and the mine sold only to the colony; when output fell, the cost exceeded the value of the load. In the yard there are still empty tanks, stacked containers and excavators that have been idle for three decades.
 
@@ -25,7 +25,7 @@ The table gives the year of activity $n$, counted from the beginning of the peri
 
 Output falls every year. The differences between successive years are $-25$, $-25$, $-40$, $-25$, $-35$, $-30$, $-40$: irregular, with a tendency to grow in absolute value towards the end.
 
-## [tit] A linear model {#lineare}
+## A linear model {#lineare}
 
 The simplest model is a straight line through the first and the last point. The slope is $(300-520)/7\approx-31.4$ tonnes a year, and the model is
 $$E(n)\approx520-31.4\,(n-1).$$
@@ -35,7 +35,7 @@ Among the real numbers the solution set is $n\le8.64$; but $n$ counts whole year
 
 The residuals between the data and the line, at the inner points, are all positive: from 4 to 13 tonnes. The data lie above the line, which touches them only at the ends. It is a sign that the decline speeds up towards the end, instead of proceeding uniformly, and that a straight line describes the tendency and neglects the shape.
 
-## [tit] A model of the second degree {#parabola}
+## A model of the second degree {#parabola}
 
 Galeazzo then tries a parabola through three points, years 1, 5 and 8. Solving the system of the coefficients he obtains
 $$E(n)\approx544.3-23.39\,n-0.893\,n^2.$$
@@ -45,7 +45,7 @@ The coefficient of $n^2$ is positive, and the trinomial is negative or zero betw
 
 The negative root has no meaning for the mine, because it corresponds to a time long before the opening, where the parabola, extended backwards, goes below the threshold again. The model holds only over the interval of the data and a little beyond.
 
-## [tit] Two models, one conclusion {#confronto}
+## Two models, one conclusion {#confronto}
 
 The two models give different end points, 8.64 and 8.52, but the same whole answer: the last year at break-even is the eighth. The conclusion also withstands the uncertainty of the measurements. If we ask, for prudence, that the linear model should exceed the threshold by at least 10 tonnes, $E(n)-10\ge280$, the limit falls to about 8.32: still the eighth year. Galeazzo remarks that the requirement of whole numbers makes the answer robust: small changes in the real end point do not move the integer.
 
@@ -53,7 +53,7 @@ Fiammetta confirms that the mine closed during the ninth year, when the output o
 
 Galeazzo also remarks that the choice of the break-even threshold is itself an estimate. If break-even had been at 300 tonnes, the linear model would have given $n\le1+220/31.4\approx8.0$, on the boundary between year 7 and year 8, and the whole answer would have become fragile. The robustness of a conclusion depends on how far the real end point is from the nearest integer.
 
-## [tit] How much notice was needed {#anticipo}
+## How much notice was needed {#anticipo}
 
 Fiammetta adds a figure that makes the problem more interesting. Opening a new mine, with its tunnels, cranes and tracks, required about two years of work. To avoid a period without ice, the council should have started the work at least two years before the Fodina Rine fell below the threshold. With the linear model the threshold is crossed at $n\approx8.64$, so the work had to be started by $n\le8.64-2=6.64$, that is by the end of year 6.
 
@@ -71,13 +71,13 @@ If break-even required 350 tonnes a year, until which year would the mine have b
 From $520-31.4\,(n-1)\ge350$ it follows that $n-1\le170/31.4\approx5.41$, so $n\le6.41$. With whole years, until year 6. The data confirm it: 370 tonnes in year 6, 340 in year 7.
 :::
 
-::: esercizio [blocco] The sign of the trinomial [medio]
+::: esercizio The sign of the trinomial [medio]
 Explain why the inequality $0.893\,n^2+23.39\,n-264.3\le0$ has as its solution the interval between the roots, and check the sign of the trinomial for $n=10$.
 >>> soluzione
 The coefficient of $n^2$ is positive, so the trinomial is negative between the roots and positive outside. For $n=10$ it is about $89.3+233.9-264.3=58.9$, positive: year 10 is outside the interval, and the output predicted is below the threshold.
 :::
 
-::: esercizio [blocco] Integers and reals [medio]
+::: esercizio Integers and reals [medio]
 Why does the requirement of whole numbers make the answer less sensitive to the uncertainty in the data? In which case would it fail to do so?
 >>> soluzione
 The real end point may change by a few tenths without changing the last integer before it: 8.64, 8.52 and 8.32 all give 8. If the real end point were very close to an integer, for example 8.98 or 9.02, a small variation in the data would change the whole answer.

@@ -1,13 +1,13 @@
 ---
 id: m17
 titolo: The words of functions
-sottotitolo: [sottotitolo] A reasoned glossary of the terms met in the modules of the planet, from domain to extrapolation, with the definition of each term, a short example and the most frequent misunderstanding
+sottotitolo: A reasoned glossary of the terms met in the modules of the planet, from domain to extrapolation, with the definition of each term, a short example and the most frequent misunderstanding
 tipo: glossario
 livello: base
 minuti: 25
 luogo: base
 concetti: function, domain and codomain; image; natural domain; graph of a function; zeros and sign; intersections of graphs; elementary functions; increase and decrease; even and odd functions; translations and reflections; dilations; maxima and minima; injectivity and surjectivity; inverse function; composition of functions; piecewise-defined functions; step functions; constrained optimisation; reconstructing the law from data
-fonti: [fonti] Matematica di base, course book, chapter “Funzioni”, paragraphs from “Dominio, codominio e immagine” to “Ripasso e collegamenti”; unit “Functions” of the guided path
+fonti: Matematica di base, course book, chapter “Funzioni”, paragraphs from “Dominio, codominio e immagine” to “Ripasso e collegamenti”; unit “Functions” of the guided path
 ---
 Benedetta Marangoni has collected these thirty entries for the school of {{colonia}}, starting from the questions that Tobia Ranuzzi has written in the margin of his notes, from the tank of the central hall to the energy tariffs. Each entry gives a definition, a short example and, when it is useful, the misunderstanding that the class has met most often.
 
@@ -15,7 +15,7 @@ Benedetta Marangoni has collected these thirty entries for the school of {{colon
 
 The order follows the path of the chapter. The first group concerns the function and its sets, the second the graph and the values read on it, the third behaviour and symmetries. The fourth group collects the transformations of the graph and the properties that decide whether a function can be inverted, the fifth the inverse, composition and functions used as models. Each group contains six entries.
 
-## [tit] Functions and sets {#insiemi}
+## Functions and sets {#insiemi}
 
 **Function.** A rule that associates with each element of a set, the domain, exactly one element of another set, the codomain. Different inputs may have the same output; one and the same input with two outputs puts the rule outside the definition.
 
@@ -29,7 +29,7 @@ The order follows the path of the chapter. The first group concerns the function
 
 **Preimage.** The set of the inputs that produce a given output. For $x^2$ the preimage of 9 is $\{-3;3\}$, that of $-1$ is empty; on the graph it is read by intersecting with the corresponding horizontal line.
 
-## [tit] Graph and values {#grafico}
+## Graph and values {#grafico}
 
 **Graph.** The set of the points $(x;f(x))$ of the plane, as $x$ varies in the domain. A drawing on a limited window suggests properties, and proving them requires the formula.
 
@@ -43,7 +43,7 @@ The order follows the path of the chapter. The first group concerns the function
 
 **Asymptote.** A line to which the graph comes closer and closer. For $1/x$ the axes are asymptotes; for $20I/(I+300)$ the line of height 20 is a horizontal asymptote, which the function comes close to without reaching.
 
-## [tit] Behaviour and symmetries {#andamento}
+## Behaviour and symmetries {#andamento}
 
 **Increasing function.** A function for which, on an interval, $x_1<x_2$ implies $f(x_1)\le f(x_2)$; strictly increasing if the inequality between the outputs is strict. The interval must always be stated.
 
@@ -57,7 +57,7 @@ The order follows the path of the chapter. The first group concerns the function
 
 **Absolute maximum.** A value greater than or equal to all the values taken on the whole domain. For a parabola on an interval the absolute maximum lies at the vertex or at an end point, and it may be missing if the domain is open.
 
-## [tit] Transformations and correspondences {#trasformazioni}
+## Transformations and correspondences {#trasformazioni}
 
 **Translation.** The rigid shift of a graph: $f(x)+k$ shifts it vertically by $k$, $f(x-h)$ horizontally by $h$, to the right if $h>0$. The minus sign in the argument is deceptive, and following a point avoids the mistake.
 
@@ -71,7 +71,7 @@ The order follows the path of the chapter. The first group concerns the function
 
 **Bijective function.** An injective and surjective function, which puts each element of the domain in correspondence with a single element of the codomain and vice versa. Only bijective functions have an inverse defined on the whole codomain.
 
-## [tit] Inverse, composition and models {#inversa}
+## Inverse, composition and models {#inversa}
 
 **Inverse function.** The function $f^{-1}$ that associates with each output of a bijective function the input it comes from, with $f^{-1}(f(x))=x$ and $f(f^{-1}(y))=y$. The symbol $f^{-1}$ indicates the inverse and has nothing to do with the reciprocal $1/f$.
 
@@ -87,13 +87,13 @@ The order follows the path of the chapter. The first group concerns the function
 
 ## To check the entries {#verifica}
 
-::: esercizio [blocco] Domain, image, preimage [base]
+::: esercizio Domain, image, preimage [base]
 For $f(x)=\sqrt{x-1}$ with codomain $\mathbb R$, find the natural domain, the image and the preimage of 3. Is the function surjective?
 >>> soluzione
 Domain $[1;+\infty)$, image $[0;+\infty)$; the preimage of 3 is found from $\sqrt{x-1}=3$, that is $x=10$. With codomain $\mathbb R$ the function is not surjective, because the negative values are left out of the image.
 :::
 
-::: esercizio [blocco] A transformation to be read [base]
+::: esercizio A transformation to be read [base]
 Describe how the graph of $g(x)=2\,|x-1|-3$ is obtained from that of $|x|$, and find the lowest point.
 >>> soluzione
 $|x-1|$ shifts the point of the graph to the right by 1; the factor 2 stretches vertically; the $-3$ lowers it by 3. The point ends up at $(1;-3)$, which is the lowest point.

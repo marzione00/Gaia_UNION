@@ -1,17 +1,17 @@
 ---
 id: m03
 titolo: The band of the Domus vitreae Liva
-sottotitolo: [sottotitolo] Field chapter in the pressurised greenhouses, where the temperature band of the crops, the distances from the lamps and the ratios of quantities lead to absolute-value inequalities, to fractional ones with their forbidden points, to those with radicals and to systems of inequalities
+sottotitolo: Field chapter in the pressurised greenhouses, where the temperature band of the crops, the distances from the lamps and the ratios of quantities lead to absolute-value inequalities, to fractional ones with their forbidden points, to those with radicals and to systems of inequalities
 tipo: capitolo
 livello: approfondisci
 minuti: 50
 luogo: sito:serre
 concetti: absolute value as distance; absolute-value inequalities; rational inequalities and excluded points; inequalities with radicals; systems of inequalities; intervals, intersection and union
-fonti: [fonti] Matematica di base, course book, chapter “Inequalities”, paragraphs “Fractions: distinguishing zeros and forbidden points”, “The absolute value measures a distance” and “Radicals: first the sign, then the square”
+fonti: Matematica di base, course book, chapter “Inequalities”, paragraphs “Fractions: distinguishing zeros and forbidden points”, “The absolute value measures a distance” and “Radicals: first the sign, then the square”
 c-fl: flux
 c-yr: year
 ---
-## [tit] The temperature band {#fascia}
+## The temperature band {#fascia}
 
 In the Domus vitreae Liva ten growers produce food for {{colonia}}. At this distance the star gives an energy flux {{fl|2}} times the one the Earth receives from the Sun, and a year on the planet lasts about {{yr|0}} Earth days: the greenhouses follow seasons of their own, set by lamps and heaters more than by the sky. Outside the mean temperature is {{Tc|0}} degrees; inside, Mirella Scarabelli, the grower in charge, keeps the tomatoes between 19 and 25 degrees.
 
@@ -19,7 +19,7 @@ Galeazzo Malaspina spends a week in the greenhouses for his end-of-year project.
 
 Mirella says that the band changes during the year, because at flowering time the tomatoes stand the heat less well, and the condition becomes $|T-21|\le2$, that is $19\le T\le23$. The centre and the half-width change with the season of the plants, and the control panel reads them from a table. Galeazzo notices that the two bands have the same lower end point and different upper ones, and that the flowering band is contained in the normal one.
 
-## [tit] The absolute value is a distance {#distanza}
+## The absolute value is a distance {#distanza}
 
 The absolute value $|x-c|$ is the distance between $x$ and $c$ on the line. The condition $|x-c|\le r$, with $r\ge0$, requires $x$ to be at most $r$ away from $c$, and translates into
 $$c-r\le x\le c+r.$$
@@ -29,7 +29,7 @@ The sign of the threshold has to be looked at before any calculation. An absolut
 
 Galeazzo then recalls a mistake seen in class: anyone who mechanically expands $|x-2|<-1$ into $-(-1)<x-2<-1$ obtains a contradictory chain and gets confused, while it was enough to observe that a distance is never negative.
 
-## [tit] Two lamps {#lampade}
+## Two lamps {#lampade}
 
 Along the bench of the seedlings there are two lamps, one metre to the left and one metre to the right of the centre. A sensor must be placed at a point where the sum of the distances from the two lamps is at most 4 metres, because the cable that connects it to both has that length. With the axis along the bench and the origin at the centre, Galeazzo writes
 $$|x-1|+|x+1|\le4.$$
@@ -37,7 +37,7 @@ The expressions inside the absolute values change sign at $-1$ and at 1, and div
 
 Geometry explains the result without calculation. Between the two lamps the sum of the distances is always 2, the distance between the lamps themselves; outside, each unit of movement outwards increases the sum by 2. The graph of the sum has a horizontal stretch between $-1$ and 1 and two slanting stretches outside, and cuts the threshold 4 at $-2$ and at 2.
 
-## [tit] Fractions: zeros and forbidden points {#frazioni}
+## Fractions: zeros and forbidden points {#frazioni}
 
 Mirella measures the efficiency of the irrigation system with a ratio of two quantities, and the ratio must be positive or zero for the plant to work in the right direction. In simplified form, the condition is
 $$\frac{x-1}{x+2}\ge0,$$
@@ -49,7 +49,7 @@ The course book shows a more insidious case. In the inequality
 $$\frac{(x-2)^2}{x-2}\ge0$$
 the quotient can be simplified to $x-2$, but only where it exists, that is for $x\neq2$. The simplified inequality would require $x\ge2$; intersecting with the domain leaves $(2;+\infty)$. The point 2, at which the starting expression does not exist, stays excluded even though the requirement includes equality.
 
-## [tit] A quotient to be simplified {#semplificare}
+## A quotient to be simplified {#semplificare}
 
 For the last check of the week Mirella uses a longer formula, and Galeazzo treats it with the method of the course book. The inequality is
 $$\frac{2x^2-5x+2}{x^2+x-6}\le0.$$
@@ -57,7 +57,7 @@ The numerator factorises by grouping: $2x^2-4x-x+2=2x(x-2)-(x-2)=(2x-1)(x-2)$. T
 
 The same study of signs serves for domains. The root $\sqrt{(x-1)/(x+2)}$ exists where the quotient is positive or zero and the denominator is different from zero, that is, from what we saw before, on $(-\infty;-2)\cup[1;+\infty)$. A fractional inequality, in this case, decides where an expression has a meaning.
 
-## [tit] Roots: first the sign, then the square {#radici}
+## Roots: first the sign, then the square {#radici}
 
 Squaring preserves the order among positive or zero numbers, and only among them: $-3<2$, but $9>4$. To compare a root with another expression we must therefore check the domain and the sign of the other side before squaring.
 
@@ -65,7 +65,7 @@ Galeazzo solves $\sqrt{x+2}<x$. The domain of the root is $x\ge-2$. Since the ro
 
 The opposite direction requires the cases to be separated. In the inequality $\sqrt{x+2}\ge x$, all the values of the domain with $x\le0$ already satisfy it, because a root is positive or zero and the right-hand side is negative or zero. For $x>0$ we can square: $x+2\ge x^2$, that is $(x-2)(x+1)\le0$, true between $-1$ and 2, and so, with $x>0$, for $0<x\le2$. Uniting the two groups we obtain $[-2;2]$. The choice of the cases depends on the direction of the inequality, even when the expressions are the same.
 
-## [tit] Several conditions together {#sistemi}
+## Several conditions together {#sistemi}
 
 A system of inequalities requires several conditions to hold together, and its solution is the intersection of the single solutions. In the greenhouses the temperature must be within the band, $|T-22|\le3$, and a second rule, linked to humidity, requires $T\ge20$ during the irrigation hours. The intersection of $[19;25]$ with $[20;+\infty)$ is $[20;25]$. Galeazzo draws the two conditions on separate rows and a third row with only the values covered by both, as in the introductory chapter.
 
@@ -77,19 +77,19 @@ The absolute value is a distance, and the inequalities that contain it are read 
 
 ## Check questions {#controllo}
 
-::: esercizio [blocco] A distance [avanzato]
+::: esercizio A distance [avanzato]
 Solve $|2x-3|\le5$ and $|2x-3|>5$, and explain why the two sets are complementary.
 >>> soluzione
 The first is equivalent to $-5\le2x-3\le5$, that is $-1\le x\le4$. The second to $2x-3<-5$ or $2x-3>5$, that is $x<-1$ or $x>4$. The two conditions are the negation of each other, so every real number satisfies exactly one of the two.
 :::
 
-::: esercizio [blocco] A quotient [avanzato]
+::: esercizio A quotient [avanzato]
 Solve $\dfrac{x+3}{x-1}<0$.
 >>> soluzione
 The numerator is zero at $-3$, the denominator at 1, which is excluded. The quotient is negative between $-3$ and 1. The strict requirement excludes $-3$ too: the set is $(-3;1)$.
 :::
 
-::: esercizio [blocco] A root [avanzato]
+::: esercizio A root [avanzato]
 Solve $\sqrt{x+6}<x$.
 >>> soluzione
 The domain is $x\ge-6$, and the strict inequality requires $x>0$. Squaring: $x+6<x^2$, that is $(x-3)(x+2)>0$, true for $x<-2$ or $x>3$. With $x>0$ what is left is $(3;+\infty)$; at 3 the two sides are equal, so the end point is excluded.

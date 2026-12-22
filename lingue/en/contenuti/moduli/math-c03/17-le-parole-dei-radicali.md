@@ -1,13 +1,13 @@
 ---
 id: m17
 titolo: The words of radicals
-sottotitolo: [sottotitolo] Reasoned glossary of the terms met in the modules of the planet, from the principal root to the extraneous solution, with the correct use of each and the mistake that most often goes with it
+sottotitolo: Reasoned glossary of the terms met in the modules of the planet, from the principal root to the extraneous solution, with the correct use of each and the mistake that most often goes with it
 tipo: glossario
 livello: base
 minuti: 25
 luogo: base
 concetti: square root and nth root; even index and odd index; domain of a radical; root of a square and absolute value; estimating and comparing radicals; irrational numbers; properties of product and quotient; invariance property of ratios; extracting and moving factors under a root; like radicals; powers with rational exponents; rationalisation; nested radicals; radical equations and extraneous solutions; Pythagorean theorem and distances; scaling laws; Heron's method; approximation and significant figures; checking equivalent forms
-fonti: [fonti] Matematica di base, course book, chapter “Radicals”, paragraphs from “Even index and odd index” to “Review and connections”; unit “Radicals” of the guided path
+fonti: Matematica di base, course book, chapter “Radicals”, paragraphs from “Even index and odd index” to “Review and connections”; unit “Radicals” of the guided path
 ---
 Elena Castagnola has prepared these entries for the school of {{colonia}}, collecting the words that Nora Buscaglia had underlined in the notebooks of the mine, of the beacon and of the abandoned greenhouses. For each entry you will find a definition, an example and, when there is one, the mistake that turns up most often in homework.
 
@@ -15,7 +15,7 @@ Elena Castagnola has prepared these entries for the school of {{colonia}}, colle
 
 The entries follow the path of someone who meets a root in a project: first the names of the parts and the domain, then the numbers that roots produce and the way to approximate them, then the properties that transform a radical, then the equivalent forms to choose from, and finally the equations and laws in which roots appear in the work of the colony. Each group collects six terms.
 
-## [tit] The parts of a radical {#parti}
+## The parts of a radical {#parti}
 
 **Square root.** For a number $a\ge0$, the positive or zero number whose square is $a$; it is written $\sqrt a$. We have $\sqrt{49}=7$, and the number $-7$, whose square is also 49, stays outside the definition.
 
@@ -29,7 +29,7 @@ The entries follow the path of someone who meets a root in a project: first the 
 
 **Domain of a radical.** The set of the values of the variable for which the radical has a meaning. For $\sqrt{5-x}$ it is $x\le5$; for $\sqrt[3]{5-x}$ it is the whole set of the reals. It is established before any calculation.
 
-## [tit] Numbers and their digits {#numeri}
+## Numbers and their digits {#numeri}
 
 **Irrational number.** A real number that is impossible to write as a fraction of integers; its decimal form is infinite and without a period. Irrational numbers include $\sqrt2$, $\sqrt3$ and the square root of every integer that is not a perfect square.
 
@@ -43,7 +43,7 @@ The entries follow the path of someone who meets a root in a project: first the 
 
 **Relative error.** The ratio of the error to the value of the quantity. For a quantity proportional to the square root of another it is halved; for one proportional to the square it doubles.
 
-## [tit] The properties {#proprieta}
+## The properties {#proprieta}
 
 **Product property.** For $a\ge0$ and $b\ge0$ we have $\sqrt a\cdot\sqrt b=\sqrt{ab}$, and the same with any index. Applying it to two negative radicands, as in $\sqrt{-4}\cdot\sqrt{-9}$, produces a result that is meaningless among the reals.
 
@@ -57,7 +57,7 @@ The entries follow the path of someone who meets a root in a project: first the 
 
 **Like radicals.** Radicals with the same index and the same radicand, which are added the way like terms are: $3\sqrt2+5\sqrt2=8\sqrt2$. The sum $\sqrt2+\sqrt3$ stays as it is, and writing it as $\sqrt5$ is a mistake.
 
-## [tit] Equivalent forms {#forme}
+## Equivalent forms {#forme}
 
 **Power with a rational exponent.** For $a>0$ and a fraction $m/n$ with $n\ge2$, the form $a^{m/n}=\sqrt[n]{a^m}=(\sqrt[n]a)^m$. It makes it possible to use all the rules of powers for roots, as in $8^{2/3}=4$.
 
@@ -71,7 +71,7 @@ The entries follow the path of someone who meets a root in a project: first the 
 
 **Geometric mean.** For two positive numbers $a$ and $b$, the number $\sqrt{ab}$, always less than or equal to the arithmetic mean $(a+b)/2$. It is the side of the square that has the same area as the rectangle with sides $a$ and $b$.
 
-## [tit] Equations and laws {#leggi}
+## Equations and laws {#leggi}
 
 **Radical equation.** An equation in which the unknown appears under the root sign, such as $\sqrt{x+6}=x$. It is solved by isolating the radical and raising to the power of the index, and then the candidates are checked.
 
@@ -87,13 +87,13 @@ The entries follow the path of someone who meets a root in a project: first the 
 
 ## To check the entries {#verifica}
 
-::: esercizio [blocco] Principal root and domain [base]
+::: esercizio Principal root and domain [base]
 State the domain of $\sqrt{x-3}$ and of $\sqrt[3]{x-3}$, then explain why $\sqrt{(x-3)^2}$ equals $|x-3|$ and which entry of the glossary justifies it.
 >>> soluzione
 The first radical has an even index and requires $x\ge3$; the second has an odd index and exists for every real $x$. The value of $\sqrt{(x-3)^2}$ must be positive or zero by the definition of principal root, and the positive or zero number with square $(x-3)^2$ is $|x-3|$. The entries involved are “Principal root” and “Absolute value”.
 :::
 
-::: esercizio [blocco] Alike or not [base]
+::: esercizio Alike or not [base]
 Simplify $\sqrt{50}+\sqrt{18}-\sqrt8$ and state which entries of the glossary you used.
 >>> soluzione
 Taking out the square factors: $\sqrt{50}=5\sqrt2$, $\sqrt{18}=3\sqrt2$, $\sqrt8=2\sqrt2$. The three radicals are alike, and the sum is $(5+3-2)\sqrt2=6\sqrt2$. The entries used are “Taking a factor out of the root” and “Like radicals”; without the first the radicals would look different and the sum would still have to be done.

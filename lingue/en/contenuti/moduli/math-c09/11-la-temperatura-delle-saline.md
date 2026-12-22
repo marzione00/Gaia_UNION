@@ -1,13 +1,13 @@
 ---
 id: m11
 titolo: The temperature of the salt pans
-sottotitolo: [sottotitolo] At the outpost that studies salt-loving organisms, a dialogue on how to build a sinusoid for the temperature of a day almost thirty-four hours long: mean level, amplitude, period and phase, the inequality of the hottest hours, the asymmetry between warming and cooling and the sudden drop of an eclipse
+sottotitolo: At the outpost that studies salt-loving organisms, a dialogue on how to build a sinusoid for the temperature of a day almost thirty-four hours long: mean level, amplitude, period and phase, the inequality of the hottest hours, the asymmetry between warming and cooling and the sudden drop of an eclipse
 tipo: dialogo
 livello: approfondisci
 minuti: 35
 luogo: sito:avamposto
 concetti: sinusoids, amplitude, period and phase; trigonometric inequalities; trigonometric equations; inverse trigonometric functions; selecting solutions in an interval
-fonti: [fonti] Matematica di base, course book, chapter “Trigonometria”, paragraphs “Equazioni e famiglie di soluzioni”, “Disequazioni goniometriche” and “Dal cerchio al tempo: costruire una sinusoide”; the sensor data and the dialogue are invented
+fonti: Matematica di base, course book, chapter “Trigonometria”, paragraphs “Equazioni e famiglie di soluzioni”, “Disequazioni goniometriche” and “Dal cerchio al tempo: costruire una sinusoide”; the sensor data and the dialogue are invented
 c-om: 2*3.14159265/dayH
 c-tmax: 4+dayH/2
 c-t1: 4+2.4189*dayH/(2*3.14159265)
@@ -87,25 +87,25 @@ A sinusoid is built from four pieces of information: the mean level, which is th
 
 ## Check questions {#controllo}
 
-::: esercizio [blocco] A sinusoid from the data [avanzato]
+::: esercizio A sinusoid from the data [avanzato]
 One of the salt pans oscillates between 22 and 30 degrees, with the minimum at 5 and a period of {{dayH|1}} hours. Write the function of the temperature.
 >>> soluzione
 Mean level 26, amplitude 4, angular frequency $\omega=2\pi/{{dayH|2}}$: $T(t)=26-4\cos\big(\omega(t-5)\big)$. Check: $T(5)=22$.
 :::
 
-::: esercizio [blocco] The cool hours [avanzato]
+::: esercizio The cool hours [avanzato]
 With the model of the dialogue, for how many hours a day does the temperature stay below 23 degrees?
 >>> soluzione
 $27-8\cos u<23$ gives $\cos u>\tfrac12$, that is $-\tfrac\pi3<u<\tfrac\pi3$ in one cycle. The interval is $\tfrac{2\pi}3$, a third of the cycle: about ${{dayH|2}}/3$ hours, a little more than eleven.
 :::
 
-::: esercizio [blocco] The same model on Earth [avanzato]
+::: esercizio The same model on Earth [avanzato]
 With the same curve and a period of 24 hours, for how many hours would the temperature exceed 33 degrees?
 >>> soluzione
 The fraction of the cycle stays $(3.864-2.419)/(2\pi)\approx0.230$, so about $0.230\cdot24\approx5.5$ hours.
 :::
 
-::: esercizio [blocco] The delay of the temperature [avanzato]
+::: esercizio The delay of the temperature [avanzato]
 If the maximum temperature fell six hours after local noon, by what fraction of the period would it be out of phase with the light, in a day of {{dayH|1}} hours? Express the phase difference in radians.
 >>> soluzione
 The fraction is $6/{{dayH|2}}$, and the phase difference is $2\pi\cdot6/{{dayH|2}}$ radians, a little more than a sixth of a turn.

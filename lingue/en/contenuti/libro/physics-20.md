@@ -584,7 +584,7 @@ One mole of monatomic ideal gas is compressed reversibly from $300\un{K}$ and vo
 
 ![](fig/physics-20-05.svg "246x178")
 >>> soluzione
-**Relazione.**  $TV^{\gamma-1}$ è costante.
+**Relation.**  $TV^{\gamma-1}$ is constant.
 
 **Calculation.**  $T_f=T_i(V_i/V_f)^{\gamma-1}=300\,2^{2/3}\approx476\un{K}$.
 :::

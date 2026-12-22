@@ -1,21 +1,21 @@
 ---
 id: m01
 titolo: The codes of the radio room
-sottotitolo: [sottotitolo] A field chapter in the colony’s radio room, where access codes, shifts and guard teams are assigned, to learn the product principle and tree diagrams, arrangements and permutations, with repetition too, combinations, with repetition too, and Pascal’s triangle found again by counting
+sottotitolo: A field chapter in the colony’s radio room, where access codes, shifts and guard teams are assigned, to learn the product principle and tree diagrams, arrangements and permutations, with repetition too, combinations, with repetition too, and Pascal’s triangle found again by counting
 tipo: capitolo
 livello: base
 minuti: 45
 luogo: colonia
 concetti: product rule for counting; permutations of k objects; permutations; permutations with repetition; combinations; combinations with repetition; binomials and Pascal's triangle
-fonti: [fonti] Matematica di base, course book, chapter “Combinatoria, probabilità e statistica”, paragraphs “Conteggio di esiti e configurazioni”, with the sub-paragraph “Contare attraverso le scelte”, and “Ordine e ripetizione”, with the sub-paragraph “Il binomio ritrovato attraverso il conteggio”; unit “Combinatorics, probability and statistics” of the guided path
+fonti: Matematica di base, course book, chapter “Combinatoria, probabilità e statistica”, paragraphs “Conteggio di esiti e configurazioni”, with the sub-paragraph “Contare attraverso le scelte”, and “Ordine e ripetizione”, with the sub-paragraph “Il binomio ritrovato attraverso il conteggio”; unit “Combinatorics, probability and statistics” of the guided path
 ---
-## [tit] The radio room {#sala}
+## The radio room {#sala}
 
 At the centre of {{colonia}}, under the main hall, is the radio room: from here the messages leave for the mines on the sea floor, the outposts and the {{villaggio}}, and here arrive the alarms of the weather stations when a storm approaches from the sea. Leopoldo Cicognani, who runs the room and keeps the colony’s statistics, has to renew the access codes, organise the guard shifts and form the teams for stormy nights. Annunziata Varchi takes the class to follow the work, because each of his questions begins with the same words: in how many ways?
 
 Ippolito Gualandi proposes listing all the possibilities. Annunziata answers that a list works for small cases and becomes impossible for large ones, and that combinatorics serves to count without listing. Before any formula, however, three questions have to be answered: what distinguishes two outcomes, whether the order matters and whether an object can be used again.
 
-## [tit] Counting through choices {#prodotto}
+## Counting through choices {#prodotto}
 
 The simplest code of the radio room is formed by a letter, A or B, followed by a digit between 1 and 3. Ippolito draws a tree: two branches start from the root, one for each letter, and from each letter three branches start, one for each digit. The leaves are six, A1, A2, A3, B1, B2, B3, and each code appears only once.
 
@@ -27,7 +27,7 @@ The access codes of the room are longer: three digits from 0 to 9. If the digits
 
 Sometimes it is best to count the opposite. Ippolito wants to know how many of the 1000 codes with repetition contain at least one zero. Counting them directly would require distinguishing the codes with one, two or three zeros; it is simpler to count those without zeros, $9\cdot9\cdot9=729$, and subtract them from the total: $1000-729=271$ codes contain at least one zero. Passing to the complement turns an “at least one” condition, which breaks up into many cases, into a “none” condition, which is counted with a single product.
 
-## [tit] Arrangements and permutations {#disposizioni}
+## Arrangements and permutations {#disposizioni}
 
 Annunziata gives a name to the cases met. A simple arrangement of $k$ elements chosen from $n$ distinct elements is an ordered sequence of $k$ different elements; their number is
 $$D_{n,k}=n(n-1)(n-2)\cdots(n-k+1)=\frac{n!}{(n-k)!},$$
@@ -39,7 +39,7 @@ If some elements are indistinguishable, swapping them does not produce new outco
 $$\frac{7!}{2!\,2!}=\frac{5040}4=1260.$$
 In general, with $n$ elements divided into groups of equal elements of multiplicities $n_1,\dots,n_r$, the count is $n!/(n_1!\cdots n_r!)$.
 
-## [tit] Combinations {#combinazioni}
+## Combinations {#combinazioni}
 
 For stormy nights Leopoldo has to form a team of three people from the ten operators of the room. The team is a group, and the order in which the people are chosen does not matter. Arrangements count each group of three people $3!=6$ times, once for each possible order, and so the groups are
 $$\binom{10}{3}=\frac{D_{10,3}}{3!}=\frac{720}6=120.$$
@@ -50,11 +50,11 @@ Annunziata compares the two problems. If the three people had different tasks, o
 
 Ippolito notes a symmetry: choosing the three operators of the team is equivalent to choosing the seven who stay at rest, and indeed $\binom{10}3=\binom{10}7$. In general $\binom nk=\binom n{n-k}$.
 
-## [tit] A check with the list {#elenco}
+## A check with the list {#elenco}
 
 Annunziata asks the class to check the formulas on a case small enough to be listed. From four operators, Aldo, Benno, Carla and Delia, two people are chosen. The pairs without order are AB, AC, AD, BC, BD, CD: six, as $\binom42=4\cdot3/2=6$ predicts. The ordered pairs, with a first and a second shift, are twice as many, twelve, because each pair appears as AB and as BA, and indeed $D_{4,2}=4\cdot3=12$. The list confirms the formula and shows the reason for dividing by $2!$: each group of two people corresponds to two sequences. A check of this type, on a reduced case, almost always uncovers a badly chosen formula.
 
-## [tit] With repetition and without order {#ripetizione}
+## With repetition and without order {#ripetizione}
 
 The last problem of the morning concerns batteries. Leopoldo has to send three spare batteries, all the same, to the four stations of the coast, and a station may receive more than one or none. In how many ways can he distribute them? The order does not matter, because the batteries are the same, and repetitions are allowed, because a station may receive more than one.
 
@@ -62,7 +62,7 @@ Annunziata shows a trick. Each distribution is written with three stars, one per
 $$\binom63=20\ \text{distributions}.$$
 In general, to choose $k$ objects from $n$ types with repetition and without order, we need $k$ stars and $n-1$ bars, and the possibilities are $\binom{n+k-1}k$.
 
-## [tit] The triangle found again by counting {#tartaglia}
+## The triangle found again by counting {#tartaglia}
 
 Before leaving, Annunziata connects counting with algebra. In the expansion of $(a+b)^n$ we choose from each of the $n$ factors either $a$ or $b$. The term $a^{n-k}b^k$ is obtained by choosing the $k$ factors from which to take $b$, and the ways are $\binom nk$:
 $$(a+b)^n=\sum_{k=0}^{n}\binom nk a^{n-k}b^k.$$
@@ -76,19 +76,19 @@ Counting without listing requires deciding what distinguishes two outcomes, whet
 
 ## Check questions {#controllo}
 
-::: esercizio [blocco] Codes with one letter and two digits [base]
+::: esercizio Codes with one letter and two digits [base]
 How many codes are formed with one letter out of five, followed by two digits from 0 to 9 that may be repeated? And if the two digits must be different?
 >>> soluzione
 With repetition: $5\cdot10\cdot10=500$. With different digits: $5\cdot10\cdot9=450$.
 :::
 
-::: esercizio [blocco] A team or three tasks [base]
+::: esercizio A team or three tasks [base]
 From eight operators two people are chosen. How many pairs can be formed? And in how many ways can a day shift and a night shift be assigned to two different people?
 >>> soluzione
 Pairs without order: $\binom82=28$. Distinct shifts: $8\cdot7=56$, twice as many, because each pair gives two assignments.
 :::
 
-::: esercizio [blocco] Anagrams [base]
+::: esercizio Anagrams [base]
 How many distinct anagrams does the word RADAR have?
 >>> soluzione
 Five letters, with R and A repeated twice: $5!/(2!\,2!)=120/4=30$.

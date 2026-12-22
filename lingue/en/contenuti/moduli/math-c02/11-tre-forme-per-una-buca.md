@@ -1,13 +1,13 @@
 ---
 id: m11
 titolo: Three forms for one hole
-sottotitolo: [sottotitolo] Dialogue beside the wreck of a crashed science ship, about the pit dug by the impact and about three different ways of writing the same polynomial that describes its profile, to understand which form answers which question and why passing from one form to another is the heart of algebra
+sottotitolo: Dialogue beside the wreck of a crashed science ship, about the pit dug by the impact and about three different ways of writing the same polynomial that describes its profile, to understand which form answers which question and why passing from one form to another is the heart of algebra
 tipo: dialogo
 livello: approfondisci
 minuti: 30
 luogo: sito:relitto
 concetti: quadratic trinomial; notable products; zeros and multiplicity; identity and checking by expansion; algebraic fractions and domain
-fonti: [fonti] Matematica di base, course book, chapter “Algebra”, paragraphs “Factorising: reading distributivity backwards” and “Algebraic fractions and domain”; the dialogue is invented
+fonti: Matematica di base, course book, chapter “Algebra”, paragraphs “Factorising: reading distributivity backwards” and “Algebraic fractions and domain”; the dialogue is invented
 ---
 ## The scene {#scena}
 
@@ -78,7 +78,7 @@ $$h(x)=(x-3)^2-9+5=(x-3)^2-4.$$
 
 **Ermanno.** The lesson is that we choose the form after reading the question. A good algebraist changes form the way a technician changes tool.
 
-## [tit] How much material is needed {#materiale}
+## How much material is needed {#materiale}
 
 After the dialogue Ermanno has to estimate how much earth is needed to fill the pit. He needs the area of the cross-section along the axis, that is the area between the profile and ground level, from $x=1$ to $x=5$. Without the tools of calculus, Ermanno uses an ancient result: Archimedes proved, in his treatise on the quadrature of the parabola, that the area of a parabolic segment is four thirds of the inscribed triangle with the same base and its vertex at the point farthest from the base. Equivalently, it is two thirds of the rectangle that contains it.
 
@@ -90,19 +90,19 @@ The dialogue compares three ways of writing the same polynomial of the second de
 
 ## Check questions {#controllo}
 
-::: esercizio [blocco] The three forms [avanzato]
+::: esercizio The three forms [avanzato]
 Write $x^2-8x+12$ in factorised form and in completed form. What can be read from each?
 >>> soluzione
 Two numbers with sum $-8$ and product 12 are $-2$ and $-6$: $(x-2)(x-6)$, which shows the zeros 2 and 6, both simple. Moreover $x^2-8x=(x-4)^2-16$, so $x^2-8x+12=(x-4)^2-4$, which shows the minimum $-4$ at $x=4$ and the symmetry about $x=4$, which is exactly halfway between the zeros 2 and 6.
 :::
 
-::: esercizio [blocco] A hill [avanzato]
+::: esercizio A hill [avanzato]
 Does the polynomial $x^2-6x+11$ have real zeros? Use the completed form to answer.
 >>> soluzione
 $x^2-6x+11=(x-3)^2+2$. The square is never negative, so the polynomial is at least 2 and always stays away from zero; there are no real zeros, and no factorisation with real numbers. No pair of real numbers has sum $-6$ and product 11, and it is the same conclusion seen from another side.
 :::
 
-::: esercizio [blocco] The point halfway [avanzato]
+::: esercizio The point halfway [avanzato]
 In the model $h(x)=x^2-6x+5$, why does the lowest point of the pit fall exactly halfway between the two zeros? Use the factorised form and the completed one.
 >>> soluzione
 The completed form $(x-3)^2-4$ shows that the polynomial takes the same value at $3+t$ and at $3-t$, for every $t$: the profile is symmetric about $x=3$. The zeros 1 and 5, read from the factorised form, must therefore lie at equal distances from 3, and indeed $3-1=5-3=2$. The minimum, which lies on the axis of symmetry, falls halfway between the zeros.

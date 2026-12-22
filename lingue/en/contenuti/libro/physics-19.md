@@ -470,7 +470,7 @@ A sample of ideal diatomic air expands adiabatically and reversibly until its vo
 
 ![](fig/physics-19-16.svg "282x114")
 >>> soluzione
-**Relazione.**  $TV^{\gamma-1}$ è costante.
+**Relation.**  $TV^{\gamma-1}$ is constant.
 
 **Calculation.**  $T_f=300(1/2)^{0.40}\approx227\un{K}$. The value describes an ideal, closed and reversible model, while the real atmosphere is more complex.
 :::

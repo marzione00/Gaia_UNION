@@ -1,19 +1,19 @@
 ---
 id: m05
 titolo: The height of the Silvel arch
-sottotitolo: [sottotitolo] A laboratory under a great rock arch, where the height is obtained from two angles of elevation measured from two points in line and the span from the distances of the two feet and the angle between them; the measurements repeated by the groups estimate the error, and half a degree weighs more than the class expects
+sottotitolo: A laboratory under a great rock arch, where the height is obtained from two angles of elevation measured from two points in line and the span from the distances of the two feet and the angle between them; the measurements repeated by the groups estimate the error, and half a degree weighs more than the class expects
 tipo: laboratorio
 livello: applica
 minuti: 40
 luogo: raro:arco
 concetti: right-angled triangle; tangent; law of sines; law of cosines; inverse trigonometric functions
-fonti: [fonti] Matematica di base, course book, chapter “Trigonometria”, paragraphs “Dai triangoli ai valori notevoli” and “Triangoli qualunque: area, seni e coseni”; the measurements of the groups are invented
+fonti: Matematica di base, course book, chapter “Trigonometria”, paragraphs “Dai triangoli ai valori notevoli” and “Triangoli qualunque: area, seni e coseni”; the measurements of the groups are invented
 ---
-## [tit] The arch {#arco}
+## The arch {#arco}
 
 The Arcus Silvel is a great arch of rock, carved by water and wind in a soft layer beneath a more resistant one. The weight of the rock compresses the arch along its curve, and with a gravity {{gRel|2}} times the Earth’s an arch of the same rock and the same shape must be smaller than its largest twin on Earth. The colony’s guides say that it is 32 metres high and 43 wide. Ottavia Lanzoni asks the class to check this with a clinometer, a tape measure and a laser rangefinder, without climbing the arch.
 
-## [tit] The first measurement: the height {#altezza}
+## The first measurement: the height {#altezza}
 
 The highest point of the arch, the keystone, stands above a hollow full of boulders, and nobody can stand exactly below it to measure the horizontal distance. Corrado Pallavicini, who accompanies the class, suggests the method of the two angles. From a first point $P_1$ we measure the angle of elevation $\alpha$ of the keystone; then we move away by a known distance $d$ along the same direction, to a point $P_2$, and measure the new angle $\beta$, which is smaller.
 
@@ -37,19 +37,19 @@ Adding the height of the eye we obtain about 32.0 metres, as the guides state. T
 
 Nicolò Fabbriani checks the result with the sine rule. In the triangle formed by $P_1$, $P_2$ and the keystone, the angle at $P_2$ is $\beta=40°$, the one at $P_1$ is the supplement of $\alpha$, that is $125°$, and the one at the keystone is $\alpha-\beta=15°$. The distance from $P_2$ to the keystone is $15\cdot\sin125°/\sin15°\approx47.5$ metres, and the difference in height is $47.5\cdot\sin40°\approx30.5$. The two methods give the same number.
 
-## [tit] The second measurement: the span {#luce}
+## The second measurement: the span {#luce}
 
 For the width of the arch we need the two feet, $A$ and $B$, separated by the hollow of the boulders. Corrado stands at a point $O$ from which he sees both, measures with the rangefinder the distances $OA=30.0$ metres and $OB=35.0$ metres, and with the theodolite the angle between the two directions, $82°$. The span is the side opposite the known angle, and the cosine rule gives
 $$AB^2=30^2+35^2-2\cdot30\cdot35\cos82°\approx2125-292=1833,$$
 that is $AB\approx42.8$ metres. The guides said 43: the difference lies within the error of the measurements.
 
-## [tit] A check with the shadow {#ombra}
+## A check with the shadow {#ombra}
 
 In the early afternoon the class finds a third method. The colony’s almanac gives, for that hour, a height of the star of $40°$, and the shadow of the arch’s keystone falls on the ground in front of the hollow. Nicolò marks with a stake the point where the shadow of the keystone falls, and Corrado measures with the rangefinder its horizontal distance from the point of the ground below the keystone, which they now know: about 38.1 metres. The height of the keystone above the ground is the side opposite the angle of $40°$:
 $$38.1\cdot\tan40°\approx38.1\cdot0.839\approx32.0\ \text{metres}.$$
 Three different methods, two angles of elevation, the sine rule and the shadow, give the same value. Ottavia points out that the third method requires no instrument for angles, because the angle is supplied by the almanac, but it depends on the ground on which the shadow falls being level: a slope of a few degrees would change the length of the shadow and therefore the result.
 
-## [tit] How much half a degree weighs {#errore}
+## How much half a degree weighs {#errore}
 
 The groups’ measurements differ by half a degree at most. Ottavia asks how much the height changes. With $\alpha=55.5°$ and $\beta=40°$ we obtain $h\approx29.7$ metres; with $\alpha=55°$ and $\beta=40.5°$ we obtain $h\approx31.9$. Half a degree on a single angle shifts the result by about a metre, and in the worst case by more. The reason lies in the formula: the denominator, $\cot\beta-\cot\alpha\approx0.49$, is a difference between two close numbers, and small errors in each become large in proportion on the difference.
 
@@ -64,25 +64,25 @@ The height of an unreachable point is obtained from two angles of elevation meas
 
 ## Check questions {#controllo}
 
-::: esercizio [blocco] Two angles, one height [medio]
+::: esercizio Two angles, one height [medio]
 From two stations in line, 20 metres apart, the top of a pinnacle is seen at angles of $45°$ and $30°$. How high is the pinnacle above the eye?
 >>> soluzione
 $\cot30°=\sqrt3\approx1.732$ and $\cot45°=1$: $h=20/(1.732-1)\approx27.3$ metres.
 :::
 
-::: esercizio [blocco] The span of another arch [medio]
+::: esercizio The span of another arch [medio]
 From one point, the feet of an arch are 24 and 28 metres away, and the angle between the two directions is $60°$. How wide is the arch?
 >>> soluzione
 $AB^2=576+784-2\cdot24\cdot28\cdot0.5=1360-672=688$, so $AB\approx26.2$ metres.
 :::
 
-::: esercizio [blocco] A longer base [medio]
+::: esercizio A longer base [medio]
 With the stations 30 metres apart, what angle $\beta$ would the second station measure, if the first stays where it sees the keystone at $55°$? Use $h=30.5$ metres and $x=21.4$ metres.
 >>> soluzione
 The second station is at a horizontal distance of $21.4+30=51.4$ metres: $\tan\beta=30.5/51.4\approx0.593$, and $\beta=\arctan0.593\approx30.7°$. The difference between the angles goes from 15 to about 24 degrees.
 :::
 
-::: esercizio [blocco] The height from the shadow [medio]
+::: esercizio The height from the shadow [medio]
 With the star $35°$ above the horizon, the shadow of the top of a pinnacle falls 27 metres from the point below the top, on level ground. How high is the pinnacle?
 >>> soluzione
 $27\tan35°\approx27\cdot0.700\approx18.9$ metres.

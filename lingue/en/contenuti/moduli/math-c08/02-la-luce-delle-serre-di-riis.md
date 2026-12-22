@@ -1,18 +1,18 @@
 ---
 id: m02
 titolo: The light of the Riis greenhouses
-sottotitolo: [sottotitolo] A field chapter in the colony’s greenhouses, where the curve of natural light has to be shifted, reflected and compressed to program the lamps, to learn the graphs of the elementary functions, increasing and decreasing behaviour, even and odd functions, translations, reflections and stretches
+sottotitolo: A field chapter in the colony’s greenhouses, where the curve of natural light has to be shifted, reflected and compressed to program the lamps, to learn the graphs of the elementary functions, increasing and decreasing behaviour, even and odd functions, translations, reflections and stretches
 tipo: capitolo
 livello: applica
 minuti: 45
 luogo: sito:serre
 concetti: elementary functions; increase and decrease; even and odd functions; translations and reflections; dilations
-fonti: [fonti] Matematica di base, course book, chapter “Funzioni”, paragraphs “Grafici delle funzioni elementari” and “Crescita, simmetrie e trasformazioni”, with the sub-paragraph “Confrontare simmetrie e monotonia”; unit “Functions” of the guided path
+fonti: Matematica di base, course book, chapter “Funzioni”, paragraphs “Grafici delle funzioni elementari” and “Crescita, simmetrie e trasformazioni”, with the sub-paragraph “Confrontare simmetrie e monotonia”; unit “Functions” of the guided path
 c-D: dayH/4
 c-kc: 24/dayH
 c-u1: 1-1/pow(dayH/4,2)
 ---
-## [tit] The lamps of the greenhouses {#serre}
+## The lamps of the greenhouses {#serre}
 
 In the Domus vitreae Riis three growers produce part of the food of {{colonia}}. The star, an orange dwarf, sends the planet {{flux|2}} times the light that the Sun sends the Earth, and lamps with red and blue light make up what is missing. The program that switches the lamps on is old, and Ginevra Salimbeni has to rewrite it. She needs a function that describes the natural light in the course of the day, and a second function, obtained from the first, that tells the lamps how much light to add.
 
@@ -22,7 +22,7 @@ The light equals 1 at noon and vanishes at sunrise, $t=-D$, and at sunset, $t=D$
 
 Benedetta Marangoni takes the class to the greenhouses, and Tobia Ranuzzi recognises the shape at once: it is the parabola $y=x^2$ turned upside down and widened. To understand how Ginevra obtains her curves, the class reviews the basic shapes.
 
-## [tit] A catalogue of shapes {#forme}
+## A catalogue of shapes {#forme}
 
 Some functions come back so often that they deserve a name, and knowing their graph makes it possible to draw many others.
 
@@ -37,7 +37,7 @@ Some functions come back so often that they deserve a name, and knowing their gr
 
 Tobia remarks that square and absolute value have the same symmetry and the same minimum, and differ in shape: the absolute value has a sharp point at the origin, the square a smooth curve. Cube and reciprocal are both symmetric about the origin, but the first is defined and increasing everywhere, while the second is missing at zero and decreases separately on its two branches.
 
-## [tit] Increasing and decreasing {#crescita}
+## Increasing and decreasing {#crescita}
 
 A function is increasing on an interval if, for any two inputs $x_1<x_2$ in the interval, we have $f(x_1)\le f(x_2)$; it is strictly increasing if the inequality between the outputs is strict. The definitions of decreasing reverse the order of the outputs. A constant function satisfies the definition of increasing in the broad sense, because it gives back equal outputs.
 
@@ -49,7 +49,7 @@ A function is even if its domain is symmetric about zero and $f(-x)=f(x)$ for ev
 
 The light of the greenhouse is even: $u(-t)=1-(-t)^2/D^2=u(t)$. An hour before noon the same light arrives as an hour after. Benedetta reminds the class to check the domain first: the function $x^2$ restricted to $[0;5]$ has an asymmetric domain, and the question of parity loses its meaning.
 
-## [tit] Shifting a curve {#traslazioni}
+## Shifting a curve {#traslazioni}
 
 The program of the lamps uses the colony’s clock, and the local noon of the greenhouses, in this season, falls at hour $t_0$ of that clock. If $s$ is the time shown by the clock, the hours that have passed since noon are $s-t_0$, and the light is
 $$L(s)=u(s-t_0).$$
@@ -63,7 +63,7 @@ The general rules are four. The graph of $f(x)+k$ is that of $f$ translated vert
 The parabola $y=x^2$ and its translate $y=(x-2)^2+1$, two units to the right and one up. The vertex goes from $(0;0)$ to $(2;1)$, and every other point makes the same shift.
 :::
 
-## [tit] Reflecting and stretching {#dilatazioni}
+## Reflecting and stretching {#dilatazioni}
 
 The lamps must bring the total light to a constant level $C$, chosen for the crops. The light that is missing is $C-L(s)$, that is the curve of the light reflected in the horizontal axis, $-L(s)$, and then translated upwards by $C$. The program of the lamps is therefore
 $$P(s)=C-u(s-t_0)\qquad\text{between sunrise and sunset},$$
@@ -73,7 +73,7 @@ Stretches change the scale. Multiplying the output, $a\,f(x)$, stretches the gra
 
 Tobia finds a use for both. An Earth day at the equinox has about twelve hours of light, and a curve like Ginevra’s would be $u_T(t)=1-t^2/36$. On the planet the day lasts {{dayH|1}} hours, and the same shape is obtained by compressing the Earth curve by a factor $k=24/{{dayH|2}}\approx{{kc|2}}$: $u(t)=u_T(kt)$. If we then want to compare the maximum light with the Earth’s, neglecting the differences between the atmospheres, we multiply by {{flux|2}}: the curve becomes ${{flux|2}}\,u(t)$, lower and narrower than the Earth’s. The horizontal compression comes from the rotation of the planet, the vertical reduction from the distance and the luminosity of the star.
 
-## [tit] The curves of the other seasons {#stagioni}
+## The curves of the other seasons {#stagioni}
 
 The planet’s year lasts {{year|0}} days, and its axis is tilted by about twenty degrees: in the course of the year the length of daylight and the height of the star at noon change. Ginevra does not want to write a new program for every season, and tries to obtain the seasonal curves from the equinox curve with two stretches.
 
@@ -81,7 +81,7 @@ Suppose that in a summer week the light lasts 1.2 times as long and the maximum 
 
 The order of the operations matters little in this case, because one stretch acts on the input and the other on the output. The case of a translation and a stretch on the same axis is different: $u(2(t-1))$ and $u(2t-1)$ are different curves, with the maximum at $t=1$ in the first and at $t=\tfrac12$ in the second. By following the maximum, Tobia avoids mixing them up.
 
-## [tit] A check with points {#controllo-punti}
+## A check with points {#controllo-punti}
 
 Before loading the program, Ginevra checks three points. At sunrise, $s=t_0-D$, the light is $u(-D)=0$ and the lamps give $C$. At noon, $s=t_0$, the light is 1 and the lamps give $C-1$. One hour after noon the light is $1-1/D^2\approx{{u1|2}}$, and the lamps give $C$ minus this value. The symmetry of the program around $t_0$ follows from the parity of $u$, and halves the checks: it is enough to verify the afternoon.
 
@@ -91,19 +91,19 @@ The elementary functions have shapes to be recognised at a glance, with domains,
 
 ## Check questions {#controllo}
 
-::: esercizio [blocco] A translation [medio]
+::: esercizio A translation [medio]
 Describe the graph of $f(x)=(x+3)^2-2$ starting from that of $y=x^2$ and find the minimum.
 >>> soluzione
 $(x+3)^2=(x-(-3))^2$: the parabola shifts 3 units to the left and 2 down. The minimum is $-2$, at $x=-3$. The point $(0;0)$ becomes $(-3;-2)$.
 :::
 
-::: esercizio [blocco] Even, odd or neither [medio]
+::: esercizio Even, odd or neither [medio]
 Establish whether they are even, odd or neither: $f(x)=x^4-3x^2$, $g(x)=x^3+x$, $h(x)=x^2-2x$.
 >>> soluzione
 $f(-x)=x^4-3x^2=f(x)$: even. $g(-x)=-x^3-x=-g(x)$: odd. $h(-x)=x^2+2x$, different from both $h(x)$ and $-h(x)$: neither.
 :::
 
-::: esercizio [blocco] Output or input [medio]
+::: esercizio Output or input [medio]
 Starting from $f(x)=\sqrt x$, describe the graphs of $3\sqrt x$ and of $\sqrt{3x}$, following the point $(4;2)$.
 >>> soluzione
 $3\sqrt x$ stretches vertically: $(4;2)$ becomes $(4;6)$. $\sqrt{3x}$ compresses horizontally by a factor of 3: the output 2 is now obtained for $3x=4$, that is $x=\tfrac43$, and the point becomes $(\tfrac43;2)$.
