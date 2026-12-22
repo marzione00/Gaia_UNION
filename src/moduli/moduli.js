@@ -152,7 +152,7 @@ export function formatNumber(v, digits = null, tex = false, en = inglese) {
     else s = v.toFixed(digits);
     if (s.startsWith('-0') && Number(s) === 0) s = s.slice(1);
     let [int, dec] = s.split('.'); const neg = int.startsWith('-'); if (neg) int = int.slice(1);
-    if (int.length > 4) int = int.replace(/\B(?=(\d{3})+(?!\d))/g, tex ? '\\,' : ' ');
+    if (int.length > 4) int = int.replace(/\B(?=(\d{3})+(?!\d))/g, en ? (tex ? '{,}' : ',') : tex ? '\\,' : ' ');
     return (neg ? (tex ? '-' : '−') : '') + int + (dec ? (en ? '.' : tex ? '{,}' : ',') + dec : '');
 }
 /** The text with its placeholders filled: {{nome}} or {{nome|decimali}}; names of the planet as they are. */
