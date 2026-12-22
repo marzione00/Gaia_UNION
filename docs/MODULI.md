@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.867.810 parole, di cui 426.915 negli esercizi e nelle domande di autovalutazione (15%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.867.813 parole, di cui 426.915 negli esercizi e nelle domande di autovalutazione (15%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -92,7 +92,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 24. Scala, energia, equilibrio e trasformazioni | 18 | 16 | 6 | 22.458 | 17% | 68 | 795 |
 | 25. Oscillazioni, molecole e quantizzazione | 18 | 16 | 6 | 22.315 | 15% | 66 | 735 |
 | 26. Misure, unità e incertezza | 18 | 16 | 6 | 22.444 | 16% | 55 | 670 |
-| 27. Vettori e sistemi di riferimento | 18 | 16 | 6 | 22.726 | 14% | 56 | 735 |
+| 27. Vettori e sistemi di riferimento | 18 | 16 | 6 | 22.729 | 14% | 56 | 735 |
 | 28. Moto rettilineo uniforme | 18 | 16 | 6 | 22.044 | 13% | 51 | 705 |
 | 29. Moto uniformemente accelerato | 18 | 16 | 6 | 22.001 | 14% | 53 | 705 |
 | 30. Traiettorie e lanci | 18 | 16 | 6 | 22.000 | 13% | 56 | 705 |
@@ -2550,15 +2550,15 @@ Concetti: grandezze fisiche e unità di misura; Sistema internazionale e costant
 
 | N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
 |---:|---|---|---|---:|---:|---:|---|
-| 01 | Che cosa significa misurare | Capitolo di campo | Base | 40 | 1696 | 179 | Appulsus Arse |
+| 01 | Che cosa significa misurare | Capitolo di campo | Base | 40 | 1695 | 179 | Appulsus Arse |
 | 02 | Quanto ci si può fidare di un numero | Capitolo di campo | Applica | 45 | 1555 | 200 | Statio tempestatum Marra |
-| 03 | Dalle misure al modello | Capitolo di campo | Approfondisci | 50 | 1578 | 189 | Monolithus Beul |
+| 03 | Dalle misure al modello | Capitolo di campo | Approfondisci | 50 | 1581 | 189 | Monolithus Beul |
 | 04 | Misurare il giorno con un'ombra | Progetto di misura | Approfondisci | 45 | 1130 | 198 | Observatorium Pali |
 | 05 | Venti misure di un perno | Lettura di dati | Applica | 35 | 1112 | 243 | Excubitorium Liri |
 | 06 | Il righello che cade | Laboratorio rapido | Base | 30 | 1170 | 99 | Cippus Lersa |
 | 07 | Quanta polvere cade dal cielo | Stima di Fermi | Applica | 25 | 1102 | 114 | Lapis Tonul |
 | 08 | Perché le incertezze si sommano in quadratura | Dimostrazione | Approfondisci | 40 | 986 | 167 | Saxum Quasil |
-| 09 | Libbre o newton | Errore del colono | Base | 30 | 1000 | 176 | Naufragium Arel |
+| 09 | Libbre o newton | Errore del colono | Base | 30 | 998 | 176 | Naufragium Arel |
 | 10 | Il nonio e il freddo | Biografia di uno strumento | Applica | 35 | 1091 | 131 | Terebra Silal |
 | 11 | Un metro tagliato sul meridiano | Storia di una scoperta | Base | 30 | 1201 | 198 | Castrum primae expeditionis |
 | 12 | Quando la media inganna | Modello e limiti | Approfondisci | 40 | 1206 | 203 | Bolis Marora |
@@ -2578,14 +2578,14 @@ Concetti: grandezze scalari e grandezze vettoriali; modulo, direzione e verso; c
 | N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
 |---:|---|---|---|---:|---:|---:|---|
 | 01 | Frecce sulla sabbia | Capitolo di campo | Base | 45 | 1988 | 131 | Portus Raar |
-| 02 | Comporre spostamenti e velocità | Capitolo di campo | Applica | 50 | 1617 | 123 | Statio tempestatum Line |
+| 02 | Comporre spostamenti e velocità | Capitolo di campo | Applica | 50 | 1618 | 123 | Statio tempestatum Line |
 | 03 | Riferimenti che si muovono e assi che ruotano | Capitolo di campo | Approfondisci | 55 | 1775 | 184 | Observatorium Verver |
 | 04 | La pendenza della duna | Esperimento sul campo | Applica | 40 | 1354 | 127 | Arenae Sacor |
 | 05 | Due funi e una slitta | Esempio svolto | Base | 30 | 1105 | 113 | Excubitorium Neri |
 | 06 | Prua e rotta | Dialogo | Applica | 30 | 1199 | 120 | Pharus Dune |
 | 07 | Perché il prodotto scalare ignora gli assi | Dimostrazione | Approfondisci | 40 | 1121 | 105 | Arcus Ulvel |
 | 08 | Il ritorno sbagliato | Errore del colono | Base | 25 | 1007 | 110 | Naufragium Solel |
-| 09 | La prima mappa | Diario del primo equipaggio | Base | 30 | 1139 | 141 | Castrum primae expeditionis |
+| 09 | La prima mappa | Diario del primo equipaggio | Base | 30 | 1141 | 141 | Castrum primae expeditionis |
 | 10 | Biografia del teodolite | Biografia di uno strumento | Applica | 35 | 1252 | 157 | Monolithus Silter |
 | 11 | Come nacquero i vettori | Storia di una scoperta | Approfondisci | 40 | 1331 | 127 | Bolis Tolo |
 | 12 | I venti dei camini | Lettura di dati | Applica | 35 | 1177 | 145 | Obelisci Tonter |

@@ -1,7 +1,7 @@
 ---
 id: m15
 titolo: La notte dell'eclissi
-sottotitolo: Cronaca di una misura collettiva, cinque stazioni, un'ombra che corre e un orologio in ritardo
+sottotitolo: Cronaca di una misura collettiva, cinque stazioni, un'ombra che corre e un orologio in anticipo
 tipo: cronaca
 livello: applica
 minuti: 30
@@ -20,13 +20,13 @@ c-d3: 30.5-p3
 ---
 ## Dal registro del laboratorio, tre giorni prima {#prima}
 
-Il calcolo delle orbite annuncia per la notte di sabato un'eclissi della stella da parte di una delle lune del pianeta. La luna passerà proprio davanti al disco della stella, e la sua ombra correrà sul paesaggio a nord-ovest di {{colonia}}, lungo una fascia larga qualche decina di chilometri. Nora Lindqvist propone di approfittarne per una misura: la velocità dell'ombra sul suolo, che dipende dal moto della luna e dalla rotazione del pianeta, e che il calcolo prevede di circa ottocento metri al secondo.
+Il calcolo delle orbite annuncia per il pomeriggio di sabato un'eclissi della stella da parte di una delle lune del pianeta. La luna passerà proprio davanti al disco della stella, e la sua ombra correrà sul paesaggio a nord-ovest di {{colonia}}, lungo una fascia larga qualche decina di chilometri. Nora Lindqvist propone di approfittarne per una misura: la velocità dell'ombra sul suolo, che dipende dal moto della luna e dalla rotazione del pianeta, e che il calcolo prevede di circa ottocento metri al secondo.
 
 Il metodo è semplice. Cinque squadre si piazzano in cinque stazioni allineate lungo il percorso dell'ombra, a distanze note dal faro in rovina, che fa da punto di partenza; ciascuna registra l'istante in cui la luce della stella scompare. Le distanze fra le stazioni, misurate con i ricevitori di posizione della colonia, sono di 0; 12,0; 24,5; 37,0 e 49,0 chilometri. Ogni squadra ha un cronometro elettronico, sincronizzato la mattina stessa con l'orologio atomico del laboratorio.
 
-## La notte di sabato {#notte}
+## Il pomeriggio di sabato {#notte}
 
-Alle 23.40 ora della colonia la squadra del faro segnala che la luce si è spenta. Nel giro di un minuto arrivano via radio i tempi delle altre stazioni, misurati a partire da quell'istante: 15,1 secondi per la seconda, 30,5 per la terza, 48,4 per la quarta, 61,2 per la quinta. Dalla quinta stazione Emeka Obi descrive l'arrivo dell'ombra come un muro scuro che avanza sulla pianura, con il bordo leggermente sfumato.
+Alle 14.40 ora della colonia la squadra del faro segnala che la luce si è spenta. Nel giro di un minuto arrivano via radio i tempi delle altre stazioni, misurati a partire da quell'istante: 15,1 secondi per la seconda, 30,5 per la terza, 48,4 per la quarta, 61,2 per la quinta. Dalla quinta stazione Emeka Obi descrive l'arrivo dell'ombra come un muro scuro che avanza sulla pianura, con il bordo leggermente sfumato.
 
 Il primo calcolo è immediato: l'ombra ha percorso {{x5|1}} chilometri in {{t5|1}} secondi, con una velocità di circa {{vs|3}} chilometri al secondo, in buon accordo con la previsione.
 
@@ -42,7 +42,7 @@ La quarta squadra veniva dall'avamposto abitato più lontano. Interrogati, i suo
 
 L'errore è trovato. Il registro del laboratorio riporta il tempo della quarta stazione corretto dell'anticipo dell'orologio, con l'incertezza della correzione, e annota la causa. Il nuovo punto cade sulla retta. Con tutti e cinque i punti, una retta dei minimi quadrati dà una velocità dell'ombra con un'incertezza di circa mezzo punto percentuale.
 
-## Il martedì: che cosa ha insegnato la notte {#lezione}
+## Il martedì: che cosa ha insegnato l'eclissi {#lezione}
 
 Nella riunione del martedì Nora riassume quattro lezioni, che il bollettino della colonia pubblica per tutti.
 
@@ -50,7 +50,7 @@ La prima riguarda il tempo. Una misura fatta in più luoghi richiede orologi sin
 
 La seconda riguarda la riferibilità. L'orologio del rover era un buon orologio, ma nessuno lo confrontava con il riferimento da mesi. Ogni strumento usato in una misura condivisa deve avere una taratura recente e documentata.
 
-La terza riguarda il grafico. Lo scarto della quarta stazione è saltato agli occhi soltanto quando i punti sono stati disegnati; la velocità calcolata con il primo e l'ultimo punto, gli unici usati la sera dell'eclissi, era corretta per caso, perché quei due punti non erano affetti dall'errore. Un calcolo con due soli punti non permette di vedere un punto anomalo.
+La terza riguarda il grafico. Lo scarto della quarta stazione è saltato agli occhi soltanto quando i punti sono stati disegnati; la velocità calcolata con il primo e l'ultimo punto, gli unici usati il giorno dell'eclissi, era corretta per caso, perché quei due punti non erano affetti dall'errore. Un calcolo con due soli punti non permette di vedere un punto anomalo.
 
 La quarta riguarda il modo di trattare un dato sbagliato. Il tempo della quarta stazione non è stato cancellato né sostituito con il valore previsto dalla retta. È stato corretto per una causa identificata e misurata, e la correzione è stata scritta nel registro. Se la causa non fosse stata trovata, il punto sarebbe stato tenuto, segnalato, ed escluso dal calcolo finale con una nota che spiegasse perché.
 

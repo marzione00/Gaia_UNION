@@ -40,7 +40,7 @@ Le componenti della posizione della cima rispetto all'origine sono $AP\sin 40^\c
 
 ## Giorno 7 {#g7}
 
-Il teodolite legge gli angoli al centesimo di grado, ma il bordo della mesa è una cresta frastagliata e la cima vera si riconosce male: chi guarda nel cannocchiale sceglie un punto diverso a seconda della luce. Su una distanza di quasi due chilometri, un errore di un decimo di grado nella direzione sposta il punto di circa tre metri in senso trasversale. È lo scarto che abbiamo trovato ieri. La precisione dello strumento supera di molto quella con cui è definito il bersaglio.
+Il teodolite legge gli angoli al centesimo di grado, ma il bordo della mesa è una cresta frastagliata e la cima vera si riconosce male: chi guarda nel cannocchiale sceglie un punto diverso a seconda della luce. Su una distanza di quasi due chilometri, un errore di un decimo di grado nella direzione sposta il punto di circa tre metri in senso trasversale. È lo scarto che abbiamo trovato due giorni fa. La precisione dello strumento supera di molto quella con cui è definito il bersaglio.
 
 ## Giorno 8 {#g8}
 

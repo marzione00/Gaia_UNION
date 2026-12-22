@@ -343,5 +343,13 @@
  "moli per litro": "moles per litre",
  "hertz": "hertz",
  "newton al metro": "newtons per metre",
- "henry": "henries"
+ "henry": "henries",
+ "bit": "bit",
+ "kg/(m^2 \\cdot anno)": "kg/(m^2 \\cdot year)",
+ "vero": "true",
+ "acciaio": "steel",
+ "matematico": "mathematical",
+ "rotta": "course",
+ "suolo": "ground",
+ "apparente": "apparent"
 }

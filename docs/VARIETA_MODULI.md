@@ -6,12 +6,12 @@ Il programma dei moduli chiede venti moduli per pianeta scritti per quel pianeta
 
 ## Quanto è grande il programma
 
-I 125 pianeti con moduli portano 2365 moduli e 2.867.810 parole, di cui 426.915 nell'autovalutazione (15%), con 8539 esercizi e domande di controllo, 19.004 sezioni e 102.890 minuti di lavoro dichiarati. Le 30 aree della galassia hanno tutte almeno un pianeta con moduli.
+I 125 pianeti con moduli portano 2365 moduli e 2.867.813 parole, di cui 426.915 nell'autovalutazione (15%), con 8539 esercizi e domande di controllo, 19.004 sezioni e 102.890 minuti di lavoro dichiarati. Le 30 aree della galassia hanno tutte almeno un pianeta con moduli.
 
 | Disciplina | Pianeti | Moduli | Parole | Autovalutazione | Esercizi | Concetti distinti |
 |---|---:|---:|---:|---:|---:|---:|
 | Matematica | 25 | 450 | 559.260 | 14% | 1702 | 466 |
-| Fisica | 40 | 720 | 895.049 | 14% | 2658 | 597 |
+| Fisica | 40 | 720 | 895.052 | 14% | 2658 | 597 |
 | Chimica | 25 | 497 | 570.572 | 15% | 1639 | 437 |
 | Biologia | 35 | 698 | 842.929 | 17% | 2540 | 711 |
 
@@ -70,7 +70,7 @@ Parole del modulo più corto e del più lungo nell'ultima colonna.
 | 24. Scala, energia, equilibrio e trasformazioni | Matematica | 18 | 16 | 22.458 | 17% | 68 | 18 | 17 | 963 / 1878 |
 | 25. Oscillazioni, molecole e quantizzazione | Matematica | 18 | 16 | 22.315 | 15% | 66 | 18 | 17 | 1052 / 1750 |
 | 26. Misure, unità e incertezza | Fisica | 18 | 16 | 22.444 | 16% | 55 | 18 | 17 | 866 / 1788 |
-| 27. Vettori e sistemi di riferimento | Fisica | 18 | 16 | 22.726 | 14% | 56 | 20 | 18 | 839 / 1988 |
+| 27. Vettori e sistemi di riferimento | Fisica | 18 | 16 | 22.729 | 14% | 56 | 20 | 18 | 839 / 1988 |
 | 28. Moto rettilineo uniforme | Fisica | 18 | 16 | 22.044 | 13% | 51 | 18 | 17 | 818 / 1658 |
 | 29. Moto uniformemente accelerato | Fisica | 18 | 16 | 22.001 | 14% | 53 | 18 | 18 | 806 / 1563 |
 | 30. Traiettorie e lanci | Fisica | 18 | 16 | 22.000 | 13% | 56 | 18 | 17 | 623 / 1631 |

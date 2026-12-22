@@ -57901,7 +57901,7 @@
      "tipo": "capitolo",
      "livello": "base",
      "minuti": 40,
-     "parole": 1696,
+     "parole": 1695,
      "autovalutazione": 179,
      "esercizi": 3,
      "sezioni": [
@@ -57969,7 +57969,7 @@
      "tipo": "capitolo",
      "livello": "approfondisci",
      "minuti": 50,
-     "parole": 1578,
+     "parole": 1581,
      "autovalutazione": 189,
      "esercizi": 3,
      "sezioni": [
@@ -58161,7 +58161,7 @@
      "tipo": "errore",
      "livello": "base",
      "minuti": 30,
-     "parole": 1000,
+     "parole": 998,
      "autovalutazione": 176,
      "esercizi": 3,
      "sezioni": [
@@ -58492,7 +58492,7 @@
      "Alcuni moduli raccontano come è nato il linguaggio dei vettori e come si misura un angolo sul terreno, altri seguono la colonia mentre guida i droni nel vento, misura la pendenza di una duna e tende un cavo sopra un cratere. Una questione aperta porta fino ai confini della cosmologia, dove ci si chiede se esista un riferimento privilegiato per tutto l'universo. Una raccolta di problemi su tre livelli chiude il percorso."
     ]
    },
-   "parole": 22726,
+   "parole": 22729,
    "autovalutazione": 3083,
    "moduli": [
     {
@@ -58538,7 +58538,7 @@
      "tipo": "capitolo",
      "livello": "applica",
      "minuti": 50,
-     "parole": 1617,
+     "parole": 1618,
      "autovalutazione": 123,
      "esercizi": 2,
      "sezioni": [
@@ -58772,7 +58772,7 @@
      "tipo": "diario",
      "livello": "base",
      "minuti": 30,
-     "parole": 1139,
+     "parole": 1141,
      "autovalutazione": 141,
      "esercizi": 2,
      "sezioni": [

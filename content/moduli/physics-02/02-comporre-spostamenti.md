@@ -26,7 +26,7 @@ c-ls: -ly
 ---
 ## Il diario di una giornata storta {#diario}
 
-La stazione meteorologica della colonia è una torre di traliccio con tre anemometri a diverse altezze, un barometro e una piccola rimessa dove si ricaricano i droni da carico. Kwame Mensah, il pilota più esperto, parte da qui ogni mattina con le consegne per gli avamposti. Il suo diario di volo di un giorno di vento forte comincia così: «Ore 7.10, rotta verso nord, consegna all'avamposto a 12 km. Arrivato con quattro chilometri di scarto verso est. Il vento da ovest era più forte del previsto. Ricalcolo e riparto.»
+La stazione meteorologica della colonia è una torre di traliccio con tre anemometri a diverse altezze, un barometro e una piccola rimessa dove si ricaricano i droni da carico. Kwame Mensah, il pilota più esperto, parte da qui ogni mattina con le consegne per gli avamposti. Il suo diario di volo di un giorno di vento forte comincia così: «Ore 7.10, rotta verso nord, consegna all'avamposto a 12 km. Arrivato con quasi cinque chilometri di scarto verso est. Il vento da ovest era più forte del previsto. Ricalcolo e riparto.»
 
 Lo scarto di Kwame è il risultato di una somma di vettori che lui non aveva fatto. Il drone si muove rispetto all'aria con una velocità che dipende dalla sua spinta e dalla direzione verso cui punta; l'aria si muove rispetto al suolo con la velocità del vento; la velocità del drone rispetto al suolo, quella che conta per arrivare, è la somma delle due. Questo capitolo mostra come si sommano i vettori, prima con i disegni e poi con le componenti, e come la somma diventa uno strumento di navigazione.
 
