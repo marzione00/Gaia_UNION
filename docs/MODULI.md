@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.867.811 parole, di cui 426.915 negli esercizi e nelle domande di autovalutazione (15%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.867.810 parole, di cui 426.915 negli esercizi e nelle domande di autovalutazione (15%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -90,7 +90,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 22. Onde, frequenze e ricostruzione | 18 | 16 | 6 | 22.119 | 14% | 68 | 790 |
 | 23. Reti, conservazione e strategie | 18 | 16 | 6 | 26.069 | 17% | 68 | 795 |
 | 24. Scala, energia, equilibrio e trasformazioni | 18 | 16 | 6 | 22.458 | 17% | 68 | 795 |
-| 25. Oscillazioni, molecole e quantizzazione | 18 | 16 | 6 | 22.316 | 15% | 66 | 735 |
+| 25. Oscillazioni, molecole e quantizzazione | 18 | 16 | 6 | 22.315 | 15% | 66 | 735 |
 | 26. Misure, unità e incertezza | 18 | 16 | 6 | 22.444 | 16% | 55 | 670 |
 | 27. Vettori e sistemi di riferimento | 18 | 16 | 6 | 22.726 | 14% | 56 | 735 |
 | 28. Moto rettilineo uniforme | 18 | 16 | 6 | 22.044 | 13% | 51 | 705 |
@@ -2528,19 +2528,19 @@ Concetti: approssimazione armonica di un minimo; oscillatore armonico ed energia
 | 03 | Le bande dell'aria sopra la stazione Vapa | Capitolo di campo | Approfondisci | 55 | 1691 | 167 | Statio tempestatum Vapa |
 | 04 | Le onde nelle vasche di Fenda | Analogia guidata | Base | 30 | 1133 | 162 | Scalae Fenda |
 | 05 | Le molle recuperate dal relitto Sene | Laboratorio rapido | Applica | 45 | 1126 | 110 | Naufragium Sene |
-| 06 | Le vibrazioni dell'acqua della sorgente Quaqua | Stima di Fermi | Applica | 35 | 1232 | 128 | Scaturigo Quaqua |
+| 06 | Le vibrazioni dell'acqua della sorgente Quaqua | Stima di Fermi | Applica | 35 | 1234 | 128 | Scaturigo Quaqua |
 | 07 | Tre dimostrazioni fra le stromatoliti di Ulton | Dimostrazione | Approfondisci | 40 | 1055 | 181 | Crustae Ulton |
 | 08 | Gli appunti allagati dell'avamposto Neel | Errore del colono | Base | 30 | 1061 | 137 | Excubitorium Neel |
 | 09 | Da Hooke a Born | Storia di una scoperta | Base | 30 | 1052 | 128 | Castrum primae expeditionis |
 | 10 | L'orologio al quarzo dell'osservatorio Duora | Biografia di uno strumento | Applica | 35 | 1119 | 98 | Observatorium Duora |
 | 11 | Il paracadute della sonda Toar | Dialogo | Approfondisci | 35 | 1101 | 163 | Bolis Toar |
 | 12 | Il pennone della stazione Isse | Lettura di dati | Applica | 40 | 1106 | 83 | Statio tempestatum Isse |
-| 13 | La pompa della miniera Rica | Caso della colonia | Approfondisci | 40 | 1083 | 113 | Fodina Rica |
+| 13 | La pompa della miniera Rica | Caso della colonia | Approfondisci | 40 | 1082 | 113 | Fodina Rica |
 | 14 | I confini dei modelli fra i telai di Liar | Modello e limiti | Approfondisci | 40 | 1159 | 153 | Domus vitreae Liar |
 | 15 | Le proteine del sale all'avamposto Nemo | Ponte fra discipline | Applica | 35 | 1115 | 152 | Excubitorium Nemo |
 | 16 | Una passerella verso le serre di Liis | Scienza e società | Base | 30 | 1070 | 148 | Domus vitreae Liis |
 | 17 | Le parole delle oscillazioni e dei livelli | Glossario ragionato | Base | 25 | 1750 | 128 | base delle stazioni |
-| 18 | Problemi | Banca di problemi | Applica | 90 | 1130 | 877 | base delle stazioni |
+| 18 | Problemi | Banca di problemi | Applica | 90 | 1128 | 877 | base delle stazioni |
 
 ## 26. Misure, unità e incertezza
 

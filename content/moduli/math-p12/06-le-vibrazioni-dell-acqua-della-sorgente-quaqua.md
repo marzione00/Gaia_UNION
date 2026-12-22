@@ -17,7 +17,7 @@ La sorgente Quaqua è una pozza d'acqua calda larga ventiquattro metri, al centr
 
 Le due bande di stiramento dell'acqua cadono a 3657 e 3756 onde per centimetro. Come valore tipico si può usare 3700. La frequenza si ottiene moltiplicando il numero d'onda per la velocità della luce espressa in centimetri al secondo:
 $$\nu=c\,\tilde\nu\approx3\cdot10^{10}\cdot3700\approx1{,}1\cdot10^{14}\ \text{hertz}.$$
-Il periodo è di circa nove femtosecondi, nove milionesimi di miliardesimo di secondo. In un secondo un legame compie un numero di oscillazioni paragonabile a quello dei secondi trascorsi in tre milioni di anni.
+Il periodo è di circa nove femtosecondi, nove milionesimi di miliardesimo di secondo. In un secondo un legame compie un numero di oscillazioni paragonabile a quello dei secondi trascorsi in tre milioni e mezzo di anni.
 
 ## La rigidità del legame {#rigidita}
 
