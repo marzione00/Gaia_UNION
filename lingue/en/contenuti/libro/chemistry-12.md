@@ -306,7 +306,7 @@ In $100\un{mL}$ there are $0.9\un{g}$ of salt, in $500\un{mL}$ there are $4.5\un
 ::: esercizio Calculating a molarity [base]
 We dissolve $5.85\un{g}$ of sodium chloride and make the solution up to $250.0\un{mL}$. Calculate the molarity.
 >>> soluzione
-$n=5.85/58.44\simeq0.100\un{mol}$, e $c=0.100/0.2500\simeq0.400\un{M}$.
+$n=5.85/58.44\simeq0.100\un{mol}$, and $c=0.100/0.2500\simeq0.400\un{M}$.
 :::
 
 ::: esercizio Preparing a solution [base]

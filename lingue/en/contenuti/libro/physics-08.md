@@ -1680,7 +1680,7 @@ The efficiency is about $73.6\%$.
 
 **Non-useful energy.**
 
-$$E_{non\ utile}=120-88.3=31.7\un{kJ},$$
+$$E_{wasted}=120-88.3=31.7\un{kJ},$$
 
 transferred mainly to heating, turbulence, vibrations and electrical losses.
 :::

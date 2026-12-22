@@ -24,10 +24,12 @@ const formula=m=>/^[`(]|^\{\{/.test(m)?m:m.replace(/(\d)\{,\}(?=\d)/g,'$1.').rep
 const frase=t=>{const k=t.trim();if(P[k]!==undefined)return t.replace(k,P[k]);if((k.match(/[A-Za-zà-ÿ]{3,}/g)||[]).length>1)sconosciute.add('FRASE ‹'+k+'›');return t.replace(/(?<![\\A-Za-zà-ÿ])[A-Za-zà-ÿ’']{2,}/g,w=>{if(P[w]!==undefined)return P[w];if(w.length>2&&!/[A-Z]/.test(w.slice(1)))sconosciute.add(w+' ‹'+k+'›');return w})};
 const ignote=()=>[...sconosciute];
 const parole=t=>/[A-Za-zà-ÿ]{3,}/.test(mask(t)[0].replace(/#\d+/g,' '));
+/** Parole di una o due lettere: una riga che ha soltanto queste e formule non arriva a chi traduce. */
+const BREVI=[[/^Si ha(?![\wà-ÿ])/,'We have'],[/(?<![\wà-ÿ])[Ss]i ha(?![\wà-ÿ])/g,'we have'],[/^Da(?= #)/,'From'],[/^Se(?= #)/,'If'],[/^È(?![\wà-ÿ])/,'It is'],[/(?<![\wà-ÿ.])ed?(?![\wà-ÿ.])/g,'and'],[/(?<![\wà-ÿ])o(?![\wà-ÿ])/g,'or'],[/(?<![\wà-ÿ])se(?= #)/g,'if'],[/(?<![\wà-ÿ])a(?= #)/g,'at']];
 const numeri=t=>t.replace(/(\d),(?=\d)/g,'$1.').replace(/(\d{2,3}) (?=\d{3}(?!\d))/g,'$1,');
 /** Il capitolo come lista di pezzi: {pre, t, post, tipo} oppure testo già pronto. */
 function pezzi(src,dizTit){const l=src.split('\n'),out=[];let i=0;const fisso=x=>out.push({x}),txt=(pre,t,post='',k='')=>out.push(parole(t)?{pre,t,post,k}:{x:pre+auto(t)+post});
- const auto=t=>{const[m,L]=mask(t);return numeri(m).replace(/#(\d+)/g,(x,i)=>formula(L[i-1]))};
+ const auto=t=>{const[m,L]=mask(t);return numeri(BREVI.reduce((v,[r,e])=>v.replace(r,e),m)).replace(/#(\d+)/g,(x,i)=>formula(L[i-1]))};
  if(l[0]==='---'){fisso('---');i=1;for(;l[i]!=='---';i++){const m=/^([\w-]+):\s*(.*)$/.exec(l[i]);if(m&&/^(titolo|sottotitolo|volume|fonte|fonti|note|luogo-nota|concetti)$/.test(m[1])){txt(m[1]+': ',m[2],'',m[1])}else fisso(l[i])}fisso('---');i++}
  for(;i<l.length;i++){const r=l[i];let m;
   if(!r.trim()||r===':::'||/^>>> /.test(r)||/^\|[\s:|-]+\|$/.test(r)){fisso(r);continue}

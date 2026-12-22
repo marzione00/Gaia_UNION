@@ -336,7 +336,7 @@ $s\simeq2.05\times10^{-4}\un{mol/L}$ and $[\mathrm{F^-}]=2s\simeq4.1\times10^{-4
 ::: esercizio From the solubility to the product [medio]
 The solubility of silver chromate, $\mathrm{Ag_2CrO_4}$, $M=331.73\un{g/mol}$, is $21.7\un{mg/L}$ at $25\,^\circ\mathrm{C}$. Calculate its solubility product.
 >>> soluzione
-$s=0.0217/331.73\simeq6.54\times10^{-5}\un{mol/L}$; $[\mathrm{Ag^+}]=2s$, $[\mathrm{CrO_4^{2-}}]=s$, e $K_\mathrm{sp}=4s^3\simeq1.12\times10^{-12}$.
+$s=0.0217/331.73\simeq6.54\times10^{-5}\un{mol/L}$; $[\mathrm{Ag^+}]=2s$, $[\mathrm{CrO_4^{2-}}]=s$, and $K_\mathrm{sp}=4s^3\simeq1.12\times10^{-12}$.
 :::
 
 ::: esercizio Does it precipitate? [medio]

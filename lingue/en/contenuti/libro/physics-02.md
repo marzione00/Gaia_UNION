@@ -393,7 +393,7 @@ The central value of the magnitude is $5.0\,\un{m/s}$. Using the extremes at the
 
 $$\sqrt{3.7^2+2.7^2}=4.58\un{m/s}$$
 
-e
+and
 
 $$\sqrt{4.3^2+3.3^2}=5.42\un{m/s}.$$
 

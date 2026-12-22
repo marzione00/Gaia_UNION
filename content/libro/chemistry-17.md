@@ -353,7 +353,7 @@ I logaritmi valgono $0$, $-0{,}300$, $-0{,}600$, $-0{,}900$, e diminuiscono di $
 ::: esercizio Datare un reperto [avanzato]
 Il carbonio di un frammento di legno di un antico villaggio ha un'attività pari al $30\%$ di quella del legno vivo. Calcolare l'età del reperto, con un tempo di dimezzamento del carbonio $14$ di $5730$ anni. Quale attività residua ci si aspetta per un reperto di $5300$ anni?
 >>> soluzione
-$k=0{,}693/5730\simeq1{,}21\times10^{-4}$ all'anno; Con $\ln(1/0{,}30)\simeq1{,}204$ si ottiene $t=1{,}204/k\simeq9950$ anni. Per $5300$ anni la frazione residua è $e^{-kt}=0{,}5^{5300/5730}\simeq0{,}53$, cioè il $53\%$.
+$k=0{,}693/5730\simeq1{,}21\times10^{-4}$ all'anno. Con $\ln(1/0{,}30)\simeq1{,}204$ si ottiene $t=1{,}204/k\simeq9950$ anni. Per $5300$ anni la frazione residua è $e^{-kt}=0{,}5^{5300/5730}\simeq0{,}53$, cioè il $53\%$.
 :::
 
 ::: esercizio Il tempo di dimezzamento negli altri ordini [avanzato]
@@ -377,7 +377,7 @@ Ogni dose, dopo $j$ intervalli, si è ridotta a $1/2^j$. Subito dopo la $n$-esim
 ::: esercizio Quanti urti funzionano [avanzato]
 Una reazione fra due gas ha, a temperatura ambiente, una costante di velocità di $1\times10^{-5}\un{L/(mol\,s)}$. Se ogni urto fra le molecole fosse efficace, la costante sarebbe circa $1\times10^{11}\un{L/(mol\,s)}$. Stimare la frazione di urti efficaci e commentare.
 >>> soluzione
-La frazione è circa $10^{-5}/10^{11}=10^{-16}$: un urto su diecimila miliardi di miliardi porta alla reazione. Gli urti sono frequentissimi, ma quasi tutti hanno troppo poca energia o l'orientazione sbagliata. Il prossimo capitolo mostra come questa frazione dipenda dall'energia di attivazione e dalla temperatura.
+La frazione è circa $10^{-5}/10^{11}=10^{-16}$: un urto su dieci milioni di miliardi porta alla reazione. Gli urti sono frequentissimi, ma quasi tutti hanno troppo poca energia o l'orientazione sbagliata. Il prossimo capitolo mostra come questa frazione dipenda dall'energia di attivazione e dalla temperatura.
 :::
 
 ## Fonti {#fonti}

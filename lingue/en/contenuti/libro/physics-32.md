@@ -241,7 +241,7 @@ We have $F=evB$, that is, $1.60\cdot10^{-19}\cdot4\cdot10^5\cdot5\cdot10^{-9}$ N
 ::: esercizio An electron in the Earth’s field [base]
 An electron moves at $1.0\cdot10^7$ m/s perpendicularly to a field of $46$ μT. Calculate the radius of the trajectory.
 >>> soluzione
-Si ha
+We have
 $$\begin{aligned}r&=\frac{m_ev}{eB}=\frac{9.11\cdot10^{-31}\cdot10^7}{1.60\cdot10^{-19}\cdot4.6\cdot10^{-5}}\ {\rm m}\\&\approx1.24\ {\rm m}.\end{aligned}$$
 :::
 
@@ -272,39 +272,39 @@ We have $T=2\pi m_p/(eB)\approx13.1$ s and $f\approx0.076$ Hz. Doubling the velo
 ::: esercizio The Hall voltage in copper [medio]
 A copper plate $0.10$ mm thick carries a current of $5.0$ A in a field of $1.0$ T perpendicular to the plate. With $n=8.5\cdot10^{28}$ electrons per cubic metre, calculate the Hall voltage.
 >>> soluzione
-Si ha
+We have
 $$\begin{aligned}V_H&=\frac{IB}{net}\\&=\frac{5\cdot1}{8.5\cdot10^{28}\cdot1.60\cdot10^{-19}\cdot10^{-4}}\ {\rm V}\\&\approx3.7\ \mu{\rm V}.\end{aligned}$$
 This is why Hall sensors are made with semiconductors, where $n$ is much smaller.
 :::
 
-::: esercizio Gli isotopi del neon [medio]
-Ioni $^{20}$Ne$^+$, di massa $19.99$ u, e $^{22}$Ne$^+$, di massa $21.99$ u, sono accelerati da $1000$ V e deviati da un campo di $0.10$ T. Calcolare i raggi delle traiettorie e la distanza fra i punti d'arrivo dopo mezzo giro. Si usi $1$ u $=1.661\cdot10^{-27}$ kg.
+::: esercizio The isotopes of neon [medio]
+$^{20}$Ne$^+$ ions, of mass $19.99$ u, and $^{22}$Ne$^+$ ions, of mass $21.99$ u, are accelerated by $1000$ V and deflected by a field of $0.10$ T. Calculate the radii of the trajectories and the distance between the points of arrival after half a turn. Use $1$ u $=1.661\cdot10^{-27}$ kg.
 >>> soluzione
-Con $r=\sqrt{2mV/q}/B$ si ottengono circa $20.4$ cm per il neon $20$ e $21.4$ cm per il neon $22$. Dopo mezzo giro i punti d'arrivo distano il doppio della differenza dei raggi, circa $2.0$ cm.
+With $r=\sqrt{2mV/q}/B$ we obtain about $20.4$ cm for neon-$20$ and $21.4$ cm for neon-$22$. After half a turn the points of arrival are apart by twice the difference between the radii, about $2.0$ cm.
 :::
 
-::: esercizio Un'elica nel campo terrestre [medio]
-Un elettrone a $1.0\cdot10^7$ m/s entra in un campo di $46$ μT con un angolo di passo di $30°$. Calcolare raggio, periodo e passo dell'elica.
+::: esercizio A helix in the Earth’s field [medio]
+An electron at $1.0\cdot10^7$ m/s enters a field of $46$ μT with a pitch angle of $30°$. Calculate the radius, period and pitch of the helix.
 >>> soluzione
-Il raggio vale $m_ev\sin30°/(eB)$, circa $0.62$ m; il periodo $2\pi m_e/(eB)$, circa $7.8\cdot10^{-7}$ s; il passo $v\cos30°\cdot T$, circa $6.7$ m.
+The radius is $m_ev\sin30°/(eB)$, about $0.62$ m; the period $2\pi m_e/(eB)$, about $7.8\cdot10^{-7}$ s; the pitch $v\cos30°\cdot T$, about $6.7$ m.
 :::
 
-::: esercizio La rigidità di un protone da 1 GeV [medio]
-Un protone ha energia cinetica di $1.00$ GeV; l'energia a riposo vale $0.938$ GeV. Calcolare la quantità di moto, la rigidità e il raggio di Larmor in un campo di $5$ nT.
+::: esercizio The rigidity of a 1 GeV proton [medio]
+A proton has a kinetic energy of $1.00$ GeV; its rest energy is $0.938$ GeV. Calculate the momentum, the rigidity and the Larmor radius in a field of $5$ nT.
 >>> soluzione
-Dalla relazione $(pc)^2=K^2+2Kmc^2$ si ha $pc=\sqrt{1+2\cdot0.938}$ GeV, circa $1.70$ GeV, quindi $R\approx1.70$ GV. Il raggio vale $R/(cB)=1.70\cdot10^9/(3\cdot10^8\cdot5\cdot10^{-9})$ m, circa $1.1\cdot10^9$ m, quasi tre volte la distanza fra la Terra e la Luna.
+From the relation $(pc)^2=K^2+2Kmc^2$ we have $pc=\sqrt{1+2\cdot0.938}$ GeV, about $1.70$ GeV, so $R\approx1.70$ GV. The radius is $R/(cB)=1.70\cdot10^9/(3\cdot10^8\cdot5\cdot10^{-9})$ m, about $1.1\cdot10^9$ m, almost three times the distance between the Earth and the Moon.
 :::
 
-::: esercizio Un ciclotrone [medio]
-Un ciclotrone ha un magnete di raggio $0.50$ m con un campo di $1.5$ T. Calcolare la frequenza della tensione acceleratrice per i protoni e l'energia cinetica massima.
+::: esercizio A cyclotron [medio]
+A cyclotron has a magnet of radius $0.50$ m with a field of $1.5$ T. Calculate the frequency of the accelerating voltage for protons and the maximum kinetic energy.
 >>> soluzione
-La frequenza vale $eB/(2\pi m_p)$, circa $22.9$ MHz. L'energia massima vale $(eBR)^2/(2m_p)$, circa $4.3\cdot10^{-12}$ J, cioè $27$ MeV, abbastanza poco da poter trascurare gli effetti relativistici.
+The frequency is $eB/(2\pi m_p)$, about $22.9$ MHz. The maximum energy is $(eBR)^2/(2m_p)$, about $4.3\cdot10^{-12}$ J, that is, $27$ MeV, small enough for relativistic effects to be neglected.
 :::
 
-::: esercizio I magneti del LHC [medio]
-Al LHC protoni di quantità di moto $7.0$ TeV/$c$ percorrono un'orbita con raggio di curvatura di $2804$ m. Calcolare il campo magnetico necessario.
+::: esercizio The magnets of the LHC [medio]
+At the LHC protons with a momentum of $7.0$ TeV/$c$ follow an orbit with a radius of curvature of $2804$ m. Calculate the magnetic field needed.
 >>> soluzione
-Da $r=p/(eB)$ si ha $B=p/(er)$. Scrivendo $p=7.0\cdot10^{12}$ eV$/c$, cioè $7.0\cdot10^{12}\,e/c$ in unità del Sistema internazionale, la carica $e$ si semplifica:
+From $r=p/(eB)$ we have $B=p/(er)$. Writing $p=7.0\cdot10^{12}$ eV$/c$, that is, $7.0\cdot10^{12}\,e/c$ in units of the International System, the charge $e$ cancels:
 $$B=\frac{7.0\cdot10^{12}}{3.00\cdot10^8\cdot2804}\ {\rm T}\approx8.3\ {\rm T}.$$
 :::
 
@@ -323,7 +323,7 @@ At the equator $B_{\rm eq}=30/64$ μT, about $0.469$ μT; at the surface $30\sqr
 ::: esercizio The magnetic field of Jupiter from radio waves [avanzato]
 Jupiter’s decametric radio emission, produced by electrons at their cyclotron frequency, stops at around $40$ MHz. Calculate the corresponding maximum field and compare it with the Earth’s field of $46$ μT.
 >>> soluzione
-Da $f=eB/(2\pi m_e)$ si ha
+From $f=eB/(2\pi m_e)$ we have
 $$\begin{aligned}B&=\frac{2\pi m_ef}{e}\\&=\frac{2\pi\cdot9.11\cdot10^{-31}\cdot4\cdot10^7}{1.60\cdot10^{-19}}\ {\rm T}\\&\approx1.43\ {\rm mT},\end{aligned}$$
 some thirty times the Earth’s field.
 :::

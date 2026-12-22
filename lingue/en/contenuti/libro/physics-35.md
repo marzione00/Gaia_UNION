@@ -247,7 +247,7 @@ The product is about $1.1127\cdot10^{-17}$ s²/m², and the inverse of its root 
 ::: esercizio The Bohr magneton [base]
 Calculate $\mu_B=e\hbar/(2m_e)$ with $e=1.602\cdot10^{-19}$ C, $\hbar=1.055\cdot10^{-34}$ J s and $m_e=9.109\cdot10^{-31}$ kg.
 >>> soluzione
-Si ha
+We have
 $$\begin{aligned}\mu_B&=\frac{1.602\cdot10^{-19}\cdot1.055\cdot10^{-34}}{2\cdot9.109\cdot10^{-31}}\\&\approx9.28\cdot10^{-24}\ {\rm J/T},\end{aligned}$$
 in agreement with the exact value $9.274\cdot10^{-24}$ J/T within the rounding of the data.
 :::

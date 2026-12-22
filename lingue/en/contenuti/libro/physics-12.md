@@ -582,7 +582,7 @@ A spherical body has radius $R=1.74\times10^{6}\un{m}$ and surface gravity $g=1.
 ![](fig/physics-12-20.svg "136x136")
 >>> soluzione
 **Setting up.**
-Da $g=GM/R^2$,
+From $g=GM/R^2$,
 
 $$M=\frac{gR^2}{G}
 =\frac{(1.62)(1.74\times10^6)^2}{6.67430\times10^{-11}}
@@ -828,7 +828,7 @@ The period is
 
 $$T=\frac{35.9}{20}=1.795\un{s}.$$
 
-Da $T=2\pi\sqrt{\ell/g}$,
+From $T=2\pi\sqrt{\ell/g}$,
 
 $$g=\frac{4\pi^2\ell}{T^2}
 =\frac{4\pi^2(0.80)}{1.795^2}
