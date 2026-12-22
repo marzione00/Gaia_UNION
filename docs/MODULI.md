@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.867.686 parole, di cui 426.892 negli esercizi e nelle domande di autovalutazione (15%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.867.683 parole, di cui 426.893 negli esercizi e nelle domande di autovalutazione (15%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -39,7 +39,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 106. Scoprire gli esopianeti | 20 | 18 | 6 | 26.604 | 18% | 70 | 1120 |
 | 107. Atmosfere degli esopianeti e JWST | 20 | 18 | 6 | 27.803 | 18% | 70 | 1120 |
 | 108. Biofirme e falsi positivi | 20 | 18 | 6 | 26.876 | 17% | 70 | 1120 |
-| 109. Panspermia e protezione planetaria | 20 | 18 | 6 | 28.445 | 18% | 70 | 1110 |
+| 109. Panspermia e protezione planetaria | 20 | 18 | 6 | 28.442 | 18% | 70 | 1110 |
 | 110. Tecnofirme, SETI ed equazione di Drake | 20 | 18 | 6 | 30.105 | 18% | 70 | 1120 |
 | 51. Materia, proprietà e densità | 19 | 17 | 6 | 22.441 | 16% | 48 | 755 |
 | 52. Atomi, isotopi e massa media | 20 | 18 | 6 | 22.790 | 14% | 48 | 800 |
@@ -1096,14 +1096,14 @@ Concetti: panspermia; litopanspermia; espulsione; pressione d'urto; traversata; 
 | N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
 |---:|---|---|---|---:|---:|---:|---|
 | 01 | Rocce che viaggiano | Capitolo di campo | Base | 65 | 1907 | 213 | Appulsus Marca |
-| 02 | Sopravvivere nello spazio | Capitolo di campo | Applica | 70 | 1775 | 249 | base delle stazioni |
+| 02 | Sopravvivere nello spazio | Capitolo di campo | Applica | 70 | 1776 | 250 | base delle stazioni |
 | 03 | La protezione planetaria | Capitolo di campo | Approfondisci | 70 | 1553 | 231 | base delle stazioni |
 | 04 | Quanto è pulita una superficie | Esperimento sul campo | Base | 55 | 1679 | 201 | Domus vitreae Marel |
 | 05 | La collezione di meteoriti | Lettura di dati | Applica | 55 | 1834 | 223 | Lapis Quami |
-| 06 | La sonda come roccia artificiale | Analogia guidata | Base | 50 | 1210 | 220 | Bolis Padu |
+| 06 | La sonda come roccia artificiale | Analogia guidata | Base | 50 | 1207 | 220 | Bolis Padu |
 | 07 | Cinque errori sulla panspermia | Errore del colono | Base | 50 | 1077 | 221 | Excubitorium Dupa |
 | 08 | Il dibattito sulle regole | Dialogo | Approfondisci | 55 | 1229 | 242 | Observatorium Vermar |
-| 09 | La legge di sopravvivenza | Dimostrazione | Approfondisci | 55 | 1220 | 225 | Arcus Dater |
+| 09 | La legge di sopravvivenza | Dimostrazione | Approfondisci | 55 | 1219 | 225 | Arcus Dater |
 | 10 | Beresheet e i tardigradi | Caso della colonia | Base | 50 | 1473 | 203 | Crater Coral |
 | 11 | La camera pulita e il conteggio delle spore | Biografia di uno strumento | Applica | 55 | 1656 | 215 | Statio tempestatum Tenel |
 | 12 | La probabilità di contaminare il vicino | Stima di Fermi | Applica | 55 | 1613 | 238 | Spelunca Peul |

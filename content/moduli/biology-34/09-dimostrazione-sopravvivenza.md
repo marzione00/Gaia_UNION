@@ -48,12 +48,12 @@ L'ultima riga merita attenzione: la frazione sopravvissuta è indipendente dalla
 
 | Dose annua | Dose decimale | Tempo per una riduzione di dieci volte |
 |---|---|---|
-| 0,67 gray all'anno | 2 kilogray | circa 3 000 anni |
-| 0,67 | 10 kilogray | circa 15 000 anni |
+| 0,17 gray all'anno | 2 kilogray | circa 12 000 anni |
+| 0,17 | 10 kilogray | circa 59 000 anni |
 | un milligray all'anno | 2 kilogray | 2 milioni di anni |
 | un milligray | 10 kilogray | 10 milioni di anni |
 
-Le quattro righe coprono quattro ordini di grandezza, e mostrano che la schermatura pesa più della resistenza dell'organismo: un fattore seicentosettanta sulla dose annua supera il fattore cinque sulla dose decimale.
+Le quattro righe coprono quattro ordini di grandezza, e mostrano che la schermatura pesa più della resistenza dell'organismo: un fattore centosettanta sulla dose annua supera il fattore cinque sulla dose decimale.
 
 ## Dove la legge si ferma {#limiti}
 
@@ -72,7 +72,7 @@ La seconda riga vale per le spore, prive di metabolismo attivo, e cade per gli o
 
 | Prova | Dose accumulata | Riduzioni previste | Sopravvivenza prevista | Sopravvivenza misurata |
 |---|---|---|---|---|
-| rastrello esterno, alloggiamento cieco, 3 anni | 1,9 gray | 0,00095 | 99,8 per cento | 12 per cento |
+| rastrello esterno, alloggiamento cieco, 3 anni | 0,5 gray | 0,00025 | 99,9 per cento | 12 per cento |
 | grotta a venti metri, 4 anni | 0,004 gray | 0,000002 | praticamente 100 | 94 |
 
 Lo scarto fra previsione e misura nella prima riga è enorme, e la sua causa costituisce il risultato più istruttivo della prova.
@@ -83,19 +83,19 @@ La causa non è la radiazione, bensì le escursioni termiche e il vuoto, che agi
 
 | Caso | Dose annua | Durata | Riduzioni | Sopravvivenza |
 |---|---|---|---|---|
-| volo locale verso i bacini | 0,67 gray all'anno | 4 settimane | 0,000025 | praticamente completa |
-| rastrello esterno | 0,67 | 3 anni | 0,001 | 99,8 per cento |
-| frammento con schermatura leggera | 0,67 | 1 milione di anni | 335 000 | nulla |
+| volo locale verso i bacini | 0,17 gray all'anno | 4 settimane | 0,0000065 | praticamente completa |
+| rastrello esterno | 0,17 | 3 anni | 0,00025 | 99,9 per cento |
+| frammento con schermatura leggera | 0,17 | 1 milione di anni | 85 | nulla |
 | frammento con schermatura di metri | 0,001 | 1 milione di anni | 0,5 | 32 per cento |
 | frammento con schermatura di metri | 0,001 | 16 milioni di anni | 8 | una parte su cento milioni |
 
 La quarta e la quinta riga descrivono lo stesso regime di schermatura su durate diverse, e mostrano che il tempo di dimezzamento pratico cade attorno al milione di anni.
 
-Il confronto fra la terza e la quarta riga fornisce il risultato più importante della legge applicata alla litopanspermia. La differenza fra le due righe riguarda soltanto la schermatura, e produce un fattore seicentosettantamila sul numero di riduzioni: il trasferimento su scala di milioni di anni resta possibile soltanto per gli organismi alloggiati in profondità dentro il frammento, a metri dalla superficie. Questa conclusione vincola la dimensione minima dei frammenti utili al trasferimento, perché un frammento di pochi centimetri non offre metri di schermatura a nessuna sua parte.
+Il confronto fra la terza e la quarta riga fornisce il risultato più importante della legge applicata alla litopanspermia. La differenza fra le due righe riguarda soltanto la schermatura, e produce un fattore centosettanta sul numero di riduzioni: il trasferimento su scala di milioni di anni resta possibile soltanto per gli organismi alloggiati in profondità dentro il frammento, a metri dalla superficie. Questa conclusione vincola la dimensione minima dei frammenti utili al trasferimento, perché un frammento di pochi centimetri non offre metri di schermatura a nessuna sua parte.
 
 | Dimensione del frammento | Schermatura massima disponibile | Dose annua al centro |
 |---|---|---|
-| 10 centimetri | 5 centimetri | 0,4 gray all'anno |
+| 10 centimetri | 5 centimetri | 0,15 gray all'anno |
 | un metro | 50 centimetri | 0,05 |
 | tre metri | 1,5 metri | 0,004 |
 | dieci metri | 5 metri | 0,001 |
@@ -115,13 +115,13 @@ Perché la legge fornisce la frazione sopravvissuta, uguale per qualunque popola
 ::: esercizio Schermatura o resistenza [medio]
 Che cosa pesa di più, una schermatura migliore o un organismo più resistente?
 >>> soluzione
-La schermatura: passare da 0,67 gray all'anno a un milligray riduce la dose di seicentosettanta volte, mentre passare da una dose decimale di due kilogray a dieci la riduce di cinque.
+La schermatura: passare da 0,17 gray all'anno a un milligray riduce la dose di centosettanta volte, mentre passare da una dose decimale di due kilogray a dieci la riduce di cinque.
 :::
 
 ::: esercizio Lo scarto della prova locale [avanzato]
 Perché la sopravvivenza misurata sul rastrello è assai inferiore a quella prevista?
 >>> soluzione
-Perché la legge descrive il danno da radiazione e trascura gli altri meccanismi. In tre anni di esposizione l'alloggiamento cieco accumula circa 1,9 gray, cioè meno di un millesimo di dose decimale: la legge prevede una sopravvivenza del 99,8 per cento, e la misura dà il dodici. La differenza viene dalle escursioni termiche, che sul rastrello superano i cento gradi fra il giorno e la notte, e dal vuoto, che disidrata ulteriormente le spore e ne danneggia le strutture. La prova mostra perciò che su tempi brevi la radiazione contribuisce poco e altri meccanismi dominano, e che il contributo della radiazione diventa decisivo soltanto su tempi di migliaia o milioni di anni, quando gli altri meccanismi hanno già prodotto il loro effetto.
+Perché la legge descrive il danno da radiazione e trascura gli altri meccanismi. In tre anni di esposizione l'alloggiamento cieco accumula circa 0,5 gray, cioè meno di un millesimo di dose decimale: la legge prevede una sopravvivenza del 99,9 per cento, e la misura dà il dodici. La differenza viene dalle escursioni termiche, che sul rastrello superano i cento gradi fra il giorno e la notte, e dal vuoto, che disidrata ulteriormente le spore e ne danneggia le strutture. La prova mostra perciò che su tempi brevi la radiazione contribuisce poco e altri meccanismi dominano, e che il contributo della radiazione diventa decisivo soltanto su tempi di migliaia o milioni di anni, quando gli altri meccanismi hanno già prodotto il loro effetto.
 :::
 
 ## Fonti {#fonti}
