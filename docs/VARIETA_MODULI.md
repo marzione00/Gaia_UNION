@@ -6,14 +6,14 @@ Il programma dei moduli chiede venti moduli per pianeta scritti per quel pianeta
 
 ## Quanto è grande il programma
 
-I 125 pianeti con moduli portano 2365 moduli e 2.867.686 parole, di cui 426.892 nell'autovalutazione (15%), con 8539 esercizi e domande di controllo, 19.004 sezioni e 102.890 minuti di lavoro dichiarati. Le 30 aree della galassia hanno tutte almeno un pianeta con moduli.
+I 125 pianeti con moduli portano 2365 moduli e 2.867.683 parole, di cui 426.893 nell'autovalutazione (15%), con 8539 esercizi e domande di controllo, 19.004 sezioni e 102.890 minuti di lavoro dichiarati. Le 30 aree della galassia hanno tutte almeno un pianeta con moduli.
 
 | Disciplina | Pianeti | Moduli | Parole | Autovalutazione | Esercizi | Concetti distinti |
 |---|---:|---:|---:|---:|---:|---:|
 | Matematica | 25 | 450 | 559.133 | 14% | 1702 | 466 |
 | Fisica | 40 | 720 | 895.049 | 14% | 2658 | 597 |
 | Chimica | 25 | 497 | 570.572 | 15% | 1639 | 437 |
-| Biologia | 35 | 698 | 842.932 | 17% | 2540 | 711 |
+| Biologia | 35 | 698 | 842.929 | 17% | 2540 | 711 |
 
 ## Nessun pianeta scritto come un altro
 
@@ -152,7 +152,7 @@ Parole del modulo più corto e del più lungo nell'ultima colonna.
 | 106. Scoprire gli esopianeti | Biologia | 20 | 18 | 26.604 | 18% | 70 | 24 | 19 | 1036 / 1753 |
 | 107. Atmosfere degli esopianeti e JWST | Biologia | 20 | 18 | 27.803 | 18% | 70 | 22 | 19 | 1104 / 2029 |
 | 108. Biofirme e falsi positivi | Biologia | 20 | 18 | 26.876 | 17% | 70 | 23 | 19 | 976 / 1925 |
-| 109. Panspermia e protezione planetaria | Biologia | 20 | 18 | 28.445 | 18% | 70 | 23 | 19 | 989 / 1907 |
+| 109. Panspermia e protezione planetaria | Biologia | 20 | 18 | 28.442 | 18% | 70 | 23 | 19 | 989 / 1907 |
 | 110. Tecnofirme, SETI ed equazione di Drake | Biologia | 20 | 18 | 30.105 | 18% | 70 | 23 | 19 | 1046 / 2450 |
 | 111. Onde elettromagnetiche e pressione della luce | Fisica | 18 | 16 | 22.308 | 14% | 91 | 14 | 17 | 689 / 1758 |
 | 112. Specchi, lenti e telescopi | Fisica | 18 | 16 | 22.374 | 14% | 89 | 12 | 17 | 633 / 1795 |

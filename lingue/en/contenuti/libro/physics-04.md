@@ -371,7 +371,7 @@ The sign indicates the downward direction; the speed of impact is $22.3\un{m/s}$
 
 ## Exercises {#esercizi}
 
-The exercises follow those of the course notes. Every solution is hidden until you open it: first try to set up the problem on your own.
+The exercises follow those of the course book. Every solution is hidden until you open it: first try to set up the problem on your own.
 
 ### From position to the law of motion {#dalla-posizione-alla-legge-del-moto}
 
@@ -1110,7 +1110,7 @@ A target vehicle passes at $10\un{m/s}$. Five seconds later, from the same point
 
 ## Sources {#fonti}
 
-The text, the formulas, the diagrams and the exercises of this chapter come from the course notes, the *Dispensa di fisica* (sections 0.28, 1.9-1.11, 1.14, 1.16, 1.18 and materials from sections 0.22, 1.4, 1.21, 1.22), which can be read in Italian in the reader of the galaxy. For reading on the site the layout, the colours of the figures, the numbering and the position of some boxes and exercises have changed; the opening section is written for the planet of this unit.
+The text, the formulas, the diagrams and the exercises of this chapter come from the course book, the *Dispensa di fisica* (sections 0.28, 1.9-1.11, 1.14, 1.16, 1.18 and materials from sections 0.22, 1.4, 1.21, 1.22), which can be read in Italian in the reader of the galaxy. For reading on the site the layout, the colours of the figures, the numbering and the position of some boxes and exercises have changed; the opening section is written for the planet of this unit.
 
 Works cited in the text:
 

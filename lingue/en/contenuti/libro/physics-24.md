@@ -666,7 +666,7 @@ The quasi-free model does not automatically include bands, interband transitions
 
 ## Exercises {#esercizi}
 
-The exercises follow those of the course notes. Every solution is hidden until you open it: first try to set up the problem on your own.
+The exercises follow those of the course book. Every solution is hidden until you open it: first try to set up the problem on your own.
 
 ### Currents, the Lorentz force and magnetostatics {#correnti-forza-di-lorentz-e-magnetostatica}
 
@@ -1082,4 +1082,4 @@ Light of $600\un{nm}$ crosses two slits separated by $0.50\un{mm}$; the screen i
 
 ## Sources {#fonti}
 
-The text, the formulas, the diagrams and the exercises of this chapter come from the course notes, the *Dispensa di fisica* (sections 7.5-7.9 and materials from sections 7.11, 7.12, 7.13), which can be read in Italian in the reader of the galaxy. For reading on the site the layout, the colours of the figures, the numbering and the position of some boxes and exercises have changed; the opening section is written for the planet of this unit.
+The text, the formulas, the diagrams and the exercises of this chapter come from the course book, the *Dispensa di fisica* (sections 7.5-7.9 and materials from sections 7.11, 7.12, 7.13), which can be read in Italian in the reader of the galaxy. For reading on the site the layout, the colours of the figures, the numbering and the position of some boxes and exercises have changed; the opening section is written for the planet of this unit.

@@ -10,7 +10,7 @@ origine: dispensa
 
 Two modules slide in opposite directions along the same track and collide. Their kinetic energies are both positive and lose the information about the direction of motion, which is needed to predict what happens after the collision. Momentum is a vector and keeps that information.
 
-The chapter deals with momentum and impulse, the centre of mass and the dynamics of systems of particles, elastic and inelastic collisions, systems of variable mass and the rocket. The exercises come from several points of the course notes: ballistic pendulum, carts, airbags, safety nets, ideal rockets. The chapter uses the [energy balance](unit:physics-08) to distinguish the collisions that conserve kinetic energy from those that transform it.
+The chapter deals with momentum and impulse, the centre of mass and the dynamics of systems of particles, elastic and inelastic collisions, systems of variable mass and the rocket. The exercises come from several points of the course book: ballistic pendulum, carts, airbags, safety nets, ideal rockets. The chapter uses the [energy balance](unit:physics-08) to distinguish the collisions that conserve kinetic energy from those that transform it.
 
 ## Momentum and impulse {#s-2-19}
 
@@ -112,7 +112,7 @@ The study of collisions between spheres, pendulums and moving bodies came before
 
 ## Exercises {#esercizi}
 
-The exercises follow those of the course notes. Every solution is hidden until you open it: first try to set up the problem on your own.
+The exercises follow those of the course book. Every solution is hidden until you open it: first try to set up the problem on your own.
 
 ### Impulse, collisions and rotation {#impulso-urti-e-rotazione}
 
@@ -406,7 +406,7 @@ A mass of $1.0\un{kg}$ at $5.0\un{m/s}$ sticks to a mass at rest of $2.0\un{kg}$
 
 ## Sources {#fonti}
 
-The text, the formulas, the diagrams and the exercises of this chapter come from the course notes, the *Dispensa di fisica* (section 2.19 and materials from sections 2.20, 2.22, 2.23, 3.10), which can be read in Italian in the reader of the galaxy. For reading on the site the layout, the colours of the figures, the numbering and the position of some boxes and exercises have changed; the opening section is written for the planet of this unit.
+The text, the formulas, the diagrams and the exercises of this chapter come from the course book, the *Dispensa di fisica* (section 2.19 and materials from sections 2.20, 2.22, 2.23, 3.10), which can be read in Italian in the reader of the galaxy. For reading on the site the layout, the colours of the figures, the numbering and the position of some boxes and exercises have changed; the opening section is written for the planet of this unit.
 
 Works cited in the text:
 

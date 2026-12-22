@@ -230,7 +230,7 @@ The factor $1/N!$ prevents permutations of identical particles from being counte
 
 ## Exercises {#esercizi}
 
-The exercises follow those of the course notes. Every solution is hidden until you open it: first try to set up the problem on your own.
+The exercises follow those of the course book. Every solution is hidden until you open it: first try to set up the problem on your own.
 
 ### Temperature, equilibrium and expansion {#temperatura-equilibrio-e-dilatazione}
 
@@ -438,7 +438,7 @@ $$\lambda=\frac{k_BT}{\sqrt2\pi d^2p}=6.72\times10^{-8}\un{m}=67.2\un{nm}.$$
 
 ## Sources {#fonti}
 
-The text, the formulas, the diagrams and the exercises of this chapter come from the course notes, the *Dispensa di fisica* (sections 6.1-6.3, 6.6 and materials from sections 6.12), which can be read in Italian in the reader of the galaxy. For reading on the site the layout, the colours of the figures, the numbering and the position of some boxes and exercises have changed; the opening section is written for the planet of this unit.
+The text, the formulas, the diagrams and the exercises of this chapter come from the course book, the *Dispensa di fisica* (sections 6.1-6.3, 6.6 and materials from sections 6.12), which can be read in Italian in the reader of the galaxy. For reading on the site the layout, the colours of the figures, the numbering and the position of some boxes and exercises have changed; the opening section is written for the planet of this unit.
 
 Works cited in the text:
 

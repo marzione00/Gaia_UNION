@@ -340,7 +340,7 @@ In a solid the atoms are coupled by their interactions, and their collective mot
 
 ## Exercises {#esercizi}
 
-The exercises follow those of the course notes. Every solution is hidden until you open it: first try to set up the problem on your own.
+The exercises follow those of the course book. Every solution is hidden until you open it: first try to set up the problem on your own.
 
 ### Partial differential equations and boundary conditions {#equazioni-alle-derivate-parziali-e-condizioni-al-contorno}
 
@@ -505,7 +505,7 @@ In a dispersive medium $\omega=\alpha k^2$ holds with $\alpha=0.4\un{m^2/s}$. Fo
 
 ## Sources {#fonti}
 
-The text, the formulas, the diagrams and the exercises of this chapter come from the course notes, the *Dispensa di fisica* (sections 0.33, 0.37, 5.9-5.12 and materials from sections 0.22, 5.14, 5.15), which can be read in Italian in the reader of the galaxy. For reading on the site the layout, the colours of the figures, the numbering and the position of some boxes and exercises have changed; the opening section is written for the planet of this unit.
+The text, the formulas, the diagrams and the exercises of this chapter come from the course book, the *Dispensa di fisica* (sections 0.33, 0.37, 5.9-5.12 and materials from sections 0.22, 5.14, 5.15), which can be read in Italian in the reader of the galaxy. For reading on the site the layout, the colours of the figures, the numbering and the position of some boxes and exercises have changed; the opening section is written for the planet of this unit.
 
 Works cited in the text:
 

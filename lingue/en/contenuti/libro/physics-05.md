@@ -460,7 +460,7 @@ It is a teaching model: grip, slope, tyres, control systems and the condition of
 
 ## Exercises {#esercizi}
 
-The exercises follow those of the course notes. Every solution is hidden until you open it: first try to set up the problem on your own.
+The exercises follow those of the course book. Every solution is hidden until you open it: first try to set up the problem on your own.
 
 ### Fall and launches {#caduta-e-lanci}
 
@@ -1046,7 +1046,7 @@ In the model without air resistance, a projectile starts from and arrives at the
 
 ## Sources {#fonti}
 
-The text, the formulas, the diagrams and the exercises of this chapter come from the course notes, the *Dispensa di fisica* (sections 1.12-1.13, 1.15, 1.17, 1.19-1.20 and materials from sections 1.21, 1.22, 1.23, 1.24), which can be read in Italian in the reader of the galaxy. For reading on the site the layout, the colours of the figures, the numbering and the position of some boxes and exercises have changed; the opening section is written for the planet of this unit.
+The text, the formulas, the diagrams and the exercises of this chapter come from the course book, the *Dispensa di fisica* (sections 1.12-1.13, 1.15, 1.17, 1.19-1.20 and materials from sections 1.21, 1.22, 1.23, 1.24), which can be read in Italian in the reader of the galaxy. For reading on the site the layout, the colours of the figures, the numbering and the position of some boxes and exercises have changed; the opening section is written for the planet of this unit.
 
 Works cited in the text:
 

@@ -697,7 +697,7 @@ The convention on the angles must be stated, since different texts can swap the 
 
 ## Exercises {#esercizi}
 
-The exercises follow those of the course notes. Every solution is hidden until you open it: first try to set up the problem on your own.
+The exercises follow those of the course book. Every solution is hidden until you open it: first try to set up the problem on your own.
 
 ### Numbers, scales, units and significant figures {#numeri-scale-unita-e-cifre-significative}
 
@@ -1057,7 +1057,7 @@ Two geometrically similar objects have a ratio of 3 between their linear lengths
 
 ## Sources {#fonti}
 
-The text, the formulas, the diagrams and the exercises of this chapter come from the course notes, the *Dispensa di fisica* (sections 0.1-0.5, 0.36, 0.39-0.40 and materials from sections 0.22, 0.41, 0.42), which can be read in Italian in the reader of the galaxy. For reading on the site the layout, the colours of the figures, the numbering and the position of some boxes and exercises have changed; the opening section is written for the planet of this unit.
+The text, the formulas, the diagrams and the exercises of this chapter come from the course book, the *Dispensa di fisica* (sections 0.1-0.5, 0.36, 0.39-0.40 and materials from sections 0.22, 0.41, 0.42), which can be read in Italian in the reader of the galaxy. For reading on the site the layout, the colours of the figures, the numbering and the position of some boxes and exercises have changed; the opening section is written for the planet of this unit.
 
 Works cited in the text:
 

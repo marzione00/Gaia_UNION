@@ -91,6 +91,11 @@ test('ogni quesito inglese ha i numeri e la risposta giusta del quesito italiano
         });
     }
 });
+test('i capitoli inglesi conservano ancore, figure, esercizi, rimandi e formule', async () => {
+    const { tradotti, differenze } = await import('../tools/capitoli_inglesi.mjs'), libro = tradotti().filter(f => f.startsWith('libro/'));
+    assert.ok(libro.length > 0);
+    for (const f of libro) assert.deepEqual(differenze(f), [], f);
+});
 test('i titoli delle 125 unità, delle aree e dei 2.365 moduli sono tradotti', () => {
     const it = json('content/moduli/index.json').pianeti, com = { ...comune(), ...dizionariDi('moduli') };
     for (const m of json('content/catalogue.json').modules) { assert.ok(m.title in com, m.title); assert.ok(m.description in com, m.title); }

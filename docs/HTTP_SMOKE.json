@@ -737,13 +737,13 @@
     {
       "path": "content/curriculum/biology-33.json",
       "status": 200,
-      "bytes": 27248,
+      "bytes": 27250,
       "type": "application/json; charset=utf-8"
     },
     {
       "path": "content/curriculum/biology-34.json",
       "status": 200,
-      "bytes": 26729,
+      "bytes": 26753,
       "type": "application/json; charset=utf-8"
     },
     {
@@ -761,7 +761,7 @@
     {
       "path": "content/curriculum/bundle.json",
       "status": 200,
-      "bytes": 3547964,
+      "bytes": 3547990,
       "type": "application/json; charset=utf-8"
     },
     {
@@ -1151,7 +1151,7 @@
     {
       "path": "content/libro/physics-24.md",
       "status": 200,
-      "bytes": 46390,
+      "bytes": 46388,
       "type": "text/markdown; charset=utf-8"
     },
     {
@@ -1601,7 +1601,7 @@
     {
       "path": "content/libro/biology-34.md",
       "status": 200,
-      "bytes": 69026,
+      "bytes": 71152,
       "type": "text/markdown; charset=utf-8"
     },
     {
@@ -1649,7 +1649,7 @@
     {
       "path": "content/quiz-modelli/index.json",
       "status": 200,
-      "bytes": 34830,
+      "bytes": 34829,
       "type": "application/json; charset=utf-8"
     },
     {
@@ -1685,7 +1685,7 @@
     {
       "path": "src/quiz/terminale.js",
       "status": 200,
-      "bytes": 27606,
+      "bytes": 27686,
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1697,7 +1697,7 @@
     {
       "path": "src/quiz/vista.js",
       "status": 200,
-      "bytes": 29302,
+      "bytes": 29349,
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1715,7 +1715,7 @@
     {
       "path": "src/quiz/referto.js",
       "status": 200,
-      "bytes": 26374,
+      "bytes": 26491,
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1991,7 +1991,7 @@
     {
       "path": "src/app.js",
       "status": 200,
-      "bytes": 489229,
+      "bytes": 489285,
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -2201,19 +2201,19 @@
     {
       "path": "en/src/app.js",
       "status": 200,
-      "bytes": 487228,
+      "bytes": 487285,
       "type": "text/javascript; charset=utf-8"
     },
     {
       "path": "en/src/lingua.js",
       "status": 200,
-      "bytes": 2794,
+      "bytes": 3229,
       "type": "text/javascript; charset=utf-8"
     },
     {
       "path": "en/src/leggera/pagina.js",
       "status": 200,
-      "bytes": 25512,
+      "bytes": 25582,
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -2231,31 +2231,31 @@
     {
       "path": "en/content/curriculum/bundle.json",
       "status": 200,
-      "bytes": 2893377,
+      "bytes": 2860974,
       "type": "application/json; charset=utf-8"
     },
     {
       "path": "en/content/moduli/index.json",
       "status": 200,
-      "bytes": 2028522,
+      "bytes": 2028564,
       "type": "application/json; charset=utf-8"
     },
     {
       "path": "en/content/quiz-modelli/index.json",
       "status": 200,
-      "bytes": 30674,
+      "bytes": 28673,
       "type": "application/json; charset=utf-8"
     },
     {
       "path": "en/content/libro/physics-05.md",
       "status": 200,
-      "bytes": 46323,
+      "bytes": 46046,
       "type": "text/markdown; charset=utf-8"
     },
     {
       "path": "en/content/ricerca/indice.json",
       "status": 200,
-      "bytes": 338652,
+      "bytes": 338469,
       "type": "application/json; charset=utf-8"
     },
     {

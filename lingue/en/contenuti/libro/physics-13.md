@@ -361,7 +361,7 @@ v^2=GM\left(\frac2r-\frac1a\right).$$
 
 ## Exercises {#esercizi}
 
-The exercises follow those of the course notes. Every solution is hidden until you open it: first try to set up the problem on your own.
+The exercises follow those of the course book. Every solution is hidden until you open it: first try to set up the problem on your own.
 
 ### Circular orbits, Kepler’s laws and energy {#orbite-circolari-leggi-di-keplero-ed-energia}
 
@@ -770,7 +770,7 @@ $$r_c=\frac{L^2}{GMm^2}=1.41\times10^{7}\un{m}.$$
 
 ## Sources {#fonti}
 
-The text, the formulas, the diagrams and the exercises of this chapter come from the course notes, the *Dispensa di fisica* (sections 4.6-4.10, 4.12 and materials from sections 2.22, 3.10, 4.14, 4.15, 4.16), which can be read in Italian in the reader of the galaxy. For reading on the site the layout, the colours of the figures, the numbering and the position of some boxes and exercises have changed; the opening section is written for the planet of this unit.
+The text, the formulas, the diagrams and the exercises of this chapter come from the course book, the *Dispensa di fisica* (sections 4.6-4.10, 4.12 and materials from sections 2.22, 3.10, 4.14, 4.15, 4.16), which can be read in Italian in the reader of the galaxy. For reading on the site the layout, the colours of the figures, the numbering and the position of some boxes and exercises have changed; the opening section is written for the planet of this unit.
 
 Works cited in the text:
 

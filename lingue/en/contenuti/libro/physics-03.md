@@ -10,7 +10,7 @@ origine: dispensa
 
 A shuttle travels along a corridor of the station without changing velocity, and the control room must predict the instant at which it will pass a hatch. To do so it is necessary to distinguish the initial position from the displacement and to read the velocity as the slope of the position-time graph.
 
-The chapter opens kinematics: frame of reference, position and trajectory, the passage from a film to a table of data, the equation of motion understood as a model, velocity and acceleration, uniform straight-line motion. The last sections take up again from the mathematical part of the course notes functions and graphs, sequences and limits, finite differences and derivatives, which serve to give a precise meaning to instantaneous velocity. The next chapter deals with [uniformly accelerated motion](unit:physics-04).
+The chapter opens kinematics: frame of reference, position and trajectory, the passage from a film to a table of data, the equation of motion understood as a model, velocity and acceleration, uniform straight-line motion. The last sections take up again from the mathematical part of the course book functions and graphs, sequences and limits, finite differences and derivatives, which serve to give a precise meaning to instantaneous velocity. The next chapter deals with [uniformly accelerated motion](unit:physics-04).
 
 ## Describing motion before explaining it {#s-1-1}
 
@@ -427,7 +427,7 @@ If each position varies by just $2\un{mm}$, the second difference can change app
 
 ## Exercises {#esercizi}
 
-The exercises follow those of the course notes. Every solution is hidden until you open it: first try to set up the problem on your own.
+The exercises follow those of the course book. Every solution is hidden until you open it: first try to set up the problem on your own.
 
 ### Functions and graphs: seeing a law before calculating it {#funzioni-e-grafici-vedere-una-legge-prima-di-calcolarla}
 
@@ -803,7 +803,7 @@ Two estimates of the velocity from noisy data are obtained with steps $0.10\un{s
 
 ## Sources {#fonti}
 
-The text, the formulas, the diagrams and the exercises of this chapter come from the course notes, the *Dispensa di fisica* (sections 0.25-0.27, 1.1-1.8 and materials from sections 0.22, 1.21, 1.22), which can be read in Italian in the reader of the galaxy. For reading on the site the layout, the colours of the figures, the numbering and the position of some boxes and exercises have changed; the opening section is written for the planet of this unit.
+The text, the formulas, the diagrams and the exercises of this chapter come from the course book, the *Dispensa di fisica* (sections 0.25-0.27, 1.1-1.8 and materials from sections 0.22, 1.21, 1.22), which can be read in Italian in the reader of the galaxy. For reading on the site the layout, the colours of the figures, the numbering and the position of some boxes and exercises have changed; the opening section is written for the planet of this unit.
 
 Works cited in the text:
 

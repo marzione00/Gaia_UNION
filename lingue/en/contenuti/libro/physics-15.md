@@ -10,7 +10,7 @@ origine: dispensa
 
 An object is gradually immersed in a fluid and the laboratory wants to predict the upward push that it receives. The push depends on the volume actually immersed and on the density of the fluid, and stays the same for bodies of different shape that displace the same volume.
 
-The chapter starts from the section of the course notes on the buoyant force and on effective weight. The sections added for the site obtain the buoyant force from the difference of pressure between the faces of an immersed body, and discuss floating and the immersed fraction, hydrometers, balloons and the stability of boats. The chapter assumes [pressure in fluids](unit:physics-14).
+The chapter starts from the section of the course book on the buoyant force and on effective weight. The sections added for the site obtain the buoyant force from the difference of pressure between the faces of an immersed body, and discuss floating and the immersed fraction, hydrometers, balloons and the stability of boats. The chapter assumes [pressure in fluids](unit:physics-14).
 
 ## Buoyant force and effective weight {#s-2-7-2}
 
@@ -134,7 +134,7 @@ The period depends only on the immersed height. [Harmonic oscillations](unit:phy
 
 ## Exercises {#esercizi}
 
-The exercises follow those of the course notes. Every solution is hidden until you open it: first try to set up the problem on your own.
+The exercises follow those of the course book. Every solution is hidden until you open it: first try to set up the problem on your own.
 
 ### Summary problems: dynamics {#problemi-di-sintesi-dinamica}
 
@@ -148,4 +148,4 @@ An object of mass $2.2\un{kg}$ and volume $0.003\un{m^3}$ is completely immersed
 
 ## Sources {#fonti}
 
-The text, the formulas, the diagrams and the exercises of this chapter come from the course notes, the *Dispensa di fisica* (sections 2.7.2 and materials from sections 2.23), which can be read in Italian in the reader of the galaxy. For reading on the site the layout, the colours of the figures, the numbering and the position of some boxes and exercises have changed; the opening section is written for the planet of this unit.
+The text, the formulas, the diagrams and the exercises of this chapter come from the course book, the *Dispensa di fisica* (sections 2.7.2 and materials from sections 2.23), which can be read in Italian in the reader of the galaxy. For reading on the site the layout, the colours of the figures, the numbering and the position of some boxes and exercises have changed; the opening section is written for the planet of this unit.

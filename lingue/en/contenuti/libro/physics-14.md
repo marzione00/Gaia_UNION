@@ -10,7 +10,7 @@ origine: dispensa
 
 A sensor is lowered into a basin and the display shows a pressure that grows with depth. The value read includes the pressure of the atmosphere above the surface, and whoever interprets the data must separate the contribution of the fluid from the absolute pressure.
 
-The chapter deals with fluids starting from the course notes: hydrostatic equilibrium and Pascal’s principle, viscosity and the Reynolds number, the continuity equation and Bernoulli’s equation. The sections added for the site develop pressure as a quantity, Stevin’s law, manometers and barometers, and some applications of the motion of fluids. The [buoyant force](unit:physics-15) has a chapter of its own.
+The chapter deals with fluids starting from the course book: hydrostatic equilibrium and Pascal’s principle, viscosity and the Reynolds number, the continuity equation and Bernoulli’s equation. The sections added for the site develop pressure as a quantity, Stevin’s law, manometers and barometers, and some applications of the motion of fluids. The [buoyant force](unit:physics-15) has a chapter of its own.
 
 ## Fluids: pressure, floating and ideal motion {#s-2-7}
 
@@ -214,7 +214,7 @@ The torque with respect to the bottom is $\int_0^H\rho gzW(H-z)\,\dd z=\rho gWH^
 
 ## Exercises {#esercizi}
 
-The exercises follow those of the course notes. Every solution is hidden until you open it: first try to set up the problem on your own.
+The exercises follow those of the course book. Every solution is hidden until you open it: first try to set up the problem on your own.
 
 ### Summary problems: dynamics {#problemi-di-sintesi-dinamica}
 
@@ -240,4 +240,4 @@ $$p_1-p_2=\frac12\rho(v_2^2-v_1^2)=1.05\times10^{4}\un{Pa}.$$
 
 ## Sources {#fonti}
 
-The text, the formulas, the diagrams and the exercises of this chapter come from the course notes, the *Dispensa di fisica* (section 2.7 and materials from sections 2.23), which can be read in Italian in the reader of the galaxy. For reading on the site the layout, the colours of the figures, the numbering and the position of some boxes and exercises have changed; the opening section is written for the planet of this unit.
+The text, the formulas, the diagrams and the exercises of this chapter come from the course book, the *Dispensa di fisica* (section 2.7 and materials from sections 2.23), which can be read in Italian in the reader of the galaxy. For reading on the site the layout, the colours of the figures, the numbering and the position of some boxes and exercises have changed; the opening section is written for the planet of this unit.

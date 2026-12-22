@@ -10,7 +10,7 @@ origine: dispensa
 
 A small test charge explores the space around a positive source. The force that it receives depends on the test charge too, while the electric field describes the space around the source and stays the same when the probe changes.
 
-The chapter explains why a local theory of interactions is needed, then deals with electric charge, Coulomb’s law, the electric field, field lines and flux. From the mathematical part of the course notes come partial derivatives, gradient, divergence and curl, line integrals and integral theorems, which serve to write the laws of the field in compact form. [Electric potential](unit:physics-22) is the next topic.
+The chapter explains why a local theory of interactions is needed, then deals with electric charge, Coulomb’s law, the electric field, field lines and flux. From the mathematical part of the course book come partial derivatives, gradient, divergence and curl, line integrals and integral theorems, which serve to write the laws of the field in compact form. [Electric potential](unit:physics-22) is the next topic.
 
 ## From forces to the field: why a local theory is needed {#s-7-1}
 
@@ -250,7 +250,7 @@ The orientation of the cell determines the contribution: it is small when the su
 
 ## Exercises {#esercizi}
 
-The exercises follow those of the course notes. Every solution is hidden until you open it: first try to set up the problem on your own.
+The exercises follow those of the course book. Every solution is hidden until you open it: first try to set up the problem on your own.
 
 ### Charges, field and Gauss’s law {#cariche-campo-e-legge-di-gauss}
 
@@ -475,7 +475,7 @@ A conducting sphere carries charge $8\times10^{-9}\un{C}$. Calculate the field $
 
 ## Sources {#fonti}
 
-The text, the formulas, the diagrams and the exercises of this chapter come from the course notes, the *Dispensa di fisica* (sections 0.31-0.32, 7.1-7.2 and materials from sections 7.11), which can be read in Italian in the reader of the galaxy. For reading on the site the layout, the colours of the figures, the numbering and the position of some boxes and exercises have changed; the opening section is written for the planet of this unit.
+The text, the formulas, the diagrams and the exercises of this chapter come from the course book, the *Dispensa di fisica* (sections 0.31-0.32, 7.1-7.2 and materials from sections 7.11), which can be read in Italian in the reader of the galaxy. For reading on the site the layout, the colours of the figures, the numbering and the position of some boxes and exercises have changed; the opening section is written for the planet of this unit.
 
 Works cited in the text:
 

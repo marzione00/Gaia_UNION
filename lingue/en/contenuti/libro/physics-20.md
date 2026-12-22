@@ -541,7 +541,7 @@ P_{\mathrm{rad}}=\varepsilon\sigma A(T^4-T_{\mathrm{amb}}^4).$$
 
 ## Exercises {#esercizi}
 
-The exercises follow those of the course notes. Every solution is hidden until you open it: first try to set up the problem on your own.
+The exercises follow those of the course book. Every solution is hidden until you open it: first try to set up the problem on your own.
 
 ### First law and gas transformations {#primo-principio-e-trasformazioni-dei-gas}
 
@@ -897,7 +897,7 @@ $$\Delta S=nR\ln(V_f/V_i)=23.1\un{J/K}>0.$$
 
 ## Sources {#fonti}
 
-The text, the formulas, the diagrams and the exercises of this chapter come from the course notes, the *Dispensa di fisica* (sections 6.7-6.10 and materials from sections 6.12, 6.13, 6.14), which can be read in Italian in the reader of the galaxy. For reading on the site the layout, the colours of the figures, the numbering and the position of some boxes and exercises have changed; the opening section is written for the planet of this unit.
+The text, the formulas, the diagrams and the exercises of this chapter come from the course book, the *Dispensa di fisica* (sections 6.7-6.10 and materials from sections 6.12, 6.13, 6.14), which can be read in Italian in the reader of the galaxy. For reading on the site the layout, the colours of the figures, the numbering and the position of some boxes and exercises have changed; the opening section is written for the planet of this unit.
 
 Works cited in the text:
 
