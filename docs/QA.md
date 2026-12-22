@@ -4,9 +4,9 @@ Eseguito il 22 dicembre 2026 sul ramo `feat/3.0.0-bilingue`, costruito sopra la 
 
 | Controllo | Comando | Risultato |
 |---|---|---:|
-| Test Node | `node --test tests/*.test.mjs` | 1026 / 1026 |
+| Test Node | `node --test tests/*.test.mjs` | 1025 / 1025 |
 | Edizione inglese: lettore del codice, traduzioni complete, segnaposto, glifi, struttura dei contenuti e dei capitoli, pagine disegnate | `node --test tests/lingua.test.mjs` | 14 / 14 |
-| Capitoli inglesi: ancore, figure, esercizi, rimandi e formule uguali all'originale | `node tools/capitoli_inglesi.mjs controlla` | 65 / 65 |
+| Capitoli inglesi: ancore, figure, esercizi, rimandi e formule uguali all'originale | `node tools/capitoli_inglesi.mjs controlla` | 100 / 100 |
 | Edizione inglese in Chromium, su computer e telefono: sedici viste, avvisi, cambio di lingua, diario comune | `python3 tools/qa_inglese_browser.py` | 48 controlli |
 | Riferimenti e risorse | `node scripts/check.mjs` | 5091 / 5091 |
 | Distribuzione `dist/` servita via HTTP | `node scripts/http_smoke.mjs` | 377 controlli |

@@ -272,7 +272,7 @@ $2000\cdot0.85/8\approx210$ micromoles of oxygen per square metre per second, ab
 ::: esercizio Ten photons [medio]
 Measurements indicate that about ten photons are needed per molecule of carbon dioxide fixed. Recalculate the efficiency of the example with photons of $680$ nm.
 >>> soluzione
-$\eta=478/(10\cdot176)\approx0.27$, il $27\%$.
+$\eta=478/(10\cdot176)\approx0.27$, that is, $27\%$.
 :::
 
 ::: esercizio Useful photons [medio]
