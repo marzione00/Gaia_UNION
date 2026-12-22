@@ -1,7 +1,7 @@
 ---
 id: m15
 titolo: La settimana delle alghe
-sottotitolo: Dal diario di bordo della prima spedizione, giorni 12-18
+sottotitolo: Dal diario di bordo della prima spedizione, giorni 12-28
 tipo: diario
 livello: applica
 minuti: 20

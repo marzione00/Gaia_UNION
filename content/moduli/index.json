@@ -46597,8 +46597,8 @@
      "Alcuni moduli raccontano la storia dei logaritmi, da Napier al regolo calcolatore; altri discutono errori, casi e scelte della colonia, dalla perdita d'aria di una cupola al consumo delle scorte. La banca di problemi chiude il percorso con esercizi su tre livelli."
     ]
    },
-   "parole": 22190,
-   "autovalutazione": 3180,
+   "parole": 22200,
+   "autovalutazione": 3182,
    "moduli": [
     {
      "id": "m01",
@@ -46607,7 +46607,7 @@
      "tipo": "capitolo",
      "livello": "base",
      "minuti": 40,
-     "parole": 1981,
+     "parole": 1987,
      "autovalutazione": 216,
      "esercizi": 3,
      "sezioni": [
@@ -46975,8 +46975,8 @@
      "tipo": "stima",
      "livello": "base",
      "minuti": 20,
-     "parole": 936,
-     "autovalutazione": 137,
+     "parole": 940,
+     "autovalutazione": 139,
      "esercizi": 2,
      "sezioni": [
       "domanda",

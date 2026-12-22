@@ -41,7 +41,7 @@ Nella prima vasca, ogni giorno, un tecnico aggiunge {{d}} grammi di alghe prelev
 | 7 | {{l7}} g | {{m7|0}} g |
 | 10 | {{l10}} g | {{m10|0}} g |
 
-All'inizio la prima vasca cresce più in fretta: cinquanta grammi al giorno sono molti rispetto al 30% di quaranta grammi. Dopo una settimana le due vasche quasi si equivalgono. Dopo dieci giorni la seconda vasca ha superato la prima di gran lunga, e il divario aumenta ogni giorno. Il confronto illustra la differenza fra due modi di crescere. Nella crescita additiva, o lineare, si aggiunge ogni volta la stessa quantità. Nella crescita moltiplicativa, o esponenziale, si moltiplica ogni volta per lo stesso fattore, e la quantità aggiunta cresce insieme alla quantità presente. Questo capitolo costruisce gli strumenti per descrivere la seconda.
+All'inizio la prima vasca cresce più in fretta: cinquanta grammi al giorno sono molti rispetto al 30% di quaranta grammi. Dopo una settimana la prima vasca è ancora avanti, ma il distacco si sta riducendo. Al decimo giorno la seconda vasca ha superato la prima, e da quel momento il divario aumenta ogni giorno. Il confronto illustra la differenza fra due modi di crescere. Nella crescita additiva, o lineare, si aggiunge ogni volta la stessa quantità. Nella crescita moltiplicativa, o esponenziale, si moltiplica ogni volta per lo stesso fattore, e la quantità aggiunta cresce insieme alla quantità presente. Questo capitolo costruisce gli strumenti per descrivere la seconda.
 
 ## Le potenze {#potenze}
 

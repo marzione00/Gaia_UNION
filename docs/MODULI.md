@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.867.718 parole, di cui 426.896 negli esercizi e nelle domande di autovalutazione (15%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.867.728 parole, di cui 426.898 negli esercizi e nelle domande di autovalutazione (15%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -73,7 +73,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 3. Radicali | 18 | 16 | 6 | 22.165 | 17% | 65 | 660 |
 | 4. Equazioni e sistemi | 18 | 16 | 6 | 22.158 | 15% | 65 | 675 |
 | 5. Disequazioni | 18 | 16 | 6 | 22.158 | 14% | 65 | 670 |
-| 6. Esponenziali e logaritmi | 18 | 16 | 6 | 22.190 | 14% | 58 | 640 |
+| 6. Esponenziali e logaritmi | 18 | 16 | 6 | 22.200 | 14% | 58 | 640 |
 | 7. Geometria analitica | 18 | 16 | 6 | 22.215 | 14% | 69 | 680 |
 | 8. Funzioni | 18 | 16 | 6 | 22.181 | 13% | 69 | 705 |
 | 9. Trigonometria | 18 | 16 | 6 | 22.153 | 12% | 83 | 705 |
@@ -2064,7 +2064,7 @@ Concetti: potenze con esponente intero, negativo e frazionario; proprietà delle
 
 | N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
 |---:|---|---|---|---:|---:|---:|---|
-| 01 | Crescere per moltiplicazione | Capitolo di campo | Base | 40 | 1981 | 216 | Domus vitreae Ismo |
+| 01 | Crescere per moltiplicazione | Capitolo di campo | Base | 40 | 1987 | 216 | Domus vitreae Ismo |
 | 02 | Il logaritmo, l'esponente che si cerca | Capitolo di campo | Applica | 40 | 1639 | 90 | Observatorium Vais |
 | 03 | Il numero e e la crescita continua | Capitolo di campo | Approfondisci | 45 | 1955 | 197 | Monolithus Corbe |
 | 04 | Centoventi dadi radioattivi | Esperimento sul campo | Applica | 45 | 1095 | 113 | Terebra Corter |
@@ -2075,7 +2075,7 @@ Concetti: potenze con esponente intero, negativo e frazionario; proprietà delle
 | 09 | Dimostrare le regole dei logaritmi | Dimostrazione | Approfondisci | 40 | 1277 | 169 | Arcus Osfen |
 | 10 | La perdita della cupola | Caso della colonia | Applica | 40 | 1146 | 126 | Statio Verra |
 | 11 | Il regolo della prima spedizione | Biografia di uno strumento | Base | 30 | 1154 | 85 | Castrum primae expeditionis |
-| 12 | Quanti giorni per riempire le vasche | Stima di Fermi | Base | 20 | 936 | 137 | Arenae Algi |
+| 12 | Quanti giorni per riempire le vasche | Stima di Fermi | Base | 20 | 940 | 139 | Arenae Algi |
 | 13 | Nessuna crescita è esponenziale per sempre | Modello e limiti | Approfondisci | 35 | 1262 | 126 | Polygona Saul |
 | 14 | Il meteorite e le altre esponenziali | Ponte fra discipline | Approfondisci | 35 | 1096 | 77 | Lapis Corqua |
 | 15 | La settimana delle alghe | Diario del primo equipaggio | Applica | 20 | 1280 | 224 | Excubitorium Caver |

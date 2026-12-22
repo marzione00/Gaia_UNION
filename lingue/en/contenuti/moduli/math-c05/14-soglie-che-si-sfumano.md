@@ -15,15 +15,15 @@ c-pmax: 917*g*12.5/1000
 
 The Scopuli Gisil are nine towers and blocks of ice, up to 12 metres high, detached where the glacier goes down over a step in the rock and fractures. Compact, bubble-free ice is blue: water absorbs a little of the red light, and through a few metres of ice it is mainly blue light that is left. With a mean temperature of {{Tc|0}} degrees the ice flows slowly under its own weight, like a very viscous fluid, and the seracs collapse and form again.
 
-Vanni Brancaleoni has to establish a safe distance from the seracs for {{colonia}}, and takes Galeazzo Malaspina with him. Galeazzo suggests writing an inequality: a serac collapses when the stress at its base exceeds the strength of the ice. Vanni approves of the idea and shows him, one after the other, the reasons why the inequality alone is not enough.
+Vanni Brancaleoni has to establish a safe distance from the seracs for {{colonia}}, and takes Galeazzo Malaspina with him. Galeazzo suggests writing an inequality: a serac collapses when the stress at its base exceeds the resistance of the ice. Vanni approves of the idea and shows him, one after the other, the reasons why the inequality alone is not enough.
 
 ## [tit] First limit: uncertain thresholds {#incerte}
 
-The stress at the base of a column of ice is about $\rho gh$, with $\rho\approx917$ kg/m³. The height of the tallest serac, measured with the rangefinder, is known with an uncertainty of half a metre: between 11.5 and 12.5 metres. The stress then lies between about {{pmin|0}} and {{pmax|0}} kilopascals: an interval, instead of a number. The strength of the ice, in its turn, depends on the temperature, on the internal fractures and on how quickly it is loaded, and glaciologists know it only within a wide interval.
+The stress at the base of a column of ice is about $\rho gh$, with $\rho\approx917$ kg/m³. The height of the tallest serac, measured with the rangefinder, is known with an uncertainty of half a metre: between 11.5 and 12.5 metres. The stress then lies between about {{pmin|0}} and {{pmax|0}} kilopascals: an interval, instead of a number. The resistance of the ice, in its turn, depends on the temperature, on the internal fractures and on how quickly it is loaded, and glaciologists know it only within a wide interval.
 
-An inequality between two uncertain quantities, $\text{stress}<\text{resistance}$, has three possible outcomes instead of two: certainly true, if the maximum of the stress is less than the minimum of the strength; certainly false, in the opposite case; uncertain, if the two intervals overlap. In the zone of overlap the distinction between $<$ and $\le$, so important in homework, loses its meaning: no measurement can establish on which side of the threshold a value falling inside it lies.
+An inequality between two uncertain quantities, $\text{stress}<\text{resistance}$, has three possible outcomes instead of two: certainly true, if the maximum of the stress is less than the minimum of the resistance; certainly false, in the opposite case; uncertain, if the two intervals overlap. In the zone of overlap the distinction between $<$ and $\le$, so important in homework, loses its meaning: no measurement can establish on which side of the threshold a value falling inside it lies.
 
-Galeazzo suggests reducing the uncertain zone by measuring the height better. Vanni approves, and adds that the greater uncertainty lies in the strength of the ice, which no rangefinder measures: reducing it would require laboratory tests on samples taken from the serac, at different temperatures. Often the most effective way of tightening an uncertain inequality is to work on the less well-known quantity.
+Galeazzo suggests reducing the uncertain zone by measuring the height better. Vanni approves, and adds that the greater uncertainty lies in the resistance of the ice, which no rangefinder measures: reducing it would require laboratory tests on samples taken from the serac, at different temperatures. Often the most effective way of tightening an uncertain inequality is to work on the less well-known quantity.
 
 ## [tit] Second limit: intervals that widen {#allargano}
 
@@ -54,9 +54,9 @@ Inequalities describe thresholds well when the quantities are known precisely an
 ## Check questions {#controllo}
 
 ::: esercizio [blocco] Three outcomes [avanzato]
-The stress at the base of a block lies between 110 and 125 kilopascals, the estimated strength between 120 and 300. Is the inequality $\text{stress}<\text{resistance}$ certainly true, certainly false or uncertain?
+The stress at the base of a block lies between 110 and 125 kilopascals, the estimated resistance between 120 and 300. Is the inequality $\text{stress}<\text{resistance}$ certainly true, certainly false or uncertain?
 >>> soluzione
-It is uncertain: the maximum of the stress, 125, exceeds the minimum of the strength, 120, so the two intervals overlap between 120 and 125. It would be certainly true if the maximum stress were below 120.
+It is uncertain: the maximum of the stress, 125, exceeds the minimum of the resistance, 120, so the two intervals overlap between 120 and 125. It would be certainly true if the maximum stress were below 120.
 :::
 
 ::: esercizio [blocco] Dependency [avanzato]
