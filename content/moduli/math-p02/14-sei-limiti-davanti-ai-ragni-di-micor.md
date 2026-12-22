@@ -15,7 +15,7 @@ Agli Aranei Micor si vedono cinque reti di solchi scuri, fino a 31 m di diametro
 
 ## Primo limite: una soglia {#soglia}
 
-Brunella ha registrato, per sette giorni di primavera, l'energia solare arrivata al suolo e il numero di getti osservati. Nei primi quattro giorni, con poca luce, i getti sono stati zero; poi i getti sono comparsi, sempre più numerosi: 0, 0, 0, 0, 3, 6, 9 con energie crescenti da 1 a 7 nelle unità dello strumento. Fosca Benvenuti calcola la retta dei minimi quadrati e trova una pendenza di 1,5 e un'intercetta di circa $-3{,}4$.
+Brunella ha registrato, per sette giorni di primavera, l'energia della stella arrivata al suolo e il numero di getti osservati. Nei primi quattro giorni, con poca luce, i getti sono stati zero; poi i getti sono comparsi, sempre più numerosi: 0, 0, 0, 0, 3, 6, 9 con energie crescenti da 1 a 7 nelle unità dello strumento. Fosca Benvenuti calcola la retta dei minimi quadrati e trova una pendenza di 1,5 e un'intercetta di circa $-3{,}4$.
 
 La retta prevede circa $-1{,}9$ getti nel primo giorno: un numero negativo di getti, privo di significato. Gli scarti, poi, hanno una forma regolare: positivi agli estremi, negativi al centro. Romilda spiega che scarti con un andamento sistematico indicano un modello sbagliato, oltre che impreciso. Il fenomeno ha una soglia: sotto una certa energia lo strato di ghiaccio resiste, sopra si rompe, e da lì i getti crescono. Una retta non può descrivere una soglia. Servirebbe un modello a due tratti, zero e poi una retta, con la soglia fra le incognite.
 

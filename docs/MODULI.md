@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.867.756 parole, di cui 426.898 negli esercizi e nelle domande di autovalutazione (15%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.867.759 parole, di cui 426.898 negli esercizi e nelle domande di autovalutazione (15%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -80,7 +80,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 10. Combinatoria, probabilità e statistica | 18 | 16 | 6 | 22.193 | 14% | 68 | 705 |
 | 11. Geometria elementare | 18 | 16 | 6 | 22.230 | 13% | 69 | 705 |
 | 14. Ragionamento, conteggio e infinito | 18 | 16 | 6 | 22.173 | 12% | 65 | 710 |
-| 15. Vettori, matrici, dati e vincoli | 18 | 16 | 6 | 22.179 | 13% | 65 | 710 |
+| 15. Vettori, matrici, dati e vincoli | 18 | 16 | 6 | 22.182 | 13% | 65 | 710 |
 | 16. Complessi, aritmetica e polinomi | 18 | 16 | 6 | 22.177 | 13% | 68 | 785 |
 | 17. Limiti, variazione e accumulazione | 18 | 16 | 6 | 22.176 | 13% | 73 | 785 |
 | 18. Radici, campi e nuovi sistemi numerici | 18 | 16 | 6 | 22.746 | 14% | 69 | 785 |
@@ -2261,13 +2261,13 @@ Concetti: grandezze, unità e scale; eliminazione e matrici; vettori e combinazi
 | 06 | La massa dei seracchi di Tervel | Stima di Fermi | Applica | 35 | 1207 | 119 | Scopuli Tervel |
 | 07 | Tre prove ai piedi del monolite Velgi | Dimostrazione | Approfondisci | 40 | 1171 | 137 | Monolithus Velgi |
 | 08 | I calcoli dell'avamposto Vali | Errore del colono | Base | 30 | 1269 | 83 | Excubitorium Vali |
-| 09 | Dalle bacchette di calcolo a Cerere | Storia di una scoperta | Base | 30 | 1220 | 133 | Castrum primae expeditionis |
+| 09 | Dalle bacchette di calcolo a Cerere | Storia di una scoperta | Base | 30 | 1219 | 133 | Castrum primae expeditionis |
 | 10 | La camera della stazione Marlo | Biografia di uno strumento | Applica | 35 | 1088 | 109 | Statio tempestatum Marlo |
 | 11 | L'energia della stazione Dulo | Dialogo | Approfondisci | 35 | 1109 | 128 | Statio tempestatum Dulo |
-| 12 | La scia del relitto Caora | Lettura di dati | Applica | 35 | 1029 | 144 | Naufragium Caora |
+| 12 | La scia del relitto Caora | Lettura di dati | Applica | 35 | 1034 | 144 | Naufragium Caora |
 | 13 | L'acqua della miniera Marora | Caso della colonia | Approfondisci | 40 | 1227 | 136 | Fodina Marora |
-| 14 | Sei limiti davanti ai ragni di Micor | Modello e limiti | Approfondisci | 35 | 1250 | 129 | Aranei Micor |
-| 15 | Il reticolo dei cristalli di Corbe | Ponte fra discipline | Applica | 35 | 1138 | 143 | Crystalli Corbe |
+| 14 | Sei limiti davanti ai ragni di Micor | Modello e limiti | Approfondisci | 35 | 1251 | 129 | Aranei Micor |
+| 15 | Il reticolo dei cristalli di Corbe | Ponte fra discipline | Applica | 35 | 1136 | 143 | Crystalli Corbe |
 | 16 | Un ripetitore al posto del faro Liver | Scienza e società | Base | 30 | 1366 | 153 | Pharus Liver |
 | 17 | Le parole delle matrici e dei vincoli | Glossario ragionato | Base | 25 | 1260 | 107 | base delle stazioni |
 | 18 | Problemi | Banca di problemi | Applica | 90 | 711 | 566 | base delle stazioni |

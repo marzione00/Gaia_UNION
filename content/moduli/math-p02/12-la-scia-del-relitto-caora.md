@@ -44,7 +44,7 @@ Fosca chiede che cosa dica il secondo autovettore, perpendicolare al primo. Lung
 
 ## Lungo la traiettoria {#proiezione}
 
-Proiettando ogni frammento sulla direzione principale, cioè calcolando il prodotto scalare delle sue coordinate con il vettore unitario $(0{,}876;\,0{,}482)$, la classe ottiene la posizione di ciascun frammento lungo la scia: circa $-60$, $-40$, $-20$, $-5$, $5$, $20$, $40$ e $60$ m. I frammenti sono distribuiti regolarmente su 120 m. Le distanze perpendicolari dalla retta restano tutte sotto i 7 m.
+Proiettando ogni frammento sulla direzione principale, cioè calcolando il prodotto scalare delle sue coordinate con il vettore unitario $(0{,}876;\,0{,}482)$, la classe ottiene la posizione di ciascun frammento lungo la scia: circa $-60$, $-40$, $-20$, $-5$, $5$, $20$, $40$ e $60$ m. I frammenti sono distribuiti su 120 m, in modo simmetrico rispetto al centro. Le distanze perpendicolari dalla retta restano tutte sotto i 7 m.
 
 Agenore chiede da quale parte arrivasse il corriere. Romilda risponde che la direzione principale individua la retta e lascia indeterminato il verso: un vettore e il suo opposto individuano la stessa retta, e la nuvola è simmetrica rispetto al centro. Per il verso serve un'altra informazione. Lamberto la trova nel rapporto dell'inchiesta, che pone il primo contatto con il suolo all'estremo sud-ovest della scia, dove caddero i frammenti più leggeri. Il corriere arrivava da sud-ovest, lungo una rotta che puntava verso la colonia.
 
