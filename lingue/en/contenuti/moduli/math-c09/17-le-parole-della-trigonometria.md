@@ -25,7 +25,7 @@ The order goes from angles to periodic functions. The first group concerns the m
 
 **Angular velocity.** The angle covered per unit of time, in radians per second or per hour. All the points of a rigid body that rotates have the same angular velocity, while the speed along the arc grows with the distance from the axis, $v=\omega r$.
 
-**Bearing.** The angle used in navigation, counted clockwise from north. We pass to the angle of the unit circle, counted anticlockwise from east, with $\theta=90°-\text{rilevamento}$.
+**Bearing.** The angle used in navigation, counted clockwise from north. We pass to the angle of the unit circle, counted anticlockwise from east, with $\theta=90°-\text{bearing}$.
 
 **Small-angle approximation.** For a small angle $x$ in radians, $\sin x\approx x\approx\tan x$, with relative errors of about $x^2/6$ and $x^2/3$. It holds with the angle in radians, and above 10 or 15 degrees it has to be abandoned.
 

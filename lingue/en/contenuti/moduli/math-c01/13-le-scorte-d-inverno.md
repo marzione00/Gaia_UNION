@@ -30,7 +30,7 @@ The data that Severina brings are simple and rounded. In normal conditions the m
 ## The deficit {#deficit}
 
 A decrease of 35% multiplies production by $1-0.35=0.65$:
-$$12\cdot0.65={{pw|1}}\ \text{t al day}.$$
+$$12\cdot0.65={{pw|1}}\ \text{t per day}.$$
 With a consumption of 10 t a day, every winter day about $10-{{pw|1}}$ tonnes are missing, and in the whole season the deficit is about
 $$(10-{{pw|1}})\cdot{{inv|0}}\approx{{def|0}}\ \text{t}.$$
 The reserve accumulated in autumn must cover this deficit. There is, however, a complication: stored ice sublimates slowly, because the air is very dry, and the stores lose about 2% of the reserve a month. The monthly losses compound like successive percentage variations. Over about {{mo|1}} months of winter the reserve is multiplied by 0.98 raised to {{mo|1}}, that is, by about {{sub|3}}, and so the initial reserve must be about ${{def|0}}/{{sub|3}}\approx{{st|0}}$ t. Simply adding the losses, about $3\cdot2\%=6\%$, would give a similar result, because the percentages are small; with large percentages or with many months the error would grow.

@@ -61,7 +61,7 @@ Lucilla Arcangeli asks why the exponents are added. Ludovica answers by writing 
 ## [tit] Greatest common divisor and least common multiple {#mcd}
 
 A monomial $A$ divides a monomial $B$ if $B=A\cdot C$ for some monomial $C$. The greatest common divisor of two or more monomials, written GCD, contains the letters common to all of them, each with the smallest exponent with which it appears; the least common multiple, LCM, contains all the letters present, each with the largest exponent. For integer coefficients one takes the GCD and the LCM of the absolute values, and by convention a positive coefficient. For $8a^2b^3$ and $12ab^2c$:
-$$\text{MCD}=4ab^2,\qquad \text{mcm}=24a^2b^3c.$$
+$$\text{GCD}=4ab^2,\qquad \text{LCM}=24a^2b^3c.$$
 The letter $c$ is absent from the GCD, because it is not common to both, and appears in the LCM, which has to be divisible by both monomials. The check is immediate: $24a^2b^3c:(8a^2b^3)=3c$ and $24a^2b^3c:(12ab^2c)=2ab$, both monomials.
 
 The GCD is used to take out what the terms of a polynomial have in common, and the LCM to build common denominators without superfluous factors. Gianmaria Tavernari, the storekeeper, uses them every week without calling them by name: the boxes of screws come in packs of 12 and those of bolts in packs of 18, and the smallest number of pieces that gives whole packs of both is 36, the LCM.
@@ -95,5 +95,5 @@ The like terms are $5a^2b$ and $3a^2b$, which give $8a^2b$, and $-2ab^2$ and $ab
 ::: esercizio [blocco] GCD and LCM [base]
 Find the GCD and the LCM of $6x^2y$, $9xy^3$ and $15x^3$.
 >>> soluzione
-The GCD contains only $x$, the one common letter, with smallest exponent 1, and the coefficient 3: GCD $=3x$. The LCM contains $x^3$ and $y^3$ with coefficient $\text{mcm}(6,9,15)=90$: LCM $=90x^3y^3$.
+The GCD contains only $x$, the one common letter, with smallest exponent 1, and the coefficient 3: GCD $=3x$. The LCM contains $x^3$ and $y^3$ with coefficient $\text{LCM}(6,9,15)=90$: LCM $=90x^3y^3$.
 :::

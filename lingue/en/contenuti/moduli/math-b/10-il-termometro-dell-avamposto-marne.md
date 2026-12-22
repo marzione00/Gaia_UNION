@@ -19,7 +19,7 @@ with $A=3.9083\cdot10^{-3}$, $B=-5.775\cdot10^{-7}$ and $C=-4.183\cdot10^{-12}$.
 
 ## Above and below zero {#zero}
 
-Iacopo Testoni notices the difference. Above zero the equation $R(t)=R_{\text{misurata}}$ is of second degree and is solved with the formula. For a reading of 120 Ω we obtain $t\approx51.57$ °C. Below zero the equation is of fourth degree. A solution formula for fourth-degree equations exists, found by Ludovico Ferrari in the sixteenth century, and it is so long that no data logger uses it. On the planet, with an average temperature of {{Tc|0}} °C, almost all the readings fall below zero.
+Iacopo Testoni notices the difference. Above zero the equation $R(t)=R_{\text{measured}}$ is of second degree and is solved with the formula. For a reading of 120 Ω we obtain $t\approx51.57$ °C. Below zero the equation is of fourth degree. A solution formula for fourth-degree equations exists, found by Ludovico Ferrari in the sixteenth century, and it is so long that no data logger uses it. On the planet, with an average temperature of {{Tc|0}} °C, almost all the readings fall below zero.
 
 The logger of the outpost solves every reading with bisection. Before entrusting the calculation to it, Nerina Orlandini asks for a proof that the root exists and that it is only one.
 
@@ -27,7 +27,7 @@ The logger of the outpost solves every reading with bisection. Before entrusting
 
 On the interval $[-200;0]$ the function $R(t)$ is the sum of four terms, and Iacopo examines them one at a time, without derivatives. The constant does not change. The term $A\,t$, with $A>0$, grows with $t$. The term $B\,t^2$ has $B<0$; for negative $t$ growing towards zero, $t^2$ decreases, and multiplied by a negative number it grows. The last term is written $C\,t^4-100\,C\,t^3$. The first piece grows for the same reason as $B\,t^2$, because $t^4$ decreases and $C<0$; the second has coefficient $-100\,C>0$ and increasing $t^3$, so it grows. The sum of increasing functions, at least one of them strictly, is strictly increasing.
 
-Two things follow. To every resistance between 18.52 Ω, the value at $-200$ °C, and 100 Ω there corresponds one and only one temperature. And for a reading in that interval the signs of $R(t)-R_{\text{misurata}}$ at the ends $-200$ and $0$ are opposite: bisection always starts from a correct situation.
+Two things follow. To every resistance between 18.52 Ω, the value at $-200$ °C, and 100 Ω there corresponds one and only one temperature. And for a reading in that interval the signs of $R(t)-R_{\text{measured}}$ at the ends $-200$ and $0$ are opposite: bisection always starts from a correct situation.
 
 ## A night reading {#bisezione}
 

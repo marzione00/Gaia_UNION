@@ -66,7 +66,7 @@ In generale, per scegliere $k$ oggetti fra $n$ tipi con ripetizione e senza ordi
 
 Prima di uscire, Annunziata collega il conteggio all'algebra. Nello sviluppo di $(a+b)^n$ si sceglie da ciascuno degli $n$ fattori o $a$ o $b$. Il termine $a^{n-k}b^k$ si ottiene scegliendo i $k$ fattori da cui prendere $b$, e i modi sono $\binom nk$:
 $$(a+b)^n=\sum_{k=0}^{n}\binom nk a^{n-k}b^k.$$
-Per $n=4$ i coefficienti sono 1, 4, 6, 4, 1, la quinta riga del triangolo di Tartaglia. La regola che costruisce il triangolo, ogni numero uguale alla somma dei due sopra di esso, ha una spiegazione con il conteggio: un gruppo di $k$ elementi scelti fra $n$ o contiene l'ultimo elemento, e allora gli altri $k-1$ si scelgono fra i primi $n-1$, oppure non lo contiene, e allora tutti i $k$ si scelgono fra i primi $n-1$. Quindi $\binom nk=\binom{n-1}{k-1}+\binom{n-1}k$.
+Per $n=4$ i coefficienti sono 1, 4, 6, 4, 1, la quarta riga del triangolo di Tartaglia, contando da zero. La regola che costruisce il triangolo, ogni numero uguale alla somma dei due sopra di esso, ha una spiegazione con il conteggio: un gruppo di $k$ elementi scelti fra $n$ o contiene l'ultimo elemento, e allora gli altri $k-1$ si scelgono fra i primi $n-1$, oppure non lo contiene, e allora tutti i $k$ si scelgono fra i primi $n-1$. Quindi $\binom nk=\binom{n-1}{k-1}+\binom{n-1}k$.
 
 Leopoldo trova un'applicazione nella sala radio. I messaggi automatici delle stazioni sono sequenze di otto cifre binarie, e i messaggi possibili sono $2^8=256$. Quelli che contengono esattamente tre cifre uguali a 1 sono tanti quanti i modi di scegliere le tre posizioni degli 1, $\binom83=56$. Sommando su tutti i possibili numeri di 1 si ritrova il totale: $1+8+28+56+70+56+28+8+1=256$, la somma dell'ottava riga del triangolo.
 

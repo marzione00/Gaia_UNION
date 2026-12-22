@@ -51,9 +51,9 @@ The check by rows works because the cases are finite. With $n$ propositions the 
 ## The maintenance button {#manutenzione}
 
 The technicians ask for a maintenance button $T$: when someone is working on the slope, the sensors get knocked and the alarm must be silent. The final rule is
-$$\text{allarme}=M_1\wedge\neg T.$$
+$$\text{alarm}=M_1\wedge\neg T.$$
 Agnese also writes the condition for silence, that is, the negation of the alarm, to print it on the panel. With De Morgan’s law $\neg(P\wedge Q)\iff\neg P\vee\neg Q$ she obtains
-$$\neg\,\text{allarme}=\neg M_1\vee T,$$
+$$\neg\,\text{alarm}=\neg M_1\vee T,$$
 which in words says: the alarm is silent if fewer than two sensors signal movement, or if the maintenance button is on. The panel shows the sentence in this form, easier to check for those who pass by.
 
 ## The test in the field {#collaudo}

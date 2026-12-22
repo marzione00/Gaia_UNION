@@ -34,7 +34,7 @@ Per i rilievi della colonia, che coprono pochi chilometri, la trigonometria pian
 
 ## Terzo limite: vicino a novanta gradi {#novanta}
 
-Nel registro della miniera Nicolò Fabbriani trova una misura sbagliata dell'altezza di una gru, fatta da 5 metri di distanza: angolo di elevazione $80°$, altezza $5\tan80°\approx28{,}4$ metri. Corrado la ripete da 30 metri e trova $43{,}6°$, cioè $30\tan43{,}6°\approx28{,}6$ metri. I due risultati concordano, ma con un errore di un grado il primo diventerebbe $5\tan81°\approx31{,}6$ metri, il secondo $30\tan44{,}6°\approx29{,}6$. Vicino a $90°$ la tangente cresce senza limite, e un piccolo errore sull'angolo produce un grande errore sull'altezza. La regola pratica è misurare da una distanza paragonabile all'altezza, dove l'angolo sta intorno ai 45 gradi.
+Nel registro della miniera Nicolò Fabbriani trova una misura dubbia dell'altezza di una gru, fatta da 5 metri di distanza: angolo di elevazione $80°$, altezza $5\tan80°\approx28{,}4$ metri. Corrado la ripete da 30 metri e trova $43{,}6°$, cioè $30\tan43{,}6°\approx28{,}6$ metri. I due risultati concordano, ma con un errore di un grado il primo diventerebbe $5\tan81°\approx31{,}6$ metri, il secondo $30\tan44{,}6°\approx29{,}6$. Vicino a $90°$ la tangente cresce senza limite, e un piccolo errore sull'angolo produce un grande errore sull'altezza. La regola pratica è misurare da una distanza paragonabile all'altezza, dove l'angolo sta intorno ai 45 gradi.
 
 ## Quarto limite: i triangoli troppo sottili {#sottili}
 

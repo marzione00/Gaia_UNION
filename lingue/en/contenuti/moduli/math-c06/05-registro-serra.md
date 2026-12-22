@@ -63,7 +63,7 @@ The differences tell the same story from another point of view. At the beginning
 
 When the natural logarithm of the mass is plotted against time, exponential growth becomes a straight line. For the first eight days the points lie to a good approximation on a line, and its slope measures the continuous growth rate. From the data of day 0 and day 8,
 
-$$k \approx \frac{\ln(N_8/N_0)}{8} = \frac{\ln({{N8|0}}/{{N0}})}{8} \approx {{rr|3}} \text{ al day}.$$
+$$k \approx \frac{\ln(N_8/N_0)}{8} = \frac{\ln({{N8|0}}/{{N0}})}{8} \approx {{rr|3}} \text{ per day}.$$
 
 The value corresponds to a doubling every $\ln 2/k$ days, about two days. After day 8 the points bend downwards from the line: the culture grows less and less than an exponential would. The semi-logarithmic graph makes visible the moment when the exponential model stops holding, which is hard to see on a normal graph.
 

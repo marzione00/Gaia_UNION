@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.867.744 parole, di cui 426.898 negli esercizi e nelle domande di autovalutazione (15%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.867.747 parole, di cui 426.898 negli esercizi e nelle domande di autovalutazione (15%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -77,7 +77,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 7. Geometria analitica | 18 | 16 | 6 | 22.218 | 14% | 69 | 680 |
 | 8. Funzioni | 18 | 16 | 6 | 22.192 | 13% | 69 | 705 |
 | 9. Trigonometria | 18 | 16 | 6 | 22.155 | 12% | 83 | 705 |
-| 10. Combinatoria, probabilità e statistica | 18 | 16 | 6 | 22.187 | 14% | 68 | 705 |
+| 10. Combinatoria, probabilità e statistica | 18 | 16 | 6 | 22.190 | 14% | 68 | 705 |
 | 11. Geometria elementare | 18 | 16 | 6 | 22.226 | 13% | 69 | 705 |
 | 14. Ragionamento, conteggio e infinito | 18 | 16 | 6 | 22.171 | 12% | 65 | 710 |
 | 15. Vettori, matrici, dati e vincoli | 18 | 16 | 6 | 22.179 | 13% | 65 | 710 |
@@ -2172,7 +2172,7 @@ Concetti: principio del prodotto; disposizioni; permutazioni; permutazioni con r
 
 | N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
 |---:|---|---|---|---:|---:|---:|---|
-| 01 | I codici della sala radio | Capitolo di campo | Base | 45 | 1539 | 105 | Nova Solismar |
+| 01 | I codici della sala radio | Capitolo di campo | Base | 45 | 1542 | 105 | Nova Solismar |
 | 02 | L'allarme comune con il villaggio | Capitolo di campo | Applica | 45 | 1500 | 113 | Pagus Luqeok |
 | 03 | I filtri della miniera Pane | Capitolo di campo | Approfondisci | 50 | 1543 | 89 | Fodina Pane |
 | 04 | L'urna dei giorni simili | Analogia guidata | Base | 30 | 1158 | 109 | Statio tempestatum Risol |
@@ -2180,7 +2180,7 @@ Concetti: principio del prodotto; disposizioni; permutazioni; permutazioni con r
 | 06 | Quanti abitanti sulle stromatoliti | Stima di Fermi | Applica | 35 | 1147 | 130 | Crustae Fenza |
 | 07 | Tre prove sotto l'arco di Alcor | Dimostrazione | Approfondisci | 40 | 1006 | 116 | Arcus Alcor |
 | 08 | Sei errori nel registro di Ismar | Errore del colono | Base | 30 | 1073 | 99 | Excubitorium Ismar |
-| 09 | Dalla posta interrotta alla legge dei grandi numeri | Storia di una scoperta | Base | 30 | 1287 | 148 | Observatorium Paora |
+| 09 | Dalla posta interrotta alla legge dei grandi numeri | Storia di una scoperta | Base | 30 | 1289 | 148 | Observatorium Paora |
 | 10 | Il bit di parità del faro Tover | Biografia di uno strumento | Applica | 35 | 1238 | 160 | Pharus Tover |
 | 11 | Il livello del mare all'avamposto Riva | Dialogo | Approfondisci | 35 | 1269 | 264 | Excubitorium Riva |
 | 12 | Due metodi nelle serre di Elva | Lettura di dati | Applica | 35 | 1304 | 202 | Domus vitreae Elva |
@@ -2188,7 +2188,7 @@ Concetti: principio del prodotto; disposizioni; permutazioni; permutazioni con r
 | 14 | Il masso di Terfen e gli eventi rari | Modello e limiti | Approfondisci | 35 | 1151 | 149 | Saxum Terfen |
 | 15 | Il cammino a caso nelle terrazze di Silqua | Ponte fra discipline | Applica | 35 | 1178 | 138 | Scalae Silqua |
 | 16 | Il sorteggio degli orti di Riis | Scienza e società | Base | 30 | 1143 | 110 | Domus vitreae Riis |
-| 17 | Le parole del caso e dei dati | Glossario ragionato | Base | 25 | 1365 | 63 | base delle stazioni |
+| 17 | Le parole del caso e dei dati | Glossario ragionato | Base | 25 | 1363 | 63 | base delle stazioni |
 | 18 | Problemi | Banca di problemi | Applica | 90 | 980 | 787 | base delle stazioni |
 
 ## 11. Geometria elementare
