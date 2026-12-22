@@ -293,7 +293,7 @@
    ],
    "answer": "lam*scala/righe",
    "check": "risposta*righe-lam*scala",
-   "prompt": "Una sorgente emette a \\({{lam}}\\) nanometri con larghezza di riga pari a un \\({{righe}}\\)esimo millesimo della lunghezza d’onda. Quanto vale la lunghezza di coerenza, in nanometri?",
+   "prompt": "Una sorgente emette a \\({{lam}}\\) nanometri con larghezza di riga pari a \\({{righe}}\\) millesimi della lunghezza d’onda. Quanto vale la lunghezza di coerenza, in nanometri?",
    "explanation": "La lunghezza di coerenza vale \\(\\lambda^2/\\Delta\\lambda\\), cioè la lunghezza d’onda divisa per la larghezza relativa: \\({{risposta}}\\) nanometri.",
    "format": "\\({{valore}}\\ \\mathrm{nm}\\)",
    "distractors": [
@@ -303,7 +303,7 @@
     },
     {
      "value": "righe",
-     "why": "Quello è il denominatore della larghezza relativa."
+     "why": "Quella è la larghezza relativa, in millesimi."
     },
     {
      "value": "lam*righe",
@@ -514,19 +514,18 @@
     "abs(lam)",
     "abs(n10)",
     "abs(ordine)",
-    "max(0,1-abs(lam*ordine*10-round(lam*ordine*10/(4*n10))*4*n10))",
-    "abs(lam*ordine*10/(4*n10)-lam*ordine*10/(2*n10))",
-    "abs(lam*ordine*10/(4*n10)-lam)"
+    "abs(ordine*10-2*n10)",
+    "abs((2*ordine-1)*n10-20*ordine)"
    ],
-   "answer": "lam*ordine*10/(4*n10)",
-   "check": "risposta*4*n10-lam*ordine*10",
-   "prompt": "Un film di indice \\({{n10/10|1}}\\) dà interferenza costruttiva in riflessione a \\({{lam}}\\) nanometri, con ordine \\({{ordine}}\\). Quanto vale lo spessore corrispondente, in nanometri?",
-   "explanation": "La condizione in riflessione con uno sfasamento vale \\(2nt=(m-1/2)\\lambda\\) e in forma equivalente lo spessore vale \\({{risposta}}\\) nanometri nelle convenzioni scelte.",
-   "format": "\\({{valore}}\\ \\mathrm{nm}\\)",
+   "answer": "lam*(2*ordine-1)*10/(4*n10)",
+   "check": "risposta*4*n10-lam*(2*ordine-1)*10",
+   "prompt": "Un film di indice \\({{n10/10|1}}\\), circondato dall’aria, dà interferenza costruttiva in riflessione a \\({{lam}}\\) nanometri, con ordine \\({{ordine}}\\). Quanto vale lo spessore corrispondente, in nanometri?",
+   "explanation": "Una sola delle due riflessioni aggiunge mezza lunghezza d’onda, quindi la condizione è \\(2nt=(m-1/2)\\lambda\\) e lo spessore vale \\({{risposta|1}}\\) nanometri.",
+   "format": "\\({{valore|1}}\\ \\mathrm{nm}\\)",
    "distractors": [
     {
      "value": "lam*ordine*10/(2*n10)",
-     "why": "Nel cammino il raggio attraversa il film due volte."
+     "why": "Quella condizione trascura la mezza lunghezza d’onda aggiunta da una delle riflessioni."
     },
     {
      "value": "lam",
@@ -537,7 +536,7 @@
      "why": "Quello è l’indice del film, in decimi."
     },
     {
-     "value": "lam*ordine",
+     "value": "lam*(2*ordine-1)/4",
      "why": "Anche l’indice del film entra nel conto."
     }
    ]
@@ -729,8 +728,8 @@
    ],
    "answer": "lam*100/precisione",
    "check": "risposta*precisione-lam*100",
-   "prompt": "Un interferometro legge le frange con precisione pari a un \\({{precisione}}\\)esimo di frangia, con luce a \\({{lam}}\\) nanometri. Quanto vale la risoluzione sulla lunghezza, in centesimi di nanometro?",
-   "explanation": "La risoluzione vale la lunghezza d’onda divisa per la frazione di frangia leggibile: \\({{risposta}}\\) centesimi di nanometro.",
+   "prompt": "Un interferometro legge le frange con precisione pari a un \\({{precisione}}\\)esimo di frangia, con luce a \\({{lam}}\\) nanometri. Quanto vale la risoluzione sulla differenza di cammino, in centesimi di nanometro?",
+   "explanation": "La risoluzione vale la lunghezza d’onda moltiplicata per la frazione di frangia leggibile: \\({{risposta}}\\) centesimi di nanometro.",
    "format": "\\({{valore}}\\) centesimi di nm",
    "distractors": [
     {
@@ -743,7 +742,7 @@
     },
     {
      "value": "lam*precisione",
-     "why": "La frazione di frangia sta al denominatore."
+     "why": "La frazione di frangia è minore di uno e riduce la lunghezza d’onda."
     },
     {
      "value": "lam*100/precisione*2",
@@ -802,8 +801,8 @@
    ],
    "answer": "braccio*h",
    "check": "risposta-braccio*h",
-   "prompt": "Un interferometro ha bracci di \\({{braccio}}\\) chilometri e un’onda gravitazionale produce una deformazione relativa di \\({{h}}\\) parti su dieci alla ventidue. Di quanto cambia la lunghezza del braccio, nelle stesse unità moltiplicate per chilometro?",
-   "explanation": "La variazione vale deformazione per lunghezza: \\({{h}}\\cdot{{braccio}}={{risposta}}\\) nelle unità scelte: miliardesimi di miliardesimo di metro, che l’interferometro riesce a leggere.",
+   "prompt": "Un interferometro ha bracci di \\({{braccio}}\\) chilometri e un’onda gravitazionale produce una deformazione relativa di \\({{h}}\\) parti su dieci alla ventidue. Di quanto cambia la lunghezza del braccio, in unità di \\(10^{-19}\\) metri?",
+   "explanation": "La variazione vale deformazione per lunghezza: \\({{h}}\\cdot{{braccio}}={{risposta}}\\) unità di \\(10^{-19}\\) metri, molto meno del raggio di un protone, e l’interferometro riesce a leggerla.",
    "format": "\\({{valore}}\\)",
    "distractors": [
     {
@@ -870,9 +869,9 @@
    ],
    "answer": "lam*1000/base",
    "check": "risposta*base-lam*1000",
-   "prompt": "Due telescopi distano \\({{base}}\\) metri e osservano a \\({{lam}}\\) nanometri. Quanto vale la risoluzione angolare, in milionesimi di secondo d’arco nelle unità scelte?",
-   "explanation": "La risoluzione va come il rapporto fra lunghezza d’onda e base: \\({{risposta}}\\) nelle unità scelte, e allungare la base la migliora.",
-   "format": "\\({{valore}}\\)",
+   "prompt": "Due telescopi distano \\({{base}}\\) metri e osservano a \\({{lam}}\\) nanometri. Quanto vale il rapporto fra lunghezza d’onda e base, che fissa la risoluzione angolare, in picoradianti?",
+   "explanation": "La risoluzione va come il rapporto fra lunghezza d’onda e base: \\({{risposta}}\\) picoradianti, e allungare la base la migliora.",
+   "format": "\\({{valore}}\\ \\mathrm{prad}\\)",
    "distractors": [
     {
      "value": "lam",

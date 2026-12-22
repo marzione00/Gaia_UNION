@@ -716,42 +716,36 @@
     {
      "name": "dim",
      "values": [
-      1,
-      2,
       3,
       4,
       5,
       6,
-      7,
-      8
+      7
      ]
     },
     {
-     "name": "frazione",
+     "name": "massa",
      "values": [
       2,
+      3,
       4,
+      5,
       8,
-      16,
-      32,
-      64,
-      128,
-      256
+      12,
+      15,
+      20
      ]
     }
    ],
    "guards": [
     "abs(tempo)",
     "abs(dim)",
-    "abs(frazione)",
-    "abs(tempo*dim-tempo)",
-    "abs(tempo*dim-dim)",
-    "abs(dim-1)"
+    "abs(massa)"
    ],
    "answer": "tempo*dim",
    "check": "risposta-tempo*dim",
-   "prompt": "Un reperto conserva una frazione di carbonio-14 pari a un \\({{frazione}}\\)esimo di quella iniziale, dopo \\({{dim}}\\) dimezzamenti da \\({{tempo}}\\) anni ciascuno. Quanti anni ha?",
-   "explanation": "L’età vale \\({{tempo}}\\cdot{{dim}}={{risposta}}\\) anni, e oltre una quarantina di migliaia di anni il carbonio-14 diventa troppo scarso da misurare.",
+   "prompt": "Un reperto di \\({{massa}}\\) grammi conserva \\(1/{{pow(2,dim)}}\\) del carbonio-14 iniziale. Il tempo di dimezzamento vale \\({{tempo}}\\) anni. Quanti anni ha il reperto?",
+   "explanation": "La frazione \\(1/{{pow(2,dim)}}=1/2^{{{dim}}}\\) corrisponde a \\({{dim}}\\) dimezzamenti, quindi l’età vale \\({{tempo}}\\cdot{{dim}}={{risposta}}\\) anni. Oltre una cinquantina di migliaia di anni il carbonio-14 diventa troppo scarso da misurare.",
    "format": "\\({{valore}}\\) anni",
    "distractors": [
     {
@@ -759,16 +753,16 @@
      "why": "Quello è un solo tempo di dimezzamento."
     },
     {
-     "value": "dim",
-     "why": "Quello è il numero dei dimezzamenti."
+     "value": "tempo*pow(2,dim)",
+     "why": "L’età dipende dal numero dei dimezzamenti, cioè dall’esponente del due."
     },
     {
-     "value": "frazione",
-     "why": "Quello è il denominatore della frazione rimasta."
+     "value": "tempo*(dim+1)",
+     "why": "Il numero dei dimezzamenti è l’esponente del due che dà la frazione rimasta."
     },
     {
-     "value": "tempo*frazione",
-     "why": "L’età dipende dal numero dei dimezzamenti."
+     "value": "tempo*dim/2",
+     "why": "Ogni dimezzamento dura un intero tempo di dimezzamento."
     }
    ]
   },

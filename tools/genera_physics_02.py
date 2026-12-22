@@ -224,14 +224,14 @@ m('pf02-incertezza-vettore', 'incertezza di un vettore', ['incertezza delle misu
   'alta', 90,
   [vs('ua', [3, 4, 6, 8, 12, 5, 9]), vs('ub', [4, 3, 8, 6, 5, 12, 16])],
   ['abs(ua)', 'abs(ub)', 'abs(ua-ub)'],
-  'sqrt(ua*ua+ub*ub)', 'risposta*risposta-(ua*ua+ub*ub)',
+  'sqrt((ua*ua+ub*ub)/2)', '2*risposta*risposta-(ua*ua+ub*ub)',
   'Le due componenti di uno spostamento sono note con incertezze di \\({{ua}}\\) e \\({{ub}}\\) metri. Con quale incertezza si conosce il modulo, quando le due componenti sono uguali fra loro?',
-  'Le due componenti sono indipendenti, quindi le incertezze si combinano in quadratura: \\(\\sqrt{{{ua}}^2+{{ub}}^2}={{risposta|2}}\\) metri.',
+  'Con componenti uguali ogni incertezza entra nel modulo proiettata sulla direzione del vettore, cioè divisa per \\(\\sqrt{2}\\); poi i due contributi si combinano in quadratura: \\(\\sqrt{\\dfrac{{{ua}}^2+{{ub}}^2}{2}}={{risposta|2}}\\) metri.',
   format='\\({{valore|2}}\\ \\mathrm{m}\\)',
   distractors=[('ua+ub', 'La somma diretta vale per il caso peggiore, mentre componenti indipendenti si combinano in quadratura.'),
-               ('max(ua,ub)', 'La maggiore delle due trascura il contributo dell\'altra.'),
+               ('sqrt(ua*ua+ub*ub)', 'Quella combinazione vale per la somma delle componenti, mentre nel modulo ogni incertezza entra proiettata sulla direzione del vettore.'),
                ('abs(ua-ub)', 'La differenza sottostima l\'incertezza, che cresce combinando due misure.'),
-               ('(ua+ub)/2', 'La media delle due incertezze non ha giustificazione statistica.')])
+               ('max(ua,ub)', 'La maggiore delle due trascura il contributo dell\'altra.')])
 
 m('pf02-riferimento', 'sistemi di riferimento', ['sistemi di riferimento', 'velocità relativa'],
   'media', 80,

@@ -291,62 +291,41 @@
    "seconds": 120,
    "vars": [
     {
-     "name": "su",
-     "values": [
-      0,
-      1,
-      2,
-      3,
-      4,
-      5,
-      6,
-      7,
-      8
-     ]
+     "name": "z",
+     "from": 1,
+     "to": 12
     },
     {
-     "name": "giu",
-     "values": [
-      0,
-      1,
-      2,
-      3,
-      4,
-      5,
-      6,
-      7,
-      8
-     ]
+     "name": "n",
+     "from": 1,
+     "to": 14
     }
    ],
    "guards": [
-    "abs(su+giu)",
-    "abs(su-giu)",
-    "abs(2*su-giu-su-giu)",
-    "abs(2*su-giu)",
-    "abs(2*su-giu-su)",
-    "abs(2*su-giu-giu)"
+    "abs(z-n)",
+    "abs(z)",
+    "abs(n)"
    ],
-   "answer": "2*su-giu",
-   "check": "risposta-2*su+giu",
-   "prompt": "Un adrone contiene \\({{su}}\\) quark su, ciascuno di carica due terzi, e \\({{giu}}\\) quark giù, ciascuno di carica meno un terzo. Quanto vale la sua carica, in terzi di carica elementare?",
-   "explanation": "La carica vale \\(2\\cdot{{su}}-{{giu}}={{risposta}}\\) terzi: i quark restano confinati, e si osservano solo combinazioni di carica intera.",
+   "answer": "3*z",
+   "check": "2*(2*z+n)-(z+2*n)-risposta",
+   "prompt": "Un nucleo contiene in tutto \\({{2*z+n}}\\) quark su, ciascuno di carica due terzi, e \\({{z+2*n}}\\) quark giù, ciascuno di carica meno un terzo. Quanto vale la sua carica, in terzi di carica elementare?",
+   "explanation": "La carica vale \\(2\\cdot{{2*z+n}}-{{z+2*n}}={{risposta}}\\) terzi, un multiplo di tre: i quark restano confinati, e si osservano solo combinazioni di carica intera.",
    "format": "\\({{valore}}\\) terzi",
    "distractors": [
     {
-     "value": "su+giu",
+     "value": "3*z+3*n",
      "why": "I quark su e giù portano cariche di segno opposto."
     },
     {
-     "value": "su-giu",
+     "value": "z-n",
      "why": "Il quark su porta due terzi, quindi conta doppio in questa somma."
     },
     {
-     "value": "su",
+     "value": "4*z+2*n",
      "why": "Anche i quark giù entrano nel conto."
     },
     {
-     "value": "giu",
+     "value": "z+2*n",
      "why": "Anche i quark su entrano nel conto."
     }
    ]
@@ -632,9 +611,9 @@
    ],
    "answer": "t0*(1+z)",
    "check": "risposta-t0*(1+z)",
-   "prompt": "Oggi il fondo cosmico sta a \\({{t0}}\\) millesimi di kelvin per mille, cioè a quella temperatura in millikelvin. Quanto valeva a spostamento verso il rosso \\({{z}}\\)?",
-   "explanation": "La temperatura del fondo cresce come \\(1+z\\): \\({{t0}}\\cdot({{1+z}})={{risposta}}\\) nelle stesse unità, perché l’espansione ha raffreddato la radiazione.",
-   "format": "\\({{valore}}\\)",
+   "prompt": "Oggi la temperatura del fondo cosmico vale \\({{t0}}\\) millikelvin. Quanto valeva, in millikelvin, a uno spostamento verso il rosso \\({{z}}\\)?",
+   "explanation": "La temperatura del fondo cresce come \\(1+z\\): \\({{t0}}\\cdot({{1+z}})={{risposta}}\\) millikelvin, perché l’espansione ha raffreddato la radiazione.",
+   "format": "\\({{valore}}\\ \\mathrm{mK}\\)",
    "distractors": [
     {
      "value": "t0*z",

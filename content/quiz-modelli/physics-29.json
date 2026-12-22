@@ -204,9 +204,9 @@
    ],
    "answer": "lam*122/diam",
    "check": "risposta*diam-lam*122",
-   "prompt": "Un’apertura circolare di \\({{diam}}\\) centimetri riceve luce di \\({{lam}}\\) nanometri. Quanto vale il raggio angolare del disco di Airy, nelle unità dove il coefficiente vale 1,22?",
-   "explanation": "Il disco di Airy ha raggio angolare \\(1{,}22\\lambda/D\\), cioè \\({{risposta}}\\) nelle unità scelte.",
-   "format": "\\({{valore}}\\)",
+   "prompt": "Un’apertura circolare di \\({{diam}}\\) centimetri riceve luce di \\({{lam}}\\) nanometri. Quanto vale il raggio angolare del disco di Airy, in nanoradianti?",
+   "explanation": "Il disco di Airy ha raggio angolare \\(1{,}22\\lambda/D\\), cioè \\({{risposta}}\\) nanoradianti.",
+   "format": "\\({{valore}}\\ \\mathrm{nrad}\\)",
    "distractors": [
     {
      "value": "lam*100/diam",
@@ -288,9 +288,9 @@
    ],
    "answer": "lam*122/diam",
    "check": "risposta*diam-lam*122",
-   "prompt": "Due stelle distano \\({{sep}}\\) unità angolari e un telescopio di \\({{diam}}\\) centimetri osserva a \\({{lam}}\\) nanometri. Quanto vale il limite di Rayleigh, nelle stesse unità del disco di Airy?",
-   "explanation": "Il criterio di Rayleigh pone il limite al raggio del disco di Airy: \\(1{,}22\\lambda/D={{risposta}}\\) nelle unità scelte, e due stelle più vicine di così restano confuse.",
-   "format": "\\({{valore}}\\)",
+   "prompt": "Due stelle distano \\({{sep}}\\) nanoradianti e un telescopio di \\({{diam}}\\) centimetri osserva a \\({{lam}}\\) nanometri. Quanto vale il limite di Rayleigh, in nanoradianti?",
+   "explanation": "Il criterio di Rayleigh pone il limite al raggio del disco di Airy: \\(1{,}22\\lambda/D={{risposta}}\\) nanoradianti, e due stelle più vicine di così restano confuse.",
+   "format": "\\({{valore}}\\ \\mathrm{nrad}\\)",
    "distractors": [
     {
      "value": "sep",
@@ -359,8 +359,8 @@
    ],
    "answer": "ang*dist",
    "check": "risposta-ang*dist",
-   "prompt": "Un occhio risolve angoli di \\({{ang}}\\) centesimi di milliradiante. Quale dettaglio separa a \\({{dist}}\\) centimetri, in centesimi di millimetro?",
-   "explanation": "Il dettaglio vale angolo per distanza: \\({{ang}}\\cdot{{dist}}={{risposta}}\\) nelle unità scelte, e un telescopio migliora quell’angolo.",
+   "prompt": "Un occhio risolve angoli di \\({{ang}}\\) centesimi di milliradiante. Quale dettaglio separa a \\({{dist}}\\) centimetri, in decimi di micrometro?",
+   "explanation": "Il dettaglio vale angolo per distanza: \\({{ang}}\\cdot{{dist}}={{risposta}}\\) decimi di micrometro, e un telescopio migliora quell’angolo.",
    "format": "\\({{valore}}\\)",
    "distractors": [
     {
@@ -795,13 +795,13 @@
    ],
    "answer": "c*spost/(lam*1000)",
    "check": "risposta*lam*1000-c*spost",
-   "prompt": "Una riga a \\({{lam}}\\) nanometri si sposta di \\({{spost}}\\) millesimi di nanometro. Quanta velocità radiale corrisponde, in metri al secondo, con la luce a \\({{c}}\\) chilometri al secondo?",
+   "prompt": "Una riga a \\({{lam}}\\) nanometri si sposta di \\({{spost}}\\) milionesimi di nanometro. Quanta velocità radiale corrisponde, in metri al secondo, con la luce a \\({{c}}\\) chilometri al secondo?",
    "explanation": "L’effetto Doppler dà \\(v=c\\Delta\\lambda/\\lambda={{risposta}}\\) metri al secondo: così si scoprono i pianeti dal moto della stella.",
    "format": "\\({{valore}}\\ \\mathrm{m/s}\\)",
    "distractors": [
     {
      "value": "spost",
-     "why": "Quello è lo spostamento della riga, in millesimi di nanometro."
+     "why": "Quello è lo spostamento della riga, in milionesimi di nanometro."
     },
     {
      "value": "lam",

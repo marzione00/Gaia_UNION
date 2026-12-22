@@ -1,7 +1,7 @@
 // L'edizione inglese (3.0.0): ogni testo dell'interfaccia ha la sua traduzione, i segnaposto e i segni si conservano,
 // il codice tradotto resta valido, i contenuti mantengono struttura e codici, e ciò che manca lo dichiara.
 import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path';
-import { execFileSync } from 'node:child_process';
+import { execFileSync } from 'node:child_process'; import { pathToFileURL } from 'node:url';
 import { radice, sorgenti, testiDi, dizionario } from '../scripts/lingua/estrai.mjs';
 import { riscrivi } from '../scripts/lingua/lettore.mjs';
 import { codiceInglese, paginaInglese, costruisci } from '../scripts/lingua/costruisci.mjs';
@@ -9,6 +9,7 @@ import { INTERNI, comune, dizionariDi, traduciValori } from '../scripts/lingua/c
 import { LINGUA, altraLingua, risorsa, avviso, parola } from '../src/lingua.js';
 import { caseLabel } from '../src/ui/toolkit.js';
 import { moduloPer } from '../src/quiz/padronanza.js';
+import { drawQuestion } from '../src/quiz/modelli.js';
 
 const leggi = p => fs.readFileSync(path.join(radice, p), 'utf8'), json = p => JSON.parse(leggi(p));
 const cammina = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirectory() ? cammina(path.join(d, e.name)) : [path.join(d, e.name)]);
@@ -35,7 +36,7 @@ test('le traduzioni conservano segnaposto e tag, e la grafia inglese', () => {
         assert.ok(!/[«»]/.test(en), dove); assert.ok(!/—/.test(en) || /—/.test(it), dove);
         assert.ok(!/\b(della|delle|degli|dello|nella|nelle|questa|quella|perché|dalla|dalle)\b/.test(en.replace(/<[^>]*>/g, ' ')), dove);
         // La virgola decimale diventa punto; restano le migliaia e i nomi come nylon-6,6 e 2,2-dimethylpropane.
-        assert.ok(!/\{,\}/.test(en), dove);
+        assert.ok(!/\{,\}/.test(en.replace(/(?<!\d)\d{2,3}(\{,\}\d{3})+(?!\d)/g, '')), dove);
         assert.ok(!/\d,\d(?!\d\d(?!\d))/.test(en.replace(/nylon-6,6|\d(,\d)+-(?=di|tri|tetra)|1;24,51,10/gi, '').replace(/\\\(.*?\\\)|\\\[.*?\\\]/gs, ' ')), dove);
     }
 });
@@ -79,6 +80,16 @@ test('i contenuti inglesi conservano struttura e codici, e ciò che manca porta 
     const moduli = Object.values(jsonEn('content/moduli/index.json').pianeti).flatMap(p => p.moduli);
     for (const m of moduli) assert.equal(!!m.italiano, !fs.existsSync(path.join(radice, 'lingue/en/contenuti', m.file.slice(8))), m.file);
     assert.ok(moduli.every(m => m.titolo && !/\b(della|delle|degli|nella|dalla)\b/.test(m.titolo)));
+});
+test('ogni quesito inglese ha i numeri e la risposta giusta del quesito italiano', async () => {
+    const en = await import(pathToFileURL(path.join(dest, 'en/src/quiz/modelli.js'))), cifre = s => (s.match(/\d/g) || []).sort().join('');
+    for (const b of jsonEn('content/quiz-modelli/index.json').banche) {
+        const it = json(b.path), t = jsonEn(b.path); if (t.italiano) continue;
+        it.templates.forEach((m, i) => {
+            const p = drawQuestion(m, 1), q = en.drawQuestion(t.templates[i], 1); assert.equal(q.correctOptionId, p.correctOptionId, m.id);
+            for (const [x, y] of [[p.prompt, q.prompt], [p.explanation, q.explanation], ...p.options.map((o, j) => [o.text, q.options[j].text])]) assert.equal(cifre(y), cifre(x), `${m.id}: ${y}`);
+        });
+    }
 });
 test('i titoli delle 125 unità, delle aree e dei 2.365 moduli sono tradotti', () => {
     const it = json('content/moduli/index.json').pianeti, com = { ...comune(), ...dizionariDi('moduli') };

@@ -1340,8 +1340,8 @@
    ],
    "answer": "fp*fat",
    "check": "risposta-fp*fat",
-   "prompt": "Un plasma ha frequenza di plasma \\({{fp}}\\) megahertz. Quanto vale per un plasma con densità di elettroni \\({{fat}}\\) volte maggiore al quadrato, cioè con frequenza proporzionale a quel fattore?",
-   "explanation": "La frequenza di plasma cresce con la radice della densità: qui il fattore vale \\({{fat}}\\), quindi \\({{fp}}\\cdot{{fat}}={{risposta}}\\) megahertz; sotto quella frequenza l’onda resta riflessa.",
+   "prompt": "Un plasma ha frequenza di plasma \\({{fp}}\\) megahertz. Quanto vale se la densità di elettroni aumenta di un fattore pari al quadrato di \\({{fat}}\\)?",
+   "explanation": "La frequenza di plasma cresce con la radice della densità: la radice del fattore vale \\({{fat}}\\), quindi \\({{fp}}\\cdot{{fat}}={{risposta}}\\) megahertz; sotto quella frequenza l’onda resta riflessa.",
    "avanzato": true,
    "format": "\\({{valore}}\\ \\mathrm{MHz}\\)",
    "distractors": [

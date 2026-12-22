@@ -35,6 +35,10 @@ export function traduciValori(o, dizio, com = {}, conto = { si: 0, no: 0 }, chia
     if (testo(o)) { conto.no++; return o; }
     return /[a-zà-ÿ]{4,}|^(https?:|assets\/|content\/)|[\\*]|(pow|max|min|abs|exp)\(/i.test(o) ? o : numeri(o);
 }
+/** I nomi dei parametri e le formule di un modello restano quelli della banca italiana, anche quando un parametro si
+ * chiama come una parola del dizionario (`giorni`, `energia`). */
+const conFormule = (t, o) => ({ ...t, templates: t.templates.map((x, i) => { const { vars, guards, answer, check, distractors } = o.templates[i];
+    return { ...x, vars, ...(guards && { guards }), answer, check, ...(x.distractors && { distractors: x.distractors.map((y, j) => ({ ...y, value: distractors[j].value })) }) }; }) });
 /** Un'unità, una lezione, una banca: tradotta quando i suoi testi lo sono tutti, altrimenti porta il segno. */
 function voce(o, dizio, com, conto) { const c = { si: 0, no: 0 }, t = traduciValori(o, dizio, com, c); conto.si += c.si; conto.no += c.no; return c.no ? { ...t, italiano: true } : t; }
 export function traduciContenuti(base) {
@@ -65,6 +69,7 @@ export function traduciContenuti(base) {
         if (f.endsWith('.json')) {
             const conto = { si: 0, no: 0 }, o = json(path.join(radice, f)), d = intero(dir);
             let t = SPECIALI[f] ? SPECIALI[f](o, d, conto) : /^content\/(curriculum|lessons|missions|quizzes|quiz-modelli)\//.test(f) && !Array.isArray(o) && f !== ultimo ? voce(o, d, com, conto) : traduciValori(o, d, com, conto);
+            if (t.templates) t = conFormule(t, o);
             if (gruppo === 'quiz-modelli' && f !== ultimo && t.italiano) banche.add(f);
             if (f === ultimo) t = { ...t, banche: t.banche.map(b => banche.has(b.path) ? { ...b, italiano: true } : b) };
             r.tradotti += conto.si; r.italiani += conto.no; fs.writeFileSync(dest, JSON.stringify(t));

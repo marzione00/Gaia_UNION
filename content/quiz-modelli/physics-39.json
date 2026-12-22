@@ -139,7 +139,7 @@
    ],
    "answer": "fissioni*ritardati/1000",
    "check": "risposta*1000-fissioni*ritardati",
-   "prompt": "In un reattore avvengono \\({{fissioni}}\\) fissioni per unità di tempo e il \\({{ritardati/10|1}}\\) per cento dei neutroni arriva in ritardo. Quanti neutroni ritardati compaiono?",
+   "prompt": "In un reattore nascono \\({{fissioni}}\\) neutroni di fissione per unità di tempo e il \\({{ritardati/10|1}}\\) per cento arriva in ritardo. Quanti neutroni ritardati compaiono?",
    "explanation": "I neutroni ritardati sono \\({{fissioni}}\\cdot{{ritardati/10|1}}/100={{risposta}}\\): pochissimi, e proprio loro rendono governabile il reattore.",
    "format": "\\({{valore}}\\)",
    "distractors": [
@@ -509,8 +509,8 @@
    ],
    "answer": "p0*pow(fat,4)",
    "check": "risposta-p0*pow(fat,4)",
-   "prompt": "Il ciclo CNO dipende fortemente dalla temperatura: in queste unità la sua potenza va come la quarta potenza. Partendo da \\({{p0}}\\) unità, quanto vale a temperatura \\({{fat}}\\) volte maggiore?",
-   "explanation": "La potenza cresce con la quarta potenza: \\({{p0}}\\cdot{{fat}}^4={{risposta}}\\) unità, e nelle stelle massicce il CNO supera la catena protone-protone.",
+   "prompt": "La potenza della catena protone-protone va circa come la quarta potenza della temperatura. Partendo da \\({{p0}}\\) unità, quanto vale a temperatura \\({{fat}}\\) volte maggiore?",
+   "explanation": "La potenza cresce con la quarta potenza: \\({{p0}}\\cdot{{fat}}^4={{risposta}}\\) unità. Nel ciclo CNO l’esponente è circa sedici, e per questo nelle stelle massicce, più calde, il CNO supera la catena protone-protone.",
    "format": "\\({{valore}}\\)",
    "distractors": [
     {
@@ -527,7 +527,7 @@
     },
     {
      "value": "p0*pow(fat,8)",
-     "why": "L’esponente vale quattro nelle unità scelte."
+     "why": "Per la catena protone-protone l’esponente vale circa quattro."
     }
    ]
   },
@@ -685,64 +685,49 @@
     {
      "name": "massa",
      "values": [
-      2,
-      3,
       4,
-      5,
-      6,
-      8,
-      10,
-      12,
-      15,
-      20
+      9,
+      16,
+      25
      ]
     },
     {
      "name": "durata",
      "values": [
+      9000,
+      9500,
       10000,
-      12000,
-      15000,
-      20000,
-      24000,
-      30000,
-      40000,
-      50000,
-      60000,
-      80000,
-      100000
+      10500,
+      11000,
+      12000
      ]
     }
    ],
    "guards": [
     "abs(massa)",
-    "abs(durata)",
-    "max(0,1-abs(durata-round(durata/(massa*massa*massa))*massa*massa*massa))",
-    "abs(durata/(massa*massa*massa)-durata/massa)",
-    "abs(durata/(massa*massa*massa)-durata)",
-    "abs(durata/(massa*massa*massa)-massa)"
+    "abs(durata)"
    ],
-   "answer": "durata/(massa*massa*massa)",
-   "check": "risposta*massa*massa*massa-durata",
-   "prompt": "Una stella di massa solare vive \\({{durata}}\\) milioni di anni e la durata va come l’inverso del cubo della massa. Quanto vive una stella di \\({{massa}}\\) masse solari?",
-   "explanation": "La luminosità cresce assai più in fretta della massa, quindi la durata vale \\({{durata}}/{{massa}}^3={{risposta}}\\) milioni di anni: le stelle grandi bruciano in fretta.",
-   "format": "\\({{valore}}\\) milioni di anni",
+   "answer": "durata/(massa*massa*sqrt(massa))",
+   "check": "(risposta*risposta*pow(massa,5)-durata*durata)/(durata*durata)",
+   "prompt": "Una stella di massa solare vive circa \\({{durata}}\\) milioni di anni, e la durata va come l’inverso della potenza 2,5 della massa. Quanto vive una stella di \\({{massa}}\\) masse solari?",
+   "explanation": "La luminosità va circa come la potenza 3,5 della massa e il combustibile come la massa, quindi la durata vale \\({{durata}}/{{massa}}^{2{,}5}={{risposta|1}}\\) milioni di anni: le stelle grandi bruciano in fretta.",
+   "format": "\\({{valore|1}}\\) milioni di anni",
    "distractors": [
     {
      "value": "durata/massa",
-     "why": "La durata cala con il cubo della massa."
+     "why": "La durata cala con la potenza 2,5 della massa."
     },
     {
      "value": "durata",
      "why": "Una massa maggiore accorcia la vita della stella."
     },
     {
-     "value": "durata*massa*massa*massa",
-     "why": "Una massa maggiore accorcia la vita della stella."
+     "value": "durata/(massa*massa*massa*sqrt(massa))",
+     "why": "La potenza 3,5 riguarda la luminosità, mentre la stella grande ha anche più combustibile."
     },
     {
-     "value": "massa",
-     "why": "Quella è la massa, in masse solari."
+     "value": "durata/sqrt(massa)",
+     "why": "L’esponente è 2,5: la radice quadrata da sola lascia fuori il quadrato della massa."
     }
    ]
   },

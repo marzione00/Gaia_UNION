@@ -646,9 +646,9 @@
    ],
    "answer": "eta100*area*vel/(100*dist)",
    "check": "risposta*100*dist-eta100*area*vel",
-   "prompt": "Due lastre di area \\({{area}}\\) metri quadrati scorrono una sull’altra a \\({{vel}}\\) metri al secondo, separate da \\({{dist}}\\) millimetri di fluido con viscosità \\({{eta100/100|2}}\\) pascal per secondo. Quanta forza serve per mantenere lo scorrimento?",
-   "explanation": "La forza viscosa vale \\(\\eta Av/d={{eta100/100|2}}\\cdot{{area}}\\cdot{{vel}}/{{dist}}={{risposta}}\\) newton, in millimetri coerenti con la viscosità data.",
-   "format": "\\({{valore}}\\ \\mathrm{N}\\)",
+   "prompt": "Due lastre di area \\({{area}}\\) metri quadrati scorrono una sull’altra a \\({{vel}}\\) metri al secondo, separate da \\({{dist}}\\) millimetri di fluido con viscosità \\({{eta100/100|2}}\\) pascal per secondo. Quanta forza serve per mantenere lo scorrimento, in kilonewton?",
+   "explanation": "La forza viscosa vale \\(\\eta Av/d={{eta100/100|2}}\\cdot{{area}}\\cdot{{vel}}/{{dist}}={{risposta}}\\) kilonewton: la distanza in millimetri porta il fattore mille.",
+   "format": "\\({{valore}}\\ \\mathrm{kN}\\)",
    "distractors": [
     {
      "value": "eta100*area*vel/100",

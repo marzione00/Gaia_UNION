@@ -956,7 +956,7 @@
    "path": "content/quiz-modelli/physics-02.json",
    "modelli": 23,
    "concetti": 20,
-   "riserva": 371152
+   "riserva": 371160
   },
   {
    "unit": "physics-03",
@@ -1099,7 +1099,7 @@
    "path": "content/quiz-modelli/physics-15.json",
    "modelli": 20,
    "concetti": 16,
-   "riserva": 2759
+   "riserva": 2402
   },
   {
    "unit": "physics-16",
@@ -1132,7 +1132,7 @@
    "path": "content/quiz-modelli/physics-18.json",
    "modelli": 20,
    "concetti": 16,
-   "riserva": 3237
+   "riserva": 3236
   },
   {
    "unit": "physics-19",
@@ -1242,7 +1242,7 @@
    "path": "content/quiz-modelli/physics-28.json",
    "modelli": 17,
    "concetti": 12,
-   "riserva": 1187
+   "riserva": 1311
   },
   {
    "unit": "physics-29",
@@ -1264,7 +1264,7 @@
    "path": "content/quiz-modelli/physics-30.json",
    "modelli": 16,
    "concetti": 12,
-   "riserva": 1129
+   "riserva": 993
   },
   {
    "unit": "physics-31",
@@ -1319,7 +1319,7 @@
    "path": "content/quiz-modelli/physics-35.json",
    "modelli": 16,
    "concetti": 12,
-   "riserva": 1257
+   "riserva": 1340
   },
   {
    "unit": "physics-36",
@@ -1330,7 +1330,7 @@
    "path": "content/quiz-modelli/physics-36.json",
    "modelli": 16,
    "concetti": 12,
-   "riserva": 1044
+   "riserva": 1068
   },
   {
    "unit": "physics-37",
@@ -1352,7 +1352,7 @@
    "path": "content/quiz-modelli/physics-38.json",
    "modelli": 16,
    "concetti": 12,
-   "riserva": 1173
+   "riserva": 1160
   },
   {
    "unit": "physics-39",
@@ -1363,7 +1363,7 @@
    "path": "content/quiz-modelli/physics-39.json",
    "modelli": 16,
    "concetti": 12,
-   "riserva": 1614
+   "riserva": 1599
   },
   {
    "unit": "physics-40",
@@ -1374,7 +1374,7 @@
    "path": "content/quiz-modelli/physics-40.json",
    "modelli": 16,
    "concetti": 12,
-   "riserva": 1115
+   "riserva": 1223
   }
  ]
 }

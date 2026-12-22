@@ -1759,10 +1759,10 @@
     "abs(ub)",
     "abs(ua-ub)"
    ],
-   "answer": "sqrt(ua*ua+ub*ub)",
-   "check": "risposta*risposta-(ua*ua+ub*ub)",
+   "answer": "sqrt((ua*ua+ub*ub)/2)",
+   "check": "2*risposta*risposta-(ua*ua+ub*ub)",
    "prompt": "Le due componenti di uno spostamento sono note con incertezze di \\({{ua}}\\) e \\({{ub}}\\) metri. Con quale incertezza si conosce il modulo, quando le due componenti sono uguali fra loro?",
-   "explanation": "Le due componenti sono indipendenti, quindi le incertezze si combinano in quadratura: \\(\\sqrt{{{ua}}^2+{{ub}}^2}={{risposta|2}}\\) metri.",
+   "explanation": "Con componenti uguali ogni incertezza entra nel modulo proiettata sulla direzione del vettore, cioè divisa per \\(\\sqrt{2}\\); poi i due contributi si combinano in quadratura: \\(\\sqrt{\\dfrac{{{ua}}^2+{{ub}}^2}{2}}={{risposta|2}}\\) metri.",
    "format": "\\({{valore|2}}\\ \\mathrm{m}\\)",
    "distractors": [
     {
@@ -1770,16 +1770,16 @@
      "why": "La somma diretta vale per il caso peggiore, mentre componenti indipendenti si combinano in quadratura."
     },
     {
-     "value": "max(ua,ub)",
-     "why": "La maggiore delle due trascura il contributo dell'altra."
+     "value": "sqrt(ua*ua+ub*ub)",
+     "why": "Quella combinazione vale per la somma delle componenti, mentre nel modulo ogni incertezza entra proiettata sulla direzione del vettore."
     },
     {
      "value": "abs(ua-ub)",
      "why": "La differenza sottostima l'incertezza, che cresce combinando due misure."
     },
     {
-     "value": "(ua+ub)/2",
-     "why": "La media delle due incertezze non ha giustificazione statistica."
+     "value": "max(ua,ub)",
+     "why": "La maggiore delle due trascura il contributo dell'altra."
     }
    ]
   },

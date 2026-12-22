@@ -227,8 +227,8 @@
    ],
    "answer": "corr*lung*campo",
    "check": "risposta-corr*lung*campo",
-   "prompt": "Un filo lungo \\({{lung}}\\) decimetri porta \\({{corr}}\\) ampere dentro un campo di \\({{campo}}\\) millitesla perpendicolare. Quanto vale la forza, in millinewton?",
-   "explanation": "La forza vale \\(BIL={{campo}}\\cdot{{corr}}\\cdot{{lung}}={{risposta}}\\) millinewton nelle unità scelte.",
+   "prompt": "Un filo lungo \\({{lung}}\\) metri porta \\({{corr}}\\) ampere dentro un campo di \\({{campo}}\\) millitesla perpendicolare. Quanto vale la forza, in millinewton?",
+   "explanation": "La forza vale \\(BIL={{campo}}\\cdot{{corr}}\\cdot{{lung}}={{risposta}}\\) millinewton.",
    "format": "\\({{valore}}\\ \\mathrm{mN}\\)",
    "distractors": [
     {
@@ -762,8 +762,8 @@
    ],
    "answer": "cond+spost",
    "check": "risposta-cond-spost",
-   "prompt": "In un condensatore che si carica la corrente di conduzione nei fili vale \\({{cond}}\\) milliampere e quella di spostamento fra le armature \\({{spost}}\\). Quanto vale la corrente totale che la legge di Ampère-Maxwell considera?",
-   "explanation": "La corrente totale somma le due: \\({{cond}}+{{spost}}={{risposta}}\\) milliampere, e la corrente di spostamento mantiene la continuità attraverso il condensatore.",
+   "prompt": "Fra le armature di un condensatore con dielettrico imperfetto scorrono insieme una corrente di conduzione di \\({{cond}}\\) milliampere e una di spostamento di \\({{spost}}\\). Quanto vale la corrente totale che la legge di Ampère-Maxwell considera in quella sezione?",
+   "explanation": "La corrente totale somma le due: \\({{cond}}+{{spost}}={{risposta}}\\) milliampere, quanta ne arriva dai fili; la corrente di spostamento mantiene la continuità attraverso il condensatore.",
    "format": "\\({{valore}}\\ \\mathrm{mA}\\)",
    "distractors": [
     {
@@ -831,8 +831,8 @@
    ],
    "answer": "0*flusso",
    "check": "risposta",
-   "prompt": "Attraverso una superficie chiusa escono \\({{flusso}}\\) milliweber di flusso magnetico da una parte ed entrano \\({{entra}}\\) dall’altra. Quanto vale il flusso magnetico totale uscente, secondo le equazioni di Maxwell?",
-   "explanation": "Senza monopoli magnetici il flusso attraverso ogni superficie chiusa vale \\({{risposta}}\\): le linee del campo magnetico si chiudono su sé stesse.",
+   "prompt": "Da una faccia di un cubo escono \\({{flusso}}\\) milliweber di flusso magnetico e da una seconda faccia ne escono \\({{entra}}\\). Quanto vale il flusso totale uscente dalle sei facce, secondo le equazioni di Maxwell?",
+   "explanation": "Senza monopoli magnetici il flusso attraverso ogni superficie chiusa vale \\({{risposta}}\\). Dalle altre facce entra quindi tutto il flusso che esce, perché le linee del campo magnetico si chiudono su sé stesse.",
    "format": "\\({{valore}}\\ \\mathrm{mWb}\\)",
    "distractors": [
     {

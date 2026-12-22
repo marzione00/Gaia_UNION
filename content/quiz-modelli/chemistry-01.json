@@ -523,7 +523,7 @@
    ],
    "answer": "massa*1000/volume",
    "check": "risposta*volume-massa*1000",
-   "prompt": "Un gas pesa \\({{massa}}\\) grammi in \\({{volume}}\\) litri. Quanto vale la sua densità, in milligrammi al litro per mille?",
+   "prompt": "Un gas pesa \\({{massa}}\\) grammi in \\({{volume}}\\) litri. Quanto vale la sua densità, in milligrammi al litro?",
    "explanation": "La densità vale \\({{massa}}/{{volume}}\\) grammi al litro, cioè \\({{risposta}}\\) milligrammi al litro: i gas sono assai meno densi dei liquidi.",
    "format": "\\({{valore}}\\ \\mathrm{mg/L}\\)",
    "distractors": [
