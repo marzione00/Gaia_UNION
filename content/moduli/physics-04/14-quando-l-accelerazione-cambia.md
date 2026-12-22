@@ -33,7 +33,7 @@ La seconda ragione è l'atmosfera, molto più importante della prima per la sond
 
 Nelle fasi con i paracadute la situazione è simile a quella del pacco della stazione meteorologica. Dopo ogni apertura la sonda decelerò bruscamente e poi si stabilizzò su una velocità limite, prima di una trentina di metri al secondo con il paracadute piccolo, poi di pochi metri al secondo con quello principale. Su un pianeta con l'aria densa come quella terrestre, i paracadute funzionano bene, e la sonda aveva bisogno di pochissimo carburante per gli ultimi metri.
 
-Durante la discesa con il paracadute principale, la velocità limite cambiò lentamente: l'aria più densa vicino al suolo frena di più, e la velocità limite diminuisce con la quota. Il registratore mostra una velocità che cala di pochi decimi di metro al secondo in qualche chilometro di discesa: in quella fase il moto è quasi uniforme, con un'accelerazione piccola che cambia lentamente.
+Durante la discesa con il paracadute principale, la velocità limite cambiò lentamente: l'aria più densa vicino al suolo frena di più, e la velocità limite diminuisce con la quota. Il registratore mostra una velocità che cala di pochi decimi di metro al secondo in circa un chilometro di discesa: in quella fase il moto è quasi uniforme, con un'accelerazione piccola che cambia lentamente.
 
 ## L'ultima fase {#razzi}
 
@@ -45,7 +45,7 @@ La sonda toccò il suolo a meno di mezzo metro al secondo. Il suo paracadute, sg
 
 Anche al suolo, l'accelerazione di gravità cambia da un punto all'altro del pianeta, di poco. La rotazione del pianeta riduce l'accelerazione misurata all'equatore rispetto ai poli, perché una parte dell'attrazione serve a tenere i corpi sulla loro traiettoria circolare; il pianeta, schiacciato ai poli dalla rotazione, ha inoltre i poli un poco più vicini al centro. Sulla Terra le due cause insieme fanno variare l'accelerazione di gravità di circa mezzo punto percentuale fra l'equatore e i poli, da circa 9,78 a circa 9,83 m/s². Su {{pianeta}}, che ruota più lentamente della Terra, l'effetto della rotazione è minore.
 
-Variazioni più piccole vengono dalle rocce del sottosuolo: una massa densa di minerali sotto i piedi aumenta di un poco l'accelerazione, una grotta vuota la diminuisce. Per il calcolo della discesa di una sonda queste differenze sono irrilevanti; per la taratura di una bilancia commerciale, che misura un peso e lo converte in massa, contano già. Il valore di {{g|3}} m/s² della scheda del pianeta è un valore medio, misurato vicino alla colonia: chi lavora con precisione lo misura sul posto.
+Variazioni più piccole vengono dalle rocce del sottosuolo: una massa densa di minerali sotto i piedi aumenta di un poco l'accelerazione, una grotta vuota la diminuisce. Per il calcolo della discesa di una sonda queste differenze sono irrilevanti; per la taratura di una bilancia commerciale, che misura un peso e lo converte in massa, quelle fra l'equatore e i poli contano già. Il valore di {{g|3}} m/s² della scheda del pianeta è un valore medio, misurato vicino alla colonia: chi lavora con precisione lo misura sul posto.
 
 ## Il limite della velocità della luce {#luce}
 

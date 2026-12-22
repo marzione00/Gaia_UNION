@@ -46,13 +46,13 @@ Il calcolo con il modello a due tratti dà lo stesso risultato. Durante il tempo
 
 La prova ha separato le due parti dell'arresto con i dati, invece di supporle. Il tempo di reazione efficace, un secondo, è dentro i valori usuali per un autista attento che aspetta un segnale; nella guida reale, quando l'ostacolo è inatteso, il tempo è più lungo, spesso di un secondo e mezzo o più. La decelerazione, circa quattro metri al secondo quadrato, è quella consentita dall'aderenza sul cemento del pianeta. Lo spazio di arresto da 72 km/h, circa settanta metri, è quello che il modulo sull'incidente del relitto aveva calcolato; ora è misurato.
 
-Bruno ripete la prova sulla pista di terra battuta e su quella bagnata, e costruisce una tabella delle aderenze per il corso di guida. Ogni riga della tabella nasce da un grafico come questo, con la stessa lettura: la pendenza dà la decelerazione, l'area dà lo spazio, il tratto piano iniziale dà il tempo di reazione.
+Bruno ripete la prova sulla pista di terra battuta, asciutta e bagnata, e costruisce una tabella delle aderenze per il corso di guida. Ogni riga della tabella nasce da un grafico come questo, con la stessa lettura: la pendenza dà la decelerazione, l'area dà lo spazio, il tratto piano iniziale dà il tempo di reazione.
 
 ## La tabella del corso di guida {#tabella}
 
 Con i due numeri ricavati dalla prova, un tempo di reazione efficace e una decelerazione, Bruno costruisce la tabella che i futuri autisti della colonia devono imparare. Per l'ostacolo inatteso usa un tempo di reazione di un secondo e mezzo, mezzo secondo in più di quello misurato con il segnale luminoso; per la decelerazione usa il valore misurato sul cemento asciutto e quello misurato, con una seconda prova, sulla terra battuta bagnata.
 
-A 30 km/h la distanza di arresto vale circa 21 metri sull'asciutto e circa 27 sul bagnato; a 50 km/h circa 45 e 61 metri; a 70 km/h circa 76 e 108 metri. La tabella mostra a colpo d'occhio la crescita quadratica: la velocità poco più che raddoppia, da 30 a 70 km/h, e la distanza di arresto sul bagnato quadruplica. La colonna del bagnato è la più importante, perché è quella che gli autisti, abituati alla pista asciutta, tendono a sottovalutare.
+A 30 km/h la distanza di arresto vale circa 21 metri sull'asciutto e circa 27 sul bagnato; a 50 km/h circa 45 e 61 metri; a 70 km/h circa 76 e 108 metri. La tabella mostra a colpo d'occhio quanto cresce in fretta la distanza: la velocità poco più che raddoppia, da 30 a 70 km/h, e la distanza di arresto sul bagnato quadruplica. La colonna del bagnato è la più importante, perché è quella che gli autisti, abituati alla pista asciutta, tendono a sottovalutare.
 
 Ogni numero della tabella porta con sé le ipotesi da cui viene: un rover carico, pneumatici in buono stato, un autista attento. Bruno lo scrive in fondo alla tabella, insieme alla data della prova, perché nessuno scambi la tabella per una legge di natura: è il risultato di una misura, e va rifatta quando cambiano i rover o le piste.
 

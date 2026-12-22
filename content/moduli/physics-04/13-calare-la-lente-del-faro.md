@@ -52,7 +52,7 @@ Due secondi e mezzo sono troppo pochi per mettersi in salvo. Una persona ai pied
 
 ## Il giorno del recupero {#recupero}
 
-Il recupero avviene in una mattina senza vento. La lente scende in poco meno di trentaquattro secondi, ruota appena su se stessa a metà discesa, e si posa sul carrello preparato alla base della torre con un contatto quasi impercettibile. Un accelerometro fissato al telaio registra tutta la discesa: le due rampe, più dolci di quanto avrebbe permesso il programma a tre tratti, e un picco massimo di 0,52 m/s², di poco oltre il limite, durante una raffica. Il registro della sicurezza annota il valore e lo giudica accettabile.
+Il recupero avviene in una mattina con poco vento. La lente scende in poco meno di trentaquattro secondi, ruota appena su se stessa a metà discesa, e si posa sul carrello preparato alla base della torre con un contatto quasi impercettibile. Un accelerometro fissato al telaio registra tutta la discesa: le due rampe, più dolci di quanto avrebbe permesso il programma a tre tratti, e un picco massimo di 0,52 m/s², di poco oltre il limite, durante una raffica. Il registro della sicurezza annota il valore e lo giudica accettabile.
 
 ## Domande di controllo {#controllo}
 

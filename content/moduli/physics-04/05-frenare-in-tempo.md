@@ -20,13 +20,13 @@ c-de: 20+400/(2*ae)
 c-vi: sqrt(20^2-2*ab*(50-20))
 c-vk: vi*3.6
 ---
-## Due rover e un relitto {#relitto}
+## Un rover e un relitto {#relitto}
 
 Sulla pista costiera, a qualche chilometro da {{colonia}}, c'è il relitto di una vecchia piattaforma mobile, una struttura di metallo arrugginito che sporge sulla carreggiata dietro una curva. È lì da prima che la pista fosse tracciata, e nessuno l'ha mai rimossa perché poggia su una roccia che sostiene il bordo della strada. Il cartello che la segnala sta a cinquanta metri. Una sera, un rover che arrivava a forte velocità non riuscì a fermarsi e la urtò. L'autista se la cavò con qualche livido; il rover finì in officina per settimane. Bruno Ferraz, responsabile della sicurezza delle piste, ricostruì l'incidente e trovò l'errore nel ragionamento dell'autista.
 
 ## Il ragionamento dell'autista {#ragionamento}
 
-L'autista conosceva la regola della distanza di sicurezza imparata al corso di guida della colonia. A 36 km/h, cioè 10 m/s, un rover sulla pista asciutta si ferma in circa 22 metri, con un margine. Quella sera andava a 72 km/h, il doppio. Ragionò così: se a 10 m/s mi fermo in 22 metri, a 20 m/s mi fermo in 44. Il cartello a 50 metri mi lascia il tempo. Non era vero.
+L'autista conosceva la regola della distanza di sicurezza imparata al corso di guida della colonia. A 36 km/h, cioè 10 m/s, un rover sulla pista asciutta si ferma in circa 22 metri. Quella sera andava a 72 km/h, il doppio. Ragionò così: se a 10 m/s mi fermo in 22 metri, a 20 m/s mi fermo in 44. Il cartello a 50 metri mi lascia il tempo. Non era vero.
 
 ## Le due parti dell'arresto {#due-parti}
 
@@ -59,13 +59,13 @@ L'errore dell'autista è un errore di proporzionalità. Ha trattato la distanza 
 
 ## Perché i limiti scendono vicino alle case {#case}
 
-La stessa legge spiega perché, nelle strade fra le abitazioni della colonia, il limite di velocità è di 20 km/h, molto più basso di quello delle piste. In una strada fra le case un ostacolo, una persona o un carrello che esce da una porta, compare spesso a pochi metri dal rover. A 20 km/h, cioè a circa 5,6 m/s, con un secondo di reazione e la decelerazione dell'asciutto, la distanza di arresto vale circa 9 metri. A 40 km/h varrebbe circa 26 metri. Raddoppiare la velocità triplica la distanza necessaria, e trasforma un arresto sicuro in un urto.
+La stessa legge spiega perché, nelle strade fra le abitazioni della colonia, il limite di velocità è di 20 km/h, molto più basso di quello delle piste. In una strada fra le case un ostacolo, una persona o un carrello che esce da una porta, compare spesso a pochi metri dal rover. A 20 km/h, cioè a circa 5,6 m/s, con un secondo di reazione e la decelerazione dell'asciutto, la distanza di arresto vale circa 9 metri. A 40 km/h varrebbe circa 26 metri. Raddoppiare la velocità quasi triplica la distanza necessaria, e trasforma un arresto sicuro in un urto.
 
-C'è un secondo effetto, altrettanto importante. Anche quando l'urto non si evita, la velocità a cui avviene dipende dalla velocità iniziale in modo molto sensibile. Un rover che vede un ostacolo a 10 metri, partendo da 20 km/h, riesce a fermarsi; partendo da 40 km/h, dopo i circa 11 metri della reazione arriva sull'ostacolo prima ancora di aver cominciato a frenare, quasi a velocità piena. Pochi chilometri all'ora in più all'inizio possono significare un urto a velocità piena invece di un arresto.
+C'è un secondo effetto, altrettanto importante. Anche quando l'urto non si evita, la velocità a cui avviene dipende dalla velocità iniziale in modo molto sensibile. Un rover che vede un ostacolo a 10 metri, partendo da 20 km/h, riesce a fermarsi; partendo da 40 km/h, dopo i circa 11 metri della reazione arriva sull'ostacolo prima ancora di aver cominciato a frenare. Pochi chilometri all'ora in più all'inizio possono significare un urto a velocità piena invece di un arresto.
 
 ## Le regole della pista {#regole}
 
-Dopo l'incidente, Bruno fece installare un secondo cartello, a centocinquanta metri dal relitto, con il limite di 40 km/h nel tratto che precede la curva. Nel corso di guida della colonia aggiunse una tabella delle distanze di arresto calcolate con la gravità del pianeta, e un esercizio pratico: ogni allievo frena da 36 e da 72 km/h su una pista di prova e misura lo spazio con un nastro. Vedere con i propri occhi che lo spazio quasi triplica, quando la velocità raddoppia, convince più di qualunque formula.
+Dopo l'incidente, Bruno fece installare un secondo cartello, a centocinquanta metri dal relitto, con il limite di 40 km/h nel tratto che precede la curva. Nel corso di guida della colonia aggiunse una tabella delle distanze di arresto calcolate con la gravità del pianeta, e un esercizio pratico: ogni allievo frena da 36 e da 72 km/h su una pista di prova e misura lo spazio con un nastro. Vedere con i propri occhi che lo spazio più che triplica, quando la velocità raddoppia, convince più di qualunque formula.
 
 ## Domande di controllo {#controllo}
 

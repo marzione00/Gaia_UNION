@@ -28,7 +28,7 @@ Con una pendenza di tre gradi, se la sfera scivolasse senza attrito, la sua acce
 
 Ilse usa una sfera d'acciaio di tre centimetri, ben levigata, e la trattiene con un righello in cima al canale. Lungo il canale i ragazzi dispongono quattro piccole campanelle appese a fili sottili, in modo che la sfera le urti passando. L'idea, ancora una volta, è di Galileo, o almeno di una ricostruzione del suo lavoro: lo storico della scienza Stillman Drake suggerì negli anni Settanta del Novecento che Galileo avesse regolato le posizioni di ostacoli lungo il piano finché i colpi della palla risultassero equidistanti nel tempo, a ritmo con una melodia. L'orecchio umano riconosce con grande precisione un ritmo regolare.
 
-I ragazzi spostano le campanelle finché i quattro tintinnii cadono esattamente sui battiti di un metronomo regolato a un battito al secondo, con la sfera lasciata andare sul primo battito. Poi misurano con il nastro la distanza di ogni campanella dal punto di partenza. Ripetono la regolazione tre volte, e fanno la media.
+I ragazzi spostano le campanelle finché i quattro tintinnii cadono esattamente sui battiti di un metronomo regolato a un battito al secondo, con la sfera lasciata andare sul battito che precede il primo. Poi misurano con il nastro la distanza di ogni campanella dal punto di partenza. Ripetono la regolazione tre volte, e fanno la media.
 
 ## Le misure {#misure}
 
@@ -38,7 +38,7 @@ I ragazzi spostano le campanelle finché i quattro tintinnii cadono esattamente 
 | Distanza (m) | 0,152 | 0,598 | 1,353 | 2,396 |
 | Distanza nel secondo (m) | 0,152 | 0,446 | 0,755 | 1,043 |
 
-Le distanze percorse in ciascun secondo stanno fra loro come $1 : 2{,}93 : 4{,}97 : 6{,}86$, molto vicine ai numeri dispari $1 : 3 : 5 : 7$. Le distanze totali, divise per il quadrato del tempo, danno 0,152; 0,150; 0,150; 0,150 m/s²: costanti entro pochi millimetri. La legge del moto uniformemente accelerato è verificata.
+Le distanze percorse in ciascun secondo stanno fra loro come $1 : 2{,}93 : 4{,}97 : 6{,}86$, molto vicine ai numeri dispari $1 : 3 : 5 : 7$. Le distanze totali, divise per il quadrato del tempo, danno 0,152; 0,150; 0,150; 0,150 m/s²: costanti entro pochi millesimi. La legge del moto uniformemente accelerato è verificata.
 
 Un modo più accurato di analizzare i dati è riportare la distanza in funzione del quadrato del tempo. Il grafico deve essere una retta per l'origine, con pendenza $\tfrac12 a$. La retta dei minimi quadrati ha una pendenza di circa 0,1497 m/s², e l'accelerazione vale quindi circa {{ar|3}} m/s².
 

@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.867.844 parole, di cui 426.915 negli esercizi e nelle domande di autovalutazione (15%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.867.861 parole, di cui 426.915 negli esercizi e nelle domande di autovalutazione (15%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -94,7 +94,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 26. Misure, unità e incertezza | 18 | 16 | 6 | 22.444 | 16% | 55 | 670 |
 | 27. Vettori e sistemi di riferimento | 18 | 16 | 6 | 22.729 | 14% | 56 | 735 |
 | 28. Moto rettilineo uniforme | 18 | 16 | 6 | 22.075 | 13% | 51 | 705 |
-| 29. Moto uniformemente accelerato | 18 | 16 | 6 | 22.001 | 14% | 53 | 705 |
+| 29. Moto uniformemente accelerato | 18 | 16 | 6 | 22.018 | 14% | 53 | 705 |
 | 30. Traiettorie e lanci | 18 | 16 | 6 | 22.000 | 13% | 56 | 705 |
 | 31. Forze e leggi di Newton | 18 | 16 | 6 | 22.291 | 15% | 55 | 700 |
 | 32. Attrito e vincoli | 18 | 16 | 6 | 22.196 | 14% | 53 | 745 |
@@ -2632,22 +2632,22 @@ Concetti: accelerazione media; accelerazione istantanea; moto uniformemente acce
 | N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
 |---:|---|---|---|---:|---:|---:|---|
 | 01 | Quando la velocità cambia | Capitolo di campo | Base | 45 | 1518 | 97 | Portus Neora |
-| 02 | Le leggi del moto accelerato | Capitolo di campo | Applica | 50 | 1563 | 94 | Fodina Vaca |
-| 03 | Passo dopo passo | Capitolo di campo | Approfondisci | 55 | 1508 | 119 | Statio tempestatum Isri |
-| 04 | Le sfere sulle terrazze | Esperimento sul campo | Applica | 40 | 1158 | 88 | Scalae Norcor |
-| 05 | Frenare in tempo | Errore del colono | Base | 25 | 1131 | 94 | Naufragium Valo |
+| 02 | Le leggi del moto accelerato | Capitolo di campo | Applica | 50 | 1560 | 94 | Fodina Vaca |
+| 03 | Passo dopo passo | Capitolo di campo | Approfondisci | 55 | 1511 | 119 | Statio tempestatum Isri |
+| 04 | Le sfere sulle terrazze | Esperimento sul campo | Applica | 40 | 1161 | 88 | Scalae Norcor |
+| 05 | Frenare in tempo | Errore del colono | Base | 25 | 1126 | 94 | Naufragium Valo |
 | 06 | Quanto si accelera | Stima di Fermi | Applica | 30 | 1077 | 151 | Spelunca Alal |
 | 07 | Tre leggi da una definizione | Dimostrazione | Approfondisci | 40 | 1089 | 112 | Vena Pepe |
-| 08 | Galileo e i numeri dispari | Storia di una scoperta | Base | 30 | 1146 | 108 | Castrum primae expeditionis |
+| 08 | Galileo e i numeri dispari | Storia di una scoperta | Base | 30 | 1152 | 108 | Castrum primae expeditionis |
 | 09 | Le gocce della grotta | Laboratorio rapido | Base | 30 | 1155 | 186 | Spelunca Corton |
 | 10 | Biografia dell'accelerometro | Biografia di uno strumento | Applica | 35 | 1250 | 108 | Terebra Rinter |
-| 11 | La pietra lanciata in alto | Dialogo | Applica | 30 | 1155 | 134 | Excubitorium Lira |
-| 12 | La frenata registrata | Lettura di dati | Applica | 35 | 1212 | 172 | Excubitorium Capa |
-| 13 | Calare la lente del faro | Caso della colonia | Applica | 35 | 1178 | 160 | Pharus Nedu |
-| 14 | Quando l'accelerazione cambia | Modello e limiti | Approfondisci | 40 | 1257 | 121 | Bolis Solva |
+| 11 | La pietra lanciata in alto | Dialogo | Applica | 30 | 1154 | 134 | Excubitorium Lira |
+| 12 | La frenata registrata | Lettura di dati | Applica | 35 | 1214 | 172 | Excubitorium Capa |
+| 13 | Calare la lente del faro | Caso della colonia | Applica | 35 | 1179 | 160 | Pharus Nedu |
+| 14 | Quando l'accelerazione cambia | Modello e limiti | Approfondisci | 40 | 1265 | 121 | Bolis Solva |
 | 15 | Il moto accelerato in una pagina | Sintesi | Base | 20 | 1159 | 220 | Cippus Norsa |
-| 16 | Accelerazioni nel corpo | Ponte fra discipline | Applica | 35 | 1290 | 138 | Arcus Osnor |
-| 17 | Una strada vicino al campo | Scienza e società | Approfondisci | 40 | 1349 | 171 | Castrum Lulu |
+| 16 | Accelerazioni nel corpo | Ponte fra discipline | Applica | 35 | 1292 | 138 | Arcus Osnor |
+| 17 | Una strada vicino al campo | Scienza e società | Approfondisci | 40 | 1350 | 171 | Castrum Lulu |
 | 18 | Problemi di moto accelerato su F-04 | Banca di problemi | Applica | 90 | 806 | 716 | base delle stazioni |
 
 ## 30. Traiettorie e lanci

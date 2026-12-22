@@ -64,7 +64,7 @@ La discussione dell'anno dopo porta due modifiche. Gli anziani chiedono di esten
 
 ## Che cosa insegna il caso {#insegna}
 
-Il caso mostra come una legge semplice, la relazione fra velocità e spazio di frenata, possa entrare in una decisione che riguarda due comunità con storie diverse. La fisica offre un linguaggio comune, verificabile da entrambe le parti, e trasforma un timore generico in numeri discutibili: quaranta metri di visibilità, un secondo e mezzo di reazione, due metri e mezzo al secondo quadrato di decelerazione sul bagnato. La scelta finale resta una scelta di convivenza, presa da chi vive sul territorio e da chi lo attraversa, con i numeri sul tavolo.
+Il caso mostra come una legge semplice, la relazione fra velocità e spazio di frenata, possa entrare in una decisione che riguarda due comunità con storie diverse. La fisica offre un linguaggio comune, verificabile da entrambe le parti, e trasforma un timore generico in numeri discutibili: quaranta metri di visibilità, un secondo e mezzo di reazione, circa due metri e mezzo al secondo quadrato di decelerazione sul bagnato. La scelta finale resta una scelta di convivenza, presa da chi vive sul territorio e da chi lo attraversa, con i numeri sul tavolo.
 
 ## Domande di controllo {#controllo}
 
