@@ -11,7 +11,7 @@ fonti: R. P. Reid e altri, The role of microbes in accretion, lamination and ear
 ---
 ## Le cupole della riva {#riva}
 
-Sulla riva di un lago salmastro, a qualche ora di viaggio da {{colonia}}, qualche decina di cupole tondeggianti emerge dall'acqua bassa, alte fino a più di un metro, fatte di strati sottili sovrapposti. Sono stromatoliti, costruite da tappeti di microrganismi fotosintetici che crescono verso la luce, intrappolano granelli di sedimento e fanno precipitare carbonato, uno strato sopra l'altro. Sulla Terra le stromatoliti più antiche hanno circa tre miliardi e mezzo di anni, e organismi simili hanno riempito di ossigeno l'atmosfera terrestre. Signe Nyhus vi accompagna la classe di Henrique Lacerda, e una studentessa chiede quanto ossigeno producano quelle cupole. Signe propone una stima in cinque passi.
+Sulla riva di un lago salmastro, a qualche ora di viaggio da {{colonia}}, qualche decina di cupole tondeggianti emerge dall'acqua bassa, alte fino a più di un metro, fatte di strati sottili sovrapposti. Sono stromatoliti, costruite da tappeti di microrganismi fotosintetici che crescono verso la luce, intrappolano granelli di sedimento e fanno precipitare carbonato, uno strato sopra l'altro. Sulla Terra le stromatoliti più antiche hanno circa tre miliardi e mezzo di anni, e organismi simili hanno riempito di ossigeno l'atmosfera terrestre. Signe Nyhus vi accompagna la classe di Henrique Lacerda, e una studentessa chiede quanto ossigeno producano quelle cupole. Signe propone una stima in sei passi.
 
 ## Primo passo: l'equazione {#equazione}
 

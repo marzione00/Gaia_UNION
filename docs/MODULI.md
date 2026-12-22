@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.867.705 parole, di cui 426.896 negli esercizi e nelle domande di autovalutazione (15%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.867.715 parole, di cui 426.896 negli esercizi e nelle domande di autovalutazione (15%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -71,8 +71,8 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 1. Linguaggio e ragionamento matematico | 18 | 16 | 6 | 22.148 | 15% | 59 | 660 |
 | 2. Algebra | 18 | 16 | 6 | 22.151 | 15% | 62 | 665 |
 | 3. Radicali | 18 | 16 | 6 | 22.165 | 17% | 65 | 660 |
-| 4. Equazioni e sistemi | 18 | 16 | 6 | 22.154 | 15% | 65 | 675 |
-| 5. Disequazioni | 18 | 16 | 6 | 22.149 | 14% | 65 | 670 |
+| 4. Equazioni e sistemi | 18 | 16 | 6 | 22.158 | 15% | 65 | 675 |
+| 5. Disequazioni | 18 | 16 | 6 | 22.155 | 14% | 65 | 670 |
 | 6. Esponenziali e logaritmi | 18 | 16 | 6 | 22.190 | 14% | 58 | 640 |
 | 7. Geometria analitica | 18 | 16 | 6 | 22.215 | 14% | 69 | 680 |
 | 8. Funzioni | 18 | 16 | 6 | 22.181 | 13% | 69 | 705 |
@@ -2004,7 +2004,7 @@ Concetti: radice quadrata e radice n-esima; indice pari e indice dispari; domini
 
 ## 4. Equazioni e sistemi
 
-*In una città adattata su un pianeta vulcanico, dove l'aria è venti volte più densa di quella terrestre, la miniera estrae zolfo e ogni decisione della colonia si traduce in una condizione da rispettare, la colonia impara a scrivere le condizioni come equazioni e sistemi, a risolverli senza perdere soluzioni e a controllare quali soluzioni hanno senso.* Pianeta ECHO-04, area «Algebra ed equazioni». Voci: Ortensia Balestrieri, insegnante della scuola, che chiede sempre quale trasformazione si sta facendo e perché è lecita; Arrigo Sacchetti, vulcanologo dell'avamposto che studia il raffreddamento delle colate; Clelia Tornabuoni, ingegnera della miniera di zolfo, abituata a miscelare minerali di tenore diverso; Romolo Bevilacqua, coltivatore delle serre, che pesa raccolti e sementi con una bilancia a due piatti; Livia Righini, studentessa, che verifica ogni soluzione sostituendola.
+*In una città adattata su un pianeta vulcanico, dove l'aria è quasi sedici volte più densa di quella terrestre, la miniera estrae zolfo e ogni decisione della colonia si traduce in una condizione da rispettare, la colonia impara a scrivere le condizioni come equazioni e sistemi, a risolverli senza perdere soluzioni e a controllare quali soluzioni hanno senso.* Pianeta ECHO-04, area «Algebra ed equazioni». Voci: Ortensia Balestrieri, insegnante della scuola, che chiede sempre quale trasformazione si sta facendo e perché è lecita; Arrigo Sacchetti, vulcanologo dell'avamposto che studia il raffreddamento delle colate; Clelia Tornabuoni, ingegnera della miniera di zolfo, abituata a miscelare minerali di tenore diverso; Romolo Bevilacqua, coltivatore delle serre, che pesa raccolti e sementi con una bilancia a due piatti; Livia Righini, studentessa, che verifica ogni soluzione sostituendola.
 
 Concetti: uguaglianza, identità ed equazione; insieme soluzione; trasformazioni equivalenti; equazioni lineari; equazioni con parametro; equazioni frazionarie e dominio; completamento del quadrato; formula risolutiva e discriminante; relazioni fra coefficienti e radici; equazioni di grado superiore e sostituzione; equazioni con valore assoluto; equazioni irrazionali e verifica; proporzioni; sistemi lineari e posizione delle rette; sostituzione, confronto e riduzione; metodo di Cramer; sistemi non lineari; parametro che cambia il grado; dal testo all'equazione.
 
@@ -2017,12 +2017,12 @@ Concetti: uguaglianza, identità ed equazione; insieme soluzione; trasformazioni
 | 05 | Il livello nel serbatoio sferico | Laboratorio rapido | Applica | 40 | 1242 | 187 | Fodina Duar |
 | 06 | La discesa della Bolis Nemo | Stima di Fermi | Applica | 30 | 1180 | 218 | Bolis Nemo |
 | 07 | Tre prove sotto la cupola crollata | Dimostrazione | Approfondisci | 45 | 1149 | 156 | Observatorium Sedu |
-| 08 | Il registro dell'evacuazione | Errore del colono | Base | 25 | 1096 | 103 | Excubitorium Arne |
+| 08 | Il registro dell'evacuazione | Errore del colono | Base | 25 | 1098 | 103 | Excubitorium Arne |
 | 09 | Dalle bacchette alla regola di Cramer | Storia di una scoperta | Base | 25 | 1035 | 125 | Castrum primae expeditionis |
 | 10 | Il nomogramma della stazione | Biografia di uno strumento | Applica | 30 | 1194 | 182 | Statio tempestatum Camo |
 | 11 | Candidati accanto al relitto | Dialogo | Approfondisci | 30 | 1130 | 131 | Naufragium Verver |
 | 12 | Il profilo della Scaturigo Silcor | Lettura di dati | Applica | 35 | 1095 | 171 | Scaturigo Silcor |
-| 13 | Proteggere i cristalli di Noros | Caso della colonia | Approfondisci | 40 | 1360 | 156 | Crystalli Noros |
+| 13 | Proteggere i cristalli di Noros | Caso della colonia | Approfondisci | 40 | 1362 | 156 | Crystalli Noros |
 | 14 | Quando le equazioni ingannano | Modello e limiti | Approfondisci | 35 | 1314 | 167 | Domus vitreae Rane |
 | 15 | Bilanciare le terrazze di Ulnor | Ponte fra discipline | Applica | 35 | 1069 | 139 | Scalae Ulnor |
 | 16 | Chi paga l'antenna | Scienza e società | Base | 25 | 1231 | 174 | Excubitorium Lidu |
@@ -2044,7 +2044,7 @@ Concetti: ordine e verso della disuguaglianza; trasformazioni che conservano o i
 | 05 | Gli allarmi della stazione Duli | Laboratorio rapido | Applica | 40 | 1284 | 184 | Statio tempestatum Duli |
 | 06 | Un paracadute impossibile | Stima di Fermi | Applica | 30 | 1204 | 215 | Bolis Tenmar |
 | 07 | Tre prove accanto al relitto Tenmo | Dimostrazione | Approfondisci | 40 | 1123 | 126 | Naufragium Tenmo |
-| 08 | Correzioni sotto la cupola di Moar | Errore del colono | Base | 25 | 1094 | 124 | Observatorium Moar |
+| 08 | Correzioni sotto la cupola di Moar | Errore del colono | Base | 25 | 1100 | 124 | Observatorium Moar |
 | 09 | Pi greco fra due frazioni | Storia di una scoperta | Base | 25 | 1230 | 162 | Pharus Isri |
 | 10 | Il termostato dell'Excubitorium Solmar | Biografia di uno strumento | Applica | 30 | 1322 | 194 | Excubitorium Solmar |
 | 11 | Parametri nelle serre di Arva | Dialogo | Approfondisci | 30 | 1110 | 138 | Domus vitreae Arva |

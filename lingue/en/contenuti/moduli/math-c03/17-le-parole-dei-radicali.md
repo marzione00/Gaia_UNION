@@ -55,7 +55,7 @@ The entries follow the path of someone who meets a root in a project: first the 
 
 **Taking a factor under the root.** The inverse operation: a positive external factor goes in raised to the index, $3\sqrt2=\sqrt{18}$. A negative factor stays outside with its sign, $-3\sqrt2=-\sqrt{18}$.
 
-**Like radicals.** Radicals with the same index and the same radicand, which are added like like terms: $3\sqrt2+5\sqrt2=8\sqrt2$. The sum $\sqrt2+\sqrt3$ stays as it is, and writing it as $\sqrt5$ is a mistake.
+**Like radicals.** Radicals with the same index and the same radicand, which are added the way like terms are: $3\sqrt2+5\sqrt2=8\sqrt2$. The sum $\sqrt2+\sqrt3$ stays as it is, and writing it as $\sqrt5$ is a mistake.
 
 ## [tit] Equivalent forms {#forme}
 
