@@ -132,6 +132,12 @@ Le prime quattro righe sono le reazioni dell'acqua, e sono quelle che limitano l
 
 L'ultima riga spiega perché l'elettrolisi delle salamoie produca cloro invece di ossigeno: i potenziali sono vicini, e la sovratensione dell'ossigeno su molti anodi è molto maggiore di quella del cloro.
 
+::: figura libro-elettrolisi
+{"w":660,"h":330,"items":[{"t":"poly","pts":[[150,110],[150,270],[510,270],[510,110]],"c":"ax","w":1.8},{"t":"text","p":[330,252],"s":"NaCl fuso","c":"muted","size":12},{"t":"rect","p":[200,80,30,140],"c":"body","r":3},{"t":"poly","pts":[[200,80],[230,80],[230,220],[200,220]],"close":true,"c":"force4","w":1.6},{"t":"rect","p":[430,80,30,140],"c":"body","r":3},{"t":"poly","pts":[[430,80],[460,80],[460,220],[430,220]],"close":true,"c":"force2","w":1.6},{"t":"poly","pts":[[215,80],[215,40],[300,40]],"c":"ax","w":1.6},{"t":"poly","pts":[[360,40],[445,40],[445,80]],"c":"ax","w":1.6},{"t":"line","p":[300,32,300,48],"c":"ax","w":2.4},{"t":"line","p":[312,26,312,54],"c":"ax","w":2.4},{"t":"line","p":[324,32,324,48],"c":"ax","w":2.4},{"t":"line","p":[336,26,336,54],"c":"ax","w":2.4},{"t":"line","p":[336,40,360,40],"c":"ax","w":1.6},{"t":"text","p":[330,18],"s":"generatore","c":"muted","size":11},{"t":"arrow","p":[260,52,220,52],"c":"accent","w":1.6,"head":7},{"t":"arrow","p":[440,52,400,52],"c":"accent","w":1.6,"head":7},{"t":"text","p":[410,66],"s":"e⁻","c":"accent","size":11},{"t":"text","p":[245,66],"s":"e⁻","c":"accent","size":11},{"t":"text","p":[215,296],"s":"catodo (−): riduzione","c":"force4","size":12},{"t":"text","p":[215,314],"s":"Na⁺ + e⁻ → Na","c":"ax","size":12},{"t":"text","p":[445,296],"s":"anodo (+): ossidazione","c":"force2","size":12},{"t":"text","p":[445,314],"s":"2 Cl⁻ → Cl₂ + 2 e⁻","c":"ax","size":12},{"t":"text","p":[260,170],"s":"Na⁺ →","c":"force","size":12},{"t":"text","p":[400,170],"s":"← Cl⁻","c":"force3","size":12}]}
+---
+Elettrolisi del cloruro di sodio fuso. Il generatore spinge gli elettroni verso il catodo, dove gli ioni sodio si riducono a sodio metallico, e li sottrae all'anodo, dove gli ioni cloruro si ossidano a cloro gassoso.
+:::
+
 ## Domande {#esercizi}
 
 ::: esercizio Anodo e segno [base]

@@ -114,6 +114,12 @@ La prima riga è la condizione che {{pianeta}} non soddisfa, e la sua assenza sp
 
 L'ultima riga eccede la permanenza di {{stella}} in sequenza principale, pari a 1,53 miliardi di anni, e Brattvåg annota nel quaderno del clima che il pianeta resterà ghiacciato finché la sua stella esisterà.
 
+::: figura libro-carbonati
+{"w":760,"h":280,"items":[{"t":"poly","pts":[[280,20],[480,20],[480,68],[280,68]],"close":true,"c":"force2","w":1.8},{"t":"text","p":[380.0,40],"s":"atmosfera","c":"force2","size":12},{"t":"text","p":[380.0,57],"s":"anidride carbonica","c":"muted","size":10},{"t":"poly","pts":[[540,120],[730,120],[730,168],[540,168]],"close":true,"c":"force3","w":1.8},{"t":"text","p":[635.0,140],"s":"oceano","c":"force3","size":12},{"t":"text","p":[635.0,157],"s":"bicarbonato e calcio","c":"muted","size":10},{"t":"poly","pts":[[280,215],[480,215],[480,263],[280,263]],"close":true,"c":"force","w":1.8},{"t":"text","p":[380.0,235],"s":"sedimenti","c":"force","size":12},{"t":"text","p":[380.0,252],"s":"carbonati sul fondale","c":"muted","size":10},{"t":"poly","pts":[[20,120],[210,120],[210,168],[20,168]],"close":true,"c":"force4","w":1.8},{"t":"text","p":[115.0,140],"s":"mantello","c":"force4","size":12},{"t":"text","p":[115.0,157],"s":"carbonio subdotto","c":"muted","size":10},{"t":"arrow","p":[480,50,600,118],"c":"force3","w":2,"head":8},{"t":"text","p":[585,70],"s":"pioggia e alterazione","c":"ax","size":10,"a":"start"},{"t":"text","p":[585,84],"s":"dei silicati","c":"ax","size":10,"a":"start"},{"t":"arrow","p":[600,170,480,232],"c":"force","w":2,"head":8},{"t":"text","p":[585,216],"s":"organismi calcarei","c":"ax","size":10,"a":"start"},{"t":"arrow","p":[280,240,150,170],"c":"force4","w":2,"head":8},{"t":"text","p":[170,232],"s":"subduzione","c":"ax","size":10,"a":"end"},{"t":"arrow","p":[150,118,280,50],"c":"force2","w":2,"head":8},{"t":"text","p":[170,72],"s":"vulcani","c":"ax","size":10,"a":"end"}]}
+---
+Il ciclo dei carbonati e dei silicati. L'alterazione delle rocce silicatiche sottrae anidride carbonica all'atmosfera e la porta negli oceani; i carbonati si depositano sul fondale, vengono trascinati nel mantello dalla subduzione e restituiscono anidride carbonica attraverso i vulcani.
+:::
+
 ## La sensibilità climatica {#sensibilita}
 
 | Definizione | Contenuto |

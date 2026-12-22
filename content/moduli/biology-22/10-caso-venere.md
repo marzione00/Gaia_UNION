@@ -34,6 +34,12 @@ Le ultime due righe insieme alla quarta descrivono il fenomeno: l'albedo elevato
 
 L'ultima riga misura la profondità ottica dell'atmosfera di Venere nell'infrarosso, e il quaderno della zona la riporta come il caso che dimostra l'inadeguatezza del modello semplice.
 
+::: figura libro-temperature
+{"w":660,"h":285,"items":[{"t":"axes","o":[90,250],"x":[560,""],"y":[225,"temperatura, K"],"sx":1,"sy":0.27,"xt":[],"yt":[[0,"0"],[200,"200"],[400,"400"],[600,"600"],[800,"800"]]},{"t":"rect","p":[120,188.8,40,61.2],"c":"force2","r":2},{"t":"text","p":[140,182.8],"s":"227","c":"force2","size":11},{"t":"rect","p":[166,51.0,40,199.0],"c":"force","r":2},{"t":"text","p":[186,45.0],"s":"737","c":"force","size":11},{"t":"text","p":[163,268.0],"s":"Venere","c":"ax","size":12},{"t":"rect","p":[270,181.4,40,68.6],"c":"force2","r":2},{"t":"text","p":[290,175.4],"s":"254","c":"force2","size":11},{"t":"rect","p":[316,172.2,40,77.8],"c":"force","r":2},{"t":"text","p":[336,166.2],"s":"288","c":"force","size":11},{"t":"text","p":[313,268.0],"s":"Terra","c":"ax","size":12},{"t":"rect","p":[420,193.4,40,56.6],"c":"force2","r":2},{"t":"text","p":[440,187.4],"s":"210","c":"force2","size":11},{"t":"rect","p":[466,193.3,40,56.7],"c":"force","r":2},{"t":"text","p":[486,187.3],"s":"210","c":"force","size":11},{"t":"text","p":[463,268.0],"s":"Marte","c":"ax","size":12},{"t":"rect","p":[470,40,14,10],"c":"force2","r":2},{"t":"text","p":[490,49],"s":"equilibrio","c":"ax","size":11,"a":"start"},{"t":"rect","p":[470,60,14,10],"c":"force","r":2},{"t":"text","p":[490,69],"s":"superficie","c":"ax","size":11,"a":"start"}]}
+---
+Temperatura di equilibrio, calcolata con l'albedo di Bond, e temperatura media della superficie di Venere, della Terra e di Marte, secondo le schede della NASA. La differenza misura l'effetto serra: enorme su Venere, di circa $33$ K sulla Terra, quasi nullo su Marte.
+:::
+
 ## Il meccanismo della serra fuggitiva {#fuggitiva}
 
 | Passo | Contenuto |

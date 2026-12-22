@@ -40,6 +40,12 @@ $$\text{resa percentuale} = \frac{\text{resa effettiva}}{\text{resa teorica}} \t
 
 Per una sintesi organica con una purificazione, una resa del 78 per cento è buona. Tomasz annota il numero nel quaderno del laboratorio accanto a quelli dei lotti precedenti, che vanno dal 70 all'82 per cento.
 
+::: figura libro-perdite
+{"w":660,"h":266,"items":[{"t":"text","p":[330,22],"s":"massa di prodotto (g)","c":"ax","size":12},{"t":"text","p":[220,52],"s":"resa teorica","c":"ax","size":12,"a":"end"},{"t":"rect","p":[230,39,360.0,22],"c":"force2","r":1},{"t":"text","p":[596.0,55],"s":"40,0","c":"ax","size":11,"a":"start"},{"t":"text","p":[220,86],"s":"reazione incompleta","c":"ax","size":12,"a":"end"},{"t":"rect","p":[558.5,73,31.5,22],"c":"force4","r":1},{"t":"text","p":[596.0,89],"s":"−3,5","c":"force4","size":11,"a":"start"},{"t":"text","p":[220,120],"s":"reazioni secondarie","c":"ax","size":12,"a":"end"},{"t":"rect","p":[536.0,107,22.5,22],"c":"force4","r":1},{"t":"text","p":[564.5,123],"s":"−2,5","c":"force4","size":11,"a":"start"},{"t":"text","p":[220,154],"s":"perdite nella filtrazione","c":"ax","size":12,"a":"end"},{"t":"rect","p":[522.5,141,13.5,22],"c":"force4","r":1},{"t":"text","p":[542.0,157],"s":"−1,5","c":"force4","size":11,"a":"start"},{"t":"text","p":[220,188],"s":"ricristallizzazione","c":"ax","size":12,"a":"end"},{"t":"rect","p":[500.0,175,22.5,22],"c":"force4","r":1},{"t":"text","p":[528.5,191],"s":"−2,5","c":"force4","size":11,"a":"start"},{"t":"text","p":[220,222],"s":"resa effettiva","c":"ax","size":12,"a":"end"},{"t":"rect","p":[230,209,270.0,22],"c":"force2","r":1},{"t":"text","p":[506.0,225],"s":"30,0","c":"ax","size":11,"a":"start"},{"t":"text","p":[330,252],"s":"esempio illustrativo: resa percentuale 30/40 = 75%","c":"muted","size":11}]}
+---
+Un esempio di come la resa teorica si riduce alla resa effettiva. I valori delle singole perdite sono illustrativi; in una sintesi reale si stimano analizzando le acque madri, i sottoprodotti e i residui di ogni operazione.
+:::
+
 ## Dove si perde il prodotto {#perdite}
 
 Mancano 1,44 grammi. Elif chiede agli studenti di elencare dove possano essere finiti, e Tomasz li aiuta a stimare ciascuna voce.

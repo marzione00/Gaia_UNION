@@ -65,6 +65,12 @@ La tabella è la risposta alla confusione più frequente, che il modulo affronta
 
 **Purezza ottica.** Il rapporto fra la rotazione di una miscela e quella della forma pura. Coincide con l'eccesso enantiomerico per le sostanze che seguono la proporzionalità.
 
+::: figura libro-eccesso
+{"w":640,"h":290,"items":[{"t":"axes","o":[90,250],"x":[520,"frazione di forma L (%)"],"y":[230,"ee (%)"],"sx":3.6,"sy":1.1,"xt":[[0,"0"],[25,"25"],[50,"50"],[75,"75"],[100,"100"]],"yt":[[0,"−100"],[50,"−50"],[100,"0"],[150,"50"],[200,"100"]]},{"t":"plot","o":[90,250],"sx":3.6,"sy":1.1,"pts":[[0,0],[100,200]],"c":"force2","w":2.4},{"t":"line","p":[90.0,140.0,450.0,140.0],"c":"muted","w":0.8,"dash":true},{"t":"circle","p":[270.0,140.0,5],"c":"muted"},{"t":"text","p":[278.0,156.0],"s":"racemo","c":"muted","size":11,"a":"start"},{"t":"circle","p":[360.0,85.0,5],"c":"force"},{"t":"text","p":[350.0,79.0],"s":"75 % L: ee = 50 %","c":"force","size":11,"a":"end"},{"t":"circle","p":[450.0,30.0,5],"c":"force"},{"t":"text","p":[440.0,34.0],"s":"L pura","c":"force","size":11,"a":"end"},{"t":"circle","p":[90.0,250.0,5],"c":"force"},{"t":"text","p":[100.0,254.0],"s":"D pura","c":"force","size":11,"a":"start"}]}
+---
+Eccesso enantiomerico in funzione della frazione di forma L nella miscela. Il racemo, con il $50\%$ di ciascuna forma, ha eccesso nullo; la sostanza pura ha eccesso del $100\%$.
+:::
+
 ## I termini dei processi {#processi}
 
 **Racemizzazione.** La conversione spontanea di un enantiomero nell'altro, che porta verso il racemo. Per gli amminoacidi passa attraverso un intermedio planare.

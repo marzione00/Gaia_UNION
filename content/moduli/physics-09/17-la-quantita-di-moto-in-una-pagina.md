@@ -25,6 +25,8 @@ Sulla parete dell'ufficio del porto, accanto alla carta dello stretto, Teodora L
 
 **Coefficiente di restituzione.** Il rapporto fra la velocità con cui due corpi si allontanano dopo un urto e quella con cui si avvicinavano prima: 1 negli urti elastici, 0 in quelli in cui i corpi restano uniti.
 
+![L'impulso è l'area sotto il grafico forza-tempo.](../../libro/fig/physics-09-02.svg "266x329")
+
 ## Le leggi {#leggi}
 
 **Teorema dell'impulso.** L'impulso della forza risultante su un corpo è uguale alla variazione della sua quantità di moto. Per fermare un corpo con una forza piccola bisogna allungare la durata dell'arresto.

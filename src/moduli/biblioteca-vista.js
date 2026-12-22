@@ -19,7 +19,7 @@ export class ModuleLibrary {
         this.list = catalogueOf(index); this.planets = planetsOf(index); this.byKey = new Map(this.list.map(e => [e.key, e]));
         this.tab = 'cerca'; this.query = ''; this.filters = {}; this.limit = STEP; this.visible = false; this.subtitles = null; this.paths = null; this.pathError = '';
         this.root = Object.assign(document.createElement('div'), { className: 'libro moduli biblioteca', hidden: true });
-        this.root.setAttribute?.('role', 'region'); this.root.setAttribute?.('aria-label', 'Biblioteca dei moduli');
+        this.root.setAttribute?.('role', 'group'); this.root.setAttribute?.('aria-label', 'Biblioteca dei moduli');
         document.body?.append?.(this.root);
         this.root.addEventListener?.('click', e => this.click(e));
         this.root.addEventListener?.('input', e => this.input(e));

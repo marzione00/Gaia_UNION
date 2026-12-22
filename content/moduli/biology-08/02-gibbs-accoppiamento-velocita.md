@@ -85,6 +85,12 @@ Un enzima che idrolizzasse l'ATP e, separatamente, unisse l'ammonio all'acido gl
 
 Questo è uno dei problemi della chimica prebiotica: per formare legami che in acqua sono sfavoriti, come quelli fra amminoacidi nei peptidi e fra nucleotidi negli acidi nucleici, servono molecole attivate che portino con sé l'energia e la cedano nella reazione stessa.
 
+::: figura libro-accoppiamento
+{"w":660,"h":320,"items":[{"t":"line","p":[70,130,620,130],"c":"muted","w":1.2},{"t":"text","p":[70,124],"s":"0","c":"muted","size":11,"a":"end"},{"t":"rect","p":[140,81.7,70,48.3],"c":"force3","r":3},{"t":"text","p":[175,73.7],"s":"+14,2 kJ/mol","c":"force3","size":12},{"t":"text","p":[175,300],"s":"glutammato + NH₄⁺ → glutammina","c":"ax","size":11},{"t":"rect","p":[310,130.0,70,103.7],"c":"force2","r":3},{"t":"text","p":[345,251.7],"s":"−30,5 kJ/mol","c":"force2","size":12},{"t":"text","p":[345,300],"s":"ATP → ADP + Pᵢ","c":"ax","size":11},{"t":"rect","p":[480,130.0,70,55.4],"c":"force","r":3},{"t":"text","p":[515,203.4],"s":"−16,3 kJ/mol","c":"force","size":12},{"t":"text","p":[515,300],"s":"reazione accoppiata","c":"ax","size":11},{"t":"text","p":[345,24],"s":"ΔG°′ a pH 7","c":"ax","size":13}]}
+---
+Accoppiamento energetico. La sintesi della glutammina, da sola, richiede energia; l'idrolisi dell'ATP ne libera di più. Un enzima che lega le due reazioni attraverso un intermedio comune rende la somma esoergonica.
+:::
+
 ## La barriera {#barriera}
 
 Che una reazione sia spontanea non dice nulla sulla sua velocità.
@@ -120,6 +126,12 @@ $$\frac{k_{\text{cat}}}{k} = e^{\Delta E_a/(RT)} .$$
 L'ultima riga corrisponde all'accelerazione della orotidina monofosfato decarbossilasi, l'enzima che decarbossila un precursore dell'uracile: senza catalizzatore metà delle molecole reagirebbe in circa settantotto milioni di anni, con l'enzima ogni molecola ne trasforma quaranta al secondo.
 
 La seconda riga della tabella merita una nota mnemonica che Dubois ripete: ogni 5,7 chilojoule per mole in meno moltiplicano la velocità per dieci, a temperatura ambiente.
+
+::: figura libro-accelerazione
+{"w":720,"h":300,"items":[{"t":"axes","o":[90,270],"x":[600,"riduzione di Eₐ (kJ/mol)"],"y":[240,"fattore di accelerazione"],"sx":4.6,"sy":13,"xt":[[0,"0"],[20,"20"],[40,"40"],[60,"60"],[80,"80"],[100,"100"]],"yt":[[0,"10⁰"],[3,"10³"],[6,"10⁶"],[9,"10⁹"],[12,"10¹²"],[15,"10¹⁵"],[18,"10¹⁸"]]},{"t":"plot","o":[90,270],"sx":4.6,"sy":13,"pts":[[0,0.0],[2,0.3503848],[4,0.7007697],[6,1.0511545],[8,1.4015394],[10,1.7519242],[12,2.102309],[14,2.4526939],[16,2.8030787],[18,3.1534636],[20,3.5038484],[22,3.8542332],[24,4.2046181],[26,4.5550029],[28,4.9053878],[30,5.2557726],[32,5.6061575],[34,5.9565423],[36,6.3069271],[38,6.657312],[40,7.0076968],[42,7.3580817],[44,7.7084665],[46,8.0588513],[48,8.4092362],[50,8.759621],[52,9.1100059],[54,9.4603907],[56,9.8107755],[58,10.1611604],[60,10.5115452],[62,10.8619301],[64,11.2123149],[66,11.5626997],[68,11.9130846],[70,12.2634694],[72,12.6138543],[74,12.9642391],[76,13.3146239],[78,13.6650088],[80,14.0153936],[82,14.3657785],[84,14.7161633],[86,15.0665481],[88,15.416933],[90,15.7673178],[92,16.1177027],[94,16.4680875],[96,16.8184724],[98,17.1688572],[100,17.519242],[102,17.8696269],[104,18.2200117]],"c":"force2","w":2.4},{"t":"circle","p":[136.0,247.2,5],"c":"force"},{"t":"text","p":[128.0,239.2],"s":"56","c":"force","size":11,"a":"end"},{"t":"circle","p":[320.0,156.1,5],"c":"force"},{"t":"text","p":[312.0,148.1],"s":"5,7 · 10⁸","c":"force","size":11,"a":"end"},{"t":"circle","p":[540.8,46.8,5],"c":"force"},{"t":"text","p":[532.8,38.8],"s":"1,4 · 10¹⁷","c":"force","size":11,"a":"end"}]}
+---
+Fattore di accelerazione $\mathrm e^{\Delta E_a/(RT)}$ in funzione della riduzione dell'energia di attivazione, a $25\,^\circ\mathrm C$, con l'asse verticale in scala logaritmica. Ogni $5{,}7\un{kJ/mol}$ in meno moltiplicano la velocità per dieci.
+:::
 
 ## Come si legge il cartello alla parete {#cartello}
 

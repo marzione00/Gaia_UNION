@@ -1,6 +1,5 @@
-// Le prove fuori dalla console (2.7.0): l'indirizzo di una prova, l'impronta delle sue banche e i quesiti in HTML. Gli
+// Le prove fuori dalla console (2.7.0): l'indirizzo di una prova, l'impronta dei suoi quesiti e la loro forma in HTML. Gli
 // stessi ambito, seme e lunghezza danno gli stessi quesiti nella console, nella pagina leggera e nei fogli stampati.
-import { entriesFor } from '../quiz/banche.js';
 import { seedOf } from '../quiz/modelli.js';
 import { svg } from '../quiz/figura.js';
 import { escapeHtml } from '../book/markdown.js';
@@ -8,10 +7,12 @@ import { escapeHtml } from '../book/markdown.js';
 /** Un testo dei quesiti in HTML: le formule fra dollari, come le vuole il compositore del libro. */
 export const matematica = s => escapeHtml(s).replace(/\\textit\{([^}]*)\}/g, '<em>$1</em>').replace(/\\\(([\s\S]*?)\\\)/g, (_, f) => '$' + f.replace(/(\d),(?=\d)/g, '$1{,}') + '$');
 
-/** L'impronta delle banche di un ambito: cambia quando i loro modelli cambiano, e con essi i quesiti di un seme. */
-export function impronta(registro, ambito, avanzati = false) {
-    return seedOf(entriesFor(registro, ambito, avanzati).map(e => `${e.unit}:${e.modelli}:${e.riserva}`).join('|'), 1).toString(36);
+/** L'impronta di una prova: cambia se anche un solo quesito, una sola alternativa o una sola soluzione cambia. */
+export function impronta(sim) {
+    return seedOf(sim.questions.map(q => [q.prompt, q.correctOptionId, ...q.options.map(o => o.text), q.figura ? JSON.stringify(q.figura) : ''].join('\n')).join('\n'), 1).toString(36);
 }
+/** Quante unità scelte a mano stanno in un indirizzo: lo stesso limite della console. */
+export const MASSIMO_UNITA = 60;
 /** L'indirizzo che apre la prova, nella pagina leggera oppure nella console. */
 export function indirizzo(base, p, dove = 'leggera') {
     const q = new URLSearchParams({ ambito: p.ambito, seme: String(p.seme), quesiti: String(p.quesiti) });
@@ -28,11 +29,13 @@ export function leggi(q) {
 }
 /** L'ambito più breve che nomina le unità prese: una disciplina intera si scrive con il suo nome. */
 export function ambitoBreve(registro, unita, avanzati = false) {
-    const prese = new Set(unita), tutte = registro.banche.filter(b => avanzati || b.livello !== 'avanzato');
+    // Il nome della disciplina porta soltanto le unità di base finché la prova esclude gli avanzati.
+    const prese = new Set(unita), aperte = registro.banche.filter(b => avanzati || b.livello !== 'avanzato');
+    const sono = l => l.length === prese.size && l.every(b => prese.has(b.unit));
     if (!prese.size) return null;
-    for (const d of new Set(tutte.map(b => b.discipline))) { const l = tutte.filter(b => b.discipline === d); if (l.length === prese.size && l.every(b => prese.has(b.unit))) return d.toLowerCase(); }
-    if (tutte.length === prese.size) return 'tutto';
-    return tutte.filter(b => prese.has(b.unit)).map(b => b.unit).join(',');
+    for (const d of new Set(aperte.map(b => b.discipline))) if (sono(aperte.filter(b => b.discipline === d))) return d.toLowerCase();
+    if (sono(aperte)) return 'tutto';
+    return registro.banche.filter(b => prese.has(b.unit)).map(b => b.unit).join(',');
 }
 
 /** Un quesito come gruppo di pulsanti di scelta; a prova consegnata porta l'esito, il motivo e la spiegazione. */

@@ -42,6 +42,28 @@ Per un cubo di 10 centimetri nell'acqua della vasca, la differenza di pressione 
 
 Il prodotto $\rho V$ è la massa dell'acqua che occuperebbe il volume del cubo, e $\rho g V$ il suo peso. Si arriva così all'enunciato attribuito ad [Archimede](unit:physics-15#s-2-7-2): un corpo immerso in un fluido riceve una spinta verso l'alto uguale al peso del fluido spostato.
 
+::: figura libro-cubo-immerso
+{"w":520,"h":330,"items":[
+{"t":"rect","p":[40,60,440,255],"c":"muted","r":0},
+{"t":"line","p":[40,60,480,60],"c":"force2","w":2.2},
+{"t":"text","p":[470,50],"s":"superficie libera","c":"force2","size":12,"a":"end"},
+{"t":"rect","p":[200,120,120,120],"c":"body"},
+{"t":"arrow","p":[260,72,260,117],"c":"force","w":2.4,"s":"F","sub":"1","off":[22,-10]},
+{"t":"arrow","p":[260,305,260,243],"c":"force","w":3.4,"s":"F","sub":"2","off":[24,30]},
+{"t":"arrow","p":[150,180,197,180],"c":"muted","w":1.8},
+{"t":"arrow","p":[370,180,323,180],"c":"muted","w":1.8},
+{"t":"line","p":[100,120,198,120],"c":"muted","dash":true,"w":1},
+{"t":"line","p":[60,240,198,240],"c":"muted","dash":true,"w":1},
+{"t":"arrow","p":[110,62,110,118],"c":"ax","w":1.4,"head":7},
+{"t":"text","p":[96,96],"s":"h","c":"ax","size":15,"a":"end","i":true},
+{"t":"arrow","p":[70,62,70,238],"c":"ax","w":1.4,"head":7},
+{"t":"text","p":[56,160],"s":"h + L","c":"ax","size":14,"a":"end","i":true},
+{"t":"text","p":[260,186],"s":"L","c":"ax","size":15,"i":true}
+]}
+---
+Forze di pressione su un cubo immerso. Le forze laterali si annullano; la forza $F_2$ sulla faccia inferiore supera la forza $F_1$ sulla faccia superiore di $\rho_f g L^3$, il peso del fluido spostato.
+:::
+
 ## L'acqua fantasma {#fantasma}
 
 Per un corpo di forma qualunque il calcolo diretto delle forze di pressione è difficile, ma un ragionamento elegante rende il risultato evidente. Si immagina di togliere il sasso e di riempire il suo posto con acqua, una porzione d'acqua con la stessa forma del sasso. Quella porzione d'acqua sta ferma, in equilibrio in mezzo al resto: l'acqua circostante la sostiene con una forza verso l'alto esattamente uguale al suo peso. Ma l'acqua circostante ignora che cosa ci sia dentro la cavità, e preme sulla superficie della porzione con le stesse pressioni con cui premerebbe sul sasso. La spinta sul sasso è quindi uguale al peso dell'acqua che il sasso ha preso il posto di occupare.

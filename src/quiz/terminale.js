@@ -86,10 +86,10 @@ function showReport(t) {
     const deboli = r.concetti.filter(c => c.correct < c.total).slice(0, 6);
     if (deboli.length) {
         say(t, 'Concetti da riprendere:');
-        t.daStudiare = deboli.map(c => ({ unita: c.unita, concetto: c.concetto }));
-        deboli.forEach((c, i) => say(t, `  ${i + 1}. ${c.concetto} · ${c.correct}/${c.total}`, 'bad', { studia: i + 1 }));
+        const elenco = t.daStudiare = deboli.map(c => ({ unita: c.unita, concetto: c.concetto }));
+        deboli.forEach((c, i) => say(t, `  ${i + 1}. ${c.concetto} · ${c.correct}/${c.total}`, 'bad', { studia: i + 1, elenco }));
         say(t, 'STUDIA <n> apre il modulo che spiega il concetto n; un tocco sulla riga fa lo stesso.', 'note');
-    } else say(t, 'Nessun concetto lasciato indietro.', 'good');
+    } else { t.daStudiare = []; say(t, 'Nessun concetto lasciato indietro.', 'good'); }
     say(t, r.sbagliati ? `RIPASSA ripercorre ${r.sbagliati === 1 ? 'il quesito sbagliato' : `i ${r.sbagliati} quesiti sbagliati`}; SEED ${r.seed} ripete la stessa prova.` : `SEED ${r.seed} ripete la stessa prova.`, 'note');
     // 2.5.0: la correzione completa e il referto stampabile.
     say(t, 'CORREZIONE riporta ogni quesito con la soluzione; PDF scarica il risultato con risposte e correzioni.', 'note');
@@ -162,7 +162,7 @@ function finish(t, now) {
 export function snapshot(t) {
     if (!t.run || t.run.ended) return null;
     const r = t.run;
-    return { scope: r.scope, seed: r.seed, avanzati: !!r.avanzati, ...(r.modelli ? { modelli: r.modelli } : {}), length: r.questions.length, index: r.index, massimo: r.massimo || r.index, answers: r.answers, startedAt: r.startedAt, indicativo: r.indicativo };
+    return { scope: r.scope, seed: r.seed, avanzati: !!r.avanzati, ...(r.modelli ? { modelli: r.modelli, unita: [...new Set(r.questions.map(q => q.unita))] } : {}), length: r.questions.length, index: r.index, massimo: r.massimo || r.index, answers: r.answers, startedAt: r.startedAt, indicativo: r.indicativo };
 }
 
 /** A run rebuilt from a snapshot: the seed gives back the same questions. */
@@ -171,6 +171,8 @@ export function resume(t, saved, banks, now) {
     try {
         const avanzati = !!saved.avanzati;
         const sim = compose(banks, { scope: saved.scope, length: saved.length, seed: saved.seed, avanzati, modelli: saved.modelli || null });
+        // Una banca arrivata a metà cambierebbe i quesiti sotto le risposte già date: meglio lasciar chiusa la prova.
+        if (saved.modelli && sim.questions.length !== saved.modelli.length) return false;
         t.avanzati = avanzati || t.avanzati;
         t.run = { scope: saved.scope, seed: saved.seed, avanzati, modelli: saved.modelli || null, questions: sim.questions, index: Math.min(saved.index || 0, sim.questions.length - 1), massimo: Math.min(Math.max(saved.massimo || 0, saved.index || 0), sim.questions.length - 1), answers: { ...(saved.answers || {}) }, startedAt: saved.startedAt, indicativo: saved.indicativo || sim.secondi, ended: false };
         say(t, `Ripresa della prova su ${scopeLabel(saved.scope)}, seme ${saved.seed}: ne hai già fatti ${clock(trascorso(t, now))}.`, 'note');
@@ -399,8 +401,8 @@ export function execute(t, input, { banks = [], catalogo = null, now = Date.now(
             if (!n || !(n.debole + n.avviato + n.saldo)) { say(t, 'Nessuna prova nel diario: la padronanza si misura dalla prima consegna.', 'note'); return t; }
             say(t, ''); say(t, 'PADRONANZA DEI CONCETTI', 'title');
             say(t, `Da riprendere ${n.debole} · avviati ${n.avviato} · acquisiti ${n.saldo}; contano gli ultimi sei esiti di ciascuno.`);
-            t.daStudiare = d.slice(0, 12).map(c => ({ unita: c.unita, concetto: c.concetto }));
-            d.slice(0, 12).forEach((c, i) => say(t, `  ${i + 1}. ${c.concetto} · ${c.unita} · ${Math.round(c.quota * c.esiti)}/${c.esiti}`, 'bad', { studia: i + 1 }));
+            const elenco = t.daStudiare = d.slice(0, 12).map(c => ({ unita: c.unita, concetto: c.concetto }));
+            d.slice(0, 12).forEach((c, i) => say(t, `  ${i + 1}. ${c.concetto} · ${c.unita} · ${Math.round(c.quota * c.esiti)}/${c.esiti}`, 'bad', { studia: i + 1, elenco }));
             say(t, d.length ? 'STUDIA <n> apre il modulo; RECUPERO avvia la prova di ripasso.' : 'Nessun concetto debole.', 'note');
             return t;
         }

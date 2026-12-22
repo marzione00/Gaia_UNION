@@ -36,6 +36,12 @@ $$K_\mathrm{a} K_\mathrm{b} = \frac{[\mathrm{H_3O^+}][\mathrm{A^-}]}{[\mathrm{HA
 
 Il risultato ha anche una lettura chimica. Sommando le due reazioni si ottiene l'autoionizzazione dell'acqua, e la costante di una reazione somma è il prodotto delle costanti. Nessuna approssimazione è stata fatta: la relazione vale a ogni temperatura, purché tutte e tre le costanti si riferiscano alla stessa temperatura. Ne segue in scala logaritmica $\mathrm{p}K_\mathrm{a} + \mathrm{p}K_\mathrm{b} = \mathrm{p}K_\mathrm{w}$, cioè 14 a 25 gradi e circa {{pkw|2}} a {{Tc|0}} gradi. Lo ione carbonato, base coniugata dell'idrogenocarbonato, ha quindi a {{Tc|0}} gradi un $\mathrm{p}K_\mathrm{b}$ di circa {{pkb|2}}.
 
+::: figura libro-coppie
+{"w":660,"h":250,"items":[{"t":"text","p":[90,130],"s":"HA","c":"force4","size":20},{"t":"text","p":[90,158],"s":"acido","c":"muted","size":11},{"t":"text","p":[240,130],"s":"H₂O","c":"force2","size":20},{"t":"text","p":[240,158],"s":"base","c":"muted","size":11},{"t":"text","p":[420,130],"s":"A⁻","c":"force2","size":20},{"t":"text","p":[420,158],"s":"base coniugata","c":"muted","size":11},{"t":"text","p":[570,130],"s":"H₃O⁺","c":"force4","size":20},{"t":"text","p":[570,158],"s":"acido coniugato","c":"muted","size":11},{"t":"text","p":[165,130],"s":"+","c":"ax","size":18},{"t":"text","p":[495,130],"s":"+","c":"ax","size":18},{"t":"text","p":[330,130],"s":"⇌","c":"ax","size":22},{"t":"poly","pts":[[90,100],[90,70],[420,70],[420,100]],"c":"force3","w":1.6},{"t":"text","p":[255,62],"s":"coppia coniugata 1","c":"force3","size":12},{"t":"poly","pts":[[240,176],[240,206],[570,206],[570,176]],"c":"force","w":1.6},{"t":"text","p":[405,226],"s":"coppia coniugata 2","c":"force","size":12},{"t":"arrow","p":[110,112,220,112],"c":"accent","w":1.6,"head":7},{"t":"text","p":[165,96],"s":"H⁺","c":"accent","size":12}]}
+---
+Le due coppie coniugate nella reazione di un acido $\mathrm{HA}$ con l'acqua. L'acido cede il protone all'acqua, che si comporta da base; i prodotti sono la base coniugata dell'acido e l'acido coniugato dell'acqua.
+:::
+
 ## Seconda formula: la radice quadrata {#radice}
 
 Una soluzione contiene un acido debole HA con concentrazione analitica $C$, cioè la quantità di acido sciolta per litro. Le incognite sono quattro: $[\mathrm{HA}]$, $[\mathrm{A^-}]$, $[\mathrm{H_3O^+}]$ e $[\mathrm{OH^-}]$. Servono quattro equazioni.

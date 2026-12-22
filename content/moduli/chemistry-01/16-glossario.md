@@ -75,6 +75,12 @@ Le voci sono raggruppate per argomento, perché i termini di una stessa famiglia
 
 **Conservazione della massa.** In ogni trasformazione fisica o chimica in un sistema chiuso la massa totale resta la stessa. *Equivoco:* concludere che la massa sia diminuita quando un prodotto gassoso si disperde nell'aria, o aumentata quando un metallo si ossida assorbendo ossigeno.
 
+::: figura libro-classificazione
+{"w":640,"h":295,"items":[{"t":"rect","p":[250.0,14,140,32],"c":"body","r":6,"s":"materia"},{"t":"rect","p":[85.0,89,170,32],"c":"muted","r":6,"s":"sostanze pure"},{"t":"rect","p":[395.0,89,150,32],"c":"muted","r":6,"s":"miscugli"},{"t":"rect","p":[30.0,169,130,32],"c":"muted","r":6,"s":"elementi"},{"t":"rect","p":[180.0,169,130,32],"c":"muted","r":6,"s":"composti"},{"t":"rect","p":[330.0,169,130,32],"c":"muted","r":6,"s":"omogenei"},{"t":"rect","p":[480.0,169,130,32],"c":"muted","r":6,"s":"eterogenei"},{"t":"line","p":[320,46,170,89],"c":"ax","w":1.6},{"t":"line","p":[320,46,470,89],"c":"ax","w":1.6},{"t":"line","p":[170,121,95,169],"c":"ax","w":1.6},{"t":"line","p":[170,121,245,169],"c":"ax","w":1.6},{"t":"line","p":[470,121,395,169],"c":"ax","w":1.6},{"t":"line","p":[470,121,545,169],"c":"ax","w":1.6},{"t":"text","p":[95,222],"s":"ferro, ossigeno","c":"muted","size":11},{"t":"text","p":[245,222],"s":"acqua, sale","c":"muted","size":11},{"t":"text","p":[395,222],"s":"aria, acqua di mare","c":"muted","size":11},{"t":"text","p":[545,222],"s":"granito, sabbia e acqua","c":"muted","size":11},{"t":"text","p":[170,262],"s":"composizione fissa","c":"force2","size":11},{"t":"text","p":[470,262],"s":"composizione variabile","c":"force","size":11},{"t":"arrow","p":[330,250,260,250],"c":"ax","w":1.4,"head":6},{"t":"arrow","p":[310,250,380,250],"c":"ax","w":1.4,"head":6},{"t":"text","p":[320,280],"s":"metodi fisici di separazione","c":"ax","size":11}]}
+---
+La classificazione della materia. Le sostanze pure hanno composizione fissa e si dividono in elementi e composti; i miscugli hanno composizione variabile e si separano nei loro componenti con metodi fisici.
+:::
+
 ## Domande di controllo {#controllo}
 
 ::: esercizio Tre parole da distinguere [base]

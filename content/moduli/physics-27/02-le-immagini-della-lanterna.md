@@ -26,6 +26,12 @@ Per trovare l'immagine di un punto attraverso una lente convergente bastano due 
 
 Eitan disegna sul taccuino un oggetto lontano e vede i raggi incontrarsi poco oltre il fuoco, in un'immagine capovolta e rimpicciolita. Avvicina l'oggetto alla lente, e l'immagine si allontana e cresce. Quando l'oggetto è nel fuoco, i raggi escono paralleli e l'immagine va all'infinito: è la configurazione del faro, con la lampada nel fuoco e il fascio parallelo verso il mare.
 
+::: figura libro-lente
+{"w":760,"h":290,"items":[{"t":"line","p":[40,150,740,150],"c":"ax","w":1.2},{"t":"poly","pts":[[390,50],[400,42],[410,50],[410,250],[400,258],[390,250]],"c":"body","w":2.4,"close":true},{"t":"circle","p":[305,150,3.5],"c":"ax"},{"t":"text","p":[305,170],"s":"F","c":"ax","size":12},{"t":"circle","p":[495,150,3.5],"c":"ax"},{"t":"text","p":[495,170],"s":"F′","c":"ax","size":12},{"t":"arrow","p":[115,150,115,90],"c":"force","w":2.6,"head":8},{"t":"text","p":[115,80],"s":"oggetto","c":"force","size":11},{"t":"arrow","p":[542.5,150,542.5,180],"c":"force2","w":2.6,"head":8},{"t":"text","p":[548.5,198],"s":"immagine","c":"force2","size":11,"a":"start"},{"t":"line","p":[115,90,400,90],"c":"force3","w":1.4},{"t":"line","p":[400,90,582.5,205.3],"c":"force3","w":1.4},{"t":"line","p":[115,90,582.5,188.4],"c":"muted","w":1.4},{"t":"line","p":[115,90,400,180.0],"c":"force4","w":1.4},{"t":"line","p":[400,180.0,582.5,180.0],"c":"force4","w":1.4},{"t":"text","p":[115,170],"s":"3f","c":"muted","size":11},{"t":"text","p":[400,30],"s":"lente convergente","c":"body","size":11}]}
+---
+Formazione dell'immagine in una lente convergente sottile per un oggetto a $3f$: il raggio parallelo all'asse passa per il secondo fuoco, il raggio che passa per il centro della lente prosegue diritto, il raggio che passa per il primo fuoco esce parallelo. L'immagine è reale, capovolta e grande la metà.
+:::
+
 ## L'equazione delle lenti {#equazione}
 
 I disegni si traducono in un'equazione. Indicando con $p$ la distanza dell'oggetto dalla lente e con $q$ quella dell'immagine, positiva se l'immagine è dall'altra parte della lente, vale

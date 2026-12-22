@@ -27,6 +27,12 @@ Composti con la stessa formula bruta e scheletri diversi si chiamano **isomeri d
 
 La differenza nelle proprietà ha una causa precisa. Una molecola ramificata è più compatta, quindi la sua superficie di contatto con le vicine è minore, e le forze di attrazione intermolecolari sono più deboli: il punto di ebollizione scende. La regola vale in generale, e il taccuino degli scheletri la riporta come prima legge pratica della serie: più ramificazioni, minore punto di ebollizione.
 
+::: figura libro-isomeri
+{"w":640,"h":230,"items":[{"t":"poly","pts":[[40,110],[74,90],[108,110],[142,90],[176,110]],"c":"force2","w":2.6},{"t":"text","p":[108,160],"s":"pentano","c":"ax","size":12},{"t":"text","p":[108,178],"s":"36,1 °C","c":"force4","size":12},{"t":"poly","pts":[[270,110],[304,90],[338,110],[372,90]],"c":"force2","w":2.6},{"t":"line","p":[304,90,304,126],"c":"force2","w":2.6},{"t":"text","p":[321,160],"s":"2-metilbutano","c":"ax","size":12},{"t":"text","p":[321,178],"s":"27,8 °C","c":"force4","size":12},{"t":"line","p":[486,95,554,95],"c":"force2","w":2.6},{"t":"line","p":[520,61,520,129],"c":"force2","w":2.6},{"t":"text","p":[520,160],"s":"2,2-dimetilpropano","c":"ax","size":12},{"t":"text","p":[520,178],"s":"9,5 °C","c":"force4","size":12},{"t":"text","p":[320,214],"s":"stessa formula C₅H₁₂; più ramificata la catena, più bassa la temperatura di ebollizione","c":"muted","size":11}]}
+---
+I tre isomeri di struttura del pentano, $\mathrm{C_5H_{12}}$, in formula a scheletro, con le temperature di ebollizione. La forma più compatta riduce la superficie di contatto fra le molecole e le forze di dispersione.
+:::
+
 ## Quanti isomeri {#quanti}
 
 Il numero di isomeri cresce in modo impressionante con la lunghezza della catena.

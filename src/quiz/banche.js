@@ -53,7 +53,10 @@ export function store(read) {
     const banks = new Map();
     return {
         get registerData() { return reg; },
-        loaded: () => [...banks.values()],
+        // 2.7.0: nell'ordine del registro, qualunque sia quello di arrivo; da quest'ordine dipendono i quesiti di un seme.
+        loaded: () => (reg?.banche || []).map(e => banks.get(e.unit)).filter(Boolean),
+        /** Le unità di un ambito le cui banche mancano ancora: con una sola di meno il seme darebbe altri quesiti (2.7.0). */
+        manca: (scope, avanzati = false) => entriesFor(reg, scope, avanzati).map(e => e.unit).filter(u => !banks.has(u)),
         scopes: (avanzati = false) => scopesFromRegister(reg, avanzati),
         async register() {
             if (reg) return reg;

@@ -56,6 +56,12 @@ Il modulo insiste su un punto che genera confusione: il segno della rotazione no
 
 La ragione è che la rotazione dipende da tutta la molecola e dalla lunghezza d'onda, mentre la lettera di Fischer dipende dalla configurazione di un solo carbonio di riferimento.
 
+::: figura libro-polarimetro
+{"w":640,"h":210,"items":[{"t":"circle","p":[50,120,22],"c":"accent"},{"t":"text","p":[50,162],"s":"lampada","c":"accent","size":11},{"t":"arrow","p":[75,120,600,120],"c":"ax","w":1.2,"head":8},{"t":"rect","p":[134,72,12,96],"c":"body","r":3},{"t":"poly","pts":[[134,72],[146,72],[146,168],[134,168]],"close":true,"c":"force2","w":1.6},{"t":"line","p":[140.0,90.0,140.0,150.0],"c":"force2","w":2.4},{"t":"text","p":[140,186],"s":"polarizzatore","c":"force2","size":11},{"t":"rect","p":[220,94,200,52],"c":"body","r":6},{"t":"poly","pts":[[220,94],[420,94],[420,146],[220,146]],"close":true,"c":"force3","w":1.6},{"t":"text","p":[320,124],"s":"soluzione chirale","c":"force3","size":12},{"t":"text","p":[320,186],"s":"lunghezza l, concentrazione c","c":"muted","size":11},{"t":"rect","p":[494,72,12,96],"c":"body","r":3},{"t":"poly","pts":[[494,72],[506,72],[506,168],[494,168]],"close":true,"c":"force2","w":1.6},{"t":"line","p":[487.3,92.8,512.7,147.2],"c":"force2","w":2.4},{"t":"text","p":[500,186],"s":"analizzatore","c":"force2","size":11},{"t":"line","p":[500,64,500,44],"c":"muted","w":1},{"t":"line","p":[500,120,516.9,83.7],"c":"force","w":1.6,"dash":true},{"t":"text","p":[530,60],"s":"α","c":"force","size":14},{"t":"text","p":[600,106],"s":"occhio","c":"ax","size":11,"a":"end"}]}
+---
+Schema di un polarimetro. Il polarizzatore seleziona un piano di vibrazione; la soluzione chirale lo ruota di un angolo $\alpha$; l'analizzatore, ruotato dello stesso angolo, lascia passare di nuovo la luce.
+:::
+
 ## La rotazione specifica {#specifica}
 
 La rotazione misurata cresce con la quantità di sostanza che la luce incontra, quindi con la concentrazione e con la lunghezza del tubo.
@@ -124,6 +130,12 @@ quindi un eccesso del 30 per cento corrisponde al 65 per cento di forma L.
 | 99 % | 99,5 % | 0,5 % |
 
 La quarta riga corrisponde all'eccesso misurato per l'isovalina nel meteorite di Murchison, e mostra quanto un eccesso del diciotto per cento sia lontano dall'omochiralità: quattro molecole su dieci sono ancora della forma opposta.
+
+::: figura libro-eccesso
+{"w":640,"h":290,"items":[{"t":"axes","o":[90,250],"x":[520,"frazione di forma L (%)"],"y":[230,"ee (%)"],"sx":3.6,"sy":1.1,"xt":[[0,"0"],[25,"25"],[50,"50"],[75,"75"],[100,"100"]],"yt":[[0,"−100"],[50,"−50"],[100,"0"],[150,"50"],[200,"100"]]},{"t":"plot","o":[90,250],"sx":3.6,"sy":1.1,"pts":[[0,0],[100,200]],"c":"force2","w":2.4},{"t":"line","p":[90.0,140.0,450.0,140.0],"c":"muted","w":0.8,"dash":true},{"t":"circle","p":[270.0,140.0,5],"c":"muted"},{"t":"text","p":[278.0,156.0],"s":"racemo","c":"muted","size":11,"a":"start"},{"t":"circle","p":[360.0,85.0,5],"c":"force"},{"t":"text","p":[350.0,79.0],"s":"75 % L: ee = 50 %","c":"force","size":11,"a":"end"},{"t":"circle","p":[450.0,30.0,5],"c":"force"},{"t":"text","p":[440.0,34.0],"s":"L pura","c":"force","size":11,"a":"end"},{"t":"circle","p":[90.0,250.0,5],"c":"force"},{"t":"text","p":[100.0,254.0],"s":"D pura","c":"force","size":11,"a":"start"}]}
+---
+Eccesso enantiomerico in funzione della frazione di forma L nella miscela. Il racemo, con il $50\%$ di ciascuna forma, ha eccesso nullo; la sostanza pura ha eccesso del $100\%$.
+:::
 
 ## Dalla rotazione all'eccesso {#purezza}
 

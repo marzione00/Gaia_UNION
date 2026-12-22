@@ -36,6 +36,12 @@ La terza riga introduce l'oggetto con cui si ragiona in bioenergetica: ogni tras
 
 La prima riga porta il potenziale più alto dell'elenco, e per questo l'ossigeno è l'accettore che rende di più; l'ultima riga porta il più basso, e per questo l'idrogeno è il donatore più generoso.
 
+::: figura libro-torre
+{"w":760,"h":480,"items":[{"t":"line","p":[330,50.0,330,435.7],"c":"ax","w":2},{"t":"line","p":[320,418.3,330,418.3],"c":"force3","w":2},{"t":"text","p":[314,422.3],"s":"O₂ / H₂O   +0,82","c":"force3","size":11,"a":"end"},{"t":"line","p":[320,302.3,330,302.3],"c":"force3","w":2},{"t":"text","p":[314,306.3],"s":"NO₃⁻ / NO₂⁻   +0,42","c":"force3","size":11,"a":"end"},{"t":"line","p":[320,125.4,330,125.4],"c":"muted","w":2},{"t":"text","p":[314,129.4],"s":"piruvato / lattato   −0,19","c":"muted","size":11,"a":"end"},{"t":"line","p":[320,87.7,330,87.7],"c":"force","w":2},{"t":"text","p":[314,91.7],"s":"NAD⁺ / NADH   −0,32","c":"force","size":11,"a":"end"},{"t":"line","p":[330,395.1,340,395.1],"c":"force3","w":2},{"t":"text","p":[356,399.1],"s":"NO₃⁻ / N₂   +0,74","c":"force3","size":11,"a":"start"},{"t":"line","p":[330,189.2,340,189.2],"c":"muted","w":2},{"t":"text","p":[356,193.2],"s":"fumarato / succinato   +0,03","c":"muted","size":11,"a":"start"},{"t":"line","p":[330,116.7,340,116.7],"c":"force4","w":2},{"t":"line","p":[340,116.7,352,122.7],"c":"muted","w":1},{"t":"text","p":[356,126.7],"s":"SO₄²⁻ / HS⁻   −0,22","c":"force4","size":11,"a":"start"},{"t":"line","p":[330,110.9,340,110.9],"c":"force4","w":2},{"t":"line","p":[340,110.9,352,88.9],"c":"muted","w":1},{"t":"text","p":[356,92.9],"s":"CO₂ / CH₄   −0,24","c":"force4","size":11,"a":"start"},{"t":"line","p":[330,61.6,340,61.6],"c":"force","w":2},{"t":"text","p":[356,65.6],"s":"H⁺ / H₂   −0,41","c":"force","size":11,"a":"start"},{"t":"arrow","p":[560,87.7,560,412.3],"c":"force2","w":1.8,"head":8},{"t":"text","p":[570,253.0],"s":"ΔE = 1,14 V","c":"force2","size":12,"a":"start"},{"t":"text","p":[570,271.0],"s":"dal NADH all'ossigeno","c":"force2","size":11,"a":"start"},{"t":"text","p":[330,30],"s":"potenziale più negativo: donatori","c":"ax","size":11},{"t":"text","p":[330,457.7],"s":"potenziale più positivo: accettori","c":"ax","size":11}]}
+---
+La torre degli elettroni: coppie di ossidoriduzione ordinate secondo il potenziale standard a pH $7$. Un donatore in alto può cedere elettroni a un accettore più in basso; l'energia liberata è proporzionale al dislivello. L'ossigeno è l'accettore più energetico fra quelli usati dalla vita.
+:::
+
 ## Dal potenziale all'energia {#energia}
 
 La differenza di potenziale fra due coppie determina l'energia libera disponibile:
@@ -100,6 +106,12 @@ La terza riga eccede la seconda di un fattore quindici, e il capitolo dedica due
 | rendimento | 56 per cento |
 
 La terza riga è il rendimento della respirazione aerobica, superiore a quello di gran parte dei motori costruiti, e il resto dell'energia viene dissipato come calore.
+
+::: figura libro-bilancio
+{"w":820,"h":305,"items":[{"t":"axes","o":[80,270],"x":[720,"glucosio consumato, mmol"],"y":[260,"ATP ottenuto, mmol"],"sx":50,"sy":0.75,"xt":[[0,"0"],[2,"2"],[4,"4"],[6,"6"],[8,"8"],[10,"10"]],"yt":[[0,"0"],[50,"50"],[100,"100"],[150,"150"],[200,"200"],[250,"250"],[300,"300"]]},{"t":"plot","o":[80,270],"sx":50,"sy":0.75,"pts":[[0,0],[10,300]],"c":"force2","w":2.6},{"t":"plot","o":[80,270],"sx":50,"sy":0.75,"pts":[[0,0],[10,20]],"c":"force","w":2.6},{"t":"circle","p":[180,225.0,5],"c":"force2"},{"t":"circle","p":[180,267.0,5],"c":"force"},{"t":"text","p":[190,229.0],"s":"60 mmol","c":"force2","size":11,"a":"start"},{"t":"text","p":[186,257.0],"s":"4 mmol","c":"force","size":11,"a":"start"},{"t":"text","p":[574,35.0],"s":"respirazione, 30 ATP per glucosio","c":"force2","size":11,"a":"end"},{"t":"text","p":[574,245.0],"s":"fermentazione, 2 ATP per glucosio","c":"force","size":11,"a":"end"}]}
+---
+ATP ottenuto in funzione del glucosio consumato, con la resa della respirazione aerobica, circa $30$ ATP per glucosio, e quella della fermentazione, $2$. Per ottenere la stessa quantità di ATP un organismo che fermenta deve consumare circa quindici volte più glucosio.
+:::
 
 ## I donatori dei camini {#camini}
 

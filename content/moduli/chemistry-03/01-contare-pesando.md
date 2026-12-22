@@ -43,6 +43,26 @@ e la quantità di sostanza $n$ di un campione che contiene $N$ entità è $n = N
 
 Il valore della costante non è arbitrario. Fino al 2019 la mole era definita come la quantità di sostanza che contiene tante entità quanti sono gli atomi in 12 grammi di carbonio 12. Il numero fissato nel 2019 è il valore misurato con quella definizione, con tutte le cifre allora note, così che le vecchie e le nuove misure restano compatibili. La conseguenza più utile è che una mole di una sostanza ha una massa in grammi praticamente uguale alla massa relativa delle sue entità: una mole di carbonio 12 pesa 12 grammi entro poche parti su un miliardo.
 
+::: figura libro-ponte
+{"w":620,"h":200,"items":[
+{"t":"text","p":[95,45],"s":"bilancia","c":"muted","size":12},
+{"t":"text","p":[310,45],"s":"reazioni","c":"muted","size":12},
+{"t":"text","p":[525,45],"s":"particelle","c":"muted","size":12},
+{"t":"rect","p":[20,70,150,60],"c":"body","s":"massa m","size":15},
+{"t":"rect","p":[235,70,150,60],"c":"body","s":"quantità n","size":15},
+{"t":"rect","p":[450,70,150,60],"c":"body","s":"numero N","size":15},
+{"t":"arrow","p":[172,84,233,84],"c":"force","w":2.4,"s":": M","v":false,"i":false,"at":"mid","off":[0,-10],"size":13},
+{"t":"arrow","p":[233,116,172,116],"c":"force2","w":2.4,"s":"× M","v":false,"i":false,"at":"mid","off":[0,24],"size":13},
+{"t":"arrow","p":[387,84,448,84],"c":"force","w":2.4,"s":"× N","sub":"A","v":false,"i":false,"at":"mid","off":[-3,-10],"size":13},
+{"t":"arrow","p":[448,116,387,116],"c":"force2","w":2.4,"s":": N","sub":"A","v":false,"i":false,"at":"mid","off":[-3,24],"size":13},
+{"t":"text","p":[95,160],"s":"g","c":"ax","size":13},
+{"t":"text","p":[310,160],"s":"mol","c":"ax","size":13},
+{"t":"text","p":[525,160],"s":"numero puro","c":"ax","size":13}
+]}
+---
+Il ponte fra la bilancia e le particelle. Per passare dalla massa alla quantità di sostanza si divide per la massa molare; per passare dalla quantità di sostanza al numero di entità si moltiplica per la costante di Avogadro. I percorsi inversi usano le operazioni inverse.
+:::
+
 ## La massa molare {#massa-molare}
 
 La massa molare $M$ di una sostanza è la massa di una mole delle sue entità. Si misura in grammi per mole, e il suo valore numerico coincide con la massa relativa: l'acqua ha massa molare {{mw|3}} grammi per mole, l'ossigeno molecolare 31,998, l'idrogeno molecolare 2,016. La massa molare collega la massa di un campione alla sua quantità di sostanza:
@@ -54,6 +74,24 @@ $$n = \frac{m}{M} .$$
 $$n = \frac{1000\un{g}}{{{mw|3}}\un{g/mol}} \approx {{n1|2}}\un{mol}$$
 
 di molecole d'acqua, cioè circa {{nm}} molecole. Poiché ogni molecola contiene due atomi di idrogeno, nello stesso chilogrammo ci sono {{nh|1}} moli di atomi di idrogeno. Bisogna sempre dire di quali entità si parla: «{{n1|1}} moli» di che cosa? Di molecole d'acqua, di atomi di idrogeno o di atomi di ossigeno sono tre quantità diverse dello stesso campione.
+
+::: figura libro-entita
+{"w":580,"h":220,"items":[
+{"t":"circle","p":[85,95,20],"c":"muted","s":"O","size":13},
+{"t":"circle","p":[60,121,12],"c":"body","s":"H","size":11},
+{"t":"circle","p":[110,121,12],"c":"body","s":"H","size":11},
+{"t":"text","p":[85,170],"s":"1 mol di molecole H₂O","c":"ax","size":13},
+{"t":"arrow","p":[150,105,240,105],"c":"muted","w":2,"s":"contiene","v":false,"at":"mid","off":[0,-12],"size":12},
+{"t":"circle","p":[272,68,12],"c":"body","s":"H","size":11},
+{"t":"circle","p":[302,68,12],"c":"body","s":"H","size":11},
+{"t":"text","p":[328,73],"s":"2 mol di atomi H","c":"ax","size":13,"a":"start"},
+{"t":"circle","p":[287,138,19],"c":"muted","s":"O","size":13},
+{"t":"text","p":[328,143],"s":"1 mol di atomi O","c":"ax","size":13,"a":"start"},
+{"t":"text","p":[290,205],"s":"massa: 2 · 1,008 g + 15,999 g = 18,015 g","c":"force","size":13}
+]}
+---
+Una mole di molecole d'acqua contiene due moli di atomi di idrogeno e una mole di atomi di ossigeno: in tutto tre moli di atomi. Le masse si sommano nello stesso modo e danno la massa molare dell'acqua.
+:::
 
 ## Dalla massa alle particelle e ritorno {#conversioni}
 

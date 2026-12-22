@@ -61,6 +61,12 @@ L'ultima riga ha una conseguenza altrettanto grave. Il diossido di carbonio è u
 
 Elias Moreau conclude con una formula che le classi ricordano: il silicio costruisce rocce eccellenti e molecole mediocri.
 
+::: figura libro-legami
+{"w":600,"h":285,"items":[{"t":"axes","o":[90,250],"x":[470,""],"y":[225,"energia (kJ/mol)"],"sx":1,"sy":0.42,"xt":[],"yt":[[0,"0"],[100,"100"],[200,"200"],[300,"300"],[400,"400"],[500,"500"]]},{"t":"rect","p":[132,103.8,44,146.2],"c":"force2","r":2},{"t":"text","p":[154,95.8],"s":"348","c":"force2","size":12},{"t":"rect","p":[184,155.1,44,94.9],"c":"force4","r":2},{"t":"text","p":[206,147.1],"s":"226","c":"force4","size":12},{"t":"text","p":[180,270.0],"s":"X–X","c":"ax","size":13},{"t":"rect","p":[282,76.5,44,173.5],"c":"force2","r":2},{"t":"text","p":[304,68.5],"s":"413","c":"force2","size":12},{"t":"rect","p":[334,114.3,44,135.7],"c":"force4","r":2},{"t":"text","p":[356,106.3],"s":"323","c":"force4","size":12},{"t":"text","p":[330,270.0],"s":"X–H","c":"ax","size":13},{"t":"rect","p":[432,99.6,44,150.4],"c":"force2","r":2},{"t":"text","p":[454,91.6],"s":"358","c":"force2","size":12},{"t":"rect","p":[484,95.4,44,154.6],"c":"force4","r":2},{"t":"text","p":[506,87.4],"s":"368","c":"force4","size":12},{"t":"text","p":[480,270.0],"s":"X–O","c":"ax","size":13},{"t":"rect","p":[420,24,14,12],"c":"force2","r":2},{"t":"text","p":[440,34],"s":"X = carbonio","c":"ax","size":11,"a":"start"},{"t":"rect","p":[420,44,14,12],"c":"force4","r":2},{"t":"text","p":[440,54],"s":"X = silicio","c":"ax","size":11,"a":"start"}]}
+---
+Energie medie di legame per il carbonio e per il silicio, in kJ/mol. Per il carbonio i legami con se stesso, con l'idrogeno e con l'ossigeno hanno forze simili; per il silicio il legame con l'ossigeno è molto più forte del legame con se stesso.
+:::
+
 ## L'acqua {#acqua}
 
 Il secondo ingrediente è un solvente, e l'acqua ha un insieme di proprietà che nessun altro liquido comune possiede.
@@ -108,6 +114,12 @@ L'acqua è un solvente eccellente nell'intervallo in cui è liquida, e quell'int
 | acido solforico | 10 - 337 °C | sì | sì |
 
 La colonna dell'intervallo spiega perché l'acqua resta la prima candidata: cento gradi di ampiezza, in una zona di temperature in cui le molecole organiche sono stabili e le reazioni abbastanza rapide.
+
+::: figura libro-solventi
+{"w":600,"h":305,"items":[{"t":"arrow","p":[110,250,560,250],"c":"ax","w":1.6,"head":9},{"t":"text","p":[335,294],"s":"temperatura (K)","c":"ax","size":14},{"t":"line","p":[110.0,250,110.0,255],"c":"ax","w":1.6},{"t":"text","p":[110.0,270],"s":"50","c":"muted","size":12},{"t":"line","p":[170.0,250,170.0,255],"c":"ax","w":1.6},{"t":"text","p":[170.0,270],"s":"100","c":"muted","size":12},{"t":"line","p":[230.0,250,230.0,255],"c":"ax","w":1.6},{"t":"text","p":[230.0,270],"s":"150","c":"muted","size":12},{"t":"line","p":[290.0,250,290.0,255],"c":"ax","w":1.6},{"t":"text","p":[290.0,270],"s":"200","c":"muted","size":12},{"t":"line","p":[350.0,250,350.0,255],"c":"ax","w":1.6},{"t":"text","p":[350.0,270],"s":"250","c":"muted","size":12},{"t":"line","p":[410.0,250,410.0,255],"c":"ax","w":1.6},{"t":"text","p":[410.0,270],"s":"300","c":"muted","size":12},{"t":"line","p":[470.0,250,470.0,255],"c":"ax","w":1.6},{"t":"text","p":[470.0,270],"s":"350","c":"muted","size":12},{"t":"line","p":[530.0,250,530.0,255],"c":"ax","w":1.6},{"t":"text","p":[530.0,270],"s":"400","c":"muted","size":12},{"t":"rect","p":[125.8,37,17.1,18],"c":"force3","r":3},{"t":"text","p":[102,50],"s":"azoto","c":"ax","size":12,"a":"end"},{"t":"text","p":[168.8,50],"s":"14,2 K","c":"muted","size":11,"a":"start"},{"t":"rect","p":[158.8,71,25.2,18],"c":"force3","r":3},{"t":"text","p":[102,84],"s":"metano","c":"ax","size":12,"a":"end"},{"t":"text","p":[190.0,84],"s":"21,0 K","c":"muted","size":11,"a":"start"},{"t":"rect","p":[158.4,105,113.0,18],"c":"force3","r":3},{"t":"text","p":[102,118],"s":"etano","c":"ax","size":12,"a":"end"},{"t":"text","p":[277.5,118],"s":"94,2 K","c":"muted","size":11,"a":"start"},{"t":"rect","p":[284.5,139,53.3,18],"c":"force3","r":3},{"t":"text","p":[102,152],"s":"ammoniaca","c":"ax","size":12,"a":"end"},{"t":"text","p":[343.8,152],"s":"44,4 K","c":"muted","size":11,"a":"start"},{"t":"rect","p":[260.7,173,194.8,18],"c":"force3","r":3},{"t":"text","p":[102,186],"s":"metanolo","c":"ax","size":12,"a":"end"},{"t":"text","p":[461.4,186],"s":"162,3 K","c":"muted","size":11,"a":"start"},{"t":"rect","p":[377.8,207,120.0,18],"c":"force2","r":3},{"t":"text","p":[102,220],"s":"acqua","c":"ax","size":12,"a":"end"},{"t":"text","p":[503.8,220],"s":"100,0 K","c":"muted","size":11,"a":"start"},{"t":"line","p":[162.8,30,162.8,250],"c":"accent","w":1.2,"dash":true},{"t":"text","p":[162.8,24],"s":"Titano","c":"accent","size":11},{"t":"line","p":[395.6,30,395.6,250],"c":"accent","w":1.2,"dash":true},{"t":"text","p":[395.6,24],"s":"Terra","c":"accent","size":11}]}
+---
+Intervallo di temperatura in cui alcuni solventi sono liquidi alla pressione di $101{,}3\un{kPa}$. Le linee tratteggiate indicano la temperatura media della superficie di Titano e quella della Terra.
+:::
 
 ## Il caso di questo pianeta {#caso}
 

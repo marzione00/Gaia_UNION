@@ -69,6 +69,12 @@ La terza riga supera la pressione del fondo della fossa delle Marianne, circa 11
 
 La seconda riga è un limite misurato in laboratorio, e la prima mostra che l'oceano di Europa lo supera nella parte più profonda del proprio intervallo.
 
+::: figura libro-pressione
+{"w":760,"h":290,"items":[{"t":"axes","o":[80,250],"x":[640,"profondità, km"],"y":[235,"pressione, MPa"],"sx":3,"sy":0.9,"xt":[[0,"0"],[25,"25"],[50,"50"],[75,"75"],[100,"100"],[125,"125"],[150,"150"]],"yt":[[0,"0"],[50,"50"],[100,"100"],[150,"150"],[200,"200"],[250,"250"]]},{"t":"line","p":[80,133.0,530,133.0],"c":"force4","w":1.3,"dash":true},{"t":"text","p":[146,127.0],"s":"record di crescita, circa 130 MPa","c":"force4","size":10,"a":"start"},{"t":"line","p":[80,61.0,530,61.0],"c":"muted","w":1.3,"dash":true},{"t":"text","p":[90,55.0],"s":"ghiaccio III sopra circa 210 MPa","c":"muted","size":10,"a":"start"},{"t":"plot","o":[80,250],"sx":3,"sy":0.9,"pts":[[0,0],[150,214.2]],"c":"force3","w":2.6},{"t":"plot","o":[80,250],"sx":3,"sy":0.9,"pts":[[0,0],[150,197.25]],"c":"force2","w":2.6},{"t":"plot","o":[80,250],"sx":3,"sy":0.9,"pts":[[0,0],[150,16.95]],"c":"force","w":2.6},{"t":"text","p":[536,61.2],"s":"Ganimede","c":"force3","size":10,"a":"start"},{"t":"text","p":[536,80.5],"s":"Europa","c":"force2","size":10,"a":"start"},{"t":"text","p":[536,238.7],"s":"Encelado","c":"force","size":10,"a":"start"},{"t":"circle","p":[112.7,151.0,5],"c":"ax"},{"t":"text","p":[120.7,155.0],"s":"Marianne, Terra","c":"ax","size":10,"a":"start"}]}
+---
+Pressione idrostatica in funzione della profondità, calcolata con $p=\rho gh$ e $\rho=1000$ kg/m$^3$, per Europa, Ganimede ed Encelado. Il punto indica il fondo della fossa delle Marianne sulla Terra; la linea tratteggiata è il record di crescita di un microrganismo terrestre, circa $130$ MPa; la linea a punti indica la pressione oltre la quale, vicino a $250$ K, l'acqua forma ghiaccio III invece di restare liquida.
+:::
+
 ## I ghiacci ad alta pressione {#ghiacci}
 
 | Fase | Intervallo di stabilità | Densità rispetto al liquido |

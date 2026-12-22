@@ -18,7 +18,7 @@
      "I moduli partono dalle proprietà che gli organismi terrestri hanno in comune e dalle definizioni che si sono provate a dare, comprese quelle che falliscono. Passano agli elementi della vita e alle ragioni chimiche che rendono speciali il carbonio e l'acqua, poi al diagramma di fase e alla relazione di Clausius-Clapeyron, che dicono dove l'acqua può restare liquida. Seguono i casi limite, dai virus ai cristalli, i solventi alternativi, i criteri di abitabilità e la distinzione fra un ambiente abitabile e un ambiente abitato. Venti problemi su tre livelli chiudono il percorso."
     ]
    },
-   "parole": 22698,
+   "parole": 22816,
    "autovalutazione": 4066,
    "moduli": [
     {
@@ -101,7 +101,7 @@
      "tipo": "capitolo",
      "livello": "approfondisci",
      "minuti": 55,
-     "parole": 2036,
+     "parole": 2112,
      "autovalutazione": 208,
      "esercizi": 4,
      "sezioni": [
@@ -303,7 +303,7 @@
      "tipo": "dimostrazione",
      "livello": "approfondisci",
      "minuti": 50,
-     "parole": 1298,
+     "parole": 1340,
      "autovalutazione": 169,
      "esercizi": 4,
      "sezioni": [
@@ -748,7 +748,7 @@
      "I moduli partono dalla teoria cellulare e dai componenti che ogni cellula possiede, passano alla distinzione fra procarioti ed eucarioti e alla scala delle grandezze, poi al rapporto fra superficie e volume e alla diffusione, che insieme spiegano il limite di dimensione. Seguono le eccezioni, cioè le cellule giganti, la questione della dimensione minima, gli strumenti con cui si guarda e i loro limiti. Quattordici problemi su tre livelli chiudono il percorso."
     ]
    },
-   "parole": 22460,
+   "parole": 22623,
    "autovalutazione": 3780,
    "moduli": [
     {
@@ -758,7 +758,7 @@
      "tipo": "capitolo",
      "livello": "base",
      "minuti": 50,
-     "parole": 1905,
+     "parole": 1950,
      "autovalutazione": 171,
      "esercizi": 4,
      "sezioni": [
@@ -797,7 +797,7 @@
      "tipo": "capitolo",
      "livello": "applica",
      "minuti": 50,
-     "parole": 1988,
+     "parole": 2027,
      "autovalutazione": 174,
      "esercizi": 4,
      "sezioni": [
@@ -1270,7 +1270,7 @@
      "tipo": "glossario",
      "livello": "base",
      "minuti": 30,
-     "parole": 920,
+     "parole": 954,
      "autovalutazione": 98,
      "esercizi": 3,
      "sezioni": [
@@ -1320,7 +1320,7 @@
      "tipo": "relazione",
      "livello": "approfondisci",
      "minuti": 50,
-     "parole": 836,
+     "parole": 881,
      "autovalutazione": 155,
      "esercizi": 4,
      "sezioni": [
@@ -1472,7 +1472,7 @@
      "I moduli partono dalle molecole anfifiliche e dall'effetto idrofobico, che spiega perché un doppio strato si formi da solo, e passano alla concentrazione micellare critica, cioè alla soglia oltre la quale gli aggregati compaiono. Seguono la permeabilità delle membrane, l'osmosi e i gradienti, la crescita e la divisione delle vescicole, le prove di laboratorio sulle protocellule e i materiali trovati nei meteoriti. In fondo al capitolo quattordici problemi, su tre livelli, permettono di verificare che cosa si è capito."
     ]
    },
-   "parole": 22130,
+   "parole": 22427,
    "autovalutazione": 3689,
    "moduli": [
     {
@@ -1482,7 +1482,7 @@
      "tipo": "capitolo",
      "livello": "base",
      "minuti": 50,
-     "parole": 1771,
+     "parole": 1872,
      "autovalutazione": 182,
      "esercizi": 4,
      "sezioni": [
@@ -1557,7 +1557,7 @@
      "tipo": "capitolo",
      "livello": "approfondisci",
      "minuti": 55,
-     "parole": 1788,
+     "parole": 1883,
      "autovalutazione": 185,
      "esercizi": 4,
      "sezioni": [
@@ -1992,7 +1992,7 @@
      "tipo": "glossario",
      "livello": "base",
      "minuti": 30,
-     "parole": 969,
+     "parole": 1070,
      "autovalutazione": 137,
      "esercizi": 3,
      "sezioni": [
@@ -2197,7 +2197,7 @@
      "I moduli partono dagli elementi e dalla loro origine, dal Big Bang alle stelle alle esplosioni, e passano alle abbondanze cosmiche e al mezzo interstellare. Seguono la spettroscopia, che permette di riconoscere una molecola a migliaia di anni luce, la chimica a dieci kelvin, i ghiacci sui grani di polvere, le molecole complesse e quelle trovate nei meteoriti. In fondo quattordici problemi su tre livelli permettono di verificare che cosa si è capito."
     ]
    },
-   "parole": 22143,
+   "parole": 22227,
    "autovalutazione": 3617,
    "moduli": [
     {
@@ -2207,7 +2207,7 @@
      "tipo": "capitolo",
      "livello": "base",
      "minuti": 55,
-     "parole": 1753,
+     "parole": 1802,
      "autovalutazione": 179,
      "esercizi": 4,
      "sezioni": [
@@ -2243,7 +2243,7 @@
      "tipo": "capitolo",
      "livello": "applica",
      "minuti": 50,
-     "parole": 1780,
+     "parole": 1815,
      "autovalutazione": 200,
      "esercizi": 4,
      "sezioni": [
@@ -2913,7 +2913,7 @@
      "I moduli partono dalla formazione del sistema e dalla classificazione dei meteoriti, passano alle condriti carbonacee e alle molecole organiche che contengono, alle comete e alle missioni che ne hanno riportato campioni. Seguono il rapporto fra deuterio e idrogeno, che traccia l'origine dell'acqua, la datazione radiometrica e la stima dell'apporto di materia organica. Il percorso si chiude con quattordici problemi su tre livelli."
     ]
    },
-   "parole": 22284,
+   "parole": 22477,
    "autovalutazione": 3645,
    "moduli": [
     {
@@ -2923,7 +2923,7 @@
      "tipo": "capitolo",
      "livello": "base",
      "minuti": 55,
-     "parole": 1609,
+     "parole": 1660,
      "autovalutazione": 183,
      "esercizi": 4,
      "sezioni": [
@@ -2962,7 +2962,7 @@
      "tipo": "capitolo",
      "livello": "applica",
      "minuti": 50,
-     "parole": 1543,
+     "parole": 1583,
      "autovalutazione": 169,
      "esercizi": 4,
      "sezioni": [
@@ -2998,7 +2998,7 @@
      "tipo": "capitolo",
      "livello": "approfondisci",
      "minuti": 55,
-     "parole": 1674,
+     "parole": 1753,
      "autovalutazione": 209,
      "esercizi": 4,
      "sezioni": [
@@ -3432,7 +3432,7 @@
      "tipo": "glossario",
      "livello": "base",
      "minuti": 30,
-     "parole": 1069,
+     "parole": 1092,
      "autovalutazione": 131,
      "esercizi": 3,
      "sezioni": [
@@ -3637,7 +3637,7 @@
      "I moduli cominciano dalla geometria delle molecole chirali e dalle notazioni che le distinguono, passano all'attività ottica, alla rotazione specifica e all'eccesso enantiomerico, poi all'omochiralità della vita e all'inibizione incrociata. Seguono le quattro ipotesi sull'origine della prima asimmetria, gli eccessi misurati nei meteoriti e i modelli di amplificazione. Alla fine, quattordici problemi su tre livelli mettono alla prova quello che il percorso ha costruito."
     ]
    },
-   "parole": 24524,
+   "parole": 24739,
    "autovalutazione": 4200,
    "moduli": [
     {
@@ -3647,7 +3647,7 @@
      "tipo": "capitolo",
      "livello": "base",
      "minuti": 55,
-     "parole": 2041,
+     "parole": 2094,
      "autovalutazione": 270,
      "esercizi": 3,
      "sezioni": [
@@ -3682,7 +3682,7 @@
      "tipo": "capitolo",
      "livello": "applica",
      "minuti": 55,
-     "parole": 1726,
+     "parole": 1784,
      "autovalutazione": 175,
      "esercizi": 3,
      "sezioni": [
@@ -3718,7 +3718,7 @@
      "tipo": "capitolo",
      "livello": "approfondisci",
      "minuti": 60,
-     "parole": 2227,
+     "parole": 2304,
      "autovalutazione": 212,
      "esercizi": 3,
      "sezioni": [
@@ -4140,7 +4140,7 @@
      "tipo": "glossario",
      "livello": "base",
      "minuti": 30,
-     "parole": 1011,
+     "parole": 1038,
      "autovalutazione": 177,
      "esercizi": 3,
      "sezioni": [
@@ -4320,7 +4320,7 @@
      "I moduli partono dall'ipotesi di Oparin e Haldane e dall'esperimento di Miller con il suo riesame moderno, passano alla composizione dell'atmosfera primitiva e alle vie di sintesi degli amminoacidi, delle basi azotate e degli zuccheri, poi al problema dei nucleotidi e alla chimica cianosolfidica. La seconda metà riguarda l'accumulo: il bilancio fra produzione e decomposizione, la fragilità del ribosio, gli ambienti che concentrano. Chiudono il percorso quattordici problemi distribuiti su tre livelli."
     ]
    },
-   "parole": 22157,
+   "parole": 22462,
    "autovalutazione": 3655,
    "moduli": [
     {
@@ -4330,7 +4330,7 @@
      "tipo": "capitolo",
      "livello": "base",
      "minuti": 55,
-     "parole": 1622,
+     "parole": 1650,
      "autovalutazione": 172,
      "esercizi": 3,
      "sezioni": [
@@ -4363,7 +4363,7 @@
      "tipo": "capitolo",
      "livello": "applica",
      "minuti": 60,
-     "parole": 1579,
+     "parole": 1653,
      "autovalutazione": 167,
      "esercizi": 3,
      "sezioni": [
@@ -4401,7 +4401,7 @@
      "tipo": "capitolo",
      "livello": "approfondisci",
      "minuti": 65,
-     "parole": 1632,
+     "parole": 1689,
      "autovalutazione": 145,
      "esercizi": 3,
      "sezioni": [
@@ -4622,7 +4622,7 @@
      "tipo": "caso",
      "livello": "applica",
      "minuti": 45,
-     "parole": 1304,
+     "parole": 1356,
      "autovalutazione": 143,
      "esercizi": 3,
      "sezioni": [
@@ -4716,7 +4716,7 @@
      "tipo": "scoperta",
      "livello": "base",
      "minuti": 40,
-     "parole": 1055,
+     "parole": 1107,
      "autovalutazione": 192,
      "esercizi": 3,
      "sezioni": [
@@ -4817,7 +4817,7 @@
      "tipo": "glossario",
      "livello": "base",
      "minuti": 30,
-     "parole": 835,
+     "parole": 877,
      "autovalutazione": 156,
      "esercizi": 3,
      "sezioni": [
@@ -5004,7 +5004,7 @@
      "I moduli partono dal metabolismo e dai due principi della termodinamica, passano all'energia di Gibbs, all'accoppiamento e alla barriera di attivazione, poi agli enzimi, alla cinetica di Michaelis-Menten e ai fattori che la alterano. La seconda metà riguarda i primi catalizzatori: ioni metallici, superfici minerali, cofattori e ribozimi. Chiudono quattordici problemi su tre livelli."
     ]
    },
-   "parole": 22681,
+   "parole": 22884,
    "autovalutazione": 3891,
    "moduli": [
     {
@@ -5050,7 +5050,7 @@
      "tipo": "capitolo",
      "livello": "applica",
      "minuti": 60,
-     "parole": 1907,
+     "parole": 1967,
      "autovalutazione": 177,
      "esercizi": 3,
      "sezioni": [
@@ -5088,7 +5088,7 @@
      "tipo": "capitolo",
      "livello": "approfondisci",
      "minuti": 65,
-     "parole": 1706,
+     "parole": 1772,
      "autovalutazione": 121,
      "esercizi": 3,
      "sezioni": [
@@ -5508,7 +5508,7 @@
      "tipo": "glossario",
      "livello": "base",
      "minuti": 30,
-     "parole": 823,
+     "parole": 900,
      "autovalutazione": 132,
      "esercizi": 3,
      "sezioni": [
@@ -5700,7 +5700,7 @@
      "I moduli partono dalla scoperta dei camini e dalla distinzione fra fumarole nere e camini alcalini, passano alla serpentinizzazione, alla chemiosintesi e al calcolo dell'energia della metanogenesi fuori dalle condizioni standard. La seconda metà riguarda le ipotesi sull'origine del metabolismo: il mondo a ferro e zolfo, i gradienti naturali di protoni, la via dell'acetil-CoA e l'ultimo antenato comune. In chiusura, quattordici problemi distribuiti su tre livelli."
     ]
    },
-   "parole": 22024,
+   "parole": 22424,
    "autovalutazione": 3823,
    "moduli": [
     {
@@ -5710,7 +5710,7 @@
      "tipo": "capitolo",
      "livello": "base",
      "minuti": 55,
-     "parole": 1613,
+     "parole": 1722,
      "autovalutazione": 173,
      "esercizi": 3,
      "sezioni": [
@@ -5746,7 +5746,7 @@
      "tipo": "capitolo",
      "livello": "applica",
      "minuti": 60,
-     "parole": 1511,
+     "parole": 1618,
      "autovalutazione": 141,
      "esercizi": 3,
      "sezioni": [
@@ -5783,7 +5783,7 @@
      "tipo": "capitolo",
      "livello": "approfondisci",
      "minuti": 65,
-     "parole": 1743,
+     "parole": 1877,
      "autovalutazione": 198,
      "esercizi": 3,
      "sezioni": [
@@ -6309,7 +6309,7 @@
      "tipo": "sintesi",
      "livello": "base",
      "minuti": 30,
-     "parole": 917,
+     "parole": 967,
      "autovalutazione": 173,
      "esercizi": 3,
      "sezioni": [
@@ -6389,7 +6389,7 @@
      "I moduli partono dalla struttura dell'RNA e dai suoi due mestieri, passano ai ribozimi naturali, al ribosoma e ai fossili molecolari, poi alla copiatura su stampo e ai modelli di crescita. La seconda metà riguarda l'evoluzione in provetta, i ribozimi polimerasi, la soglia d'errore e i problemi aperti, dall'origine dei nucleotidi al passaggio alle proteine e al DNA. In fondo, quattordici problemi su tre livelli."
     ]
    },
-   "parole": 22061,
+   "parole": 22340,
    "autovalutazione": 3357,
    "moduli": [
     {
@@ -6399,7 +6399,7 @@
      "tipo": "capitolo",
      "livello": "base",
      "minuti": 55,
-     "parole": 1787,
+     "parole": 1845,
      "autovalutazione": 190,
      "esercizi": 3,
      "sezioni": [
@@ -6437,7 +6437,7 @@
      "tipo": "capitolo",
      "livello": "applica",
      "minuti": 60,
-     "parole": 1789,
+     "parole": 1882,
      "autovalutazione": 125,
      "esercizi": 3,
      "sezioni": [
@@ -6471,7 +6471,7 @@
      "tipo": "capitolo",
      "livello": "approfondisci",
      "minuti": 65,
-     "parole": 1697,
+     "parole": 1783,
      "autovalutazione": 136,
      "esercizi": 3,
      "sezioni": [
@@ -6599,7 +6599,7 @@
      "tipo": "errore",
      "livello": "applica",
      "minuti": 40,
-     "parole": 1206,
+     "parole": 1248,
      "autovalutazione": 151,
      "esercizi": 3,
      "sezioni": [
@@ -7050,7 +7050,7 @@
      "La risposta sta nel codice genetico. Un organismo imparentato con la vita terrestre usa la stessa tabella di triplette, le stesse venti unità proteiche, la stessa chiralità. Un organismo nato altrove, quasi certamente, no. Marguerite Dulac ha scritto nel registro delle lettere, il quaderno in cui il laboratorio annota le decisioni di metodo, che il codice genetico è l'unico strumento di datazione disponibile a una colonia che è essa stessa la principale fonte di contaminazione del pianeta."
     ]
    },
-   "parole": 22082,
+   "parole": 22284,
    "autovalutazione": 3273,
    "moduli": [
     {
@@ -7060,7 +7060,7 @@
      "tipo": "capitolo",
      "livello": "base",
      "minuti": 50,
-     "parole": 1529,
+     "parole": 1613,
      "autovalutazione": 163,
      "esercizi": 3,
      "sezioni": [
@@ -7099,7 +7099,7 @@
      "tipo": "capitolo",
      "livello": "applica",
      "minuti": 55,
-     "parole": 1608,
+     "parole": 1698,
      "autovalutazione": 115,
      "esercizi": 3,
      "sezioni": [
@@ -7135,7 +7135,7 @@
      "tipo": "capitolo",
      "livello": "approfondisci",
      "minuti": 55,
-     "parole": 1534,
+     "parole": 1562,
      "autovalutazione": 124,
      "esercizi": 3,
      "sezioni": [
@@ -7726,7 +7726,7 @@
      "Ivana Prelec ha scritto nel quaderno delle sostituzioni, il registro in cui il programma annota le decisioni di metodo, che un pianeta senza aria è il peggior posto in cui vivere e il migliore in cui misurare quanto costa copiare un genoma."
     ]
    },
-   "parole": 22055,
+   "parole": 22369,
    "autovalutazione": 3287,
    "moduli": [
     {
@@ -7736,7 +7736,7 @@
      "tipo": "capitolo",
      "livello": "base",
      "minuti": 50,
-     "parole": 1621,
+     "parole": 1706,
      "autovalutazione": 140,
      "esercizi": 3,
      "sezioni": [
@@ -7781,7 +7781,7 @@
      "tipo": "capitolo",
      "livello": "applica",
      "minuti": 55,
-     "parole": 1529,
+     "parole": 1560,
      "autovalutazione": 125,
      "esercizi": 3,
      "sezioni": [
@@ -7813,7 +7813,7 @@
      "tipo": "capitolo",
      "livello": "approfondisci",
      "minuti": 55,
-     "parole": 1541,
+     "parole": 1638,
      "autovalutazione": 91,
      "esercizi": 3,
      "sezioni": [
@@ -7941,7 +7941,7 @@
      "tipo": "errore",
      "livello": "applica",
      "minuti": 40,
-     "parole": 950,
+     "parole": 1001,
      "autovalutazione": 187,
      "esercizi": 3,
      "sezioni": [
@@ -8227,7 +8227,7 @@
      "tipo": "glossario",
      "livello": "base",
      "minuti": 30,
-     "parole": 1169,
+     "parole": 1219,
      "autovalutazione": 130,
      "esercizi": 3,
      "sezioni": [
@@ -8407,7 +8407,7 @@
      "Il programma di selezione è cominciato alla seconda stagione e ha prodotto sette generazioni di piselli, orzo e cavoli, scelti perché hanno generazioni brevi e caratteri facili da contare. Teodora Branković ha scritto nel registro delle generazioni, il quaderno in cui la colonia annota gli incroci e le rese, che una colonia che seleziona le proprie piante ripete in sette anni la storia che l'agricoltura terrestre ha percorso in diecimila, con il vantaggio di sapere che cosa sta facendo e lo svantaggio di non poter sbagliare raccolto."
     ]
    },
-   "parole": 22081,
+   "parole": 22221,
    "autovalutazione": 3339,
    "moduli": [
     {
@@ -8417,7 +8417,7 @@
      "tipo": "capitolo",
      "livello": "base",
      "minuti": 50,
-     "parole": 1529,
+     "parole": 1586,
      "autovalutazione": 155,
      "esercizi": 3,
      "sezioni": [
@@ -8495,7 +8495,7 @@
      "tipo": "capitolo",
      "livello": "approfondisci",
      "minuti": 55,
-     "parole": 1579,
+     "parole": 1604,
      "autovalutazione": 121,
      "esercizi": 3,
      "sezioni": [
@@ -8919,7 +8919,7 @@
      "tipo": "glossario",
      "livello": "base",
      "minuti": 30,
-     "parole": 1048,
+     "parole": 1077,
      "autovalutazione": 170,
      "esercizi": 3,
      "sezioni": [
@@ -9027,7 +9027,7 @@
      "tipo": "sintesi",
      "livello": "applica",
      "minuti": 35,
-     "parole": 926,
+     "parole": 955,
      "autovalutazione": 135,
      "esercizi": 3,
      "sezioni": [
@@ -9108,7 +9108,7 @@
      "Tutte le colture della colonia discendono da un campione di fondazione di quarantadue ceppi microbici e nove varietà vegetali, portati in un singolo contenitore refrigerato. Nessun rifornimento è arrivato in sei anni locali, e il materiale si è riprodotto in volumi piccoli e isolati. Zofia Krawiec ha scritto nel registro delle linee, il quaderno in cui il programma annota la composizione di ogni coltura, che una colonia fondata da poche decine di ceppi è un esperimento di deriva che nessuno ha progettato e che tutti abitano."
     ]
    },
-   "parole": 22070,
+   "parole": 22244,
    "autovalutazione": 3362,
    "moduli": [
     {
@@ -9118,7 +9118,7 @@
      "tipo": "capitolo",
      "livello": "base",
      "minuti": 50,
-     "parole": 1593,
+     "parole": 1628,
      "autovalutazione": 166,
      "esercizi": 3,
      "sezioni": [
@@ -9153,7 +9153,7 @@
      "tipo": "capitolo",
      "livello": "applica",
      "minuti": 55,
-     "parole": 1704,
+     "parole": 1767,
      "autovalutazione": 109,
      "esercizi": 3,
      "sezioni": [
@@ -9190,7 +9190,7 @@
      "tipo": "capitolo",
      "livello": "approfondisci",
      "minuti": 55,
-     "parole": 1838,
+     "parole": 1870,
      "autovalutazione": 146,
      "esercizi": 3,
      "sezioni": [
@@ -9621,7 +9621,7 @@
      "tipo": "glossario",
      "livello": "base",
      "minuti": 30,
-     "parole": 1164,
+     "parole": 1208,
      "autovalutazione": 154,
      "esercizi": 3,
      "sezioni": [
@@ -9809,7 +9809,7 @@
      "Statio Marne sorge a due chilometri dal fronte delle terrazze. Il programma che vi lavora costruisce alberi filogenetici dalle sequenze dei tappeti, e la domanda che si pone a ogni campione è sempre la stessa: se quelle sequenze si collochino dentro l'albero che la colonia ha portato con sé oppure fuori di esso. Branka Pavlović ha scritto nel registro dei rami, il quaderno in cui il programma annota gli allineamenti e gli alberi, che un albero è un'ipotesi sulla storia e che la parte difficile del mestiere consiste nel misurare quanto sia solida."
     ]
    },
-   "parole": 22558,
+   "parole": 22863,
    "autovalutazione": 3796,
    "moduli": [
     {
@@ -9819,7 +9819,7 @@
      "tipo": "capitolo",
      "livello": "base",
      "minuti": 50,
-     "parole": 1501,
+     "parole": 1547,
      "autovalutazione": 150,
      "esercizi": 3,
      "sezioni": [
@@ -9853,7 +9853,7 @@
      "tipo": "capitolo",
      "livello": "applica",
      "minuti": 55,
-     "parole": 1514,
+     "parole": 1563,
      "autovalutazione": 164,
      "esercizi": 3,
      "sezioni": [
@@ -9890,7 +9890,7 @@
      "tipo": "capitolo",
      "livello": "approfondisci",
      "minuti": 60,
-     "parole": 1550,
+     "parole": 1659,
      "autovalutazione": 197,
      "esercizi": 3,
      "sezioni": [
@@ -10323,7 +10323,7 @@
      "tipo": "glossario",
      "livello": "base",
      "minuti": 30,
-     "parole": 953,
+     "parole": 999,
      "autovalutazione": 136,
      "esercizi": 3,
      "sezioni": [
@@ -10432,7 +10432,7 @@
      "tipo": "sintesi",
      "livello": "base",
      "minuti": 40,
-     "parole": 1093,
+     "parole": 1148,
      "autovalutazione": 154,
      "esercizi": 3,
      "sezioni": [
@@ -10527,7 +10527,7 @@
      "Statio Ripa sorge sulla sponda del fiume caldo che raccoglie le sorgenti della pianura centrale. Lungo quelle sorgenti crescono strutture laminate alte fino a mezzo metro, somiglianti alle stromatoliti terrestri, e il programma che lavora a Statio Ripa ha due compiti collegati: datare le rocce del pianeta e stabilire se quelle strutture siano prodotte da organismi oppure dalla sola chimica del carbonato. Nomsa Mbeki ha scritto in apertura del quaderno delle età, il registro in cui il programma annota misure e datazioni, che una data senza il contesto della roccia da cui proviene è un numero invece di un'età."
     ]
    },
-   "parole": 22151,
+   "parole": 22370,
    "autovalutazione": 3356,
    "moduli": [
     {
@@ -10537,7 +10537,7 @@
      "tipo": "capitolo",
      "livello": "base",
      "minuti": 50,
-     "parole": 1525,
+     "parole": 1613,
      "autovalutazione": 149,
      "esercizi": 3,
      "sezioni": [
@@ -10573,7 +10573,7 @@
      "tipo": "capitolo",
      "livello": "applica",
      "minuti": 55,
-     "parole": 1510,
+     "parole": 1553,
      "autovalutazione": 116,
      "esercizi": 3,
      "sezioni": [
@@ -10814,7 +10814,7 @@
      "tipo": "dimostrazione",
      "livello": "approfondisci",
      "minuti": 55,
-     "parole": 1066,
+     "parole": 1108,
      "autovalutazione": 117,
      "esercizi": 3,
      "sezioni": [
@@ -11166,7 +11166,7 @@
      "tipo": "sintesi",
      "livello": "base",
      "minuti": 40,
-     "parole": 1139,
+     "parole": 1185,
      "autovalutazione": 155,
      "esercizi": 3,
      "sezioni": [
@@ -11266,7 +11266,7 @@
      "Appulsus Vaverlo occupa un complesso sigillato di nove moduli collegati, con quattro fotobioreattori che producono l'ossigeno dell'intero insediamento. Il programma che vi lavora studia il ciclo dell'ossigeno in due luoghi complementari: dentro i reattori, dove ogni flusso è misurabile, e sulla regolite, dove nessun flusso esiste. Ingeborg Ljungberg ha scritto in apertura del registro del ciclo, il quaderno in cui si annotano i bilanci dei reattori, che questo è l'unico posto in cui si possa pesare un serbatoio di ossigeno invece di dedurlo."
     ]
    },
-   "parole": 22011,
+   "parole": 22091,
    "autovalutazione": 3464,
    "moduli": [
     {
@@ -11347,7 +11347,7 @@
      "tipo": "capitolo",
      "livello": "approfondisci",
      "minuti": 60,
-     "parole": 1500,
+     "parole": 1580,
      "autovalutazione": 149,
      "esercizi": 3,
      "sezioni": [
@@ -11996,7 +11996,7 @@
      "Colonia Vara sorge al margine della coltre glaciale settentrionale. Il programma che vi lavora misura i limiti degli organismi portati dalla colonia contro le tre condizioni del posto, freddo, siccità e ultravioletto, e cerca nelle salamoie del ghiaccio le nicchie in cui qualcosa potrebbe vivere. Halldora Rizzuto ha scritto in apertura del quaderno dei limiti, il registro in cui si annotano le prove di tolleranza, che il confine fra crescere e sopravvivere è il primo dato da stabilire e quello che viene dimenticato più spesso."
     ]
    },
-   "parole": 22056,
+   "parole": 22126,
    "autovalutazione": 3703,
    "moduli": [
     {
@@ -12006,7 +12006,7 @@
      "tipo": "capitolo",
      "livello": "base",
      "minuti": 50,
-     "parole": 1629,
+     "parole": 1665,
      "autovalutazione": 152,
      "esercizi": 3,
      "sezioni": [
@@ -12047,7 +12047,7 @@
      "tipo": "capitolo",
      "livello": "applica",
      "minuti": 55,
-     "parole": 1636,
+     "parole": 1670,
      "autovalutazione": 179,
      "esercizi": 3,
      "sezioni": [
@@ -12729,7 +12729,7 @@
      "Nova Nelo sorge a dodici chilometri dal campo di camini settentrionale, in posizione sopravvento rispetto ai vapori. Il programma che vi lavora ha due compiti: misurare la resa energetica dei metabolismi che il trattamento dei reflui impiega, e calcolare quanta energia i fluidi dei camini renderebbero disponibile a un chemiolitotrofo. Serafina Steinmann ha scritto in apertura del registro delle rese, il quaderno in cui si annotano i bilanci energetici, che un valore calcolato in condizioni standard dice poco di un ambiente reale e che la correzione per le concentrazioni effettive è il mestiere."
     ]
    },
-   "parole": 22037,
+   "parole": 22255,
    "autovalutazione": 3785,
    "moduli": [
     {
@@ -12739,7 +12739,7 @@
      "tipo": "capitolo",
      "livello": "base",
      "minuti": 50,
-     "parole": 1632,
+     "parole": 1717,
      "autovalutazione": 170,
      "esercizi": 3,
      "sezioni": [
@@ -12776,7 +12776,7 @@
      "tipo": "capitolo",
      "livello": "applica",
      "minuti": 55,
-     "parole": 1641,
+     "parole": 1683,
      "autovalutazione": 168,
      "esercizi": 3,
      "sezioni": [
@@ -12814,7 +12814,7 @@
      "tipo": "capitolo",
      "livello": "approfondisci",
      "minuti": 60,
-     "parole": 1730,
+     "parole": 1821,
      "autovalutazione": 184,
      "esercizi": 3,
      "sezioni": [
@@ -13459,7 +13459,7 @@
      "Vicus Vermarlo occupa un complesso di serre pressurizzate sul versante ombreggiato del rilievo centrale, dove la copertura nuvolosa e l'orientamento riducono il carico luminoso. Il programma che vi lavora misura come le colture rispondano a uno spettro ricco di blu e a un'irradianza che in giornata limpida eccede di sette volte quella terrestre, e calcola che cosa la fotosintesi renda sotto stelle diverse. Ragnhild Lindblad ha scritto in apertura del quaderno della luce, il registro in cui si annotano le curve di risposta, che le piante portate dalla colonia sono adattate a una stella che qui non c'è, e che tutto il lavoro consiste nel misurare quanto questo conti."
     ]
    },
-   "parole": 22396,
+   "parole": 22648,
    "autovalutazione": 3991,
    "moduli": [
     {
@@ -13469,7 +13469,7 @@
      "tipo": "capitolo",
      "livello": "base",
      "minuti": 50,
-     "parole": 1641,
+     "parole": 1696,
      "autovalutazione": 150,
      "esercizi": 3,
      "sezioni": [
@@ -13506,7 +13506,7 @@
      "tipo": "capitolo",
      "livello": "applica",
      "minuti": 55,
-     "parole": 1653,
+     "parole": 1756,
      "autovalutazione": 168,
      "esercizi": 3,
      "sezioni": [
@@ -13544,7 +13544,7 @@
      "tipo": "capitolo",
      "livello": "approfondisci",
      "minuti": 60,
-     "parole": 1642,
+     "parole": 1736,
      "autovalutazione": 186,
      "esercizi": 3,
      "sezioni": [
@@ -14159,7 +14159,7 @@
      "Aslaug Thorsen ha aperto il registro delle colture, il quaderno in cui si annotano conteggi e curve, con una nota che il programma ripete a ogni nuovo arrivato: una curva di crescita descrive insieme la popolazione e il metodo con cui è stata contata, e separare le due cose è il primo compito di chi la legge."
     ]
    },
-   "parole": 23130,
+   "parole": 23351,
    "autovalutazione": 4122,
    "moduli": [
     {
@@ -14169,7 +14169,7 @@
      "tipo": "capitolo",
      "livello": "base",
      "minuti": 60,
-     "parole": 1848,
+     "parole": 1887,
      "autovalutazione": 159,
      "esercizi": 3,
      "sezioni": [
@@ -14207,7 +14207,7 @@
      "tipo": "capitolo",
      "livello": "applica",
      "minuti": 60,
-     "parole": 1706,
+     "parole": 1746,
      "autovalutazione": 195,
      "esercizi": 3,
      "sezioni": [
@@ -14248,7 +14248,7 @@
      "tipo": "capitolo",
      "livello": "approfondisci",
      "minuti": 60,
-     "parole": 1694,
+     "parole": 1765,
      "autovalutazione": 189,
      "esercizi": 3,
      "sezioni": [
@@ -14450,7 +14450,7 @@
      "tipo": "dimostrazione",
      "livello": "approfondisci",
      "minuti": 50,
-     "parole": 1009,
+     "parole": 1046,
      "autovalutazione": 156,
      "esercizi": 3,
      "sezioni": [
@@ -14676,7 +14676,7 @@
      "tipo": "glossario",
      "livello": "base",
      "minuti": 35,
-     "parole": 1147,
+     "parole": 1181,
      "autovalutazione": 216,
      "esercizi": 3,
      "sezioni": [
@@ -14865,7 +14865,7 @@
      "Il pianeta si trova dentro il bordo interno di quella zona, più vicino alla stella del limite di Venere recente, quindi nessuna atmosfera gli consentirebbe oceani stabili alla superficie. Hildegard Thalberg ha aperto il quaderno della zona, il registro in cui si annotano flussi e limiti, con una nota che il programma ripete: un pianeta dentro il bordo interno è il luogo migliore per misurare dove quel bordo passi, perché lo si vede dalla parte sbagliata."
     ]
    },
-   "parole": 24412,
+   "parole": 24605,
    "autovalutazione": 4350,
    "moduli": [
     {
@@ -14875,7 +14875,7 @@
      "tipo": "capitolo",
      "livello": "base",
      "minuti": 60,
-     "parole": 1693,
+     "parole": 1739,
      "autovalutazione": 148,
      "esercizi": 3,
      "sezioni": [
@@ -14954,7 +14954,7 @@
      "tipo": "capitolo",
      "livello": "approfondisci",
      "minuti": 60,
-     "parole": 1967,
+     "parole": 2070,
      "autovalutazione": 232,
      "esercizi": 3,
      "sezioni": [
@@ -15194,7 +15194,7 @@
      "tipo": "caso",
      "livello": "base",
      "minuti": 45,
-     "parole": 1237,
+     "parole": 1281,
      "autovalutazione": 216,
      "esercizi": 3,
      "sezioni": [
@@ -15587,7 +15587,7 @@
      "Eilif Brattvåg ha aperto il quaderno del clima, il registro in cui si annotano profondità ottiche e profili, con una nota che il programma ripete: un pianeta ha più di una temperatura possibile a parità di flusso, e quella che osserviamo dipende da dove è arrivato invece che da dove si trova."
     ]
    },
-   "parole": 25034,
+   "parole": 25211,
    "autovalutazione": 4459,
    "moduli": [
     {
@@ -15597,7 +15597,7 @@
      "tipo": "capitolo",
      "livello": "base",
      "minuti": 60,
-     "parole": 1794,
+     "parole": 1834,
      "autovalutazione": 189,
      "esercizi": 3,
      "sezioni": [
@@ -15635,7 +15635,7 @@
      "tipo": "capitolo",
      "livello": "applica",
      "minuti": 60,
-     "parole": 2085,
+     "parole": 2181,
      "autovalutazione": 186,
      "esercizi": 3,
      "sezioni": [
@@ -15677,7 +15677,7 @@
      "tipo": "capitolo",
      "livello": "approfondisci",
      "minuti": 60,
-     "parole": 1897,
+     "parole": 1938,
      "autovalutazione": 224,
      "esercizi": 3,
      "sezioni": [
@@ -16303,7 +16303,7 @@
      "Dagmar Hirschfeld ha aperto il registro delle nane, il quaderno in cui si annotano luminosità, periodi e brillamenti, con una nota che il programma ripete: le nane rosse sono le stelle più numerose, i loro pianeti i più facili da osservare e i più difficili da dichiarare abitabili, e le tre cose hanno la stessa causa."
     ]
    },
-   "parole": 24489,
+   "parole": 24616,
    "autovalutazione": 4388,
    "moduli": [
     {
@@ -16313,7 +16313,7 @@
      "tipo": "capitolo",
      "livello": "base",
      "minuti": 60,
-     "parole": 1915,
+     "parole": 1956,
      "autovalutazione": 178,
      "esercizi": 3,
      "sezioni": [
@@ -16355,7 +16355,7 @@
      "tipo": "capitolo",
      "livello": "applica",
      "minuti": 60,
-     "parole": 1646,
+     "parole": 1696,
      "autovalutazione": 198,
      "esercizi": 3,
      "sezioni": [
@@ -16463,7 +16463,7 @@
      "tipo": "dati",
      "livello": "applica",
      "minuti": 45,
-     "parole": 1335,
+     "parole": 1371,
      "autovalutazione": 199,
      "esercizi": 3,
      "sezioni": [
@@ -17028,7 +17028,7 @@
      "Ingeborg Sandvik ha aperto il quaderno dell'albedo, il registro in cui si annotano riflettanze, coperture e temperature, con una nota che il programma ripete: una retroazione negativa produce stabilità senza che nessuno la persegua, e confondere le due cose è l'errore più costoso di questo campo."
     ]
    },
-   "parole": 24661,
+   "parole": 24689,
    "autovalutazione": 4417,
    "moduli": [
     {
@@ -17073,7 +17073,7 @@
      "tipo": "capitolo",
      "livello": "applica",
      "minuti": 90,
-     "parole": 1675,
+     "parole": 1703,
      "autovalutazione": 143,
      "esercizi": 3,
      "sezioni": [
@@ -17712,7 +17712,7 @@
      "I moduli partono dalla fisica dell'acqua e dal diagramma di fase, passano alle rocce e ai minerali che l'acqua lascia, ai criteri dell'abitabilità e ai metodi per datare una superficie. Seguono la perdita dell'atmosfera, i limiti del concetto di zona abitabile, la storia delle idee su Marte e i problemi pratici della colonia, dall'approvvigionamento d'acqua alla protezione dei fossili. Tredici problemi su tre livelli, in fondo al percorso, permettono di verificare che cosa si è capito."
     ]
    },
-   "parole": 22492,
+   "parole": 22687,
    "autovalutazione": 3640,
    "moduli": [
     {
@@ -17722,7 +17722,7 @@
      "tipo": "capitolo",
      "livello": "base",
      "minuti": 40,
-     "parole": 2008,
+     "parole": 2059,
      "autovalutazione": 217,
      "esercizi": 3,
      "sezioni": [
@@ -17756,7 +17756,7 @@
      "tipo": "capitolo",
      "livello": "applica",
      "minuti": 45,
-     "parole": 1772,
+     "parole": 1865,
      "autovalutazione": 199,
      "esercizi": 3,
      "sezioni": [
@@ -17826,7 +17826,7 @@
      "tipo": "esempio",
      "livello": "applica",
      "minuti": 35,
-     "parole": 1110,
+     "parole": 1161,
      "autovalutazione": 209,
      "esercizi": 3,
      "sezioni": [
@@ -18319,7 +18319,7 @@
      "Gunnhild Storhaug ha aperto il registro delle tracce, il quaderno in cui si annotano segnali, controlli e spiegazioni alternative, con una nota che il programma ripete: la forza di una conclusione dipende dall'indizio più debole che la sostiene."
     ]
    },
-   "parole": 27163,
+   "parole": 27418,
    "autovalutazione": 4834,
    "moduli": [
     {
@@ -18366,7 +18366,7 @@
      "tipo": "capitolo",
      "livello": "applica",
      "minuti": 90,
-     "parole": 1728,
+     "parole": 1763,
      "autovalutazione": 234,
      "esercizi": 3,
      "sezioni": [
@@ -18404,7 +18404,7 @@
      "tipo": "capitolo",
      "livello": "approfondisci",
      "minuti": 90,
-     "parole": 1863,
+     "parole": 1925,
      "autovalutazione": 201,
      "esercizi": 3,
      "sezioni": [
@@ -18474,7 +18474,7 @@
      "tipo": "dati",
      "livello": "applica",
      "minuti": 60,
-     "parole": 1441,
+     "parole": 1544,
      "autovalutazione": 144,
      "esercizi": 3,
      "sezioni": [
@@ -18739,7 +18739,7 @@
      "tipo": "scoperta",
      "livello": "approfondisci",
      "minuti": 55,
-     "parole": 1344,
+     "parole": 1399,
      "autovalutazione": 226,
      "esercizi": 3,
      "sezioni": [
@@ -19021,7 +19021,7 @@
      "Åshild Bergflaug ha aperto il registro del ghiaccio, il quaderno in cui si annotano spessori, temperature e salinità, con una nota che il programma ripete: lo spessore della crosta non è una proprietà del pianeta, è il risultato di un bilancio fra il calore che arriva dal basso e quello che se ne va verso l'alto."
     ]
    },
-   "parole": 26836,
+   "parole": 27151,
    "autovalutazione": 4817,
    "moduli": [
     {
@@ -19031,7 +19031,7 @@
      "tipo": "capitolo",
      "livello": "base",
      "minuti": 90,
-     "parole": 1689,
+     "parole": 1717,
      "autovalutazione": 225,
      "esercizi": 3,
      "sezioni": [
@@ -19067,7 +19067,7 @@
      "tipo": "capitolo",
      "livello": "applica",
      "minuti": 90,
-     "parole": 1760,
+     "parole": 1869,
      "autovalutazione": 240,
      "esercizi": 3,
      "sezioni": [
@@ -19104,7 +19104,7 @@
      "tipo": "capitolo",
      "livello": "approfondisci",
      "minuti": 90,
-     "parole": 1802,
+     "parole": 1917,
      "autovalutazione": 211,
      "esercizi": 3,
      "sezioni": [
@@ -19311,7 +19311,7 @@
      "tipo": "dimostrazione",
      "livello": "approfondisci",
      "minuti": 55,
-     "parole": 1238,
+     "parole": 1301,
      "autovalutazione": 172,
      "esercizi": 3,
      "sezioni": [
@@ -19726,7 +19726,7 @@
      "Sigbjørn Haugland ha aperto il quaderno delle sorgenti, il registro in cui si annotano portate, temperature e analisi, con una nota che il programma ripete: un campione raccolto in volo porta con sé la propria storia di frammentazione, e il modo migliore per leggerlo è conoscere un sistema simile che si possa toccare."
     ]
    },
-   "parole": 26261,
+   "parole": 26400,
    "autovalutazione": 4669,
    "moduli": [
     {
@@ -19736,7 +19736,7 @@
      "tipo": "capitolo",
      "livello": "base",
      "minuti": 90,
-     "parole": 1889,
+     "parole": 1988,
      "autovalutazione": 187,
      "esercizi": 3,
      "sezioni": [
@@ -19809,7 +19809,7 @@
      "tipo": "capitolo",
      "livello": "approfondisci",
      "minuti": 90,
-     "parole": 1919,
+     "parole": 1959,
      "autovalutazione": 227,
      "esercizi": 3,
      "sezioni": [
@@ -20384,7 +20384,7 @@
      "Il confronto con Titano procede per differenze oltre che per somiglianze. Qui l'atmosfera è sottile e schiacciata, lì densa e alta; qui il solvente non acquoso è un bitume a temperatura mite, lì è metano a novantaquattro kelvin; qui il volo richiede quasi il doppio della potenza terrestre, lì ne richiede quaranta volte meno. Il registro delle pozze riporta ogni misura locale accanto al valore corrispondente di Titano, affinché la distanza fra i due sistemi resti visibile."
     ]
    },
-   "parole": 25963,
+   "parole": 26081,
    "autovalutazione": 4596,
    "moduli": [
     {
@@ -20394,7 +20394,7 @@
      "tipo": "capitolo",
      "livello": "base",
      "minuti": 65,
-     "parole": 1527,
+     "parole": 1572,
      "autovalutazione": 248,
      "esercizi": 3,
      "sezioni": [
@@ -20459,7 +20459,7 @@
      "tipo": "capitolo",
      "livello": "approfondisci",
      "minuti": 70,
-     "parole": 1704,
+     "parole": 1777,
      "autovalutazione": 250,
      "esercizi": 3,
      "sezioni": [
@@ -21032,7 +21032,7 @@
      "B-31 stesso serve da caso di studio. Visto da lontano produrrebbe un transito profondo 2 641 parti per milione, trentuno volte quello della Terra davanti al Sole, con una durata di cinquantaquattro minuti e una probabilità di allineamento del 4,5 per cento. La velocità radiale della stella oscillerebbe con semiampiezza di 2,07 metri al secondo, ventitré volte il valore che la Terra impone al Sole. Il programma usa questi numeri in ogni modulo, perché mostrano con un esempio concreto perché i mondi attorno alle nane rosse siano i più facili da trovare."
     ]
    },
-   "parole": 26367,
+   "parole": 26604,
    "autovalutazione": 4692,
    "moduli": [
     {
@@ -21075,7 +21075,7 @@
      "tipo": "capitolo",
      "livello": "applica",
      "minuti": 70,
-     "parole": 1700,
+     "parole": 1753,
      "autovalutazione": 230,
      "esercizi": 3,
      "sezioni": [
@@ -21108,7 +21108,7 @@
      "tipo": "capitolo",
      "livello": "approfondisci",
      "minuti": 70,
-     "parole": 1614,
+     "parole": 1712,
      "autovalutazione": 221,
      "esercizi": 3,
      "sezioni": [
@@ -21299,7 +21299,7 @@
      "tipo": "dimostrazione",
      "livello": "approfondisci",
      "minuti": 55,
-     "parole": 1210,
+     "parole": 1254,
      "autovalutazione": 212,
      "esercizi": 3,
      "sezioni": [
@@ -21393,7 +21393,7 @@
      "tipo": "stima",
      "livello": "applica",
      "minuti": 55,
-     "parole": 1227,
+     "parole": 1269,
      "autovalutazione": 225,
      "esercizi": 3,
      "sezioni": [
@@ -21692,7 +21692,7 @@
      "Il confronto con i bersagli reali procede per ordini di grandezza. Un gioviano caldo con atmosfera di idrogeno produce segnali di centinaia di parti per milione; B-32 ne produrrebbe qualche unità; la Terra davanti al Sole 0,22. La differenza dipende quasi tutta da due grandezze, la massa molare media e il raggio della stella, e il registro delle occultazioni le riporta accanto a ogni misura."
     ]
    },
-   "parole": 27378,
+   "parole": 27803,
    "autovalutazione": 4899,
    "moduli": [
     {
@@ -21702,7 +21702,7 @@
      "tipo": "capitolo",
      "livello": "base",
      "minuti": 65,
-     "parole": 1887,
+     "parole": 2029,
      "autovalutazione": 243,
      "esercizi": 3,
      "sezioni": [
@@ -21737,7 +21737,7 @@
      "tipo": "capitolo",
      "livello": "applica",
      "minuti": 70,
-     "parole": 1795,
+     "parole": 1868,
      "autovalutazione": 236,
      "esercizi": 3,
      "sezioni": [
@@ -21771,7 +21771,7 @@
      "tipo": "capitolo",
      "livello": "approfondisci",
      "minuti": 70,
-     "parole": 1843,
+     "parole": 1998,
      "autovalutazione": 211,
      "esercizi": 3,
      "sezioni": [
@@ -22028,7 +22028,7 @@
      "tipo": "strumento",
      "livello": "applica",
      "minuti": 55,
-     "parole": 1254,
+     "parole": 1309,
      "autovalutazione": 217,
      "esercizi": 3,
      "sezioni": [
@@ -22360,7 +22360,7 @@
      "Le grandezze della quarta questione sono fissate dalla geometria del sistema. B-33 visto da fuori produrrebbe un transito profondo 2 608 parti per milione, di novantotto minuti, con una probabilità di allineamento dell'1,36 per cento, e il segnale di un'altezza di scala varrebbe 4,0 parti per milione. Le bande del metano a 3,3 e 7,7 micrometri e quelle dell'anidride carbonica a 4,3 e 15 sarebbero in linea di principio raggiungibili sommando molti transiti; la banda dell'ozono a 9,6 micrometri mancherebbe, perché l'ozono manca."
     ]
    },
-   "parole": 26490,
+   "parole": 26876,
    "autovalutazione": 4696,
    "moduli": [
     {
@@ -22408,7 +22408,7 @@
      "tipo": "capitolo",
      "livello": "applica",
      "minuti": 70,
-     "parole": 1795,
+     "parole": 1925,
      "autovalutazione": 217,
      "esercizi": 3,
      "sezioni": [
@@ -22440,7 +22440,7 @@
      "tipo": "capitolo",
      "livello": "approfondisci",
      "minuti": 70,
-     "parole": 1574,
+     "parole": 1675,
      "autovalutazione": 234,
      "esercizi": 3,
      "sezioni": [
@@ -22694,7 +22694,7 @@
      "tipo": "strumento",
      "livello": "applica",
      "minuti": 55,
-     "parole": 1509,
+     "parole": 1562,
      "autovalutazione": 220,
      "esercizi": 3,
      "sezioni": [
@@ -22757,7 +22757,7 @@
      "tipo": "scoperta",
      "livello": "approfondisci",
      "minuti": 55,
-     "parole": 1503,
+     "parole": 1565,
      "autovalutazione": 239,
      "esercizi": 3,
      "sezioni": [
@@ -22788,7 +22788,7 @@
      "tipo": "ponte",
      "livello": "approfondisci",
      "minuti": 55,
-     "parole": 1159,
+     "parole": 1199,
      "autovalutazione": 221,
      "esercizi": 3,
      "sezioni": [
@@ -23026,7 +23026,7 @@
      "L'ultima questione dà al programma il suo carattere particolare. Altrove la protezione planetaria riguarda sonde che partono da un pianeta abitato verso mondi forse sterili; qui riguarda una colonia su un mondo sterile che potrebbe contaminare un mondo abitato da una biosfera diversa. Il registro della collezione annota che la direzione invertita cambia le priorità invece dei principi, e che le categorie stabilite dal Comitato per la ricerca spaziale si applicano senza modifiche sostanziali."
     ]
    },
-   "parole": 28159,
+   "parole": 28445,
    "autovalutazione": 5037,
    "moduli": [
     {
@@ -23036,7 +23036,7 @@
      "tipo": "capitolo",
      "livello": "base",
      "minuti": 65,
-     "parole": 1787,
+     "parole": 1907,
      "autovalutazione": 213,
      "esercizi": 3,
      "sezioni": [
@@ -23074,7 +23074,7 @@
      "tipo": "capitolo",
      "livello": "applica",
      "minuti": 70,
-     "parole": 1699,
+     "parole": 1775,
      "autovalutazione": 249,
      "esercizi": 3,
      "sezioni": [
@@ -23110,7 +23110,7 @@
      "tipo": "capitolo",
      "livello": "approfondisci",
      "minuti": 70,
-     "parole": 1508,
+     "parole": 1553,
      "autovalutazione": 231,
      "esercizi": 3,
      "sezioni": [
@@ -23532,7 +23532,7 @@
      "tipo": "glossario",
      "livello": "base",
      "minuti": 45,
-     "parole": 1510,
+     "parole": 1555,
      "autovalutazione": 201,
      "esercizi": 3,
      "sezioni": [
@@ -23708,7 +23708,7 @@
      "Il ciclo chiude il volume. I cicli precedenti hanno percorso la questione della vita dalla chimica prebiotica fino alle biofirme e alla panspermia, e questo aggiunge l'ultimo anello, cioè i segni dell'attività tecnica. La chiusura ha un carattere particolare, perché a differenza degli altri temi questo non dispone di un solo caso confermato. Tutto quanto il ciclo espone riguarda metodi di ricerca e stime di plausibilità, e il suo risultato più solido consiste nei limiti superiori che decenni di ricerche hanno stabilito."
     ]
    },
-   "parole": 30016,
+   "parole": 30105,
    "autovalutazione": 5384,
    "moduli": [
     {
@@ -23794,7 +23794,7 @@
      "tipo": "capitolo",
      "livello": "approfondisci",
      "minuti": 75,
-     "parole": 2361,
+     "parole": 2450,
      "autovalutazione": 232,
      "esercizi": 3,
      "sezioni": [
@@ -24393,7 +24393,7 @@
      "I moduli partono dalla distinzione fra massa e peso, dagli stati di aggregazione e dalle proprietà della materia, poi studiano la densità di solidi, liquidi e gas, il principio di Archimede e i metodi di misura con le loro incertezze. Altri raccontano la storia della corona di Gerone e dell'areometro, discutono errori e analogie, affrontano casi pratici come la separazione di una sabbia di miniera e la sicurezza di una grotta dove ristagna l'anidride carbonica. Il percorso si chiude con una banca di problemi divisi per livello."
     ]
    },
-   "parole": 22302,
+   "parole": 22441,
    "autovalutazione": 3620,
    "moduli": [
     {
@@ -24403,7 +24403,7 @@
      "tipo": "capitolo",
      "livello": "base",
      "minuti": 45,
-     "parole": 1831,
+     "parole": 1899,
      "autovalutazione": 322,
      "esercizi": 3,
      "sezioni": [
@@ -24502,7 +24502,7 @@
      "tipo": "laboratorio",
      "livello": "applica",
      "minuti": 40,
-     "parole": 1168,
+     "parole": 1208,
      "autovalutazione": 225,
      "esercizi": 2,
      "sezioni": [
@@ -24885,7 +24885,7 @@
      "tipo": "glossario",
      "livello": "base",
      "minuti": 25,
-     "parole": 1144,
+     "parole": 1175,
      "autovalutazione": 76,
      "esercizi": 1,
      "sezioni": [
@@ -25042,7 +25042,7 @@
      "I moduli partono dalle leggi ponderali e dalla teoria atomica di Dalton, seguono la scoperta dell'elettrone e del nucleo, introducono protoni, neutroni, numeri atomici e isotopi, e arrivano alla spettrometria di massa, alla massa atomica media e all'energia che tiene insieme i nuclei. Altri moduli raccontano lo strumento di Aston e la lamina d'oro di Rutherford, discutono errori e analogie, misurano il rapporto fra carica e massa dell'elettrone nel vuoto naturale del pianeta e seguono un sensore di radioattività che scatta davanti a un carico di fertilizzante. Il percorso si chiude con una sintesi e una banca di problemi."
     ]
    },
-   "parole": 22604,
+   "parole": 22790,
    "autovalutazione": 3138,
    "moduli": [
     {
@@ -25052,7 +25052,7 @@
      "tipo": "capitolo",
      "livello": "base",
      "minuti": 45,
-     "parole": 1642,
+     "parole": 1701,
      "autovalutazione": 126,
      "esercizi": 2,
      "sezioni": [
@@ -25089,7 +25089,7 @@
      "tipo": "capitolo",
      "livello": "applica",
      "minuti": 50,
-     "parole": 1550,
+     "parole": 1586,
      "autovalutazione": 115,
      "esercizi": 2,
      "sezioni": [
@@ -25316,7 +25316,7 @@
      "tipo": "dimostrazione",
      "livello": "approfondisci",
      "minuti": 40,
-     "parole": 1081,
+     "parole": 1112,
      "autovalutazione": 118,
      "esercizi": 2,
      "sezioni": [
@@ -25443,7 +25443,7 @@
      "tipo": "scoperta",
      "livello": "base",
      "minuti": 30,
-     "parole": 1130,
+     "parole": 1164,
      "autovalutazione": 159,
      "esercizi": 2,
      "sezioni": [
@@ -25649,7 +25649,7 @@
      "tipo": "sintesi",
      "livello": "base",
      "minuti": 25,
-     "parole": 710,
+     "parole": 736,
      "autovalutazione": 79,
      "esercizi": 1,
      "sezioni": [
@@ -25736,7 +25736,7 @@
      "I moduli partono dall'idea di contare pesando, introducono la costante di Avogadro e la massa molare, e arrivano alle formule chimiche ricavate dalle analisi, agli idrati e ai rapporti molari nelle reazioni, con l'elettrolisi dell'acqua come esempio ricorrente. Altri moduli raccontano Avogadro, Cannizzaro e Perrin, seguono la sfera di silicio con cui oggi si realizza la mole, discutono errori, analogie e limiti, e affrontano casi della colonia come il bilancio del propellente della navetta e un sacco di sale scambiato nelle serre. In chiusura una sintesi riassume formule e collegamenti, e una banca di problemi divisi per livello mette alla prova quanto si è imparato."
     ]
    },
-   "parole": 22267,
+   "parole": 22415,
    "autovalutazione": 2998,
    "moduli": [
     {
@@ -25746,7 +25746,7 @@
      "tipo": "capitolo",
      "livello": "base",
      "minuti": 45,
-     "parole": 1552,
+     "parole": 1638,
      "autovalutazione": 109,
      "esercizi": 2,
      "sezioni": [
@@ -25820,7 +25820,7 @@
      "tipo": "capitolo",
      "livello": "approfondisci",
      "minuti": 55,
-     "parole": 1538,
+     "parole": 1600,
      "autovalutazione": 134,
      "esercizi": 2,
      "sezioni": [
@@ -26439,7 +26439,7 @@
      "I moduli seguono il percorso che ha portato dagli spettri a righe alla teoria quantistica dell'atomo: la luce come onda e come flusso di fotoni, il modello di Bohr, le onde di materia, il principio di indeterminazione e gli orbitali. Altri moduli raccontano Bunsen e Kirchhoff, la riga verde delle aurore e lo strumento che sorveglia le camere stagne, discutono errori, analogie e domande ancora aperte, e affrontano casi della colonia come l'illuminazione delle serre e il rame nell'acqua della miniera. Chiudono il percorso una sintesi delle relazioni da ricordare e una raccolta di problemi su tre livelli di difficoltà."
     ]
    },
-   "parole": 23374,
+   "parole": 23619,
    "autovalutazione": 3120,
    "moduli": [
     {
@@ -26449,7 +26449,7 @@
      "tipo": "capitolo",
      "livello": "base",
      "minuti": 60,
-     "parole": 1948,
+     "parole": 2022,
      "autovalutazione": 155,
      "esercizi": 3,
      "sezioni": [
@@ -26486,7 +26486,7 @@
      "tipo": "capitolo",
      "livello": "applica",
      "minuti": 65,
-     "parole": 1835,
+     "parole": 1922,
      "autovalutazione": 140,
      "esercizi": 3,
      "sezioni": [
@@ -26522,7 +26522,7 @@
      "tipo": "capitolo",
      "livello": "approfondisci",
      "minuti": 70,
-     "parole": 1910,
+     "parole": 1994,
      "autovalutazione": 150,
      "esercizi": 3,
      "sezioni": [
@@ -27129,7 +27129,7 @@
      "I moduli ripercorrono la nascita della tavola, da Mendeleev a Moseley, e la sua spiegazione con gli orbitali: lo schermo e la penetrazione, la carica nucleare efficace, il principio di costruzione, le configurazioni di atomi e ioni, e da queste gli andamenti di raggi, energie di ionizzazione, affinità elettronica ed elettronegatività. Altri moduli raccontano la scoperta dell'afnio, l'analisi dei raggi X di una vecchia sonda e una vena di terre rare, discutono errori, analogie e domande aperte, e affrontano casi della stazione come un incendio di magnesio in un'atmosfera di anidride carbonica. In fondo si trovano una sintesi delle relazioni da ricordare e una raccolta di problemi su tre livelli di difficoltà."
     ]
    },
-   "parole": 22219,
+   "parole": 22530,
    "autovalutazione": 2929,
    "moduli": [
     {
@@ -27139,7 +27139,7 @@
      "tipo": "capitolo",
      "livello": "base",
      "minuti": 60,
-     "parole": 1591,
+     "parole": 1670,
      "autovalutazione": 130,
      "esercizi": 3,
      "sezioni": [
@@ -27172,7 +27172,7 @@
      "tipo": "capitolo",
      "livello": "applica",
      "minuti": 65,
-     "parole": 1521,
+     "parole": 1625,
      "autovalutazione": 132,
      "esercizi": 3,
      "sezioni": [
@@ -27206,7 +27206,7 @@
      "tipo": "capitolo",
      "livello": "approfondisci",
      "minuti": 75,
-     "parole": 1503,
+     "parole": 1591,
      "autovalutazione": 99,
      "esercizi": 3,
      "sezioni": [
@@ -27634,7 +27634,7 @@
      "tipo": "glossario",
      "livello": "base",
      "minuti": 25,
-     "parole": 784,
+     "parole": 824,
      "autovalutazione": 79,
      "esercizi": 1,
      "sezioni": [
@@ -27837,7 +27837,7 @@
      "I moduli partono dagli elettroni di valenza e dagli ioni dei gruppi principali, scrivono formule e nomi dei composti ionici, calcolano con la legge di Coulomb l'energia di una coppia di ioni e quella di un cristallo, ricostruiscono il ciclo di Born e Haber e spiegano le proprietà dei sali. Altri moduli raccontano l'elettrolisi di Davy e l'avvio di una cella per il sodio, discutono errori, analogie e limiti del modello ionico, e affrontano casi della colonia come la separazione del cloruro di potassio dal salgemma in un mondo dove l'acqua bolle a trenta gradi. Chiudono il percorso una sintesi e una raccolta di problemi su tre livelli."
     ]
    },
-   "parole": 22139,
+   "parole": 22360,
    "autovalutazione": 2967,
    "moduli": [
     {
@@ -27847,7 +27847,7 @@
      "tipo": "capitolo",
      "livello": "base",
      "minuti": 60,
-     "parole": 1506,
+     "parole": 1592,
      "autovalutazione": 121,
      "esercizi": 3,
      "sezioni": [
@@ -27883,7 +27883,7 @@
      "tipo": "capitolo",
      "livello": "applica",
      "minuti": 65,
-     "parole": 1520,
+     "parole": 1609,
      "autovalutazione": 157,
      "esercizi": 3,
      "sezioni": [
@@ -27921,7 +27921,7 @@
      "tipo": "capitolo",
      "livello": "approfondisci",
      "minuti": 70,
-     "parole": 1519,
+     "parole": 1565,
      "autovalutazione": 177,
      "esercizi": 3,
      "sezioni": [
@@ -28547,7 +28547,7 @@
      "I moduli partono dalla coppia di elettroni condivisa di Lewis e dalla curva di energia di una molecola biatomica, scrivono strutture di Lewis con legami multipli, cariche formali e risonanza, misurano la polarità dei legami e usano le entalpie di legame per stimare l'energia delle reazioni. Arrivano poi all'origine quantistica del legame, nella sovrapposizione degli orbitali e negli orbitali molecolari che spiegano perché l'ossigeno liquido è attratto da una calamita. Altri moduli raccontano la storia dell'idea di legame, i pannelli delle serre ingialliti dai brillamenti e l'estrazione dell'ossigeno dalle rocce; discutono errori, analogie e limiti delle strutture di Lewis. Il percorso termina con una sintesi delle relazioni principali e con una raccolta di problemi divisi per difficoltà."
     ]
    },
-   "parole": 22211,
+   "parole": 22558,
    "autovalutazione": 3143,
    "moduli": [
     {
@@ -28557,7 +28557,7 @@
      "tipo": "capitolo",
      "livello": "base",
      "minuti": 60,
-     "parole": 1504,
+     "parole": 1589,
      "autovalutazione": 141,
      "esercizi": 3,
      "sezioni": [
@@ -28592,7 +28592,7 @@
      "tipo": "capitolo",
      "livello": "applica",
      "minuti": 65,
-     "parole": 1511,
+     "parole": 1548,
      "autovalutazione": 116,
      "esercizi": 3,
      "sezioni": [
@@ -28628,7 +28628,7 @@
      "tipo": "capitolo",
      "livello": "approfondisci",
      "minuti": 75,
-     "parole": 1511,
+     "parole": 1582,
      "autovalutazione": 131,
      "esercizi": 3,
      "sezioni": [
@@ -28697,7 +28697,7 @@
      "tipo": "dati",
      "livello": "applica",
      "minuti": 45,
-     "parole": 1031,
+     "parole": 1076,
      "autovalutazione": 119,
      "esercizi": 2,
      "sezioni": [
@@ -29052,7 +29052,7 @@
      "tipo": "glossario",
      "livello": "base",
      "minuti": 25,
-     "parole": 944,
+     "parole": 1021,
      "autovalutazione": 125,
      "esercizi": 2,
      "sezioni": [
@@ -29128,7 +29128,7 @@
      "tipo": "limiti",
      "livello": "approfondisci",
      "minuti": 45,
-     "parole": 1017,
+     "parole": 1049,
      "autovalutazione": 128,
      "esercizi": 2,
      "sezioni": [
@@ -29249,7 +29249,7 @@
      "I moduli partono dal conteggio dei gruppi di elettroni attorno a un atomo centrale e dalle cinque disposizioni del modello VSEPR, passano alle coppie solitarie che stringono gli angoli, alle molecole con cinque e sei gruppi, ai legami multipli e agli elettroni spaiati, e arrivano alla polarità come somma di vettori e agli orbitali ibridi. Altri moduli raccontano la storia del carbonio tetraedrico, la misura degli angoli con le microonde, la separazione dei gas nei processori, la pioggia acida delle fumarole e i limiti di un modello che funziona benissimo nel secondo periodo e comincia a sbagliare nel terzo."
     ]
    },
-   "parole": 22307,
+   "parole": 22702,
    "autovalutazione": 2900,
    "moduli": [
     {
@@ -29259,7 +29259,7 @@
      "tipo": "capitolo",
      "livello": "base",
      "minuti": 60,
-     "parole": 1561,
+     "parole": 1592,
      "autovalutazione": 93,
      "esercizi": 2,
      "sezioni": [
@@ -29297,7 +29297,7 @@
      "tipo": "capitolo",
      "livello": "applica",
      "minuti": 65,
-     "parole": 1606,
+     "parole": 1673,
      "autovalutazione": 93,
      "esercizi": 2,
      "sezioni": [
@@ -29335,7 +29335,7 @@
      "tipo": "capitolo",
      "livello": "approfondisci",
      "minuti": 70,
-     "parole": 1545,
+     "parole": 1631,
      "autovalutazione": 62,
      "esercizi": 2,
      "sezioni": [
@@ -29407,7 +29407,7 @@
      "tipo": "dati",
      "livello": "applica",
      "minuti": 40,
-     "parole": 1001,
+     "parole": 1047,
      "autovalutazione": 94,
      "esercizi": 2,
      "sezioni": [
@@ -29537,7 +29537,7 @@
      "tipo": "dimostrazione",
      "livello": "approfondisci",
      "minuti": 45,
-     "parole": 1044,
+     "parole": 1084,
      "autovalutazione": 71,
      "esercizi": 2,
      "sezioni": [
@@ -29607,7 +29607,7 @@
      "tipo": "strumento",
      "livello": "applica",
      "minuti": 40,
-     "parole": 1075,
+     "parole": 1102,
      "autovalutazione": 63,
      "esercizi": 2,
      "sezioni": [
@@ -29776,7 +29776,7 @@
      "tipo": "glossario",
      "livello": "base",
      "minuti": 25,
-     "parole": 1019,
+     "parole": 1050,
      "autovalutazione": 171,
      "esercizi": 3,
      "sezioni": [
@@ -29888,7 +29888,7 @@
      "tipo": "sintesi",
      "livello": "base",
      "minuti": 25,
-     "parole": 953,
+     "parole": 1020,
      "autovalutazione": 78,
      "esercizi": 2,
      "sezioni": [
@@ -29977,7 +29977,7 @@
      "I moduli partono dalla distinzione fra i legami dentro le molecole e le attrazioni fra molecole diverse, presentano le forze di dispersione, quelle fra dipoli e il legame a idrogeno, e le confrontano con l'energia termica. Seguono le proprietà che ne derivano: la temperatura di ebollizione e l'entalpia di vaporizzazione, la tensione superficiale e la capillarità, la viscosità, la solubilità, le micelle e le membrane. Altri moduli raccontano la storia delle forze fra molecole, il gascromatografo dell'osservatorio, la sabbia bagnata delle dune, le serre appannate e la vita che si organizza attorno all'acqua."
     ]
    },
-   "parole": 22211,
+   "parole": 22456,
    "autovalutazione": 3044,
    "moduli": [
     {
@@ -29987,7 +29987,7 @@
      "tipo": "capitolo",
      "livello": "base",
      "minuti": 60,
-     "parole": 1517,
+     "parole": 1598,
      "autovalutazione": 112,
      "esercizi": 2,
      "sezioni": [
@@ -30025,7 +30025,7 @@
      "tipo": "capitolo",
      "livello": "applica",
      "minuti": 65,
-     "parole": 1522,
+     "parole": 1606,
      "autovalutazione": 108,
      "esercizi": 2,
      "sezioni": [
@@ -30063,7 +30063,7 @@
      "tipo": "capitolo",
      "livello": "approfondisci",
      "minuti": 70,
-     "parole": 1576,
+     "parole": 1616,
      "autovalutazione": 115,
      "esercizi": 2,
      "sezioni": [
@@ -30556,7 +30556,7 @@
      "tipo": "relazione",
      "livello": "applica",
      "minuti": 45,
-     "parole": 1020,
+     "parole": 1060,
      "autovalutazione": 61,
      "esercizi": 2,
      "sezioni": [
@@ -30712,7 +30712,7 @@
      "I moduli partono dalla pressione e dalle leggi di Boyle, di Charles e di Avogadro, le riuniscono nell'equazione di stato dei gas ideali, e la usano per calcolare quantità, densità e masse molari, per la stechiometria delle reazioni che producono gas e per le miscele, con le pressioni parziali. Passano poi al modello cinetico, che spiega la pressione con gli urti delle molecole, alle velocità molecolari, all'effusione e alla diffusione, e infine ai gas reali, che a sedici bar si discostano dalla legge ideale. Altri moduli raccontano la storia delle leggi dei gas, i palloni sonda, le sorgenti che liberano anidride carbonica e una camera stagna difettosa."
     ]
    },
-   "parole": 22108,
+   "parole": 22389,
    "autovalutazione": 2826,
    "moduli": [
     {
@@ -30722,7 +30722,7 @@
      "tipo": "capitolo",
      "livello": "base",
      "minuti": 60,
-     "parole": 1525,
+     "parole": 1584,
      "autovalutazione": 64,
      "esercizi": 2,
      "sezioni": [
@@ -30760,7 +30760,7 @@
      "tipo": "capitolo",
      "livello": "applica",
      "minuti": 65,
-     "parole": 1519,
+     "parole": 1561,
      "autovalutazione": 91,
      "esercizi": 2,
      "sezioni": [
@@ -30798,7 +30798,7 @@
      "tipo": "capitolo",
      "livello": "approfondisci",
      "minuti": 70,
-     "parole": 1515,
+     "parole": 1596,
      "autovalutazione": 68,
      "esercizi": 2,
      "sezioni": [
@@ -31140,7 +31140,7 @@
      "tipo": "scoperta",
      "livello": "base",
      "minuti": 40,
-     "parole": 1051,
+     "parole": 1076,
      "autovalutazione": 130,
      "esercizi": 3,
      "sezioni": [
@@ -31239,7 +31239,7 @@
      "tipo": "glossario",
      "livello": "base",
      "minuti": 25,
-     "parole": 1098,
+     "parole": 1122,
      "autovalutazione": 135,
      "esercizi": 2,
      "sezioni": [
@@ -31313,7 +31313,7 @@
      "tipo": "limiti",
      "livello": "approfondisci",
      "minuti": 50,
-     "parole": 1068,
+     "parole": 1118,
      "autovalutazione": 132,
      "esercizi": 2,
      "sezioni": [
@@ -31438,7 +31438,7 @@
      "I moduli partono dai tre stati della materia e dalle classi di solidi, passano all'evaporazione, alla tensione di vapore e all'equazione di Clausius e Clapeyron, all'ebollizione e alla sua dipendenza dalla pressione, ai calori latenti e alle curve di riscaldamento, alla fusione, al sottoraffreddamento e alla sublimazione, e infine ai diagrammi di stato dell'acqua e dell'anidride carbonica, con il punto triplo, il punto critico e i fluidi supercritici. Altri moduli raccontano la storia del calore latente, i ragni di anidride carbonica delle regioni polari, i campi di penitenti e una notte al relitto di un vecchio cargo."
     ]
    },
-   "parole": 22051,
+   "parole": 22329,
    "autovalutazione": 2815,
    "moduli": [
     {
@@ -31448,7 +31448,7 @@
      "tipo": "capitolo",
      "livello": "base",
      "minuti": 60,
-     "parole": 1554,
+     "parole": 1627,
      "autovalutazione": 109,
      "esercizi": 2,
      "sezioni": [
@@ -31485,7 +31485,7 @@
      "tipo": "capitolo",
      "livello": "applica",
      "minuti": 60,
-     "parole": 1547,
+     "parole": 1625,
      "autovalutazione": 100,
      "esercizi": 2,
      "sezioni": [
@@ -31522,7 +31522,7 @@
      "tipo": "capitolo",
      "livello": "approfondisci",
      "minuti": 60,
-     "parole": 1579,
+     "parole": 1660,
      "autovalutazione": 114,
      "esercizi": 2,
      "sezioni": [
@@ -31963,7 +31963,7 @@
      "tipo": "glossario",
      "livello": "base",
      "minuti": 25,
-     "parole": 1066,
+     "parole": 1112,
      "autovalutazione": 118,
      "esercizi": 2,
      "sezioni": [
@@ -32165,7 +32165,7 @@
      "I moduli partono dalla formazione delle soluzioni e dagli elettroliti, passano alla molarità, alla preparazione e alla diluizione delle soluzioni e alle reazioni in soluzione, poi alle altre misure della concentrazione, percentuali, parti per milione, frazione molare e molalità, e infine alla solubilità dei solidi e dei gas, con le soluzioni sature e soprassature e la legge di Henry. Altri moduli raccontano la storia degli ioni in soluzione, i cristalli giganti di gesso di una cavità del pianeta, l'iridio di un cratere misurato in parti per miliardo e un fusto d'acido trovato in un relitto."
     ]
    },
-   "parole": 22051,
+   "parole": 22257,
    "autovalutazione": 3065,
    "moduli": [
     {
@@ -32211,7 +32211,7 @@
      "tipo": "capitolo",
      "livello": "applica",
      "minuti": 60,
-     "parole": 1533,
+     "parole": 1596,
      "autovalutazione": 72,
      "esercizi": 2,
      "sezioni": [
@@ -32248,7 +32248,7 @@
      "tipo": "capitolo",
      "livello": "approfondisci",
      "minuti": 60,
-     "parole": 1522,
+     "parole": 1588,
      "autovalutazione": 124,
      "esercizi": 2,
      "sezioni": [
@@ -32692,7 +32692,7 @@
      "tipo": "glossario",
      "livello": "base",
      "minuti": 25,
-     "parole": 934,
+     "parole": 974,
      "autovalutazione": 163,
      "esercizi": 3,
      "sezioni": [
@@ -32803,7 +32803,7 @@
      "tipo": "sintesi",
      "livello": "base",
      "minuti": 25,
-     "parole": 836,
+     "parole": 873,
      "autovalutazione": 105,
      "esercizi": 2,
      "sezioni": [
@@ -32891,7 +32891,7 @@
      "I moduli partono dalle regole di solubilità e dall'equilibrio fra un sale poco solubile e la sua soluzione satura, introducono il prodotto di solubilità e lo usano per calcolare solubilità, per confrontare sali, per prevedere precipitazioni e per separare ioni diversi, e infine mostrano come l'acidità e gli ioni complessi cambiano la solubilità. Altri moduli raccontano la storia del prodotto di solubilità, le croste di sale delle pianure, gli alberi di pietra di una foresta fossile e il piombo delle batterie di un relitto."
     ]
    },
-   "parole": 22078,
+   "parole": 22393,
    "autovalutazione": 2742,
    "moduli": [
     {
@@ -32901,7 +32901,7 @@
      "tipo": "capitolo",
      "livello": "base",
      "minuti": 60,
-     "parole": 1520,
+     "parole": 1612,
      "autovalutazione": 81,
      "esercizi": 2,
      "sezioni": [
@@ -32938,7 +32938,7 @@
      "tipo": "capitolo",
      "livello": "applica",
      "minuti": 60,
-     "parole": 1632,
+     "parole": 1665,
      "autovalutazione": 62,
      "esercizi": 2,
      "sezioni": [
@@ -32978,7 +32978,7 @@
      "tipo": "capitolo",
      "livello": "approfondisci",
      "minuti": 60,
-     "parole": 1522,
+     "parole": 1589,
      "autovalutazione": 75,
      "esercizi": 2,
      "sezioni": [
@@ -33016,7 +33016,7 @@
      "tipo": "esperimento",
      "livello": "base",
      "minuti": 45,
-     "parole": 1080,
+     "parole": 1111,
      "autovalutazione": 148,
      "esercizi": 3,
      "sezioni": [
@@ -33119,7 +33119,7 @@
      "tipo": "errore",
      "livello": "base",
      "minuti": 30,
-     "parole": 821,
+     "parole": 878,
      "autovalutazione": 115,
      "esercizi": 3,
      "sezioni": [
@@ -33422,7 +33422,7 @@
      "tipo": "glossario",
      "livello": "base",
      "minuti": 25,
-     "parole": 920,
+     "parole": 955,
      "autovalutazione": 105,
      "esercizi": 2,
      "sezioni": [
@@ -33618,7 +33618,7 @@
      "I moduli partono dalla conservazione della massa e dal bilanciamento delle equazioni, passano ai rapporti fra moli e ai calcoli con masse, gas e soluzioni, e arrivano al reagente limitante, alla resa e alle reazioni in più passaggi. Altri moduli raccontano la storia della stechiometria, le stromatoliti che liberano ossigeno lungo la riva del lago, le terrazze di travertino che intrappolano l'anidride carbonica e tre giorni passati al relitto di una nave mineraria, fra fusti di carburo di calcio."
     ]
    },
-   "parole": 22096,
+   "parole": 22260,
    "autovalutazione": 3232,
    "moduli": [
     {
@@ -33663,7 +33663,7 @@
      "tipo": "capitolo",
      "livello": "applica",
      "minuti": 60,
-     "parole": 1514,
+     "parole": 1561,
      "autovalutazione": 79,
      "esercizi": 2,
      "sezioni": [
@@ -33702,7 +33702,7 @@
      "tipo": "capitolo",
      "livello": "approfondisci",
      "minuti": 60,
-     "parole": 1535,
+     "parole": 1605,
      "autovalutazione": 100,
      "esercizi": 2,
      "sezioni": [
@@ -34248,7 +34248,7 @@
      "tipo": "sintesi",
      "livello": "base",
      "minuti": 25,
-     "parole": 1036,
+     "parole": 1083,
      "autovalutazione": 127,
      "esercizi": 3,
      "sezioni": [
@@ -34333,7 +34333,7 @@
      "I moduli partono dalla resa teorica, effettiva e percentuale e dalle cause delle perdite, passano alla conversione e alla selettività, alle sintesi in più passaggi e alla purezza, e arrivano ai bilanci di materia, al riciclo con lo spurgo e agli indicatori della chimica sostenibile, l'economia atomica e il fattore E. Altri moduli raccontano la nascita della chimica verde, un esperimento chiuso che perse il suo ossigeno, un impianto di propellente fermato da un gas che nessuno aveva spurgato, e i cristalli di un sale ricristallizzato due volte."
     ]
    },
-   "parole": 22043,
+   "parole": 22219,
    "autovalutazione": 2958,
    "moduli": [
     {
@@ -34343,7 +34343,7 @@
      "tipo": "capitolo",
      "livello": "base",
      "minuti": 60,
-     "parole": 1531,
+     "parole": 1568,
      "autovalutazione": 123,
      "esercizi": 2,
      "sezioni": [
@@ -34377,7 +34377,7 @@
      "tipo": "capitolo",
      "livello": "applica",
      "minuti": 60,
-     "parole": 1558,
+     "parole": 1638,
      "autovalutazione": 113,
      "esercizi": 2,
      "sezioni": [
@@ -34412,7 +34412,7 @@
      "tipo": "capitolo",
      "livello": "approfondisci",
      "minuti": 70,
-     "parole": 1607,
+     "parole": 1638,
      "autovalutazione": 91,
      "esercizi": 2,
      "sezioni": [
@@ -34607,7 +34607,7 @@
      "tipo": "dimostrazione",
      "livello": "approfondisci",
      "minuti": 50,
-     "parole": 1101,
+     "parole": 1129,
      "autovalutazione": 143,
      "esercizi": 2,
      "sezioni": [
@@ -35033,7 +35033,7 @@
      "I moduli partono dal sistema e dall'ambiente, dal calore, dal lavoro e dal primo principio, passano all'entalpia e alla sua misura con il calorimetro a tazza e con la bomba, e arrivano alla legge di Hess, alle entalpie di formazione e di legame e al potere calorifico dei combustibili. Altri moduli raccontano la storia del calorimetro a ghiaccio di Lavoisier e Laplace, una sorgente calda misurata con un termometro e un cronometro, i camini di roccia che segnano un antico calore del pianeta e la notte in cui la caldaia si fermò."
     ]
    },
-   "parole": 22542,
+   "parole": 22830,
    "autovalutazione": 2770,
    "moduli": [
     {
@@ -35043,7 +35043,7 @@
      "tipo": "capitolo",
      "livello": "base",
      "minuti": 60,
-     "parole": 1698,
+     "parole": 1794,
      "autovalutazione": 127,
      "esercizi": 3,
      "sezioni": [
@@ -35081,7 +35081,7 @@
      "tipo": "capitolo",
      "livello": "applica",
      "minuti": 60,
-     "parole": 1706,
+     "parole": 1775,
      "autovalutazione": 176,
      "esercizi": 3,
      "sezioni": [
@@ -35118,7 +35118,7 @@
      "tipo": "capitolo",
      "livello": "approfondisci",
      "minuti": 70,
-     "parole": 1626,
+     "parole": 1710,
      "autovalutazione": 146,
      "esercizi": 3,
      "sezioni": [
@@ -35318,7 +35318,7 @@
      "tipo": "dimostrazione",
      "livello": "approfondisci",
      "minuti": 50,
-     "parole": 960,
+     "parole": 999,
      "autovalutazione": 130,
      "esercizi": 3,
      "sezioni": [
@@ -36494,7 +36494,7 @@
      "I moduli partono dalla barriera di energia e dal complesso attivato, passano alla distribuzione delle energie molecolari e all'equazione di Arrhenius con il suo grafico, e arrivano ai catalizzatori, alla catalisi omogenea ed eterogenea e agli enzimi. Altri moduli raccontano la scoperta dell'equazione nel 1889, un lotto rovinato da cinque gradi di troppo, i camini di roccia che misurano l'escursione termica di un giorno e un confronto fra scaldare e catalizzare che la miniera rifà ogni anno."
     ]
    },
-   "parole": 22015,
+   "parole": 22215,
    "autovalutazione": 2756,
    "moduli": [
     {
@@ -36504,7 +36504,7 @@
      "tipo": "capitolo",
      "livello": "base",
      "minuti": 60,
-     "parole": 1539,
+     "parole": 1669,
      "autovalutazione": 65,
      "esercizi": 2,
      "sezioni": [
@@ -36541,7 +36541,7 @@
      "tipo": "capitolo",
      "livello": "applica",
      "minuti": 60,
-     "parole": 1587,
+     "parole": 1657,
      "autovalutazione": 55,
      "esercizi": 2,
      "sezioni": [
@@ -37227,7 +37227,7 @@
      "I moduli seguono tre tracce. La prima descrive che cosa sia l'equilibrio e come si riconosca; la seconda introduce la costante, il modo di scriverla e di combinarla, e il quoziente di reazione; la terza porta ai calcoli, al legame con l'energia di Gibbs e ai limiti del modello. Il pianeta successivo studia come l'equilibrio reagisce quando qualcosa cambia."
     ]
    },
-   "parole": 22616,
+   "parole": 22733,
    "autovalutazione": 4056,
    "moduli": [
     {
@@ -37237,7 +37237,7 @@
      "tipo": "capitolo",
      "livello": "base",
      "minuti": 50,
-     "parole": 1698,
+     "parole": 1754,
      "autovalutazione": 259,
      "esercizi": 4,
      "sezioni": [
@@ -37309,7 +37309,7 @@
      "tipo": "capitolo",
      "livello": "approfondisci",
      "minuti": 60,
-     "parole": 1539,
+     "parole": 1600,
      "autovalutazione": 151,
      "esercizi": 4,
      "sezioni": [
@@ -37920,7 +37920,7 @@
      "I moduli seguono tre tracce. La prima tratta le perturbazioni una alla volta, con le loro eccezioni. La seconda porta alla forma quantitativa e ai due processi industriali che la colonia gestisce. La terza raccoglie i casi in cui il principio, applicato in fretta, dà la risposta sbagliata."
     ]
    },
-   "parole": 24413,
+   "parole": 24453,
    "autovalutazione": 4377,
    "moduli": [
     {
@@ -38000,7 +38000,7 @@
      "tipo": "capitolo",
      "livello": "approfondisci",
      "minuti": 60,
-     "parole": 1782,
+     "parole": 1822,
      "autovalutazione": 168,
      "esercizi": 4,
      "sezioni": [
@@ -38623,7 +38623,7 @@
      "I moduli partono dalle definizioni di acido e base e dal prodotto ionico dell'acqua, seguono l'anidride carbonica dall'aria alle sorgenti e alle terrazze, e arrivano ai problemi pratici della colonia: neutralizzare l'acqua di una miniera, scegliere un indicatore, tarare uno strumento. Alcuni raccontano la storia delle idee, da Arrhenius all'elettrodo a vetro; altri discutono errori, analogie e organismi che vivono a pH 2. Il percorso si chiude con una banca di dodici problemi divisi per livello."
     ]
    },
-   "parole": 22723,
+   "parole": 22799,
    "autovalutazione": 3830,
    "moduli": [
     {
@@ -38897,7 +38897,7 @@
      "tipo": "dimostrazione",
      "livello": "approfondisci",
      "minuti": 40,
-     "parole": 1217,
+     "parole": 1255,
      "autovalutazione": 185,
      "esercizi": 4,
      "sezioni": [
@@ -39123,7 +39123,7 @@
      "tipo": "glossario",
      "livello": "base",
      "minuti": 25,
-     "parole": 1038,
+     "parole": 1076,
      "autovalutazione": 75,
      "esercizi": 1,
      "sezioni": [
@@ -39247,7 +39247,7 @@
      "I moduli seguono tre tracce. La prima introduce l'effetto dello ione comune e il tampone. La seconda porta all'equazione di Henderson-Hasselbalch, alla preparazione e alla capacità tamponante. La terza tratta le titolazioni, gli acidi poliprotici e i casi in cui l'equazione sbaglia."
     ]
    },
-   "parole": 25318,
+   "parole": 25535,
    "autovalutazione": 4549,
    "moduli": [
     {
@@ -39257,7 +39257,7 @@
      "tipo": "capitolo",
      "livello": "base",
      "minuti": 55,
-     "parole": 1571,
+     "parole": 1616,
      "autovalutazione": 221,
      "esercizi": 4,
      "sezioni": [
@@ -39293,7 +39293,7 @@
      "tipo": "capitolo",
      "livello": "applica",
      "minuti": 55,
-     "parole": 1519,
+     "parole": 1563,
      "autovalutazione": 154,
      "esercizi": 4,
      "sezioni": [
@@ -39329,7 +39329,7 @@
      "tipo": "capitolo",
      "livello": "approfondisci",
      "minuti": 60,
-     "parole": 1718,
+     "parole": 1802,
      "autovalutazione": 203,
      "esercizi": 4,
      "sezioni": [
@@ -39772,7 +39772,7 @@
      "tipo": "glossario",
      "livello": "base",
      "minuti": 30,
-     "parole": 991,
+     "parole": 1035,
      "autovalutazione": 173,
      "esercizi": 3,
      "sezioni": [
@@ -39961,7 +39961,7 @@
      "Il pianeta precedente ha trattato i tamponi, cioè le soluzioni che tengono costante il pH. Qui ricompare la stessa struttura con il potenziale al posto del pH, e il modulo sul ponte la mette in fila: l'equazione di Nernst e quella di Henderson-Hasselbalch sono la stessa formula scritta per due grandezze diverse."
     ]
    },
-   "parole": 23690,
+   "parole": 23868,
    "autovalutazione": 4241,
    "moduli": [
     {
@@ -40007,7 +40007,7 @@
      "tipo": "capitolo",
      "livello": "applica",
      "minuti": 60,
-     "parole": 1515,
+     "parole": 1609,
      "autovalutazione": 200,
      "esercizi": 4,
      "sezioni": [
@@ -40045,7 +40045,7 @@
      "tipo": "capitolo",
      "livello": "approfondisci",
      "minuti": 60,
-     "parole": 1855,
+     "parole": 1902,
      "autovalutazione": 124,
      "esercizi": 4,
      "sezioni": [
@@ -40482,7 +40482,7 @@
      "tipo": "glossario",
      "livello": "base",
      "minuti": 30,
-     "parole": 1330,
+     "parole": 1367,
      "autovalutazione": 184,
      "esercizi": 3,
      "sezioni": [
@@ -40673,7 +40673,7 @@
      "Il pianeta precedente ha trattato le reazioni di ossidoriduzione, e il modulo sul ponte riprende quel filo: i numeri di ossidazione del carbonio sono lo strumento che permette di leggere come una serie di trasformazioni organiche ossidi o riduca uno scheletro."
     ]
    },
-   "parole": 23799,
+   "parole": 24066,
    "autovalutazione": 4241,
    "moduli": [
     {
@@ -40683,7 +40683,7 @@
      "tipo": "capitolo",
      "livello": "base",
      "minuti": 55,
-     "parole": 1569,
+     "parole": 1661,
      "autovalutazione": 179,
      "esercizi": 4,
      "sezioni": [
@@ -40721,7 +40721,7 @@
      "tipo": "capitolo",
      "livello": "applica",
      "minuti": 60,
-     "parole": 1548,
+     "parole": 1581,
      "autovalutazione": 199,
      "esercizi": 4,
      "sezioni": [
@@ -40757,7 +40757,7 @@
      "tipo": "capitolo",
      "livello": "approfondisci",
      "minuti": 60,
-     "parole": 1593,
+     "parole": 1683,
      "autovalutazione": 177,
      "esercizi": 4,
      "sezioni": [
@@ -41195,7 +41195,7 @@
      "tipo": "glossario",
      "livello": "base",
      "minuti": 30,
-     "parole": 1107,
+     "parole": 1159,
      "autovalutazione": 114,
      "esercizi": 3,
      "sezioni": [
@@ -41392,7 +41392,7 @@
      "Il pianeta precedente ha trattato gli scheletri carboniosi e le loro forme. Questo prende quegli scheletri e li allunga, e il modulo sul ponte mostra che la differenza fra una molecola piccola e un polimero è quantitativa nella chimica e qualitativa nelle proprietà."
     ]
    },
-   "parole": 22183,
+   "parole": 22346,
    "autovalutazione": 3966,
    "moduli": [
     {
@@ -41402,7 +41402,7 @@
      "tipo": "capitolo",
      "livello": "base",
      "minuti": 55,
-     "parole": 1711,
+     "parole": 1745,
      "autovalutazione": 192,
      "esercizi": 4,
      "sezioni": [
@@ -41437,7 +41437,7 @@
      "tipo": "capitolo",
      "livello": "applica",
      "minuti": 60,
-     "parole": 1755,
+     "parole": 1798,
      "autovalutazione": 189,
      "esercizi": 4,
      "sezioni": [
@@ -41473,7 +41473,7 @@
      "tipo": "capitolo",
      "livello": "approfondisci",
      "minuti": 60,
-     "parole": 1617,
+     "parole": 1703,
      "autovalutazione": 182,
      "esercizi": 4,
      "sezioni": [
@@ -42116,7 +42116,7 @@
      "Alcuni moduli raccontano come la ricerca delle radici passò dalle formule di Cardano alla regola di Ruffini, al teorema fondamentale di Gauss e all'impossibilità del quinto grado, e come uno schema di numeri divide un polinomio con poche moltiplicazioni; altri discutono gli errori più frequenti, il sentiero fra i camini di roccia che attraversa o sfiora un torrente, una vasca di travertino che chiede un'equazione di terzo grado, il raccolto delle serre fra due zeri, la quota di un rimorchiatore nei suoi ultimi secondi di volo, i conti per riaprire una miniera, i polinomi che sbagliano lontano dai dati, la linea delle spinte di un arco e i flussi di denaro di una serra da riaprire. Trenta voci di glossario e quindici problemi su tre livelli chiudono il percorso."
     ]
    },
-   "parole": 22122,
+   "parole": 22153,
    "autovalutazione": 2690,
    "moduli": [
     {
@@ -42126,7 +42126,7 @@
      "tipo": "capitolo",
      "livello": "base",
      "minuti": 45,
-     "parole": 1501,
+     "parole": 1532,
      "autovalutazione": 111,
      "esercizi": 3,
      "sezioni": [
@@ -42785,7 +42785,7 @@
      "Alcuni moduli raccontano come le prove di esistenza passarono dalle tavolette babilonesi a Bolzano e a Cauchy, e come un termometro a resistenza chiede un'equazione di quarto grado per ogni lettura sotto lo zero; altri discutono gli errori più frequenti, la ricerca di un guasto lungo un cavo dimezzandolo, l'angolo di riposo della sabbia trovato a tentativi, la radice cubica nascosta nella massa di un cristallo, il registro di un computer di guida che sceglie la metà sbagliata, il carico garantito di una gru, le equazioni che la bisezione non sa risolvere, l'equazione di Keplero e le tolleranze con cui una comunità misura ciò che distribuisce. Il percorso si chiude con un glossario di trenta voci e con quindici problemi distribuiti su tre livelli."
     ]
    },
-   "parole": 22103,
+   "parole": 22131,
    "autovalutazione": 2799,
    "moduli": [
     {
@@ -42795,7 +42795,7 @@
      "tipo": "capitolo",
      "livello": "base",
      "minuti": 45,
-     "parole": 1506,
+     "parole": 1534,
      "autovalutazione": 104,
      "esercizi": 3,
      "sezioni": [
@@ -43442,7 +43442,7 @@
      "Alcuni moduli raccontano la storia della logica, da Aristotele a Boole e Shannon, e quella del metro; altri discutono un incidente, un errore di ragionamento, le scorte d'inverno e un masso in bilico che testimonia l'assenza di grandi terremoti. Quindici problemi su tre livelli, nell'ultimo modulo, mettono alla prova l'intero percorso."
     ]
    },
-   "parole": 22122,
+   "parole": 22145,
    "autovalutazione": 3279,
    "moduli": [
     {
@@ -43452,7 +43452,7 @@
      "tipo": "capitolo",
      "livello": "base",
      "minuti": 45,
-     "parole": 1601,
+     "parole": 1624,
      "autovalutazione": 175,
      "esercizi": 3,
      "sezioni": [
@@ -44063,7 +44063,7 @@
      "Alcuni moduli raccontano la storia dell'algebra, da al-Khwarizmi a Descartes, e quella della macchina con cui Charles Babbage voleva calcolare tavole di polinomi; altri discutono errori di calcolo, il profilo di un arco di roccia, i serbatoi di una miniera chiusa e la divisione equa di una spesa con il villaggio vicino. L'ultimo modulo raccoglie quindici problemi su tre livelli."
     ]
    },
-   "parole": 22118,
+   "parole": 22139,
    "autovalutazione": 3395,
    "moduli": [
     {
@@ -44108,7 +44108,7 @@
      "tipo": "capitolo",
      "livello": "applica",
      "minuti": 45,
-     "parole": 1513,
+     "parole": 1534,
      "autovalutazione": 72,
      "esercizi": 3,
      "sezioni": [
@@ -44693,7 +44693,7 @@
      "Alcuni moduli raccontano la storia delle grandezze incommensurabili, dai pitagorici alla tavoletta babilonese che approssimava radice di due, e quella del compasso di proporzione con cui Galileo estraeva radici senza fare calcoli; altri discutono errori di calcolo, le cadute misurate dalle creste delle dune, i depositi da costruire con le lamiere di una miniera chiusa e il formato dei fogli di carta. Chiudono il percorso un glossario di trenta voci e quindici problemi divisi in tre livelli."
     ]
    },
-   "parole": 22137,
+   "parole": 22158,
    "autovalutazione": 3697,
    "moduli": [
     {
@@ -44703,7 +44703,7 @@
      "tipo": "capitolo",
      "livello": "base",
      "minuti": 45,
-     "parole": 1505,
+     "parole": 1526,
      "autovalutazione": 144,
      "esercizi": 3,
      "sezioni": [
@@ -45321,7 +45321,7 @@
      "Alcuni moduli raccontano come gli scribi cinesi risolvevano sistemi con le bacchette da calcolo e come si arrivò alla regola di Cramer, e come i nomogrammi permettevano di risolvere equazioni tracciando una retta; altri discutono gli errori più frequenti, la discesa di una sonda nell'aria densa, il livello dello zolfo in un serbatoio sferico, le reazioni del travertino da bilanciare e la divisione delle spese per una strada. Chiudono il percorso un glossario di trenta termini e quindici problemi su tre livelli."
     ]
    },
-   "parole": 22120,
+   "parole": 22154,
    "autovalutazione": 3235,
    "moduli": [
     {
@@ -45366,7 +45366,7 @@
      "tipo": "capitolo",
      "livello": "applica",
      "minuti": 45,
-     "parole": 1616,
+     "parole": 1650,
      "autovalutazione": 130,
      "esercizi": 3,
      "sezioni": [
@@ -45954,7 +45954,7 @@
      "Alcuni moduli raccontano come Archimede chiuse pi greco fra due frazioni e come nacquero i simboli di minore e maggiore, e come un termostato risolve da solo una disequazione; altri discutono gli errori più frequenti, la discesa di una sonda che non poteva usare il paracadute, la scelta del sito della colonia dentro una regione di vincoli, il fattore di sicurezza di un monolite di granito e le regole per i visitatori dei penitenti di ghiaccio. Il percorso si conclude con un glossario di trenta voci e con quindici problemi graduati su tre livelli."
     ]
    },
-   "parole": 22115,
+   "parole": 22149,
    "autovalutazione": 3158,
    "moduli": [
     {
@@ -46000,7 +46000,7 @@
      "tipo": "capitolo",
      "livello": "applica",
      "minuti": 45,
-     "parole": 1550,
+     "parole": 1584,
      "autovalutazione": 106,
      "esercizi": 3,
      "sezioni": [
@@ -46597,7 +46597,7 @@
      "Alcuni moduli raccontano la storia dei logaritmi, da Napier al regolo calcolatore; altri discutono errori, casi e scelte della colonia, dalla perdita d'aria di una cupola al consumo delle scorte. La banca di problemi chiude il percorso con esercizi su tre livelli."
     ]
    },
-   "parole": 22164,
+   "parole": 22190,
    "autovalutazione": 3180,
    "moduli": [
     {
@@ -46607,7 +46607,7 @@
      "tipo": "capitolo",
      "livello": "base",
      "minuti": 40,
-     "parole": 1955,
+     "parole": 1981,
      "autovalutazione": 216,
      "esercizi": 3,
      "sezioni": [
@@ -47221,7 +47221,7 @@
      "Alcuni moduli raccontano come Apollonio diede nome alle coniche e come Descartes e Fermat legarono le curve alle equazioni, e come la radionavigazione iperbolica guidò navi e aerei per mezzo secolo; altri discutono gli errori più frequenti, l'arrivo di un fronte di tempesta, l'anello di piante della steppa, i riflettori parabolici delle serre abbandonate, il profilo delle stromatoliti, la strada che aggira una voragine, la forma di un arco di roccia e il pozzo comune fra la colonia e il villaggio. Il percorso termina con un glossario di trenta voci e con quindici problemi distribuiti su tre livelli."
     ]
    },
-   "parole": 22185,
+   "parole": 22215,
    "autovalutazione": 3088,
    "moduli": [
     {
@@ -47304,7 +47304,7 @@
      "tipo": "capitolo",
      "livello": "approfondisci",
      "minuti": 50,
-     "parole": 1504,
+     "parole": 1534,
      "autovalutazione": 88,
      "esercizi": 3,
      "sezioni": [
@@ -47865,7 +47865,7 @@
      "Alcuni moduli raccontano come l'idea di funzione passò dalle figure di Oresme alla definizione di Dirichlet, e come un registratore di volo traccia una funzione del tempo; altri discutono gli errori più frequenti, la temperatura di una sorgente calda, l'energia dell'impatto che scavò un cratere, la luce che fa crescere la foresta, il carico del rover di una miniera, il recinto di una riva protetta, i pinnacoli che si consumano, un masso in bilico usato come misuratore di terremoti e le tariffe dell'energia. Chiudono il percorso un glossario di trenta voci e una raccolta di quindici problemi su tre livelli."
     ]
    },
-   "parole": 22154,
+   "parole": 22181,
    "autovalutazione": 2883,
    "moduli": [
     {
@@ -47910,7 +47910,7 @@
      "tipo": "capitolo",
      "livello": "applica",
      "minuti": 45,
-     "parole": 1508,
+     "parole": 1535,
      "autovalutazione": 99,
      "esercizi": 3,
      "sezioni": [
@@ -48513,7 +48513,7 @@
      "Alcuni moduli raccontano come le tavole delle corde di Ipparco e di Tolomeo divennero le tavole dei seni, e come un sestante trasforma l'altezza di una stella in una latitudine; altri discutono gli errori più frequenti, l'altezza di un arco di roccia, la colonna di vapore di una sorgente calda, le maree che liberano i fondali della miniera, la temperatura che oscilla nelle saline, la luce delle serre, la rampa per le terrazze di travertino, la deriva di una sonda scesa con il paracadute e l'ombra che una torre nuova getterebbe sul cortile della scuola. Un glossario di trenta voci e quindici problemi su tre livelli completano il percorso."
     ]
    },
-   "parole": 22115,
+   "parole": 22153,
    "autovalutazione": 2699,
    "moduli": [
     {
@@ -48601,7 +48601,7 @@
      "tipo": "capitolo",
      "livello": "approfondisci",
      "minuti": 50,
-     "parole": 1662,
+     "parole": 1700,
      "autovalutazione": 100,
      "esercizi": 4,
      "sezioni": [
@@ -49169,7 +49169,7 @@
      "Alcuni moduli raccontano come la probabilità nacque dalle lettere di Pascal e Fermat su una partita interrotta, e come un codice di controllo protegge i messaggi di un faro radio; altri discutono gli errori più frequenti, i granelli delle dune, il conteggio delle cupole di una riva, le misure del livello del mare, i raccolti delle serre, la ricerca di un registratore di volo fra i settori di una laguna, la caduta di un masso in bilico, la passeggiata casuale delle molecole e il sorteggio degli orti nelle serre riaperte. Trenta voci di glossario e quindici problemi distribuiti su tre livelli chiudono il percorso."
     ]
    },
-   "parole": 22148,
+   "parole": 22187,
    "autovalutazione": 3047,
    "moduli": [
     {
@@ -49251,7 +49251,7 @@
      "tipo": "capitolo",
      "livello": "approfondisci",
      "minuti": 50,
-     "parole": 1504,
+     "parole": 1543,
      "autovalutazione": 89,
      "esercizi": 3,
      "sezioni": [
@@ -49811,7 +49811,7 @@
      "Alcuni moduli raccontano come la geometria passò dalle misure dei campi agli Elementi di Euclide, alla sfera di Archimede e agli indivisibili di Cavalieri, e come una corda annodata e due corde di un arco trovano un angolo retto e un centro; altri discutono gli errori più frequenti, le lastre di un monolite di granito, il volume di un cratere recente, la massa di un cristallo di gesso, le colonne di basalto a sei lati, i frammenti di un corriere precipitato, i serbatoi di una miniera chiusa, i triangoli troppo grandi per essere piani, l'arco di roccia che la gravità obbliga a restare piccolo e la divisione del pavimento di una serra abbandonata. Trenta voci di glossario e quindici problemi su tre livelli concludono il percorso."
     ]
    },
-   "parole": 22194,
+   "parole": 22226,
    "autovalutazione": 2953,
    "moduli": [
     {
@@ -49856,7 +49856,7 @@
      "tipo": "capitolo",
      "livello": "applica",
      "minuti": 45,
-     "parole": 1561,
+     "parole": 1593,
      "autovalutazione": 145,
      "esercizi": 3,
      "sezioni": [
@@ -50457,7 +50457,7 @@
      "Alcuni moduli raccontano come l'induzione, le torri di Hanoi, i numeri di Catalan e l'argomento diagonale entrarono nella matematica, e come il contatore della miniera somma con porte logiche; altri discutono gli errori più frequenti, le vasche di travertino che si riempiono una dopo l'altra, la ricerca di una provetta contaminata fra mille, i granelli di una duna, i bit di controllo nel registro di una navetta precipitata, i container impilati in una banchina, ciò che il conteggio non sa dire, le molecole che si ripiegano senza incrociarsi e lo spoglio di una votazione in cui un candidato resta sempre in testa. Chiudono il percorso trenta voci di glossario e quindici problemi su tre livelli di difficoltà."
     ]
    },
-   "parole": 22140,
+   "parole": 22171,
    "autovalutazione": 2747,
    "moduli": [
     {
@@ -50503,7 +50503,7 @@
      "tipo": "capitolo",
      "livello": "applica",
      "minuti": 50,
-     "parole": 1608,
+     "parole": 1639,
      "autovalutazione": 82,
      "esercizi": 3,
      "sezioni": [
@@ -51087,7 +51087,7 @@
      "Alcuni moduli raccontano come l'eliminazione, i minimi quadrati, la programmazione lineare e le componenti principali entrarono nella matematica, e come una camera del cielo corregge i colori con una matrice; altri discutono gli errori più frequenti, le ombre che i penitenti di ghiaccio proiettano sul suolo, la densità delle meteoriti misurata con una bilancia, la massa incerta di un seracco, la scia di detriti di un corriere precipitato, l'acqua da miscelare con limiti di qualità, ciò che i modelli lineari non sanno descrivere, il reticolo dei cristalli di gesso e il luogo dove installare un nuovo ripetitore radio. Il percorso si chiude con un glossario di trenta voci e quindici problemi su tre livelli."
     ]
    },
-   "parole": 22145,
+   "parole": 22179,
    "autovalutazione": 2813,
    "moduli": [
     {
@@ -51133,7 +51133,7 @@
      "tipo": "capitolo",
      "livello": "applica",
      "minuti": 50,
-     "parole": 1510,
+     "parole": 1544,
      "autovalutazione": 152,
      "esercizi": 3,
      "sezioni": [
@@ -51715,7 +51715,7 @@
      "Alcuni moduli raccontano come l'algoritmo di Euclide, le congruenze, i numeri complessi e la crittografia a chiave pubblica entrarono nella matematica, e come un codice di controllo protegge le etichette dei campioni di una miniera; altri discutono gli errori più frequenti, gli ingranaggi di un nastro trasportatore che spiegano il teorema cinese del resto, una chiave costruita a mano per il ponte radio di un avamposto, la grandezza dei numeri che proteggono un messaggio vero, le trasmissioni incomplete di una sonda caduta, le misure di una serra interpolate con un polinomio, un codice d'accesso diviso fra cinque persone, ciò che questi strumenti non garantiscono, le simmetrie permesse ai cristalli e un voto contato senza leggere le schede. In fondo al percorso si trovano un glossario di trenta voci e quindici problemi ordinati su tre livelli di difficoltà."
     ]
    },
-   "parole": 22151,
+   "parole": 22177,
    "autovalutazione": 2872,
    "moduli": [
     {
@@ -51760,7 +51760,7 @@
      "tipo": "capitolo",
      "livello": "applica",
      "minuti": 50,
-     "parole": 1540,
+     "parole": 1566,
      "autovalutazione": 97,
      "esercizi": 3,
      "sezioni": [
@@ -52342,7 +52342,7 @@
      "Alcuni moduli raccontano come le aree, le tangenti e i limiti entrarono nella matematica, da Archimede a Riemann, e come un accelerometro ricostruisce la posizione di un rover integrando due volte; altri discutono gli errori più frequenti, le terrazze di travertino che spiegano le somme di Riemann, un campione di lava che si raffredda in laboratorio, la velocità delle dune a mezzaluna, la discesa col paracadute di una sonda, la curva di luce di un'eclissi, un serbatoio che si svuota, ciò che il calcolo non garantisce, il sismometro accanto a un masso in bilico e la riserva d'acqua di una serra. In fondo al percorso si trovano un glossario di trenta voci e quindici problemi distribuiti su tre livelli di difficoltà."
     ]
    },
-   "parole": 22151,
+   "parole": 22176,
    "autovalutazione": 2796,
    "moduli": [
     {
@@ -52416,7 +52416,7 @@
      "tipo": "capitolo",
      "livello": "approfondisci",
      "minuti": 55,
-     "parole": 1566,
+     "parole": 1591,
      "autovalutazione": 125,
      "esercizi": 4,
      "sezioni": [
@@ -52957,7 +52957,7 @@
      "Alcuni moduli raccontano come queste idee entrarono nella matematica, da Brahmagupta a Hensel, e come un compasso graduato del Seicento portava sulle gambe le radici cubiche; altri presentano gli errori più frequenti, i tronchi pietrificati che illustrano una sostituzione rispettosa della forma, i telai di una miniera chiusi da tiranti di lunghezza intera, i picchetti piantati in un cratere, il contatore di una sonda che segnava meno uno, un calendario ricavato dalle misure della stazione meteorologica, un serbatoio di volume doppio, ciò che questi metodi non garantiscono, le terne pitagoriche usate per rilevare un arco di roccia e i fogli di membrana da recuperare in serre abbandonate. Chiudono il percorso trenta voci di glossario e quindici problemi, cinque per ciascuno dei tre livelli di difficoltà."
     ]
    },
-   "parole": 22724,
+   "parole": 22746,
    "autovalutazione": 3100,
    "moduli": [
     {
@@ -52967,7 +52967,7 @@
      "tipo": "capitolo",
      "livello": "base",
      "minuti": 50,
-     "parole": 1615,
+     "parole": 1637,
      "autovalutazione": 124,
      "esercizi": 4,
      "sezioni": [
@@ -53567,7 +53567,7 @@
      "Alcuni moduli raccontano come queste idee entrarono nella matematica, da Eulero a Mandelbrot, e come un astrolabio trasporta il cielo su un piano conservando i cerchi; altri presentano gli errori più frequenti, un mondo immaginato da Poincaré dentro un cratere, un globo di vetro su cui si disegnano triangoli, i canali ramificati scavati dal ghiaccio che sublima, i messaggi cifrati di una sonda, le raffiche di polvere registrate da una stazione, il binario curvo di una miniera, ciò che questi metodi non garantiscono, i cristalli giganti di gesso con le loro simmetrie e i rifugi da assegnare ai quartieri della colonia. Il percorso termina con trenta voci di glossario e con quindici problemi graduati in tre livelli."
     ]
    },
-   "parole": 22107,
+   "parole": 22149,
    "autovalutazione": 3076,
    "moduli": [
     {
@@ -53609,7 +53609,7 @@
      "tipo": "capitolo",
      "livello": "applica",
      "minuti": 50,
-     "parole": 1530,
+     "parole": 1572,
      "autovalutazione": 149,
      "esercizi": 4,
      "sezioni": [
@@ -54165,7 +54165,7 @@
      "Alcuni moduli raccontano come queste idee entrarono nella matematica, da Pascal e Fermat a Shannon e a Ulam, e come un rivelatore di luce raccoglie fotoni casuali in un'immagine nitida; altri presentano gli errori più frequenti, i poligoni di sale che illustrano una dipendenza dal solo presente, le corde gettate su un disco in una miniera, i meteoroidi che colpiscono la superficie, la telemetria compressa di una sonda, i giorni di polvere registrati da una stazione, il campionamento di una miniera esaurita, ciò che questi metodi non garantiscono, i granelli di una duna che saltano a caso e un test per un fungo parassita. Il percorso termina con trenta voci di glossario e con quindici problemi, cinque per ciascun livello di difficoltà."
     ]
    },
-   "parole": 22125,
+   "parole": 22154,
    "autovalutazione": 3213,
    "moduli": [
     {
@@ -54241,7 +54241,7 @@
      "tipo": "capitolo",
      "livello": "approfondisci",
      "minuti": 55,
-     "parole": 1648,
+     "parole": 1677,
      "autovalutazione": 169,
      "esercizi": 4,
      "sezioni": [
@@ -54794,7 +54794,7 @@
      "Alcuni moduli raccontano come queste idee entrarono nella matematica, dalle tavolette babilonesi a Newton, a Banach e allo studio del caos, e come un calcolatore di orbite risolve l'equazione di Keplero; altri presentano gli errori più frequenti, una mappa stesa sul terreno che illustra un punto fisso, un laboratorio di radici cubiche in una miniera, la temperatura di ebollizione di una sorgente e la sua sensibilità alla pressione, le misure di un termometro che si avvicina all'equilibrio, il software di una sonda che deriva con i numeri duali, le pompe di una miniera esaurita che oscillavano, ciò che questi metodi non garantiscono, il ponte fra le iterazioni e l'apprendimento automatico e le decisioni di una comunità che si affida ai modelli. In chiusura si trovano un glossario di trenta voci e quindici problemi distribuiti su tre livelli."
     ]
    },
-   "parole": 22221,
+   "parole": 22250,
    "autovalutazione": 2824,
    "moduli": [
     {
@@ -54804,7 +54804,7 @@
      "tipo": "capitolo",
      "livello": "base",
      "minuti": 50,
-     "parole": 1521,
+     "parole": 1550,
      "autovalutazione": 150,
      "esercizi": 4,
      "sezioni": [
@@ -55424,7 +55424,7 @@
      "Alcuni moduli raccontano come queste idee entrarono nella scienza, da Fourier e dal calore ai Bragg e al calcolo veloce, e come un fotometro trova i periodi nella luce di una stella; altri presentano gli errori più frequenti, un ricevitore radio che illustra il calcolo di un coefficiente, un laboratorio sulle frequenze di una macchina in miniera, il calore del giorno che scende nel suolo di un cratere, la telemetria di una sonda campionata troppo di rado, le temperature registrate a due profondità da una stazione, un guasto che una miniera non riuscì a vedere, ciò che questi metodi non garantiscono, le increspature della sabbia lette come un reticolo e la ripartizione delle frequenze radio fra le comunità. Il percorso si chiude con trenta voci di glossario e con quindici problemi su tre livelli di difficoltà."
     ]
    },
-   "parole": 22090,
+   "parole": 22121,
    "autovalutazione": 2990,
    "moduli": [
     {
@@ -55466,7 +55466,7 @@
      "tipo": "capitolo",
      "livello": "applica",
      "minuti": 50,
-     "parole": 1507,
+     "parole": 1538,
      "autovalutazione": 165,
      "esercizi": 4,
      "sezioni": [
@@ -56050,7 +56050,7 @@
      "Alcuni moduli raccontano come queste idee entrarono nella scienza, da Ohm e Kirchhoff ai bilanci chimici e alla teoria dei giochi; altri presentano un'analogia fra le vasche di travertino e un circuito, un laboratorio con resistori recuperati e una passeggiata giocata con i dadi, la stima dell'idrogeno e dello zolfo che passano per la lavorazione dei minerali, gli errori più frequenti, il ponte di misura di un termometro a resistenza, un dialogo fra i cavi di un relitto, i gas misurati nelle serre, la ventilazione di una miniera chiusa, i limiti di questi bilanci, le strategie che si alternano negli animali e la scelta di un nuovo cavo per la rete della colonia. Chiudono il percorso un glossario di trenta voci e quindici problemi distribuiti su tre livelli."
     ]
    },
-   "parole": 26024,
+   "parole": 26069,
    "autovalutazione": 4361,
    "moduli": [
     {
@@ -56130,7 +56130,7 @@
      "tipo": "capitolo",
      "livello": "approfondisci",
      "minuti": 55,
-     "parole": 2245,
+     "parole": 2290,
      "autovalutazione": 271,
      "esercizi": 4,
      "sezioni": [
@@ -56677,7 +56677,7 @@
      "Alcuni moduli raccontano come queste idee entrarono nella scienza, da Fourier e Reynolds a Boltzmann, Sørensen e Keplero; altri presentano un'analogia fra due stanze e una reazione reversibile, un laboratorio con dadi che decadono e strati di plastica colorata, la stima delle dimensioni di un cratere, gli errori più frequenti, l'elettrodo che misura il pH nelle serre, un dialogo sull'aria che la sonda attraversò scendendo, le lune misurate da un osservatorio, l'acqua acida di una miniera di ghiaccio, i limiti dei modelli di equilibrio, la vita dei microrganismi dove la viscosità domina e la decisione sui materiali radioattivi del reattore. Concludono il percorso trenta voci di glossario e quindici problemi graduati."
     ]
    },
-   "parole": 22417,
+   "parole": 22444,
    "autovalutazione": 3785,
    "moduli": [
     {
@@ -56720,7 +56720,7 @@
      "tipo": "capitolo",
      "livello": "applica",
      "minuti": 55,
-     "parole": 1562,
+     "parole": 1589,
      "autovalutazione": 213,
      "esercizi": 4,
      "sezioni": [
@@ -57302,7 +57302,7 @@
      "Alcuni moduli raccontano come queste idee entrarono nella scienza, da Hooke e Hertz a Tyndall, Schrödinger e Born; altri presentano un'analogia fra le onde nelle vasche di travertino, le note di una corda e i livelli di una scatola, un laboratorio con molle recuperate da un relitto, la stima delle vibrazioni dell'acqua di una sorgente calda, gli errori più frequenti, l'orologio al quarzo di un osservatorio, un dialogo sul paracadute oscillante di una sonda, le oscillazioni di un pennone registrate da una stazione, una pompa che vibrava in una miniera, i limiti dei modelli lineari e quantistici, le vibrazioni delle proteine studiate in un avamposto e una passerella pedonale fra le isole. Il percorso termina con un glossario di trenta voci e una raccolta di quindici problemi graduati."
     ]
    },
-   "parole": 22280,
+   "parole": 22316,
    "autovalutazione": 3262,
    "moduli": [
     {
@@ -57344,7 +57344,7 @@
      "tipo": "capitolo",
      "livello": "applica",
      "minuti": 50,
-     "parole": 1585,
+     "parole": 1621,
      "autovalutazione": 132,
      "esercizi": 3,
      "sezioni": [
@@ -61031,7 +61031,7 @@
      "Alcuni moduli raccontano come si è passati dall'idea antica che ogni moto richieda un motore all'inerzia di Galileo e di Newton, e come è nato lo strumento che misura le forze; altri seguono la colonia mentre misura l'attrito della sabbia, tara un dinamometro, rimorchia un rover in salita e discute se rendere obbligatorie le cinture di sicurezza. Il percorso termina con una banca di problemi divisa in tre livelli."
     ]
    },
-   "parole": 22143,
+   "parole": 22291,
    "autovalutazione": 3336,
    "moduli": [
     {
@@ -61077,7 +61077,7 @@
      "tipo": "capitolo",
      "livello": "applica",
      "minuti": 50,
-     "parole": 1801,
+     "parole": 1859,
      "autovalutazione": 141,
      "esercizi": 2,
      "sezioni": [
@@ -61188,7 +61188,7 @@
      "tipo": "laboratorio",
      "livello": "base",
      "minuti": 30,
-     "parole": 1087,
+     "parole": 1138,
      "autovalutazione": 116,
      "esercizi": 2,
      "sezioni": [
@@ -61255,7 +61255,7 @@
      "tipo": "dimostrazione",
      "livello": "approfondisci",
      "minuti": 40,
-     "parole": 1057,
+     "parole": 1096,
      "autovalutazione": 110,
      "esercizi": 2,
      "sezioni": [
@@ -62915,7 +62915,7 @@
      "Alcuni moduli raccontano come nel Seicento si scoprirono le leggi degli urti e come un pendolo misurò per la prima volta la velocità dei proiettili; altri seguono la colonia mentre progetta i paraurti dei moli, misura i rimbalzi sulle terrazze di travertino, discute con una navigatrice del villaggio il moto di una canoa e osserva da un vecchio osservatorio i detriti che affollano l'orbita della Terra. Alla fine del percorso c'è una banca di problemi disposta su tre livelli."
     ]
    },
-   "parole": 22182,
+   "parole": 22192,
    "autovalutazione": 3165,
    "moduli": [
     {
@@ -63467,7 +63467,7 @@
      "tipo": "sintesi",
      "livello": "base",
      "minuti": 20,
-     "parole": 1050,
+     "parole": 1060,
      "autovalutazione": 232,
      "esercizi": 3,
      "sezioni": [
@@ -65509,7 +65509,7 @@
      "Alcuni moduli raccontano come una cometa tornò nel 1758 all'appuntamento previsto da Halley e come l'ascolto del primo satellite artificiale diede origine alla navigazione satellitare; altri seguono la colonia mentre cronometra i passaggi dei suoi satelliti dal bordo di un cratere, stima quanta velocità costa ogni viaggio, studia l'incidente di una navetta che accelerò verso una stazione e la mancò, e discute a chi appartengano le orbite migliori attorno al pianeta. In chiusura, un glossario ragionato e una banca di problemi su tre livelli."
     ]
    },
-   "parole": 22360,
+   "parole": 22376,
    "autovalutazione": 3296,
    "moduli": [
     {
@@ -65594,7 +65594,7 @@
      "tipo": "capitolo",
      "livello": "approfondisci",
      "minuti": 60,
-     "parole": 1550,
+     "parole": 1566,
      "autovalutazione": 136,
      "esercizi": 3,
      "sezioni": [
@@ -66156,7 +66156,7 @@
      "Alcuni moduli raccontano come Torricelli, Pascal e il cognato di Pascal pesarono l'aria salendo su una montagna e come un tubo inventato per misurare la corrente della Senna sia diventato lo strumento che dà la velocità agli aerei; altri seguono la colonia mentre misura la pressione sotto la barra del porto, svuota con le pompe una miniera allagata, indaga sulla cisterna di un avamposto abbandonato e discute con il villaggio la costruzione di una diga sul fiume. Concludono il percorso un glossario ragionato e quindici problemi divisi in tre livelli di difficoltà."
     ]
    },
-   "parole": 22327,
+   "parole": 22354,
    "autovalutazione": 3000,
    "moduli": [
     {
@@ -66201,7 +66201,7 @@
      "tipo": "capitolo",
      "livello": "applica",
      "minuti": 55,
-     "parole": 2114,
+     "parole": 2141,
      "autovalutazione": 241,
      "esercizi": 4,
      "sezioni": [
@@ -66785,7 +66785,7 @@
      "Alcuni moduli raccontano come Archimede avrebbe smascherato l'orafo che aveva falsificato la corona di Gerone e come un piccolo strumento galleggiante, già noto nella tarda antichità, sia diventato il densimetro dei laboratori; altri seguono la colonia mentre pesa i cristalli giganti di una caverna, stima che cosa galleggerebbe sul lago di lava, separa i minerali della miniera con le bolle, indaga sull'avamposto abbandonato in una conca piena di gas e discute se gonfiare i dirigibili con l'idrogeno o con l'elio. Chiudono il lavoro un glossario ragionato e una raccolta di problemi graduati su tre livelli."
     ]
    },
-   "parole": 22105,
+   "parole": 22134,
    "autovalutazione": 3070,
    "moduli": [
     {
@@ -66795,7 +66795,7 @@
      "tipo": "capitolo",
      "livello": "base",
      "minuti": 55,
-     "parole": 1787,
+     "parole": 1816,
      "autovalutazione": 210,
      "esercizi": 4,
      "sezioni": [
@@ -68014,7 +68014,7 @@
      "Alcuni moduli raccontano come gli accademici di Parigi misurarono la velocità del suono con i colpi di cannone e come Laplace corresse l'errore di Newton, e come un microfono sia diventato uno strumento per esplorare altri mondi; altri seguono la colonia mentre fa vibrare una corda nelle serre, ascolta gli echi di un cratere, indaga sul drone precipitato per colpa del suo altimetro e sulla passerella di un avamposto che oscillava sotto i passi, e discute come avvertire tutti di un pericolo su un pianeta dove le sirene tacciono. In fondo al percorso stanno un glossario ragionato e una serie di problemi in tre livelli."
     ]
    },
-   "parole": 22105,
+   "parole": 22131,
    "autovalutazione": 3127,
    "moduli": [
     {
@@ -68060,7 +68060,7 @@
      "tipo": "capitolo",
      "livello": "applica",
      "minuti": 55,
-     "parole": 1597,
+     "parole": 1623,
      "autovalutazione": 194,
      "esercizi": 4,
      "sezioni": [
@@ -71142,7 +71142,7 @@
      "Alcuni moduli raccontano come si arrivò dalla bottiglia di Leida al condensatore e perché il generatore di Van de Graaff fu chiuso in una cisterna piena di gas compresso; altri seguono la colonia mentre stima l'energia di un fulmine caduto sul faro in rovina, misura con due fogli d'alluminio la costante dielettrica di una plastica, analizza le scintille registrate dalla prima spedizione nell'aria densa, indaga sui condensatori che fecero chiudere un avamposto e discute in consiglio quale tensione portare dentro le case. In fondo al percorso stanno un glossario commentato delle parole del potenziale e quindici problemi su tre livelli di difficoltà."
     ]
    },
-   "parole": 22302,
+   "parole": 22333,
    "autovalutazione": 3095,
    "moduli": [
     {
@@ -71188,7 +71188,7 @@
      "tipo": "capitolo",
      "livello": "applica",
      "minuti": 55,
-     "parole": 1649,
+     "parole": 1680,
      "autovalutazione": 201,
      "esercizi": 4,
      "sezioni": [
@@ -71793,7 +71793,7 @@
      "Alcuni moduli raccontano come Georg Ohm trovò la sua legge contro il parere dei contemporanei e come un ponte di resistenze misura la temperatura della stazione meteorologica; altri seguono la colonia mentre stima la lentezza degli elettroni nel cavo del reattore, misura la resistenza della linea nelle stagioni del pianeta, indaga sulla batteria che sembrava carica e lasciò al buio un avamposto, cerca il ghiaccio sotto la regolite con la corrente e discute in consiglio chi debba restare senza energia quando la luce manca. Il percorso si conclude con un glossario commentato e con quindici problemi distribuiti su tre livelli."
     ]
    },
-   "parole": 22241,
+   "parole": 22264,
    "autovalutazione": 3226,
    "moduli": [
     {
@@ -71839,7 +71839,7 @@
      "tipo": "capitolo",
      "livello": "applica",
      "minuti": 55,
-     "parole": 1508,
+     "parole": 1531,
      "autovalutazione": 187,
      "esercizi": 5,
      "sezioni": [
@@ -73710,7 +73710,7 @@
      "Alcuni moduli raccontano come la pressione della luce fu misurata all'inizio del Novecento e come un radiometro della stazione misura i watt che arrivano dalla stella; altri seguono la colonia mentre verifica la legge di Malus con gli schermi dei telefoni, ricostruisce dai registri della prima spedizione la trasparenza dell'aria, indaga sul satellite a pallone che l'avamposto di Vaar perse per colpa della luce e discute in consiglio dove installare la nuova antenna di trasmissione. Un glossario delle parole della luce e quindici problemi su tre livelli completano il percorso."
     ]
    },
-   "parole": 22181,
+   "parole": 22308,
    "autovalutazione": 3123,
    "moduli": [
     {
@@ -73720,7 +73720,7 @@
      "tipo": "capitolo",
      "livello": "base",
      "minuti": 45,
-     "parole": 1525,
+     "parole": 1567,
      "autovalutazione": 133,
      "esercizi": 5,
      "sezioni": [
@@ -73757,7 +73757,7 @@
      "tipo": "capitolo",
      "livello": "applica",
      "minuti": 45,
-     "parole": 1711,
+     "parole": 1758,
      "autovalutazione": 171,
      "esercizi": 4,
      "sezioni": [
@@ -73792,7 +73792,7 @@
      "tipo": "capitolo",
      "livello": "approfondisci",
      "minuti": 50,
-     "parole": 1610,
+     "parole": 1648,
      "autovalutazione": 178,
      "esercizi": 5,
      "sezioni": [
@@ -74344,7 +74344,7 @@
      "Alcuni moduli raccontano come il cannocchiale passò dalle botteghe olandesi al cielo di Galileo e come un registratore a sfera di vetro misura le ore di sole; altri seguono la colonia mentre misura la distanza focale di una lente, ricostruisce gli indici di rifrazione dei cristalli misurati dalla prima spedizione, indaga sull'incendio appiccato da una cupola di vetro e discute in consiglio un campo di specchi per produrre energia. Un glossario delle parole dell'ottica e quindici problemi su tre livelli completano il percorso."
     ]
    },
-   "parole": 22116,
+   "parole": 22374,
    "autovalutazione": 3147,
    "moduli": [
     {
@@ -74389,7 +74389,7 @@
      "tipo": "capitolo",
      "livello": "applica",
      "minuti": 45,
-     "parole": 1680,
+     "parole": 1732,
      "autovalutazione": 179,
      "esercizi": 5,
      "sezioni": [
@@ -74425,7 +74425,7 @@
      "tipo": "capitolo",
      "livello": "approfondisci",
      "minuti": 50,
-     "parole": 1704,
+     "parole": 1795,
      "autovalutazione": 200,
      "esercizi": 6,
      "sezioni": [
@@ -74560,7 +74560,7 @@
      "tipo": "dimostrazione",
      "livello": "approfondisci",
      "minuti": 40,
-     "parole": 1132,
+     "parole": 1167,
      "autovalutazione": 156,
      "esercizi": 4,
      "sezioni": [
@@ -74885,7 +74885,7 @@
      "tipo": "glossario",
      "livello": "base",
      "minuti": 25,
-     "parole": 852,
+     "parole": 932,
      "autovalutazione": 39,
      "esercizi": 2,
      "sezioni": [
@@ -74968,7 +74968,7 @@
      "Alcuni moduli raccontano come Thomas Young mostrò che la luce si comporta come un'onda e come un giroscopio a fibra ottica guida i rover senza bussola; altri seguono la colonia mentre misura la lunghezza d'onda di un laser con due fenditure, ricostruisce dai registri della prima spedizione la dilatazione di una sbarra contando le frange, indaga sulle finestre che lasciavano entrare il calore all'alba e al tramonto e discute in consiglio le esplosioni della miniera che disturbano l'interferometro. Un glossario delle parole dell'interferenza e quindici problemi su tre livelli completano il percorso."
     ]
    },
-   "parole": 22133,
+   "parole": 22504,
    "autovalutazione": 2969,
    "moduli": [
     {
@@ -75013,7 +75013,7 @@
      "tipo": "capitolo",
      "livello": "applica",
      "minuti": 45,
-     "parole": 1583,
+     "parole": 1621,
      "autovalutazione": 178,
      "esercizi": 5,
      "sezioni": [
@@ -75048,7 +75048,7 @@
      "tipo": "capitolo",
      "livello": "approfondisci",
      "minuti": 50,
-     "parole": 1568,
+     "parole": 1664,
      "autovalutazione": 148,
      "esercizi": 5,
      "sezioni": [
@@ -75181,7 +75181,7 @@
      "tipo": "dimostrazione",
      "livello": "approfondisci",
      "minuti": 40,
-     "parole": 1165,
+     "parole": 1260,
      "autovalutazione": 128,
      "esercizi": 4,
      "sezioni": [
@@ -75215,7 +75215,7 @@
      "tipo": "errore",
      "livello": "base",
      "minuti": 25,
-     "parole": 1019,
+     "parole": 1068,
      "autovalutazione": 107,
      "esercizi": 3,
      "sezioni": [
@@ -75515,7 +75515,7 @@
      "tipo": "glossario",
      "livello": "base",
      "minuti": 25,
-     "parole": 1071,
+     "parole": 1164,
      "autovalutazione": 57,
      "esercizi": 2,
      "sezioni": [
@@ -75600,7 +75600,7 @@
      "Alcuni moduli raccontano come in due secoli si passò dalle frange ai bordi delle ombre di Grimaldi ai reticoli di Fraunhofer, e come il diffrattometro della stazione riconosce i minerali della polvere; altri seguono la base mentre misura con un laser il passo di un disco e lo spessore di un capello, ricostruisce dai registri della prima spedizione la velocità del pianeta lungo la sua orbita, indaga su una stella doppia scoperta per errore dietro una rete di protezione e discute in consiglio se riservare un cratere a un radiotelescopio o ai detriti della miniera. Un glossario delle parole della diffrazione e quindici problemi su tre livelli completano il percorso."
     ]
    },
-   "parole": 22128,
+   "parole": 22351,
    "autovalutazione": 2981,
    "moduli": [
     {
@@ -75643,7 +75643,7 @@
      "tipo": "capitolo",
      "livello": "applica",
      "minuti": 50,
-     "parole": 1536,
+     "parole": 1584,
      "autovalutazione": 124,
      "esercizi": 3,
      "sezioni": [
@@ -75677,7 +75677,7 @@
      "tipo": "capitolo",
      "livello": "approfondisci",
      "minuti": 55,
-     "parole": 1531,
+     "parole": 1628,
      "autovalutazione": 114,
      "esercizi": 3,
      "sezioni": [
@@ -75899,7 +75899,7 @@
      "tipo": "strumento",
      "livello": "applica",
      "minuti": 35,
-     "parole": 1277,
+     "parole": 1312,
      "autovalutazione": 152,
      "esercizi": 4,
      "sezioni": [
@@ -76124,7 +76124,7 @@
      "tipo": "glossario",
      "livello": "base",
      "minuti": 25,
-     "parole": 1052,
+     "parole": 1095,
      "autovalutazione": 46,
      "esercizi": 2,
      "sezioni": [
@@ -76211,7 +76211,7 @@
      "Alcuni moduli raccontano come le astronome di Harvard ordinarono gli spettri di centinaia di migliaia di stelle e come Hertzsprung e Russell scoprirono la sequenza principale, e come una termocamera legge la temperatura del ghiaccio a distanza; altri seguono il borgo mentre misura la luce della stella con una piastra annerita, ricostruisce dai registri della prima spedizione la temperatura e il raggio della stella dai suoi colori, indaga sulle piante gelate in una serra in cui l'aria restava tiepida e discute in consiglio la polvere della miniera che scurisce il ghiaccio. Un glossario delle parole della radiazione e quindici problemi su tre livelli completano il percorso."
     ]
    },
-   "parole": 22041,
+   "parole": 22392,
    "autovalutazione": 3015,
    "moduli": [
     {
@@ -76221,7 +76221,7 @@
      "tipo": "capitolo",
      "livello": "base",
      "minuti": 50,
-     "parole": 1563,
+     "parole": 1617,
      "autovalutazione": 132,
      "esercizi": 3,
      "sezioni": [
@@ -76287,7 +76287,7 @@
      "tipo": "capitolo",
      "livello": "approfondisci",
      "minuti": 55,
-     "parole": 1579,
+     "parole": 1643,
      "autovalutazione": 189,
      "esercizi": 4,
      "sezioni": [
@@ -76416,7 +76416,7 @@
      "tipo": "dimostrazione",
      "livello": "approfondisci",
      "minuti": 45,
-     "parole": 1108,
+     "parole": 1171,
      "autovalutazione": 104,
      "esercizi": 4,
      "sezioni": [
@@ -76482,7 +76482,7 @@
      "tipo": "scoperta",
      "livello": "base",
      "minuti": 30,
-     "parole": 1279,
+     "parole": 1327,
      "autovalutazione": 124,
      "esercizi": 4,
      "sezioni": [
@@ -76673,7 +76673,7 @@
      "tipo": "ponte",
      "livello": "approfondisci",
      "minuti": 40,
-     "parole": 1300,
+     "parole": 1359,
      "autovalutazione": 164,
      "esercizi": 4,
      "sezioni": [
@@ -76738,7 +76738,7 @@
      "tipo": "glossario",
      "livello": "base",
      "minuti": 25,
-     "parole": 1037,
+     "parole": 1100,
      "autovalutazione": 40,
      "esercizi": 2,
      "sezioni": [
@@ -76824,7 +76824,7 @@
      "Alcuni moduli raccontano come Cavendish e Faraday mostrarono che un guscio conduttore resta vuoto di campo e come un gravimetro calato in una miniera misura la densità del pianeta; altri seguono il borgo mentre costruisce un condensatore con la pellicola per alimenti, ricostruisce dai registri della prima spedizione il campo elettrico dell'aria salendo con un pallone, indaga sui sensori delle serre che leggevano un'umidità sbagliata e discute in consiglio come accumulare l'energia della sorgente calda. Un glossario delle parole del campo e quindici problemi su tre livelli completano il percorso."
     ]
    },
-   "parole": 22150,
+   "parole": 22533,
    "autovalutazione": 2977,
    "moduli": [
     {
@@ -76834,7 +76834,7 @@
      "tipo": "capitolo",
      "livello": "base",
      "minuti": 50,
-     "parole": 1654,
+     "parole": 1714,
      "autovalutazione": 129,
      "esercizi": 3,
      "sezioni": [
@@ -76869,7 +76869,7 @@
      "tipo": "capitolo",
      "livello": "applica",
      "minuti": 50,
-     "parole": 1647,
+     "parole": 1753,
      "autovalutazione": 142,
      "esercizi": 3,
      "sezioni": [
@@ -76905,7 +76905,7 @@
      "tipo": "capitolo",
      "livello": "approfondisci",
      "minuti": 55,
-     "parole": 1686,
+     "parole": 1756,
      "autovalutazione": 132,
      "esercizi": 3,
      "sezioni": [
@@ -77036,7 +77036,7 @@
      "tipo": "dimostrazione",
      "livello": "approfondisci",
      "minuti": 45,
-     "parole": 1179,
+     "parole": 1268,
      "autovalutazione": 115,
      "esercizi": 3,
      "sezioni": [
@@ -77358,7 +77358,7 @@
      "tipo": "glossario",
      "livello": "base",
      "minuti": 25,
-     "parole": 983,
+     "parole": 1041,
      "autovalutazione": 47,
      "esercizi": 2,
      "sezioni": [
@@ -77445,7 +77445,7 @@
      "Alcuni moduli raccontano come un contatore Geiger che taceva rivelò le fasce di Van Allen e come le stromatoliti della laguna conservano nel rapporto fra gli isotopi del carbonio la firma della vita; altri seguono la base mentre misura il rapporto fra carica e massa dell'elettrone con un vecchio tubo della prima spedizione, legge i registri di una sonda caduta che misurava il vento della stella, indaga sui contatori delle serre che sbagliavano i litri d'acqua e discute in consiglio se costruire un ciclotrone per l'infermeria. Un glossario delle parole delle cariche in moto e quindici problemi su tre livelli completano il percorso."
     ]
    },
-   "parole": 22173,
+   "parole": 22537,
    "autovalutazione": 3149,
    "moduli": [
     {
@@ -77455,7 +77455,7 @@
      "tipo": "capitolo",
      "livello": "base",
      "minuti": 50,
-     "parole": 1533,
+     "parole": 1635,
      "autovalutazione": 126,
      "esercizi": 3,
      "sezioni": [
@@ -77488,7 +77488,7 @@
      "tipo": "capitolo",
      "livello": "applica",
      "minuti": 50,
-     "parole": 1512,
+     "parole": 1563,
      "autovalutazione": 147,
      "esercizi": 3,
      "sezioni": [
@@ -77523,7 +77523,7 @@
      "tipo": "capitolo",
      "livello": "approfondisci",
      "minuti": 55,
-     "parole": 1657,
+     "parole": 1770,
      "autovalutazione": 164,
      "esercizi": 3,
      "sezioni": [
@@ -77807,7 +77807,7 @@
      "tipo": "dati",
      "livello": "applica",
      "minuti": 35,
-     "parole": 1181,
+     "parole": 1228,
      "autovalutazione": 143,
      "esercizi": 4,
      "sezioni": [
@@ -77972,7 +77972,7 @@
      "tipo": "glossario",
      "livello": "base",
      "minuti": 25,
-     "parole": 1201,
+     "parole": 1252,
      "autovalutazione": 71,
      "esercizi": 2,
      "sezioni": [
@@ -78058,7 +78058,7 @@
      "Alcuni moduli raccontano come le strisce magnetiche del fondo oceanico rivelarono che la Terra inverte il suo campo e come le inversioni registrate nei calcari di Gubbio permisero di datare l'estinzione dei dinosauri; altri seguono il borgo mentre misura il campo di una calamita con il telefono, legge i dati di una sonda che si avvicinava al pianeta, indaga su un carrello delle serre che perdeva la strada e discute in consiglio il percorso di una grande linea elettrica attraverso i poligoni della piana. Un glossario delle parole delle correnti e dei campi e quindici problemi su tre livelli completano il percorso."
     ]
    },
-   "parole": 22148,
+   "parole": 22556,
    "autovalutazione": 3026,
    "moduli": [
     {
@@ -78068,7 +78068,7 @@
      "tipo": "capitolo",
      "livello": "base",
      "minuti": 50,
-     "parole": 1528,
+     "parole": 1631,
      "autovalutazione": 142,
      "esercizi": 3,
      "sezioni": [
@@ -78102,7 +78102,7 @@
      "tipo": "capitolo",
      "livello": "applica",
      "minuti": 50,
-     "parole": 1519,
+     "parole": 1565,
      "autovalutazione": 148,
      "esercizi": 3,
      "sezioni": [
@@ -78137,7 +78137,7 @@
      "tipo": "capitolo",
      "livello": "approfondisci",
      "minuti": 55,
-     "parole": 1541,
+     "parole": 1655,
      "autovalutazione": 105,
      "esercizi": 3,
      "sezioni": [
@@ -78268,7 +78268,7 @@
      "tipo": "dimostrazione",
      "livello": "approfondisci",
      "minuti": 45,
-     "parole": 1216,
+     "parole": 1261,
      "autovalutazione": 119,
      "esercizi": 3,
      "sezioni": [
@@ -78595,7 +78595,7 @@
      "tipo": "glossario",
      "livello": "base",
      "minuti": 25,
-     "parole": 1072,
+     "parole": 1172,
      "autovalutazione": 38,
      "esercizi": 2,
      "sezioni": [
@@ -78681,7 +78681,7 @@
      "Alcuni moduli raccontano come Karl Jansky scoprì per caso le onde radio della Via Lattea e come Grote Reber costruì nel giardino di casa il primo radiotelescopio a parabola; altri seguono la colonia mentre misura la risonanza di una bobina e di un condensatore con gli strumenti della prima spedizione, legge i registri della radio di una sonda caduta, indaga su un relè delle serre che distruggeva i suoi interruttori e discute in consiglio se creare una zona di silenzio radio attorno all'osservatorio. Un glossario delle parole dell'induzione e quindici problemi su tre livelli completano il percorso."
     ]
    },
-   "parole": 22171,
+   "parole": 22324,
    "autovalutazione": 2961,
    "moduli": [
     {
@@ -78691,7 +78691,7 @@
      "tipo": "capitolo",
      "livello": "base",
      "minuti": 50,
-     "parole": 1508,
+     "parole": 1558,
      "autovalutazione": 140,
      "esercizi": 3,
      "sezioni": [
@@ -78725,7 +78725,7 @@
      "tipo": "capitolo",
      "livello": "applica",
      "minuti": 50,
-     "parole": 1608,
+     "parole": 1654,
      "autovalutazione": 100,
      "esercizi": 3,
      "sezioni": [
@@ -78760,7 +78760,7 @@
      "tipo": "capitolo",
      "livello": "approfondisci",
      "minuti": 55,
-     "parole": 1562,
+     "parole": 1619,
      "autovalutazione": 151,
      "esercizi": 3,
      "sezioni": [
@@ -79308,7 +79308,7 @@
      "Alcuni moduli raccontano come Otto Stern e Walther Gerlach videro nel 1922 un fascio d'argento dividersi in due, con l'aiuto involontario del fumo di un sigaro economico, e come la sonda Mars Global Surveyor scoprì, grazie a un guasto, la crosta magnetizzata di Marte; altri seguono la colonia mentre fa respingere un acino d'uva da una calamita nelle serre, ricava da una tangente iperbolica il freddo di un vecchio rivelatore, recupera i magneti dei motori di un relitto bruciato, ricostruisce la storia di una miniera aperta dove una bussola prometteva ferro e discute in consiglio se estrarre le terre rare per i suoi magneti. Un glossario delle parole del magnetismo e quindici problemi su tre livelli completano il percorso."
     ]
    },
-   "parole": 22153,
+   "parole": 22366,
    "autovalutazione": 2989,
    "moduli": [
     {
@@ -79349,7 +79349,7 @@
      "tipo": "capitolo",
      "livello": "applica",
      "minuti": 50,
-     "parole": 1626,
+     "parole": 1663,
      "autovalutazione": 119,
      "esercizi": 3,
      "sezioni": [
@@ -79381,7 +79381,7 @@
      "tipo": "capitolo",
      "livello": "approfondisci",
      "minuti": 55,
-     "parole": 1639,
+     "parole": 1679,
      "autovalutazione": 137,
      "esercizi": 3,
      "sezioni": [
@@ -79473,7 +79473,7 @@
      "tipo": "stima",
      "livello": "applica",
      "minuti": 35,
-     "parole": 1244,
+     "parole": 1287,
      "autovalutazione": 112,
      "esercizi": 3,
      "sezioni": [
@@ -79567,7 +79567,7 @@
      "tipo": "scoperta",
      "livello": "base",
      "minuti": 30,
-     "parole": 1125,
+     "parole": 1173,
      "autovalutazione": 132,
      "esercizi": 3,
      "sezioni": [
@@ -79805,7 +79805,7 @@
      "tipo": "glossario",
      "livello": "base",
      "minuti": 25,
-     "parole": 1073,
+     "parole": 1118,
      "autovalutazione": 61,
      "esercizi": 2,
      "sezioni": [
@@ -79891,7 +79891,7 @@
      "Alcuni moduli raccontano come Joseph Hafele e Richard Keating portarono nel 1971 quattro orologi atomici attorno al mondo su voli di linea, comprando un posto a sedere per ciascuno, e come la relatività spieghi il colore dell'oro e il mercurio liquido; altri seguono la colonia mentre conta i muoni che arrivano sotto la sua aria densissima, regola gli orologi dei satelliti prima del lancio, misura il getto di un quasar, scopre perché i rilievi di una miniera si spostavano di qualche metro al giorno e discute con il villaggio quale debba essere l'ora ufficiale del pianeta. Un glossario delle parole della relatività e quindici problemi su tre livelli completano il percorso."
     ]
    },
-   "parole": 22120,
+   "parole": 22344,
    "autovalutazione": 2892,
    "moduli": [
     {
@@ -79901,7 +79901,7 @@
      "tipo": "capitolo",
      "livello": "base",
      "minuti": 50,
-     "parole": 1534,
+     "parole": 1639,
      "autovalutazione": 135,
      "esercizi": 3,
      "sezioni": [
@@ -79965,7 +79965,7 @@
      "tipo": "capitolo",
      "livello": "approfondisci",
      "minuti": 55,
-     "parole": 1535,
+     "parole": 1580,
      "autovalutazione": 115,
      "esercizi": 3,
      "sezioni": [
@@ -80394,7 +80394,7 @@
      "tipo": "glossario",
      "livello": "base",
      "minuti": 25,
-     "parole": 973,
+     "parole": 1047,
      "autovalutazione": 43,
      "esercizi": 2,
      "sezioni": [
@@ -80480,7 +80480,7 @@
      "Alcuni moduli raccontano come Jules Janssen e Norman Lockyer trovarono l'elio nella luce del Sole durante un'eclissi del 1868, ventisette anni prima che qualcuno lo trovasse sulla Terra, e come Henry Moseley ordinò gli elementi con i raggi X prima di morire in guerra; altri seguono la colonia mentre misura con un laser le nubi di ghiaccio dell'alta atmosfera, legge lo spettro delle aurore, ricava la velocità del pianeta dalle righe della stella, scopre perché una compagna annunciata da un avamposto era un errore di calibrazione e discute in consiglio quale luce dare al faro del porto. Un glossario delle parole degli atomi e quindici problemi su tre livelli completano il percorso."
     ]
    },
-   "parole": 22165,
+   "parole": 22407,
    "autovalutazione": 3146,
    "moduli": [
     {
@@ -80490,7 +80490,7 @@
      "tipo": "capitolo",
      "livello": "base",
      "minuti": 50,
-     "parole": 1513,
+     "parole": 1557,
      "autovalutazione": 108,
      "esercizi": 3,
      "sezioni": [
@@ -80522,7 +80522,7 @@
      "tipo": "capitolo",
      "livello": "applica",
      "minuti": 50,
-     "parole": 1571,
+     "parole": 1620,
      "autovalutazione": 146,
      "esercizi": 4,
      "sezioni": [
@@ -80678,7 +80678,7 @@
      "tipo": "dimostrazione",
      "livello": "approfondisci",
      "minuti": 45,
-     "parole": 1199,
+     "parole": 1299,
      "autovalutazione": 127,
      "esercizi": 3,
      "sezioni": [
@@ -80983,7 +80983,7 @@
      "tipo": "glossario",
      "livello": "base",
      "minuti": 25,
-     "parole": 1143,
+     "parole": 1192,
      "autovalutazione": 63,
      "esercizi": 2,
      "sezioni": [
@@ -81067,7 +81067,7 @@
      "Alcuni moduli raccontano come Henri Becquerel trovò per caso la radioattività in un cassetto, come Wolfgang Pauli inventò il neutrino per salvare la conservazione dell'energia e come Clair Patterson misurò l'età della Terra; altri seguono la colonia mentre data la foresta pietrificata e un meteorite, ricostruisce dalla potenza residua di un generatore l'età di una sonda abbandonata, conta il radon nelle gallerie e discute in consiglio con quale pietra costruire le nuove case. Un glossario delle parole del nucleo e quindici problemi su tre livelli completano il percorso."
     ]
    },
-   "parole": 22107,
+   "parole": 22406,
    "autovalutazione": 3332,
    "moduli": [
     {
@@ -81077,7 +81077,7 @@
      "tipo": "capitolo",
      "livello": "base",
      "minuti": 50,
-     "parole": 1776,
+     "parole": 1875,
      "autovalutazione": 148,
      "esercizi": 4,
      "sezioni": [
@@ -81138,7 +81138,7 @@
      "tipo": "capitolo",
      "livello": "approfondisci",
      "minuti": 55,
-     "parole": 1626,
+     "parole": 1678,
      "autovalutazione": 230,
      "esercizi": 4,
      "sezioni": [
@@ -81256,7 +81256,7 @@
      "tipo": "dimostrazione",
      "livello": "approfondisci",
      "minuti": 45,
-     "parole": 1100,
+     "parole": 1143,
      "autovalutazione": 109,
      "esercizi": 3,
      "sezioni": [
@@ -81556,7 +81556,7 @@
      "tipo": "glossario",
      "livello": "base",
      "minuti": 25,
-     "parole": 1062,
+     "parole": 1167,
      "autovalutazione": 103,
      "esercizi": 2,
      "sezioni": [
@@ -81639,7 +81639,7 @@
      "Alcuni moduli raccontano come Lise Meitner e Otto Frisch capirono la fissione durante una passeggiata nella neve, come Raymond Davis contò per trent'anni gli atomi d'argon prodotti dai neutrini del Sole e come un reattore americano si spense da solo per un veleno che nessuno aveva previsto; altri seguono la colonia mentre misura la luminosità e la massa della sua stella, calcola quanto idrogeno brucia ogni secondo, costruisce un rivelatore di antineutrini in miniera e discute in consiglio se trarre la nuova energia dall'uranio o dal calore del vulcano. Un glossario delle parole della fusione e quindici problemi su tre livelli completano il percorso."
     ]
    },
-   "parole": 22125,
+   "parole": 22473,
    "autovalutazione": 2977,
    "moduli": [
     {
@@ -81649,7 +81649,7 @@
      "tipo": "capitolo",
      "livello": "base",
      "minuti": 50,
-     "parole": 1523,
+     "parole": 1574,
      "autovalutazione": 169,
      "esercizi": 4,
      "sezioni": [
@@ -81678,7 +81678,7 @@
      "tipo": "capitolo",
      "livello": "applica",
      "minuti": 50,
-     "parole": 1625,
+     "parole": 1726,
      "autovalutazione": 160,
      "esercizi": 4,
      "sezioni": [
@@ -81711,7 +81711,7 @@
      "tipo": "capitolo",
      "livello": "approfondisci",
      "minuti": 55,
-     "parole": 1654,
+     "parole": 1740,
      "autovalutazione": 166,
      "esercizi": 4,
      "sezioni": [
@@ -82148,7 +82148,7 @@
      "tipo": "glossario",
      "livello": "base",
      "minuti": 25,
-     "parole": 1124,
+     "parole": 1234,
      "autovalutazione": 65,
      "esercizi": 2,
      "sezioni": [
@@ -82231,7 +82231,7 @@
      "Alcuni moduli raccontano come Carl Anderson fotografò il primo positrone, come Vesto Slipher scoprì che le galassie si allontanano, come Vera Rubin trovò che le galassie ruotano troppo in fretta e come un annuncio cosmologico del 2014 si rivelò un errore di polvere; altri seguono la colonia mentre manda palloni oltre le nubi, misura con un piccolo telescopio la velocità di una galassia lontana, ripercorre i primi tre minuti dell'universo accanto alle stromatoliti della laguna, usa i muoni per guardare dentro un arco di roccia e discute con il Pagus Nourtal dove far cadere i palloni. Un glossario delle parole delle particelle e del cosmo e quindici problemi su tre livelli completano il percorso."
     ]
    },
-   "parole": 22144,
+   "parole": 22435,
    "autovalutazione": 3314,
    "moduli": [
     {
@@ -82273,7 +82273,7 @@
      "tipo": "capitolo",
      "livello": "applica",
      "minuti": 50,
-     "parole": 1505,
+     "parole": 1601,
      "autovalutazione": 133,
      "esercizi": 4,
      "sezioni": [
@@ -82304,7 +82304,7 @@
      "tipo": "capitolo",
      "livello": "approfondisci",
      "minuti": 55,
-     "parole": 1534,
+     "parole": 1591,
      "autovalutazione": 160,
      "esercizi": 4,
      "sezioni": [
@@ -82425,7 +82425,7 @@
      "tipo": "dimostrazione",
      "livello": "approfondisci",
      "minuti": 45,
-     "parole": 1099,
+     "parole": 1144,
      "autovalutazione": 112,
      "esercizi": 3,
      "sezioni": [
@@ -82726,7 +82726,7 @@
      "tipo": "glossario",
      "livello": "base",
      "minuti": 25,
-     "parole": 1142,
+     "parole": 1235,
      "autovalutazione": 68,
      "esercizi": 2,
      "sezioni": [

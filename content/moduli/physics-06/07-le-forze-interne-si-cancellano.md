@@ -54,6 +54,24 @@ $$ (12 + 8)\,a = 12\,g - 8\,g \qquad\Rightarrow\qquad a = g\,\frac{12 - 8}{12 + 
 
 L'accelerazione è un quinto di quella di gravità del pianeta: le due masse quasi uguali rallentano la caduta, e la cassa pesante scende con un moto uniformemente accelerato abbastanza lento da poterlo misurare con un cronometro. Per la tensione si studia una cassa sola, per esempio la leggera: $T - 8\,g = 8\,a$, da cui $T \approx {{tt|1}}$ N. La formula generale, con masse $m_1 > m_2$, è $T = 2\,m_1 m_2\,g/(m_1 + m_2)$: un valore compreso fra i due pesi, come deve essere.
 
+::: figura libro-atwood
+{"w":420,"h":380,"items":[
+{"t":"line","p":[140,12,280,12],"c":"ax","w":3},{"t":"line","p":[210,12,210,40],"c":"ax","w":2},
+{"t":"circle","p":[210,62,26],"c":"muted"},{"t":"circle","p":[210,62,4],"c":"ax"},
+{"t":"line","p":[184,62,184,240],"c":"ax","w":1.6},{"t":"line","p":[236,62,236,180],"c":"ax","w":1.6},
+{"t":"rect","p":[159,240,50,50],"c":"body","s":"m₁"},
+{"t":"rect","p":[206,180,60,60],"c":"body","s":"m₂"},
+{"t":"arrow","p":[196,240,196,196],"c":"force2","s":"T","off":[-2,-6],"a":"start"},
+{"t":"arrow","p":[184,290,184,345],"c":"force4","s":"m₁g","v":false,"off":[2,22]},
+{"t":"arrow","p":[252,180,252,136],"c":"force2","s":"T","off":[10,4],"a":"start"},
+{"t":"arrow","p":[236,240,236,310],"c":"force4","s":"m₂g","v":false,"off":[4,22]},
+{"t":"arrow","p":[110,290,110,245],"c":"force3","s":"a","off":[-14,10]},
+{"t":"arrow","p":[315,195,315,240],"c":"force3","s":"a","off":[14,0]}
+]}
+---
+Macchina di Atwood: due masse appese ai capi di una fune ideale che passa su una carrucola ideale. La tensione è la stessa sui due rami; la massa maggiore scende e la minore sale con accelerazioni dello stesso modulo.
+:::
+
 ## Un controllo con i casi limite {#limiti}
 
 La formula dell'accelerazione si verifica con tre casi limite. Se le due masse sono uguali, l'accelerazione è nulla: il sistema è in equilibrio, e la tensione vale il peso di ciascuna cassa. Se la massa leggera tende a zero, l'accelerazione tende a $g$: la cassa pesante cade liberamente, e la tensione tende a zero. Se una massa è molto più grande dell'altra, la tensione tende al doppio del peso della massa piccola: la massa grande cade quasi liberamente, e trascina la piccola verso l'alto con un'accelerazione quasi uguale a $g$. In tutti e tre i casi la formula dà il risultato che il buon senso si aspetta.

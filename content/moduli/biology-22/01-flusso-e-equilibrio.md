@@ -74,6 +74,12 @@ La prima riga e la terza contengono il fattore quattro che compare nella formula
 
 La seconda riga è la proprietà che rende la formula utile: un pianeta grande e uno piccolo alla stessa distanza, con lo stesso albedo, hanno la stessa temperatura di equilibrio.
 
+::: figura libro-bilancio
+{"w":760,"h":290,"items":[{"t":"arrow","p":[60,90,377.9,90],"c":"force","w":2,"head":8},{"t":"arrow","p":[60,120,350.8,120],"c":"force","w":2,"head":8},{"t":"arrow","p":[60,150,344.0,150],"c":"force","w":2,"head":8},{"t":"arrow","p":[60,180,350.8,180],"c":"force","w":2,"head":8},{"t":"arrow","p":[60,210,377.9,210],"c":"force","w":2,"head":8},{"t":"text","p":[60,72],"s":"luce della stella, flusso S","c":"force","size":12,"a":"start"},{"t":"circle","p":[420,150,70],"c":"body"},{"t":"line","p":[420,80,420,220],"c":"ax","w":1.4,"dash":true},{"t":"text","p":[420,242],"s":"sezione πR²","c":"ax","size":11},{"t":"arrow","p":[358,110,290,55],"c":"muted","w":1.8,"head":7},{"t":"text","p":[286,50],"s":"riflessa: frazione A","c":"muted","size":11,"a":"end"},{"t":"arrow","p":[406.8,75.2,399.9,35.8],"c":"force4","w":1.8,"head":7},{"t":"arrow","p":[458.0,84.2,478.0,49.5],"c":"force4","w":1.8,"head":7},{"t":"arrow","p":[491.4,124.0,529.0,110.3],"c":"force4","w":1.8,"head":7},{"t":"arrow","p":[491.4,176.0,529.0,189.7],"c":"force4","w":1.8,"head":7},{"t":"arrow","p":[458.0,215.8,478.0,250.5],"c":"force4","w":1.8,"head":7},{"t":"text","p":[550,70],"s":"infrarosso emesso","c":"force4","size":12,"a":"start"},{"t":"text","p":[550,86],"s":"da tutta la superficie, 4πR²","c":"force4","size":11,"a":"start"}]}
+---
+Bilancio energetico di un pianeta. La luce della stella è intercettata da un disco di area $\pi R^2$, e una frazione $A$ viene riflessa; la radiazione infrarossa è emessa da tutta la sfera, di area $4\pi R^2$. Il fattore quattro fra le due aree compare nella formula della temperatura di equilibrio.
+:::
+
 ## Il conto per {{pianeta}} {#conto}
 
 | Grandezza | Valore |

@@ -71,7 +71,7 @@ export function cleanExplore(value) {
 export const cleanScope = x => typeof x === 'string' && x.length <= 1600 && /^[A-Za-z0-9àèéìòù][A-Za-z0-9àèéìòù,-]*$/.test(x) ? x : null;
 export function cleanRun(v) {
     if (!v || typeof v !== 'object' || Array.isArray(v)) return null;
-    const word = x => typeof x === 'string' && x.length < 40 ? x : null;
+    const word = x => typeof x === 'string' && x.length < 80 ? x : null; // il nome di un modello più il seme: fino a 45 caratteri
     const whole = (x, most) => Number.isFinite(x) && x >= 0 && x <= most ? Math.floor(x) : null;
     const scope = cleanScope(v.scope), seed = whole(v.seed, 1e9), length = whole(v.length, 400);
     if (!scope || seed === null || !length) return null;
@@ -80,7 +80,8 @@ export function cleanRun(v) {
         for (const [k, a] of Object.entries(v.answers).slice(0, 400))
             if (word(k) && ['A', 'B', 'C', 'D', 'E'].includes(a) && !['__proto__', 'constructor', 'prototype'].includes(k)) answers[k] = a;
     const modelli = Array.isArray(v.modelli) ? v.modelli.filter(x => typeof x === 'string' && /^[a-z][\w-]{3,40}$/.test(x)).slice(0, 60) : [];
-    return { scope, seed, avanzati: v.avanzati === true, ...(modelli.length ? { modelli } : {}), length, index: whole(v.index, 400) ?? 0, answers, startedAt: whole(v.startedAt, 1e15) ?? 0, indicativo: whole(v.indicativo, 1e6) ?? 0 };
+    const unita = Array.isArray(v.unita) ? v.unita.filter(x => typeof x === 'string' && /^[a-z]+-[\w-]{1,12}$/.test(x)).slice(0, 60) : [];
+    return { scope, seed, avanzati: v.avanzati === true, ...(modelli.length && unita.length ? { modelli, unita } : {}), length, index: whole(v.index, 400) ?? 0, answers, startedAt: whole(v.startedAt, 1e15) ?? 0, indicativo: whole(v.indicativo, 1e6) ?? 0 };
 }
 /** One result in the short history of the console (2.1.0). */
 export function cleanResult(v) {
@@ -182,6 +183,11 @@ export function openStore(storage) {
         persistent = false;
         message = 'Salvataggio persistente non disponibile: esporta il diario.';
     }
+    // 2.7.0: il sito 3D e la versione leggera scrivono lo stesso diario. Una pagina lasciata aperta rilegge quello che
+    // l'altra ha salvato, da un'altra scheda oppure tornando indietro, invece di riscriverci sopra la copia vecchia.
+    const rileggi = testo => { try { if (testo) data = cleanState(JSON.parse(testo)); } catch { /* resta la copia in memoria */ } };
+    globalThis.addEventListener?.('storage', e => { if (e.key === STORE_KEY) rileggi(e.newValue); });
+    globalThis.addEventListener?.('pageshow', e => { if (e.persisted) try { rileggi(storage.getItem(STORE_KEY)); } catch { /* memoria negata */ } });
     return { get data() { return data; }, get persistent() { return persistent; }, get message() { return message; }, save() {
             data.updatedAt = new Date().toISOString();
             try {

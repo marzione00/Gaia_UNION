@@ -40,7 +40,7 @@ export class BookReader {
         // Minimal DOMs (the Node application checks) may lack head, body or window events: the reader then stays inert.
         const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'src/book/reader.css'; (document.head || document.body)?.append?.(css);
         this.root = Object.assign(document.createElement('div'), { className: 'libro', hidden: true });
-        this.root.setAttribute?.('role', 'region'); this.root.setAttribute?.('aria-label', this.labels.region);
+        this.root.setAttribute?.('role', 'group'); this.root.setAttribute?.('aria-label', this.labels.region);
         document.body?.append?.(this.root);
         this.root.addEventListener?.('click', e => this.click(e));
         this.root.addEventListener?.('keydown', e => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); this.onClose?.(); } });
@@ -87,7 +87,7 @@ export class BookReader {
  <div class="libro-strumenti-mobile"><button class="libro-indice-mobile" data-azione="indice">Indice</button><button class="libro-chiudi-mobile" data-azione="chiudi">${escapeHtml(this.labels.closeShort)}</button></div>
  <header class="libro-testata"><p class="libro-occhiello">${escapeHtml(ch.meta.volume || 'Il libro della galassia')}${info.area ? ' · ' + escapeHtml(info.area) : ''}</p><h1>${escapeHtml(ch.meta.titolo || info.title || unit)}</h1>${ch.meta.sottotitolo ? `<p class="libro-sottotitolo">${escapeHtml(ch.meta.sottotitolo)}</p>` : ''}
  ${this.onMission ? `<p class="libro-missione"><button data-azione="missione">Apri la missione dell’unità: lezione guidata, laboratorio e verifica</button></p>` : ''}
- <p class="libro-dati">${sections.length} sezioni · ${ch.figures.length} figure · ${ch.exercises.length} esercizi · circa ${ch.words.toLocaleString('it-IT')} parole, ${minutes} minuti di lettura${ch.meta.fonte ? ' · ' + escapeHtml(ch.meta.fonte) : ''}</p></header>
+ <p class="libro-dati">${sections.length} sezioni · ${ch.figures.length ? ch.figures.length + (ch.figures.length === 1 ? ' figura · ' : ' figure · ') : ''}${ch.exercises.length} esercizi · circa ${ch.words.toLocaleString('it-IT')} parole, ${minutes} minuti di lettura${ch.meta.fonte ? ' · ' + escapeHtml(ch.meta.fonte) : ''}</p></header>
  <article class="libro-capitolo">${ch.html}</article>
  ${this.after(unit) || ''}
  <footer class="libro-piede"><div class="libro-navigazione">${prev ? `<a href="#" data-unit="${prev.unit}">◂ ${escapeHtml(prev.titolo)}</a>` : '<span></span>'}${next ? `<a href="#" data-unit="${next.unit}">${escapeHtml(next.titolo)} ▸</a>` : '<span></span>'}</div></footer>

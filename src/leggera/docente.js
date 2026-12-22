@@ -9,10 +9,12 @@ export const LETTERE = ['A', 'B', 'C', 'D'];
 /** Il seme di ciascuna versione, dentro il limite degli indirizzi. */
 export const semi = (seme, n) => LETTERE.slice(0, n).map((lettera, i) => ({ lettera, seme: (seme + i) % 1000000 }));
 
+/** Alternative tanto brevi da stare su due colonne, per risparmiare carta. */
+const corte = q => q.options.every(o => o.text.replace(/\\[a-zA-Z]+|[{}()\\]/g, '').length <= 24);
 export function foglioTesto({ titolo, versione, sola, prova, link }) {
-    return `<section class="foglio testo" aria-label="Testo, versione ${versione.lettera}"><div class="capo"><div><h2>${escapeHtml(titolo)}${sola ? '' : ' · versione ' + versione.lettera}</h2><p>${prova.questions.length} quesiti. Una sola risposta esatta: 1 punto se esatta, 0 se omessa, −0,25 se errata.</p></div>${link ? qrSvg(link, 'Codice QR della prova, versione ' + versione.lettera) : ''}</div>
+    return `<section class="foglio testo" aria-label="Testo, versione ${versione.lettera}"><div class="capo"><div><h2>${escapeHtml(titolo)}${sola ? '' : ' · versione ' + versione.lettera}</h2><p>${prova.questions.length === 1 ? 'Un quesito' : prova.questions.length + ' quesiti'}. Una sola risposta esatta: 1 punto se esatta, 0 se omessa, −0,25 se errata.</p></div>${link ? qrSvg(link, 'Codice QR della prova, versione ' + versione.lettera) : ''}</div>
 <div class="compila"><span>Nome</span><span>Classe</span><span>Data</span></div>
-<ol class="quesiti">${prova.questions.map(q => `<li>${matematica(q.prompt)}${q.figura ? svg(q.figura) : ''}<ol class="alternative">${q.options.map(o => `<li>${matematica(o.text)}</li>`).join('')}</ol></li>`).join('')}</ol></section>`;
+<ol class="quesiti">${prova.questions.map(q => `<li>${matematica(q.prompt)}${q.figura ? svg(q.figura) : ''}<ol class="alternative${corte(q) ? ' corte' : ''}">${q.options.map(o => `<li>${matematica(o.text)}</li>`).join('')}</ol></li>`).join('')}</ol></section>`;
 }
 export function foglioSoluzioni({ titolo, versioni }) {
     const n = versioni[0].prova.questions.length;

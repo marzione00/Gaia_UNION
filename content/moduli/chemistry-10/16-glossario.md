@@ -79,6 +79,12 @@ I termini sono divisi in quattro gruppi: la pressione e le sue misure, le leggi 
 
 **Cammino libero medio.** Distanza media che una molecola percorre fra un urto e il successivo; all'aria di {{pianeta}} è di pochi nanometri.
 
+::: figura libro-velocita
+{"w":660,"h":250,"items":[{"t":"text","p":[330,22],"s":"velocità quadratica media a 25 °C (m/s)","c":"ax","size":12},{"t":"text","p":[120,54],"s":"H₂","c":"ax","size":13,"a":"end"},{"t":"text","p":[128,54],"s":"2,0 g/mol","c":"muted","size":10,"a":"start"},{"t":"rect","p":[200,40,403.3,22],"c":"force2","r":1},{"t":"text","p":[609.3,56],"s":"1921","c":"ax","size":11,"a":"start"},{"t":"text","p":[120,88],"s":"He","c":"ax","size":13,"a":"end"},{"t":"text","p":[128,88],"s":"4,0 g/mol","c":"muted","size":10,"a":"start"},{"t":"rect","p":[200,74,286.2,22],"c":"force2","r":1},{"t":"text","p":[492.2,90],"s":"1363","c":"ax","size":11,"a":"start"},{"t":"text","p":[120,122],"s":"H₂O","c":"ax","size":13,"a":"end"},{"t":"text","p":[128,122],"s":"18,0 g/mol","c":"muted","size":10,"a":"start"},{"t":"rect","p":[200,108,134.9,22],"c":"force2","r":1},{"t":"text","p":[340.9,124],"s":"643","c":"ax","size":11,"a":"start"},{"t":"text","p":[120,156],"s":"N₂","c":"ax","size":13,"a":"end"},{"t":"text","p":[128,156],"s":"28,0 g/mol","c":"muted","size":10,"a":"start"},{"t":"rect","p":[200,142,108.2,22],"c":"force2","r":1},{"t":"text","p":[314.2,158],"s":"515","c":"ax","size":11,"a":"start"},{"t":"text","p":[120,190],"s":"O₂","c":"ax","size":13,"a":"end"},{"t":"text","p":[128,190],"s":"32,0 g/mol","c":"muted","size":10,"a":"start"},{"t":"rect","p":[200,176,101.2,22],"c":"force2","r":1},{"t":"text","p":[307.2,192],"s":"482","c":"ax","size":11,"a":"start"},{"t":"text","p":[120,224],"s":"CO₂","c":"ax","size":13,"a":"end"},{"t":"text","p":[128,224],"s":"44,0 g/mol","c":"muted","size":10,"a":"start"},{"t":"rect","p":[200,210,86.3,22],"c":"force2","r":1},{"t":"text","p":[292.3,226],"s":"411","c":"ax","size":11,"a":"start"}]}
+---
+Velocità quadratiche medie di alcune molecole a $25\,^\circ\mathrm{C}$. Tutte hanno la stessa energia cinetica media; la velocità è inversamente proporzionale alla radice della massa molare.
+:::
+
 ## I gas reali {#reali}
 
 **Gas reale.** Gas in cui il volume delle molecole e le attrazioni fra di esse non sono trascurabili.

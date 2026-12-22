@@ -36,6 +36,12 @@ $$(a-b)^2=a^2-2ab+b^2.$$
 
 Con queste formule Ermanno calcola a mente i quadrati che gli servono. Un'area di $103^2$ centimetri quadrati diventa $(100+3)^2=10\,000+600+9=10\,609$; un'area di $98^2$ diventa $(100-2)^2=10\,000-400+4=9604$. Lucilla controlla con la moltiplicazione in colonna e trova gli stessi numeri, in un tempo tre volte più lungo. Il metodo funziona perché 100 è un numero di cui si conosce il quadrato senza calcoli, e lo stesso vale per qualsiasi decina.
 
+::: figura calcolo-math-c02
+{"w":420,"h":330,"items":[{"t":"poly","pts":[[90,40],[265,40],[265,215],[90,215]],"c":"body","close":1,"w":2},{"t":"text","p":[177.5,133.5],"s":"a²","c":"ax","size":20,"a":"middle","i":true},{"t":"poly","pts":[[265,40],[345,40],[345,215],[265,215]],"c":"force","close":1,"w":2},{"t":"text","p":[305.0,133.5],"s":"ab","c":"ax","size":20,"a":"middle","i":true},{"t":"poly","pts":[[90,215],[265,215],[265,295],[90,295]],"c":"force","close":1,"w":2},{"t":"text","p":[177.5,261.0],"s":"ab","c":"ax","size":20,"a":"middle","i":true},{"t":"poly","pts":[[265,215],[345,215],[345,295],[265,295]],"c":"force3","close":1,"w":2},{"t":"text","p":[305.0,261.0],"s":"b²","c":"ax","size":17,"a":"middle","i":true},{"t":"text","p":[177.5,28],"s":"a","c":"muted","size":17,"a":"middle","i":true},{"t":"text","p":[72,132.5],"s":"a","c":"muted","size":17,"a":"middle","i":true},{"t":"text","p":[305.0,28],"s":"b","c":"muted","size":17,"a":"middle","i":true},{"t":"text","p":[72,260.0],"s":"b","c":"muted","size":17,"a":"middle","i":true},{"t":"text","p":[217.5,321],"s":"(a + b)² = a² + 2ab + b²","c":"ax","size":15,"a":"middle"}]}
+---
+Il quadrato di lato $a+b$ si divide in un quadrato $a^2$, due rettangoli $ab$ e un quadrato $b^2$. Le due regioni $ab$ sono il doppio prodotto.
+:::
+
 ## Somma per differenza {#differenza}
 
 Un altro prodotto ricorre spesso:

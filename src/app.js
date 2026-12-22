@@ -90,7 +90,7 @@ const store = openStore();
 setShip(store.data.preferences.ship);
 const S = { scene: 'galaxy', selected: 7, system: systemForPlanet(7), hoveredTarget: null, observedBody: null, sector: -1, node: 0, station: 0, quality: MIN_STARS, graphics: startGraphics(store.data.preferences.graphics, store.data.preferences.graphicsSet, matchMedia('(pointer: coarse)').matches, Math.min(globalThis.innerWidth || 1280, globalThis.innerHeight || 800)), yaw: 0, pitch: .45, distance: 60, time: 0, paused: !store.data.preferences.motion || matchMedia('(prefers-reduced-motion: reduce)').matches, scroll: 0, maxScroll: 0, reader: 'math-c08', section: 0, light: false, pdfPage: 245, pdfZoom: 1, lab: 'daisyworld', lum: 1, death: .3, sim: null, sweep: null, labValues: { p: 80, x: 13, base: 'quadratic', a: 1, b: 1, h: 0, k: 0, index: 2, mode: 'root', m1: 1, q1: 0, m2: -1, q2: 5, initial: 100, loss: .1, t: 10, zeroA: -2, zeroB: 1, pole: 3 }, labCompare: null, quizIndex: 0, quizFilter: null, quizMode: 'training', examSubmitted: false, exam: {}, quizSolution: false, catalogPage: 0, query: '', editing: null, journalTab: 'general', menu: false, settings: false, popup: null, loaded: false, contextLost: false, lastFrameMs: 0, toast: '', toastUntil: 0, focusId: null, explore: false, exploreEntry: 0, exploreTrait: 0, exploreFocus: null, exploreGoal: null, exploreTarget: null, exploreBlend: 0,
     // The console of the simulations (2.1.0): the typed line, how far the buffer is scrolled back, and the pending reading of a bank.
-    terminal: null, termInput: '', termScroll: 0, termBusy: false, termGrid: null, termQueue: null, termAvanzati: false, termSvela: null, termRighe: 0, termScelta: null, termMappa: false, termAcceso: 0, termVisto: 0, termStampa: false, termReferto: null, termRuota: 0 };
+    terminal: null, termInput: '', termScroll: 0, termBusy: false, termGrid: null, termQueue: null, termAvanzati: null, termSvela: null, termRighe: 0, termScelta: null, termMappa: false, termAcceso: 0, termVisto: 0, termStampa: false, termReferto: null, termRuota: 0 };
 let education, pilotEducation, atlas;
 /** State of the graphics that adapt to the device (1.77.0). */
 const adaptive = {};
@@ -3235,7 +3235,7 @@ function openTerminal() {
     banche.register().then(() => {
         const saved = store.data.simulazione;
         if (!saved || (!saved.modelli && !knownScope(banche.registerData, saved.scope))) return;
-        return banche.need(saved.modelli ? unitaDaRipassare(store.data.padronanza).join(',') : saved.scope).then(banks => { if (termResume(S.terminal, saved, banks, Date.now())) say('Simulazione ripresa dove l’avevi lasciata.'); });
+        return banche.need(saved.modelli ? saved.unita.join(',') : saved.scope, !!saved.avanzati).then(banks => { if (!saved.modelli && banche.manca(saved.scope, !!saved.avanzati).length) throw Error('banche mancanti'); if (termResume(S.terminal, saved, banks, Date.now())) say('Simulazione ripresa dove l’avevi lasciata.'); });
     }).catch(() => say('Registro delle simulazioni irraggiungibile. Riprova più tardi.'));
     startEdit('terminale');
 }
@@ -3246,10 +3246,12 @@ function saveRun() {
     store.data.simulazione = t.run && !t.run.ended ? termSnapshot(t) : null;
     store.data.preferences.avanzati = !!t.avanzati;
     const r = t.report;
-    // 2.7.0: la prova consegnata entra una volta sola nella padronanza dei concetti.
-    if (r && t.run?.ended && !r.registrata) { aggiornaPadronanza(store.data.padronanza, t.run.questions, t.run.answers, new Date().toISOString().slice(0, 10)); r.registrata = true; }
-    if (r && store.data.simulazioni.at(-1)?.seed !== r.seed)
+    // 2.7.0: la prova consegnata entra una volta sola nella padronanza dei concetti e nella storia degli esiti.
+    if (r && t.run?.ended && !r.registrata) { 
+        r.registrata = true;
+        aggiornaPadronanza(store.data.padronanza, t.run.questions, t.run.answers, new Date().toISOString().slice(0, 10));
         store.data.simulazioni = [...store.data.simulazioni, { scope: r.scope, centesimi: r.centesimi, total: r.total, correct: r.correct, wrong: r.wrong, unanswered: r.unanswered, seed: r.seed, at: new Date().toISOString().slice(0, 10) }].slice(-60);
+    }
     store.save();
 }
 /** Runs one line of the console, reading the banks the command needs before handing it over. */
@@ -3262,7 +3264,13 @@ async function termCommand(text) {
         S.termBusy = true;
         try {
             if (['SCOPES', 'AMBITI', 'AVANZATI', 'ADVANCED'].includes(head)) await banche.register();
-            else await banche.need(head === 'SIM' ? (parts[1] || 'tutto') : (parts[2] || t.run?.scope || t.report?.scope || 'tutto'), t.avanzati);
+            else {
+                const ambito = head === 'SIM' ? (parts[1] || 'tutto') : (parts[2] || t.run?.scope || t.report?.scope || 'tutto');
+                await banche.need(ambito, t.avanzati);
+                // 2.7.0: con una banca di meno lo stesso seme darebbe altri quesiti, quindi la prova aspetta la rete.
+                const n = banche.manca(ambito, t.avanzati).length;
+                if (n) { S.termBusy = false; scriviTerm(t, n === 1 ? 'Una banca della prova è irraggiungibile: controlla la rete e ripeti il comando.' : `${n} banche della prova sono irraggiungibili: controlla la rete e ripeti il comando.`, 'bad'); return; }
+            }
         } catch { say('Banca dei modelli non raggiungibile.'); }
         S.termBusy = false;
     } else if (head === 'RECUPERO' || head === 'RECUPERA') {
@@ -3411,7 +3419,7 @@ function openSimulation(scope) { S.termQueue = 'SIM ' + scope; route('terminale'
 function terminaleUI() {
     const w = R.w, h = R.h, mobile = w < 850, t = S.terminal;
     if (!t) { openTerminal(); return; }
-    if (S.termQueue && !S.termBusy) { const line = S.termQueue; S.termQueue = null; if (S.termAvanzati) { t.avanzati = true; S.termAvanzati = false; } termCommand(line); }
+    if (S.termQueue && !S.termBusy) { const line = S.termQueue; S.termQueue = null; if (S.termAvanzati !== null) { t.avanzati = S.termAvanzati; S.termAvanzati = null; } termCommand(line); }
     if (tickTerminal(t, Date.now())) saveRun();
     const run = t.run && !t.run.ended;
     const scegliendo = !run && !!S.termScelta?.aperta;
@@ -3488,12 +3496,11 @@ function terminaleUI() {
         if (U.hover === 'term-scelta-' + s.answer && data !== s.answer) R.roundRect(s.x, s.y, s.w, s.h, 7, color('#8ab8ff', .12));
         U.buttons.push({ id: 'term-scelta-' + s.answer, label: 'Risposta ' + s.answer, x: s.x, y: s.y, w: s.w, h: s.h, action: () => { termCommand(s.answer); startEdit('terminale'); } });
     }
-    // 2.7.0: i concetti da riprendere aprono il loro modulo con un tocco; vale l'ultimo elenco scritto.
-    const concetti = new Map();
-    for (const l of S.termGrid.legami) concetti.set(l.n, l);
-    for (const l of concetti.values()) {
-        if (U.hover === 'term-studia-' + l.n) R.roundRect(l.x, l.y, l.w, l.h, 6, color('#ff9c8a', .14));
-        U.buttons.push({ id: 'term-studia-' + l.n, label: 'Studia il concetto ' + l.n, x: l.x, y: l.y, w: l.w, h: l.h, action: () => termCommand('STUDIA ' + l.n) });
+    // 2.7.0: i concetti da riprendere aprono il loro modulo con un tocco; ogni riga vale per l'elenco in cui sta.
+    for (const l of S.termGrid.legami) {
+        const id = `term-studia-${l.n}-${l.riga}`;
+        if (U.hover === id) R.roundRect(l.x, l.y, l.w, l.h, 6, color('#ff9c8a', .14));
+        U.buttons.push({ id, label: 'Studia il concetto ' + l.n, x: l.x, y: l.y, w: l.w, h: l.h, action: () => { t.daStudiare = l.elenco; termCommand('STUDIA ' + l.n); } });
     }
     drawTermKeys(t, tasti, x, by, cw, bh, rows, mobile);
 }

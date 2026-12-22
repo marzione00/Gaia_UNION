@@ -25,7 +25,7 @@ export const VELOCITA = 1400;
 /** Una riga del buffer spezzata nelle righe della griglia, ciascuna con i segni della sua riga. */
 function spezza(l, cols, rows) {
     const pezzi = wrapLines(l.text, Math.max(8, cols));
-    pezzi.forEach((t, i) => rows.push({ text: t, tone: l.tone, studia: l.studia, answer: l.answer, question: l.question, head: l.head, esito: l.esito, first: i === 0 }));
+    pezzi.forEach((t, i) => rows.push({ text: t, tone: l.tone, studia: l.studia, elenco: l.elenco, answer: l.answer, question: l.question, head: l.head, esito: l.esito, first: i === 0 }));
 }
 // 2.5.0: il registro tiene una sessione intera, migliaia di righe; la console le spezza una volta sola e a ogni
 // fotogramma aggiunge soltanto quelle arrivate dopo.
@@ -220,7 +220,7 @@ export function paint(R, C, color, rect, t, { input = '', caret = true, scroll =
             return;
         }
         R.text(r.text, x0, y, style, dietro ? velato(tinta) : tinta);
-        if (r.studia) legami.push({ n: r.studia, x: x0 - 4, y: y - 2, w: rect.w - pad * 2 - gutter - fascia, h: riga, riga: indice });
+        if (r.studia) legami.push({ n: r.studia, elenco: r.elenco, x: x0 - 4, y: y - 2, w: rect.w - pad * 2 - gutter - fascia, h: riga, riga: indice });
         if (!r.answer) return;
         const ultima = scelte.at(-1);
         if (ultima && ultima.answer === r.answer && ultima.question === r.question && Math.abs(ultima.y + ultima.h - (y - 3)) < 2) { ultima.h += riga; return; }

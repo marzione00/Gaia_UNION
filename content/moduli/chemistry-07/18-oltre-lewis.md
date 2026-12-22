@@ -21,6 +21,12 @@ La teoria degli orbitali molecolari risolve il problema. Gli elettroni di valenz
 
 La stessa teoria prevede bene le lunghezze di legame degli ioni dell'ossigeno. Togliendo un elettrone di antilegame si ottiene lo ione $\mathrm{O_2^+}$, con ordine 2,5 e legame più corto, 1,12 angstrom; aggiungendone uno si ottiene il superossido $\mathrm{O_2^-}$, con ordine 1,5 e 1,35 angstrom; con due si ottiene il perossido $\mathrm{O_2^{2-}}$, con ordine 1 e 1,49 angstrom. L'ossigeno neutro sta in mezzo, con 1,21 angstrom.
 
+::: figura libro-mo-h2
+{"w":640,"h":260,"items":[{"t":"text","p":[80,30],"s":"H","c":"ax","size":14},{"t":"text","p":[320,30],"s":"H₂","c":"ax","size":14},{"t":"text","p":[560,30],"s":"H","c":"ax","size":14},{"t":"line","p":[50,150,110,150],"c":"ax","w":2.4},{"t":"line","p":[530,150,590,150],"c":"ax","w":2.4},{"t":"text","p":[80,172],"s":"1s","c":"muted","size":12},{"t":"text","p":[560,172],"s":"1s","c":"muted","size":12},{"t":"line","p":[290,200,350,200],"c":"force2","w":2.4},{"t":"text","p":[360,205],"s":"σ legante","c":"force2","size":12,"a":"start"},{"t":"line","p":[290,105,350,105],"c":"force4","w":2.4},{"t":"text","p":[360,110],"s":"σ* antilegante","c":"force4","size":12,"a":"start"},{"t":"line","p":[110,150,290,200],"c":"muted","w":1,"dash":true},{"t":"line","p":[110,150,290,105],"c":"muted","w":1,"dash":true},{"t":"line","p":[530,150,350,200],"c":"muted","w":1,"dash":true},{"t":"line","p":[530,150,350,105],"c":"muted","w":1,"dash":true},{"t":"arrow","p":[80,162,80,138],"c":"force","w":1.8,"head":6},{"t":"arrow","p":[560,138,560,162],"c":"force2","w":1.8,"head":6},{"t":"arrow","p":[312,212,312,188],"c":"force","w":1.8,"head":6},{"t":"arrow","p":[328,188,328,212],"c":"force2","w":1.8,"head":6},{"t":"arrow","p":[30,230,30,50],"c":"muted","w":1.2,"head":7},{"t":"text","p":[36,56],"s":"E","c":"muted","size":12,"a":"start"},{"t":"text","p":[320,245],"s":"ordine di legame = (2 − 0)/2 = 1","c":"ax","size":12}]}
+---
+Diagramma degli orbitali molecolari della molecola di idrogeno. I due elettroni occupano l'orbitale di legame $\sigma_{1s}$ con spin opposti; l'orbitale di antilegame $\sigma^*_{1s}$ resta vuoto, e l'ordine di legame vale uno.
+:::
+
 ## Il diborano {#diborano}
 
 Il diborano, $\mathrm{B_2H_6}$, ha dodici elettroni di valenza: tre per ogni boro e uno per ogni idrogeno. Per disegnare una struttura di Lewis con otto legami, sei fra boro e idrogeno e due fra i boroni o con idrogeni condivisi, servirebbero sedici elettroni. Non bastano.

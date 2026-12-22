@@ -18,6 +18,12 @@ La proprietà si chiama **chiralità**, dal greco per mano, e la condizione più
 
 Il motivo geometrico è semplice. Quattro gruppi diversi attorno a un carbonio tetraedrico si possono disporre in due modi, e i due modi sono speculari. Con due gruppi uguali, invece, lo scambio dei due identici riporta alla disposizione di partenza, e la molecola coincide con la propria immagine.
 
+::: figura libro-chirale
+{"w":650,"h":250,"items":[{"t":"line","p":[325,30,325,220],"c":"muted","w":1.4,"dash":true},{"t":"text","p":[325,240],"s":"specchio","c":"muted","size":11},{"t":"circle","p":[180,110,16],"c":"body"},{"t":"text","p":[180,115],"s":"C","c":"ax","size":14},{"t":"line","p":[180.0,92.5,180.0,54.0],"c":"ax","w":2},{"t":"text","p":[180,44],"s":"H","c":"muted","size":13},{"t":"line","p":[163.0,117.5,125.6,134.0],"c":"ax","w":2},{"t":"text","p":[112,150],"s":"OH","c":"force4","size":13},{"t":"line","p":[197.0,117.5,234.4,134.0],"c":"ax","w":2},{"t":"text","p":[248,150],"s":"CH₃","c":"force2","size":13},{"t":"line","p":[176.5,125.0,168.8,158.0],"c":"ax","w":3.4},{"t":"text","p":[166,180],"s":"COOH","c":"force3","size":13},{"t":"circle","p":[470,110,16],"c":"body"},{"t":"text","p":[470,115],"s":"C","c":"ax","size":14},{"t":"line","p":[470.0,92.5,470.0,54.0],"c":"ax","w":2},{"t":"text","p":[470,44],"s":"H","c":"muted","size":13},{"t":"line","p":[487.0,117.5,524.4,134.0],"c":"ax","w":2},{"t":"text","p":[538,150],"s":"OH","c":"force4","size":13},{"t":"line","p":[453.0,117.5,415.6,134.0],"c":"ax","w":2},{"t":"text","p":[402,150],"s":"CH₃","c":"force2","size":13},{"t":"line","p":[473.5,125.0,481.2,158.0],"c":"ax","w":3.4},{"t":"text","p":[484,180],"s":"COOH","c":"force3","size":13},{"t":"text","p":[180,24],"s":"acido lattico: un enantiomero","c":"ax","size":12},{"t":"text","p":[470,24],"s":"l'altro enantiomero","c":"ax","size":12}]}
+---
+I due enantiomeri dell'acido lattico. L'atomo di carbonio centrale porta quattro gruppi diversi: un idrogeno, un ossidrile, un metile e un gruppo carbossilico. Le due molecole sono una l'immagine speculare dell'altra e non si possono sovrapporre; il legame più spesso punta verso chi guarda.
+:::
+
 ## Che cosa distingue due enantiomeri {#distingue}
 
 Due enantiomeri hanno proprietà fisiche identiche: stesso punto di ebollizione, stessa densità, stesso spettro infrarosso, stessa solubilità nei solventi ordinari.
@@ -41,6 +47,12 @@ La spiegazione moderna è che i sei elettroni dei tre doppi legami sono delocali
 I composti che condividono questa proprietà si chiamano **aromatici**, e il nome viene dall'odore dei primi che furono isolati, senza alcuna relazione con la struttura.
 
 Le reazioni tipiche degli aromatici sono di sostituzione invece che di addizione: un idrogeno dell'anello viene sostituito da un altro gruppo, e l'anello resta intatto. La ragione è che un'addizione distruggerebbe la delocalizzazione, pagando i 150 kilojoule per mole di stabilizzazione.
+
+::: figura libro-benzene
+{"w":650,"h":240,"items":[{"t":"poly","pts":[[160.2,139.0],[110.0,168.0],[59.8,139.0],[59.8,81.0],[110.0,52.0],[160.2,81.0]],"c":"force2","w":2.4,"close":true},{"t":"line","p":[147.2,133.8,112.0,154.1],"c":"force2","w":2.4},{"t":"line","p":[70.8,130.3,70.8,89.7],"c":"force2","w":2.4},{"t":"line","p":[112.0,65.9,147.2,86.2],"c":"force2","w":2.4},{"t":"poly","pts":[[350.2,139.0],[300.0,168.0],[249.8,139.0],[249.8,81.0],[300.0,52.0],[350.2,81.0]],"c":"force2","w":2.4,"close":true},{"t":"line","p":[298.0,154.1,262.8,133.8],"c":"force2","w":2.4},{"t":"line","p":[262.8,86.2,298.0,65.9],"c":"force2","w":2.4},{"t":"line","p":[339.2,89.7,339.2,130.3],"c":"force2","w":2.4},{"t":"text","p":[205,116],"s":"↔","c":"ax","size":22},{"t":"poly","pts":[[580.2,139.0],[530.0,168.0],[479.8,139.0],[479.8,81.0],[530.0,52.0],[580.2,81.0]],"c":"force2","w":2.4,"close":true},{"t":"poly","pts":[[564.0,110.0],[563.3,117.1],[561.1,123.8],[557.5,130.0],[552.8,135.3],[547.0,139.4],[540.5,142.3],[533.6,143.8],[526.4,143.8],[519.5,142.3],[513.0,139.4],[507.2,135.3],[502.5,130.0],[498.9,123.8],[496.7,117.1],[496.0,110.0],[496.7,102.9],[498.9,96.2],[502.5,90.0],[507.2,84.7],[513.0,80.6],[519.5,77.7],[526.4,76.2],[533.6,76.2],[540.5,77.7],[547.0,80.6],[552.8,84.7],[557.5,90.0],[561.1,96.2],[563.3,102.9],[564.0,110.0]],"c":"force3","w":2.4},{"t":"text","p":[205,206],"s":"due strutture di Kekulé","c":"ax","size":12},{"t":"text","p":[530,206],"s":"ibrido: elettroni delocalizzati","c":"ax","size":12},{"t":"text","p":[205,226],"s":"(legami alterni: 154 e 134 pm)","c":"muted","size":11},{"t":"text","p":[530,226],"s":"(sei legami uguali: circa 140 pm)","c":"muted","size":11}]}
+---
+Le due strutture di Kekulé del benzene e l'ibrido di risonanza, rappresentato da un cerchio dentro l'esagono. Nessuna delle due strutture descrive da sola la molecola reale; gli elettroni sono distribuiti in modo uniforme su tutti i legami dell'anello.
+:::
 
 ## I gruppi funzionali {#gruppi}
 

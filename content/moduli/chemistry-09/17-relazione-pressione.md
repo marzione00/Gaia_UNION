@@ -63,6 +63,12 @@ La lettura del manometro ha un'incertezza di cinque centesimi di bar, che pesa i
 
 Un gruppo di studenti ha ripetuto le misure con l'etanolo, che a un bar bolle a 78 gradi. Fra uno e due bar la temperatura di ebollizione è salita di circa diciotto gradi, contro i venti dell'acqua, e la pendenza della retta ha dato un'entalpia di vaporizzazione di circa 39 kilojoule per mole, vicina ai valori delle tabelle per quell'intervallo di temperature. Anche l'etanolo, con i suoi legami a idrogeno, ha un'entalpia alta per una molecola così piccola.
 
+::: figura libro-trouton
+{"w":640,"h":306,"items":[{"t":"axes","o":[80,250],"x":[530,""],"y":[210,""],"sx":1.25,"sy":4.6,"xt":[[100,"100"],[200,"200"],[300,"300"],[400,"400"]],"yt":[[10,"10"],[20,"20"],[30,"30"],[40,"40"]]},{"t":"text","p":[40,30],"s":"entalpia di vaporizzazione (kJ/mol)","c":"ax","size":12,"a":"start"},{"t":"text","p":[610,292],"s":"temperatura di ebollizione (K)","c":"ax","size":13,"a":"end"},{"t":"plot","o":[80,250],"sx":1.25,"sy":4.6,"pts":[[0,0],[420,36.96]],"c":"force3","w":1.6,"dash":true},{"t":"text","p":[324.0,159.0],"s":"pendenza 88 J/(mol K)","c":"force3","size":11,"a":"end"},{"t":"circle","p":[219.6,212.3,4.5],"c":"force2"},{"t":"circle","p":[507.4,117.3,4.5],"c":"force2"},{"t":"circle","p":[521.5,108.7,4.5],"c":"force2"},{"t":"circle","p":[517.4,112.8,4.5],"c":"force2"},{"t":"text","p":[229.6,224.3],"s":"metano","c":"force2","size":12,"a":"start"},{"t":"text","p":[495.4,107.3],"s":"esano, CCl₄, benzene","c":"force2","size":12,"a":"end"},{"t":"circle","p":[519.2,72.6,5],"c":"force4"},{"t":"text","p":[509.2,66.6],"s":"etanolo","c":"force4","size":12,"a":"end"},{"t":"circle","p":[546.4,63.0,5],"c":"force4"},{"t":"text","p":[556.4,57.0],"s":"acqua","c":"force4","size":12,"a":"start"}]}
+---
+Entalpia di vaporizzazione alla temperatura di ebollizione in funzione della temperatura di ebollizione. La retta tratteggiata corrisponde alla regola di Trouton; l'acqua e l'etanolo, i cui liquidi sono ordinati dai legami a idrogeno, si trovano sopra la retta.
+:::
+
 ## Conclusioni {#conclusioni}
 
 Cinque misure di pressione e temperatura bastano a ricavare l'entalpia di vaporizzazione dell'acqua con un errore inferiore all'uno per cento, e a prevedere la temperatura di ebollizione sotto l'aria di {{pianeta}}. Il valore elevato dell'entalpia, rispetto a liquidi apolari di massa simile, è la misura diretta della rete di legami a idrogeno dell'acqua.
