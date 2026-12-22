@@ -21,8 +21,8 @@ Corrado Pallavicini vi ha trovato le tavole delle maree usate dai minatori, e un
 Le tavole della Rais usavano una sola sinusoide, la marea dovuta alla luna, con un periodo di circa 17,4 ore e un'ampiezza di 1,5 metri. Corrado ricorda che anche la stella solleva una marea, più debole, con un periodo pari a metà del giorno del pianeta, circa {{dayH|1}}/2 ore, cioè poco meno di 17 ore. Supponiamo che la sua ampiezza sia di mezzo metro.
 
 Le due sinusoidi hanno periodi vicini ma diversi. Quando i loro massimi coincidono, le ampiezze si sommano, e l'escursione intorno al livello medio arriva a 2 metri; quando un massimo coincide con un minimo, si sottraggono, e l'escursione scende a 1 metro. Il passaggio da un caso all'altro è lento: le due onde si sfasano di poco a ogni ciclo, e tornano in fase dopo un intervallo $T_b$ tale che
-$$\frac1{T_b}=\frac1{16{,}9}-\frac1{17{,}4}\approx0{,}0017\ \text{all'ora},$$
-cioè circa 590 ore, quasi venticinque giorni terrestri. Sulla Terra lo stesso fenomeno produce le maree vive e le maree morte, a distanza di circa due settimane.
+$$\frac1{T_b}=\frac1{16{,}93}-\frac1{17{,}4}\approx0{,}0016\ \text{all'ora},$$
+cioè circa 625 ore, ventisei giorni terrestri. Sulla Terra lo stesso fenomeno produce le maree vive e le maree morte, a distanza di circa due settimane.
 
 Le formule di addizione spiegano la somma. Con pulsazioni $\omega_1$ e $\omega_2$ e la stessa ampiezza, $\cos(\omega_1t)+\cos(\omega_2t)=2\cos\big(\tfrac{\omega_1-\omega_2}2t\big)\cos\big(\tfrac{\omega_1+\omega_2}2t\big)$: un'oscillazione rapida con un'ampiezza che varia lentamente. Una sola sinusoide, per quanto ben adattata ai dati di una settimana, resta incapace di descrivere questa modulazione, e la prevede male proprio nei giorni in cui le due maree si sommano. Le tavole della Rais sbagliavano di mezzo metro nei giorni delle maree vive, e i rover finivano sott'acqua.
 
@@ -69,11 +69,11 @@ $1/T_b=1/10-1/11=1/110$, quindi $T_b=110$ ore.
 ::: esercizio La distanza più sensibile [avanzato]
 Da una base di 20 metri, gli angoli verso un punto lontano sono $85°$ e $90°$. Calcola la distanza dal secondo vertice con il teorema dei seni, e poi con l'angolo di $84{,}5°$ al posto di $85°$.
 >>> soluzione
-Con $85°$ l'angolo al punto è $5°$: distanza $20\sin85°/\sin5°\approx228{,}6$ metri. Con $84{,}5°$ l'angolo al punto è $5{,}5°$: $20\sin84{,}5°/\sin5{,}5°\approx207{,}6$ metri. Mezzo grado cambia il risultato di circa il 9%.
+Con $85°$ l'angolo al punto è $5°$: distanza $20\sin85°/\sin5°\approx228{,}6$ metri. Con $84{,}5°$ l'angolo al punto è $5{,}5°$: $20\sin84{,}5°/\sin5{,}5°\approx207{,}7$ metri. Mezzo grado cambia il risultato di circa il 9%.
 :::
 
 ::: esercizio Una gru da lontano [avanzato]
 Da 30 metri, con un errore di mezzo grado sull'angolo di elevazione di $43{,}6°$, di quanto cambia l'altezza calcolata? Confrontalo con l'effetto dello stesso errore da 5 metri e $80°$.
 >>> soluzione
-Da 30 metri: $30\tan44{,}1°-30\tan43{,}6°\approx29{,}09-28{,}57\approx0{,}5$ metri. Da 5 metri: $5\tan80{,}5°-5\tan80°\approx29{,}9-28{,}4\approx1{,}5$ metri, tre volte di più.
+Da 30 metri: $30\tan44{,}1°-30\tan43{,}6°\approx29{,}07-28{,}57\approx0{,}5$ metri. Da 5 metri: $5\tan80{,}5°-5\tan80°\approx29{,}9-28{,}4\approx1{,}5$ metri, tre volte di più.
 :::

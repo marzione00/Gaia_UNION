@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.867.742 parole, di cui 426.898 negli esercizi e nelle domande di autovalutazione (15%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.867.744 parole, di cui 426.898 negli esercizi e nelle domande di autovalutazione (15%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -76,7 +76,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 6. Esponenziali e logaritmi | 18 | 16 | 6 | 22.200 | 14% | 58 | 640 |
 | 7. Geometria analitica | 18 | 16 | 6 | 22.218 | 14% | 69 | 680 |
 | 8. Funzioni | 18 | 16 | 6 | 22.192 | 13% | 69 | 705 |
-| 9. Trigonometria | 18 | 16 | 6 | 22.153 | 12% | 83 | 705 |
+| 9. Trigonometria | 18 | 16 | 6 | 22.155 | 12% | 83 | 705 |
 | 10. Combinatoria, probabilità e statistica | 18 | 16 | 6 | 22.187 | 14% | 68 | 705 |
 | 11. Geometria elementare | 18 | 16 | 6 | 22.226 | 13% | 69 | 705 |
 | 14. Ragionamento, conteggio e infinito | 18 | 16 | 6 | 22.171 | 12% | 65 | 710 |
@@ -2156,9 +2156,9 @@ Concetti: angoli orientati; radianti e lunghezza dell'arco; circonferenza goniom
 | 09 | Dalle corde ai seni | Storia di una scoperta | Base | 30 | 1178 | 154 | Castrum primae expeditionis |
 | 10 | Il sestante del relitto Riri | Biografia di uno strumento | Applica | 35 | 1237 | 125 | Naufragium Riri |
 | 11 | La temperatura delle saline | Dialogo | Approfondisci | 35 | 1160 | 160 | Excubitorium Tomar |
-| 12 | La luce delle serre di Solsol | Lettura di dati | Applica | 35 | 1185 | 117 | Domus vitreae Solsol |
+| 12 | La luce delle serre di Solsol | Lettura di dati | Applica | 35 | 1188 | 117 | Domus vitreae Solsol |
 | 13 | La rampa delle terrazze di Tersil | Caso della colonia | Approfondisci | 40 | 1217 | 134 | Scalae Tersil |
-| 14 | Le tavole della miniera Rais | Modello e limiti | Approfondisci | 35 | 1256 | 173 | Fodina Rais |
+| 14 | Le tavole della miniera Rais | Modello e limiti | Approfondisci | 35 | 1255 | 173 | Fodina Rais |
 | 15 | La deriva della sonda Marca | Ponte fra discipline | Applica | 35 | 1175 | 198 | Bolis Marca |
 | 16 | L'ombra sul cortile della scuola | Scienza e società | Base | 30 | 1221 | 117 | Domus vitreae Solse |
 | 17 | Le parole della trigonometria | Glossario ragionato | Base | 25 | 1196 | 51 | base delle stazioni |
