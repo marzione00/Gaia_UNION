@@ -7,6 +7,8 @@ import { tratti, trattini } from './figura.js';
 import { plain } from './testo.js';
 import { scopeLabel, SCORING } from './simulazione.js';
 import { esito } from './terminale.js';
+import { nomeConcetto } from './padronanza.js';
+import { parola } from '../lingua.js';
 import { HELVETICA, HELVETICA_GRASSETTO, WINANSI, SYMBOL } from './metriche.js';
 
 /** A4 in punti tipografici, con i margini del risultato. */
@@ -98,14 +100,14 @@ export function contenuto(t, { quando = new Date(), indirizzo = '' } = {}) {
         ],
         voto: r.centesimi, sufficiente: r.centesimi >= 60,
         conti: { esatte: r.correct, errate: r.wrong, omesse: r.unanswered, grezzo: r.raw, totale: r.total },
-        difficolta: r.difficolta.map(d => `${d.livello} ${d.correct}/${d.total}`).join(' · '),
-        deboli: r.concetti.filter(c => c.correct < c.total).slice(0, 10).map(c => `${c.concetto} · ${c.correct}/${c.total}`),
+        difficolta: r.difficolta.map(d => `${parola(d.livello)} ${d.correct}/${d.total}`).join(' · '),
+        deboli: r.concetti.filter(c => c.correct < c.total).slice(0, 10).map(c => `${nomeConcetto(c.concetto)} · ${c.correct}/${c.total}`),
         ripeti: run.modelli ? 'RECUPERO' : `SEED ${r.seed} ${r.scope} ${r.total}`,
         indirizzo,
         quesiti: run.questions.map((q, i) => {
             const stato = esito(q, run.answers), data = run.answers[q.id] || null;
             return {
-                n: i + 1, stato, testa: `${q.unita} · ${q.topic} · ${q.difficulty}`,
+                n: i + 1, stato, testa: `${q.unita} · ${q.topic} · ${parola(q.difficulty)}`,
                 domanda: plain(q.prompt), figura: q.figura || null,
                 opzioni: q.options.map(o => ({ id: o.id, testo: plain(o.text), esatta: o.id === q.correctOptionId, scelta: o.id === data })),
                 perche: stato === 'errata' ? plain(q.distractors[data] || 'risposta errata.') : '',

@@ -1339,5 +1339,8 @@
  "Onde sinusoidali, armoniche, serie di Fourier dell’onda quadra, fenomeno di Gibbs e campionamento": "Sinusoidal waves, harmonics, Fourier series of the square wave, Gibbs phenomenon and sampling",
  "Grafi e percorsi di Eulero, conservazione ai nodi, resistenze in serie e parallelo, teoria dei giochi": "Graphs and Euler paths, conservation at nodes, resistances in series and in parallel, game theory",
  "Leggi di scala, controllo dimensionale, legge di raffreddamento di Newton e avvicinamento all’equilibrio": "Scaling laws, dimensional check, Newton’s law of cooling and the approach to equilibrium",
- "Oscillatore armonico classico, approssimazione parabolica, livelli quantizzati e spettri vibrazionali": "Classical harmonic oscillator, parabolic approximation, quantised levels and vibrational spectra"
+ "Oscillatore armonico classico, approssimazione parabolica, livelli quantizzati e spettri vibrazionali": "Classical harmonic oscillator, parabolic approximation, quantised levels and vibrational spectra",
+ "Il libro della galassia": "The book of the galaxy",
+ "Perturbazioni dell'equilibrio": "Disturbing the equilibrium",
+ "Un capitolo per ogni pianeta. Ogni voce indica il file del capitolo (formato in src/book/markdown.js).": "One chapter for every planet. Each entry gives the file of the chapter (format in src/book/markdown.js)."
 }

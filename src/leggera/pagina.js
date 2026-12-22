@@ -10,7 +10,7 @@ import { setSolved, solvedKey } from '../navigation/expeditions.js';
 import { openStore } from '../store.js';
 import { store as bankStore, entriesFor, knownScope } from '../quiz/banche.js';
 import { compose, score, scopeLabel, defaultLength, SCORING } from '../quiz/simulazione.js';
-import { aggiorna, deboli, conta, modelliDaRipassare, unitaDaRipassare, moduloPer, AMBITO_RIPASSO } from '../quiz/padronanza.js';
+import { aggiorna, deboli, conta, modelliDaRipassare, unitaDaRipassare, moduloPer, registraNomi, nomeConcetto, AMBITO_RIPASSO } from '../quiz/padronanza.js';
 import { quesito, leggi, indirizzo, impronta, ambitoBreve, MASSIMO_UNITA } from './prova.js';
 import { semi, foglioTesto, foglioSoluzioni } from './docente.js';
 import { qrSvg } from './qr.js';
@@ -42,7 +42,7 @@ function mostra(titolo, html) {
 }
 const segnaLetto = k => { if (!diario.data.read.includes(k)) { diario.data.read.push(k); diario.save(); } };
 const alto = () => document.querySelector('.testa').offsetHeight;
-async function moduli() { return indiceModuli ||= await json('content/moduli/index.json'); }
+async function moduli() { return indiceModuli ||= registraNomi(await json('content/moduli/index.json')); }
 /** Le banche di un ambito, tutte: con una di meno lo stesso seme darebbe altri quesiti. */
 async function carica(ambito, avanzati) {
     const l = await banche.need(ambito, avanzati), n = banche.manca(ambito, avanzati).length;
@@ -157,7 +157,7 @@ async function correggi(sim, risposte, { nome, nota, chiave, vivo }) {
     const index = await moduli().catch(() => null); if (!vivo()) return;
     const qs = sim.questions, r = score(qs, risposte), da = r.concetti.filter(c => c.correct < c.total);
     mostra('Esito', `<h1>Esito: ${e(nome)}</h1>${nota}<p class="voto ${r.centesimi >= 60 ? 'ok' : 'no'}">${num(r.centesimi)}<span class="su tenue"> su 100</span></p><p>Esatte ${r.correct}, errate ${r.wrong}, omesse ${r.unanswered}.</p>
-${da.length ? `<h2>Concetti da riprendere</h2><ul>${da.slice(0, 10).map(c => { const v = viaModulo(index, c.unita, c.concetto); return `<li>${e(c.concetto)}, ${c.correct} su ${c.total}${v ? `: <a href="${v.href}">${e(v.titolo)}</a>` : ''}</li>`; }).join('')}</ul>` : '<p>Nessun concetto lasciato indietro.</p>'}
+${da.length ? `<h2>Concetti da riprendere</h2><ul>${da.slice(0, 10).map(c => { const v = viaModulo(index, c.unita, c.concetto); return `<li>${e(nomeConcetto(c.concetto))}, ${c.correct} su ${c.total}${v ? `: <a href="${v.href}">${e(v.titolo)}</a>` : ''}</li>`; }).join('')}</ul>` : '<p>Nessun concetto lasciato indietro.</p>'}
 <p class="niente-stampa azioni-esito"><a class="bottone" href="#/ripasso">Ripasso</a> <button type="button" class="secondario" id="stampa">Stampa la correzione</button> <button type="button" class="secondario" id="rifai">Svuota e rifai</button></p><h2>Correzione</h2>${qs.map((q, i) => quesito(q, i, { data: risposte[q.id], corretto: true, studia: viaModulo(index, q.unita, q.concetti[0]) })).join('')}`);
     main.querySelector('#stampa').onclick = async () => { await composizione; print(); };
     main.querySelector('#rifai').onclick = () => { cassetto(chiave).scrivi({}); vai(); };
@@ -191,7 +191,7 @@ async function ripasso(q, vivo) {
     }
     const index = d.length ? await moduli().catch(() => null) : null; if (!vivo()) return;
     mostra('Ripasso', `<h1>Ripasso</h1>${n.debole + n.avviato + n.saldo ? `<p>Concetti da riprendere: ${n.debole}. Avviati: ${n.avviato}. Acquisiti: ${n.saldo}. Contano gli ultimi sei esiti di ciascuno.</p>` : '<p>Il ripasso nasce dalle prove consegnate: comincia da <a href="#/prova">una prova</a>.</p>'}
-${unitaDaRipassare(p).length ? `<p><a class="bottone" href="#/ripasso?seme=${aCaso()}">Prova sugli errori passati</a></p>` : ''}${d.length ? `<h2>Concetti da riprendere</h2>${d.length > 40 ? `<p class="tenue">I primi 40 di ${d.length}, dal più debole.</p>` : ''}<ul class="unita concetti">${d.slice(0, 40).map(c => { const m = viaModulo(index, c.unita, c.concetto); return `<li><strong>${e(c.concetto)}</strong><div class="azioni"><span class="tenue">${e(titoloDi(c.unita))}, ${Math.round(c.quota * c.esiti)} su ${c.esiti}</span>${m ? `<a href="${m.href}">${e(m.titolo)}</a>` : ''}</div></li>`; }).join('')}</ul>` : ''}`);
+${unitaDaRipassare(p).length ? `<p><a class="bottone" href="#/ripasso?seme=${aCaso()}">Prova sugli errori passati</a></p>` : ''}${d.length ? `<h2>Concetti da riprendere</h2>${d.length > 40 ? `<p class="tenue">I primi 40 di ${d.length}, dal più debole.</p>` : ''}<ul class="unita concetti">${d.slice(0, 40).map(c => { const m = viaModulo(index, c.unita, c.concetto); return `<li><strong>${e(nomeConcetto(c.concetto))}</strong><div class="azioni"><span class="tenue">${e(titoloDi(c.unita))}, ${Math.round(c.quota * c.esiti)} su ${c.esiti}</span>${m ? `<a href="${m.href}">${e(m.titolo)}</a>` : ''}</div></li>`; }).join('')}</ul>` : ''}`);
 }
 
 async function docente(vivo) {

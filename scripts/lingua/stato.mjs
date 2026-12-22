@@ -10,7 +10,9 @@ export function stato() {
     const out = {}, visti = new Set(), com = comune(), diz = new Map();
     const metti = (g, t, si) => { if (visti.has(t)) return; visti.add(t); const n = parole(t); if (!n) return; const r = out[g] ||= { tradotte: 0, mancano: 0 }; r[si ? 'tradotte' : 'mancano'] += n; };
     for (const f of sorgenti()) { const d = dizionario(f); for (const [t, x] of testiDi(f)) if (!x.parola && t in d) metti('interfaccia', t, true); else if (!x.parola) metti('interfaccia', t, false); }
-    const giro = (o, k, g, d) => { if (Array.isArray(o)) o.forEach(v => giro(v, k, g, d)); else if (o && typeof o === 'object') for (const [q, v] of Object.entries(o)) giro(v, q, g, d); else if (typeof o === 'string' && !INTERNI.has(k) && (testo(o) || o in d)) metti(/^(angolo|filo)$/.test(k) ? 'moduli' : g, o, o in d); };
+    // Nomi di colonie, villaggi e luoghi restano gli stessi nelle due edizioni; le note parlano a chi lavora sui file.
+    const NOMI = new Set(['colonia', 'villaggio', 'luogo', 'c', 'nota', 'note']);
+    const giro = (o, k, g, d) => { if (Array.isArray(o)) o.forEach(v => giro(v, k, g, d)); else if (o && typeof o === 'object') for (const [q, v] of Object.entries(o)) giro(v, k === 'luogo' || k === 'v' ? 'luogo' : q, g, d); else if (typeof o === 'string' && !INTERNI.has(k) && !NOMI.has(k) && (testo(o) || o in d)) metti(/^(angolo|filo)$/.test(k) ? 'moduli' : g, o, o in d); };
     const GRUPPO = { curriculum: 'unità', libro: 'libro', moduli: 'moduli', 'quiz-modelli': 'banche dei quesiti' };
     for (const f of cammina('content')) {
         // I sottotitoli e le sezioni degli indici ripetono i testi dei moduli e dei capitoli.

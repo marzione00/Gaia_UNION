@@ -31,5 +31,16 @@
  "studia": "study",
  "leggi": "read",
  "sperimenta": "experiment",
- "progressi": "progress"
+ "progressi": "progress",
+ "base": "basic",
+ "medio": "intermediate",
+ "avanzato": "advanced",
+ "trasposone": "transposon",
+ "traiettoria del sistema": "trajectory of the system",
+ "frazionamento isotopico del carbonio": "carbon isotope fractionation",
+ "cherogene": "kerogen",
+ "atmosfera secondaria": "secondary atmosphere",
+ "costante di dissociazione": "dissociation constant",
+ "cella a combustibile": "fuel cell",
+ "polimero naturale": "natural polymer"
 }

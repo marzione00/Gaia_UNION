@@ -1,6 +1,6 @@
 import './compat.js';
 import { avanza, concludi, annulla } from './avvio.js';
-import { aggiorna as aggiornaPadronanza, unitaDaRipassare, deboli as concettiDeboli, conta as contaPadronanza, moduloPer } from './quiz/padronanza.js';
+import { aggiorna as aggiornaPadronanza, unitaDaRipassare, deboli as concettiDeboli, conta as contaPadronanza, moduloPer, registraNomi, nomeConcetto } from './quiz/padronanza.js';
 import { AtlasUI } from './navigation/atlas-ui.js';
 import { CourseUI } from './education/course-ui.js';
 import { loadCurriculum } from './education/curriculum-loader.js';
@@ -834,7 +834,7 @@ function notebookUI(x, by, ww, hh) {
     const pn = contaPadronanza(store.data.padronanza), pd = concettiDeboli(store.data.padronanza);
     head(`Padronanza dei concetti · ${pn.debole} da riprendere · ${pn.avviato} avviati · ${pn.saldo} acquisiti`);
     if (!pd.length) note(pn.avviato + pn.saldo ? 'Nessun concetto debole: gli ultimi esiti reggono.' : 'Ogni prova consegnata misura qui i concetti delle sue unità.');
-    else grid(pd.slice(0, 12), 236, 62, (c, cx, y) => { R.roundRect(cx, y + 4, 224, 50, 10, color(T.raised, .7), color(T.line, 1)); U.text(fit(c.concetto, 200, 'mini'), cx + 12, y + 11, 'mini', C.pale); U.text(fit(`${moduleById(c.unita)?.title || c.unita} · ${Math.round(c.quota * c.esiti)}/${c.esiti}`, 200, 'micro'), cx + 12, y + 32, 'micro', C.amber); const m = moduloPer(moduleShelf?.index, c.unita, c.concetto); if (m) U.buttons.push({ id: 'studia-' + c.unita + '-' + c.concetto, label: 'Studia ' + c.concetto, x: cx, y: y + 4, w: 224, h: 50, action: () => moduleShelf.openModule(m.key, { from: 'ricerca' }) }); });
+    else grid(pd.slice(0, 12), 236, 62, (c, cx, y) => { R.roundRect(cx, y + 4, 224, 50, 10, color(T.raised, .7), color(T.line, 1)); U.text(fit(nomeConcetto(c.concetto), 200, 'mini'), cx + 12, y + 11, 'mini', C.pale); U.text(fit(`${moduleById(c.unita)?.title || c.unita} · ${Math.round(c.quota * c.esiti)}/${c.esiti}`, 200, 'micro'), cx + 12, y + 32, 'micro', C.amber); const m = moduloPer(moduleShelf?.index, c.unita, c.concetto); if (m) U.buttons.push({ id: 'studia-' + c.unita + '-' + c.concetto, label: 'Studia ' + c.concetto, x: cx, y: y + 4, w: 224, h: 50, action: () => moduleShelf.openModule(m.key, { from: 'ricerca' }) }); });
     head(`Simulazioni · ${prove.length ? prove.length + (prove.length === 1 ? ' prova' : ' prove') : 'nessuna prova'}`);
     if (!prove.length) note('Le simulazioni consegnate nella console (pagina SIMULAZIONI del catalogo) lasciano qui il loro esito.');
     else grid(prove, 236, 86, (p, cx, y) => {
@@ -4864,7 +4864,7 @@ async function init() {
         });
         // Teaching modules of the planets (1.82.0): the index is small, the text of a module comes when it is opened.
         moduleShelf = new ModuleView({
-            index: await json('content/moduli/index.json').catch(() => null),
+            index: registraNomi(await json('content/moduli/index.json').catch(() => null)),
             fetchText: async path => { const r = await fetch(asset(path)); if (!r.ok) throw Error('Modulo mancante: ' + path); return r.text(); },
             onClose: () => { semanticSignature = ''; updateHash(); },
             canGo: unit => S.scene === 'surface' && S.explore && exploreReady() && selected().id === unit,

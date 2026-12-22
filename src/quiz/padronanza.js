@@ -1,6 +1,17 @@
 // La padronanza dei concetti (2.7.0): che cosa lo studente ha risposto su ogni concetto delle carte, quali modelli ha
 // sbagliato e quale modulo spiega un concetto. Nessun disegno e nessuna pagina qui, quindi tutto si collauda a parte.
 
+import { parola } from '../lingua.js';
+
+/** 3.0.0: banche e diario nominano i concetti in italiano, in tutte e due le edizioni. L'indice dei moduli dell'edizione
+ * inglese porta i nomi da mostrare accanto a quelli italiani (`chiavi`): da qui la tavola. In italiano resta vuota. */
+const NOMI = new Map();
+export function registraNomi(indice) {
+    for (const p of Object.values(indice?.pianeti || {})) for (const m of p.moduli || []) (m.chiavi || []).forEach((k, i) => { if (m.concetti?.[i]) NOMI.set(k, m.concetti[i]); });
+    return indice;
+}
+export const nomeConcetto = c => NOMI.get(c) ?? parola(c);
+
 /** Gli ultimi esiti che contano per un concetto: la padronanza segue lo studio recente, invece della storia intera. */
 export const MEMORIA = 6;
 /** Sotto questa quota di risposte esatte un concetto è da riprendere; da quest'altra in su, con tre esiti, è acquisito. */
