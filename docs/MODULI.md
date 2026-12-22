@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.867.803 parole, di cui 426.915 negli esercizi e nelle domande di autovalutazione (15%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.867.814 parole, di cui 426.915 negli esercizi e nelle domande di autovalutazione (15%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -85,7 +85,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 17. Limiti, variazione e accumulazione | 18 | 16 | 6 | 22.192 | 13% | 73 | 785 |
 | 18. Radici, campi e nuovi sistemi numerici | 18 | 16 | 6 | 22.759 | 14% | 69 | 785 |
 | 19. Geometrie, trasformazioni e simmetrie | 18 | 16 | 6 | 22.164 | 14% | 69 | 785 |
-| 20. Probabilità, informazione e fenomeni collettivi | 18 | 16 | 6 | 22.154 | 15% | 68 | 790 |
+| 20. Probabilità, informazione e fenomeni collettivi | 18 | 16 | 6 | 22.165 | 14% | 68 | 790 |
 | 21. Iterazioni, stabilità e precisione numerica | 18 | 16 | 6 | 22.250 | 13% | 76 | 790 |
 | 22. Onde, frequenze e ricostruzione | 18 | 16 | 6 | 22.121 | 14% | 68 | 790 |
 | 23. Reti, conservazione e strategie | 18 | 16 | 6 | 26.069 | 17% | 68 | 795 |
@@ -2399,8 +2399,8 @@ Concetti: valore atteso e linearità; varianza e indipendenza; passeggiata aleat
 | 09 | Da Pascal a Ulam | Storia di una scoperta | Base | 35 | 1092 | 118 | Castrum primae expeditionis |
 | 10 | Il contatore di fotoni dell'osservatorio Semar | Biografia di uno strumento | Applica | 40 | 1091 | 135 | Observatorium Semar |
 | 11 | La telemetria della sonda Elpa | Dialogo | Approfondisci | 35 | 1190 | 181 | Bolis Elpa |
-| 12 | I giorni di polvere della stazione Lira | Lettura di dati | Applica | 40 | 1097 | 133 | Statio tempestatum Lira |
-| 13 | La chiusura della miniera Tori | Caso della colonia | Approfondisci | 45 | 1077 | 107 | Fodina Tori |
+| 12 | I giorni di polvere della stazione Lira | Lettura di dati | Applica | 40 | 1109 | 133 | Statio tempestatum Lira |
+| 13 | La chiusura della miniera Tori | Caso della colonia | Approfondisci | 45 | 1076 | 107 | Fodina Tori |
 | 14 | I confini dei modelli fra i camini di Silal | Modello e limiti | Approfondisci | 45 | 1283 | 107 | Obelisci Silal |
 | 15 | I granelli delle barcane di Osrin | Ponte fra discipline | Applica | 40 | 1186 | 119 | Arenae Osrin |
 | 16 | Il fungo delle serre di Padu | Scienza e società | Base | 35 | 1064 | 147 | Domus vitreae Padu |

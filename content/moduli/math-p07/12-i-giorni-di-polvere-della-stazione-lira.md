@@ -44,7 +44,7 @@ Teodosio fa notare un dettaglio pratico: le lampade di riserva delle serre si ac
 
 ## Le serie di polvere {#serie}
 
-Se il modello è corretto, una serie di giorni polverosi termina ogni giorno con probabilità $0{,}3$, e la sua lunghezza segue la legge geometrica $P(k)=0{,}3\cdot0{,}7^{k-1}$, con media $10/3$ giorni. Le serie polverose nei trecento giorni sono 37, tante quante le transizioni da polveroso a limpido, e la loro lunghezza media è $117/37\approx3{,}2$ giorni. Le serie limpide sono 36, con lunghezza media $182/36\approx5{,}1$ giorni, contro i 5 del modello.
+Se il modello è corretto, una serie di giorni polverosi termina ogni giorno con probabilità $0{,}3$, e la sua lunghezza segue la legge geometrica $P(k)=0{,}3\cdot0{,}7^{k-1}$, con media $10/3$ giorni. Le serie polverose nei trecento giorni sono 37, tante quante le transizioni da polveroso a limpido, e la loro lunghezza media è $117/37\approx3{,}2$ giorni. Le serie limpide concluse sono 36, più una interrotta dalla fine delle registrazioni; il rapporto $182/36\approx5{,}1$ giorni ne stima la lunghezza media, contro i 5 del modello.
 
 Zelinda confronta la distribuzione delle lunghezze delle serie polverose con quella attesa su 37 serie:
 

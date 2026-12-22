@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, argomento avanzato P07 «Probabil
 ---
 ## Macchine ferme in una galleria {#miniera}
 
-La miniera Tori fu chiusa undici anni fa, quando il filone di silicati per il vetro e i semiconduttori sembrò esaurito. Portare il minerale in orbita richiede di superare la velocità di fuga del pianeta, 12 chilometri al secondo, e con un filone povero il costo del trasporto superava il valore del carico. Nelle gallerie sono rimasti serbatoi vuoti, container accatastati e macchine che nessuno ha più acceso. Vitaliano Scognamiglio, che oggi dirige la miniera Soldu, all'epoca era un giovane tecnico della Tori e ha conservato i registri dei sondaggi. Speranza Cavalcanti propone alla classe di ricostruire la decisione con gli strumenti del percorso, per capire se fu presa per le ragioni giuste.
+La miniera Tori fu chiusa undici anni fa, quando il filone di silicati per il vetro e i semiconduttori sembrò esaurito. Spedire il minerale lontano dal pianeta richiede di raggiungere la velocità di fuga, 12 chilometri al secondo, e con un filone povero il costo del trasporto superava il valore del carico. Nelle gallerie sono rimasti serbatoi vuoti, container accatastati e macchine che nessuno ha più acceso. Vitaliano Scognamiglio, che oggi dirige la miniera Soldu, all'epoca era un giovane tecnico della Tori e ha conservato i registri dei sondaggi. Speranza Cavalcanti propone alla classe di ricostruire la decisione con gli strumenti del percorso, per capire se fu presa per le ragioni giuste.
 
 ## I dati dell'ultimo anno {#dati}
 
