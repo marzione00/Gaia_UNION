@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.867.728 parole, di cui 426.898 negli esercizi e nelle domande di autovalutazione (15%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.867.742 parole, di cui 426.898 negli esercizi e nelle domande di autovalutazione (15%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -74,8 +74,8 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 4. Equazioni e sistemi | 18 | 16 | 6 | 22.158 | 15% | 65 | 675 |
 | 5. Disequazioni | 18 | 16 | 6 | 22.158 | 14% | 65 | 670 |
 | 6. Esponenziali e logaritmi | 18 | 16 | 6 | 22.200 | 14% | 58 | 640 |
-| 7. Geometria analitica | 18 | 16 | 6 | 22.215 | 14% | 69 | 680 |
-| 8. Funzioni | 18 | 16 | 6 | 22.181 | 13% | 69 | 705 |
+| 7. Geometria analitica | 18 | 16 | 6 | 22.218 | 14% | 69 | 680 |
+| 8. Funzioni | 18 | 16 | 6 | 22.192 | 13% | 69 | 705 |
 | 9. Trigonometria | 18 | 16 | 6 | 22.153 | 12% | 83 | 705 |
 | 10. Combinatoria, probabilità e statistica | 18 | 16 | 6 | 22.187 | 14% | 68 | 705 |
 | 11. Geometria elementare | 18 | 16 | 6 | 22.226 | 13% | 69 | 705 |
@@ -2102,7 +2102,7 @@ Concetti: coordinate cartesiane; distanza fra due punti; punto medio; luogo geom
 | 09 | Da Apollonio a Descartes | Storia di una scoperta | Base | 25 | 1297 | 223 | Castrum primae expeditionis |
 | 10 | Il navigatore iperbolico del relitto | Biografia di uno strumento | Applica | 30 | 1301 | 220 | Naufragium Tenri |
 | 11 | Il fuoco dei riflettori | Dialogo | Approfondisci | 30 | 1101 | 117 | Domus vitreae Arne |
-| 12 | Il profilo di una stromatolite | Lettura di dati | Applica | 35 | 1134 | 177 | Crustae Velul |
+| 12 | Il profilo di una stromatolite | Lettura di dati | Applica | 35 | 1137 | 177 | Crustae Velul |
 | 13 | La strada intorno alla dolina | Caso della colonia | Approfondisci | 40 | 1117 | 133 | Fodina Pamo |
 | 14 | La curva di un arco di roccia | Modello e limiti | Approfondisci | 35 | 1183 | 138 | Arcus Saton |
 | 15 | Le orbite dell'Observatorium Pamo | Ponte fra discipline | Applica | 35 | 1243 | 164 | Observatorium Pamo |
@@ -2130,11 +2130,11 @@ Concetti: funzione, dominio e codominio; immagine; dominio naturale; grafico di 
 | 10 | Il registratore del relitto Dudu | Biografia di uno strumento | Applica | 35 | 1257 | 184 | Naufragium Dudu |
 | 11 | La luce che fa crescere la foresta | Dialogo | Approfondisci | 35 | 1136 | 97 | Excubitorium Tova |
 | 12 | Il carico del rover di Versol | Lettura di dati | Applica | 35 | 1174 | 71 | Fodina Versol |
-| 13 | Il recinto delle stromatoliti | Caso della colonia | Approfondisci | 40 | 1163 | 154 | Crustae Ulza |
-| 14 | I pinnacoli che si consumano | Modello e limiti | Approfondisci | 35 | 1168 | 166 | Obelisci Silfen |
+| 13 | Il recinto delle stromatoliti | Caso della colonia | Approfondisci | 40 | 1167 | 154 | Crustae Ulza |
+| 14 | I pinnacoli che si consumano | Modello e limiti | Approfondisci | 35 | 1170 | 166 | Obelisci Silfen |
 | 15 | Il masso di Alal come sismometro | Ponte fra discipline | Applica | 35 | 1164 | 178 | Saxum Alal |
-| 16 | Le fasce della tariffa | Scienza e società | Base | 30 | 1081 | 119 | Domus vitreae Tenmo |
-| 17 | Le parole delle funzioni | Glossario ragionato | Base | 25 | 1194 | 90 | base delle stazioni |
+| 16 | Le fasce della tariffa | Scienza e società | Base | 30 | 1083 | 119 | Domus vitreae Tenmo |
+| 17 | Le parole delle funzioni | Glossario ragionato | Base | 25 | 1197 | 90 | base delle stazioni |
 | 18 | Problemi | Banca di problemi | Applica | 90 | 964 | 767 | base delle stazioni |
 
 ## 9. Trigonometria

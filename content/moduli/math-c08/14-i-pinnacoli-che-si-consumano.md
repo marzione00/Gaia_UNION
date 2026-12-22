@@ -41,7 +41,7 @@ Ruggero mostra il grafico delle misure di un camino negli ultimi cinque anni: la
 
 L'ultimo limite riguarda il gelo. Ogni ciclo di gelo e disgelo allarga una fessura di una piccola frazione della sua larghezza. Se in ogni ciclo la larghezza cresce dello 0,2%, la larghezza dopo un ciclo è $f(w)=1{,}002\,w$, e dopo $n$ cicli si ottiene applicando $f$ per $n$ volte: $1{,}002^n\,w$. Con 500 cicli la fessura diventa circa 2,7 volte più larga.
 
-Il problema è la sensibilità. Se la crescita vera fosse dello 0,3% per ciclo, dopo 500 cicli il fattore sarebbe circa 4,5. Una differenza di un decimo di punto in una singola applicazione diventa quasi un raddoppio dopo molte ripetizioni. Le funzioni applicate ripetutamente amplificano gli errori sui parametri, e una previsione lontana richiede parametri misurati con grande precisione. In matematica queste ripetizioni si chiamano iterazioni, e il loro studio mostra sia processi che si stabilizzano sia processi sensibili a ogni minima variazione dei dati iniziali.
+Il problema è la sensibilità. Se la crescita vera fosse dello 0,3% per ciclo, dopo 500 cicli il fattore sarebbe circa 4,5. Una differenza di un decimo di punto in una singola applicazione cambia il risultato di due terzi dopo molte ripetizioni. Le funzioni applicate ripetutamente amplificano gli errori sui parametri, e una previsione lontana richiede parametri misurati con grande precisione. In matematica queste ripetizioni si chiamano iterazioni, e il loro studio mostra sia processi che si stabilizzano sia processi sensibili a ogni minima variazione dei dati iniziali.
 
 ## Una funzione senza formula {#senza-formula}
 

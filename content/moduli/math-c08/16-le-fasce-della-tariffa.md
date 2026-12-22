@@ -49,7 +49,7 @@ Per la tariffa decrescente lo stesso calcolo dà, sopra i 50 kWh, $0{,}20+5/E$: 
 
 ## La discussione {#discussione}
 
-Un membro dell'assemblea difende la tariffa crescente: protegge le famiglie, e premia chi risparmia. Ruggero Tassinari ricorda le Domus vitreae Tenmo: una tariffa che fa pagare alle serre quasi il doppio rischia di farle chiudere di nuovo, e il cibo che producono serve a tutti. Ilvari osserva che il costo delle serre ricade comunque sulle famiglie, attraverso il prezzo del cibo: spostarlo dalla bolletta al mercato cambia il percorso del costo e lascia invariato chi lo paga alla fine.
+Un membro dell'assemblea difende la tariffa crescente: protegge le famiglie, e premia chi risparmia. Ruggero Tassinari ricorda le Domus vitreae Tenmo: una tariffa che fa pagare alle serre quasi due terzi in più rischia di farle chiudere di nuovo, e il cibo che producono serve a tutti. Ilvari osserva che il costo delle serre ricade comunque sulle famiglie, attraverso il prezzo del cibo: spostarlo dalla bolletta al mercato cambia il percorso del costo e lascia invariato chi lo paga alla fine.
 
 Benedetta fa notare alla classe che la matematica ha chiarito tre cose. Ogni tariffa è una funzione a tratti, e la pendenza di ogni tratto dice quanto costa un kilowattora in più. Il vincolo di coprire i costi lega le scelte: abbassare il prezzo per qualcuno significa alzarlo per qualcun altro. Le bollette di ogni utente si calcolano per ogni tariffa, prima di votare. La scelta fra le tariffe, invece, dipende da ciò che l'assemblea considera giusto, e la matematica la lascia alle persone.
 

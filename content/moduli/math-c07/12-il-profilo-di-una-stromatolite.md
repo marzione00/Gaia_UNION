@@ -40,7 +40,7 @@ Le due curve coincidono nei tre punti scelti e differiscono negli altri.
 
 Fulvio calcola, per ogni misura, la differenza fra il valore misurato e quello previsto dai due modelli. Con la parabola gli scarti sono, da sinistra a destra nei punti interni, circa $+0{,}28$, $+0{,}15$, $+0{,}03$, $+0{,}05$, $+0{,}13$ e $+0{,}26$ metri: tutti positivi, e grandi vicino ai bordi. La cupola è più «piena» della parabola: ai lati sale più in fretta. Con la mezza ellisse gli scarti sono $+0{,}003$, $+0{,}007$, $-0{,}01$, $+0{,}01$, $-0{,}013$ e $-0{,}017$ metri: piccoli, dell'ordine dell'errore di lettura, e di segno alterno.
 
-La differenza fra le due forme è visibile anche senza calcoli. Una parabola, ai bordi, scende con una pendenza finita; una mezza ellisse scende verticalmente, perché agli estremi dell'asse maggiore la tangente è perpendicolare all'asse. La cupola misurata ha i fianchi quasi verticali vicino alla base: un indizio della forma ellittica, che gli scarti confermano.
+La differenza fra le due forme è visibile anche senza calcoli. Una parabola, ai bordi, scende con una pendenza finita; una mezza ellisse scende verticalmente, perché agli estremi dell'asse appoggiato alla base la tangente è perpendicolare a quell'asse. La cupola misurata ha i fianchi quasi verticali vicino alla base: un indizio della forma ellittica, che gli scarti confermano.
 
 ## L'equazione come controllo {#controllo-misure}
 

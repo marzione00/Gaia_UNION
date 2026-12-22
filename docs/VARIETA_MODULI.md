@@ -6,11 +6,11 @@ Il programma dei moduli chiede venti moduli per pianeta scritti per quel pianeta
 
 ## Quanto è grande il programma
 
-I 125 pianeti con moduli portano 2365 moduli e 2.867.728 parole, di cui 426.898 nell'autovalutazione (15%), con 8539 esercizi e domande di controllo, 19.004 sezioni e 102.890 minuti di lavoro dichiarati. Le 30 aree della galassia hanno tutte almeno un pianeta con moduli.
+I 125 pianeti con moduli portano 2365 moduli e 2.867.742 parole, di cui 426.898 nell'autovalutazione (15%), con 8539 esercizi e domande di controllo, 19.004 sezioni e 102.890 minuti di lavoro dichiarati. Le 30 aree della galassia hanno tutte almeno un pianeta con moduli.
 
 | Disciplina | Pianeti | Moduli | Parole | Autovalutazione | Esercizi | Concetti distinti |
 |---|---:|---:|---:|---:|---:|---:|
-| Matematica | 25 | 450 | 559.178 | 14% | 1702 | 466 |
+| Matematica | 25 | 450 | 559.192 | 14% | 1702 | 466 |
 | Fisica | 40 | 720 | 895.049 | 14% | 2658 | 597 |
 | Chimica | 25 | 497 | 570.572 | 15% | 1639 | 437 |
 | Biologia | 35 | 698 | 842.929 | 17% | 2540 | 711 |
@@ -50,8 +50,8 @@ Parole del modulo più corto e del più lungo nell'ultima colonna.
 | 4. Equazioni e sistemi | Matematica | 18 | 16 | 22.158 | 15% | 65 | 19 | 17 | 757 / 1694 |
 | 5. Disequazioni | Matematica | 18 | 16 | 22.158 | 14% | 65 | 19 | 17 | 776 / 1616 |
 | 6. Esponenziali e logaritmi | Matematica | 18 | 16 | 22.200 | 14% | 58 | 20 | 17 | 759 / 1987 |
-| 7. Geometria analitica | Matematica | 18 | 16 | 22.215 | 14% | 69 | 19 | 17 | 927 / 1729 |
-| 8. Funzioni | Matematica | 18 | 16 | 22.181 | 13% | 69 | 19 | 17 | 964 / 1726 |
+| 7. Geometria analitica | Matematica | 18 | 16 | 22.218 | 14% | 69 | 19 | 17 | 927 / 1729 |
+| 8. Funzioni | Matematica | 18 | 16 | 22.192 | 13% | 69 | 19 | 17 | 964 / 1726 |
 | 9. Trigonometria | Matematica | 18 | 16 | 22.153 | 12% | 83 | 19 | 17 | 646 / 1700 |
 | 10. Combinatoria, probabilità e statistica | Matematica | 18 | 16 | 22.187 | 14% | 68 | 19 | 17 | 980 / 1543 |
 | 11. Geometria elementare | Matematica | 18 | 16 | 22.226 | 13% | 69 | 19 | 17 | 842 / 1636 |
