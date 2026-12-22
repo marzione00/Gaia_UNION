@@ -53564,10 +53564,10 @@
     "filo": [
      "La Colonia Tensolel è una città adattata: blocchi d'acciaio su piloni, processori atmosferici, serbatoi e serre industriali, costruiti ai piedi di una mesa, vicino a un campo di dune. Il pianeta è più piccolo della Terra, con un raggio di circa 4600 km e una massa di 0,37 volte quella terrestre, e al suolo la gravità vale 0,71 volte quella della Terra. L'aria è sottilissima, con una pressione di 0,17 bar, e composta in gran parte di anidride carbonica; la temperatura media è di −30 gradi, e fuori dai blocchi serve una tuta pressurizzata. La stella, gialla e un poco più luminosa del Sole, è lontana, e il pianeta ne riceve meno della metà dell'energia che la Terra riceve dal Sole. Un anno dura 863 giorni terrestri, un giorno dura 28,7 ore, e l'asse inclinato produce stagioni marcate. Due lune a volte eclissano la stella, e di notte compaiono aurore.",
      "I moduli di questo pianeta mostrano come una figura si riconosce dalle trasformazioni che la conservano: le coniche ricondotte agli assi propri di una matrice simmetrica, le celle di Voronoi che dividono un territorio fra più centri, la retta di Eulero che allinea tre centri di un triangolo, i punti razionali di una conica e i punti all'infinito del piano proiettivo; le curve ellittiche, sulle quali i punti si sommano con corde e tangenti, e il loro uso nei campi finiti per condividere un segreto; le curve di Bézier, costruite con l'algoritmo di de Casteljau e controllate dai polinomi di Bernstein; i gruppi di simmetria, le orbite e gli stabilizzatori; l'orientazione che distingue un oggetto dalla sua immagine speculare; i triangoli sferici con la formula di Girard e la formula di Eulero per i poliedri; le trasformazioni di Möbius, il birapporto e il disco di Poincaré; le leggi di potenza lette su assi logaritmici e le figure autosimili con la loro dimensione.",
-     "Alcuni moduli raccontano come queste idee entrarono nella matematica, da Eulero a Mandelbrot, e come un astrolabio trasporta il cielo su un piano conservando i cerchi; altri presentano gli errori più frequenti, un mondo immaginato da Poincaré dentro un cratere, un globo di vetro su cui si disegnano triangoli, i canali ramificati scavati dal ghiaccio che sublima, i messaggi cifrati di una sonda, le raffiche di polvere registrate da una stazione, il binario curvo di una miniera, ciò che questi metodi non garantiscono, i cristalli giganti di gesso con le loro simmetrie e i rifugi da assegnare ai quartieri della colonia. Il percorso termina con trenta voci di glossario e con quindici problemi graduati in tre livelli."
+     "Alcuni moduli raccontano come queste idee entrarono nella matematica, da Desargues a Mandelbrot, e come un astrolabio trasporta il cielo su un piano conservando i cerchi; altri presentano gli errori più frequenti, un mondo immaginato da Poincaré dentro un cratere, un globo di vetro su cui si disegnano triangoli, i canali ramificati scavati dal ghiaccio che sublima, i messaggi cifrati di una sonda, i vortici di polvere registrati da una stazione, il binario curvo di una miniera, ciò che questi metodi non garantiscono, i cristalli giganti di gesso con le loro simmetrie e i rifugi da assegnare ai quartieri della colonia. Il percorso termina con trenta voci di glossario e con quindici problemi graduati in tre livelli."
     ]
    },
-   "parole": 22149,
+   "parole": 22164,
    "autovalutazione": 3076,
    "moduli": [
     {
@@ -53858,7 +53858,7 @@
      "tipo": "strumento",
      "livello": "applica",
      "minuti": 40,
-     "parole": 1220,
+     "parole": 1231,
      "autovalutazione": 132,
      "esercizi": 3,
      "sezioni": [
@@ -53944,7 +53944,7 @@
      "tipo": "caso",
      "livello": "approfondisci",
      "minuti": 45,
-     "parole": 1191,
+     "parole": 1192,
      "autovalutazione": 87,
      "esercizi": 3,
      "sezioni": [
@@ -54038,7 +54038,7 @@
      "tipo": "societa",
      "livello": "base",
      "minuti": 35,
-     "parole": 1189,
+     "parole": 1192,
      "autovalutazione": 159,
      "esercizi": 3,
      "sezioni": [

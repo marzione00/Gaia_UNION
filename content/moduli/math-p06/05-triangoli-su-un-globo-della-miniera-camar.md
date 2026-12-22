@@ -64,7 +64,7 @@ Sul globo di raggio 15 centimetri, un triangolo ha un vertice nel polo e due sul
 Gli angoli sono 45, 90 e 90 gradi, con somma 225. L'eccesso è 45 gradi, cioè $\pi/4$, e l'area è $225\pi/4\approx177$ centimetri quadrati.
 :::
 
-::: esercizio La lampada con meno facce [base]
+::: esercizio Una lampada con più facce [base]
 Un'altra lampada geodetica ha 92 vertici e facce tutte triangolari. Quante facce e quanti spigoli deve avere?
 >>> soluzione
 Da $2V-F=4$ si ha $F=180$, e $E=3F/2=270$. Infatti $92-270+180=2$.

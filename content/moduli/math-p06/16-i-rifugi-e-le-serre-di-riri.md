@@ -34,7 +34,7 @@ I rifugi accolgono rispettivamente 210, 170 e 150 persone. Le capienze sono 300 
 
 ## La gola della fornace {#gola}
 
-Un abitante dei blocchi della fornace prende la parola. Fra il suo quartiere e le officine passa una gola che si attraversa soltanto con un ponte, più a nord; a piedi, con la tuta pressurizzata e la polvere negli occhi, le officine distano 1,4 chilometri, mentre la sala centrale ne dista 1,43 in linea retta, su un terreno piano. In linea d'aria le officine sono a 0,67 chilometri, e la regola di Ubaldo le assegna. Per la gente del quartiere il rifugio più vicino è un altro.
+Un abitante dei blocchi della fornace prende la parola. Fra il suo quartiere e le officine passa una gola che si attraversa soltanto con un ponte, più a nord; a piedi, con la tuta pressurizzata e la polvere negli occhi, le officine distano 1,4 chilometri di sentiero ripido, mentre la sala centrale ne dista 1,43 in linea retta, su un terreno piano. In linea d'aria le officine sono a 0,67 chilometri, e la regola di Ubaldo le assegna. Per la gente del quartiere il rifugio più vicino è un altro.
 
 Domitilla fa notare che la geometria ha risposto con precisione alla domanda che le è stata posta, quella della distanza in linea d'aria. Se la distanza che conta è il tempo di cammino, le celle cambiano, e i loro confini smettono di essere rette. Ubaldo ricalcola con i tempi di cammino lungo i sentieri, e i blocchi della fornace passano alla sala centrale. Nasce però un altro problema: la sala centrale dovrebbe accogliere $210+110=320$ persone, venti più della sua capienza.
 

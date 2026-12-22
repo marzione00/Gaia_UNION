@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.867.788 parole, di cui 426.915 negli esercizi e nelle domande di autovalutazione (15%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.867.803 parole, di cui 426.915 negli esercizi e nelle domande di autovalutazione (15%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -84,7 +84,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 16. Complessi, aritmetica e polinomi | 18 | 16 | 6 | 22.177 | 13% | 68 | 785 |
 | 17. Limiti, variazione e accumulazione | 18 | 16 | 6 | 22.192 | 13% | 73 | 785 |
 | 18. Radici, campi e nuovi sistemi numerici | 18 | 16 | 6 | 22.759 | 14% | 69 | 785 |
-| 19. Geometrie, trasformazioni e simmetrie | 18 | 16 | 6 | 22.149 | 14% | 69 | 785 |
+| 19. Geometrie, trasformazioni e simmetrie | 18 | 16 | 6 | 22.164 | 14% | 69 | 785 |
 | 20. Probabilità, informazione e fenomeni collettivi | 18 | 16 | 6 | 22.154 | 15% | 68 | 790 |
 | 21. Iterazioni, stabilità e precisione numerica | 18 | 16 | 6 | 22.250 | 13% | 76 | 790 |
 | 22. Onde, frequenze e ricostruzione | 18 | 16 | 6 | 22.121 | 14% | 68 | 790 |
@@ -2370,13 +2370,13 @@ Concetti: coniche e forme quadratiche; celle di Voronoi; retta di Eulero; punti 
 | 07 | Tre prove sotto il monolite Pegi | Dimostrazione | Approfondisci | 45 | 1126 | 146 | Monolithus Pegi |
 | 08 | I quaderni impolverati dell'avamposto Vamar | Errore del colono | Base | 35 | 1118 | 130 | Excubitorium Vamar |
 | 09 | Da Desargues a Mandelbrot | Storia di una scoperta | Base | 35 | 1130 | 116 | Castrum primae expeditionis |
-| 10 | L'astrolabio dell'osservatorio Isne | Biografia di uno strumento | Applica | 40 | 1220 | 132 | Observatorium Isne |
+| 10 | L'astrolabio dell'osservatorio Isne | Biografia di uno strumento | Applica | 40 | 1231 | 132 | Observatorium Isne |
 | 11 | I comandi della sonda Orase | Dialogo | Approfondisci | 35 | 1142 | 120 | Bolis Orase |
 | 12 | I vortici della stazione Rase | Lettura di dati | Applica | 45 | 1138 | 103 | Statio tempestatum Rase |
-| 13 | Il binario curvo della miniera Elra | Caso della colonia | Approfondisci | 45 | 1191 | 87 | Fodina Elra |
+| 13 | Il binario curvo della miniera Elra | Caso della colonia | Approfondisci | 45 | 1192 | 87 | Fodina Elra |
 | 14 | Sei limiti fra i camini di Bebe | Modello e limiti | Approfondisci | 40 | 1238 | 128 | Obelisci Bebe |
 | 15 | Le simmetrie dei cristalli di Fenton | Ponte fra discipline | Applica | 40 | 1120 | 142 | Crystalli Fenton |
-| 16 | I rifugi e le serre di Riri | Scienza e società | Base | 35 | 1189 | 159 | Domus vitreae Riri |
+| 16 | I rifugi e le serre di Riri | Scienza e società | Base | 35 | 1192 | 159 | Domus vitreae Riri |
 | 17 | Le parole delle trasformazioni | Glossario ragionato | Base | 25 | 1398 | 140 | base delle stazioni |
 | 18 | Problemi | Banca di problemi | Applica | 90 | 995 | 776 | base delle stazioni |
 
