@@ -291,7 +291,7 @@ We have $n/p=e^{-1.724}$, about $0.18$, that is, about one neutron for every fiv
 :::
 
 ::: esercizio Two Hubble constants [medio]
-Calculate the difference between the velocities predicted at $500$ Mpc with $H_0=67.4$ and with $H_0=73.0$ km/s/Mpc, and the two Hubble times, with $1/H_0=977.8\ \text{billion of years}/H_0$, where $H_0$ is in km/s/Mpc.
+Calculate the difference between the velocities predicted at $500$ Mpc with $H_0=67.4$ and with $H_0=73.0$ km/s/Mpc, and the two Hubble times, with $1/H_0=977.8\ \text{billion years}/H_0$, where $H_0$ is in km/s/Mpc.
 >>> soluzione
 The difference is $(73.0-67.4)\cdot500$ km/s, that is, $2800$ km/s. The Hubble times are about $14.5$ and $13.4$ billion years.
 :::
