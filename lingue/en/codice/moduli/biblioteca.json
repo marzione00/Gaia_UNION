@@ -1,0 +1,21 @@
+{
+ "Matematica": "Mathematics",
+ "Fisica": "Physics",
+ "Chimica": "Chemistry",
+ "Biologia": "Biology",
+ "Fino a 30 minuti": "Up to 30 minutes",
+ "Da 31 a 45 minuti": "From 31 to 45 minutes",
+ "Oltre 45 minuti": "Over 45 minutes",
+ "NFD": null,
+ "a ad al alla alle allo agli ai anche che chi come con da dal dalla dalle dai dagli degli dei del della delle dello di e ed fra gli i il in la le lo nei nel nella nelle nello o per piu sua sue suo suoi su sul sulla tra un una uno loro sono ogni fra quando dove senza verso sotto sopra tre due dell dall nell sull coll quell legge leggi principio teorema equazione equazioni effetto fattore condizione condizioni relazione modello modelli metodo calcolo": "a an and are as at be by for from how in into is it its no not of on or over that the their them then there these they this to under up was were what when where which who why will with without between among through each every one two three law laws principle theorem equation equations effect factor condition conditions relation model models method calculation",
+ "Percorsi mancanti": "Missing paths",
+ "Identificativo di percorso non valido: ": "Invalid path identifier: ",
+ "Percorso {0}: campo «{1}» mancante": "Path {0}: field “{1}” missing",
+ "Percorso {0}: da cinque a dieci tappe": "Path {0}: from five to ten stages",
+ "Percorso {0}, tappa {1}: modulo sconosciuto {2}": "Path {0}, stage {1}: unknown module {2}",
+ "Percorso {0}: tappa ripetuta {1}": "Path {0}: repeated stage {1}",
+ "Percorso {0}, tappa {1}: manca il motivo": "Path {0}, stage {1}: the reason is missing",
+ "nuovo": null,
+ "letto": null,
+ "iniziato": null
+}

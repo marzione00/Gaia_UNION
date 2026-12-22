@@ -1,0 +1,5 @@
+{
+ "È richiesta una funzione per caricare i JSON didattici.": "A function to load the teaching JSON files is required.",
+ "Impossibile ricostruire il curriculum dai moduli separati.": "The curriculum could not be rebuilt from the separate modules.",
+ "Percorso di un modulo non valido.": "Invalid path of a module."
+}

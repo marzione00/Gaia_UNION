@@ -27,7 +27,8 @@ import { newTerminal, execute as runCommand, tick as tickTerminal, snapshot as t
 import { paint as paintConsole, paintMappa, paintFigura, keys as consoleKeys } from './quiz/vista.js';
 import { contenuto as contenutoReferto, impagina as impaginaReferto, pdf as pdfReferto, nomeFile as nomeReferto, misura as misuraReferto } from './quiz/referto.js';
 import { DISCIPLINE as SCELTA_DISCIPLINE, unitaDi, nuovaScelta, riallinea, alterna, tutteNessuna, ambitoDi, quesitiDi } from './quiz/scelta.js';
-import { scopeLabel } from './quiz/simulazione.js';
+import { scopeLabel, chiaveAmbito } from './quiz/simulazione.js';
+import { risorsa, cambiaLingua, inglese, parola } from './lingua.js';
 import { store as bankStore, scopesFromRegister, knownScope, reserveFor } from './quiz/banche.js';
 import { pilotWorld, worldParameters } from './worlds/pilots.js';
 import { planetGenomes, planetSpecies, planetEndemics, planetSurface } from './worlds/surface.js';
@@ -79,11 +80,11 @@ const VERSION = '2.8.0-ingresso';
 const canvas = document.querySelector('#gaia'), error = document.querySelector('#error'), editor = document.querySelector('#editor'), semantic = document.querySelector('#semantic');
 const files = globalThis.__GAIA_FILES__ || {};
 const initialHash = location.hash;
-const asset = p => files[p]?.url || p;
+const asset = p => files[p]?.url || risorsa(p);
 async function json(path) {
     if (files[path]?.json)
         return structuredClone(files[path].json);
-    return fetchJsonWithRetry(path);
+    return fetchJsonWithRetry(asset(path));
 }
 function image(path) { return new Promise((yes, no) => { const i = new Image(); i.onload = () => yes(i); i.onerror = () => no(Error('Texture mancante: ' + path)); i.src = asset(path); }); }
 const store = openStore();
@@ -121,7 +122,7 @@ const navGroups = { galaxy: ['galaxy', 'system', 'orbit', 'surface', 'outpost', 
 /** The line under each entry of the menu (1.92.0): since 2.8.0 what one does there, where it used to count units and
  * modules, which said nothing to a first visitor. */
 const NAV_NOTES = { galaxy: 'esplora', catalogue: 'studia', terminale: 'mettiti alla prova', moduli: 'leggi', paths: 'passo passo', lab: 'sperimenta', journal: 'progressi' };
-const navNote = id => NAV_NOTES[id] || '';
+const navNote = id => parola(NAV_NOTES[id] || '');
 /** The entry of the menu of the page on screen; the thematic paths of the library belong to PERCORSI (1.92.0). */
 const navActive = id => id === 'galaxy' && atlas?.sheet === 'welcome' ? false : id === 'paths' ? S.scene === 'paths' || (S.scene === 'moduli' && library?.tab === 'percorsi') : id === 'moduli' ? S.scene === 'moduli' && library?.tab !== 'percorsi' : (navGroups[id] || [id]).includes(S.scene);
 const sceneNames = { ship: 'NAVE', gaia: 'NUCLEO DI GAIA', craft: 'CATALOGO DEI MODELLI', outpost: 'MAPPA', region: 'MAPPA', system: 'MAPPA', orbit: 'MAPPA', surface: 'MAPPA', mission: 'UNITÀ', briefing: 'UNITÀ', theory: 'TEORIA', pdf: 'DISPENSA', quiz: 'VERIFICA', terminale: 'TERMINALE', sources: 'FONTI', research: 'RICERCA', pilot: 'MISSIONE' };
@@ -376,6 +377,9 @@ function buttonsModule(m, x, y, w) {
     if (book?.has(m.id)) { U.button('read-chapter', 'LEGGI IL CAPITOLO', x, y, w, 42, () => openChapter(m.id), { active: true }); U.button('read-unit', 'APRI L’UNITÀ', x, y + 51, (w - 8) / 2, 42, () => m.curriculum ? openCourse(m.id) : openTheory(m.id), { disabled: m.status === 'planned' }); U.button('briefing', 'SCHEDA', x + (w + 8) / 2, y + 51, (w - 8) / 2, 42, () => route('briefing')); return; }
     U.button('read-unit', m.curriculum ? 'APRI L’UNITÀ' : m.lesson ? 'LEGGI LA TEORIA' : 'CONSULTA LA FONTE', x, y, w, 42, () => m.curriculum?openCourse(m.id):openTheory(m.id), { active: true, disabled: m.status === 'planned' }); U.button('briefing', 'SCHEDA DELL’UNITÀ', x, y + 51, w, 42, () => route('briefing'));
 }
+/** The other language of the site (3.0.0), from every page, with the open view kept in the address. */
+const OTHER_LANGUAGE = inglese ? ['IT', 'Leggi il sito in italiano', 'VERSIONE ITALIANA'] : ['EN', 'Read the site in English', 'ENGLISH VERSION'];
+function languageButton(x, y, h) { U.button('lingua', OTHER_LANGUAGE[0], x, y, 38, h, () => cambiaLingua()); U.buttons.at(-1).label = OTHER_LANGUAGE[1]; }
 function goHome() { S.menu = false; S.settings = false; if (S.scene !== 'galaxy') route('galaxy'); atlas?.open('welcome'); }
 function common() {
     const w = R.w, h = R.h, mobile = w < 850;
@@ -386,7 +390,7 @@ function common() {
     R.line([0, mobile ? 97.5 : 81.5], [w, mobile ? 97.5 : 81.5], color(T.line, .9), 1);
     // The name of the site leads back to the entrance from every page (2.8.0).
     U.text('GAIA', 26, 12, mobile ? 'head' : 'number', U.hover === 'home' || U.focus === 'home' ? C.cyan : C.pale, { track: 4 });
-    U.buttons.push({ id: 'home', label: 'GAIA: torna all’ingresso', x: 18, y: mobile ? 8 : 10, w: mobile ? Math.min(120, w - 206) : 176, h: mobile ? 50 : 68, action: goHome, disabled: false, key: '' });
+    U.buttons.push({ id: 'home', label: 'GAIA: torna all’ingresso', x: 18, y: mobile ? 8 : 10, w: mobile ? Math.min(120, w - (w >= 350 ? 252 : 206)) : 176, h: mobile ? 50 : 68, action: goHome, disabled: false, key: '' });
     if (!mobile)
         U.tag('BEYOND KNOWLEDGE', 28, 63, C.lime);
     if (mobile) {
@@ -396,11 +400,12 @@ function common() {
         // The search of the whole site (1.92.0).
         U.button('site-search', '', w - 182, 16, 38, 35, () => openSearch(), { active: !!siteSearch?.visible }); U.buttons.at(-1).label = 'Cerca in tutto il sito';
         lens(w - 163, 33.5, siteSearch?.visible ? color(T.ink) : C.pale);
+        if (w >= 350) languageButton(w - 228, 16, 35);
     }
     else {
         // At the right, before the settings, the search of the whole site and «Riprendi» (1.92.0); under each entry of
         // the menu, on wide screens, a line with what the page holds.
-        const sw = w >= 1100 ? 96 : 38, sx = w - 60 - 8 - sw;
+        const sw = w >= 1100 ? 96 : 38, sx = w - 60 - 8 - 46 - sw;
         let x = 220;
         for (const [id, label] of nav) {
             const ww = R.textWidth(caseLabel(label), 'mini') + 28, on = navActive(id);
@@ -417,6 +422,7 @@ function common() {
         else if (atlas?.sheet !== 'welcome') resumeButton(x + 8, sx - 8);
         U.button('site-search', w >= 1100 ? 'CERCA' : '', sx, 23, sw, 36, () => openSearch(), { active: !!siteSearch?.visible }); U.buttons.at(-1).label = 'Cerca in tutto il sito (tasto / oppure Ctrl+K)';
         lens(w >= 1100 ? sx + 17 : sx + sw / 2, 41, siteSearch?.visible ? color(T.ink) : C.pale);
+        languageButton(w - 106, 23, 36);
         U.button('settings', '⚙', w - 60, 23, 38, 36, () => S.settings = !S.settings);
     }
     R.rect(0, h - 36, w, 36, color(T.bg, .97));
@@ -2700,7 +2706,7 @@ function explorerLines(mobile) {
     // motion on phones, where the title has no room for it.
     const biome = W.surface.field?.biomeAt?.(A.x, A.z)?.name, g = W.surface.genome.gravity.toFixed(2).replace('.', ',');
     // The weather (1.79.0): its kind and strength, and on large screens the wind.
-    const M = W.weatherNow, sky = M && M.kind !== 'sereno' && M.strength > .05 ? WEATHER_KINDS[M.kind].label + (strengthWord(M.kind, M.strength) ? ' ' + strengthWord(M.kind, M.strength) : '') : !mobile && M?.wind > 0 ? 'sereno' : '';
+    const M = W.weatherNow, sky = M && M.kind !== 'sereno' && M.strength > .05 ? WEATHER_KINDS[M.kind].label + (strengthWord(M.kind, M.strength) ? ' ' + strengthWord(M.kind, M.strength) : '') : !mobile && M?.wind > 0 ? WEATHER_KINDS.sereno.label : '';
     const meteo = sky ? ' · ' + sky + (!mobile && M.wind > 0 ? `, vento ${Math.round(M.wind)} m/s da ${pointOf(M.from)}` : '') : '';
     const motion = (mobile && biome ? `${biome} · ${how} · ${one(v)} m/s · ${g} g` : `${how} · ${one(v)} m/s · gravità ${g} g`) + meteo;
     return { tag: 'Esploratore · ' + (A.mode === 'rover' ? 'rover' : 'a piedi') + (biome && !mobile ? ' · ' + biome : '') + home, motion, jump, scanner, goal };
@@ -3275,7 +3281,7 @@ async function termCommand(text) {
         try {
             if (['SCOPES', 'AMBITI', 'AVANZATI', 'ADVANCED'].includes(head)) await banche.register();
             else {
-                const ambito = head === 'SIM' ? (parts[1] || 'tutto') : (parts[2] || t.run?.scope || t.report?.scope || 'tutto');
+                const ambito = head === 'SIM' ? (chiaveAmbito(parts[1]) || 'tutto') : (chiaveAmbito(parts[2]) || t.run?.scope || t.report?.scope || 'tutto');
                 await banche.need(ambito, t.avanzati);
                 // 2.7.0: con una banca di meno lo stesso seme darebbe altri quesiti, quindi la prova aspetta la rete.
                 const n = banche.manca(ambito, t.avanzati).length;
@@ -3328,9 +3334,9 @@ function sceltaUI(rect, by, bh, rows, mobile, bassa = false) {
     const tw = (w0 - 3 * 8) / 4;
     SCELTA_DISCIPLINE.forEach((d, i) => {
         const tutte = unitaDi(reg, d, sc.avanzati), vuota = !tutte.length;
-        const etichetta = mobile ? ['MAT', 'FIS', 'CHI', 'BIO'][i] : vuota ? d + ' · in preparazione' : `${d} · ${tutte.length} unità`;
+        const etichetta = mobile ? ['MAT', 'FIS', 'CHI', 'BIO'][i] : vuota ? parola(d) + ' · in preparazione' : `${parola(d)} · ${tutte.length} unità`;
         U.button('scelta-disc-' + i, etichetta, x0 + i * (tw + 8), rect.y + pad, tw, 38, () => { sc.disciplina = d; sc.pagina = 0; }, { active: sc.disciplina === d, disabled: vuota, small: mobile });
-        U.buttons.at(-1).label = vuota ? d + ': banche in preparazione' : `Prova di ${d.toLowerCase()}: ${tutte.length} unità`;
+        U.buttons.at(-1).label = vuota ? parola(d) + ': banche in preparazione' : `Prova di ${parola(d.toLowerCase())}: ${tutte.length} unità`;
     });
     // Le unità nell'ordine del catalogo, lo stesso della pagina ARGOMENTI.
     const posto = u => { const i = data.modules.findIndex(m => m.id === u); return i < 0 ? 1e6 : i; };
@@ -4275,11 +4281,11 @@ function overlay() {
     if (S.menu) {
         U.panel(15, 108, w - 30, h - 161, C.cyan, .97);
         // «Riprendi» and the search of the whole site (1.92.0) come first; each page has its line on one column.
-        const L=store.data.ultimo,entries=[...(L?[['resume','RIPRENDI · '+L.t]]:[]),['site-search','CERCA NEL SITO'],...nav,['sources','FONTI'],['access','ACCESSIBILITÀ'],['tour','VISITA GUIDATA']],rows=Math.max(1,Math.floor((h-195)/50)),columns=Math.ceil(entries.length/rows),bw=(w-70-(columns-1)*8)/columns;
+        const L=store.data.ultimo,entries=[...(L?[['resume','RIPRENDI · '+L.t]]:[]),['site-search','CERCA NEL SITO'],...nav,['sources','FONTI'],['access','ACCESSIBILITÀ'],['tour','VISITA GUIDATA'],['lingua',OTHER_LANGUAGE[2]]],rows=Math.max(1,Math.floor((h-195)/50)),columns=Math.ceil(entries.length/rows),bw=(w-70-(columns-1)*8)/columns;
         entries.forEach(([id,label],i)=>{const bx=35+Math.floor(i/rows)*(bw+8),by=132+(i%rows)*50,note=columns===1&&nav.some(n=>n[0]===id)?navNote(id):'';
-            U.button('mobile-'+id,columns===1?'':label,bx,by,bw,44,()=>id==='access'?atlas.open('access'):id==='site-search'?openSearch():id==='resume'?resumeLast():id==='tour'?openTour():route(id),{active:['resume','site-search','tour'].includes(id)?false:navActive(id),small:columns>1});
+            U.button('mobile-'+id,columns===1?'':label,bx,by,bw,44,()=>id==='access'?atlas.open('access'):id==='site-search'?openSearch():id==='resume'?resumeLast():id==='tour'?openTour():id==='lingua'?cambiaLingua():route(id),{active:['resume','site-search','tour','lingua'].includes(id)?false:navActive(id),small:columns>1});
             // On one column the names line up at the left and what one does there at the right (2.8.0).
-            if(columns===1){const on=!['resume','site-search','tour'].includes(id)&&navActive(id),room=bw-32-(note?R.textWidth(note,'micro')+12:0);U.buttons.at(-1).label=label+(note?': '+note:'');U.text(education.short(caseLabel(label),room,'mini'),bx+16,by+14,'mini',on?color(T.ink):C.pale);if(note)U.text(note,bx+bw-16,by+15,'micro',on?color(T.ink):C.muted,{align:'right'});}
+            if(columns===1){const on=!['resume','site-search','tour','lingua'].includes(id)&&navActive(id),room=bw-32-(note?R.textWidth(note,'micro')+12:0);U.buttons.at(-1).label=label+(note?': '+note:'');U.text(education.short(caseLabel(label),room,'mini'),bx+16,by+14,'mini',on?color(T.ink):C.pale);if(note)U.text(note,bx+bw-16,by+15,'micro',on?color(T.ink):C.muted,{align:'right'});}
             if(id==='resume')U.buttons.at(-1).label=resumeText(L);});
     }
     if (S.settings) {

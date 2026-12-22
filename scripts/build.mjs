@@ -11,6 +11,8 @@ for(const item of ['LICENSE','LICENSE.md','THIRD_PARTY_NOTICES.md','docs/license
     await mkdir(dirname(resolve(dest,item)),{recursive:true});
     await cp(resolve(root,item),resolve(dest,item),{recursive:true});
 }
+// The English edition (3.0.0), in dist/en: same assets, translated code and content (scripts/lingua/costruisci.mjs).
+const {costruisci}=await import('./lingua/costruisci.mjs');const english=costruisci(dest);if(english.mancano.length)throw Error('Testi del codice senza traduzione inglese: '+english.mancano.slice(0,5).map(([f,t])=>f+' «'+t+'»').join('; '));
 await writeFile(resolve(dest,'.nojekyll'),'');
 const metadata=JSON.parse(await readFile(resolve(root,'package.json'),'utf8'));
 await writeFile(resolve(dest,'build-info.json'),JSON.stringify({version:metadata.version,commit:process.env.GITHUB_SHA||'local',features:['atlas-navigation','curriculum-recovery']},null,2)+'\n');

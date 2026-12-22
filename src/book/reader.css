@@ -26,6 +26,7 @@
 .libro h1{font:600 38px/1.18 Inter,system-ui,sans-serif;color:#f4f7fc;margin:10px 0 10px;letter-spacing:-.01em}
 .libro-sottotitolo{font-style:italic;color:#c3cee0;font-size:20px;margin:0 0 14px}
 .libro-dati{font:13px/1.5 Inter,system-ui,sans-serif;color:#8592a8}
+.libro-lingua{margin:.9em 0 0;padding:.55em .9em;border-left:3px solid #f0b45c;background:#f0b45c14;font:14px/1.5 Inter,system-ui,sans-serif;color:#e8c792}
 .libro-missione{margin:4px 0 12px}
 .libro-missione button{background:#1d3a52;border-color:#4f8fbf;white-space:normal;text-align:left}
 .libro-missione button:hover{background:#25496a}

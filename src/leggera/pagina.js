@@ -14,6 +14,7 @@ import { aggiorna, deboli, conta, modelliDaRipassare, unitaDaRipassare, moduloPe
 import { quesito, leggi, indirizzo, impronta, ambitoBreve, MASSIMO_UNITA } from './prova.js';
 import { semi, foglioTesto, foglioSoluzioni } from './docente.js';
 import { qrSvg } from './qr.js';
+import { cambiaLingua, parola, avviso } from '../lingua.js';
 
 const main = document.querySelector('#contenuto'), annuncio = document.querySelector('#annuncio');
 const json = async p => { const r = await fetch(p); if (!r.ok) throw Error('Risorsa mancante: ' + p); return r.json(); };
@@ -82,7 +83,7 @@ function apriCapitolo(unit, sezione) {
 function unita() {
     const gruppi = DISCIPLINE.map(([codice, nome]) => {
         const l = catalogo.modules.filter(m => m.id.startsWith(codice));
-        return `<details><summary>${nome} · ${l.length} unità</summary><ul class="unita">${l.map(m => `<li><strong>${e(m.title)}</strong><div class="azioni"><a href="#/moduli?unit=${m.id}" aria-label="Moduli: ${e(m.title)}">Moduli</a>${capitoli.some(c => c.unit === m.id) ? `<a href="#/capitolo?unit=${m.id}" aria-label="Capitolo del libro: ${e(m.title)}">Capitolo del libro</a>` : ''}<a href="#/prova?ambito=${m.id}" aria-label="Prova di 20 quesiti: ${e(m.title)}">Prova di 20 quesiti</a></div></li>`).join('')}</ul></details>`;
+        return `<details><summary>${parola(nome)} · ${l.length} unità</summary><ul class="unita">${l.map(m => `<li><strong>${e(m.title)}</strong><div class="azioni"><a href="#/moduli?unit=${m.id}" aria-label="Moduli: ${e(m.title)}">Moduli</a>${capitoli.some(c => c.unit === m.id) ? `<a href="#/capitolo?unit=${m.id}" aria-label="Capitolo del libro: ${e(m.title)}">Capitolo del libro</a>` : ''}<a href="#/prova?ambito=${m.id}" aria-label="Prova di 20 quesiti: ${e(m.title)}">Prova di 20 quesiti</a></div></li>`).join('')}</ul></details>`;
     }).join('');
     const n = conta(diario.data.padronanza).debole;
     mostra('Unità', `<h1>Le unità di GAIA</h1><p>Lezioni, moduli e prove delle quattro discipline, senza grafica 3D. Letture ed esiti restano nel diario di questo browser, lo stesso del sito 3D.</p>
@@ -93,7 +94,7 @@ ${n ? `<p class="avviso">Hai ${n === 1 ? 'un concetto' : n + ' concetti'} da rip
 function caselle(registro) {
     return DISCIPLINE.map(([, d]) => {
         const l = registro.banche.filter(b => b.discipline === d).sort((a, b) => a.planet - b.planet);
-        return `<details><summary>${d} · ${l.length} unità</summary><div><label class="spunta"><input type="checkbox" data-tutte="${d}"> Tutta la disciplina</label><div class="griglia">${l.map(b => `<label><input type="checkbox" name="unita" data-d="${d}"${b.livello === 'avanzato' ? ' data-avanzata' : ''} value="${b.unit}"><span>${e(titoloDi(b.unit))}${b.livello === 'avanzato' ? ' <span class="tenue">(avanzata)</span>' : ''}</span></label>`).join('')}</div></div></details>`;
+        return `<details><summary>${parola(d)} · ${l.length} unità</summary><div><label class="spunta"><input type="checkbox" data-tutte="${d}"> Tutta la disciplina</label><div class="griglia">${l.map(b => `<label><input type="checkbox" name="unita" data-d="${d}"${b.livello === 'avanzato' ? ' data-avanzata' : ''} value="${b.unit}"><span>${e(titoloDi(b.unit))}${b.livello === 'avanzato' ? ' <span class="tenue">(avanzata)</span>' : ''}</span></label>`).join('')}</div></div></details>`;
     }).join('');
 }
 /** «Tutta la disciplina» prende le unità di base, e quelle avanzate quando la prova include gli argomenti avanzati. */
@@ -137,7 +138,7 @@ const cassetto = chiave => ({
 async function svolgi(sim, { nome, nota = '', chiave, vivo, extra = {} }) {
     const memoria = cassetto(chiave), stato = memoria.leggi(), risposte = stato.risposte || {}, qs = sim.questions;
     if (stato.consegnata) return correggi(sim, risposte, { nome, nota, chiave, vivo });
-    mostra('Prova', `<h1>Prova: ${e(nome)}</h1>${nota}<p>${qs.length === 1 ? 'Un quesito' : qs.length + ' quesiti'}. Un punto per ogni risposta esatta, zero per le omesse, ${num(SCORING.errata)} per le errate. Nessun limite di tempo.</p><form>${qs.map((q, i) => quesito(q, i, { data: risposte[q.id] })).join('')}<p id="conto" class="tenue"></p><button>Consegna</button></form>`);
+    mostra('Prova', `<h1>Prova: ${e(nome)}</h1>${nota}${banche.loaded().some(b => avviso(b) && sim.unita.includes(b.unit)) ? '<p class="avviso">I quesiti di questa prova per ora esistono soltanto in italiano.</p>' : ''}<p>${qs.length === 1 ? 'Un quesito' : qs.length + ' quesiti'}. Un punto per ogni risposta esatta, zero per le omesse, ${num(SCORING.errata)} per le errate. Nessun limite di tempo.</p><form>${qs.map((q, i) => quesito(q, i, { data: risposte[q.id] })).join('')}<p id="conto" class="tenue"></p><button>Consegna</button></form>`);
     const f = main.querySelector('form'), date = () => qs.filter(q => risposte[q.id]).length, conto = () => { f.querySelector('#conto').textContent = `Risposte date: ${date()} su ${qs.length}.`; };
     conto();
     f.addEventListener('change', ev => { const i = Number(ev.target.name.slice(1)); if (!qs[i]) return; risposte[qs[i].id] = ev.target.value; memoria.scrivi({ ...extra, risposte }); conto(); });
@@ -247,6 +248,7 @@ async function vai() {
 // Il salto al contenuto lascia stare l'indirizzo, che qui dice quale pagina è aperta.
 document.querySelector('.salta').addEventListener('click', ev => { ev.preventDefault(); ([...document.querySelectorAll('.libro:not([hidden]) .libro-pagina')].at(-1) || main).focus(); });
 addEventListener('afterprint', () => document.body.classList.remove('solo-testi', 'solo-soluzioni'));
+document.querySelector('[data-lingua]').addEventListener('click', ev => { ev.preventDefault(); cambiaLingua('leggera.html'); });
 try {
     [catalogo, capitoli] = await Promise.all([json('content/catalogue.json'), json('content/libro/index.json').then(x => x.capitoli)]);
     addEventListener('hashchange', vai); await vai();

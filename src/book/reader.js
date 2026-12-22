@@ -6,10 +6,11 @@
  * `onSolved(unit, exerciseId, value)`; `expeditionNote(unit)` is the line on the expeditions shown at the
  * start of the exercises. */
 import { parseChapter, escapeHtml } from './markdown.js';
+import { risorsa, avviso } from '../lingua.js';
 
 let mathjax = null;
 /** Loads MathJax once, with the macros of the physics handout (\vect, \dd) and \un{…} for units. */
-export function loadMathJax(base = 'vendor/mathjax/') {
+export function loadMathJax(base = risorsa('vendor/mathjax/')) {
     if (mathjax) return mathjax;
     globalThis.MathJax = {
         tex: { inlineMath: [['$', '$']], displayMath: [['$$', '$$']], macros: { vect: ['\\boldsymbol{#1}', 1], vers: ['\\hat{\\boldsymbol{#1}}', 1], dd: '\\,\\mathrm{d}', un: ['\\,\\mathrm{#1}', 1], ket: ['\\lvert #1\\rangle', 1], bra: ['\\langle #1\\rvert', 1], braket: ['\\langle #1\\,\\vert\\,#2\\rangle', 2], oiint: '\\mathop{\\unicode{x222F}}\\nolimits' }, packages: { '[+]': ['boldsymbol'] } },
@@ -77,17 +78,18 @@ export class BookReader {
     render(unit, entry, ch) {
         const info = this.unitInfo(unit) || {}, minutes = Math.max(1, Math.round(ch.words / 200)), sections = ch.toc.filter(t => t.level === 2);
         const toc = ch.toc.map(t => `<li><a href="#" data-anchor="${t.id}" class="${t.level === 3 ? 'sotto' : ''}${this.isRead(unit, t.id) ? ' letta' : ''}">${escapeHtml(plainTitle(t.title))}</a></li>`).join('');
+        const nota = avviso(entry), it = nota ? ' lang="it"' : '';
         const prev = this.index[this.index.indexOf(entry) - 1], next = this.index[this.index.indexOf(entry) + 1];
         this.root.innerHTML = `
-<nav class="libro-indice" aria-label="${escapeHtml(this.labels.toc)}"><h2>${escapeHtml(this.labels.toc)}</h2><ol>${toc}</ol>
+<nav class="libro-indice" aria-label="${escapeHtml(this.labels.toc)}"><h2>${escapeHtml(this.labels.toc)}</h2><ol${it}>${toc}</ol>
  <div class="libro-avanzamento"><span data-avanzamento></span><div class="libro-barra-progresso"><span data-barra></span></div></div>
  <div class="libro-azioni"><button data-azione="chiudi">${escapeHtml(this.labels.close)}</button><button data-azione="stampa">Stampa</button></div></nav>
 <main class="libro-pagina" tabindex="-1" aria-label="${escapeHtml(this.labels.region)}"><div class="libro-colonna">
  <div class="libro-strumenti-mobile"><button class="libro-indice-mobile" data-azione="indice">Indice</button><button class="libro-chiudi-mobile" data-azione="chiudi">${escapeHtml(this.labels.closeShort)}</button></div>
- <header class="libro-testata"><p class="libro-occhiello">${escapeHtml(ch.meta.volume || 'Il libro della galassia')}${info.area ? ' · ' + escapeHtml(info.area) : ''}</p><h1>${escapeHtml(ch.meta.titolo || info.title || unit)}</h1>${ch.meta.sottotitolo ? `<p class="libro-sottotitolo">${escapeHtml(ch.meta.sottotitolo)}</p>` : ''}
+ <header class="libro-testata"><p class="libro-occhiello">${escapeHtml(ch.meta.volume || 'Il libro della galassia')}${info.area ? ' · ' + escapeHtml(info.area) : ''}</p><h1>${escapeHtml(nota && entry.titolo || ch.meta.titolo || info.title || unit)}</h1>${ch.meta.sottotitolo ? `<p class="libro-sottotitolo"${it}>${escapeHtml(ch.meta.sottotitolo)}</p>` : ''}${nota ? `<p class="libro-lingua">${escapeHtml(nota)}</p>` : ''}
  ${this.onMission ? `<p class="libro-missione"><button data-azione="missione">Apri la missione dell’unità: lezione guidata, laboratorio e verifica</button></p>` : ''}
  <p class="libro-dati">${sections.length} sezioni · ${ch.figures.length ? ch.figures.length + (ch.figures.length === 1 ? ' figura · ' : ' figure · ') : ''}${ch.exercises.length} esercizi · circa ${ch.words.toLocaleString('it-IT')} parole, ${minutes} minuti di lettura${ch.meta.fonte ? ' · ' + escapeHtml(ch.meta.fonte) : ''}</p></header>
- <article class="libro-capitolo">${ch.html}</article>
+ <article class="libro-capitolo"${it}>${ch.html}</article>
  ${this.after(unit) || ''}
  <footer class="libro-piede"><div class="libro-navigazione">${prev ? `<a href="#" data-unit="${prev.unit}">◂ ${escapeHtml(prev.titolo)}</a>` : '<span></span>'}${next ? `<a href="#" data-unit="${next.unit}">${escapeHtml(next.titolo)} ▸</a>` : '<span></span>'}</div></footer>
 </div></main>`;

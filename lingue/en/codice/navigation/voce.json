@@ -1,0 +1,23 @@
+{
+ "Le unità dei suoi pianeti si aprono dalla scheda di ciascuno.": "The units of its planets open from the card of each one.",
+ "I moduli dei suoi pianeti sono tutti letti.": "The modules of its planets have all been read.",
+ "{0} {1} moduli ancora da leggere.": "{0} {1} modules still to read.",
+ "pianeta ha": "planet has",
+ "pianeti hanno": "planets have",
+ "Area {0}, {1} {2}. {3}": "Area {0}, {1} {2}. {3}",
+ " In superficie {0} {1} da leggere, segnati da colonne di luce.": " On the surface {0} {1} to read, marked by columns of light.",
+ " I moduli della superficie sono tutti letti.": " The modules on the surface have all been read.",
+ "Pianeta {0}, {1}.{2}{3}": "Planet {0}, {1}.{2}{3}",
+ " Zona di atterraggio ancora da esplorare.": " Landing zone still to be explored.",
+ "A {0} metri, {1}, vive {2}, una specie ancora da registrare: lo scanner la scrive nel diario.": "{0} metres away, {1}, lives {2}, a species still to be recorded: the scanner writes it in the journal.",
+ "A {0} metri, {1}, c’è {2}, ancora da registrare: lo scanner lo scrive nel diario.": "{0} metres away, {1}, there is {2}, still to be recorded: the scanner writes it in the journal.",
+ "Modulo «{0}» letto. Il percorso «{1}» prosegue con «{2}».": "Module “{0}” read. The path “{1}” continues with “{2}”.",
+ "Modulo «{0}» letto. Sul pianeta {1}; il prossimo è «{2}».": "Module “{0}” read. On the planet {1}; the next one is “{2}”.",
+ "resta un modulo": "one module remains",
+ "restano {0} moduli": "{0} modules remain",
+ "Modulo «{0}» letto. Hai letto tutti i moduli di questo pianeta.": "Module “{0}” read. You have read all the modules of this planet.",
+ "!pianeta": "planet",
+ "!pianeti": "planets",
+ "!modulo": "module",
+ "!moduli": "modules"
+}

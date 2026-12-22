@@ -10,6 +10,7 @@
  * The order of the five options is drawn too, so the correct answer falls on each letter with the same frequency
  * and no hand balancing is needed. */
 import { evaluate } from '../moduli/moduli.js';
+import { inglese } from '../lingua.js';
 import { risolvi, controlla as controllaFigura } from './figura.js';
 
 export const OPTIONS = ['A', 'B', 'C', 'D', 'E'];
@@ -46,10 +47,15 @@ export function number(v, digits = null) {
     const s = digits === null ? String(Math.round(v * 1e6) / 1e6) : v.toFixed(digits);
     return s.replace('.', ',');
 }
+/** In inglese «a» diventa «an» davanti a un numero che si legge con una vocale: 8, 11, 18 e gli ottanta (3.0.0). */
+export function articoliInglesi(s) {
+    return s.replace(/(^|[^\p{L}])(an?) (\\\(\s*)?(\d+)(?!\d)/giu, (tutto, prima, art, apre = '', n) => { const an = /^8/.test(n) || /^1[18]$/.test(n); return `${prima}${art[0]}${an ? 'n' : ''} ${apre}${n}`; });
+}
 // Articles before a drawn number agree with how the number is read: «l’8%», «dell’11%», «lo 0,5%».
 const ELISI = { il: 'l’', al: 'all’', del: 'dell’', dal: 'dall’', nel: 'nell’', sul: 'sull’' };
 const ZERO = { il: 'lo', al: 'allo', del: 'dello', dal: 'dallo', nel: 'nello', sul: 'sullo' };
 export function articles(s) {
+    if (inglese) return articoliInglesi(s);
     return s.replace(/(^|[^\p{L}])(il|al|del|dal|nel|sul) (\\\(\s*)(\d+(?:,\d+)?)(?!\d|,\d|\\,\d|\\ \d|\s\d)/giu, (all, pre, art, open, n) => {
         const low = art.toLowerCase(), cap = art[0] !== low[0];
         const up = w => cap ? w[0].toUpperCase() + w.slice(1) : w;

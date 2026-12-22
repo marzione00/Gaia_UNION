@@ -1,7 +1,8 @@
 // The console of the simulations (2.1.0): a buffer of lines, a command line and the state of the run.
 // No drawing and no DOM here, so the whole behaviour of the terminal can be exercised in the tests.
-import { compose, score, mistakes, scopesOf, banksOf, defaultLength, scopeLabel, unitsOf, SCORING, PER_UNIT, PER_DISCIPLINE } from './simulazione.js';
+import { compose, score, mistakes, scopesOf, banksOf, defaultLength, scopeLabel, unitsOf, chiaveAmbito, SCORING, PER_UNIT, PER_DISCIPLINE } from './simulazione.js';
 import { plain } from './testo.js';
+import { parola, avviso } from '../lingua.js';
 import { AMBITO_RIPASSO, modelliDaRipassare, unitaDaRipassare, deboli as concettiDeboli, conta as contaPadronanza, moduloPer } from './padronanza.js';
 
 export const PROMPT = 'gaia:~$';
@@ -187,6 +188,7 @@ function start(t, banks, scope, length, seed, now, avanzati = false, modelli = n
     t.report = null; t.review = null;
     say(t, `Simulazione su ${scopeLabel(scope)}: ${sim.questions.length} quesiti da ${sim.unita.length} unità, seme ${seed}.`, 'title');
     say(t, `Nessun limite di tempo; a un test di ammissione serviresti ${clock(sim.secondi)}, e il cronometro conta quanto ne impieghi.`, 'note');
+    if (banks.some(b => avviso(b) && sim.unita.includes(b.unit))) say(t, 'I quesiti di questa prova per ora esistono soltanto in italiano.', 'note');
     if (modelli) say(t, 'Sono i quesiti che hai sbagliato e i concetti deboli, con numeri nuovi.', 'note');
     else say(t, avanzati ? 'Argomenti avanzati inclusi.' : 'Soltanto gli argomenti di base; AVANZATI include anche gli altri.', 'note');
     say(t, 'Rispondi con una lettera. SALTA passa oltre, INDIETRO torna al quesito prima, VAI <n> salta al quesito n, CONSEGNA chiude la prova.', 'note');
@@ -256,7 +258,7 @@ function discipline(t, banks, catalogo) {
     say(t, '');
     say(t, 'PROVA COMPLESSIVA DI UNA DISCIPLINA', 'title');
     say(t, `  SIM <disciplina> · ${PER_DISCIPLINE} quesiti presi a turno da tutte le sue unità`);
-    for (const d of ordinate(s.discipline)) say(t, `  SIM ${d.key.toLowerCase()} · ${d.unita} unità · ${d.templates} modelli`);
+    for (const d of ordinate(s.discipline)) say(t, `  SIM ${parola(d.key.toLowerCase())} · ${d.unita} unità · ${d.templates} modelli`);
     say(t, `  SIM tutto · ${s.tutto.unita} unità di ogni disciplina`);
     say(t, '  UNITA spiega invece la prova di una sola unità.', 'note');
     return t;
@@ -267,7 +269,7 @@ function scopes(t, banks, catalogo) {
     say(t, '');
     say(t, 'AMBITI', 'title');
     say(t, `  tutto · ${s.tutto.unita} unità · ${s.tutto.templates} modelli`);
-    for (const d of ordinate(s.discipline)) say(t, `  ${d.key.toLowerCase()} · ${d.unita} unità · ${d.templates} modelli`);
+    for (const d of ordinate(s.discipline)) say(t, `  ${parola(d.key.toLowerCase())} · ${d.unita} unità · ${d.templates} modelli`);
     say(t, '  unità: ' + s.units.map(u => u.key).join(' '), 'note');
     say(t, t.avanzati ? '  Gli argomenti avanzati sono inclusi: AVANZATI NO li lascia fuori.' : '  Elenco senza gli argomenti avanzati; AVANZATI li aggiunge.', 'note');
     return t;
@@ -328,7 +330,7 @@ export function execute(t, input, { banks = [], catalogo = null, now = Date.now(
         }
         case 'SIM': {
             if (!banks.length) { say(t, 'Nessuna banca di modelli caricata.', 'bad'); return t; }
-            const scope = rest[0] || 'tutto';
+            const scope = chiaveAmbito(rest[0]) || 'tutto';
             const n = Number(rest[1]);
             if (!banksOf(banks, scope, t.avanzati).length) { say(t, unitsOf(scope) ? `Fra le unità scritte ce n'è una sconosciuta: ${scope}. AMBITI elenca i codici.` : `Ambito sconosciuto: ${scope}. AMBITI elenca quelli disponibili.`, 'bad'); return t; }
             const seed = Math.floor(now / 1000) % 100000;
@@ -338,7 +340,7 @@ export function execute(t, input, { banks = [], catalogo = null, now = Date.now(
         case 'SEED': {
             const seed = Number(rest[0]);
             if (!Number.isFinite(seed)) { say(t, 'Indica il seme: SEED 12345.', 'bad'); return t; }
-            const scope = rest[1] || t.report?.scope || t.run?.scope || 'tutto';
+            const scope = chiaveAmbito(rest[1]) || t.report?.scope || t.run?.scope || 'tutto';
             if (scope === AMBITO_RIPASSO && t.run?.modelli) { start(t, banks, scope, t.run.modelli.length, Math.floor(seed), now, false, t.run.modelli); return t; }
             if (!banksOf(banks, scope, t.avanzati).length) { say(t, `Ambito sconosciuto: ${scope}.`, 'bad'); return t; }
             // A third number repeats a prova of a given length, which is how a shared address reopens it (2.1.0).

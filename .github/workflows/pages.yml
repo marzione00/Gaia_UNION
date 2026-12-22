@@ -68,7 +68,9 @@ jobs:
       - name: Install WebKitGTK and its driver
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends webkit2gtk-driver xvfb
+          sudo apt-get install -y --no-install-recommends xvfb
+          # Il pacchetto ha cambiato nome: webkitgtk-webdriver nelle versioni recenti di Ubuntu.
+          sudo apt-get install -y --no-install-recommends webkitgtk-webdriver || sudo apt-get install -y --no-install-recommends webkit2gtk-driver
           python -m pip install selenium==4.55.0
       - name: Light edition, teacher page and console on WebKit
         run: |

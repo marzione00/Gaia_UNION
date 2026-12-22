@@ -1,0 +1,19 @@
+{
+ "Cielo sereno": "Clear sky",
+ "Cielo coperto": "Overcast sky",
+ "Pioggia": "Rain",
+ "Neve": "Snow",
+ "Nebbia": "Fog",
+ "tempesta di polvere": "dust storm",
+ "Tempesta di polvere": "Dust storm",
+ "pioggia di cenere": "ash fall",
+ "Pioggia di cenere": "Ash fall",
+ "sereno": null,
+ "nuvoloso": null,
+ "pioggia": "rain",
+ "neve": "snow",
+ "nebbia": "fog",
+ "debole": "light",
+ "moderata": "moderate",
+ "forte": "heavy"
+}

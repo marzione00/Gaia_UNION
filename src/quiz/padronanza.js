@@ -90,7 +90,10 @@ export function modelliDaRipassare(p, banks, quanti = 20) {
 export function moduloPer(indice, unita, concetto) {
     const moduli = indice?.pianeti?.[unita]?.moduli;
     if (!moduli?.length) return null;
-    const peso = m => (m.tipo === 'capitolo' ? 0 : 20) + ({ base: 0, applica: 4, approfondisci: 8 }[m.livello] ?? 8) + m.concetti.indexOf(concetto);
-    const m = moduli.filter(x => x.concetti.includes(concetto)).sort((a, b) => peso(a) - peso(b))[0] || moduli[0];
+    // 3.0.0: nell'edizione inglese i concetti dei moduli sono tradotti e `chiavi` porta quelli italiani, che sono i nomi
+    // dei concetti nelle banche e nel diario.
+    const voci = m => m.chiavi || m.concetti;
+    const peso = m => (m.tipo === 'capitolo' ? 0 : 20) + ({ base: 0, applica: 4, approfondisci: 8 }[m.livello] ?? 8) + voci(m).indexOf(concetto);
+    const m = moduli.filter(x => voci(x).includes(concetto)).sort((a, b) => peso(a) - peso(b))[0] || moduli[0];
     return { key: `${unita}/${m.id}`, titolo: m.titolo, minuti: m.minuti };
 }

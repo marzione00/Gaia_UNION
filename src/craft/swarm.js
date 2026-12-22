@@ -21,6 +21,7 @@
  * their link with the Sciame and stay in the system as free drones, which help with repairs and mining. The
  * Rapporto gives a statistical forecast of the next incursion, in the spirit of a prediction that holds for
  * many events and not for one, and keeps the score of its forecasts. */
+import { parola } from '../lingua.js';
 import { seededRandom, AREAS, DISCIPLINE_NAMES } from '../scene/layout.js';
 import { frontierRank, systemDefence, systemDefenceShips } from './catalog.js';
 import { POWER, THREAT } from './threats.js';
@@ -179,7 +180,7 @@ const pct = v => Math.round(v * 100) + ' %', comma = v => v.toFixed(2).replace('
 export function rapporto(F) {
     const rows = F.forecast().sort((a, b) => b.p - a.p).map(f => ({ arm: DISCIPLINE_NAMES[f.arm], system: AREAS[f.system].name, p: pct(f.p), wave: f.wave[0] === f.wave[1] ? String(f.wave[0]) : `${f.wave[0]}-${f.wave[1]}`, freed: f.freed, repel: pct(f.repel), key: f.key ? `chiave ${f.key.version}, forza ${pct(f.key.strength)}` : 'nessuna chiave' }));
     const sc = F.score(), next = Math.max(0, Math.round(F.next - F.time)), freed = [...F.freed.values()].reduce((a, b) => a + b, 0), total = F.weights.reduce((a, b) => a + b, 0);
-    const recent = F.record.slice(-5).reverse().map(x => ({ system: AREAS[x.system].name, n: x.n, outcome: x.outcome === 'respinta' ? 'respinta' : 'conversione', predicted: x.forecast ? pct(x.forecast.repel) : '', freed: x.freed }));
+    const recent = F.record.slice(-5).reverse().map(x => ({ system: AREAS[x.system].name, n: x.n, outcome: parola(x.outcome === 'respinta' ? 'respinta' : 'conversione'), predicted: x.forecast ? pct(x.forecast.repel) : '', freed: x.freed }));
     const score = sc.n ? `Su ${sc.n} incursioni il braccio più probabile, o uno dei più probabili a pari merito, è stato colpito ${sc.top} volte contro ${Math.round(sc.expected * sc.n)} attese; punteggio di Brier delle previsioni di esito ${comma(sc.brier)} (0 è perfetto, 0,25 è il caso).` : 'Nessuna incursione conclusa: il punteggio delle previsioni arriva con la prima.';
     const keys = `Campioni di droni catturati: ${F.samples}; ` + (F.progress >= 1 ? 'campioni sufficienti per una nuova chiave, pronta appena la chiave in uso perde efficacia' : `prossima chiave al ${pct(F.progress)}`) + `; chiavi ricavate: ${F.keys.length}; droni liberati: ${F.stats.freed}, di cui ${freed} al lavoro nei sistemi.`;
     const learning = DISCIPLINE_NAMES.map((n, k) => ({ arm: n, share: F.weights[k] / total }));

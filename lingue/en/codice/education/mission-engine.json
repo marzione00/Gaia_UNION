@@ -1,0 +1,17 @@
+{
+ "Missione non valida": "Invalid mission",
+ "Metadati della missione incompleti": "Incomplete mission metadata",
+ "Servono sei fasi didattiche": "Six teaching phases are needed",
+ "Identificativi delle fasi non validi": "Invalid phase identifiers",
+ "Spiegazione mancante: ": "Missing explanation: ",
+ "Verifica mancante": "Missing quiz",
+ "Domanda non valida": "Invalid question",
+ "Alternative o feedback non validi": "Invalid options or feedback",
+ "Parametri non ammessi": "Parameters not allowed",
+ "Previsione non valida": "Invalid prediction",
+ "Registrazione non valida": "Invalid record",
+ "Formula una previsione per questi parametri prima di registrare.": "Make a prediction for these parameters before recording.",
+ "I in unità arbitrarie; t in secondi dello scenario": "I in arbitrary units; t in seconds of the scenario",
+ "Risposta non valida": "Invalid answer",
+ "Completa esperimenti, verifica, diario e limiti.": "Complete experiments, quiz, journal and limits."
+}

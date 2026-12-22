@@ -13,6 +13,7 @@ import { planetPhysics } from './planet-physics.js';
 import { seededRandom } from '../scene/systems.js';
 import { clearingOf } from './sites.js';
 import { surf, lump, wave, mix, tint, word } from './wonders.js';
+import { parola } from '../lingua.js';
 
 /** Largest distance from a place to see that findList leaves on dry land (metres), spacing of the points it
  * measures (metres), most minor places of a planet, least distance between two of them and farthest spot tried
@@ -122,7 +123,7 @@ function findStory(o, p, animals) {
     switch (o.kind) {
         case 'affioramento': {
             const M = MINERALS[o.mineral], cm = it(o.crystal / METRE * 100, 0), grow = M.habit === 'prisma' ? `con cristalli prismatici lunghi fino a ${cm} cm` : M.habit === 'cubo' ? `con cristalli cubici larghi fino a ${cm} cm` : 'in croste e noduli lungo la frattura';
-            return [`Una vena di ${o.mineral} attraversa un affioramento di roccia nel bioma ${biome}, ${grow}; più dura della roccia attorno, resta in rilievo quando questa si consuma.`, `Un metro cubo di ${o.mineral} ha una massa di ${big(M.rho)} kg; qui pesa ρ · g · V = ${it(M.rho * G / 1000, 1)} kN, contro ${it(M.rho * G0 / 1000, 1)} kN sulla Terra.`, 'La massa resta la stessa su ogni pianeta; il peso cambia con la gravità.'];
+            return [`Una vena di ${parola(o.mineral)} attraversa un affioramento di roccia nel bioma ${biome}, ${grow}; più dura della roccia attorno, resta in rilievo quando questa si consuma.`, `Un metro cubo di ${parola(o.mineral)} ha una massa di ${big(M.rho)} kg; qui pesa ρ · g · V = ${it(M.rho * G / 1000, 1)} kN, contro ${it(M.rho * G0 / 1000, 1)} kN sulla Terra.`, 'La massa resta la stessa su ogni pianeta; il peso cambia con la gravità.'];
         }
         case 'grotta': return [`L’ingresso di una grotta, largo ${m(o.width)} m e alto ${m(o.height)} m, si apre in un dosso di roccia.`, `Pochi metri dentro, la temperatura resta vicina alla media della superficie, ${it(p.ts - 273.15, 0)} °C, perché la roccia attorno smorza le escursioni fra il giorno e la notte.`, 'Le grotte sono rifugi naturali per gli esploratori e, sui pianeti con vita, per molte specie.'];
         case 'meteorite': {

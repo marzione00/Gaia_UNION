@@ -1,0 +1,12 @@
+{
+ "<section class=\"foglio testo\" aria-label=\"Testo, versione {0}\"><div class=\"capo\"><div><h2>{1}{2}</h2><p>{3}. Una sola risposta esatta: 1 punto se esatta, 0 se omessa, −0,25 se errata.</p></div>{4}</div>\n<div class=\"compila\"><span>Nome</span><span>Classe</span><span>Data</span></div>\n<ol class=\"quesiti\">{5}</ol></section>": "<section class=\"foglio testo\" aria-label=\"Questions, version {0}\"><div class=\"capo\"><div><h2>{1}{2}</h2><p>{3}. One correct answer only: 1 point if correct, 0 if omitted, −0.25 if wrong.</p></div>{4}</div>\n<div class=\"compila\"><span>Name</span><span>Class</span><span>Date</span></div>\n<ol class=\"quesiti\">{5}</ol></section>",
+ "Un quesito": "One question",
+ "Codice QR della prova, versione ": "QR code of the test, version ",
+ "<div class=\"tabella\"><table><thead><tr><th scope=\"col\">Quesito</th>{0}</tr></thead><tbody>{1}</tbody></table></div>": "<div class=\"tabella\"><table><thead><tr><th scope=\"col\">Question</th>{0}</tr></thead><tbody>{1}</tbody></table></div>",
+ "<th scope=\"col\">Versione {0}</th>": "<th scope=\"col\">Version {0}</th>",
+ "<section class=\"foglio soluzioni\" aria-label=\"Soluzioni\"><h2>{0} · soluzioni</h2><p>Semi: {1}.</p>{2}{3}</section>": "<section class=\"foglio soluzioni\" aria-label=\"Solutions\"><h2>{0} · solutions</h2><p>Seeds: {1}.</p>{2}{3}</section>",
+ "<h3>Versione {0}</h3><ol class=\"quesiti\">{1}</ol>": "<h3>Version {0}</h3><ol class=\"quesiti\">{1}</ol>",
+ " quesiti": " questions",
+ " corte": null,
+ " · versione ": " · version "
+}

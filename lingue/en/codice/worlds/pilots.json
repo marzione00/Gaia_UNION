@@ -1,0 +1,22 @@
+{
+ "la popolazione si estingue": "the population dies out",
+ "si stabilizza su un valore": "it settles on one value",
+ "oscilla fra {0} valori": "it oscillates between {0} values",
+ "cambia senza ripetersi (caos)": "it changes without repeating itself (chaos)",
+ "Luminosità L": "Luminosity L",
+ "Albedo A {0} · margherite chiare {1}% · scure {2}% · suolo {3}%": "Albedo A {0} · light daisies {1}% · dark {2}% · soil {3}%",
+ "Temperatura radiativa {0} °C con L = {1}": "Radiative temperature {0} °C with L = {1}",
+ "Albedo del modello: 0,75 margherite chiare, 0,25 scure, 0,5 suolo.": "Albedo of the model: 0.75 light daisies, 0.25 dark ones, 0.5 soil.",
+ "Le sole margherite non raggiungono questo albedo: è mostrata la copertura più vicina.": "Daisies alone cannot reach this albedo: the closest cover is shown.",
+ "K₀ = {0} a 298,15 K · ΔH = {1} kJ/mol": null,
+ "Lago a {0} °C: forma blu {1}% · lago a {2} °C: forma blu {3}%": "Lake at {0} °C: blue form {1}% · lake at {2} °C: blue form {3}%",
+ "Equilibrio a due forme rosa ⇌ blu, con K(T) del modello; i laghi più vicini alla bocca sono più caldi.": "Equilibrium between two forms, pink ⇌ blue, with the K(T) of the model; the lakes closest to the vent are warmer.",
+ "Distanza della luna r": "Distance of the moon r",
+ "μ = {0} · r = {1} · campo della luna g(r) = μ/r² = {2}": "μ = {0} · r = {1} · field of the moon g(r) = μ/r² = {2}",
+ "Marea {0} volte quella con μ = 10 e r = 2{1}: la differenza del campo fra i due lati del pianeta cresce come μ/r³.": "Tide {0} times that with μ = 10 and r = 2{1}: the difference of the field between the two sides of the planet grows as μ/r³.",
+ " (in scena limitata)": " (limited in the scene)",
+ "Due alte maree per ogni passaggio della luna; tempi e altezze sono in scala illustrativa.": "Two high tides for each passage of the moon; times and heights are on an illustrative scale.",
+ "Stagione {0}: x = {1}, {2} animali su 90 posti · a = {3}, x₀ = {4}": "Season {0}: x = {1}, {2} animals on 90 places · a = {3}, x₀ = {4}",
+ "Ultime stagioni: {0} · a lungo andare {1}": "Latest seasons: {0} · in the long run {1}",
+ "x_(n+1) = a x_n (1 − x_n): l’erba brucata in una stagione limita gli animali della successiva.": "x_(n+1) = a x_n (1 − x_n): the grass grazed in one season limits the animals of the next."
+}

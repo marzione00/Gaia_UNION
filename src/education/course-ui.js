@@ -8,6 +8,7 @@ import {CourseScene,formatNumber as num,SCHEMATIC_KINDS} from './course-scene.js
 import {ActivityUI} from './activity-ui.js';
 import {freshActivity} from './activities.js';
 import {orderedOptions} from './order.js';
+import {avviso} from '../lingua.js';
 const names={increases:'CRESCE',decreases:'DIMINUISCE',constant:'UGUALE',undefined:'NON DEFINITO'};
 /** Existing glyph atlas only: explicit fallbacks for the few characters it lacks, never missing squares.
  * Superscripts ⁰ to ⁹ with ⁺ and ⁻, σ, ′ and ⇌ are in the atlas since 1.9.0. */
@@ -64,6 +65,7 @@ export class CourseUI{
   this.select(this.api.currentUnit?.()||this.id);const R=this.R,d=this.definition,r=this.record,l=this.layout(),n=l.nav,pad=n.pad,accent=DISCIPLINE[d.sector],w=R.w-pad*2;
   const code=this.id.replace(/^(math|physics|chemistry|biology)-/,'').toUpperCase(),kind=d.activity?'attività':d.editorialStatus==='hand-written-draft'?'laboratorio':'nucleo guidato';
   let crumb=`${['Matematica','Fisica','Chimica','Biologia'][d.sector]} · ${code} · unità con ${kind}`;if(R.textWidth(crumb.toUpperCase(),'micro',.7)>w)crumb=`${['Mat','Fis','Chi','Bio'][d.sector]} · ${code} · ${kind}`;
+  if(avviso(d)){const u=' · testo in italiano';if(R.textWidth((crumb+u).toUpperCase(),'micro',.7)<=w)crumb+=u;}
   U.tag(crumb,pad,104,accent);
   if(this.focusReading){
    const rect={x:pad,y:130,w,h:R.h-180};U.panel(rect.x,rect.y,rect.w,rect.h,accent,.98);
@@ -87,7 +89,7 @@ export class CourseUI{
   if(!l.stacked||['lesson','sources'].includes(this.view)){
    U.panel(l.left.x,l.left.y,l.left.w,l.left.h,accent,.97);
    if(this.view==='sources')this.sourcesUI(U,l.left);else if(r.stage===4)this.quizUI(U,l.left);else{
-    const t=[...d.steps[r.stage].text[r.level]];
+    const t=[...d.steps[r.stage].text[r.level]];if(avviso(d)&&!r.stage)t.unshift(avviso(d));
     if(r.stage===5)t.push(d.activity?`Autoverifica: ${this.summary.correct}/${this.summary.total}. Attività: ${this.summary.activity.solved}/${this.summary.activity.goal}. Diario di almeno 60 caratteri: ${this.summary.reflectionRecorded?'presente':'da scrivere'}. Per concludere usa Esito.`:`Autoverifica: ${this.summary.correct}/${this.summary.total}. Due configurazioni distinte: ${this.summary.experiments?'sì':'no'}. Diario di almeno 60 caratteri: ${this.summary.reflectionRecorded?'presente':'da scrivere'}. Per concludere usa Esperimento, poi Esito.`);
     this.readingUI(U,t,l.left,`${r.stage+1}. ${d.steps[r.stage].title}`);
    }
