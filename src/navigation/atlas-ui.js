@@ -5,6 +5,7 @@ import { AtlasScene } from './atlas-scene.js';
 import { DISCIPLINES, TEXT_SCALES, GUIDE, cleanAtlas, atlasLayout, contains, placeLabels, searchModules, unitStatus, rememberVisit } from './atlas-model.js';
 
 import { scaledText } from './text.js';
+import { TITOLO, LUNGA, disposizione, nomiDeiBracci, disegnaIngresso } from './ingresso.js';
 import { rapporto } from '../craft/swarm.js';
 import { exercises, EXERCISE_UNITS } from '../craft/esercizi.js';
 import { CHAIN_UNITS } from '../craft/esercizi-catene.js';
@@ -55,7 +56,12 @@ export class AtlasUI {
     close(){this.sheet=null;if(this.input){this.input.blur();this.input.disabled=true;}this.api.invalidate?.();this.api.focusCanvas?.();}
     search(){this.open('list');if(this.input){this.input.disabled=false;this.input.value=this.query;this.input.focus();}}
     announce(text){this.api.say(text);}
-    selectModule(id,center=false){const m=this.catalogue.modules.find(m=>m.id===id);if(!m)return;this.api.selectIndex(m.planetIndex);this.S.system=systemForPlanet(m.planetIndex);this.hoverId=null;this.previewPage=0;this.close();if(center)this.focusSystem(this.S.system);this.api.updateHash?.();this.announce(`${AREAS[this.S.system].name}. ${DISCIPLINES[m.sector]}: ${m.title}. Selezionata: premi Apri l’unità per studiarla.`);}
+    /** Ciò che la scheda mostra già resta ai soli lettori di schermo (2.8.0): l'avviso a comparsa copriva il nome
+     * dell'area appena scelta. */
+    annuncia(text){(this.api.annuncia||this.api.say)(text);}
+    /** Il pulsante che porta ai pianeti dell'area, con il nome più lungo che ci sta. */
+    nomePianeti(w){const scala=Math.min(this.prefs.textScale,1.25);return ['VISITA I PIANETI','PIANETI'].find(t=>this.R.textWidth(caseLabel(t),'mini')*scala<=w-14)||'3D';}
+    selectModule(id,center=false){const m=this.catalogue.modules.find(m=>m.id===id);if(!m)return;this.api.selectIndex(m.planetIndex);this.S.system=systemForPlanet(m.planetIndex);this.hoverId=null;this.previewPage=0;this.close();if(center)this.focusSystem(this.S.system);this.api.updateHash?.();this.annuncia(`${AREAS[this.S.system].name}. ${DISCIPLINES[m.sector]}: ${m.title}. Selezionata: premi Apri l’unità per studiarla.`);}
     selectSystem(id,center=false){if(!Number.isInteger(id)||id<0||id>=SYSTEM_COUNT)return;const units=indicesForSystem(id),index=units.includes(this.S.selected)?this.S.selected:units[0];this.selectModule(this.catalogue.modules[index].id,center);}
     startGuide(){this.open('guide');this.guideStep=0;}
     endGuide(){this.prefs.guideDone=true;this.save();this.close();}
@@ -67,11 +73,25 @@ export class AtlasUI {
     reset(){this.flight=null;this.S.atlasTarget=[0,0,0];this.S.yaw=0;this.S.pitch=.45;this.S.distance=60;}
     move(dx=0,dy=0){this.flight=null;this.S.yaw+=dx;this.S.pitch=clamp(this.S.pitch+dy,.1,1.2);}
     cancelFlight(){this.flight=null;}
-    tick(now){this.applyPreferences();this.S.atlasViewport=this.layout.map;
+    tick(now){this.applyPreferences();this.S.atlasViewport=this.layout.map;this.inquadra(now);
         if(this.S.scene!=='galaxy')return;
         if(this.flight){const f=this.flight,t=this.S.paused||this.api.reducedMotion?.()?1:clamp((now-f.start)/f.duration,0,1),u=t*t*(3-2*t);this.S.atlasTarget=f.from.map((v,i)=>v+(f.to[i]-v)*u);if(t===1)this.flight=null;}
         const RT=this.routeTour;if(RT&&!this.sheet&&now-RT.t0>5200){RT.k++;RT.t0=now;if(RT.k>=(this.path?.stages?.length||0)){this.routeTour=null;this.announce('Fine della rotta: ogni tappa si apre dalla biblioteca dei moduli o con «Apri la tappa».');}else this.tourStop(RT.k);}
     }
+    /** L'ingresso ha la propria inquadratura (2.8.0): la galassia intera, che gira piano. Aprendolo e chiudendolo la
+     * camera passa dall'una all'altra in poco meno di un secondo; con il movimento ridotto il passaggio è immediato. */
+    inquadra(now){const on=this.sheet==='welcome'&&this.S.scene==='galaxy',quieto=!!(this.S.paused||this.api.reducedMotion?.()),dt=Math.min(100,Math.max(0,now-(this.ultimoTick??now)));this.ultimoTick=now;
+        this.quota=this.quota===undefined||quieto||this.S.scene!=='galaxy'?(on?1:0):clamp(this.quota+(on?dt:-dt)/900,0,1);
+        // Chi ha già un'attività da riprendere trova quella; la visita guidata resta nel menù e nelle impostazioni.
+        if(on){const voci=this.vociIngresso(),visita=!voci[0]?.attiva&&!!this.api.startTour&&!this.api.tourDone?.(),chiave=[this.R.w,this.R.h,this.prefs.textScale,visita,...voci.map(v=>v.nome)].join('|');
+            if(chiave!==this.chiaveIngresso){this.chiaveIngresso=chiave;this.ingresso=disposizione(this.R,this.prefs.textScale,{voci,visita});}}
+        if(!this.quota||!this.ingresso){this.S.atlasIngresso=null;return;}
+        if(!quieto&&on)this.giroIngresso=(this.giroIngresso||0)+dt*.00002;
+        const u=this.quota*this.quota*(3-2*this.quota),a=this.layout.map,b=this.ingresso.finestra,m=(p,q)=>p+(q-p)*u;
+        this.S.atlasViewport={x:m(a.x,b.x),y:m(a.y,b.y),w:m(a.w,b.w),h:m(a.h,b.h)};this.S.atlasIngresso={u,yaw:.5+(this.giroIngresso||0),pitch:.6,finestra:b};
+    }
+    /** Un tocco sulla galassia dell'ingresso porta alla mappa. */
+    tocco(x,y){if(this.sheet!=='welcome'||y<100||y>this.R.h-40)return false;this.close();return true;}
     onRoute(scene){if(scene!=='galaxy'){this.cancelFlight();this.routeTour=null;}this.sheet=null;this.hoverId=null;if(this.input){this.input.disabled=true;this.input.blur();}
         const m=this.catalogue.modules[this.S.selected];if(m&&['system','orbit','surface','mission','pilot'].includes(scene)){rememberVisit(this.store.data,m,scene==='system'||scene==='orbit'||scene==='surface');this.save();}
     }
@@ -86,7 +106,8 @@ export class AtlasUI {
         this.hoverId=!blocked&&candidate!==null&&(focusMatch||performance.now()-this.hoverSince>=130)?candidate:null;
         state.hoveredTarget=this.hoverId!==null?this.world.projections.find(p=>p.type==='system'&&p.index===this.hoverId)||null:null;
         const e=this.explored,open=(this.api.passages||[]).filter(p=>e.open.has(p.id));
-        this.scene.draw(this.world,state,this.layout,{selected:state.system,hover:this.hoverId,contrast:this.prefs.contrast,path:this.path,modules:this.catalogue.modules,progress:this.progress(),passages:open,visited:new Set(this.prefs.visited),light:this.api.light?.()||[],time:state.paused||this.api.reducedMotion?.()?0:performance.now()/1000});
+        const ing=this.sheet==='welcome'&&this.ingresso;
+        this.scene.draw(this.world,state,ing?{...this.layout,map:ing.finestra.h<120?{x:0,y:0,w:-1,h:-1}:ing.finestra,raggio:clamp(ing.finestra.w/50,8,16)}:this.layout,{selected:ing?-1:state.system,hover:this.hoverId,contrast:this.prefs.contrast,path:ing?null:this.path,modules:this.catalogue.modules,progress:this.progress(),passages:open,visited:new Set(this.prefs.visited),light:this.api.light?.()||[],time:state.paused||this.api.reducedMotion?.()?0:performance.now()/1000});
     }
     /** Per area: completed units, unit count, and whether any unit was started or visited. */
     progress(){return this.world.systems.map(sys=>{const units=indicesForSystem(sys.id).map(i=>this.catalogue.modules[i]).filter(Boolean),codes=units.map(m=>unitStatus(m,this.store.data).code);
@@ -121,7 +142,7 @@ export class AtlasUI {
         this.text(`${this.previewPage+1} / ${pages}`,r.x+78,y+12,r.w-148,'mini',C.muted,1);
         this.button(U,'read-next','>',r.x+r.w-62,y,48,()=>this.previewPage++,{disabled:this.previewPage===pages-1});
     }
-    draw(U){const l=this.layout,R=this.R,S=this.S;const {toolbar:t,card:c,controls:k}=l;this.rects={};
+    draw(U){if(this.sheet==='welcome'){this.rects={};this.welcomeUI(U);return;}const l=this.layout,R=this.R,S=this.S;const {toolbar:t,card:c,controls:k}=l;this.rects={};
         const area=AREAS[systemForPlanet(S.selected)];
         // One row: the trail on the left (wide screens), the sheets on the right.
         // Names of the map (1.92.0): the search and «Riprendi» of the whole site are in the bar at the top.
@@ -180,7 +201,7 @@ export class AtlasUI {
         }
         return out;}
     legend(U,l){const m=l.map,compact=l.compact||m.w<560,names=compact?['Mat','Fis','Chi','Bio']:['Matematica','Fisica','Chimica','Biologia'],bw=Math.min(compact?86:130,(m.w-18)/4),y=m.y+m.h-48,x0=m.x+(compact?0:8);
-        names.forEach((name,i)=>{const x=x0+i*(bw+6),on=this.S.sector===i;this.button(U,'discipline-'+i,name,x,y,bw,()=>{this.S.sector=on?-1:i;this.page=0;if(!on&&this.catalogue.modules[this.S.selected]?.sector!==i)this.selectSystem(AREAS.findIndex(a=>a.sector===i),true);this.announce(on?'Tutte le discipline.':'Braccio della '+DISCIPLINES[i]+' evidenziato: la scheda mostra la sua prima area.');},{active:on});
+        names.forEach((name,i)=>{const x=x0+i*(bw+6),on=this.S.sector===i;this.button(U,'discipline-'+i,name,x,y,bw,()=>{this.S.sector=on?-1:i;this.page=0;if(!on&&this.catalogue.modules[this.S.selected]?.sector!==i)this.selectSystem(AREAS.findIndex(a=>a.sector===i),true);this.annuncia(on?'Tutte le discipline.':'Braccio della '+DISCIPLINES[i]+' evidenziato: la scheda mostra la sua prima area.');},{active:on});
             U.buttons.at(-1).label=on?'Mostra di nuovo tutte le discipline':'Evidenzia il braccio della '+DISCIPLINES[i];scaledText(this.R,'●',x+8,y+12,'mini',SECTOR_COLORS[i],1);});
         this.rects.legend={x:x0,y,w:4*bw+18,h:44};
     }
@@ -191,7 +212,7 @@ export class AtlasUI {
         // 1.106.0: APRI L’UNITÀ opens the guided mission in every discipline; a unit with a chapter of the book
         // also has CAPITOLO. Before, the main button of physics, chemistry and biology opened only the chapter.
         const chapter=!!this.api.hasChapter?.(m.id),explore=()=>{this.api.selectIndex(m.planetIndex);this.api.enterSystem(id);};
-        const actions=(y,bw)=>{const k=chapter?3:2,w=(2*bw+6-(k-1)*6)/k;this.button(U,'explore',k===3?'3D':'SISTEMA 3D',c.x+14,y,w,explore);U.buttons.at(-1).label='Visita in 3D i pianeti dell’area '+area.name;
+        const actions=(y,bw)=>{const k=chapter?3:2,w=(2*bw+6-(k-1)*6)/k;this.button(U,'explore',this.nomePianeti(w),c.x+14,y,w,explore);U.buttons.at(-1).label='Visita in 3D i pianeti dell’area '+area.name;
             this.button(U,'open-unit',k===3&&w<110?'UNITÀ':'APRI L’UNITÀ',c.x+20+w,y,w,()=>this.api.openCourse(m.id),{active:true});U.buttons.at(-1).label='Apri l’unità '+m.title+': lezione, laboratorio e verifica';
             if(chapter){this.button(U,'open-chapter','CAPITOLO',c.x+26+2*w,y,w,()=>this.api.openChapter(m.id));U.buttons.at(-1).label='Leggi il capitolo '+m.title+' nel libro';}};
         if(compact){
@@ -214,13 +235,13 @@ export class AtlasUI {
         actions(c.y+c.h-94,(c.w-34)/2);
         this.text(`${n} UNITÀ IN ORDINE DI STUDIO · ${system.count} PIANETI`,c.x+14,c.y+c.h-30,c.w-28,'micro',C.muted,1);
     }
-    drawOverlay(U){if(!this.sheet)return;if(this.sheet==='guide'){this.guideUI(U);return;}const base=this.layout.sheet;
-        // Short sheets (welcome, accessibility) stay a readable column instead of spanning the screen.
-        const narrow=this.sheet==='welcome'||this.sheet==='access',sw=narrow?Math.min(base.w,680):base.w,sh=narrow?Math.min(base.h,this.sheet==='welcome'?520:440):base.h;
+    drawOverlay(U){if(!this.sheet||this.sheet==='welcome')return;if(this.sheet==='guide'){this.guideUI(U);return;}const base=this.layout.sheet;
+        // Short sheets (accessibility) stay a readable column instead of spanning the screen.
+        const narrow=this.sheet==='access',sw=narrow?Math.min(base.w,680):base.w,sh=narrow?Math.min(base.h,440):base.h;
         const r=narrow?{x:base.x+(base.w-sw)/2,y:base.y+Math.max(0,Math.min(60,(base.h-sh)/3)),w:sw,h:sh}:base;
         // Modal controls replace underlying actions, including map and global navigation.
         U.buttons=[];this.R.rect(0,90,this.R.w,this.R.h-90,color('#03121d',.97));U.panel(r.x,r.y,r.w,r.h,C.cyan,1);
-        const headings={list:'TROVA SULLA MAPPA',detail:'SCHEDA DELL’UNITÀ',routes:'ROTTE DEI PERCORSI DELLE UNITÀ',history:'UNITÀ STUDIATE DI RECENTE',access:'ACCESSIBILITÀ',welcome:'BENVENUTO IN GAIA',rapporto:'RAPPORTO SULLO SCIAME DELLA FRONTIERA',esercizi:this.drill?.topic==='energia'?'ENERGIA E INFORMAZIONE':this.drill?.topic==='crescita'?'CRESCITA E REPLICAZIONE':'ESERCIZI SUL RAPPORTO'};
+        const headings={list:'TROVA SULLA MAPPA',detail:'SCHEDA DELL’UNITÀ',routes:'ROTTE DEI PERCORSI DELLE UNITÀ',history:'UNITÀ STUDIATE DI RECENTE',access:'ACCESSIBILITÀ',rapporto:'RAPPORTO SULLO SCIAME DELLA FRONTIERA',esercizi:this.drill?.topic==='energia'?'ENERGIA E INFORMAZIONE':this.drill?.topic==='crescita'?'CRESCITA E REPLICAZIONE':'ESERCIZI SUL RAPPORTO'};
         this.text(this.sheet==='rapporto'&&r.w<560?(r.w<400?'RAPPORTO':'RAPPORTO SULLO SCIAME'):this.sheet==='esercizi'&&r.w<400?({energia:'ENERGIA',crescita:'CRESCITA'}[this.drill?.topic]||'ESERCIZI'):headings[this.sheet],r.x+14,r.y+16,r.w-126,'mini',C.lime,1);
         this.button(U,'close','CHIUDI',r.x+r.w-108,r.y+4,94,()=>this.close());
         const body={x:r.x+14,y:r.y+62,w:r.w-28,h:r.h-72};
@@ -228,7 +249,6 @@ export class AtlasUI {
         if(this.sheet==='detail')this.detailUI(U,body);
         if(this.sheet==='routes')this.routesUI(U,body);
         if(this.sheet==='history')this.historyUI(U,body);
-        if(this.sheet==='welcome')this.welcomeUI(U,body);
         if(this.sheet==='access')this.accessUI(U,body);
         if(this.sheet==='rapporto')this.rapportoUI(U,body);
         if(this.sheet==='esercizi')this.eserciziUI(U,body);
@@ -303,7 +323,7 @@ export class AtlasUI {
         this.body(U,paragraphs,{x:r.x-14,y:r.y+140,w:r.w+28,h:r.h-194-(drill?52:0)});
         // Units with exercises on the Rapporto (1.52.0) or on the stations of the catalogue (1.53.0) lead to them.
         if(drill){this.button(U,'detail-esercizi',r.w<560?'Esercizi nella galassia':chain?'Esercizi nella galassia: le stazioni del catalogo':energy?'Esercizi nella galassia: energia e informazione':growth?'Esercizi nella galassia: crescita e replicazione':'Esercizi nella galassia: il Rapporto sullo Sciame',r.x,r.y+r.h-98,r.w,()=>chain?(this.close(),this.api.openStationDrill(m.id)):this.openExercises(energy?'energia':growth?'crescita':'statistica'));U.buttons.at(-1).label=chain?'Esercizi di stechiometria e velocità con le ricette delle stazioni':energy?'Esercizi di energia e informazione con le temperature dei pianeti del fronte':growth?'Esercizi di crescita delle popolazioni con i numeri dello Sciame':'Esercizi di probabilità e statistica con i numeri del Rapporto sullo Sciame della Frontiera';}
-        const w=(r.w-6)/2;this.button(U,'detail-enter','SISTEMA 3D',r.x,r.y+r.h-46,w,()=>this.api.enterSystem(sys));this.button(U,'learn','APRI L’UNITÀ',r.x+w+6,r.y+r.h-46,w,()=>this.api.openCourse(m.id),{active:true});
+        const w=(r.w-6)/2;this.button(U,'detail-enter',this.nomePianeti(w),r.x,r.y+r.h-46,w,()=>this.api.enterSystem(sys));this.button(U,'learn','APRI L’UNITÀ',r.x+w+6,r.y+r.h-46,w,()=>this.api.openCourse(m.id),{active:true});
     }
     routesUI(U,r){const rows=[{id:null,title:'NESSUNA ROTTA · Esplorazione libera'},...this.allPaths],cap=Math.max(1,Math.floor((r.h-108)/50)),pages=Math.max(1,Math.ceil(rows.length/cap));this.page=clamp(this.page,0,pages-1);
         this.text('Rotte delle unità in ambra, rotte tematiche dei moduli in oro.',r.x,r.y,r.w,'mini',C.muted,1);
@@ -331,25 +351,20 @@ export class AtlasUI {
         this.button(U,'guide-prev','INDIETRO',bx+22+w,y,w,()=>{this.guideStep--;},{disabled:this.guideStep===0});
         this.button(U,'guide-next',last?'FINE':'AVANTI',bx+28+2*w,y,w,()=>{if(last)this.endGuide();else this.guideStep++;},{active:true});
     }
-    welcomeUI(U,r){const lastId=this.prefs.lastUnit,last=lastId?this.catalogue.modules.find(m=>m.id===lastId):null,scale=this.prefs.textScale,line=24*scale,gap=56;
-        // The search of the whole site and the last activity of any kind (1.92.0), when the app offers them.
-        const L=this.api.lastActivity?.();
-        // 2.2.0: la console delle simulazioni sta fra le prime scelte del benvenuto, con la riserva di quesiti scritta accanto.
-        const riserva=this.api.riservaQuiz?.()||0;
-        const rows=[['welcome-sim','METTITI ALLA PROVA',()=>{this.close();this.api.route('terminale');}],['welcome-search','CERCA NEL SITO',()=>{this.close();if(this.api.openSearch)this.api.openSearch();else this.api.route('catalogue');}],['welcome-paths','SEGUI UN PERCORSO DI STUDIO',()=>{this.close();this.api.route('paths');}],['welcome-map','ESPLORA LA GALASSIA',()=>{this.close();if(!this.prefs.guideDone)this.startGuide();}]];
-        if(L&&this.api.resumeLast)rows.unshift(['welcome-resume','RIPRENDI: '+L.t,()=>{this.close();this.api.resumeLast();}]);
-        else if(last)rows.unshift(['welcome-resume','RIPRENDI: '+last.title,()=>{this.close();this.api.openCourse(last.id);}]);
-        const quesiti=riserva?Math.floor(riserva/100000)/10:0,milioni=quesiti>=1?(String(quesiti).replace('.',',')+' milioni di quesiti'):'una riserva di quesiti';
-        const intro=r.w<560?UNIT_COUNT+' unità di matematica, fisica, chimica e biologia, e prove a risposta multipla con '+milioni+'.':'GAIA raccoglie '+UNIT_COUNT+' unità di matematica, fisica, chimica e biologia. Ogni unità ha una lezione su tre livelli, un laboratorio e quattro domande di verifica, e la console estrae le prove da '+milioni+', su una unità o su una disciplina intera.';
-        const room=Math.max(0,Math.floor((r.h-rows.length*gap-40)/line)),lines=fittedRows(this.R,[intro],r.w/scale).slice(0,room);
-        lines.forEach((t,i)=>scaledText(this.R,t,r.x,r.y+i*line,'body',C.pale,scale));
-        const top=r.y+lines.length*line+(lines.length?18:0);rows.forEach(([id,label,act],i)=>this.button(U,id,label,r.x,top+i*gap,r.w,act,{active:i===0}));
-        let note=top+rows.length*gap+8;
-        // The first visit (1.93.0): three steps for a student, a teacher or a curious visitor, until it has been seen.
-        if(this.api.startTour&&!this.api.tourDone?.()&&note+68<=r.y+r.h+4){this.text('Prima visita guidata, in tre passi:',r.x,note,r.w,'mini',C.lime,1);const pw=(r.w-16)/3;[['studente','STUDENTE'],['docente','DOCENTE'],['curioso','CURIOSO']].forEach(([k,l],i)=>this.button(U,'welcome-tour-'+k,l,r.x+i*(pw+8),note+22,pw,()=>{this.close();this.api.startTour(k);}));note+=78;}
-        // La chiusa si scrive soltanto se ci sta tutta, quindi lo schermo stretto resta senza una frase tagliata a metà.
-        const chiusa=fittedRows(this.R,['Ogni braccio della galassia è una disciplina; ogni area raccoglie unità vicine.'],r.w/scale);
-        if(note+chiusa.length*22<r.y+r.h)chiusa.forEach((t,i)=>scaledText(this.R,t,r.x,note+i*22,'mini',C.muted,1));
+    /** Le voci brevi dell'ingresso: da dove si era rimasti, la ricerca e la prova da preparare per la classe. */
+    vociIngresso(){const L=this.api.lastActivity?.(),last=this.prefs.lastUnit?this.catalogue.modules.find(m=>m.id===this.prefs.lastUnit):null,voci=[];
+        if(L&&this.api.resumeLast)voci.push({id:'welcome-resume',nome:'Riprendi: '+L.t,attiva:true,vai:()=>{this.close();this.api.resumeLast();}});
+        else if(last)voci.push({id:'welcome-resume',nome:'Riprendi: '+last.title,attiva:true,vai:()=>{this.close();this.api.openCourse(last.id);}});
+        voci.push({id:'welcome-search',nome:'Cerca nel sito',vai:()=>{this.close();if(this.api.openSearch)this.api.openSearch();else this.api.route('catalogue');}});
+        if(this.api.openTeacher)voci.push({id:'welcome-class',nome:'Per i docenti',esteso:'Docenti: prepara una prova',vai:()=>this.api.openTeacher()});
+        return voci;}
+    /** L'ingresso (2.8.0, src/navigation/ingresso.js): disegno e azioni dei suoi pulsanti. */
+    welcomeUI(U){const D=this.ingresso;if(!D)return;const va=scena=>()=>{this.close();this.api.route(scena);};
+        // I nomi compaiono a camera arrivata: durante il passaggio dalla mappa scapperebbero da sotto il dito.
+        this.nomiIngresso=this.quota<1?[]:nomiDeiBracci(this.R,this.world.projections||[],D.finestra,D.sc,this.nomiIngresso);
+        disegnaIngresso(this.R,U,D,{voci:this.vociIngresso(),nomi:this.nomiIngresso,azioni:{
+            'welcome-map':()=>{this.close();if(!this.prefs.guideDone)this.startGuide();},'welcome-study':va('catalogue'),'welcome-sim':va('terminale'),'welcome-paths':va('paths'),
+            braccio:k=>{this.S.sector=k;this.selectSystem(AREAS.findIndex(a=>a.sector===k),true);},visita:k=>{this.close();this.api.startTour(k);}}});
     }
     accessUI(U,r){const rows=[
         ['scale','TESTO: '+Math.round(this.prefs.textScale*100)+'%',()=>{this.prefs.textScale=TEXT_SCALES[(TEXT_SCALES.indexOf(this.prefs.textScale)+1)%TEXT_SCALES.length];this.previewPage=0;this.save();this.applyPreferences();}],
@@ -367,6 +382,7 @@ export class AtlasUI {
     semanticText(){const m=this.module,system=m?this.world.systems[systemForPlanet(m.planetIndex)]:null;if(!m||!system)return '';
         let text=`Mappa di GAIA: quattro bracci, uno per disciplina, e ${SYSTEM_COUNT} aree tematiche. ${system.discipline}, area ${system.name}, ${system.planets.length} unità. Selezionata: ${m.title}. ${m.description}. ${unitStatus(m,this.store.data).label}.`;
         if(this.sheet==='detail'){const d=this.bundle.courses.find(d=>d.id===this.catalogue.modules[this.S.selected].id);text+=' '+d.steps[0].text[['base','intermediate','advanced'][this.level]].join(' ')+' Ambito: '+d.scope;}
+        if(this.sheet==='welcome')text=TITOLO+'. '+LUNGA+' Scegli come cominciare: esplora la galassia, studia un argomento, mettiti alla prova o segui un percorso.';
         if(this.sheet==='guide')text+=' Guida, '+GUIDE[this.guideStep].title+'. '+GUIDE[this.guideStep].text;
         if(this.sheet==='rapporto'&&this.world.frontier)text+=' '+rapporto(this.world.frontier).text;
         if(this.sheet==='esercizi'&&this.drill?.list.length){const D=this.drill,e=D.list[clamp(D.i,0,D.list.length-1)],pick=D.chosen[D.i];text+=` Esercizio ${D.i+1} di ${D.list.length}, ${e.title}. ${e.prompt} Risposte: ${e.options.map((o,k)=>'ABCD'[k]+', '+o).join('; ')}.`+(pick===undefined?'':` ${pick===e.correct?'Esatto.':'La risposta corretta è '+e.options[e.correct]+'.'} ${e.steps.join(' ')}`);}

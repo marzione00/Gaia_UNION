@@ -1,5 +1,5 @@
 {
-  "version": "2.7.0",
+  "version": "2.8.0",
   "passed": 363,
   "checks": [
     {
@@ -1637,7 +1637,7 @@
     {
       "path": "src/book/reader.js",
       "status": 200,
-      "bytes": 18224,
+      "bytes": 18160,
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1733,7 +1733,7 @@
     {
       "path": "src/moduli/vista.js",
       "status": 200,
-      "bytes": 12192,
+      "bytes": 12111,
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1745,7 +1745,7 @@
     {
       "path": "src/moduli/biblioteca-vista.js",
       "status": 200,
-      "bytes": 18852,
+      "bytes": 18771,
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1961,19 +1961,19 @@
     {
       "path": "src/navigation/atlas-model.js",
       "status": 200,
-      "bytes": 9999,
+      "bytes": 10471,
       "type": "text/javascript; charset=utf-8"
     },
     {
       "path": "src/navigation/atlas-scene.js",
       "status": 200,
-      "bytes": 10342,
+      "bytes": 10359,
       "type": "text/javascript; charset=utf-8"
     },
     {
       "path": "src/navigation/atlas-ui.js",
       "status": 200,
-      "bytes": 50354,
+      "bytes": 51623,
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1985,13 +1985,13 @@
     {
       "path": "index.html",
       "status": 200,
-      "bytes": 2373,
+      "bytes": 7777,
       "type": "text/html; charset=utf-8"
     },
     {
       "path": "src/app.js",
       "status": 200,
-      "bytes": 486771,
+      "bytes": 488441,
       "type": "text/javascript; charset=utf-8"
     },
     {

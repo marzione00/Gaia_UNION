@@ -97,7 +97,7 @@ export function routeSystems(path, modules) {
 export const GUIDE = [
     { title:'1 / Quattro bracci, quattro discipline', text:'Ogni braccio è una disciplina: ambra la matematica, azzurro la fisica, viola la chimica, verde la biologia. Ogni esagono è un\u2019area: pieno se l\u2019hai visitata, con un arco per le unità completate e un alone per ciò che hai letto.', target:'map' },
     { title:'2 / Scegli una disciplina', text:'Questi quattro pulsanti evidenziano un braccio, ne mostrano i nomi delle aree e limitano la ricerca a quella disciplina. Toccalo di nuovo per vederle tutte.', target:'legend' },
-    { title:'3 / Apri un\u2019unità', text:'La scheda elenca le unità dell\u2019area selezionata. Scegline una e premi \u00abApri l\u2019unità\u00bb, oppure \u00abSistema 3D\u00bb per visitare i pianeti.', target:'card' },
+    { title:'3 / Apri un\u2019unità', text:'La scheda elenca le unità dell\u2019area selezionata. Scegline una e premi \u00abApri l\u2019unità\u00bb, oppure \u00abVisita i pianeti\u00bb per vederli in 3D.', target:'card' },
     { title:'4 / Trova sulla mappa', text:'\u00abTrova sulla mappa\u00bb cerca un argomento per nome, per esempio \u00abgas\u00bb o \u00abgenetica\u00bb, e porta la mappa sulla sua area. Il pulsante CERCA della barra in alto cerca in tutto il sito.', target:'list' },
     { title:'5 / Rotte e cronologia', text:'Le linee sottili sono i passaggi scoperti leggendo. \u00abRotte\u00bb disegna i percorsi delle unità e, in oro, quelli tematici dei moduli; \u00abCronologia\u00bb elenca le ultime unità studiate. La guida si riapre da \u00abGuida\u00bb.', target:'routes' },
     // 1.106.0: the words of the game on the map, and the names of the parts of the site.
@@ -107,10 +107,14 @@ export const GUIDE = [
 /** Frame the galaxy inside the usable map rectangle, without moving any star. */
 export function galaxyCamera(s,w,h) {
     const map=s.atlasViewport,center=Array.isArray(s.atlasTarget)&&s.atlasTarget.length===3&&s.atlasTarget.every(Number.isFinite)?s.atlasTarget:[0,0,0];
-    const distance=s.distance*(map?Math.max(1,h*.72/Math.max(100,map.w)):1),yaw=s.yaw,pitch=s.pitch;
+    let distance=s.distance*(map?Math.max(1,h*.72/Math.max(100,map.w)):1),yaw=s.yaw,pitch=s.pitch,mira=center;
+    // L'ingresso (2.8.0) mostra la galassia intera nella sua finestra: raggio 36, un poco oltre i bordi.
+    const g=s.atlasIngresso;
+    if(g?.u>0){const f=g.finestra,k=h/(2*Math.tan(.42)),lontano=Math.min(135,Math.max(62,36*k/(.6*f.w),36*Math.sin(g.pitch)*k/(.62*Math.max(210,f.h)))),giro=((g.yaw-yaw)%(2*Math.PI)+3*Math.PI)%(2*Math.PI)-Math.PI;
+        distance+=(lontano-distance)*g.u;yaw+=giro*g.u;pitch+=(g.pitch-pitch)*g.u;mira=center.map(v=>v*(1-g.u));}
     const direction=[Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),Math.cos(yaw)*Math.cos(pitch)];
     const right=[Math.cos(yaw),0,-Math.sin(yaw)],up=[-Math.sin(yaw)*Math.sin(pitch),Math.cos(pitch),-Math.cos(yaw)*Math.sin(pitch)];
     const perPixel=2*distance*Math.tan(.84/2)/h,dx=map?(map.x+map.w/2-w/2)*perPixel:0,dy=map?(map.y+map.h/2-h/2)*perPixel:0;
-    const target=center.map((v,i)=>v-right[i]*dx+up[i]*dy);
+    const target=mira.map((v,i)=>v-right[i]*dx+up[i]*dy);
     return {target,eye:target.map((v,i)=>v+direction[i]*distance)};
 }

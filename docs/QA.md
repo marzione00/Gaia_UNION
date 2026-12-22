@@ -1,3 +1,27 @@
+# Collaudo GAIA 2.8.0
+
+Eseguito il 22 dicembre 2026 sul ramo `feat/2.7.0-ripasso`, che porta insieme la 2.7.0 e la 2.8.0, con Node.js 22.
+
+| Controllo | Comando | Risultato |
+|---|---|---:|
+| Test Node | `node --test tests/*.test.mjs` | 1011 / 1011 |
+| Avvio: spirale della mappa, bracci accesi, fasi, barra accessibile | `node --test tests/avvio.test.mjs` | 4 / 4 |
+| Ingresso: tredici schermi, tre misure del testo, azioni, camera, lettore di schermo | `node --test tests/ingresso.test.mjs` | 5 / 5 |
+| Avvio e ingresso in Chromium, a 1440 × 900, 390 × 844 e 844 × 390, con un file mancante | `python3 tools/qa_ingresso_browser.py` | 55 controlli |
+| Riferimenti e risorse | `node scripts/check.mjs` | 4474 / 4474 |
+| Distribuzione `dist/` servita via HTTP | `node scripts/http_smoke.mjs` | 363 controlli |
+| Flussi applicativi | `node tools/qa_application_curriculum.mjs` | 283 controlli |
+| Atlante in Chromium con WebGL 2 | `python3 tools/qa_atlas_browser.py --root dist` | 23 controlli |
+| Console in Chromium | `python3 tools/qa_console_browser.py` | 116 controlli |
+| Versione leggera in Chromium | `python3 tools/qa_leggera_browser.py` | 83 controlli |
+| Coerenza del sito in Chromium | `python3 tools/qa_coerenza_browser.py` | 44 controlli |
+| Versione leggera e sito 3D in WebKitGTK 2.52 | `xvfb-run -a python3 tools/qa_webkit.py` | 13 controlli |
+
+L'avvio scarica due file e 32 kilobyte più di prima, su 37,5 megabyte. Su una macchina senza scheda grafica, con sei
+aperture per parte, la mediana fino al sito pronto passa da 3,3 a 3,9 secondi: il disegno della galassia pesa sul
+processore, e per questo in quel caso l'animazione si ferma. Su una scheda grafica vera la misura resta da fare, come
+la prova su un telefono.
+
 # Collaudo GAIA 2.7.0
 
 Eseguito il 22 dicembre 2026 sul ramo `feat/2.7.0-ripasso`, costruito sopra la 2.6.0 (pull request #133), con Node.js 22.

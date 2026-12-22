@@ -41,5 +41,5 @@ test('plancia: schede, strumenti con icone per gruppo e visita collegati nell\'a
     for (const k of ['salta', 'rover', 'scanner', 'impulso', 'meteo', 'fisica', 'base', 'nave', 'mappa', 'moduli', 'scheda']) assert.ok(app.includes(`kind === '${k}'`), k);
     // The long list of keys left the title of the exploration for the tab TASTI.
     assert.ok(!app.includes("'W A S D per camminare, Maiuscolo per correre, spazio per saltare e, tenuto, per lo zaino;"));
-    assert.ok(atlas.includes("'welcome-tour-'+k") && atlas.includes('this.api.tourDone?.()'));
+    assert.ok(read('src/navigation/ingresso.js').includes("'welcome-tour-' + k") && atlas.includes('this.api.tourDone?.()'));
 });

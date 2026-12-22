@@ -2,7 +2,7 @@
 
 La voce SIMULAZIONI della barra del sito apre la scelta della prova e poi una console a riga di comando dove lo
 studente sostiene una prova a risposta multipla con il cronometro, la consegna e la valutazione in centesimi. Alla console si arriva da quattro
-parti: la barra del sito su ogni pagina, il menù del telefono, la prima scelta del benvenuto e il pulsante della
+parti: la barra del sito su ogni pagina, il menù del telefono, la carta «Mettiti alla prova» dell'ingresso e il pulsante della
 scheda di una unità, che apre subito la prova su quell'unità. I quesiti vengono estratti al momento dai
 modelli parametrici descritti in `docs/QUIZ_MODELLI.md`, quindi due prove non portano gli stessi numeri.
 
