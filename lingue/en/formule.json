@@ -247,5 +247,7 @@
  "se il fluido è incomprimibile": "if the fluid is incompressible",
  "giri/min": "rpm",
  "marea solare": "solar tide",
- "marea lunare": "lunar tide"
+ "marea lunare": "lunar tide",
+ "se assorbe tutta la luce": "if it absorbs all the light",
+ "se la riflette tutta": "if it reflects it all"
 }
