@@ -330,5 +330,12 @@
  "nanometri": "nanometres",
  "metri quadrati al secondo": "square metres per second",
  "pari": "even",
- "dispari": "odd"
+ "dispari": "odd",
+ "diag": "diag",
+ "tuffo a sinistra": "dive to the left",
+ "tuffo a destra": "dive to the right",
+ "tiro a sinistra": "shot to the left",
+ "tiro a destra": "shot to the right",
+ "massimizzare": "maximise",
+ "minimizzare": "minimise"
 }

@@ -6,7 +6,7 @@ tipo: ponte
 livello: applica
 minuti: 40
 luogo: raro:barcane
-concetti: aleatory walk; variance and independence; central limit theorem; law of large numbers; Chebyshev's inequality
+concetti: random walk; variance and independence; central limit theorem; law of large numbers; Chebyshev's inequality
 fonti: Matematica di base, course book, advanced topic P07 “Probabilità, informazione e fenomeni collettivi”, paragraphs “Una passeggiata costruita con monete”, “La curva normale emerge dopo un cambio di scala” and “Una disuguaglianza che controlla le frequenze”; K. Pearson, “The Problem of the Random Walk”, Nature 72 (1905); A. Einstein, “Über die von der molekularkinetischen Theorie der Wärme geforderte Bewegung von in ruhenden Flüssigkeiten suspendierten Teilchen”, Annalen der Physik 17 (1905); the displacements of the grains are invented
 ---
 ## Four crescents {#barcane}

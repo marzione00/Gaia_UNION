@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.867.796 parole, di cui 426.915 negli esercizi e nelle domande di autovalutazione (15%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.867.797 parole, di cui 426.915 negli esercizi e nelle domande di autovalutazione (15%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -88,7 +88,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 20. Probabilità, informazione e fenomeni collettivi | 18 | 16 | 6 | 22.165 | 14% | 68 | 790 |
 | 21. Iterazioni, stabilità e precisione numerica | 18 | 16 | 6 | 22.249 | 13% | 76 | 790 |
 | 22. Onde, frequenze e ricostruzione | 18 | 16 | 6 | 22.119 | 14% | 68 | 790 |
-| 23. Reti, conservazione e strategie | 18 | 16 | 6 | 26.068 | 17% | 68 | 795 |
+| 23. Reti, conservazione e strategie | 18 | 16 | 6 | 26.069 | 17% | 68 | 795 |
 | 24. Scala, energia, equilibrio e trasformazioni | 18 | 16 | 6 | 22.444 | 17% | 68 | 795 |
 | 25. Oscillazioni, molecole e quantizzazione | 18 | 16 | 6 | 22.316 | 15% | 66 | 735 |
 | 26. Misure, unità e incertezza | 18 | 16 | 6 | 22.444 | 16% | 55 | 670 |
@@ -2482,9 +2482,9 @@ Concetti: grafo pesato e matrice laplaciana; matrice di incidenza e fattorizzazi
 | 11 | Fra i cavi del relitto Arne | Dialogo | Approfondisci | 35 | 1148 | 161 | Naufragium Arne |
 | 12 | Il quoziente delle serre di Line | Lettura di dati | Applica | 40 | 1267 | 226 | Domus vitreae Line |
 | 13 | L'aria della miniera Moel | Caso della colonia | Approfondisci | 45 | 1489 | 207 | Fodina Moel |
-| 14 | I limiti dei bilanci accanto alla sorgente Mifen | Modello e limiti | Approfondisci | 40 | 1242 | 205 | Scaturigo Mifen |
+| 14 | I limiti dei bilanci accanto alla sorgente Mifen | Modello e limiti | Approfondisci | 40 | 1244 | 205 | Scaturigo Mifen |
 | 15 | Le strategie degli animali all'avamposto Verar | Ponte fra discipline | Applica | 40 | 1171 | 141 | Excubitorium Verar |
-| 16 | Un cavo nuovo presso le serre di Lover | Scienza e società | Base | 35 | 1125 | 194 | Domus vitreae Lover |
+| 16 | Un cavo nuovo presso le serre di Lover | Scienza e società | Base | 35 | 1124 | 194 | Domus vitreae Lover |
 | 17 | Le parole delle reti e dei bilanci | Glossario ragionato | Base | 25 | 1955 | 181 | base delle stazioni |
 | 18 | Problemi | Banca di problemi | Applica | 90 | 1073 | 822 | base delle stazioni |
 

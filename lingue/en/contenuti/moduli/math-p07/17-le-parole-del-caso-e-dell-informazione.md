@@ -6,7 +6,7 @@ tipo: glossario
 livello: base
 minuti: 25
 luogo: base
-concetti: expected value and linearity; variance and independence; aleatory walk; generating polynomials and convolution; Chebyshev's inequality; law of large numbers; central limit theorem; Markov chains and stationary distribution; Bayesian updating and predictive probability; bits and fixed-length codes; self-information and entropy; prefix codes and Huffman's algorithm; Kraft's inequality and the entropy bound; relative divergence; Bertrand paradox; distribution function and density; sampling models and simulation; Monte Carlo method
+concetti: expected value and linearity; variance and independence; random walk; generating polynomials and convolution; Chebyshev's inequality; law of large numbers; central limit theorem; Markov chains and stationary distribution; Bayesian updating and predictive probability; bits and fixed-length codes; self-information and entropy; prefix codes and Huffman's algorithm; Kraft's inequality and the entropy bound; relative divergence; Bertrand paradox; distribution function and density; sampling models and simulation; Monte Carlo method
 fonti: Matematica di base, course book, advanced topic P07 “Probabilità, informazione e fenomeni collettivi”, paragraphs from “Valore atteso e varianza come medie del modello” to “Calcolare un’area mediante punti casuali”
 ---
 Throughout the path Zelinda Rocchetti kept a notebook in which, beside every new term, she wrote the place where she had met it and the mistake she had come close to making. With Speranza Cavalcanti she has drawn from it thirty entries for the school of the colony {{colonia}}: each gives the meaning of the term, an example taken from the planet and, when needed, the misunderstanding to avoid.

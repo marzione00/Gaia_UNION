@@ -6,7 +6,7 @@ tipo: capitolo
 livello: base
 minuti: 50
 luogo: colonia
-concetti: expected value and linearity; variance and independence; aleatory walk; generating polynomials and convolution; Chebyshev's inequality; law of large numbers; central limit theorem
+concetti: expected value and linearity; variance and independence; random walk; generating polynomials and convolution; Chebyshev's inequality; law of large numbers; central limit theorem
 fonti: Matematica di base, course book, advanced topic P07 “Probabilità, informazione e fenomeni collettivi”, paragraphs “Valore atteso e varianza come medie del modello”, “Una passeggiata costruita con monete”, “Le distribuzioni si moltiplicano come polinomi”, “Una disuguaglianza che controlla le frequenze” and “La curva normale emerge dopo un cambio di scala”, and problem AV-P07.06; the panels and the robot of the outpost are invented
 ---
 ## A mean calculated before the data {#attesa}

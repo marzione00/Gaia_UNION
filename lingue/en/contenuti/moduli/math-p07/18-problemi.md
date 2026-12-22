@@ -6,7 +6,7 @@ tipo: problemi
 livello: applica
 minuti: 90
 luogo: base
-concetti: expected value and linearity; variance and independence; aleatory walk; generating polynomials and convolution; Chebyshev's inequality; central limit theorem; Markov chains and stationary distribution; Bayesian updating and predictive probability; self-information and entropy; prefix codes and Huffman's algorithm; Kraft's inequality and the entropy bound; relative divergence; Bertrand paradox; distribution function and density; Monte Carlo method
+concetti: expected value and linearity; variance and independence; random walk; generating polynomials and convolution; Chebyshev's inequality; central limit theorem; Markov chains and stationary distribution; Bayesian updating and predictive probability; self-information and entropy; prefix codes and Huffman's algorithm; Kraft's inequality and the entropy bound; relative divergence; Bertrand paradox; distribution function and density; Monte Carlo method
 fonti: Matematica di base, course book, advanced topic P07 “Probabilità, informazione e fenomeni collettivi”, problems AV-P07.01, AV-P07.03, AV-P07.04 and AV-P07.06; original problems written for this planet
 ---
 ## The data {#dati}

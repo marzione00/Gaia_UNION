@@ -6,7 +6,7 @@ tipo: scoperta
 livello: base
 minuti: 35
 luogo: sito:spedizione
-concetti: expected value and linearity; law of large numbers; central limit theorem; Bayesian updating and predictive probability; Bertrand paradox; Markov chains and stationary distribution; aleatory walk; self-information and entropy; prefix codes and Huffman's algorithm; Monte Carlo method
+concetti: expected value and linearity; law of large numbers; central limit theorem; Bayesian updating and predictive probability; Bertrand paradox; Markov chains and stationary distribution; random walk; self-information and entropy; prefix codes and Huffman's algorithm; Monte Carlo method
 fonti: Matematica di base, course book, advanced topic P07 “Probabilità, informazione e fenomeni collettivi”; B. Hayes, “First Links in the Markov Chain”, American Scientist 101 (2013); N. Metropolis, “The Beginning of the Monte Carlo Method”, Los Alamos Science 15 (1987); R. Eckhardt, “Stan Ulam, John von Neumann, and the Monte Carlo Method”, Los Alamos Science 15 (1987); I. Pivkina, “Discovery of Huffman Codes”, MAA Convergence; C. E. Shannon, “A Mathematical Theory of Communication”, Bell System Technical Journal 27 (1948)
 ---
 ## A choice made with few data {#campo}
