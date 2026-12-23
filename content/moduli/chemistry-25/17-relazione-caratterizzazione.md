@@ -66,11 +66,11 @@ L'indice di 5,85 è tipico di un polietilene prodotto con catalizzatore Ziegler,
 
 Il metodo è la riflettanza totale attenuata su un granulo appiattito.
 
-Lo spettro mostra le bande attese per una catena di gruppi metilenici e, in aggiunta, una banda debole a 1 378 numeri d'onda, che corrisponde alla deformazione simmetrica di un gruppo metile.
+Lo spettro mostra le bande attese per una catena di gruppi metilenici e, in aggiunta, una banda debole a 1 378 centimetri reciproci, che corrisponde alla deformazione simmetrica di un gruppo metile.
 
 L'intensità relativa di quella banda, confrontata con le curve di taratura, indica 3,4 gruppi metile ogni mille carboni della catena.
 
-Un polietilene strettamente lineare ne avrebbe soltanto ai terminali, cioè meno di uno ogni mille per questa massa molare. Il valore misurato indica quindi la presenza di ramificazioni corte, deliberate.
+Un polietilene strettamente lineare ne avrebbe soltanto ai terminali, cioè poco più di uno ogni mille per questa massa molare. Il valore misurato indica quindi la presenza di ramificazioni corte, deliberate.
 
 ## Sesta misura: prove meccaniche {#meccaniche}
 
@@ -136,7 +136,7 @@ Per costo crescente, usando ciascuna per restringere il campo prima di affrontar
 ::: esercizio I metili in eccesso [avanzato]
 Perché 3,4 gruppi metile ogni mille carboni indicano ramificazioni deliberate?
 >>> soluzione
-Perché una catena strettamente lineare ha gruppi metile soltanto alle estremità, cioè meno di uno ogni mille carboni per una massa molare di questo ordine. Un valore più alto richiede rami laterali, introdotti con un comonomero.
+Perché una catena strettamente lineare ha gruppi metile soltanto alle estremità, cioè poco più di uno ogni mille carboni per una massa molare di questo ordine. Un valore più alto richiede rami laterali, introdotti con un comonomero.
 :::
 
 ::: esercizio Le molecole di collegamento [avanzato]

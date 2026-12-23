@@ -11,7 +11,7 @@ fonti: R. P. Reid e altri, The role of microbes in accretion, lamination and ear
 ---
 ## Le cupole della riva {#riva}
 
-Sulla riva di un lago salmastro, a qualche ora di viaggio da {{colonia}}, qualche decina di cupole tondeggianti emerge dall'acqua bassa, alte fino a più di un metro, fatte di strati sottili sovrapposti. Sono stromatoliti, costruite da tappeti di microrganismi fotosintetici che crescono verso la luce, intrappolano granelli di sedimento e fanno precipitare carbonato, uno strato sopra l'altro. Sulla Terra le stromatoliti più antiche hanno circa tre miliardi e mezzo di anni, e organismi simili hanno riempito di ossigeno l'atmosfera terrestre. Signe Nyhus vi accompagna la classe di Henrique Lacerda, e una studentessa chiede quanto ossigeno producano quelle cupole. Signe propone una stima in cinque passi.
+Sulla riva di un lago salmastro, a qualche ora di viaggio da {{colonia}}, qualche decina di cupole tondeggianti emerge dall'acqua bassa, alte fino a più di un metro, fatte di strati sottili sovrapposti. Sono stromatoliti, costruite da tappeti di microrganismi fotosintetici che crescono verso la luce, intrappolano granelli di sedimento e fanno precipitare carbonato, uno strato sopra l'altro. Sulla Terra le stromatoliti più antiche hanno circa tre miliardi e mezzo di anni, e organismi simili hanno riempito di ossigeno l'atmosfera terrestre. Signe Nyhus vi accompagna la classe di Henrique Lacerda, e una studentessa chiede quanto ossigeno producano quelle cupole. Signe propone una stima in sei passi.
 
 ## Primo passo: l'equazione {#equazione}
 
@@ -35,7 +35,7 @@ Mentre fissano l'anidride carbonica, i tappeti tolgono acido all'acqua intorno, 
 
 $$\mathrm{Ca^{2+} + 2\,HCO_3^- \longrightarrow CaCO_3 + CO_2 + H_2O} .$$
 
-Le stromatoliti moderne delle Bahamas e dell'Australia crescono di qualche decimo di millimetro all'anno. Con mezzo millimetro all'anno e una densità del carbonato poroso di circa 1,5 grammi per centimetro cubo, ogni metro quadrato deposita circa 600 grammi di carbonato all'anno, cioè circa sei moli. La reazione dice che ogni mole di carbonato depositata libera una mole d'anidride carbonica: sei moli all'anno, contro le circa trenta che la fotosintesi fissa nello stesso metro quadrato in un anno. Il bilancio netto resta a favore della fissazione.
+Le stromatoliti moderne delle Bahamas e dell'Australia crescono di qualche decimo di millimetro all'anno. Con mezzo millimetro all'anno e una densità del carbonato poroso di circa 1,5 grammi per centimetro cubo, ogni metro quadrato deposita circa 750 grammi di carbonato all'anno, cioè circa sette moli e mezzo. La reazione dice che ogni mole di carbonato depositata libera una mole d'anidride carbonica: sette moli e mezzo all'anno, contro le circa trenta che la fotosintesi fissa nello stesso metro quadrato in un anno. Il bilancio netto resta a favore della fissazione.
 
 ## Quinto passo: l'età delle cupole {#eta}
 

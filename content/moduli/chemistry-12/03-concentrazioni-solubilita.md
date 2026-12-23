@@ -61,7 +61,7 @@ $$c = k_H\,P .$$
 
 Per l'ossigeno in acqua a 25 gradi la costante vale circa $1{,}3\cdot10^{-3}$ moli per litro e per atmosfera. Nell'aria della colonia, con 0,21 atmosfere di ossigeno, l'acqua ne scioglie circa $2{,}7\cdot10^{-4}$ moli per litro, cioè circa 8,7 milligrammi; il valore misurato è 8,3, un poco minore perché nell'aria umida l'ossigeno ha una pressione parziale un po' più bassa. È l'ossigeno che respirano i pesci degli acquari delle serre. Al contrario dei solidi, i gas si sciolgono meno a caldo che a freddo: scaldando l'acqua, il gas esce in bollicine prima ancora che l'acqua bolla. La legge spiega anche le bibite gassate: in bottiglia l'anidride carbonica sta sopra il liquido a qualche bar, e quando si apre il tappo la pressione scende, e il gas in eccesso esce in bolle.
 
-Nel circuito dell'osservatorio questo fatto conta. Il liquido, riempito nella colonia a un bar, contiene azoto e ossigeno disciolti. Quando passa nei punti più caldi del circuito, vicino ai rivelatori, una parte del gas esce in bolle, che si raccolgono nei punti alti e bloccano la circolazione. Per questo il circuito ha valvole di sfiato, e il liquido viene degasato prima del riempimento.
+Nel circuito dell'osservatorio questo fatto conta. Il liquido, caricato nella colonia a un bar, contiene azoto e ossigeno disciolti. Quando passa nei punti più caldi del circuito, vicino ai rivelatori, una parte del gas esce in bolle, che si raccolgono nei punti alti e bloccano la circolazione. Per questo il circuito ha valvole di sfiato, e il liquido viene degasato prima del riempimento.
 
 ## Che cosa ricordare {#ricordare}
 

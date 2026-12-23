@@ -50,7 +50,7 @@ Sei, nei moduli di {{pianeta}}. Confondere calore e temperatura. Dimenticare la 
 
 ## Collegamenti {#collegamenti}
 
-Il primo capitolo ha stabilito sistema, calore, lavoro, primo principio ed entalpia; il secondo la misura con i due calorimetri; il terzo la legge di Hess, le entalpie tabulate e i combustibili. L'esperimento delle serre ha verificato la legge di Hess con tre misure, la relazione della miniera l'ha usata per ottenere un'entalpia di formazione; i dati della caldaia e la cronaca della notte senza riscaldamento hanno portato le stesse grandezze alla scala di una colonia; la stima della sorgente e il ponte delle stromatoliti le hanno estese alla geologia e alla biologia; il modulo sui limiti ha detto che cosa l'entalpia non sa dire. I collegamenti con altre unità sono due: la stechiometria fornisce le moli su cui ogni entalpia si riferisce, e la termodinamica, con l'entropia e l'energia libera, risponde alla domanda sul verso delle reazioni.
+Il primo modulo ha stabilito sistema, calore, lavoro, primo principio ed entalpia; il secondo la misura con i due calorimetri; il terzo la legge di Hess, le entalpie tabulate e i combustibili. L'esperimento delle serre ha verificato la legge di Hess con tre misure, la relazione della miniera l'ha usata per ottenere un'entalpia di formazione; i dati della caldaia e la cronaca della notte senza riscaldamento hanno portato le stesse grandezze alla scala di una colonia; la stima della sorgente e il ponte delle stromatoliti le hanno estese alla geologia e alla biologia; il modulo sui limiti ha detto che cosa l'entalpia non sa dire. I collegamenti con altre unità sono due: la stechiometria fornisce le moli su cui ogni entalpia si riferisce, e la termodinamica, con l'entropia e l'energia libera, risponde alla domanda sul verso delle reazioni.
 
 ## Un esempio guidato {#esempio}
 
@@ -58,7 +58,7 @@ Una caldaia brucia 2,0 chilogrammi di metano all'ora e condensa il vapore dei fu
 
 ## Come controllare un risultato {#controllo}
 
-Prima di accettare un numero conviene sottoporlo a tre controlli. Il primo è il segno: una reazione che si sa essere esotermica deve dare un'entalpia negativa, e un segno sbagliato si riconosce senza conti. Il secondo è l'ordine di grandezza: le entalpie di reazione stanno quasi sempre fra qualche decina e qualche migliaio di kilojoule per mole, e un risultato di dieci o di un milione segnala un errore di unità. Il terzo è il confronto con una misura nota: il calore di una combustione per grammo sta fra dieci e centoquaranta megajoule per chilogrammo, e nulla può superare l'idrogeno.
+Prima di accettare un numero conviene sottoporlo a tre controlli. Il primo è il segno: una reazione che si sa essere esotermica deve dare un'entalpia negativa, e un segno sbagliato si riconosce senza conti. Il secondo è l'ordine di grandezza: le entalpie di reazione stanno quasi sempre fra qualche decina e qualche migliaio di kilojoule per mole, e un risultato di un centesimo o di un milione segnala un errore di unità. Il terzo è il confronto con una misura nota: il calore di una combustione per grammo sta fra dieci e centoquaranta megajoule per chilogrammo, e nulla può superare l'idrogeno.
 
 ## I numeri da ricordare {#numeri}
 

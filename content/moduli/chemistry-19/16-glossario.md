@@ -83,7 +83,7 @@ Alcune coppie di termini generano più errori delle altre, e conviene fissarle a
 ::: esercizio Costante e quoziente [base]
 Qual è la differenza fra la costante di equilibrio e il quoziente di reazione?
 >>> soluzione
-La stessa combinazione di concentrazioni: la costante si calcola con i valori all'equilibrio ed è fissata dalla temperatura, il quoziente con i valori del momento e cambia mentre la reazione procede.
+La combinazione di concentrazioni è la stessa: la costante si calcola con i valori all'equilibrio ed è fissata dalla temperatura, il quoziente con i valori del momento e cambia mentre la reazione procede.
 :::
 
 ::: esercizio Il solido nell'espressione [medio]

@@ -112,11 +112,11 @@ La quinta riga è la grandezza che il capitolo consegna ai successivi, e il suo 
 
 | Rapporto fra le grandezze | Valore |
 |---|---|
-| tasso di mutazione per posizione e per anno, a una generazione al giorno locale | $1{,}2\times10^{-7}$ |
+| tasso di mutazione per posizione e per anno terrestre, a una generazione al giorno locale | $3{,}0\times10^{-7}$ |
 | tasso di sostituzione osservato nel gene ribosomiale | $2\times10^{-10}$ |
-| frazione neutra implicata | circa 0,0016 |
+| frazione neutra implicata | circa 0,00067 |
 
-L'ultima riga discende dal rapporto fra le prime due, e indica che nel gene ribosomiale meno di due mutazioni ogni mille sfuggono alla selezione: il resto altera la struttura del ribosoma e viene eliminato.
+L'ultima riga discende dal rapporto fra le prime due, e indica che nel gene ribosomiale meno di sette mutazioni ogni diecimila sfuggono alla selezione: il resto altera la struttura del ribosoma e viene eliminato.
 
 ## Domande {#esercizi}
 

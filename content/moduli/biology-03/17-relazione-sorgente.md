@@ -7,7 +7,7 @@ livello: approfondisci
 minuti: 50
 luogo: sito:spedizione
 concetti: ambienti per l'origine delle membrane; protocellula; concentrazione micellare critica; crescita e divisione delle vescicole; acidi grassi; permeabilità della membrana
-fonti: B. Damer, D. Deamer, The Hot Spring Hypothesis for an Origin of Life, Astrobiology 20 (2020) 429-452; W. Martin e altri, Hydrothermal Vents and the Origin of Life, Nature Reviews Microbiology 6 (2008) 805-814; D. W. Deamer, The First Living Systems: A Bioenergetic Perspective, Microbiology and Molecular Biology Reviews 61 (1997) 239-261; J. W. Szostak, D. P. Bartel, P. L. Luisi, Synthesizing Life, Nature 409 (2001) 387-390; Libro della galassia, capitolo «Membrane e protocellule», sezione «Ambienti per l'origine delle membrane»
+fonti: B. Damer, D. Deamer, The Hot Spring Hypothesis for an Origin of Life, Astrobiology 20 (2020) 429-452; W. Martin e altri, Hydrothermal Vents and the Origin of Life, Nature Reviews Microbiology 6 (2008) 805-814; D. W. Deamer, The First Living Systems: A Bioenergetic Perspective, Microbiology and Molecular Biology Reviews 61 (1997) 239-261; J. W. Szostak, D. P. Bartel, P. L. Luisi, Synthesizing Life, Nature 409 (2001) 387-390; Libro della galassia, capitolo «Membrane e protocellule», sezione «Dove si sono formate le prime protocellule»
 ---
 
 ## Oggetto della relazione {#oggetto}
@@ -26,7 +26,7 @@ Le pozze contengono acidi grassi da otto a sedici carboni, a concentrazioni fra 
 
 L'origine è duplice. Una parte viene dal sottosuolo, prodotta dalla reazione fra anidride carbonica e idrogeno sulle superfici minerali a temperatura elevata, un processo noto come sintesi di Fischer e Tropsch. Una parte viene dalla polvere meteoritica, che su questo pianeta si deposita a 2,4 chilogrammi per chilometro quadrato all'anno.
 
-Le concentrazioni superano la soglia critica nelle pozze più lontane dalla sorgente, come il modulo sui capitoli ha mostrato.
+Le concentrazioni superano la soglia critica nelle pozze più lontane dalla sorgente, come il primo modulo ha mostrato.
 
 ## Secondo requisito: cicli di essiccamento {#secondo}
 
@@ -42,7 +42,7 @@ Il ciclo è più rapido di quelli terrestri, che seguono stagioni o piogge, e qu
 
 Le vescicole di acidi grassi richiedono pH fra 7 e 9, e le pozze stanno fra 7,9 e 9,4.
 
-Le pozze più vicine alla sorgente, a pH 9,4, stanno sopra la finestra, e le osservazioni confermano che vi si formano micelle invece di vescicole.
+Le pozze più vicine alla sorgente, a pH 9,4, stanno sopra la finestra, e le osservazioni confermano che non vi si formano vescicole.
 
 La finestra utile corrisponde quindi alle pozze dal secondo terrazzo in giù, che sono il sessanta per cento del volume del campo.
 
@@ -74,11 +74,11 @@ La relazione nota che i nucleotidi sono molecole difficili da formare senza vita
 
 **Soddisfatto con riserve.**
 
-Il campo esiste da 240 000 anni secondo la datazione dei travertini, e in quel periodo ha subito almeno tre riorganizzazioni, documentate dalle discordanze fra i depositi.
+Il campo esiste da 240 000 anni locali secondo la datazione dei travertini, e in quel periodo ha subito almeno tre riorganizzazioni, documentate dalle discordanze fra i depositi.
 
 Le colate di lava ne hanno coperto porzioni, l'ultima 4 200 anni fa.
 
-Il tempo disponibile è quindi dell'ordine di centomila anni per configurazione, contro i milioni o le decine di milioni che le stime terrestri considerano necessari.
+Il tempo disponibile è quindi dell'ordine di centomila anni locali per configurazione, poco più di diecimila anni terrestri, contro i milioni o le decine di milioni che le stime terrestri considerano necessari.
 
 ## La valutazione complessiva {#valutazione}
 
@@ -89,7 +89,7 @@ Il tempo disponibile è quindi dell'ordine di centomila anni per configurazione,
 | pH adatto | soddisfatto al limite | sorgente troppo alcalina |
 | temperatura | parziale | degradazione a 60 °C |
 | precursori del contenuto | parziale | nucleotidi assenti |
-| stabilità nel tempo | con riserve | 10⁵ anni per configurazione |
+| stabilità nel tempo | con riserve | 10⁵ anni locali per configurazione |
 
 La relazione conclude che il campo termale realizza la parte contenitore del problema dell'origine della vita in modo eccellente, e lascia aperta la parte contenuto.
 
@@ -110,7 +110,7 @@ L'ultima raccomandazione è quella che la spedizione del dodicesimo anno sta pre
 ## Domande {#esercizi}
 
 ::: esercizio Il requisito mancante [base]
-Quale requisito non è soddisfatto, e perché è decisivo?
+Quale requisito resta scoperto, e perché è decisivo?
 >>> soluzione
 La presenza dei precursori del contenuto, cioè dei nucleotidi, cercati e non trovati. Senza di essi il campo produce contenitori e nessun polimero capace di copiarsi.
 :::

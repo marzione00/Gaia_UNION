@@ -71,7 +71,7 @@ $A_{\text{Cu}} = 120 \cdot 1{,}68/2{,}65 \approx 76$ mm². Il rapporto fra le ma
 
 ## Riassunto {#riassunto}
 
-La resistenza della linea della miniera cresce linearmente con la temperatura del suolo, e la pendenza della retta dei minimi quadrati, divisa per la resistenza a 20 gradi, dà il coefficiente di temperatura dell'alluminio, circa 0,0040 per grado; la resistenza estrapolata a 20 gradi coincide con quella prevista dalla resistività e dalla geometria. Al freddo del pianeta la linea perde meno energia. Uno scarto sistematico e crescente rispetto alla retta rivelò un giunto che si stava degradando, in cui la resistenza di contatto concentrava centinaia di watt.
+La resistenza della linea della miniera cresce linearmente con la temperatura del suolo, e la pendenza della retta dei minimi quadrati, divisa per la resistenza a 20 gradi, dà il coefficiente di temperatura dell'alluminio, circa 0,0040 per grado; la resistenza estrapolata a 20 gradi coincide con quella prevista dalla resistività e dalla geometria. Al freddo del pianeta la linea perde meno energia. Uno scarto sistematico e crescente rispetto alla retta rivelò un giunto che si stava degradando, in cui la resistenza di contatto concentrava quasi duecento watt.
 
 ## Domande di controllo {#controllo}
 

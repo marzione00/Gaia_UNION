@@ -124,8 +124,8 @@
    ],
    "answer": "n*e10",
    "check": "risposta-n*e10",
-   "prompt": "Un corpo porta \\({{n}}\\) elettroni in eccesso, con la carica elementare arrotondata a \\({{e10/10|1}}\\) decimi di attocoulomb. Quanto vale la carica in decimi di attocoulomb?",
-   "explanation": "La carica è un multiplo intero di quella elementare: \\({{n}}\\cdot{{e10}}={{risposta}}\\) decimi di attocoulomb.",
+   "prompt": "Un corpo porta \\({{n}}\\) elettroni in eccesso, con la carica elementare arrotondata a \\({{e10/10|1}}\\) decimi di attocoulomb. Quanto vale la carica, in centesimi di attocoulomb?",
+   "explanation": "La carica è un multiplo intero di quella elementare: \\({{n}}\\cdot{{e10}}={{risposta}}\\) centesimi di attocoulomb.",
    "format": "\\({{valore}}\\)",
    "distractors": [
     {

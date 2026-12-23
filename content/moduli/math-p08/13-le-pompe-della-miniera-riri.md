@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, argomento avanzato P08 «Iterazio
 ---
 ## Una vasca di dragaggio sotto il livello del mare {#miniera}
 
-La miniera Riri fu chiusa sei anni fa, quando il filone di minerale dei fondali costieri si esaurì: portare il carico in orbita richiedeva di superare la velocità di fuga del pianeta, 14,6 chilometri al secondo, e con un filone povero il costo superava il valore del minerale. Nella vasca di dragaggio, scavata sotto il livello del mare e protetta da un argine, sono rimasti i serbatoi, i container e le pompe ferme. Ezio Marangon, che oggi dirige per la colonia {{colonia}} la miniera Marri, lavorava qui come tecnico e porta la classe di Benvenuta Lazzarotto a vedere le pompe. Racconta un problema che negli ultimi anni di attività tormentò la miniera: il livello dell'acqua nella vasca oscillava, le pompe si consumavano, e due volte l'acqua invase la galleria più bassa.
+La miniera Riri fu chiusa sei anni fa, quando il filone di minerale dei fondali costieri si esaurì: portare il carico lontano dal pianeta richiedeva di superare la velocità di fuga, 14,6 chilometri al secondo, e con un filone povero il costo superava il valore del minerale. Nella vasca di dragaggio, scavata sotto il livello del mare e protetta da un argine, sono rimasti i serbatoi, i container e le pompe ferme. Ezio Marangon, che oggi dirige per la colonia {{colonia}} la miniera Marri, lavorava qui come tecnico e porta la classe di Benvenuta Lazzarotto a vedere le pompe. Racconta un problema che negli ultimi anni di attività tormentò la miniera: il livello dell'acqua nella vasca oscillava, le pompe si consumavano, e due volte l'acqua invase la galleria più bassa.
 
 ## Il regolatore originale {#regolatore}
 

@@ -7,7 +7,7 @@ livello: base
 minuti: 30
 luogo: minore:attrezzatura
 concetti: molecola anfifilica; testa idrofilica; coda idrofobica; effetto idrofobico; doppio strato; micella; vescicola; liposoma; concentrazione micellare critica; acidi grassi; fosfolipidi; permeabilità della membrana; osmosi; pressione osmotica; gradiente di concentrazione; equazione di Nernst; protocellula; crescita e divisione delle vescicole; meteorite di Murchison; ambienti per l'origine delle membrane
-fonti: IUPAC, Compendium of Chemical Terminology (Gold Book), voci «micelle», «osmosis», «critical micelle concentration»; B. Alberts e altri, Molecular Biology of the Cell, 7ª edizione, Norton, 2022, capitoli 10 e 11, capitolo 10; J. N. Israelachvili, Intermolecular and Surface Forces, 3ª edizione, Academic Press, 2011, capitoli 19 e 20, capitolo 19; Libro della galassia, capitolo «Membrane e protocellule», sezione «Glossario»
+fonti: IUPAC, Compendium of Chemical Terminology (Gold Book), voci «micelle», «osmosis», «critical micelle concentration»; B. Alberts e altri, Molecular Biology of the Cell, 7ª edizione, Norton, 2022, capitoli 10 e 11; J. N. Israelachvili, Intermolecular and Surface Forces, 3ª edizione, Academic Press, 2011, capitoli 19 e 20; Libro della galassia, capitolo «Membrane e protocellule», sezione «Glossario»
 ---
 
 ## Le molecole {#molecole}
@@ -52,7 +52,7 @@ Sezioni dei tre aggregati principali. La micella ha un interno di sole catene; i
 
 **Parametro di impacchettamento.** Il rapporto $v/(a_0\ell)$ che prevede quale aggregato una molecola formi.
 
-**Concentrazione micellare critica.** La concentrazione oltre la quale compaiono gli aggregati. Cala di circa un terzo per ogni carbonio aggiunto alla coda.
+**Concentrazione micellare critica.** La concentrazione oltre la quale compaiono gli aggregati. Si riduce a circa un terzo per ogni carbonio aggiunto alla coda.
 
 **Permeabilità.** La velocità con cui una sostanza attraversa una membrana, per unità di differenza di concentrazione. Si misura in centimetri al secondo.
 
@@ -99,7 +99,7 @@ La parete degli attrezzi porta una seconda tabella con i valori che ricorrono ne
 | spessore di un doppio strato di fosfolipidi | 4-5 nm |
 | spessore di un doppio strato di acidi grassi | 3 nm |
 | area per molecola nella membrana | 0,30 nm² per acido grasso, 0,60 per fosfolipide |
-| cmc dell'acido decanoico a pH neutro | 43 mmol/L |
+| cmc dell'acido decanoico puro | 43 mmol/L |
 | cmc dell'acido oleico | 0,02 mmol/L |
 | finestra di pH per le vescicole di acidi grassi | 7-9 |
 | permeabilità all'acqua di un doppio strato | 5×10⁻³ cm/s |
@@ -109,7 +109,7 @@ La parete degli attrezzi porta una seconda tabella con i valori che ricorrono ne
 | raggio minimo di una vescicola | 15 nm |
 | energia libera per metilene nell'aggregazione | −3,1 kJ/mol |
 
-La riga della permeabilità allo ione sodio è quella che Eleonora usa per una domanda di controllo: quanto tempo impiega uno ione sodio ad attraversare spontaneamente una membrana, e la risposta, dell'ordine delle ore per una vescicola micrometrica, sorprende sempre.
+La riga della permeabilità allo ione sodio è quella che Eleonora usa per una domanda di controllo: quanto tempo impiega un gradiente di sodio a svanire spontaneamente attraverso una membrana di fosfolipidi, e la risposta, dell'ordine del secolo per una vescicola micrometrica, sorprende sempre.
 
 ## Gli errori di lessico più frequenti {#errori}
 

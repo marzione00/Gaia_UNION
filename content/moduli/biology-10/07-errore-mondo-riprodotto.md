@@ -88,7 +88,7 @@ L'affermazione che gli errori si possano trascurare vale soltanto per molecole c
 
 ## Quinta affermazione: il mondo a RNA è l'inizio {#inizio}
 
-L'ipotesi descrive una fase in cui l'RNA era insieme gene ed enzima, e lascia aperti tre problemi distinti.
+L'ipotesi descrive una fase in cui l'RNA era insieme gene ed enzima, e lascia fuori tre problemi che la precedono.
 
 | Problema | Appartiene al mondo a RNA |
 |---|---|
@@ -96,8 +96,8 @@ L'ipotesi descrive una fase in cui l'RNA era insieme gene ed enzima, e lascia ap
 | omochiralità | no, lo precede |
 | formazione delle prime catene | no, lo precede |
 | copiatura e selezione dell'RNA | sì |
-| passaggio alle proteine | sì, lo segue |
-| passaggio al DNA | sì, lo segue |
+| passaggio alle proteine | ne segna la fine |
+| passaggio al DNA | ne segna la fine |
 
 Le prime tre righe sono il contenuto dei capitoli precedenti, e il registro annota che attribuirle al mondo a RNA confonde una fase con l'intera storia.
 
@@ -109,7 +109,7 @@ Dopo la prima stagione le relazioni del programma seguono tre regole.
 
 **Seconda regola.** Ogni esperimento di evoluzione dichiara quali passaggi usano enzimi proteici.
 
-**Terza regola.** Ogni crescita misurata viene classificata come esponenziale o sublineare prima di essere discussa.
+**Terza regola.** Ogni crescita misurata viene classificata come esponenziale o parabolica prima di essere discussa.
 
 La terza regola ha richiesto di rifare le analisi di due esperimenti della prima stagione, e in un caso ha cambiato la conclusione.
 

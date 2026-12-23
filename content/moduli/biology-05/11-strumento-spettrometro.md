@@ -7,7 +7,7 @@ livello: applica
 minuti: 40
 luogo: sito:avamposto
 concetti: contaminazione dei campioni; amminoacidi nei meteoriti; rapporto fra deuterio e idrogeno; condriti carbonacee
-fonti: D. A. Skoog, F. J. Holler, S. R. Crouch, Principles of Instrumental Analysis, 7ª edizione, Cengage, 2018, capitoli 11 e 20, capitoli 11 e 20; D. P. Glavin e altri, The Origin and Evolution of Organic Matter in Carbonaceous Chondrites, in Primitive Meteorites and Asteroids, Elsevier, 2018, capitolo 3; S. Pizzarello, G. W. Cooper, G. J. Flynn, The Nature and Distribution of the Organic Material in Carbonaceous Chondrites, in Meteorites and the Early Solar System II, University of Arizona Press, 2006, 625-651; Libro della galassia, capitolo «Meteoriti, comete e campioni di asteroidi», sezione «Il meteorite di Murchison»
+fonti: D. A. Skoog, F. J. Holler, S. R. Crouch, Principles of Instrumental Analysis, 7ª edizione, Cengage, 2018, capitoli 11 e 20; D. P. Glavin e altri, The Origin and Evolution of Organic Matter in Carbonaceous Chondrites, in Primitive Meteorites and Asteroids, Elsevier, 2018, capitolo 3; S. Pizzarello, G. W. Cooper, G. J. Flynn, The Nature and Distribution of the Organic Material in Carbonaceous Chondrites, in Meteorites and the Early Solar System II, University of Arizona Press, 2006, 625-651; Libro della galassia, capitolo «Meteoriti, comete e campioni di asteroidi», sezione «Il meteorite di Murchison»
 ---
 
 ## Il principio {#principio}
@@ -47,11 +47,11 @@ Il caso classico è il monossido di carbonio contro l'azoto molecolare, entrambi
 
 | Specie | Composizione | Massa esatta |
 |---|---|---|
-| azoto molecolare | N₂ | 28,0062 |
+| azoto molecolare | N₂ | 28,0061 |
 | monossido di carbonio | CO | 27,9949 |
 | etene | C₂H₄ | 28,0313 |
 
-La differenza fra i primi due vale 0,0113 unità, cioè quattro parti su diecimila: serve una risoluzione di almeno 2 500 per separarli.
+La differenza fra i primi due vale 0,0112 unità, cioè quattro parti su diecimila: serve una risoluzione di almeno 2 500 per separarli.
 
 Per molecole organiche grandi le coincidenze sono frequentissime, e la risoluzione necessaria sale.
 
@@ -130,13 +130,13 @@ Ogni passaggio perde una frazione, e il recupero complessivo va misurato.
 | purificazione | 70-85 % |
 | derivatizzazione | 60-90 % |
 | iniezione | 95 % |
-| recupero complessivo | 35-70 % |
+| recupero complessivo | 30-60 % |
 
 La variabilità del recupero è la ragione principale dello standard interno: aggiungendo all'inizio una quantità nota di un composto simile e assente dal campione, le perdite si misurano e si correggono.
 
 Lo standard interno deve essere un amminoacido che nei meteoriti non compare, e il laboratorio ne usa uno di sintesi con una catena insolita.
 
-Senza quella correzione, un recupero del quaranta per cento invece che del settanta farebbe sottostimare le concentrazioni di quasi la metà.
+Senza quella correzione, un recupero del trenta per cento invece che del sessanta farebbe sottostimare le concentrazioni della metà.
 
 ## Domande {#esercizi}
 
@@ -149,7 +149,7 @@ Perché il raggio vale $r = \sqrt{2mV/q}/B$, quindi cresce con la radice della m
 ::: esercizio La risoluzione necessaria [avanzato]
 Quale risoluzione serve per separare azoto molecolare e monossido di carbonio?
 >>> soluzione
-Le masse esatte valgono 28,0062 e 27,9949, con differenza 0,0113. La risoluzione richiesta vale $28{,}00/0{,}0113 = 2\,480$, quindi circa 2 500.
+Le masse esatte valgono 28,0061 e 27,9949, con differenza 0,0112. La risoluzione richiesta vale $28{,}00/0{,}0112 = 2\,500$, quindi circa 2 500.
 :::
 
 ::: esercizio Due separazioni [medio]

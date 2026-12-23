@@ -26,6 +26,10 @@ node scripts/serve.mjs --dist
 
 Il server di sviluppo ascolta soltanto su `127.0.0.1`. Per una porta differente imposta la variabile `PORT`. Nessun servizio viene pubblicato automaticamente.
 
+## Le due lingue
+
+Dalla 3.0.0 il sito è in italiano e, all'indirizzo `en/`, in inglese. I sorgenti restano in italiano e la costruzione ricava l'edizione inglese dai dizionari di `lingue/en`; i testi non ancora tradotti compaiono in italiano con un avviso. Come si aggiunge o si aggiorna una traduzione è spiegato in `lingue/LEGGIMI.md`.
+
 ## Che cosa è effettivamente incluso
 
 | Ambito | Copertura |

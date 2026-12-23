@@ -31,7 +31,7 @@ Il relitto del modulo di discesa, rimasto a quattrocento metri dal portello este
 | linee parallele | 100 |
 | dimensione efficace per linea | 50 |
 | tasso di mutazione | 1,4×10⁻⁹ per sito per generazione |
-| generazioni al giorno | 1,9 |
+| generazioni al giorno | 5,9 |
 | eterozigosi iniziale delle linee | 0,50 |
 
 ## Come affrontarli {#metodo}
@@ -169,5 +169,5 @@ Le dimensioni della serie raddoppiano a ogni generazione partendo da cento, quin
 ::: esercizio Dalla divergenza al tempo [avanzato]
 Due linee del programma mostrano una divergenza di 1,1×10⁻⁵ per sito. Da quante generazioni sono separate, e a quanti giorni locali corrispondono?
 >>> soluzione
-Da $d = 2\mu t$ segue $t = 1{,}1\times10^{-5}/(2 \times 1{,}4\times10^{-9}) = 3\,930$ generazioni. Con 1,9 generazioni al giorno locale corrispondono a 2 070 giorni locali, cioè poco più di trentun anni locali. Il valore eccede l'età del programma, pari a sei anni locali, quindi le due linee differivano già al momento della fondazione: la divergenza misurata comprende quella ereditata dai ceppi di partenza, e il calcolo mostra come un orologio molecolare applicato senza conoscere la condizione iniziale sovrastimi il tempo di separazione.
+Da $d = 2\mu t$ segue $t = 1{,}1\times10^{-5}/(2 \times 1{,}4\times10^{-9}) = 3\,930$ generazioni. Con 5,9 generazioni al giorno locale corrispondono a 666 giorni locali, cioè poco più di otto anni locali. Il valore eccede l'età del programma, pari a sei anni locali, quindi le due linee differivano già al momento della fondazione: la divergenza misurata comprende quella ereditata dai ceppi di partenza, e il calcolo mostra come un orologio molecolare applicato senza conoscere la condizione iniziale sovrastimi il tempo di separazione.
 :::

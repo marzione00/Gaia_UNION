@@ -109,7 +109,7 @@ L'ultima riga è il campo che la riunione ha aggiunto per ultimo, e il verbale a
 
 | Confronto con le altre voci del settore | Numero |
 |---|---|
-| voci con stato unico | 29 su 32 |
+| voci con stato unico | 30 su 32 |
 | voci con due stati dichiarati | 2, compresa questa |
 | voci con due stati documentati da depositi | 1, questa |
 

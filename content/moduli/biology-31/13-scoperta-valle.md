@@ -19,13 +19,13 @@ Il giacimento di cristalli di quarzo nella cava alta fornisce al programma le fi
 |---|---|
 | anno | 2017 |
 | autori | Benjamin Fulton e collaboratori |
-| dati | pianeti di Kepler con raggi stellari ridetermiati da spettri ad alta risoluzione |
+| dati | pianeti di Kepler con raggi stellari rideterminati da spettri ad alta risoluzione |
 | risultato | scarsità di pianeti con raggi fra circa 1,5 e 2 raggi terrestri |
 | nome | valle dei raggi |
 
 La terza riga indica la condizione che rese possibile il risultato: senza raggi stellari precisi la valle resta nascosta nel rumore.
 
-La distribuzione dei raggi dei pianeti con periodi brevi mostra due massimi, uno attorno a 1,3 raggi terrestri e uno attorno a 2,4, separati da un minimo. Prima del 2017 la distribuzione appariva continua, perché l'incertezza sui raggi stellari, dell'ordine del venticinque per cento, si trasferiva ai raggi planetari e riempiva il minimo. La ridetermina dei raggi stellari con spettri ad alta risoluzione ridusse l'incertezza sotto il dieci per cento, e il minimo comparve.
+La distribuzione dei raggi dei pianeti con periodi brevi mostra due massimi, uno attorno a 1,3 raggi terrestri e uno attorno a 2,4, separati da un minimo. Prima del 2017 la distribuzione appariva continua, perché l'incertezza sui raggi stellari, dell'ordine del venticinque per cento, si trasferiva ai raggi planetari e riempiva il minimo. La rideterminazione dei raggi stellari con spettri ad alta risoluzione ridusse l'incertezza sotto il dieci per cento, e il minimo comparve.
 
 | Grandezza | Prima del 2017 | Dopo |
 |---|---|---|

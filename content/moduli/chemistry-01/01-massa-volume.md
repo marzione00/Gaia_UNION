@@ -72,7 +72,7 @@ Nel Sistema internazionale si misura in chilogrammi per metro cubo. In laborator
 
 $$1\un{g/cm^3} = \frac{10^{-3}\un{kg}}{10^{-6}\un{m^3}} = 1000\un{kg/m^3} .$$
 
-La relazione si usa in tre direzioni. Nota la densità, la massa di un volume dato è $m = \rho V$: un litro d'acqua a {{Tc|0}} gradi, con densità 0,9972 grammi per millilitro, ha una massa di {{mw|1}} grammi. Il volume di una massa data è $V = m/\rho$: 250 grammi di etanolo, con densità 0,789 grammi per millilitro, occupano {{vf|0}} millilitri, un terzo in più di quanto occuperebbero 250 grammi d'acqua. Infine dalla massa e dal volume misurati si ricava la densità e, confrontandola con le tabelle, si riconosce il materiale.
+La relazione si usa in tre direzioni. Nota la densità, la massa di un volume dato è $m = \rho V$: un litro d'acqua a {{Tc|0}} gradi, con densità 0,9972 grammi per millilitro, ha una massa di {{mw|1}} grammi. Il volume di una massa data è $V = m/\rho$: 250 grammi di etanolo, con densità 0,789 grammi per millilitro, occupano {{vf|0}} millilitri, un quarto in più di quanto occuperebbero 250 grammi d'acqua. Infine dalla massa e dal volume misurati si ricava la densità e, confrontandola con le tabelle, si riconosce il materiale.
 
 È quello che fa il magazziniere con i lingotti. Un lingotto lungo 20 centimetri, largo 6 e alto 1 ha un volume di 120 centimetri cubi; se è di alluminio, con densità 2,70 grammi per centimetro cubo, la sua massa deve essere di {{ms|0}} grammi. Un lingotto delle stesse dimensioni con una massa di 1360 grammi avrebbe una densità di circa 11,3 grammi per centimetro cubo, quella del piombo: due metalli grigi, simili all'aspetto, si distinguono subito con una bilancia e un righello.
 

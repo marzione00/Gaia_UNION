@@ -59,7 +59,7 @@ La tabella da sola non decide, perché tempo ed energia si pagano in monete dive
 
 Il tempo si traduce in volume d'impianto: le vasche di lisciviazione occupano spazio scavato, e una lisciviazione di 96 ore richiede quattro volte le vasche di una da 24, a parità di produzione. L'energia si traduce in ore di pannelli e in usura dei mulini.
 
-Con i prezzi interni della colonia, un'ora di vasca vale all'incirca quanto 1,5 kilowattora per tonnellata. Sommando le due voci con questo cambio, il costo complessivo risulta minimo intorno a un millimetro di diametro, ed è la finezza che la miniera usa.
+Con i prezzi interni della colonia, un'ora di vasca vale all'incirca quanto un kilowattora per tonnellata. Sommando le due voci con questo cambio, il costo complessivo risulta minimo intorno a un millimetro di diametro, ed è la finezza che la miniera usa.
 
 ## Quarta osservazione: che cosa cambierebbe le cose {#cambia}
 
@@ -101,5 +101,5 @@ Di sedici volte, perché l'area per unità di massa è inversamente proporzional
 ::: esercizio La velocità iniziale della vasca [medio]
 Dai dati della vasca, quale velocità iniziale di estrazione risulta, in punti percentuali all'ora? Quanto tempo servirebbe per arrivare al cento per cento se quel ritmo restasse costante?
 >>> soluzione
-Circa 3,6 punti all'ora; a ritmo costante servirebbero 28 ore, mentre la curva reale si appiattisce e al trentesimo ora è all'87 per cento.
+Circa 3,6 punti all'ora; a ritmo costante servirebbero 28 ore, mentre la curva reale si appiattisce e alla trentesima ora è all'87 per cento.
 :::

@@ -40,7 +40,7 @@ La procedura ha due punti delicati. Il primo è la temperatura. Le acque della z
 | Rubinetto dopo il calcare | viola bluastro | circa 7 | 7,4 |
 | Sapone | blu verde | circa 10 | 9,8 |
 
-L'estratto distingue con sicurezza le acque molto acide, quelle debolmente acide, quelle vicine alla neutralità e quelle basiche. La pozza fangosa e la sorgente del travertino, che hanno origini e storie chimiche diverse, si riconoscono al primo sguardo: la differenza di quasi sei unità corrisponde a un fattore di circa un milione nella concentrazione dello ione ossonio.
+L'estratto distingue con sicurezza le acque molto acide, quelle debolmente acide, quelle vicine alla neutralità e quelle basiche. La pozza fangosa e la sorgente del travertino, che hanno origini e storie chimiche diverse, si riconoscono al primo sguardo: la differenza di quasi sei unità corrisponde a un fattore dell'ordine del milione nella concentrazione dello ione ossonio.
 
 L'acqua distillata richiede una nota. Il suo pH a 25 gradi è un po' sotto 7, perché durante la preparazione ha sciolto un poco di anidride carbonica dall'aria del laboratorio. Nel laboratorio di {{colonia}}, dove l'aria interna viene filtrata, l'effetto è piccolo; all'aperto sarebbe molto più forte.
 
@@ -54,7 +54,7 @@ Il colore percepito dipende dal rapporto fra le due forme. Quando una forma è a
 
 ## Una scala tarata sul posto {#scala}
 
-La scala dei colori delle guide didattiche è stata costruita con estratti di cavoli terrestri, e le antocianine variano da una varietà all'altra. Hana preferisce costruire una scala propria. Prepara sette soluzioni di riferimento con sostanze della mensa e del magazzino, aceto diluito, succo di limone, acqua distillata, bicarbonato, sapone, soda per le pulizie, ne misura il pH con il pH-metro del laboratorio e versa in ciascuna la stessa quantità di estratto. Le provette, fotografate con la stessa luce, diventano la scala di confronto della colonia.
+La scala dei colori delle guide didattiche è stata costruita con estratti di cavoli terrestri, e le antocianine variano da una varietà all'altra. Hana preferisce costruire una scala propria. Prepara sei soluzioni di riferimento con sostanze della mensa e del magazzino, aceto diluito, succo di limone, acqua distillata, bicarbonato, sapone, soda per le pulizie, ne misura il pH con il pH-metro del laboratorio e versa in ciascuna la stessa quantità di estratto. Le provette, fotografate con la stessa luce, diventano la scala di confronto della colonia.
 
 La scala tarata sul posto ha due vantaggi. Elimina le differenze fra il cavolo delle serre e quello terrestre, e permette di aggiungere i valori intermedi che interessano davvero, per esempio fra 6 e 8, dove cadono la neutralità e le acque del rubinetto. Ha anche un costo: va rifatta quando si prepara un nuovo estratto, perché la concentrazione dei pigmenti cambia da una foglia all'altra e con il tempo di conservazione.
 

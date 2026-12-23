@@ -7,7 +7,7 @@ livello: approfondisci
 minuti: 45
 luogo: sito:sonda
 concetti: copiatura su stampo; precisione di copiatura; nucleotidi attivati; soglia d'errore
-fonti: Relazione del programma sull'RNA, quinta stagione; J. Attwater et al., Nature Communications 1, 76 (2010); Libro della galassia, capitolo «Il mondo a RNA», sezione Risultati del programma
+fonti: Relazione del programma sull'RNA, quinta stagione; J. Attwater et al., Nature Communications 1, 76 (2010); Libro della galassia, capitolo «Il mondo a RNA», sezione Ribozimi che copiano l'RNA
 c-gr: g/9.81
 c-co2p: 100*co2
 ---
@@ -30,7 +30,7 @@ Verificare se una fase liquida concentrata e stabile sostenga la copiatura su st
 | concentrazione dei soluti | 90-170 volte | variabile |
 | cicli nell'anno locale | 0 | 275 |
 
-L'atmosfera locale, con {{co2p|1}} per cento di anidride carbonica e una pressione di {{pBar|3}} bar, esclude acqua liquida in superficie, quindi tutte le fasi liquide del pianeta sono salamoie eutettiche.
+L'atmosfera locale, con {{co2p|1}} per cento di anidride carbonica e una pressione di {{pBar|3}} bar, fa evaporare in poche ore l'acqua pura esposta, quindi tutte le fasi liquide stabili delle piane sono salamoie.
 
 ## Risultati {#risultati}
 
@@ -62,7 +62,7 @@ La copiatura nelle vene è limitata dalla velocità invece che dalla degradazion
 | fratture superficiali | degradazione degli stampi | stampi residui al 4 % |
 | vene profonde | velocità di reazione | stampi residui al 31 %, monomeri al 44 % |
 
-Nelle vene restano sia stampi sia monomeri, quindi la reazione procederebbe ancora: si ferma perché la temperatura bassa la rallenta.
+Nelle vene restano sia stampi sia monomeri, quindi a fine anno la reazione è ancora in corso, e procede lentamente perché la temperatura è bassa.
 
 La velocità misurata vale 0,13 nucleotidi al giorno, contro i 2,4 di un termostato a quattro gradi, cioè diciotto volte meno.
 
@@ -82,7 +82,7 @@ Il risultato è il migliore ottenuto dal programma e resta lontano dai duecento 
 
 ## Raccomandazioni {#raccomandazioni}
 
-**Prima.** Concentrare la sesta stagione sulle vene fra meno sedici e meno dodici gradi, dove la velocità sarebbe tre volte maggiore con una perdita di stampi accettabile.
+**Prima.** Concentrare la sesta stagione sulle vene fra meno sedici e meno dodici gradi, dove la velocità sarebbe maggiore di circa una volta e mezza, con una perdita di stampi accettabile.
 
 **Seconda.** Introdurre nelle vene un catalizzatore minerale, perché il limite ora è cinetico e un catalizzatore agirebbe proprio su quello.
 
@@ -103,7 +103,7 @@ $36/274 = 0{,}13$ nucleotidi al giorno.
 ::: esercizio Il fattore limitante [medio]
 Come si stabilisce che nelle vene il limite è cinetico?
 >>> soluzione
-Dal fatto che a fine anno restano il trentuno per cento degli stampi e il quarantaquattro dei monomeri, quindi la reazione avrebbe ancora materiale e si ferma per lentezza.
+Dal fatto che a fine anno restano il trentuno per cento degli stampi e il quarantaquattro dei monomeri, quindi la reazione ha ancora materiale e avanza poco per lentezza.
 :::
 
 ::: esercizio La soglia raggiunta [avanzato]

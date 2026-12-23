@@ -1,6 +1,6 @@
 ---
 id: m05
-titolo: Quindici legami in una tabella
+titolo: Quattordici legami in una tabella
 sottotitolo: Lunghezze ed energie dei legami semplici, doppi e tripli fra carbonio, azoto e ossigeno, da leggere per trovare una regola empirica di Pauling e capire dove la coppia solitaria fa la differenza
 tipo: dati
 livello: applica
@@ -11,7 +11,7 @@ fonti: R. H. Petrucci, F. G. Herring, J. D. Madura, C. Bissonnette, General Chem
 ---
 ## La tabella {#tabella}
 
-All'osservatorio di {{pianeta}} Kaisa Lindholm usa gli spettri delle molecole per misurare lunghezze di legame con grande precisione. Per la classe di Bernardo Riva ha preparato una tabella più semplice, con valori medi presi dai manuali: quindici legami fra carbonio, azoto e ossigeno, di ordine uno, due e tre. Le lunghezze sono in picometri, le entalpie medie di legame in kilojoule per mole.
+All'osservatorio di {{pianeta}} Kaisa Lindholm usa gli spettri delle molecole per misurare lunghezze di legame con grande precisione. Per la classe di Bernardo Riva ha preparato una tabella più semplice, con valori medi presi dai manuali: quattordici legami fra carbonio, azoto e ossigeno, di ordine uno, due e tre. Le lunghezze sono in picometri, le entalpie medie di legame in kilojoule per mole.
 
 | Legame | Lunghezza | Entalpia | Legame | Lunghezza | Entalpia |
 |---|---|---|---|---|---|
@@ -27,7 +27,7 @@ Il compito è cercare le regolarità, misurare quanto valgono e trovare le eccez
 
 ## Più legami, più corti {#lunghezze}
 
-La prima regolarità è evidente: per ogni coppia di atomi la lunghezza diminuisce quando l'ordine cresce. Dal semplice al doppio il legame fra due carboni si accorcia di 20 picometri, dal doppio al triplo di altri 14. Le coppie carbonio-azoto, carbonio-ossigeno e azoto-azoto si comportano in modo simile, con accorciamenti di 15-20 picometri per il primo passo e di 10-15 per il secondo. Più coppie condivise concentrano più carica fra i nuclei e li tengono più vicini.
+La prima regolarità è evidente: per ogni coppia di atomi la lunghezza diminuisce quando l'ordine cresce. Dal semplice al doppio il legame fra due carboni si accorcia di 20 picometri, dal doppio al triplo di altri 14. Le coppie carbonio-azoto, carbonio-ossigeno e azoto-azoto si comportano in modo simile, con accorciamenti di 19-23 picometri per il primo passo e di 7-15 per il secondo. Più coppie condivise concentrano più carica fra i nuclei e li tengono più vicini.
 
 Nel 1947 Linus Pauling propose una relazione empirica fra lunghezza e ordine di legame:
 

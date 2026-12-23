@@ -45,7 +45,7 @@ Invece di fidarsi del valore del coefficiente, Teresa prepara una serie di soluz
 | 2,00 | 0,398 |
 | 3,00 | 0,596 |
 
-I punti stanno su una retta che passa per l'origine, con una pendenza di circa 0,199 unità di assorbanza per milligrammo per litro. È la retta di taratura. Dividendo la pendenza per la massa molare del ferro, si ritrova il coefficiente di assorbimento molare: $0{,}199 \times 55\,845 \approx 11\,100$ litri per mole e per centimetro.
+I punti stanno su una retta che passa per l'origine, con una pendenza di circa 0,199 unità di assorbanza per milligrammo per litro. È la retta di taratura. Moltiplicando la pendenza per la massa molare del ferro, in milligrammi per mole, si ritrova il coefficiente di assorbimento molare: $0{,}199 \times 55\,845 \approx 11\,100$ litri per mole e per centimetro.
 
 ## La misura del campione {#campione}
 

@@ -273,7 +273,8 @@ Si ha $T=2\pi m_p/(eB)\approx13{,}1$ s e $f\approx0{,}076$ Hz. Raddoppiando la v
 Una lamina di rame spessa $0{,}10$ mm è percorsa da una corrente di $5{,}0$ A in un campo di $1{,}0$ T perpendicolare alla lamina. Con $n=8{,}5\cdot10^{28}$ elettroni per metro cubo, calcolare la tensione di Hall.
 >>> soluzione
 Si ha
-$$\begin{aligned}V_H&=\frac{IB}{net}\\&=\frac{5\cdot1}{8{,}5\cdot10^{28}\cdot1{,}60\cdot10^{-19}\cdot10^{-4}}\ {\rm V}\\&\approx3{,}7\ \mu{\rm V}.\end{aligned}$$ Per questo i sensori di Hall si fanno con semiconduttori, dove $n$ è molto più piccolo.
+$$\begin{aligned}V_H&=\frac{IB}{net}\\&=\frac{5\cdot1}{8{,}5\cdot10^{28}\cdot1{,}60\cdot10^{-19}\cdot10^{-4}}\ {\rm V}\\&\approx3{,}7\ \mu{\rm V}.\end{aligned}$$
+Per questo i sensori di Hall si fanno con semiconduttori, dove $n$ è molto più piccolo.
 :::
 
 ::: esercizio Gli isotopi del neon [medio]

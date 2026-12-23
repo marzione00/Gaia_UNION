@@ -84,7 +84,7 @@ dove $m$ è la massa depositata, $Q$ la carica in coulomb, $I$ la corrente in am
 
 L'impianto elettrolitico di {{colonia}} raffina rame, e il conto che segue è quello che la procedura prescrive per ogni cella.
 
-Una cella lavora a 220 ampere per ventidue ore al giorno. La carica giornaliera vale $220 \times 22 \times 3600 = 1{,}742\times10^{7}$ coulomb.
+Una cella lavora a 220 ampere per ventidue ore di ogni giorno terrestre. La carica giornaliera vale $220 \times 22 \times 3600 = 1{,}742\times10^{7}$ coulomb.
 
 Il rame si deposita come $\mathrm{Cu^{2+}} + 2\,\mathrm{e^-} \rightarrow \mathrm{Cu}$, quindi $n = 2$, e la massa molare vale 63,55 grammi su mole.
 
@@ -102,7 +102,7 @@ La tensione di cella dell'impianto vale 0,28 volt, contro i 0,00 che la termodin
 
 La differenza va interamente in perdite: resistenza dell'elettrolita, resistenza dei contatti, sovratensioni agli elettrodi. Il modulo sui limiti tratta l'ultimo termine.
 
-L'energia per cella vale $0{,}28 \times 220 \times 22 = 1\,355$ wattora al giorno, cioè 251 wattora per chilogrammo di rame effettivamente raffinato. Il valore si confronta con i 1 500 wattora per chilogrammo dell'estrazione elettrolitica dal minerale, dove la tensione di cella vale 2,0 volt perché la reazione complessiva è una vera riduzione.
+L'energia per cella vale $0{,}28 \times 220 \times 22 = 1\,355$ wattora al giorno, cioè 251 wattora per chilogrammo di rame effettivamente raffinato. Il valore si confronta con i 1 500 wattora per chilogrammo dell'estrazione elettrolitica dal minerale, dove la tensione di cella vale 1,7 volt perché la reazione complessiva è una vera riduzione.
 
 Beatrix Keller fa notare che il fattore sei fra raffinazione ed estrazione è la ragione per cui la colonia ricicla tutto il rame che può: riciclare costa un sesto di estrarre.
 
@@ -110,7 +110,7 @@ Beatrix Keller fa notare che il fattore sei fra raffinazione ed estrazione è la
 
 Le leggi di Faraday si applicano anche alla corrosione, perché una corrosione è una cella galvanica cortocircuitata, e il conto è quello che Ivan Horvat esegue su ogni misura.
 
-Una corrente di corrosione di $i$ ampere per metro quadrato corrode, in un anno, una massa per unità di superficie pari a
+Una corrente di corrosione di $i$ ampere per metro quadrato corrode, in un anno terrestre, una massa per unità di superficie pari a
 
 $$\frac{m}{S} = \frac{i \times 3{,}156\times10^{7} \times M}{nF} ,$$
 
@@ -147,7 +147,7 @@ Le reazioni parassite sono di tre tipi, e il quaderno le elenca con i loro rimed
 
 **Le perdite di corrente verso terra**, che su un impianto con celle in serie e strutture metalliche possono essere rilevanti. Si combattono con l'isolamento e si misurano con il bilancio di corrente fra ingresso e uscita.
 
-Per l'impianto del rame, la resa di corrente vale il 94 per cento, e la scomposizione misurata attribuisce il 4 per cento al ciclo del ferro, l'1,5 allo sviluppo di idrogeno e lo 0,5 alle perdite.
+Per l'impianto del rame, la resa di corrente vale il 94 per cento, e la scomposizione misurata attribuisce il 4 per cento al ciclo del ferro, l'1,5 al rame ridisciolto dall'ossigeno presente nel bagno e lo 0,5 alle perdite.
 
 ## Il bilancio dell'impianto {#bilancio}
 
@@ -171,7 +171,7 @@ Beatrix Keller fa notare che il conto per chilogrammo rende il confronto: 0,25 c
 
 La tensione di cella si scompone in quattro termini, e conoscerne l'ordine di grandezza è quello che permette di leggere la tabella.
 
-**Il termine termodinamico**, pari alla differenza fra i potenziali delle due semireazioni. Vale zero per la raffinazione e fra 1,5 e 2,0 volt per le estrazioni.
+**Il termine termodinamico**, pari alla differenza fra i potenziali delle due semireazioni. Vale zero per la raffinazione e fra 0,9 e 2,0 volt per le estrazioni.
 
 **Le sovratensioni ai due elettrodi**, fra 0,2 e 0,8 volt ciascuna secondo la reazione e il materiale. Lo sviluppo di ossigeno all'anodo è il termine maggiore.
 
@@ -188,7 +188,7 @@ Il quaderno riporta la regola che la colonia applica: prima di proporre una modi
 ::: esercizio Dalla tensione alla costante [medio]
 Una cella con due elettroni scambiati ha $E^\circ = 0{,}46$ volt. Quanto vale la costante di equilibrio a 298 kelvin?
 >>> soluzione
-$\log K = nE^\circ/0{,}0592 = 2 \times 0{,}46/0{,}0592 = 15{,}5$, quindi $K = 3\times10^{15}$.
+$\log K = nE^\circ/0{,}0592 = 2 \times 0{,}46/0{,}0592 = 15{,}54$, quindi $K = 3{,}5\times10^{15}$.
 :::
 
 ::: esercizio Il potenziale fuori standard [medio]
@@ -198,7 +198,7 @@ $Q = [\mathrm{Zn^{2+}}]/[\mathrm{Cu^{2+}}] = 0{,}80/0{,}050 = 16$, quindi $E = 1
 :::
 
 ::: esercizio La massa depositata [medio]
-Quanta argento si deposita in due ore a 3,0 ampere, con massa molare 107,87?
+Quanto argento si deposita in due ore a 3,0 ampere, con massa molare 107,87?
 >>> soluzione
 $Q = 3{,}0 \times 7200 = 21\,600$ coulomb. Con $n = 1$: $m = 21\,600 \times 107{,}87/96\,485 = 24{,}1$ grammi.
 :::

@@ -15,7 +15,7 @@ c-rr: 10^4
 ---
 ## Una crosta gialla nella grotta {#grotta}
 
-In una grotta poco profonda, a nord della colonia, l'acqua che gocciola dal soffitto ha un pH vicino a 2 e un forte odore di zolfo. Le pareti sono coperte da una crosta gialla e viscida. I biologi della colonia l'hanno campionata e hanno trovato che è viva: è un tappeto di microrganismi che ricavano energia ossidando lo zolfo e che crescono a temperature vicine agli 80 gradi. Hana Rautio vede nella grotta un luogo in cui la chimica degli acidi incontra tre altre discipline.
+In una grotta poco profonda, a nord della colonia, l'acqua che gocciola dal soffitto ha un pH vicino a 2 e un forte odore di zolfo. Le pareti sono coperte da una crosta gialla e viscida. I biologi della colonia l'hanno campionata e hanno trovato che è viva: è un tappeto di microrganismi che ricavano energia ossidando lo zolfo e che crescono a temperature vicine agli 80 gradi. Hana Rautio vede nella grotta un luogo in cui la chimica degli acidi incontra diverse altre discipline.
 
 ## Microbiologia: i primi acidofili caldi {#microbiologia}
 

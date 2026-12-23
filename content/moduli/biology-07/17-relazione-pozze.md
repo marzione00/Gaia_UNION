@@ -50,7 +50,7 @@ La relazione presenta questo come il risultato centrale: un ambiente concentrant
 
 La relazione discute tre possibilità, con una stima per ciascuna.
 
-**Prima via: una produzione maggiore.** Portare l'acido cianidrico a dieci millimoli per litro richiederebbe una produzione venticinque volte maggiore, oltre ogni stima ragionevole per i fulmini di questo pianeta.
+**Prima via: una produzione maggiore.** Portare l'acido cianidrico a dieci millimoli per litro richiederebbe una produzione venticinque volte maggiore, oltre ogni stima ragionevole per i fulmini e la radiazione di questo pianeta.
 
 **Seconda via: un volume minore.** Pozze più piccole, come le fessure fra i blocchi di ghiaccio, hanno rapporti fra superficie e volume maggiori e si asciugano di più. Le misure in tre fessure danno concentrazioni fino a 3,4 millimoli per litro di acido cianidrico, cioè un fattore otto sopra le pozze.
 
@@ -115,13 +115,13 @@ La relazione chiude la parte quantitativa con il bilancio del carbonio organico 
 
 | Voce | Carbonio (mol) | Frazione |
 |---|---|---|
-| in ingresso dall'immissario | 284 | 100 % |
-| prodotto in loco dalle scariche | 11 | 3,9 % |
-| prodotto in loco dalla fotochimica | 4 | 1,4 % |
-| uscito con l'emissario | 96 | 34 % |
-| decomposto in anidride carbonica | 118 | 40 % |
-| accumulato come materiale insolubile | 76 | 26 % |
-| residuo solubile a fine stagione | 9 | 3,1 % |
+| in ingresso dall'immissario | 284 | 95,0 % |
+| prodotto in loco dalla fotochimica | 11 | 3,7 % |
+| prodotto in loco dalle scariche | 4 | 1,3 % |
+| uscito con l'emissario | 96 | 32,1 % |
+| decomposto in anidride carbonica | 118 | 39,5 % |
+| accumulato come materiale insolubile | 76 | 25,4 % |
+| residuo solubile a fine stagione | 9 | 3,0 % |
 
 Le prime tre voci sono gli ingressi, per un totale di 299 moli; le ultime quattro sono le uscite, per un totale di 299.
 
@@ -129,9 +129,9 @@ La chiusura del bilancio entro l'uno per cento è il controllo che rende credibi
 
 Due righe meritano commento.
 
-La prima è quella del materiale insolubile, ventisei per cento del carbonio in ingresso, che conferma su scala di una pozza reale quanto gli esperimenti di laboratorio mostrano in provetta.
+La prima è quella del materiale insolubile, un quarto del carbonio entrato, che conferma su scala di una pozza reale quanto gli esperimenti di laboratorio mostrano in provetta.
 
-La seconda è il residuo solubile, appena il tre per cento: di tutto il carbonio che entra in una pozza nel corso di un anno locale, meno di un trentesimo resta disponibile per la chimica successiva.
+La seconda è il residuo solubile, appena il tre per cento: di tutto il carbonio che entra in una pozza nel corso di un ciclo, meno di un trentesimo resta disponibile per la chimica successiva.
 
 La relazione osserva che questo numero è il vero vincolo del sistema, più stringente di qualunque resa di sintesi, e raccomanda che le stagioni successive lo misurino in tutte e quattordici le pozze invece che in una sola.
 

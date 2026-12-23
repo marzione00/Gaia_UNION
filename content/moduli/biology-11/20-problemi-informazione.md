@@ -159,7 +159,7 @@ Gli errori attesi per copiatura valgono $3{,}0\times10^{9} \times 10^{-9} = 3$, 
 :::
 
 ::: esercizio Dal ghiaccio alla massa [avanzato]
-Un bacino glaciale di 8,0×10³ km² e 150 m di spessore contiene 0,21 ng di DNA per grammo. Quale massa di DNA, e quante volte la massa di DNA dei 300 abitanti della colonia, pari a 0,21 kg complessivi?
+Un bacino glaciale di 8,0×10³ km² e 150 m di spessore contiene 0,21 ng di DNA per grammo. Quale massa di DNA, e quante volte la massa di DNA dispersa dalla colonia in cinque anni, stimata in 0,42 kg?
 >>> soluzione
-Il volume vale $8{,}0\times10^{3}\ \text{km}^2 \times 0{,}150\ \text{km} = 1{,}2\times10^{3}\ \text{km}^3 = 1{,}2\times10^{12}\ \text{m}^3$. Con una densità del ghiaccio di 917 kg/m³ la massa è $1{,}1\times10^{15}$ kg, cioè $1{,}1\times10^{18}$ g. Il DNA contenuto vale $1{,}1\times10^{18} \times 2{,}1\times10^{-10}\ \text{g} = 2{,}3\times10^{8}$ g, cioè $2{,}3\times10^{5}$ kg.
+Il volume vale $8{,}0\times10^{3}\ \text{km}^2 \times 0{,}150\ \text{km} = 1{,}2\times10^{3}\ \text{km}^3 = 1{,}2\times10^{12}\ \text{m}^3$. Con una densità del ghiaccio di 917 kg/m³ la massa è $1{,}1\times10^{15}$ kg, cioè $1{,}1\times10^{18}$ g. Il DNA contenuto vale $1{,}1\times10^{18} \times 2{,}1\times10^{-10}\ \text{g} = 2{,}3\times10^{8}$ g, cioè $2{,}3\times10^{5}$ kg, circa mezzo milione di volte il DNA disperso dalla colonia.
 :::

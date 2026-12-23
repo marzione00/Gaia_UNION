@@ -18,7 +18,7 @@ Il fatto notevole era questo: il cianato di ammonio si preparava da sostanze min
 
 La storia, come la si racconta nei manuali, attribuisce a quell'esperimento la fine della teoria della forza vitale. La realtà è più lenta: Wöhler stesso non ne trasse quella conclusione nella memoria, i suoi contemporanei obiettarono che il cianato di ammonio derivava comunque da materiale animale, e la teoria sopravvisse per decenni.
 
-Quello che l'esperimento stabilì con certezza è un'altra cosa, altrettanto importante: due sostanze diverse, il cianato di ammonio e l'urea, hanno la stessa formula bruta. È il primo caso documentato di isomeria, e la parola fu coniata da Berzelius due anni dopo proprio per descriverlo.
+Quello che l'esperimento stabilì con certezza è un'altra cosa, altrettanto importante: due sostanze diverse, il cianato di ammonio e l'urea, hanno la stessa formula bruta. È uno dei primi casi documentati di isomeria, dopo quello del cianato e del fulminato d'argento, e Berzelius coniò la parola due anni dopo per descrivere casi come questi.
 
 ## Il problema del benzene {#benzene}
 
@@ -28,17 +28,17 @@ Il problema era il rapporto fra carbonio e idrogeno. Un composto con sei carboni
 
 August Kekulé propose nel 1865 la struttura ad anello esagonale con tre doppi legami alternati, e nel 1872 aggiunse l'idea che i doppi legami oscillassero fra due disposizioni, il che spiegava perché tutti i legami fossero equivalenti.
 
-La soluzione era giusta nella sostanza e sbagliata nel meccanismo: non ci sono due strutture che si alternano, c'è una sola struttura con elettroni delocalizzati. La distinzione richiese la meccanica quantistica e arrivò negli anni venti del Novecento.
+La soluzione era giusta nella sostanza e sbagliata nel meccanismo: esiste una sola struttura con elettroni delocalizzati, senza alcuna alternanza fra due. La distinzione richiese la meccanica quantistica e arrivò attorno al 1930.
 
 Il racconto del sogno, in cui Kekulé avrebbe visto un serpente che si morde la coda, compare in un discorso del 1890, venticinque anni dopo la scoperta, e gli storici lo considerano una ricostruzione a posteriori.
 
 ## Il carbonio tetraedrico {#tetraedrico}
 
-Il passo che rese tridimensionale la chimica organica fu compiuto nel 1874, indipendentemente, da due ventiduenni.
+Il passo che rese tridimensionale la chimica organica fu compiuto nel 1874, indipendentemente, da due giovani chimici, di ventidue e ventisette anni.
 
 Jacobus Henricus van 't Hoff, a Utrecht, e Joseph Achille Le Bel, a Parigi, proposero entrambi che i quattro legami del carbonio puntassero verso i vertici di un tetraedro.
 
-L'ipotesi risolveva due problemi insieme. Il primo era il numero degli isomeri: per il diclorometano, una disposizione planare quadrata prevedrebbe due isomeri, con i cloruri adiacenti o opposti, e si osserva un composto solo. Il tetraedro ne prevede uno, in accordo con l'osservazione.
+L'ipotesi risolveva due problemi insieme. Il primo era il numero degli isomeri: per il diclorometano, una disposizione planare quadrata prevedrebbe due isomeri, con gli atomi di cloro adiacenti o opposti, e si osserva un composto solo. Il tetraedro ne prevede uno, in accordo con l'osservazione.
 
 Il secondo era l'attività ottica. Pasteur aveva mostrato nel 1848 che alcune sostanze esistono in due forme speculari che ruotano la luce polarizzata in versi opposti, e nessuno sapeva perché. Il tetraedro lo spiega: un carbonio con quattro gruppi diversi ha due disposizioni speculari e non sovrapponibili.
 
@@ -52,11 +52,11 @@ Di Wöhler resta l'isomeria, che è il concetto su cui il capitolo si regge, e r
 
 Di Kekulé resta l'anello, che è la struttura più ricorrente della chimica organica, e resta l'idea che una struttura possa spiegare una reattività anomala.
 
-Di van 't Hoff e Le Bel resta la terza dimensione, che è ciò che distingue una formula di struttura da un disegno: la chiralità, l'isomeria geometrica e le conformazioni esistono tutte perché il carbonio è tetraedrico.
+Di van 't Hoff e Le Bel resta la terza dimensione, che è ciò che distingue una formula di struttura da un disegno: la chiralità, l'isomeria geometrica e le conformazioni esistono tutte perché i legami del carbonio puntano nello spazio.
 
 ## Il cippo {#cippo}
 
-Sul sentiero che porta ai campi di cristalli, a un chilometro dalla colonia, c'è un cippo con quattro nomi: Wöhler, Kekulé, van 't Hoff, Le Bel.
+Sul sentiero che porta ai campi di cristalli, a un chilometro dalla colonia, c'è un cippo con una targa e quattro nomi: Wöhler, Kekulé, van 't Hoff, Le Bel.
 
 Emil vi porta la classe alla fine del capitolo e chiede quale nome manchi. Le risposte più frequenti sono Pasteur e Berzelius, e la discussione riguarda che cosa conti di più: l'osservazione che apre un problema, oppure la teoria che lo chiude.
 
@@ -70,9 +70,9 @@ La chimica organica si presenta come un insieme di regole: come si nomina, come 
 
 La nomenclatura sistematica sembra pedante finché non si sa che prima c'erano i nomi d'uso e che due fornitori potevano consegnare la stessa sostanza con nomi diversi.
 
-Il carbonio tetraedrico sembra un fatto da imparare finché non si sa che per cinquant'anni nessuno sapeva perché il diclorometano esistesse in una forma sola.
+Il carbonio tetraedrico sembra un fatto da imparare finché non si sa che per più di trent'anni nessuno sapeva perché il diclorometano esistesse in una forma sola.
 
-La delocalizzazione del benzene sembra una complicazione finché non si sa che per vent'anni nessuna struttura spiegava la sua stabilità.
+La delocalizzazione del benzene sembra una complicazione finché non si sa che per quarant'anni nessuna struttura spiegava la sua stabilità.
 
 Il taccuino degli scheletri riporta la formulazione che Signe Dahlberg usa con i tecnici nuovi: ogni regola di questo campo è la risposta a una domanda, e chi conosce la domanda ricorda la regola senza doverla imparare a memoria.
 
@@ -84,20 +84,20 @@ La discussione sulla targa, ogni anno, produce la stessa lista di candidati, e v
 
 **Jöns Jacob Berzelius**, che coniò la parola isomeria e stabilì molte delle convenzioni di scrittura delle formule.
 
-**Archibald Scott Couper**, che nel 1858 propose la tetravalenza del carbonio insieme a Kekulé, e la cui memoria fu pubblicata in ritardo per un disguido del suo supervisore.
+**Archibald Scott Couper**, che nel 1858 propose la tetravalenza del carbonio indipendentemente da Kekulé, e la cui memoria fu pubblicata in ritardo per un disguido del suo supervisore.
 
 **Emil Fischer**, che stabilì la configurazione degli zuccheri e inventò le proiezioni che portano il suo nome.
 
 **Linus Pauling**, che diede la spiegazione quantistica della delocalizzazione e dell'ibridazione.
 
-Emil accetta tutte e cinque e fa notare che una targa con nove nomi non è una targa. La conclusione che la classe formula di solito è che le targhe servono a ricordare, e che ricordare richiede di scegliere.
+Emil accetta tutte e cinque e fa notare che una targa con nove nomi smette di essere una targa. La conclusione che la classe formula di solito è che le targhe servono a ricordare, e che ricordare richiede di scegliere.
 
 ## Domande {#esercizi}
 
 ::: esercizio Che cosa l'urea stabilì [base]
 Che cosa dimostrò con certezza l'esperimento di Wöhler, al di là della forza vitale?
 >>> soluzione
-Che due sostanze diverse possono avere la stessa formula bruta: il cianato di ammonio e l'urea. È il primo caso documentato di isomeria, e la parola fu coniata due anni dopo per descriverlo.
+Che due sostanze diverse possono avere la stessa formula bruta: il cianato di ammonio e l'urea. È uno dei primi casi documentati di isomeria, e la parola fu coniata due anni dopo per descrivere casi come questo.
 :::
 
 ::: esercizio La struttura di Kekulé [medio]

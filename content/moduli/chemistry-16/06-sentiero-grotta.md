@@ -55,7 +55,7 @@ Gli studenti chiedono a che quota stia l'ingresso basso. Tiago risponde che dipe
 
 La chimica si trova nella stessa situazione con l'entalpia. Il valore assoluto dell'entalpia di una sostanza resta ignoto, e per fortuna è inutile, perché tutto ciò che si misura sono differenze. Nessuna misura chimica ha mai avuto bisogno di quel numero, e nessuno strumento saprebbe darlo. Le tabelle fissano uno zero convenzionale negli elementi nei loro stati più stabili, e da quello zero si contano le entalpie di formazione, che possono risultare negative o positive a seconda che il composto stia più in basso o più in alto degli elementi da cui si forma.
 
-Gli studenti notano la conseguenza: cambiare lo zero sposterebbe tutte le entalpie di formazione della stessa quantità, lasciando intatte tutte le entalpie di reazione, che sono differenze. È lo stesso motivo per cui un escursionista che sbagli la taratura dell'altimetro continua a misurare bene i dislivelli.
+Gli studenti notano la conseguenza: cambiare lo zero sposterebbe insieme le entalpie di tutti gli elementi e di tutti i composti, lasciando intatte tutte le entalpie di reazione, che sono differenze. È lo stesso motivo per cui un escursionista che sbagli la taratura dell'altimetro continua a misurare bene i dislivelli.
 
 ## Domande {#esercizi}
 
@@ -72,7 +72,7 @@ $\Delta U = -120 + 5 = -115$ kilojoule. In un recipiente rigido il lavoro è nul
 :::
 
 ::: esercizio Il cammino immaginario [base]
-Per andare dalla piana all'ingresso alto si può passare per la sala bassa, dodici metri sotto la piana. Quali dislivelli si sommano, e perché il risultato coincide con la salita diretta di quaranta metri?
+Per andare dalla piana all'ingresso alto si può passare anche per una seconda sala, dodici metri sotto la piana. Quali dislivelli si sommano, e perché il risultato coincide con la salita diretta di quaranta metri?
 >>> soluzione
-Si sommano $-12$ metri e $+52$ metri, e il totale fa $+40$. Il risultato coincide perché la quota è una funzione di stato: la quota della sala bassa compare due volte con segni opposti e si cancella, come l'entalpia di un intermedio nella legge di Hess.
+Si sommano $-12$ metri e $+52$ metri, e il totale fa $+40$. Il risultato coincide perché la quota è una funzione di stato: la quota della sala compare due volte con segni opposti e si cancella, come l'entalpia di un intermedio nella legge di Hess.
 :::

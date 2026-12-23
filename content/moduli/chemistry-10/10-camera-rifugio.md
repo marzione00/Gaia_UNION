@@ -46,7 +46,7 @@ Un conto che il primo progetto aveva trascurato riguarda il calore. Una persona 
 
 ## Le pressioni della camera {#pressioni}
 
-La camera deve resistere alla differenza fra la pressione esterna e quella interna, circa quindici bar: sulla porta, larga ottanta centimetri e alta un metro e novanta, una spinta di oltre due milioni di newton. Le pareti sono d'acciaio, la porta si apre verso l'interno, così che la pressione esterna la tenga premuta contro la guarnizione. Una piccola camera stagna fra la porta e la galleria permette ai minatori di entrare senza far entrare l'aria del pianeta.
+La camera deve resistere alla differenza fra la pressione esterna e quella interna, circa quindici bar: sulla porta, larga ottanta centimetri e alta un metro e novanta, una spinta di oltre due milioni di newton. Le pareti sono d'acciaio, la porta si apre verso l'esterno, così che la pressione esterna la tenga premuta contro la guarnizione. Una piccola camera stagna fra la porta e la galleria permette ai minatori di entrare senza far entrare l'aria del pianeta.
 
 ## La decisione {#decisione}
 

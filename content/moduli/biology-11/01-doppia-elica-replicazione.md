@@ -68,7 +68,7 @@ L'esperimento di Matthew Meselson e Franklin Stahl, del 1958, marcò il DNA con 
 | 1 | una sola banda, intermedia |
 | 2 | due bande, intermedia e leggera |
 
-La prima riga esclude il modello conservativo, che prevedeva due bande già alla prima generazione, e la seconda esclude il dispersivo, che prevedeva bande sempre più leggere senza mai separarsi.
+La seconda riga esclude il modello conservativo, che prevedeva due bande già alla prima generazione, e la terza esclude il dispersivo, che prevedeva bande sempre più leggere senza mai separarsi.
 
 Il modello semiconservativo resta l'unico compatibile, e la sua conferma è il motivo per cui ogni discorso sull'ereditarietà molecolare parte da qui.
 
@@ -83,7 +83,7 @@ La copiatura comincia in punti definiti e procede in due direzioni, aprendo una 
 | primasi | sintetizza un innesco di RNA |
 | DNA polimerasi | allunga la catena in direzione cinque-tre primo |
 | ligasi | unisce i frammenti |
-| topoisomerasi | scioglie la torsione a monte |
+| topoisomerasi | scioglie la torsione davanti alla forcella |
 
 L'antiparallelismo impone che una delle due catene venga copiata in modo continuo e l'altra a tratti, con frammenti di mille o duemila nucleotidi nei batteri e di un centinaio negli eucarioti.
 
@@ -145,7 +145,7 @@ Il rapporto fra la lunghezza del DNA e la dimensione della cellula che lo contie
 | virus lambda | 4,9×10⁴ | 16 µm | capside di 0,06 µm |
 | Escherichia coli | 4,6×10⁶ | 1,6 mm | cellula di 2 µm |
 | lievito | 1,2×10⁷ | 4,1 mm | nucleo di 2 µm |
-| essere umano | 6,4×10⁹ | 2,1 m | nucleo di 6 µm |
+| essere umano | 6,2×10⁹ | 2,1 m | nucleo di 6 µm |
 
 La terza colonna si ottiene moltiplicando il numero di coppie per 0,34 nanometri, e il confronto con la quarta dà fattori di compattazione fra duecento e trecentomila.
 
@@ -187,7 +187,7 @@ Per il laboratorio di questa colonia il danno rilevante è un altro: i dimeri di
 | una giornata sul ghiaccio esposto | 41 |
 | una stagione sul ghiaccio esposto | 2 300 |
 
-La seconda riga risente dell'albedo elevato, perché il ghiaccio rimanda verso l'alto gran parte della radiazione che riceve, e un campione in superficie ne riceve quindi una dose quasi doppia rispetto a una superficie scura.
+La seconda riga risente dell'albedo elevato, perché il ghiaccio rimanda verso l'alto gran parte della radiazione che riceve, e un campione in superficie riceve quindi una dose maggiore di circa il sessanta per cento rispetto a una superficie scura.
 
 La conseguenza operativa è una regola di campionamento che il laboratorio applica senza eccezioni: ogni carota viene scartata nei primi dieci centimetri, sezionata in ambiente freddo e conservata sotto meno quaranta gradi fino all'analisi.
 

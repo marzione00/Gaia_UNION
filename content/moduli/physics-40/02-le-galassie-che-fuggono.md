@@ -13,7 +13,7 @@ c-hl: 70e3/3.0857e22*a*1.496e11
 ---
 ## Sotto la cupola crollata {#vaar}
 
-L'osservatorio di Vaar fu il primo della prima spedizione. Da qui si misurarono l'anno del pianeta, {{yd|0}} giorni terrestri, e la distanza dalla stella, 1,47 unità astronomiche; poi {{colonia}} costruì il proprio osservatorio, la cupola crollò e il telescopio fu portato in città. Teodolinda Sanseverino, la cosmologa della colonia, vi sale una sera limpida con Mirko Bellotti e Kesaru. Fra le travi della cupola si vede il cielo intero, e Teodolinda indica una macchiolina diffusa, appena visibile a occhio nudo: una galassia, un sistema di centinaia di miliardi di stelle. La sua luce, dice, è partita milioni di anni fa, e la galassia si sta allontanando. Mirko chiede come si possa sapere che una macchiolina si allontana.
+L'osservatorio di Vaar fu il primo della prima spedizione. Da qui si misurarono l'anno del pianeta, {{yd|0}} giorni terrestri, e la distanza dalla stella, 1,47 unità astronomiche; poi {{colonia}} costruì il proprio osservatorio, la cupola crollò e il telescopio fu portato in città. Teodolinda Sanseverino, la cosmologa della colonia, vi sale una sera limpida con Mirko Bellotti e Kesaru. Fra le travi della cupola si vede il cielo intero, e Teodolinda indica una macchiolina diffusa, appena visibile a occhio nudo: una galassia, un sistema di centinaia di miliardi di stelle. La sua luce, dice, è partita milioni di anni fa, e quasi tutte le altre galassie, molto più lontane, si stanno allontanando. Mirko chiede come si possa sapere che una macchiolina di luce si allontana.
 
 ## Le nebulose che fuggono {#slipher}
 

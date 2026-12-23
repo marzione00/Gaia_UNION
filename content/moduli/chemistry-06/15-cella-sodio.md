@@ -31,7 +31,7 @@ L'analisi del primo sodio raccolto, eseguita da Zainab con lo spettrometro a fia
 
 ## Settimo giorno: il bilancio {#giorno-7}
 
-Il registro chiude la settimana con un conto. Una corrente di duemila ampere per un'ora trasporta $7{,}2\cdot10^{6}$ coulomb, cioè circa 74,6 moli di elettroni, che possono ridurre altrettante moli di ioni sodio: 1,72 chilogrammi di sodio all'ora, se ogni elettrone andasse a buon fine. La cella ne produce circa 1,5: il rendimento di corrente è dell'ottantotto per cento, perché una parte del sodio si ridiscioglie nel bagno e una parte della corrente si disperde. Nella stessa ora si formano circa 2,6 chilogrammi di cloro. L'energia elettrica spesa è di circa nove kilowattora per chilogrammo di sodio, un valore vicino a quello delle celle terrestri.
+Il registro chiude la settimana con un conto. Una corrente di duemila ampere per un'ora trasporta $7{,}2\cdot10^{6}$ coulomb, cioè circa 74,6 moli di elettroni, che possono ridurre altrettante moli di ioni sodio: 1,72 chilogrammi di sodio all'ora, se ogni elettrone andasse a buon fine. La cella ne produce circa 1,5: il rendimento di corrente è dell'ottantasette per cento, perché una parte del sodio si ridiscioglie nel bagno e una parte della corrente si disperde. Nella stessa ora si formano circa 2,3 chilogrammi di cloro. L'energia elettrica spesa è di circa nove kilowattora per chilogrammo di sodio, un valore vicino a quello delle celle terrestri.
 
 ## Ottavo giorno: il primo chilogrammo {#giorno-8}
 

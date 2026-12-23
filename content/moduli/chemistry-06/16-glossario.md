@@ -29,7 +29,7 @@ Le voci sono raccolte in quattro gruppi: gli ioni e i loro nomi, le forze fra io
 
 **Specie isoelettroniche.** Atomi o ioni con lo stesso numero di elettroni, come $\mathrm{Na^+}$, $\mathrm{Mg^{2+}}$ e $\mathrm{F^-}$.
 
-**Unità formula.** Il gruppo di ioni indicato dalla formula di un composto ionico, per esempio un ione sodio e uno ione cloruro per $\mathrm{NaCl}$. *Equivoco:* chiamarla molecola; nel cristallo non esistono coppie isolate.
+**Unità formula.** Il gruppo di ioni indicato dalla formula di un composto ionico, per esempio uno ione sodio e uno ione cloruro per $\mathrm{NaCl}$. *Equivoco:* chiamarla molecola; nel cristallo non esistono coppie isolate.
 
 **Notazione di Stock.** Indicazione della carica di un catione con un numero romano fra parentesi, come in cloruro di ferro(III).
 

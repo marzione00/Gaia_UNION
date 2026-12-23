@@ -63,7 +63,7 @@ Elevare al quadrato conserva l'ordine fra numeri positivi o nulli, e soltanto fr
 
 Galeazzo risolve $\sqrt{x+2}<x$. Il dominio della radice è $x\ge-2$. Poiché la radice è positiva o nulla, perché la disuguaglianza stretta valga serve anche $x>0$. Con entrambi i membri positivi o nulli il quadrato conserva l'ordine, e si procede per equivalenze: $x+2<x^2$, cioè $x^2-x-2>0$, cioè $(x-2)(x+1)>0$, vera per $x<-1$ oppure $x>2$. Intersecando con $x>0$ resta $(2;+\infty)$. In 2 i due membri valgono entrambi 2, quindi il punto è escluso.
 
-Il verso opposto richiede di separare i casi. Nella disequazione $\sqrt{x+2}\ge x$, tutti i valori del dominio con $x\le0$ la soddisfano già, perché una radice è positiva o nulla e il secondo membro no. Per $x>0$ si può elevare al quadrato: $x+2\ge x^2$, cioè $(x-2)(x+1)\le0$, vera fra $-1$ e 2, e quindi, con $x>0$, per $0<x\le2$. Unendo i due gruppi si ottiene $[-2;2]$. La scelta dei casi dipende dal verso della disuguaglianza, anche quando le espressioni sono le stesse.
+Il verso opposto richiede di separare i casi. Nella disequazione $\sqrt{x+2}\ge x$, tutti i valori del dominio con $x\le0$ la soddisfano già, perché una radice è positiva o nulla e il secondo membro è negativo o nullo. Per $x>0$ si può elevare al quadrato: $x+2\ge x^2$, cioè $(x-2)(x+1)\le0$, vera fra $-1$ e 2, e quindi, con $x>0$, per $0<x\le2$. Unendo i due gruppi si ottiene $[-2;2]$. La scelta dei casi dipende dal verso della disuguaglianza, anche quando le espressioni sono le stesse.
 
 ## Più condizioni insieme {#sistemi}
 

@@ -7,7 +7,7 @@ livello: base
 minuti: 40
 luogo: raro:arco
 concetti: molecola anfifilica; doppio strato; effetto idrofobico; vescicola; micella
-fonti: J. N. Israelachvili, Intermolecular and Surface Forces, 3ª edizione, Academic Press, 2011, capitoli 19 e 20, capitolo 19; S. E. Maurer, D. W. Deamer, Self-Assembly of Amphiphilic Molecules, Life 1 (2011) 34-48; N. A. Campbell, J. B. Reece, Biology, 12ª edizione, Pearson, 2021, capitoli 5 e 7, capitolo 5; Libro della galassia, capitolo «Membrane e protocellule», sezione «Molecole anfifiliche»
+fonti: J. N. Israelachvili, Intermolecular and Surface Forces, 3ª edizione, Academic Press, 2011, capitoli 19 e 20; I. A. Chen, P. Walde, From Self-Assembled Vesicles to Protocells, Cold Spring Harbor Perspectives in Biology 2 (2010) a002170; N. A. Campbell, J. B. Reece, Biology, 12ª edizione, Pearson, 2021, capitoli 5 e 7; Libro della galassia, capitolo «Membrane e protocellule», sezione «Molecole con due anime: gli anfifili»
 c-gr: g/9.81
 ---
 
@@ -62,7 +62,7 @@ Tre differenze, e la terza è quella che conta per il capitolo.
 
 **La bolla non cresce.** Soffiando se ne aumenta il volume e la pellicola si assottiglia, mentre una vescicola incorpora molecole nuove e aumenta la superficie a spessore costante.
 
-**La bolla non si divide.** Due bolle che si toccano si fondono in una, e una bolla non si separa in due spontaneamente. Una vescicola che cresce si divide.
+**La bolla non si divide.** Due bolle che si toccano condividono una parete o si fondono, e una bolla non si separa in due spontaneamente. Una vescicola che cresce si divide.
 
 La terza differenza dipende dalla geometria. Una bolla ha una pellicola con due interfacce verso l'esterno, e dividerla creerebbe nuove interfacce costose. Una vescicola ha un doppio strato chiuso, e dividerlo richiede soltanto di strozzarlo.
 
@@ -89,7 +89,7 @@ Le classi costruiscono telai di filo metallico e vi immergono una soluzione sapo
 
 La riga del cubo sorprende sempre, perché la superficie minima non è fatta delle sei facce del cubo e contiene un quadratino centrale con spigoli che si incontrano a centoventi gradi.
 
-La regola dei centoventi gradi vale per tutte le superfici minime di questo tipo, e fu dimostrata da Joseph Plateau nell'Ottocento.
+La regola dei centoventi gradi vale per tutte le superfici minime di questo tipo, e fu enunciata da Joseph Plateau nell'Ottocento e dimostrata da Jean Taylor nel 1976.
 
 La stessa regola governa la forma delle cellule in un tessuto compatto, e il capitolo sui tessuti vi tornerà.
 

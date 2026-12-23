@@ -7,7 +7,7 @@ livello: base
 minuti: 35
 luogo: minore:grotta
 concetti: DNA; codice genetico; traduzione; replicazione semiconservativa; regolazione genica; firma biologica
-fonti: J. R. Morris et al., Biology: How Life Works, 2ª ed., §3.4, 19.3; Libro della galassia, capitolo «DNA, codice genetico ed espressione», sezione Il quadro generale
+fonti: J. R. Morris et al., Biology: How Life Works, 2ª ed., §3.4, 19.3; Libro della galassia, capitolo «DNA, codice genetico ed espressione», sezioni Prima di cominciare e Il codice come firma
 c-gr: g/9.81
 ---
 
@@ -25,7 +25,7 @@ Il mondo a RNA lascia in eredità tre acquisizioni, e questo capitolo ne descriv
 | catalisi da parte dell'RNA | ribosoma e spliceosoma |
 | copiatura per complementarità | replicazione semiconservativa |
 
-La prima riga descrive un miglioramento di sei ordini di grandezza nella precisione, ottenuto con una molecola più stabile e con enzimi di correzione.
+La prima riga descrive un miglioramento di sette ordini di grandezza nella precisione, ottenuto con una molecola più stabile e con enzimi di correzione.
 
 | Grandezza | Mondo a RNA | Cellula attuale |
 |---|---|---|
@@ -51,13 +51,13 @@ L'ultima riga è il ponte verso i capitoli sull'evoluzione: se gli errori di cop
 |---|---|
 | 10⁻⁹ per sito per anno | geni conservati, media |
 | 10⁻⁸ | geni poco vincolati |
-| 10⁻⁵ | virus a RNA |
+| 10⁻³ | virus a RNA |
 
-La terza riga spiega perché i virus a RNA cambino tanto in fretta: mancano della correzione delle bozze, quindi la loro precisione resta quella del mondo a RNA.
+La terza riga spiega perché i virus a RNA cambino tanto in fretta: mancano della correzione delle bozze, quindi sbagliano circa una base ogni centomila, diecimila volte più di una cellula, e si copiano molte volte al giorno.
 
 ## I due passaggi che restano {#restano}
 
-**La regolazione negli organismi complessi.** Questo capitolo descrive la regolazione batterica, dove un repressore occupa un promotore. Negli eucarioti il controllo coinvolge l'accessibilità del DNA impacchettato, modifiche chimiche degli istoni e RNA regolatori, e il capitolo sullo sviluppo vi ritorna.
+**La regolazione negli organismi complessi.** Questo capitolo descrive la regolazione batterica, dove un repressore occupa un promotore. Negli eucarioti il controllo coinvolge l'accessibilità del DNA impacchettato, modifiche chimiche degli istoni e RNA regolatori, argomento che il volume lascia ai corsi universitari.
 
 **L'evoluzione delle sequenze.** Il capitolo seguente tratta le mutazioni e la soglia d'errore applicata ai genomi reali, cioè che cosa accada quando la precisione descritta qui non basta.
 
@@ -133,9 +133,9 @@ Di sette, da circa 10⁻² a 10⁻⁹ errori per posizione copiata.
 :::
 
 ::: esercizio I virus a RNA [medio]
-Perché i virus a RNA mutano mille volte più in fretta dei geni cellulari?
+Perché i virus a RNA accumulano sostituzioni un milione di volte più in fretta dei geni cellulari?
 >>> soluzione
-Perché le loro polimerasi mancano della correzione delle bozze, quindi la precisione resta attorno a 10⁻⁵ per posizione invece di 10⁻⁹.
+Perché le loro polimerasi mancano della correzione delle bozze, quindi sbagliano una base ogni 10⁵ invece di una ogni 10⁹, e perché si copiano molte volte al giorno.
 :::
 
 ::: esercizio L'orologio molecolare [medio]

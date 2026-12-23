@@ -30,7 +30,7 @@ Il relitto del primo modulo di discesa, rimasto a un chilometro dalla trincea, s
 |---|---|
 | dose superficiale | 0,42 mGy al giorno |
 | spessore che dimezza la dose | 50 cm di regolite |
-| rotture del doppio filamento per gray | 40 per genoma |
+| rotture del doppio filamento per gray | 0,04 per genoma |
 | dose di raddoppio del ceppo di controllo | 1,96 mGy |
 | mutazioni per genoma nei microrganismi a DNA | 0,003 per replicazione |
 | genoma di riferimento | 4,6×10⁶ coppie |
@@ -44,7 +44,7 @@ Il relitto del primo modulo di discesa, rimasto a un chilometro dalla trincea, s
 | soglia d'errore, lunghezza minore del logaritmo del vantaggio diviso il tasso | si chiede una lunghezza massima |
 | frazione funzionale all'equilibrio | si chiede quanta popolazione resta corretta |
 | dose a profondità, dimezzamento ogni 50 cm | si parla di pozzi |
-| rotture da dose, pari a 40 per gray | si converte una dose in danno |
+| rotture da dose, pari a 0,04 per gray | si converte una dose in danno |
 
 **Primo passaggio.** Riconoscere se la grandezza richiesta riguarda la mutazione spontanea, quella indotta, oppure la soglia, perché le tre famiglie di formule non si mescolano.
 
@@ -102,7 +102,7 @@ Sei dimezzamenti, quindi $0{,}42/2^{6} = 6{,}6$ µGy al giorno.
 ::: esercizio Le rotture in un anno [base]
 Quante rotture del doppio filamento per genoma in un anno locale in superficie?
 >>> soluzione
-La dose vale $0{,}42 \times 340{,}7 = 143$ mGy, quindi $0{,}143 \times 40 = 5{,}7$ rotture per genoma.
+La dose vale $0{,}42 \times 340{,}7 = 143$ mGy, quindi $0{,}143 \times 0{,}04 = 5{,}7\times10^{-3}$ rotture per genoma.
 :::
 
 ::: esercizio La soglia [base]
@@ -150,7 +150,7 @@ Il prodotto vale $\mu L = 1{,}5$, quindi serve $\ln\sigma > 1{,}5$, cioè $\sigm
 ::: esercizio L'estrapolazione nel tempo [avanzato]
 Quanti anni locali servono perché un organismo dormiente in superficie accumuli 500 rotture per genoma?
 >>> soluzione
-Servono $500/40 = 12{,}5$ Gy. Alla dose di 0,42 mGy al giorno occorrono $12{,}5/4{,}2\times10^{-4} = 2{,}98\times10^{4}$ giorni, cioè 87 anni locali. Il calcolo assume accumulo integrale senza riparazione, quindi vale per una spora completamente inattiva e sottostima il tempo per qualunque organismo con metabolismo residuo.
+Servono $500/0{,}04 = 12\,500$ Gy. Alla dose di 0,42 mGy al giorno occorrono $12\,500/4{,}2\times10^{-4} = 2{,}98\times10^{7}$ giorni, cioè 87 000 anni locali. Il calcolo assume accumulo integrale senza riparazione, quindi vale per una spora completamente inattiva e sottostima il tempo per qualunque organismo con metabolismo residuo.
 :::
 
 ::: esercizio La catastrofe indotta [avanzato]

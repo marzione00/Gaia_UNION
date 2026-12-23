@@ -41,7 +41,7 @@ Per alcuni metalli lo spettroscopio mostra righe sottili, per altri bande larghe
 
 ## Perché la fiamma si colora {#perche}
 
-La fiamma di un bruciatore raggiunge circa duemila gradi. A questa temperatura il sale evapora, si decompone e libera atomi del metallo. Gli urti con le molecole calde dei gas della fiamma portano una parte di questi atomi in uno stato eccitato; tornando allo stato fondamentale, gli atomi emettono fotoni la cui energia è la differenza fra i due livelli. Per il sodio il salto vale circa 2,10 elettronvolt, e i fotoni hanno la lunghezza d'onda del giallo.
+La fiamma di un bruciatore raggiunge circa duemila kelvin. A questa temperatura il sale evapora, si decompone e libera atomi del metallo. Gli urti con le molecole calde dei gas della fiamma portano una parte di questi atomi in uno stato eccitato; tornando allo stato fondamentale, gli atomi emettono fotoni la cui energia è la differenza fra i due livelli. Per il sodio il salto vale circa 2,10 elettronvolt, e i fotoni hanno la lunghezza d'onda del giallo.
 
 La frazione di atomi eccitati è piccola. Alla temperatura della fiamma, per il sodio, è di circa uno su settantamila. Basta comunque a produrre una luce intensa, perché ogni atomo eccitato torna giù in circa sedici miliardesimi di secondo ed è subito pronto per un nuovo urto. La frazione cresce molto rapidamente con la temperatura: una fiamma più calda di cinquecento gradi eccita una frazione di atomi dieci volte maggiore. Per questo gli spettroscopisti che misurano la quantità di un metallo dall'intensità della sua luce devono controllare con cura la temperatura della fiamma.
 
@@ -51,7 +51,7 @@ Il minerale della galleria profonda colora la fiamma di un rosso acceso. A occhi
 
 ## Limiti del metodo {#limiti}
 
-Il saggio alla fiamma ha limiti evidenti. Il sodio è presente quasi ovunque, anche nel sudore delle dita e nella polvere, e il suo giallo è così intenso da coprire i colori più deboli; il vetro al cobalto aiuta soltanto per alcuni elementi. Molti metalli, come il ferro o il nichel, colorano poco una fiamma da laboratorio, perché i loro livelli eccitati sono troppo alti per essere popolati a duemila gradi. Le miscele producono colori intermedi che l'occhio non sa separare. Lo spettroscopio supera in gran parte questi limiti, perché distingue le righe anche quando i colori si confondono, ed è l'antenato diretto degli strumenti con cui il laboratorio misura oggi le concentrazioni dei metalli, come racconta il modulo sul rame dell'acqua di drenaggio.
+Il saggio alla fiamma ha limiti evidenti. Il sodio è presente quasi ovunque, anche nel sudore delle dita e nella polvere, e il suo giallo è così intenso da coprire i colori più deboli; il vetro al cobalto aiuta soltanto per alcuni elementi. Molti metalli, come il ferro o il nichel, colorano poco una fiamma da laboratorio, perché i loro livelli eccitati sono troppo alti per essere popolati a duemila kelvin. Le miscele producono colori intermedi che l'occhio non sa separare. Lo spettroscopio supera in gran parte questi limiti, perché distingue le righe anche quando i colori si confondono, ed è l'antenato diretto degli strumenti con cui il laboratorio misura oggi le concentrazioni dei metalli, come racconta il modulo sul rame dell'acqua di drenaggio.
 
 ## Domande e problemi {#esercizi}
 
@@ -70,5 +70,5 @@ Lo stronzio dà bande rosse larghe e una riga azzurra a 460,7 nanometri; il liti
 ::: esercizio Una fiamma più calda [avanzato]
 Perché un saggio eseguito con una fiamma di ossigeno e acetilene, più calda, mostra righe che la fiamma del bruciatore non mostra?
 >>> soluzione
-La frazione di atomi eccitati cresce rapidamente con la temperatura; una fiamma più calda popola anche livelli più alti e produce righe di metalli che a duemila gradi restano quasi spenti.
+La frazione di atomi eccitati cresce rapidamente con la temperatura; una fiamma più calda popola anche livelli più alti e produce righe di metalli che a duemila kelvin restano quasi spenti.
 :::

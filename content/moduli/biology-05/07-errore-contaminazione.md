@@ -1,18 +1,18 @@
 ---
 id: m07
 titolo: Gli amminoacidi che venivano dalle mani
-sottotitolo: Come una contaminazione ha falsato dodici analisi
+sottotitolo: Come una contaminazione ha falsato cinque analisi su dodici
 tipo: errore
 livello: applica
 minuti: 45
 luogo: sito:abbandonato
 concetti: contaminazione dei campioni; amminoacidi nei meteoriti; condriti carbonacee; meteorite di Murchison
-fonti: J. L. Bada, in Amino Acid Racemization and Contamination, Earth and Planetary Science Letters 55 (1981) 292-298; J. R. Cronin, S. Pizzarello, Enantiomeric Excesses in Meteoritic Amino Acids, Science 275 (1997) 951-955; D. P. Glavin e altri, The Origin and Evolution of Organic Matter in Carbonaceous Chondrites, in Primitive Meteorites and Asteroids, Elsevier, 2018, capitolo 3; S. Pizzarello, G. W. Cooper, G. J. Flynn, The Nature and Distribution of the Organic Material in Carbonaceous Chondrites, in Meteorites and the Early Solar System II, University of Arizona Press, 2006, 625-651; Libro della galassia, capitolo «Meteoriti, comete e campioni di asteroidi», sezione «Errori frequenti»
+fonti: J. Oró, H. B. Skewes, Free Amino-acids on Human Fingers: The Question of Contamination in Microanalysis, Nature 207 (1965) 1042-1045; J. R. Cronin, S. Pizzarello, Enantiomeric Excesses in Meteoritic Amino Acids, Science 275 (1997) 951-955; D. P. Glavin e altri, The Origin and Evolution of Organic Matter in Carbonaceous Chondrites, in Primitive Meteorites and Asteroids, Elsevier, 2018, capitolo 3; S. Pizzarello, G. W. Cooper, G. J. Flynn, The Nature and Distribution of the Organic Material in Carbonaceous Chondrites, in Meteorites and the Early Solar System II, University of Arizona Press, 2006, 625-651; Libro della galassia, capitolo «Meteoriti, comete e campioni di asteroidi», sezione «Errori frequenti»
 ---
 
 ## Il dato anomalo {#anomalo}
 
-Il modulo sui capitoli ha riportato il confronto fra l'archivio e Murchison, con una riga discordante.
+Il secondo modulo ha riportato il confronto fra l'archivio e Murchison, con una riga discordante.
 
 Il rapporto fra amminoacidi proteici e non proteici vale uno a dieci in Murchison e uno a due nei campioni della colonia.
 
@@ -64,7 +64,7 @@ Il registro dell'archivio permise il confronto.
 | operatore | due persone | una persona |
 | procedura di estrazione | identica | identica |
 
-Le ultime due righe isolarono il problema: i cinque campioni anomali erano stati analizzati nella stazione nuova, da un operatore solo.
+Le righe del laboratorio e dell'operatore isolarono il problema: i cinque campioni anomali erano stati analizzati nella stazione nuova, da un operatore solo.
 
 L'indagine proseguì sulla procedura.
 
@@ -76,9 +76,9 @@ L'analisi dell'aria del laboratorio mostrò particelle di pelle e fibre tessili 
 
 La pelle umana rilascia amminoacidi, e il profilo rilasciato corrisponde a quello delle proteine: serina, glicina, alanina, acido aspartico.
 
-Un contributo di pochi nanogrammi per campione bastava a spostare il rapporto, perché le concentrazioni meteoritiche sono di decine di parti per milione su campioni di qualche grammo.
+Un contributo di qualche decina di microgrammi per campione bastava a spostare il rapporto, perché le concentrazioni meteoritiche sono di decine di parti per milione su campioni di qualche grammo.
 
-Il conto lo conferma: un campione da 2 grammi con 20 parti per milione contiene 40 microgrammi di amminoacidi, di cui i proteici sono il nove per cento, cioè 3,6 microgrammi. Un'aggiunta di 3 microgrammi raddoppia quella frazione, e 3 microgrammi di pelle corrispondono a qualche cellula.
+Il conto lo conferma: un campione da 2 grammi con 20 parti per milione contiene 40 microgrammi di amminoacidi, di cui i proteici sono il nove per cento, cioè 3,6 microgrammi. Un'aggiunta di 33 microgrammi porta il rapporto a uno a uno, e 33 microgrammi sono la massa di una scaglia di pelle appena visibile.
 
 ## La verifica definitiva {#verifica}
 
@@ -102,7 +102,7 @@ Quattro modifiche, che il registro delle cadute riporta.
 
 **La rianalisi.** I cinque campioni sono stati rianalizzati con la procedura nuova, e i rapporti sono risultati fra uno a sette e uno a dodici.
 
-Con i valori corretti, il confronto con Murchison torna: la riga discordante del modulo sui capitoli era un artefatto.
+Con i valori corretti, il confronto con Murchison torna: la riga discordante del secondo modulo era un artefatto.
 
 ## Perché l'errore è istruttivo {#istruttivo}
 
@@ -155,7 +155,7 @@ La tentazione di farne uno ogni dieci serie è forte, e il registro la vieta per
 
 Dipende dal lotto di solventi, dall'operatore, dalla pulizia della vetreria, dall'aria del giorno. Un bianco eseguito la settimana prima non dice nulla sulla serie di oggi.
 
-Yewande Adeyemi riporta i valori dei bianchi di un anno, per mostrare la variabilità.
+Yewande Adeyemi riporta i valori dei bianchi di nove mesi, per mostrare la variabilità.
 
 | Mese | Amminoacidi nel bianco (ng) |
 |---|---|
@@ -184,7 +184,7 @@ Perché una differenza di composizione fra corpi parentali darebbe valori distri
 ::: esercizio Il conto della contaminazione [avanzato]
 Perché bastano pochi microgrammi di materiale biologico a falsare il risultato?
 >>> soluzione
-Perché un campione di 2 grammi con 20 ppm contiene 40 microgrammi di amminoacidi, di cui i proteici sono circa 3,6. Un'aggiunta di 3 microgrammi, corrispondente a poche cellule di pelle, raddoppia la frazione proteica.
+Perché un campione di 2 grammi con 20 ppm contiene 40 microgrammi di amminoacidi, di cui i proteici sono circa 3,6. Un'aggiunta di appena 3,6 microgrammi, una particella di pelle invisibile, raddoppia quelli proteici.
 :::
 
 ::: esercizio La prova isotopica [avanzato]

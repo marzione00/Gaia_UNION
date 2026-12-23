@@ -7,7 +7,7 @@ livello: applica
 minuti: 45
 luogo: sito:sonda
 concetti: censimento delle molecole interstellari; molecole prebiotiche; righe spettrali; nube molecolare; idrocarburi policiclici aromatici
-fonti: B. A. McGuire, 2021 Census of Interstellar Molecules, Astrophysical Journal Supplement 259 (2022) 30; E. Herbst, E. F. van Dishoeck, Complex Organic Interstellar Molecules, Annual Review of Astronomy and Astrophysics 47 (2009) 427-480; A. G. G. M. Tielens, The Physics and Chemistry of the Interstellar Medium, Cambridge University Press, 2005, capitoli 4 e 10, capitolo 4; Libro della galassia, capitolo «Elementi e molecole della vita nello spazio», sezione «Molecole prebiotiche nello spazio»
+fonti: B. A. McGuire, 2021 Census of Interstellar Molecules, Astrophysical Journal Supplement 259 (2022) 30; E. Herbst, E. F. van Dishoeck, Complex Organic Interstellar Molecules, Annual Review of Astronomy and Astrophysics 47 (2009) 427-480; A. G. G. M. Tielens, The Physics and Chemistry of the Interstellar Medium, Cambridge University Press, 2005, capitoli 4 e 10; Libro della galassia, capitolo «Elementi e molecole della vita nello spazio», sezione «Molecole prebiotiche nello spazio»
 ---
 
 ## La lista {#lista}
@@ -62,7 +62,7 @@ La lista dice che cosa c'è e le abbondanze dicono quanto, e la tabella riporta 
 | glicolaldeide | 10⁻¹⁰ |
 | urea | 10⁻¹¹ |
 
-Ogni atomo aggiunto costa circa un fattore cento in abbondanza, e la regolarità è nota e approssimativa.
+Ogni atomo aggiunto costa in media circa un fattore dieci in abbondanza, e la regolarità è nota e approssimativa: il metanolo, per esempio, è molto più abbondante di quanto la regola dica.
 
 La conseguenza pratica è che le molecole interessanti sono rarissime, e che la loro identificazione richiede osservazioni lunghe.
 
@@ -141,10 +141,10 @@ Gli isotopologhi sono utili per due ragioni: le loro righe sono otticamente sott
 
 ## Domande {#esercizi}
 
-::: esercizio La regola del fattore cento [medio]
+::: esercizio La regola del fattore dieci [medio]
 Quanto ci si aspetta che sia abbondante una molecola con un atomo in più rispetto a una nota a $10^{-8}$?
 >>> soluzione
-Circa $10^{-10}$, perché ogni atomo aggiunto costa approssimativamente un fattore cento in abbondanza.
+Circa $10^{-9}$, perché ogni atomo aggiunto costa approssimativamente un fattore dieci in abbondanza.
 :::
 
 ::: esercizio I nuclei caldi [avanzato]

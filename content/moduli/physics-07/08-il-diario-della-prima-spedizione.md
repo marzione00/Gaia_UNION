@@ -51,7 +51,7 @@ Una chiave di mezzo chilo, lunga 25 centimetri, che cade di piatto con una sezio
 
 *«Abbiamo provato a trascinare la cassa degli strumenti sulla sabbia nera della spiaggia, con una corda. Si stacca tirando forte e poi scivola con meno fatica, come sulla Terra. Ingrid ha legato la corda più in alto, alla maniglia sul coperchio, e la cassa si è inclinata in avanti, puntando lo spigolo nella sabbia. Abbiamo rimesso la corda in basso.»*
 
-Il distacco faticoso e lo scivolamento più facile sono la firma della differenza fra attrito statico e dinamico, identica sul pianeta e sulla Terra, perché i coefficienti dipendono dalle superfici e non dall'aria. La corda legata in alto, invece, tira la cassa con una forza applicata sopra il punto in cui l'attrito agisce, e i due effetti insieme tendono a far ruotare la cassa in avanti, finché lo spigolo anteriore affonda. È un equilibrio di rotazione, che i moduli del pianeta lasciano ad altri capitoli: per trascinare una cassa bassa e larga conviene tirare vicino alla base.
+Il distacco faticoso e lo scivolamento più facile sono la firma della differenza fra attrito statico e dinamico, identica sul pianeta e sulla Terra, perché i coefficienti dipendono dalle superfici, e l'aria resta estranea. La corda legata in alto, invece, tira la cassa con una forza applicata sopra il punto in cui l'attrito agisce, e i due effetti insieme tendono a far ruotare la cassa in avanti, finché lo spigolo anteriore affonda. È un equilibrio di rotazione, che i moduli del pianeta lasciano ad altri capitoli: per trascinare una cassa bassa e larga conviene tirare vicino alla base.
 
 ## Giorno 9 {#g9}
 

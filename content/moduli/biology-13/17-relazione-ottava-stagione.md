@@ -55,10 +55,10 @@ La terza riga ha la superficie minore e il lavoro maggiore, perché gli incroci 
 |---|---|
 | superficie sottratta alla produzione | 1 200 m² |
 | produzione mancata, per generazione | 2 160 kg |
-| guadagno di produzione dovuto alla selezione | 2 400 kg |
-| bilancio netto, per generazione | +240 kg |
+| guadagno di produzione dovuto alla selezione | 1 000 kg |
+| bilancio netto, per generazione | −1 160 kg |
 
-L'ultima riga è positiva da due generazioni soltanto, e la relazione la segnala come il momento in cui il programma ha cominciato a ripagarsi.
+L'ultima riga è ancora negativa, e la relazione la riporta per intero perché il programma viene discusso a ogni bilancio: il pareggio arriva quando il guadagno per generazione supera i duemilacentosessanta chilogrammi della produzione mancata, cioè attorno alla quattordicesima generazione al ritmo attuale.
 
 ## Analisi {#analisi}
 
@@ -150,9 +150,9 @@ La relazione propone di sospendere la selezione sulla fioritura, ferma da tre ge
 ## Domande {#esercizi}
 
 ::: esercizio Il bilancio netto [base]
-Con 2 160 kg di produzione mancata e 2 400 kg di guadagno, quale bilancio per generazione?
+Con 2 160 kg di produzione mancata e 1 000 kg di guadagno, quale bilancio per generazione?
 >>> soluzione
-Positivo per 240 kg, cioè il programma ripaga appena la superficie che occupa.
+Negativo per 1 160 kg, cioè il programma costa ancora più di quanto renda, e il pareggio dipende dal guadagno delle generazioni successive.
 :::
 
 ::: esercizio Varianza e alleli favorevoli [medio]

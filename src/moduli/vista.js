@@ -7,6 +7,7 @@ import { BookReader } from '../book/reader.js';
 import { escapeHtml } from '../book/markdown.js';
 import { TYPES, FAMILIES, LEVELS, moduleChapter, planetVars } from './moduli.js';
 import { catalogueOf, conceptWeights, relatedModules, sharedWords, DISCIPLINES } from './biblioteca.js';
+import { avviso } from '../lingua.js';
 
 /** Key of a module in the reader and in the diary: unit and module, as «physics-16/m03». */
 export const moduleKey = (unit, id) => unit + '/' + id;
@@ -53,7 +54,7 @@ export class ModuleView {
         this.root.style?.setProperty?.('--libro-top', this.top() + 'px'); this.root.hidden = false;
         const done = P.moduli.filter(m => m.sezioni?.length && this.readCount(unit, m) >= m.sezioni.length).length, hours = P.moduli.reduce((a, m) => a + m.minuti, 0) / 60;
         const chips = [['tutti', 'Tutti'], ...Object.entries(FAMILIES), ...Object.entries(LEVELS)].map(([k, v]) => `<button data-filtro="${k}" aria-pressed="${this.filter === k}">${escapeHtml(v)}</button>`).join('');
-        const go = this.canGo(unit);
+        const go = this.canGo(unit), nota = P.moduli.some(m => avviso(m)) ? 'I testi di questa pagina e dei suoi moduli per ora esistono soltanto in italiano; titoli e concetti sono tradotti.' : '', it = nota ? ' lang="it"' : '';
         const card = m => {
             const t = TYPES[m.tipo], read = this.readCount(unit, m), n = m.sezioni?.length || 0, key = moduleKey(unit, m.id);
             const state = !read ? 'Da leggere' : read >= n ? 'Letto ✓' : `Sezioni lette: ${read} di ${n}`;
@@ -63,9 +64,10 @@ export class ModuleView {
         const groups = Object.entries(FAMILIES).map(([f, name]) => { const list = P.moduli.filter(m => TYPES[m.tipo].family === f); return list.length ? `<section class="moduli-famiglia" data-famiglia="${f}"><h2>${escapeHtml(name)}</h2><ul class="moduli-elenco">${list.map(card).join('')}</ul></section>` : ''; }).join('');
         this.root.innerHTML = `<main class="libro-pagina" tabindex="-1" aria-label="Moduli del pianeta"><div class="libro-colonna">
  <div class="libro-strumenti-mobile"><button data-azione="chiudi">${escapeHtml(this.labels.chiudiBreve)}</button></div>
- <header class="libro-testata"><p class="libro-occhiello">Moduli del pianeta · ${escapeHtml(P.area)}</p><h1>${escapeHtml(P.titolo)}</h1><p class="libro-sottotitolo">${escapeHtml(P.carta.angolo)}</p>
+ <header class="libro-testata"><p class="libro-occhiello">Moduli del pianeta · ${escapeHtml(P.area)}</p><h1>${escapeHtml(P.titolo)}</h1><p class="libro-sottotitolo"${it}>${escapeHtml(P.carta.angolo)}</p>
  <p class="libro-dati">${P.moduli.length} moduli di ${new Set(P.moduli.map(m => m.tipo)).size} tipi · ${P.parole.toLocaleString('it-IT')} parole · circa ${Math.round(hours)} ore · letti ${done} di ${P.moduli.length}</p></header>
- <div class="moduli-intro">${P.carta.filo.map(p => `<p>${escapeHtml(p)}</p>`).join('')}</div>
+ ${nota ? `<p class="libro-lingua">${escapeHtml(nota)}</p>` : ''}
+ <div class="moduli-intro"${it}>${P.carta.filo.map(p => `<p>${escapeHtml(p)}</p>`).join('')}</div>
  <div class="moduli-filtri" role="group" aria-label="Filtra i moduli per famiglia o livello">${chips}</div>
  ${groups}
  <footer class="libro-piede"><button data-azione="chiudi">${escapeHtml(this.labels.chiudi)}</button>${this.labels.biblioteca ? ` <button data-azione="biblioteca">${escapeHtml(this.labels.biblioteca)}</button>` : ''}</footer>
@@ -87,7 +89,7 @@ export class ModuleView {
         if (from !== undefined) this.from = from;
         this.unit = unit; this.open = true; this.moduleId = id; this.root.hidden = true;
         this.reader.labels = { ...this.reader.labels, ...(this.from === 'biblioteca' ? { close: 'Biblioteca dei moduli', closeShort: 'Biblioteca' } : this.from === 'ricerca' ? { close: 'Chiudi il modulo', closeShort: 'Chiudi' } : { close: 'Elenco dei moduli', closeShort: 'Elenco' }) };
-        this.reader.index = P.moduli.map(m => ({ unit: moduleKey(unit, m.id), file: m.file, titolo: m.titolo }));
+        this.reader.index = P.moduli.map(m => ({ unit: moduleKey(unit, m.id), file: m.file, titolo: m.titolo, italiano: m.italiano }));
         if (this.reader.visible && this.reader.unit !== key) this.reader.hide();
         this.reader.show(key, section);
         this.onOpen?.(key);

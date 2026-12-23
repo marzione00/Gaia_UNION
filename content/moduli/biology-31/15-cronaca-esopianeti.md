@@ -62,7 +62,7 @@ Il passaggio dalla prima alla seconda fase richiese un cambiamento di metodo olt
 | Lezione | Contenuto |
 |---|---|
 | le scoperte inattese ridisegnano le teorie | la migrazione dopo 51 Pegasi b |
-| la precisione strumentale apre popolazioni intere | la valle dei raggi dopo la ridetermina dei raggi stellari |
+| la precisione strumentale apre popolazioni intere | la valle dei raggi dopo la rideterminazione dei raggi stellari |
 | i dati archiviati rendono a lungo | i gioviani caldi già presenti negli archivi americani |
 | i metodi complementari coprono regioni diverse | microlenti per i pianeti freddi |
 | il numero di oggetti cambia il tipo di domande | dalla descrizione di casi alla statistica |

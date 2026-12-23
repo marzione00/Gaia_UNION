@@ -42,7 +42,7 @@ La resa complessiva è il prodotto delle due: $0{,}713 \times 0{,}737 = 0{,}525$
 
 La previsione dalla solubilità concorda. A cinque gradi, interpolando fra i valori della tabella, cento grammi d'acqua trattengono circa 15,8 grammi di sale anidro, cioè 24,7 grammi di pentaidrato. Trenta millilitri d'acqua ne trattengono quindi circa 7,4 grammi, e dai venticinque grammi di partenza dovrebbero restarne 17,6: la classe ne ha raccolti 17,82. Per il secondo passaggio la previsione è 17,82 meno 5,4, cioè 12,4 grammi, e ne sono stati raccolti 13,14.
 
-In entrambi i casi la resa misurata supera di poco quella prevista. Gli studenti ne discutono la ragione e arrivano alla spiegazione giusta: i cristalli che si formano sono idrati e portano via con sé l'acqua di cristallizzazione, cinque moli per mole di sale. L'acqua rimasta come solvente è quindi minore di quella versata all'inizio, la soluzione finale è più concentrata e cristallizza più prodotto di quanto il conto ingenuo preveda.
+In entrambi i casi la massa misurata supera di poco quella prevista. Gli studenti ne discutono la ragione e arrivano a una spiegazione in due parti: a novanta gradi e durante la filtrazione a caldo una parte dell'acqua evapora, per cui il solvente rimasto è minore di quello versato all'inizio e trattiene meno sale; e i cristalli asciugati all'aria conservano un poco d'umidità superficiale. L'acqua portata dai cristalli idrati agisce nel verso opposto, perché scioglie altro sale, e il conto ingenuo la trascura.
 
 ## Il prezzo della purezza {#prezzo}
 
@@ -59,7 +59,7 @@ Ogni passaggio moltiplica la resa per circa 0,72 e riduce l'impurezza di un fatt
 
 ## Il recupero delle acque madri {#madri}
 
-Le acque madri dei due passaggi, riunite e concentrate per evaporazione fino a metà volume, hanno dato un terzo raccolto di 8,9 grammi, azzurro con sfumatura verde: più impuro del grezzo di partenza, perché le impurezze si sono concentrate insieme al prodotto. Quel raccolto torna nel barattolo del grezzo e rientrerà nella prossima purificazione. Con questo recupero il materiale perso scende da dodici grammi a tre, e la resa del processo, contando i giri successivi, si avvicina al 90 per cento, al prezzo del tempo e dell'energia dell'evaporazione.
+Le acque madri dei due passaggi, riunite e concentrate per evaporazione fino a circa un quarto del volume, hanno dato un terzo raccolto di 8,9 grammi, azzurro con sfumatura verde: più impuro del grezzo di partenza, perché le impurezze si sono concentrate insieme al prodotto. Quel raccolto torna nel barattolo del grezzo e rientrerà nella prossima purificazione. Con questo recupero il materiale perso scende da dodici grammi a tre, e la resa del processo, contando i giri successivi, si avvicina al 90 per cento, al prezzo del tempo e dell'energia dell'evaporazione.
 
 ## Fonti di errore {#errori}
 

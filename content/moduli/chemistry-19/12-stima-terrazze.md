@@ -24,7 +24,7 @@ In massa, con la massa molare di 100,1 grammi su mole, sono 0,771 grammi per lit
 
 ## Secondo numero: la portata {#portata}
 
-La portata della sorgente principale è stata misurata con un sbarramento tarato: 4,2 litri al secondo in stagione secca, 7,8 nei mesi successivi alle precipitazioni, con una media annuale stimata di 5,5 litri al secondo.
+La portata della sorgente principale è stata misurata con uno sbarramento tarato: 4,2 litri al secondo in stagione secca, 7,8 nei mesi successivi alle precipitazioni, con una media annuale stimata di 5,5 litri al secondo.
 
 L'anno di {{pianeta}} dura {{year|0}} giorni terrestri, cioè $3{,}01\times10^8$ secondi. La portata annuale è quindi di $1{,}66\times10^9$ litri.
 
@@ -38,11 +38,11 @@ La stima si fa quindi in due modi. Nel primo si distribuisce tutto il deposito s
 
 Volume depositato in un anno: $1{,}66\times10^9 \times 0{,}335 = 5{,}56\times10^8$ centimetri cubi, cioè 556 metri cubi.
 
-Distribuito su 1 850 metri quadrati, lo spessore annuale vale 0,30 metri. Il numero sembra enorme, e va confrontato con la letteratura terrestre: le terrazze di Pamukkale crescono di pochi millimetri all'anno, quelle di Mammoth Hot Springs fino a venti centimetri nei punti più attivi.
+Distribuito su 1 850 metri quadrati, lo spessore annuale vale 0,30 metri, cioè 3,1 centimetri per anno terrestre. Il numero sembra grande, e va confrontato con la letteratura terrestre: le terrazze di Pamukkale crescono di pochi millimetri all'anno, quelle di Mammoth Hot Springs fino a venti centimetri nei punti più attivi.
 
 Lo scarto richiede una verifica, e la verifica trova l'errore nel terzo numero. La superficie bagnata di 1 850 metri quadrati comprende i gradini oggi attivi insieme a quelli abbandonati, su cui l'acqua non scorre più. Il rilievo a infrarossi, che distingue le superfici calde, dà 1 850 metri quadrati di terrazza e soltanto 420 di superficie attualmente bagnata.
 
-Rifatto il conto su 420 metri quadrati, lo spessore annuale sale a 1,32 metri, e lo scarto peggiora invece di ridursi.
+Rifatto il conto su 420 metri quadrati, lo spessore annuale sale a 1,32 metri, quasi 14 centimetri per anno terrestre, e lo scarto peggiora invece di ridursi.
 
 ## Dove sta l'errore {#errore}
 
@@ -50,13 +50,13 @@ Il secondo controllo riguarda il primo numero. La differenza di calcio fra bocca
 
 Il confronto fra i campioni filtrati e quelli grezzi dà la risposta. Delle 7,7 millimoli al litro, 2,9 sono carbonato in sospensione, che l'acqua trasporta oltre la pozza terminale. Il deposito effettivo sulle terrazze è quindi di 4,8 millimoli al litro, cioè il sessantadue per cento.
 
-Rifatto il conto con 4,8 millimoli al litro e 420 metri quadrati, lo spessore annuale vale 0,82 metri. Resta dell'ordine del metro all'anno, e supera ancora i valori terrestri di un fattore cinque.
+Rifatto il conto con 4,8 millimoli al litro e 420 metri quadrati, lo spessore annuale vale 0,82 metri, cioè 8,6 centimetri per anno terrestre. Resta più di dieci volte la crescita abituale delle terrazze terrestri.
 
 ## Il controllo diretto {#diretto}
 
-La discussione si chiuse con una misura invece che con un altro conto. Tomás Enquist fece posare, otto anni prima, sei piastrine di vetro smerigliato sui gradini attivi, pesate e fotografate.
+La discussione si chiuse con una misura invece che con un altro conto. Tomás Enquist aveva fatto posare, otto anni terrestri prima, sei piastrine di vetro smerigliato sui gradini attivi, pesate e fotografate.
 
-Il recupero ha dato spessori fra 4,1 e 6,8 centimetri, cioè una crescita media di 0,68 centimetri all'anno. Il conto sbagliava di un fattore centoventi.
+Il recupero ha dato spessori fra 4,1 e 6,8 centimetri, cioè una crescita media di 0,68 centimetri per anno terrestre. Il conto sbagliava di un fattore tredici.
 
 La causa, individuata misurando la portata nei singoli rami, è che la sorgente principale alimenta oggi un solo ramo delle terrazze, e che la portata di 5,5 litri al secondo si riferisce all'insieme del sistema idrotermale, di cui le terrazze visitate ricevono meno del dieci per cento. Il resto scorre in un condotto sotterraneo scoperto due anni dopo con la prospezione sismica, e riemerge a valle senza depositare nulla.
 
@@ -76,10 +76,10 @@ Perché il confronto fra campioni filtrati e non filtrati corregge la stima?
 Perché il calcio scomparso dalla soluzione comprende sia quello depositato sulle terrazze sia quello precipitato come particelle trasportate via dall'acqua. Solo il primo contribuisce alla crescita del deposito.
 :::
 
-::: esercizio Il fattore centoventi [avanzato]
-La stima dava 0,82 metri all'anno e la misura 0,0068. Se l'unico errore fosse stato nella portata, quale frazione della portata totale raggiunge le terrazze?
+::: esercizio Il fattore tredici [avanzato]
+La stima dava 0,086 metri per anno terrestre e la misura 0,0068. Se l'unico errore fosse stato nella portata, quale frazione della portata totale raggiunge le terrazze?
 >>> soluzione
-Il rapporto fra misura e stima vale $0{,}0068/0{,}82 = 0{,}0083$, cioè lo 0,83 per cento: meno di un centesimo della portata totale, in accordo con la scoperta del condotto sotterraneo.
+Il rapporto fra misura e stima vale $0{,}0068/0{,}086 = 0{,}079$, cioè l'otto per cento: meno di un decimo della portata totale, in accordo con la scoperta del condotto sotterraneo.
 :::
 
 ::: esercizio Il numero peggiore [medio]

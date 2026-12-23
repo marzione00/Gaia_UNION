@@ -51,7 +51,7 @@ Dopo aver capito la causa, i programmatori della colonia corressero il sistema. 
 
 ## Che cosa resta di Newton {#resta}
 
-La relatività generale contiene la legge di Newton come caso limite, per campi deboli e velocità piccole. Per la colonia, quasi tutto resta newtoniano: le maree, le miniere, i lanci verso la nave, il peso della stella. Ma il registro della sonda insegna a Mateus che il dominio di validità di una teoria si misura con i numeri, e che una correzione di dieci miliardesimi può decidere se una barca trova il porto.
+La relatività generale contiene la legge di Newton come caso limite, per campi deboli e velocità piccole. Per la colonia, quasi tutto resta newtoniano: le maree, le miniere, i lanci verso la nave, il peso della stella. Ma il registro della sonda insegna a Mateus che il dominio di validità di una teoria si misura con i numeri, e che una correzione di due parti su dieci miliardi può decidere se una barca trova il porto.
 
 ## Domande di controllo {#controllo}
 

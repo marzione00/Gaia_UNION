@@ -7,7 +7,7 @@ livello: applica
 minuti: 40
 luogo: minore:affioramento, sito:avamposto
 concetti: idrati e acqua di cristallizzazione; massa molare; conversioni fra massa, moli e particelle; composizione percentuale; cifre significative nei calcoli molari
-fonti: D. A. Skoog, D. M. West, F. J. Holler, S. R. Crouch, Fundamentals of Analytical Chemistry, 9ª edizione, Brooks/Cole, 2014, capitolo sull'analisi gravimetrica; W. M. Haynes (a cura di), CRC Handbook of Chemistry and Physics, 97ª edizione, CRC Press, 2016, voce «copper(II) sulfate pentahydrate»; Libro della galassia, capitolo «Mole e quantità di sostanza», paragrafo «Idrati»
+fonti: D. A. Skoog, D. M. West, F. J. Holler, S. R. Crouch, Fundamentals of Analytical Chemistry, 9ª edizione, Brooks/Cole, 2014, capitolo sull'analisi gravimetrica; W. M. Haynes (a cura di), CRC Handbook of Chemistry and Physics, 97ª edizione, CRC Press, 2016, voce «copper(II) sulfate pentahydrate»; Libro della galassia, capitolo «Mole e quantità di sostanza», paragrafo «Idrati e analisi per riscaldamento»
 c-ma: 159.61
 c-mw: 18.015
 c-mp: ma+5*mw
@@ -57,7 +57,7 @@ Il gruppo A ha ottenuto un risultato che coincide con la formula del pentaidrato
 
 ## L'incertezza attesa {#incertezza}
 
-Ogni pesata è incerta di circa un milligrammo. La massa dell'acqua è la differenza fra due pesate, con un'incertezza di circa {{u|4}} grammi, piccola rispetto agli 0,9 grammi persi. Propagando questa incertezza nel calcolo, $x$ risulta incerto di circa {{ux|3}}: un'incertezza di pochi millesimi. Gli scarti dei gruppi B e C, di diversi decimi, sono quindi errori di procedura, troppo grandi per essere fluttuazioni casuali.
+Ogni pesata è incerta di circa un milligrammo. La massa dell'acqua è la differenza fra due pesate, con un'incertezza di circa {{u|4}} grammi, piccola rispetto agli 0,9 grammi persi. Propagando questa incertezza nel calcolo, $x$ risulta incerto di circa {{ux|3}}: meno di un centesimo. Gli scarti dei gruppi B e C, di diversi decimi, sono quindi errori di procedura, troppo grandi per essere fluttuazioni casuali.
 
 ## Che cosa è successo {#errori}
 

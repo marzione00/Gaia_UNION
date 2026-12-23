@@ -7,7 +7,7 @@ livello: base
 minuti: 35
 luogo: minore:cippo
 concetti: ribozima; evoluzione in provetta; ribozima polimerasi; ligasi di classe I
-fonti: T. R. Cech et al., Cell 27, 487 (1981); N. Papastavrou et al., PNAS 121, e2321592121 (2024); Libro della galassia, capitolo «Il mondo a RNA», sezione Cronologia
+fonti: K. Kruger et al., Cell 31, 147 (1982); N. Papastavrou et al., PNAS 121, e2321592121 (2024); Libro della galassia, capitolo «Il mondo a RNA», sezioni La scoperta dei ribozimi e Ribozimi che copiano l'RNA
 c-gr: g/9.81
 ---
 
@@ -21,7 +21,7 @@ L'argomento era indiziario: l'RNA porta informazione, si piega in strutture trid
 
 Nessuno aveva mai osservato RNA catalitico, quindi la proposta restò una congettura per quindici anni.
 
-## La catalisi, 1981-1983 {#catalisi}
+## La catalisi, 1982-1983 {#catalisi}
 
 Thomas Cech trovò che un introne del protozoo Tetrahymena si rimuove da solo dall'RNA che lo contiene, senza proteine.
 
@@ -29,7 +29,7 @@ Sidney Altman mostrò che la componente a RNA della ribonucleasi P taglia gli RN
 
 | Anno | Scoperta | Conseguenza |
 |---|---|---|
-| 1981 | autoescissione dell'introne di Tetrahymena | l'RNA catalizza |
+| 1982 | autoescissione dell'introne di Tetrahymena | l'RNA catalizza |
 | 1983 | attività catalitica dell'RNA della ribonucleasi P | la catalisi è vera catalisi, con ricambio |
 | 1989 | Nobel per la chimica a Cech e Altman | il risultato entra nei manuali |
 
@@ -61,23 +61,23 @@ Dalla ligasi di classe I, selezionata nel 1993, derivò per mutazione e selezion
 
 | Anno | Lunghezza copiata | Precisione |
 |---|---|---|
-| 2001 | 14 | 0,97 |
+| 2001 | 14 | 0,97-0,99 |
 | 2011 | 95 | 0,985 |
 | 2013 | 206 | 0,989 |
-| 2016 | 206, con stampi strutturati | 0,99 |
+| 2016 | 76, con stampi strutturati | 0,92 |
 
-La progressione è costante, e l'ultima riga segnala il limite che resta: la polimerasi del 2013 è lunga circa duecento nucleotidi, quindi copia molecole lunghe quanto sé e non se stessa.
+La lunghezza cresce fino al 2013, e l'ultima riga mostra il compromesso che resta: la polimerasi del 2016 copia stampi ripiegati e sbaglia più spesso. Quella del 2013 è lunga circa duecento nucleotidi, quindi copia molecole lunghe quanto sé, ed è ancora incapace di copiare se stessa.
 
 ## L'evoluzione senza proteine, 2024 {#senza}
 
-Nicholas Papastavrou e collaboratori hanno condotto otto cicli di selezione in cui ogni passaggio, amplificazione compresa, è catalizzato da RNA.
+Nikolaos Papastavrou e collaboratori hanno condotto otto cicli di selezione in cui ogni passaggio, amplificazione compresa, è catalizzato da RNA.
 
 | Elemento dell'esperimento | Valore |
 |---|---|
 | ribozima evoluto | 30 nucleotidi |
 | polimerasi usata | circa 200 nucleotidi |
 | cicli | 8 |
-| miglioramento dell'attività | circa 30 volte |
+| varianti emerse | più facili da copiare, un poco meno attive |
 | proteine coinvolte | nessuna |
 
 Il risultato chiude il cerchio aperto nel 1967: un sistema basato su solo RNA può evolvere.
@@ -88,7 +88,7 @@ Il cerchio resta però aperto in un punto: la polimerasi è fornita dall'esterno
 
 | Obiettivo | Stato |
 |---|---|
-| RNA catalitico | raggiunto, 1981 |
+| RNA catalitico | raggiunto, 1982 |
 | ribozimi su richiesta | raggiunto, 1990 |
 | copiatura di catene lunghe | raggiunto, 2013 |
 | evoluzione senza proteine | raggiunto, 2024 |
@@ -105,7 +105,7 @@ La cronologia dei ribozimi corre in parallelo a quella di altri campi, e il conf
 |---|---|---|
 | 1953 | nulla | struttura del DNA, esperimento di Miller |
 | 1967 | previsione teorica | codice genetico decifrato |
-| 1981 | primo ribozima | prime sequenze geniche complete |
+| 1982 | primo ribozima | prima sequenza completa del DNA mitocondriale umano, 1981 |
 | 1990 | selezione in vitro | avvio del progetto sul genoma umano |
 | 2000 | struttura del ribosoma | bozza del genoma umano |
 | 2013 | polimerasi a 206 nucleotidi | modifica mirata dei genomi |
@@ -115,7 +115,7 @@ La prima riga spiega il ritardo della previsione: nel 1953 la struttura del DNA 
 
 La terza riga mostra l'effetto opposto: la scoperta della catalisi a RNA arrivò da chi studiava la maturazione degli RNA messaggeri invece che l'origine della vita, cioè da un campo vicino e distinto.
 
-Il registro delle copie annota che questa è una regolarità: tre dei cinque risultati decisivi del campo sono stati ottenuti da gruppi che cercavano altro.
+Il registro delle copie annota che questa è una regolarità: quattro dei cinque risultati decisivi del campo sono stati ottenuti da gruppi che cercavano altro.
 
 | Risultato | Obiettivo dichiarato del gruppo |
 |---|---|

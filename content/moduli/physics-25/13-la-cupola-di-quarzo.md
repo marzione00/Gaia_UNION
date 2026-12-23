@@ -7,7 +7,7 @@ livello: applica
 minuti: 35
 luogo: sito:abbandonato
 concetti: energia e quantità di moto del fotone; effetto fotoelettrico; bande nei solidi e tecnologie quantistiche; spettri atomici e livelli d'energia
-fonti: Libro della galassia, capitolo «Fotoni ed energia quantizzata», paragrafo «La crisi della fisica classica e la nascita dei quanti», sezione «Effetto fotoelettrico: energia discreta della radiazione», e paragrafo «Molecole, solidi, tecnologie e limite classico», sezione «Dagli atomi alle bande nei solidi»; i nomi, le date e le misure del caso sono di fantasia
+fonti: Libro della galassia, capitolo «Fotoni ed energia quantizzata», paragrafo «La crisi della fisica classica e la nascita dei quanti», sezione «Effetto fotoelettrico: energia discreta della radiazione», e paragrafo «Molecole, solidi, tecnologie e limite classico»; i nomi, le date e le misure del caso sono di fantasia
 ---
 ## La notte degli occhi {#notte}
 

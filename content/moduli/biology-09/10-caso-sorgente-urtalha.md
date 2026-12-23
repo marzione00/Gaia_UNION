@@ -64,7 +64,7 @@ Kenji Watanabe ha misurato la differenza di potenziale attraverso le pareti dei 
 | cima, 2 m | 9,6 | 8,2 | 1,4 | 79 mV |
 | bocca emersa | 9,8 | nessun esterno | nessuno | nessuno |
 
-Il potenziale misurato segue la differenza di pH con una pendenza di 55 millivolt per unità, vicina ai 59 previsti dalla termodinamica a questa temperatura.
+Il potenziale misurato segue la differenza di pH con una pendenza di 55 millivolt per unità, vicina ai 59 previsti dalla termodinamica a venticinque gradi.
 
 Lo scarto del sette per cento si spiega con la permeabilità della parete: una parte dei protoni attraversa, quindi il potenziale misurato è minore di quello di equilibrio.
 
@@ -120,8 +120,8 @@ La misura confronta la sua attività nell'acqua di mare in ingresso con quella n
 
 | Grandezza | Valore |
 |---|---|
-| attività nell'acqua di mare | 4,2 atomi/(L·anno) |
-| attività nel fluido in uscita | 2,9 atomi/(L·anno) |
+| attività nell'acqua di mare | 4,2 decadimenti/(L·anno) |
+| attività nel fluido in uscita | 2,9 decadimenti/(L·anno) |
 | rapporto | 0,69 |
 | tempo di residenza calcolato | 75 anni |
 

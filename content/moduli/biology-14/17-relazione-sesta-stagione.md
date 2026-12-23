@@ -26,14 +26,14 @@ Verificare le previsioni della teoria della deriva su cento linee parallele segu
 | eterozigosi a 200 generazioni | 0,067 | 0,067 | 0 % |
 | linee fissate o perse a 200 generazioni | 77 | 77 | 0 % |
 | frequenza media finale | 0,500 | 0,508 | +1,6 % |
-| dispersione finale | 0,384 | 0,384 | 0 % |
+| dispersione finale | 0,465 | 0,465 | 0 % |
 
 Le righe con scarto nullo dipendono dalla dimensione efficace adattata sulla stessa serie, mentre la terza è una verifica indipendente.
 
 | Verifica indipendente | Previsione | Osservato |
 |---|---|---|
 | frequenza media su tutte le linee | 0,500 | 0,508 |
-| rapporto fra linee fissate e perse | 1,00 | 0,93 |
+| rapporto fra linee fissate e perse | 1,00 | 1,03 |
 | tasso di sostituzione | 1,4×10⁻⁹ | 1,5×10⁻⁹ |
 
 Le tre righe sono le sole previsioni che non dipendono da alcun parametro adattato, e concordano entro il dieci per cento.
@@ -46,7 +46,7 @@ Le tre righe sono le sole previsioni che non dipendono da alcun parametro adatta
 | decadimento dell'eterozigosi | 49,8 | ±2,1 |
 | conteggio diretto | 50 | ±4 |
 
-Il primo valore eccede gli altri due di quasi tre incertezze, e la relazione ne discute la causa.
+Il primo valore eccede gli altri due di due incertezze, e la relazione ne discute la causa.
 
 | Causa possibile dello scostamento | Verifica |
 |---|---|
@@ -61,7 +61,7 @@ La terza riga è la spiegazione che la relazione adotta, e raccomanda di aumenta
 | Grandezza | Valore | Significato |
 |---|---|---|
 | dimensione efficace adottata | 50 | media delle due stime concordi |
-| rapporto con la dimensione censita | 2×10⁻⁶ | dominato dal collo di bottiglia |
+| rapporto con la dimensione censita | 1 a 100 | dominato dal collo di bottiglia |
 | soglia di neutralità | 0,5 % | larga, la deriva domina |
 | eterozigosi all'equilibrio | 2,8×10⁻⁷ | trascurabile |
 
@@ -74,7 +74,7 @@ La terza riga ha la conseguenza più importante per l'interpretazione: nelle lin
 | 0,01 | leggero eccesso di fissazioni |
 | 0,05 | eccesso evidente |
 
-Il rapporto osservato fra linee fissate e perse, pari a 0,93, esclude coefficienti superiori all'uno per cento su tutti e sei i siti.
+Il rapporto osservato fra linee fissate e perse, pari a 1,03, esclude coefficienti superiori all'uno per cento su tutti e sei i siti.
 
 ## Raccomandazioni {#raccomandazioni}
 
@@ -114,7 +114,7 @@ La terza colonna cresce linearmente, la seconda come la radice, quindi il guadag
 |---|---|
 | dimensione efficace | 50 ± 2 |
 | eterozigosi a 200 generazioni | 0,067 ± 0,003 |
-| frequenza media finale | 0,508 ± 0,012 |
+| frequenza media finale | 0,508 ± 0,048 |
 | tasso di sostituzione | 1,5×10⁻⁹ ± 0,2×10⁻⁹ |
 
 La terza riga contiene la verifica più diretta della neutralità: il valore atteso è 0,500, e lo scarto osservato di otto millesimi resta entro una incertezza.

@@ -1,6 +1,17 @@
 // La padronanza dei concetti (2.7.0): che cosa lo studente ha risposto su ogni concetto delle carte, quali modelli ha
 // sbagliato e quale modulo spiega un concetto. Nessun disegno e nessuna pagina qui, quindi tutto si collauda a parte.
 
+import { parola } from '../lingua.js';
+
+/** 3.0.0: banche e diario nominano i concetti in italiano, in tutte e due le edizioni. L'indice dei moduli dell'edizione
+ * inglese porta i nomi da mostrare accanto a quelli italiani (`chiavi`): da qui la tavola. In italiano resta vuota. */
+const NOMI = new Map();
+export function registraNomi(indice) {
+    for (const p of Object.values(indice?.pianeti || {})) for (const m of p.moduli || []) (m.chiavi || []).forEach((k, i) => { if (m.concetti?.[i]) NOMI.set(k, m.concetti[i]); });
+    return indice;
+}
+export const nomeConcetto = c => NOMI.get(c) ?? parola(c);
+
 /** Gli ultimi esiti che contano per un concetto: la padronanza segue lo studio recente, invece della storia intera. */
 export const MEMORIA = 6;
 /** Sotto questa quota di risposte esatte un concetto è da riprendere; da quest'altra in su, con tre esiti, è acquisito. */
@@ -90,7 +101,10 @@ export function modelliDaRipassare(p, banks, quanti = 20) {
 export function moduloPer(indice, unita, concetto) {
     const moduli = indice?.pianeti?.[unita]?.moduli;
     if (!moduli?.length) return null;
-    const peso = m => (m.tipo === 'capitolo' ? 0 : 20) + ({ base: 0, applica: 4, approfondisci: 8 }[m.livello] ?? 8) + m.concetti.indexOf(concetto);
-    const m = moduli.filter(x => x.concetti.includes(concetto)).sort((a, b) => peso(a) - peso(b))[0] || moduli[0];
+    // 3.0.0: nell'edizione inglese i concetti dei moduli sono tradotti e `chiavi` porta quelli italiani, che sono i nomi
+    // dei concetti nelle banche e nel diario.
+    const voci = m => m.chiavi || m.concetti;
+    const peso = m => (m.tipo === 'capitolo' ? 0 : 20) + ({ base: 0, applica: 4, approfondisci: 8 }[m.livello] ?? 8) + voci(m).indexOf(concetto);
+    const m = moduli.filter(x => voci(x).includes(concetto)).sort((a, b) => peso(a) - peso(b))[0] || moduli[0];
     return { key: `${unita}/${m.id}`, titolo: m.titolo, minuti: m.minuti };
 }

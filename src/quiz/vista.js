@@ -4,6 +4,7 @@
 import { wrapLines } from './testo.js';
 import { PROMPT, trascorso, current, num } from './terminale.js';
 import { scopeLabel } from './simulazione.js';
+import { parola } from '../lingua.js';
 import { dipingi } from './figura.js';
 import { stati, conta, griglia, comando, LEGENDA } from './mappa.js';
 
@@ -420,7 +421,7 @@ export function paintMappa(R, C, color, rect, t, { now = Date.now(), hover = nul
             y += riga + 4;
             for (const d of t.report.difficolta) {
                 if (y + riga > fine) break;
-                const etichetta = `${d.livello} ${d.correct}/${d.total}`;
+                const etichetta = `${parola(d.livello)} ${d.correct}/${d.total}`;
                 R.text(etichetta, x0, y, style, C.pale);
                 const bx = x0 + 13 * ch, bw = w0 - 13 * ch;
                 R.roundRect(bx, y + riga / 2 - 2, bw, 5, 2.5, color('#13263a', 1));

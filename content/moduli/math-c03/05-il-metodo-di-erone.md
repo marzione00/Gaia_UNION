@@ -51,7 +51,7 @@ Dopo il primo passo il quadrato dell'approssimazione è già molto vicino al rad
 
 Nora osserva una regolarità: le cifre corrette raddoppiano, all'incirca, a ogni passo. La ragione si vede scrivendo l'errore. Se $x=\sqrt a+e$, con $e$ piccolo, il passo di Erone dà
 $$x_{\text{nuovo}}-\sqrt a=\frac{e^2}{2x}.$$
-L'errore nuovo è proporzionale al quadrato dell'errore vecchio. Un errore di un'unità diventa, dopo un passo, qualche millesimo; un errore di un millesimo diventa qualche milionesimo. È una convergenza molto più rapida di quella del metodo di bisezione, che restringe l'intervallo di metà a ogni passo e guadagna una cifra decimale ogni tre o quattro passi. La formula mostra anche che, partendo da un valore positivo, tutte le approssimazioni dopo il primo passo sono per eccesso, perché $e^2/(2x)$ è positivo.
+L'errore nuovo è proporzionale al quadrato dell'errore vecchio. Un errore di un'unità diventa, dopo un passo, qualche millesimo; un errore di un millesimo diventa qualche miliardesimo. È una convergenza molto più rapida di quella del metodo di bisezione, che restringe l'intervallo di metà a ogni passo e guadagna una cifra decimale ogni tre o quattro passi. La formula mostra anche che, partendo da un valore positivo, tutte le approssimazioni dopo il primo passo sono per eccesso, perché $e^2/(2x)$ è positivo.
 
 Il metodo ha bisogno soltanto di divisioni e medie, e per questo è stato usato per secoli, prima delle calcolatrici. È ancora oggi, in forme raffinate, uno dei procedimenti con cui i calcolatori estraggono le radici quadrate: lo stesso schema, applicato ad altre equazioni, si chiama metodo di Newton.
 
@@ -78,7 +78,7 @@ Primo passo: $\frac12\left(3+\frac{10}{3}\right)=\frac{19}{6}\approx3{,}16667$. 
 ::: esercizio La partenza sbagliata [medio]
 Che cosa accade se si calcola $\sqrt{10}$ partendo da $x_0=10$, un valore molto lontano?
 >>> soluzione
-I passi danno 5,5, poi circa 3,659, poi circa 3,196, poi circa 3,1624: il metodo converge anche da lontano, ma i primi passi guadagnano poco, perché la formula $e^2/(2x)$ dimezza circa l'errore finché questo è grande. Una buona stima iniziale, ottenuta con i quadrati perfetti, risparmia i passi più lenti.
+I passi danno 5,5, poi circa 3,659, poi circa 3,196, poi circa 3,1625: il metodo converge anche da lontano, ma i primi passi guadagnano poco, perché la formula $e^2/(2x)$ dimezza circa l'errore finché questo è grande. Una buona stima iniziale, ottenuta con i quadrati perfetti, risparmia i passi più lenti.
 :::
 
 ::: esercizio La temperatura e il suono [medio]

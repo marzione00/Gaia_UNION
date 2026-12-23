@@ -7,7 +7,7 @@ livello: base
 minuti: 25
 luogo: sito:relitto
 concetti: piano inclinato con attrito; diagramma di corpo libero; peso e massa; tensione di fili e funi; strategia per risolvere un problema di dinamica
-fonti: Libro della galassia, capitolo «Forze e leggi di Newton», paragrafi «Il diagramma di corpo libero» e «Errori frequenti»; registro dell'officina di {{colonia}}, voce sul recupero del trasportatore
+fonti: Libro della galassia, capitolo «Forze e leggi di Newton», paragrafi «Il diagramma di corpo libero» e «Errori tipici da riconoscere»; registro dell'officina di {{colonia}}, voce sul recupero del trasportatore
 c-pe: 1400*g
 c-tst: 0.05*1400*g
 c-par: 1400*g*sin(25*pi/180)
@@ -35,11 +35,11 @@ L'errore grande, però, è un altro. La squadra aveva trattato la salita come un
 - resistenza al rotolamento: $0{,}05 \times 1400 \times {{g|2}} \times \cos 25^\circ \approx {{att|0}}$ N;
 - tensione minima per salire a velocità costante: la somma, circa {{tv|0}} N.
 
-La tensione necessaria era circa {{rap|1}} volte quella stimata, e superava il carico di rottura del cavo. Il cavo ha retto i primi metri soltanto perché il verricello, all'avvio, aveva tirato piano e il trasportatore era rimasto quasi fermo, trattenuto in parte dall'attrito delle ruote bloccate dal fango. Appena il trasportatore ha cominciato a muoversi, la tensione richiesta ha superato i 5000 N.
+La tensione necessaria era circa {{rap|1}} volte quella stimata, e superava il carico di rottura del cavo. Il cavo ha retto i primi metri soltanto perché il verricello, all'avvio, aveva tirato piano e il trasportatore era rimasto quasi fermo, trattenuto in parte dalle ruote incastrate nella ghiaia. Appena il trasportatore ha cominciato a muoversi, la tensione richiesta ha superato i 5000 N.
 
 ## Perché l'errore è frequente {#perche}
 
-L'errore nasce da un'abitudine. In piano, il peso è perpendicolare al moto e il suo lavoro è nullo, e chi traina un carrello su una strada orizzontale deve vincere soltanto le resistenze, e una piccola forza basta. Questa esperienza quotidiana suggerisce che il peso conti poco per chi traina, e l'intuizione resta valida finché la strada è piana. Su una pendenza, una parte del peso diventa una forza lungo il moto, e su una rampa di 25 gradi questa parte è circa il 42 per cento del peso intero: molto più delle resistenze.
+L'errore nasce da un'abitudine. In piano, il peso è perpendicolare al moto e il suo lavoro è nullo: chi traina un carrello su una strada orizzontale deve vincere soltanto le resistenze, e una piccola forza basta. Questa esperienza quotidiana suggerisce che il peso conti poco per chi traina, e l'intuizione resta valida finché la strada è piana. Su una pendenza, una parte del peso diventa una forza lungo il moto, e su una rampa di 25 gradi questa parte è circa il 42 per cento del peso intero: molto più delle resistenze.
 
 Hanna Kowalczyk, che segue i ragazzi dell'officina per la sicurezza del lavoro, aggiunge un'osservazione dal suo campo. Lo stesso errore si commette quando si spinge una carrozzina su una rampa d'accesso: una pendenza che sembra modesta, all'occhio, richiede una spinta molte volte superiore a quella in piano, e le norme sulle rampe per le carrozzine fissano pendenze massime basse proprio per questo motivo.
 

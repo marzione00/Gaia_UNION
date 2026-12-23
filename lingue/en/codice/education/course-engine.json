@@ -1,0 +1,18 @@
+{
+ "Unità sconosciuta": "Unknown unit",
+ "Registro dei percorsi non valido": "Invalid study register",
+ "Attività non valida: ": "Invalid activity: ",
+ "Percorso non valido: ": "Invalid study: ",
+ "Spiegazioni mancanti: ": "Missing explanations: ",
+ "ABCD": null,
+ "Verifica non valida: ": "Invalid quiz: ",
+ "Rimandi non validi: ": "Invalid cross-references: ",
+ "Percorsi di studio non validi": "Invalid study paths",
+ "Fonte non HTTPS": "Source without HTTPS",
+ "Previsione non valida": "Invalid prediction",
+ "Scenario non valido": "Invalid scenario",
+ "Formula prima una previsione per i parametri correnti.": "First make a prediction for the current parameters.",
+ "Risposta non valida": "Invalid answer",
+ "Servono l’attività completata, tutte le risposte corrette, un diario di almeno 60 caratteri e il riconoscimento dei limiti.": "You need the activity completed, all the answers correct, a journal of at least 60 characters and the limits acknowledged.",
+ "Servono A e B distinti, tutte le risposte corrette, un diario di almeno 60 caratteri e il riconoscimento dei limiti.": "You need A and B to be different, all the answers correct, a journal of at least 60 characters and the limits acknowledged."
+}

@@ -7,7 +7,7 @@ livello: approfondisci
 minuti: 50
 luogo: raro:cristalli
 concetti: soglia d'errore; precisione di copiatura; crescita geometrica; ribozima polimerasi
-fonti: M. Eigen, Naturwissenschaften 58, 465 (1971); M. Eigen, P. Schuster, The Hypercycle, 1979; Libro della galassia, capitolo «Il mondo a RNA», sezione La soglia d'errore
+fonti: M. Eigen, Naturwissenschaften 58, 465 (1971); M. Eigen, P. Schuster, The Hypercycle, 1979; Libro della galassia, capitolo «Il mondo a RNA», sezione Ribozimi che copiano l'RNA
 c-gr: g/9.81
 ---
 
@@ -29,7 +29,7 @@ Le altre copie finiscono fra le varianti.
 
 ## Il bilancio {#bilancio}
 
-Il numero di molecole funzionali cambia di ciclo in ciclo secondo
+Il numero di molecole funzionali, in rapporto a quello delle varianti, cambia di ciclo in ciclo secondo
 
 $$N_{n+1} = s \, Q \, N_n ,$$
 
@@ -96,11 +96,11 @@ Per conservare un genoma lungo serve precisione alta; per avere precisione alta 
 | precisione alta | enzimi complessi |
 | enzimi complessi | genoma lungo |
 
-Il ciclo si chiude, e la soluzione che Eigen propose nel 1979 con Peter Schuster è l'**ipercicolo**: un insieme di molecole corte, ciascuna sotto soglia, che si aiutano a vicenda in un anello di catalisi.
+Il ciclo si chiude, e la soluzione che Eigen sviluppò dal 1977 con Peter Schuster è l'**iperciclo**: un insieme di molecole corte, ciascuna sotto soglia, che si aiutano a vicenda in un anello di catalisi.
 
 Ogni molecola resta abbastanza corta da essere conservata, e l'insieme porta più informazione di ciascuna.
 
-Il modello ha un difetto noto: un ipercicolo è vulnerabile ai parassiti, cioè a molecole che ricevono aiuto senza darne, e la sua stabilità richiede compartimenti.
+Il modello ha un difetto noto: un iperciclo è vulnerabile ai parassiti, cioè a molecole che ricevono aiuto senza darne, e la sua stabilità richiede compartimenti.
 
 ## La verifica sui dati del laboratorio {#verifica}
 
@@ -116,7 +116,7 @@ Le prime due righe hanno lunghezze osservate minori delle previste, e la ragione
 
 La terza riga coincide, e questa coincidenza è notevole: il ribozima polimerasi del 2013 copia esattamente la lunghezza che la soglia permette, come se la selezione in provetta lo avesse portato al limite.
 
-Vogt chiude la dimostrazione con questa osservazione, perché suggerisce che la soglia sia un vincolo attivo invece che teorico.
+Vogt chiude la dimostrazione con un'avvertenza: la coincidenza dipende dal vantaggio stimato, e con un vantaggio di 5 la lunghezza prevista scenderebbe a 145 nucleotidi. Il confronto indica quindi soltanto che la soglia è vicina.
 
 ## Domande {#esercizi}
 
@@ -135,5 +135,5 @@ Dimezzare il tasso di errore, perché raddoppia la lunghezza massima, mentre rad
 ::: esercizio Il paradosso e l'iperciclo [avanzato]
 Spiegare il paradosso di Eigen e perché l'iperciclo lo risolve solo in parte.
 >>> soluzione
-Il paradosso è circolare: un genoma lungo richiede precisione alta, la precisione alta richiede enzimi di correzione, e quegli enzimi richiedono un genoma lungo per essere codificati. L'iperciclo spezza il cerchio distribuendo l'informazione su più molecole corte, ciascuna sotto la propria soglia, che si catalizzano a vicenda in un anello: l'insieme porta più informazione di qualunque singola molecola, senza che nessuna violi la soglia.
+Il paradosso è circolare: un genoma lungo richiede precisione alta, la precisione alta richiede enzimi di correzione, e quegli enzimi richiedono un genoma lungo per essere codificati. L'iperciclo spezza il cerchio distribuendo l'informazione su più molecole corte, ciascuna sotto la propria soglia, che si catalizzano a vicenda in un anello: l'insieme porta più informazione di qualunque singola molecola, senza che nessuna violi la soglia. La soluzione è parziale perché l'anello è vulnerabile ai parassiti, cioè a molecole che ricevono aiuto senza darne, e resiste soltanto se ogni insieme è chiuso in un compartimento.
 :::

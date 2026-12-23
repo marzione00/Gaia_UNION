@@ -17,7 +17,7 @@ L'acqua delle serre di {{colonia}} viene dal ghiaccio estratto nelle valli, e qu
 
 Sodio e potassio sono metalli alcalini, con un solo elettrone esterno e un'energia di ionizzazione bassa, 496 e 419 kilojoule per mole. Entrambi formano ioni con carica $+1$ e configurazione da gas nobile: $\mathrm{Na^+}$ come il neon, $\mathrm{K^+}$ come l'argon. La differenza sta nelle dimensioni. Con sei atomi di ossigeno attorno, lo ione sodio ha un raggio di circa 102 picometri, lo ione potassio di circa 138: il potassio ha un guscio in più, e la crescita della carica efficace non basta a compensarlo. Lo stesso vale per il magnesio e il calcio, nel gruppo 2: lo ione $\mathrm{Mg^{2+}}$ misura circa 72 picometri, lo ione $\mathrm{Ca^{2+}}$ circa 100.
 
-Trentasei picometri sono meno della metà del raggio di un atomo di idrogeno. Eppure le cellule li riconoscono con una precisione straordinaria.
+Trentasei picometri sono circa due terzi del raggio di Bohr, la dimensione di un atomo di idrogeno. Eppure le cellule li riconoscono con una precisione straordinaria.
 
 ## L'acqua attorno agli ioni {#idratazione}
 

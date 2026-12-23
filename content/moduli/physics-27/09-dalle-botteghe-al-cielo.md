@@ -41,7 +41,7 @@ William Herschel, musicista divenuto astronomo, costruì nella seconda metà del
 
 ## Il vetro argentato {#vetro}
 
-Nel 1857 il fisico francese Léon Foucault mostrò come fare specchi di vetro ricoperti da un velo d'argento, molto più leggeri e riflettenti di quelli di metallo, e inventò la prova con la lama che permette di controllarne la forma con precisione. Da allora i grandi telescopi a specchio superarono rapidamente quelli a lenti. Il più grande rifrattore mai costruito, quello di Yerkes del 1897, ha un obiettivo di un metro; gli specchi arrivarono a cinque metri a Monte Palomar nel 1948, e oggi superano i dieci metri, divisi in segmenti. Nel 1990 il primo grande telescopio spaziale, Hubble, portò uno specchio di due metri e mezzo sopra l'atmosfera.
+Nel 1857 il fisico francese Léon Foucault mostrò come fare specchi di vetro ricoperti da un velo d'argento, molto più leggeri e riflettenti di quelli di metallo, e inventò la prova con la lama che permette di controllarne la forma con precisione. Da allora i grandi telescopi a specchio superarono rapidamente quelli a lenti. Il più grande rifrattore mai costruito, quello di Yerkes del 1897, ha un obiettivo di un metro; gli specchi arrivarono a cinque metri a Monte Palomar nel 1948, e oggi superano i dieci metri, divisi in segmenti. Nel 1990 il primo grande telescopio spaziale, Hubble, portò uno specchio di due metri e quaranta sopra l'atmosfera.
 
 ## Riassunto {#riassunto}
 

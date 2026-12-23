@@ -125,8 +125,8 @@ L'ultima riga richiederebbe quattro anni terrestri di osservazione per un solo p
 | Esito | Numero di pianeti |
 |---|---|
 | atmosfera rilevata | 2 |
-| atmosfera esclusa | 3 |
-| misura indeterminata | 6 |
+| atmosfera esclusa | 9 |
+| misura indeterminata | 6, esclusi dagli undici |
 
 La terza riga comprende i pianeti con meno di sessanta transiti raccolti, e il verbale annota che un esito indeterminato non va contato come un'esclusione.
 

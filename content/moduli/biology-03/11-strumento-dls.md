@@ -7,7 +7,7 @@ livello: applica
 minuti: 40
 luogo: sito:stazione
 concetti: vescicola; liposoma; micella; concentrazione micellare critica; doppio strato
-fonti: D. A. Skoog, F. J. Holler, S. R. Crouch, Principles of Instrumental Analysis, 7ª edizione, Cengage, 2018, capitolo 34, capitolo 34; S. E. Maurer, D. W. Deamer, Self-Assembly of Amphiphilic Molecules, Life 1 (2011) 34-48; A. D. Bangham, M. M. Standish, J. C. Watkins, Diffusion of Univalent Ions across the Lamellae of Swollen Phospholipids, Journal of Molecular Biology 13 (1965) 238-252; Libro della galassia, capitolo «Membrane e protocellule», sezione «Misurare le vescicole»
+fonti: D. A. Skoog, F. J. Holler, S. R. Crouch, Principles of Instrumental Analysis, 7ª edizione, Cengage, 2018, capitolo 34; I. A. Chen, P. Walde, From Self-Assembled Vesicles to Protocells, Cold Spring Harbor Perspectives in Biology 2 (2010) a002170; A. D. Bangham, M. M. Standish, J. C. Watkins, Diffusion of Univalent Ions across the Lamellae of Swollen Phospholipids, Journal of Molecular Biology 13 (1965) 238-252; Libro della galassia, capitolo «Membrane e protocellule», sezione «Micelle, doppi strati e vescicole»
 ---
 
 ## Il problema {#problema}
@@ -68,7 +68,7 @@ Il quaderno dei confini elenca tre modi in cui lo strumento fuorvia, e la stazio
 
 Tre accorgimenti, che Jun-ho Pak ha introdotto dopo il terzo risultato incoerente.
 
-**Filtrare prima.** La sospensione passa attraverso un filtro da 5 micrometri, che elimina gli aggregati grandi senza toccare le vescicole.
+**Filtrare prima.** La sospensione passa attraverso un filtro da 5 micrometri, che elimina gli aggregati grandi senza toccare la maggior parte delle vescicole.
 
 **Confrontare con il conteggio.** Un campione su cinque viene osservato anche al microscopio con la colorazione, e la dimensione media al microscopio viene confrontata con quella dello strumento.
 
@@ -83,7 +83,7 @@ La tabella riporta una serie di misure con i tre controlli applicati.
 | pozza laterale | 2 800 | 0,51 | 2 650 |
 | sospensione filtrata | 680 | 0,19 | 710 |
 
-Le righe con polidispersità alta sono quelle in cui il microscopio conferma meglio, perché le vescicole sono grandi abbastanza da vedersi; nella prima riga il microscopio è inutile e lo strumento è affidabile.
+Le righe con polidispersità alta sono quelle in cui il microscopio serve, perché le vescicole sono grandi abbastanza da vedersi; nella prima riga il microscopio è inutile e lo strumento è affidabile.
 
 I due metodi si completano, e il quaderno prescrive di usarli insieme.
 

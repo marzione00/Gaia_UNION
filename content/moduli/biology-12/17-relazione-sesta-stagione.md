@@ -77,7 +77,7 @@ La quarta riga resta aperta oltre i tredici milligray, dose che i pozzi non ragg
 
 | Grandezza | Valore del programma | Valore di letteratura |
 |---|---|---|
-| resa di rotture per gray | 40 per genoma | 35-45 |
+| resa di rotture per gray | 0,04 per genoma | 0,035-0,045 |
 | dose di raddoppio del controllo | 1,96 mGy | 1,5-3 mGy |
 | rapporto fra ceppo potenziato e controllo | 48 | 30-100 |
 

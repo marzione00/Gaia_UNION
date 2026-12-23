@@ -48,7 +48,7 @@ Ivano e Meruen ripetono il conteggio per una settimana, alla stessa ora, e annot
 
 ## Il significato di una riga {#significato}
 
-Ogni traccia diritta è la prova di un muone nato a qualche decina di chilometri di quota e sopravvissuto grazie alla dilatazione dei tempi. Nel suo sistema di riferimento ha vissuto meno di due microsecondi, e l'atmosfera, contratta dal suo moto, era sottile come un muro. Il fattore di Lorentz necessario, alcune centinaia, corrisponde a energie di decine di miliardi di elettronvolt: le righe di goccioline nella scatola di plastica sono il segno di particelle più energetiche di quelle prodotte da qualunque macchina della colonia.
+Ogni traccia diritta è la prova di un muone nato a qualche decina di chilometri di quota e sopravvissuto grazie alla dilatazione dei tempi. Nel suo sistema di riferimento ha vissuto meno di due microsecondi, e l'atmosfera, contratta dal suo moto, era spessa poco più di un centinaio di metri. Il fattore di Lorentz necessario, alcune centinaia, corrisponde a energie di decine di miliardi di elettronvolt: le righe di goccioline nella scatola di plastica sono il segno di particelle più energetiche di quelle prodotte da qualunque macchina della colonia.
 
 Meruen chiede se la camera possa funzionare anche al {{villaggio}}. Ivano risponde che sì, se c'è corrente per la cella e per la ventola, e promette di costruirne una seconda.
 

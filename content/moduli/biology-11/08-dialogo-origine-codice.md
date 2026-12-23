@@ -7,7 +7,7 @@ livello: approfondisci
 minuti: 40
 luogo: sito:osservatorio
 concetti: codice genetico; degenerazione del codice; varianti del codice; firma biologica
-fonti: F. H. C. Crick, Journal of Molecular Biology 38, 367 (1968); S. J. Freeland, L. D. Hurst, Journal of Molecular Evolution 47, 238 (1998); Libro della galassia, capitolo «DNA, codice genetico ed espressione», sezione L'origine del codice
+fonti: F. H. C. Crick, Journal of Molecular Biology 38, 367 (1968); S. J. Freeland, L. D. Hurst, Journal of Molecular Evolution 47, 238 (1998); J. Fredens et al., Nature 569, 514 (2019); Libro della galassia, capitolo «DNA, codice genetico ed espressione», sezione L'origine del codice
 c-gr: g/9.81
 ---
 
@@ -52,7 +52,7 @@ L'obiezione che Venkataraman riconosce è la scala dei tempi: l'ottimizzazione r
 | posizione fra i primi un decimillesimo | da spiegare | spiegata |
 | assenza di un percorso dimostrato | compatibile | da spiegare |
 
-Le righe si dividono due a tre, con una a favore di Dulac, e il verbale annota che la graduatoria dipende da quanto peso si dia all'ultima riga.
+Le righe si dividono tre a tre, e il verbale annota che la bilancia dipende da quanto peso si dia all'ultima.
 
 ## Il punto di Wisniewski {#wisniewski}
 
@@ -94,16 +94,16 @@ Il verbale allega i dati su cui Dulac e Venkataraman concordano, cioè le misure
 | naturale | nessuno | 100 % |
 | con un codone di arresto raro riassegnato | UAG | 94 % |
 | con un codone di arresto riassegnato e usi residui rimossi | UAG | 98 % |
-| con un codone frequente riassegnato | AGG | 61 % |
-| con due codoni frequenti riassegnati | AGG e AGA | letale |
+| con due codoni eliminati da tutto il genoma | UCG e UCA | 62 % |
+| con un codone frequente riassegnato senza riscrivere il genoma | CUG | letale |
 
-La progressione lungo la colonna quantifica il congelamento: il costo cresce con la frequenza del codone, e diventa letale quando i codoni toccati sono due.
+La progressione lungo la colonna quantifica il congelamento: il costo cresce con la frequenza del codone. Riscrivere diciottomila posizioni rallenta la crescita di oltre un terzo, e riassegnare un codone frequente senza riscriverle uccide la cellula.
 
 | Codone | Occorrenze per genoma batterico | Costo misurato |
 |---|---|---|
 | UAG | 320 | 6 % |
-| AGG | 10 400 | 39 % |
-| AGA | 12 800 | letale in combinazione |
+| UCG e UCA | 18 000 | 38 % |
+| CUG | 70 000 | letale |
 
 La correlazione fra le due colonne è il contenuto quantitativo dell'argomento di Dulac.
 
@@ -111,9 +111,9 @@ Venkataraman accetta il dato e osserva che riguarda una cellula moderna con quat
 
 | Numero di geni | Occorrenze attese di un codone | Costo atteso di una riassegnazione |
 |---|---|---|
-| 100 | 260 | basso |
-| 1 000 | 2 600 | medio |
-| 4 000 | 10 400 | alto |
+| 100 | 500 | basso |
+| 1 000 | 5 000 | medio |
+| 4 000 | 20 000 | alto |
 
 La prima riga sostiene la sua posizione: in una cellula primordiale il congelamento sarebbe stato molto più debole, quindi la selezione avrebbe avuto spazio per ottimizzare.
 

@@ -1,7 +1,7 @@
 ---
 id: m07
 titolo: Gli esponenti presi dall'equazione
-sottotitolo: Un errore annotato nel registro del faro di {{pianeta}}: una previsione sul tempo di una reazione fatta leggendo gli ordini nei coefficienti dell'equazione bilanciata, una scorta consumata in un terzo del tempo previsto e la misura che ha rimesso le cose a posto
+sottotitolo: Un errore annotato nel registro del faro di {{pianeta}}: una previsione sul tempo di una reazione fatta leggendo gli ordini nei coefficienti dell'equazione bilanciata, una scorta consumata in metà del tempo previsto e la misura che ha rimesso le cose a posto
 tipo: errore
 livello: base
 minuti: 35
@@ -11,7 +11,7 @@ fonti: K. J. Laidler, Chemical Kinetics, 3ª edizione, Harper and Row, 1987, cap
 ---
 ## L'annotazione {#annotazione}
 
-Il faro che segna l'imbocco della valle di {{pianeta}} ha un generatore chimico di riserva, che produce calore facendo reagire due soluzioni conservate in serbatoi separati. Il registro riporta, con la data di due mesi fa, questa annotazione del custode di turno: «Caricati i serbatoi al doppio della concentrazione per avere il quadruplo di autonomia, come dalla legge cinetica. Autonomia effettiva: metà di quella prevista. Rivedere il calcolo.»
+Il faro che segna l'imbocco della valle di {{pianeta}} ha un generatore chimico di riserva, che produce calore facendo reagire due soluzioni conservate in serbatoi separati. Il registro riporta, con la data di due mesi fa, questa annotazione del custode di turno: «Caricato il serbatoio di A al doppio della concentrazione per avere il quadruplo di calore e il doppio di autonomia, come dalla legge cinetica. Autonomia effettiva: metà di quella prevista, e calore soltanto raddoppiato. Rivedere il calcolo.»
 
 Rasmus Thorvald porta la pagina in classe insieme al foglio dei conti.
 
@@ -25,7 +25,7 @@ e il custode aveva scritto la legge cinetica leggendo gli esponenti nei coeffici
 
 $$v = k\,[\mathrm{A}]^2[\mathrm{B}] .$$
 
-Con quella legge, raddoppiando la concentrazione di A la velocità diventa quattro volte maggiore, e il custode ne aveva dedotto che il generatore avrebbe consumato il reagente quattro volte più in fretta, dando però il quadruplo di calore al secondo e un'autonomia complessivamente maggiore.
+Con quella legge, raddoppiando la concentrazione di A la velocità diventa quattro volte maggiore, e il custode ne aveva dedotto che il generatore avrebbe consumato il reagente quattro volte più in fretta, dando però il quadruplo di calore al secondo e, per via delle moli raddoppiate, il doppio di autonomia.
 
 ## Dove sta l'errore {#errore}
 
@@ -35,7 +35,7 @@ La misura al banco, fatta con il metodo delle velocità iniziali, ha dato per qu
 
 $$v = k\,[\mathrm{A}][\mathrm{B}] ,$$
 
-cioè ordine uno rispetto ad A. Raddoppiando A la velocità raddoppia soltanto, e il generatore consuma il reagente a un ritmo doppio invece che quadruplo. Da lì la discrepanza nell'autonomia.
+cioè ordine uno rispetto ad A. Raddoppiando A la velocità raddoppia soltanto, e il generatore consuma il reagente a un ritmo doppio invece che quadruplo. Da lì la discrepanza nel calore prodotto.
 
 ## Il meccanismo {#meccanismo}
 

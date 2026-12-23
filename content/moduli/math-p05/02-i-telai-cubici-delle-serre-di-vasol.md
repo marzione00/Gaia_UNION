@@ -45,7 +45,7 @@ Il campo generato da $\alpha$ contiene entrambe le radici e coincide con $K$.
 
 Per trovare un'equazione razionale di $\alpha$ si eleva al quadrato, $\alpha^2=5+2\sqrt6$, si isola il radicale e si eleva ancora: $(\alpha^2-5)^2=24$, cioè
 $$\alpha^4-10\alpha^2+1=0.$$
-I quattro automorfismi mandano $\alpha$ in $\sqrt2+\sqrt3$, $-\sqrt2+\sqrt3$, $\sqrt2-\sqrt3$ e $-\sqrt2-\sqrt3$, tutti distinti e tutti radici dello stesso polinomio. Nessun polinomio razionale di grado minore può annullare $\alpha$, perché allora $\mathbb Q(\alpha)$ si descriverebbe con meno di quattro potenze indipendenti, mentre ha dimensione quattro. Il polinomio trovato è quindi il polinomio minimo di $\alpha$, e le sue quattro radici sono i coniugati algebrici di $\alpha$. Il nome estende la coniugazione quadratica: qui un numero ha tre compagni, e il loro numero coincide con il grado del campo.
+I quattro automorfismi mandano $\alpha$ in $\sqrt2+\sqrt3$, $-\sqrt2+\sqrt3$, $\sqrt2-\sqrt3$ e $-\sqrt2-\sqrt3$, tutti distinti e tutti radici dello stesso polinomio. Nessun polinomio razionale di grado minore può annullare $\alpha$, perché allora $\mathbb Q(\alpha)$ si descriverebbe con meno di quattro potenze indipendenti, mentre ha dimensione quattro. Il polinomio trovato è quindi il polinomio minimo di $\alpha$, e le sue quattro radici sono i coniugati algebrici di $\alpha$. Il nome estende la coniugazione quadratica: qui un numero ha tre compagni, e contando anche lui i coniugati sono quattro, quanti il grado del campo.
 
 ## Il gruppo e le formule {#galois}
 

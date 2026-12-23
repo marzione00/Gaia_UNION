@@ -19,7 +19,7 @@ Questo modulo ricostruisce come si è arrivati a quel foglio, come le sue previs
 
 All'inizio dell'Ottocento si conoscevano una cinquantina di elementi, e i chimici cercavano un ordine nelle loro proprietà. Nel 1829 Johann Wolfgang Döbereiner notò che alcuni elementi simili formano gruppi di tre, come litio, sodio e potassio, o cloro, bromo e iodio, in cui la massa atomica dell'elemento centrale è vicina alla media delle altre due. Per il cloro, il bromo e lo iodio la media delle masse estreme vale circa 81,2, e il bromo ha massa 79,9.
 
-Nel 1865 John Newlands ordinò gli elementi per massa crescente e notò che le proprietà sembravano ripetersi ogni otto posizioni, come le note di una scala musicale. Quando presentò la sua legge delle ottave alla Società chimica di Londra, un collega gli chiese con ironia se avesse provato a ordinarli in ordine alfabetico. L'idea era giusta per i primi elementi e falliva per quelli più pesanti, dove le ripetizioni si allungano; la Società rifiutò di pubblicare il lavoro, e riconobbe il merito di Newlands soltanto vent'anni dopo.
+Nel 1865 John Newlands ordinò gli elementi per massa crescente e notò che le proprietà sembravano ripetersi ogni otto posizioni, come le note di una scala musicale. Quando presentò la sua legge delle ottave alla Società chimica di Londra, un collega gli chiese con ironia se avesse provato a ordinarli in ordine alfabetico. L'idea era giusta per i primi elementi e falliva per quelli più pesanti, dove le ripetizioni si allungano; la Società rifiutò di pubblicare il lavoro, e il merito di Newlands fu riconosciuto soltanto vent'anni dopo, con una medaglia della Royal Society.
 
 ## La tavola di Mendeleev {#mendeleev}
 

@@ -101,7 +101,7 @@ Le tre righe coprono l'intervallo plausibile, e Adeyemi annota nel registro dell
 | Proxima b | circa 30 | 2,8×10⁴ |
 | un pianeta di stella M1 | circa 8 | 7,5×10³ |
 
-L'ultima riga è l'unico caso in cui la perdita calcolata resta sotto il decimo di quella dei primi, e il registro delle nane annota che le due atmosfere rilevate appartengono proprio a pianeti di stelle di questa classe.
+L'ultima riga è l'unico caso in cui la perdita calcolata resta sotto il decimo di quella dei primi, e il registro delle nane annota che una delle due atmosfere rilevate appartiene proprio a un pianeta di stella di questa classe.
 
 | Grandezza | Pianeti di stelle M0 e M1 | Di stelle da M5 a M8 |
 |---|---|---|
@@ -124,10 +124,10 @@ La terza riga è il modo in cui il programma usa il calcolo, perché un limite s
 
 | Pianeta | Perdita al limite in un miliardo di anni | Massa dell'atmosfera rilevata | Esito |
 |---|---|---|---|
-| il primo con atmosfera | 8,8×10²⁰ chilogrammi | circa 6×10¹⁸ | sopravvivenza non spiegata dal limite |
-| il secondo con atmosfera | 8,8×10²⁰ | circa 4×10¹⁸ | la stessa |
+| il primo con atmosfera | 2,4×10²⁰ chilogrammi | circa 6×10¹⁸ | sopravvivenza non spiegata dal limite |
+| il secondo con atmosfera | 6,3×10²⁰ | circa 4×10¹⁸ | la stessa |
 
-Le due righe mostrano che il limite supera la massa rilevata di oltre due ordini di grandezza, e il registro delle nane annota che l'efficienza effettiva deve dunque essere molto minore di un decimo oppure l'atmosfera si è riformata.
+Le due righe mostrano che il limite supera la massa rilevata di uno o due ordini di grandezza, e il registro delle nane annota che l'efficienza effettiva deve dunque essere molto minore di un decimo oppure l'atmosfera si è riformata.
 
 ## Domande {#esercizi}
 

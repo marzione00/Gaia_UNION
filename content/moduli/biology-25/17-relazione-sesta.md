@@ -65,7 +65,7 @@ L'ultima riga riguarda le terrazze calde, dove le due sole anomalie disponibili 
 | effetto della copertura sulla nuvolosità | aperto |
 | bilancio complessivo delle retroazioni | aperto |
 
-La quarta riga è la maggiore incertezza delle stime, perché il contributo delle nubi all'albedo vale 0,0520 contro i 0,054 dell'intera copertura.
+La quarta riga è la maggiore incertezza delle stime, perché il contributo delle nubi all'albedo vale 0,0520 contro i 0,058 dell'intera copertura.
 
 | Grandezza aperta | Esperimento previsto |
 |---|---|
@@ -173,7 +173,7 @@ Perché vale più 0,55 su sei punti, e con sei punti occorre superare circa 0,81
 ::: esercizio Il peso delle nubi [avanzato]
 Perché l'effetto della copertura sulla nuvolosità è la maggiore incertezza delle stime?
 >>> soluzione
-Perché il contributo delle nubi all'albedo planetario vale 0,0520, cioè quasi quanto l'effetto dell'intera copertura vegetale, stimato in 0,054. Se una copertura più estesa aumentasse l'evaporazione e con essa la nuvolosità, l'effetto sull'albedo potrebbe raddoppiare, mentre se le nubi diventassero più basse e più calde l'effetto sull'emissione agirebbe in verso opposto. Nessuno dei due termini è stato misurato, quindi l'incertezza su di essi è dello stesso ordine della grandezza che il programma vuole determinare.
+Perché il contributo delle nubi all'albedo planetario vale 0,0520, cioè quasi quanto l'effetto dell'intera copertura vegetale, stimato in 0,058. Se una copertura più estesa aumentasse l'evaporazione e con essa la nuvolosità, l'effetto sull'albedo potrebbe raddoppiare, mentre se le nubi diventassero più basse e più calde l'effetto sull'emissione agirebbe in verso opposto. Nessuno dei due termini è stato misurato, quindi l'incertezza su di essi è dello stesso ordine della grandezza che il programma vuole determinare.
 :::
 
 ## Fonti {#fonti}

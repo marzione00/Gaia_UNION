@@ -77,7 +77,7 @@ La ramificazione cambia tutto, perché permette che un ramo resti corretto mentr
 | fotocopia | l'accumulo degli errori con le generazioni | l'assenza di selezione e la discretezza |
 | telefono senza fili | ogni copia è anche stampo | la ramificazione della popolazione |
 
-Nessuna delle tre copre la differenza fra crescita esponenziale e parabolica, e per quella Pinto usa un'immagine diversa: due colonie di formiche, una che raddoppia ogni ora e una che aggiunge sempre lo stesso numero di individui.
+Nessuna delle tre copre la differenza fra crescita esponenziale e parabolica, e per quella Pinto usa un'immagine diversa: due colonie di formiche, una che raddoppia ogni ora e una in cui il numero dei nuovi nati aumenta ogni ora della stessa quantità.
 
 L'immagine serve a far notare che la seconda, pur crescendo, perde terreno in proporzione, e che una selezione fra le due richiede la prima.
 

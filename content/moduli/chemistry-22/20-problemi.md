@@ -75,7 +75,7 @@ $0{,}576 \times 0{,}15 = 0{,}086$ moli al litro per unità di pH, al pKa dell'ac
 ::: esercizio Il tampone sbilanciato [base]
 Un tampone fosfato è preparato a pH 9,0. Perché è una cattiva idea?
 >>> soluzione
-Perché il pKa vale 7,20, quindi pH 9,0 è a 1,8 unità di distanza: il rapporto fra le due specie vale 63, la capacità è scesa sotto il sei per cento del massimo e il serbatoio acido è quasi vuoto.
+Perché il pKa vale 7,20, quindi pH 9,0 è a 1,8 unità di distanza: il rapporto fra le due specie vale 63, la capacità è scesa a circa il sei per cento del massimo e il serbatoio acido è quasi vuoto.
 :::
 
 ::: esercizio L'aggiunta di acido [medio]
@@ -115,9 +115,9 @@ Il rapporto vale $10^{5{,}00-4{,}74} = 1{,}82$. L'acetato vale $0{,}10 \times 1{
 :::
 
 ::: esercizio Il circuito che si impoverisce [medio]
-Un tampone carbonato 5,0 millimoli al litro a pH 6,35 perde il sessanta per cento del suo componente acido per ventilazione. Quanto vale la capacità residua, se il carbonio totale resta lo stesso?
+Un tampone carbonato 5,0 millimoli al litro a pH 6,35 perde il sessanta per cento del suo componente acido per ventilazione. Quanto vale la capacità residua?
 >>> soluzione
-Dopo la perdita, il rapporto fra bicarbonato e acido carbonico passa da 1 a 2,5, cioè il pH sale a 6,75 e la coppia lavora a 0,40 unità dal pKa. La capacità relativa vale $4 \times 0{,}398/(1{,}398)^2 = 0{,}815$, quindi 0,0023 moli al litro per unità di pH contro gli 0,0029 iniziali.
+Dopo la perdita restano 2,5 millimoli al litro di bicarbonato e 1,0 di acido carbonico: il rapporto passa da 1 a 2,5, cioè il pH sale a 6,75 e la coppia lavora a 0,40 unità dal pKa. La capacità relativa vale $4 \times 0{,}398/(1{,}398)^2 = 0{,}815$, e la concentrazione totale è scesa a 3,5 millimoli al litro, quindi la capacità vale 0,0016 moli al litro per unità di pH contro gli 0,0029 iniziali.
 :::
 
 ::: esercizio La curva di titolazione [avanzato]
@@ -147,5 +147,5 @@ Il rapporto vale $10^{7{,}40-6{,}10} = 20$, cioè venti a uno, molto fuori dall'
 ::: esercizio Il dimensionamento completo [avanzato]
 Una vasca da 500 litri a pH 6,8 riceve 0,0025 moli al litro al giorno di acido, tollera una deriva di 0,25 unità e contiene 1,0 millimoli al litro di calcio. Scegli la coppia, la concentrazione e l'intervallo fra i controlli, giustificando ciascuna scelta.
 >>> soluzione
-La coppia fosfato, con pKa 7,20, è a 0,4 unità dal pH voluto. Con controlli settimanali l'acido vale 0,0175 moli al litro e la capacità richiesta 0,070, che a 0,4 unità dal pKa richiede una concentrazione di $0{,}070/(0{,}576 \times 0{,}815) = 0{,}149$ molari. A quella concentrazione il fosfato precipiterebbe con il calcio, quindi i controlli vanno portati a due giorni, riducendo la concentrazione a 0,043 molari.
+La coppia fosfato, con pKa 7,20, è a 0,4 unità dal pH voluto. Con controlli settimanali l'acido vale 0,0175 moli al litro e la capacità richiesta 0,070, che a 0,4 unità dal pKa richiede una concentrazione di $0{,}070/(0{,}576 \times 0{,}815) = 0{,}149$ molari. A quella concentrazione il fosfato precipiterebbe con il calcio, e anche con controlli ogni due giorni, che la riducono a 0,043 molari, il quoziente resta quasi cinquanta volte il prodotto di solubilità del fosfato bicalcico. Si sceglie quindi un tampone organico che lasci il calcio in soluzione, con pKa vicino a 6,8: con controlli ogni due giorni bastano 0,035 molari.
 :::

@@ -33,7 +33,7 @@ Il vertice della parabola, $x=30$, è fuori dal dominio. Benedetta chiede dove s
 $$A(25)=25\cdot70=1750\ \text{metri quadrati}.$$
 Il minimo, sempre nel dominio, sta nell'estremo sinistro: $A(20)=20\cdot80=1600$. Tobia osserva che il vincolo sulla riva costa 50 metri quadrati rispetto al massimo libero, meno del 3%.
 
-Il caso insegna una regola generale. Il massimo di una funzione su un intervallo chiuso si trova nel vertice, se il vertice cade nell'intervallo, oppure in uno degli estremi. Cercare soltanto il vertice porterebbe a un recinto di 60 metri lungo la riva, che lascerebbe fuori dieci metri di cupole.
+Il caso insegna una regola generale. Il massimo di una parabola rivolta verso il basso su un intervallo chiuso si trova nel vertice, se il vertice cade nell'intervallo, oppure in uno degli estremi. Cercare soltanto il vertice porterebbe a un recinto di 60 metri lungo la riva, che lascerebbe fuori dieci metri di cupole.
 
 ## Un recinto curvo {#curvo}
 

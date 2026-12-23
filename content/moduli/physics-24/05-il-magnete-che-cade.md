@@ -58,7 +58,7 @@ Un'ultima verifica chiude l'esperimento. Tommaso taglia un tubo di rame per tutt
 
 ## Il freno delle gru {#gru}
 
-Tommaso riconosce nel tubo di rame il principio dei freni che Thandiwe gli ha mostrato sulle gru del porto di {{colonia}}. Sotto ogni gancio un disco d'alluminio gira fra i poli di un elettromagnete quando il carico scende. Le correnti parassite indotte nel disco lo frenano con una forza proporzionale alla velocità, come nel tubo: il carico scende a velocità costante, senza scosse e senza consumare pastiglie, e l'energia della discesa diventa calore nel disco, che un ventilatore raffredda. A gancio fermo il freno è inerte, perché senza moto il flusso resta costante; per tenere sospeso un carico serve un freno meccanico tradizionale, che entra in funzione quando il disco si ferma.
+Tommaso riconosce nel tubo di rame il principio dei freni che Thandiwe gli ha mostrato sulle gru del porto di {{colonia}}. Nell'argano di ogni gancio un disco d'alluminio gira fra i poli di un elettromagnete quando il carico scende. Le correnti parassite indotte nel disco lo frenano con una forza proporzionale alla velocità, come nel tubo: il carico scende a velocità costante, senza scosse e senza consumare pastiglie, e l'energia della discesa diventa calore nel disco, che un ventilatore raffredda. A gancio fermo il freno è inerte, perché senza moto il flusso resta costante; per tenere sospeso un carico serve un freno meccanico tradizionale, che entra in funzione quando il disco si ferma.
 
 ::: esercizio La potenza del freno [medio]
 Una cassa di 200 kg scende a 0,50 m/s frenata dal disco. Quale potenza si dissipa nel disco, con $g$ uguale a {{g|2}} m/s²?

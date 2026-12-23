@@ -51,7 +51,7 @@ All'avamposto abitato sulla collina, dove si raccolgono le misure delle stazioni
 
 **Ilse.** Il conto dice altro. Scende da un'altezza di {{hm|1}} metri partendo da ferma, con la stessa accelerazione. Il tempo di caduta è $\sqrt{2h/g}$, e se sostituisci l'altezza trovi di nuovo {{tu|2}} secondi. La salita è una caduta vista all'indietro nel tempo. Il volo intero dura circa {{tt|2}} secondi, e il sasso ti torna in mano alla stessa velocità con cui l'hai lanciato, 12 metri al secondo, verso il basso.
 
-**Nari.** Sempre? Anche con un sasso leggero, come una foglia secca?
+**Nari.** Sempre? Anche con qualcosa di leggero, come una foglia secca?
 
 **Ilse.** No, e hai fatto la domanda giusta. Tutto quello che ti ho detto vale se l'aria è trascurabile. Una foglia, o un sasso molto piatto lanciato forte, sente la resistenza dell'aria, che si oppone sempre alla velocità. In salita l'aria e la gravità frenano insieme, e la salita dura meno; in discesa l'aria frena e la gravità accelera, e la discesa dura di più. Il sasso torna in mano più lento di quanto è partito. La simmetria perfetta è una proprietà del modello senza aria.
 
@@ -65,7 +65,7 @@ All'avamposto abitato sulla collina, dove si raccolgono le misure delle stazioni
 
 ## Che cosa resta del dialogo {#resta}
 
-Nel lancio verticale, senza resistenza dell'aria, l'accelerazione è costante, uguale a $g$ e diretta verso il basso, in salita, in cima e in discesa. La velocità diminuisce linearmente, passa per lo zero nel punto più alto e diventa negativa. Il moto è simmetrico: la salita e la discesa durano lo stesso tempo, $v_0/g$, e il sasso torna al punto di partenza con la velocità iniziale cambiata di segno. L'altezza massima vale $v_0^2/(2g)$. La simmetria si rompe quando la resistenza dell'aria non è trascurabile. L'idea che un oggetto lanciato porti con sé una forza che si consuma è sbagliata: porta con sé una velocità, che la gravità cambia. La stessa analisi vale per ogni pianeta, con un valore diverso di $g$: su {{pianeta}}, con una gravità più debole di quella terrestre, lo stesso lancio sale più in alto e dura più a lungo, nello stesso rapporto inverso delle gravità. Un giocatore di palla arrivato dalla Terra deve imparare di nuovo i tempi dei suoi lanci, perché le traiettorie gli sembrano rallentate.
+Nel lancio verticale, senza resistenza dell'aria, l'accelerazione è costante, uguale a $g$ e diretta verso il basso, in salita, in cima e in discesa. La velocità diminuisce linearmente, passa per lo zero nel punto più alto e diventa negativa. Il moto è simmetrico: la salita e la discesa durano lo stesso tempo, $v_0/g$, e il sasso torna al punto di partenza con la velocità iniziale cambiata di segno. L'altezza massima vale $v_0^2/(2g)$. La simmetria si rompe quando la resistenza dell'aria non è trascurabile. L'idea che un oggetto lanciato porti con sé una forza che si consuma è sbagliata: porta con sé una velocità, che la gravità cambia. La stessa analisi vale per ogni pianeta, con un valore diverso di $g$: su {{pianeta}}, con una gravità più debole di quella terrestre, lo stesso lancio sale più in alto e dura più a lungo, nel rapporto inverso delle gravità. Un giocatore di palla arrivato dalla Terra deve imparare di nuovo i tempi dei suoi lanci, perché le traiettorie gli sembrano rallentate.
 
 ## Domande di controllo {#controllo}
 

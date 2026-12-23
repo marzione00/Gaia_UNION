@@ -43,7 +43,7 @@ Il campo della spedizione è una tenda rigida ancorata alla roccia, a tre giorni
 
 **Paloma.** Giusto. Sotto i venticinque giorni porti idrogeno, sopra porti il separatore. E ricorda che c'è anche la potenza: cento watt per un mese sono settantadue kilowattora, che il generatore deve dare.
 
-## Il controllo dei pannelli {#pannelli}
+## Lo zolfo nel circuito {#pannelli}
 
 **Yusra.** Una cosa non mi torna. Se l'idrogeno gira in circolo, a ogni passaggio raccoglie qualcosa dal letto di minerale. Polvere, forse zolfo.
 

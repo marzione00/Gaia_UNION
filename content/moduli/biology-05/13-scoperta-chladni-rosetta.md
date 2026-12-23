@@ -7,7 +7,7 @@ livello: base
 minuti: 40
 luogo: minore:cippo
 concetti: classificazione dei meteoriti; comete; missioni di ritorno di campioni; datazione radiometrica; meteorite di Murchison
-fonti: E. L. Chladni, Über den Ursprung der von Pallas gefundenen Eisenmassen, Riga, 1794; J.-B. Biot, Relation d'un voyage fait dans le département de l'Orne, Baudouin, 1803; C. T. Patterson, Age of Meteorites and the Earth, Geochimica et Cosmochimica Acta 10 (1956) 230-237; K. Kvenvolden e altri, Evidence for Extraterrestrial Amino-acids and Hydrocarbons in the Murchison Meteorite, Nature 228 (1970) 923-926; D. Brownlee e altri, Comet 81P/Wild 2 Under a Microscope, Science 314 (2006) 1711-1716; M. G. G. T. Taylor e altri, The Rosetta Mission: Results and Legacy, Philosophical Transactions of the Royal Society A 375 (2017) 20160262; Libro della galassia, capitolo «Meteoriti, comete e campioni di asteroidi», sezione «Classificare i meteoriti»
+fonti: E. L. Chladni, Über den Ursprung der von Pallas gefundenen Eisenmassen, Riga, 1794; J.-B. Biot, Relation d'un voyage fait dans le département de l'Orne, Baudouin, 1803; C. T. Patterson, Age of Meteorites and the Earth, Geochimica et Cosmochimica Acta 10 (1956) 230-237; K. Kvenvolden e altri, Evidence for Extraterrestrial Amino-acids and Hydrocarbons in the Murchison Meteorite, Nature 228 (1970) 923-926; D. Brownlee e altri, Comet 81P/Wild 2 Under a Microscope, Science 314 (2006) 1711-1716; M. G. G. T. Taylor e altri, The Rosetta Mission Orbiter Science Overview: The Comet Phase, Philosophical Transactions of the Royal Society A 375 (2017) 20160262; Libro della galassia, capitolo «Meteoriti, comete e campioni di asteroidi», sezione «Classificare i meteoriti»
 ---
 
 ## Chladni, 1794 {#chladni}
@@ -20,11 +20,11 @@ Ernst Chladni, fisico noto per i suoi studi sull'acustica, pubblicò nel 1794 un
 
 **Le testimonianze sono credibili.** Il loro accordo, da luoghi e secoli diversi, è un argomento a favore invece che contro.
 
-**Le masse ferrose trovate sono extraterrestri.** La loro composizione, con nichel, differisce da qualunque minerale terrestre noto.
+**Le masse ferrose trovate sono extraterrestri.** Sono state fuse, in luoghi lontani da vulcani e da fonderie, e le rocce vicine hanno tutt'altra composizione.
 
 **Le palle di fuoco e le pietre sono lo stesso fenomeno.**
 
-L'opuscolo fu accolto male, e la terza affermazione in particolare fu giudicata assurda.
+L'opuscolo fu accolto male, e la terza affermazione in particolare fu giudicata assurda. La prova chimica arrivò nel 1802, quando Edward Howard trovò nichel nei meteoriti che aveva analizzato.
 
 ## L'Aigle, 1803 {#aigle}
 
@@ -52,7 +52,7 @@ Studiando quella contaminazione scoprì che l'aria conteneva piombo in quantità
 
 ## Murchison, 1969 {#murchison}
 
-Il modulo sui capitoli ha raccontato la caduta, e il cippo riporta la data perché quel caso cambiò l'astrobiologia.
+Il secondo modulo ha raccontato la caduta, e il cippo riporta la data perché quel caso cambiò l'astrobiologia.
 
 Prima del 1969 la presenza di amminoacidi nei meteoriti era stata riportata e sempre attribuita a contaminazione.
 
@@ -78,7 +78,7 @@ Stardust ha fornito i minerali di alta temperatura che hanno cambiato i modelli 
 
 Casimir Nowak porta le classi al cippo e fa notare una regolarità.
 
-Ogni passo è avvenuto quando una tecnica nuova ha reso decidibile una questione aperta: l'analisi chimica per Chladni, la spettrometria di massa per Patterson, la cromatografia per Murchison, i veicoli spaziali per le comete.
+Ogni passo è avvenuto quando una tecnica nuova ha reso decidibile una questione aperta: l'analisi chimica per le pietre di Chladni, la spettrometria di massa per Patterson, la cromatografia per Murchison, i veicoli spaziali per le comete.
 
 La seconda regolarità è che tre dei cinque passi hanno richiesto di risolvere un problema di contaminazione prima di ottenere il risultato.
 

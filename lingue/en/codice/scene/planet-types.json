@@ -1,0 +1,13 @@
+{
+ "Terrestre": "Terrestrial",
+ "Oceanico": "Oceanic",
+ "Desertico": "Desert",
+ "Roccioso": "Rocky",
+ "Craterizzato": "Cratered",
+ "Glaciale": "Glacial",
+ "Vulcanico": "Volcanic",
+ "Atmosfera acida": "Acid atmosphere",
+ "Gigante gassoso": "Gas giant",
+ "Gigante con anelli": "Ringed giant",
+ "Gigante ghiacciato": "Ice giant"
+}

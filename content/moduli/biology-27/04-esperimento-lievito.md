@@ -141,9 +141,9 @@ La terza riga corrisponde alla media di A, e il volume si ottiene dalla formula 
 |---|---|---|---|
 | volume finale | 1 207 centimetri cubi | 607 | 2,0 |
 | tempo per raggiungerlo | 60 minuti | meno di 1 | oltre 60 |
-| volume al quinto minuto | circa 110 | 606 | 0,18 |
+| volume al quinto minuto | circa 12 | 503 | 0,02 |
 
-L'ultima riga mostra il capovolgimento: nei primi minuti la sorgente chimica produce cinque volte più gas di quella biologica, e dopo un'ora il rapporto si è invertito.
+L'ultima riga mostra il capovolgimento: nei primi minuti la sorgente chimica produce quaranta volte più gas di quella biologica, e dopo un'ora il rapporto si è invertito.
 
 | Conclusione | Fondamento |
 |---|---|

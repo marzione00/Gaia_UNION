@@ -76,7 +76,7 @@ Il quaderno riporta la regola che la stazione applica: fino a cento gradi di int
 
 La derivazione si verifica sui dati, e il controllo è un esercizio che Kwame assegna ogni anno.
 
-Per la dimerizzazione del biossido di azoto, la costante cinetica diretta a 25 gradi vale $4{,}5\times10^{8}$ litri per mole e per secondo, e quella della dissociazione del dimero $1{,}4\times10^{5}$ al secondo. Il rapporto vale $3{,}2\times10^{3}$ litri per mole, che è la costante di equilibrio misurata a quella temperatura.
+Per la dimerizzazione del biossido di azoto, la costante cinetica diretta a 25 gradi vale $4{,}5\times10^{8}$ litri per mole e per secondo, e quella della dissociazione del dimero $2{,}1\times10^{6}$ al secondo. Il rapporto vale $2{,}1\times10^{2}$ litri per mole, che è la costante di equilibrio misurata a quella temperatura.
 
 Le energie di attivazione misurate valgono 2 kilojoule per mole per la dimerizzazione, che è praticamente senza barriera, e 59 per la dissociazione. La differenza vale meno 57 kilojoule per mole, in accordo con l'entalpia di reazione tabulata di meno 57,2.
 

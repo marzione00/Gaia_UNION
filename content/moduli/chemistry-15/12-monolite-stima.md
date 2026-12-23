@@ -25,9 +25,9 @@ Con una densità del granito di 2700 chilogrammi per metro cubo, la massa è di 
 
 ## Secondo passo: la roccia dell'ossigeno {#roccia}
 
-L'impianto consuma circa 31 tonnellate di minerale per ogni tonnellata d'ossigeno, come mostra il quaderno di marcia: dieci volte più del necessario stechiometrico, perché la resa complessiva della catena è del 30 per cento circa. Con una tonnellata d'ossigeno al mese, la colonia scava 372 tonnellate di minerale all'anno, e in un secolo 37 200 tonnellate.
+L'impianto consuma circa 31 tonnellate di minerale per ogni tonnellata d'ossigeno, come mostra il quaderno di marcia: più di tre volte il necessario stechiometrico, perché la resa complessiva della catena è del 30 per cento circa. Con una tonnellata d'ossigeno al mese, la colonia scava 372 tonnellate di minerale all'anno, e in un secolo 37 200 tonnellate.
 
-Il confronto dà 37 200 su 280 000, cioè il 13 per cento: in cento anni la colonia asporterebbe circa un ottavo del monolite. Un cubo di quella massa misurerebbe una ventina di metri di lato.
+Il confronto dà 37 200 su 280 000, cioè il 13 per cento: in cento anni la colonia asporterebbe circa un ottavo del monolite. Un cubo di quella massa misurerebbe circa ventiquattro metri di lato.
 
 ## Terzo passo: che cosa cambierebbe la resa {#resa}
 
@@ -43,13 +43,13 @@ Anche nel caso perfetto resterebbero 11 200 tonnellate, perché il limite ultimo
 
 ## Quarto passo: che cosa resta dopo {#resta}
 
-La roccia scavata non sparisce. Ogni tonnellata d'ossigeno lascia circa 29 tonnellate di residuo solido, fra ilmenite non reagita, ferro, biossido di titanio e ganga. Il ferro va alla fonderia e il biossido di titanio al laboratorio, ma le due voci insieme sono meno di una tonnellata, e il resto va messo da qualche parte.
+La roccia scavata non sparisce. Ogni tonnellata d'ossigeno lascia circa 29 tonnellate di residuo solido, fra ilmenite non reagita, ferro, biossido di titanio e ganga. La parte di ferro e di biossido di titanio che la fonderia e il laboratorio riescono a usare è meno di una tonnellata, e il resto va messo da qualche parte.
 
-Gli studenti stimano il cumulo. Trentacinquemila tonnellate di residuo in un secolo, con una densità apparente del materiale macinato di circa 1600 chilogrammi per metro cubo, fanno circa 22 000 metri cubi: un cono alto dodici metri e largo ottanta alla base. Il quaderno di marcia dell'impianto chiama quel cumulo «sterile 1», e la sua crescita è l'unico bilancio di materia della colonia che si misura con il teodolite.
+Gli studenti stimano il cumulo. Trentacinquemila tonnellate di residuo in un secolo, con una densità apparente del materiale macinato di circa 1600 chilogrammi per metro cubo, fanno circa 22 000 metri cubi: un cono alto tredici metri e largo ottanta alla base. Il quaderno di marcia dell'impianto chiama quel cumulo «sterile 1», e la sua crescita è l'unico bilancio di materia della colonia che si misura con il teodolite.
 
 ## Quinto passo: il fattore E della colonia {#fattore}
 
-L'ultimo conto traduce la stima nell'indicatore dei capitoli. Il fattore E è il rapporto fra la massa degli scarti e quella del prodotto: qui, 29 tonnellate di residuo per una tonnellata d'ossigeno, cioè un fattore E intorno a 29. È un valore da chimica fine, lontano da quelli dei prodotti di massa, e per un processo che fornisce l'aria da respirare resta alto.
+L'ultimo conto traduce la stima nell'indicatore dei moduli. Il fattore E è il rapporto fra la massa degli scarti e quella del prodotto: qui, 29 tonnellate di residuo per una tonnellata d'ossigeno, cioè un fattore E intorno a 29. È un valore da chimica fine, lontano da quelli dei prodotti di massa, e per un processo che fornisce l'aria da respirare resta alto.
 
 Elif chiude con l'osservazione che dà il senso all'escursione. Il monolite è rimasto in piedi perché la sua roccia resiste; la colonia, in un secolo, sposterà una massa paragonabile alla sua ottava parte, e lo farà senza vento e senza acqua, soltanto con l'energia dei pannelli e con il lavoro di poche decine di persone. Su questa scala una resa migliore smette di essere un dettaglio di laboratorio.
 

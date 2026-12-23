@@ -7,7 +7,7 @@ livello: approfondisci
 minuti: 55
 luogo: sito:osservatorio
 concetti: lavoro delle forze dissipative; potenza; rendimento; costo energetico; diagrammi di energia potenziale; punti di inversione; energia potenziale gravitazionale e velocità di fuga; conservazione dell'energia meccanica
-fonti: Libro della galassia, capitolo «Lavoro ed energia», paragrafi «Potenza, rendimento e costo energetico», «Diagrammi di energia ed equilibrio» e «Gravitazione come applicazione energetica»; J. Watt e la definizione del cavallo vapore, in R. L. Hills, Power from Steam (Cambridge University Press, 1989); D. Kleppner, R. Kolenkow, An Introduction to Mechanics (Cambridge University Press, 2014), capitolo 5
+fonti: Libro della galassia, capitolo «Lavoro ed energia», paragrafi «Potenza, rendimento e costo energetico», «Diagrammi di energia ed equilibrio» e «Gravitazione come applicazione energetica, rotazione e sistemi»; J. Watt e la definizione del cavallo vapore, in R. L. Hills, Power from Steam (Cambridge University Press, 1989); D. Kleppner, R. Kolenkow, An Introduction to Mechanics (Cambridge University Press, 2014), capitolo 5
 c-pg: 2400*g*12/60
 c-pf: 0.01*2400*g*180/60
 c-pt: 2400*g*12/60+0.01*2400*g*180/60
@@ -40,7 +40,7 @@ Due argani che sollevano lo stesso carrello alla stessa quota compiono lo stesso
 
 $$ P = \frac{W}{\Delta t} . $$
 
-La potenza si misura in watt, un joule al secondo. Il nome ricorda James Watt, che alla fine del Settecento, per vendere le sue macchine a vapore, le confrontava con i cavalli che sostituivano, e introdusse il cavallo vapore, circa 746 watt.
+La potenza si misura in watt, un joule al secondo. Il nome ricorda James Watt, che alla fine del Settecento, per vendere le sue macchine a vapore, le confrontava con i cavalli che sostituivano, e introdusse il cavallo vapore, circa 746 watt nella versione britannica.
 
 Per una forza che spinge un corpo a velocità costante nella propria direzione, il lavoro in un intervallo breve vale la forza per lo spostamento, e la potenza vale la forza per la velocità, $P = F\, v$. La formula spiega perché un motore di potenza limitata può tirare un carico grande soltanto lentamente: a parità di potenza, forza e velocità sono inversamente proporzionali.
 

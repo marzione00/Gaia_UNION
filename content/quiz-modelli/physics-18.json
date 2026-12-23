@@ -219,7 +219,7 @@
    ],
    "answer": "lung*alfa*dt/1000",
    "check": "risposta*1000-lung*alfa*dt",
-   "prompt": "Una barra lunga \\({{lung}}\\) centimetri ha coefficiente di dilatazione lineare \\({{alfa}}\\) milionesimi per grado e si scalda di \\({{dt}}\\) gradi. Di quanti micrometri si allunga?",
+   "prompt": "Una barra lunga \\({{lung}}\\) millimetri ha coefficiente di dilatazione lineare \\({{alfa}}\\) milionesimi per grado e si scalda di \\({{dt}}\\) gradi. Di quanti micrometri si allunga?",
    "explanation": "L’allungamento vale \\(\\alpha L\\Delta T={{alfa}}\\cdot{{lung}}\\cdot{{dt}}/1000={{risposta}}\\) micrometri.",
    "format": "\\({{valore}}\\ \\mathrm{\\mu m}\\)",
    "distractors": [
@@ -233,11 +233,11 @@
     },
     {
      "value": "lung",
-     "why": "Quella è la lunghezza di partenza, in centimetri."
+     "why": "Quella è la lunghezza di partenza, in millimetri."
     },
     {
      "value": "lung*alfa*dt/100",
-     "why": "Il coefficiente si legge in milionesimi per grado."
+     "why": "I milionesimi di millimetro si dividono per mille per avere micrometri."
     }
    ]
   },
@@ -902,38 +902,47 @@
       5,
       8,
       10,
+      16,
       20,
       25,
+      32,
       40,
       50,
+      80,
       100,
       125,
+      160,
       200,
       250,
-      500
+      400,
+      500,
+      625,
+      800,
+      1250,
+      1600,
+      2000,
+      2500
      ]
     },
     {
      "name": "fat",
      "values": [
-      1000,
-      10000
+      1000
      ]
     }
    ],
    "guards": [
     "abs(nsigma)",
     "abs(fat)",
-    "max(0,1-abs(fat-round(fat/nsigma)*nsigma))",
     "abs(fat/nsigma-nsigma)",
     "abs(fat/nsigma-fat)",
     "abs(fat/nsigma-nsigma*fat)"
    ],
    "answer": "fat/nsigma",
    "check": "risposta*nsigma-fat",
-   "prompt": "In un gas il prodotto fra densità numerica e sezione d’urto vale \\({{nsigma}}\\) per metro. Quanto vale il cammino libero medio, in millesimi di metro se il fattore di scala vale \\({{fat}}\\)?",
-   "explanation": "Il cammino libero medio è l’inverso di quel prodotto: \\({{fat}}/{{nsigma}}={{risposta}}\\) nelle unità scelte, quindi un gas più rarefatto lascia volare più a lungo.",
-   "format": "\\({{valore}}\\)",
+   "prompt": "In un gas il prodotto fra densità numerica e sezione d’urto vale \\({{nsigma}}\\) per metro. Quanto vale il cammino libero medio, in millimetri?",
+   "explanation": "Il cammino libero medio è l’inverso di quel prodotto: \\({{fat}}/{{nsigma}}={{risposta|2}}\\) millimetri, quindi un gas più rarefatto lascia volare più a lungo.",
+   "format": "\\({{valore|2}}\\ \\mathrm{mm}\\)",
    "distractors": [
     {
      "value": "nsigma*fat",
@@ -945,7 +954,7 @@
     },
     {
      "value": "fat",
-     "why": "Quello è il fattore di scala."
+     "why": "Quelli sono i millimetri contenuti in un metro."
     },
     {
      "value": "fat/nsigma*2",

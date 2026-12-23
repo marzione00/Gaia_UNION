@@ -29,7 +29,7 @@ La stella porta sul pianeta un flusso di circa {{S|0}} watt per metro quadrato, 
 
 $$t \approx \frac{8{,}9\cdot10^{8}\ \text{J}}{60\ \text{W}} \approx 1{,}5\cdot10^{7}\ \text{s} ,$$
 
-circa 170 giorni terrestri. Su {{pianeta}}, dove l'anno dura quasi dodici anni terrestri e ogni stagione circa tre, la lastra sparisce entro la prima metà della primavera.
+circa 170 giorni terrestri. Su {{pianeta}}, dove l'anno dura quasi dodici anni terrestri e ogni stagione circa tre, la lastra sparisce entro il primo quinto della primavera.
 
 ## Perché la lastra lascia passare la luce {#trasparenza}
 
@@ -45,7 +45,7 @@ ventimila metri cubi per ogni metro quadrato di lastra: una colonna di gas alta 
 
 ## Quinto passo: il confronto con l'aria {#aria}
 
-L'aria che sta sopra un metro quadrato di {{pianeta}} pesa, con una pressione di circa 2240 pascal e una gravità di {{g|2}} metri al secondo quadrato, circa {{col|0}} chilogrammi. Una lastra spessa un metro contiene quindi circa cinque volte la massa dell'aria che la sovrasta. Le calotte coprono soltanto una piccola parte del pianeta, ma la loro massa basta a cambiare la pressione di tutta l'atmosfera: in autunno, mentre crescono, la pressione al suolo scende, e risale in primavera, quando il gas torna nell'aria. Su Marte la pressione media varia così di circa un quarto nel corso dell'anno.
+L'aria che sta sopra un metro quadrato di {{pianeta}} ha, con una pressione di circa 2240 pascal e una gravità di {{g|2}} metri al secondo quadrato, una massa di circa {{col|0}} chilogrammi. Una lastra spessa un metro contiene quindi circa cinque volte la massa dell'aria che la sovrasta. Le calotte coprono soltanto una piccola parte del pianeta, ma la loro massa basta a cambiare la pressione di tutta l'atmosfera: in autunno, mentre crescono, la pressione al suolo scende, e risale in primavera, quando il gas torna nell'aria. Su Marte la pressione media varia così di circa un quarto nel corso dell'anno.
 
 ## Che cosa si impara {#lezione}
 

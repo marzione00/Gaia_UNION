@@ -80,7 +80,7 @@ Curva di titolazione di $25{,}00\un{mL}$ di acido cloridrico $0{,}100\un{M}$ con
 
 Tre distinzioni raccolgono la maggior parte degli errori di questo capitolo.
 
-**pH e capacità.** Il primo dice dove la soluzione sta, la seconda quanto resiste a muoversi. Sono grandezze indipendenti: il punto del circuito con il pH più alto ha la capacità più bassa.
+**pH e capacità.** Il primo dice dove la soluzione sta, la seconda quanto resiste a muoversi. Sono grandezze indipendenti: il punto del circuito con la capacità più bassa ha un pH del tutto ordinario.
 
 **Correggere il pH e ricostituire il tampone.** La prima operazione riporta la lettura al valore voluto e lascia la capacità dov'era; la seconda riporta la concentrazione totale al valore di progetto senza cambiare la lettura.
 
@@ -103,5 +103,5 @@ Il punto di equivalenza è la condizione stechiometrica in cui il titolante egua
 ::: esercizio I due pKa del carbonato [avanzato]
 Perché il sistema carbonato ha due intervalli di tamponamento, e perché uno solo è utile nelle serre?
 >>> soluzione
-Perché l'acido carbonico è diprotico, con pKa 6,35 e 10,33, quindi tampona attorno a entrambi. Nelle serre, che lavorano fra 5,8 e 6,5, soltanto il primo è utile, e la perdita di anidride carbonica all'aria sposta il sistema verso il secondo.
+Perché l'acido carbonico è diprotico, con pKa 6,35 e 10,33, quindi tampona attorno a entrambi. Nelle serre, che lavorano fra 5,8 e 6,5, soltanto il primo è utile, e la perdita di anidride carbonica all'aria lo impoverisce mese dopo mese.
 :::

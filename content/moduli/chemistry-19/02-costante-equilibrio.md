@@ -68,7 +68,7 @@ Tomás Enquist la usa per le sorgenti. La dissoluzione del calcare in acqua carb
 
 $$\mathrm{CaCO_3(s)} + \mathrm{CO_2(aq)} + \mathrm{H_2O} \rightleftharpoons \mathrm{Ca^{2+}} + 2\,\mathrm{HCO_3^-} ,$$
 
-si ottiene sommando la dissoluzione del carbonato, la prima e la seconda dissociazione dell'acido carbonico combinate opportunamente. La costante risultante, a 25 gradi, vale circa $4{,}5\times10^{-5}$, e il valore è il cardine di tutti i conti sulle terrazze di travertino.
+si ottiene sommando la dissoluzione del carbonato, la prima e la seconda dissociazione dell'acido carbonico combinate opportunamente. La costante risultante, a 25 gradi, vale circa $3{,}0\times10^{-5}$, e il valore è il cardine di tutti i conti sulle terrazze di travertino.
 
 ## Dalla concentrazione alla pressione {#kp}
 
@@ -114,7 +114,7 @@ Nadia assegna come controllo un esercizio semplice: riportare lo stesso valore m
 
 ## Che cosa cambia la costante e che cosa no {#cosa}
 
-L'elenco che segue riassume il capitolo e anticipa il pianeta successivo.
+L'elenco che segue riassume il modulo e anticipa il pianeta successivo.
 
 Cambiano la costante: la temperatura, il verso in cui la reazione è scritta, i coefficienti scelti per bilanciarla, la convenzione sullo stato standard.
 
@@ -144,9 +144,9 @@ La costante risultante vale
 
 $$K = \frac{K_{ps} K_1}{K_2} = \frac{3{,}3\times10^{-9} \times 4{,}3\times10^{-7}}{4{,}7\times10^{-11}} = 3{,}0\times10^{-5} ,$$
 
-in accordo con il valore riportato più sopra entro l'incertezza delle costanti tabulate.
+in accordo con il valore riportato più sopra.
 
-Il procedimento merita due osservazioni. La prima è che le specie da semplificare indicano quali reazioni combinare: si parte dalla reazione voluta e si cercano i passaggi che eliminano le specie indesiderate. La seconda è che le incertezze si moltiplicano insieme alle costanti, quindi una costante combinata da tre valori al cinque per cento porta un'incertezza vicina al quindici.
+Il procedimento merita due osservazioni. La prima è che le specie da semplificare indicano quali reazioni combinare: si parte dalla reazione voluta e si cercano i passaggi che eliminano le specie indesiderate. La seconda è che le incertezze si moltiplicano insieme alle costanti, quindi una costante combinata da tre valori al cinque per cento porta un'incertezza che può arrivare al quindici.
 
 ## Domande {#esercizi}
 

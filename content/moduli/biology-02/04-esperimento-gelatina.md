@@ -7,7 +7,7 @@ livello: base
 minuti: 45
 luogo: sito:serre
 concetti: rapporto fra superficie e volume; diffusione; legge di Fick; limite di dimensione
-fonti: S. Vogel, Life in Moving Fluids, 2ª edizione, Princeton University Press, 1994, capitolo 5, capitolo 5; H. C. Berg, Random Walks in Biology, Princeton University Press, 1993, capitoli 1 e 2, capitolo 1; N. A. Campbell, J. B. Reece, Biology, 12ª edizione, Pearson, 2021, capitoli 6 e 7, capitolo 7; Libro della galassia, capitolo «Cellule, scala e superficie», sezione «Un'esperienza: cubi di gelatina e cavolo rosso»
+fonti: S. Vogel, Life in Moving Fluids, 2ª edizione, Princeton University Press, 1994, capitolo 5; H. C. Berg, Random Walks in Biology, Princeton University Press, 1993, capitoli 1 e 2; N. A. Campbell, J. B. Reece, Biology, 12ª edizione, Pearson, 2021, capitoli 6 e 7; Libro della galassia, capitolo «Cellule, scala e superficie», sezione «Un'esperienza: cubi di gelatina e cavolo rosso»
 ---
 
 ## La domanda {#domanda}
@@ -71,7 +71,7 @@ La frazione di volume raggiunta, invece, dipende moltissimo dalla dimensione.
 | 20 | 8 000 | 4 204 | 53 % |
 | 40 | 64 000 | 18 882 | 30 % |
 
-Il cubo da cinque millimetri è completamente virato, perché 2,2 millimetri da ogni lato coprono i 2,5 del semilato. Il cubo da quaranta ha ancora il settanta per cento del volume intatto.
+Il cubo da cinque millimetri è virato quasi per intero, perché 2,2 millimetri da ogni lato coprono quasi tutti i 2,5 del semilato. Il cubo da quaranta ha ancora il settanta per cento del volume intatto.
 
 La conclusione che Saoirse fa scrivere è quella del capitolo: la diffusione rifornisce uno strato di spessore fissato dal tempo, e la frazione di volume rifornita dipende dal rapporto fra superficie e volume.
 
@@ -83,7 +83,7 @@ I reattori sono tubi di diametro 32 millimetri invece che vasche, e il motivo è
 
 Un tubo di 32 millimetri di diametro ha un rapporto di 125 metri quadrati per metro cubo; una vasca profonda trenta centimetri ne ha 3,3. La differenza di produttività per unità di volume è dello stesso ordine.
 
-Il prezzo è il costo del vetro e la difficoltà di pulizia, che il modulo sulla stima mette in conto.
+Il prezzo è il costo del vetro e la difficoltà di pulizia, che il reparto mette in conto ogni anno.
 
 ## Che cosa l'esperimento dimostra {#dimostra}
 

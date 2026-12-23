@@ -17,7 +17,7 @@ c-lu: sqrt(1.35*8.314*T/(co2*0.044+(1-co2)*0.028))/40000*1000
 ---
 ## Il relitto {#relitto}
 
-In un campo di lame di ghiaccio a est di {{colonia}}, dove il sole ha scolpito la neve in file di creste affilate alte fino a tre metri, giace il relitto di un drone da ricognizione, con un'elica spezzata e il muso schiacciato contro una lama. Il drone doveva sorvolare il campo a bassa quota per fotografarlo, mantenendosi sempre a tre metri dal suolo. Freya Halvorsen, che ha partecipato all'indagine sull'incidente, vi accompagna Davi Brandão.
+In un campo di lame di ghiaccio a est di {{colonia}}, dove il sole ha scolpito la neve in file di creste affilate alte fino a due metri e mezzo, giace il relitto di un drone da ricognizione, con un'elica spezzata e il muso schiacciato contro una lama. Il drone doveva sorvolare il campo a bassa quota per fotografarlo, mantenendosi sempre a tre metri dal suolo. Freya Halvorsen, che ha partecipato all'indagine sull'incidente, vi accompagna Davi Brandão.
 
 ## Che cosa accadde {#accadde}
 
@@ -80,5 +80,5 @@ Le sottostima: le eco tornano più in fretta, e il sensore, che usa una velocit�
 ::: esercizio Il laser al posto del suono [medio]
 Un altimetro laser misura il tempo di andata e ritorno della luce, a 300 000 km/s. Quanto vale quel tempo per un suolo a tre metri, e perché la temperatura dell'aria è irrilevante per la misura?
 >>> soluzione
-$2 \times 3/(3 \times 10^8) = 2 \times 10^{-8}$ s, venti nanosecondi. La velocità della luce nell'aria differisce da quella nel vuoto di meno di un decimillesimo, e la temperatura dell'aria la cambia ancora meno.
+$2 \times 3/(3 \times 10^8) = 2 \times 10^{-8}$ s, venti nanosecondi. La velocità della luce nell'aria del pianeta differisce da quella nel vuoto di meno di un decimillesimo, e la temperatura dell'aria la cambia ancora meno.
 :::

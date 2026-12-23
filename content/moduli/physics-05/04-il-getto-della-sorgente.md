@@ -50,7 +50,7 @@ L'intercetta dà l'angolo di uscita: $\tan\theta \approx 0{,}701$, cioè $\theta
 
 $$ v_0 = \sqrt{\frac{g}{2k\cos^2\theta}} \approx {{vv|2}}\ \mathrm{m/s} . $$
 
-La parabola prevede anche altre grandezze, confrontabili con le osservazioni. Il vertice si trova a $x = \tan\theta/(2k) \approx {{xh|2}}$ m dalla bocca, a un'altezza di circa {{hh|2}} m; il getto torna alla quota della bocca a circa {{xr|2}} m. Le misure ai paletti confermano il vertice fra il terzo e il quarto paletto, e la pozza, scavata dall'acqua nella roccia, si trova proprio a quattro metri dalla bocca, poco sotto la sua quota.
+La parabola prevede anche altre grandezze, confrontabili con le osservazioni. Il vertice si trova a $x = \tan\theta/(2k) \approx {{xh|2}}$ m dalla bocca, a un'altezza di circa {{hh|2}} m; il getto torna alla quota della bocca a circa {{xr|2}} m. Le misure ai paletti confermano il vertice accanto al quarto paletto, e la pozza, scavata dall'acqua nella roccia, si trova proprio a quattro metri dalla bocca, poco sotto la sua quota.
 
 ## Le incertezze {#incertezze}
 

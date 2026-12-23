@@ -11,7 +11,7 @@ fonti: IUPAC, Compendium of Chemical Terminology (Gold Book), versione elettroni
 ---
 ## Come usare il glossario {#uso}
 
-Il glossario raccoglie i termini dei moduli di {{pianeta}} in quattro gruppi: le grandezze e le unità, le relazioni fra massa e numero di particelle, le formule e le analisi, le reazioni e i gas. Ogni voce dà il significato secondo la terminologia della IUPAC e del Sistema internazionale, l'uso nella colonia e, quando c'è, l'equivoco da evitare. Alcune parole, come «peso molecolare» o «grammomolecola», sono ancora diffuse nei testi più vecchi: la voce corrispondente le segnala e indica il termine raccomandato.
+Il glossario raccoglie i termini dei moduli di {{pianeta}} in quattro gruppi: le grandezze e le unità, le relazioni fra massa e numero di particelle, le formule e le analisi, le reazioni e i gas. Ogni voce dà il significato secondo la terminologia della IUPAC e del Sistema internazionale, l'uso nella colonia e, quando c'è, l'equivoco da evitare. Alcune espressioni, come «peso molecolare», sono ancora diffuse nei testi più vecchi: la voce corrispondente le segnala e indica il termine raccomandato.
 
 ## Grandezze e unità {#grandezze}
 

@@ -20,7 +20,7 @@ c-fb: 3*2
 ---
 ## I razzi della stazione {#razzi}
 
-La stazione meteorologica sulla punta nord dell'isola lancia ogni settimana un razzo sonda, un cilindro di due metri con un motore a combustibile solido, che porta un pacco di strumenti fino a qualche chilometro di quota e lo lascia scendere appeso a un paracadute. Pavel Novák, che ne è responsabile, deve risolvere due problemi di natura opposta. Il primo riguarda gli urti: i carrelli che portano i razzi alla rampa si agganciano fra loro con un colpo, e il pacco degli strumenti, all'atterraggio, deve sopravvivere al contatto con il suolo. Il secondo riguarda la propulsione: un razzo è un sistema che perde massa mentre accelera, e la sua velocità finale dipende da quanta massa espelle e a quale velocità.
+La stazione meteorologica sulla punta nord dell'isola lancia ogni settimana un razzo sonda, un cilindro di due metri con un motore a combustibile solido, che porta un pacco di strumenti fino a qualche decina di chilometri di quota e lo lascia scendere appeso a un paracadute. Pavel Novák, che ne è responsabile, deve risolvere due problemi di natura opposta. Il primo riguarda gli urti: i carrelli che portano i razzi alla rampa si agganciano fra loro con un colpo, e il pacco degli strumenti, all'atterraggio, deve sopravvivere al contatto con il suolo. Il secondo riguarda la propulsione: un razzo è un sistema che perde massa mentre accelera, e la sua velocità finale dipende da quanta massa espelle e a quale velocità.
 
 Entrambi i problemi si risolvono con la conservazione della quantità di moto, completata da un'attenzione all'energia.
 

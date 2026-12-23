@@ -7,7 +7,7 @@ livello: applica
 minuti: 45
 luogo: sito:miniera
 concetti: acqua liquida in profondità; ambiente abitabile; diagramma di fase; fonti di energia per la vita
-fonti: P. Atkins, J. de Paula, Physical Chemistry, 11ª edizione, Oxford University Press, 2018, capitolo 3, capitolo 4; T. Gold, The Deep Hot Biosphere, PNAS 89 (1992) 6045-6049; C. E. Cleland, C. F. Chyba, Defining «Life», Origins of Life and Evolution of Biospheres 32 (2002) 387-393; Libro della galassia, capitolo «Che cos'è la vita», sezione «Acqua liquida in profondità»
+fonti: P. Atkins, J. de Paula, Physical Chemistry, 11ª edizione, Oxford University Press, 2018, capitoli 3 e 4; T. Gold, The Deep Hot Biosphere, PNAS 89 (1992) 6045-6049; C. E. Cleland, C. F. Chyba, Defining «Life», Origins of Life and Evolution of Biospheres 32 (2002) 387-393; Libro della galassia, capitolo «Che cos'è la vita», sezione «Acqua liquida in profondità»
 ---
 
 ## La domanda {#domanda}
@@ -70,25 +70,25 @@ Dividendo la superficie in tre fasce di uguale estensione, con le profondità cr
 | media latitudine | 1,03×10⁸ | 1 140 | 0,031 | 2,9×10⁶ |
 | alta latitudine | 1,03×10⁸ | 0 | 0,009 | 0 |
 
-Il totale vale $9{,}2\times10^{6}$ chilometri cubi, cioè poco meno di un decimo del volume degli oceani terrestri, che è di $1{,}34\times10^{9}$ chilometri cubi.
+Il totale vale $9{,}2\times10^{6}$ chilometri cubi, cioè meno dell'uno per cento del volume degli oceani terrestri, che è di $1{,}34\times10^{9}$ chilometri cubi.
 
 ## Il controllo {#controllo}
 
 Hanna Virtanen ha chiesto tre controlli, e due hanno cambiato il risultato.
 
-**Il primo controllo riguarda la porosità.** Il valore del tre per cento viene da due pozzi, entrambi scavati vicino alla colonia, dove la roccia è basalto. Se metà del pianeta fosse gabbro, con porosità dello 0,9 per cento, la stima calerebbe di un fattore tre.
+**Il primo controllo riguarda la porosità.** Il valore del tre per cento viene da due pozzi, entrambi scavati vicino alla colonia, dove la roccia è basalto. Se metà del pianeta fosse gabbro, con porosità dello 0,9 per cento e pori pieni al sessanta per cento, in quella metà l'acqua calerebbe di circa cinque volte.
 
 **Il secondo controllo riguarda il riempimento.** Il valore dello 0,8 presuppone che l'acqua ci sia. I pozzi hanno trovato acqua in cinque punti su sette, il che sostiene il valore e con un campione troppo piccolo per estenderlo al pianeta.
 
 **Il terzo controllo riguarda il limite inferiore.** Scendendo, la porosità continua a calare e la temperatura a salire. Oltre i dieci chilometri la temperatura supera i cento gradi e la porosità scende sotto lo 0,3 per cento: lo strato utile ha quindi un fondo, e la stima lo ha già incorporato fermandosi a quattromila metri.
 
-Rifatta la stima con la porosità del gabbro per metà della superficie, il totale scende a $4{,}1\times10^{6}$ chilometri cubi.
+Rifatta la stima con la porosità del gabbro per metà della superficie, il totale scende a $5{,}5\times10^{6}$ chilometri cubi.
 
 ## Che cosa significa per la vita {#vita}
 
-La stima dice che il pianeta contiene una quantità d'acqua liquida fra i quattro e i nove milioni di chilometri cubi, distribuita nei pori della roccia fra i due e i quattro chilometri di profondità.
+La stima dice che il pianeta contiene una quantità d'acqua liquida fra i cinque e i nove milioni di chilometri cubi, distribuita nei pori della roccia fra i due e i quattro chilometri di profondità.
 
-Quell'ambiente soddisfa tre dei quattro requisiti del capitolo: ha il solvente liquido, ha gli elementi in forma accessibile e ha condizioni compatibili con le molecole organiche, perché le temperature stanno fra zero e cinquanta gradi.
+Quell'ambiente soddisfa tre dei quattro requisiti del capitolo: ha il solvente liquido, ha gli elementi in forma accessibile e ha condizioni compatibili con le molecole organiche, perché le temperature stanno fra zero e quaranta gradi.
 
 Il quarto requisito, la fonte di energia, è quello incerto. In profondità non arriva luce, quindi servirebbe un disequilibrio chimico, per esempio fra idrogeno prodotto dalla reazione dell'acqua con le rocce e qualcosa che lo ossidi.
 
@@ -103,14 +103,14 @@ La stima si valuta meglio accanto ai numeri terrestri, che la tabella riporta.
 | oceani terrestri | 1,34×10⁹ | 96,5 % |
 | ghiacci terrestri | 2,4×10⁷ | 1,7 % |
 | acque sotterranee terrestri | 2,3×10⁷ | 1,7 % |
-| acqua nei pori delle rocce profonde | 2,5×10⁶ | 0,2 % |
-| stima per questo pianeta | 4-9×10⁶ | n.d. |
+| acqua nelle rocce cristalline profonde | 2×10⁷ | 1,4 % |
+| stima per questo pianeta | 5-9×10⁶ | n.d. |
 
-Il confronto più significativo è con la quarta riga. L'acqua che questo pianeta ospita nei pori profondi è dello stesso ordine di quella terrestre nella stessa situazione, forse un paio di volte maggiore.
+Il confronto più significativo è con la quarta riga. L'acqua che questo pianeta ospita nei pori profondi è da due a quattro volte meno di quella terrestre nella stessa situazione, una differenza modesta fra due mondi così diversi.
 
 La differenza sta in tutto il resto: la Terra ha oceani, questo pianeta ha ghiaccio e pori.
 
-La biosfera profonda terrestre, che vive proprio in quei 2,5 milioni di chilometri cubi, è stimata fra il dieci e il venti per cento della biomassa microbica del pianeta, cioè una quantità enorme distribuita a densità bassissime.
+La biosfera profonda terrestre, che vive proprio in quell'acqua e nei sedimenti, è stimata fra il cinque e il quindici per cento di tutta la biomassa della Terra, cioè una quantità enorme distribuita a densità bassissime.
 
 ## Quanto durerebbe la riserva {#durata}
 

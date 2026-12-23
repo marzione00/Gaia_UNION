@@ -27,7 +27,7 @@ L'energia termica, $RT$, vale circa 2,5 kilojoule per mole a 25 gradi: le forze 
 
 ## I numeri da ricordare {#numeri}
 
-Per far bollire una mole d'acqua servono 40,7 kilojoule, per rompere i suoi legami circa 927. Un legame a idrogeno fra due molecole d'acqua vale circa 20 kilojoule per mole; quello fra due atomi di argon, di sola dispersione, circa 1,2. Il ghiaccio, a zero gradi, ha una densità di 0,917 grammi per centimetro cubo, l'acqua 0,9998. La tensione superficiale dell'acqua vale 72 millinewton per metro, tre volte quella dell'etanolo e quattro volte quella dell'esano. Per molti liquidi l'entalpia di vaporizzazione divisa per la temperatura di ebollizione vale circa 87 joule per mole e per kelvin; per quelli con legami a idrogeno circa 105-110. Sotto l'aria di {{pianeta}}, circa {{pBar|1}} bar, l'acqua bolle intorno a 190 gradi.
+Per far bollire una mole d'acqua servono 40,7 kilojoule, per rompere i suoi legami circa 927. Un legame a idrogeno fra due molecole d'acqua vale circa 20 kilojoule per mole; l'attrazione fra due atomi di argon, di sola dispersione, circa 1,2. Il ghiaccio, a zero gradi, ha una densità di 0,917 grammi per centimetro cubo, l'acqua 0,9998. La tensione superficiale dell'acqua vale 72 millinewton per metro, tre volte quella dell'etanolo e quattro volte quella dell'esano. Per molti liquidi l'entalpia di vaporizzazione divisa per la temperatura di ebollizione vale circa 87 joule per mole e per kelvin; per quelli con legami a idrogeno circa 105-110. Sotto l'aria di {{pianeta}}, circa {{pBar|1}} bar, l'acqua bolle intorno a 190 gradi.
 
 ## Il metodo per confrontare {#metodo}
 

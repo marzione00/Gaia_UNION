@@ -22,7 +22,7 @@ Gli stessi campioni, misurati a undici anni di distanza, hanno dato eccessi dive
 | Campione | ee misurato nel 2015 (%) | ee misurato nel 2026 (%) |
 |---|---|---|
 | ghiaccio di cratere 1 | 0,9 | 0,4 |
-| ghiaccio di cratere 2 | 1,2 | 0,5 |
+| ghiaccio di cratere 2 | 1,8 | 0,5 |
 | piana esposta 1 | 3,4 | 2,7 |
 | piana esposta 2 | 3,1 | 2,6 |
 | racemo sintetico di controllo | 0,5 | 0,0 |
@@ -31,11 +31,11 @@ L'ultima riga è quella che ha dato la chiave: il racemo sintetico, che per cost
 
 La vecchia procedura introduceva quindi un'asimmetria apparente di mezzo punto percentuale.
 
-Sottraendo quella, i valori del 2015 diventano 0,4, 0,7, 2,9 e 2,6: in accordo con quelli del 2026 entro l'incertezza per tre campioni su quattro.
+Sottraendo quella, i valori del 2015 diventano 0,4, 1,3, 2,9 e 2,6: in accordo con quelli del 2026 entro l'incertezza per tre campioni su quattro.
 
 ## La racemizzazione {#racemizzazione}
 
-Il quarto campione, cratere 2, resta discordante anche dopo la correzione, e la spiegazione sta in un processo fisico.
+Il campione che avanza, cratere 2, resta discordante anche dopo la correzione, e la spiegazione sta in un processo fisico.
 
 La **racemizzazione** è la conversione spontanea di un enantiomero nell'altro, che porta qualunque miscela verso il racemo.
 
@@ -49,13 +49,13 @@ dove $k$ è la costante di racemizzazione e il fattore due viene dal fatto che o
 
 | Condizione | Tempo di dimezzamento dell'eccesso |
 |---|---|
-| acqua a 100 °C | ore |
+| acqua a 100 °C | settimane |
 | acqua a 20 °C | migliaia di anni |
 | acqua a 0 °C | centinaia di migliaia di anni |
 | ghiaccio a −80 °C | oltre un miliardo di anni |
 | campione secco a 20 °C | milioni di anni |
 
-Il campione del cratere 2 era stato conservato in un contenitore con una guarnizione difettosa, quindi si era in parte sciolto e ricongelato più volte.
+L'estratto del cratere 2, misurato sull'alanina, era rimasto per sei settimane in acqua a cento gradi per un guasto dell'estrattore, quindi buona parte del suo eccesso si era cancellata.
 
 ## Perché l'isovalina {#isovalina}
 
@@ -74,8 +74,8 @@ Il vantaggio è doppio.
 | alanina | sì | sì | no, due ragioni |
 | acido aspartico | sì | sì | no, due ragioni |
 | isovalina | no | no | sì |
-| acido alfa-metil-isoleucinico | no | no | sì |
-| acido 2-ammino-2-metilbutanoico | no | no | sì |
+| alfa-metilisoleucina | no | no | sì |
+| acido 2-ammino-2-metilpentanoico | no | no | sì |
 
 Le prime due righe spiegano perché un eccesso di acido aspartico in un meteorite richieda prove isotopiche aggiuntive prima di essere accettato.
 
@@ -89,7 +89,7 @@ La rianalisi ha mostrato che quel risultato conteneva due errori di segno oppost
 
 **Il primo errore.** La colonna cromatografica usata aveva un bias di più 0,5 per cento, come il racemo di controllo mostrava.
 
-**Il secondo errore.** Il campione era stato conservato umido per quattro mesi a venti gradi, e aveva perso per racemizzazione circa lo 0,5 per cento di eccesso.
+**Il secondo errore.** L'estratto, misurato sull'alanina, era rimasto per otto giorni in acqua a cento gradi, e aveva perso per racemizzazione circa lo 0,5 per cento di eccesso.
 
 I due effetti si erano compensati, e il risultato corretto per caso era stato preso come conferma della procedura.
 
@@ -101,7 +101,7 @@ Dopo quell'episodio la colonia ha adottato tre regole.
 
 **Prima regola.** Ogni serie include un racemo sintetico, e il suo scostamento da zero si sottrae da tutti i valori della serie invece di essere usato per scartare la serie, a meno che non superi l'uno per cento.
 
-**Seconda regola.** Ogni campione porta la storia termica completa, con le date di ogni scongelamento.
+**Seconda regola.** Ogni campione porta la storia termica completa, con la data e la durata di ogni riscaldamento.
 
 **Terza regola.** Ogni campione viene misurato su due molecole, una soggetta a racemizzazione e una no: se le due danno lo stesso eccesso, la storia termica è stata innocua; se la prima dà un eccesso minore, la differenza misura quanta racemizzazione è avvenuta.
 

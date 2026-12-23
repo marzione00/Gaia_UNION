@@ -28,7 +28,7 @@ La prima riga è il limite concettuale che genera gli altri: una datazione misur
 
 | Conseguenza del secondo limite | Entità |
 |---|---|
-| età oltre 3 miliardi ottenute da zirconi ereditati | 10 su 10 |
+| età oltre 3 miliardi ottenute da zirconi ereditati | 9 su 10 |
 | età oltre 3 miliardi da rocce in posto | 1, l'isocrona a 3,12 Ga |
 | rocce più antiche presenti in superficie | nessuna individuata |
 
@@ -127,7 +127,7 @@ La seconda riga descrive il lavoro proposto per le stagioni successive: depositi
 | età più antica misurata | 1,9 Ga | 3,42 Ga |
 | datazioni per stagione | 24 | 84 |
 
-Le quattro righe mostrano che i limiti strumentali si sono spostati di un fattore compreso fra tre e otto in quattro stagioni, mentre i limiti di principio elencati sopra sono rimasti identici.
+Le quattro righe mostrano che i limiti strumentali si sono spostati di un fattore compreso fra due e otto in quattro stagioni, mentre i limiti di principio elencati sopra sono rimasti identici.
 
 | Categoria di limite | Andamento |
 |---|---|

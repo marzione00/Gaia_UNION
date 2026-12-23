@@ -70,7 +70,7 @@ L'esempio ha percorso quattro operazioni sui polinomi: costruirli da un modello 
 
 ## Domande di controllo {#controllo}
 
-::: esercizio Una vasca più piccola [medio]
+::: esercizio Una vasca più larga [medio]
 Con il modello di Lucilla, quale volume ha una vasca larga 6 metri? Di quante volte supera il volume della vasca larga 3 metri, e perché il rapporto non è 2?
 >>> soluzione
 $V(6)=36\cdot9/4=81$ m³, e $V(3)=13{,}5$ m³: il rapporto è 6. Il volume è un polinomio di terzo grado, e raddoppiare la larghezza moltiplica il termine $x^3$ per 8 e il termine $3x^2$ per 4. Il rapporto complessivo sta fra 4 e 8, e qui vale 6; pensare che raddoppi significherebbe trattare il volume come una grandezza di primo grado.

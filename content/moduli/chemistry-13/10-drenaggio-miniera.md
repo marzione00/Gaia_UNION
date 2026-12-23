@@ -23,7 +23,7 @@ Ogni idrossido comincia a precipitare quando il quoziente di reazione raggiunge 
 
 $$[\mathrm{OH^-}] = \sqrt[3]{\frac{2{,}8\cdot10^{-39}}{9{,}0\cdot10^{-4}}} \approx 1{,}5\cdot10^{-12}\ \text{mol/L} ,$$
 
-cioè a un pH di circa 2,2: il ferro comincia a precipitare non appena l'acqua diventa un po' meno acida di com'è. Per il rame, con la radice quadrata, $[\mathrm{OH^-}] \approx 1{,}2\cdot10^{-8}$, pH circa 6,1. Per lo zinco, $[\mathrm{OH^-}] \approx 2{,}6\cdot10^{-7}$, pH circa 7,4. I tre metalli precipitano quindi in ordine, man mano che la calce alza il pH: prima il ferro, come fanghi rossastri, poi il rame, azzurro, infine lo zinco, bianco.
+cioè a un pH di circa 2,2: l'acqua della miniera, a pH 3, è già soprassatura, e il ferro vi resta disciolto soltanto perché a quell'acidità l'idrossido si forma con estrema lentezza; basta poca calce perché precipiti. Per il rame, con la radice quadrata, $[\mathrm{OH^-}] \approx 1{,}2\cdot10^{-8}$, pH circa 6,1. Per lo zinco, $[\mathrm{OH^-}] \approx 2{,}6\cdot10^{-7}$, pH circa 7,4. I tre metalli precipitano quindi in ordine, man mano che la calce alza il pH: prima il ferro, come fanghi rossastri, poi il rame, azzurro, infine lo zinco, bianco.
 
 ## Fino a dove spingere {#fine}
 
@@ -51,7 +51,7 @@ L'impianto lavora a pH 9,2, con un sensore che regola l'aggiunta della calce. Le
 
 ## I fanghi come risorsa {#fanghi}
 
-I fanghi della vasca di decantazione contengono ogni giorno qualche centinaio di grammi di idrossido di rame e alcuni chilogrammi di idrossido di zinco, insieme a molto idrossido di ferro. Halvor pensa di recuperarli con una nuova precipitazione frazionata: sciogliendo i fanghi in acido solforico, i tre metalli tornano in soluzione; alzando di nuovo il pH, ma questa volta per gradi, si fa precipitare prima il ferro, verso pH 3, poi il rame, verso pH 6, infine lo zinco, verso pH 8, e si separano i tre precipitati per filtrazione. Il metodo è lento e consuma acido e calce, ma su un pianeta dove ogni metallo va estratto con fatica, il rame e lo zinco recuperati dalle acque di scarico valgono la spesa.
+I fanghi della vasca di decantazione contengono ogni giorno circa tre chilogrammi di idrossido di rame e nove di idrossido di zinco, insieme a molto idrossido di ferro. Halvor pensa di recuperarli con una nuova precipitazione frazionata: sciogliendo i fanghi in acido solforico, i tre metalli tornano in soluzione; alzando di nuovo il pH, ma questa volta per gradi, si fa precipitare prima il ferro, verso pH 3, poi il rame, verso pH 6, infine lo zinco, verso pH 8, e si separano i tre precipitati per filtrazione. Il metodo è lento e consuma acido e calce, ma su un pianeta dove ogni metallo va estratto con fatica, il rame e lo zinco recuperati dalle acque di scarico valgono la spesa.
 
 ## Il ruolo dell'aria {#aria}
 

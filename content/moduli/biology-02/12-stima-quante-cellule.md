@@ -7,7 +7,7 @@ livello: applica
 minuti: 45
 luogo: sito:avamposto
 concetti: ordini di grandezza; rapporto fra superficie e volume; procarioti; eucarioti; teoria cellulare
-fonti: W. B. Whitman, D. C. Coleman, W. J. Wiebe, Prokaryotes: The Unseen Majority, PNAS 95 (1998) 6578-6583; Y. M. Bar-On, R. Phillips, R. Milo, The Biomass Distribution on Earth, PNAS 115 (2018) 6506-6511; N. A. Campbell, J. B. Reece, Biology, 12ª edizione, Pearson, 2021, capitoli 6 e 27, capitolo 27; Libro della galassia, capitolo «Cellule, scala e superficie», sezione «Una scala di grandezze»
+fonti: W. B. Whitman, D. C. Coleman, W. J. Wiebe, Prokaryotes: The Unseen Majority, PNAS 95 (1998) 6578-6583; Y. M. Bar-On, R. Phillips, R. Milo, The Biomass Distribution on Earth, PNAS 115 (2018) 6506-6511; N. A. Campbell, J. B. Reece, Biology, 12ª edizione, Pearson, 2021, capitoli 6 e 27; Libro della galassia, capitolo «Cellule, scala e superficie», sezione «Una scala di grandezze»
 ---
 
 ## Tre stime in scala crescente {#tre}
@@ -33,7 +33,7 @@ Il conto per tipo cellulare dà un risultato migliore, e la tabella lo riporta.
 
 Il totale vale circa $3{,}0\times10^{13}$ cellule.
 
-Le due colonne finali mostrano il punto interessante: i globuli rossi sono l'ottantaquattro per cento delle cellule e il quattro per cento della massa, perché sono piccoli e privi di nucleo; le cellule muscolari sono un milionesimo del numero e il trenta per cento della massa, perché sono fibre lunghe centimetri.
+Le due colonne finali mostrano il punto interessante: i globuli rossi sono l'ottantaquattro per cento delle cellule e il quattro per cento della massa, perché sono piccoli e privi di nucleo; le cellule muscolari sono un centomillesimo del numero e il trenta per cento della massa, perché sono fibre lunghe centimetri.
 
 Contare le cellule e pesarle danno quindi risposte diverse alla stessa domanda su che cosa sia un corpo.
 
@@ -85,7 +85,7 @@ Nikolai Arvidsson insegna tre controlli per qualunque stima di questo tipo.
 
 **Il controllo di coerenza.** Stime indipendenti devono accordarsi entro un ordine di grandezza. Per le cellule procariotiche terrestri, il conteggio diretto e la stima dalla biomassa concordano.
 
-Il terzo controllo è quello che ha corretto le stime più volte: il valore di $10^{30}$ cellule, pubblicato nel 1998, è stato rivisto al ribasso di un fattore cinque dalle stime del sottosuolo profondo degli anni successivi.
+Il terzo controllo è quello che ha corretto le stime più volte: il valore da quattro a sei volte $10^{30}$ cellule, pubblicato nel 1998, è stato rivisto al ribasso di un fattore fra due e cinque dalle stime del sottosuolo marino degli anni successivi.
 
 ## Una stima di controllo: la superficie totale {#superficie}
 
@@ -109,7 +109,7 @@ I due valori differiscono di un fattore sei, e la discrepanza va spiegata invece
 
 La spiegazione sta nella massa secca: il conteggio usa la massa secca per cellula, $3{,}0\times10^{-12}$ grammi, mentre la seconda stima usa la densità del materiale umido. Una cellula è per il settanta per cento acqua, quindi il suo volume corrisponde a una massa secca molto minore di quella che la densità suggerisce.
 
-Rifatto il conto con la frazione secca corretta, le due stime concordano entro il venti per cento.
+Rifatto il conto con la frazione secca corretta, la differenza scende sotto un fattore due, entro l'incertezza sulla massa secca per cellula.
 
 L'episodio è istruttivo e il registro delle scale lo conserva: due stime indipendenti che differiscono di un fattore sei hanno quasi sempre un errore di definizione, invece che di misura.
 

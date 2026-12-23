@@ -1,0 +1,16 @@
+{
+ "Schema geometrico, non in scala. Il valore esatto è riportato nei controlli.": "Geometric diagram, not to scale. The exact value is given in the controls.",
+ "Base e altezza del triangolo variano in proporzione; profondità solo visiva.": "Base and height of the triangle vary in proportion; the depth is only visual.",
+ "Doppia elica schematica: non simula replicazione, sequenza o dinamica molecolare. Quantità nel grafico.": "Schematic double helix: it does not simulate replication, sequence or molecular dynamics. Quantities are in the graph.",
+ "Due legami uguali: l’angolo è il cursore, il grafico misura la distanza tra estremi. Lunghezza normalizzata.": "Two equal bonds: the angle is the slider, the graph measures the distance between the ends. Normalised length.",
+ "Enzima e substrato sono simboli schematici: nessuna collisione simulata. La cinetica è nel grafico.": "Enzyme and substrate are schematic symbols: no collision is simulated. The kinetics is in the graph.",
+ "Centri e distanza schematici: il collegamento non è una traiettoria né una simulazione elettronica.": "Schematic centres and distance: the link is neither a trajectory nor an electronic simulation.",
+ "Catena simbolica fino a 24 nodi: non ricostruisce una conformazione atomistica. Conteggi esatti nel grafico.": "Symbolic chain of up to 24 nodes: it does not reconstruct an atomistic conformation. Exact counts are in the graph.",
+ "Sfera illustrativa. Temperatura radiativa calcolata: non simula il clima né una biosfera spaziale.": "Illustrative sphere. Computed radiative temperature: it does not simulate the climate or a biosphere in space.",
+ "Sfera ideale per il modello; raggio visuale normalizzato, non fotografia né cellula anatomica.": "Ideal sphere for the model; normalised visual radius, neither a photograph nor an anatomical cell.",
+ "Marcatori proporzionali al modulo del risultato (massimo 64), non individui o dati osservati. Segno e unità nel grafico.": "Markers proportional to the modulus of the result (64 at most), neither individuals nor observed data. Sign and units are in the graph.",
+ "Distanza radiale normalizzata; l’anello è un riferimento geometrico, non un’orbita integrata nel tempo.": "Normalised radial distance; the ring is a geometric reference, and no orbit is integrated over time.",
+ "Direzione angolare; raggio normalizzato. Ampiezza, forza e proiezioni esatte sono nel grafico.": "Angular direction; normalised radius. Exact amplitude, force and projections are in the graph.",
+ "Componenti e risultante con lunghezza normalizzata: confronta il valore numerico, non la dimensione sullo schermo.": "Components and resultant with normalised length: compare the numerical value, not the size on the screen.",
+ "Profilo calcolato in un piano 3D. La profondità non è una seconda oscillazione né un mezzo fisico.": "Profile computed in a 3D plane. The depth is neither a second oscillation nor a physical medium."
+}

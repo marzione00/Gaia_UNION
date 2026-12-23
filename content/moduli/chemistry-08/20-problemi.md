@@ -1,7 +1,7 @@
 ---
 id: m20
 titolo: Problemi
-sottotitolo: Sedici problemi su tre livelli, dal conteggio dei gruppi di elettroni alle forme con cinque e sei gruppi, dalla somma dei dipoli alla relazione di Coulson, fino agli spettri a microonde e ai gas delle fumarole di {{pianeta}}
+sottotitolo: Diciotto problemi su tre livelli, dal conteggio dei gruppi di elettroni alle forme con cinque e sei gruppi, dalla somma dei dipoli alla relazione di Coulson, fino agli spettri a microonde e ai gas delle fumarole di {{pianeta}}
 tipo: problemi
 livello: applica
 minuti: 90

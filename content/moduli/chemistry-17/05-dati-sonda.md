@@ -55,7 +55,7 @@ Rasmus fa notare che una legge verificata su sei dimezzamenti è una legge solid
 
 ## Quarta osservazione: che cosa dicono le altre celle {#celle}
 
-Le altre nove celle contenevano lo stesso composto con additivi diversi, e le loro costanti vanno da 0,012 a 0,21 al giorno, cioè da sessanta a tre giorni di dimezzamento. L'additivo migliore allunga la durata del film di venti volte.
+Le altre nove celle contenevano lo stesso composto con additivi diversi, e le loro costanti vanno da 0,012 a 0,21 al giorno, cioè da sessanta a tre giorni di dimezzamento. Con l'additivo migliore il film dura venti volte più che con il peggiore.
 
 La classe nota che la grandezza da confrontare, qui, è la costante, mai il tempo di una singola misura. Due celle lette al trentesimo giorno darebbero numeri incomparabili se le misure fossero cominciate in giorni diversi, mentre le costanti si confrontano sempre.
 

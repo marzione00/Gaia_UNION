@@ -1,0 +1,20 @@
+---
+angolo: A colony on a planet just outside the habitable zone, kept temperate by a greenhouse effect of a hundred kelvins, where the programme measures the spectrum of its own atmosphere by watching the star set through the limb of the planet and reproduces in a long cell the bands of the molecules at the local pressures and temperatures
+voci: Eudora Vassilakis, spettroscopista, che misura le bande di assorbimento nella cella a lungo cammino; Kwame Osei-Bonsu, osservatore delle occultazioni, che segue la stella mentre tramonta dietro il lembo; Ilario Bevilacqua, tecnico dei rivelatori infrarossi, che tiene i sensori a quaranta kelvin; Sumire Takahashi, insegnante, che fa guardare alle classi una torcia attraverso un bicchiere di acqua e latte prima di parlare di spettri di trasmissione
+concetti: transmission spectrum; scale height; average molar mass; atmospheric ring; terminator; Rayleigh scattering; absorption band; secondary eclipse; phase curve; Planck's law; brightness temperature; thermal inversion; stellar contamination; spots and faculae; clouds and hazes; Bayesian inversion; significance; photochemistry; cosmic shoreline; secondary atmosphere; occultation; signal-to-noise ratio
+c-gr: g/9.81
+c-albp: 100*albedo
+c-fluxp: 100*flux
+c-dayh: dayH
+c-co2p: 100*co2
+---
+
+{{pianeta}} has a radius of {{R|0}} kilometres and a mass {{MRel|3}} times the terrestrial one, from which a gravity of {{g|2}} metres per second squared, equal to {{gr|3}} times the terrestrial one. It orbits at {{a|4}} astronomical units from {{stella}}, a red dwarf with an effective temperature of {{teff|0}} kelvins and a luminosity {{Lstar|4}} times the solar one. The year lasts {{year|4}} terrestrial days and the day {{dayh|2}} hours.
+
+The atmosphere weighs {{pBar|3}} bars at the ground, with a fraction of dioxide of carbon of {{co2p|1}} per cent and the rest almost all nitrogen, from which a mean molar mass of 40.2 grams per mole. The scale height is worth 5.11 kilometres, and the surface temperature of {{Tc|1}} degrees exceeds the temperature of equilibrium by {{greenhouse|1}} kelvins: the orbit falls just beyond the outer limit of the habitable zone, at 0.0752 astronomical units, and the greenhouse effect of the dioxide of carbon fills the difference.
+
+The colony stands on the edge of an ancient basin, and the programme has two installations. The first is a long-path cell, with forty-two metres of base and multiple reflections up to one thousand two hundred metres of optical path, in which the bands of the molecules are measured between 0.1 millibars and 2 bars and between one hundred and eighty and three hundred and forty kelvins. The second is the station of the occultations, at six thousand metres of altitude, from which {{stella}} is followed while it sets behind the limb of the planet: the light then crosses a tangent chord of about five hundred and seventy kilometres, in the same geometry in which the light of a star crosses the atmosphere of an exoplanet during a transit.
+
+The programme has four questions to treat. The first is the signal: the atmospheric ring adds to the disc of the planet a calculable fraction, and for {{pianeta}} it is worth 4.4 parts per million per scale height against a depth of transit of 3,449. The second is the recognition of the molecules from their bands, which overlap and require wide spectral intervals. The third is the thermal emission, measurable during the secondary eclipse, which for {{pianeta}} at fifteen micrometres is worth 57 parts per million with the current atmosphere and 25 for a bare rock. The fourth is the stellar contamination, because the spots of a red dwarf imprint on the spectrum bands that resemble those of the planet.
+
+The comparison with the real targets proceeds by orders of magnitude. A hot Jupiter with an atmosphere of hydrogen produces signals of hundreds of parts per million; {{pianeta}} would produce some units of them; the Earth in front of the Sun 0.22. The difference depends almost entirely on two quantities, the mean molar mass and the radius of the star, and the register of the occultations reports them beside every measurement.

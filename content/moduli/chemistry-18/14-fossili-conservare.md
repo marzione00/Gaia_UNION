@@ -60,7 +60,7 @@ $$\ln\frac{k_2}{k_1} = \frac{65\,000}{8{,}314}\left(\frac{1}{293} - \frac{1}{260
 
 cioè un rapporto di 0,034: la velocità è trenta volte minore, e la durata trenta volte maggiore, cioè trent'anni.
 
-A meno cinquanta gradi, la temperatura delle notti, il fattore diventa 1800, e la durata quasi duemila anni. I tronchi, però, sono qui da milioni d'anni, e nessun conto con energie di attivazione ordinarie arriva a tanto: la loro durata non viene dal freddo, viene dal fatto che la materia organica è stata sostituita da minerali, cioè da sostanze che non hanno più nulla da trasformare.
+A meno cinquanta gradi, la temperatura delle notti, il fattore diventa 4300, e la durata oltre quattromila anni. I tronchi, però, sono qui da milioni d'anni, e nessun conto con energie di attivazione ordinarie arriva a tanto: la loro durata viene, più che dal freddo, dal fatto che la materia organica è stata sostituita da minerali, cioè da sostanze che non hanno più nulla da trasformare.
 
 Gli studenti colgono la distinzione finale, che Olof considera il punto del modulo: si può conservare qualcosa rallentando le reazioni, e si può conservarlo togliendo ciò che reagisce. Il freddo fa la prima cosa, la pietrificazione la seconda, e soltanto la seconda dura per sempre.
 
@@ -92,7 +92,7 @@ $\ln(k_2/k_1) = (65\,000/8{,}314)(1/293 - 1/277) = -1{,}54$, rapporto 0,21: la d
 ::: esercizio La prova accelerata [avanzato]
 Un farmaco perde il cinque per cento in sei mesi a 40 gradi. Con $E_a = 80$ kilojoule per mole, quanto impiega a perdere il cinque per cento a 25 gradi?
 >>> soluzione
-$\ln(k_{25}/k_{40}) = (80\,000/8{,}314)(1/313 - 1/298) = -1{,}55$, rapporto 0,21: impiega 4,8 volte tanto, cioè circa due anni e quattro mesi.
+$\ln(k_{25}/k_{40}) = (80\,000/8{,}314)(1/313 - 1/298) = -1{,}55$, rapporto 0,21: impiega 4,7 volte tanto, cioè circa due anni e quattro mesi.
 :::
 
 ::: esercizio Le due strategie [avanzato]

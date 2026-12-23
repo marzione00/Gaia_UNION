@@ -68,7 +68,7 @@ Il quaderno ne elenca cinque, in ordine di frequenza.
 
 L'autoclave è lo strumento più pericoloso dell'avamposto, e il quaderno dedica alla sicurezza una pagina intera.
 
-L'energia immagazzinata in duecentocinquanta millilitri a duecento bar equivale a dodici grammi di esplosivo convenzionale, e la rottura di un coperchio mal serrato proietta frammenti. Le autoclavi lavorano quindi dietro una barriera, con il personale fuori durante il riscaldamento e la pressurizzazione.
+L'energia immagazzinata in duecentocinquanta millilitri a duecento bar equivale a un paio di grammi di esplosivo convenzionale, e la rottura di un coperchio mal serrato proietta frammenti. Le autoclavi lavorano quindi dietro una barriera, con il personale fuori durante il riscaldamento e la pressurizzazione.
 
 I bulloni si serrano a coppia controllata, in sequenza incrociata, e si ricontrollano a caldo dopo la prima dilatazione.
 

@@ -57,7 +57,7 @@ Nicolò ripete il ragionamento per una seconda coltura, che chiede almeno 15 ore
 
 ## Quanto cambia la luce ogni giorno {#variazione}
 
-Un coltivatore chiede in quale stagione la luce cambi più in fretta da un giorno all'altro. Nicolò guarda il grafico: intorno al massimo e al minimo la curva è quasi piatta, intorno agli equinozi è più ripida. Dal giorno 0 al giorno 1 il modello dà una variazione di $2{,}65\sin(\omega)\approx2{,}65\cdot0{,}0104\approx0{,}028$ ore, quasi un minuto e quaranta secondi; dal giorno 151 al giorno 152, vicino al massimo, la variazione è di pochi millesimi di ora, meno di dieci secondi. La pendenza di una sinusoide è massima dove la curva attraversa il livello medio e nulla agli estremi, come la velocità dell'ombra di una coppetta che gira. Per i coltivatori significa che il calendario delle lampade va seguito con più attenzione nelle settimane intorno agli equinozi.
+Un coltivatore chiede in quale stagione la luce cambi più in fretta da un giorno all'altro. Nicolò guarda il grafico: intorno al massimo e al minimo la curva è quasi piatta, intorno agli equinozi è più ripida. Dal giorno 0 al giorno 1 il modello dà una variazione di $2{,}65\sin(\omega)\approx2{,}65\cdot0{,}0104\approx0{,}028$ ore, quasi un minuto e quaranta secondi; dal giorno 151 al giorno 152, vicino al massimo, la variazione è di pochi decimillesimi di ora, circa un secondo. La pendenza di una sinusoide è massima dove la curva attraversa il livello medio e nulla agli estremi, come la velocità dell'ombra di una coppetta che gira. Per i coltivatori significa che il calendario delle lampade va seguito con più attenzione nelle settimane intorno agli equinozi.
 
 ## Un modello che prevede {#previsione}
 
@@ -65,7 +65,7 @@ I coltivatori chiedono il calendario dell'anno successivo. Il modello è periodi
 
 ## Il calendario delle colture {#calendario}
 
-L'anno lungo del pianeta cambia anche il lavoro dei coltivatori. Una coltura di pomodori richiede circa 120 giorni dalla semina al raccolto, e la finestra senza lampade, dal giorno {{d1|0}} al giorno {{d2|0}}, dura circa 222 giorni: basta per un ciclo completo con largo margine, e per un secondo ciclo soltanto con le lampade nelle ultime settimane. I coltivatori decidono di seminare il primo ciclo all'apertura della finestra e il secondo cento giorni dopo, accettando di accendere le lampade per l'ultimo mese. Il modello della luce diventa così uno strumento di programmazione, oltre che di descrizione.
+L'anno lungo del pianeta cambia anche il lavoro dei coltivatori. Una coltura di pomodori richiede circa 120 giorni dalla semina al raccolto, e la finestra senza lampade, dal giorno {{d1|0}} al giorno {{d2|0}}, dura circa 222 giorni: basta per un ciclo completo con largo margine, e per un secondo ciclo soltanto con le lampade nelle ultime settimane. I coltivatori decidono di seminare il primo ciclo all'apertura della finestra e il secondo subito dopo il raccolto, accettando di accendere le lampade per le ultime due o tre settimane. Il modello della luce diventa così uno strumento di programmazione, oltre che di descrizione.
 
 ## Che cosa dicono i dati {#bilancio}
 

@@ -11,9 +11,9 @@ fonti: P. W. Atkins, J. de Paula, Physical Chemistry, 11ª edizione, Oxford Univ
 ---
 ## Una galleria che canta {#grotta}
 
-A un'ora di cammino da {{colonia}} si apre una grotta scavata dall'acqua in un banco di calcare. Dopo l'ingresso la grotta si restringe in una galleria lunga e regolare, chiusa in fondo da una frana. Chi vi entra canticchiando si accorge di un fenomeno curioso: quasi tutte le note si spengono nel buio, ma alcune, sempre le stesse, rimbombano forti e piene, come se la galleria le amplificasse. Le guide della colonia la chiamano la galleria che canta, e Raffaele Gentile vi porta la classe per introdurre una delle idee più importanti della teoria atomica.
+A un'ora di cammino da {{colonia}} si apre una grotta scavata dall'acqua in un banco di calcare. Dopo l'ingresso una strettoia, in cui si passa a fatica, immette in una galleria regolare lunga pochi metri, chiusa in fondo da una frana. Chi vi entra canticchiando si accorge di un fenomeno curioso: quasi tutte le note si spengono nel buio, ma alcune, sempre le stesse, rimbombano forti e piene, come se la galleria le amplificasse. Le guide della colonia la chiamano la galleria che canta, e Raffaele Gentile vi porta la classe per introdurre una delle idee più importanti della teoria atomica.
 
-Il fenomeno è una risonanza. Il suono è un'onda di pressione che si riflette sulle pareti e sul fondo della galleria. Per la maggior parte delle note, le onde riflesse arrivano sfasate rispetto a quelle che entrano e si annullano a vicenda. Per alcune note, invece, la lunghezza d'onda si adatta esattamente alla lunghezza della galleria: l'onda riflessa si sovrappone a quella entrante in fase, e si forma un'onda stazionaria, con punti fissi in cui l'aria non si muove mai e punti in cui oscilla al massimo. Soltanto quelle note risuonano.
+Il fenomeno è una risonanza. Il suono è un'onda di pressione che si riflette alle due estremità della galleria, la strettoia e la frana. Per la maggior parte delle note, le onde riflesse arrivano sfasate fra loro e si annullano a vicenda. Per alcune note, invece, la lunghezza d'onda si adatta esattamente alla lunghezza della galleria: le onde riflesse si sovrappongono in fase, e si forma un'onda stazionaria, con punti fissi in cui l'aria non si muove mai e punti in cui oscilla al massimo. Soltanto quelle note risuonano.
 
 ## Che cosa corrisponde a che cosa {#corrispondenze}
 
@@ -67,5 +67,5 @@ Con la regola delle note il rapporto sarebbe 3; per la particella in una scatola
 ::: esercizio Il punto di rottura [medio]
 Indica una previsione sbagliata che si otterrebbe usando la galleria come modello dell'atomo di idrogeno, e spiega quale caratteristica dell'atomo la smentisce.
 >>> soluzione
-La galleria fa prevedere livelli sempre più distanti salendo. Nell'idrogeno i livelli si avvicinano, $E_n = -13{,}6\un{eV}/n^2$, perché l'elettrone è trattenuto dall'attrazione del nucleo, che diminuisce con la distanza.
+La galleria fa prevedere livelli equidistanti salendo. Nell'idrogeno i livelli si avvicinano, $E_n = -13{,}6\un{eV}/n^2$, perché l'elettrone è trattenuto dall'attrazione del nucleo, che diminuisce con la distanza.
 :::

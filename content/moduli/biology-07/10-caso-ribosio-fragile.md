@@ -7,7 +7,7 @@ livello: applica
 minuti: 45
 luogo: raro:masso
 concetti: ribosio; borato; legge di Arrhenius; tempo di dimezzamento; reazione del formosio
-fonti: R. Larralde, M. P. Robertson, S. L. Miller, PNAS 92, 8158 (1995); A. Ricardo et al., Science 303, 196 (2004); Libro della galassia, capitolo «Miller-Urey e la sintesi prebiotica», sezione Il ribosio, una molecola fragile
+fonti: R. Larralde, M. P. Robertson, S. L. Miller, PNAS 92, 8158 (1995); A. Ricardo et al., Science 303, 196 (2004); Libro della galassia, capitolo «Miller-Urey e la sintesi prebiotica», sezione Zuccheri: la reazione del formosio
 c-gr: g/9.81
 ---
 
@@ -91,7 +91,7 @@ La letteratura propone tre risposte all'obiezione, e tutte e tre hanno sostegno 
 
 La crosta del masso contiene borati perché la sorgente calda è alimentata da rocce ricche di boro, e l'evaporazione li concentra.
 
-Ekwall ha misurato la concentrazione di borato nelle pozze alimentate da quella sorgente e il tempo di dimezzamento del ribosio aggiunto in soluzione.
+Ekwall ha misurato la concentrazione di borato nelle pozze alimentate da quella sorgente e il tempo di dimezzamento del ribosio aggiunto in soluzione. Le pozze sono alcaline, e a quel pH il ribosio si decompone circa due volte più in fretta che in acqua neutra.
 
 | Borato (mmol/L) | t₁⸝₂ del ribosio a 10 °C |
 |---|---|
@@ -149,16 +149,16 @@ Il registro delle pozze annota la conseguenza per l'astrobiologia: se la scelta 
 
 L'osservazione precedente ha una ricaduta operativa sul programma.
 
-Il laboratorio ha aggiunto all'elenco dei composti monitorati tre zuccheri alternativi, scelti perché le vie di sintesi li producono in quantità confrontabili.
+Il laboratorio ha aggiunto all'elenco dei composti monitorati tre molecole alternative, due zuccheri e un poliolo, scelte perché le vie di sintesi li producono in quantità confrontabili.
 
-| Zucchero | Atomi di carbonio | Abbondanza nel formosio locale | t₁⸝₂ a 10 °C |
+| Molecola | Atomi di carbonio | Abbondanza nel formosio locale | t₁⸝₂ a 10 °C |
 |---|---|---|---|
 | ribosio | 5 | 0,8 % | 4,1 anni |
 | arabinosio | 5 | 1,2 % | 5,8 anni |
 | treosio | 4 | 3,4 % | 19 anni |
 | glicerolo | 3 | 7,1 % | oltre 1 000 anni |
 
-La colonna di destra mostra una regolarità: gli zuccheri più piccoli sono più stabili, perché hanno meno gruppi idrossilici adiacenti e quindi meno vie di degradazione.
+La colonna di destra mostra una regolarità: le molecole più piccole sono più stabili, perché hanno meno gruppi idrossilici adiacenti e quindi meno vie di degradazione.
 
 Il treosio, con quattro atomi di carbonio, è quattro volte più abbondante del ribosio e cinque volte più stabile, quindi in un ambiente concentrante si accumula venti volte di più.
 

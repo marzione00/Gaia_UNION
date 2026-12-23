@@ -40,7 +40,7 @@ Folco fotografa il pannello e decide di portarlo a scuola, con le correzioni acc
 
 ## Una svista in un angolo {#svista}
 
-In un angolo del pannello, sotto il disegno della stella, Albertina trova anche una piccola svista sfuggita a Folco: «Al centro della stella la temperatura è di circa seimila gradi». Seimila gradi, più precisamente 6180 kelvin, è la temperatura della superficie visibile della stella, quella che decide il colore della sua luce. Al centro la temperatura è di molti milioni di kelvin, mille volte di più, e soltanto lì la fusione è possibile. Fra il centro e la superficie l'energia impiega decine di migliaia di anni a farsi strada, raffreddandosi un poco alla volta. Folco aggiunge la correzione alle altre cinque, in fondo alla fotografia.
+In un angolo del pannello, sotto il disegno della stella, Albertina trova anche una piccola svista sfuggita a Folco: «Al centro della stella la temperatura è di circa seimila gradi». Seimila gradi, più precisamente 6180 kelvin, è la temperatura della superficie visibile della stella, quella che decide il colore della sua luce. Al centro la temperatura è di molti milioni di kelvin, migliaia di volte di più, e soltanto lì la fusione è possibile. Fra il centro e la superficie l'energia impiega decine di migliaia di anni a farsi strada, raffreddandosi un poco alla volta. Folco aggiunge la correzione alle altre cinque, in fondo alla fotografia.
 
 ## Domande di controllo {#controllo}
 

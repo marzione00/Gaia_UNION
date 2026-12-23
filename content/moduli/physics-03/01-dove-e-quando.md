@@ -26,7 +26,7 @@ Per dire dove si trova un oggetto su una retta servono tre scelte. La prima è u
 
 Le tre scelte sono arbitrarie, e vanno dichiarate. Con l'origine all'hangar e il verso positivo verso le cupole, lo stesso carrello avrebbe altre posizioni. Le leggi fisiche restano le stesse; cambiano soltanto i numeri. Il libro della galassia discute queste scelte nel paragrafo [Sistema di riferimento, posizione e traiettoria](unit:physics-03#s-1-3).
 
-Anche il tempo ha bisogno di un'origine. Noah fa partire il cronometro della telecamera quando il carrello passa davanti alla tacca 0, ma potrebbe scegliere l'istante in cui l'addetta esce dalla porta, o mezzogiorno. L'istante zero è un'altra convenzione. Con le due convenzioni insieme, ogni fotogramma del filmato diventa una coppia di numeri $(t,\ x)$.
+Anche il tempo ha bisogno di un'origine. Noah conta i secondi da quando accende la telecamera, ma potrebbe scegliere l'istante in cui l'addetta esce dalla porta, o mezzogiorno. L'istante zero è un'altra convenzione. Con le due convenzioni insieme, ogni fotogramma del filmato diventa una coppia di numeri $(t,\ x)$.
 
 ## Un carrello lungo un metro e mezzo {#punto}
 

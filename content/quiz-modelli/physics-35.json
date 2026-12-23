@@ -32,9 +32,8 @@
      ]
     },
     {
-     "name": "entrante",
+     "name": "magneti",
      "values": [
-      2,
       3,
       4,
       5,
@@ -47,30 +46,28 @@
    ],
    "guards": [
     "abs(uscente)",
-    "abs(entrante)",
-    "abs(uscente-entrante)",
-    "abs(uscente-2*entrante)"
+    "abs(magneti)"
    ],
    "answer": "0*uscente",
    "check": "risposta",
-   "prompt": "Attraverso una superficie chiusa escono \\({{uscente}}\\) milliweber da una parte ed entrano \\({{entrante}}\\) dall’altra. Quanto vale il flusso magnetico totale?",
-   "explanation": "Il flusso magnetico attraverso una superficie chiusa vale sempre \\({{risposta}}\\): le linee del campo si chiudono su sé stesse.",
+   "prompt": "Una sfera immaginaria racchiude \\({{magneti}}\\) magneti, e da una sua metà escono \\({{uscente}}\\) milliweber di flusso magnetico. Quanto vale il flusso magnetico totale attraverso l’intera sfera?",
+   "explanation": "Il flusso magnetico attraverso una superficie chiusa vale sempre \\({{risposta}}\\): le linee che escono da una metà rientrano dall’altra e si chiudono su sé stesse.",
    "format": "\\({{valore}}\\ \\mathrm{mWb}\\)",
    "distractors": [
     {
      "value": "uscente",
-     "why": "Il flusso magnetico totale attraverso una superficie chiusa si annulla."
+     "why": "Quello è il flusso di metà sfera, e dall’altra metà ne rientra altrettanto."
     },
     {
-     "value": "uscente-entrante",
-     "why": "Il flusso magnetico totale attraverso una superficie chiusa si annulla."
+     "value": "2*uscente",
+     "why": "L’altra metà della sfera è attraversata da un flusso uguale e opposto."
     },
     {
-     "value": "uscente+entrante",
-     "why": "Il flusso magnetico totale attraverso una superficie chiusa si annulla."
+     "value": "uscente*magneti",
+     "why": "Il numero dei magneti racchiusi lascia nullo il flusso totale."
     },
     {
-     "value": "entrante",
+     "value": "uscente/2",
      "why": "Il flusso magnetico totale attraverso una superficie chiusa si annulla."
     }
    ]
@@ -196,8 +193,8 @@
    ],
    "answer": "cond+spost",
    "check": "risposta-cond-spost",
-   "prompt": "Durante la carica di un condensatore la corrente di conduzione vale \\({{cond}}\\) milliampere e quella di spostamento \\({{spost}}\\). Quanto vale la corrente totale della legge di Ampère-Maxwell?",
-   "explanation": "Le due correnti si sommano: \\({{cond}}+{{spost}}={{risposta}}\\) milliampere, e la corrente di spostamento chiude il circuito fra le armature.",
+   "prompt": "In un condensatore con dielettrico imperfetto la corrente di conduzione che attraversa il dielettrico vale \\({{cond}}\\) milliampere e quella di spostamento \\({{spost}}\\). Quanto vale la corrente che arriva dai fili, secondo la legge di Ampère-Maxwell?",
+   "explanation": "Le due correnti si sommano: \\({{cond}}+{{spost}}={{risposta}}\\) milliampere, pari alla corrente nei fili, e la corrente di spostamento chiude il circuito fra le armature.",
    "format": "\\({{valore}}\\ \\mathrm{mA}\\)",
    "distractors": [
     {
@@ -228,15 +225,24 @@
    "seconds": 120,
    "vars": [
     {
-     "name": "dim",
+     "name": "nodi",
      "values": [
-      2,
-      3,
-      4,
-      5,
-      6,
-      8,
-      10
+      100,
+      120,
+      150,
+      200,
+      250,
+      300,
+      400,
+      500,
+      600,
+      800,
+      1000,
+      1200,
+      1500,
+      2000,
+      2500,
+      3000
      ]
     },
     {
@@ -254,33 +260,29 @@
     }
    ],
    "guards": [
-    "abs(dim)",
-    "abs(sorgenti)",
-    "abs(dim-sorgenti)",
-    "abs(2*dim-dim)",
-    "abs(2*dim-sorgenti)",
-    "abs(2*dim-dim*sorgenti)"
+    "abs(nodi)",
+    "abs(sorgenti)"
    ],
-   "answer": "2*dim",
-   "check": "risposta-2*dim",
-   "prompt": "In uno spazio a \\({{dim}}\\) dimensioni, dove agiscono \\({{sorgenti}}\\) sorgenti, quante componenti hanno in tutto il campo elettrico e quello magnetico delle equazioni di Maxwell?",
-   "explanation": "Ciascun campo porta una componente per dimensione, quindi in tutto \\(2\\cdot{{dim}}={{risposta}}\\) componenti, legate dalle quattro equazioni.",
-   "format": "\\({{valore}}\\) componenti",
+   "answer": "6*nodi",
+   "check": "risposta/6-nodi",
+   "prompt": "Un programma risolve le equazioni di Maxwell su una griglia di \\({{nodi}}\\) punti, con \\({{sorgenti}}\\) sorgenti. In ogni punto conserva tutte le componenti del campo elettrico e di quello magnetico. Quanti numeri conserva in tutto?",
+   "explanation": "In ogni punto dello spazio i due campi portano tre componenti ciascuno: \\(6\\cdot{{nodi}}={{risposta}}\\) numeri, legati dalle quattro equazioni.",
+   "format": "\\({{valore}}\\) numeri",
    "distractors": [
     {
-     "value": "dim",
-     "why": "I campi sono due, ciascuno con una componente per dimensione."
+     "value": "3*nodi",
+     "why": "I campi sono due, ciascuno con tre componenti."
     },
     {
-     "value": "sorgenti",
-     "why": "Quello è il numero delle sorgenti."
+     "value": "2*nodi",
+     "why": "Ciascun campo è un vettore dello spazio e porta tre componenti."
     },
     {
-     "value": "dim*sorgenti",
-     "why": "Il conto delle componenti dipende dalle dimensioni dello spazio."
+     "value": "4*nodi",
+     "why": "Quattro è il numero delle equazioni, mentre le componenti dei due campi sono sei."
     },
     {
-     "value": "2*dim+sorgenti",
+     "value": "6*nodi+sorgenti",
      "why": "Le sorgenti non aggiungono componenti ai campi."
     }
    ]

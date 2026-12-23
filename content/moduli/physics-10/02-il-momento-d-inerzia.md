@@ -91,7 +91,7 @@ Un modo compatto di riassumere la distribuzione della massa è il raggio d'inerz
 
 ## Ordini di grandezza {#ordini}
 
-Ravi compila, alla fine della giornata in miniera, una tabella dei momenti d'inerzia che ha incontrato nella colonia, per farsi un'idea delle grandezze in gioco. Una ruota di bicicletta vale circa un decimo di kg·m². La porta della sala dell'argano, una lastra d'acciaio larga un metro, circa sessanta. Il tamburo dell'argano, come calcolato sopra, quasi duecento. Il rotore di una turbina della centrale, con le sue tre pale lunghe cinquanta metri, decine di milioni. Il pianeta, infine, un numero con trentotto cifre.
+Ravi compila, alla fine della giornata in miniera, una tabella dei momenti d'inerzia che ha incontrato nella colonia, per farsi un'idea delle grandezze in gioco. Una ruota di bicicletta vale circa un decimo di kg·m². La porta della sala dell'argano, una lastra d'acciaio larga un metro, circa sessanta. Il tamburo dell'argano, come calcolato sopra, quasi duecento. Il rotore di una delle grandi turbine della centrale, con le sue tre pale lunghe cinquanta metri, decine di milioni. Il pianeta, infine, un numero con trentotto cifre.
 
 La tabella mostra che il momento d'inerzia cresce molto più in fretta della massa, perché ogni dimensione conta al quadrato. Un rotore lungo dieci volte, con la stessa forma e lo stesso materiale, ha una massa mille volte maggiore e un momento d'inerzia centomila volte maggiore. Per questo le grandi turbine accelerano e rallentano lentamente, e per questo i volani si costruiscono larghi e con la massa sul bordo.
 

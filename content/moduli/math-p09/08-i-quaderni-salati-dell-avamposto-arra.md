@@ -1,7 +1,7 @@
 ---
 id: m08
 titolo: I quaderni salati dell'avamposto Arra
-sottotitolo: Sei errori trovati nei quaderni di un avamposto abbandonato, ciascuno con la correzione; un angolo di diffrazione dimezzato due volte, un prodotto di polinomi che si avvolge su sé stesso, una marea lentissima che non esisteva, una macchia che si allarga troppo in fretta, un fattore dimenticato nell'identità di Parseval e una simulazione che esplode
+sottotitolo: Sei errori trovati nei quaderni di un avamposto abbandonato, ciascuno con la correzione; un angolo di diffrazione mai dimezzato, un prodotto di polinomi che si avvolge su sé stesso, una marea lentissima che non esisteva, una macchia che si allarga troppo in fretta, un fattore dimenticato nell'identità di Parseval e una simulazione che esplode
 tipo: errore
 livello: base
 minuti: 35

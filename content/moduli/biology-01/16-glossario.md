@@ -1,13 +1,13 @@
 ---
 id: m16
 titolo: Glossario di che cos'è la vita
-sottotitolo: Venti termini e le distinzioni che si confondono
+sottotitolo: Ventidue termini e le distinzioni che si confondono
 tipo: glossario
 livello: base
 minuti: 30
 luogo: minore:attrezzatura
 concetti: proprietà dei viventi; metabolismo; omeostasi; riproduzione; evoluzione per selezione naturale; definizione operativa della NASA; casi limite; virus; elementi della vita; carbonio; acqua come solvente; legame a idrogeno; diagramma di fase; punto triplo; pressione di vapore; sublimazione; attività dell'acqua; ambiente abitabile; ambiente abitato; fonti di energia per la vita
-fonti: IUPAC, Compendium of Chemical Terminology (Gold Book), voci «sublimation», «triple point», «water activity»; N. A. Campbell, J. B. Reece, Biology, 12ª edizione, Pearson, 2021, capitoli 1, 3 e 8, capitoli 1 e 3; P. Atkins, J. de Paula, Physical Chemistry, 11ª edizione, Oxford University Press, 2018, capitoli 3, 4 e 5, capitolo 4; Libro della galassia, capitolo «Che cos'è la vita», sezioni «Le proprietà dei viventi» e «Glossario»
+fonti: IUPAC, Compendium of Chemical Terminology (Gold Book), voci «sublimation», «triple point», «water activity»; N. A. Campbell, J. B. Reece, Biology, 12ª edizione, Pearson, 2021, capitoli 1, 3 e 8; P. Atkins, J. de Paula, Physical Chemistry, 11ª edizione, Oxford University Press, 2018, capitoli 3, 4 e 5; Libro della galassia, capitolo «Che cos'è la vita», sezioni «Le proprietà dei viventi» e «Glossario»
 ---
 
 ## Le proprietà {#proprieta}
@@ -40,7 +40,7 @@ fonti: IUPAC, Compendium of Chemical Terminology (Gold Book), voci «sublimation
 
 ## La chimica {#chimica}
 
-**Elementi della vita.** Carbonio, idrogeno, azoto, ossigeno, fosforo e zolfo, che costituiscono il novantanove per cento in massa della materia vivente terrestre.
+**Elementi della vita.** Carbonio, idrogeno, azoto, ossigeno, fosforo e zolfo, che costituiscono circa il novantasette per cento in massa della materia vivente terrestre.
 
 **Legame a idrogeno.** L'attrazione fra un atomo di idrogeno legato a un atomo elettronegativo e un secondo atomo elettronegativo. Più debole di un legame covalente e più forte delle attrazioni fra molecole non polari.
 

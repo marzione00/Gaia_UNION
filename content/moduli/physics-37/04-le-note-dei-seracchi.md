@@ -29,7 +29,7 @@ Le energie permesse sono discrete, come le note del crepaccio. C'è però una di
 
 ## Mai fermo {#zero}
 
-Il livello più basso, con $n=1$, ha un'energia diversa da zero. Un elettrone chiuso in una scatola non può stare fermo, come un crepaccio non può suonare una nota di frequenza zero. È una conseguenza del principio di indeterminazione: un elettrone confinato in uno spazio $L$ ha una quantità di moto incerta di almeno $\hbar/L$ circa, e quindi un'energia cinetica minima. Più la scatola è stretta, più quell'energia cresce: per una scatola di un decimo di nanometro, la dimensione di un atomo, vale una quarantina di elettronvolt, l'energia dei legami chimici più forti; per una scatola di un nanometro, circa quattro decimi di elettronvolt.
+Il livello più basso, con $n=1$, ha un'energia diversa da zero. Un elettrone chiuso in una scatola non può stare fermo, come un crepaccio non può suonare una nota di frequenza zero. È una conseguenza del principio di indeterminazione: un elettrone confinato in uno spazio $L$ ha una quantità di moto incerta di almeno $\hbar/L$ circa, e quindi un'energia cinetica minima. Più la scatola è stretta, più quell'energia cresce: per una scatola di un decimo di nanometro, la dimensione di un atomo, vale una quarantina di elettronvolt, alcune volte l'energia dei legami chimici più forti; per una scatola di un nanometro, circa quattro decimi di elettronvolt.
 
 ## Cristalli che cambiano colore {#punti}
 

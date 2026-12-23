@@ -65,7 +65,7 @@ L'ultima riga ha portato il calo giornaliero da 3,2 a 1,8 chilogrammi, quindi ha
 | Grandezza | Previsione | Osservato |
 |---|---|---|
 | calo nei primi due giorni | 6,4 | 6 |
-| calo complessivo in otto giorni | 15,2 | 13 |
+| calo complessivo in otto giorni | 15,2 | 11 |
 | serbatoio al giorno 222 | 294 | 298 |
 
 La terza riga mostra uno scarto di quattro chilogrammi in eccesso rispetto alla previsione, e il registro del ciclo lo attribuisce a una sottostima dell'effetto delle misure di riduzione sul consumo dell'equipaggio.

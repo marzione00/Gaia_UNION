@@ -21,7 +21,7 @@ Il passaggio difficile è il secondo:
 
 $$2\,\mathrm{SO_2} + \mathrm{O_2} \rightleftharpoons 2\,\mathrm{SO_3}, \qquad \Delta H^\circ = -197{,}8 \ \text{kJ/mol} .$$
 
-La reazione è fortemente esotermica e riduce il numero di moli gassose, quindi vorrebbe temperature basse e pressioni alte. È il caso di scuola del compromesso del capitolo sulla temperatura.
+La reazione è fortemente esotermica e riduce il numero di moli gassose, quindi vorrebbe temperature basse e pressioni alte. È il caso di scuola del compromesso del modulo sulla temperatura.
 
 ## Il problema in numeri {#numeri}
 
@@ -73,7 +73,7 @@ Fra un letto e il successivo il gas passa in uno scambiatore e viene raffreddato
 
 L'aumento di temperatura in ciascun letto cala, perché la reazione che resta da fare è sempre meno e con essa il calore liberato. Nel terzo letto l'aumento è di quattro gradi.
 
-## La doppia assorbenza {#assorbimento}
+## Il doppio assorbimento {#assorbimento}
 
 All'uscita del terzo letto il gas contiene ancora 380 parti per milione di anidride solforosa, che su una portata industriale è una quantità rilevante di emissioni.
 
@@ -87,7 +87,7 @@ Sunniva fa osservare che il guadagno dell'assorbimento intermedio, da 99,6 a 99,
 
 Tre differenze rispetto a un impianto terrestre, e il quaderno le riporta accanto allo schema.
 
-La materia prima si estrae dall'aria invece che bruciare zolfo, il che elimina il forno di combustione e il suo consumo. L'estrazione costa energia per il soffiante, molto meno del forno.
+La materia prima si estrae dall'aria invece che bruciando zolfo, il che elimina il forno di combustione e il suo consumo. L'estrazione costa energia per il soffiante, molto meno del forno.
 
 Il raffreddamento fra gli stadi è il punto dolente. Un impianto terrestre usa il calore recuperato per produrre vapore e lo vende; qui il calore va smaltito verso un'atmosfera a {{Tc|1}} gradi, e l'impianto ha tre torri di raffreddamento ad aria che occupano più spazio dei reattori.
 
@@ -99,7 +99,7 @@ L'impianto produce quattordici tonnellate di acido al giorno con un consumo di 3
 
 Il confronto è sfavorevole e il bilancio della stazione resta a favore, perché il trasporto di una tonnellata di acido solforico dal pianeta più vicino costa l'equivalente di 4 200 kilowattora.
 
-Il quaderno chiude con la nota di Sunniva: il processo di contatto è lo stesso ovunque, e le ragioni per cui conviene farlo in un posto invece che in un altro non stanno nella chimica.
+Il quaderno chiude con la nota di Sunniva: il processo di contatto è lo stesso ovunque, e le ragioni per cui conviene farlo in un posto invece che in un altro stanno fuori dalla chimica.
 
 ## Domande {#esercizi}
 

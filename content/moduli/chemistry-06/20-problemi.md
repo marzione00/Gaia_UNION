@@ -11,7 +11,7 @@ fonti: problemi originali scritti per questo pianeta; dati termochimici da D. R.
 ---
 ## I dati {#dati}
 
-Costante di Coulomb $1/(4\pi\varepsilon_0) = 8{,}988\cdot10^{9}$ newton per metro quadrato per coulomb quadrato; carica elementare $1{,}602\cdot10^{-19}$ coulomb; costante di Avogadro $6{,}022\cdot10^{23}$ per mole; costante di Faraday 96 485 coulomb per mole. Il prodotto $N_A e^2/(4\pi\varepsilon_0)$ vale circa $1{,}389\cdot10^{5}$ kilojoule per picometro per mole. Costante di Madelung della struttura del salgemma 1,7476, del cloruro di cesio 1,7627. Radiazione $\mathrm{K}\alpha$ del rame per la diffrazione: 154,06 picometri.
+Costante di Coulomb $1/(4\pi\varepsilon_0) = 8{,}988\cdot10^{9}$ newton metro quadrato su coulomb quadrato; carica elementare $1{,}602\cdot10^{-19}$ coulomb; costante di Avogadro $6{,}022\cdot10^{23}$ per mole; costante di Faraday 96 485 coulomb per mole. Il prodotto $N_A e^2/(4\pi\varepsilon_0)$ vale circa $1{,}389\cdot10^{5}$ kilojoule per picometro per mole. Costante di Madelung della struttura del salgemma 1,7476, del cloruro di cesio 1,7627. Radiazione $\mathrm{K}\alpha$ del rame per la diffrazione: 154,06 picometri.
 
 ## Come lavorare {#metodo}
 

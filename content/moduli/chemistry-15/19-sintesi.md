@@ -11,7 +11,7 @@ fonti: R. M. Felder, R. W. Rousseau, Elementary Principles of Chemical Processes
 ---
 ## Che cosa riunisce {#riunisce}
 
-I moduli di {{pianeta}} hanno seguito una sola domanda in molti luoghi: quanta parte di ciò che entra esce come prodotto, e dove finisce il resto? La domanda vale per i tredici grammi di farmaco del laboratorio, per l'ossigeno che la colonia respira, per l'acqua di una spedizione e per il cumulo dello sterile che cresce accanto alla miniera. Su un affioramento lungo il sentiero della conca qualcuno ha inciso, accanto a un cippo di confine, la frase che in sala controllo si ripete come una regola: ciò che entra uguaglia ciò che esce, più ciò che si accumula.
+I moduli di {{pianeta}} hanno seguito una sola domanda in molti luoghi: quanta parte di ciò che entra esce come prodotto, e dove finisce il resto? La domanda vale per i cinque grammi di farmaco del laboratorio, per l'ossigeno che la colonia respira, per l'acqua di una spedizione e per il cumulo dello sterile che cresce accanto alla miniera. Su un affioramento lungo il sentiero della conca qualcuno ha inciso, accanto a un cippo di confine, la frase che in sala controllo si ripete come una regola: ciò che entra uguaglia ciò che esce, più ciò che si accumula.
 
 ## Le tre rese {#rese}
 
@@ -47,7 +47,7 @@ Sei, nei moduli di {{pianeta}}. Calcolare la resa teorica sul reagente in eccess
 
 ## Collegamenti {#collegamenti}
 
-Il primo capitolo ha stabilito le tre rese e le cause delle perdite, il secondo conversione, selettività e catene di passaggi, il terzo i bilanci, il riciclo, lo spurgo e gli indicatori. Gli esperimenti delle serre e la relazione della miniera hanno misurato le perdite in laboratorio; il quaderno di marcia e la cronaca del relitto le hanno trovate in un impianto; la stima del monolite e il ponte del cratere le hanno portate alla scala di una colonia e di un mondo chiuso; il modulo sui limiti ha mostrato che cosa gli indicatori lasciano fuori. I collegamenti con altre unità sono due: la stechiometria fornisce la resa teorica da cui tutto parte, e la termochimica aggiunge l'energia, che nessun bilancio di materia contiene.
+Il primo modulo ha stabilito le tre rese e le cause delle perdite, il secondo conversione, selettività e catene di passaggi, il terzo i bilanci, il riciclo, lo spurgo e gli indicatori. Gli esperimenti delle serre e la relazione della miniera hanno misurato le perdite in laboratorio; il quaderno di marcia e la cronaca del relitto le hanno trovate in un impianto; la stima del monolite e il ponte del cratere le hanno portate alla scala di una colonia e di un mondo chiuso; il modulo sui limiti ha mostrato che cosa gli indicatori lasciano fuori. I collegamenti con altre unità sono due: la stechiometria fornisce la resa teorica da cui tutto parte, e la termochimica aggiunge l'energia, che nessun bilancio di materia contiene.
 
 ## Un esempio guidato {#esempio}
 

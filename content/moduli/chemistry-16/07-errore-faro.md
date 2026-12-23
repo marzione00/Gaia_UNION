@@ -33,7 +33,7 @@ Il rapporto fra i due è 0,90: il vapore porta via il dieci per cento dell'energ
 
 ## Dove stava l'errore {#errore}
 
-La stufa del faro è a tiraggio naturale, con il camino che scarica i fumi fuori, caldi e umidi: l'acqua esce come vapore, e l'energia utile è quella del potere calorifico inferiore. Il custode avrebbe dovuto dividere per 50,0, ottenendo 3,62 chilogrammi, invece che per 55,5. Il suo margine del dieci per cento è stato consumato esattamente dal vapore, e ciò che restava della scorta è finito con quattro ore d'anticipo rispetto alla fine del turno.
+La stufa del faro è a tiraggio naturale, con il camino che scarica i fumi fuori, caldi e umidi: l'acqua esce come vapore, e l'energia utile è quella del potere calorifico inferiore. Il custode avrebbe dovuto dividere per 50,0, ottenendo 3,62 chilogrammi, invece che per 55,5. Il suo margine del dieci per cento è stato consumato esattamente dal vapore, e sono bastate notti appena più fredde della media per finire la scorta quattro ore prima della fine del turno.
 
 Imani fa notare dove stava davvero il guasto: nell'accoppiamento fra il conto e la tabella, cioè in un numero giusto applicato a un impianto che lavora in un'altra condizione. Chi legge una tabella deve verificare a quale stato dei prodotti si riferisca, come chi legge una resa deve verificare su quale reagente sia calcolata.
 
@@ -51,7 +51,7 @@ La caldaia delle gallerie recupera il vapore di proposito, perché l'acqua conde
 
 ## Un controllo di buon senso {#buonsenso}
 
-Tiago propone alla classe una verifica rapida da fare prima di fidarsi di un conto sul combustibile. Si guarda dove va a finire il vapore. Se esce dal camino, l'energia utile è quella inferiore; se viene condensato dentro l'impianto, è quella superiore. Per i combustibili privi d'idrogeno, come il monossido di carbonio o il carbonio puro, i due valori coincidono, perché la combustione forma acqua in nessuna quantità; il controllo riguarda quindi gli idrocarburi, gli alcoli e l'idrogeno.
+Tiago propone alla classe una verifica rapida da fare prima di fidarsi di un conto sul combustibile. Si guarda dove va a finire il vapore. Se esce dal camino, l'energia utile è quella inferiore; se viene condensato dentro l'impianto, è quella superiore. Per i combustibili privi d'idrogeno, come il monossido di carbonio o il carbonio puro, i due valori coincidono, perché la loro combustione produce fumi privi d'acqua; il controllo riguarda quindi gli idrocarburi, gli alcoli e l'idrogeno.
 
 Proprio l'idrogeno è il caso estremo, perché tutta la sua combustione produce acqua: il suo potere calorifico superiore vale 141,8 megajoule per chilogrammo e l'inferiore 120,0, con una differenza del quindici per cento. Chi dimensionasse una cella a combustibile con il valore sbagliato sbaglierebbe di quasi un sesto.
 
@@ -61,7 +61,7 @@ Nel registro del faro, sotto l'annotazione nervosa, c'è ora una riga di calcolo
 
 ## Lo stesso errore in un altro posto {#altrove}
 
-Imani racconta che la stessa confusione, anni fa, aveva prodotto un errore di segno opposto nel registro della caldaia. Chi compilava il rendiconto mensile usava il potere calorifico inferiore, perché era quello scritto sulla bombola, e otteneva un rendimento della caldaia del 101 per cento, che per mesi fu attribuito a un errore della bilancia del combustibile.
+Imani racconta che la stessa confusione, anni fa, aveva prodotto un errore di segno opposto nel registro della caldaia. Chi compilava il rendiconto mensile usava il potere calorifico inferiore, perché era quello scritto sulla bombola, e otteneva un rendimento della caldaia del 102 per cento, che per mesi fu attribuito a un errore della bilancia del combustibile.
 
 Il rendimento era vero. La caldaia delle gallerie condensa i fumi, e quindi recupera parte dell'energia del vapore: riferito al potere calorifico inferiore, il suo rendimento supera davvero il cento per cento, mentre riferito a quello superiore vale il 92. È la ragione per cui i costruttori di caldaie a condensazione dichiarano rendimenti del 105 o del 108 per cento, numeri che sembrano impossibili e che diventano chiari appena si legge a quale dei due valori siano riferiti.
 

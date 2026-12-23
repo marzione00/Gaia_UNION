@@ -37,13 +37,13 @@ Le quattro righe insieme giustificano l'uso delle stesse categorie concettuali p
 
 La prima riga costituisce la differenza decisiva, perché la sopravvivenza dipende dalla dose accumulata e la dose cresce con il tempo.
 
-Il conto rende la differenza quantitativa. Con una dose di 0,67 gray all'anno dietro schermatura leggera e una dose decimale di due kilogray, un viaggio di sei mesi comporta una riduzione di 1,7 parti per mille di ordine di grandezza, cioè una sopravvivenza praticamente completa; un viaggio di un milione di anni comporta trecentotrentacinque riduzioni di dieci volte, cioè nessun sopravvissuto. La sonda arriva con il suo carico quasi intatto, il meteorite no.
+Il conto rende la differenza quantitativa. Con una dose di 0,17 gray all'anno dietro schermatura leggera e una dose decimale di due kilogray, un viaggio di sei mesi comporta circa quattro centomillesimi di riduzione di dieci volte, cioè una sopravvivenza praticamente completa; un viaggio di un milione di anni comporta ottantacinque riduzioni di dieci volte, cioè nessun sopravvissuto. La sonda arriva con il suo carico quasi intatto, il meteorite no.
 
 | Durata del viaggio | Riduzioni di dieci volte | Sopravvivenza |
 |---|---|---|
-| sei mesi | 0,00017 | praticamente completa |
-| mille anni | 0,34 | 46 per cento |
-| un milione di anni | 335 | nessuna |
+| sei mesi | 0,00004 | praticamente completa |
+| mille anni | 0,085 | 82 per cento |
+| un milione di anni | 85 | nessuna |
 
 Le tre righe mostrano che il parametro decisivo è il tempo, e che il paragone fra sonde e meteoriti confonde due regimi distinti.
 
@@ -81,19 +81,19 @@ Il programma applica il paragone ai propri voli, che costituiscono il caso più 
 | Grandezza del volo locale | Valore |
 |---|---|
 | durata del trasferimento | da tre a cinque settimane |
-| dose accumulata dietro la struttura del veicolo | circa 0,05 gray |
-| riduzioni di dieci volte per spore con dose decimale di due kilogray | 0,000025 |
+| dose accumulata dietro la struttura del veicolo | circa 0,013 gray |
+| riduzioni di dieci volte per spore con dose decimale di due kilogray | 0,0000065 |
 | sopravvivenza attesa del carico biologico | praticamente completa |
 
 La quarta riga definisce il problema che la camera pulita affronta: tutto quanto parte arriva, quindi il controllo deve avvenire alla partenza.
 
-Il confronto con i frammenti naturali documentati nella collezione rende il punto quantitativo. I due esemplari provenienti dal mondo abitato hanno età di esposizione di 1,2 e 3,8 milioni di anni, quindi hanno accumulato rispettivamente milleduecento e tremilaottocento gray nell'ipotesi di una schermatura profonda a un milligray all'anno: 0,6 e 1,9 riduzioni di dieci volte, compatibili con una sopravvivenza parziale. Dietro schermatura leggera avrebbero accumulato ottocentomila e due milioni e mezzo di gray, cioè centinaia di riduzioni.
+Il confronto con i frammenti naturali documentati nella collezione rende il punto quantitativo. I due esemplari provenienti dal mondo abitato hanno età di esposizione di 1,2 e 3,8 milioni di anni, quindi hanno accumulato rispettivamente milleduecento e tremilaottocento gray nell'ipotesi di una schermatura profonda a un milligray all'anno: 0,6 e 1,9 riduzioni di dieci volte, compatibili con una sopravvivenza parziale. Dietro schermatura leggera avrebbero accumulato circa duecentomila e seicentocinquantamila gray, cioè circa cento e trecentoventi riduzioni.
 
 | Frammento | Età | Dose a un milligray all'anno | Riduzioni |
 |---|---|---|---|
 | esemplare 1 184 | 1,2 milioni di anni | 1 200 gray | 0,6 |
 | esemplare 2 017 | 3,8 | 3 800 | 1,9 |
-| volo locale | 4 settimane | 0,05 | 0,000025 |
+| volo locale, schermatura leggera | 4 settimane | 0,013 | 0,0000065 |
 
 Le tre righe coprono sei ordini di grandezza di dose, e mostrano che il trasferimento naturale su scala di milioni di anni resta compatibile con la sopravvivenza soltanto grazie alla schermatura profonda.
 

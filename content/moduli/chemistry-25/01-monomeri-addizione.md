@@ -100,7 +100,7 @@ Il registro delle catene riporta una nota sul cloruro di vinile: il monomero è 
 
 Il meccanismo per addizione si scompone in tre fasi, e la distinzione serve perché ciascuna si controlla con una leva diversa.
 
-**L'inizio.** Una molecola di iniziatore si scinde generando due radicali, ciascuno dei quali si lega a un monomero formando il primo centro attivo. La velocità di questa fase dipende dalla concentrazione di iniziatore e dalla temperatura, e per i perossidi raddoppia ogni dieci gradi circa.
+**L'inizio.** Una molecola di iniziatore si scinde generando due radicali, ciascuno dei quali si lega a un monomero formando il primo centro attivo. La velocità di questa fase dipende dalla concentrazione di iniziatore e dalla temperatura, e per i perossidi cresce di tre o quattro volte ogni dieci gradi.
 
 **La propagazione.** Il centro attivo si lega a un nuovo monomero, rigenerando il centro attivo sull'estremità appena aggiunta. Il passaggio si ripete migliaia di volte in frazioni di secondo, ed è questa rapidità che fa esistere catene lunghe fin dal primo istante.
 
@@ -131,7 +131,7 @@ Il trasferimento è quindi lo strumento con cui si abbassa la massa molare senza
 
 La velocità resta praticamente costante mentre la massa molare cala di quasi sette volte, il che conferma il meccanismo.
 
-Il trasferimento avviene anche senza aggiunte, verso il monomero, verso il solvente e verso le catene già formate. Quest'ultimo caso merita attenzione, perché il radicale che si sposta su una catena esistente la fa poi crescere da quel punto, generando una ramificazione lunga. È il meccanismo che produce il polietilene ramificato dei processi ad alta pressione, e il modulo sulla relazione ne ritrova la traccia nello spettro infrarosso.
+Il trasferimento avviene anche senza aggiunte, verso il monomero, verso il solvente e verso le catene già formate. Quest'ultimo caso merita attenzione, perché il radicale che si sposta su una catena esistente la fa poi crescere da quel punto, generando una ramificazione lunga. È il meccanismo che produce il polietilene ramificato dei processi ad alta pressione, e il modulo sulla relazione mostra come le ramificazioni si riconoscono nello spettro infrarosso.
 
 ## Perché l'impianto usa due reattori {#reattori}
 

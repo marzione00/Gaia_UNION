@@ -111,7 +111,7 @@ La relazione include il bilancio dei controlli, perché il quaderno richiede di 
 | bianchi completi | 11 | 2 contaminazioni da reagenti |
 | standard internazionali | 22 misure | nessuna deriva oltre la tolleranza |
 | repliche | 11 | 1 discordanza, risolta |
-| esame in sezione sottile | nessun consumo | 14 campioni alterati |
+| esame in sezione sottile | nessun consumo | 11 campioni alterati |
 
 L'ultima riga ha il rapporto più favorevole fra costo e rendimento, perché l'esame richiede tempo di microscopio e non consuma reagenti né filamenti.
 

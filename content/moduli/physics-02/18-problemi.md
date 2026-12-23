@@ -129,7 +129,7 @@ Ogni tappa sposta lateralmente il punto di circa $4000 \times 0{,}0349 \approx 1
 :::
 
 ::: esercizio Sabbia sul parabrezza [avanzato]
-In una giornata senza vento la sabbia sollevata da una raffica ricade verticalmente a 3 m/s. Il rover avanza a 10 m/s. Che angolo con la verticale formano le scie della sabbia sui finestrini laterali?
+Dopo una raffica, quando il vento è caduto, la sabbia sollevata ricade verticalmente a 3 m/s. Il rover avanza a 10 m/s. Che angolo con la verticale formano le scie della sabbia sui finestrini laterali?
 >>> soluzione
 Nel riferimento del rover la sabbia ha velocità $(-10,\ -3)$ m/s, con l'asse $x$ in avanti e l'asse verticale verso l'alto. L'angolo con la verticale vale $\arctan(10/3) \approx 73^\circ$: le scie sono quasi orizzontali.
 :::

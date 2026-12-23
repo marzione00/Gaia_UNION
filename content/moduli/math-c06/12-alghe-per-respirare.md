@@ -47,7 +47,7 @@ Dalla provetta di un grammo si deve arrivare a circa {{mtot|0}} chilogrammi, cio
 
 $$n = \log_2 {{ratio}} = \frac{\log_{10} {{ratio}}}{\log_{10} 2} \approx {{n|1}} .$$
 
-Il calcolo si può fare anche a mente, con il trucco dei raddoppi visto nel primo capitolo: dieci raddoppi moltiplicano per circa mille, venti per circa un milione, trenta per circa un miliardo. Un fattore di qualche milione richiede poco più di venti raddoppi. Con un raddoppio ogni {{t2|2}} giorni, servono circa
+Il calcolo si può fare anche a mente, con il trucco dei raddoppi visto nel primo capitolo: dieci raddoppi moltiplicano per circa mille, venti per circa un milione, trenta per circa un miliardo. Un fattore di poco superiore al milione richiede quindi circa venti raddoppi. Con un raddoppio ogni {{t2|2}} giorni, servono circa
 
 $${{n|1}} \times {{t2|2}} \approx {{days|0}} \text{ giorni}.$$
 
@@ -61,7 +61,7 @@ Questa robustezza è la ragione per cui i logaritmi si prestano così bene alle 
 
 ## Che cosa dice la stima {#conclusione}
 
-La risposta è quasi due mesi. Il numero colpisce per due ragioni. La prima è che un fattore di milioni, che sembra enorme, si percorre in un tempo modesto perché la crescita è esponenziale: il logaritmo di un numero grande è un numero piccolo. La seconda è che il tempo dipende molto poco dalla quantità di partenza. Se la nave portasse dieci grammi invece di uno, il fattore si ridurrebbe di dieci, cioè di $\log_2 10 \approx 3{,}3$ raddoppi, e si risparmierebbero meno di nove giorni. Se portasse un chilogrammo, si risparmierebbero dieci raddoppi, meno di un mese.
+La risposta è quasi due mesi. Il numero colpisce per due ragioni. La prima è che un fattore di un milione, che sembra enorme, si percorre in un tempo modesto perché la crescita è esponenziale: il logaritmo di un numero grande è un numero piccolo. La seconda è che il tempo dipende molto poco dalla quantità di partenza. Se la nave portasse dieci grammi invece di uno, il fattore si ridurrebbe di dieci, cioè di $\log_2 10 \approx 3{,}3$ raddoppi, e si risparmierebbero meno di nove giorni. Se portasse un chilogrammo, si risparmierebbero dieci raddoppi, meno di un mese.
 
 La stima ha anche un limite evidente: per tutto il tempo si è supposta una crescita esponenziale. Nelle ultime settimane le alghe dovrebbero essere trasferite in vasche sempre più grandi, e ogni passaggio rallenta la crescita; vicino al regime le risorse limitano il ritmo, come mostra il modulo sul registro della serra abbandonata. Il tempo reale sarà quindi più lungo, forse il doppio. L'ordine di grandezza, settimane e non anni, resta valido.
 
@@ -70,7 +70,7 @@ La stima ha anche un limite evidente: per tutto il tempo si è supposta una cres
 ::: esercizio La provetta più grande [base]
 Di quanti giorni si accorcerebbe l'attesa se la nave portasse cento grammi di alghe invece di uno?
 >>> soluzione
-Il fattore da percorrere si riduce di cento volte, cioè di $\log_2 100 \approx 6{,}6$ raddoppi. Con un raddoppio ogni {{t2|2}} giorni si risparmiano circa 17 giorni.
+Il fattore da percorrere si riduce di cento volte, cioè di $\log_2 100 \approx 6{,}6$ raddoppi. Con un raddoppio ogni {{t2|2}} giorni si risparmiano circa 17 giorni e mezzo.
 :::
 
 ::: esercizio L'ipotesi che pesa di più [base]

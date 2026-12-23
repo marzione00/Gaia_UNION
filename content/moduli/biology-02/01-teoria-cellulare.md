@@ -7,7 +7,7 @@ livello: base
 minuti: 50
 luogo: colonia
 concetti: teoria cellulare; membrana plasmatica; citoplasma; materiale genetico; ribosomi; compartimentazione
-fonti: R. Hooke, Micrographia, Londra, 1665, osservazione XVIII; A. van Leeuwenhoek, lettera alla Royal Society del 9 ottobre 1676, Philosophical Transactions 12 (1677) 821-831; T. Schwann, Mikroskopische Untersuchungen, Berlino, 1839; R. Virchow, Die Cellularpathologie, Berlino, 1858, capitolo 1; N. A. Campbell, J. B. Reece, Biology, 12ª edizione, Pearson, 2021, capitoli 6 e 7, capitolo 6; Libro della galassia, capitolo «Cellule, scala e superficie», sezioni «Dalla lente di Hooke alla teoria cellulare» e «Che cosa c'è in ogni cellula»
+fonti: R. Hooke, Micrographia, Londra, 1665, osservazione XVIII; A. van Leeuwenhoek, lettera alla Royal Society del 9 ottobre 1676, Philosophical Transactions 12 (1677) 821-831; T. Schwann, Mikroskopische Untersuchungen, Berlino, 1839; R. Virchow, Die Cellularpathologie, Berlino, 1858, capitolo 1; N. A. Campbell, J. B. Reece, Biology, 12ª edizione, Pearson, 2021, capitoli 6 e 7; Libro della galassia, capitolo «Cellule, scala e superficie», sezioni «Dalla lente di Hooke alla teoria cellulare» e «Che cosa c'è in ogni cellula»
 c-fluxp: 100*flux
 ---
 
@@ -15,7 +15,7 @@ c-fluxp: 100*flux
 
 La teoria cellulare, costruita in due secoli e completata nel 1858, afferma tre cose.
 
-**Tutti gli organismi sono costituiti da cellule.** Alcuni ne hanno una, altri centomila miliardi.
+**Tutti gli organismi sono costituiti da cellule.** Alcuni ne hanno una, un essere umano circa trentasettemila miliardi.
 
 **La cellula è l'unità strutturale e funzionale della vita.** Tagliando un organismo in parti sempre più piccole, la cellula è l'ultima parte che conserva le proprietà dei viventi: sotto di essa restano molecole che da sole non vivono.
 
@@ -82,7 +82,7 @@ La compartimentazione ha un costo, perché costruire e mantenere membrane intern
 
 **Separa reazioni incompatibili.** Una cellula può demolire molecole in un compartimento e costruirle in un altro, cosa impossibile in un unico recipiente.
 
-**Aumenta la superficie di membrana.** Le membrane interne di un epatocita hanno un'area complessiva circa trenta volte maggiore di quella della membrana esterna, e le reazioni che avvengono sulle membrane dispongono quindi di molto più spazio.
+**Aumenta la superficie di membrana.** Le membrane interne di un epatocita hanno un'area complessiva circa cinquanta volte maggiore di quella della membrana esterna, e le reazioni che avvengono sulle membrane dispongono quindi di molto più spazio.
 
 Il secondo vantaggio è quello che permette alle cellule eucariotiche di essere grandi, e il modulo sulla dimostrazione lo quantifica.
 
@@ -140,7 +140,7 @@ Il quadro generale è che la teoria cellulare resiste perché il suo enunciato d
 
 L'elenco corto dei componenti indispensabili serve a tre cose, e il registro delle scale le riporta all'inizio del quaderno.
 
-**Stimare la dimensione minima.** Sommando i volumi dei componenti si ottiene un limite inferiore, che il modulo sulla relazione calcola e che vale circa duecentocinquanta nanometri.
+**Stimare la dimensione minima.** Sommando i volumi dei componenti si ottiene un limite inferiore, che il modulo sulla relazione calcola e che sta fra duecento e duecentocinquanta nanometri.
 
 **Riconoscere una cellula in un campione ignoto.** Una struttura che mostri un confine di spessore nanometrico, un interno a composizione diversa dall'esterno e granuli delle dimensioni dei ribosomi è un buon candidato, mentre una struttura che ne mostri una sola non lo è.
 

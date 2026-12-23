@@ -21,7 +21,7 @@ All'epoca l'idea che il gas fosse fatto di particelle reali, con un volume e del
 
 ## Le prime spiegazioni {#dipoli}
 
-Nei primi decenni del Novecento si capì che gli atomi contengono cariche, e le prime spiegazioni delle forze di van der Waals furono elettriche. L'olandese Willem Keesom calcolò l'attrazione media fra due molecole con un dipolo permanente, che ruotano e si orientano soltanto in parte per l'agitazione termica; il tedesco Peter Debye, nel 1920, quella fra un dipolo e il dipolo che esso induce in una molecola vicina. Ma entrambe le spiegazioni lasciavano un mistero: anche gli atomi dei gas nobili, sferici e privi di dipoli, si attraggono, tanto che l'argon e lo xeno si liquefano.
+Nei primi decenni del Novecento si capì che gli atomi contengono cariche, e le prime spiegazioni delle forze di van der Waals furono elettriche. L'olandese Willem Keesom calcolò l'attrazione media fra due molecole con un dipolo permanente, che ruotano e si orientano soltanto in parte per l'agitazione termica; il connazionale Peter Debye, nel 1920, quella fra un dipolo e il dipolo che esso induce in una molecola vicina. Ma entrambe le spiegazioni lasciavano un mistero: anche gli atomi dei gas nobili, sferici e privi di dipoli, si attraggono, tanto che l'argon e lo xeno si liquefano.
 
 ## La risposta quantistica {#london}
 

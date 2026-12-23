@@ -11,7 +11,7 @@ fonti: W. Martin, M. J. Russell, Philosophical Transactions of the Royal Society
 c-gr: g/9.81
 ---
 
-Il giacimento di fossili a sud di {{colonia}} conserva impronte di stromatoliti fossili in un calcare di due miliardi di anni, e il modulo lo usa come punto di arrivo per il ponte che costruisce.
+Il giacimento di fossili a sud di {{colonia}} conserva impronte di stromatoliti fossili in un calcare di seicento milioni di anni, e il modulo lo usa come punto di arrivo per il ponte che costruisce.
 
 Fra una superficie minerale che riduce l'anidride carbonica e una cellula che fissa il carbonio restano quattro passaggi.
 
@@ -37,7 +37,7 @@ Il metabolismo richiede che ogni reazione produca un prodotto preciso, perché a
 
 | Grandezza | Catalisi minerale misurata | Richiesta metabolica |
 |---|---|---|
-| frazione del carbonio nei tre prodotti | 5,3 % | oltre il 90 % |
+| frazione del carbonio nei tre prodotti | 6,4 % | oltre il 90 % |
 | numero di composti rilevabili | oltre 40 | pochi |
 | rapporto fra prodotti | fisso dalla termodinamica | regolato |
 
@@ -101,7 +101,7 @@ Il ponte verso il capitolo sulle sorgenti idrotermali passa dalla seconda riga: 
 
 ## Che cosa il giacimento di fossili aggiunge {#giacimento}
 
-Le stromatoliti del calcare locale hanno due miliardi di anni e mostrano organismi già complessi, con metabolismo fotosintetico.
+Le stromatoliti del calcare locale hanno seicento milioni di anni e mostrano organismi già complessi, con metabolismo fotosintetico.
 
 Fra i camini spenti della piana orientale e quel calcare mancano i testimoni dei passaggi intermedi, e questo vale per questo pianeta quanto per la Terra.
 

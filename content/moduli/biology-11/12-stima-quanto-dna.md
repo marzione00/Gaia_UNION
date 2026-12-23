@@ -7,7 +7,7 @@ livello: applica
 minuti: 40
 luogo: minore:meteorite
 concetti: DNA; contaminazione; firma biologica; appaiamento delle basi
-fonti: Rilievi del laboratorio di {{colonia}}, stagioni 3-5; A. M. Shaw, Astrochemistry, §1.3; Libro della galassia, capitolo «DNA, codice genetico ed espressione», sezione Stime
+fonti: Rilievi del laboratorio di {{colonia}}, stagioni 3-5; A. M. Shaw, Astrochemistry, §1.3; Libro della galassia, capitolo «DNA, codice genetico ed espressione», sezioni La doppia elica e Il codice come firma
 c-gr: g/9.81
 ---
 
@@ -64,9 +64,9 @@ L'ultima riga è il numero che la stima serve a produrre: il bacino contiene cir
 | DNA nel bacino glaciale | 4,2×10⁵ kg |
 | meteorite di riferimento | 11 kg |
 | massa secca della colonia e dei suoi abitanti | 3,4×10⁴ kg |
-| DNA in tutti gli abitanti della colonia | 0,21 kg |
+| DNA disperso dalla colonia in cinque anni, stima | 0,42 kg |
 
-La quarta riga chiude il confronto nel modo che Venkataraman cerca: tutto il DNA della colonia pesa duecento grammi, cioè due milionesimi di quello già presente nel ghiaccio.
+La quarta riga chiude il confronto nel modo che Venkataraman cerca: tutto il DNA disperso dalla colonia pesa quattrocento grammi, cioè un milionesimo di quello già presente nel ghiaccio.
 
 ## Che cosa la stima implica {#implica}
 
@@ -79,7 +79,7 @@ L'ultimo confronto sembra escludere il problema della contaminazione, e invece l
 | il DNA della colonia è intero | si amplifica benissimo |
 | l'amplificazione favorisce i frammenti intatti | il raro diventa dominante |
 
-La quarta riga risolve il paradosso apparente: l'amplificazione moltiplica preferenzialmente le molecole integre, quindi una contaminazione un milione di volte meno abbondante può produrre la maggioranza delle letture.
+La quarta riga risolve il paradosso apparente: l'amplificazione moltiplica preferenzialmente le molecole integre, quindi una contaminazione cento volte meno abbondante può produrre la maggioranza delle letture. Su una carota toccata, inoltre, il rapporto locale è molto più alto di quello medio del bacino.
 
 | Rapporto iniziale | Rapporto dopo l'amplificazione |
 |---|---|
@@ -108,8 +108,8 @@ La differenza fra le ultime due righe dipende dal tempo di prelievo invece che d
 | Collo di bottiglia | Campioni per anno locale |
 |---|---|
 | celle disponibili | 648 |
-| giorni di campagna possibili | 310 |
-| carote prelevabili al giorno | 6 |
+| 310 giorni di campagna possibili, a 6 carote al giorno | 1 860 |
+| carote prelevate nei giorni di campagna effettivi | 188 |
 | limite effettivo, per il tempo di campagna | 188 |
 
 La terza riga è quella su cui si può agire, perché dipende dalla procedura di prelievo e dal numero di persone impegnate.

@@ -7,7 +7,7 @@ livello: base
 minuti: 55
 luogo: colonia
 concetti: elementi della vita; nucleosintesi primordiale; nucleosintesi stellare; nucleosintesi esplosiva; abbondanze cosmiche
-fonti: E. M. Burbidge, G. R. Burbidge, W. A. Fowler, F. Hoyle, Synthesis of the Elements in Stars, Reviews of Modern Physics 29 (1957) 547-650; M. Asplund e altri, The Chemical Composition of the Sun, Annual Review of Astronomy and Astrophysics 47 (2009) 481-522; N. A. Campbell, J. B. Reece, Biology, 12ª edizione, Pearson, 2021, capitolo 2, capitolo 2; Libro della galassia, capitolo «Elementi e molecole della vita nello spazio», sezioni «Le molecole della vita» e «Da dove vengono gli elementi»
+fonti: E. M. Burbidge, G. R. Burbidge, W. A. Fowler, F. Hoyle, Synthesis of the Elements in Stars, Reviews of Modern Physics 29 (1957) 547-650; M. Asplund e altri, The Chemical Composition of the Sun, Annual Review of Astronomy and Astrophysics 47 (2009) 481-522; N. A. Campbell, J. B. Reece, Biology, 12ª edizione, Pearson, 2021, capitolo 2; Libro della galassia, capitolo «Elementi e molecole della vita nello spazio», sezioni «Le molecole della vita» e «Da dove vengono gli elementi»
 c-fluxp: 100*flux
 ---
 
@@ -37,13 +37,13 @@ Niente carbonio, niente ossigeno, niente azoto. La nucleosintesi primordiale si 
 
 Le proporzioni previste dalla teoria sono state confrontate con le misure nelle regioni più antiche e povere di metalli, e l'accordo è uno dei successi più solidi della cosmologia.
 
-| Nuclide | Frazione in massa prevista | Misurata |
+| Nuclide | Valore previsto | Misurato |
 |---|---|---|
-| idrogeno | 0,75 | 0,75 |
-| elio 4 | 0,25 | 0,247 |
-| deuterio | 2,5×10⁻⁵ | 2,5×10⁻⁵ |
-| elio 3 | 1,0×10⁻⁵ | 1,1×10⁻⁵ |
-| litio 7 | 5×10⁻¹⁰ | 1,6×10⁻¹⁰ |
+| idrogeno, frazione in massa | 0,75 | 0,75 |
+| elio 4, frazione in massa | 0,25 | 0,247 |
+| deuterio, atomi per atomo di idrogeno | 2,5×10⁻⁵ | 2,5×10⁻⁵ |
+| elio 3, atomi per atomo di idrogeno | 1,0×10⁻⁵ | 1,1×10⁻⁵ |
+| litio 7, atomi per atomo di idrogeno | 5×10⁻¹⁰ | 1,6×10⁻¹⁰ |
 
 L'ultima riga ha uno scarto di un fattore tre, noto come problema del litio, ancora senza spiegazione accettata.
 
@@ -61,11 +61,11 @@ Lo stato fu cercato e trovato, a 7,65 megaelettronvolt, e la previsione è citat
 
 Dal carbonio in poi la catena procede: carbonio più elio dà ossigeno, ossigeno più elio dà neon, e così via fino al ferro.
 
-Il ferro è il capolinea, perché è il nucleo con la maggiore energia di legame per nucleone: fonderlo assorbe energia invece di liberarla.
+Il ferro è il capolinea, perché i nuclei del suo gruppo hanno la maggiore energia di legame per nucleone: fonderlo assorbe energia invece di liberarla.
 
 ## Le esplosioni: oltre il ferro {#esplosioni}
 
-Gli elementi più pesanti del ferro richiedono energia per formarsi, quindi si producono in eventi esplosivi.
+Gli elementi più pesanti del ferro si formano catturando neutroni: circa metà nascono lentamente nelle stelle di massa intermedia, il resto in eventi esplosivi.
 
 **Le supernove.** Quando una stella massiccia esaurisce il combustibile, il nucleo collassa e l'esplosione che segue produce elementi pesanti e li disperde.
 
@@ -82,7 +82,7 @@ Per i sei elementi della vita, però, le esplosioni contano meno: tutti stanno s
 | fosforo | stelle massicce, supernove |
 | zolfo | stelle massicce, supernove |
 
-La riga del fosforo spiega una difficoltà che il capitolo sulle abbondanze riprende: il fosforo è mille volte meno abbondante del carbonio, e la vita ne ha bisogno.
+La riga del fosforo spiega una difficoltà che il modulo sulle abbondanze riprende: il fosforo è quasi mille volte meno abbondante del carbonio, e la vita ne ha bisogno.
 
 ::: figura libro-nucleosintesi
 {"w":620,"h":222,"items":[{"t":"rect","p":[20,30,170,52],"c":"body","r":8},{"t":"poly","pts":[[20,30],[190,30],[190,82],[20,82]],"close":true,"c":"force2","w":1.8},{"t":"text","p":[105.0,52],"s":"Big Bang","c":"force2","size":13},{"t":"text","p":[105.0,70],"s":"H, He, tracce di Li","c":"muted","size":11},{"t":"rect","p":[225,30,170,52],"c":"body","r":8},{"t":"poly","pts":[[225,30],[395,30],[395,82],[225,82]],"close":true,"c":"force3","w":1.8},{"t":"text","p":[310.0,52],"s":"stelle come il Sole","c":"force3","size":13},{"t":"text","p":[310.0,70],"s":"He, C, N","c":"muted","size":11},{"t":"rect","p":[430,30,170,52],"c":"body","r":8},{"t":"poly","pts":[[430,30],[600,30],[600,82],[430,82]],"close":true,"c":"force","w":1.8},{"t":"text","p":[515.0,52],"s":"stelle massicce","c":"force","size":13},{"t":"text","p":[515.0,70],"s":"O, Ne, Mg, Si, P, S, Fe","c":"muted","size":11},{"t":"rect","p":[225,150,170,52],"c":"body","r":8},{"t":"poly","pts":[[225,150],[395,150],[395,202],[225,202]],"close":true,"c":"force4","w":1.8},{"t":"text","p":[310.0,172],"s":"nube molecolare","c":"force4","size":13},{"t":"text","p":[310.0,190],"s":"gas e polvere arricchiti","c":"muted","size":11},{"t":"rect","p":[430,150,170,52],"c":"body","r":8},{"t":"poly","pts":[[430,150],[600,150],[600,202],[430,202]],"close":true,"c":"force","w":1.8},{"t":"text","p":[515.0,172],"s":"supernove","c":"force","size":13},{"t":"text","p":[515.0,190],"s":"dispersione, elementi pesanti","c":"muted","size":11},{"t":"rect","p":[20,150,170,52],"c":"body","r":8},{"t":"poly","pts":[[20,150],[190,150],[190,202],[20,202]],"close":true,"c":"force2","w":1.8},{"t":"text","p":[105.0,172],"s":"nuove stelle","c":"force2","size":13},{"t":"text","p":[105.0,190],"s":"e nuovi pianeti","c":"muted","size":11},{"t":"arrow","p":[190,56,225,56],"c":"ax","w":2,"head":9},{"t":"arrow","p":[395,56,430,56],"c":"ax","w":2,"head":9},{"t":"arrow","p":[515,82,515,150],"c":"ax","w":2,"head":9},{"t":"arrow","p":[430,176,395,176],"c":"ax","w":2,"head":9},{"t":"arrow","p":[225,176,190,176],"c":"ax","w":2,"head":9},{"t":"arrow","p":[310,82,310,150],"c":"ax","w":2,"head":9},{"t":"text","p":[318,112],"s":"venti stellari, nebulose planetarie","c":"muted","size":10,"a":"start"},{"t":"arrow","p":[105,150,105,82],"c":"ax","w":2,"head":9},{"t":"text","p":[112,120],"s":"nuove generazioni","c":"muted","size":10,"a":"start"}]}
@@ -100,7 +100,7 @@ Una stella molto antica si è formata da materiale povero di carbonio e ossigeno
 
 La stella di {{pianeta}} è una nana rossa con metallicità simile a quella solare, quindi il suo sistema ha avuto a disposizione tutti gli elementi necessari.
 
-Il dato si misura dallo spettro della stella, e il modulo sullo strumento mostra come.
+Il dato si misura dallo spettro della stella, e il modulo sull'esperimento mostra come se ne legga uno.
 
 ## Perché gli atomi del corpo hanno una storia {#storia}
 
@@ -116,9 +116,9 @@ Il resto del capitolo percorre i passaggi intermedi, cioè quello che succede ag
 
 Gli elementi hanno isotopi, e le loro proporzioni sono una firma del luogo e del processo in cui si sono formati.
 
-La firma si conserva, perché i processi chimici separano poco gli isotopi, quindi un rapporto isotopico misurato oggi racconta qualcosa di tre miliardi di anni fa.
+La firma si conserva, perché i processi chimici separano poco gli isotopi, quindi un rapporto isotopico misurato oggi racconta qualcosa di miliardi di anni fa.
 
-| Rapporto | Valore nel sistema solare | Che cosa indica |
+| Rapporto | Valore sulla Terra | Che cosa indica |
 |---|---|---|
 | carbonio 12 su 13 | 89 | composizione della nube originaria |
 | azoto 14 su 15 | 272 | sorgente dell'azoto |
@@ -133,7 +133,7 @@ Il rapporto misurato negli oceani terrestri, $1{,}56\times10^{-4}$, è stato con
 
 Sulle condriti carbonacee raccolte su {{pianeta}}, il rapporto misurato vale $1{,}4\times10^{-4}$, compatibile con quello dell'acqua delle sorgenti del pianeta, $1{,}5\times10^{-4}$.
 
-La coincidenza suggerisce un'origine comune, e il modulo sulla relazione la discute.
+La coincidenza suggerisce un'origine comune, e dodici campioni sono pochi per darla per certa.
 
 ## Perché la vita sceglie gli isotopi {#frazionamento}
 
@@ -155,19 +155,19 @@ Vale la pena di vedere quanta materia una stella restituisce, perché il numero 
 
 Una stella di una massa solare, al termine della propria vita, espelle circa il quarantacinque per cento della propria massa come nebulosa planetaria, e il resto resta in una nana bianca.
 
-Una stella di venticinque masse solari ne espelle circa l'ottantacinque per cento, fra vento e supernova, e lascia una stella di neutroni.
+Una stella di venticinque masse solari ne espelle circa il novantatré per cento, fra vento e supernova, e lascia una stella di neutroni.
 
 | Massa iniziale (masse solari) | Massa restituita | Resto compatto | Elementi prevalenti restituiti |
 |---|---|---|---|
 | 1 | 45 % | nana bianca | carbonio, azoto |
-| 3 | 65 % | nana bianca | carbonio, azoto, elementi del processo lento |
-| 10 | 80 % | stella di neutroni | ossigeno, neon, magnesio |
-| 25 | 85 % | stella di neutroni | ossigeno, silicio, zolfo, ferro |
+| 3 | 77 % | nana bianca | carbonio, azoto, elementi del processo lento |
+| 10 | 86 % | stella di neutroni | ossigeno, neon, magnesio |
+| 25 | 93 % | stella di neutroni | ossigeno, silicio, zolfo, ferro |
 | 40 | 60 % | buco nero | poco, molto resta intrappolato |
 
 L'ultima riga merita attenzione: le stelle più massicce restituiscono meno, perché una parte consistente del materiale cade nel buco nero che si forma.
 
-La conseguenza è che l'arricchimento dell'universo dipende dalla distribuzione delle masse stellari, e le stelle di massa intermedia, più numerose, contribuiscono più di quelle rarissime e massicce.
+La conseguenza è che l'arricchimento dell'universo dipende dalla distribuzione delle masse stellari: le stelle di massa intermedia, molto più numerose, dominano per il carbonio e l'azoto, quelle massicce, che sono rare, per l'ossigeno e gli elementi più pesanti.
 
 ## Quanto tempo ci è voluto {#tempo}
 
@@ -175,7 +175,7 @@ L'arricchimento è stato rapido all'inizio e lento dopo.
 
 Le prime stelle, formate da gas privo di metalli, erano probabilmente molto massicce e di vita breve, quindi hanno restituito materiale in pochi milioni di anni.
 
-La metallicità del mezzo interstellare ha raggiunto un decimo di quella solare entro il primo miliardo di anni, e il valore solare attorno a otto miliardi di anni fa.
+La metallicità del mezzo interstellare ha raggiunto un decimo di quella solare entro il primo miliardo di anni, e il valore solare attorno a cinque miliardi di anni fa.
 
 | Età dell'universo | Metallicità tipica | Pianeti rocciosi |
 |---|---|---|
@@ -185,7 +185,7 @@ La metallicità del mezzo interstellare ha raggiunto un decimo di quella solare 
 | 9 miliardi | 1,0 | comuni |
 | 13,8 miliardi, oggi | 1,2 | comuni |
 
-La seconda riga è quella interessante: pianeti rocciosi potevano esistere già un miliardo di anni dopo il Big Bang, cioè dodici miliardi di anni prima della Terra.
+La seconda riga è quella interessante: pianeti rocciosi potevano esistere già un miliardo di anni dopo il Big Bang, cioè otto miliardi di anni prima della Terra.
 
 Il dato è uno degli argomenti usati nella discussione sulla probabilità che la vita sia comparsa altrove, e il capitolo sull'equazione di Drake vi tornerà.
 
@@ -212,5 +212,5 @@ Perché la formazione del carbonio richiede l'incontro quasi simultaneo di tre n
 ::: esercizio Il capolinea [medio]
 Perché la fusione nelle stelle si ferma al ferro?
 >>> soluzione
-Perché il ferro ha la massima energia di legame per nucleone, quindi fonderlo assorbe energia invece di liberarla. Gli elementi più pesanti richiedono eventi esplosivi.
+Perché i nuclei del gruppo del ferro hanno la massima energia di legame per nucleone, quindi fonderli assorbe energia invece di liberarla. Gli elementi più pesanti si formano per cattura di neutroni, in buona parte in eventi esplosivi.
 :::

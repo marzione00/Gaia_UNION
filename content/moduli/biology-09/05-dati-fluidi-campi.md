@@ -15,7 +15,7 @@ Il campo di camini più vicino a {{colonia}} dista venti chilometri e sta a seic
 
 Gunnar Eliasson vi conduce il campionamento dei fluidi da quattro stagioni, e questo modulo riporta l'archivio.
 
-## Come si campiona un fluido a sei bar {#campionare}
+## Come si campiona un fluido a sessanta bar {#campionare}
 
 Un fluido ricco di gas disciolti perde i gas appena la pressione scende, quindi il campionamento richiede contenitori che mantengano la pressione di fondo.
 
@@ -37,7 +37,7 @@ Il confronto fra i due metodi quantifica la perdita.
 | anidride carbonica | 0,38 mmol/kg | 0,41 mmol/kg | 7 % |
 | solfuro | 0,09 mmol/kg | 0,09 mmol/kg | nessuna |
 
-La prima riga giustifica la spesa del campionatore compensato: senza di esso l'idrogeno risulterebbe sottostimato del diciassette per cento, e l'energia della metanogenesi, che dipende dalla quarta potenza, del venticinque.
+La prima riga giustifica la spesa del campionatore compensato: senza di esso l'idrogeno risulterebbe sottostimato del diciassette per cento, e il quoziente di reazione della metanogenesi, che dipende dalla quarta potenza, sarebbe sbagliato di un fattore due.
 
 ## I tre campi {#tre}
 
@@ -65,7 +65,7 @@ Il calcolo della sezione precedente, applicato ai tre campi alla loro temperatur
 |---|---|---|---|---|
 | settentrionale | 13,4 | 2,2 | 0,031 | −129 |
 | Pagus Urtalha | 8,4 | 1,4 | 0,025 | −131 |
-| profondo | 19,9 | 3,4 | 0,024 | −126 |
+| profondo | 19,9 | 3,2 | 0,030 | −127 |
 
 I tre valori stanno entro il quattro per cento l'uno dall'altro, e la coincidenza merita una spiegazione: le differenze di idrogeno e di temperatura si compensano quasi esattamente, perché un fluido più caldo contiene più idrogeno e la temperatura maggiore rende la reazione meno favorevole.
 
@@ -75,16 +75,16 @@ La compensazione ha una causa comune, perché entrambe le grandezze dipendono da
 
 L'energia alla bocca del camino non è quella che un organismo trova.
 
-I biofilm vivono nei pori e nelle zone di mescolamento, dove il fluido si diluisce con l'acqua di mare, e lì le concentrazioni scendono.
+I biofilm vivono nei pori e nelle zone di mescolamento, dove il fluido si diluisce con l'acqua di mare, e lì le concentrazioni di idrogeno e di metano scendono. La tabella tiene costante l'anidride carbonica.
 
 | Frazione di fluido idrotermale | pH₂ (bar) | Temperatura | ΔG (kJ/mol) |
 |---|---|---|---|
 | 1,00, bocca | 8,4 | 54 °C | −131 |
-| 0,30 | 2,5 | 32 °C | −127 |
-| 0,10 | 0,84 | 20 °C | −122 |
-| 0,03 | 0,25 | 14 °C | −113 |
-| 0,01 | 0,084 | 11 °C | −105 |
-| 0,001 | 0,0084 | 10 °C | −88 |
+| 0,30 | 2,5 | 23 °C | −134 |
+| 0,10 | 0,84 | 14 °C | −129 |
+| 0,03 | 0,25 | 11 °C | −122 |
+| 0,01 | 0,084 | 10 °C | −115 |
+| 0,001 | 0,0084 | 10 °C | −99 |
 
 L'energia resta ampiamente sopra la soglia fino a diluizioni di un millesimo, e questo è il risultato che il programma considera più importante: nel campo locale la metanogenesi rende abbastanza in tutta la zona di mescolamento.
 
@@ -100,9 +100,9 @@ Rosa Iturbe ha contato le cellule nei biofilm dei tre campi.
 | Pagus Urtalha | 1,8×10⁸ | gli stessi, più ossidanti del metano |
 | profondo | 2,2×10⁶ | quasi solo metanogeni |
 
-La densità massima sta nel campo meno profondo e meno energetico, e l'apparente contraddizione ha una spiegazione: a quaranta metri arriva luce sufficiente perché l'acqua circostante contenga ossigeno prodotto dalle alghe, quindi diventano possibili anche i metabolismi aerobici, molto più redditizi.
+La densità massima sta nel campo meno profondo e con il flusso di idrogeno più piccolo, e l'apparente contraddizione ha una spiegazione: a quaranta metri arriva luce sufficiente perché l'acqua circostante contenga ossigeno prodotto dalle alghe, quindi diventano possibili anche i metabolismi aerobici, molto più redditizi.
 
-La terza riga, con la densità minima e l'energia massima, mostra che l'energia disponibile da sola lascia indeterminata la quantità di vita. Contano anche la temperatura, la disponibilità di azoto e di fosforo, e il tempo di permanenza del fluido.
+La terza riga, con la densità minima e il flusso di idrogeno massimo, mostra che l'energia disponibile da sola lascia indeterminata la quantità di vita. Contano anche la temperatura, la disponibilità di azoto e di fosforo, e il tempo di permanenza del fluido.
 
 Il registro dei camini annota questa come la lezione principale di quattro stagioni di misure.
 
@@ -146,9 +146,9 @@ La biofirma vera è la differenza isotopica fra il metano del fluido e quello pr
 ## Domande {#esercizi}
 
 ::: esercizio La perdita di idrogeno [base]
-Perché una sottostima del 17 per cento sull'idrogeno produce un errore del 25 per cento sull'energia?
+Perché una sottostima del 17 per cento sull'idrogeno raddoppia il quoziente di reazione e cambia poco l'energia?
 >>> soluzione
-Perché l'idrogeno compare alla quarta potenza nel quoziente di reazione, quindi l'errore sul termine logaritmico vale quattro volte $RT\ln(1/0{,}83)$, cioè circa 2,0 chilojoule per mole su un valore attorno a 8, pari al venticinque per cento di quel termine.
+Perché l'idrogeno compare alla quarta potenza, quindi il quoziente cresce di un fattore $(1/0{,}83)^4 = 2{,}1$. L'energia dipende dal suo logaritmo, e l'errore vale quattro volte $RT\ln(1/0{,}83)$, cioè circa 2,1 chilojoule per mole su 129, meno del due per cento.
 :::
 
 ::: esercizio La compensazione fra i campi [medio]
@@ -158,7 +158,7 @@ Perché le due grandezze agiscono in verso opposto e dipendono dallo stesso para
 :::
 
 ::: esercizio La densità che non segue l'energia [avanzato]
-Il campo con l'energia maggiore ha la densità cellulare minore. Elencare le spiegazioni possibili e indicare quale misura le distinguerebbe.
+Il campo con il flusso di energia maggiore ha la densità cellulare minore. Elencare le spiegazioni possibili e indicare quale misura le distinguerebbe.
 >>> soluzione
 Quattro spiegazioni sono compatibili con i dati. La prima è la temperatura: a ottantotto gradi il campo profondo si avvicina al limite superiore per molti organismi, quindi la popolazione è ristretta ai termofili.
 :::

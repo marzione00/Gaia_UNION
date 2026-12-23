@@ -13,7 +13,7 @@ fonti: M. Trautz, Das Gesetz der Reaktionsgeschwindigkeit, Zeitschrift für anor
 
 La stazione di ricerca di {{pianeta}}, a tre ore di rover dalla colonia, ha il banco cinetico: quattro reattori piccoli, termostatati, ciascuno con il suo spettrofotometro. Anjali Raghunathan ci porta la classe di Rasmus Thorvald per la lezione che, dice, separa chi sa misurare una velocità da chi sa prevederla.
 
-«Il capitolo precedente vi ha insegnato a misurare quanto in fretta una reazione procede in un certo istante. Oggi la domanda è: se raddoppio la concentrazione di un reagente, che cosa succede alla velocità?»
+«Il modulo precedente vi ha insegnato a misurare quanto in fretta una reazione procede in un certo istante. Oggi la domanda è: se raddoppio la concentrazione di un reagente, che cosa succede alla velocità?»
 
 ## Gli urti {#urti}
 
@@ -75,7 +75,7 @@ Con un rapporto di velocità di 1,5 e un rapporto di concentrazioni di 2, l'ordi
 
 ## Perché gli ordini differiscono dai coefficienti {#perche}
 
-La ragione sta nei meccanismi, che il capitolo successivo tratterà. Una reazione complessiva avviene quasi sempre in più passaggi elementari, e la velocità dell'insieme la detta il passaggio più lento: gli ordini riflettono quel passaggio e le specie che vi partecipano, mentre i coefficienti dell'equazione complessiva riflettono il bilancio degli atomi.
+La ragione sta nei meccanismi, che il modulo successivo tratterà. Una reazione complessiva avviene quasi sempre in più passaggi elementari, e la velocità dell'insieme la detta il passaggio più lento: gli ordini riflettono quel passaggio e le specie che vi partecipano, mentre i coefficienti dell'equazione complessiva riflettono il bilancio degli atomi.
 
 Soltanto per un passaggio elementare, cioè per una reazione che avviene davvero in un solo urto, gli ordini coincidono con i coefficienti. È la ragione per cui un chimico che vede una legge cinetica con ordini uguali ai coefficienti sospetta un passaggio unico, e uno che vede un ordine zero o frazionario sa che il meccanismo è articolato.
 
@@ -85,7 +85,7 @@ Un caso merita attenzione, perché sembra assurdo e invece è comune. Un ordine 
 
 Accade quando il passaggio lento riguarda qualcos'altro. Nelle reazioni catalizzate su una superficie, quando il catalizzatore è saturo, ogni sito attivo è già occupato e la velocità dipende dal numero di siti invece che dalla concentrazione del reagente: aggiungere reagente mette altre molecole in coda. Lo stesso accade nelle reazioni avviate dalla luce, dove la velocità dipende dai fotoni assorbiti, e in molte reazioni catalizzate dagli enzimi quando il substrato è abbondante.
 
-Anjali mostra il caso che riguarda la colonia. Il reattore lento ha un catalizzatore solido, e a concentrazioni alte la sua velocità smette di crescere: il registro dei tempi mostra undici giorni per ciclo con la concentrazione di partenza raddoppiata rispetto al progetto, e undici giorni anche con quella di progetto. Chi avesse cercato di accelerarlo caricando più reagente avrebbe sprecato materia prima senza guadagnare un'ora.
+Anjali mostra il caso che riguarda la colonia. Il reattore lento ha un catalizzatore solido, e a concentrazioni alte la sua velocità smette di crescere: il registro dei tempi mostra undici giorni per ciclo con la concentrazione di progetto, e ventidue con la concentrazione raddoppiata. Chi avesse cercato di accelerarlo caricando più reagente avrebbe occupato l'impianto per il doppio del tempo senza guadagnare un grammo al giorno.
 
 ## La verifica di una legge cinetica {#verifica}
 

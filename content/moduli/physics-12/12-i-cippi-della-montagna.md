@@ -45,7 +45,7 @@ il valore tipico dei basalti dell'isola, che Lucía conferma pesando un campione
 
 ## Il cippo fuori riga {#anomalia}
 
-Mateus controlla poi i dati riga per riga, calcolando per ogni cippo la differenza prevista con la pendenza media, −0,195 milligal per metro, e confrontandola con quella misurata. Cinque cippi su sei cadono sulla retta entro mezzo milligal. Il cippo 3, a 600 m, è fuori riga: la previsione è −116,8 milligal, la misura −113,9. Il campo è più alto di circa tre milligal.
+Mateus controlla poi i dati riga per riga, calcolando per ogni cippo la differenza prevista con la pendenza media, −0,195 milligal per metro, e confrontandola con quella misurata. Cinque cippi su sei cadono sulla retta entro mezzo milligal. Il cippo 3, a 600 m, è fuori riga: la previsione è −116,9 milligal, la misura −113,9. Il campo è più alto di circa tre milligal.
 
 L'incertezza delle misure di Lucía è di qualche centesimo di milligal, e l'errore sulla quota, pochi centimetri, conta ancora meno: tre milligal sono un segnale vero. Il cippo 3 si trova a poche centinaia di metri dalla galleria più alta della miniera, scavata in una vena di minerale di ferro più densa del basalto. Un eccesso di massa nascosto sotto il versante aggiunge al campo un contributo che le altre stazioni, più lontane, sentono appena. Lucía annota il cippo come punto di partenza per una mappa più fitta della zona, con stazioni ogni cinquanta metri attorno alla galleria.
 

@@ -25,7 +25,7 @@ Lieke risponde che prima di ordinare le pompe vuole fare qualche stima con Jonah
 
 ## Quanta acqua {#quanta}
 
-La miniera ha un pozzo verticale profondo 60 metri, da cui partono tre livelli di gallerie, a 20, 40 e 60 metri. Dalle mappe, Lieke stima il volume delle gallerie allagate in circa 20 000 metri cubi: chilometri di cunicoli larghi tre metri e alti due e mezzo, più le camere di scavo. L'acqua è arrivata fino al livello dei 20 metri, e lo ha riempito in parte. In tutto, circa venti milioni di litri, venti milioni di chilogrammi.
+La miniera ha un pozzo verticale profondo 60 metri, da cui partono tre livelli di gallerie, a 20, 40 e 60 metri. Dalle mappe, Lieke stima il volume delle gallerie allagate in circa 20 000 metri cubi: chilometri di cunicoli larghi tre metri e alti due e mezzo, più le camere di scavo. L'acqua è salita nel pozzo fino a una decina di metri dall'imbocco, e ha allagato tutti e tre i livelli. In tutto, circa venti milioni di litri, venti milioni di chilogrammi.
 
 ## La pompa che non basta {#aspirazione}
 

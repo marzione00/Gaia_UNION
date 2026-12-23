@@ -295,9 +295,9 @@
    ],
    "answer": "campo*lung*vel",
    "check": "risposta-campo*lung*vel",
-   "prompt": "Una sbarra lunga \\({{lung}}\\) decimetri scorre a \\({{vel}}\\) metri al secondo dentro un campo di \\({{campo}}\\) millitesla perpendicolare. Quanto vale la forza elettromotrice di moto, nelle unità scelte?",
-   "explanation": "La forza elettromotrice vale \\(Blv={{campo}}\\cdot{{lung}}\\cdot{{vel}}={{risposta}}\\) nelle unità scelte.",
-   "format": "\\({{valore}}\\)",
+   "prompt": "Una sbarra lunga \\({{lung}}\\) metri scorre a \\({{vel}}\\) metri al secondo dentro un campo di \\({{campo}}\\) millitesla perpendicolare. Quanto vale la forza elettromotrice di moto, in millivolt?",
+   "explanation": "La forza elettromotrice vale \\(Blv={{campo}}\\cdot{{lung}}\\cdot{{vel}}={{risposta}}\\) millivolt.",
+   "format": "\\({{valore}}\\ \\mathrm{mV}\\)",
    "distractors": [
     {
      "value": "campo*lung",

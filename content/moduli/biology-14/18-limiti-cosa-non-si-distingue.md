@@ -62,7 +62,7 @@ Le tre righe mostrano che nessuna stima è priva di assunzioni, e la relazione a
 | Grandezza | Generazioni necessarie |
 |---|---|
 | perdita di metà dell'eterozigosi | 69 |
-| fissazione di metà delle linee | 140 |
+| fissazione di metà delle linee | 110 |
 | fissazione di tutte le linee | oltre 600 |
 | tempo medio di fissazione misurabile | oltre 600 |
 

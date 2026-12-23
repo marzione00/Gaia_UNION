@@ -20,7 +20,7 @@ La teoria aveva argomenti. Le masse molari misurate con i metodi colligativi era
 
 Hermann Staudinger, professore a Zurigo e poi a Friburgo, sostenne dal 1920 la tesi opposta: si tratta di molecole singole, con atomi legati da legami covalenti ordinari, e sono soltanto molto lunghe.
 
-La controversia durò quindici anni e fu aspra. In un congresso del 1926 Staudinger fu contraddetto da tutti i relatori, e la sua risposta, riportata nelle memorie, fu una citazione di Lutero.
+La controversia durò quindici anni e fu aspra. In un congresso del 1926 Staudinger fu contraddetto da quasi tutti i relatori, e ai colleghi di Zurigo rispose, secondo le memorie, con una citazione di Lutero.
 
 ## Come fu decisa {#decisa}
 
@@ -56,7 +56,7 @@ Karl Ziegler, direttore dell'istituto Max Planck per la ricerca sul carbone a M�
 
 Giulio Natta, professore al Politecnico di Milano, aveva un accordo con Ziegler per l'accesso ai suoi risultati. Applicò il sistema al propene nel 1954 e ottenne polipropilene isotattico, cioè il materiale che si riteneva impossibile.
 
-I due ricevettero il premio Nobel insieme nel 1963. Il rapporto fra loro si deteriorò per una disputa sui brevetti, e il registro riporta che nel discorso di Stoccolma nessuno dei due citò l'altro.
+I due ricevettero il premio Nobel insieme nel 1963. Il rapporto fra loro si deteriorò per una disputa sui brevetti, che proseguì per anni.
 
 ## Che cosa resta di ciascuno {#resta}
 
@@ -76,11 +76,11 @@ All'ingresso dell'impianto di polimerizzazione c'è una targa con quattro nomi: 
 
 Ingmar vi porta la classe alla fine del capitolo e pone la domanda che gli altri pianeti hanno posto: quale nome manchi. Le risposte più frequenti sono Flory, per la teoria statistica, e Goodyear, per la vulcanizzazione.
 
-La risposta che il registro riporta come migliore è un'altra: manca il nome di chi ha capito per primo che la gomma naturale si poteva reticolare con lo zolfo, e quel nome è noto, Charles Goodyear, e la scoperta fu accidentale.
+La risposta che il registro riporta come migliore riguarda Goodyear: la sua scoperta fu in gran parte accidentale, e mostra che una tecnica può funzionare per decenni prima che qualcuno capisca perché.
 
 ## La cronologia in dieci date {#cronologia}
 
-Il registro delle catene tiene appesa accanto al cippo una cronologia, che Ingmar usa per collocare i quattro nomi nel loro secolo.
+Il registro delle catene tiene appesa accanto alla targa una cronologia, che Ingmar usa per collocare i quattro nomi nel loro secolo.
 
 | Anno | Evento |
 |---|---|
@@ -93,7 +93,7 @@ Il registro delle catene tiene appesa accanto al cippo una cronologia, che Ingma
 | 1941 | Whinfield e Dickson sintetizzano il poliestere delle fibre |
 | 1953 | Ziegler ottiene polietilene lineare a bassa pressione |
 | 1954 | Natta ottiene polipropilene isotattico |
-| 1974 | Compaiono i primi catalizzatori metallocenici per le poliolefine |
+| 1976 | Sinn e Kaminsky scoprono come attivare i metalloceni per le poliolefine |
 
 La cronologia mostra una cosa che Ingmar fa notare ogni volta: fra la vulcanizzazione e la teoria che la spiega passano ottant'anni. La tecnica dei materiali polimerici ha preceduto di molto la loro comprensione, e il caso non è isolato nella storia della chimica.
 

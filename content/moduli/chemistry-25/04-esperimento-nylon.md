@@ -58,13 +58,13 @@ Si lava il filamento con acqua e poi con etanolo, si asciuga e si pesa.
 
 | Gruppo | Velocità di tiro | Lunghezza (m) | Massa asciutta (g) | Massa teorica (g) | Resa (%) |
 |---|---|---|---|---|---|
-| A | lenta | 14,2 | 1,28 | 1,88 | 68 |
-| B | lenta | 15,8 | 1,41 | 1,88 | 75 |
-| C | veloce | 22,4 | 0,96 | 1,88 | 51 |
-| D | veloce | 24,1 | 0,89 | 1,88 | 47 |
-| E | a scatti | 9,6 | 0,74 | 1,88 | 39 |
+| A | lenta | 14,2 | 1,28 | 1,77 | 72 |
+| B | lenta | 15,8 | 1,41 | 1,77 | 80 |
+| C | veloce | 22,4 | 0,96 | 1,77 | 54 |
+| D | veloce | 24,1 | 0,89 | 1,77 | 50 |
+| E | a scatti | 9,6 | 0,74 | 1,77 | 42 |
 
-La massa teorica si calcola dal reagente limitante. Il cloruro di sebacoile, 1,5 grammi con massa molare 239,1, sono 6,27 millimoli; la diammina, 2,2 grammi con massa molare 116,2, sono 18,9 millimoli. Il limitante è il cloruro, e 6,27 millimoli di unità ripetuta, con massa 282,4, danno 1,77 grammi; il valore in tabella, 1,88, comprende i gruppi terminali e il solvente residuo tollerato.
+La massa teorica si calcola dal reagente limitante. Il cloruro di sebacoile, 1,5 grammi con massa molare 239,1, sono 6,27 millimoli; la diammina, 2,2 grammi con massa molare 116,2, sono 18,9 millimoli. Il limitante è il cloruro, e 6,27 millimoli di unità ripetuta, con massa 282,4, danno 1,77 grammi, che è il valore in tabella.
 
 ## Elaborazione {#elaborazione}
 
@@ -74,7 +74,7 @@ La spiegazione sta nello spessore della pellicola. Tirando lentamente si lascia 
 
 La resa complessiva dipende invece da quanto monomero resta inutilizzato all'interfaccia quando il filamento si interrompe. I gruppi che tirano a scatti hanno la resa peggiore, perché ogni interruzione lascia pellicola non raccolta.
 
-Il peso del filamento lascia indeterminato il grado di polimerizzazione, che richiede una misura di viscosità o di permeazione su gel; il modulo sullo strumento la descrive.
+Il peso del filamento lascia indeterminato il grado di polimerizzazione, che richiede una misura di viscosità o di permeazione su gel; il modulo sui dati descrive quest'ultima.
 
 ## Perché la reazione all'interfaccia funziona {#funziona}
 

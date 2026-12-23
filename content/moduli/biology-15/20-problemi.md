@@ -136,7 +136,7 @@ Perché eccede il valore di saturazione di 0,75: due sequenze non possono differ
 ::: esercizio Sensibilità della formula [avanzato]
 Calcola la distanza per frazioni di 0,70 e 0,72 e commenta la differenza.
 >>> soluzione
-Per 0,70 si ottiene 2,03 e per 0,72 si ottiene 2,43: una variazione di due punti percentuali nella frazione produce un aumento del 19 per cento nella distanza, quindi in quella regione la stima è poco affidabile.
+Per 0,70 si ottiene 2,03 e per 0,72 si ottiene 2,41: una variazione di due punti percentuali nella frazione produce un aumento del 19 per cento nella distanza, quindi in quella regione la stima è poco affidabile.
 :::
 
 ::: esercizio Radicamento [avanzato]

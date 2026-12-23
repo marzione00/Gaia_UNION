@@ -143,7 +143,7 @@ La tabella raccoglie le reazioni redox che gli impianti di {{colonia}} eseguono 
 
 La tabella mostra una cosa che sorprende gli studenti. La stessa coppia compare come ossidante in una riga e come riducente in un'altra. Il ferro ferrico ossida il solfuro nella lisciviazione, e il ferro ferroso viene ossidato dall'ossigeno nel trattamento delle acque.
 
-Il fatto è generale. Nessuna specie è un ossidante o un riducente in assoluto: lo è rispetto a un'altra, e la serie dei potenziali del capitolo successivo dice rispetto a quali.
+Il fatto è generale. Nessuna specie è un ossidante o un riducente in assoluto: lo è rispetto a un'altra, e la serie dei potenziali del modulo successivo dice rispetto a quali.
 
 ## Il controllo degli elettroni {#controllo-elettroni}
 
@@ -153,7 +153,7 @@ Il metodo consiste nel calcolare, per ciascuna specie che cambia, il prodotto fr
 
 Per la reazione del dicromato con il ferro: il cromo passa da più sei a più tre, cioè meno tre per atomo, con due atomi, per un totale di meno sei; il ferro passa da più due a più tre, cioè più uno per atomo, con sei atomi, per un totale di più sei. La somma è zero, e il bilanciamento è corretto.
 
-Il controllo scopre gli errori di coefficiente che il bilancio degli atomi non vede. Una reazione può avere tutti gli atomi e tutte le cariche bilanciati e gli elettroni sbagliati, se si sono compensati due errori; il controllo sugli elettroni lo intercetta.
+Il controllo scopre gli errori di coefficiente che il bilancio degli atomi non vede. Succede quando lo stesso elemento compare in più specie: due ioni permanganato con tre molecole di acqua ossigenata e sei ioni idrogeno danno due ioni manganese, quattro molecole di ossigeno e sei d'acqua. Atomi e cariche tornano, eppure il manganese acquista dieci elettroni mentre i tre perossidi ne cedono sei.
 
 Tove Lindqvist lo fa eseguire su ogni bilanciamento assegnato, e nota che gli studenti che lo adottano riducono gli errori di circa due terzi.
 

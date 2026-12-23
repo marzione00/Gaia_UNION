@@ -46,12 +46,12 @@ La prima riga si ricava dalla regolarità di Drake, la terza dal confronto con l
 |---|---|---|
 | 1-4 | 4, 6, 5, 5 | sì in tutte |
 | 5-8 | 7, 4, 5, 6 | sì in tutte |
-| 9 | 31 | sì |
+| 9 | 310 | sì |
 | 10 | 5 | sì |
-| 11 | 29 | sì |
+| 11 | 290 | sì |
 | 12 | 6 | sì |
 
-Le colture nove e undici hanno accumulato cinque volte più mutazioni delle altre, e la differenza richiedeva una spiegazione.
+Le colture nove e undici hanno accumulato cinquanta volte più mutazioni delle altre, e la differenza richiedeva una spiegazione.
 
 | Verifica | Risultato |
 |---|---|
@@ -69,7 +69,7 @@ Un ceppo con riparazione difettosa muta cento volte più del normale, quindi pro
 | Grandezza | Ceppo normale | Ipermutatore |
 |---|---|---|
 | tasso relativo | 1 | 50-200 |
-| mutazioni per genoma per generazione | 0,003 | 0,3 |
+| mutazioni per genoma per generazione, misurate qui | 0,003 | 0,19 |
 | varianti vantaggiose per generazione in 10⁸ cellule | 300 | 3×10⁴ |
 | carico di mutazioni dannose | basso | alto |
 
@@ -100,31 +100,31 @@ L'esperimento ha permesso di misurare il carico che un ipermutatore porta, confr
 
 | Coltura | Tipo | Generazioni al giorno |
 |---|---|---|
-| 1-8, 10, 12 | normale | 0,84 |
-| 9 | ipermutatore | 0,79 |
-| 11 | ipermutatore | 0,77 |
+| 1-8, 10, 12 | normale | 0,90 |
+| 9 | ipermutatore | 0,85 |
+| 11 | ipermutatore | 0,83 |
 
 Lo svantaggio è del sei per cento circa, misurabile perché l'esperimento è lungo.
 
 | Grandezza | Ceppo normale | Ipermutatore |
 |---|---|---|
-| mutazioni dannose per generazione | 0,0008 | 0,08 |
+| mutazioni dannose per generazione | 0,0008 | 0,048 |
 | riduzione media di efficienza per mutazione dannosa | 1 % | 1 % |
-| perdita attesa per generazione | 0,0008 % | 0,08 % |
+| perdita attesa per generazione | 0,0008 % | 0,048 % |
 | perdita osservata | riferimento | 6 % |
 
-La quarta riga eccede di molto la terza, e la spiegazione sta nell'accumulo: dopo milleottocento generazioni un ipermutatore ha accumulato decine di mutazioni dannose, ciascuna con un effetto piccolo, e il loro prodotto riduce l'efficienza complessiva.
+La quarta riga eccede di molto la terza, e la spiegazione sta nell'accumulo: dopo milleseicento generazioni un ipermutatore ha accumulato quasi ottanta mutazioni dannose, ciascuna con un effetto piccolo, e il loro prodotto riduce l'efficienza complessiva.
 
 | Generazioni | Mutazioni dannose accumulate | Efficienza relativa prevista |
 |---|---|---|
 | 0 | 0 | 1,00 |
-| 500 | 40 | 0,67 |
-| 1 000 | 80 | 0,45 |
-| 1 840 | 147 | 0,23 |
+| 500 | 24 | 0,79 |
+| 1 000 | 48 | 0,62 |
+| 1 640 | 78 | 0,46 |
 
 La previsione della quarta riga è molto peggiore dell'osservazione, pari al 94 per cento, e la discrepanza indica che la maggior parte delle mutazioni accumulate ha effetto molto inferiore all'uno per cento assunto.
 
-Il quaderno delle sostituzioni annota che questa è la misura più utile emersa dall'esperimento: il carico osservato permette di stimare l'effetto medio di una mutazione dannosa, che risulta dell'ordine di quattro centesimi di punto percentuale invece dell'uno per cento usato nelle stime di letteratura.
+Il quaderno delle sostituzioni annota che questa è la misura più utile emersa dall'esperimento: il carico osservato permette di stimare l'effetto medio di una mutazione dannosa, che risulta dell'ordine di otto centesimi di punto percentuale invece dell'uno per cento usato nelle stime di letteratura.
 
 ## Domande {#esercizi}
 
@@ -135,9 +135,9 @@ $0{,}003 \times 1\,840 = 5{,}5$ mutazioni per genoma.
 :::
 
 ::: esercizio Gli ipermutatori [medio]
-Perché le colture 9 e 11 avevano accumulato cinque volte più mutazioni?
+Perché le colture 9 e 11 avevano accumulato cinquanta volte più mutazioni?
 >>> soluzione
-Perché avevano perso la funzione di un gene della riparazione degli appaiamenti scorretti, diventando ipermutatrici. Il loro tasso era decine di volte superiore, e il numero accumulato ne risente in proporzione.
+Perché avevano perso la funzione di un gene della riparazione degli appaiamenti scorretti, diventando ipermutatrici. Il loro tasso era sessanta volte superiore, e il numero accumulato ne risente in proporzione.
 :::
 
 ::: esercizio La frazione costante [avanzato]

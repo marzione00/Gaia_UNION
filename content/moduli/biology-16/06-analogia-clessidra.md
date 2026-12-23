@@ -79,7 +79,7 @@ La seconda riga riguarda direttamente il lavoro di {{colonia}}: le croste del fi
 | età al carbonio-14 della base | 9 400 ± 90 anni |
 | età al carbonio-14 di metà spessore | 4 100 ± 60 anni |
 
-Il confronto fra la seconda e la terza riga dà una lamina ogni anno terrestre circa, cioè una ogni quattordici anni locali, quindi le lamine non segnano gli anni di {{pianeta}}; il confronto con la quarta mostra inoltre che il ritmo è cambiato, perché metà dello spessore si è depositato in poco meno di metà del tempo.
+Il confronto fra la seconda e la terza riga dà una lamina ogni anno terrestre circa, cioè una ogni quindici anni locali, quindi le lamine non segnano gli anni di {{pianeta}}; il confronto con la quarta mostra inoltre che il ritmo è cambiato, perché metà dello spessore si è depositato in poco meno di metà del tempo.
 
 | Interpretazione | Conseguenza |
 |---|---|

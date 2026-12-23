@@ -64,5 +64,5 @@ Il raggio è quattro volte più piccolo, e il rapporto cresce di $4^2 = 16$ volt
 ::: esercizio Il raggio critico [medio]
 Per quale raggio del granello la forza del ponte uguaglia il peso, su {{pianeta}}?
 >>> soluzione
-Il rapporto vale circa 94 per un raggio di 0,2 millimetri e diminuisce come il quadrato del raggio: si annulla a uno per $R \approx 0{,}2 \times \sqrt{94} \approx 1{,}9$ millimetri.
+Il rapporto vale circa 94 per un raggio di 0,2 millimetri e diminuisce come il quadrato del raggio: scende a uno per $R \approx 0{,}2 \times \sqrt{94} \approx 1{,}9$ millimetri.
 :::

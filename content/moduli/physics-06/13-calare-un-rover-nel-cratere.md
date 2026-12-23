@@ -7,7 +7,7 @@ livello: applica
 minuti: 40
 luogo: raro:cratere
 concetti: piano inclinato con attrito; tensione di fili e funi; attrito statico e dinamico; diagramma di corpo libero; strategia per risolvere un problema di dinamica; secondo principio della dinamica
-fonti: Libro della galassia, capitolo «Forze e leggi di Newton», paragrafi «Una strategia per i problemi» e «Le forze di tutti i giorni»; registro dell'officina di {{colonia}}, scheda della discesa nel cratere; dati del caso di fantasia, con coefficienti di attrito in un intervallo realistico per ruote e regolite
+fonti: Libro della galassia, capitolo «Forze e leggi di Newton», paragrafi «Risolvere un problema di dinamica» e «Le forze che incontrerai più spesso»; registro dell'officina di {{colonia}}, scheda della discesa nel cratere; dati del caso di fantasia, con coefficienti di attrito in un intervallo realistico per ruote e regolite
 c-pr: 900*g
 c-t20: 900*g*(sin(20*pi/180)-0.05*cos(20*pi/180))
 c-t30: 900*g*(sin(30*pi/180)-0.05*cos(30*pi/180))
@@ -48,7 +48,7 @@ Con le ruote libere, l'attrito è la resistenza al rotolamento, con un coefficie
 | centrale | 30° | {{t30|0}} |
 | basso | 38° | {{t38|0}} |
 
-La tensione cresce con la pendenza, perché cresce la componente del peso lungo la parete e diminuisce la forza normale, e con essa l'attrito. Il tratto critico è l'ultimo. Se il verricello, nel tratto basso, deve fermare il rover con una decelerazione di 0,5 m/s², la tensione sale a circa {{tfr|0}} N, ancora sotto il limite di lavoro. L'ipotesi è accettabile, con un margine stretto: una decelerazione più brusca, per esempio quella di un arresto di emergenza, supererebbe il limite.
+La tensione cresce con la pendenza, perché cresce la componente del peso lungo la parete e diminuisce la forza normale, e con essa l'attrito. Il tratto critico è l'ultimo. Se il verricello, nel tratto basso, deve fermare il rover con una decelerazione di 0,5 m/s², la tensione sale a circa {{tfr|0}} N, ancora sotto il limite di lavoro. L'ipotesi è accettabile, con un margine stretto: una decelerazione più brusca, per esempio quella di un arresto di emergenza, potrebbe superare il limite.
 
 ## Seconda ipotesi: ruote bloccate {#bloccate}
 

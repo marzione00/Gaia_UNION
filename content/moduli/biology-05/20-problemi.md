@@ -7,7 +7,7 @@ livello: applica
 minuti: 60
 luogo: sito:relitto
 concetti: classificazione dei meteoriti; condriti carbonacee; datazione radiometrica; rapporto fra deuterio e idrogeno; origine dell'acqua; micrometeoriti; apporto di materia organica; amminoacidi nei meteoriti; contaminazione dei campioni; accrezione
-fonti: G. Faure, T. M. Mensing, Isotopes: Principles and Applications, 3ª edizione, Wiley, 2005, capitoli 10 e 16, capitoli 10 e 16; A. N. Krot e altri, Classification of Meteorites, in Treatise on Geochemistry, 2ª edizione, Elsevier, 2014, volume 1, capitolo 1.1; D. P. Glavin e altri, The Origin and Evolution of Organic Matter in Carbonaceous Chondrites, in Primitive Meteorites and Asteroids, Elsevier, 2018, capitolo 3; P. A. Bland e altri, The Flux of Meteorites to the Earth over the Last 50 000 Years, Monthly Notices of the Royal Astronomical Society 283 (1996) 551-565; C. M. O. Alexander e altri, The Provenances of Asteroids and Their Contributions to the Volatile Inventories of the Terrestrial Planets, Science 337 (2012) 721-723; C. F. Chyba, C. Sagan, Endogenous Production, Exogenous Delivery and Impact-Shock Synthesis of Organic Molecules, Nature 355 (1992) 125-132; Libro della galassia, capitolo «Meteoriti, comete e campioni di asteroidi», sezione «Esercizi»
+fonti: G. Faure, T. M. Mensing, Isotopes: Principles and Applications, 3ª edizione, Wiley, 2005, capitoli 10 e 16; A. N. Krot e altri, Classification of Meteorites, in Treatise on Geochemistry, 2ª edizione, Elsevier, 2014, volume 1, capitolo 1.1; D. P. Glavin e altri, The Origin and Evolution of Organic Matter in Carbonaceous Chondrites, in Primitive Meteorites and Asteroids, Elsevier, 2018, capitolo 3; P. A. Bland e altri, The Flux of Meteorites to the Earth over the Last 50 000 Years, Monthly Notices of the Royal Astronomical Society 283 (1996) 551-565; C. M. O. Alexander e altri, The Provenances of Asteroids and Their Contributions to the Volatile Inventories of the Terrestrial Planets, Science 337 (2012) 721-723; C. F. Chyba, C. Sagan, Endogenous Production, Exogenous Delivery and Impact-Shock Synthesis of Organic Molecules, Nature 355 (1992) 125-132; Libro della galassia, capitolo «Meteoriti, comete e campioni di asteroidi», sezione «Esercizi»
 c-gr: g/9.81
 c-co2p: 100*co2
 c-fluxp: 100*flux
@@ -88,9 +88,9 @@ $V = \frac{4}{3}\pi (1{,}9\times10^{-4})^3 = 2{,}87\times10^{-11}$ m³, quindi $
 :::
 
 ::: esercizio Il numero di condrule [medio]
-Quante condrule contiene un meteorite di 712 kg che ne è fatto per il 55 % in volume, con densità media 3 000 kg/m³?
+Quante condrule contiene un meteorite di 712 kg che ne è fatto per il 28 % in volume, con densità media 3 000 kg/m³?
 >>> soluzione
-Il volume vale $712/3\,000 = 0{,}237$ m³, di cui il 55 per cento è $0{,}131$ m³. Dividendo per il volume di una condrula, $2{,}87\times10^{-11}$ m³, si ottengono $4{,}6\times10^{9}$ condrule.
+Il volume vale $712/3\,000 = 0{,}237$ m³, di cui il 28 per cento è $0{,}0664$ m³. Dividendo per il volume di una condrula, $2{,}87\times10^{-11}$ m³, si ottengono $2{,}3\times10^{9}$ condrule.
 :::
 
 ::: esercizio La velocità di alterazione [medio]
@@ -100,9 +100,9 @@ Il fronte deve percorrere 4 centimetri, cioè $4\times10^{4}$ micrometri, quindi
 :::
 
 ::: esercizio La consegna organica [avanzato]
-Con 2 700 t/anno di polvere al 3 % di carbonio organico e il 9 % di sopravvivenza, quanto carbonio organico arriva ogni anno?
+Con 2 700 t/anno di polvere al 7,5 % di carbonio organico e il 9 % di sopravvivenza, quanto carbonio organico arriva ogni anno?
 >>> soluzione
-$2{,}7\times10^{6} \times 0{,}03 \times 0{,}09 = 7{,}3\times10^{3}$ chilogrammi all'anno.
+$2{,}7\times10^{6} \times 0{,}075 \times 0{,}09 = 1{,}8\times10^{4}$ chilogrammi all'anno.
 :::
 
 ::: esercizio Il frazionamento di fuga [avanzato]
@@ -112,7 +112,7 @@ $R/R_0 = (M/M_0)^{f-1} = 0{,}60^{-0{,}4} = 1{,}23$, cioè del ventitré per cent
 :::
 
 ::: esercizio Due classi, due letture [medio]
-Un frammento contiene ferro metallico e nessun minerale idrato. È una condrite carbonacea?
+Un frammento contiene ferro metallico e nessun minerale idrato. È una condrite carbonacea ricca di acqua?
 >>> soluzione
-No. Le condriti carbonacee alterate hanno perso il ferro metallico e contengono minerali idrati. La presenza del primo e l'assenza dei secondi indicano una condrite ordinaria o un corpo differenziato.
+No. Le condriti carbonacee ricche di acqua hanno perso il ferro metallico e contengono minerali idrati. La presenza del primo e l'assenza dei secondi indicano una condrite ordinaria o un corpo differenziato.
 :::

@@ -78,7 +78,7 @@ Fra tutte le rette possibili si sceglie quella che rende minima la somma dei qua
 
 $$b = \frac{\sum (x_i - \bar x)(y_i - \bar y)}{\sum (x_i - \bar x)^2}, \qquad a = \bar y - b\,\bar x .$$
 
-Con i dati del monolite la pendenza vale circa {{bb|4}} e l'intercetta circa {{aa|4}}, in unità di radice di metro e radice di metro al secondo. Ne seguono una gravità di circa {{gf|3}} metri al secondo quadrato e un ritardo della fotocellula di circa {{dl|4}} secondi, una decina di millesimi.
+Con i dati del monolite la pendenza vale circa {{bb|4}} e l'intercetta circa {{aa|4}}, in radici di metro al secondo la prima e in radici di metro la seconda. Ne seguono una gravità di circa {{gf|3}} metri al secondo quadrato e un ritardo della fotocellula di circa {{dl|4}} secondi, una decina di millesimi.
 
 Anche la pendenza ha la sua incertezza, che si stima dalla dispersione dei punti intorno alla retta. Gli scarti, cioè le differenze fra i punti e la retta, hanno una deviazione standard di circa {{sr}}, e l'incertezza della pendenza è quella deviazione divisa per la radice di $\sum (x_i - \bar x)^2$. Trasmessa alla gravità, dà circa {{ugf|3}} metri al secondo quadrato. Il risultato finale è
 

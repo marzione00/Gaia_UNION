@@ -19,13 +19,13 @@ Fu costruito, riempito e acceso, e restò inerte. Il quaderno delle barriere con
 
 Il progetto si basava su un conto corretto.
 
-La reazione fra anidride carbonica e idrogeno che produce metanolo e acqua ha energia di Gibbs standard di meno 3,5 chilojoule per mole a venticinque gradi, quindi è esoergonica.
+La reazione fra anidride carbonica e idrogeno che produce metanolo e acqua liquidi ha energia di Gibbs standard di meno 9,0 chilojoule per mole a venticinque gradi, quindi è esoergonica.
 
 $$\mathrm{CO_2} + 3\,\mathrm{H_2} \longrightarrow \mathrm{CH_3OH} + \mathrm{H_2O}$$
 
 La costante di equilibrio corrispondente vale
 
-$$K = e^{3\,500/(8{,}314 \times 298)} = 4{,}1 ,$$
+$$K = e^{9\,000/(8{,}314 \times 298)} = 38 ,$$
 
 e con le pressioni parziali previste nel reattore la resa all'equilibrio risultava del sessantadue per cento.
 
@@ -46,7 +46,7 @@ Senza catalizzatore la barriera supera i duecento chilojoule per mole, e la velo
 | 250 °C | 1,1×10⁻²⁰ |
 | 400 °C | 3,0×10⁻¹⁶ |
 
-Anche a quattrocento gradi, senza catalizzatore, la frazione di urti con energia sufficiente resta di una parte su dieci milioni di miliardi.
+Anche a quattrocento gradi, senza catalizzatore, la frazione di urti con energia sufficiente resta di tre parti su dieci milioni di miliardi.
 
 Gli impianti industriali usano catalizzatori a base di rame, zinco e alluminio, che abbassano la barriera a circa settanta chilojoule per mole e lavorano a duecentocinquanta gradi e cinquanta bar.
 

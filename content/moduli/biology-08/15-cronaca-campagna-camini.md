@@ -104,7 +104,7 @@ L'ultima pagina riporta il bilancio.
 | guasti | 1, compressore |
 | campioni persi | 2, tubi non sigillati |
 
-Il diario chiude osservando che la campagna ha prodotto meno massa del primo prelievo e molta più informazione, perché la massa senza posizione non serve a nulla.
+Il diario chiude osservando che la campagna ha prodotto sette volte la massa del primo prelievo e molta più informazione, perché la massa senza posizione non serve a nulla.
 
 La frase che il quaderno delle barriere ha ripreso come criterio è che un campione vale per quello che si sa di dove stava, invece che per quanto pesa.
 

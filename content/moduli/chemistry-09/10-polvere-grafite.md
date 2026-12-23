@@ -15,7 +15,7 @@ A ovest di {{colonia}} la colonia scava una vena di grafite, il carbonio cristal
 
 ## L'osservazione {#osservazione}
 
-Nilufar scende in galleria con una lente e un vetrino. Sul vetrino, lasciato sotto uno spruzzatore, le goccioline d'acqua restano sferiche sopra i granelli di grafite, come gocce di pioggia su una foglia cerosa, e scivolano via senza inglobarli. A casa ripete la prova in laboratorio: un pizzico di polvere di grafite versato su un bicchiere d'acqua galleggia per minuti interi, in una pellicola grigia, invece di affondare.
+Nilufar scende in galleria con una lente e un vetrino. Sul vetrino, lasciato sotto uno spruzzatore, le goccioline d'acqua restano sferiche sopra i granelli di grafite, come gocce di pioggia su una foglia cerosa, e scivolano via senza inglobarli. Rientrata in colonia, ripete la prova in laboratorio: un pizzico di polvere di grafite versato su un bicchiere d'acqua galleggia per minuti interi, in una pellicola grigia, invece di affondare.
 
 ## La spiegazione {#spiegazione}
 

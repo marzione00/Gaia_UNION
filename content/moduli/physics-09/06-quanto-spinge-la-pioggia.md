@@ -33,7 +33,7 @@ La forza media si stima come un sistema che riceve massa: la forza è uguale all
 
 Il registro della stazione meteorologica riporta, nell'ora più intensa della tempesta, una pioggia di sessanta millimetri. Sessanta millimetri d'acqua su un metro quadrato pesano sessanta chilogrammi: in un secondo, su ogni metro quadrato, arrivano circa {{mf|4}} kg d'acqua.
 
-Le gocce più grandi di una pioggia così intensa hanno un diametro di due millimetri o più, e cadono alla loro velocità limite. Nell'aria del pianeta, un poco più densa di quella terrestre, circa {{rho|2}} chilogrammi al metro cubo, e con una gravità più forte, una goccia di due millimetri cade a circa {{vt|1}} m/s, contro i circa 6,5 metri al secondo misurati sulla Terra da Gunn e Kinzer. Teodora usa questo valore per tutte le gocce.
+Le gocce più grandi di una pioggia così intensa hanno un diametro di due millimetri o più, e cadono alla loro velocità limite. Nell'aria del pianeta, densa circa il doppio di quella terrestre, circa {{rho|2}} chilogrammi al metro cubo, e con una gravità più forte, una goccia di due millimetri cade a circa {{vt|1}} m/s, contro i circa 6,5 metri al secondo misurati sulla Terra da Gunn e Kinzer. Teodora usa questo valore per tutte le gocce.
 
 ## La forza della pioggia {#forza}
 
@@ -57,7 +57,7 @@ Ogni ipotesi della stima può sbagliare di un fattore due: la velocità delle go
 
 ## Il colpo della singola goccia {#goccia}
 
-Un ultimo conto spiega il rumore. Una goccia di due millimetri ha una massa di circa quattro milligrammi, e arriva sul tetto a circa cinque metri al secondo. Si ferma, schiacciandosi sulla lastra, in circa un decimillesimo di secondo. La forza media del suo urto vale quindi circa due decimi di newton: un colpo minuscolo, ma concentrato in un'area di pochi millimetri quadrati e in un tempo brevissimo, che fa vibrare la lastra come la bacchetta fa vibrare un tamburo. Migliaia di colpi al secondo su ogni metro quadrato producono il frastuono della tempesta. La loro somma, mediata sul tempo, è la piccola pressione calcolata nel modulo: il teorema dell'impulso lega il colpo istantaneo e la spinta media con la stessa legge.
+Un ultimo conto spiega il rumore. Una goccia di due millimetri ha una massa di circa quattro milligrammi, e arriva sul tetto a circa cinque metri al secondo. Si ferma, schiacciandosi sulla lastra, nel tempo che impiega a percorrere il proprio diametro, circa quattro decimillesimi di secondo. La forza media del suo urto vale quindi circa cinque centesimi di newton: un colpo minuscolo, ma concentrato in un'area di pochi millimetri quadrati e in un tempo brevissimo, che fa vibrare la lastra come la bacchetta fa vibrare un tamburo. Migliaia di colpi al secondo su ogni metro quadrato producono il frastuono della tempesta. La loro somma, mediata sul tempo, è la piccola pressione calcolata nel modulo: il teorema dell'impulso lega il colpo istantaneo e la spinta media con la stessa legge.
 
 ## Esercizi {#esercizi}
 

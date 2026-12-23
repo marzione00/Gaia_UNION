@@ -22,16 +22,16 @@ Quando una salamoia gela, il ghiaccio esclude i soluti, che si raccolgono in ven
 
 | Grandezza | In soluzione a 20 °C | Nelle vene a −15 °C |
 |---|---|---|
-| volume disponibile | 100 % | 0,3 % |
-| concentrazione dei monomeri | 1 mmol/L | 330 mmol/L |
-| concentrazione dello stampo | 1 µmol/L | 330 µmol/L |
-| velocità di aggiunta per monomero | riferimento | 12 volte minore |
-| velocità di idrolisi dello stampo | riferimento | 300 volte minore |
-| rapporto fra sintesi e idrolisi | riferimento | 25 volte maggiore |
+| volume disponibile | 100 % | 0,9 % |
+| concentrazione dei monomeri | 1 mmol/L | 110 mmol/L |
+| concentrazione dello stampo | 1 µmol/L | 110 µmol/L |
+| velocità di aggiunta per monomero | riferimento | 60 volte minore |
+| velocità di idrolisi dello stampo | riferimento | 800 volte minore |
+| rapporto fra sintesi e idrolisi | riferimento | 13 volte maggiore |
 
 L'ultima riga è il motivo dell'interesse: il freddo rallenta tutto, e rallenta l'idrolisi molto più della sintesi, quindi il bilancio migliora.
 
-Su {{pianeta}} quelle condizioni esistono in superficie. Con pressione di {{pBar|3}} bar e temperatura media di {{Tc|1}} gradi, il ghiaccio delle piane poligonali passa ogni giorno dal gelo al disgelo parziale, e le vene di salamoia si formano e si richiudono.
+Su {{pianeta}} quelle condizioni esistono in superficie. Con pressione di {{pBar|3}} bar e temperatura media globale di {{Tc|1}} gradi, che alla latitudine delle piane poligonali scende a quattordici sotto zero, il ghiaccio passa ogni giorno dal gelo al disgelo parziale, e le vene di salamoia si formano e si richiudono.
 
 ## Le prove di copiatura {#prove}
 
@@ -61,9 +61,9 @@ La precisione dipende dalla differenza di stabilità fra una coppia corretta e u
 |---|---|---|
 | G con C, corretta | −13,0 | 1 |
 | A con U, corretta | −8,4 | 1 |
-| G con U, oscillante | −5,2 | 3,5×10⁻² |
+| G con U, oscillante | −5,2 | 2,6×10⁻² |
 | G con A, errata | −2,1 | 6,2×10⁻³ |
-| C con U, errata | −1,8 | 6,6×10⁻³ |
+| C con U, errata | −1,8 | 5,4×10⁻³ |
 
 I rapporti della terza colonna si calcolano dal fattore di Boltzmann sulla differenza di energia, e a temperatura minore quelle differenze pesano di più.
 
@@ -71,21 +71,21 @@ $$\frac{K_{\text{errata}}}{K_{\text{corretta}}} = e^{-\Delta\Delta G/(RT)}$$
 
 Per la coppia fra guanina e adenina, con differenza di 10,9 chilojoule per mole, il rapporto passa da $1{,}1\times10^{-2}$ a venti gradi a $6{,}2\times10^{-3}$ a meno quindici.
 
-Il miglioramento è modesto sul singolo appaiamento e si accumula sulla catena: su venti nucleotidi la probabilità di copia esatta passa dal 54 al 60 per cento.
+Il miglioramento è modesto sul singolo appaiamento e si accumula sulla catena: con venti nucleotidi, se la precisione sale da 0,97 a 0,975, la probabilità di copia esatta passa dal 54 al 60 per cento.
 
 ## Il limite che resta {#limite}
 
-Le lunghezze copiate restano di qualche decina di nucleotidi, e un ribozima funzionale ne richiede almeno settanta.
+Le lunghezze copiate restano di qualche decina di nucleotidi, e un ribozima capace di copiare ne richiede almeno settanta.
 
 | Lunghezza richiesta | Funzione | Raggiunta nel ghiaccio |
 |---|---|---|
 | 12-15 | aptamero minimo | sì |
 | 30 | testa di martello | sì |
-| 70 | coppia di ribozimi che si copiano | al limite |
+| 70 | coppia di ribozimi che si copiano | non ancora |
 | 90 | nucleo della ligasi di classe I | no |
 | 200 | ribozima polimerasi | no |
 
-Le prime due righe sono raggiunte, la terza è al limite, le ultime due restano fuori portata.
+Le prime due righe sono raggiunte, la terza dista ancora un fattore due, le ultime due restano fuori portata.
 
 Il registro delle copie annota che il ghiaccio ha spostato il confine da cinque a trenta nucleotidi, e che il salto successivo richiede un catalizzatore invece di condizioni migliori.
 
@@ -113,7 +113,7 @@ $$E_a = \frac{R \ln(18{,}5)}{1/254{,}15 - 1/277{,}15} = 74\ \text{kJ/mol}$$
 
 Il valore è coerente con quello atteso per una sostituzione nucleofila su un fosfato attivato, che la letteratura colloca fra sessanta e novanta chilojoule per mole.
 
-La retta ha un'implicazione pratica: fra meno quindici e meno dodici gradi la velocità raddoppia, quindi spostare i campioni di tre gradi verso l'alto varrebbe quanto raddoppiare la durata dell'esposizione.
+La retta ha un'implicazione pratica: fra meno quindici e meno dodici gradi la velocità cresce di metà, quindi spostare i campioni di tre gradi verso l'alto varrebbe quanto allungare di metà la durata dell'esposizione.
 
 La contropartita è la frazione liquida, che a meno dodici gradi sale all'uno e due per cento e diluisce i reagenti di un quarto rispetto a meno quindici.
 
@@ -122,7 +122,7 @@ Il bilancio fra i due effetti è il contenuto della prima raccomandazione della 
 ## Domande {#esercizi}
 
 ::: esercizio Il fattore di concentrazione [base]
-Se il volume liquido si riduce allo 0,3 per cento, di quanto cresce la concentrazione dei soluti?
+Se il volume liquido si riduce allo 0,3 per cento, come accade a ventidue gradi sotto zero, di quanto cresce la concentrazione dei soluti?
 >>> soluzione
 Di un fattore $100/0{,}3 = 333$, quindi una soluzione a una millimole per litro arriva a circa 330 millimoli per litro.
 :::
@@ -130,11 +130,11 @@ Di un fattore $100/0{,}3 = 333$, quindi una soluzione a una millimole per litro 
 ::: esercizio Il bilancio del freddo [medio]
 Perché il freddo migliora il rapporto fra sintesi e idrolisi, se rallenta entrambe?
 >>> soluzione
-Perché le rallenta in misura diversa: la sintesi di dodici volte e l'idrolisi di trecento, quindi il rapporto migliora di venticinque volte. La differenza viene dalle energie di attivazione, maggiore per l'idrolisi.
+Perché le rallenta in misura diversa: la sintesi di sessanta volte e l'idrolisi di ottocento, quindi il rapporto migliora di tredici volte. La differenza viene dalle energie di attivazione, maggiore per l'idrolisi.
 :::
 
 ::: esercizio Il salto che manca [avanzato]
 Il ghiaccio porta la copiatura da cinque a trenta nucleotidi, e un ribozima ne richiede novanta. Perché condizioni migliori non bastano?
 >>> soluzione
-Perché il limite di lunghezza nella copiatura non catalizzata dipende da due fattori che le condizioni non toccano. Il primo è la processività: ogni aggiunta è un evento indipendente, quindi la probabilità di arrivare a novanta nucleotidi è il prodotto di novanta probabilità, e anche con una resa del novantasette per cento per passo si ottiene un sei per cento complessivo.
+Perché il limite di lunghezza nella copiatura non catalizzata dipende da due fattori che le condizioni non toccano. Il primo è la processività: ogni aggiunta è un evento indipendente, quindi la probabilità di arrivare a novanta nucleotidi è il prodotto di novanta probabilità, e anche con una resa del novantasette per cento per passo si ottiene un sei per cento complessivo. Il secondo è l'errore: con precisione 0,975 soltanto una copia di novanta nucleotidi su dieci è esatta, e per migliorare la precisione serve un catalizzatore.
 :::

@@ -7,14 +7,14 @@ livello: base
 minuti: 40
 luogo: minore:cippo
 concetti: censimento delle molecole interstellari; righe spettrali; spettroscopia rotazionale; nube molecolare
-fonti: P. Ehrenfreund, S. B. Charnley, Organic Molecules in the Interstellar Medium, Comets and Meteorites, Annual Review of Astronomy and Astrophysics 38 (2000) 427-483; A. G. G. M. Tielens, The Physics and Chemistry of the Interstellar Medium, Cambridge University Press, 2005, capitoli 6 e 10, capitolo 4; J. R. Cronin, S. Pizzarello, Enantiomeric Excesses in Meteoritic Amino Acids, Science 275 (1997) 951-955; Libro della galassia, capitolo «Elementi e molecole della vita nello spazio», sezione «Riconoscere le molecole a distanza»
+fonti: P. Ehrenfreund, S. B. Charnley, Organic Molecules in the Interstellar Medium, Comets and Meteorites, Annual Review of Astronomy and Astrophysics 38 (2000) 427-483; A. G. G. M. Tielens, The Physics and Chemistry of the Interstellar Medium, Cambridge University Press, 2005, capitoli 4, 6 e 10; J. R. Cronin, S. Pizzarello, Enantiomeric Excesses in Meteoritic Amino Acids, Science 275 (1997) 951-955; Libro della galassia, capitolo «Elementi e molecole della vita nello spazio», sezione «Riconoscere le molecole a distanza»
 ---
 
 ## Le prime tre, 1937-1941 {#prime}
 
-Negli anni trenta gli spettri stellari mostravano righe di assorbimento deboli che nessuno riusciva ad attribuire, e che si chiamavano righe diffuse.
+Negli anni trenta gli spettri stellari mostravano righe di assorbimento deboli, alcune strette e altre diffuse, che nessuno riusciva ad attribuire.
 
-Fra il 1937 e il 1941 tre di esse furono identificate con molecole semplici nel mezzo interstellare: il radicale metilidina, il suo ione, e il radicale cianuro.
+Fra il 1937 e il 1941 quelle strette furono identificate con tre molecole semplici nel mezzo interstellare: il radicale metilidina, il suo ione, e il radicale cianuro.
 
 Le identificazioni furono possibili perché le tre specie erano state studiate in laboratorio, e perché le loro righe cadono nel visibile, osservabile con i telescopi ottici dell'epoca.
 
@@ -44,7 +44,7 @@ Nel 1970 il monossido di carbonio fu rilevato a 2,6 millimetri, e divenne immedi
 
 ## L'accelerazione {#accelerazione}
 
-Dagli anni settanta il ritmo si è stabilizzato attorno alle dieci o venti identificazioni all'anno, con tre ondate dovute a strumenti nuovi.
+Dagli anni settanta il ritmo si è stabilizzato attorno a quattro o cinque identificazioni all'anno, ed è salito a una ventina negli ultimi anni, con tre ondate dovute a strumenti nuovi.
 
 **Gli anni settanta.** I primi radiotelescopi millimetrici portarono il censimento da dieci a cinquanta specie.
 
@@ -74,15 +74,15 @@ La prima è che lo scetticismo iniziale era fondato sulla chimica nota, e la chi
 
 La seconda è che ogni finestra spettrale nuova ha rivelato una popolazione di molecole nuova, e questo suggerisce che il censimento sia ancora parziale.
 
-La terza è che la molecola più abbondante dopo l'idrogeno, il monossido di carbonio, è stata trovata dopo decine di specie più rare, perché cade in una finestra spettrale che la tecnologia ha raggiunto tardi.
+La terza è che la molecola più abbondante dopo l'idrogeno, il monossido di carbonio, è stata trovata dopo diverse specie più rare, perché cade in una finestra spettrale che la tecnologia ha raggiunto tardi.
 
 L'ordine delle scoperte, quindi, riflette gli strumenti invece dell'abbondanza, e questo vale per quasi tutte le discipline osservative.
 
-## Le righe diffuse che restano senza nome {#diffuse}
+## Le bande diffuse che restano senza nome {#diffuse}
 
-Il capitolo si è aperto con le righe diffuse degli anni trenta, e vale la pena di dire come è finita.
+Il modulo si è aperto con le righe deboli degli anni trenta, e vale la pena di dire come è finita.
 
-Tre furono identificate, e oltre cinquecento restano senza attribuzione, a quasi un secolo dalla loro scoperta.
+Quelle strette furono identificate; di quelle diffuse oltre cinquecento restano senza attribuzione, a un secolo da quando furono notate.
 
 Si chiamano bande diffuse interstellari, cadono fra 400 e 1 300 nanometri, e sono il problema aperto più antico della spettroscopia astronomica.
 
@@ -96,7 +96,7 @@ Le loro caratteristiche sono note con precisione.
 
 Nel 2015 due di esse furono attribuite al fullerene a sessanta atomi di carbonio in forma ionizzata, dopo che lo spettro di quella specie fu misurato in laboratorio nelle condizioni giuste.
 
-L'attribuzione è stata la prima in settant'anni, e le altre cinquecento restano.
+L'attribuzione è stata la prima in quasi un secolo, e le altre cinquecento restano.
 
 ## Perché sono difficili {#difficili}
 
@@ -127,7 +127,7 @@ Perché è una molecola organica con quattro atomi, e la sua presenza dimostrava
 :::
 
 ::: esercizio L'ordine delle scoperte [avanzato]
-Perché il monossido di carbonio, secondo per abbondanza, fu trovato dopo molte specie rare?
+Perché il monossido di carbonio, secondo per abbondanza, fu trovato dopo diverse specie più rare?
 >>> soluzione
 Perché la sua riga cade a 2,6 millimetri, in una finestra spettrale che la tecnologia dei ricevitori ha raggiunto più tardi di quelle centimetriche. L'ordine delle scoperte riflette gli strumenti invece dell'abbondanza.
 :::

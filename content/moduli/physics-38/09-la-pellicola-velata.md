@@ -12,7 +12,7 @@ c-ys: 37*365.25/year
 ---
 ## Una scatola nel campo {#scatola}
 
-Trentasette anni fa, circa {{ys|0}} anni del pianeta, quattro persone della prima spedizione vissero per alcuni mesi in tre moduli sul fondo del canyon, per scegliere il sito di {{colonia}}. Misurarono il suolo, l'acqua e la radiazione. Dei moduli restano gli scafi, piegati e coperti di polvere. Arnaldo Sabatini e Gualtiero Sormani vi sono venuti a recuperare il materiale ancora utile, e in un armadio trovano una cassetta con i campioni di roccia raccolti dalla spedizione e, appoggiata sopra, una scatola di pellicole fotografiche per i rilievi aerei, mai usate. Arnaldo le sviluppa in laboratorio per curiosità: sono tutte velate, e quella più vicina ai campioni mostra, in chiaro, la sagoma di un frammento di roccia. Gualtiero sorride e gli racconta che la stessa cosa, centotrenta anni fa, accadde in un cassetto di Parigi.
+Trentasette anni fa, circa {{ys|0}} anni del pianeta, quattro persone della prima spedizione vissero per alcuni mesi in tre moduli sul fondo del canyon, per scegliere il sito di {{colonia}}. Misurarono il suolo, l'acqua e la radiazione. Dei moduli restano gli scafi, piegati e coperti di polvere. Arnaldo Sabatini e Gualtiero Sormani vi sono venuti a recuperare il materiale ancora utile, e in un armadio trovano una cassetta con i campioni di roccia raccolti dalla spedizione e, appoggiata sopra, una scatola di pellicole fotografiche per i rilievi aerei, mai usate. Arnaldo le sviluppa in laboratorio per curiosità: sono tutte velate, e quella più vicina ai campioni mostra, più scura del resto, la sagoma di un frammento di roccia. Gualtiero sorride e gli racconta che la stessa cosa, centotrenta anni fa, accadde in un cassetto di Parigi.
 
 ## I raggi di Röntgen {#rontgen}
 

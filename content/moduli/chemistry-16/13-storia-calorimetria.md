@@ -31,7 +31,7 @@ I loro valori, confrontati con quelli di oggi, risultano quasi tutti un poco bas
 
 ## La cavia {#cavia}
 
-L'esperimento più famoso fatto con quell'apparecchio non riguardava una reazione di laboratorio. Nel 1780 Lavoisier mise una cavia dentro il calorimetro e misurò il ghiaccio fuso dal calore del suo corpo; poi misurò l'anidride carbonica che l'animale emetteva respirando, e la confrontò con quella prodotta bruciando carbone di legna in un calorimetro uguale.
+L'esperimento più famoso fatto con quell'apparecchio non riguardava una reazione di laboratorio. Negli stessi mesi Lavoisier mise una cavia dentro il calorimetro e misurò il ghiaccio fuso dal calore del suo corpo; poi misurò l'anidride carbonica che l'animale emetteva respirando, e la confrontò con quella prodotta bruciando carbone di legna in un calorimetro uguale.
 
 Le due misure si corrispondevano: il calore sviluppato per unità d'anidride carbonica prodotta era quasi lo stesso nei due casi. Lavoisier ne trasse la conclusione che la respirazione è una combustione lenta, e che il calore del corpo viene dall'ossidazione degli alimenti. Era il primo bilancio energetico di un essere vivente, e il primo ponte fra la chimica e la fisiologia: lo stesso ponte che il modulo delle stromatoliti riprenderà dalla parte della fotosintesi.
 
@@ -51,7 +51,7 @@ Con quello strumento Berthelot e i suoi contemporanei misurarono i calori di com
 
 ## Che cosa insegna la storia {#lezione}
 
-Tiago chiude davanti al blocco di ghiaccio. In centoventi anni la calorimetria è passata da una bilancia e un rubinetto a strumenti che misurano microgrammi e millesimi di grado, e la quantità che si misura è rimasta la stessa. Le idee che si sono aggiunte sono due: che il calore è un trasferimento di energia e non una sostanza, e che la sua misura, essendo la variazione di una funzione di stato, può essere combinata per calcolare ciò che nessuno misura.
+Tiago chiude davanti al blocco di ghiaccio. In centoventi anni la calorimetria è passata da una bilancia e un rubinetto a strumenti che misurano millesimi di grado, e la quantità che si misura è rimasta la stessa. Le idee che si sono aggiunte sono due: che il calore è un trasferimento di energia e non una sostanza, e che la sua misura, essendo la variazione di una funzione di stato, può essere combinata per calcolare ciò che nessuno misura.
 
 Gli studenti notano anche una terza cosa, che Tiago non aveva messo in programma. Tutti gli strumenti della storia, dal ghiaccio di Lavoisier al calorimetro differenziale dell'avamposto, funzionano confrontando il campione con un riferimento. Il ghiaccio che fonde, la massa d'acqua della bomba, la capsula vuota della scansione sono tre versioni della stessa idea.
 

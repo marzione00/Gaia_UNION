@@ -1,6 +1,6 @@
 ---
 id: m15
-titolo: Trent'anni per mangiare una paratia
+titolo: Settantatré anni per mangiare una paratia
 sottotitolo: La cronaca di una misura durata nove anni sul relitto di {{pianeta}}: la corrosione di una paratia seguita con uno spessimetro, una velocità costante che rivela l'ordine zero, il punto in cui la legge è cambiata e la previsione rifatta per i trent'anni successivi
 tipo: cronaca
 livello: applica
@@ -41,9 +41,9 @@ Quando il passaggio lento diventa la diffusione attraverso uno strato che si ing
 
 ## Il nono anno {#nono}
 
-Al nono anno la misura dà 5,41 millimetri. La classe di Rasmus Thorvald verifica le due leggi sui dati completi: la retta descrive bene i primi sei punti e sbaglia di 0,09 millimetri sull'ultimo; la curva parabolica, adattata dal sesto anno in poi, li descrive entro due centesimi.
+Al nono anno la misura dà 5,41 millimetri. La classe di Rasmus Thorvald verifica le due leggi sui dati completi: la retta descrive bene i primi sei punti e sbaglia di 0,15 millimetri sull'ultimo; la curva parabolica, adattata dal sesto anno in poi, li descrive entro due centesimi.
 
-La nuova previsione cambia tutto. Con la legge parabolica, il tempo per perdere un dato spessore cresce con il quadrato di quello spessore: arrivare a tre millimetri, invece dei settant'anni previsti dalla retta, richiede qualche secolo. Saoirse annota nel registro che il relitto, come deposito, sopravvivrà alla colonia.
+La nuova previsione cambia tutto. Con la legge parabolica, il tempo per perdere un dato spessore cresce con il quadrato di quello spessore: arrivare a tre millimetri, invece dei trentasette anni previsti dalla retta, richiede più di due secoli. Saoirse annota nel registro che il relitto, come deposito, sopravvivrà alla colonia.
 
 ## Perché il freddo e il vuoto {#freddo}
 
@@ -67,7 +67,7 @@ Un cambio di legge, infine, vale come informazione più che come fastidio. Ha ri
 
 La classe discute come si potrebbe migliorare una serie come questa, perché Saoirse sta per cominciarne una nuova sulle strutture della colonia.
 
-Più punti all'inizio. La serie ha due misure all'anno, e nei primi mesi, quando lo strato protettivo si stava formando, un ritmo più fitto avrebbe mostrato il passaggio da una legge all'altra invece di lasciarlo dedurre.
+Più punti all'inizio. La serie ha due misure all'anno, e mentre lo strato protettivo si stava formando un ritmo più fitto avrebbe mostrato il passaggio da una legge all'altra invece di lasciarlo dedurre.
 
 Più punti di misura sulla struttura. Sei punti su una paratia danno una media, mentre la corrosione procede a velocità diverse da punto a punto: dove due metalli diversi si toccano, o dove la regolite resta a contatto, è più rapida. Una mappa, anche grossolana, dice dove il buco arriverà per primo, che è l'informazione che serve davvero.
 

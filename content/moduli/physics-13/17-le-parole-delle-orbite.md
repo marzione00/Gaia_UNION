@@ -43,7 +43,7 @@ Le voci seguono il cammino dei moduli di questo pianeta: l'orbita come caduta, l
 
 ## L'energia {#energia}
 
-**Energia di un'orbita circolare.** La somma dell'energia cinetica e dell'energia potenziale gravitazionale di un satellite, $E = -GMm/(2r)$. È negativa per tutte le orbite legate, e la sua metà è l'opposto dell'energia cinetica. *Equivoco comune:* concludere che un satellite più basso, più veloce, abbia più energia; ne ha meno, perché la sua energia potenziale è più negativa.
+**Energia di un'orbita circolare.** La somma dell'energia cinetica e dell'energia potenziale gravitazionale di un satellite, $E = -GMm/(2r)$. È negativa, come per tutte le orbite legate, ed è uguale all'opposto dell'energia cinetica. *Equivoco comune:* concludere che un satellite più basso, più veloce, abbia più energia; ne ha meno, perché la sua energia potenziale è più negativa.
 
 **Energia di legame.** L'energia che bisogna fornire a un satellite per liberarlo dal pianeta, uguale all'opposto della sua energia totale.
 

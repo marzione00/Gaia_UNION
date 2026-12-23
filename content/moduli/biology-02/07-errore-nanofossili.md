@@ -20,7 +20,7 @@ Le immagini erano suggestive. Le strutture avevano forma di bastoncino, estremit
 
 Il rapporto citava un precedente, e la citazione era corretta.
 
-Nel 1996 un gruppo guidato da David McKay descrisse, nella meteorite marziana ALH 84001, strutture di venti o cento nanometri interpretate come fossili di microrganismi, insieme a cristalli di magnetite e a molecole organiche.
+Nel 1996 un gruppo guidato da David McKay descrisse, nella meteorite marziana ALH 84001, strutture da venti a cento nanometri interpretate come fossili di microrganismi, insieme a cristalli di magnetite e a molecole organiche.
 
 L'annuncio ebbe risonanza mondiale. Negli anni seguenti ciascuna delle prove fu spiegata senza ricorrere alla vita: i cristalli di magnetite si producono per decomposizione termica dei carbonati, le molecole organiche sono compatibili con contaminazione terrestre, e le strutture allungate risultarono essere, in parte, artefatti del rivestimento metallico applicato ai campioni prima dell'osservazione.
 
@@ -34,7 +34,7 @@ Una cellula deve contenere, come minimo, una membrana, un genoma e un apparato p
 
 Le strutture descritte in ALH 84001 misuravano fra venti e cento nanometri. Una sfera di cento nanometri ha un volume di $5{,}2\times10^{-22}$ metri cubi, cioè ventisette volte minore di quello del più piccolo batterio noto, che misura circa trecento nanometri.
 
-In quel volume non entra un genoma funzionale e nemmeno un ribosoma con lo spazio per lavorare.
+In quel volume non entrano insieme un genoma funzionale e i ribosomi necessari a leggerlo.
 
 L'obiezione non dimostra che le strutture siano abiotiche, e sposta l'onere della prova: chi le dice cellule deve spiegare come funzionassero.
 

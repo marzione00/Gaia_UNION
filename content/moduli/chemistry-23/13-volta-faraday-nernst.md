@@ -12,15 +12,15 @@ fonti: A. Volta, On the Electricity excited by the mere Contact of conducting Su
 
 ## La rana e la controversia {#rana}
 
-L'elettrochimica nasce da una disputa fra due professori dell'università di Bologna e di Pavia.
+L'elettrochimica nasce da una disputa fra due professori, delle università di Bologna e di Pavia.
 
 Luigi Galvani, anatomista a Bologna, osservò negli anni ottanta del Settecento che una zampa di rana appesa a un gancio di ottone e toccata con un bisturi di ferro si contraeva. Ne concluse che il tessuto animale contenesse un'elettricità propria, che chiamò elettricità animale.
 
 Alessandro Volta, fisico a Pavia, ripeté gli esperimenti e arrivò a una conclusione diversa: l'elettricità nasceva dal contatto fra i due metalli diversi, e la zampa di rana era soltanto un rivelatore sensibile.
 
-La controversia durò quindici anni e fu decisa da un esperimento. Volta costruì, nel 1799, un dispositivo fatto di dischi di zinco e di rame alternati, separati da panni imbevuti di salamoia, senza alcun tessuto animale: la pila produceva corrente, e l'elettricità animale cessava di essere necessaria per spiegarla.
+La controversia durò quasi un decennio e fu decisa da un esperimento. Volta costruì, nel 1799, un dispositivo fatto di dischi di zinco e di rame alternati, separati da panni imbevuti di salamoia, senza alcun tessuto animale: la pila produceva corrente, e l'elettricità animale cessava di essere necessaria per spiegarla.
 
-La memoria che descrive la pila fu inviata alla Royal Society nel 1800. La disputa, come spesso accade, aveva due vincitori: Volta aveva ragione sulla pila, e Galvani aveva ragione sull'esistenza di fenomeni elettrici nei tessuti, che la fisiologia avrebbe confermato un secolo dopo.
+La memoria che descrive la pila fu inviata alla Royal Society nel 1800. La disputa, come spesso accade, aveva due vincitori: Volta aveva ragione sulla pila, e Galvani aveva ragione sull'esistenza di fenomeni elettrici nei tessuti, che la fisiologia avrebbe confermato mezzo secolo dopo.
 
 ## Faraday e le leggi {#faraday}
 
@@ -28,25 +28,25 @@ Michael Faraday arrivò all'elettrochimica dopo i lavori sull'elettromagnetismo,
 
 Il contributo è di due tipi. Il primo è il vocabolario: elettrodo, anodo, catodo, ione, anione, catione, elettrolita sono parole che Faraday coniò per quella memoria, con l'aiuto del filosofo William Whewell. Nessuno di questi termini esisteva prima del 1834.
 
-Il secondo sono le due leggi, che stabiliscono la proporzionalità fra carica e sostanza trasformata e il rapporto fra sostanze diverse a parità di carica. Le leggi sono quantitative e furono ricavate da misure, con una precisione che per l'epoca è notevole: Faraday determinò il rapporto fra gli equivalenti di diversi metalli con un errore inferiore all'uno per cento.
+Il secondo sono le due leggi, che stabiliscono la proporzionalità fra carica e sostanza trasformata e il rapporto fra sostanze diverse a parità di carica. Le leggi sono quantitative e furono ricavate da misure, con una precisione che per l'epoca è notevole: Faraday determinò il rapporto fra gli equivalenti di diversi metalli con un errore di pochi per cento.
 
 Le leggi implicavano qualcosa che Faraday intuì senza poterlo dimostrare, cioè che l'elettricità fosse costituita di unità discrete, una per ciascun equivalente chimico. La costante che porta il suo nome vale, oggi si sa, il prodotto della carica elementare per il numero di Avogadro.
 
 ## Nernst e la quantificazione {#nernst}
 
-Walther Nernst, allievo di Ostwald a Lipsia, pubblicò nel 1889 la memoria che lega il potenziale di un elettrodo alle concentrazioni.
+Walther Nernst, assistente di Ostwald a Lipsia, pubblicò nel 1889 la memoria che lega il potenziale di un elettrodo alle concentrazioni.
 
-Il contesto è quello della termodinamica chimica nascente, con la memoria di Gibbs tradotta da poco e la legge dell'azione di massa stabilita. Nernst fornì il pezzo mancante, cioè il ponte fra le grandezze elettriche e quelle chimiche.
+Il contesto è quello della termodinamica chimica nascente, con la memoria di Gibbs ancora poco conosciuta in Europa e la legge dell'azione di massa stabilita. Nernst fornì il pezzo mancante, cioè il ponte fra le grandezze elettriche e quelle chimiche.
 
 La sua derivazione originale passava per la «pressione di soluzione elettrolitica», un concetto che la termodinamica moderna ha sostituito. Il risultato, cioè l'equazione, è rimasto.
 
-Nernst ricevette il premio Nobel per la chimica nel 1920, con una motivazione che cita il terzo principio della termodinamica invece dell'equazione che porta il suo nome. Il quaderno degli elettrodi annota che le motivazioni dei premi raramente coincidono con ciò per cui una persona viene ricordata.
+Nernst ricevette il premio Nobel per la chimica del 1920, con una motivazione che cita il suo lavoro di termochimica, da cui viene il terzo principio della termodinamica, invece dell'equazione che porta il suo nome. Il quaderno degli elettrodi annota che le motivazioni dei premi raramente coincidono con ciò per cui una persona viene ricordata.
 
 ## Il Novecento e gli accumulatori {#accumulatori}
 
 La storia continua con una sequenza di dispositivi, e Chiara Vitale la racconta in classe perché riguarda il suo reparto.
 
-L'accumulatore al piombo, inventato da Gaston Planté nel 1859, è ancora in uso dopo centosessant'anni, perché nessuna alternativa lo batte sul costo per unità di energia erogabile a corrente elevata.
+L'accumulatore al piombo, inventato da Gaston Planté nel 1859, è ancora in uso dopo più di centosessant'anni, perché nessuna alternativa lo batte sul costo per unità di energia erogabile a corrente elevata.
 
 L'accumulatore al nichel-cadmio, del 1899, e il nichel-metallo idruro degli anni ottanta del Novecento hanno occupato la fascia intermedia.
 
@@ -70,7 +70,7 @@ Di Faraday restano le due leggi, che si usano identiche dopo centonovant'anni, e
 
 Di Nernst resta l'equazione, che compare in ogni misura elettrochimica, e resta la struttura del ragionamento: il ponte fra grandezze elettriche e chimiche costruito attraverso la termodinamica.
 
-Di Goodenough restano i materiali, e resta un esempio di come il tempo fra una scoperta e il suo impiego possa essere lungo: gli ossidi che ha studiato negli anni settanta sono diventati un'industria vent'anni dopo, e un premio quarant'anni dopo.
+Di Goodenough restano i materiali, e resta un esempio di come il tempo fra una scoperta e il suo riconoscimento possa essere lungo: gli ossidi che ha studiato attorno al 1980 sono diventati un'industria undici anni dopo, e un premio quasi quarant'anni dopo.
 
 ## Il filo che lega i quattro {#filo}
 
@@ -78,7 +78,7 @@ La domanda che Tove pone alla classe riguarda che cosa accomuni i quattro contri
 
 Volta costruì un dispositivo che produceva un effetto misurabile, e la disputa fu decisa perché il dispositivo c'era.
 
-Faraday stabilì leggi quantitative, con misure precise all'uno per cento, in un campo in cui prima si facevano osservazioni qualitative.
+Faraday stabilì leggi quantitative, con misure precise a pochi per cento, in un campo in cui prima si facevano osservazioni qualitative.
 
 Nernst fornì l'equazione che permette di calcolare un potenziale dalle concentrazioni, cioè di prevedere una misura invece di limitarsi a eseguirla.
 

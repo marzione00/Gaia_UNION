@@ -7,7 +7,7 @@ livello: applica
 minuti: 35
 luogo: sito:serre
 concetti: secondo principio della dinamica; terzo principio e coppie di interazione; forza normale; peso e massa; peso apparente; diagramma di corpo libero
-fonti: Libro della galassia, capitolo «Forze e leggi di Newton», paragrafi «Terzo principio» e «Le forze di tutti i giorni»; C. Nilsson, A. Thorstensson, Ground reaction forces at different speeds of human walking and running, Acta Physiologica Scandinavica 136 (1989); G. Bergmann e altri, Hip contact forces and gait patterns from routine activities, Journal of Biomechanics 34 (2001); F. Pauwels, Der Schenkelhalsbruch, ein mechanisches Problem (1935)
+fonti: Libro della galassia, capitolo «Forze e leggi di Newton», paragrafi «Terzo principio: le interazioni sono reciproche» e «Le forze che incontrerai più spesso»; J. Nilsson, A. Thorstensson, Ground reaction forces at different speeds of human walking and running, Acta Physiologica Scandinavica 136 (1989); G. Bergmann e altri, Hip contact forces and gait patterns from routine activities, Journal of Biomechanics 34 (2001); F. Pauwels, Der Schenkelhalsbruch, ein mechanisches Problem (1935)
 c-pw70: 70*g
 c-pt70: 70*9.80665
 c-run: 2.5*70*g
@@ -29,7 +29,7 @@ Nelle serre di {{colonia}} si lavora in piedi, si cammina molto, si sollevano ca
 
 Una persona ferma in piedi riceve dal pavimento una forza normale uguale al suo peso. Per una persona di 70 kg, su {{pianeta}}, il peso vale circa {{pw70|0}} N, un poco meno dei circa {{pt70|0}} N che la stessa persona peserebbe sulla Terra. Quando la persona cammina, però, la forza del pavimento cambia di continuo, e le pedane di forza dei laboratori di biomeccanica la registrano istante per istante.
 
-Le misure classiche di Christina Nilsson e Alf Thorstensson, pubblicate nel 1989, danno i valori di riferimento. Camminando, il picco della componente verticale della forza del terreno varia fra circa una volta e una volta e mezza il peso, e cresce con la velocità. Correndo, il picco sale fra due e quasi tre volte il peso. Un coltivatore di 70 kg che corre lungo il corridoio della serra riceve dal pavimento, a ogni appoggio, una spinta che può arrivare a circa {{run|0}} N.
+Le misure classiche di Johnny Nilsson e Alf Thorstensson, pubblicate nel 1989, danno i valori di riferimento. Camminando, il picco della componente verticale della forza del terreno varia fra circa una volta e una volta e mezza il peso, e cresce con la velocità. Correndo, il picco sale fra due e quasi tre volte il peso. Un coltivatore di 70 kg che corre lungo il corridoio della serra riceve dal pavimento, a ogni appoggio, una spinta che può arrivare a circa {{run|0}} N.
 
 Il secondo principio spiega perché. Applicato al corpo intero, con il verso positivo verso l'alto, dice che la forza normale meno il peso è uguale alla massa per l'accelerazione verticale del centro di massa: $N - m g = m\,a$. Quando il piede tocca terra, il corpo sta scendendo, e il pavimento deve frenarne la discesa e poi rilanciarlo verso l'alto: l'accelerazione è verso l'alto, e la forza normale supera il peso. È lo stesso meccanismo della bilancia nella gabbia della miniera, quando la gabbia rallenta in discesa.
 
@@ -72,5 +72,5 @@ Fermo, la pedana indica il peso, $80 \times {{g|2}} \approx 733$ N. Durante la s
 ::: esercizio Il tempo di volo della corsa [medio]
 Correndo più veloce, un corridore resta appoggiato per il 50 per cento del tempo invece del 65. Quanto valgono la forza media e il picco della forza del terreno durante l'appoggio, in multipli del peso?
 >>> soluzione
-La forza media durante l'appoggio vale il peso diviso per la frazione di appoggio, quindi il doppio del peso. Con l'arco sinusoidale, il picco vale circa {{pk5|1}} volte il peso, al limite superiore dei valori misurati per la corsa veloce.
+La forza media durante l'appoggio vale il peso diviso per la frazione di appoggio, quindi il doppio del peso. Con l'arco sinusoidale, il picco vale circa {{pk5|1}} volte il peso, poco sopra i valori più alti misurati per la corsa veloce.
 :::

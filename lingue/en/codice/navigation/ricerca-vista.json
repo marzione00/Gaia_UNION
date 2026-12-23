@@ -1,0 +1,20 @@
+{
+ "libro moduli cerca-sito": null,
+ "Cerca nel sito": "Search the site",
+ "<main class=\"libro-pagina\" tabindex=\"-1\"><div class=\"libro-colonna\">\n <div class=\"libro-strumenti-mobile\"><button data-azione=\"chiudi\">Chiudi</button></div>\n <form class=\"cerca-sito-campo\" role=\"search\"><label class=\"biblioteca-campo biblioteca-testo\"><span>Cerca in GAIA</span><input type=\"search\" data-cerca-sito value=\"{0}\" placeholder=\"per esempio entropia, Keplero, faro, felce\" autocomplete=\"off\" aria-describedby=\"cerca-sito-aiuto\"></label></form>\n <p class=\"biblioteca-nota\" id=\"cerca-sito-aiuto\">Pagine, unità, capitoli e loro sezioni, moduli, percorsi, laboratori, aree della mappa, luoghi e specie dei 125 pianeti. Invio apre il primo risultato, le frecce scorrono l'elenco, Esc chiude.</p>\n <div data-risultati-sito aria-live=\"polite\"></div>\n <footer class=\"libro-piede\"><button data-azione=\"chiudi\">Chiudi la ricerca</button></footer>\n</div></main>": "<main class=\"libro-pagina\" tabindex=\"-1\"><div class=\"libro-colonna\">\n <div class=\"libro-strumenti-mobile\"><button data-azione=\"chiudi\">Close</button></div>\n <form class=\"cerca-sito-campo\" role=\"search\"><label class=\"biblioteca-campo biblioteca-testo\"><span>Search GAIA</span><input type=\"search\" data-cerca-sito value=\"{0}\" placeholder=\"for example entropy, Kepler, lighthouse, fern\" autocomplete=\"off\" aria-describedby=\"cerca-sito-aiuto\"></label></form>\n <p class=\"biblioteca-nota\" id=\"cerca-sito-aiuto\">Pages, units, chapters and their sections, modules, paths, labs, areas of the map, places and species of the 125 planets. Enter opens the first result, the arrows move through the list, Esc closes.</p>\n <div data-risultati-sito aria-live=\"polite\"></div>\n <footer class=\"libro-piede\"><button data-azione=\"chiudi\">Close the search</button></footer>\n</div></main>",
+ "<button class=\"moduli-vai\" data-luogo=\"{0}\">Vai al luogo</button>": "<button class=\"moduli-vai\" data-luogo=\"{0}\">Go to the place</button>",
+ "<button class=\"moduli-vai\" data-pianeta=\"{0}\">Pianeta</button>": "<button class=\"moduli-vai\" data-pianeta=\"{0}\">Planet</button>",
+ "Riprendi": "Resume",
+ "Aperti di recente": "Opened recently",
+ "Pagine del sito": "Pages of the site",
+ "Nessun risultato": "No results",
+ " · caricamento dei luoghi, delle specie e delle sezioni…": " · loading places, species and sections…",
+ "<button class=\"cerca-sito-altri\" data-gruppo=\"{0}\">Mostra altri {1} di {2}</button>": "<button class=\"cerca-sito-altri\" data-gruppo=\"{0}\">Show {1} more of {2}</button>",
+ "<p class=\"biblioteca-nota\">Prova con una parola sola o con un sinonimo; la ricerca ignora gli accenti e le maiuscole.</p>": "<p class=\"biblioteca-nota\">Try a single word or a synonym; the search ignores accents and capital letters.</p>",
+ "Escape": null,
+ "ArrowDown": null,
+ "ArrowUp": null,
+ "px": null,
+ "{0} risultati": "{0} results",
+ "hidden": null
+}

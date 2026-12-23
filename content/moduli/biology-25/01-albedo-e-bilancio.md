@@ -191,7 +191,7 @@ Ogni stagione il programma verifica che la media pesata delle misure al suolo, s
 | quinta | 0,2824 | 0,2836 | meno 0,0012 |
 | sesta | {{albedo|4}} | 0,2809 | nessuna |
 
-La terza riga eccede l'incertezza combinata di 0,0072 soltanto di poco, e l'indagine ha attribuito la differenza a una fioritura di croste chiare nella piana occidentale che nessuna stazione copriva allora.
+La terza riga sfiora l'incertezza combinata di 0,0072 senza superarla, e l'indagine ha attribuito la differenza a una fioritura di croste chiare nella piana occidentale che nessuna stazione copriva allora.
 
 | Conseguenza dell'indagine | Provvedimento |
 |---|---|

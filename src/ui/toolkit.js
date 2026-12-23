@@ -1,4 +1,5 @@
 import { color, clamp } from '../renderer.js';
+import { inglese } from '../lingua.js';
 // Direction A, "osservatorio notturno": deep navy surfaces, one interactive accent, one colour per discipline.
 export const C = { pale: color('#eef2f8'), cyan: color('#8ab8ff'), lime: color('#9fe0bf'), amber: color('#f0c27a'), purple: color('#b9a6ff'), muted: color('#aeb9cb'), dim: color('#8592a8'), red: color('#ff9c8a') };
 export const T = { bg: '#070c18', surface: '#0e1728', raised: '#18243a', hover: '#213050', line: '#273754', ink: '#08111f', scrim: '#060a14' };
@@ -10,10 +11,11 @@ const KEEP = new Set(['A', 'B', 'Q', 'A/B', 'JSON', 'CSV', 'PDF', 'GAIA', 'DNA',
 /** One-letter Italian words, and «si», written in capitals between two other words (1.105.0): «Zeri, segni e
  * punti esclusi», «Le conoscenze si collegano», «Sì, è garantita». A capital letter after these words names a
  * scenario or a symbol and stays: «Conserva A», «Scenario A conservato». */
-const SMALL = new Set(['E', 'I', 'O', 'È', 'A', 'SI']), SCENARIO = /^(SCENARIO|CONFIGURAZIONE|PREVISIONE|ESPERIMENTO|SALVA|CONSERVA|REGISTRA|CONFRONTA|ZERO|PUNTO)$/;
+const SMALL = new Set(inglese ? ['A'] : ['E', 'I', 'O', 'È', 'A', 'SI']), SCENARIO = /^(CONFIGURATION|PREDICTION|EXPERIMENT|SAVE|KEEP|RECORD|COMPARE|POINT|SCENARIO|CONFIGURAZIONE|PREVISIONE|ESPERIMENTO|SALVA|CONSERVA|REGISTRA|CONFRONTA|ZERO|PUNTO)$/;
 /** Labels written in capitals in the source are shown in sentence case; acronyms, symbols of one letter
  * and words with digits keep their form. Text that already has lower-case words is left untouched. */
 export function caseLabel(t) {
+    if (t === 'EN' || t === 'IT') return t; // il pulsante della lingua (3.0.0)
     const s = String(t);
     if (!/[A-ZÀ-Ý]{2}/.test(s) || /[a-zà-ÿ]{2}/.test(s)) return s;
     const words = [...s.matchAll(/[A-Za-zÀ-ÿ’'0-9]+/g)];

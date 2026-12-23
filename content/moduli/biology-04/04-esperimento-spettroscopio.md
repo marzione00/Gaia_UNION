@@ -7,7 +7,7 @@ livello: base
 minuti: 45
 luogo: sito:serre
 concetti: righe spettrali; spettroscopia rotazionale; transizioni molecolari
-fonti: D. A. Skoog, F. J. Holler, S. R. Crouch, Principles of Instrumental Analysis, 7ª edizione, Cengage, 2018, capitoli 16 e 19, capitolo 16; C. H. Townes, A. L. Schawlow, Microwave Spectroscopy, McGraw-Hill, 1955, capitoli 1 e 4, capitolo 1; Libro della galassia, capitolo «Elementi e molecole della vita nello spazio», sezione «Un'esperienza: uno spettroscopio con un CD»
+fonti: D. A. Skoog, F. J. Holler, S. R. Crouch, Principles of Instrumental Analysis, 7ª edizione, Cengage, 2018, capitoli 16 e 19; C. H. Townes, A. L. Schawlow, Microwave Spectroscopy, McGraw-Hill, 1955, capitoli 1 e 4; Libro della galassia, capitolo «Elementi e molecole della vita nello spazio», sezione «Un'esperienza: uno spettroscopio con un CD»
 ---
 
 ## Il principio {#principio}
@@ -32,9 +32,9 @@ Come sorgenti: la lampada al sodio delle serre, un tubo a scarica di idrogeno de
 
 **Primo passo.** Praticare nella scatola una fenditura di mezzo millimetro, formata da due lamine parallele, su una faccia.
 
-**Secondo passo.** Fissare il disco sul fondo della scatola, inclinato di sessanta gradi rispetto alla fenditura.
+**Secondo passo.** Fissare il disco sul fondo della scatola, perpendicolare al raggio che entra dalla fenditura, perché la relazione del reticolo nella forma scritta sopra vale per luce che arriva ad angolo retto.
 
-**Terzo passo.** Praticare un foro di osservazione sulla faccia adiacente, con il goniometro incollato attorno in modo da leggere l'angolo.
+**Terzo passo.** Praticare un foro di osservazione accanto alla fenditura, con il goniometro incollato attorno in modo da leggere l'angolo.
 
 **Quarto passo.** Foderare l'interno di carta nera, per eliminare i riflessi.
 
@@ -52,7 +52,7 @@ La classe misura gli angoli delle righe di tre sorgenti.
 
 La lunghezza d'onda si ricava da $\lambda = d\sin\theta$ al primo ordine, con $d = 1{,}6$ micrometri.
 
-Lo scarto rispetto ai valori di tavola resta sotto il mezzo per cento, che per uno strumento di cartone è un risultato notevole.
+Lo scarto rispetto ai valori di tavola resta entro lo 0,6 per cento, che per uno strumento di cartone è un risultato notevole.
 
 Il doppietto del sodio, due righe separate da 0,6 nanometri, resta irrisolto: la risoluzione dello strumento, limitata dalla larghezza della fenditura e dal numero di tracce illuminate, vale circa 2 nanometri.
 
@@ -60,7 +60,7 @@ Il doppietto del sodio, due righe separate da 0,6 nanometri, resta irrisolto: la
 
 Tre conclusioni.
 
-La prima è che ogni elemento emette righe a lunghezze d'onda proprie, e le righe dell'idrogeno formano una successione regolare che il modulo sulla dimostrazione collega alla struttura dell'atomo.
+La prima è che ogni elemento emette righe a lunghezze d'onda proprie, e le righe dell'idrogeno formano una successione regolare, che riflette la struttura dell'atomo.
 
 La seconda è che una sorgente calda e densa, come il filamento, emette uno spettro continuo, mentre un gas rarefatto emette righe. La differenza dipende dalle interazioni fra gli atomi, che in un solido allargano i livelli fino a fonderli.
 
@@ -70,7 +70,7 @@ La terza riguarda la risoluzione. Separare due righe vicine richiede più tracce
 
 Lo strumento lavora nel visibile e il principio è lo stesso dei radiotelescopi.
 
-La differenza sta nelle lunghezze d'onda. Le righe rotazionali delle molecole cadono nei millimetri, cioè tre ordini di grandezza più in là, quindi servono antenne invece di reticoli.
+La differenza sta nelle lunghezze d'onda. Le righe rotazionali delle molecole cadono nei millimetri, cioè a lunghezze migliaia di volte maggiori, quindi servono antenne invece di reticoli.
 
 La somiglianza sta nel ragionamento. Si misura una posizione in frequenza, la si confronta con un catalogo di valori misurati in laboratorio, e si identifica la specie.
 

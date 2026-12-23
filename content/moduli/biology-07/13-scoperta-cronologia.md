@@ -1,7 +1,7 @@
 ---
 id: m13
 titolo: Da Oparin a Monaco
-sottotitolo: Un secolo di chimica prebiotica in nove date
+sottotitolo: Un secolo e mezzo di chimica prebiotica in nove date
 tipo: scoperta
 livello: base
 minuti: 40
@@ -106,8 +106,8 @@ Il gruppo ha discusso a lungo quali date escludere, e il registro conserva l'ele
 | 1828 | sintesi dell'urea di Wöhler | riguarda la chimica organica invece dell'origine della vita |
 | 1871 | lettera di Darwin sulla pozza calda | intuizione senza esperimento |
 | 1913 | sintesi di Löb con scariche in formammide | precede Miller e fu ignorata |
-| 1961 | sintesi dei peptidi di Fox | metodo poi considerato implausibile |
-| 1986 | ipotesi del mondo ad argille di Cairns-Smith | mai dimostrata sperimentalmente |
+| 1958 | sintesi dei peptidi di Fox | metodo poi considerato implausibile |
+| 1985 | ipotesi del mondo ad argille di Cairns-Smith | mai dimostrata sperimentalmente |
 | 2001 | protocellule di Szostak | riguarda i compartimenti invece della sintesi |
 
 La terza riga merita attenzione, perché Walther Löb nel 1913 fece scoccare scariche elettriche in formammide umida e ottenne glicina, quarant'anni prima di Miller.

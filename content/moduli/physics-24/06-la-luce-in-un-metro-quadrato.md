@@ -22,7 +22,7 @@ Il cratere Sami è una conca circolare di un paio di chilometri, scavata da un m
 
 ## Quanta energia {#intensita}
 
-La Terra riceve dal Sole, fuori dall'atmosfera, circa 1361 watt su ogni metro quadrato perpendicolare ai raggi. Il pianeta, più lontano dalla sua stella in proporzione alla luminosità di quest'ultima, ne riceve circa {{fl|0}} watt al metro quadrato fuori dall'atmosfera, poco meno della Terra. L'atmosfera, densa e ricca d'anidride carbonica, ne assorbe e ne diffonde una parte, e al suolo arriva forse il settanta per cento in una giornata limpida: settecento o ottocento watt al metro quadrato. Su un corpo umano esposto, con una sezione di circa mezzo metro quadrato, arrivano dunque alcune centinaia di watt: più del calore che il corpo produce a riposo, e la ragione per cui Tommaso suda.
+La Terra riceve dal Sole, fuori dall'atmosfera, circa 1361 watt su ogni metro quadrato perpendicolare ai raggi. Il pianeta, più lontano dalla sua stella in proporzione alla luminosità di quest'ultima, ne riceve circa {{fl|0}} watt al metro quadrato fuori dall'atmosfera, un quinto in meno della Terra. L'atmosfera, densa e ricca d'anidride carbonica, ne assorbe e ne diffonde una parte, e al suolo arriva forse il settanta per cento in una giornata limpida: settecento o ottocento watt al metro quadrato. Su un corpo umano esposto, con una sezione di circa mezzo metro quadrato, arrivano dunque alcune centinaia di watt: più del calore che il corpo produce a riposo, e la ragione per cui Tommaso suda.
 
 ## I campi della luce {#campi}
 
@@ -54,7 +54,7 @@ $0{,}20 \cdot 750 \cdot 2{,}0 = 300$ W in una giornata serena, 30 W sotto le nuv
 
 ## Riassunto {#riassunto}
 
-La luce della stella porta fuori dall'atmosfera del pianeta poco più di mille watt per metro quadrato, settecento o ottocento al suolo in una giornata limpida. I campi dell'onda corrispondente valgono quasi un kilovolt al metro per il campo elettrico e qualche microtesla per quello magnetico. La luce esercita una pressione di pochi milionesimi di pascal, pari all'intensità divisa per $c$, il doppio su uno specchio. Il pianeta intercetta più di $10^{17}$ watt. Con circa due elettronvolt per fotone, un metro quadrato riceve qualche miliardo di miliardi di fotoni al secondo.
+La luce della stella porta fuori dall'atmosfera del pianeta poco più di mille watt per metro quadrato, settecento o ottocento al suolo in una giornata limpida. I campi dell'onda corrispondente valgono quasi un kilovolt al metro per il campo elettrico e qualche microtesla per quello magnetico. La luce esercita una pressione di pochi milionesimi di pascal, pari all'intensità divisa per $c$, il doppio su uno specchio. Il pianeta intercetta più di $10^{17}$ watt. Con circa due elettronvolt per fotone, un metro quadrato riceve qualche migliaio di miliardi di miliardi di fotoni al secondo.
 
 ## Domande di controllo {#controllo}
 

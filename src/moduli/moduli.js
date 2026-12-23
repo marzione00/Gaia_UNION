@@ -20,6 +20,7 @@
  */
 import { planetPhysics } from '../worlds/planet-physics.js';
 import { planetGenomes } from '../worlds/surface.js';
+import { inglese } from '../lingua.js';
 
 /** The six families and the 24 kinds of module, each with its name and what it does. */
 export const FAMILIES = Object.freeze({
@@ -134,15 +135,16 @@ export function calculate(calc, vars) {
 }
 /** A number in Italian: `digits` decimals, or three significant digits by default (zeros at the end dropped, scientific notation
  * below 0,001 and from ten million); groups of three digits from
- * 10 000 up. Inside a formula the comma and the thin space are written for TeX. */
-export function formatNumber(v, digits = null, tex = false) {
+ * 10 000 up. Inside a formula the comma and the thin space are written for TeX. The English edition has a decimal
+ * point and a comma every three digits (3.0.0). */
+export function formatNumber(v, digits = null, tex = false, en = inglese) {
     let s;
     // Very small and very large numbers in scientific notation, with three significant digits.
     const a0 = Math.abs(v);
     // From 10^21 toFixed writes JavaScript's exponent notation: such numbers go to scientific notation even with
     // a given number of decimals (1.105.0).
     if (a0 !== 0 && ((digits === null && (a0 < 1e-3 || a0 >= 1e7)) || a0 >= 1e21)) {
-        const e = Math.floor(Math.log10(a0)), m = formatNumber(v / 10 ** e, null, tex), sup = String(e).replace(/-/g, '⁻').replace(/\d/g, d => '⁰¹²³⁴⁵⁶⁷⁸⁹'[d]);
+        const e = Math.floor(Math.log10(a0)), m = formatNumber(v / 10 ** e, null, tex, en), sup = String(e).replace(/-/g, '⁻').replace(/\d/g, d => '⁰¹²³⁴⁵⁶⁷⁸⁹'[d]);
         return tex ? `${m}\\cdot 10^{${e}}` : `${m} · 10${sup}`;
     }
     // By default three significant digits, without the zeros at the end of the decimals.
@@ -150,21 +152,23 @@ export function formatNumber(v, digits = null, tex = false) {
     else s = v.toFixed(digits);
     if (s.startsWith('-0') && Number(s) === 0) s = s.slice(1);
     let [int, dec] = s.split('.'); const neg = int.startsWith('-'); if (neg) int = int.slice(1);
-    if (int.length > 4) int = int.replace(/\B(?=(\d{3})+(?!\d))/g, tex ? '\\,' : ' ');
-    return (neg ? (tex ? '-' : '−') : '') + int + (dec ? (tex ? '{,}' : ',') + dec : '');
+    if (int.length > 4) int = int.replace(/\B(?=(\d{3})+(?!\d))/g, en ? (tex ? '{,}' : ',') : tex ? '\\,' : ' ');
+    return (neg ? (tex ? '-' : '−') : '') + int + (dec ? (en ? '.' : tex ? '{,}' : ',') + dec : '');
 }
 /** The text with its placeholders filled: {{nome}} or {{nome|decimali}}; names of the planet as they are. */
-export function fill(body, values, text = {}) {
+export function fill(body, values, text = {}, en = inglese) {
     let missing = null;
     const out = String(body).split(/(\$\$[\s\S]*?\$\$|\$[^$\n]+\$)/g).map((part, k) => part.replace(/\{\{\s*([A-Za-z_]\w*)(?:\|(\d))?\s*\}\}/g, (_, name, d) => {
         if (name in text && typeof text[name] === 'string') return text[name];
         if (typeof values[name] !== 'number') { missing ||= name; return '?'; }
-        return formatNumber(values[name], d === undefined ? null : Number(d), k % 2 === 1);
+        return formatNumber(values[name], d === undefined ? null : Number(d), k % 2 === 1, en);
     })).join('');
     if (missing) throw Error(`Segnaposto sconosciuto «${missing}»`);
     // A colony whose name begins with «Colonia» is not called «la colonia Colonia …» (1.105.0).
     const colony = typeof text.colonia === 'string' && /^Colonia\s/.test(text.colonia) ? text.colonia : '';
-    return colony ? out.replace(new RegExp(`\\b[Cc]olonia (?=${colony.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'g'), '') : out;
+    if (!colony) return out;
+    const [prima, ...dopo] = out.split(colony);
+    return dopo.reduce((t, x) => t.replace(en ? /\b(?:[Tt]he )?[Cc]olony $/ : /\b[Cc]olonia $/, '') + colony + x, prima);
 }
 /** Words of a text without its formulas, as the book counts them. */
 export const wordsOf = s => (String(s).replace(/\$\$[\s\S]*?\$\$|\$[^$]+\$/g, ' ').match(/[\p{L}\p{N}]+/gu) || []).length;

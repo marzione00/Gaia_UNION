@@ -38,7 +38,7 @@ La colonna dell'energia teorica è il limite inferiore: nessun impianto può far
 
 ## Il confronto con l'impianto {#confronto}
 
-L'impianto di {{colonia}} produce rame e zinco, e i consumi misurati sono questi.
+L'impianto di {{colonia}} produce rame, zinco e nichel, e per i primi due i consumi misurati sono questi.
 
 | Metallo | Teorico (kWh/kg) | Impianto (kWh/kg) | Rapporto |
 |---|---|---|---|
@@ -46,15 +46,15 @@ L'impianto di {{colonia}} produce rame e zinco, e i consumi misurati sono questi
 | rame, raffinazione | 0 | 0,25 | infinito |
 | zinco, estrazione | 1,63 | 3,30 | 2,0 |
 
-Il rapporto di due fra teorico e reale è il valore tipico dell'elettrometallurgia, e si scompone in tre contributi.
+Il rapporto di due fra reale e teorico è il valore tipico dell'elettrometallurgia, e si scompone in tre contributi.
 
 La resa di corrente, che vale il 94 per cento per il rame e l'89 per lo zinco: una parte della carica va in reazioni parassite, soprattutto sviluppo di idrogeno al catodo, che per lo zinco è il problema principale perché il suo potenziale è molto negativo.
 
-Le sovratensioni, cioè la tensione in eccesso necessaria perché la reazione proceda a velocità utile: per lo sviluppo di ossigeno all'anodo vale fra 0,4 e 0,6 volt, ed è il contributo maggiore.
+Le sovratensioni, cioè la tensione in eccesso necessaria perché la reazione proceda a velocità utile: per lo sviluppo di ossigeno all'anodo vale fra 0,4 e 0,7 volt, ed è il contributo maggiore.
 
-La caduta ohmica, nell'elettrolita e nei contatti, che vale fra 0,3 e 0,5 volt.
+La caduta ohmica, nell'elettrolita e nei contatti, che vale fra 0,3 e 0,6 volt.
 
-Il quaderno riporta la scomposizione per lo zinco: 1,99 volt teorici, più 0,70 di sovratensione anodica, più 0,30 catodica, più 0,59 ohmica, per un totale di 3,58 volt, che diviso per la resa di corrente dell'89 per cento dà i 3,30 chilowattora per chilogrammo misurati.
+Il quaderno riporta la scomposizione per lo zinco: 1,99 volt teorici, più 0,70 di sovratensione anodica, più 0,30 catodica, più 0,59 ohmica, per un totale di 3,58 volt, che con la resa di corrente dell'89 per cento dà i 3,30 chilowattora per chilogrammo misurati.
 
 ## La decisione {#decisione}
 
@@ -74,7 +74,7 @@ La soglia, calcolata dal consiglio, sta attorno ai duecento chilogrammi all'anno
 | piombo | 140 | importare |
 | argento | 12 | importare |
 
-Il nichel sta appena sopra la soglia, e la sua produzione è stata avviata nell'ottavo anno dopo due riunioni e un ricalcolo.
+Il nichel sta appena sopra la soglia, e la sua produzione è stata avviata nell'ottavo anno dopo due riunioni e un ricalcolo. La tabella conta il solo consumo interno della colonia: quello che l'impianto produce in più parte con i carichi di ritorno.
 
 ## Che cosa la stima trascura {#trascura}
 
@@ -105,7 +105,7 @@ Perché ha la massa molare più alta: 207,2 grammi su mole contro i 63,55 del ra
 ::: esercizio La scomposizione [avanzato]
 Per lo zinco, scomponi i 3,30 chilowattora per chilogrammo nei suoi contributi.
 >>> soluzione
-1,99 volt teorici, 0,70 di sovratensione anodica, 0,30 catodica, 0,59 ohmica, per 3,58 volt complessivi; diviso per la resa di corrente dell'89 per cento, dà il consumo misurato.
+1,99 volt teorici, 0,70 di sovratensione anodica, 0,30 catodica, 0,59 ohmica, per 3,58 volt complessivi; con la resa di corrente dell'89 per cento, danno il consumo misurato.
 :::
 
 ::: esercizio La riga da riscrivere [avanzato]

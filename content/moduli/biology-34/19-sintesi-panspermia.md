@@ -30,11 +30,11 @@ La quarta riga contiene la ragione per cui le regole esistono, e vale indipenden
 | Grandezza | Valore | Significato |
 |---|---|---|
 | energia specifica di fuga da {{pianeta}} | 49,7 megajoule per chilogrammo | quanto costa espellere materiale da qui |
-| tempo per una riduzione di dieci volte in superficie | circa 3 000 anni | con dose annua 0,67 gray e dose decimale 2 kilogray |
+| tempo per una riduzione di dieci volte in superficie | circa 12 000 anni | con dose annua 0,17 gray e dose decimale 2 kilogray |
 | tempo per una riduzione di dieci volte a venti metri | 2 milioni di anni | la schermatura cambia il regime |
 | carico biologico al livello più severo | circa 30 spore | requisito adottato per i voli verso i bacini |
 
-Il confronto fra la seconda e la terza riga fornisce il fattore seicentosettanta che separa i due regimi, e tutta la discussione sulla litopanspermia dipende da quel fattore.
+Il confronto fra la seconda e la terza riga fornisce il fattore centosettanta che separa i due regimi, e tutta la discussione sulla litopanspermia dipende da quel fattore.
 
 ## Le quattro cautele {#cautele}
 
@@ -130,9 +130,9 @@ L'ambiguità permanente: una scoperta su un corpo contaminato resterebbe ininter
 :::
 
 ::: esercizio Il fattore fra i due regimi [medio]
-Che cosa separa un tempo di tremila anni da uno di due milioni?
+Che cosa separa un tempo di dodicimila anni da uno di due milioni?
 >>> soluzione
-La schermatura: in superficie la dose annua vale 0,67 gray, a venti metri di profondità un milligray, cioè seicentosettanta volte meno, e il tempo di riduzione cresce nella stessa proporzione.
+La schermatura: in superficie la dose annua vale 0,17 gray, a venti metri di profondità un milligray, cioè centosettanta volte meno, e il tempo di riduzione cresce nella stessa proporzione.
 :::
 
 ::: esercizio I due lati del tema [avanzato]

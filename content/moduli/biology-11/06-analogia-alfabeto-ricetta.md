@@ -86,7 +86,7 @@ Lualdi sceglie l'analogia in base all'errore che vuole correggere, e il criterio
 |---|---|
 | crede che il DNA contenga le proteine | la ricetta |
 | crede che il codice si legga a blocchi separati | l'alfabeto senza spazi |
-| crede che ogni tripletta abbia un solo significato possibile | i sinonimi |
+| crede che ogni amminoacido abbia una sola tripletta | i sinonimi |
 | crede che il codice sia stato progettato | nessuna, il cifrario peggiora le cose |
 | crede che tutti i geni siano sempre attivi | la biblioteca |
 
@@ -114,7 +114,7 @@ Perché il DNA non contiene separatori fra i codoni, quindi spostare l'inizio di
 ::: esercizio Il limite della ricetta [medio]
 Perché l'analogia della ricetta nasconde un passaggio essenziale?
 >>> soluzione
-Perché una ricetta descrive operazioni, mentre un gene specifica solo la sequenza. Il ripiegamento nella forma attiva avviene spontaneamente per effetto delle interazioni interne, e quell'informazione non è scritta nel gene.
+Perché una ricetta descrive operazioni, mentre un gene specifica solo la sequenza. Il ripiegamento nella forma attiva avviene spontaneamente per effetto delle interazioni interne: il gene la determina attraverso la sequenza, e nessuna sua parte la descrive.
 :::
 
 ::: esercizio Il cifrario e il progettista [medio]

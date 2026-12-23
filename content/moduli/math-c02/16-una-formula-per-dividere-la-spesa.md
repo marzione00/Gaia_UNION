@@ -51,7 +51,7 @@ con $M$ la manutenzione fissa e $m$ quella per stazione. È ancora un polinomio 
 
 ## Le quote arrotondate {#arrotondamenti}
 
-Un dettaglio pratico occupa l'ultima mezz'ora. Le quote si pagano in crediti interi, e la formula produce numeri con i decimali. Se ciascuno arrotonda la propria quota all'intero più vicino, la somma degli arrotondamenti può differire dal totale di uno o due crediti. Gianmaria propone una regola semplice: si arrotondano tutte le quote per difetto, e la differenza rimasta si assegna, un credito alla volta, a chi aveva la parte decimale più grande. È un metodo noto in molti contesti, dalla ripartizione dei seggi nelle assemblee alla divisione delle spese condominiali.
+Un dettaglio pratico occupa l'ultima mezz'ora. Le quote si pagano in crediti interi, e la formula produce numeri con i decimali. Se ciascuno arrotonda la propria quota all'intero più vicino, la somma degli arrotondamenti può differire dal totale di un credito. Gianmaria propone una regola semplice: si arrotondano tutte le quote per difetto, e la differenza rimasta si assegna, un credito alla volta, a chi aveva la parte decimale più grande. È un metodo noto in molti contesti, dalla ripartizione dei seggi nelle assemblee alla divisione delle spese condominiali.
 
 Oromeni chiede se questa regola possa creare ingiustizie. Lucilla fa un conto: la differenza fra la quota esatta e quella arrotondata non supera mai un credito per partecipante, una frazione minima di una spesa di migliaia di crediti. L'assemblea approva anche questa regola, e la scrive nell'accordo accanto alla formula principale, perché anche un arrotondamento, se non è scritto, può diventare motivo di discussione.
 

@@ -61,5 +61,5 @@ Afelio $= 2a - q = 49$ unità astronomiche. Eccentricità $e = 1 - q/a = 0{,}96$
 ::: esercizio Il ritardo di Giove [medio]
 Perché Clairaut dovette tenere conto di Giove e di Saturno e poté trascurare la Terra?
 >>> soluzione
-Perché Giove e Saturno hanno masse centinaia di volte maggiori di quella della Terra, e la cometa era passata relativamente vicino a Giove: il loro effetto sull'orbita era molto più grande.
+Perché Giove ha una massa di oltre trecento volte quella della Terra e Saturno di quasi cento volte, e la cometa era passata relativamente vicino a Giove: il loro effetto sull'orbita era molto più grande.
 :::

@@ -44,7 +44,7 @@ Tre vie erano possibili, e tutte consistono nel rendere la catena meno regolare.
 
 **Ramificare**, producendo polietilene a bassa densità invece che ad alta. Le ramificazioni impediscono l'impacchettamento, e la cristallinità scende al quaranta o cinquanta per cento. Richiede un processo di polimerizzazione diverso, ad alta pressione, che l'impianto non aveva.
 
-**Copolimerizzare**, cioè inserire nella catena un monomero diverso che ne interrompa la regolarità. Inserendo l'uno per cento di 1-ottene si ottiene un polietilene lineare a bassa densità, con cristallinità del quarantacinque per cento, usando lo stesso processo con l'aggiunta di un comonomero.
+**Copolimerizzare**, cioè inserire nella catena un monomero diverso che ne interrompa la regolarità. Inserendo il due o tre per cento di 1-ottene si ottiene un polietilene lineare a bassa densità, con cristallinità del quarantacinque per cento, usando lo stesso processo con l'aggiunta di un comonomero.
 
 **Cambiare polimero**, passando a un elastomero, cioè a un materiale reticolato e amorfo per costruzione. Richiede un monomero con due doppi legami, che l'impianto non produceva.
 
@@ -70,7 +70,7 @@ Il prezzo è il punto di fusione, sceso di dodici gradi, e la rigidità, scesa d
 
 La scelta del comonomero merita una nota, perché il taccuino degli scheletri la riporta come esempio di ragionamento strutturale.
 
-Un comonomero interrompe la cristallinità in misura proporzionale alla lunghezza della ramificazione che introduce. L'1-ottene, polimerizzando, lascia pendere dalla catena principale un gruppo esile di sei atomi di carbonio, abbastanza lungo da impedire l'impacchettamento.
+Un comonomero interrompe la cristallinità tanto più quanto più lunga è la ramificazione che introduce. L'1-ottene, polimerizzando, lascia pendere dalla catena principale un gruppo esile di sei atomi di carbonio, abbastanza lungo da impedire l'impacchettamento.
 
 Comonomeri più corti sono meno efficaci: l'1-butene lascia pendere un etile, e a parità di percentuale riduce la cristallinità di meno. Comonomeri più lunghi sono più efficaci e più difficili da separare dalla frazione.
 
@@ -84,7 +84,7 @@ La prima è l'introduzione della misura dell'allungamento a rottura alla tempera
 
 La seconda è la separazione sistematica degli alcheni lineari dalla frazione, che prima venivano idrogenati insieme al resto. Il reparto ne ha ora una scorta, e li usa come comonomeri per tre materiali diversi.
 
-Rafael annota nel taccuino che il problema è stato risolto cambiando la forma dello scheletro invece che la chimica, e che questo è il caso tipico nella scienza dei materiali: la composizione resta quella, e la struttura decide.
+Rafael annota nel taccuino che il problema è stato risolto cambiando la forma dello scheletro invece che la chimica, e che questo è il caso tipico nella scienza dei materiali: la composizione resta quasi quella, e la struttura decide.
 
 ## I tre materiali del reparto {#tre}
 
@@ -100,7 +100,7 @@ Il polipropilene ha il limite di esercizio più alto dei tre, e il motivo è la 
 
 La differenza fra polietilene e polipropilene è istruttiva. Entrambi sono poliolefine, ottenute per addizione su un doppio legame, e differiscono per un metile pendente ogni due atomi di catena. Quel metile ostacola la rotazione attorno ai legami della catena principale, e alza la transizione vetrosa di centoventi gradi.
 
-Rafael fa notare che la conseguenza è una regola di progetto: tutto ciò che sta fuori dai moduli, su {{pianeta}}, è in polietilene o in un suo copolimero, e il polipropilene resta dentro.
+Rafael fa notare che la conseguenza è una regola di progetto: tutto ciò che si flette fuori dai moduli, su {{pianeta}}, è nel copolimero, il polietilene ad alta densità passa in cunicoli coibentati, e il polipropilene resta dentro.
 
 ## Le prove che il reparto esegue {#prove}
 

@@ -60,7 +60,7 @@ Per le strutture di Lewis e la risonanza conviene rileggere il secondo capitolo 
 ::: esercizio Tre ordini di legame [base]
 Ordina per lunghezza di legame crescente il triplo legame dell'azoto, il doppio legame dell'ossigeno e il legame semplice del fluoro, e giustifica l'ordine con l'ordine di legame.
 >>> soluzione
-Azoto, ossigeno, fluoro: gli ordini di legame valgono 3, 2 e 1, e un ordine più alto corrisponde a un legame più corto. Le lunghezze misurate sono circa 1,10, 1,21 e 1,41 angstrom.
+Azoto, ossigeno, fluoro: gli ordini di legame valgono 3, 2 e 1, e un ordine più alto corrisponde a un legame più corto. Le lunghezze misurate sono circa 1,10, 1,21 e 1,42 angstrom.
 :::
 
 ::: esercizio Una stima veloce [medio]

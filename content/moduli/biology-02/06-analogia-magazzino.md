@@ -7,7 +7,7 @@ livello: base
 minuti: 40
 luogo: raro:arco
 concetti: rapporto fra superficie e volume; diffusione; forme che aumentano la superficie; limite di dimensione
-fonti: S. Vogel, Life in Moving Fluids, 2ª edizione, Princeton University Press, 1994, capitolo 5, capitolo 5; N. A. Campbell, J. B. Reece, Biology, 12ª edizione, Pearson, 2021, capitoli 6 e 7, capitolo 7; B. Alberts e altri, Molecular Biology of the Cell, 7ª edizione, Norton, 2022, capitoli 1 e 11, capitolo 11; Libro della galassia, capitolo «Cellule, scala e superficie», sezione «Superficie e volume»
+fonti: S. Vogel, Life in Moving Fluids, 2ª edizione, Princeton University Press, 1994, capitolo 5; N. A. Campbell, J. B. Reece, Biology, 12ª edizione, Pearson, 2021, capitoli 6 e 7; B. Alberts e altri, Molecular Biology of the Cell, 7ª edizione, Norton, 2022, capitoli 1 e 11; Libro della galassia, capitolo «Cellule, scala e superficie», sezione «Superficie e volume»
 ---
 
 ## L'immagine {#immagine}
@@ -24,7 +24,7 @@ L'analogia è utile perché le soluzioni del magazzino corrispondono una a una a
 
 **Cambiare forma.** Un magazzino lungo e stretto ha più perimetro di uno quadrato a parità di superficie. La cellula appiattita o allungata fa lo stesso.
 
-**Costruire banchine interne.** Un magazzino con corridoi e piattaforme interne moltiplica i punti di carico. La cellula eucariotica con il reticolo endoplasmatico fa esattamente questo, e l'area delle membrane interne supera di trenta volte quella esterna.
+**Costruire banchine interne.** Un magazzino con corridoi e piattaforme interne moltiplica i punti di carico. La cellula eucariotica con il reticolo endoplasmatico fa esattamente questo, e in un epatocita l'area delle membrane interne è cinquanta volte quella esterna.
 
 **Costruire più magazzini.** Invece di un edificio enorme, dieci edifici medi vicini. Gli organismi pluricellulari hanno scelto questa via.
 
@@ -77,7 +77,7 @@ Il consumo di un animale scala approssimativamente con la massa elevata a 0,75, 
 
 Una delle spiegazioni proposte è proprio geometrica: le reti di distribuzione, cioè vasi sanguigni e bronchi, hanno una struttura ramificata la cui efficienza scala in quel modo.
 
-Il topo consuma circa 7 watt per chilogrammo, l'essere umano 1,4, l'elefante 0,7. La differenza di un fattore dieci fra topo ed elefante corrisponde a una differenza di massa di cinquemila volte.
+Il topo consuma circa 9 watt per chilogrammo, l'essere umano 1,4, l'elefante 0,45. La differenza di un fattore venti fra topo ed elefante corrisponde a una differenza di massa di centosessantamila volte.
 
 ## Domande {#esercizi}
 

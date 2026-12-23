@@ -76,7 +76,7 @@ L'ultima riga contiene il punto in cui il codice genetico viene effettivamente s
 | Grandezza nei batteri | Valore |
 |---|---|
 | velocità di traduzione | 15-20 amminoacidi al secondo |
-| errore per amminaocido inserito | 10⁻⁴ |
+| errore per amminoacido inserito | 10⁻⁴ |
 | ribosomi su un messaggero attivo | 5-20 |
 | durata della traduzione di 300 amminoacidi | 15-20 s |
 | ribosomi in una cellula in crescita | 20 000 |

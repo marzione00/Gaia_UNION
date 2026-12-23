@@ -45,7 +45,7 @@ Una soluzione che contiene entrambe le forme di una coppia redox mantiene il pro
 
 La capacità redox si definisce nello stesso modo, come la quantità di ossidante necessaria ad alzare il potenziale di una certa quantità, e ha il massimo dove le due forme sono equimolari, cioè al potenziale standard.
 
-L'uso pratico è lo stesso. Quando un processo richiede un potenziale stabile, si aggiunge una coppia redox in entrambe le forme. Il bagno di lisciviazione della miniera di {{colonia}} contiene ferro ferrico e ferroso insieme, in rapporto nove a uno, e il loro compito è tenere il potenziale del bagno attorno a più 0,71 volt, che è il valore a cui i solfuri si ossidano senza che l'oro dei fanghi passi in soluzione.
+L'uso pratico è lo stesso. Quando un processo richiede un potenziale stabile, si aggiunge una coppia redox in entrambe le forme. Il bagno di lisciviazione della miniera di {{colonia}} contiene ferro ferrico e ferroso insieme, in rapporto nove a uno, e il loro compito è tenere il potenziale del bagno attorno a più 0,83 volt, che è il valore a cui i solfuri si ossidano senza che l'oro dei fanghi passi in soluzione.
 
 ## La titolazione redox {#titolazione}
 
@@ -69,7 +69,7 @@ Un indicatore acido-base è un acido debole le cui due forme hanno colori divers
 
 Un indicatore redox è una coppia redox le cui due forme hanno colori diversi, e vira nell'intervallo $E^\circ \pm 0{,}0592/n$. Per un indicatore a due elettroni l'intervallo è di circa sei centesimi di volt, molto stretto.
 
-La difenilammina solfonata, con potenziale standard più 0,85 volt, è l'indicatore che il laboratorio usa per le titolazioni con dicromato: vira dal verde al violetto, e il suo potenziale cade dentro il salto della curva.
+La difenilammina solfonata, con potenziale standard più 0,85 volt, è l'indicatore che il laboratorio usa per le titolazioni con dicromato: la soluzione passa dal verde al violetto, e il potenziale dell'indicatore cade dentro il salto della curva.
 
 ## Dove l'analogia si rompe {#rompe}
 

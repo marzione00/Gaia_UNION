@@ -1,0 +1,13 @@
+{
+ "Parametro non finito: {0}": "Parameter not finite: {0}",
+ "Parametri di crescita non validi": "Invalid growth parameters",
+ "Scala o passo fuori intervallo": "Scale or step out of range",
+ "Contrasto termico non ammissibile": "Thermal contrast not allowed",
+ "Copertura iniziale oltre la superficie fertile": "Initial cover exceeds the fertile surface",
+ "Richiesto A_scure < A_suolo < A_chiare": "Required: A_dark < A_soil < A_light",
+ "Passo numerico fuori dal simplesso": "Numerical step outside the simplex",
+ "RK4": null,
+ "Daisyworld pedagogico, equazioni 1–6 di Watson & Lovelock (1983)": "Teaching version of Daisyworld, equations 1–6 of Watson & Lovelock (1983)",
+ "tempo del modello, non anni": "model time, not years",
+ "Numero di campioni non valido": "Invalid number of samples"
+}

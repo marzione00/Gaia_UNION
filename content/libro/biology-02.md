@@ -409,7 +409,8 @@ La frazione di vacuolo è $(373/375)^3\simeq0{,}984$, quindi il citoplasma occup
 >>> soluzione
 La parte cilindrica è lunga $0{,}6-0{,}16=0{,}44\un{\mu m}$. Volume e superficie valgono
 
-$$\begin{aligned}V&=\pi\cdot0{,}08^2\cdot0{,}44+\tfrac43\pi\cdot0{,}08^3\\&\simeq0{,}0110\un{\mu m^3},\\S&=2\pi\cdot0{,}08\cdot0{,}44+4\pi\cdot0{,}08^2\\&\simeq0{,}302\un{\mu m^2}.\end{aligned}$$ Il rapporto vale circa $27\un{\mu m^{-1}}$, più di cinque volte quello di *E. coli*: ogni unità di volume ha molta più membrana con cui catturare le rare molecole di nutrienti.
+$$\begin{aligned}V&=\pi\cdot0{,}08^2\cdot0{,}44+\tfrac43\pi\cdot0{,}08^3\\&\simeq0{,}0110\un{\mu m^3},\\S&=2\pi\cdot0{,}08\cdot0{,}44+4\pi\cdot0{,}08^2\\&\simeq0{,}302\un{\mu m^2}.\end{aligned}$$
+Il rapporto vale circa $27\un{\mu m^{-1}}$, più di cinque volte quello di *E. coli*: ogni unità di volume ha molta più membrana con cui catturare le rare molecole di nutrienti.
 :::
 
 ## Fonti {#fonti}

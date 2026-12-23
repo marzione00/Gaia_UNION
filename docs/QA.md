@@ -1,3 +1,27 @@
+# Collaudo GAIA 3.0.0, le due lingue
+
+Eseguito il 22 dicembre 2026 sul ramo `feat/3.0.0-bilingue`, costruito sopra la 2.8.0 (pull request #134), con Node.js 22.
+
+| Controllo | Comando | Risultato |
+|---|---|---:|
+| Test Node | `node --test tests/*.test.mjs` | 1025 / 1025 |
+| Edizione inglese: lettore del codice, traduzioni complete, segnaposto, glifi, struttura dei contenuti e dei capitoli, pagine disegnate | `node --test tests/lingua.test.mjs` | 15 / 15 |
+| Capitoli inglesi: ancore, figure, esercizi, rimandi e formule uguali all'originale | `node tools/capitoli_inglesi.mjs controlla` | 100 / 100 |
+| Edizione inglese in Chromium, su computer e telefono: sedici viste, avvisi, cambio di lingua, diario comune | `python3 tools/qa_inglese_browser.py` | 48 controlli |
+| Riferimenti e risorse | `node scripts/check.mjs` | 5092 / 5092 |
+| Distribuzione `dist/` servita via HTTP | `node scripts/http_smoke.mjs` | 377 controlli |
+| Flussi applicativi | `node tools/qa_application_curriculum.mjs` | 283 controlli |
+| Atlante in Chromium con WebGL 2 | `python3 tools/qa_atlas_browser.py --root dist` | 23 controlli |
+| Avvio e ingresso in Chromium | `python3 tools/qa_ingresso_browser.py` | 55 controlli |
+| Console in Chromium | `python3 tools/qa_console_browser.py` | 116 controlli |
+| Versione leggera in Chromium | `python3 tools/qa_leggera_browser.py` | 83 controlli |
+| Coerenza del sito in Chromium | `python3 tools/qa_coerenza_browser.py` | 44 controlli |
+| Versione leggera e sito 3D in WebKitGTK 2.52 | `xvfb-run -a python3 tools/qa_webkit.py` | 13 controlli |
+
+Il controllo delle viste cerca nelle scritte le parole che compaiono soltanto nei testi italiani dell'interfaccia: trova
+una frase dimenticata, e lascia alla lettura il giudizio sulla qualità dell'inglese. Le traduzioni sono state riviste dai
+controlli automatici; la rilettura di un madrelingua resta da fare.
+
 # Collaudo GAIA 2.8.0
 
 Eseguito il 22 dicembre 2026 sul ramo `feat/2.7.0-ripasso`, che porta insieme la 2.7.0 e la 2.8.0, con Node.js 22.
@@ -228,7 +252,7 @@ Eseguito il 19 dicembre 2026 sul ramo `feat/2.0.0-collaudo-moduli`, costruito so
 | Controllo | Comando | Risultato |
 |---|---|---:|
 | Test Node | `node --test tests/*.test.mjs` | 891 / 891 |
-| Moduli: tipi e famiglie, soglie dei centoventicinque pianeti con moduli, intestazioni e segnaposti, esercizi, luoghi, rimandi al libro, stile, caratteri di controllo, frasi ripetute fra pianeti, indice e documento | `node --test tests/moduli.test.mjs` | 14 / 14 |
+| Moduli: tipi e famiglie, soglie dei centoventicinque pianeti con moduli, intestazioni e segnaposti, esercizi, luoghi, rimandi al libro, stile, caratteri di controllo, frasi ripetute fra pianeti, indice e documento | `node --test tests/moduli.test.mjs` | 15 / 15 |
 | Collaudo della serie: misure di varietà, numeri del riassunto, sedici percorsi tematici, pagine della serie e della guida | `node --test tests/collaudo-moduli.test.mjs` | 4 / 4 |
 | Indici aggiornati | `node scripts/ricerca.mjs --check`, `node scripts/moduli.mjs --check` e `node scripts/varieta-moduli.mjs --check` | i file corrispondono al codice |
 | Riferimenti e risorse | `node scripts/check.mjs` | 4360 / 4360 |

@@ -40,7 +40,7 @@ L'alcano con sei atomi di carbonio ha formula $\mathrm{C_6H_{14}}$. La presenza 
 
 Il composto ha dodici idrogeni invece di quattordici, cioè una coppia in meno: un grado di insaturazione.
 
-Le possibilità sono quindi un anello oppure un legame multiplo, e il legame multiplo può essere carbonio-carbonio o carbonio-ossigeno.
+Le possibilità sono quindi un anello oppure un doppio legame, e il doppio legame può essere carbonio-carbonio o carbonio-ossigeno.
 
 ## Terzo passaggio: lo spettro infrarosso {#infrarosso}
 
@@ -51,7 +51,7 @@ Lo spettro mostra queste bande significative.
 | 2 960, 2 875 | forte | stiramento C-H di alcani |
 | 1 742 | molto forte | stiramento C=O |
 | 1 240, 1 045 | forte | stiramento C-O |
-| nessuna sopra 3 100 | assente | assenza di C-H insaturi |
+| nessuna sopra 3 000 | assente | assenza di C-H insaturi |
 | nessuna fra 3 600 e 3 200 | assente | assenza di O-H |
 
 La banda a 1 742 colloca il carbonile, e la sua posizione è quella tipica di un estere: un'aldeide starebbe a 1 725, un chetone a 1 715, un acido a 1 710.
@@ -64,7 +64,7 @@ Il grado di insaturazione è quindi speso nel carbonile, e la molecola è acicli
 
 Un estere di formula $\mathrm{C_6H_{12}O_2}$ si scrive come $\mathrm{R{-}COO{-}R'}$, dove i due gruppi insieme contengono cinque atomi di carbonio, perché il sesto è quello del carbonile.
 
-Le combinazioni possibili, considerando anche le ramificazioni, sono quattordici. La tabella riporta le più probabili.
+Le combinazioni possibili, considerando anche le ramificazioni, sono venti, compresi gli otto formiati. La tabella riporta le altre dodici.
 
 | Struttura | Nome |
 |---|---|
@@ -75,7 +75,7 @@ Le combinazioni possibili, considerando anche le ramificazioni, sono quattordici
 
 ## Quinto passaggio: la risonanza magnetica {#risonanza}
 
-Lo spettro protonico, a 300 megahertz in cloroformio deuterato, mostra quattro segnali.
+Lo spettro protonico, a 300 megahertz in cloroformio deuterato, mostra cinque segnali.
 
 | Spostamento (ppm) | Integrale | Molteplicità | Attribuzione |
 |---|---|---|---|
@@ -108,7 +108,7 @@ La prima è l'ordine. Ogni passaggio restringe le possibilità, e l'ordine è sc
 
 La seconda è la conferma indipendente. L'identificazione era completa dopo la risonanza magnetica, e i due controlli fisici sono serviti a verificarla con metodi che non condividono alcuna assunzione con i precedenti.
 
-Nadira annota che il punto di ebollizione da solo avrebbe identificato il composto in due ore, confrontando con una tabella, e che il procedimento completo serve quando il composto non è in tabella.
+Nadira annota che il punto di ebollizione da solo avrebbe suggerito il composto in due ore, confrontando con una tabella, e che il procedimento completo serve quando il composto non è in tabella.
 
 ## Che cosa fare quando l'identificazione fallisce {#fallisce}
 
@@ -132,9 +132,9 @@ Il laboratorio usa tre criteri, in ordine di costo crescente.
 
 **La cromatografia.** Un picco solo in gascromatografia, su due colonne di polarità diversa, è una buona prova di purezza. Due colonne servono perché due composti possono coeluire su una e separarsi sull'altra.
 
-**Il bilancio di massa nell'analisi elementare.** Le percentuali di carbonio, idrogeno e degli altri elementi presenti devono sommare a cento entro lo 0,3 per cento. Uno scarto maggiore indica un elemento non analizzato oppure una miscela.
+**Il bilancio di massa nell'analisi elementare.** Le percentuali di carbonio, idrogeno e degli altri elementi presenti, ciascuna misurata direttamente, devono sommare a cento entro lo 0,3 per cento. Uno scarto maggiore indica un elemento non analizzato.
 
-Nadira annota che il terzo criterio è quello che ha scoperto il terzo caso: le percentuali sommavano a 97,8, e il 2,2 per cento mancante era ossigeno in più rispetto alla formula ipotizzata, cioè il segno dell'ossidazione subita dal campione.
+Nadira annota che il terzo criterio è quello che ha scoperto il terzo caso: le percentuali misurate di carbonio e idrogeno, con l'ossigeno previsto dalla formula, sommavano a 97,8, e il 2,2 per cento mancante era ossigeno in più, cioè il segno dell'ossidazione subita dal campione.
 
 ## Domande {#esercizi}
 

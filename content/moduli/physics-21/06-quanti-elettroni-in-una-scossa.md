@@ -60,7 +60,7 @@ Nella miniera c'è un motivo in più per evitare le scintille: la polvere fine d
 
 ## Riassunto {#riassunto}
 
-Un nastro trasportatore di gomma si carica strofinando i rulli e trasporta di continuo la sua carica. La carica di una superficie nell'aria è limitata dalla rottura dell'aria, che sul pianeta avviene intorno a {{eb|1}} milioni di volt per metro; la densità massima è di qualche microcoulomb per metro quadrato. Una scossa coinvolge circa un microcoulomb, migliaia di miliardi di elettroni, ma una frazione di appena $10^{-16}$ degli elettroni di un corpo. Uno squilibrio dell'uno per cento fra due persone produrrebbe una forza paragonabile al peso di un pianeta: per questo la materia resta neutra. Il rimedio alle scosse è collegare a terra i conduttori e disperdere la carica con punte sottili.
+Un nastro trasportatore di gomma si carica strofinando i rulli e trasporta di continuo la sua carica. La carica di una superficie nell'aria è limitata dalla rottura dell'aria, che sul pianeta avviene intorno a {{eb|1}} milioni di volt per metro; la densità massima è di circa quattordici microcoulomb per metro quadrato. Una scossa coinvolge circa un microcoulomb, migliaia di miliardi di elettroni, ma una frazione di appena $10^{-16}$ degli elettroni di un corpo. Uno squilibrio dell'uno per cento fra due persone produrrebbe una forza paragonabile al peso di un pianeta: per questo la materia resta neutra. Il rimedio alle scosse è collegare a terra i conduttori e disperdere la carica con punte sottili.
 
 ## Domande di controllo {#controllo}
 

@@ -55,7 +55,7 @@ L'ordine segue il percorso del capitolo. Il primo gruppo riguarda la funzione e 
 
 **Massimo relativo.** Un valore $f(x_0)$ maggiore o uguale a tutti i valori assunti vicino a $x_0$. Conviene distinguere il punto di massimo $x_0$, il punto del grafico $(x_0;f(x_0))$ e il valore massimo $f(x_0)$.
 
-**Massimo assoluto.** Un valore maggiore o uguale a tutti i valori assunti sull'intero dominio. Su un intervallo il massimo assoluto sta nel vertice o in un estremo, e può mancare se il dominio è aperto.
+**Massimo assoluto.** Un valore maggiore o uguale a tutti i valori assunti sull'intero dominio. Per una parabola su un intervallo il massimo assoluto sta nel vertice o in un estremo, e può mancare se il dominio è aperto.
 
 ## Trasformazioni e corrispondenze {#trasformazioni}
 

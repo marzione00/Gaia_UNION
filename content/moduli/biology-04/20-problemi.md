@@ -7,7 +7,7 @@ livello: applica
 minuti: 60
 luogo: sito:relitto
 concetti: abbondanze cosmiche; spettroscopia rotazionale; righe spettrali; transizioni molecolari; chimica a bassa temperatura; reazioni ione-molecola; nube molecolare; grani di polvere; condriti carbonacee; censimento delle molecole interstellari
-fonti: C. H. Townes, A. L. Schawlow, Microwave Spectroscopy, McGraw-Hill, 1955, capitoli 1 e 4, capitoli 1 e 4; A. G. G. M. Tielens, The Physics and Chemistry of the Interstellar Medium, Cambridge University Press, 2005, capitoli 1 e 4, capitoli 1 e 4; M. Asplund e altri, The Chemical Composition of the Sun, Annual Review of Astronomy and Astrophysics 47 (2009) 481-522; B. A. McGuire, 2021 Census of Interstellar Molecules, Astrophysical Journal Supplement 259 (2022) 30; C. F. Chyba, C. Sagan, Endogenous Production, Exogenous Delivery and Impact-Shock Synthesis of Organic Molecules, Nature 355 (1992) 125-132; J. D. Kraus, Radio Astronomy, 2ª edizione, Cygnus-Quasar Books, 1986, capitoli 3 e 6; Libro della galassia, capitolo «Elementi e molecole della vita nello spazio», sezione «Esercizi»
+fonti: C. H. Townes, A. L. Schawlow, Microwave Spectroscopy, McGraw-Hill, 1955, capitoli 1 e 4; A. G. G. M. Tielens, The Physics and Chemistry of the Interstellar Medium, Cambridge University Press, 2005, capitoli 1 e 4; M. Asplund e altri, The Chemical Composition of the Sun, Annual Review of Astronomy and Astrophysics 47 (2009) 481-522; B. A. McGuire, 2021 Census of Interstellar Molecules, Astrophysical Journal Supplement 259 (2022) 30; C. F. Chyba, C. Sagan, Endogenous Production, Exogenous Delivery and Impact-Shock Synthesis of Organic Molecules, Nature 355 (1992) 125-132; J. D. Kraus, Radio Astronomy, 2ª edizione, Cygnus-Quasar Books, 1986, capitoli 3 e 6; Libro della galassia, capitolo «Elementi e molecole della vita nello spazio», sezione «Esercizi»
 c-gr: g/9.81
 c-co2p: 100*co2
 c-fluxp: 100*flux
@@ -61,7 +61,7 @@ $3{,}1\times10^{-6} \times 10^{4} = 3{,}1\times10^{-2}$ molecole per centimetro 
 ::: esercizio La barriera a dieci kelvin [avanzato]
 Calcola il fattore di Boltzmann per una barriera di 5 kJ/mol a 10 K e a 300 K.
 >>> soluzione
-A 10 K: $e^{-5\,000/(8{,}314 \times 10)} = e^{-60{,}1} = 7{,}9\times10^{-27}$. A 300 K: $e^{-2{,}00} = 0{,}135$. Il rapporto è di ventisei ordini di grandezza.
+A 10 K: $e^{-5\,000/(8{,}314 \times 10)} = e^{-60{,}1} = 7{,}9\times10^{-27}$. A 300 K: $e^{-2{,}00} = 0{,}135$. Il rapporto è di venticinque ordini di grandezza.
 :::
 
 ::: esercizio Il livello più popolato [avanzato]
@@ -115,5 +115,5 @@ Che la riga della specie abbondante è otticamente spessa, cioè assorbe la prop
 ::: esercizio L'identificazione [medio]
 Uno spettro mostra due righe compatibili con una specie nuova, con larghezze di 180 e 320 kHz. L'identificazione regge?
 >>> soluzione
-No. Righe della stessa molecola nella stessa regione devono avere la stessa larghezza, perché riflettono la dispersione di velocità del gas. Larghezze diverse di un fattore due indicano origini diverse.
+No. Righe della stessa molecola nella stessa regione devono avere la stessa larghezza, perché riflettono la dispersione di velocità del gas. Larghezze diverse di un fattore quasi due indicano origini diverse.
 :::

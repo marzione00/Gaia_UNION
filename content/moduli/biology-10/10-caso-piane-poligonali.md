@@ -20,7 +20,7 @@ Il motivo per cui il laboratorio vi lavora è contenuto in questo modulo.
 
 Il terreno strutturato si forma per cicli di contrazione e dilatazione termica.
 
-Con una temperatura media di {{Tc|1}} gradi e un'escursione giornaliera che su questo pianeta arriva a ventotto gradi, il suolo ghiacciato si contrae di notte e si fessura, e le fessure si riempiono di ghiaccio.
+La temperatura media globale vale {{Tc|1}} gradi, e alla latitudine delle piane scende a quattordici sotto zero, con un'escursione giornaliera di ventotto gradi: il suolo ghiacciato si contrae di notte e si fessura, e le fessure si riempiono di ghiaccio.
 
 | Grandezza | Valore misurato |
 |---|---|
@@ -45,7 +45,7 @@ Il ghiaccio che riempie le fratture contiene sali, e quando gela parzialmente i 
 | −22 °C | 0,3 % | 9,0 mol/L | 333 volte |
 | −30 °C | 0,08 % | eutettico raggiunto | 1 250 volte |
 
-La frazione liquida segue la curva di congelamento della salamoia, e l'ultima riga corrisponde al punto eutettico, dove tutto cristallizza.
+La concentrazione dei sali cresce meno di quella dei soluti organici, perché una parte dei sali precipita. La frazione liquida segue la curva di congelamento della salamoia, e l'ultima riga corrisponde al punto eutettico, dove tutto cristallizza.
 
 Il laboratorio lavora fra meno quindici e meno ventidue gradi, dove la concentrazione è alta e il liquido esiste ancora.
 
@@ -79,12 +79,12 @@ Il confronto fra le due colonne mostra che la copiatura si arresta quando gli st
 
 Lo stesso esperimento è stato condotto in laboratorio, con cicli imposti da un termostato.
 
-| Condizione | Lunghezza media dopo 150 cicli | Stampi integri |
+| Condizione | Lunghezza media dopo 150 giorni | Stampi integri |
 |---|---|---|
 | piana poligonale, campo | 25 | 17 % |
 | termostato, stessa salamoia | 27 | 21 % |
 | termostato, salamoia sintetica | 29 | 26 % |
-| termostato, ciclo lento, 12 h | 31 | 34 % |
+| termostato, ciclo lento, 48 h | 31 | 34 % |
 
 Le differenze sono modeste, e la terza riga mostra che la salamoia naturale è leggermente peggiore di quella sintetica, probabilmente per la presenza di ioni metallici che accelerano l'idrolisi.
 
@@ -98,7 +98,7 @@ Il registro delle copie annota il punto pratico: la piana offre cicli gratuiti e
 
 **Secondo punto.** Il limite dipende dalla degradazione degli stampi invece che dall'esaurimento dei monomeri, quindi migliorare la stabilità degli stampi conta più che aumentare i monomeri.
 
-**Terzo punto.** Un anno locale di cicli naturali equivale a centocinquanta cicli di laboratorio, quindi il pianeta accelera di un fattore due un esperimento che altrove richiederebbe mesi di termostato.
+**Terzo punto.** Un anno locale offre duecentosettantacinque cicli gratuiti, quasi il doppio dei centocinquanta di una prova di laboratorio, che occupa un termostato per cinque mesi.
 
 Il terzo punto è quello che giustifica il programma, e il registro annota che senza le piane poligonali la colonia non avrebbe alcun vantaggio comparativo su questo tema.
 
@@ -112,7 +112,7 @@ Il programma sulle piane poligonali richiede operazioni all'esterno, e il modulo
 | temperatura superficiale di giorno | fino a +11 °C | i campioni vanno interrati prima dell'alba |
 | temperatura notturna | fino a −38 °C | gli strumenti elettronici restano in superficie solo di giorno |
 | gravità | {{g|2}} m/s², pari a {{gr|3}} volte quella terrestre | i carichi trasportabili calano di un quinto |
-| sublimazione del ghiaccio esposto | 0,4 mm al giorno | ogni scavo va richiuso lo stesso giorno |
+| sublimazione del ghiaccio esposto | 4 mm al giorno | ogni scavo va richiuso lo stesso giorno |
 
 L'ultima riga è il vincolo che ha determinato la procedura: una frattura aperta e lasciata scoperta perde ghiaccio per sublimazione, quindi la vena di salamoia che il campione deve raggiungere si abbassa di alcuni millimetri al giorno.
 
@@ -127,9 +127,9 @@ La squadra richiude ogni scavo con il materiale estratto e lo segnala con un pic
 
 La somma supera il turno di quattro ore, quindi ogni posa profonda occupa due turni e viene interrotta a metà con lo scavo coperto da un telo.
 
-Il registro delle copie annota che la quinta stagione ha perso tre giorni per un telo strappato dal vento, che ha lasciato uno scavo aperto per una notte e ha costretto a riaprirlo di venti centimetri.
+Il registro delle copie annota che la quinta stagione ha perso tre giorni per un telo strappato dal vento, che ha lasciato uno scavo aperto alla polvere per una notte e ha costretto a scavarne di nuovo venti centimetri.
 
-La gravità elevata compare nella quarta riga della prima tabella e ha un effetto meno ovvio di quanto sembri: riduce il carico trasportabile e rende più stabili i cumuli di materiale estratto, quindi lo scavo franza meno che su un pianeta leggero.
+La gravità elevata compare nella quarta riga della tabella dei vincoli e ha un secondo effetto, meno ovvio del carico trasportabile: l'altezza che una parete di terreno gelato regge da sola diminuisce quando la gravità cresce, quindi lo scavo frana prima che su un pianeta leggero.
 
 ## Domande {#esercizi}
 
@@ -148,5 +148,5 @@ Perché gli stampi si degradano: dopo centocinquanta cicli ne resta integro il d
 ::: esercizio Cicli lenti contro cicli veloci [avanzato]
 I cicli lenti danno lunghezze maggiori. Spiegare il meccanismo e stimare il ciclo ottimale.
 >>> soluzione
-Perché la copiatura e la degradazione dipendono dal tempo in modo diverso. Per ciclo, la copiatura aggiunge un numero di nucleotidi che cresce con la durata della fase fredda, fino a saturare quando i monomeri vicini allo stampo si esauriscono; la degradazione dello stampo procede invece in modo quasi uniforme nel tempo, quindi dipende dalla durata totale dell'esperimento invece che dal numero di cicli.
+Perché la copiatura e la degradazione dipendono dal tempo in modo diverso. Per ciclo, la copiatura aggiunge un numero di nucleotidi che cresce con la durata della fase fredda, fino a saturare quando i monomeri vicini allo stampo si esauriscono; la degradazione dello stampo avviene invece soprattutto durante il disgelo, quindi dipende dal numero di cicli più che dalla durata totale. A parità di durata conviene allungare il ciclo fino al tempo di saturazione, che i dati collocano attorno ai due giorni.
 :::

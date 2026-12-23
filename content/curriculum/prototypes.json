@@ -34756,7 +34756,7 @@
       ],
       "intermediate": [
        "L’ossigeno con il metano è lontanissimo dall’equilibrio: all’equilibrio il metano sarebbe meno di una parte su 10¹⁵⁰. Krissansen-Totton, Bergsman e Catling hanno calcolato che il disequilibrio della Terra con il suo oceano, circa 2300 J/mol, è il maggiore del sistema solare, dovuto soprattutto ad azoto, ossigeno e acqua; Marte segue con circa 136 J/mol, prodotti dalla fotochimica.",
-       "Esempio svolto: dal flusso alla massa. Un’atmosfera come quella terrestre contiene circa 1,8 · 10²⁰ moli di gas, e una parte per milione corrisponde a 1,8 · 10¹⁴ moli. Per il metano, 16 g/mol, sono circa 2,9 miliardi di kg, cioè 2,9 milioni di tonnellate; un flusso di 0,21 parti per milione all’anno vale circa 600 milioni di tonnellate.",
+       "Esempio svolto: dal flusso alla massa. Un’atmosfera come quella terrestre contiene circa 1,8 · 10²⁰ moli di gas, e una parte per milione corrisponde a 1,8 · 10¹⁴ moli. Per il metano, 16 g/mol, sono circa 2900 miliardi di kg, cioè 2,9 miliardi di tonnellate; un flusso di 0,21 parti per milione all’anno vale circa 600 milioni di tonnellate.",
        "Esempio svolto: il teorema di Bayes. Se prima della misura si attribuisce alla vita una probabilità dell’1% e un indizio è dieci volte più probabile con la vita che senza, le quote passano da 1/99 a 10/99 e la probabilità diventa 10/109, circa il 9%. Un indizio forte su una probabilità iniziale bassa lascia ancora molto spazio al dubbio.",
        "Esempio svolto: l’ossigeno. L’aria contiene il 21% di ossigeno, 210 000 parti per milione. Se le rocce e i vulcani lo consumano con un tempo di vita dell’ordine di quattro milioni di anni, il flusso necessario è circa 210 000/4 · 10⁶ ≈ 0,05 parti per milione all’anno, circa 10¹³ moli all’anno: è la quantità che la fotosintesi deve accumulare, sepolta come carbonio organico, per tenere l’ossigeno costante.",
        "Prova tu: con una probabilità iniziale del 10% e un rapporto di verosimiglianza 10, quale probabilità si ottiene?"
@@ -35078,7 +35078,7 @@
        "Un seme che viaggia attaccato al pelo di un animale può germogliare lontano da dove è nato, se il viaggio non lo uccide e se trova un terreno adatto. La panspermia immagina qualcosa di simile su scala cosmica, con microrganismi al posto dei semi e rocce al posto degli animali, e viaggi lunghi milioni di anni."
       ],
       "intermediate": [
-       "Esempio svolto: la schermatura decide. In una sonda senza protezione la dose dei raggi cosmici è circa 0,67 Gy all’anno: in sedici milioni di anni, come il viaggio di ALH84001, si accumulerebbero circa 10⁷ Gy. Dentro una roccia di qualche metro la dose scende a circa 0,001 Gy all’anno, e in sedici milioni di anni si accumulano circa 16 000 Gy.",
+       "Esempio svolto: la schermatura decide. In una sonda con una schermatura leggera la dose dei raggi cosmici è circa 0,17 Gy all’anno: in sedici milioni di anni, come il viaggio di ALH84001, si accumulerebbero circa 2,7 · 10⁶ Gy. Dentro una roccia di qualche metro la dose scende a circa 0,001 Gy all’anno, e in sedici milioni di anni si accumulano circa 16 000 Gy.",
        "Esempio svolto: due organismi. Con 16 000 Gy, spore con D₁₀ = 1000 Gy si riducono di 10¹⁶ volte: nessuna sopravvive in una roccia normale. Cellule disseccate con D₁₀ = 10 000 Gy, come Deinococcus, si riducono di 10^1,6 ≈ 40 volte, e ne sopravvive circa il 2,5%. Il modello trascura però la lenta degradazione chimica del DNA, che su questi tempi conta molto.",
        "Prova tu: con 0,001 Gy all’anno e D₁₀ = 1000 Gy, dopo quanto tempo sopravvive una cellula su un milione?"
       ],
@@ -35094,7 +35094,7 @@
      "text": {
       "base": [
        "Il viaggio ha tre tappe. L’espulsione richiede velocità oltre i 5 km/s da Marte e gli 11,2 dalla Terra; i meteoriti marziani hanno subito pressioni d’urto fra 5 e 55 gigapascal, e in laboratorio spore e licheni sopravvivono in parte fino a circa 40. L’interno di ALH84001 non superò mai i 40 °C. L’ingresso in atmosfera scalda solo pochi millimetri di roccia.",
-       "La traversata dura di solito milioni di anni: i meteoriti marziani noti hanno viaggiato da circa 700 000 anni a una ventina di milioni, ALH84001 circa sedici milioni. Con dose annua d e dose decimale D10, la frazione sopravvissuta è S = 10^(−d·t/D10). Durante il viaggio verso Marte lo strumento RAD misurò circa 0,67 Gy all’anno; dentro una roccia di qualche metro la dose scende a circa un milligray.",
+       "La traversata dura di solito milioni di anni: i meteoriti marziani noti hanno viaggiato da circa 700 000 anni a una ventina di milioni, ALH84001 circa sedici milioni. Con dose annua d e dose decimale D10, la frazione sopravvissuta è S = 10^(−d·t/D10). Durante il viaggio verso Marte lo strumento RAD misurò circa 0,17 Gy all’anno; dentro una roccia di qualche metro la dose scende a circa un milligray.",
        "Esempio: la superficie di una roccia che entra nell’atmosfera fonde e brucia, e il calore ha troppo poco tempo per penetrare, perché il viaggio attraverso l’aria dura pochi secondi. Come una patata messa per un attimo in una padella rovente, fuori è bruciata e dentro resta fredda, e l’interno conserva ciò che conteneva.",
        "Che alcuni meteoriti vengano da Marte fu provato nel 1983, quando Donald Bogard e Pratt Johnson misurarono i gas intrappolati nelle bolle di vetro del meteorite EETA79001, trovato in Antartide, e li trovarono uguali all’atmosfera marziana analizzata pochi anni prima dai lander Viking, nelle proporzioni dei gas e dei loro isotopi."
       ],
@@ -35160,17 +35160,17 @@
      "text": {
       "base": [
        "Ripasso: panspermia e litopanspermia; meteoriti marziani e lunari; espulsione, traversata e ingresso; LDEF, EXPOSE, Tanpopo, STONE; legge S = 10^(−d·t/D10); dose in viaggio e dentro le rocce; categorie del COSPAR; carico biologico e sterilizzazione; mondi oceanici; campioni di ritorno; missioni con equipaggio.",
-       "Mini esercizio: spore con dose decimale di 2000 Gy, esposte a 0,67 Gy all’anno, si riducono di dieci volte ogni 2000/0,67, cioè circa 3000 anni.",
+       "Mini esercizio: spore con dose decimale di 2000 Gy, esposte a 0,17 Gy all’anno, si riducono di dieci volte ogni 2000/0,17, cioè circa 12 000 anni.",
        "Nelle domande ricorda che la frazione sopravvissuta dipende soltanto dalla dose accumulata d·t, e che il tempo per una riduzione decimale è D10/d."
       ],
       "intermediate": [
        "Ripasso: panspermia e litopanspermia; meteoriti marziani e lunari; espulsione, traversata e ingresso; LDEF, EXPOSE, Tanpopo, STONE; legge S = 10^(−d·t/D10); dose in viaggio e dentro le rocce; categorie del COSPAR; carico biologico e sterilizzazione; mondi oceanici; campioni di ritorno; missioni con equipaggio.",
-       "Mini esercizio: spore con dose decimale di 2000 Gy, esposte a 0,67 Gy all’anno, si riducono di dieci volte ogni 2000/0,67, cioè circa 3000 anni.",
+       "Mini esercizio: spore con dose decimale di 2000 Gy, esposte a 0,17 Gy all’anno, si riducono di dieci volte ogni 2000/0,17, cioè circa 12 000 anni.",
        "Nelle domande ricorda che la frazione sopravvissuta dipende soltanto dalla dose accumulata d·t, e che il tempo per una riduzione decimale è D10/d."
       ],
       "advanced": [
        "Ripasso: panspermia e litopanspermia; meteoriti marziani e lunari; espulsione, traversata e ingresso; LDEF, EXPOSE, Tanpopo, STONE; legge S = 10^(−d·t/D10); dose in viaggio e dentro le rocce; categorie del COSPAR; carico biologico e sterilizzazione; mondi oceanici; campioni di ritorno; missioni con equipaggio.",
-       "Mini esercizio: spore con dose decimale di 2000 Gy, esposte a 0,67 Gy all’anno, si riducono di dieci volte ogni 2000/0,67, cioè circa 3000 anni.",
+       "Mini esercizio: spore con dose decimale di 2000 Gy, esposte a 0,17 Gy all’anno, si riducono di dieci volte ogni 2000/0,17, cioè circa 12 000 anni.",
        "Nelle domande ricorda che la frazione sopravvissuta dipende soltanto dalla dose accumulata d·t, e che il tempo per una riduzione decimale è D10/d."
       ]
      }

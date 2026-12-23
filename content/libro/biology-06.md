@@ -254,7 +254,7 @@ Una biochimica interamente speculare funzionerebbe allo stesso modo. Necessaria 
 ::: esercizio Chirale o no [base]
 Quali di queste molecole sono chirali: glicina, $\mathrm{H_2N{-}CH_2{-}COOH}$; alanina, $\mathrm{H_2N{-}CH(CH_3){-}COOH}$; etanolo, $\mathrm{CH_3{-}CH_2{-}OH}$; 2-butanolo, $\mathrm{CH_3{-}CH(OH){-}CH_2{-}CH_3}$?
 >>> soluzione
-Sono chirali l'alanina e il 2-butanolo, che hanno un carbonio legato a quattro gruppi diversi. La glicina e l'etanolo sono privi di centri stereogenici, perché in entrambe ogni carbonio porta almeno due atomi di idrogeno.
+Sono chirali l'alanina e il 2-butanolo, che hanno un carbonio legato a quattro gruppi diversi. La glicina e l'etanolo sono privi di centri stereogenici, perché nessuno dei loro atomi di carbonio porta quattro gruppi diversi.
 :::
 
 ::: esercizio Un eccesso dalla composizione [base]

@@ -82,7 +82,7 @@ $$t = \frac{\ln\dfrac{p_1}{1-p_1} - \ln\dfrac{p_0}{1-p_0}}{\ln(1+s)}$$
 
 La prima riga mostra la dipendenza dal coefficiente: un vantaggio dell'uno per cento richiede novecento generazioni per sostituire un allele, un vantaggio del cinquanta per cento ne richiede ventitré.
 
-Il registro delle generazioni riporta il calcolo applicato ai piselli delle serre, con generazioni di novanta giorni locali.
+Il registro delle generazioni riporta il calcolo applicato ai piselli delle serre, con generazioni di novantasette giorni locali.
 
 | Coefficiente di selezione | Generazioni | Anni locali |
 |---|---|---|
@@ -176,7 +176,7 @@ dove $S$ è il differenziale di selezione, cioè la differenza fra la media dei 
 | numero di semi | +9 | 0,21 | +1,9 | +1,4 |
 | giorni alla fioritura | −6 | 0,55 | −3,3 | −3,5 |
 
-Le colonne quattro e cinque concordano entro il venti per cento, e la terza riga ha lo scarto maggiore perché il numero di semi ha l'ereditabilità più bassa e dipende molto dalle condizioni di coltura.
+Le colonne quattro e cinque concordano entro il trenta per cento, e la terza riga ha lo scarto maggiore perché il numero di semi ha l'ereditabilità più bassa e dipende molto dalle condizioni di coltura.
 
 | Ereditabilità | Significato |
 |---|---|

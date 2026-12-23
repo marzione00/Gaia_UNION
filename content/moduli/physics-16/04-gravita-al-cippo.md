@@ -99,7 +99,7 @@ Non tutti gli errori si riducono ripetendo la misura. Gli errori casuali, come q
 - **Lunghezza misurata male.** Misurare fino al bordo del sasso invece che fino al suo centro sottostima $L$ di qualche centimetro e quindi anche $g$.
 - **Filo elastico.** Un filo che si allunga sotto il peso del sasso fa sì che la lunghezza durante l'oscillazione sia maggiore di quella misurata a riposo senza il sasso. Conviene misurare $L$ con il sasso appeso.
 - **Moto non piano.** Se il sasso descrive un'ellisse invece di un arco, il pendolo diventa conico e il periodo cambia. Si riconosce guardando il filo dall'alto.
-- **Conteggio sbagliato.** Contare «uno» al primo passaggio, invece di «zero», fa misurare ventuno oscillazioni credendo che siano venti, un errore del cinque per cento.
+- **Conteggio sbagliato.** Contare «uno» al primo passaggio, invece di «zero», fa misurare diciannove oscillazioni credendo che siano venti, un errore del cinque per cento.
 
 ## Una variante: cambiare la lunghezza {#variante}
 

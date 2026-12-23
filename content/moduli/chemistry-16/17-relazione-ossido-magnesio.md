@@ -39,7 +39,7 @@ Calorimetro a tazza con costante 20 joule per kelvin, termometro al decimo di gr
 
 ## Procedura {#procedura}
 
-In cento millilitri d'acido cloridrico 1,00 molare, misurati con una pipetta e lasciati stabilizzare nella tazza, si versano 0,300 grammi di magnesio, e si segue la temperatura ogni quindici secondi fino a tre minuti dopo il massimo. Si ripete l'operazione con cento millilitri d'acido fresco e 0,800 grammi d'ossido di magnesio. In entrambi i casi l'acido è in eccesso, perché contiene 0,100 moli contro le 0,0123 e 0,0199 moli richieste dalla stechiometria.
+In cento millilitri d'acido cloridrico 1,00 molare, misurati con una pipetta e lasciati stabilizzare nella tazza, si versano 0,300 grammi di magnesio, e si segue la temperatura ogni quindici secondi fino a tre minuti dopo il massimo. Si ripete l'operazione con cento millilitri d'acido fresco e 0,800 grammi d'ossido di magnesio. In entrambi i casi l'acido è in eccesso, perché contiene 0,100 moli contro le 0,0247 e 0,0397 moli richieste dalla stechiometria.
 
 La temperatura finale si ottiene estrapolando indietro il tratto di raffreddamento, come prescrive il modulo sui calorimetri.
 
@@ -58,7 +58,7 @@ Applicando la combinazione prevista:
 
 $$\Delta H^\circ_{\mathrm{f}}(\mathrm{MgO}) = -448 - (-144) + (-285{,}8) = -590\ \text{kJ mol}^{-1} .$$
 
-Il valore accettato è $-601{,}6$ kilojoule per mole: la misura della classe si discosta dell'1,8 per cento, un risultato buono per un calorimetro a tazza.
+Il valore accettato è $-601{,}6$ kilojoule per mole: la misura della classe si discosta dell'1,9 per cento, un risultato buono per un calorimetro a tazza.
 
 Gli studenti verificano il segno di ciascun termine prima di sommare, perché è l'errore più frequente di questo esperimento: la seconda reazione entra con il segno cambiato, essendo percorsa al contrario, e scambiare i due segni produrrebbe un valore di $-878$, sbagliato di quasi il cinquanta per cento.
 
@@ -74,7 +74,7 @@ La quarta è lo scioglimento lento dell'ossido, che richiede quasi due minuti co
 
 ## Conclusioni {#conclusioni}
 
-Due misure da pochi grammi, condotte a temperatura ambiente in un bicchiere di polistirolo, più un valore di tabella, danno il calore di una reazione che avviene a duemila gradi con una fiamma che non si può guardare. La relazione si chiude con la frase che Tiago ha fatto scrivere a tutti: la legge di Hess non è una scorciatoia di calcolo, è il modo in cui si misura ciò che non si può misurare.
+Due misure su meno di un grammo di sostanza ciascuna, condotte a temperatura ambiente in un bicchiere di polistirolo, più un valore di tabella, danno il calore di una reazione che avviene a duemila gradi con una fiamma che non si può guardare. La relazione si chiude con la frase che Tiago ha fatto scrivere a tutti: la legge di Hess è il modo in cui si misura ciò che sfugge a ogni misura diretta.
 
 Gli studenti aggiungono un'osservazione pratica. Il terzo dato, l'entalpia di formazione dell'acqua, è stato preso dalle tabelle; e quelle tabelle sono a loro volta il risultato di misure fatte con lo stesso metodo, combinando reazioni accessibili. L'intero edificio delle entalpie di formazione poggia su un numero ristretto di misure dirette, collegate fra loro dalla legge di Hess.
 

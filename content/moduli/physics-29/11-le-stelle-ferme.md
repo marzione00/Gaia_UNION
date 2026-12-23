@@ -51,9 +51,9 @@ Il masso di Terza è un blocco di roccia grande come una casa, posato da un anti
 
 **Ludovica.** Funziona meglio nell'infrarosso. Il parametro di Fried cresce con la lunghezza d'onda, poco più che in proporzione, e nell'infrarosso il fronte resta piano su scale più grandi: servono meno correzioni, e più lente. Il telescopio europeo in costruzione in Cile, con uno specchio di trentanove metri, ha un'ottica adattiva dentro il telescopio stesso: uno dei suoi specchi, largo due metri e quaranta, è deformabile.
 
-**Ettore.** Hai detto che i modi sono tre.
+**Ettore.** Allora i modi sono due: salire sopra l'aria o raddrizzare la luce.
 
-**Ludovica.** Il terzo è la pazienza. Si registrano migliaia di pose brevissime, di pochi centesimi di secondo, in cui la turbolenza è congelata, e si tengono soltanto quelle in cui l'aria è stata per un istante quasi ferma sopra il telescopio. Gli astronomi la chiamano fortuna, e funziona bene con i telescopi piccoli.
+**Ludovica.** Ce n'è un terzo, la pazienza. Si registrano migliaia di pose brevissime, di pochi centesimi di secondo, in cui la turbolenza è congelata, e si tengono soltanto quelle in cui l'aria è stata per un istante quasi ferma sopra il telescopio. Gli astronomi la chiamano fortuna, e funziona bene con i telescopi piccoli.
 
 **Ettore.** Qui di tutto questo non c'è bisogno.
 

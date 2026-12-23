@@ -29,7 +29,7 @@ Zainab Osei la esegue su ogni lotto prodotto dall'impianto. La tabella riporta i
 | 600 000 | 3 | 6 | 5 |
 | 1 200 000 | 0 | 3 | 1 |
 
-I tre lotti provengono dalla stessa linea, con condizioni leggermente diverse, e il confronto serve a mostrare che cosa le medie nascondono.
+I tre lotti hanno la stessa destinazione e vengono da linee diverse, e il confronto serve a mostrare che cosa le medie nascondono.
 
 ## Prima osservazione: le medie {#medie}
 
@@ -79,7 +79,7 @@ Il lotto 2 è quindi insieme fragile e difficile da lavorare, che è esattamente
 
 Zainab ha ricostruito la causa confrontando i parametri di processo dei tre lotti.
 
-Il lotto 2 era stato prodotto con una temperatura di reattore più alta di dodici gradi, per un guasto al controllo.
+Il lotto 2 era stato prodotto nell'autoclave con una temperatura di reattore più alta di dodici gradi, per un guasto al controllo.
 
 La temperatura più alta ha due effetti opposti sulla distribuzione. Accelera la decomposizione dell'iniziatore, quindi avvia più catene e le accorcia; e accelera le reazioni di trasferimento di catena al polimero, che producono ramificazioni e catene molto lunghe.
 
@@ -101,11 +101,11 @@ Ingmar usa il primo punto in classe per discutere che cosa significhi tarare uno
 
 Il confronto fra le tre curve chiude il discorso con un'osservazione sul reattore invece che sul prodotto.
 
-Il lotto con indice 6,42 proveniva dall'autoclave con il sistema di agitazione parzialmente guasto, scoperto due settimane dopo. Un'agitazione insufficiente crea zone a concentrazione e temperatura diverse, e ciascuna zona produce catene di lunghezza propria: la distribuzione complessiva è la somma di distribuzioni diverse, quindi è larga.
+Il lotto con indice 6,42 veniva dall'autoclave, dove il guasto al controllo aveva lasciato zone a temperatura diversa. Ciascuna zona produce catene di lunghezza propria: la distribuzione complessiva è la somma di distribuzioni diverse, quindi è larga.
 
-Il lotto con indice 2,37 veniva dalla linea metallocenica, con un solo tipo di sito attivo.
+I lotti con indice 2,45 e 2,37 venivano dalla linea metallocenica, con un solo tipo di sito attivo.
 
-Il lotto intermedio, con indice 2,45, era stato prodotto con il sistema Ziegler nel reattore tubolare, in condizioni nominali.
+Fra i due cambia soltanto la temperatura di reazione, che sposta la media e lascia stretta la distribuzione.
 
 La lezione pratica che il reparto ne ha tratto è che l'indice di polidispersione funziona da spia del reattore prima ancora che da specifica del prodotto. Un indice che si allontana dal valore abituale per quella linea segnala che qualcosa nel reattore è cambiato, e il registro delle catene riporta che negli undici anni dell'impianto quella spia ha anticipato quattro guasti.
 

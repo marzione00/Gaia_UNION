@@ -64,7 +64,7 @@ Quattro luoghi hanno ospitato il percorso.
 
 Le serre hanno mostrato quanto sia difficile trovare una particella cosmica in mezzo alla polvere locale.
 
-L'edificio abbandonato ha mostrato come una ventilazione mal posizionata abbia falsato dodici analisi.
+L'edificio abbandonato ha mostrato come una ventilazione mal posizionata abbia falsato cinque analisi su dodici.
 
 Il masso ha mostrato un meteorite di settecento chili che funziona da stazione di campionamento permanente.
 

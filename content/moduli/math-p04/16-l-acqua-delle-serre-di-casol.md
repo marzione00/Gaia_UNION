@@ -43,7 +43,7 @@ La classe prepara per l'assemblea tre grafici: la quantità d'acqua nella riserv
 
 All'assemblea i coltivatori delle diverse serre discutono la ripartizione. Le Domus vitreae Casol, con quattro coltivatori, producono meno cibo delle serre più grandi, ma coltivano le varietà che resistono meglio alla siccità. Un coltivatore propone di ripartire l'acqua in proporzione al cibo prodotto; un altro di proteggere le colture che si perderebbero per sempre con un'interruzione dell'irrigazione. Ninfa osserva che la scelta fra queste proposte spetta all'assemblea, mentre la matematica dice con precisione quanto tempo ciascuna lascia prima della soglia: con un consumo di 24 m³ al giorno la riserva perde 4 m³ al giorno e arriva alla soglia in 225 giorni, con 20 m³ al giorno resta stabile.
 
-Il consiglio decide di portare il consumo a 22 m³ al giorno, con una riduzione distribuita fra tutti i settori della colonia, e di installare un nuovo processore che aggiungerà 3 m³ al giorno entro un anno. Tarcisio calcola che con questi numeri la riserva tornerà a crescere, di circa 1 m³ al giorno, quando il processore sarà in funzione.
+Il consiglio decide di portare il consumo a 22 m³ al giorno, con una riduzione distribuita fra tutti i settori della colonia, e di installare un nuovo processore che aggiungerà 3 m³ al giorno entro un anno terrestre. Tarcisio calcola che con questi numeri la riserva tornerà a crescere, di circa 1 m³ al giorno, quando il processore sarà in funzione.
 
 ## Che cosa resta {#bilancio}
 

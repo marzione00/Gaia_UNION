@@ -7,7 +7,7 @@ livello: base
 minuti: 30
 luogo: sito:spedizione
 concetti: modello nucleare; protoni, neutroni ed elettroni; dimensioni dell'atomo e del nucleo; numero atomico e numero di massa; isotopi
-fonti: H. Geiger, E. Marsden, On a diffuse reflection of the α-particles, Proceedings of the Royal Society A 82 (1909) 495-500; E. Rutherford, The scattering of α and β particles by matter and the structure of the atom, Philosophical Magazine 21 (1911) 669-688; J. Chadwick, Possible existence of a neutron, Nature 129 (1932) 312; The Nobel Prize in Physics 1935, James Chadwick, NobelPrize.org; Libro della galassia, capitolo «Atomi, isotopi e massa media», paragrafo «Nucleo»
+fonti: H. Geiger, E. Marsden, On a diffuse reflection of the α-particles, Proceedings of the Royal Society A 82 (1909) 495-500; E. Rutherford, The scattering of α and β particles by matter and the structure of the atom, Philosophical Magazine 21 (1911) 669-688; J. Chadwick, Possible existence of a neutron, Nature 129 (1932) 312; The Nobel Prize in Physics 1935, James Chadwick, NobelPrize.org; Libro della galassia, capitolo «Atomi, isotopi e massa media», paragrafo «L'atomo nucleare»
 ---
 ## Una storia da raccontare al campo {#campo}
 
@@ -35,7 +35,7 @@ L'esperimento di Geiger e Marsden. Un fascio di particelle alfa colpisce una lam
 
 Rutherford impiegò quasi due anni a trovare una spiegazione quantitativa, e la pubblicò nel 1911. Se tutta la carica positiva dell'atomo e quasi tutta la sua massa fossero concentrate in un nucleo minuscolo al centro, una particella alfa che passasse molto vicina al nucleo subirebbe una repulsione elettrica enorme e potrebbe essere respinta all'indietro. Le particelle che passano lontane, la grande maggioranza, attraversano l'atomo quasi indisturbate, perché la carica positiva è tutta in un punto e gli elettroni sono troppo leggeri per deviarle.
 
-Il modello faceva previsioni precise su come il numero di particelle deviate dovesse dipendere dall'angolo, dallo spessore della lamina e dalla carica del nucleo. Geiger e Marsden le verificarono nel 1913 con un esperimento più accurato, e trovarono un accordo eccellente. Dalle misure risultava che il nucleo dell'oro aveva un raggio di poche decine di femtometri al massimo, decine di migliaia di volte più piccolo dell'atomo, e una carica positiva pari a circa la metà del peso atomico, espressa in unità di carica elementare. Lo stesso anno Henry Moseley, misurando gli spettri dei raggi X degli elementi, mostrò che la carica del nucleo cresce di un'unità da un elemento al successivo della tavola periodica: il numero atomico era la carica del nucleo.
+Il modello faceva previsioni precise su come il numero di particelle deviate dovesse dipendere dall'angolo, dallo spessore della lamina e dalla carica del nucleo. Geiger e Marsden le verificarono nel 1913 con un esperimento più accurato, e trovarono un accordo eccellente. Dalle misure risultava che il nucleo dell'oro aveva un raggio di poche decine di femtometri al massimo, migliaia di volte più piccolo dell'atomo, e una carica positiva pari a circa la metà del peso atomico, espressa in unità di carica elementare. Lo stesso anno Henry Moseley, misurando gli spettri dei raggi X degli elementi, mostrò che la carica del nucleo cresce di un'unità da un elemento al successivo della tavola periodica: il numero atomico era la carica del nucleo.
 
 ## Il problema della massa {#massa}
 

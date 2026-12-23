@@ -7,7 +7,7 @@ livello: applica
 minuti: 30
 luogo: sito:serre-abbandonate, sito:abbandonato
 concetti: radioattività e decadimenti; tempo di dimezzamento; abbondanza isotopica; isotopi; massa atomica media
-fonti: International Atomic Energy Agency, Naturally Occurring Radioactive Material (NORM V), Proceedings Series, IAEA, Vienna, 2008, per l'attività del potassio nei fertilizzanti; J. Meija e altri, Isotopic compositions of the elements 2013 (IUPAC Technical Report), Pure and Applied Chemistry 88 (2016) 293-306; Libro della galassia, capitolo «Atomi, isotopi e massa media», paragrafo «Radioattività»
+fonti: International Atomic Energy Agency, Naturally Occurring Radioactive Material (NORM V), Proceedings Series, IAEA, Vienna, 2008, per l'attività del potassio nei fertilizzanti; J. Meija e altri, Isotopic compositions of the elements 2013 (IUPAC Technical Report), Pure and Applied Chemistry 88 (2016) 293-306; Libro della galassia, capitolo «Atomi, isotopi e massa media», paragrafo «La radioattività»
 c-wk: 39.098/74.55
 c-nk: 1000*wk/39.098
 c-n40: nk*1.17e-4*6.02214076e23
@@ -39,11 +39,11 @@ cioè circa sedicimila decadimenti al secondo per ogni chilogrammo di fertilizza
 
 Il rivelatore del varco è un grande cristallo scintillatore accoppiato a un fotomoltiplicatore: ogni fotone gamma che deposita energia nel cristallo produce un lampo di luce, che il fotomoltiplicatore trasforma in un impulso elettrico. Lo strumento conta gli impulsi in intervalli di dieci secondi e confronta il conteggio con il fondo, cioè con il numero di impulsi che arrivano quando nel varco non c'è nulla. Il fondo del deposito era di circa cinquanta impulsi al secondo, dovuti al potassio, al torio e all'uranio del regolito e dei muri e ai raggi cosmici.
 
-I decadimenti sono eventi casuali, e anche il conteggio del fondo fluttua. Per un conteggio di $N$ eventi la fluttuazione tipica è circa $\sqrt N$: in dieci secondi il fondo dà circa cinquecento impulsi, con fluttuazioni di una ventina. Un conteggio doppio del fondo, mille impulsi, supera il valore medio di venticinque volte la fluttuazione tipica, ed esclude il caso. L'allarme, quindi, segnalava un aumento reale; restava da capire da dove venisse.
+I decadimenti sono eventi casuali, e anche il conteggio del fondo fluttua. Per un conteggio di $N$ eventi la fluttuazione tipica è circa $\sqrt N$: in dieci secondi il fondo dà circa cinquecento impulsi, con fluttuazioni di una ventina. Un conteggio doppio del fondo, mille impulsi, supera il valore medio di oltre venti volte la fluttuazione tipica, ed esclude il caso. L'allarme, quindi, segnalava un aumento reale; restava da capire da dove venisse.
 
 ## Un confronto per capire {#confronto}
 
-Il numero, da solo, impressionò il magazziniere. Lucía lo mise in prospettiva. Anche il corpo umano contiene potassio, circa due grammi per ogni chilogrammo di massa: in una persona di settanta chilogrammi l'attività del potassio 40 è di circa {{body|0}} becquerel, quattro volte un chilogrammo di fertilizzante. I coloni che lavorano nel deposito portano con sé, da sempre, una sorgente radioattiva della stessa natura. Il carico è più attivo perché è molto più grande e molto più ricco di potassio.
+Il numero, da solo, impressionò il magazziniere. Lucía lo mise in prospettiva. Anche il corpo umano contiene potassio, circa due grammi per ogni chilogrammo di massa: in una persona di settanta chilogrammi l'attività del potassio 40 è di circa {{body|0}} becquerel, circa un quarto di quella di un chilogrammo di fertilizzante. I coloni che lavorano nel deposito portano con sé, da sempre, una sorgente radioattiva della stessa natura. Il carico è più attivo perché è molto più grande e molto più ricco di potassio.
 
 Per la dose ricevuta da chi lavora accanto ai sacchi contano anche l'energia delle radiazioni e la distanza. Il potassio 40 emette elettroni beta, che vengono fermati quasi tutti dai sacchi stessi, e in circa un decadimento su nove un fotone gamma di 1,46 megaelettronvolt, che è la radiazione vista dal rivelatore. Lucía stimò che un magazziniere che passasse un'ora al giorno accanto al carico avrebbe ricevuto in un anno una dose aggiuntiva molto inferiore a quella che i coloni ricevono comunque dai raggi cosmici, che su un pianeta senz'aria raggiungono la superficie e sono schermati soltanto dalle pareti delle cupole e dal regolito che le copre.
 

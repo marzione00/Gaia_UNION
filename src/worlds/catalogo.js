@@ -12,6 +12,7 @@ import { buildingMesh, VILLAGE_TYPES } from './buildings.js';
 import { colonistMesh, colonistSpec, nativeMesh, nativeLegs, COLONIST_FIGURES, GEAR } from './people.js';
 import { colonyParams, colonySpec, villageParams, villageSpec, HUB, ROLE_COLORS } from './settlements.js';
 import { METRE } from './explorer.js';
+import { parola } from '../lingua.js';
 import { systemForPlanet, AREAS, UNIT_COUNT } from '../scene/layout.js';
 
 /** Groups of the living worlds in the catalogue, after those of the stations and ships. */
@@ -100,7 +101,7 @@ function card(e, title) {
     const g = planetGenomes()[e.planet], where = `Pianeta di «${title(e.planet)}», sistema ${AREAS[e.system].name}`, lines = [];
     if (e.kind === 'specie') {
         const sp = speciesOf(e), size = meshSize(worldMesh(e, 1), sp.size);
-        lines.push(`${e.typeName} · ${sp.habitatName}`, where, `Altezza circa ${metres(size.height * METRE)} m` + (sp.role ? `, ${sp.role}` : ''));
+        lines.push(`${e.typeName} · ${sp.habitatName}`, where, `Altezza circa ${metres(size.height * METRE)} m` + (sp.role ? `, ${parola(sp.role)}` : ''));
         return { title: e.name, kind: sp.kind === 'plant' ? 'Pianta' : sp.kind === 'fungus' ? 'Fungo' : 'Animale', style: sp.label, lines, about: sp.traits.slice(0, 2).join(' ') };
     }
     if (e.kind === 'colonia' || e.kind === 'villaggio') {

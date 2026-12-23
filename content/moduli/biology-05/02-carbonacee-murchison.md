@@ -22,7 +22,7 @@ Tre circostanze resero quella caduta la più studiata della storia.
 
 **Il recupero rapido.** I primi frammenti furono raccolti entro giorni, prima che la pioggia e il suolo li contaminassero.
 
-**La classe.** Murchison è una condrite carbonacea del gruppo che contiene la più alta abbondanza di materia organica.
+**La classe.** Murchison è una condrite carbonacea del gruppo che contiene la più alta abbondanza di materia organica solubile.
 
 ## Che cosa contiene {#contiene}
 
@@ -104,7 +104,7 @@ La terza parte serve perché le tecniche migliorano, e un campione consumato è 
 
 ## L'archivio della colonia e Murchison {#confronto}
 
-Le 118 condriti carbonacee dell'archivio sono state analizzate per dodici campioni, e il confronto con Murchison è stretto.
+Delle 118 condriti carbonacee dell'archivio ne sono state analizzate dodici, e il confronto con Murchison è stretto.
 
 | Grandezza | Murchison | Media dei dodici campioni |
 |---|---|---|
@@ -114,7 +114,7 @@ Le 118 condriti carbonacee dell'archivio sono state analizzate per dodici campio
 | rapporto proteici su non proteici | 1 a 10 | 1 a 2 |
 | arricchimento in deuterio | ×2-3 | ×1,8-2,6 |
 
-La riga del rapporto fra amminoacidi proteici e non proteici è l'unica che differisce in modo significativo, e la relazione del modulo diciassette propone due spiegazioni: un numero di campioni ancora piccolo, oppure una contaminazione residua.
+La riga del rapporto fra amminoacidi proteici e non proteici è l'unica che differisce in modo significativo, e le spiegazioni più ovvie sono due: un numero di campioni ancora piccolo, oppure una contaminazione residua.
 
 Il modulo sull'errore racconta come la seconda ipotesi sia stata verificata.
 
@@ -146,7 +146,7 @@ La frazione solubile, meno arricchita, si è formata in parte nel corpo parental
 
 Il meccanismo è noto e riproducibile in laboratorio.
 
-La sintesi di Strecker parte da un'aldeide, dall'ammoniaca e dall'acido cianidrico, tutti presenti nei ghiacci, e produce un amminoacido in due passaggi.
+La sintesi di Strecker parte da un'aldeide, dall'ammoniaca e dall'acido cianidrico, tutti presenti nei ghiacci, e produce un amminoacido in pochi passaggi.
 
 Il primo passaggio unisce aldeide e ammoniaca formando un'immina. Il secondo aggiunge acido cianidrico dando un amminonitrile, che l'acqua idrolizza ad amminoacido.
 
@@ -158,7 +158,7 @@ Il meccanismo spiega quindi insieme l'abbondanza e la varietà, e spiega perché
 
 ## I gruppi delle carbonacee {#gruppi}
 
-Le condriti carbonacee si dividono in otto gruppi, distinti per composizione, grado di alterazione e abbondanza delle condrule.
+Le condriti carbonacee si dividono in otto gruppi, distinti per composizione, grado di alterazione e abbondanza delle condrule; la tabella riporta i sei più noti.
 
 | Gruppo | Condrule | Acqua | Carbonio | Alterazione |
 |---|---|---|---|---|
@@ -201,7 +201,7 @@ La ricerca astrobiologica si concentra quindi sui gradi 2, e l'archivio ne conti
 ::: esercizio Le tre circostanze [base]
 Perché Murchison è diventata la meteorite più studiata?
 >>> soluzione
-Perché cadde quando i laboratori erano attrezzati per i campioni lunari, fu raccolta entro giorni prima di contaminarsi, e appartiene al gruppo di condriti carbonacee più ricco di materia organica.
+Perché cadde quando i laboratori erano attrezzati per i campioni lunari, fu raccolta entro giorni prima di contaminarsi, e appartiene al gruppo di condriti carbonacee più ricco di materia organica solubile.
 :::
 
 ::: esercizio L'argomento della varietà [medio]

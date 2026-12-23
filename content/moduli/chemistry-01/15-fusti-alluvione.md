@@ -58,7 +58,7 @@ Il registro del magazzino conteneva un errore, scoperto proprio grazie alla pien
 
 La densità media dice anche quanto di un fusto galleggiante resta fuori dall'acqua. Il fusto di etanolo pieno galleggia con circa l'{{fe|0}}% del volume sommerso, quindi con circa un sesto fuori dall'acqua: steso su un fianco nella corrente, mostra una striscia di metallo larga pochi centimetri, difficile da vedere di notte. Un fusto di etanolo riempito a metà, con una densità media di circa 0,46, galleggia invece con più di metà del volume all'asciutto, ed è il primo che la corrente sposta.
 
-C'è poi un caso assente dalla tabella: un fusto che imbarca acqua. Se il tappo non è serrato, l'acqua entra lentamente, la massa cresce a volume esterno costante e la densità media sale. Un fusto vuoto che si riempie a poco a poco galleggia sempre più basso finché, oltre il limite calcolato più avanti, va a fondo. Due dei fusti vuoti ritrovati a valle avevano il tappo allentato ed erano mezzi pieni d'acqua: si erano fermati contro i massi quando la loro densità aveva superato quella della corrente.
+C'è poi un caso assente dalla tabella: un fusto che imbarca acqua. Se il tappo non è serrato, l'acqua entra lentamente, la massa cresce a volume esterno costante e la densità media sale. Un fusto vuoto che si riempie a poco a poco galleggia sempre più basso finché, oltre il limite calcolato più avanti, va a fondo. Due dei fusti vuoti ritrovati a valle avevano il tappo allentato ed erano quasi pieni d'acqua: si erano fermati contro i massi quando la loro densità aveva superato quella della corrente.
 
 ## Le decisioni prese {#decisioni}
 

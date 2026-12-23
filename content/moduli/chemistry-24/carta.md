@@ -6,7 +6,7 @@ c-gr: g/9.81
 c-co2p: 100*co2
 ---
 
-{{pianeta}} ha un velo d'atmosfera di {{pBar|4}} bar, cioè un cinquantesimo di quella terrestre, composta per il {{co2p|1}} per cento di anidride carbonica. La temperatura media è di {{Tc|1}} gradi, la gravità vale {{g|2}} metri al secondo quadrato, cioè {{gr|3}} volte quella terrestre. Il giorno dura {{dayH|1}} ore e l'anno {{year|0}} giorni terrestri, perché la stella sta a {{a|2}} unità astronomiche.
+{{pianeta}} ha un velo d'atmosfera di {{pBar|4}} bar, cioè un ventesimo di quella terrestre, composta per il {{co2p|1}} per cento di anidride carbonica. La temperatura media è di {{Tc|1}} gradi, la gravità vale {{g|2}} metri al secondo quadrato, cioè {{gr|3}} volte quella terrestre. Il giorno dura {{dayH|1}} ore e l'anno {{year|0}} giorni terrestri, perché la stella sta a {{a|2}} unità astronomiche.
 
 Il pianeta è privo di qualunque deposito di idrocarburi, perché non ha mai avuto vita. Tutto ciò che a {{colonia}} è morbido, flessibile, isolante o trasparente viene sintetizzato a partire dall'anidride carbonica dell'aria e dall'acqua del ghiaccio profondo.
 

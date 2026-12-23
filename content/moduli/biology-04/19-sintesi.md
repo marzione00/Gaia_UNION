@@ -7,12 +7,12 @@ livello: base
 minuti: 30
 luogo: minore:affioramento
 concetti: elementi della vita; abbondanze cosmiche; nucleosintesi stellare; mezzo interstellare; nube molecolare; grani di polvere; spettroscopia rotazionale; chimica a bassa temperatura; ghiacci interstellari; molecole prebiotiche; condriti carbonacee; censimento delle molecole interstellari
-fonti: M. Asplund e altri, The Chemical Composition of the Sun, Annual Review of Astronomy and Astrophysics 47 (2009) 481-522; A. G. G. M. Tielens, The Physics and Chemistry of the Interstellar Medium, Cambridge University Press, 2005, capitoli 1, 4 e 6, capitoli 1 e 4; E. Herbst, E. F. van Dishoeck, Complex Organic Interstellar Molecules, Annual Review of Astronomy and Astrophysics 47 (2009) 427-480; B. A. McGuire, 2021 Census of Interstellar Molecules, Astrophysical Journal Supplement 259 (2022) 30; C. F. Chyba, C. Sagan, Endogenous Production, Exogenous Delivery and Impact-Shock Synthesis of Organic Molecules, Nature 355 (1992) 125-132; Libro della galassia, capitolo «Elementi e molecole della vita nello spazio», sezione «Sintesi»
+fonti: M. Asplund e altri, The Chemical Composition of the Sun, Annual Review of Astronomy and Astrophysics 47 (2009) 481-522; A. G. G. M. Tielens, The Physics and Chemistry of the Interstellar Medium, Cambridge University Press, 2005, capitoli 1, 4 e 6; E. Herbst, E. F. van Dishoeck, Complex Organic Interstellar Molecules, Annual Review of Astronomy and Astrophysics 47 (2009) 427-480; B. A. McGuire, 2021 Census of Interstellar Molecules, Astrophysical Journal Supplement 259 (2022) 30; C. F. Chyba, C. Sagan, Endogenous Production, Exogenous Delivery and Impact-Shock Synthesis of Organic Molecules, Nature 355 (1992) 125-132; Libro della galassia, capitolo «Elementi e molecole della vita nello spazio», sezione «Sintesi»
 ---
 
 ## Prima idea: gli atomi hanno una storia {#prima}
 
-Idrogeno ed elio vengono dal Big Bang; carbonio, azoto e ossigeno dalle stelle; gli elementi oltre il ferro dalle esplosioni.
+Idrogeno ed elio vengono dal Big Bang; carbonio, azoto e ossigeno dalle stelle; gli elementi oltre il ferro dalla cattura di neutroni, in buona parte nelle esplosioni.
 
 La composizione della materia vivente riflette quindi la fisica nucleare: le abbondanze seguono le energie di legame, e i sei elementi della vita sono fra i più abbondanti di quelli reattivi.
 
@@ -44,7 +44,7 @@ Le molecole complesse restano il punto debole dei modelli, che le sottostimano d
 
 Le condriti carbonacee contengono amminoacidi in decine di parti per milione, con molte specie che la biologia non usa, il che dimostra l'origine abiotica.
 
-La consegna su un pianeta vale migliaia di tonnellate di carbonio organico all'anno, che diventano rilevanti soltanto dove si accumulano.
+La consegna su questo pianeta vale migliaia di tonnellate di carbonio organico all'anno, che diventano rilevanti soltanto dove si accumulano.
 
 La chimica organica di questo sistema, per quanto misurato, è indistinguibile da quella del sistema solare.
 

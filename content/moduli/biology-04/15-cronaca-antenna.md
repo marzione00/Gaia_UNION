@@ -7,7 +7,7 @@ livello: applica
 minuti: 40
 luogo: sito:abbandonato
 concetti: righe spettrali; censimento delle molecole interstellari; transizioni molecolari; nube molecolare
-fonti: J. D. Kraus, Radio Astronomy, 2ª edizione, Cygnus-Quasar Books, 1986, capitoli 3 e 6, capitoli 3 e 6; A. G. G. M. Tielens, The Physics and Chemistry of the Interstellar Medium, Cambridge University Press, 2005, capitoli 1 e 4, capitolo 4; Libro della galassia, capitolo «Elementi e molecole della vita nello spazio», sezione «Errori frequenti»
+fonti: J. D. Kraus, Radio Astronomy, 2ª edizione, Cygnus-Quasar Books, 1986, capitoli 3 e 6; A. G. G. M. Tielens, The Physics and Chemistry of the Interstellar Medium, Cambridge University Press, 2005, capitoli 1 e 4; Libro della galassia, capitolo «Elementi e molecole della vita nello spazio», sezione «Errori frequenti»
 ---
 
 ## Il segnale {#segnale}
@@ -46,7 +46,7 @@ Le verifiche procedettero per esclusione.
 
 Accendendo gli strumenti uno per volta, la fonte risultò essere l'oscillatore di un vecchio contatore di particelle, lasciato acceso in un armadio, la cui quarantunesima armonica cadeva a 97,0 gigahertz.
 
-La potenza irradiata era di qualche nanowatt, sufficiente a produrre un segnale cinquanta volte il rumore in un ricevitore progettato per rilevare microkelvin.
+La potenza irradiata era di qualche nanowatt, sufficiente a produrre un segnale cinquanta volte il rumore in un ricevitore progettato per rilevare millikelvin.
 
 ## Perché nessuno lo aveva notato prima {#prima}
 

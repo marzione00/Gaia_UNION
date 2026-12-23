@@ -56,7 +56,7 @@ $$v = \sqrt{\frac{T}{\mu}}.$$
 
 La fune del cortile ha una massa di 0,2 kg per metro. La tensione è il peso del sacco di sabbia, che sul pianeta, con la sua gravità, vale circa {{tw|0}} newton. La velocità delle onde vale circa {{vr|1}} m/s, e la gobba di Davi impiega meno di mezzo secondo a percorrere i venti metri. Sulla Terra lo stesso sacco tirerebbe di meno, e l'onda correrebbe a circa {{ve|1}} m/s: sul pianeta, a parità di massa del contrappeso, le corde sono più tese.
 
-Se Davi scuote la fune due volte al secondo, la lunghezza d'onda vale $v/f$, circa {{l2|1}} metri: sulla fune di venti metri ci stanno poco più di due onde.
+Se Davi scuote la fune due volte al secondo, la lunghezza d'onda vale $v/f$, circa {{l2|1}} metri: sulla fune di venti metri ci sta poco meno di un'onda intera.
 
 ## L'energia di un'onda {#energia}
 

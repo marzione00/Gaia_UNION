@@ -1,6 +1,6 @@
 ---
 id: m15
-titolo: Le pellicole che si sbriciolavano
+titolo: Le lastre che si sbriciolavano
 sottotitolo: Cronaca di una degradazione e di quello che ha insegnato
 tipo: cronaca
 livello: applica
@@ -18,7 +18,7 @@ Il taccuino degli scheletri dedica all'episodio tre pagine, e Rafael Pires le fa
 
 ## Il materiale {#materiale}
 
-La copertura era in polimetilmetacrilato, un poliestere acrilico trasparente che il reparto produceva a partire dal metacrilato di metile, sintetizzato nell'impianto.
+La copertura era in polimetilmetacrilato, un polimero acrilico trasparente che il reparto produceva a partire dal metacrilato di metile, sintetizzato nell'impianto.
 
 La scelta era motivata. Il materiale è trasparente nel visibile, resiste bene all'ultravioletto, ha una buona resistenza meccanica e si lavora a caldo. È il materiale con cui si fanno gli oblò e le lenti leggere, e su un pianeta senza vetro di qualità era la scelta ovvia.
 
@@ -64,7 +64,7 @@ Le coperture attuali usano tre accorgimenti.
 
 **Un filtro assorbe l'ultravioletto.** Uno strato superficiale di cinquanta micrometri contiene un assorbitore, cioè una molecola aromatica che assorbe l'ultravioletto e ne dissipa l'energia come calore invece di rompere legami.
 
-**Le lastre si ispezionano.** Ogni sei mesi si misura la trasmissione nel visibile e la presenza della banda infrarossa a 1 640, e le lastre che la mostrano vengono sostituite prima che si crepino.
+**Le lastre si ispezionano.** Ogni sei mesi si misura la trasmissione nel visibile e la presenza delle bande infrarosse di degradazione, e le lastre che le mostrano vengono sostituite prima che si crepino.
 
 Le coperture attuali hanno sei anni e mostrano una perdita di trasmissione del tre per cento, contro il trenta che le prime mostravano al terzo anno.
 

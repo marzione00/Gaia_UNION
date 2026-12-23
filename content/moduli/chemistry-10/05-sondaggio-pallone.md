@@ -11,7 +11,7 @@ fonti: J. M. Wallace, P. V. Hobbs, Atmospheric Science: An Introductory Survey, 
 ---
 ## I dati {#dati}
 
-La sonda che la stazione meteorologica di {{pianeta}} tiene in un piccolo hangar sulla collina parte ogni mattina appesa a un pallone. Trasmette a terra, ogni secondo, la pressione, la temperatura e la sua quota, misurata con un ricevitore di posizione. Ingibjörg Eiríksdóttir estrae dal sondaggio di un giorno qualunque dodici righe, una ogni due chilometri, e le consegna ai tirocinanti con una domanda: che cosa dicono questi numeri sull'aria del pianeta?
+La sonda che la stazione meteorologica di {{pianeta}} tiene in un piccolo hangar sulla collina parte ogni mattina appesa a un pallone. Trasmette a terra, ogni secondo, la pressione, la temperatura e la sua quota, misurata con un ricevitore di posizione. Ingibjörg Eiríksdóttir estrae dal sondaggio di un giorno qualunque undici righe, una ogni due chilometri, e le consegna ai tirocinanti con una domanda: che cosa dicono questi numeri sull'aria del pianeta?
 
 | Quota (km) | Pressione (bar) | Temperatura (°C) | $\ln(P/\text{bar})$ |
 |---|---|---|---|

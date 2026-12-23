@@ -23,7 +23,7 @@ La stazione di raccolta accanto ai telescopi archivia le curve di luce, e questo
 | brillamenti catalogati | 3 078 |
 | superbrillamenti, oltre 10²⁶ joule | 114 |
 
-L'ultima riga comprende gli eventi confrontabili con quello osservato su Proxima Centauri nel 2016, e il registro delle nane annota che centoquattordici eventi su 43,2 anni di copertura danno 2,6 superbrillamenti per stella e per anno in media, e cinque per le stelle più piccole.
+L'ultima riga comprende gli eventi confrontabili con quello osservato su Proxima Centauri nel 2016, e il registro delle nane annota che centoquattordici eventi su 43,2 anni di copertura danno 2,6 superbrillamenti per stella e per anno in media, e sei per le stelle più piccole.
 
 | Classe spettrale | Brillamenti per stella e per anno | Superbrillamenti per stella e per anno |
 |---|---|---|

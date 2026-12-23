@@ -6,11 +6,11 @@ c-gr: g/9.81
 c-co2p: 100*co2
 ---
 
-{{pianeta}} ha un'aria sottile e carbonica, {{pBar|3}} bar di cui il {{co2p|1}} per cento è anidride carbonica, una temperatura media di {{Tc|1}} gradi e una gravità di {{g|2}} metri al secondo quadrato, cioè {{gr|3}} volte quella terrestre. Il giorno dura {{dayH|1}} ore e l'anno {{year|0}} giorni terrestri.
+{{pianeta}} ha un'aria sottile e ricca di anidride carbonica, {{pBar|3}} bar di cui il {{co2p|1}} per cento è anidride carbonica, una temperatura media di {{Tc|1}} gradi e una gravità di {{g|2}} metri al secondo quadrato, cioè {{gr|3}} volte quella terrestre. Il giorno dura {{dayH|1}} ore e l'anno {{year|0}} giorni terrestri.
 
-La gravità elevata è la ragione per cui la colonia è qui. Il pianeta è il più denso della serie, con una massa due volte quella terrestre su un raggio che la supera di poco, e il suo mantello è ricco di metalli pesanti. {{colonia}} estrae rame, nichel, zinco e piombo, e li raffina per via elettrolitica.
+I metalli sono la ragione per cui la colonia è qui. Il pianeta ha una massa poco più che doppia di quella terrestre su un raggio maggiore del trenta per cento, e la sua crosta è ricca di metalli pesanti. {{colonia}} estrae rame, nichel e zinco, e li raffina per via elettrolitica.
 
-Non lontano dalla colonia sorge {{villaggio}}, un villaggio del popolo nativo, e qualche modulo racconta il lavoro svolto insieme sulle sorgenti metallifere.
+Non lontano dalla colonia sorge {{villaggio}}, un villaggio del popolo nativo, con cui la colonia condivide l'uso delle sorgenti metallifere.
 
 Il filo di questo pianeta è l'elettrone. Ogni estrazione di un metallo dal suo minerale consiste nel dargli elettroni, e ogni corrosione consiste nel riprenderglieli; le due operazioni sono la stessa reazione percorsa nei due versi, e la colonia spende per la prima e paga per la seconda. L'impianto elettrolitico di Beatrix Keller consuma il quarantuno per cento dell'energia della colonia, e l'ufficio di Ivan Horvat esiste perché la ruggine se ne riprende una parte.
 

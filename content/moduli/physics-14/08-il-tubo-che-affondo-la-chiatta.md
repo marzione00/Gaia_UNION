@@ -64,7 +64,7 @@ In tutti i casi l'errore è lo stesso: confondere la pressione, che dipende dall
 ## Domande di controllo {#controllo}
 
 ::: esercizio La cisterna a imbuto [base]
-Due cisterne hanno lo stesso fondo di un metro quadrato e sono piene d'acqua fino alla stessa altezza di due metri; una è un cilindro, l'altra si allarga verso l'alto come un imbuto rovesciato. Su quale fondo l'acqua spinge con più forza?
+Due cisterne hanno lo stesso fondo di un metro quadrato e sono piene d'acqua fino alla stessa altezza di due metri; una è un cilindro, l'altra si allarga verso l'alto come un imbuto. Su quale fondo l'acqua spinge con più forza?
 >>> soluzione
 La forza sul fondo è la stessa, $\rho g h A$, perché pressione e area sono uguali. Il peso dell'acqua contenuta è maggiore nella cisterna che si allarga: la differenza è sostenuta dalle pareti inclinate.
 :::

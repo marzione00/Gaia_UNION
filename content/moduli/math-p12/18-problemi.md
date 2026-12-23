@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, argomento avanzato P12 «Oscillaz
 ---
 ## I dati {#dati}
 
-Alcuni problemi riprendono situazioni della colonia {{colonia}} e dei luoghi vicini: un circuito accordato come quello del faro, i carrelli del laboratorio, le molecole dell'aria e della sorgente calda. Gli altri sono astratti. Quando servono, si usino queste costanti: $h\approx4{,}136\cdot10^{-15}$ elettronvolt per secondo, $hc\approx1240$ elettronvolt per nanometro, $k_BT/(hc)\approx0{,}695$ onde per centimetro per ogni kelvin. Le masse atomiche sono in unità atomiche: idrogeno 1,008, deuterio 2,014, cloro 34,969. Il primo livello di un elettrone in una scatola lunga un nanometro vale 0,376 elettronvolt.
+Alcuni problemi riprendono situazioni della colonia {{colonia}} e dei luoghi vicini: un circuito accordato come quello del faro, i carrelli del laboratorio, le molecole dell'aria e della sorgente calda. Gli altri sono astratti. Quando servono, si usino queste costanti: $h\approx4{,}136\cdot10^{-15}$ elettronvolt secondo, $hc\approx1240$ elettronvolt nanometro, $k_BT/(hc)\approx0{,}695$ onde per centimetro per ogni kelvin. Le masse atomiche sono in unità atomiche: idrogeno 1,008, deuterio 2,014, cloro 34,969. Il primo livello di un elettrone in una scatola lunga un nanometro vale 0,376 elettronvolt.
 
 ## Come verificare un risultato {#verifica}
 

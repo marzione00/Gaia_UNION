@@ -49,7 +49,7 @@ Per un oggetto leggero e ampio, come una palla di carta o un volano, l'aria domi
 
 Nel febbraio del 1971, al termine dell'ultima uscita della missione Apollo 14, l'astronauta Alan Shepard estrasse una testa di mazza da golf che aveva portato di nascosto, la montò sul manico di uno strumento per raccogliere campioni e colpì due palline. Disse alla radio che la seconda era andata lontanissimo. Con la tuta spaziale rigida, che impediva di girare il busto, i colpi furono in realtà goffi. Un'analisi delle immagini pubblicata nel 2021 ha stimato che la pallina più lunga percorse qualche decina di metri, meno di quanto farebbe un colpo modesto sulla Terra.
 
-L'episodio mostra il limite della terza ipotesi. La gravità decide la gittata a parità di velocità di lancio, ma la velocità di lancio dipende dal corpo e dalle condizioni in cui si muove: una tuta pressurizzata, un terreno scivoloso o un corpo non ancora adattato a una gravità diversa possono cambiarla molto più della gravità stessa.
+L'episodio mostra il limite della prima ipotesi. La gravità decide la gittata a parità di velocità di lancio, ma la velocità di lancio dipende dal corpo e dalle condizioni in cui si muove: una tuta pressurizzata, un terreno scivoloso o un corpo non ancora adattato a una gravità diversa possono cambiarla molto più della gravità stessa.
 
 ## Saltare {#saltare}
 
@@ -63,7 +63,7 @@ Il risultato è assurdo perché la formula suppone un suolo piano e una gravità
 
 ## Che cosa dice la stima {#conclusione}
 
-La scala delle gittate è semplice: a parità di velocità di lancio, la gittata e l'altezza di un salto sono inversamente proporzionali alla gravità, e il tempo di volo anche. La stima ha un'incertezza di qualche decina per cento sulla velocità di lancio, che però si cancella nei confronti fra mondi diversi, purché si supponga la stessa velocità. Le correzioni dovute all'aria spingono nella direzione del pianeta, la cui aria è più sottile di quella terrestre. Il record di lancio dei camini, conclude il gruppo, va confrontato con quelli terrestri soltanto dopo averlo corretto per la gravità: un tema che un altro modulo di questo pianeta, dedicato allo sport, discute per intero.
+La scala delle gittate è semplice: a parità di velocità di lancio, la gittata e l'altezza di un salto sono inversamente proporzionali alla gravità, e il tempo di volo anche. La stima ha un'incertezza di qualche decina per cento sulla velocità di lancio, che però si cancella nei confronti fra mondi diversi, purché si supponga la stessa velocità. Le correzioni dovute all'aria vanno a favore del pianeta, la cui aria è più sottile di quella terrestre. Il record di lancio dei camini, conclude il gruppo, va confrontato con quelli terrestri soltanto dopo averlo corretto per la gravità: un tema che un altro modulo di questo pianeta, dedicato allo sport, discute per intero.
 
 ## Domande di controllo {#controllo}
 

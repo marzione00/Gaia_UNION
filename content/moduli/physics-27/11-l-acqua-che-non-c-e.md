@@ -31,7 +31,7 @@ La spiaggia del {{villaggio}} è una lunga striscia di sabbia chiara fra la lagu
 
 **Eitan.** Sì. Il tuo occhio riceve luce del cielo che sale da sotto la linea dell'orizzonte, e la interpreta come un riflesso su una superficie lucida. L'unica superficie lucida che conosce, in quella posizione, è l'acqua.
 
-**Lieva.** E perché si sposta quando ci avvicino?
+**Lieva.** E perché si sposta quando mi avvicino?
 
 **Eitan.** Perché il raggio deve arrivare quasi radente per piegarsi abbastanza. Se ti avvicini, l'angolo con cui guardi la sabbia diventa più ripido, la luce che arriva al tuo occhio da quel punto non è più deviata, e vedi la sabbia. La pozza si forma sempre più lontano, dove guardi con l'angolo giusto.
 
@@ -41,7 +41,7 @@ La spiaggia del {{villaggio}} è una lunga striscia di sabbia chiara fra la lagu
 
 **Lieva.** E la barca capovolta?
 
-**Eitan.** I raggi che partono dalla cima della barca e quelli che partono dallo scafo possono incrociarsi strada facendo, se si piegano in modo diverso. Dove si incrociano, l'immagine si capovolge, come in una lente che proietta un'immagine rovesciata. Anche nella pozza del pomeriggio il cielo è capovolto: le nuvole basse appaiono sotto quelle alte.
+**Eitan.** I raggi che partono dalla cima della barca e quelli che partono dallo scafo possono incrociarsi strada facendo, se si piegano in modo diverso. Dove si incrociano, l'immagine si capovolge, come in una lente che proietta un'immagine rovesciata. Anche nella pozza del pomeriggio il cielo è capovolto: le nuvole basse appaiono sopra quelle alte.
 
 **Lieva.** Allora il miraggio non è un inganno. È una cosa vera, vista nel posto sbagliato.
 
@@ -57,7 +57,7 @@ La spiaggia del {{villaggio}} è una lunga striscia di sabbia chiara fra la lagu
 
 **Lieva.** Allora il giorno è un po' più lungo di quanto dovrebbe.
 
-**Eitan.** Di qualche minuto, la mattina e la sera. Sulla Terra lo sollevamento all'orizzonte è di circa mezzo grado, quanto il diametro del Sole. Qui l'aria è meno densa e lo sollevamento è minore, ma la stella appare anche più piccola, e l'effetto si nota lo stesso.
+**Eitan.** Di qualche minuto, la mattina e la sera. Sulla Terra il sollevamento all'orizzonte è di circa mezzo grado, quanto il diametro del Sole. Qui l'aria è meno densa e il sollevamento è minore, ma la stella appare anche più piccola, e l'effetto si nota lo stesso.
 
 ## Che cosa resta {#bilancio}
 

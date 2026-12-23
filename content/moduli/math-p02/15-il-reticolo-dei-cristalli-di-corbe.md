@@ -29,7 +29,7 @@ Poiché $\vec b$ è perpendicolare a quella faccia, il volume della cella è l'a
 
 ## Una cella inclinata {#taglio}
 
-Romilda fa notare che la cella monoclina è un parallelepipedo rettangolo deformato da un taglio: si parte da una cella con gli angoli retti e si fa scorrere ogni strato parallelo ad $\vec a$ di una quantità proporzionale alla sua altezza. Nel modulo sulle trasformazioni la classe aveva visto che un taglio conserva le aree, perché la sua matrice ha determinante 1. Il volume della cella dipende quindi dalla base e dall'altezza, mentre l'inclinazione in sé è irrilevante: due celle con la stessa base e la stessa altezza hanno lo stesso volume, comunque siano inclinate.
+Romilda fa notare che la cella monoclina è un parallelepipedo rettangolo deformato da un taglio: si parte da una cella con gli angoli retti e si fa scorrere ogni strato parallelo ad $\vec a$ di una quantità proporzionale alla sua altezza. Sulla dispensa la classe aveva visto che un taglio conserva le aree, perché la sua matrice ha determinante 1. Il volume della cella dipende quindi dalla base e dall'altezza, mentre l'inclinazione in sé è irrilevante: due celle con la stessa base e la stessa altezza hanno lo stesso volume, comunque siano inclinate.
 
 ## Due basi per lo stesso reticolo {#basi}
 

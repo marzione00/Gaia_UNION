@@ -7,7 +7,7 @@ livello: approfondisci
 minuti: 45
 luogo: raro:masso
 concetti: righe spettrali; spettroscopia rotazionale; censimento delle molecole interstellari; transizioni molecolari; nube molecolare
-fonti: C. H. Townes, A. L. Schawlow, Microwave Spectroscopy, McGraw-Hill, 1955, capitoli 1 e 4, capitolo 4; B. A. McGuire, 2021 Census of Interstellar Molecules, Astrophysical Journal Supplement 259 (2022) 30; L. E. Snyder e altri, A Rigorous Attempt to Verify Interstellar Glycine, Astrophysical Journal 619 (2005) 914-930; A. G. G. M. Tielens, The Physics and Chemistry of the Interstellar Medium, Cambridge University Press, 2005, capitoli 1, 4 e 6, capitolo 4; Libro della galassia, capitolo «Elementi e molecole della vita nello spazio», sezione «I limiti del metodo»
+fonti: C. H. Townes, A. L. Schawlow, Microwave Spectroscopy, McGraw-Hill, 1955, capitoli 1 e 4; B. A. McGuire, 2021 Census of Interstellar Molecules, Astrophysical Journal Supplement 259 (2022) 30; L. E. Snyder e altri, A Rigorous Attempt to Verify Interstellar Glycine, Astrophysical Journal 619 (2005) 914-930; A. G. G. M. Tielens, The Physics and Chemistry of the Interstellar Medium, Cambridge University Press, 2005, capitoli 1, 4 e 6; Libro della galassia, capitolo «Elementi e molecole della vita nello spazio», sezione «Riconoscere le molecole a distanza»
 ---
 
 ## Che cosa il metodo fa bene {#bene}
@@ -35,7 +35,7 @@ La categoria comprende specie importantissime: l'idrogeno molecolare, l'azoto mo
 | H₂O | 1,85 debye | sì |
 | HCN | 2,98 debye | sì |
 
-La prima metà della tabella è composta da molecole che il censimento vede soltanto in altri modi: in assorbimento infrarosso nei ghiacci, oppure in transizioni vibrazionali nel gas caldo.
+La prima parte della tabella è composta da molecole che il censimento vede soltanto in altri modi: in assorbimento infrarosso nei ghiacci, oppure in transizioni vibrazionali nel gas caldo.
 
 L'azoto molecolare, probabile serbatoio principale dell'azoto delle nubi, resta privo di osservazioni dirette in qualunque nube fredda.
 
@@ -85,7 +85,7 @@ Dag Sørensen riassume la valutazione in tre punti.
 
 **Il metodo va integrato.** I ghiacci richiedono l'infrarosso, la struttura richiede l'interferometria, le molecole simmetriche richiedono tecniche di assorbimento, e le conferme definitive richiedono campioni.
 
-L'ultimo punto spiega perché la questione della glicina sia stata risolta da sonde e non da antenne.
+L'ultimo punto spiega perché la questione della glicina sia stata risolta da sonde invece che da antenne.
 
 ## Il masso {#masso}
 
@@ -114,7 +114,7 @@ L'intensità cresce con il quadrato del dipolo, quindi il rapporto vale $(3/0{,}
 ::: esercizio La riga satura [avanzato]
 Come si riconosce che una riga è otticamente spessa?
 >>> soluzione
-Confrontandola con la riga dello stesso isotopo raro. Il rapporto delle intensità dovrebbe valere quanto il rapporto delle abbondanze isotopiche, circa settanta; valori molto minori indicano saturazione della riga principale.
+Confrontandola con la riga dell'isotopo raro della stessa specie. Il rapporto delle intensità dovrebbe valere quanto il rapporto delle abbondanze isotopiche, circa settanta; valori molto minori indicano saturazione della riga principale.
 :::
 
 ::: esercizio Remoto e diretto [base]

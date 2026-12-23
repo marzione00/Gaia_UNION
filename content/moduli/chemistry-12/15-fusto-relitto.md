@@ -21,7 +21,7 @@ Il conto è breve. Sono state aggiunte $0{,}100 \times 12{,}0 = 1{,}20$ millimol
 
 ## Primo giorno, sera {#piano}
 
-La sera la squadra discute il piano. Neutralizzare direttamente l'acido concentrato sarebbe pericoloso: la reazione fra un acido forte e una base forte libera circa 57 kilojoule per mole, e 240 moli darebbero quasi quattordici megajoule, abbastanza da portare all'ebollizione diversi litri d'acqua. Il piano scelto ha due tempi: prima diluire l'acido di dieci volte, poi neutralizzarlo lentamente con carbonato di sodio, che la colonia produce per altri usi. La reazione è
+La sera la squadra discute il piano. Neutralizzare direttamente l'acido concentrato sarebbe pericoloso: la reazione fra un acido forte e una base forte libera circa 57 kilojoule per mole, e 240 moli darebbero quasi quattordici megajoule, abbastanza da portare all'ebollizione una quarantina di litri d'acqua. Il piano scelto ha due tempi: prima diluire l'acido di undici volte, poi neutralizzarlo lentamente con carbonato di sodio, che la colonia produce per altri usi. La reazione è
 
 $$\mathrm{2\,HCl + Na_2CO_3 \longrightarrow 2\,NaCl + H_2O + CO_2} .$$
 

@@ -89,7 +89,7 @@ Quando si pesa un litro d'acqua con una bilancia tarata con masse d'acciaio, di 
 
 $$\rho_{\mathrm{aria}}\left(\frac{1}{\rho_{\mathrm{acqua}}} - \frac{1}{\rho_{\mathrm{acciaio}}}\right) \approx {{corr|3}}\% ,$$
 
-cioè di circa {{dm|1}} decimi di grammo per litro. Una correzione di questo ordine interessa la taratura dei recipienti volumetrici e le misure di densità con quattro o cinque cifre significative; per il lavoro quotidiano del laboratorio resta al di sotto dell'incertezza delle altre misure. Le norme internazionali sulle masse campione, come la raccomandazione R 111 dell'Organizzazione internazionale di metrologia legale, prescrivono come eseguire questa correzione.
+cioè di circa {{dm|1}} grammi per litro. Una correzione di questo ordine interessa la taratura dei recipienti volumetrici e le misure di densità con quattro o cinque cifre significative; per il lavoro quotidiano del laboratorio resta al di sotto dell'incertezza delle altre misure. Le norme internazionali sulle masse campione, come la raccomandazione R 111 dell'Organizzazione internazionale di metrologia legale, prescrivono come eseguire questa correzione.
 
 ## Domande di controllo {#controllo}
 

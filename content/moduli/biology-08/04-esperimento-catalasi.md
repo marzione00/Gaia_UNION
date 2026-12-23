@@ -21,11 +21,11 @@ La catalasi decompone il perossido di idrogeno in acqua e ossigeno.
 
 $$2\,\mathrm{H_2O_2} \longrightarrow 2\,\mathrm{H_2O} + \mathrm{O_2}$$
 
-La reazione è fortemente esoergonica, con energia di Gibbs standard di circa meno 206 chilojoule per mole di perossido, e senza catalizzatore procede lentamente.
+La reazione è fortemente esoergonica, con energia di Gibbs standard di circa meno 103 chilojoule per mole di perossido, e senza catalizzatore procede lentamente.
 
 L'enzima la accelera di un fattore enorme: il suo numero di turnover arriva a dieci milioni di molecole al secondo per molecola di enzima, fra i valori più alti conosciuti.
 
-| Condizione | Tempo di dimezzamento del perossido allo 0,9 % |
+| Condizione | Tempo di dimezzamento del perossido all'1 % |
 |---|---|
 | soluzione pura, al buio, 20 °C | mesi |
 | con tracce di ferro | giorni |
@@ -42,7 +42,7 @@ Il montaggio sta su un banco e usa quello che le serre hanno.
 |---|---|
 | beuta da 100 mL con tappo forato | recipiente di reazione |
 | tubo di gomma | porta il gas al cilindro |
-| cilindro graduato da 100 mL capovolto in acqua | raccoglie e misura l'ossigeno |
+| cilindro graduato da 250 mL capovolto in acqua | raccoglie e misura l'ossigeno |
 | cronometro | misura i tempi |
 | bilancia a 0,01 g | pesa i dischi di patata |
 | termostato ad acqua | fissa la temperatura |

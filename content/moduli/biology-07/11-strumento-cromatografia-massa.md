@@ -7,7 +7,7 @@ livello: applica
 minuti: 45
 luogo: sito:avamposto
 concetti: esperimento di Miller; amminonitrile; aldeidi; acido cianidrico
-fonti: J. L. Bada et al., Science 322, 404 (2008); D. C. Harris, Quantitative Chemical Analysis, 10ª ed., capp. 22, 24; Libro della galassia, capitolo «Miller-Urey e la sintesi prebiotica», sezione Il riesame del 2008
+fonti: J. L. Bada et al., Science 322, 404 (2008); D. C. Harris, Quantitative Chemical Analysis, 10ª ed., capp. 22, 24; Libro della galassia, capitolo «Miller-Urey e la sintesi prebiotica», sezione L'esperimento del 1953
 c-gr: g/9.81
 ---
 
@@ -73,7 +73,7 @@ L'identificazione usa due informazioni.
 
 La colonna di destra mostra una caratteristica utile: il frammento proveniente dal reagente di derivatizzazione è lo stesso per tutti, quindi cercarlo permette di trovare tutti gli amminoacidi in un colpo solo, anche quelli che non si stavano cercando.
 
-Questa modalità, chiamata scansione dei precursori, è quella che nel riesame del 2008 ha rivelato gli amminoacidi inattesi.
+Questa modalità si chiama scansione dei precursori. Anche il riesame del 2008 deve alla spettrometria di massa gli amminoacidi che nessuno stava cercando.
 
 ## La quantificazione {#quantificazione}
 
@@ -130,11 +130,11 @@ Lo strumento misura quello che gli arriva, e quello che gli arriva dipende da ci
 | concentrazione | 91 % | media |
 | derivatizzazione | 84 % | media |
 | iniezione | 99 % | bassa |
-| complessivo | 54 % | alta |
+| complessivo | 53 % | alta |
 
 La seconda riga è il collo di bottiglia, e la sua variabilità è il motivo per cui lo standard interno va aggiunto prima di quel passaggio invece che dopo.
 
-Il recupero complessivo del cinquantaquattro per cento significa che quasi metà del campione si perde lungo la catena, e che senza correzione tutte le concentrazioni risulterebbero quasi dimezzate.
+Il recupero complessivo del cinquantatré per cento significa che quasi metà del campione si perde lungo la catena, e che senza correzione tutte le concentrazioni risulterebbero quasi dimezzate.
 
 Il laboratorio verifica il recupero una volta al mese con un campione sintetico a composizione nota, e nelle quattro stagioni il valore è oscillato fra il quarantotto e il sessantuno per cento.
 

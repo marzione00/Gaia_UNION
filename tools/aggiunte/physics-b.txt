@@ -384,7 +384,7 @@ E: Passa dritta quando le due forze si equilibrano: \(qE=qvB\), cioè \(v=E/B\).
 + la sua velocità vale \(E/B\)
 - la sua carica è nulla :: Una particella neutra passa sempre; qui si selezionano quelle cariche.
 - la sua massa vale \(qB\) :: La massa si semplifica nell'equilibrio delle forze.
-- la sua energia è la massima possibile :: Passano le particelle con una velocità precisa, qualunque sia la massima.
+- la sua energia è la massima possibile :: Passano le particelle con una velocità precisa; la loro energia dipende dalla massa e può assumere valori diversi.
 - la sua velocità vale \(EB\) :: Dall'equilibrio \(qE=qvB\) si ottiene un rapporto.
 @ciclo | giri tutti uguali | frequenza di ciclotrone; acceleratori circolari | media | b 1 40
 Q: Due protoni non relativistici girano nello stesso campo di [b mT]; il secondo è due volte più veloce. Chi completa prima un giro?

@@ -70,7 +70,7 @@ Il laboratorio verifica ogni lotto di reagenti su un racemo certificato prima di
 
 All'uscita della colonna lo spettrometro di massa identifica e quantifica.
 
-La molecola viene frammentata, e i frammenti si separano per rapporto fra massa e carica. Per l'isovalina derivatizzata il frammento diagnostico ha massa 158.
+La molecola viene frammentata, e i frammenti si separano per rapporto fra massa e carica. Per l'isovalina derivatizzata il frammento diagnostico ha massa 168.
 
 La quantificazione usa il monitoraggio di ioni selezionati, cioè la registrazione del solo frammento di interesse invece dello spettro completo, che migliora il rapporto fra segnale e rumore di un fattore cento.
 

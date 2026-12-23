@@ -101,7 +101,7 @@ La formulazione confonde la quantità presente con la quantità prodotta per uni
 | sorgente | chilogrammi al giorno locale | 18,0 |
 | tempo di residenza | giorni locali | 18,6 |
 
-La terza riga è il rapporto fra le prime due, e il registro prescrive di riportare sempre le unità, perché la coincidenza numerica fra 312 e 18 moltiplicato 18,6 rende l'errore difficile da notare in una tabella priva di intestazioni.
+La terza riga è il rapporto fra il serbatoio e la somma dei pozzi, pari a 16,8 chilogrammi al giorno locale, e il registro prescrive di riportare sempre le unità, perché la vicinanza numerica fra 18,0 e 18,6 rende l'errore difficile da notare in una tabella priva di intestazioni.
 
 | Controllo dimensionale | Esito |
 |---|---|

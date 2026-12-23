@@ -3,6 +3,7 @@
 import { seedOf } from '../quiz/modelli.js';
 import { svg } from '../quiz/figura.js';
 import { escapeHtml } from '../book/markdown.js';
+import { parola } from '../lingua.js';
 
 /** Un testo dei quesiti in HTML: le formule fra dollari, come le vuole il compositore del libro. */
 export const matematica = s => escapeHtml(s).split(/(\\\([\s\S]*?\\\))/).map((p, i) => {
@@ -50,6 +51,6 @@ export function quesito(q, i, { data = null, corretto = false, studia = null } =
         const cl = corretto ? (o.id === q.correctOptionId ? 'giusta' : o.id === data ? 'sbagliata' : '') : '', nota = corretto && o.id === q.correctOptionId ? ' <span class="ok">(esatta)</span>' : corretto && o.id === data ? ' <span class="no">(la tua risposta)</span>' : '';
         return `<label class="${cl}"><input type="radio" name="${nome}" value="${o.id}"${data === o.id ? ' checked' : ''}${corretto ? ' disabled' : ''}><span><b>${o.id}.</b> ${matematica(o.text)}${nota}</span></label>`;
     }).join('');
-    const dopo = corretto ? `<p class="esito ${stato === 'esatta' ? 'ok' : 'no'}">Risposta ${stato}</p>${stato === 'errata' ? `<p>${matematica(q.distractors[data] || '')}</p>` : ''}<p>${matematica(q.explanation)}</p>${stato !== 'esatta' && studia ? `<p><a href="${studia.href}">Studia: ${escapeHtml(studia.titolo)}</a></p>` : ''}` : '';
+    const dopo = corretto ? `<p class="esito ${stato === 'esatta' ? 'ok' : 'no'}">Risposta ${parola(stato)}</p>${stato === 'errata' ? `<p>${matematica(q.distractors[data] || '')}</p>` : ''}<p>${matematica(q.explanation)}</p>${stato !== 'esatta' && studia ? `<p><a href="${studia.href}">Studia: ${escapeHtml(studia.titolo)}</a></p>` : ''}` : '';
     return `<fieldset data-quesito="${i}"><legend>Quesito ${i + 1}</legend><p>${matematica(q.prompt)}</p>${q.figura ? svg(q.figura) : ''}<div class="scelte">${voci}</div>${dopo}</fieldset>`;
 }

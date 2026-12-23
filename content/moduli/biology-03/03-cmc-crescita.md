@@ -7,7 +7,7 @@ livello: approfondisci
 minuti: 55
 luogo: base
 concetti: concentrazione micellare critica; acidi grassi; fosfolipidi; vescicola; crescita e divisione delle vescicole; protocellula
-fonti: S. E. Maurer, D. W. Deamer, Self-Assembly of Amphiphilic Molecules, Life 1 (2011) 34-48; I. A. Chen, J. W. Szostak, Membrane Growth Can Generate a Transmembrane pH Gradient in Fatty Acid Vesicles, PNAS 101 (2004) 7965-7970; A. Walde, in Preparation of Vesicles, Origins of Life and Evolution of Biospheres 36 (2006) 109-150; J. N. Israelachvili, Intermolecular and Surface Forces, 3ª edizione, Academic Press, 2011, capitoli 19 e 20, capitolo 20; Libro della galassia, capitolo «Membrane e protocellule», sezioni «La concentrazione critica» e «Crescita e divisione»
+fonti: I. A. Chen, P. Walde, From Self-Assembled Vesicles to Protocells, Cold Spring Harbor Perspectives in Biology 2 (2010) a002170; I. A. Chen, J. W. Szostak, Membrane Growth Can Generate a Transmembrane pH Gradient in Fatty Acid Vesicles, PNAS 101 (2004) 7965-7970; P. Walde, Surfactant Assemblies and Their Various Possible Roles for the Origin(s) of Life, Origins of Life and Evolution of Biospheres 36 (2006) 109-150; J. N. Israelachvili, Intermolecular and Surface Forces, 3ª edizione, Academic Press, 2011, capitoli 19 e 20; Libro della galassia, capitolo «Membrane e protocellule», sezioni «Micelle, doppi strati e vescicole» e «Crescere e dividersi senza proteine»
 ---
 
 ## La soglia {#soglia}
@@ -45,7 +45,7 @@ La regolarità ha una spiegazione termodinamica. L'energia libera di trasferimen
 
 $$\frac{\mathrm{cmc}_{n+1}}{\mathrm{cmc}_n} = e^{\Delta G/RT} = e^{-3100/(8{,}314 \times 298)} = 0{,}29 ,$$
 
-cioè una riduzione a poco meno di un terzo per carbonio, in accordo con la tabella.
+cioè una riduzione a poco meno di un terzo per carbonio, in accordo con la tabella entro il venti per cento.
 
 ## Perché la lunghezza conta tanto {#lunghezza}
 
@@ -147,7 +147,7 @@ Alcune molecole migliorano le membrane di acidi grassi senza formarne di proprie
 
 **Gli alcoli grassi.** Una catena identica a quella dell'acido grasso con un gruppo alcolico al posto del carbossile. Mescolati in rapporto uno a due, allargano la finestra di pH e abbassano la permeabilità agli ioni di un fattore dieci.
 
-**I glicerolo-monoesteri.** Una coda legata al glicerolo, cioè un fosfolipide senza fosfato. Rendono le vescicole stabili anche in presenza di magnesio fino a 10 millimoli per litro.
+**I glicerolo-monoesteri.** Una coda sola legata al glicerolo, cioè un fosfolipide con una coda e senza fosfato. Rendono le vescicole stabili anche in presenza di magnesio fino a 10 millimoli per litro.
 
 **Gli idrocarburi policiclici.** Molecole rigide che si inseriscono fra le code, come il colesterolo nelle membrane animali. Riducono la permeabilità e la fluidità insieme.
 
@@ -205,7 +205,7 @@ La concentrazione delle molecole libere resta costante al valore di soglia, e tu
 :::
 
 ::: esercizio Il fattore per carbonio [avanzato]
-Perché la concentrazione critica cala di circa un terzo per ogni carbonio aggiunto?
+Perché la concentrazione critica si riduce a circa un terzo per ogni carbonio aggiunto?
 >>> soluzione
 Perché l'energia libera di trasferimento di un gruppo metilenico dall'acqua all'aggregato vale circa −3,1 kJ/mol, e il rapporto fra concentrazioni critiche successive vale $e^{\Delta G/RT} = 0{,}29$.
 :::

@@ -1,7 +1,7 @@
 ---
 id: m15
 titolo: La sesta stagione del programma
-sottotitolo: Sedici giorni di conteggi, con la contaminazione del quarto pozzetto
+sottotitolo: Trentaquattro giorni di conteggi, con la contaminazione del quarto pozzetto
 tipo: cronaca
 livello: base
 minuti: 35
@@ -11,7 +11,7 @@ fonti: Diario del programma di {{colonia}}, sesta stagione; Libro della galassia
 c-gr: g/9.81
 ---
 
-La sesta stagione ha completato duecento generazioni di cento linee in sedici giorni locali, e il diario di Mahmoud Chalabi ne conserva il resoconto.
+La sesta stagione ha completato duecento generazioni di cento linee in trentaquattro giorni locali, e il diario di Mahmoud Chalabi ne conserva il resoconto.
 
 ## Primo giorno: l'allestimento {#allestimento}
 
@@ -28,12 +28,12 @@ Le diciotto ore sono state distribuite su due giorni, e il diario annota che l'a
 
 | Attività per giorno locale | Durata |
 |---|---|
-| due trasferimenti | 2 h |
+| un trasferimento | 1 h |
 | conteggio delle colonie su piastra | 4 h |
 | registrazione | 1 h |
 | controlli incrociati fra linee vicine | 1 h |
 
-Le otto ore corrispondono a una giornata piena per due persone, e il programma occupa metà della forza lavoro del laboratorio per l'intera durata.
+Le sette ore corrispondono a una giornata piena per due persone, e il programma occupa metà della forza lavoro del laboratorio per l'intera durata.
 
 ## Settimo giorno: la contaminazione {#contaminazione}
 
@@ -67,7 +67,7 @@ L'ultima riga identifica la causa, e il diario registra la decisione: escludere 
 
 La prima riga ha richiesto di aumentare la produzione di punte nel laboratorio di stampa della colonia, e il diario annota che la scorta è bastata appena.
 
-## Sedicesimo giorno: la chiusura {#chiusura}
+## Trentaquattresimo giorno: la chiusura {#chiusura}
 
 | Grandezza della stagione | Valore |
 |---|---|
@@ -78,7 +78,7 @@ La prima riga ha richiesto di aumentare la produzione di punte nel laboratorio d
 | colonie contate a mano | 148 000 |
 | contaminazioni rilevate | 1 evento, 4 linee |
 
-La quinta riga è il numero che il diario riporta con una nota: centoquarantottomila colonie contate da quattro persone in sedici giorni corrispondono a duemilatrecento colonie per persona al giorno.
+La quinta riga è il numero che il diario riporta con una nota: centoquarantottomila colonie contate da quattro persone in trentaquattro giorni corrispondono a millecento colonie per persona al giorno.
 
 | Confronto | Valore |
 |---|---|
@@ -86,7 +86,7 @@ La quinta riga è il numero che il diario riporta con una nota: centoquarantotto
 | tempo per colonia | 1,4 s |
 | ore complessive | 58 |
 
-Il registro delle linee riporta il giudizio di Chalabi sulla stagione: due settimane per una serie che la teoria descrive in una formula, e la lezione che ne trae riguarda il rapporto fra la brevità di una formula e il lavoro necessario a verificarla.
+Il registro delle linee riporta il giudizio di Chalabi sulla stagione: cinque settimane per una serie che la teoria descrive in una formula, e la lezione che ne trae riguarda il rapporto fra la brevità di una formula e il lavoro necessario a verificarla.
 
 ## Le condizioni di lavoro nel condotto {#condotto}
 
@@ -104,12 +104,12 @@ La prima riga è la ragione per cui la colonia è stata scavata invece che costr
 | Profondità | Escursione giornaliera residua |
 |---|---|
 | 0 m | 124 °C |
-| 1 m | 31 °C |
-| 3 m | 1,9 °C |
-| 10 m | 0,0001 °C |
+| 0,2 m | 31 °C |
+| 0,5 m | 1,9 °C |
+| 1,7 m | 0,0001 °C |
 | 60 m | non misurabile |
 
-La terza riga mostra che tre metri basterebbero per la temperatura, e il registro delle linee annota che i sessanta metri sono stati scelti per la radiazione invece che per il clima.
+La terza riga mostra che mezzo metro basterebbe per la temperatura, e il registro delle linee annota che i sessanta metri sono stati scelti per la radiazione invece che per il clima.
 
 | Grandezza | Valore |
 |---|---|

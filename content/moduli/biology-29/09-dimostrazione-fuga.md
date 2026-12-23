@@ -111,7 +111,7 @@ L'ultima riga è una correzione piccola, e il registro delle sorgenti annota che
 
 ## L'estensione a un corpo in orbita {#orbita}
 
-La dimostrazione fornisce la velocità necessaria a sfuggire alla gravità di un corpo isolato, mentre Encelado orbita attorno a Saturno a centoottantanovemila chilometri dal centro del pianeta, dentro un campo gravitazionale assai più intenso del proprio. Una particella che lasci la superficie con poco più di duecentoquaranta metri al secondo sfugge al satellite, e resta legata a Saturno, su un'orbita propria che la porta a incrociare quella di Encelado. Questo spiega la forma dell'anello E, che è una struttura tenue estesa per centinaia di migliaia di chilometri con la densità massima all'altezza dell'orbita del satellite.
+La dimostrazione fornisce la velocità necessaria a sfuggire alla gravità di un corpo isolato, mentre Encelado orbita attorno a Saturno a duecentotrentottomila chilometri dal centro del pianeta, dentro un campo gravitazionale assai più intenso del proprio. Una particella che lasci la superficie con poco più di duecentoquaranta metri al secondo sfugge al satellite, e resta legata a Saturno, su un'orbita propria che la porta a incrociare quella di Encelado. Questo spiega la forma dell'anello E, che è una struttura tenue estesa per centinaia di migliaia di chilometri con la densità massima all'altezza dell'orbita del satellite.
 
 Il confine entro cui la gravità del satellite prevale si chiama raggio di Hill e vale approssimativamente
 

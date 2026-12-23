@@ -67,7 +67,7 @@ Il quinto passaggio è quello che l'esercitazione serve a far svolgere, perché 
 | 60 min | 24 | 46 |
 | 24 h | 31 | 52 |
 
-I tubi di ferro crescono più in fretta, e la ragione è la solubilità: il solfato di ferro si scioglie più rapidamente del cloruro di calcio, quindi il getto interno è più forte.
+I tubi di ferro crescono più in fretta, e la ragione più probabile sta nella membrana: quella di silicato di ferro è più fragile e si rompe spesso, quindi il getto interno riparte di continuo.
 
 La crescita rallenta nel tempo in entrambi i casi, perché la pressione osmotica diminuisce mentre il sale si consuma.
 
@@ -90,7 +90,7 @@ La seconda riga mostra un massimo: la crescita accelera nei primi venti minuti, 
 | liquido interno di un tubo di ferro, prelevato forando | 3,5 |
 | liquido interno di un tubo di calcio | 6,5 |
 
-La differenza fra interno ed esterno di un tubo di ferro supera le otto unità di pH, cioè un rapporto di cento milioni fra le concentrazioni di ioni idrogeno.
+La differenza fra interno ed esterno di un tubo di ferro raggiunge le otto unità di pH, cioè un rapporto di cento milioni fra le concentrazioni di ioni idrogeno.
 
 Il gradiente è molto maggiore di quello di un camino alcalino reale, dove la differenza vale tre o quattro unità, e questa è la prima differenza che l'esercitazione mette in evidenza.
 

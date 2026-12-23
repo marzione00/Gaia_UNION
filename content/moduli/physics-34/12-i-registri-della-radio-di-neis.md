@@ -32,7 +32,7 @@ Matilde calcola gli intervalli fra un massimo e il successivo: 17,16, 17,13, 17,
 
 ## Il giorno della stella {#giorno}
 
-I registri contengono anche il ricevitore puntato verso la stella, che segnava il proprio massimo quando la stella era più alta nel cielo della sonda. Quei massimi si ripetono ogni 17,22 ore: è il giorno solare, quello che la colonia usa per i suoi turni. La differenza fra i due giorni, circa 0,07 ore, poco più di quattro minuti, è la stessa che Karl Jansky notò sulla Terra fra i 24 ore del Sole e le 23 ore e 56 minuti del fruscio della Galassia. Il motivo è il moto del pianeta lungo l'orbita: in un giorno il pianeta avanza di un piccolo arco attorno alla stella, e per riportare la stella allo stesso punto del cielo deve ruotare un poco più di un giro completo.
+I registri contengono anche il ricevitore puntato verso la stella, che segnava il proprio massimo quando la stella era più alta nel cielo della sonda. Quei massimi si ripetono ogni 17,22 ore: è il giorno solare, quello che la colonia usa per i suoi turni. La differenza fra i due giorni, circa 0,07 ore, poco più di quattro minuti, è la stessa che Karl Jansky notò sulla Terra fra le 24 ore del Sole e le 23 ore e 56 minuti del fruscio della Galassia. Il motivo è il moto del pianeta lungo l'orbita: in un giorno il pianeta avanza di un piccolo arco attorno alla stella, e per riportare la stella allo stesso punto del cielo deve ruotare un poco più di un giro completo.
 
 ## La lunghezza dell'anno {#anno}
 

@@ -32,7 +32,7 @@ $$ \vec g = \frac{\vec F}{m} . $$
 
 Il campo si misura in newton per chilogrammo, un'unità equivalente al metro al secondo quadrato, perché il campo è anche l'accelerazione di un corpo in caduta libera in quel punto. Il campo è una proprietà dello spazio attorno al pianeta, presente anche dove manca un corpo che lo senta: il pianeta riempie lo spazio di una grandezza vettoriale, diretta verso il suo centro, la cui intensità diminuisce con la distanza. Il concetto di campo, sviluppato nell'Ottocento, risponde in parte al disagio di Newton per l'azione a distanza: un corpo risente del campo nel punto in cui si trova.
 
-I geofisici misurano le piccole variazioni del campo in milligal: un milligal è un centomillesimo di metro al secondo quadrato, e un buon gravimetro distingue un centesimo di milligal, una parte su un miliardo del campo del pianeta.
+I geofisici misurano le piccole variazioni del campo in milligal: un milligal è un centomillesimo di metro al secondo quadrato, e un buon gravimetro distingue un centesimo di milligal, circa una parte su cento milioni del campo del pianeta.
 
 ## Massa e peso {#peso}
 
@@ -52,7 +52,7 @@ Fuori dal pianeta, a quota $h$ sopra la superficie, il campo vale
 
 $$ g(h) = \frac{G M}{(R + h)^2} = g_0 \left( \frac{R}{R + h} \right)^2 . $$
 
-Per piccole quote la diminuzione è quasi lineare: il campo cala di circa $2g/R$ per ogni metro di salita. Sul pianeta questo gradiente vale circa {{fa|3}} milligal per metro, quasi lo stesso valore della Terra, perché il pianeta, più piccolo, ha anche una gravità più bassa. Sulla cima dell'isola, a 1200 m d'altezza, il campo è più basso che al livello del mare di circa {{dh|0}} milligal, quattro parti su diecimila: poco, ma ben misurabile. La montagna stessa, con la sua massa, attrae il gravimetro verso il basso e compensa in parte la diminuzione, e i geofisici ne tengono conto con una correzione.
+Per piccole quote la diminuzione è quasi lineare: il campo cala di circa $2g/R$ per ogni metro di salita. Sul pianeta questo gradiente vale circa {{fa|3}} milligal per metro, quasi lo stesso valore della Terra, perché il pianeta, più piccolo, ha anche una gravità più bassa. Sulla cima dell'isola, a 1200 m d'altezza, il campo è più basso che al livello del mare di circa {{dh|0}} milligal, cinque parti su diecimila: poco, ma ben misurabile. La montagna stessa, con la sua massa, attrae il gravimetro verso il basso e compensa in parte la diminuzione, e i geofisici ne tengono conto con una correzione.
 
 ## Scendere nel pozzo {#scendere}
 

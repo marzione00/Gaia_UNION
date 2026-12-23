@@ -40,7 +40,7 @@ Un colono obietta che il regolamento dice «si chiude se», e lascia quindi aper
 
 ## I grafici che esagerano {#grafici}
 
-L'autore dell'avviso aveva allegato un grafico a barre: la barra di questo mese era alta il doppio di quella del mese scorso. Ottavio lo mostra all'assemblea e indica l'asse verticale, che cominciava da 1,5 fratture invece che da zero. Con l'asse tagliato, la differenza fra 2 e 3 fratture appare come una differenza fra 0,5 e 1,5, cioè un triplo. Lo stesso dato, disegnato con l'asse che parte da zero, mostra due barre di altezza 2 e 3, e il cambiamento appare per quello che è.
+L'autore dell'avviso aveva allegato un grafico a barre: la barra di questo mese era alta il triplo di quella del mese scorso. Ottavio lo mostra all'assemblea e indica l'asse verticale, che cominciava da 1,5 fratture invece che da zero. Con l'asse tagliato, la differenza fra 2 e 3 fratture appare come una differenza fra 0,5 e 1,5, cioè un triplo. Lo stesso dato, disegnato con l'asse che parte da zero, mostra due barre di altezza 2 e 3, e il cambiamento appare per quello che è.
 
 Un asse tagliato è a volte legittimo, quando si vogliono mostrare piccole variazioni di una grandezza che non si avvicina mai allo zero, come una temperatura in kelvin o la pressione al suolo di un giorno qualsiasi. In quel caso però il taglio va segnalato con un simbolo sull'asse e i valori vanno scritti accanto alle barre. Dario annota per il giornale una seconda regola: prima di leggere l'altezza di una barra, leggere da dove parte il suo asse. Aggiunge che la stessa cautela vale per le mappe a colori dei bollettini, dove una scala cromatica scelta male può trasformare una variazione di un grado in un contrasto violento fra il blu e il rosso.
 

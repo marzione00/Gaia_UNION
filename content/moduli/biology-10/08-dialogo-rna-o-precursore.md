@@ -7,7 +7,7 @@ livello: approfondisci
 minuti: 40
 luogo: sito:osservatorio
 concetti: TNA; PNA; ribozima polimerasi; soglia d'errore; evoluzione in provetta
-fonti: J. W. Szostak, Journal of Systems Chemistry 3, 2 (2012); H. Yu et al., Nature Chemistry 4, 183 (2012); Libro della galassia, capitolo «Il mondo a RNA», sezione Da dove viene l'RNA?
+fonti: J. W. Szostak, Journal of Systems Chemistry 3, 2 (2012); H. Yu et al., Nature Chemistry 4, 183 (2012); Y. Wang et al., Journal of the American Chemical Society 143, 8154 (2021); Libro della galassia, capitolo «Il mondo a RNA», sezione Da dove viene l'RNA?
 c-gr: g/9.81
 ---
 
@@ -21,7 +21,7 @@ Sorokina sostiene che l'RNA sia stato il primo polimero genetico, con quattro ar
 
 **Secondo argomento: la parsimonia.** Postulare un polimero che non esiste e non ha lasciato traccia aggiunge un'entità senza spiegare nulla di nuovo.
 
-**Terzo argomento: la catalisi.** L'RNA catalizza, e nessun precursore proposto ha mai mostrato attività catalitica apprezzabile.
+**Terzo argomento: la catalisi.** L'RNA catalizza decine di reazioni diverse, mentre dai precursori proposti si sono ottenuti pochi catalizzatori, lenti e nati in laboratorio.
 
 **Quarto argomento: la transizione.** Passare da un polimero all'altro richiede un meccanismo di trasferimento dell'informazione, cioè un problema in più invece che in meno.
 
@@ -39,7 +39,7 @@ Rahimi sostiene che un polimero più semplice abbia preceduto l'RNA, con quattro
 
 **Quarto argomento: l'assenza di tracce non è un argomento.** Un polimero sostituito completamente non lascerebbe fossili, quindi la loro assenza è attesa invece che informativa.
 
-L'obiezione che Rahimi riconosce riguarda la catalisi: nessun ribozima equivalente è stato ottenuto con il TNA, quindi un mondo a TNA avrebbe geni e nessun enzima.
+L'obiezione che Rahimi riconosce riguarda la catalisi: i catalizzatori di TNA ottenuti dal 2021 sono pochi, tagliano o uniscono catene di RNA e nessuno copia il TNA, quindi un mondo a TNA avrebbe geni e quasi nessun enzima.
 
 ## I numeri del confronto {#numeri}
 
@@ -49,10 +49,10 @@ L'obiezione che Rahimi riconosce riguarda la catalisi: nessun ribozima equivalen
 | stabilità in acqua | bassa | maggiore di 5 volte | alta |
 | forma doppie eliche con l'RNA | sì | sì | sì |
 | aptameri ottenuti in provetta | molti | alcuni | pochi |
-| ribozimi catalitici ottenuti | molti | nessuno | nessuno |
+| catalizzatori ottenuti in provetta | molti | pochi, dal 2021 | nessuno |
 | tracce nelle cellule attuali | ovunque | nessuna | nessuna |
 
-Le righe si dividono tre a tre: i precursori vincono su sintesi e stabilità, l'RNA su catalisi e tracce.
+I precursori vincono sulla sintesi e sulla stabilità, l'RNA sugli aptameri, sulla catalisi e sulle tracce, e la terza riga è in parità.
 
 La riga della catalisi è quella su cui il verbale registra il disaccordo più netto, perché Sorokina la considera decisiva e Rahimi la considera una questione di sforzo di ricerca.
 
@@ -62,11 +62,11 @@ Il verbale registra due punti condivisi.
 
 **Primo punto.** Il problema dell'origine dei nucleotidi resta, quale che sia il primo polimero, perché anche un mondo a TNA richiede basi azotate e fosfati.
 
-**Secondo punto.** La questione è sperimentale: ottenere un ribozima di TNA la deciderebbe in un verso, e dimostrare una sintesi prebiotica efficiente dei nucleotidi di RNA la deciderebbe nell'altro.
+**Secondo punto.** La questione è sperimentale: ottenere un TNA capace di copiare altro TNA la sposterebbe in un verso, e dimostrare una sintesi prebiotica efficiente dei nucleotidi di RNA la sposterebbe nell'altro.
 
 | Esito sperimentale | Conseguenza |
 |---|---|
-| ribozima di TNA ottenuto | il precursore diventa plausibile |
+| TNA che copia TNA ottenuto | il precursore diventa plausibile |
 | sintesi prebiotica di nucleotidi migliorata | l'RNA diretto diventa plausibile |
 | nessuno dei due | la questione resta aperta |
 | entrambi | servono criteri nuovi |
@@ -85,7 +85,7 @@ Un precursore più stabile lascia invariata la precisione, quindi lascia ferma a
 |---|---|---|---|
 | RNA, copiatura su stampo | bassa | 0,95-0,975 | 45-90 |
 | RNA, con ribozima polimerasi | bassa | 0,99 | 230 |
-| TNA, copiatura su stampo | maggiore | 0,96 circa | 55 circa |
+| TNA, copiatura su stampo | maggiore | 0,96 circa | 56 circa |
 
 La terza riga mostra che il guadagno in stabilità non si traduce in guadagno di informazione conservabile, e Vogt ne trae la conclusione che il problema della precisione è indipendente dalla scelta del polimero.
 
@@ -97,7 +97,7 @@ Il verbale si chiude con l'elenco degli esperimenti che sposterebbero la discuss
 
 | Esperimento | Se riesce | Se fallisce ripetutamente |
 |---|---|---|
-| ribozima catalitico di TNA | il precursore diventa plausibile | l'argomento di Sorokina si rafforza |
+| TNA che copia altro TNA | il precursore diventa plausibile | l'argomento di Sorokina si rafforza |
 | via prebiotica completa ai quattro ribonucleotidi | l'RNA diretto diventa plausibile | l'argomento di Rahimi si rafforza |
 | copiatura di RNA su stampo di TNA e viceversa | la transizione fra i due è dimostrata | la transizione resta ipotetica |
 | traccia di TNA in qualche organismo | il precursore diventa quasi certo | nulla, l'assenza era attesa |
@@ -108,13 +108,13 @@ Questa asimmetria è il motivo per cui Rahimi considera la ricerca di tracce una
 
 | Criterio per scegliere un esperimento | Esperimenti che lo soddisfano |
 |---|---|
-| entrambi gli esiti sono informativi | ribozima di TNA, via ai ribonucleotidi |
+| entrambi gli esiti sono informativi | TNA che copia TNA, via ai ribonucleotidi |
 | solo l'esito positivo è informativo | ricerca di tracce |
 | l'esito dipende dallo sforzo investito | tutti quelli di sintesi |
 
 La terza riga introduce la difficoltà che il verbale registra come irrisolta: un fallimento ripetuto in chimica di sintesi non dimostra l'impossibilità, perché resta sempre la possibilità che nessuno abbia ancora provato la condizione giusta.
 
-Sorokina ne trae che la questione del primo polimero resterà aperta a lungo, e Vogt aggiunge che resterà aperta anche dopo che un ribozima di TNA sarà ottenuto, perché mostrerebbe che il TNA poteva funzionare e non che abbia funzionato.
+Sorokina ne trae che la questione del primo polimero resterà aperta a lungo, e Vogt aggiunge che resterà aperta anche dopo che un TNA capace di copiarsi sarà ottenuto, perché mostrerebbe che il TNA poteva funzionare e non che abbia funzionato.
 
 Il verbale chiude con la formula che la colonia usa da tre stagioni: gli esperimenti stabiliscono il possibile, la storia resta congetturale.
 
@@ -123,7 +123,7 @@ Il verbale chiude con la formula che la colonia usa da tre stagioni: gli esperim
 ::: esercizio Le due obiezioni [base]
 Quale obiezione riconosce ciascuno alla propria posizione?
 >>> soluzione
-Sorokina riconosce che i nucleotidi sono difficili da sintetizzare e che il ribosio è fragile. Rahimi riconosce che nessun ribozima è stato ottenuto con un precursore, quindi un mondo a TNA avrebbe geni senza enzimi.
+Sorokina riconosce che i nucleotidi sono difficili da sintetizzare e che il ribosio è fragile. Rahimi riconosce che i catalizzatori di TNA sono pochi e che nessuno copia il TNA, quindi un mondo a TNA avrebbe geni e quasi nessun enzima.
 :::
 
 ::: esercizio L'assenza di tracce [medio]

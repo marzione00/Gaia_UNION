@@ -51,13 +51,13 @@ con energie di attivazione $E_a$ in avanti e $E'_a$ all'indietro. Il rapporto fr
 
 $$\frac{k_1}{k_{-1}} = \frac{A_1}{A_{-1}}\exp\!\left[-\frac{E_a - E'_a}{RT}\right] ,$$
 
-e la differenza $E_a - E'_a$ è, come il primo capitolo ha mostrato, il dislivello fra reagenti e prodotti, cioè l'entalpia di reazione.
+e la differenza $E_a - E'_a$ è, come il primo modulo ha mostrato, il dislivello fra reagenti e prodotti, cioè l'entalpia di reazione.
 
 Un catalizzatore abbassa la cima della collina di una quantità $\delta$. Poiché la cima è una sola, entrambe le energie di attivazione calano della stessa quantità: $E_a$ diventa $E_a - \delta$ ed $E'_a$ diventa $E'_a - \delta$. La loro differenza resta identica, e quindi il rapporto $k_1/k_{-1}$, cioè la costante di equilibrio, resta identico.
 
 $$\frac{(E_a - \delta) - (E'_a - \delta)}{RT} = \frac{E_a - E'_a}{RT}$$
 
-È la dimostrazione dell'affermazione che il capitolo sui catalizzatori ha enunciato: un catalizzatore cambia il tempo necessario per arrivare all'equilibrio, e lascia esattamente dov'era la posizione di quell'equilibrio.
+È la dimostrazione dell'affermazione che il modulo sui catalizzatori ha enunciato: un catalizzatore cambia il tempo necessario per arrivare all'equilibrio, e lascia esattamente dov'era la posizione di quell'equilibrio.
 
 ## Quarta: perché l'esponenziale {#perche}
 

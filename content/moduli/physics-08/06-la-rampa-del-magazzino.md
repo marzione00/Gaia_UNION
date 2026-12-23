@@ -40,7 +40,7 @@ Le velocità misurate sono sempre minori di quelle previste, come ci si aspetta 
 
 Per l'altezza di 60 cm, il carrello perde un'energia potenziale $m g h$ di circa {{ep|2}} J e arriva alla base con un'energia cinetica di circa {{ek|2}} J. La differenza, circa {{dl|2}} J, è l'energia sottratta dall'attrito lungo i tre metri della rampa, cioè il lavoro, cambiato di segno, delle forze dissipative. Ripetendo il conto per le altre altezze, la classe trova valori molto simili: 1,29 J, 1,25 J, 1,27 J e 1,29 J, dalla discesa più bassa alla più alta.
 
-Il risultato ha una spiegazione semplice. Il lavoro dell'attrito è il prodotto della forza di attrito per la lunghezza percorsa, e la lunghezza è sempre la stessa, tre metri. La forza di attrito volvente è proporzionale alla forza normale, che vale $m g \cos\theta$ e cambia pochissimo per inclinazioni di pochi gradi. L'energia perduta dovrebbe quindi essere quasi indipendente dall'altezza, con una diminuzione di un paio di centesimi di joule fra la rampa meno inclinata e la più inclinata, e i dati, entro le loro incertezze, lo confermano.
+Il risultato ha una spiegazione semplice. Il lavoro dell'attrito è il prodotto della forza di attrito per la lunghezza percorsa, e la lunghezza è sempre la stessa, tre metri. La forza di attrito volvente è proporzionale alla forza normale, che vale $m g \cos\theta$ e cambia pochissimo per inclinazioni di pochi gradi. L'energia perduta dovrebbe quindi essere quasi indipendente dall'altezza, con una diminuzione di circa tre centesimi di joule fra la rampa meno inclinata e la più inclinata, e i dati, entro le loro incertezze, lo confermano.
 
 ## Il coefficiente di attrito {#coefficiente}
 

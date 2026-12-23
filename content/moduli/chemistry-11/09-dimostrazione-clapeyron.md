@@ -57,13 +57,13 @@ Il grafico del logaritmo della pressione in funzione dell'inverso della temperat
 
 ## Controllare le ipotesi {#controllo}
 
-Kaito chiede quanto siano buone le approssimazioni. Mariam fa i conti per l'acqua a cento gradi. Una mole di liquido occupa 18,8 millilitri, una di vapore 30,6 litri: trascurare il liquido sbaglia del sei centesimi per cento. Il vapore saturo a cento gradi ha un fattore di compressibilità di circa 0,985: l'ipotesi del gas ideale sbaglia dell'un per cento e mezzo. L'entalpia di vaporizzazione vale 45,0 kilojoule per mole a zero gradi e 40,7 a cento: su intervalli di qualche decina di gradi cambia di pochi per cento. Su intervalli larghi conviene usare il valore medio dell'intervallo.
+Kaito chiede quanto siano buone le approssimazioni. Mariam fa i conti per l'acqua a cento gradi. Una mole di liquido occupa 18,8 millilitri, una di vapore 30,6 litri: trascurare il liquido sbaglia di sei centesimi di punto percentuale. Il vapore saturo a cento gradi ha un fattore di compressibilità di circa 0,985: l'ipotesi del gas ideale sbaglia dell'uno e mezzo per cento. L'entalpia di vaporizzazione vale 45,0 kilojoule per mole a zero gradi e 40,7 a cento: su intervalli di qualche decina di gradi cambia di pochi per cento. Su intervalli larghi conviene usare il valore medio dell'intervallo.
 
 Con i numeri dell'acqua a cento gradi, la pendenza della curva della tensione di vapore vale
 
 $$\frac{dP}{dT} = \frac{101\,325 \times 40\,660}{8{,}314 \times 373{,}15^2} \approx 3560\ \text{Pa/K} .$$
 
-Le tabelle danno 3630: l'approssimazione sbaglia del due per cento, in accordo con le stime delle due ipotesi.
+Le tabelle danno 3620: l'approssimazione sbaglia di meno del due per cento, in accordo con le stime delle due ipotesi.
 
 ## Perché per la fusione serve la forma esatta {#fusione}
 

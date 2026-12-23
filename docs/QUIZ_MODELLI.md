@@ -4,7 +4,7 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 2598 su 125 unità delle 125 con moduli, per una riserva di 124.217.918 quesiti concreti. I concetti coperti sono 2344 dei 2344 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 2598 su 125 unità delle 125 con moduli, per una riserva di 124.217.743 quesiti concreti. I concetti coperti sono 2344 dei 2344 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
@@ -94,7 +94,7 @@ Finora i modelli sono 2598 su 125 unità delle 125 con moduli, per una riserva d
 | math-p11 | 18 | 19.540 | 18 | 18 | nessuno |
 | math-p12 | 18 | 5828 | 18 | 18 | nessuno |
 | physics-01 | 24 | 3967 | 18 | 18 | nessuno |
-| physics-02 | 23 | 371.152 | 20 | 20 | nessuno |
+| physics-02 | 23 | 371.160 | 20 | 20 | nessuno |
 | physics-03 | 22 | 2901 | 18 | 18 | nessuno |
 | physics-04 | 23 | 1769 | 18 | 18 | nessuno |
 | physics-05 | 21 | 3320 | 18 | 18 | nessuno |
@@ -107,10 +107,10 @@ Finora i modelli sono 2598 su 125 unità delle 125 con moduli, per una riserva d
 | physics-12 | 20 | 2109 | 16 | 16 | nessuno |
 | physics-13 | 20 | 1867 | 16 | 16 | nessuno |
 | physics-14 | 19 | 5133 | 16 | 16 | nessuno |
-| physics-15 | 20 | 2759 | 16 | 16 | nessuno |
+| physics-15 | 20 | 2402 | 16 | 16 | nessuno |
 | physics-16 | 24 | 1492 | 20 | 20 | nessuno |
 | physics-17 | 19 | 1295 | 16 | 16 | nessuno |
-| physics-18 | 20 | 3237 | 16 | 16 | nessuno |
+| physics-18 | 20 | 3236 | 16 | 16 | nessuno |
 | physics-19 | 20 | 6518 | 16 | 16 | nessuno |
 | physics-20 | 21 | 4215 | 16 | 16 | nessuno |
 | physics-21 | 20 | 7729 | 16 | 16 | nessuno |
@@ -120,19 +120,19 @@ Finora i modelli sono 2598 su 125 unità delle 125 con moduli, per una riserva d
 | physics-25 | 20 | 1412 | 16 | 16 | nessuno |
 | physics-26 | 18 | 1489 | 14 | 14 | nessuno |
 | physics-27 | 16 | 1248 | 12 | 12 | nessuno |
-| physics-28 | 17 | 1187 | 12 | 12 | nessuno |
+| physics-28 | 17 | 1311 | 12 | 12 | nessuno |
 | physics-29 | 16 | 1359 | 12 | 12 | nessuno |
-| physics-30 | 16 | 1129 | 12 | 12 | nessuno |
+| physics-30 | 16 | 993 | 12 | 12 | nessuno |
 | physics-31 | 16 | 1108 | 12 | 12 | nessuno |
 | physics-32 | 16 | 1479 | 12 | 12 | nessuno |
 | physics-33 | 16 | 3097 | 12 | 12 | nessuno |
 | physics-34 | 16 | 1725 | 12 | 12 | nessuno |
-| physics-35 | 16 | 1257 | 12 | 12 | nessuno |
-| physics-36 | 16 | 1044 | 12 | 12 | nessuno |
+| physics-35 | 16 | 1340 | 12 | 12 | nessuno |
+| physics-36 | 16 | 1068 | 12 | 12 | nessuno |
 | physics-37 | 16 | 1176 | 12 | 12 | nessuno |
-| physics-38 | 16 | 1173 | 12 | 12 | nessuno |
-| physics-39 | 16 | 1614 | 12 | 12 | nessuno |
-| physics-40 | 16 | 1115 | 12 | 12 | nessuno |
+| physics-38 | 16 | 1160 | 12 | 12 | nessuno |
+| physics-39 | 16 | 1599 | 12 | 12 | nessuno |
+| physics-40 | 16 | 1223 | 12 | 12 | nessuno |
 
 ## biology-01
 
@@ -2604,7 +2604,7 @@ Difficoltà: 9 base, 11 media, 4 alta.
 | `pf02-lorentz` | forza di Lorentz | alta | 100 | 784 | campo magnetico e forza di Lorentz; prodotto vettoriale |
 | `pf02-radianti` | radianti | base | 60 | 32 | trigonometria e radianti |
 | `pf02-rotta` | angoli di rotta | media | 80 | 64 | coordinate polari e angoli di rotta; navigazione stimata |
-| `pf02-incertezza-vettore` | incertezza di un vettore | alta | 90 | 35 | incertezza delle misure vettoriali; componenti cartesiane |
+| `pf02-incertezza-vettore` | incertezza di un vettore | alta | 90 | 43 | incertezza delle misure vettoriali; componenti cartesiane |
 | `pf02-riferimento` | sistemi di riferimento | media | 80 | 23 | sistemi di riferimento; velocità relativa |
 | `pf02-stimata` | navigazione stimata | alta | 100 | 176 | navigazione stimata; somma e differenza di vettori |
 | `ag-p02-somma` | quanto può valere una somma | base | 60 | 37 | somma e differenza di vettori; modulo, direzione e verso |
@@ -2975,7 +2975,7 @@ Difficoltà: 4 base, 8 media, 7 alta.
 | `pf15-aerostato` | aerostati | alta | 130 | 54 | aerostati; galleggiamento nei gas |
 | `pf15-centro-spinta` | baricentro e centro di spinta | media | 110 | 99 | baricentro e centro di spinta |
 | `pf15-metacentro` | metacentro | alta | 130 | 115 | metacentro; stabilità del galleggiamento |
-| `pf15-stabilita-galleggiamento` | stabilità del galleggiamento | alta | 130 | 619 | stabilità del galleggiamento; metacentro |
+| `pf15-stabilita-galleggiamento` | stabilità del galleggiamento | alta | 130 | 262 | stabilità del galleggiamento; metacentro |
 | `pf15-velocita-limite-immerso` | velocità limite di un corpo immerso | alta | 130 | 720 | velocità limite di un corpo immerso; peso efficace |
 | `ag-p15-ferro` | nave di ferro | base | 60 | 39 | galleggiamento; densità relativa |
 | `ag-p15-ghiac` | il ghiaccio che fonde | media | 75 | 20 | volume spostato; frazione immersa |
@@ -3056,7 +3056,7 @@ Difficoltà: 4 base, 9 media, 6 alta.
 | `pf18-equipartizione` | equipartizione dell’energia | alta | 120 | 37 | equipartizione dell'energia |
 | `pf18-velocita-quadratica` | velocità quadratica media | alta | 130 | 24 | velocità quadratica media; teoria cinetica della pressione |
 | `pf18-maxwell` | distribuzione di Maxwell-Boltzmann | media | 110 | 70 | distribuzione di Maxwell-Boltzmann |
-| `pf18-cammino-libero` | cammino libero medio | alta | 130 | 25 | cammino libero medio |
+| `pf18-cammino-libero` | cammino libero medio | alta | 130 | 24 | cammino libero medio |
 | `pf18-diffusione` | diffusione | alta | 130 | 33 | diffusione |
 | `pf18-barometrica` | distribuzione barometrica | alta | 130 | 60 | distribuzione barometrica |
 | `pf18-gas-reali` | gas reali | media | 120 | 98 | gas reali |
@@ -3317,7 +3317,7 @@ Difficoltà: 3 base, 9 media, 4 alta.
 | `pf28-coerenza` | coerenza | media | 110 | 63 | coerenza |
 | `pf28-young` | esperimento di Young | alta | 130 | 98 | esperimento di Young |
 | `pf28-intensita-frange` | intensità delle frange | media | 120 | 83 | intensità delle frange |
-| `pf28-film-sottili` | interferenza nei film sottili | alta | 130 | 100 | interferenza nei film sottili |
+| `pf28-film-sottili` | interferenza nei film sottili | alta | 130 | 224 | interferenza nei film sottili |
 | `pf28-antiriflesso` | strati antiriflesso | alta | 130 | 27 | strati antiriflesso e specchi dielettrici |
 | `pf28-michelson` | interferometro di Michelson | alta | 130 | 50 | interferometro di Michelson |
 | `pf28-misure-lunghezza` | misure di lunghezza con la luce | alta | 130 | 26 | misure di lunghezza con la luce |
@@ -3361,15 +3361,15 @@ Difficoltà: 2 base, 7 media, 7 alta.
 | `pf30-emissivita` | irraggiamento ed emissività | media | 110 | 61 | irraggiamento ed emissività |
 | `pf30-corpo-nero` | corpo nero | media | 120 | 72 | corpo nero; legge di Stefan-Boltzmann |
 | `pf30-planck` | legge di Planck e quanti | media | 120 | 52 | legge di Planck e quanti |
-| `pf30-wien` | legge di Wien | media | 120 | 56 | legge di Wien |
+| `pf30-wien` | legge di Wien | media | 120 | 49 | legge di Wien |
 | `pf30-stefan` | legge di Stefan-Boltzmann | alta | 130 | 79 | legge di Stefan-Boltzmann; corpo nero |
 | `pf30-fotoni-sorgente` | fotoni di una sorgente | alta | 130 | 105 | fotoni di una sorgente |
 | `pf30-luminosita-stella` | temperatura, raggio e luminosità delle stelle | alta | 140 | 71 | temperatura, raggio e luminosità delle stelle |
 | `pf30-indice-colore` | indice di colore e classi spettrali | media | 130 | 102 | indice di colore e classi spettrali |
 | `pf30-hr` | diagramma di Hertzsprung-Russell | alta | 140 | 56 | diagramma di Hertzsprung-Russell |
-| `pf30-temperatura-equilibrio` | temperatura di equilibrio dei pianeti | alta | 140 | 192 | temperatura di equilibrio dei pianeti |
+| `pf30-temperatura-equilibrio` | temperatura di equilibrio dei pianeti | alta | 140 | 96 | temperatura di equilibrio dei pianeti |
 | `pf30-serra` | effetto serra | media | 130 | 72 | effetto serra |
-| `pf30-fondo-cosmico` | fondo cosmico di microonde | alta | 140 | 70 | fondo cosmico di microonde |
+| `pf30-fondo-cosmico` | fondo cosmico di microonde | alta | 140 | 37 | fondo cosmico di microonde |
 | `ag-p30-colore` | stelle rosse, stelle blu | base | 60 | 21 | legge di Wien; indice di colore e classi spettrali |
 | `ag-p30-hr` | fredda e luminosa | media | 75 | 39 | diagramma di Hertzsprung-Russell; temperatura, raggio e luminosità delle stelle |
 | `ag-p30-serra` | coperte e pianeti | base | 60 | 40 | effetto serra; temperatura di equilibrio dei pianeti |
@@ -3473,10 +3473,10 @@ Difficoltà: 3 base, 8 media, 5 alta.
 
 | Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
 |---|---|---|---:|---:|---|
-| `pf35-gauss-magnetismo` | legge di Gauss per il magnetismo | media | 110 | 77 | legge di Gauss per il magnetismo |
+| `pf35-gauss-magnetismo` | legge di Gauss per il magnetismo | media | 110 | 70 | legge di Gauss per il magnetismo |
 | `pf35-monopoli` | monopoli magnetici | media | 120 | 90 | monopoli magnetici |
 | `pf35-corrente-spostamento` | corrente di spostamento | alta | 130 | 102 | corrente di spostamento |
-| `pf35-maxwell` | equazioni di Maxwell | media | 120 | 38 | equazioni di Maxwell |
+| `pf35-maxwell` | equazioni di Maxwell | media | 120 | 128 | equazioni di Maxwell |
 | `pf35-velocita-luce` | velocità della luce dalle costanti | alta | 130 | 33 | velocità della luce dalle costanti |
 | `pf35-momento-elettrone` | momento magnetico dell’elettrone | alta | 130 | 288 | momento magnetico dell'elettrone |
 | `pf35-diamagnetismo` | diamagnetismo | media | 120 | 103 | diamagnetismo |
@@ -3500,7 +3500,7 @@ Difficoltà: 2 base, 8 media, 6 alta.
 | `pf36-simultaneita` | relatività della simultaneità | media | 120 | 30 | relatività della simultaneità |
 | `pf36-dilatazione-tempi` | dilatazione dei tempi | alta | 130 | 76 | dilatazione dei tempi |
 | `pf36-contrazione` | contrazione delle lunghezze | alta | 130 | 98 | contrazione delle lunghezze |
-| `pf36-lorentz` | trasformazioni di Lorentz | alta | 140 | 74 | trasformazioni di Lorentz |
+| `pf36-lorentz` | trasformazioni di Lorentz | alta | 140 | 98 | trasformazioni di Lorentz |
 | `pf36-intervallo` | intervallo e diagramma di Minkowski | alta | 140 | 51 | intervallo e diagramma di Minkowski |
 | `pf36-composizione` | composizione delle velocità | alta | 140 | 100 | composizione delle velocità |
 | `pf36-doppler` | effetto Doppler relativistico | alta | 140 | 28 | effetto Doppler relativistico |
@@ -3551,7 +3551,7 @@ Difficoltà: 2 base, 4 media, 10 alta.
 | `pf38-alfa` | decadimento alfa ed effetto tunnel | media | 120 | 63 | decadimento alfa ed effetto tunnel |
 | `pf38-beta` | decadimento beta e neutrini | media | 120 | 70 | decadimento beta e neutrini |
 | `pf38-datazione` | datazione radiometrica | alta | 130 | 139 | datazione radiometrica |
-| `pf38-carbonio` | carbonio-14 e isotopi cosmogenici | alta | 130 | 53 | carbonio-14 e isotopi cosmogenici |
+| `pf38-carbonio` | carbonio-14 e isotopi cosmogenici | alta | 130 | 40 | carbonio-14 e isotopi cosmogenici |
 | `pf38-dose` | dose di radiazione e protezione | media | 130 | 141 | dose di radiazione e protezione |
 | `pf38-goccia` | modello a goccia e numeri magici | alta | 140 | 43 | modello a goccia e numeri magici |
 | `ag-p38-dimez` | metà di che cosa | base | 60 | 59 | legge del decadimento e tempo di dimezzamento |
@@ -3574,7 +3574,7 @@ Difficoltà: 3 base, 9 media, 4 alta.
 | `pf39-cno` | ciclo CNO | alta | 140 | 30 | ciclo CNO |
 | `pf39-struttura-stelle` | struttura interna delle stelle | alta | 140 | 54 | struttura interna delle stelle |
 | `pf39-neutrini` | neutrini solari e oscillazioni | alta | 140 | 28 | neutrini solari e oscillazioni |
-| `pf39-massa-luminosita` | massa, luminosità e durata delle stelle | alta | 140 | 38 | massa, luminosità e durata delle stelle |
+| `pf39-massa-luminosita` | massa, luminosità e durata delle stelle | alta | 140 | 23 | massa, luminosità e durata delle stelle |
 | `pf39-elio` | fusione dell’elio e nucleosintesi | media | 130 | 22 | fusione dell'elio e nucleosintesi |
 | `pf39-lawson` | fusione controllata e criterio di Lawson | alta | 140 | 82 | fusione controllata e criterio di Lawson |
 | `ag-p39-legame` | fondere o spezzare | base | 60 | 40 | fissione e reazione a catena; fusione controllata e criterio di Lawson |
@@ -3592,7 +3592,7 @@ Difficoltà: 2 base, 5 media, 9 alta.
 | `pf40-annichilazione` | annichilazione e produzione di coppie | media | 120 | 64 | annichilazione e produzione di coppie |
 | `pf40-conservazione` | leptoni, adroni e leggi di conservazione | media | 120 | 108 | leptoni, adroni e leggi di conservazione |
 | `pf40-stranezza` | stranezza e multipletti | media | 120 | 95 | stranezza e multipletti |
-| `pf40-quark` | quark e confinamento | media | 120 | 48 | quark e confinamento |
+| `pf40-quark` | quark e confinamento | media | 120 | 156 | quark e confinamento |
 | `pf40-mediatori` | mediatori e modello standard | media | 120 | 78 | mediatori e modello standard |
 | `pf40-hubble` | espansione e legge di Hubble-Lemaître | alta | 130 | 110 | espansione e legge di Hubble-Lemaître |
 | `pf40-redshift` | spostamento verso il rosso cosmologico | alta | 130 | 30 | spostamento verso il rosso cosmologico |

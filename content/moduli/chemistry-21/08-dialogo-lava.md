@@ -7,7 +7,7 @@ livello: applica
 minuti: 30
 luogo: raro:lava
 concetti: acidi e basi forti; acidi deboli e costante di acidità; acidi e basi di Lewis; acidi poliprotici e acido carbonico; pH e pOH; diluizione e pH
-fonti: Libro della galassia, capitolo «Acidi, basi e pH», paragrafi sugli acidi forti, sugli acidi deboli e su Lewis; costanti di acidità a 25 °C da tabelle standard di chimica analitica (anidride solforosa $\mathrm{p}K_1 \approx 1{,}86$, anidride carbonica $\mathrm{p}K_1 \approx 6{,}35$)
+fonti: Libro della galassia, capitolo «Acidi, basi e pH», paragrafi sugli acidi forti, sugli acidi deboli e su Lewis; costanti di acidità a 25 °C da tabelle standard di chimica analitica (anidride solforosa pK₁ ≈ 1,86, anidride carbonica pK₁ ≈ 6,35)
 c-ka1s: 10^(-1.86)
 c-xs: (-ka1s+sqrt(ka1s^2+4*ka1s*0.01))/2
 c-phs: -log10(xs)
@@ -47,7 +47,7 @@ Il punto di osservazione sul Lago di lava è una piattaforma di roccia scura, a 
 
 **Davide.** Allora la mia conclusione era giusta per il motivo sbagliato?
 
-**Hana.** In parte. Il cloridrico va filtrato, ma l'anidride solforosa non è meno importante solo perché la tabella la chiama debole. E c'è un ultimo confronto che chiarisce le cose. Un'acqua satura di anidride carbonica a un'atmosfera, circa 0,034 moli per litro, ha pH di circa {{phc1|1}}. Una soluzione di acido cloridrico diecimila volte più diluita di quella di prima, $1{,}0 \times 10^{-4}$ moli per litro, ha pH 4,0. Un acido debole concentrato può essere più acido di un acido forte diluito.
+**Hana.** In parte. Il cloridrico va filtrato, ma l'anidride solforosa non è meno importante solo perché la tabella la chiama debole. E c'è un ultimo confronto che chiarisce le cose. Un'acqua satura di anidride carbonica a un'atmosfera, circa 0,034 moli per litro, ha pH di circa {{phc1|1}}. Una soluzione di acido cloridrico cento volte più diluita di quella di prima, $1{,}0 \times 10^{-4}$ moli per litro, ha pH 4,0. Un acido debole concentrato può essere più acido di un acido forte diluito.
 
 ## Il lettore giudica {#giudizio}
 

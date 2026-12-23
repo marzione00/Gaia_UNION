@@ -11,7 +11,7 @@ fonti: P. Sabatier, La catalyse en chimie organique, Béranger, Parigi, 1913, ca
 ---
 ## La sala dei profili {#sala}
 
-L'osservatorio di {{pianeta}} ha una sala riunioni con una parete bianca, e Olof Lindén la usa per disegnare profili di energia. Ci porta gli studenti più grandi di Ingvild Rasch con una proposta: «Il capitolo precedente ha detto quanto costa scavalcare la collina. Oggi vediamo come si fa a non scavalcarla.»
+L'osservatorio di {{pianeta}} ha una sala riunioni con una parete bianca, e Olof Lindén la usa per disegnare profili di energia. Ci porta gli studenti più grandi di Ingvild Rasch con una proposta: «Il modulo precedente ha detto quanto costa scavalcare la collina. Oggi vediamo come si fa a non scavalcarla.»
 
 ## Che cosa fa un catalizzatore {#cosa}
 
@@ -19,7 +19,7 @@ Un catalizzatore è una sostanza che accelera una reazione e si ritrova intatta 
 
 Il modo in cui agisce è semplice da enunciare: apre un cammino di reazione diverso, con un'energia di attivazione minore. Sul profilo di energia, la collina alta viene sostituita da una o più colline basse, con una valle in mezzo che corrisponde a un intermedio.
 
-Olof disegna i due profili sovrapposti e fa notare tre cose. I punti di partenza e di arrivo sono gli stessi: il catalizzatore non cambia l'entalpia della reazione. Abbassa entrambe le barriere, quella diretta e quella inversa, e quindi accelera tutte e due le reazioni della stessa frazione. E poiché lascia il dislivello intatto, lascia dov'era anche il punto in cui la reazione si ferma; la posizione dell'equilibrio resta quella, come i pianeti successivi mostreranno in dettaglio.
+Olof disegna i due profili sovrapposti e fa notare tre cose. I punti di partenza e di arrivo sono gli stessi: il catalizzatore non cambia l'entalpia della reazione. Abbassa entrambe le barriere, quella diretta e quella inversa, e quindi accelera tutte e due le reazioni dello stesso fattore. E poiché lascia il dislivello intatto, lascia dov'era anche il punto in cui la reazione si ferma; la posizione dell'equilibrio resta quella, come i pianeti successivi mostreranno in dettaglio.
 
 ## Quanto si guadagna {#guadagno}
 
@@ -37,7 +37,7 @@ Gli studenti notano la seconda colonna: il guadagno è maggiore a bassa temperat
 
 ## Intermedi e stati di transizione {#intermedi}
 
-La distinzione del primo capitolo torna qui con conseguenze pratiche. Lo stato di transizione sta sulla cima di una collina e dura una vibrazione; l'intermedio sta in una valle e dura abbastanza da essere, in alcuni casi, isolato e identificato.
+La distinzione del primo modulo torna qui con conseguenze pratiche. Lo stato di transizione sta sulla cima di una collina e dura una vibrazione; l'intermedio sta in una valle e dura abbastanza da essere, in alcuni casi, isolato e identificato.
 
 Un cammino catalizzato ha quasi sempre almeno un intermedio: il catalizzatore si lega al reagente, forma un composto che è una sostanza vera, e lo rilascia trasformato. Riconoscere quell'intermedio è il modo migliore per dimostrare un meccanismo catalitico, e molte scoperte di catalisi cominciano da una sostanza colorata che compare e scompare durante la reazione.
 
@@ -47,7 +47,7 @@ Si dice omogenea quando il catalizzatore sta nella stessa fase dei reagenti, di 
 
 I vantaggi sono il contatto perfetto, perché ogni molecola di catalizzatore è accessibile, e la possibilità di studiarne il meccanismo con gli strumenti della chimica in soluzione. Lo svantaggio è la separazione: alla fine il catalizzatore è mescolato ai prodotti, e recuperarlo costa.
 
-Gli esempi che la classe conosce sono due. Gli acidi che catalizzano l'idrolisi, come quello della reazione di Wilhelmy del pianeta precedente: lo ione idrogeno protona il substrato, lo rende più reattivo, e viene restituito alla fine. E gli ioni metallici che catalizzano l'ossidazione dell'acqua ossigenata, passando da uno stato di ossidazione all'altro e tornando al punto di partenza.
+Gli esempi che la classe conosce sono due. Gli acidi che catalizzano l'idrolisi, come quello della reazione di Wilhelmy del pianeta precedente: lo ione idrogeno protona il substrato, lo rende più reattivo, e viene restituito alla fine. E gli ioni metallici che catalizzano la decomposizione dell'acqua ossigenata, passando da uno stato di ossidazione all'altro e tornando al punto di partenza.
 
 ## La catalisi eterogenea {#eterogenea}
 
@@ -73,7 +73,7 @@ Il confronto che Olof porta sempre riguarda la fissazione dell'azoto. L'industri
 
 Un catalizzatore si ritrova intatto alla fine di ogni ciclo, e questo non significa che duri per sempre. Olof elenca i modi in cui muore.
 
-L'avvelenamento: una sostanza estranea si lega ai siti attivi più fortemente del reagente e li occupa. Lo zolfo è il veleno classico dei catalizzatori metallici, e bastano poche parti per milione nella corrente per spegnere un letto in settimane. È lo stesso fenomeno che la spedizione del pianeta precedente evitava con lo spurgo.
+L'avvelenamento: una sostanza estranea si lega ai siti attivi più fortemente del reagente e li occupa. Lo zolfo è il veleno classico dei catalizzatori metallici, e bastano poche parti per milione nella corrente per spegnere un letto in settimane. È lo stesso fenomeno che la spedizione del pianeta della resa evitava con lo spurgo.
 
 La sinterizzazione: alla temperatura di lavoro i cristalliti piccolissimi che danno la grande superficie si fondono fra loro e diventano grani più grossi. La superficie cala, e con essa l'attività. È il motivo per cui un catalizzatore ha una temperatura massima oltre la quale conviene non andare, anche se la reazione andrebbe più in fretta.
 

@@ -25,7 +25,7 @@ In tutti e quattro i casi l'equazione continua a valere per ciascun cammino sepa
 
 Una retta di Arrhenius misurata fra 283 e 323 kelvin descrive quell'intervallo. Usarla a 220 kelvin significa estrapolare di sessanta gradi, cioè ben oltre il punto in cui il solvente congela e in cui il meccanismo può essere un altro.
 
-Zeynep porta il caso che la riguarda. Il reattore tre lavora a 345 kelvin, e la sua energia di attivazione è stata misurata fra 320 e 360. Quando la squadra ha proposto di provare un ciclo a freddo, a 290 kelvin, la previsione fatta con quella retta dava un tempo di ciclo di quattordici giorni; la prova reale ne ha richiesti ventidue, perché a quella temperatura la viscosità della miscela cambia e il mescolamento diventa lento.
+Zeynep porta il caso che la riguarda. Il reattore tre lavora a 345 kelvin, e la sua energia di attivazione è stata misurata fra 320 e 360. Quando la squadra ha proposto di provare un ciclo a freddo, a 305 kelvin, la previsione fatta con quella retta dava un tempo di ciclo di ventotto giorni; la prova reale ne ha richiesti quarantaquattro, perché a quella temperatura la viscosità della miscela cambia e il mescolamento diventa lento.
 
 ## Il terzo confine: le reazioni che rallentano scaldando {#rallentano}
 

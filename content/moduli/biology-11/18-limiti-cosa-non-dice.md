@@ -7,7 +7,7 @@ livello: approfondisci
 minuti: 45
 luogo: raro:masso
 concetti: DNA; codice genetico; regolazione genica; contaminazione; firma biologica; traduzione
-fonti: J. R. Morris et al., Biology: How Life Works, 2ª ed., §12.5, 19.3; Libro della galassia, capitolo «DNA, codice genetico ed espressione», sezione Limiti del metodo
+fonti: J. R. Morris et al., Biology: How Life Works, 2ª ed., §12.5, 19.3; Libro della galassia, capitolo «DNA, codice genetico ed espressione», sezione Il codice come firma
 c-gr: g/9.81
 ---
 
@@ -26,13 +26,13 @@ Un genoma elenca i geni presenti e non dice quali siano espressi.
 | in quale quantità | no | quantificazione degli RNA |
 | quali proteine sono presenti | no | analisi delle proteine |
 
-Per i campioni antichi le ultime tre righe sono inaccessibili, perché RNA e proteine si degradano in anni invece che in millenni.
+Per i campioni antichi le due righe centrali sono inaccessibili, perché l'RNA si degrada in decenni invece che in millenni, e dell'ultima resta poco: sopravvivono soltanto le proteine strutturali, che dicono poco sull'attività.
 
 | Molecola | Tempo di dimezzamento nel ghiaccio a −37 °C |
 |---|---|
 | DNA | 1 200 anni |
-| RNA | 4 anni |
-| proteine strutturali | 300 anni |
+| RNA | 40 anni |
+| proteine strutturali | 4 000 anni |
 | proteine enzimatiche | 20 anni |
 
 La seconda riga chiude la questione: nessuna informazione sull'espressione sopravvive nei campioni che il laboratorio analizza.
@@ -89,9 +89,9 @@ La seconda riga è l'unica trattabile, e la campagna la affronta calcolando la f
 
 | Grandezza | Valore |
 |---|---|
-| superficie glaciale del pianeta | 1,4×10⁸ km² |
+| superficie glaciale del pianeta | 4,4×10⁸ km² |
 | superficie campionata | 0,004 km² |
-| frazione | 3×10⁻¹¹ |
+| frazione | 9×10⁻¹² |
 
 L'ultima riga è il limite più onesto del programma, e il registro delle lettere la riporta in apertura di ogni relazione.
 
@@ -154,13 +154,13 @@ Marguerite Dulac aggiunge nel registro che la graduatoria va riesaminata a ogni 
 ::: esercizio RNA e campioni antichi [base]
 Perché i campioni antichi non dicono nulla sull'espressione genica?
 >>> soluzione
-Perché l'RNA ha un tempo di dimezzamento di circa quattro anni nel ghiaccio, quindi in campioni di secoli o millenni non ne resta nulla.
+Perché l'RNA ha un tempo di dimezzamento di circa quaranta anni nel ghiaccio, quindi in campioni di molti secoli o di millenni non ne resta nulla.
 :::
 
 ::: esercizio La copertura [medio]
-La superficie campionata è 0,004 km² su 1,4×10⁸. Perché il risultato negativo non è conclusivo?
+La superficie campionata è 0,004 km² su 4,4×10⁸. Perché il risultato negativo non è conclusivo?
 >>> soluzione
-Perché la frazione esaminata vale $3\times10^{-11}$, quindi anche un fenomeno diffuso potrebbe non comparire in un campione così piccolo. Il risultato fissa un limite superiore sull'abbondanza, senza escludere la presenza.
+Perché la frazione esaminata vale $9\times10^{-12}$, quindi anche un fenomeno diffuso potrebbe non comparire in un campione così piccolo. Il risultato fissa un limite superiore sull'abbondanza, senza escludere la presenza.
 :::
 
 ::: esercizio Il limite di principio [avanzato]

@@ -41,7 +41,7 @@ L'incertezza sulla costante di Michaelis è quasi doppia di quella sul numero di
 
 La seconda riga ha l'uso più importante: il recupero dell'azoto dalle urine attraverso l'idrolisi dell'urea chiude un ciclo che altrimenti richiederebbe l'importazione di concimi.
 
-La relazione riporta il bilancio: l'impianto tratta 46 litri al giorno e recupera 1,1 chilogrammi di azoto, cioè il settantotto per cento di quello escreto.
+La relazione riporta il bilancio: l'impianto tratta 46 litri al giorno e recupera 0,35 chilogrammi di azoto, cioè circa il settanta per cento di quello escreto.
 
 ## La temperatura delle serre {#temperatura}
 
@@ -81,7 +81,7 @@ mentre la differenza di barriera di 13 chilojoule per mole prevede, a cento grad
 
 $$e^{13\,000/(8{,}314 \times 373)} = 66 .$$
 
-I due numeri differiscono di un fattore 4,5, e la relazione interpreta lo scarto come effetto della densità di siti attivi: l'awaruite è una lega quasi pura, la pirrotite ha siti attivi soltanto dove il nichel sostituisce il ferro.
+I due numeri differiscono di un fattore 4,5, e la relazione interpreta lo scarto come effetto della densità di siti attivi: l'awaruite è una lega compatta con poca superficie per grammo, la pirrotite è porosa e ne espone quattro o cinque volte di più.
 
 ## Le raccomandazioni {#raccomandazioni}
 
@@ -104,14 +104,14 @@ La relazione dedica una sezione all'impianto che l'ureasi alimenta, perché è l
 | Voce | Valore giornaliero |
 |---|---|
 | urina trattata | 46 L |
-| urea contenuta | 2,4 kg |
-| azoto corrispondente | 1,12 kg |
-| conversione dell'urea | 98 % |
-| azoto recuperato come ammonio | 1,05 kg |
-| azoto perso come ammoniaca gassosa | 0,07 kg |
+| urea contenuta | 0,92 kg |
+| azoto corrispondente | 0,43 kg |
+| conversione dell'urea | 84 % |
+| azoto recuperato come ammonio | 0,35 kg |
+| azoto perso come ammoniaca gassosa | 0,01 kg |
 | ureasi consumata per rigenerazione | 2,1 g |
 
-La conversione dell'urea è quasi completa, e la perdita avviene dopo: l'ammonio prodotto si trova in equilibrio con l'ammoniaca gassosa, e una frazione sfugge con l'aria di processo.
+La conversione dell'urea si ferma all'84 per cento, e una seconda perdita, più piccola, avviene dopo: l'ammonio prodotto si trova in equilibrio con l'ammoniaca gassosa, e una frazione sfugge con l'aria di processo.
 
 La frazione persa dipende dal pH, perché l'equilibrio fra ammonio e ammoniaca si sposta con esso.
 
@@ -127,15 +127,15 @@ L'attività dell'ureasi ha il massimo a pH 8,2, e proprio lì la perdita di ammo
 
 L'impianto lavora a 7,6, cioè a sinistra dell'optimum enzimatico, perché la relazione ha calcolato il compromesso.
 
-$$\text{azoto recuperato} = (1 - f_{\text{persa}}) \times \text{attività} \times 1{,}12$$
+$$\text{azoto recuperato} = (1 - f_{\text{persa}}) \times \text{attività} \times 0{,}43$$
 
 | pH | Prodotto dei due fattori | Azoto recuperato (kg/giorno) |
 |---|---|---|
-| 7,0 | 0,603 | 0,68 |
-| 7,6 | 0,816 | 0,91 |
-| 8,2 | 0,937 | 1,05 |
-| 8,8 | 0,800 | 0,90 |
-| 9,4 | 0,540 | 0,60 |
+| 7,0 | 0,603 | 0,26 |
+| 7,6 | 0,816 | 0,35 |
+| 8,2 | 0,937 | 0,40 |
+| 8,8 | 0,800 | 0,34 |
+| 9,4 | 0,540 | 0,23 |
 
 Il massimo cade a pH 8,2 invece che a 7,6, quindi il calcolo contraddice la scelta dell'impianto.
 

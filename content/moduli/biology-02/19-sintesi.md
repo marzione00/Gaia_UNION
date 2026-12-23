@@ -7,7 +7,7 @@ livello: base
 minuti: 30
 luogo: minore:affioramento
 concetti: teoria cellulare; procarioti; eucarioti; ordini di grandezza; rapporto fra superficie e volume; diffusione; raggio critico di Krogh; limite di dimensione; cellule giganti; dimensione minima di una cellula; microscopia ottica; potere risolutivo
-fonti: N. A. Campbell, J. B. Reece, Biology, 12ª edizione, Pearson, 2021, capitoli 6 e 7, capitoli 6 e 7; B. Alberts e altri, Molecular Biology of the Cell, 7ª edizione, Norton, 2022, capitoli 1 e 11, capitolo 1; S. Vogel, Life in Moving Fluids, 2ª edizione, Princeton University Press, 1994, capitolo 5, capitolo 5; National Research Council, Size Limits of Very Small Microorganisms, National Academies Press, 1999; Libro della galassia, capitolo «Cellule, scala e superficie», sezione «Sintesi»
+fonti: N. A. Campbell, J. B. Reece, Biology, 12ª edizione, Pearson, 2021, capitoli 6 e 7; B. Alberts e altri, Molecular Biology of the Cell, 7ª edizione, Norton, 2022, capitoli 1 e 11; S. Vogel, Life in Moving Fluids, 2ª edizione, Princeton University Press, 1994, capitolo 5; National Research Council, Size Limits of Very Small Microorganisms, National Academies Press, 1999; Libro della galassia, capitolo «Cellule, scala e superficie», sezione «Sintesi»
 ---
 
 ## Prima idea: la cellula è l'unità {#prima}
@@ -20,7 +20,7 @@ Ogni cellula nota possiede quattro cose: membrana, citoplasma, materiale genetic
 
 I procarioti hanno un unico compartimento, gli eucarioti ne hanno molti.
 
-La compartimentazione costa materiale ed energia, e dà due vantaggi: separa reazioni incompatibili e moltiplica la superficie di membrana, che nelle cellule eucariotiche supera di trenta volte quella esterna.
+La compartimentazione costa materiale ed energia, e dà due vantaggi: separa reazioni incompatibili e moltiplica la superficie di membrana, che in una cellula eucariotica può essere cinquanta volte quella esterna.
 
 I tre domini, batteri, archei ed eucarioti, sono stati riconosciuti confrontando sequenze molecolari invece che forme, perché al microscopio batteri e archei si somigliano.
 
@@ -42,7 +42,7 @@ Il raggio critico di Krogh, $\sqrt{6Dc_0/M}$, combina le due idee precedenti e d
 
 Le cellule giganti esistono e rispettano la fisica, perché il loro materiale attivo resta sottile.
 
-Il vacuolo di *Thiomargarita*, la forma filamentosa di *Acetabularia*, i molti nuclei di *Caulerpa* e il tuorlo di un uovo sono quattro modi di occupare volume con materiale che non consuma.
+Il vacuolo di *Thiomargarita*, la forma filamentosa di *Acetabularia*, i molti nuclei di *Caulerpa* e il tuorlo di un uovo sono quattro modi di crescere senza allontanare dalla superficie il materiale attivo.
 
 All'estremo opposto, la dimensione minima si calcola sommando i componenti indispensabili, e dà circa 200-250 nanometri, con le cellule autonome più piccole attorno ai 300.
 
@@ -64,7 +64,7 @@ La miniera ha mostrato le sfere con vacuolo, cioè una strategia da cellula giga
 
 Il giacimento di stromatoliti ha mostrato come la dimensione misurata possa smentire un'interpretazione, e come il rivestimento metallico possa crearne una falsa.
 
-Il reattore abbandonato ha mostrato che uno strumento incorpora un presupposto, e che un filtro da 0,45 micrometri incorpora una stima di settant'anni fa.
+Il reattore contaminato ha mostrato che uno strumento incorpora un presupposto, e che un filtro da 0,45 micrometri incorpora una stima fatta sulla Terra negli anni quaranta del Novecento.
 
 ## Che cosa portare avanti {#avanti}
 

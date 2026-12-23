@@ -112,7 +112,7 @@ cioè novemilasettecento anni terrestri, un tempo che rende il metodo inutilizza
 
 La prima riga è di quattro ordini di grandezza peggiore delle altre, e il quaderno delle sostituzioni la riporta perché la proposta di usare la superficie come sterilizzatore naturale ricorre ogni due o tre stagioni.
 
-La ragione dell'inefficacia è quantitativa: la dose giornaliera di quattro decimi di milligray è sessantaquattro volte quella terrestre e resta sei ordini di grandezza sotto le dosi usate in sterilizzazione, che valgono chilogray.
+La ragione dell'inefficacia è quantitativa: la dose giornaliera di quattro decimi di milligray è sessantaquattro volte quella terrestre e resta quasi otto ordini di grandezza sotto le dosi usate in sterilizzazione, che valgono chilogray.
 
 | Confronto | Dose |
 |---|---|

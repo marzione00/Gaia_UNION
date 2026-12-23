@@ -51,9 +51,9 @@ La terza ipotesi si è rivelata corretta: una frattura nella parete del pozzo, a
 | larghezza | 4 cm |
 | lunghezza apparente | 3,2 m |
 | angolo rispetto alla verticale | 18° |
-| schermatura residua lungo il percorso | 0,9 m equivalenti |
+| schermatura residua lungo il percorso | 3,2 m equivalenti |
 
-L'ultima riga spiega il fattore cinquanta: lungo la frattura la schermatura efficace era di novanta centimetri invece dei sei metri della profondità nominale.
+L'ultima riga spiega il fattore cinquanta: lungo la frattura la schermatura efficace era di poco più di tre metri invece dei sei metri della profondità nominale.
 
 ## Quattordicesimo giorno: la decisione {#decisione}
 
@@ -71,7 +71,7 @@ Il diario annota che la decisione ha richiesto di spostare i dosimetri di riferi
 
 ## Ventiduesimo giorno: la tempesta solare {#tempesta}
 
-Un'eruzione della stella ha prodotto un flusso di particelle che ha aumentato la dose superficiale di un fattore quaranta per sei ore.
+Un'eruzione della stella ha prodotto un flusso di particelle che ha aumentato la dose superficiale di un fattore sessanta per sei ore.
 
 | Pozzo | Dose aggiuntiva dall'evento |
 |---|---|
@@ -143,7 +143,7 @@ La finestra utile dura quindi circa cinque ore attorno all'alba e altrettante at
 ::: esercizio La frattura [base]
 Perché una frattura larga 4 cm aumenta la dose di un fattore 50?
 >>> soluzione
-Perché fornisce un percorso con schermatura molto minore: lungo la frattura la radiazione attraversa l'equivalente di novanta centimetri di regolite invece dei sei metri della profondità nominale.
+Perché fornisce un percorso con schermatura molto minore: lungo la frattura la radiazione attraversa l'equivalente di poco più di tre metri di regolite invece dei sei metri della profondità nominale.
 :::
 
 ::: esercizio I due spessori [medio]

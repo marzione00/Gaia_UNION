@@ -1,7 +1,7 @@
 ---
 id: m08
 titolo: Il registro dell'evacuazione
-sottotitolo: Nell'Excubitorium Arne, abbandonato dopo una colata e una serie di scosse, il registro dei conti fatti in fretta durante l'evacuazione mostra sei errori frequenti nelle equazioni, ciascuno corretto in rosso da un collega con il controllo che lo scopre
+sottotitolo: Nell'Excubitorium Arne, abbandonato dopo una colata e una serie di scosse, il registro dei conti fatti in fretta durante l'evacuazione mostra sette errori frequenti nelle equazioni, ciascuno corretto in rosso da un collega con il controllo che lo scopre
 tipo: errore
 livello: base
 minuti: 25
@@ -49,7 +49,7 @@ L'errore è parente del primo, perché divide per una quantità che può annulla
 
 ## Da dove vengono gli errori {#origine}
 
-Ortensia raggruppa i sei errori. Il primo e il secondo nascono da trasformazioni usate fuori dalle loro condizioni: dividere per una quantità che può essere zero, moltiplicare senza ricordare il dominio. Il terzo è un errore di calcolo, scoperto soltanto dalla verifica. Il quarto e il quinto confondono un'operazione con la sua inversa: la radice con la ricerca dei numeri che hanno un certo quadrato, il valore assoluto con un'espressione che può essere negativa. Il sesto è una verifica incompleta, che dà una falsa sicurezza.
+Ortensia raggruppa i sette errori. Il primo, il secondo e il settimo nascono da trasformazioni usate fuori dalle loro condizioni: dividere per una quantità che può essere zero, moltiplicare senza ricordare il dominio. Il terzo è un errore di calcolo, scoperto soltanto dalla verifica. Il quarto e il quinto confondono un'operazione con la sua inversa: la radice con la ricerca dei numeri che hanno un certo quadrato, il valore assoluto con un'espressione che può essere negativa. Il sesto è una verifica incompleta, che dà una falsa sicurezza.
 
 La correttrice dell'Excubitorium Arne usava sempre gli stessi tre controlli: separare i casi prima di dividere, confrontare i risultati con il dominio, sostituire nell'equazione di partenza. Nessuno dei tre richiede più di un minuto.
 

@@ -63,9 +63,9 @@ L'entità si calcola, e conviene avere in testa qualche ordine di grandezza.
 | −40 | 0,60 | 0,42 |
 | −100 | 0,27 | 0,12 |
 
-La tabella mostra che l'effetto della temperatura sulla costante è forte per le reazioni con entalpie grandi e modesto per quelle quasi atermiche. L'esterificazione dell'acetato, con un'entalpia di meno 4 kilojoule per mole, cambia costante di pochi punti percentuali fra venti e cinquanta gradi, e questo è il motivo per cui l'esperienza del pianeta precedente si poteva svolgere a qualunque temperatura.
+La tabella mostra che l'effetto della temperatura sulla costante è forte per le reazioni con entalpie grandi e modesto per quelle quasi atermiche. L'esterificazione dell'acetato, con un'entalpia di meno 4 kilojoule per mole, cambia costante di circa il quattordici per cento fra venti e cinquanta gradi, e questo è il motivo per cui l'esperienza del pianeta precedente dà quasi lo stesso risultato anche a temperature diverse.
 
-La sintesi dell'ammoniaca, con meno 92 kilojoule per mole, è il caso opposto: la costante cala di quasi un fattore dieci fra 700 e 800 kelvin.
+La sintesi dell'ammoniaca, con meno 92 kilojoule per mole, è il caso opposto: la costante cala di più di un fattore sette fra 700 e 800 kelvin.
 
 ## Il compromesso {#compromesso}
 
@@ -113,7 +113,7 @@ Conviene procedere con cautela sui segni. L'entalpia è negativa, quindi $-\Delt
 
 **Il controllo.** Il valore tabulato a 500 gradi è 48,1, e il calcolo ne dà 40,4: lo scarto del sedici per cento è dovuto alla variazione dell'entalpia di reazione nell'intervallo, che l'integrazione a entalpia costante trascura. Per un intervallo di cento gradi su una reazione con entalpia grande, questo è l'ordine di errore da aspettarsi.
 
-**La lettura.** Il risultato dice che cento gradi in più dividono la costante per dieci. Per l'impianto significa che ogni grado guadagnato sul catalizzatore vale, in resa, quanto un aumento di pressione del tre per cento, ed è il conto che giustifica il programma di ricerca sui catalizzatori a bassa temperatura.
+**La lettura.** Il risultato dice che cento gradi in più dividono la costante per dieci. Per l'impianto significa che ogni grado guadagnato sul catalizzatore vale, in resa, quanto un aumento di pressione di circa il cinque per cento, ed è il conto che giustifica il programma di ricerca sui catalizzatori a bassa temperatura.
 
 ## Il doppio uso del grafico {#doppio}
 
@@ -136,15 +136,15 @@ La tabella raccoglie le reazioni che gli impianti di {{colonia}} eseguono, con l
 | decomposizione del carbonato di calcio | +178,3 | migliora |
 | esterificazione dell'acetato | −4,0 | quasi invariata |
 
-Tre delle quattro sono esotermiche, ed è il caso più frequente fra le reazioni di interesse industriale, perché una reazione che libera energia è anche una reazione che si usa per ottenere qualcosa.
+Tre delle quattro sono esotermiche, ed è il caso più frequente fra le reazioni di interesse industriale, perché una reazione che libera energia è spesso anche favorita a temperatura ordinaria.
 
 La conseguenza è che il compromesso fra resa e velocità è la regola invece che l'eccezione, e che la ricerca sui catalizzatori ha come obiettivo principale l'abbassamento della temperatura di esercizio.
 
-La quarta riga è l'eccezione utile. Una reazione quasi atermica ha una costante che la temperatura non muove, quindi la temperatura si sceglie sulla sola cinetica, e il progetto diventa molto più semplice. Il quaderno riporta la regola: davanti a una reazione nuova, la prima cosa da guardare è l'entalpia, perché decide se ci sarà un compromesso da gestire.
+La quarta riga è l'eccezione utile. Una reazione quasi atermica ha una costante che la temperatura muove appena, quindi la temperatura si sceglie sulla sola cinetica, e il progetto diventa molto più semplice. Il quaderno riporta la regola: davanti a una reazione nuova, la prima cosa da guardare è l'entalpia, perché decide se ci sarà un compromesso da gestire.
 
 ## Che cosa cambia e che cosa no {#cosa}
 
-L'elenco riassume i due capitoli precedenti e questo.
+L'elenco riassume i due moduli precedenti e questo.
 
 La temperatura cambia la costante di equilibrio, e con essa la composizione.
 
@@ -154,7 +154,7 @@ Il catalizzatore e il gas inerte a volume costante lasciano invariate sia la cos
 
 Lo stato standard scelto e il verso in cui la reazione è scritta cambiano il valore numerico della costante senza cambiare nulla del sistema.
 
-Kwame Adjei fa compilare agli studenti la stessa tabella a memoria all'inizio di ogni verifica, perché è il riassunto operativo dei tre capitoli e perché gli errori d'esame si concentrano nelle ultime due righe.
+Kwame Adjei fa compilare agli studenti la stessa tabella a memoria all'inizio di ogni verifica, perché è il riassunto operativo dei tre moduli e perché gli errori d'esame si concentrano nelle ultime due righe.
 
 ## Domande {#esercizi}
 
@@ -170,10 +170,10 @@ Una reazione ha $\Delta H^\circ = -58$ kilojoule per mole e $K = 12$ a 300 kelvi
 $\ln(K_2/12) = (58\,000/8{,}314)(1/350 - 1/300) = 6977 \times (-4{,}762\times10^{-4}) = -3{,}32$, quindi $K_2 = 12 \times 0{,}0361 = 0{,}43$.
 :::
 
-::: esercizio La costante che non si muove [medio]
+::: esercizio La costante che si muove appena [medio]
 Perché l'esperienza sull'esterificazione si può svolgere indifferentemente a 30 o a 50 gradi?
 >>> soluzione
-Perché l'entalpia di reazione vale soltanto meno 4 kilojoule per mole, quindi la costante cambia di pochi punti percentuali in quell'intervallo, meno della dispersione sperimentale.
+Perché l'entalpia di reazione vale soltanto meno 4 kilojoule per mole, quindi la costante cambia di circa il nove per cento in quell'intervallo, abbastanza poco da lasciare intatta la conclusione dell'esperienza.
 :::
 
 ::: esercizio Il compromesso [avanzato]

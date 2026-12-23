@@ -133,16 +133,16 @@ m('pf38-datazione', 'datazione radiometrica', [k('datazione radiometrica')],
 
 m('pf38-carbonio', 'carbonio-14 e isotopi cosmogenici', [k('carbonio')],
   'alta', 130,
-  [vs('tempo', [5730]), vs('dim', [1, 2, 3, 4, 5, 6, 7, 8]), vs('frazione', [2, 4, 8, 16, 32, 64, 128, 256])],
-  ['abs(tempo)', 'abs(dim)', 'abs(frazione)', 'abs(tempo*dim-tempo)', 'abs(tempo*dim-dim)', 'abs(dim-1)'],
+  [vs('tempo', [5730]), vs('dim', [3, 4, 5, 6, 7]), vs('massa', [2, 3, 4, 5, 8, 12, 15, 20])],
+  ['abs(tempo)', 'abs(dim)', 'abs(massa)'],
   'tempo*dim', 'risposta-tempo*dim',
-  'Un reperto conserva una frazione di carbonio-14 pari a un \\({{frazione}}\\)esimo di quella iniziale, dopo \\({{dim}}\\) dimezzamenti da \\({{tempo}}\\) anni ciascuno. Quanti anni ha?',
-  'L’età vale \\({{tempo}}\\cdot{{dim}}={{risposta}}\\) anni, e oltre una quarantina di migliaia di anni il carbonio-14 diventa troppo scarso da misurare.',
+  'Un reperto di \\({{massa}}\\) grammi conserva \\(1/{{pow(2,dim)}}\\) del carbonio-14 iniziale. Il tempo di dimezzamento vale \\({{tempo}}\\) anni. Quanti anni ha il reperto?',
+  'La frazione \\(1/{{pow(2,dim)}}=1/2^{{{dim}}}\\) corrisponde a \\({{dim}}\\) dimezzamenti, quindi l’età vale \\({{tempo}}\\cdot{{dim}}={{risposta}}\\) anni. Oltre una cinquantina di migliaia di anni il carbonio-14 diventa troppo scarso da misurare.',
   format='\\({{valore}}\\) anni',
   distractors=[('tempo', 'Quello è un solo tempo di dimezzamento.'),
-               ('dim', 'Quello è il numero dei dimezzamenti.'),
-               ('frazione', 'Quello è il denominatore della frazione rimasta.'),
-               ('tempo*frazione', 'L’età dipende dal numero dei dimezzamenti.')])
+               ('tempo*pow(2,dim)', 'L’età dipende dal numero dei dimezzamenti, cioè dall’esponente del due.'),
+               ('tempo*(dim+1)', 'Il numero dei dimezzamenti è l’esponente del due che dà la frazione rimasta.'),
+               ('tempo*dim/2', 'Ogni dimezzamento dura un intero tempo di dimezzamento.')])
 
 m('pf38-dose', 'dose di radiazione e protezione', [k('dose di radiazione')],
   'media', 130,

@@ -147,7 +147,7 @@
    "answer": "D*1e6/d",
    "check": "risposta/(D*1e6/d)-1",
    "prompt": "Spore con dose decimale di \\({{D|1}}\\ \\mathrm{kGy}\\) ricevono \\({{d|1}}\\ \\mathrm{mGy}\\) all’anno. Ogni quanti anni il numero di sopravvissuti si riduce di dieci volte?",
-   "explanation": "Il tempo è \\(D_{10}/d={{D|1}}\\cdot10^6\\ \\mathrm{mGy}/{{d|1}}\\ \\mathrm{mGy}\\) all’anno, circa \\({{risposta/pow(10,floor(log10(risposta)))|2}}\\cdot10^{{{floor(log10(risposta))}}}\\) anni. Senza schermatura, con 0,67 Gy all’anno, spore da 2 kGy perdono un fattore dieci ogni tremila anni circa; nel cuore di una roccia ogni due milioni di anni.",
+   "explanation": "Il tempo è \\(D_{10}/d={{D|1}}\\cdot10^6\\ \\mathrm{mGy}/{{d|1}}\\ \\mathrm{mGy}\\) all’anno, circa \\({{risposta/pow(10,floor(log10(risposta)))|2}}\\cdot10^{{{floor(log10(risposta))}}}\\) anni. Dietro una schermatura leggera, con 0,17 Gy all’anno, spore da 2 kGy perdono un fattore dieci ogni dodicimila anni circa; nel cuore di una roccia ogni due milioni di anni.",
    "format": "\\({{valore/pow(10,floor(log10(valore)))|2}}\\cdot10^{{{floor(log10(valore))}}}\\) anni",
    "distractors": [
     {
@@ -246,7 +246,7 @@
    "answer": "x*0.36525",
    "check": "risposta/(x*0.36525)-1",
    "prompt": "Uno strumento a bordo di una sonda misura una dose di \\({{x|2}}\\) milligray al giorno, dovuta soprattutto ai raggi cosmici galattici. Quanti gray all’anno sono?",
-   "explanation": "Si ha \\({{x|2}}\\cdot10^{-3}\\cdot365{,}25\\simeq{{risposta/pow(10,floor(log10(risposta)))|2}}\\cdot10^{{{floor(log10(risposta))}}}\\ \\mathrm{Gy}\\) all’anno. Lo strumento RAD misurò circa 1,84 mGy al giorno, cioè 0,67 Gy all’anno, durante il viaggio del 2011-2012.",
+   "explanation": "Si ha \\({{x|2}}\\cdot10^{-3}\\cdot365{,}25\\simeq{{risposta/pow(10,floor(log10(risposta)))|2}}\\cdot10^{{{floor(log10(risposta))}}}\\ \\mathrm{Gy}\\) all’anno. Lo strumento RAD misurò circa 0,46 mGy al giorno, cioè 0,17 Gy all’anno, durante il viaggio del 2011-2012.",
    "format": "\\({{valore/pow(10,floor(log10(valore)))|2}}\\cdot10^{{{floor(log10(valore))}}}\\ \\mathrm{Gy}\\)",
    "distractors": [
     {

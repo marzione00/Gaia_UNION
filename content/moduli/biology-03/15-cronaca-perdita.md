@@ -7,7 +7,7 @@ livello: applica
 minuti: 40
 luogo: sito:abbandonato
 concetti: osmosi; pressione osmotica; permeabilità della membrana; gradiente di concentrazione
-fonti: M. Elimelech, W. A. Phillip, The Future of Seawater Desalination, Science 333 (2011) 712-717; P. Atkins, J. de Paula, Physical Chemistry, 11ª edizione, Oxford University Press, 2018, capitolo 5, capitolo 5; B. Alberts e altri, Molecular Biology of the Cell, 7ª edizione, Norton, 2022, capitoli 10 e 11, capitolo 11; Libro della galassia, capitolo «Membrane e protocellule», sezione «Osmosi»
+fonti: M. Elimelech, W. A. Phillip, The Future of Seawater Desalination, Science 333 (2011) 712-717; P. Atkins, J. de Paula, Physical Chemistry, 11ª edizione, Oxford University Press, 2018, capitolo 5; B. Alberts e altri, Molecular Biology of the Cell, 7ª edizione, Norton, 2022, capitoli 10 e 11; Libro della galassia, capitolo «Membrane e protocellule», sezione «Osmosi e pressione osmotica»
 ---
 
 ## L'impianto vecchio {#vecchio}
@@ -20,7 +20,7 @@ Era un impianto a osmosi inversa con quattro moduli in serie, che lavorava a 12 
 
 Nel settimo anno, la notte del quattordici del terzo mese, l'impianto si fermò per una manutenzione programmata al sistema di pompaggio.
 
-La procedura prevedeva di lavare i moduli con permeato, cioè con acqua pura, prima di fermarli. Quella notte il lavaggio fu saltato, perché il turno finiva e il guasto sembrava semplice.
+La procedura prevedeva di lavare i moduli con permeato, cioè con acqua pura, prima di fermarli. Quella notte il lavaggio fu saltato, perché il turno finiva e il lavoro sembrava semplice.
 
 I moduli restarono fermi dodici ore, pieni di concentrato a 11 grammi per litro sul lato alimentazione e di permeato sul lato prodotto.
 
@@ -54,13 +54,13 @@ $$J = 1{,}1\times10^{-11} \times 8{,}2\times10^{5} = 9{,}0\times10^{-6} \ \text{
 
 cioè 32 litri per metro quadrato all'ora.
 
-I quattro moduli hanno una superficie complessiva di 148 metri quadrati, quindi in dodici ore sono passati
+I quattro moduli hanno una superficie complessiva di 148 metri quadrati, quindi a quel ritmo in dodici ore sarebbero passati
 
 $$V = 32 \times 148 \times 12/1\,000 = 57 \ \text{m}^3$$
 
 di acqua nel verso sbagliato.
 
-Il volume del lato permeato è di 0,4 metri cubi, quindi si è svuotato in meno di sei minuti, e per le restanti undici ore e cinquanta minuti la membrana ha lavorato con il lato permeato vuoto e il concentrato che premeva dall'altra parte.
+Il volume del lato permeato è di 0,4 metri cubi, quindi si è svuotato in meno di sei minuti, e per le restanti undici ore e cinquanta minuti la membrana è rimasta con il lato permeato vuoto e il concentrato che premeva dall'altra parte.
 
 ## La correzione della procedura {#correzione}
 

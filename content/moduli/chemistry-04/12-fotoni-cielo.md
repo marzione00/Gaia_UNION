@@ -46,7 +46,7 @@ $$\frac{17 \times 0{,}85}{10} \simeq 1{,}4\un{mol}$$
 
 di anidride carbonica al giorno per metro quadrato. Ogni mole fissata diventa circa 30 grammi di carboidrato, con la formula minima $\mathrm{CH_2O}$: in tutto circa 43 grammi al giorno.
 
-Le misure reali sono più basse. Jonathan Frantz e Glen Ritchie, con lattughe in condizioni quasi ideali, hanno misurato circa 19 grammi di sostanza secca al giorno per metro quadrato con 57,6 moli di fotoni, cioè circa un terzo di grammo per mole. Con diciassette moli si ottengono circa sei grammi, sette volte meno del limite stimato. La differenza ha ragioni precise: la pianta respira e consuma parte degli zuccheri che produce, una parte dei fotoni arriva quando le foglie sono già sature di luce, una parte dell'energia si perde in reazioni collaterali. Il limite calcolato resta utile, perché dice che nessuna tecnica di coltivazione potrà mai superarlo.
+Le misure reali sono più basse. Jonathan Frantz e Glen Ritchie, con lattughe in condizioni quasi ideali, hanno misurato circa 19 grammi di sostanza secca al giorno per metro quadrato con 57,6 moli di fotoni, cioè circa un terzo di grammo per mole. Con diciassette moli si ottengono circa 5,6 grammi, quasi otto volte meno del limite stimato. La differenza ha ragioni precise: la pianta respira e consuma parte degli zuccheri che produce, una parte dei fotoni arriva quando le foglie sono già sature di luce, una parte dell'energia si perde in reazioni collaterali. Il limite calcolato resta utile, perché dice che nessuna tecnica di coltivazione potrà mai superarlo.
 
 ## Che cosa insegna la stima {#bilancio}
 

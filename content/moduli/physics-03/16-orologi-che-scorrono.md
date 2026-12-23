@@ -42,7 +42,7 @@ L'assottigliamento è un limite del modello a velocità costante. Uno strato di 
 
 ## Che cosa hanno in comune {#comune}
 
-I tre orologi usano la stessa legge, $d = v\,t$, rovesciata: si misura una distanza, uno spessore o un numero di differenze, si conosce la velocità del processo, e si ricava il tempo, $t = d/v$. Hanno anche lo stesso punto debole: la velocità del processo va misurata in modo indipendente, e va verificato che sia rimasta costante. I laghi hanno anni di piena eccezionale; i fondali oceanici hanno accelerato e rallentato nel corso di milioni di anni; l'orologio molecolare corre a velocità diverse in geni diversi e in gruppi di organismi diversi, e va tarato con i fossili. In tutti e tre i casi la velocità costante è un'ipotesi di lavoro, da controllare con altri orologi.
+I primi tre orologi usano la stessa legge, $d = v\,t$, rovesciata: si misura una distanza, uno spessore o un numero di differenze, si conosce la velocità del processo, e si ricava il tempo, $t = d/v$. Hanno anche lo stesso punto debole: la velocità del processo va misurata in modo indipendente, e va verificato che sia rimasta costante. I laghi hanno anni di piena eccezionale; i fondali oceanici hanno accelerato e rallentato nel corso di milioni di anni; l'orologio molecolare corre a velocità diverse in geni diversi e in gruppi di organismi diversi, e va tarato con i fossili. In tutti e tre i casi la velocità costante è un'ipotesi di lavoro, da controllare con altri orologi.
 
 Per l'affioramento della colonia la geologa propone proprio questo controllo: misurare con il metodo del carbonio, che si basa su un processo di natura diversa, l'età della materia organica negli strati scuri più profondi, e confrontarla con il conteggio delle varve.
 

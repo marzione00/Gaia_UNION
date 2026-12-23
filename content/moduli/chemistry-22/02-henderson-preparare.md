@@ -68,7 +68,7 @@ La tabella raccoglie le coppie che {{colonia}} tiene in magazzino, con i rispett
 | acido borico e borato | 9,24 | 8,24 - 10,24 |
 | idrogenocarbonato e carbonato | 10,33 | 9,33 - 11,33 |
 
-La scelta della coppia è il primo passo nella preparazione di un tampone, e consiste nel cercare un pKa vicino al pH voluto. Per il circuito delle serre, che lavora a pH 6,0, la coppia fosfato è l'unica utilizzabile fra quelle in magazzino.
+La scelta della coppia è il primo passo nella preparazione di un tampone, e consiste nel cercare un pKa vicino al pH voluto. Per il circuito delle serre, che lavora a pH 6,0, la coppia fosfato è la meno inadatta fra quelle in magazzino, benché lavori appena fuori dal proprio intervallo.
 
 ## Come si prepara {#prepara}
 
@@ -78,7 +78,7 @@ Il procedimento ha quattro passaggi, e il registro dei tamponi lo riporta in tes
 
 **Si calcola il rapporto** dall'equazione: $[\mathrm{A^-}]/[\mathrm{HA}] = 10^{\mathrm{pH} - \mathrm{p}K_a}$.
 
-**Si sceglie la concentrazione totale** in base alla quantità di acido o base che il tampone dovrà assorbire. Il capitolo sulla capacità dà il criterio.
+**Si sceglie la concentrazione totale** in base alla quantità di acido o base che il tampone dovrà assorbire. Il modulo sulla capacità dà il criterio.
 
 **Si pesano i due componenti** e si porta a volume.
 
@@ -116,9 +116,9 @@ Vale la pena di descrivere il tampone universale, perché mostra che cosa accade
 
 La ricetta che il laboratorio usa contiene, per litro, 0,04 moli di acido citrico, 0,04 di diidrogenofosfato di potassio e 0,04 di acido borico, più idrossido di sodio fino al pH voluto.
 
-Le costanti in gioco sono sei: tre del citrico, a 3,13, 4,76 e 6,40; una del fosfato utilizzabile nell'intervallo, a 7,20; una del borico, a 9,24; e la seconda del fosfato, a 12,35.
+Le costanti in gioco sono sei: tre del citrico, a 3,13, 4,76 e 6,40; una del fosfato utilizzabile nell'intervallo, a 7,20; una del borico, a 9,24; e l'ultima del fosfato, a 12,35.
 
-La capacità complessiva è la somma dei contributi delle sei coppie, ciascuno calcolato con la formula di Van Slyke. Il risultato è una capacità che resta fra 0,012 e 0,038 moli al litro per unità di pH su tutto l'intervallo da 3 a 10, cioè entro un fattore tre, contro il fattore venticinque che una coppia singola mostra sullo stesso intervallo.
+La capacità complessiva è la somma dei contributi delle sei coppie, ciascuno calcolato con la formula di Van Slyke. Il risultato è una capacità che resta fra 0,012 e 0,038 moli al litro per unità di pH su tutto l'intervallo da 3 a 10, cioè entro un fattore tre, contro il fattore di quasi ottocento che una coppia singola, centrata a metà strada, mostra sullo stesso intervallo.
 
 | pH | Capacità calcolata | Coppia dominante |
 |---|---|---|

@@ -39,7 +39,7 @@ Thandiwe trovò nell'archivio della colonia il caso che i libri d'ingegneria cit
 
 ## Il messaggero della stella {#messaggero}
 
-Le nubi di particelle che provocano le tempeste magnetiche partono dalla stella durante le sue eruzioni più violente e attraversano lo spazio a velocità di centinaia o migliaia di chilometri al secondo. La luce dell'eruzione arriva su {{pianeta}} in pochi minuti; la nube impiega uno o più giorni. Per questo gli osservatori della colonia, che fotografano la stella ogni ora, possono dare l'allarme con un giorno di anticipo quando vedono un'eruzione rivolta verso il pianeta. Sulla Terra le agenzie che sorvegliano il Sole fanno lo stesso con sonde poste fra il Sole e la Terra, che misurano il campo magnetico e la velocità del vento solare in arrivo e avvisano le compagnie elettriche prima che la nube raggiunga l'atmosfera.
+Le nubi di particelle che provocano le tempeste magnetiche partono dalla stella durante le sue eruzioni più violente e attraversano lo spazio a velocità di centinaia o migliaia di chilometri al secondo. La luce dell'eruzione arriva su {{pianeta}} in meno di venti minuti; la nube impiega uno o più giorni. Per questo gli osservatori della colonia, che fotografano la stella ogni ora, possono dare l'allarme con un giorno di anticipo quando vedono un'eruzione rivolta verso il pianeta. Sulla Terra le agenzie che sorvegliano il Sole fanno lo stesso con sonde poste fra il Sole e la Terra, che misurano il campo magnetico e la velocità del vento solare in arrivo e avvisano le compagnie elettriche prima che la nube raggiunga l'atmosfera.
 
 ::: esercizio Il tempo di viaggio [base]
 Una nube di particelle parte dalla stella a 1000 km/s. Quanto impiega a percorrere 300 milioni di chilometri?
@@ -53,7 +53,7 @@ Il rapporto di Thandiwe raccomandò tre cambiamenti, adottati per tutte le linee
 
 ## Riassunto {#riassunto}
 
-Durante le tempeste magnetiche le correnti dell'alta atmosfera fanno variare il campo magnetico al suolo di centinaia di nanotesla in pochi minuti. Per la legge di Faraday nasce nel suolo un campo elettrico di alcuni volt per chilometro, maggiore dove le rocce sono resistive. Una linea lunga, collegata a terra alle estremità, raccoglie una differenza di potenziale di centinaia di volt e porta una corrente quasi continua che satura i nuclei dei trasformatori: l'induttanza crolla, le correnti di magnetizzazione crescono a impulsi, i flussi dispersi riscaldano le parti metalliche. È ciò che spense la rete del Québec nel 1989 e che distrusse il trasformatore dell'avamposto Tomar.
+Durante le tempeste magnetiche le correnti dell'alta atmosfera fanno variare il campo magnetico al suolo di centinaia di nanotesla in pochi minuti. Per la legge di Faraday nasce nel suolo un campo elettrico di alcuni volt per chilometro, maggiore dove le rocce sono resistive. Una linea lunga, collegata a terra alle estremità, raccoglie una differenza di potenziale di oltre cento volt e porta una corrente quasi continua che satura i nuclei dei trasformatori: l'induttanza crolla, le correnti di magnetizzazione crescono a impulsi, i flussi dispersi riscaldano le parti metalliche. È ciò che spense la rete del Québec nel 1989 e che distrusse il trasformatore dell'avamposto Tomar.
 
 ## Domande di controllo {#controllo}
 

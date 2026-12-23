@@ -51,7 +51,7 @@ Tornando alla colonia, Lorenzo ricorda a Eitan perché la regola di non guardare
 
 ## Riassunto {#riassunto}
 
-La lente forma nel fuoco l'immagine del disco della stella, larga $f\theta$: con $f = 10$ cm e un diametro apparente di circa {{th|2}} gradi, un dischetto di circa {{im|2}} mm. La lente di cinque centimetri vi concentra circa {{pw|1}} W, con un'intensità circa {{cc|0}} volte quella della luce diretta. Nell'occhio l'immagine della stella sarebbe un punto di poche decine di micrometri, ed è per questo che non si deve guardare la stella. Nessun sistema ottico può concentrare la luce più di circa l'inverso del quadrato del raggio angolare della stella, né scaldare un corpo oltre la temperatura della superficie della stella: lo vieta il secondo principio.
+La lente forma nel fuoco l'immagine del disco della stella, larga $f\theta$: con $f = 10$ cm e un diametro apparente di circa {{th|2}} gradi, un dischetto di circa {{im|2}} mm. La lente di cinque centimetri vi concentra circa {{pw|1}} W, con un'intensità circa {{cc|0}} volte quella della luce diretta. Nell'occhio l'immagine della stella sarebbe un punto di meno di un decimo di millimetro, ed è per questo che non si deve guardare la stella. Nessun sistema ottico può concentrare la luce più di circa l'inverso del quadrato del raggio angolare della stella, né scaldare un corpo oltre la temperatura della superficie della stella: lo vieta il secondo principio.
 
 ## Domande di controllo {#controllo}
 
@@ -64,7 +64,7 @@ $d = f\theta = 100 \times 0{,}0093 \approx 0{,}93$ mm.
 ::: esercizio La lente più grande [medio]
 Con una lente di 10 cm di diametro e la stessa distanza focale, quanta potenza si concentra nel punto, e di quanto cresce l'intensità?
 >>> soluzione
-L'area raddoppia di diametro, quindi quadruplica: quattro volte la potenza e, con lo stesso dischetto, quattro volte l'intensità.
+Il diametro raddoppia e l'area quadruplica: quattro volte la potenza e, con lo stesso dischetto, quattro volte l'intensità.
 :::
 
 ::: esercizio La concentrazione massima del Sole [medio]

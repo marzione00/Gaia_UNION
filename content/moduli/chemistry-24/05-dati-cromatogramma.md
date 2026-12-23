@@ -12,7 +12,7 @@ fonti: D. A. Skoog, F. J. Holler, S. R. Crouch, Principles of Instrumental Analy
 
 ## Da dove viene l'analisi {#provenienza}
 
-Il reattore Fischer-Tropsch dell'impianto produce una miscela di idrocarburi la cui composizione dipende dalla temperatura, dalla pressione e dal catalizzatore. Nadira Haddad la analizza ogni turno con il gascromatografo accoppiato allo spettrometro di massa.
+Il reattore Fischer-Tropsch dell'impianto, con lo stadio di isomerizzazione che lo segue, produce una miscela di idrocarburi la cui composizione dipende dalla temperatura, dalla pressione e dal catalizzatore. Nadira Haddad la analizza ogni turno con il gascromatografo accoppiato allo spettrometro di massa.
 
 La tabella riporta l'analisi della frazione che bolle fra 60 e 100 gradi, cioè quella da cui l'impianto ricava i solventi.
 
@@ -25,11 +25,11 @@ La tabella riporta l'analisi della frazione che bolle fra 60 e 100 gradi, cioè 
 | 5 | 6,41 | 6,8 | 86 | 2,3-dimetilbutano |
 | 6 | 6,95 | 9,3 | 86 | 2-metilpentano |
 | 7 | 7,20 | 8,1 | 86 | 3-metilpentano |
-| 8 | 8,04 | 18,6 | 86 | esano |
-| 9 | 9,15 | 3,1 | 84 | 1-esene |
+| 8 | 7,86 | 3,1 | 84 | 1-esene |
+| 9 | 8,04 | 18,6 | 86 | esano |
 | 10 | 9,88 | 2,2 | 84 | cicloesano |
-| 11 | 11,30 | 14,7 | 100 | eptano |
-| 12 | 12,05 | 6,4 | 100 | metilesani sommati |
+| 11 | 10,60 | 6,4 | 100 | metilesani sommati |
+| 12 | 11,30 | 14,7 | 100 | eptano |
 | 13 | 14,60 | 5,3 | 114 | ottano |
 
 L'area percentuale è proporzionale alla massa, con buona approssimazione, perché il rivelatore a ionizzazione di fiamma risponde in modo quasi uguale a tutti gli idrocarburi.
@@ -38,9 +38,9 @@ L'area percentuale è proporzionale alla massa, con buona approssimazione, perch
 
 I tredici picchi si raggruppano per massa molecolare, e ciascun gruppo è una famiglia di isomeri.
 
-I picchi da 1 a 3 hanno massa 72, cioè formula $\mathrm{C_5H_{12}}$: sono i tre isomeri del pentano, tutti presenti. I picchi da 4 a 8 hanno massa 86, cioè $\mathrm{C_6H_{14}}$: sono i cinque isomeri dell'esano, anche qui tutti presenti.
+I picchi da 1 a 3 hanno massa 72, cioè formula $\mathrm{C_5H_{12}}$: sono i tre isomeri del pentano, tutti presenti. I picchi da 4 a 7 e il 9 hanno massa 86, cioè $\mathrm{C_6H_{14}}$: sono i cinque isomeri dell'esano, anche qui tutti presenti.
 
-La presenza di tutti gli isomeri possibili, in ogni famiglia, è il risultato più informativo dell'analisi. La sintesi Fischer-Tropsch costruisce le catene aggiungendo un atomo di carbonio alla volta, e l'aggiunta può avvenire in qualunque posizione disponibile: il risultato è una distribuzione statistica fra tutti gli scheletri.
+La presenza di tutti gli isomeri possibili, in queste due famiglie, è il risultato più informativo dell'analisi. La sintesi Fischer-Tropsch costruisce le catene aggiungendo un atomo di carbonio alla volta, e da sola darebbe catene quasi tutte lineari. Gli scheletri più ramificati vengono dallo stadio di isomerizzazione, dove un catalizzatore acido li riarrangia fino a una miscela di tutti quelli possibili.
 
 ## Seconda osservazione: l'ordine di uscita {#ordine}
 
@@ -54,9 +54,9 @@ La corrispondenza fra ordine cromatografico e punto di ebollizione vale per una 
 
 ## Terza osservazione: i due intrusi {#intrusi}
 
-I picchi 9 e 10 hanno massa 84 invece di 86, cioè due idrogeni in meno: hanno un grado di insaturazione.
+I picchi 8 e 10 hanno massa 84 invece di 86, cioè due idrogeni in meno: hanno un grado di insaturazione.
 
-Lo spettro di massa li distingue. Il picco 9 è l'1-esene, un alchene lineare con un doppio legame terminale; il picco 10 è il cicloesano, un anello. Entrambi hanno formula $\mathrm{C_6H_{12}}$, e la differenza sta nel tipo di insaturazione.
+Lo spettro di massa li distingue. Il picco 8 è l'1-esene, un alchene lineare con un doppio legame terminale; il picco 10 è il cicloesano, un anello. Entrambi hanno formula $\mathrm{C_6H_{12}}$, e la differenza sta nel tipo di insaturazione.
 
 La loro presenza dice qualcosa sul reattore. Gli alcheni sono gli intermedi della sintesi Fischer-Tropsch, e la loro presenza nel prodotto significa che una parte della catena si è staccata dal catalizzatore prima di essere idrogenata. La frazione di alcheni misura quindi quanto il catalizzatore sia vicino al suo regime ottimale.
 
@@ -81,9 +81,9 @@ La presenza dell'ottano al 5,3 per cento è il dato che Nadira segnala: la colon
 
 Nadira chiude l'analisi con l'elenco di ciò che il cromatogramma non dice.
 
-I composti ossigenati. La sintesi Fischer-Tropsch produce anche alcoli, in quantità dell'ordine dell'uno per cento, e il metodo in uso non li rileva perché la colonna apolare li trattiene troppo a lungo. Serve una seconda analisi su colonna polare.
+I composti ossigenati. La sintesi Fischer-Tropsch produce anche alcoli, in quantità dell'ordine dell'uno per cento, e il metodo in uso non li rileva perché su una colonna apolare escono allargati e nascosti sotto i picchi degli idrocarburi. Serve una seconda analisi su colonna polare.
 
-Gli isomeri non separati. Il picco 12 contiene i metilesani sommati, perché la colonna non li risolve. La loro separazione richiede una colonna più lunga e un tempo di analisi triplo.
+Gli isomeri non separati. Il picco 11 contiene i metilesani sommati, perché la colonna non li risolve. La loro separazione richiede una colonna più lunga e un tempo di analisi triplo.
 
 Le quantità assolute. L'area percentuale dà la composizione, e la portata del reattore richiede una misura indipendente.
 

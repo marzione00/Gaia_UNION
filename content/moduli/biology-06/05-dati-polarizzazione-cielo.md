@@ -115,7 +115,7 @@ La modulazione è ciò che rende possibile misurare differenze di una parte su d
 
 Il limite della tecnica viene dalla lamina, che è perfetta a una sola lunghezza d'onda. Fuori da quella si introduce una componente spuria, e la correzione si fa misurando una sorgente di polarizzazione nulla nota.
 
-L'osservatorio usa come riferimento la stella {{stella}} stessa, la cui polarizzazione circolare vale più 0,02 per cento, cioè sotto la soglia dello strumento.
+L'osservatorio usa come riferimento la stella {{stella}} stessa, la cui polarizzazione circolare vale più 0,02 per cento, cioè vicino alla soglia dello strumento.
 
 ## La media pesata sul cielo {#media}
 

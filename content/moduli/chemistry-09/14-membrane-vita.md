@@ -31,7 +31,7 @@ Una proteina è una catena di centinaia di amminoacidi che si ripiega in una for
 
 ## Il DNA {#dna}
 
-I due filamenti del DNA sono appaiati da legami a idrogeno fra le basi, due fra adenina e timina e tre fra guanina e citosina, e impilati uno sull'altro dalle forze di dispersione fra gli anelli delle basi. Riscaldando una soluzione di DNA, i filamenti si separano a una temperatura caratteristica, la temperatura di fusione, che cresce con la percentuale di coppie guanina-citosina: secondo una relazione trovata nel 1962, circa 0,4 gradi in più per ogni punto percentuale. Le coppie con tre legami a idrogeno, e con interazioni di impilamento più forti, tengono meglio.
+I due filamenti del DNA sono appaiati da legami a idrogeno fra le basi, due fra adenina e timina e tre fra guanina e citosina, e le coppie di basi sono impilate una sull'altra dalle forze di dispersione fra i loro anelli. Riscaldando una soluzione di DNA, i filamenti si separano a una temperatura caratteristica, la temperatura di fusione, che cresce con la percentuale di coppie guanina-citosina: secondo una relazione trovata nel 1962, circa 0,4 gradi in più per ogni punto percentuale. Le coppie con tre legami a idrogeno, e con interazioni di impilamento più forti, tengono meglio.
 
 ## Membrane che si adattano {#adattamento}
 

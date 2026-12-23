@@ -208,16 +208,16 @@ m('pf15-stabilita-galleggiamento', 'stabilità del galleggiamento', [k('stabilit
   'alta', 130,
   [vs('peso', [1000, 1200, 1500, 2000, 2400, 3000, 4000, 5000, 6000, 8000, 10000]), vs('gm', [10, 12, 15, 20, 24, 25, 30, 40, 50]), vs('ang', [2, 3, 4, 5, 6, 8, 10])],
   ['abs(peso)', 'abs(gm)', 'abs(ang)',
-   'max(0,1-abs(peso*gm*ang-round(peso*gm*ang/100)*100))',
-   'abs(peso*gm*ang/100-peso*gm/100)', 'abs(peso*gm*ang/100-peso*ang/100)', 'abs(peso*gm*ang/100-gm*ang)'],
-  'peso*gm*ang/100', 'risposta*100-peso*gm*ang',
+   'max(0,1-abs(peso*gm*ang-round(peso*gm*ang/10000)*10000))',
+   'abs(ang-1)'],
+  'peso*gm*ang/10000', 'risposta*10000-peso*gm*ang',
   'Uno scafo che pesa \\({{peso}}\\) newton ha altezza metacentrica \\({{gm/100|2}}\\) metri e si inclina di un angolo il cui seno vale \\({{ang/100|2}}\\). Quanto vale il momento raddrizzante?',
   'Il momento raddrizzante vale \\(P\\cdot GM\\sin\\theta={{peso}}\\cdot{{gm/100|2}}\\cdot{{ang/100|2}}={{risposta}}\\) newton per metro.',
   format='\\({{valore}}\\ \\mathrm{N\\,m}\\)',
   distractors=[('peso*gm/100', 'Anche l’inclinazione entra nel momento.'),
                ('peso*ang/100', 'Anche l’altezza metacentrica entra nel momento.'),
                ('gm*ang', 'Anche il peso dello scafo entra nel momento.'),
-               ('peso*gm*ang/10', 'I due valori si leggono in centesimi.')])
+               ('peso*gm*ang/1000', 'I due valori hanno due decimali ciascuno, quindi il prodotto si divide per diecimila.')])
 
 m('pf15-velocita-limite-immerso', 'velocità limite di un corpo immerso', [k('velocità limite'), k('peso efficace')],
   'alta', 130,

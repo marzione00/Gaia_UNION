@@ -7,7 +7,7 @@ livello: applica
 minuti: 45
 luogo: sito:sonda
 concetti: permeabilità della membrana; doppio strato; acidi grassi; fosfolipidi; gradiente di concentrazione; vescicola
-fonti: A. D. Bangham, M. M. Standish, J. C. Watkins, Diffusion of Univalent Ions across the Lamellae of Swollen Phospholipids, Journal of Molecular Biology 13 (1965) 238-252; D. W. Deamer, The First Living Systems: A Bioenergetic Perspective, Microbiology and Molecular Biology Reviews 61 (1997) 239-261; B. Alberts e altri, Molecular Biology of the Cell, 7ª edizione, Norton, 2022, capitoli 10 e 11, capitolo 11; Libro della galassia, capitolo «Membrane e protocellule», sezione «Permeabilità»
+fonti: A. D. Bangham, M. M. Standish, J. C. Watkins, Diffusion of Univalent Ions across the Lamellae of Swollen Phospholipids, Journal of Molecular Biology 13 (1965) 238-252; D. W. Deamer, The First Living Systems: A Bioenergetic Perspective, Microbiology and Molecular Biology Reviews 61 (1997) 239-261; B. Alberts e altri, Molecular Biology of the Cell, 7ª edizione, Norton, 2022, capitoli 10 e 11; Libro della galassia, capitolo «Membrane e protocellule», sezione «Attraversare la membrana: permeabilità e legge di Fick»
 ---
 
 ## Il metodo {#metodo}
@@ -32,20 +32,20 @@ La tabella riporta i tempi caratteristici misurati su vescicole di 2 micrometri 
 
 | Soluto | Acidi grassi (s) | Fosfolipidi (s) | Rapporto |
 |---|---|---|---|
-| acqua | 0,00020 | 0,00067 | 3,4 |
+| acqua | 0,0022 | 0,0067 | 3,0 |
 | glicerolo | 1,4 | 310 | 221 |
 | ribosio | 24 | 4 200 | 175 |
 | glucosio | 52 | 9 800 | 188 |
-| ione sodio | 1 900 | 3,3×10⁷ | 17 000 |
+| ione potassio | 1 900 | 3,3×10⁷ | 17 000 |
 | adenosina monofosfato | 4 600 | oltre 10⁸ | oltre 20 000 |
 
 La colonna del rapporto mostra il fatto centrale: una membrana di acidi grassi perde molto più in fretta di una di fosfolipidi, e la differenza cresce con la carica e la dimensione del soluto.
 
 ## Perché la differenza {#perche}
 
-Tre cause, in ordine di importanza.
+Tre cause, in ordine crescente di importanza.
 
-**Lo spessore.** Una membrana di acidi grassi a una coda è spessa circa 3 nanometri, una di fosfolipidi a due code circa 4,5. La permeabilità cala esponenzialmente con lo spessore della barriera, quindi un aumento del cinquanta per cento riduce il passaggio di un fattore dieci o più.
+**Lo spessore.** Una membrana di acidi grassi a una coda è spessa circa 3 nanometri, una di fosfolipidi a due code circa 4,5. La permeabilità di una lastra omogenea è inversamente proporzionale allo spessore, quindi questa causa, da sola, vale un fattore uno e mezzo.
 
 **Il disordine.** Le molecole di acido grasso entrano ed escono continuamente dal doppio strato, con tempi di residenza di millisecondi, contro le ore di un fosfolipide. Una membrana che si rimescola lascia passare di più.
 
@@ -53,7 +53,7 @@ Tre cause, in ordine di importanza.
 
 ## Il compromesso delle protocellule {#compromesso}
 
-I dati descrivono un compromesso che il modulo sui limiti riprende.
+I dati descrivono un compromesso che il modulo con il dialogo riprende.
 
 Una membrana permeabile lascia entrare i nutrienti senza bisogno di trasportatori, il che è un vantaggio enorme per una protocellula che non ha proteine.
 
@@ -93,14 +93,14 @@ Le stesse misure si applicano alle membrane tecniche dell'impianto, e il confron
 | Membrana | Spessore attivo | Permeabilità all'acqua (cm/s) | Rigetto dei sali |
 |---|---|---|---|
 | vescicola di acidi grassi | 3 nm | 1,5×10⁻² | nessuno |
-| vescicola di fosfolipidi | 4,5 nm | 5×10⁻³ | parziale |
+| vescicola di fosfolipidi | 4,5 nm | 5×10⁻³ | quasi totale |
 | membrana cellulare con acquaporine | 7 nm | 5×10⁻² | quasi totale |
 | membrana da osmosi inversa | 100 nm | 3×10⁻⁴ | 99,5 % |
 | membrana da nanofiltrazione | 150 nm | 2×10⁻³ | 60 % |
 
-La colonna del rigetto è quella che conta per {{colonia}}, e mostra il compromesso che ogni membrana incorpora: più lascia passare l'acqua, meno trattiene i sali.
+La colonna del rigetto è quella che conta per {{colonia}}, e nelle due righe tecniche mostra il compromesso che ogni membrana artificiale incorpora: più lascia passare l'acqua, meno trattiene i sali.
 
-L'eccezione è la terza riga. Le acquaporine lasciano passare l'acqua e bloccano completamente gli ioni, perché il loro canale è stretto quanto una molecola d'acqua e ha cariche disposte in modo da respingere protoni e ioni.
+La terza riga lo aggira. Le acquaporine lasciano passare l'acqua e bloccano completamente gli ioni, perché il loro canale è stretto quanto una molecola d'acqua e ha cariche disposte in modo da respingere protoni e ioni.
 
 Il canale è lungo due nanometri e largo 0,3, e l'acqua vi passa in fila indiana, una molecola alla volta, a una velocità di tre miliardi di molecole al secondo.
 
@@ -120,9 +120,9 @@ Con 40 chilojoule per mole, passando da 25 a 68 gradi la permeabilità si moltip
 
 $$\frac{P_2}{P_1} = \exp\left[\frac{40\,000}{8{,}314}\left(\frac{1}{298} - \frac{1}{341}\right)\right] = \exp(2{,}03) = 7{,}6 .$$
 
-Un fattore sette è notevole, e spiega perché le vescicole delle pozze più calde perdano il contenuto in frazioni di secondo.
+Un fattore superiore a sette è notevole, e spiega perché le vescicole delle pozze più calde perdano il contenuto in frazioni di secondo.
 
-Il dato ha una conseguenza per la relazione sul campo termale: le pozze calde formano vescicole che non trattengono nulla, e soltanto quelle più fredde conservano un contenuto abbastanza a lungo perché possa succedere qualcosa.
+Il dato ha una conseguenza per la relazione sul campo termale: le pozze calde formano vescicole che non trattengono nulla di piccolo, e soltanto quelle più fredde conservano un contenuto abbastanza a lungo perché possa succedere qualcosa.
 
 ## Domande {#esercizi}
 
@@ -133,9 +133,9 @@ $\tau = r/(3P) = 2{,}0\times10^{-4}/(3 \times 3{,}0\times10^{-5}) = 2{,}2$ secon
 :::
 
 ::: esercizio Il fattore dello spessore [avanzato]
-Perché un aumento del cinquanta per cento nello spessore riduce la permeabilità di un fattore dieci?
+Perché lo spessore da solo non basta a spiegare la differenza di permeabilità?
 >>> soluzione
-Perché la permeabilità dipende esponenzialmente dall'energia necessaria ad attraversare la barriera, che cresce con lo spessore. Un aumento del cinquanta per cento della barriera corrisponde a un fattore $e^{2{,}3}$ circa nella probabilità di passaggio.
+Perché il flusso attraverso una lastra è inversamente proporzionale allo spessore, quindi passare da 3 a 4,5 nanometri lo riduce di una volta e mezzo. I rapporti misurati, da cento a oltre ventimila, vengono dal disordine delle code e dai difetti transitori.
 :::
 
 ::: esercizio Il compromesso [medio]

@@ -27,7 +27,7 @@ La terza colonna si ottiene dividendo la seconda per la massa molare di ciascuno
 
 ## Prima osservazione: la quantità totale {#totale}
 
-Sommando la seconda colonna si ottengono circa 62 700 milligrammi per litro di sali disciolti, quasi 63 grammi in ogni litro. L'acqua di mare terrestre ne contiene circa 35 per chilogrammo: la salamoia della sonda è circa 1,8 volte più salata. Due ioni, sodio e cloruro, ne formano da soli quasi tre quarti della massa, come nell'acqua di mare; ma un terzo ione, il solfato, ha un peso molto più grande di quello che ha nel mare.
+Sommando la seconda colonna si ottengono circa 62 700 milligrammi per litro di sali disciolti, quasi 63 grammi in ogni litro. L'acqua di mare terrestre ne contiene circa 35 per chilogrammo: la salamoia della sonda è circa 1,7 volte più salata. Due ioni, sodio e cloruro, ne formano da soli quasi tre quarti della massa, contro l'ottantacinque per cento dell'acqua di mare; un terzo ione, il solfato, ha invece un peso molto più grande di quello che ha nel mare.
 
 ## Seconda osservazione: le cariche si bilanciano {#bilancio}
 
@@ -47,7 +47,7 @@ Teresa confronta i numeri con i limiti dell'acqua potabile. Il cloruro e il solf
 
 ## Come si misurano gli ioni {#metodi}
 
-Teresa spiega agli studenti come il laboratorio ha ottenuto quei numeri. I cationi, sodio, potassio, calcio e magnesio, sono stati misurati con uno spettrometro che scalda il campione in un plasma e ne analizza la luce emessa: ogni elemento emette righe di colori caratteristici, con un'intensità proporzionale alla concentrazione. Il cloruro e il solfato sono stati misurati con un cromatografo ionico, che separa gli anioni facendoli passare in una colonna e li conta con un conduttimetro. Il bicarbonato, infine, con una titolazione con acido cloridrico diluito. Ogni metodo è stato tarato con soluzioni standard preparate per diluizione, e la salamoia è stata diluita cento volte prima delle misure, perché a quella concentrazione gli strumenti avrebbero dato letture fuori scala. Ogni numero del rapporto è quindi il risultato di una misura su una soluzione diluita, moltiplicato per il fattore di diluizione.
+Teresa spiega agli studenti come il laboratorio ha ottenuto quei numeri. I cationi, sodio, potassio, calcio e magnesio, sono stati misurati con uno spettrometro che scalda il campione in un plasma e ne analizza la luce emessa: ogni elemento emette righe di colori caratteristici, con un'intensità proporzionale alla concentrazione. Il cloruro e il solfato sono stati misurati con un cromatografo ionico, che separa gli anioni facendoli passare in una colonna e li conta con un conduttimetro. Il bicarbonato, infine, con una titolazione con acido cloridrico diluito. Ogni metodo è stato tarato con soluzioni standard preparate per diluizione, e la salamoia è stata diluita cento volte prima delle misure, perché alla concentrazione originale gli strumenti avrebbero dato letture fuori scala. Ogni numero del rapporto è quindi il risultato di una misura su una soluzione diluita, moltiplicato per il fattore di diluizione.
 
 ## Un'acqua da non sprecare {#futuro}
 

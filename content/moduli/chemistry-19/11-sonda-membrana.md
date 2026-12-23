@@ -12,9 +12,9 @@ fonti: W. Stumm, J. J. Morgan, Aquatic Chemistry, 3ª edizione, Wiley, 1996, cap
 
 ## Che cosa misura {#cosa}
 
-I dati delle sorgenti riportano una pressione parziale di anidride carbonica misurata nell'acqua, e la frase è imprecisa: in un liquido non c'è una pressione parziale, c'è una concentrazione di gas disciolto. Lo strumento misura la pressione del gas che starebbe in equilibrio con quel liquido, e che si chiama pressione parziale di equilibrio.
+I dati delle sorgenti riportano una pressione parziale di anidride carbonica misurata nell'acqua, e la frase è imprecisa: un liquido contiene una concentrazione di gas disciolto invece di una pressione parziale. Lo strumento misura la pressione del gas che starebbe in equilibrio con quel liquido, e che si chiama pressione parziale di equilibrio.
 
-La distinzione è pratica. Due acque con la stessa concentrazione di anidride carbonica disciolta ma a temperature diverse hanno pressioni di equilibrio diverse, perché la costante di Henry dipende dalla temperatura. La grandezza che determina il verso dello scambio con l'aria è la pressione di equilibrio, invece della concentrazione.
+La distinzione è pratica. Due acque con la stessa concentrazione di anidride carbonica disciolta e temperature diverse hanno pressioni di equilibrio diverse, perché la costante di Henry dipende dalla temperatura. La grandezza che determina il verso dello scambio con l'aria è la pressione di equilibrio, invece della concentrazione.
 
 ## Come è fatta {#fatta}
 
@@ -70,7 +70,7 @@ Il punto di prelievo, identificato con la sigla della stazione invece che con un
 
 La temperatura dell'acqua e quella della camera della sonda, separatamente.
 
-Il valore letto e il tempo trascorso dall'immersione, perché una lettura presa a tre minuti e una a dieci non sono la stessa cosa.
+Il valore letto e il tempo trascorso dall'immersione, perché una lettura presa a tre minuti e una a dieci sono due cose diverse.
 
 La pressione atmosferica del momento, che su {{pianeta}} varia del due per cento fra il giorno e la notte.
 

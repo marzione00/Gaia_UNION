@@ -85,9 +85,9 @@ La terza riga è il passaggio che rende comprensibile l'intero meccanismo, e il 
 | Grandezza su {{pianeta}} | Valore |
 |---|---|
 | quota del livello di emissione | 0,61 chilometri |
-| temperatura a quella quota | 217,2 kelvin |
+| temperatura a quella quota | 218,0 kelvin |
 | temperatura di equilibrio | {{Teq|2}} kelvin |
-| differenza | sotto 0,1 kelvin |
+| differenza | 0,8 kelvin |
 
 L'ultima riga è la verifica diretta, perché la temperatura misurata al livello di emissione coincide con la temperatura di equilibrio calcolata senza alcun ricorso al modello.
 

@@ -33,7 +33,7 @@ Per $\mathrm{C_6H_{14}}$ il conteggio dà questo.
 
 L'ultima riga è quella che insegna il metodo. Un etile su una catena di quattro atomi produce una struttura che ha in realtà una catena principale di cinque, quindi va nominata come metilpentano e risulta un duplicato.
 
-La regola che il taccuino degli scheletri ne ricava è che un sostituente non può essere più lungo della parte di catena principale da cui si dirama, perché altrimenti la catena principale era stata scelta male.
+La regola che il taccuino degli scheletri ne ricava è che un sostituente non può essere più lungo del tratto di catena principale che sta oltre il punto di diramazione, perché altrimenti la catena principale era stata scelta male.
 
 ## Il limite del metodo a mano {#limite}
 
@@ -41,7 +41,7 @@ Il metodo funziona fino a otto o nove atomi di carbonio e diventa impraticabile 
 
 Per $n = 10$ gli isomeri sono settantacinque, e le strutture candidate da esaminare sono diverse centinaia. Per $n = 15$ gli isomeri sono 4 347, e nessuna enumerazione manuale è affidabile.
 
-Il problema attirò l'attenzione dei matematici proprio per questo. Arthur Cayley, nel 1874, pubblicò il primo tentativo di una formula generale, nell'ambito della sua teoria degli alberi. Il suo conteggio conteneva un errore per $n = 13$, scoperto molti anni dopo.
+Il problema attirò l'attenzione dei matematici proprio per questo. Arthur Cayley, nel 1874, pubblicò il primo tentativo di una formula generale, nell'ambito della sua teoria degli alberi. I suoi conteggi contenevano errori per dodici e tredici atomi di carbonio, scoperti pochi anni dopo.
 
 ## La formula ricorsiva {#ricorsiva}
 
@@ -49,13 +49,13 @@ L'approccio che funziona passa per i gruppi alchilici invece che per le molecole
 
 Sia $A_n$ il numero di gruppi alchilici distinti con $n$ atomi di carbonio, cioè il numero di modi di costruire un frammento $\mathrm{C}_n\mathrm{H}_{2n+1}$ con un punto di attacco. I primi valori sono 1, 1, 2, 4, 8, 17, 39, 89.
 
-Un gruppo alchilico con $n$ atomi consiste in un carbonio di attacco legato a tre gruppi alchilici più piccoli, le cui dimensioni sommano a $n-1$. Il conteggio richiede di contare le terne non ordinate, cioè di trattare come identiche le permutazioni dei tre gruppi.
+Un gruppo alchilico con $n$ atomi consiste in un carbonio di attacco legato a tre gruppi alchilici più piccoli, o a idrogeni al loro posto, le cui dimensioni sommano a $n-1$. Il conteggio richiede di contare le terne non ordinate, cioè di trattare come identiche le permutazioni dei tre gruppi.
 
 La relazione che ne deriva si scrive con una funzione generatrice:
 
 $$A(x) = 1 + \frac{x}{6}\left[A(x)^3 + 3A(x)A(x^2) + 2A(x^3)\right] ,$$
 
-dove i tre termini corrispondono ai tre casi: tre gruppi tutti diversi, due uguali e uno diverso, tutti e tre uguali, con i coefficienti che compensano i conteggi multipli.
+dove i tre termini corrispondono ai tre tipi di permutazione: quella che lascia i gruppi al loro posto, quelle che ne scambiano due e quelle che li ruotano tutti e tre, con i coefficienti che compensano i conteggi multipli.
 
 La formula è dovuta a George Pólya, che nel 1937 la ricavò come caso particolare del suo teorema di enumerazione, uno dei risultati fondamentali della combinatoria.
 
@@ -119,9 +119,9 @@ Il taccuino degli scheletri riporta l'osservazione che Nadira Haddad considera d
 
 Vale la pena di spiegare perché il conteggio degli isomeri abbia richiesto Pólya invece di una formula elementare.
 
-Il problema si riduce a contare gli alberi non etichettati con grado massimo quattro, cioè i grafi aciclici in cui nessun vertice ha più di quattro vicini e in cui i vertici non sono distinguibili.
+Il problema si riduce a contare gli alberi non etichettati con grado massimo quattro, cioè i grafi aciclici e connessi in cui nessun vertice ha più di quattro vicini e in cui i vertici non sono distinguibili.
 
-La difficoltà sta nell'ultimo punto. Contare gli alberi etichettati è facile e si fa con la formula di Cayley; contare quelli non etichettati richiede di dividere per il numero di simmetrie, e il numero di simmetrie dipende dalla forma dell'albero.
+La difficoltà sta nell'ultimo punto. Contare gli alberi etichettati è facile e si fa con la formula di Cayley; contare quelli non etichettati richiede di tenere conto delle simmetrie, e il numero di simmetrie dipende dalla forma dell'albero.
 
 Il teorema di Pólya risolve esattamente questo problema: fornisce un metodo generale per contare configurazioni distinte sotto l'azione di un gruppo di simmetrie, e il conteggio degli isomeri ne è il caso che lo ha motivato.
 

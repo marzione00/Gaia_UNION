@@ -26,7 +26,7 @@ Mirka Jelínková lo usa come termine di confronto nelle stime che seguono.
 | generazioni per anno locale | 1,8 |
 | superficie necessaria | 7 400 m² |
 
-L'ultima riga va confrontata con la superficie disponibile, pari a quattromila metri quadrati, quindi la colonia copre poco più della metà del proprio fabbisogno con le serre e il resto con le scorte importate.
+L'ultima riga va confrontata con la superficie disponibile, pari a quattromila metri quadrati, di cui duemilaottocento destinati alla produzione alimentare, quindi la colonia copre poco meno del quaranta per cento del proprio fabbisogno con le serre e il resto con le scorte importate.
 
 Il programma di selezione ha quindi un obiettivo quantificabile: portare la resa da uno virgola otto a tre virgola tre chilogrammi per metro quadrato per generazione.
 
@@ -76,19 +76,19 @@ La quarta riga mostra rendimenti decrescenti: raddoppiando lo spazio rispetto al
 
 | Grandezza | Valore |
 |---|---|
-| produzione attuale per anno locale | 13 000 kg |
-| produzione con resa aumentata del 52 % | 19 700 kg |
-| guadagno annuo | 6 700 kg |
+| produzione attuale per anno locale | 9 100 kg |
+| produzione con resa aumentata del 52 % | 13 800 kg |
+| guadagno annuo | 4 700 kg |
 | massa del meteorite di riferimento | 90 kg |
-| rapporto | 74 meteoriti all'anno |
+| rapporto | 52 meteoriti all'anno |
 
 L'ultima riga è il confronto che Jelínková usa a lezione, perché rende tangibile un guadagno espresso in percentuali.
 
 | Confronto | Valore |
 |---|---|
-| guadagno annuo atteso a regime | 6 700 kg |
-| massa importata per anno locale | 11 000 kg |
-| frazione dell'importazione sostituita | 61 % |
+| guadagno annuo atteso a regime | 4 700 kg |
+| massa importata per anno locale | 15 000 kg |
+| frazione dell'importazione sostituita | 31 % |
 
 L'ultima riga è l'argomento con cui il programma difende la propria superficie nelle riunioni di bilancio, e il registro annota che il calcolo viene rifatto ogni stagione con i dati aggiornati.
 
@@ -117,10 +117,10 @@ L'ultima riga descrive l'unico errore vero del programma: tre generazioni di sel
 |---|---|
 | generazioni perse | 3 |
 | superficie impegnata | 600 m² |
-| produzione mancata | 6 480 kg |
-| valore in anni di importazione | 0,6 |
+| produzione mancata | 3 240 kg |
+| valore in anni di importazione | 0,2 |
 
-L'ultima riga rapporta la perdita all'importazione annua, pari a undicimila chilogrammi, e il registro delle generazioni la riporta come il costo dell'errore più caro commesso in otto stagioni.
+L'ultima riga rapporta la perdita all'importazione annua, pari a quindicimila chilogrammi, e il registro delle generazioni la riporta come il costo dell'errore più caro commesso in otto stagioni.
 
 | Rimedio adottato | Costo per generazione |
 |---|---|

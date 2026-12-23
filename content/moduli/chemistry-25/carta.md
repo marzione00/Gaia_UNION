@@ -6,9 +6,9 @@ c-gr: g/9.81
 c-co2p: 100*co2
 ---
 
-{{pianeta}} ha un'atmosfera densa, {{pBar|1}} bar, con appena il {{co2p|2}} per cento di anidride carbonica, e una temperatura media di {{Tc|1}} gradi, la più vicina a quella terrestre fra i pianeti di questa serie. La gravità vale {{g|2}} metri al secondo quadrato, cioè {{gr|3}} volte quella terrestre; il giorno dura {{dayH|1}} ore e l'anno {{year|0}} giorni terrestri.
+{{pianeta}} ha un'atmosfera densa, {{pBar|1}} bar, con appena il {{co2p|2}} per cento di anidride carbonica, e una temperatura media di {{Tc|1}} gradi, mite per un pianeta di questa serie. La gravità vale {{g|2}} metri al secondo quadrato, cioè {{gr|3}} volte quella terrestre; il giorno dura {{dayH|1}} ore e l'anno {{year|0}} giorni terrestri.
 
-{{colonia}} è la colonia più grande dell'area, con ottocento persone, e il suo impianto di polimerizzazione rifornisce quattro pianeti vicini. Non lontano sorge {{villaggio}}, un villaggio del popolo nativo, e qualche modulo racconta il lavoro svolto insieme sulle fibre vegetali.
+{{colonia}} è la colonia più grande dell'area, con ottocento persone, e il suo impianto di polimerizzazione rifornisce quattro pianeti vicini. Non lontano sorge {{villaggio}}, un villaggio del popolo nativo con cui la colonia collabora sulle fibre vegetali, e qualche modulo racconta il lavoro svolto insieme.
 
 Il filo di questo pianeta è la catena lunga. Una molecola con centomila atomi di carbonio in fila si comporta in modo che nessuna molecola piccola prevede: è solida a temperatura ambiente senza essere cristallina, si allunga di dieci volte senza rompersi, diventa fragile a una temperatura precisa che dipende da come la catena ruota. Le proprietà dei materiali che la colonia usa vengono quasi tutte dalla lunghezza e dall'ordine delle catene, invece che dalla loro composizione chimica.
 

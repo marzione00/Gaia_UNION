@@ -23,7 +23,7 @@ All'equilibrio, la costante coincide con la concentrazione dell'acido silicico, 
 
 ## Da dove viene la silice {#cenere}
 
-I tronchi della valle sono sepolti in uno strato di cenere vulcanica, oggi compattata in roccia. La cenere è fatta in gran parte di vetro vulcanico, silice amorfa mescolata ad altri ossidi, raffreddata così in fretta da non cristallizzare. L'acqua che filtrava nella cenere scioglieva quel vetro fino a concentrazioni vicine alla solubilità della silice amorfa, un centinaio di milligrammi per litro: venti volte più di quanto ne tolleri il quarzo. Per il quarzo quell'acqua era fortemente soprassatura.
+I tronchi della valle sono sepolti in uno strato di cenere vulcanica, oggi compattata in roccia. La cenere è fatta in gran parte di vetro vulcanico, silice amorfa mescolata ad altri ossidi, raffreddata così in fretta da non cristallizzare. L'acqua che filtrava nella cenere scioglieva quel vetro fino a concentrazioni vicine alla solubilità della silice amorfa, un centinaio di milligrammi per litro: quasi venti volte più di quanto ne tolleri il quarzo. Per il quarzo quell'acqua era fortemente soprassatura.
 
 ## Perché la silice si deposita nel legno {#deposito}
 

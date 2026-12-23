@@ -66,7 +66,7 @@ La prima riga è essenziale: uno strato più spesso si autoschermerebbe, e la do
 
 | Spessore dello strato | Dose ricevuta dalle cellule sul fondo |
 |---|---|
-| 0,2 millimetri | 92 per cento della nominale |
+| 0,2 millimetri | 82 per cento della nominale |
 | 1 millimetro | 38 per cento |
 | 5 millimetri | sotto l'1 per cento |
 

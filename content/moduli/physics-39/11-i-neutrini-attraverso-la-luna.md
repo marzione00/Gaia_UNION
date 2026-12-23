@@ -22,7 +22,7 @@ Il posaboe precipitò trentatré anni fa durante la discesa verso {{colonia}}, p
 
 **Albertina.** Allora un rivelatore di neutrini vede il centro della stella anche adesso.
 
-**Lucrezia.** Vede il centro della stella sempre, ed è l'unico strumento che ci riesca. La luce che esce dalla superficie è nata nel nucleo decine di migliaia di anni fa, e ha perso ogni ricordo del punto in cui è nata. I neutrini escono dal nucleo in due secondi e arrivano qui in pochi minuti. Sono una fotografia del nucleo com'è adesso.
+**Lucrezia.** Vede il centro della stella sempre, ed è l'unico strumento che ci riesca. La luce che esce dalla superficie è nata nel nucleo decine di migliaia di anni fa, e ha perso ogni ricordo del punto in cui è nata. I neutrini escono dal nucleo in meno di tre secondi e arrivano qui in pochi minuti. Sono una fotografia del nucleo com'è adesso.
 
 **Albertina.** Ho letto che per trent'anni i neutrini del Sole erano troppo pochi.
 
@@ -50,7 +50,7 @@ Il posaboe precipitò trentatré anni fa durante la discesa verso {{colonia}}, p
 
 **Albertina.** Due dozzine di neutrini per una stella intera.
 
-**Lucrezia.** Due dozzine catturati su miliardi di miliardi che hanno attraversato la Terra. Bastarono per confermare la teoria del collasso, per stimare l'energia liberata e per porre un limite alla massa del neutrino, perché neutrini di energie diverse arrivarono quasi insieme dopo centosessantamila anni di viaggio.
+**Lucrezia.** Due dozzine catturati su miliardi di miliardi di miliardi che hanno attraversato la Terra. Bastarono per confermare la teoria del collasso, per stimare l'energia liberata e per porre un limite alla massa del neutrino, perché neutrini di energie diverse arrivarono quasi insieme dopo centosessantamila anni di viaggio.
 
 **Albertina.** E se oggi esplodesse una stella vicina?
 

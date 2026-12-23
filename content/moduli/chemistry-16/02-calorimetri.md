@@ -64,7 +64,7 @@ La differenza importante è il volume costante. A volume costante non c'è lavor
 
 $$q_V = \Delta U .$$
 
-Per passare all'entalpia, che è la grandezza tabulata, si usa la relazione del capitolo precedente, $\Delta H = \Delta U + \Delta n_{\text{gas}} RT$, dove alla temperatura del laboratorio di {{pianeta}} il termine $RT$ vale {{rt|2}} kilojoule per mole di gas.
+Per passare all'entalpia, che è la grandezza tabulata, si usa la relazione del modulo precedente, $\Delta H = \Delta U + \Delta n_{\text{gas}} RT$, dove alla temperatura del laboratorio di {{pianeta}} il termine $RT$ vale {{rt|2}} kilojoule per mole di gas.
 
 Nella bomba non si calcola la capacità termica sommando quelle dell'acqua, dell'acciaio e degli accessori: si misura in blocco, bruciando una sostanza di riferimento. Lo standard è l'acido benzoico, la cui combustione libera 26,43 kilojoule per grammo. Kiran ne brucia un grammo e la temperatura sale di 2,59 gradi: la capacità termica dell'intero strumento è
 
@@ -92,7 +92,7 @@ $$\mathrm{H^+(aq) + OH^-(aq) \longrightarrow H_2O(l)} .$$
 
 Un'unica reazione, un unico valore d'entalpia. La misura calorimetrica, in questo caso, prova che gli ioni spettatori restano fuori dalla reazione; se partecipassero, il numero cambierebbe da una coppia all'altra.
 
-La verifica si completa con il caso opposto. Con un acido debole, come l'acido acetico, la neutralizzazione libera meno calore, intorno a 55 kilojoule per mole: la differenza serve a dissociare le molecole di acido che in soluzione erano ancora intere, un processo endotermico. Dal confronto fra i due numeri si può quindi ricavare l'entalpia di dissociazione dell'acido debole, che nessuno strumento misura direttamente. È il primo esempio, in questi moduli, della strada che il capitolo successivo generalizzerà con la legge di Hess: ricavare un'entalpia inaccessibile dalla differenza fra due misurabili.
+La verifica si completa con il caso opposto. Con un acido debole, come l'acido acetico, la neutralizzazione libera meno calore, intorno a 55 kilojoule per mole: la differenza serve a dissociare le molecole di acido che in soluzione erano ancora intere, un processo endotermico. Dal confronto fra i due numeri si può quindi ricavare l'entalpia di dissociazione dell'acido debole, che nessuno strumento misura direttamente. È il primo esempio, in questi moduli, della strada che il modulo successivo generalizzerà con la legge di Hess: ricavare un'entalpia inaccessibile dalla differenza fra due misurabili.
 
 ## Quale strumento per quale misura {#quale}
 
@@ -104,7 +104,7 @@ La verifica si completa con il caso opposto. Con un acido debole, come l'acido a
 | costante dello strumento | piccola, da misurare | grande, da misurare con uno standard |
 | ordine del calore misurato | da decine a centinaia di joule | da kilojoule a decine di kilojoule |
 
-La scelta dipende dalla reazione. Una neutralizzazione nella bomba sarebbe impossibile da accendere e da controllare; una combustione nella tazza non avverrebbe affatto, perché l'aria di {{pianeta}} è priva d'ossigeno. In entrambi i casi il numero che esce dal laboratorio è lo stesso tipo di numero: joule per mole, pronto per entrare nei calcoli del capitolo successivo.
+La scelta dipende dalla reazione. Una neutralizzazione nella bomba sarebbe impossibile da accendere e da controllare; una combustione nella tazza non avverrebbe affatto, perché l'aria di {{pianeta}} è priva d'ossigeno. In entrambi i casi il numero che esce dal laboratorio è lo stesso tipo di numero: joule per mole, pronto per entrare nei calcoli del modulo successivo.
 
 ## Quanto è precisa una misura calorimetrica {#precisione}
 

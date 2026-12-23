@@ -75,7 +75,7 @@ Il programma mantiene un elenco delle osservazioni che modificherebbero il quadr
 
 La seconda riga descrive l'osservazione decisiva, e dipende dal programma locale invece che da strumenti da costruire.
 
-La terza riga merita una precisazione sulla sua portata. Un'esposizione di decenni ridurrebbe il rapporto fra durata verificata e durata necessaria da diecimila a circa mille, quindi migliorerebbe la base dell'estrapolazione senza chiuderla. Il miglioramento vale soprattutto per i meccanismi non radiativi, la cui azione su decenni fornirebbe un andamento invece di un solo punto: se la sopravvivenza negli alloggiamenti ciechi passasse dal dodici al dieci per cento in trent'anni, il processo mostrerebbe un asintoto, mentre un calo verso zero indicherebbe un decadimento lento ancora attivo.
+La terza riga merita una precisazione sulla sua portata. Un'esposizione di decenni ridurrebbe il rapporto fra durata verificata e durata necessaria da diecimila a qualche migliaio, quindi migliorerebbe la base dell'estrapolazione senza chiuderla. Il miglioramento vale soprattutto per i meccanismi non radiativi, la cui azione su decenni fornirebbe un andamento invece di un solo punto: se la sopravvivenza negli alloggiamenti ciechi passasse dal dodici al dieci per cento in trent'anni, il processo mostrerebbe un asintoto, mentre un calo verso zero indicherebbe un decadimento lento ancora attivo.
 
 | Esito di un'esposizione trentennale | Interpretazione |
 |---|---|

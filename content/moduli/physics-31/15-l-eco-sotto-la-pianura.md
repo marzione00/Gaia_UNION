@@ -19,7 +19,7 @@ Amaranta parte dai dielettrici. In un materiale con costante dielettrica $\kappa
 
 $$R = \left(\frac{\sqrt{\kappa_1} - \sqrt{\kappa_2}}{\sqrt{\kappa_1} + \sqrt{\kappa_2}}\right)^2.$$
 
-Più i due materiali sono diversi, più forte è l'eco. Il ghiaccio, con $\kappa \approx 3{,}2$ alle frequenze dei radar, e la roccia, con $\kappa \approx 8$, danno un'eco debole, circa il cinque per cento della potenza. Il ghiaccio e l'acqua liquida, con $\kappa \approx 80$, danno un'eco fortissima, circa il quarantacinque per cento.
+Più i due materiali sono diversi, più forte è l'eco. Il ghiaccio, con $\kappa \approx 3{,}2$ alle frequenze dei radar, e la roccia, con $\kappa \approx 8$, danno un'eco debole, circa il cinque per cento della potenza. Il ghiaccio e l'acqua liquida, con $\kappa \approx 80$, danno un'eco fortissima, circa il quarantaquattro per cento.
 
 ## L'acqua nel sottosuolo {#acqua}
 
@@ -51,7 +51,7 @@ Viola nota che la costante dielettrica che il radar misura dall'orbita è la ste
 
 ## Riassunto {#riassunto}
 
-Un'onda elettromagnetica in un materiale con costante dielettrica $\kappa$ viaggia a $c/\sqrt\kappa$, e a un'interfaccia fra due materiali una frazione $[(\sqrt{\kappa_1} - \sqrt{\kappa_2})/(\sqrt{\kappa_1} + \sqrt{\kappa_2})]^2$ della potenza si riflette: circa il 5 per cento fra ghiaccio e roccia, il 24 fra sabbia asciutta e bagnata, il 45 fra ghiaccio e acqua. Dal ritardo dell'eco e dalla velocità nel terreno si ricava la profondità, da tarare con un pozzo: la falda trovata dalla sonda di Lomo sta a circa 160 m. Il radar MARSIS ha rilevato nel 2018 echi intensi sotto il polo sud di Marte, interpretati come acqua salata e tuttora discussi; i radar aerei hanno scoperto centinaia di laghi sotto l'Antartide; il radar REASON di Europa Clipper sonderà la crosta di Europa.
+Un'onda elettromagnetica in un materiale con costante dielettrica $\kappa$ viaggia a $c/\sqrt\kappa$, e a un'interfaccia fra due materiali una frazione $[(\sqrt{\kappa_1} - \sqrt{\kappa_2})/(\sqrt{\kappa_1} + \sqrt{\kappa_2})]^2$ della potenza si riflette: circa il 5 per cento fra ghiaccio e roccia, il 24 fra sabbia asciutta e bagnata, il 44 fra ghiaccio e acqua. Dal ritardo dell'eco e dalla velocità nel terreno si ricava la profondità, da tarare con un pozzo: la falda trovata dalla sonda di Lomo sta a circa 160 m. Il radar MARSIS ha rilevato nel 2018 echi intensi sotto il polo sud di Marte, interpretati come acqua salata e tuttora discussi; i radar aerei hanno scoperto centinaia di laghi sotto l'Antartide; il radar REASON di Europa Clipper sonderà la crosta di Europa.
 
 ## Domande di controllo {#controllo}
 

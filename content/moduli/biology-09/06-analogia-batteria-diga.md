@@ -37,7 +37,7 @@ L'analogia rende immediatamente il punto che una reazione metabolica è una ques
 
 Il potenziale di una coppia dipende dalle concentrazioni attraverso l'equazione di Nernst, quindi la tensione cala mentre la reazione procede, e si annulla all'equilibrio.
 
-La differenza conta per le soglie: una batteria che eroga 0,2 volt li eroga fino alla fine, un metanogeno che parte da ottanta chilojoule per mole arriva alla soglia molto prima di aver consumato tutto l'idrogeno.
+La differenza conta per le soglie: una batteria che eroga 0,2 volt li eroga fino alla fine, un metanogeno che parte da centoquindici chilojoule per mole arriva alla soglia molto prima di aver consumato tutto l'idrogeno.
 
 ## La diga {#diga}
 

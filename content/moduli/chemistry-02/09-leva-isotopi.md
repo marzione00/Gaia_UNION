@@ -7,7 +7,7 @@ livello: approfondisci
 minuti: 40
 luogo: sito:osservatorio
 concetti: massa atomica media; abbondanza isotopica; legge delle proporzioni multiple; teoria atomica di Dalton; spettrometria di massa
-fonti: JCGM 100:2008, Evaluation of measurement data. Guide to the expression of uncertainty in measurement, BIPM, 2008; T. Prohaska e altri, Standard atomic weights of the elements 2021 (IUPAC Technical Report), Pure and Applied Chemistry 94 (2022) 573-600; Libro della galassia, capitolo «Atomi, isotopi e massa media», paragrafi «Massa media» e «Leggi»
+fonti: JCGM 100:2008, Evaluation of measurement data. Guide to the expression of uncertainty in measurement, BIPM, 2008; T. Prohaska e altri, Standard atomic weights of the elements 2021 (IUPAC Technical Report), Pure and Applied Chemistry 94 (2022) 573-600; Libro della galassia, capitolo «Atomi, isotopi e massa media», paragrafi «La massa atomica media» e «Le leggi delle combinazioni»
 c-xcl: (35.453-36.965903)/(34.968853-36.965903)
 c-ucl: 0.003/(36.965903-34.968853)*100
 c-xli: (6.94-7.016003)/(6.015123-7.016003)*100

@@ -67,7 +67,7 @@ La sovrapposizione permette anche di trovare punti in cui due attrazioni si bila
 
 ## Le unità di G {#unita}
 
-Mateus chiede perché la costante $G$ abbia unità così strane, newton per metro quadrato per chilogrammo quadrato. Bao risponde che le unità servono a far tornare i conti: la forza deve uscire in newton quando si moltiplicano due masse in chilogrammi e si divide per il quadrato di una distanza in metri. Scritta con le unità di base del sistema internazionale, $G$ si misura in metri cubi per chilogrammo per secondo quadrato. Il piccolo valore numerico, sei centomiliardesimi, misura quanto la gravità sia debole rispetto alle altre forze nelle unità che usiamo per gli oggetti di tutti i giorni. Per i corpi celesti, conviene spesso lavorare con il prodotto $GM$ di ciascuno, che si misura direttamente dalle orbite con una precisione molto più alta di $G$ e di $M$ separati.
+Mateus chiede perché la costante $G$ abbia unità così strane, newton per metro quadrato per chilogrammo quadrato. Bao risponde che le unità servono a far tornare i conti: la forza deve uscire in newton quando si moltiplicano due masse in chilogrammi e si divide per il quadrato di una distanza in metri. Scritta con le unità di base del sistema internazionale, $G$ si misura in metri cubi per chilogrammo per secondo quadrato. Il piccolo valore numerico, quasi sette centomiliardesimi, misura quanto la gravità sia debole rispetto alle altre forze nelle unità che usiamo per gli oggetti di tutti i giorni. Per i corpi celesti, conviene spesso lavorare con il prodotto $GM$ di ciascuno, che si misura direttamente dalle orbite con una precisione molto più alta di $G$ e di $M$ separati.
 
 ## Massa e densità {#densita}
 

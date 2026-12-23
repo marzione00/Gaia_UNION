@@ -1,0 +1,19 @@
+---
+angolo: A colony on a hot and cloudy planet that turns in two and a half days around a red dwarf, with a high-altitude observatory above the mantle of clouds, where the programme measures the transits of the nearby worlds and calculates what its own planet would look like from outside
+voci: Ileana Scordato, astronoma dei transiti, che misura curve di luce e ne stima le profondità; Taavi Rinne, tecnico degli spettrografi, che mantiene stabile lo strumento delle velocità radiali; Awa Diagne, statistica delle popolazioni planetarie, che corregge i conteggi per le preferenze dei metodi; Bruno Zaccagnini, insegnante, che fa oscillare alle classi una pallina davanti a una lampada prima di parlare di transiti
+concetti: radial velocity; Doppler effect; semi-amplitude; minimum mass; transit; transit depth; transit duration; transit probability; light curve; limb darkening; false positive; statistical vetting; mean density; gravitational microlensing; direct imaging; coronagraph; astrometry; hot Jupiter; super-Earth; radius valley; habitable zone; biases of a method; asteroseismology; contrast
+c-gr: g/9.81
+c-albp: 100*albedo
+c-fluxp: 100*flux
+c-dayh: dayH
+---
+
+{{pianeta}} has a radius of {{R|0}} kilometres and a mass {{MRel|3}} times the terrestrial one, from which a gravity of {{g|2}} metres per second squared, equal to {{gr|3}} times the terrestrial one. It orbits at {{a|4}} astronomical units from {{stella}}, a red dwarf with an effective temperature of {{teff|0}} kelvins and a luminosity {{Lstar|4}} times the solar one. The year lasts {{year|4}} terrestrial days and the day {{dayh|2}} hours, so a year contains a little less than four local days.
+
+The atmosphere weighs {{pBar|2}} bars at the ground, with very little dioxide of carbon and the rest almost all nitrogen, and a mantle of clouds reflects {{albp|1}} per cent of the light that arrives. The surface temperature is {{Tc|1}} degrees, only {{greenhouse|1}} kelvins above the temperature of equilibrium, because the high albedo compensates in part for the proximity to the star. The flux received is worth {{fluxp|0}} per cent of the terrestrial one, and the habitable zone of the star begins at 0.0522 astronomical units, that is, two and a half times farther than the orbit of the colony.
+
+The observatory of the programme stands at fourteen kilometres of altitude, on the crest of the volcanic massif east of the port, where the pressure falls to 5.2 bars and the mantle of clouds stays below. From there the light curves of the nearby stars, the transits of the other two planets of the system and the radial velocities are measured with a spectrograph under vacuum, which the colony keeps stable to the tenth of a degree.
+
+The programme that works there has four questions to treat. The first is the contrast: a planet shines billions of times less than its own star, and the indirect measurements get around this obstacle instead of overcoming it. The second is the geometry: a transit requires an alignment that happens rarely, and the probability is calculated. The third is the selection: every method finds some types of planets with ease, so the catalogues describe the instruments as well as the Galaxy. The fourth is the verification: a periodic fall of light can come from a pair of stars instead of from a planet.
+
+{{pianeta}} itself serves as a case of study. Seen from afar it would produce a transit 2,641 parts per million deep, thirty-one times that of the Earth in front of the Sun, with a duration of fifty-four minutes and a probability of alignment of 4.5 per cent. The radial velocity of the star would oscillate with a semi-amplitude of 2.07 metres per second, twenty-three times the value that the Earth imposes on the Sun. The programme uses these numbers in every module, because they show with a concrete example why the worlds around the red dwarfs are the easiest to find.

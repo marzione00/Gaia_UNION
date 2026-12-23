@@ -45,7 +45,7 @@ La quarta riga è l'errore più costoso nei conti, perché porta a collocare la 
 
 | Stella con luminosità | Zona interna conservativa, calcolo corretto | Calcolo sbagliato |
 |---|---|---|
-| 1,00 luminosità solari | 0,95 unità astronomiche | 0,95 |
+| 1,00 luminosità solari | 0,95 unità astronomiche | 0,90 |
 | 4,00 | 1,90 | 3,61 |
 | {{Lstar|2}} | 3,33 | 11,11 |
 

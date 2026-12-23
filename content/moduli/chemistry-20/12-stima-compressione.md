@@ -19,7 +19,7 @@ La stima si fa in mezza pagina, e il modulo la svolge per intero perché è il m
 
 ## Il guadagno in resa {#guadagno}
 
-Dalla tabella del capitolo sulla pressione, a 450 gradi la frazione di ammoniaca all'equilibrio vale il 20,0 per cento a centoventi bar e il 25,8 per cento a centottanta.
+Con il metodo del modulo sulla pressione, a 450 gradi la frazione di ammoniaca all'equilibrio vale il 20,0 per cento a centoventi bar e il 25,8 per cento a centottanta.
 
 Il guadagno di 5,8 punti si traduce in produzione in modo meno diretto, perché l'impianto ricicla. Con il riciclo, ciò che conta è il numero di passaggi necessari per convertire una data quantità di gas fresco, e quel numero è inversamente proporzionale alla conversione per passaggio.
 
@@ -65,9 +65,9 @@ Un risultato così favorevole richiede un controllo, e il controllo trova due di
 
 Il primo riguarda il valore attribuito al prodotto. Il trasporto evitato vale soltanto per la quota di ammoniaca effettivamente esportata, e i tre pianeti riforniti ne assorbono una quantità fissa, già coperta. La produzione aggiuntiva, oltre quella quota, vale quanto il suo uso locale nelle serre, cioè un decimo: 920 kilowattora al giorno invece di 9 200.
 
-Il secondo riguarda il costo dell'acciaio. Le cinque tonnellate richieste non si comprano, si producono, e impegnano l'impianto siderurgico della stazione per quattro mesi. In quei quattro mesi l'impianto non produce i due recipienti che l'impianto di contatto ha in programma, e il loro rinvio ha un costo che il conto energetico non vede.
+Il secondo riguarda il costo dell'acciaio. Le cinque tonnellate richieste vanno prodotte qui, e impegnano l'impianto siderurgico della stazione per quattro mesi. In quei quattro mesi l'impianto non produce i due recipienti che l'impianto di contatto ha in programma, e il loro rinvio ha un costo che il conto energetico non vede.
 
-Rifatto il bilancio con il valore corretto del prodotto, il recupero energetico richiede diciotto giorni, che resta favorevole. La decisione, però, si sposta su un terreno diverso: la domanda non è più se convenga comprimere, è se i quattro mesi di siderurgia convengano qui o all'impianto di contatto.
+Rifatto il bilancio con il valore corretto del prodotto, il recupero energetico richiede diciotto giorni, che resta favorevole. La decisione, però, si sposta su un terreno diverso: dalla convenienza di comprimere al posto in cui quei quattro mesi di siderurgia rendono di più, qui o all'impianto di contatto.
 
 La riunione decise per il rinvio. Il reattore a centottanta bar è in programma per l'anno successivo, dopo i recipienti dell'acido.
 

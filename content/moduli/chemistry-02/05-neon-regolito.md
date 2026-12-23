@@ -7,7 +7,7 @@ livello: applica
 minuti: 40
 luogo: sito:sonda
 concetti: isotopi; abbondanza isotopica; spettrometria di massa; isotopi come traccianti; frazionamento isotopico; massa atomica media
-fonti: V. S. Heber e altri, Isotopic mass fractionation of solar wind. Evidence from fast and slow solar wind collected by the Genesis mission, The Astrophysical Journal 759 (2012) 121; R. Wieler, Noble gases in the solar system, Reviews in Mineralogy and Geochemistry 47 (2002) 21-70; Libro della galassia, capitolo «Atomi, isotopi e massa media», paragrafo «Spettrometria»
+fonti: V. S. Heber e altri, Isotopic mass fractionation of solar wind. Evidence from fast and slow solar wind collected by the Genesis mission, The Astrophysical Journal 759 (2012) 121; R. Wieler, Noble gases in the solar system, Reviews in Mineralogy and Geochemistry 47 (2002) 21-70; Libro della galassia, capitolo «Atomi, isotopi e massa media», paragrafo «Lo spettrometro di massa»
 c-a1: 5.2
 c-a2: 8.9
 c-a3: 4.1

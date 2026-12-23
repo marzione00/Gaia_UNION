@@ -22,7 +22,7 @@ Il faro sul promontorio settentrionale ospitò il primo albedometro del pianeta,
 | cadenza | manuale, due volte al giorno |
 | risultato | albedo di superficie fra 0,11 e 0,42 |
 
-L'ultima riga fu la sorpresa della prima stagione, perché nessuno si aspettava una variazione di quattro volte fra due superfici viventi.
+L'ultima riga fu la sorpresa della prima stagione, perché nessuno si aspettava che una copertura vivente riflettesse quattro volte il suolo nudo.
 
 | Problema incontrato | Provvedimento |
 |---|---|
@@ -149,7 +149,7 @@ L'ultima riga è il provvedimento che ha reso possibile la tabella delle fasi de
 ::: esercizio La sorpresa della prima stagione [base]
 Che cosa sorprese nella prima stagione di misure?
 >>> soluzione
-Che due superfici entrambe viventi avessero albedo fra 0,11 e 0,42, cioè una differenza di quasi quattro volte.
+Che una copertura vivente riflettesse 0,42 contro lo 0,11 del suolo nudo, cioè quasi quattro volte.
 :::
 
 ::: esercizio L'episodio della conca [medio]

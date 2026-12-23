@@ -1,7 +1,7 @@
 ---
 id: m11
 titolo: Bolle e liquidi pesanti
-sottotitolo: Dialogo nell'impianto di trattamento della miniera fra il chimico e la studentessa, che vede galleggiare il minerale sopra un liquido grigio e risalire lo zolfo attaccato a una schiuma di bolle, e scopre con lui come la spinta di Archimede separi una roccia dall'altra
+sottotitolo: Dialogo nell'impianto di trattamento della miniera fra il chimico e la studentessa, che vede galleggiare la roccia sterile sopra un liquido grigio e risalire lo zolfo attaccato a una schiuma di bolle, e scopre con lui come la spinta di Archimede separi una roccia dall'altra
 tipo: dialogo
 livello: applica
 minuti: 30

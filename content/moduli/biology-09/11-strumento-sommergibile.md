@@ -1,7 +1,7 @@
 ---
 id: m11
 titolo: Il sommergibile e il campionatore
-sottotitolo: Come si porta in superficie un fluido a sei bar senza perderne i gas
+sottotitolo: Come si porta in superficie un fluido a sessanta bar senza perderne i gas
 tipo: strumento
 livello: applica
 minuti: 45

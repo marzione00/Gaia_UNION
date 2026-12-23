@@ -32,7 +32,7 @@ Si supponga che la corona abbia una massa di un chilogrammo, e che l'artigiano a
 
 $$V = \frac{800}{19{,}32} + \frac{200}{10{,}49} \approx {{vc|2}}\un{cm^3} ,$$
 
-con una densità media di {{rc|2}} grammi per centimetro cubo. La differenza di volume è di {{dv|2}} centimetri cubi, poco più di un cucchiaino.
+con una densità media di {{rc|2}} grammi per centimetro cubo. La differenza di volume è di {{dv|2}} centimetri cubi, meno di due cucchiaini.
 
 Una corona ha un diametro di circa venti centimetri, e il vaso in cui immergerla deve avere almeno quella larghezza. In un vaso con un'apertura di venti centimetri di diametro, una differenza di {{dv|1}} centimetri cubi d'acqua corrisponde a un dislivello di circa {{dh|2}} millimetri. Misurare un dislivello di questo ordine sull'orlo di un vaso pieno, dove la tensione superficiale fa sporgere l'acqua in una calotta convessa e dove qualche goccia resta sulla corona estratta, è un'impresa disperata. Il metodo descritto da Vitruvio è corretto nel principio e quasi inutilizzabile nella pratica.
 

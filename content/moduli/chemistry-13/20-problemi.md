@@ -11,7 +11,7 @@ fonti: problemi originali scritti per questo pianeta; prodotti di solubilità da
 ---
 ## I dati {#dati}
 
-Prodotti di solubilità a 25 gradi: cloruro d'argento $1{,}77\cdot10^{-10}$; bromuro d'argento $5{,}35\cdot10^{-13}$; cromato d'argento $1{,}12\cdot10^{-12}$; solfato di bario $1{,}08\cdot10^{-10}$; fluoruro di calcio $3{,}45\cdot10^{-11}$; ioduro di piombo $9{,}8\cdot10^{-9}$; idrossido di magnesio $5{,}61\cdot10^{-12}$; idrossido di zinco $3\cdot10^{-17}$. Costante di formazione di $\mathrm{[Ag(NH_3)_2]^+}$: $1{,}6\cdot10^{7}$. Costante di acidità dell'acido fluoridrico: $6{,}8\cdot10^{-4}$. Conducibilità molare limite del solfato di bario: 287 siemens per centimetro quadrato per mole. Masse molari in grammi per mole: solfato di bario 233,4; ioduro di piombo 461,0; cloruro 35,45; idrossido di calcio 74,09.
+Prodotti di solubilità a 25 gradi: cloruro d'argento $1{,}77\cdot10^{-10}$; bromuro d'argento $5{,}35\cdot10^{-13}$; cromato d'argento $1{,}12\cdot10^{-12}$; solfato di bario $1{,}08\cdot10^{-10}$; fluoruro di calcio $3{,}45\cdot10^{-11}$; ioduro di piombo $9{,}8\cdot10^{-9}$; idrossido di magnesio $5{,}61\cdot10^{-12}$; idrossido di zinco $3\cdot10^{-17}$. Costante di formazione di $\mathrm{[Ag(NH_3)_2]^+}$: $1{,}6\cdot10^{7}$. Costante di acidità dell'acido fluoridrico: $6{,}8\cdot10^{-4}$. Conducibilità molare limite del solfato di bario: 287 siemens centimetri quadrati per mole. Masse molari in grammi per mole: solfato di bario 233,4; ioduro di piombo 461,0; cloruro 35,45; idrossido di calcio 74,09.
 
 ## Come affrontarli {#metodo}
 

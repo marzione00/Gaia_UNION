@@ -7,7 +7,7 @@ livello: base
 minuti: 30
 luogo: minore:affioramento
 concetti: molecola anfifilica; effetto idrofobico; doppio strato; vescicola; concentrazione micellare critica; permeabilità della membrana; osmosi; pressione osmotica; protocellula; crescita e divisione delle vescicole; ambienti per l'origine delle membrane
-fonti: N. A. Campbell, J. B. Reece, Biology, 12ª edizione, Pearson, 2021, capitoli 5 e 7, capitoli 5 e 7; B. Alberts e altri, Molecular Biology of the Cell, 7ª edizione, Norton, 2022, capitoli 10 e 11, capitolo 10; J. N. Israelachvili, Intermolecular and Surface Forces, 3ª edizione, Academic Press, 2011, capitoli 19 e 20, capitolo 19; B. Damer, D. Deamer, The Hot Spring Hypothesis for an Origin of Life, Astrobiology 20 (2020) 429-452; Libro della galassia, capitolo «Membrane e protocellule», sezione «Sintesi»
+fonti: N. A. Campbell, J. B. Reece, Biology, 12ª edizione, Pearson, 2021, capitoli 5 e 7; B. Alberts e altri, Molecular Biology of the Cell, 7ª edizione, Norton, 2022, capitoli 10 e 11; J. N. Israelachvili, Intermolecular and Surface Forces, 3ª edizione, Academic Press, 2011, capitoli 19 e 20; B. Damer, D. Deamer, The Hot Spring Hypothesis for an Origin of Life, Astrobiology 20 (2020) 429-452; Libro della galassia, capitolo «Membrane e protocellule», sezione «Sintesi»
 ---
 
 ## Prima idea: le membrane si fanno da sole {#prima}

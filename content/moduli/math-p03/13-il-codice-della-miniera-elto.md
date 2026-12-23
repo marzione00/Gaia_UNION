@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, argomento avanzato P03 «Compless
 ---
 ## Impianti fermi e pronti a ripartire {#impianti}
 
-La Fodina Elto fu abbandonata otto anni fa, quando il filone di minerale e terre rare si esaurì. Il minerale avrebbe dovuto essere portato in orbita superando la velocità di fuga del pianeta, oltre quattordici chilometri al secondo, e la spesa aveva ormai superato il valore del carico. Sono rimasti i serbatoi, i container e le macchine ferme, ma il sistema di controllo degli impianti funziona ancora: con un codice di sei cifre si possono riavviare le pompe e i riscaldatori dei serbatoi. Un riavvio sbagliato potrebbe danneggiarli, e la colonia {{colonia}} vuole che il codice resti protetto, senza rischiare di perderlo.
+La Fodina Elto fu abbandonata otto anni fa, quando il filone di minerale e terre rare si esaurì. Il minerale avrebbe dovuto essere portato lontano dal pianeta superando la velocità di fuga, oltre quattordici chilometri al secondo, e la spesa aveva ormai superato il valore del carico. Sono rimasti i serbatoi, i container e le macchine ferme, ma il sistema di controllo degli impianti funziona ancora: con un codice di sei cifre si possono riavviare le pompe e i riscaldatori dei serbatoi. Un riavvio sbagliato potrebbe danneggiarli, e la colonia {{colonia}} vuole che il codice resti protetto, senza rischiare di perderlo.
 
 Gaudenzio Spadavecchia, che ha lavorato a Elto prima della chiusura, porta il caso al consiglio della colonia e alla classe di Smeralda Ricciotti. Propone di dividere il codice con il metodo di Shamir: un polinomio di grado $k-1$ con termine noto uguale al codice, coefficienti scelti a caso e una parte per ciascuno degli $n$ custodi. Qualunque gruppo di $k$ custodi ricostruisce il codice; $k-1$ custodi non imparano nulla. Restano da decidere $n$ e $k$.
 
@@ -40,7 +40,7 @@ La tabella riassume le scelte discusse dal consiglio.
 
 ## Leggere la tabella {#lettura}
 
-Con cinque custodi le due colonne si muovono in direzioni opposte: alzare la soglia protegge meglio il codice e rende più probabile restare senza. La soglia 3 su 5 è un compromesso: quasi diciannove volte su venti l'armadio si apre, e il codice viene compromesso circa una volta su novecento.
+Con cinque custodi le due colonne si muovono in direzioni opposte: alzare la soglia protegge meglio il codice e rende più probabile restare senza. La soglia 3 su 5 è un compromesso: quasi diciannove volte su venti il codice si recupera, e viene compromesso circa una volta su novecento.
 
 Smeralda fa notare la riga 4 su 7. Rispetto a 3 su 5 è migliore in entrambe le colonne: l'apertura sale dal 94,2% al 96,7%, il rischio di compromissione scende di circa sei volte. Aumentare insieme i custodi e la soglia migliora entrambe le garanzie, perché la probabilità di un evento che richiede molti casi indipendenti diminuisce rapidamente. Il prezzo è organizzativo: servono sette persone affidabili, e quattro di loro devono riunirsi per ogni apertura.
 
@@ -48,7 +48,7 @@ Remigio Castagnoli avverte che le ipotesi pesano più dei calcoli. Se i custodi 
 
 ## Una parte falsa {#falsa}
 
-Rimane un rischio che le probabilità lasciano scoperto. Un custode potrebbe presentare un valore sbagliato, per errore o per inganno. Con esattamente $k$ parti, l'interpolazione produce comunque un polinomio, e quindi un codice, senza alcun segnale. Dalila ricorda la stazione Rava: le parti sono i valori di un polinomio in ascisse diverse, come i simboli di un codice di Reed–Solomon. Se si presentano più parti del necessario, la ridondanza diventa un controllo. Con soglia 4, cioè polinomio di grado 3, e tutte e sette le parti, due parole valide differiscono in almeno $7-4+1=4$ posizioni, e si può correggere una parte falsa e rivelarne fino a tre. Con cinque parti presentate la distanza residua è 2: una parte falsa si rivela, ma per individuarla serve una sesta parte.
+Rimane un rischio che le probabilità lasciano scoperto. Un custode potrebbe presentare un valore sbagliato, per errore o per inganno. Con esattamente $k$ parti, l'interpolazione produce comunque un polinomio, e quindi un codice, senza alcun segnale. Dalila ricorda la stazione Rava: le parti sono i valori di un polinomio in ascisse diverse, come i simboli di un codice di Reed–Solomon. Se si presentano più parti del necessario, la ridondanza diventa un controllo. Con soglia 4, cioè polinomio di grado 3, e tutte e sette le parti, due parole valide differiscono in almeno $7-4+1=4$ posizioni, e si può correggere una parte falsa, oppure rivelarne fino a tre. Con cinque parti presentate la distanza residua è 2: una parte falsa si rivela, ma per individuarla serve una sesta parte.
 
 Gaudenzio propone una regola: per ogni apertura si riuniscono almeno cinque custodi, si interpolano tutti i gruppi di quattro parti che si possono formare e si controlla che diano lo stesso codice. Un disaccordo segnala una parte falsa, e l'apertura si rinvia.
 

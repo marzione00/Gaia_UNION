@@ -105,7 +105,7 @@ L'ultima riga descrive la condizione in cui il mantenimento eccede la produzione
 | rendimento | 0,41 | ignoto, presumibilmente minimo |
 | modello applicabile | Monod con mantenimento | nessuno verificato |
 
-L'ultima riga è la conclusione del modulo: nella galleria di {{pianeta}} la concentrazione è tre ordini di grandezza sotto la costante di semisaturazione, e in quel regime nessuno dei modelli disponibili è stato verificato.
+L'ultima riga è la conclusione del modulo: nella galleria di {{pianeta}} la concentrazione è quasi due ordini di grandezza sotto la costante di semisaturazione, e in quel regime nessuno dei modelli disponibili è stato verificato.
 
 | Difficoltà | Contenuto |
 |---|---|
@@ -191,5 +191,5 @@ Perché è una quantità quasi costante, pari a 0,018 all'ora nei reattori: sott
 ::: esercizio Il regime della galleria [avanzato]
 Perché nella galleria nessuno dei modelli disponibili è verificato?
 >>> soluzione
-Perché il regime è estremo sotto tre aspetti insieme. La concentrazione del substrato resta tre ordini di grandezza sotto la costante di semisaturazione, dove il tasso di Monod diventa la piccola differenza fra due termini grandi e la correzione di mantenimento domina il risultato. I tempi di raddoppio superano di molto la durata delle osservazioni, quindi la verifica richiederebbe decenni. Il nutrimento arriva come flusso dall'alterazione delle rocce invece che come riserva iniziale, condizione per la quale il modello logistico non è concepito.
+Perché il regime è estremo sotto tre aspetti insieme. La concentrazione del substrato resta quasi due ordini di grandezza sotto la costante di semisaturazione, dove il tasso di Monod diventa la piccola differenza fra due termini grandi e la correzione di mantenimento domina il risultato. I tempi di raddoppio superano di molto la durata delle osservazioni, quindi la verifica richiederebbe decenni. Il nutrimento arriva come flusso dall'alterazione delle rocce invece che come riserva iniziale, condizione per la quale il modello logistico non è concepito.
 :::

@@ -69,9 +69,9 @@ Il quaderno osserva che annotare un episodio innocuo costa poco e vale molto, pe
 
 ## Quinto e sesto giorno: la parete {#parete}
 
-La squadra ha campionato la parete settentrionale del cratere, dove la luce stellare arriva per poche ore all'anno in corrispondenza del massimo spostamento apparente della stella.
+La squadra ha campionato la parete settentrionale del cratere, dove la luce stellare arriva per un tempo che cresce con la quota, fino a circa un terzo del giorno sul bordo.
 
-| Quota sulla parete (m) | Ore di luce all'anno | ee (%) |
+| Quota sulla parete (m) | Ore di luce per anno terrestre | ee (%) |
 |---|---|---|
 | 0, fondo | 0 | 0,4 ± 0,2 |
 | 90 | 0 | 0,4 ± 0,2 |

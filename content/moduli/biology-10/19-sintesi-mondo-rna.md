@@ -19,7 +19,7 @@ Lo stato di questa affermazione è di fatto stabilito.
 
 | Prova | Anno |
 |---|---|
-| autoescissione dell'introne di Tetrahymena | 1981 |
+| autoescissione dell'introne di Tetrahymena | 1982 |
 | attività della ribonucleasi P | 1983 |
 | struttura del ribosoma | 2000 |
 | centinaia di ribozimi selezionati in vitro | dal 1990 |
@@ -30,7 +30,7 @@ La terza riga è la più forte: il legame peptidico di ogni proteina di ogni org
 
 Anche questa è stabilita, perché l'appaiamento delle basi permette la copiatura su stampo e i virus a RNA conservano genomi fino a trentamila nucleotidi.
 
-La doppia capacità dell'RNA, di portare informazione e catalizzare, è ciò che rende l'ipotesi attraente: ogni altro candidato possiede una delle due.
+La doppia capacità dell'RNA, di portare informazione e catalizzare, è ciò che rende l'ipotesi attraente: ogni altra macromolecola delle cellule attuali svolge bene una sola delle due funzioni.
 
 ## Terza affermazione: l'RNA ha preceduto proteine e DNA {#preceduto}
 
@@ -78,7 +78,7 @@ La distinzione fra le tre righe è il contenuto didattico principale del capitol
 | polimerasi a RNA che copia se stessa | la rafforzerebbe molto |
 | via prebiotica completa ai quattro nucleotidi | la rafforzerebbe molto |
 | sistema autosufficiente in una vescicola | la renderebbe difficile da contestare |
-| ribozima ottenuto con un precursore | sposterebbe la questione al precursore |
+| precursore capace di copiare se stesso | sposterebbe la questione al precursore |
 | nessuno dei precedenti | lascerebbe lo stato attuale |
 
 Nessuna delle righe fornirebbe una prova storica, perché l'origine della vita è un evento singolo e irripetibile, e gli esperimenti mostrano al massimo che una via è percorribile.
@@ -89,7 +89,7 @@ Il registro delle copie chiude la sezione con questa osservazione, e la consider
 
 | Modulo | Contributo |
 |---|---|
-| capitoli iniziali | ribozimi, copiatura, soglia |
+| moduli iniziali | ribozimi, copiatura, soglia |
 | esperimento e dati | la copiatura misurata nel ghiaccio |
 | analogie ed errori | che cosa l'ipotesi afferma e che cosa no |
 | dialogo | RNA diretto oppure precursore |

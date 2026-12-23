@@ -140,13 +140,13 @@
    ],
    "answer": "lung*beta*1000/(c*100)",
    "check": "risposta*c*100-lung*beta*1000",
-   "prompt": "Due eventi simultanei in un riferimento distano \\({{lung}}\\) chilometri lungo il moto, e un secondo riferimento viaggia al \\({{beta}}\\) per cento della luce. Di quanto risultano sfasati nel tempo, in microsecondi, con la luce a \\({{c}}\\) migliaia di chilometri al secondo?",
-   "explanation": "Lo sfasamento vale \\(\\gamma v L/c^2\\) e nelle unità scelte, trascurando il fattore gamma, dà \\({{risposta}}\\) microsecondi: la simultaneità dipende dal riferimento.",
+   "prompt": "Due orologi fermi l’uno rispetto all’altro e sincronizzati nel proprio riferimento distano \\({{lung}}\\) chilometri, e viaggiano in fila al \\({{beta}}\\) per cento della velocità della luce rispetto a un osservatore. Di quanto l’osservatore li trova sfasati fra loro, in microsecondi, con la luce a \\({{c}}\\) migliaia di chilometri al secondo?",
+   "explanation": "Lo sfasamento vale \\(vL/c^2={{risposta}}\\) microsecondi, con la distanza misurata nel riferimento degli orologi: quello di coda segna un tempo più avanzato, e la simultaneità dipende dal riferimento.",
    "format": "\\({{valore}}\\ \\mathrm{\\mu s}\\)",
    "distractors": [
     {
      "value": "lung",
-     "why": "Quella è la distanza fra gli eventi, in chilometri."
+     "why": "Quella è la distanza fra gli orologi, in chilometri."
     },
     {
      "value": "beta",
@@ -344,50 +344,46 @@
      "name": "x",
      "values": [
       100,
+      120,
       200,
       250,
+      300,
       400,
       500,
+      600,
       800,
       1000
      ]
     },
     {
-     "name": "gamma",
-     "values": [
-      125,
-      200,
-      250,
-      500
-     ]
-    },
-    {
      "name": "beta",
      "values": [
+      20,
+      28,
+      30,
+      40,
+      50,
       60,
+      70,
       75,
       80,
+      90,
       96
      ]
     }
    ],
    "guards": [
     "abs(x)",
-    "abs(gamma)",
-    "abs(beta)",
-    "max(0,1-abs(x*gamma-round(x*gamma/100)*100))",
-    "abs(x*gamma/100-x)",
-    "abs(x*gamma/100-x*100/gamma)",
-    "abs(x*gamma/100-beta)"
+    "abs(beta)"
    ],
-   "answer": "x*gamma/100",
-   "check": "risposta*100-x*gamma",
-   "prompt": "Un evento sta a \\({{x}}\\) metri dall’origine in un riferimento, al tempo zero, e un secondo riferimento si muove al \\({{beta}}\\) per cento della luce con fattore di Lorentz \\({{gamma/100|2}}\\). Quanto vale la coordinata dell’evento nel secondo riferimento?",
-   "explanation": "Le trasformazioni di Lorentz al tempo zero danno \\(x'=\\gamma x={{gamma/100|2}}\\cdot{{x}}={{risposta}}\\) metri.",
-   "format": "\\({{valore}}\\ \\mathrm{m}\\)",
+   "answer": "x*100/sqrt(10000-beta*beta)",
+   "check": "(risposta*risposta*(10000-beta*beta)-x*x*10000)/1000000",
+   "prompt": "Un evento sta a \\({{x}}\\) metri dall’origine in un riferimento, al tempo zero, e un secondo riferimento si muove lungo la stessa direzione al \\({{beta}}\\) per cento della velocità della luce. Quanto vale la coordinata dell’evento nel secondo riferimento?",
+   "explanation": "Le trasformazioni di Lorentz al tempo zero danno \\(x'=\\gamma x=\\dfrac{{{x}}}{\\sqrt{1-{{beta/100|2}}^2}}={{risposta|0}}\\) metri.",
+   "format": "\\({{valore|0}}\\ \\mathrm{m}\\)",
    "distractors": [
     {
-     "value": "x*100/gamma",
+     "value": "x*sqrt(10000-beta*beta)/100",
      "why": "Al tempo zero la coordinata si moltiplica per il fattore di Lorentz."
     },
     {
@@ -395,12 +391,12 @@
      "why": "Il cambio di riferimento cambia la coordinata."
     },
     {
-     "value": "beta",
-     "why": "Quella è la velocità, in percentuale della luce."
+     "value": "x*10000/(10000-beta*beta)",
+     "why": "Il fattore di Lorentz contiene la radice quadrata."
     },
     {
-     "value": "gamma",
-     "why": "Quello è il fattore di Lorentz, in centesimi."
+     "value": "x*100/(100-beta)",
+     "why": "Sotto la radice sta uno meno il quadrato del rapporto fra le velocità."
     }
    ]
   },
@@ -561,7 +557,7 @@
    "answer": "10000+u*v",
    "check": "risposta-10000-u*v",
    "prompt": "Una sonda viaggia al \\({{u}}\\) per cento della luce e ne lancia un’altra al \\({{v}}\\) per cento rispetto a sé. Quanto vale il denominatore \\(1+uv/c^2\\) della composizione relativistica, in diecimillesimi?",
-   "explanation": "Il denominatore vale \\(1+{{u}}\\cdot{{v}}/10000\\), cioè \\({{risposta}}\\) diecimillesimi: è questo termine a tenere il risultato sotto la velocità della luce, mentre la somma classica la supererebbe.",
+   "explanation": "Il denominatore vale \\(1+{{u}}\\cdot{{v}}/10000\\), cioè \\({{risposta}}\\) diecimillesimi: è questo termine a tenere il risultato sotto la velocità della luce, qualunque siano le due velocità di partenza.",
    "format": "\\({{valore}}\\) diecimillesimi",
    "distractors": [
     {
@@ -805,8 +801,8 @@
    ],
    "answer": "massa*c2",
    "check": "risposta-massa*c2",
-   "prompt": "Una massa di \\({{massa}}\\) grammi si converte interamente in energia in \\({{ore}}\\) ore, con il quadrato della velocità della luce pari a \\({{c2}}\\) in unità di dieci alla sedici. Quanta energia si libera, nelle stesse unità moltiplicate per grammo?",
-   "explanation": "L’equivalenza dà \\(E=mc^2={{massa}}\\cdot{{c2}}={{risposta}}\\) nelle unità scelte: pochi grammi valgono quanto una centrale per ore.",
+   "prompt": "Una massa di \\({{massa}}\\) grammi si converte interamente in energia in \\({{ore}}\\) ore, con il quadrato della velocità della luce pari a \\({{c2}}\\cdot 10^{16}\\) metri quadrati al secondo quadrato. Quanta energia si libera, in unità di \\(10^{13}\\) joule?",
+   "explanation": "L’equivalenza dà \\(E=mc^2={{massa}}\\cdot{{c2}}={{risposta}}\\) unità di \\(10^{13}\\) joule: un solo grammo vale quanto una grande centrale elettrica in un giorno.",
    "format": "\\({{valore}}\\)",
    "distractors": [
     {
@@ -815,7 +811,7 @@
     },
     {
      "value": "c2",
-     "why": "Quello è il quadrato della velocità della luce, nelle unità scelte."
+     "why": "Quello è il quadrato della velocità della luce, senza la potenza di dieci."
     },
     {
      "value": "massa+c2",
@@ -942,7 +938,7 @@
    "answer": "scarto*giorni",
    "check": "risposta-scarto*giorni",
    "prompt": "Gli orologi di un satellite accumulano \\({{scarto}}\\) microsecondi di scarto al giorno rispetto a terra. Quanto scarto si accumula in \\({{giorni}}\\) giorni, senza correzione?",
-   "explanation": "Lo scarto cresce con il tempo: \\({{scarto}}\\cdot{{giorni}}={{risposta}}\\) microsecondi, che in posizione valgono centinaia di metri al giorno.",
+   "explanation": "Lo scarto cresce con il tempo: \\({{scarto}}\\cdot{{giorni}}={{risposta}}\\) microsecondi, e ogni microsecondo vale circa trecento metri di errore in posizione.",
    "format": "\\({{valore}}\\ \\mathrm{\\mu s}\\)",
    "distractors": [
     {

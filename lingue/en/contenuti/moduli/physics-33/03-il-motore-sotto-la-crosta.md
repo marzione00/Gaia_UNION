@@ -1,0 +1,102 @@
+---
+id: m03
+titolo: The engine under the crust
+sottotitolo: Field chapter among the ruins of the Marva observatory, where the logs of an old magnetometer show that the planet’s field changes year after year, to understand why the field of a planet resembles that of a dipole, why it cannot come from a buried magnet, how a dynamo in the molten iron regenerates it, what reversals tell and how the fields of the planets of the Solar System compare
+tipo: capitolo
+livello: approfondisci
+minuti: 55
+luogo: sito:osservatorio
+concetti: field of the planet and secular variation; reversals and palaeomagnetism; planetary dynamo; fields and magnetospheres of planets; dipole field
+fonti: Book of the galaxy, chapter “Currents, dipoles and planetary dynamos”, paragraphs “Loops and magnetic dipoles”, “The Earth’s magnetic field”, “The dynamo of the planets”, “The fields of the other planets” and “The magnetopause”
+c-mu: 3.4e-5*(R*1000)^3/1e-7/1e22
+c-ieq: mu*1e22/(pi*(3.3e6)^2)/1e9
+c-tdec: 4*pi*1e-7*1e6*(3.3e6)^2/pi^2/3.156e7/1000
+c-mpz: (2*(3.4e-5)^2/(4*pi*1e-7*100e6*1.673e-27*(4e5)^2))^(1/6)
+c-mpzk: mpz*R/1000
+c-dh: dayH
+---
+## The Marva logs {#registri}
+
+The Marva observatory is a group of collapsed domes on a ridge of basalt to the north of {{colonia}}, abandoned since the village built more modern stations. In a cellar that has stayed intact Sigrun Vatne has found the logs of its magnetometer, which measured the planet’s field every hour for twenty-six Earth years. She takes Edoardo Caprioli there to show him something that, she says, no physics book in the village tells clearly enough: the planet’s field is not fixed. In twenty-six years its strength at Marva has fallen by one and a half per cent, and the declination, the angle between magnetic north and geographic north, has shifted almost two degrees to the west.
+
+## A tilted dipole {#dipolo}
+
+Near the surface the field of {{pianeta}} is well described by the field of a dipole placed at the centre of the planet, tilted by about 11 degrees from the axis of rotation. The field of a dipole of moment $\mu$, at distance $r$ in the equatorial plane, is
+
+$$B = \frac{\mu_0\mu}{4\pi r^3},$$
+
+and along the axis, at the same distance, twice as much. On the surface of the planet, at the magnetic equator, the field is about 34 microteslas, and at the magnetic poles about 68. From the equatorial value Sigrun obtains with Edoardo the dipole moment, $\mu = 4\pi B_0R_p^3/\mu_0$: about {{mu|1}} × 10²² ampere square metres, a little more than Earth’s moment, which according to the international geomagnetic model is about $7.7\times10^{22}$ A·m². The magnetic pole in the northern hemisphere of the planet attracts the north pole of a compass needle, and so it is, from the magnetic point of view, a south pole: the field lines leave the southern hemisphere and come back in at the northern one, as on Earth.
+
+## An impossible magnet {#calamita}
+
+Edoardo proposes the simplest explanation: the planet contains an enormous block of magnetised iron. Sigrun shows him why it cannot be so. Iron loses its permanent magnetisation above the Curie temperature, about 1043 kelvin, and at a depth of only some tens of kilometres the temperature already exceeds it; in the core, thousands of kilometres down, it reaches thousands of kelvin. A buried magnet, besides, would stay unchanged, while the Marva logs show a field that changes direction in twenty-six years, and the ancient lavas a field that reverses. The field must be produced by electric currents. A moment like the planet’s corresponds to a loop as large as the core, about 3300 kilometres in radius according to the village’s seismic measurements, carrying about {{ieq|1}} billion amperes.
+
+## A current that would die out {#decadimento}
+
+A current in a conductor is damped by the Joule effect if nobody feeds it. The characteristic decay time of a field in a conducting sphere of radius $L$ and conductivity $\sigma$ is estimated with
+
+$$\tau \approx \frac{\mu_0\sigma L^2}{\pi^2}.$$
+
+With a conductivity of about a million siemens per metre, typical of molten iron at the pressures of the core, and the radius of the planet’s core, Edoardo finds about {{tdec|0}} thousand years. The oldest lavas of the planet, though, record a magnetic field from billions of years ago. The field, therefore, must be regenerated all the time.
+
+## The dynamo {#dinamo}
+
+The mechanism that regenerates it is called a **self-exciting dynamo**. The liquid iron of the outer core moves by convection, driven by the heat that leaves the core and by the light elements that are set free when the inner core, which is solid, grows. A conductor that moves in a magnetic field becomes the seat of induced currents, as will be seen in the study of induction; if the motion is organised in the right way, those currents produce a field that strengthens the initial one. The rotation of the planet, through the Coriolis force, organises the motion of the fluid into columns parallel to the axis, and this is why the dipole turns out to be almost aligned with the axis of rotation. The day of {{pianeta}} lasts {{dh|0}} hours, almost twice Earth’s, and the rotation is still fast enough to give order to the convection.
+
+A dynamo requires three ingredients: a conducting fluid, a source of energy that keeps it in convection and a rotation. In 1995 Gary Glatzmaier and Paul Roberts obtained by computer the first self-consistent simulation of a dynamo like Earth’s: the simulated field maintained itself for tens of thousands of years and, at a certain point, reversed on its own.
+
+## The field that changes and reverses {#inversioni}
+
+On Earth the field has been measured continuously since Carl Friedrich Gauss, in 1832, invented a method for measuring its absolute strength, and since 1840 the dipole moment has fallen by about 9 per cent. The declination changes appreciably in a century: in London it went from about 11 degrees east in 1580 to about 24 degrees west in 1820. Over geological times the field reverses. Lavas, as they cool, and sediments, as they settle, record the direction of the field of their time. The last complete reversal of Earth’s field dates back about 780 thousand years, and in the last few million years reversals have followed one another at irregular intervals, on average a few times every million years. The oldest rocks show that Earth already had a field at least 3.4 billion years ago. Sigrun has measured the magnetisation of the basalt flows around Marva and has also found layers with the field reversed: the dynamo of {{pianeta}} has reversed several times.
+
+## The dynamo switched off {#spenta}
+
+Not all planets have an active dynamo. Mars had one in its first hundreds of millions of years: in 1999 the Mars Global Surveyor probe discovered in the Martian crust strongly magnetised rocks, which preserve the ancient field, while today the planet has no global field. Venus, almost Earth’s twin in size, has no measurable intrinsic field, probably because its core is not convecting vigorously enough. The Sun too has a dynamo, which reverses the polarity of its field about every eleven years, at the end of each sunspot cycle.
+
+## The fields of the other worlds {#mondi}
+
+Probes have measured the fields of all the planets. Mercury, found to be magnetised by the Mariner 10 probe in 1974, has an extremely weak field, about 200 nanoteslas at the equator, with its dipole shifted northwards by about a fifth of the radius. Jupiter has the most intense field, about 430 microteslas at the equator of the clouds, generated in hydrogen made metallic by pressures of millions of atmospheres, and a dipole moment about twenty thousand times Earth’s. Saturn has a field aligned with the axis of rotation with surprising precision: the last orbits of the Cassini probe, in 2017, found a tilt of less than a hundredth of a degree. Uranus and Neptune have fields tilted by about 59 and 47 degrees and shifted from the centre, probably produced in a shell of ionised water and ammonia. Ganymede, Jupiter’s largest moon, is the only known satellite with a dynamo of its own: in 1996 the Galileo probe measured about 750 nanoteslas at its surface.
+
+::: figura libro-pianeti
+{"w":760,"h":285,"items":[{"t":"axes","o":[90,250],"x":[660,""],"y":[225,"dipole moment / Earth’s moment"],"sx":1,"sy":26,"xt":[],"yt":[[0,"10⁻⁴"],[2,"10⁻²"],[4,"10⁰"],[6,"10²"],[8,"10⁴"]]},{"t":"rect","p":[130,235.2,46,14.8],"c":"force2","r":3},{"t":"text","p":[153,268],"s":"Mercury","c":"ax","size":10},{"t":"text","p":[153,229.2],"s":"0.0004","c":"ax","size":10},{"t":"rect","p":[215,217.4,46,32.6],"c":"force2","r":3},{"t":"text","p":[238,268],"s":"Ganymede","c":"ax","size":10},{"t":"text","p":[238,211.4],"s":"0.002","c":"ax","size":10},{"t":"rect","p":[300,146,46,104],"c":"force","r":3},{"t":"text","p":[323,268],"s":"Earth","c":"ax","size":10},{"t":"text","p":[323,140],"s":"1","c":"ax","size":10},{"t":"rect","p":[385,109.7,46,140.3],"c":"force2","r":3},{"t":"text","p":[408,268],"s":"Neptune","c":"ax","size":10},{"t":"text","p":[408,103.7],"s":"25","c":"ax","size":10},{"t":"rect","p":[470,101.8,46,148.2],"c":"force2","r":3},{"t":"text","p":[493,268],"s":"Uranus","c":"ax","size":10},{"t":"text","p":[493,95.8],"s":"50","c":"ax","size":10},{"t":"rect","p":[555,73.8,46,176.2],"c":"force2","r":3},{"t":"text","p":[578,268],"s":"Saturn","c":"ax","size":10},{"t":"text","p":[578,67.8],"s":"600","c":"ax","size":10},{"t":"rect","p":[640,34.2,46,215.8],"c":"force2","r":3},{"t":"text","p":[663,268],"s":"Jupiter","c":"ax","size":10},{"t":"text","p":[663,28.2],"s":"20,000","c":"ax","size":10}]}
+---
+Magnetic dipole moments of the bodies of the solar system with an active dynamo, in units of the Earth’s moment, on a logarithmic scale. Jupiter’s moment is about twenty thousand times that of the Earth; that of Mercury about three thousand times smaller. Ganymede, a moon of Jupiter, has a moment about six hundred times smaller than the Earth’s.
+:::
+
+::: figura libro-campo
+{"w":760,"h":285,"items":[{"t":"axes","o":[90,250],"x":[650,"distance from the centre r/R"],"y":[225,"field at the equator, nT"],"sx":31,"sy":32,"xt":[[1,"1"],[5,"5"],[10,"10"],[15,"15"]],"yt":[[0,"10⁰"],[2,"10²"],[4,"10⁴"],[6,"10⁶"]]},{"t":"plot","o":[90,250],"sx":31,"sy":32,"pts":[[1,4.4771213],[1.1,4.3529432],[1.2,4.2395775],[1.3,4.1352912],[1.4,4.0387371],[1.5,3.9488475],[1.6,3.8647613],[1.7,3.7857745],[1.8,3.7113037],[1.9,3.6408605],[2,3.5740313],[2.1,3.5104634],[2.2,3.4498532],[2.3,3.3919377],[2.4,3.3364875],[2.5,3.2833012],[2.6,3.2322012],[2.7,3.18303],[2.8,3.1356472],[2.9,3.0899273],[3,3.0457575],[3.1,3.0030362],[3.2,2.9616713],[3.3,2.9215794],[3.4,2.8826845],[3.5,2.8449171],[3.6,2.8082138],[3.7,2.7725161],[3.8,2.7377705],[3.9,2.7039274],[4,2.6709413],[4.1,2.6387697],[4.2,2.6073734],[4.3,2.5767159],[4.4,2.5467632],[4.5,2.5174837],[4.6,2.4888478],[4.7,2.4608277],[4.8,2.4333975],[4.9,2.406533],[5,2.3802112],[5.1,2.3544107],[5.2,2.3291112],[5.3,2.3042936],[5.4,2.27994],[5.5,2.2560332],[5.6,2.2325572],[5.7,2.2094967],[5.8,2.1868373],[5.9,2.1645652],[6,2.1426675],[6.1,2.1211317],[6.2,2.0999462],[6.3,2.0790996],[6.4,2.0585813],[6.5,2.0383812],[6.6,2.0184894],[6.7,1.9988968],[6.8,1.9795945],[6.9,1.960574],[7,1.9418271],[7.1,1.9233462],[7.2,1.9051238],[7.3,1.8871527],[7.4,1.8694261],[7.5,1.8519375],[7.6,1.8346805],[7.7,1.8176491],[7.8,1.8008374],[7.9,1.78424],[8,1.7678513],[8.1,1.7516662],[8.2,1.7356797],[8.3,1.719887],[8.4,1.7042834],[8.5,1.6888645],[8.6,1.6736259],[8.7,1.6585635],[8.8,1.6436732],[8.9,1.6289512],[9,1.6143937],[9.1,1.5999971],[9.2,1.5857578],[9.3,1.5716724],[9.4,1.5577377],[9.5,1.5439504],[9.6,1.5303076],[9.7,1.5168061],[9.8,1.503443],[9.9,1.4902157],[10,1.4771213],[10.1,1.4641571],[10.2,1.4513207],[10.3,1.4386096],[10.4,1.4260212],[10.5,1.4135534],[10.6,1.4012037],[10.7,1.3889699],[10.8,1.37685],[10.9,1.3648418],[11,1.3529432],[11.1,1.3411523],[11.2,1.3294672],[11.3,1.3178859],[11.4,1.3064067],[11.5,1.2950277],[11.6,1.2837473],[11.7,1.2725637],[11.8,1.2614752],[11.9,1.2504804],[12,1.2395775],[12.1,1.2287651],[12.2,1.2180418],[12.3,1.2074059],[12.4,1.1968562],[12.5,1.1863912],[12.6,1.1760096],[12.7,1.1657101],[12.8,1.1554913],[12.9,1.1453521],[13,1.1352912],[13.1,1.1253074],[13.2,1.1153995],[13.3,1.1055663],[13.4,1.0958069],[13.5,1.0861199],[13.6,1.0765045],[13.7,1.0669596],[13.8,1.057484],[13.9,1.0480769],[14,1.0387371],[14.1,1.0294639],[14.2,1.0202562],[14.3,1.0111131],[14.4,1.0020338],[14.5,0.9930172],[14.6,0.9840627],[14.7,0.9751693],[14.8,0.9663361],[14.9,0.9575624],[15,0.9488475],[15.1,0.9401904],[15.2,0.9315905],[15.3,0.923047],[15.4,0.9145591],[15.5,0.9061262],[15.6,0.8977475],[15.7,0.8894223],[15.8,0.88115],[15.9,0.8729299],[16,0.8647613],[16.1,0.8566436],[16.2,0.8485762],[16.3,0.8405584],[16.4,0.8325897],[16.5,0.8246694],[16.6,0.816797],[16.7,0.8089718],[16.8,0.8011934],[16.9,0.7934611],[17,0.7857745],[17.1,0.7781329],[17.2,0.7705359],[17.3,0.7629829],[17.4,0.7554735],[17.5,0.7480071],[17.6,0.7405833],[17.7,0.7332015],[17.8,0.7258612],[17.9,0.7185622],[18,0.7113037],[18.1,0.7040855],[18.2,0.6969071],[18.3,0.689768],[18.4,0.6826678],[18.5,0.6756061],[18.6,0.6685824],[18.7,0.6615964],[18.8,0.6546477],[18.9,0.6477358],[19,0.6408605],[19.1,0.6340212],[19.2,0.6272176],[19.3,0.6204493],[19.4,0.6137161],[19.5,0.6070174],[19.6,0.600353],[19.7,0.5937226],[19.8,0.5871257],[19.9,0.580562],[20,0.5740313]],"c":"force2","w":2.4},{"t":"text","p":[706,221.6],"s":"Earth, 30 μT","c":"force2","size":10,"a":"end"},{"t":"plot","o":[90,250],"sx":31,"sy":32,"pts":[[1,5.6314438],[1.1,5.5072657],[1.2,5.3939],[1.3,5.2896137],[1.4,5.1930597],[1.5,5.10317],[1.6,5.0190838],[1.7,4.940097],[1.8,4.8656263],[1.9,4.795183],[2,4.7283538],[2.1,4.6647859],[2.2,4.6041757],[2.3,4.5462603],[2.4,4.49081],[2.5,4.4376237],[2.6,4.3865237],[2.7,4.3373525],[2.8,4.2899697],[2.9,4.2442498],[3,4.20008],[3.1,4.1573587],[3.2,4.1159938],[3.3,4.0759019],[3.4,4.037007],[3.5,3.9992396],[3.6,3.9625363],[3.7,3.9268386],[3.8,3.892093],[3.9,3.8582499],[4,3.8252638],[4.1,3.7930922],[4.2,3.7616959],[4.3,3.7310384],[4.4,3.7010857],[4.5,3.6718062],[4.6,3.6431703],[4.7,3.6151502],[4.8,3.5877201],[4.9,3.5608555],[5,3.5345338],[5.1,3.5087332],[5.2,3.4834337],[5.3,3.4586162],[5.4,3.4342625],[5.5,3.4103557],[5.6,3.3868797],[5.7,3.3638192],[5.8,3.3411598],[5.9,3.3188877],[6,3.29699],[6.1,3.2754543],[6.2,3.2542687],[6.3,3.2334221],[6.4,3.2129038],[6.5,3.1927037],[6.6,3.172812],[6.7,3.1532194],[6.8,3.133917],[6.9,3.1148965],[7,3.0961496],[7.1,3.0776687],[7.2,3.0594463],[7.3,3.0414752],[7.4,3.0237486],[7.5,3.00626],[7.6,2.989003],[7.7,2.9719716],[7.8,2.95516],[7.9,2.9385625],[8,2.9221738],[8.1,2.9059887],[8.2,2.8900022],[8.3,2.8742095],[8.4,2.8586059],[8.5,2.843187],[8.6,2.8279484],[8.7,2.812886],[8.8,2.7979958],[8.9,2.7832737],[9,2.7687162],[9.1,2.7543196],[9.2,2.7400803],[9.3,2.7259949],[9.4,2.7120602],[9.5,2.698273],[9.6,2.6846301],[9.7,2.6711286],[9.8,2.6577655],[9.9,2.6445382],[10,2.6314438],[10.1,2.6184796],[10.2,2.6056433],[10.3,2.5929321],[10.4,2.5803438],[10.5,2.5678759],[10.6,2.5555262],[10.7,2.5432924],[10.8,2.5311725],[10.9,2.5191643],[11,2.5072657],[11.1,2.4954748],[11.2,2.4837897],[11.3,2.4722084],[11.4,2.4607292],[11.5,2.4493502],[11.6,2.4380698],[11.7,2.4268862],[11.8,2.4157977],[11.9,2.4048029],[12,2.3939],[12.1,2.3830877],[12.2,2.3723643],[12.3,2.3617284],[12.4,2.3511787],[12.5,2.3407137],[12.6,2.3303321],[12.7,2.3200326],[12.8,2.3098139],[12.9,2.2996746],[13,2.2896137],[13.1,2.2796299],[13.2,2.269722],[13.3,2.2598888],[13.4,2.2501294],[13.5,2.2404425],[13.6,2.230827],[13.7,2.2212821],[13.8,2.2118065],[13.9,2.2023994],[14,2.1930597],[14.1,2.1837864],[14.2,2.1745787],[14.3,2.1654357],[14.4,2.1563563],[14.5,2.1473398],[14.6,2.1383852],[14.7,2.1294918],[14.8,2.1206586],[14.9,2.111885],[15,2.10317],[15.1,2.0945129],[15.2,2.085913],[15.3,2.0773695],[15.4,2.0688816],[15.5,2.0604487],[15.6,2.05207],[15.7,2.0437448],[15.8,2.0354725],[15.9,2.0272524],[16,2.0190838],[16.1,2.0109661],[16.2,2.0028987],[16.3,1.994881],[16.4,1.9869122],[16.5,1.9789919],[16.6,1.9711195],[16.7,1.9632944],[16.8,1.9555159],[16.9,1.9477837],[17,1.940097],[17.1,1.9324554],[17.2,1.9248584],[17.3,1.9173055],[17.4,1.909796],[17.5,1.9023296],[17.6,1.8949058],[17.7,1.887524],[17.8,1.8801838],[17.9,1.8728847],[18,1.8656263],[18.1,1.858408],[18.2,1.8512296],[18.3,1.8440905],[18.4,1.8369903],[18.5,1.8299286],[18.6,1.8229049],[18.7,1.8159189],[18.8,1.8089702],[18.9,1.8020584],[19,1.795183],[19.1,1.7883437],[19.2,1.7815401],[19.3,1.7747718],[19.4,1.7680386],[19.5,1.7613399],[19.6,1.7546756],[19.7,1.7480451],[19.8,1.7414482],[19.9,1.7348845],[20,1.7283538]],"c":"force","w":2.4},{"t":"text","p":[706,184.7],"s":"Jupiter, 428 μT","c":"force","size":10,"a":"end"},{"t":"plot","o":[90,250],"sx":31,"sy":32,"pts":[[1,0.69897],[20,0.69897]],"c":"muted","w":1.4,"dash":true},{"t":"text","p":[706,243.6],"s":"solar wind, 5 nT","c":"muted","size":10,"a":"end"},{"t":"circle","p":[400,202.7,5],"c":"accent"},{"t":"text","p":[408,194.7],"s":"Earth’s magnetopause","c":"accent","size":10,"a":"start"}]}
+---
+Dipole field at the magnetic equator as a function of the distance from the centre, in planetary radii, for the Earth, with $B_0=30$ μT, and for a planet with the field of Jupiter, $B_0=428$ μT, on a logarithmic scale. The dashed line indicates the typical field of the solar wind near the Earth, about $5$ nT; the point marks the Earth’s magnetopause, at about ten radii.
+:::
+
+## Where the field stops the wind {#magnetopausa}
+
+The dipole field falls as the cube of the distance, and far from the planet it meets the wind of the star. The magnetopause lies where the magnetic pressure, doubled by the currents that flow there, equals the dynamic pressure of the wind, $\rho v^2$:
+
+$$\frac{r}{R_p} = \left(\frac{2B_0^2}{\mu_0\rho v^2}\right)^{1/6}.$$
+
+The planet orbits extremely close to its star, and the wind arrives there with about a hundred protons per cubic centimetre at 400 kilometres per second, a pressure twenty times greater than that of the solar wind near Earth. With the equatorial field of 34 microteslas the magnetopause nevertheless lies at about {{mpz|1}} planetary radii, about {{mpzk|0}} thousand kilometres from the centre. For Earth the same formula gives about ten Earth radii, for Mercury about 1.4 radii. For Jupiter it gives about 42 Jupiter radii, while probes find the magnetopause between 50 and 100: the plasma emitted by the volcanoes of Io and dragged along by the planet’s rotation inflates the magnetosphere beyond the prediction of the dipole.
+
+## Summary {#riassunto}
+
+The field of a planet resembles that of a dipole, $\mu_0\mu/(4\pi r^3)$ at the equator and twice as much on the axis; for {{pianeta}} the moment is about {{mu|1}} × 10²² A·m², a little more than Earth’s. The field is produced by currents, because the interior exceeds the Curie temperature, and it would die out in tens of thousands of years without a self-exciting dynamo to regenerate it, fed by the convection of the liquid iron and given order by rotation. The field changes over years and centuries and reverses over geological times, as lavas and sediments record. Mercury, Jupiter, Saturn, Uranus, Neptune and Ganymede have very different dynamos; Mars and Venus have none. The magnetopause lies where the pressure of the field equals that of the wind.
+
+## Check questions {#controllo}
+
+::: esercizio The field at the poles [base]
+The field at the planet’s magnetic equator is 34 µT on the surface. What is it at the magnetic poles, and what is it at the equator three planetary radii from the centre?
+>>> soluzione
+At the poles twice as much, 68 µT. At three radii at the equator $34/3^3 \approx 1.3$ µT.
+:::
+
+::: esercizio The decay time [medio]
+Calculate the decay time $\mu_0\sigma L^2/\pi^2$ for Earth’s core, with $\sigma = 10^{6}$ S/m and $L = 3480$ km, and express it in years.
+>>> soluzione
+$\tau = 4\pi\times10^{-7}\times10^{6}\times(3.48\times10^{6})^2/\pi^2 \approx 1.54\times10^{12}$ s, about 49 thousand years.
+:::
+
+::: esercizio The equivalent current [avanzato]
+What current would a loop of 3480 km radius have to carry in order to have Earth’s moment of $7.7\times10^{22}$ A·m²? What field would it produce at its centre?
+>>> soluzione
+$I = \mu/(\pi a^2) = 7.7\times10^{22}/(\pi\times1.21\times10^{13}) \approx 2.0\times10^{9}$ A. At the centre $B = \mu_0 I/(2a) \approx 4\pi\times10^{-7}\times2.0\times10^{9}/(6.96\times10^{6}) \approx 3.6\times10^{-4}$ T, about 360 µT.
+:::

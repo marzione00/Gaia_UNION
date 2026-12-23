@@ -82,7 +82,7 @@ Il salto al punto di equivalenza è ripido, perché lì il tampone è esaurito e
 
 Il punto di equivalenza di un acido debole cade a pH basico, invece che a 7. La ragione è che la soluzione finale contiene la base coniugata, che è una base debole. Scegliere l'indicatore significa quindi scegliere quello che vira nell'intervallo giusto: per questa titolazione serve la fenolftaleina, che vira fra 8,2 e 10,0, mentre il metilarancio, che vira fra 3,1 e 4,4, segnalerebbe un volume sbagliato.
 
-La regione tamponata, cioè il tratto piatto attorno al punto di semiequivalenza, è larga circa due unità di pH e occupa metà del volume di titolante. È la regione in cui la curva è meno utile per l'analisi e più utile per la chimica, perché è lì che si legge il pKa.
+La regione tamponata, cioè il tratto piatto attorno al punto di semiequivalenza, è larga circa due unità di pH e occupa quattro quinti del volume di titolante. È la regione in cui la curva è meno utile per l'analisi e più utile per la chimica, perché è lì che si legge il pKa.
 
 ## Gli acidi poliprotici {#poliprotici}
 
@@ -130,7 +130,7 @@ Un aspetto che gli studenti trovano sorprendente è che la titolazione di un aci
 
 La sequenza è questa. All'inizio c'è solo l'acido debole. Le prime gocce di base ne convertono una parte nella base coniugata, e da quel momento la soluzione contiene entrambe le specie: è un tampone. Il tampone resiste alle aggiunte successive, e la resistenza produce il tratto piatto. Quando l'acido si esaurisce il tampone finisce, e il pH salta.
 
-La conseguenza pratica riguarda la preparazione dei tamponi. Un tampone si può preparare pesando i due componenti, oppure pesando il solo acido e aggiungendo base forte fino al pH voluto, che è il metodo inverso descritto nel capitolo precedente. Il secondo metodo è una titolazione interrotta a metà.
+La conseguenza pratica riguarda la preparazione dei tamponi. Un tampone si può preparare pesando i due componenti, oppure pesando il solo acido e aggiungendo base forte fino al pH voluto, che è il metodo inverso descritto nel modulo precedente. Il secondo metodo è una titolazione interrotta a metà.
 
 Il metodo inverso ha due vantaggi: richiede di pesare un solo componente, quindi dimezza gli errori di pesata, e dà il pH esatto per costruzione, senza bisogno di correzioni. Lo svantaggio è che consuma tempo al pH-metro e che la concentrazione totale della coppia va calcolata invece che imposta.
 

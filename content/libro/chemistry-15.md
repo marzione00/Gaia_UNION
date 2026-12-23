@@ -300,7 +300,7 @@ L'acido salicilico è $0{,}0145\un{mol}$; l'anidride, $5{,}41\un{g}$, è $0{,}05
 :::
 
 ::: esercizio Quanto reagente serve [medio]
-Un procedimento per l'aspirina ha una resa tipica del $75\%$. Quanta acido salicilico serve per ottenere $50{,}0\un{g}$ di aspirina?
+Un procedimento per l'aspirina ha una resa tipica del $75\%$. Quanto acido salicilico serve per ottenere $50{,}0\un{g}$ di aspirina?
 >>> soluzione
 Bisogna puntare a una resa teorica di $50{,}0/0{,}75\simeq66{,}7\un{g}$, cioè $0{,}370\un{mol}$ di aspirina, e servono altrettante moli di acido salicilico: circa $51{,}1\un{g}$.
 :::
@@ -337,7 +337,8 @@ Senza recupero gli scarti sono $4{,}0+40-1{,}0=43\un{kg}$, e il fattore E vale $
 
 ::: esercizio L'ibuprofene del processo BHC [avanzato]
 Il bilancio complessivo del processo in tre passaggi per l'ibuprofene si può scrivere
-$$\begin{aligned}&\mathrm{C_{10}H_{14}}+\mathrm{C_4H_6O_3}+\mathrm H_2+\mathrm{CO}\longrightarrow\\&\quad\mathrm{C_{13}H_{18}O_2}+\mathrm{CH_3COOH}.\end{aligned}$$ Verificare che l'equazione è bilanciata e calcolare l'economia atomica.
+$$\begin{aligned}&\mathrm{C_{10}H_{14}}+\mathrm{C_4H_6O_3}+\mathrm H_2+\mathrm{CO}\longrightarrow\\&\quad\mathrm{C_{13}H_{18}O_2}+\mathrm{CH_3COOH}.\end{aligned}$$
+Verificare che l'equazione è bilanciata e calcolare l'economia atomica.
 >>> soluzione
 Carbonio: $10+4+1=15$ a sinistra, $13+2$ a destra; idrogeno: $14+6+2=22$ e $18+4$; ossigeno: $3+1=4$ e $2+2$. I reagenti hanno in tutto una massa molare di $266{,}34\un{g/mol}$, e l'economia atomica è $206{,}28/266{,}34\simeq77\%$. Il resto della massa è l'acido acetico, che si può recuperare e vendere.
 :::

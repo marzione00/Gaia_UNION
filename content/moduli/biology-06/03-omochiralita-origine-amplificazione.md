@@ -116,7 +116,7 @@ In un sistema del genere la forma che parte in vantaggio cresce più in fretta, 
 
 La struttura matematica è quella della crescita esponenziale con competizione. Se $L$ e $D$ crescono ciascuna in proporzione alla propria quantità e si inibiscono a vicenda, il rapporto fra le due cresce esponenzialmente nel tempo, e un eccesso iniziale dello 0,1 per cento diventa totale in un numero di cicli dell'ordine del logaritmo del rapporto finale.
 
-Il modulo seguente sviluppa il conto; qui basta il risultato qualitativo: l'amplificazione converte una differenza lineare in una differenza esponenziale.
+Il modulo con la dimostrazione sviluppa il conto; qui basta il risultato qualitativo: l'amplificazione converte una differenza lineare in una differenza esponenziale.
 
 ## La reazione di Soai {#soai}
 
@@ -162,20 +162,20 @@ Quando una soluzione con un piccolo eccesso cristallizza, il racemo precipita e 
 
 Il fenomeno ha un limite quantitativo preciso, fissato dalla composizione eutettica, cioè dalla composizione della soluzione in equilibrio con entrambi i solidi.
 
-| Amminoacido | Composizione eutettica (% della forma prevalente) |
+| Amminoacido | Eccesso della soluzione eutettica (%) |
 |---|---|
-| serina | 99,0 |
-| acido aspartico | 99,5 |
-| acido glutammico | 99,8 |
+| serina | 99 |
+| istidina | 94 |
+| leucina | 88 |
 | alanina | 60 |
-| valina | 53 |
-| prolina | 50 |
+| valina | 46 |
+| treonina | 0 |
 
-Le prime tre righe sono notevoli: per quelle sostanze l'eutettico è quasi puro, quindi una soluzione satura in equilibrio con i cristalli contiene una sola forma al 99 per cento o più.
+Le prime tre righe sono notevoli: per quelle sostanze l'eutettico è quasi puro, quindi una soluzione satura in equilibrio con i cristalli contiene quasi soltanto una forma.
 
-Partendo da un eccesso dell'uno per cento, una cristallizzazione lenta porta la soluzione residua a quel valore, cioè amplifica di un fattore cento senza alcuna catalisi.
+Partendo da un eccesso dell'uno per cento, una cristallizzazione lenta porta la soluzione residua di serina al novantanove, cioè amplifica di un fattore cento circa senza alcuna catalisi.
 
-Le ultime tre righe mostrano che il meccanismo è selettivo: per l'alanina l'eutettico sta al sessanta per cento, quindi l'amplificazione si ferma lì, e per la prolina non avviene affatto.
+Le ultime tre righe mostrano che il meccanismo è selettivo: per l'alanina l'eutettico sta al sessanta per cento, quindi l'amplificazione si ferma lì, e per la treonina non avviene affatto.
 
 La conseguenza per l'astrobiologia è duplice. Il meccanismo è semplice e funziona in acqua, quindi è plausibile in ambiente prebiotico; agisce però su poche molecole invece che su tutte, quindi produce omochiralità parziale e non spiega la coerenza osservata nella vita.
 
@@ -213,5 +213,5 @@ Le superfici minerali possono dare eccessi locali fino a decine di per cento; la
 ::: esercizio Bennu contro Murchison [avanzato]
 I campioni di Bennu danno amminoacidi liberi racemici, Murchison dà il 18,5 per cento di eccesso per l'isovalina. Quali spiegazioni compatibili con entrambi i risultati si possono proporre?
 >>> soluzione
-Tre spiegazioni restano aperte. La prima è che i due corpi parentali abbiano avuto storie acquose diverse, e che l'eccesso cresca solo dove l'acqua liquida ha circolato a lungo: Bennu sarebbe allora un corpo poco alterato.
+Tre spiegazioni restano aperte. La prima è che i due corpi parentali abbiano avuto storie acquose diverse, e che l'eccesso cresca solo dove l'acqua liquida ha circolato a lungo: Bennu sarebbe allora un corpo alterato in modo diverso.
 :::

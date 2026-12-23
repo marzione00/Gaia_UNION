@@ -70,9 +70,9 @@ Tre limiti, che il registro riporta accanto alla procedura.
 
 **Non dà la massa molare.** Le transizioni termiche dipendono poco dalla lunghezza delle catene, oltre un valore soglia. Per la massa serve la cromatografia o la viscosimetria.
 
-**Non distingue i copolimeri dalle miscele.** Un copolimero statistico e una miscela intima dei due omopolimeri possono dare curve simili, e la distinzione richiede altre tecniche.
+**Non distingue sempre i copolimeri dalle miscele.** Un copolimero statistico e una miscela in cui i due omopolimeri sono miscibili possono dare curve simili, e la distinzione richiede altre tecniche.
 
-**Non dice nulla sull'orientazione.** Un film stirato e uno non stirato dello stesso materiale hanno la stessa curva e proprietà meccaniche molto diverse.
+**Dice pochissimo sull'orientazione.** Un film stirato e uno non stirato dello stesso materiale hanno curve simili e proprietà meccaniche molto diverse.
 
 Zainab fa notare che il terzo limite è quello che conta di più per il reparto, perché quasi tutti i prodotti dell'impianto sono orientati dalla lavorazione.
 
@@ -109,7 +109,7 @@ La prima dà le proprietà del materiale con la storia termica della lavorazione
 :::
 
 ::: esercizio L'orientazione invisibile [avanzato]
-Perché un film stirato e uno non stirato danno la stessa curva calorimetrica?
+Perché un film stirato e uno non stirato danno quasi la stessa curva calorimetrica?
 >>> soluzione
 Perché la calorimetria misura le trasformazioni termiche, che dipendono dalla quantità di fase cristallina e dalla mobilità delle catene, lasciando fuori la loro direzione. L'orientazione cambia le proprietà meccaniche senza cambiare le quantità di fase.
 :::

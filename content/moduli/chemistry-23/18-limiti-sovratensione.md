@@ -44,13 +44,13 @@ La tabella raccoglie le sovratensioni per lo sviluppo di idrogeno su diversi mat
 | zinco | 1,06 |
 | mercurio | 1,30 |
 
-Lo spread di 1,2 volt fra il platino e il mercurio è enorme, e decide quali processi siano possibili. La produzione elettrolitica dello zinco esiste soltanto perché la sovratensione dell'idrogeno sullo zinco è altissima: senza di essa, al potenziale di deposizione dello zinco si svilupperebbe idrogeno invece di depositarsi metallo.
+Il divario di 1,2 volt fra il platino e il mercurio è enorme, e decide quali processi siano possibili. La produzione elettrolitica dello zinco esiste soltanto perché la sovratensione dell'idrogeno sullo zinco è altissima: senza di essa, al potenziale di deposizione dello zinco si svilupperebbe idrogeno invece di depositarsi metallo.
 
 ## Secondo caso: la reazione che non avviene {#nonavviene}
 
 Molte reazioni con forza elettromotrice positiva non si osservano, perché la loro velocità è trascurabile.
 
-L'esempio che il quaderno riporta è l'ossidazione dell'acqua da parte dell'ossigeno disciolto in presenza di ioni ferrosi: la termodinamica la prevede, e in acqua neutra e fredda richiede mesi.
+L'esempio che il quaderno riporta è l'ossidazione degli ioni ferrosi da parte dell'ossigeno disciolto: la termodinamica la prevede, e in acqua acida e fredda richiede mesi.
 
 Un esempio più rilevante per l'impianto riguarda il piombo. Il suo potenziale, meno 0,13 volt, lo rende ossidabile dagli ioni idrogeno in soluzione acida, e una lamina di piombo in acido solforico diluito si copre invece di solfato di piombo, che è insolubile e protegge il metallo. È l'inverso del caso precedente: la reazione comincia e si ferma da sola.
 
@@ -74,13 +74,13 @@ Le coppie dell'ossigeno sono l'esempio principale. La semireazione ossigeno-acqu
 
 Lo stesso vale per molte coppie dell'azoto e dello zolfo, e per le coppie che coinvolgono la rottura di legami covalenti.
 
-La conseguenza è che i potenziali tabulati per queste coppie sono calcolati dalle energie di Gibbs invece che misurati, e vanno usati per prevedere il verso delle reazioni e non il potenziale di un elettrodo.
+La conseguenza è che i potenziali tabulati per queste coppie sono calcolati dalle energie di Gibbs invece che misurati: servono a prevedere il verso delle reazioni, mentre il potenziale di un elettrodo va misurato.
 
 ## Quinto caso: le attività {#attivita}
 
 L'ultimo caso è lo stesso dei pianeti precedenti.
 
-L'equazione di Nernst contiene le attività, e usarla con le concentrazioni introduce un errore che cresce con la forza ionica. Per una coppia che scambia uno ione monovalente, a forza ionica 0,1 molari, l'errore vale circa 0,006 volt; per una coppia con ioni bivalenti, 0,02 volt.
+L'equazione di Nernst contiene le attività, e usarla con le concentrazioni introduce un errore che cresce con la forza ionica. Per una coppia che scambia uno ione monovalente, a forza ionica 0,1 molari, l'errore vale circa 0,006 volt; per una coppia con ioni bivalenti, circa 0,013 volt.
 
 I bagni industriali lavorano a forze ioniche di uno o due molari, dove la correzione vale decine di millivolt e le teorie di Debye e Hückel non si applicano. Nella pratica si usano potenziali formali, cioè misurati nelle condizioni di lavoro, invece dei potenziali standard.
 

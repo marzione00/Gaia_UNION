@@ -31,7 +31,7 @@ $$ Re = \frac{v\, L}{\nu} , $$
 
 dove $v$ è la velocità, $L$ la dimensione del corpo e $\nu$ la viscosità cinematica del fluido, il rapporto fra la viscosità e la densità. Il numero è privo di unità di misura, e in questo sta la sua forza: due corpi con lo stesso numero di Reynolds, uno nell'acqua e uno nell'aria, uno grande e uno piccolo, vedono intorno a sé lo stesso tipo di flusso, con le stesse proporzioni fra resistenza viscosa e resistenza quadratica.
 
-La viscosità cinematica dell'aria del pianeta vale circa {{nu}} m²/s. È circa {{ra|0}} volte più piccola di quella dell'aria terrestre e circa {{rw|1}} volte più piccola di quella dell'acqua. A parità di dimensioni e velocità, un corpo nell'aria del pianeta ha quindi un numero di Reynolds trenta volte più grande che nell'aria della Terra, e un poco più grande che nell'acqua.
+La viscosità cinematica dell'aria del pianeta vale circa {{nu}} m²/s. È circa {{ra|0}} volte più piccola di quella dell'aria terrestre e circa {{rw|1}} volte più piccola di quella dell'acqua. A parità di dimensioni e velocità, un corpo nell'aria del pianeta ha quindi un numero di Reynolds trenta volte più grande che nell'aria della Terra, e circa due volte più grande che nell'acqua.
 
 ## La vita a basso numero di Reynolds {#batteri}
 
@@ -70,5 +70,5 @@ A parità di dimensioni, la velocità deve crescere come la viscosità cinematic
 ::: esercizio Le ali del volatore [medio]
 Un volatore di 2 kg vola a 4 m/s con un coefficiente di portanza di 1,2. Quale superficie alare gli serve sul pianeta?
 >>> soluzione
-$A = 2 \times 2 \times {{g|2}}/({{rho|1}} \times 1{,}2 \times 16) \approx 0{,}043$ m², poco più di quella del volatore di un chilo a 3 m/s, perché la velocità più alta compensa la massa doppia.
+$A = 2 \times 2 \times {{g|2}}/({{rho|1}} \times 1{,}2 \times 16) \approx 0{,}043$ m², poco meno di quella del volatore di un chilo a 3 m/s, perché la velocità più alta e il coefficiente maggiore compensano la massa doppia.
 :::

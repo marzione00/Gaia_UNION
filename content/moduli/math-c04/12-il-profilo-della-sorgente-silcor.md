@@ -53,7 +53,7 @@ La radice negativa, circa $-37{,}7$, va scartata, perché una distanza dal centr
 
 ## Dentro e fuori dai dati {#estrapolare}
 
-Usare un modello fra due misure si dice interpolare; usarlo oltre l'ultima misura si dice estrapolare. Livia prova entrambe le cose. A 7,5 metri dal centro la parabola prevede circa 174 gradi, un valore fra le misure a 6 e a 9 metri, del tutto plausibile. Sulla riva, a 18,5 metri, prevede circa 97 gradi, appena oltre l'ultima misura, ancora ragionevole perché l'aria vicina è a 87 gradi.
+Usare un modello fra due misure si dice interpolare; usarlo oltre l'ultima misura si dice estrapolare. Livia prova entrambe le cose. A 7,5 metri dal centro la parabola prevede circa 175 gradi, un valore fra le misure a 6 e a 9 metri, del tutto plausibile. Sulla riva, a 18,5 metri, prevede circa 97 gradi, appena oltre l'ultima misura, ancora ragionevole perché l'aria vicina è a 87 gradi.
 
 A 25 metri, invece, la parabola darebbe circa 35 gradi: più fredda dell'aria circostante, su un terreno riscaldato da una sorgente calda. Il numero è assurdo, perché a 25 metri l'acqua è finita e la fisica è diversa. Un modello costruito sui dati vale dentro l'intervallo in cui i dati sono stati raccolti, e la sua forma matematica, che prosegue all'infinito, tace su ciò che succede fuori.
 

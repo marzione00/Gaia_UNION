@@ -86,7 +86,7 @@ $$I_c=\frac{K\,R_d}{A_\text{max}-R_d}$$
 | risoluzione per $I$ | $I_c=KR_d/(A_\text{max}-R_d)$ |
 | approssimazione per $R_d\ll A_\text{max}$ | $I_c\approx KR_d/A_\text{max}$ |
 
-La terza riga è la forma che il quaderno della luce usa nei conti rapidi, e il suo errore resta sotto il cinque per cento finché la respirazione è inferiore a un decimo dell'assimilazione massima.
+La terza riga è la forma che il quaderno della luce usa nei conti rapidi, e il suo errore resta sotto il cinque per cento finché la respirazione è inferiore a un ventesimo dell'assimilazione massima.
 
 | Coltura | Valore esatto | Approssimazione | Errore |
 |---|---|---|---|

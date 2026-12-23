@@ -205,9 +205,9 @@ La seconda riga è il massimo della frazione, e la coincidenza fra il massimo di
 | pressione media al livello di riferimento | {{pPa|0}} pascal |
 | escursione giornaliera | 11 pascal |
 | escursione stagionale | 47 pascal |
-| variazione con la quota, al suolo | 4,6 pascal per metro |
+| variazione con la quota, al suolo | 0,46 pascal per metro |
 
-La quarta riga discende dalla legge idrostatica, e il quaderno del clima annota che basta un dislivello di dieci metri a produrre una differenza superiore all'escursione giornaliera.
+La quarta riga discende dalla legge idrostatica, e il quaderno del clima annota che basta un dislivello di venticinque metri a produrre una differenza superiore all'escursione giornaliera.
 
 | Sito di misura | Quota rispetto al riferimento | Pressione media |
 |---|---|---|

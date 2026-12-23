@@ -1,7 +1,7 @@
 ---
 id: m12
 titolo: Le lune dell'osservatorio Camar
-sottotitolo: Le orbite delle due lune e di un satellite della colonia, raccolte in una tabella e analizzate con la terza legge di Keplero; la costante gravitazionale del pianeta da ciascun corpo, la retta dei logaritmi con pendenza tre mezzi, la massa e la densità del pianeta, il controllo con la gravità al suolo e con la velocità di fuga, e l'orbita che resta ferma sopra la colonia
+sottotitolo: Le orbite delle due lune e di un satellite della colonia, raccolte in una tabella e analizzate con la terza legge di Keplero; la costante gravitazionale del pianeta da ciascun corpo, la retta dei logaritmi con pendenza tre mezzi, la massa e la densità del pianeta, il controllo con la gravità al suolo e con la velocità di fuga, e l'orbita che resta ferma nel cielo della colonia
 tipo: dati
 livello: applica
 minuti: 40
@@ -47,9 +47,9 @@ Gregorio propone due verifiche con grandezze misurate in modi del tutto diversi.
 
 Bonifacio Brugnoli ha partecipato al lancio del satellite e racconta come fu portato sulla sua orbita. Il razzo lo lasciò prima su un'orbita circolare bassa, a 500 chilometri di quota, cioè a 5833 chilometri dal centro, dove la velocità circolare è $\sqrt{\gamma/r}\approx6{,}33$ chilometri al secondo. Da lì un'accensione del motore lo spinse su un'ellisse con il punto più vicino a 5833 chilometri e il più lontano a 9000, di semiasse maggiore circa 7417 chilometri. La vis viva dà la velocità necessaria nel punto più vicino, circa 6,97 chilometri al secondo, e quella con cui il satellite arrivò nel punto più lontano, circa 4,52. Lì una seconda accensione lo portò alla velocità circolare di 9000 chilometri, circa 5,10 chilometri al secondo. Le due spinte valevano quindi circa 0,64 e 0,58 chilometri al secondo, e il viaggio lungo mezza ellisse durò mezzo periodo dell'ellisse, circa 69 minuti. Arcangelo controlla la conservazione del momento angolare: il prodotto della distanza per la velocità vale circa $4{,}07\cdot10^{10}$ metri quadrati al secondo in entrambi gli estremi dell'ellisse. I numeri del lancio, tratti dal registro della colonia, sono dunque coerenti con la stessa costante $\gamma$ ricavata dalle lune.
 
-## Un'orbita ferma sopra la colonia {#stazionaria}
+## Un'orbita ferma nel cielo della colonia {#stazionaria}
 
-Bonifacio Brugnoli chiede a quale distanza dovrebbe girare un satellite per restare sempre sopra la colonia, come le stazioni per le telecomunicazioni sulla Terra. Il suo periodo dovrebbe coincidere con la rotazione del pianeta, 15,96 ore, e la legge dei periodi dà
+Bonifacio Brugnoli chiede a quale distanza dovrebbe girare un satellite per apparire sempre fermo nello stesso punto del cielo della colonia, come i satelliti per le telecomunicazioni sulla Terra. La sua orbita dovrebbe stare nel piano dell'equatore, il suo periodo dovrebbe coincidere con la rotazione del pianeta, 15,96 ore, e la legge dei periodi dà
 $$a=\left(\frac{\gamma T_p^2}{4\pi^2}\right)^{1/3}\approx2{,}69\cdot10^7\ \mathrm m,$$
 cioè circa 26 900 chilometri dal centro. L'orbita cadrebbe fra la prima e la seconda luna, e Gregorio avverte che le perturbazioni delle due lune, assenti nel caso terrestre, andrebbero studiate con attenzione prima di metterci un satellite: la terza legge di Keplero vale per un corpo che sente soltanto il pianeta.
 

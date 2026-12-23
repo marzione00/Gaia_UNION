@@ -31,7 +31,7 @@ Pochi anni dopo il francese Charles du Fay osservò che una foglia d'oro carica 
 
 ## La bottiglia di Leida {#leida}
 
-Nel 1745 e nel 1746, indipendentemente, il tedesco Ewald Georg von Kleist e l'olandese Pieter van Musschenbroek scoprirono che una bottiglia di vetro con dell'acqua, collegata a una macchina elettrica e tenuta in mano, accumulava una quantità sorprendente di elettricità: toccandone insieme l'interno e l'esterno si riceveva una scossa violenta. La bottiglia di Leida, dal nome della città di Musschenbroek, fu il primo condensatore. Gli sperimentatori la usarono per far saltare in aria file di persone che si tenevano per mano e per uccidere piccoli animali, e l'elettricità divenne uno spettacolo popolare nei salotti d'Europa.
+Nel 1745 e nel 1746, indipendentemente, il tedesco Ewald Georg von Kleist e l'olandese Pieter van Musschenbroek scoprirono che una bottiglia di vetro con dell'acqua, collegata a una macchina elettrica e tenuta in mano, accumulava una quantità sorprendente di elettricità: toccandone insieme l'interno e l'esterno si riceveva una scossa violenta. La bottiglia di Leida, dal nome della città di Musschenbroek, fu il primo condensatore. Gli sperimentatori la usarono per far sobbalzare con una scossa file di persone che si tenevano per mano e per uccidere piccoli animali, e l'elettricità divenne uno spettacolo popolare nei salotti d'Europa.
 
 ## Franklin e il fluido unico {#franklin}
 

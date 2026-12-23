@@ -7,7 +7,7 @@ livello: base
 minuti: 35
 luogo: raro:fossili
 concetti: mondo a RNA; copiatura su stampo; soglia d'errore; compartimentazione
-fonti: J. W. Szostak, Journal of Systems Chemistry 3, 2 (2012); J. R. Morris et al., Biology: How Life Works, 2ª ed., §3.4; Libro della galassia, capitolo «Il mondo a RNA», sezione Il quadro generale
+fonti: J. W. Szostak, Journal of Systems Chemistry 3, 2 (2012); J. R. Morris et al., Biology: How Life Works, 2ª ed., §3.4; Libro della galassia, capitolo «Il mondo a RNA», sezioni Prima di cominciare e Dall'RNA alle proteine e al DNA
 c-gr: g/9.81
 ---
 
@@ -26,7 +26,7 @@ Il modulo collega quanto il capitolo ha descritto a ciò che quei fossili presup
 | copiatura su stampo | appaiamento e complementarità | questo capitolo |
 | catalisi da parte dell'RNA | ripiegamento, siti attivi | questo capitolo |
 | selezione fra varianti | crescita esponenziale | questo capitolo |
-| compartimenti | vescicole lipidiche | capitoli successivi |
+| compartimenti | vescicole lipidiche | capitolo «Membrane e protocellule» |
 | codice genetico e proteine | ribosoma, RNA di trasporto | capitoli successivi |
 | passaggio al DNA | ribonucleotide reduttasi | capitoli successivi |
 
@@ -79,7 +79,7 @@ Un replicatore in soluzione libera produce copie che si disperdono, quindi una v
 
 La selezione richiede che il vantaggio resti con chi lo produce, e questo richiede un compartimento.
 
-Il capitolo sulle protocellule mostra che le vescicole lipidiche si formano spontaneamente da acidi grassi, crescono assorbendo materiale e si dividono per agitazione meccanica, quindi il requisito è soddisfatto da una chimica semplice.
+Il capitolo «Membrane e protocellule» ha mostrato che le vescicole lipidiche si formano spontaneamente da acidi grassi, crescono assorbendo materiale e si dividono per agitazione meccanica, quindi il requisito è soddisfatto da una chimica semplice.
 
 ## Domande {#esercizi}
 

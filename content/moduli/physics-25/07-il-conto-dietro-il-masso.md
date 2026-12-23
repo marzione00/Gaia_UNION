@@ -110,11 +110,11 @@ $\Delta E = 13{,}6 \times (1 - 1/4) = 10{,}2$ eV, e $\lambda = 1240/10{,}2 \appr
 ::: esercizio Un atomo gigante [medio]
 Quanto è grande un atomo d'idrogeno con l'elettrone nello stato $n = 100$, e quanta energia serve per ionizzarlo?
 >>> soluzione
-$r = 10^4 a_0 \approx 0{,}53\ \mu$m, il diametro di un piccolo batterio. L'energia di ionizzazione è $13{,}6/10^4 = 1{,}36$ meV.
+$r = 10^4 a_0 \approx 0{,}53\ \mu$m: l'atomo è largo circa un micrometro, quanto un batterio. L'energia di ionizzazione è $13{,}6/10^4 = 1{,}36$ meV.
 :::
 
 ::: esercizio Il limite di Balmer [medio]
-Qual è la lunghezza d'onda più corta che può ionizzare un atomo d'idrogeno che si trova nello stato $n = 2$?
+Qual è la lunghezza d'onda più lunga che può ionizzare un atomo d'idrogeno che si trova nello stato $n = 2$?
 >>> soluzione
 Serve almeno $13{,}6/4 = 3{,}4$ eV, quindi $\lambda \le 1240/3{,}4 \approx 365$ nm.
 :::

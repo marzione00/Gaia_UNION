@@ -22,7 +22,7 @@ La prima: saltando da una barca a remi verso il pontile, la barca scappa indietr
 
 ## Due corpi che si spingono {#due}
 
-Nella prima osservazione, Yara, ottanta chilogrammi, salta dalla barca, centoventi chilogrammi, spingendo con i piedi. Durante la spinta, i piedi di Yara spingono la barca all'indietro, e la barca spinge Yara in avanti. Per il terzo principio, le due forze sono uguali e opposte in ogni istante, e durano lo stesso tempo, il tempo della spinta. I loro impulsi sono quindi uguali e opposti. Per il teorema dell'impulso, le variazioni di quantità di moto di Yara e della barca sono uguali e opposte: quanto Yara ne guadagna in avanti, tanto la barca ne guadagna all'indietro.
+Nella prima osservazione, Yara, ottanta chilogrammi con lo zaino, salta dalla barca, centoventi chilogrammi, spingendo con i piedi. Durante la spinta, i piedi di Yara spingono la barca all'indietro, e la barca spinge Yara in avanti. Per il terzo principio, le due forze sono uguali e opposte in ogni istante, e durano lo stesso tempo, il tempo della spinta. I loro impulsi sono quindi uguali e opposti. Per il teorema dell'impulso, le variazioni di quantità di moto di Yara e della barca sono uguali e opposte: quanto Yara ne guadagna in avanti, tanto la barca ne guadagna all'indietro.
 
 Prima del salto, Yara e la barca erano ferme, e la quantità di moto totale era nulla. Dopo il salto la quantità di moto totale è ancora nulla, perché le due variazioni si compensano. Se Yara lascia la barca a due metri al secondo, la barca rincula a $80 \times 2/120$, circa {{vb|2}} m/s. Yara, che aveva calcolato lo slancio come se la barca fosse il pontile, arriva corta perché una parte della spinta delle sue gambe è servita a mettere in moto la barca.
 

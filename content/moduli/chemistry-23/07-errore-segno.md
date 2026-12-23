@@ -16,7 +16,7 @@ Il quaderno degli elettrodi riporta l'episodio alla pagina trentuno, con la firm
 
 Le serre di {{colonia}} hanno un impianto di protezione catodica a corrente impressa sulle tubazioni di irrigazione interrate, installato dopo che due tratti erano stati perforati dalla corrosione.
 
-L'impianto fu montato da una squadra che aveva fatto lo stesso lavoro sulle condotte principali, con lo stesso schema. Dopo quattro mesi, il tratto protetto mostrava perforazioni in sei punti, con una velocità di corrosione stimata in 2 800 micrometri all'anno, cioè venticinque volte quella del tratto non protetto.
+L'impianto fu montato da una squadra che aveva fatto lo stesso lavoro sulle condotte principali, con lo stesso schema. Dopo un anno terrestre, il tratto protetto mostrava perforazioni in sei punti della parete da 2,8 millimetri, cioè una velocità di corrosione di 2 800 micrometri all'anno, più di venti volte quella del tratto A, senza protezione.
 
 ## Che cosa era successo {#successo}
 
@@ -43,7 +43,7 @@ La difficoltà sta nel fatto che i nomi degli elettrodi e i segni dei poli non s
 | Anodo | ossidazione, polo negativo | ossidazione, polo positivo |
 | Catodo | riduzione, polo positivo | riduzione, polo negativo |
 
-La prima colonna è costante: anodo è sempre dove si ossida. La seconda cambia, perché in una pila gli elettroni sono prodotti dalla reazione e in una cella elettrolitica sono imposti dall'esterno.
+In ogni riga la reazione è costante: anodo è sempre dove si ossida. Il segno cambia, perché in una pila gli elettroni sono prodotti dalla reazione e in una cella elettrolitica sono imposti dall'esterno.
 
 Per la protezione catodica, la struttura da proteggere deve essere il catodo, quindi va collegata al polo negativo dell'alimentatore. Il nome stesso lo dice, e la squadra aveva montato il contrario.
 
@@ -92,7 +92,7 @@ Ossidante e riducente: l'ossidante è la specie che si riduce, e il riducente qu
 :::
 
 ::: esercizio Il conto della perdita [avanzato]
-Con una corrente di 1,8 ampere che scioglie ferro bivalente, quanti chilogrammi si perdono in un anno?
+Con una corrente di 1,8 ampere che scioglie ferro bivalente, quanti chilogrammi si perdono in un anno terrestre?
 >>> soluzione
 $m = I\,t\,M/(nF) = 1{,}8 \times 3{,}156\times10^{7} \times 55{,}85/(2 \times 96\,485) = 1{,}64\times10^{4}$ grammi, cioè 16,4 chilogrammi.
 :::

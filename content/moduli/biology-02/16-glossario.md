@@ -1,13 +1,13 @@
 ---
 id: m16
 titolo: Glossario della scala cellulare
-sottotitolo: Venti termini e le distinzioni che si confondono
+sottotitolo: Ventuno termini e le distinzioni che si confondono
 tipo: glossario
 livello: base
 minuti: 30
 luogo: minore:attrezzatura
 concetti: teoria cellulare; membrana plasmatica; citoplasma; materiale genetico; ribosomi; procarioti; eucarioti; compartimentazione; ordini di grandezza; rapporto fra superficie e volume; diffusione; legge di Fick; raggio critico di Krogh; limite di dimensione; cellule giganti; dimensione minima di una cellula; microscopia ottica; microscopia elettronica; potere risolutivo; forme che aumentano la superficie
-fonti: IUPAC, Compendium of Chemical Terminology (Gold Book), voci «diffusion», «resolution»; N. A. Campbell, J. B. Reece, Biology, 12ª edizione, Pearson, 2021, capitoli 6 e 7, capitoli 6 e 7; B. Alberts e altri, Molecular Biology of the Cell, 7ª edizione, Norton, 2022, capitoli 1, 6 e 11, capitolo 1; Libro della galassia, capitolo «Cellule, scala e superficie», sezione «Glossario»
+fonti: IUPAC, Compendium of Chemical Terminology (Gold Book), voci «diffusion», «resolution»; N. A. Campbell, J. B. Reece, Biology, 12ª edizione, Pearson, 2021, capitoli 6 e 7; B. Alberts e altri, Molecular Biology of the Cell, 7ª edizione, Norton, 2022, capitoli 1, 6 e 11; Libro della galassia, capitolo «Cellule, scala e superficie», sezione «Glossario»
 ---
 
 ## Le strutture {#strutture}
@@ -56,7 +56,7 @@ Tempo di diffusione in funzione della distanza, $t=x^2/(6D)$, per l'ossigeno in 
 
 **Raggio critico di Krogh.** Il raggio massimo di una sfera che si rifornisca per sola diffusione, pari a $\sqrt{6Dc_0/M}$.
 
-**Dimensione minima di una cellula.** Circa 200 nanometri di diametro, stimata dallo spazio necessario a membrana, genoma e ribosomi.
+**Dimensione minima di una cellula.** Fra 200 e 250 nanometri di diametro, stimata dallo spazio necessario a membrana, genoma e ribosomi.
 
 **Cellula gigante.** Cellula singola di dimensione molto superiore alla norma, resa possibile da vacuoli, forma filamentosa, nuclei multipli o riserve inerti.
 
@@ -78,7 +78,7 @@ Quattro coppie, raccolte sulla parete degli attrezzi.
 
 **Procariote e piccolo.** La maggior parte dei procarioti è piccola, e alcuni arrivano a un centimetro. L'architettura descrive l'organizzazione interna invece della taglia.
 
-**Superficie della cellula e superficie di membrana.** La prima è quella esterna; la seconda comprende anche le membrane interne, che in una cellula eucariotica superano di trenta volte la prima.
+**Superficie della cellula e superficie di membrana.** La prima è quella esterna; la seconda comprende anche le membrane interne, che in un epatocita sono cinquanta volte la prima.
 
 ## Come leggere la parete {#leggere}
 

@@ -1,0 +1,17 @@
+{
+ "{0}leggera.html#/prova?{1}": null,
+ " <span class=\"no\">(la tua risposta)</span>": " <span class=\"no\">(your answer)</span>",
+ "<p class=\"esito {0}\">Risposta {1}</p>{2}<p>{3}</p>{4}": "<p class=\"esito {0}\">Answer {1}</p>{2}<p>{3}</p>{4}",
+ "<p><a href=\"{0}\">Studia: {1}</a></p>": "<p><a href=\"{0}\">Study: {1}</a></p>",
+ "<fieldset data-quesito=\"{0}\"><legend>Quesito {1}</legend><p>{2}</p>{3}<div class=\"scelte\">{4}</div>{5}</fieldset>": "<fieldset data-quesito=\"{0}\"><legend>Question {1}</legend><p>{2}</p>{3}<div class=\"scelte\">{4}</div>{5}</fieldset>",
+ " checked": null,
+ " disabled": null,
+ "ok": null,
+ "no": null,
+ " <span class=\"ok\">(esatta)</span>": " <span class=\"ok\">(correct)</span>",
+ "omessa": null,
+ "esatta": null,
+ "errata": null,
+ "giusta": null,
+ "sbagliata": null
+}

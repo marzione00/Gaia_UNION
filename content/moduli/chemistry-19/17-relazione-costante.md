@@ -24,13 +24,13 @@ $$K_1 = \frac{a_{\mathrm{H^+}}\,a_{\mathrm{HCO_3^-}}}{a_{\mathrm{CO_2(aq)}}}$$
 
 in funzione della temperatura, in acque con forza ionica compresa fra 0,04 e 0,11 molari.
 
-La grandezza di interesse per il lavoro sulle terrazze è la costante apparente, cioè quella scritta con le concentrazioni invece che con le attività, perché è quella che si usa nei bilanci; la costante termodinamica si ricava dividendo per i coefficienti di attività.
+La grandezza di interesse per il lavoro sulle terrazze è la costante apparente, cioè quella scritta con le concentrazioni invece che con le attività, perché è quella che si usa nei bilanci; la costante termodinamica si ricava moltiplicando per i coefficienti di attività.
 
 ## Metodo {#metodo}
 
 Su ciascun campione si misurano tre grandezze: il pH con elettrodo a vetro tarato su tamponi a tre punti, l'anidride carbonica disciolta con la sonda a membrana descritta nel modulo dedicato, e il carbonio inorganico totale per acidificazione e strippaggio.
 
-Dal carbonio totale e dall'anidride carbonica disciolta si ricava il bicarbonato per differenza, trascurando il carbonato, la cui frazione a pH inferiore a 8,5 resta sotto l'uno per cento. La costante apparente si calcola per sostituzione diretta.
+Dal carbonio totale e dall'anidride carbonica disciolta si ricava il bicarbonato per differenza, trascurando il carbonato, la cui frazione a pH inferiore a 8,3 resta sotto l'uno per cento. La costante apparente si calcola per sostituzione diretta.
 
 La temperatura si controlla con un bagno termostatato entro un decimo di grado, e si attendono venti minuti perché la sonda a membrana raggiunga l'equilibrio.
 
@@ -48,7 +48,7 @@ Ogni riga è la media di tre determinazioni indipendenti, con uno scarto tipo in
 
 ## Elaborazione {#elaborazione}
 
-Il logaritmo della costante, riportato contro l'inverso della temperatura assoluta, dà una retta di pendenza $-1{,}165\times10^3$ kelvin. Dalla relazione di van 't Hoff, che il pianeta successivo deriva, la pendenza vale $-\Delta H^\circ/R$, quindi l'entalpia di dissociazione risulta di più 9,68 kilojoule per mole.
+Il logaritmo naturale della costante, riportato contro l'inverso della temperatura assoluta, dà una retta di pendenza $-1{,}165\times10^3$ kelvin. Dalla relazione di van 't Hoff, che il pianeta successivo deriva, la pendenza vale $-\Delta H^\circ/R$, quindi l'entalpia di dissociazione risulta di più 9,68 kilojoule per mole.
 
 Il valore si confronta con quello di letteratura per l'acqua pura, pari a più 9,1 kilojoule per mole: l'accordo sta entro il sette per cento, dentro l'incertezza della misura.
 
@@ -56,7 +56,7 @@ La costante apparente a venticinque gradi, interpolata, vale $1{,}55\times10^{-7
 
 ## La discussione della discrepanza {#discussione}
 
-La spiegazione sta nei coefficienti di attività. La costante termodinamica contiene le attività, cioè le concentrazioni moltiplicate per coefficienti che in soluzioni diluite valgono uno e in soluzioni a forza ionica elevata scendono sotto.
+La prima spiegazione tentata sta nei coefficienti di attività. La costante termodinamica contiene le attività, cioè le concentrazioni moltiplicate per coefficienti che in soluzioni diluite valgono uno e in soluzioni a forza ionica elevata scendono sotto.
 
 Per due ioni monovalenti, con la legge di Debye-Hückel estesa, a forza ionica 0,08 molari i coefficienti valgono circa 0,78 ciascuno. La costante apparente si lega a quella termodinamica dalla relazione
 
@@ -64,7 +64,7 @@ $$K_1^{\text{app}} = \frac{K_1}{\gamma_{\mathrm{H^+}}\,\gamma_{\mathrm{HCO_3^-}}
 
 e il prodotto dei due coefficienti vale 0,61, il che darebbe una costante apparente maggiore di quella termodinamica, cioè il verso opposto a quello osservato.
 
-Il segno sbagliato indica un errore nel ragionamento, e l'errore sta nel pH. L'elettrodo a vetro misura l'attività dello ione idrogeno invece della sua concentrazione, quindi nella formula della costante apparente il primo termine è già un'attività mentre gli altri due sono concentrazioni. Correggendo soltanto il bicarbonato, il fattore diventa 0,78 e la costante apparente attesa vale $4{,}3\times10^{-7}/0{,}78 = 5{,}5\times10^{-7}$, ancora lontano dal valore misurato.
+Il segno sbagliato indica un errore nel ragionamento, e un errore si trova nel pH. L'elettrodo a vetro misura l'attività dello ione idrogeno invece della sua concentrazione, quindi nella formula della costante apparente il primo termine è già un'attività mentre gli altri due sono concentrazioni. Correggendo soltanto il bicarbonato, il fattore diventa 0,78 e la costante apparente attesa vale $4{,}3\times10^{-7}/0{,}78 = 5{,}5\times10^{-7}$, ancora lontano dal valore misurato.
 
 La conclusione della relazione è che la discrepanza resta parzialmente inspiegata, e che l'ipotesi più probabile è un errore sistematico nella taratura della sonda a membrana, che darebbe un'anidride carbonica disciolta sovrastimata. La verifica è stata programmata con una miscela certificata.
 

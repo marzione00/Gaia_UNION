@@ -75,9 +75,9 @@ La terza riga è quella che domina nelle colture della colonia: una popolazione 
 |---|---|---|
 | coltura di riciclo | 10⁹ | 4,4×10⁸ |
 | coltura di laboratorio | 10⁹ fra un trasferimento e l'altro | 1,1×10⁶ |
-| linee sperimentali | 10⁸ al massimo | 50 |
+| linee sperimentali | 5,0×10³ al massimo | 50 |
 
-La terza riga mostra un rapporto di due milioni fra le due colonne, e il registro delle linee la riporta come l'esempio più estremo che il programma possieda.
+La terza riga mostra un rapporto di cento fra le due colonne, imposto di proposito, e il registro delle linee la riporta come l'unico caso in cui la ragione del divario è nota per intero.
 
 ## Quinta affermazione: un allele fissato era vantaggioso {#fissato}
 
@@ -161,7 +161,7 @@ La seconda riga mostra la correzione: con la dimensione efficace il tempo medio 
 | Linee fissate entro 40 generazioni, N = 50 | Attese su 100 |
 |---|---|
 | osservate nella prima stagione | 2 |
-| attese dalla teoria | 1,8 |
+| attese dalla teoria | 4,2 |
 
 Le due righe concordano, quindi nessuna selezione è necessaria a spiegare l'osservazione, e il registro annota che la correzione ha richiesto di rifare l'intera analisi della prima stagione.
 

@@ -50,7 +50,7 @@ A conversione completa, $p = 1$, l'espressione si riduce a $(1+r)/(1-r)$, che è
 
 ## La distribuzione di Flory {#flory}
 
-L'equazione di Carothers dà la media, e Paul Flory ricavò negli anni quaranta la distribuzione completa.
+L'equazione di Carothers dà la media, e nello stesso 1936 Paul Flory ricavò la distribuzione completa.
 
 L'ipotesi è che tutti i gruppi funzionali abbiano la stessa reattività, indipendentemente dalla lunghezza della catena a cui appartengono. L'ipotesi si chiama principio di uguale reattività ed è verificata sperimentalmente per la maggior parte delle policondensazioni.
 
@@ -90,7 +90,7 @@ Tre ipotesi, che il modulo sui limiti riprende.
 
 **L'uguale reattività.** Vale bene per molecole oltre le poche unità, e cade per i primi stadi, dove un gruppo su una molecola piccola è più accessibile.
 
-**L'assenza di ciclizzazione.** Una catena può chiudersi su sé stessa formando un anello invece di legarsi a un'altra, e ogni ciclizzazione sottrae una molecola senza allungare nulla. La probabilità dipende dalla lunghezza e dalla diluizione, ed è il motivo per cui le policondensazioni si fanno concentrate.
+**L'assenza di ciclizzazione.** Una catena può chiudersi su sé stessa formando un anello invece di legarsi a un'altra, e ogni ciclizzazione consuma due gruppi senza allungare nulla. La probabilità dipende dalla lunghezza e dalla diluizione, ed è il motivo per cui le policondensazioni si fanno concentrate.
 
 **L'assenza di monomeri con più di due gruppi.** Un monomero trifunzionale produce ramificazioni e, oltre una certa conversione, una rete: la derivazione cessa di valere e serve la teoria della gelificazione.
 
@@ -111,7 +111,7 @@ Perché la distribuzione delle lunghezze è geometrica, determinata dal solo par
 ::: esercizio La ciclizzazione [avanzato]
 Perché le policondensazioni si conducono in soluzione concentrata o in massa?
 >>> soluzione
-Perché in diluizione una catena ha più probabilità di incontrare la propria estremità che un'altra molecola, quindi si chiude ad anello. Ogni ciclizzazione sottrae una molecola senza allungare la catena, abbassando il grado di polimerizzazione.
+Perché in diluizione una catena ha più probabilità di incontrare la propria estremità che un'altra molecola, quindi si chiude ad anello. Ogni ciclizzazione consuma due gruppi senza allungare la catena, abbassando il grado di polimerizzazione.
 :::
 
 ::: esercizio Il monomero trifunzionale [avanzato]

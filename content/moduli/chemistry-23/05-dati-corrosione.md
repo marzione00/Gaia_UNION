@@ -29,7 +29,7 @@ Le misure di potenziale rispetto a un elettrodo di riferimento interrato dicono 
 | E, processo acido | acciaio al carbonio | regolite umida | 14 | −0,89 | impressa |
 | F, scarico | polietilene | regolite umida | 0 | n.d. | nessuna |
 
-La velocità è espressa in micrometri all'anno di spessore perduto, e il potenziale rispetto all'elettrodo di riferimento rame e solfato di rame, che è lo standard dell'industria delle condotte.
+La velocità è espressa in micrometri di spessore perduto per anno terrestre, e il potenziale rispetto all'elettrodo di riferimento rame e solfato di rame, che è lo standard dell'industria delle condotte.
 
 ## Prima osservazione: l'umidità {#umidita}
 
@@ -77,7 +77,7 @@ La distribuzione delle velocità. Tutti i numeri sono medie, e per la corrosione
 
 La composizione del suolo. La resistività, il contenuto di cloruri e il pH del suolo determinano la corrosività molto più dell'umidità da sola, e la tabella riporta solo quest'ultima.
 
-Le correnti vaganti. L'impianto elettrolitico lavora con correnti di migliaia di ampere, e una frazione minima che disperda nel suolo produce corrosione localizzata intensa. Nessuna misura lo esclude.
+Le correnti vaganti. L'impianto elettrolitico lavora con correnti di centinaia di ampere, e una frazione minima che disperda nel suolo produce corrosione localizzata intensa. Nessuna misura lo esclude.
 
 Tove Lindqvist usa l'ultimo punto in classe per discutere il significato di una misura negativa: nessuno ha trovato correnti vaganti perché nessuno le ha cercate, e l'assenza di dati non è un dato.
 

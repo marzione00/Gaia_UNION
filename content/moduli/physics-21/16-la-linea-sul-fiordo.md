@@ -24,7 +24,7 @@ Per confronto, il campo naturale dell'aria limpida sul pianeta è di circa 120 V
 
 ## Le cariche indotte {#indotte}
 
-Oruma chiede se il campo può far male a chi lavora sotto la linea. Akosua risponde che il corpo umano, come ogni conduttore, scherma l'interno dal campo esterno: sulla pelle si raccolgono cariche indotte, e dentro il corpo il campo è molto più debole. Il campo alternato di una linea, che cambia verso cinquanta volte al secondo, induce sulla pelle piccole correnti, che con campi di qualche centinaio di volt per metro sono molto al di sotto di quelle che si possono percepire.
+Oruma chiede se il campo può far male a chi lavora sotto la linea. Akosua risponde che il corpo umano, come ogni conduttore, scherma l'interno dal campo esterno: sulla pelle si raccolgono cariche indotte, e dentro il corpo il campo è molto più debole. Il campo alternato di una linea, che oscilla cinquanta volte al secondo, induce sulla pelle piccole correnti, che con campi di qualche centinaio di volt per metro sono molto al di sotto di quelle che si possono percepire.
 
 Ci sono però effetti concreti, che Akosua elenca con franchezza. Un grande oggetto metallico isolato da terra sotto la linea, come un tetto di lamiera su pali di legno o un recinto di fil di ferro su paletti isolanti, si carica per induzione, e chi lo tocca può sentire una piccola scossa, fastidiosa ma innocua. Il rimedio è collegare a terra le parti metalliche, e la colonia si impegna a farlo a sue spese per tutte le strutture vicine al tracciato. Nelle giornate umide i cavi possono emettere un leggero ronzio e, al buio, un debole bagliore: è l'effetto corona, la stessa ionizzazione dell'aria che si vede sulle punte.
 

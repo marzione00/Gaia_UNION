@@ -110,7 +110,7 @@ La frazione in massa vale $0{,}009\cdot 2/18=0{,}001$, cioè $6{,}3\times10^{6}$
 ::: esercizio Energia libera [avanzato]
 Calcola l'energia libera della metanogenesi con $Q=10^{-3}$ e $\Delta G^\circ=-131$ kilojoule per mole a 273 kelvin.
 >>> soluzione
-$\Delta G=-131\,000+8{,}314\cdot 273\cdot\ln(10^{-3})=-131\,000-15\,700=-147$ kilojoule per mole. Il termine logaritmico vale meno di un decimo del termine standard, e un errore di un fattore dieci su $Q$ sposta il risultato di soli 5,2 kilojoule per mole.
+$\Delta G=-131\,000+8{,}314\cdot 273\cdot\ln(10^{-3})=-131\,000-15\,700=-147$ kilojoule per mole. Il termine logaritmico vale poco più di un decimo del termine standard, e un errore di un fattore dieci su $Q$ sposta il risultato di soli 5,2 kilojoule per mole.
 :::
 
 ::: esercizio Potenza disponibile [avanzato]

@@ -87,7 +87,7 @@ L'ultima riga rientra nell'intervallo utile, perché una piastra con meno di tre
 | acqua della galleria allagata | 2,8×10⁵ | 1,1×10² | 2 500 |
 | polvere di superficie | 3,1×10³ | nessuna colonia | non calcolabile |
 
-La terza riga riproduce su {{pianeta}} il fenomeno che la letteratura terrestre chiama grande anomalia del conteggio su piastra, con un rapporto di due ordini di grandezza e mezzo.
+La terza riga riproduce su {{pianeta}} il fenomeno che la letteratura terrestre chiama grande anomalia del conteggio su piastra, con un rapporto di oltre tre ordini di grandezza.
 
 | Spiegazione proposta | Verificata nei campioni locali |
 |---|---|
@@ -134,7 +134,7 @@ La seconda riga descrive il fenomeno che la letteratura chiama diauxia, osservat
 | refluo dei bagni | 0,31 | 0,22 |
 | miscela dei due | 0,34 | 0,21 |
 
-Le tre righe mostrano un rapporto costante fra le due pendenze, e il registro delle colture lo interpreta come il passaggio dai composti più facilmente degradabili a quelli residui.
+Le tre righe mostrano un rapporto simile fra le due pendenze, e il registro delle colture lo interpreta come il passaggio dai composti più facilmente degradabili a quelli residui.
 
 ## Il conteggio e la decisione {#decisione}
 
@@ -209,7 +209,7 @@ Le quattro righe mostrano una colonna che scende di oltre due ordini di grandezz
 
 | Grandezza | Valore |
 |---|---|
-| tempo di dimezzamento delle cellule vitali | circa 6 giorni terrestri |
+| tempo di dimezzamento delle cellule vitali | circa 12 giorni terrestri |
 | frazione vitale dopo novanta giorni | 0,006 |
 | cellule vitali residue | 6,2×10⁶ per millilitro |
 

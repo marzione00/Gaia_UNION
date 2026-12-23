@@ -167,9 +167,9 @@ Tutte le grandezze della tavola sono adimensionali tranne il tempo, misurato in 
 
 | Conversione | Fattore nelle colture della colonia |
 |---|---|
-| generazioni per giorno locale | 1,9 |
-| generazioni per anno locale | 126 |
-| giorni locali per generazione | 0,53 |
+| generazioni per giorno locale | 5,9 |
+| generazioni per anno locale | 484 |
+| giorni locali per generazione | 0,17 |
 
 La seconda riga è quella che il programma usa nei confronti con la letteratura, dove i tempi sono espressi in anni.
 

@@ -7,7 +7,7 @@ livello: applica
 minuti: 60
 luogo: sito:relitto
 concetti: pressione di vapore; relazione di Clausius-Clapeyron; punto triplo; sublimazione; attività dell'acqua; ambiente abitabile; metabolismo; elementi della vita; acqua liquida in profondità; proprietà dei viventi
-fonti: P. Atkins, J. de Paula, Physical Chemistry, 11ª edizione, Oxford University Press, 2018, capitoli 3, 4 e 5, capitoli 3 e 4; D. R. Lide (a cura di), CRC Handbook of Chemistry and Physics, 97ª edizione, CRC Press, 2016, sezione 6, sezione 6; J. E. Hallsworth e altri, Water Activity Limits for Life, Environmental Microbiology 9 (2007) 801-813; N. A. Campbell, J. B. Reece, Biology, 12ª edizione, Pearson, 2021, capitoli 1, 3 e 8; C. E. Cleland, C. F. Chyba, Defining «Life», Origins of Life and Evolution of Biospheres 32 (2002) 387-393; Libro della galassia, capitolo «Che cos'è la vita», sezione «Esercizi»
+fonti: P. Atkins, J. de Paula, Physical Chemistry, 11ª edizione, Oxford University Press, 2018, capitoli 3, 4 e 5; D. R. Lide (a cura di), CRC Handbook of Chemistry and Physics, 97ª edizione, CRC Press, 2016, sezione 6; J. E. Hallsworth e altri, Limits of Life in MgCl₂-Containing Environments: Chaotropicity Defines the Window, Environmental Microbiology 9 (2007) 801-813; N. A. Campbell, J. B. Reece, Biology, 12ª edizione, Pearson, 2021, capitoli 1, 3 e 8; C. E. Cleland, C. F. Chyba, Defining «Life», Origins of Life and Evolution of Biospheres 32 (2002) 387-393; Libro della galassia, capitolo «Che cos'è la vita», sezione «Esercizi»
 c-co2p: 100*co2
 c-Teb: 1730.63/(8.07131-log10(pBar*750.062))-233.426
 ---
@@ -71,9 +71,9 @@ $p = \rho g z = 2\,700 \times {{g|2}} \times 2\,840 = 5{,}86\times10^{7}$ pascal
 :::
 
 ::: esercizio L'attività dell'acqua [medio]
-Una salamoia contiene 3,0 moli di cloruro di magnesio in 20,0 moli d'acqua. Stima l'attività dell'acqua con la legge di Raoult, considerando la dissociazione completa.
+Una salamoia contiene 2,0 moli di cloruro di magnesio in 20,0 moli d'acqua. Stima l'attività dell'acqua con la legge di Raoult, considerando la dissociazione completa.
 >>> soluzione
-Il sale dà 9,0 moli di ioni. $a_w = 20{,}0/(20{,}0+9{,}0) = 0{,}690$. Il valore reale è più basso, perché la soluzione concentrata si discosta dall'idealità.
+Il sale dà 6,0 moli di ioni. $a_w = 20{,}0/(20{,}0+6{,}0) = 0{,}769$. Il valore reale è molto più basso, perché la soluzione concentrata si discosta dall'idealità.
 :::
 
 ::: esercizio La soglia della vita [base]

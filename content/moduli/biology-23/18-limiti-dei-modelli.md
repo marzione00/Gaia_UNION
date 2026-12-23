@@ -55,7 +55,7 @@ L'ultima riga è modesta rispetto al valore terrestre di circa 0,35, e il quader
 | Terra | 0,35 | 45 |
 | Marte | 0,10 | 60 |
 
-La seconda riga mostra una differenza simile a quella locale con un trasporto due volte e mezzo maggiore, e la ragione è che la Terra riceve un flusso più uniforme grazie alla minore inclinazione dell'orbita rispetto al raggio del pianeta.
+La seconda riga mostra una differenza simile a quella locale con un trasporto due volte e mezzo maggiore, e la ragione è che la Terra, più calda, senza trasporto avrebbe una differenza maggiore: il trasporto ne cancella quarantadue kelvin contro i ventuno locali.
 
 ## Il modello grigio e le bande reali {#bande}
 
@@ -73,7 +73,7 @@ L'ultima riga è il motivo per cui il modello grigio funziona qui meglio che alt
 | profondità ottica efficace | 0,207 | 0,207, per costruzione |
 | temperatura superficiale | 225,16 kelvin | 225,1 |
 | sensibilità al raddoppio dell'anidride carbonica | 3,4 gradi | 3,1 |
-| temperatura a 5 chilometri | 176,1 kelvin | 173,8 |
+| temperatura a 5 chilometri | 192,8 kelvin | 190,4 |
 
 La terza riga mostra uno scarto del nove per cento, e il quaderno del clima annota che il modello grigio sovrastima la sensibilità perché ignora le finestre, da cui la radiazione continua a uscire quale che sia la quantità di gas.
 

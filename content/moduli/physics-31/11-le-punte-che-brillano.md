@@ -33,7 +33,7 @@ Il {{villaggio}} sta sulla riva di un fiume lento, a qualche chilometro da {{col
 
 **Nelse.** E a quel punto l'aria si accende.
 
-**Viola.** Sì. Gli elettroni liberi che si trovano sempre nell'aria vengono accelerati dal campo e urtano le molecole con abbastanza energia da strapparne altri elettroni. Si forma una piccola valanga, e le molecole eccitate emettono luce: è il bagliore azzurro. Il ronzio è il crepitio di migliaia di piccole scariche al secondo. Nell'aria del pianeta questo succede con un campo un poco più basso che sulla Terra, perché l'aria è meno densa e gli elettroni percorrono più strada fra un urto e l'altro.
+**Viola.** Sì. Gli elettroni liberi che si trovano sempre nell'aria vengono accelerati dal campo e urtano le molecole con abbastanza energia da strapparne altri elettroni. Si forma una piccola valanga, e le molecole eccitate emettono luce: è il bagliore azzurro. Il ronzio è il crepitio di migliaia di piccole scariche al secondo. Nell'aria del pianeta questo succede con un campo un poco più basso che sulla Terra, perché la pressione è più bassa, le molecole sono più rade e gli elettroni percorrono più strada fra un urto e l'altro.
 
 **Nelse.** Il giorno dopo, le punte delle canne che hanno brillato di più sono spesso annerite, come bruciate.
 
@@ -72,7 +72,7 @@ La differenza di potenziale fra la punta e l'aria vicina è di circa 60 kV, e $E
 :::
 
 ::: esercizio La soglia nell'aria del pianeta [avanzato]
-Se la soglia di ionizzazione cresce in proporzione alla densità del gas, e vale circa 3 MV/m nell'aria terrestre al livello del mare, quale soglia ti aspetti nell'aria del pianeta, a 630 hPa e circa alla stessa temperatura?
+Se la soglia di ionizzazione cresce in proporzione al numero di molecole per metro cubo, e vale circa 3 MV/m nell'aria terrestre al livello del mare, quale soglia ti aspetti nell'aria del pianeta, a 630 hPa e circa alla stessa temperatura?
 >>> soluzione
-La densità è circa il 62 per cento di quella terrestre, e la soglia scende a circa $0{,}62 \times 3 \approx 1{,}9$ MV/m, trascurando la differenza fra anidride carbonica e aria.
+Le molecole per metro cubo sono circa il 62 per cento di quelle dell'aria terrestre, e la soglia scende a circa $0{,}62 \times 3 \approx 1{,}9$ MV/m, trascurando la differenza fra anidride carbonica e aria.
 :::

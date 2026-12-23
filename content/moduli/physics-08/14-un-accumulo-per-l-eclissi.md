@@ -19,7 +19,7 @@ c-mv: 1000/0.85/0.02/1000
 ---
 ## Il problema {#problema}
 
-Due volte all'anno, per alcune settimane, il pianeta attraversa una stagione di eclissi, e la luce della stella manca ogni giorno per circa tre ore. Durante quelle ore i pannelli solari della colonia non producono nulla, e la potenza media richiesta, circa 260 kW, deve venire da un accumulo. Oggi la colonia usa il piccolo reattore della centrale e un banco di accumulatori chimici già al limite. Oksana Hrytsenko deve proporre un accumulo nuovo, capace di fornire almeno mille chilowattora per ogni eclissi, con un margine sulle {{ec|0}} kWh strettamente necessarie.
+Due volte all'anno, per una decina di giorni, il pianeta attraversa una stagione di eclissi, e la luce della stella manca ogni giorno per circa tre ore. Durante quelle ore i pannelli solari della colonia non producono nulla, e la potenza media richiesta, circa 260 kW, deve venire da un accumulo. Oggi la colonia usa il piccolo reattore della centrale e un banco di accumulatori chimici già al limite. Oksana Hrytsenko deve proporre un accumulo nuovo, capace di fornire almeno mille chilowattora per ogni eclissi, con un margine sui {{ec|0}} kWh strettamente necessari.
 
 Le proposte sul tavolo sono tre. La prima è un banco più grande di accumulatori chimici. La seconda è un volano, una grande ruota d'acciaio che accumula energia cinetica girando. La terza viene da Rafael Mendes, che conosce bene la miniera abbandonata a ovest della colonia: un pozzo verticale profondo trecento metri, dove si potrebbe sollevare una grande massa di roccia quando l'energia abbonda, e farla scendere lentamente durante l'eclissi, recuperando energia con un generatore.
 
@@ -51,7 +51,7 @@ Il sistema ha un punto debole e due punti forti. Il punto debole è la potenza: 
 | volani | circa {{mv|0}} t | 85 % | qualche per cento all'ora | importato in parte |
 | massa nel pozzo | circa {{mg|0}} t | 80 % | nulla | locale |
 
-La tabella mostra che le tre soluzioni non sono confrontabili con un solo numero. La massa nel pozzo richiede migliaia di tonnellate, ma di roccia locale; l'accumulatore chimico richiede pochi metri cubi, ma di celle importate e delicate al freddo; il volano sta in mezzo, con una dispersione che lo rende adatto soltanto ad accumuli brevi.
+La tabella mostra che le tre soluzioni non sono confrontabili con un solo numero. La massa nel pozzo richiede quasi duemila tonnellate, ma di roccia locale; l'accumulatore chimico richiede pochi metri cubi, ma di celle importate e delicate al freddo; il volano sta in mezzo, con una dispersione che lo rende adatto soltanto ad accumuli brevi.
 
 ## Il sistema giusto per il confronto {#sistema}
 

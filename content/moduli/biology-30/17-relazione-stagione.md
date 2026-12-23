@@ -25,7 +25,7 @@ La campagna ha completato il censimento delle pozze, portato a termine la tavola
 | viscosità relativa all'acqua | 260 | 190 |
 | frazione di aromatici | 0,21 | 0,06 |
 
-La prima riga ha uno scarto superiore alla media, perché la pozza maggiore da sola copre quasi un quarto dell'area complessiva del campo.
+La prima riga ha uno scarto superiore alla media, perché la pozza maggiore da sola copre circa un quinto dell'area complessiva del campo.
 
 La tavola delle solubilità comprende venti composti, scelti per coprire le classi che interessano l'astrobiologia: amminoacidi, basi azotate, zuccheri semplici, sali inorganici, idrocarburi lineari e aromatici, alcoli e nitrili. Ciascun composto è stato provato in tre solventi, acqua, bitume filtrato e metano liquido a novanta kelvin, e la solubilità è stata determinata per gravimetria sul residuo oppure, per i composti colorati, per spettrofotometria. I risultati confermano la ripartizione attesa, con una sola eccezione interessante: l'acrilonitrile, poco solubile in acqua a quella temperatura, si scioglie bene in metano liquido, e il dato spiega perché le proposte sulle membrane di Titano lo avessero scelto come candidato.
 

@@ -7,7 +7,7 @@ livello: applica
 minuti: 45
 luogo: sito:miniera-abbandonata
 concetti: equazione di stato dei gas ideali; legge di Charles e temperatura assoluta; pressioni parziali e frazioni molari; ordini di grandezza
-fonti: American Society for Nondestructive Testing, Nondestructive Testing Handbook, 3ª edizione, volume 1, Leak Testing, 1998, capitoli sul metodo del decadimento e dell'aumento di pressione; ISO 20485:2017, Non-destructive testing. Leak testing. Tracer gas method; Libro della galassia, capitolo «Gas e stato aeriforme», sezioni «L'equazione di stato» e «Le miscele di gas»
+fonti: American Society for Nondestructive Testing, Nondestructive Testing Handbook, 3ª edizione, volume 1, Leak Testing, 1998, capitoli sul metodo del decadimento e dell'aumento di pressione; ISO 20485:2017, Non-destructive testing. Leak testing. Tracer gas method; Libro della galassia, capitolo «Gas e stato aeriforme», sezioni «L'equazione di stato dei gas ideali» e «Le miscele di gas»
 c-pco2: pBar*co2
 ---
 ## Scopo {#scopo}
@@ -32,7 +32,7 @@ La camera è stata svuotata dell'aria esterna e riempita con aria della colonia 
 | 90 | 19,7 | 1,0340 | 254,8 |
 | 120 | 19,2 | 1,0428 | 257,4 |
 
-La temperatura è variata di circa un grado: una lampada da lavoro, accesa nella galleria fra la prima e la seconda ora, ha scaldato un poco le pareti.
+La temperatura è variata di circa un grado: una lampada da lavoro, accesa nella galleria durante la prima ora, ha scaldato un poco le pareti.
 
 ## Analisi {#analisi}
 

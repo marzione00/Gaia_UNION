@@ -36,7 +36,7 @@ Una cella di carico è un blocco di acciaio o di alluminio sagomato in modo da d
 
 ## Il controllo della somma {#somma}
 
-La prima cosa che Kofi controlla è la somma delle due letture. Per l'equilibrio verticale, le due reazioni devono sostenere insieme il peso del ponte e quello del carrello, qualunque sia la posizione del carrello. La somma dovrebbe dunque essere costante. Nelle prime sei righe lo è, entro un centesimo di kilonewton, a 8,40 kN. Nelle ultime tre è più alta di circa 0,35 kN, il quattro per cento, e resta costante anche lei. Qualcosa è cambiato fra la quinta e la sesta misura.
+La prima cosa che Kofi controlla è la somma delle due letture. Per l'equilibrio verticale, le due reazioni devono sostenere insieme il peso del ponte e quello del carrello, qualunque sia la posizione del carrello. La somma dovrebbe dunque essere costante. Nelle prime sei righe lo è, entro un centesimo di kilonewton, a 8,40 kN. Nelle ultime tre è più alta di circa 0,35 kN, il quattro per cento, e resta costante anche lei. Qualcosa è cambiato fra la sesta e la settima misura.
 
 Kofi controlla l'orario delle registrazioni: le prime sei letture sono state prese al mattino, le ultime tre dopo una pausa di un'ora, con il sole ormai alto sul fosso. Le celle di carico misurano la deformazione di un elemento metallico, e la loro lettura dipende un poco dalla temperatura. Al sole, con l'aria già sopra gli ottanta gradi, le celle si sono scaldate e la loro lettura è derivata. La cella B, sul lato esposto a est, mostra una deriva maggiore della cella A.
 

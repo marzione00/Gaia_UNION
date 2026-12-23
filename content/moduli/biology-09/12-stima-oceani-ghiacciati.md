@@ -54,17 +54,17 @@ Due megawatt per l'intero satellite sostengono, con cellule in mantenimento a $1
 |---|---|---|---|
 | Encelado | 3×10⁹ | 2,0×10⁶ | 2,0×10²² |
 | Europa, stima | 10¹¹-10¹² | 10⁸-10⁹ | 10²⁴-10²⁵ |
-| {{pianeta}}, campi noti | 1,4×10¹⁰ | 9,4×10⁶ | 9,4×10²² |
+| {{pianeta}}, tutti i campi stimati | 1,7×10¹⁰ | 1,1×10⁷ | 1,1×10²³ |
 
 La riga di Europa ha l'incertezza maggiore, perché il flusso dipende dalla velocità con cui l'acqua raggiunge il fondale roccioso, grandezza che nessuna misura vincola.
 
-La riga di {{pianeta}} si ottiene dalle portate misurate dei tre campi e dalle loro concentrazioni di idrogeno:
+La riga di {{pianeta}} parte dalle portate misurate dei tre campi e dalle loro concentrazioni di idrogeno:
 
-$$n = (31 + 9 + 74) \times 10^{-3} \times 9{,}8 \times 3{,}16\times10^{7} = 3{,}5\times10^{7} \ \text{mol/anno} ,$$
+$$n = (31 + 9 + 74) \times 12{,}0 \times 10^{-3} \times 3{,}16\times10^{7} = 4{,}3\times10^{7} \ \text{mol/anno} ,$$
 
-dove la concentrazione media di idrogeno vale 9,8 millimoli per chilogrammo.
+dove 12,0 millimoli per chilogrammo è la concentrazione media di idrogeno, pesata sulle portate.
 
-Il valore così ottenuto, trentacinque milioni di moli all'anno, è molto minore dei $1{,}4\times10^{10}$ della tabella, e la differenza merita spiegazione.
+Il valore così ottenuto, quarantatré milioni di moli all'anno, è molto minore dei $1{,}7\times10^{10}$ della tabella, e la differenza merita spiegazione.
 
 ## Perché i campi noti sono una frazione {#frazione}
 
@@ -77,11 +77,11 @@ I tre campi noti sono quelli scoperti, e la colonia ne stima il numero totale da
 | frazione esplorata | 0,25 % |
 | campi trovati nell'area esplorata | 3 |
 | campi stimati in totale | circa 1 200 |
-| flusso di idrogeno stimato | 1,4×10¹⁰ mol/anno |
+| flusso di idrogeno stimato | 1,7×10¹⁰ mol/anno |
 
 L'estrapolazione assume che la densità di campi sia uniforme, ipotesi discutibile perché l'esplorazione ha privilegiato le zone più promettenti.
 
-Il registro dei camini annota la correzione: se l'esplorazione ha favorito le zone fertili di un fattore cinque, il numero totale scende a duecentoquaranta campi e il flusso a $2{,}8\times10^{9}$ moli all'anno.
+Il registro dei camini annota la correzione: se l'esplorazione ha favorito le zone fertili di un fattore cinque, il numero totale scende a duecentoquaranta campi e il flusso a $3{,}4\times10^{9}$ moli all'anno.
 
 L'intervallo che ne risulta copre un fattore cinque, ed è onesto riportarlo invece di scegliere un valore.
 
@@ -108,9 +108,9 @@ $(5\times10^{9}/4) \times 85\,000 = 1{,}06\times10^{14}$ joule all'anno, cioè $
 :::
 
 ::: esercizio Il flusso dai campi noti [medio]
-Verificare il flusso di idrogeno dei tre campi noti dalle portate e dalla concentrazione media.
+Verificare il flusso di idrogeno dei tre campi noti dalle portate e dalla concentrazione media pesata.
 >>> soluzione
-La portata totale vale 114 litri al secondo, cioè 114 chilogrammi al secondo. Con 9,8 millimoli per chilogrammo si ottengono 1,12 moli al secondo, cioè $3{,}5\times10^{7}$ moli all'anno.
+La portata totale vale 114 litri al secondo, cioè 114 chilogrammi al secondo. Con 12,0 millimoli per chilogrammo si ottengono 1,37 moli al secondo, cioè $4{,}3\times10^{7}$ moli all'anno.
 :::
 
 ::: esercizio L'estrapolazione e il suo bias [avanzato]

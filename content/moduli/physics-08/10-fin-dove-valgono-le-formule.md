@@ -7,7 +7,7 @@ livello: approfondisci
 minuti: 40
 luogo: sito:sonda
 concetti: energia potenziale gravitazionale e velocità di fuga; energia potenziale gravitazionale; energia potenziale elastica; energia cinetica; conservazione dell'energia meccanica; lavoro delle forze dissipative
-fonti: Libro della galassia, capitolo «Lavoro ed energia», paragrafi «Gravitazione come applicazione energetica» e «Forze conservative ed energia potenziale»; A. Einstein, Ist die Trägheit eines Körpers von seinem Energieinhalt abhängig?, Annalen der Physik 18 (1905); D. Kleppner, R. Kolenkow, An Introduction to Mechanics (Cambridge University Press, 2014), capitoli 5 e 13
+fonti: Libro della galassia, capitolo «Lavoro ed energia», paragrafi «Gravitazione come applicazione energetica, rotazione e sistemi» e «Forze conservative ed energia potenziale»; A. Einstein, Ist die Trägheit eines Körpers von seinem Energieinhalt abhängig?, Annalen der Physik 18 (1905); D. Kleppner, R. Kolenkow, An Introduction to Mechanics (Cambridge University Press, 2014), capitoli 5 e 13
 c-va: sqrt(2*g*5e5)
 c-vb: sqrt(2*6.674e-11*M*(1/(R*1000)-1/(R*1000+5e5)))
 c-rr: sqrt((R*1000+5e5)/(R*1000))
@@ -29,7 +29,7 @@ Con l'energia potenziale esatta, $-G M m/r$, il bilancio diventa
 
 $$ \tfrac12\, v^2 = G M \left(\frac{1}{R} - \frac{1}{R + h}\right) , $$
 
-e la velocità al suolo risulta circa {{vb|0}} m/s. La formula approssimata sovrastima la velocità: il rapporto fra le due, circa {{rr|3}}, cresce con la quota. Per una caduta da cento metri le due formule differiscono di qualche milionesimo; da cinquecento chilometri, una quota pari a circa il {{hr|0}} per cento del raggio, la differenza è di qualche per cento. La regola pratica è semplice: la formula $m g h$ vale finché il dislivello resta piccolo rispetto al raggio del pianeta.
+e la velocità al suolo risulta circa {{vb|0}} m/s. La formula approssimata sovrastima la velocità: il rapporto fra le due, circa {{rr|3}}, cresce con la quota. Per una caduta da cento metri le due formule differiscono di una decina di milionesimi; da cinquecento chilometri, una quota pari a circa il {{hr|0}} per cento del raggio, la differenza è di qualche per cento. La regola pratica è semplice: la formula $m g h$ vale finché il dislivello resta piccolo rispetto al raggio del pianeta.
 
 Per una caduta da distanza infinita la formula approssimata dà una velocità infinita, un risultato assurdo, mentre quella esatta dà la velocità di fuga, circa {{vf|2}} km/s su {{pianeta}}. Ogni corpo che cade sul pianeta da molto lontano, partendo da fermo, arriva al suolo con questa velocità, aria a parte: è anche la velocità minima con cui le meteoriti colpiscono la superficie.
 

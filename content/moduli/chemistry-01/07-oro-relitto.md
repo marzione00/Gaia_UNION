@@ -19,7 +19,7 @@ c-mg: vt*19.32
 ---
 ## Il ragionamento {#ragionamento}
 
-Fra i rottami di un vecchio modulo di trasporto abbandonato a qualche chilometro da {{colonia}}, un giovane colono trova un pezzo di metallo giallo, lucido sotto la polvere, grande quanto un pugno. Lo prende in mano e lo trova pesante, molto più pesante di un sasso della stessa grandezza. Torna alla colonia convinto di aver trovato dell'oro e lo racconta a tutti. Il suo ragionamento si può riassumere in tre passaggi: il metallo è giallo e lucido come l'oro; è sorprendentemente pesante; l'oro è il metallo più pesante che conosce. Dunque è oro.
+Fra i rottami di un vecchio modulo di trasporto abbandonato a qualche chilometro da {{colonia}}, un giovane colono trova un pezzo di metallo giallo, lucido sotto la polvere, grande quanto un uovo. Lo prende in mano e lo trova pesante, molto più pesante di un sasso della stessa grandezza. Torna alla colonia convinto di aver trovato dell'oro e lo racconta a tutti. Il suo ragionamento si può riassumere in tre passaggi: il metallo è giallo e lucido come l'oro; è sorprendentemente pesante; l'oro è il metallo più pesante che conosce. Dunque è oro.
 
 ## Perché sembra convincente {#plausibile}
 
@@ -29,7 +29,7 @@ Il ragionamento sfrutta inoltre un'abitudine utile della vita quotidiana: stimar
 
 ## Dove sbaglia {#errore}
 
-Il primo errore è confondere la massa con la densità. La mano sente il peso, cioè la forza con cui il pianeta attira l'oggetto, che dipende dalla massa: il pezzo ha una massa di {{mp|0}} grammi e su {{pianeta}} pesa {{wp|2}} newton. Un oggetto può essere pesante perché è grande o perché è denso. Il confronto con un sasso «della stessa grandezza» è una stima del volume fatta a occhio, e un pugno di metallo può avere un volume molto diverso da quello che si immagina.
+Il primo errore è confondere la massa con la densità. La mano sente il peso, cioè la forza con cui il pianeta attira l'oggetto, che dipende dalla massa: il pezzo ha una massa di {{mp|0}} grammi e su {{pianeta}} pesa {{wp|2}} newton. Un oggetto può essere pesante perché è grande o perché è denso. Il confronto con un sasso «della stessa grandezza» è una stima del volume fatta a occhio, e un pezzo di metallo irregolare può avere un volume molto diverso da quello che si immagina.
 
 Il secondo errore riguarda la scala dei valori. Rispetto a un sasso, con densità intorno a 2,7, quasi tutti i metalli sembrano pesanti: il ferro ha 7,87, il rame 8,96, l'ottone, una lega di rame e zinco, fra 8,4 e 8,7. La sensazione di un metallo «molto più pesante di un sasso» è compatibile con tutti questi materiali, e con l'oro. La mano distingue bene fra 2,7 e 8, molto male fra 8 e 19.
 

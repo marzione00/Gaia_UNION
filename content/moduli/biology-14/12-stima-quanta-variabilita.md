@@ -33,7 +33,7 @@ L'ultima riga va confrontata con il meteorite: tutto il materiale genetico su cu
 | eterozigosi media attuale, colture grandi | 0,71 |
 | eterozigosi media attuale, linee piccole | 0,019 |
 
-La seconda riga eccede la prima, e la spiegazione è la mutazione: in sei anni locali le colture grandi hanno accumulato più variabilità di quanta ne abbiano portata.
+La seconda riga eccede la prima, e la spiegazione è la mescolanza: le colture grandi contengono tutti e quarantadue i ceppi insieme, quindi la loro eterozigosi comprende anche le differenze fra ceppi, assenti dalla prima riga.
 
 ## Seconda stima: il tempo per rimpiazzare la variabilità {#rimpiazzare}
 
@@ -116,7 +116,7 @@ Il registro delle linee di {{colonia}} riporta il calcolo del materiale necessar
 | attendere la mutazione, N = 10⁶ | nessuno | 10⁴ generazioni |
 | importare nuovi ceppi | un contenitore da 1,4 kg | un rifornimento |
 
-La seconda riga mostra perché attendere sia inutile come strategia, visto che dieci milioni di generazioni corrispondono a ottantamila anni locali per le linee piccole.
+La seconda riga mostra perché attendere sia inutile come strategia, visto che dieci milioni di generazioni corrispondono a ventimila anni locali per le linee piccole.
 
 | Scenario | Eterozigosi raggiungibile |
 |---|---|

@@ -45,7 +45,7 @@ Un fattore dieci nel rapporto fra le due specie sposta il pH di una unità.
 
 I pKa più usati: acetato 4,74, fosfato 7,20, borato 9,24, bicarbonato 6,35, carbonato 10,33.
 
-Un tampone va sotto il millimolare: l'equazione cessa di valere e serve il calcolo completo.
+Sotto il millimolare l'equazione cessa di valere e serve il calcolo completo.
 
 ## Gli errori da evitare {#errori}
 
@@ -61,7 +61,7 @@ Applicare l'equazione a un tampone diluitissimo, a una coppia con costanti vicin
 
 ## Il filo {#filo}
 
-{{pianeta}} ha messo insieme quattro scene. Un circuito che oscillava di tre unità e mezzo di pH prima che qualcuno ci mettesse un tampone. Una vasca di germinazione preparata a pH giusto e con capacità nulla. Un cumulo di minerale che esauriva l'acido nei primi decimetri. Un circuito che ha tenuto il pH per quattordici mesi mentre il suo tampone si svuotava.
+{{pianeta}} ha messo insieme quattro scene. Un circuito che oscillava di tre unità e mezzo di pH prima che qualcuno ci mettesse un tampone. Una vasca di germinazione preparata a pH giusto e con capacità quasi nulla. Un cumulo di minerale che esauriva l'acido nei primi decimetri. Un circuito che ha tenuto il pH per quattordici mesi mentre il suo tampone si svuotava.
 
 In tutte e quattro la misura del pH era corretta e insufficiente. Il filo del pianeta è la distinzione fra dove una soluzione sta e quanto resiste a muoversi, e la seconda grandezza richiede una titolazione di cinque minuti che per quattro volte nessuno ha fatto.
 

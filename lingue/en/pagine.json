@@ -1,0 +1,43 @@
+{
+ "index.html": {
+  "<html lang=\"it\">": "<html lang=\"en\">",
+  "<link rel=\"alternate\" hreflang=\"en\" href=\"en/\">": "<link rel=\"alternate\" hreflang=\"it\" href=\"../\">",
+  "<script>try{if(localStorage.getItem(\"gaia.lingua\")===\"en\")location.replace(\"en/\"+location.hash)}catch(e){}</script>": "",
+  "GAIA — Atlante delle quattro scienze, teoria matematica e laboratori planetari WebGL 2": "GAIA: an atlas of mathematics, physics, chemistry and biology, with lessons, labs and tests in a galaxy to explore",
+  "Versione leggera e accessibile, senza grafica 3D": "Light and accessible version, without 3D graphics",
+  "GAIA, atlante scientifico WebGL. Tab per i comandi; Invio per attivare. Frecce per la camera, più e meno per zoom.": "GAIA, a WebGL science atlas. Tab for the controls; Enter to activate. Arrows for the camera, plus and minus for the zoom.",
+  "Contenuto e controlli accessibili": "Accessible content and controls",
+  "Editor del diario scientifico": "Editor of the science journal",
+  "Cerca un argomento nel catalogo GAIA": "Search for a topic in the GAIA catalogue",
+  "href=\"en/\" hreflang=\"en\" lang=\"en\"": "href=\"../\" hreflang=\"it\" lang=\"it\"",
+  "'gaia.lingua','en'": "'gaia.lingua','it'",
+  "this.href='en/'+location.hash\">English": "this.href='../'+location.hash\">Italiano",
+  "Matematica, fisica, chimica e biologia in una galassia da esplorare, un pianeta dopo l’altro.": "Mathematics, physics, chemistry and biology in a galaxy to explore, one planet after another.",
+  ">Matematica<": ">Mathematics<",
+  ">Fisica<": ">Physics<",
+  ">Chimica<": ">Chemistry<",
+  ">Biologia<": ">Biology<",
+  "Caricamento di GAIA": "Loading GAIA",
+  "Apertura delle carte stellari": "Opening the star charts",
+  "Connessione lenta? Apri la versione leggera": "Slow connection? Open the light version",
+  "GAIA richiede JavaScript e WebGL 2. <a href=\"materials/matematica-di-base.pdf\">Apri la dispensa originale</a>.": "GAIA requires JavaScript and WebGL 2. <a href=\"../materials/matematica-di-base.pdf\">Open the original course book, in Italian</a>."
+ },
+ "leggera.html": {
+  "<html lang=\"it\">": "<html lang=\"en\">",
+  "GAIA, versione leggera: lezioni, moduli e prove a risposta multipla di matematica, fisica, chimica e biologia, senza grafica 3D": "GAIA, light version: lessons, modules and multiple-choice tests in mathematics, physics, chemistry and biology, without 3D graphics",
+  "<link rel=\"alternate\" hreflang=\"en\" href=\"en/leggera.html\">": "<link rel=\"alternate\" hreflang=\"it\" href=\"../leggera.html\">",
+  "GAIA · versione leggera": "GAIA · light version",
+  "Vai al contenuto": "Skip to the content",
+  "<span> versione leggera</span>": "<span> light version</span>",
+  "aria-label=\"Sezioni\"": "aria-label=\"Sections\"",
+  ">Unità</a>": ">Units</a>",
+  ">Prova</a>": ">Test</a>",
+  ">Ripasso</a>": ">Revision</a>",
+  ">Docente</a>": ">Teacher</a>",
+  ">Sito 3D</a>": ">3D site</a>",
+  "<a href=\"en/leggera.html\" hreflang=\"en\" lang=\"en\" data-lingua>English</a>": "<a href=\"../leggera.html\" hreflang=\"it\" lang=\"it\" data-lingua>Italiano</a>",
+  "Caricamento…": "Loading…",
+  "contenuti con licenza": "content licensed under",
+  "Questa pagina richiede JavaScript. <a href=\"materials/matematica-di-base.pdf\">Apri la dispensa di matematica in PDF</a>.": "This page requires JavaScript. <a href=\"../materials/matematica-di-base.pdf\">Open the mathematics course book in PDF, in Italian</a>."
+ }
+}

@@ -75,7 +75,7 @@ La terza riga spiega la durata straordinaria di queste stelle, e il registro del
 | nana rossa di 0,1 masse solari | migliaia di miliardi di anni |
 | il Sole | circa 10 miliardi |
 | {{stella}}, classe A5 | circa 1,53 miliardi |
-| rapporto fra la prima e la terza | oltre 10⁵ |
+| rapporto fra la prima e la terza | oltre 600 |
 
 L'ultima riga è il confronto che il programma considera più istruttivo, perché {{colonia}} osserva da un sistema che durerà una frazione minima della vita delle stelle che studia.
 

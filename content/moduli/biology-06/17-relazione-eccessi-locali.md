@@ -27,7 +27,7 @@ Il modulo riproduce la struttura della relazione della settima stagione, perché
 | serie scartate per controllo fallito | 3 su 41 |
 | intervallo temporale | 7 stagioni |
 
-Le quattro molecole sono l'isovalina, l'acido 2-ammino-2-metilbutanoico, l'alanina e l'acido aspartico.
+Le quattro molecole sono l'isovalina, l'acido 2-ammino-2-metilpentanoico, l'alanina e l'acido aspartico.
 
 Le prime due sono alfa-metil amminoacidi, quindi non si racemizzano e la vita terrestre non le usa; le altre due servono come controllo, perché la racemizzazione le tocca.
 
@@ -44,18 +44,18 @@ Le quattro righe riproducono, su centinaia di campioni, il risultato che il prof
 
 La quarta riga è il controllo decisivo: il sottosuolo delle superfici esposte dà lo stesso valore dei crateri in ombra, quindi la differenza dipende dalla luce invece che dal sito.
 
-La dispersione è dello stesso ordine dell'incertezza di misura in tre categorie su quattro, e maggiore nelle pareti, dove l'esposizione varia con la quota.
+La dispersione è dello stesso ordine dell'incertezza di misura dove la luce manca, e maggiore nelle pareti e nelle superfici esposte, dove l'esposizione varia da punto a punto.
 
 ## Il confronto fra molecole {#molecole}
 
 | Molecola | Racemizzabile | ee in ombra (%) | ee esposto (%) |
 |---|---|---|---|
 | isovalina | no | 0,42 | 2,64 |
-| acido 2-ammino-2-metilbutanoico | no | 0,38 | 2,41 |
+| acido 2-ammino-2-metilpentanoico | no | 0,38 | 2,41 |
 | alanina | sì | 0,11 | 0,58 |
 | acido aspartico | sì | 0,09 | 0,41 |
 
-Le due molecole racemizzabili danno eccessi molto minori, in entrambe le categorie, e il rapporto fra i valori è di circa quattro.
+Le due molecole racemizzabili danno eccessi molto minori, in entrambe le categorie, e il rapporto fra i valori va da quattro a sei.
 
 La relazione interpreta il dato come effetto della racemizzazione avvenuta durante le fasi umide del materiale prima del suo arrivo, e lo usa come argomento a favore della scelta degli alfa-metil amminoacidi.
 
@@ -67,9 +67,9 @@ La relazione confronta i dati del laboratorio con quelli dell'osservatorio.
 
 Il verso dell'eccesso misurato nei campioni esposti corrisponde alla forma L in tutti i 134 campioni.
 
-La polarizzazione circolare media del cielo, pesata sulla luminosità delle sorgenti, vale più 0,6 per cento, con il segno che la teoria associa alla sopravvivenza preferenziale della forma L per le molecole misurate.
+La polarizzazione circolare media del cielo ultravioletto, pesata sulla luminosità delle sorgenti, vale più 0,6 per cento, con il segno che la teoria associa alla sopravvivenza preferenziale della forma L per le molecole misurate.
 
-L'accordo di segno è il risultato che la relazione presenta come più solido, perché una corrispondenza casuale aveva probabilità un mezzo.
+L'accordo di segno è il risultato che la relazione presenta come più solido, benché una corrispondenza casuale avesse probabilità un mezzo.
 
 La relazione però annota onestamente il limite. Un solo confronto di segno, con due possibilità, resta lontano da una prova. La verifica richiede corpi dove il segno della polarizzazione locale sia opposto, e il programma di misura sugli altri corpi del sistema serve a trovarli.
 
@@ -77,7 +77,7 @@ La relazione però annota onestamente il limite. Un solo confronto di segno, con
 
 Il problema aperto resta quello che il modulo sui dati del cielo aveva segnalato.
 
-La fotolisi asimmetrica, con l'anisotropia di dissociazione nota e la polarizzazione misurata, prevede eccessi dell'ordine dello 0,03 per cento.
+La fotolisi asimmetrica, con l'anisotropia di dissociazione nota e la polarizzazione misurata al bordo della nube vicina, il caso più favorevole, prevede eccessi dell'ordine dello 0,03 per cento.
 
 La misura dà 2,64 per cento meno 0,42 per cento di valore di partenza, cioè un incremento di 2,22 punti percentuali.
 
@@ -121,7 +121,7 @@ Il laboratorio ha misurato ventisei volte, in sette stagioni, frammenti dello st
 | 6 | 4 | 12,5 | 0,2 |
 | 7 | 4 | 12,4 | 0,2 |
 
-La media complessiva vale 12,5 per cento e lo scarto tipo fra le medie di stagione vale 0,25 per cento.
+La media complessiva vale 12,4 per cento e lo scarto tipo fra le medie di stagione vale 0,25 per cento.
 
 Il miglioramento dello scarto interno, da 0,6 a 0,2 per cento, riflette l'introduzione dei controlli descritti nel modulo sull'errore.
 

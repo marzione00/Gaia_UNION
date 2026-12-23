@@ -24,7 +24,7 @@ $$ a = g - k\,v^2 , $$
 
 dove $k$ è una costante che dipende dalla forma del pacco e del paracadute, dalla loro massa e dalla densità dell'aria. Quando la velocità è nulla, l'accelerazione vale $g$; quando $k v^2$ diventa uguale a $g$, l'accelerazione si annulla, e la velocità resta costante. La velocità limite vale quindi $v_L = \sqrt{g/k}$.
 
-Le prove della stazione mostrano che il pacco scende a 12 m/s quando ha raggiunto la velocità limite. Il modello richiede allora $k = g/v_L^2 \approx {{kk|4}}$ al metro. Sulla durata della fase di accelerazione il modello tace, e per conoscerla bisogna seguirne l'evoluzione nel tempo.
+Le prove della stazione mostrano che il pacco scende a 12 m/s quando ha raggiunto la velocità limite. Il modello richiede allora $k = g/v_L^2 \approx {{kk|4}}$ al metro. Sulla durata della fase di accelerazione le prove tacciono, e per conoscerla bisogna seguirne l'evoluzione nel tempo.
 
 ## Il metodo di Euler {#euler}
 
@@ -53,7 +53,7 @@ Il metodo di Euler commette un errore a ogni passo, perché tratta come costante
 | 2 s | 11,22 m/s | 10,59 m/s | 10,47 m/s | 10,45 m/s |
 | 3 s | 11,91 m/s | 11,65 m/s | 11,58 m/s | 11,57 m/s |
 
-Con passi di mezzo secondo l'errore arriva a quasi otto decimi di metro al secondo; con passi di un decimo di secondo scende sotto i due decimi; con passi di un centesimo è di pochi centesimi. L'errore si riduce in proporzione al passo: dividendo il passo per cinque, si divide per cinque anche l'errore. È la firma di un metodo che i matematici chiamano del primo ordine.
+Con passi di mezzo secondo l'errore arriva a quasi otto decimi di metro al secondo; con passi di un decimo di secondo scende sotto i due decimi; con passi di un centesimo è di uno o due centesimi. L'errore si riduce in proporzione al passo: dividendo il passo per cinque, si divide per circa cinque anche l'errore. È la firma di un metodo che i matematici chiamano del primo ordine.
 
 Esistono metodi più accurati a parità di passo. Il più semplice fra i miglioramenti usa, per ogni passo, la media fra l'accelerazione all'inizio e una stima dell'accelerazione alla fine, come la regola del trapezio usa la media delle velocità agli estremi per calcolare uno spostamento. Con lo stesso passo l'errore si riduce di molto, e cala con il quadrato del passo. I programmi che calcolano le traiettorie dei veicoli spaziali usano metodi ancora più raffinati, ma l'idea di base resta quella di Euler: spezzare il tempo e trattare ogni frammento come un moto semplice.
 

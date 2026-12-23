@@ -13,7 +13,7 @@ fonti: H. Preston-Thomas, The International Temperature Scale of 1990 (ITS-90), 
 
 Nel laboratorio dell'avamposto di {{pianeta}} il banco cinetico è fatto di cinque vasche d'acciaio piene di liquido, ciascuna con un agitatore, una serpentina di raffreddamento, una resistenza e un regolatore. Sono bagni termostatati, e il loro compito è uno solo: tenere una temperatura ferma mentre qualcun altro misura qualcos'altro.
 
-Olof Lindén li chiama gli strumenti meno appariscenti e più decisivi del laboratorio. «Un cronometro sbagliato dell'uno per cento rovina una misura dell'uno per cento. Un bagno che deriva di due gradi la rovina del venti.»
+Olof Lindén li chiama gli strumenti meno appariscenti e più decisivi del laboratorio. «Un cronometro sbagliato dell'uno per cento rovina una misura dell'uno per cento. Un bagno che deriva di due gradi la rovina di quasi il venti.»
 
 ## Perché un decimo di grado conta {#decimo}
 

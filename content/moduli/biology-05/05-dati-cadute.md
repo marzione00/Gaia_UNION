@@ -65,11 +65,10 @@ Il flusso qui è quindi quasi tre volte maggiore, e le cause sono due: l'atmosfe
 | sotto 10 g | 681 | 3,1 |
 | 10-100 g | 894 | 38 |
 | 100 g - 1 kg | 512 | 171 |
-| 1-10 kg | 198 | 542 |
-| 10-100 kg | 31 | 108 |
-| oltre 100 kg | 2 | 47 |
+| 1-10 kg | 229 | 650 |
+| oltre 10 kg | 2 | 47 |
 
-Il numero cala con la massa e la massa totale ha un massimo nella classe da uno a dieci chilogrammi.
+Il numero cala con la massa e la massa totale ha un massimo nella classe da uno a dieci chilogrammi. Il masso da 712 chilogrammi del modulo dieci, rimasto sul posto, e i suoi frammenti stanno fuori dal conto.
 
 La distribuzione segue una legge di potenza: il numero di corpi sopra una massa $m$ vale $N \propto m^{-0{,}8}$, con un esponente vicino a quello misurato sulla Terra.
 

@@ -19,7 +19,7 @@ I sensori esterni registrano diossido di zolfo fino a qualche parte per milione.
 
 ## Il terzo giorno {#giorno-3}
 
-Piove. Il responsabile preleva un campione dall'acqua raccolta sui tetti prima che il serbatoio venga isolato, e ne misura il pH: 3,1, contro i valori consueti intorno a 4,4. Analizzando il campione, il laboratorio della colonia trova soprattutto tre ioni dello zolfo, diversi per forma. Lo ione idrogenosolfito, $\mathrm{HSO_3^-}$, nato dal diossido di zolfo sciolto, ha sullo zolfo tre atomi legati e una coppia solitaria: è piramidale, come l'ammoniaca. Lo ione solfato, $\mathrm{SO_4^{2-}}$, nato dall'ossidazione del primo, ha quattro atomi legati e nessuna coppia solitaria: è tetraedrico. Nel pennacchio c'è anche un po' di fluoruro di idrogeno, e il campione contiene ioni fluoruro.
+Piove. Il responsabile preleva un campione dall'acqua raccolta sui tetti prima che il serbatoio venga isolato, e ne misura il pH: 3,1, contro i valori consueti intorno a 4,4. Analizzando il campione, il laboratorio della colonia trova soprattutto due ioni dello zolfo, diversi per forma. Lo ione idrogenosolfito, $\mathrm{HSO_3^-}$, nato dal diossido di zolfo sciolto, ha sullo zolfo tre atomi legati e una coppia solitaria: è piramidale, come l'ammoniaca. Lo ione solfato, $\mathrm{SO_4^{2-}}$, nato dall'ossidazione del primo, ha quattro atomi legati e nessuna coppia solitaria: è tetraedrico. Nel pennacchio c'è anche un po' di fluoruro di idrogeno, e il campione contiene ioni fluoruro.
 
 ## Il quarto giorno {#giorno-4}
 

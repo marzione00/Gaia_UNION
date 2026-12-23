@@ -111,9 +111,9 @@ La prima riga è la voce maggiore, e il quaderno della zona annota che su un pia
 | Fonte | Potenza installata | Produzione media |
 |---|---|---|
 | pannelli sulla schermatura delle serre | 240 chilowatt | 98 |
-| pannelli sul tetto dell'insediamento | 180 | 74 |
+| pannelli sul tetto dell'insediamento | 620 | 254 |
 | generatore a radioisotopi | 32 | 32 |
-| complessivo | 452 | 204 |
+| complessivo | 892 | 384 |
 
 L'ultima riga eccede di poco il consumo medio di 376 chilowatt soltanto perché il generatore a radioisotopi lavora in continuo, e il programma lo riserva al sostegno vitale.
 

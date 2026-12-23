@@ -22,7 +22,7 @@ c-vr: sqrt(2*g*12-2*0.01*g*180)
 ---
 ## La rotaia della miniera {#rotaia}
 
-La miniera attiva, sull'altopiano a nord della colonia, scava una vena di minerale di ferro in una galleria che scende nella roccia con una pendenza dolce. I carrelli carichi, 800 chilogrammi ciascuno, risalgono la galleria trainati da un argano elettrico; quelli vuoti, invece, scendono da soli, per gravità, lungo una rotaia che termina contro un respingente a molla. Rafael Mendes, che accompagna Ananya Rao in una visita, le chiede di prevedere a quale velocità arriva un carrello in fondo alla discesa e quanto si comprime il respingente.
+La miniera attiva, sull'altopiano a nord della colonia, scava una vena di minerale di ferro in una galleria che scende nella roccia con una pendenza dolce. I carrelli carichi risalgono la galleria trainati da un argano elettrico; quelli vuoti, 800 chilogrammi ciascuno, scendono da soli, per gravità, lungo una rotaia che termina contro un respingente a molla. Rafael Mendes, che accompagna Ananya Rao in una visita, le chiede di prevedere a quale velocità arriva un carrello in fondo alla discesa e quanto si comprime il respingente.
 
 Il problema si potrebbe risolvere con le forze, seguendo il carrello lungo ogni tratto della rotaia, con le sue curve e i suoi cambi di pendenza. Rafael le mostra un'altra strada, più breve, che usa il lavoro e una grandezza nuova, l'energia.
 
@@ -74,7 +74,7 @@ Si consideri il sistema formato dal carrello, dal pianeta e dal respingente, e s
 
 $$ K + U = \text{costante} . $$
 
-Il carrello vuoto parte da fermo in cima alla discesa. Se attriti e resistenza dell'aria fossero trascurabili, in fondo alla galleria, dodici metri più in basso, tutta l'energia potenziale persa sarebbe diventata energia cinetica: $\tfrac12 m v^2 = m g h$, da cui $v = \sqrt{2 g h}$, circa {{v12|1}} m/s. La massa del carrello si semplifica, e la forma della rotaia è irrilevante: lo stesso risultato vale per un carrello pieno o vuoto, per una discesa diritta o tortuosa. A otto metri sotto la partenza, il carrello va a circa {{v8|1}} m/s. Sulla Terra, con una gravità maggiore, arriverebbe in fondo a circa {{v12e|1}} m/s.
+Il carrello vuoto parte da fermo in cima alla discesa. Se attriti e resistenza dell'aria fossero trascurabili, in fondo alla galleria, dodici metri più in basso, tutta l'energia potenziale persa sarebbe diventata energia cinetica: $\tfrac12 m v^2 = m g h$, da cui $v = \sqrt{2 g h}$, circa {{v12|1}} m/s. La massa del carrello si semplifica, e la forma della rotaia è irrilevante: lo stesso risultato vale per un carrello pieno o vuoto, per una discesa diritta o tortuosa. Quattro metri sotto la partenza, il carrello va a circa {{v8|1}} m/s. Sulla Terra, con una gravità maggiore, arriverebbe in fondo a circa {{v12e|1}} m/s.
 
 ## Il respingente {#respingente}
 

@@ -129,7 +129,7 @@ Prima della classificazione viene il riconoscimento, e le spedizioni di {{coloni
 | crosta di fusione | alta | il campione è alterato |
 | densità | media | il meteorite è una condrite porosa |
 | magnetismo | media | è un'acondrite o una roccia ferrifera locale |
-| assenza di vescicole | alta | nessun caso noto |
+| assenza di vescicole | alta | è una delle rarissime acondriti vescicolate |
 | regmaglipti | alta quando presenti | mancano nei frammenti piccoli |
 
 La colonna dei fallimenti spiega perché i criteri si usino insieme: ciascuno ha eccezioni e le eccezioni sono diverse.
@@ -138,9 +138,9 @@ La colonna dei fallimenti spiega perché i criteri si usino insieme: ciascuno ha
 
 Il registro delle cadute tiene un elenco delle rocce che le spedizioni portano indietro per errore.
 
-**Le scorie di fonderia.** Nere, dense, magnetiche, con vescicole. Il quinto criterio le smaschera.
+**Le scorie di fonderia.** Nere, dense, magnetiche, con vescicole. Il quarto criterio le smaschera.
 
-**I noduli di ematite.** Densi e magnetici, con superficie liscia. La densità è di 5 300 chilogrammi per metro cubo e la composizione è quasi puro ossido di ferro, senza nichel.
+**I noduli di ematite.** Densi e talvolta magnetici, con superficie liscia. La densità è di 5 300 chilogrammi per metro cubo e la composizione è quasi puro ossido di ferro, senza nichel.
 
 **I basalti scuri.** Densi e talvolta magnetici, con vescicole.
 

@@ -24,7 +24,7 @@ Le voci sono raggruppate per argomento, e dentro ciascun gruppo l'ordine è quel
 
 **Formula a scheletro.** Il disegno dei soli legami carbonio-carbonio come segmenti, con i carboni ai vertici e gli idrogeni sottintesi. È la rappresentazione d'uso corrente.
 
-**Grado di insaturazione.** Il numero di coppie di idrogeni che mancano rispetto all'alcano con lo stesso numero di carboni. Ogni unità corrisponde a un anello oppure a un legame multiplo.
+**Grado di insaturazione.** Il numero di coppie di idrogeni che mancano rispetto all'alcano con lo stesso numero di carboni. Ogni unità corrisponde a un anello oppure a un doppio legame, e un triplo legame ne vale due.
 
 ::: figura libro-formule
 {"w":640,"h":280,"items":[{"t":"text","p":[80,30],"s":"formula molecolare","c":"muted","size":11},{"t":"text","p":[80,90],"s":"C₄H₁₀","c":"ax","size":18},{"t":"text","p":[300,30],"s":"formula di struttura","c":"muted","size":11},{"t":"text","p":[240,96],"s":"C","c":"ax","size":15},{"t":"text","p":[240,64],"s":"H","c":"ax","size":13},{"t":"text","p":[240,128],"s":"H","c":"ax","size":13},{"t":"line","p":[240,70,240,82],"c":"ax","w":1.4},{"t":"line","p":[240,100,240,114],"c":"ax","w":1.4},{"t":"line","p":[248,91,272,91],"c":"ax","w":1.4},{"t":"text","p":[280,96],"s":"C","c":"ax","size":15},{"t":"text","p":[280,64],"s":"H","c":"ax","size":13},{"t":"text","p":[280,128],"s":"H","c":"ax","size":13},{"t":"line","p":[280,70,280,82],"c":"ax","w":1.4},{"t":"line","p":[280,100,280,114],"c":"ax","w":1.4},{"t":"line","p":[288,91,312,91],"c":"ax","w":1.4},{"t":"text","p":[320,96],"s":"C","c":"ax","size":15},{"t":"text","p":[320,64],"s":"H","c":"ax","size":13},{"t":"text","p":[320,128],"s":"H","c":"ax","size":13},{"t":"line","p":[320,70,320,82],"c":"ax","w":1.4},{"t":"line","p":[320,100,320,114],"c":"ax","w":1.4},{"t":"line","p":[328,91,352,91],"c":"ax","w":1.4},{"t":"text","p":[360,96],"s":"C","c":"ax","size":15},{"t":"text","p":[360,64],"s":"H","c":"ax","size":13},{"t":"text","p":[360,128],"s":"H","c":"ax","size":13},{"t":"line","p":[360,70,360,82],"c":"ax","w":1.4},{"t":"line","p":[360,100,360,114],"c":"ax","w":1.4},{"t":"text","p":[212,96],"s":"H","c":"ax","size":13},{"t":"line","p":[218,91,232,91],"c":"ax","w":1.4},{"t":"text","p":[388,96],"s":"H","c":"ax","size":13},{"t":"line","p":[368,91,382,91],"c":"ax","w":1.4},{"t":"text","p":[110,170],"s":"formula condensata","c":"muted","size":11},{"t":"text","p":[110,214],"s":"CH₃CH₂CH₂CH₃","c":"ax","size":16},{"t":"text","p":[460,170],"s":"formula a scheletro","c":"muted","size":11},{"t":"poly","pts":[[410,200],[444,178],[478,200],[512,178]],"c":"force2","w":2.6},{"t":"text","p":[460,246],"s":"ogni vertice e ogni estremo è un carbonio;","c":"muted","size":11},{"t":"text","p":[460,262],"s":"gli idrogeni sono sottintesi","c":"muted","size":11}]}
@@ -66,9 +66,9 @@ Quattro rappresentazioni del butano. La formula di struttura mostra tutti gli at
 
 ## I gruppi e le reazioni {#gruppi}
 
-**Gruppo funzionale.** Gruppo di atomi contenente elementi diversi dal carbonio e dall'idrogeno, che determina la reattività della molecola quasi indipendentemente dallo scheletro.
+**Gruppo funzionale.** Gruppo di atomi contenente elementi diversi dal carbonio e dall'idrogeno, oppure un legame multiplo, che determina la reattività della molecola quasi indipendentemente dallo scheletro.
 
-**Reazione di addizione.** Due frammenti si aggiungono ai due atomi di un legame multiplo, che diventa singolo.
+**Reazione di addizione.** Due frammenti si aggiungono ai due atomi di un legame multiplo, che perde uno dei suoi legami.
 
 **Reazione di sostituzione.** Un atomo o gruppo viene rimpiazzato da un altro.
 
@@ -106,7 +106,7 @@ Le classi che l'impianto produce meritano una scheda ciascuna, perché il glossa
 
 **Acido carbossilico.** Composto con un carbonile e un ossidrile sullo stesso carbonio. È acido, con pKa attorno a 4,8, e la sua acidità dipende dalla delocalizzazione della carica nella base coniugata.
 
-**Estere.** Composto in cui l'ossidrile di un acido è sostituito da un gruppo alchilico. Si forma dall'acido e dall'alcol con eliminazione di acqua, in un equilibrio che il pianeta dell'equilibrio ha studiato per esteso.
+**Estere.** Composto in cui l'idrogeno dell'ossidrile di un acido è sostituito da un gruppo alchilico. Si forma dall'acido e dall'alcol con eliminazione di acqua, in un equilibrio che il pianeta dell'equilibrio ha studiato per esteso.
 
 ## Perché la classificazione funziona {#funziona}
 
@@ -129,7 +129,7 @@ No, sono due conformazioni della stessa sostanza. La conversione richiede soltan
 ::: esercizio Il grado di insaturazione [medio]
 Che cosa dice il grado di insaturazione, e che cosa lascia indeterminato?
 >>> soluzione
-Dice quante fra anelli e legami multipli la molecola contiene complessivamente; lascia indeterminato come si ripartiscano fra i due tipi.
+Dice quanti anelli e legami aggiuntivi la molecola contiene complessivamente; lascia indeterminato come si ripartiscano fra i due tipi.
 :::
 
 ::: esercizio Aromatico e alchene [avanzato]

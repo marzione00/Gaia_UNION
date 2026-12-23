@@ -19,17 +19,17 @@ Tarek Mansour li studia come catalizzatori, e questo modulo riporta che cosa ha 
 
 Un camino idrotermale si forma dove un fluido caldo e riducente incontra acqua fredda e ossidante: i metalli disciolti precipitano come solfuri sulle pareti del condotto.
 
-| Minerale | Formula | Abbondanza nei camini locali |
+| Minerale | Formula | Abbondanza nella parete interna |
 |---|---|---|
-| pirrotite | FeS | 41 % |
-| greigite | Fe₃S₄ | 18 % |
-| violarite | FeNi₂S₄ | 12 % |
-| pentlandite | (Fe,Ni)₉S₈ | 9 % |
-| magnetite | Fe₃O₄ | 11 % |
-| awaruite, lega naturale | Ni₃Fe | 3 % |
-| resto, silicati e carbonati | | 6 % |
+| pirrotite | FeS | 46 % |
+| greigite | Fe₃S₄ | 20 % |
+| violarite | FeNi₂S₄ | 3 % |
+| pentlandite | (Fe,Ni)₉S₈ | 3 % |
+| magnetite | Fe₃O₄ | 9 % |
+| awaruite, lega naturale | Ni₃Fe | 4 % |
+| resto, silicati e carbonati | | 15 % |
 
-Le righe con nichel sommano il ventiquattro per cento, e sono quelle che interessano, perché il nichel è il metallo attivo nelle reazioni con l'idrogeno.
+Le righe con nichel sommano il dieci per cento, e sono quelle che interessano, perché il nichel è il metallo attivo nelle reazioni con l'idrogeno.
 
 La greigite merita una nota: la sua struttura contiene unità di ferro e zolfo molto simili ai gruppi ferro-zolfo che si trovano nel cuore delle ferredossine, le proteine di trasferimento elettronico più antiche.
 
@@ -72,16 +72,17 @@ La scelta ha un costo, perché i risultati non sono direttamente confrontabili c
 
 ## Il bilancio del carbonio {#bilancio}
 
-La regola locale richiede il bilancio, e la tabella lo riporta per il campione più attivo.
+La regola locale richiede il bilancio, e la tabella lo riporta per il campione di camino più attivo.
 
 | Destinazione del carbonio | Frazione |
 |---|---|
 | formiato | 4,1 % |
-| acetato | 1,0 % |
-| piruvato | 0,2 % |
+| acetato | 1,8 % |
+| piruvato | 0,5 % |
+| altri composti solubili | 1,9 % |
 | carbonati precipitati | 72 % |
 | materiale organico insolubile | 1,3 % |
-| anidride carbonica residua | 21 % |
+| anidride carbonica residua | 18 % |
 
 La riga dominante è quella dei carbonati: la maggior parte dell'anidride carbonica reagisce con il calcio e il magnesio dei minerali invece di essere ridotta.
 
@@ -123,7 +124,7 @@ Prima di usarli come catalizzatori, Mansour ha dovuto stabilire quando quei cami
 
 | Grandezza | Valore |
 |---|---|
-| età dei solfuri, dal decadimento dei nuclidi | 1,9 miliardi di anni |
+| età dei solfuri, dal decadimento dei nuclidi | 0,9 miliardi di anni |
 | durata stimata dell'attività | 40 milioni di anni |
 | temperatura del fluido, dai rapporti isotopici dello zolfo | 180-240 °C |
 | pH stimato del fluido | 9,5-10,5 |

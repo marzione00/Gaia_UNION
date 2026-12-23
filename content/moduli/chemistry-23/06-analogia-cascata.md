@@ -24,7 +24,7 @@ L'immagine rende bene tre cose. La prima è che conta la differenza invece del v
 
 Tre limiti, che la classe trova discutendo.
 
-Il primo riguarda l'intensività. Il dislivello è lo stesso per una goccia e per un lago, e il potenziale è lo stesso per una mole e per un milligrammo: su questo l'immagine funziona. Mente invece sull'additività dei potenziali di semireazione: sommando due semireazioni, i potenziali non si sommano semplicemente, perché vanno pesati con il numero di elettroni. Il modulo sui problemi tratta il caso.
+Il primo riguarda l'intensività. Il dislivello è lo stesso per una goccia e per un lago, e il potenziale è lo stesso per una mole e per un milligrammo: su questo l'immagine funziona. Mente invece sull'additività dei potenziali di semireazione: sommando due semireazioni, i potenziali non si sommano semplicemente, perché vanno pesati con il numero di elettroni. Per il ferro, un elettrone a più 0,77 volt e due a meno 0,44 danno per i tre insieme meno 0,04 volt.
 
 Il secondo riguarda la direzione. L'acqua scende sempre; gli elettroni vanno verso i potenziali più alti, e l'uso della parola «alto» per un potenziale positivo è una convenzione che si può invertire. Molti errori di segno nascono dal cercare di immaginare l'elettrone che «cade».
 
@@ -36,7 +36,7 @@ La seconda immagine riguarda il riferimento, ed è quella che il quaderno degli 
 
 Le quote geografiche si misurano rispetto al livello del mare, che è una scelta convenzionale: nulla impedirebbe di misurarle rispetto al centro del pianeta o alla quota della colonia. La scelta non cambia i dislivelli, che sono le grandezze fisiche, e cambia tutti i numeri.
 
-I potenziali standard sono quote rispetto all'elettrodo a idrogeno, a cui si è assegnato lo zero. Cambiando riferimento, per esempio all'elettrodo di argento e cloruro d'argento, tutti i numeri si spostano di 0,222 volt e le differenze restano.
+I potenziali standard sono quote rispetto all'elettrodo a idrogeno, a cui si è assegnato lo zero. Cambiando riferimento, per esempio all'elettrodo di argento e cloruro d'argento, tutti i numeri si spostano di 0,197 volt e le differenze restano.
 
 L'immagine spiega perché le tabelle riportino sempre il riferimento, e perché i potenziali misurati sulle condotte si riportino «rispetto all'elettrodo rame e solfato di rame»: senza quella specificazione il numero è privo di significato.
 
@@ -58,7 +58,7 @@ Una pompa solleva l'acqua contro il dislivello, consumando lavoro. Un alimentato
 
 L'immagine rende bene il fatto che l'elettrolisi è la pila percorsa al contrario, e che la tensione minima necessaria vale quella che la pila produrrebbe. Rende bene anche il fatto che una pompa reale richiede più prevalenza di quella teorica, per via degli attriti, come una cella elettrolitica richiede più tensione per via delle sovratensioni.
 
-Il limite è che l'attrito di una pompa è proporzionale alla portata, mentre la sovratensione di un elettrodo dipende dal logaritmo della corrente. Il modulo sui limiti tratta la differenza, che è grande e che decide il progetto degli impianti.
+Il limite è che l'attrito di una pompa cresce con la portata almeno in proporzione, mentre la sovratensione di un elettrodo dipende dal logaritmo della corrente. Il modulo sui limiti tratta la differenza, che è grande e che decide il progetto degli impianti.
 
 ## Qual è l'immagine giusta {#giusta}
 
@@ -66,7 +66,7 @@ La conclusione del quaderno è la stessa dei pianeti precedenti: ciascuna immagi
 
 Il dislivello serve per la natura differenziale del potenziale. Le quote per il riferimento. La durezza per la previsione qualitativa. La pompa per l'elettrolisi.
 
-Tove fa notare che l'immagine dell'acqua è così radicata che il vocabolario la contiene: si dice «caduta di tensione», «potenziale» e «corrente», e tutte e tre le parole vengono dall'idraulica. Il vocabolario di un campo porta con sé le analogie di chi lo ha fondato.
+Tove fa notare che l'immagine dell'acqua è così radicata che il vocabolario la contiene: si dice «caduta di tensione», «potenziale» e «corrente», e tutti e tre i termini hanno un corrispondente nell'idraulica. Il vocabolario di un campo porta con sé le analogie di chi lo ha fondato.
 
 ## Il vocabolario idraulico {#vocabolario}
 
@@ -78,7 +78,7 @@ Vale la pena di seguire l'osservazione finale, perché mostra quanto un'analogia
 
 **Caduta di tensione** calca la caduta di quota lungo una condotta.
 
-**Resistenza** corrisponde alla perdita di carico, e la legge di Ohm ha la stessa forma della legge di Darcy per il moto nei condotti.
+**Resistenza** corrisponde alla perdita di carico, e la legge di Ohm ha la stessa forma della legge di Poiseuille per il moto lento nei condotti.
 
 **Capacità** corrisponde alla capienza di un serbatoio, e in effetti un condensatore accumula carica come un serbatoio accumula volume.
 

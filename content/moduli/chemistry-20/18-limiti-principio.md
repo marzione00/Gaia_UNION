@@ -7,14 +7,14 @@ livello: approfondisci
 minuti: 45
 luogo: raro:lava
 concetti: principio di Le Chatelier; perturbazione di un equilibrio; gas inerte a pressione costante; quoziente di reazione; condizioni di lavoro; selettività
-fonti: J. de Heer, The Principle of Le Chatelier and Braun, Journal of Chemical Education 34 (1957) 375-380; A. V. Katz, A Systematic Treatment of Le Chatelier’s Principle, Journal of Chemical Education 38 (1961) 375-377; H. Le Chatelier, Sur un énoncé général des lois des équilibres chimiques, Comptes rendus de l'Académie des sciences 99 (1884) 786-789; P. Atkins, J. de Paula, Physical Chemistry, 11ª edizione, Oxford University Press, 2018, capitolo 6B; Libro della galassia, capitolo «Perturbazioni dell’equilibrio», sezione «Errori frequenti»
+fonti: J. de Heer, The Principle of Le Chatelier and Braun, Journal of Chemical Education 34 (1957) 375-380; L. Katz, A Systematic Way to Avoid Le Chatelier’s Principle in Chemical Reactions, Journal of Chemical Education 38 (1961) 375-377; H. Le Chatelier, Sur un énoncé général des lois des équilibres chimiques, Comptes rendus de l'Académie des sciences 99 (1884) 786-789; P. Atkins, J. de Paula, Physical Chemistry, 11ª edizione, Oxford University Press, 2018, capitolo 6B; Libro della galassia, capitolo «Perturbazioni dell’equilibrio», sezione «Errori frequenti»
 ---
 
 ## Perché un modulo sui limiti {#perche}
 
 Il principio di Le Chatelier è una regola empirica, e chi lo usa sull'impianto deve sapere dove cede. Il quaderno delle perturbazioni raccoglie i casi in una pagina che i tecnici nuovi copiano a mano, e questo modulo li svolge.
 
-La pagina si apre con una nota di Ingrid Solberg: nessuno dei cinque casi è una curiosità teorica, perché tutti e cinque sono stati incontrati su un impianto, e tre hanno prodotto una perdita.
+La pagina si apre con una nota di Ingrid Solberg: tutti e cinque i casi, lontani dalla curiosità teorica, sono stati incontrati su un impianto, e tre hanno prodotto una perdita.
 
 ## Primo caso: la grandezza non dichiarata {#dichiarata}
 
@@ -30,21 +30,21 @@ La regola di sicurezza è scrivere il quoziente prima e dopo, invece di applicar
 
 Si consideri l'equilibrio
 
-$$2\,\mathrm{NO} + \mathrm{O_2} \rightleftharpoons 2\,\mathrm{NO_2}$$
+$$\mathrm{N_2} + 3\,\mathrm{H_2} \rightleftharpoons 2\,\mathrm{NH_3}$$
 
-in un recipiente a pressione costante, e si aggiunga ossigeno.
+in un recipiente a pressione costante, e si aggiunga azoto.
 
 La previsione rapida dice che aggiungere un reagente sposta verso i prodotti. Il conto dice qualcosa di diverso.
 
-A pressione costante, aggiungere ossigeno aumenta il volume, quindi diluisce l'ossido di azoto e il biossido. Il quoziente cambia per due ragioni che agiscono in versi opposti: la pressione parziale dell'ossigeno cresce, e quelle delle altre due specie calano.
+A pressione costante, aggiungere azoto aumenta il volume, quindi diluisce l'idrogeno e l'ammoniaca. Il quoziente cambia per due ragioni che agiscono in versi opposti: la pressione parziale dell'azoto cresce, e quelle delle altre due specie calano.
 
-Il conto completo mostra che il verso dello spostamento dipende dalla composizione di partenza. Se la frazione molare di ossigeno è inferiore a un terzo, l'aggiunta sposta verso i prodotti, come previsto; se è superiore, la diluizione prevale e il sistema si sposta verso i reagenti.
+Il conto completo mostra che il verso dello spostamento dipende dalla composizione di partenza. Se la frazione molare di azoto è inferiore a un mezzo, l'aggiunta sposta verso i prodotti, come previsto; se è superiore, la diluizione prevale e il sistema si sposta verso i reagenti.
 
 Il caso è trattato nella letteratura didattica fin dagli anni cinquanta, e il quaderno riporta il riferimento. Il punto generale è che aggiungere un reagente a pressione costante è una perturbazione doppia invece che semplice.
 
 ## Terzo caso: il reattore in continuo {#continuo}
 
-Il caso raccontato nel modulo sull'errore del gas inerte è il terzo, ed è quello che è costato di più alla stazione.
+Il caso raccontato nel modulo sull'azoto aggiunto al reattore è il terzo, ed è uno dei più costosi per la stazione.
 
 In un reattore attraversato da una corrente, la grandezza osservata è la composizione all'uscita, che dipende dall'equilibrio e dal tempo di contatto. Una perturbazione che migliora il primo e peggiora il secondo può peggiorare il risultato.
 
@@ -90,7 +90,7 @@ Il primo caso, la grandezza non dichiarata, si è presentato tre volte senza dan
 
 Il secondo, l'aggiunta che diluisce, si è presentato una volta su un reattore di prova, con la perdita di una giornata di misure giudicate incoerenti finché il conto completo non ha spiegato il verso osservato.
 
-Il terzo, il reattore in continuo, è costato nove punti di resa per undici giorni, cioè la produzione di un giorno.
+Il terzo, il reattore in continuo, è costato il nove per cento della resa per undici giorni, cioè la produzione di un giorno.
 
 Il quarto, le reazioni concorrenti, è costato il lotto dei fosfati, cioè quattromila chilogrammi di minerale e tre giorni di fermo.
 
@@ -117,9 +117,9 @@ Perché scaldare a pressione costante comporta anche un'espansione, che è una s
 :::
 
 ::: esercizio L'aggiunta che diluisce [avanzato]
-Perché aggiungere ossigeno a pressione costante può spostare la reazione $2\,\mathrm{NO} + \mathrm{O_2} \rightleftharpoons 2\,\mathrm{NO_2}$ verso i reagenti?
+Perché aggiungere azoto a pressione costante può spostare la reazione $\mathrm{N_2} + 3\,\mathrm{H_2} \rightleftharpoons 2\,\mathrm{NH_3}$ verso i reagenti?
 >>> soluzione
-Perché a pressione costante l'aggiunta aumenta il volume e diluisce tutte le specie. Se la frazione molare di ossigeno è già elevata, la diluizione degli altri componenti prevale sull'aumento della sua pressione parziale, e il quoziente sale sopra la costante.
+Perché a pressione costante l'aggiunta aumenta il volume e diluisce tutte le specie. Se la frazione molare di azoto è già superiore a un mezzo, la diluizione degli altri componenti prevale sull'aumento della sua pressione parziale, e il quoziente sale sopra la costante.
 :::
 
 ::: esercizio Il sistema che cambia [medio]

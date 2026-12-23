@@ -7,7 +7,7 @@ livello: applica
 minuti: 35
 luogo: sito:spedizione
 concetti: misure di lunghezza con la luce; interferometro di Michelson; differenza di cammino; coerenza
-fonti: Libro della galassia, capitolo «Interferenza e interferometri», paragrafi «L'interferometro di Michelson» e «Misurare con le frange»; i dati del registro e il nome di chi lo compilò sono di fantasia
+fonti: Libro della galassia, capitolo «Interferenza e interferometri», paragrafo «L'interferometro di Michelson»; i dati del registro e il nome di chi lo compilò sono di fantasia
 c-tm: Tc
 ---
 ## Il registro della sbarra {#registro}

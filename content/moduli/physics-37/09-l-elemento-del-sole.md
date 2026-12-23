@@ -56,7 +56,7 @@ Dal 1868 al 1895, ventisette anni.
 ::: esercizio Il fotone giallo dell'elio [medio]
 Quanta energia porta un fotone della riga D3, a 587,49 nm? Si usi $E\approx1240/\lambda$ eV nm, e la si confronti con quella della riga del sodio a 589,0 nm.
 >>> soluzione
-$1240/587{,}49\approx2{,}111$ eV contro $1240/589{,}0\approx2{,}105$ eV: le due righe differiscono di circa sei millesimi di elettronvolt, e uno spettroscopio buono le separa.
+$1240/587{,}49\approx2{,}111$ eV contro $1240/589{,}0\approx2{,}105$ eV: le due righe differiscono di circa cinque millesimi di elettronvolt, e uno spettroscopio buono le separa.
 :::
 
 ::: esercizio La separazione delle righe [avanzato]

@@ -93,9 +93,9 @@ Serve $K_p = {{patm|1}}$, cioè $\Delta G^\circ = -RT\ln(44{,}1) = -31{,}48\,T$.
 :::
 
 ::: esercizio La compressione con tabella [medio]
-Per $\mathrm{N_2O_4} \rightleftharpoons 2\,\mathrm{NO_2}$ con $K_p = 0{,}66$ bar a 25 °C, calcola il grado di dissociazione a 1 bar e a 4 bar.
+Per $\mathrm{N_2O_4} \rightleftharpoons 2\,\mathrm{NO_2}$ con $K_p = 0{,}66$ bar a 46 °C, calcola il grado di dissociazione a 1 bar e a 4 bar.
 >>> soluzione
-Con grado $\alpha$, $K_p = 4\alpha^2 p/(1-\alpha^2)$. A 1 bar: $4\alpha^2/(1-\alpha^2) = 0{,}66$, da cui $\alpha = 0{,}377$. A 4 bar: $16\alpha^2/(1-\alpha^2) = 0{,}66$, da cui $\alpha = 0{,}199$. La compressione riduce la dissociazione.
+Con grado $\alpha$, $K_p = 4\alpha^2 p/(1-\alpha^2)$. A 1 bar: $4\alpha^2/(1-\alpha^2) = 0{,}66$, da cui $\alpha = 0{,}376$. A 4 bar: $16\alpha^2/(1-\alpha^2) = 0{,}66$, da cui $\alpha = 0{,}199$. La compressione riduce la dissociazione.
 :::
 
 ::: esercizio L'entalpia da due costanti [medio]
@@ -107,7 +107,7 @@ $\ln(1{,}2/4{,}0) = -1{,}204 = -(\Delta H^\circ/8{,}314)(1/350 - 1/300)$, e $1/3
 ::: esercizio Il raffreddamento fra i letti [medio]
 Un gas esce da un letto catalitico a 600 °C con una conversione del 69 per cento, all'equilibrio. Viene raffreddato a 440 °C senza reagire. Che cosa è cambiato, e che cosa accade nel letto successivo?
 >>> soluzione
-La composizione è la stessa, quindi il quoziente non è cambiato; la costante di equilibrio è cresciuta di un fattore quindici circa. Il quoziente è ora molto minore della costante, e nel letto successivo la reazione riparte verso i prodotti.
+La composizione è la stessa, quindi il quoziente non è cambiato; la costante di equilibrio è cresciuta di un fattore diciassette circa. Il quoziente è ora molto minore della costante, e nel letto successivo la reazione riparte verso i prodotti.
 :::
 
 ::: esercizio Il lavoro di compressione [medio]
@@ -131,7 +131,7 @@ Prima: $1 - e^{-3} = 0{,}950$ del percorso, cioè il 19,0 per cento. Dopo: $1 - 
 ::: esercizio Il compromesso quantificato [avanzato]
 Per una reazione esotermica con $\Delta H^\circ = -92$ kJ/mol ed energia di attivazione di 160 kJ/mol, scaldando di cinquanta gradi attorno a 700 kelvin, di quanto cambiano la costante di equilibrio e la costante cinetica diretta?
 >>> soluzione
-La costante di equilibrio si moltiplica per $\exp[(92\,000/8{,}314)(1/750 - 1/700)] = \exp(-1{,}054) = 0{,}349$; la costante cinetica per $\exp[-(160\,000/8{,}314)(1/750 - 1/700)] = \exp(1{,}833) = 6{,}25$. La resa cala di tre volte, la velocità cresce di sei.
+La costante di equilibrio si moltiplica per $\exp[(92\,000/8{,}314)(1/750 - 1/700)] = \exp(-1{,}054) = 0{,}349$; la costante cinetica per $\exp[-(160\,000/8{,}314)(1/750 - 1/700)] = \exp(1{,}833) = 6{,}25$. La costante di equilibrio cala di quasi tre volte, la velocità cresce di sei.
 :::
 
 ::: esercizio Le quattro condizioni [avanzato]

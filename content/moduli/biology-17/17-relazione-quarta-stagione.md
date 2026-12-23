@@ -46,7 +46,7 @@ La quarta riga comprende lo spegnimento programmato, l'isolamento dei moduli tec
 | consumo medio | 16,8 |
 | margine | 1,2, pari al 7 per cento |
 | tempo di residenza | 18,6 giorni locali |
-| chiusura del bilancio | entro il 2 per cento in 180 settimane su 186 |
+| chiusura del bilancio | entro il 2 per cento in 21 settimane su 27 |
 
 L'ultima riga è il controllo complessivo del programma, e le sei settimane fuori tolleranza sono state ricondotte a una perdita in un giunto e a un sensore fuori taratura.
 

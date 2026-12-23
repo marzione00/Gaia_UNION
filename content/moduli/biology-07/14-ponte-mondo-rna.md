@@ -91,11 +91,11 @@ Su {{pianeta}} le quattro fasi esistono tutte, e il programma ha misurato la lor
 | asciutta | 580 giorni |
 | bagnata | 190 giorni |
 
-La durata complessiva di un ciclo è quella di un anno locale, cioè {{year|0}} giorni terrestri.
+Con il riempimento e le transizioni un ciclo dura circa 1 430 giorni terrestri, cioè metà dell'anno locale, che ne conta {{year|0}}.
 
-Il registro delle pozze annota che un ciclo così lungo ha un vantaggio e uno svantaggio: ogni fase ha tutto il tempo di completarsi, e il numero di cicli disponibili in un milione di anni è circa centoventimila, cioè molto minore di quello che un pianeta con stagioni brevi offrirebbe.
+Il registro delle pozze annota che un ciclo così lungo ha un vantaggio e uno svantaggio: ogni fase ha tutto il tempo di completarsi, e il numero di cicli disponibili in un milione di anni è circa duecentocinquantamila, cioè molto minore di quello che un pianeta con stagioni brevi offrirebbe.
 
-Il confronto quantitativo con la Terra, che offre cicli giornalieri in molti ambienti, dà un rapporto di circa tremila a favore della Terra.
+Il confronto quantitativo con la Terra, che offre cicli giornalieri in molti ambienti, dà un rapporto di circa millequattrocento a favore della Terra.
 
 ## Che cosa la colonia può misurare {#misurare}
 

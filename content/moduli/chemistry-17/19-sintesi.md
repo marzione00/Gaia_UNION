@@ -47,7 +47,7 @@ Sei, nei moduli di {{pianeta}}. Leggere gli ordini nei coefficienti dell'equazio
 
 ## Collegamenti {#collegamenti}
 
-Il primo capitolo ha definito la velocità e i modi di misurarla, il secondo la legge cinetica con gli urti e le velocità iniziali, il terzo le leggi integrate e i meccanismi. L'esperimento delle serre e la relazione della miniera hanno determinato ordini in laboratorio; i dati della sonda e la cronaca del relitto li hanno misurati su settimane e su anni; la stima dei cristalli e il ponte del cratere hanno portato la stessa matematica ai tempi geologici; il modulo sui limiti ha detto dove le leggi cadono. I collegamenti con altre unità sono due: la temperatura e l'energia di attivazione sono l'argomento del pianeta successivo, e l'equilibrio chimico, cioè il punto in cui le due velocità opposte si pareggiano, quello del pianeta dopo ancora.
+Il primo modulo ha definito la velocità e i modi di misurarla, il secondo la legge cinetica con gli urti e le velocità iniziali, il terzo le leggi integrate e i meccanismi. L'esperimento delle serre e la relazione della miniera hanno determinato ordini in laboratorio; i dati della sonda e la cronaca del relitto li hanno misurati su settimane e su anni; la stima dei cristalli e il ponte del cratere hanno portato la stessa matematica ai tempi geologici; il modulo sui limiti ha detto dove le leggi cadono. I collegamenti con altre unità sono due: la temperatura e l'energia di attivazione sono l'argomento del pianeta successivo, e l'equilibrio chimico, cioè il punto in cui le due velocità opposte si pareggiano, quello del pianeta dopo ancora.
 
 ## Un esempio guidato {#esempio}
 

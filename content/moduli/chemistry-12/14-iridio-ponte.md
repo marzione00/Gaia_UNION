@@ -35,7 +35,7 @@ poco meno del tre per cento. Il resto è roccia del pianeta, frantumata e lancia
 
 ## Come si misura una parte per miliardo {#misura}
 
-Una parte per miliardo in massa, in un solido, è un microgrammo per chilogrammo: in un grammo di polvere del bordo ci sono dodici miliardesimi di grammo di iridio. Alvarez e colleghi usarono l'attivazione neutronica, che rende radioattivo l'iridio in un reattore nucleare e ne conta le radiazioni. Il laboratorio di {{colonia}} usa uno spettrometro di massa con una sorgente a plasma, che scioglie il campione in acido, lo nebulizza in un plasma a migliaia di gradi, trasforma gli atomi in ioni e li conta uno per uno secondo la loro massa. Lo strumento misura concentrazioni di pochi nanogrammi per litro nella soluzione ottenuta, cioè parti per bilione. Per arrivarci bisogna evitare ogni contaminazione: un solo granello di polvere di un gioiello di platino, che contiene iridio, basterebbe a falsare una misura.
+Una parte per miliardo in massa, in un solido, è un microgrammo per chilogrammo: in un grammo di polvere del bordo ci sono dodici miliardesimi di grammo di iridio. Alvarez e colleghi usarono l'attivazione neutronica, che rende radioattivo l'iridio in un reattore nucleare e ne conta le radiazioni. Il laboratorio di {{colonia}} usa uno spettrometro di massa con una sorgente a plasma: il campione, sciolto in acido, viene nebulizzato in un plasma a migliaia di gradi, che trasforma gli atomi in ioni, e lo strumento li conta uno per uno secondo la loro massa. Misura concentrazioni inferiori al nanogrammo per litro nella soluzione ottenuta, cioè meno di una parte per bilione. Per arrivarci bisogna evitare ogni contaminazione: un solo granello di polvere di un gioiello di platino, che contiene iridio, basterebbe a falsare una misura.
 
 ## Il ponte {#ponte}
 
@@ -60,7 +60,7 @@ $0{,}50 \times 12 = 6{,}0$ nanogrammi, perché una parte per miliardo è un nano
 :::
 
 ::: esercizio Il limite di rivelabilità [medio]
-Lo spettrometro rivela l'iridio fino a 2 nanogrammi per litro in soluzione. Sciogliendo un grammo di polvere e portando a 50 millilitri, qual è la concentrazione minima di iridio nella polvere che si può misurare?
+Lo spettrometro rivela l'iridio fino a 0,5 nanogrammi per litro in soluzione. Sciogliendo un grammo di polvere e portando a 50 millilitri, qual è la concentrazione minima di iridio nella polvere che si può misurare?
 >>> soluzione
-In 0,050 litri a 2 nanogrammi per litro ci sono 0,1 nanogrammi: in un grammo di polvere, 0,1 nanogrammi per grammo, cioè 0,1 parti per miliardo.
+In 0,050 litri a 0,5 nanogrammi per litro ci sono 0,025 nanogrammi: in un grammo di polvere, 0,025 nanogrammi per grammo, cioè 0,025 parti per miliardo, la metà della concentrazione della pianura.
 :::

@@ -14,7 +14,7 @@ fonti: A. I. Vogel, Vogel’s Textbook of Quantitative Chemical Analysis, 6ª ed
 
 L'esperienza mette a confronto, nelle stesse condizioni, un tampone e l'acqua pura, e misura di quanto il pH di ciascuno cambia dopo la stessa aggiunta. Lo scopo è quantificare il fattore di attenuazione, verificare l'invarianza per diluizione e trovare il punto in cui il tampone cede.
 
-Linnea Hultgren la assegna subito dopo il primo capitolo, perché il risultato numerico rende concreta un'affermazione che altrimenti resta un'immagine.
+Linnea Hultgren la assegna subito dopo il primo modulo, perché il risultato numerico rende concreta un'affermazione che altrimenti resta un'immagine.
 
 ## Materiale {#materiale}
 

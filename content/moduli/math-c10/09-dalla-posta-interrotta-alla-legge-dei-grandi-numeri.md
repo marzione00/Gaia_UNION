@@ -49,7 +49,7 @@ Mentre Pascal e Fermat discutevano di giochi, la statistica nasceva da un'altra 
 
 ## Che cosa resta {#bilancio}
 
-La probabilità nacque da domande di equità: come dividere una posta, quale scommessa conviene. La risposta di Pascal e Fermat guardava ai casi futuri ancora possibili, contati con il triangolo aritmetico. Huygens diede al valore atteso la sua forma, Bernoulli dimostrò che la frequenza si avvicina alla probabilità, de Moivre misurò di quanto può scostarsene, Bayes rovesciò la domanda dalle cause agli effetti osservati. Graunt mostrò che anche i registri di una città seguono regolarità. Leopoldo conclude ricordando che i registri della sala radio di {{colonia}} discendono direttamente dai bollettini di Graunt.
+La probabilità nacque da domande di equità: come dividere una posta, quale scommessa conviene. La risposta di Pascal e Fermat guardava ai casi futuri ancora possibili, contati con il triangolo aritmetico. Huygens diede al valore atteso la sua forma, Bernoulli dimostrò che la frequenza si avvicina alla probabilità, de Moivre misurò di quanto può scostarsene, Bayes rovesciò la domanda e risalì dagli effetti osservati alle cause. Graunt mostrò che anche i registri di una città seguono regolarità. Leopoldo conclude ricordando che i registri della sala radio di {{colonia}} discendono direttamente dai bollettini di Graunt.
 
 ## Domande di controllo {#controllo}
 

@@ -7,7 +7,7 @@ livello: applica
 minuti: 40
 luogo: sito:relitto
 concetti: equazione di stato dei gas ideali; densità e massa molare dei gas; gas reali e fattore di compressibilità; temperatura critica e liquefazione
-fonti: E. W. Lemmon, I. H. Bell, M. L. Huber, M. O. McLinden, Thermophysical Properties of Fluid Systems, NIST Chemistry WebBook, SRD 69, National Institute of Standards and Technology; J. H. Dymond, K. N. Marsh, R. C. Wilhoit, K. C. Wong, Virial Coefficients of Pure Gases, Landolt-Börnstein IV/21A, Springer, 2002; Libro della galassia, capitolo «Gas e stato aeriforme», sezioni «L'equazione di stato» e «I gas reali»
+fonti: E. W. Lemmon, I. H. Bell, M. L. Huber, M. O. McLinden, Thermophysical Properties of Fluid Systems, NIST Chemistry WebBook, SRD 69, National Institute of Standards and Technology; J. H. Dymond, K. N. Marsh, R. C. Wilhoit, K. C. Wong, Virial Coefficients of Pure Gases, Landolt-Börnstein IV/21A, Springer, 2002; Libro della galassia, capitolo «Gas e stato aeriforme», sezioni «L'equazione di stato dei gas ideali» e «I gas reali»
 ---
 ## Primo giorno, mattina {#ritrovamento}
 
@@ -35,7 +35,7 @@ Dividendo la massa per le moli si ottengono le masse molari: circa 41,1 grammi p
 
 ## Secondo giorno, sera {#correzione}
 
-Darko spiega che le pesate sono buone, e che lo scarto ha un'altra causa: a 40 bar nessun gas è perfettamente ideale. Per l'argon e l'ossigeno, a questa temperatura, le attrazioni fra le molecole prevalgono, e il fattore di compressibilità $Z = PV/nRT$ vale circa 0,972: nella bombola ci sono più moli di quante ne preveda l'equazione ideale. Per l'elio, le cui molecole si attirano pochissimo, prevale il volume proprio degli atomi, e $Z$ vale circa 1,019. Correggendo con $n = PV/(ZRT)$, le masse molari diventano 39,9, 4,00 e 32,0: argon, elio e ossigeno, con uno scarto minore di un millesimo.
+Darko spiega che le pesate sono buone, e che lo scarto ha un'altra causa: a 40 bar nessun gas è perfettamente ideale. Per l'argon e l'ossigeno, a questa temperatura, le attrazioni fra le molecole prevalgono, e il fattore di compressibilità $Z = PV/nRT$ vale circa 0,972: nella bombola ci sono più moli di quante ne preveda l'equazione ideale. Per l'elio, le cui molecole si attirano pochissimo, prevale il volume proprio degli atomi, e $Z$ vale circa 1,019. Correggendo con $n = PV/(ZRT)$, le masse molari diventano 39,9, 4,00 e 32,0: argon, elio e ossigeno, con uno scarto di circa un millesimo al massimo.
 
 Per la bombola C resta un dubbio. Una massa molare di 32 grammi per mole appartiene all'ossigeno, ma anche al silano, $\mathrm{SiH_4}$, un gas usato nell'industria dei semiconduttori, che si incendia spontaneamente all'aria. Darko preferisce una prova sicura. Ne preleva un poco in una provetta e vi introduce un sensore d'ossigeno, che segna quasi il cento per cento; solo allora vi infila un bastoncino di legno appena spento, che si riaccende con una fiamma viva. È ossigeno.
 

@@ -83,7 +83,7 @@ L'avamposto tiene un elenco, ricavato da sei stagioni di misure.
 
 **L'assorbimento del substrato.** Se anche il substrato assorbe alla lunghezza d'onda scelta, la pendenza misura la differenza invece del prodotto. Si corregge usando il coefficiente differenza.
 
-**La temperatura.** Una variazione di un grado cambia la velocità del quattro o cinque per cento, quindi la cella va termostatata.
+**La temperatura.** Una variazione di un grado cambia la velocità del sei o sette per cento, quindi la cella va termostatata.
 
 **Le bolle.** Una bolla nel cammino ottico produce un salto nell'assorbanza che somiglia a una variazione di velocità.
 
@@ -131,7 +131,7 @@ Ogni misura comincia da due operazioni che l'avamposto esegue a ogni sessione.
 | 100 | 0,618 | 0,622 |
 | 200 | 1,197 | 1,244 |
 
-Le prime quattro righe coincidono entro l'uno per cento; la quinta si discosta del quattro.
+Le prime quattro righe coincidono entro l'uno per cento circa; la quinta si discosta del quattro.
 
 Lo scostamento della quinta riga è la deviazione dalla linearità, e il laboratorio fissa il limite superiore dell'intervallo di lavoro a cento micromoli per litro per questo composto.
 
@@ -165,7 +165,7 @@ Lo strumento permette di misurare le costanti di associazione e dissociazione se
 
 Le ultime due righe sono il motivo per cui l'apparecchio è stato costruito: conoscere le due costanti separatamente permette di decidere se la costante di Michaelis misuri l'affinità, come il modulo sulla dimostrazione spiega.
 
-Per la perossidasi delle serre le misure danno un'associazione di $1{,}2\times10^{7}$ litri per mole al secondo e una dissociazione di $2{,}1\times10^{3}$ al secondo, quindi un rapporto di 1,8 decimi di millimole per litro.
+Per la perossidasi delle serre le misure danno un'associazione di $1{,}6\times10^{6}$ litri per mole al secondo e una dissociazione di $2{,}1\times10^{3}$ al secondo, quindi un rapporto di 1,3 millimoli per litro.
 
 Poiché il numero di turnover vale 900 al secondo, confrontabile con la dissociazione, la costante di Michaelis di questo enzima non coincide con l'affinità, e il valore misurato, 1,9 millimoli per litro, lo conferma.
 
@@ -186,5 +186,5 @@ $v = 0{,}021/6\,220 = 3{,}38\times10^{-6}$ moli per litro al minuto, cioè $5{,}
 ::: esercizio Distinguere i due inibitori [avanzato]
 Dai dati della tabella, stimare velocità massima e costante di Michaelis nei tre casi e verificare la classificazione.
 >>> soluzione
-Senza inibitore i dati tendono a circa 10 unità e la metà, 5, si raggiunge a 1,0 millimoli per litro, quindi la costante vale circa 1,0. Con l'inibitore A il pianerottolo resta vicino a 10 e la metà si raggiunge attorno a 5 millimoli per litro, quindi la costante apparente è quintuplicata e il massimo invariato: inibizione competitiva.
+Senza inibitore i dati tendono a circa 10 unità e la metà, 5, si raggiunge a 1,0 millimoli per litro, quindi la costante vale circa 1,0. Con l'inibitore A il pianerottolo resta vicino a 10 e la metà si raggiunge attorno a 3,4 millimoli per litro, quindi la costante apparente è più che triplicata e il massimo invariato: inibizione competitiva.
 :::

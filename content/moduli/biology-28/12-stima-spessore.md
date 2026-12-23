@@ -90,8 +90,8 @@ L'ultima riga è il tasso con cui la calotta si assottiglia dal basso, e il regi
 | Calotta | Spessore in eccesso | Tempo per raggiungere l'equilibrio |
 |---|---|---|
 | occidentale | 4 322 metri | circa 980 000 anni |
-| settentrionale | 3 617 | circa 820 000 |
-| centrale | 3 117 | circa 710 000 |
+| settentrionale | 3 617 | circa 880 000 |
+| centrale | 3 117 | circa 800 000 |
 
 I tre tempi sono dello stesso ordine, e il registro annota che l'accumulo nevoso attuale è troppo lento per compensarli: le calotte sono quindi residui di un periodo più nevoso.
 

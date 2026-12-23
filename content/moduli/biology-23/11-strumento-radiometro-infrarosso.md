@@ -116,7 +116,7 @@ La terza riga è il vantaggio decisivo della misura dal suolo, perché consente 
 | Grandezza | Valore |
 |---|---|
 | radianza del suolo nella finestra | 1,82 watt al metro quadrato per steradiante |
-| temperatura corrispondente per un corpo nero | 226,6 kelvin |
+| temperatura corrispondente per un corpo nero | 223,9 kelvin |
 | temperatura misurata dalle sonde | 225,2 |
 | emissività implicata | 0,976 |
 

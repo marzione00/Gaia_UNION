@@ -41,7 +41,7 @@ La gravità del pianeta entra nel calcolo in un modo che i coloni arrivati dalla
 
 ## Il comfort dei passeggeri {#comfort}
 
-Il limite di aderenza riguarda la sicurezza, più che la comodità. I passeggeri di un rover sentono l'accelerazione centripeta come una spinta verso l'esterno della curva, e un'accelerazione laterale di cinque metri al secondo quadrato, vicina al limite dell'asciutto, li schiaccia contro le portiere e fa scivolare i carichi non fissati. Le norme di progetto delle strade terrestri usano per il comfort accelerazioni laterali molto più basse, di qualche decimo di g. Ines adotta come limite di comfort due metri al secondo quadrato, una spinta laterale che i passeggeri avvertono senza disagio. La velocità corrispondente vale $\sqrt{2 \times 30} \approx {{vc|1}}$ m/s, circa {{kc|0}} km/h.
+Il limite di aderenza riguarda la sicurezza, più che la comodità. I passeggeri di un rover sentono l'accelerazione centripeta come una spinta verso l'esterno della curva, e un'accelerazione laterale di cinque metri al secondo quadrato, vicina al limite dell'asciutto, li schiaccia contro le portiere e fa scivolare i carichi non fissati. Le norme di progetto delle strade terrestri usano per il comfort accelerazioni laterali molto più basse, di uno o due decimi di g. Ines adotta come limite di comfort due metri al secondo quadrato, una spinta laterale che i passeggeri avvertono senza disagio. La velocità corrispondente vale $\sqrt{2 \times 30} \approx {{vc|1}}$ m/s, circa {{kc|0}} km/h.
 
 ## La proposta {#proposta}
 
@@ -55,7 +55,7 @@ Su una carreggiata inclinata verso l'interno, la reazione del suolo, perpendicol
 
 Un dettaglio della curva del masso sfugge a chi la guarda sulla carta. Fra il rettilineo e l'arco di circonferenza, la pista passava di colpo da un raggio di curvatura infinito a uno di trenta metri. Un rover che entrava in curva a velocità costante passava quindi in un istante da un'accelerazione centripeta nulla a una di qualche metro al secondo quadrato. L'autista doveva girare il volante di scatto, e i passeggeri sentivano uno strattone laterale. Le strade e le ferrovie della Terra evitano questi salti con tratti di raccordo, in cui il raggio di curvatura diminuisce gradualmente lungo la strada: l'accelerazione centripeta cresce allora in modo continuo, e il volante si gira lentamente.
 
-Ines propone di ridisegnare l'ingresso e l'uscita della curva con due raccordi di una quarantina di metri ciascuno. Sui raccordi il raggio passa gradualmente da molto grande a trenta metri, e l'accelerazione laterale cresce in circa tre secondi alla velocità di progetto. La modifica costa poco, perché il terreno ai lati della pista è libero, e rende la curva più prevedibile: un autista che entra un po' troppo veloce se ne accorge sul raccordo, quando l'accelerazione laterale cresce più del previsto, e ha il tempo di frenare prima del tratto più stretto.
+Ines propone di ridisegnare l'ingresso e l'uscita della curva con due raccordi di una quarantina di metri ciascuno. Sui raccordi il raggio passa gradualmente da molto grande a trenta metri, e l'accelerazione laterale cresce in circa quattro secondi alla velocità di progetto. La modifica costa poco, perché il terreno ai lati della pista è libero, e rende la curva più prevedibile: un autista che entra un po' troppo veloce se ne accorge sul raccordo, quando l'accelerazione laterale cresce più del previsto, e ha il tempo di frenare prima del tratto più stretto.
 
 ## Che cosa insegna il caso {#insegna}
 

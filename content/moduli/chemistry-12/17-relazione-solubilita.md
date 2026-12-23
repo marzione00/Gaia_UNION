@@ -70,7 +70,7 @@ A 20 gradi 5,0 grammi d'acqua sciolgono $5{,}0 \times 31{,}6/100 \approx 1{,}58$
 :::
 
 ::: esercizio La purificazione [medio]
-Si sciolgono 60 grammi di nitrato di potassio impuro in 50 grammi d'acqua a 60 gradi e si raffredda a 20. Quanti grammi di sale puro cristallizzano, se le impurità restano in soluzione?
+Si sciolgono 60 grammi di nitrato di potassio impuro in 50 grammi d'acqua a 70 gradi e si raffredda a 20. Quanti grammi di sale puro cristallizzano, se le impurità restano in soluzione?
 >>> soluzione
 A 20 gradi 50 grammi d'acqua sciolgono $50 \times 31{,}6/100 = 15{,}8$ grammi: cristallizzano circa $60 - 15{,}8 \approx 44$ grammi, se il sale era quasi tutto nitrato di potassio.
 :::

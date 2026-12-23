@@ -1,13 +1,13 @@
 ---
 id: m10
 titolo: Le cellule che superano il limite
-sottotitolo: Quattro giganti e le strategie che le rendono possibili
+sottotitolo: Cinque giganti e le quattro strategie che li rendono possibili
 tipo: caso
 livello: applica
 minuti: 45
 luogo: sito:miniera
 concetti: cellule giganti; limite di dimensione; rapporto fra superficie e volume; compartimentazione; diffusione
-fonti: H. N. Schulz e altri, Dense Populations of a Giant Sulfur Bacterium, Science 284 (1999) 493-495; J. M. Volland e altri, A Centimeter-Long Bacterium with DNA in Membrane-Bound Organelles, Science 376 (2022) 1453-1458; N. A. Campbell, J. B. Reece, Biology, 12ª edizione, Pearson, 2021, capitoli 6 e 7, capitolo 6; B. Alberts e altri, Molecular Biology of the Cell, 7ª edizione, Norton, 2022, capitoli 1, 9 e 11, capitolo 1; Libro della galassia, capitolo «Cellule, scala e superficie», sezione «Cellule giganti»
+fonti: H. N. Schulz e altri, Dense Populations of a Giant Sulfur Bacterium, Science 284 (1999) 493-495; J. M. Volland e altri, A Centimeter-Long Bacterium with DNA in Membrane-Bound Organelles, Science 376 (2022) 1453-1458; N. A. Campbell, J. B. Reece, Biology, 12ª edizione, Pearson, 2021, capitoli 6 e 7; B. Alberts e altri, Molecular Biology of the Cell, 7ª edizione, Norton, 2022, capitoli 1, 9 e 11; Libro della galassia, capitolo «Cellule, scala e superficie», sezione «Cellule giganti»
 ---
 
 ## Perché il caso interessa la miniera {#miniera}
@@ -16,7 +16,7 @@ La galleria profonda della miniera attraversa uno strato di sedimento antico, ri
 
 La domanda, inevitabile, fu se si trattasse di cellule singole oppure di aggregati, e la risposta richiede di sapere quanto grande una cellula possa essere.
 
-## I quattro giganti terrestri {#quattro}
+## I cinque giganti terrestri {#quattro}
 
 La tabella raccoglie le cellule singole più grandi note sulla Terra, con la strategia che ciascuna adotta.
 
@@ -26,7 +26,7 @@ La tabella raccoglie le cellule singole più grandi note sulla Terra, con la str
 | *Thiomargarita magnifica* | 1 cm di lunghezza | procariote | forma filamentosa e genomi in vescicole |
 | *Acetabularia* | 6 cm di lunghezza | eucariote | forma filamentosa, un solo nucleo |
 | *Caulerpa* | fino a 3 m | eucariote | forma ramificata, molti nuclei, nessun setto |
-| uovo di struzzo | 15 cm | eucariote | riserva inerte, metabolismo bassissimo |
+| uovo di struzzo | quasi 10 cm, il tuorlo | eucariote | riserva inerte, metabolismo bassissimo |
 
 La colonna delle strategie contiene quattro soluzioni diverse a un unico problema, e vale la pena di esaminarle una per una.
 
@@ -66,7 +66,7 @@ Il costo è la vulnerabilità: una lesione in un punto può svuotare l'intera st
 
 ## La riserva inerte {#riserva}
 
-L'uovo di struzzo è la cellula singola più grande conosciuta, e il suo caso è diverso dagli altri tre.
+L'uovo di struzzo è la cellula singola più grande conosciuta per volume, e il suo caso è diverso dagli altri.
 
 Quasi tutto il suo volume è tuorlo, cioè riserva di nutrienti senza metabolismo. La parte viva è un disco di pochi millimetri sulla superficie del tuorlo.
 
@@ -88,7 +88,7 @@ Le sfere non crescono in coltura, quindi la loro identificazione resta incomplet
 
 ## La regola generale {#regola}
 
-Il registro delle scale ricava dal caso una formula che vale per tutti e quattro i giganti.
+Il registro delle scale ricava dal caso una formula che vale per tutti e cinque i giganti.
 
 Una cellula grande è una cellula il cui materiale attivo resta sottile. Il volume può crescere quanto si vuole, purché sia occupato da qualcosa di inerte, come un vacuolo, una riserva di nutrienti o semplice acqua.
 
@@ -117,5 +117,5 @@ Che la distanza limita il controllo prima del rifornimento: le molecole prodotte
 ::: esercizio La regola comune [base]
 Che cosa hanno in comune le quattro strategie?
 >>> soluzione
-In tutte il materiale attivo resta sottile, e il volume grande è occupato da materiale inerte, come un vacuolo o una riserva di tuorlo, oppure è evitato da una forma filamentosa priva di parti interne.
+In tutte il materiale attivo resta sottile, e il volume grande è occupato da materiale inerte, come un vacuolo o una riserva di tuorlo, oppure la forma è un filamento senza punti lontani dalla superficie.
 :::

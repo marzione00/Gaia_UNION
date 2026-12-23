@@ -1,7 +1,7 @@
 ---
 id: m10
 titolo: Il masso di settecento chili
-sottotitolo: Come si studia il meteorite più grande dell'archivio
+sottotitolo: Come si studia il meteorite più grande del pianeta
 tipo: caso
 livello: applica
 minuti: 45
@@ -14,7 +14,7 @@ fonti: A. N. Krot e altri, Classification of Meteorites, in Treatise on Geochemi
 
 Il masso della piana orientale fu avvistato nel quinto anno da una spedizione diretta altrove, come una pietra nera su regolite chiara, visibile da due chilometri.
 
-Misura 92 per 71 per 58 centimetri e pesa 712 chilogrammi, il che lo rende il meteorite più grande raccolto sul pianeta.
+Misura 92 per 71 per 58 centimetri e pesa 712 chilogrammi, il che lo rende il meteorite più grande trovato sul pianeta.
 
 L'esame esterno mostrò una crosta di fusione nera e sottile, incompleta, con regioni in cui la crosta era stata asportata dall'erosione.
 
@@ -32,12 +32,12 @@ La decisione fu di lasciarlo dov'era, costruirvi attorno un riparo e campionarlo
 
 ## La classificazione {#classificazione}
 
-Le prime tre carote, lunghe quindici centimetri e di diametro venticinque millimetri, furono prelevate a distanza di un metro l'una dall'altra.
+Le prime tre carote, lunghe quindici centimetri e di diametro venticinque millimetri, furono prelevate lungo il lato maggiore, a una trentina di centimetri l'una dall'altra.
 
 | Analisi | Risultato |
 |---|---|
-| tessitura | condrule abbondanti, 55 % del volume, diametro medio 0,38 mm |
-| matrice | fine, idrata, 40 % del volume |
+| tessitura | condrule, 28 % del volume, diametro medio 0,38 mm |
+| matrice | fine, idrata, 66 % del volume |
 | ferro metallico | assente |
 | magnetite | 6 % |
 | carbonati | 1,8 % |
@@ -110,7 +110,7 @@ Il riparo costruito attorno è stato ampliato, e il masso è diventato una stazi
 
 ## La traiettoria ricostruita {#traiettoria}
 
-Attorno al masso, entro quattrocento metri, sono stati raccolti 87 frammenti minori, per un totale di 41 chilogrammi.
+Attorno al masso, entro quattrocento metri, sono stati raccolti 87 frammenti minori, per un totale di 39 chilogrammi.
 
 La loro distribuzione permette di ricostruire la direzione di arrivo, perché i frammenti si dispongono lungo un'ellisse allungata nella direzione del volo.
 
@@ -139,11 +139,11 @@ Per un corpo di quella massa, la velocità terminale si ottiene uguagliando peso
 
 $$v_t = \sqrt{\frac{2mg}{\rho C_d A}} .$$
 
-Con $m = 712$ chilogrammi, $g = {{g|2}}$, densità dell'aria 7,6 chilogrammi per metro cubo alla superficie, coefficiente di resistenza 1,3 e sezione di 0,52 metri quadrati:
+Con $m = 712$ chilogrammi, $g = {{g|2}}$, densità dell'aria 6,7 chilogrammi per metro cubo alla superficie, coefficiente di resistenza 1,3 e sezione di 0,52 metri quadrati:
 
-$$v_t = \sqrt{\frac{2 \times 712 \times 8{,}24}{7{,}6 \times 1{,}3 \times 0{,}52}} = \sqrt{\frac{1{,}173\times10^{4}}{5{,}14}} = 47{,}8 \ \text{m/s} .$$
+$$v_t = \sqrt{\frac{2 \times 712 \times 8{,}24}{6{,}7 \times 1{,}3 \times 0{,}52}} = \sqrt{\frac{1{,}173\times10^{4}}{4{,}53}} = 50{,}9 \ \text{m/s} .$$
 
-A quarantotto metri al secondo l'energia cinetica vale $8{,}1\times10^{5}$ joule, sufficiente a scavare una buca di qualche decimetro e insufficiente a produrre un cratere.
+A cinquantuno metri al secondo l'energia cinetica vale $9{,}2\times10^{5}$ joule, sufficiente a scavare una buca di qualche decimetro e insufficiente a produrre un cratere.
 
 L'atmosfera densa di {{pianeta}} protegge quindi la superficie dai corpi di massa moderata, e questa è la ragione per cui il pianeta ha pochi crateri recenti rispetto alla sua esposizione.
 

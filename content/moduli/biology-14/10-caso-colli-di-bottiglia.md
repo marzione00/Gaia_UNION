@@ -22,11 +22,11 @@ Il caso riguarda la differenza fra il numero di cellule che quelle vasche conten
 | volume complessivo | 8 000 L |
 | cellule per millilitro | 1,2×10⁸ |
 | cellule totali | 9,6×10¹⁴ |
-| generazioni al giorno | 1,9 |
-| trasferimenti fra vasche | ogni 30 giorni locali |
+| generazioni al giorno | 9,0 |
+| trasferimenti fra vasche | ogni 6,3 giorni locali |
 | frazione trasferita | 1 su 2 000 |
 
-La sesta riga è il punto del caso: a ogni trasferimento una vasca viene svuotata e riavviata con mezzo litro prelevato da un'altra, quindi la popolazione passa per un collo di bottiglia periodico.
+La sesta riga è il punto del caso: a ogni trasferimento una vasca viene svuotata e riavviata con quattro litri prelevati da un'altra, quindi la popolazione passa per un collo di bottiglia periodico.
 
 ## Il calcolo ingenuo {#ingenuo}
 
@@ -82,9 +82,9 @@ Il registro delle linee annota che il divario residuo resta inspiegato, e che il
 |---|---|---|---|
 | riciclo dell'aria | 9,6×10¹⁴ | 4,4×10⁸ | 2,2×10⁶ |
 | laboratorio | 10⁹ | 1,1×10⁶ | 9×10² |
-| linee sperimentali | 10⁸ | 50 | 2×10⁶ |
+| linee sperimentali | 5,0×10³ | 50 | 100 |
 
-Le righe uno e tre hanno rapporti simili per ragioni diverse: nelle linee sperimentali il collo di bottiglia è imposto di proposito e spiega tutto, nella vasca la causa resta in parte ignota.
+La prima riga ha il rapporto maggiore e la terza il minore, per ragioni opposte: nelle linee sperimentali il collo di bottiglia è imposto di proposito e spiega tutto, nella vasca la causa resta in parte ignota.
 
 ## Che cosa il caso stabilisce {#stabilisce}
 
@@ -102,16 +102,16 @@ Il caso ha prodotto tre modifiche alla gestione dell'impianto, che il registro d
 
 | Modifica | Costo | Effetto sulla dimensione efficace |
 |---|---|---|
-| trasferire 5 litri invece di mezzo | 10 volte il terreno | fattore 10 |
+| trasferire 40 litri invece di 4 | 10 volte il terreno | fattore 10 |
 | ridurre la frequenza dei trasferimenti | nessuno, se la vasca regge | fattore 2 |
 | mescolare le vasche prima del prelievo | 20 min per trasferimento | fattore 3 |
 
-La prima riga ha il costo maggiore e l'effetto maggiore, e la colonia l'ha adottata soltanto in parte, portando il prelievo a due litri.
+La prima riga ha il costo maggiore e l'effetto maggiore, e la colonia l'ha adottata soltanto in parte, portando il prelievo a sedici litri.
 
 | Grandezza | Prima | Dopo |
 |---|---|---|
-| volume trasferito | 0,5 L | 2,0 L |
-| cellule trasferite | 6,0×10¹⁰ | 2,4×10¹¹ |
+| volume trasferito | 4,0 L | 16,0 L |
+| cellule trasferite | 4,8×10¹¹ | 1,9×10¹² |
 | dimensione efficace stimata | 4,4×10⁸ | 1,1×10⁹ |
 | consumo di terreno per trasferimento | 8 000 L | 8 000 L |
 
@@ -119,8 +119,8 @@ La quarta riga non cambia, perché il terreno serve a riempire la vasca invece c
 
 | Beneficio atteso | Valore |
 |---|---|
-| perdita di eterozigosi per anno locale, prima | 1,5×10⁻⁵ % |
-| dopo | 5,7×10⁻⁶ % |
+| perdita di eterozigosi per anno locale, prima | 8,3×10⁻⁵ % |
+| dopo | 3,3×10⁻⁵ % |
 | differenza in termini pratici | trascurabile |
 
 L'ultima riga è quella che il registro riporta con una nota di onestà: la modifica migliora un parametro che era già irrilevante, e la colonia l'ha adottata perché il costo era basso e perché rende la vasca un controllo migliore per il programma, invece che per un beneficio sull'impianto.
@@ -132,8 +132,8 @@ Il caso della vasca si confronta con le linee del programma, dove il collo di bo
 | Grandezza | Vasca di riciclo | Linea sperimentale |
 |---|---|---|
 | dimensione minima della serie | 4,8×10¹¹ | 50 |
-| dimensione massima | 9,6×10¹⁴ | 10⁸ |
-| rapporto fra le due | 2 000 | 2×10⁶ |
+| dimensione massima | 9,6×10¹⁴ | 5,0×10³ |
+| rapporto fra le due | 2 000 | 100 |
 | dimensione efficace stimata | 4,4×10⁸ | 50 |
 | rapporto con il minimo | 1 a 1 100 | 1 a 1 |
 

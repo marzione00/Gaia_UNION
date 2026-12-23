@@ -111,7 +111,7 @@ La terza riga descrive la condizione che il programma evita, perché una vasca p
 | Condizione del reattore | Biomassa | Tasso | Refluo trattato al giorno locale |
 |---|---|---|---|
 | fase esponenziale controllata | 4,1×10⁶ per millilitro | 0,35 all'ora | 1 420 litri |
-| fase stazionaria | 2,8×10⁸ | 0,01 | 310 litri |
+| fase stazionaria | 2,8×10⁸ | 0,0011 | 310 litri |
 
 L'ultima riga mostra una biomassa settanta volte maggiore e una capacità di trattamento quattro volte e mezzo inferiore, e Ismael Ouedraogo cita questo confronto ogni volta che qualcuno propone di lasciare riempire le vasche.
 
@@ -270,5 +270,5 @@ Perché la popolazione raddoppia a ogni generazione, quindi dopo trenta vale $2^
 ::: esercizio Tasso e biomassa [avanzato]
 Perché il trattamento dei reflui richiede una coltura in fase esponenziale invece di una vasca densa?
 >>> soluzione
-Perché la velocità di consumo del substrato è il prodotto della biomassa attiva per il tasso specifico. In fase stazionaria la biomassa è grande e il tasso quasi nullo, quindi il prodotto è piccolo; in fase esponenziale controllata la biomassa è settanta volte minore e il tasso trentacinque volte maggiore, e il risultato è una capacità di trattamento superiore di un fattore quattro e mezzo. Una vasca densa accumula cellule invece di lavoro svolto.
+Perché la velocità di consumo del substrato è il prodotto della biomassa attiva per il tasso specifico. In fase stazionaria la biomassa è grande e il tasso quasi nullo, quindi il prodotto è piccolo; in fase esponenziale controllata la biomassa è settanta volte minore e il tasso oltre trecento volte maggiore, e il risultato è una capacità di trattamento superiore di un fattore quattro e mezzo. Una vasca densa accumula cellule invece di lavoro svolto.
 :::

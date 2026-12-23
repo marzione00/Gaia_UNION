@@ -28,7 +28,7 @@ Si consideri un sistema all'equilibrio, dove il quoziente di reazione eguaglia l
 
 Il risultato è esattamente quello che il principio prevede, e la dimostrazione dice in più due cose che il principio non dice.
 
-La prima è che lo spostamento riduce l'effetto della perturbazione senza annullarlo: dopo il riassestamento, la concentrazione del reagente aggiunto resta maggiore di quella iniziale. Se così non fosse, il quoziente tornerebbe al valore di prima e il sistema non avrebbe motivo di essersi spostato.
+La prima è che lo spostamento riduce l'effetto della perturbazione senza annullarlo: dopo il riassestamento, la concentrazione del reagente aggiunto resta maggiore di quella iniziale. Se così non fosse, il quoziente tornerebbe al valore di prima e il sistema non avrebbe avuto motivo di spostarsi.
 
 La seconda è che l'entità dello spostamento si calcola, con la tabella delle quantità del pianeta precedente. Il principio dà il verso in cinque secondi, e il calcolo dà il numero in cinque minuti.
 
@@ -75,9 +75,9 @@ $$\mathrm{CaSO_4(s)} \rightleftharpoons \mathrm{Ca^{2+}} + \mathrm{SO_4^{2-}} .$
 
 Aggiungendo solfato di sodio, che è molto solubile, la concentrazione di ione solfato cresce, il quoziente supera il prodotto di solubilità, e il solfato di calcio precipita. La solubilità del sale poco solubile, in presenza di uno ione comune, diminuisce.
 
-L'effetto è quantitativo. In acqua pura il solfato di calcio ha una solubilità di 15 millimoli al litro; in una soluzione 0,10 molari di solfato di sodio, il calcio in soluzione scende a 2,3 millimoli al litro, cioè a meno di un sesto.
+L'effetto è quantitativo. In acqua pura il solfato di calcio ha una solubilità di 15 millimoli al litro; in una soluzione 0,10 molari di solfato di sodio, il calcio in soluzione scende a 2,2 millimoli al litro, cioè a meno di un sesto.
 
-La stazione lo usa per recuperare il calcio dalle acque di processo prima dello scarico, aggiungendo solfato in eccesso. Il recupero costa poco, perché il solfato nell'aria del pianeta abbonda ed è disponibile come sottoprodotto dell'impianto di contatto.
+La stazione lo usa per recuperare il calcio dalle acque di processo prima dello scarico, aggiungendo solfato in eccesso. Il recupero costa poco, perché il solfato è disponibile come sottoprodotto dell'impianto di contatto.
 
 ## Che cosa il principio non dice {#tace}
 
@@ -107,11 +107,11 @@ Un reattore di {{colonia}} contiene, all'equilibrio, la miscela della reazione $
 | cambiamento | $-x$ | $-x$ | $+x$ | $+x$ |
 | equilibrio | $0{,}831-x$ | $0{,}331-x$ | $0{,}669+x$ | $0{,}669+x$ |
 
-**L'equazione.** $4{,}1 = (0{,}669+x)^2/[(0{,}831-x)(0{,}331-x)]$, che riordinata dà $3{,}10x^2 - 6{,}102x + 0{,}680 = 0$, le cui radici valgono 1,882 e 0,1186; la prima porterebbe B a concentrazione negativa, quindi la radice accettabile è la seconda.
+**L'equazione.** $4{,}1 = (0{,}669+x)^2/[(0{,}831-x)(0{,}331-x)]$, che riordinata dà $3{,}10x^2 - 6{,}102x + 0{,}680 = 0$, le cui radici valgono 1,850 e 0,1186; la prima porterebbe B a concentrazione negativa, quindi la radice accettabile è la seconda.
 
 **Il risultato.** All'equilibrio: A a 0,712 molari, B a 0,212, C e D a 0,788.
 
-**I controlli.** Tutte le concentrazioni sono positive. Il quoziente ricalcolato dà $0{,}788^2/(0{,}712 \times 0{,}212) = 4{,}11$, cioè la costante entro l'arrotondamento. La concentrazione di A resta maggiore di quella iniziale di 0,331, come il principio richiede, e minore degli 0,831 aggiunti, perché una parte è stata consumata.
+**I controlli.** Tutte le concentrazioni sono positive. Il quoziente ricalcolato dà $0{,}788^2/(0{,}712 \times 0{,}212) = 4{,}11$, cioè la costante entro l'arrotondamento. La concentrazione di A resta maggiore di quella iniziale di 0,331, come il principio richiede, e minore degli 0,831 raggiunti con l'aggiunta, perché una parte è stata consumata.
 
 Il conto mostra l'entità che il principio tace. L'aggiunta di mezza mole al litro di A ha convertito 0,119 moli al litro in più, cioè il ventiquattro per cento dell'aggiunta.
 

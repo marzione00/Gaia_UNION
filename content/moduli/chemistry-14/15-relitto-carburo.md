@@ -7,7 +7,7 @@ livello: applica
 minuti: 40
 luogo: sito:relitto
 concetti: equazioni chimiche e bilanciamento; rapporti stechiometrici fra moli; calcoli fra masse; stechiometria con gas e soluzioni; resa teorica e resa percentuale
-fonti: Compressed Gas Association, CGA G-1, Acetylene, ed. 2009; Ullmann's Encyclopedia of Industrial Chemistry, voci «Calcium carbide» e «Acetylene», Wiley-VCH; National Fire Protection Association, NFPA 51A, Standard for Acetylene Charging Plants, ed. 2022; Libro della galassia, capitolo «Stechiometria e reagente limitante», sezione «Stechiometria con gas e soluzioni»
+fonti: Compressed Gas Association, CGA G-1, Acetylene, ed. 2009; Ullmann's Encyclopedia of Industrial Chemistry, voci «Calcium carbide» e «Acetylene», Wiley-VCH; National Fire Protection Association, NFPA 51A, Standard for Acetylene Charging Plants, ed. 2022; Libro della galassia, capitolo «Stechiometria e reagente limitante», sezione «Gas e soluzioni nei calcoli»
 c-vmol: 8.314*T/pPa*1000
 c-vac: 12.48*8.314*T/pPa*1000
 ---

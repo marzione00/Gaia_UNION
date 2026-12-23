@@ -14,7 +14,7 @@ c-tc: Tc
 
 La miniera di {{pianeta}} tratta il minerale in vasche di lisciviazione, dove una soluzione acida scioglie il metallo utile. Alla temperatura dell'ambiente la reazione richiederebbe mesi; le vasche sono quindi scaldate a quarantacinque gradi, e il riscaldamento è la prima voce di consumo della miniera.
 
-Da tre anni Olof Lindén propone un'alternativa: un catalizzatore che abbassa la barriera di quindici kilojoule per mole, provato in laboratorio e mai adottato. Zeynep Aydın e Bakary Traoré rifanno il confronto ogni anno, e Ingvild Rasch ci porta la classe per assistere.
+Da tre anni Olof Lindén propone un'alternativa: un catalizzatore che abbassa la barriera di quindici kilojoule per mole, provato in laboratorio. Zeynep Aydın e Bakary Traoré rifanno il confronto ogni anno, e Ingvild Rasch ci porta la classe per assistere.
 
 ## I dati del problema {#dati}
 
@@ -63,7 +63,7 @@ Infine il calore delle vasche serve ad altro: l'impianto recupera il calore resi
 
 ## La scelta mista {#mista}
 
-La riunione ha approvato, per il terzo anno, una soluzione intermedia: catalizzatore nelle prime due vasche, dove il minerale è fresco e lo zolfo meno abbondante, temperatura invariata nelle altre quattro. Il tempo di ciclo complessivo è sceso da trenta a ventidue ore, il consumo di catalizzatore è un sesto di quello della soluzione integrale, e lo scambiatore continua a lavorare.
+La riunione ha approvato, per il terzo anno, una soluzione intermedia: catalizzatore nelle prime due vasche, dove il minerale è fresco e lo zolfo meno abbondante, temperatura invariata nelle altre quattro. Il tempo di ciclo complessivo è sceso da trenta a ventidue ore, il consumo di catalizzatore è un terzo di quello della soluzione integrale, e lo scambiatore continua a lavorare.
 
 Bakary annota nel quaderno delle temperature il criterio che la riunione usa: un catalizzatore si valuta sul suo comportamento dopo un mese di esercizio, invece che sulla sua attività iniziale in laboratorio.
 

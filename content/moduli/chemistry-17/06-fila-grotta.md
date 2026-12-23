@@ -17,7 +17,7 @@ A un'ora di cammino dalle gallerie di {{colonia}} si apre una grotta con tre sal
 
 Gli studenti fanno la prova. Dalla prima sala alla seconda passano in gruppo, in pochi secondi; dalla seconda alla terza impiegano quasi dieci secondi a testa. Il tempo totale, per venti persone, è dominato dal cunicolo: duecento secondi, contro i quindici del primo tratto.
 
-Ne segue la regola che la classe riconosce dal capitolo sui meccanismi: in una sequenza di passaggi, il più lento detta il ritmo di tutta la catena. Allargare l'apertura fra la prima e la seconda sala non servirebbe a nulla, mentre allargare il cunicolo cambierebbe tutto.
+Ne segue la regola che la classe riconosce dal modulo sui meccanismi: in una sequenza di passaggi, il più lento detta il ritmo di tutta la catena. Allargare l'apertura fra la prima e la seconda sala non servirebbe a nulla, mentre allargare il cunicolo cambierebbe tutto.
 
 Rasmus aggiunge la conseguenza che interessa i chimici. Chi guarda soltanto l'ingresso e l'uscita della grotta misura una velocità che riguarda il cunicolo, e dalla misura ricava informazioni su quel tratto soltanto: è il motivo per cui la legge cinetica di una reazione complessiva racconta lo stadio determinante e tace sugli altri.
 
@@ -41,7 +41,7 @@ Per il primo ordine Rasmus ha portato un sacchetto con duecento dadi. La regola 
 
 Ogni lancio toglie circa un sesto dei dadi presenti, e il numero rimasto cala in modo esponenziale. Il numero di dadi tolti per lancio è proporzionale ai dadi presenti: è esattamente la definizione del primo ordine, con il lancio al posto del tempo.
 
-Gli studenti calcolano il tempo di dimezzamento in lanci: $0{,}693/\ln(6/5) \approx 3{,}8$ lanci. Dalla tabella, da 200 a 100 si arriva poco dopo il quarto lancio, e la coincidenza è buona.
+Gli studenti calcolano il tempo di dimezzamento in lanci: $0{,}693/\ln(6/5) \approx 3{,}8$ lanci. Dalla tabella, da 200 a 100 si arriva intorno al quarto lancio, e la coincidenza è buona.
 
 Il punto che Rasmus vuole far arrivare è un altro. Nessun dado sa quanti compagni abbia intorno, e nessuno ha una scadenza propria: ciascuno ha, a ogni lancio, la stessa probabilità di uscire. Da questa indipendenza nasce l'esponenziale, e da lì il decadimento radioattivo, la scomparsa di un farmaco dal sangue e la decomposizione del film della sonda.
 

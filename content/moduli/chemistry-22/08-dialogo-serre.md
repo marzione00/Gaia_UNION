@@ -103,7 +103,7 @@ fonti: J. B. Jones, Hydroponics: A Practical Guide for the Soilless Grower, 2ª 
 
 Il registro riporta l'esito. La morfolina arrivò con il carico successivo, dopo sette mesi, durante i quali le serre lavorarono con correzioni due volte al giorno e uno spurgo di trecento litri a settimana.
 
-Il tampone morfolinico è in uso da allora, a 0,020 molari, e il registro riporta una deriva di pH di tre centesimi al giorno, corretta settimanalmente. Lo spurgo è tornato a centocinquanta litri, e la conducibilità del circuito delle serre è scesa da 5 200 a 2 900 microsiemens per centimetro.
+Il tampone morfolinico è in uso da allora, a 0,020 molari, e il registro riporta una deriva di pH di tre decimi al giorno, corretta ogni mattina, così che il pH resta entro i due decimi di margine. Lo spurgo è tornato a centocinquanta litri, e la conducibilità del circuito delle serre è scesa da 5 200 a 2 900 microsiemens per centimetro.
 
 Amara annota in fondo alla pagina che i sette mesi di correzioni manuali sono costati più della morfolina, e che l'ordine avrebbe potuto essere fatto due anni prima, quando il problema del margine stretto era già noto.
 

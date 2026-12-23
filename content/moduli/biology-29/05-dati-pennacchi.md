@@ -18,7 +18,7 @@ La stazione sul crinale raccoglie le analisi delle acque e le tavole dei dati di
 | Anno | Quota | Risultato principale |
 |---|---|---|
 | 2005 | 173 chilometri | vapore e granelli, scoperta dei getti |
-| 2008 | 21 chilometri | granelli freschi, riesaminati nel 2025 |
+| 2008 | 25 chilometri | granelli freschi, riesaminati nel 2025 |
 | 2009 | vari | sali nei granelli dell'anello E |
 | 2015 | 49 chilometri | idrogeno, anidride carbonica, metano, ammoniaca |
 
@@ -97,7 +97,7 @@ Le tre righe mostrano di quanto il metodo indiretto perda in precisione, e il re
 
 Lo spettrometro di massa di Cassini misurava quante molecole di ciascuna specie entravano nella sua apertura durante il passaggio, e da quel conteggio si ricava la densità locale del gas lungo la traiettoria. La portata complessiva del pennacchio richiede un passaggio ulteriore, perché la sonda attraversava una sezione sottile di una struttura larga migliaia di chilometri. Si costruisce quindi un modello della forma del pennacchio, con i getti che partono dalle quattro fratture e si allargano secondo la distribuzione delle velocità delle molecole, si calcola quale densità quel modello preveda lungo la traiettoria effettiva e si aggiusta la portata totale finché la previsione riproduce la misura.
 
-Il risultato dipende dal modello quanto dalla misura. Una distribuzione di velocità più larga disperde il gas su un volume maggiore, quindi richiede una portata maggiore per produrre la stessa densità locale; una geometria dei getti più collimata richiede il contrario. I passaggi a quote diverse vincolano il modello, perché la densità decresce con la quota in un modo che dipende dalla distribuzione delle velocità, e i passaggi di Cassini vanno da ventuno a oltre cinquecento chilometri. La stima di circa duecento chilogrammi al secondo riassume quell'insieme di vincoli, con un'incertezza che gli autori valutano attorno a un fattore due.
+Il risultato dipende dal modello quanto dalla misura. Una distribuzione di velocità più larga disperde il gas su un volume maggiore, quindi richiede una portata maggiore per produrre la stessa densità locale; una geometria dei getti più collimata richiede il contrario. I passaggi a quote diverse vincolano il modello, perché la densità decresce con la quota in un modo che dipende dalla distribuzione delle velocità, e i passaggi di Cassini vanno da venticinque a oltre cinquecento chilometri. La stima di circa duecento chilogrammi al secondo riassume quell'insieme di vincoli, con un'incertezza che gli autori valutano attorno a un fattore due.
 
 Nelle sorgenti di {{colonia}} la stessa ricostruzione si può verificare, perché la portata si misura anche direttamente con un recipiente e un cronometro. Le squadre collocano un sensore di umidità su un braccio mobile sopra una bocca attiva, raccolgono il profilo di densità del vapore a diverse quote, applicano il modello di dispersione e confrontano il risultato con la portata misurata. Nelle undici prove della quarta stagione la ricostruzione ha dato valori compresi fra 0,7 e 1,6 volte la portata vera, con una mediana di 1,1: il modello tende a sovrastimare leggermente, e lo scarto conferma l'ordine di grandezza dell'incertezza attribuita alle stime su Encelado.
 
@@ -114,7 +114,7 @@ Un terzo gruppo di assenze riguarda la variabilità. Le tavole riportano composi
 ::: esercizio Il passaggio più basso [base]
 Quale passaggio raccolse i granelli più freschi, e perché contano?
 >>> soluzione
-Quello del 2008, a ventun chilometri di quota: i granelli erano stati espulsi pochi minuti prima, quindi la loro chimica organica non poteva essere stata prodotta dalla radiazione spaziale.
+Quello del 2008, a venticinque chilometri di quota: i granelli erano stati espulsi pochi minuti prima, quindi la loro chimica organica non poteva essere stata prodotta dalla radiazione spaziale.
 :::
 
 ::: esercizio L'intervallo del rapporto [medio]

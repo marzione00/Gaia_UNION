@@ -46,8 +46,8 @@ L'ultima riga è sei volte la prima, e questo rapporto spiega perché il program
 |---|---|---|---|
 | la copertura scura raddoppia | più 0,09 | più 0,0045 | meno 0,41 kelvin |
 | la copertura pallida raddoppia | più 0,10 | più 0,0310 | meno 2,83 |
-| tutte e tre raddoppiano | più 0,33 | più 0,0541 | meno 5,00 |
-| la copertura scompare | meno 0,33 | meno 0,0541 | più 4,73 |
+| tutte e tre raddoppiano | più 0,33 | più 0,0579 | meno 5,38 |
+| la copertura scompare | meno 0,33 | meno 0,0579 | più 5,05 |
 
 Le ultime due righe hanno valori diversi in modulo, perché la relazione fra albedo e temperatura non è lineare, e per variazioni di questa ampiezza il calcolo diretto sostituisce la derivata.
 
@@ -64,13 +64,13 @@ La terza riga supera la quarta di quasi cinque volte, e per questo il programma 
 
 | Contributo alla variazione osservata | Variazione di area | Contributo all'albedo |
 |---|---|---|
-| copertura scura | meno 0,04 | più 0,0020 |
-| copertura intermedia | meno 0,07 | più 0,0112 |
-| copertura pallida | meno 0,08 | più 0,0248 |
-| brina | più 0,02 | meno 0,0110 |
-| somma | non applicabile | più 0,0270 |
+| copertura scura | meno 0,04 | meno 0,0020 |
+| copertura intermedia | meno 0,07 | meno 0,0112 |
+| copertura pallida | meno 0,08 | meno 0,0248 |
+| brina | più 0,02 | più 0,0110 |
+| somma | non applicabile | meno 0,0270 |
 
-La terza riga fornisce da sola 0,0248, cioè più dell'intera variazione netta, perché l'aumento della brina nella stagione fredda agisce in verso opposto: la classificazione delle tonalità conta quindi più della misura dell'area totale.
+La terza riga fornisce da sola 0,0248, cioè quasi tutta la variazione netta, perché l'aumento della brina nella stagione fredda agisce in verso opposto: la classificazione delle tonalità conta quindi più della misura dell'area totale.
 
 ## I limiti della stima {#limiti}
 
@@ -146,7 +146,7 @@ L'area passa da 0,10 a 0,20, quindi $\Delta A=0{,}10\cdot0{,}31=0{,}0310$ e la d
 ::: esercizio Perché la derivata basta quasi sempre [avanzato]
 Perché la derivata dà risultati accettabili per le variazioni osservate e non per gli scenari estremi?
 >>> soluzione
-Perché la relazione fra albedo e temperatura di equilibrio è una radice quarta, quindi la derivata è una buona approssimazione solo finché la variazione di albedo resta piccola rispetto a $1-A$, che su {{pianeta}} vale 0,7191. Per la variazione stagionale di 0,0270 il rapporto vale il quattro per cento e la derivata sbaglia di tre centesimi di kelvin. Per lo scenario della scomparsa della copertura, con 0,0541, il rapporto vale il sette e mezzo per cento, la derivata darebbe 4,86 kelvin contro i 4,73 del calcolo diretto, e l'errore del tre per cento supera la precisione con cui il programma riporta le proprie stime.
+Perché la relazione fra albedo e temperatura di equilibrio è una radice quarta, quindi la derivata è una buona approssimazione solo finché la variazione di albedo resta piccola rispetto a $1-A$, che su {{pianeta}} vale 0,7191. Per la variazione stagionale di 0,0270 il rapporto vale il quattro per cento e la derivata sbaglia di tre centesimi di kelvin. Per lo scenario della scomparsa della copertura, con 0,0579, il rapporto vale l'otto per cento, la derivata darebbe 5,20 kelvin contro i 5,05 del calcolo diretto, e l'errore del tre per cento supera la precisione con cui il programma riporta le proprie stime.
 :::
 
 ## Fonti {#fonti}

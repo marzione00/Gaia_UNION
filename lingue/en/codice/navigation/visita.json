@@ -1,0 +1,23 @@
+{
+ "Studente": "Student",
+ "Docente": "Teacher",
+ "Curioso": "Curious",
+ "Apri un’unità": "Open a unit",
+ "In ARGOMENTI, o sulla MAPPA, scegli un’unità e premi «Apri l’unità». La missione ha sei tappe, da Scopri a Collega: lezione, laboratorio, verifica e diario. Il capitolo del libro ha un pulsante a parte.": "In TOPICS, or on the MAP, choose a unit and press “Open the unit”. The mission has six stages, from Discover to Connect: lesson, lab, quiz and journal. The chapter of the book has a button of its own.",
+ "Studia in ordine": "Study in order",
+ "PERCORSI mette in fila le unità di ogni disciplina. I pianeti di matematica e fisica, venticinque di chimica e trentacinque di biologia hanno moduli nei loro luoghi: li elenca la biblioteca dei MODULI, e in superficie li segnano colonne di luce dorata.": "PATHS puts the units of each discipline in a row. The planets of mathematics and physics, twenty-five of chemistry and thirty-five of biology have modules in their places: the library of the MODULES lists them, and on the surface columns of golden light mark them.",
+ "Cerca e riprendi": "Search and resume",
+ "CERCA trova unità, lezioni, capitoli, moduli, luoghi e specie. Dopo la prima visita compare RIPRENDI, che riapre l’ultima cosa studiata; LABORATORI e DIARIO sono nella barra in alto.": "SEARCH finds units, lessons, chapters, modules, places and species. After the first visit RESUME appears and reopens the last thing you studied; LABS and JOURNAL are in the top bar.",
+ "Il programma": "The syllabus",
+ "ARGOMENTI elenca le 125 unità per disciplina. Ogni unità rimanda al capitolo del libro o alle pagine della dispensa originale da cui nasce.": "TOPICS lists the 125 units by discipline. Each unit refers to the chapter of the book or to the pages of the original course book it comes from.",
+ "Materiali per la classe": "Materials for the class",
+ "La biblioteca dei moduli filtra per disciplina, livello, durata e tipo: capitoli di campo, esperimenti, letture di dati, dialoghi e banche di problemi con le soluzioni.": "The library of the modules filters by discipline, level, length and type: field chapters, experiments, data readings, dialogues and problem banks with solutions.",
+ "Itinerari e laboratori": "Itineraries and labs",
+ "PERCORSI propone itinerari di alcune ore nelle quattro discipline; LABORATORI raccoglie i modelli da esplorare con la classe cambiando i parametri.": "PATHS offers itineraries of a few hours in the four disciplines; LABS collects the models to explore with the class by changing the parameters.",
+ "La mappa": "The map",
+ "Ogni braccio della galassia è una disciplina e ogni esagono un’area. Scegline una, entra nel suo sistema e scendi verso un pianeta.": "Each arm of the galaxy is a discipline and each hexagon an area. Choose one, enter its system and go down to a planet.",
+ "Atterra ed esplora": "Land and explore",
+ "Su ogni pianeta puoi camminare, guidare un rover, accendere lo zaino a reazione e registrare nel diario le specie e i luoghi che incontri.": "On every planet you can walk, drive a rover, fire the jetpack and record in the journal the species and places you meet.",
+ "Cerca qualcosa di preciso": "Look for something precise",
+ "CERCA trova anche le specie e i luoghi dei pianeti: prova con «felce» o con «faro», e il risultato ti porta sul posto.": "SEARCH also finds the species and places of the planets: try “fern” or “lighthouse”, and the result takes you there."
+}

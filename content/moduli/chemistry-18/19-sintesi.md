@@ -39,7 +39,7 @@ Sei, nei moduli di {{pianeta}}. Usare i gradi Celsius nell'equazione. Confondere
 
 ## Collegamenti {#collegamenti}
 
-Il primo capitolo ha costruito la barriera e la frazione attiva, il secondo l'equazione e il suo grafico, il terzo i catalizzatori. L'esperimento delle serre e la relazione della miniera hanno misurato energie di attivazione; i dati della sonda hanno mostrato un grafico curvo e il suo significato; la stima dei camini ha applicato l'esponenziale alle ore di un giorno; il ponte dei fossili ha portato la stessa matematica alla conservazione degli alimenti, dei farmaci e dei resti antichi; il modulo sui limiti ha detto dove l'equazione si piega. I collegamenti con altre unità sono due: la velocità di reazione e gli ordini sono l'argomento del pianeta precedente, e l'equilibrio chimico, con la sua costante che è il rapporto fra due costanti cinetiche, quello del pianeta successivo.
+Il primo modulo ha costruito la barriera e la frazione attiva, il secondo l'equazione e il suo grafico, il terzo i catalizzatori. L'esperimento delle serre e la relazione della miniera hanno misurato energie di attivazione; i dati della sonda hanno mostrato un grafico curvo e il suo significato; la stima dei camini ha applicato l'esponenziale alle ore di un giorno; il ponte dei fossili ha portato la stessa matematica alla conservazione degli alimenti, dei farmaci e dei resti antichi; il modulo sui limiti ha detto dove l'equazione si piega. I collegamenti con altre unità sono due: la velocità di reazione e gli ordini sono l'argomento del pianeta precedente, e l'equilibrio chimico, con la sua costante che è il rapporto fra due costanti cinetiche, quello del pianeta successivo.
 
 ## Un esempio guidato {#esempio}
 
@@ -47,7 +47,7 @@ Una reazione ha $E_a = 72$ kilojoule per mole e a 300 kelvin un tempo di ciclo d
 
 ## I numeri da ricordare {#numeri}
 
-L'energia termica molare, 2,44 kilojoule per mole a venti gradi; il fattore due ogni dieci gradi per barriere di cinquanta kilojoule per mole; la sensibilità di circa l'otto per cento per grado con barriere di sessanta kilojoule per mole a trecento kelvin; il fattore trecento per un abbassamento di quindici kilojoule per mole a temperatura ambiente.
+L'energia termica molare, 2,44 kilojoule per mole a venti gradi; il fattore due ogni dieci gradi per barriere di cinquanta kilojoule per mole; la sensibilità di circa l'otto per cento per grado con barriere di sessanta kilojoule per mole a trecento kelvin; il fattore di quasi cinquecento per un abbassamento di quindici kilojoule per mole a temperatura ambiente.
 
 ## Come controllare un risultato {#controllo}
 

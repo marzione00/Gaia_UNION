@@ -78,7 +78,7 @@ La distinzione fra le righe è il contenuto didattico principale del capitolo, e
 | Questione | Dove viene ripresa |
 |---|---|
 | quali ipotesi sull'origine del codice valgano | ricerca in corso |
-| come la regolazione funzioni negli eucarioti | capitolo sullo sviluppo |
+| come la regolazione funzioni negli eucarioti | corsi universitari |
 | che cosa accada quando la precisione non basta | capitolo seguente |
 | se esista vita indipendente su questo pianeta | campagne future |
 
@@ -88,7 +88,7 @@ L'ultima riga dipende dalla copertura del campionamento, discussa nel modulo sui
 
 | Gruppo di moduli | Contributo |
 |---|---|
-| capitoli iniziali | struttura, lettura, codice |
+| moduli iniziali | struttura, lettura, codice |
 | esperimento e dati | il DNA in mano e la risposta di un gene |
 | analogie ed errori | che cosa il genoma dice e che cosa no |
 | dialogo e dimostrazione | l'origine del codice e il modello dell'espressione |

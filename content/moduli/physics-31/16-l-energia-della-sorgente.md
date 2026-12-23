@@ -19,7 +19,7 @@ La sorgente calda di Rinter sgorga fra terrazze di travertino bianco, a qualche 
 
 ## Il conto dell'energia {#conto}
 
-Amaranta parte dai numeri. Per spostare dalla notte alla sera centocinquanta chilowatt per tutta la durata della notte servono circa {{en|0}} chilowattora, cioè qualche miliardo di joule. Per il picco della gru, invece, serve poca energia, un centinaio di megajoule al massimo, ma con una potenza molto alta per pochi secondi. I due problemi sono diversi, e Amaranta propone di trattarli separatamente.
+Amaranta parte dai numeri. Per spostare dalla notte alla sera centocinquanta chilowatt per tutta la durata della notte servono circa {{en|0}} chilowattora, cioè qualche miliardo di joule. Per il picco della gru, invece, serve poca energia, qualche megajoule, ma con una potenza molto alta per pochi secondi. I due problemi sono diversi, e Amaranta propone di trattarli separatamente.
 
 ## La batteria {#batteria}
 

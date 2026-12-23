@@ -1,7 +1,7 @@
 ---
 id: m16
 titolo: Le parole della materia
-sottotitolo: Ventisei termini dell'unità, ciascuno con il suo uso nei moduli di {{pianeta}} e gli equivoci più frequenti
+sottotitolo: Ventisette termini dell'unità, ciascuno con il suo uso nei moduli di {{pianeta}} e gli equivoci più frequenti
 tipo: glossario
 livello: base
 minuti: 25

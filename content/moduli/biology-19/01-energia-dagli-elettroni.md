@@ -57,7 +57,7 @@ con $n$ numero di elettroni trasferiti e $F$ costante di Faraday, pari a 96 485 
 | idrogeno con solfato | 0,19 volt | 2 | −37 |
 | idrogeno con anidride carbonica | 0,17 volt | 2 | −33 |
 
-La prima riga rende sette volte più della terza a parità di donatore, e la differenza spiega perché gli organismi che dispongono di ossigeno prevalgano su quelli che devono accontentarsi del solfato.
+La prima riga rende sei volte più della terza a parità di donatore, e la differenza spiega perché gli organismi che dispongono di ossigeno prevalgano su quelli che devono accontentarsi del solfato.
 
 | Grandezza | Valore |
 |---|---|

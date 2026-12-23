@@ -10,6 +10,6 @@ c-fluxp: 100*flux
 
 La colonia {{colonia}} vive di microrganismi. I fotobioreattori producono ossigeno, proteine e lipidi, e la loro resa dipende da quanto in fretta le cellule scambiano sostanze con il liquido che le circonda. La domanda tecnica che il reparto di Teodora Marchetti si pone ogni settimana, cioè perché una coltura smetta di crescere quando le cellule diventano più grandi, è la stessa domanda che la biologia si pone sulla dimensione delle cellule.
 
-Il pianeta offre anche un giacimento di stromatoliti fossili, strutture stratificate costruite da tappeti microbici, che la prima missione ha trovato sul bordo di un bacino. Le lamine conservano impronte di cellule, e la loro misura ha aperto la discussione su quanto piccola possa essere una cellula.
+Il pianeta offre anche un giacimento di stromatoliti fossili, strutture stratificate costruite da tappeti microbici, che la prima missione ha trovato sul bordo di un bacino. Le lamine conservano cavità lette come impronte di cellule, e la loro misura ha aperto la discussione su quanto piccola possa essere una cellula.
 
 I moduli partono dalla teoria cellulare e dai componenti che ogni cellula possiede, passano alla distinzione fra procarioti ed eucarioti e alla scala delle grandezze, poi al rapporto fra superficie e volume e alla diffusione, che insieme spiegano il limite di dimensione. Seguono le eccezioni, cioè le cellule giganti, la questione della dimensione minima, gli strumenti con cui si guarda e i loro limiti. Quattordici problemi su tre livelli chiudono il percorso.

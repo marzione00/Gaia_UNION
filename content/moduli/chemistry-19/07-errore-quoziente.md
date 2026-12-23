@@ -36,7 +36,7 @@ L'errore ha una forma che si ripresenta, e il registro la enuncia così: calcola
 
 Si presenta ogni volta che un reattore non parte vuoto, cioè quasi sempre negli impianti in continuo o nei lotti consecutivi. La correzione è semplice da enunciare e facile da dimenticare: il quoziente si calcola sul contenuto complessivo del recipiente, comprese le quantità residue.
 
-Una seconda forma dello stesso errore riguarda i riciclo. Quando una corrente di prodotto viene rimandata all'ingresso per recuperare il reagente non convertito, il reattore riceve una miscela già ricca di prodotti, e il verso della reazione all'ingresso dipende dal quoziente di quella miscela.
+Una seconda forma dello stesso errore riguarda i ricicli. Quando una corrente di prodotto viene rimandata all'ingresso per recuperare il reagente non convertito, il reattore riceve una miscela già ricca di prodotti, e il verso della reazione all'ingresso dipende dal quoziente di quella miscela.
 
 ## Come il conto si fa bene {#bene}
 
@@ -54,7 +54,7 @@ Applicando i quattro passaggi al caso del registro: la tabella parte dalle conce
 
 ## Che cosa si fece dopo {#dopo}
 
-La soluzione adottata non fu svuotare il reattore. Núria calcolò che, aggiungendo alla carica un eccesso di alcol, il quoziente sarebbe sceso sotto la costante anche in presenza del fondo.
+La soluzione adottata evitò di svuotare il reattore. Núria calcolò che, aggiungendo alla carica un eccesso di alcol, il quoziente sarebbe sceso sotto la costante anche in presenza del fondo.
 
 Con 0,62 di estere, 0,48 di acqua, 0,18 di acido e 1,10 di alcol, il quoziente vale $0{,}62 \times 0{,}48/(0{,}18 \times 1{,}10) = 1{,}50$, abbondantemente sotto 4,1: il reattore lavora verso i prodotti, e il fondo del lotto precedente viene recuperato invece che idrolizzato.
 
@@ -68,7 +68,7 @@ La stazione produceva un sale per cristallizzazione, e il tecnico voleva aumenta
 
 L'effetto fu che il sale di partenza si sciolse male, perché la soluzione era già satura rispetto a uno dei suoi ioni, e il lotto restò per metà indisciolto sul fondo. La resa calò invece di crescere.
 
-La radice comune ai due episodi è la stessa: il quoziente di reazione dipende dal contenuto del recipiente nell'istante in cui si guarda, e un'aggiunta che è utile in un momento può essere dannosa in un altro. Il verso di una reazione non è una proprietà della reazione, è una proprietà della miscela.
+La radice comune ai due episodi è la stessa: il quoziente di reazione dipende dal contenuto del recipiente nell'istante in cui si guarda, e un'aggiunta che è utile in un momento può essere dannosa in un altro. Il verso di una reazione è una proprietà della miscela in quell'istante.
 
 Núria ne ricavò la regola che la stazione segue oggi: prima di ogni aggiunta si scrive il quoziente che si avrà dopo, e lo si confronta con la costante. Il conto costa un minuto e si fa con la calcolatrice del pannello.
 

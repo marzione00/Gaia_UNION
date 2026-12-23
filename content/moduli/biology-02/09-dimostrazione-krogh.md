@@ -7,7 +7,7 @@ livello: approfondisci
 minuti: 50
 luogo: raro:camini
 concetti: diffusione; legge di Fick; raggio critico di Krogh; limite di dimensione; rapporto fra superficie e volume
-fonti: A. Krogh, The Number and Distribution of Capillaries in Muscles, Journal of Physiology 52 (1919) 409-415; H. C. Berg, Random Walks in Biology, Princeton University Press, 1993, capitoli 1 e 2, capitolo 2; S. Vogel, Life in Moving Fluids, 2ª edizione, Princeton University Press, 1994, capitolo 5, capitolo 5; B. Alberts e altri, Molecular Biology of the Cell, 7ª edizione, Norton, 2022, capitoli 1 e 11, capitolo 11; Libro della galassia, capitolo «Cellule, scala e superficie», sezione «La dimensione massima di un organismo senza circolazione»
+fonti: A. Krogh, The Number and Distribution of Capillaries in Muscles, Journal of Physiology 52 (1919) 409-415; H. C. Berg, Random Walks in Biology, Princeton University Press, 1993, capitoli 1 e 2; S. Vogel, Life in Moving Fluids, 2ª edizione, Princeton University Press, 1994, capitolo 5; B. Alberts e altri, Molecular Biology of the Cell, 7ª edizione, Norton, 2022, capitoli 1 e 11; Libro della galassia, capitolo «Cellule, scala e superficie», sezione «Diffusione: perché le cellule sono piccole»
 ---
 
 ## Il problema {#problema}
@@ -74,15 +74,15 @@ L'ultima riga spiega una caratteristica dei sedimenti terrestri: l'ossigeno pene
 
 ## L'uso che ne fece Krogh {#krogh}
 
-August Krogh applicò il calcolo ai capillari del muscolo nel 1919, in un lavoro che gli valse il premio Nobel.
+August Krogh applicò il calcolo ai capillari del muscolo nel 1919, in un lavoro che precede di un anno il suo premio Nobel.
 
 La geometria del muscolo è cilindrica invece che sferica: ogni capillare rifornisce un cilindro di tessuto attorno a sé, e la domanda è quale raggio possa avere quel cilindro.
 
 Il conto analogo in coordinate cilindriche dà
 
-$$c(r) = c_0 - \frac{M}{4D}\left(R^2 - r^2\right) + \frac{M R^2}{2D}\ln\frac{r}{R} ,$$
+$$c(r) = c_0 + \frac{M}{4D}\left(r^2 - r_c^2\right) - \frac{M R^2}{2D}\ln\frac{r}{r_c} ,$$
 
-più complicato e con la stessa struttura.
+con $r_c$ il raggio del capillare e $R$ quello del cilindro di tessuto: più complicato e con la stessa struttura.
 
 Krogh ne ricavò la densità di capillari necessaria, e la confrontò con quella misurata in muscoli di animali diversi. L'accordo fu buono, e il risultato stabilì che la struttura del tessuto è determinata dal trasporto dell'ossigeno.
 
@@ -113,7 +113,7 @@ Le tre geometrie elementari danno formule simili con coefficienti diversi, e val
 | cilindro, raggio $R$ | $c_0 - MR^2/(4D)$ | $R_c = \sqrt{4Dc_0/M}$ |
 | sfera, raggio $R$ | $c_0 - MR^2/(6D)$ | $R_c = \sqrt{6Dc_0/M}$ |
 
-I coefficienti 2, 4 e 6 corrispondono al numero di direzioni da cui il rifornimento arriva, moltiplicato per due.
+I coefficienti 2, 4 e 6 sono il doppio del numero di dimensioni lungo le quali il rifornimento arriva.
 
 La conseguenza è che, a parità di consumo, una sfera può essere più grande di un cilindro, che a sua volta può essere più grande di una lastra: la sfera riceve da tutte le direzioni.
 

@@ -34,7 +34,7 @@ Le soluzioni adottano due o tre cifre significative, e i valori intermedi vanno 
 
 | Costante | Valore |
 |---|---|
-| dose annua in superficie dietro schermatura leggera | 0,67 gray all'anno |
+| dose annua in superficie dietro schermatura leggera | 0,17 gray all'anno |
 | dose annua a venti metri di profondità | 0,001 gray all'anno |
 | dose decimale di una spora resistente | 2 kilogray |
 | colonna d'aria locale | 129,3 chilogrammi per metro quadrato |
@@ -59,25 +59,25 @@ Il rapporto fra le energie specifiche vale 49,7 diviso 12,7, cioè 3,9 volte.
 ::: esercizio Tempo di una riduzione di dieci volte [base]
 Quanto tempo occorre perché la popolazione di spore in superficie scenda a un decimo?
 >>> soluzione
-Il tempo vale il rapporto fra dose decimale e dose annua: 2 000 diviso 0,67 dà circa 2 985 anni, cioè poco meno di tremila.
+Il tempo vale il rapporto fra dose decimale e dose annua: 2 000 diviso 0,17 dà circa 11 800 anni, cioè poco meno di dodicimila.
 :::
 
 ::: esercizio La stessa grandezza in profondità [base]
 Quanto vale lo stesso tempo a venti metri di profondità?
 >>> soluzione
-2 000 diviso 0,001 dà 2 milioni di anni, seicentosettanta volte più che in superficie.
+2 000 diviso 0,001 dà 2 milioni di anni, centosettanta volte più che in superficie.
 :::
 
 ::: esercizio Sopravvivenza di un volo [medio]
 Un volo verso i bacini dura quattro settimane dietro schermatura leggera. Quale frazione delle spore sopravvive?
 >>> soluzione
-La dose accumulata vale 0,67 moltiplicato per 4 diviso 52, cioè 0,0515 gray; il numero di riduzioni vale 0,0515 diviso 2 000, cioè 0,0000258; la sopravvivenza vale dieci elevato a meno quel numero, cioè il 99,994 per cento.
+La dose accumulata vale 0,17 moltiplicato per 4 diviso 52, cioè 0,0131 gray; il numero di riduzioni vale 0,0131 diviso 2 000, cioè 0,0000065; la sopravvivenza vale dieci elevato a meno quel numero, cioè il 99,998 per cento.
 :::
 
 ::: esercizio Un milione di anni in superficie [medio]
 Quale frazione di spore sopravvive a un milione di anni dietro schermatura leggera?
 >>> soluzione
-La dose vale 670 000 gray, cioè 335 riduzioni di dieci volte: la frazione è dieci elevato a meno 335, numero senza significato fisico. Nessuna spora sopravvive.
+La dose vale 170 000 gray, cioè 85 riduzioni di dieci volte: la frazione è dieci elevato a meno 85, numero senza significato fisico. Nessuna spora sopravvive.
 :::
 
 ::: esercizio Un milione di anni in profondità [medio]
@@ -95,7 +95,7 @@ La colonna vale la pressione divisa per la gravità: 1 130 pascal diviso {{g|3}}
 ::: esercizio Il rastrello e la legge [medio]
 Il rastrello esposto per tre anni accumula quale dose, e quale perdita prevede la legge?
 >>> soluzione
-La dose vale 0,67 per 3, cioè 2,01 gray; le riduzioni valgono 2,01 diviso 2 000, cioè 0,001; la sopravvivenza prevista vale il 99,8 per cento. La misura dà il dodici per cento, quindi altri meccanismi dominano.
+La dose vale 0,17 per 3, cioè 0,51 gray; le riduzioni valgono 0,51 diviso 2 000, cioè 0,00026; la sopravvivenza prevista vale il 99,9 per cento. La misura dà il dodici per cento, quindi altri meccanismi dominano.
 :::
 
 ::: esercizio Probabilità per volo [avanzato]

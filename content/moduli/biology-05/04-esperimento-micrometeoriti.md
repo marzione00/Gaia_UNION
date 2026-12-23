@@ -7,14 +7,14 @@ livello: base
 minuti: 45
 luogo: sito:serre
 concetti: micrometeoriti; classificazione dei meteoriti; contaminazione dei campioni; apporto di materia organica
-fonti: M. J. Genge e altri, The Classification of Micrometeorites, Meteoritics and Planetary Science 43 (2008) 497-515; J. Larsen, In Search of Stardust, Voyageur Press, 2017, capitoli 2 e 5, capitoli 2 e 5; S. G. Love, D. E. Brownlee, A Direct Measurement of the Terrestrial Mass Accretion Rate of Cosmic Dust, Science 262 (1993) 550-553; Libro della galassia, capitolo «Meteoriti, comete e campioni di asteroidi», sezione «Un'esperienza: cercare micrometeoriti in città»
+fonti: M. J. Genge e altri, The Classification of Micrometeorites, Meteoritics and Planetary Science 43 (2008) 497-515; J. Larsen, In Search of Stardust, Voyageur Press, 2017, capitoli 2 e 5; S. G. Love, D. E. Brownlee, A Direct Measurement of the Terrestrial Mass Accretion Rate of Cosmic Dust, Science 262 (1993) 550-553; Libro della galassia, capitolo «Meteoriti, comete e campioni di asteroidi», sezione «Un'esperienza: cercare micrometeoriti in città»
 ---
 
 ## Il principio {#principio}
 
 La polvere cosmica cade dappertutto, e su {{pianeta}} ne arrivano, secondo la stima del modulo dodici, 2 700 tonnellate all'anno.
 
-Distribuite sulla superficie danno 7,5 microgrammi per metro quadrato all'anno, cioè circa una particella di duecento micrometri.
+Distribuite sulla superficie danno 7,5 microgrammi per metro quadrato all'anno terrestre, cioè circa una particella di duecento micrometri.
 
 Il problema è trovarle in mezzo alla polvere locale, che è un milione di volte più abbondante.
 
@@ -70,23 +70,23 @@ Le particelle scartate erano, per la maggior parte, sferule di scoria prodotte d
 
 ## Il conto di verifica {#verifica}
 
-Le ventitré particelle confermate pesano complessivamente 0,8 milligrammi.
+Le ventitré particelle confermate pesano complessivamente 0,063 milligrammi.
 
 La superficie di raccolta vale 1 400 metri quadrati, e il tempo un anno locale, cioè {{year|0}} giorni terrestri.
 
 Il flusso misurato vale quindi
 
-$$\Phi = \frac{0{,}8\times10^{-3}}{1\,400} = 5{,}7\times10^{-7} \ \text{g/(m}^2 \cdot \text{anno locale)} ,$$
+$$\Phi = \frac{6{,}3\times10^{-5}}{1\,400} = 4{,}5\times10^{-8} \ \text{g/(m}^2 \cdot \text{anno locale)} ,$$
 
-cioè 0,57 microgrammi per metro quadrato all'anno locale.
+cioè 0,045 microgrammi per metro quadrato all'anno locale.
 
-La stima del modulo dodici prevede 7,5 microgrammi per metro quadrato all'anno, quindi il valore misurato è tredici volte minore.
+La stima del modulo dodici prevede 7,5 microgrammi per metro quadrato all'anno terrestre, cioè 0,59 per anno locale, quindi il valore misurato è tredici volte minore.
 
 ## Perché il conto non torna {#nontorna}
 
 La discrepanza ha tre cause, e Casimir le fa trovare alla classe.
 
-**La frazione di massa raccolta.** Il flusso è dominato dalle particelle attorno ai 200 micrometri, e la procedura seleziona la frazione magnetica, che è una minoranza.
+**La frazione di massa raccolta.** Il flusso è dominato dalle particelle attorno ai 200 micrometri, e la procedura seleziona soltanto quelle magnetiche e sferiche, che sono una minoranza.
 
 **L'efficienza di raccolta.** Il sedimento delle grondaie contiene una frazione ignota di quello che è caduto sul tetto, perché il vento ne asporta parte.
 
@@ -113,7 +113,7 @@ Che la selezione per aspetto è insufficiente, perché la maggior parte delle sf
 ::: esercizio Le tre cause [avanzato]
 Perché il flusso misurato è tredici volte minore della stima?
 >>> soluzione
-Perché la procedura seleziona la sola frazione magnetica, perché il sedimento delle grondaie raccoglie una parte ignota di quello che cade sul tetto, e perché un anno di esposizione altera le particelle facendo perdere magnetismo.
+Perché la procedura seleziona soltanto le particelle magnetiche e sferiche, perché il sedimento delle grondaie raccoglie una parte ignota di quello che cade sul tetto, e perché un anno di esposizione altera le particelle facendo perdere magnetismo.
 :::
 
 ::: esercizio Limite o misura [medio]

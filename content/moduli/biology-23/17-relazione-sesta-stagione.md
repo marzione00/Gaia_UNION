@@ -98,7 +98,7 @@ L'ultima riga descrive il metodo più promettente e il suo ostacolo, e Sparacino
 |---|---|
 | profili atmosferici lanciati | 12 |
 | profili validi | 11 |
-| letture radiometriche | 143 220 |
+| letture radiometriche | 282 800 |
 | campagne di campionamento | 2, al cratere e all'affioramento |
 | campioni analizzati | 48 |
 
@@ -129,7 +129,7 @@ Le sei righe mostrano un pianeta stabile entro le incertezze, e la relazione ann
 | Grandezza | Media delle sei stagioni | Dispersione |
 |---|---|---|
 | albedo | 0,5575 | 0,0023 |
-| profondità ottica, dalla seconda | 0,2042 | 0,0073 |
+| profondità ottica, dalla seconda | 0,2034 | 0,0073 |
 | temperatura superficiale | 225,28 kelvin | 0,15 |
 
 L'ultima riga mostra una dispersione inferiore all'incertezza della singola misura, e la relazione la riporta come prova che il clima locale non mostra tendenze misurabili nel periodo osservato.

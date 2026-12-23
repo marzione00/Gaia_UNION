@@ -15,7 +15,7 @@ Le terrazze di Migi sono una scala di vasche bianche di travertino alle spalle d
 
 ## Che cosa si misura {#misure}
 
-Thandiwe porta un misuratore di campo magnetico e comincia con i numeri. Il campo magnetico del pianeta, costante, vale circa 40 µT: lo sentono le bussole, ed è sempre stato lì. I cavi e i trasformatori producono invece un campo che cambia verso cinquanta volte al secondo, con la frequenza della corrente alternata, e che dentro il corpo induce, per la legge di Faraday, deboli correnti. È quel campo alternato che le norme regolano.
+Thandiwe porta un misuratore di campo magnetico e comincia con i numeri. Il campo magnetico del pianeta, costante, vale circa 40 µT: lo sentono le bussole, ed è sempre stato lì. I cavi e i trasformatori producono invece un campo che oscilla cinquanta volte al secondo, con la frequenza della corrente alternata, e che dentro il corpo induce, per la legge di Faraday, deboli correnti. È quel campo alternato che le norme regolano.
 
 Vicino a una cabina simile, già in funzione in un altro quartiere della colonia, il misuratore segna circa 5 µT a un metro dalla parete, meno di 0,3 µT a cinque metri, e un valore indistinguibile dal fondo, meno di un decimo di microtesla, a dieci metri. Dentro un baccello abitativo, con gli apparecchi accesi, si leggono qualche decimo di microtesla vicino al frigorifero e alla piastra a induzione, e quasi nulla al centro delle stanze.
 

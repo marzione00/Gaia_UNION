@@ -7,7 +7,7 @@ livello: applica
 minuti: 35
 luogo: sito:serre
 concetti: strati antiriflesso e specchi dielettrici; interferenza nei film sottili; differenza di cammino; colori strutturali
-fonti: Libro della galassia, capitolo «Interferenza e interferometri», paragrafi «Film sottili e colori» e «Strati antiriflesso e specchi a strati»; le serre, i nomi e le misure del caso sono di fantasia
+fonti: Libro della galassia, capitolo «Interferenza e interferometri», paragrafo «Film sottili»; le serre, i nomi e le misure del caso sono di fantasia
 c-wq: flux*1361*0.05*cos(75*pi/180)
 c-wn: flux*1361*0.05
 ---

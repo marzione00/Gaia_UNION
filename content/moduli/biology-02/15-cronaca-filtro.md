@@ -7,7 +7,7 @@ livello: applica
 minuti: 40
 luogo: sito:abbandonato
 concetti: ordini di grandezza; procarioti; dimensione minima di una cellula; teoria cellulare; microscopia ottica
-fonti: R. Milo, R. Phillips, Cell Biology by the Numbers, Garland Science, 2015, capitoli 1 e 2, capitolo 1; National Research Council, Size Limits of Very Small Microorganisms, National Academies Press, 1999; N. A. Campbell, J. B. Reece, Biology, 12ª edizione, Pearson, 2021, capitoli 6, 7 e 40, capitolo 27; Libro della galassia, capitolo «Cellule, scala e superficie», sezione «Quanto può essere piccola una cellula»
+fonti: R. Milo, R. Phillips, Cell Biology by the Numbers, Garland Science, 2015, capitoli 1 e 2; National Research Council, Size Limits of Very Small Microorganisms, National Academies Press, 1999; N. A. Campbell, J. B. Reece, Biology, 12ª edizione, Pearson, 2021, capitoli 6, 7, 27 e 40; Libro della galassia, capitolo «Cellule, scala e superficie», sezione «Quanto può essere piccola una cellula»
 ---
 
 ## Il problema {#problema}
@@ -52,7 +52,7 @@ Il laboratorio della colonia aveva usato filtri da 0,45 per sei anni, e i regist
 
 La soluzione fu immediata e il suo costo notevole.
 
-I filtri da 0,45 micrometri furono sostituiti con filtri da 0,10, che trattengono qualunque cellula nota. Il filtro più fine ha una resistenza al flusso quattro volte maggiore, quindi richiede pompe più potenti e si intasa prima.
+I filtri da 0,45 micrometri furono sostituiti con filtri da 0,10, che trattengono praticamente qualunque cellula nota. Il filtro più fine ha una resistenza al flusso quattro volte maggiore, quindi richiede pompe più potenti e si intasa prima.
 
 Il consumo di filtri salì da ottanta a trecentoventi unità all'anno, e poiché i filtri si producono in colonia, il reparto dovette raddoppiare la linea di produzione.
 
@@ -64,7 +64,7 @@ Il registro delle scale ricava tre osservazioni.
 
 **La prima riguarda i presupposti incorporati negli strumenti.** Un filtro da 0,45 micrometri incorpora una stima della dimensione minima dei batteri, fatta negli anni quaranta. Chi lo usa adotta quella stima senza saperlo.
 
-**La seconda riguarda l'invisibilità.** La torbidità era visibile a occhio nudo nella coltura e invisibile al microscopio ottico, perché le singole cellule stavano sotto il limite di risoluzione. Un oggetto può essere troppo piccolo per essere visto e abbastanza abbondante per cambiare l'aspetto di un liquido.
+**La seconda riguarda l'invisibilità.** La torbidità era visibile a occhio nudo nella coltura e invisibile al microscopio ottico, perché le singole cellule stavano sotto la risoluzione dell'obiettivo usato per il controllo. Un oggetto può essere troppo piccolo per essere visto e abbastanza abbondante per cambiare l'aspetto di un liquido.
 
 **La terza riguarda la dimensione minima.** Gli organismi trovati, a 0,3 micrometri, stanno vicino al limite teorico calcolato nel modulo sulla relazione. Il fatto che esistano mostra che il limite è reale e che la vita ci si avvicina.
 
@@ -123,7 +123,7 @@ Che i batteri siano più grandi di 0,45 micrometri, stima fatta sui batteri comu
 ::: esercizio Visibile e invisibile [medio]
 Perché la torbidità si vedeva a occhio nudo e le cellule no al microscopio?
 >>> soluzione
-Perché la torbidità è un effetto collettivo di diffusione della luce da parte di molte particelle, mentre vedere una singola cellula richiede di risolverla, e 0,3 micrometri sta sotto il limite di 0,2 del microscopio ottico in condizioni reali.
+Perché la torbidità è un effetto collettivo di diffusione della luce da parte di molte particelle, mentre vedere una singola cellula richiede di risolverla, e 0,3 micrometri sta sotto gli 0,42 dell'obiettivo 40× usato per i controlli di routine.
 :::
 
 ::: esercizio Il costo del filtro fine [medio]

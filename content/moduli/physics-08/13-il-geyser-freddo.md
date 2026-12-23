@@ -48,7 +48,7 @@ Quest'ultima energia si stima facilmente. La luce della stella, sopra l'atmosfer
 
 ## Le incertezze del bilancio {#incertezze}
 
-Ogni numero del bilancio porta con sé un'incertezza grande, e Oksana insiste perché la scuola lo dichiari. La massa della polvere, stimata dallo spessore del deposito in pochi punti, può sbagliare di un fattore due; la quota media della polvere nella colonna, di un altro fattore due; la velocità del gas, che nessuno ha misurato direttamente, di un fattore uno e mezzo, che diventa più di due sull'energia cinetica, proporzionale al suo quadrato. Il bilancio, quindi, dice con sicurezza soltanto gli ordini di grandezza: l'energia della polvere e quella del gas sono di qualche milione di joule, la potenza del getto di qualche kilowatt, il rendimento della conversione dalla luce dell'ordine di un centomillesimo. Per un fenomeno naturale osservato da lontano, è già un risultato prezioso.
+Ogni numero del bilancio porta con sé un'incertezza grande, e Oksana insiste perché la scuola lo dichiari. La massa della polvere, stimata dallo spessore del deposito in pochi punti, può sbagliare di un fattore due; la quota media della polvere nella colonna, di un altro fattore due; la velocità del gas, che nessuno ha misurato direttamente, di un fattore uno e mezzo, che diventa più di due sull'energia cinetica, proporzionale al suo quadrato. Il bilancio, quindi, dice con sicurezza soltanto gli ordini di grandezza: l'energia della polvere e quella del gas sono dell'ordine del milione di joule, la potenza del getto di qualche kilowatt, il rendimento della conversione dalla luce dell'ordine di un centomillesimo. Per un fenomeno naturale osservato da lontano, è già un risultato prezioso.
 
 ## Che cosa ha imparato la colonia {#lezione}
 

@@ -44,7 +44,7 @@ Guardando in alto, la stella di {{pianeta}} è un oggetto di massa simile a quel
 
 ## Il filo comune {#filo}
 
-In tutti questi esempi la mole svolge la stessa funzione: collega una quantità misurabile, come un'energia luminosa, una massa, una carica o la massa di una stella, al numero di entità che partecipano a un processo. Le entità cambiano, fotoni, molecole, elettroni, atomi, e con esse i prefissi, dalle picomoli delle cellule alle centinaia di miliardi di miliardi di miliardi di moli della stella. Elio chiude la lezione con un esercizio di prospettiva: la stessa costante di Avogadro che serve ad Amara per contare l'ossigeno delle celle serve al botanico per contare la luce, al medico per contare le molecole nel sangue e all'astronomo per contare gli atomi della stella.
+In tutti questi esempi la mole svolge la stessa funzione: collega una quantità misurabile, come un'energia luminosa, una massa, una carica o la massa di una stella, al numero di entità che partecipano a un processo. Le entità cambiano, fotoni, molecole, elettroni, atomi, e con esse i prefissi, dalle picomoli delle cellule al milione e mezzo di miliardi di miliardi di miliardi di moli della stella. Elio chiude la lezione con un esercizio di prospettiva: la stessa costante di Avogadro che serve ad Amara per contare l'ossigeno delle celle serve al botanico per contare la luce, al medico per contare le molecole nel sangue e all'astronomo per contare gli atomi della stella.
 
 ## Domande di controllo {#controllo}
 

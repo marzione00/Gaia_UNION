@@ -7,7 +7,7 @@ livello: applica
 minuti: 45
 luogo: sito:avamposto
 concetti: evoluzione in provetta; aptamero; ligasi di classe I; precisione di copiatura
-fonti: C. Tuerk, L. Gold, Science 249, 505 (1990); A. D. Ellington, J. W. Szostak, Nature 346, 818 (1990); D. C. Harris, Quantitative Chemical Analysis, 10ª ed., cap. 24
+fonti: C. Tuerk, L. Gold, Science 249, 505 (1990); A. D. Ellington, J. W. Szostak, Nature 346, 818 (1990); D. C. Harris, Quantitative Chemical Analysis, 10ª ed., cap. 26
 c-gr: g/9.81
 ---
 
@@ -55,7 +55,7 @@ La spiegazione, sviluppata nel modulo sulla stima, è che le molecole con una da
 | trascrizione inversa | 60 min | l'RNA viene convertito in DNA |
 | amplificazione | 90 min | il DNA viene moltiplicato con qualche errore |
 | trascrizione | 120 min | il DNA torna RNA per il ciclo successivo |
-| controlli e purificazione | 180 min | gel ed eventuale correzione |
+| controlli e purificazione | 330 min | gel ed eventuale correzione |
 
 La somma vale circa dodici ore, e un esperimento di venti cicli richiede quindi dieci giorni di lavoro continuo.
 

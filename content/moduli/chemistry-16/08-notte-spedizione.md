@@ -38,7 +38,7 @@ Il campo è una tenda rigida ancorata alla roccia, a due giorni di rover da {{co
 
 **Borna.** Novantacinque megajoule sono 26 kilowattora. Le nostre batterie pesano circa cinque chilogrammi per kilowattora, quindi centotrenta chilogrammi per una notte sola. Impossibile.
 
-**Eleni.** Ecco perché si porta un combustibile. Un chilogrammo di metano vale, come energia termica, dieci chilogrammi di batteria. La corrente si porta dietro per i motori e gli strumenti, dove serve davvero.
+**Eleni.** Ecco perché si porta un combustibile. Un chilogrammo di metano vale, come energia termica, una settantina di chilogrammi di batteria. La corrente si porta dietro per i motori e gli strumenti, dove serve davvero.
 
 ## Le pietre {#pietre}
 
@@ -87,7 +87,7 @@ Borna annota nel quaderno la frase che Eleni gli ripete a ogni spedizione: la pr
 
 **Borna.** Il salto diventa cinquantatré kelvin invece di quaranta: la potenza sale a 1590 watt e la notte costa 126 megajoule, cioè 2,5 chilogrammi di metano invece di 1,9. Il trenta per cento in più.
 
-**Eleni.** Ed è il motivo del margine del venti per cento, che su cinque notti copre una notte eccezionale e non due. Se le previsioni danno un'ondata di freddo, il margine si porta al quaranta.
+**Eleni.** Ed è il motivo del margine del venti per cento, che copre quasi tre notti eccezionali su cinque. Se le previsioni danno un'ondata di freddo, il margine si porta al quaranta.
 
 **Borna.** Posso anche abbassare la temperatura interna.
 

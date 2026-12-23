@@ -49,7 +49,7 @@ Le voci seguono il percorso del capitolo, dal conteggio alla lettura dei dati. I
 
 **Indipendenza.** Due eventi sono indipendenti se $P(A\cap B)=P(A)\,P(B)$, cioè se sapere che uno si è verificato lascia invariata la probabilità dell'altro. Due stazioni d'allarme indipendenti, con probabilità 0,9 e 0,8 di segnalare una tempesta, la mancano entrambe con probabilità $0{,}1\cdot0{,}2=0{,}02$. L'indipendenza è un'ipotesi da giustificare, e cade quando i guasti hanno una causa comune.
 
-**Probabilità totale.** La probabilità di un evento ottenuta sommando i contributi di casi incompatibili che coprono tutte le possibilità, $P(A)=\sum_iP(A\mid B_i)P(B_i)$. Nella miniera la probabilità che un filtro sia difettoso combina le due linee di produzione con le loro quote.
+**Probabilità totale.** La probabilità di un evento ottenuta sommando i contributi di casi incompatibili che coprono tutte le possibilità, $P(A)=\sum_iP(A\mid B_i)P(B_i)$. Nella miniera la probabilità che un filtro sia difettoso combina i due fornitori con le loro quote.
 
 **Formula di Bayes.** La regola che inverte il condizionamento, $P(B\mid A)=P(A\mid B)P(B)/P(A)$. Aggiorna una probabilità iniziale alla luce di un'osservazione: nella laguna, ogni giorno di sonar senza esito abbassa la probabilità del settore esplorato e alza quella degli altri.
 

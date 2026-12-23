@@ -95,7 +95,7 @@ Nella fotosintesi, $6\,\mathrm{CO_2} + 6\,\mathrm{H_2O} \rightarrow \mathrm{C_6H
 ::: esercizio La resa faradica [avanzato]
 In una giornata una cella è attraversata da $5{,}00\cdot10^{7}$ coulomb e produce 3,98 chilogrammi di ossigeno. Calcola il rendimento faradico.
 >>> soluzione
-Ossigeno atteso: $5{,}00\cdot10^{7}/(4 \times 96\,485) \approx 129{,}6$ moli, cioè 4,146 chilogrammi. Rendimento: $3{,}98/4{,}146 \approx 0{,}960$, il 96,0%.
+Ossigeno atteso: $5{,}00\cdot10^{7}/(4 \times 96\,485) \approx 129{,}6$ moli, cioè 4,145 chilogrammi. Rendimento: $3{,}98/4{,}145 \approx 0{,}960$, il 96,0%.
 :::
 
 ::: esercizio Il magnesio della ricetta [avanzato]

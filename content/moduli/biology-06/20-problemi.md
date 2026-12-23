@@ -31,11 +31,11 @@ I dati del pianeta usati nei problemi sono la gravità, {{g|2}} metri al secondo
 | Grandezza | Valore |
 |---|---|
 | rotazione specifica del saccarosio | +66,5° |
-| rotazione specifica della L-alanina | −14,5° |
+| rotazione specifica della L-alanina, in acido | +14,5° |
 | ee isovalina in Murchison | 18,5 % |
 | ee isovalina nei ghiacci in ombra | 0,42 % |
 | ee isovalina nelle superfici esposte | 2,64 % |
-| polarizzazione circolare media del cielo | +0,6 % |
+| polarizzazione circolare media del cielo ultravioletto | +0,6 % |
 | anisotropia di dissociazione tipica | 5×10⁻³ |
 | costante dei gas | 8,314 J/(mol·K) |
 
@@ -72,9 +72,9 @@ $1/\sqrt{2{,}5\times10^{5}} = 2{,}0\times10^{-3}$, cioè lo 0,20 per cento.
 :::
 
 ::: esercizio Concentrazione dalla rotazione [medio]
-Una soluzione di L-alanina in un tubo da 1 dm dà −0,58 gradi. Quale concentrazione ha?
+Una soluzione di L-alanina in acido, in un tubo da 1 dm, dà +0,58 gradi. Quale concentrazione ha?
 >>> soluzione
-$c = \alpha/([\alpha] \, l) = -0{,}58/(-14{,}5 \times 1{,}00) = 0{,}040$ grammi per millilitro.
+$c = \alpha/([\alpha] \, l) = 0{,}58/(14{,}5 \times 1{,}00) = 0{,}040$ grammi per millilitro.
 :::
 
 ::: esercizio Purezza ottica [medio]

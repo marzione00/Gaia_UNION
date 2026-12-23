@@ -7,7 +7,7 @@ livello: base
 minuti: 50
 luogo: colonia
 concetti: molecola anfifilica; testa idrofilica; coda idrofobica; effetto idrofobico; doppio strato; micella; vescicola
-fonti: J. N. Israelachvili, Intermolecular and Surface Forces, 3ª edizione, Academic Press, 2011, capitoli 19 e 20, capitoli 19 e 20; N. A. Campbell, J. B. Reece, Biology, 12ª edizione, Pearson, 2021, capitoli 5 e 7, capitolo 5; B. Alberts e altri, Molecular Biology of the Cell, 7ª edizione, Norton, 2022, capitoli 10 e 11, capitolo 10; Libro della galassia, capitolo «Membrane e protocellule», sezioni «Il confine» e «Molecole anfifiliche»
+fonti: J. N. Israelachvili, Intermolecular and Surface Forces, 3ª edizione, Academic Press, 2011, capitoli 19 e 20; N. A. Campbell, J. B. Reece, Biology, 12ª edizione, Pearson, 2021, capitoli 5 e 7; B. Alberts e altri, Molecular Biology of the Cell, 7ª edizione, Norton, 2022, capitoli 10 e 11; Libro della galassia, capitolo «Membrane e protocellule», sezioni «Perché la vita ha bisogno di un confine» e «Molecole con due anime: gli anfifili»
 c-fluxp: 100*flux
 ---
 
@@ -77,7 +77,7 @@ con $v$ il volume della coda, $a_0$ l'area della testa e $\ell$ la lunghezza del
 | fra 1/2 e 1 | cilindro | doppio strato, vescicole |
 | sopra 1 | cono rovesciato | fasi inverse |
 
-I fosfolipidi delle membrane hanno $P$ vicino a 1, quindi formano doppi strati; gli acidi grassi a una coda hanno $P$ minore e formano micelle, salvo in condizioni particolari che il modulo sulla dimostrazione esamina.
+I fosfolipidi delle membrane hanno $P$ vicino a 1, quindi formano doppi strati; gli acidi grassi a una coda hanno $P$ minore e formano micelle, salvo in condizioni particolari che il modulo sulla concentrazione critica esamina.
 
 ::: figura libro-anfifili
 {"w":620,"h":245,"items":[{"t":"line","p":[110.0,72.0,110.0,134.0],"c":"force3","w":2},{"t":"circle","p":[110,60,12],"c":"force2"},{"t":"text","p":[150,64],"s":"testa idrofila","c":"force2","size":11,"a":"start"},{"t":"text","p":[150,120],"s":"coda idrofoba","c":"force3","size":11,"a":"start"},{"t":"text","p":[110,190],"s":"acido grasso","c":"ax","size":13},{"t":"text","p":[110,208],"s":"una catena, testa piccola","c":"muted","size":11},{"t":"poly","pts":[[92,44],[128,44],[116,140],[104,140]],"c":"muted","w":1.2,"close":true,"dash":true},{"t":"line","p":[424.0,72.0,424.0,134.0],"c":"force3","w":2},{"t":"line","p":[416.0,72.0,416.0,134.0],"c":"force3","w":2},{"t":"circle","p":[420,60,12],"c":"force2"},{"t":"text","p":[460,64],"s":"testa idrofila","c":"force2","size":11,"a":"start"},{"t":"text","p":[460,120],"s":"coda idrofoba","c":"force3","size":11,"a":"start"},{"t":"text","p":[420,190],"s":"fosfolipide","c":"ax","size":13},{"t":"text","p":[420,208],"s":"due catene, testa grande","c":"muted","size":11},{"t":"poly","pts":[[398,44],[442,44],[442,140],[398,140]],"c":"muted","w":1.2,"close":true,"dash":true},{"t":"text","p":[110,232],"s":"forma a cono: micelle","c":"muted","size":11},{"t":"text","p":[420,232],"s":"forma a cilindro: doppi strati","c":"muted","size":11}]}
@@ -119,7 +119,7 @@ Anselm Weiss campiona le pozze del campo termale da nove anni, e la tabella ripo
 
 La concentrazione cresce allontanandosi dalla sorgente, perché l'acqua evapora e le molecole si concentrano, e le vescicole compaiono quando la concentrazione supera una soglia.
 
-La soglia si chiama concentrazione micellare critica, e il modulo sui dati la misura.
+La soglia si chiama concentrazione micellare critica, e il modulo sull'esperimento la misura.
 
 ## Come si misura l'effetto idrofobico {#misura}
 
@@ -133,13 +133,13 @@ Il trasferimento di un idrocarburo dall'acqua a una fase di idrocarburo puro ha 
 | etano | −16,3 | +2,2 | −18,5 |
 | propano | −20,4 | +2,0 | −22,4 |
 | butano | −24,6 | +1,5 | −26,1 |
-| benzene | −19,2 | +2,1 | −21,3 |
+| benzene | −19,4 | −2,1 | −17,3 |
 
-La colonna dell'entalpia è positiva o quasi nulla, quindi il trasferimento assorbe calore invece di liberarlo.
+L'entalpia è piccola, e per quattro composti su cinque è positiva, quindi il trasferimento libera poco calore o addirittura ne assorbe.
 
-L'intero guadagno viene dal termine entropico, che è negativo e grande.
+Quasi tutto il guadagno viene dal termine entropico, che è negativo e grande.
 
-Il risultato dimostra che l'aggregazione delle code non è dovuta a un'attrazione fra esse, perché un'attrazione libererebbe calore e darebbe entalpia negativa.
+Il risultato dimostra che l'aggregazione delle code non è dovuta a un'attrazione fra esse, perché un'attrazione libererebbe molto calore e darebbe un'entalpia fortemente negativa.
 
 La colonna delle differenze fra righe successive dà un altro numero utile: aggiungendo un gruppo metilenico, l'energia libera cala di circa 4 chilojoule per mole in questo esperimento, che diventano 3,1 nelle condizioni degli aggregati, dove la coda resta parzialmente esposta.
 
@@ -149,9 +149,9 @@ La dipendenza dalla temperatura è il secondo argomento a favore dell'origine en
 
 Un'attrazione fra molecole si indebolisce scaldando, perché l'agitazione termica la vince.
 
-L'effetto idrofobico, invece, si rafforza fra zero e settanta gradi circa, perché il termine $-T\Delta S$ cresce in valore assoluto con la temperatura.
+L'effetto idrofobico, invece, si rafforza fra zero e settanta gradi circa, perché il termine entropico continua a pagare mentre l'entalpia, quasi nulla a temperatura ambiente, diventa a sua volta favorevole.
 
-Oltre i settanta gradi l'effetto comincia a indebolirsi, perché la struttura dell'acqua è ormai disordinata e la gabbia attorno alla coda costa meno entropia.
+Oltre i settanta gradi il guadagno si riduce, perché la struttura dell'acqua è ormai disordinata, la gabbia attorno alla coda costa meno entropia e l'agitazione termica favorisce le molecole libere.
 
 La conseguenza su {{pianeta}}, dove la temperatura media vale {{Tc|1}} gradi e le sorgenti escono a novanta, è che le pozze attraversano il massimo dell'effetto nel loro raffreddamento.
 
@@ -174,9 +174,9 @@ $$N = \frac{\frac{4}{3}\pi (1{,}42)^3}{0{,}27} = \frac{12{,}0}{0{,}27} = 44 \ \t
 | Aggregato | Dimensione tipica | Molecole |
 |---|---|---|
 | micella di acido decanoico | raggio 1,4 nm | 44 |
-| micella di acido oleico | raggio 2,2 nm | 170 |
-| vescicola piccola | raggio 15-25 nm | 2×10³ - 6×10³ |
-| vescicola media | raggio 50-100 nm | 7×10⁴ - 3×10⁵ |
+| micella di acido oleico | raggio 2,2 nm | 92 |
+| vescicola piccola | raggio 15-25 nm | 7×10³ - 2×10⁴ |
+| vescicola media | raggio 50-100 nm | 10⁵ - 4×10⁵ |
 | vescicola grande | raggio 1-10 μm | 10⁷ - 10⁹ |
 
 L'ultima riga spiega perché le vescicole grandi si vedano al microscopio ottico e quelle piccole no, e perché il modulo sullo strumento sia necessario.

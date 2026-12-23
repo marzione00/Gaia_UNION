@@ -47,7 +47,7 @@ Il nucleo ha un raggio di pochi femtometri, cioè milionesimi di miliardesimo di
 
 $$r \approx 1{,}2\un{fm}\cdot A^{1/3} .$$
 
-Per un nucleo di silicio 28, uno dei più comuni nelle rocce di {{pianeta}}, il raggio è di circa {{rn|2}} femtometri. L'atomo di silicio, con i suoi elettroni, ha invece un raggio di circa {{ra|0}} picometri: circa {{rat|0}} volte quello del nucleo. Se il nucleo fosse una biglia di un centimetro, l'atomo sarebbe una sfera di circa {{sc|0}} metri di raggio, e quasi tutto il suo volume sarebbe occupato soltanto dagli elettroni in movimento. Il rapporto fra i volumi supera {{vrat}}.
+Per un nucleo di silicio 28, uno dei più comuni nelle rocce di {{pianeta}}, il raggio è di circa {{rn|2}} femtometri. L'atomo di silicio, con i suoi elettroni, ha invece un raggio di circa {{ra|0}} picometri: circa {{rat|0}} volte quello del nucleo. Se il nucleo fosse una biglia di un centimetro di raggio, l'atomo sarebbe una sfera di circa {{sc|0}} metri di raggio, e quasi tutto il suo volume sarebbe occupato soltanto dagli elettroni in movimento. Il rapporto fra i volumi supera {{vrat}}.
 
 La conseguenza è che la materia del nucleo ha una densità enorme. La massa di un nucleo di silicio 28, circa $4{,}65\cdot10^{-26}$ chilogrammi, divisa per il suo volume dà circa {{rho}} chilogrammi per metro cubo, centinaia di migliaia di miliardi di volte la densità dell'acqua. Le rocce hanno densità di qualche migliaio di chilogrammi per metro cubo perché la loro massa è concentrata in nuclei separati da spazi immensi, rispetto alla loro grandezza, riempiti dagli elettroni.
 
@@ -61,7 +61,7 @@ Un tipo di nucleo, definito da $Z$ e da $A$, si chiama nuclide e si indica con i
 
 $$^{A}_{Z}\mathrm{X}, \qquad \text{per esempio} \quad ^{20}_{10}\mathrm{Ne}, \quad ^{22}_{10}\mathrm{Ne}, \quad ^{40}_{18}\mathrm{Ar}, \quad ^{40}_{19}\mathrm{K} .$$
 
-Poiché il simbolo dell'elemento determina già $Z$, il numero in basso si omette spesso, e si scrive neon 20 o $^{20}\mathrm{Ne}$. Il paragrafo [Notazione](unit:chemistry-02#notazione) del libro riporta altri esempi.
+Poiché il simbolo dell'elemento determina già $Z$, il numero in basso si omette spesso, e si scrive neon 20 o $^{20}\mathrm{Ne}$. Il paragrafo [Numero atomico e numero di massa](unit:chemistry-02#notazione) del libro riporta altri esempi.
 
 ::: figura libro-notazione
 {"w":640,"h":220,"items":[{"t":"text","p":[330,150],"s":"Cl","c":"ax","size":64},{"t":"text","p":[276,96],"s":"35","c":"force","size":30,"a":"end"},{"t":"text","p":[276,168],"s":"17","c":"force2","size":30,"a":"end"},{"t":"arrow","p":[200,85,250,88],"c":"force","w":1.6,"head":7},{"t":"text","p":[194,82],"s":"numero di massa A","c":"force","size":13,"a":"end"},{"t":"text","p":[194,100],"s":"protoni + neutroni","c":"muted","size":11,"a":"end"},{"t":"arrow","p":[200,175,250,162],"c":"force2","w":1.6,"head":7},{"t":"text","p":[194,178],"s":"numero atomico Z","c":"force2","size":13,"a":"end"},{"t":"text","p":[194,196],"s":"protoni","c":"muted","size":11,"a":"end"},{"t":"text","p":[410,100],"s":"cloro-35","c":"ax","size":14,"a":"start"},{"t":"text","p":[410,126],"s":"17 protoni","c":"muted","size":12,"a":"start"},{"t":"text","p":[410,146],"s":"18 neutroni (A − Z)","c":"muted","size":12,"a":"start"},{"t":"text","p":[410,166],"s":"17 elettroni nell'atomo","c":"muted","size":12,"a":"start"},{"t":"text","p":[410,184],"s":"neutro","c":"muted","size":12,"a":"start"}]}

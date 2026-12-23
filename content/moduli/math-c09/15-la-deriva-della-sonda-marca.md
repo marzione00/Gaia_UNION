@@ -39,7 +39,7 @@ e $d\approx13{,}1$ chilometri, come con le componenti. Nicolò osserva che il se
 
 ## Perché la sonda finì lontano {#perche}
 
-Il punto previsto dai tecnici di allora era stato calcolato con il vento misurato al suolo, debole, e la sonda era stata cercata a meno di tre chilometri dal punto di sgancio. Il vento in quota, quattro volte più forte, aveva fatto il grosso dello spostamento. Corrado aggiunge una nota di fisica: la velocità di discesa sotto un paracadute si stabilizza quando la resistenza dell'aria equilibra il peso, e cresce con la gravità e diminuisce con la densità dell'aria. Sul pianeta la gravità, {{gRel|2}} volte quella terrestre, e l'aria densa agiscono in versi opposti, e la sonda scendeva più lentamente vicino al suolo, dove l'aria è più densa.
+Il punto previsto dai tecnici di allora era stato calcolato con il vento misurato al suolo, debole, e la sonda era stata cercata a meno di tre chilometri dal punto di sgancio. Il vento in quota, sei volte più forte, aveva fatto il grosso dello spostamento. Corrado aggiunge una nota di fisica: la velocità di discesa sotto un paracadute si stabilizza quando la resistenza dell'aria equilibra il peso, e cresce con la gravità e diminuisce con la densità dell'aria. Sul pianeta la gravità, {{gRel|2}} volte quella terrestre, e l'aria densa agiscono in versi opposti, e la sonda scendeva più lentamente vicino al suolo, dove l'aria è più densa.
 
 ## La previsione sbagliata {#previsione}
 

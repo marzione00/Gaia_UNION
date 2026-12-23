@@ -49,7 +49,7 @@ La quarta riga è stata la prima reazione del gruppo, e il registro annota che h
 |---|---|
 | ricalcolo dei limiti della zona dalla luminosità | confermati entro il sette per cento |
 | ricalcolo della distanza orbitale | confermata entro lo 0,1 per cento |
-| ricalcolo della temperatura di equilibrio con albedo terrestre | 250,6 kelvin, sopra il punto di fusione con atmosfera densa |
+| ricalcolo della temperatura di equilibrio con albedo 0,22 | 250,6 kelvin, sopra il punto di fusione con atmosfera densa |
 | conclusione | la zona è collocata bene, l'albedo è alto |
 
 L'ultima riga è il passaggio che ha aperto la questione degli equilibri multipli, perché un albedo alto è insieme causa e conseguenza del ghiaccio.

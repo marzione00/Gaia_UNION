@@ -71,7 +71,7 @@ Ogni linea del diagramma è un equilibrio dinamico, come quello fra un liquido e
 
 ## Un diagramma per ogni sostanza {#altre}
 
-Ogni sostanza ha il suo diagramma, con il punto triplo e il punto critico in posizioni diverse. L'azoto ha il punto triplo a $-210$ gradi e 0,125 bar, il punto critico a $-147$ gradi e 34 bar: alle temperature ordinarie è sempre al di sopra del punto critico, e per questo non si può liquefare per sola compressione. Il metano ha il punto triplo a $-182$ gradi e 0,12 bar; su Titano, la luna di Saturno, a $-180$ gradi e un bar e mezzo, il metano forma laghi e piogge, come l'acqua sulla Terra. Conoscere il diagramma di una sostanza significa sapere in quale stato la si troverà su ogni pianeta, a ogni quota e in ogni stagione.
+Ogni sostanza ha il suo diagramma, con il punto triplo e il punto critico in posizioni diverse. L'azoto ha il punto triplo a $-210$ gradi e 0,125 bar, il punto critico a $-147$ gradi e 34 bar: alle temperature ordinarie è sempre al di sopra della temperatura critica, e per questo non si può liquefare per sola compressione. Il metano ha il punto triplo a $-182$ gradi e 0,12 bar; su Titano, la luna di Saturno, a $-180$ gradi e un bar e mezzo, il metano forma laghi e piogge, come l'acqua sulla Terra. Conoscere il diagramma di una sostanza significa sapere in quale stato la si troverà su ogni pianeta, a ogni quota e in ogni stagione.
 
 ## Che cosa ricordare {#ricordare}
 

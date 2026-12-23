@@ -13,7 +13,7 @@ c-fP: fE*sqrt(gRel)
 c-flE: fE/2
 c-flP: fP/2
 c-mw: 2000
-c-fw: 0.9
+c-fw: 0.86
 c-kw: 4*pi^2*mw*fw^2
 c-ft: 1.3
 c-kt: 4*pi^2*mw*ft^2
@@ -71,9 +71,9 @@ Una decisione ragionevole combina le soluzioni: le regole di transito subito, co
 ## Domande di controllo {#controllo}
 
 ::: esercizio Il fattore della rigidezza [base]
-Perché, per portare la frequenza da {{fw|2}} a {{ft|1}} Hz, la rigidezza deve crescere di un fattore {{kr|1}} e non di un fattore 1,3/0,9?
+Perché, per portare la frequenza da {{fw|2}} a {{ft|1}} Hz, la rigidezza deve crescere di un fattore {{kr|1}} e non di un fattore 1,3/0,86?
 >>> soluzione
-Perché la frequenza è proporzionale alla radice della rigidezza: $f \propto \sqrt k$. Per aumentare la frequenza del fattore $1{,}3/0{,}9 \approx 1{,}44$ occorre aumentare la rigidezza del quadrato di quel fattore, circa {{kr|1}}.
+Perché la frequenza è proporzionale alla radice della rigidezza: $f \propto \sqrt k$. Per aumentare la frequenza del fattore $1{,}3/0{,}86 \approx 1{,}51$ occorre aumentare la rigidezza del quadrato di quel fattore, circa {{kr|1}}.
 :::
 
 ::: esercizio Il pianeta e le tabelle [medio]

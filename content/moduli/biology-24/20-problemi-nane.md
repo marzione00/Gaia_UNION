@@ -69,7 +69,7 @@ Il secondo passo decide il resto del problema, e il registro delle nane raccoman
 | raggio del pianeta confuso con quello della stella | profondità del transito sbagliata |
 | flusso totale confuso con flusso ultravioletto | perdita atmosferica sbagliata di ordini di grandezza |
 
-L'ultima riga è l'errore specifico di questo capitolo, e il registro annota che le due grandezze differiscono di un fattore trentamila per il Sole e di molto meno per una nana rossa.
+L'ultima riga è l'errore specifico di questo capitolo, e il registro annota che le due grandezze differiscono di un fattore trecentomila per il Sole e di molto meno per una nana rossa.
 
 ## Esercizi {#esercizi}
 

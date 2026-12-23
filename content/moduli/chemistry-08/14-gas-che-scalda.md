@@ -42,7 +42,7 @@ Lin scrive sul taccuino di Íñigo la regola che conta le vibrazioni. Una moleco
 
 ## Il confronto con la Terra {#terra}
 
-Sulla Terra l'anidride carbonica è circa lo 0,04 per cento dell'aria; su {{pianeta}} è circa cento volte più concentrata, e la pressione è doppia. Con tanta anidride carbonica, il centro della banda a 15 micrometri è completamente saturo: la radiazione a quella lunghezza d'onda viene assorbita entro pochi metri dal suolo. L'effetto di altro gas aggiunto si fa sentire soprattutto ai bordi della banda, dove l'assorbimento è ancora parziale, ed è per questo che il riscaldamento cresce circa con il logaritmo della concentrazione e non in proporzione a essa. Lin chiude la spiegazione con una frase che Íñigo copia sul taccuino: un pianeta si scalda per la forma delle sue molecole.
+Sulla Terra l'anidride carbonica è circa lo 0,04 per cento dell'aria; su {{pianeta}} è circa cento volte più concentrata, e la pressione è doppia. Con tanta anidride carbonica, il centro della banda a 15 micrometri è completamente saturo: la radiazione a quella lunghezza d'onda viene assorbita entro pochi metri dal suolo. L'effetto di altro gas aggiunto si fa sentire soprattutto ai bordi della banda, dove l'assorbimento è ancora parziale, ed è per questo che il riscaldamento cresce circa con il logaritmo della concentrazione, più lentamente che in proporzione a essa. Lin chiude la spiegazione con una frase che Íñigo copia sul taccuino: un pianeta si scalda per la forma delle sue molecole.
 
 ## Domande {#esercizi}
 

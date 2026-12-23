@@ -50,7 +50,7 @@ Chi cucina sa che il caramello va tolto dal fuoco al momento giusto, e la chimic
 
 I meccanismi candidati sono tre: il raffreddamento, che rallenta tutto; la precipitazione, che toglie il prodotto dalla soluzione; il legame con un minerale, come il borato che stabilizza gli zuccheri a cinque atomi di carbonio.
 
-L'analogia inoltre suggerisce che il caramello sia uno scarto, e nella chimica prebiotica il materiale bruno ha funzioni, come il modulo sul capitolo mostra.
+L'analogia inoltre suggerisce che il caramello sia uno scarto, e nella chimica prebiotica il materiale bruno ha funzioni, come il secondo modulo mostra.
 
 ## I penitenti {#penitenti}
 
@@ -67,7 +67,7 @@ La sublimazione toglie acqua e lascia i soluti; la fusione parziale produce vene
 
 L'ultima riga è il punto dell'analogia: i fattori si moltiplicano invece di sommarsi, quindi un ambiente con tre meccanismi modesti concentra più di uno con un meccanismo potente.
 
-**Dove si rompe.** I penitenti di {{pianeta}} sono di ghiaccio di anidride carbonica mista ad acqua, e la loro chimica non è quella dell'acqua liquida.
+**Dove si rompe.** I penitenti di {{pianeta}} sono di ghiaccio d'acqua freddissimo, e la loro chimica non è quella dell'acqua liquida.
 
 Le vene di liquido, misurate a meno quarantadue gradi, contengono salamoie molto concentrate in cui la maggior parte delle reazioni prebiotiche procede troppo lentamente per essere misurata.
 

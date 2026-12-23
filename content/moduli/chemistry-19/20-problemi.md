@@ -101,7 +101,7 @@ $Q = (0{,}50 \times 0{,}35)/(0{,}22 \times 0{,}40) = 1{,}99$, minore di 4,1: la 
 ::: esercizio L'approssimazione da verificare [medio]
 Con $K = 2{,}5\times10^{-4}$ e una concentrazione iniziale di 0,050 molari, calcola l'avanzamento con l'approssimazione e verifica se è lecita per la reazione $\mathrm{A} \rightleftharpoons \mathrm{B} + \mathrm{C}$.
 >>> soluzione
-$x = \sqrt{2{,}5\times10^{-4} \times 0{,}050} = 3{,}54\times10^{-3}$, cioè il 7,1 per cento di 0,050: sopra il cinque per cento, quindi l'approssimazione va rifiutata e si risolve l'equazione completa, che dà $x = 3{,}42\times10^{-3}$.
+$x = \sqrt{2{,}5\times10^{-4} \times 0{,}050} = 3{,}54\times10^{-3}$, cioè il 7,1 per cento di 0,050: sopra il cinque per cento, quindi l'approssimazione va rifiutata e si risolve l'equazione completa, che dà $x = 3{,}41\times10^{-3}$.
 :::
 
 ::: esercizio L'acqua di irrigazione [medio]
@@ -116,10 +116,10 @@ Un impianto richiede una conversione minima del novantacinque per cento in una r
 $K/(1+K) = 0{,}95$ dà $K = 19$. Una costante inferiore rende l'obiettivo irraggiungibile all'equilibrio, qualunque sia il catalizzatore.
 :::
 
-::: esercizio Il calcio nella pozza [medio]
-Un'acqua contiene 7,1 millimoli al litro di calcio e 4,5 micromoli al litro di carbonato. Con $K_{ps} = 3{,}3\times10^{-9}$, è sovrasatura?
+::: esercizio Il calcio in una vasca [medio]
+L'acqua di una vasca intermedia contiene 10,2 millimoli al litro di calcio e 2,2 micromoli al litro di carbonato. Con $K_{ps} = 3{,}3\times10^{-9}$, è sovrasatura?
 >>> soluzione
-$Q = 7{,}1\times10^{-3} \times 4{,}5\times10^{-6} = 3{,}2\times10^{-8}$, circa dieci volte il prodotto di solubilità: l'acqua è sovrasatura e tende a depositare carbonato.
+$Q = 10{,}2\times10^{-3} \times 2{,}2\times10^{-6} = 2{,}2\times10^{-8}$, cioè 6,8 volte il prodotto di solubilità: l'acqua è sovrasatura e tende a depositare carbonato.
 :::
 
 ::: esercizio La carica con residuo [avanzato]
@@ -135,7 +135,7 @@ $\ln K = 6\,000/(8{,}314 \times 298) = 2{,}42$, quindi $K = 11{,}3$ e la convers
 :::
 
 ::: esercizio La temperatura del forno [avanzato]
-Con $\Delta H^\circ = +178{,}3$ kilojoule per mole e $\Delta S^\circ = +160{,}6$ joule per mole e per kelvin, a quale temperatura la pressione di equilibrio del carbonato di calcio raggiunge la pressione atmosferica di {{pianeta}}?
+Con $\Delta H^\circ = +178{,}3$ kilojoule per mole e $\Delta S^\circ = +160{,}6$ joule per mole e per kelvin, a quale temperatura la pressione di equilibrio del carbonato di calcio raggiunge la pressione parziale che l'anidride carbonica ha nell'aria di {{pianeta}}?
 >>> soluzione
 Serve $K_p = {{pco2|3}}$, quindi $\Delta G^\circ = -RT\ln({{pco2|3}}) = +RT \times 1{,}434$. Uguagliando a $178\,300 - 160{,}6\,T$ si ottiene $T(160{,}6 + 11{,}92) = 178\,300$, cioè $T = 1034$ kelvin, pari a 761 gradi.
 :::
@@ -143,7 +143,7 @@ Serve $K_p = {{pco2|3}}$, quindi $\Delta G^\circ = -RT\ln({{pco2|3}}) = +RT \tim
 ::: esercizio Il sistema accoppiato [avanzato]
 Elenca le equazioni necessarie per calcolare la composizione di un'acqua in equilibrio con calcite e con l'anidride carbonica dell'aria.
 >>> soluzione
-Le due costanti di dissociazione dell'acido carbonico, il prodotto ionico dell'acqua, il prodotto di solubilità della calcite, la legge di Henry per l'anidride carbonica, il bilancio di massa sul calcio e la condizione di elettroneutralità: sette relazioni per sette incognite.
+Le due costanti di dissociazione dell'acido carbonico, il prodotto ionico dell'acqua, il prodotto di solubilità della calcite, la legge di Henry per l'anidride carbonica, il bilancio di massa sul calcio e la condizione di elettroneutralità: sette relazioni per sette incognite, cioè le sei concentrazioni e la quantità di calcite disciolta.
 :::
 
 ::: esercizio Il reattore con sottrazione [avanzato]

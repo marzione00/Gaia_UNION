@@ -1156,13 +1156,11 @@
     "abs(peso)",
     "abs(gm)",
     "abs(ang)",
-    "max(0,1-abs(peso*gm*ang-round(peso*gm*ang/100)*100))",
-    "abs(peso*gm*ang/100-peso*gm/100)",
-    "abs(peso*gm*ang/100-peso*ang/100)",
-    "abs(peso*gm*ang/100-gm*ang)"
+    "max(0,1-abs(peso*gm*ang-round(peso*gm*ang/10000)*10000))",
+    "abs(ang-1)"
    ],
-   "answer": "peso*gm*ang/100",
-   "check": "risposta*100-peso*gm*ang",
+   "answer": "peso*gm*ang/10000",
+   "check": "risposta*10000-peso*gm*ang",
    "prompt": "Uno scafo che pesa \\({{peso}}\\) newton ha altezza metacentrica \\({{gm/100|2}}\\) metri e si inclina di un angolo il cui seno vale \\({{ang/100|2}}\\). Quanto vale il momento raddrizzante?",
    "explanation": "Il momento raddrizzante vale \\(P\\cdot GM\\sin\\theta={{peso}}\\cdot{{gm/100|2}}\\cdot{{ang/100|2}}={{risposta}}\\) newton per metro.",
    "format": "\\({{valore}}\\ \\mathrm{N\\,m}\\)",
@@ -1180,8 +1178,8 @@
      "why": "Anche il peso dello scafo entra nel momento."
     },
     {
-     "value": "peso*gm*ang/10",
-     "why": "I due valori si leggono in centesimi."
+     "value": "peso*gm*ang/1000",
+     "why": "I due valori hanno due decimali ciascuno, quindi il prodotto si divide per diecimila."
     }
    ]
   },

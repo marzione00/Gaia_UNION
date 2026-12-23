@@ -58,5 +58,5 @@ Entrambe le forze sono centrali e inversamente proporzionali al quadrato della d
 ::: esercizio Un atomo gravitazionale [avanzato]
 Se un elettrone e un protone fossero legati soltanto dalla gravità, il raggio della prima orbita di Bohr sarebbe più grande di quello reale dello stesso fattore per cui la forza elettrica supera quella gravitazionale. Stima quel raggio e confrontalo con il raggio dell'universo osservabile, circa $4 \times 10^{26}$ m.
 >>> soluzione
-Il raggio di Bohr è inversamente proporzionale all'intensità della forza: $0{,}53 \times 10^{-10} \times 2{,}3 \times 10^{39} \approx 1{,}2 \times 10^{29}$ m, quasi trecento volte il raggio dell'universo osservabile.
+Il raggio di Bohr è inversamente proporzionale all'intensità della forza: $0{,}53 \times 10^{-10} \times 2{,}3 \times 10^{39} \approx 1{,}2 \times 10^{29}$ m, circa trecento volte il raggio dell'universo osservabile.
 :::

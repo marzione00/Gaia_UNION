@@ -31,7 +31,7 @@ Olof Lindén suggerisce di diffidare della riga piatta. Un regolatore mostra la 
 
 La squadra porta al reattore il termometro tarato del laboratorio, quello che si confronta ogni semestre con il punto del ghiaccio, e lo immerge accanto al sensore. Il regolatore dice 72,0 gradi; il termometro tarato dice 77,3.
 
-Il sensore era stato sostituito tre settimane prima, durante una manutenzione, con un ricambio preso dal magazzino del relitto: un modello compatibile, mai tarato, con una deriva di cinque gradi.
+Il sensore era stato sostituito tre settimane prima, durante una manutenzione, con un ricambio preso dal magazzino del relitto: un modello compatibile, mai tarato, con un errore di cinque gradi.
 
 ## Quarto giorno: perché cinque gradi bastano {#quarto}
 

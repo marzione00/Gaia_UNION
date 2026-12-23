@@ -207,7 +207,7 @@ La seconda riga è l'effetto che il registro delle nane considera più grave, pe
 |---|---|---|
 | pressione dinamica del vento in quiete | 2 nanopascal | circa 1 000 |
 | durante un'espulsione | fino a 50 | fino a 20 000 |
-| campo magnetico necessario a resistere | 0,3 microtesla | oltre 6 |
+| campo magnetico di superficie necessario a resistere | 50 microtesla | oltre 1 100 |
 
 L'ultima riga eccede di venti volte il campo terrestre, e Adeyemi annota nel registro delle nane che nessun pianeta roccioso noto ne possiede uno simile.
 

@@ -52,7 +52,7 @@ Dalle stesse idee discendono le applicazioni: i livelli vibrazionali spiegano l'
 
 ## Dove ritrovarli {#moduli}
 
-Le onde, gli spettri e le righe dell'idrogeno sono nel primo capitolo e nel modulo sulle righe della stella; i fotoni, l'effetto fotoelettrico e il modello di Bohr nel secondo capitolo, nel modulo sulla fotocellula e nella dimostrazione dalla corda all'atomo; le onde di materia, l'indeterminazione e gli orbitali nel terzo capitolo, nel dialogo della spedizione, nell'analogia della grotta e nella domanda aperta sulle interpretazioni. La spettroscopia applicata occupa i moduli sulla fiamma, sul cesio e il rubidio, sul sensore delle camere stagne, sul rame della miniera e sulla luce verde del porto; la mole di fotoni quelli sulle serre e sulla stima dal monolite; l'effetto serra il ponte dei camini delle fate.
+Le onde, gli spettri e le righe dell'idrogeno sono nel primo capitolo e nel modulo sulle righe della stella; i fotoni, l'effetto fotoelettrico e il modello di Bohr nel secondo capitolo, nel modulo sulla fotocellula e nella dimostrazione dalla corda all'atomo; le onde di materia, l'indeterminazione e gli orbitali nel terzo capitolo, nel dialogo della spedizione, nell'analogia della grotta e nella domanda aperta sulle interpretazioni. La spettroscopia applicata occupa i moduli sulla fiamma, sul cesio e il rubidio, sul sensore delle camere stagne, sul rame della miniera e sulla luce verde del porto; la mole di fotoni quelli sulle serre e sulla stima dall'inselberg; l'effetto serra il ponte dei camini delle fate.
 
 ## Domande {#esercizi}
 

@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, argomento avanzato P09 «Onde, fr
 ---
 ## Una miniera chiusa {#miniera}
 
-La miniera Vaora fu chiusa nove anni fa, quando il filone di silicati si esaurì: portare il minerale in orbita richiedeva di superare la velocità di fuga del pianeta, quasi 13 chilometri al secondo, e con un filone povero il costo superava il valore del carico. Restano i serbatoi, i container e un grande frantoio fermo. Nevio Bortolotti, che oggi dirige per la colonia {{colonia}} la miniera Tenmar, lavorava qui come tecnico, e porta la classe di Gelsomina Rapisarda davanti al frantoio per raccontare un incidente avvenuto qualche anno prima della chiusura. L'albero principale si spezzò per la rottura di un cuscinetto, e la miniera rimase ferma quattro mesi. Il sistema che sorvegliava le vibrazioni non aveva dato alcun allarme.
+La miniera Vaora fu chiusa nove anni fa, quando il filone di silicati si esaurì: portare il minerale lontano dal pianeta richiedeva di superare la velocità di fuga, quasi 13 chilometri al secondo, e con un filone povero il costo superava il valore del carico. Restano i serbatoi, i container e un grande frantoio fermo. Nevio Bortolotti, che oggi dirige per la colonia {{colonia}} la miniera Tenmar, lavorava qui come tecnico, e porta la classe di Gelsomina Rapisarda davanti al frantoio per raccontare un incidente avvenuto qualche anno prima della chiusura. L'albero principale si spezzò per la rottura di un cuscinetto, e la miniera rimase ferma quattro mesi. Il sistema che sorvegliava le vibrazioni non aveva dato alcun allarme.
 
 ## Il sistema di sorveglianza {#sistema}
 

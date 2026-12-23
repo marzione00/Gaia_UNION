@@ -7,7 +7,7 @@ livello: applica
 minuti: 35
 luogo: sito:spedizione
 concetti: spettrografi e velocità radiali; potere risolutivo di un reticolo; reticoli di diffrazione
-fonti: Libro della galassia, capitolo «Diffrazione e potere risolutivo», paragrafo «Spettrografi e velocità radiali»; per la misura terrestre della velocità orbitale con le velocità radiali, la motivazione della medaglia d'oro della Royal Astronomical Society del 1905; i dati del registro e il nome di chi lo compilò sono di fantasia
+fonti: Libro della galassia, capitolo «Diffrazione e potere risolutivo», paragrafo «Spettrografi e velocità radiali»; per la misura terrestre della velocità orbitale con le velocità radiali, la motivazione della medaglia d'oro della Royal Astronomical Society del 1910; i dati del registro e il nome di chi lo compilò sono di fantasia
 c-kk: 2*pi*a*1.496e11/(year*86400)/1000
 c-aa: 19.75e3*year*86400/(2*pi)/1.496e11
 c-ms: (19.75e3*year*86400/(2*pi)/1.496e11)^3/(year/365.25)^2
@@ -65,11 +65,11 @@ Espressa in masse solari, con $a$ in unità astronomiche e $P$ in anni, la formu
 
 ## Il precedente terrestre {#terra}
 
-Sulla Terra lo stesso metodo fu usato all'inizio del Novecento. La velocità orbitale della Terra, circa trenta chilometri al secondo, fa oscillare con un periodo di un anno le velocità radiali delle stelle vicine all'eclittica. L'astronomo tedesco Friedrich Küstner misurò queste oscillazioni con gli spettrografi fotografici del suo tempo e ne ricavò la velocità orbitale della Terra, e con essa la scala del sistema solare; nel 1905 la Royal Astronomical Society gli conferì la medaglia d'oro, citando fra i suoi meriti proprio questa determinazione pionieristica dalle velocità lungo la linea di vista. Oggi gli spettrografi che cercano pianeti attorno ad altre stelle correggono le loro misure per il moto della Terra con una precisione di centimetri al secondo.
+Sulla Terra lo stesso metodo fu usato all'inizio del Novecento. La velocità orbitale della Terra, circa trenta chilometri al secondo, fa oscillare con un periodo di un anno le velocità radiali delle stelle vicine all'eclittica. L'astronomo tedesco Friedrich Küstner misurò queste oscillazioni con gli spettrografi fotografici del suo tempo e ne ricavò la velocità orbitale della Terra, e con essa la scala del sistema solare; nel 1910 la Royal Astronomical Society gli conferì la medaglia d'oro, citando fra i suoi meriti proprio questa determinazione pionieristica dalle velocità lungo la linea di vista. Oggi gli spettrografi che cercano pianeti attorno ad altre stelle correggono le loro misure per il moto della Terra con una precisione di centimetri al secondo.
 
 ## Riassunto {#riassunto}
 
-Il registro della prima spedizione segue per più di tre anni la velocità radiale di una stella lontana vicina al piano dell'orbita, corretta per la rotazione del pianeta. Le velocità descrivono un tratto di sinusoide: la semisomma degli estremi dà la velocità propria della stella, 8,40 km/s, e un adattamento con il periodo noto dà un'ampiezza di 19,75 km/s, la velocità orbitale del pianeta. Da $a = vP/(2\pi)$ segue un raggio di circa 4,0 unità astronomiche, e dalla terza legge di Keplero, $M = a^3/P^2$ in unità solari, una massa della stella di circa 1,8 masse solari. Sulla Terra Küstner misurò allo stesso modo la velocità orbitale terrestre, premiato nel 1905.
+Il registro della prima spedizione segue per più di tre anni la velocità radiale di una stella lontana vicina al piano dell'orbita, corretta per la rotazione del pianeta. Le velocità descrivono un tratto di sinusoide: la semisomma degli estremi dà la velocità propria della stella, 8,40 km/s, e un adattamento con il periodo noto dà un'ampiezza di 19,75 km/s, la velocità orbitale del pianeta. Da $a = vP/(2\pi)$ segue un raggio di circa 4,0 unità astronomiche, e dalla terza legge di Keplero, $M = a^3/P^2$ in unità solari, una massa della stella di circa 1,8 masse solari. Sulla Terra Küstner misurò allo stesso modo la velocità orbitale terrestre, premiato nel 1910.
 
 ## Domande di controllo {#controllo}
 

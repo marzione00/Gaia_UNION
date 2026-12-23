@@ -48,7 +48,7 @@ Il secondo passo realizza la proprietà fondamentale del decadimento: ogni dado 
 | 10 | 97 | 503 |
 | 15 | 39 | 561 |
 
-La quarta riga contiene il momento in cui padre e figlio si eguagliano, quindi il tempo di dimezzamento cade poco prima di quattro lanci.
+La quinta riga contiene il momento in cui padre e figlio si eguagliano, quindi il tempo di dimezzamento cade poco prima di quattro lanci.
 
 | Grandezza | Valore teorico |
 |---|---|
@@ -141,7 +141,7 @@ Dopo l'esperimento Siniscalchi fa ripetere il conto con i numeri di un sistema r
 | 600 dadi | circa $3\times10^{10}$ atomi in un grammo di carbonio antico |
 | conteggio dei residui | misura dell'attività o degli atomi |
 
-La terza riga spiega perché nella realtà le curve siano lisce: con dieci miliardi di nuclei le fluttuazioni relative scendono sotto il milionesimo, e la curva sperimentale coincide con quella teorica entro lo spessore della linea.
+La terza riga spiega perché nella realtà le curve siano lisce: con dieci miliardi di nuclei le fluttuazioni relative scendono sotto il centomillesimo, e la curva sperimentale coincide con quella teorica entro lo spessore della linea.
 
 ## Domande {#esercizi}
 

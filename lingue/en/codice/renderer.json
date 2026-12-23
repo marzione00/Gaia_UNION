@@ -1,0 +1,11 @@
+{
+ "Shader: ": null,
+ "Link: ": null,
+ "WebGL 2 non disponibile: non è disponibile un renderer alternativo.": "WebGL 2 is not available: there is no alternative renderer.",
+ "Mesh mancante per le istanze: ": "Missing mesh for the instances: ",
+ "Framebuffer della scena incompleto": "Incomplete scene framebuffer",
+ "Framebuffer cosmico incompleto": "Incomplete cosmic framebuffer",
+ "Framebuffer delle ombre incompleto": "Incomplete shadow framebuffer",
+ "Framebuffer dei riflessi incompleto": "Incomplete reflection framebuffer",
+ "La galassia deve disegnare almeno 1.000.000 di punti": "The galaxy must draw at least 1,000,000 points"
+}

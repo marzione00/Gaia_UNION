@@ -35,7 +35,7 @@ Gli studenti fanno la conversione. L'entalpia di combustione del glucosio, 2808 
 
 ## Il calore e la vita {#vita}
 
-Kiran mette in guardia da una conclusione affrettata. La respirazione libera 2808 kilojoule per mole, e l'organismo ne usa come calore soltanto una parte. Il resto viene conservato nelle cellule in legami chimici di molecole che trasportano energia, e serve a far avvenire reazioni che da sole resterebbero ferme. Il resto diventa calore, ed è il motivo per cui un corpo vivo è più caldo dell'ambiente.
+Kiran mette in guardia da una conclusione affrettata. La respirazione libera 2808 kilojoule per mole, e l'organismo ne usa come calore soltanto una parte. Il resto viene conservato nelle cellule in legami chimici di molecole che trasportano energia, e serve a far avvenire reazioni che da sole resterebbero ferme. La parte che diventa subito calore è il motivo per cui un corpo vivo è più caldo dell'ambiente.
 
 Il bilancio si chiude comunque. Qualunque strada l'energia percorra dentro l'organismo, alla fine esce come calore o come lavoro, perché l'entalpia è una funzione di stato e il bilancio resta lo stesso qualunque siano i passaggi intermedi. È esattamente la ragione per cui Lavoisier, misurando il calore di una cavia e l'anidride carbonica che emetteva, poté concludere che respirare è bruciare.
 
@@ -45,7 +45,7 @@ Una persona che consuma 2500 chilocalorie al giorno dissipa 10,5 megajoule, cio�
 
 La classe prova a stimare l'energia che i tappeti della riva catturano. Le misure sulle stromatoliti terrestri danno una produttività dell'ordine di un grammo di carbonio fissato per metro quadrato al giorno. Un grammo di carbonio è $1/12{,}01 = 0{,}083$ moli, e ogni mole di carbonio fissata nel glucosio corrisponde a un sesto di 2808 kilojoule, cioè 468: la riva immagazzina quindi circa 39 kilojoule per metro quadrato al giorno.
 
-Su un centinaio di metri quadrati di tappeto sono circa quattro megajoule al giorno, l'equivalente di ottanta grammi di metano. Il confronto con i 1,2 kilowatt per kelvin delle gallerie è impietoso: la riva intera non scalderebbe la colonia per un'ora. Gli studenti notano che la stessa riva, però, ha lavorato senza interruzione per i millenni che le cupole hanno impiegato a crescere.
+Su un centinaio di metri quadrati di tappeto sono circa quattro megajoule al giorno, l'equivalente di ottanta grammi di metano. Il confronto con i 1,2 kilowatt per kelvin delle gallerie è impietoso: la riva intera scalderebbe la colonia per due minuti al giorno. Gli studenti notano che la stessa riva, però, ha lavorato senza interruzione per i millenni che le cupole hanno impiegato a crescere.
 
 ## Dove le due discipline divergono {#divergono}
 

@@ -80,7 +80,7 @@ Matteo ne ha costruita una piccola nelle serre, per divertire i bambini della co
 ## Domande di controllo {#controllo}
 
 ::: esercizio Dentro o fuori [medio]
-Con il lanciasagole a 25 m/s, sulla quota del punto di lancio, un bersaglio a 60 m di distanza e 10 m più in alto è raggiungibile? E uno a 70 m e 10 m più in alto?
+Con il lanciasagole a 25 m/s, un bersaglio a 60 m di distanza e 10 m più in alto del punto di lancio è raggiungibile? E uno a 70 m e 10 m più in alto?
 >>> soluzione
 La parabola di sicurezza a $x = 60$ m passa a $y = {{hs|1}} - {{g|2}} \times 3600/1250 \approx 13{,}1$ m, sopra i 10 m: il primo bersaglio è raggiungibile, con due angoli. A $x = 70$ m passa a circa $y = {{hs|1}} - {{g|2}} \times 4900/1250 \approx 4{,}4$ m, sotto i 10 m: il secondo è fuori portata.
 :::

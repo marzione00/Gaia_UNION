@@ -1,8 +1,9 @@
 // The console of the simulations (2.1.0): a buffer of lines, a command line and the state of the run.
 // No drawing and no DOM here, so the whole behaviour of the terminal can be exercised in the tests.
-import { compose, score, mistakes, scopesOf, banksOf, defaultLength, scopeLabel, unitsOf, SCORING, PER_UNIT, PER_DISCIPLINE } from './simulazione.js';
+import { compose, score, mistakes, scopesOf, banksOf, defaultLength, scopeLabel, unitsOf, chiaveAmbito, SCORING, PER_UNIT, PER_DISCIPLINE } from './simulazione.js';
 import { plain } from './testo.js';
-import { AMBITO_RIPASSO, modelliDaRipassare, unitaDaRipassare, deboli as concettiDeboli, conta as contaPadronanza, moduloPer } from './padronanza.js';
+import { parola, avviso } from '../lingua.js';
+import { AMBITO_RIPASSO, modelliDaRipassare, unitaDaRipassare, deboli as concettiDeboli, conta as contaPadronanza, moduloPer, nomeConcetto } from './padronanza.js';
 
 export const PROMPT = 'gaia:~$';
 /**
@@ -62,7 +63,7 @@ function showQuestion(t) {
     // 2.5.0: il punto più avanzato raggiunto distingue nella mappa i quesiti saltati da quelli ancora da vedere.
     t.run.massimo = Math.max(t.run.massimo || 0, t.run.index);
     say(t, '');
-    say(t, `[${n}/${tot}] ${q.unita} · ${q.topic} · ${q.difficulty}`, 'note', { question: q.id, head: true });
+    say(t, `[${n}/${tot}] ${q.unita} · ${q.topic} · ${parola(q.difficulty)}`, 'note', { question: q.id, head: true });
     say(t, plain(q.prompt), 'ask', { question: q.id });
     // 2.7.0: la figura sta accanto al registro; qui la sua descrizione, per chi la ascolta.
     if (q.figura) say(t, `[figura] ${plain(q.figura.alt)}`, 'note', { question: q.id, figura: true });
@@ -82,12 +83,12 @@ function showReport(t) {
     say(t, `Corrette ${r.correct} · errate ${r.wrong} · omesse ${r.unanswered}`, 'out', { esito: true });
     say(t, `Punteggio grezzo ${num(r.raw)} su ${r.total} (${num(SCORING.corretta)} / ${num(SCORING.omessa)} / ${num(SCORING.errata)})`, r.centesimi >= 60 ? 'good' : 'bad', { esito: true });
     say(t, `Valutazione ${num(r.centesimi)} su 100 · tempo impiegato ${clock(r.impiegato)}`, r.centesimi >= 60 ? 'good' : 'bad', { esito: true });
-    if (r.difficolta.length) say(t, 'Per difficoltà: ' + r.difficolta.map(d => `${d.livello} ${d.correct}/${d.total}`).join(' · '));
+    if (r.difficolta.length) say(t, 'Per difficoltà: ' + r.difficolta.map(d => `${parola(d.livello)} ${d.correct}/${d.total}`).join(' · '));
     const deboli = r.concetti.filter(c => c.correct < c.total).slice(0, 6);
     if (deboli.length) {
         say(t, 'Concetti da riprendere:');
         const elenco = t.daStudiare = deboli.map(c => ({ unita: c.unita, concetto: c.concetto }));
-        deboli.forEach((c, i) => say(t, `  ${i + 1}. ${c.concetto} · ${c.correct}/${c.total}`, 'bad', { studia: i + 1, elenco }));
+        deboli.forEach((c, i) => say(t, `  ${i + 1}. ${nomeConcetto(c.concetto)} · ${c.correct}/${c.total}`, 'bad', { studia: i + 1, elenco }));
         say(t, 'STUDIA <n> apre il modulo che spiega il concetto n; un tocco sulla riga fa lo stesso.', 'note');
     } else { t.daStudiare = []; say(t, 'Nessun concetto lasciato indietro.', 'good'); }
     say(t, r.sbagliati ? `RIPASSA ripercorre ${r.sbagliati === 1 ? 'il quesito sbagliato' : `i ${r.sbagliati} quesiti sbagliati`}; SEED ${r.seed} ripete la stessa prova.` : `SEED ${r.seed} ripete la stessa prova.`, 'note');
@@ -111,7 +112,7 @@ function correzione(t, q, n) {
     const run = t.run, data = run.answers[q.id] || null, stato = esito(q, run.answers), tot = run.questions.length;
     const esatta = q.options.find(o => o.id === q.correctOptionId);
     say(t, '');
-    say(t, `[${n}/${tot}] ${q.unita} · ${q.topic} · ${q.difficulty} · ${ESITO[stato]}`, stato === 'esatta' ? 'good' : stato === 'errata' ? 'bad' : 'note', { question: q.id, head: true, correzione: true });
+    say(t, `[${n}/${tot}] ${q.unita} · ${q.topic} · ${parola(q.difficulty)} · ${ESITO[stato]}`, stato === 'esatta' ? 'good' : stato === 'errata' ? 'bad' : 'note', { question: q.id, head: true, correzione: true });
     say(t, plain(q.prompt), 'ask', { question: q.id, correzione: true });
     if (stato === 'errata') {
         const scelta = q.options.find(o => o.id === data);
@@ -187,6 +188,7 @@ function start(t, banks, scope, length, seed, now, avanzati = false, modelli = n
     t.report = null; t.review = null;
     say(t, `Simulazione su ${scopeLabel(scope)}: ${sim.questions.length} quesiti da ${sim.unita.length} unità, seme ${seed}.`, 'title');
     say(t, `Nessun limite di tempo; a un test di ammissione serviresti ${clock(sim.secondi)}, e il cronometro conta quanto ne impieghi.`, 'note');
+    if (banks.some(b => avviso(b) && sim.unita.includes(b.unit))) say(t, 'I quesiti di questa prova per ora esistono soltanto in italiano.', 'note');
     if (modelli) say(t, 'Sono i quesiti che hai sbagliato e i concetti deboli, con numeri nuovi.', 'note');
     else say(t, avanzati ? 'Argomenti avanzati inclusi.' : 'Soltanto gli argomenti di base; AVANZATI include anche gli altri.', 'note');
     say(t, 'Rispondi con una lettera. SALTA passa oltre, INDIETRO torna al quesito prima, VAI <n> salta al quesito n, CONSEGNA chiude la prova.', 'note');
@@ -256,7 +258,7 @@ function discipline(t, banks, catalogo) {
     say(t, '');
     say(t, 'PROVA COMPLESSIVA DI UNA DISCIPLINA', 'title');
     say(t, `  SIM <disciplina> · ${PER_DISCIPLINE} quesiti presi a turno da tutte le sue unità`);
-    for (const d of ordinate(s.discipline)) say(t, `  SIM ${d.key.toLowerCase()} · ${d.unita} unità · ${d.templates} modelli`);
+    for (const d of ordinate(s.discipline)) say(t, `  SIM ${parola(d.key.toLowerCase())} · ${d.unita} unità · ${d.templates} modelli`);
     say(t, `  SIM tutto · ${s.tutto.unita} unità di ogni disciplina`);
     say(t, '  UNITA spiega invece la prova di una sola unità.', 'note');
     return t;
@@ -267,7 +269,7 @@ function scopes(t, banks, catalogo) {
     say(t, '');
     say(t, 'AMBITI', 'title');
     say(t, `  tutto · ${s.tutto.unita} unità · ${s.tutto.templates} modelli`);
-    for (const d of ordinate(s.discipline)) say(t, `  ${d.key.toLowerCase()} · ${d.unita} unità · ${d.templates} modelli`);
+    for (const d of ordinate(s.discipline)) say(t, `  ${parola(d.key.toLowerCase())} · ${d.unita} unità · ${d.templates} modelli`);
     say(t, '  unità: ' + s.units.map(u => u.key).join(' '), 'note');
     say(t, t.avanzati ? '  Gli argomenti avanzati sono inclusi: AVANZATI NO li lascia fuori.' : '  Elenco senza gli argomenti avanzati; AVANZATI li aggiunge.', 'note');
     return t;
@@ -328,7 +330,7 @@ export function execute(t, input, { banks = [], catalogo = null, now = Date.now(
         }
         case 'SIM': {
             if (!banks.length) { say(t, 'Nessuna banca di modelli caricata.', 'bad'); return t; }
-            const scope = rest[0] || 'tutto';
+            const scope = chiaveAmbito(rest[0]) || 'tutto';
             const n = Number(rest[1]);
             if (!banksOf(banks, scope, t.avanzati).length) { say(t, unitsOf(scope) ? `Fra le unità scritte ce n'è una sconosciuta: ${scope}. AMBITI elenca i codici.` : `Ambito sconosciuto: ${scope}. AMBITI elenca quelli disponibili.`, 'bad'); return t; }
             const seed = Math.floor(now / 1000) % 100000;
@@ -338,7 +340,7 @@ export function execute(t, input, { banks = [], catalogo = null, now = Date.now(
         case 'SEED': {
             const seed = Number(rest[0]);
             if (!Number.isFinite(seed)) { say(t, 'Indica il seme: SEED 12345.', 'bad'); return t; }
-            const scope = rest[1] || t.report?.scope || t.run?.scope || 'tutto';
+            const scope = chiaveAmbito(rest[1]) || t.report?.scope || t.run?.scope || 'tutto';
             if (scope === AMBITO_RIPASSO && t.run?.modelli) { start(t, banks, scope, t.run.modelli.length, Math.floor(seed), now, false, t.run.modelli); return t; }
             if (!banksOf(banks, scope, t.avanzati).length) { say(t, `Ambito sconosciuto: ${scope}.`, 'bad'); return t; }
             // A third number repeats a prova of a given length, which is how a shared address reopens it (2.1.0).
@@ -394,7 +396,7 @@ export function execute(t, input, { banks = [], catalogo = null, now = Date.now(
             if (!c) { say(t, t.daStudiare?.length ? `I concetti da riprendere vanno da 1 a ${t.daStudiare.length}.` : 'Nessun concetto in elenco: arriva con CONSEGNA o con PADRONANZA.', 'note'); return t; }
             const m = moduloPer(moduli, c.unita, c.concetto);
             if (!m) { say(t, 'L’indice dei moduli è ancora in arrivo; riprova fra un momento.', 'note'); return t; }
-            t.studia = m.key; say(t, `${c.concetto}: apro il modulo «${m.titolo}», ${m.minuti} minuti.`, 'good'); return t;
+            t.studia = m.key; say(t, `${nomeConcetto(c.concetto)}: apro il modulo «${m.titolo}», ${m.minuti} minuti.`, 'good'); return t;
         }
         case 'PADRONANZA': case 'CONCETTI': {
             const n = padronanza ? contaPadronanza(padronanza) : null, d = padronanza ? concettiDeboli(padronanza) : [];
@@ -402,7 +404,7 @@ export function execute(t, input, { banks = [], catalogo = null, now = Date.now(
             say(t, ''); say(t, 'PADRONANZA DEI CONCETTI', 'title');
             say(t, `Da riprendere ${n.debole} · avviati ${n.avviato} · acquisiti ${n.saldo}; contano gli ultimi sei esiti di ciascuno.`);
             const elenco = t.daStudiare = d.slice(0, 12).map(c => ({ unita: c.unita, concetto: c.concetto }));
-            d.slice(0, 12).forEach((c, i) => say(t, `  ${i + 1}. ${c.concetto} · ${c.unita} · ${Math.round(c.quota * c.esiti)}/${c.esiti}`, 'bad', { studia: i + 1, elenco }));
+            d.slice(0, 12).forEach((c, i) => say(t, `  ${i + 1}. ${nomeConcetto(c.concetto)} · ${c.unita} · ${Math.round(c.quota * c.esiti)}/${c.esiti}`, 'bad', { studia: i + 1, elenco }));
             say(t, d.length ? 'STUDIA <n> apre il modulo; RECUPERO avvia la prova di ripasso.' : 'Nessun concetto debole.', 'note');
             return t;
         }

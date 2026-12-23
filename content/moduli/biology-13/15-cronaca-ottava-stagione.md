@@ -1,7 +1,7 @@
 ---
 id: m15
 titolo: L'ottava stagione nelle serre
-sottotitolo: Centotrentadue giorni, con la perdita del modulo due
+sottotitolo: Centoquaranta giorni, con la perdita del modulo due
 tipo: cronaca
 livello: base
 minuti: 35
@@ -11,7 +11,7 @@ fonti: Diario del programma di {{colonia}}, ottava stagione; Libro della galassi
 c-gr: g/9.81
 ---
 
-L'ottava stagione ha coperto una generazione completa di orzo, centotrentadue giorni locali, e il diario di Lars Mehlum ne conserva il resoconto.
+L'ottava stagione ha coperto una generazione completa di orzo, centoquaranta giorni locali, e il diario di Lars Mehlum ne conserva il resoconto.
 
 ## Primo giorno: la semina {#semina}
 
@@ -69,7 +69,7 @@ La quarta riga dipende dal differenziale: con sessantuno piante, scegliere il di
 
 Il ritardo della prima riga è attribuibile allo stress termico del quarantunesimo giorno, e il diario annota che il confronto con il controllo nello stesso modulo permette di distinguerlo da un effetto genetico.
 
-## Centotrentaduesimo giorno: il raccolto {#raccolto}
+## Centoquarantesimo giorno: il raccolto {#raccolto}
 
 | Grandezza della stagione | Valore |
 |---|---|

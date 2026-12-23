@@ -87,7 +87,7 @@ Dag Sørensen aggiunge una quarta regola, che considera la più importante: quan
 
 Il quaderno delle righe chiude il caso con un bilancio che Dag Sørensen considera equilibrato.
 
-**Quello che la vicenda è costata.** Quattro annunci ritirati, un danno di credibilità alla disciplina, e un numero considerevole di ore di telescopio spese su un bersaglio sfavorevole.
+**Quello che la vicenda è costata.** Tre annunci ritirati o respinti, un danno di credibilità alla disciplina, e un numero considerevole di ore di telescopio spese su un bersaglio sfavorevole.
 
 **Quello che ha prodotto.** I criteri di identificazione correnti, che sono molto più severi di quelli degli anni novanta, nascono in buona parte da questa discussione.
 
@@ -114,7 +114,7 @@ Le prime due righe descrivono le osservazioni degli anni novanta, che non poteva
 
 Il criterio vale per qualunque ricerca: prima di osservare conviene calcolare quale limite si raggiungerà, e verificare che sia confrontabile con quello che si vuole decidere.
 
-L'antenna dell'avamposto, con le sue trecentodieci ore, ha raggiunto $3\times10^{-12}$, cioè il bordo dell'utilità, e il registro annota che proseguire costerebbe migliaia di ore per un fattore due.
+L'antenna dell'avamposto, con le sue trecentodieci ore, ha raggiunto $3\times10^{-12}$, cioè il bordo dell'utilità, e il registro annota che proseguire costerebbe altre novecento ore circa per un fattore due.
 
 ## Domande {#esercizi}
 

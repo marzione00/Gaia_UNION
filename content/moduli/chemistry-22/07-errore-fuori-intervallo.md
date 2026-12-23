@@ -24,11 +24,11 @@ La soluzione fu preparata, il pH misurato risultò 5,05, e la vasca fu caricata.
 
 L'errore sta nella scelta della coppia invece che nel calcolo.
 
-A pH 5,0, cioè 2,2 unità sotto il pKa, il sistema fosfato è quasi interamente nella forma acida: su 160 parti di diidrogenofosfato ce n'è una di idrogenofosfato. Il serbatoio che assorbe gli acidi, cioè la base coniugata, è praticamente vuoto.
+A pH 5,0, cioè 2,2 unità sotto il pKa, il sistema fosfato è quasi interamente nella forma acida: su 160 parti di diidrogenofosfato ce n'è una di idrogenofosfato. Uno dei due serbatoi, la base coniugata, è praticamente vuoto, e la soluzione sta sull'orlo della propria curva, dove ogni aggiunta di base sposta molto il rapporto.
 
 La capacità tamponante lo quantifica. Con la formula di Van Slyke, a 2,2 unità dal pKa la capacità vale il due e mezzo per cento del massimo. Un tampone fosfato 0,050 molari a pH 5,0 ha una capacità di 0,00072 moli al litro per unità di pH, contro gli 0,0288 che avrebbe a pH 7,2.
 
-Le radici delle piantine rilasciano acidi organici e consumano nitrato, e il bilancio netto nella vasca di germinazione è basico, con circa 0,002 moli al litro al giorno. Il tampone poteva assorbirne meno della metà di un giorno.
+Le radici delle piantine rilasciano acidi organici e consumano nitrato, e il bilancio netto nella vasca di germinazione è basico, con circa 0,002 moli al litro al giorno. Per assorbirne poco più di un terzo di giornata il tampone doveva già spostarsi di un'unità intera di pH.
 
 ## Il pH misurato che ingannava {#ingannava}
 
@@ -69,7 +69,7 @@ Amara fa notare ai tecnici nuovi che la tentazione nasce dal magazzino: la coppi
 ::: esercizio Il rapporto assurdo [base]
 Perché un rapporto di una parte su centosessanta rende inutile un tampone?
 >>> soluzione
-Perché una delle due specie della coppia è presente in quantità trascurabile, quindi il serbatoio che assorbe le perturbazioni in quel verso è vuoto. Il pH è quello voluto e la capacità è quasi nulla.
+Perché una delle due specie della coppia è presente in quantità trascurabile, quindi basta una piccola aggiunta per cambiare il rapporto di parecchie volte. Il pH è quello voluto e la capacità è quasi nulla.
 :::
 
 ::: esercizio Il controllo che basta [medio]

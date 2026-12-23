@@ -56,7 +56,7 @@ Le creste si susseguono a intervalli regolari di {{Pa|2}} s. Il periodo si legge
 
 $$f = \frac1T = {{fa|2}}\un{Hz}.$$
 
-Un dettaglio della tabella va notato: gli istanti delle creste sono equidistanti anche se l'ampiezza diminuisce da una cresta all'altra. Il periodo è rimasto lo stesso mentre l'ampiezza calava di quasi un quarto. È la prova sperimentale dell'isocronismo per questo oscillatore, almeno entro l'intervallo di ampiezze osservato, e indica che la forza con cui l'albero tende a raddrizzarsi è proporzionale alla sua flessione, come nella legge di Hooke.
+Un dettaglio della tabella va notato: gli istanti delle creste sono equidistanti anche se l'ampiezza diminuisce da una cresta all'altra. Il periodo è rimasto lo stesso mentre l'ampiezza calava di oltre un quarto. È la prova sperimentale dell'isocronismo per questo oscillatore, almeno entro l'intervallo di ampiezze osservato, e indica che la forza con cui l'albero tende a raddrizzarsi è proporzionale alla sua flessione, come nella legge di Hooke.
 
 ## La rigidezza dell'albero {#rigidezza}
 
@@ -76,7 +76,7 @@ Poiché l'energia è proporzionale al quadrato dell'ampiezza, a ogni ciclo l'alb
 
 $$Q = \frac{2\pi}{1 - q^2} \approx {{Qa|0}}.$$
 
-È un valore intermedio: abbastanza alto perché l'albero oscilli per molti cicli dopo un colpo, abbastanza basso perché le oscillazioni si spengano in una decina di secondi.
+È un valore intermedio: abbastanza alto perché l'albero oscilli per molti cicli dopo un colpo, abbastanza basso perché le oscillazioni si spengano in circa mezzo minuto.
 
 ::: nota Lo smorzamento e il periodo
 Lo smorzamento allunga leggermente il periodo rispetto all'oscillatore ideale, ma per un fattore di qualità di qualche decina la correzione è inferiore a una parte su diecimila, del tutto invisibile in questa tabella. Il periodo misurato si può quindi usare come periodo dell'oscillatore ideale.

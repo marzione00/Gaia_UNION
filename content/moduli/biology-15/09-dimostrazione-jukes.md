@@ -156,7 +156,7 @@ La seconda riga si ottiene annullando la derivata, e corrisponde allo stato in c
 | tempo per dimezzare lo scarto da 1/4 | $\ln 2/4\alpha$ |
 | tempo per ridurlo al decimo | $\ln 10/4\alpha$ |
 
-L'ultima riga vale circa 2,3 volte la precedente, e il rapporto fra le due è la stessa regolarità che compare in ogni decadimento esponenziale, dalla radioattività allo smaltimento di una sostanza.
+L'ultima riga vale circa 3,3 volte la precedente, e il rapporto fra le due è la stessa regolarità che compare in ogni decadimento esponenziale, dalla radioattività allo smaltimento di una sostanza.
 
 ## Domande {#esercizi}
 

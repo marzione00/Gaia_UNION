@@ -35,7 +35,7 @@ Le voci seguono l'ordine dei moduli del pianeta, dai lanci al moto circolare. Og
 
 **Parabola di sicurezza.** La curva che racchiude tutte le traiettorie possibili con una data velocità di lancio. I punti sotto di essa si raggiungono con due angoli, quelli sulla curva con uno solo, quelli fuori con nessuno.
 
-**Velocità relativa.** La velocità di un oggetto misurata da un osservatore in moto, uguale alla differenza vettoriale fra la velocità dell'oggetto e quella dell'osservatore rispetto al suolo. Spiega la pioggia obliqua vista da un rover e il pacco che cade davanti al bersaglio.
+**Velocità relativa.** La velocità di un oggetto misurata da un osservatore in moto, uguale alla differenza vettoriale fra la velocità dell'oggetto e quella dell'osservatore rispetto al suolo. Spiega la pioggia obliqua vista da un rover e il pacco che cade oltre il bersaglio.
 
 ## Moto circolare {#circolare}
 
@@ -59,7 +59,7 @@ Le voci seguono l'ordine dei moduli del pianeta, dai lanci al moto circolare. Og
 
 **Resistenza dell'aria.** L'accelerazione opposta alla velocità prodotta dall'aria. Rende asimmetriche le traiettorie, accorcia le gittate e sposta sotto i 45 gradi l'angolo migliore.
 
-**Effetto Magnus.** La deviazione laterale di un oggetto che ruota su se stesso mentre vola nell'aria, come un pallone colpito di taglio.
+**Effetto Magnus.** La deviazione di un oggetto che ruota su se stesso mentre vola nell'aria, come un pallone colpito di taglio.
 
 **Idealizzazione.** Un modello che trascura consapevolmente alcuni effetti per rendere il problema risolubile: la parabola trascura aria, rotazione del proiettile, curvatura e rotazione del pianeta. Un'idealizzazione è utile finché gli effetti trascurati sono piccoli rispetto alla precisione che interessa.
 

@@ -26,7 +26,7 @@ c-cd: 0.5*co*600^2
 ---
 ## Tre osservatori e una tromba di sabbia {#tre}
 
-L'osservatorio in rovina a est della colonia ha ancora la sua cupola, senza più il telescopio, e un terrazzo da cui si domina la pianura. Ada Ferri ci porta la classe nelle giornate limpide. Quel pomeriggio, mentre i ragazzi disegnano il profilo delle dune, una tromba di sabbia attraversa la pianura, una colonna sottile e rotante che avanza a passo d'uomo. Nello stesso momento il rover di Selin Aydın passa sulla pista ai piedi dell'osservatorio, diretto verso est, e un drone di Kwame Mensah sorvola la scena.
+L'osservatorio in rovina a est della colonia ha ancora la sua cupola, senza più il telescopio, e un terrazzo da cui si domina la pianura. Ada Ferri ci porta la classe nelle giornate limpide. Quel pomeriggio, mentre i ragazzi disegnano il profilo delle dune, una tromba di sabbia attraversa la pianura, una colonna sottile e rotante che avanza veloce come un corridore. Nello stesso momento il rover di Selin Aydın passa sulla pista ai piedi dell'osservatorio, diretto verso est, e un drone di Kwame Mensah sorvola la scena.
 
 Ada chiede alla classe di descrivere il moto della tromba di sabbia. I ragazzi sul terrazzo la vedono muoversi verso nord-est a circa 6 metri al secondo. Selin, che guida verso est a 10 metri al secondo, la vede invece spostarsi all'indietro e verso nord, cioè verso nord-ovest. Kwame, fermo in volo sopra la pianura, la vede come i ragazzi. Tre osservatori, tre descrizioni, e nessuna sbagliata. La velocità di un oggetto ha senso soltanto rispetto a un riferimento, e questo capitolo mostra come passare da un riferimento all'altro senza perdere coerenza.
 

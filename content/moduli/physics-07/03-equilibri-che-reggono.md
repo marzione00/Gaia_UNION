@@ -51,7 +51,7 @@ $$ F = -k\,x , $$
 
 dove $x$ è lo spostamento dalla posizione di equilibrio e $k$ una costante che misura la rigidità del richiamo. Per la biglia nella ciotola, la costante dipende dalla curvatura del fondo; per una molla vera, dal materiale e dalla forma della spirale; per il ponte di un traghetto che beccheggia, dalla forma dello scafo.
 
-La conseguenza di una forza di richiamo proporzionale allo spostamento è un moto oscillatorio. La biglia lasciata andare dal bordo della ciotola scende, supera il fondo, risale dall'altra parte, si ferma, torna indietro, e oscilla attorno al fondo. Se il fondo della ciotola è una calotta sferica di raggio 50 cm, e la biglia scivola senza rotolare, l'oscillazione ha un periodo di circa {{pb|2}} s, lo stesso di un pendolo lungo mezzo metro.
+La conseguenza di una forza di richiamo proporzionale allo spostamento è un moto oscillatorio. La biglia lasciata andare da un punto vicino al fondo della ciotola scende, supera il fondo, risale dall'altra parte, si ferma, torna indietro, e oscilla attorno al fondo. Se il fondo della ciotola è una calotta sferica di raggio 50 cm, e la biglia scivola senza rotolare, le piccole oscillazioni hanno un periodo di circa {{pb|2}} s, lo stesso di un pendolo lungo mezzo metro.
 
 ## La molla e le sue oscillazioni {#molla}
 
@@ -67,7 +67,7 @@ $$ T = 2\pi\sqrt{\frac{m}{k}} . $$
 
 Con i numeri di Mei il periodo vale circa {{ps|3}} s. Il periodo ha tre proprietà che si verificano facilmente. Cresce con la radice della massa: con una massa quattro volte maggiore, 1,6 chilogrammi, raddoppia, e diventa circa {{ps2|2}} s. Diminuisce con la radice della costante: una molla più rigida oscilla più in fretta. Ed è indipendente dall'ampiezza, almeno finché la molla segue la legge di Hooke: un'oscillazione di un centimetro e una di cinque durano lo stesso tempo.
 
-Il periodo è anche indipendente dalla gravità. La stessa molla con la stessa massa oscilla con lo stesso periodo sulla Terra, su {{pianeta}} e su una stazione in orbita, dove la massa non pesa affatto. La gravità cambia soltanto la posizione di equilibrio, l'allungamento iniziale. Per questo, sulle stazioni orbitali, gli astronauti si pesano con una molla che oscilla: dal periodo ricavano la massa.
+Il periodo è anche indipendente dalla gravità. La stessa molla con la stessa massa oscilla con lo stesso periodo sulla Terra, su {{pianeta}} e su una stazione in orbita, dove la massa ha un peso apparente nullo. La gravità cambia soltanto la posizione di equilibrio, l'allungamento iniziale. Per questo, sulle stazioni orbitali, gli astronauti si pesano con una molla che oscilla: dal periodo ricavano la massa.
 
 ## L'aria densa smorza {#smorzamento}
 

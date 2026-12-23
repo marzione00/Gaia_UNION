@@ -17,7 +17,7 @@ c-mco2: pPa/g*4*pi*(R*1000)^2*co2*44/28.5
 ---
 ## Il vento sulle dune {#dune}
 
-Sulla costa a sud di {{colonia}} il vento modella dune a mezzaluna, le barcane, che avanzano lentamente con le punte rivolte sottovento. Ingibjörg Eiríksdóttir vi accompagna un gruppo di studenti per installare un anemometro. Mentre lavorano, la sabbia scorre sulle tute rigide spinta da un vento di tre metri al secondo, che nell'aria densa spinge come un vento forte terrestre. Una studentessa chiede quanto pesi tutta quell'aria. Ingibjörg risponde con una stima in quattro passi.
+Sulla costa a sud di {{colonia}} il vento modella dune a mezzaluna, le barcane, che avanzano lentamente con le punte rivolte sottovento. Ingibjörg Eiríksdóttir vi accompagna un gruppo di studenti per installare un anemometro. Mentre lavorano, la sabbia scorre sulle tute rigide spinta da un vento di tre metri al secondo, che nell'aria densa spinge come un vento forte terrestre. Una studentessa chiede quanto pesi tutta quell'aria. Ingibjörg risponde con una stima in cinque passi.
 
 ## Primo passo: la colonna d'aria {#colonna}
 

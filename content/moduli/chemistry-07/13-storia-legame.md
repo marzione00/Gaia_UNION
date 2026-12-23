@@ -50,5 +50,5 @@ Due cubi possono condividere al massimo una faccia, cioè quattro elettroni, due
 ::: esercizio Spin opposti [base]
 Che cosa trovarono Heitler e London per due atomi di idrogeno con gli spin degli elettroni paralleli, e perché il risultato è importante?
 >>> soluzione
-Trovarono che l'energia cresce a ogni distanza, cioè che gli atomi si respingono. Il legame si forma soltanto con spin opposti: è la spiegazione quantistica della coppia di elettroni di Lewis.
+Trovarono che l'energia cresce a mano a mano che gli atomi si avvicinano, cioè che si respingono a ogni distanza. Il legame si forma soltanto con spin opposti: è la spiegazione quantistica della coppia di elettroni di Lewis.
 :::

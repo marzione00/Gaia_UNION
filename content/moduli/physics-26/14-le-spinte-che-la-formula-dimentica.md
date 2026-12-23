@@ -29,7 +29,7 @@ Questo effetto ha una storia istruttiva. Le sonde Pioneer 10 e 11, lanciate all'
 
 ## Gli asteroidi che derivano {#yarkovsky}
 
-Lo stesso rinculo termico agisce sugli asteroidi. Un asteroide che ruota si scalda di giorno e riemette il calore con un ritardo, quando la superficie riscaldata è già girata verso il pomeriggio. L'emissione non è simmetrica, e produce una piccola spinta che, a seconda del verso della rotazione, allarga o restringe l'orbita. È l'effetto Yarkovsky, dal nome dell'ingegnere russo che lo propose intorno al 1900. Per un asteroide di qualche centinaio di metri cambia il semiasse dell'orbita di qualche centinaio di metri all'anno, e fu misurato per la prima volta con il radar nel 2003, per l'asteroide Golevka. Lo stesso effetto, agendo sulla rotazione, può far girare gli asteroidi piccoli sempre più in fretta.
+Lo stesso rinculo termico agisce sugli asteroidi. Un asteroide che ruota si scalda di giorno e riemette il calore con un ritardo, quando la superficie riscaldata è già girata verso il pomeriggio. L'emissione non è simmetrica, e produce una piccola spinta che, a seconda del verso della rotazione, allarga o restringe l'orbita. È l'effetto Yarkovsky, dal nome dell'ingegnere russo che lo propose intorno al 1900. Per un asteroide di qualche centinaio di metri cambia il semiasse dell'orbita di cento o qualche centinaio di metri all'anno, e fu misurato per la prima volta con il radar nel 2003, per l'asteroide Golevka. Lo stesso effetto, agendo sulla rotazione, può far girare gli asteroidi piccoli sempre più in fretta.
 
 ## La luce che frena {#frena}
 

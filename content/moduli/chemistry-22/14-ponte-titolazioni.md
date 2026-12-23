@@ -32,7 +32,7 @@ Il quaderno dei tamponi riporta la tabella che mette in corrispondenza le due le
 
 ## Perché il salto è ripido {#ripido}
 
-La pendenza della curva è l'inverso della capacità tamponante, e questo collega in una riga i due capitoli.
+La pendenza della curva è l'inverso della capacità tamponante, e questo collega in una riga i due moduli.
 
 $$\frac{\mathrm{d\,pH}}{\mathrm{d}n} = \frac{1}{\beta} .$$
 
@@ -44,7 +44,7 @@ L'altezza del salto dipende da tre fattori, e saperli è ciò che distingue una 
 
 La forza dell'acido: un acido più debole dà un salto più basso, perché il pH al punto di equivalenza è più basico e quello prima dell'equivalenza è più alto.
 
-La concentrazione: diluendo, il salto si accorcia, perché il pH all'equivalenza si avvicina a 7 e il tratto tamponato resta dov'è.
+La concentrazione: diluendo, il salto si accorcia, perché il pH oltre l'equivalenza si abbassa e il tratto tamponato resta dov'è.
 
 La presenza di altri equilibri, che aggiungono capacità e appiattiscono la curva.
 
@@ -56,7 +56,7 @@ Per un acido monoprotico, la condizione si traduce in un prodotto fra costante e
 
 Le soluzioni sono tre, e tutte si usano nel laboratorio di {{colonia}}.
 
-La prima è cambiare solvente. In un solvente meno basico dell'acqua, gli acidi deboli appaiono più forti, e la titolazione in acido acetico glaciale permette di titolare basi che in acqua sono illeggibili.
+La prima è cambiare solvente. In un solvente più basico dell'acqua gli acidi deboli appaiono più forti, e in uno più acido lo appaiono le basi deboli: la titolazione in acido acetico glaciale permette di titolare basi che in acqua sono illeggibili.
 
 La seconda è aggiungere un reagente che complessi uno dei prodotti, spostando l'equilibrio. Per l'acido borico si aggiunge mannitolo, che forma un complesso con il borato e rende l'acido molto più forte: il pKa apparente scende da 9,24 a circa 5,2, e la titolazione diventa netta.
 

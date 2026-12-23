@@ -82,7 +82,7 @@ Le vie d'uscita proposte sono tre.
 
 **Seconda via: la replicazione tollera un poco di mescolanza.** Se il blocco rallenta invece di fermare, catene lunghe si formano comunque, con velocità ridotta, e la selezione fa il resto.
 
-**Terza via: il primo replicante non era un acido nucleico.** Polimeri con scheletri achirali, come i peptidi con legami diversi o gli acidi nucleici peptidici, sono immuni dall'inibizione incrociata e potrebbero aver preceduto l'RNA.
+**Terza via: il primo replicante non era un acido nucleico.** Polimeri con scheletri achirali, come gli acidi nucleici peptidici, sono immuni dall'inibizione incrociata e potrebbero aver preceduto l'RNA.
 
 | Via d'uscita | Che cosa richiede | Verificabile |
 |---|---|---|
@@ -100,7 +100,7 @@ Misurare gli eccessi nei ghiacci non amplificati dice quanto eccesso l'ambiente 
 
 Se quel valore fosse dell'ordine del dieci per cento, la prima via d'uscita diventerebbe superflua, perché l'eccesso arriverebbe già pronto.
 
-Se fosse dell'ordine dello 0,1 per cento, come le misure nei crateri in ombra suggeriscono, servirebbe comunque un'amplificazione locale, e il problema resterebbe aperto.
+Se fosse dell'ordine di qualche decimo di per cento, come le misure nei crateri in ombra suggeriscono, servirebbe comunque un'amplificazione locale, e il problema resterebbe aperto.
 
 Il dato attuale, 0,4 per cento nei ghiacci mai esposti, è dalla parte della seconda possibilità.
 

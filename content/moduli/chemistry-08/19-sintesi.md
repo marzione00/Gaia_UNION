@@ -35,7 +35,7 @@ Metano, ammoniaca e acqua. I quattro gruppi di elettroni hanno sempre una dispos
 | 4 | 2 | $\mathrm{AX_2E_2}$ | piegata | $\mathrm{H_2O}$ |
 | 5 | 0 | $\mathrm{AX_5}$ | bipiramide trigonale | $\mathrm{PCl_5}$ |
 | 5 | 1 | $\mathrm{AX_4E}$ | altalena | $\mathrm{SF_4}$ |
-| 5 | 2 | $\mathrm{AX_3E_2}$ | a T | $\mathrm{ClF_3}$ |
+| 5 | 2 | $\mathrm{AX_3E_2}$ | forma a T | $\mathrm{ClF_3}$ |
 | 5 | 3 | $\mathrm{AX_2E_3}$ | lineare | $\mathrm{XeF_2}$ |
 | 6 | 0 | $\mathrm{AX_6}$ | ottaedrica | $\mathrm{SF_6}$ |
 | 6 | 1 | $\mathrm{AX_5E}$ | piramide quadrata | $\mathrm{BrF_5}$ |

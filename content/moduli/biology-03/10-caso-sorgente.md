@@ -7,7 +7,7 @@ livello: applica
 minuti: 45
 luogo: raro:sorgente
 concetti: crescita e divisione delle vescicole; vescicola; acidi grassi; concentrazione micellare critica; ambienti per l'origine delle membrane
-fonti: B. Damer, D. Deamer, The Hot Spring Hypothesis for an Origin of Life, Astrobiology 20 (2020) 429-452; D. W. Deamer, The First Living Systems: A Bioenergetic Perspective, Microbiology and Molecular Biology Reviews 61 (1997) 239-261; S. E. Maurer, D. W. Deamer, Self-Assembly of Amphiphilic Molecules, Life 1 (2011) 34-48; Libro della galassia, capitolo «Membrane e protocellule», sezione «Ambienti per l'origine delle membrane»
+fonti: B. Damer, D. Deamer, The Hot Spring Hypothesis for an Origin of Life, Astrobiology 20 (2020) 429-452; D. W. Deamer, The First Living Systems: A Bioenergetic Perspective, Microbiology and Molecular Biology Reviews 61 (1997) 239-261; I. A. Chen, P. Walde, From Self-Assembled Vesicles to Protocells, Cold Spring Harbor Perspectives in Biology 2 (2010) a002170; Libro della galassia, capitolo «Membrane e protocellule», sezione «Dove si sono formate le prime protocellule»
 ---
 
 ## L'osservazione {#osservazione}
@@ -30,7 +30,7 @@ Anselm Weiss ha seguito un ciclo completo prelevando campioni ogni ora, e il ris
 | 13, minimo | 2,4 | pellicola secca | nessuna, struttura lamellare |
 | 15, riempimento | 290 | 2,8 | 2×10⁷ |
 
-La riga più interessante è l'ultima. Dopo il riempimento la concentrazione torna al valore iniziale, e il numero di vescicole per millilitro è cinquanta volte maggiore di quello di partenza.
+La riga più interessante è l'ultima. Dopo il riempimento la concentrazione torna vicina al valore iniziale, e il numero di vescicole per millilitro è cinquanta volte maggiore di quello di partenza.
 
 Il ciclo, quindi, moltiplica le vescicole.
 
@@ -40,7 +40,7 @@ Il quaderno dei confini descrive il ciclo in quattro fasi.
 
 **Concentrazione.** L'evaporazione porta gli acidi grassi sopra la concentrazione critica, e le vescicole si formano e crescono.
 
-**Essiccamento.** Sotto il livello di acqua libera, le vescicole si fondono in una struttura lamellare: strati di doppi strati impilati, separati da film sottili d'acqua.
+**Essiccamento.** Quando l'acqua libera finisce, le vescicole si fondono in una struttura lamellare: strati di doppi strati impilati, separati da film sottili d'acqua.
 
 **Intrappolamento.** Fra gli strati restano le molecole disciolte nella pozza, comprese quelle organiche più grandi, a concentrazione altissima.
 
@@ -98,7 +98,7 @@ Il valore del caso sta nel mostrare un ambiente naturale che compie spontaneamen
 
 Le pozze di questo pianeta producono contenitori, li riempiono, e favoriscono la formazione di polimeri al loro interno, senza che nulla di vivo intervenga.
 
-Il salto che manca, dalla formazione casuale alla copia, è quello che il resto del capitolo di biologia affronta.
+Il salto che manca, dalla formazione casuale alla copia, è quello che il resto del libro di biologia affronta.
 
 ## Il confronto con gli ambienti terrestri {#terrestri}
 
@@ -149,7 +149,7 @@ Concentrazione per evaporazione sopra la soglia critica; essiccamento con fusion
 :::
 
 ::: esercizio La moltiplicazione [medio]
-Perché dopo un ciclo le vescicole sono cinquanta volte più numerose a parità di concentrazione?
+Perché dopo un ciclo le vescicole sono cinquanta volte più numerose a concentrazione quasi uguale?
 >>> soluzione
 Perché la struttura lamellare secca si frammenta in moltissime vescicole piccole al momento della reidratazione, invece di ricostituire quelle grandi di partenza.
 :::

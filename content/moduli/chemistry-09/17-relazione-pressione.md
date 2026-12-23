@@ -45,11 +45,11 @@ Il valore delle tabelle, nello stesso intervallo di temperature, è circa 40,9 k
 
 ## Il confronto con i legami a idrogeno {#confronto}
 
-L'entalpia di vaporizzazione misurata è più del doppio di quella di un liquido apolare di massa molare simile, come il metano liquido, che ne ha circa 8. È l'energia necessaria per rompere la rete di legami a idrogeno del liquido: ogni molecola d'acqua, nel liquido, partecipa in media a poco meno di quattro legami, ciascuno condiviso con una vicina. Dividendo l'entalpia di vaporizzazione per due legami a molecola, si ottengono circa 20 kilojoule per legame, vicino all'energia di un legame a idrogeno misurata nel dimero dell'acqua.
+L'entalpia di vaporizzazione misurata è circa cinque volte quella di un liquido apolare di massa molare simile, come il metano liquido, che ne ha circa 8. È l'energia necessaria per rompere la rete di legami a idrogeno del liquido: ogni molecola d'acqua, nel liquido, partecipa in media a poco meno di quattro legami, ciascuno condiviso con una vicina. Dividendo l'entalpia di vaporizzazione per due legami a molecola, si ottengono circa 20 kilojoule per legame, vicino all'energia di un legame a idrogeno misurata nel dimero dell'acqua.
 
 ## La previsione per l'esterno {#previsione}
 
-Prolungando la retta fino alla pressione di {{pianeta}}, circa {{pBar|1}} bar, la classe prevede una temperatura di ebollizione di circa 188 gradi. Il valore delle tabelle del vapore a quella pressione è circa 190 gradi: il prolungamento, su un intervallo quattro volte più lungo di quello misurato, sbaglia di un paio di gradi, perché l'entalpia di vaporizzazione diminuisce un poco quando la temperatura sale. La conclusione pratica è chiara: un motore raffreddato ad acqua in un circuito aperto all'aria di {{pianeta}} non farebbe mai bollire la sua acqua, e una pentola all'aperto cuoce come una pentola a pressione.
+Prolungando la retta fino alla pressione di {{pianeta}}, circa {{pBar|1}} bar, la classe prevede una temperatura di ebollizione di circa 188 gradi. Il valore delle tabelle del vapore a quella pressione è circa 190 gradi: il prolungamento, fino a una pressione quattro volte più alta di quelle misurate, sbaglia di un paio di gradi, perché l'entalpia di vaporizzazione diminuisce un poco quando la temperatura sale. La conclusione pratica è chiara: un motore raffreddato ad acqua in un circuito aperto all'aria di {{pianeta}} non farebbe mai bollire la sua acqua, e una pentola all'aperto cuoce come una pentola a pressione.
 
 ## Il confronto con la regola di Trouton {#trouton}
 

@@ -72,7 +72,7 @@ export class ActivityUI{
   f.render(kind+':'+(['cards','fit','steps'].includes(kind)?this.round:kind==='bisection'?this.task:kind==='ionic'?this.compound:this.mode),this.focusToken);
  }
  /** Three-button header to move between the items of an activity. */
- pager(f,prefix,label,index,n,done,go,what){const m=/^(Problema|Composto)/.test(what),end=m?'o':'a';f.buttons([{id:`act-${prefix}-prev`,label:'◂',action:()=>go(-1),aria:what+' precedente'},{id:`act-${prefix}-index`,label:`${label} ${index+1} / ${n}${done?' ✓':''}`,action:()=>{},aria:`${what} ${index+1} di ${n}${done?', risolt'+end:''}`},{id:`act-${prefix}-next`,label:'▸',action:()=>go(1),aria:what+' successiv'+end}],40);}
+ pager(f,prefix,label,index,n,done,go,what){const m=/^(Problema|Composto)/.test(what);f.buttons([{id:`act-${prefix}-prev`,label:'◂',action:()=>go(-1),aria:what+' precedente'},{id:`act-${prefix}-index`,label:`${label} ${index+1} / ${n}${done?' ✓':''}`,action:()=>{},aria:`${what} ${index+1} di ${n}${done?(m?', risolto':', risolta'):''}`},{id:`act-${prefix}-next`,label:'▸',action:()=>go(1),aria:what+(m?' successivo':' successiva')}],40);}
  // ---------- Cards: classify or order ----------
  cards(f,state,def){
   const n=def.rounds.length,r=def.rounds[this.round%n],go=k=>{this.round=(this.round+k+n)%n;this.resetRound();};

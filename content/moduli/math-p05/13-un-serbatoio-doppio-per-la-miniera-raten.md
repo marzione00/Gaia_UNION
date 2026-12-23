@@ -23,7 +23,7 @@ La terza è un nuovo serbatoio cubico, con spigolo $\ell$ tale che $\ell^3=8{,}1
 
 ## Uno spigolo che non si costruisce {#delo}
 
-Kesiro ricorda che la duplicazione del cubo è impossibile. Ermelinda precisa che cosa dice il teorema. Il numero $\sqrt[3]2$ ha polinomio minimo $x^3-2$, di grado 3, e una lunghezza costruibile con riga e compasso ha grado potenza di 2. L'officina della colonia però lavora con altri strumenti. Taglia le lamiere con una macchina a controllo numerico che legge una lunghezza scritta in millimetri, con una tolleranza di un millimetro. Il teorema dice che lo spigolo esatto non si ottiene con un numero finito di mosse di quegli strumenti; all'officina basta un numero decimale abbastanza vicino.
+Kesiro ricorda che la duplicazione del cubo è impossibile. Ermelinda precisa che cosa dice il teorema. Il numero $\sqrt[3]2$ ha polinomio minimo $x^3-2$, di grado 3, e una lunghezza costruibile con riga e compasso ha grado potenza di 2. L'officina della colonia però lavora con altri strumenti. Taglia le lamiere con una macchina a controllo numerico che legge una lunghezza scritta in millimetri, con una tolleranza di un millimetro. Il teorema dice che lo spigolo esatto non si ottiene con un numero finito di mosse di riga e compasso; all'officina basta un numero decimale abbastanza vicino.
 
 Il polinomio $x^3-2$ ha tre radici: una reale, $\sqrt[3]2\approx1{,}26$, e due complesse coniugate, ottenute moltiplicando la radice reale per le radici cubiche non reali dell'unità. Le tre radici sono i coniugati algebrici di $\sqrt[3]2$, e soltanto una è una lunghezza. Il calcolo deve trovare quella.
 
@@ -70,5 +70,5 @@ Il cubo ha superficie $6\cdot2{,}016^2\approx24{,}39$ metri quadrati. La scatola
 ::: esercizio Lo spigolo di un serbatoio triplo [medio]
 Quale spigolo dovrebbe avere un serbatoio cubico di volume triplo rispetto a quelli della miniera? Usa due passi di Newton per $x^3-3$ partendo da $1{,}4$.
 >>> soluzione
-La formula è $x\mapsto(2x+3/x^2)/3$. Da $1{,}4$ si ottiene circa $1{,}4435$, poi circa $1{,}44225$, vicino a $\sqrt[3]3\approx1{,}44225$. Lo spigolo è $1{,}6\cdot1{,}44225\approx2{,}308$ metri, più alto del soffitto della sala pompe.
+La formula è $x\mapsto(2x+3/x^2)/3$. Da $1{,}4$ si ottiene circa $1{,}4435$, poi circa $1{,}44225$, vicino a $\sqrt[3]3\approx1{,}44225$. Lo spigolo è $1{,}6\cdot1{,}44225\approx2{,}308$ metri, sotto il soffitto della sala pompe ma più largo dello spazio fra i pilastri.
 :::

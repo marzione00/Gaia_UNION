@@ -7,7 +7,7 @@ livello: approfondisci
 minuti: 40
 luogo: sito:miniera-abbandonata
 concetti: coerenza; sovrapposizione e fase; interferometro di Michelson; misure di lunghezza con la luce; onde gravitazionali
-fonti: Libro della galassia, capitolo «Interferenza e interferometri», paragrafi «Fase, cammino e coerenza», «Misurare con le frange» e «Le onde gravitazionali»
+fonti: Libro della galassia, capitolo «Interferenza e interferometri», paragrafi «Fase, cammino e coerenza», «L'interferometro di Michelson» e «Onde gravitazionali: LIGO e Virgo»
 c-nph: 1*1.064e-6/(6.626e-34*3e8)*1e-3/1e15
 c-dphi: 1/sqrt(nph*1e15)*1e9
 c-dx: 1/sqrt(nph*1e15)*1.064e-6/(4*pi)*1e15

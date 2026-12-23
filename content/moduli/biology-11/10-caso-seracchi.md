@@ -28,7 +28,7 @@ La parete è un archivio: gli strati si leggono dall'alto verso il basso come pa
 
 La seconda riga si misura contando gli strati stagionali, visibili perché la polvere depositata durante l'estate locale scurisce la superficie prima che il nuovo ghiaccio la copra.
 
-L'età dello strato più basso si ottiene dividendo l'altezza per l'accumulo, e il valore di cinquemila anni locali corrisponde a settemilaseicento anni terrestri.
+L'età dello strato più basso si ottiene dividendo l'altezza per l'accumulo, e il valore di cinquemila anni locali corrisponde a quasi settemilasettecento anni terrestri.
 
 ## Che cosa il laboratorio si aspettava {#attese}
 
@@ -127,7 +127,7 @@ La terza riga è quella che invalida la datazione locale, perché il ghiaccio ri
 | quinto | 1,8 | da evitare sotto i 10 m |
 | ottavo | 4,1 | inadatta |
 
-La quarta riga descrive un fronte che la campagna ha abbandonato dopo due giorni, e il registro delle lettere annota che la decisione fu presa dopo che tre carote su tre avevano mostrato il tracciante nel nucleo.
+La quarta riga descrive un fronte che la campagna ha abbandonato dopo due giorni, e il registro delle lettere annota che la decisione fu presa dopo che le prime due carote avevano mostrato il tracciante nel nucleo.
 
 La frequenza delle lenti dipende dall'esposizione: i fronti rivolti verso il sole ricevono più radiazione e fondono in superficie durante l'estate locale, mentre quelli in ombra restano asciutti.
 
@@ -137,9 +137,9 @@ La frequenza delle lenti dipende dall'esposizione: i fronti rivolti verso il sol
 | di taglio | 1,1 |
 | in ombra | 0,3 |
 
-La tavola ha cambiato il criterio di scelta dei siti, e dalla quinta stagione la campagna visita soltanto fronti in ombra oppure di taglio.
+La tavola ha cambiato il criterio di scelta dei siti, e dalla sesta stagione la campagna visiterà soltanto fronti in ombra oppure di taglio.
 
-Il costo è logistico, perché i fronti in ombra si trovano sul lato settentrionale della valle, dove l'accesso richiede due ore di marcia in più, e il registro giudica il cambio conveniente avendo portato gli scarti per tracciante dal dodici al quattro per cento.
+Il costo è logistico, perché i fronti in ombra si trovano sul lato settentrionale della valle, dove l'accesso richiede due ore di marcia in più, e il registro giudica il cambio conveniente, perché nei fronti in ombra gli scarti per tracciante sono stati il due per cento contro il nove degli altri.
 
 ## Domande {#esercizi}
 

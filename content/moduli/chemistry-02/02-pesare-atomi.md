@@ -7,7 +7,7 @@ livello: applica
 minuti: 50
 luogo: sito:osservatorio
 concetti: unità di massa atomica; spettrometria di massa; abbondanza isotopica; massa atomica media; isotopi; ioni
-fonti: T. Prohaska e altri, Standard atomic weights of the elements 2021 (IUPAC Technical Report), Pure and Applied Chemistry 94 (2022) 573-600; J. Meija e altri, Isotopic compositions of the elements 2013 (IUPAC Technical Report), Pure and Applied Chemistry 88 (2016) 293-306; M. Wang e altri, The AME 2020 atomic mass evaluation, Chinese Physics C 45 (2021) 030003; Libro della galassia, capitolo «Atomi, isotopi e massa media», paragrafi «Spettrometria» e «Massa media»
+fonti: T. Prohaska e altri, Standard atomic weights of the elements 2021 (IUPAC Technical Report), Pure and Applied Chemistry 94 (2022) 573-600; J. Meija e altri, Isotopic compositions of the elements 2013 (IUPAC Technical Report), Pure and Applied Chemistry 88 (2016) 293-306; M. Wang e altri, The AME 2020 atomic mass evaluation, Chinese Physics C 45 (2021) 030003; Libro della galassia, capitolo «Atomi, isotopi e massa media», paragrafi «Lo spettrometro di massa» e «La massa atomica media»
 c-m24: 24*1.66054e-27
 c-v: 3000
 c-b: 0.5

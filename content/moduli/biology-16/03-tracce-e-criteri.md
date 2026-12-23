@@ -189,7 +189,7 @@ L'ultima riga discende dalle tre precedenti, e il suo valore si mantiene pressoc
 
 | Dato corrispondente su {{pianeta}} | Valore |
 |---|---|
-| $\delta$ dei carbonati misurati | da −2 a +1 ‰ |
+| $\delta$ dei carbonati misurati | da −5,8 a −5,0 ‰ |
 | $\delta$ del carbonio di origine vulcanica | −5,4 ‰ |
 | frazione organica richiesta dal bilancio | compatibile con zero |
 
@@ -198,7 +198,7 @@ La terza riga è l'argomento più generale fra quelli raccolti dal programma: su
 | Portata dell'argomento | Contenuto |
 |---|---|
 | riguarda l'intero pianeta | sì, invece di un singolo affioramento |
-| sensibile a biosfere piccole | no, una frazione sotto il due per cento resta invisibile |
+| sensibile a biosfere piccole | no, una frazione sotto il tre per cento resta invisibile |
 | indipendente dalla morfologia | sì |
 
 La seconda riga ne segna il limite, e il quaderno lo riporta accanto al risultato: il bilancio esclude una biosfera che abbia sepolto carbonio su scala planetaria, e tace su popolazioni limitate a pochi ambienti. Per quelle restano i criteri campione per campione, che il programma applica alle strutture del fiume caldo e alle croste della riva. Il quaderno tiene i due livelli di argomento separati, perché rispondono a domande diverse e hanno portate diverse, e cita entrambi in ogni relazione che tratti la questione.

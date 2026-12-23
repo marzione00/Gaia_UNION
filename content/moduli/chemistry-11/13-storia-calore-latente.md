@@ -39,7 +39,7 @@ Nel 1954 la Conferenza generale dei pesi e delle misure scelse il punto triplo d
 
 ## Che cosa insegna la storia {#lezione}
 
-Gli studenti notano che quasi tutto è cominciato da osservazioni semplici: una bottiglia che gela di colpo, un pezzo di ghiaccio che fonde lentamente, un liquido la cui superficie scompare. Il calore latente, che oggi si misura con strumenti che pesano milligrammi, nacque dall'attenzione di Black per ciò che il termometro non mostrava. Kaito chiude il congelatore: la bottiglia, ora piena di ghiaccio, è tornata a zero gradi esatti, e lo resterà finché tutta l'acqua non sarà gelata.
+Gli studenti notano che quasi tutto è cominciato da osservazioni semplici: una bottiglia che gela di colpo, un pezzo di ghiaccio che fonde lentamente, un liquido la cui superficie scompare. Il calore latente, che oggi si misura con strumenti che lavorano su pochi milligrammi, nacque dall'attenzione di Black per ciò che il termometro non mostrava. Kaito chiude il congelatore: la bottiglia, ora piena di aghi di ghiaccio, è tornata a zero gradi esatti, e lo resterà finché tutta l'acqua non sarà gelata.
 
 ## La bottiglia, spiegata {#bottiglia}
 

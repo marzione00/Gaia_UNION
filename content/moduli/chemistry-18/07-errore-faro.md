@@ -13,9 +13,9 @@ fonti: K. J. Laidler, Chemical Kinetics, 3ª edizione, Harper and Row, 1987, cap
 
 Il faro che segna l'imbocco della valle di {{pianeta}} tiene una scorta di reagente per il generatore chimico di riserva, e il custode deve dichiarare ogni semestre quanto ne resta attivo. Il registro riporta, con la data di tre mesi fa, questo calcolo:
 
-«Scorta conservata a 2 gradi invece che a 12. Energia di attivazione 85 kJ/mol. Rapporto fra le velocità: $\exp[(85\,000/8{,}314)(1/12 - 1/2)] = \exp(-42\,600)$. Decadimento praticamente nullo. Scorta dichiarata integra.»
+«Scorta conservata a 2 gradi invece che a 12. Energia di attivazione 85 kJ/mol. Rapporto fra le velocità: $\exp[(85\,000/8{,}314)(1/12 - 1/2)] = \exp(-4260)$. Decadimento praticamente nullo. Scorta dichiarata integra.»
 
-Ingvild Rasch porta la pagina in classe, e la prima reazione degli studenti è una risata: un esponente di meno quarantaduemila non ha nessun significato fisico.
+Ingvild Rasch porta la pagina in classe, e la prima reazione degli studenti è una risata: un esponente di meno quattromiladuecentosessanta è privo di significato fisico.
 
 ## Dove sta l'errore {#errore}
 
@@ -39,7 +39,7 @@ Con un tempo di dimezzamento di 40 giorni a 12 gradi, a 2 gradi diventa di 148 g
 
 ## Perché nessuno se n'era accorto {#accorto}
 
-La classe discute il punto che Ingvild considera più istruttivo. L'errore stava in piena vista, perché l'esponente di meno quarantaduemila era scritto sul registro. Nessuno lo aveva letto come assurdo, perché il risultato finale, «decadimento praticamente nullo», era quello che il custode si aspettava.
+La classe discute il punto che Ingvild considera più istruttivo. L'errore stava in piena vista, perché l'esponente di meno quattromiladuecentosessanta era scritto sul registro. Nessuno lo aveva letto come assurdo, perché il risultato finale, «decadimento praticamente nullo», era quello che il custode si aspettava.
 
 È l'errore che si riconosce con un controllo di plausibilità, e Ingvild ne enuncia tre per le formule con esponenziali.
 
@@ -53,7 +53,7 @@ Un risultato che conferma esattamente ciò che si sperava va controllato due vol
 
 La pagina del registro ha ora, in testa, tre righe stampate: la temperatura nell'equazione di Arrhenius è in kelvin; il rapporto fra due costanti si calcola con la differenza dei reciproci delle temperature assolute; un esponente oltre cinquanta in valore assoluto indica un errore.
 
-Sotto, il custode successivo ha aggiunto la tabella dei fattori di rallentamento per le tre temperature di conservazione disponibili al faro, calcolata una volta per tutte e verificata da Olof Lindén.
+Sotto, il custode successivo ha aggiunto la tabella dei fattori di rallentamento per le temperature di conservazione disponibili al faro, calcolata una volta per tutte e verificata da Olof Lindén.
 
 ## Il conto rifatto per tutte le temperature {#tabella}
 
@@ -63,10 +63,10 @@ Il custode successivo, invece di rifare il calcolo ogni semestre, ha chiesto a O
 |---|---|---|
 | 12 °C, cabina | 1,0 | 40 |
 | 2 °C, ripostiglio | 3,7 | 148 |
-| −10 °C, vano esterno coibentato | 23 | 920 |
-| −30 °C, esterno in ombra | 480 | 19 000 |
+| −10 °C, vano esterno coibentato | 20 | 800 |
+| −30 °C, esterno in ombra | 490 | 20 000 |
 
-La tabella rende visibile una cosa che il conto da solo nasconde: fra il ripostiglio e il vano esterno c'è un fattore sei, e fra il vano esterno e l'ombra all'aperto un fattore venti. Su un pianeta freddo la scelta del ripiano conta più della scelta del contenitore.
+La tabella rende visibile una cosa che il conto da solo nasconde: fra il ripostiglio e il vano esterno c'è un fattore più di cinque, e fra il vano esterno e l'ombra all'aperto un fattore quasi venticinque. Su un pianeta freddo la scelta del ripiano conta più della scelta del contenitore.
 
 Il custode ha aggiunto una nota pratica. I vani esterni hanno uno svantaggio: ogni prelievo richiede di uscire o di aprire un portello, e il reagente passa da meno trenta a dodici gradi e ritorno. Per le scorte che si usano spesso conviene il ripostiglio; per quelle di riserva, l'esterno.
 

@@ -29,7 +29,7 @@ Diagramma degli orbitali molecolari della molecola di idrogeno. I due elettroni 
 
 ## Il diborano {#diborano}
 
-Il diborano, $\mathrm{B_2H_6}$, ha dodici elettroni di valenza: tre per ogni boro e uno per ogni idrogeno. Per disegnare una struttura di Lewis con otto legami, sei fra boro e idrogeno e due fra i boroni o con idrogeni condivisi, servirebbero sedici elettroni. Non bastano.
+Il diborano, $\mathrm{B_2H_6}$, ha dodici elettroni di valenza: tre per ogni boro e uno per ogni idrogeno. Una struttura di Lewis come quella dell'etano, con sei legami fra boro e idrogeno e uno fra i due atomi di boro, richiederebbe quattordici elettroni. Non bastano.
 
 La struttura reale, proposta nel 1943 e confermata nel 1951 con la diffrazione di elettroni, mostra quattro idrogeni terminali, legati ciascuno a un solo boro con legami normali di 1,19 angstrom, e due idrogeni a ponte, ciascuno a metà strada fra i due atomi di boro, a 1,33 angstrom da entrambi. Ogni ponte è un legame a tre centri e due elettroni: una sola coppia tiene insieme tre atomi. William Lipscomb, che studiò questi legami nei borani più complessi, ricevette il premio Nobel per la chimica nel 1976. La coppia di Lewis resta il punto di partenza, ma un legame può legare più di due atomi.
 

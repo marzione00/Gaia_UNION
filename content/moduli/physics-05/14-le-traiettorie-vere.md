@@ -22,7 +22,7 @@ La parabola nasce da un'ipotesi: l'unica accelerazione del proiettile è quella 
 
 Il risultato è una traiettoria asimmetrica. Il ramo che sale è più lungo e più dolce, quello che scende più corto e più ripido, e il punto di arrivo sta più vicino al punto di lancio di quanto preveda la parabola. Per un oggetto molto frenato, come il volano, la componente orizzontale della velocità si esaurisce quasi del tutto prima della discesa, e l'oggetto ricade quasi in verticale, vicino alla sua velocità limite. Tartaglia, che disegnava una caduta finale verticale, descriveva bene un proiettile molto frenato.
 
-L'importanza dell'aria dipende dal rapporto fra la resistenza e il peso. Una sfera d'acciaio lanciata a mano risente pochissimo dell'aria; una palla da tennis già in modo misurabile; un volano o una palla di carta in modo dominante. A parità di forma, gli oggetti più pesanti e più piccoli sono meno frenati. Sul pianeta, con un'aria a poco più di mezza atmosfera, la resistenza è minore che sulla Terra, e la parabola descrive meglio i lanci; il volano dei ragazzi, comunque, vola come un volano.
+L'importanza dell'aria dipende dal rapporto fra la resistenza e il peso. Una sfera d'acciaio lanciata a mano risente pochissimo dell'aria; una palla da tennis già in modo misurabile; un volano o una palla di carta in modo dominante. A parità di forma e di materiale, gli oggetti più grandi e più pesanti sono meno frenati. Sul pianeta, con un'aria a poco più di mezza atmosfera, la resistenza è minore che sulla Terra, e la parabola descrive meglio i lanci; il volano dei ragazzi, comunque, vola come un volano.
 
 ## Seconda causa: la rotazione del proiettile {#magnus}
 
@@ -36,7 +36,7 @@ Newton descrisse le conseguenze con un esperimento ideale celebre: un cannone su
 
 ## Quarta causa: un pianeta che gira {#rotazione}
 
-La parabola è descritta nel riferimento del suolo, che ruota insieme al pianeta. Per un lancio lungo, la rotazione produce piccole deviazioni laterali, che nel riferimento del suolo appaiono come l'effetto della forza di Coriolis, discussa sul pianeta dei vettori. Su {{pianeta}}, che ruota molto lentamente, l'effetto è ancora più piccolo che sulla Terra, e per i lanci di tutti i giorni è irrilevante. Per i proiettili a lunga gittata dell'artiglieria terrestre, già nell'Ottocento, le tavole di tiro ne tenevano conto.
+La parabola è descritta nel riferimento del suolo, che ruota insieme al pianeta. Per un lancio lungo, la rotazione produce piccole deviazioni laterali, che nel riferimento del suolo appaiono come l'effetto della forza di Coriolis, discussa sul pianeta dei vettori. Su {{pianeta}}, che ruota molto lentamente, l'effetto è ancora più piccolo che sulla Terra, e per i lanci di tutti i giorni è irrilevante. Per i proiettili a lunga gittata dell'artiglieria terrestre, già più di un secolo fa, le tavole di tiro ne tenevano conto.
 
 ## Misurare per scegliere {#misurare}
 
@@ -61,7 +61,7 @@ $x^2/(2R) = 10^8/(2 \times {{R|0}} \times 10^3) \approx 9{,}2$ m. Per un lancio 
 ::: esercizio L'angolo migliore con l'aria [medio]
 Perché, con la resistenza dell'aria, l'angolo che dà la gittata massima è minore di 45°? Rispondi usando il tempo di volo.
 >>> soluzione
-L'aria sottrae velocità in proporzione al tempo che il proiettile passa in volo, e il tempo di volo cresce con l'angolo. Abbassando l'angolo sotto 45° si perde pochissimo della gittata ideale, che è massima e quindi poco sensibile all'angolo, e si guadagna un volo più breve e meno frenato.
+L'aria sottrae tanta più velocità quanto più a lungo il proiettile resta in volo, e il tempo di volo cresce con l'angolo. Abbassando l'angolo sotto 45° si perde pochissimo della gittata ideale, che è massima e quindi poco sensibile all'angolo, e si guadagna un volo più breve e meno frenato.
 :::
 
 ::: esercizio Il criterio dei due tempi [medio]

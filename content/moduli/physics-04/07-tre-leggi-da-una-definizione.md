@@ -63,7 +63,7 @@ Il punto delicato è l'espressione tutte e sole. Che due funzioni con la stessa 
 
 ## Il viceversa {#viceversa}
 
-Vale anche il contrario? Se gli spazi percorsi in intervalli successivi uguali formano una progressione aritmetica, il moto è uniformemente accelerato? Per una sola scelta di $\tau$, no: un moto potrebbe soddisfare la proprietà per intervalli di un decimo di secondo e accelerare in modo irregolare dentro ogni intervallo, come il moto a scatti che la definizione di Galileo esclude per il moto uniforme. Se invece la proprietà vale per ogni scelta di $\tau$, per quanto piccola, allora la velocità media su ogni intervallo cresce linearmente, e il moto è uniformemente accelerato. È lo stesso tipo di ragionamento: le proprietà misurate su intervalli finiti diventano definizioni soltanto quando valgono per tutti gli intervalli.
+Vale anche il contrario? Se gli spazi percorsi in intervalli successivi uguali formano una progressione aritmetica, il moto è uniformemente accelerato? Per una sola scelta di $\tau$, no: un moto potrebbe soddisfare la proprietà per intervalli di un decimo di secondo e accelerare in modo irregolare dentro ogni intervallo, come il moto a scatti che la definizione di Galileo esclude per il moto uniforme. Se invece la proprietà vale per ogni scelta di $\tau$, per quanto piccola, allora la velocità media su intervalli successivi cresce linearmente, e il moto è uniformemente accelerato. È lo stesso tipo di ragionamento: le proprietà misurate su intervalli finiti diventano definizioni soltanto quando valgono per tutti gli intervalli.
 
 ## Che cosa resta {#resta}
 

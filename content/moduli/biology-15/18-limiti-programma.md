@@ -90,7 +90,7 @@ La seconda riga ha un effetto doppio: semplifica l'interpretazione dei dati, per
 |---|---|
 | celle di sequenziamento residue | 46 |
 | campioni ancora sequenziabili | circa 400 |
-| stagioni coperte al ritmo attuale | 1,5 |
+| stagioni coperte al ritmo attuale | 0,7 |
 
 L'ultima riga è il limite che la relazione segnala come il più stringente in pratica, e la scelta fra il metagenoma del ramo profondo e le serie di routine dipende da essa.
 

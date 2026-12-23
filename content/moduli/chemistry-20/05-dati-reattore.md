@@ -18,12 +18,12 @@ La reazione caricata è la dimerizzazione del biossido di azoto, scelta perché 
 
 | Prova | Perturbazione | NO₂ prima | NO₂ dopo | p prima (bar) | p dopo (bar) |
 |---|---|---|---|---|---|
-| 1 | volume da 20 a 10 L | 3,40 | 4,82 | 1,02 | 1,79 |
-| 2 | volume da 10 a 20 L | 4,82 | 3,41 | 1,79 | 1,02 |
-| 3 | argon fino a 2,00 bar, volume fisso | 3,40 | 3,40 | 1,02 | 2,02 |
-| 4 | argon a pressione costante | 3,40 | 2,71 | 1,02 | 1,02 |
-| 5 | da 80 a 110 °C | 3,40 | 5,98 | 1,02 | 1,21 |
-| 6 | prelievo del 20 % del dimero | 3,40 | 3,62 | 1,02 | 0,88 |
+| 1 | volume da 20 a 10 L | 29,8 | 50,7 | 1,02 | 1,91 |
+| 2 | volume da 10 a 20 L | 50,7 | 29,9 | 1,91 | 1,02 |
+| 3 | argon fino a raddoppiare la pressione, volume fisso | 29,8 | 29,8 | 1,02 | 2,04 |
+| 4 | argon a pressione costante, volume cresciuto di un quarto | 29,8 | 24,9 | 1,02 | 1,02 |
+| 5 | da 80 a 110 °C | 29,8 | 36,2 | 1,02 | 1,21 |
+| 6 | prelievo del 20 % del dimero | 29,8 | 28,6 | 1,02 | 0,97 |
 
 Le concentrazioni di biossido sono in millimoli al litro.
 
@@ -31,37 +31,37 @@ Le concentrazioni di biossido sono in millimoli al litro.
 
 Le prove 1 e 2 sono una l'inversa dell'altra, e il confronto serve da controllo di coerenza.
 
-Dimezzando il volume, la concentrazione di biossido passa da 3,40 a 4,82 millimoli al litro. Il raddoppio immediato l'avrebbe portata a 6,80, quindi lo spostamento verso il dimero ne ha consumate 1,98, cioè quasi il trenta per cento.
+Dimezzando il volume, la concentrazione di biossido passa da 29,8 a 50,7 millimoli al litro. Il raddoppio immediato l'avrebbe portata a 59,6, quindi lo spostamento verso il dimero ne ha consumate 8,9, cioè il quindici per cento.
 
-Raddoppiando il volume si torna a 3,41, entro l'errore del valore iniziale. Il sistema è reversibile, e questo conferma che le prove misurano uno spostamento di equilibrio invece che una degradazione o una perdita.
+Raddoppiando il volume si torna a 29,9, entro l'errore del valore iniziale. Il sistema è reversibile, e questo conferma che le prove misurano uno spostamento di equilibrio invece che una degradazione o una perdita.
 
-La pressione segue lo stesso schema. Dimezzando il volume la pressione passa da 1,02 a 1,79 bar invece che a 2,04, perché lo spostamento ha fatto sparire molecole.
+La pressione segue lo stesso schema. Dimezzando il volume la pressione passa da 1,02 a 1,91 bar invece che a 2,04, perché lo spostamento ha fatto sparire molecole.
 
 ## Seconda osservazione: i due argon {#argon}
 
 Le prove 3 e 4 sono quelle che il quaderno riporta a pagina intera, perché smentiscono l'applicazione affrettata del principio.
 
-Nella prova 3, l'argon è stato aggiunto a volume fisso fino a raddoppiare la pressione totale. La concentrazione di biossido è rimasta 3,40, identica entro la terza cifra. Il sistema non si è mosso, perché le concentrazioni dei partecipanti non sono cambiate.
+Nella prova 3, l'argon è stato aggiunto a volume fisso fino a raddoppiare la pressione totale. La concentrazione di biossido è rimasta 29,8, identica entro la terza cifra. Il sistema non si è mosso, perché le concentrazioni dei partecipanti non sono cambiate.
 
-Nella prova 4, l'argon è stato aggiunto lasciando il pistone libero, così che la pressione totale restasse a 1,02 bar. Il volume è cresciuto e la concentrazione di biossido è scesa a 2,71 millimoli al litro. Il calo supera quello della sola diluizione, segno che il sistema si è spostato verso il biossido, come in un'espansione.
+Nella prova 4, l'argon è stato aggiunto lasciando il pistone libero, così che la pressione totale restasse a 1,02 bar. Il volume è cresciuto di un quarto e la concentrazione di biossido è scesa a 24,9 millimoli al litro. La sola diluizione l'avrebbe portata a 23,8: il calo minore è il segno che il sistema si è spostato verso il biossido, come in un'espansione.
 
 Il confronto fra le due prove è il dato sperimentale più utile dell'intera giornata, e Ingrid lo fa commentare a ogni tecnico nuovo.
 
 ## Terza osservazione: il riscaldamento {#riscaldamento}
 
-La prova 5 mostra l'effetto della temperatura, e la sua entità sorprende.
+La prova 5 mostra l'effetto della temperatura.
 
-Passando da 80 a 110 gradi, cioè da 353 a 383 kelvin, il biossido passa da 3,40 a 5,98 millimoli al litro: un aumento del settantasei per cento per trenta gradi. La reazione è esotermica con un'entalpia di meno 57,2 kilojoule per mole, quindi scaldare la sposta verso i reagenti.
+Passando da 80 a 110 gradi, cioè da 353 a 383 kelvin, il biossido passa da 29,8 a 36,2 millimoli al litro: un aumento del ventuno per cento per trenta gradi. La reazione è esotermica con un'entalpia di meno 57,2 kilojoule per mole, quindi scaldare la sposta verso i reagenti.
 
-Una parte dell'aumento viene dalla dilatazione impedita, perché il reattore era a volume costante. La separazione dei due contributi si fa calcolando la concentrazione totale di molecole dalla pressione e dalla temperatura, e il risultato è che lo spostamento dell'equilibrio spiega quasi tutto l'aumento.
+Tutto l'aumento viene dallo spostamento, perché a volume costante il riscaldamento da solo lascia le concentrazioni dove sono. La pressione sale da 1,02 a 1,21 bar, e lì i contributi sono due: il rapporto fra le temperature la porterebbe a 1,11, e il resto viene dalle molecole in più.
 
 ## Quarta osservazione: il prelievo {#prelievo}
 
-La prova 6 simula una sottrazione continua di prodotto, togliendo di colpo un quinto del dimero presente.
+La prova 6 simula un passo di una sottrazione di prodotto, togliendo di colpo un quinto del dimero presente.
 
-Il biossido sale da 3,40 a 3,62 millimoli al litro, cioè del sei e mezzo per cento. Lo spostamento va verso i reagenti, come previsto, perché togliere un prodotto riduce il quoziente e il sistema lo ricostituisce.
+Il biossido scende da 29,8 a 28,6 millimoli al litro, cioè del quattro per cento. Lo spostamento va verso il prodotto, come previsto, perché togliere un prodotto riduce il quoziente e il sistema lo ricostituisce.
 
-L'entità è modesta, e la ragione merita attenzione. Nel caso in esame il prodotto è la specie maggioritaria, quindi toglierne il venti per cento sposta poco; negli impianti dove il prodotto è minoritario, la stessa frazione sottratta produce spostamenti molto maggiori. Il quaderno riporta il confronto con l'impianto dell'acetato, dove togliere il venti per cento dell'acqua formata sposta la conversione di nove punti.
+L'entità è modesta, e la ragione merita attenzione. Il prelievo è stato fatto una volta sola, e il sistema ha compensato ricostituendo sei decimi del dimero tolto. Il quaderno riporta il confronto con l'impianto dell'acetato: anche lì togliere una volta sola il venti per cento dell'acqua formata sposta la conversione di poco più di due punti, mentre la distillazione continua la porta dal sessantasette al novantadue per cento.
 
 ## Quinta osservazione: che cosa la tabella non dice {#manca}
 
@@ -88,13 +88,13 @@ Perché non cambia né il numero di moli dei partecipanti né il volume, quindi 
 :::
 
 ::: esercizio Il prelievo modesto [avanzato]
-Perché togliere il venti per cento del dimero sposta il sistema di appena il sei per cento, mentre nell'impianto dell'acetato una sottrazione analoga sposta la conversione di nove punti?
+Perché togliere una volta sola il venti per cento del dimero sposta il biossido di appena il quattro per cento, mentre la distillazione dell'acqua porta la conversione dell'acetato dal sessantasette al novantadue per cento?
 >>> soluzione
-Perché qui il dimero è la specie maggioritaria e il sistema ne ricostituisce buona parte con un piccolo consumo di biossido, mentre nell'acetato l'acqua sottratta è una specie il cui calo relativo cambia molto il quoziente.
+Perché la prima è una sottrazione unica, che il sistema compensa ricostituendo circa sei decimi di quanto è stato tolto; la seconda è continua, quindi il quoziente resta sempre sotto la costante e gli spostamenti si accumulano.
 :::
 
-::: esercizio Il contributo della dilatazione [avanzato]
-Nella prova 5, come si separa l'effetto dello spostamento da quello della dilatazione impedita?
+::: esercizio I due contributi alla pressione [avanzato]
+Nella prova 5, come si separano i due contributi all'aumento di pressione?
 >>> soluzione
-Calcolando la concentrazione totale di molecole da pressione e temperatura prima e dopo: la parte dell'aumento spiegata dalla sola variazione del numero totale di molecole va attribuita allo spostamento, il resto all'effetto termico sulla densità.
+Moltiplicando la pressione iniziale per il rapporto fra le temperature assolute, che dà la pressione che si avrebbe senza spostamento; il resto dell'aumento si deve alle molecole in più prodotte dalla dissociazione del dimero.
 :::

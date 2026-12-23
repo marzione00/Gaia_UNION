@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, capitolo «Geometria elementare»
 ---
 ## Una miniera chiusa {#miniera}
 
-La Fodina Neri fu abbandonata diciassette anni fa, quando il filone di minerale e terre rare si esaurì. Ogni carico spedito in orbita doveva superare la velocità di fuga del pianeta, e alla fine la spedizione costava più di quanto valesse il minerale. Sul piazzale sono rimasti container, macchine ferme e serbatoi. Agostina Ferrante, che ha lavorato qui prima di passare alla Fodina Neel, conosce i serbatoi: tre cilindri d'acciaio coricati, ciascuno con raggio interno 1,5 m e lunghezza 7,0 m.
+La Fodina Neri fu abbandonata diciassette anni fa, quando il filone di minerale e terre rare si esaurì. Ogni carico spedito lontano dal pianeta doveva superare la velocità di fuga, e alla fine la spedizione costava più di quanto valesse il minerale. Sul piazzale sono rimasti container, macchine ferme e serbatoi. Agostina Ferrante, che ha lavorato qui prima di passare alla Fodina Neel, conosce i serbatoi: tre cilindri d'acciaio coricati, ciascuno con raggio interno 1,5 m e lunghezza 7,0 m.
 
 La colonia {{colonia}} ha bisogno di una riserva d'acqua di 100 m³ per il nuovo modulo della scuola. Ottorino Pagliarini deve decidere se riusare due dei vecchi serbatoi o costruirne di nuovi, e chiede alla classe di Ersilia Mancuso di preparare il confronto. All'esterno la temperatura media è di {{Tc|0}} gradi, e l'acqua va tenuta liquida: il calore disperso attraverso le pareti dovrà essere reintegrato, ed è proporzionale, a parità di isolante, alla superficie del serbatoio.
 
@@ -50,7 +50,7 @@ Ottorino ricorda un ultimo dato. I serbatoi vanno avvolti in uno strato di schiu
 
 ## Quanto calore se ne va {#calore}
 
-Ottorino traduce le superfici in potenza. Una schiuma isolante tipica ha una conducibilità di circa 0,03 W per metro e per kelvin; con uno strato di 15 cm e una differenza di temperatura di circa 75 gradi fra l'acqua, tenuta poco sopra lo zero, e l'esterno, ogni metro quadrato disperde circa $0{,}03\cdot75/0{,}15=15$ W. I due vecchi serbatoi, con 160 m², disperdono circa 2,4 kW, giorno e notte; il serbatoio unico ne disperderebbe circa 1,9 kW. La differenza, mezzo kilowatt, è l'energia che la colonia pagherà ogni ora per aver scelto serbatoi trasportabili e già pronti. La geometria fissa il rapporto fra le due soluzioni, la fisica dell'isolante ne fissa il valore assoluto.
+Ottorino traduce le superfici in potenza. Una schiuma isolante tipica ha una conducibilità di circa 0,03 W per metro e per kelvin; con uno strato di 15 cm e una differenza di temperatura di circa 75 gradi fra l'acqua, tenuta poco sopra lo zero, e l'esterno, ogni metro quadrato disperde circa $0{,}03\cdot75/0{,}15=15$ W. I due vecchi serbatoi, con 160 m², disperdono circa 2,4 kW, giorno e notte; il serbatoio unico ne disperderebbe circa 1,9 kW. La differenza, mezzo kilowatt, è la potenza che la colonia pagherà in ogni momento per aver scelto serbatoi trasportabili e già pronti. La geometria fissa il rapporto fra le due soluzioni, la fisica dell'isolante ne fissa il valore assoluto.
 
 ## La decisione {#decisione}
 

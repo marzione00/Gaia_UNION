@@ -28,7 +28,7 @@ I capelli crescono di circa un centimetro al mese, cioè di una dozzina di centi
 
 Le placche della crosta terrestre si spostano ancora più lentamente. L'oceano Atlantico si allarga di circa due centimetri e mezzo all'anno, perché le placche americane e quelle euroasiatica e africana si allontanano lungo la dorsale medio-atlantica. In metri al secondo sono circa {{dv}}, meno di un miliardesimo. Per un intervallo di un anno il moto è indistinguibile dall'immobilità; su milioni di anni ha aperto un oceano largo migliaia di chilometri.
 
-Il ghiacciaio della colonia, con 0,11 metri al giorno, va a circa {{gv}} metri al secondo: un milione di volte più veloce dei continenti, e un milione di volte più lento di una persona che cammina.
+Il ghiacciaio della colonia, con 0,11 metri al giorno, va a circa {{gv}} metri al secondo: oltre mille volte più veloce dei continenti, e un milione di volte più lento di una persona che cammina.
 
 ## Le velocità di tutti i giorni {#quotidiane}
 

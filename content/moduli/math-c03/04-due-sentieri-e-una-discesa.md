@@ -23,7 +23,7 @@ Scendere con il sentiero obbligato è come estrarre la radice quadrata: dalla te
 $$\sqrt{x^2}=|x|:$$
 per $x=-3$ si sale a 9 e si scende a 3, cioè al valore assoluto di $-3$.
 
-L'analogia spiega anche le soluzioni dell'equazione $x^2=9$. La domanda è «da quali punti si può essere saliti?», diversa da «dove porta la discesa obbligata?», e la risposta comprende entrambi i sentieri: $x=3$ oppure $x=-3$. Il simbolo di radice risponde alla prima domanda, l'equazione alla seconda.
+L'analogia spiega anche le soluzioni dell'equazione $x^2=9$. La domanda è «da quali punti si può essere saliti?», diversa da «dove porta la discesa obbligata?», e la risposta comprende entrambi i sentieri: $x=3$ oppure $x=-3$. L'equazione risponde alla prima domanda, il simbolo di radice alla seconda.
 
 Le soluzioni estranee delle equazioni irrazionali hanno la loro immagine. Risolvere $\sqrt{x+2}=x$ elevando al quadrato equivale a salire alla terrazza: due partenze diverse vi arrivano insieme, quella giusta e quella che sarebbe salita dall'altro versante. Tornando giù con la regola, ci si accorge che uno dei due punti non è compatibile con il sentiero obbligato. Per questo, dopo il quadrato, bisogna sempre verificare.
 

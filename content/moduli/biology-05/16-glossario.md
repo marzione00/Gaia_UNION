@@ -42,7 +42,7 @@ fonti: IUPAC, Compendium of Chemical Terminology (Gold Book), voci «isotope dil
 
 **Condrite.** Meteorite mai fuso, che conserva la composizione del disco, con condrule.
 
-**Condrite ordinaria.** Il gruppo più comune, l'ottantasei per cento delle cadute, povero di carbonio e acqua.
+**Condrite ordinaria.** Il gruppo più comune, circa l'ottanta per cento delle cadute, povero di carbonio e acqua.
 
 **Condrite carbonacea.** Gruppo minoritario ricco di carbonio, fino al sei per cento, e di acqua legata nei minerali.
 

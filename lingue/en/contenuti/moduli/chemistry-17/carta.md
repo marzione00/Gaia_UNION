@@ -1,0 +1,12 @@
+---
+angolo: On a freezing planet without air, far from a white, violent star, everything happens slowly: the colony measures the time of reactions as elsewhere one measures yield, and designs every plant around the question of how many seconds, days or years are needed.
+voci: Dagny Solheim, ingegnera dei reattori chimici della colonia; Anjali Raghunathan, chimica del laboratorio cinetico; Saoirse Bannon, responsabile della conservazione delle scorte e dei materiali; Rasmus Thorvald, insegnante della scuola, che fa cronometrare ogni cosa agli studenti; il registro dei tempi
+concetti: reaction rate; average velocity and instantaneous velocity; measuring velocity; factors that change the rate; collision theory; rate law; rate constant; reaction order; method of initial rates; zero-order reactions; first-order reactions; half-life; second-order reactions; elementary steps and mechanism; recognising the order from graphs; orders of magnitude
+c-gr: g/9.81
+c-anni: year/365.25
+---
+{{colonia}} is a colony on {{pianeta}}, a rocky planet with twice the mass of the Earth, without an atmosphere, orbiting at {{a|1}} astronomical units from a white star much hotter and brighter than the Sun and taking almost {{anni|0}} terrestrial years to go round it; the day lasts about {{dayH|0}} hours and gravity is {{gr|2}} times that on Earth. Far from the star and without air to hold back the heat, the surface stays at around {{Tc|0}} degrees.
+
+For those who live in the colony, the recurring question concerns time. At these temperatures reactions that elsewhere last minutes last days, and those that elsewhere last days stand still for ever. This is why Dagny Solheim’s reactors work heated and under pressure, Anjali Raghunathan’s laboratory measures how fast a reaction proceeds and what it depends on, and Saoirse Bannon exploits the slowness of the cold to preserve materials and stocks that elsewhere would spoil.
+
+The modules start from the definition of rate and the ways of measuring it, go on to the factors that change it and to collision theory, and arrive at the rate law, at the orders of reaction, at the integrated laws of the first and second order and at mechanisms in several steps. Other modules tell of the history of kinetics, from Wilhelmy’s measurement on sugar to van ’t Hoff’s studies, of a crater on whose rim one learns to date rocks with a first-order law, of a wreck measured for nine years and of the crystals grown in a cavity at the pace of one micrometre a year.

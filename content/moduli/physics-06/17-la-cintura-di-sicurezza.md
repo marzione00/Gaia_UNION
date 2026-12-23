@@ -7,7 +7,7 @@ livello: approfondisci
 minuti: 40
 luogo: sito:abbandonato
 concetti: primo principio e inerzia; secondo principio della dinamica; forza come interazione; peso apparente; tensione di fili e funi
-fonti: Libro della galassia, capitolo «Forze e leggi di Newton», paragrafo «Primo principio»; N. I. Bohlin, A Statistical Analysis of 28,000 Accident Cases with Emphasis on Occupant Restraint Value, 11th Stapp Car Crash Conference (1967); brevetto statunitense 3,043,625 (1962); legge 18 marzo 1988, n. 111, e articolo 172 del Codice della strada; Centers for Disease Control and Prevention, schede sulla sicurezza stradale; S. Peltzman, The Effects of Automobile Safety Regulation, Journal of Political Economy 83 (1975)
+fonti: Libro della galassia, capitolo «Forze e leggi di Newton», paragrafo «Primo principio: l'inerzia»; N. I. Bohlin, A Statistical Analysis of 28,000 Accident Cases with Emphasis on Occupant Restraint Value, 11th Stapp Car Crash Conference (1967); brevetto statunitense 3,043,625 (1962); legge 18 marzo 1988, n. 111, e articolo 172 del Codice della strada; Centers for Disease Control and Prevention, schede sulla sicurezza stradale; S. Peltzman, The Effects of Automobile Safety Regulation, Journal of Political Economy 83 (1975)
 c-v50: 50/3.6
 c-ab: (50/3.6)^2/(2*0.9)
 c-abg: (50/3.6)^2/(2*0.9)/9.80665
@@ -34,7 +34,7 @@ $$ a = \frac{v^2}{2d} \approx {{an|0}}\ \mathrm{m/s^2} , $$
 
 circa {{ang|0}} volte l'accelerazione di gravità terrestre, e su un corpo di 70 kg la forza media è di circa {{fn}} N, concentrata su una piccola superficie del torace o della testa.
 
-La cintura cambia due cose. La prima è il tempo: la cintura comincia a trattenere l'occupante subito, mentre l'abitacolo si accartoccia, e lo accompagna nella frenata per tutto lo spazio di deformazione della carrozzeria, più l'allungamento della cinghia. Con uno spazio complessivo di 90 cm, la decelerazione media scende a circa {{ab|0}} m/s², circa {{abg|0}} volte la gravità terrestre, e la forza a circa {{fb|0}} N. A parità di velocità iniziale, la forza si riduce nel rapporto fra gli spazi di frenata, circa {{rat|0}} volte. La seconda è la distribuzione: la forza della cintura si distribuisce lungo una fascia che attraversa il bacino e il torace, le parti più robuste dello scheletro.
+La cintura cambia due cose. La prima è il tempo: la cintura comincia a trattenere l'occupante subito, mentre la parte anteriore si accartoccia, e lo accompagna nella frenata per tutto lo spazio di deformazione della carrozzeria, più l'allungamento della cinghia. Con uno spazio complessivo di 90 cm, la decelerazione media scende a circa {{ab|0}} m/s², circa {{abg|0}} volte la gravità terrestre, e la forza a circa {{fb|0}} N. A parità di velocità iniziale, la forza si riduce nel rapporto fra gli spazi di frenata, circa {{rat|0}} volte. La seconda è la distribuzione: la forza della cintura si distribuisce lungo una fascia che attraversa il bacino e il torace, le parti più robuste dello scheletro.
 
 Per la cintura vale un'osservazione che i ragazzi trovano sorprendente. La cintura tira il corpo all'indietro, e il corpo, per il terzo principio, tira la cintura in avanti con la stessa forza: la tensione nella cinghia, durante l'urto, raggiunge parecchie migliaia di newton, e gli attacchi della cintura alla scocca devono reggerla. Per questo le norme di omologazione prescrivono prove di resistenza sugli ancoraggi.
 
@@ -46,7 +46,7 @@ Nel 1967 Bohlin presentò uno studio su 28 000 incidenti avvenuti in Svezia con 
 
 ## Le leggi {#leggi}
 
-Una cintura montata in un'auto protegge soltanto chi la allaccia, e per molti anni la maggior parte degli automobilisti preferì farne a meno. Le leggi che ne impongono l'uso sono arrivate in tempi diversi nei diversi paesi. In Italia, l'obbligo di montare le cinture sui posti anteriori delle auto nuove risale alla fine degli anni Settanta, e l'obbligo di allacciarle, per il conducente e il passeggero anteriore, fu introdotto con la legge n. 111 del 1988, entrata in vigore il 26 aprile di quell'anno. L'obbligo per i passeggeri dei posti posteriori arrivò soltanto nel 2006. Oggi la materia è regolata dall'articolo 172 del Codice della strada.
+Una cintura montata in un'auto protegge soltanto chi la allaccia, e per molti anni la maggior parte degli automobilisti preferì farne a meno. Le leggi che ne impongono l'uso sono arrivate in tempi diversi nei diversi paesi. In Italia, l'obbligo di montare le cinture sui posti anteriori delle auto nuove risale alla fine degli anni Settanta, e l'obbligo di allacciarle, per il conducente e il passeggero anteriore, fu introdotto con la legge n. 111 del 1988, entrata in vigore il 26 aprile di quell'anno. L'obbligo per i passeggeri di tutti i posti posteriori arrivò soltanto nel 2006. Oggi la materia è regolata dall'articolo 172 del Codice della strada.
 
 L'efficacia delle cinture è uno dei risultati più solidi della sicurezza stradale. Secondo i Centers for Disease Control and Prevention statunitensi, l'uso della cintura riduce di circa la metà i decessi e le lesioni gravi negli incidenti.
 

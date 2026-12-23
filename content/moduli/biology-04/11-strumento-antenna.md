@@ -7,7 +7,7 @@ livello: applica
 minuti: 40
 luogo: sito:avamposto
 concetti: righe spettrali; spettroscopia rotazionale; nube molecolare; censimento delle molecole interstellari
-fonti: J. D. Kraus, Radio Astronomy, 2ª edizione, Cygnus-Quasar Books, 1986, capitoli 3 e 6, capitoli 3 e 6; P. Ryan e altri, in Radio Astronomy Instrumentation, Proceedings of the IEEE 97 (2009) 1382-1394; A. G. G. M. Tielens, The Physics and Chemistry of the Interstellar Medium, Cambridge University Press, 2005, capitoli 6 e 10, capitolo 4; Libro della galassia, capitolo «Elementi e molecole della vita nello spazio», sezione «Riconoscere le molecole a distanza»
+fonti: J. D. Kraus, Radio Astronomy, 2ª edizione, Cygnus-Quasar Books, 1986, capitoli 3 e 6; T. L. Wilson, K. Rohlfs, S. Hüttemeister, Tools of Radio Astronomy, 5ª edizione, Springer, 2009; A. G. G. M. Tielens, The Physics and Chemistry of the Interstellar Medium, Cambridge University Press, 2005, capitoli 4, 6 e 10; Libro della galassia, capitolo «Elementi e molecole della vita nello spazio», sezione «Riconoscere le molecole a distanza»
 c-fluxp: 100*flux
 c-Lstarp: 100*Lstar
 ---
@@ -32,7 +32,7 @@ con $\sigma$ lo scarto quadratico medio della superficie.
 
 A 3,7 millimetri, con $\sigma = 0{,}12$ millimetri, l'esponente vale $-(4\pi \times 0{,}12/3{,}7)^2 = -0{,}166$, quindi il rendimento resta l'ottantacinque per cento di quello ideale.
 
-A 0,86 millimetri l'esponente diventa $-3{,}07$ e il rendimento cade al quattro per cento.
+A 0,86 millimetri l'esponente diventa $-3{,}07$ e il rendimento cade al 4,6 per cento.
 
 La precisione della superficie fissa quindi la frequenza massima utilizzabile, e per questa antenna il limite pratico sta attorno ai 230 gigahertz.
 
@@ -68,13 +68,13 @@ La dipendenza dalla radice del tempo spiega la tabella del modulo sui dati: ogni
 
 Tre caratteristiche di {{pianeta}} favoriscono l'osservazione a microonde, e il quaderno delle righe le elenca.
 
-**L'atmosfera sottile.** A {{pBar|3}} bar la colonna di gas sopra l'antenna è metà di quella terrestre, e l'assorbimento atmosferico è proporzionale alla quantità di materia attraversata.
+**L'atmosfera sottile.** A {{pBar|3}} bar la colonna di gas sopra l'antenna è meno della metà di quella terrestre, e l'assorbimento atmosferico è proporzionale alla quantità di materia attraversata.
 
-**Il freddo.** A {{Tc|1}} gradi il vapore acqueo nell'atmosfera è praticamente assente, e il vapore acqueo è il principale assorbitore nel millimetrico. La colonna di vapore precipitabile misurata vale 0,08 millimetri, contro i 2 o 3 dei siti terrestri migliori.
+**Il freddo.** A {{Tc|1}} gradi il vapore acqueo nell'atmosfera è praticamente assente, e il vapore acqueo è il principale assorbitore nel millimetrico. La colonna di vapore precipitabile misurata vale 0,08 millimetri, contro il mezzo millimetro o più dei siti terrestri migliori.
 
 **La stella debole.** Una nana rossa che emette lo {{Lstarp|2}} per cento della luce solare contribuisce poco al rumore, e il cielo resta osservabile anche di giorno.
 
-Lorcan Byrne nota che il terzo vantaggio è il più grande in pratica: l'antenna osserva ventiquattro ore su ventiquattro, quindi accumula in un anno quello che un sito terrestre accumula in tre.
+Lorcan Byrne nota che il terzo vantaggio è il più grande in pratica: l'antenna osserva giorno e notte, quindi accumula in un anno quello che un sito terrestre accumula in tre.
 
 ## Che cosa lo strumento non può fare {#tace}
 
@@ -118,7 +118,7 @@ Per {{pianeta}}, a 115 gigahertz, $\tau$ vale 0,018, un valore eccellente dovuto
 
 A sessanta gradi dallo zenit l'attenuazione vale $e^{-0{,}036} = 0{,}965$, cioè il tre e mezzo per cento.
 
-Per confronto, un sito terrestre di alta quota ha $\tau$ attorno a 0,1 nelle notti migliori, e un sito al livello del mare non osserva affatto a quella frequenza.
+Per confronto, un sito terrestre di alta quota ha $\tau$ attorno a 0,1 nelle notti migliori, e un sito al livello del mare da tre a cinque volte tanto.
 
 Il vantaggio di questo pianeta si misura quindi in un fattore cinque sulla profondità ottica, che si traduce in una temperatura di sistema minore e in tempi di integrazione ridotti.
 
@@ -130,7 +130,7 @@ La temperatura del cielo osservata vale
 
 $$T_{\text{cielo}} = T_{\text{atm}}\left(1 - e^{-\tau/\cos z}\right) ,$$
 
-quindi riportando in grafico il logaritmo della differenza contro $1/\cos z$ si ottiene una retta la cui pendenza è $\tau$.
+quindi riportando in grafico il logaritmo della differenza contro $1/\cos z$ si ottiene una retta la cui pendenza, in valore assoluto, è $\tau$.
 
 Il metodo si chiama scansione a inclinazione, e l'avamposto lo esegue all'inizio di ogni notte di osservazione.
 
@@ -141,7 +141,7 @@ Lorcan Byrne nota che la misura dura otto minuti e ha evitato, in undici anni, d
 ::: esercizio La relazione di Ruze [avanzato]
 Calcola il rendimento relativo a 0,86 mm per un'antenna con σ = 0,12 mm.
 >>> soluzione
-$(4\pi \times 0{,}12/0{,}86)^2 = (1{,}753)^2 = 3{,}07$, quindi $\eta/\eta_0 = e^{-3{,}07} = 0{,}046$, cioè il quattro e mezzo per cento.
+$(4\pi \times 0{,}12/0{,}86)^2 = (1{,}753)^2 = 3{,}07$, quindi $\eta/\eta_0 = e^{-3{,}07} = 0{,}046$, cioè il 4,6 per cento.
 :::
 
 ::: esercizio Il tempo di integrazione [avanzato]
@@ -153,7 +153,7 @@ Serve $\Delta T = 1{,}6$ mK, quindi $t = (T_{\text{sys}}/\Delta T)^2/B = (120/0{
 ::: esercizio Il vantaggio del freddo [medio]
 Perché la temperatura bassa favorisce l'osservazione millimetrica?
 >>> soluzione
-Perché il vapore acqueo, principale assorbitore in quell'intervallo, è quasi assente a temperature molto sotto zero. La colonna di vapore precipitabile vale 0,08 millimetri contro i 2 o 3 dei siti terrestri migliori.
+Perché il vapore acqueo, principale assorbitore in quell'intervallo, è quasi assente a temperature molto sotto zero. La colonna di vapore precipitabile vale 0,08 millimetri contro il mezzo millimetro o più dei siti terrestri migliori.
 :::
 
 ::: esercizio Il limite sistematico [avanzato]

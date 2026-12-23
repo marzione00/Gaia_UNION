@@ -7,7 +7,7 @@ livello: applica
 minuti: 30
 luogo: raro:cratere
 concetti: costante di Avogadro; moli di elettroni e costante di Faraday; ordini di grandezza; ridefinizione del 2019; contare pesando
-fonti: Lord Rayleigh, Measurements of the amount of oil necessary in order to check the motions of camphor upon water, Proceedings of the Royal Society 47 (1890) 364-367; J. Perrin, Les atomes, Alcan, Parigi, 1913; R. A. Millikan, On the elementary electrical charge and the Avogadro constant, Physical Review 2 (1913) 109-143; K. Fujii e altri, Realization of the kilogram by the XRCD method, Metrologia 53 (2016) A19-A45; Libro della galassia, capitolo «Mole e quantità di sostanza», paragrafo «Storia»
+fonti: Lord Rayleigh, Measurements of the amount of oil necessary in order to check the motions of camphor upon water, Proceedings of the Royal Society 47 (1890) 364-367; J. Perrin, Les atomes, Alcan, Parigi, 1913; R. A. Millikan, On the elementary electrical charge and the Avogadro constant, Physical Review 2 (1913) 109-143; K. Fujii e altri, Realization of the kilogram by the XRCD method, Metrologia 53 (2016) A19-A45; Libro della galassia, capitolo «Mole e quantità di sostanza», paragrafo «Dalle masse relative alla costante di Avogadro»
 c-na: 96485.33/1.602176634e-19
 c-v: 0.4e-21
 c-ne: 282.5/(0.895*v)

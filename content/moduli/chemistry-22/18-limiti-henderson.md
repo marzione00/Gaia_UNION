@@ -36,7 +36,7 @@ La correzione si fa con la legge di Debye e Hückel estesa, oppure, nella pratic
 
 Sotto il millimolare l'equazione cessa di valere, perché le concentrazioni della coppia si avvicinano a quelle degli ioni dell'acqua.
 
-Il caso limite è istruttivo. Un tampone acetato $10^{-7}$ molari, con le due specie equimolari, dovrebbe avere pH 4,74 secondo l'equazione. Il calcolo esatto, che impone il bilancio di carica insieme ai bilanci di massa, dà pH 6,89, cioè più di due unità più alto.
+Il caso limite è istruttivo. Un tampone acetato $10^{-7}$ molari in tutto, con le due specie equimolari, dovrebbe avere pH 4,74 secondo l'equazione. Il calcolo esatto, che impone il bilancio di carica insieme ai bilanci di massa, dà pH 6,89, cioè più di due unità più alto.
 
 La ragione è che a quelle concentrazioni l'acqua domina: gli ioni idrogeno che l'acqua fornisce sono più numerosi di quelli che la coppia può scambiare, e il pH si avvicina a quello dell'acqua pura.
 
@@ -50,7 +50,7 @@ Si consideri un acido con $K_a = 10^{-2}$, cioè pKa 2, e un tampone 0,010 molar
 
 La regola, che il registro riporta, è che l'equazione vale quando $K_a$ è piccolo rispetto alla concentrazione della coppia. Per $K_a$ superiore a un centesimo della concentrazione, il calcolo esatto è obbligatorio.
 
-Il caso simmetrico riguarda le basi molto deboli, e la regola è la stessa con $K_b$ al posto di $K_a$.
+Il caso simmetrico riguarda le coppie la cui base coniugata è troppo forte, e la regola è la stessa con $K_b$ al posto di $K_a$.
 
 ## Quarto caso: gli acidi poliprotici {#poliprotici}
 
@@ -58,11 +58,11 @@ Per un acido con più protoni, l'equazione vale per una dissociazione alla volta
 
 Per l'acido fosforico, con pKa a 2,15, 7,20 e 12,35, la separazione è di cinque unità e l'approssimazione regge: un tampone a pH 7,0 contiene praticamente solo le due specie centrali, e le altre due sono trascurabili.
 
-Per l'acido citrico, con pKa a 3,13, 4,76 e 6,40, la separazione è di circa 1,6 unità, e a pH 4,76 sono presenti in quantità apprezzabile tre specie invece di due. L'equazione applicata alla seconda dissociazione dà un errore di circa 0,15 unità.
+Per l'acido citrico, con pKa a 3,13, 4,76 e 6,40, la separazione è di circa 1,6 unità, e a pH 4,76 sono presenti quattro specie invece di due, due delle quali in piccola quantità. L'equazione applicata alla seconda dissociazione è giusta per la miscela equimolare, dove i due errori si compensano, e sbaglia da uno a tre decimi verso gli estremi dell'intervallo.
 
-Per un acido con due costanti separate da meno di una unità, come l'acido succinico con pKa 4,21 e 5,61, l'equazione non è utilizzabile e serve il trattamento completo.
+Per un acido con due costanti ancora più vicine, come l'acido succinico con pKa 4,21 e 5,61, separati da 1,4 unità, l'equazione non è utilizzabile e serve il trattamento completo.
 
-## Quinto caso: i tamponi con uno ione volatile {#volatile}
+## Quinto caso: i tamponi con un componente volatile {#volatile}
 
 Il caso del sistema carbonato è il quinto, ed è quello che è costato un circuito a {{colonia}}.
 
@@ -121,7 +121,7 @@ Perché la coppia fosfato passa da uno ione monovalente a uno bivalente, e il co
 :::
 
 ::: esercizio Il tampone diluitissimo [avanzato]
-Perché un tampone acetato $10^{-7}$ molari equimolare ha pH 6,89 invece di 4,74?
+Perché un tampone acetato $10^{-7}$ molari in tutto, equimolare, ha pH 6,89 invece di 4,74?
 >>> soluzione
 Perché a quella concentrazione gli ioni idrogeno forniti dall'acqua superano quelli che la coppia può scambiare, quindi il pH è dominato dall'autoprotolisi dell'acqua e si avvicina a 7.
 :::

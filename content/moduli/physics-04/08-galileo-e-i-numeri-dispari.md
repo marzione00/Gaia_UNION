@@ -37,7 +37,7 @@ A metà del Seicento i gesuiti Giovanni Battista Riccioli e Francesco Maria Grim
 
 Le misure di Riccioli confermarono la forma della legge; restava da capire perché l'accelerazione fosse costante. La risposta arrivò con la meccanica di Newton, pubblicata nel 1687. Un corpo vicino alla superficie terrestre è soggetto a una forza di gravità praticamente costante, e una forza costante produce un'accelerazione costante. La legge dei numeri dispari diventò così una conseguenza di due principi più generali: la seconda legge della dinamica e la legge della gravitazione.
 
-Nel frattempo la misura dell'accelerazione di gravità aveva trovato uno strumento migliore della torre. Nella seconda metà del Seicento Christiaan Huygens costruì orologi a pendolo molto precisi e ricavò dalla lunghezza e dal periodo di un pendolo un valore dell'accelerazione di gravità molto vicino a quello moderno. Il pendolo trasforma una caduta rapida in un'oscillazione lenta e ripetuta, che si può contare per ore: lo stesso principio delle cinquanta gocce, applicato con un'eleganza che nessuna torre poteva offrire.
+Nel frattempo la misura dell'accelerazione di gravità aveva trovato uno strumento migliore della torre. Nella seconda metà del Seicento Christiaan Huygens costruì orologi a pendolo molto precisi e ricavò dalla lunghezza e dal periodo di un pendolo un valore dell'accelerazione di gravità molto vicino a quello moderno. Il pendolo trasforma una caduta rapida in un'oscillazione lenta e ripetuta, che si può contare per ore: lo stesso principio delle cinquanta gocce di un modulo di questo pianeta, applicato con un'eleganza che nessuna torre poteva offrire.
 
 ## Da Galileo al pianeta {#pianeta}
 

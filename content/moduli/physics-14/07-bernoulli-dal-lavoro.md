@@ -84,5 +84,5 @@ La velocità resta la stessa, per la continuità. La pressione diminuisce di $\r
 ::: esercizio L'energia per unità di volume [avanzato]
 Mostra che ciascun termine dell'equazione di Bernoulli si misura in joule per metro cubo, e spiega perché la pressione può essere interpretata come un'energia per unità di volume.
 >>> soluzione
-Un pascal è un newton al metro quadrato, cioè un newton per metro diviso un metro cubo: un joule al metro cubo. Lo stesso vale per $\rho v^2$ e per $\rho g z$. La pressione è il lavoro che il fluido sovrastante compie per spingere avanti un volume unitario di fluido, come mostra il termine $p\,\Delta V$ della dimostrazione.
+Un pascal è un newton al metro quadrato, cioè un newton per metro diviso un metro cubo: un joule al metro cubo. Lo stesso vale per $\rho v^2$ e per $\rho g z$. La pressione è il lavoro che il fluido retrostante compie per spingere avanti un volume unitario di fluido, come mostra il termine $p\,\Delta V$ della dimostrazione.
 :::

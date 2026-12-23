@@ -31,7 +31,7 @@ Il ghiaccio delle carote di suolo dà termogrammi più interessanti. In alcuni c
 
 ## Il vetro e il cristallo {#vetro}
 
-Lo strumento distingue anche un solido cristallino da uno amorfo. Un frammento di polistirene, tagliato da una vecchia cassa d'imballaggio, mostra soltanto un piccolo gradino nella linea di base, verso cento gradi, privo di picchi di fusione: è la transizione vetrosa, la temperatura sopra la quale il vetro si ammorbidisce gradualmente e la sua capacità termica aumenta. Un cristallo fonde con un picco; un vetro cambia pendenza con un gradino. La stessa differenza separa il ghiaccio comune, cristallino, dal ghiaccio amorfo, che si forma quando il vapore acqueo brina su superfici freddissime, sotto i $-140$ gradi, e che riscaldato cristallizza con un picco che libera calore.
+Lo strumento distingue anche un solido cristallino da uno amorfo. Un frammento di polistirene, tagliato da una vecchia cassa d'imballaggio, mostra soltanto un piccolo gradino nella linea di base, verso cento gradi, privo di picchi di fusione: è la transizione vetrosa, la temperatura sopra la quale il vetro si ammorbidisce gradualmente e la sua capacità termica aumenta. Un cristallo fonde con un picco; un vetro sposta la linea di base con un gradino. La stessa differenza separa il ghiaccio comune, cristallino, dal ghiaccio amorfo, che si forma quando il vapore acqueo brina su superfici freddissime, sotto i $-140$ gradi, e che riscaldato cristallizza con un picco che libera calore.
 
 ## Cautele {#cautele}
 

@@ -37,7 +37,7 @@ Durante la notte la sfera celeste sembra ruotare attorno all'asse dei poli. Sull
 $$w\mapsto\frac{aw+b}{-\bar b\,w+\bar a},\qquad |a|^2+|b|^2=1.$$
 Una rotazione di mezzo giro attorno a un asse dell'equatore, per esempio, scambia i due poli, e sul disco manda il centro nel punto all'infinito: con $a=0$ e $b=i$ la formula dà proprio $w\mapsto1/w$. Le trasformazioni di Möbius mandano cerchi in cerchi e conservano gli angoli, come la proiezione: per questo una rotazione del cielo resta, sul disco, un'operazione fra cerchi.
 
-Gisella prova con quattro stelle. Il birapporto delle loro immagini sul disco, calcolato con le coordinate complesse, resta lo stesso in qualunque momento della notte, perché ogni rotazione del cielo è una trasformazione di Möbius e le trasformazioni di Möbius conservano il birapporto. Le distanze sul disco cambiano mentre la rete gira; il birapporto no.
+Gisella prova con quattro stelle. Il birapporto delle loro immagini sul disco, calcolato con le coordinate complesse, resta lo stesso in qualunque momento della notte, perché ogni rotazione del cielo è una trasformazione di Möbius e le trasformazioni di Möbius conservano il birapporto. Una rotazione della sfera attorno a un asse diverso da quello dei poli cambia le distanze sul disco; il birapporto resta lo stesso.
 
 ## Il sorgere di una stella {#orizzonte}
 

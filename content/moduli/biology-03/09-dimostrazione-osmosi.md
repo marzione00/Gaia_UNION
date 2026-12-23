@@ -7,7 +7,7 @@ livello: approfondisci
 minuti: 50
 luogo: raro:cristalli
 concetti: osmosi; pressione osmotica; gradiente di concentrazione; equazione di Nernst; permeabilità della membrana
-fonti: J. H. van 't Hoff, Die Rolle des osmotischen Druckes, Zeitschrift für physikalische Chemie 1 (1887) 481-508; W. Nernst, Zur Kinetik der in Lösung befindlichen Körper, Zeitschrift für physikalische Chemie 2 (1888) 613-637; P. Atkins, J. de Paula, Physical Chemistry, 11ª edizione, Oxford University Press, 2018, capitoli 5 e 6, capitoli 5 e 6; P. Mitchell, Coupling of Phosphorylation to Electron and Hydrogen Transfer, Nature 191 (1961) 144-148; Libro della galassia, capitolo «Membrane e protocellule», sezioni «Osmosi» e «Il potenziale di membrana»
+fonti: J. H. van 't Hoff, Die Rolle des osmotischen Druckes, Zeitschrift für physikalische Chemie 1 (1887) 481-508; W. Nernst, Zur Kinetik der in Lösung befindlichen Körper, Zeitschrift für physikalische Chemie 2 (1888) 613-637; P. Atkins, J. de Paula, Physical Chemistry, 11ª edizione, Oxford University Press, 2018, capitoli 5 e 6; P. Mitchell, Coupling of Phosphorylation to Electron and Hydrogen Transfer, Nature 191 (1961) 144-148; Libro della galassia, capitolo «Membrane e protocellule», sezioni «Osmosi e pressione osmotica» e «Ioni, potenziale di membrana ed equazione di Nernst»
 ---
 
 ## La pressione osmotica {#osmotica}
@@ -79,7 +79,7 @@ Il risultato pratico è che un rapporto di concentrazioni di dieci corrisponde a
 | 100 | 118 | 135 |
 | 1 000 | 178 | 203 |
 
-La terza colonna usa la temperatura media di {{pianeta}}, {{Tc|1}} gradi, e mostra che il potenziale generato da un dato gradiente cresce con la temperatura, perché l'agitazione termica rende più difficile mantenere la separazione delle cariche.
+La terza colonna usa la temperatura media di {{pianeta}}, {{Tc|1}} gradi, e mostra che il potenziale generato da un dato gradiente cresce con la temperatura, perché l'agitazione termica spinge di più la diffusione e serve un potenziale maggiore per bilanciarla.
 
 ## Il collegamento con l'energia {#energia}
 
@@ -129,7 +129,7 @@ La correzione si fa con uno sviluppo analogo a quello del viriale:
 
 $$\Pi = RT\left(c + Bc^2 + \dots\right) ,$$
 
-con $B$ un coefficiente che per il saccarosio vale circa 0,8 litri per mole.
+con $B$ un coefficiente che per il saccarosio vale circa 0,33 litri per mole.
 
 La forma mostra la parentela profonda fra osmosi e gas: in entrambi i casi la relazione semplice vale nel limite diluito, e la correzione ha la stessa struttura.
 
@@ -147,9 +147,9 @@ $$M = \frac{cRT}{\Pi} ,$$
 
 con $c$ la concentrazione in massa.
 
-Il metodo si chiama osmometria a membrana, ed è quello che il primo capitolo citava come misura della massa molare media numerale.
+Il metodo si chiama osmometria a membrana, ed è quello che il capitolo sui polimeri, in chimica, usa per misurare la massa molare media numerale.
 
-La sua precisione dipende dal fatto che la pressione osmotica conta le molecole invece di pesarle, e questo è il motivo per cui dà la media numerale invece di quella ponderale.
+Dà la media numerale invece di quella ponderale perché la pressione osmotica conta le molecole invece di pesarle.
 
 ## Domande {#esercizi}
 

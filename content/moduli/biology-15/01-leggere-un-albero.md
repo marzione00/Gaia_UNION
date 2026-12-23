@@ -124,7 +124,7 @@ La seconda riga eccede la prima di un fattore pari al numero di rami su cui la r
 | 6 | 945 |
 | 10 | 3,4×10⁷ |
 | 20 | 8,2×10²¹ |
-| 50 | 2,8×10⁷⁵ |
+| 55 | 3,2×10⁸⁶ |
 
 L'ultima riga eccede il numero di atomi dell'universo osservabile, quindi nessun metodo può esaminare tutti gli alberi possibili e tutti procedono per ricerca guidata.
 

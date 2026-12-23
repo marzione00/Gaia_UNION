@@ -89,7 +89,7 @@ Eccesso enantiomerico in funzione della frazione di forma L nella miscela. Il ra
 
 Il quaderno delle mani raccoglie quattro errori che le classi commettono ogni anno.
 
-**Prima confusione: L significa levogiro.** Falso. La lettera viene dal confronto con la gliceraldeide, il verso dalla misura. La L-alanina è levogira, la L-leucina è levogira in acqua e destrogira in acido cloridrico, quindi persino il verso di una stessa molecola dipende dal solvente.
+**Prima confusione: L significa levogiro.** Falso. La lettera viene dal confronto con la gliceraldeide, il verso dalla misura. La L-alanina è destrogira, la L-leucina è levogira in acqua e destrogira in acido cloridrico, quindi persino il verso di una stessa molecola dipende dal solvente.
 
 **Seconda confusione: gli enantiomeri sono la stessa molecola.** Falso. Sono due molecole distinte, che si possono pesare separatamente e far reagire l'una con l'altra.
 

@@ -7,7 +7,7 @@ livello: applica
 minuti: 45
 luogo: minore:grotta
 concetti: ghiacci interstellari; grani di polvere; idrocarburi policiclici aromatici; chimica a bassa temperatura; nube molecolare
-fonti: A. C. A. Boogert, P. A. Gerakines, D. C. B. Whittet, Observations of the Icy Universe, Annual Review of Astronomy and Astrophysics 53 (2015) 541-581; K. I. Öberg, Photochemistry and Astrochemistry, Chemical Reviews 116 (2016) 9631-9663; L. J. Allamandola, A. G. G. M. Tielens, J. R. Barker, Interstellar Polycyclic Aromatic Hydrocarbons, Astrophysical Journal Supplement 71 (1989) 733-775; A. G. G. M. Tielens, The Physics and Chemistry of the Interstellar Medium, Cambridge University Press, 2005, capitoli 6 e 10, capitolo 6; Libro della galassia, capitolo «Elementi e molecole della vita nello spazio», sezione «Ghiacci e molecole complesse»
+fonti: A. C. A. Boogert, P. A. Gerakines, D. C. B. Whittet, Observations of the Icy Universe, Annual Review of Astronomy and Astrophysics 53 (2015) 541-581; K. I. Öberg, Photochemistry and Astrochemistry, Chemical Reviews 116 (2016) 9631-9663; L. J. Allamandola, A. G. G. M. Tielens, J. R. Barker, Interstellar Polycyclic Aromatic Hydrocarbons, Astrophysical Journal Supplement 71 (1989) 733-775; A. G. G. M. Tielens, The Physics and Chemistry of the Interstellar Medium, Cambridge University Press, 2005, capitoli 6 e 10; Libro della galassia, capitolo «Elementi e molecole della vita nello spazio», sezione «Ghiacci e molecole complesse»
 ---
 
 ## Perché i ghiacci interessano {#interessano}
@@ -31,7 +31,7 @@ Il metodo richiede una sorgente dietro la nube: si osserva una stella calda attr
 | allungamento O-H | 3,05 | acqua |
 | allungamento C-H | 3,53 | metanolo |
 | allungamento C≡N | 4,62 | specie con gruppo cianato |
-| allungamento C=O | 4,67 | monossido di carbonio |
+| allungamento C≡O | 4,67 | monossido di carbonio |
 | allungamento C=O | 4,27 | anidride carbonica |
 | deformazione N-H | 6,85 | ammonio |
 | deformazione C-H | 7,67 | metano |
@@ -59,11 +59,11 @@ La selettività dell'evaporazione per temperatura si chiama sequenza di sublimaz
 
 ## La grotta {#grotta}
 
-Mira Kovač porta le classi alla grotta di ghiaccio del versante nord, dove la temperatura resta sotto i meno sessanta gradi tutto l'anno.
+Mira Kovač porta le classi alla grotta di ghiaccio del versante nord, dove ristagna l'aria dell'inverno e la temperatura resta sotto i meno novanta gradi tutto l'anno.
 
 Il ghiaccio della grotta contiene bolle d'aria e inclusioni di anidride carbonica solida, perché a quella temperatura e alla pressione di {{pBar|3}} bar l'anidride carbonica dell'aria si deposita.
 
-Il confronto con i ghiacci interstellari è limitato e istruttivo. Le temperature differiscono di un fattore venti, e il principio è lo stesso: una miscela di gas in contatto con una superficie fredda deposita i componenti in ordine di temperatura di condensazione.
+Il confronto con i ghiacci interstellari è limitato e istruttivo. Le temperature differiscono di un fattore quasi venti, e il principio è lo stesso: una miscela di gas in contatto con una superficie fredda deposita i componenti in ordine di temperatura di condensazione.
 
 La classe misura la composizione del ghiaccio della grotta con il riscaldamento controllato di un campione, registrando il gas che si libera a ogni temperatura.
 
@@ -105,7 +105,7 @@ Le grotte di {{pianeta}} offrono un laboratorio naturale, e Mira Kovač vi fa sv
 
 | Caratteristica | Ghiaccio interstellare | Ghiaccio della grotta |
 |---|---|---|
-| temperatura | 10-20 K | 213 K |
+| temperatura | 10-20 K | 180 K |
 | spessore | 30-100 strati molecolari | metri |
 | componente principale | acqua, amorfa | acqua, cristallina |
 | secondo componente | monossido di carbonio, 20-40 % | anidride carbonica, 14 % |
@@ -116,7 +116,7 @@ La riga della struttura è quella che le classi trovano più interessante.
 
 Il ghiaccio interstellare è amorfo, cioè privo di reticolo ordinato, perché le molecole che vi si depositano a dieci kelvin restano dove cadono, senza energia per riorganizzarsi.
 
-Il ghiaccio della grotta è cristallino, perché a duecentotredici kelvin le molecole hanno mobilità sufficiente a trovare le posizioni del reticolo.
+Il ghiaccio della grotta è cristallino, perché a centottanta kelvin le molecole hanno mobilità sufficiente a trovare le posizioni del reticolo.
 
 La differenza ha conseguenze chimiche: un ghiaccio amorfo ha una porosità elevata, con cavità che intrappolano altre molecole, e una superficie interna enorme.
 
@@ -130,8 +130,8 @@ L'esperimento che il modulo descrive, ripetuto in laboratorio su ghiacci deposit
 
 | Temperatura (K) | Evento |
 |---|---|
-| 20 | evapora il monossido di carbonio |
-| 30 | evapora l'azoto molecolare residuo |
+| 20 | evaporano il monossido di carbonio e l'azoto molecolare |
+| 30 | evapora il metano |
 | 80 | evapora l'anidride carbonica |
 | 110 | il ghiaccio amorfo cristallizza, liberando il gas intrappolato nei pori |
 | 130 | evapora il metanolo |
@@ -139,7 +139,7 @@ L'esperimento che il modulo descrive, ripetuto in laboratorio su ghiacci deposit
 
 La riga a 110 kelvin è quella notevole: la cristallizzazione libera in un colpo solo tutto quello che la porosità aveva intrappolato.
 
-Il fenomeno si chiama esplosione di cristallizzazione, ed è stato proposto come meccanismo per spiegare certi getti cometari che si attivano lontano dalla stella, dove il calore è insufficiente a sublimare l'acqua.
+Il fenomeno si chiama cristallizzazione esplosiva, ed è stato proposto come meccanismo per spiegare certi getti cometari che si attivano lontano dalla stella, dove il calore è insufficiente a sublimare l'acqua.
 
 La cometa, scaldandosi, cristallizza il proprio ghiaccio amorfo e rilascia i gas intrappolati, producendo un'attività che la temperatura da sola non spiegherebbe.
 

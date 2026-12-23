@@ -10,6 +10,7 @@ concetti: definizione di densità; unità di misura e conversioni; densità dei 
 fonti: BIPM, The International System of Units (SI Brochure), 9ª edizione, 2019; W. M. Haynes (a cura di), CRC Handbook of Chemistry and Physics, 97ª edizione, CRC Press, 2016; Libro della galassia, capitolo «Materia, proprietà e densità», sintesi
 c-mair: co2*44.01+(1-co2)*28.01
 c-rair: pPa*mair/1000/(8.314*T)
+c-rcm: rair/1000
 ---
 ## A che cosa serve questa sintesi {#scopo}
 
@@ -63,7 +64,7 @@ $$\left(\frac{u_\rho}{\rho}\right)^2 = \left(\frac{u_m}{m}\right)^2 + \left(\fra
 
 | Materiale | Densità (g/cm³) | Nota |
 |---|---:|---|
-| Aria di {{pianeta}} | circa {{rair|4}} | {{Tc|0}} gradi, {{pBar|2}} bar |
+| Aria di {{pianeta}} | circa {{rcm|5}} | {{Tc|0}} gradi, {{pBar|2}} bar |
 | Etanolo | 0,789 | a 20 gradi |
 | Ghiaccio | 0,917 | a 0 gradi |
 | Acqua | 0,9972 | a 25 gradi; massimo 0,99997 a 3,98 gradi |

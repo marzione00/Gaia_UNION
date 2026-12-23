@@ -1,0 +1,20 @@
+---
+angolo: A large and cold planet with a thin and heavy atmosphere, where the colony studies pools of liquid hydrocarbons in the open air and keeps a cold chamber that goes down to ninety kelvins, to understand what can happen in a solvent devoid of water
+voci: Oddveig Sandnes, geologa delle pozze, che misura estensioni, profondità e viscosità delle risalite di idrocarburi; Chidinma Okorie, chimica dei solventi, che confronta le solubilità in acqua, in bitume liquido e in metano liquido; Fulvio Baraldi, tecnico della camera fredda, che tiene in funzione il criostato e gli spettrometri a bassa temperatura; Rosalba Tinelli, insegnante, che fa versare alle classi olio e acqua in uno stesso bicchiere prima di parlare di laghi di metano
+concetti: scale height; nitrogen atmosphere; photochemistry; radical; tholin; organic haze; greenhouse effect; anti-greenhouse effect; methane cycle; hydrocarbon lakes; organic dunes; non-polar solvent; Arrhenius law; activation energy; van 't Hoff law; equilibrium constant; Love number; high-pressure ice; chirality; mass spectrometry; rotorcraft flight; density of the atmosphere; escape velocity; impact crater; planetary protection
+c-gr: g/9.81
+c-albp: 100*albedo
+c-fluxp: 100*flux
+c-dayh: dayH
+c-co2p: 100*co2
+---
+
+{{pianeta}} has a radius of {{R|0}} kilometres and a mass {{MRel|3}} times the terrestrial one, from which a gravity of {{g|2}} metres per second squared, equal to {{gr|3}} times the terrestrial one. It orbits at {{a|3}} astronomical units from {{stella}}, a yellow star with an effective temperature of {{teff|0}} kelvins and a luminosity {{Lstar|4}} times the solar one. The year lasts {{year|1}} terrestrial days and the day {{dayh|2}} hours.
+
+The atmosphere is thin and heavy: {{pBar|3}} bars of pressure at the ground, with a fraction of dioxide of carbon of {{co2p|1}} per cent and the rest almost all nitrogen. The mean molar mass of the mixture turns out to be around forty-two grams per mole, and together with the high gravity it produces a flattened atmosphere, in which the pressure halves every three kilometres of altitude. The temperature at the ground is {{Tc|1}} degrees, with a greenhouse effect of {{greenhouse|1}} kelvins above the temperature of equilibrium.
+
+Fourteen kilometres from the port a field of pools of liquid hydrocarbons stretches, fed by rises that cross a sedimentary formation rich in organic matter. Twenty-three pools have been surveyed, the larger one with an area of one thousand four hundred square metres and a maximum depth of nine metres. The liquid is a mixture of saturated hydrocarbons, aromatics and resins, with a viscosity that varies by a factor of two according to the temperature of the day. Around the pools a crust of hardened organic material forms, which the wind crumbles and transports into small downwind dunes.
+
+Four questions fall to the programme that works there. The first is the chemistry of a solvent devoid of water, where the hydrocarbons dissolve and almost nothing of the salts and of the polar molecules. The second is the velocity of the reactions in the cold, studied in the cold chamber that goes down to ninety kelvins, where the methane stays liquid. The third is the fate of the organic material deposited, which here hardens into crusts and dunes as on Titan. The fourth is flight with rotors in an atmosphere of a density different from the terrestrial one, a practical question for the drones of the colony and analogous to that of the mission Dragonfly.
+
+The comparison with Titan proceeds by differences besides by resemblances. Here the atmosphere is thin and flattened, there dense and tall; here the non-aqueous solvent is a bitumen at a mild temperature, there it is methane at ninety-four kelvins; here flight requires almost twice the terrestrial power, there it requires forty times less. The register of the pools reports every local measurement beside the corresponding value of Titan, so that the distance between the two systems stays visible.

@@ -7,7 +7,7 @@ livello: applica
 minuti: 30
 luogo: raro:cristalli
 concetti: colori strutturali; interferenza nei film sottili; differenza di cammino; strati antiriflesso e specchi dielettrici
-fonti: Libro della galassia, capitolo «Interferenza e interferometri», paragrafi «Film sottili e colori» e «Colori strutturali»; il dialogo è di fantasia
+fonti: Libro della galassia, capitolo «Interferenza e interferometri», paragrafo «Film sottili»; il dialogo è di fantasia
 ---
 ## La scena {#scena}
 

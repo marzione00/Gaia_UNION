@@ -13,7 +13,7 @@ c-patm: pBar
 
 ## Perché il volume conta {#conta}
 
-Su {{pianeta}} comprimere è l'operazione più economica che un impianto possa fare, perché si parte da {{patm|1}} bar invece che da uno. Il capitolo serve a sapere quando la compressione paga.
+Su {{pianeta}} comprimere è l'operazione più economica che un impianto possa fare, perché si parte da {{patm|1}} bar invece che da uno. Il modulo serve a sapere quando la compressione paga.
 
 Si consideri la reazione
 
@@ -76,13 +76,13 @@ Negli equilibri eterogenei il conto si fa sulle sole specie gassose, perché i s
 
 La decomposizione del carbonato di calcio, $\mathrm{CaCO_3(s)} \rightleftharpoons \mathrm{CaO(s)} + \mathrm{CO_2(g)}$, ha $\Delta n = +1$ contando solo i gas. Comprimendo, il sistema si sposta verso il solido, cioè l'ossido si ricarbonata.
 
-L'effetto è la ragione per cui su {{pianeta}}, con {{patm|1}} bar di pressione ambiente, nessun forno da calce può lavorare aperto all'atmosfera: servirebbe una pressione di anidride carbonica superiore a quella di equilibrio, e la temperatura necessaria supererebbe i millecinquecento gradi. I forni della stazione lavorano in camere depressurizzate, e il costo della pompa a vuoto è la voce principale del bilancio della calce.
+L'effetto è la ragione per cui su {{pianeta}}, con {{patm|1}} bar di pressione ambiente, tenere un forno da calce aperto all'atmosfera costerebbe troppo: la pressione di equilibrio dell'anidride carbonica dovrebbe superare quella esterna, e la temperatura necessaria supererebbe i millecento gradi. I forni della stazione lavorano in camere depressurizzate, e il costo della pompa a vuoto è la voce principale del bilancio della calce.
 
 ## Un conto svolto per esteso {#svolto}
 
 Il caso serve da modello per tutti i calcoli di compressione, e conviene seguirlo nei passaggi.
 
-Un recipiente da dieci litri contiene, all'equilibrio a 25 gradi, 0,200 moli di tetrossido di diazoto e 0,0800 moli di biossido di azoto. Si comprime a cinque litri, mantenendo la temperatura. Quale composizione si raggiunge?
+Un recipiente da dieci litri contiene, all'equilibrio a 20 gradi, 0,200 moli di tetrossido di diazoto e 0,0800 moli di biossido di azoto. Si comprime a cinque litri, mantenendo la temperatura. Quale composizione si raggiunge?
 
 **La costante.** Dalle condizioni iniziali, $[\mathrm{N_2O_4}] = 0{,}0200$ e $[\mathrm{NO_2}] = 0{,}00800$ molari, quindi
 
@@ -102,13 +102,13 @@ che dà $y = 0{,}0219$ moli.
 
 **I controlli.** Il quoziente ricalcolato vale $0{,}0116^2/0{,}0422 = 3{,}20\times10^{-3}$, cioè la costante. Il numero totale di moli è passato da 0,280 a 0,269, cioè è calato, come la compressione richiede.
 
-**La lettura.** La concentrazione di biossido è passata da 0,00800 a 0,0116 molari: è aumentata, perché il volume si è dimezzato, e meno del doppio, perché una parte ha dimerizzato. Il principio dice che la perturbazione viene attenuata senza essere annullata, e il conto dice di quanto: il ventisette per cento dell'aumento è stato riassorbito.
+**La lettura.** La concentrazione di biossido è passata da 0,00800 a 0,0116 molari: è aumentata, perché il volume si è dimezzato, e meno del doppio, perché una parte ha dimerizzato. Il principio dice che la perturbazione viene attenuata senza essere annullata, e il conto dice di quanto: il cinquantacinque per cento dell'aumento è stato riassorbito.
 
 ## Quando la pressione costa {#costa}
 
 Su {{pianeta}} la compressione parte da {{patm|1}} bar, e questo cambia l'aritmetica delle decisioni.
 
-Il lavoro di compressione isoterma di una mole vale $RT\ln(p_2/p_1)$, quindi dipende dal rapporto fra le pressioni invece che dalla loro differenza. Portare un gas da 44,1 a 120 bar richiede meno lavoro che portarlo da 1 a 3 bar, benché la differenza di pressione sia venticinque volte maggiore.
+Il lavoro di compressione isoterma di una mole vale $RT\ln(p_2/p_1)$, quindi dipende dal rapporto fra le pressioni invece che dalla loro differenza. Portare un gas da 44,1 a 120 bar richiede meno lavoro che portarlo da 1 a 3 bar, benché la differenza di pressione sia quasi quaranta volte maggiore.
 
 | Da (bar) | A (bar) | Rapporto | Lavoro relativo |
 |---|---|---|---|

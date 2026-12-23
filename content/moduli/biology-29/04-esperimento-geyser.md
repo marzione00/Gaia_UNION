@@ -66,9 +66,9 @@ La seconda riga produce tre volte la schiuma della prima, e la spiegazione sta n
 
 | Grandezza | Valore |
 |---|---|
-| solubilità dell'anidride carbonica a 5 gradi | circa 1,45 grammi al litro per bar |
-| solubilità a 21 gradi | circa 0,86 |
-| rapporto | 0,59 |
+| solubilità dell'anidride carbonica a 5 gradi | circa 2,77 grammi al litro per bar |
+| solubilità a 21 gradi | circa 1,65 |
+| rapporto | 0,60 |
 | rapporto fra le schiume osservate | 0,33 |
 
 L'ultima riga è minore della terza, e il protocollo lo spiega con l'agitazione residua e con la nucleazione sulle pareti, che l'esperimento non controlla.
@@ -120,7 +120,7 @@ Quella a temperatura ambiente: la solubilità dell'anidride carbonica cala al cr
 ::: esercizio Il rapporto fra le solubilità [medio]
 Confronta il rapporto fra le solubilità con quello fra le schiume misurate.
 >>> soluzione
-Le solubilità stanno come $0{,}86/1{,}45=0{,}59$, mentre le schiume misurate stanno come $2/6=0{,}33$: l'esperimento esagera la differenza, perché non controlla l'agitazione residua né i siti di nucleazione sulle pareti.
+Le solubilità stanno come $1{,}65/2{,}77=0{,}60$, mentre le schiume misurate stanno come $2/6=0{,}33$: l'esperimento esagera la differenza, perché non controlla l'agitazione residua né i siti di nucleazione sulle pareti.
 :::
 
 ::: esercizio Dalla bottiglia al getto [avanzato]

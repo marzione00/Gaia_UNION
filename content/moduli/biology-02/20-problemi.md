@@ -7,7 +7,7 @@ livello: applica
 minuti: 60
 luogo: sito:relitto
 concetti: rapporto fra superficie e volume; diffusione; legge di Fick; raggio critico di Krogh; ordini di grandezza; dimensione minima di una cellula; potere risolutivo; microscopia ottica; cellule giganti; limite di dimensione
-fonti: S. Vogel, Life in Moving Fluids, 2ª edizione, Princeton University Press, 1994, capitolo 5, capitolo 5; A. Krogh, The Number and Distribution of Capillaries in Muscles, Journal of Physiology 52 (1919) 409-415; R. Milo, R. Phillips, Cell Biology by the Numbers, Garland Science, 2015, capitoli 1 e 2, capitoli 1 e 2; E. Abbe, Beiträge zur Theorie des Mikroskops, Archiv für mikroskopische Anatomie 9 (1873) 413-468; National Research Council, Size Limits of Very Small Microorganisms, National Academies Press, 1999; Libro della galassia, capitolo «Cellule, scala e superficie», sezione «Esercizi»
+fonti: S. Vogel, Life in Moving Fluids, 2ª edizione, Princeton University Press, 1994, capitolo 5; A. Krogh, The Number and Distribution of Capillaries in Muscles, Journal of Physiology 52 (1919) 409-415; R. Milo, R. Phillips, Cell Biology by the Numbers, Garland Science, 2015, capitoli 1 e 2; E. Abbe, Beiträge zur Theorie des Mikroskops, Archiv für mikroskopische Anatomie 9 (1873) 413-468; National Research Council, Size Limits of Very Small Microorganisms, National Academies Press, 1999; Libro della galassia, capitolo «Cellule, scala e superficie», sezione «Esercizi»
 c-gr: g/9.81
 c-fluxp: 100*flux
 ---
@@ -90,7 +90,7 @@ Ciascuna ha superficie $4\pi (1{,}6)^2 = 32{,}2$ μm², cioè $3{,}22\times10^{-
 :::
 
 ::: esercizio La dimensione minima [avanzato]
-Una cellula contiene componenti per $4{,}0\times10^{6}$ nm³, con il 50 % di acqua in più. Qual è il suo diametro minimo?
+Una cellula contiene componenti per $4{,}0\times10^{6}$ nm³, e un volume uguale di acqua. Qual è il suo diametro minimo?
 >>> soluzione
 Il volume totale vale $8{,}0\times10^{6}$ nm³. Il raggio vale $(3 \times 8{,}0\times10^{6}/4\pi)^{1/3} = (1{,}91\times10^{6})^{1/3} = 124$ nm, quindi il diametro è 248 nanometri, a cui si aggiungono 16 nanometri di membrana.
 :::

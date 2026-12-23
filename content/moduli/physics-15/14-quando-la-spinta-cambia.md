@@ -26,7 +26,7 @@ Il principio di Archimede deriva dalla legge di Stevino, e la legge di Stevino n
 
 ## La spinta che si inclina {#inclina}
 
-La seconda pagina riguarda il pianeta, il giorno dello sbarco. La biologa aveva legato un palloncino di elio a un filo, sul pianale di un rover, e lo aveva osservato durante le partenze e le frenate. Quando il rover accelerava, il palloncino si inclinava in avanti, verso il senso di marcia, mentre le persone sul rover si sentivano spinte indietro.
+La seconda pagina riguarda il pianeta, il giorno dello sbarco. La biologa aveva legato un palloncino di elio a un filo, sul pianale di un rover chiuso, e lo aveva osservato durante le partenze e le frenate. Quando il rover accelerava, il palloncino si inclinava in avanti, verso il senso di marcia, mentre le persone sul rover si sentivano spinte indietro.
 
 Nel riferimento del rover che accelera, l'aria si comporta come se la gravità fosse inclinata all'indietro: l'aria tende ad ammassarsi verso il retro dell'abitacolo, e la sua pressione cresce dall'avanti all'indietro oltre che dall'alto in basso. La spinta, che punta sempre dalla pressione alta verso quella bassa, si inclina in avanti. Per un'accelerazione di 2 m/s², con la gravità del pianeta, l'angolo vale circa {{ta|1}} gradi. Il palloncino si comporta come una bolla in un bicchiere che si sposta: va dalla parte opposta a quella in cui si sposta il fluido.
 

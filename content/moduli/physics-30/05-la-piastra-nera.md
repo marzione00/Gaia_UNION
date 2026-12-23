@@ -52,7 +52,7 @@ Lo spessore d'aria attraversato, misurato in unità dello spessore verticale, si
 
 $$\tau = \frac{\ln(1030/965)}{2{,}00 - 1{,}155} \approx 0{,}08, \qquad S_0 = 1030 \times e^{0{,}08 \times 1{,}155} \approx 1130\ \text{W/m}^2.$$
 
-L'aria sottile del pianeta toglie dunque soltanto l'otto per cento circa della luce per ogni spessore verticale. Il valore misurato fuori dall'atmosfera è vicino al flusso che i coloni conoscono dalle sonde, circa {{ss|0}} watt per metro quadrato, con un errore inferiore all'uno per cento. Il metodo delle due altezze porta il nome dello statunitense Samuel Langley, che alla fine dell'Ottocento lo usò per misurare la costante solare dalla cima delle montagne, seguito nei decenni successivi dai suoi allievi.
+L'aria sottile del pianeta toglie dunque soltanto l'otto per cento circa della luce per ogni spessore verticale. Il valore misurato fuori dall'atmosfera è vicino al flusso che i coloni conoscono dalle sonde, circa {{ss|0}} watt per metro quadrato, con uno scarto di circa l'uno per cento. Il metodo delle due altezze porta il nome dello statunitense Samuel Langley, che alla fine dell'Ottocento lo usò per misurare la costante solare dalla cima delle montagne, seguito nei decenni successivi dai suoi allievi.
 
 ## La potenza della stella {#potenza}
 

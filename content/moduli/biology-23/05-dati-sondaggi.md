@@ -51,7 +51,7 @@ Le quattro righe seguono l'inclinazione dell'asse, pari a {{tilt|1}} gradi, che 
 | quota della tropopausa | 1,1 chilometri |
 | profondità ottica | sotto 0,004 |
 
-L'ultima riga è la grandezza più stabile dell'insieme, e il quaderno del clima la riporta come conferma che l'anidride carbonica atmosferica resta gassosa in ogni stagione, perché a {{pBar|4}} bar il punto di condensazione sta sotto i 135 kelvin, mai raggiunto al suolo.
+L'ultima riga è la grandezza più stabile dell'insieme, e il quaderno del clima la riporta come conferma che l'anidride carbonica atmosferica resta gassosa in ogni stagione, perché a {{pBar|4}} bar il punto di condensazione sta intorno ai 153 kelvin, mai raggiunto al suolo.
 
 ## Il confronto con i modelli {#modelli}
 

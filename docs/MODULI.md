@@ -2,135 +2,135 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.867.686 parole, di cui 426.892 negli esercizi e nelle domande di autovalutazione (15%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.871.720 parole, di cui 427.707 negli esercizi e nelle domande di autovalutazione (15%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| 76. Che cos'è la vita | 20 | 18 | 6 | 22.816 | 18% | 87 | 895 |
-| 77. Cellule, scala e superficie | 20 | 18 | 6 | 22.623 | 17% | 87 | 895 |
-| 78. Membrane e protocellule | 20 | 18 | 6 | 22.427 | 16% | 87 | 895 |
-| 79. Elementi e molecole della vita nello spazio | 20 | 18 | 6 | 22.227 | 16% | 87 | 900 |
-| 80. Meteoriti, comete e campioni di asteroidi | 20 | 18 | 6 | 22.477 | 16% | 87 | 900 |
-| 81. Chiralità e omochiralità | 20 | 18 | 6 | 24.739 | 17% | 71 | 895 |
-| 82. Miller-Urey e la sintesi prebiotica | 20 | 18 | 6 | 22.462 | 16% | 71 | 900 |
-| 83. Energia, enzimi e catalisi | 20 | 18 | 6 | 22.884 | 17% | 71 | 905 |
-| 84. Sorgenti idrotermali e metabolismo primordiale | 20 | 18 | 6 | 22.424 | 17% | 71 | 905 |
-| 85. Il mondo a RNA | 20 | 18 | 6 | 22.340 | 15% | 71 | 885 |
-| 86. DNA, codice genetico ed espressione | 20 | 18 | 6 | 22.284 | 15% | 71 | 865 |
-| 87. Mutazioni e soglia d'errore | 20 | 18 | 6 | 22.369 | 15% | 71 | 865 |
-| 88. Ereditarietà e selezione naturale | 20 | 18 | 6 | 22.221 | 15% | 71 | 865 |
-| 89. Deriva genetica | 20 | 18 | 6 | 22.244 | 15% | 71 | 865 |
-| 90. L'albero universale e LUCA | 20 | 18 | 6 | 22.863 | 17% | 71 | 905 |
-| 91. Le prime tracce della vita e il tempo geologico | 20 | 18 | 6 | 22.370 | 15% | 71 | 910 |
-| 92. Ossigeno, endosimbiosi e cellule complesse | 20 | 18 | 6 | 22.091 | 16% | 71 | 905 |
+| 76. Che cos'è la vita | 20 | 18 | 6 | 22.963 | 18% | 87 | 895 |
+| 77. Cellule, scala e superficie | 20 | 18 | 6 | 22.745 | 17% | 87 | 895 |
+| 78. Membrane e protocellule | 20 | 18 | 6 | 22.532 | 16% | 87 | 895 |
+| 79. Elementi e molecole della vita nello spazio | 20 | 18 | 6 | 22.467 | 16% | 87 | 900 |
+| 80. Meteoriti, comete e campioni di asteroidi | 20 | 18 | 6 | 22.624 | 16% | 87 | 900 |
+| 81. Chiralità e omochiralità | 20 | 18 | 6 | 24.889 | 17% | 71 | 895 |
+| 82. Miller-Urey e la sintesi prebiotica | 20 | 18 | 6 | 22.612 | 16% | 71 | 900 |
+| 83. Energia, enzimi e catalisi | 20 | 18 | 6 | 23.046 | 17% | 71 | 905 |
+| 84. Sorgenti idrotermali e metabolismo primordiale | 20 | 18 | 6 | 22.492 | 17% | 71 | 905 |
+| 85. Il mondo a RNA | 20 | 18 | 6 | 22.771 | 15% | 71 | 885 |
+| 86. DNA, codice genetico ed espressione | 20 | 18 | 6 | 22.459 | 15% | 71 | 865 |
+| 87. Mutazioni e soglia d'errore | 20 | 18 | 6 | 22.412 | 15% | 71 | 865 |
+| 88. Ereditarietà e selezione naturale | 20 | 18 | 6 | 22.262 | 15% | 71 | 865 |
+| 89. Deriva genetica | 20 | 18 | 6 | 22.279 | 15% | 71 | 865 |
+| 90. L'albero universale e LUCA | 20 | 18 | 6 | 22.865 | 17% | 71 | 905 |
+| 91. Le prime tracce della vita e il tempo geologico | 20 | 18 | 6 | 22.373 | 15% | 71 | 910 |
+| 92. Ossigeno, endosimbiosi e cellule complesse | 20 | 18 | 6 | 22.102 | 16% | 71 | 905 |
 | 93. Estremofili | 20 | 18 | 6 | 22.126 | 17% | 71 | 905 |
-| 94. Respirazione, fermentazione e chemiosintesi | 20 | 18 | 6 | 22.255 | 17% | 71 | 905 |
-| 95. Fotosintesi e luce di altre stelle | 20 | 18 | 6 | 22.648 | 18% | 71 | 910 |
-| 96. Crescita delle popolazioni microbiche | 20 | 18 | 6 | 23.351 | 18% | 71 | 940 |
+| 94. Respirazione, fermentazione e chemiosintesi | 20 | 18 | 6 | 22.257 | 17% | 71 | 905 |
+| 95. Fotosintesi e luce di altre stelle | 20 | 18 | 6 | 22.673 | 18% | 71 | 910 |
+| 96. Crescita delle popolazioni microbiche | 20 | 18 | 6 | 23.353 | 18% | 71 | 940 |
 | 97. La zona abitabile | 20 | 18 | 6 | 24.605 | 18% | 71 | 935 |
-| 98. Atmosfere, effetto serra e clima | 20 | 18 | 6 | 25.211 | 18% | 71 | 935 |
-| 99. Abitabilità attorno alle nane rosse | 20 | 18 | 6 | 24.616 | 18% | 71 | 935 |
-| 100. Biosfera, albedo e Daisyworld | 20 | 18 | 6 | 24.689 | 18% | 71 | 1150 |
+| 98. Atmosfere, effetto serra e clima | 20 | 18 | 6 | 25.215 | 18% | 71 | 935 |
+| 99. Abitabilità attorno alle nane rosse | 20 | 18 | 6 | 24.617 | 18% | 71 | 935 |
+| 100. Biosfera, albedo e Daisyworld | 20 | 18 | 6 | 24.692 | 18% | 71 | 1150 |
 | 101. Marte: acqua e abitabilità passata | 18 | 16 | 6 | 22.687 | 16% | 53 | 675 |
 | 102. Cercare la vita su Marte | 20 | 18 | 6 | 27.418 | 18% | 71 | 1150 |
 | 103. Europa e gli oceani sotto il ghiaccio | 20 | 18 | 6 | 27.151 | 18% | 71 | 1150 |
-| 104. Encelado e i suoi pennacchi | 20 | 18 | 6 | 26.400 | 18% | 70 | 1130 |
+| 104. Encelado e i suoi pennacchi | 20 | 18 | 6 | 26.401 | 18% | 70 | 1130 |
 | 105. Titano, la chimica senza acqua | 20 | 18 | 6 | 26.081 | 18% | 70 | 1120 |
 | 106. Scoprire gli esopianeti | 20 | 18 | 6 | 26.604 | 18% | 70 | 1120 |
 | 107. Atmosfere degli esopianeti e JWST | 20 | 18 | 6 | 27.803 | 18% | 70 | 1120 |
-| 108. Biofirme e falsi positivi | 20 | 18 | 6 | 26.876 | 17% | 70 | 1120 |
-| 109. Panspermia e protezione planetaria | 20 | 18 | 6 | 28.445 | 18% | 70 | 1110 |
+| 108. Biofirme e falsi positivi | 20 | 18 | 6 | 26.877 | 17% | 70 | 1120 |
+| 109. Panspermia e protezione planetaria | 20 | 18 | 6 | 28.448 | 18% | 70 | 1110 |
 | 110. Tecnofirme, SETI ed equazione di Drake | 20 | 18 | 6 | 30.105 | 18% | 70 | 1120 |
 | 51. Materia, proprietà e densità | 19 | 17 | 6 | 22.441 | 16% | 48 | 755 |
-| 52. Atomi, isotopi e massa media | 20 | 18 | 6 | 22.790 | 14% | 48 | 800 |
-| 53. Mole e quantità di sostanza | 20 | 18 | 6 | 22.415 | 13% | 50 | 810 |
-| 54. Livelli atomici e spettri | 20 | 18 | 6 | 23.619 | 13% | 58 | 905 |
-| 55. Periodicità e carica efficace | 20 | 18 | 6 | 22.530 | 13% | 56 | 910 |
-| 56. Legame ionico e interazioni elettrostatiche | 20 | 18 | 6 | 22.360 | 13% | 56 | 905 |
-| 57. Legame covalente ed energia di legame | 20 | 18 | 6 | 22.558 | 14% | 57 | 910 |
-| 58. Geometria molecolare e VSEPR | 20 | 18 | 6 | 22.702 | 13% | 58 | 880 |
-| 59. Forze intermolecolari | 20 | 18 | 6 | 22.456 | 14% | 55 | 885 |
-| 60. Gas e stato aeriforme | 20 | 18 | 6 | 22.389 | 13% | 57 | 900 |
-| 61. Stati della materia e transizioni | 20 | 18 | 6 | 22.329 | 13% | 55 | 900 |
-| 62. Soluzioni e concentrazione | 20 | 18 | 6 | 22.257 | 14% | 66 | 900 |
-| 63. Solubilità ed equilibrio eterogeneo | 20 | 18 | 6 | 22.393 | 12% | 65 | 900 |
-| 64. Stechiometria e reagente limitante | 20 | 18 | 6 | 22.260 | 15% | 68 | 895 |
-| 65. Resa e bilanci di materia | 20 | 18 | 6 | 22.219 | 13% | 59 | 945 |
-| 66. Termochimica e calorimetria | 20 | 18 | 6 | 22.830 | 12% | 63 | 945 |
-| 67. Velocità di reazione | 20 | 18 | 6 | 22.009 | 12% | 65 | 945 |
-| 68. Temperatura e attivazione | 20 | 18 | 6 | 22.215 | 12% | 67 | 945 |
-| 69. Equilibrio chimico | 20 | 18 | 6 | 22.733 | 18% | 86 | 865 |
-| 70. Perturbazioni dell’equilibrio | 20 | 18 | 6 | 24.453 | 18% | 87 | 890 |
+| 52. Atomi, isotopi e massa media | 20 | 18 | 6 | 22.797 | 14% | 48 | 800 |
+| 53. Mole e quantità di sostanza | 20 | 18 | 6 | 22.446 | 13% | 50 | 810 |
+| 54. Livelli atomici e spettri | 20 | 18 | 6 | 23.626 | 13% | 58 | 905 |
+| 55. Periodicità e carica efficace | 20 | 18 | 6 | 22.543 | 13% | 56 | 910 |
+| 56. Legame ionico e interazioni elettrostatiche | 20 | 18 | 6 | 22.366 | 13% | 56 | 905 |
+| 57. Legame covalente ed energia di legame | 20 | 18 | 6 | 22.571 | 14% | 57 | 910 |
+| 58. Geometria molecolare e VSEPR | 20 | 18 | 6 | 22.703 | 13% | 58 | 880 |
+| 59. Forze intermolecolari | 20 | 18 | 6 | 22.465 | 14% | 55 | 885 |
+| 60. Gas e stato aeriforme | 20 | 18 | 6 | 22.388 | 13% | 57 | 900 |
+| 61. Stati della materia e transizioni | 20 | 18 | 6 | 22.345 | 13% | 55 | 900 |
+| 62. Soluzioni e concentrazione | 20 | 18 | 6 | 22.276 | 14% | 66 | 900 |
+| 63. Solubilità ed equilibrio eterogeneo | 20 | 18 | 6 | 22.407 | 12% | 65 | 900 |
+| 64. Stechiometria e reagente limitante | 20 | 18 | 6 | 22.267 | 15% | 68 | 895 |
+| 65. Resa e bilanci di materia | 20 | 18 | 6 | 22.280 | 13% | 59 | 945 |
+| 66. Termochimica e calorimetria | 20 | 18 | 6 | 22.856 | 12% | 63 | 945 |
+| 67. Velocità di reazione | 20 | 18 | 6 | 22.021 | 12% | 65 | 945 |
+| 68. Temperatura e attivazione | 20 | 18 | 6 | 22.228 | 12% | 67 | 945 |
+| 69. Equilibrio chimico | 20 | 18 | 6 | 22.794 | 18% | 86 | 865 |
+| 70. Perturbazioni dell’equilibrio | 20 | 18 | 6 | 24.574 | 18% | 87 | 890 |
 | 71. Acidi, basi e pH | 18 | 16 | 6 | 22.799 | 17% | 61 | 700 |
-| 72. Soluzioni tampone | 20 | 18 | 6 | 25.535 | 18% | 89 | 890 |
-| 73. Ossidazione, riduzione ed elettrochimica | 20 | 18 | 6 | 23.868 | 18% | 89 | 900 |
-| 74. Chimica organica e scheletri carboniosi | 20 | 18 | 6 | 24.066 | 18% | 90 | 900 |
-| 75. Polimeri e materiali | 20 | 18 | 6 | 22.346 | 18% | 86 | 900 |
-| 12. Dagli zeri alla struttura di un polinomio | 18 | 16 | 6 | 22.153 | 12% | 81 | 705 |
+| 72. Soluzioni tampone | 20 | 18 | 6 | 25.794 | 18% | 89 | 890 |
+| 73. Ossidazione, riduzione ed elettrochimica | 20 | 18 | 6 | 24.080 | 18% | 89 | 900 |
+| 74. Chimica organica e scheletri carboniosi | 20 | 18 | 6 | 24.364 | 17% | 90 | 900 |
+| 75. Polimeri e materiali | 20 | 18 | 6 | 22.459 | 18% | 86 | 900 |
+| 12. Dagli zeri alla struttura di un polinomio | 18 | 16 | 6 | 22.152 | 12% | 81 | 705 |
 | 13. Esistenza, unicità e approssimazione | 18 | 16 | 6 | 22.131 | 13% | 66 | 705 |
-| 1. Linguaggio e ragionamento matematico | 18 | 16 | 6 | 22.145 | 15% | 59 | 660 |
-| 2. Algebra | 18 | 16 | 6 | 22.139 | 15% | 62 | 665 |
-| 3. Radicali | 18 | 16 | 6 | 22.158 | 17% | 65 | 660 |
-| 4. Equazioni e sistemi | 18 | 16 | 6 | 22.154 | 15% | 65 | 675 |
-| 5. Disequazioni | 18 | 16 | 6 | 22.149 | 14% | 65 | 670 |
-| 6. Esponenziali e logaritmi | 18 | 16 | 6 | 22.190 | 14% | 58 | 640 |
-| 7. Geometria analitica | 18 | 16 | 6 | 22.215 | 14% | 69 | 680 |
-| 8. Funzioni | 18 | 16 | 6 | 22.181 | 13% | 69 | 705 |
-| 9. Trigonometria | 18 | 16 | 6 | 22.153 | 12% | 83 | 705 |
-| 10. Combinatoria, probabilità e statistica | 18 | 16 | 6 | 22.187 | 14% | 68 | 705 |
-| 11. Geometria elementare | 18 | 16 | 6 | 22.226 | 13% | 69 | 705 |
+| 1. Linguaggio e ragionamento matematico | 18 | 16 | 6 | 22.148 | 15% | 59 | 660 |
+| 2. Algebra | 18 | 16 | 6 | 22.150 | 15% | 62 | 665 |
+| 3. Radicali | 18 | 16 | 6 | 22.164 | 17% | 65 | 660 |
+| 4. Equazioni e sistemi | 18 | 16 | 6 | 22.157 | 15% | 65 | 675 |
+| 5. Disequazioni | 18 | 16 | 6 | 22.157 | 14% | 65 | 670 |
+| 6. Esponenziali e logaritmi | 18 | 16 | 6 | 22.200 | 14% | 58 | 640 |
+| 7. Geometria analitica | 18 | 16 | 6 | 22.218 | 14% | 69 | 680 |
+| 8. Funzioni | 18 | 16 | 6 | 22.190 | 13% | 69 | 705 |
+| 9. Trigonometria | 18 | 16 | 6 | 22.154 | 12% | 83 | 705 |
+| 10. Combinatoria, probabilità e statistica | 18 | 16 | 6 | 22.193 | 14% | 68 | 705 |
+| 11. Geometria elementare | 18 | 16 | 6 | 22.229 | 13% | 69 | 705 |
 | 14. Ragionamento, conteggio e infinito | 18 | 16 | 6 | 22.171 | 12% | 65 | 710 |
-| 15. Vettori, matrici, dati e vincoli | 18 | 16 | 6 | 22.179 | 13% | 65 | 710 |
-| 16. Complessi, aritmetica e polinomi | 18 | 16 | 6 | 22.177 | 13% | 68 | 785 |
-| 17. Limiti, variazione e accumulazione | 18 | 16 | 6 | 22.176 | 13% | 73 | 785 |
-| 18. Radici, campi e nuovi sistemi numerici | 18 | 16 | 6 | 22.746 | 14% | 69 | 785 |
-| 19. Geometrie, trasformazioni e simmetrie | 18 | 16 | 6 | 22.149 | 14% | 69 | 785 |
-| 20. Probabilità, informazione e fenomeni collettivi | 18 | 16 | 6 | 22.154 | 15% | 68 | 790 |
-| 21. Iterazioni, stabilità e precisione numerica | 18 | 16 | 6 | 22.250 | 13% | 76 | 790 |
-| 22. Onde, frequenze e ricostruzione | 18 | 16 | 6 | 22.121 | 14% | 68 | 790 |
+| 15. Vettori, matrici, dati e vincoli | 18 | 16 | 6 | 22.180 | 13% | 65 | 710 |
+| 16. Complessi, aritmetica e polinomi | 18 | 16 | 6 | 22.176 | 13% | 68 | 785 |
+| 17. Limiti, variazione e accumulazione | 18 | 16 | 6 | 22.191 | 13% | 73 | 785 |
+| 18. Radici, campi e nuovi sistemi numerici | 18 | 16 | 6 | 22.759 | 14% | 69 | 785 |
+| 19. Geometrie, trasformazioni e simmetrie | 18 | 16 | 6 | 22.165 | 14% | 69 | 785 |
+| 20. Probabilità, informazione e fenomeni collettivi | 18 | 16 | 6 | 22.165 | 14% | 68 | 790 |
+| 21. Iterazioni, stabilità e precisione numerica | 18 | 16 | 6 | 22.249 | 13% | 76 | 790 |
+| 22. Onde, frequenze e ricostruzione | 18 | 16 | 6 | 22.119 | 14% | 68 | 790 |
 | 23. Reti, conservazione e strategie | 18 | 16 | 6 | 26.069 | 17% | 68 | 795 |
-| 24. Scala, energia, equilibrio e trasformazioni | 18 | 16 | 6 | 22.444 | 17% | 68 | 795 |
-| 25. Oscillazioni, molecole e quantizzazione | 18 | 16 | 6 | 22.316 | 15% | 66 | 735 |
+| 24. Scala, energia, equilibrio e trasformazioni | 18 | 16 | 6 | 22.458 | 17% | 68 | 795 |
+| 25. Oscillazioni, molecole e quantizzazione | 18 | 16 | 6 | 22.315 | 15% | 66 | 735 |
 | 26. Misure, unità e incertezza | 18 | 16 | 6 | 22.444 | 16% | 55 | 670 |
-| 27. Vettori e sistemi di riferimento | 18 | 16 | 6 | 22.726 | 14% | 56 | 735 |
-| 28. Moto rettilineo uniforme | 18 | 16 | 6 | 22.044 | 13% | 51 | 705 |
-| 29. Moto uniformemente accelerato | 18 | 16 | 6 | 22.001 | 14% | 53 | 705 |
-| 30. Traiettorie e lanci | 18 | 16 | 6 | 22.000 | 13% | 56 | 705 |
-| 31. Forze e leggi di Newton | 18 | 16 | 6 | 22.291 | 15% | 55 | 700 |
-| 32. Attrito e vincoli | 18 | 16 | 6 | 22.196 | 14% | 53 | 745 |
-| 33. Lavoro ed energia | 18 | 16 | 6 | 22.213 | 14% | 56 | 745 |
-| 34. Quantità di moto e urti | 18 | 16 | 6 | 22.192 | 14% | 56 | 740 |
-| 35. Rotazione e momento d’inerzia | 18 | 16 | 6 | 22.304 | 14% | 65 | 785 |
-| 36. Momenti, leve ed equilibrio | 18 | 16 | 6 | 22.321 | 13% | 57 | 770 |
-| 37. Gravitazione | 18 | 16 | 6 | 22.327 | 14% | 67 | 785 |
-| 38. Orbite circolari | 18 | 16 | 6 | 22.376 | 15% | 65 | 765 |
-| 39. Fluidi e pressione | 18 | 16 | 6 | 22.354 | 13% | 58 | 765 |
-| 40. Galleggiamento e Archimede | 18 | 16 | 6 | 22.134 | 14% | 55 | 765 |
-| 41. Oscillazioni armoniche | 18 | 16 | 6 | 24.523 | 14% | 51 | 590 |
-| 42. Onde e sovrapposizione | 18 | 16 | 6 | 22.131 | 14% | 66 | 765 |
-| 43. Gas ideali | 18 | 16 | 6 | 22.751 | 15% | 71 | 735 |
-| 44. Calore e capacità termica | 18 | 16 | 6 | 22.223 | 14% | 69 | 735 |
-| 45. Termodinamica e rendimento | 18 | 16 | 6 | 22.205 | 13% | 69 | 750 |
-| 46. Cariche e campo elettrico | 18 | 16 | 6 | 22.118 | 14% | 68 | 745 |
-| 47. Potenziale ed energia elettrica | 18 | 16 | 6 | 22.333 | 14% | 73 | 740 |
-| 48. Circuiti e legge di Ohm | 18 | 16 | 6 | 22.264 | 14% | 81 | 740 |
-| 49. Induzione elettromagnetica | 18 | 16 | 6 | 22.141 | 13% | 82 | 740 |
-| 50. Fotoni ed energia quantizzata | 18 | 16 | 6 | 22.127 | 14% | 86 | 715 |
-| 111. Onde elettromagnetiche e pressione della luce | 18 | 16 | 6 | 22.308 | 14% | 91 | 685 |
-| 112. Specchi, lenti e telescopi | 18 | 16 | 6 | 22.374 | 14% | 89 | 685 |
-| 113. Interferenza e interferometri | 18 | 16 | 6 | 22.504 | 13% | 72 | 695 |
-| 114. Diffrazione e potere risolutivo | 18 | 16 | 6 | 22.351 | 13% | 73 | 720 |
-| 115. Radiazione termica e luce delle stelle | 18 | 16 | 6 | 22.392 | 13% | 74 | 725 |
-| 116. Legge di Gauss: gusci, pianeti e condensatori | 18 | 16 | 6 | 22.533 | 13% | 68 | 720 |
+| 27. Vettori e sistemi di riferimento | 18 | 16 | 6 | 22.729 | 14% | 56 | 735 |
+| 28. Moto rettilineo uniforme | 18 | 16 | 6 | 22.075 | 13% | 51 | 705 |
+| 29. Moto uniformemente accelerato | 18 | 16 | 6 | 22.018 | 14% | 53 | 705 |
+| 30. Traiettorie e lanci | 18 | 16 | 6 | 22.014 | 13% | 56 | 705 |
+| 31. Forze e leggi di Newton | 18 | 16 | 6 | 22.322 | 15% | 55 | 700 |
+| 32. Attrito e vincoli | 18 | 16 | 6 | 22.234 | 14% | 53 | 745 |
+| 33. Lavoro ed energia | 18 | 16 | 6 | 22.218 | 14% | 56 | 745 |
+| 34. Quantità di moto e urti | 18 | 16 | 6 | 22.208 | 14% | 56 | 740 |
+| 35. Rotazione e momento d’inerzia | 18 | 16 | 6 | 22.313 | 14% | 65 | 785 |
+| 36. Momenti, leve ed equilibrio | 18 | 16 | 6 | 22.328 | 13% | 57 | 770 |
+| 37. Gravitazione | 18 | 16 | 6 | 22.343 | 14% | 67 | 785 |
+| 38. Orbite circolari | 18 | 16 | 6 | 22.385 | 15% | 65 | 765 |
+| 39. Fluidi e pressione | 18 | 16 | 6 | 22.362 | 13% | 58 | 765 |
+| 40. Galleggiamento e Archimede | 18 | 16 | 6 | 22.131 | 14% | 55 | 765 |
+| 41. Oscillazioni armoniche | 18 | 16 | 6 | 24.524 | 14% | 51 | 590 |
+| 42. Onde e sovrapposizione | 18 | 16 | 6 | 22.148 | 14% | 66 | 765 |
+| 43. Gas ideali | 18 | 16 | 6 | 22.755 | 15% | 71 | 735 |
+| 44. Calore e capacità termica | 18 | 16 | 6 | 22.226 | 14% | 69 | 735 |
+| 45. Termodinamica e rendimento | 18 | 16 | 6 | 22.206 | 13% | 69 | 750 |
+| 46. Cariche e campo elettrico | 18 | 16 | 6 | 22.120 | 14% | 68 | 745 |
+| 47. Potenziale ed energia elettrica | 18 | 16 | 6 | 22.344 | 14% | 73 | 740 |
+| 48. Circuiti e legge di Ohm | 18 | 16 | 6 | 22.266 | 14% | 81 | 740 |
+| 49. Induzione elettromagnetica | 18 | 16 | 6 | 22.148 | 13% | 82 | 740 |
+| 50. Fotoni ed energia quantizzata | 18 | 16 | 6 | 22.133 | 14% | 86 | 715 |
+| 111. Onde elettromagnetiche e pressione della luce | 18 | 16 | 6 | 22.329 | 14% | 91 | 685 |
+| 112. Specchi, lenti e telescopi | 18 | 16 | 6 | 22.385 | 14% | 89 | 685 |
+| 113. Interferenza e interferometri | 18 | 16 | 6 | 22.508 | 13% | 72 | 695 |
+| 114. Diffrazione e potere risolutivo | 18 | 16 | 6 | 22.365 | 13% | 73 | 720 |
+| 115. Radiazione termica e luce delle stelle | 18 | 16 | 6 | 22.393 | 13% | 74 | 725 |
+| 116. Legge di Gauss: gusci, pianeti e condensatori | 18 | 16 | 6 | 22.562 | 13% | 68 | 720 |
 | 117. Particelle cariche nei campi magnetici | 18 | 16 | 6 | 22.537 | 14% | 66 | 720 |
-| 118. Correnti, dipoli e dinamo dei pianeti | 18 | 16 | 6 | 22.556 | 13% | 65 | 720 |
-| 119. Induzione, circuiti oscillanti e radio | 18 | 16 | 6 | 22.324 | 13% | 65 | 720 |
-| 120. Equazioni di Maxwell e magnetismo della materia | 18 | 16 | 6 | 22.366 | 13% | 66 | 720 |
-| 121. Relatività ristretta | 18 | 16 | 6 | 22.344 | 13% | 78 | 720 |
-| 122. Onde di materia, atomi e righe spettrali | 18 | 16 | 6 | 22.407 | 14% | 69 | 720 |
-| 123. Nuclei, decadimenti e datazioni | 18 | 16 | 6 | 22.406 | 15% | 68 | 745 |
-| 124. Energia dal nucleo: fusione nelle stelle | 18 | 16 | 6 | 22.473 | 13% | 72 | 745 |
-| 125. Particelle, espansione e Big Bang | 18 | 16 | 6 | 22.435 | 15% | 68 | 710 |
+| 118. Correnti, dipoli e dinamo dei pianeti | 18 | 16 | 6 | 22.559 | 13% | 65 | 720 |
+| 119. Induzione, circuiti oscillanti e radio | 18 | 16 | 6 | 22.353 | 13% | 65 | 720 |
+| 120. Equazioni di Maxwell e magnetismo della materia | 18 | 16 | 6 | 22.370 | 13% | 66 | 720 |
+| 121. Relatività ristretta | 18 | 16 | 6 | 22.358 | 13% | 78 | 720 |
+| 122. Onde di materia, atomi e righe spettrali | 18 | 16 | 6 | 22.439 | 14% | 69 | 720 |
+| 123. Nuclei, decadimenti e datazioni | 18 | 16 | 6 | 22.405 | 15% | 68 | 745 |
+| 124. Energia dal nucleo: fusione nelle stelle | 18 | 16 | 6 | 22.547 | 13% | 72 | 745 |
+| 125. Particelle, espansione e Big Bang | 18 | 16 | 6 | 22.460 | 15% | 68 | 710 |
 
 ## 76. Che cos'è la vita
 
@@ -140,26 +140,26 @@ Concetti: proprietà dei viventi; metabolismo; omeostasi; riproduzione; evoluzio
 
 | N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
 |---:|---|---|---|---:|---:|---:|---|
-| 01 | Le proprietà dei viventi | Capitolo di campo | Base | 50 | 1749 | 213 | Colonia Motova |
-| 02 | Definizioni a confronto | Capitolo di campo | Applica | 50 | 1625 | 180 | base delle stazioni |
-| 03 | Il carbonio, l'acqua e le alternative | Capitolo di campo | Approfondisci | 55 | 2112 | 208 | base delle stazioni |
-| 04 | L'acqua che bolle fredda | Esperimento sul campo | Base | 45 | 961 | 217 | Domus vitreae Cali |
-| 05 | Dove l'acqua potrebbe essere liquida | Lettura di dati | Applica | 45 | 886 | 153 | Bolis Arto |
-| 06 | Il cristallo e la cellula | Analogia guidata | Base | 40 | 1012 | 183 | Crystalli Terza |
-| 07 | Abitabile scambiato per abitato | Errore del colono | Applica | 45 | 933 | 200 | Castrum primae expeditionis |
-| 08 | Un virus è vivo? | Dialogo | Applica | 40 | 996 | 217 | Observatorium Tomo |
-| 09 | Da dove viene la relazione di Clausius-Clapeyron | Dimostrazione | Approfondisci | 50 | 1340 | 169 | Paenitentes Corpe |
-| 10 | Il ghiaccio che spariva senza bagnare | Caso della colonia | Applica | 45 | 1000 | 164 | Scopuli Tonter |
-| 11 | La misura dell'attività dell'acqua | Biografia di uno strumento | Applica | 40 | 1008 | 210 | Statio tempestatum Nemo |
-| 12 | Quanta acqua c'è là sotto | Stima di Fermi | Applica | 45 | 1366 | 169 | Fodina Padu |
-| 13 | Tre secoli di definizioni | Storia di una scoperta | Base | 40 | 797 | 140 | Cippus Beton |
-| 14 | La vita e il secondo principio | Ponte fra discipline | Approfondisci | 50 | 1026 | 194 | Crater Velrin |
-| 15 | Le serre che nessuno aveva smontato | Cronaca della colonia | Applica | 40 | 925 | 180 | Domus vitreae Solri |
-| 16 | Glossario di che cos'è la vita | Glossario ragionato | Base | 30 | 1061 | 127 | Terebra Giqua |
-| 17 | L'ambiente profondo è abitabile? | Relazione di campo | Approfondisci | 50 | 1359 | 196 | Excubitorium Neri |
-| 18 | I limiti del criterio | Modello e limiti | Approfondisci | 45 | 1043 | 174 | Saxum Cormi |
+| 01 | Le proprietà dei viventi | Capitolo di campo | Base | 50 | 1754 | 217 | Colonia Motova |
+| 02 | Definizioni a confronto | Capitolo di campo | Applica | 50 | 1630 | 180 | base delle stazioni |
+| 03 | Il carbonio, l'acqua e le alternative | Capitolo di campo | Approfondisci | 55 | 2116 | 208 | base delle stazioni |
+| 04 | L'acqua che bolle fredda | Esperimento sul campo | Base | 45 | 966 | 219 | Domus vitreae Cali |
+| 05 | Dove l'acqua potrebbe essere liquida | Lettura di dati | Applica | 45 | 904 | 153 | Bolis Arto |
+| 06 | Il cristallo e la cellula | Analogia guidata | Base | 40 | 1017 | 183 | Crystalli Terza |
+| 07 | Abitabile scambiato per abitato | Errore del colono | Applica | 45 | 934 | 200 | Castrum primae expeditionis |
+| 08 | Un virus è vivo? | Dialogo | Applica | 40 | 998 | 217 | Observatorium Tomo |
+| 09 | Da dove viene la relazione di Clausius-Clapeyron | Dimostrazione | Approfondisci | 50 | 1341 | 169 | Paenitentes Corpe |
+| 10 | Il ghiaccio che spariva senza bagnare | Caso della colonia | Applica | 45 | 1001 | 164 | Scopuli Tonter |
+| 11 | La misura dell'attività dell'acqua | Biografia di uno strumento | Applica | 40 | 1040 | 214 | Statio tempestatum Nemo |
+| 12 | Quanta acqua c'è là sotto | Stima di Fermi | Applica | 45 | 1378 | 169 | Fodina Padu |
+| 13 | Tre secoli di definizioni | Storia di una scoperta | Base | 40 | 799 | 140 | Cippus Beton |
+| 14 | La vita e il secondo principio | Ponte fra discipline | Approfondisci | 50 | 1033 | 196 | Crater Velrin |
+| 15 | Le serre che nessuno aveva smontato | Cronaca della colonia | Applica | 40 | 936 | 180 | Domus vitreae Solri |
+| 16 | Glossario di che cos'è la vita | Glossario ragionato | Base | 30 | 1062 | 127 | Terebra Giqua |
+| 17 | L'ambiente profondo è abitabile? | Relazione di campo | Approfondisci | 50 | 1397 | 197 | Excubitorium Neri |
+| 18 | I limiti del criterio | Modello e limiti | Approfondisci | 45 | 1039 | 174 | Saxum Cormi |
 | 19 | Sintesi del capitolo | Sintesi | Base | 30 | 847 | 152 | Vena Quabe |
-| 20 | Problemi su che cos'è la vita | Banca di problemi | Applica | 60 | 770 | 620 | Naufragium Orapa |
+| 20 | Problemi su che cos'è la vita | Banca di problemi | Applica | 60 | 771 | 621 | Naufragium Orapa |
 
 ## 77. Cellule, scala e superficie
 
@@ -169,26 +169,26 @@ Concetti: teoria cellulare; membrana plasmatica; citoplasma; materiale genetico;
 
 | N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
 |---:|---|---|---|---:|---:|---:|---|
-| 01 | La teoria cellulare | Capitolo di campo | Base | 50 | 1950 | 171 | Appulsus Elelora |
-| 02 | Procarioti, eucarioti e la scala delle grandezze | Capitolo di campo | Applica | 50 | 2027 | 174 | base delle stazioni |
-| 03 | Superficie, volume e diffusione | Capitolo di campo | Approfondisci | 55 | 1944 | 159 | base delle stazioni |
-| 04 | I cubi di gelatina | Esperimento sul campo | Base | 45 | 1198 | 177 | Domus vitreae Radu |
-| 05 | Le dimensioni misurate | Lettura di dati | Applica | 45 | 867 | 208 | Bolis Oraora |
-| 06 | Il magazzino e le sue banchine | Analogia guidata | Base | 40 | 946 | 214 | Arcus Alsil |
-| 07 | Le cellule troppo piccole | Errore del colono | Applica | 45 | 960 | 184 | Silva lapidea Coros |
-| 08 | Perché non esistono cellule grandi come una mela | Dialogo | Applica | 40 | 863 | 159 | Observatorium Elsol |
-| 09 | Il raggio critico di Krogh | Dimostrazione | Approfondisci | 50 | 967 | 156 | Obelisci Norvel |
-| 10 | Le cellule che superano il limite | Caso della colonia | Applica | 45 | 978 | 174 | Fodina Rael |
-| 11 | Il microscopio e i suoi limiti | Biografia di uno strumento | Applica | 40 | 1146 | 169 | Statio tempestatum Mone |
-| 12 | Quante cellule | Stima di Fermi | Applica | 45 | 1157 | 181 | Excubitorium Tensol |
-| 13 | Dalla Micrographia a Virchow | Storia di una scoperta | Base | 40 | 1130 | 114 | Cippus Norda |
-| 14 | La stessa geometria negli scambiatori | Ponte fra discipline | Approfondisci | 50 | 1048 | 195 | Monolithus Terqua |
-| 15 | Il filtro che lasciava passare | Cronaca della colonia | Applica | 40 | 1143 | 199 | Excubitorium Limar |
+| 01 | La teoria cellulare | Capitolo di campo | Base | 50 | 1955 | 171 | Appulsus Elelora |
+| 02 | Procarioti, eucarioti e la scala delle grandezze | Capitolo di campo | Applica | 50 | 2031 | 174 | base delle stazioni |
+| 03 | Superficie, volume e diffusione | Capitolo di campo | Approfondisci | 55 | 1948 | 159 | base delle stazioni |
+| 04 | I cubi di gelatina | Esperimento sul campo | Base | 45 | 1202 | 177 | Domus vitreae Radu |
+| 05 | Le dimensioni misurate | Lettura di dati | Applica | 45 | 869 | 208 | Bolis Oraora |
+| 06 | Il magazzino e le sue banchine | Analogia guidata | Base | 40 | 948 | 214 | Arcus Alsil |
+| 07 | Le cellule troppo piccole | Errore del colono | Applica | 45 | 958 | 184 | Silva lapidea Coros |
+| 08 | Perché non esistono cellule grandi come una mela | Dialogo | Applica | 40 | 871 | 164 | Observatorium Elsol |
+| 09 | Il raggio critico di Krogh | Dimostrazione | Approfondisci | 50 | 981 | 156 | Obelisci Norvel |
+| 10 | Le cellule che superano il limite | Caso della colonia | Applica | 45 | 982 | 174 | Fodina Rael |
+| 11 | Il microscopio e i suoi limiti | Biografia di uno strumento | Applica | 40 | 1143 | 169 | Statio tempestatum Mone |
+| 12 | Quante cellule | Stima di Fermi | Applica | 45 | 1170 | 181 | Excubitorium Tensol |
+| 13 | Dalla Micrographia a Virchow | Storia di una scoperta | Base | 40 | 1131 | 114 | Cippus Norda |
+| 14 | La stessa geometria negli scambiatori | Ponte fra discipline | Approfondisci | 50 | 1095 | 205 | Monolithus Terqua |
+| 15 | Il filtro che lasciava passare | Cronaca della colonia | Applica | 40 | 1149 | 200 | Excubitorium Limar |
 | 16 | Glossario della scala cellulare | Glossario ragionato | Base | 30 | 954 | 98 | Terebra Lerfen |
-| 17 | Quanto piccola può essere una cellula | Relazione di campo | Approfondisci | 50 | 881 | 155 | Crystalli Lerqua |
-| 18 | I limiti del modello geometrico | Modello e limiti | Approfondisci | 45 | 1059 | 181 | Saxum Alal |
-| 19 | Sintesi del capitolo | Sintesi | Base | 30 | 732 | 157 | Vena Velter |
-| 20 | Problemi su scala e superficie | Banca di problemi | Applica | 60 | 673 | 555 | Naufragium Verne |
+| 17 | Quanto piccola può essere una cellula | Relazione di campo | Approfondisci | 50 | 887 | 155 | Crystalli Lerqua |
+| 18 | I limiti del modello geometrico | Modello e limiti | Approfondisci | 45 | 1061 | 181 | Saxum Alal |
+| 19 | Sintesi del capitolo | Sintesi | Base | 30 | 738 | 157 | Vena Velter |
+| 20 | Problemi su scala e superficie | Banca di problemi | Applica | 60 | 672 | 554 | Naufragium Verne |
 
 ## 78. Membrane e protocellule
 
@@ -198,24 +198,24 @@ Concetti: molecola anfifilica; testa idrofilica; coda idrofobica; effetto idrofo
 
 | N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
 |---:|---|---|---|---:|---:|---:|---|
-| 01 | Molecole con due facce | Capitolo di campo | Base | 50 | 1872 | 182 | Portus Cacali |
-| 02 | Che cosa passa e che cosa resta | Capitolo di campo | Applica | 50 | 1741 | 179 | base delle stazioni |
-| 03 | La soglia, la crescita e la divisione | Capitolo di campo | Approfondisci | 55 | 1883 | 185 | base delle stazioni |
-| 04 | Fare vescicole in dieci minuti | Esperimento sul campo | Base | 45 | 1203 | 197 | Domus vitreae Vadu |
-| 05 | Le misure di permeabilità | Lettura di dati | Applica | 45 | 1126 | 171 | Bolis Verver |
-| 06 | La bolla di sapone e la vescicola | Analogia guidata | Base | 40 | 989 | 174 | Arcus Termi |
-| 07 | Le microsfere del travertino | Errore del colono | Applica | 45 | 791 | 172 | Scalae Dape |
-| 08 | Quando una vescicola diventa una protocellula | Dialogo | Applica | 40 | 1222 | 200 | Observatorium Tenpa |
-| 09 | Da dove vengono l'osmosi e il potenziale di membrana | Dimostrazione | Approfondisci | 50 | 1014 | 142 | Crystalli Begi |
+| 01 | Molecole con due facce | Capitolo di campo | Base | 50 | 1897 | 182 | Portus Cacali |
+| 02 | Che cosa passa e che cosa resta | Capitolo di campo | Applica | 50 | 1744 | 179 | base delle stazioni |
+| 03 | La soglia, la crescita e la divisione | Capitolo di campo | Approfondisci | 55 | 1894 | 186 | base delle stazioni |
+| 04 | Fare vescicole in dieci minuti | Esperimento sul campo | Base | 45 | 1213 | 198 | Domus vitreae Vadu |
+| 05 | Le misure di permeabilità | Lettura di dati | Applica | 45 | 1140 | 177 | Bolis Verver |
+| 06 | La bolla di sapone e la vescicola | Analogia guidata | Base | 40 | 998 | 174 | Arcus Termi |
+| 07 | Le microsfere del travertino | Errore del colono | Applica | 45 | 794 | 172 | Scalae Dape |
+| 08 | Quando una vescicola diventa una protocellula | Dialogo | Applica | 40 | 1227 | 200 | Observatorium Tenpa |
+| 09 | Da dove vengono l'osmosi e il potenziale di membrana | Dimostrazione | Approfondisci | 50 | 1008 | 142 | Crystalli Begi |
 | 10 | I cicli della sorgente | Caso della colonia | Applica | 45 | 1270 | 170 | Scaturigo Quabe |
-| 11 | Misurare vescicole che non si vedono | Biografia di uno strumento | Applica | 40 | 1119 | 144 | Statio tempestatum Seis |
-| 12 | Quante vescicole, e quanto durano | Stima di Fermi | Applica | 45 | 767 | 129 | Lacus ignis Ulal |
-| 13 | Bangham, Deamer e la meteorite | Storia di una scoperta | Base | 40 | 1155 | 134 | Cippus Silmi |
-| 14 | Le membrane dell'impianto | Ponte fra discipline | Approfondisci | 50 | 895 | 162 | Excubitorium Arver |
-| 15 | La membrana che cedette di notte | Cronaca della colonia | Applica | 40 | 842 | 159 | Excubitorium Raora |
-| 16 | Glossario delle membrane | Glossario ragionato | Base | 30 | 1070 | 137 | Terebra Norgi |
-| 17 | Il campo termale favorisce le protocellule? | Relazione di campo | Approfondisci | 50 | 968 | 185 | Castrum primae expeditionis |
-| 18 | I limiti del modello delle vescicole | Modello e limiti | Approfondisci | 45 | 956 | 174 | Crater Sasil |
+| 11 | Misurare vescicole che non si vedono | Biografia di uno strumento | Applica | 40 | 1121 | 144 | Statio tempestatum Seis |
+| 12 | Quante vescicole, e quanto durano | Stima di Fermi | Applica | 45 | 781 | 129 | Lacus ignis Ulal |
+| 13 | Bangham, Deamer e la meteorite | Storia di una scoperta | Base | 40 | 1163 | 134 | Cippus Silmi |
+| 14 | Le membrane dell'impianto | Ponte fra discipline | Approfondisci | 50 | 889 | 160 | Excubitorium Arver |
+| 15 | La membrana che cedette di notte | Cronaca della colonia | Applica | 40 | 845 | 159 | Excubitorium Raora |
+| 16 | Glossario delle membrane | Glossario ragionato | Base | 30 | 1073 | 137 | Terebra Norgi |
+| 17 | Il campo termale favorisce le protocellule? | Relazione di campo | Approfondisci | 50 | 973 | 184 | Castrum primae expeditionis |
+| 18 | I limiti del modello delle vescicole | Modello e limiti | Approfondisci | 45 | 958 | 174 | Crater Sasil |
 | 19 | Sintesi del capitolo | Sintesi | Base | 30 | 876 | 143 | Vena Safen |
 | 20 | Problemi su membrane e protocellule | Banca di problemi | Applica | 60 | 668 | 550 | Naufragium Ello |
 
@@ -227,26 +227,26 @@ Concetti: elementi della vita; abbondanze cosmiche; nucleosintesi primordiale; n
 
 | N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
 |---:|---|---|---|---:|---:|---:|---|
-| 01 | Da dove vengono gli atomi | Capitolo di campo | Base | 55 | 1802 | 179 | Portus Verdumar |
-| 02 | Le abbondanze e il mezzo interstellare | Capitolo di campo | Applica | 50 | 1815 | 200 | base delle stazioni |
-| 03 | Riconoscere molecole a mille anni luce | Capitolo di campo | Approfondisci | 55 | 1594 | 157 | base delle stazioni |
-| 04 | Uno spettroscopio con un disco | Esperimento sul campo | Base | 45 | 1097 | 161 | Domus vitreae Verlo |
-| 05 | Il censimento delle molecole interstellari | Lettura di dati | Applica | 45 | 1167 | 175 | Bolis Rilo |
-| 06 | Lo spettro come impronta | Analogia guidata | Base | 40 | 1097 | 175 | Arenae Alos |
-| 07 | La glicina che non c'era | Errore del colono | Applica | 45 | 1083 | 168 | Observatorium Arse |
-| 08 | Come può esserci chimica a dieci kelvin | Dialogo | Applica | 40 | 1174 | 169 | Statio tempestatum Riten |
-| 09 | Da dove vengono le righe rotazionali | Dimostrazione | Approfondisci | 50 | 612 | 127 | Monolithus Tonler |
-| 10 | I ghiacci sui grani | Caso della colonia | Applica | 45 | 1300 | 171 | Spelunca Norler |
-| 11 | L'antenna dell'avamposto | Biografia di uno strumento | Applica | 40 | 1072 | 158 | Excubitorium Rane |
-| 12 | Quanta materia organica arriva dal cielo | Stima di Fermi | Applica | 45 | 1330 | 157 | Lapis Giter |
-| 13 | Le prime molecole viste nello spazio | Storia di una scoperta | Base | 40 | 1071 | 131 | Cippus Silbe |
-| 14 | La fabbrica degli elementi | Ponte fra discipline | Approfondisci | 50 | 991 | 191 | Crater Zarin |
+| 01 | Da dove vengono gli atomi | Capitolo di campo | Base | 55 | 1862 | 192 | Portus Verdumar |
+| 02 | Le abbondanze e il mezzo interstellare | Capitolo di campo | Applica | 50 | 1819 | 201 | base delle stazioni |
+| 03 | Riconoscere molecole a mille anni luce | Capitolo di campo | Approfondisci | 55 | 1610 | 157 | base delle stazioni |
+| 04 | Uno spettroscopio con un disco | Esperimento sul campo | Base | 45 | 1110 | 161 | Domus vitreae Verlo |
+| 05 | Il censimento delle molecole interstellari | Lettura di dati | Applica | 45 | 1182 | 175 | Bolis Rilo |
+| 06 | Lo spettro come impronta | Analogia guidata | Base | 40 | 1106 | 175 | Arenae Alos |
+| 07 | La glicina che non c'era | Errore del colono | Applica | 45 | 1086 | 168 | Observatorium Arse |
+| 08 | Come può esserci chimica a dieci kelvin | Dialogo | Applica | 40 | 1183 | 169 | Statio tempestatum Riten |
+| 09 | Da dove vengono le righe rotazionali | Dimostrazione | Approfondisci | 50 | 627 | 127 | Monolithus Tonler |
+| 10 | I ghiacci sui grani | Caso della colonia | Applica | 45 | 1308 | 171 | Spelunca Norler |
+| 11 | L'antenna dell'avamposto | Biografia di uno strumento | Applica | 40 | 1078 | 158 | Excubitorium Rane |
+| 12 | Quanta materia organica arriva dal cielo | Stima di Fermi | Applica | 45 | 1354 | 157 | Lapis Giter |
+| 13 | Le prime molecole viste nello spazio | Storia di una scoperta | Base | 40 | 1083 | 132 | Cippus Silbe |
+| 14 | La fabbrica degli elementi | Ponte fra discipline | Approfondisci | 50 | 998 | 193 | Crater Zarin |
 | 15 | L'antenna che ascoltava sé stessa | Cronaca della colonia | Applica | 40 | 855 | 169 | Excubitorium Tomo |
-| 16 | Glossario della chimica cosmica | Glossario ragionato | Base | 30 | 704 | 123 | Terebra Mirin |
-| 17 | L'inventario organico del sistema | Relazione di campo | Approfondisci | 50 | 1199 | 191 | Castrum primae expeditionis |
-| 18 | I limiti della spettroscopia a distanza | Modello e limiti | Approfondisci | 45 | 924 | 174 | Saxum Zape |
-| 19 | Sintesi del capitolo | Sintesi | Base | 30 | 736 | 158 | Vena Oston |
-| 20 | Problemi sulle molecole dello spazio | Banca di problemi | Applica | 60 | 604 | 483 | Naufragium Lopa |
+| 16 | Glossario della chimica cosmica | Glossario ragionato | Base | 30 | 706 | 123 | Terebra Mirin |
+| 17 | L'inventario organico del sistema | Relazione di campo | Approfondisci | 50 | 1226 | 193 | Castrum primae expeditionis |
+| 18 | I limiti della spettroscopia a distanza | Modello e limiti | Approfondisci | 45 | 926 | 176 | Saxum Zape |
+| 19 | Sintesi del capitolo | Sintesi | Base | 30 | 743 | 158 | Vena Oston |
+| 20 | Problemi sulle molecole dello spazio | Banca di problemi | Applica | 60 | 605 | 484 | Naufragium Lopa |
 
 ## 80. Meteoriti, comete e campioni di asteroidi
 
@@ -256,26 +256,26 @@ Concetti: disco protoplanetario; condrule; accrezione; differenziazione; classif
 
 | N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
 |---:|---|---|---|---:|---:|---:|---|
-| 01 | Come nasce un sistema, e che cosa ne resta | Capitolo di campo | Base | 55 | 1660 | 183 | Portus Molo |
-| 02 | Le condriti carbonacee | Capitolo di campo | Applica | 50 | 1583 | 169 | base delle stazioni |
-| 03 | Comete, campioni riportati e l'acqua | Capitolo di campo | Approfondisci | 55 | 1753 | 209 | base delle stazioni |
-| 04 | Cercare micrometeoriti | Esperimento sul campo | Base | 45 | 829 | 178 | Domus vitreae Mois |
-| 05 | L'inventario delle cadute | Lettura di dati | Applica | 45 | 1067 | 169 | Bolis Duora |
-| 06 | I meteoriti come archivio | Analogia guidata | Base | 40 | 1187 | 189 | Arcus Dasil |
-| 07 | Gli amminoacidi che venivano dalle mani | Errore del colono | Applica | 45 | 1278 | 174 | Excubitorium Marra |
-| 08 | Cometa, asteroide, meteorite, meteora | Dialogo | Applica | 40 | 1073 | 166 | Statio tempestatum Lilo |
-| 09 | Perché il deuterio si concentra nel freddo | Dimostrazione | Approfondisci | 50 | 1132 | 184 | Scaturigo Beda |
-| 10 | Il masso di settecento chili | Caso della colonia | Applica | 45 | 1244 | 159 | Saxum Silvel |
-| 11 | Lo spettrometro di massa | Biografia di uno strumento | Applica | 40 | 1105 | 149 | Excubitorium Moten |
-| 12 | Quanto cade ogni anno | Stima di Fermi | Applica | 45 | 1097 | 144 | Lapis Besa |
-| 13 | Da Chladni a Rosetta | Storia di una scoperta | Base | 40 | 760 | 127 | Cippus Begi |
-| 14 | Gli orologi delle rocce | Ponte fra discipline | Approfondisci | 50 | 929 | 195 | Silva lapidea Zabe |
+| 01 | Come nasce un sistema, e che cosa ne resta | Capitolo di campo | Base | 55 | 1664 | 183 | Portus Molo |
+| 02 | Le condriti carbonacee | Capitolo di campo | Applica | 50 | 1589 | 170 | base delle stazioni |
+| 03 | Comete, campioni riportati e l'acqua | Capitolo di campo | Approfondisci | 55 | 1750 | 209 | base delle stazioni |
+| 04 | Cercare micrometeoriti | Esperimento sul campo | Base | 45 | 841 | 180 | Domus vitreae Mois |
+| 05 | L'inventario delle cadute | Lettura di dati | Applica | 45 | 1081 | 169 | Bolis Duora |
+| 06 | I meteoriti come archivio | Analogia guidata | Base | 40 | 1186 | 189 | Arcus Dasil |
+| 07 | Gli amminoacidi che venivano dalle mani | Errore del colono | Applica | 45 | 1289 | 174 | Excubitorium Marra |
+| 08 | Cometa, asteroide, meteorite, meteora | Dialogo | Applica | 40 | 1075 | 166 | Statio tempestatum Lilo |
+| 09 | Perché il deuterio si concentra nel freddo | Dimostrazione | Approfondisci | 50 | 1150 | 195 | Scaturigo Beda |
+| 10 | Il masso di settecento chili | Caso della colonia | Applica | 45 | 1247 | 159 | Saxum Silvel |
+| 11 | Lo spettrometro di massa | Biografia di uno strumento | Applica | 40 | 1103 | 149 | Excubitorium Moten |
+| 12 | Quanto cade ogni anno | Stima di Fermi | Applica | 45 | 1125 | 144 | Lapis Besa |
+| 13 | Da Chladni a Rosetta | Storia di una scoperta | Base | 40 | 786 | 127 | Cippus Begi |
+| 14 | Gli orologi delle rocce | Ponte fra discipline | Approfondisci | 50 | 932 | 196 | Silva lapidea Zabe |
 | 15 | La caduta del dodicesimo anno | Cronaca della colonia | Applica | 40 | 903 | 185 | Castrum primae expeditionis |
-| 16 | Glossario dei corpi minori | Glossario ragionato | Base | 30 | 1092 | 131 | Terebra Beda |
-| 17 | Da dove viene l'acqua di questo pianeta | Relazione di campo | Approfondisci | 50 | 1214 | 161 | Scalae Ulda |
-| 18 | I limiti di un archivio di pietre | Modello e limiti | Approfondisci | 45 | 1260 | 173 | Monolithus Rinsil |
-| 19 | Sintesi del capitolo | Sintesi | Base | 30 | 753 | 165 | Vena Befen |
-| 20 | Problemi su meteoriti e comete | Banca di problemi | Applica | 60 | 558 | 435 | Naufragium Paora |
+| 16 | Glossario dei corpi minori | Glossario ragionato | Base | 30 | 1093 | 131 | Terebra Beda |
+| 17 | Da dove viene l'acqua di questo pianeta | Relazione di campo | Approfondisci | 50 | 1230 | 161 | Scalae Ulda |
+| 18 | I limiti di un archivio di pietre | Modello e limiti | Approfondisci | 45 | 1261 | 175 | Monolithus Rinsil |
+| 19 | Sintesi del capitolo | Sintesi | Base | 30 | 755 | 165 | Vena Befen |
+| 20 | Problemi su meteoriti e comete | Banca di problemi | Applica | 60 | 564 | 441 | Naufragium Paora |
 
 ## 81. Chiralità e omochiralità
 
@@ -285,30 +285,30 @@ Concetti: chiralità; centro stereogenico; enantiomeri; notazione D e L; notazio
 
 | N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
 |---:|---|---|---|---:|---:|---:|---|
-| 01 | Mani, specchi e molecole | Capitolo di campo | Base | 55 | 2094 | 270 | Colonia Vapais |
-| 02 | Attività ottica ed eccesso enantiomerico | Capitolo di campo | Applica | 55 | 1784 | 175 | base delle stazioni |
-| 03 | Omochiralità, origine e amplificazione | Capitolo di campo | Approfondisci | 60 | 2304 | 212 | base delle stazioni |
-| 04 | Costruire e tarare un polarimetro | Esperimento sul campo | Applica | 50 | 1353 | 189 | Domus vitreae Pali |
+| 01 | Mani, specchi e molecole | Capitolo di campo | Base | 55 | 2129 | 298 | Colonia Vapais |
+| 02 | Attività ottica ed eccesso enantiomerico | Capitolo di campo | Applica | 55 | 1787 | 175 | base delle stazioni |
+| 03 | Omochiralità, origine e amplificazione | Capitolo di campo | Approfondisci | 60 | 2299 | 214 | base delle stazioni |
+| 04 | Costruire e tarare un polarimetro | Esperimento sul campo | Applica | 50 | 1411 | 219 | Domus vitreae Pali |
 | 05 | La polarizzazione circolare del cielo | Lettura di dati | Applica | 45 | 1293 | 192 | Observatorium Vermo |
-| 06 | Guanti, viti e scale a chiocciola | Analogia guidata | Base | 35 | 943 | 191 | Arcus Ternor |
-| 07 | Quando l'eccesso svanisce | Errore del colono | Applica | 40 | 1429 | 200 | Excubitorium Armo |
+| 06 | Guanti, viti e scale a chiocciola | Analogia guidata | Base | 35 | 954 | 202 | Arcus Ternor |
+| 07 | Quando l'eccesso svanisce | Errore del colono | Applica | 40 | 1441 | 200 | Excubitorium Armo |
 | 08 | Il caso oppure la luce | Dialogo | Approfondisci | 40 | 981 | 181 | Statio tempestatum Mosol |
 | 09 | Come un vantaggio dello 0,1 per cento diventa totale | Dimostrazione | Approfondisci | 50 | 1359 | 194 | Crystalli Rinul |
-| 10 | L'isovalina di Murchison | Caso della colonia | Applica | 45 | 1474 | 207 | Saxum Velvel |
+| 10 | L'isovalina di Murchison | Caso della colonia | Applica | 45 | 1479 | 206 | Saxum Velvel |
 | 11 | La colonna che separa le due mani | Biografia di uno strumento | Applica | 45 | 878 | 153 | Excubitorium Camar |
-| 12 | Quanto eccesso dà il puro caso | Stima di Fermi | Applica | 40 | 817 | 130 | Lapis Osza |
+| 12 | Quanto eccesso dà il puro caso | Stima di Fermi | Applica | 40 | 821 | 130 | Lapis Osza |
 | 13 | Da Pasteur a Soai | Storia di una scoperta | Base | 40 | 885 | 217 | Cippus Besa |
-| 14 | Dal guanto alla replicazione | Ponte fra discipline | Approfondisci | 40 | 960 | 173 | Monolithus Ulfen |
-| 15 | Nove giorni nei crateri in ombra | Cronaca della colonia | Base | 40 | 1058 | 193 | Castrum primae expeditionis |
+| 14 | Dal guanto alla replicazione | Ponte fra discipline | Approfondisci | 40 | 955 | 173 | Monolithus Ulfen |
+| 15 | Nove giorni nei crateri in ombra | Cronaca della colonia | Base | 40 | 1063 | 193 | Castrum primae expeditionis |
 | 16 | Le parole della chiralità | Glossario ragionato | Base | 30 | 1038 | 177 | Terebra Mial |
-| 17 | Relazione sugli eccessi misurati in sette anni | Relazione di campo | Approfondisci | 45 | 1372 | 219 | Bolis Vali |
+| 17 | Relazione sugli eccessi misurati in sette anni | Relazione di campo | Approfondisci | 45 | 1387 | 219 | Bolis Vali |
 | 18 | Quando un eccesso non è una biofirma | Modello e limiti | Approfondisci | 40 | 1069 | 205 | Crater Tonfen |
-| 19 | Le cinque idee del percorso | Sintesi | Base | 30 | 913 | 192 | Vena Zanor |
-| 20 | Quattordici problemi sulla chiralità | Banca di problemi | Applica | 70 | 735 | 530 | Naufragium Verel |
+| 19 | Le cinque idee del percorso | Sintesi | Base | 30 | 920 | 192 | Vena Zanor |
+| 20 | Quattordici problemi sulla chiralità | Banca di problemi | Applica | 70 | 740 | 532 | Naufragium Verel |
 
 ## 82. Miller-Urey e la sintesi prebiotica
 
-*Un pianeta freddo e inclinato attorno a una stella bianca, dove l'anno dura quasi otto anni terrestri e le stagioni riempiono e asciugano le pozze per decenni di fila, e dove la colonia studia la chimica prebiotica nel laboratorio naturale che quei cicli costituiscono* Pianeta B-07, area «Chimica prebiotica». Voci: Ottavia Ranieri, chimica prebiotica, che ripete l'esperimento di Miller con atmosfere diverse; Lars Ekwall, geochimico, che misura il borato dei depositi aridi e discute la plausibilità degli ambienti; Amara Nwosu, fotochimica, che lavora con la luce ultravioletta della stella invece delle scariche; Vittorio Salas, insegnante, che fa simulare l'accumulo con un vassoio di dadi.
+*Un pianeta freddo e inclinato attorno a una stella bianca, dove l'anno dura quasi otto anni terrestri e le stagioni riempiono e asciugano le pozze per anni di fila, e dove la colonia studia la chimica prebiotica nel laboratorio naturale che quei cicli costituiscono* Pianeta B-07, area «Chimica prebiotica». Voci: Ottavia Ranieri, chimica prebiotica, che ripete l'esperimento di Miller con atmosfere diverse; Lars Ekwall, geochimico, che misura il borato dei depositi aridi e discute la plausibilità degli ambienti; Amara Nwosu, fotochimica, che lavora con la luce ultravioletta della stella invece delle scariche; Vittorio Salas, insegnante, che fa simulare l'accumulo con un vassoio di dadi.
 
 Concetti: ipotesi di Oparin e Haldane; esperimento di Miller; atmosfera riducente; atmosfera neutra; acido cianidrico; sintesi di Strecker; amminonitrile; aldeidi; adenina da acido cianidrico; formammide; reazione del formosio; glicolaldeide; ribosio; borato; nucleotidi; chimica cianosolfidica; cicli di bagnato e asciutto; valore stazionario; decomposizione del primo ordine; tempo di dimezzamento; legge di Arrhenius; ambienti che concentrano; termoforesi; montmorillonite.
 
@@ -316,21 +316,21 @@ Concetti: ipotesi di Oparin e Haldane; esperimento di Miller; atmosfera riducent
 |---:|---|---|---|---:|---:|---:|---|
 | 01 | La zuppa e la scintilla | Capitolo di campo | Base | 55 | 1650 | 172 | Nova Oraveris |
 | 02 | Quale atmosfera, e che cosa ne esce | Capitolo di campo | Applica | 60 | 1653 | 167 | base delle stazioni |
-| 03 | Nucleotidi, reti di reazioni e accumulo | Capitolo di campo | Approfondisci | 65 | 1689 | 145 | base delle stazioni |
-| 04 | Dadi che nascono e muoiono | Esperimento sul campo | Base | 45 | 892 | 135 | Domus vitreae Marpa |
+| 03 | Nucleotidi, reti di reazioni e accumulo | Capitolo di campo | Approfondisci | 65 | 1690 | 145 | base delle stazioni |
+| 04 | Dadi che nascono e muoiono | Esperimento sul campo | Base | 45 | 953 | 153 | Domus vitreae Marpa |
 | 05 | Le rese in funzione dei gas | Lettura di dati | Applica | 45 | 1150 | 187 | Statio tempestatum Lodu |
-| 06 | La cucina e la pozza | Analogia guidata | Base | 35 | 900 | 122 | Paenitentes Nornor |
+| 06 | La cucina e la pozza | Analogia guidata | Base | 35 | 896 | 122 | Paenitentes Nornor |
 | 07 | L'amminoacido che veniva dal guanto | Errore del colono | Applica | 40 | 869 | 195 | Excubitorium Dudu |
-| 08 | L'atmosfera oppure il fondale | Dialogo | Approfondisci | 40 | 1347 | 170 | Observatorium Neri |
+| 08 | L'atmosfera oppure il fondale | Dialogo | Approfondisci | 40 | 1350 | 170 | Observatorium Neri |
 | 09 | Il valore stazionario, ricavato per intero | Dimostrazione | Approfondisci | 50 | 885 | 173 | Crystalli Beda |
-| 10 | Il ribosio, una molecola che non aspetta | Caso della colonia | Applica | 45 | 1356 | 143 | Saxum Miler |
-| 11 | Lo strumento che ha riaperto le fiale | Biografia di uno strumento | Applica | 45 | 1181 | 167 | Excubitorium Pari |
-| 12 | Quanto acido cianidrico produce un pianeta | Stima di Fermi | Applica | 40 | 777 | 136 | Lapis Daqua |
+| 10 | Il ribosio, una molecola che non aspetta | Caso della colonia | Applica | 45 | 1383 | 143 | Saxum Miler |
+| 11 | Lo strumento che ha riaperto le fiale | Biografia di uno strumento | Applica | 45 | 1186 | 167 | Excubitorium Pari |
+| 12 | Quanto acido cianidrico produce un pianeta | Stima di Fermi | Applica | 40 | 821 | 156 | Lapis Daqua |
 | 13 | Da Oparin a Monaco | Storia di una scoperta | Base | 40 | 1107 | 192 | Cippus Osmi |
-| 14 | Dai mattoni al primo replicatore | Ponte fra discipline | Approfondisci | 40 | 936 | 162 | Scopuli Sasil |
-| 15 | Una stagione nella piana dei solfuri | Cronaca della colonia | Base | 40 | 1246 | 137 | Castrum primae expeditionis |
+| 14 | Dai mattoni al primo replicatore | Ponte fra discipline | Approfondisci | 40 | 943 | 162 | Scopuli Sasil |
+| 15 | Una stagione nella piana dei solfuri | Cronaca della colonia | Base | 40 | 1248 | 137 | Castrum primae expeditionis |
 | 16 | Le parole della chimica prebiotica | Glossario ragionato | Base | 30 | 877 | 156 | Terebra Alal |
-| 17 | Relazione sulla chimica delle pozze | Relazione di campo | Approfondisci | 45 | 1314 | 158 | Bolis Versol |
+| 17 | Relazione sulla chimica delle pozze | Relazione di campo | Approfondisci | 45 | 1318 | 158 | Bolis Versol |
 | 18 | Che cosa la chimica prebiotica non dimostra | Modello e limiti | Approfondisci | 40 | 947 | 156 | Spelunca Lerza |
 | 19 | Le cinque idee del percorso | Sintesi | Base | 30 | 903 | 170 | Vena Corfen |
 | 20 | Quattordici problemi sulla sintesi prebiotica | Banca di problemi | Applica | 70 | 783 | 612 | Naufragium Seis |
@@ -343,26 +343,26 @@ Concetti: metabolismo; catabolismo; anabolismo; fototrofi e chemiotrofi; autotro
 
 | N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
 |---:|---|---|---|---:|---:|---:|---|
-| 01 | Metabolismo e due principi | Capitolo di campo | Base | 55 | 1648 | 137 | Nova Verduis |
-| 02 | Energia di Gibbs, accoppiamento e barriere | Capitolo di campo | Applica | 60 | 1967 | 177 | base delle stazioni |
-| 03 | Enzimi, cinetica e primi catalizzatori | Capitolo di campo | Approfondisci | 65 | 1772 | 121 | base delle stazioni |
-| 04 | La catalasi delle patate | Esperimento sul campo | Base | 50 | 868 | 186 | Domus vitreae Elten |
-| 05 | Costanti di Michaelis e numeri di turnover | Lettura di dati | Applica | 45 | 1215 | 158 | Statio tempestatum Tenten |
+| 01 | Metabolismo e due principi | Capitolo di campo | Base | 55 | 1669 | 167 | Nova Verduis |
+| 02 | Energia di Gibbs, accoppiamento e barriere | Capitolo di campo | Applica | 60 | 1981 | 177 | base delle stazioni |
+| 03 | Enzimi, cinetica e primi catalizzatori | Capitolo di campo | Approfondisci | 65 | 1779 | 121 | base delle stazioni |
+| 04 | La catalasi delle patate | Esperimento sul campo | Base | 50 | 867 | 186 | Domus vitreae Elten |
+| 05 | Costanti di Michaelis e numeri di turnover | Lettura di dati | Applica | 45 | 1266 | 158 | Statio tempestatum Tenten |
 | 06 | Valichi, dislivelli e guide alpine | Analogia guidata | Base | 35 | 915 | 201 | Arcus Zanor |
-| 07 | Possibile non vuol dire rapido | Errore del colono | Applica | 40 | 930 | 183 | Excubitorium Marmo |
-| 08 | Metalli oppure RNA | Dialogo | Approfondisci | 40 | 942 | 164 | Observatorium Pase |
+| 07 | Possibile non vuol dire rapido | Errore del colono | Applica | 40 | 931 | 183 | Excubitorium Marmo |
+| 08 | Metalli oppure RNA | Dialogo | Approfondisci | 40 | 947 | 164 | Observatorium Pase |
 | 09 | Ricavare l'equazione di Michaelis-Menten | Dimostrazione | Approfondisci | 50 | 1011 | 155 | Crystalli Dater |
-| 10 | I camini spenti della piana orientale | Caso della colonia | Applica | 45 | 1318 | 160 | Obelisci Velton |
-| 11 | Lo spettrofotometro | Biografia di uno strumento | Applica | 45 | 1337 | 166 | Excubitorium Rine |
-| 12 | Quanta vita può sostenere un pianeta | Stima di Fermi | Applica | 40 | 1043 | 143 | Lapis Fenter |
+| 10 | I camini spenti della piana orientale | Caso della colonia | Applica | 45 | 1325 | 160 | Obelisci Velton |
+| 11 | Lo spettrofotometro | Biografia di uno strumento | Applica | 45 | 1339 | 169 | Excubitorium Rine |
+| 12 | Quanta vita può sostenere un pianeta | Stima di Fermi | Applica | 40 | 1056 | 143 | Lapis Fenter |
 | 13 | Da Fischer a Düsseldorf | Storia di una scoperta | Base | 40 | 919 | 214 | Cippus Cornor |
 | 14 | Dalla catalisi al metabolismo | Ponte fra discipline | Approfondisci | 40 | 970 | 161 | Silva lapidea Daton |
-| 15 | Dodici giorni ai camini | Cronaca della colonia | Base | 40 | 922 | 197 | Castrum primae expeditionis |
+| 15 | Dodici giorni ai camini | Cronaca della colonia | Base | 40 | 924 | 197 | Castrum primae expeditionis |
 | 16 | Le parole dell'energia e della catalisi | Glossario ragionato | Base | 30 | 900 | 132 | Terebra Corsil |
-| 17 | Relazione sugli enzimi della colonia | Relazione di campo | Approfondisci | 45 | 1171 | 173 | Bolis Isto |
-| 18 | Che cosa la catalisi minerale non risolve | Modello e limiti | Approfondisci | 40 | 1250 | 168 | Crater Ulrin |
+| 17 | Relazione sugli enzimi della colonia | Relazione di campo | Approfondisci | 45 | 1183 | 173 | Bolis Isto |
+| 18 | Che cosa la catalisi minerale non risolve | Modello e limiti | Approfondisci | 40 | 1264 | 168 | Crater Ulrin |
 | 19 | Le cinque idee del percorso | Sintesi | Base | 30 | 907 | 191 | Vena Norda |
-| 20 | Quattordici problemi su energia e catalisi | Banca di problemi | Applica | 70 | 879 | 704 | Naufragium Arver |
+| 20 | Quattordici problemi su energia e catalisi | Banca di problemi | Applica | 70 | 893 | 718 | Naufragium Arver |
 
 ## 84. Sorgenti idrotermali e metabolismo primordiale
 
@@ -372,55 +372,55 @@ Concetti: fumarole nere; camini alcalini; serpentinizzazione; peridotite; olivin
 
 | N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
 |---:|---|---|---|---:|---:|---:|---|
-| 01 | Fumarole nere e torri bianche | Capitolo di campo | Base | 55 | 1722 | 173 | Nova Isora |
-| 02 | Energia chimica nel buio | Capitolo di campo | Applica | 60 | 1618 | 141 | base delle stazioni |
-| 03 | Superfici, gradienti e l'antenato comune | Capitolo di campo | Approfondisci | 65 | 1877 | 198 | base delle stazioni |
-| 04 | Il giardino chimico | Esperimento sul campo | Base | 50 | 1034 | 198 | Domus vitreae Verten |
-| 05 | La composizione dei tre campi | Lettura di dati | Applica | 45 | 1303 | 186 | Obelisci Osul |
+| 01 | Fumarole nere e torri bianche | Capitolo di campo | Base | 55 | 1718 | 173 | Nova Isora |
+| 02 | Energia chimica nel buio | Capitolo di campo | Applica | 60 | 1619 | 141 | base delle stazioni |
+| 03 | Superfici, gradienti e l'antenato comune | Capitolo di campo | Approfondisci | 65 | 1876 | 198 | base delle stazioni |
+| 04 | Il giardino chimico | Esperimento sul campo | Base | 50 | 1036 | 198 | Domus vitreae Verten |
+| 05 | La composizione dei tre campi | Lettura di dati | Applica | 45 | 1330 | 188 | Obelisci Osul |
 | 06 | Batterie, dighe e muri porosi | Analogia guidata | Base | 35 | 1004 | 187 | Arcus Zavel |
-| 07 | Energia disponibile non significa vita | Errore del colono | Applica | 40 | 1151 | 169 | Excubitorium Lipa |
+| 07 | Energia disponibile non significa vita | Errore del colono | Applica | 40 | 1158 | 169 | Excubitorium Lipa |
 | 08 | Zuppa oppure camino | Dialogo | Approfondisci | 40 | 910 | 145 | Observatorium Solmo |
 | 09 | La soglia dell'idrogeno, ricavata | Dimostrazione | Approfondisci | 50 | 637 | 150 | Crystalli Quaqua |
 | 10 | Il campo che affiora | Caso della colonia | Applica | 45 | 1260 | 147 | Scaturigo Gipe |
 | 11 | Il sommergibile e il campionatore | Biografia di uno strumento | Applica | 45 | 1158 | 162 | Bolis Nene |
-| 12 | Quanta energia in un oceano sotto il ghiaccio | Stima di Fermi | Applica | 40 | 821 | 138 | Lapis Dagi |
+| 12 | Quanta energia in un oceano sotto il ghiaccio | Stima di Fermi | Applica | 40 | 826 | 139 | Lapis Dagi |
 | 13 | Dal 1977 a oggi | Storia di una scoperta | Base | 40 | 839 | 169 | Cippus Dasa |
 | 14 | Dal camino all'antenato comune | Ponte fra discipline | Approfondisci | 40 | 1237 | 178 | Crustae Terton |
 | 15 | Quindici immersioni in una stagione | Cronaca della colonia | Base | 40 | 1344 | 165 | Castrum primae expeditionis |
 | 16 | Le parole delle sorgenti idrotermali | Glossario ragionato | Base | 30 | 871 | 181 | Terebra Pecor |
-| 17 | Relazione del programma idrotermale | Relazione di campo | Approfondisci | 45 | 845 | 181 | Statio tempestatum Vael |
+| 17 | Relazione del programma idrotermale | Relazione di campo | Approfondisci | 45 | 844 | 181 | Statio tempestatum Vael |
 | 18 | Che cosa l'origine idrotermale non spiega | Modello e limiti | Approfondisci | 40 | 1060 | 194 | Scalae Alqua |
 | 19 | Le cinque idee del percorso | Sintesi | Base | 30 | 967 | 173 | Vena Peton |
-| 20 | Quattordici problemi sulle sorgenti idrotermali | Banca di problemi | Applica | 70 | 766 | 588 | Naufragium Lolo |
+| 20 | Quattordici problemi sulle sorgenti idrotermali | Banca di problemi | Applica | 70 | 798 | 620 | Naufragium Lolo |
 
 ## 85. Il mondo a RNA
 
-*Una superterra fredda con atmosfera quasi assente, dove la pressione sfiora il punto triplo dell'acqua e il ghiaccio sublima e ricongela a ogni giorno, e dove la colonia sfrutta le vene di salamoia fra i cristalli come reattori naturali per la chimica dell'RNA* Pianeta B-10, area «Informazione e replicatori». Voci: Yevgenia Sorokina, biochimica, che fa evolvere molecole in provetta e conta i cicli come un allevatore conta le generazioni; Habib Rahimi, chimico dei nucleotidi, che discute ogni resa di sintesi come se fosse l'ultima; Lena Vogt, modellista, che riduce ogni esperimento a una crescita e a una soglia; Aurelio Pinto, insegnante, che simula i replicatori con gettoni di carta e un dado.
+*Una superterra con atmosfera quasi assente, dove la pressione supera di poco il punto triplo dell'acqua e il ghiaccio delle alte latitudini sublima e ricondensa ogni giorno, e dove la colonia sfrutta le vene di salamoia fra i cristalli come reattori naturali per la chimica dell'RNA* Pianeta B-10, area «Informazione e replicatori». Voci: Yevgenia Sorokina, biochimica, che fa evolvere molecole in provetta e conta i cicli come un allevatore conta le generazioni; Habib Rahimi, chimico dei nucleotidi, che discute ogni resa di sintesi come se fosse l'ultima; Lena Vogt, modellista, che riduce ogni esperimento a una crescita e a una soglia; Aurelio Pinto, insegnante, che simula i replicatori con gettoni di carta e un dado.
 
 Concetti: RNA; nucleotide; legame fosfodiesterico; appaiamento delle basi; forcina; ribozima; ribosoma; centro della peptidil transferasi; fossili molecolari; viroidi; copiatura su stampo; nucleotidi attivati; crescita geometrica; crescita parabolica; evoluzione in provetta; aptamero; ligasi di classe I; ribozima polimerasi; soglia d'errore; precisione di copiatura; TNA; PNA; spazio delle sequenze; mondo a RNA; compartimentazione.
 
 | N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
 |---:|---|---|---|---:|---:|---:|---|
-| 01 | Una molecola con due mestieri | Capitolo di campo | Base | 55 | 1845 | 190 | Appulsus Verarri |
-| 02 | Copiare senza enzimi, e crescere | Capitolo di campo | Applica | 60 | 1882 | 125 | base delle stazioni |
-| 03 | Evoluzione in provetta e ribozimi polimerasi | Capitolo di campo | Approfondisci | 65 | 1783 | 136 | base delle stazioni |
-| 04 | Replicatori di carta | Esperimento sul campo | Base | 45 | 1354 | 118 | Domus vitreae Neri |
-| 05 | La copiatura nel ghiaccio | Lettura di dati | Applica | 45 | 1023 | 177 | Statio tempestatum Isver |
-| 06 | Fotocopie, telefono senza fili e stampi di gesso | Analogia guidata | Base | 35 | 1015 | 164 | Arcus Corsil |
-| 07 | Il mondo a RNA non è stato riprodotto | Errore del colono | Applica | 40 | 1248 | 151 | Excubitorium Orali |
-| 08 | RNA prima, oppure qualcos'altro | Dialogo | Approfondisci | 40 | 1138 | 163 | Observatorium Vapa |
-| 09 | La soglia d'errore, ricavata | Dimostrazione | Approfondisci | 50 | 826 | 148 | Crystalli Alton |
-| 10 | Le piane poligonali come reattore | Caso della colonia | Applica | 45 | 1184 | 160 | Polygona Alqua |
+| 01 | Una molecola con due mestieri | Capitolo di campo | Base | 55 | 1848 | 190 | Appulsus Verarri |
+| 02 | Copiare senza enzimi, e crescere | Capitolo di campo | Applica | 60 | 1933 | 125 | base delle stazioni |
+| 03 | Evoluzione in provetta e ribozimi polimerasi | Capitolo di campo | Approfondisci | 65 | 1802 | 136 | base delle stazioni |
+| 04 | Replicatori di carta | Esperimento sul campo | Base | 45 | 1392 | 156 | Domus vitreae Neri |
+| 05 | La copiatura nel ghiaccio | Lettura di dati | Applica | 45 | 1084 | 211 | Statio tempestatum Isver |
+| 06 | Fotocopie, telefono senza fili e stampi di gesso | Analogia guidata | Base | 35 | 1020 | 164 | Arcus Corsil |
+| 07 | Il mondo a RNA non è stato riprodotto | Errore del colono | Applica | 40 | 1252 | 151 | Excubitorium Orali |
+| 08 | RNA prima, oppure qualcos'altro | Dialogo | Approfondisci | 40 | 1178 | 169 | Observatorium Vapa |
+| 09 | La soglia d'errore, ricavata | Dimostrazione | Approfondisci | 50 | 879 | 178 | Crystalli Alton |
+| 10 | Le piane poligonali come reattore | Caso della colonia | Applica | 45 | 1226 | 177 | Polygona Alqua |
 | 11 | Il banco della selezione in vitro | Biografia di uno strumento | Applica | 45 | 1106 | 162 | Excubitorium Tenpa |
-| 12 | Quante sequenze bisogna provare | Stima di Fermi | Applica | 40 | 1040 | 162 | Lapis Zarin |
-| 13 | Dai primi ribozimi all'evoluzione senza proteine | Storia di una scoperta | Base | 35 | 1035 | 158 | Cippus Silos |
-| 14 | Dal nucleotide alla cellula | Ponte fra discipline | Base | 35 | 717 | 135 | Silva lapidea Velgi |
-| 15 | Quarta stagione sulla piana orientale | Cronaca della colonia | Base | 35 | 935 | 142 | Castrum primae expeditionis |
-| 16 | Glossario del mondo a RNA | Glossario ragionato | Base | 30 | 725 | 103 | Terebra Sasa |
-| 17 | Relazione sulla copiatura nelle vene profonde | Relazione di campo | Approfondisci | 45 | 698 | 141 | Bolis Isdu |
-| 18 | Che cosa l'ipotesi non spiega | Modello e limiti | Approfondisci | 45 | 1065 | 144 | Saxum Corvel |
-| 19 | Il capitolo in cinque affermazioni | Sintesi | Applica | 35 | 761 | 148 | Vena Peton |
-| 20 | Quattordici problemi sul mondo a RNA | Banca di problemi | Applica | 60 | 960 | 530 | Naufragium Sera |
+| 12 | Quante sequenze bisogna provare | Stima di Fermi | Applica | 40 | 1050 | 165 | Lapis Zarin |
+| 13 | Dai primi ribozimi all'evoluzione senza proteine | Storia di una scoperta | Base | 35 | 1061 | 158 | Cippus Silos |
+| 14 | Dal nucleotide alla cellula | Ponte fra discipline | Base | 35 | 721 | 135 | Silva lapidea Velgi |
+| 15 | Quarta stagione sulla piana orientale | Cronaca della colonia | Base | 35 | 948 | 143 | Castrum primae expeditionis |
+| 16 | Glossario del mondo a RNA | Glossario ragionato | Base | 30 | 733 | 103 | Terebra Sasa |
+| 17 | Relazione sulla copiatura nelle vene profonde | Relazione di campo | Approfondisci | 45 | 711 | 141 | Bolis Isdu |
+| 18 | Che cosa l'ipotesi non spiega | Modello e limiti | Approfondisci | 45 | 1093 | 171 | Saxum Corvel |
+| 19 | Il capitolo in cinque affermazioni | Sintesi | Applica | 35 | 768 | 148 | Vena Peton |
+| 20 | Quattordici problemi sul mondo a RNA | Banca di problemi | Applica | 60 | 966 | 534 | Naufragium Sera |
 
 ## 86. DNA, codice genetico ed espressione
 
@@ -430,26 +430,26 @@ Concetti: DNA; desossiribosio; doppia elica; appaiamento delle basi; regole di C
 
 | N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
 |---:|---|---|---|---:|---:|---:|---|
-| 01 | La doppia elica e la sua copia | Capitolo di campo | Base | 50 | 1613 | 163 | Colonia Tenmar |
+| 01 | La doppia elica e la sua copia | Capitolo di campo | Base | 50 | 1618 | 163 | Colonia Tenmar |
 | 02 | Dalla sequenza alla proteina | Capitolo di campo | Applica | 55 | 1698 | 115 | base delle stazioni |
-| 03 | Il codice genetico | Capitolo di campo | Approfondisci | 55 | 1562 | 124 | base delle stazioni |
-| 04 | Estrarre il DNA in serra | Esperimento sul campo | Base | 45 | 1033 | 157 | Domus vitreae Pamo |
-| 05 | Misurare la risposta di un gene | Lettura di dati | Applica | 45 | 978 | 118 | Statio tempestatum Marar |
-| 06 | Alfabeto, ricetta e cifrario | Analogia guidata | Base | 35 | 950 | 145 | Paenitentes Gida |
-| 07 | Il DNA non è un progetto | Errore del colono | Applica | 40 | 1052 | 156 | Excubitorium Liis |
-| 08 | Incidente congelato oppure ottimizzazione | Dialogo | Approfondisci | 40 | 1073 | 165 | Observatorium Paten |
-| 09 | Il livello di un messaggero, ricavato | Dimostrazione | Approfondisci | 50 | 911 | 123 | Crystalli Quaqua |
-| 10 | Il DNA trovato troppo in basso | Caso della colonia | Applica | 45 | 1124 | 150 | Scopuli Corbe |
-| 11 | Il banco del sequenziamento | Biografia di uno strumento | Applica | 45 | 1051 | 190 | Excubitorium Issol |
-| 12 | Quanto DNA c'è nel ghiaccio | Stima di Fermi | Applica | 40 | 1021 | 118 | Lapis Perin |
+| 03 | Il codice genetico | Capitolo di campo | Approfondisci | 55 | 1568 | 124 | base delle stazioni |
+| 04 | Estrarre il DNA in serra | Esperimento sul campo | Base | 45 | 1034 | 158 | Domus vitreae Pamo |
+| 05 | Misurare la risposta di un gene | Lettura di dati | Applica | 45 | 997 | 137 | Statio tempestatum Marar |
+| 06 | Alfabeto, ricetta e cifrario | Analogia guidata | Base | 35 | 954 | 150 | Paenitentes Gida |
+| 07 | Il DNA non è un progetto | Errore del colono | Applica | 40 | 1053 | 156 | Excubitorium Liis |
+| 08 | Incidente congelato oppure ottimizzazione | Dialogo | Approfondisci | 40 | 1084 | 165 | Observatorium Paten |
+| 09 | Il livello di un messaggero, ricavato | Dimostrazione | Approfondisci | 50 | 912 | 123 | Crystalli Quaqua |
+| 10 | Il DNA trovato troppo in basso | Caso della colonia | Applica | 45 | 1133 | 150 | Scopuli Corbe |
+| 11 | Il banco del sequenziamento | Biografia di uno strumento | Applica | 45 | 1053 | 190 | Excubitorium Issol |
+| 12 | Quanto DNA c'è nel ghiaccio | Stima di Fermi | Applica | 40 | 1048 | 118 | Lapis Perin |
 | 13 | Dalle regole di Chargaff al codice | Storia di una scoperta | Base | 35 | 979 | 167 | Cippus Zanor |
-| 14 | Dall'RNA al DNA, e oltre | Ponte fra discipline | Base | 35 | 1008 | 115 | Spelunca Lerton |
-| 15 | Undici fronti in trentadue giorni | Cronaca della colonia | Base | 35 | 1020 | 145 | Castrum primae expeditionis |
+| 14 | Dall'RNA al DNA, e oltre | Ponte fra discipline | Base | 35 | 1027 | 123 | Spelunca Lerton |
+| 15 | Undici fronti in trentadue giorni | Cronaca della colonia | Base | 35 | 1041 | 165 | Castrum primae expeditionis |
 | 16 | Glossario dell'informazione genetica | Glossario ragionato | Base | 30 | 1027 | 138 | Terebra Mios |
-| 17 | Relazione sulla contaminazione misurata | Relazione di campo | Approfondisci | 45 | 992 | 128 | Bolis Isver |
-| 18 | Che cosa una sequenza non dice | Modello e limiti | Approfondisci | 45 | 1127 | 154 | Saxum Dabe |
-| 19 | Il capitolo in cinque affermazioni | Sintesi | Applica | 35 | 973 | 152 | Vena Lerter |
-| 20 | Quattordici problemi su DNA ed espressione | Banca di problemi | Applica | 60 | 1092 | 550 | Naufragium Solten |
+| 17 | Relazione sulla contaminazione misurata | Relazione di campo | Approfondisci | 45 | 1015 | 128 | Bolis Isver |
+| 18 | Che cosa una sequenza non dice | Modello e limiti | Approfondisci | 45 | 1144 | 156 | Saxum Dabe |
+| 19 | Il capitolo in cinque affermazioni | Sintesi | Applica | 35 | 972 | 152 | Vena Lerter |
+| 20 | Quattordici problemi su DNA ed espressione | Banca di problemi | Applica | 60 | 1102 | 560 | Naufragium Solten |
 
 ## 87. Mutazioni e soglia d'errore
 
@@ -459,26 +459,26 @@ Concetti: mutazione; sostituzione; transizione; trasversione; mutazione sinonima
 
 | N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
 |---:|---|---|---|---:|---:|---:|---|
-| 01 | Che cosa cambia in una mutazione | Capitolo di campo | Base | 50 | 1706 | 140 | Appulsus Verrase |
+| 01 | Che cosa cambia in una mutazione | Capitolo di campo | Base | 50 | 1718 | 140 | Appulsus Verrase |
 | 02 | Quanto si sbaglia, e con quale probabilità | Capitolo di campo | Applica | 55 | 1560 | 125 | base delle stazioni |
 | 03 | La soglia d'errore e la catastrofe | Capitolo di campo | Approfondisci | 55 | 1638 | 91 | base delle stazioni |
 | 04 | Il messaggio ricopiato a mano | Esperimento sul campo | Base | 45 | 963 | 150 | Domus vitreae Dumar |
-| 05 | Mutanti contro dose | Lettura di dati | Applica | 45 | 1046 | 103 | Statio tempestatum Arel |
+| 05 | Mutanti contro dose | Lettura di dati | Applica | 45 | 1058 | 102 | Statio tempestatum Arel |
 | 06 | Refusi, rumore e tiri al bersaglio | Analogia guidata | Base | 35 | 998 | 160 | Arcus Teral |
 | 07 | Casuali rispetto a che cosa | Errore del colono | Applica | 40 | 1001 | 187 | Excubitorium Oradu |
 | 08 | Il tasso di mutazione è ottimizzato | Dialogo | Approfondisci | 40 | 1089 | 144 | Observatorium Arar |
 | 09 | La soglia e la frazione conservata, ricavate | Dimostrazione | Approfondisci | 50 | 964 | 95 | Crystalli Misa |
-| 10 | Le colture della miniera | Caso della colonia | Applica | 45 | 962 | 153 | Fodina Tensol |
-| 11 | Pozzi, dosimetri e camere di esposizione | Biografia di uno strumento | Applica | 45 | 1141 | 148 | Excubitorium Rava |
-| 12 | Quante mutazioni in una colonia | Stima di Fermi | Applica | 40 | 915 | 147 | Lapis Lervel |
+| 10 | Le colture della miniera | Caso della colonia | Applica | 45 | 963 | 152 | Fodina Tensol |
+| 11 | Pozzi, dosimetri e camere di esposizione | Biografia di uno strumento | Applica | 45 | 1144 | 148 | Excubitorium Rava |
+| 12 | Quante mutazioni in una colonia | Stima di Fermi | Applica | 40 | 916 | 147 | Lapis Lervel |
 | 13 | Da Luria e Delbrück ai premi del 2015 | Storia di una scoperta | Base | 35 | 949 | 199 | Cippus Alton |
 | 14 | Dalla copia alla selezione | Ponte fra discipline | Base | 35 | 915 | 144 | Crater Saton |
-| 15 | Trenta giorni al campo di pozzi | Cronaca della colonia | Base | 35 | 1008 | 164 | Castrum primae expeditionis |
-| 16 | Glossario delle mutazioni | Glossario ragionato | Base | 30 | 1219 | 130 | Terebra Terrin |
-| 17 | Relazione sui tassi misurati nei pozzi | Relazione di campo | Approfondisci | 45 | 991 | 164 | Bolis Raten |
+| 15 | Trenta giorni al campo di pozzi | Cronaca della colonia | Base | 35 | 1014 | 167 | Castrum primae expeditionis |
+| 16 | Glossario delle mutazioni | Glossario ragionato | Base | 30 | 1220 | 130 | Terebra Terrin |
+| 17 | Relazione sui tassi misurati nei pozzi | Relazione di campo | Approfondisci | 45 | 994 | 164 | Bolis Raten |
 | 18 | Che cosa un tasso non dice | Modello e limiti | Approfondisci | 45 | 1128 | 165 | Monolithus Tonrin |
-| 19 | Il capitolo in cinque affermazioni | Sintesi | Applica | 35 | 1062 | 139 | Vena Fengi |
-| 20 | Quattordici problemi su mutazioni e soglia | Banca di problemi | Applica | 60 | 1114 | 539 | Naufragium Verdu |
+| 19 | Il capitolo in cinque affermazioni | Sintesi | Applica | 35 | 1063 | 139 | Vena Fengi |
+| 20 | Quattordici problemi su mutazioni e soglia | Banca di problemi | Applica | 60 | 1117 | 540 | Naufragium Verdu |
 
 ## 88. Ereditarietà e selezione naturale
 
@@ -498,13 +498,13 @@ Concetti: carattere; allele; omozigote; eterozigote; genotipo; fenotipo; dominan
 | 08 | Robustezza oppure resa | Dialogo | Approfondisci | 40 | 1100 | 181 | Observatorium Nedu |
 | 09 | La frequenza allelica, ricavata | Dimostrazione | Approfondisci | 50 | 905 | 123 | Crystalli Sada |
 | 10 | Le serre abbandonate | Caso della colonia | Applica | 45 | 1072 | 171 | Domus vitreae Isel |
-| 11 | Il registro degli incroci | Biografia di uno strumento | Applica | 45 | 1138 | 168 | Excubitorium Orato |
-| 12 | Quanto serve selezionare | Stima di Fermi | Applica | 40 | 948 | 143 | Lapis Bequa |
+| 11 | Il registro degli incroci | Biografia di uno strumento | Applica | 45 | 1140 | 168 | Excubitorium Orato |
+| 12 | Quanto serve selezionare | Stima di Fermi | Applica | 40 | 957 | 143 | Lapis Bequa |
 | 13 | Da Mendel alla sintesi moderna | Storia di una scoperta | Base | 35 | 974 | 159 | Cippus Quacor |
 | 14 | Dalla mutazione alla specie | Ponte fra discipline | Base | 35 | 1134 | 140 | Saxum Velpe |
 | 15 | L'ottava stagione nelle serre | Cronaca della colonia | Base | 35 | 899 | 164 | Castrum primae expeditionis |
 | 16 | Glossario dell'ereditarietà e della selezione | Glossario ragionato | Base | 30 | 1077 | 170 | Terebra Tercor |
-| 17 | Relazione sulle sette generazioni di selezione | Relazione di campo | Approfondisci | 45 | 1018 | 149 | Bolis Isten |
+| 17 | Relazione sulle sette generazioni di selezione | Relazione di campo | Approfondisci | 45 | 1048 | 159 | Bolis Isten |
 | 18 | Che cosa una selezione non dimostra | Modello e limiti | Approfondisci | 45 | 1170 | 179 | Monolithus Osgi |
 | 19 | Il capitolo in cinque affermazioni | Sintesi | Applica | 35 | 955 | 135 | Vena Zacor |
 | 20 | Quattordici problemi su ereditarietà e selezione | Banca di problemi | Applica | 60 | 1061 | 499 | Naufragium Raver |
@@ -518,25 +518,25 @@ Concetti: deriva genetica; popolazione efficace; varianza della frequenza; etero
 | N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
 |---:|---|---|---|---:|---:|---:|---|
 | 01 | Il caso in una popolazione finita | Capitolo di campo | Base | 50 | 1628 | 166 | Vicus Pato |
-| 02 | La perdita di variabilità e la fissazione | Capitolo di campo | Applica | 55 | 1767 | 109 | base delle stazioni |
-| 03 | Deriva contro selezione, e la coalescenza | Capitolo di campo | Approfondisci | 55 | 1870 | 146 | base delle stazioni |
+| 02 | La perdita di variabilità e la fissazione | Capitolo di campo | Applica | 55 | 1776 | 109 | base delle stazioni |
+| 03 | Deriva contro selezione, e la coalescenza | Capitolo di campo | Approfondisci | 55 | 1867 | 146 | base delle stazioni |
 | 04 | L'urna di Wright e Fisher | Esperimento sul campo | Base | 45 | 993 | 172 | Domus vitreae Arel |
-| 05 | Cento linee per duecento generazioni | Lettura di dati | Applica | 45 | 889 | 121 | Statio tempestatum Sera |
+| 05 | Cento linee per duecento generazioni | Lettura di dati | Applica | 45 | 893 | 125 | Statio tempestatum Sera |
 | 06 | Dune, monete e cognomi | Analogia guidata | Base | 35 | 976 | 152 | Arenae Pepe |
-| 07 | La deriva non è un'alternativa | Errore del colono | Applica | 40 | 1255 | 176 | Excubitorium Orane |
+| 07 | La deriva non è un'alternativa | Errore del colono | Applica | 40 | 1264 | 176 | Excubitorium Orane |
 | 08 | Quanto è neutro il polimorfismo | Dialogo | Approfondisci | 40 | 1054 | 163 | Observatorium Line |
 | 09 | Il decadimento dell'eterozigosi, ricavato | Dimostrazione | Approfondisci | 50 | 869 | 136 | Crystalli Ulsil |
-| 10 | I colli di bottiglia della miniera | Caso della colonia | Applica | 45 | 1216 | 154 | Fodina Elri |
+| 10 | I colli di bottiglia della miniera | Caso della colonia | Applica | 45 | 1223 | 154 | Fodina Elri |
 | 11 | Stimare la dimensione efficace | Biografia di uno strumento | Applica | 45 | 997 | 138 | Excubitorium Momo |
-| 12 | Quanta variabilità resta alla colonia | Stima di Fermi | Applica | 40 | 986 | 151 | Lapis Ulul |
+| 12 | Quanta variabilità resta alla colonia | Stima di Fermi | Applica | 40 | 994 | 151 | Lapis Ulul |
 | 13 | Da Wright a Kimura | Storia di una scoperta | Base | 35 | 948 | 170 | Cippus Bebe |
 | 14 | Dalla deriva all'albero della vita | Ponte fra discipline | Base | 35 | 886 | 111 | Silva lapidea Quaos |
-| 15 | La sesta stagione del programma | Cronaca della colonia | Base | 35 | 836 | 132 | Castrum primae expeditionis |
+| 15 | La sesta stagione del programma | Cronaca della colonia | Base | 35 | 839 | 132 | Castrum primae expeditionis |
 | 16 | Glossario della deriva genetica | Glossario ragionato | Base | 30 | 1208 | 154 | Terebra Silpe |
-| 17 | Relazione sulle duecento generazioni | Relazione di campo | Approfondisci | 45 | 875 | 146 | Bolis Mois |
+| 17 | Relazione sulle duecento generazioni | Relazione di campo | Approfondisci | 45 | 874 | 146 | Bolis Mois |
 | 18 | Che cosa la deriva non lascia distinguere | Modello e limiti | Approfondisci | 45 | 965 | 172 | Monolithus Gipe |
 | 19 | Il capitolo in cinque affermazioni | Sintesi | Applica | 35 | 942 | 145 | Vena Alton |
-| 20 | Quattordici problemi sulla deriva genetica | Banca di problemi | Applica | 60 | 1084 | 548 | Naufragium Orapa |
+| 20 | Quattordici problemi sulla deriva genetica | Banca di problemi | Applica | 60 | 1083 | 547 | Naufragium Orapa |
 
 ## 90. L'albero universale e LUCA
 
@@ -550,7 +550,7 @@ Concetti: albero filogenetico; punta; nodo; radice; gruppo fratello; lunghezza d
 | 02 | Costruire un albero e correggere le distanze | Capitolo di campo | Applica | 55 | 1563 | 164 | base delle stazioni |
 | 03 | La radice dell'albero universale e LUCA | Capitolo di campo | Approfondisci | 60 | 1659 | 197 | base delle stazioni |
 | 04 | Sei sequenze, tre metodi | Esperimento sul campo | Applica | 45 | 1175 | 155 | Domus vitreae Liver |
-| 05 | I valori di sostegno di cinque stagioni | Lettura di dati | Applica | 40 | 1114 | 164 | Statio tempestatum Tenten |
+| 05 | I valori di sostegno di cinque stagioni | Lettura di dati | Applica | 40 | 1113 | 164 | Statio tempestatum Tenten |
 | 06 | Copisti e manoscritti | Analogia guidata | Base | 35 | 1155 | 147 | Arcus Osza |
 | 07 | Sette modi di leggere male un albero | Errore del colono | Base | 40 | 1120 | 189 | Excubitorium Caar |
 | 08 | Due domini o tre | Dialogo | Approfondisci | 45 | 1140 | 197 | Observatorium Ralo |
@@ -559,10 +559,10 @@ Concetti: albero filogenetico; punta; nodo; radice; gruppo fratello; lunghezza d
 | 11 | Il sequenziatore dell'avamposto | Biografia di uno strumento | Applica | 45 | 948 | 192 | Excubitorium Caar II |
 | 12 | Quanto tempo prima di vedere una differenza | Stima di Fermi | Applica | 40 | 924 | 178 | Lapis Velos |
 | 13 | Il ramo profondo della sorgente tre | Storia di una scoperta | Approfondisci | 45 | 1095 | 166 | Cippus Gida |
-| 14 | Che cosa questo capitolo riceve e che cosa consegna | Ponte fra discipline | Base | 35 | 1062 | 181 | Arenae Velmi |
+| 14 | Che cosa questo capitolo riceve e che cosa consegna | Ponte fra discipline | Base | 35 | 1063 | 181 | Arenae Velmi |
 | 15 | Cronaca della serie dodici | Cronaca della colonia | Base | 40 | 1003 | 158 | Castrum primae expeditionis |
 | 16 | Glossario dell'albero | Glossario ragionato | Base | 30 | 999 | 136 | Terebra Silvel |
-| 17 | Relazione sulla quinta stagione | Relazione di campo | Applica | 45 | 1052 | 173 | Bolis Arten |
+| 17 | Relazione sulla quinta stagione | Relazione di campo | Applica | 45 | 1054 | 173 | Bolis Arten |
 | 18 | I limiti del programma filogenetico | Modello e limiti | Approfondisci | 45 | 1005 | 167 | Spelunca Gisil |
 | 19 | Sintesi del capitolo | Sintesi | Base | 40 | 1148 | 154 | Vena Osos |
 | 20 | Problemi | Banca di problemi | Applica | 70 | 963 | 580 | Naufragium Cane |
@@ -577,13 +577,13 @@ Concetti: decadimento radioattivo; tempo di dimezzamento; costante di decadiment
 |---:|---|---|---|---:|---:|---:|---|
 | 01 | Il decadimento radioattivo come orologio | Capitolo di campo | Base | 50 | 1613 | 149 | Statio Ripa |
 | 02 | L'isocrona e la scala dei tempi | Capitolo di campo | Applica | 55 | 1553 | 116 | base delle stazioni |
-| 03 | Riconoscere una traccia di vita | Capitolo di campo | Approfondisci | 60 | 1509 | 150 | base delle stazioni |
+| 03 | Riconoscere una traccia di vita | Capitolo di campo | Approfondisci | 60 | 1511 | 150 | base delle stazioni |
 | 04 | Il decadimento con i dadi | Esperimento sul campo | Base | 45 | 1051 | 165 | Domus vitreae Sepa |
 | 05 | Le età misurate in quattro stagioni | Lettura di dati | Applica | 40 | 1082 | 166 | Statio tempestatum Tois |
 | 06 | Clessidre, candele e stalattiti | Analogia guidata | Base | 35 | 1038 | 159 | Crystalli Alul |
 | 07 | Sette errori di datazione | Errore del colono | Applica | 45 | 1055 | 177 | Excubitorium Duar |
 | 08 | Le strutture del fiume caldo | Dialogo | Approfondisci | 45 | 925 | 139 | Observatorium Nedu |
-| 09 | Da dove viene la formula dell'età | Dimostrazione | Approfondisci | 55 | 1108 | 117 | Scalae Corton |
+| 09 | Da dove viene la formula dell'età | Dimostrazione | Approfondisci | 55 | 1109 | 117 | Scalae Corton |
 | 10 | Il caso delle rocce di Strelley Pool | Caso della colonia | Base | 45 | 1026 | 162 | Silva lapidea Osfen |
 | 11 | Lo spettrometro di massa dell'avamposto | Biografia di uno strumento | Applica | 45 | 1019 | 151 | Excubitorium Oradu |
 | 12 | Da quanto tempo scorrono le sorgenti | Stima di Fermi | Applica | 40 | 1175 | 151 | Lapis Beul |
@@ -610,7 +610,7 @@ Concetti: fotosintesi ossigenica; cianobatteri; grande ossidazione; serbatoio di
 | 04 | Il serbatoio passo per passo | Esperimento sul campo | Applica | 45 | 1030 | 161 | Domus vitreae Mois |
 | 05 | Quattro anni di bilanci dei reattori | Lettura di dati | Applica | 40 | 1140 | 157 | Statio tempestatum Arva |
 | 06 | Secchi, conti correnti e magazzini | Analogia guidata | Base | 35 | 1059 | 157 | Crystalli Lerton |
-| 07 | Sette errori sull'ossigeno | Errore del colono | Base | 40 | 1056 | 155 | Excubitorium Cais |
+| 07 | Sette errori sull'ossigeno | Errore del colono | Base | 40 | 1067 | 155 | Excubitorium Cais |
 | 08 | L'ossigeno vale come biosegnatura | Dialogo | Approfondisci | 45 | 1030 | 181 | Observatorium Rari |
 | 09 | Da dove viene il limite di diffusione | Dimostrazione | Approfondisci | 55 | 1070 | 166 | Spelunca Terton |
 | 10 | Il caso delle glaciazioni uroniane | Caso della colonia | Base | 45 | 1083 | 152 | Crater Zanor |
@@ -666,7 +666,7 @@ Concetti: ossidoriduzione; coppia redox; potenziale di riduzione; energia libera
 | 02 | Glicolisi, fermentazione e respirazione | Capitolo di campo | Applica | 55 | 1683 | 168 | base delle stazioni |
 | 03 | Accettori alternativi, chemiosintesi e soglia energetica | Capitolo di campo | Approfondisci | 60 | 1821 | 184 | base delle stazioni |
 | 04 | La colonna di Vinogradskij | Esperimento sul campo | Base | 45 | 936 | 147 | Domus vitreae Liis |
-| 05 | Quattro stagioni di bilanci dei reattori | Lettura di dati | Applica | 40 | 932 | 175 | Statio tempestatum Rito |
+| 05 | Quattro stagioni di bilanci dei reattori | Lettura di dati | Applica | 40 | 934 | 175 | Statio tempestatum Rito |
 | 06 | Cascate, mulini e batterie | Analogia guidata | Base | 35 | 971 | 179 | Crystalli Norqua |
 | 07 | Sette errori di bioenergetica | Errore del colono | Base | 40 | 1079 | 165 | Excubitorium Riri |
 | 08 | I camini potrebbero ospitare vita | Dialogo | Approfondisci | 45 | 1005 | 196 | Observatorium Vamo |
@@ -692,7 +692,7 @@ Concetti: fotosintesi; fase luminosa; fase oscura; fotone; energia del fotone; r
 | N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
 |---:|---|---|---|---:|---:|---:|---|
 | 01 | Le due fasi e il conto dei fotoni | Capitolo di campo | Base | 50 | 1696 | 150 | Vicus Vermarlo |
-| 02 | Pigmenti e curva di risposta alla luce | Capitolo di campo | Applica | 55 | 1756 | 168 | base delle stazioni |
+| 02 | Pigmenti e curva di risposta alla luce | Capitolo di campo | Applica | 55 | 1758 | 168 | base delle stazioni |
 | 03 | La luce di altre stelle e il bordo rosso | Capitolo di campo | Approfondisci | 60 | 1736 | 186 | base delle stazioni |
 | 04 | I dischetti di foglia che galleggiano | Esperimento sul campo | Base | 45 | 1115 | 147 | Domus vitreae Elca |
 | 05 | Quattro stagioni di curve di risposta | Lettura di dati | Applica | 40 | 1069 | 161 | Statio tempestatum Ramar |
@@ -707,10 +707,10 @@ Concetti: fotosintesi; fase luminosa; fase oscura; fotone; energia del fotone; r
 | 14 | Dalla fotosintesi alla chimica della luce | Ponte fra discipline | Approfondisci | 45 | 1216 | 218 | Arenae Lerter |
 | 15 | Cronaca della prima stagione colturale | Cronaca della colonia | Base | 40 | 1000 | 196 | Castrum primae expeditionis |
 | 16 | Glossario della luce e della fotosintesi | Glossario ragionato | Base | 35 | 984 | 188 | Terebra Osqua |
-| 17 | Relazione sulla quarta stagione colturale | Relazione di campo | Applica | 45 | 922 | 179 | Bolis Solten |
+| 17 | Relazione sulla quarta stagione colturale | Relazione di campo | Applica | 45 | 929 | 179 | Bolis Solten |
 | 18 | I limiti del modello di curva | Modello e limiti | Approfondisci | 45 | 968 | 178 | Spelunca Tonrin |
 | 19 | Sintesi: la luce come vincolo e come risorsa | Sintesi | Approfondisci | 40 | 1090 | 188 | Lacus ignis Velvel |
-| 20 | Problemi sulla luce e sulla fotosintesi | Banca di problemi | Applica | 60 | 1066 | 698 | Naufragium Elsol |
+| 20 | Problemi sulla luce e sulla fotosintesi | Banca di problemi | Applica | 60 | 1082 | 714 | Naufragium Elsol |
 
 ## 96. Crescita delle popolazioni microbiche
 
@@ -720,8 +720,8 @@ Concetti: scissione binaria; tempo di raddoppio; tasso specifico di crescita; cr
 
 | N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
 |---:|---|---|---|---:|---:|---:|---|
-| 01 | La crescita esponenziale e il tempo di raddoppio | Capitolo di campo | Base | 60 | 1887 | 159 | Colonia Movapa |
-| 02 | Le fasi di una coltura e i modi di contarla | Capitolo di campo | Applica | 60 | 1746 | 195 | base delle stazioni |
+| 01 | La crescita esponenziale e il tempo di raddoppio | Capitolo di campo | Base | 60 | 1888 | 160 | Colonia Movapa |
+| 02 | Le fasi di una coltura e i modi di contarla | Capitolo di campo | Applica | 60 | 1745 | 195 | base delle stazioni |
 | 03 | Risorse limitate, capacità portante e nutrimento | Capitolo di campo | Approfondisci | 60 | 1765 | 189 | base delle stazioni |
 | 04 | Il lievito e la temperatura | Esperimento sul campo | Base | 50 | 975 | 172 | Domus vitreae Elto |
 | 05 | I dati dei reattori del trattamento | Lettura di dati | Applica | 45 | 1113 | 202 | Statio tempestatum Rari |
@@ -737,7 +737,7 @@ Concetti: scissione binaria; tempo di raddoppio; tasso specifico di crescita; cr
 | 15 | Cronaca dei primi reattori | Cronaca della colonia | Base | 40 | 972 | 168 | Castrum primae expeditionis |
 | 16 | Glossario della crescita microbica | Glossario ragionato | Base | 35 | 1181 | 216 | Terebra Oston |
 | 17 | Relazione sulla sesta campagna di campionamento | Relazione di campo | Applica | 45 | 1028 | 201 | Bolis Verten |
-| 18 | I limiti dei modelli di crescita | Modello e limiti | Approfondisci | 45 | 1312 | 179 | Spelunca Osler |
+| 18 | I limiti dei modelli di crescita | Modello e limiti | Approfondisci | 45 | 1314 | 180 | Spelunca Osler |
 | 19 | Sintesi: crescere come criterio | Sintesi | Approfondisci | 40 | 1137 | 179 | Saxum Sasa |
 | 20 | Problemi sulla crescita delle popolazioni | Banca di problemi | Applica | 60 | 989 | 616 | Naufragium Riar |
 
@@ -779,23 +779,23 @@ Concetti: pressione atmosferica; composizione atmosferica; profondità ottica; l
 | N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
 |---:|---|---|---|---:|---:|---:|---|
 | 01 | Pressione, composizione e profondità ottica | Capitolo di campo | Base | 60 | 1834 | 189 | Portus Pais |
-| 02 | L'atmosfera grigia e il livello di emissione | Capitolo di campo | Applica | 60 | 2181 | 186 | base delle stazioni |
+| 02 | L'atmosfera grigia e il livello di emissione | Capitolo di campo | Applica | 60 | 2182 | 186 | base delle stazioni |
 | 03 | Retroazioni, sensibilità climatica ed equilibri multipli | Capitolo di campo | Approfondisci | 60 | 1938 | 224 | base delle stazioni |
 | 04 | Misurare una profondità ottica | Esperimento sul campo | Base | 50 | 1258 | 177 | Domus vitreae Cadu |
 | 05 | I dati dei sondaggi atmosferici | Lettura di dati | Applica | 45 | 1199 | 191 | Statio tempestatum Isten |
 | 06 | L'analogia dei penitenti e della coperta | Analogia guidata | Base | 40 | 1111 | 207 | Paenitentes Norqua |
-| 07 | Errori frequenti sull'effetto serra | Errore del colono | Base | 40 | 1098 | 183 | Excubitorium Isto |
+| 07 | Errori frequenti sull'effetto serra | Errore del colono | Base | 40 | 1097 | 183 | Excubitorium Isto |
 | 08 | Dialogo sui due stati del pianeta | Dialogo | Approfondisci | 45 | 984 | 215 | Observatorium Marse |
 | 09 | Dalla legge di Beer e Lambert alla formula di Eddington | Dimostrazione | Approfondisci | 50 | 1091 | 173 | Monolithus Beza |
-| 10 | Il caso della Terra a palla di neve | Caso della colonia | Base | 45 | 1130 | 198 | Crater Fenqua |
+| 10 | Il caso della Terra a palla di neve | Caso della colonia | Base | 45 | 1131 | 199 | Crater Fenqua |
 | 11 | Il radiometro infrarosso a bande | Biografia di uno strumento | Applica | 45 | 1061 | 202 | Excubitorium Tendu |
 | 12 | Quanta energia per sciogliere la calotta | Stima di Fermi | Applica | 40 | 1089 | 207 | Lapis Coral |
 | 13 | La scoperta dei depositi lacustri equatoriali | Storia di una scoperta | Approfondisci | 45 | 1085 | 189 | Vena Alsil |
 | 14 | Dal clima di un pianeta ai bilanci con retroazione | Ponte fra discipline | Approfondisci | 45 | 1135 | 224 | Arenae Nornor |
-| 15 | Cronaca delle prime stagioni di misura | Cronaca della colonia | Base | 40 | 1090 | 226 | Castrum primae expeditionis |
+| 15 | Cronaca delle prime stagioni di misura | Cronaca della colonia | Base | 40 | 1091 | 226 | Castrum primae expeditionis |
 | 16 | Glossario del clima planetario | Glossario ragionato | Base | 35 | 1131 | 194 | Terebra Velfen |
 | 17 | Relazione sulla sesta stagione climatica | Relazione di campo | Applica | 45 | 1001 | 192 | Bolis Arver |
-| 18 | I limiti dei modelli climatici | Modello e limiti | Approfondisci | 45 | 1080 | 207 | Spelunca Corton |
+| 18 | I limiti dei modelli climatici | Modello e limiti | Approfondisci | 45 | 1082 | 207 | Spelunca Corton |
 | 19 | Sintesi: che cosa determina il clima di un pianeta | Sintesi | Approfondisci | 40 | 1339 | 180 | Saxum Beton |
 | 20 | Problemi sull'effetto serra e sul clima | Banca di problemi | Applica | 60 | 1376 | 695 | Naufragium Rito |
 
@@ -809,23 +809,23 @@ Concetti: nana rossa; tipo spettrale; massa stellare; luminosità; convezione co
 |---:|---|---|---|---:|---:|---:|---|
 | 01 | Le nane rosse e le orbite dei loro pianeti | Capitolo di campo | Base | 60 | 1956 | 178 | Nova Mose |
 | 02 | La rotazione sincrona e le maree | Capitolo di campo | Applica | 60 | 1696 | 198 | base delle stazioni |
-| 03 | Attività stellare, giovinezza e atmosfere | Capitolo di campo | Approfondisci | 60 | 1679 | 217 | base delle stazioni |
+| 03 | Attività stellare, giovinezza e atmosfere | Capitolo di campo | Approfondisci | 60 | 1681 | 217 | base delle stazioni |
 | 04 | La sedia girevole e la rotazione sincrona | Esperimento sul campo | Base | 50 | 1284 | 181 | Domus vitreae Loca |
 | 05 | Il catalogo dei brillamenti | Lettura di dati | Applica | 45 | 1371 | 199 | Statio tempestatum Orael |
 | 06 | L'analogia della stazione radio e del fulmine | Analogia guidata | Base | 40 | 1066 | 201 | Crystalli Ospe |
-| 07 | Errori frequenti sulle nane rosse | Errore del colono | Base | 40 | 1286 | 212 | Excubitorium Elpa |
-| 08 | Dialogo sull'abitabilità delle nane rosse | Dialogo | Approfondisci | 45 | 1055 | 180 | Observatorium Risol |
-| 09 | Dalla terza legge di Keplero ai periodi di pochi giorni | Dimostrazione | Approfondisci | 50 | 1068 | 162 | Arcus Zagi |
+| 07 | Errori frequenti sulle nane rosse | Errore del colono | Base | 40 | 1279 | 205 | Excubitorium Elpa |
+| 08 | Dialogo sull'abitabilità delle nane rosse | Dialogo | Approfondisci | 45 | 1058 | 180 | Observatorium Risol |
+| 09 | Dalla terza legge di Keplero ai periodi di pochi giorni | Dimostrazione | Approfondisci | 50 | 1066 | 158 | Arcus Zagi |
 | 10 | Il caso di TRAPPIST-1 | Caso della colonia | Base | 45 | 1149 | 208 | Crater Terton |
 | 11 | Lo spettrografo in transito | Biografia di uno strumento | Applica | 45 | 1254 | 203 | Excubitorium Vaver |
-| 12 | Quanta atmosfera perde un pianeta di nana rossa | Stima di Fermi | Applica | 40 | 1045 | 187 | Lapis Corton |
+| 12 | Quanta atmosfera perde un pianeta di nana rossa | Stima di Fermi | Applica | 40 | 1048 | 187 | Lapis Corton |
 | 13 | La scoperta delle due atmosfere | Storia di una scoperta | Approfondisci | 45 | 1056 | 202 | Vena Velfen |
 | 14 | Dalle nane rosse alle popolazioni stellari | Ponte fra discipline | Approfondisci | 45 | 1018 | 211 | Monolithus Zasil |
 | 15 | Cronaca del primo censimento | Cronaca della colonia | Base | 40 | 951 | 203 | Castrum primae expeditionis |
 | 16 | Glossario delle nane rosse | Glossario ragionato | Base | 35 | 1092 | 188 | Terebra Peler |
 | 17 | Relazione sulla sesta stagione di osservazione | Relazione di campo | Applica | 45 | 1047 | 202 | Bolis Lidu |
 | 18 | I limiti dei modelli di abitabilità | Modello e limiti | Approfondisci | 45 | 1230 | 192 | Spelunca Cornor |
-| 19 | Sintesi: la questione delle nane rosse | Sintesi | Approfondisci | 40 | 1255 | 198 | Saxum Alsil |
+| 19 | Sintesi: la questione delle nane rosse | Sintesi | Approfondisci | 40 | 1257 | 198 | Saxum Alsil |
 | 20 | Problemi sulle nane rosse e sui loro pianeti | Banca di problemi | Applica | 60 | 1058 | 666 | Naufragium Arva |
 
 ## 100. Biosfera, albedo e Daisyworld
@@ -836,7 +836,7 @@ Concetti: albedo; bilancio radiativo; temperatura di equilibrio; effetto serra; 
 
 | N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
 |---:|---|---|---|---:|---:|---:|---|
-| 01 | Albedo e bilancio radiativo | Capitolo di campo | Base | 90 | 1715 | 149 | Appulsus Toca |
+| 01 | Albedo e bilancio radiativo | Capitolo di campo | Base | 90 | 1714 | 149 | Appulsus Toca |
 | 02 | Il modello a due coperture | Capitolo di campo | Applica | 90 | 1703 | 143 | base delle stazioni |
 | 03 | L'ipotesi Gaia e le sue critiche | Capitolo di campo | Approfondisci | 90 | 1617 | 192 | base delle stazioni |
 | 04 | Misurare l'albedo di una superficie | Esperimento sul campo | Base | 50 | 1277 | 185 | Domus vitreae Elora |
@@ -847,15 +847,15 @@ Concetti: albedo; bilancio radiativo; temperatura di equilibrio; effetto serra; 
 | 09 | Perché il punto di equilibrio è stabile | Dimostrazione | Approfondisci | 55 | 1245 | 186 | Arcus Pefen |
 | 10 | Le retroazioni della Terra | Caso della colonia | Base | 50 | 1333 | 218 | Crustae Quaton |
 | 11 | Le immagini in tre bande | Biografia di uno strumento | Applica | 55 | 1165 | 158 | Bolis Tenten |
-| 12 | Quanto una copertura cambia il clima | Stima di Fermi | Applica | 50 | 1047 | 194 | Vena Givel |
-| 13 | La terrazza calda e la copertura pallida | Storia di una scoperta | Approfondisci | 55 | 1088 | 218 | Scalae Tongi |
+| 12 | Quanto una copertura cambia il clima | Stima di Fermi | Applica | 50 | 1045 | 192 | Vena Givel |
+| 13 | La terrazza calda e la copertura pallida | Storia di una scoperta | Approfondisci | 55 | 1094 | 218 | Scalae Tongi |
 | 14 | Dall'albedo ai cicli biogeochimici | Ponte fra discipline | Approfondisci | 50 | 1028 | 188 | Obelisci Tonos |
-| 15 | La prima campagna di misura dell'albedo | Cronaca della colonia | Base | 45 | 1123 | 205 | Pharus Riten |
+| 15 | La prima campagna di misura dell'albedo | Cronaca della colonia | Base | 45 | 1122 | 203 | Pharus Riten |
 | 16 | Glossario della regolazione | Glossario ragionato | Base | 40 | 1130 | 219 | Cippus Gipe |
 | 17 | La relazione della sesta stagione | Relazione di campo | Applica | 50 | 1170 | 191 | Fodina Padu |
 | 18 | I limiti del modello a due coperture | Modello e limiti | Approfondisci | 55 | 1087 | 203 | Spelunca Zaza |
 | 19 | Sintesi del capitolo | Sintesi | Approfondisci | 55 | 1076 | 215 | Silva lapidea Ulvel |
-| 20 | Problemi sul bilancio e sulla regolazione | Banca di problemi | Applica | 70 | 1074 | 734 | Naufragium Mone |
+| 20 | Problemi sul bilancio e sulla regolazione | Banca di problemi | Applica | 70 | 1075 | 734 | Naufragium Mone |
 
 ## 101. Marte: acqua e abitabilità passata
 
@@ -969,7 +969,7 @@ Concetti: criovulcanismo; pennacchio; strisce di tigre; velocità di fuga; veloc
 | 17 | La relazione della quarta stagione | Relazione di campo | Applica | 50 | 1154 | 213 | Fodina Orara |
 | 18 | I limiti di quel che sappiamo | Modello e limiti | Approfondisci | 50 | 1150 | 234 | Cippus Norsil |
 | 19 | Che cosa resta del capitolo | Sintesi | Approfondisci | 50 | 1221 | 226 | Sceletus Mida |
-| 20 | Problemi sui pennacchi | Banca di problemi | Applica | 60 | 1192 | 540 | Naufragium Verpa |
+| 20 | Problemi sui pennacchi | Banca di problemi | Applica | 60 | 1193 | 541 | Naufragium Verpa |
 
 ## 105. Titano, la chimica senza acqua
 
@@ -981,7 +981,7 @@ Concetti: altezza di scala; atmosfera di azoto; fotochimica; radicale; tholin; n
 |---:|---|---|---|---:|---:|---:|---|
 | 01 | Una luna con un'atmosfera | Capitolo di campo | Base | 65 | 1572 | 248 | Portus Sollidu |
 | 02 | Fotochimica e nebbie organiche | Capitolo di campo | Applica | 70 | 1659 | 251 | base delle stazioni |
-| 03 | Serra, anti-serra e il ciclo del metano | Capitolo di campo | Approfondisci | 70 | 1777 | 250 | base delle stazioni |
+| 03 | Serra, anti-serra e il ciclo del metano | Capitolo di campo | Approfondisci | 70 | 1781 | 250 | base delle stazioni |
 | 04 | Che cosa scioglie che cosa | Esperimento sul campo | Base | 55 | 1283 | 215 | Domus vitreae Tosol |
 | 05 | I dati di Huygens | Lettura di dati | Applica | 55 | 1250 | 231 | Statio tempestatum Liten |
 | 06 | Le pozze e i laghi | Analogia guidata | Base | 50 | 1168 | 177 | Saxum Quada |
@@ -992,7 +992,7 @@ Concetti: altezza di scala; atmosfera di azoto; fotochimica; radicale; tholin; n
 | 11 | Gli strumenti di Dragonfly | Biografia di uno strumento | Applica | 55 | 1348 | 228 | Bolis Tenora |
 | 12 | La potenza per volare | Stima di Fermi | Applica | 55 | 1330 | 220 | Spelunca Velgi |
 | 13 | L'interno rianalizzato | Storia di una scoperta | Approfondisci | 55 | 1354 | 212 | Crystalli Dacor |
-| 14 | Dalla chimica senza acqua alle biofirme | Ponte fra discipline | Approfondisci | 55 | 1413 | 223 | Vena Osbe |
+| 14 | Dalla chimica senza acqua alle biofirme | Ponte fra discipline | Approfondisci | 55 | 1409 | 223 | Vena Osbe |
 | 15 | Da Huygens a Dragonfly | Cronaca della colonia | Base | 50 | 1301 | 189 | Pharus Rais |
 | 16 | Glossario della chimica senza acqua | Glossario ragionato | Base | 45 | 1339 | 202 | Terebra Giton |
 | 17 | La relazione della quarta stagione | Relazione di campo | Applica | 55 | 1214 | 194 | Fodina Riel |
@@ -1082,7 +1082,7 @@ Concetti: biofirma; biofirma gassosa; biofirma di superficie; biofirma temporale
 | 14 | Dalle biofirme alle tecnofirme | Ponte fra discipline | Approfondisci | 55 | 1199 | 221 | Vena Lerza |
 | 15 | Da Lovelock a oggi | Cronaca della colonia | Base | 50 | 976 | 216 | Pharus Sami |
 | 16 | Glossario delle biofirme | Glossario ragionato | Base | 45 | 1128 | 212 | Terebra Normi |
-| 17 | La relazione della quarta stagione | Relazione di campo | Applica | 55 | 1214 | 223 | Fodina Marri |
+| 17 | La relazione della quarta stagione | Relazione di campo | Applica | 55 | 1215 | 223 | Fodina Marri |
 | 18 | I limiti di quel che sappiamo | Modello e limiti | Approfondisci | 55 | 1114 | 219 | Cippus Rinza |
 | 19 | Che cosa resta del capitolo | Sintesi | Approfondisci | 55 | 1266 | 214 | Sceletus Peton |
 | 20 | Problemi sulle biofirme | Banca di problemi | Applica | 65 | 1077 | 523 | Naufragium Loora |
@@ -1096,14 +1096,14 @@ Concetti: panspermia; litopanspermia; espulsione; pressione d'urto; traversata; 
 | N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
 |---:|---|---|---|---:|---:|---:|---|
 | 01 | Rocce che viaggiano | Capitolo di campo | Base | 65 | 1907 | 213 | Appulsus Marca |
-| 02 | Sopravvivere nello spazio | Capitolo di campo | Applica | 70 | 1775 | 249 | base delle stazioni |
+| 02 | Sopravvivere nello spazio | Capitolo di campo | Applica | 70 | 1776 | 250 | base delle stazioni |
 | 03 | La protezione planetaria | Capitolo di campo | Approfondisci | 70 | 1553 | 231 | base delle stazioni |
 | 04 | Quanto è pulita una superficie | Esperimento sul campo | Base | 55 | 1679 | 201 | Domus vitreae Marel |
 | 05 | La collezione di meteoriti | Lettura di dati | Applica | 55 | 1834 | 223 | Lapis Quami |
-| 06 | La sonda come roccia artificiale | Analogia guidata | Base | 50 | 1210 | 220 | Bolis Padu |
+| 06 | La sonda come roccia artificiale | Analogia guidata | Base | 50 | 1207 | 220 | Bolis Padu |
 | 07 | Cinque errori sulla panspermia | Errore del colono | Base | 50 | 1077 | 221 | Excubitorium Dupa |
 | 08 | Il dibattito sulle regole | Dialogo | Approfondisci | 55 | 1229 | 242 | Observatorium Vermar |
-| 09 | La legge di sopravvivenza | Dimostrazione | Approfondisci | 55 | 1220 | 225 | Arcus Dater |
+| 09 | La legge di sopravvivenza | Dimostrazione | Approfondisci | 55 | 1219 | 225 | Arcus Dater |
 | 10 | Beresheet e i tardigradi | Caso della colonia | Base | 50 | 1473 | 203 | Crater Coral |
 | 11 | La camera pulita e il conteggio delle spore | Biografia di uno strumento | Applica | 55 | 1656 | 215 | Statio tempestatum Tenel |
 | 12 | La probabilità di contaminare il vicino | Stima di Fermi | Applica | 55 | 1613 | 238 | Spelunca Peul |
@@ -1111,7 +1111,7 @@ Concetti: panspermia; litopanspermia; espulsione; pressione d'urto; traversata; 
 | 14 | Verso le tecnofirme | Ponte fra discipline | Approfondisci | 50 | 1025 | 218 | Vena Tonsil |
 | 15 | Da Kelvin a Tianwen-3 | Cronaca della colonia | Base | 50 | 1424 | 218 | Pharus Ulmi |
 | 16 | Glossario della panspermia | Glossario ragionato | Base | 45 | 1555 | 201 | Terebra Zada |
-| 17 | La relazione sul rastrello di esposizione | Relazione di campo | Applica | 55 | 989 | 217 | Fodina Oradu |
+| 17 | La relazione sul rastrello di esposizione | Relazione di campo | Applica | 55 | 995 | 220 | Fodina Oradu |
 | 18 | Che cosa la panspermia non stabilisce | Modello e limiti | Approfondisci | 50 | 1542 | 207 | Cippus Silgi |
 | 19 | Sintesi del ciclo | Sintesi | Approfondisci | 50 | 1503 | 214 | Pharus Riar |
 | 20 | Problemi sulla panspermia | Banca di problemi | Applica | 70 | 1053 | 866 | Naufragium Verel |
@@ -1128,7 +1128,7 @@ Concetti: tecnofirma; biofirma; SETI; equazione di Drake; paradosso di Fermi; se
 | 02 | La ricerca di segnali radio | Capitolo di campo | Applica | 70 | 1885 | 218 | base delle stazioni |
 | 03 | L'equazione di Drake e il paradosso di Fermi | Capitolo di campo | Approfondisci | 75 | 2450 | 232 | base delle stazioni |
 | 04 | Il telescopio e la schiera di dipoli | Biografia di uno strumento | Applica | 55 | 1358 | 228 | Observatorium Loel |
-| 05 | Il catalogo delle candidate | Lettura di dati | Applica | 55 | 1704 | 202 | Terebra Mipe |
+| 05 | Il catalogo delle candidate | Lettura di dati | Applica | 55 | 1704 | 200 | Terebra Mipe |
 | 06 | L'ago nel pagliaio a nove dimensioni | Analogia guidata | Base | 50 | 1237 | 235 | Bolis Eldu |
 | 07 | Cinque errori su SETI | Errore del colono | Base | 50 | 1599 | 211 | Excubitorium Vaar |
 | 08 | Mandare segnali o soltanto ascoltare | Dialogo | Approfondisci | 55 | 1250 | 246 | Domus vitreae Mori |
@@ -1154,18 +1154,18 @@ Concetti: materia, massa e peso; stati di aggregazione; proprietà intensive ed 
 | N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
 |---:|---|---|---|---:|---:|---:|---|
 | 01 | Massa, volume e densità a Colonia Ramarsol | Capitolo di campo | Base | 45 | 1899 | 322 | Colonia Ramarsol |
-| 02 | Pesare sott'acqua | Capitolo di campo | Applica | 50 | 1625 | 275 | Scaturigo Fenmi |
+| 02 | Pesare sott'acqua | Capitolo di campo | Applica | 50 | 1623 | 275 | Scaturigo Fenmi |
 | 03 | L'aria leggera e il gas che scende | Capitolo di campo | Approfondisci | 55 | 1690 | 241 | Pharus Tenri |
 | 04 | Tre metodi per un sasso | Laboratorio rapido | Applica | 40 | 1208 | 225 | Vena Tonqua |
 | 05 | Il registro delle soluzioni di riferimento | Lettura di dati | Applica | 35 | 1130 | 166 | Domus vitreae Verpa |
 | 06 | La folla nella piazza | Analogia guidata | Base | 25 | 1115 | 145 | Cippus Alrin |
-| 07 | L'oro del relitto | Errore del colono | Base | 25 | 1104 | 162 | Naufragium Verca |
+| 07 | L'oro del relitto | Errore del colono | Base | 25 | 1105 | 162 | Naufragium Verca |
 | 08 | Il ghiaccio nella vasca | Dialogo | Applica | 30 | 1161 | 174 | Arcus Qualer |
-| 09 | La densità di una miscela | Dimostrazione | Approfondisci | 40 | 930 | 150 | Statio tempestatum Orara |
+| 09 | La densità di una miscela | Dimostrazione | Approfondisci | 40 | 932 | 150 | Statio tempestatum Orara |
 | 10 | La sabbia del pozzo | Caso della colonia | Applica | 40 | 1233 | 122 | Fodina Raca |
 | 11 | Biografia di un galleggiante graduato | Biografia di uno strumento | Base | 30 | 1040 | 160 | Excubitorium Moto |
 | 12 | Quanto pesa l'aria di una serra | Stima di Fermi | Base | 25 | 1120 | 167 | Domus vitreae Tenri |
-| 13 | La corona di Gerone e la bilancetta di Galileo | Storia di una scoperta | Base | 30 | 1036 | 128 | Ruinae Urokno |
+| 13 | La corona di Gerone e la bilancetta di Galileo | Storia di una scoperta | Base | 30 | 1035 | 128 | Ruinae Urokno |
 | 14 | Dal sasso al pianeta | Ponte fra discipline | Approfondisci | 35 | 1036 | 147 | Lapis Rinsa |
 | 15 | I fusti dell'alluvione | Cronaca della colonia | Applica | 30 | 1072 | 114 | Castrum Shaqe |
 | 16 | Le parole della materia | Glossario ragionato | Base | 25 | 1175 | 76 | base delle stazioni |
@@ -1181,10 +1181,10 @@ Concetti: leggi ponderali; legge delle proporzioni multiple; teoria atomica di D
 
 | N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
 |---:|---|---|---|---:|---:|---:|---|
-| 01 | Dentro l'atomo | Capitolo di campo | Base | 45 | 1701 | 126 | Portus Lora |
+| 01 | Dentro l'atomo | Capitolo di campo | Base | 45 | 1708 | 126 | Portus Lora |
 | 02 | Pesare gli atomi uno per uno | Capitolo di campo | Applica | 50 | 1586 | 115 | Observatorium Isri |
 | 03 | La massa che manca e gli orologi delle rocce | Capitolo di campo | Approfondisci | 55 | 1591 | 101 | Statio tempestatum Elto |
-| 04 | Il rapporto fra carica e massa nel vuoto di C-02 | Esperimento sul campo | Applica | 45 | 1186 | 117 | Excubitorium Neli |
+| 04 | Il rapporto fra carica e massa nel vuoto di C-02 | Esperimento sul campo | Applica | 45 | 1185 | 117 | Excubitorium Neli |
 | 05 | Il neon del regolito | Lettura di dati | Applica | 40 | 1022 | 103 | Bolis Risol |
 | 06 | Il sacchetto di biglie | Analogia guidata | Base | 25 | 1066 | 158 | Cippus Oston |
 | 07 | Mezzo neutrone | Errore del colono | Base | 25 | 1071 | 176 | Vena Mipe |
@@ -1193,14 +1193,14 @@ Concetti: leggi ponderali; legge delle proporzioni multiple; teoria atomica di D
 | 10 | Una perdita sotto la cupola | Caso della colonia | Applica | 40 | 1088 | 144 | Domus vitreae Pava |
 | 11 | Biografia di uno spettrometro di massa | Biografia di uno strumento | Base | 30 | 1092 | 156 | Pharus Moto |
 | 12 | Quanti atomi in un granello di polvere | Stima di Fermi | Base | 25 | 945 | 142 | Lapis Ulsil |
-| 13 | Una lamina d'oro e una particella senza carica | Storia di una scoperta | Base | 30 | 1164 | 159 | Castrum primae expeditionis |
+| 13 | Una lamina d'oro e una particella senza carica | Storia di una scoperta | Base | 30 | 1162 | 159 | Castrum primae expeditionis |
 | 14 | Gli isotopi come lingua comune | Ponte fra discipline | Approfondisci | 35 | 1160 | 166 | Silva lapidea Tonos |
-| 15 | L'allarme del fertilizzante | Cronaca della colonia | Applica | 30 | 1058 | 129 | Domus vitreae Tenri |
+| 15 | L'allarme del fertilizzante | Cronaca della colonia | Applica | 30 | 1063 | 129 | Domus vitreae Tenri |
 | 16 | Le parole dell'atomo | Glossario ragionato | Base | 25 | 1021 | 78 | base delle stazioni |
 | 17 | Relazione sulla massa atomica del magnesio | Relazione di campo | Approfondisci | 90 | 1009 | 89 | Excubitorium Vermar |
 | 18 | Il litio che manca | Questione aperta | Approfondisci | 35 | 1147 | 170 | Crystalli Misa |
 | 19 | Sintesi dell'atomo e dei suoi isotopi | Sintesi | Base | 25 | 736 | 79 | Naufragium Elmo |
-| 20 | Problemi | Banca di problemi | Applica | 80 | 897 | 634 | base delle stazioni |
+| 20 | Problemi | Banca di problemi | Applica | 80 | 895 | 632 | base delle stazioni |
 
 ## 53. Mole e quantità di sostanza
 
@@ -1211,10 +1211,10 @@ Concetti: contare pesando; costante di Avogadro; la mole come unità del Sistema
 | N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
 |---:|---|---|---|---:|---:|---:|---|
 | 01 | Contare pesando | Capitolo di campo | Base | 45 | 1638 | 109 | Colonia Line |
-| 02 | Dal ghiaccio all'ossigeno | Capitolo di campo | Applica | 50 | 1532 | 123 | Statio tempestatum Pato |
-| 03 | Formule dalle analisi | Capitolo di campo | Approfondisci | 55 | 1600 | 134 | Observatorium Arten |
-| 04 | Il sale blu che diventa bianco | Laboratorio rapido | Applica | 40 | 1136 | 140 | Vena Velvel |
-| 05 | Sei settimane di registro | Lettura di dati | Applica | 40 | 1119 | 156 | Fodina Never |
+| 02 | Dal ghiaccio all'ossigeno | Capitolo di campo | Applica | 50 | 1539 | 123 | Statio tempestatum Pato |
+| 03 | Formule dalle analisi | Capitolo di campo | Approfondisci | 55 | 1607 | 141 | Observatorium Arten |
+| 04 | Il sale blu che diventa bianco | Laboratorio rapido | Applica | 40 | 1135 | 140 | Vena Velvel |
+| 05 | Sei settimane di registro | Lettura di dati | Applica | 40 | 1124 | 156 | Fodina Never |
 | 06 | La dozzina dei chimici | Analogia guidata | Base | 25 | 1079 | 126 | Cippus Rinqua |
 | 07 | Due a uno, ma in che cosa | Errore del colono | Base | 25 | 1114 | 122 | Domus vitreae Tenca |
 | 08 | Come si conta ciò che non si vede | Dialogo | Applica | 30 | 1156 | 177 | Crater Fenrin |
@@ -1223,9 +1223,9 @@ Concetti: contare pesando; costante di Avogadro; la mole come unità del Sistema
 | 11 | Biografia di una sfera di silicio | Biografia di uno strumento | Base | 30 | 1130 | 130 | Bolis Loel |
 | 12 | Quante molecole in un cratere | Stima di Fermi | Base | 25 | 1009 | 112 | Lapis Rinmi |
 | 13 | Cinquant'anni per un'ipotesi | Storia di una scoperta | Base | 30 | 1081 | 126 | Excubitorium Rili |
-| 14 | La mole fuori dal laboratorio | Ponte fra discipline | Approfondisci | 35 | 971 | 107 | Monolithus Ulgi |
-| 15 | Il sacco di sale delle serre | Cronaca della colonia | Applica | 30 | 1008 | 134 | Domus vitreae Elne |
-| 16 | Le parole della mole | Glossario ragionato | Base | 25 | 876 | 66 | base delle stazioni |
+| 14 | La mole fuori dal laboratorio | Ponte fra discipline | Approfondisci | 35 | 973 | 107 | Monolithus Ulgi |
+| 15 | Il sacco di sale delle serre | Cronaca della colonia | Applica | 30 | 1021 | 147 | Domus vitreae Elne |
+| 16 | Le parole della mole | Glossario ragionato | Base | 25 | 874 | 66 | base delle stazioni |
 | 17 | Relazione sull'acqua del gesso | Relazione di campo | Approfondisci | 90 | 850 | 80 | Fodina Cais |
 | 18 | Dove contare pesando smette di bastare | Modello e limiti | Approfondisci | 40 | 1031 | 127 | Domus vitreae Caten |
 | 19 | Sintesi della mole | Sintesi | Base | 25 | 858 | 32 | Pharus Tora |
@@ -1240,20 +1240,20 @@ Concetti: luce come onda elettromagnetica; lunghezza d'onda, frequenza e numero 
 | N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
 |---:|---|---|---|---:|---:|---:|---|
 | 01 | Colori, onde e righe | Capitolo di campo | Base | 60 | 2022 | 155 | Portus Mopa |
-| 02 | Fotoni e livelli | Capitolo di campo | Applica | 65 | 1922 | 140 | Castrum Yasha |
+| 02 | Fotoni e livelli | Capitolo di campo | Applica | 65 | 1927 | 140 | Castrum Yasha |
 | 03 | Dall'orbita all'orbitale | Capitolo di campo | Approfondisci | 70 | 1994 | 150 | Statio tempestatum Pari |
 | 04 | I colori della fiamma | Esperimento sul campo | Base | 50 | 1104 | 161 | Fodina Orato |
 | 05 | Le righe della stella | Lettura di dati | Applica | 45 | 1059 | 152 | Observatorium Liora |
-| 06 | Le note della grotta | Analogia guidata | Base | 30 | 1080 | 127 | Spelunca Quagi |
-| 07 | Basta più luce? | Errore del colono | Base | 30 | 1057 | 155 | Excubitorium Dumar |
+| 06 | Le note della grotta | Analogia guidata | Base | 30 | 1081 | 125 | Spelunca Quagi |
+| 07 | Basta più luce? | Errore del colono | Base | 30 | 1054 | 155 | Excubitorium Dumar |
 | 08 | Come passa da un lobo all'altro? | Dialogo | Applica | 35 | 1117 | 171 | Castrum primae expeditionis |
 | 09 | Dalla corda all'atomo | Dimostrazione | Approfondisci | 50 | 1057 | 131 | Excubitorium Tolo |
-| 10 | Le lampade delle serre | Caso della colonia | Applica | 45 | 1189 | 125 | Domus vitreae Tenpa |
+| 10 | Le lampade delle serre | Caso della colonia | Applica | 45 | 1190 | 125 | Domus vitreae Tenpa |
 | 11 | Il sensore delle camere stagne | Biografia di uno strumento | Applica | 40 | 1168 | 128 | Excubitorium Neva |
-| 12 | Quanti fotoni cadono dal cielo? | Stima di Fermi | Applica | 35 | 952 | 112 | Monolithus Rinter |
+| 12 | Quanti fotoni cadono dal cielo? | Stima di Fermi | Applica | 35 | 954 | 112 | Monolithus Rinter |
 | 13 | Due righe azzurre | Storia di una scoperta | Base | 35 | 1069 | 135 | Scaturigo Terter |
 | 14 | Le vibrazioni che scaldano un pianeta | Ponte fra discipline | Approfondisci | 45 | 1191 | 129 | Obelisci Tergi |
-| 15 | La luce verde sul porto | Cronaca della colonia | Base | 35 | 1052 | 122 | Pharus Siller |
+| 15 | La luce verde sul porto | Cronaca della colonia | Base | 35 | 1053 | 122 | Pharus Siller |
 | 16 | Le parole della luce e dei livelli | Glossario ragionato | Base | 25 | 806 | 74 | base delle stazioni |
 | 17 | Il rame nell'acqua della miniera | Relazione di campo | Applica | 60 | 1160 | 117 | Fodina Toli |
 | 18 | Quando nessuno guarda | Questione aperta | Approfondisci | 40 | 1018 | 140 | Ruinae Tiqeqe |
@@ -1268,7 +1268,7 @@ Concetti: legge periodica e storia della tavola; numero atomico e legge di Mosel
 
 | N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
 |---:|---|---|---|---:|---:|---:|---|
-| 01 | Una tavola che prevede | Capitolo di campo | Base | 60 | 1670 | 130 | Statio Orapa |
+| 01 | Una tavola che prevede | Capitolo di campo | Base | 60 | 1677 | 130 | Statio Orapa |
 | 02 | Schermo, penetrazione e carica efficace | Capitolo di campo | Applica | 65 | 1625 | 132 | Statio tempestatum Rael |
 | 03 | Dalle configurazioni alle proprietà | Capitolo di campo | Approfondisci | 75 | 1591 | 99 | Observatorium Lica |
 | 04 | Metalli che cedono elettroni | Esperimento sul campo | Base | 45 | 1041 | 104 | Statio tempestatum Solse |
@@ -1281,8 +1281,8 @@ Concetti: legge periodica e storia della tavola; numero atomico e legge di Mosel
 | 11 | La bilancia magnetica e il separatore | Biografia di uno strumento | Applica | 40 | 1082 | 94 | Fodina Lito |
 | 12 | Quanto corrono gli elettroni interni? | Stima di Fermi | Approfondisci | 40 | 1022 | 99 | Crystalli Norbe |
 | 13 | L'afnio nascosto | Storia di una scoperta | Base | 35 | 1170 | 128 | Monolithus Ossa |
-| 14 | Due ioni quasi uguali | Ponte fra discipline | Approfondisci | 45 | 1097 | 150 | Domus vitreae Lisol |
-| 15 | La vena delle terre rare | Cronaca della colonia | Base | 35 | 1063 | 91 | Fodina Loca |
+| 14 | Due ioni quasi uguali | Ponte fra discipline | Approfondisci | 45 | 1101 | 150 | Domus vitreae Lisol |
+| 15 | La vena delle terre rare | Cronaca della colonia | Base | 35 | 1065 | 93 | Fodina Loca |
 | 16 | Le parole della tavola | Glossario ragionato | Base | 25 | 824 | 79 | base delle stazioni |
 | 17 | Il grafico di Lothar Meyer | Relazione di campo | Applica | 60 | 1090 | 130 | Fodina Orase |
 | 18 | Le caselle contese | Questione aperta | Approfondisci | 40 | 1078 | 157 | Cippus Osza |
@@ -1299,7 +1299,7 @@ Concetti: elettroni di valenza e simboli di Lewis; regola dell'ottetto; ioni deg
 |---:|---|---|---|---:|---:|---:|---|
 | 01 | Il sale della pianura | Capitolo di campo | Base | 60 | 1592 | 121 | Colonia Maris |
 | 02 | Il cristallo e la sua energia | Capitolo di campo | Applica | 65 | 1609 | 157 | Statio tempestatum Mora |
-| 03 | Cariche, raggi e proprietà | Capitolo di campo | Approfondisci | 70 | 1565 | 177 | Fodina Isri |
+| 03 | Cariche, raggi e proprietà | Capitolo di campo | Approfondisci | 70 | 1572 | 177 | Fodina Isri |
 | 04 | Conducono o no? | Esperimento sul campo | Base | 45 | 1095 | 126 | Excubitorium Riri |
 | 05 | Quattordici sali in una tabella | Lettura di dati | Applica | 45 | 1035 | 118 | Observatorium Isne |
 | 06 | Calamite su una lavagna | Analogia guidata | Base | 30 | 1022 | 162 | Spelunca Fenfen |
@@ -1316,7 +1316,7 @@ Concetti: elettroni di valenza e simboli di Lewis; regola dell'ottetto; ioni deg
 | 17 | Il numero di Avogadro dal salgemma | Relazione di campo | Applica | 60 | 1103 | 99 | Fodina Maris |
 | 18 | Dove finisce il modello ionico | Modello e limiti | Approfondisci | 40 | 1062 | 106 | Excubitorium Rilo |
 | 19 | Sintesi del legame ionico | Sintesi | Base | 25 | 750 | 83 | Vena Miter |
-| 20 | Problemi | Banca di problemi | Applica | 85 | 941 | 731 | base delle stazioni |
+| 20 | Problemi | Banca di problemi | Applica | 85 | 940 | 731 | base delle stazioni |
 
 ## 57. Legame covalente ed energia di legame
 
@@ -1326,19 +1326,19 @@ Concetti: legame covalente e condivisione di elettroni; curva di energia potenzi
 
 | N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
 |---:|---|---|---|---:|---:|---:|---|
-| 01 | Una coppia condivisa | Capitolo di campo | Base | 60 | 1589 | 141 | Vicus Elcais |
-| 02 | Cariche formali, risonanza e polarità | Capitolo di campo | Applica | 65 | 1548 | 116 | Statio tempestatum Sese |
+| 01 | Una coppia condivisa | Capitolo di campo | Base | 60 | 1592 | 141 | Vicus Elcais |
+| 02 | Cariche formali, risonanza e polarità | Capitolo di campo | Applica | 65 | 1550 | 116 | Statio tempestatum Sese |
 | 03 | Dalle coppie agli orbitali | Capitolo di campo | Approfondisci | 75 | 1582 | 131 | Pharus Duora |
 | 04 | L'ossigeno liquido e la calamita | Esperimento sul campo | Base | 40 | 1067 | 109 | Excubitorium Rali |
-| 05 | Quindici legami in una tabella | Lettura di dati | Applica | 45 | 1076 | 119 | Observatorium Lodu |
+| 05 | Quattordici legami in una tabella | Lettura di dati | Applica | 45 | 1076 | 119 | Observatorium Lodu |
 | 06 | La coperta condivisa | Analogia guidata | Base | 30 | 1069 | 145 | Spelunca Norda |
-| 07 | Rompere un legame libera energia? | Errore del colono | Base | 30 | 1038 | 138 | Pharus Cael |
+| 07 | Rompere un legame libera energia? | Errore del colono | Base | 30 | 1039 | 138 | Pharus Cael |
 | 08 | La risonanza è un'altalena? | Dialogo | Applica | 35 | 1061 | 85 | Castrum primae expeditionis |
 | 09 | La molla della molecola | Dimostrazione | Approfondisci | 55 | 974 | 77 | Excubitorium Semo |
 | 10 | Ossigeno dalle rocce | Caso della colonia | Applica | 45 | 1090 | 104 | Fodina Raora |
 | 11 | Lo spettrometro infrarosso | Biografia di uno strumento | Applica | 40 | 1066 | 109 | Observatorium Elis |
 | 12 | Idrogeno o metano | Stima di Fermi | Applica | 40 | 1062 | 106 | Crater Davel |
-| 13 | Dal cubo di Lewis all'equazione di Schrödinger | Storia di una scoperta | Base | 35 | 1019 | 108 | Crystalli Zavel |
+| 13 | Dal cubo di Lewis all'equazione di Schrödinger | Storia di una scoperta | Base | 35 | 1026 | 115 | Crystalli Zavel |
 | 14 | Un doppio legame che vede | Ponte fra discipline | Approfondisci | 45 | 965 | 125 | Arcus Cornor |
 | 15 | I pannelli dopo il brillamento | Cronaca della colonia | Applica | 40 | 992 | 139 | Domus vitreae Ispa |
 | 16 | Le parole del legame | Glossario ragionato | Base | 25 | 1021 | 125 | base delle stazioni |
@@ -1359,8 +1359,8 @@ Concetti: gruppi di elettroni e notazione AXE; modello VSEPR; disposizioni linea
 | 02 | Coppie solitarie, legami multipli, cinque e sei gruppi | Capitolo di campo | Applica | 65 | 1673 | 93 | Statio tempestatum Isra |
 | 03 | Forma, polarità e orbitali ibridi | Capitolo di campo | Approfondisci | 70 | 1631 | 62 | Excubitorium Vermar |
 | 04 | Il getto e la bacchetta | Esperimento sul campo | Base | 35 | 1053 | 108 | Excubitorium Arto |
-| 05 | La tabella degli angoli | Lettura di dati | Applica | 40 | 1047 | 94 | Pharus Rais |
-| 06 | I sacchi a pelo attorno alla stufa | Analogia guidata | Base | 25 | 965 | 113 | Spelunca Rinpe |
+| 05 | La tabella degli angoli | Lettura di dati | Applica | 40 | 1051 | 94 | Pharus Rais |
+| 06 | I sacchi a pelo attorno alla stufa | Analogia guidata | Base | 25 | 960 | 113 | Spelunca Rinpe |
 | 07 | La formula scritta su una riga | Errore del colono | Base | 30 | 945 | 130 | Pharus Sever |
 | 08 | Tre forme per il trifluoruro di cloro | Dialogo | Applica | 35 | 1017 | 106 | Castrum primae expeditionis |
 | 09 | Perché gli ibridi si allargano oltre novanta gradi | Dimostrazione | Approfondisci | 45 | 1084 | 71 | Excubitorium Lise |
@@ -1368,12 +1368,12 @@ Concetti: gruppi di elettroni e notazione AXE; modello VSEPR; disposizioni linea
 | 11 | Lo spettrometro a microonde | Biografia di uno strumento | Applica | 40 | 1102 | 63 | Observatorium Nese |
 | 12 | Quanto è acida la pioggia sotto il pennacchio | Stima di Fermi | Applica | 40 | 1019 | 89 | Lacus ignis Pemi |
 | 13 | Il carbonio tetraedrico | Storia di una scoperta | Base | 35 | 1145 | 196 | Silva lapidea Noros |
-| 14 | Un gas apolare che scalda il pianeta | Ponte fra discipline | Approfondisci | 45 | 1035 | 131 | Monolithus Silul |
+| 14 | Un gas apolare che scalda il pianeta | Ponte fra discipline | Approfondisci | 45 | 1036 | 131 | Monolithus Silul |
 | 15 | Le serre durante l'eruzione | Cronaca della colonia | Applica | 40 | 1107 | 114 | Domus vitreae Vari |
 | 16 | Le parole della forma | Glossario ragionato | Base | 25 | 1050 | 171 | base delle stazioni |
 | 17 | Due gas in una siringa | Relazione di campo | Applica | 45 | 1012 | 90 | Domus vitreae Case |
 | 18 | Dove il modello VSEPR si ferma | Modello e limiti | Approfondisci | 45 | 1016 | 123 | Naufragium Elar |
-| 19 | Sintesi della geometria molecolare | Sintesi | Base | 25 | 1020 | 78 | Vena Peton |
+| 19 | Sintesi della geometria molecolare | Sintesi | Base | 25 | 1021 | 78 | Vena Peton |
 | 20 | Problemi | Banca di problemi | Applica | 90 | 1183 | 863 | base delle stazioni |
 
 ## 59. Forze intermolecolari
@@ -1385,7 +1385,7 @@ Concetti: forze intramolecolari e intermolecolari; forze di dispersione e polari
 | N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
 |---:|---|---|---|---:|---:|---:|---|
 | 01 | Le forze fra le molecole | Capitolo di campo | Base | 60 | 1598 | 112 | Statio Pavadu |
-| 02 | Il legame a idrogeno, l'acqua e gli ioni | Capitolo di campo | Applica | 65 | 1606 | 108 | Statio tempestatum Sollo |
+| 02 | Il legame a idrogeno, l'acqua e gli ioni | Capitolo di campo | Applica | 65 | 1610 | 108 | Statio tempestatum Sollo |
 | 03 | Ebollizione, superfici e solubilità | Capitolo di campo | Approfondisci | 70 | 1616 | 115 | Observatorium Moten |
 | 04 | Tre tubi e due liquidi | Esperimento sul campo | Base | 40 | 1044 | 77 | Excubitorium Tomo |
 | 05 | Undici liquidi e una regola | Lettura di dati | Applica | 40 | 1022 | 101 | Statio tempestatum Lomo |
@@ -1393,16 +1393,16 @@ Concetti: forze intramolecolari e intermolecolari; forze di dispersione e polari
 | 07 | Il vapore del faro | Errore del colono | Base | 30 | 1021 | 129 | Pharus Tenmar |
 | 08 | Più polare, più alto? | Dialogo | Applica | 35 | 1028 | 126 | Castrum primae expeditionis |
 | 09 | Due oscillatori e la sesta potenza | Dimostrazione | Approfondisci | 45 | 1024 | 101 | Excubitorium Verpa |
-| 10 | La polvere che non si bagna | Caso della colonia | Applica | 45 | 1009 | 118 | Fodina Marver |
+| 10 | La polvere che non si bagna | Caso della colonia | Applica | 45 | 1010 | 118 | Fodina Marver |
 | 11 | Il gascromatografo | Biografia di uno strumento | Applica | 40 | 1092 | 115 | Excubitorium Aris |
-| 12 | Perché la sabbia bagnata sta in piedi | Stima di Fermi | Applica | 40 | 1024 | 87 | Arenae Algi |
+| 12 | Perché la sabbia bagnata sta in piedi | Stima di Fermi | Applica | 40 | 1023 | 86 | Arenae Algi |
 | 13 | Le molecole che si attraggono | Storia di una scoperta | Base | 35 | 1026 | 116 | Domus vitreae Vari |
-| 14 | Le forze deboli della vita | Ponte fra discipline | Approfondisci | 45 | 1005 | 121 | Crustae Tonsil |
+| 14 | Le forze deboli della vita | Ponte fra discipline | Approfondisci | 45 | 1009 | 121 | Crustae Tonsil |
 | 15 | Le serre appannate | Cronaca della colonia | Applica | 40 | 1028 | 122 | Domus vitreae Liri |
 | 16 | Le parole delle forze deboli | Glossario ragionato | Base | 25 | 944 | 124 | base delle stazioni |
 | 17 | L'acqua che bolle sotto pressione | Relazione di campo | Applica | 45 | 1060 | 61 | Fodina Isto |
 | 18 | Quando il simile non scioglie il simile | Modello e limiti | Approfondisci | 45 | 991 | 137 | Naufragium Nesol |
-| 19 | Sintesi delle forze fra molecole | Sintesi | Base | 25 | 942 | 97 | Vena Zasil |
+| 19 | Sintesi delle forze fra molecole | Sintesi | Base | 25 | 943 | 97 | Vena Zasil |
 | 20 | Problemi | Banca di problemi | Applica | 90 | 1301 | 966 | base delle stazioni |
 
 ## 60. Gas e stato aeriforme
@@ -1427,9 +1427,9 @@ Concetti: pressione e sue unità; legge di Boyle; legge di Charles e temperatura
 | 12 | Quanto pesa il cielo | Stima di Fermi | Applica | 40 | 955 | 91 | Arenae Rinbe |
 | 13 | Due secoli e mezzo di aria | Storia di una scoperta | Base | 40 | 1076 | 130 | Domus vitreae Tenmar |
 | 14 | Il gas che costruisce le terrazze | Ponte fra discipline | Approfondisci | 50 | 881 | 118 | Scalae Cornor |
-| 15 | Le bombole del relitto | Cronaca della colonia | Applica | 40 | 986 | 97 | Naufragium Tenmo |
+| 15 | Le bombole del relitto | Cronaca della colonia | Applica | 40 | 988 | 97 | Naufragium Tenmo |
 | 16 | Le parole dei gas | Glossario ragionato | Base | 25 | 1122 | 135 | base delle stazioni |
-| 17 | La camera stagna che perde | Relazione di campo | Applica | 45 | 894 | 82 | Fodina Mosol |
+| 17 | La camera stagna che perde | Relazione di campo | Applica | 45 | 891 | 82 | Fodina Mosol |
 | 18 | Fin dove regge il gas ideale | Modello e limiti | Approfondisci | 50 | 1118 | 132 | Arcus Pevel |
 | 19 | Sintesi dei gas | Sintesi | Base | 25 | 980 | 128 | Vena Girin |
 | 20 | Problemi | Banca di problemi | Applica | 90 | 1232 | 833 | base delle stazioni |
@@ -1443,23 +1443,23 @@ Concetti: stati della materia e grado di ordine; solidi cristallini e amorfi; cl
 | N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
 |---:|---|---|---|---:|---:|---:|---|
 | 01 | Tre stati e i passaggi fra loro | Capitolo di campo | Base | 60 | 1627 | 109 | Portus Duse |
-| 02 | Tensione di vapore ed ebollizione | Capitolo di campo | Applica | 60 | 1625 | 100 | Statio tempestatum Solse |
+| 02 | Tensione di vapore ed ebollizione | Capitolo di campo | Applica | 60 | 1626 | 100 | Statio tempestatum Solse |
 | 03 | I diagrammi di stato | Capitolo di campo | Approfondisci | 60 | 1660 | 114 | Observatorium Vael |
 | 04 | La curva di riscaldamento | Esperimento sul campo | Base | 45 | 966 | 82 | Domus vitreae Nemo |
 | 05 | Le tabelle della sonda | Lettura di dati | Applica | 45 | 1060 | 63 | Bolis Elca |
 | 06 | La sala e il cortile | Analogia guidata | Base | 30 | 1050 | 128 | Spelunca Mifen |
 | 07 | Bollire non vuol dire cento gradi | Errore del colono | Base | 30 | 1011 | 101 | Pharus Tenri |
 | 08 | Acqua liquida sul pendio? | Dialogo | Applica | 35 | 1002 | 131 | Castrum primae expeditionis |
-| 09 | Da dove viene l'equazione di Clausius e Clapeyron | Dimostrazione | Approfondisci | 45 | 951 | 108 | Excubitorium Tenva |
+| 09 | Da dove viene l'equazione di Clausius e Clapeyron | Dimostrazione | Approfondisci | 45 | 954 | 108 | Excubitorium Tenva |
 | 10 | Fondere o sublimare? | Caso della colonia | Applica | 45 | 1043 | 134 | Fodina Pael |
-| 11 | Il calorimetro che scandisce le temperature | Biografia di uno strumento | Applica | 40 | 962 | 133 | Excubitorium Never |
-| 12 | Quanto gas sotto la lastra | Stima di Fermi | Applica | 40 | 919 | 65 | Aranei Corza |
-| 13 | Il calore nascosto | Storia di una scoperta | Base | 40 | 1148 | 100 | Domus vitreae Rase |
+| 11 | Il calorimetro che scandisce le temperature | Biografia di uno strumento | Applica | 40 | 965 | 133 | Excubitorium Never |
+| 12 | Quanto gas sotto la lastra | Stima di Fermi | Applica | 40 | 922 | 65 | Aranei Corza |
+| 13 | Il calore nascosto | Storia di una scoperta | Base | 40 | 1152 | 100 | Domus vitreae Rase |
 | 14 | Le lame del ghiaccio che sublima | Ponte fra discipline | Approfondisci | 50 | 1036 | 91 | Paenitentes Zasil |
 | 15 | Una notte al relitto | Cronaca della colonia | Applica | 40 | 1002 | 98 | Naufragium Seora |
 | 16 | Le parole dei passaggi di stato | Glossario ragionato | Base | 25 | 1112 | 118 | base delle stazioni |
 | 17 | L'acqua che bolle a ogni pressione | Relazione di campo | Applica | 45 | 957 | 67 | Fodina Toca |
-| 18 | Dove i modelli dei passaggi di stato si fermano | Modello e limiti | Approfondisci | 50 | 1037 | 125 | Scopuli Fennor |
+| 18 | Dove i modelli dei passaggi di stato si fermano | Modello e limiti | Approfondisci | 50 | 1039 | 125 | Scopuli Fennor |
 | 19 | Sintesi dei passaggi di stato | Sintesi | Base | 25 | 930 | 105 | Vena Ulrin |
 | 20 | Problemi | Banca di problemi | Applica | 90 | 1231 | 843 | base delle stazioni |
 
@@ -1474,18 +1474,18 @@ Concetti: soluzioni, soluti e solventi; dissoluzione e idratazione degli ioni; e
 | 01 | Che cos'è una soluzione | Capitolo di campo | Base | 60 | 1538 | 65 | Appulsus Liisra |
 | 02 | Molarità, preparazione e diluizione | Capitolo di campo | Applica | 60 | 1596 | 72 | Statio tempestatum Issol |
 | 03 | Le altre misure della concentrazione e la solubilità | Capitolo di campo | Approfondisci | 60 | 1588 | 124 | Observatorium Raora |
-| 04 | Tre diluizioni e un conduttimetro | Esperimento sul campo | Base | 45 | 1021 | 138 | Domus vitreae Lise |
-| 05 | La salamoia della sonda | Lettura di dati | Applica | 45 | 1075 | 86 | Bolis Vasol |
+| 04 | Tre diluizioni e un conduttimetro | Esperimento sul campo | Base | 45 | 1018 | 138 | Domus vitreae Lise |
+| 05 | La salamoia della sonda | Lettura di dati | Applica | 45 | 1079 | 86 | Bolis Vasol |
 | 06 | La tazza, la caraffa e la vasca | Analogia guidata | Base | 30 | 1011 | 87 | Spelunca Terter |
 | 07 | Un litro d'acqua non fa un litro di soluzione | Errore del colono | Base | 30 | 965 | 143 | Pharus Orapa |
 | 08 | L'azoto nel sangue | Dialogo | Applica | 35 | 1062 | 126 | Castrum primae expeditionis |
 | 09 | Da una concentrazione all'altra | Dimostrazione | Approfondisci | 45 | 1039 | 109 | Excubitorium Pari |
 | 10 | Le incrostazioni dello scambiatore | Caso della colonia | Applica | 45 | 1090 | 173 | Fodina Rari |
-| 11 | Lo strumento che misura i colori | Biografia di uno strumento | Applica | 40 | 1086 | 82 | Excubitorium Seca |
-| 12 | Quanta acqua per un cristallo | Stima di Fermi | Applica | 40 | 919 | 114 | Crystalli Pecor |
+| 11 | Lo strumento che misura i colori | Biografia di uno strumento | Applica | 40 | 1090 | 82 | Excubitorium Seca |
+| 12 | Quanta acqua per un cristallo | Stima di Fermi | Applica | 40 | 920 | 114 | Crystalli Pecor |
 | 13 | Gli ioni che nessuno voleva | Storia di una scoperta | Base | 40 | 1090 | 153 | Domus vitreae Verva |
-| 14 | L'iridio del cratere | Ponte fra discipline | Approfondisci | 50 | 1081 | 169 | Crater Oscor |
-| 15 | Il fusto d'acido del relitto | Cronaca della colonia | Applica | 40 | 948 | 123 | Naufragium Nera |
+| 14 | L'iridio del cratere | Ponte fra discipline | Approfondisci | 50 | 1092 | 177 | Crater Oscor |
+| 15 | Il fusto d'acido del relitto | Cronaca della colonia | Applica | 40 | 950 | 123 | Naufragium Nera |
 | 16 | Le parole delle soluzioni | Glossario ragionato | Base | 25 | 974 | 163 | base delle stazioni |
 | 17 | La curva di solubilità del nitrato di potassio | Relazione di campo | Applica | 45 | 1050 | 158 | Fodina Isva |
 | 18 | Dove le regole delle soluzioni si fermano | Modello e limiti | Approfondisci | 50 | 1087 | 138 | Arcus Dada |
@@ -1504,22 +1504,22 @@ Concetti: regole di solubilità; equilibrio di solubilità; prodotto di solubili
 | 02 | Dalla costante alla solubilità e ritorno | Capitolo di campo | Applica | 60 | 1665 | 62 | Statio tempestatum Lolo |
 | 03 | Spostare l'equilibrio | Capitolo di campo | Approfondisci | 60 | 1589 | 75 | Observatorium Duel |
 | 04 | Il cloruro che diventa rosso | Esperimento sul campo | Base | 45 | 1111 | 148 | Domus vitreae Orael |
-| 05 | La calce che si scioglie meno a caldo | Lettura di dati | Applica | 45 | 1085 | 127 | Bolis Solsol |
+| 05 | La calce che si scioglie meno a caldo | Lettura di dati | Applica | 45 | 1087 | 127 | Bolis Solsol |
 | 06 | Viti e dadi in un secchio | Analogia guidata | Base | 30 | 1185 | 127 | Spelunca Ulos |
 | 07 | La cartuccia d'argento del faro | Errore del colono | Base | 30 | 878 | 115 | Pharus Solar |
 | 08 | I denti e l'acqua della neve | Dialogo | Applica | 35 | 1016 | 125 | Castrum primae expeditionis |
 | 09 | Tre formule della solubilità | Dimostrazione | Approfondisci | 45 | 876 | 99 | Excubitorium Neli |
-| 10 | Tre metalli e una vasca di calce | Caso della colonia | Applica | 45 | 1166 | 140 | Fodina Lilo |
-| 11 | Misurare una solubilità di due milligrammi | Biografia di uno strumento | Applica | 40 | 1035 | 140 | Excubitorium Eldu |
+| 10 | Tre metalli e una vasca di calce | Caso della colonia | Applica | 45 | 1180 | 140 | Fodina Lilo |
+| 11 | Misurare una solubilità di due milligrammi | Biografia di uno strumento | Applica | 40 | 1032 | 139 | Excubitorium Eldu |
 | 12 | Quanta acqua è evaporata | Stima di Fermi | Applica | 40 | 1063 | 125 | Polygona Tonton |
 | 13 | Dai laghi di natron al prodotto di solubilità | Storia di una scoperta | Base | 40 | 1132 | 159 | Domus vitreae Pael |
-| 14 | Il legno diventato pietra | Ponte fra discipline | Approfondisci | 50 | 1089 | 99 | Silva lapidea Tersa |
+| 14 | Il legno diventato pietra | Ponte fra discipline | Approfondisci | 50 | 1090 | 99 | Silva lapidea Tersa |
 | 15 | Il piombo del relitto | Cronaca della colonia | Applica | 40 | 1039 | 86 | Naufragium Toel |
 | 16 | Le parole della solubilità | Glossario ragionato | Base | 25 | 955 | 105 | base delle stazioni |
 | 17 | Il prodotto di solubilità dell'idrossido di calcio | Relazione di campo | Applica | 45 | 976 | 118 | Fodina Nene |
-| 18 | Dove il prodotto di solubilità si ferma | Modello e limiti | Approfondisci | 50 | 1062 | 121 | Crystalli Quater |
+| 18 | Dove il prodotto di solubilità si ferma | Modello e limiti | Approfondisci | 50 | 1063 | 121 | Crystalli Quater |
 | 19 | Sintesi della solubilità | Sintesi | Base | 25 | 893 | 50 | Vena Norvel |
-| 20 | Problemi | Banca di problemi | Applica | 90 | 966 | 640 | base delle stazioni |
+| 20 | Problemi | Banca di problemi | Applica | 90 | 965 | 640 | base delle stazioni |
 
 ## 64. Stechiometria e reagente limitante
 
@@ -1529,7 +1529,7 @@ Concetti: conservazione della massa; equazioni chimiche e bilanciamento; tipi di
 
 | N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
 |---:|---|---|---|---:|---:|---:|---|
-| 01 | La massa che non si perde | Capitolo di campo | Base | 60 | 1535 | 55 | Statio Ispaver |
+| 01 | La massa che non si perde | Capitolo di campo | Base | 60 | 1538 | 55 | Statio Ispaver |
 | 02 | Dalle moli alle masse, ai gas, alle soluzioni | Capitolo di campo | Applica | 60 | 1561 | 79 | Statio tempestatum Rili |
 | 03 | Il reagente che finisce prima | Capitolo di campo | Approfondisci | 60 | 1605 | 100 | Observatorium Toca |
 | 04 | Cinque beute e un gomito nella curva | Esperimento sul campo | Base | 45 | 1076 | 106 | Domus vitreae Dudu |
@@ -1540,7 +1540,7 @@ Concetti: conservazione della massa; equazioni chimiche e bilanciamento; tipi di
 | 09 | Bilanciare con l'algebra | Dimostrazione | Approfondisci | 45 | 1020 | 97 | Excubitorium Vava |
 | 10 | Ferro con l'idrogeno | Caso della colonia | Applica | 45 | 1009 | 124 | Fodina Cari |
 | 11 | Bruciare due milligrammi | Biografia di uno strumento | Applica | 40 | 1060 | 162 | Excubitorium Caten |
-| 12 | Quanto ossigeno da una riva di stromatoliti | Stima di Fermi | Applica | 40 | 997 | 120 | Crustae Lersa |
+| 12 | Quanto ossigeno da una riva di stromatoliti | Stima di Fermi | Applica | 40 | 1001 | 120 | Crustae Lersa |
 | 13 | Contare ciò che non si vede | Storia di una scoperta | Base | 40 | 1141 | 152 | Domus vitreae Pais |
 | 14 | Il travertino e il termostato del pianeta | Ponte fra discipline | Approfondisci | 50 | 995 | 141 | Scalae Beos |
 | 15 | I fusti del relitto | Cronaca della colonia | Applica | 40 | 995 | 93 | Naufragium Vamar |
@@ -1564,17 +1564,17 @@ Concetti: resa teorica, effettiva e percentuale; perdite di prodotto; rese super
 | 04 | Tre filtrazioni e un grammo che manca | Esperimento sul campo | Base | 50 | 1046 | 89 | Domus vitreae Rito |
 | 05 | Sei mesi di quaderno di marcia | Lettura di dati | Applica | 45 | 1097 | 104 | Bolis Elmar |
 | 06 | La catena dei secchi | Analogia guidata | Base | 35 | 1067 | 126 | Spelunca Silton |
-| 07 | Il centosettantaquattro per cento del faro | Errore del colono | Base | 35 | 965 | 104 | Pharus Rael |
+| 07 | Il centosettantaquattro per cento del faro | Errore del colono | Base | 35 | 967 | 104 | Pharus Rael |
 | 08 | Portare più idrogeno o portare il separatore | Dialogo | Applica | 40 | 1004 | 148 | Castrum primae expeditionis |
-| 09 | Le formule del riciclo, ricavate | Dimostrazione | Approfondisci | 50 | 1129 | 143 | Excubitorium Moten |
-| 10 | Due strade per l'ossigeno | Caso della colonia | Applica | 50 | 939 | 84 | Fodina Dura |
+| 09 | Le formule del riciclo, ricavate | Dimostrazione | Approfondisci | 50 | 1120 | 143 | Excubitorium Moten |
+| 10 | Due strade per l'ossigeno | Caso della colonia | Applica | 50 | 947 | 84 | Fodina Dura |
 | 11 | Misurare l'acqua che non si vede | Biografia di uno strumento | Applica | 45 | 1012 | 91 | Excubitorium Elto |
-| 12 | Quanta roccia pesa un secolo di respiro | Stima di Fermi | Applica | 40 | 997 | 97 | Monolithus Norul |
+| 12 | Quanta roccia pesa un secolo di respiro | Stima di Fermi | Applica | 40 | 998 | 97 | Monolithus Norul |
 | 13 | Quando lo scarto diventò un numero | Storia di una scoperta | Base | 40 | 1034 | 100 | Domus vitreae Solmo |
-| 14 | Il bilancio di un mondo chiuso | Ponte fra discipline | Approfondisci | 50 | 1013 | 138 | Crater Gisil |
-| 15 | Cinque giorni per un gas che non reagiva | Cronaca della colonia | Applica | 40 | 1003 | 102 | Naufragium Orara |
+| 14 | Il bilancio di un mondo chiuso | Ponte fra discipline | Approfondisci | 50 | 1029 | 138 | Crater Gisil |
+| 15 | Cinque giorni per un gas che non reagiva | Cronaca della colonia | Applica | 40 | 1029 | 102 | Naufragium Orara |
 | 16 | Le parole della resa | Glossario ragionato | Base | 25 | 975 | 76 | base delle stazioni |
-| 17 | Due cristallizzazioni e il prezzo della purezza | Relazione di campo | Applica | 50 | 1036 | 74 | Fodina Verca |
+| 17 | Due cristallizzazioni e il prezzo della purezza | Relazione di campo | Applica | 50 | 1053 | 74 | Fodina Verca |
 | 18 | Dove la resa smette di dire la verità | Modello e limiti | Approfondisci | 45 | 954 | 127 | Polygona Osler |
 | 19 | Sintesi della resa e dei bilanci | Sintesi | Base | 25 | 980 | 78 | Vena Velcor |
 | 20 | Problemi | Banca di problemi | Applica | 90 | 1124 | 950 | base delle stazioni |
@@ -1589,23 +1589,23 @@ Concetti: sistema e ambiente; calore e lavoro; capacità termica e calore specif
 |---:|---|---|---|---:|---:|---:|---|
 | 01 | Il calore, il lavoro e il conto che li tiene insieme | Capitolo di campo | Base | 60 | 1794 | 127 | Colonia Seto |
 | 02 | Misurare il calore di una reazione | Capitolo di campo | Applica | 60 | 1775 | 176 | Statio tempestatum Toora |
-| 03 | Calcolare un calore che nessuno ha misurato | Capitolo di campo | Approfondisci | 70 | 1710 | 146 | Excubitorium Arlo |
+| 03 | Calcolare un calore che nessuno ha misurato | Capitolo di campo | Approfondisci | 70 | 1711 | 146 | Excubitorium Arlo |
 | 04 | Tre prove per verificare una legge | Esperimento sul campo | Base | 50 | 1047 | 62 | Domus vitreae Elsol |
 | 05 | Sei mesi di caldaia | Lettura di dati | Applica | 45 | 906 | 157 | Bolis Isva |
-| 06 | Il dislivello e la fatica | Analogia guidata | Base | 35 | 1168 | 192 | Spelunca Dafen |
-| 07 | I dieci per cento che uscivano dal camino | Errore del colono | Base | 35 | 1108 | 152 | Pharus Neora |
-| 08 | Quanto combustibile per una notte | Dialogo | Applica | 40 | 923 | 77 | Castrum primae expeditionis |
-| 09 | Da dove viene l'entalpia | Dimostrazione | Approfondisci | 50 | 999 | 130 | Excubitorium Lomo |
+| 06 | Il dislivello e la fatica | Analogia guidata | Base | 35 | 1172 | 192 | Spelunca Dafen |
+| 07 | I dieci per cento che uscivano dal camino | Errore del colono | Base | 35 | 1111 | 152 | Pharus Neora |
+| 08 | Quanto combustibile per una notte | Dialogo | Applica | 40 | 922 | 77 | Castrum primae expeditionis |
+| 09 | Da dove viene l'entalpia | Dimostrazione | Approfondisci | 50 | 1000 | 130 | Excubitorium Lomo |
 | 10 | Tre modi di scaldare una galleria | Caso della colonia | Applica | 50 | 1093 | 84 | Fodina Duri |
-| 11 | Lo strumento che pesa il calore un grado alla volta | Biografia di uno strumento | Applica | 45 | 1055 | 72 | Excubitorium Orasol |
+| 11 | Lo strumento che pesa il calore un grado alla volta | Biografia di uno strumento | Applica | 45 | 1056 | 72 | Excubitorium Orasol |
 | 12 | Quanti kilowatt escono da una sorgente | Stima di Fermi | Applica | 40 | 1096 | 98 | Scaturigo Becor |
-| 13 | Il ghiaccio che misurava il calore | Storia di una scoperta | Base | 40 | 1110 | 92 | Domus vitreae Lise |
-| 14 | La stessa equazione, letta nei due versi | Ponte fra discipline | Approfondisci | 50 | 899 | 99 | Crustae Velsa |
-| 15 | La notte in cui la caldaia si fermò | Cronaca della colonia | Applica | 40 | 1058 | 88 | Naufragium Nesol |
+| 13 | Il ghiaccio che misurava il calore | Storia di una scoperta | Base | 40 | 1109 | 92 | Domus vitreae Lise |
+| 14 | La stessa equazione, letta nei due versi | Ponte fra discipline | Approfondisci | 50 | 901 | 99 | Crustae Velsa |
+| 15 | La notte in cui la caldaia si fermò | Cronaca della colonia | Applica | 40 | 1071 | 88 | Naufragium Nesol |
 | 16 | Le parole del calore | Glossario ragionato | Base | 25 | 1047 | 94 | base delle stazioni |
 | 17 | L'entalpia di formazione dell'ossido di magnesio | Relazione di campo | Applica | 50 | 1064 | 92 | Fodina Orasol |
-| 18 | Dove l'entalpia smette di bastare | Modello e limiti | Approfondisci | 45 | 1120 | 101 | Crystalli Sada |
-| 19 | Sintesi della termochimica | Sintesi | Base | 25 | 1052 | 73 | Vena Zaul |
+| 18 | Dove l'entalpia smette di bastare | Modello e limiti | Approfondisci | 45 | 1122 | 101 | Crystalli Sada |
+| 19 | Sintesi della termochimica | Sintesi | Base | 25 | 1053 | 73 | Vena Zaul |
 | 20 | Problemi | Banca di problemi | Applica | 90 | 806 | 658 | base delle stazioni |
 
 ## 67. Velocità di reazione
@@ -1617,20 +1617,20 @@ Concetti: velocità di reazione; velocità media e velocità istantanea; misura 
 | N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
 |---:|---|---|---|---:|---:|---:|---|
 | 01 | Quanto in fretta avviene una reazione | Capitolo di campo | Base | 60 | 1518 | 86 | Colonia Vadu |
-| 02 | La legge che lega velocità e concentrazioni | Capitolo di campo | Applica | 60 | 1582 | 112 | Statio tempestatum Caar |
-| 03 | Leggere il tempo in un grafico | Capitolo di campo | Approfondisci | 70 | 1599 | 98 | Observatorium Rara |
+| 02 | La legge che lega velocità e concentrazioni | Capitolo di campo | Applica | 60 | 1583 | 112 | Statio tempestatum Caar |
+| 03 | Leggere il tempo in un grafico | Capitolo di campo | Approfondisci | 70 | 1595 | 98 | Observatorium Rara |
 | 04 | La croce che scompare | Esperimento sul campo | Base | 50 | 1148 | 109 | Domus vitreae Maris |
-| 05 | Sessanta giorni di una sonda | Lettura di dati | Applica | 45 | 1007 | 103 | Bolis Riis |
-| 06 | Il passaggio stretto | Analogia guidata | Base | 35 | 949 | 60 | Spelunca Mibe |
-| 07 | Gli esponenti presi dall'equazione | Errore del colono | Base | 35 | 867 | 91 | Pharus Marli |
-| 08 | Quanto dura un reagente | Dialogo | Applica | 40 | 903 | 54 | Castrum primae expeditionis |
-| 09 | Da come cambia a dove sarà | Dimostrazione | Approfondisci | 50 | 836 | 125 | Excubitorium Nese |
-| 10 | Quanto macinare il minerale | Caso della colonia | Applica | 50 | 1095 | 161 | Fodina Solten |
-| 11 | Seguire una reazione con la luce | Biografia di uno strumento | Applica | 45 | 1054 | 117 | Excubitorium Neli |
+| 05 | Sessanta giorni di una sonda | Lettura di dati | Applica | 45 | 1010 | 103 | Bolis Riis |
+| 06 | Il passaggio stretto | Analogia guidata | Base | 35 | 948 | 60 | Spelunca Mibe |
+| 07 | Gli esponenti presi dall'equazione | Errore del colono | Base | 35 | 884 | 91 | Pharus Marli |
+| 08 | Quanto dura un reagente | Dialogo | Applica | 40 | 905 | 54 | Castrum primae expeditionis |
+| 09 | Da come cambia a dove sarà | Dimostrazione | Approfondisci | 50 | 835 | 125 | Excubitorium Nese |
+| 10 | Quanto macinare il minerale | Caso della colonia | Applica | 50 | 1094 | 161 | Fodina Solten |
+| 11 | Seguire una reazione con la luce | Biografia di uno strumento | Applica | 45 | 1051 | 117 | Excubitorium Neli |
 | 12 | Quanti anni per un cristallo | Stima di Fermi | Applica | 40 | 983 | 72 | Crystalli Sada |
 | 13 | Il primo che misurò una velocità | Storia di una scoperta | Base | 40 | 1065 | 173 | Domus vitreae Isel |
 | 14 | Contare il tempo con una legge del primo ordine | Ponte fra discipline | Approfondisci | 50 | 1178 | 75 | Crater Dacor |
-| 15 | Trent'anni per mangiare una paratia | Cronaca della colonia | Applica | 40 | 1035 | 106 | Naufragium Marsol |
+| 15 | Settantatré anni per mangiare una paratia | Cronaca della colonia | Applica | 40 | 1034 | 106 | Naufragium Marsol |
 | 16 | Le parole della velocità | Glossario ragionato | Base | 25 | 1195 | 138 | base delle stazioni |
 | 17 | L'ordine di una reazione, determinato due volte | Relazione di campo | Applica | 50 | 1001 | 70 | Fodina Near |
 | 18 | Dove una legge cinetica smette di valere | Modello e limiti | Approfondisci | 45 | 1227 | 162 | Arcus Tonul |
@@ -1646,24 +1646,24 @@ Concetti: barriera di energia; complesso attivato; energia di attivazione; distr
 | N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
 |---:|---|---|---|---:|---:|---:|---|
 | 01 | La collina che ogni reazione deve scavalcare | Capitolo di campo | Base | 60 | 1669 | 65 | Appulsus Elraar |
-| 02 | L'equazione che lega velocità e temperatura | Capitolo di campo | Applica | 60 | 1657 | 55 | Statio tempestatum Oraca |
-| 03 | Abbassare la collina invece di scalarla | Capitolo di campo | Approfondisci | 70 | 1603 | 151 | Observatorium Mora |
-| 04 | La stessa reazione in quattro bagni | Esperimento sul campo | Base | 50 | 1071 | 111 | Domus vitreae Vane |
+| 02 | L'equazione che lega velocità e temperatura | Capitolo di campo | Applica | 60 | 1656 | 55 | Statio tempestatum Oraca |
+| 03 | Abbassare la collina invece di scalarla | Capitolo di campo | Approfondisci | 70 | 1604 | 151 | Observatorium Mora |
+| 04 | La stessa reazione in quattro bagni | Esperimento sul campo | Base | 50 | 1073 | 111 | Domus vitreae Vane |
 | 05 | Una curva che si piega | Lettura di dati | Applica | 45 | 977 | 124 | Bolis Ello |
 | 06 | Il valico e la folla | Analogia guidata | Base | 35 | 1041 | 103 | Spelunca Corrin |
-| 07 | I gradi sbagliati nell'esponente | Errore del colono | Base | 35 | 1003 | 77 | Pharus Marri |
-| 08 | Scaldare quanto basta | Dialogo | Applica | 40 | 969 | 129 | Castrum primae expeditionis |
+| 07 | I gradi sbagliati nell'esponente | Errore del colono | Base | 35 | 1005 | 77 | Pharus Marri |
+| 08 | Scaldare quanto basta | Dialogo | Applica | 40 | 975 | 129 | Castrum primae expeditionis |
 | 09 | Da dove viene l'esponenziale | Dimostrazione | Approfondisci | 50 | 964 | 119 | Excubitorium Cato |
-| 10 | Scaldare o catalizzare | Caso della colonia | Applica | 50 | 1026 | 71 | Fodina Camar |
-| 11 | Tenere ferma la temperatura | Biografia di uno strumento | Applica | 45 | 1042 | 154 | Excubitorium Lica |
-| 12 | La temperatura che conta in un giorno | Stima di Fermi | Applica | 40 | 924 | 128 | Obelisci Norda |
-| 13 | L'equazione del 1889 | Storia di una scoperta | Base | 40 | 1011 | 127 | Domus vitreae Tenora |
+| 10 | Scaldare o catalizzare | Caso della colonia | Applica | 50 | 1023 | 71 | Fodina Camar |
+| 11 | Tenere ferma la temperatura | Biografia di uno strumento | Applica | 45 | 1044 | 154 | Excubitorium Lica |
+| 12 | La temperatura che conta in un giorno | Stima di Fermi | Applica | 40 | 927 | 127 | Obelisci Norda |
+| 13 | L'equazione del 1889 | Storia di una scoperta | Base | 40 | 1010 | 127 | Domus vitreae Tenora |
 | 14 | Il freddo che conserva | Ponte fra discipline | Approfondisci | 50 | 1194 | 149 | Silva lapidea Corza |
 | 15 | Cinque gradi di troppo | Cronaca della colonia | Applica | 40 | 1004 | 146 | Naufragium Isora |
 | 16 | Le parole della temperatura | Glossario ragionato | Base | 25 | 1130 | 81 | base delle stazioni |
 | 17 | Un'energia di attivazione, misurata con cura | Relazione di campo | Applica | 50 | 1038 | 117 | Fodina Seva |
 | 18 | Dove l'equazione di Arrhenius si piega | Modello e limiti | Approfondisci | 45 | 1039 | 154 | Arcus Zanor |
-| 19 | Sintesi della temperatura e dell'attivazione | Sintesi | Base | 25 | 1145 | 122 | Vena Terza |
+| 19 | Sintesi della temperatura e dell'attivazione | Sintesi | Base | 25 | 1147 | 122 | Vena Terza |
 | 20 | Problemi | Banca di problemi | Applica | 90 | 708 | 573 | base delle stazioni |
 
 ## 69. Equilibrio chimico
@@ -1674,26 +1674,26 @@ Concetti: equilibrio chimico; reazione reversibile; equilibrio dinamico; legge d
 
 | N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
 |---:|---|---|---|---:|---:|---:|---|
-| 01 | Reazioni che si fermano prima | Capitolo di campo | Base | 50 | 1754 | 259 | Vicus Lomo |
-| 02 | La costante di equilibrio | Capitolo di campo | Applica | 55 | 1687 | 126 | base delle stazioni |
+| 01 | Reazioni che si fermano prima | Capitolo di campo | Base | 50 | 1748 | 256 | Vicus Lomo |
+| 02 | La costante di equilibrio | Capitolo di campo | Applica | 55 | 1683 | 126 | base delle stazioni |
 | 03 | Quoziente, calcoli ed energia di Gibbs | Capitolo di campo | Approfondisci | 60 | 1600 | 151 | base delle stazioni |
-| 04 | Due cariche, un pareggio | Esperimento sul campo | Base | 40 | 1161 | 168 | Excubitorium Molo |
+| 04 | Due cariche, un pareggio | Esperimento sul campo | Base | 40 | 1165 | 168 | Excubitorium Molo |
 | 05 | Le acque delle sorgenti | Lettura di dati | Applica | 45 | 1042 | 226 | Crustae Lervel |
 | 06 | Il ponte fra le due rive | Analogia guidata | Base | 35 | 959 | 151 | Arcus Rinsil |
-| 07 | La carica calcolata al contrario | Errore del colono | Applica | 35 | 1062 | 182 | Statio tempestatum Vaca |
-| 08 | Quanta anidride carbonica nelle serre | Dialogo | Applica | 40 | 920 | 151 | Domus vitreae Nemo |
-| 09 | La costante dalle due velocità | Dimostrazione | Approfondisci | 45 | 881 | 167 | Observatorium Ramar |
+| 07 | La carica calcolata al contrario | Errore del colono | Applica | 35 | 1059 | 182 | Statio tempestatum Vaca |
+| 08 | Quanta anidride carbonica nelle serre | Dialogo | Applica | 40 | 922 | 151 | Domus vitreae Nemo |
+| 09 | La costante dalle due velocità | Dimostrazione | Approfondisci | 45 | 889 | 167 | Observatorium Ramar |
 | 10 | Il forno da calce che non cuoceva | Caso della colonia | Applica | 45 | 1021 | 189 | Fodina Marra |
-| 11 | La sonda a membrana | Biografia di uno strumento | Applica | 40 | 1173 | 143 | Bolis Solli |
-| 12 | Quanto cresce una terrazza | Stima di Fermi | Applica | 40 | 979 | 190 | Scalae Peos |
-| 13 | Come si arrivò alla legge | Storia di una scoperta | Base | 35 | 1088 | 143 | Cippus Sada |
-| 14 | Dove e quando | Ponte fra discipline | Approfondisci | 40 | 1354 | 197 | Pharus Girin |
-| 15 | Le serre del secondo anno | Cronaca della colonia | Applica | 40 | 1046 | 208 | Domus vitreae Vadu |
-| 16 | Glossario dell'equilibrio | Glossario ragionato | Base | 30 | 1038 | 160 | Spelunca Silfen |
-| 17 | Relazione sulla misura di una costante | Relazione di campo | Approfondisci | 45 | 1022 | 133 | Castrum primae expeditionis |
-| 18 | Dove la costante smette di essere costante | Modello e limiti | Approfondisci | 45 | 1029 | 192 | Vena Gida |
-| 19 | Che cosa portare via | Sintesi | Base | 30 | 787 | 132 | Arenae Rinfen |
-| 20 | Problemi del pianeta | Banca di problemi | Applica | 70 | 1130 | 788 | Naufragium Rane |
+| 11 | La sonda a membrana | Biografia di uno strumento | Applica | 40 | 1168 | 143 | Bolis Solli |
+| 12 | Quanto cresce una terrazza | Stima di Fermi | Applica | 40 | 996 | 190 | Scalae Peos |
+| 13 | Come si arrivò alla legge | Storia di una scoperta | Base | 35 | 1095 | 143 | Cippus Sada |
+| 14 | Dove e quando | Ponte fra discipline | Approfondisci | 40 | 1355 | 197 | Pharus Girin |
+| 15 | Le serre del secondo anno | Cronaca della colonia | Applica | 40 | 1053 | 208 | Domus vitreae Vadu |
+| 16 | Glossario dell'equilibrio | Glossario ragionato | Base | 30 | 1040 | 162 | Spelunca Silfen |
+| 17 | Relazione sulla misura di una costante | Relazione di campo | Approfondisci | 45 | 1026 | 133 | Castrum primae expeditionis |
+| 18 | Dove la costante smette di essere costante | Modello e limiti | Approfondisci | 45 | 1031 | 192 | Vena Gida |
+| 19 | Che cosa portare via | Sintesi | Base | 30 | 789 | 132 | Arenae Rinfen |
+| 20 | Problemi del pianeta | Banca di problemi | Applica | 70 | 1153 | 811 | Naufragium Rane |
 
 ## 70. Perturbazioni dell’equilibrio
 
@@ -1703,26 +1703,26 @@ Concetti: principio di Le Chatelier; perturbazione di un equilibrio; aggiunta di
 
 | N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
 |---:|---|---|---|---:|---:|---:|---|
-| 01 | Il principio di Le Chatelier | Capitolo di campo | Base | 55 | 1552 | 207 | Statio Orael |
-| 02 | Comprimere ed espandere | Capitolo di campo | Applica | 55 | 1506 | 211 | base delle stazioni |
-| 03 | La temperatura e l'equazione di van 't Hoff | Capitolo di campo | Approfondisci | 60 | 1822 | 168 | base delle stazioni |
-| 04 | L'equilibrio nella siringa | Esperimento sul campo | Base | 45 | 1061 | 140 | Statio tempestatum Toli |
-| 05 | Il reattore perturbato | Lettura di dati | Applica | 45 | 1077 | 230 | Bolis Solmo |
-| 06 | Quattro immagini per una perturbazione | Analogia guidata | Base | 35 | 1148 | 146 | Arcus Noros |
-| 07 | L'azoto aggiunto al reattore | Errore del colono | Applica | 40 | 1011 | 212 | Pharus Cava |
-| 08 | Scegliere le condizioni dell'impianto | Dialogo | Applica | 45 | 978 | 220 | Domus vitreae Lopa |
+| 01 | Il principio di Le Chatelier | Capitolo di campo | Base | 55 | 1549 | 207 | Statio Orael |
+| 02 | Comprimere ed espandere | Capitolo di campo | Applica | 55 | 1508 | 211 | base delle stazioni |
+| 03 | La temperatura e l'equazione di van 't Hoff | Capitolo di campo | Approfondisci | 60 | 1834 | 175 | base delle stazioni |
+| 04 | L'equilibrio nella siringa | Esperimento sul campo | Base | 45 | 1079 | 140 | Statio tempestatum Toli |
+| 05 | Il reattore perturbato | Lettura di dati | Applica | 45 | 1098 | 231 | Bolis Solmo |
+| 06 | Quattro immagini per una perturbazione | Analogia guidata | Base | 35 | 1161 | 150 | Arcus Noros |
+| 07 | L'azoto aggiunto al reattore | Errore del colono | Applica | 40 | 1012 | 212 | Pharus Cava |
+| 08 | Scegliere le condizioni dell'impianto | Dialogo | Applica | 45 | 1007 | 228 | Domus vitreae Lopa |
 | 09 | Da dove viene l'equazione di van 't Hoff | Dimostrazione | Approfondisci | 45 | 1048 | 180 | Observatorium Toli |
 | 10 | L'impianto di contatto | Caso della colonia | Applica | 50 | 1311 | 215 | Fodina Arver |
-| 11 | L'autoclave da laboratorio | Biografia di uno strumento | Applica | 40 | 1242 | 155 | Excubitorium Seel |
-| 12 | Quanto conviene comprimere | Stima di Fermi | Applica | 40 | 1043 | 164 | Obelisci Safen |
-| 13 | Chi ha formulato il principio | Storia di una scoperta | Base | 35 | 1291 | 160 | Cippus Fenos |
-| 14 | Quanto ci mette a riassestarsi | Ponte fra discipline | Approfondisci | 40 | 1394 | 205 | Monolithus Peul |
+| 11 | L'autoclave da laboratorio | Biografia di uno strumento | Applica | 40 | 1244 | 155 | Excubitorium Seel |
+| 12 | Quanto conviene comprimere | Stima di Fermi | Applica | 40 | 1042 | 164 | Obelisci Safen |
+| 13 | Chi ha formulato il principio | Storia di una scoperta | Base | 35 | 1298 | 160 | Cippus Fenos |
+| 14 | Quanto ci mette a riassestarsi | Ponte fra discipline | Approfondisci | 40 | 1403 | 205 | Monolithus Peul |
 | 15 | Il lotto raffreddato | Cronaca della colonia | Applica | 40 | 1232 | 165 | Domus vitreae Dura |
 | 16 | Glossario delle perturbazioni | Glossario ragionato | Base | 30 | 1017 | 170 | Spelunca Norqua |
-| 17 | Relazione sulla misura di un'entalpia di reazione | Relazione di campo | Approfondisci | 45 | 1125 | 154 | Castrum primae expeditionis |
-| 18 | Dove il principio sbaglia | Modello e limiti | Approfondisci | 45 | 1449 | 198 | Lacus ignis Mimi |
+| 17 | Relazione sulla misura di un'entalpia di reazione | Relazione di campo | Approfondisci | 45 | 1134 | 156 | Castrum primae expeditionis |
+| 18 | Dove il principio sbaglia | Modello e limiti | Approfondisci | 45 | 1448 | 201 | Lacus ignis Mimi |
 | 19 | Che cosa portare via | Sintesi | Base | 30 | 998 | 134 | Scaturigo Albe |
-| 20 | Problemi del pianeta | Banca di problemi | Applica | 70 | 1148 | 943 | Naufragium Lilo |
+| 20 | Problemi del pianeta | Banca di problemi | Applica | 70 | 1151 | 946 | Naufragium Lilo |
 
 ## 71. Acidi, basi e pH
 
@@ -1759,26 +1759,26 @@ Concetti: effetto dello ione comune; soluzione tampone; coppia coniugata; equazi
 
 | N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
 |---:|---|---|---|---:|---:|---:|---|
-| 01 | Che cos'è un tampone | Capitolo di campo | Base | 55 | 1616 | 221 | Nova Paten |
-| 02 | L'equazione di Henderson-Hasselbalch | Capitolo di campo | Applica | 55 | 1563 | 154 | base delle stazioni |
-| 03 | Capacità tamponante e titolazioni | Capitolo di campo | Approfondisci | 60 | 1802 | 203 | base delle stazioni |
+| 01 | Che cos'è un tampone | Capitolo di campo | Base | 55 | 1617 | 222 | Nova Paten |
+| 02 | L'equazione di Henderson-Hasselbalch | Capitolo di campo | Applica | 55 | 1576 | 154 | base delle stazioni |
+| 03 | Capacità tamponante e titolazioni | Capitolo di campo | Approfondisci | 60 | 1803 | 203 | base delle stazioni |
 | 04 | Il tampone alla prova | Esperimento sul campo | Base | 50 | 1185 | 166 | Statio tempestatum Sear |
-| 05 | Le sei acque della colonia | Lettura di dati | Applica | 45 | 1090 | 200 | Bolis Solver |
+| 05 | Le sei acque della colonia | Lettura di dati | Applica | 45 | 1124 | 205 | Bolis Solver |
 | 06 | Il magazzino con la scorta | Analogia guidata | Base | 35 | 1311 | 134 | Arcus Alos |
-| 07 | Il tampone preparato fuori intervallo | Errore del colono | Applica | 40 | 914 | 186 | Domus vitreae Orato |
-| 08 | Il pH delle serre | Dialogo | Applica | 45 | 1033 | 204 | Observatorium Arto |
+| 07 | Il tampone preparato fuori intervallo | Errore del colono | Applica | 40 | 939 | 186 | Domus vitreae Orato |
+| 08 | Il pH delle serre | Dialogo | Applica | 45 | 1045 | 204 | Observatorium Arto |
 | 09 | Da dove viene la formula della capacità | Dimostrazione | Approfondisci | 45 | 1092 | 184 | Crystalli Pefen |
-| 10 | La lisciviazione che si fermava | Caso della colonia | Applica | 45 | 1462 | 204 | Fodina Tover |
+| 10 | La lisciviazione che si fermava | Caso della colonia | Applica | 45 | 1502 | 222 | Fodina Tover |
 | 11 | Il pH-metro | Biografia di uno strumento | Applica | 40 | 1457 | 209 | Excubitorium Never |
 | 12 | Quanto tampone serve | Stima di Fermi | Applica | 40 | 1138 | 204 | Crater Pevel |
-| 13 | Chi ha costruito la scala del pH | Storia di una scoperta | Base | 35 | 1219 | 139 | Cippus Rinbe |
-| 14 | Il tampone dentro la titolazione | Ponte fra discipline | Approfondisci | 40 | 1441 | 202 | Monolithus Terter |
-| 15 | Il collasso del primo circuito | Cronaca della colonia | Applica | 40 | 1306 | 204 | Domus vitreae Marra |
-| 16 | Glossario dei tamponi | Glossario ragionato | Base | 30 | 1035 | 173 | Spelunca Coral |
-| 17 | Relazione sulla determinazione di un pKa | Relazione di campo | Approfondisci | 45 | 1237 | 206 | Castrum primae expeditionis |
-| 18 | Dove l'equazione sbaglia | Modello e limiti | Approfondisci | 45 | 1509 | 207 | Saxum Peul |
-| 19 | Che cosa portare via | Sintesi | Base | 30 | 941 | 148 | Vena Danor |
-| 20 | Problemi del pianeta | Banca di problemi | Applica | 70 | 1184 | 1001 | Naufragium Tone |
+| 13 | Chi ha costruito la scala del pH | Storia di una scoperta | Base | 35 | 1220 | 139 | Cippus Rinbe |
+| 14 | Il tampone dentro la titolazione | Ponte fra discipline | Approfondisci | 40 | 1449 | 202 | Monolithus Terter |
+| 15 | Il collasso del primo circuito | Cronaca della colonia | Applica | 40 | 1327 | 208 | Domus vitreae Marra |
+| 16 | Glossario dei tamponi | Glossario ragionato | Base | 30 | 1035 | 172 | Spelunca Coral |
+| 17 | Relazione sulla determinazione di un pKa | Relazione di campo | Approfondisci | 45 | 1255 | 207 | Castrum primae expeditionis |
+| 18 | Dove l'equazione sbaglia | Modello e limiti | Approfondisci | 45 | 1539 | 209 | Saxum Peul |
+| 19 | Che cosa portare via | Sintesi | Base | 30 | 939 | 148 | Vena Danor |
+| 20 | Problemi del pianeta | Banca di problemi | Applica | 70 | 1241 | 1058 | Naufragium Tone |
 
 ## 73. Ossidazione, riduzione ed elettrochimica
 
@@ -1788,26 +1788,26 @@ Concetti: ossidoriduzione; numero di ossidazione; semireazione; bilanciamento re
 
 | N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
 |---:|---|---|---|---:|---:|---:|---|
-| 01 | Riconoscere e bilanciare una redox | Capitolo di campo | Base | 55 | 1605 | 187 | Colonia Vaten |
+| 01 | Riconoscere e bilanciare una redox | Capitolo di campo | Base | 55 | 1628 | 187 | Colonia Vaten |
 | 02 | Le pile e i potenziali standard | Capitolo di campo | Applica | 60 | 1609 | 200 | base delle stazioni |
-| 03 | Nernst, Gibbs e Faraday | Capitolo di campo | Approfondisci | 60 | 1902 | 124 | base delle stazioni |
-| 04 | Costruire una pila e misurarla | Esperimento sul campo | Base | 50 | 1041 | 134 | Statio tempestatum Mora |
-| 05 | Le condotte della colonia | Lettura di dati | Applica | 45 | 1159 | 225 | Bolis Neel |
-| 06 | La cascata e il dislivello | Analogia guidata | Base | 35 | 1383 | 153 | Arcus Bemi |
-| 07 | Il segno invertito | Errore del colono | Applica | 40 | 820 | 167 | Domus vitreae Armar |
-| 08 | Dimensionare una cella elettrolitica | Dialogo | Applica | 45 | 931 | 200 | Observatorium Rava |
-| 09 | Da dove viene l'equazione di Nernst | Dimostrazione | Approfondisci | 45 | 904 | 173 | Crystalli Osda |
-| 10 | La condotta che si perforava a monte | Caso della colonia | Applica | 50 | 1216 | 210 | Fodina Orato |
-| 11 | Il potenziostato | Biografia di uno strumento | Applica | 40 | 1465 | 183 | Excubitorium Duca |
-| 12 | Quanta energia costa un metallo | Stima di Fermi | Applica | 40 | 940 | 200 | Crater Corza |
-| 13 | Volta, Faraday, Nernst | Storia di una scoperta | Base | 35 | 1188 | 133 | Cippus Terter |
-| 14 | Nernst e Henderson-Hasselbalch | Ponte fra discipline | Approfondisci | 40 | 953 | 184 | Monolithus Alrin |
-| 15 | Gli accumulatori del relitto | Cronaca della colonia | Applica | 40 | 1198 | 213 | Naufragium Solli |
+| 03 | Nernst, Gibbs e Faraday | Capitolo di campo | Approfondisci | 60 | 1909 | 124 | base delle stazioni |
+| 04 | Costruire una pila e misurarla | Esperimento sul campo | Base | 50 | 1067 | 128 | Statio tempestatum Mora |
+| 05 | Le condotte della colonia | Lettura di dati | Applica | 45 | 1160 | 225 | Bolis Neel |
+| 06 | La cascata e il dislivello | Analogia guidata | Base | 35 | 1407 | 153 | Arcus Bemi |
+| 07 | Il segno invertito | Errore del colono | Applica | 40 | 831 | 168 | Domus vitreae Armar |
+| 08 | Dimensionare una cella elettrolitica | Dialogo | Applica | 45 | 942 | 202 | Observatorium Rava |
+| 09 | Da dove viene l'equazione di Nernst | Dimostrazione | Approfondisci | 45 | 902 | 173 | Crystalli Osda |
+| 10 | La condotta che si perforava a monte | Caso della colonia | Applica | 50 | 1236 | 216 | Fodina Orato |
+| 11 | Il potenziostato | Biografia di uno strumento | Applica | 40 | 1463 | 183 | Excubitorium Duca |
+| 12 | Quanta energia costa un metallo | Stima di Fermi | Applica | 40 | 965 | 199 | Crater Corza |
+| 13 | Volta, Faraday, Nernst | Storia di una scoperta | Base | 35 | 1201 | 133 | Cippus Terter |
+| 14 | Nernst e Henderson-Hasselbalch | Ponte fra discipline | Approfondisci | 40 | 956 | 184 | Monolithus Alrin |
+| 15 | Gli accumulatori del relitto | Cronaca della colonia | Applica | 40 | 1206 | 215 | Naufragium Solli |
 | 16 | Glossario dell'elettrochimica | Glossario ragionato | Base | 30 | 1367 | 184 | Spelunca Rinnor |
-| 17 | Relazione sulla misura di un potenziale standard | Relazione di campo | Approfondisci | 45 | 980 | 193 | Castrum primae expeditionis |
-| 18 | Dove la termodinamica non basta | Modello e limiti | Approfondisci | 45 | 1270 | 229 | Obelisci Osda |
-| 19 | Che cosa portare via | Sintesi | Base | 30 | 999 | 178 | Scaturigo Fenqua |
-| 20 | Problemi del pianeta | Banca di problemi | Applica | 70 | 938 | 771 | Fodina Elmo |
+| 17 | Relazione sulla misura di un potenziale standard | Relazione di campo | Approfondisci | 45 | 1016 | 208 | Castrum primae expeditionis |
+| 18 | Dove la termodinamica non basta | Modello e limiti | Approfondisci | 45 | 1266 | 229 | Obelisci Osda |
+| 19 | Che cosa portare via | Sintesi | Base | 30 | 1001 | 178 | Scaturigo Fenqua |
+| 20 | Problemi del pianeta | Banca di problemi | Applica | 70 | 948 | 771 | Fodina Elmo |
 
 ## 74. Chimica organica e scheletri carboniosi
 
@@ -1817,26 +1817,26 @@ Concetti: catena carboniosa; formula bruta; formula di struttura; formula conden
 
 | N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
 |---:|---|---|---|---:|---:|---:|---|
-| 01 | Il carbonio e gli alcani | Capitolo di campo | Base | 55 | 1661 | 179 | Colonia Moismo |
-| 02 | Le forme dello scheletro | Capitolo di campo | Applica | 60 | 1581 | 199 | base delle stazioni |
-| 03 | Chiralità, anelli aromatici e gruppi funzionali | Capitolo di campo | Approfondisci | 60 | 1683 | 177 | base delle stazioni |
-| 04 | Separare una miscela di idrocarburi | Esperimento sul campo | Base | 50 | 1029 | 188 | Statio tempestatum Isse |
-| 05 | Il cromatogramma della frazione media | Lettura di dati | Applica | 45 | 1045 | 175 | Bolis Riva |
-| 06 | Mattoncini, alfabeto e nodi | Analogia guidata | Base | 35 | 1186 | 143 | Crystalli Rinal |
-| 07 | Il nome che indicava un'altra molecola | Errore del colono | Applica | 40 | 826 | 174 | Domus vitreae Cais |
-| 08 | Scegliere un solvente | Dialogo | Applica | 45 | 938 | 211 | Observatorium Neto |
-| 09 | Come si contano gli isomeri | Dimostrazione | Approfondisci | 45 | 1306 | 168 | Aranei Alsil |
-| 10 | Le guarnizioni che si spaccavano | Caso della colonia | Applica | 50 | 1428 | 215 | Fodina Rili |
-| 11 | Lo spettrometro infrarosso | Biografia di uno strumento | Applica | 40 | 955 | 192 | Excubitorium Marmo |
-| 12 | Quanti isomeri servono davvero | Stima di Fermi | Applica | 40 | 1227 | 200 | Crater Osbe |
-| 13 | Wöhler, Kekulé, van 't Hoff | Storia di una scoperta | Base | 35 | 1249 | 151 | Cippus Rinbe |
-| 14 | I numeri di ossidazione del carbonio | Ponte fra discipline | Approfondisci | 40 | 1027 | 196 | Monolithus Bepe |
-| 15 | Le pellicole che si sbriciolavano | Cronaca della colonia | Applica | 40 | 1046 | 194 | Domus vitreae Solar |
-| 16 | Glossario degli scheletri | Glossario ragionato | Base | 30 | 1159 | 114 | Spelunca Rinvel |
-| 17 | Relazione sull'identificazione di un composto | Relazione di campo | Approfondisci | 45 | 1394 | 184 | Castrum primae expeditionis |
-| 18 | Dove le formule ingannano | Modello e limiti | Approfondisci | 45 | 1329 | 191 | Paenitentes Teral |
-| 19 | Che cosa portare via | Sintesi | Base | 30 | 950 | 128 | Arenae Ulul |
-| 20 | Problemi del pianeta | Banca di problemi | Applica | 70 | 1047 | 862 | Naufragium Lodu |
+| 01 | Il carbonio e gli alcani | Capitolo di campo | Base | 55 | 1674 | 179 | Colonia Moismo |
+| 02 | Le forme dello scheletro | Capitolo di campo | Applica | 60 | 1599 | 199 | base delle stazioni |
+| 03 | Chiralità, anelli aromatici e gruppi funzionali | Capitolo di campo | Approfondisci | 60 | 1693 | 177 | base delle stazioni |
+| 04 | Separare una miscela di idrocarburi | Esperimento sul campo | Base | 50 | 1036 | 188 | Statio tempestatum Isse |
+| 05 | Il cromatogramma della frazione media | Lettura di dati | Applica | 45 | 1074 | 175 | Bolis Riva |
+| 06 | Mattoncini, alfabeto e nodi | Analogia guidata | Base | 35 | 1208 | 152 | Crystalli Rinal |
+| 07 | Il nome che indicava un'altra molecola | Errore del colono | Applica | 40 | 833 | 169 | Domus vitreae Cais |
+| 08 | Scegliere un solvente | Dialogo | Applica | 45 | 944 | 211 | Observatorium Neto |
+| 09 | Come si contano gli isomeri | Dimostrazione | Approfondisci | 45 | 1330 | 168 | Aranei Alsil |
+| 10 | Le guarnizioni che si spaccavano | Caso della colonia | Applica | 50 | 1437 | 215 | Fodina Rili |
+| 11 | Lo spettrometro infrarosso | Biografia di uno strumento | Applica | 40 | 976 | 192 | Excubitorium Marmo |
+| 12 | Quanti isomeri servono davvero | Stima di Fermi | Applica | 40 | 1237 | 208 | Crater Osbe |
+| 13 | Wöhler, Kekulé, van 't Hoff | Storia di una scoperta | Base | 35 | 1274 | 155 | Cippus Rinbe |
+| 14 | I numeri di ossidazione del carbonio | Ponte fra discipline | Approfondisci | 40 | 1072 | 197 | Monolithus Bepe |
+| 15 | Le lastre che si sbriciolavano | Cronaca della colonia | Applica | 40 | 1045 | 194 | Domus vitreae Solar |
+| 16 | Glossario degli scheletri | Glossario ragionato | Base | 30 | 1174 | 113 | Spelunca Rinvel |
+| 17 | Relazione sull'identificazione di un composto | Relazione di campo | Approfondisci | 45 | 1405 | 184 | Castrum primae expeditionis |
+| 18 | Dove le formule ingannano | Modello e limiti | Approfondisci | 45 | 1352 | 194 | Paenitentes Teral |
+| 19 | Che cosa portare via | Sintesi | Base | 30 | 952 | 128 | Arenae Ulul |
+| 20 | Problemi del pianeta | Banca di problemi | Applica | 70 | 1049 | 864 | Naufragium Lodu |
 
 ## 75. Polimeri e materiali
 
@@ -1846,26 +1846,26 @@ Concetti: monomero; polimero; unità ripetuta; grado di polimerizzazione; polime
 
 | N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
 |---:|---|---|---|---:|---:|---:|---|
-| 01 | Monomeri e polimerizzazione per addizione | Capitolo di campo | Base | 55 | 1745 | 192 | Appulsus Sepato |
-| 02 | Catene ordinate e catene per condensazione | Capitolo di campo | Applica | 60 | 1798 | 189 | base delle stazioni |
-| 03 | Le medie e le proprietà | Capitolo di campo | Approfondisci | 60 | 1703 | 182 | base delle stazioni |
-| 04 | Il nylon all'interfaccia | Esperimento sul campo | Base | 50 | 1037 | 129 | Statio tempestatum Marra |
-| 05 | La distribuzione dei pesi molecolari | Lettura di dati | Applica | 45 | 1098 | 190 | Bolis Lose |
+| 01 | Monomeri e polimerizzazione per addizione | Capitolo di campo | Base | 55 | 1751 | 192 | Appulsus Sepato |
+| 02 | Catene ordinate e catene per condensazione | Capitolo di campo | Applica | 60 | 1797 | 189 | base delle stazioni |
+| 03 | Le medie e le proprietà | Capitolo di campo | Approfondisci | 60 | 1704 | 182 | base delle stazioni |
+| 04 | Il nylon all'interfaccia | Esperimento sul campo | Base | 50 | 1029 | 129 | Statio tempestatum Marra |
+| 05 | La distribuzione dei pesi molecolari | Lettura di dati | Applica | 45 | 1091 | 190 | Bolis Lose |
 | 06 | Collane, spaghetti e reti | Analogia guidata | Base | 35 | 849 | 157 | Arcus Alda |
-| 07 | Il lotto con le catene corte | Errore del colono | Applica | 40 | 921 | 182 | Domus vitreae Isri |
-| 08 | Scegliere il materiale per una tenuta | Dialogo | Applica | 45 | 1041 | 202 | Observatorium Liis |
+| 07 | Il lotto con le catene corte | Errore del colono | Applica | 40 | 945 | 179 | Domus vitreae Isri |
+| 08 | Scegliere il materiale per una tenuta | Dialogo | Applica | 45 | 1083 | 210 | Observatorium Liis |
 | 09 | Da dove viene l'equazione di Carothers | Dimostrazione | Approfondisci | 45 | 815 | 176 | Crustae Mios |
-| 10 | Il riciclo che peggiorava il materiale | Caso della colonia | Applica | 50 | 1326 | 202 | Fodina Loar |
-| 11 | La calorimetria differenziale | Biografia di uno strumento | Applica | 40 | 1152 | 186 | Excubitorium Tois |
-| 12 | Quanto polimero serve alla colonia | Stima di Fermi | Applica | 40 | 953 | 213 | Arenae Peda |
-| 13 | Staudinger, Carothers, Ziegler e Natta | Storia di una scoperta | Base | 35 | 1041 | 123 | Cippus Quanor |
+| 10 | Il riciclo che peggiorava il materiale | Caso della colonia | Applica | 50 | 1358 | 213 | Fodina Loar |
+| 11 | La calorimetria differenziale | Biografia di uno strumento | Applica | 40 | 1155 | 187 | Excubitorium Tois |
+| 12 | Quanto polimero serve alla colonia | Stima di Fermi | Applica | 40 | 969 | 209 | Arenae Peda |
+| 13 | Staudinger, Carothers, Ziegler e Natta | Storia di una scoperta | Base | 35 | 1026 | 123 | Cippus Quanor |
 | 14 | Polimeri naturali e sintetici | Ponte fra discipline | Approfondisci | 45 | 958 | 201 | Scalae Norul |
 | 15 | Le serre che si sbriciolarono | Cronaca della colonia | Applica | 40 | 828 | 183 | Domus vitreae Oraora |
 | 16 | Glossario dei polimeri | Glossario ragionato | Base | 30 | 1046 | 170 | Terebra Fensil |
-| 17 | Caratterizzare un polimero sconosciuto | Relazione di campo | Approfondisci | 50 | 1197 | 191 | Castrum primae expeditionis |
-| 18 | Dove la media inganna | Modello e limiti | Approfondisci | 45 | 1056 | 183 | Scaturigo Girin |
+| 17 | Caratterizzare un polimero sconosciuto | Relazione di campo | Approfondisci | 50 | 1198 | 192 | Castrum primae expeditionis |
+| 18 | Dove la media inganna | Modello e limiti | Approfondisci | 45 | 1070 | 194 | Scaturigo Girin |
 | 19 | Sintesi del capitolo | Sintesi | Base | 30 | 1064 | 138 | Vena Tonter |
-| 20 | Problemi sui polimeri | Banca di problemi | Applica | 60 | 718 | 577 | Naufragium Nese |
+| 20 | Problemi sui polimeri | Banca di problemi | Applica | 60 | 723 | 582 | Naufragium Nese |
 
 ## 12. Dagli zeri alla struttura di un polinomio
 
@@ -1887,7 +1887,7 @@ Concetti: zeri di un polinomio; teorema del resto; regola di Ruffini; fattorizza
 | 10 | Lo schema di Ruffini nell'avamposto Mois | Biografia di uno strumento | Applica | 35 | 1222 | 115 | Excubitorium Mois |
 | 11 | Cinque radici al faro Toto | Dialogo | Approfondisci | 35 | 1193 | 152 | Pharus Toto |
 | 12 | Gli ultimi dieci secondi del relitto Paver | Lettura di dati | Applica | 35 | 1188 | 168 | Naufragium Paver |
-| 13 | Riaprire la miniera Cadu | Caso della colonia | Approfondisci | 40 | 1197 | 141 | Fodina Cadu |
+| 13 | Riaprire la miniera Cadu | Caso della colonia | Approfondisci | 40 | 1196 | 141 | Fodina Cadu |
 | 14 | I polinomi della stazione Raten | Modello e limiti | Approfondisci | 35 | 1296 | 152 | Statio tempestatum Raten |
 | 15 | Polinomi sotto l'arco di Peton | Ponte fra discipline | Applica | 35 | 1244 | 141 | Arcus Peton |
 | 16 | I conti delle serre di Dune | Scienza e società | Base | 30 | 1148 | 100 | Domus vitreae Dune |
@@ -1936,7 +1936,7 @@ Concetti: insiemi numerici; frazioni e operazioni; ordine delle operazioni; insi
 | 05 | Due sensori su tre | Laboratorio rapido | Applica | 30 | 1089 | 166 | Excubitorium Mosol |
 | 06 | Quanta acqua nei penitenti | Stima di Fermi | Applica | 30 | 1449 | 215 | Paenitentes Zaza |
 | 07 | Tre dimostrazioni sotto la cupola | Dimostrazione | Approfondisci | 40 | 1203 | 147 | Observatorium Tenmo |
-| 08 | Il registro delle serre chiuse | Errore del colono | Base | 30 | 1196 | 146 | Domus vitreae Vadu |
+| 08 | Il registro delle serre chiuse | Errore del colono | Base | 30 | 1199 | 149 | Domus vitreae Vadu |
 | 09 | Dal sillogismo al relè | Storia di una scoperta | Base | 30 | 1183 | 86 | Castrum primae expeditionis |
 | 10 | La vita del metro | Biografia di uno strumento | Applica | 30 | 1263 | 154 | Pharus Cava |
 | 11 | Che cosa dice il rapporto | Dialogo | Approfondisci | 30 | 1211 | 140 | Naufragium Semo |
@@ -1967,11 +1967,11 @@ Concetti: monomi e grado; monomi simili e riduzione; polinomi e grado; operazion
 | 09 | Dalle parole alle lettere | Storia di una scoperta | Base | 30 | 1249 | 197 | Castrum primae expeditionis |
 | 10 | La macchina delle differenze | Biografia di uno strumento | Applica | 30 | 1255 | 208 | Bolis Oraar |
 | 11 | Tre forme per una buca | Dialogo | Approfondisci | 30 | 1317 | 202 | Naufragium Dumar |
-| 12 | Il profilo dell'arco | Lettura di dati | Applica | 30 | 1131 | 193 | Arcus Lernor |
-| 13 | Vassoi dalla miniera chiusa | Caso della colonia | Approfondisci | 40 | 1143 | 214 | Fodina Veris |
+| 12 | Il profilo dell'arco | Lettura di dati | Applica | 30 | 1145 | 193 | Arcus Lernor |
+| 13 | Vassoi dalla miniera chiusa | Caso della colonia | Approfondisci | 40 | 1142 | 214 | Fodina Veris |
 | 14 | Dove i polinomi si fermano | Modello e limiti | Approfondisci | 35 | 1222 | 215 | Excubitorium Marca |
 | 15 | Tre punti bastano | Ponte fra discipline | Applica | 30 | 1496 | 215 | Saxum Peler |
-| 16 | Una formula per dividere la spesa | Scienza e società | Base | 25 | 1158 | 176 | Excubitorium Lolo |
+| 16 | Una formula per dividere la spesa | Scienza e società | Base | 25 | 1156 | 176 | Excubitorium Lolo |
 | 17 | Le parole dell'algebra | Glossario ragionato | Base | 25 | 919 | 120 | base delle stazioni |
 | 18 | Problemi | Banca di problemi | Applica | 90 | 677 | 540 | base delle stazioni |
 
@@ -1990,12 +1990,12 @@ Concetti: radice quadrata e radice n-esima; indice pari e indice dispari; domini
 | 05 | Il metodo di Erone | Laboratorio rapido | Applica | 30 | 1042 | 178 | Statio tempestatum Marsol |
 | 06 | Quanto lontano dalla cima | Stima di Fermi | Applica | 30 | 1152 | 224 | Monolithus Mifen |
 | 07 | Tre prove in miniera | Dimostrazione | Approfondisci | 40 | 1257 | 184 | Fodina Cari |
-| 08 | Il quaderno delle Domus vitreae Tense | Errore del colono | Base | 25 | 1080 | 127 | Domus vitreae Tense |
+| 08 | Il quaderno delle Domus vitreae Tense | Errore del colono | Base | 25 | 1087 | 127 | Domus vitreae Tense |
 | 09 | La diagonale senza misura comune | Storia di una scoperta | Base | 25 | 1259 | 193 | Castrum primae expeditionis |
 | 10 | Il compasso di proporzione | Biografia di uno strumento | Applica | 30 | 1221 | 234 | Pharus Tone |
 | 11 | Esponenti accanto al relitto | Dialogo | Approfondisci | 30 | 1155 | 184 | Naufragium Vaora |
 | 12 | Cadute dalle creste | Lettura di dati | Applica | 35 | 1234 | 196 | Arenae Ulton |
-| 13 | Le lamiere della Fodina Duli | Caso della colonia | Approfondisci | 40 | 1159 | 230 | Fodina Duli |
+| 13 | Le lamiere della Fodina Duli | Caso della colonia | Approfondisci | 40 | 1158 | 230 | Fodina Duli |
 | 14 | Dove le radici si inceppano | Modello e limiti | Approfondisci | 35 | 1280 | 155 | Excubitorium Rira |
 | 15 | Quanto può crescere un tronco | Ponte fra discipline | Applica | 35 | 1173 | 160 | Silva lapidea Dabe |
 | 16 | Un foglio che si dimezza | Scienza e società | Base | 25 | 1230 | 163 | Excubitorium Elver |
@@ -2004,7 +2004,7 @@ Concetti: radice quadrata e radice n-esima; indice pari e indice dispari; domini
 
 ## 4. Equazioni e sistemi
 
-*In una città adattata su un pianeta vulcanico, dove l'aria è venti volte più densa di quella terrestre, la miniera estrae zolfo e ogni decisione della colonia si traduce in una condizione da rispettare, la colonia impara a scrivere le condizioni come equazioni e sistemi, a risolverli senza perdere soluzioni e a controllare quali soluzioni hanno senso.* Pianeta ECHO-04, area «Algebra ed equazioni». Voci: Ortensia Balestrieri, insegnante della scuola, che chiede sempre quale trasformazione si sta facendo e perché è lecita; Arrigo Sacchetti, vulcanologo dell'avamposto che studia il raffreddamento delle colate; Clelia Tornabuoni, ingegnera della miniera di zolfo, abituata a miscelare minerali di tenore diverso; Romolo Bevilacqua, coltivatore delle serre, che pesa raccolti e sementi con una bilancia a due piatti; Livia Righini, studentessa, che verifica ogni soluzione sostituendola.
+*In una città adattata su un pianeta vulcanico, dove l'aria è quasi sedici volte più densa di quella terrestre, la miniera estrae zolfo e ogni decisione della colonia si traduce in una condizione da rispettare, la colonia impara a scrivere le condizioni come equazioni e sistemi, a risolverli senza perdere soluzioni e a controllare quali soluzioni hanno senso.* Pianeta ECHO-04, area «Algebra ed equazioni». Voci: Ortensia Balestrieri, insegnante della scuola, che chiede sempre quale trasformazione si sta facendo e perché è lecita; Arrigo Sacchetti, vulcanologo dell'avamposto che studia il raffreddamento delle colate; Clelia Tornabuoni, ingegnera della miniera di zolfo, abituata a miscelare minerali di tenore diverso; Romolo Bevilacqua, coltivatore delle serre, che pesa raccolti e sementi con una bilancia a due piatti; Livia Righini, studentessa, che verifica ogni soluzione sostituendola.
 
 Concetti: uguaglianza, identità ed equazione; insieme soluzione; trasformazioni equivalenti; equazioni lineari; equazioni con parametro; equazioni frazionarie e dominio; completamento del quadrato; formula risolutiva e discriminante; relazioni fra coefficienti e radici; equazioni di grado superiore e sostituzione; equazioni con valore assoluto; equazioni irrazionali e verifica; proporzioni; sistemi lineari e posizione delle rette; sostituzione, confronto e riduzione; metodo di Cramer; sistemi non lineari; parametro che cambia il grado; dal testo all'equazione.
 
@@ -2014,15 +2014,15 @@ Concetti: uguaglianza, identità ed equazione; insieme soluzione; trasformazioni
 | 02 | Il bordo del lago di lava | Capitolo di campo | Applica | 45 | 1650 | 130 | Lacus ignis Coros |
 | 03 | La miscela della Fodina Lora | Capitolo di campo | Approfondisci | 50 | 1628 | 126 | Fodina Lora |
 | 04 | La bilancia delle serre | Analogia guidata | Base | 25 | 1202 | 212 | Domus vitreae Solora |
-| 05 | Il livello nel serbatoio sferico | Laboratorio rapido | Applica | 40 | 1242 | 187 | Fodina Duar |
+| 05 | Il livello nel serbatoio sferico | Laboratorio rapido | Applica | 40 | 1241 | 187 | Fodina Duar |
 | 06 | La discesa della Bolis Nemo | Stima di Fermi | Applica | 30 | 1180 | 218 | Bolis Nemo |
 | 07 | Tre prove sotto la cupola crollata | Dimostrazione | Approfondisci | 45 | 1149 | 156 | Observatorium Sedu |
-| 08 | Il registro dell'evacuazione | Errore del colono | Base | 25 | 1096 | 103 | Excubitorium Arne |
+| 08 | Il registro dell'evacuazione | Errore del colono | Base | 25 | 1098 | 103 | Excubitorium Arne |
 | 09 | Dalle bacchette alla regola di Cramer | Storia di una scoperta | Base | 25 | 1035 | 125 | Castrum primae expeditionis |
 | 10 | Il nomogramma della stazione | Biografia di uno strumento | Applica | 30 | 1194 | 182 | Statio tempestatum Camo |
 | 11 | Candidati accanto al relitto | Dialogo | Approfondisci | 30 | 1130 | 131 | Naufragium Verver |
 | 12 | Il profilo della Scaturigo Silcor | Lettura di dati | Applica | 35 | 1095 | 171 | Scaturigo Silcor |
-| 13 | Proteggere i cristalli di Noros | Caso della colonia | Approfondisci | 40 | 1360 | 156 | Crystalli Noros |
+| 13 | Proteggere i cristalli di Noros | Caso della colonia | Approfondisci | 40 | 1362 | 156 | Crystalli Noros |
 | 14 | Quando le equazioni ingannano | Modello e limiti | Approfondisci | 35 | 1314 | 167 | Domus vitreae Rane |
 | 15 | Bilanciare le terrazze di Ulnor | Ponte fra discipline | Applica | 35 | 1069 | 139 | Scalae Ulnor |
 | 16 | Chi paga l'antenna | Scienza e società | Base | 25 | 1231 | 174 | Excubitorium Lidu |
@@ -2039,16 +2039,16 @@ Concetti: ordine e verso della disuguaglianza; trasformazioni che conservano o i
 |---:|---|---|---|---:|---:|---:|---|
 | 01 | Soglie nella colonia sigillata | Capitolo di campo | Base | 45 | 1616 | 132 | Nova Arrili |
 | 02 | Blocchi di ghiaccio alla Fodina Dune | Capitolo di campo | Applica | 45 | 1584 | 106 | Fodina Dune |
-| 03 | La fascia delle Domus vitreae Liva | Capitolo di campo | Approfondisci | 50 | 1575 | 103 | Domus vitreae Liva |
+| 03 | La fascia delle Domus vitreae Liva | Capitolo di campo | Approfondisci | 50 | 1578 | 103 | Domus vitreae Liva |
 | 04 | Lo specchio dell'Excubitorium Paora | Analogia guidata | Base | 25 | 1235 | 160 | Excubitorium Paora |
 | 05 | Gli allarmi della stazione Duli | Laboratorio rapido | Applica | 40 | 1284 | 184 | Statio tempestatum Duli |
 | 06 | Un paracadute impossibile | Stima di Fermi | Applica | 30 | 1204 | 215 | Bolis Tenmar |
 | 07 | Tre prove accanto al relitto Tenmo | Dimostrazione | Approfondisci | 40 | 1123 | 126 | Naufragium Tenmo |
-| 08 | Correzioni sotto la cupola di Moar | Errore del colono | Base | 25 | 1094 | 124 | Observatorium Moar |
+| 08 | Correzioni sotto la cupola di Moar | Errore del colono | Base | 25 | 1100 | 124 | Observatorium Moar |
 | 09 | Pi greco fra due frazioni | Storia di una scoperta | Base | 25 | 1230 | 162 | Pharus Isri |
 | 10 | Il termostato dell'Excubitorium Solmar | Biografia di uno strumento | Applica | 30 | 1322 | 194 | Excubitorium Solmar |
 | 11 | Parametri nelle serre di Arva | Dialogo | Approfondisci | 30 | 1110 | 138 | Domus vitreae Arva |
-| 12 | Gli ultimi anni della Fodina Rine | Lettura di dati | Applica | 35 | 1126 | 181 | Fodina Rine |
+| 12 | Gli ultimi anni della Fodina Rine | Lettura di dati | Applica | 35 | 1125 | 181 | Fodina Rine |
 | 13 | La regione dei siti possibili | Caso della colonia | Approfondisci | 40 | 1226 | 139 | Castrum primae expeditionis |
 | 14 | Soglie che si sfumano | Modello e limiti | Approfondisci | 35 | 1250 | 211 | Scopuli Gisil |
 | 15 | Il margine del Monolithus Lergi | Ponte fra discipline | Applica | 35 | 1160 | 168 | Monolithus Lergi |
@@ -2064,7 +2064,7 @@ Concetti: potenze con esponente intero, negativo e frazionario; proprietà delle
 
 | N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
 |---:|---|---|---|---:|---:|---:|---|
-| 01 | Crescere per moltiplicazione | Capitolo di campo | Base | 40 | 1981 | 216 | Domus vitreae Ismo |
+| 01 | Crescere per moltiplicazione | Capitolo di campo | Base | 40 | 1987 | 216 | Domus vitreae Ismo |
 | 02 | Il logaritmo, l'esponente che si cerca | Capitolo di campo | Applica | 40 | 1639 | 90 | Observatorium Vais |
 | 03 | Il numero e e la crescita continua | Capitolo di campo | Approfondisci | 45 | 1955 | 197 | Monolithus Corbe |
 | 04 | Centoventi dadi radioattivi | Esperimento sul campo | Applica | 45 | 1095 | 113 | Terebra Corter |
@@ -2075,7 +2075,7 @@ Concetti: potenze con esponente intero, negativo e frazionario; proprietà delle
 | 09 | Dimostrare le regole dei logaritmi | Dimostrazione | Approfondisci | 40 | 1277 | 169 | Arcus Osfen |
 | 10 | La perdita della cupola | Caso della colonia | Applica | 40 | 1146 | 126 | Statio Verra |
 | 11 | Il regolo della prima spedizione | Biografia di uno strumento | Base | 30 | 1154 | 85 | Castrum primae expeditionis |
-| 12 | Quanti giorni per riempire le vasche | Stima di Fermi | Base | 20 | 936 | 137 | Arenae Algi |
+| 12 | Quanti giorni per riempire le vasche | Stima di Fermi | Base | 20 | 940 | 139 | Arenae Algi |
 | 13 | Nessuna crescita è esponenziale per sempre | Modello e limiti | Approfondisci | 35 | 1262 | 126 | Polygona Saul |
 | 14 | Il meteorite e le altre esponenziali | Ponte fra discipline | Approfondisci | 35 | 1096 | 77 | Lapis Corqua |
 | 15 | La settimana delle alghe | Diario del primo equipaggio | Applica | 20 | 1280 | 224 | Excubitorium Caver |
@@ -2102,7 +2102,7 @@ Concetti: coordinate cartesiane; distanza fra due punti; punto medio; luogo geom
 | 09 | Da Apollonio a Descartes | Storia di una scoperta | Base | 25 | 1297 | 223 | Castrum primae expeditionis |
 | 10 | Il navigatore iperbolico del relitto | Biografia di uno strumento | Applica | 30 | 1301 | 220 | Naufragium Tenri |
 | 11 | Il fuoco dei riflettori | Dialogo | Approfondisci | 30 | 1101 | 117 | Domus vitreae Arne |
-| 12 | Il profilo di una stromatolite | Lettura di dati | Applica | 35 | 1134 | 177 | Crustae Velul |
+| 12 | Il profilo di una stromatolite | Lettura di dati | Applica | 35 | 1137 | 177 | Crustae Velul |
 | 13 | La strada intorno alla dolina | Caso della colonia | Approfondisci | 40 | 1117 | 133 | Fodina Pamo |
 | 14 | La curva di un arco di roccia | Modello e limiti | Approfondisci | 35 | 1183 | 138 | Arcus Saton |
 | 15 | Le orbite dell'Observatorium Pamo | Ponte fra discipline | Applica | 35 | 1243 | 164 | Observatorium Pamo |
@@ -2127,14 +2127,14 @@ Concetti: funzione, dominio e codominio; immagine; dominio naturale; grafico di 
 | 07 | Tre prove sotto l'arco di Osfen | Dimostrazione | Approfondisci | 40 | 1103 | 137 | Arcus Osfen |
 | 08 | Il quaderno dell'avamposto Mova | Errore del colono | Base | 30 | 1063 | 70 | Excubitorium Mova |
 | 09 | Da Oresme a Dirichlet | Storia di una scoperta | Base | 30 | 1272 | 185 | Observatorium Mardu |
-| 10 | Il registratore del relitto Dudu | Biografia di uno strumento | Applica | 35 | 1257 | 184 | Naufragium Dudu |
+| 10 | Il registratore del relitto Dudu | Biografia di uno strumento | Applica | 35 | 1255 | 184 | Naufragium Dudu |
 | 11 | La luce che fa crescere la foresta | Dialogo | Approfondisci | 35 | 1136 | 97 | Excubitorium Tova |
 | 12 | Il carico del rover di Versol | Lettura di dati | Applica | 35 | 1174 | 71 | Fodina Versol |
-| 13 | Il recinto delle stromatoliti | Caso della colonia | Approfondisci | 40 | 1163 | 154 | Crustae Ulza |
-| 14 | I pinnacoli che si consumano | Modello e limiti | Approfondisci | 35 | 1168 | 166 | Obelisci Silfen |
+| 13 | Il recinto delle stromatoliti | Caso della colonia | Approfondisci | 40 | 1167 | 154 | Crustae Ulza |
+| 14 | I pinnacoli che si consumano | Modello e limiti | Approfondisci | 35 | 1170 | 166 | Obelisci Silfen |
 | 15 | Il masso di Alal come sismometro | Ponte fra discipline | Applica | 35 | 1164 | 178 | Saxum Alal |
-| 16 | Le fasce della tariffa | Scienza e società | Base | 30 | 1081 | 119 | Domus vitreae Tenmo |
-| 17 | Le parole delle funzioni | Glossario ragionato | Base | 25 | 1194 | 90 | base delle stazioni |
+| 16 | Le fasce della tariffa | Scienza e società | Base | 30 | 1083 | 119 | Domus vitreae Tenmo |
+| 17 | Le parole delle funzioni | Glossario ragionato | Base | 25 | 1197 | 90 | base delle stazioni |
 | 18 | Problemi | Banca di problemi | Applica | 90 | 964 | 767 | base delle stazioni |
 
 ## 9. Trigonometria
@@ -2156,9 +2156,9 @@ Concetti: angoli orientati; radianti e lunghezza dell'arco; circonferenza goniom
 | 09 | Dalle corde ai seni | Storia di una scoperta | Base | 30 | 1178 | 154 | Castrum primae expeditionis |
 | 10 | Il sestante del relitto Riri | Biografia di uno strumento | Applica | 35 | 1237 | 125 | Naufragium Riri |
 | 11 | La temperatura delle saline | Dialogo | Approfondisci | 35 | 1160 | 160 | Excubitorium Tomar |
-| 12 | La luce delle serre di Solsol | Lettura di dati | Applica | 35 | 1185 | 117 | Domus vitreae Solsol |
+| 12 | La luce delle serre di Solsol | Lettura di dati | Applica | 35 | 1188 | 117 | Domus vitreae Solsol |
 | 13 | La rampa delle terrazze di Tersil | Caso della colonia | Approfondisci | 40 | 1217 | 134 | Scalae Tersil |
-| 14 | Le tavole della miniera Rais | Modello e limiti | Approfondisci | 35 | 1256 | 173 | Fodina Rais |
+| 14 | Le tavole della miniera Rais | Modello e limiti | Approfondisci | 35 | 1254 | 173 | Fodina Rais |
 | 15 | La deriva della sonda Marca | Ponte fra discipline | Applica | 35 | 1175 | 198 | Bolis Marca |
 | 16 | L'ombra sul cortile della scuola | Scienza e società | Base | 30 | 1221 | 117 | Domus vitreae Solse |
 | 17 | Le parole della trigonometria | Glossario ragionato | Base | 25 | 1196 | 51 | base delle stazioni |
@@ -2172,7 +2172,7 @@ Concetti: principio del prodotto; disposizioni; permutazioni; permutazioni con r
 
 | N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
 |---:|---|---|---|---:|---:|---:|---|
-| 01 | I codici della sala radio | Capitolo di campo | Base | 45 | 1539 | 105 | Nova Solismar |
+| 01 | I codici della sala radio | Capitolo di campo | Base | 45 | 1542 | 105 | Nova Solismar |
 | 02 | L'allarme comune con il villaggio | Capitolo di campo | Applica | 45 | 1500 | 113 | Pagus Luqeok |
 | 03 | I filtri della miniera Pane | Capitolo di campo | Approfondisci | 50 | 1543 | 89 | Fodina Pane |
 | 04 | L'urna dei giorni simili | Analogia guidata | Base | 30 | 1158 | 109 | Statio tempestatum Risol |
@@ -2180,15 +2180,15 @@ Concetti: principio del prodotto; disposizioni; permutazioni; permutazioni con r
 | 06 | Quanti abitanti sulle stromatoliti | Stima di Fermi | Applica | 35 | 1147 | 130 | Crustae Fenza |
 | 07 | Tre prove sotto l'arco di Alcor | Dimostrazione | Approfondisci | 40 | 1006 | 116 | Arcus Alcor |
 | 08 | Sei errori nel registro di Ismar | Errore del colono | Base | 30 | 1073 | 99 | Excubitorium Ismar |
-| 09 | Dalla posta interrotta alla legge dei grandi numeri | Storia di una scoperta | Base | 30 | 1287 | 148 | Observatorium Paora |
-| 10 | Il bit di parità del faro Tover | Biografia di uno strumento | Applica | 35 | 1238 | 160 | Pharus Tover |
+| 09 | Dalla posta interrotta alla legge dei grandi numeri | Storia di una scoperta | Base | 30 | 1289 | 148 | Observatorium Paora |
+| 10 | Il bit di parità del faro Tover | Biografia di uno strumento | Applica | 35 | 1241 | 160 | Pharus Tover |
 | 11 | Il livello del mare all'avamposto Riva | Dialogo | Approfondisci | 35 | 1269 | 264 | Excubitorium Riva |
 | 12 | Due metodi nelle serre di Elva | Lettura di dati | Applica | 35 | 1304 | 202 | Domus vitreae Elva |
 | 13 | Il registratore del relitto Oraten | Caso della colonia | Approfondisci | 40 | 1183 | 151 | Naufragium Oraten |
 | 14 | Il masso di Terfen e gli eventi rari | Modello e limiti | Approfondisci | 35 | 1151 | 149 | Saxum Terfen |
 | 15 | Il cammino a caso nelle terrazze di Silqua | Ponte fra discipline | Applica | 35 | 1178 | 138 | Scalae Silqua |
 | 16 | Il sorteggio degli orti di Riis | Scienza e società | Base | 30 | 1143 | 110 | Domus vitreae Riis |
-| 17 | Le parole del caso e dei dati | Glossario ragionato | Base | 25 | 1365 | 63 | base delle stazioni |
+| 17 | Le parole del caso e dei dati | Glossario ragionato | Base | 25 | 1363 | 63 | base delle stazioni |
 | 18 | Problemi | Banca di problemi | Applica | 90 | 980 | 787 | base delle stazioni |
 
 ## 11. Geometria elementare
@@ -2203,18 +2203,18 @@ Concetti: rette parallele e trasversali; somma degli angoli di un triangolo; dis
 | 02 | Ombre nette alla miniera Neel | Capitolo di campo | Applica | 45 | 1593 | 145 | Fodina Neel |
 | 03 | Cupole e tunnel nelle serre di Orato | Capitolo di campo | Approfondisci | 50 | 1530 | 137 | Domus vitreae Orato |
 | 04 | Le lastre del monolite Rinbe | Analogia guidata | Base | 30 | 1147 | 145 | Monolithus Rinbe |
-| 05 | Il volume del cratere Ulmi | Laboratorio rapido | Applica | 40 | 1167 | 159 | Crater Ulmi |
+| 05 | Il volume del cratere Ulmi | Laboratorio rapido | Applica | 40 | 1168 | 159 | Crater Ulmi |
 | 06 | Quanto pesa un cristallo di Dasil | Stima di Fermi | Applica | 35 | 1166 | 113 | Crystalli Dasil |
 | 07 | Tre prove sul binario dell'osservatorio | Dimostrazione | Approfondisci | 40 | 1271 | 110 | Observatorium Ramar |
 | 08 | Il progetto di riparazione dell'avamposto Isar | Errore del colono | Base | 30 | 1100 | 98 | Excubitorium Isar |
-| 09 | Dai campi del Nilo agli indivisibili | Storia di una scoperta | Base | 30 | 1154 | 110 | Castrum primae expeditionis |
+| 09 | Dai campi del Nilo agli indivisibili | Storia di una scoperta | Base | 30 | 1155 | 110 | Castrum primae expeditionis |
 | 10 | La corda a dodici nodi dell'avamposto Dune | Biografia di uno strumento | Applica | 35 | 1161 | 114 | Excubitorium Dune |
 | 11 | Le colonne dell'avamposto Tenne | Dialogo | Approfondisci | 35 | 1230 | 175 | Excubitorium Tenne |
-| 12 | I frammenti del relitto Toora | Lettura di dati | Applica | 35 | 1211 | 183 | Naufragium Toora |
+| 12 | I frammenti del relitto Toora | Lettura di dati | Applica | 35 | 1208 | 183 | Naufragium Toora |
 | 13 | I serbatoi della miniera Neri | Caso della colonia | Approfondisci | 40 | 1198 | 140 | Fodina Neri |
-| 14 | Triangoli troppo grandi al faro Solis | Modello e limiti | Approfondisci | 35 | 1179 | 183 | Pharus Solis |
+| 14 | Triangoli troppo grandi al faro Solis | Modello e limiti | Approfondisci | 35 | 1182 | 183 | Pharus Solis |
 | 15 | Perché l'arco di Dasil resta piccolo | Ponte fra discipline | Applica | 35 | 1099 | 122 | Arcus Dasil |
-| 16 | Dividere il pavimento delle serre di Lilo | Scienza e società | Base | 30 | 1202 | 156 | Domus vitreae Lilo |
+| 16 | Dividere il pavimento delle serre di Lilo | Scienza e società | Base | 30 | 1203 | 156 | Domus vitreae Lilo |
 | 17 | Le parole delle figure | Glossario ragionato | Base | 25 | 1340 | 54 | base delle stazioni |
 | 18 | Problemi | Banca di problemi | Applica | 90 | 842 | 647 | base delle stazioni |
 
@@ -2261,13 +2261,13 @@ Concetti: grandezze, unità e scale; eliminazione e matrici; vettori e combinazi
 | 06 | La massa dei seracchi di Tervel | Stima di Fermi | Applica | 35 | 1207 | 119 | Scopuli Tervel |
 | 07 | Tre prove ai piedi del monolite Velgi | Dimostrazione | Approfondisci | 40 | 1171 | 137 | Monolithus Velgi |
 | 08 | I calcoli dell'avamposto Vali | Errore del colono | Base | 30 | 1269 | 83 | Excubitorium Vali |
-| 09 | Dalle bacchette di calcolo a Cerere | Storia di una scoperta | Base | 30 | 1220 | 133 | Castrum primae expeditionis |
+| 09 | Dalle bacchette di calcolo a Cerere | Storia di una scoperta | Base | 30 | 1219 | 133 | Castrum primae expeditionis |
 | 10 | La camera della stazione Marlo | Biografia di uno strumento | Applica | 35 | 1088 | 109 | Statio tempestatum Marlo |
 | 11 | L'energia della stazione Dulo | Dialogo | Approfondisci | 35 | 1109 | 128 | Statio tempestatum Dulo |
-| 12 | La scia del relitto Caora | Lettura di dati | Applica | 35 | 1029 | 144 | Naufragium Caora |
+| 12 | La scia del relitto Caora | Lettura di dati | Applica | 35 | 1032 | 144 | Naufragium Caora |
 | 13 | L'acqua della miniera Marora | Caso della colonia | Approfondisci | 40 | 1227 | 136 | Fodina Marora |
-| 14 | Sei limiti davanti ai ragni di Micor | Modello e limiti | Approfondisci | 35 | 1250 | 129 | Aranei Micor |
-| 15 | Il reticolo dei cristalli di Corbe | Ponte fra discipline | Applica | 35 | 1138 | 143 | Crystalli Corbe |
+| 14 | Sei limiti davanti ai ragni di Micor | Modello e limiti | Approfondisci | 35 | 1251 | 129 | Aranei Micor |
+| 15 | Il reticolo dei cristalli di Corbe | Ponte fra discipline | Applica | 35 | 1136 | 143 | Crystalli Corbe |
 | 16 | Un ripetitore al posto del faro Liver | Scienza e società | Base | 30 | 1366 | 153 | Pharus Liver |
 | 17 | Le parole delle matrici e dei vincoli | Glossario ragionato | Base | 25 | 1260 | 107 | base delle stazioni |
 | 18 | Problemi | Banca di problemi | Applica | 90 | 711 | 566 | base delle stazioni |
@@ -2292,16 +2292,16 @@ Concetti: congruenze e classi di resti; operazioni modulo n; algoritmo di Euclid
 | 10 | Le etichette della Fodina Casol | Biografia di uno strumento | Applica | 40 | 1112 | 152 | Fodina Casol |
 | 11 | L'ultima trasmissione della Bolis Ridu | Dialogo | Approfondisci | 35 | 1044 | 129 | Bolis Ridu |
 | 12 | La luce sui banconi delle Domus vitreae Isto II | Lettura di dati | Applica | 45 | 1251 | 127 | Domus vitreae Isto II |
-| 13 | Il codice della Fodina Elto | Caso della colonia | Approfondisci | 45 | 1188 | 139 | Fodina Elto |
+| 13 | Il codice della Fodina Elto | Caso della colonia | Approfondisci | 45 | 1185 | 139 | Fodina Elto |
 | 14 | Sei limiti sotto l'Arcus Zasa | Modello e limiti | Approfondisci | 40 | 1171 | 131 | Arcus Zasa |
 | 15 | Le simmetrie dei cristalli di Ulter | Ponte fra discipline | Applica | 40 | 1179 | 113 | Crystalli Ulter |
-| 16 | Il voto delle Domus vitreae Nepa | Scienza e società | Base | 35 | 1243 | 160 | Domus vitreae Nepa |
+| 16 | Il voto delle Domus vitreae Nepa | Scienza e società | Base | 35 | 1245 | 160 | Domus vitreae Nepa |
 | 17 | Le parole dei resti e dei polinomi | Glossario ragionato | Base | 25 | 1461 | 122 | base delle stazioni |
 | 18 | Problemi | Banca di problemi | Applica | 90 | 903 | 752 | base delle stazioni |
 
 ## 17. Limiti, variazione e accumulazione
 
-*In una città adattata su un pianeta caldo e vulcanico, con un'aria poco più densa di quella terrestre, laghi di lava, geyser e aurore, attorno a una stella arancione vicinissima che dà un anno di poche settimane, la colonia impara a controllare un'approssimazione con una precisione fissata in anticipo, a leggere la variazione istantanea come derivata e a ricostruire una grandezza accumulata con l'integrale e con le equazioni differenziali.* Pianeta ECHO-17, area «Funzioni e variazione». Voci: Gilberta Mazzocchi, insegnante della scuola, che davanti a ogni approssimazione chiede quale errore si stia promettendo; Tarcisio Pignatelli, tecnico che cura i processori atmosferici, i serbatoi e gli impianti di raffreddamento della città; Olimpia Sbaraglia, vulcanologa dell'avamposto che studia i coni vulcanici e il lago di lava; Venanzio Ruggerini, responsabile della miniera che estrae minerale ricco di zolfo; Ninfa Bellagamba, studentessa che a ogni formula chiede che cosa succede quando una grandezza diventa molto piccola o molto grande.
+*In una città adattata su un pianeta caldo e vulcanico, con una pressione dell'aria poco superiore a quella terrestre, laghi di lava, geyser e aurore, attorno a una stella arancione vicinissima che dà un anno di poche settimane, la colonia impara a controllare un'approssimazione con una precisione fissata in anticipo, a leggere la variazione istantanea come derivata e a ricostruire una grandezza accumulata con l'integrale e con le equazioni differenziali.* Pianeta ECHO-17, area «Funzioni e variazione». Voci: Gilberta Mazzocchi, insegnante della scuola, che davanti a ogni approssimazione chiede quale errore si stia promettendo; Tarcisio Pignatelli, tecnico che cura i processori atmosferici, i serbatoi e gli impianti di raffreddamento della città; Olimpia Sbaraglia, vulcanologa dell'avamposto che studia i coni vulcanici e il lago di lava; Venanzio Ruggerini, responsabile della miniera che estrae minerale ricco di zolfo; Ninfa Bellagamba, studentessa che a ogni formula chiede che cosa succede quando una grandezza diventa molto piccola o molto grande.
 
 Concetti: convergenza e tolleranza; limite di una funzione; completezza dei reali; continuità e teorema dei valori intermedi; massimi e minimi su un intervallo chiuso; derivata come approssimazione lineare; regole di derivazione e regola della catena; teorema del valor medio e stime; derivata seconda e convessità; formula di Taylor e ordine dell'errore; esponenziale e legge di composizione; somme di Riemann e integrale; teorema fondamentale del calcolo; sostituzione e integrazione per parti; equazioni differenziali del primo ordine; equazioni separabili, esistenza e unicità; oscillazioni ed equazioni del secondo ordine; derivate parziali e gradiente.
 
@@ -2315,15 +2315,15 @@ Concetti: convergenza e tolleranza; limite di una funzione; completezza dei real
 | 06 | La corsa delle Arenae Saza | Stima di Fermi | Applica | 40 | 1219 | 161 | Arenae Saza |
 | 07 | Tre prove davanti al Monolithus Quada | Dimostrazione | Approfondisci | 45 | 1115 | 115 | Monolithus Quada |
 | 08 | I quaderni dell'Excubitorium Elli | Errore del colono | Base | 35 | 1057 | 132 | Excubitorium Elli |
-| 09 | Da Archimede a Riemann | Storia di una scoperta | Base | 35 | 1103 | 151 | Castrum primae expeditionis |
+| 09 | Da Archimede a Riemann | Storia di una scoperta | Base | 35 | 1113 | 161 | Castrum primae expeditionis |
 | 10 | L'accelerometro del rover della Fodina Lose | Biografia di uno strumento | Applica | 40 | 1182 | 154 | Fodina Lose |
 | 11 | Il paracadute della Bolis Loel | Dialogo | Approfondisci | 35 | 1141 | 132 | Bolis Loel |
 | 12 | La curva di luce dell'Observatorium Marmar | Lettura di dati | Applica | 45 | 1293 | 151 | Observatorium Marmar |
-| 13 | Il serbatoio della Fodina Marora | Caso della colonia | Approfondisci | 45 | 1304 | 161 | Fodina Marora |
+| 13 | Il serbatoio della Fodina Marora | Caso della colonia | Approfondisci | 45 | 1303 | 161 | Fodina Marora |
 | 14 | Sei limiti fra gli Obelisci Ulter | Modello e limiti | Approfondisci | 40 | 1198 | 158 | Obelisci Ulter |
 | 15 | Il sismometro accanto al Saxum Velsil | Ponte fra discipline | Applica | 40 | 1220 | 114 | Saxum Velsil |
-| 16 | L'acqua delle Domus vitreae Casol | Scienza e società | Base | 35 | 1240 | 170 | Domus vitreae Casol |
-| 17 | Le parole dei limiti e delle variazioni | Glossario ragionato | Base | 25 | 1365 | 141 | base delle stazioni |
+| 16 | L'acqua delle Domus vitreae Casol | Scienza e società | Base | 35 | 1241 | 170 | Domus vitreae Casol |
+| 17 | Le parole dei limiti e delle variazioni | Glossario ragionato | Base | 25 | 1370 | 141 | base delle stazioni |
 | 18 | Problemi | Banca di problemi | Applica | 90 | 715 | 502 | base delle stazioni |
 
 ## 18. Radici, campi e nuovi sistemi numerici
@@ -2335,7 +2335,7 @@ Concetti: frazioni continue e convergenti; equazione di Pell e discesa; campi qu
 | N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
 |---:|---|---|---|---:|---:|---:|---|
 | 01 | La diagonale della sala comune | Capitolo di campo | Base | 50 | 1637 | 124 | Colonia Vasene |
-| 02 | I telai cubici delle serre di Vasol | Capitolo di campo | Applica | 50 | 1600 | 177 | Domus vitreae Vasol |
+| 02 | I telai cubici delle serre di Vasol | Capitolo di campo | Applica | 50 | 1603 | 177 | Domus vitreae Vasol |
 | 03 | I picchetti dell'avamposto Cael | Capitolo di campo | Approfondisci | 55 | 1553 | 162 | Excubitorium Cael |
 | 04 | I tronchi della foresta pietrificata di Sarin | Analogia guidata | Base | 35 | 1206 | 112 | Silva lapidea Sarin |
 | 05 | I tiranti della miniera Tose | Laboratorio rapido | Applica | 45 | 1176 | 123 | Fodina Tose |
@@ -2345,8 +2345,8 @@ Concetti: frazioni continue e convergenti; equazione di Pell e discesa; campi qu
 | 09 | Da Brahmagupta a Hensel | Storia di una scoperta | Base | 35 | 1141 | 113 | Castrum primae expeditionis |
 | 10 | Il compasso graduato dell'osservatorio Duse | Biografia di uno strumento | Applica | 40 | 1263 | 159 | Observatorium Duse |
 | 11 | Il contatore della sonda Rane | Dialogo | Approfondisci | 35 | 1168 | 105 | Bolis Rane |
-| 12 | Il calendario della stazione Toto | Lettura di dati | Applica | 45 | 1225 | 168 | Statio tempestatum Toto |
-| 13 | Un serbatoio doppio per la miniera Raten | Caso della colonia | Approfondisci | 45 | 1251 | 143 | Fodina Raten |
+| 12 | Il calendario della stazione Toto | Lettura di dati | Applica | 45 | 1227 | 168 | Statio tempestatum Toto |
+| 13 | Un serbatoio doppio per la miniera Raten | Caso della colonia | Approfondisci | 45 | 1259 | 150 | Fodina Raten |
 | 14 | Sei limiti attorno ai camini di Osos | Modello e limiti | Approfondisci | 40 | 1312 | 149 | Obelisci Osos |
 | 15 | Le terne pitagoriche sotto l'arco di Terfen | Ponte fra discipline | Applica | 40 | 1138 | 125 | Arcus Terfen |
 | 16 | I fogli delle serre di Pamar | Scienza e società | Base | 35 | 1184 | 129 | Domus vitreae Pamar |
@@ -2370,13 +2370,13 @@ Concetti: coniche e forme quadratiche; celle di Voronoi; retta di Eulero; punti 
 | 07 | Tre prove sotto il monolite Pegi | Dimostrazione | Approfondisci | 45 | 1126 | 146 | Monolithus Pegi |
 | 08 | I quaderni impolverati dell'avamposto Vamar | Errore del colono | Base | 35 | 1118 | 130 | Excubitorium Vamar |
 | 09 | Da Desargues a Mandelbrot | Storia di una scoperta | Base | 35 | 1130 | 116 | Castrum primae expeditionis |
-| 10 | L'astrolabio dell'osservatorio Isne | Biografia di uno strumento | Applica | 40 | 1220 | 132 | Observatorium Isne |
+| 10 | L'astrolabio dell'osservatorio Isne | Biografia di uno strumento | Applica | 40 | 1231 | 132 | Observatorium Isne |
 | 11 | I comandi della sonda Orase | Dialogo | Approfondisci | 35 | 1142 | 120 | Bolis Orase |
 | 12 | I vortici della stazione Rase | Lettura di dati | Applica | 45 | 1138 | 103 | Statio tempestatum Rase |
-| 13 | Il binario curvo della miniera Elra | Caso della colonia | Approfondisci | 45 | 1191 | 87 | Fodina Elra |
+| 13 | Il binario curvo della miniera Elra | Caso della colonia | Approfondisci | 45 | 1193 | 87 | Fodina Elra |
 | 14 | Sei limiti fra i camini di Bebe | Modello e limiti | Approfondisci | 40 | 1238 | 128 | Obelisci Bebe |
 | 15 | Le simmetrie dei cristalli di Fenton | Ponte fra discipline | Applica | 40 | 1120 | 142 | Crystalli Fenton |
-| 16 | I rifugi e le serre di Riri | Scienza e società | Base | 35 | 1189 | 159 | Domus vitreae Riri |
+| 16 | I rifugi e le serre di Riri | Scienza e società | Base | 35 | 1192 | 159 | Domus vitreae Riri |
 | 17 | Le parole delle trasformazioni | Glossario ragionato | Base | 25 | 1398 | 140 | base delle stazioni |
 | 18 | Problemi | Banca di problemi | Applica | 90 | 995 | 776 | base delle stazioni |
 
@@ -2399,8 +2399,8 @@ Concetti: valore atteso e linearità; varianza e indipendenza; passeggiata aleat
 | 09 | Da Pascal a Ulam | Storia di una scoperta | Base | 35 | 1092 | 118 | Castrum primae expeditionis |
 | 10 | Il contatore di fotoni dell'osservatorio Semar | Biografia di uno strumento | Applica | 40 | 1091 | 135 | Observatorium Semar |
 | 11 | La telemetria della sonda Elpa | Dialogo | Approfondisci | 35 | 1190 | 181 | Bolis Elpa |
-| 12 | I giorni di polvere della stazione Lira | Lettura di dati | Applica | 40 | 1097 | 133 | Statio tempestatum Lira |
-| 13 | La chiusura della miniera Tori | Caso della colonia | Approfondisci | 45 | 1077 | 107 | Fodina Tori |
+| 12 | I giorni di polvere della stazione Lira | Lettura di dati | Applica | 40 | 1109 | 133 | Statio tempestatum Lira |
+| 13 | La chiusura della miniera Tori | Caso della colonia | Approfondisci | 45 | 1076 | 107 | Fodina Tori |
 | 14 | I confini dei modelli fra i camini di Silal | Modello e limiti | Approfondisci | 45 | 1283 | 107 | Obelisci Silal |
 | 15 | I granelli delle barcane di Osrin | Ponte fra discipline | Applica | 40 | 1186 | 119 | Arenae Osrin |
 | 16 | Il fungo delle serre di Padu | Scienza e società | Base | 35 | 1064 | 147 | Domus vitreae Padu |
@@ -2426,13 +2426,13 @@ Concetti: orbite e punti fissi; costruzione a ragnatela; contrazioni e stime del
 | 09 | Dalle tavolette babilonesi al caos | Storia di una scoperta | Base | 35 | 1168 | 126 | Castrum primae expeditionis |
 | 10 | Il calcolatore di orbite dell'osservatorio Arca | Biografia di uno strumento | Applica | 40 | 1184 | 137 | Observatorium Arca |
 | 11 | Il software della sonda Duver | Dialogo | Approfondisci | 35 | 1105 | 97 | Bolis Duver |
-| 12 | Il termometro della stazione Elsol | Lettura di dati | Applica | 40 | 1176 | 137 | Statio tempestatum Elsol |
-| 13 | Le pompe della miniera Riri | Caso della colonia | Approfondisci | 45 | 1097 | 136 | Fodina Riri |
+| 12 | Il termometro della stazione Elsol | Lettura di dati | Applica | 40 | 1175 | 137 | Statio tempestatum Elsol |
+| 13 | Le pompe della miniera Riri | Caso della colonia | Approfondisci | 45 | 1096 | 136 | Fodina Riri |
 | 14 | Sei confini sulle terrazze di Velza | Modello e limiti | Approfondisci | 45 | 1289 | 129 | Scalae Velza |
 | 15 | Dalle iterazioni all'apprendimento automatico | Ponte fra discipline | Applica | 40 | 1180 | 117 | Excubitorium Verora |
 | 16 | La decisione sulle serre di Solse | Scienza e società | Base | 35 | 1158 | 136 | Domus vitreae Solse |
 | 17 | Le parole delle iterazioni | Glossario ragionato | Base | 25 | 1639 | 88 | base delle stazioni |
-| 18 | Problemi | Banca di problemi | Applica | 90 | 949 | 681 | base delle stazioni |
+| 18 | Problemi | Banca di problemi | Applica | 90 | 950 | 681 | base delle stazioni |
 
 ## 22. Onde, frequenze e ricostruzione
 
@@ -2447,14 +2447,14 @@ Concetti: radici dell'unità e ortogonalità; trasformata discreta di Fourier; r
 | 03 | I raggi X sui cristalli di Lervel | Capitolo di campo | Approfondisci | 55 | 1518 | 156 | Crystalli Lervel |
 | 04 | Il ricevitore del faro Isver | Analogia guidata | Base | 35 | 1152 | 134 | Pharus Isver |
 | 05 | Il vaglio vibrante della miniera Tenmar | Laboratorio rapido | Applica | 45 | 1152 | 117 | Fodina Tenmar |
-| 06 | Il calore nel fondo del cratere Ossa | Stima di Fermi | Applica | 40 | 1142 | 104 | Crater Ossa |
+| 06 | Il calore nel fondo del cratere Ossa | Stima di Fermi | Applica | 40 | 1141 | 104 | Crater Ossa |
 | 07 | Tre identità sotto il monolite Zaza | Dimostrazione | Approfondisci | 50 | 1102 | 122 | Monolithus Zaza |
 | 08 | I quaderni salati dell'avamposto Arra | Errore del colono | Base | 35 | 1095 | 106 | Excubitorium Arra |
 | 09 | Dal calore di Fourier ai cristalli dei Bragg | Storia di una scoperta | Base | 35 | 1132 | 127 | Castrum primae expeditionis |
 | 10 | Il fotometro dell'osservatorio Lora | Biografia di uno strumento | Applica | 40 | 1117 | 117 | Observatorium Lora |
 | 11 | La discesa della sonda Moca | Dialogo | Approfondisci | 35 | 1255 | 172 | Bolis Moca |
 | 12 | Le sonde nel suolo della stazione Raora | Lettura di dati | Applica | 40 | 1114 | 130 | Statio tempestatum Raora |
-| 13 | Il guasto nascosto della miniera Vaora | Caso della colonia | Approfondisci | 45 | 1205 | 162 | Fodina Vaora |
+| 13 | Il guasto nascosto della miniera Vaora | Caso della colonia | Approfondisci | 45 | 1204 | 162 | Fodina Vaora |
 | 14 | Sei cautele fra i camini di Norton | Modello e limiti | Approfondisci | 45 | 1260 | 141 | Obelisci Norton |
 | 15 | Le increspature delle barcane di Lerbe | Ponte fra discipline | Applica | 40 | 1128 | 123 | Arenae Lerbe |
 | 16 | Un'antenna sulle serre di Islo | Scienza e società | Base | 35 | 1134 | 151 | Domus vitreae Islo |
@@ -2481,10 +2481,10 @@ Concetti: grafo pesato e matrice laplaciana; matrice di incidenza e fattorizzazi
 | 10 | Il ponte di misura della stazione Ardu | Biografia di uno strumento | Applica | 40 | 1124 | 175 | Statio tempestatum Ardu |
 | 11 | Fra i cavi del relitto Arne | Dialogo | Approfondisci | 35 | 1148 | 161 | Naufragium Arne |
 | 12 | Il quoziente delle serre di Line | Lettura di dati | Applica | 40 | 1267 | 226 | Domus vitreae Line |
-| 13 | L'aria della miniera Moel | Caso della colonia | Approfondisci | 45 | 1490 | 207 | Fodina Moel |
-| 14 | I limiti dei bilanci accanto alla sorgente Mifen | Modello e limiti | Approfondisci | 40 | 1242 | 205 | Scaturigo Mifen |
+| 13 | L'aria della miniera Moel | Caso della colonia | Approfondisci | 45 | 1489 | 207 | Fodina Moel |
+| 14 | I limiti dei bilanci accanto alla sorgente Mifen | Modello e limiti | Approfondisci | 40 | 1244 | 205 | Scaturigo Mifen |
 | 15 | Le strategie degli animali all'avamposto Verar | Ponte fra discipline | Applica | 40 | 1171 | 141 | Excubitorium Verar |
-| 16 | Un cavo nuovo presso le serre di Lover | Scienza e società | Base | 35 | 1125 | 194 | Domus vitreae Lover |
+| 16 | Un cavo nuovo presso le serre di Lover | Scienza e società | Base | 35 | 1124 | 194 | Domus vitreae Lover |
 | 17 | Le parole delle reti e dei bilanci | Glossario ragionato | Base | 25 | 1955 | 181 | base delle stazioni |
 | 18 | Problemi | Banca di problemi | Applica | 90 | 1073 | 822 | base delle stazioni |
 
@@ -2496,7 +2496,7 @@ Concetti: dimensioni e omogeneità delle leggi; gruppi adimensionali e teorema d
 
 | N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
 |---:|---|---|---|---:|---:|---:|---|
-| 01 | Il pendolo del nodo di comando | Capitolo di campo | Base | 50 | 1879 | 296 | Nova Vertomo |
+| 01 | Il pendolo del nodo di comando | Capitolo di campo | Base | 50 | 1878 | 296 | Nova Vertomo |
 | 02 | La luce nelle vasche delle serre di Tenva | Capitolo di campo | Applica | 55 | 1589 | 213 | Domus vitreae Tenva |
 | 03 | Le orbite dall'osservatorio Marver | Capitolo di campo | Approfondisci | 55 | 1516 | 188 | Observatorium Marver |
 | 04 | Due stanze e le lame di Ulnor | Analogia guidata | Base | 35 | 1093 | 167 | Paenitentes Ulnor |
@@ -2507,7 +2507,7 @@ Concetti: dimensioni e omogeneità delle leggi; gruppi adimensionali e teorema d
 | 09 | Da Keplero a Sørensen | Storia di una scoperta | Base | 35 | 1068 | 145 | Castrum primae expeditionis |
 | 10 | L'elettrodo delle serre di Dumo | Biografia di uno strumento | Applica | 40 | 1090 | 152 | Domus vitreae Dumo |
 | 11 | L'aria attraversata dalla sonda Elver | Dialogo | Approfondisci | 35 | 1216 | 152 | Bolis Elver |
-| 12 | Le lune dell'osservatorio Camar | Lettura di dati | Applica | 40 | 1176 | 126 | Observatorium Camar |
+| 12 | Le lune dell'osservatorio Camar | Lettura di dati | Applica | 40 | 1191 | 126 | Observatorium Camar |
 | 13 | L'acqua acida della miniera Dumar | Caso della colonia | Approfondisci | 45 | 1280 | 206 | Fodina Dumar |
 | 14 | I limiti dell'equilibrio fra i ragni di Daul | Modello e limiti | Approfondisci | 40 | 1268 | 238 | Aranei Daul |
 | 15 | La vita viscosa studiata all'avamposto Pase | Ponte fra discipline | Applica | 40 | 1131 | 204 | Excubitorium Pase |
@@ -2528,19 +2528,19 @@ Concetti: approssimazione armonica di un minimo; oscillatore armonico ed energia
 | 03 | Le bande dell'aria sopra la stazione Vapa | Capitolo di campo | Approfondisci | 55 | 1691 | 167 | Statio tempestatum Vapa |
 | 04 | Le onde nelle vasche di Fenda | Analogia guidata | Base | 30 | 1133 | 162 | Scalae Fenda |
 | 05 | Le molle recuperate dal relitto Sene | Laboratorio rapido | Applica | 45 | 1126 | 110 | Naufragium Sene |
-| 06 | Le vibrazioni dell'acqua della sorgente Quaqua | Stima di Fermi | Applica | 35 | 1232 | 128 | Scaturigo Quaqua |
+| 06 | Le vibrazioni dell'acqua della sorgente Quaqua | Stima di Fermi | Applica | 35 | 1234 | 128 | Scaturigo Quaqua |
 | 07 | Tre dimostrazioni fra le stromatoliti di Ulton | Dimostrazione | Approfondisci | 40 | 1055 | 181 | Crustae Ulton |
 | 08 | Gli appunti allagati dell'avamposto Neel | Errore del colono | Base | 30 | 1061 | 137 | Excubitorium Neel |
 | 09 | Da Hooke a Born | Storia di una scoperta | Base | 30 | 1052 | 128 | Castrum primae expeditionis |
 | 10 | L'orologio al quarzo dell'osservatorio Duora | Biografia di uno strumento | Applica | 35 | 1119 | 98 | Observatorium Duora |
 | 11 | Il paracadute della sonda Toar | Dialogo | Approfondisci | 35 | 1101 | 163 | Bolis Toar |
 | 12 | Il pennone della stazione Isse | Lettura di dati | Applica | 40 | 1106 | 83 | Statio tempestatum Isse |
-| 13 | La pompa della miniera Rica | Caso della colonia | Approfondisci | 40 | 1083 | 113 | Fodina Rica |
+| 13 | La pompa della miniera Rica | Caso della colonia | Approfondisci | 40 | 1082 | 113 | Fodina Rica |
 | 14 | I confini dei modelli fra i telai di Liar | Modello e limiti | Approfondisci | 40 | 1159 | 153 | Domus vitreae Liar |
 | 15 | Le proteine del sale all'avamposto Nemo | Ponte fra discipline | Applica | 35 | 1115 | 152 | Excubitorium Nemo |
 | 16 | Una passerella verso le serre di Liis | Scienza e società | Base | 30 | 1070 | 148 | Domus vitreae Liis |
 | 17 | Le parole delle oscillazioni e dei livelli | Glossario ragionato | Base | 25 | 1750 | 128 | base delle stazioni |
-| 18 | Problemi | Banca di problemi | Applica | 90 | 1130 | 877 | base delle stazioni |
+| 18 | Problemi | Banca di problemi | Applica | 90 | 1128 | 877 | base delle stazioni |
 
 ## 26. Misure, unità e incertezza
 
@@ -2550,15 +2550,15 @@ Concetti: grandezze fisiche e unità di misura; Sistema internazionale e costant
 
 | N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
 |---:|---|---|---|---:|---:|---:|---|
-| 01 | Che cosa significa misurare | Capitolo di campo | Base | 40 | 1696 | 179 | Appulsus Arse |
+| 01 | Che cosa significa misurare | Capitolo di campo | Base | 40 | 1695 | 179 | Appulsus Arse |
 | 02 | Quanto ci si può fidare di un numero | Capitolo di campo | Applica | 45 | 1555 | 200 | Statio tempestatum Marra |
-| 03 | Dalle misure al modello | Capitolo di campo | Approfondisci | 50 | 1578 | 189 | Monolithus Beul |
+| 03 | Dalle misure al modello | Capitolo di campo | Approfondisci | 50 | 1581 | 189 | Monolithus Beul |
 | 04 | Misurare il giorno con un'ombra | Progetto di misura | Approfondisci | 45 | 1130 | 198 | Observatorium Pali |
 | 05 | Venti misure di un perno | Lettura di dati | Applica | 35 | 1112 | 243 | Excubitorium Liri |
 | 06 | Il righello che cade | Laboratorio rapido | Base | 30 | 1170 | 99 | Cippus Lersa |
 | 07 | Quanta polvere cade dal cielo | Stima di Fermi | Applica | 25 | 1102 | 114 | Lapis Tonul |
 | 08 | Perché le incertezze si sommano in quadratura | Dimostrazione | Approfondisci | 40 | 986 | 167 | Saxum Quasil |
-| 09 | Libbre o newton | Errore del colono | Base | 30 | 1000 | 176 | Naufragium Arel |
+| 09 | Libbre o newton | Errore del colono | Base | 30 | 998 | 176 | Naufragium Arel |
 | 10 | Il nonio e il freddo | Biografia di uno strumento | Applica | 35 | 1091 | 131 | Terebra Silal |
 | 11 | Un metro tagliato sul meridiano | Storia di una scoperta | Base | 30 | 1201 | 198 | Castrum primae expeditionis |
 | 12 | Quando la media inganna | Modello e limiti | Approfondisci | 40 | 1206 | 203 | Bolis Marora |
@@ -2578,14 +2578,14 @@ Concetti: grandezze scalari e grandezze vettoriali; modulo, direzione e verso; c
 | N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
 |---:|---|---|---|---:|---:|---:|---|
 | 01 | Frecce sulla sabbia | Capitolo di campo | Base | 45 | 1988 | 131 | Portus Raar |
-| 02 | Comporre spostamenti e velocità | Capitolo di campo | Applica | 50 | 1617 | 123 | Statio tempestatum Line |
+| 02 | Comporre spostamenti e velocità | Capitolo di campo | Applica | 50 | 1618 | 123 | Statio tempestatum Line |
 | 03 | Riferimenti che si muovono e assi che ruotano | Capitolo di campo | Approfondisci | 55 | 1775 | 184 | Observatorium Verver |
 | 04 | La pendenza della duna | Esperimento sul campo | Applica | 40 | 1354 | 127 | Arenae Sacor |
 | 05 | Due funi e una slitta | Esempio svolto | Base | 30 | 1105 | 113 | Excubitorium Neri |
 | 06 | Prua e rotta | Dialogo | Applica | 30 | 1199 | 120 | Pharus Dune |
 | 07 | Perché il prodotto scalare ignora gli assi | Dimostrazione | Approfondisci | 40 | 1121 | 105 | Arcus Ulvel |
 | 08 | Il ritorno sbagliato | Errore del colono | Base | 25 | 1007 | 110 | Naufragium Solel |
-| 09 | La prima mappa | Diario del primo equipaggio | Base | 30 | 1139 | 141 | Castrum primae expeditionis |
+| 09 | La prima mappa | Diario del primo equipaggio | Base | 30 | 1141 | 141 | Castrum primae expeditionis |
 | 10 | Biografia del teodolite | Biografia di uno strumento | Applica | 35 | 1252 | 157 | Monolithus Silter |
 | 11 | Come nacquero i vettori | Storia di una scoperta | Approfondisci | 40 | 1331 | 127 | Bolis Tolo |
 | 12 | I venti dei camini | Lettura di dati | Applica | 35 | 1177 | 145 | Obelisci Tonter |
@@ -2598,29 +2598,29 @@ Concetti: grandezze scalari e grandezze vettoriali; modulo, direzione e verso; c
 
 ## 28. Moto rettilineo uniforme
 
-*Su un pianeta freddo, dove il ghiaccio scorre di qualche metro al giorno e meduse leggere galleggiano nel vento, tutto si muove a una propria velocità: la colonia impara a descrivere il moto con una posizione, un orologio e un grafico, prima ancora di chiederne le cause.* Pianeta F-03, area «Misura e moto». Voci: Mirela Popescu, glaciologa, che pianta paline nel ghiaccio e le misura con pazienza ogni mattina; Tariq Haddad, macchinista del trenino della miniera, che pensa per orari e incroci; Noah Brandt, ragazzo della colonia che filma ogni cosa in movimento e poi la mette in tabella; il quaderno delle paline, dove la glaciologa annota posizioni e date.
+*Su un pianeta freddo, dove il ghiaccio scorre di una decina di centimetri al giorno e meduse leggere galleggiano nel vento, tutto si muove a una propria velocità: la colonia impara a descrivere il moto con una posizione, un orologio e un grafico, prima ancora di chiederne le cause.* Pianeta F-03, area «Misura e moto». Voci: Mirela Popescu, glaciologa, che pianta paline nel ghiaccio e le misura con pazienza ogni mattina; Tariq Haddad, macchinista del trenino della miniera, che pensa per orari e incroci; Noah Brandt, ragazzo della colonia che filma ogni cosa in movimento e poi la mette in tabella; il quaderno delle paline, dove la glaciologa annota posizioni e date.
 
 Concetti: posizione e origine sulla retta; legge oraria e traiettoria; spostamento e distanza percorsa sulla retta; velocità media; velocità istantanea; moto rettilineo uniforme; grafico posizione-tempo e pendenza; grafico velocità-tempo e area; incontro e sorpasso di due corpi; diagrammi spazio-tempo e orari; campionamento e differenze finite; rumore e derivata numerica; retta dei minimi quadrati per la legge oraria; unità di velocità e conversioni; moti uniformi del suono e della luce; moto relativo sulla retta; limite e derivata; modelli e dominio di validità.
 
 | N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
 |---:|---|---|---|---:|---:|---:|---|
-| 01 | Dove e quando | Capitolo di campo | Base | 45 | 1658 | 100 | Vicus Isri |
+| 01 | Dove e quando | Capitolo di campo | Base | 45 | 1652 | 100 | Vicus Isri |
 | 02 | Grafici, incontri e orari | Capitolo di campo | Applica | 50 | 1569 | 128 | Fodina Neis |
 | 03 | Dal filmato alla velocità | Capitolo di campo | Approfondisci | 55 | 1518 | 89 | Excubitorium Solten |
 | 04 | Quanto corre il ghiacciaio | Esperimento sul campo | Applica | 40 | 1228 | 136 | Scopuli Sasa |
 | 05 | Il ritardo del geyser | Laboratorio rapido | Base | 30 | 1186 | 102 | Pharus Vadu |
-| 06 | La scala delle velocità | Stima di Fermi | Applica | 30 | 1134 | 163 | Lapis Tonda |
-| 07 | L'area sotto la velocità | Dimostrazione | Approfondisci | 40 | 1313 | 149 | Monolithus Silvel |
-| 08 | La media delle velocità | Errore del colono | Base | 25 | 1063 | 114 | Naufragium Oraten |
+| 06 | La scala delle velocità | Stima di Fermi | Applica | 30 | 1133 | 163 | Lapis Tonda |
+| 07 | L'area sotto la velocità | Dimostrazione | Approfondisci | 40 | 1318 | 149 | Monolithus Silvel |
+| 08 | La media delle velocità | Errore del colono | Base | 25 | 1070 | 114 | Naufragium Oraten |
 | 09 | Fotografare il moto | Storia di una scoperta | Base | 30 | 1119 | 152 | Observatorium Moora |
 | 10 | Biografia del contachilometri | Biografia di uno strumento | Applica | 35 | 1245 | 114 | Terebra Ulpe |
-| 11 | Chi arriva prima | Dialogo | Applica | 30 | 1249 | 105 | Domus vitreae Mora |
+| 11 | Chi arriva prima | Dialogo | Applica | 30 | 1250 | 105 | Domus vitreae Mora |
 | 12 | La migrazione dei saltatori | Lettura di dati | Applica | 35 | 1190 | 121 | Paenitentes Mipe |
 | 13 | Il soccorso al vecchio avamposto | Cronaca della colonia | Applica | 30 | 1095 | 93 | Excubitorium Duver |
 | 14 | Parole del moto | Glossario ragionato | Base | 25 | 1014 | 126 | base delle stazioni |
 | 15 | Un moto ideale | Modello e limiti | Approfondisci | 40 | 1125 | 115 | Crystalli Osal |
-| 16 | Orologi che scorrono | Ponte fra discipline | Applica | 35 | 1209 | 183 | Vena Terza |
-| 17 | Multati dalla velocità media | Scienza e società | Approfondisci | 40 | 1311 | 199 | Statio tempestatum Rato |
+| 16 | Orologi che scorrono | Ponte fra discipline | Applica | 35 | 1210 | 183 | Vena Terza |
+| 17 | Multati dalla velocità media | Scienza e società | Approfondisci | 40 | 1335 | 199 | Statio tempestatum Rato |
 | 18 | Problemi di moto su F-03 | Banca di problemi | Applica | 90 | 818 | 721 | base delle stazioni |
 
 ## 29. Moto uniformemente accelerato
@@ -2632,22 +2632,22 @@ Concetti: accelerazione media; accelerazione istantanea; moto uniformemente acce
 | N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
 |---:|---|---|---|---:|---:|---:|---|
 | 01 | Quando la velocità cambia | Capitolo di campo | Base | 45 | 1518 | 97 | Portus Neora |
-| 02 | Le leggi del moto accelerato | Capitolo di campo | Applica | 50 | 1563 | 94 | Fodina Vaca |
-| 03 | Passo dopo passo | Capitolo di campo | Approfondisci | 55 | 1508 | 119 | Statio tempestatum Isri |
-| 04 | Le sfere sulle terrazze | Esperimento sul campo | Applica | 40 | 1158 | 88 | Scalae Norcor |
-| 05 | Frenare in tempo | Errore del colono | Base | 25 | 1131 | 94 | Naufragium Valo |
+| 02 | Le leggi del moto accelerato | Capitolo di campo | Applica | 50 | 1560 | 94 | Fodina Vaca |
+| 03 | Passo dopo passo | Capitolo di campo | Approfondisci | 55 | 1511 | 119 | Statio tempestatum Isri |
+| 04 | Le sfere sulle terrazze | Esperimento sul campo | Applica | 40 | 1161 | 88 | Scalae Norcor |
+| 05 | Frenare in tempo | Errore del colono | Base | 25 | 1126 | 94 | Naufragium Valo |
 | 06 | Quanto si accelera | Stima di Fermi | Applica | 30 | 1077 | 151 | Spelunca Alal |
 | 07 | Tre leggi da una definizione | Dimostrazione | Approfondisci | 40 | 1089 | 112 | Vena Pepe |
-| 08 | Galileo e i numeri dispari | Storia di una scoperta | Base | 30 | 1146 | 108 | Castrum primae expeditionis |
+| 08 | Galileo e i numeri dispari | Storia di una scoperta | Base | 30 | 1152 | 108 | Castrum primae expeditionis |
 | 09 | Le gocce della grotta | Laboratorio rapido | Base | 30 | 1155 | 186 | Spelunca Corton |
 | 10 | Biografia dell'accelerometro | Biografia di uno strumento | Applica | 35 | 1250 | 108 | Terebra Rinter |
-| 11 | La pietra lanciata in alto | Dialogo | Applica | 30 | 1155 | 134 | Excubitorium Lira |
-| 12 | La frenata registrata | Lettura di dati | Applica | 35 | 1212 | 172 | Excubitorium Capa |
-| 13 | Calare la lente del faro | Caso della colonia | Applica | 35 | 1178 | 160 | Pharus Nedu |
-| 14 | Quando l'accelerazione cambia | Modello e limiti | Approfondisci | 40 | 1257 | 121 | Bolis Solva |
+| 11 | La pietra lanciata in alto | Dialogo | Applica | 30 | 1154 | 134 | Excubitorium Lira |
+| 12 | La frenata registrata | Lettura di dati | Applica | 35 | 1214 | 172 | Excubitorium Capa |
+| 13 | Calare la lente del faro | Caso della colonia | Applica | 35 | 1179 | 160 | Pharus Nedu |
+| 14 | Quando l'accelerazione cambia | Modello e limiti | Approfondisci | 40 | 1265 | 121 | Bolis Solva |
 | 15 | Il moto accelerato in una pagina | Sintesi | Base | 20 | 1159 | 220 | Cippus Norsa |
-| 16 | Accelerazioni nel corpo | Ponte fra discipline | Applica | 35 | 1290 | 138 | Arcus Osnor |
-| 17 | Una strada vicino al campo | Scienza e società | Approfondisci | 40 | 1349 | 171 | Castrum Lulu |
+| 16 | Accelerazioni nel corpo | Ponte fra discipline | Applica | 35 | 1292 | 138 | Arcus Osnor |
+| 17 | Una strada vicino al campo | Scienza e società | Approfondisci | 40 | 1350 | 171 | Castrum Lulu |
 | 18 | Problemi di moto accelerato su F-04 | Banca di problemi | Applica | 90 | 806 | 716 | base delle stazioni |
 
 ## 30. Traiettorie e lanci
@@ -2661,20 +2661,20 @@ Concetti: composizione di moti; indipendenza dei moti orizzontale e verticale; l
 | 01 | Due moti insieme | Capitolo di campo | Base | 45 | 1520 | 114 | Colonia Casene |
 | 02 | Lanciare una sagola | Capitolo di campo | Applica | 50 | 1514 | 90 | Pharus Toora |
 | 03 | Girare in tondo | Capitolo di campo | Approfondisci | 55 | 1631 | 166 | Observatorium Tenmo |
-| 04 | Il getto della sorgente | Esperimento sul campo | Applica | 40 | 1145 | 95 | Scaturigo Corter |
+| 04 | Il getto della sorgente | Esperimento sul campo | Applica | 40 | 1142 | 95 | Scaturigo Corter |
 | 05 | Due monete dal tavolo | Laboratorio rapido | Base | 25 | 1060 | 154 | Cippus Zaler |
 | 06 | Lanciare su altri mondi | Stima di Fermi | Applica | 30 | 1128 | 93 | Obelisci Saler |
-| 07 | La parabola di sicurezza | Dimostrazione | Approfondisci | 40 | 1155 | 191 | Arcus Corda |
-| 08 | Il pacco che cadde lontano | Errore del colono | Base | 25 | 1191 | 122 | Naufragium Elel |
+| 07 | La parabola di sicurezza | Dimostrazione | Approfondisci | 40 | 1153 | 189 | Arcus Corda |
+| 08 | Il pacco che cadde lontano | Errore del colono | Base | 25 | 1186 | 122 | Naufragium Elel |
 | 09 | Da Tartaglia a Galileo | Storia di una scoperta | Base | 30 | 1185 | 164 | Castrum primae expeditionis |
 | 10 | Biografia della centrifuga | Biografia di uno strumento | Applica | 35 | 1272 | 121 | Terebra Pevel |
-| 11 | La pioggia vista dal rover | Dialogo | Applica | 30 | 1223 | 117 | Excubitorium Loora |
-| 12 | Gli irrigatori delle serre | Lettura di dati | Applica | 35 | 1178 | 155 | Domus vitreae Ismo |
-| 13 | La curva del masso | Caso della colonia | Applica | 35 | 1293 | 174 | Saxum Corter |
-| 14 | Le traiettorie vere | Modello e limiti | Approfondisci | 40 | 1441 | 211 | Crystalli Silcor |
-| 15 | Parole delle traiettorie | Glossario ragionato | Base | 25 | 891 | 162 | base delle stazioni |
+| 11 | La pioggia vista dal rover | Dialogo | Applica | 30 | 1230 | 117 | Excubitorium Loora |
+| 12 | Gli irrigatori delle serre | Lettura di dati | Applica | 35 | 1179 | 155 | Domus vitreae Ismo |
+| 13 | La curva del masso | Caso della colonia | Applica | 35 | 1295 | 174 | Saxum Corter |
+| 14 | Le traiettorie vere | Modello e limiti | Approfondisci | 40 | 1448 | 212 | Crystalli Silcor |
+| 15 | Parole delle traiettorie | Glossario ragionato | Base | 25 | 890 | 162 | base delle stazioni |
 | 16 | Lanci nel mondo vivente | Ponte fra discipline | Applica | 35 | 1277 | 98 | Silva lapidea Noral |
-| 17 | Record su un altro mondo | Scienza e società | Approfondisci | 40 | 1273 | 126 | Castrum Tisha |
+| 17 | Record su un altro mondo | Scienza e società | Approfondisci | 40 | 1281 | 126 | Castrum Tisha |
 | 18 | Problemi di traiettorie su F-05 | Banca di problemi | Applica | 90 | 623 | 555 | base delle stazioni |
 
 ## 31. Forze e leggi di Newton
@@ -2685,23 +2685,23 @@ Concetti: forza come interazione; forza come vettore e risultante; primo princip
 
 | N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
 |---:|---|---|---|---:|---:|---:|---|
-| 01 | Che cos'è una forza | Capitolo di campo | Base | 45 | 1891 | 135 | Statio Liriva |
-| 02 | La seconda legge in officina | Capitolo di campo | Applica | 50 | 1859 | 141 | Excubitorium Moel |
-| 03 | Azione e reazione | Capitolo di campo | Approfondisci | 55 | 1624 | 102 | Observatorium Isora |
-| 04 | L'attrito della sabbia | Esperimento sul campo | Applica | 40 | 1284 | 61 | Arenae Velter |
+| 01 | Che cos'è una forza | Capitolo di campo | Base | 45 | 1894 | 135 | Statio Liriva |
+| 02 | La seconda legge in officina | Capitolo di campo | Applica | 50 | 1862 | 141 | Excubitorium Moel |
+| 03 | Azione e reazione | Capitolo di campo | Approfondisci | 55 | 1640 | 102 | Observatorium Isora |
+| 04 | L'attrito della sabbia | Esperimento sul campo | Applica | 40 | 1279 | 61 | Arenae Velter |
 | 05 | Una molla e qualche massa | Laboratorio rapido | Base | 30 | 1138 | 116 | Cippus Fengi |
-| 06 | Quanto spinge | Stima di Fermi | Applica | 30 | 1087 | 88 | Lapis Zaler |
-| 07 | Le forze interne si cancellano | Dimostrazione | Approfondisci | 40 | 1096 | 110 | Arcus Zacor |
-| 08 | Il cavo spezzato | Errore del colono | Base | 25 | 1022 | 148 | Naufragium Arca |
+| 06 | Quanto spinge | Stima di Fermi | Applica | 30 | 1089 | 88 | Lapis Zaler |
+| 07 | Le forze interne si cancellano | Dimostrazione | Approfondisci | 40 | 1095 | 110 | Arcus Zacor |
+| 08 | Il cavo spezzato | Errore del colono | Base | 25 | 1019 | 148 | Naufragium Arca |
 | 09 | Da Aristotele a Newton | Storia di una scoperta | Base | 25 | 1267 | 173 | Castrum primae expeditionis |
 | 10 | Il dinamometro e la cella di carico | Biografia di uno strumento | Applica | 30 | 1123 | 170 | Terebra Beal |
-| 11 | Il carretto che tira indietro | Dialogo | Applica | 30 | 1053 | 186 | Pharus Marora |
-| 12 | La bilancia nella gabbia | Lettura di dati | Applica | 35 | 1207 | 199 | Fodina Raora |
-| 13 | Calare un rover nel cratere | Caso della colonia | Applica | 40 | 1030 | 138 | Crater Norrin |
-| 14 | Dove Newton smette di bastare | Modello e limiti | Approfondisci | 40 | 1250 | 113 | Bolis Vapa |
+| 11 | Il carretto che tira indietro | Dialogo | Applica | 30 | 1056 | 190 | Pharus Marora |
+| 12 | La bilancia nella gabbia | Lettura di dati | Applica | 35 | 1205 | 199 | Fodina Raora |
+| 13 | Calare un rover nel cratere | Caso della colonia | Applica | 40 | 1031 | 138 | Crater Norrin |
+| 14 | Dove Newton smette di bastare | Modello e limiti | Approfondisci | 40 | 1260 | 113 | Bolis Vapa |
 | 15 | La dinamica su un foglio | Sintesi | Base | 20 | 967 | 242 | base delle stazioni |
-| 16 | Le forze dentro il corpo | Ponte fra discipline | Applica | 35 | 1247 | 144 | Domus vitreae Neca |
-| 17 | La cintura di sicurezza | Scienza e società | Approfondisci | 40 | 1147 | 167 | Excubitorium Tenpa |
+| 16 | Le forze dentro il corpo | Ponte fra discipline | Applica | 35 | 1248 | 145 | Domus vitreae Neca |
+| 17 | La cintura di sicurezza | Scienza e società | Approfondisci | 40 | 1150 | 167 | Excubitorium Tenpa |
 | 18 | Problemi di dinamica su F-06 | Banca di problemi | Applica | 90 | 999 | 903 | base delle stazioni |
 
 ## 32. Attrito e vincoli
@@ -2713,20 +2713,20 @@ Concetti: misura delle forze; forze di contatto e forze di campo; reazioni vinco
 | N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
 |---:|---|---|---|---:|---:|---:|---|
 | 01 | La soglia dello scorrimento | Capitolo di campo | Base | 50 | 2076 | 177 | Portus Vanedu |
-| 02 | Cadere in un'aria densa | Capitolo di campo | Applica | 55 | 1772 | 183 | Statio tempestatum Verra |
-| 03 | Equilibri che reggono, equilibri che cedono | Capitolo di campo | Approfondisci | 55 | 2078 | 197 | Observatorium Elri |
+| 02 | Cadere in un'aria densa | Capitolo di campo | Applica | 55 | 1789 | 183 | Statio tempestatum Verra |
+| 03 | Equilibri che reggono, equilibri che cedono | Capitolo di campo | Approfondisci | 55 | 2085 | 197 | Observatorium Elri |
 | 04 | L'aria come un mare sottile | Analogia guidata | Base | 25 | 1070 | 156 | Pharus Isora |
 | 05 | La pioggia al rallentatore | Esempio svolto | Applica | 30 | 1176 | 99 | Domus vitreae Elca |
-| 06 | Progettare una misura di attrito volvente | Progetto di misura | Applica | 40 | 1219 | 114 | Scalae Corza |
+| 06 | Progettare una misura di attrito volvente | Progetto di misura | Applica | 40 | 1223 | 114 | Scalae Corza |
 | 07 | Da dove viene l'attrito | Questione aperta | Approfondisci | 35 | 1110 | 181 | Vena Ossil |
-| 08 | Il diario della prima spedizione | Diario del primo equipaggio | Base | 30 | 1049 | 95 | Castrum primae expeditionis |
-| 09 | La notte della tempesta | Cronaca della colonia | Applica | 30 | 1167 | 106 | Excubitorium Elar |
+| 08 | Il diario della prima spedizione | Diario del primo equipaggio | Base | 30 | 1050 | 95 | Castrum primae expeditionis |
+| 09 | La notte della tempesta | Cronaca della colonia | Applica | 30 | 1172 | 106 | Excubitorium Elar |
 | 10 | Frenare bloccando le ruote | Errore del colono | Base | 25 | 947 | 112 | Naufragium Elmo |
-| 11 | La molla che oscilla | Laboratorio rapido | Base | 35 | 1015 | 113 | Terebra Danor |
+| 11 | La molla che oscilla | Laboratorio rapido | Base | 35 | 1013 | 112 | Terebra Danor |
 | 12 | Tre sfere dai camini | Lettura di dati | Applica | 40 | 1016 | 123 | Obelisci Besil |
-| 13 | La legge di Stokes e la goccia di Millikan | Storia di una scoperta | Approfondisci | 35 | 1247 | 103 | Scaturigo Gimi |
+| 13 | La legge di Stokes e la goccia di Millikan | Storia di una scoperta | Approfondisci | 35 | 1248 | 103 | Scaturigo Gimi |
 | 14 | La curva della strada della miniera | Caso della colonia | Applica | 45 | 1135 | 90 | Fodina Orapa |
-| 15 | Volare in un'aria densa | Ponte fra discipline | Approfondisci | 40 | 1201 | 166 | Arcus Tonter |
+| 15 | Volare in un'aria densa | Ponte fra discipline | Approfondisci | 40 | 1206 | 170 | Arcus Tonter |
 | 16 | Relazione sui coni di carta | Relazione di campo | Base | 60 | 1085 | 127 | Cippus Rinnor |
 | 17 | Le parole dell'attrito e dei vincoli | Glossario ragionato | Base | 25 | 1027 | 148 | base delle stazioni |
 | 18 | Problemi di attrito e vincoli su F-07 | Banca di problemi | Applica | 90 | 806 | 715 | base delle stazioni |
@@ -2740,19 +2740,19 @@ Concetti: lavoro di una forza costante; lavoro come prodotto scalare; lavoro di 
 | N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
 |---:|---|---|---|---:|---:|---:|---|
 | 01 | Il lavoro di una forza | Capitolo di campo | Base | 50 | 1840 | 153 | Appulsus Necato |
-| 02 | Energia in moto ed energia in attesa | Capitolo di campo | Applica | 55 | 1748 | 165 | Fodina Marto |
-| 03 | Potenza, perdite e paesaggi di energia | Capitolo di campo | Approfondisci | 55 | 1752 | 183 | Observatorium Pamar |
+| 02 | Energia in moto ed energia in attesa | Capitolo di campo | Applica | 55 | 1746 | 165 | Fodina Marto |
+| 03 | Potenza, perdite e paesaggi di energia | Capitolo di campo | Approfondisci | 55 | 1755 | 183 | Observatorium Pamar |
 | 04 | I chilowattora di una giornata | Stima di Fermi | Applica | 35 | 1032 | 105 | Statio tempestatum Oraca |
 | 05 | Il lavoro del peso e il percorso | Dimostrazione | Approfondisci | 40 | 1325 | 222 | Scopuli Miza |
-| 06 | La rampa del magazzino | Esperimento sul campo | Applica | 45 | 1138 | 120 | Excubitorium Lomar |
+| 06 | La rampa del magazzino | Esperimento sul campo | Applica | 45 | 1137 | 120 | Excubitorium Lomar |
 | 07 | Il registro delle serre | Lettura di dati | Applica | 35 | 1055 | 122 | Domus vitreae Nese |
 | 08 | Il doppio della velocità | Errore del colono | Base | 25 | 1042 | 90 | Naufragium Elora |
 | 09 | Chi fa più lavoro? | Dialogo | Applica | 30 | 1121 | 129 | Pharus Seto |
-| 10 | Fin dove valgono le formule dell'energia | Modello e limiti | Approfondisci | 40 | 1143 | 78 | Bolis Vari |
+| 10 | Fin dove valgono le formule dell'energia | Modello e limiti | Approfondisci | 40 | 1145 | 78 | Bolis Vari |
 | 11 | Come nacque l'energia | Storia di una scoperta | Base | 30 | 1201 | 151 | Cippus Silrin |
 | 12 | Il contatore di energia | Biografia di uno strumento | Applica | 30 | 1150 | 104 | Terebra Velfen |
-| 13 | Il geyser freddo | Cronaca della colonia | Applica | 35 | 1217 | 131 | Aranei Daqua |
-| 14 | Un accumulo per l'eclissi | Caso della colonia | Applica | 45 | 1227 | 155 | Fodina Lone |
+| 13 | Il geyser freddo | Cronaca della colonia | Applica | 35 | 1218 | 131 | Aranei Daqua |
+| 14 | Un accumulo per l'eclissi | Caso della colonia | Applica | 45 | 1229 | 155 | Fodina Lone |
 | 15 | Il corpo come macchina | Ponte fra discipline | Approfondisci | 40 | 1201 | 122 | Saxum Fenos |
 | 16 | I consumi nascosti | Scienza e società | Approfondisci | 40 | 1225 | 193 | Excubitorium Verne |
 | 17 | L'energia come un conto | Analogia guidata | Base | 25 | 1035 | 151 | base delle stazioni |
@@ -2767,18 +2767,18 @@ Concetti: quantità di moto; impulso di una forza; teorema dell'impulso; forza m
 | N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
 |---:|---|---|---|---:|---:|---:|---|
 | 01 | Quanto spinge un urto | Capitolo di campo | Base | 50 | 1730 | 193 | Portus Marra |
-| 02 | La quantità di moto che resta | Capitolo di campo | Applica | 55 | 1613 | 224 | Excubitorium Calo |
-| 03 | Urti, energia e razzi | Capitolo di campo | Approfondisci | 55 | 1925 | 152 | Statio tempestatum Orara |
+| 02 | La quantità di moto che resta | Capitolo di campo | Applica | 55 | 1616 | 224 | Excubitorium Calo |
+| 03 | Urti, energia e razzi | Capitolo di campo | Approfondisci | 55 | 1927 | 152 | Statio tempestatum Orara |
 | 04 | Carrelli sulla rotaia | Laboratorio rapido | Base | 40 | 1096 | 90 | Terebra Giqua |
 | 05 | Rimbalzi sul travertino | Esperimento sul campo | Applica | 40 | 1130 | 80 | Scalae Giza |
-| 06 | Quanto spinge la pioggia | Stima di Fermi | Applica | 30 | 1098 | 132 | Domus vitreae Arli |
+| 06 | Quanto spinge la pioggia | Stima di Fermi | Applica | 30 | 1106 | 132 | Domus vitreae Arli |
 | 07 | Le formule dell'urto elastico | Dimostrazione | Approfondisci | 40 | 1097 | 157 | Scaturigo Minor |
 | 08 | L'energia che doveva conservarsi | Errore del colono | Base | 25 | 1016 | 99 | Naufragium Pato |
-| 09 | Le leggi degli urti | Storia di una scoperta | Base | 30 | 1202 | 144 | Cippus Saal |
+| 09 | Le leggi degli urti | Storia di una scoperta | Base | 30 | 1204 | 144 | Cippus Saal |
 | 10 | Il pendolo balistico | Biografia di uno strumento | Applica | 35 | 1102 | 72 | Arcus Osgi |
 | 11 | La canoa nello stretto | Dialogo | Applica | 30 | 1188 | 135 | Pagus Hatalok |
 | 12 | Gli agganci dei vagoni | Lettura di dati | Applica | 35 | 1117 | 94 | Fodina Lose |
-| 13 | Le reti del cantiere | Caso della colonia | Applica | 45 | 1178 | 91 | Excubitorium Marra |
+| 13 | Le reti del cantiere | Caso della colonia | Applica | 45 | 1179 | 91 | Excubitorium Marra |
 | 14 | Fin dove vale mv | Modello e limiti | Approfondisci | 40 | 1143 | 94 | Bolis Riora |
 | 15 | Urti e corpo umano | Ponte fra discipline | Approfondisci | 40 | 1259 | 135 | Castrum primae expeditionis |
 | 16 | Detriti in orbita | Scienza e società | Approfondisci | 40 | 1417 | 280 | Observatorium Lodu |
@@ -2794,15 +2794,15 @@ Concetti: posizione e velocità angolare; accelerazione angolare; relazione fra 
 | N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
 |---:|---|---|---|---:|---:|---:|---|
 | 01 | Girare | Capitolo di campo | Base | 50 | 1609 | 134 | Portus Marnene |
-| 02 | Il momento d'inerzia | Capitolo di campo | Applica | 55 | 1804 | 160 | Fodina Verca |
+| 02 | Il momento d'inerzia | Capitolo di campo | Applica | 55 | 1806 | 160 | Fodina Verca |
 | 03 | Il momento angolare | Capitolo di campo | Approfondisci | 60 | 2015 | 143 | Observatorium Oramo |
 | 04 | Un dizionario per la rotazione | Analogia guidata | Base | 35 | 1208 | 162 | Pharus Aris |
 | 05 | La gara nel cratere | Esperimento sul campo | Applica | 45 | 1197 | 138 | Crater Corter |
-| 06 | L'energia di un pianeta che gira | Stima di Fermi | Applica | 35 | 1088 | 156 | Statio tempestatum Vaar |
+| 06 | L'energia di un pianeta che gira | Stima di Fermi | Applica | 35 | 1090 | 156 | Statio tempestatum Vaar |
 | 07 | Il teorema degli assi paralleli | Dimostrazione | Approfondisci | 40 | 1125 | 132 | Monolithus Fengi |
 | 08 | Il volano che scoppiò | Errore del colono | Base | 30 | 1056 | 107 | Naufragium Para |
-| 09 | Il pendolo nella grotta | Storia di una scoperta | Base | 35 | 1246 | 100 | Spelunca Quaal |
-| 10 | Il giroscopio | Biografia di uno strumento | Applica | 40 | 1153 | 153 | Terebra Alfen |
+| 09 | Il pendolo nella grotta | Storia di una scoperta | Base | 35 | 1248 | 100 | Spelunca Quaal |
+| 10 | Il giroscopio | Biografia di uno strumento | Applica | 40 | 1156 | 153 | Terebra Alfen |
 | 11 | Trottole sul ghiaccio | Dialogo | Applica | 30 | 1047 | 107 | Excubitorium Cadu |
 | 12 | Il registro della turbina | Lettura di dati | Applica | 40 | 1147 | 156 | Domus vitreae Moto |
 | 13 | Un volano per l'avamposto | Caso della colonia | Applica | 45 | 1288 | 129 | Excubitorium Duca |
@@ -2829,7 +2829,7 @@ Concetti: momento di una forza; braccio e retta d'azione; momento come prodotto 
 | 07 | Il traliccio nella tempesta | Stima di Fermi | Applica | 40 | 1176 | 105 | Statio tempestatum Orane |
 | 08 | Il teorema delle tre forze | Dimostrazione | Approfondisci | 40 | 1203 | 159 | Arcus Tonfen |
 | 09 | La gru che si ribaltò | Errore del colono | Base | 30 | 1121 | 134 | Naufragium Mosol |
-| 10 | La leva e la collana | Storia di una scoperta | Base | 35 | 1270 | 109 | Observatorium Dusol |
+| 10 | La leva e la collana | Storia di una scoperta | Base | 35 | 1277 | 109 | Observatorium Dusol |
 | 11 | La stadera | Biografia di uno strumento | Applica | 40 | 1071 | 99 | Domus vitreae Seten |
 | 12 | Perché il faro sta in piedi | Dialogo | Applica | 30 | 1153 | 123 | Pharus Isel |
 | 13 | Le celle di carico del ponte | Lettura di dati | Applica | 40 | 1135 | 119 | Fodina Vais |
@@ -2847,20 +2847,20 @@ Concetti: legge di gravitazione universale; costante di gravitazione; sovrapposi
 
 | N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
 |---:|---|---|---|---:|---:|---:|---|
-| 01 | La legge di gravitazione | Capitolo di campo | Base | 50 | 1787 | 108 | Nova Marorari |
-| 02 | Il campo nel pozzo della miniera | Capitolo di campo | Applica | 55 | 1559 | 123 | Fodina Caar |
+| 01 | La legge di gravitazione | Capitolo di campo | Base | 50 | 1788 | 108 | Nova Marorari |
+| 02 | Il campo nel pozzo della miniera | Capitolo di campo | Applica | 55 | 1560 | 123 | Fodina Caar |
 | 03 | L'energia della gravità | Capitolo di campo | Approfondisci | 60 | 1558 | 121 | Excubitorium Valo |
-| 04 | La lampada e il pianeta | Analogia guidata | Base | 30 | 1214 | 145 | Pharus Nesol |
+| 04 | La lampada e il pianeta | Analogia guidata | Base | 30 | 1218 | 145 | Pharus Nesol |
 | 05 | Il pendolo del campo | Laboratorio rapido | Base | 40 | 1097 | 151 | Terebra Lerter |
 | 06 | Pesare la stella | Stima di Fermi | Applica | 40 | 1130 | 83 | Statio tempestatum Rara |
-| 07 | Dal campo all'energia | Dimostrazione | Approfondisci | 45 | 1143 | 144 | Arcus Corton |
+| 07 | Dal campo all'energia | Dimostrazione | Approfondisci | 45 | 1145 | 144 | Arcus Corton |
 | 08 | La gravità che sembrava sparita | Errore del colono | Base | 30 | 1053 | 172 | Naufragium Sedu |
-| 09 | La bilancia nella grotta | Storia di una scoperta | Base | 35 | 1312 | 146 | Spelunca Giton |
-| 10 | Il gravimetro | Biografia di uno strumento | Applica | 40 | 1185 | 149 | Observatorium Vato |
+| 09 | La bilancia nella grotta | Storia di una scoperta | Base | 35 | 1313 | 146 | Spelunca Giton |
+| 10 | Il gravimetro | Biografia di uno strumento | Applica | 40 | 1189 | 149 | Observatorium Vato |
 | 11 | Il calendario delle maree | Dialogo | Applica | 30 | 1216 | 168 | Pagus Yarulu |
 | 12 | I cippi della montagna | Lettura di dati | Applica | 40 | 1117 | 133 | Cippus Fenmi |
 | 13 | Da dove lanciare | Caso della colonia | Applica | 45 | 1253 | 121 | Excubitorium Isis |
-| 14 | Fin dove arriva Newton | Modello e limiti | Approfondisci | 45 | 1283 | 115 | Bolis Pava |
+| 14 | Fin dove arriva Newton | Modello e limiti | Approfondisci | 45 | 1286 | 115 | Bolis Pava |
 | 15 | Orologi di pietra | Ponte fra discipline | Approfondisci | 40 | 1303 | 126 | Crustae Osqua |
 | 16 | Chi sorveglia il cielo | Scienza e società | Approfondisci | 45 | 1182 | 145 | Castrum primae expeditionis |
 | 17 | Le parole della gravità | Glossario ragionato | Base | 25 | 1052 | 154 | base delle stazioni |
@@ -2876,13 +2876,13 @@ Concetti: orbita come caduta continua; velocità orbitale circolare; periodo orb
 |---:|---|---|---|---:|---:|---:|---|
 | 01 | Una caduta senza fine | Capitolo di campo | Base | 50 | 1614 | 110 | Colonia Oraliten |
 | 02 | Le leggi di Keplero | Capitolo di campo | Applica | 55 | 1579 | 95 | Observatorium Vapa |
-| 03 | L'energia delle orbite | Capitolo di campo | Approfondisci | 60 | 1566 | 136 | Excubitorium Caten |
+| 03 | L'energia delle orbite | Capitolo di campo | Approfondisci | 60 | 1565 | 136 | Excubitorium Caten |
 | 04 | La moneta nell'imbuto | Analogia guidata | Base | 30 | 988 | 152 | Pharus Lili |
-| 05 | I satelliti dal cratere | Esperimento sul campo | Applica | 45 | 1191 | 235 | Crater Ulrin |
+| 05 | I satelliti dal cratere | Esperimento sul campo | Applica | 45 | 1195 | 235 | Crater Ulrin |
 | 06 | Il bilancio delle velocità | Stima di Fermi | Applica | 40 | 1209 | 120 | Statio tempestatum Elmar |
 | 07 | Il trasferimento di Hohmann | Dimostrazione | Approfondisci | 45 | 1091 | 191 | Monolithus Gimi |
-| 08 | Accelerare per restare indietro | Errore del colono | Base | 30 | 1142 | 186 | Naufragium Verli |
-| 09 | La cometa che tornò | Storia di una scoperta | Base | 35 | 1114 | 103 | Spelunca Sanor |
+| 08 | Accelerare per restare indietro | Errore del colono | Base | 30 | 1145 | 186 | Naufragium Verli |
+| 09 | La cometa che tornò | Storia di una scoperta | Base | 35 | 1118 | 107 | Spelunca Sanor |
 | 10 | Ascoltare un satellite | Biografia di uno strumento | Applica | 40 | 1113 | 121 | Bolis Vapa |
 | 11 | Uno specchio per le serre | Dialogo | Applica | 30 | 1181 | 177 | Domus vitreae Dumar |
 | 12 | Il registro del cielo | Lettura di dati | Applica | 40 | 1153 | 178 | Cippus Pequa |
@@ -2890,7 +2890,7 @@ Concetti: orbita come caduta continua; velocità orbitale circolare; periodo orb
 | 14 | Dove finisce Keplero | Modello e limiti | Approfondisci | 40 | 1448 | 113 | Castrum primae expeditionis |
 | 15 | Pianeti dentro l'atomo | Ponte fra discipline | Approfondisci | 35 | 1170 | 131 | Crystalli Terfen |
 | 16 | Di chi è il cielo | Scienza e società | Approfondisci | 35 | 1320 | 170 | Fodina Oraca |
-| 17 | Le parole delle orbite | Glossario ragionato | Base | 25 | 1333 | 129 | base delle stazioni |
+| 17 | Le parole delle orbite | Glossario ragionato | Base | 25 | 1332 | 129 | base delle stazioni |
 | 18 | Problemi di orbite su F-13 | Banca di problemi | Applica | 90 | 926 | 781 | base delle stazioni |
 
 ## 39. Fluidi e pressione
@@ -2906,15 +2906,15 @@ Concetti: pressione; legge di Stevino; pressione assoluta e relativa; vasi comun
 | 03 | Fluidi in moto | Capitolo di campo | Approfondisci | 60 | 2266 | 230 | Excubitorium Arra |
 | 04 | La grandine sul faro | Analogia guidata | Base | 30 | 1044 | 133 | Pharus Daler |
 | 05 | Il bidone alla sorgente | Esperimento sul campo | Applica | 45 | 1127 | 124 | Scaturigo Rinsil |
-| 06 | La miniera allagata | Stima di Fermi | Applica | 40 | 1024 | 92 | Fodina Caar |
+| 06 | La miniera allagata | Stima di Fermi | Applica | 40 | 1030 | 92 | Fodina Caar |
 | 07 | Bernoulli dal lavoro | Dimostrazione | Approfondisci | 40 | 1085 | 177 | Obelisci Silpe |
-| 08 | Il tubo che affondò la chiatta | Errore del colono | Base | 30 | 1034 | 146 | Naufragium Mova |
+| 08 | Il tubo che affondò la chiatta | Errore del colono | Base | 30 | 1033 | 145 | Naufragium Mova |
 | 09 | L'aria sulla montagna | Storia di una scoperta | Base | 35 | 1001 | 108 | Monolithus Norton |
 | 10 | Il tubo di Pitot | Biografia di uno strumento | Applica | 35 | 1058 | 83 | Bolis Liar |
 | 11 | L'ultima fila delle serre | Dialogo | Applica | 30 | 1024 | 64 | Domus vitreae Nene |
 | 12 | La strada dell'osservatorio | Lettura di dati | Applica | 40 | 838 | 77 | Observatorium Lira |
 | 13 | La cisterna di Moar | Caso della colonia | Applica | 40 | 1111 | 128 | Excubitorium Moar |
-| 14 | Fin dove vale il fluido ideale | Modello e limiti | Approfondisci | 40 | 1193 | 142 | Castrum primae expeditionis |
+| 14 | Fin dove vale il fluido ideale | Modello e limiti | Approfondisci | 40 | 1196 | 142 | Castrum primae expeditionis |
 | 15 | Il cuore e la gravità | Ponte fra discipline | Approfondisci | 35 | 1105 | 111 | Sceletus Daler |
 | 16 | La diga sul fiume | Scienza e società | Approfondisci | 40 | 1105 | 153 | Pagus Noqeti |
 | 17 | Le parole dei fluidi | Glossario ragionato | Base | 25 | 1202 | 135 | base delle stazioni |
@@ -2930,7 +2930,7 @@ Concetti: spinta di Archimede; volume spostato; origine della spinta dalla press
 |---:|---|---|---|---:|---:|---:|---|
 | 01 | La spinta dei fluidi | Capitolo di campo | Base | 55 | 1816 | 210 | Statio Arseri |
 | 02 | Quanto si affonda | Capitolo di campo | Applica | 55 | 1649 | 158 | Statio tempestatum Momo |
-| 03 | Palloni, chiatte e pesi che cadono | Capitolo di campo | Approfondisci | 60 | 1662 | 129 | Excubitorium Losol |
+| 03 | Palloni, chiatte e pesi che cadono | Capitolo di campo | Approfondisci | 60 | 1657 | 129 | Excubitorium Losol |
 | 04 | Il gemello d'acqua | Analogia guidata | Base | 30 | 1207 | 156 | Cippus Miton |
 | 05 | Il peso dei cristalli | Esperimento sul campo | Applica | 45 | 1146 | 180 | Crystalli Ulal |
 | 06 | Che cosa galleggia sulla lava | Stima di Fermi | Applica | 40 | 1254 | 120 | Lacus ignis Fenvel |
@@ -2940,8 +2940,8 @@ Concetti: spinta di Archimede; volume spostato; origine della spinta dalla press
 | 10 | Il densimetro | Biografia di uno strumento | Applica | 35 | 1239 | 144 | Domus vitreae Lone |
 | 11 | Bolle e liquidi pesanti | Dialogo | Applica | 30 | 1207 | 128 | Fodina Verli |
 | 12 | Le vasche delle terrazze | Lettura di dati | Applica | 40 | 1075 | 124 | Scalae Oscor |
-| 13 | La conca del gas | Caso della colonia | Applica | 40 | 1270 | 153 | Excubitorium Rimo |
-| 14 | Quando la spinta cambia | Modello e limiti | Approfondisci | 40 | 1233 | 114 | Castrum primae expeditionis |
+| 13 | La conca del gas | Caso della colonia | Applica | 40 | 1271 | 153 | Excubitorium Rimo |
+| 14 | Quando la spinta cambia | Modello e limiti | Approfondisci | 40 | 1234 | 114 | Castrum primae expeditionis |
 | 15 | Ossa, vesciche e zavorre | Ponte fra discipline | Approfondisci | 35 | 1113 | 109 | Sceletus Besil |
 | 16 | Idrogeno o elio | Scienza e società | Approfondisci | 40 | 1222 | 141 | Pharus Loca |
 | 17 | Le parole del galleggiamento | Glossario ragionato | Base | 25 | 998 | 117 | base delle stazioni |
@@ -2957,9 +2957,9 @@ Concetti: forza di richiamo e posizione di equilibrio; legge di Hooke e costante
 |---:|---|---|---|---:|---:|---:|---|
 | 01 | La forza che riporta indietro | Capitolo di campo | Base | 35 | 3013 | 219 | Excubitorium Pamo |
 | 02 | Energia che passa di mano | Capitolo di campo | Applica | 35 | 2627 | 165 | Fodina Lolo |
-| 03 | Il pendolo e la gravità del pianeta | Capitolo di campo | Applica | 40 | 2407 | 167 | Castrum primae expeditionis |
+| 03 | Il pendolo e la gravità del pianeta | Capitolo di campo | Applica | 40 | 2409 | 167 | Castrum primae expeditionis |
 | 04 | Misurare la gravità al cippo | Esperimento sul campo | Base | 40 | 1466 | 144 | Cippus Osgi |
-| 05 | Il registro dell'albero dell'anemometro | Lettura di dati | Applica | 30 | 1270 | 127 | Statio tempestatum Tense |
+| 05 | Il registro dell'albero dell'anemometro | Lettura di dati | Applica | 30 | 1269 | 127 | Statio tempestatum Tense |
 | 06 | Dalla lampada di Pisa all'orologio dell'Aia | Storia di una scoperta | Base | 30 | 1459 | 194 | Ruinae Zinolu |
 | 07 | La cassa caduta sul relitto | Errore del colono | Base | 25 | 1065 | 147 | Naufragium Moel |
 | 08 | Due altalene al villaggio | Dialogo | Applica | 25 | 1232 | 150 | Pagus Maruya |
@@ -2982,18 +2982,18 @@ Concetti: onda meccanica; onde trasversali e longitudinali; lunghezza d'onda, fr
 
 | N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
 |---:|---|---|---|---:|---:|---:|---|
-| 01 | Che cos'è un'onda | Capitolo di campo | Base | 55 | 1755 | 251 | Statio Rielmo |
-| 02 | Il suono nell'aria sottile | Capitolo di campo | Applica | 55 | 1623 | 194 | Statio tempestatum Arra |
+| 01 | Che cos'è un'onda | Capitolo di campo | Base | 55 | 1756 | 251 | Statio Rielmo |
+| 02 | Il suono nell'aria sottile | Capitolo di campo | Applica | 55 | 1624 | 194 | Statio tempestatum Arra |
 | 03 | Sommare e scomporre le onde | Capitolo di campo | Approfondisci | 60 | 1646 | 135 | Excubitorium Solra |
-| 04 | La duna che cammina | Analogia guidata | Base | 30 | 1309 | 187 | Arenae Rinnor |
+| 04 | La duna che cammina | Analogia guidata | Base | 30 | 1319 | 187 | Arenae Rinnor |
 | 05 | La corda di Melde | Esperimento sul campo | Applica | 45 | 1124 | 164 | Domus vitreae Oraar |
 | 06 | Fin dove si sente il faro | Stima di Fermi | Applica | 40 | 1234 | 125 | Pharus Mimi |
 | 07 | L'equazione della corda | Dimostrazione | Approfondisci | 40 | 1074 | 142 | Monolithus Rinfen |
-| 08 | L'altimetro che mentiva | Errore del colono | Base | 30 | 1202 | 188 | Naufragium Duse |
-| 09 | I cannoni e Laplace | Storia di una scoperta | Base | 35 | 1232 | 144 | Observatorium Limo |
+| 08 | L'altimetro che mentiva | Errore del colono | Base | 30 | 1206 | 190 | Naufragium Duse |
+| 09 | I cannoni e Laplace | Storia di una scoperta | Base | 35 | 1235 | 144 | Observatorium Limo |
 | 10 | Il microfono | Biografia di uno strumento | Applica | 35 | 1231 | 136 | Bolis Lica |
 | 11 | Gli echi della roccia | Dialogo | Applica | 30 | 1197 | 148 | Fodina Verca |
-| 12 | Gli echi del cratere | Lettura di dati | Applica | 40 | 1047 | 114 | Crater Fenos |
+| 12 | Gli echi del cratere | Lettura di dati | Applica | 40 | 1045 | 114 | Crater Fenos |
 | 13 | La passerella che ballava | Caso della colonia | Applica | 40 | 1335 | 147 | Excubitorium Isten |
 | 14 | Quando le onde si ribellano | Modello e limiti | Approfondisci | 40 | 1119 | 124 | Castrum primae expeditionis |
 | 15 | L'orecchio e l'impedenza | Ponte fra discipline | Approfondisci | 35 | 1191 | 106 | Sceletus Terqua |
@@ -3012,7 +3012,7 @@ Concetti: temperatura e principio zero; scale termometriche; dilatazione termica
 | 01 | Che cosa misura un termometro | Capitolo di campo | Base | 55 | 1904 | 223 | Appulsus Carise |
 | 02 | L'equazione dei gas | Capitolo di campo | Applica | 55 | 1716 | 194 | Statio tempestatum Raca |
 | 03 | Le molecole che nessuno vede | Capitolo di campo | Approfondisci | 60 | 1901 | 166 | Excubitorium Marca |
-| 04 | Due sale da ballo | Analogia guidata | Base | 25 | 1171 | 163 | Cippus Ossa |
+| 04 | Due sale da ballo | Analogia guidata | Base | 25 | 1173 | 163 | Cippus Ossa |
 | 05 | Il termometro dei seracchi | Esperimento sul campo | Applica | 40 | 1208 | 219 | Scopuli Osrin |
 | 06 | L'aria della miniera | Stima di Fermi | Applica | 35 | 1255 | 211 | Fodina Neten |
 | 07 | La pressione dagli urti | Dimostrazione | Approfondisci | 40 | 1287 | 216 | Aranei Fenter |
@@ -3021,7 +3021,7 @@ Concetti: temperatura e principio zero; scale termometriche; dilatazione termica
 | 10 | Il sensore della sonda | Biografia di uno strumento | Applica | 35 | 1321 | 148 | Bolis Toto |
 | 11 | L'aria delle piante | Dialogo | Applica | 30 | 1042 | 116 | Domus vitreae Vara |
 | 12 | Il respiro del pianeta | Lettura di dati | Applica | 35 | 1111 | 182 | Pharus Neel |
-| 13 | L'avamposto che si svuotò | Caso della colonia | Applica | 40 | 1058 | 114 | Excubitorium Nemo |
+| 13 | L'avamposto che si svuotò | Caso della colonia | Applica | 40 | 1060 | 114 | Excubitorium Nemo |
 | 14 | Quando il gas smette di essere ideale | Modello e limiti | Approfondisci | 40 | 1337 | 165 | Castrum primae expeditionis |
 | 15 | Gas nel sangue | Ponte fra discipline | Approfondisci | 40 | 1314 | 205 | Sceletus Norler |
 | 16 | Chi decide l'aria | Scienza e società | Approfondisci | 35 | 1246 | 175 | Domus vitreae Verdu |
@@ -3030,22 +3030,22 @@ Concetti: temperatura e principio zero; scale termometriche; dilatazione termica
 
 ## 44. Calore e capacità termica
 
-*Su un pianeta rovente avvolto da un'atmosfera d'azoto venti volte più densa di quella terrestre, dove l'acqua bolle soltanto sopra i duecento gradi e ogni ora d'eclissi lascia l'aria quasi tiepida come prima, la colonia vive a pressione ambiente in case coltivate e raffreddate, e impara che cosa sono il calore e la capacità termica, perché per cambiare stato serve tanta energia e come il calore passa per conduzione, per convezione e per irraggiamento.* Pianeta F-19, area «Calore e termodinamica». Voci: Wanjiru Kamau, ingegnera del raffreddamento, che tiene i moduli a trenta gradi quando fuori ce ne sono più di ottanta; Itzel Ramírez, geochimica delle sorgenti e dei geyser, che misura il calore che sale dalla roccia; Arjun Pillai, cuoco della colonia, che cucina in un'aria dove l'acqua non bolle mai a cento gradi; Lukas Steiner, studente che costruisce calorimetri con thermos, termometri e campioni di roccia.
+*Su un pianeta rovente avvolto da un'atmosfera d'azoto quindici volte più densa di quella terrestre, dove l'acqua bolle soltanto sopra i duecento gradi e ogni ora d'eclissi lascia l'aria quasi tiepida come prima, la colonia vive a pressione ambiente in case coltivate e raffreddate, e impara che cosa sono il calore e la capacità termica, perché per cambiare stato serve tanta energia e come il calore passa per conduzione, per convezione e per irraggiamento.* Pianeta F-19, area «Calore e termodinamica». Voci: Wanjiru Kamau, ingegnera del raffreddamento, che tiene i moduli a trenta gradi quando fuori ce ne sono più di ottanta; Itzel Ramírez, geochimica delle sorgenti e dei geyser, che misura il calore che sale dalla roccia; Arjun Pillai, cuoco della colonia, che cucina in un'aria dove l'acqua non bolle mai a cento gradi; Lukas Steiner, studente che costruisce calorimetri con thermos, termometri e campioni di roccia.
 
 Concetti: calore e temperatura; calore specifico e capacità termica; capacità molari a volume e a pressione costanti; calorimetria e bilancio energetico; calore latente e cambiamenti di fase; curve di riscaldamento; inerzia termica; microstati e molteplicità; fattore di Boltzmann; legge di Dulong-Petit; modello di Einstein; modello di Debye e fononi; conduzione termica; convezione; irraggiamento termico; raffreddamento di Newton.
 
 | N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
 |---:|---|---|---|---:|---:|---:|---|
 | 01 | La cucina a venti bar | Capitolo di campo | Base | 50 | 1563 | 188 | Appulsus Liduar |
-| 02 | L'energia che cambia stato | Capitolo di campo | Applica | 55 | 1530 | 143 | Statio tempestatum Pamar |
+| 02 | L'energia che cambia stato | Capitolo di campo | Applica | 55 | 1529 | 143 | Statio tempestatum Pamar |
 | 03 | Le tre vie del calore | Capitolo di campo | Approfondisci | 60 | 1599 | 187 | Fodina Lito |
-| 04 | Sassolini nelle buche | Analogia guidata | Base | 25 | 1434 | 157 | Cippus Terfen |
+| 04 | Sassolini nelle buche | Analogia guidata | Base | 25 | 1435 | 157 | Cippus Terfen |
 | 05 | Il calore del travertino | Esperimento sul campo | Applica | 40 | 1188 | 207 | Scalae Davel |
 | 06 | Quanto scalda il lago di lava | Stima di Fermi | Applica | 35 | 1206 | 117 | Lacus ignis Silza |
 | 07 | Dall'equipartizione a Einstein | Dimostrazione | Approfondisci | 45 | 1237 | 101 | Crystalli Alza |
 | 08 | Il metallo che scotta | Errore del colono | Base | 25 | 1200 | 167 | Naufragium Orane |
 | 09 | Il calore nascosto | Storia di una scoperta | Base | 30 | 1148 | 160 | Castrum primae expeditionis |
-| 10 | Il termometro che guarda | Biografia di uno strumento | Applica | 35 | 1120 | 143 | Bolis Lira |
+| 10 | Il termometro che guarda | Biografia di uno strumento | Applica | 35 | 1123 | 143 | Bolis Lira |
 | 11 | Le foglie al sole | Dialogo | Applica | 30 | 1082 | 122 | Domus vitreae Ismar |
 | 12 | La roccia durante l'eclissi | Lettura di dati | Applica | 35 | 1283 | 109 | Pharus Oramar |
 | 13 | La notte in cui l'avamposto si scaldò | Caso della colonia | Applica | 40 | 1149 | 123 | Excubitorium Orari |
@@ -3074,12 +3074,12 @@ Concetti: primo principio della termodinamica; lavoro termodinamico; trasformazi
 | 09 | Il libro di Carnot | Storia di una scoperta | Base | 30 | 1288 | 178 | Castrum primae expeditionis |
 | 10 | Il generatore senza parti mobili | Biografia di uno strumento | Applica | 35 | 1173 | 107 | Bolis Rase |
 | 11 | L'ossigeno costa | Dialogo | Applica | 30 | 1187 | 137 | Domus vitreae Raver |
-| 12 | Una giornata di specchi | Lettura di dati | Applica | 40 | 1183 | 112 | Crater Mida |
+| 12 | Una giornata di specchi | Lettura di dati | Applica | 40 | 1182 | 112 | Crater Mida |
 | 13 | I radiatori sotto la sabbia | Caso della colonia | Applica | 40 | 1264 | 122 | Excubitorium Tomar |
 | 14 | Dove finiscono i principi | Modello e limiti | Approfondisci | 40 | 1241 | 133 | Fodina Mora |
 | 15 | L'ordine dei viventi | Ponte fra discipline | Approfondisci | 40 | 1312 | 188 | Silva lapidea Ringi |
 | 16 | Il fluido dei frigoriferi | Scienza e società | Approfondisci | 35 | 1327 | 164 | Domus vitreae Vadu |
-| 17 | Le parole della termodinamica | Glossario ragionato | Base | 25 | 823 | 73 | base delle stazioni |
+| 17 | Le parole della termodinamica | Glossario ragionato | Base | 25 | 825 | 73 | base delle stazioni |
 | 18 | Problemi di termodinamica su F-20 | Banca di problemi | Applica | 90 | 659 | 539 | base delle stazioni |
 
 ## 46. Cariche e campo elettrico
@@ -3092,20 +3092,20 @@ Concetti: carica elettrica e sua conservazione; quantizzazione della carica; con
 |---:|---|---|---|---:|---:|---:|---|
 | 01 | La scintilla della tuta | Capitolo di campo | Base | 55 | 1533 | 156 | Statio Vaver |
 | 02 | Il campo dell'aria | Capitolo di campo | Applica | 55 | 1509 | 161 | Statio tempestatum Oralo |
-| 03 | La gabbia dell'avamposto | Capitolo di campo | Approfondisci | 60 | 1508 | 154 | Excubitorium Pamo |
+| 03 | La gabbia dell'avamposto | Capitolo di campo | Approfondisci | 60 | 1510 | 154 | Excubitorium Pamo |
 | 04 | La lanterna e il paralume | Analogia guidata | Base | 25 | 1257 | 155 | Cippus Terpe |
 | 05 | Due palline nel faro | Esperimento sul campo | Applica | 40 | 1250 | 124 | Pharus Orato |
-| 06 | Quanti elettroni in una scossa | Stima di Fermi | Applica | 35 | 1209 | 85 | Fodina Solsol |
+| 06 | Quanti elettroni in una scossa | Stima di Fermi | Applica | 35 | 1210 | 85 | Fodina Solsol |
 | 07 | Da Coulomb a Gauss | Dimostrazione | Approfondisci | 45 | 1163 | 151 | Arcus Dada |
 | 08 | Le gomme del rover | Errore del colono | Base | 25 | 1223 | 165 | Naufragium Neca |
-| 09 | Dall'ambra alla bilancia | Storia di una scoperta | Base | 30 | 1242 | 121 | Observatorium Marca |
+| 09 | Dall'ambra alla bilancia | Storia di una scoperta | Base | 30 | 1243 | 121 | Observatorium Marca |
 | 10 | Il mulino del campo | Biografia di uno strumento | Applica | 35 | 1148 | 146 | Bolis Tova |
-| 11 | Le gocce che girano intorno | Dialogo | Applica | 30 | 1214 | 187 | Domus vitreae Pasol |
+| 11 | Le gocce che girano intorno | Dialogo | Applica | 30 | 1213 | 187 | Domus vitreae Pasol |
 | 12 | Un giorno di campo | Lettura di dati | Applica | 35 | 1194 | 122 | Castrum primae expeditionis |
 | 13 | La scintilla nell'hangar | Caso della colonia | Applica | 40 | 1372 | 181 | Excubitorium Loar |
 | 14 | Fin dove vale Coulomb | Modello e limiti | Approfondisci | 40 | 1223 | 175 | Fodina Semo |
 | 15 | Campi nei viventi | Ponte fra discipline | Approfondisci | 40 | 1211 | 110 | Crustae Tonsa |
-| 16 | La linea sul fiordo | Scienza e società | Approfondisci | 40 | 1400 | 211 | Pagus Noyaen |
+| 16 | La linea sul fiordo | Scienza e società | Approfondisci | 40 | 1399 | 211 | Pagus Noyaen |
 | 17 | Le parole del campo elettrico | Glossario ragionato | Base | 25 | 854 | 98 | base delle stazioni |
 | 18 | Problemi di elettrostatica su F-21 | Banca di problemi | Applica | 90 | 608 | 488 | base delle stazioni |
 
@@ -3124,7 +3124,7 @@ Concetti: lavoro del campo e forza conservativa; energia potenziale elettrica; p
 | 05 | Due fogli d'alluminio | Esperimento sul campo | Applica | 40 | 1123 | 180 | Domus vitreae Isse |
 | 06 | L'energia di un fulmine | Stima di Fermi | Applica | 35 | 1308 | 168 | Pharus Dupa |
 | 07 | L'energia sta nel campo | Dimostrazione | Approfondisci | 45 | 1176 | 142 | Obelisci Sanor |
-| 08 | Il relitto spento | Errore del colono | Base | 25 | 1129 | 95 | Naufragium Loten |
+| 08 | Il relitto spento | Errore del colono | Base | 25 | 1140 | 95 | Naufragium Loten |
 | 09 | La bottiglia di Leida | Storia di una scoperta | Base | 30 | 1246 | 139 | Observatorium Lito |
 | 10 | Il generatore a nastro | Biografia di uno strumento | Applica | 35 | 1157 | 104 | Terebra Lervel |
 | 11 | Il passo durante la tempesta | Dialogo | Applica | 30 | 1131 | 152 | Fodina Nera |
@@ -3154,10 +3154,10 @@ Concetti: corrente elettrica e densità di corrente; velocità di deriva; equazi
 | 08 | La corrente che si consuma | Errore del colono | Base | 25 | 1124 | 179 | Naufragium Marra |
 | 09 | Il libro di Ohm | Storia di una scoperta | Base | 30 | 1286 | 158 | Observatorium Seora |
 | 10 | Il ponte del termometro | Biografia di uno strumento | Applica | 35 | 1238 | 101 | Statio tempestatum Orael |
-| 11 | I guanti riscaldati | Dialogo | Applica | 30 | 1149 | 129 | Domus vitreae Marva |
+| 11 | I guanti riscaldati | Dialogo | Applica | 30 | 1150 | 129 | Domus vitreae Marva |
 | 12 | La linea nelle stagioni | Lettura di dati | Applica | 35 | 1189 | 151 | Castrum primae expeditionis |
 | 13 | La batteria che sembrava carica | Caso della colonia | Applica | 40 | 1191 | 154 | Excubitorium Riar |
-| 14 | Quando Ohm si piega | Modello e limiti | Approfondisci | 40 | 1201 | 143 | Fodina Oraver |
+| 14 | Quando Ohm si piega | Modello e limiti | Approfondisci | 40 | 1202 | 143 | Fodina Oraver |
 | 15 | La corrente che cerca il ghiaccio | Ponte fra discipline | Approfondisci | 40 | 1321 | 232 | Vena Terpe |
 | 16 | Chi resta al buio | Scienza e società | Applica | 35 | 1193 | 183 | Obelisci Rinsil |
 | 17 | Le parole dei circuiti | Glossario ragionato | Base | 25 | 873 | 47 | base delle stazioni |
@@ -3175,18 +3175,18 @@ Concetti: campo magnetico e forza di Lorentz; moto di cariche nel campo magnetic
 | 02 | La turbina del fiume | Capitolo di campo | Applica | 55 | 1579 | 141 | Excubitorium Dusol |
 | 03 | Le onde delle antenne | Capitolo di campo | Approfondisci | 60 | 1718 | 172 | Statio tempestatum Tensol |
 | 04 | L'inerzia dell'acqua | Analogia guidata | Base | 25 | 1218 | 149 | Scaturigo Peos |
-| 05 | Il magnete che cade | Esperimento sul campo | Applica | 40 | 1176 | 153 | Domus vitreae Rine |
-| 06 | La luce in un metro quadrato | Stima di Fermi | Applica | 35 | 1139 | 132 | Crater Sami |
+| 05 | Il magnete che cade | Esperimento sul campo | Applica | 40 | 1178 | 153 | Domus vitreae Rine |
+| 06 | La luce in un metro quadrato | Stima di Fermi | Applica | 35 | 1143 | 132 | Crater Sami |
 | 07 | Dalle equazioni alla luce | Dimostrazione | Approfondisci | 45 | 1279 | 120 | Arcus Zaul |
 | 08 | La corrente che si oppone | Errore del colono | Base | 25 | 1101 | 198 | Naufragium Toten |
 | 09 | L'anello di Faraday | Storia di una scoperta | Base | 30 | 1170 | 180 | Observatorium Sera |
 | 10 | La lente del faro | Biografia di uno strumento | Applica | 35 | 1348 | 184 | Pharus Lerza |
 | 11 | Il riflesso sul golfo | Dialogo | Applica | 30 | 1126 | 92 | Pagus Luyamo |
 | 12 | Le righe della lampada | Lettura di dati | Applica | 35 | 1124 | 109 | Castrum primae expeditionis |
-| 13 | La tempesta magnetica | Caso della colonia | Applica | 40 | 1327 | 182 | Excubitorium Tomar |
+| 13 | La tempesta magnetica | Caso della colonia | Applica | 40 | 1329 | 182 | Excubitorium Tomar |
 | 14 | Il confine dei raggi | Modello e limiti | Approfondisci | 40 | 1315 | 122 | Fodina Tento |
 | 15 | La bussola dei batteri | Ponte fra discipline | Approfondisci | 40 | 1150 | 116 | Crustae Rinfen |
-| 16 | I campi della cabina | Scienza e società | Applica | 35 | 1168 | 122 | Scalae Migi |
+| 16 | I campi della cabina | Scienza e società | Applica | 35 | 1167 | 122 | Scalae Migi |
 | 17 | Le parole del campo magnetico | Glossario ragionato | Base | 25 | 880 | 46 | base delle stazioni |
 | 18 | Problemi di magnetismo, induzione e luce su F-24 | Banca di problemi | Applica | 90 | 659 | 510 | base delle stazioni |
 
@@ -3198,13 +3198,13 @@ Concetti: radiazione di corpo nero e ipotesi di Planck; effetto fotoelettrico; e
 
 | N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
 |---:|---|---|---|---:|---:|---:|---|
-| 01 | Il calore che brilla | Capitolo di campo | Base | 55 | 1514 | 171 | Colonia Nera |
-| 02 | Le righe della stella | Capitolo di campo | Applica | 55 | 1506 | 101 | Observatorium Elra |
+| 01 | Il calore che brilla | Capitolo di campo | Base | 55 | 1515 | 171 | Colonia Nera |
+| 02 | Le righe della stella | Capitolo di campo | Applica | 55 | 1507 | 101 | Observatorium Elra |
 | 03 | Le onde degli elettroni | Capitolo di campo | Approfondisci | 60 | 1548 | 137 | Excubitorium Solca |
 | 04 | Le canne dei penitenti | Analogia guidata | Base | 25 | 1083 | 92 | Paenitentes Corbe |
 | 05 | I diodi delle serre di Seis | Esperimento sul campo | Applica | 40 | 1165 | 193 | Domus vitreae Seis |
 | 06 | I fotoni oltre il cratere | Stima di Fermi | Applica | 30 | 1197 | 187 | Crater Terqua |
-| 07 | Il conto dietro il masso | Dimostrazione | Approfondisci | 40 | 1208 | 153 | Saxum Gios |
+| 07 | Il conto dietro il masso | Dimostrazione | Approfondisci | 40 | 1212 | 157 | Saxum Gios |
 | 08 | Il rivelatore che ignorava la lampada | Errore del colono | Base | 25 | 1130 | 133 | Naufragium Elmar |
 | 09 | Il quanto controvoglia | Storia di una scoperta | Base | 30 | 1303 | 174 | Pharus Verli |
 | 10 | Lo scanner delle gallerie | Biografia di uno strumento | Applica | 35 | 1236 | 156 | Fodina Sepa |
@@ -3233,13 +3233,13 @@ Concetti: campi che si propagano; velocità della luce e costanti del vuoto; spe
 | 06 | La spinta nel cratere | Stima di Fermi | Applica | 30 | 1149 | 181 | Crater Tonvel |
 | 07 | Dai campi alla pressione | Dimostrazione | Approfondisci | 40 | 1203 | 130 | Monolithus Daal |
 | 08 | Il mulinello nel relitto | Errore del colono | Base | 25 | 1147 | 180 | Naufragium Rise |
-| 09 | La spinta che nessuno vedeva | Storia di una scoperta | Base | 30 | 1196 | 165 | Pharus Seva |
+| 09 | La spinta che nessuno vedeva | Storia di una scoperta | Base | 30 | 1202 | 165 | Pharus Seva |
 | 10 | Il radiometro di Riel | Biografia di uno strumento | Applica | 35 | 1351 | 124 | Statio tempestatum Riel |
 | 11 | I colori che non si vedono | Dialogo | Applica | 30 | 1130 | 129 | Vena Daler |
 | 12 | La luce fuori dall'aria | Lettura di dati | Applica | 35 | 1066 | 131 | Castrum primae expeditionis |
 | 13 | Il pallone di Vaar | Caso della colonia | Applica | 35 | 1332 | 214 | Excubitorium Vaar |
-| 14 | Le spinte che la formula dimentica | Modello e limiti | Approfondisci | 35 | 1265 | 173 | Fodina Sear |
-| 15 | La bussola delle api | Ponte fra discipline | Approfondisci | 35 | 1240 | 216 | Domus vitreae Rito |
+| 14 | Le spinte che la formula dimentica | Modello e limiti | Approfondisci | 35 | 1267 | 173 | Fodina Sear |
+| 15 | La bussola delle api | Ponte fra discipline | Approfondisci | 35 | 1253 | 216 | Domus vitreae Rito |
 | 16 | L'antenna fra i camini | Scienza e società | Applica | 35 | 1223 | 153 | Obelisci Peda |
 | 17 | Le parole della luce | Glossario ragionato | Base | 25 | 899 | 35 | base delle stazioni |
 | 18 | Problemi di onde e luce su F-26 | Banca di problemi | Applica | 90 | 689 | 478 | base delle stazioni |
@@ -3257,14 +3257,14 @@ Concetti: riflessione e specchi piani; rifrazione e legge di Snell; indice di ri
 | 03 | Il telescopio di Raca | Capitolo di campo | Approfondisci | 50 | 1795 | 200 | Excubitorium Raca |
 | 04 | Il carretto sotto l'arco | Analogia guidata | Base | 25 | 1174 | 114 | Arcus Rinpe |
 | 05 | La lente delle serre di Vaora | Esperimento sul campo | Applica | 40 | 1090 | 166 | Domus vitreae Vaora |
-| 06 | Il punto di fuoco | Stima di Fermi | Applica | 30 | 1248 | 164 | Saxum Quasil |
+| 06 | Il punto di fuoco | Stima di Fermi | Applica | 30 | 1250 | 164 | Saxum Quasil |
 | 07 | Il cammino più breve | Dimostrazione | Approfondisci | 40 | 1167 | 156 | Scalae Tonza |
 | 08 | Mezza lente, mezza immagine | Errore del colono | Base | 25 | 1179 | 233 | Naufragium Isis |
 | 09 | Dalle botteghe al cielo | Storia di una scoperta | Base | 30 | 1134 | 147 | Bolis Lilo |
 | 10 | La sfera che conta le ore | Biografia di uno strumento | Applica | 35 | 1240 | 159 | Statio tempestatum Ralo |
 | 11 | L'acqua che non c'è | Dialogo | Applica | 30 | 1145 | 164 | Pagus Maokok |
-| 12 | I prismi della prima spedizione | Lettura di dati | Applica | 35 | 1170 | 135 | Castrum primae expeditionis |
-| 13 | La facciata che bruciava | Caso della colonia | Applica | 35 | 1227 | 137 | Excubitorium Elel |
+| 12 | I prismi della prima spedizione | Lettura di dati | Applica | 35 | 1173 | 135 | Castrum primae expeditionis |
+| 13 | La facciata che bruciava | Caso della colonia | Applica | 35 | 1233 | 137 | Excubitorium Elel |
 | 14 | Dove i raggi si arrendono | Modello e limiti | Approfondisci | 35 | 1246 | 183 | Fodina Ralo |
 | 15 | L'occhio nelle serre | Ponte fra discipline | Approfondisci | 35 | 1404 | 204 | Domus vitreae Nepa |
 | 16 | Gli specchi della miniera | Scienza e società | Applica | 35 | 1237 | 166 | Fodina Arse |
@@ -3280,9 +3280,9 @@ Concetti: sovrapposizione e fase; differenza di cammino; coerenza; esperimento d
 | N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
 |---:|---|---|---|---:|---:|---:|---|
 | 01 | Le frange nella cupola | Capitolo di campo | Base | 45 | 1547 | 151 | Vicus Casolis |
-| 02 | I telescopi che diventano uno | Capitolo di campo | Applica | 45 | 1621 | 178 | Observatorium Momar |
+| 02 | I telescopi che diventano uno | Capitolo di campo | Applica | 45 | 1622 | 178 | Observatorium Momar |
 | 03 | Il braccio di Tenten | Capitolo di campo | Approfondisci | 50 | 1664 | 148 | Excubitorium Tenten |
-| 04 | Le file di tronchi | Analogia guidata | Base | 25 | 1182 | 107 | Silva lapidea Silza |
+| 04 | Le file di tronchi | Analogia guidata | Base | 25 | 1185 | 110 | Silva lapidea Silza |
 | 05 | Il righello di luce | Esperimento sul campo | Applica | 40 | 1057 | 98 | Domus vitreae Verse |
 | 06 | Quanto deve stare fermo | Stima di Fermi | Applica | 30 | 1042 | 102 | Crater Alton |
 | 07 | La somma di due onde | Dimostrazione | Approfondisci | 40 | 1260 | 128 | Monolithus Rinrin |
@@ -3311,12 +3311,12 @@ Concetti: diffrazione da una fenditura; principio di Babinet; disco di Airy; cri
 | 03 | Lo spettrografo di Arora | Capitolo di campo | Approfondisci | 55 | 1628 | 114 | Excubitorium Arora |
 | 04 | Il mare dietro l'arco | Analogia guidata | Base | 25 | 1184 | 185 | Arcus Teros |
 | 05 | I dischi di Ripa | Esperimento sul campo | Applica | 40 | 1068 | 141 | Domus vitreae Ripa |
-| 06 | Che cosa vedeva la sonda | Stima di Fermi | Applica | 35 | 1251 | 185 | Crater Gisil |
+| 06 | Che cosa vedeva la sonda | Stima di Fermi | Applica | 35 | 1257 | 191 | Crater Gisil |
 | 07 | La spirale delle frecce | Dimostrazione | Approfondisci | 45 | 1206 | 150 | Monolithus Gibe |
 | 08 | L'ingrandimento vuoto | Errore del colono | Base | 25 | 1143 | 156 | Naufragium Risol |
 | 09 | Dalle ombre alle righe | Storia di una scoperta | Base | 30 | 1312 | 135 | Pharus Vara |
 | 10 | Il diffrattometro di Arel | Biografia di uno strumento | Applica | 35 | 1312 | 152 | Statio tempestatum Arel |
-| 11 | Le stelle ferme | Dialogo | Applica | 30 | 1170 | 100 | Saxum Terza |
+| 11 | Le stelle ferme | Dialogo | Applica | 30 | 1178 | 100 | Saxum Terza |
 | 12 | La velocità del pianeta | Lettura di dati | Applica | 35 | 1176 | 132 | Castrum primae expeditionis |
 | 13 | Le compagne della rete | Caso della colonia | Applica | 35 | 1175 | 162 | Domus vitreae Line |
 | 14 | Sotto il limite | Modello e limiti | Approfondisci | 40 | 1241 | 83 | Fodina Tova |
@@ -3337,7 +3337,7 @@ Concetti: irraggiamento ed emissività; corpo nero; legge di Planck e quanti; le
 | 02 | I colori delle stelle | Capitolo di campo | Applica | 50 | 1530 | 114 | Observatorium Oradu |
 | 03 | Il bilancio del pianeta | Capitolo di campo | Approfondisci | 55 | 1643 | 189 | Statio tempestatum Rari |
 | 04 | Le trappole di luce | Analogia guidata | Base | 25 | 1322 | 154 | Paenitentes Corbe |
-| 05 | La piastra nera | Esperimento sul campo | Applica | 45 | 1110 | 158 | Domus vitreae Arca |
+| 05 | La piastra nera | Esperimento sul campo | Applica | 45 | 1111 | 158 | Domus vitreae Arca |
 | 06 | Quanti fotoni | Stima di Fermi | Applica | 35 | 1131 | 163 | Crater Fennor |
 | 07 | Tre leggi da una formula | Dimostrazione | Approfondisci | 45 | 1171 | 104 | Monolithus Fenos |
 | 08 | Il freddo che arriva | Errore del colono | Base | 25 | 1179 | 113 | Naufragium Solva |
@@ -3367,15 +3367,15 @@ Concetti: flusso di un campo; legge di Gauss; conduttori e gabbia di Faraday; po
 | 05 | Il condensatore di cucina | Esperimento sul campo | Applica | 40 | 1123 | 115 | Domus vitreae Nemar |
 | 06 | Il vuoto sotto il cratere | Stima di Fermi | Applica | 35 | 1032 | 152 | Crater Osler |
 | 07 | Tre simmetrie | Dimostrazione | Approfondisci | 45 | 1268 | 115 | Monolithus Ulrin |
-| 08 | Le gomme e il fulmine | Errore del colono | Base | 25 | 1176 | 202 | Naufragium Lora |
-| 09 | Il guscio vuoto | Storia di una scoperta | Base | 30 | 1335 | 190 | Pharus Solra |
+| 08 | Le gomme e il fulmine | Errore del colono | Base | 25 | 1182 | 202 | Naufragium Lora |
+| 09 | Il guscio vuoto | Storia di una scoperta | Base | 30 | 1349 | 196 | Pharus Solra |
 | 10 | Il gravimetro nel pozzo | Biografia di uno strumento | Applica | 35 | 1153 | 110 | Fodina Verel |
-| 11 | Le punte che brillano | Dialogo | Applica | 30 | 1158 | 233 | Pagus Enziok |
+| 11 | Le punte che brillano | Dialogo | Applica | 30 | 1171 | 241 | Pagus Enziok |
 | 12 | Il pallone di Galimberti | Lettura di dati | Applica | 35 | 1259 | 154 | Castrum primae expeditionis |
 | 13 | L'umidità che non c'era | Caso della colonia | Applica | 35 | 1110 | 208 | Domus vitreae Lira |
 | 14 | Quando la simmetria manca | Modello e limiti | Approfondisci | 40 | 1197 | 137 | Fodina Rael |
 | 15 | L'eco sotto la pianura | Ponte fra discipline | Approfondisci | 40 | 1332 | 112 | Bolis Lomo |
-| 16 | L'energia della sorgente | Scienza e società | Applica | 35 | 1235 | 127 | Scaturigo Rinter |
+| 16 | L'energia della sorgente | Scienza e società | Applica | 35 | 1231 | 127 | Scaturigo Rinter |
 | 17 | Le parole del campo | Glossario ragionato | Base | 25 | 1041 | 47 | base delle stazioni |
 | 18 | Problemi di legge di Gauss su F-31 | Banca di problemi | Applica | 90 | 772 | 553 | base delle stazioni |
 
@@ -3428,7 +3428,7 @@ Concetti: legge di Biot-Savart; campo di un filo e di una spira; forze fra corre
 | 12 | L'avvicinamento della sonda Capa | Lettura di dati | Applica | 35 | 1144 | 158 | Bolis Capa |
 | 13 | Il carrello che perdeva la strada | Caso della colonia | Applica | 35 | 1147 | 126 | Domus vitreae Solis |
 | 14 | Quando il dipolo non basta | Modello e limiti | Approfondisci | 40 | 1221 | 176 | Fodina Elra |
-| 15 | Le inversioni che datano i fossili | Ponte fra discipline | Approfondisci | 40 | 1248 | 143 | Silva lapidea Pevel |
+| 15 | Le inversioni che datano i fossili | Ponte fra discipline | Approfondisci | 40 | 1251 | 143 | Silva lapidea Pevel |
 | 16 | La linea attraverso i poligoni | Scienza e società | Applica | 35 | 1266 | 130 | Polygona Corbe |
 | 17 | Le parole delle correnti e dei campi | Glossario ragionato | Base | 25 | 1172 | 38 | base delle stazioni |
 | 18 | Problemi di correnti e campi su F-33 | Banca di problemi | Applica | 90 | 979 | 712 | base delle stazioni |
@@ -3445,15 +3445,15 @@ Concetti: legge di Faraday; legge di Lenz; campi elettrici indotti; forza elettr
 | 02 | Il circuito che sceglie | Capitolo di campo | Applica | 50 | 1654 | 100 | Observatorium Palo |
 | 03 | La risposta del sottosuolo | Capitolo di campo | Approfondisci | 55 | 1619 | 151 | Excubitorium Nemo |
 | 04 | L'acqua nel tubo lungo | Analogia guidata | Base | 25 | 1250 | 152 | Arcus Tongi |
-| 05 | La curva di risonanza | Esperimento sul campo | Applica | 40 | 1103 | 175 | Castrum primae expeditionis |
+| 05 | La curva di risonanza | Esperimento sul campo | Applica | 40 | 1105 | 175 | Castrum primae expeditionis |
 | 06 | La piazzola senza fili | Stima di Fermi | Applica | 35 | 1139 | 111 | Crater Savel |
 | 07 | Dal solenoide all'energia del campo | Dimostrazione | Approfondisci | 45 | 1148 | 107 | Monolithus Gicor |
 | 08 | Il magnete che non regalava energia | Errore del colono | Base | 25 | 1083 | 170 | Naufragium Rase |
 | 09 | Il fruscio che seguiva le stelle | Storia di una scoperta | Base | 30 | 1229 | 120 | Pharus Rari |
-| 10 | Il cercametalli a impulsi | Biografia di uno strumento | Applica | 35 | 1269 | 157 | Fodina Eldu |
-| 11 | Il trasformatore della stazione | Dialogo | Applica | 30 | 1143 | 118 | Statio tempestatum Dune |
+| 10 | Il cercametalli a impulsi | Biografia di uno strumento | Applica | 35 | 1281 | 157 | Fodina Eldu |
+| 11 | Il trasformatore della stazione | Dialogo | Applica | 30 | 1146 | 118 | Statio tempestatum Dune |
 | 12 | I registri della radio di Neis | Lettura di dati | Applica | 35 | 1194 | 156 | Bolis Neis |
-| 13 | Il relè che bruciava i transistor | Caso della colonia | Applica | 35 | 1186 | 140 | Domus vitreae Cava |
+| 13 | Il relè che bruciava i transistor | Caso della colonia | Applica | 35 | 1198 | 140 | Domus vitreae Cava |
 | 14 | Quando il circuito diventa un'antenna | Modello e limiti | Approfondisci | 40 | 1246 | 122 | Fodina Arlo |
 | 15 | Il cristallo che batte il tempo | Ponte fra discipline | Approfondisci | 40 | 1225 | 157 | Crystalli Tonal |
 | 16 | La zona del silenzio | Scienza e società | Applica | 35 | 1198 | 135 | Excubitorium Raar |
@@ -3469,7 +3469,7 @@ Concetti: legge di Gauss per il magnetismo; monopoli magnetici; corrente di spos
 | N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
 |---:|---|---|---|---:|---:|---:|---|
 | 01 | La bussola che segue le rocce | Capitolo di campo | Base | 50 | 1686 | 163 | Appulsus Toarlo |
-| 02 | Il campo fra le armature | Capitolo di campo | Applica | 50 | 1663 | 119 | Statio tempestatum Rapa |
+| 02 | Il campo fra le armature | Capitolo di campo | Applica | 50 | 1664 | 119 | Statio tempestatum Rapa |
 | 03 | La crosta che ricorda | Capitolo di campo | Approfondisci | 55 | 1679 | 137 | Excubitorium Isri |
 | 04 | Le banderuole e le lame di ghiaccio | Analogia guidata | Base | 25 | 1233 | 178 | Paenitentes Corsil |
 | 05 | L'acino che si allontana | Esperimento sul campo | Applica | 40 | 1227 | 85 | Domus vitreae Neca |
@@ -3480,7 +3480,7 @@ Concetti: legge di Gauss per il magnetismo; monopoli magnetici; corrente di spos
 | 10 | Il magnetometro sul braccio | Biografia di uno strumento | Applica | 35 | 1206 | 143 | Bolis Arsol |
 | 11 | I magneti del relitto bruciato | Dialogo | Applica | 30 | 1172 | 123 | Naufragium Verora |
 | 12 | Il cratere che ha dimenticato | Lettura di dati | Applica | 35 | 1081 | 196 | Crater Terbe |
-| 13 | La miniera aperta dalla bussola | Caso della colonia | Applica | 35 | 1047 | 154 | Fodina Isva |
+| 13 | La miniera aperta dalla bussola | Caso della colonia | Applica | 35 | 1050 | 154 | Fodina Isva |
 | 14 | Le molle che nessuno vedeva | Modello e limiti | Approfondisci | 40 | 1197 | 102 | Excubitorium Orava |
 | 15 | Dalle rocce ai dischi | Ponte fra discipline | Approfondisci | 40 | 1216 | 171 | Crystalli Zater |
 | 16 | Le terre rare di Caten | Scienza e società | Applica | 35 | 1137 | 152 | Fodina Caten |
@@ -3497,14 +3497,14 @@ Concetti: postulati della relatività; relatività della simultaneità; dilatazi
 |---:|---|---|---|---:|---:|---:|---|
 | 01 | L'orologio di luce | Capitolo di campo | Base | 50 | 1639 | 135 | Nova Ravadu |
 | 02 | Gli orologi che corrono in orbita | Capitolo di campo | Applica | 50 | 1558 | 115 | Statio tempestatum Rais |
-| 03 | I muoni sotto sette atmosfere | Capitolo di campo | Approfondisci | 55 | 1580 | 115 | Excubitorium Vapa |
+| 03 | I muoni sotto sette atmosfere | Capitolo di campo | Approfondisci | 55 | 1581 | 115 | Excubitorium Vapa |
 | 04 | I due topografi dell'arco | Analogia guidata | Base | 25 | 1240 | 188 | Arcus Termi |
-| 05 | Le tracce nella nebbia | Esperimento sul campo | Applica | 40 | 1336 | 139 | Domus vitreae Isra |
-| 06 | Il peso del calore | Stima di Fermi | Applica | 35 | 1257 | 153 | Scaturigo Zavel |
+| 05 | Le tracce nella nebbia | Esperimento sul campo | Applica | 40 | 1340 | 139 | Domus vitreae Isra |
+| 06 | Il peso del calore | Stima di Fermi | Applica | 35 | 1265 | 153 | Scaturigo Zavel |
 | 07 | Dai postulati alle trasformazioni | Dimostrazione | Approfondisci | 45 | 1232 | 134 | Monolithus Lerbe |
 | 08 | Cinque errori nella navetta | Errore del colono | Base | 25 | 1139 | 154 | Naufragium Tenlo |
 | 09 | Il signor Orologio | Storia di una scoperta | Base | 30 | 1192 | 176 | Castrum primae expeditionis |
-| 10 | L'orologio del faro | Biografia di uno strumento | Applica | 35 | 1158 | 138 | Pharus Marver |
+| 10 | L'orologio del faro | Biografia di uno strumento | Applica | 35 | 1159 | 138 | Pharus Marver |
 | 11 | La gemella che torna giovane | Dialogo | Applica | 30 | 1142 | 145 | Bolis Moora |
 | 12 | Il getto più veloce della luce | Lettura di dati | Applica | 35 | 1209 | 148 | Observatorium Isri |
 | 13 | I rilievi che scivolavano | Caso della colonia | Applica | 35 | 1111 | 138 | Fodina Cato |
@@ -3524,17 +3524,17 @@ Concetti: onde di materia e diffrazione degli elettroni; principio di indetermin
 |---:|---|---|---|---:|---:|---:|---|
 | 01 | La luce scomposta | Capitolo di campo | Base | 50 | 1557 | 108 | Portus Sepa |
 | 02 | Il laser delle nubi di ghiaccio | Capitolo di campo | Applica | 50 | 1620 | 146 | Statio tempestatum Rael |
-| 03 | Il verde del cielo | Capitolo di campo | Approfondisci | 55 | 1517 | 131 | Observatorium Elne |
-| 04 | Le note dei seracchi | Analogia guidata | Base | 25 | 1165 | 112 | Scopuli Velfen |
-| 05 | Il righello delle righe | Esperimento sul campo | Applica | 40 | 1088 | 134 | Domus vitreae Tova |
+| 03 | Il verde del cielo | Capitolo di campo | Approfondisci | 55 | 1518 | 131 | Observatorium Elne |
+| 04 | Le note dei seracchi | Analogia guidata | Base | 25 | 1167 | 112 | Scopuli Velfen |
+| 05 | Il righello delle righe | Esperimento sul campo | Applica | 40 | 1114 | 134 | Domus vitreae Tova |
 | 06 | La sabbia e l'atomo | Stima di Fermi | Applica | 35 | 1034 | 88 | Arenae Miton |
 | 07 | Perché l'idrogeno si vede poco | Dimostrazione | Approfondisci | 45 | 1299 | 127 | Observatorium Duto |
 | 08 | Cinque errori nella nave del ghiaccio | Errore del colono | Base | 25 | 1099 | 151 | Naufragium Sear |
 | 09 | L'elemento del Sole | Storia di una scoperta | Base | 30 | 1227 | 136 | Castrum primae expeditionis |
 | 10 | La pistola a raggi X | Biografia di uno strumento | Applica | 35 | 1174 | 94 | Fodina Rimar |
 | 11 | I colori della fiamma | Dialogo | Applica | 30 | 1150 | 159 | Fodina Duli |
-| 12 | La stella che va e viene | Lettura di dati | Applica | 35 | 1062 | 92 | Bolis Isdu |
-| 13 | La compagna che mancava | Caso della colonia | Applica | 35 | 1131 | 124 | Excubitorium Cari |
+| 12 | La stella che va e viene | Lettura di dati | Applica | 35 | 1063 | 92 | Bolis Isdu |
+| 13 | La compagna che mancava | Caso della colonia | Applica | 35 | 1133 | 124 | Excubitorium Cari |
 | 14 | La lampada di Lomar | Modello e limiti | Approfondisci | 40 | 1426 | 245 | Excubitorium Lomar |
 | 15 | L'antenna del monolite | Ponte fra discipline | Approfondisci | 40 | 1262 | 234 | Monolithus Velda |
 | 16 | La luce del porto | Scienza e società | Applica | 35 | 1349 | 175 | Pharus Marca |
@@ -3554,10 +3554,10 @@ Concetti: scoperta del nucleo e diffusione di Rutherford; raggio e densità dei 
 | 03 | L'età della foresta di pietra | Capitolo di campo | Approfondisci | 55 | 1678 | 230 | Silva lapidea Ulos |
 | 04 | Le lampade del faro | Analogia guidata | Base | 30 | 1291 | 146 | Pharus Riten |
 | 05 | Il filtro della stazione | Esperimento sul campo | Applica | 45 | 1152 | 163 | Statio tempestatum Verpa |
-| 06 | I camini e il cielo | Stima di Fermi | Applica | 35 | 1159 | 166 | Obelisci Cormi |
+| 06 | I camini e il cielo | Stima di Fermi | Applica | 35 | 1156 | 166 | Obelisci Cormi |
 | 07 | La lavagna di Loca | Dimostrazione | Approfondisci | 45 | 1143 | 109 | Observatorium Loca |
 | 08 | Il quaderno del serricoltore | Errore del colono | Base | 30 | 1121 | 180 | Domus vitreae Elri |
-| 09 | La pellicola velata | Storia di una scoperta | Base | 30 | 1192 | 154 | Castrum primae expeditionis |
+| 09 | La pellicola velata | Storia di una scoperta | Base | 30 | 1194 | 154 | Castrum primae expeditionis |
 | 10 | Il cuore caldo della sonda | Biografia di uno strumento | Applica | 35 | 1171 | 161 | Bolis Tenel |
 | 11 | La luce dell'uscita | Dialogo | Applica | 35 | 1199 | 183 | Naufragium Loel |
 | 12 | Il ferro che viene dal cielo | Lettura di dati | Applica | 40 | 1187 | 102 | Lapis Terfen |
@@ -3580,13 +3580,13 @@ Concetti: fissione e reazione a catena; reattore nucleare e neutroni ritardati; 
 | 02 | Il muro e il tunnel | Capitolo di campo | Applica | 50 | 1726 | 160 | Observatorium Vapa |
 | 03 | La stella come un lago di lava | Capitolo di campo | Approfondisci | 55 | 1740 | 166 | Lacus ignis Fenbe |
 | 04 | La pentola e la stella | Analogia guidata | Base | 30 | 1119 | 192 | Scaturigo Norvel |
-| 05 | Il foglio di calcolo di Pael | Esperimento sul campo | Applica | 45 | 1228 | 109 | Statio tempestatum Pael |
-| 06 | Quanto brucia la stella | Stima di Fermi | Applica | 35 | 1187 | 157 | Pharus Liri |
-| 07 | Perché proprio sei kiloelettronvolt | Dimostrazione | Approfondisci | 45 | 1117 | 103 | Domus vitreae Lodu |
-| 08 | Cinque errori sulla luce delle stelle | Errore del colono | Base | 30 | 1058 | 139 | Domus vitreae Arel |
+| 05 | Il foglio di calcolo di Pael | Esperimento sul campo | Applica | 45 | 1274 | 108 | Statio tempestatum Pael |
+| 06 | Quanto brucia la stella | Stima di Fermi | Applica | 35 | 1188 | 157 | Pharus Liri |
+| 07 | Perché proprio sei kiloelettronvolt | Dimostrazione | Approfondisci | 45 | 1139 | 103 | Domus vitreae Lodu |
+| 08 | Cinque errori sulla luce delle stelle | Errore del colono | Base | 30 | 1059 | 139 | Domus vitreae Arel |
 | 09 | Da ieri so perché brillano | Storia di una scoperta | Base | 30 | 1115 | 119 | Castrum primae expeditionis |
 | 10 | Il lampo e l'eco | Biografia di uno strumento | Applica | 35 | 1262 | 133 | Fodina Isse |
-| 11 | I neutrini attraverso la luna | Dialogo | Applica | 35 | 1177 | 147 | Naufragium Maris |
+| 11 | I neutrini attraverso la luna | Dialogo | Applica | 35 | 1181 | 147 | Naufragium Maris |
 | 12 | Cinque colonie, una stella | Lettura di dati | Applica | 40 | 1154 | 108 | Bolis Raver |
 | 13 | Il veleno del reattore | Caso della colonia | Applica | 35 | 1243 | 182 | Fodina Lori |
 | 14 | Dove i modelli si fermano | Modello e limiti | Approfondisci | 40 | 1246 | 112 | Excubitorium Marne |
@@ -3603,8 +3603,8 @@ Concetti: particelle e antiparticelle; annichilazione e produzione di coppie; le
 
 | N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
 |---:|---|---|---|---:|---:|---:|---|
-| 01 | Le tracce nell'emulsione | Capitolo di campo | Base | 50 | 1729 | 199 | Statio Oratenca |
-| 02 | Le galassie che fuggono | Capitolo di campo | Applica | 50 | 1601 | 133 | Observatorium Vaar |
+| 01 | Le tracce nell'emulsione | Capitolo di campo | Base | 50 | 1734 | 199 | Statio Oratenca |
+| 02 | Le galassie che fuggono | Capitolo di campo | Applica | 50 | 1609 | 133 | Observatorium Vaar |
 | 03 | Le stromatoliti e i primi minuti | Capitolo di campo | Approfondisci | 55 | 1591 | 160 | Crustae Bequa |
 | 04 | Il pallone della stazione | Analogia guidata | Base | 30 | 1116 | 163 | Statio tempestatum Verra |
 | 05 | Le righe del Sombrero | Esperimento sul campo | Applica | 45 | 1096 | 123 | Pharus Momar |
@@ -3613,7 +3613,7 @@ Concetti: particelle e antiparticelle; annichilazione e produzione di coppie; le
 | 08 | Cinque risposte sbagliate | Errore del colono | Base | 30 | 874 | 145 | Domus vitreae Tenne |
 | 09 | Le galassie che girano troppo in fretta | Storia di una scoperta | Base | 30 | 1140 | 116 | Castrum primae expeditionis |
 | 10 | Lo xeno sotto il fiordo | Biografia di uno strumento | Applica | 30 | 1376 | 180 | Fodina Pali |
-| 11 | Lo scafo spezzato e il protone intero | Dialogo | Approfondisci | 30 | 1230 | 188 | Naufragium Solmo |
+| 11 | Lo scafo spezzato e il protone intero | Dialogo | Approfondisci | 30 | 1242 | 188 | Naufragium Solmo |
 | 12 | Otto galassie e una retta | Lettura di dati | Applica | 35 | 1248 | 120 | Bolis Verora |
 | 13 | La polvere che sembrava l'inizio | Caso della colonia | Approfondisci | 35 | 1216 | 141 | Fodina Vamar |
 | 14 | Le domande rimaste aperte | Modello e limiti | Approfondisci | 35 | 1449 | 199 | Excubitorium Paora |

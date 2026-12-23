@@ -1,7 +1,7 @@
 ---
 id: m16
 titolo: Glossario della panspermia
-sottotitolo: Ventitré termini e il loro uso preciso
+sottotitolo: Ventiquattro termini e il loro uso preciso
 tipo: glossario
 livello: base
 minuti: 45
@@ -93,9 +93,9 @@ Il caso della terza riga merita l'esempio numerico che il glossario riporta. Una
 
 | Grandezza | Che cosa descrive | Esempio |
 |---|---|---|
-| dose annua | il luogo | 0,67 gray all'anno sulla superficie |
+| dose annua | il luogo | 0,17 gray all'anno sulla superficie |
 | dose decimale | l'organismo | 2 kilogray per una spora resistente |
-| loro rapporto | il tempo di una riduzione di dieci volte | circa 3 000 anni in superficie |
+| loro rapporto | il tempo di una riduzione di dieci volte | circa 12 000 anni in superficie |
 
 L'ultima riga mostra l'uso corretto delle due voci insieme, e la convenzione del programma prescrive di scrivere sempre il rapporto invece delle due grandezze separate quando si discute la sopravvivenza.
 

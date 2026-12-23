@@ -7,7 +7,7 @@ livello: applica
 minuti: 60
 luogo: sito:relitto
 concetti: concentrazione micellare critica; permeabilità della membrana; osmosi; pressione osmotica; equazione di Nernst; vescicola; crescita e divisione delle vescicole; doppio strato; acidi grassi; protocellula
-fonti: P. Atkins, J. de Paula, Physical Chemistry, 11ª edizione, Oxford University Press, 2018, capitoli 5 e 6, capitoli 5 e 6; J. N. Israelachvili, Intermolecular and Surface Forces, 3ª edizione, Academic Press, 2011, capitoli 19 e 20, capitolo 20; S. E. Maurer, D. W. Deamer, Self-Assembly of Amphiphilic Molecules, Life 1 (2011) 34-48; I. A. Chen, J. W. Szostak, Membrane Growth Can Generate a Transmembrane pH Gradient in Fatty Acid Vesicles, PNAS 101 (2004) 7965-7970; B. Damer, D. Deamer, The Hot Spring Hypothesis for an Origin of Life, Astrobiology 20 (2020) 429-452; Libro della galassia, capitolo «Membrane e protocellule», sezione «Esercizi»
+fonti: P. Atkins, J. de Paula, Physical Chemistry, 11ª edizione, Oxford University Press, 2018, capitoli 5 e 6; J. N. Israelachvili, Intermolecular and Surface Forces, 3ª edizione, Academic Press, 2011, capitoli 19 e 20; I. A. Chen, P. Walde, From Self-Assembled Vesicles to Protocells, Cold Spring Harbor Perspectives in Biology 2 (2010) a002170; I. A. Chen, J. W. Szostak, Membrane Growth Can Generate a Transmembrane pH Gradient in Fatty Acid Vesicles, PNAS 101 (2004) 7965-7970; B. Damer, D. Deamer, The Hot Spring Hypothesis for an Origin of Life, Astrobiology 20 (2020) 429-452; Libro della galassia, capitolo «Membrane e protocellule», sezione «Esercizi»
 c-gr: g/9.81
 c-co2p: 100*co2
 ---
@@ -51,7 +51,7 @@ $\Delta\phi = (RT/F)\ln(5/150) = 25{,}7 \times \ln(0{,}0333) = 25{,}7 \times (-3
 ::: esercizio Lo stesso a questa temperatura [medio]
 Ripeti il calcolo alla temperatura media di {{pianeta}}.
 >>> soluzione
-$RT/F = 8{,}314 \times {{T|1}}/96\,485 = 29{,}4$ millivolt, quindi $\Delta\phi = 29{,}4 \times (-3{,}40) = -99{,}9$ millivolt, circa il quindici per cento in più in valore assoluto.
+$RT/F = 8{,}314 \times {{T|1}}/96\,485 = 29{,}4$ millivolt, quindi $\Delta\phi = 29{,}4 \times (-3{,}40) = -99{,}9$ millivolt, circa il quattordici per cento in più in valore assoluto.
 :::
 
 ::: esercizio La concentrazione critica [avanzato]

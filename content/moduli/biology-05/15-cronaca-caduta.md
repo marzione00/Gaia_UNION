@@ -31,7 +31,7 @@ Le tre telecamere distano fra loro fra sette e ventidue chilometri, e la registr
 | velocità finale | 2,8 km/s |
 | angolo rispetto all'orizzonte | 42° |
 | massa iniziale stimata | 340 kg |
-| massa residua stimata | 8-20 kg |
+| massa residua stimata | 5-20 kg |
 
 La massa iniziale si stima dalla luminosità integrata, con un coefficiente di efficienza luminosa che introduce un'incertezza di un fattore due.
 
@@ -49,7 +49,7 @@ Con la densità atmosferica di questo pianeta, {{pBar|2}} bar alla superficie, l
 
 Il vento in quota, misurato dai palloni della stazione, sposta il punto di caduta, e la correzione valse 1,8 chilometri verso est.
 
-L'ellisse di caduta calcolata misurava 4,2 per 1,1 chilometri.
+L'ellisse di caduta calcolata misurava 4,2 per 2,8 chilometri.
 
 ## La ricerca {#ricerca}
 
@@ -89,7 +89,7 @@ Il risultato è il campione meno contaminato dell'archivio, e il suo valore scie
 
 La classificazione diede una condrite carbonacea del gruppo intermedio, con il 1,9 per cento di carbonio organico.
 
-Gli amminoacidi misurati valgono 31 parti per milione, con un rapporto fra proteici e non proteici di uno a nove, cioè il valore atteso.
+Gli amminoacidi misurati valgono 26 parti per milione, con un rapporto fra proteici e non proteici di uno a nove, cioè il valore atteso.
 
 Il bianco di campo risultò pulito, e il suolo conteneva amminoacidi a 0,8 parti per milione, con profilo diverso da quello del meteorite.
 
@@ -99,13 +99,13 @@ Il confronto fra i tre, meteorite, suolo e bianco, è la verifica che il modulo 
 
 Solveig Aamodt riassume il valore dell'episodio in tre punti.
 
-**L'orbita è nota.** La triangolazione permette di calcolare l'orbita prima dell'impatto, e questa è nota soltanto per una trentina di meteoriti terrestri. Il corpo proveniva dalla parte interna della fascia di asteroidi.
+**L'orbita è nota.** La triangolazione permette di calcolare l'orbita prima dell'impatto, e questa è nota soltanto per poche decine di meteoriti terrestri. Il corpo proveniva dalla parte interna della fascia di asteroidi.
 
 **Il tempo di permanenza è zero.** L'alterazione terrestre è assente, quindi il campione rappresenta il materiale come era nello spazio.
 
 **Il protocollo funziona.** I controlli hanno dato i risultati attesi, e questo valida le procedure per le cadute future.
 
-Il registro delle cadute riporta la conclusione della spedizione: un meteorite raccolto in due giorni vale, per la scienza, dieci meteoriti raccolti in diecimila anni.
+Il registro delle cadute riporta la conclusione della spedizione: un meteorite raccolto entro una settimana vale, per la scienza, dieci meteoriti raccolti dopo diecimila anni.
 
 ## Domande {#esercizi}
 

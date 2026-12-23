@@ -1,6 +1,7 @@
 // The composition of a simulation (2.1.0): a scope, a length and a seed give a sequence of drawn questions,
 // balanced over the units and the concepts of their cards, and the grade that follows from the answers.
 import { drawQuestion, DIFFICULTIES, random, seedOf } from './modelli.js';
+import { parola } from '../lingua.js';
 
 /** The length of a simulation: one unit answers with a short test, a discipline with a long one.
  *  2.2.0: twenty questions on a unit and forty on a discipline, so a prova stays inside a study session. */
@@ -31,10 +32,13 @@ export function unitsOf(scope) {
     return [...new Set(testo.split(',').map(x => x.trim()).filter(Boolean))];
 }
 
+/** I nomi inglesi delle discipline valgono come quelli italiani, che restano negli indirizzi e nel diario (3.0.0). */
+const SINONIMI = { mathematics: 'matematica', maths: 'matematica', physics: 'fisica', chemistry: 'chimica', biology: 'biologia', all: 'tutto' };
+export const chiaveAmbito = x => SINONIMI[String(x || '').toLowerCase()] || x;
 /** Come si scrive un ambito in una riga: il nome solo, oppure quante unità e quali. */
 export function scopeLabel(scope, breve = false) {
     const elenco = unitsOf(scope);
-    if (!elenco) return String(scope);
+    if (!elenco) return String(parola(scope));
     return breve ? `${elenco.length} unità` : `${elenco.length} unità (${elenco.join(', ')})`;
 }
 

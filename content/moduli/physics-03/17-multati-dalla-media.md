@@ -7,7 +7,7 @@ livello: approfondisci
 minuti: 40
 luogo: sito:stazione
 concetti: velocità media; velocità istantanea; unità di velocità e conversioni; moto rettilineo uniforme; modelli e dominio di validità; limite e derivata
-fonti: Libro della galassia, capitolo «Moto rettilineo uniforme», paragrafo «Velocità: quanto rapidamente cambia la posizione»; Autostrade per l'Italia e Polizia di Stato, materiali informativi sul sistema SICVe; Corte d'appello di Roma, sentenza del 10 aprile 2018 sul brevetto del sistema; la discussione nella colonia è di fantasia
+fonti: Libro della galassia, capitolo «Moto rettilineo uniforme», paragrafo «Velocità: quanto rapidamente cambia la posizione»; Autostrade per l'Italia e Polizia di Stato, materiali informativi sul sistema SICVe; Corte d'appello di Roma, sentenza del 10 aprile 2018 sul brevetto del sistema, e Corte di cassazione, sentenza 21405 del 14 agosto 2019; la discussione nella colonia è di fantasia
 c-tt: 2000/(130/3.6)
 c-er: 100*0.1/tt
 c-vl: 130/0.95
@@ -25,7 +25,7 @@ L'idea non è nuova. In Italia il sistema chiamato SICVe, noto come Tutor, fu in
 
 A un controllo della velocità istantanea, fatto con un autovelox in un punto, il sistema aggiunge una proprietà importante: misura il comportamento su chilometri di strada. Un autista può frenare davanti a un autovelox e accelerare subito dopo; per ridurre la velocità media su un tratto deve invece andare piano per tutto il tratto. Il gestore e la Polizia hanno attribuito al sistema una forte riduzione delle velocità e degli incidenti mortali nei tratti controllati.
 
-Il sistema ha avuto anche una storia giudiziaria. Il 10 aprile 2018 la Corte d'appello di Roma stabilì che il Tutor violava il brevetto di una piccola azienda toscana, che aveva brevettato un sistema di controllo della velocità media alla fine degli anni Novanta, e ne ordinò la rimozione. Il gestore lo sostituì con una versione diversa, che riconosce i veicoli con un metodo differente. La vicenda mostra che anche una misura semplice come una velocità media, una volta diventata uno strumento pubblico, coinvolge diritti, interessi e tribunali.
+Il sistema ha avuto anche una storia giudiziaria. Il 10 aprile 2018 la Corte d'appello di Roma stabilì che il Tutor violava il brevetto di una piccola azienda toscana, che aveva brevettato un sistema di controllo della velocità media alla fine degli anni Novanta, e ne ordinò la rimozione. Il gestore lo sostituì con una versione diversa, che riconosce i veicoli con un metodo differente. Nell'agosto del 2019 la Corte di cassazione annullò quella sentenza, rinviò la causa a un nuovo giudizio, e i dispositivi spenti furono riaccesi. La vicenda mostra che anche una misura semplice come una velocità media, una volta diventata uno strumento pubblico, coinvolge diritti, interessi e tribunali.
 
 ## Che cosa dice la fisica {#fisica}
 

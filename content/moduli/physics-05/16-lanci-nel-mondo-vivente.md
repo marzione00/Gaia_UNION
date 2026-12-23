@@ -27,7 +27,7 @@ La paleontologa nota un dettaglio: la stessa fila di impronte, se fosse stata la
 
 ## Un pesce che spara {#arciere}
 
-Nelle mangrovie dell'Asia sudorientale e dell'Australia vivono i pesci arcieri. Nuotando appena sotto la superficie, individuano un insetto posato su una foglia sopra l'acqua e gli sparano contro un getto d'acqua, stringendo la bocca contro una scanalatura del palato come la canna di una pistola ad acqua. Il getto colpisce l'insetto, che cade in acqua, e il pesce lo mangia.
+Nelle mangrovie dell'Asia sudorientale e dell'Australia vivono i pesci arcieri. Nuotando appena sotto la superficie, individuano un insetto posato su una foglia sopra l'acqua e gli sparano contro un getto d'acqua, premendo la lingua contro una scanalatura del palato come la canna di una pistola ad acqua. Il getto colpisce l'insetto, che cade in acqua, e il pesce lo mangia.
 
 Il comportamento contiene due problemi di traiettorie. Il primo riguarda il getto: il pesce deve mirare a un bersaglio fuori dall'acqua, visto attraverso la superficie che piega la luce, e deve dare al getto la velocità e l'inclinazione giuste perché la traiettoria parabolica passi per l'insetto. Il secondo riguarda la preda: appena colpito, l'insetto cade in un arco di parabola, con la velocità orizzontale che il getto gli ha dato. Le ricerche di Stefan Schuster e dei suoi colleghi hanno mostrato che il pesce, entro circa un decimo di secondo dal colpo, si gira e nuota verso il punto in cui l'insetto toccherà l'acqua, calcolando in sostanza la gittata dalla posizione, dalla velocità e dalla direzione iniziali della caduta. Arriva in tempo per prenderlo prima dei pesci vicini.
 
@@ -39,7 +39,7 @@ Il confronto fra i due numeri è istruttivo. Senza aria, a 70 m/s e con l'angolo
 
 ## Un insetto proiettile {#sputacchina}
 
-Alcuni piccoli insetti dei prati, le sputacchine, sono fra i migliori saltatori del mondo animale in rapporto alla loro taglia. Nel 2003 il biologo Malcolm Burrows misurò con riprese ad alta velocità salti con velocità di stacco di circa 4,7 metri al secondo, raggiunte in meno di un millesimo di secondo con un meccanismo a catapulta nelle zampe posteriori. Con quella velocità un salto verticale porterebbe l'insetto, senza aria, a circa {{hf|2}} metri d'altezza; le misure hanno trovato salti fino a circa 70 centimetri, poco meno, per la resistenza dell'aria che su un corpo di pochi millimetri pesa molto.
+Alcuni piccoli insetti dei prati, le sputacchine, sono fra i migliori saltatori del mondo animale in rapporto alla loro taglia. Nel 2003 il biologo Malcolm Burrows misurò con riprese ad alta velocità salti con velocità di stacco fino a circa 4,7 metri al secondo, raggiunte in circa un millesimo di secondo con un meccanismo a catapulta nelle zampe posteriori. Con quella velocità un salto verticale porterebbe l'insetto, senza aria, a circa {{hf|2}} metri d'altezza; le misure hanno trovato salti fino a circa 70 centimetri, parecchio meno, per la resistenza dell'aria che su un corpo di pochi millimetri pesa molto.
 
 ## I saltatori del pianeta {#saltatori}
 

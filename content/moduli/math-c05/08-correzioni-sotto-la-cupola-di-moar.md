@@ -1,7 +1,7 @@
 ---
 id: m08
 titolo: Correzioni sotto la cupola di Moar
-sottotitolo: Fra le rovine dell'osservatorio della prima spedizione, una classe corregge insieme i compiti sulle disequazioni e trova sei errori frequenti, dal verso dimenticato all'estremo vietato, ciascuno con il controllo che lo avrebbe scoperto
+sottotitolo: Fra le rovine dell'osservatorio della prima spedizione, una classe corregge insieme i compiti sulle disequazioni e trova sette errori frequenti, dal verso dimenticato all'estremo vietato, ciascuno con il controllo che lo avrebbe scoperto
 tipo: errore
 livello: base
 minuti: 25
@@ -42,7 +42,7 @@ Il quinto compito risolve $x^2>9$ e scrive «$x>3$ e $x<-3$», concludendo che n
 
 ## Sesto errore: il punto vietato incluso {#vietato}
 
-L'ultimo compito risolve $\dfrac{x-1}{x+2}\ge0$ con una tabella dei segni corretta, e scrive la risposta $(-\infty;-2]\cup[1;+\infty)$. La parentesi quadra su $-2$ è sbagliata: in $-2$ il denominatore si annulla e l'espressione non esiste, quindi il punto è escluso anche se la richiesta comprende l'uguaglianza. La risposta corretta è $(-\infty;-2)\cup[1;+\infty)$. Il controllo è sostituire ogni estremo incluso nella disequazione di partenza.
+Il compito successivo risolve $\dfrac{x-1}{x+2}\ge0$ con una tabella dei segni corretta, e scrive la risposta $(-\infty;-2]\cup[1;+\infty)$. La parentesi quadra su $-2$ è sbagliata: in $-2$ il denominatore si annulla e l'espressione non esiste, quindi il punto è escluso anche se la richiesta comprende l'uguaglianza. La risposta corretta è $(-\infty;-2)\cup[1;+\infty)$. Il controllo è sostituire ogni estremo incluso nella disequazione di partenza.
 
 ## Settimo errore: l'estremo arrotondato {#arrotondato}
 
@@ -52,7 +52,7 @@ Sveva fa notare che la direzione dell'arrotondamento dipende dal verso: per una 
 
 ## Da dove vengono gli errori {#origine}
 
-Sveva raggruppa i sei errori. Il primo, il secondo e il terzo nascono da trasformazioni che cambiano il verso o l'insieme soluzione: dividere per un negativo, moltiplicare per un'espressione di segno ignoto, elevare al quadrato con un membro negativo. Il quarto ignora il segno di un valore assoluto. Il quinto confonde intersezione e unione. Il sesto tratta un punto vietato come uno zero. Tutti e sei si scoprono con lo stesso strumento: un numero di prova scelto con cura, e gli estremi sostituiti uno per uno.
+Sveva raggruppa i sette errori. Il primo, il secondo e il terzo nascono da trasformazioni che cambiano il verso o l'insieme soluzione: dividere per un negativo, moltiplicare per un'espressione di segno ignoto, elevare al quadrato con un membro negativo. Il quarto ignora il segno di un valore assoluto. Il quinto confonde intersezione e unione. Il sesto tratta un punto vietato come uno zero, il settimo arrotonda nella direzione sbagliata. Tutti e sette si scoprono con lo stesso strumento: un numero di prova scelto con cura, e gli estremi sostituiti uno per uno.
 
 Galeazzo propone di trasformare i controlli in una lista da scrivere in fondo a ogni compito: verso controllato a ogni divisione, dominio scritto prima del calcolo, segni dei membri controllati prima di ogni quadrato, congiunzioni lette due volte, estremi sostituiti, numeri di prova dentro e fuori. Sveva la appende alla parete della classe, accanto alla mappa della colonia.
 

@@ -43,7 +43,7 @@ Gli errori più frequenti dei moduli sono sei. Bilanciare cambiando un pedice. U
 
 ## Collegamenti {#collegamenti}
 
-Il primo capitolo ha introdotto le equazioni e il loro bilanciamento, il secondo i rapporti fra moli e i calcoli con masse, gas e soluzioni, il terzo il reagente limitante e le rese. L'esperimento dell'aceto e del bicarbonato e la relazione sul rame hanno applicato queste idee in laboratorio; la sonda, il faro, il rover e la miniera le hanno portate nei luoghi del pianeta; la stima delle stromatoliti e il ponte del travertino le hanno estese al ciclo del carbonio; il modulo sui limiti ne ha mostrato i confini. I collegamenti con altre unità sono due: l'equilibrio chimico spiega perché le reazioni si fermano prima della fine, e la termochimica aggiunge il calore a ogni mole che reagisce.
+Il primo modulo ha introdotto le equazioni e il loro bilanciamento, il secondo i rapporti fra moli e i calcoli con masse, gas e soluzioni, il terzo il reagente limitante e le rese. L'esperimento dell'aceto e del bicarbonato e la relazione sul rame hanno applicato queste idee in laboratorio; la sonda, il faro, il rover e la miniera le hanno portate nei luoghi del pianeta; la stima delle stromatoliti e il ponte del travertino le hanno estese al ciclo del carbonio; il modulo sui limiti ne ha mostrato i confini. I collegamenti con altre unità sono due: l'equilibrio chimico spiega perché le reazioni si fermano prima della fine, e la termochimica aggiunge il calore a ogni mole che reagisce.
 
 ## Un esempio guidato {#esempio}
 

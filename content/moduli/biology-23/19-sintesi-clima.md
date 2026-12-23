@@ -64,7 +64,7 @@ Le prime tre righe sono le grandezze che un'osservazione a distanza fornisce per
 | gradiente verticale confrontato con l'adiabatico | 0,874, convezione debole |
 | quota del livello di emissione | 0,61 chilometri, misurata e calcolata |
 | posizione dello stato instabile | albedo 0,38, con incertezza 0,03 |
-| intervallo di isteresi | da 1 401 a 2 484 watt al metro quadrato |
+| intervallo di isteresi | da 1 035 a 2 484 watt al metro quadrato |
 | tracce di un'epoca con acqua liquida | depositi lacustri in 22 campioni su 48 |
 
 La quarta riga e la quinta sono i contributi che il quaderno del clima considera originali, perché nessun'altra voce dell'archivio del settore li contiene.
@@ -152,7 +152,7 @@ L'ultima riga è la differenza che il quaderno del clima considera più istrutti
 | Grandezza | Valore | Incertezza |
 |---|---|---|
 | albedo medio del pianeta | 0,5575 | 0,017 |
-| profondità ottica infrarossa | 0,2042 | 0,010 |
+| profondità ottica infrarossa | 0,2034 | 0,010 |
 | temperatura superficiale media | 225,28 kelvin | 0,2 |
 | temperatura di equilibrio | 217,2 kelvin | 1,4 |
 | gradiente nei primi due chilometri | 11,8 kelvin al chilometro | 0,6 |

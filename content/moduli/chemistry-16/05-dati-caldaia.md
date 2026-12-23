@@ -42,7 +42,7 @@ Il registro della caldaia del mese 4 riporta la risposta: una delle due porte de
 
 Il mese 6 ha il problema opposto: 39,6 chilogrammi per kelvin, un terzo in meno del normale. Questa volta la spiegazione è nell'impianto accanto. Nel mese 6 il reattore che produce il metano ha lavorato a pieno regime, e il calore della sua reazione, che è esotermica, è stato recuperato con uno scambiatore e mandato nel circuito delle gallerie.
 
-La classe calcola quanto: il risparmio è $(60{,}9 - 39{,}6) \times 18 = 383$ chilogrammi di metano, cioè circa venti gigajoule, 7,4 kilowatt medi. Tiago fa notare che il calore recuperato è, in un certo senso, metano già bruciato: la reazione di Sabatier che produce il metano ne libera una parte dell'energia, e recuperarla significa bruciare meno prodotto per scaldarsi.
+La classe calcola quanto: il risparmio è $(60{,}9 - 39{,}6) \times 18 = 383$ chilogrammi di metano, cioè circa venti gigajoule, 7,5 kilowatt medi. Tiago fa notare che il calore recuperato è, in un certo senso, metano già bruciato: la reazione di Sabatier che produce il metano ne libera una parte dell'energia, e recuperarla significa bruciare meno prodotto per scaldarsi.
 
 ## Quarta osservazione: che cosa manca {#manca}
 

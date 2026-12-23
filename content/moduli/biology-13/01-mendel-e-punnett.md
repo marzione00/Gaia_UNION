@@ -134,7 +134,7 @@ La scelta della specie decide quanto un programma di selezione possa imparare in
 
 | Requisito | Perché conta | Piselli |
 |---|---|---|
-| generazione breve | più cicli per stagione | 90 giorni locali |
+| generazione breve | più cicli per stagione | 97 giorni locali |
 | autoimpollinazione | linee pure facili da ottenere | sì |
 | impollinazione incrociata controllabile | incroci programmati | sì, a mano |
 | caratteri discreti | conteggi invece di misure | sei caratteri |
@@ -188,7 +188,7 @@ Il metodo è il più usato nel programma, perché selezionare una linea richiede
 
 La seconda colonna è la probabilità che un eterozigote produca per caso soltanto progenie dominante, pari a un mezzo elevato al numero di semi.
 
-Il registro delle generazioni fissa a dodici il numero minimo di semi da esaminare, valore che porta la probabilità di errore sotto il due per diecimila e che richiede una sola spiga per pianta.
+Il registro delle generazioni fissa a dodici il numero minimo di semi da esaminare, valore che porta la probabilità di errore sotto il tre per diecimila e che richiede una sola spiga per pianta.
 
 | Numero di semi | Probabilità di errore | Spighe necessarie |
 |---|---|---|

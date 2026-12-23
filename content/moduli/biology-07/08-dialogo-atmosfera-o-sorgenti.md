@@ -115,7 +115,7 @@ I primi tre composti stanno dalla parte delle sorgenti, gli altri nove dalla par
 
 La divisione corrisponde a un criterio chimico preciso: i composti più ridotti e più semplici, prodotti dalla riduzione dell'anidride carbonica sui solfuri metallici, prevalgono in profondità; quelli che richiedono azoto e fotochimica prevalgono in superficie.
 
-Il rapporto fra le due colonne varia di quattro ordini di grandezza, dal ventitreesimo del formiato al duecentocinquesimo dell'acido cianidrico, quindi la separazione fra i due ambienti è netta.
+Il rapporto fra le due colonne varia di quattro ordini di grandezza, da un cinquantesimo per l'acetato a duecentocinque per l'acido cianidrico, quindi la separazione fra i due ambienti è netta.
 
 Il verbale annota che questa tabella è la ragione per cui la discussione resta aperta: ciascuna posizione trova nel proprio ambiente esattamente le molecole che il proprio scenario richiede.
 

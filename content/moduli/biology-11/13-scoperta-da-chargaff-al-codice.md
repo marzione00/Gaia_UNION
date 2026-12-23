@@ -7,7 +7,7 @@ livello: base
 minuti: 35
 luogo: minore:cippo
 concetti: DNA; regole di Chargaff; doppia elica; codice genetico; replicazione semiconservativa
-fonti: O. T. Avery et al., Journal of Experimental Medicine 79, 137 (1944); J. D. Watson, F. H. C. Crick, Nature 171, 737 (1953); Libro della galassia, capitolo «DNA, codice genetico ed espressione», sezione Come si è arrivati al codice
+fonti: O. T. Avery et al., Journal of Experimental Medicine 79, 137 (1944); J. D. Watson, F. H. C. Crick, Nature 171, 737 (1953); Libro della galassia, capitolo «DNA, codice genetico ed espressione», sezioni La doppia elica e Il codice genetico
 c-gr: g/9.81
 ---
 
@@ -117,7 +117,7 @@ La terza riga contiene l'idea più semplice dell'elenco: le proteine contengono 
 
 La tavola è l'intero fondamento dell'esperimento del 1952, e il registro la riporta come esempio di risultato ottenuto da una proprietà elementare invece che da uno strumento complesso.
 
-La quinta riga, la centrifugazione in gradiente, meritò un'osservazione analoga: Meselson e Stahl la svilupparono per quell'esperimento, e la tecnica divenne poi di uso generale.
+La quinta riga, la centrifugazione in gradiente, merita un'osservazione analoga: Meselson e Stahl la svilupparono per quell'esperimento, e la tecnica divenne poi di uso generale.
 
 | Tipo di dipendenza | Esempi nell'elenco |
 |---|---|
