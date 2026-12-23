@@ -88,7 +88,7 @@ La prima riga è l'anomalia più frequente e la meno grave, e il registro la usa
 | energia per elettrone | da 20 a 105 kilojoule | da 5 a 9 |
 | biomassa per elettrone | da 0,06 a 0,42 | stimata sotto 0,02 |
 
-La terza riga porta la differenza che il registro delle rese considera decisiva: nei camini l'energia per elettrone è inferiore di un ordine di grandezza rispetto al peggiore dei reattori.
+La terza riga porta la differenza che il registro delle rese considera decisiva: nei camini l'energia per elettrone è inferiore di un fattore fra due e quattro rispetto al peggiore dei reattori.
 
 | Conseguenza | Contenuto |
 |---|---|

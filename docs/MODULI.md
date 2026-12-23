@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.871.675 parole, di cui 427.701 negli esercizi e nelle domande di autovalutazione (15%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.871.677 parole, di cui 427.701 negli esercizi e nelle domande di autovalutazione (15%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -24,7 +24,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 91. Le prime tracce della vita e il tempo geologico | 20 | 18 | 6 | 22.373 | 15% | 71 | 910 |
 | 92. Ossigeno, endosimbiosi e cellule complesse | 20 | 18 | 6 | 22.102 | 16% | 71 | 905 |
 | 93. Estremofili | 20 | 18 | 6 | 22.126 | 17% | 71 | 905 |
-| 94. Respirazione, fermentazione e chemiosintesi | 20 | 18 | 6 | 22.255 | 17% | 71 | 905 |
+| 94. Respirazione, fermentazione e chemiosintesi | 20 | 18 | 6 | 22.257 | 17% | 71 | 905 |
 | 95. Fotosintesi e luce di altre stelle | 20 | 18 | 6 | 22.648 | 18% | 71 | 910 |
 | 96. Crescita delle popolazioni microbiche | 20 | 18 | 6 | 23.351 | 18% | 71 | 940 |
 | 97. La zona abitabile | 20 | 18 | 6 | 24.605 | 18% | 71 | 935 |
@@ -666,7 +666,7 @@ Concetti: ossidoriduzione; coppia redox; potenziale di riduzione; energia libera
 | 02 | Glicolisi, fermentazione e respirazione | Capitolo di campo | Applica | 55 | 1683 | 168 | base delle stazioni |
 | 03 | Accettori alternativi, chemiosintesi e soglia energetica | Capitolo di campo | Approfondisci | 60 | 1821 | 184 | base delle stazioni |
 | 04 | La colonna di Vinogradskij | Esperimento sul campo | Base | 45 | 936 | 147 | Domus vitreae Liis |
-| 05 | Quattro stagioni di bilanci dei reattori | Lettura di dati | Applica | 40 | 932 | 175 | Statio tempestatum Rito |
+| 05 | Quattro stagioni di bilanci dei reattori | Lettura di dati | Applica | 40 | 934 | 175 | Statio tempestatum Rito |
 | 06 | Cascate, mulini e batterie | Analogia guidata | Base | 35 | 971 | 179 | Crystalli Norqua |
 | 07 | Sette errori di bioenergetica | Errore del colono | Base | 40 | 1079 | 165 | Excubitorium Riri |
 | 08 | I camini potrebbero ospitare vita | Dialogo | Approfondisci | 45 | 1005 | 196 | Observatorium Vamo |

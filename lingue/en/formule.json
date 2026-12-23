@@ -502,5 +502,9 @@
  "trascritti al minuto": "transcripts per minute",
  "Gy/giorno": "Gy/day",
  "guadagno totale": "total gain",
- "ghi": "ice"
+ "ghi": "ice",
+ "ADP": "ADP",
+ "ATP": "ATP",
+ "NADH": "NADH",
+ "NAD^+": "NAD^+"
 }

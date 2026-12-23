@@ -110,12 +110,12 @@ L'ultima riga rientrerebbe nell'intervallo delle comunità dei fumi neri, e il r
 | valutare la rilevabilità di una comunità | confronto con la soglia strumentale |
 | stabilire quali nutrienti misurare | i più vicini al limite |
 
-La seconda riga è l'uso che ha orientato la campagna: con 0,25 chilogrammi per metro quadrato, un prelievo di dieci grammi di incrostazione conterrebbe circa 2,5 milligrammi di biomassa, pari a 10⁹ cellule, molto sopra la soglia di rilevazione.
+La seconda riga è l'uso che ha orientato la campagna: con 0,25 chilogrammi per metro quadrato, un prelievo di dieci grammi di incrostazione conterrebbe circa 2,5 milligrammi di biomassa, pari a 10¹⁰ cellule, molto sopra la soglia di rilevazione.
 
 | Grandezza | Valore |
 |---|---|
 | biomassa attesa in 10 grammi di incrostazione | 2,5 milligrammi |
-| cellule corrispondenti | 2,5×10⁹ |
+| cellule corrispondenti | 2,5×10¹⁰ |
 | soglia di rilevazione al microscopio | 10³ cellule per grammo |
 | margine | sei ordini di grandezza |
 
