@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.868.227 parole, di cui 426.954 negli esercizi e nelle domande di autovalutazione (15%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.868.226 parole, di cui 426.954 negli esercizi e nelle domande di autovalutazione (15%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -128,7 +128,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 120. Equazioni di Maxwell e magnetismo della materia | 18 | 16 | 6 | 22.370 | 13% | 66 | 720 |
 | 121. Relatività ristretta | 18 | 16 | 6 | 22.358 | 13% | 78 | 720 |
 | 122. Onde di materia, atomi e righe spettrali | 18 | 16 | 6 | 22.439 | 14% | 69 | 720 |
-| 123. Nuclei, decadimenti e datazioni | 18 | 16 | 6 | 22.406 | 15% | 68 | 745 |
+| 123. Nuclei, decadimenti e datazioni | 18 | 16 | 6 | 22.405 | 15% | 68 | 745 |
 | 124. Energia dal nucleo: fusione nelle stelle | 18 | 16 | 6 | 22.473 | 13% | 72 | 745 |
 | 125. Particelle, espansione e Big Bang | 18 | 16 | 6 | 22.435 | 15% | 68 | 710 |
 
@@ -3554,10 +3554,10 @@ Concetti: scoperta del nucleo e diffusione di Rutherford; raggio e densità dei 
 | 03 | L'età della foresta di pietra | Capitolo di campo | Approfondisci | 55 | 1678 | 230 | Silva lapidea Ulos |
 | 04 | Le lampade del faro | Analogia guidata | Base | 30 | 1291 | 146 | Pharus Riten |
 | 05 | Il filtro della stazione | Esperimento sul campo | Applica | 45 | 1152 | 163 | Statio tempestatum Verpa |
-| 06 | I camini e il cielo | Stima di Fermi | Applica | 35 | 1159 | 166 | Obelisci Cormi |
+| 06 | I camini e il cielo | Stima di Fermi | Applica | 35 | 1156 | 166 | Obelisci Cormi |
 | 07 | La lavagna di Loca | Dimostrazione | Approfondisci | 45 | 1143 | 109 | Observatorium Loca |
 | 08 | Il quaderno del serricoltore | Errore del colono | Base | 30 | 1121 | 180 | Domus vitreae Elri |
-| 09 | La pellicola velata | Storia di una scoperta | Base | 30 | 1192 | 154 | Castrum primae expeditionis |
+| 09 | La pellicola velata | Storia di una scoperta | Base | 30 | 1194 | 154 | Castrum primae expeditionis |
 | 10 | Il cuore caldo della sonda | Biografia di uno strumento | Applica | 35 | 1171 | 161 | Bolis Tenel |
 | 11 | La luce dell'uscita | Dialogo | Applica | 35 | 1199 | 183 | Naufragium Loel |
 | 12 | Il ferro che viene dal cielo | Lettura di dati | Applica | 40 | 1187 | 102 | Lapis Terfen |

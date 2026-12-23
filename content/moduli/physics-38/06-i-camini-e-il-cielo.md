@@ -36,7 +36,7 @@ circa {{tp|0}} anni del pianeta. In quarantamila anni il berillio-10 decade per 
 
 Il secondo passo è un'osservazione: la base del pinnacolo più alto sta sedici metri sotto il cappello. Quando il cappello emerse, la superficie dell'altopiano stava alla sua altezza; da allora il vento ha abbassato il terreno attorno di sedici metri. Il terzo passo è una divisione:
 $$v\approx\frac{16\ \text{m}}{4{,}0\cdot10^4\ \text{anni}}\approx0{,}4\ \text{mm all'anno}.$$
-Arnaldo traduce: lo spessore di un'unghia ogni due o tre anni, un metro in duemilacinquecento anni.
+Arnaldo traduce: lo spessore di un'unghia all'anno, un metro in duemilacinquecento anni.
 
 ## Che cosa può falsare la stima {#cautele}
 

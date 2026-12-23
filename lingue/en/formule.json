@@ -386,5 +386,7 @@
  "cm/anno": "cm/year",
  "migliaia di anni": "thousand years",
  "keV": "keV",
- "MHz": "MHz"
+ "MHz": "MHz",
+ "MeV": "MeV",
+ "mm all'anno": "mm per year"
 }
