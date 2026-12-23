@@ -97,5 +97,5 @@ Il raggio sincrono è circa {{rs|0}} km, quello dell'orbita bassa circa {{r1|0}}
 ::: esercizio Verso Marte [medio]
 Ricava la durata del viaggio di Hohmann dalla Terra a Marte, con l'orbita di Marte a 1,52 unità astronomiche dal Sole.
 >>> soluzione
-Il semiasse maggiore dell'ellisse vale $(1 + 1{,}52)/2 = 1{,}26$ unità astronomiche, e il periodo, per la terza legge, $1{,}26^{3/2} \approx 1{,}42$ anni. Il viaggio dura metà del periodo, circa 0,71 anni, cioè circa 259 giorni.
+Il semiasse maggiore dell'ellisse vale $(1 + 1{,}52)/2 = 1{,}26$ unità astronomiche, e il periodo, per la terza legge, $1{,}26^{3/2} \approx 1{,}41$ anni. Il viaggio dura metà del periodo, circa 0,71 anni, cioè circa 258 giorni.
 :::

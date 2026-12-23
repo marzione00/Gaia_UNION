@@ -40,7 +40,7 @@ Per ogni satellite Dmitri misura cinque passaggi consecutivi e prende la media d
 
 ## Il calcolo {#calcolo}
 
-Dalla relazione con il giorno, Dmitri ricava i periodi veri: circa 86,40 min per A, 94,42 per B, 126,75 per C. La correzione per la rotazione del pianeta è di qualche minuto, piccola ma ben più grande dell'incertezza del cronometro: trascurarla porterebbe a errori di decine di chilometri sulla quota.
+Dalla relazione con il giorno, Dmitri ricava i periodi veri: circa 86,40 min per A, 94,42 per B, 126,75 per C. La correzione per la rotazione del pianeta è di qualche minuto, piccola ma ben più grande dell'incertezza del cronometro: trascurarla porterebbe a errori di centinaia di chilometri sulla quota.
 
 Poi applica la terza legge. Il raggio dell'orbita vale $r = (GM\,T^2/4\pi^2)^{1/3}$, con $GM$ del pianeta circa {{gm|3}} × 10¹⁴ m³/s², noto dalle misure della base. Sottraendo il raggio del pianeta, {{R|0}} km, ottiene le quote:
 
@@ -64,7 +64,7 @@ Nel quaderno, Dmitri elenca i limiti della misura. Il suo riflesso nel fermare i
 
 ## Luci nell'ombra {#ombra}
 
-Un satellite si vede perché riflette la luce della stella, e di notte questa condizione si verifica soltanto in parte. Il pianeta proietta dietro di sé un'ombra lunga, e un satellite che passa sopra la testa di Dmitri a mezzanotte vi si trova sempre dentro, a qualunque quota: è dalla parte del pianeta opposta alla stella. Un satellite resta illuminato soltanto finché, dalla sua quota, la stella si vede ancora sopra l'orizzonte. Per il satellite A, a 100 km, questo accade finché la stella è scesa sotto l'orizzonte del cratere di meno di
+Un satellite si vede perché riflette la luce della stella, e di notte questa condizione si verifica soltanto in parte. Il pianeta proietta dietro di sé un'ombra lunga, e un satellite che passa sopra la testa di Dmitri a mezzanotte vi si trova dentro, alle quote di tutti e tre i satelliti: è dalla parte del pianeta opposta alla stella. Un satellite resta illuminato soltanto finché, dalla sua quota, la stella si vede ancora sopra l'orizzonte. Per il satellite A, a 100 km, questo accade finché la stella è scesa sotto l'orizzonte del cratere di meno di
 
 $$\delta = \arccos\frac{R}{R+h} \approx {{da|1}}°,$$
 

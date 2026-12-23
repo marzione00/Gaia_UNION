@@ -65509,8 +65509,8 @@
      "Alcuni moduli raccontano come una cometa tornò nel 1758 all'appuntamento previsto da Halley e come l'ascolto del primo satellite artificiale diede origine alla navigazione satellitare; altri seguono la colonia mentre cronometra i passaggi dei suoi satelliti dal bordo di un cratere, stima quanta velocità costa ogni viaggio, studia l'incidente di una navetta che accelerò verso una stazione e la mancò, e discute a chi appartengano le orbite migliori attorno al pianeta. In chiusura, un glossario ragionato e una banca di problemi su tre livelli."
     ]
    },
-   "parole": 22376,
-   "autovalutazione": 3296,
+   "parole": 22385,
+   "autovalutazione": 3300,
    "moduli": [
     {
      "id": "m01",
@@ -65594,7 +65594,7 @@
      "tipo": "capitolo",
      "livello": "approfondisci",
      "minuti": 60,
-     "parole": 1566,
+     "parole": 1565,
      "autovalutazione": 136,
      "esercizi": 3,
      "sezioni": [
@@ -65665,7 +65665,7 @@
      "tipo": "esperimento",
      "livello": "applica",
      "minuti": 45,
-     "parole": 1191,
+     "parole": 1195,
      "autovalutazione": 235,
      "esercizi": 4,
      "sezioni": [
@@ -65768,7 +65768,7 @@
      "tipo": "errore",
      "livello": "base",
      "minuti": 30,
-     "parole": 1142,
+     "parole": 1145,
      "autovalutazione": 186,
      "esercizi": 3,
      "sezioni": [
@@ -65802,8 +65802,8 @@
      "tipo": "scoperta",
      "livello": "base",
      "minuti": 35,
-     "parole": 1114,
-     "autovalutazione": 103,
+     "parole": 1118,
+     "autovalutazione": 107,
      "esercizi": 3,
      "sezioni": [
       "grotta",
@@ -66066,7 +66066,7 @@
      "tipo": "glossario",
      "livello": "base",
      "minuti": 25,
-     "parole": 1333,
+     "parole": 1332,
      "autovalutazione": 129,
      "esercizi": 2,
      "sezioni": [

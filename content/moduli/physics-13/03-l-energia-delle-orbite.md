@@ -18,7 +18,7 @@ c-vh: sqrt(2*g*R*1000+3000^2)/1000
 c-gm: g*(R*1000)^2/1e14
 c-vv: sqrt(g*(R*1000)^2*(2/7e6-1/1e7))
 ---
-## Le capitole dell'avamposto {#avamposto}
+## Le capsule dell'avamposto {#avamposto}
 
 L'avamposto a est di {{colonia}} è una miniera di titanio, e il minerale che estrae deve arrivare alla stazione orbitale, dove viene lavorato per costruire le parti delle navi. Sul pianeta senz'aria, invece di razzi, l'avamposto usa un lanciatore elettromagnetico: una rotaia lunga alcuni chilometri, posata su una pianura, che accelera capsule di minerale fino a velocità orbitale, come i lanciatori proposti negli anni Settanta per la Luna da Gerard O'Neill. Sigrid Holm porta Dmitri Volkov a vedere un lancio, e durante l'attesa gli pone una domanda: la capsula, una volta in orbita, possiede energia? E quanta?
 
@@ -50,7 +50,7 @@ Se l'energia totale di un corpo è zero, il corpo può arrivare all'infinito con
 
 ## L'energia decide la forma {#forma}
 
-Newton dimostrò che un corpo attratto da una forza inversamente proporzionale al quadrato della distanza percorre sempre una sezione conica: un'ellisse, di cui il cerchio è un caso particolare, una parabola o un'iperbole. La forma dipende dall'energia totale. Con energia negativa l'orbita è un'ellisse, chiusa, e il corpo resta legato. Con energia nulla è una parabola, il confine fra le orbite chiuse e quelle aperte. Con energia positiva è un'iperbole: il corpo passa vicino al pianeta una sola volta e se ne allontana, arrivando all'infinito con una velocità residua. Una sonda che parte dalla superficie a 3 km/s oltre la fuga, per esempio, ha una velocità iniziale di circa {{vh|1}} km/s, e lontano dal pianeta conserva circa 3 km/s.
+Newton dimostrò che un corpo attratto da una forza inversamente proporzionale al quadrato della distanza percorre sempre una sezione conica: un'ellisse, di cui il cerchio è un caso particolare, una parabola o un'iperbole. La forma dipende dall'energia totale. Con energia negativa l'orbita è un'ellisse, chiusa, e il corpo resta legato. Con energia nulla è una parabola, il confine fra le orbite chiuse e quelle aperte. Con energia positiva è un'iperbole: il corpo passa vicino al pianeta una sola volta e se ne allontana, arrivando all'infinito con una velocità residua. Una sonda che lontano dal pianeta deve conservare una velocità di 3 km/s, per esempio, parte dalla superficie a circa {{vh|1}} km/s, appena quattro decimi più della velocità di fuga.
 
 Per un'ellisse di semiasse maggiore $a$, l'energia vale $E = -GMm/(2a)$, la stessa formula del cerchio con il semiasse al posto del raggio. Ne segue una relazione fra la velocità e la distanza in ogni punto dell'orbita, che i progettisti di missioni chiamano equazione di vis viva:
 

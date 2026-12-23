@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.867.997 parole, di cui 426.922 negli esercizi e nelle domande di autovalutazione (15%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.868.006 parole, di cui 426.926 negli esercizi e nelle domande di autovalutazione (15%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -103,7 +103,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 35. Rotazione e momento d’inerzia | 18 | 16 | 6 | 22.313 | 14% | 65 | 785 |
 | 36. Momenti, leve ed equilibrio | 18 | 16 | 6 | 22.328 | 13% | 57 | 770 |
 | 37. Gravitazione | 18 | 16 | 6 | 22.343 | 14% | 67 | 785 |
-| 38. Orbite circolari | 18 | 16 | 6 | 22.376 | 15% | 65 | 765 |
+| 38. Orbite circolari | 18 | 16 | 6 | 22.385 | 15% | 65 | 765 |
 | 39. Fluidi e pressione | 18 | 16 | 6 | 22.354 | 13% | 58 | 765 |
 | 40. Galleggiamento e Archimede | 18 | 16 | 6 | 22.134 | 14% | 55 | 765 |
 | 41. Oscillazioni armoniche | 18 | 16 | 6 | 24.523 | 14% | 51 | 590 |
@@ -2876,13 +2876,13 @@ Concetti: orbita come caduta continua; velocità orbitale circolare; periodo orb
 |---:|---|---|---|---:|---:|---:|---|
 | 01 | Una caduta senza fine | Capitolo di campo | Base | 50 | 1614 | 110 | Colonia Oraliten |
 | 02 | Le leggi di Keplero | Capitolo di campo | Applica | 55 | 1579 | 95 | Observatorium Vapa |
-| 03 | L'energia delle orbite | Capitolo di campo | Approfondisci | 60 | 1566 | 136 | Excubitorium Caten |
+| 03 | L'energia delle orbite | Capitolo di campo | Approfondisci | 60 | 1565 | 136 | Excubitorium Caten |
 | 04 | La moneta nell'imbuto | Analogia guidata | Base | 30 | 988 | 152 | Pharus Lili |
-| 05 | I satelliti dal cratere | Esperimento sul campo | Applica | 45 | 1191 | 235 | Crater Ulrin |
+| 05 | I satelliti dal cratere | Esperimento sul campo | Applica | 45 | 1195 | 235 | Crater Ulrin |
 | 06 | Il bilancio delle velocità | Stima di Fermi | Applica | 40 | 1209 | 120 | Statio tempestatum Elmar |
 | 07 | Il trasferimento di Hohmann | Dimostrazione | Approfondisci | 45 | 1091 | 191 | Monolithus Gimi |
-| 08 | Accelerare per restare indietro | Errore del colono | Base | 30 | 1142 | 186 | Naufragium Verli |
-| 09 | La cometa che tornò | Storia di una scoperta | Base | 35 | 1114 | 103 | Spelunca Sanor |
+| 08 | Accelerare per restare indietro | Errore del colono | Base | 30 | 1145 | 186 | Naufragium Verli |
+| 09 | La cometa che tornò | Storia di una scoperta | Base | 35 | 1118 | 107 | Spelunca Sanor |
 | 10 | Ascoltare un satellite | Biografia di uno strumento | Applica | 40 | 1113 | 121 | Bolis Vapa |
 | 11 | Uno specchio per le serre | Dialogo | Applica | 30 | 1181 | 177 | Domus vitreae Dumar |
 | 12 | Il registro del cielo | Lettura di dati | Applica | 40 | 1153 | 178 | Cippus Pequa |
@@ -2890,7 +2890,7 @@ Concetti: orbita come caduta continua; velocità orbitale circolare; periodo orb
 | 14 | Dove finisce Keplero | Modello e limiti | Approfondisci | 40 | 1448 | 113 | Castrum primae expeditionis |
 | 15 | Pianeti dentro l'atomo | Ponte fra discipline | Approfondisci | 35 | 1170 | 131 | Crystalli Terfen |
 | 16 | Di chi è il cielo | Scienza e società | Approfondisci | 35 | 1320 | 170 | Fodina Oraca |
-| 17 | Le parole delle orbite | Glossario ragionato | Base | 25 | 1333 | 129 | base delle stazioni |
+| 17 | Le parole delle orbite | Glossario ragionato | Base | 25 | 1332 | 129 | base delle stazioni |
 | 18 | Problemi di orbite su F-13 | Banca di problemi | Applica | 90 | 926 | 781 | base delle stazioni |
 
 ## 39. Fluidi e pressione
