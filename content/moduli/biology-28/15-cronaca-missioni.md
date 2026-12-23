@@ -117,7 +117,7 @@ La prima riga comprende il riconoscimento dell'anomalia magnetica del 1997 come 
 | anidride carbonica in Tara Regio | 2023 |
 | strato conduttivo dalla radiometria di Juno | 2025 |
 
-Sette risultati su una lista di nove provengono da telescopi o da rianalisi, e il registro del ghiaccio li riporta per mostrare quanto si possa ricavare senza nuove sonde.
+Tutti e sette i risultati della lista provengono da telescopi o da rianalisi, e il registro del ghiaccio li riporta per mostrare quanto si possa ricavare senza nuove sonde.
 
 ## Il confronto fra le due missioni in viaggio {#viaggio}
 

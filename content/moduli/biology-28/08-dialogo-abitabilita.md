@@ -105,10 +105,10 @@ La terza riga è il dato che sostiene l'obiezione di Pastorino, perché senza ac
 
 | Coppia donatore-accettore | Energia liberata per mole di elettroni |
 |---|---|
-| idrogeno e ossigeno | circa 237 chilojoule |
+| idrogeno e ossigeno | circa 119 chilojoule |
 | idrogeno e solfato | circa 19 |
 | idrogeno e anidride carbonica | circa 17 |
-| solfuro e ossigeno | circa 190 |
+| solfuro e ossigeno | circa 99 |
 
 La prima riga è la più ricca di energia e richiede proprio l'accettore che nei laghi locali manca, e il registro del ghiaccio annota che su Europa il rifornimento dall'alto deciderebbe quale riga sia disponibile.
 
