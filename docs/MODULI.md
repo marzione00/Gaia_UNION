@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.868.177 parole, di cui 426.954 negli esercizi e nelle domande di autovalutazione (15%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.868.181 parole, di cui 426.954 negli esercizi e nelle domande di autovalutazione (15%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -125,7 +125,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 117. Particelle cariche nei campi magnetici | 18 | 16 | 6 | 22.537 | 14% | 66 | 720 |
 | 118. Correnti, dipoli e dinamo dei pianeti | 18 | 16 | 6 | 22.559 | 13% | 65 | 720 |
 | 119. Induzione, circuiti oscillanti e radio | 18 | 16 | 6 | 22.353 | 13% | 65 | 720 |
-| 120. Equazioni di Maxwell e magnetismo della materia | 18 | 16 | 6 | 22.366 | 13% | 66 | 720 |
+| 120. Equazioni di Maxwell e magnetismo della materia | 18 | 16 | 6 | 22.370 | 13% | 66 | 720 |
 | 121. Relatività ristretta | 18 | 16 | 6 | 22.344 | 13% | 78 | 720 |
 | 122. Onde di materia, atomi e righe spettrali | 18 | 16 | 6 | 22.407 | 14% | 69 | 720 |
 | 123. Nuclei, decadimenti e datazioni | 18 | 16 | 6 | 22.406 | 15% | 68 | 745 |
@@ -3469,7 +3469,7 @@ Concetti: legge di Gauss per il magnetismo; monopoli magnetici; corrente di spos
 | N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
 |---:|---|---|---|---:|---:|---:|---|
 | 01 | La bussola che segue le rocce | Capitolo di campo | Base | 50 | 1686 | 163 | Appulsus Toarlo |
-| 02 | Il campo fra le armature | Capitolo di campo | Applica | 50 | 1663 | 119 | Statio tempestatum Rapa |
+| 02 | Il campo fra le armature | Capitolo di campo | Applica | 50 | 1664 | 119 | Statio tempestatum Rapa |
 | 03 | La crosta che ricorda | Capitolo di campo | Approfondisci | 55 | 1679 | 137 | Excubitorium Isri |
 | 04 | Le banderuole e le lame di ghiaccio | Analogia guidata | Base | 25 | 1233 | 178 | Paenitentes Corsil |
 | 05 | L'acino che si allontana | Esperimento sul campo | Applica | 40 | 1227 | 85 | Domus vitreae Neca |
@@ -3480,7 +3480,7 @@ Concetti: legge di Gauss per il magnetismo; monopoli magnetici; corrente di spos
 | 10 | Il magnetometro sul braccio | Biografia di uno strumento | Applica | 35 | 1206 | 143 | Bolis Arsol |
 | 11 | I magneti del relitto bruciato | Dialogo | Applica | 30 | 1172 | 123 | Naufragium Verora |
 | 12 | Il cratere che ha dimenticato | Lettura di dati | Applica | 35 | 1081 | 196 | Crater Terbe |
-| 13 | La miniera aperta dalla bussola | Caso della colonia | Applica | 35 | 1047 | 154 | Fodina Isva |
+| 13 | La miniera aperta dalla bussola | Caso della colonia | Applica | 35 | 1050 | 154 | Fodina Isva |
 | 14 | Le molle che nessuno vedeva | Modello e limiti | Approfondisci | 40 | 1197 | 102 | Excubitorium Orava |
 | 15 | Dalle rocce ai dischi | Ponte fra discipline | Approfondisci | 40 | 1216 | 171 | Crystalli Zater |
 | 16 | Le terre rare di Caten | Scienza e società | Applica | 35 | 1137 | 152 | Fodina Caten |

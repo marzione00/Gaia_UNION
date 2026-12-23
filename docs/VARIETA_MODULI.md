@@ -6,12 +6,12 @@ Il programma dei moduli chiede venti moduli per pianeta scritti per quel pianeta
 
 ## Quanto è grande il programma
 
-I 125 pianeti con moduli portano 2365 moduli e 2.868.177 parole, di cui 426.954 nell'autovalutazione (15%), con 8539 esercizi e domande di controllo, 19.004 sezioni e 102.890 minuti di lavoro dichiarati. Le 30 aree della galassia hanno tutte almeno un pianeta con moduli.
+I 125 pianeti con moduli portano 2365 moduli e 2.868.181 parole, di cui 426.954 nell'autovalutazione (15%), con 8539 esercizi e domande di controllo, 19.004 sezioni e 102.890 minuti di lavoro dichiarati. Le 30 aree della galassia hanno tutte almeno un pianeta con moduli.
 
 | Disciplina | Pianeti | Moduli | Parole | Autovalutazione | Esercizi | Concetti distinti |
 |---|---:|---:|---:|---:|---:|---:|
 | Matematica | 25 | 450 | 559.260 | 14% | 1702 | 466 |
-| Fisica | 40 | 720 | 895.416 | 14% | 2658 | 597 |
+| Fisica | 40 | 720 | 895.420 | 14% | 2658 | 597 |
 | Chimica | 25 | 497 | 570.572 | 15% | 1639 | 437 |
 | Biologia | 35 | 698 | 842.929 | 17% | 2540 | 711 |
 
@@ -36,7 +36,7 @@ Ogni modulo è collocato in un luogo della zona del pianeta. I moduli dei 125 pi
 
 ## Quanto sono lunghi i moduli
 
-I moduli vanno da 507 a 3013 parole. Per pianeta la somma va da 22.009 a 30.105 parole, in mediana 22.366, e l'autovalutazione resta fra 12% e 18% delle parole.
+I moduli vanno da 507 a 3013 parole. Per pianeta la somma va da 22.009 a 30.105 parole, in mediana 22.369, e l'autovalutazione resta fra 12% e 18% delle parole.
 
 ## Pianeti
 
@@ -163,7 +163,7 @@ Parole del modulo più corto e del più lungo nell'ultima colonna.
 | 117. Particelle cariche nei campi magnetici | Fisica | 18 | 16 | 22.537 | 14% | 66 | 12 | 17 | 1076 / 1770 |
 | 118. Correnti, dipoli e dinamo dei pianeti | Fisica | 18 | 16 | 22.559 | 13% | 65 | 12 | 17 | 979 / 1655 |
 | 119. Induzione, circuiti oscillanti e radio | Fisica | 18 | 16 | 22.353 | 13% | 65 | 12 | 17 | 979 / 1654 |
-| 120. Equazioni di Maxwell e magnetismo della materia | Fisica | 18 | 16 | 22.366 | 13% | 66 | 12 | 17 | 869 / 1686 |
+| 120. Equazioni di Maxwell e magnetismo della materia | Fisica | 18 | 16 | 22.370 | 13% | 66 | 12 | 17 | 869 / 1686 |
 | 121. Relatività ristretta | Fisica | 18 | 16 | 22.344 | 13% | 78 | 12 | 17 | 853 / 1639 |
 | 122. Onde di materia, atomi e righe spettrali | Fisica | 18 | 16 | 22.407 | 14% | 69 | 12 | 17 | 1034 / 1620 |
 | 123. Nuclei, decadimenti e datazioni | Fisica | 18 | 16 | 22.406 | 15% | 68 | 12 | 17 | 960 / 1875 |

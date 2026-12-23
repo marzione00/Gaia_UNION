@@ -25,7 +25,7 @@ Sul pianeta di {{colonia}} manca un campo globale, e il campo che agisce sulle r
 
 ## Granuli piccoli, ricordi lunghi {#granuli}
 
-Resta da capire perché un basalto con poca magnetite produca un'anomalia così forte. Costanza mostra a Gioele due campioni: un frammento del basalto di Isva e un pezzo di magnetite massiccia della miniera del sud. Al magnetometro del laboratorio, il basalto ha una magnetizzazione residua di circa 12 ampere al metro; la magnetite massiccia, che contiene trenta volte più ferro, meno di 2.
+Resta da capire perché un basalto con poca magnetite produca un'anomalia così forte. Costanza mostra a Gioele due campioni: un frammento del basalto di Isva e un pezzo di magnetite massiccia della miniera del sud. Al magnetometro del laboratorio, il basalto ha una magnetizzazione residua di circa 12 ampere al metro; la magnetite massiccia, che di magnetite ne contiene trenta volte di più, meno di 2.
 
 La differenza sta nella dimensione dei granuli. Un granulo di magnetite di qualche decimo di micrometro o meno è troppo piccolo per dividersi in molti domini: si comporta come un dominio unico, o quasi, magnetizzato a saturazione in una direzione, e per invertirlo serve un campo coercitivo alto. Il suo ciclo di isteresi è largo, e il ricordo dura miliardi di anni. Un granulo di qualche millimetro, come quelli della magnetite massiccia, contiene invece molti domini separati da pareti che si spostano facilmente: il ciclo è stretto, e nel corso del tempo i domini si ridispongono fino a compensarsi quasi del tutto. La magnetite massiccia ha molto ferro e poca memoria; il basalto di Isva, raffreddatosi in fretta in una colata, è pieno di granuli finissimi che hanno registrato con fedeltà il campo intenso dell'antica dinamo.
 
