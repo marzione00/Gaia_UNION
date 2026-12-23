@@ -42,10 +42,10 @@ The method has a cost, and the notebook records it for each plant. The excess al
 
 | Ratio of alcohol to acid | Conversion of the acid | Alcohol to be recycled per mole of ester |
 |---|---|---|
-| 1 a 1 | 66.9 % | 0.49 |
-| 2 a 1 | 84.8 % | 1.36 |
-| 3 a 1 | 90.5 % | 2.32 |
-| 5 a 1 | 94.6 % | 4.28 |
+| 1 a 1 | 66.9% | 0.49 |
+| 2 a 1 | 84.8% | 1.36 |
+| 3 a 1 | 90.5% | 2.32 |
+| 5 a 1 | 94.6% | 4.28 |
 
 The table shows the diminishing return. Going from one to two gains eighteen points of conversion and adds almost one mole of alcohol to be recycled; going from three to five gains four points and adds two of them. The station’s plant works at two and a half to one, where the conversion is eighty-eight per cent, because that is where the two cost curves cross.
 

@@ -29,7 +29,7 @@ const parole=t=>/[A-Za-zà-ÿ]{3,}/.test(mask(t)[0].replace(/#\d+/g,' '));
 const BREVI=[[/(?<=\| *)da ([\d#−+][^|]*?) a (?=[\d#−+])/g,'$1 to '],[/^Si ha(?![\wà-ÿ])/,'We have'],[/(?<![\wà-ÿ])[Ss]i ha(?![\wà-ÿ])/g,'we have'],[/^Da(?= #)/,'From'],[/^Se(?= #)/,'If'],[/^È(?![\wà-ÿ])/,'It is'],[/(?<![\wà-ÿ.])ed?(?![\wà-ÿ.])/g,'and'],[/(?<![\wà-ÿ])o(?![\wà-ÿ])/g,'or'],[/(?<![\wà-ÿ])se(?= #)/g,'if'],[/(?<![\wà-ÿ])a(?= #)/g,'at'],[/^da(?= \d)/,'from'],[/(?<=^from [\d,.]+ )a(?= \d)/,'to'],[/(?<![\wà-ÿ])sì(?![\wà-ÿ])/g,'yes'],[/(?<![\wà-ÿ])è(?= #)/g,'is']];
 /** I segni con cui l'elenco dice di che testo si tratta: chi traduce può lasciarli, nel file non entrano. */
 const SEGNO=/^\[(?:tit|blocco|fig|sottotitolo|fonti|angolo)\] /;
-const numeri=t=>t.replace(/(\d),(?=\d)/g,'$1.').replace(/(\d{2,3}) (?=\d{3}(?!\d))/g,'$1,');
+const numeri=t=>t.replace(/(\d),(?=\d)/g,'$1.').replace(/(\d{2,3}) (?=\d{3}(?!\d))/g,'$1,').replace(/(?<=\| ?)(\d) (\d{3})(?= ?\|| [a-zµ])/g,'$1,$2').replace(/(\d) %(?=\s|$)/g,'$1%');
 /** Il capitolo come lista di pezzi: {pre, t, post, tipo} oppure testo già pronto. */
 function pezzi(src,dizTit){const l=src.split('\n'),out=[];let i=0;const fisso=x=>out.push({x}),txt=(pre,t,post='',k='')=>out.push(parole(t)?{pre,t,post,k}:{x:pre+auto(t)+post});
  const auto=t=>{if(/^\|(?:\s*[VF]\s*\|)+\s*$/.test(t))return t.replace(/V/g,'T');/* tavole di verità */const[m,L]=mask(t);return numeri(BREVI.reduce((v,[r,e])=>v.replace(r,e),m)).replace(/#(\d+)/g,(x,i)=>formula(L[i-1]))};

@@ -88,8 +88,8 @@ The table shows what this means.
 | 0.90 | 10 |
 | 0.99 | 100 |
 | 0.995 | 200 |
-| 0.999 | 1 000 |
-| 0.9995 | 2 000 |
+| 0.999 | 1,000 |
+| 0.9995 | 2,000 |
 
 The result is severe. To obtain chains of two hundred units, a common length for nylons and polyesters, a conversion of 99.5 per cent is needed, and for a thousand units 99.9: one more functional group in a thousand left unreacted is enough to halve the length.
 
@@ -160,7 +160,7 @@ It is worth placing addition and condensation side by side in one table, because
 | what can react | only the active end | any pair of molecules |
 | molar mass at half conversion | already high | still low |
 | composition at half conversion | polymer and monomer | oligomers of every length |
-| conversion required | any | over 99 % |
+| conversion required | any | over 99% |
 | lever for the length | initiator and transfer | stoichiometry and removal of the by-product |
 | typical index | 2-10 | 2.0 |
 

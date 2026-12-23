@@ -22,8 +22,8 @@ The reaction charged is the dimerisation of nitrogen dioxide, chosen because it 
 | 2 | volume from 10 to 20 L | 50.7 | 29.9 | 1.91 | 1.02 |
 | 3 | argon until the pressure doubles, fixed volume | 29.8 | 29.8 | 1.02 | 2.04 |
 | 4 | argon at constant pressure, volume up by a quarter | 29.8 | 24.9 | 1.02 | 1.02 |
-| 5 | da 80 a 110 °C | 29.8 | 36.2 | 1.02 | 1.21 |
-| 6 | removal of 20 % of the dimer | 29.8 | 28.6 | 1.02 | 0.97 |
+| 5 | 80 to 110 °C | 29.8 | 36.2 | 1.02 | 1.21 |
+| 6 | removal of 20% of the dimer | 29.8 | 28.6 | 1.02 | 0.97 |
 
 The concentrations of dioxide are in millimoles per litre.
 

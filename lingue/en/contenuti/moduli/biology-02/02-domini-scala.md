@@ -117,9 +117,9 @@ By the distribution of sizes measured by the probe, half of the dust grains lie 
 | Class (μm) | Fraction by number | Fraction by mass |
 |---|---|---|
 | below 1 | 46% | 1.2% |
-| 1 - 3 | 34 % | 9.8 % |
-| 3 - 10 | 16 % | 38 % |
-| 10 - 30 | 3.6 % | 36 % |
+| 1 - 3 | 34% | 9.8% |
+| 3 - 10 | 16% | 38% |
+| 10 - 30 | 3.6% | 36% |
 | over 30 | 0.4% | 15% |
 
 The coincidence of scale has two practical consequences.

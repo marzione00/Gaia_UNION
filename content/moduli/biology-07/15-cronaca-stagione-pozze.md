@@ -108,10 +108,10 @@ Alla fine dell'asciugatura la pozza contiene due metri cubi di salamoia e un dep
 | solfati di calcio e magnesio | 1 840 |
 | carbonati | 610 |
 | borati | 94 |
-| materiale organico insolubile | 31 |
 | sali di ammonio | 22 |
+| materiale organico insolubile | 2 |
 
-Il materiale organico insolubile, trentuno chilogrammi, è il prodotto accumulato di un ciclo intero, e la sua analisi è il compito della stagione successiva.
+Il materiale organico insolubile, due chilogrammi appena, è il prodotto accumulato di un ciclo intero, e la sua analisi è il compito della stagione successiva.
 
 Il diario annota che quel materiale si forma in superficie come un film, e che il film si deposita sul fondo quando la pozza si riduce.
 

@@ -53,8 +53,8 @@ Organic material is degraded by heating during entry into the atmosphere, and th
 | Diameter of the grain | Maximum temperature (°C) | Organic fraction surviving |
 |---|---|---|
 | 1 μm | 150 | over 90% |
-| 10 μm | 400 | 60 % |
-| 50 μm | 800 | 20 % |
+| 10 μm | 400 | 60% |
+| 50 μm | 800 | 20% |
 | 200 μm | over 1,200 | below 2% |
 | 1 mm | complete melting | nil |
 
@@ -118,9 +118,9 @@ The fraction that survives, however, is extremely small: an impact at ten kilome
 
 | Diameter | Mass (kg) | Carbon carried (kg) | Fraction surviving | Carbon delivered (kg) |
 |---|---|---|---|---|
-| 10 m | 1.0×10⁶ | 3.1×10⁴ | 10 % | 3.1×10³ |
-| 100 m | 1.0×10⁹ | 3.1×10⁷ | 1 % | 3.1×10⁵ |
-| 1 km | 1.0×10¹² | 3.1×10¹⁰ | 0.01 % | 3.1×10⁶ |
+| 10 m | 1.0×10⁶ | 3.1×10⁴ | 10% | 3.1×10³ |
+| 100 m | 1.0×10⁹ | 3.1×10⁷ | 1% | 3.1×10⁵ |
+| 1 km | 1.0×10¹² | 3.1×10¹⁰ | 0.01% | 3.1×10⁶ |
 | 10 km | 1.0×10¹⁵ | 3.1×10¹³ | below 10⁻⁶ | below 3×10⁷ |
 
 The fraction surviving falls as the mass grows, so the carbon delivered grows much less than the carbon carried, and large bodies are inefficient.

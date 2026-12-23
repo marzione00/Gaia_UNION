@@ -139,7 +139,7 @@ La tabella riporta i risultati della stagione in corso, con le quattro miscele a
 | atmosfera locale | 190 | 21 | 9 |
 | atmosfera locale con solfuro di idrogeno | 240 | 34 | 12 |
 
-Il rapporto fra alanina e glicina cala passando dalla prima all'ultima riga, da 0,33 a 0,11, e questo riproduce il risultato classico: le atmosfere meno riducenti producono quasi soltanto glicina.
+Il rapporto fra alanina e glicina cala passando dalla prima alla terza riga, da 0,33 a 0,11, e questo riproduce il risultato classico: le atmosfere meno riducenti producono quasi soltanto glicina.
 
 La quarta riga mostra l'effetto dello zolfo, un aumento di circa un quarto, coerente con quanto il riesame dell'esperimento del 1958 ha trovato.
 

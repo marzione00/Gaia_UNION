@@ -50,7 +50,7 @@ La relazione presenta questo come il risultato centrale: un ambiente concentrant
 
 La relazione discute tre possibilità, con una stima per ciascuna.
 
-**Prima via: una produzione maggiore.** Portare l'acido cianidrico a dieci millimoli per litro richiederebbe una produzione venticinque volte maggiore, oltre ogni stima ragionevole per i fulmini di questo pianeta.
+**Prima via: una produzione maggiore.** Portare l'acido cianidrico a dieci millimoli per litro richiederebbe una produzione venticinque volte maggiore, oltre ogni stima ragionevole per i fulmini e la radiazione di questo pianeta.
 
 **Seconda via: un volume minore.** Pozze più piccole, come le fessure fra i blocchi di ghiaccio, hanno rapporti fra superficie e volume maggiori e si asciugano di più. Le misure in tre fessure danno concentrazioni fino a 3,4 millimoli per litro di acido cianidrico, cioè un fattore otto sopra le pozze.
 

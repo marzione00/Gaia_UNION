@@ -20,7 +20,7 @@ Zainab Osei carries it out on every batch produced by the plant. The table gives
 
 | Molar mass | Batch 1 (% by mass) | Batch 2 | Batch 3 |
 |---|---|---|---|
-| 5 000 | 2 | 11 | 1 |
+| 5,000 | 2 | 11 | 1 |
 | 15,000 | 8 | 18 | 4 |
 | 40,000 | 21 | 20 | 13 |
 | 80,000 | 32 | 17 | 28 |

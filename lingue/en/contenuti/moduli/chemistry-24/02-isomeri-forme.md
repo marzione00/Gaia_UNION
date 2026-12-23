@@ -45,7 +45,7 @@ The number of isomers grows impressively with the length of the chain.
 | 7 | 9 |
 | 8 | 18 |
 | 10 | 75 |
-| 15 | 4 347 |
+| 15 | 4,347 |
 | 20 | 366,319 |
 | 30 | over 4 billion |
 

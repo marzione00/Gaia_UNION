@@ -51,7 +51,7 @@ Tutte le differenze sono dentro l'incertezza, quindi l'intero segnale veniva dal
 
 L'indagine durò sette settimane e individuò tre sorgenti.
 
-**Prima sorgente: i guanti.** I guanti in lattice usati allora rilasciano amminoacidi in acqua calda, perché il lattice naturale contiene proteine. Il contributo misurato, su un guanto immerso un'ora in acqua a novanta gradi, è di circa sessanta micromoli per litro di amminoacidi totali.
+**Prima sorgente: i guanti.** I guanti in lattice usati allora rilasciano amminoacidi in acqua calda, perché il lattice naturale contiene proteine. Il contributo misurato, su un guanto immerso un'ora in acqua a novanta gradi, è di circa centotrenta micromoli per litro di amminoacidi totali.
 
 **Seconda sorgente: la polvere.** L'aria della colonia contiene particelle organiche dalle serre, e un apparecchio aperto per il montaggio ne raccoglie.
 
@@ -59,9 +59,9 @@ L'indagine durò sette settimane e individuò tre sorgenti.
 
 | Sorgente | Contributo stimato (µmol/L) | Firma |
 |---|---|---|
-| guanti in lattice | 60 | profilo delle proteine vegetali |
-| polvere dell'aria | 15 | variabile, con zuccheri |
-| acqua di alimentazione | 11 | glicina prevalente |
+| guanti in lattice | 130 | profilo delle proteine vegetali |
+| polvere dell'aria | 32 | variabile, con zuccheri |
+| acqua di alimentazione | 23 | glicina prevalente |
 
 La colonna delle firme è ciò che ha permesso di attribuire le quote: il profilo delle proteine vegetali, con serina, acido glutammico e leucina abbondanti, corrisponde esattamente alle tre righe anomale della prima tabella.
 

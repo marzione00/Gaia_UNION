@@ -41,11 +41,11 @@ The two forms both grow, and in fixed proportion.
 
 | Time (arbitrary units) | L | D | ee |
 |---|---|---|---|
-| 0 | 1.001 | 0.999 | 0.10 % |
-| 1 | 2.721 | 2.716 | 0.10 % |
-| 2 | 7.396 | 7.382 | 0.10 % |
-| 5 | 148.6 | 148.3 | 0.10 % |
-| 10 | 22,048 | 22,004 | 0.10 % |
+| 0 | 1.001 | 0.999 | 0.10% |
+| 1 | 2.721 | 2.716 | 0.10% |
+| 2 | 7.396 | 7.382 | 0.10% |
+| 5 | 148.6 | 148.3 | 0.10% |
+| 10 | 22,048 | 22,004 | 0.10% |
 
 The excess stays exactly where it started, even after the quantities have grown by four orders of magnitude.
 
@@ -101,11 +101,11 @@ To get from 10 per cent to 99 per cent the logistic part slows down, and the com
 
 | Transition | Characteristic times |
 |---|---|
-| 0.001 % to 0.1 % | 4.61 |
-| 0.1 % to 10 % | 4.61 |
-| 10 % to 90 % | 3.02 |
-| 90 % to 99 % | 1.22 |
-| 0.1 % to 99 % | 8.86 |
+| 0.001% to 0.1% | 4.61 |
+| 0.1% to 10% | 4.61 |
+| 10% to 90% | 3.02 |
+| 90% to 99% | 1.22 |
+| 0.1% to 99% | 8.86 |
 
 The last row is the result the lesson is after: an excess of a thousandth becomes almost total in less than nine characteristic times.
 

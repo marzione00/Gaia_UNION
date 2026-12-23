@@ -116,7 +116,7 @@ Their distribution makes it possible to reconstruct the direction of arrival, be
 
 | Distance from the boulder | Fragments | Mean mass (g) |
 |---|---|---|
-| 0-50 m | 9 | 1 240 |
+| 0-50 m | 9 | 1,240 |
 | 50-150 m | 23 | 680 |
 | 150-250 m | 31 | 320 |
 | 250-400 m | 24 | 85 |

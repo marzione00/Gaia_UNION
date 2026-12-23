@@ -73,7 +73,7 @@ L'identificazione usa due informazioni.
 
 La colonna di destra mostra una caratteristica utile: il frammento proveniente dal reagente di derivatizzazione è lo stesso per tutti, quindi cercarlo permette di trovare tutti gli amminoacidi in un colpo solo, anche quelli che non si stavano cercando.
 
-Questa modalità, chiamata scansione dei precursori, è quella che nel riesame del 2008 ha rivelato gli amminoacidi inattesi.
+Questa modalità si chiama scansione dei precursori. Anche il riesame del 2008 deve alla spettrometria di massa gli amminoacidi che nessuno stava cercando.
 
 ## La quantificazione {#quantificazione}
 

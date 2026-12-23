@@ -33,11 +33,11 @@ falls rapidly with temperature.
 
 | T (°C) | $K_p$ (bar^−1/2) | Conversion at 1 bar | Conversion at {{patm|1}} bar |
 |---|---|---|---|
-| 400 | 397 | 99.0 % | 99.8 % |
-| 450 | 129 | 97.0 % | 99.5 % |
-| 500 | 48.1 | 92.6 % | 98.8 % |
-| 550 | 20.4 | 84.4 % | 97.2 % |
-| 600 | 9.53 | 72.5 % | 94.2 % |
+| 400 | 397 | 99.0% | 99.8% |
+| 450 | 129 | 97.0% | 99.5% |
+| 500 | 48.1 | 92.6% | 98.8% |
+| 550 | 20.4 | 84.4% | 97.2% |
+| 600 | 9.53 | 72.5% | 94.2% |
 
 The conversions are calculated for a mixture with ten per cent sulfur dioxide and eleven per cent oxygen, which is the composition at the inlet of the plant.
 
@@ -63,11 +63,11 @@ The solution adopted is the injection of cold gas halfway along the first bed, w
 
 | Stage | T in (°C) | T out (°C) | Cumulative conversion | What stops the stage |
 |---|---|---|---|---|
-| bed 1 | 420 | 610 | 69.1 % | maximum temperature of the catalyst |
-| bed 2 | 440 | 520 | 98.3 % | equilibrium |
-| bed 3 | 435 | 439 | 99.6 % | equilibrium |
+| bed 1 | 420 | 610 | 69.1% | maximum temperature of the catalyst |
+| bed 2 | 440 | 520 | 98.3% | equilibrium |
+| bed 3 | 435 | 439 | 99.6% | equilibrium |
 | absorption | 180 | 180 | unchanged | trioxide removed |
-| bed 4 | 425 | 425 | 99.999 % | equilibrium |
+| bed 4 | 425 | 425 | 99.999% | equilibrium |
 
 Between one bed and the next the gas passes through an exchanger and is cooled. The composition stays the same, and the equilibrium constant grows: the quotient becomes much smaller than the constant, and the reaction starts again.
 

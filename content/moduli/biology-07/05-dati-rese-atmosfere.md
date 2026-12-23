@@ -106,7 +106,7 @@ L'ultima colonna dell'archivio riguarda il catrame, e mostra un andamento oppost
 | monossido di carbonio, azoto, idrogeno | 71 | 420 | 0,169 |
 | atmosfera locale | 24 | 190 | 0,126 |
 
-Il rapporto fra glicina e materiale insolubile varia poco, fra 0,126 e 0,169, quindi le miscele cambiano la quantità totale di carbonio trasformato invece della sua ripartizione.
+Il rapporto fra materiale insolubile e glicina varia poco, fra 0,126 e 0,169, quindi le miscele cambiano la quantità totale di carbonio trasformato invece della sua ripartizione.
 
 Il registro delle pozze considera questo il dato più informativo sull'intero archivio, perché sposta la domanda: la differenza fra le atmosfere riguarda quanto carbonio reagisce, invece di quali prodotti si formano.
 
@@ -150,7 +150,7 @@ Perché nelle atmosfere riducenti l'ammoniaca presente tampona già la soluzione
 :::
 
 ::: esercizio Il rapporto costante [avanzato]
-Il rapporto fra glicina e materiale insolubile varia poco fra le miscele. Discutere che cosa questo implica sul meccanismo e quale controllo lo metterebbe alla prova.
+Il rapporto fra materiale insolubile e glicina varia poco fra le miscele. Discutere che cosa questo implica sul meccanismo e quale controllo lo metterebbe alla prova.
 >>> soluzione
 Implica che le miscele diverse lascino invariata la selettività delle reazioni e cambino soltanto la quantità di carbonio che entra nella chimica organica. Il meccanismo che porta agli amminoacidi e quello che porta al catrame condividerebbero quindi gli stessi intermedi reattivi, e la ripartizione fra i due dipenderebbe da fattori che le miscele non toccano, come la concentrazione locale e il tempo di permanenza nella zona della scarica.
 :::

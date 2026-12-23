@@ -60,7 +60,7 @@ $$n = \frac{1{,}81\times10^{31}}{6{,}022\times10^{23}} = 3{,}0\times10^{7} \ \te
 
 Una stella bianca emette nell'ultravioletto molto più del Sole, e la fotochimica dell'alta atmosfera produce acido cianidrico a partire da azoto e composti del carbonio.
 
-Il flusso ultravioletto sotto i duecento nanometri, misurato dall'osservatorio, vale 0,34 watt per metro quadrato, contro lo 0,1 circa che la Terra riceve dal Sole.
+Il flusso ultravioletto sotto i duecento nanometri, misurato dall'osservatorio e mediato sulla faccia illuminata, vale 0,34 watt per metro quadrato, contro lo 0,05 circa che la Terra riceve dal Sole.
 
 L'efficienza di conversione in acido cianidrico, stimata dai modelli fotochimici per un'atmosfera di questo tipo, vale circa $2\times10^{-4}$ molecole per fotone assorbito.
 

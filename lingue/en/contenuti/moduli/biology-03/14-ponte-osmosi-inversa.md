@@ -66,11 +66,11 @@ Increasing the recovery reduces the waste and increases the pressure required.
 
 | Recovery | Salinity of the concentrate (g/L) | Osmotic pressure (bar) | Minimum pressure (bar) |
 |---|---|---|---|
-| 40 % | 7.0 | 5.2 | 7 |
-| 60 % | 10.5 | 7.8 | 10 |
-| 75 % | 16.8 | 12.4 | 15 |
-| 85 % | 28.0 | 20.7 | 24 |
-| 90 % | 42.0 | 31.0 | 35 |
+| 40% | 7.0 | 5.2 | 7 |
+| 60% | 10.5 | 7.8 | 10 |
+| 75% | 16.8 | 12.4 | 15 |
+| 85% | 28.0 | 20.7 | 24 |
+| 90% | 42.0 | 31.0 | 35 |
 
 The practical limit arrives before the thermodynamic one, for two reasons.
 

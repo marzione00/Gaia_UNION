@@ -33,13 +33,13 @@ The distribution of the sizes of *Chlorella*, measured on two thousand cells, sh
 
 | Class (μm) | Count | Frequency |
 |---|---|---|
-| 2.0 - 2.4 | 61 | 3.1 % |
-| 2.4 - 2.8 | 288 | 14.4 % |
-| 2.8 - 3.2 | 601 | 30.1 % |
-| 3.2 - 3.6 | 557 | 27.9 % |
-| 3.6 - 4.0 | 328 | 16.4 % |
-| 4.0 - 4.4 | 124 | 6.2 % |
-| 4.4 - 4.8 | 41 | 2.1 % |
+| 2.0 - 2.4 | 61 | 3.1% |
+| 2.4 - 2.8 | 288 | 14.4% |
+| 2.8 - 3.2 | 601 | 30.1% |
+| 3.2 - 3.6 | 557 | 27.9% |
+| 3.6 - 4.0 | 328 | 16.4% |
+| 4.0 - 4.4 | 124 | 6.2% |
+| 4.4 - 4.8 | 41 | 2.1% |
 
 The distribution is asymmetrical, with a tail towards the large sizes, and this shape is the signature of a growing population: the cells grow continuously and divide at a threshold size, so the population contains all the phases of the cycle.
 
@@ -55,12 +55,12 @@ The table gives the measurements of four hundred cavities, made under the scanni
 
 | Class (nm) | Count | Frequency |
 |---|---|---|
-| 50 - 100 | 112 | 28.0 % |
-| 100 - 150 | 134 | 33.5 % |
-| 150 - 200 | 88 | 22.0 % |
-| 200 - 250 | 42 | 10.5 % |
-| 250 - 300 | 18 | 4.5 % |
-| 300 - 350 | 6 | 1.5 % |
+| 50 - 100 | 112 | 28.0% |
+| 100 - 150 | 134 | 33.5% |
+| 150 - 200 | 88 | 22.0% |
+| 200 - 250 | 42 | 10.5% |
+| 250 - 300 | 18 | 4.5% |
+| 300 - 350 | 6 | 1.5% |
 
 The distribution has its tail towards the large sizes, like that of growing populations, and the mean is 142 nanometres.
 

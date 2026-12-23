@@ -34,10 +34,10 @@ For each fraction one records the temperature interval and the volume collected.
 
 | Fraction | Interval (°C) | Volume (mL) | Composition by gas chromatography |
 |---|---|---|---|
-| 1 | 35-40 | 38 | 94 % pentane, 6 % hexane |
-| 2 | 62-72 | 41 | 8 % pentane, 87 % hexane, 5 % heptane |
-| 3 | 92-101 | 43 | 6 % hexane, 88 % heptane, 6 % octane |
-| 4 | 120-128 | 46 | 9 % heptane, 91 % octane |
+| 1 | 35-40 | 38 | 94% pentane, 6% hexane |
+| 2 | 62-72 | 41 | 8% pentane, 87% hexane, 5% heptane |
+| 3 | 92-101 | 43 | 6% hexane, 88% heptane, 6% octane |
+| 4 | 120-128 | 46 | 9% heptane, 91% octane |
 
 The separation is good and imperfect: every fraction contains between five and ten per cent of each of its neighbours. The result is normal for a thirty-centimetre Vigreux column, which has the equivalent of five or six theoretical plates.
 

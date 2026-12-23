@@ -195,7 +195,7 @@ Un ciclo stagionale alterna una fase diluita e fredda a una concentrata e meno f
 
 La concentrazione cresce per due ragioni insieme durante la stagione secca: la riduzione del volume e il fatto che la produzione continua in un volume minore.
 
-La decomposizione però accelera, perché le reazioni fra due soluti hanno velocità proporzionale al prodotto delle concentrazioni, quindi quadruplicare la concentrazione sedicesima la velocità relativa di consumo.
+La decomposizione però accelera, perché le reazioni fra due soluti hanno velocità proporzionale al prodotto delle concentrazioni, quindi quadruplicare la concentrazione moltiplica per sedici la velocità di consumo.
 
 Il risultato netto dipende dall'ordine della reazione di perdita, e questo è il punto che Ottavia Ranieri considera decisivo.
 

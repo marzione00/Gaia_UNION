@@ -475,5 +475,10 @@
  "atteso": "expected",
  "gradi": "degrees",
  "molecole per centimetro cubo": "molecules per cubic centimetre",
- "tip": "typ"
+ "tip": "typ",
+ "J/anno": "J/year",
+ "fotoni/(m": "photons/(m",
+ "mol/anno": "mol/year",
+ "molecole/anno": "molecules/year",
+ "turni": "turns"
 }

@@ -34,10 +34,10 @@ For every trial Yara calculates the total momentum before the collision, that of
 
 | trial | momentum before (kg·m/s) | momentum after (kg·m/s) | difference |
 |---:|---:|---:|---:|
-| 1 | 0.310 | 0.300 | −3 % |
-| 2 | 0.300 | 0.293 | −2 % |
-| 3 | 0.290 | 0.285 | −2 % |
-| 4 | 0.550 | 0.530 | −4 % |
+| 1 | 0.310 | 0.300 | −3% |
+| 2 | 0.300 | 0.293 | −2% |
+| 3 | 0.290 | 0.285 | −2% |
+| 4 | 0.550 | 0.530 | −4% |
 
 In all the trials the momentum after the collision is equal to that before to within a few percentage points, always a little smaller. The small systematic loss has an explanation: between the first and the second light gate the trolleys travel some tens of centimetres, and the film of air, which is not perfect, slows them down a little. The conservation of momentum concerns the instant of the collision; the measurements, taken a little before and a little after, also pick up the small effect of the residual friction. Within this uncertainty, the law is verified.
 
@@ -47,10 +47,10 @@ Then Yara calculates the total kinetic energy before and after the collision.
 
 | trial | energy before (J) | energy after (J) | fraction conserved |
 |---:|---:|---:|---:|
-| 1 | 0.0961 | 0.0450 | 47 % |
-| 2 | 0.0900 | 0.0285 | 32 % |
-| 3 | 0.0841 | 0.0757 | 90 % |
-| 4 | 0.1513 | 0.1387 | 92 % |
+| 1 | 0.0961 | 0.0450 | 47% |
+| 2 | 0.0900 | 0.0285 | 32% |
+| 3 | 0.0841 | 0.0757 | 90% |
+| 4 | 0.1513 | 0.1387 | 92% |
 
 Here the picture changes. In the collisions with velcro, the kinetic energy is reduced to a half when the masses are equal and to a third when the trolley at rest is twice as heavy: precisely the fractions predicted for a perfectly inelastic collision, which conserves a fraction equal to the ratio between the mass of the moving trolley and the total mass. In the collisions with the magnets about ninety per cent of the energy is conserved: the collisions are almost elastic, with a coefficient of restitution of about 0.9. The missing ten per cent goes partly into the residual friction, as for the momentum, and partly into the small currents induced in the magnets and into the vibrations of the trolleys.
 

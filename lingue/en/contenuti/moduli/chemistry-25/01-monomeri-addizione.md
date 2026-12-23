@@ -74,9 +74,9 @@ The consequence for control is important. To change the length of the chains one
 |---|---|---|
 | 0.01 | 24,000 | 673,000 |
 | 0.05 | 11,000 | 309,000 |
-| 0.10 | 7 700 | 216,000 |
-| 0.50 | 3 400 | 95,000 |
-| 1.00 | 2 400 | 67,000 |
+| 0.10 | 7,700 | 216,000 |
+| 0.50 | 3,400 | 95,000 |
+| 1.00 | 2,400 | 67,000 |
 
 The dependence goes as the inverse of the square root of the concentration of initiator, and the table shows it: when the initiator is multiplied by ten, the degree of polymerisation is divided by about three.
 

@@ -55,12 +55,12 @@ With Coulson’s relation, $\cos\theta = -1/\lambda$, every angle is translated 
 
 | Molecule | Angle | $\lambda$ | $s$ character of the bonds |
 |---|---|---|---|
-| $\mathrm{NH_3}$ | 106.7° | 3.5 | 22 % |
-| $\mathrm{H_2O}$ | 104.5° | 4.0 | 20 % |
-| $\mathrm{PH_3}$ | 93.3° | 17 | 5 % |
-| $\mathrm{H_2S}$ | 92.1° | 27 | 3.5 % |
-| $\mathrm{SbH_3}$ | 91.3° | 44 | 2 % |
-| $\mathrm{PF_3}$ | 97.8° | 7.4 | 12 % |
+| $\mathrm{NH_3}$ | 106.7° | 3.5 | 22% |
+| $\mathrm{H_2O}$ | 104.5° | 4.0 | 20% |
+| $\mathrm{PH_3}$ | 93.3° | 17 | 5% |
+| $\mathrm{H_2S}$ | 92.1° | 27 | 3.5% |
+| $\mathrm{SbH_3}$ | 91.3° | 44 | 2% |
+| $\mathrm{PF_3}$ | 97.8° | 7.4 | 12% |
 
 An $sp^3$ hybrid has 25 per cent $s$ character. The hydrides of the second period come close to it; those of the later periods use almost pure $p$ orbitals for the bonds, and reserve the $s$ orbital for the lone pairs. In phosphorus trifluoride the $s$ character of the bonds goes back up to 12 per cent.
 

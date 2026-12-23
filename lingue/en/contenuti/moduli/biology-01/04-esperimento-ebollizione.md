@@ -54,12 +54,12 @@ The table gives a series measured by the class of the ninth year, with the value
 
 | Temperature (°C) | Measured pressure (kPa) | Table value (kPa) | Difference |
 |---|---|---|---|
-| 20.0 | 2.6 | 2.34 | +11 % |
-| 30.0 | 4.6 | 4.25 | +8 % |
-| 40.0 | 7.9 | 7.38 | +7 % |
-| 45.0 | 10.2 | 9.59 | +6 % |
-| 50.0 | 13.1 | 12.35 | +6 % |
-| 60.0 | 21.4 | 19.95 | +7 % |
+| 20.0 | 2.6 | 2.34 | +11% |
+| 30.0 | 4.6 | 4.25 | +8% |
+| 40.0 | 7.9 | 7.38 | +7% |
+| 45.0 | 10.2 | 9.59 | +6% |
+| 50.0 | 13.1 | 12.35 | +6% |
+| 60.0 | 21.4 | 19.95 | +7% |
 
 The difference is systematic and positive, that is, boiling is observed at pressures higher than predicted. The explanation lies in the residual dissolved air, which contributes to the total pressure inside the bubbles, and in the difficulty of establishing the exact instant at which boiling begins.
 

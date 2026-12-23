@@ -31,9 +31,9 @@ The residence age, that is, the time elapsed since the fall, is measured from th
 | Residence age | Specimens | Fraction |
 |---|---|---|
 | below 1,000 years | 184 | 7.9% |
-| 1 000-5 000 | 497 | 21.4 % |
-| 5 000-20,000 | 812 | 35.0 % |
-| 20,000-50,000 | 611 | 26.4 % |
+| 1 000-5 000 | 497 | 21.4% |
+| 5 000-20,000 | 812 | 35.0% |
+| 20,000-50,000 | 611 | 26.4% |
 | over 50,000 | 214 | 9.2% |
 
 The distribution has a maximum around ten thousand years, and the fall beyond fifty thousand reflects destruction by chemical weathering.

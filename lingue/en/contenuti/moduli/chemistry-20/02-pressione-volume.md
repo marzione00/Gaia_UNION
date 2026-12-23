@@ -45,12 +45,12 @@ The rule gives the direction, and the size can be calculated. For the synthesis 
 
 | Pressure (bar) | Fraction of ammonia |
 |---|---|
-| 1 | 0.26 % |
-| 10 | 2.5 % |
-| 50 | 10.4 % |
-| 100 | 17.6 % |
-| 200 | 27.4 % |
-| 400 | 38.9 % |
+| 1 | 0.26% |
+| 10 | 2.5% |
+| 50 | 10.4% |
+| 100 | 17.6% |
+| 200 | 27.4% |
+| 400 | 38.9% |
 
 The table shows two things. The first is that the effect is large: two orders of magnitude in the pressure gain almost two in the fraction of product. The second is that the gain slows down: from 1 to 10 bars the fraction is multiplied by ten, from 100 to 200 by one and a half.
 

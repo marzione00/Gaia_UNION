@@ -4312,15 +4312,15 @@
    "colonia": "Nova Oraveris",
    "villaggio": "",
    "carta": {
-    "angolo": "Un pianeta freddo e inclinato attorno a una stella bianca, dove l'anno dura quasi otto anni terrestri e le stagioni riempiono e asciugano le pozze per decenni di fila, e dove la colonia studia la chimica prebiotica nel laboratorio naturale che quei cicli costituiscono",
+    "angolo": "Un pianeta freddo e inclinato attorno a una stella bianca, dove l'anno dura quasi otto anni terrestri e le stagioni riempiono e asciugano le pozze per anni di fila, e dove la colonia studia la chimica prebiotica nel laboratorio naturale che quei cicli costituiscono",
     "filo": [
      "B-07 gira a 4,859 unità astronomiche da A5V, una stella bianca molto più luminosa del Sole, e riceve il 52,1 per cento della luce che arriva sulla Terra. L'anno dura 2853 giorni terrestri, cioè quasi otto anni, il giorno dura 21,3 ore e la gravità vale 9,24 metri al secondo quadrato, pari a 0,942 volte quella terrestre. L'atmosfera, 0,452 bar, è composta per il 59,5 per cento di anidride carbonica, e la temperatura media vale −29,3 gradi.",
-     "Due caratteristiche rendono questo pianeta un laboratorio di chimica prebiotica. La prima è l'inclinazione dell'asse, 25,7 gradi, che insieme alla durata dell'anno produce stagioni lunghe quasi due anni terrestri ciascuna: le pozze delle piane equatoriali si riempiono di acqua di fusione per una stagione intera e si asciugano per la successiva, con cicli di bagnato e asciutto che durano decenni.",
+     "Due caratteristiche rendono questo pianeta un laboratorio di chimica prebiotica. La prima è l'inclinazione dell'asse, 25,7 gradi, che insieme alla durata dell'anno produce stagioni lunghe quasi due anni terrestri ciascuna: le pozze delle piane equatoriali si riempiono di acqua di fusione per una stagione intera e si asciugano per la successiva, con cicli di bagnato e asciutto che durano anni.",
      "La seconda è la stella. Una stella bianca emette nell'ultravioletto molto più del Sole, e l'atmosfera sottile di B-07, priva di uno schermo di ozono, lascia arrivare al suolo una radiazione che sulla Terra attuale non esiste. Molte reazioni della chimica prebiotica moderna richiedono proprio quella radiazione, quindi qui si possono studiare in condizioni naturali invece che sotto una lampada.",
      "I moduli partono dall'ipotesi di Oparin e Haldane e dall'esperimento di Miller con il suo riesame moderno, passano alla composizione dell'atmosfera primitiva e alle vie di sintesi degli amminoacidi, delle basi azotate e degli zuccheri, poi al problema dei nucleotidi e alla chimica cianosolfidica. La seconda metà riguarda l'accumulo: il bilancio fra produzione e decomposizione, la fragilità del ribosio, gli ambienti che concentrano. Chiudono il percorso quattordici problemi distribuiti su tre livelli."
     ]
    },
-   "parole": 22571,
+   "parole": 22612,
    "autovalutazione": 3693,
    "moduli": [
     {
@@ -4401,7 +4401,7 @@
      "tipo": "capitolo",
      "livello": "approfondisci",
      "minuti": 65,
-     "parole": 1689,
+     "parole": 1690,
      "autovalutazione": 145,
      "esercizi": 3,
      "sezioni": [
@@ -4499,7 +4499,7 @@
      "tipo": "analogia",
      "livello": "base",
      "minuti": 35,
-     "parole": 900,
+     "parole": 896,
      "autovalutazione": 122,
      "esercizi": 3,
      "sezioni": [
@@ -4559,7 +4559,7 @@
      "tipo": "dialogo",
      "livello": "approfondisci",
      "minuti": 40,
-     "parole": 1347,
+     "parole": 1350,
      "autovalutazione": 170,
      "esercizi": 3,
      "sezioni": [
@@ -4622,7 +4622,7 @@
      "tipo": "caso",
      "livello": "applica",
      "minuti": 45,
-     "parole": 1356,
+     "parole": 1383,
      "autovalutazione": 143,
      "esercizi": 3,
      "sezioni": [
@@ -4655,7 +4655,7 @@
      "tipo": "strumento",
      "livello": "applica",
      "minuti": 45,
-     "parole": 1181,
+     "parole": 1186,
      "autovalutazione": 167,
      "esercizi": 3,
      "sezioni": [
@@ -4686,7 +4686,7 @@
      "tipo": "stima",
      "livello": "applica",
      "minuti": 40,
-     "parole": 816,
+     "parole": 821,
      "autovalutazione": 156,
      "esercizi": 3,
      "sezioni": [
@@ -4785,7 +4785,7 @@
      "tipo": "cronaca",
      "livello": "base",
      "minuti": 40,
-     "parole": 1247,
+     "parole": 1248,
      "autovalutazione": 137,
      "esercizi": 3,
      "sezioni": [
@@ -4856,7 +4856,7 @@
      "tipo": "relazione",
      "livello": "approfondisci",
      "minuti": 45,
-     "parole": 1315,
+     "parole": 1318,
      "autovalutazione": 158,
      "esercizi": 3,
      "sezioni": [

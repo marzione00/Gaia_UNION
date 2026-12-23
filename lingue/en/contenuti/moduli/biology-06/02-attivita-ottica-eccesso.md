@@ -31,12 +31,12 @@ At ninety degrees the transmission vanishes, and this extinction position is the
 
 | θ (degrees) | cos²θ | Transmission |
 |---|---|---|
-| 0 | 1.000 | 100 % |
-| 30 | 0.750 | 75.0 % |
-| 45 | 0.500 | 50.0 % |
-| 60 | 0.250 | 25.0 % |
-| 85 | 0.0076 | 0.76 % |
-| 90 | 0.000 | 0 % |
+| 0 | 1.000 | 100% |
+| 30 | 0.750 | 75.0% |
+| 45 | 0.500 | 50.0% |
+| 60 | 0.250 | 25.0% |
+| 85 | 0.0076 | 0.76% |
+| 90 | 0.000 | 0% |
 
 The last row but one explains the choice: close to extinction a rotation of five degrees changes the transmission from zero to less than one per cent, so the position of the minimum is located precisely.
 
@@ -122,17 +122,17 @@ so an excess of 30 per cent corresponds to 65 per cent of the L form.
 
 | ee | L fraction | D fraction |
 |---|---|---|
-| 0 % | 50.0 % | 50.0 % |
-| 1 % | 50.5 % | 49.5 % |
-| 10 % | 55.0 % | 45.0 % |
-| 18.5 % | 59.25 % | 40.75 % |
-| 50 % | 75.0 % | 25.0 % |
-| 99 % | 99.5 % | 0.5 % |
+| 0% | 50.0% | 50.0% |
+| 1% | 50.5% | 49.5% |
+| 10% | 55.0% | 45.0% |
+| 18.5% | 59.25% | 40.75% |
+| 50% | 75.0% | 25.0% |
+| 99% | 99.5% | 0.5% |
 
 The fourth row corresponds to the excess measured for isovaline in the Murchison meteorite, and shows how far an excess of eighteen per cent is from homochirality: four molecules in ten are still of the opposite form.
 
 ::: figura libro-eccesso
-{"w":640,"h":290,"items":[{"t":"axes","o":[90,250],"x":[520,"fraction of L form (%)"],"y":[230,"ee (%)"],"sx":3.6,"sy":1.1,"xt":[[0,"0"],[25,"25"],[50,"50"],[75,"75"],[100,"100"]],"yt":[[0,"−100"],[50,"−50"],[100,"0"],[150,"50"],[200,"100"]]},{"t":"plot","o":[90,250],"sx":3.6,"sy":1.1,"pts":[[0,0],[100,200]],"c":"force2","w":2.4},{"t":"line","p":[90,140,450,140],"c":"muted","w":0.8,"dash":true},{"t":"circle","p":[270,140,5],"c":"muted"},{"t":"text","p":[278,156],"s":"racemate","c":"muted","size":11,"a":"start"},{"t":"circle","p":[360,85,5],"c":"force"},{"t":"text","p":[350,79],"s":"75 % L: ee = 50 %","c":"force","size":11,"a":"end"},{"t":"circle","p":[450,30,5],"c":"force"},{"t":"text","p":[440,34],"s":"pure L","c":"force","size":11,"a":"end"},{"t":"circle","p":[90,250,5],"c":"force"},{"t":"text","p":[100,254],"s":"pure D","c":"force","size":11,"a":"start"}]}
+{"w":640,"h":290,"items":[{"t":"axes","o":[90,250],"x":[520,"fraction of L form (%)"],"y":[230,"ee (%)"],"sx":3.6,"sy":1.1,"xt":[[0,"0"],[25,"25"],[50,"50"],[75,"75"],[100,"100"]],"yt":[[0,"−100"],[50,"−50"],[100,"0"],[150,"50"],[200,"100"]]},{"t":"plot","o":[90,250],"sx":3.6,"sy":1.1,"pts":[[0,0],[100,200]],"c":"force2","w":2.4},{"t":"line","p":[90,140,450,140],"c":"muted","w":0.8,"dash":true},{"t":"circle","p":[270,140,5],"c":"muted"},{"t":"text","p":[278,156],"s":"racemate","c":"muted","size":11,"a":"start"},{"t":"circle","p":[360,85,5],"c":"force"},{"t":"text","p":[350,79],"s":"75% L: ee = 50 %","c":"force","size":11,"a":"end"},{"t":"circle","p":[450,30,5],"c":"force"},{"t":"text","p":[440,34],"s":"pure L","c":"force","size":11,"a":"end"},{"t":"circle","p":[90,250,5],"c":"force"},{"t":"text","p":[100,254],"s":"pure D","c":"force","size":11,"a":"start"}]}
 ---
 Enantiomeric excess as a function of the fraction of L form in the mixture. The racemate, with $50\%$ of each form, has zero excess; the pure substance has an excess of $100\%$.
 :::

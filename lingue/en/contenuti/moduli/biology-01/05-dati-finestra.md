@@ -83,10 +83,10 @@ The temperature grows according to the geothermal gradient, measured in the well
 |---|---|---|
 | 0 | 0.27 | −39.8 |
 | 500 | 103 | −32.8 |
-| 1 000 | 207 | −25.8 |
-| 2 000 | 413 | −11.8 |
-| 2 850 | 588 | 0.0 |
-| 4 000 | 825 | +16.2 |
+| 1,000 | 207 | −25.8 |
+| 2,000 | 413 | −11.8 |
+| 2,850 | 588 | 0.0 |
+| 4,000 | 825 | +16.2 |
 
 The row that counts is that of 2,850 metres, where the temperature reaches zero. Below that depth water, if there is any, is liquid, and the pressure keeps it liquid with an enormous margin.
 

@@ -31,9 +31,9 @@ The formula says everything: the random excess falls as the square root of the n
 
 | N | typical ee |
 |---|---|
-| 100 | 10 % |
-| 10⁴ | 1 % |
-| 10⁶ | 0.10 % |
+| 100 | 10% |
+| 10⁴ | 1% |
+| 10⁶ | 0.10% |
 | 10¹² | 1.0×10⁻⁴ % |
 | 10¹⁸ | 1.0×10⁻⁷ % |
 | 6×10²³ | 1.3×10⁻¹¹ % |
@@ -60,8 +60,8 @@ A volume of little more than a micrometre in side contains a million molecules a
 
 | Side of the cube | Molecules contained | typical ee |
 |---|---|---|
-| 0.12 µm | 1.0×10³ | 3.2 % |
-| 1.2 µm | 1.0×10⁶ | 0.10 % |
+| 0.12 µm | 1.0×10³ | 3.2% |
+| 1.2 µm | 1.0×10⁶ | 0.10% |
 | 12 µm | 1.0×10⁹ | 3.2×10⁻³ % |
 | 120 µm | 1.0×10¹² | 1.0×10⁻⁴ % |
 

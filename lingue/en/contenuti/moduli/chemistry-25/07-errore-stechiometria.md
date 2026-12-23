@@ -71,12 +71,12 @@ The table shows the maximum degree attainable as a function of the imbalance, at
 | Imbalance | $r$ | Maximum degree |
 |---|---|---|
 | 0 | 1.000 | infinite |
-| 0.1 % | 0.999 | 1 999 |
-| 0.5 % | 0.995 | 399 |
-| 1 % | 0.990 | 199 |
-| 2 % | 0.980 | 99 |
-| 5 % | 0.950 | 39 |
-| 7.7 % | 0.923 | 25 |
+| 0.1% | 0.999 | 1,999 |
+| 0.5% | 0.995 | 399 |
+| 1% | 0.990 | 199 |
+| 2% | 0.980 | 99 |
+| 5% | 0.950 | 39 |
+| 7.7% | 0.923 | 25 |
 
 An imbalance of one per cent limits the degree to 199, half of what half a per cent allows; one of five per cent reduces it again to a fifth.
 

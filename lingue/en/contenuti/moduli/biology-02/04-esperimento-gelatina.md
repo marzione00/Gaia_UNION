@@ -66,10 +66,10 @@ The fraction of volume reached, instead, depends very much on the size.
 
 | Side (mm) | Volume (mm³) | Volume changed (mm³) | Fraction |
 |---|---|---|---|
-| 5 | 125 | 125 | 100 % |
-| 10 | 1 000 | 824 | 82 % |
-| 20 | 8 000 | 4 204 | 53 % |
-| 40 | 64,000 | 18,882 | 30 % |
+| 5 | 125 | 125 | 100% |
+| 10 | 1,000 | 824 | 82% |
+| 20 | 8,000 | 4,204 | 53% |
+| 40 | 64,000 | 18,882 | 30% |
 
 The five-millimetre cube has changed almost completely, because 2.2 millimetres from each side cover almost all of the 2.5 of the half-side. The forty-millimetre cube still has seventy per cent of its volume intact.
 

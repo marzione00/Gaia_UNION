@@ -57,10 +57,10 @@ With $\Delta E_0$ of the order of a few kilojoules per mole, the constant is
 | Temperature (K) | $e^{3000/RT}$ |
 |---|---|
 | 10 | 10^15.7 |
-| 50 | 1 360 |
+| 50 | 1,360 |
 | 100 | 36.9 |
 | 300 | 3.3 |
-| 1 000 | 1.43 |
+| 1,000 | 1.43 |
 
 The last column shows the point: at room temperature the fractionation is modest, at ten kelvins it is enormous.
 
@@ -119,11 +119,11 @@ where for water the coefficients are $A = 24{,}844$, $B = -76.248$ and $C = 0.05
 
 | T (K) | α | Enrichment of the liquid |
 |---|---|---|
-| 273 | 1.113 | 11.3 % |
-| 290 | 1.089 | 8.9 % |
-| 310 | 1.067 | 6.7 % |
-| 350 | 1.038 | 3.8 % |
-| 400 | 1.017 | 1.7 % |
+| 273 | 1.113 | 11.3% |
+| 290 | 1.089 | 8.9% |
+| 310 | 1.067 | 6.7% |
+| 350 | 1.038 | 3.8% |
+| 400 | 1.017 | 1.7% |
 
 The enrichment falls as the temperature rises, and the factor tends to one at high temperature.
 
