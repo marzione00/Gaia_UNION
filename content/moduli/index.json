@@ -35028,12 +35028,12 @@
    "carta": {
     "angolo": "Su un pianeta tiepido e pesante, sotto un'aria densa che trattiene il calore della sua stella arancione, una colonia misura ogni reazione in joule: quanto scalda la caldaia, quanto costa scindere l'acqua, quanto rende un chilogrammo di combustibile e quanta energia serve per non gelare di notte.",
     "filo": [
-     "Colonia Seto è una colonia di C-16, un pianeta tiepido e un poco più pesante della Terra, che orbita a 0,77 unità astronomiche da una stella arancione e impiega circa 277 giorni terrestri per un giro; il giorno dura circa 44 ore e la gravità è 1,07 volte quella terrestre. L'aria, densa quasi tre volte e mezzo come quella terrestre e ricca per il 25 per cento d'anidride carbonica, trattiene il calore e porta la temperatura media a circa 18 gradi. Il villaggio del popolo nativo del pianeta sorge a mezza giornata di cammino dalle gallerie.",
+     "Colonia Seto è una colonia di C-16, un pianeta tiepido e un poco più pesante della Terra, che orbita a 0,77 unità astronomiche da una stella arancione e impiega circa 277 giorni terrestri per un giro; il giorno dura circa 44 ore e la gravità è 1,07 volte quella terrestre. L'aria, densa quasi quattro volte quella terrestre e ricca per il 25 per cento d'anidride carbonica, trattiene il calore e porta la temperatura media a circa 18 gradi. Il villaggio del popolo nativo del pianeta sorge a mezza giornata di cammino dalle gallerie.",
      "Per chi vive nella colonia, il calore è una contabilità quotidiana. L'impianto di Imani Okoro scalda le gallerie e recupera il calore dei processi; il laboratorio di Kiran Mehta misura con i calorimetri l'energia delle reazioni, da quelle delle serre a quelle dei propellenti; Eleni Vasilakis decide quale combustibile conviene produrre e quanto tenerne di scorta. Ogni decisione richiede lo stesso tipo di numero: quanti joule entrano o escono per ogni mole che reagisce.",
-     "I moduli partono dal sistema e dall'ambiente, dal calore, dal lavoro e dal primo principio, passano all'entalpia e alla sua misura con il calorimetro a tazza e con la bomba, e arrivano alla legge di Hess, alle entalpie di formazione e di legame e al potere calorifico dei combustibili. Altri moduli raccontano la storia del calorimetro a ghiaccio di Lavoisier e Laplace, una sorgente calda misurata con un termometro e un cronometro, i camini di roccia che segnano un antico calore del pianeta e la notte in cui la caldaia si fermò."
+     "I moduli partono dal sistema e dall'ambiente, dal calore, dal lavoro e dal primo principio, passano all'entalpia e alla sua misura con il calorimetro a tazza e con la bomba, e arrivano alla legge di Hess, alle entalpie di formazione e di legame e al potere calorifico dei combustibili. Altri moduli raccontano la storia del calorimetro a ghiaccio di Lavoisier e Laplace, una sorgente calda misurata con un termometro e un cronometro, la riva dove cupole stratificate immagazzinano la luce della stella e la notte in cui la caldaia si fermò."
     ]
    },
-   "parole": 22830,
+   "parole": 22856,
    "autovalutazione": 2770,
    "moduli": [
     {
@@ -35118,7 +35118,7 @@
      "tipo": "capitolo",
      "livello": "approfondisci",
      "minuti": 70,
-     "parole": 1710,
+     "parole": 1711,
      "autovalutazione": 146,
      "esercizi": 3,
      "sezioni": [
@@ -35220,7 +35220,7 @@
      "tipo": "analogia",
      "livello": "base",
      "minuti": 35,
-     "parole": 1168,
+     "parole": 1172,
      "autovalutazione": 192,
      "esercizi": 3,
      "sezioni": [
@@ -35253,7 +35253,7 @@
      "tipo": "errore",
      "livello": "base",
      "minuti": 35,
-     "parole": 1108,
+     "parole": 1111,
      "autovalutazione": 152,
      "esercizi": 3,
      "sezioni": [
@@ -35286,7 +35286,7 @@
      "tipo": "dialogo",
      "livello": "applica",
      "minuti": 40,
-     "parole": 923,
+     "parole": 922,
      "autovalutazione": 77,
      "esercizi": 2,
      "sezioni": [
@@ -35318,7 +35318,7 @@
      "tipo": "dimostrazione",
      "livello": "approfondisci",
      "minuti": 50,
-     "parole": 999,
+     "parole": 1000,
      "autovalutazione": 130,
      "esercizi": 3,
      "sezioni": [
@@ -35386,7 +35386,7 @@
      "tipo": "strumento",
      "livello": "applica",
      "minuti": 45,
-     "parole": 1055,
+     "parole": 1056,
      "autovalutazione": 72,
      "esercizi": 2,
      "sezioni": [
@@ -35452,7 +35452,7 @@
      "tipo": "scoperta",
      "livello": "base",
      "minuti": 40,
-     "parole": 1110,
+     "parole": 1109,
      "autovalutazione": 92,
      "esercizi": 2,
      "sezioni": [
@@ -35486,7 +35486,7 @@
      "tipo": "ponte",
      "livello": "approfondisci",
      "minuti": 50,
-     "parole": 899,
+     "parole": 901,
      "autovalutazione": 99,
      "esercizi": 2,
      "sezioni": [
@@ -35520,7 +35520,7 @@
      "tipo": "cronaca",
      "livello": "applica",
      "minuti": 40,
-     "parole": 1058,
+     "parole": 1071,
      "autovalutazione": 88,
      "esercizi": 2,
      "sezioni": [
@@ -35629,7 +35629,7 @@
      "tipo": "limiti",
      "livello": "approfondisci",
      "minuti": 45,
-     "parole": 1120,
+     "parole": 1122,
      "autovalutazione": 101,
      "esercizi": 2,
      "sezioni": [
@@ -35664,7 +35664,7 @@
      "tipo": "sintesi",
      "livello": "base",
      "minuti": 25,
-     "parole": 1052,
+     "parole": 1053,
      "autovalutazione": 73,
      "esercizi": 2,
      "sezioni": [

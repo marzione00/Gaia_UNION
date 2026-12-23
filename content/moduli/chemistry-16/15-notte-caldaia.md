@@ -1,7 +1,7 @@
 ---
 id: m15
 titolo: La notte in cui la caldaia si fermò
-sottotitolo: La cronaca delle ventidue ore in cui {{colonia}} restò senza riscaldamento, con il pezzo di ricambio da recuperare al relitto: la temperatura che scende secondo una curva prevedibile, il calore accumulato nella roccia che compra tempo, i conti fatti in sala controllo e la decisione presa alla settima ora
+sottotitolo: La cronaca delle quattordici ore in cui {{colonia}} restò senza riscaldamento, con il pezzo di ricambio da recuperare al relitto: la temperatura che scende secondo una curva prevedibile, il calore accumulato nella roccia che compra tempo, i conti fatti in sala controllo e la decisione presa alla terza ora
 tipo: cronaca
 livello: applica
 minuti: 40
@@ -47,15 +47,15 @@ La decisione che la tabella permette è di non svegliare la colonia, di non acce
 
 La squadra arriva al deposito alle due del mattino e trova la cassa degli accenditori al terzo tentativo. Il relitto è mezzo sepolto nella regolite e il magazzino occupa la stiva, dove i pezzi sono catalogati su un registro di carta. L'elettrodo di ricambio è di un modello diverso, con l'attacco più lungo di sei millimetri: la squadra lo porta via insieme a una lima.
 
-Nel frattempo, in sala controllo, il termometro segna 15,4 gradi contro i 15,1 previsti per quell'ora. La previsione tiene.
+Nel frattempo, in sala controllo, il termometro segna 16,5 gradi contro i 15,1 previsti per quell'ora. La previsione tiene, dalla parte della prudenza.
 
 ## Quattordicesima ora: la riaccensione {#riaccensione}
 
-L'elettrodo, limato, entra in sede alle nove del mattino, nel pieno della notte del pianeta. La caldaia riparte alle 9:34, con il termometro a 11,1 gradi.
+L'elettrodo, limato, entra in sede alle nove del mattino, nel pieno della notte del pianeta. La caldaia riparte alle 9:34, con il termometro a 13,8 gradi.
 
-Qui Imani fa il secondo conto, quello del rientro. Per riportare la colonia a venti gradi bisogna restituire alla roccia il calore che ha perso: $158 \times 8{,}9 = 1410$ megajoule, oltre ai trentaquattro kilowatt che continuano a uscire. La caldaia ne eroga centoventi, quindi gli ottantasei kilowatt di differenza riscaldano la roccia: 1410 megajoule divisi per 86 kilowatt danno circa quattro ore e mezzo. La temperatura tornerà a venti gradi prima di mezzogiorno.
+Qui Imani fa il secondo conto, quello del rientro. Per riportare la colonia a venti gradi bisogna restituire alla roccia il calore che ha perso: $158 \times 6{,}2 = 980$ megajoule, oltre ai trentaquattro kilowatt che continuano a uscire. La caldaia ne eroga centoventi, quindi gli ottantasei kilowatt di differenza riscaldano la roccia: 980 megajoule divisi per 86 kilowatt danno poco più di tre ore. La temperatura tornerà a venti gradi poco prima dell'una.
 
-Il metano consumato nel recupero è 1410 megajoule divisi per il potere calorifico utile della caldaia, cioè circa 28 chilogrammi: Imani annota che il guasto, in combustibile, è costato meno di quanto la colonia abbia risparmiato nelle ore in cui la caldaia era spenta.
+Il metano consumato nel recupero è 980 megajoule divisi per il potere calorifico utile della caldaia, cioè circa 19 chilogrammi: Imani annota che il guasto, in combustibile, è costato meno di quanto la colonia abbia risparmiato nelle ore in cui la caldaia era spenta.
 
 ## Che cosa è rimasto nel registro {#registro}
 
@@ -65,7 +65,7 @@ Tiago Ferreira, che ha ricopiato la tabella per la classe, aggiunge una quarta r
 
 ## La verifica del giorno dopo {#verifica}
 
-Il pomeriggio successivo Imani confronta i numeri previsti con quelli registrati, perché un calcolo fatto in emergenza va controllato a mente fredda. Le temperature misurate nelle ventidue ore stanno tutte fra tre e sei decimi di grado sopra la curva prevista, e lo scarto cresce con il tempo.
+Il pomeriggio successivo Imani confronta i numeri previsti con quelli registrati, perché un calcolo fatto in emergenza va controllato a mente fredda. Le temperature misurate nelle quattordici ore stanno tutte sopra la curva prevista, e lo scarto cresce con il tempo: circa un grado e mezzo alla settima ora, più di due e mezzo alla quattordicesima.
 
 La spiegazione sta nel termine che il calcolo trascurava: le persone, le macchine e l'illuminazione producono una decina di kilowatt, che riducono la dispersione netta. Imani rifà il conto tenendone conto e trova una curva che coincide con i dati entro un decimo di grado. Il modello semplice sbagliava di poco perché quei dieci kilowatt sono meno di un terzo dei trentaquattro dispersi; in una colonia più affollata, o con un salto di temperatura minore, il contributo delle persone sarebbe stato decisivo.
 

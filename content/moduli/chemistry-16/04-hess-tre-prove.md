@@ -45,7 +45,7 @@ Il calore si calcola con $q = (m\,c + C_{\text{cal}})\,\Delta T$, prendendo per 
 
 ## La verifica {#verifica}
 
-La somma delle ultime due prove vale $-56{,}1 - 43{,}8 = -99{,}9$ kilojoule per mole, contro i $-98{,}3$ della prova diretta, con un accordo entro l'1,6 per cento. La legge di Hess è verificata, nei limiti della precisione della tazza, che il capitolo sui calorimetri stima in qualche per cento.
+La somma delle ultime due prove vale $-56{,}1 - 43{,}8 = -99{,}9$ kilojoule per mole, contro i $-98{,}3$ della prova diretta, con un accordo entro l'1,6 per cento. La legge di Hess è verificata, nei limiti della precisione della tazza, che il modulo sui calorimetri stima in qualche per cento.
 
 I valori di tabella sono $-101{,}8$ per la strada diretta, $-57{,}3$ per la neutralizzazione e $-44{,}5$ per la dissoluzione, la cui somma fa esattamente $-101{,}8$. Le misure della classe sono tutte un poco basse, e dello stesso verso: un segno che l'errore è sistematico, dovuto alle perdite di calore verso l'ambiente durante la misura, invece che casuale.
 

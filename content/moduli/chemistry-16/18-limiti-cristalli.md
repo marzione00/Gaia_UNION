@@ -43,7 +43,7 @@ Lo stato fisico pesa molto di più, come mostra la differenza fra i due poteri c
 
 ## Il quinto confine: il calorimetro somma tutto {#somma}
 
-La bomba calorimetrica misura il calore di tutto ciò che accade dentro, e la reazione voluta le appare uguale a ogni altra. Se il campione brucia incompletamente lasciando fuliggine, se il filo d'accensione si ossida, se l'azoto forma tracce d'acido nitrico, quei contributi entrano nel numero misurato. Per questo le misure accurate richiedono le correzioni elencate nel capitolo, e per questo un valore calorimetrico senza l'indicazione delle correzioni applicate vale poco.
+La bomba calorimetrica misura il calore di tutto ciò che accade dentro, e la reazione voluta le appare uguale a ogni altra. Se il campione brucia incompletamente lasciando fuliggine, se il filo d'accensione si ossida, se l'azoto forma tracce d'acido nitrico, quei contributi entrano nel numero misurato. Per questo le misure accurate richiedono le correzioni elencate nel modulo sui calorimetri, e per questo un valore calorimetrico senza l'indicazione delle correzioni applicate vale poco.
 
 C'è un caso in cui il problema diventa serio: le sostanze che si decompongono formando prodotti diversi a seconda delle condizioni. Il loro calore di combustione, misurato in due laboratori, differisce più dell'incertezza degli strumenti, perché i prodotti non sono gli stessi.
 

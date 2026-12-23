@@ -46,7 +46,7 @@ Un secondo campione, prelevato da una partita diversa, mostra un picco che comin
 
 ## I sali che accumulano calore {#sali}
 
-L'uso più recente, nella colonia, riguarda i serbatoi di accumulo termico. Alcuni sali idrati fondono intorno ai trenta o quaranta gradi assorbendo molto calore, e risolidificano restituendolo: un chilogrammo che fonde con un'entalpia di 200 joule per grammo immagazzina 200 kilojoule, quanto 1,6 chilogrammi d'acqua scaldati di trenta gradi, in un decimo del volume.
+L'uso più recente, nella colonia, riguarda i serbatoi di accumulo termico. Alcuni sali idrati fondono intorno ai trenta o quaranta gradi assorbendo molto calore, e risolidificano restituendolo: un chilogrammo che fonde con un'entalpia di 200 joule per grammo immagazzina 200 kilojoule, quanto 1,6 chilogrammi d'acqua scaldati di trenta gradi, in meno di metà del volume.
 
 Il calorimetro differenziale serve a sceglierli. Misura la temperatura di fusione, l'entalpia, e soprattutto verifica che il sale rifonda uguale dopo molti cicli: alcuni idrati, sciogliendosi nella propria acqua di cristallizzazione, si separano in due fasi e dopo venti cicli accumulano la metà. Kiran sottopone ogni candidato a cinquanta cicli di fusione e solidificazione, e confronta la prima curva con l'ultima.
 
@@ -73,5 +73,5 @@ $2{,}30/0{,}0084 \approx 274$ joule per grammo, cioè circa 49 kilojoule per mol
 ::: esercizio L'accumulo in un sale [medio]
 Quanti chilogrammi di un sale che fonde con 180 joule per grammo servono per accumulare 20 megajoule?
 >>> soluzione
-$20 \times 10^6/180 \approx 111$ chilogrammi.
+$20 \times 10^3/180 \approx 111$ chilogrammi.
 :::

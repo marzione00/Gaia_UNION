@@ -6,13 +6,13 @@ Il programma dei moduli chiede venti moduli per pianeta scritti per quel pianeta
 
 ## Quanto è grande il programma
 
-I 125 pianeti con moduli portano 2365 moduli e 2.868.528 parole, di cui 426.984 nell'autovalutazione (15%), con 8539 esercizi e domande di controllo, 19.004 sezioni e 102.890 minuti di lavoro dichiarati. Le 30 aree della galassia hanno tutte almeno un pianeta con moduli.
+I 125 pianeti con moduli portano 2365 moduli e 2.868.554 parole, di cui 426.984 nell'autovalutazione (15%), con 8539 esercizi e domande di controllo, 19.004 sezioni e 102.890 minuti di lavoro dichiarati. Le 30 aree della galassia hanno tutte almeno un pianeta con moduli.
 
 | Disciplina | Pianeti | Moduli | Parole | Autovalutazione | Esercizi | Concetti distinti |
 |---|---:|---:|---:|---:|---:|---:|
 | Matematica | 25 | 450 | 559.260 | 14% | 1702 | 466 |
 | Fisica | 40 | 720 | 895.564 | 14% | 2658 | 597 |
-| Chimica | 25 | 497 | 570.775 | 15% | 1639 | 437 |
+| Chimica | 25 | 497 | 570.801 | 15% | 1639 | 437 |
 | Biologia | 35 | 698 | 842.929 | 17% | 2540 | 711 |
 
 ## Nessun pianeta scritto come un altro
@@ -109,7 +109,7 @@ Parole del modulo più corto e del più lungo nell'ultima colonna.
 | 63. Solubilità ed equilibrio eterogeneo | Chimica | 20 | 18 | 22.407 | 12% | 65 | 14 | 19 | 876 / 1665 |
 | 64. Stechiometria e reagente limitante | Chimica | 20 | 18 | 22.267 | 15% | 68 | 13 | 19 | 921 / 1605 |
 | 65. Resa e bilanci di materia | Chimica | 20 | 18 | 22.280 | 13% | 59 | 13 | 19 | 947 / 1638 |
-| 66. Termochimica e calorimetria | Chimica | 20 | 18 | 22.830 | 12% | 63 | 15 | 19 | 806 / 1794 |
+| 66. Termochimica e calorimetria | Chimica | 20 | 18 | 22.856 | 12% | 63 | 15 | 19 | 806 / 1794 |
 | 67. Velocità di reazione | Chimica | 20 | 18 | 22.009 | 12% | 65 | 16 | 19 | 808 / 1599 |
 | 68. Temperatura e attivazione | Chimica | 20 | 18 | 22.215 | 12% | 67 | 16 | 19 | 708 / 1669 |
 | 69. Equilibrio chimico | Chimica | 20 | 18 | 22.733 | 18% | 86 | 23 | 19 | 787 / 1754 |

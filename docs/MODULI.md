@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.868.528 parole, di cui 426.984 negli esercizi e nelle domande di autovalutazione (15%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.868.554 parole, di cui 426.984 negli esercizi e nelle domande di autovalutazione (15%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -56,7 +56,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 63. Solubilità ed equilibrio eterogeneo | 20 | 18 | 6 | 22.407 | 12% | 65 | 900 |
 | 64. Stechiometria e reagente limitante | 20 | 18 | 6 | 22.267 | 15% | 68 | 895 |
 | 65. Resa e bilanci di materia | 20 | 18 | 6 | 22.280 | 13% | 59 | 945 |
-| 66. Termochimica e calorimetria | 20 | 18 | 6 | 22.830 | 12% | 63 | 945 |
+| 66. Termochimica e calorimetria | 20 | 18 | 6 | 22.856 | 12% | 63 | 945 |
 | 67. Velocità di reazione | 20 | 18 | 6 | 22.009 | 12% | 65 | 945 |
 | 68. Temperatura e attivazione | 20 | 18 | 6 | 22.215 | 12% | 67 | 945 |
 | 69. Equilibrio chimico | 20 | 18 | 6 | 22.733 | 18% | 86 | 865 |
@@ -1589,23 +1589,23 @@ Concetti: sistema e ambiente; calore e lavoro; capacità termica e calore specif
 |---:|---|---|---|---:|---:|---:|---|
 | 01 | Il calore, il lavoro e il conto che li tiene insieme | Capitolo di campo | Base | 60 | 1794 | 127 | Colonia Seto |
 | 02 | Misurare il calore di una reazione | Capitolo di campo | Applica | 60 | 1775 | 176 | Statio tempestatum Toora |
-| 03 | Calcolare un calore che nessuno ha misurato | Capitolo di campo | Approfondisci | 70 | 1710 | 146 | Excubitorium Arlo |
+| 03 | Calcolare un calore che nessuno ha misurato | Capitolo di campo | Approfondisci | 70 | 1711 | 146 | Excubitorium Arlo |
 | 04 | Tre prove per verificare una legge | Esperimento sul campo | Base | 50 | 1047 | 62 | Domus vitreae Elsol |
 | 05 | Sei mesi di caldaia | Lettura di dati | Applica | 45 | 906 | 157 | Bolis Isva |
-| 06 | Il dislivello e la fatica | Analogia guidata | Base | 35 | 1168 | 192 | Spelunca Dafen |
-| 07 | I dieci per cento che uscivano dal camino | Errore del colono | Base | 35 | 1108 | 152 | Pharus Neora |
-| 08 | Quanto combustibile per una notte | Dialogo | Applica | 40 | 923 | 77 | Castrum primae expeditionis |
-| 09 | Da dove viene l'entalpia | Dimostrazione | Approfondisci | 50 | 999 | 130 | Excubitorium Lomo |
+| 06 | Il dislivello e la fatica | Analogia guidata | Base | 35 | 1172 | 192 | Spelunca Dafen |
+| 07 | I dieci per cento che uscivano dal camino | Errore del colono | Base | 35 | 1111 | 152 | Pharus Neora |
+| 08 | Quanto combustibile per una notte | Dialogo | Applica | 40 | 922 | 77 | Castrum primae expeditionis |
+| 09 | Da dove viene l'entalpia | Dimostrazione | Approfondisci | 50 | 1000 | 130 | Excubitorium Lomo |
 | 10 | Tre modi di scaldare una galleria | Caso della colonia | Applica | 50 | 1093 | 84 | Fodina Duri |
-| 11 | Lo strumento che pesa il calore un grado alla volta | Biografia di uno strumento | Applica | 45 | 1055 | 72 | Excubitorium Orasol |
+| 11 | Lo strumento che pesa il calore un grado alla volta | Biografia di uno strumento | Applica | 45 | 1056 | 72 | Excubitorium Orasol |
 | 12 | Quanti kilowatt escono da una sorgente | Stima di Fermi | Applica | 40 | 1096 | 98 | Scaturigo Becor |
-| 13 | Il ghiaccio che misurava il calore | Storia di una scoperta | Base | 40 | 1110 | 92 | Domus vitreae Lise |
-| 14 | La stessa equazione, letta nei due versi | Ponte fra discipline | Approfondisci | 50 | 899 | 99 | Crustae Velsa |
-| 15 | La notte in cui la caldaia si fermò | Cronaca della colonia | Applica | 40 | 1058 | 88 | Naufragium Nesol |
+| 13 | Il ghiaccio che misurava il calore | Storia di una scoperta | Base | 40 | 1109 | 92 | Domus vitreae Lise |
+| 14 | La stessa equazione, letta nei due versi | Ponte fra discipline | Approfondisci | 50 | 901 | 99 | Crustae Velsa |
+| 15 | La notte in cui la caldaia si fermò | Cronaca della colonia | Applica | 40 | 1071 | 88 | Naufragium Nesol |
 | 16 | Le parole del calore | Glossario ragionato | Base | 25 | 1047 | 94 | base delle stazioni |
 | 17 | L'entalpia di formazione dell'ossido di magnesio | Relazione di campo | Applica | 50 | 1064 | 92 | Fodina Orasol |
-| 18 | Dove l'entalpia smette di bastare | Modello e limiti | Approfondisci | 45 | 1120 | 101 | Crystalli Sada |
-| 19 | Sintesi della termochimica | Sintesi | Base | 25 | 1052 | 73 | Vena Zaul |
+| 18 | Dove l'entalpia smette di bastare | Modello e limiti | Approfondisci | 45 | 1122 | 101 | Crystalli Sada |
+| 19 | Sintesi della termochimica | Sintesi | Base | 25 | 1053 | 73 | Vena Zaul |
 | 20 | Problemi | Banca di problemi | Applica | 90 | 806 | 658 | base delle stazioni |
 
 ## 67. Velocità di reazione

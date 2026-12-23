@@ -417,5 +417,14 @@
  "massa molare del prodotto": "molar mass of the product",
  "somma delle masse molari dei reagenti": "sum of the molar masses of the reactants",
  "coulomb": "coulombs",
- "metri cubi": "cubic metres"
+ "metri cubi": "cubic metres",
+ "joule per mole": "joules per mole",
+ "joule": "joules",
+ "kilojoule per kelvin": "kilojoules per kelvin",
+ "watt per kelvin": "watts per kelvin",
+ "watt": "watts",
+ "reazione": "reaction",
+ "calorimetro": "calorimeter",
+ "area del picco": "area of the peak",
+ "massa del campione": "mass of the sample"
 }

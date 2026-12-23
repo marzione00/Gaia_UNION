@@ -9,7 +9,7 @@ luogo: colonia
 concetti: sistema e ambiente; calore e lavoro; capacità termica e calore specifico; lavoro di espansione; primo principio della termodinamica; entalpia e variazione di entalpia; reazioni esotermiche ed endotermiche
 fonti: R. H. Petrucci e altri, General Chemistry, 11ª edizione, Pearson, 2017, capitolo 7; P. Atkins, J. de Paula, Physical Chemistry, 11ª edizione, Oxford University Press, 2018, capitoli 2A e 2B; M. W. Chase, NIST-JANAF Thermochemical Tables, 4ª edizione, 1998, voci «CH4» e «H2O»; Libro della galassia, capitolo «Termochimica e calorimetria», sezioni «Sistema, ambiente ed energia», «Calore e capacità termica» e «L'entalpia»
 c-rt: 8.314*T/1000
-c-du: -890.3+2*8.314*T/1000
+c-du: -890.5+2*8.314*T/1000
 ---
 ## La caldaia {#caldaia}
 
@@ -74,7 +74,7 @@ $$\Delta U = q + w .$$
 
 È il **primo principio della termodinamica**, cioè la conservazione dell'energia scritta per un sistema che scambia calore e lavoro. Dice due cose. La prima è che l'energia si conserva, e quindi se un sistema ne cede, l'ambiente ne acquista altrettanta. La seconda, più sottile, è che il calore e il lavoro sono intercambiabili nel bilancio: lo stesso aumento di energia interna si può ottenere scaldando o comprimendo, e il sistema, dopo, conserva memoria soltanto del totale ricevuto.
 
-L'energia interna è una **funzione di stato**: dipende soltanto dallo stato attuale del sistema, qualunque strada abbia percorso per arrivarci. Il calore e il lavoro, invece, dipendono dalla strada, perché sono i due modi del passaggio; la loro somma, che è la variazione di una funzione di stato, resta la stessa su ogni strada. Questa proprietà è la radice della legge di Hess, che il terzo capitolo userà per calcolare entalpie di reazioni mai misurate.
+L'energia interna è una **funzione di stato**: dipende soltanto dallo stato attuale del sistema, qualunque strada abbia percorso per arrivarci. Il calore e il lavoro, invece, dipendono dalla strada, perché sono i due modi del passaggio; la loro somma, che è la variazione di una funzione di stato, resta la stessa su ogni strada. Questa proprietà è la radice della legge di Hess, che il terzo modulo userà per calcolare entalpie di reazioni mai misurate.
 
 ## L'entalpia {#entalpia}
 
@@ -92,7 +92,7 @@ Il legame con l'energia interna, utile quando la misura si fa a volume costante,
 
 $$\Delta H = \Delta U + \Delta n_{\text{gas}}\,R\,T .$$
 
-Per la combustione del metano, $\mathrm{CH_4 + 2\,O_2 \rightarrow CO_2 + 2\,H_2O(l)}$, le moli di gas passano da tre a una, $\Delta n_{\text{gas}} = -2$: con $\Delta H = -890{,}3$ kilojoule per mole, l'energia interna cambia di {{du|1}} kilojoule per mole. La differenza fra le due grandezze è meno dell'uno per cento, ed è il lavoro che l'atmosfera compie sul sistema mentre il volume dei gas diminuisce.
+Per la combustione del metano, $\mathrm{CH_4 + 2\,O_2 \rightarrow CO_2 + 2\,H_2O(l)}$, le moli di gas passano da tre a una, $\Delta n_{\text{gas}} = -2$: con $\Delta H = -890{,}5$ kilojoule per mole, l'energia interna cambia di {{du|1}} kilojoule per mole. La differenza fra le due grandezze è meno dell'uno per cento, ed è il lavoro che l'atmosfera compie sul sistema mentre il volume dei gas diminuisce.
 
 ## Esotermico ed endotermico {#esoendo}
 
@@ -110,11 +110,11 @@ Diagrammi entalpici di una reazione esotermica, la combustione del metano, e di 
 
 Imani chiude la lezione con una nota sulle unità, perché il registro della caldaia ne usa tre. L'unità del Sistema Internazionale è il joule; le energie delle reazioni si danno in kilojoule per mole; l'energia venduta e consumata si misura in kilowattora, e un kilowattora vale 3,6 megajoule. La vecchia unità del calore, la caloria, equivale a 4,184 joule per definizione, ed è la ragione per cui il calore specifico dell'acqua vale quasi esattamente una caloria per grammo e per grado: la caloria era stata definita proprio così.
 
-Le conversioni ricorrono di continuo. Una mole di metano libera 890 kilojoule, e un chilogrammo, che sono 62,3 moli, ne libera 55,5 megajoule, cioè 15,4 kilowattora. La caldaia di {{colonia}} consuma in una giornata fredda una trentina di chilogrammi di metano: poco più di un megajoule al minuto, se il consumo fosse costante. Gli studenti calcolano quanta acqua quel calore potrebbe scaldare di venti gradi, e ottengono circa ottocento chilogrammi all'ora, un numero che Imani conferma guardando la portata delle pompe.
+Le conversioni ricorrono di continuo. Una mole di metano libera 890 kilojoule, e un chilogrammo, che sono 62,3 moli, ne libera 55,5 megajoule, cioè 15,4 kilowattora. La caldaia di {{colonia}} consuma in una giornata fredda una sessantina di chilogrammi di metano: poco più di due megajoule al minuto, se il consumo fosse costante. Gli studenti calcolano quanta acqua quel calore potrebbe scaldare di venti gradi, e ottengono circa milleseicento chilogrammi all'ora, un numero che Imani conferma guardando la portata delle pompe.
 
 ## Che cosa serve ricordare {#ricordare}
 
-Il capitolo ha messo in fila sei idee. Il sistema è ciò che si sceglie di studiare, e il segno di ogni scambio si riferisce a lui. Calore e lavoro sono i due modi di trasferire energia. La capacità termica lega il calore alla variazione di temperatura. Il lavoro di espansione vale $-\Delta n_{\text{gas}} RT$ per una reazione a pressione costante. Il primo principio somma i due contributi nella variazione di una funzione di stato. L'entalpia è la grandezza che, a pressione costante, misura direttamente il calore.
+Il modulo ha messo in fila sei idee. Il sistema è ciò che si sceglie di studiare, e il segno di ogni scambio si riferisce a lui. Calore e lavoro sono i due modi di trasferire energia. La capacità termica lega il calore alla variazione di temperatura. Il lavoro di espansione vale $-\Delta n_{\text{gas}} RT$ per una reazione a pressione costante. Il primo principio somma i due contributi nella variazione di una funzione di stato. L'entalpia è la grandezza che, a pressione costante, misura direttamente il calore.
 
 ## Domande {#esercizi}
 

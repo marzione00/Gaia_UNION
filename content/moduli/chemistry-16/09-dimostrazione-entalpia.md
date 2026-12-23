@@ -26,7 +26,7 @@ Se la pressione esterna resta costante durante tutta l'espansione, l'integrazion
 
 $$w = -p_{\text{est}}\,\Delta V .$$
 
-Per una reazione chimica che avviene all'aria aperta, la variazione di volume è dovuta quasi interamente ai gas, perché un litro di gas contiene mille volte meno materia di un litro di solido o di liquido. Trattando i gas come ideali, $pV = nRT$, e a pressione e temperatura costanti si ha $p\,\Delta V = \Delta n_{\text{gas}} RT$, da cui
+Per una reazione chimica che avviene all'aria aperta, la variazione di volume è dovuta quasi interamente ai gas, perché un litro di gas contiene centinaia di volte meno materia di un litro di solido o di liquido. Trattando i gas come ideali, $pV = nRT$, e a pressione e temperatura costanti si ha $p\,\Delta V = \Delta n_{\text{gas}} RT$, da cui
 
 $$w = -\Delta n_{\text{gas}}\,R\,T .$$
 

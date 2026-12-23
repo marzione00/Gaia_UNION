@@ -21,7 +21,7 @@ Hess, studiando i calori di neutralizzazione e di diluizione, osservò che il ca
 
 > la variazione di entalpia di una reazione è la somma delle variazioni di entalpia dei passaggi in cui la si può scomporre, qualunque sia il cammino scelto.
 
-La legge discende da una proprietà già vista: l'entalpia è una funzione di stato, e la sua variazione dipende soltanto dallo stato iniziale e da quello finale. Hess la stabilì sperimentalmente quasi trent'anni prima che il primo principio fosse formulato in modo generale, ed è un esempio di legge scoperta dalla misura prima che dalla teoria.
+La legge discende da una proprietà già vista: l'entalpia è una funzione di stato, e la sua variazione dipende soltanto dallo stato iniziale e da quello finale. Hess la stabilì sperimentalmente una decina d'anni prima che il primo principio fosse formulato in modo generale, ed è un esempio di legge scoperta dalla misura prima che dalla teoria.
 
 Le conseguenze operative sono tre. Un'equazione si può invertire, cambiando il segno della sua entalpia. Si può moltiplicare per un numero, moltiplicando l'entalpia per lo stesso numero. Due equazioni si possono sommare, sommando le entalpie.
 
@@ -68,7 +68,7 @@ Kiran applica la formula alla combustione del metano. I prodotti sono una mole d
 
 $$\Delta H^\circ = [-393{,}5 + 2(-285{,}8)] - (-74{,}6) = -890{,}5\ \text{kJ mol}^{-1} ,$$
 
-il valore usato nel primo capitolo. Poi la applica alla decomposizione del calcare, che la colonia usa per produrre calce:
+il valore usato nel primo modulo. Poi la applica alla decomposizione del calcare, che la colonia usa per produrre calce:
 
 $$\mathrm{CaCO_3 \rightarrow CaO + CO_2} \qquad \Delta H^\circ = -635{,}1 - 393{,}5 + 1207{,}6 = +179{,}0\ \text{kJ mol}^{-1} ,$$
 
