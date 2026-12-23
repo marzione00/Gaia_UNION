@@ -1,0 +1,158 @@
+{"version":1,"galassie":[
+{"id":"matematica","nome":"Galassia della matematica","forma":"anello","figura":"galassia ad anello","colore":"#f2b766","testo":"Analisi, algebra lineare, matematica discreta, probabilità e calcolo numerico: gli strumenti che le altre quattro galassie usano di continuo.","settori":[
+ {"nome":"Analisi","stazioni":[
+  {"id":"numeri-reali-e-complessi","titolo":"Numeri reali e complessi","lezioni":[]},
+  {"id":"successioni-e-serie-numeriche","titolo":"Successioni e serie numeriche","lezioni":[]},
+  {"id":"limiti-e-continuita","titolo":"Limiti e continuità","lezioni":[]},
+  {"id":"derivate-e-studio-di-funzione","titolo":"Derivate e studio di funzione","lezioni":[]},
+  {"id":"formula-di-taylor","titolo":"Formula di Taylor","lezioni":[]},
+  {"id":"integrali-propri-e-impropri","titolo":"Integrali propri e impropri","lezioni":[]},
+  {"id":"serie-di-potenze-e-di-fourier","titolo":"Serie di potenze e di Fourier","lezioni":[]},
+  {"id":"equazioni-differenziali","titolo":"Equazioni differenziali","lezioni":[]},
+  {"id":"funzioni-di-piu-variabili","titolo":"Funzioni di più variabili","lezioni":[]},
+  {"id":"ottimizzazione-libera-e-vincolata","titolo":"Ottimizzazione libera e vincolata","lezioni":[]},
+  {"id":"integrali-multipli","titolo":"Integrali multipli","lezioni":[]},
+  {"id":"curve-superfici-e-campi","titolo":"Curve, superfici e campi","lezioni":[]}]},
+ {"nome":"Algebra lineare","stazioni":[
+  {"id":"sistemi-lineari","titolo":"Sistemi lineari","lezioni":[]},
+  {"id":"matrici-e-determinanti","titolo":"Matrici e determinanti","lezioni":[]},
+  {"id":"spazi-basi-e-dimensione","titolo":"Spazi, basi e dimensione","lezioni":[]},
+  {"id":"applicazioni-lineari","titolo":"Applicazioni lineari","lezioni":[]},
+  {"id":"autovalori","titolo":"Autovalori e diagonalizzazione","lezioni":[{"id":"autovalori-1","passo":1,"titolo":"La direzione che resta","file":"content/frontiera/lezioni/autovalori-1.md"}]},
+  {"id":"ortogonalita-e-minimi-quadrati","titolo":"Ortogonalità e minimi quadrati","lezioni":[]},
+  {"id":"teorema-spettrale-e-forme-quadratiche","titolo":"Teorema spettrale e forme quadratiche","lezioni":[]},
+  {"id":"decomposizione-ai-valori-singolari","titolo":"Decomposizione ai valori singolari","lezioni":[]},
+  {"id":"spazi-complessi-e-prodotto-tensoriale","titolo":"Spazi complessi e prodotto tensoriale","lezioni":[]}]},
+ {"nome":"Discreta e logica","stazioni":[
+  {"id":"logica","titolo":"Logica","lezioni":[]},
+  {"id":"insiemi-e-relazioni","titolo":"Insiemi e relazioni","lezioni":[]},
+  {"id":"induzione-e-ricorrenze","titolo":"Induzione e ricorrenze","lezioni":[]},
+  {"id":"combinatoria","titolo":"Combinatoria","lezioni":[]},
+  {"id":"aritmetica-modulare","titolo":"Aritmetica modulare","lezioni":[]},
+  {"id":"gruppi-anelli-e-campi-finiti","titolo":"Gruppi, anelli e campi finiti","lezioni":[]},
+  {"id":"grafi-e-alberi","titolo":"Grafi e alberi","lezioni":[]}]},
+ {"nome":"Probabilità","stazioni":[
+  {"id":"probabilita-e-teorema-di-bayes","titolo":"Probabilità e teorema di Bayes","lezioni":[]},
+  {"id":"variabili-discrete","titolo":"Variabili discrete","lezioni":[]},
+  {"id":"variabili-continue","titolo":"Variabili continue","lezioni":[]},
+  {"id":"variabili-congiunte","titolo":"Variabili congiunte","lezioni":[]},
+  {"id":"teoremi-limite","titolo":"Teoremi limite","lezioni":[]},
+  {"id":"entropia-e-informazione","titolo":"Entropia e informazione","lezioni":[]}]},
+ {"nome":"Calcolo numerico","stazioni":[
+  {"id":"aritmetica-di-macchina","titolo":"Aritmetica di macchina","lezioni":[]},
+  {"id":"zeri-e-interpolazione","titolo":"Zeri e interpolazione","lezioni":[]},
+  {"id":"integrazione-ed-equazioni-differenziali-al-calcolatore","titolo":"Integrazione ed equazioni differenziali al calcolatore","lezioni":[]},
+  {"id":"sistemi-lineari-al-calcolatore","titolo":"Sistemi lineari al calcolatore","lezioni":[]},
+  {"id":"ottimizzazione-convessa","titolo":"Ottimizzazione convessa","lezioni":[]},
+  {"id":"metodi-monte-carlo","titolo":"Metodi Monte Carlo","lezioni":[]}]}]},
+{"id":"informatica","nome":"Galassia dell’informatica","forma":"spirale-barrata","figura":"spirale barrata","colore":"#7fd0ff","testo":"Come si rappresenta e si trasforma l’informazione, quanto costa farlo e che cosa nessun programma potrà mai decidere.","settori":[
+ {"nome":"Sistemi","stazioni":[
+  {"id":"rappresentazione-dellinformazione","titolo":"Rappresentazione dell’informazione","lezioni":[]},
+  {"id":"logica-digitale","titolo":"Logica digitale","lezioni":[]},
+  {"id":"istruzioni-e-assembly","titolo":"Istruzioni e assembly","lezioni":[]},
+  {"id":"memoria-e-cache","titolo":"Memoria e cache","lezioni":[]},
+  {"id":"sistemi-operativi","titolo":"Sistemi operativi","lezioni":[]},
+  {"id":"reti","titolo":"Reti","lezioni":[]},
+  {"id":"basi-di-dati","titolo":"Basi di dati","lezioni":[]}]},
+ {"nome":"Algoritmi","stazioni":[
+  {"id":"fondamenti-di-programmazione","titolo":"Fondamenti di programmazione","lezioni":[]},
+  {"id":"ricorsione","titolo":"Ricorsione","lezioni":[]},
+  {"id":"strutture-dati","titolo":"Strutture dati","lezioni":[]},
+  {"id":"ordinamento-e-ricerca","titolo":"Ordinamento e ricerca","lezioni":[]},
+  {"id":"costo-degli-algoritmi","titolo":"Costo degli algoritmi","lezioni":[]},
+  {"id":"progettazione-di-algoritmi","titolo":"Progettazione di algoritmi","lezioni":[]}]},
+ {"nome":"Informatica teorica","stazioni":[
+  {"id":"automi","titolo":"Automi finiti ed espressioni regolari","lezioni":[]},
+  {"id":"grammatiche-e-analizzatori","titolo":"Grammatiche e analizzatori","lezioni":[]},
+  {"id":"macchine-di-turing","titolo":"Macchine di Turing","lezioni":[]},
+  {"id":"indecidibilita-e-riduzioni","titolo":"Indecidibilità e riduzioni","lezioni":[]},
+  {"id":"p-np-e-np-completezza","titolo":"P, NP e NP-completezza","lezioni":[]},
+  {"id":"spazio-casualita-e-bqp","titolo":"Spazio, casualità e BQP","lezioni":[]},
+  {"id":"lambda-calcolo-tipi-e-correttezza","titolo":"Lambda calcolo, tipi e correttezza","lezioni":[]}]},
+ {"nome":"Software","stazioni":[
+  {"id":"oggetti-e-funzioni","titolo":"Oggetti e funzioni","lezioni":[]},
+  {"id":"concorrenza","titolo":"Concorrenza","lezioni":[]},
+  {"id":"compilatori","titolo":"Compilatori","lezioni":[]},
+  {"id":"test-versioni-e-progettazione","titolo":"Test, versioni e progettazione","lezioni":[]}]}]},
+{"id":"dati","nome":"Galassia dei dati e dell’IA","forma":"ellittica","figura":"galassia ellittica","colore":"#8fdc9c","testo":"Dalla statistica alle reti neurali: imparare dai dati e sapere quanto fidarsi di ciò che si è imparato.","settori":[
+ {"nome":"Statistica","stazioni":[
+  {"id":"statistica-descrittiva","titolo":"Statistica descrittiva","lezioni":[]},
+  {"id":"stima","titolo":"Stima","lezioni":[]},
+  {"id":"intervalli-di-confidenza","titolo":"Intervalli di confidenza","lezioni":[]},
+  {"id":"test-di-ipotesi","titolo":"Test di ipotesi","lezioni":[]},
+  {"id":"regressione","titolo":"Regressione","lezioni":[]},
+  {"id":"anova-e-test-non-parametrici","titolo":"ANOVA e test non parametrici","lezioni":[]},
+  {"id":"serie-temporali","titolo":"Serie temporali","lezioni":[]}]},
+ {"nome":"Apprendimento","stazioni":[
+  {"id":"impostazione-e-validazione","titolo":"Impostazione e validazione","lezioni":[]},
+  {"id":"classificazione","titolo":"Classificazione","lezioni":[]},
+  {"id":"alberi-ed-ensemble","titolo":"Alberi ed ensemble","lezioni":[]},
+  {"id":"metodi-kernel","titolo":"Metodi kernel","lezioni":[]},
+  {"id":"raggruppamento","titolo":"Raggruppamento","lezioni":[]},
+  {"id":"analisi-delle-componenti-principali","titolo":"Analisi delle componenti principali","lezioni":[]},
+  {"id":"reti-bayesiane","titolo":"Reti bayesiane","lezioni":[]}]},
+ {"nome":"Reti neurali","stazioni":[
+  {"id":"gradiente-e-retropropagazione","titolo":"Gradiente e retropropagazione","lezioni":[]},
+  {"id":"reti-convoluzionali","titolo":"Reti convoluzionali","lezioni":[]},
+  {"id":"transformer","titolo":"Transformer","lezioni":[]},
+  {"id":"modelli-generativi","titolo":"Modelli generativi","lezioni":[]},
+  {"id":"apprendimento-per-rinforzo","titolo":"Apprendimento per rinforzo","lezioni":[]},
+  {"id":"spiegabilita-e-limiti","titolo":"Spiegabilità e limiti","lezioni":[]}]}]},
+{"id":"quantum","nome":"Galassia quantistica","forma":"anello-polare","figura":"galassia ad anello polare","colore":"#b9a6ff","testo":"Qubit, circuiti e algoritmi, il rumore delle macchine reali e la crittografia che resiste ai calcolatori quantistici.","settori":[
+ {"nome":"Fondamenti","stazioni":[
+  {"id":"doppia-fenditura-e-ampiezze","titolo":"Doppia fenditura e ampiezze","lezioni":[]},
+  {"id":"qubit","titolo":"Qubit e sfera di Bloch","lezioni":[]},
+  {"id":"misura-e-regola-di-born","titolo":"Misura e regola di Born","lezioni":[]},
+  {"id":"osservabili-e-autovalori","titolo":"Osservabili e autovalori","lezioni":[]},
+  {"id":"sistemi-composti-ed-entanglement","titolo":"Sistemi composti ed entanglement","lezioni":[]}]},
+ {"nome":"Circuiti","stazioni":[
+  {"id":"porte-a-un-qubit","titolo":"Porte a un qubit","lezioni":[]},
+  {"id":"porte-a-piu-qubit","titolo":"Porte a più qubit","lezioni":[]},
+  {"id":"universalita-e-compilazione","titolo":"Universalità e compilazione","lezioni":[]},
+  {"id":"programmazione-in-qiskit-e-q","titolo":"Programmazione in Qiskit e Q#","lezioni":[]}]},
+ {"nome":"Algoritmi quantistici","stazioni":[
+  {"id":"deutsch-jozsa-e-bernstein-vazirani","titolo":"Deutsch-Jozsa e Bernstein-Vazirani","lezioni":[]},
+  {"id":"algoritmo-di-grover","titolo":"Algoritmo di Grover","lezioni":[]},
+  {"id":"trasformata-di-fourier-quantistica","titolo":"Trasformata di Fourier quantistica","lezioni":[]},
+  {"id":"stima-di-fase","titolo":"Stima di fase","lezioni":[]},
+  {"id":"algoritmo-di-shor","titolo":"Algoritmo di Shor","lezioni":[]}]},
+ {"nome":"Rumore e hardware","stazioni":[
+  {"id":"matrici-densita-e-canali","titolo":"Matrici densità e canali","lezioni":[]},
+  {"id":"piattaforme-fisiche","titolo":"Piattaforme fisiche","lezioni":[]},
+  {"id":"correzione-degli-errori","titolo":"Correzione degli errori","lezioni":[]}]},
+ {"nome":"Applicazioni","stazioni":[
+  {"id":"simulazione-quantistica","titolo":"Simulazione quantistica","lezioni":[]},
+  {"id":"metodi-variazionali-vqe-e-qaoa","titolo":"Metodi variazionali: VQE e QAOA","lezioni":[]},
+  {"id":"apprendimento-automatico-quantistico","titolo":"Apprendimento automatico quantistico","lezioni":[]}]},
+ {"nome":"Comunicazione e sicurezza","stazioni":[
+  {"id":"teletrasporto-e-codifica-superdensa","titolo":"Teletrasporto e codifica superdensa","lezioni":[]},
+  {"id":"distribuzione-di-chiavi-bb84","titolo":"Distribuzione di chiavi BB84","lezioni":[]},
+  {"id":"crittografia-su-reticoli","titolo":"Crittografia su reticoli","lezioni":[]},
+  {"id":"standard-e-migrazione-post-quantum","titolo":"Standard e migrazione post-quantum","lezioni":[]}]}]},
+{"id":"cybersecurity","nome":"Galassia della cybersecurity","forma":"nucleo-attivo","figura":"nucleo attivo con getti","colore":"#ff9c8a","testo":"Come si protegge un sistema: crittografia, difesa di reti e programmi, privacy. Il taglio è difensivo e i dati sono simulati.","settori":[
+ {"nome":"Fondamenti","stazioni":[
+  {"id":"modelli-di-minaccia-e-rischio","titolo":"Modelli di minaccia e rischio","lezioni":[]},
+  {"id":"autenticazione-e-accessi","titolo":"Autenticazione e accessi","lezioni":[]},
+  {"id":"fattore-umano","titolo":"Fattore umano","lezioni":[]}]},
+ {"nome":"Crittografia","stazioni":[
+  {"id":"cifrari-simmetrici","titolo":"Cifrari simmetrici","lezioni":[]},
+  {"id":"hash-e-codici-di-autenticazione","titolo":"Hash e codici di autenticazione","lezioni":[]},
+  {"id":"rsa-e-scambio-di-chiavi","titolo":"RSA e scambio di chiavi","lezioni":[]},
+  {"id":"curve-ellittiche","titolo":"Curve ellittiche","lezioni":[]},
+  {"id":"tls-e-certificati","titolo":"TLS e certificati","lezioni":[]}]},
+ {"nome":"Sistemi e software","stazioni":[
+  {"id":"errori-di-memoria","titolo":"Errori di memoria","lezioni":[]},
+  {"id":"sicurezza-dei-sistemi-operativi","titolo":"Sicurezza dei sistemi operativi","lezioni":[]},
+  {"id":"sicurezza-web","titolo":"Sicurezza web","lezioni":[]},
+  {"id":"analisi-del-malware","titolo":"Analisi del malware","lezioni":[]},
+  {"id":"reverse-engineering","titolo":"Reverse engineering","lezioni":[]}]},
+ {"nome":"Reti e difesa","stazioni":[
+  {"id":"attacchi-di-rete-e-firewall","titolo":"Attacchi di rete e firewall","lezioni":[]},
+  {"id":"rilevamento-delle-intrusioni","titolo":"Rilevamento delle intrusioni","lezioni":[]},
+  {"id":"risposta-agli-incidenti","titolo":"Risposta agli incidenti","lezioni":[]},
+  {"id":"analisi-forense","titolo":"Analisi forense","lezioni":[]}]},
+ {"nome":"Privacy, norme e IA","stazioni":[
+  {"id":"tracciamento-e-cookie","titolo":"Tracciamento e cookie","lezioni":[]},
+  {"id":"gdpr-anonimizzazione-e-nis2","titolo":"GDPR, anonimizzazione e NIS2","lezioni":[]},
+  {"id":"ia-per-il-rilevamento-e-attacchi-ai-modelli","titolo":"IA per il rilevamento e attacchi ai modelli","lezioni":[]}]}]}
+]}

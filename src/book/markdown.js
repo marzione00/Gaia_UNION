@@ -53,8 +53,10 @@ export function inline(text, links = []) {
 const IMAGE = /^!\[(.*)\]\(((?:\.\.\/\.\.\/libro\/)?fig\/[\w-]+\.svg)(?: "(\d{1,4})x(\d{1,4})")?\)\s*$/;
 const wordsOf = s => (String(s).replace(/\$\$[\s\S]*?\$\$|\$[^$]+\$/g, ' ').match(/[\p{L}\p{N}]+/gu) || []).length;
 
-/** Parses a chapter. Returns metadata, the HTML, the table of contents and counters used by the tests. */
-export function parseChapter(source) {
+/** Parses a chapter. Returns metadata, the HTML, the table of contents and counters used by the tests. `blocchi`
+ * (3.2.0) adds the blocks of the frontier lessons (src/frontiera/lezione.js), which also split a solution into steps at
+ * the `---` lines; without it the dialect is the one of the book. */
+export function parseChapter(source, { blocchi = null } = {}) {
     const lines = String(source).replace(/\r\n?/g, '\n').split('\n'), meta = {}, toc = [], out = [], links = [], figures = [], exercises = [], images = [];
     let i = 0, words = 0, open = false;
     if (lines[0] === '---') { i = 1; while (i < lines.length && lines[i] !== '---') { const m = lines[i].match(/^([\w-]+):\s*(.*)$/); if (m) meta[m[1]] = m[2].trim(); i++; } i++; }
@@ -95,6 +97,11 @@ export function parseChapter(source) {
         }
         return html.join('\n');
     };
+    // The solution of a frontier exercise: one step visible, the others behind «Passo successivo».
+    const solutionSteps = L => {
+        const parti = [[]]; for (const r of L) if (r.trim() === '---') parti.push([]); else parti.at(-1).push(r);
+        return parti.length === 1 ? body(L) : `<ol class="fr-svolgimento">${parti.map((p, k) => `<li${k ? ' hidden' : ''}>${body(p)}</li>`).join('')}</ol><button type="button" data-azione="passo">Passo successivo</button>`;
+    };
     // Collect lines up to the next block or heading, then render them as body text.
     let buffer = [];
     const flush = () => { if (buffer.length) out.push(body(buffer)); buffer = []; };
@@ -109,9 +116,10 @@ export function parseChapter(source) {
         const b = l.match(/^::: (\w+)(?:\s+(.*))?$/);
         if (b) {
             flush(); const type = b[1], arg = (b[2] || '').trim(), inner = [];
-            if (!BLOCKS[type]) throw new Error(`Riga ${i + 1}: blocco sconosciuto «${type}»`);
+            if (!BLOCKS[type] && !blocchi?.[type]) throw new Error(`Riga ${i + 1}: blocco sconosciuto «${type}»`);
             i++; while (i < lines.length && lines[i].trim() !== ':::') inner.push(lines[i++]);
             if (i >= lines.length) throw new Error(`Blocco «${type}» non chiuso`);
+            if (blocchi?.[type]) { out.push(blocchi[type]({ arg, righe: inner, corpo: body, riga: t => { words += wordsOf(t); return inline(t, links); }, unico: unique })); continue; }
             if (type === 'figura') {
                 const sep = inner.findIndex(x => x.trim() === '---'), spec = JSON.parse(inner.slice(0, sep < 0 ? inner.length : sep).join('\n')), caption = sep < 0 ? '' : inner.slice(sep + 1).join(' ').trim();
                 const id = unique('figura-' + (arg || figures.length + 1)); figures.push(id); words += wordsOf(caption);
@@ -121,7 +129,7 @@ export function parseChapter(source) {
             if (type === 'esercizio') {
                 const lv = arg.match(/\[(base|medio|avanzato)\]\s*$/), title = arg.replace(/\s*\[(base|medio|avanzato)\]\s*$/, ''), sep = inner.findIndex(x => /^>>> soluzione\s*$/.test(x.trim()));
                 const id = unique('esercizio-' + (exercises.length + 1)); exercises.push({ id, title, level: lv ? lv[1] : 'base', solution: sep >= 0 && inner.slice(sep + 1).some(x => x.trim()) }); words += wordsOf(title);
-                const n = exercises.length, task = body(sep < 0 ? inner : inner.slice(0, sep)), sol = sep < 0 ? '' : body(inner.slice(sep + 1));
+                const n = exercises.length, task = body(sep < 0 ? inner : inner.slice(0, sep)), sol = sep < 0 ? '' : (blocchi ? solutionSteps : body)(inner.slice(sep + 1));
                 out.push(`<div class="libro-blocco libro-esercizio" id="${id}"><div class="libro-intestazione"><span class="libro-etichetta">Esercizio ${n}</span>${title ? ` <span class="libro-titolo-blocco">${inline(title, links)}</span>` : ''}<span class="libro-livello libro-livello-${lv ? lv[1] : 'base'}">${LEVELS[lv ? lv[1] : 'base']}</span></div>${task}${sol ? `<details class="libro-soluzione"><summary>Soluzione</summary>${sol}</details>` : ''}</div>`);
                 continue;
             }

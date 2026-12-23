@@ -13,7 +13,7 @@ let mathjax = null;
 export function loadMathJax(base = risorsa('vendor/mathjax/')) {
     if (mathjax) return mathjax;
     globalThis.MathJax = {
-        tex: { inlineMath: [['$', '$']], displayMath: [['$$', '$$']], macros: { vect: ['\\boldsymbol{#1}', 1], vers: ['\\hat{\\boldsymbol{#1}}', 1], dd: '\\,\\mathrm{d}', un: ['\\,\\mathrm{#1}', 1], ket: ['\\lvert #1\\rangle', 1], bra: ['\\langle #1\\rvert', 1], braket: ['\\langle #1\\,\\vert\\,#2\\rangle', 2], oiint: '\\mathop{\\unicode{x222F}}\\nolimits' }, packages: { '[+]': ['boldsymbol'] } },
+        tex: { inlineMath: [['$', '$']], displayMath: [['$$', '$$']], macros: { vect: ['\\boldsymbol{#1}', 1], vers: ['\\hat{\\boldsymbol{#1}}', 1], dd: '\\,\\mathrm{d}', un: ['\\,\\mathrm{#1}', 1], ket: ['\\lvert #1\\rangle', 1], bra: ['\\langle #1\\rvert', 1], braket: ['\\langle #1\\,\\vert\\,#2\\rangle', 2], parte: ['\\class{p-#1}{#2}', 2], oiint: '\\mathop{\\unicode{x222F}}\\nolimits' }, packages: { '[+]': ['boldsymbol'] } },
         loader: { load: ['[tex]/boldsymbol'], paths: { mathjax: base.replace(/\/$/, '') } },
         svg: { fontCache: 'global' }, startup: { typeset: false }
     };
@@ -30,19 +30,21 @@ export function loadMathJax(base = risorsa('vendor/mathjax/')) {
  * «p–V» (1.92.0). */
 export const plainTitle = s => String(s).replace(/\$([^$]*)\$/g, '$1');
 export class BookReader {
-    constructor({ index, fetchText, onClose, onUnit, onRead, onMission = null, isRead = () => false, onSolved = null, isSolved = () => false, onReview = null, isReview = () => false, after = () => '', expeditionNote = () => '', unitInfo = () => null, top = () => 82, labels = {} }) {
+    constructor({ index, fetchText, onClose, onUnit, onRead, onMission = null, isRead = () => false, onSolved = null, isSolved = () => false, onReview = null, isReview = () => false, after = () => '', expeditionNote = () => '', unitInfo = () => null, top = () => 82, labels = {}, leggi = parseChapter }) {
         // onReview and isReview (1.91.0): the button «Da rivedere» of each exercise; after(unit): HTML shown after the
         // text, before the links to the previous and next chapter, as the links of a module to other planets.
         // onMission(unit) (1.106.0): the button that opens the guided mission of the unit, with lab and quiz.
-        Object.assign(this, { index, fetchText, onClose, onUnit, onRead, onMission, isRead, onSolved, isSolved, onReview, isReview, after, expeditionNote, unitInfo, top });
+        Object.assign(this, { index, fetchText, onClose, onUnit, onRead, onMission, isRead, onSolved, isSolved, onReview, isReview, after, expeditionNote, unitInfo, top, leggi });
         // Words of the buttons and of the region; the teaching modules of the planets (1.82.0) use their own.
-        this.labels = { close: 'Torna al pianeta', closeShort: 'Pianeta', region: 'Libro della galassia', toc: 'Indice del capitolo', ...labels };
+        this.labels = { close: 'Torna al pianeta', closeShort: 'Pianeta', region: 'Libro della galassia', toc: 'Indice del capitolo', risolto: 'Segna un esercizio come risolto dopo aver confrontato il tuo svolgimento con la soluzione: è un’autovalutazione, e conta per le spedizioni del pianeta.', ...labels };
         this.cache = new Map(); this.unit = null; this.visible = false;
         // Minimal DOMs (the Node application checks) may lack head, body or window events: the reader then stays inert.
         const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'src/book/reader.css'; (document.head || document.body)?.append?.(css);
         this.root = Object.assign(document.createElement('div'), { className: 'libro', hidden: true });
         document.body?.append?.(this.root);
         this.root.addEventListener?.('click', e => this.click(e));
+        // A formula inside a closed solution has no width until the solution opens (3.2.0).
+        this.root.addEventListener?.('toggle', e => { if (e.target.open) this.wideFormulas([e.target]); }, true);
         this.root.addEventListener?.('keydown', e => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); this.onClose?.(); } });
         globalThis.addEventListener?.('beforeprint', () => { this.printOpen = [...this.root.querySelectorAll('details:not([open])')]; this.printOpen.forEach(d => { d.open = true; }); });
         globalThis.addEventListener?.('afterprint', () => { (this.printOpen || []).forEach(d => { d.open = false; }); this.printOpen = []; });
@@ -59,10 +61,11 @@ export class BookReader {
         this.root.innerHTML = `<div class="libro-pagina"><div class="libro-colonna"><p class="libro-dati">Caricamento del capitolo…</p></div></div>`;
         try {
             let chapter = this.cache.get(unit);
-            if (!chapter) { chapter = parseChapter(await this.fetchText(entry.file)); this.cache.set(unit, chapter); }
+            if (!chapter) { chapter = this.leggi(await this.fetchText(entry.file)); this.cache.set(unit, chapter); }
             if (this.unit !== unit) return;
             this.render(unit, entry, chapter);
             this.figures(entry.file.replace(/[^/]*$/, ''));
+            this.monta(chapter);
             if (section) this.scrollTo(section);
             // Typesetting changes the height of the formulas: the sections up to the requested one are typeset
             // first, then the page scrolls there again and the rest is typeset in the background.
@@ -71,6 +74,8 @@ export class BookReader {
         } catch (e) { this.root.innerHTML = `<div class="libro-pagina"><div class="libro-colonna"><h1>Capitolo non disponibile</h1><p>${escapeHtml(e.message)}</p><button data-azione="chiudi">${escapeHtml(this.labels.close)}</button></div></div>`; }
     }
     hide() { if (!this.visible) return; this.visible = false; this.unit = null; this.root.hidden = true; this.root.innerHTML = ''; this.observer?.disconnect(); this.figureObserver?.disconnect(); }
+    /** Called once the text is on the page: the frontier lessons light their laboratories here (3.2.0). */
+    monta() { }
     missing(unit) {
         const info = this.unitInfo(unit);
         return `<div class="libro-pagina"><div class="libro-colonna"><p class="libro-occhiello">Il libro della galassia</p><h1>${escapeHtml(info?.title || unit)}</h1><p>Il capitolo di questa unità è in preparazione. Il percorso guidato e le stazioni in superficie restano disponibili.</p><button data-azione="chiudi">Vai al pianeta</button></div></div>`;
@@ -121,7 +126,7 @@ export class BookReader {
     exercises(unit) {
         if (!this.onSolved) return;
         const section = this.root.querySelector('#esercizi');
-        if (section) section.querySelector('h2')?.insertAdjacentHTML('afterend', '<p class="libro-spedizioni" data-spedizioni></p><p class="libro-nota-spedizioni">Segna un esercizio come risolto dopo aver confrontato il tuo svolgimento con la soluzione: è un’autovalutazione, e conta per le spedizioni del pianeta.</p>');
+        if (section) section.querySelector('h2')?.insertAdjacentHTML('afterend', `<p class="libro-spedizioni" data-spedizioni></p><p class="libro-nota-spedizioni">${escapeHtml(this.labels.risolto)}</p>`);
         for (const ex of this.root.querySelectorAll('.libro-esercizio')) {
             const solution = ex.querySelector('details.libro-soluzione'), done = this.isSolved(unit, ex.id);
             const review = this.onReview ? this.isReview(unit, ex.id) : null, later = review === null ? '' : `<button data-azione="rivedere" data-esercizio="${ex.id}" aria-pressed="${review}">${review ? 'Da rivedere ✓' : 'Da rivedere'}</button>`;
@@ -131,7 +136,7 @@ export class BookReader {
         }
     }
     updateProgress() {
-        const all = [...this.root.querySelectorAll('.libro-sezione')], read = all.filter(s => this.isRead(this.unit, s.id)).length, label = this.root.querySelector('[data-avanzamento]'), bar = this.root.querySelector('[data-barra]');
+        const all = [...this.root.querySelectorAll('.libro-sezione:not([hidden])')], read = all.filter(s => this.isRead(this.unit, s.id)).length, label = this.root.querySelector('[data-avanzamento]'), bar = this.root.querySelector('[data-barra]');
         if (label) label.textContent = `Sezioni lette: ${read} di ${all.length}`; if (bar) bar.style.width = (all.length ? 100 * read / all.length : 0) + '%';
         const note = this.root.querySelector('[data-spedizioni]'); if (note) note.textContent = this.expeditionNote(this.unit);
     }

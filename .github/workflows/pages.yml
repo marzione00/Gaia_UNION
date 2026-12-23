@@ -40,12 +40,13 @@ jobs:
           python -m playwright install --with-deps chromium
       - name: Real WebGL atlas interactions
         run: xvfb-run -a python tools/qa_atlas_browser.py --root dist
-      - name: Light edition, teacher page and English edition
+      - name: Light edition, teacher page, English edition and frontier
         run: |
           python -m http.server 8137 -d dist &
           sleep 2
           python tools/qa_leggera_browser.py
           GAIA_URL=http://127.0.0.1:8137 python tools/qa_inglese_browser.py
+          python tools/qa_frontiera_browser.py
       - name: Save browser report and screenshots
         if: always()
         uses: actions/upload-artifact@v7

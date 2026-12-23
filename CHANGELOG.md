@@ -1,3 +1,16 @@
+# 3.2.0: il motore della frontiera
+
+- Il sito passa da una galassia a molte. Quella di GAIA resta com'è; accanto nasce la frontiera, con il registro di cinque galassie nuove (matematica universitaria, informatica, dati e IA, quantum, cybersecurity) e delle loro 128 stazioni. Per ora la pagina mostra ciò che è pronto: cinque laboratori e una lezione. Si apre dalla scheda «Frontiera» dei laboratori, dalla ricerca e dalla versione leggera.
+- Autovettori: si trascina un vettore, si vede dove lo manda la matrice e si cercano le direzioni che restano sulla loro retta, con il calcolo degli autovalori composto accanto.
+- Ricorsione: sette funzioni in Python e in C++, un passo alla volta, con la riga in esecuzione, la pila delle chiamate e l'albero che cresce.
+- Automi finiti: si costruisce un automa, gli si dà una parola e si guarda quali stati si accendono. Quelli non deterministici si trasformano in deterministici e si riducono al minimo.
+- Macchina di Turing: il nastro, la testina e la regola che decide ogni mossa, con tre macchine.
+- Circuiti quantistici fino a otto qubit: porte da posare con un tocco, stato in notazione di Dirac, ampiezze con la loro fase, sfera di Bloch, misure simulate e codice Qiskit con l'avvertenza sull'ordine dei qubit.
+- Un formato nuovo per le lezioni, dove la didattica viene prima delle domande: il problema, l'idea in parole, l'esperimento con una previsione, le formule lette simbolo per simbolo accanto alla figura, gli svolgimenti che si scoprono un passo alla volta, tre domande che spiegano ogni risposta e danno sempre un'altra possibilità. Tre livelli di lettura, Base, Applica e Approfondisci. In fondo, un collegamento segnala un errore nel punto esatto.
+- La prima lezione, «La direzione che resta», introduce gli autovettori in circa 2.400 parole, in italiano e in inglese.
+- Nella versione leggera l'indice dei capitoli e dei moduli non si distribuisce più lungo la colonna. Nelle soluzioni del libro, sul telefono, una formula larga scorre da sola.
+- Per chi scrive: `docs/FRONTIERA.md`. Collaudo: `tests/frontiera-motori.test.mjs`, `tests/frontiera-lezioni.test.mjs` e `tools/qa_frontiera_browser.py`.
+
 # 3.1.0: un'interfaccia che si legge
 
 - Le formule dei quesiti sono composte. Nella console la consegna, le cinque alternative e la correzione stanno in un foglio di testo vero sopra il registro, con frazioni, radici, matrici e bra-ket scritti dalla stessa libreria del libro. Le alternative si toccano, si raggiungono con Tab e mostrano a prova chiusa la soluzione e il motivo dell'errore. Il pulsante «Registro» riporta le righe della console, e senza la libreria il quesito resta leggibile nella forma semplice.

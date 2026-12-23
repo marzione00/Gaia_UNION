@@ -1,5 +1,5 @@
 {
-  "version": "3.1.0",
+  "version": "3.2.0",
   "passed": 377,
   "checks": [
     {
@@ -797,7 +797,7 @@
     {
       "path": "src/navigation/expeditions.js",
       "status": 200,
-      "bytes": 4436,
+      "bytes": 4533,
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1625,19 +1625,19 @@
     {
       "path": "src/book/markdown.js",
       "status": 200,
-      "bytes": 11308,
+      "bytes": 12244,
       "type": "text/javascript; charset=utf-8"
     },
     {
       "path": "src/book/figures.js",
       "status": 200,
-      "bytes": 7467,
+      "bytes": 7685,
       "type": "text/javascript; charset=utf-8"
     },
     {
       "path": "src/book/reader.js",
       "status": 200,
-      "bytes": 18387,
+      "bytes": 18872,
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1757,7 +1757,7 @@
     {
       "path": "src/navigation/ricerca.js",
       "status": 200,
-      "bytes": 11508,
+      "bytes": 12263,
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1991,7 +1991,7 @@
     {
       "path": "src/app.js",
       "status": 200,
-      "bytes": 496961,
+      "bytes": 500625,
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -2177,7 +2177,7 @@
     {
       "path": "leggera.html",
       "status": 200,
-      "bytes": 1602,
+      "bytes": 1637,
       "type": "text/html; charset=utf-8"
     },
     {
@@ -2195,13 +2195,13 @@
     {
       "path": "en/leggera.html",
       "status": 200,
-      "bytes": 1614,
+      "bytes": 1648,
       "type": "text/html; charset=utf-8"
     },
     {
       "path": "en/src/app.js",
       "status": 200,
-      "bytes": 494925,
+      "bytes": 498559,
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -2213,7 +2213,7 @@
     {
       "path": "en/src/leggera/pagina.js",
       "status": 200,
-      "bytes": 25582,
+      "bytes": 27085,
       "type": "text/javascript; charset=utf-8"
     },
     {

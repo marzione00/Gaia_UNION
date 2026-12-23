@@ -57,8 +57,9 @@ function item(it) {
         default: throw new Error('Elemento di figura sconosciuto: ' + it.t);
     }
 }
-/** SVG of a figure spec `{w, h, items}`; `title` becomes the accessible name. */
+/** SVG of a figure spec `{w, h, items}`; `title` becomes the accessible name. An item with `parte` (3.2.0) is tied to
+ * the symbol of the same name in a formula: see the «lettura» block of src/frontiera/lezione.js. */
 export function renderFigure(spec, title = '') {
     if (!spec || !Array.isArray(spec.items) || !(spec.w > 0) || !(spec.h > 0)) throw new Error('Figura non valida');
-    return `<svg class="libro-svg" viewBox="0 0 ${spec.w} ${spec.h}" role="img" aria-label="${escapeHtml(title.replace(/\$/g, ''))}" xmlns="http://www.w3.org/2000/svg">${spec.items.map(item).join('')}</svg>`;
+    return `<svg class="libro-svg" viewBox="0 0 ${spec.w} ${spec.h}" role="img" aria-label="${escapeHtml(title.replace(/\$/g, ''))}" xmlns="http://www.w3.org/2000/svg">${spec.items.map(it => it.parte ? `<g class="p-${escapeHtml(it.parte)}">${item(it)}</g>` : item(it)).join('')}</svg>`;
 }

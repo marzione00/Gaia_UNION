@@ -72,5 +72,6 @@
  "<li><strong>{0}</strong><div class=\"azioni\"><span class=\"tenue\">{1}, {2} su {3}</span>{4}</div></li>": "<li><strong>{0}</strong><div class=\"azioni\"><span class=\"tenue\">{1}, {2} of {3}</span>{4}</div></li>",
  "nav a": null,
  "<h1>Prova: {0}</h1>{1}{2}<p>{3}. Un punto per ogni risposta esatta, zero per le omesse, {4} per le errate. Nessun limite di tempo.</p><form>{5}<p id=\"conto\" class=\"tenue\"></p><button>Consegna</button></form>": "<h1>Test: {0}</h1>{1}{2}<p>{3}. One point for each correct answer, zero for omitted ones, {4} for wrong ones. No time limit.</p><form>{5}<p id=\"conto\" class=\"tenue\"></p><button>Submit</button></form>",
- "<p class=\"avviso\">I quesiti di questa prova per ora esistono soltanto in italiano.</p>": "<p class=\"avviso\">The questions of this test exist only in Italian for now.</p>"
+ "<p class=\"avviso\">I quesiti di questa prova per ora esistono soltanto in italiano.</p>": "<p class=\"avviso\">The questions of this test exist only in Italian for now.</p>",
+ "Frontiera": "Frontier"
 }

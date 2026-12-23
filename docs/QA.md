@@ -1,3 +1,26 @@
+# Collaudo GAIA 3.2.0, il motore della frontiera
+
+Eseguito il 23 e 24 dicembre 2026 sul ramo `feat/3.2.0-motore`, costruito sopra la 3.1.0 (pull request #136), con Node.js 22.
+
+| Controllo | Comando | Risultato |
+|---|---|---:|
+| Test Node | `node --test tests/*.test.mjs` | 1045 / 1045 |
+| Motori: frazioni, matrici, automi, macchine, circuiti, ricorsione, anche su casi casuali | `node --test tests/frontiera-motori.test.mjs` | 7 / 7 |
+| Registro, indirizzi, formato delle lezioni nelle due lingue, conti della prima lezione | `node --test tests/frontiera-lezioni.test.mjs` | 7 / 7 |
+| Frontiera in Chromium, nelle due lingue, su computer, telefono e sito 3D | `python3 tools/qa_frontiera_browser.py` | 238 controlli |
+| Riferimenti e risorse | `node scripts/check.mjs` | 5173 / 5173 |
+| Distribuzione `dist/` servita via HTTP | `node scripts/http_smoke.mjs` | 377 controlli |
+| Flussi applicativi | `node tools/qa_application_curriculum.mjs` | 283 controlli |
+| Edizione inglese in Chromium | `python3 tools/qa_inglese_browser.py` | 48 controlli |
+| Atlante in Chromium con WebGL 2 | `python3 tools/qa_atlas_browser.py --root dist` | 23 controlli |
+| Avvio e ingresso in Chromium | `python3 tools/qa_ingresso_browser.py` | 55 controlli |
+| Console in Chromium | `python3 tools/qa_console_browser.py` | 123 controlli |
+| Versione leggera in Chromium | `python3 tools/qa_leggera_browser.py` | 84 controlli |
+| Coerenza del sito in Chromium | `python3 tools/qa_coerenza_browser.py` | 45 controlli |
+
+I laboratori e la lezione sono stati guardati a 1366 × 900 e 390 × 844, e misurati a 320 pixel. WebKit si prova alla
+pubblicazione.
+
 # Collaudo GAIA 3.1.0, un'interfaccia che si legge
 
 Eseguito il 23 dicembre 2026 sul ramo `feat/3.1.0-interfaccia`, costruito sopra la 3.0.0 (pull request #135), con Node.js 22.

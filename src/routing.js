@@ -1,12 +1,13 @@
 import { systemForPlanet, indicesForSystem, SYSTEM_COUNT } from './scene/systems.js';
 import { DOCUMENTS, docKey, docOf } from './documents.js';
+import { leggiIndirizzo } from './frontiera/ammasso.js';
 /** Resolve current and previous-edition deep links without trusting URL numbers. */
 export function resolveRoute(hash, modules, lessonIds) {
     const [path = '', query = ''] = String(hash).replace(/^#\/?/, '').split('?');
     const parts = path.split('/');
     const q = new URLSearchParams(query);
     const aliases = { study: 'theory', planet: 'orbit', archive: 'catalogue', notebook: 'journal', nave: 'ship', nucleo: 'gaia', avamposto: 'outpost', regione: 'region', modelli: 'craft' };
-    const allowed = ['galaxy', 'system', 'orbit', 'surface', 'research', 'catalogue', 'briefing', 'theory', 'pdf', 'lab', 'quiz', 'journal', 'sources', 'terminale', 'mission', 'pilot', 'paths', 'libro', 'moduli', 'ship', 'gaia', 'outpost', 'region', 'craft'];
+    const allowed = ['galaxy', 'system', 'orbit', 'surface', 'research', 'catalogue', 'briefing', 'theory', 'pdf', 'lab', 'quiz', 'journal', 'sources', 'terminale', 'mission', 'pilot', 'paths', 'libro', 'moduli', 'frontiera', 'ship', 'gaia', 'outpost', 'region', 'craft'];
     const name = aliases[parts[0]] || parts[0];
     let scene = allowed.includes(name) ? name : 'galaxy';
     const moduleId = q.get('unit') || (['study', 'planet', 'briefing'].includes(parts[0]) ? parts[1] : null);
@@ -50,5 +51,7 @@ export function resolveRoute(hash, modules, lessonIds) {
     const avanzati = ambito ? q.get('avanzati') === '1' : false;
     // An open teaching module (1.106.0): its key in the address, so that it can be saved, shared and reloaded.
     const modulo = /^[a-z]+-[a-z0-9]{1,4}\/m\d{2}$/.test(q.get('modulo') || '') ? q.get('modulo') : null;
-    return { modulo, ambito, seme, quesiti, avanzati, scene, selected, system, reader, section: integer('section', 0, 0, 100), pdfDoc, pdfPage, lab, courseStage, explore: scene === 'surface' && q.get('mode') === 'esplora', bookSection: scene === 'libro' && /^[\w-]{1,80}$/.test(q.get('sezione') || '') ? q.get('sezione') : null, craftModel };
+    // The frontier (3.2.0): a laboratory, or a lesson with its section.
+    const frontiera = scene === 'frontiera' ? leggiIndirizzo(q) : null;
+    return { frontiera, modulo, ambito, seme, quesiti, avanzati, scene, selected, system, reader, section: integer('section', 0, 0, 100), pdfDoc, pdfPage, lab, courseStage, explore: scene === 'surface' && q.get('mode') === 'esplora', bookSection: scene === 'libro' && /^[\w-]{1,80}$/.test(q.get('sezione') || '') ? q.get('sezione') : null, craftModel };
 }

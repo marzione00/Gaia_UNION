@@ -1,0 +1,17 @@
+{
+ "GAIA laboratorio:": null,
+ "Diminuisci {0}": "Decrease {0}",
+ "Aumenta {0}": "Increase {0}",
+ "Passi": "Steps",
+ "Passo": "Step",
+ "Avvia": "Play",
+ "{0} di {1}": "{0} of {1}",
+ "Ferma": "Pause",
+ "Primo passo": "First step",
+ "Passo precedente": "Previous step",
+ "Passo successivo": "Next step",
+ "Ultimo passo": "Last step",
+ "Laboratorio": "Lab",
+ "(prefers-reduced-motion: reduce)": null,
+ "lab ": null
+}

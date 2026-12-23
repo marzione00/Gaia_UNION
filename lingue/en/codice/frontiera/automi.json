@@ -1,0 +1,10 @@
+{
+ "Stato iniziale sconosciuto": "Unknown initial state",
+ "Stato finale sconosciuto: ": "Unknown final state: ",
+ "Simbolo fuori alfabeto: ": "Symbol outside the alphabet: ",
+ "Transizione verso uno stato sconosciuto: ": "Transition to an unknown state: ",
+ "Transizione non valida: ": "Invalid transition: ",
+ "accetta": null,
+ "rifiuta": null,
+ "continua": null
+}

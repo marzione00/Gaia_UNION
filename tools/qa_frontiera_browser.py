@@ -1,0 +1,134 @@
+#!/usr/bin/env python3
+"""Collaudo della frontiera (3.2.0): i cinque laboratori, il formato delle lezioni e la pagina delle galassie nuove, nelle
+due lingue, sullo schermo largo e sul telefono, dalla versione leggera e dal sito 3D. GAIA_URL cambia indirizzo,
+GAIA_BROWSER cambia motore; con webkit o firefox si salta la parte 3D."""
+import asyncio, os, re, sys
+from pathlib import Path
+from playwright.async_api import async_playwright
+BASE = os.environ.get('GAIA_URL', 'http://127.0.0.1:8137').rstrip('/')
+MOTORE = os.environ.get('GAIA_BROWSER', 'chromium')
+SCATTI = Path(os.environ.get('GAIA_SCATTI', '/tmp/frontiera')); SCATTI.mkdir(parents=True, exist_ok=True)
+esiti = []
+# Parole comuni dell'italiano che l'inglese non ha: se una compare nell'edizione inglese, manca una traduzione.
+ITALIANO = re.compile(r"\b(della|delle|degli|dello|sulla|nella|alla|che|sono|una|perché|può|più|con|per|non(?!-)|gli|stato|parola|passo|dopo|primo|porta|filo|vettore|matrice|autovettore|lezione|laboratorio|esercizio|soluzione|pari|dispari|destra|sinistra|ferma|riporto|scorri|torna|cerca|segna|fine|inizio|chiamate|pila|albero|nessuno|legge|scrive)\b", re.I)
+
+
+def check(nome, ok, nota=''):
+    esiti.append(bool(ok)); print('PASS' if ok else 'FAIL', nome, '' if ok else str(nota)[:400], flush=True)
+
+
+PAGINA = "[...document.querySelectorAll('.libro:not([hidden]) .libro-pagina')].at(-1)"
+LARGO = "()=>{const p=" + PAGINA + ";return p.scrollWidth<=p.clientWidth+1&&document.documentElement.scrollWidth<=innerWidth+1}"
+TESTO = "()=>{const c=" + PAGINA + ".cloneNode(true);c.querySelectorAll('mjx-container,script,style').forEach(x=>x.remove());return [c.textContent,...[...c.querySelectorAll('[aria-label]')].map(x=>x.getAttribute('aria-label'))].join(' \\n ')}"
+NOMI = """()=>{const p=""" + PAGINA + """,g=[],vis=x=>x.getClientRects().length,nome=x=>(x.getAttribute('aria-label')||x.textContent||x.closest('label')?.textContent||'').trim();
+ p.querySelectorAll('button,input,select,a').forEach(x=>{if(vis(x)&&!nome(x)&&!x.labels?.length)g.push(x.outerHTML.slice(0,90))});p.querySelectorAll('svg[role=img],svg[role=slider]').forEach(x=>{if(!x.getAttribute('aria-label')&&!x.closest('mjx-container'))g.push('svg senza nome '+x.getAttribute('class'))});
+ const ids=[...p.querySelectorAll('[id]')].filter(x=>!x.closest('mjx-container')).map(x=>x.id);if(new Set(ids).size!==ids.length)g.push('id ripetuti');return g.slice(0,5)}"""
+
+
+async def giro(b, nome, vista, lingua):
+    en = lingua == 'en'; ctx = await b.new_context(viewport=vista, has_touch=vista['width'] < 600); pg = await ctx.new_page(); errori = []
+    pg.on('pageerror', lambda e: errori.append(str(e))); pg.on('console', lambda m: errori.append(m.text) if m.type in ('error', 'warning') else None)
+    URL = BASE + ('/en' if en else '') + '/leggera.html'; T = lambda it, inglese: inglese if en else it; testi = []
+
+    async def comune(cosa):
+        check(f'{nome}: {cosa}, nessuno scorrimento di lato', await pg.evaluate(LARGO)); x = await pg.evaluate(NOMI); check(f'{nome}: {cosa}, ogni comando ha un nome', not x, x); testi.append(await pg.evaluate(TESTO))
+
+    async def apri(lab):
+        await pg.goto(f'{URL}#/frontiera?lab={lab}'); await pg.reload(); await pg.wait_for_selector('.lab', timeout=20000); await pg.wait_for_timeout(500)
+
+    async def esito(): return await pg.evaluate("document.querySelector('.lab-esito').textContent")
+
+    async def ultimo(): await pg.locator('.lab-freccia').nth(4).click(); await pg.wait_for_timeout(60)
+    await pg.goto(URL + '#/frontiera'); await pg.reload(); await pg.wait_for_selector('.fr-galassie li')
+    check(f'{nome}: la pagina elenca cinque laboratori e cinque galassie', await pg.evaluate("[document.querySelectorAll('[data-va^=\"lab:\"]').length,document.querySelectorAll('.fr-galassie li').length,document.querySelectorAll('[data-va^=\"lezione:\"]').length>0].join()") == '5,5,true')
+    await comune('indice'); await pg.screenshot(path=SCATTI / f'{nome}-indice.png')
+    # Autovettori: le frecce portano v sulla bisettrice, dove il laboratorio riconosce l'autovettore.
+    await apri('autovettori'); await comune('autovettori'); await pg.locator('.lab-piano').focus()
+    for _ in range(25): await pg.keyboard.press('ArrowLeft')
+    e = await esito(); check(f'{nome}: a 45° v è un autovettore con λ = 3', 'λ = 3' in e and await pg.locator('.lab-esito.si').count() == 1, e)
+    check(f'{nome}: la formula di Av è composta', await pg.locator('.lab-formula mjx-container').count() >= 1); testi.append(e)
+    q = await pg.locator('.lab-piano').bounding_box(); g = await pg.locator('.lab-presa').bounding_box(); m = pg.mouse; await m.move(g['x'] + 28, g['y'] + 28); await m.down(); await m.move(q['x'] + q['width'] * .3, q['y'] + q['height'] * .3, steps=6); await m.up(); e = await esito()
+    check(f'{nome}: trascinando la punta di v si trova la seconda direzione', 'λ = 1' in e, e); check(f'{nome}: fuori dalla punta la figura lascia scorrere la pagina', await pg.evaluate("getComputedStyle(document.querySelector('.lab-piano')).touchAction") == 'auto'); testi.append(e)
+    await pg.locator('.lab-comandi select').select_option('rotazione'); e = await esito(); check(f'{nome}: la rotazione cambia ogni direzione', T('complessi', 'complex') in e, e); testi.append(e)
+    await pg.locator('.lab-altro summary').click(); await pg.wait_for_timeout(700); check(f'{nome}: gli autovalori della rotazione sono ±i', await pg.locator('.lab-altro mjx-container').count() == 2)
+    await pg.screenshot(path=SCATTI / f'{nome}-autovettori.png')
+    # Ricorsione: Fibonacci di 4 fa nove chiamate; il codice cambia lingua di programmazione.
+    await apri('ricorsione'); await comune('ricorsione'); await pg.locator('.lab-comandi select').first.select_option('fibonacci'); await ultimo()
+    check(f'{nome}: fib(4) = 3 con nove chiamate', await esito() == 'fib(4) = 2 + 1 = 3.' and await pg.locator('.lab-albero .nodo').count() == 9 and ': 9' in await pg.locator('.lab-conti').text_content(), await esito())
+    await pg.locator('.lab-comandi select').last.select_option('cpp'); check(f'{nome}: il codice passa in C++ con la riga in evidenza', 'long fib(int n)' in await pg.locator('.lab-codice').text_content() and await pg.locator('.lab-codice li.qui').count() == 1)
+    await pg.locator('.lab-freccia').nth(1).focus(); await pg.keyboard.press('Home'); check(f'{nome}: Home torna al primo passo', (await pg.locator('.lab-conto').text_content()).startswith('0 '))
+    for f in ['fattoriale', 'potenza', 'mcd', 'hanoi', 'ricerca', 'fusione']:
+        await pg.locator('.lab-comandi select').first.select_option(f); n = int(await pg.locator('.lab-passi input').get_attribute('max'))
+        testi.append(await pg.evaluate("""n=>{const r=document.querySelector('.lab-passi input'),o=[];for(let i=0;i<=n;i++){r.value=i;r.dispatchEvent(new Event('input'));o.push(document.querySelector('.lab-esito').textContent)}return document.querySelector('.lab-codice').textContent+' '+document.querySelector('.lab-albero').textContent+' '+o.join(' ')}""", n))
+    check(f'{nome}: le sette funzioni girano, e il codice inglese ha nomi inglesi', (T('fondi(', 'merge(') in testi[-1]) and (T('ordina', 'sort') in testi[-1]))
+    await pg.screenshot(path=SCATTI / f'{nome}-ricorsione.png')
+    # Automi: una parola letta fino in fondo, la trasformazione in deterministico, una casella sbagliata.
+    await apri('automi'); await comune('automi'); await pg.locator('.lab-comandi input').fill('101'); await ultimo(); e = await esito(); check(f'{nome}: 101 ha un numero pari di 1', T('accettata', 'accepted') in e, e); testi.append(e)
+    await pg.locator('.lab-comandi input').fill('10'); await ultimo(); e = await esito(); check(f'{nome}: 10 è rifiutata', T('rifiutata', 'rejected') in e, e); testi.append(e)
+    await pg.locator('.lab-comandi select').select_option('fine'); prima = await pg.locator('.lab-parole').text_content(); await pg.locator('.lab-altro summary').click(); await pg.locator('.lab-altro button', has_text=T('Rendi deterministico', 'Make deterministic')).click()
+    check(f'{nome}: l’automa deterministico accetta le stesse parole', await pg.locator('.lab-parole').text_content() == prima and await pg.locator('.lab-altro button', has_text=T('Rendi deterministico', 'Make deterministic')).is_disabled())
+    await pg.locator('.lab-tabella input[type=text]').first.fill('z9'); await pg.locator('.lab-tabella input[type=text]').first.blur(); e = await pg.locator('.lab-avviso').text_content(); check(f'{nome}: uno stato inesistente è spiegato', 'z9' in e, e); testi.append(await pg.evaluate(TESTO))
+    await comune('automi aperti'); await pg.screenshot(path=SCATTI / f'{nome}-automi.png')
+    # Macchina di Turing: 1011 + 1 = 1100; un palindromo e una parola che non lo è.
+    await apri('turing'); await comune('turing'); await ultimo(); e = await esito(); check(f'{nome}: 1011 più 1 fa 1100', '1100' in e, e); testi.append(e)
+    for q, p, buona in [('palindromi', 'abba', True), ('palindromi', 'abb', False), ('uguali', 'aabb', True), ('uguali', 'aab', False)]:
+        await pg.locator('.lab-comandi select').select_option(q); await pg.locator('.lab-comandi input').fill(p); await ultimo(); check(f'{nome}: {q}, {p}', await pg.locator('.lab-esito.' + ('si' if buona else 'no')).count() == 1, await esito()); testi.append(await pg.evaluate(TESTO))
+    await pg.screenshot(path=SCATTI / f'{nome}-turing.png')
+    # Circuiti: la coppia di Bell, una porta posata e tolta, Grover con un esito certo.
+    await apri('circuiti'); await comune('circuiti'); await pg.wait_for_selector('.lab-formula mjx-container')
+    quote = "[...document.querySelectorAll('.lab-barre:not(.misure) .barra')].filter(x=>!x.classList.contains('spenta')).map(x=>x.querySelector('.nome').textContent+x.querySelector('.quota').textContent).join()"
+    check(f'{nome}: la coppia di Bell ha due esiti al 50%', await pg.evaluate(quote) == '|00⟩50%,|11⟩50%', await pg.evaluate(quote))
+    await pg.locator('[data-porta=X]').click(); await pg.locator('.posto').first.click(); check(f'{nome}: la porta X sul primo filo scambia gli esiti', await pg.evaluate(quote) == '|01⟩50%,|10⟩50%', await pg.evaluate(quote))
+    await pg.locator('.lab-fili .porta').last.click(); check(f'{nome}: toccare la porta la toglie', await pg.evaluate(quote) == '|00⟩50%,|11⟩50%')
+    await pg.locator('[data-porta=CX]').click(); await pg.locator('.posto').nth(1).click(); testi.append(await esito()); await pg.locator('.posto').first.click(); check(f'{nome}: CNOT prende prima il controllo e poi il bersaglio', await pg.evaluate(quote) == '|00⟩50%,|01⟩50%', await pg.evaluate(quote))
+    await pg.locator('.lab-comandi select').select_option('grover'); check(f'{nome}: Grover trova |11⟩ con certezza', await pg.evaluate(quote) == '|11⟩100%', await pg.evaluate(quote))
+    await pg.locator('.lab-altro summary').click(); q = await pg.locator('.lab-qiskit').text_content(); check(f'{nome}: il codice Qiskit porta l’avvertenza sull’ordine', 'QuantumCircuit(2)' in q and '#' in q, q); testi.append(await pg.evaluate(TESTO)); await comune('circuiti aperti')
+    for k in ['fase', 'nascosta', 'fourier']:
+        await pg.locator('.lab-comandi select').select_option(k)
+        for i in range(3): await pg.locator('.lab-freccia').nth(1).click(); testi.append(await esito())
+    await pg.wait_for_timeout(500); await pg.screenshot(path=SCATTI / f'{nome}-circuiti.png')
+    # La lezione: formule, previsione, simboli legati alla figura, svolgimento a passi, domande, livelli.
+    await pg.goto(URL + '#/frontiera?lezione=autovalori-1'); await pg.reload(); await pg.wait_for_selector('.libro[data-formule=pronte]', timeout=90000)
+    check(f'{nome}: le formule della lezione sono composte senza errori', await pg.evaluate("document.querySelectorAll('.libro-capitolo mjx-container').length>150&&!document.querySelector('mjx-merror,[data-mjx-error]')"))
+    r = await pg.evaluate("""async()=>{const q=(s,r=document)=>r.querySelector(s),A=(s,r=document)=>[...r.querySelectorAll(s)],aspetta=ms=>new Promise(f=>setTimeout(f,ms)),o={};
+      const p=q('[data-previsione]');o.prima=q('.fr-esito',p).hidden;A('.fr-scelte button',p)[0].click();o.dopo=!q('.fr-esito',p).hidden&&A('.giusta',p).length===1&&A('.altra',p).length===1;
+      const L=q('[data-lettura]');q('[data-parte=l]',L).click();o.acceso=A('svg.libro-svg .fr-qui',L).length>=4&&A('mjx-container svg .fr-qui',L).length===1&&A('.fr-spenta',L).length>=2;q('[data-parte=l]',L).click();o.spento=A('.fr-qui',L).length===0;
+      const s=q('.libro-esercizio'),d=q('details',s);d.open=true;await aspetta(80);const passi=A('.fr-svolgimento>li',s);o.passi=passi.filter(x=>!x.hidden).length===1;const b=q('[data-azione=passo]',s);while(!b.hidden)b.click();o.tutti=passi.every(x=>!x.hidden);const f=q('[data-azione=risolto]',s);o.risolto=!f.disabled;f.click();
+      const D=q('[data-domanda]');A('.fr-scelte button',D)[0].click();o.perche=!A('.fr-perche',D)[0].hidden&&A('.fr-perche',D)[1].hidden;A('.fr-scelte button',D)[1].click();o.giusta=A('li.giusta',D).length===1;
+      q('[data-livello=base]').click();o.base=A('.libro-sezione:not([hidden])').map(x=>x.id).join();q('[data-livello=applica]').click();o.applica=A('.libro-sezione:not([hidden])').length;return o}""")
+    check(f'{nome}: la previsione svela l’esito dopo la scelta', r['prima'] and r['dopo'], r); check(f'{nome}: un simbolo accende la figura e la formula', r['acceso'] and r['spento'], r); check(f'{nome}: lo svolgimento si scopre un passo alla volta', r['passi'] and r['tutti'] and r['risolto'], r)
+    check(f'{nome}: ogni alternativa di una domanda spiega il suo perché', r['perche'] and r['giusta'], r); check(f'{nome}: il livello Base toglie formule, esempi ed esercizi', r['base'] == 'problema,idea,esperimento,errori,domande,sintesi' and r['applica'] == 9, r)
+    await pg.reload(); await pg.wait_for_selector('.libro[data-formule=pronte]', timeout=90000)
+    check(f'{nome}: livello ed esercizio svolto restano nel diario', await pg.evaluate("document.querySelector('[data-livello=applica]').getAttribute('aria-pressed')==='true'&&document.querySelector('[data-azione=risolto]').getAttribute('aria-pressed')==='true'"))
+    await pg.evaluate("location.hash='#/frontiera?lezione=autovalori-1&s=dimostrazione'"); await pg.wait_for_timeout(500); check(f'{nome}: un collegamento a una sezione nascosta alza il livello', await pg.evaluate("!document.querySelector('#dimostrazione').hidden"))
+    await pg.evaluate("document.querySelector('[data-laboratorio]').scrollIntoView()"); await pg.wait_for_selector('.fr-lab .lab', timeout=20000); await pg.wait_for_timeout(900); check(f'{nome}: i laboratori della lezione si accendono', await pg.locator('.fr-lab .lab-piano').count() >= 1); await comune('lezione')
+    a = await pg.evaluate("(()=>{const l=document.querySelector('[data-azione=segnala]');l.addEventListener('click',e=>e.preventDefault());l.click();return l.href})()"); check(f'{nome}: la segnalazione porta lezione e punto', 'issues/new?' in a and 'autovalori-1' in a, a)
+    await pg.screenshot(path=SCATTI / f'{nome}-lezione.png')
+    if en: trovate = sorted({m.group(0) for t in testi for m in ITALIANO.finditer(t)}); check(f'{nome}: nessuna parola italiana', not trovate, trovate)
+    await pg.evaluate("location.hash='#/'"); await pg.wait_for_selector('summary'); check(f'{nome}: si torna alle unità', await pg.evaluate("!document.querySelector('.libro:not([hidden])')&&!document.querySelector('#contenuto').hidden"))
+    check(f'{nome}: nessun errore', not errori, errori); await ctx.close()
+
+
+async def tre(b, lingua):
+    en = lingua == 'en'; ctx = await b.new_context(viewport={'width': 1280, 'height': 800}); pg = await ctx.new_page(); errori = []; pg.on('pageerror', lambda e: errori.append(str(e)))
+    await pg.goto(BASE + ('/en' if en else '') + '/index.html'); await pg.wait_for_function('window.GAIA?.state.loaded', timeout=120000); await pg.evaluate("GAIA.atlas.close();GAIA.state.tour=null;GAIA.state.keyGuide=false;GAIA.route('lab')"); await pg.wait_for_timeout(900)
+    await pg.evaluate("GAIA.buttons.find(b=>b.id==='lab-frontiera').action()"); await pg.wait_for_selector('.fr-galassie li', timeout=30000); check(f'sito 3D {lingua}: la scheda Frontiera dei laboratori apre la pagina', '#/frontiera' in pg.url)
+    await pg.locator('[data-va="lab:automi"]').click(); await pg.wait_for_selector('.lab-grafo'); check(f'sito 3D {lingua}: un laboratorio ha il suo indirizzo', pg.url.endswith('#/frontiera?lab=automi'), pg.url)
+    await pg.locator('.lab-comandi input').fill('1101'); check(f'sito 3D {lingua}: la tastiera resta al laboratorio', await pg.locator('.lab-comandi input').input_value() == '1101' and 'lab=automi' in pg.url)
+    await pg.go_back(); await pg.wait_for_selector('.fr-galassie li'); await pg.locator('[data-va="lezione:autovalori-1"]').click(); await pg.wait_for_selector('.libro[data-formule=pronte]', timeout=120000); await pg.wait_for_timeout(600)
+    check(f'sito 3D {lingua}: la lezione si apre ed entra in «Riprendi»', await pg.evaluate("JSON.parse(localStorage.getItem(Object.keys(localStorage).find(k=>localStorage[k].includes('\"schema\"'))||'x')||'{}').ultimo?.id") == 'autovalori-1')
+    await pg.keyboard.press('Escape'); await pg.wait_for_selector('.fr-galassie li'); await pg.keyboard.press('Escape'); await pg.wait_for_timeout(700); check(f'sito 3D {lingua}: Esc torna alla frontiera e poi ai laboratori', '#/lab' in pg.url, pg.url)
+    check(f'sito 3D {lingua}: nessun errore', not errori, errori); await ctx.close()
+
+
+async def main():
+    async with async_playwright() as p:
+        b = await getattr(p, MOTORE).launch(args=['--no-sandbox', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] if MOTORE == 'chromium' else [])
+        for lingua in ('it', 'en'):
+            await giro(b, f'largo {lingua}', {'width': 1366, 'height': 900}, lingua); await giro(b, f'telefono {lingua}', {'width': 390, 'height': 844}, lingua)
+        if MOTORE == 'chromium':
+            for lingua in ('it', 'en'): await tre(b, lingua)
+        await b.close()
+    print(f'{sum(esiti)}/{len(esiti)}'); sys.exit(0 if all(esiti) else 1)
+
+asyncio.run(main())

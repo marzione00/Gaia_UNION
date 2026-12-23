@@ -127,6 +127,8 @@ export function cleanState(value) {
     if (value.preferences?.sound === true) o.preferences.sound = true;
     // The first visit (1.93.0, src/navigation/visita.js): the profile chosen and whether the visit was seen.
     if (['studente', 'docente', 'curioso'].includes(value.preferences?.profile)) o.preferences.profile = value.preferences.profile;
+    // The reading level of the frontier lessons (3.2.0, src/frontiera/lezione.js).
+    if (['base', 'applica', 'approfondisci'].includes(value.preferences?.lettura)) o.preferences.lettura = value.preferences.lettura;
     if (value.preferences?.tourDone === true) o.preferences.tourDone = true;
     // The ship chosen in the hangar (1.99.0, src/craft/hangar.js); the Rondine when none.
     if (['rondone', 'albatro'].includes(value.preferences?.ship)) o.preferences.ship = value.preferences.ship;
@@ -161,7 +163,7 @@ export function cleanModuleLog(value) {
 /** The last activity of the reader (1.92.0), for the button «Riprendi»: a module «unit/mNN», a chapter of the
  * book or a unit (by unit), a laboratory (by name) or the exploration of a planet (by index), with its title, the
  * section on screen when there is one and the time. */
-export const LAST_KINDS = Object.freeze({ modulo: /^[a-z]+-[\w-]{1,12}\/m\d{2}$/, capitolo: /^[a-z]+-[\w-]{1,12}$/, unita: /^[a-z]+-[\w-]{1,12}$/, laboratorio: /^[a-z]{3,16}$/, pianeta: /^\d{1,3}$/ });
+export const LAST_KINDS = Object.freeze({ modulo: /^[a-z]+-[\w-]{1,12}\/m\d{2}$/, capitolo: /^[a-z]+-[\w-]{1,12}$/, unita: /^[a-z]+-[\w-]{1,12}$/, laboratorio: /^[a-z]{3,16}$/, pianeta: /^\d{1,3}$/, frontiera: /^[a-z][a-z0-9-]{1,80}-[1-4]$/ });
 export function cleanLast(v) {
     if (!v || typeof v !== 'object' || !Object.hasOwn(LAST_KINDS, v.k) || typeof v.id !== 'string' || !LAST_KINDS[v.k].test(v.id) || typeof v.t !== 'string' || !v.t.trim()) return null;
     if (v.k === 'pianeta' && Number(v.id) >= UNIT_COUNT) return null;
