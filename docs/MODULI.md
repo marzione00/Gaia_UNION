@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.868.403 parole, di cui 426.978 negli esercizi e nelle domande di autovalutazione (15%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.868.412 parole, di cui 426.977 negli esercizi e nelle domande di autovalutazione (15%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -49,7 +49,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 56. Legame ionico e interazioni elettrostatiche | 20 | 18 | 6 | 22.366 | 13% | 56 | 905 |
 | 57. Legame covalente ed energia di legame | 20 | 18 | 6 | 22.571 | 14% | 57 | 910 |
 | 58. Geometria molecolare e VSEPR | 20 | 18 | 6 | 22.703 | 13% | 58 | 880 |
-| 59. Forze intermolecolari | 20 | 18 | 6 | 22.456 | 14% | 55 | 885 |
+| 59. Forze intermolecolari | 20 | 18 | 6 | 22.465 | 14% | 55 | 885 |
 | 60. Gas e stato aeriforme | 20 | 18 | 6 | 22.389 | 13% | 57 | 900 |
 | 61. Stati della materia e transizioni | 20 | 18 | 6 | 22.329 | 13% | 55 | 900 |
 | 62. Soluzioni e concentrazione | 20 | 18 | 6 | 22.257 | 14% | 66 | 900 |
@@ -1385,7 +1385,7 @@ Concetti: forze intramolecolari e intermolecolari; forze di dispersione e polari
 | N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
 |---:|---|---|---|---:|---:|---:|---|
 | 01 | Le forze fra le molecole | Capitolo di campo | Base | 60 | 1598 | 112 | Statio Pavadu |
-| 02 | Il legame a idrogeno, l'acqua e gli ioni | Capitolo di campo | Applica | 65 | 1606 | 108 | Statio tempestatum Sollo |
+| 02 | Il legame a idrogeno, l'acqua e gli ioni | Capitolo di campo | Applica | 65 | 1610 | 108 | Statio tempestatum Sollo |
 | 03 | Ebollizione, superfici e solubilità | Capitolo di campo | Approfondisci | 70 | 1616 | 115 | Observatorium Moten |
 | 04 | Tre tubi e due liquidi | Esperimento sul campo | Base | 40 | 1044 | 77 | Excubitorium Tomo |
 | 05 | Undici liquidi e una regola | Lettura di dati | Applica | 40 | 1022 | 101 | Statio tempestatum Lomo |
@@ -1393,16 +1393,16 @@ Concetti: forze intramolecolari e intermolecolari; forze di dispersione e polari
 | 07 | Il vapore del faro | Errore del colono | Base | 30 | 1021 | 129 | Pharus Tenmar |
 | 08 | Più polare, più alto? | Dialogo | Applica | 35 | 1028 | 126 | Castrum primae expeditionis |
 | 09 | Due oscillatori e la sesta potenza | Dimostrazione | Approfondisci | 45 | 1024 | 101 | Excubitorium Verpa |
-| 10 | La polvere che non si bagna | Caso della colonia | Applica | 45 | 1009 | 118 | Fodina Marver |
+| 10 | La polvere che non si bagna | Caso della colonia | Applica | 45 | 1010 | 118 | Fodina Marver |
 | 11 | Il gascromatografo | Biografia di uno strumento | Applica | 40 | 1092 | 115 | Excubitorium Aris |
-| 12 | Perché la sabbia bagnata sta in piedi | Stima di Fermi | Applica | 40 | 1024 | 87 | Arenae Algi |
+| 12 | Perché la sabbia bagnata sta in piedi | Stima di Fermi | Applica | 40 | 1023 | 86 | Arenae Algi |
 | 13 | Le molecole che si attraggono | Storia di una scoperta | Base | 35 | 1026 | 116 | Domus vitreae Vari |
-| 14 | Le forze deboli della vita | Ponte fra discipline | Approfondisci | 45 | 1005 | 121 | Crustae Tonsil |
+| 14 | Le forze deboli della vita | Ponte fra discipline | Approfondisci | 45 | 1009 | 121 | Crustae Tonsil |
 | 15 | Le serre appannate | Cronaca della colonia | Applica | 40 | 1028 | 122 | Domus vitreae Liri |
 | 16 | Le parole delle forze deboli | Glossario ragionato | Base | 25 | 944 | 124 | base delle stazioni |
 | 17 | L'acqua che bolle sotto pressione | Relazione di campo | Applica | 45 | 1060 | 61 | Fodina Isto |
 | 18 | Quando il simile non scioglie il simile | Modello e limiti | Approfondisci | 45 | 991 | 137 | Naufragium Nesol |
-| 19 | Sintesi delle forze fra molecole | Sintesi | Base | 25 | 942 | 97 | Vena Zasil |
+| 19 | Sintesi delle forze fra molecole | Sintesi | Base | 25 | 943 | 97 | Vena Zasil |
 | 20 | Problemi | Banca di problemi | Applica | 90 | 1301 | 966 | base delle stazioni |
 
 ## 60. Gas e stato aeriforme

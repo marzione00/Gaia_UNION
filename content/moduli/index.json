@@ -29977,8 +29977,8 @@
      "I moduli partono dalla distinzione fra i legami dentro le molecole e le attrazioni fra molecole diverse, presentano le forze di dispersione, quelle fra dipoli e il legame a idrogeno, e le confrontano con l'energia termica. Seguono le proprietà che ne derivano: la temperatura di ebollizione e l'entalpia di vaporizzazione, la tensione superficiale e la capillarità, la viscosità, la solubilità, le micelle e le membrane. Altri moduli raccontano la storia delle forze fra molecole, il gascromatografo dell'osservatorio, la sabbia bagnata delle dune, le serre appannate e la vita che si organizza attorno all'acqua."
     ]
    },
-   "parole": 22456,
-   "autovalutazione": 3044,
+   "parole": 22465,
+   "autovalutazione": 3043,
    "moduli": [
     {
      "id": "m01",
@@ -30025,7 +30025,7 @@
      "tipo": "capitolo",
      "livello": "applica",
      "minuti": 65,
-     "parole": 1606,
+     "parole": 1610,
      "autovalutazione": 108,
      "esercizi": 2,
      "sezioni": [
@@ -30307,7 +30307,7 @@
      "tipo": "caso",
      "livello": "applica",
      "minuti": 45,
-     "parole": 1009,
+     "parole": 1010,
      "autovalutazione": 118,
      "esercizi": 2,
      "sezioni": [
@@ -30377,8 +30377,8 @@
      "tipo": "stima",
      "livello": "applica",
      "minuti": 40,
-     "parole": 1024,
-     "autovalutazione": 87,
+     "parole": 1023,
+     "autovalutazione": 86,
      "esercizi": 2,
      "sezioni": [
       "dune",
@@ -30445,7 +30445,7 @@
      "tipo": "ponte",
      "livello": "approfondisci",
      "minuti": 45,
-     "parole": 1005,
+     "parole": 1009,
      "autovalutazione": 121,
      "esercizi": 2,
      "sezioni": [
@@ -30625,7 +30625,7 @@
      "tipo": "sintesi",
      "livello": "base",
      "minuti": 25,
-     "parole": 942,
+     "parole": 943,
      "autovalutazione": 97,
      "esercizi": 2,
      "sezioni": [

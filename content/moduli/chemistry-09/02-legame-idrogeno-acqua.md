@@ -76,7 +76,7 @@ Alla stazione Ewan misura anche la salinità a diverse profondità. Nei pomerigg
 
 ## Le previsioni di Ewan {#previsioni}
 
-Per la sua stima dell'evaporazione, Ewan usa l'entalpia di vaporizzazione dell'acqua, circa 44 kilojoule per mole a 25 gradi, più del doppio di quella di un liquido apolare di massa simile. Ogni chilogrammo d'acqua che evapora dalla laguna assorbe circa 2,4 megajoule: per questo l'evaporazione raffredda la superficie, e la laguna resta più fresca dell'aria nei pomeriggi caldi. La stessa quantità di energia scalderebbe di oltre cinque gradi cento litri d'acqua: l'evaporazione è, per la laguna, il modo più efficace di liberarsi del calore della stella. Anche questo numero, come la temperatura di ebollizione e la densità del ghiaccio, viene dai legami a idrogeno.
+Per la sua stima dell'evaporazione, Ewan usa l'entalpia di vaporizzazione dell'acqua, circa 44 kilojoule per mole a 25 gradi, più di cinque volte quella di un liquido apolare di massa molare simile, come il metano. Ogni chilogrammo d'acqua che evapora dalla laguna assorbe circa 2,4 megajoule: per questo l'evaporazione raffredda la superficie, e la laguna resta più fresca dell'aria nei pomeriggi caldi. La stessa quantità di energia scalderebbe di oltre cinque gradi cento litri d'acqua: l'evaporazione è, per la laguna, il modo più efficace di liberarsi del calore della stella. Anche questo numero, come la temperatura di ebollizione e la densità del ghiaccio, viene dai legami a idrogeno.
 
 ## Domande {#esercizi}
 
