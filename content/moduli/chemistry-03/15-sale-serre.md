@@ -7,7 +7,7 @@ livello: applica
 minuti: 30
 luogo: sito:serre
 concetti: idrati e acqua di cristallizzazione; massa molare; conversioni fra massa, moli e particelle; quantità di sostanza; composizione percentuale
-fonti: H. Marschner, Mineral Nutrition of Higher Plants, 3ª edizione, a cura di P. Marschner, Academic Press, 2012, capitolo sul magnesio; D. R. Hoagland, D. I. Arnon, The water-culture method for growing plants without soil, California Agricultural Experiment Station, Circular 347, 1950; Libro della galassia, capitolo «Mole e quantità di sostanza», paragrafo «Idrati»
+fonti: H. Marschner, Mineral Nutrition of Higher Plants, 3ª edizione, a cura di P. Marschner, Academic Press, 2012, capitolo sul magnesio; D. R. Hoagland, D. I. Arnon, The water-culture method for growing plants without soil, California Agricultural Experiment Station, Circular 347, 1950; Libro della galassia, capitolo «Mole e quantità di sostanza», paragrafo «Idrati e analisi per riscaldamento»
 c-ma: 24.305+32.06+4*15.999
 c-mh: ma+7*18.015
 c-c: 2.0
@@ -61,7 +61,7 @@ Nella nota finale Bastien osserva che la ricetta era corretta e che anche il sal
 ::: esercizio Il nitrato di calcio [medio]
 La ricetta richiede 4,0 millimoli per litro di calcio. Quanti grammi per litro servono di nitrato di calcio tetraidrato, $\mathrm{Ca(NO_3)_2\cdot 4H_2O}$, con massa molare 236,15 grammi per mole? E di sale anidro, con massa molare 164,09?
 >>> soluzione
-Tetraidrato: $4{,}0\cdot10^{-3} \times 236{,}15 \approx 0{,}945$ grammi per litro. Anidro: $4{,}0\cdot10^{-3} \times 164{,}09 \approx 0{,}656$ grammi per litro. Scambiare i due sali porterebbe a un errore di circa il 30%.
+Tetraidrato: $4{,}0\cdot10^{-3} \times 236{,}15 \approx 0{,}945$ grammi per litro. Anidro: $4{,}0\cdot10^{-3} \times 164{,}09 \approx 0{,}656$ grammi per litro. Scambiare i due sali porterebbe a una carenza di circa il 30% o a un eccesso di circa il 44%, secondo il verso dello scambio.
 :::
 
 ::: esercizio L'errore opposto [base]

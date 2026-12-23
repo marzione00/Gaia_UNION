@@ -7,7 +7,7 @@ livello: base
 minuti: 30
 luogo: sito:sonda
 concetti: costante di Avogadro; ridefinizione del 2019; la mole come unità del Sistema internazionale; massa molare; contare pesando
-fonti: K. Fujii e altri, Realization of the kilogram by the XRCD method, Metrologia 53 (2016) A19-A45; Y. Azuma e altri, Improved measurement results for the Avogadro constant using a 28Si-enriched crystal, Metrologia 52 (2015) 360-375; BIPM, Mise en pratique for the definition of the kilogram in the SI, 2019; Libro della galassia, capitolo «Mole e quantità di sostanza», paragrafo «Metrologia»
+fonti: K. Fujii e altri, Realization of the kilogram by the XRCD method, Metrologia 53 (2016) A19-A45; Y. Azuma e altri, Improved measurement results for the Avogadro constant using a 28Si-enriched crystal, Metrologia 52 (2015) 360-375; BIPM, Mise en pratique for the definition of the kilogram in the SI, 2019; Libro della galassia, capitolo «Mole e quantità di sostanza», paragrafo «Come si realizza oggi la mole»
 c-ap: 543.0996e-12
 c-m28: 27.97696
 c-na: 6.02214076e23

@@ -7,7 +7,7 @@ livello: applica
 minuti: 50
 luogo: sito:stazione
 concetti: rapporti molari nelle reazioni; moli di elettroni e costante di Faraday; conversioni fra massa, moli e particelle; volume molare dei gas; massa molare; quantità di sostanza
-fonti: M. Faraday, Experimental researches in electricity. Seventh series, Philosophical Transactions of the Royal Society 124 (1834) 77-122; E. Tiesinga e altri, CODATA recommended values of the fundamental physical constants 2018, Reviews of Modern Physics 93 (2021) 025010; NASA, Human Integration Design Handbook, NASA/SP-2010-3407, 2014, per il consumo di ossigeno di una persona; Libro della galassia, capitolo «Mole e quantità di sostanza», paragrafi «Reazioni» e «Gas»
+fonti: M. Faraday, Experimental researches in electricity. Seventh series, Philosophical Transactions of the Royal Society 124 (1834) 77-122; E. Tiesinga e altri, CODATA recommended values of the fundamental physical constants 2018, Reviews of Modern Physics 93 (2021) 025010; NASA, Human Integration Design Handbook, NASA/SP-2010-3407, 2014, per il consumo di ossigeno di una persona; Libro della galassia, capitolo «Mole e quantità di sostanza», paragrafi «Una prima reazione letta in moli» e «Uno sguardo ai gas: il volume molare»
 c-pers: 60
 c-mo2: pers*0.84
 c-no2: mo2*1000/31.998
@@ -76,17 +76,17 @@ L'energia elettrica spesa è il prodotto della carica per la tensione applicata 
 
 $$E = Q\,V \approx {{en|0}}\un{kWh} ,$$
 
-contro un minimo teorico di circa {{ent|0}} chilowattora. Il rendimento rispetto alla tensione minima è di circa il {{eff|0}}%. Su {{pianeta}}, dove la stella è lontana e i pannelli solari raccolgono poca energia, l'elettrolisi è una delle voci principali del bilancio energetico della colonia, e ogni decimo di volt risparmiato sulle celle si traduce in decine di chilowattora al giorno.
+contro un minimo teorico di circa {{ent|0}} chilowattora. Il rendimento rispetto alla tensione minima è di circa il {{eff|0}}%. Su {{pianeta}}, dove la stella è lontana e i pannelli solari raccolgono poca energia, l'elettrolisi è una delle voci principali del bilancio energetico della colonia, e ogni decimo di volt risparmiato sulle celle si traduce in circa diciassette chilowattora al giorno.
 
 ## Il volume dei gas {#gas}
 
 Rimane da decidere dove mettere i gas. Per un gas ideale il volume occupato da $n$ moli è $V = nRT/p$. L'ossigeno di un giorno, compresso a 200 bar nei serbatoi esterni, che restano alla temperatura del suolo di circa {{T|0}} kelvin, occupa circa {{vt|3}} metri cubi; nei serbatoi interni, a 20 gradi, occuperebbe circa {{vr|3}} metri cubi alla stessa pressione. Il freddo del pianeta riduce il volume, perché a pressione costante il volume di un gas è proporzionale alla temperatura assoluta.
 
-Alla pressione di un bar e a zero gradi una mole di gas ideale occupa circa 22,7 litri, il volume molare di riferimento. L'ossigeno di un giorno, a queste condizioni, occuperebbe circa {{vs|1}} metri cubi: la compressione a 200 bar lo riduce di circa duecento volte. A pressioni così alte i gas reali si discostano un poco dal comportamento ideale, e il volume reale differisce di qualche per cento da quello calcolato; per dimensionare i serbatoi Amara usa le tabelle delle proprietà dell'ossigeno reale, ma il conto ideale le basta per l'ordine di grandezza.
+Alla pressione di un bar e a zero gradi una mole di gas ideale occupa circa 22,7 litri, il volume molare di riferimento. L'ossigeno di un giorno, a queste condizioni, occuperebbe circa {{vs|1}} metri cubi: la compressione a 200 bar lo riduce di circa duecento volte. A pressioni così alte i gas reali si discostano dal comportamento ideale: nei serbatoi interni il volume reale è minore di qualche per cento, in quelli esterni, più freddi, di quasi un terzo. Per dimensionare i serbatoi Amara usa le tabelle delle proprietà dell'ossigeno reale, ma il conto ideale le basta per l'ordine di grandezza.
 
 ## Il conto di un anno {#anno}
 
-L'anno di {{pianeta}} dura circa {{year|0}} giorni terrestri. Moltiplicando il fabbisogno giornaliero per la durata dell'anno, la colonia deve estrarre ed elettrolizzare in un anno circa {{year|0}} volte {{mw|1}} chilogrammi d'acqua, cioè una quarantina di tonnellate, a cui si aggiunge l'acqua da bere e quella per le serre. Le scorte di ghiaccio dei crateri vicini, stimate in milioni di tonnellate, bastano per secoli; il vero limite è l'energia per estrarre, fondere e scomporre il ghiaccio, e su quel limite si decidono i piani di crescita della colonia.
+L'anno di {{pianeta}} dura circa {{year|0}} giorni terrestri. Moltiplicando il fabbisogno giornaliero per la durata dell'anno, la colonia deve estrarre ed elettrolizzare in un anno circa {{year|0}} volte {{mw|1}} chilogrammi d'acqua, cioè una quarantina di tonnellate, a cui si aggiunge l'acqua da bere e quella per le serre. Le scorte di ghiaccio dei crateri vicini, stimate in milioni di tonnellate, bastano per millenni; il vero limite è l'energia per estrarre, fondere e scomporre il ghiaccio, e su quel limite si decidono i piani di crescita della colonia.
 
 ## Il controllo di Amara {#controllo-amara}
 
@@ -97,7 +97,7 @@ Prima di firmare un piano di produzione, Amara verifica sempre due cose. La prim
 ::: esercizio Venti coloni in più [medio]
 Se la colonia passa a 80 abitanti, di quanto aumentano l'acqua da elettrolizzare e la carica giornaliera? Rispondi senza rifare tutto il calcolo.
 >>> soluzione
-Tutte le quantità sono proporzionali al fabbisogno di ossigeno, che cresce di un terzo. Acqua, carica, corrente ed energia aumentano quindi di un terzo, a circa 75,6 chilogrammi d'acqua e circa $8{,}1\cdot10^{8}$ coulomb al giorno.
+Tutte le quantità sono proporzionali al fabbisogno di ossigeno, che cresce di un terzo. Acqua, carica, corrente ed energia aumentano quindi di un terzo, a circa 75,7 chilogrammi d'acqua e circa $8{,}1\cdot10^{8}$ coulomb al giorno.
 :::
 
 ::: esercizio Elettroni per l'idrogeno [base]

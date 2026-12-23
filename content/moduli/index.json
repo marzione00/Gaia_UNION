@@ -25736,8 +25736,8 @@
      "I moduli partono dall'idea di contare pesando, introducono la costante di Avogadro e la massa molare, e arrivano alle formule chimiche ricavate dalle analisi, agli idrati e ai rapporti molari nelle reazioni, con l'elettrolisi dell'acqua come esempio ricorrente. Altri moduli raccontano Avogadro, Cannizzaro e Perrin, seguono la sfera di silicio con cui oggi si realizza la mole, discutono errori, analogie e limiti, e affrontano casi della colonia come il bilancio del propellente della navetta e un sacco di sale scambiato nelle serre. In chiusura una sintesi riassume formule e collegamenti, e una banca di problemi divisi per livello mette alla prova quanto si è imparato."
     ]
    },
-   "parole": 22415,
-   "autovalutazione": 2998,
+   "parole": 22446,
+   "autovalutazione": 3018,
    "moduli": [
     {
      "id": "m01",
@@ -25784,7 +25784,7 @@
      "tipo": "capitolo",
      "livello": "applica",
      "minuti": 50,
-     "parole": 1532,
+     "parole": 1539,
      "autovalutazione": 123,
      "esercizi": 2,
      "sezioni": [
@@ -25820,8 +25820,8 @@
      "tipo": "capitolo",
      "livello": "approfondisci",
      "minuti": 55,
-     "parole": 1600,
-     "autovalutazione": 134,
+     "parole": 1607,
+     "autovalutazione": 141,
      "esercizi": 2,
      "sezioni": [
       "residuo",
@@ -25856,7 +25856,7 @@
      "tipo": "laboratorio",
      "livello": "applica",
      "minuti": 40,
-     "parole": 1136,
+     "parole": 1135,
      "autovalutazione": 140,
      "esercizi": 2,
      "sezioni": [
@@ -25890,7 +25890,7 @@
      "tipo": "dati",
      "livello": "applica",
      "minuti": 40,
-     "parole": 1119,
+     "parole": 1124,
      "autovalutazione": 156,
      "esercizi": 2,
      "sezioni": [
@@ -26180,7 +26180,7 @@
      "tipo": "ponte",
      "livello": "approfondisci",
      "minuti": 35,
-     "parole": 971,
+     "parole": 973,
      "autovalutazione": 107,
      "esercizi": 2,
      "sezioni": [
@@ -26212,8 +26212,8 @@
      "tipo": "cronaca",
      "livello": "applica",
      "minuti": 30,
-     "parole": 1008,
-     "autovalutazione": 134,
+     "parole": 1021,
+     "autovalutazione": 147,
      "esercizi": 2,
      "sezioni": [
       "foglie",
@@ -26245,7 +26245,7 @@
      "tipo": "glossario",
      "livello": "base",
      "minuti": 25,
-     "parole": 876,
+     "parole": 874,
      "autovalutazione": 66,
      "esercizi": 1,
      "sezioni": [

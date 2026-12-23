@@ -61,7 +61,7 @@ cioè a 2591 moli di ossigeno, pari a circa {{k|2}} chilogrammi. Moltiplicando p
 
 ## La lettura {#lettura}
 
-Nelle settimane 1, 2, 3 e 6 il rendimento sta stabilmente intorno al 97%, il valore normale delle celle della colonia. Nelle settimane 4 e 5 scende fra il 92 e il 94%. La differenza, quattro o cinque punti, è molto più grande delle oscillazioni delle altre settimane, che sono di pochi decimi di punto; con masse misurate al decimo di chilogrammo su oltre trecento, l'incertezza della misura non basta a spiegarla. Qualcosa è cambiato.
+Nelle settimane 1, 2, 3 e 6 il rendimento sta stabilmente intorno al 97%, il valore normale delle celle della colonia. Nelle settimane 4 e 5 scende fra il 92 e il 94%. La differenza, intorno ai quattro punti, è molto più grande delle oscillazioni delle altre settimane, che sono di pochi decimi di punto; con masse misurate al decimo di chilogrammo su oltre trecento, l'incertezza della misura non basta a spiegarla. Qualcosa è cambiato.
 
 Le cause possibili sono due, e il registro permette di distinguerle. La prima è il passaggio di gas attraverso la membrana che separa i compartimenti delle celle: l'idrogeno che migra verso l'ossigeno si ricombina formando acqua, e consuma idrogeno e ossigeno nel rapporto due a uno, cioè nel rapporto molare della reazione di formazione dell'acqua. In questo caso diminuirebbero entrambi i gas. La seconda è una perdita dopo la produzione, per esempio da un raccordo della linea dell'ossigeno: in questo caso diminuirebbe soltanto l'ossigeno.
 
@@ -77,7 +77,7 @@ Riportati in un grafico in funzione della settimana, i rendimenti dell'idrogeno 
 
 ## Quanto ossigeno si è perso {#perdita}
 
-Confrontando le settimane 4 e 5 con il rendimento normale del 97%, l'ossigeno perso nelle due settimane è di circa {{lost|0}} chilogrammi. Con un consumo di circa 0,84 chilogrammi al giorno per persona, corrisponde a quasi due giorni di respiro dell'intera colonia, o a un mese di una sola persona. La perdita non mise mai in pericolo i coloni, perché i serbatoi contengono sempre una riserva di molte settimane, ma se fosse rimasta nascosta per mesi avrebbe ridotto quella riserva in modo significativo.
+Confrontando le settimane 4 e 5 con il rendimento normale del 97%, l'ossigeno perso nelle due settimane è di circa {{lost|0}} chilogrammi. Con un consumo di circa 0,84 chilogrammi al giorno per persona, corrisponde a poco più di mezza giornata di respiro dell'intera colonia, o a poco più di un mese di una sola persona. La perdita non mise mai in pericolo i coloni, perché i serbatoi contengono sempre una riserva di molte settimane, ma se fosse rimasta nascosta per mesi avrebbe ridotto quella riserva in modo significativo.
 
 ## Le cautele {#cautele}
 
@@ -88,7 +88,7 @@ La lettura del registro poggia su alcune ipotesi che Amara dichiara nella sua no
 ::: esercizio Una membrana danneggiata [medio]
 In una settimana con carica $4{,}40\cdot10^9$ coulomb il registro riporta 330,0 chilogrammi di ossigeno e 41,6 di idrogeno. Calcola i due rendimenti e indica la causa più probabile.
 >>> soluzione
-L'ossigeno atteso è circa {{o5|1}} chilogrammi e il rendimento circa il 90,4%; l'idrogeno atteso è circa 46,0 chilogrammi e il rendimento circa il 90,4%. Calano entrambi nella stessa proporzione: la causa più probabile è il passaggio di gas attraverso la membrana, con ricombinazione in acqua.
+L'ossigeno atteso è circa {{o5|1}} chilogrammi e il rendimento circa il 90,5%; l'idrogeno atteso è circa 46,0 chilogrammi e il rendimento circa il 90,5%. Calano entrambi nella stessa proporzione: la causa più probabile è il passaggio di gas attraverso la membrana, con ricombinazione in acqua.
 :::
 
 ::: esercizio L'acqua consumata [base]

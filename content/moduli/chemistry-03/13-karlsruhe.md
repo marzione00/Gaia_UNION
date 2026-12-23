@@ -7,7 +7,7 @@ livello: base
 minuti: 30
 luogo: sito:abbandonato
 concetti: legge di Avogadro; massa molare; formula molecolare; costante di Avogadro; quantità di sostanza
-fonti: A. Avogadro, Essai d'une manière de déterminer les masses relatives des molécules élémentaires des corps, Journal de physique 73 (1811) 58-76; S. Cannizzaro, Sunto di un corso di filosofia chimica, Il Nuovo Cimento 7 (1858) 321-366; A. J. Ihde, The Karlsruhe Congress. A centennial retrospect, Journal of Chemical Education 38 (1961) 83-86; M. J. Nye, Molecular Reality. A Perspective on the Scientific Work of Jean Perrin, Macdonald, Londra, 1972; Libro della galassia, capitolo «Mole e quantità di sostanza», paragrafo «Storia»
+fonti: A. Avogadro, Essai d'une manière de déterminer les masses relatives des molécules élémentaires des corps, Journal de physique 73 (1811) 58-76; S. Cannizzaro, Sunto di un corso di filosofia chimica, Il Nuovo Cimento 7 (1858) 321-366; A. J. Ihde, The Karlsruhe Congress. A centennial retrospect, Journal of Chemical Education 38 (1961) 83-86; M. J. Nye, Molecular Reality. A Perspective on the Scientific Work of Jean Perrin, Macdonald, Londra, 1972; Libro della galassia, capitolo «Mole e quantità di sostanza», paragrafo «Dalle masse relative alla costante di Avogadro»
 ---
 ## Una stanza piena di libri {#stanza}
 

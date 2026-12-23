@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.868.332 parole, di cui 426.951 negli esercizi e nelle domande di autovalutazione (15%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.868.363 parole, di cui 426.971 negli esercizi e nelle domande di autovalutazione (15%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -43,7 +43,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 110. Tecnofirme, SETI ed equazione di Drake | 20 | 18 | 6 | 30.105 | 18% | 70 | 1120 |
 | 51. Materia, proprietà e densità | 19 | 17 | 6 | 22.441 | 16% | 48 | 755 |
 | 52. Atomi, isotopi e massa media | 20 | 18 | 6 | 22.797 | 14% | 48 | 800 |
-| 53. Mole e quantità di sostanza | 20 | 18 | 6 | 22.415 | 13% | 50 | 810 |
+| 53. Mole e quantità di sostanza | 20 | 18 | 6 | 22.446 | 13% | 50 | 810 |
 | 54. Livelli atomici e spettri | 20 | 18 | 6 | 23.619 | 13% | 58 | 905 |
 | 55. Periodicità e carica efficace | 20 | 18 | 6 | 22.530 | 13% | 56 | 910 |
 | 56. Legame ionico e interazioni elettrostatiche | 20 | 18 | 6 | 22.360 | 13% | 56 | 905 |
@@ -1211,10 +1211,10 @@ Concetti: contare pesando; costante di Avogadro; la mole come unità del Sistema
 | N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
 |---:|---|---|---|---:|---:|---:|---|
 | 01 | Contare pesando | Capitolo di campo | Base | 45 | 1638 | 109 | Colonia Line |
-| 02 | Dal ghiaccio all'ossigeno | Capitolo di campo | Applica | 50 | 1532 | 123 | Statio tempestatum Pato |
-| 03 | Formule dalle analisi | Capitolo di campo | Approfondisci | 55 | 1600 | 134 | Observatorium Arten |
-| 04 | Il sale blu che diventa bianco | Laboratorio rapido | Applica | 40 | 1136 | 140 | Vena Velvel |
-| 05 | Sei settimane di registro | Lettura di dati | Applica | 40 | 1119 | 156 | Fodina Never |
+| 02 | Dal ghiaccio all'ossigeno | Capitolo di campo | Applica | 50 | 1539 | 123 | Statio tempestatum Pato |
+| 03 | Formule dalle analisi | Capitolo di campo | Approfondisci | 55 | 1607 | 141 | Observatorium Arten |
+| 04 | Il sale blu che diventa bianco | Laboratorio rapido | Applica | 40 | 1135 | 140 | Vena Velvel |
+| 05 | Sei settimane di registro | Lettura di dati | Applica | 40 | 1124 | 156 | Fodina Never |
 | 06 | La dozzina dei chimici | Analogia guidata | Base | 25 | 1079 | 126 | Cippus Rinqua |
 | 07 | Due a uno, ma in che cosa | Errore del colono | Base | 25 | 1114 | 122 | Domus vitreae Tenca |
 | 08 | Come si conta ciò che non si vede | Dialogo | Applica | 30 | 1156 | 177 | Crater Fenrin |
@@ -1223,9 +1223,9 @@ Concetti: contare pesando; costante di Avogadro; la mole come unità del Sistema
 | 11 | Biografia di una sfera di silicio | Biografia di uno strumento | Base | 30 | 1130 | 130 | Bolis Loel |
 | 12 | Quante molecole in un cratere | Stima di Fermi | Base | 25 | 1009 | 112 | Lapis Rinmi |
 | 13 | Cinquant'anni per un'ipotesi | Storia di una scoperta | Base | 30 | 1081 | 126 | Excubitorium Rili |
-| 14 | La mole fuori dal laboratorio | Ponte fra discipline | Approfondisci | 35 | 971 | 107 | Monolithus Ulgi |
-| 15 | Il sacco di sale delle serre | Cronaca della colonia | Applica | 30 | 1008 | 134 | Domus vitreae Elne |
-| 16 | Le parole della mole | Glossario ragionato | Base | 25 | 876 | 66 | base delle stazioni |
+| 14 | La mole fuori dal laboratorio | Ponte fra discipline | Approfondisci | 35 | 973 | 107 | Monolithus Ulgi |
+| 15 | Il sacco di sale delle serre | Cronaca della colonia | Applica | 30 | 1021 | 147 | Domus vitreae Elne |
+| 16 | Le parole della mole | Glossario ragionato | Base | 25 | 874 | 66 | base delle stazioni |
 | 17 | Relazione sull'acqua del gesso | Relazione di campo | Approfondisci | 90 | 850 | 80 | Fodina Cais |
 | 18 | Dove contare pesando smette di bastare | Modello e limiti | Approfondisci | 40 | 1031 | 127 | Domus vitreae Caten |
 | 19 | Sintesi della mole | Sintesi | Base | 25 | 858 | 32 | Pharus Tora |

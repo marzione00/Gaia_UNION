@@ -7,7 +7,7 @@ livello: approfondisci
 minuti: 40
 luogo: sito:osservatorio
 concetti: legge di Avogadro; volume molare dei gas; massa molare; quantità di sostanza; cifre significative nei calcoli molari
-fonti: A. Avogadro, Essai d'une manière de déterminer les masses relatives des molécules élémentaires des corps, et les proportions selon lesquelles elles entrent dans ces combinaisons, Journal de physique 73 (1811) 58-76; J. L. Gay-Lussac, Mémoire sur la combinaison des substances gazeuses, les unes avec les autres, Mémoires de la Société d'Arcueil 2 (1809) 207-234; P. Atkins, J. de Paula, J. Keeler, Atkins' Physical Chemistry, 11ª edizione, Oxford University Press, 2018, capitolo «The properties of gases»; Libro della galassia, capitolo «Mole e quantità di sostanza», paragrafo «Gas»
+fonti: A. Avogadro, Essai d'une manière de déterminer les masses relatives des molécules élémentaires des corps, et les proportions selon lesquelles elles entrent dans ces combinaisons, Journal de physique 73 (1811) 58-76; J. L. Gay-Lussac, Mémoire sur la combinaison des substances gazeuses, les unes avec les autres, Mémoires de la Société d'Arcueil 2 (1809) 207-234; P. Atkins, J. de Paula, J. Keeler, Atkins' Physical Chemistry, 11ª edizione, Oxford University Press, 2018, capitolo «The properties of gases»; Libro della galassia, capitolo «Mole e quantità di sostanza», paragrafo «Uno sguardo ai gas: il volume molare»
 c-vm: 8.314462618*273.15/1e5*1000
 c-vm25: 8.314462618*298.15/1e5*1000
 c-vmc: 8.314462618*T/1e5*1000

@@ -48,7 +48,7 @@ Bastien chiude i rubinetti, ventila il locale e rifà il conto con il tecnico.
 
 ## La correzione {#correzione}
 
-Il modo sicuro di regolare un cannello è partire dalle moli. Si sceglie la quantità di idrogeno da bruciare, si calcola la quantità di ossigeno necessaria con il rapporto molare dell'equazione, e si convertono entrambe in massa con le masse molari. Per bruciare un grammo di idrogeno al minuto, cioè circa 0,496 moli, servono 0,248 moli di ossigeno, cioè circa 7,94 grammi. Nella pratica i cannelli lavorano con un leggero eccesso di uno dei due gas, a seconda del lavoro da fare, ma l'eccesso è di qualche per cento, lontanissimo dal fattore quindici della prima regolazione.
+Il modo sicuro di regolare un cannello è partire dalle moli. Si sceglie la quantità di idrogeno da bruciare, si calcola la quantità di ossigeno necessaria con il rapporto molare dell'equazione, e si convertono entrambe in massa con le masse molari. Per bruciare un grammo di idrogeno al minuto, cioè circa 0,496 moli, servono 0,248 moli di ossigeno, cioè circa 7,94 grammi. Nella pratica i cannelli lavorano con un leggero eccesso di uno dei due gas, a seconda del lavoro da fare, ma l'eccesso è di qualche per cento, lontanissimo dal fattore sedici della prima regolazione.
 
 Bastien suggerisce anche un controllo da fare a mente prima di regolare qualunque miscela: la somma delle masse dei reagenti deve essere uguale alla massa del prodotto, e il prodotto di un grammo di idrogeno con otto grammi di ossigeno sono nove grammi d'acqua. Se le masse non tornano con un rapporto ragionevole, i coefficienti sono stati letti nel modo sbagliato.
 

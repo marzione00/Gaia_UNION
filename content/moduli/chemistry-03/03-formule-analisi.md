@@ -7,7 +7,7 @@ livello: approfondisci
 minuti: 55
 luogo: sito:osservatorio
 concetti: composizione percentuale; formula minima; formula molecolare; analisi elementare per combustione; idrati e acqua di cristallizzazione; massa molare; cifre significative nei calcoli molari
-fonti: D. A. Skoog, D. M. West, F. J. Holler, S. R. Crouch, Fundamentals of Analytical Chemistry, 9ª edizione, Brooks/Cole, 2014, capitoli sull'analisi gravimetrica e sull'analisi elementare; J. M. Hollis, F. J. Lovas, P. R. Jewell, Interstellar glycolaldehyde. The first sugar, The Astrophysical Journal 540 (2000) L107-L110; Libro della galassia, capitolo «Mole e quantità di sostanza», paragrafi «Composizione», «Formula minima», «Combustione» e «Idrati»
+fonti: D. A. Skoog, D. M. West, F. J. Holler, S. R. Crouch, Fundamentals of Analytical Chemistry, 9ª edizione, Brooks/Cole, 2014, capitoli sull'analisi gravimetrica e sull'analisi elementare; J. M. Hollis, F. J. Lovas, P. R. Jewell, Interstellar glycolaldehyde. The first sugar, The Astrophysical Journal 540 (2000) L107-L110; Libro della galassia, capitolo «Mole e quantità di sostanza», paragrafi «Composizione percentuale», «Dalla composizione alla formula minima», «Analisi elementare per combustione» e «Idrati e analisi per riscaldamento»
 c-mc: 7.333*12.011/44.009
 c-mh: 3.002*2.016/18.015
 c-mo: 5.000-mc-mh
@@ -121,11 +121,11 @@ Il numero di molecole d'acqua si determina scaldando il cristallo fino a elimina
 ::: esercizio Un rapporto non intero [medio]
 Un'analisi dà moli di carbonio e idrogeno nel rapporto 1 : 1,33. Quale formula minima va scritta, e perché arrotondare a 1 : 1 sarebbe un errore?
 >>> soluzione
-Un rapporto di 1,33 corrisponde a 4/3: moltiplicando per tre si ottiene 3 : 4, cioè $\mathrm{C_3H_4}$. Arrotondare a 1 : 1 introdurrebbe un errore del 33% sull'idrogeno, molto più grande dell'incertezza di un'analisi elementare.
+Un rapporto di 1,33 corrisponde a 4/3: moltiplicando per tre si ottiene 3 : 4, cioè $\mathrm{C_3H_4}$. Arrotondare a 1 : 1 introdurrebbe un errore del 25% sull'idrogeno, molto più grande dell'incertezza di un'analisi elementare.
 :::
 
 ::: esercizio Il glucosio [base]
 Quale massa di anidride carbonica e d'acqua si ottiene bruciando completamente 5,000 milligrammi di glucosio?
 >>> soluzione
-Il glucosio ha la stessa composizione percentuale del residuo di Bastien, perché ha la stessa formula minima. Si ottengono quindi gli stessi 7,333 milligrammi di anidride carbonica e 3,002 milligrammi d'acqua: la combustione da sola non distingue le sostanze con la stessa formula minima.
+Il glucosio ha la stessa composizione percentuale del residuo di Bastien, perché ha la stessa formula minima. Si ottengono quindi 7,329 milligrammi di anidride carbonica e 3,000 milligrammi d'acqua, i valori del residuo entro l'incertezza della misura: la combustione da sola non distingue le sostanze con la stessa formula minima.
 :::

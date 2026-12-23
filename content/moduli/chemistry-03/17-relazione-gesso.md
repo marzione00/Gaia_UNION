@@ -7,7 +7,7 @@ livello: approfondisci
 minuti: 90
 luogo: sito:miniera-abbandonata
 concetti: idrati e acqua di cristallizzazione; formula minima; massa molare; cifre significative nei calcoli molari; composizione percentuale
-fonti: D. A. Skoog, D. M. West, F. J. Holler, S. R. Crouch, Fundamentals of Analytical Chemistry, 9ª edizione, Brooks/Cole, 2014, capitoli sull'analisi gravimetrica e sul trattamento statistico dei dati; W. M. Haynes (a cura di), CRC Handbook of Chemistry and Physics, 97ª edizione, CRC Press, 2016, voce «calcium sulfate dihydrate»; Libro della galassia, capitolo «Mole e quantità di sostanza», paragrafo «Idrati»
+fonti: D. A. Skoog, D. M. West, F. J. Holler, S. R. Crouch, Fundamentals of Analytical Chemistry, 9ª edizione, Brooks/Cole, 2014, capitoli sull'analisi gravimetrica e sul trattamento statistico dei dati; W. M. Haynes (a cura di), CRC Handbook of Chemistry and Physics, 97ª edizione, CRC Press, 2016, voce «calcium sulfate dihydrate»; Libro della galassia, capitolo «Mole e quantità di sostanza», paragrafo «Idrati e analisi per riscaldamento»
 c-ms: 136.14
 c-mw: 18.015
 c-x1: (1.2034-0.9513)/mw/(0.9513/ms)
