@@ -34,7 +34,7 @@ Once the tap is closed, the cold air receives heat from the glass and slowly ret
 
 Paloma explains to Fatou how to obtain $\gamma$ from the two readings. Let us follow a portion of air that stays in the demijohn from beginning to end. In the first phase, the adiabatic expansion, the portion goes from the pressure $p_0 + \rho g h_1$ to the pressure of the laboratory $p_0$, and its temperature drops. In the second phase, at constant volume, it returns to the initial temperature, and its pressure rises to $p_0 + \rho g h_2$.
 
-The initial state and the final state of the portion are at the same temperature: they are connected by an isothermal. Comparing the adiabatic and the isothermal between the same pressures, and using the fact that the differences in pressure are small compared with $p_0$, we obtain an extremely simple relation:
+The initial state and the final state of the portion are at the same temperature: they are connected by an isotherm. Comparing the adiabat and the isotherm between the same pressures, and using the fact that the differences in pressure are small compared with $p_0$, we obtain an extremely simple relation:
 
 $$\gamma \approx \frac{h_1}{h_1 - h_2}.$$
 

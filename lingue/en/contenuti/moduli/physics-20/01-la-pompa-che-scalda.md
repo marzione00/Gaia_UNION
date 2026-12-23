@@ -68,13 +68,13 @@ The isothermal transformation takes place at constant temperature, and is a bran
 
 $$Q = W = nRT\,\ln\frac{V_f}{V_i}.$$
 
-A very slow compression, in a cylinder that exchanges heat well with its surroundings, comes close to an isothermal.
+A very slow compression, in a cylinder that exchanges heat well with its surroundings, comes close to an isotherm.
 
 The adiabatic transformation takes place without exchanges of heat, $Q = 0$. All the work is done at the expense of the internal energy, or feeds it: a gas that expands adiabatically cools down, one that is compressed warms up. For an ideal gas, in a quasi-static adiabatic transformation,
 
 $$pV^\gamma = \text{constant}, \qquad \gamma = \frac{C_{P,m}}{C_{V,m}}.$$
 
-On the plane the adiabatic curve drops more steeply than the isothermal, because during the expansion the pressure falls both because of the increase in volume and because of the cooling.
+On the plane the adiabatic curve drops more steeply than the isotherm, because during the expansion the pressure falls both because of the increase in volume and because of the cooling.
 
 ## How much the air in the pump heats up {#conto}
 
@@ -82,7 +82,7 @@ Fatou uses the formulas. The air of the modules is at 295 K and 100 kPa, with $\
 
 $$T_2 = 295 \times 3^{0.4/1.4} \approx {{t2|0}}\ \text{K},$$
 
-about {{t2c|0}} °C. The air that enters the ball, at the end of every stroke, is much hotter than the pump, and heats it little by little. If instead Fatou pumped very slowly, leaving the air time to give up heat to the walls, the compression would come close to an isothermal, and the pump would stay almost cold.
+about {{t2c|0}} °C. The air that enters the ball, at the end of every stroke, is much hotter than the pump, and heats it little by little. If instead Fatou pumped very slowly, leaving the air time to give up heat to the walls, the compression would come close to an isotherm, and the pump would stay almost cold.
 
 ## The compressor of the airlock {#camera}
 
@@ -117,5 +117,5 @@ The work done by the gas is $nRT\ln(V_f/V_i) = pV\ln(1/3) \approx -{{wib|0}}$ J.
 ::: esercizio Adiabatic and isothermal [medio]
 Starting from the same state, a gas expands to twice its volume once isothermally and once adiabatically. In which case is the final pressure lower? Why?
 >>> soluzione
-In the adiabatic: the gas cools as it expands, and the pressure falls both because of the increase in volume and because of the decrease in temperature. In the isothermal the pressure is only halved.
+In the adiabat: the gas cools as it expands, and the pressure falls both because of the increase in volume and because of the decrease in temperature. In the isotherm the pressure is only halved.
 :::

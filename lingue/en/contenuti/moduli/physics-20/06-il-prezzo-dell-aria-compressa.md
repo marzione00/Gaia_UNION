@@ -7,7 +7,7 @@ livello: applica
 minuti: 35
 luogo: sito:miniera
 concetti: adiabatic processes; isothermal processes; thermodynamic work; entropy production and quality of energy; first law of thermodynamics
-fonti: Book of the galaxy, chapter “Thermodynamics and efficiency”, paragraphs “Elementary transformations” and “Four ideal processes read on the $p$–$V$ plane”
+fonti: Book of the galaxy, chapter “Thermodynamics and efficiency”, paragraphs “Elementary transformations” and “Four ideal processes read on the p–V plane”
 c-wi: 1e5*ln(7)/1000
 c-wa: 3.5*1e5*(7^(0.4/1.4)-1)/1000
 c-we: 3.5*1e5*(7^(0.4/1.4)-1)/0.75/1000
@@ -26,7 +26,7 @@ Tendai Moyo, who has to share the energy of the power station among all the uses
 
 ## The compression {#compressione}
 
-The compressor draws in a cubic metre of the tunnel’s air, at 100 kPa and 295 K, and takes it to 700 kPa. If it could compress it slowly, keeping it at constant temperature, the work needed would be that of an isothermal:
+The compressor draws in a cubic metre of the tunnel’s air, at 100 kPa and 295 K, and takes it to 700 kPa. If it could compress it slowly, keeping it at constant temperature, the work needed would be that of an isotherm:
 
 $$W_\text{iso} = p_1V_1\ln\frac{p_2}{p_1} = 10^5 \times 1 \times \ln 7 \approx {{wi|0}}\ \text{kJ}.$$
 
@@ -85,7 +85,7 @@ $W = p_1V_1\ln 4 = 10^5 \times \ln 4 \approx 139$ kJ.
 ::: esercizio The two-stage compressor [medio]
 Many compressors work in two stages, with a cooling of the air between the first and the second. Why does this reduce the work needed?
 >>> soluzione
-Cooling the air between the stages brings the whole compression closer to an isothermal, which requires less work than a single adiabatic compression up to the final pressure: on the $p$–$V$ plane the area under the curve is smaller.
+Cooling the air between the stages brings the whole compression closer to an isotherm, which requires less work than a single adiabatic compression up to the final pressure: on the $p$–$V$ plane the area under the curve is smaller.
 :::
 
 ::: esercizio The loss of the tank [medio]

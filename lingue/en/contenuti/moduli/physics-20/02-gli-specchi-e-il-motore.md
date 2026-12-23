@@ -29,7 +29,7 @@ Tendai Moyo, the engineer of the power station, takes Fatou Ndiaye on a tour amo
 
 A heat engine is a machine that works in a cycle: a working fluid, a gas or a vapour, goes through a series of transformations and returns to its initial state. At the end of every cycle the internal energy of the fluid is the same as at the beginning, and by the first law the net work done in the cycle is equal to the net heat received. On the pressure–volume plane the cycle is a closed curve, and the net work is the area enclosed.
 
-In the Stirling engine the fluid is hydrogen or helium, enclosed in the engine and never replaced. In every cycle the gas is heated and expands while it is in contact with the hot head, then passes through a regenerator, a metal sponge that takes heat from it and keeps it for the next cycle; it is compressed while it is in contact with the cold part, where it gives up heat, and finally goes back through the regenerator, which returns the stored heat to it. In the ideal case the cycle is made of two isothermals and two isochorics.
+In the Stirling engine the fluid is hydrogen or helium, enclosed in the engine and never replaced. In every cycle the gas is heated and expands while it is in contact with the hot head, then passes through a regenerator, a metal sponge that takes heat from it and keeps it for the next cycle; it is compressed while it is in contact with the cold part, where it gives up heat, and finally goes back through the regenerator, which returns the stored heat to it. In the ideal case the cycle is made of two isotherms and two isochores.
 
 ## Efficiency {#rendimento}
 
@@ -53,7 +53,7 @@ On Earth, in 2008, an experimental system with a parabolic dish and a Stirling e
 
 ## The Carnot cycle on the plane {#piano}
 
-For Fatou, Tendai draws the ideal Carnot cycle on the pressure–volume plane. It is made of four stretches. In the first the gas expands slowly in contact with the hot reservoir, at temperature $T_h$, and receives the heat $Q_h$: it is an isothermal. In the second the gas, insulated, goes on expanding and cools down to $T_c$: it is an adiabatic. In the third the gas is compressed slowly in contact with the cold reservoir and gives up to it the heat $Q_c$: another isothermal. In the fourth, insulated again, it is compressed until it returns to $T_h$ and to the initial state.
+For Fatou, Tendai draws the ideal Carnot cycle on the pressure–volume plane. It is made of four stretches. In the first the gas expands slowly in contact with the hot reservoir, at temperature $T_h$, and receives the heat $Q_h$: it is an isotherm. In the second the gas, insulated, goes on expanding and cools down to $T_c$: it is an adiabat. In the third the gas is compressed slowly in contact with the cold reservoir and gives up to it the heat $Q_c$: another isotherm. In the fourth, insulated again, it is compressed until it returns to $T_h$ and to the initial state.
 
 The cycle exchanges heat only at the two extreme temperatures, and always between bodies at the same temperature, without jumps: this is what makes it reversible and gives it the greatest efficiency. The price is slowness. A true Carnot engine, to exchange heat without differences in temperature, would have to work infinitely slowly, and would produce zero power. Real engines give up part of the efficiency to obtain power.
 

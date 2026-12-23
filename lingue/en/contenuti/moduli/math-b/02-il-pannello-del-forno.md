@@ -7,7 +7,7 @@ livello: applica
 minuti: 45
 luogo: sito:miniera
 concetti: existence of a root; uniqueness and strict monotonicity; bisection method; interval containing the root; maximum error of the midpoint; stopping criterion; number of steps needed; sign computed with rounded values
-fonti: Matematica di base, course book, in-depth section “Existence, uniqueness and approximation”, paragraph “Bisection: an interval that certifies the answer”, and worked exercises B.04 and B.05; for the Stefan-Boltzmann constant, $5.67\cdot10^{-8}$ W/(m²·K⁴), CODATA; the data of the panel are invented
+fonti: Matematica di base, course book, in-depth section “Existence, uniqueness and approximation”, paragraph “Bisection: an interval that certifies the answer”, and worked exercises B.04 and B.05; for the Stefan-Boltzmann constant, 5.67 × 10⁻⁸ W/(m²·K⁴), CODATA; the data of the panel are invented
 ---
 ## The glass furnace {#forno}
 

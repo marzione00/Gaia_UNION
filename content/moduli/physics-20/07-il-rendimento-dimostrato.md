@@ -7,7 +7,7 @@ livello: approfondisci
 minuti: 45
 luogo: raro:arco
 concetti: trasformazioni adiabatiche; ciclo di Carnot; motori termici e rendimento; secondo principio; entropia di Clausius; trasformazioni isoterme
-fonti: Libro della galassia, capitolo «Termodinamica e rendimento», paragrafi «Quattro processi ideali letti sul piano $p$–$V$» e «Cicli, motori, frigoriferi e pompe di calore»
+fonti: Libro della galassia, capitolo «Termodinamica e rendimento», paragrafi «Quattro processi ideali letti sul piano p–V» e «Cicli, motori, frigoriferi e pompe di calore»
 c-ec: (1-340/993)*100
 c-rv: (993/340)^(1/(1.4-1))
 ---

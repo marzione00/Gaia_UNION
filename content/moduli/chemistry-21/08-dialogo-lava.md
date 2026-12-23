@@ -7,7 +7,7 @@ livello: applica
 minuti: 30
 luogo: raro:lava
 concetti: acidi e basi forti; acidi deboli e costante di acidità; acidi e basi di Lewis; acidi poliprotici e acido carbonico; pH e pOH; diluizione e pH
-fonti: Libro della galassia, capitolo «Acidi, basi e pH», paragrafi sugli acidi forti, sugli acidi deboli e su Lewis; costanti di acidità a 25 °C da tabelle standard di chimica analitica (anidride solforosa $\mathrm{p}K_1 \approx 1{,}86$, anidride carbonica $\mathrm{p}K_1 \approx 6{,}35$)
+fonti: Libro della galassia, capitolo «Acidi, basi e pH», paragrafi sugli acidi forti, sugli acidi deboli e su Lewis; costanti di acidità a 25 °C da tabelle standard di chimica analitica (anidride solforosa pK₁ ≈ 1,86, anidride carbonica pK₁ ≈ 6,35)
 c-ka1s: 10^(-1.86)
 c-xs: (-ka1s+sqrt(ka1s^2+4*ka1s*0.01))/2
 c-phs: -log10(xs)

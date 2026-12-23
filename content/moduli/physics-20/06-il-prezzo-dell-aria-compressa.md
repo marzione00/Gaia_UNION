@@ -7,7 +7,7 @@ livello: applica
 minuti: 35
 luogo: sito:miniera
 concetti: trasformazioni adiabatiche; trasformazioni isoterme; lavoro termodinamico; produzione di entropia e qualità dell'energia; primo principio della termodinamica
-fonti: Libro della galassia, capitolo «Termodinamica e rendimento», paragrafi «Trasformazioni elementari» e «Quattro processi ideali letti sul piano $p$–$V$»
+fonti: Libro della galassia, capitolo «Termodinamica e rendimento», paragrafi «Trasformazioni elementari» e «Quattro processi ideali letti sul piano p–V»
 c-wi: 1e5*ln(7)/1000
 c-wa: 3.5*1e5*(7^(0.4/1.4)-1)/1000
 c-we: 3.5*1e5*(7^(0.4/1.4)-1)/0.75/1000

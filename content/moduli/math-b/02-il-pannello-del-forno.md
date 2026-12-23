@@ -7,7 +7,7 @@ livello: applica
 minuti: 45
 luogo: sito:miniera
 concetti: esistenza di una radice; unicità e monotonia stretta; metodo di bisezione; intervallo che contiene la radice; errore massimo del punto medio; criterio di arresto; numero di passi necessari; segno calcolato con valori arrotondati
-fonti: Matematica di base, dispensa del corso, approfondimento «Esistenza, unicità e approssimazione», paragrafo «Bisezione: un intervallo che certifica la risposta», ed esercizi svolti B.04 e B.05; per la costante di Stefan e Boltzmann, $5{,}67\cdot10^{-8}$ W/(m²·K⁴), il CODATA; i dati del pannello sono di fantasia
+fonti: Matematica di base, dispensa del corso, approfondimento «Esistenza, unicità e approssimazione», paragrafo «Bisezione: un intervallo che certifica la risposta», ed esercizi svolti B.04 e B.05; per la costante di Stefan e Boltzmann, 5,67 × 10⁻⁸ W/(m²·K⁴), il CODATA; i dati del pannello sono di fantasia
 ---
 ## Il forno del vetro {#forno}
 

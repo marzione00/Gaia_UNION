@@ -25,7 +25,7 @@ Carnot reasoned with the theory of caloric, according to which heat is an indest
 
 ## Clapeyron and the drawing of the cycle {#clapeyron}
 
-In 1834 the engineer Émile Clapeyron took up Carnot’s ideas and translated them into mathematics. It was he who represented the cycle on the pressure–volume plane, with the two isothermals and the two adiabatics, and showed that the work is the area enclosed by the curve. The diagram that today accompanies every lesson on the Carnot cycle is his. Thanks to Clapeyron’s article Carnot’s ideas survived, even if few people were reading them yet.
+In 1834 the engineer Émile Clapeyron took up Carnot’s ideas and translated them into mathematics. It was he who represented the cycle on the pressure–volume plane, with the two isotherms and the two adiabats, and showed that the work is the area enclosed by the curve. The diagram that today accompanies every lesson on the Carnot cycle is his. Thanks to Clapeyron’s article Carnot’s ideas survived, even if few people were reading them yet.
 
 ## Kelvin and Clausius {#kelvin}
 

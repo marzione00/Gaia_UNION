@@ -27,13 +27,13 @@ The entries follow the path of the planet’s modules: the first law and the tra
 
 **Quasi-static transformation.** A transformation so slow that the system goes through a succession of states of equilibrium.
 
-**Isochoric.** A transformation at constant volume: the work is zero and the heat all goes into internal energy.
+**Isochoric process.** A transformation at constant volume: the work is zero and the heat all goes into internal energy.
 
-**Isobaric.** A transformation at constant pressure: the work is $p\,\Delta V$.
+**Isobaric process.** A transformation at constant pressure: the work is $p\,\Delta V$.
 
-**Isothermal.** A transformation at constant temperature; for an ideal gas the heat received is equal to the work done.
+**Isothermal process.** A transformation at constant temperature; for an ideal gas the heat received is equal to the work done.
 
-**Adiabatic.** A transformation without exchanges of heat; for an ideal gas, if it is quasi-static, $pV^\gamma$ is constant. *Common misunderstanding:* thinking that without heat the temperature stays constant; in adiabatics it changes, because the internal energy changes.
+**Adiabatic process.** A transformation without exchanges of heat; for an ideal gas, if it is quasi-static, $pV^\gamma$ is constant. *Common misunderstanding:* thinking that without heat the temperature stays constant; in adiabatic transformations it changes, because the internal energy changes.
 
 **Ratio of the specific heats.** The ratio $\gamma = C_P/C_V$: 5/3 for monatomic gases, 7/5 for diatomic ones.
 
@@ -45,7 +45,7 @@ The entries follow the path of the planet’s modules: the first law and the tra
 
 **Efficiency.** The ratio between the work done and the heat received from the hot reservoir, $\eta = W/Q_h$.
 
-**Carnot cycle.** The reversible cycle made of two isothermals and two adiabatics; its efficiency, $1 - T_c/T_h$, is the greatest possible between two temperatures.
+**Carnot cycle.** The reversible cycle made of two isotherms and two adiabats; its efficiency, $1 - T_c/T_h$, is the greatest possible between two temperatures.
 
 **Reversible machine.** An ideal machine that can also work backwards without leaving a trace in the surroundings. No real machine is completely reversible.
 
