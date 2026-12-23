@@ -1,7 +1,7 @@
 ---
 id: m13
 titolo: Il carbonio tetraedrico
-sottotitolo: Come nel 1874 due giovani chimici dedussero la forma tetraedrica del carbonio da cristalli che ruotano la luce, sessant'anni prima che qualcuno potesse vedere una molecola, raccontata nella foresta pietrificata di {{pianeta}}
+sottotitolo: Come nel 1874 due giovani chimici dedussero la forma tetraedrica del carbonio da cristalli che ruotano la luce, quasi quarant'anni prima che qualcuno potesse vedere dove stanno gli atomi, raccontata nella foresta pietrificata di {{pianeta}}
 tipo: scoperta
 livello: base
 minuti: 35

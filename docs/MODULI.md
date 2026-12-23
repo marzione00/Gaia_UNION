@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.868.402 parole, di cui 426.978 negli esercizi e nelle domande di autovalutazione (15%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.868.403 parole, di cui 426.978 negli esercizi e nelle domande di autovalutazione (15%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -48,7 +48,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 55. Periodicità e carica efficace | 20 | 18 | 6 | 22.543 | 13% | 56 | 910 |
 | 56. Legame ionico e interazioni elettrostatiche | 20 | 18 | 6 | 22.366 | 13% | 56 | 905 |
 | 57. Legame covalente ed energia di legame | 20 | 18 | 6 | 22.571 | 14% | 57 | 910 |
-| 58. Geometria molecolare e VSEPR | 20 | 18 | 6 | 22.702 | 13% | 58 | 880 |
+| 58. Geometria molecolare e VSEPR | 20 | 18 | 6 | 22.703 | 13% | 58 | 880 |
 | 59. Forze intermolecolari | 20 | 18 | 6 | 22.456 | 14% | 55 | 885 |
 | 60. Gas e stato aeriforme | 20 | 18 | 6 | 22.389 | 13% | 57 | 900 |
 | 61. Stati della materia e transizioni | 20 | 18 | 6 | 22.329 | 13% | 55 | 900 |
@@ -1359,8 +1359,8 @@ Concetti: gruppi di elettroni e notazione AXE; modello VSEPR; disposizioni linea
 | 02 | Coppie solitarie, legami multipli, cinque e sei gruppi | Capitolo di campo | Applica | 65 | 1673 | 93 | Statio tempestatum Isra |
 | 03 | Forma, polarità e orbitali ibridi | Capitolo di campo | Approfondisci | 70 | 1631 | 62 | Excubitorium Vermar |
 | 04 | Il getto e la bacchetta | Esperimento sul campo | Base | 35 | 1053 | 108 | Excubitorium Arto |
-| 05 | La tabella degli angoli | Lettura di dati | Applica | 40 | 1047 | 94 | Pharus Rais |
-| 06 | I sacchi a pelo attorno alla stufa | Analogia guidata | Base | 25 | 965 | 113 | Spelunca Rinpe |
+| 05 | La tabella degli angoli | Lettura di dati | Applica | 40 | 1051 | 94 | Pharus Rais |
+| 06 | I sacchi a pelo attorno alla stufa | Analogia guidata | Base | 25 | 960 | 113 | Spelunca Rinpe |
 | 07 | La formula scritta su una riga | Errore del colono | Base | 30 | 945 | 130 | Pharus Sever |
 | 08 | Tre forme per il trifluoruro di cloro | Dialogo | Applica | 35 | 1017 | 106 | Castrum primae expeditionis |
 | 09 | Perché gli ibridi si allargano oltre novanta gradi | Dimostrazione | Approfondisci | 45 | 1084 | 71 | Excubitorium Lise |
@@ -1368,12 +1368,12 @@ Concetti: gruppi di elettroni e notazione AXE; modello VSEPR; disposizioni linea
 | 11 | Lo spettrometro a microonde | Biografia di uno strumento | Applica | 40 | 1102 | 63 | Observatorium Nese |
 | 12 | Quanto è acida la pioggia sotto il pennacchio | Stima di Fermi | Applica | 40 | 1019 | 89 | Lacus ignis Pemi |
 | 13 | Il carbonio tetraedrico | Storia di una scoperta | Base | 35 | 1145 | 196 | Silva lapidea Noros |
-| 14 | Un gas apolare che scalda il pianeta | Ponte fra discipline | Approfondisci | 45 | 1035 | 131 | Monolithus Silul |
+| 14 | Un gas apolare che scalda il pianeta | Ponte fra discipline | Approfondisci | 45 | 1036 | 131 | Monolithus Silul |
 | 15 | Le serre durante l'eruzione | Cronaca della colonia | Applica | 40 | 1107 | 114 | Domus vitreae Vari |
 | 16 | Le parole della forma | Glossario ragionato | Base | 25 | 1050 | 171 | base delle stazioni |
 | 17 | Due gas in una siringa | Relazione di campo | Applica | 45 | 1012 | 90 | Domus vitreae Case |
 | 18 | Dove il modello VSEPR si ferma | Modello e limiti | Approfondisci | 45 | 1016 | 123 | Naufragium Elar |
-| 19 | Sintesi della geometria molecolare | Sintesi | Base | 25 | 1020 | 78 | Vena Peton |
+| 19 | Sintesi della geometria molecolare | Sintesi | Base | 25 | 1021 | 78 | Vena Peton |
 | 20 | Problemi | Banca di problemi | Applica | 90 | 1183 | 863 | base delle stazioni |
 
 ## 59. Forze intermolecolari

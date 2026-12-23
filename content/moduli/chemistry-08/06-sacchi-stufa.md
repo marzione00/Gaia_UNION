@@ -19,7 +19,7 @@ Con due sacchi a pelo, i due dormienti si mettono da parti opposte della stufa, 
 
 ## La terza dimensione {#terza}
 
-La croce, però, è la soluzione per un pavimento. Tuulikki chiede alla squadra di immaginare una camera sferica, in cui i dormienti potessero galleggiare attorno alla stufa in qualunque direzione. Con quattro persone, la croce smetterebbe di essere la soluzione migliore, perché due dormienti potrebbero sollevarsi sopra il piano e due abbassarsi, e tutti si allontanerebbero dai vicini. La disposizione finale è il tetraedro, con angoli di 109,5 gradi invece di 90. Le molecole vivono nello spazio, e per questo il metano è un tetraedro e non una croce piatta. L'analogia del pavimento, utile per due e tre gruppi, mostra proprio con quattro il suo primo limite: ricorda che gli elettroni hanno tre dimensioni a disposizione.
+La croce, però, è la soluzione per un pavimento. Tuulikki chiede alla squadra di immaginare una camera sferica, in cui i dormienti potessero galleggiare attorno alla stufa in qualunque direzione. Con quattro persone, la croce smetterebbe di essere la soluzione migliore, perché due dormienti potrebbero sollevarsi sopra il piano e due abbassarsi, e tutti si allontanerebbero dai vicini. La disposizione finale è il tetraedro, con angoli di 109,5 gradi invece di 90. Le molecole vivono nello spazio, e per questo il metano è un tetraedro. L'analogia del pavimento, utile per due e tre gruppi, mostra proprio con quattro il suo primo limite: ricorda che gli elettroni hanno tre dimensioni a disposizione.
 
 ## Lo zaino ingombrante {#zaino}
 
