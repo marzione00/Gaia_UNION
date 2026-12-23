@@ -6,12 +6,12 @@ Il programma dei moduli chiede venti moduli per pianeta scritti per quel pianeta
 
 ## Quanto è grande il programma
 
-I 125 pianeti con moduli portano 2365 moduli e 2.868.052 parole, di cui 426.927 nell'autovalutazione (15%), con 8539 esercizi e domande di controllo, 19.004 sezioni e 102.890 minuti di lavoro dichiarati. Le 30 aree della galassia hanno tutte almeno un pianeta con moduli.
+I 125 pianeti con moduli portano 2365 moduli e 2.868.059 parole, di cui 426.927 nell'autovalutazione (15%), con 8539 esercizi e domande di controllo, 19.004 sezioni e 102.890 minuti di lavoro dichiarati. Le 30 aree della galassia hanno tutte almeno un pianeta con moduli.
 
 | Disciplina | Pianeti | Moduli | Parole | Autovalutazione | Esercizi | Concetti distinti |
 |---|---:|---:|---:|---:|---:|---:|
 | Matematica | 25 | 450 | 559.260 | 14% | 1702 | 466 |
-| Fisica | 40 | 720 | 895.291 | 14% | 2658 | 597 |
+| Fisica | 40 | 720 | 895.298 | 14% | 2658 | 597 |
 | Chimica | 25 | 497 | 570.572 | 15% | 1639 | 437 |
 | Biologia | 35 | 698 | 842.929 | 17% | 2540 | 711 |
 
@@ -92,7 +92,7 @@ Parole del modulo più corto e del più lungo nell'ultima colonna.
 | 46. Cariche e campo elettrico | Fisica | 18 | 16 | 22.120 | 14% | 68 | 16 | 17 | 608 / 1533 |
 | 47. Potenziale ed energia elettrica | Fisica | 18 | 16 | 22.344 | 14% | 73 | 16 | 17 | 762 / 1699 |
 | 48. Circuiti e legge di Ohm | Fisica | 18 | 16 | 22.266 | 14% | 81 | 16 | 17 | 737 / 1596 |
-| 49. Induzione elettromagnetica | Fisica | 18 | 16 | 22.141 | 13% | 82 | 16 | 17 | 659 / 1718 |
+| 49. Induzione elettromagnetica | Fisica | 18 | 16 | 22.148 | 13% | 82 | 16 | 17 | 659 / 1718 |
 | 50. Fotoni ed energia quantizzata | Fisica | 18 | 16 | 22.127 | 14% | 86 | 16 | 17 | 754 / 1548 |
 | 51. Materia, proprietà e densità | Chimica | 19 | 17 | 22.441 | 16% | 48 | 20 | 18 | 930 / 1899 |
 | 52. Atomi, isotopi e massa media | Chimica | 20 | 18 | 22.790 | 14% | 48 | 20 | 19 | 736 / 1701 |

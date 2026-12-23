@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.868.052 parole, di cui 426.927 negli esercizi e nelle domande di autovalutazione (15%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.868.059 parole, di cui 426.927 negli esercizi e nelle domande di autovalutazione (15%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -114,7 +114,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 46. Cariche e campo elettrico | 18 | 16 | 6 | 22.120 | 14% | 68 | 745 |
 | 47. Potenziale ed energia elettrica | 18 | 16 | 6 | 22.344 | 14% | 73 | 740 |
 | 48. Circuiti e legge di Ohm | 18 | 16 | 6 | 22.266 | 14% | 81 | 740 |
-| 49. Induzione elettromagnetica | 18 | 16 | 6 | 22.141 | 13% | 82 | 740 |
+| 49. Induzione elettromagnetica | 18 | 16 | 6 | 22.148 | 13% | 82 | 740 |
 | 50. Fotoni ed energia quantizzata | 18 | 16 | 6 | 22.127 | 14% | 86 | 715 |
 | 111. Onde elettromagnetiche e pressione della luce | 18 | 16 | 6 | 22.308 | 14% | 91 | 685 |
 | 112. Specchi, lenti e telescopi | 18 | 16 | 6 | 22.374 | 14% | 89 | 685 |
@@ -3175,18 +3175,18 @@ Concetti: campo magnetico e forza di Lorentz; moto di cariche nel campo magnetic
 | 02 | La turbina del fiume | Capitolo di campo | Applica | 55 | 1579 | 141 | Excubitorium Dusol |
 | 03 | Le onde delle antenne | Capitolo di campo | Approfondisci | 60 | 1718 | 172 | Statio tempestatum Tensol |
 | 04 | L'inerzia dell'acqua | Analogia guidata | Base | 25 | 1218 | 149 | Scaturigo Peos |
-| 05 | Il magnete che cade | Esperimento sul campo | Applica | 40 | 1176 | 153 | Domus vitreae Rine |
-| 06 | La luce in un metro quadrato | Stima di Fermi | Applica | 35 | 1139 | 132 | Crater Sami |
+| 05 | Il magnete che cade | Esperimento sul campo | Applica | 40 | 1178 | 153 | Domus vitreae Rine |
+| 06 | La luce in un metro quadrato | Stima di Fermi | Applica | 35 | 1143 | 132 | Crater Sami |
 | 07 | Dalle equazioni alla luce | Dimostrazione | Approfondisci | 45 | 1279 | 120 | Arcus Zaul |
 | 08 | La corrente che si oppone | Errore del colono | Base | 25 | 1101 | 198 | Naufragium Toten |
 | 09 | L'anello di Faraday | Storia di una scoperta | Base | 30 | 1170 | 180 | Observatorium Sera |
 | 10 | La lente del faro | Biografia di uno strumento | Applica | 35 | 1348 | 184 | Pharus Lerza |
 | 11 | Il riflesso sul golfo | Dialogo | Applica | 30 | 1126 | 92 | Pagus Luyamo |
 | 12 | Le righe della lampada | Lettura di dati | Applica | 35 | 1124 | 109 | Castrum primae expeditionis |
-| 13 | La tempesta magnetica | Caso della colonia | Applica | 40 | 1327 | 182 | Excubitorium Tomar |
+| 13 | La tempesta magnetica | Caso della colonia | Applica | 40 | 1329 | 182 | Excubitorium Tomar |
 | 14 | Il confine dei raggi | Modello e limiti | Approfondisci | 40 | 1315 | 122 | Fodina Tento |
 | 15 | La bussola dei batteri | Ponte fra discipline | Approfondisci | 40 | 1150 | 116 | Crustae Rinfen |
-| 16 | I campi della cabina | Scienza e società | Applica | 35 | 1168 | 122 | Scalae Migi |
+| 16 | I campi della cabina | Scienza e società | Applica | 35 | 1167 | 122 | Scalae Migi |
 | 17 | Le parole del campo magnetico | Glossario ragionato | Base | 25 | 880 | 46 | base delle stazioni |
 | 18 | Problemi di magnetismo, induzione e luce su F-24 | Banca di problemi | Applica | 90 | 659 | 510 | base delle stazioni |
 

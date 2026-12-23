@@ -41,7 +41,7 @@ La riflessione totale non perde quasi nulla della luce, a differenza di uno spec
 
 ## Il lampo del faro {#lampo}
 
-Una lente che rimanda tutta la luce in un fascio orizzontale stretto concentra l'energia della lampada in un angolo piccolo, e l'intensità del fascio è molto maggiore di quella che la lampada da sola darebbe nella stessa direzione. La lente del faro di Lerza è divisa in quattro pannelli, e un motore la fa ruotare lentamente intorno alla lampada: il fascio spazza l'orizzonte come il raggio di un orologio, e chi lo guarda dal mare vede un lampo ogni volta che un pannello gli passa davanti. Il numero e il ritmo dei lampi sono la firma del faro, scritta sulle carte nautiche del golfo.
+Una lente che rimanda tutta la luce in un fascio orizzontale stretto concentra l'energia della lampada in un angolo piccolo, e l'intensità del fascio è molto maggiore di quella che la lampada da sola darebbe nella stessa direzione. La lente del faro di Lerza è divisa in quattro pannelli, e un motore la fa ruotare lentamente intorno alla lampada: il fascio spazza l'orizzonte come la lancetta di un orologio, e chi lo guarda dal mare vede un lampo ogni volta che un pannello gli passa davanti. Il numero e il ritmo dei lampi sono la firma del faro, scritta sulle carte nautiche del golfo.
 
 ## Il faro che si alza sull'orizzonte {#miraggio}
 

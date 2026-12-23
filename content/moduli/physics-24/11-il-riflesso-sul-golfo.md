@@ -7,7 +7,7 @@ livello: applica
 minuti: 30
 luogo: villaggio
 concetti: polarizzazione; riflessione, rifrazione e principio di Fermat; onde elettromagnetiche; interferenza e diffrazione
-fonti: Libro della galassia, capitolo «Induzione elettromagnetica», paragrafo «Ottica fisica: interferenza, coerenza e diffrazione», con le sezioni «Fresnel a incidenza normale e angolo di Brewster» e «Polarizzazione: dalla traiettoria del campo ai parametri di Stokes»; il dialogo è di fantasia
+fonti: Libro della galassia, capitolo «Induzione elettromagnetica», paragrafo «Ottica fisica: interferenza, coerenza e diffrazione», con la sezione «Polarizzazione: dalla traiettoria del campo ai parametri di Stokes»; il dialogo è di fantasia
 ---
 ## La scena {#scena}
 
