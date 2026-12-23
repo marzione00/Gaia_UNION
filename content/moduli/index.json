@@ -73079,8 +73079,8 @@
      "Alcuni moduli raccontano come Planck introdusse il quanto quasi controvoglia e come un laser misura le gallerie di una miniera; altri seguono la colonia mentre misura la costante di Planck con diodi di colori diversi, conta i fotoni che arrivano da una lampada lontana, ricostruisce i dati fotoelettrici della prima spedizione, indaga sul vetro che lasciò passare l'ultravioletto in un avamposto e discute in consiglio come illuminare la base senza accecare l'osservatorio. Un glossario delle parole dei quanti e quindici problemi su tre livelli completano il percorso."
     ]
    },
-   "parole": 22127,
-   "autovalutazione": 3145,
+   "parole": 22133,
+   "autovalutazione": 3149,
    "moduli": [
     {
      "id": "m01",
@@ -73089,7 +73089,7 @@
      "tipo": "capitolo",
      "livello": "base",
      "minuti": 55,
-     "parole": 1514,
+     "parole": 1515,
      "autovalutazione": 171,
      "esercizi": 5,
      "sezioni": [
@@ -73122,7 +73122,7 @@
      "tipo": "capitolo",
      "livello": "applica",
      "minuti": 55,
-     "parole": 1506,
+     "parole": 1507,
      "autovalutazione": 101,
      "esercizi": 5,
      "sezioni": [
@@ -73291,8 +73291,8 @@
      "tipo": "dimostrazione",
      "livello": "approfondisci",
      "minuti": 40,
-     "parole": 1208,
-     "autovalutazione": 153,
+     "parole": 1212,
+     "autovalutazione": 157,
      "esercizi": 5,
      "sezioni": [
       "attesa",

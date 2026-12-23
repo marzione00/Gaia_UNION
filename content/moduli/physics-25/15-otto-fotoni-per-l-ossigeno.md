@@ -7,7 +7,7 @@ livello: approfondisci
 minuti: 35
 luogo: sito:serre
 concetti: energia e quantità di moto del fotone; spettri atomici e livelli d'energia; bande nei solidi e tecnologie quantistiche; funzione d'onda e probabilità
-fonti: Libro della galassia, capitolo «Fotoni ed energia quantizzata», paragrafo «La crisi della fisica classica e la nascita dei quanti», sezione «Effetto fotoelettrico: energia discreta della radiazione», e paragrafo «Molecole, solidi, tecnologie e limite classico», sezione «Legami molecolari come interferenza di ampiezze»; i valori misurati nelle serre sono di fantasia
+fonti: Libro della galassia, capitolo «Fotoni ed energia quantizzata», paragrafo «La crisi della fisica classica e la nascita dei quanti», sezione «Effetto fotoelettrico: energia discreta della radiazione», e paragrafo «Molecole, solidi, tecnologie e limite classico»; i valori misurati nelle serre sono di fantasia
 c-pf: round(flux*20)*100
 ---
 ## Le lampade misurate in fotoni {#lampade}

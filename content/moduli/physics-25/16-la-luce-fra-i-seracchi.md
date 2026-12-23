@@ -7,7 +7,7 @@ livello: applica
 minuti: 35
 luogo: raro:seracchi
 concetti: energia e quantità di moto del fotone; spettri atomici e livelli d'energia; bande nei solidi e tecnologie quantistiche
-fonti: Libro della galassia, capitolo «Fotoni ed energia quantizzata», paragrafi «La crisi della fisica classica e la nascita dei quanti» e «Molecole, solidi, tecnologie e limite classico», sezione «Applicazioni della meccanica ondulatoria»; la riunione del consiglio è di fantasia
+fonti: Libro della galassia, capitolo «Fotoni ed energia quantizzata», paragrafi «La crisi della fisica classica e la nascita dei quanti» e «Molecole, solidi, tecnologie e limite classico»; la riunione del consiglio è di fantasia
 c-ry: (590/450)^4
 c-al: 100*albedo
 ---

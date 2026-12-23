@@ -39,7 +39,7 @@ $$hf = E_n - E_m = 13{,}6\ \text{eV}\left(\frac{1}{m^2} - \frac{1}{n^2}\right),$
 
 che è esattamente la formula di Rydberg, con la costante giusta. Il salto da $n = 3$ a $n = 2$ libera $13{,}6\,(1/4 - 1/9) \approx 1{,}89$ eV, cioè un fotone di $1240/1{,}89 \approx 656$ nm. Le righe scure della stella nascono dal processo inverso: atomi nel livello $n = 2$ assorbono i fotoni che hanno proprio l'energia per salire ai livelli superiori.
 
-Il modello dà anche le dimensioni dell'atomo. Il raggio dell'orbita più interna, il raggio di Bohr, vale circa 0,053 nanometri, e le orbite successive crescono come $n^2$: quattro volte per $n = 2$, nove volte per $n = 3$. Un atomo d'idrogeno nel suo stato fondamentale ha quindi un diametro di circa un decimo di nanometro, diecimila volte più piccolo della lunghezza d'onda della luce che emette. Per questo un singolo atomo resta invisibile al microscopio ottico, e le sue dimensioni si misurano soltanto in modo indiretto, per esempio con la diffrazione dei raggi X nei cristalli.
+Il modello dà anche le dimensioni dell'atomo. Il raggio dell'orbita più interna, il raggio di Bohr, vale circa 0,053 nanometri, e le orbite successive crescono come $n^2$: quattro volte per $n = 2$, nove volte per $n = 3$. Un atomo d'idrogeno nel suo stato fondamentale ha quindi un diametro di circa un decimo di nanometro, migliaia di volte più piccolo della lunghezza d'onda della luce che emette. Per questo un singolo atomo resta invisibile al microscopio ottico, e le sue dimensioni si misurano soltanto in modo indiretto, per esempio con la diffrazione dei raggi X nei cristalli.
 
 ## I livelli d'energia {#livelli}
 

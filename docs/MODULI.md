@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.868.059 parole, di cui 426.927 negli esercizi e nelle domande di autovalutazione (15%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.868.065 parole, di cui 426.931 negli esercizi e nelle domande di autovalutazione (15%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -115,7 +115,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 47. Potenziale ed energia elettrica | 18 | 16 | 6 | 22.344 | 14% | 73 | 740 |
 | 48. Circuiti e legge di Ohm | 18 | 16 | 6 | 22.266 | 14% | 81 | 740 |
 | 49. Induzione elettromagnetica | 18 | 16 | 6 | 22.148 | 13% | 82 | 740 |
-| 50. Fotoni ed energia quantizzata | 18 | 16 | 6 | 22.127 | 14% | 86 | 715 |
+| 50. Fotoni ed energia quantizzata | 18 | 16 | 6 | 22.133 | 14% | 86 | 715 |
 | 111. Onde elettromagnetiche e pressione della luce | 18 | 16 | 6 | 22.308 | 14% | 91 | 685 |
 | 112. Specchi, lenti e telescopi | 18 | 16 | 6 | 22.374 | 14% | 89 | 685 |
 | 113. Interferenza e interferometri | 18 | 16 | 6 | 22.504 | 13% | 72 | 695 |
@@ -3198,13 +3198,13 @@ Concetti: radiazione di corpo nero e ipotesi di Planck; effetto fotoelettrico; e
 
 | N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
 |---:|---|---|---|---:|---:|---:|---|
-| 01 | Il calore che brilla | Capitolo di campo | Base | 55 | 1514 | 171 | Colonia Nera |
-| 02 | Le righe della stella | Capitolo di campo | Applica | 55 | 1506 | 101 | Observatorium Elra |
+| 01 | Il calore che brilla | Capitolo di campo | Base | 55 | 1515 | 171 | Colonia Nera |
+| 02 | Le righe della stella | Capitolo di campo | Applica | 55 | 1507 | 101 | Observatorium Elra |
 | 03 | Le onde degli elettroni | Capitolo di campo | Approfondisci | 60 | 1548 | 137 | Excubitorium Solca |
 | 04 | Le canne dei penitenti | Analogia guidata | Base | 25 | 1083 | 92 | Paenitentes Corbe |
 | 05 | I diodi delle serre di Seis | Esperimento sul campo | Applica | 40 | 1165 | 193 | Domus vitreae Seis |
 | 06 | I fotoni oltre il cratere | Stima di Fermi | Applica | 30 | 1197 | 187 | Crater Terqua |
-| 07 | Il conto dietro il masso | Dimostrazione | Approfondisci | 40 | 1208 | 153 | Saxum Gios |
+| 07 | Il conto dietro il masso | Dimostrazione | Approfondisci | 40 | 1212 | 157 | Saxum Gios |
 | 08 | Il rivelatore che ignorava la lampada | Errore del colono | Base | 25 | 1130 | 133 | Naufragium Elmar |
 | 09 | Il quanto controvoglia | Storia di una scoperta | Base | 30 | 1303 | 174 | Pharus Verli |
 | 10 | Lo scanner delle gallerie | Biografia di uno strumento | Applica | 35 | 1236 | 156 | Fodina Sepa |

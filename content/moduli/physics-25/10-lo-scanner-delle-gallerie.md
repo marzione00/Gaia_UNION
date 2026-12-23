@@ -7,7 +7,7 @@ livello: applica
 minuti: 35
 luogo: sito:miniera
 concetti: spettri atomici e livelli d'energia; energia e quantità di moto del fotone; bande nei solidi e tecnologie quantistiche
-fonti: Libro della galassia, capitolo «Fotoni ed energia quantizzata», paragrafo «Tre dimensioni, momento angolare e atomi», sezione «Transizioni e regole di selezione», e paragrafo «Molecole, solidi, tecnologie e limite classico», sezione «Applicazioni della meccanica ondulatoria»
+fonti: Libro della galassia, capitolo «Fotoni ed energia quantizzata», paragrafi «Tre dimensioni, momento angolare e atomi» e «Molecole, solidi, tecnologie e limite classico»
 c-kt: 8.617e-5*T
 c-ex: 1.17/(8.617e-5*T)
 ---

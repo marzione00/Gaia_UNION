@@ -7,7 +7,7 @@ livello: applica
 minuti: 30
 luogo: raro:cristalli
 concetti: bande nei solidi e tecnologie quantistiche; energia e quantità di moto del fotone; spettri atomici e livelli d'energia; spin e principio di esclusione
-fonti: Libro della galassia, capitolo «Fotoni ed energia quantizzata», paragrafo «Molecole, solidi, tecnologie e limite classico», con le sezioni «Dagli atomi alle bande nei solidi» e «Applicazioni della meccanica ondulatoria»; il dialogo è di fantasia
+fonti: Libro della galassia, capitolo «Fotoni ed energia quantizzata», paragrafo «Molecole, solidi, tecnologie e limite classico»; il dialogo è di fantasia
 ---
 ## La scena {#scena}
 
