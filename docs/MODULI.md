@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.868.050 parole, di cui 426.927 negli esercizi e nelle domande di autovalutazione (15%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.868.052 parole, di cui 426.927 negli esercizi e nelle domande di autovalutazione (15%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -113,7 +113,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 45. Termodinamica e rendimento | 18 | 16 | 6 | 22.206 | 13% | 69 | 750 |
 | 46. Cariche e campo elettrico | 18 | 16 | 6 | 22.120 | 14% | 68 | 745 |
 | 47. Potenziale ed energia elettrica | 18 | 16 | 6 | 22.344 | 14% | 73 | 740 |
-| 48. Circuiti e legge di Ohm | 18 | 16 | 6 | 22.264 | 14% | 81 | 740 |
+| 48. Circuiti e legge di Ohm | 18 | 16 | 6 | 22.266 | 14% | 81 | 740 |
 | 49. Induzione elettromagnetica | 18 | 16 | 6 | 22.141 | 13% | 82 | 740 |
 | 50. Fotoni ed energia quantizzata | 18 | 16 | 6 | 22.127 | 14% | 86 | 715 |
 | 111. Onde elettromagnetiche e pressione della luce | 18 | 16 | 6 | 22.308 | 14% | 91 | 685 |
@@ -3154,10 +3154,10 @@ Concetti: corrente elettrica e densità di corrente; velocità di deriva; equazi
 | 08 | La corrente che si consuma | Errore del colono | Base | 25 | 1124 | 179 | Naufragium Marra |
 | 09 | Il libro di Ohm | Storia di una scoperta | Base | 30 | 1286 | 158 | Observatorium Seora |
 | 10 | Il ponte del termometro | Biografia di uno strumento | Applica | 35 | 1238 | 101 | Statio tempestatum Orael |
-| 11 | I guanti riscaldati | Dialogo | Applica | 30 | 1149 | 129 | Domus vitreae Marva |
+| 11 | I guanti riscaldati | Dialogo | Applica | 30 | 1150 | 129 | Domus vitreae Marva |
 | 12 | La linea nelle stagioni | Lettura di dati | Applica | 35 | 1189 | 151 | Castrum primae expeditionis |
 | 13 | La batteria che sembrava carica | Caso della colonia | Applica | 40 | 1191 | 154 | Excubitorium Riar |
-| 14 | Quando Ohm si piega | Modello e limiti | Approfondisci | 40 | 1201 | 143 | Fodina Oraver |
+| 14 | Quando Ohm si piega | Modello e limiti | Approfondisci | 40 | 1202 | 143 | Fodina Oraver |
 | 15 | La corrente che cerca il ghiaccio | Ponte fra discipline | Approfondisci | 40 | 1321 | 232 | Vena Terpe |
 | 16 | Chi resta al buio | Scienza e società | Applica | 35 | 1193 | 183 | Obelisci Rinsil |
 | 17 | Le parole dei circuiti | Glossario ragionato | Base | 25 | 873 | 47 | base delle stazioni |

@@ -71790,10 +71790,10 @@
     "filo": [
      "La colonia Vicus Marar è un avamposto sigillato costruito in una pianura di regolite rossiccia, fra creste di dune, massi isolati e un monolite di granito che si alza solitario all'orizzonte. Gran parte del borgo sta sotto terra: i moduli abitativi sono sepolti sotto qualche metro di regolite, che li protegge dalle radiazioni e dal freddo, e in superficie restano le cupole geodetiche delle serre, alcune torri di moduli, i radiatori del reattore, le distese dei campi solari, l'impianto che estrae ossigeno e metalli dalla regolite, le piattaforme d'atterraggio e le antenne. Il pianeta è un poco più piccolo della Terra, con una gravità di 9,06 metri al secondo quadrato; il giorno dura 29,1 ore, l'anno circa 3,2 anni terrestri, e due lune passano di tanto in tanto davanti alla stella, oscurando i pannelli. La stella è più luminosa del Sole, ma il pianeta le gira così lontano che ne riceve appena il 64% della luce che la Terra riceve dal Sole. L'aria è sottilissima, circa 21 ettopascal, fatta per il 70% d'anidride carbonica e per il resto soprattutto d'azoto, e la temperatura media è di −33 gradi. A quella pressione i liquidi del corpo bollirebbero, e chi esce indossa una tuta pressurizzata e riscaldata.",
      "I moduli di questo pianeta studiano le correnti e i circuiti. Partono dalla corrente e dalla densità di corrente, dalla velocità di deriva degli elettroni e dall'equazione di continuità che esprime la conservazione della carica in ogni punto. Introducono la legge di Ohm, la resistenza e la resistività con la sua dipendenza dalla temperatura, i resistori in serie e in parallelo, il partitore di tensione e le leggi di Kirchhoff, la forza elettromotrice e la resistenza interna dei generatori, la potenza e l'effetto Joule. Passano ai transitori dei circuiti con condensatori e induttori, al circuito RLC con la sua impedenza e la sua risonanza. Si chiudono con i modelli microscopici della conduzione: il modello di Drude, il gas di Fermi di Sommerfeld, la frequenza di plasma che spiega perché i metalli riflettono la luce e la profondità di pelle che confina le correnti rapide alla superficie dei conduttori.",
-     "Alcuni moduli raccontano come Georg Ohm trovò la sua legge contro il parere dei contemporanei e come un ponte di resistenze misura la temperatura della stazione meteorologica; altri seguono la colonia mentre stima la lentezza degli elettroni nel cavo del reattore, misura la resistenza della linea nelle stagioni del pianeta, indaga sulla batteria che sembrava carica e lasciò al buio un avamposto, cerca il ghiaccio sotto la regolite con la corrente e discute in consiglio chi debba restare senza energia quando la luce manca. Il percorso si conclude con un glossario commentato e con quindici problemi distribuiti su tre livelli."
+     "Alcuni moduli raccontano come Georg Ohm trovò la sua legge contro il parere dei contemporanei e come un ponte di resistenze misura la temperatura della stazione meteorologica; altri seguono la colonia mentre stima la lentezza degli elettroni nel cavo della miniera, misura la resistenza della linea nelle stagioni del pianeta, indaga sulla batteria che sembrava carica e lasciò al buio un avamposto, cerca il ghiaccio sotto la regolite con la corrente e discute in consiglio chi debba restare senza energia quando la luce manca. Il percorso si conclude con un glossario commentato e con quindici problemi distribuiti su tre livelli."
     ]
    },
-   "parole": 22264,
+   "parole": 22266,
    "autovalutazione": 3226,
    "moduli": [
     {
@@ -72150,7 +72150,7 @@
      "tipo": "dialogo",
      "livello": "applica",
      "minuti": 30,
-     "parole": 1149,
+     "parole": 1150,
      "autovalutazione": 129,
      "esercizi": 3,
      "sezioni": [
@@ -72246,7 +72246,7 @@
      "tipo": "limiti",
      "livello": "approfondisci",
      "minuti": 40,
-     "parole": 1201,
+     "parole": 1202,
      "autovalutazione": 143,
      "esercizi": 3,
      "sezioni": [

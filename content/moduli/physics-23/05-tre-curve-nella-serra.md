@@ -33,7 +33,7 @@ Il filamento è di tungsteno, e la resistività del tungsteno cresce con la temp
 
 $$\Delta T \approx \frac{11 - 1}{0{,}0045} \approx 2200\ \text{K},$$
 
-cioè un filamento a circa 2500 gradi. Il valore è dell'ordine giusto, anche se la relazione lineare, ricavata per temperature moderate, va presa con cautela così lontano dal suo intervallo. La lampadina è un resistore, ma un resistore che cambia mentre lo si misura: a ogni tensione il filamento raggiunge una temperatura diversa, e la legge di Ohm, che richiede temperatura costante, vale per ciascun punto preso da solo.
+cioè un filamento a circa 2500 kelvin. Il valore è dell'ordine giusto, anche se la relazione lineare, ricavata per temperature moderate, va presa con cautela così lontano dal suo intervallo. La lampadina è un resistore, ma un resistore che cambia mentre lo si misura: a ogni tensione il filamento raggiunge una temperatura diversa, e la legge di Ohm, che richiede temperatura costante, vale per ciascun punto preso da solo.
 
 La resistenza bassa a freddo ha una conseguenza pratica. Nell'istante dell'accensione la lampadina assorbe una corrente circa undici volte maggiore di quella di regime, $12/2{,}6 \approx 4{,}6$ A, finché il filamento non si scalda. È il momento in cui le lampadine a incandescenza si bruciano più spesso.
 
@@ -53,7 +53,7 @@ La curva del diodo spiega perché la barra delle lampade ha un resistore in seri
 
 ## Perché le serre usano i diodi {#efficienza}
 
-Le curve spiegano anche una scelta della colonia. Le prime serre di {{colonia}} erano illuminate con lampade a incandescenza, e le cupole di Paora sono passate ai diodi luminosi. Un filamento a 2500 gradi emette la maggior parte della sua energia come radiazione infrarossa, che le piante non usano per la fotosintesi, e soltanto pochi percento come luce visibile; il resto riscalda la lampada e l'aria intorno. Un diodo, invece, trasforma direttamente in fotoni l'energia che ogni elettrone cede attraversandolo, e un diodo rosso emette quasi soltanto luce rossa, proprio nella banda che la clorofilla assorbe meglio.
+Le curve spiegano anche una scelta della colonia. Le prime serre di {{colonia}} erano illuminate con lampade a incandescenza, e le cupole di Paora sono passate ai diodi luminosi. Un filamento a 2500 kelvin emette la maggior parte della sua energia come radiazione infrarossa, che le piante non usano per la fotosintesi, e soltanto pochi percento come luce visibile; il resto riscalda la lampada e l'aria intorno. Un diodo, invece, trasforma direttamente in fotoni l'energia che ogni elettrone cede attraversandolo, e un diodo rosso emette quasi soltanto luce rossa, proprio nella banda che la clorofilla assorbe meglio.
 
 Pietro confronta le due sorgenti con le sue misure. La lampadina, a 12 V, assorbe 5 W e ne trasforma in luce visibile una frazione piccola. Il diodo, a 2,1 V e 26 mA, assorbe circa 55 mW, e i diodi moderni di questo tipo restituiscono come luce una parte rilevante di quella potenza. A parità di luce utile per le piante, le barre di diodi consumano una frazione dell'energia delle vecchie lampade, e scaldano molto meno le cupole: una differenza che conta, in un borgo dove ogni watt va prodotto dal reattore o dai pannelli.
 
@@ -65,7 +65,7 @@ Il diodo assorbe $1{,}90 \cdot 0{,}0065 \approx 12$ mW; il resistore $RI^2 = 150
 
 ## Riassunto {#riassunto}
 
-La curva fra tensione e corrente di un resistore metallico a temperatura costante è una retta per l'origine: il resistore è ohmico. Quella di una lampadina a incandescenza si piega, perché il filamento si scalda e la sua resistenza cresce di circa undici volte fra freddo e caldo, il segno di una temperatura di circa 2500 gradi. Quella di un diodo luminoso si allontana del tutto da una retta: il diodo conduce in un verso solo, oltre una soglia che corrisponde all'energia dei fotoni che emette. La legge di Ohm è una proprietà di alcuni materiali in certe condizioni.
+La curva fra tensione e corrente di un resistore metallico a temperatura costante è una retta per l'origine: il resistore è ohmico. Quella di una lampadina a incandescenza si piega, perché il filamento si scalda e la sua resistenza cresce di circa undici volte fra freddo e caldo, il segno di una temperatura di circa 2500 kelvin. Quella di un diodo luminoso si allontana del tutto da una retta: il diodo conduce in un verso solo, oltre una soglia che corrisponde all'energia dei fotoni che emette. La legge di Ohm è una proprietà di alcuni materiali in certe condizioni.
 
 ## Domande di controllo {#controllo}
 

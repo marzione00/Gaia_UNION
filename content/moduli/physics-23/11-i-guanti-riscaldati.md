@@ -49,7 +49,7 @@ Le serre di Marva furono chiuse anni fa, quando il borgo costruì le cupole più
 
 **Pietro.** Ultima domanda. Al freddo il filo resiste meno, giusto? Allora scalda di più quando serve.
 
-**Ingvild.** Un poco. Fra venti gradi e quaranta sotto zero la resistenza di un filo di rame cala di quasi un quarto, e a tensione fissa la potenza crescerebbe di un terzo. I fili riscaldanti si fanno però con leghe come il nichel cromo, la cui resistività cambia pochissimo con la temperatura, proprio perché il riscaldatore dia la stessa potenza in ogni condizione. È un'altra scelta di progetto.
+**Ingvild.** Un poco. Fra venti gradi e quaranta sotto zero la resistenza di un filo di rame cala di quasi un quarto, e a tensione fissa la potenza crescerebbe di quasi un terzo. I fili riscaldanti si fanno però con leghe come il nichel cromo, la cui resistività cambia pochissimo con la temperatura, proprio perché il riscaldatore dia la stessa potenza in ogni condizione. È un'altra scelta di progetto.
 
 **Pietro.** E dove conviene mettere il filo dentro il guanto? Lo distribuisco uniforme su tutta la mano?
 
