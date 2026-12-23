@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.868.086 parole, di cui 426.931 negli esercizi e nelle domande di autovalutazione (15%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.868.097 parole, di cui 426.931 negli esercizi e nelle domande di autovalutazione (15%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -117,7 +117,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 49. Induzione elettromagnetica | 18 | 16 | 6 | 22.148 | 13% | 82 | 740 |
 | 50. Fotoni ed energia quantizzata | 18 | 16 | 6 | 22.133 | 14% | 86 | 715 |
 | 111. Onde elettromagnetiche e pressione della luce | 18 | 16 | 6 | 22.329 | 14% | 91 | 685 |
-| 112. Specchi, lenti e telescopi | 18 | 16 | 6 | 22.374 | 14% | 89 | 685 |
+| 112. Specchi, lenti e telescopi | 18 | 16 | 6 | 22.385 | 14% | 89 | 685 |
 | 113. Interferenza e interferometri | 18 | 16 | 6 | 22.504 | 13% | 72 | 695 |
 | 114. Diffrazione e potere risolutivo | 18 | 16 | 6 | 22.351 | 13% | 73 | 720 |
 | 115. Radiazione termica e luce delle stelle | 18 | 16 | 6 | 22.392 | 13% | 74 | 725 |
@@ -3257,14 +3257,14 @@ Concetti: riflessione e specchi piani; rifrazione e legge di Snell; indice di ri
 | 03 | Il telescopio di Raca | Capitolo di campo | Approfondisci | 50 | 1795 | 200 | Excubitorium Raca |
 | 04 | Il carretto sotto l'arco | Analogia guidata | Base | 25 | 1174 | 114 | Arcus Rinpe |
 | 05 | La lente delle serre di Vaora | Esperimento sul campo | Applica | 40 | 1090 | 166 | Domus vitreae Vaora |
-| 06 | Il punto di fuoco | Stima di Fermi | Applica | 30 | 1248 | 164 | Saxum Quasil |
+| 06 | Il punto di fuoco | Stima di Fermi | Applica | 30 | 1250 | 164 | Saxum Quasil |
 | 07 | Il cammino più breve | Dimostrazione | Approfondisci | 40 | 1167 | 156 | Scalae Tonza |
 | 08 | Mezza lente, mezza immagine | Errore del colono | Base | 25 | 1179 | 233 | Naufragium Isis |
 | 09 | Dalle botteghe al cielo | Storia di una scoperta | Base | 30 | 1134 | 147 | Bolis Lilo |
 | 10 | La sfera che conta le ore | Biografia di uno strumento | Applica | 35 | 1240 | 159 | Statio tempestatum Ralo |
 | 11 | L'acqua che non c'è | Dialogo | Applica | 30 | 1145 | 164 | Pagus Maokok |
-| 12 | I prismi della prima spedizione | Lettura di dati | Applica | 35 | 1170 | 135 | Castrum primae expeditionis |
-| 13 | La facciata che bruciava | Caso della colonia | Applica | 35 | 1227 | 137 | Excubitorium Elel |
+| 12 | I prismi della prima spedizione | Lettura di dati | Applica | 35 | 1173 | 135 | Castrum primae expeditionis |
+| 13 | La facciata che bruciava | Caso della colonia | Applica | 35 | 1233 | 137 | Excubitorium Elel |
 | 14 | Dove i raggi si arrendono | Modello e limiti | Approfondisci | 35 | 1246 | 183 | Fodina Ralo |
 | 15 | L'occhio nelle serre | Ponte fra discipline | Approfondisci | 35 | 1404 | 204 | Domus vitreae Nepa |
 | 16 | Gli specchi della miniera | Scienza e società | Applica | 35 | 1237 | 166 | Fodina Arse |

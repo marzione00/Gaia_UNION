@@ -31,7 +31,7 @@ Eitan ricorda di aver visto che lo specchio di molti telescopi ha un foro al cen
 
 ## Il secondo equivoco {#specchio}
 
-Nella cabina del relitto c'è un piccolo specchio sopra il lavabo, alto una quarantina di centimetri. Eitan vi si guarda e vede soltanto il viso e il collo. Si allontana di qualche passo, convinto che da lontano vedrà tutto il corpo, come quando ci si allontana da una finestra per vedere più paesaggio. Vede invece sempre la stessa parte di sé, più piccola.
+Nella cabina del relitto c'è un piccolo specchio sopra il lavabo, alto una quarantina di centimetri. Eitan vi si guarda e vede soltanto il viso e il petto. Si allontana di qualche passo, convinto che da lontano vedrà tutto il corpo, come quando ci si allontana da una finestra per vedere più paesaggio. Vede invece sempre la stessa parte di sé, più piccola.
 
 Sakura gli mostra il perché. Per vedere i propri piedi, l'occhio deve ricevere un raggio che parte dai piedi e si riflette sullo specchio. Per la legge della riflessione, quel raggio colpisce lo specchio a metà altezza fra i piedi e gli occhi. Allo stesso modo, il raggio che parte dalla cima della testa colpisce lo specchio a metà fra la cima della testa e gli occhi. La parte di specchio necessaria per vedersi interi è quindi alta esattamente la metà dell'altezza della persona, a qualunque distanza: allontanandosi, i punti di riflessione restano alla stessa altezza. Uno specchio di quaranta centimetri mostra al massimo ottanta centimetri di corpo, qualunque sia la distanza.
 
