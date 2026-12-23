@@ -85,13 +85,13 @@ L'ultima riga differisce dalla prima di un fattore quarantotto, e misura l'effic
 | 2 | 1,492 | 1,497 | −0,005 |
 | 1 | 1,897 | 1,893 | +0,004 |
 
-I residui restano entro il tre per cento tranne nella quinta riga, e il programma attribuisce quello scarto a una fluttuazione statistica: con quaranta colture, l'incertezza su una frazione di quindici su quaranta vale circa tre colture, cioè un intervallo ampio su $m$.
+I residui restano entro metà dell'incertezza statistica di ciascun punto, e il più grande, nella quinta riga, vale poco meno della metà di quella su quel valore. Il programma lo attribuisce a una fluttuazione: con quaranta colture, l'incertezza su una frazione di quindici su quaranta vale circa tre colture, cioè un intervallo ampio su $m$.
 
 | Colture senza mutanti | m | Incertezza su m |
 |---|---|---|
 | 31 su 40 | 0,255 | ±0,09 |
-| 15 su 40 | 0,981 | ±0,17 |
-| 6 su 40 | 1,897 | ±0,30 |
+| 15 su 40 | 0,981 | ±0,20 |
+| 6 su 40 | 1,897 | ±0,38 |
 
 L'incertezza cresce con $m$, quindi i pozzi superficiali richiedono più colture parallele per la stessa precisione, e la relazione di stagione lo segnala come modifica da adottare.
 
@@ -162,5 +162,5 @@ Serve $kD = m_0$, cioè $D = 0{,}255/0{,}130 = 1{,}96$ mGy.
 ::: esercizio L'incertezza crescente [avanzato]
 Perché l'incertezza su m cresce quando le colture senza mutanti diminuiscono?
 >>> soluzione
-Perché $m$ dipende dal logaritmo della frazione di colture senza mutanti, e la derivata del logaritmo cresce al diminuire dell'argomento. Con trentuno colture su quaranta un errore di conteggio di una coltura sposta $m$ di tre centesimi, mentre con sei su quaranta lo sposta di quindici centesimi.
+Perché $m$ dipende dal logaritmo della frazione di colture senza mutanti, e la derivata del logaritmo cresce al diminuire dell'argomento. Con trentuno colture su quaranta un errore di conteggio di una coltura sposta $m$ di tre centesimi, mentre con sei su quaranta lo sposta di diciassette.
 :::

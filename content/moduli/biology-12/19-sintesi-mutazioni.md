@@ -121,7 +121,7 @@ La sintesi si chiude con i valori che il capitolo ha introdotto, raccolti perch�
 | numero per genoma nei microrganismi a DNA | 0,003 |
 | precisione dopo i tre controlli | 10⁻⁹-10⁻¹⁰ |
 | danni spontanei al giorno per cellula umana | oltre 50 000 |
-| rotture del doppio filamento per gray | 40 per genoma |
+| rotture del doppio filamento per gray | 0,04 per genoma |
 | dose superficiale su questo pianeta | 0,42 mGy al giorno |
 | spessore che dimezza la dose | 50 cm di regolite |
 

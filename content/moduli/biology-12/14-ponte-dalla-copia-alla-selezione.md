@@ -59,7 +59,7 @@ Le tre righe mostrano che la duplicazione è il meccanismo principale con cui un
 |---|---|
 | 10⁻⁹ per sito per anno | geni conservati |
 | 10⁻⁸ | siti sinonimi |
-| 10⁻⁵ | virus a RNA |
+| 10⁻³ | virus a RNA |
 
 Il confronto fra la prima e la seconda riga misura la pressione selettiva: i siti in cui una sostituzione non cambia la proteina evolvono dieci volte più in fretta, perché la selezione non li elimina.
 

@@ -129,12 +129,12 @@ L'ultima riga è quella che il programma studia: un batterio capace di ricostrui
 
 | Dose assorbita | Effetto su Escherichia coli | Effetto su Deinococcus |
 |---|---|---|
-| 0,2 kGy | sopravvivenza sotto l'1 % | nessun effetto misurabile |
+| 0,2 kGy | sopravvivenza attorno al 10 % | nessun effetto misurabile |
 | 1 kGy | nessun sopravvissuto | sopravvivenza oltre il 90 % |
 | 5 kGy | nessun sopravvissuto | sopravvivenza attorno al 30 % |
 | 15 kGy | nessun sopravvissuto | sopravvivenza sotto l'1 % |
 
-La differenza fra le due colonne è un fattore cento, e dipende dalla capacità di ricostruire il genoma invece che da una protezione del DNA.
+A parità di sopravvivenza la dose tollerata differisce di quasi quaranta volte, e la differenza dipende dalla capacità di ricostruire il genoma invece che da una protezione del DNA.
 
 ## Che cosa significa su questo pianeta {#qui}
 
@@ -156,32 +156,32 @@ Convertire una dose assorbita in un numero di rotture richiede un fattore di con
 
 | Grandezza | Valore per cellula batterica |
 |---|---|
-| rotture del singolo filamento per gray | 1 000 |
-| rotture del doppio filamento per gray | 40 |
-| danni alle basi per gray | 2 000 |
+| rotture del singolo filamento per gray | 0,7 |
+| rotture del doppio filamento per gray | 0,04 |
+| danni alle basi per gray | 1,4 |
 | genoma di riferimento | 4,6×10⁶ coppie |
 
 La seconda riga è quella che conta, perché le rotture del doppio filamento sono il danno che decide la sopravvivenza.
 
 | Dose | Rotture del doppio filamento per genoma |
 |---|---|
-| 1 mGy | 0,04 |
-| 100 mGy | 4 |
-| 1 Gy | 40 |
-| 1 kGy | 4×10⁴ |
+| 1 mGy | 4×10⁻⁵ |
+| 100 mGy | 4×10⁻³ |
+| 1 Gy | 0,04 |
+| 1 kGy | 40 |
 
-L'ultima riga corrisponde a un genoma frammentato in decine di migliaia di pezzi, cioè alla condizione da cui Deinococcus riesce a ricostruirsi.
+L'ultima riga corrisponde a un genoma spezzato in una quarantina di frammenti, cioè alla condizione da cui Deinococcus riesce a ricostruirsi.
 
 Il calcolo si applica alla superficie di questo pianeta.
 
 | Intervallo di esposizione | Dose | Rotture per genoma |
 |---|---|---|
-| un giorno | 0,42 mGy | 0,017 |
-| un anno locale | 143 mGy | 5,7 |
-| un secolo locale | 14,3 Gy | 572 |
-| un millennio locale | 143 Gy | 5 700 |
+| un giorno | 0,42 mGy | 1,7×10⁻⁵ |
+| un anno locale | 143 mGy | 5,7×10⁻³ |
+| un secolo locale | 14,3 Gy | 0,57 |
+| un millennio locale | 143 Gy | 5,7 |
 
-La seconda riga ha un significato diretto: un organismo in superficie subisce in media quasi sei rotture del doppio filamento per anno locale, numero che una cellula attiva ripara senza difficoltà e che una cellula dormiente accumula.
+L'ultima riga ha un significato diretto: un organismo in superficie subisce in media quasi sei rotture del doppio filamento per millennio locale, numero che una cellula attiva ripara senza difficoltà e che una cellula dormiente accumula.
 
 La distinzione fra cellula attiva e dormiente è il nodo di tutto il programma, perché decide se la dose vada confrontata con la capacità di riparazione oppure sommata nel tempo.
 

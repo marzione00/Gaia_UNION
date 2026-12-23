@@ -31,7 +31,7 @@ L'ultima riga sembra contraddire la tendenza, e la spiegazione sta nell'unità: 
 
 | Grandezza per l'essere umano | Valore |
 |---|---|
-| mutazioni nuove per figlio | 60-70 |
+| mutazioni nuove per figlio | 60-75 |
 | aumento con l'età paterna | circa 2 all'anno |
 | divisioni nella linea germinale maschile a 30 anni | circa 400 |
 | divisioni nella linea germinale femminile | circa 24 |

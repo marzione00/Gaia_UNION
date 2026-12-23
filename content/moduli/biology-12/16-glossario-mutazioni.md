@@ -73,7 +73,7 @@ Effetti di una mutazione su un breve tratto di gene. Una sostituzione nella terz
 | numero per genoma | tasso per lunghezza | 0,003 nei microrganismi a DNA |
 | dose assorbita | energia per unità di massa | mGy o Gy |
 | dose di raddoppio | dose che raddoppia il tasso | 2 mGy per il ceppo di controllo |
-| resa di rotture | rotture per gray per genoma | 40 |
+| resa di rotture | rotture per gray per genoma | 0,04 |
 | soglia d'errore | lunghezza massima conservabile | logaritmo del vantaggio diviso il tasso |
 | frazione funzionale | quota di popolazione priva di mutazioni | formula dell'equilibrio |
 

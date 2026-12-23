@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.871.540 parole, di cui 427.686 negli esercizi e nelle domande di autovalutazione (15%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.871.583 parole, di cui 427.688 negli esercizi e nelle domande di autovalutazione (15%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -17,7 +17,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 84. Sorgenti idrotermali e metabolismo primordiale | 20 | 18 | 6 | 22.492 | 17% | 71 | 905 |
 | 85. Il mondo a RNA | 20 | 18 | 6 | 22.771 | 15% | 71 | 885 |
 | 86. DNA, codice genetico ed espressione | 20 | 18 | 6 | 22.459 | 15% | 71 | 865 |
-| 87. Mutazioni e soglia d'errore | 20 | 18 | 6 | 22.369 | 15% | 71 | 865 |
+| 87. Mutazioni e soglia d'errore | 20 | 18 | 6 | 22.412 | 15% | 71 | 865 |
 | 88. Ereditarietà e selezione naturale | 20 | 18 | 6 | 22.221 | 15% | 71 | 865 |
 | 89. Deriva genetica | 20 | 18 | 6 | 22.244 | 15% | 71 | 865 |
 | 90. L'albero universale e LUCA | 20 | 18 | 6 | 22.863 | 17% | 71 | 905 |
@@ -459,26 +459,26 @@ Concetti: mutazione; sostituzione; transizione; trasversione; mutazione sinonima
 
 | N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
 |---:|---|---|---|---:|---:|---:|---|
-| 01 | Che cosa cambia in una mutazione | Capitolo di campo | Base | 50 | 1706 | 140 | Appulsus Verrase |
+| 01 | Che cosa cambia in una mutazione | Capitolo di campo | Base | 50 | 1718 | 140 | Appulsus Verrase |
 | 02 | Quanto si sbaglia, e con quale probabilità | Capitolo di campo | Applica | 55 | 1560 | 125 | base delle stazioni |
 | 03 | La soglia d'errore e la catastrofe | Capitolo di campo | Approfondisci | 55 | 1638 | 91 | base delle stazioni |
 | 04 | Il messaggio ricopiato a mano | Esperimento sul campo | Base | 45 | 963 | 150 | Domus vitreae Dumar |
-| 05 | Mutanti contro dose | Lettura di dati | Applica | 45 | 1046 | 103 | Statio tempestatum Arel |
+| 05 | Mutanti contro dose | Lettura di dati | Applica | 45 | 1058 | 102 | Statio tempestatum Arel |
 | 06 | Refusi, rumore e tiri al bersaglio | Analogia guidata | Base | 35 | 998 | 160 | Arcus Teral |
 | 07 | Casuali rispetto a che cosa | Errore del colono | Applica | 40 | 1001 | 187 | Excubitorium Oradu |
 | 08 | Il tasso di mutazione è ottimizzato | Dialogo | Approfondisci | 40 | 1089 | 144 | Observatorium Arar |
 | 09 | La soglia e la frazione conservata, ricavate | Dimostrazione | Approfondisci | 50 | 964 | 95 | Crystalli Misa |
-| 10 | Le colture della miniera | Caso della colonia | Applica | 45 | 962 | 153 | Fodina Tensol |
-| 11 | Pozzi, dosimetri e camere di esposizione | Biografia di uno strumento | Applica | 45 | 1141 | 148 | Excubitorium Rava |
-| 12 | Quante mutazioni in una colonia | Stima di Fermi | Applica | 40 | 915 | 147 | Lapis Lervel |
+| 10 | Le colture della miniera | Caso della colonia | Applica | 45 | 963 | 152 | Fodina Tensol |
+| 11 | Pozzi, dosimetri e camere di esposizione | Biografia di uno strumento | Applica | 45 | 1144 | 148 | Excubitorium Rava |
+| 12 | Quante mutazioni in una colonia | Stima di Fermi | Applica | 40 | 916 | 147 | Lapis Lervel |
 | 13 | Da Luria e Delbrück ai premi del 2015 | Storia di una scoperta | Base | 35 | 949 | 199 | Cippus Alton |
 | 14 | Dalla copia alla selezione | Ponte fra discipline | Base | 35 | 915 | 144 | Crater Saton |
-| 15 | Trenta giorni al campo di pozzi | Cronaca della colonia | Base | 35 | 1008 | 164 | Castrum primae expeditionis |
-| 16 | Glossario delle mutazioni | Glossario ragionato | Base | 30 | 1219 | 130 | Terebra Terrin |
-| 17 | Relazione sui tassi misurati nei pozzi | Relazione di campo | Approfondisci | 45 | 991 | 164 | Bolis Raten |
+| 15 | Trenta giorni al campo di pozzi | Cronaca della colonia | Base | 35 | 1014 | 167 | Castrum primae expeditionis |
+| 16 | Glossario delle mutazioni | Glossario ragionato | Base | 30 | 1220 | 130 | Terebra Terrin |
+| 17 | Relazione sui tassi misurati nei pozzi | Relazione di campo | Approfondisci | 45 | 994 | 164 | Bolis Raten |
 | 18 | Che cosa un tasso non dice | Modello e limiti | Approfondisci | 45 | 1128 | 165 | Monolithus Tonrin |
-| 19 | Il capitolo in cinque affermazioni | Sintesi | Applica | 35 | 1062 | 139 | Vena Fengi |
-| 20 | Quattordici problemi su mutazioni e soglia | Banca di problemi | Applica | 60 | 1114 | 539 | Naufragium Verdu |
+| 19 | Il capitolo in cinque affermazioni | Sintesi | Applica | 35 | 1063 | 139 | Vena Fengi |
+| 20 | Quattordici problemi su mutazioni e soglia | Banca di problemi | Applica | 60 | 1117 | 540 | Naufragium Verdu |
 
 ## 88. Ereditarietà e selezione naturale
 

@@ -51,9 +51,9 @@ La seconda riga è l'unica che distingue le particelle pesanti dei raggi cosmici
 
 | Tipo di radiazione | Rotture del doppio filamento per gray | Distribuzione |
 |---|---|---|
-| raggi gamma | 35 | isolate |
-| protoni | 40 | isolate |
-| particelle pesanti | 55 | in gruppi lungo la traccia |
+| raggi gamma | 0,035 | isolate |
+| protoni | 0,04 | isolate |
+| particelle pesanti | 0,055 | in gruppi lungo la traccia |
 
 La terza riga ha una conseguenza biologica: due rotture vicine sullo stesso cromosoma sono molto più difficili da riparare di due rotture lontane, quindi a parità di dose le particelle pesanti uccidono di più.
 
