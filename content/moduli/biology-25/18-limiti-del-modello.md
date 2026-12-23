@@ -24,7 +24,7 @@ La grotta sotto il pianoro ospita l'archivio, dove si conservano anche le note c
 | cicli biogeochimici | l'effetto serra resta costante |
 | ritardi nella risposta | l'equilibrio è raggiunto istantaneamente |
 
-La quarta riga è l'assenza più grave per {{pianeta}}, perché le nubi contribuiscono 0,0520 all'albedo planetario contro i 0,054 dell'intera copertura.
+La quarta riga è l'assenza più grave per {{pianeta}}, perché le nubi contribuiscono 0,0520 all'albedo planetario contro i 0,058 dell'intera copertura.
 
 | Elemento | Peso stimato |
 |---|---|
@@ -140,7 +140,7 @@ Le ultime tre righe provengono dal modello originale invece che da misure locali
 ::: esercizio L'assenza più grave [base]
 Quale assenza del modello pesa di più su {{pianeta}}?
 >>> soluzione
-Le nubi, che contribuiscono 0,0520 all'albedo planetario contro i 0,054 dell'intera copertura vegetale.
+Le nubi, che contribuiscono 0,0520 all'albedo planetario contro i 0,058 dell'intera copertura vegetale.
 :::
 
 ::: esercizio La correzione di ampiezza [medio]

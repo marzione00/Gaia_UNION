@@ -56,7 +56,7 @@ Il terzo passo è quello che le classi saltano più spesso, e il quaderno dell'a
 
 | Errore | Effetto |
 |---|---|
-| usare l'albedo di superficie nel bilancio radiativo | temperatura sbagliata di tre gradi |
+| usare l'albedo di superficie nel bilancio radiativo | temperatura sbagliata di quasi cinque gradi |
 | dimenticare il fattore quattro nella temperatura di equilibrio | risultato maggiore del quaranta per cento |
 | sommare le albedo invece di pesarle sulle aree | risultato privo di significato |
 | confondere temperatura di equilibrio e temperatura al suolo | errore pari all'effetto serra |
@@ -146,7 +146,7 @@ Perché il modello non pone vincoli alla capacità portante e raggiunge aree di 
 ::: esercizio Il ruolo delle nubi [avanzato]
 Perché le nubi rendono incerta ogni stima sull'effetto della copertura?
 >>> soluzione
-Perché il loro contributo all'albedo planetario vale 0,0520, quasi quanto l'effetto dell'intera copertura vegetale, stimato in 0,054, e perché quel contributo potrebbe dipendere dalla copertura stessa. Una vegetazione più estesa aumenta l'evaporazione e quindi la nuvolosità, il che amplificherebbe l'effetto sull'albedo; nubi più basse e più calde agirebbero invece in verso opposto riducendo l'emissione infrarossa. Nessuno dei due termini è stato misurato su {{pianeta}}, quindi l'incertezza su di essi è dello stesso ordine della grandezza da determinare, e questa è la ragione per cui la relazione della sesta stagione chiede strumenti per misurare l'evaporazione.
+Perché il loro contributo all'albedo planetario vale 0,0520, quasi quanto l'effetto dell'intera copertura vegetale, stimato in 0,058, e perché quel contributo potrebbe dipendere dalla copertura stessa. Una vegetazione più estesa aumenta l'evaporazione e quindi la nuvolosità, il che amplificherebbe l'effetto sull'albedo; nubi più basse e più calde agirebbero invece in verso opposto riducendo l'emissione infrarossa. Nessuno dei due termini è stato misurato su {{pianeta}}, quindi l'incertezza su di essi è dello stesso ordine della grandezza da determinare, e questa è la ragione per cui la relazione della sesta stagione chiede strumenti per misurare l'evaporazione.
 :::
 
 ## Fonti {#fonti}

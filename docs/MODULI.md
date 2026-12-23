@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.871.709 parole, di cui 427.709 negli esercizi e nelle domande di autovalutazione (15%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.871.712 parole, di cui 427.705 negli esercizi e nelle domande di autovalutazione (15%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -30,7 +30,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 97. La zona abitabile | 20 | 18 | 6 | 24.605 | 18% | 71 | 935 |
 | 98. Atmosfere, effetto serra e clima | 20 | 18 | 6 | 25.215 | 18% | 71 | 935 |
 | 99. Abitabilità attorno alle nane rosse | 20 | 18 | 6 | 24.617 | 18% | 71 | 935 |
-| 100. Biosfera, albedo e Daisyworld | 20 | 18 | 6 | 24.689 | 18% | 71 | 1150 |
+| 100. Biosfera, albedo e Daisyworld | 20 | 18 | 6 | 24.692 | 18% | 71 | 1150 |
 | 101. Marte: acqua e abitabilità passata | 18 | 16 | 6 | 22.687 | 16% | 53 | 675 |
 | 102. Cercare la vita su Marte | 20 | 18 | 6 | 27.418 | 18% | 71 | 1150 |
 | 103. Europa e gli oceani sotto il ghiaccio | 20 | 18 | 6 | 27.151 | 18% | 71 | 1150 |
@@ -836,7 +836,7 @@ Concetti: albedo; bilancio radiativo; temperatura di equilibrio; effetto serra; 
 
 | N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
 |---:|---|---|---|---:|---:|---:|---|
-| 01 | Albedo e bilancio radiativo | Capitolo di campo | Base | 90 | 1715 | 149 | Appulsus Toca |
+| 01 | Albedo e bilancio radiativo | Capitolo di campo | Base | 90 | 1714 | 149 | Appulsus Toca |
 | 02 | Il modello a due coperture | Capitolo di campo | Applica | 90 | 1703 | 143 | base delle stazioni |
 | 03 | L'ipotesi Gaia e le sue critiche | Capitolo di campo | Approfondisci | 90 | 1617 | 192 | base delle stazioni |
 | 04 | Misurare l'albedo di una superficie | Esperimento sul campo | Base | 50 | 1277 | 185 | Domus vitreae Elora |
@@ -847,15 +847,15 @@ Concetti: albedo; bilancio radiativo; temperatura di equilibrio; effetto serra; 
 | 09 | Perché il punto di equilibrio è stabile | Dimostrazione | Approfondisci | 55 | 1245 | 186 | Arcus Pefen |
 | 10 | Le retroazioni della Terra | Caso della colonia | Base | 50 | 1333 | 218 | Crustae Quaton |
 | 11 | Le immagini in tre bande | Biografia di uno strumento | Applica | 55 | 1165 | 158 | Bolis Tenten |
-| 12 | Quanto una copertura cambia il clima | Stima di Fermi | Applica | 50 | 1047 | 194 | Vena Givel |
-| 13 | La terrazza calda e la copertura pallida | Storia di una scoperta | Approfondisci | 55 | 1088 | 218 | Scalae Tongi |
+| 12 | Quanto una copertura cambia il clima | Stima di Fermi | Applica | 50 | 1045 | 192 | Vena Givel |
+| 13 | La terrazza calda e la copertura pallida | Storia di una scoperta | Approfondisci | 55 | 1094 | 218 | Scalae Tongi |
 | 14 | Dall'albedo ai cicli biogeochimici | Ponte fra discipline | Approfondisci | 50 | 1028 | 188 | Obelisci Tonos |
-| 15 | La prima campagna di misura dell'albedo | Cronaca della colonia | Base | 45 | 1123 | 205 | Pharus Riten |
+| 15 | La prima campagna di misura dell'albedo | Cronaca della colonia | Base | 45 | 1122 | 203 | Pharus Riten |
 | 16 | Glossario della regolazione | Glossario ragionato | Base | 40 | 1130 | 219 | Cippus Gipe |
 | 17 | La relazione della sesta stagione | Relazione di campo | Applica | 50 | 1170 | 191 | Fodina Padu |
 | 18 | I limiti del modello a due coperture | Modello e limiti | Approfondisci | 55 | 1087 | 203 | Spelunca Zaza |
 | 19 | Sintesi del capitolo | Sintesi | Approfondisci | 55 | 1076 | 215 | Silva lapidea Ulvel |
-| 20 | Problemi sul bilancio e sulla regolazione | Banca di problemi | Applica | 70 | 1074 | 734 | Naufragium Mone |
+| 20 | Problemi sul bilancio e sulla regolazione | Banca di problemi | Applica | 70 | 1075 | 734 | Naufragium Mone |
 
 ## 101. Marte: acqua e abitabilità passata
 

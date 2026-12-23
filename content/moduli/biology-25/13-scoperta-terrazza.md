@@ -128,7 +128,7 @@ Le due righe aggiunte nella sesta stagione estendono l'intervallo delle anomalie
 | valore estrapolato ad anomalia nulla | 0,115 |
 | copertura pallida sul terreno di controllo | 0,11 |
 
-Le ultime due righe coincidono entro 0,005, e il quaderno dell'albedo lo registra come il miglior controllo interno della serie.
+L'ultima riga coincide entro 0,005 con la copertura del terreno di controllo, e il quaderno dell'albedo lo registra come il miglior controllo interno della serie.
 
 ## Domande {#esercizi}
 

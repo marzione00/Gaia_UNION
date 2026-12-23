@@ -26,12 +26,12 @@ La seconda riga agisce su tempi molto più lunghi della prima, e questo basta a 
 | Grandezza su {{pianeta}} | Valore |
 |---|---|
 | albedo | {{albedo|4}} |
-| effetto dell'intera copertura sull'albedo | 0,054 |
+| effetto dell'intera copertura sull'albedo | 0,058 |
 | anidride carbonica atmosferica | {{co2p|2}} per cento |
 | pressione parziale dell'anidride carbonica | 0,1827 bar |
 | contributo dell'effetto serra | {{greenhouse|1}} kelvin |
 
-La quarta riga è duecento volte la pressione parziale terrestre, e il quaderno dell'albedo annota che un'atmosfera di {{pBar|2}} bar rende il ciclo del carbonio più lento e più capiente che sulla Terra.
+La quarta riga è quattrocento volte la pressione parziale terrestre, e il quaderno dell'albedo annota che un'atmosfera di {{pBar|2}} bar rende il ciclo del carbonio più lento e più capiente che sulla Terra.
 
 ## Il ciclo del carbonio {#carbonio}
 
