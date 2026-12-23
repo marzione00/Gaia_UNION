@@ -1,6 +1,6 @@
 import {clamp,color} from '../renderer.js';
 import {scaledText} from '../navigation/text.js';
-import {C,T,DISCIPLINE,caseLabel} from '../ui/toolkit.js';
+import {C,T,DISCIPLINE,DISCIPLINE_HEX,caseLabel} from '../ui/toolkit.js';
 import {DOCUMENTS,docOf} from '../documents.js';
 import {descriptor,defaults,value,samples,probePoints,parameterKey} from '../models/curriculum.js';
 import {LEVELS,PREDICTIONS,freshCourse,validateBundle,changeCourseParameters,predictCourse,captureCourse,answerCourse,experimentResult,courseProgress,completeCourse} from './course-engine.js';
@@ -9,6 +9,8 @@ import {ActivityUI} from './activity-ui.js';
 import {freshActivity} from './activities.js';
 import {orderedOptions} from './order.js';
 import {avviso} from '../lingua.js';
+import {formulaTeX} from '../models/formule.js';
+import {escapeHtml} from '../book/markdown.js';
 const names={increases:'CRESCE',decreases:'DIMINUISCE',constant:'UGUALE',undefined:'NON DEFINITO'};
 /** Existing glyph atlas only: explicit fallbacks for the few characters it lacks, never missing squares.
  * Superscripts ⁰ to ⁹ with ⁺ and ⁻, σ, ′ and ⇌ are in the atlas since 1.9.0. */
@@ -69,7 +71,7 @@ export class CourseUI{
   U.tag(crumb,pad,104,accent);
   if(this.focusReading){
    const rect={x:pad,y:130,w,h:R.h-180};U.panel(rect.x,rect.y,rect.w,rect.h,accent,.98);
-   if(this.view==='sources')this.sourcesUI(U,rect);else if(r.stage===4)this.quizUI(U,rect);else this.readingUI(U,d.steps[r.stage].text[r.level],rect,`${r.stage+1}. ${d.steps[r.stage].title}`);
+   if(this.view==='sources')this.sourcesUI(U,rect);else if(r.stage===4)this.quizUI(U,rect);else this.readingUI(U,d.steps[r.stage].text[r.level],rect,`${r.stage+1}. ${d.steps[r.stage].title}`,0,r.stage===1&&!d.activity);
    return;
   }
   const big=!n.stacked;U.wrap(displayText(d.title),pad,124,w,C.pale,big?32:R.w<600?21:24,big?1:2,big?'head':R.w<600?'body':'sub');
@@ -91,7 +93,7 @@ export class CourseUI{
    if(this.view==='sources')this.sourcesUI(U,l.left);else if(r.stage===4)this.quizUI(U,l.left);else{
     const t=[...d.steps[r.stage].text[r.level]];if(avviso(d)&&!r.stage)t.unshift(avviso(d));
     if(r.stage===5)t.push(d.activity?`Autoverifica: ${this.summary.correct}/${this.summary.total}. Attività: ${this.summary.activity.solved}/${this.summary.activity.goal}. Diario di almeno 60 caratteri: ${this.summary.reflectionRecorded?'presente':'da scrivere'}. Per concludere usa Esito.`:`Autoverifica: ${this.summary.correct}/${this.summary.total}. Due configurazioni distinte: ${this.summary.experiments?'sì':'no'}. Diario di almeno 60 caratteri: ${this.summary.reflectionRecorded?'presente':'da scrivere'}. Per concludere usa Esperimento, poi Esito.`);
-    this.readingUI(U,t,l.left,`${r.stage+1}. ${d.steps[r.stage].title}`);
+    this.readingUI(U,t,l.left,`${r.stage+1}. ${d.steps[r.stage].title}`,0,r.stage===1&&!d.activity);
    }
   }
   if(d.activity){const a=this.activityState,rt=l.right;
@@ -108,10 +110,20 @@ export class CourseUI{
   U.button('course-unit-next','Unità ▸',pad+3*(bw+6),fY,bw,n.navH,()=>this.goUnit(this.bundle.courses[idx+1].id),{disabled:idx===this.bundle.courses.length-1});
   if(!this.store.persistent)this.txt(U,'Solo sessione: esporta il diario prima di chiudere.',pad,fY-17,'micro',C.amber);
  }
- readingUI(U,paragraphs,rect,heading,reserve=0){
+ readingUI(U,paragraphs,rect,heading,reserve=0,formula=false){
   const accent=DISCIPLINE[this.definition.sector],scale=this.R.readingScale||1,x=rect.x+16,w=rect.w-32,top=rect.y+14,rows=this.rows(paragraphs,w/scale).slice(),line=25*scale;
   const hh=this.rows([heading],w,'mini').filter(Boolean).slice(0,2);hh.forEach((s,i)=>this.txt(U,s,x,top+i*20,'mini',accent));
   const y=top+hh.length*20+12,bh=32,by=rect.y+rect.h-bh-10-reserve,cap=Math.max(1,Math.floor((by-6-y)/line));
+  // 3.1.0: il testo sta in un foglio che scorre, senza pagine, e la tappa «Capisci» apre con la relazione dell'unità
+  // composta; dove i fogli sono spenti il testo resta disegnato a pagine.
+  const fogli=this.api.fogli?.();
+  if(fogli?.attivi){
+   const tex=formula?formulaTeX(this.id):null,tinta=DISCIPLINE_HEX[this.definition.sector],legge=tex?`<div class="legge"><small>La relazione dell’unità</small><span class="f">$\\displaystyle ${tex}$</span></div>`:'';
+   const chiave=[this.id,formula?1:0,heading,paragraphs.join('\n')].join('|');
+   fogli.mostra('lezione',{x,y,w:rect.w-20,h:by-8-y},chiave,()=>legge+paragraphs.map(t=>`<p>${escapeHtml(t)}</p>`).join(''),{classe:'f-lezione',scala:scale,tinta,etichetta:heading,riserva:()=>(tex?`<div class="legge"><small>La relazione dell’unità</small>${escapeHtml(displayText(descriptor(this.id).formula))}</div>`:'')+paragraphs.map(t=>`<p>${escapeHtml(t)}</p>`).join('')});
+   U.button('course-focus',this.focusReading?'Riduci':'Espandi',x,by,96,bh,()=>{this.focusReading=!this.focusReading;this.page=0;});
+   return;
+  }
   // Blank rows at the end never make a page of their own (1.105.0).
   while(rows.length&&!rows.at(-1))rows.pop();
   const pages=Math.max(1,Math.ceil(rows.length/cap));this.page=clamp(this.page,0,pages-1);
@@ -192,7 +204,7 @@ export class CourseUI{
      U.button('course-param-'+c.key+'-'+dir,dir<0?'−':'+',xx,by,38,bh,()=>{const v=clamp(Number((r.parameters[c.key]+dir*c.step).toPrecision(12)),c.min,c.max);this.setParameters({[c.key]:v});},{disabled:dir<0?r.parameters[c.key]<=c.min:r.parameters[c.key]>=c.max});U.buttons.at(-1).label=(dir<0?'Diminuisci ':'Aumenta ')+c.label;
     }
    });
-   if(rect.h>=235){this.txt(U,this.short(m.formula,w-130,'micro'),x,rect.y+rect.h-34,'micro',C.lime);U.button('course-reset','Ripristina',x+w-116,rect.y+rect.h-42,116,bh,()=>{this.setParameters(defaults(this.id));this.time=m.fixture[0];state.yaw=0;state.pitch=.45;});}
+   if(rect.h>=235){const fg=this.api.fogli?.(),tex=formulaTeX(this.id);if(fg?.attivi&&tex&&rect.h>=300)fg.mostra('formula',{x,y:rect.y+rect.h-112,w,h:62},this.id,()=>`<span class="f">$\\displaystyle ${tex}$</span>`,{classe:'f-formula',scala:this.R.readingScale||1,etichetta:m.formula,riserva:()=>escapeHtml(displayText(m.formula))});else this.txt(U,this.short(m.formula,w-130,'micro'),x,rect.y+rect.h-34,'micro',C.lime);U.button('course-reset','Ripristina',x+w-116,rect.y+rect.h-42,116,bh,()=>{this.setParameters(defaults(this.id));this.time=m.fixture[0];state.yaw=0;state.pitch=.45;});}
   }else if(this.controlTab===1){
    // 1.107.0: the prompt names the quantities of the model and says that B needs a parameter changed in «Regola».
    const probes=probePoints(this.id),m=descriptor(this.id),xu=m.xUnit==='1'?'':' '+m.xUnit,low=t=>/^[A-ZÀ-Ý][a-zà-ÿ]/.test(t)?t[0].toLowerCase()+t.slice(1):t;
@@ -239,9 +251,15 @@ export class CourseUI{
   const rows=Math.max(1,Math.floor((R.h-106-y0)/68)),pages=Math.max(1,Math.ceil(path.units.length/rows));this.pathPage=clamp(this.pathPage,0,pages-1);
   path.units.slice(this.pathPage*rows,(this.pathPage+1)*rows).forEach((id,i)=>{
    const d=this.byId.get(id),r=this.store.data.courses?.[id],y=y0+i*68,s=r?courseProgress(d,r,this.store.data.notes['course:'+id]||''):null;
-   U.button('path-unit-'+id,'',pad,y,ww,61,()=>this.goUnit(id),{active:s?.completed});U.buttons.at(-1).label=d.title+(s?.completed?' — percorso registrato':'');
-   this.rows([d.title],ww-28,'mini').filter(Boolean).slice(0,2).forEach((t,j)=>this.txt(U,t,pad+14,y+8+j*19,'mini',C.pale));
-   this.txt(U,s?.completed?'Attività registrate':s?'Autoverifica '+s.correct+'/'+s.total:'Da iniziare',pad+14,y+44,'micro',s?.completed?C.lime:C.muted);
+   // 3.1.0: the units are the stops of a route: a line joins them, and the mark of each fills with what has been done.
+   const cx=pad+13,cy=y+30,q=s?s.completed?1:s.total?s.correct/s.total*.8+.1:.1:0,first=this.pathPage*rows+i===0,last=this.pathPage*rows+i===path.units.length-1,bx=pad+34,bw=ww-34;
+   if(!first)R.line([cx,y-7],[cx,cy-11],color(T.line,1),2);if(!last)R.line([cx,cy+11],[cx,y+61],color(T.line,1),2);
+   R.roundRect(cx-10,cy-10,20,20,10,s?.completed?C.lime:color(T.raised,1),q?C.lime:color('#4a5c7c',1));
+   if(s?.completed)this.txt(U,'✓',cx,cy-8,'mini',color(T.ink),{align:'center'});else if(q)R.roundRect(cx-5,cy-5,10,10,5,C.lime);
+   U.button('path-unit-'+id,'',bx,y,bw,61,()=>this.goUnit(id));U.buttons.at(-1).label=d.title+(s?.completed?' — percorso registrato':'');
+   this.txt(U,this.short(d.title,bw-28,'mini'),bx+14,y+9,'mini',C.pale);
+   this.txt(U,s?.completed?'Attività registrate':s?'Autoverifica '+s.correct+'/'+s.total:'Da iniziare',bx+14,y+30,'micro',s?.completed?C.lime:C.muted);
+   R.roundRect(bx+14,y+50,bw-28,3,1.5,color(T.line,1));if(q)R.roundRect(bx+14,y+50,(bw-28)*q,3,1.5,C.lime);
   });
   if(!compact)this.txt(U,this.short(PATH_NOTES[path.id]||'Il completamento non è una certificazione.',ww,'micro'),pad,R.h-111,'micro',C.muted);
   const bw=(ww-12)/3,by=R.h-82;

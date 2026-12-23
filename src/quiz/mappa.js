@@ -4,7 +4,7 @@ import { esito } from './terminale.js';
 
 /** Gli stati di una casella e come la legenda li chiama. */
 export const LEGENDA = {
-    corrente: 'sullo schermo', data: 'risposta data', saltata: 'saltata', nuova: 'da vedere',
+    corrente: 'in vista', data: 'con risposta', saltata: 'saltata', nuova: 'da vedere',
     esatta: 'esatta', errata: 'errata', omessa: 'omessa'
 };
 

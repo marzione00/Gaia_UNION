@@ -156,7 +156,7 @@ export class AtlasUI {
         if(this.prefs.showLabels){const selected=this.hoverId??S.system,focus=S.sector>=0?S.sector:AREAS[S.system]?.sector,onPath=new Set((this.path?.units||[]).map(id=>{const m=this.catalogue.modules.find(m=>m.id===id);return m?systemForPlanet(m.planetIndex):-1;}));
             // Names of one arm at a time: the filtered discipline, or the one of the selected area.
             const show=i=>this.path?onPath.has(i):AREAS[i].sector===focus||i===this.hoverId;
-            const labels=placeLabels(this.world.projections,l.map,selected,s=>R.textWidth(s,'micro'),26,undefined,[l.controls,{x:l.map.x,y:l.map.y+l.map.h-52,w:Math.min(l.map.w,4*(l.compact||l.map.w<560?86:130)+18),h:52},...[extra.region,extra.core].filter(Boolean)],show);
+            const labels=placeLabels(this.world.projections,l.map,selected,s=>R.textWidth(s,'micro'),26,undefined,[l.controls,{x:l.map.x,y:l.map.y+l.map.h-52,w:Math.min(l.map.w,4*(l.compact||l.map.w<560?86:130)+18),h:52},...[extra.region,extra.core?.w?extra.core:null,extra.core?.dot?{x:extra.core.dot[0]-14,y:extra.core.dot[1]-14,w:28,h:28}:null].filter(Boolean)],show);
             for(const p of labels){const sector=AREAS[p.index].sector,on=p.index===selected;R.roundRect(p.x,p.y,p.w,p.h,4,color(T.bg,.92));R.rect(p.x,p.y+4,2,p.h-8,SECTOR_COLORS[sector]);this.text(p.text,p.x+6,p.y+4,p.w-8,'micro',on?C.pale:SECTOR_COLORS[sector],1);}}
         // The front of the Sciame della Frontiera (1.49.0): a cyan ring on each system where the Sciame is present,
         // pulsing where an incursion is under way or stations are converted.
@@ -178,12 +178,14 @@ export class AtlasUI {
             if(w<=l.map.w-8&&y+24<l.map.y+l.map.h-56){R.roundRect(l.map.x+4,y,w,24,4,color(T.bg,.88));U.tag(s,l.map.x+12,y+6,C.muted);}
             // State of the front, under the exploration summary.
             // State of the front, under the exploration summary: it opens the Rapporto (1.50.0).
-            if(front){const n=front.contested().length,c=front.converted.size,f=l.compact?`Rapporto sullo Sciame · ${n} contesi`:c?`Rapporto sullo Sciame · ${n} sistemi contesi · ${c} con stazioni convertite`:`Rapporto sullo Sciame · ${n} sistemi contesi`,fw=Math.min(l.map.w-8,R.textWidth(f,'mini')*Math.min(this.prefs.textScale,1.25)+28);
-                const fy=extra.region?extra.region.y+extra.region.h+6:y+30;if(fy+44<l.map.y+l.map.h-56){this.button(U,'rapporto',f,l.map.x+4,fy,fw,()=>this.open('rapporto'));U.buttons.at(-1).label='Apri il Rapporto sullo Sciame della Frontiera: previsioni, chiavi e droni liberati';}}
+            if(front){const rap=this.rapportoRect(l,extra.region,y);if(rap.y+44<l.map.y+l.map.h-56){this.button(U,'rapporto',rap.label,rap.x,rap.y,rap.w,()=>this.open('rapporto'));U.buttons.at(-1).label='Apri il Rapporto sullo Sciame della Frontiera: previsioni, chiavi e droni liberati';}}
 }
         // The region of the highlighted arm, and the Nucleo di Gaia at the centre of the galaxy.
         if(extra.region){const r=extra.region,k=S.sector;this.button(U,'region','Regione: '+DISCIPLINES[k],r.x,r.y,r.w,()=>{if(AREAS[S.system].sector!==k)this.selectSystem(AREAS.findIndex(a=>a.sector===k),true);this.api.route('region');});U.buttons.at(-1).label='Apri la regione del braccio della '+DISCIPLINES[k];}
-        if(extra.core){const c0=extra.core;R.roundRect(c0.dot[0]-5,c0.dot[1]-5,10,10,5,C.lime);this.button(U,'core',l.compact?'Nucleo':'Nucleo di Gaia',c0.x,c0.y,c0.w,()=>{S.gaiaTab='sintesi';S.gaiaPage=0;this.api.route('gaia');});U.buttons.at(-1).label='Nucleo di Gaia, al centro della galassia: mondi di sintesi e diagnosi di Lovelock';}
+        if(extra.core){const c0=extra.core,vai=()=>{S.gaiaTab='sintesi';S.gaiaPage=0;this.api.route('gaia');},nome='Nucleo di Gaia, al centro della galassia: mondi di sintesi e diagnosi di Lovelock';
+            // 3.1.0: the centre of the galaxy stays in view; the button is in the column on the left, and the point at the centre opens the same page.
+            if(c0.dot){const on=U.hover==='core-dot'||U.hover==='atlas-core';R.roundRect(c0.dot[0]-5,c0.dot[1]-5,10,10,5,C.lime);if(on){const p=[];for(let i=0;i<=32;i++){const t=i/32*Math.PI*2;p.push([c0.dot[0]+13*Math.cos(t),c0.dot[1]+13*Math.sin(t)]);}R.polyline(p,C.lime,1.6);}U.buttons.push({id:'core-dot',label:nome,x:c0.dot[0]-22,y:c0.dot[1]-22,w:44,h:44,action:vai,key:''});}
+            if(c0.w){this.button(U,'core',l.compact?'Nucleo':'Nucleo di Gaia',c0.x,c0.y,c0.w,vai);U.buttons.at(-1).label=nome;}}
         this.card(U,c,l.compact||c.h<450);
         const entries=[['left','◂',()=>this.move(-.18)],['right','▸',()=>this.move(.18)],['minus','−',()=>this.api.zoom(1/.86)],['plus','+',()=>this.api.zoom(.86)],['center','Centra',()=>this.focusSystem()]];
         let kx=k.x;entries.forEach(([id,label,action])=>{const w=id==='center'?72:44;this.button(U,id,label,kx,k.y,w,action);kx+=w+6;});
@@ -194,12 +196,19 @@ export class AtlasUI {
     extras(l){const S=this.S,m=l.map,hit=(a,b)=>a&&b&&a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y,out={region:null,core:null};
         const legend={x:m.x,y:m.y+m.h-52,w:m.w,h:52},top=l.controls.y<m.y+30?l.controls.y+l.controls.h+6:m.y+4,chip={x:m.x+4,y:top,w:m.w-8,h:24};
         if(!this.path&&S.sector>=0){const r={x:m.x+4,y:top+30,w:l.compact?168:220,h:44};if(r.y+r.h<legend.y-4)out.region=r;}
-        const p=this.world.vp&&project([0,0,0],this.world.vp,this.R.w,this.R.h),w=l.compact?104:160;
-        if(p&&p[2]>0&&!this.sheet&&this.world.cameraProgress===1&&contains(m,p[0],p[1]))for(const y of [p[1]+10,p[1]-54]){
-            const c={x:clamp(p[0]-w/2,m.x+4,m.x+m.w-w-4),y,w,h:44};
-            if(c.y>=m.y&&!hit(c,l.controls)&&!hit(c,legend)&&!hit(c,out.region)&&!hit(c,chip)){out.core={...c,dot:p};break;}
-        }
+        const p=this.world.vp&&project([0,0,0],this.world.vp,this.R.w,this.R.h);
+        const dot=p&&p[2]>0&&!this.sheet&&this.world.cameraProgress===1&&contains(m,p[0],p[1])?p:null;
+        // The button: on the row of the Rapporto when there is room, else under it.
+        const rap=this.rapportoRect(l,out.region,top),w=l.compact?92:150;let c=null;
+        if(!this.path&&!this.sheet)for(const q of [{x:rap.x+rap.w+6,y:rap.y},{x:m.x+4,y:rap.y+(rap.h?50:0)}]){const t={...q,w,h:44};if(t.x+w<=m.x+m.w-4&&t.y+44<legend.y-4&&!hit(t,l.controls)&&!hit(t,out.region)){c=t;break;}}
+        // The point at the centre answers a touch only where it is clear of every other control.
+        const area=dot&&{x:dot[0]-22,y:dot[1]-22,w:44,h:44},free=area&&!this.path&&contains(m,area.x,area.y)&&contains(m,area.x+44,area.y+44)&&![l.controls,legend,out.region,c,chip,rap.h?rap:null].some(o=>hit(area,o));
+        if(c||free)out.core={...(c||{x:0,y:0,w:0,h:0}),dot:free?dot:null};
         return out;}
+    /** The label and the place of the button of the Rapporto, under the exploration summary or the region. */
+    rapportoRect(l,region,top){const front=this.world.frontier,x=l.map.x+4,y=region?region.y+region.h+6:top+30;if(!front)return {x,y,w:-6,h:0,label:''};
+        const n=front.contested().length,c=front.converted.size,label=l.compact?`Rapporto sullo Sciame · ${n} contesi`:c?`Rapporto sullo Sciame · ${n} sistemi contesi · ${c} con stazioni convertite`:`Rapporto sullo Sciame · ${n} sistemi contesi`;
+        return {x,y,w:Math.min(l.map.w-8,this.R.textWidth(label,'mini')*Math.min(this.prefs.textScale,1.25)+28),h:44,label};}
     legend(U,l){const m=l.map,compact=l.compact||m.w<560,names=compact?['Mat','Fis','Chi','Bio']:['Matematica','Fisica','Chimica','Biologia'],bw=Math.min(compact?86:130,(m.w-18)/4),y=m.y+m.h-48,x0=m.x+(compact?0:8);
         names.forEach((name,i)=>{const x=x0+i*(bw+6),on=this.S.sector===i;this.button(U,'discipline-'+i,name,x,y,bw,()=>{this.S.sector=on?-1:i;this.page=0;if(!on&&this.catalogue.modules[this.S.selected]?.sector!==i)this.selectSystem(AREAS.findIndex(a=>a.sector===i),true);this.annuncia(on?'Tutte le discipline.':'Braccio della '+DISCIPLINES[i]+' evidenziato: la scheda mostra la sua prima area.');},{active:on});
             U.buttons.at(-1).label=on?'Mostra di nuovo tutte le discipline':'Evidenzia il braccio della '+DISCIPLINES[i];scaledText(this.R,'●',x+8,y+12,'mini',SECTOR_COLORS[i],1);});

@@ -372,10 +372,10 @@ export function paintMappa(R, C, color, rect, t, { now = Date.now(), hover = nul
         const voto = String(t.report.centesimi).replace('.', ','), tinta = t.report.centesimi >= 60 ? C.lime : C.amber;
         R.text(voto, x0, y - 4, 'number', tinta);
         R.text('/100', x0 + R.textWidth(voto, 'number') + 6, y + 22, style, C.muted);
-        R.text('valutazione', x0 + w0, y + 22, style, C.dim, { align: 'right' });
+        R.text(parola('valutazione'), x0 + w0, y + 22, style, C.dim, { align: 'right' });
     } else {
         R.text(orologio || '00:00', x0, y - 4, 'number', C.lime);
-        R.text('trascorso', x0 + w0, y + 22, style, C.dim, { align: 'right' });
+        R.text(parola('trascorso'), x0 + w0, y + 22, style, C.dim, { align: 'right' });
     }
     y += 54;
     // Un segmento per quesito, nel colore del suo stato; quelli ancora da vedere restano appena accennati.
@@ -383,7 +383,9 @@ export function paintMappa(R, C, color, rect, t, { now = Date.now(), hover = nul
     elenco.forEach((e, i) => R.roundRect(x0 + i * seg, y, Math.max(1, seg - (seg > 4 ? 1.5 : 0)), 8, 1.5, e.stato === 'nuova' ? color('#1d3349', 1) : e.stato === 'corrente' ? C.cyan : color(TINTA[e.stato][0], 1)));
     y += 16;
     const riepilogo = finita ? `esatte ${c.esatta} · errate ${c.errata} · omesse ${c.omessa}` : `risposte ${c.risposte} · saltate ${c.saltata} · da vedere ${c.nuova}`;
-    R.text(riepilogo.length * ch > w0 ? riepilogo.replace(/ · /g, ' ') : riepilogo, x0, y, style, C.muted);
+    // 3.1.0: dove la riga non sta nel pannello restano le due cose che servono, quante risposte e quante ne mancano.
+    const corto = finita ? `${c.esatta} sì · ${c.errata} no · ${c.omessa} omesse` : `risposte ${c.risposte} · mancano ${n - c.risposte}`;
+    R.text(riepilogo.length * ch > w0 ? corto : riepilogo, x0, y, style, C.muted);
     y += riga + 10;
     // La griglia: una casella per quesito, il numero al centro; sotto restano la legenda e il quadro finale.
     // Sul telefono la griglia ha la precedenza sul quadro in basso, che compare soltanto se avanza spazio.
@@ -407,7 +409,7 @@ export function paintMappa(R, C, color, rect, t, { now = Date.now(), hover = nul
         const lx = x0 + (i % 2) * (w0 / 2), ly = y + Math.floor(i / 2) * (riga + 4);
         if (ly > rect.y + rect.h - riga - 26) return;
         R.roundRect(lx, ly + 4, 10, 10, 2, color(TINTA[k][0], 1), TINTA[k][1] ? C[TINTA[k][1]] : null, 0);
-        R.text(LEGENDA[k], lx + 16, ly, style, C.muted);
+        R.text(parola(LEGENDA[k]), lx + 16, ly, style, C.muted);
     });
     y += Math.ceil(voci.length / 2) * (riga + 4) + 10;
     // Il quadro in basso: a prova chiusa gli esiti per difficoltà, durante la prova il tempo rispetto a quello
