@@ -119,7 +119,7 @@ L'ultima riga supera tutte le altre messe insieme, e per questo le stime di cons
 | dose superficiale | 0,21 milligray al giorno | 0,41 |
 | schermo atmosferico | 6,1 millibar, circa 16 grammi al centimetro quadrato | nessuno |
 | dose in un miliardo di anni | 77 megagray | 150 |
-| profondità per dimezzarla | circa 35 centimetri | circa 30 |
+| profondità per dimezzarla | circa 50 centimetri | circa 45 |
 
 La seconda riga spiega il fattore due, perché sedici grammi al centimetro quadrato assorbono una frazione apprezzabile della radiazione cosmica.
 
