@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.868.640 parole, di cui 427.005 negli esercizi e nelle domande di autovalutazione (15%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.868.760 parole, di cui 427.033 negli esercizi e nelle domande di autovalutazione (15%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -60,7 +60,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 67. Velocità di reazione | 20 | 18 | 6 | 22.021 | 12% | 65 | 945 |
 | 68. Temperatura e attivazione | 20 | 18 | 6 | 22.228 | 12% | 67 | 945 |
 | 69. Equilibrio chimico | 20 | 18 | 6 | 22.794 | 18% | 86 | 865 |
-| 70. Perturbazioni dell’equilibrio | 20 | 18 | 6 | 24.453 | 18% | 87 | 890 |
+| 70. Perturbazioni dell’equilibrio | 20 | 18 | 6 | 24.573 | 18% | 87 | 890 |
 | 71. Acidi, basi e pH | 18 | 16 | 6 | 22.799 | 17% | 61 | 700 |
 | 72. Soluzioni tampone | 20 | 18 | 6 | 25.535 | 18% | 89 | 890 |
 | 73. Ossidazione, riduzione ed elettrochimica | 20 | 18 | 6 | 23.868 | 18% | 89 | 900 |
@@ -1703,26 +1703,26 @@ Concetti: principio di Le Chatelier; perturbazione di un equilibrio; aggiunta di
 
 | N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
 |---:|---|---|---|---:|---:|---:|---|
-| 01 | Il principio di Le Chatelier | Capitolo di campo | Base | 55 | 1552 | 207 | Statio Orael |
-| 02 | Comprimere ed espandere | Capitolo di campo | Applica | 55 | 1506 | 211 | base delle stazioni |
-| 03 | La temperatura e l'equazione di van 't Hoff | Capitolo di campo | Approfondisci | 60 | 1822 | 168 | base delle stazioni |
-| 04 | L'equilibrio nella siringa | Esperimento sul campo | Base | 45 | 1061 | 140 | Statio tempestatum Toli |
-| 05 | Il reattore perturbato | Lettura di dati | Applica | 45 | 1077 | 230 | Bolis Solmo |
-| 06 | Quattro immagini per una perturbazione | Analogia guidata | Base | 35 | 1148 | 146 | Arcus Noros |
-| 07 | L'azoto aggiunto al reattore | Errore del colono | Applica | 40 | 1011 | 212 | Pharus Cava |
-| 08 | Scegliere le condizioni dell'impianto | Dialogo | Applica | 45 | 978 | 220 | Domus vitreae Lopa |
+| 01 | Il principio di Le Chatelier | Capitolo di campo | Base | 55 | 1549 | 207 | Statio Orael |
+| 02 | Comprimere ed espandere | Capitolo di campo | Applica | 55 | 1507 | 211 | base delle stazioni |
+| 03 | La temperatura e l'equazione di van 't Hoff | Capitolo di campo | Approfondisci | 60 | 1834 | 175 | base delle stazioni |
+| 04 | L'equilibrio nella siringa | Esperimento sul campo | Base | 45 | 1079 | 140 | Statio tempestatum Toli |
+| 05 | Il reattore perturbato | Lettura di dati | Applica | 45 | 1098 | 231 | Bolis Solmo |
+| 06 | Quattro immagini per una perturbazione | Analogia guidata | Base | 35 | 1161 | 150 | Arcus Noros |
+| 07 | L'azoto aggiunto al reattore | Errore del colono | Applica | 40 | 1012 | 212 | Pharus Cava |
+| 08 | Scegliere le condizioni dell'impianto | Dialogo | Applica | 45 | 1007 | 228 | Domus vitreae Lopa |
 | 09 | Da dove viene l'equazione di van 't Hoff | Dimostrazione | Approfondisci | 45 | 1048 | 180 | Observatorium Toli |
 | 10 | L'impianto di contatto | Caso della colonia | Applica | 50 | 1311 | 215 | Fodina Arver |
-| 11 | L'autoclave da laboratorio | Biografia di uno strumento | Applica | 40 | 1242 | 155 | Excubitorium Seel |
-| 12 | Quanto conviene comprimere | Stima di Fermi | Applica | 40 | 1043 | 164 | Obelisci Safen |
-| 13 | Chi ha formulato il principio | Storia di una scoperta | Base | 35 | 1291 | 160 | Cippus Fenos |
-| 14 | Quanto ci mette a riassestarsi | Ponte fra discipline | Approfondisci | 40 | 1394 | 205 | Monolithus Peul |
+| 11 | L'autoclave da laboratorio | Biografia di uno strumento | Applica | 40 | 1244 | 155 | Excubitorium Seel |
+| 12 | Quanto conviene comprimere | Stima di Fermi | Applica | 40 | 1042 | 164 | Obelisci Safen |
+| 13 | Chi ha formulato il principio | Storia di una scoperta | Base | 35 | 1298 | 160 | Cippus Fenos |
+| 14 | Quanto ci mette a riassestarsi | Ponte fra discipline | Approfondisci | 40 | 1403 | 205 | Monolithus Peul |
 | 15 | Il lotto raffreddato | Cronaca della colonia | Applica | 40 | 1232 | 165 | Domus vitreae Dura |
 | 16 | Glossario delle perturbazioni | Glossario ragionato | Base | 30 | 1017 | 170 | Spelunca Norqua |
-| 17 | Relazione sulla misura di un'entalpia di reazione | Relazione di campo | Approfondisci | 45 | 1125 | 154 | Castrum primae expeditionis |
-| 18 | Dove il principio sbaglia | Modello e limiti | Approfondisci | 45 | 1449 | 198 | Lacus ignis Mimi |
+| 17 | Relazione sulla misura di un'entalpia di reazione | Relazione di campo | Approfondisci | 45 | 1134 | 156 | Castrum primae expeditionis |
+| 18 | Dove il principio sbaglia | Modello e limiti | Approfondisci | 45 | 1448 | 201 | Lacus ignis Mimi |
 | 19 | Che cosa portare via | Sintesi | Base | 30 | 998 | 134 | Scaturigo Albe |
-| 20 | Problemi del pianeta | Banca di problemi | Applica | 70 | 1148 | 943 | Naufragium Lilo |
+| 20 | Problemi del pianeta | Banca di problemi | Applica | 70 | 1151 | 946 | Naufragium Lilo |
 
 ## 71. Acidi, basi e pH
 

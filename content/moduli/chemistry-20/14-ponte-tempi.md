@@ -44,7 +44,7 @@ Le perturbazioni si classificano in base al rapporto fra il tempo in cui vengono
 
 Se la perturbazione è lenta rispetto al rilassamento, il sistema resta in equilibrio durante tutto il cambiamento, passando per una successione di stati di equilibrio. È il caso di un reattore la cui temperatura viene portata da 400 a 500 gradi in un'ora, con un tempo di rilassamento di un secondo.
 
-Se la perturbazione è rapida, il sistema si trova fuori equilibrio e vi ritorna dopo. È il caso della compressione nell'esperienza della siringa, dove la compressione dura due secondi e il riassestamento trenta.
+Se la perturbazione è rapida, il sistema si trova fuori equilibrio e vi ritorna dopo. È il caso della compressione nell'esperienza della siringa, dove la compressione dura due secondi e il riassestamento, rallentato dal calore che il gas deve cedere al bagno, trenta.
 
 Se i due tempi sono confrontabili, la descrizione richiede di integrare le equazioni cinetiche, e né la termodinamica né la cinetica da sole bastano. È la situazione in cui si trova un impianto durante un avviamento o un arresto, ed è la ragione per cui quelle manovre hanno procedure proprie.
 
@@ -54,7 +54,7 @@ Per un reattore attraversato da una corrente, il tempo che conta è quello di co
 
 Il rapporto fra tempo di contatto e tempo di rilassamento determina quanto il gas all'uscita si avvicina all'equilibrio. Un rapporto di cinque porta al novantanove per cento del percorso verso l'equilibrio, un rapporto di uno al sessantatré per cento, un rapporto di 0,2 al diciotto.
 
-Il modulo sull'errore del gas inerte mostra che cosa succede quando una perturbazione cambia quel rapporto. Aumentando la portata, il tempo di contatto cala, il rapporto peggiora e l'uscita si allontana dall'equilibrio, anche quando l'equilibrio stesso è migliorato.
+Il modulo sull'azoto aggiunto al reattore mostra che cosa succede quando una perturbazione cambia quel rapporto. Aumentando la portata, il tempo di contatto cala, il rapporto peggiora e l'uscita si allontana dall'equilibrio, anche quando l'equilibrio stesso è migliorato.
 
 Ingrid fa notare che questa è la ragione per cui nei reattori industriali si parla di conversione raggiunta invece che di conversione all'equilibrio, e per cui due impianti con la stessa chimica e tempi di contatto diversi producono rese diverse.
 
@@ -76,7 +76,7 @@ La stazione misura il costo dei transitori, e il numero è istruttivo.
 
 Ogni volta che un impianto cambia condizioni di lavoro, il prodotto che esce durante il riassestamento è fuori specifica e va riciclato o declassato. L'impianto dell'ammoniaca registra in media quattordici cambi di condizioni al mese, ciascuno con un transitorio di quaranta minuti, per un totale di nove ore mensili di produzione fuori specifica.
 
-Il conto in materia dà 1,9 tonnellate al mese di ammoniaca riciclata, cioè il due e mezzo per cento della produzione. Il riciclo costa energia, quindi il due e mezzo per cento in materia diventa l'uno e otto per cento sul consumo complessivo.
+Il conto in materia dà 3,0 tonnellate al mese di ammoniaca riciclata, cioè l'uno e tre per cento della produzione. Il riciclo costa energia, quindi l'uno e tre per cento in materia diventa quasi l'uno per cento sul consumo complessivo.
 
 Il modo per ridurlo sta in due direzioni. La prima è ridurre il numero di cambi, raggruppandoli: l'impianto raccoglie oggi le richieste di modifica e le esegue in un'unica manovra settimanale, dove prima le eseguiva via via. La seconda è accorciare il transitorio, cosa che dipende dal tempo di contatto e dal volume dei circuiti, quindi dal progetto.
 

@@ -28,11 +28,11 @@ Il coefficiente di estinzione è stato determinato a parte, a 150 gradi, dove la
 
 | T (°C) | T (K) | $1/T$ (10⁻³ K⁻¹) | $K_c$ (L/mol) | $\ln K_c$ |
 |---|---|---|---|---|
-| 40 | 313,15 | 3,194 | $6{,}27\times10^{4}$ | 11,046 |
-| 60 | 333,15 | 3,002 | $1{,}58\times10^{4}$ | 9,668 |
-| 80 | 353,15 | 2,832 | $4{,}80\times10^{3}$ | 8,476 |
-| 100 | 373,15 | 2,680 | $1{,}68\times10^{3}$ | 7,427 |
-| 120 | 393,15 | 2,544 | $6{,}66\times10^{2}$ | 6,501 |
+| 40 | 313,15 | 3,194 | 72,6 | 4,285 |
+| 60 | 333,15 | 3,002 | 18,3 | 2,907 |
+| 80 | 353,15 | 2,832 | 5,56 | 1,716 |
+| 100 | 373,15 | 2,680 | 1,95 | 0,668 |
+| 120 | 393,15 | 2,544 | 0,771 | −0,260 |
 
 Ogni valore è la media di tre determinazioni, con uno scarto tipo del cinque per cento sulla costante, corrispondente a 0,05 sul logaritmo.
 
@@ -66,9 +66,9 @@ La terza è il coefficiente di estinzione, determinato a 150 gradi e usato a tem
 
 ## Conclusioni {#conclusioni}
 
-Il metodo di van 't Hoff dà, su questo sistema, un'entalpia accurata entro il sette per cento senza calorimetro, e le tre correzioni identificate ne spiegano insieme l'intero scarto.
+Il metodo di van 't Hoff dà, su questo sistema, un'entalpia accurata entro il sette per cento senza calorimetro, e le tre correzioni identificate spiegano insieme quasi l'intero scarto.
 
-La misura successiva proposta consiste nel determinare il coefficiente di estinzione a tre temperature invece che a una, che è la correzione più facile da eseguire e la seconda per entità.
+La misura successiva proposta consiste nel determinare il coefficiente di estinzione a tre temperature invece che a una, che è la correzione più facile da eseguire e la maggiore per entità.
 
 Ingrid annota che la relazione vale soprattutto come esercizio di confronto: una misura che concorda con il valore tabulato entro l'incertezza non insegna nulla sul metodo, mentre una che se ne discosta di poco costringe a elencare tutte le approssimazioni e a stimarle una per una.
 
@@ -78,7 +78,7 @@ La relazione include una sezione di giustificazione del metodo, che il quaderno 
 
 Il calorimetro misura direttamente il calore scambiato, e richiede che la reazione sia rapida, completa e isolabile. Per la dimerizzazione del biossido di azoto nessuna delle tre condizioni è comoda: la reazione è rapidissima, quindi il calore si libera prima che il calorimetro si stabilizzi; è incompleta per definizione, perché è un equilibrio; e il reagente è un gas tossico che richiede un calorimetro a tenuta.
 
-Il metodo di van 't Hoff aggira tutte e tre. Non richiede di misurare il calore, richiede di misurare composizioni, e l'incompletezza della reazione è ciò che rende la misura possibile invece di ostacolarla.
+Il metodo di van 't Hoff aggira tutte e tre. Invece del calore richiede di misurare composizioni, e l'incompletezza della reazione è ciò che rende la misura possibile invece di ostacolarla.
 
 Il prezzo sta nell'accuratezza e nelle approssimazioni, che la sezione sulle correzioni ha elencato. Su {{pianeta}}, dove il calorimetro dell'avamposto è uno solo e condiviso fra tre reparti, il metodo indiretto è anche quello disponibile.
 
@@ -88,7 +88,7 @@ La relazione si chiude con l'elenco di ciò che serve a chi volesse ripetere la 
 
 L'autoclave con finestre di zaffiro e il suo numero di matricola, perché i coefficienti di estinzione sono stati determinati su quella cella.
 
-Lo spettrofotometro con la lampada al deuterio e il filtro a 420 nanometri, con la data dell'ultima taratura in lunghezza d'onda.
+Lo spettrofotometro con la lampada a tungsteno e il filtro a 420 nanometri, con la data dell'ultima taratura in lunghezza d'onda.
 
 Il biossido di azoto certificato, con il certificato di analisi, perché le tracce di acido nitrico alterano l'assorbanza.
 
@@ -115,5 +115,5 @@ Perché l'incertezza statistica della regressione vale 0,4 kilojoule per mole: u
 ::: esercizio Le tre correzioni [avanzato]
 Elenca le tre cause dello scarto e stima quanta parte ciascuna ne spiega.
 >>> soluzione
-La dipendenza dell'entalpia dalla temperatura, 0,6 kilojoule per mole; la non idealità del gas, 1,1; l'errore sul coefficiente di estinzione, fino a 1,8. Insieme coprono i 3,8 dello scarto.
+La dipendenza dell'entalpia dalla temperatura, 0,6 kilojoule per mole; la non idealità del gas, 1,1; l'errore sul coefficiente di estinzione, fino a 1,8. Insieme coprono 3,5 dei 3,8 dello scarto.
 :::

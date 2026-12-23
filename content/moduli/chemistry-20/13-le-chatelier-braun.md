@@ -12,7 +12,7 @@ fonti: H. Le Chatelier, Sur un énoncé général des lois des équilibres chimi
 
 ## Il contesto del 1884 {#contesto}
 
-Henry Le Chatelier era un ingegnere delle miniere, professore alla Scuola delle miniere di Parigi, e si occupava di esplosivi, di cementi e di alte temperature. Il principio che porta il suo nome nacque da una domanda pratica: perché un altoforno produca ghisa e non si limiti a scaldare il minerale.
+Henry Le Chatelier era un ingegnere delle miniere, professore alla Scuola delle miniere di Parigi, e si occupava di esplosivi, di cementi e di alte temperature. Il principio che porta il suo nome nacque da una domanda pratica: fin dove arriva, in un altoforno, la trasformazione del minerale in ghisa.
 
 La memoria del 1884, presentata all'Accademia delle scienze, occupa quattro pagine e contiene l'enunciato in una sola frase. Le Chatelier lo presentò come una generalizzazione di osservazioni, senza derivarlo, e la derivazione termodinamica arrivò dopo.
 
@@ -22,9 +22,9 @@ Il contesto conta. Nel 1884 la termodinamica chimica stava nascendo: la memoria 
 
 La formulazione originale di Le Chatelier era più ambiziosa di quella che si insegna, e si rivelò in parte sbagliata.
 
-Nella memoria del 1884 l'autore affermava che un sistema reagisce a una perturbazione producendo un cambiamento di segno opposto. L'enunciato, preso alla lettera, pretendeva validità per qualunque grandezza, e di validità così ampia è privo.
+Nella memoria del 1884 l'autore affermava che un sistema reagisce a una perturbazione producendo un cambiamento di segno opposto. L'enunciato, preso alla lettera, pretendeva validità per qualunque grandezza, e una validità così ampia gli manca.
 
-Le Chatelier stesso pubblicò nel 1888 una formulazione corretta, limitando il principio alle variazioni di una sola grandezza mentre le altre restano costanti. Il chiarimento è quello che il capitolo sul gas inerte riprende: senza dichiarare che cosa si tiene costante, la previsione è indeterminata.
+Le Chatelier stesso pubblicò nel 1888 una formulazione corretta, limitando il principio alle variazioni di una sola grandezza mentre le altre restano costanti. Il chiarimento è quello che il modulo sulla pressione riprende nel caso del gas inerte: senza dichiarare che cosa si tiene costante, la previsione è indeterminata.
 
 Una seconda correzione riguarda la portata. Il principio vale per i sistemi all'equilibrio sottoposti a perturbazioni piccole, e la generalizzazione a sistemi lontani dall'equilibrio, tentata nell'Ottocento, è caduta alla prima verifica.
 
@@ -40,7 +40,7 @@ Il caso è interessante per gli studenti perché mostra una scoperta fatta due v
 
 Van 't Hoff aveva già pubblicato, nel 1884, l'equazione che lega la costante di equilibrio alla temperatura, e fu lui a chiarire che la dipendenza dalla temperatura è di natura diversa dalle altre perturbazioni.
 
-Nella sua formulazione, la temperatura cambia la costante e le altre perturbazioni cambiano la composizione a costante fissata. La distinzione, che il capitolo apre, è sua.
+Nella sua formulazione, la temperatura cambia la costante e le altre perturbazioni cambiano la composizione a costante fissata. La distinzione, con cui si apre il modulo sulla temperatura, è sua.
 
 Van 't Hoff ricevette il primo premio Nobel per la chimica nel 1901, con una motivazione che cita i lavori sulla dinamica chimica e sulla pressione osmotica. Le Chatelier non lo ricevette mai, e il principio che porta il suo nome è oggi più citato di qualunque lavoro premiato quell'anno.
 
@@ -64,7 +64,7 @@ La discussione sul nome che manca sul cippo porta ogni anno sugli stessi due, e 
 
 Fritz Haber dimostrò nel 1909, in laboratorio, che l'ammoniaca si può sintetizzare da azoto e idrogeno a pressioni elevate con un catalizzatore, ottenendo pochi centimetri cubi di prodotto. Il suo apparecchio lavorava a 175 bar e 600 gradi, e il catalizzatore era osmio.
 
-Carl Bosch, alla BASF, portò il processo dalla scala del laboratorio a quella industriale in quattro anni, risolvendo tre problemi estranei alla scala di laboratorio. La produzione di recipienti capaci di reggere la pressione a quella temperatura senza che l'idrogeno infragilisse l'acciaio, la sostituzione dell'osmio, che è raro, con il ferro promosso, e la produzione dell'idrogeno su scala.
+Carl Bosch, alla BASF, portò il processo dalla scala del laboratorio a quella industriale in quattro anni, risolvendo tre problemi estranei alla scala di laboratorio: la produzione di recipienti capaci di reggere la pressione a quella temperatura senza che l'idrogeno infragilisse l'acciaio, la sostituzione dell'osmio, che è raro, con il ferro promosso, e la produzione dell'idrogeno su scala.
 
 Il primo impianto entrò in funzione nel 1913 a Oppau, con una capacità di trenta tonnellate al giorno. Haber ricevette il premio Nobel per la chimica nel 1918, Bosch nel 1931.
 

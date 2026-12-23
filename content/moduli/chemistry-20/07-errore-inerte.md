@@ -1,7 +1,7 @@
 ---
 id: m07
 titolo: L'azoto aggiunto al reattore
-sottotitolo: Un errore sul gas inerte, con il suo costo e la sua correzione
+sottotitolo: Un errore sull'aggiunta di azoto, con il suo costo e la sua correzione
 tipo: errore
 livello: applica
 minuti: 40
@@ -32,7 +32,7 @@ Aggiungendo azoto a volume costante, il denominatore cresce, il quoziente scende
 
 ## Dove stava il problema {#problema}
 
-Il reattore dell'impianto lavora in continuo invece che a volume chiuso. Il gas entra, attraversa il letto catalitico e esce, e la grandezza che determina la resa è la composizione all'uscita per unità di gas trattato.
+Il reattore dell'impianto lavora in continuo invece che a volume chiuso. Il gas entra, attraversa il letto catalitico ed esce, e la grandezza che determina la resa è la composizione all'uscita per unità di gas trattato.
 
 Immettendo azoto supplementare, la portata totale aumenta e il tempo di contatto nel letto diminuisce in proporzione. Il gas passa più in fretta, si avvicina meno all'equilibrio, e la frazione di ammoniaca all'uscita cala anche se la composizione di equilibrio sarebbe migliore.
 
@@ -40,7 +40,7 @@ C'è di più, e il conto quantitativo lo mostra. A pressione totale fissata, arr
 
 La ragione è che il denominatore del quoziente contiene il prodotto $p_{\mathrm{N_2}} p_{\mathrm{H_2}}^3$, e a somma delle pressioni parziali fissata quel prodotto è massimo quando le pressioni stanno nel rapporto dei coefficienti, cioè uno a tre. Ogni scostamento da quel rapporto riduce il denominatore e con esso la pressione di ammoniaca di equilibrio.
 
-Il tempo di contatto, intanto, cala del venti per cento, perché la portata molare è cresciuta. I due effetti sommati spiegano la perdita di nove punti registrata sull'impianto.
+Il tempo di contatto, intanto, cala del dieci per cento, perché la portata molare è cresciuta. I due effetti sommati spiegano la perdita del nove per cento registrata sull'impianto.
 
 ## La forma generale dell'errore {#forma}
 
@@ -93,5 +93,5 @@ Frazione di equilibrio prima e dopo, tempo di contatto prima e dopo, frazione ef
 ::: esercizio La compressione vera [avanzato]
 Perché salire a centocinquanta bar con un compressore nuovo funzionò, mentre immettere azoto fallì?
 >>> soluzione
-Perché la compressione aumenta la pressione senza aumentare la portata molare, quindi migliora l'equilibrio lasciando il tempo di contatto invariato. L'immissione di azoto aumentava la portata e accorciava il contatto.
+Perché la compressione aumenta la pressione senza aumentare la portata molare, quindi migliora l'equilibrio senza accorciare il tempo di contatto. L'immissione di azoto aumentava la portata e accorciava il contatto.
 :::

@@ -37920,8 +37920,8 @@
      "I moduli seguono tre tracce. La prima tratta le perturbazioni una alla volta, con le loro eccezioni. La seconda porta alla forma quantitativa e ai due processi industriali che la colonia gestisce. La terza raccoglie i casi in cui il principio, applicato in fretta, dà la risposta sbagliata."
     ]
    },
-   "parole": 24453,
-   "autovalutazione": 4377,
+   "parole": 24573,
+   "autovalutazione": 4405,
    "moduli": [
     {
      "id": "m01",
@@ -37930,7 +37930,7 @@
      "tipo": "capitolo",
      "livello": "base",
      "minuti": 55,
-     "parole": 1552,
+     "parole": 1549,
      "autovalutazione": 207,
      "esercizi": 4,
      "sezioni": [
@@ -37965,7 +37965,7 @@
      "tipo": "capitolo",
      "livello": "applica",
      "minuti": 55,
-     "parole": 1506,
+     "parole": 1507,
      "autovalutazione": 211,
      "esercizi": 4,
      "sezioni": [
@@ -38000,8 +38000,8 @@
      "tipo": "capitolo",
      "livello": "approfondisci",
      "minuti": 60,
-     "parole": 1822,
-     "autovalutazione": 168,
+     "parole": 1834,
+     "autovalutazione": 175,
      "esercizi": 4,
      "sezioni": [
       "diversa",
@@ -38038,7 +38038,7 @@
      "tipo": "esperimento",
      "livello": "base",
      "minuti": 45,
-     "parole": 1061,
+     "parole": 1079,
      "autovalutazione": 140,
      "esercizi": 3,
      "sezioni": [
@@ -38072,8 +38072,8 @@
      "tipo": "dati",
      "livello": "applica",
      "minuti": 45,
-     "parole": 1077,
-     "autovalutazione": 230,
+     "parole": 1098,
+     "autovalutazione": 231,
      "esercizi": 4,
      "sezioni": [
       "provenienza",
@@ -38105,8 +38105,8 @@
      "tipo": "analogia",
      "livello": "base",
      "minuti": 35,
-     "parole": 1148,
-     "autovalutazione": 146,
+     "parole": 1161,
+     "autovalutazione": 150,
      "esercizi": 3,
      "sezioni": [
       "folla",
@@ -38138,7 +38138,7 @@
      "tipo": "errore",
      "livello": "applica",
      "minuti": 40,
-     "parole": 1011,
+     "parole": 1012,
      "autovalutazione": 212,
      "esercizi": 4,
      "sezioni": [
@@ -38170,8 +38170,8 @@
      "tipo": "dialogo",
      "livello": "applica",
      "minuti": 45,
-     "parole": 978,
-     "autovalutazione": 220,
+     "parole": 1007,
+     "autovalutazione": 228,
      "esercizi": 4,
      "sezioni": [
       "domanda",
@@ -38269,7 +38269,7 @@
      "tipo": "strumento",
      "livello": "applica",
      "minuti": 40,
-     "parole": 1242,
+     "parole": 1244,
      "autovalutazione": 155,
      "esercizi": 3,
      "sezioni": [
@@ -38302,7 +38302,7 @@
      "tipo": "stima",
      "livello": "applica",
      "minuti": 40,
-     "parole": 1043,
+     "parole": 1042,
      "autovalutazione": 164,
      "esercizi": 4,
      "sezioni": [
@@ -38335,7 +38335,7 @@
      "tipo": "scoperta",
      "livello": "base",
      "minuti": 35,
-     "parole": 1291,
+     "parole": 1298,
      "autovalutazione": 160,
      "esercizi": 3,
      "sezioni": [
@@ -38369,7 +38369,7 @@
      "tipo": "ponte",
      "livello": "approfondisci",
      "minuti": 40,
-     "parole": 1394,
+     "parole": 1403,
      "autovalutazione": 205,
      "esercizi": 4,
      "sezioni": [
@@ -38476,8 +38476,8 @@
      "tipo": "relazione",
      "livello": "approfondisci",
      "minuti": 45,
-     "parole": 1125,
-     "autovalutazione": 154,
+     "parole": 1134,
+     "autovalutazione": 156,
      "esercizi": 3,
      "sezioni": [
       "scopo",
@@ -38510,8 +38510,8 @@
      "tipo": "limiti",
      "livello": "approfondisci",
      "minuti": 45,
-     "parole": 1449,
-     "autovalutazione": 198,
+     "parole": 1448,
+     "autovalutazione": 201,
      "esercizi": 4,
      "sezioni": [
       "perche",
@@ -38580,8 +38580,8 @@
      "tipo": "problemi",
      "livello": "applica",
      "minuti": 70,
-     "parole": 1148,
-     "autovalutazione": 943,
+     "parole": 1151,
+     "autovalutazione": 946,
      "esercizi": 18,
      "sezioni": [
       "uso",

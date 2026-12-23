@@ -16,7 +16,7 @@ L'arco di roccia a nord della stazione è il luogo dove Kwame Adjei porta la cla
 
 Sulle due rive stanno due gruppi, il passaggio attraverso l'arco avviene nei due versi, e il pareggio è raggiunto. Ora si porti di colpo un gruppo nuovo sulla riva sinistra.
 
-Il traffico verso destra aumenta, perché la riva sinistra è più affollata. Il sistema si riassesta, e alla fine entrambe le rive hanno più persone di prima, con il rapporto di prima. La riva sinistra ne ha più della riva destra in valore assoluto, e la frazione dei nuovi arrivati che è passata a destra dipende dal rapporto di pareggio.
+Il traffico verso destra aumenta, perché la riva sinistra è più affollata. Il sistema si riassesta, e alla fine entrambe le rive hanno più persone di prima, con il rapporto di prima. La riva sinistra ne ha più di quante ne aveva all'inizio, e la frazione dei nuovi arrivati che è passata a destra dipende dal rapporto di pareggio.
 
 L'immagine rende bene il fatto che la perturbazione viene attenuata senza essere annullata, e rende male l'idea della temperatura, perché una folla non ha un'entalpia.
 
@@ -44,7 +44,7 @@ La quarta immagine è quella che gli studenti propongono da soli, ed è la più 
 
 In un mercato, un aumento dell'offerta di un bene ne abbassa il prezzo, e la domanda cresce fino a un nuovo pareggio. La struttura della risposta somiglia a quella chimica.
 
-Kwame la accoglie e la smonta per tre ragioni. La prima è che il pareggio di mercato dipende da scelte, mentre quello chimico dipende da collisioni; dove le scelte anticipano la perturbazione, il sistema può muoversi prima che la perturbazione arrivi, cosa che un sistema chimico non fa. La seconda è che il mercato manca di un analogo della costante, perché il rapporto di pareggio cambia per ragioni che nessuna equazione di stato racchiude. La terza è che il principio di Le Chatelier è stato effettivamente trasferito all'economia nell'Ottocento, con risultati che gli economisti giudicano oggi privi di fondamento, e la storia di quel trasferimento è un esempio di analogia presa per dimostrazione.
+Kwame la accoglie e la smonta per tre ragioni. La prima è che il pareggio di mercato dipende da scelte, mentre quello chimico dipende da collisioni; dove le scelte anticipano la perturbazione, il sistema può muoversi prima che la perturbazione arrivi, cosa che un sistema chimico non fa. La seconda è che il mercato manca di un analogo della costante, perché il rapporto di pareggio cambia per ragioni che nessuna equazione di stato racchiude. La terza è che il principio di Le Chatelier è stato effettivamente trasferito all'economia: nel 1947 Paul Samuelson ne ricavò un teorema sui problemi di massimo e di minimo, valido sotto ipotesi precise, e chi lo cita a parole per un mercato qualsiasi prende l'analogia per una dimostrazione.
 
 ## Qual è l'immagine giusta {#giusta}
 
@@ -91,5 +91,5 @@ Perché la proporzionalità fra perturbazione e risposta vale soltanto per scost
 ::: esercizio L'immagine del mercato [avanzato]
 Quali tre obiezioni si fanno all'analogia con il mercato?
 >>> soluzione
-Il pareggio di mercato dipende da scelte invece che da collisioni e può anticipare la perturbazione; il mercato non ha una costante analoga a quella di equilibrio; il trasferimento storico del principio all'economia non ha retto alla verifica.
+Il pareggio di mercato dipende da scelte invece che da collisioni e può anticipare la perturbazione; il mercato non ha una costante analoga a quella di equilibrio; il trasferimento del principio all'economia vale soltanto sotto ipotesi precise, che a parole si perdono.
 :::

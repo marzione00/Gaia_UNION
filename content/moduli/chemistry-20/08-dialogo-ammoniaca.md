@@ -35,7 +35,7 @@ c-patm: pBar
 
 **Studente.** Non lo so calcolare.
 
-**Mateo.** Nemmeno io con precisione, e l'ordine di grandezza lo so. Senza catalizzatore, a venticinque gradi, la reazione richiede tempi geologici: il triplo legame dell'azoto ha un'energia di dissociazione di 945 kilojoule per mole, e nessuna molecola in una popolazione a temperatura ambiente lo rompe. Con il catalizzatore di ferro, a venticinque gradi, il tempo di dimezzamento si misura ancora in anni.
+**Mateo.** Nemmeno io con precisione, però l'ordine di grandezza lo so. Senza catalizzatore, a venticinque gradi, la reazione richiede tempi geologici: il triplo legame dell'azoto ha un'energia di dissociazione di 945 kilojoule per mole, e nessuna molecola in una popolazione a temperatura ambiente lo rompe. Con il catalizzatore di ferro, a venticinque gradi, il tempo di dimezzamento si misura ancora in anni.
 
 **Kwame.** Quindi la temperatura serve alla velocità.
 
@@ -67,11 +67,11 @@ c-patm: pBar
 
 **Studente.** Raffreddare, su questo pianeta.
 
-**Mateo.** Appunto. L'ammoniaca condensa a meno trentatré gradi a un bar, e a centoventi bar condensa a più settantotto. Questa è la fortuna dell'impianto: alla nostra pressione basta portare la miscela a cinquanta gradi per condensarla, e cinquanta gradi sono sotto la temperatura ambiente di {{pianeta}}, che è di {{Tc|1}}.
+**Mateo.** Appunto. L'ammoniaca pura condensa a meno trentatré gradi a un bar. Nella nostra miscela, a centoventi bar, un quinto del gas è ammoniaca, cioè ventiquattro bar di pressione parziale, e a quella pressione comincia a condensare a più cinquantasette. Questa è la fortuna dell'impianto: basta portare la miscela a venti gradi per raccoglierne la maggior parte, e venti gradi sono sotto la temperatura ambiente di {{pianeta}}, che è di {{Tc|1}}.
 
 **Kwame.** Quindi serve comunque un frigorifero.
 
-**Mateo.** Serve, e deve coprire trentasei gradi invece di centoventi. È l'unica ragione per cui questo impianto esiste qui.
+**Mateo.** Serve, e deve coprire sessantasei gradi invece di centoventi. È l'unica ragione per cui questo impianto esiste qui.
 
 **Studente.** E la condensazione è una sottrazione di prodotto.
 
@@ -96,13 +96,13 @@ c-patm: pBar
 ::: esercizio Il vantaggio del pianeta [medio]
 Perché un impianto in pressione costa meno su questo pianeta che sulla Terra?
 >>> soluzione
-Perché la pressione ambiente vale quarantaquattro bar, quindi il rapporto di compressione per arrivare a centoventi bar è di 2,75 invece di 120. Il lavoro di compressione, proporzionale al logaritmo del rapporto, si riduce di quasi l'ottanta per cento.
+Perché la pressione ambiente vale quarantaquattro bar, quindi il rapporto di compressione per arrivare a centoventi bar è di 2,72 invece di 120. Il lavoro di compressione, proporzionale al logaritmo del rapporto, si riduce di quasi l'ottanta per cento.
 :::
 
 ::: esercizio La condensazione [medio]
 Perché la pressione elevata rende più facile la separazione dell'ammoniaca per condensazione?
 >>> soluzione
-Perché la temperatura di condensazione cresce con la pressione: a un bar l'ammoniaca condensa a meno trentatré gradi, a centoventi bar a più settantotto, quindi serve un raffreddamento molto minore.
+Perché la temperatura di condensazione cresce con la pressione: a un bar l'ammoniaca condensa a meno trentatré gradi, a ventiquattro bar, che è la sua pressione parziale nell'impianto, a più cinquantasette, quindi serve un raffreddamento molto minore.
 :::
 
 ::: esercizio Il riciclo [avanzato]

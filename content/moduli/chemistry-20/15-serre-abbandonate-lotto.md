@@ -1,7 +1,7 @@
 ---
 id: m15
 titolo: Il lotto raffreddato
-sottotitolo: Cronaca di una perturbazione imposta nel momento sbagliato
+sottotitolo: Cronaca di una perturbazione imposta alla velocità sbagliata
 tipo: cronaca
 livello: applica
 minuti: 40
@@ -14,7 +14,7 @@ fonti: O. Levenspiel, Chemical Reaction Engineering, 3ª edizione, Wiley, 1999, 
 
 Le serre a nord della stazione sono abbandonate da sei anni, da quando la coltivazione è stata concentrata nei moduli pressurizzati. Negli anni in cui erano attive, una delle loro dipendenze ospitava il reattore pilota per i fertilizzanti fosfatici, e lì avvenne l'episodio che il quaderno riporta alla pagina sessanta.
 
-Rohan non c'era ancora, e la ricostruzione è di Ingrid Solberg, che allora era al secondo anno di servizio.
+Kwame non c'era ancora, e la ricostruzione è di Ingrid Solberg, che allora era al secondo anno di servizio.
 
 ## Il processo {#processo}
 
