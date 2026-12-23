@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.868.389 parole, di cui 426.971 negli esercizi e nelle domande di autovalutazione (15%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.868.402 parole, di cui 426.978 negli esercizi e nelle domande di autovalutazione (15%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -47,7 +47,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 54. Livelli atomici e spettri | 20 | 18 | 6 | 23.626 | 13% | 58 | 905 |
 | 55. Periodicità e carica efficace | 20 | 18 | 6 | 22.543 | 13% | 56 | 910 |
 | 56. Legame ionico e interazioni elettrostatiche | 20 | 18 | 6 | 22.366 | 13% | 56 | 905 |
-| 57. Legame covalente ed energia di legame | 20 | 18 | 6 | 22.558 | 14% | 57 | 910 |
+| 57. Legame covalente ed energia di legame | 20 | 18 | 6 | 22.571 | 14% | 57 | 910 |
 | 58. Geometria molecolare e VSEPR | 20 | 18 | 6 | 22.702 | 13% | 58 | 880 |
 | 59. Forze intermolecolari | 20 | 18 | 6 | 22.456 | 14% | 55 | 885 |
 | 60. Gas e stato aeriforme | 20 | 18 | 6 | 22.389 | 13% | 57 | 900 |
@@ -1326,19 +1326,19 @@ Concetti: legame covalente e condivisione di elettroni; curva di energia potenzi
 
 | N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
 |---:|---|---|---|---:|---:|---:|---|
-| 01 | Una coppia condivisa | Capitolo di campo | Base | 60 | 1589 | 141 | Vicus Elcais |
-| 02 | Cariche formali, risonanza e polarità | Capitolo di campo | Applica | 65 | 1548 | 116 | Statio tempestatum Sese |
+| 01 | Una coppia condivisa | Capitolo di campo | Base | 60 | 1592 | 141 | Vicus Elcais |
+| 02 | Cariche formali, risonanza e polarità | Capitolo di campo | Applica | 65 | 1550 | 116 | Statio tempestatum Sese |
 | 03 | Dalle coppie agli orbitali | Capitolo di campo | Approfondisci | 75 | 1582 | 131 | Pharus Duora |
 | 04 | L'ossigeno liquido e la calamita | Esperimento sul campo | Base | 40 | 1067 | 109 | Excubitorium Rali |
-| 05 | Quindici legami in una tabella | Lettura di dati | Applica | 45 | 1076 | 119 | Observatorium Lodu |
+| 05 | Quattordici legami in una tabella | Lettura di dati | Applica | 45 | 1076 | 119 | Observatorium Lodu |
 | 06 | La coperta condivisa | Analogia guidata | Base | 30 | 1069 | 145 | Spelunca Norda |
-| 07 | Rompere un legame libera energia? | Errore del colono | Base | 30 | 1038 | 138 | Pharus Cael |
+| 07 | Rompere un legame libera energia? | Errore del colono | Base | 30 | 1039 | 138 | Pharus Cael |
 | 08 | La risonanza è un'altalena? | Dialogo | Applica | 35 | 1061 | 85 | Castrum primae expeditionis |
 | 09 | La molla della molecola | Dimostrazione | Approfondisci | 55 | 974 | 77 | Excubitorium Semo |
 | 10 | Ossigeno dalle rocce | Caso della colonia | Applica | 45 | 1090 | 104 | Fodina Raora |
 | 11 | Lo spettrometro infrarosso | Biografia di uno strumento | Applica | 40 | 1066 | 109 | Observatorium Elis |
 | 12 | Idrogeno o metano | Stima di Fermi | Applica | 40 | 1062 | 106 | Crater Davel |
-| 13 | Dal cubo di Lewis all'equazione di Schrödinger | Storia di una scoperta | Base | 35 | 1019 | 108 | Crystalli Zavel |
+| 13 | Dal cubo di Lewis all'equazione di Schrödinger | Storia di una scoperta | Base | 35 | 1026 | 115 | Crystalli Zavel |
 | 14 | Un doppio legame che vede | Ponte fra discipline | Approfondisci | 45 | 965 | 125 | Arcus Cornor |
 | 15 | I pannelli dopo il brillamento | Cronaca della colonia | Applica | 40 | 992 | 139 | Domus vitreae Ispa |
 | 16 | Le parole del legame | Glossario ragionato | Base | 25 | 1021 | 125 | base delle stazioni |

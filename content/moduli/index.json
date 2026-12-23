@@ -28547,8 +28547,8 @@
      "I moduli partono dalla coppia di elettroni condivisa di Lewis e dalla curva di energia di una molecola biatomica, scrivono strutture di Lewis con legami multipli, cariche formali e risonanza, misurano la polarità dei legami e usano le entalpie di legame per stimare l'energia delle reazioni. Arrivano poi all'origine quantistica del legame, nella sovrapposizione degli orbitali e negli orbitali molecolari che spiegano perché l'ossigeno liquido è attratto da una calamita. Altri moduli raccontano la storia dell'idea di legame, i pannelli delle serre ingialliti dai brillamenti e l'estrazione dell'ossigeno dalle rocce; discutono errori, analogie e limiti delle strutture di Lewis. Il percorso termina con una sintesi delle relazioni principali e con una raccolta di problemi divisi per difficoltà."
     ]
    },
-   "parole": 22558,
-   "autovalutazione": 3143,
+   "parole": 22571,
+   "autovalutazione": 3150,
    "moduli": [
     {
      "id": "m01",
@@ -28557,7 +28557,7 @@
      "tipo": "capitolo",
      "livello": "base",
      "minuti": 60,
-     "parole": 1589,
+     "parole": 1592,
      "autovalutazione": 141,
      "esercizi": 3,
      "sezioni": [
@@ -28592,7 +28592,7 @@
      "tipo": "capitolo",
      "livello": "applica",
      "minuti": 65,
-     "parole": 1548,
+     "parole": 1550,
      "autovalutazione": 116,
      "esercizi": 3,
      "sezioni": [
@@ -28693,7 +28693,7 @@
     {
      "id": "m05",
      "file": "content/moduli/chemistry-07/05-lunghezze-energie.md",
-     "titolo": "Quindici legami in una tabella",
+     "titolo": "Quattordici legami in una tabella",
      "tipo": "dati",
      "livello": "applica",
      "minuti": 45,
@@ -28764,7 +28764,7 @@
      "tipo": "errore",
      "livello": "base",
      "minuti": 30,
-     "parole": 1038,
+     "parole": 1039,
      "autovalutazione": 138,
      "esercizi": 2,
      "sezioni": [
@@ -28956,8 +28956,8 @@
      "tipo": "scoperta",
      "livello": "base",
      "minuti": 35,
-     "parole": 1019,
-     "autovalutazione": 108,
+     "parole": 1026,
+     "autovalutazione": 115,
      "esercizi": 2,
      "sezioni": [
       "cristalli",

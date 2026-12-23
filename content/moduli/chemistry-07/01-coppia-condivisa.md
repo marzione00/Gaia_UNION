@@ -27,7 +27,7 @@ L'energia di due atomi di idrogeno in funzione della distanza fra i nuclei, desc
 
 ## Heitler e London {#heitler}
 
-La prima spiegazione quantistica di questo legame fu data nel 1927 da Walter Heitler e Fritz London, pochi mesi dopo la pubblicazione dell'equazione di Schrödinger. Il loro calcolo mostrò che il legame nasce dal comportamento ondulatorio degli elettroni: quando i due elettroni hanno spin opposti, la funzione d'onda della molecola concentra la densità di carica fra i nuclei, e l'energia si abbassa; con spin paralleli la densità fra i nuclei diminuisce, e i due atomi si respingono. La coppia di elettroni di Lewis, intuita undici anni prima, riceveva una giustificazione fisica.
+La prima spiegazione quantistica di questo legame fu data nel 1927 da Walter Heitler e Fritz London, poco più di un anno dopo la pubblicazione dell'equazione di Schrödinger. Il loro calcolo mostrò che il legame nasce dal comportamento ondulatorio degli elettroni: quando i due elettroni hanno spin opposti, la funzione d'onda della molecola concentra la densità di carica fra i nuclei, e l'energia si abbassa; con spin paralleli la densità fra i nuclei diminuisce, e i due atomi si respingono. La coppia di elettroni di Lewis, intuita undici anni prima, riceveva una giustificazione fisica.
 
 ## Le strutture di Lewis {#lewis}
 

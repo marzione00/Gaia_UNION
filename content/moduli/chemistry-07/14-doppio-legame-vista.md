@@ -7,7 +7,7 @@ livello: approfondisci
 minuti: 45
 luogo: raro:arco
 concetti: legami sigma e pi greco; orbitali molecolari e ordine di legame; legami multipli e ordine di legame; ordini di grandezza
-fonti: R. W. Schoenlein, L. A. Peteanu, R. A. Mathies, C. V. Shank, The first step in vision: femtosecond isomerization of rhodopsin, Science 254 (1991) 412-415; D. A. Baylor, B. J. Nunn, J. L. Schnapf, The photocurrent, noise and spectral sensitivity of rods of the monkey Macaca fascicularis, Journal of Physiology 357 (1984) 575-607; G. Wald, The molecular basis of visual excitation, Nobel Lecture, 1967; Libro della galassia, capitolo «Legame covalente ed energia di legame», sezione «Legami sigma e pi greco»
+fonti: R. W. Schoenlein, L. A. Peteanu, R. A. Mathies, C. V. Shank, The first step in vision: femtosecond isomerization of rhodopsin, Science 254 (1991) 412-415; D. A. Baylor, B. J. Nunn, J. L. Schnapf, The photocurrent, noise and spectral sensitivity of rods of the monkey Macaca fascicularis, Journal of Physiology 357 (1984) 575-607; G. Wald, The molecular basis of visual excitation, Nobel Lecture, 1967; Libro della galassia, capitolo «Legame covalente ed energia di legame», sezione «Il legame come sovrapposizione di orbitali»
 c-wien: 2.8978e6/teff
 ---
 ## Un arco nella luce rossa {#arco}
