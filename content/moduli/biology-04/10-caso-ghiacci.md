@@ -7,7 +7,7 @@ livello: applica
 minuti: 45
 luogo: minore:grotta
 concetti: ghiacci interstellari; grani di polvere; idrocarburi policiclici aromatici; chimica a bassa temperatura; nube molecolare
-fonti: A. C. A. Boogert, P. A. Gerakines, D. C. B. Whittet, Observations of the Icy Universe, Annual Review of Astronomy and Astrophysics 53 (2015) 541-581; K. I. Öberg, Photochemistry and Astrochemistry, Chemical Reviews 116 (2016) 9631-9663; L. J. Allamandola, A. G. G. M. Tielens, J. R. Barker, Interstellar Polycyclic Aromatic Hydrocarbons, Astrophysical Journal Supplement 71 (1989) 733-775; A. G. G. M. Tielens, The Physics and Chemistry of the Interstellar Medium, Cambridge University Press, 2005, capitoli 6 e 10, capitolo 6; Libro della galassia, capitolo «Elementi e molecole della vita nello spazio», sezione «Ghiacci e molecole complesse»
+fonti: A. C. A. Boogert, P. A. Gerakines, D. C. B. Whittet, Observations of the Icy Universe, Annual Review of Astronomy and Astrophysics 53 (2015) 541-581; K. I. Öberg, Photochemistry and Astrochemistry, Chemical Reviews 116 (2016) 9631-9663; L. J. Allamandola, A. G. G. M. Tielens, J. R. Barker, Interstellar Polycyclic Aromatic Hydrocarbons, Astrophysical Journal Supplement 71 (1989) 733-775; A. G. G. M. Tielens, The Physics and Chemistry of the Interstellar Medium, Cambridge University Press, 2005, capitoli 6 e 10; Libro della galassia, capitolo «Elementi e molecole della vita nello spazio», sezione «Ghiacci e molecole complesse»
 ---
 
 ## Perché i ghiacci interessano {#interessano}

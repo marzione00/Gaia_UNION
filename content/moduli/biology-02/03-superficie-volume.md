@@ -7,7 +7,7 @@ livello: approfondisci
 minuti: 55
 luogo: base
 concetti: rapporto fra superficie e volume; diffusione; legge di Fick; limite di dimensione; forme che aumentano la superficie; compartimentazione
-fonti: A. Fick, Über Diffusion, Annalen der Physik 170 (1855) 59-86; H. C. Berg, Random Walks in Biology, Princeton University Press, 1993, capitoli 1 e 2, capitoli 1 e 2; S. Vogel, Life in Moving Fluids, 2ª edizione, Princeton University Press, 1994, capitolo 5, capitolo 5; N. A. Campbell, J. B. Reece, Biology, 12ª edizione, Pearson, 2021, capitoli 6 e 7, capitolo 7; Libro della galassia, capitolo «Cellule, scala e superficie», sezioni «Superficie e volume» e «Diffusione: perché le cellule sono piccole»
+fonti: A. Fick, Über Diffusion, Annalen der Physik 170 (1855) 59-86; H. C. Berg, Random Walks in Biology, Princeton University Press, 1993, capitoli 1 e 2; S. Vogel, Life in Moving Fluids, 2ª edizione, Princeton University Press, 1994, capitolo 5; N. A. Campbell, J. B. Reece, Biology, 12ª edizione, Pearson, 2021, capitoli 6 e 7; Libro della galassia, capitolo «Cellule, scala e superficie», sezioni «Superficie e volume» e «Diffusione: perché le cellule sono piccole»
 c-co2p: 100*co2
 ---
 

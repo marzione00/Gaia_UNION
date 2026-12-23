@@ -7,7 +7,7 @@ livello: applica
 minuti: 45
 luogo: sito:sonda
 concetti: diagramma di fase; pressione di vapore; punto triplo; acqua liquida in profondità; ambiente abitabile
-fonti: D. R. Lide (a cura di), CRC Handbook of Chemistry and Physics, 97ª edizione, CRC Press, 2016, sezione 6, sezione 6, tavole della pressione di vapore dell'acqua; P. Atkins, J. de Paula, Physical Chemistry, 11ª edizione, Oxford University Press, 2018, capitoli 4 e 5, capitolo 4; Libro della galassia, capitolo «Che cos'è la vita», sezioni «Quando l'acqua è liquida: il diagramma di fase» e «Acqua liquida in profondità»
+fonti: D. R. Lide (a cura di), CRC Handbook of Chemistry and Physics, 97ª edizione, CRC Press, 2016, sezione 6, tavole della pressione di vapore dell'acqua; P. Atkins, J. de Paula, Physical Chemistry, 11ª edizione, Oxford University Press, 2018, capitoli 4 e 5; Libro della galassia, capitolo «Che cos'è la vita», sezioni «Quando l'acqua è liquida: il diagramma di fase» e «Acqua liquida in profondità»
 c-pTorr: pBar*750.062
 c-Teb: 1730.63/(8.07131-log10(pBar*750.062))-233.426
 ---
@@ -55,9 +55,9 @@ $$J = p_v \sqrt{\frac{M}{2\pi R T}} ,$$
 
 con $p_v$ la pressione di vapore, $M$ la massa molare, $R$ la costante dei gas e $T$ la temperatura.
 
-Con $p_v = 611$ pascal, $M = 0{,}018$ chilogrammi per mole e $T = 273$ kelvin si ottiene $J = 0{,}68$ chilogrammi per metro quadrato al secondo, cioè uno strato di 0,68 millimetri al secondo.
+Con $p_v = 611$ pascal, $M = 0{,}018$ chilogrammi per mole e $T = 273$ kelvin si ottiene $J = 0{,}69$ chilogrammi per metro quadrato al secondo, cioè uno strato di 0,69 millimetri al secondo.
 
-Il valore è il limite superiore, perché l'aria sopra la pozza rallenta la diffusione. Tenendo conto del trasporto per diffusione e del vento misurato dalla sonda, il flusso scende di un fattore fra cento e mille, quindi una pellicola d'acqua spessa un millimetro durerebbe fra due e venti minuti.
+Il valore è il limite superiore, perché l'aria sopra la pozza rallenta la diffusione. Con il trasporto dovuto al vento misurato dalla sonda il flusso scende di circa cinquantamila volte, e una pellicola d'acqua spessa un millimetro impiegherebbe quasi un giorno terrestre a evaporare. A chiuderla prima è il gelo: la superficie supera lo zero per qualche decina di minuti attorno a mezzogiorno, poi la pellicola ricongela.
 
 ## La conclusione sulla superficie {#superficie}
 

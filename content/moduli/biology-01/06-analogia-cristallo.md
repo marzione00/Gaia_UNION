@@ -7,7 +7,7 @@ livello: base
 minuti: 40
 luogo: raro:cristalli
 concetti: proprietà dei viventi; casi limite; evoluzione per selezione naturale; riproduzione; metabolismo
-fonti: D. McMahon, in Crystal Growth and the Appearance of Design, Journal of Chemical Education 85 (2008) 1363-1367; E. Schrödinger, What is Life?, Cambridge University Press, 1944, capitoli 6 e 7, capitolo 6; N. A. Campbell, J. B. Reece, Biology, 12ª edizione, Pearson, 2021, capitolo 1; Libro della galassia, capitolo «Che cos'è la vita», sezione «Casi limite»
+fonti: J. W. Mullin, Crystallization, 4ª edizione, Butterworth-Heinemann, 2001, capitoli 5 e 6; E. Schrödinger, What is Life?, Cambridge University Press, 1944, capitoli 6 e 7; N. A. Campbell, J. B. Reece, Biology, 12ª edizione, Pearson, 2021, capitolo 1; Libro della galassia, capitolo «Che cos'è la vita», sezione «Casi limite»
 ---
 
 ## Il campo di cristalli {#campo}
@@ -50,12 +50,12 @@ Un cristallo ordinario è periodico: la stessa cella si ripete identica, e la qu
 
 Una molecola di acido nucleico è aperiodica: la successione delle sue unità è irregolare, e l'irregolarità è il contenuto informativo.
 
-La differenza si misura. Per descrivere un cristallo di solfato di calcio grande un metro servono poche decine di numeri: le dimensioni della cella, gli angoli, le posizioni di cinque atomi e le dimensioni complessive. Per descrivere il genoma del più piccolo batterio noto servono cinquecentomila lettere.
+La differenza si misura. Per descrivere un cristallo di solfato di calcio grande un metro servono poche decine di numeri: le dimensioni della cella, gli angoli, le posizioni di pochi atomi e le dimensioni complessive. Per descrivere il genoma del più piccolo batterio capace di crescere in coltura servono quasi seicentomila lettere.
 
 | Aspetto | Cristallo | Organismo |
 |---|---|---|
 | ordine | periodico | aperiodico |
-| informazione | poche decine di numeri | da 10⁵ a 10⁹ lettere |
+| informazione | poche decine di numeri | da 10⁵ a 10¹¹ lettere |
 | crescita | per aggiunta superficiale | per sintesi interna |
 | copia | nei difetti, senza filtro | con selezione del risultato |
 | adattamento all'ambiente | nessuno | cumulativo |

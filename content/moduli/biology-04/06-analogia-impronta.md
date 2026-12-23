@@ -7,7 +7,7 @@ livello: base
 minuti: 40
 luogo: raro:barcane
 concetti: righe spettrali; spettroscopia rotazionale; transizioni molecolari; censimento delle molecole interstellari
-fonti: C. H. Townes, A. L. Schawlow, Microwave Spectroscopy, McGraw-Hill, 1955, capitoli 1 e 4, capitolo 1; A. G. G. M. Tielens, The Physics and Chemistry of the Interstellar Medium, Cambridge University Press, 2005, capitoli 4 e 10, capitolo 4; B. A. McGuire, 2021 Census of Interstellar Molecules, Astrophysical Journal Supplement 259 (2022) 30; Libro della galassia, capitolo «Elementi e molecole della vita nello spazio», sezione «Riconoscere le molecole a distanza»
+fonti: C. H. Townes, A. L. Schawlow, Microwave Spectroscopy, McGraw-Hill, 1955, capitoli 1 e 4; A. G. G. M. Tielens, The Physics and Chemistry of the Interstellar Medium, Cambridge University Press, 2005, capitoli 4 e 10; B. A. McGuire, 2021 Census of Interstellar Molecules, Astrophysical Journal Supplement 259 (2022) 30; Libro della galassia, capitolo «Elementi e molecole della vita nello spazio», sezione «Riconoscere le molecole a distanza»
 ---
 
 ## L'immagine {#immagine}

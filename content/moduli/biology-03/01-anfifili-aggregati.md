@@ -7,7 +7,7 @@ livello: base
 minuti: 50
 luogo: colonia
 concetti: molecola anfifilica; testa idrofilica; coda idrofobica; effetto idrofobico; doppio strato; micella; vescicola
-fonti: J. N. Israelachvili, Intermolecular and Surface Forces, 3ª edizione, Academic Press, 2011, capitoli 19 e 20, capitoli 19 e 20; N. A. Campbell, J. B. Reece, Biology, 12ª edizione, Pearson, 2021, capitoli 5 e 7, capitolo 5; B. Alberts e altri, Molecular Biology of the Cell, 7ª edizione, Norton, 2022, capitoli 10 e 11, capitolo 10; Libro della galassia, capitolo «Membrane e protocellule», sezioni «Il confine» e «Molecole anfifiliche»
+fonti: J. N. Israelachvili, Intermolecular and Surface Forces, 3ª edizione, Academic Press, 2011, capitoli 19 e 20; N. A. Campbell, J. B. Reece, Biology, 12ª edizione, Pearson, 2021, capitoli 5 e 7; B. Alberts e altri, Molecular Biology of the Cell, 7ª edizione, Norton, 2022, capitoli 10 e 11; Libro della galassia, capitolo «Membrane e protocellule», sezioni «Il confine» e «Molecole anfifiliche»
 c-fluxp: 100*flux
 ---
 

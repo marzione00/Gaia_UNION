@@ -7,7 +7,7 @@ livello: approfondisci
 minuti: 50
 luogo: raro:cratere
 concetti: metabolismo; proprietà dei viventi; fonti di energia per la vita; evoluzione per selezione naturale
-fonti: E. Schrödinger, What is Life?, Cambridge University Press, 1944, capitoli 6 e 7, capitolo 6; I. Prigogine, G. Nicolis, Self-Organization in Nonequilibrium Systems, Wiley, 1977, capitoli 1 e 4; P. Atkins, J. de Paula, Physical Chemistry, 11ª edizione, Oxford University Press, 2018, capitolo 3, capitolo 3; N. A. Campbell, J. B. Reece, Biology, 12ª edizione, Pearson, 2021, capitolo 8; Libro della galassia, capitolo «Che cos'è la vita», sezione «Le proprietà dei viventi»
+fonti: E. Schrödinger, What is Life?, Cambridge University Press, 1944, capitoli 6 e 7; G. Nicolis, I. Prigogine, Self-Organization in Nonequilibrium Systems, Wiley, 1977, capitoli 1 e 4; P. Atkins, J. de Paula, Physical Chemistry, 11ª edizione, Oxford University Press, 2018, capitolo 3; N. A. Campbell, J. B. Reece, Biology, 12ª edizione, Pearson, 2021, capitolo 8; Libro della galassia, capitolo «Che cos'è la vita», sezione «Le proprietà dei viventi»
 c-fluxp: 100*flux
 c-assorb: S*(1-albedo)/4
 ---
@@ -34,13 +34,13 @@ Vale la pena di fare il conto con numeri, perché mostra quanto il margine sia a
 
 Si consideri la sintesi di un grammo di proteina a partire dagli amminoacidi. L'ordine costruito corrisponde a una diminuzione di entropia che si stima in circa 1,2 joule per kelvin.
 
-La stessa sintesi costa energia: circa 4 molecole di adenosintrifosfato per legame peptidico, cioè, per un grammo di proteina con massa molare media di 110 grammi per mole per residuo, circa 36 millimoli di legami e 145 millimoli di adenosintrifosfato.
+La stessa sintesi costa energia: circa 4 molecole di adenosintrifosfato per legame peptidico, cioè, per un grammo di proteina con massa molare media di 110 grammi per mole per residuo, circa 9 millimoli di legami e 36 millimoli di adenosintrifosfato.
 
-L'idrolisi dell'adenosintrifosfato libera circa 50 chilojoule per mole nelle condizioni cellulari, quindi 7,3 chilojoule in tutto, dispersi come calore a 310 kelvin.
+L'idrolisi dell'adenosintrifosfato libera circa 50 chilojoule per mole nelle condizioni cellulari, quindi 1,82 chilojoule in tutto, dispersi come calore a 310 kelvin.
 
-L'aumento di entropia dell'ambiente vale $7\,300/310 = 23{,}5$ joule per kelvin.
+L'aumento di entropia dell'ambiente vale $1\,820/310 = 5{,}9$ joule per kelvin.
 
-Il bilancio è quindi $-1{,}2 + 23{,}5 = +22{,}3$ joule per kelvin, cioè positivo con un margine di quasi venti volte.
+Il bilancio è quindi $-1{,}2 + 5{,}9 = +4{,}7$ joule per kelvin, cioè positivo, con un aumento quasi cinque volte maggiore della diminuzione.
 
 La vita, in altre parole, paga l'ordine che costruisce a un prezzo molto superiore al suo valore entropico, e lo paga sempre.
 
@@ -81,7 +81,7 @@ Il dislivello fra {{teff|0}} e {{Teq|0}} kelvin resta ampio, quindi una biosfera
 
 Nell'ambiente profondo, quello che il modulo sulla stima ha descritto, la luce non arriva e il dislivello termico è minimo, perché il gradiente geotermico vale quattordici gradi per chilometro.
 
-Un motore termico che lavorasse fra 0 e 16 gradi su un chilometro avrebbe un rendimento di Carnot di $1 - 273/289 = 0{,}055$, cioè il cinque per cento, e dovrebbe comunque disporre di un flusso di calore da sfruttare.
+Un motore termico che lavorasse fra 0 e 16 gradi su poco più di un chilometro avrebbe un rendimento di Carnot di $1 - 273/289 = 0{,}055$, cioè il cinque per cento, e dovrebbe comunque disporre di un flusso di calore da sfruttare.
 
 La sorgente possibile è chimica. Quando l'acqua reagisce con i minerali ferrosi delle rocce profonde, in un processo chiamato serpentinizzazione, si produce idrogeno molecolare, che è un riducente forte.
 
@@ -91,7 +91,7 @@ La reazione, $4\mathrm{H_2} + \mathrm{CO_2} \rightarrow \mathrm{CH_4} + 2\mathrm
 
 ## Il ponte con il resto del libro {#ponte}
 
-Il collegamento che questo modulo costruisce vale per tutto il capitolo di biologia.
+Il collegamento che questo modulo costruisce vale per tutti i capitoli di biologia.
 
 La vita è un fenomeno termodinamicamente ordinario, che richiede un flusso di energia e lo degrada come qualunque altro processo spontaneo.
 
@@ -108,9 +108,9 @@ Perché il principio riguarda i sistemi isolati, e un organismo scambia materia 
 :::
 
 ::: esercizio Il margine [avanzato]
-Calcola il bilancio entropico della sintesi di un grammo di proteina, con una diminuzione di 1,2 J/K e un calore disperso di 7,3 kJ a 310 K.
+Calcola il bilancio entropico della sintesi di un grammo di proteina, con una diminuzione di 1,2 J/K e un calore disperso di 1,82 kJ a 310 K.
 >>> soluzione
-L'ambiente guadagna $7\,300/310 = 23{,}5$ joule per kelvin. Il bilancio vale $-1{,}2+23{,}5 = +22{,}3$ joule per kelvin, positivo con un margine di circa venti volte.
+L'ambiente guadagna $1\,820/310 = 5{,}9$ joule per kelvin. Il bilancio vale $-1{,}2+5{,}9 = +4{,}7$ joule per kelvin, positivo, con un aumento quasi cinque volte maggiore della diminuzione.
 :::
 
 ::: esercizio Il dislivello della radiazione [avanzato]

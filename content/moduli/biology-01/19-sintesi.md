@@ -7,7 +7,7 @@ livello: base
 minuti: 30
 luogo: minore:affioramento
 concetti: proprietà dei viventi; definizione operativa della NASA; casi limite; elementi della vita; carbonio; acqua come solvente; diagramma di fase; punto triplo; sublimazione; attività dell'acqua; ambiente abitabile; ambiente abitato; fonti di energia per la vita; metabolismo
-fonti: N. A. Campbell, J. B. Reece, Biology, 12ª edizione, Pearson, 2021, capitoli 1, 3 e 8, capitoli 1 e 3; P. Atkins, J. de Paula, Physical Chemistry, 11ª edizione, Oxford University Press, 2018, capitoli 3 e 4, capitolo 4; E. Schrödinger, What is Life?, Cambridge University Press, 1944, capitoli 6 e 7; C. E. Cleland, C. F. Chyba, Defining «Life», Origins of Life and Evolution of Biospheres 32 (2002) 387-393; Libro della galassia, capitolo «Che cos'è la vita», sezioni «Le proprietà dei viventi» e «Che cosa rende abitabile un ambiente»
+fonti: N. A. Campbell, J. B. Reece, Biology, 12ª edizione, Pearson, 2021, capitoli 1, 3 e 8; P. Atkins, J. de Paula, Physical Chemistry, 11ª edizione, Oxford University Press, 2018, capitoli 3 e 4; E. Schrödinger, What is Life?, Cambridge University Press, 1944, capitoli 6 e 7; C. E. Cleland, C. F. Chyba, Defining «Life», Origins of Life and Evolution of Biospheres 32 (2002) 387-393; Libro della galassia, capitolo «Che cos'è la vita», sezioni «Le proprietà dei viventi» e «Che cosa rende abitabile un ambiente»
 ---
 
 ## Prima idea: la vita si descrive meglio di quanto si definisca {#prima}

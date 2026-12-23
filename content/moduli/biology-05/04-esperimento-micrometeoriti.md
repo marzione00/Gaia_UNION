@@ -7,7 +7,7 @@ livello: base
 minuti: 45
 luogo: sito:serre
 concetti: micrometeoriti; classificazione dei meteoriti; contaminazione dei campioni; apporto di materia organica
-fonti: M. J. Genge e altri, The Classification of Micrometeorites, Meteoritics and Planetary Science 43 (2008) 497-515; J. Larsen, In Search of Stardust, Voyageur Press, 2017, capitoli 2 e 5, capitoli 2 e 5; S. G. Love, D. E. Brownlee, A Direct Measurement of the Terrestrial Mass Accretion Rate of Cosmic Dust, Science 262 (1993) 550-553; Libro della galassia, capitolo «Meteoriti, comete e campioni di asteroidi», sezione «Un'esperienza: cercare micrometeoriti in città»
+fonti: M. J. Genge e altri, The Classification of Micrometeorites, Meteoritics and Planetary Science 43 (2008) 497-515; J. Larsen, In Search of Stardust, Voyageur Press, 2017, capitoli 2 e 5; S. G. Love, D. E. Brownlee, A Direct Measurement of the Terrestrial Mass Accretion Rate of Cosmic Dust, Science 262 (1993) 550-553; Libro della galassia, capitolo «Meteoriti, comete e campioni di asteroidi», sezione «Un'esperienza: cercare micrometeoriti in città»
 ---
 
 ## Il principio {#principio}

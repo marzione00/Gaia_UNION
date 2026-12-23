@@ -7,7 +7,7 @@ livello: approfondisci
 minuti: 55
 luogo: base
 concetti: concentrazione micellare critica; acidi grassi; fosfolipidi; vescicola; crescita e divisione delle vescicole; protocellula
-fonti: S. E. Maurer, D. W. Deamer, Self-Assembly of Amphiphilic Molecules, Life 1 (2011) 34-48; I. A. Chen, J. W. Szostak, Membrane Growth Can Generate a Transmembrane pH Gradient in Fatty Acid Vesicles, PNAS 101 (2004) 7965-7970; A. Walde, in Preparation of Vesicles, Origins of Life and Evolution of Biospheres 36 (2006) 109-150; J. N. Israelachvili, Intermolecular and Surface Forces, 3ª edizione, Academic Press, 2011, capitoli 19 e 20, capitolo 20; Libro della galassia, capitolo «Membrane e protocellule», sezioni «La concentrazione critica» e «Crescita e divisione»
+fonti: S. E. Maurer, D. W. Deamer, Self-Assembly of Amphiphilic Molecules, Life 1 (2011) 34-48; I. A. Chen, J. W. Szostak, Membrane Growth Can Generate a Transmembrane pH Gradient in Fatty Acid Vesicles, PNAS 101 (2004) 7965-7970; A. Walde, in Preparation of Vesicles, Origins of Life and Evolution of Biospheres 36 (2006) 109-150; J. N. Israelachvili, Intermolecular and Surface Forces, 3ª edizione, Academic Press, 2011, capitoli 19 e 20; Libro della galassia, capitolo «Membrane e protocellule», sezioni «La concentrazione critica» e «Crescita e divisione»
 ---
 
 ## La soglia {#soglia}

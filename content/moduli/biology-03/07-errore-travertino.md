@@ -7,7 +7,7 @@ livello: applica
 minuti: 45
 luogo: raro:travertino
 concetti: vescicola; protocellula; crescita e divisione delle vescicole; molecola anfifilica; ambienti per l'origine delle membrane
-fonti: D. W. Deamer, The First Living Systems: A Bioenergetic Perspective, Microbiology and Molecular Biology Reviews 61 (1997) 239-261; S. E. Maurer, D. W. Deamer, Self-Assembly of Amphiphilic Molecules, Life 1 (2011) 34-48; I. A. Chen, J. W. Szostak, Membrane Growth Can Generate a Transmembrane pH Gradient in Fatty Acid Vesicles, PNAS 101 (2004) 7965-7970; N. A. Campbell, J. B. Reece, Biology, 12ª edizione, Pearson, 2021, capitoli 5 e 7, capitolo 25; Libro della galassia, capitolo «Membrane e protocellule», sezione «Errori frequenti»
+fonti: D. W. Deamer, The First Living Systems: A Bioenergetic Perspective, Microbiology and Molecular Biology Reviews 61 (1997) 239-261; S. E. Maurer, D. W. Deamer, Self-Assembly of Amphiphilic Molecules, Life 1 (2011) 34-48; I. A. Chen, J. W. Szostak, Membrane Growth Can Generate a Transmembrane pH Gradient in Fatty Acid Vesicles, PNAS 101 (2004) 7965-7970; N. A. Campbell, J. B. Reece, Biology, 12ª edizione, Pearson, 2021, capitoli 5, 7 e 25; Libro della galassia, capitolo «Membrane e protocellule», sezione «Errori frequenti»
 ---
 
 ## Il ritrovamento {#ritrovamento}

@@ -7,7 +7,7 @@ livello: base
 minuti: 30
 luogo: minore:affioramento
 concetti: teoria cellulare; procarioti; eucarioti; ordini di grandezza; rapporto fra superficie e volume; diffusione; raggio critico di Krogh; limite di dimensione; cellule giganti; dimensione minima di una cellula; microscopia ottica; potere risolutivo
-fonti: N. A. Campbell, J. B. Reece, Biology, 12ª edizione, Pearson, 2021, capitoli 6 e 7, capitoli 6 e 7; B. Alberts e altri, Molecular Biology of the Cell, 7ª edizione, Norton, 2022, capitoli 1 e 11, capitolo 1; S. Vogel, Life in Moving Fluids, 2ª edizione, Princeton University Press, 1994, capitolo 5, capitolo 5; National Research Council, Size Limits of Very Small Microorganisms, National Academies Press, 1999; Libro della galassia, capitolo «Cellule, scala e superficie», sezione «Sintesi»
+fonti: N. A. Campbell, J. B. Reece, Biology, 12ª edizione, Pearson, 2021, capitoli 6 e 7; B. Alberts e altri, Molecular Biology of the Cell, 7ª edizione, Norton, 2022, capitoli 1 e 11; S. Vogel, Life in Moving Fluids, 2ª edizione, Princeton University Press, 1994, capitolo 5; National Research Council, Size Limits of Very Small Microorganisms, National Academies Press, 1999; Libro della galassia, capitolo «Cellule, scala e superficie», sezione «Sintesi»
 ---
 
 ## Prima idea: la cellula è l'unità {#prima}

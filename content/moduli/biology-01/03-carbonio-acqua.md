@@ -7,16 +7,16 @@ livello: approfondisci
 minuti: 55
 luogo: base
 concetti: elementi della vita; carbonio; silicio; acqua come solvente; legame a idrogeno; densità del ghiaccio; solventi alternativi; diagramma di fase
-fonti: P. W. Atkins, L. Jones, Chemical Principles, 7ª edizione, Freeman, 2016, capitolo 2, capitoli 2 e 9; S. A. Benner, Defining Life, Astrobiology 10 (2010) 1021-1030; D. Frenkel, in Water: A Tale of Two Liquids, Chemical Reviews 116 (2016) 7463-7500; N. A. Campbell, J. B. Reece, Biology, 12ª edizione, Pearson, 2021, capitolo 1; Libro della galassia, capitolo «Che cos'è la vita», sezioni «Gli elementi della vita», «Perché il carbonio» e «L'acqua, il solvente della vita»
+fonti: P. W. Atkins, L. Jones, Chemical Principles, 7ª edizione, Freeman, 2016, capitoli 2 e 9; S. A. Benner, Defining Life, Astrobiology 10 (2010) 1021-1030; P. Gallo e altri, Water: A Tale of Two Liquids, Chemical Reviews 116 (2016) 7463-7500; N. A. Campbell, J. B. Reece, Biology, 12ª edizione, Pearson, 2021, capitolo 1; Libro della galassia, capitolo «Che cos'è la vita», sezioni «Gli elementi della vita», «Perché il carbonio» e «L'acqua, il solvente della vita»
 c-pTorr: pBar*750.062
 c-Teb: 1730.63/(8.07131-log10(pBar*750.062))-233.426
 ---
 
 ## Gli elementi che servono {#elementi}
 
-La materia vivente terrestre, tolta l'acqua, è fatta per il novantasei per cento in massa di quattro elementi: carbonio, idrogeno, ossigeno e azoto. Aggiungendo fosforo e zolfo si arriva al novantanove.
+La materia vivente terrestre è fatta per il novantasei per cento in massa di quattro elementi: carbonio, idrogeno, ossigeno e azoto. Aggiungendo calcio, fosforo e zolfo si arriva quasi al novantanove.
 
-L'elenco dei sei si abbrevia nella sigla CHNOPS, e il resto è costituito da elementi presenti in tracce, quasi tutti metalli che stanno al centro degli enzimi: ferro, magnesio, zinco, rame, manganese, cobalto, molibdeno.
+I sei comuni a tutti i viventi si abbreviano nella sigla CHNOPS, e il resto è costituito in gran parte da elementi presenti in tracce, quasi tutti metalli che stanno al centro degli enzimi: ferro, magnesio, zinco, rame, manganese, cobalto, molibdeno.
 
 | Elemento | Percentuale in massa nel corpo umano | Ruolo principale |
 |---|---|---|
@@ -101,7 +101,7 @@ L'acqua è un solvente eccellente nell'intervallo in cui è liquida, e quell'int
 
 **L'ammoniaca**, liquida fra meno settantotto e meno trentatré gradi alla pressione ordinaria. Forma legami a idrogeno, scioglie molte sostanze e ha il difetto di un intervallo liquido stretto e di una densità del solido maggiore di quella del liquido.
 
-**Il metano e l'etano**, liquidi fra meno centottanta e meno centosessanta gradi circa, presenti nei laghi di Titano. Sciolgono soltanto sostanze non polari, quindi una chimica basata su di essi sarebbe interamente diversa dalla nostra, e le reazioni a quelle temperature sono lentissime.
+**Il metano e l'etano**, liquidi il primo sotto i meno centosessanta gradi e il secondo sotto i meno ottantanove, presenti nei laghi di Titano. Sciolgono soltanto sostanze non polari, quindi una chimica basata su di essi sarebbe interamente diversa dalla nostra, e le reazioni a quelle temperature sono lentissime.
 
 **L'acido solforico concentrato**, liquido in un intervallo ampio e presente nelle nubi di Venere. È un solvente forte e distrugge quasi tutte le molecole organiche terrestri.
 
@@ -127,19 +127,19 @@ Su {{pianeta}} la pressione atmosferica vale {{pBar|3}} bar, cioè {{pTorr|0}} m
 
 A quella pressione l'acqua bolle a {{Teb|0}} gradi invece che a cento, e il punto di fusione resta vicino a zero. L'intervallo liquido si riduce quindi da cento a {{Teb|0}} gradi, e la temperatura media della superficie, {{Tc|1}} gradi, sta molto al di sotto.
 
-Il risultato è che il ghiaccio sublima: passa direttamente al vapore senza attraversare lo stato liquido, perché la pressione è sopra il punto triplo e la temperatura è troppo bassa perché la fusione preceda l'evaporazione. Il modulo sulla dimostrazione ricava il conto esatto.
+Il risultato è che il ghiaccio sublima: passa direttamente al vapore, perché l'aria è quasi priva di umidità e la temperatura resta sotto il punto di fusione. Il modulo sulla dimostrazione ricava il conto esatto.
 
 ## Il confronto fra solventi, in numeri {#numeri}
 
 Le proprietà dell'acqua si apprezzano meglio nel confronto con i liquidi di massa molare simile, e la tabella lo riporta.
 
-| Sostanza | Massa molare (g/mol) | Ebollizione a 1 bar (°C) | Capacità termica (J/(g·K)) | Calore di evaporazione (kJ/kg) |
+| Sostanza | Massa molare (g/mol) | Ebollizione a 1 bar (°C) | Capacità termica del liquido (J/(g·K)) | Calore di evaporazione (kJ/kg) |
 |---|---|---|---|---|
-| metano | 16,0 | −162 | 2,22 | 510 |
+| metano | 16,0 | −162 | 3,48 | 510 |
 | ammoniaca | 17,0 | −33 | 4,70 | 1 370 |
 | acqua | 18,0 | +100 | 4,19 | 2 260 |
-| fluoruro di idrogeno | 20,0 | +20 | 2,53 | 1 560 |
-| solfuro di idrogeno | 34,1 | −60 | 1,00 | 548 |
+| fluoruro di idrogeno | 20,0 | +20 | 2,53 | 374 |
+| solfuro di idrogeno | 34,1 | −60 | 1,99 | 548 |
 
 La prima colonna mostra che le masse sono simili, e la seconda che le temperature di ebollizione differiscono di oltre duecentosessanta gradi.
 
@@ -163,7 +163,7 @@ Il secondo punto è quello che Elias Moreau considera decisivo per la discussion
 
 Fra i sei elementi della vita, il fosforo è quello la cui presenza si spiega meno facilmente con l'abbondanza, perché è circa mille volte più raro del carbonio nell'universo.
 
-La ragione del suo ruolo sta in una proprietà del gruppo fosfato. Lo ione fosfato porta tre cariche negative, quindi resta intrappolato dentro una membrana, che le cariche non attraversano. Un composto neutro con funzioni simili uscirebbe dalla cellula.
+La ragione del suo ruolo sta in una proprietà del gruppo fosfato. Al pH delle cellule porta cariche negative, quindi resta intrappolato dentro una membrana, che le cariche non attraversano. Un composto neutro con funzioni simili uscirebbe dalla cellula.
 
 Il fosfato, inoltre, forma legami che si rompono liberando energia in quantità utilizzabile, fra i trenta e i cinquanta chilojoule per mole, cioè abbastanza da alimentare una reazione e poco da richiedere condizioni estreme per formarsi.
 

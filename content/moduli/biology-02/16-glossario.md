@@ -7,7 +7,7 @@ livello: base
 minuti: 30
 luogo: minore:attrezzatura
 concetti: teoria cellulare; membrana plasmatica; citoplasma; materiale genetico; ribosomi; procarioti; eucarioti; compartimentazione; ordini di grandezza; rapporto fra superficie e volume; diffusione; legge di Fick; raggio critico di Krogh; limite di dimensione; cellule giganti; dimensione minima di una cellula; microscopia ottica; microscopia elettronica; potere risolutivo; forme che aumentano la superficie
-fonti: IUPAC, Compendium of Chemical Terminology (Gold Book), voci «diffusion», «resolution»; N. A. Campbell, J. B. Reece, Biology, 12ª edizione, Pearson, 2021, capitoli 6 e 7, capitoli 6 e 7; B. Alberts e altri, Molecular Biology of the Cell, 7ª edizione, Norton, 2022, capitoli 1, 6 e 11, capitolo 1; Libro della galassia, capitolo «Cellule, scala e superficie», sezione «Glossario»
+fonti: IUPAC, Compendium of Chemical Terminology (Gold Book), voci «diffusion», «resolution»; N. A. Campbell, J. B. Reece, Biology, 12ª edizione, Pearson, 2021, capitoli 6 e 7; B. Alberts e altri, Molecular Biology of the Cell, 7ª edizione, Norton, 2022, capitoli 1, 6 e 11; Libro della galassia, capitolo «Cellule, scala e superficie», sezione «Glossario»
 ---
 
 ## Le strutture {#strutture}

@@ -7,7 +7,7 @@ livello: base
 minuti: 40
 luogo: raro:arco
 concetti: rapporto fra superficie e volume; diffusione; forme che aumentano la superficie; limite di dimensione
-fonti: S. Vogel, Life in Moving Fluids, 2ª edizione, Princeton University Press, 1994, capitolo 5, capitolo 5; N. A. Campbell, J. B. Reece, Biology, 12ª edizione, Pearson, 2021, capitoli 6 e 7, capitolo 7; B. Alberts e altri, Molecular Biology of the Cell, 7ª edizione, Norton, 2022, capitoli 1 e 11, capitolo 11; Libro della galassia, capitolo «Cellule, scala e superficie», sezione «Superficie e volume»
+fonti: S. Vogel, Life in Moving Fluids, 2ª edizione, Princeton University Press, 1994, capitolo 5; N. A. Campbell, J. B. Reece, Biology, 12ª edizione, Pearson, 2021, capitoli 6 e 7; B. Alberts e altri, Molecular Biology of the Cell, 7ª edizione, Norton, 2022, capitoli 1 e 11; Libro della galassia, capitolo «Cellule, scala e superficie», sezione «Superficie e volume»
 ---
 
 ## L'immagine {#immagine}

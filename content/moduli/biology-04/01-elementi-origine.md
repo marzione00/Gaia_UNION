@@ -7,7 +7,7 @@ livello: base
 minuti: 55
 luogo: colonia
 concetti: elementi della vita; nucleosintesi primordiale; nucleosintesi stellare; nucleosintesi esplosiva; abbondanze cosmiche
-fonti: E. M. Burbidge, G. R. Burbidge, W. A. Fowler, F. Hoyle, Synthesis of the Elements in Stars, Reviews of Modern Physics 29 (1957) 547-650; M. Asplund e altri, The Chemical Composition of the Sun, Annual Review of Astronomy and Astrophysics 47 (2009) 481-522; N. A. Campbell, J. B. Reece, Biology, 12ª edizione, Pearson, 2021, capitolo 2, capitolo 2; Libro della galassia, capitolo «Elementi e molecole della vita nello spazio», sezioni «Le molecole della vita» e «Da dove vengono gli elementi»
+fonti: E. M. Burbidge, G. R. Burbidge, W. A. Fowler, F. Hoyle, Synthesis of the Elements in Stars, Reviews of Modern Physics 29 (1957) 547-650; M. Asplund e altri, The Chemical Composition of the Sun, Annual Review of Astronomy and Astrophysics 47 (2009) 481-522; N. A. Campbell, J. B. Reece, Biology, 12ª edizione, Pearson, 2021, capitolo 2; Libro della galassia, capitolo «Elementi e molecole della vita nello spazio», sezioni «Le molecole della vita» e «Da dove vengono gli elementi»
 c-fluxp: 100*flux
 ---
 

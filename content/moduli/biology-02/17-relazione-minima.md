@@ -7,7 +7,7 @@ livello: approfondisci
 minuti: 50
 luogo: raro:cristalli
 concetti: dimensione minima di una cellula; ribosomi; materiale genetico; membrana plasmatica; ordini di grandezza; procarioti
-fonti: National Research Council, Size Limits of Very Small Microorganisms, National Academies Press, 1999; C. Hutchison e altri, Design and Synthesis of a Minimal Bacterial Genome, Science 351 (2016) aad6253; J. T. Luef e altri, Diverse Uncultivated Ultra-Small Bacterial Cells in Groundwater, Nature Communications 6 (2015) 6372; R. Milo, R. Phillips, Cell Biology by the Numbers, Garland Science, 2015, capitoli 1 e 2, capitolo 1; Libro della galassia, capitolo «Cellule, scala e superficie», sezione «Quanto può essere piccola una cellula»
+fonti: National Research Council, Size Limits of Very Small Microorganisms, National Academies Press, 1999; C. Hutchison e altri, Design and Synthesis of a Minimal Bacterial Genome, Science 351 (2016) aad6253; J. T. Luef e altri, Diverse Uncultivated Ultra-Small Bacterial Cells in Groundwater, Nature Communications 6 (2015) 6372; R. Milo, R. Phillips, Cell Biology by the Numbers, Garland Science, 2015, capitoli 1 e 2; Libro della galassia, capitolo «Cellule, scala e superficie», sezione «Quanto può essere piccola una cellula»
 ---
 
 ## Oggetto della relazione {#oggetto}

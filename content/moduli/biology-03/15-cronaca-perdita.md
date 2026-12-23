@@ -7,7 +7,7 @@ livello: applica
 minuti: 40
 luogo: sito:abbandonato
 concetti: osmosi; pressione osmotica; permeabilità della membrana; gradiente di concentrazione
-fonti: M. Elimelech, W. A. Phillip, The Future of Seawater Desalination, Science 333 (2011) 712-717; P. Atkins, J. de Paula, Physical Chemistry, 11ª edizione, Oxford University Press, 2018, capitolo 5, capitolo 5; B. Alberts e altri, Molecular Biology of the Cell, 7ª edizione, Norton, 2022, capitoli 10 e 11, capitolo 11; Libro della galassia, capitolo «Membrane e protocellule», sezione «Osmosi»
+fonti: M. Elimelech, W. A. Phillip, The Future of Seawater Desalination, Science 333 (2011) 712-717; P. Atkins, J. de Paula, Physical Chemistry, 11ª edizione, Oxford University Press, 2018, capitolo 5; B. Alberts e altri, Molecular Biology of the Cell, 7ª edizione, Norton, 2022, capitoli 10 e 11; Libro della galassia, capitolo «Membrane e protocellule», sezione «Osmosi»
 ---
 
 ## L'impianto vecchio {#vecchio}

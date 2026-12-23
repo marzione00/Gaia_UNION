@@ -7,7 +7,7 @@ livello: applica
 minuti: 45
 luogo: sito:avamposto
 concetti: ordini di grandezza; rapporto fra superficie e volume; procarioti; eucarioti; teoria cellulare
-fonti: W. B. Whitman, D. C. Coleman, W. J. Wiebe, Prokaryotes: The Unseen Majority, PNAS 95 (1998) 6578-6583; Y. M. Bar-On, R. Phillips, R. Milo, The Biomass Distribution on Earth, PNAS 115 (2018) 6506-6511; N. A. Campbell, J. B. Reece, Biology, 12ª edizione, Pearson, 2021, capitoli 6 e 27, capitolo 27; Libro della galassia, capitolo «Cellule, scala e superficie», sezione «Una scala di grandezze»
+fonti: W. B. Whitman, D. C. Coleman, W. J. Wiebe, Prokaryotes: The Unseen Majority, PNAS 95 (1998) 6578-6583; Y. M. Bar-On, R. Phillips, R. Milo, The Biomass Distribution on Earth, PNAS 115 (2018) 6506-6511; N. A. Campbell, J. B. Reece, Biology, 12ª edizione, Pearson, 2021, capitoli 6 e 27; Libro della galassia, capitolo «Cellule, scala e superficie», sezione «Una scala di grandezze»
 ---
 
 ## Tre stime in scala crescente {#tre}

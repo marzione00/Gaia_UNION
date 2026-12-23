@@ -7,7 +7,7 @@ livello: base
 minuti: 45
 luogo: sito:serre
 concetti: righe spettrali; spettroscopia rotazionale; transizioni molecolari
-fonti: D. A. Skoog, F. J. Holler, S. R. Crouch, Principles of Instrumental Analysis, 7ª edizione, Cengage, 2018, capitoli 16 e 19, capitolo 16; C. H. Townes, A. L. Schawlow, Microwave Spectroscopy, McGraw-Hill, 1955, capitoli 1 e 4, capitolo 1; Libro della galassia, capitolo «Elementi e molecole della vita nello spazio», sezione «Un'esperienza: uno spettroscopio con un CD»
+fonti: D. A. Skoog, F. J. Holler, S. R. Crouch, Principles of Instrumental Analysis, 7ª edizione, Cengage, 2018, capitoli 16 e 19; C. H. Townes, A. L. Schawlow, Microwave Spectroscopy, McGraw-Hill, 1955, capitoli 1 e 4; Libro della galassia, capitolo «Elementi e molecole della vita nello spazio», sezione «Un'esperienza: uno spettroscopio con un CD»
 ---
 
 ## Il principio {#principio}

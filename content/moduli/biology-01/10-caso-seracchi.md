@@ -7,7 +7,7 @@ livello: applica
 minuti: 45
 luogo: raro:seracchi
 concetti: sublimazione; diagramma di fase; pressione di vapore; attività dell'acqua; acqua liquida in profondità
-fonti: L. Lliboutry, The Origin of Penitents, Journal of Glaciology 2 (1954) 331-338; P. Claudin e altri, Snow and Ice Penitentes, Earth and Planetary Science Letters 427 (2015) 87-95; D. R. Lide (a cura di), CRC Handbook of Chemistry and Physics, 97ª edizione, CRC Press, 2016, sezione 6, sezione 6; Libro della galassia, capitolo «Che cos'è la vita», sezione «Quando l'acqua è liquida: il diagramma di fase»
+fonti: L. Lliboutry, The Origin of Penitents, Journal of Glaciology 2 (1954) 331-338; P. Claudin e altri, Physical Processes Causing the Formation of Penitentes, Physical Review E 92 (2015) 033015; D. R. Lide (a cura di), CRC Handbook of Chemistry and Physics, 97ª edizione, CRC Press, 2016, sezione 6; Libro della galassia, capitolo «Che cos'è la vita», sezione «Quando l'acqua è liquida: il diagramma di fase»
 ---
 
 ## Il problema della colonia {#problema}
@@ -60,7 +60,7 @@ Il conto dà $J = (0{,}018/(8{,}314 \times 233{,}4)) \times 2{,}6\times10^{-3} \
 
 In un anno locale, che dura {{year|0}} giorni terrestri, cioè $2{,}10\times10^{7}$ secondi, la perdita vale 6,5 chilogrammi per metro quadrato, cioè 7,3 millimetri di ghiaccio.
 
-Il valore misurato, 21 millimetri, è tre volte maggiore. La discrepanza si spiega con la temperatura: la superficie esposta alla stella si scalda fino a meno ventisei gradi nelle ore centrali, e la pressione di vapore del ghiaccio a quella temperatura vale 51 pascal invece di 13,3, cioè quasi quattro volte tanto.
+Il valore misurato, 21 millimetri, è tre volte maggiore. La discrepanza si spiega con la temperatura: la superficie esposta alla stella si scalda fino a meno ventisei gradi nelle ore centrali, e la pressione di vapore del ghiaccio a quella temperatura vale 57 pascal invece di 13,3, cioè più di quattro volte tanto.
 
 Rifatto il conto con la temperatura pesata sulle ore di esposizione, la stima sale a 19 millimetri, compatibile con la misura.
 

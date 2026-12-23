@@ -7,7 +7,7 @@ livello: applica
 minuti: 40
 luogo: sito:avamposto
 concetti: contaminazione dei campioni; amminoacidi nei meteoriti; rapporto fra deuterio e idrogeno; condriti carbonacee
-fonti: D. A. Skoog, F. J. Holler, S. R. Crouch, Principles of Instrumental Analysis, 7ª edizione, Cengage, 2018, capitoli 11 e 20, capitoli 11 e 20; D. P. Glavin e altri, The Origin and Evolution of Organic Matter in Carbonaceous Chondrites, in Primitive Meteorites and Asteroids, Elsevier, 2018, capitolo 3; S. Pizzarello, G. W. Cooper, G. J. Flynn, The Nature and Distribution of the Organic Material in Carbonaceous Chondrites, in Meteorites and the Early Solar System II, University of Arizona Press, 2006, 625-651; Libro della galassia, capitolo «Meteoriti, comete e campioni di asteroidi», sezione «Il meteorite di Murchison»
+fonti: D. A. Skoog, F. J. Holler, S. R. Crouch, Principles of Instrumental Analysis, 7ª edizione, Cengage, 2018, capitoli 11 e 20; D. P. Glavin e altri, The Origin and Evolution of Organic Matter in Carbonaceous Chondrites, in Primitive Meteorites and Asteroids, Elsevier, 2018, capitolo 3; S. Pizzarello, G. W. Cooper, G. J. Flynn, The Nature and Distribution of the Organic Material in Carbonaceous Chondrites, in Meteorites and the Early Solar System II, University of Arizona Press, 2006, 625-651; Libro della galassia, capitolo «Meteoriti, comete e campioni di asteroidi», sezione «Il meteorite di Murchison»
 ---
 
 ## Il principio {#principio}

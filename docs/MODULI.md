@@ -2,11 +2,11 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.869.643 parole, di cui 427.190 negli esercizi e nelle domande di autovalutazione (15%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.869.790 parole, di cui 427.204 negli esercizi e nelle domande di autovalutazione (15%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| 76. Che cos'è la vita | 20 | 18 | 6 | 22.816 | 18% | 87 | 895 |
+| 76. Che cos'è la vita | 20 | 18 | 6 | 22.963 | 18% | 87 | 895 |
 | 77. Cellule, scala e superficie | 20 | 18 | 6 | 22.623 | 17% | 87 | 895 |
 | 78. Membrane e protocellule | 20 | 18 | 6 | 22.427 | 16% | 87 | 895 |
 | 79. Elementi e molecole della vita nello spazio | 20 | 18 | 6 | 22.227 | 16% | 87 | 900 |
@@ -140,26 +140,26 @@ Concetti: proprietà dei viventi; metabolismo; omeostasi; riproduzione; evoluzio
 
 | N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
 |---:|---|---|---|---:|---:|---:|---|
-| 01 | Le proprietà dei viventi | Capitolo di campo | Base | 50 | 1749 | 213 | Colonia Motova |
-| 02 | Definizioni a confronto | Capitolo di campo | Applica | 50 | 1625 | 180 | base delle stazioni |
-| 03 | Il carbonio, l'acqua e le alternative | Capitolo di campo | Approfondisci | 55 | 2112 | 208 | base delle stazioni |
-| 04 | L'acqua che bolle fredda | Esperimento sul campo | Base | 45 | 961 | 217 | Domus vitreae Cali |
-| 05 | Dove l'acqua potrebbe essere liquida | Lettura di dati | Applica | 45 | 886 | 153 | Bolis Arto |
-| 06 | Il cristallo e la cellula | Analogia guidata | Base | 40 | 1012 | 183 | Crystalli Terza |
-| 07 | Abitabile scambiato per abitato | Errore del colono | Applica | 45 | 933 | 200 | Castrum primae expeditionis |
-| 08 | Un virus è vivo? | Dialogo | Applica | 40 | 996 | 217 | Observatorium Tomo |
-| 09 | Da dove viene la relazione di Clausius-Clapeyron | Dimostrazione | Approfondisci | 50 | 1340 | 169 | Paenitentes Corpe |
-| 10 | Il ghiaccio che spariva senza bagnare | Caso della colonia | Applica | 45 | 1000 | 164 | Scopuli Tonter |
-| 11 | La misura dell'attività dell'acqua | Biografia di uno strumento | Applica | 40 | 1008 | 210 | Statio tempestatum Nemo |
-| 12 | Quanta acqua c'è là sotto | Stima di Fermi | Applica | 45 | 1366 | 169 | Fodina Padu |
-| 13 | Tre secoli di definizioni | Storia di una scoperta | Base | 40 | 797 | 140 | Cippus Beton |
-| 14 | La vita e il secondo principio | Ponte fra discipline | Approfondisci | 50 | 1026 | 194 | Crater Velrin |
-| 15 | Le serre che nessuno aveva smontato | Cronaca della colonia | Applica | 40 | 925 | 180 | Domus vitreae Solri |
-| 16 | Glossario di che cos'è la vita | Glossario ragionato | Base | 30 | 1061 | 127 | Terebra Giqua |
-| 17 | L'ambiente profondo è abitabile? | Relazione di campo | Approfondisci | 50 | 1359 | 196 | Excubitorium Neri |
-| 18 | I limiti del criterio | Modello e limiti | Approfondisci | 45 | 1043 | 174 | Saxum Cormi |
+| 01 | Le proprietà dei viventi | Capitolo di campo | Base | 50 | 1754 | 217 | Colonia Motova |
+| 02 | Definizioni a confronto | Capitolo di campo | Applica | 50 | 1630 | 180 | base delle stazioni |
+| 03 | Il carbonio, l'acqua e le alternative | Capitolo di campo | Approfondisci | 55 | 2116 | 208 | base delle stazioni |
+| 04 | L'acqua che bolle fredda | Esperimento sul campo | Base | 45 | 966 | 219 | Domus vitreae Cali |
+| 05 | Dove l'acqua potrebbe essere liquida | Lettura di dati | Applica | 45 | 904 | 153 | Bolis Arto |
+| 06 | Il cristallo e la cellula | Analogia guidata | Base | 40 | 1017 | 183 | Crystalli Terza |
+| 07 | Abitabile scambiato per abitato | Errore del colono | Applica | 45 | 934 | 200 | Castrum primae expeditionis |
+| 08 | Un virus è vivo? | Dialogo | Applica | 40 | 998 | 217 | Observatorium Tomo |
+| 09 | Da dove viene la relazione di Clausius-Clapeyron | Dimostrazione | Approfondisci | 50 | 1341 | 169 | Paenitentes Corpe |
+| 10 | Il ghiaccio che spariva senza bagnare | Caso della colonia | Applica | 45 | 1001 | 164 | Scopuli Tonter |
+| 11 | La misura dell'attività dell'acqua | Biografia di uno strumento | Applica | 40 | 1040 | 214 | Statio tempestatum Nemo |
+| 12 | Quanta acqua c'è là sotto | Stima di Fermi | Applica | 45 | 1378 | 169 | Fodina Padu |
+| 13 | Tre secoli di definizioni | Storia di una scoperta | Base | 40 | 799 | 140 | Cippus Beton |
+| 14 | La vita e il secondo principio | Ponte fra discipline | Approfondisci | 50 | 1033 | 196 | Crater Velrin |
+| 15 | Le serre che nessuno aveva smontato | Cronaca della colonia | Applica | 40 | 936 | 180 | Domus vitreae Solri |
+| 16 | Glossario di che cos'è la vita | Glossario ragionato | Base | 30 | 1062 | 127 | Terebra Giqua |
+| 17 | L'ambiente profondo è abitabile? | Relazione di campo | Approfondisci | 50 | 1397 | 197 | Excubitorium Neri |
+| 18 | I limiti del criterio | Modello e limiti | Approfondisci | 45 | 1039 | 174 | Saxum Cormi |
 | 19 | Sintesi del capitolo | Sintesi | Base | 30 | 847 | 152 | Vena Quabe |
-| 20 | Problemi su che cos'è la vita | Banca di problemi | Applica | 60 | 770 | 620 | Naufragium Orapa |
+| 20 | Problemi su che cos'è la vita | Banca di problemi | Applica | 60 | 771 | 621 | Naufragium Orapa |
 
 ## 77. Cellule, scala e superficie
 

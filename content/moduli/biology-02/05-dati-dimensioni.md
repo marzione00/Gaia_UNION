@@ -7,7 +7,7 @@ livello: applica
 minuti: 45
 luogo: sito:sonda
 concetti: ordini di grandezza; rapporto fra superficie e volume; procarioti; eucarioti; dimensione minima di una cellula; microscopia ottica
-fonti: N. A. Campbell, J. B. Reece, Biology, 12ª edizione, Pearson, 2021, capitoli 6 e 7, capitolo 6; National Research Council, Size Limits of Very Small Microorganisms, National Academies Press, 1999; B. Alberts e altri, Molecular Biology of the Cell, 7ª edizione, Norton, 2022, capitoli 1 e 11, capitolo 1; Libro della galassia, capitolo «Cellule, scala e superficie», sezione «Una scala di grandezze»
+fonti: N. A. Campbell, J. B. Reece, Biology, 12ª edizione, Pearson, 2021, capitoli 6 e 7; National Research Council, Size Limits of Very Small Microorganisms, National Academies Press, 1999; B. Alberts e altri, Molecular Biology of the Cell, 7ª edizione, Norton, 2022, capitoli 1 e 11; Libro della galassia, capitolo «Cellule, scala e superficie», sezione «Una scala di grandezze»
 ---
 
 ## Il censimento {#censimento}

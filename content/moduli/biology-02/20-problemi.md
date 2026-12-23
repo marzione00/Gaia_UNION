@@ -7,7 +7,7 @@ livello: applica
 minuti: 60
 luogo: sito:relitto
 concetti: rapporto fra superficie e volume; diffusione; legge di Fick; raggio critico di Krogh; ordini di grandezza; dimensione minima di una cellula; potere risolutivo; microscopia ottica; cellule giganti; limite di dimensione
-fonti: S. Vogel, Life in Moving Fluids, 2ª edizione, Princeton University Press, 1994, capitolo 5, capitolo 5; A. Krogh, The Number and Distribution of Capillaries in Muscles, Journal of Physiology 52 (1919) 409-415; R. Milo, R. Phillips, Cell Biology by the Numbers, Garland Science, 2015, capitoli 1 e 2, capitoli 1 e 2; E. Abbe, Beiträge zur Theorie des Mikroskops, Archiv für mikroskopische Anatomie 9 (1873) 413-468; National Research Council, Size Limits of Very Small Microorganisms, National Academies Press, 1999; Libro della galassia, capitolo «Cellule, scala e superficie», sezione «Esercizi»
+fonti: S. Vogel, Life in Moving Fluids, 2ª edizione, Princeton University Press, 1994, capitolo 5; A. Krogh, The Number and Distribution of Capillaries in Muscles, Journal of Physiology 52 (1919) 409-415; R. Milo, R. Phillips, Cell Biology by the Numbers, Garland Science, 2015, capitoli 1 e 2; E. Abbe, Beiträge zur Theorie des Mikroskops, Archiv für mikroskopische Anatomie 9 (1873) 413-468; National Research Council, Size Limits of Very Small Microorganisms, National Academies Press, 1999; Libro della galassia, capitolo «Cellule, scala e superficie», sezione «Esercizi»
 c-gr: g/9.81
 c-fluxp: 100*flux
 ---

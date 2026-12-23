@@ -7,7 +7,7 @@ livello: applica
 minuti: 40
 luogo: sito:serre-abbandonate
 concetti: casi limite; ambiente abitato; attività dell'acqua; metabolismo; proprietà dei viventi
-fonti: J. E. Hallsworth e altri, Water Activity Limits for Life, Environmental Microbiology 9 (2007) 801-813; N. A. Campbell, J. B. Reece, Biology, 12ª edizione, Pearson, 2021, capitolo 8; C. E. Cleland, C. F. Chyba, Defining «Life», Origins of Life and Evolution of Biospheres 32 (2002) 387-393; Libro della galassia, capitolo «Che cos'è la vita», sezioni «Casi limite» e «Che cosa rende abitabile un ambiente»
+fonti: J. E. Hallsworth e altri, Limits of Life in MgCl₂-Containing Environments: Chaotropicity Defines the Window, Environmental Microbiology 9 (2007) 801-813; N. A. Campbell, J. B. Reece, Biology, 12ª edizione, Pearson, 2021, capitolo 8; C. E. Cleland, C. F. Chyba, Defining «Life», Origins of Life and Evolution of Biospheres 32 (2002) 387-393; Libro della galassia, capitolo «Che cos'è la vita», sezioni «Casi limite» e «Che cosa rende abitabile un ambiente»
 ---
 
 ## Giorno primo {#uno}
@@ -42,13 +42,13 @@ La misura del consumo di ossigeno diede zero, entro la risoluzione dello strumen
 
 Il risultato era compatibile con tre spiegazioni: materiale non vivo, materiale in quiescenza, materiale vivo a metabolismo lentissimo.
 
-L'analisi dei pigmenti, invece, diede un risultato netto. Lo spettro di assorbimento mostrava un massimo a 672 nanometri, vicino a quello della clorofilla, e l'estrazione in acetone confermò una banda nella stessa posizione.
+L'analisi dei pigmenti, invece, diede un risultato netto. Lo spettro di assorbimento mostrava un massimo a 672 nanometri, vicino a quello della clorofilla, e l'estrazione in acetone confermò la banda, spostata a 663 nanometri come accade in quel solvente.
 
 A quel punto la squadra di Hanna considerò probabile che si trattasse di un'alga, e cominciò a chiedersi da dove venisse.
 
 ## Giorno quinto {#cinque}
 
-La coltura, incubata a quindici gradi, mostrò crescita. In trentasei ore le colonie erano visibili.
+La coltura, incubata a quindici gradi, mostrò crescita. In trentasei ore il numero di cellule, contato al microscopio, era raddoppiato.
 
 L'identificazione fu immediata e deludente: *Chlorella vulgaris*, l'alga che la colonia coltiva nei fotobioreattori per la produzione di ossigeno e di proteine.
 

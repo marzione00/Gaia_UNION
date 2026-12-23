@@ -13,13 +13,13 @@
     "angolo": "Un pianeta freddo con un velo d'aria quasi tutta anidride carbonica, dove l'acqua liquida esiste soltanto dentro gli impianti della colonia, e dove la domanda «che cos'è la vita» smette di essere filosofica e diventa un criterio operativo per decidere che cosa un campione contiene",
     "filo": [
      "B-01 gira attorno a una nana arancione a 0,702 unità astronomiche, riceve il 57 per cento della luce che arriva sulla Terra e compie un anno in 243 giorni terrestri. L'aria è un velo di 0,269 bar, composto per il 75,5 per cento di anidride carbonica, e la temperatura media alla superficie è di −39,8 gradi. La gravità vale 7,64 metri al secondo quadrato, cioè 0,779 volte quella terrestre, e il giorno dura 19,0 ore.",
-     "A quella pressione e a quella temperatura l'acqua liquida alla superficie è impossibile. Il ghiaccio c'è, nei campi di penitenti e nei seracchi che l'ombra protegge, e passa direttamente al vapore senza fondere. L'unica acqua liquida del pianeta sta dentro gli impianti della Colonia Motova e, forse, a qualche chilometro di profondità, dove il peso della roccia alza la pressione abbastanza.",
+     "A quella pressione e a quella temperatura l'acqua liquida alla superficie non può durare. Il ghiaccio c'è, nei campi di penitenti e nei seracchi che l'ombra protegge, e passa direttamente al vapore senza fondere. L'unica acqua liquida duratura del pianeta sta dentro gli impianti della Colonia Motova e, forse, a qualche chilometro di profondità, dove il calore interno porta la roccia sopra lo zero.",
      "In un posto simile la domanda che dà il titolo al capitolo smette di essere un esercizio di filosofia. La colonia riceve campioni dalle miniere, dai crateri e dai pozzi profondi, e deve decidere che cosa contengono. Un cristallo che cresce, una struttura che si ripete, una macchia che si allarga su una parete umida: ciascuna somiglia a qualcosa di vivo e nessuna lo è necessariamente. Servono criteri che si possano applicare a un campione invece che a un'intuizione.",
-     "I moduli partono dalle proprietà che gli organismi terrestri hanno in comune e dalle definizioni che si sono provate a dare, comprese quelle che falliscono. Passano agli elementi della vita e alle ragioni chimiche che rendono speciali il carbonio e l'acqua, poi al diagramma di fase e alla relazione di Clausius-Clapeyron, che dicono dove l'acqua può restare liquida. Seguono i casi limite, dai virus ai cristalli, i solventi alternativi, i criteri di abitabilità e la distinzione fra un ambiente abitabile e un ambiente abitato. Venti problemi su tre livelli chiudono il percorso."
+     "I moduli partono dalle proprietà che gli organismi terrestri hanno in comune e dalle definizioni che si sono provate a dare, comprese quelle che falliscono. Passano agli elementi della vita e alle ragioni chimiche che rendono speciali il carbonio e l'acqua, poi al diagramma di fase e alla relazione di Clausius-Clapeyron, che dicono dove l'acqua può restare liquida. Seguono i casi limite, dai virus ai cristalli, i solventi alternativi, i criteri di abitabilità e la distinzione fra un ambiente abitabile e un ambiente abitato. Quattordici problemi chiudono il percorso."
     ]
    },
-   "parole": 22816,
-   "autovalutazione": 4066,
+   "parole": 22963,
+   "autovalutazione": 4080,
    "moduli": [
     {
      "id": "m01",
@@ -28,8 +28,8 @@
      "tipo": "capitolo",
      "livello": "base",
      "minuti": 50,
-     "parole": 1749,
-     "autovalutazione": 213,
+     "parole": 1754,
+     "autovalutazione": 217,
      "esercizi": 4,
      "sezioni": [
       "perche",
@@ -65,7 +65,7 @@
      "tipo": "capitolo",
      "livello": "applica",
      "minuti": 50,
-     "parole": 1625,
+     "parole": 1630,
      "autovalutazione": 180,
      "esercizi": 4,
      "sezioni": [
@@ -101,7 +101,7 @@
      "tipo": "capitolo",
      "livello": "approfondisci",
      "minuti": 55,
-     "parole": 2112,
+     "parole": 2116,
      "autovalutazione": 208,
      "esercizi": 4,
      "sezioni": [
@@ -140,8 +140,8 @@
      "tipo": "esperimento",
      "livello": "base",
      "minuti": 45,
-     "parole": 961,
-     "autovalutazione": 217,
+     "parole": 966,
+     "autovalutazione": 219,
      "esercizi": 4,
      "sezioni": [
       "domanda",
@@ -173,7 +173,7 @@
      "tipo": "dati",
      "livello": "applica",
      "minuti": 45,
-     "parole": 886,
+     "parole": 904,
      "autovalutazione": 153,
      "esercizi": 4,
      "sezioni": [
@@ -205,7 +205,7 @@
      "tipo": "analogia",
      "livello": "base",
      "minuti": 40,
-     "parole": 1012,
+     "parole": 1017,
      "autovalutazione": 183,
      "esercizi": 4,
      "sezioni": [
@@ -238,7 +238,7 @@
      "tipo": "errore",
      "livello": "applica",
      "minuti": 45,
-     "parole": 933,
+     "parole": 934,
      "autovalutazione": 200,
      "esercizi": 4,
      "sezioni": [
@@ -270,7 +270,7 @@
      "tipo": "dialogo",
      "livello": "applica",
      "minuti": 40,
-     "parole": 996,
+     "parole": 998,
      "autovalutazione": 217,
      "esercizi": 4,
      "sezioni": [
@@ -303,7 +303,7 @@
      "tipo": "dimostrazione",
      "livello": "approfondisci",
      "minuti": 50,
-     "parole": 1340,
+     "parole": 1341,
      "autovalutazione": 169,
      "esercizi": 4,
      "sezioni": [
@@ -339,7 +339,7 @@
      "tipo": "caso",
      "livello": "applica",
      "minuti": 45,
-     "parole": 1000,
+     "parole": 1001,
      "autovalutazione": 164,
      "esercizi": 4,
      "sezioni": [
@@ -372,8 +372,8 @@
      "tipo": "strumento",
      "livello": "applica",
      "minuti": 40,
-     "parole": 1008,
-     "autovalutazione": 210,
+     "parole": 1040,
+     "autovalutazione": 214,
      "esercizi": 4,
      "sezioni": [
       "perche",
@@ -404,7 +404,7 @@
      "tipo": "stima",
      "livello": "applica",
      "minuti": 45,
-     "parole": 1366,
+     "parole": 1378,
      "autovalutazione": 169,
      "esercizi": 4,
      "sezioni": [
@@ -439,7 +439,7 @@
      "tipo": "scoperta",
      "livello": "base",
      "minuti": 40,
-     "parole": 797,
+     "parole": 799,
      "autovalutazione": 140,
      "esercizi": 3,
      "sezioni": [
@@ -473,8 +473,8 @@
      "tipo": "ponte",
      "livello": "approfondisci",
      "minuti": 50,
-     "parole": 1026,
-     "autovalutazione": 194,
+     "parole": 1033,
+     "autovalutazione": 196,
      "esercizi": 4,
      "sezioni": [
       "obiezione",
@@ -505,7 +505,7 @@
      "tipo": "cronaca",
      "livello": "applica",
      "minuti": 40,
-     "parole": 925,
+     "parole": 936,
      "autovalutazione": 180,
      "esercizi": 4,
      "sezioni": [
@@ -539,7 +539,7 @@
      "tipo": "glossario",
      "livello": "base",
      "minuti": 30,
-     "parole": 1061,
+     "parole": 1062,
      "autovalutazione": 127,
      "esercizi": 3,
      "sezioni": [
@@ -590,8 +590,8 @@
      "tipo": "relazione",
      "livello": "approfondisci",
      "minuti": 50,
-     "parole": 1359,
-     "autovalutazione": 196,
+     "parole": 1397,
+     "autovalutazione": 197,
      "esercizi": 4,
      "sezioni": [
       "oggetto",
@@ -626,7 +626,7 @@
      "tipo": "limiti",
      "livello": "approfondisci",
      "minuti": 45,
-     "parole": 1043,
+     "parole": 1039,
      "autovalutazione": 174,
      "esercizi": 4,
      "sezioni": [
@@ -704,8 +704,8 @@
      "tipo": "problemi",
      "livello": "applica",
      "minuti": 60,
-     "parole": 770,
-     "autovalutazione": 620,
+     "parole": 771,
+     "autovalutazione": 621,
      "esercizi": 14,
      "sezioni": [
       "dati",

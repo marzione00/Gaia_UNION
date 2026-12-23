@@ -7,7 +7,7 @@ livello: applica
 minuti: 60
 luogo: sito:relitto
 concetti: concentrazione micellare critica; permeabilità della membrana; osmosi; pressione osmotica; equazione di Nernst; vescicola; crescita e divisione delle vescicole; doppio strato; acidi grassi; protocellula
-fonti: P. Atkins, J. de Paula, Physical Chemistry, 11ª edizione, Oxford University Press, 2018, capitoli 5 e 6, capitoli 5 e 6; J. N. Israelachvili, Intermolecular and Surface Forces, 3ª edizione, Academic Press, 2011, capitoli 19 e 20, capitolo 20; S. E. Maurer, D. W. Deamer, Self-Assembly of Amphiphilic Molecules, Life 1 (2011) 34-48; I. A. Chen, J. W. Szostak, Membrane Growth Can Generate a Transmembrane pH Gradient in Fatty Acid Vesicles, PNAS 101 (2004) 7965-7970; B. Damer, D. Deamer, The Hot Spring Hypothesis for an Origin of Life, Astrobiology 20 (2020) 429-452; Libro della galassia, capitolo «Membrane e protocellule», sezione «Esercizi»
+fonti: P. Atkins, J. de Paula, Physical Chemistry, 11ª edizione, Oxford University Press, 2018, capitoli 5 e 6; J. N. Israelachvili, Intermolecular and Surface Forces, 3ª edizione, Academic Press, 2011, capitoli 19 e 20; S. E. Maurer, D. W. Deamer, Self-Assembly of Amphiphilic Molecules, Life 1 (2011) 34-48; I. A. Chen, J. W. Szostak, Membrane Growth Can Generate a Transmembrane pH Gradient in Fatty Acid Vesicles, PNAS 101 (2004) 7965-7970; B. Damer, D. Deamer, The Hot Spring Hypothesis for an Origin of Life, Astrobiology 20 (2020) 429-452; Libro della galassia, capitolo «Membrane e protocellule», sezione «Esercizi»
 c-gr: g/9.81
 c-co2p: 100*co2
 ---

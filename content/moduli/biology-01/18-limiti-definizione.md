@@ -7,7 +7,7 @@ livello: approfondisci
 minuti: 45
 luogo: raro:masso
 concetti: definizione operativa della NASA; casi limite; ambiente abitabile; attività dell'acqua; diagramma di fase; proprietà dei viventi
-fonti: C. E. Cleland, C. F. Chyba, Defining «Life», Origins of Life and Evolution of Biospheres 32 (2002) 387-393; S. A. Benner, Defining Life, Astrobiology 10 (2010) 1021-1030; C. Mariscal, W. F. Doolittle, Life and Life Only, Biology and Philosophy 35 (2020) 2; J. E. Hallsworth e altri, Water Activity Limits for Life, Environmental Microbiology 9 (2007) 801-813; Libro della galassia, capitolo «Che cos'è la vita», sezioni «Definizioni a confronto» e «I limiti del modello»
+fonti: C. E. Cleland, C. F. Chyba, Defining «Life», Origins of Life and Evolution of Biospheres 32 (2002) 387-393; S. A. Benner, Defining Life, Astrobiology 10 (2010) 1021-1030; C. Mariscal, W. F. Doolittle, Life and Life Only: A Radical Alternative to Life Definitionism, Synthese 197 (2020) 2975-2989; J. E. Hallsworth e altri, Limits of Life in MgCl₂-Containing Environments: Chaotropicity Defines the Window, Environmental Microbiology 9 (2007) 801-813; Libro della galassia, capitolo «Che cos'è la vita», sezioni «Definizioni a confronto» e «I limiti del modello»
 ---
 
 ## Il problema del campione unico {#campione}
@@ -48,7 +48,7 @@ I quattro requisiti di abitabilità funzionano bene e presuppongono ciascuno un 
 
 **La sorgente di energia** presuppone che il metabolismo sfrutti dislivelli chimici o luminosi. Dislivelli di altro tipo, per esempio osmotici o meccanici, sono concepibili.
 
-**Gli elementi della vita** presuppongono la chimica del carbonio. Il modulo sui capitoli ha mostrato perché il carbonio sia difficile da sostituire, e difficile non significa impossibile a temperature molto diverse.
+**Gli elementi della vita** presuppongono la chimica del carbonio. Il modulo sul carbonio ha mostrato perché il carbonio sia difficile da sostituire, e difficile non significa impossibile a temperature molto diverse.
 
 **Le condizioni compatibili** presuppongono le molecole che conosciamo. A centocinquanta gradi le proteine terrestri si denaturano, e molecole costruite diversamente potrebbero resistere.
 
@@ -76,7 +76,7 @@ La posizione di Hanna Virtanen è pratica e il quaderno la riporta in quattro pu
 
 **Terzo.** Si cercano anomalie invece di conferme: una distribuzione di dimensioni insolita, un rapporto isotopico fuori scala, una concentrazione che nessun processo noto produce.
 
-**Quarto.** Si tiene presente che la scoperta più probabile non è un organismo, bensì un fenomeno chimico che nessuno sa spiegare, e che resterà inspiegato per anni.
+**Quarto.** Si tiene presente che la scoperta più probabile è un fenomeno chimico che nessuno sa spiegare, e che resterà inspiegato per anni.
 
 ## Il masso {#masso}
 

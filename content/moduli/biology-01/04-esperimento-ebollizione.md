@@ -7,7 +7,7 @@ livello: base
 minuti: 45
 luogo: sito:serre
 concetti: pressione di vapore; diagramma di fase; punto triplo; acqua come solvente; sublimazione
-fonti: P. Atkins, J. de Paula, Physical Chemistry, 11ª edizione, Oxford University Press, 2018, capitoli 4 e 5, capitolo 4; D. R. Lide (a cura di), CRC Handbook of Chemistry and Physics, 97ª edizione, CRC Press, 2016, sezione 6; Libro della galassia, capitolo «Che cos'è la vita», sezione «Un'esperienza: far bollire l'acqua tiepida»
+fonti: P. Atkins, J. de Paula, Physical Chemistry, 11ª edizione, Oxford University Press, 2018, capitoli 4 e 5; D. R. Lide (a cura di), CRC Handbook of Chemistry and Physics, 97ª edizione, CRC Press, 2016, sezione 6; Libro della galassia, capitolo «Che cos'è la vita», sezione «Un'esperienza: far bollire l'acqua tiepida»
 c-pTorr: pBar*750.062
 c-Teb: 1730.63/(8.07131-log10(pBar*750.062))-233.426
 ---
@@ -63,7 +63,7 @@ La tabella riporta una serie misurata dalla classe del nono anno, con i valori d
 
 Lo scarto è sistematico e positivo, cioè l'ebollizione si osserva a pressioni più alte del previsto. La spiegazione sta nell'aria disciolta residua, che contribuisce alla pressione totale dentro le bolle, e nella difficoltà di stabilire l'istante esatto in cui l'ebollizione comincia.
 
-Uno scarto costante del sei o sette per cento su tutta la serie indica un errore sistematico, e il confronto delle pendenze lo conferma: il rapporto fra due pressioni misurate riproduce il rapporto fra i valori di tavola entro l'uno per cento.
+Uno scarto sempre positivo, fra il sei e l'undici per cento, indica un errore sistematico, e il confronto dei rapporti lo conferma: da trenta gradi in su il rapporto fra due pressioni misurate riproduce quello fra i valori di tavola entro il due per cento.
 
 ## Il collegamento con il pianeta {#collegamento}
 
@@ -96,7 +96,7 @@ Le bolle d'aria compaiono prima, a pressioni più alte, sono poche e restano qua
 :::
 
 ::: esercizio Lo scarto sistematico [medio]
-Perché uno scarto costante del sette per cento indica un errore sistematico invece che casuale?
+Perché uno scarto sempre positivo, attorno al sette per cento, indica un errore sistematico invece che casuale?
 >>> soluzione
 Perché un errore casuale darebbe scarti di segno e grandezza variabili. Uno scarto sempre positivo e di grandezza simile indica una causa costante, qui l'aria disciolta residua e il criterio di riconoscimento dell'inizio dell'ebollizione.
 :::

@@ -7,7 +7,7 @@ livello: applica
 minuti: 50
 luogo: base
 concetti: procarioti; eucarioti; compartimentazione; ordini di grandezza; microscopia ottica; microscopia elettronica; potere risolutivo
-fonti: C. R. Woese, O. Kandler, M. L. Wheelis, Towards a Natural System of Organisms, PNAS 87 (1990) 4576-4579; B. Alberts e altri, Molecular Biology of the Cell, 7ª edizione, Norton, 2022, capitoli 1 e 11, capitolo 1; N. A. Campbell, J. B. Reece, Biology, 12ª edizione, Pearson, 2021, capitoli 6 e 7, capitoli 6 e 27; Libro della galassia, capitolo «Cellule, scala e superficie», sezioni «Procarioti ed eucarioti» e «Una scala di grandezze»
+fonti: C. R. Woese, O. Kandler, M. L. Wheelis, Towards a Natural System of Organisms, PNAS 87 (1990) 4576-4579; B. Alberts e altri, Molecular Biology of the Cell, 7ª edizione, Norton, 2022, capitoli 1 e 11; N. A. Campbell, J. B. Reece, Biology, 12ª edizione, Pearson, 2021, capitoli 6, 7 e 27; Libro della galassia, capitolo «Cellule, scala e superficie», sezioni «Procarioti ed eucarioti» e «Una scala di grandezze»
 ---
 
 ## Le due architetture {#architetture}

@@ -7,7 +7,7 @@ livello: approfondisci
 minuti: 50
 luogo: raro:inselberg
 concetti: rapporto fra superficie e volume; forme che aumentano la superficie; diffusione; limite di dimensione
-fonti: S. Vogel, Life in Moving Fluids, 2ª edizione, Princeton University Press, 1994, capitoli 5 e 13, capitoli 5 e 13; G. B. West, J. H. Brown, B. J. Enquist, A General Model for the Origin of Allometric Scaling Laws, Science 276 (1997) 122-126; M. Kleiber, Body Size and Metabolism, Hilgardia 6 (1932) 315-353; N. A. Campbell, J. B. Reece, Biology, 12ª edizione, Pearson, 2021, capitoli 6, 7 e 40, capitolo 40; Libro della galassia, capitolo «Cellule, scala e superficie», sezione «Forme che aumentano la superficie»
+fonti: S. Vogel, Life in Moving Fluids, 2ª edizione, Princeton University Press, 1994, capitoli 5 e 13; G. B. West, J. H. Brown, B. J. Enquist, A General Model for the Origin of Allometric Scaling Laws, Science 276 (1997) 122-126; M. Kleiber, Body Size and Metabolism, Hilgardia 6 (1932) 315-353; N. A. Campbell, J. B. Reece, Biology, 12ª edizione, Pearson, 2021, capitoli 6, 7 e 40; Libro della galassia, capitolo «Cellule, scala e superficie», sezione «Forme che aumentano la superficie»
 ---
 
 ## Lo stesso problema in due discipline {#stesso}

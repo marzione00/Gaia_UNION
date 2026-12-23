@@ -7,7 +7,7 @@ livello: approfondisci
 minuti: 50
 luogo: raro:camini
 concetti: diffusione; legge di Fick; raggio critico di Krogh; limite di dimensione; rapporto fra superficie e volume
-fonti: A. Krogh, The Number and Distribution of Capillaries in Muscles, Journal of Physiology 52 (1919) 409-415; H. C. Berg, Random Walks in Biology, Princeton University Press, 1993, capitoli 1 e 2, capitolo 2; S. Vogel, Life in Moving Fluids, 2ª edizione, Princeton University Press, 1994, capitolo 5, capitolo 5; B. Alberts e altri, Molecular Biology of the Cell, 7ª edizione, Norton, 2022, capitoli 1 e 11, capitolo 11; Libro della galassia, capitolo «Cellule, scala e superficie», sezione «La dimensione massima di un organismo senza circolazione»
+fonti: A. Krogh, The Number and Distribution of Capillaries in Muscles, Journal of Physiology 52 (1919) 409-415; H. C. Berg, Random Walks in Biology, Princeton University Press, 1993, capitoli 1 e 2; S. Vogel, Life in Moving Fluids, 2ª edizione, Princeton University Press, 1994, capitolo 5; B. Alberts e altri, Molecular Biology of the Cell, 7ª edizione, Norton, 2022, capitoli 1 e 11; Libro della galassia, capitolo «Cellule, scala e superficie», sezione «La dimensione massima di un organismo senza circolazione»
 ---
 
 ## Il problema {#problema}

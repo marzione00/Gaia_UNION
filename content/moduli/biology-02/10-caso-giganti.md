@@ -7,7 +7,7 @@ livello: applica
 minuti: 45
 luogo: sito:miniera
 concetti: cellule giganti; limite di dimensione; rapporto fra superficie e volume; compartimentazione; diffusione
-fonti: H. N. Schulz e altri, Dense Populations of a Giant Sulfur Bacterium, Science 284 (1999) 493-495; J. M. Volland e altri, A Centimeter-Long Bacterium with DNA in Membrane-Bound Organelles, Science 376 (2022) 1453-1458; N. A. Campbell, J. B. Reece, Biology, 12ª edizione, Pearson, 2021, capitoli 6 e 7, capitolo 6; B. Alberts e altri, Molecular Biology of the Cell, 7ª edizione, Norton, 2022, capitoli 1, 9 e 11, capitolo 1; Libro della galassia, capitolo «Cellule, scala e superficie», sezione «Cellule giganti»
+fonti: H. N. Schulz e altri, Dense Populations of a Giant Sulfur Bacterium, Science 284 (1999) 493-495; J. M. Volland e altri, A Centimeter-Long Bacterium with DNA in Membrane-Bound Organelles, Science 376 (2022) 1453-1458; N. A. Campbell, J. B. Reece, Biology, 12ª edizione, Pearson, 2021, capitoli 6 e 7; B. Alberts e altri, Molecular Biology of the Cell, 7ª edizione, Norton, 2022, capitoli 1, 9 e 11; Libro della galassia, capitolo «Cellule, scala e superficie», sezione «Cellule giganti»
 ---
 
 ## Perché il caso interessa la miniera {#miniera}

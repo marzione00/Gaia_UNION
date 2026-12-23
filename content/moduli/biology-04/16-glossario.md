@@ -7,7 +7,7 @@ livello: base
 minuti: 30
 luogo: minore:attrezzatura
 concetti: elementi della vita; abbondanze cosmiche; nucleosintesi primordiale; nucleosintesi stellare; nucleosintesi esplosiva; mezzo interstellare; nube molecolare; grani di polvere; spettroscopia rotazionale; righe spettrali; transizioni molecolari; chimica a bassa temperatura; reazioni ione-molecola; energia di attivazione; ghiacci interstellari; idrocarburi policiclici aromatici; molecole prebiotiche; amminoacidi nei meteoriti; condriti carbonacee; censimento delle molecole interstellari
-fonti: IUPAC, Compendium of Chemical Terminology (Gold Book), voci «abundance», «interstellar medium»; A. G. G. M. Tielens, The Physics and Chemistry of the Interstellar Medium, Cambridge University Press, 2005, capitoli 1, 4 e 6, capitoli 1 e 4; B. A. McGuire, 2021 Census of Interstellar Molecules, Astrophysical Journal Supplement 259 (2022) 30; Libro della galassia, capitolo «Elementi e molecole della vita nello spazio», sezione «Glossario»
+fonti: IUPAC, Compendium of Chemical Terminology (Gold Book), voci «abundance», «interstellar medium»; A. G. G. M. Tielens, The Physics and Chemistry of the Interstellar Medium, Cambridge University Press, 2005, capitoli 1, 4 e 6; B. A. McGuire, 2021 Census of Interstellar Molecules, Astrophysical Journal Supplement 259 (2022) 30; Libro della galassia, capitolo «Elementi e molecole della vita nello spazio», sezione «Glossario»
 ---
 
 ## L'origine degli elementi {#origine}

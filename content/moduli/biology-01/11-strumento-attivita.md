@@ -7,12 +7,12 @@ livello: applica
 minuti: 40
 luogo: sito:stazione
 concetti: attività dell'acqua; acqua come solvente; ambiente abitabile; fonti di energia per la vita; pressione di vapore
-fonti: J. E. Hallsworth e altri, Water Activity Limits for Life, Environmental Microbiology 9 (2007) 801-813; W. D. Grant, Life at Low Water Activity, Philosophical Transactions of the Royal Society B 359 (2004) 1249-1267; A. D. Scott, in Water Activity and Microbial Growth, Advances in Food Research 7 (1957) 83-127; P. Atkins, J. de Paula, Physical Chemistry, 11ª edizione, Oxford University Press, 2018, capitolo 5, capitolo 5; Libro della galassia, capitolo «Che cos'è la vita», sezione «Che cosa rende abitabile un ambiente»
+fonti: J. E. Hallsworth e altri, Limits of Life in MgCl₂-Containing Environments: Chaotropicity Defines the Window, Environmental Microbiology 9 (2007) 801-813; W. D. Grant, Life at Low Water Activity, Philosophical Transactions of the Royal Society B 359 (2004) 1249-1267; W. J. Scott, Water Relations of Food Spoilage Microorganisms, Advances in Food Research 7 (1957) 83-127; P. Atkins, J. de Paula, Physical Chemistry, 11ª edizione, Oxford University Press, 2018, capitolo 5; Libro della galassia, capitolo «Che cos'è la vita», sezione «Che cosa rende abitabile un ambiente»
 ---
 
 ## Perché l'acqua presente non basta {#perche}
 
-Una salamoia satura contiene più acqua di una patata, e nessun organismo noto cresce nella prima mentre molti crescono nella seconda.
+Una salamoia satura è acqua per tre quarti, quasi quanto una patata, e pochissimi organismi noti crescono nella prima mentre molti crescono nella seconda.
 
 La grandezza che spiega la differenza si chiama attività dell'acqua, si indica con $a_w$, e misura l'acqua disponibile invece dell'acqua presente.
 
@@ -44,9 +44,9 @@ Decenni di misure su organismi terrestri hanno stabilito soglie precise, e la ta
 | 0,89 - 0,80 | muffe, batteri alofili |
 | 0,79 - 0,70 | muffe xerofile, lieviti osmofili |
 | 0,69 - 0,61 | pochissimi funghi specializzati |
-| sotto 0,61 | nessuna crescita documentata |
+| sotto 0,61 | nessuna crescita stabile documentata |
 
-Il limite inferiore, attorno a 0,61, è uno dei pochi numeri che l'astrobiologia usa come criterio quantitativo di abitabilità, e corrisponde al fungo *Xeromyces bisporus*, cresciuto in laboratorio a 0,605.
+Il limite inferiore, attorno a 0,61, è uno dei pochi numeri che l'astrobiologia usa come criterio quantitativo di abitabilità, e corrisponde al fungo *Xeromyces bisporus*, cresciuto in laboratorio a 0,605. Per le spore di un altro fungo è stata osservata una divisione cellulare a 0,585, il valore più basso riportato finora.
 
 Il valore ha una ragione fisica. Sotto quella soglia il guscio di molecole d'acqua attorno alle proteine si assottiglia fino a compromettere il ripiegamento, e un enzima mal ripiegato perde la funzione.
 
@@ -66,7 +66,7 @@ La stazione misura l'attività dell'acqua di ogni campione che arriva, e la tabe
 
 Due righe meritano attenzione. La salamoia delle fratture, a 0,67, sta appena sopra la soglia dei funghi specializzati e sotto quella di qualunque batterio noto: è il campione più interessante del pianeta e il meno promettente insieme.
 
-La parete umida della galleria, a 0,88, sarebbe abitabile per diversi organismi terrestri, e la sua temperatura, meno dodici gradi, li bloccherebbe comunque. L'abitabilità richiede che tutti i requisiti siano soddisfatti insieme.
+La parete umida della galleria, a 0,88, sarebbe abitabile per diversi organismi terrestri, e la sua temperatura, meno dodici gradi, li bloccherebbe comunque quasi tutti. L'abitabilità richiede che tutti i requisiti siano soddisfatti insieme.
 
 ## Come si abbassa l'attività {#abbassa}
 
@@ -95,7 +95,7 @@ Priya Raghavan aggiunge un quarto limite, che riguarda le serre: l'attività del
 ## Domande {#esercizi}
 
 ::: esercizio Presente e disponibile [base]
-Perché una salamoia satura contiene più acqua di una patata e ne rende disponibile meno?
+Perché una salamoia satura contiene quasi tanta acqua quanto una patata e ne rende disponibile molta meno?
 >>> soluzione
 Perché i sali disciolti legano le molecole d'acqua, abbassando la pressione di vapore della soluzione e quindi l'attività. L'acqua è presente in quantità e indisponibile per gli organismi.
 :::
@@ -107,13 +107,13 @@ Misura l'umidità relativa dell'aria in equilibrio con il campione in una camera
 :::
 
 ::: esercizio La legge di Raoult [avanzato]
-Una soluzione contiene 2,0 moli di cloruro di sodio in 10,0 moli d'acqua. Stima l'attività dell'acqua, considerando la dissociazione completa.
+Una soluzione contiene 1,0 moli di cloruro di sodio in 10,0 moli d'acqua. Stima l'attività dell'acqua, considerando la dissociazione completa.
 >>> soluzione
-Il sale dà 4,0 moli di ioni. La frazione molare dell'acqua vale $10{,}0/(10{,}0+4{,}0) = 0{,}714$, quindi $a_w \approx 0{,}71$ secondo Raoult. Il valore reale è un poco più basso, perché la soluzione non è ideale.
+Il sale dà 2,0 moli di ioni. La frazione molare dell'acqua vale $10{,}0/(10{,}0+2{,}0) = 0{,}833$, quindi $a_w \approx 0{,}83$ secondo Raoult. Il valore reale è un poco più basso, perché la soluzione non è ideale.
 :::
 
 ::: esercizio Tutti i requisiti insieme [medio]
-Perché la parete della galleria, con attività 0,88, resta inabitabile?
+Perché la parete della galleria, con attività 0,88, resta inospitale?
 >>> soluzione
-Perché la sua temperatura, meno dodici gradi, blocca gli organismi che quell'attività dell'acqua consentirebbe. L'abitabilità richiede che i requisiti siano soddisfatti tutti insieme, e il più stringente decide.
+Perché la sua temperatura, meno dodici gradi, blocca quasi tutti gli organismi che quell'attività dell'acqua consentirebbe. L'abitabilità richiede che i requisiti siano soddisfatti tutti insieme, e il più stringente decide.
 :::

@@ -7,7 +7,7 @@ livello: applica
 minuti: 40
 luogo: sito:stazione
 concetti: vescicola; liposoma; micella; concentrazione micellare critica; doppio strato
-fonti: D. A. Skoog, F. J. Holler, S. R. Crouch, Principles of Instrumental Analysis, 7ª edizione, Cengage, 2018, capitolo 34, capitolo 34; S. E. Maurer, D. W. Deamer, Self-Assembly of Amphiphilic Molecules, Life 1 (2011) 34-48; A. D. Bangham, M. M. Standish, J. C. Watkins, Diffusion of Univalent Ions across the Lamellae of Swollen Phospholipids, Journal of Molecular Biology 13 (1965) 238-252; Libro della galassia, capitolo «Membrane e protocellule», sezione «Misurare le vescicole»
+fonti: D. A. Skoog, F. J. Holler, S. R. Crouch, Principles of Instrumental Analysis, 7ª edizione, Cengage, 2018, capitolo 34; S. E. Maurer, D. W. Deamer, Self-Assembly of Amphiphilic Molecules, Life 1 (2011) 34-48; A. D. Bangham, M. M. Standish, J. C. Watkins, Diffusion of Univalent Ions across the Lamellae of Swollen Phospholipids, Journal of Molecular Biology 13 (1965) 238-252; Libro della galassia, capitolo «Membrane e protocellule», sezione «Misurare le vescicole»
 ---
 
 ## Il problema {#problema}

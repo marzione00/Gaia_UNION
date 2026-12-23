@@ -7,7 +7,7 @@ livello: approfondisci
 minuti: 50
 luogo: raro:penitenti
 concetti: pressione di vapore; relazione di Clausius-Clapeyron; diagramma di fase; punto triplo; sublimazione
-fonti: B. P. E. Clapeyron, Mémoire sur la puissance motrice de la chaleur, Journal de l'École Polytechnique 14 (1834) 153-190; R. Clausius, Über die bewegende Kraft der Wärme, Annalen der Physik 155 (1850) 500-524; P. Atkins, J. de Paula, Physical Chemistry, 11ª edizione, Oxford University Press, 2018, capitoli 4 e 5, capitolo 4; D. R. Lide (a cura di), CRC Handbook of Chemistry and Physics, 97ª edizione, CRC Press, 2016, sezione 6, sezione 6; Libro della galassia, capitolo «Che cos'è la vita», sezione «La relazione di Clausius-Clapeyron»
+fonti: B. P. E. Clapeyron, Mémoire sur la puissance motrice de la chaleur, Journal de l'École Polytechnique 14 (1834) 153-190; R. Clausius, Über die bewegende Kraft der Wärme, Annalen der Physik 155 (1850) 500-524; P. Atkins, J. de Paula, Physical Chemistry, 11ª edizione, Oxford University Press, 2018, capitoli 4 e 5; D. R. Lide (a cura di), CRC Handbook of Chemistry and Physics, 97ª edizione, CRC Press, 2016, sezione 6; Libro della galassia, capitolo «Che cos'è la vita», sezione «La relazione di Clausius-Clapeyron»
 c-Teb: 1730.63/(8.07131-log10(pBar*750.062))-233.426
 ---
 
@@ -149,7 +149,7 @@ $$\frac{\mathrm{d}p}{\mathrm{d}T} = \frac{6\,010}{273{,}15 \times (-1{,}63\times
 
 cioè servono 135 bar per abbassare di un grado la temperatura di fusione.
 
-Il valore smentisce una spiegazione diffusa del pattinaggio sul ghiaccio: il peso di un pattinatore produce pressioni dell'ordine di dieci o venti bar, che abbassano la fusione di un decimo di grado scarso. Lo scivolamento dipende dall'attrito e da uno strato liquido presente già prima.
+Il valore smentisce una spiegazione diffusa del pattinaggio sul ghiaccio: il peso di un pattinatore produce pressioni dell'ordine di dieci o venti bar, che abbassano la fusione di circa un decimo di grado. Lo scivolamento dipende dall'attrito e da uno strato liquido presente già prima.
 
 ## La curva di fusione su questo pianeta {#qui}
 
@@ -157,9 +157,9 @@ La pendenza negativa ha una conseguenza interessante per l'acqua profonda.
 
 A 2 840 metri la pressione litostatica vale 586 bar, quindi la temperatura di fusione scende di $586/135 = 4{,}3$ gradi, cioè a meno 4,3 gradi invece di zero.
 
-La profondità alla quale l'acqua diventa liquida è quindi minore di quella calcolata nel modulo sui dati, che usava zero gradi: con la correzione, lo strato liquido comincia attorno ai 2 530 metri invece che a 2 840.
+La profondità alla quale l'acqua diventa liquida è quindi minore di quella calcolata nel modulo sui dati, che usava zero gradi: con la correzione, lo strato liquido comincia attorno ai 2 560 metri invece che a 2 840.
 
-La correzione è del dieci per cento, e aumenta il volume d'acqua stimato di circa un quarto, perché i trecento metri aggiuntivi sono quelli con porosità maggiore.
+La correzione è del dieci per cento, e aumenta il volume d'acqua stimato di circa un terzo, perché i quasi trecento metri aggiuntivi sono quelli con porosità maggiore.
 
 ## Domande {#esercizi}
 

@@ -7,7 +7,7 @@ livello: applica
 minuti: 40
 luogo: sito:stazione
 concetti: chimica a bassa temperatura; reazioni ione-molecola; energia di attivazione; grani di polvere; nube molecolare
-fonti: E. Herbst, E. F. van Dishoeck, Complex Organic Interstellar Molecules, Annual Review of Astronomy and Astrophysics 47 (2009) 427-480; A. G. G. M. Tielens, The Physics and Chemistry of the Interstellar Medium, Cambridge University Press, 2005, capitoli 4, 6 e 10, capitolo 4; K. I. Öberg, Photochemistry and Astrochemistry, Chemical Reviews 116 (2016) 9631-9663; Libro della galassia, capitolo «Elementi e molecole della vita nello spazio», sezione «Chimica a dieci kelvin»
+fonti: E. Herbst, E. F. van Dishoeck, Complex Organic Interstellar Molecules, Annual Review of Astronomy and Astrophysics 47 (2009) 427-480; A. G. G. M. Tielens, The Physics and Chemistry of the Interstellar Medium, Cambridge University Press, 2005, capitoli 4, 6 e 10; K. I. Öberg, Photochemistry and Astrochemistry, Chemical Reviews 116 (2016) 9631-9663; Libro della galassia, capitolo «Elementi e molecole della vita nello spazio», sezione «Chimica a dieci kelvin»
 ---
 
 ## L'obiezione {#obiezione}

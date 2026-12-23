@@ -7,7 +7,7 @@ livello: approfondisci
 minuti: 50
 luogo: raro:sorgente
 concetti: rapporto fra deuterio e idrogeno; origine dell'acqua; comete; condriti carbonacee
-fonti: H. C. Urey, The Thermodynamic Properties of Isotopic Substances, Journal of the Chemical Society (1947) 562-581; P. Atkins, J. de Paula, Physical Chemistry, 11ª edizione, Oxford University Press, 2018, capitoli 5 e 20, capitoli 5 e 20; K. Altwegg e altri, 67P/Churyumov-Gerasimenko, a Jupiter Family Comet with a High D/H Ratio, Science 347 (2015) 1261952; C. M. O. Alexander e altri, The Provenances of Asteroids and Their Contributions to the Volatile Inventories of the Terrestrial Planets, Science 337 (2012) 721-723; Libro della galassia, capitolo «Meteoriti, comete e campioni di asteroidi», sezione «Il deuterio e l'origine dell'acqua terrestre»
+fonti: H. C. Urey, The Thermodynamic Properties of Isotopic Substances, Journal of the Chemical Society (1947) 562-581; P. Atkins, J. de Paula, Physical Chemistry, 11ª edizione, Oxford University Press, 2018, capitoli 5 e 20; K. Altwegg e altri, 67P/Churyumov-Gerasimenko, a Jupiter Family Comet with a High D/H Ratio, Science 347 (2015) 1261952; C. M. O. Alexander e altri, The Provenances of Asteroids and Their Contributions to the Volatile Inventories of the Terrestrial Planets, Science 337 (2012) 721-723; Libro della galassia, capitolo «Meteoriti, comete e campioni di asteroidi», sezione «Il deuterio e l'origine dell'acqua terrestre»
 ---
 
 ## Il punto di partenza {#partenza}

@@ -7,7 +7,7 @@ livello: applica
 minuti: 45
 luogo: sito:sonda
 concetti: censimento delle molecole interstellari; molecole prebiotiche; righe spettrali; nube molecolare; idrocarburi policiclici aromatici
-fonti: B. A. McGuire, 2021 Census of Interstellar Molecules, Astrophysical Journal Supplement 259 (2022) 30; E. Herbst, E. F. van Dishoeck, Complex Organic Interstellar Molecules, Annual Review of Astronomy and Astrophysics 47 (2009) 427-480; A. G. G. M. Tielens, The Physics and Chemistry of the Interstellar Medium, Cambridge University Press, 2005, capitoli 4 e 10, capitolo 4; Libro della galassia, capitolo «Elementi e molecole della vita nello spazio», sezione «Molecole prebiotiche nello spazio»
+fonti: B. A. McGuire, 2021 Census of Interstellar Molecules, Astrophysical Journal Supplement 259 (2022) 30; E. Herbst, E. F. van Dishoeck, Complex Organic Interstellar Molecules, Annual Review of Astronomy and Astrophysics 47 (2009) 427-480; A. G. G. M. Tielens, The Physics and Chemistry of the Interstellar Medium, Cambridge University Press, 2005, capitoli 4 e 10; Libro della galassia, capitolo «Elementi e molecole della vita nello spazio», sezione «Molecole prebiotiche nello spazio»
 ---
 
 ## La lista {#lista}

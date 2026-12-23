@@ -7,7 +7,7 @@ livello: approfondisci
 minuti: 45
 luogo: raro:masso
 concetti: righe spettrali; spettroscopia rotazionale; censimento delle molecole interstellari; transizioni molecolari; nube molecolare
-fonti: C. H. Townes, A. L. Schawlow, Microwave Spectroscopy, McGraw-Hill, 1955, capitoli 1 e 4, capitolo 4; B. A. McGuire, 2021 Census of Interstellar Molecules, Astrophysical Journal Supplement 259 (2022) 30; L. E. Snyder e altri, A Rigorous Attempt to Verify Interstellar Glycine, Astrophysical Journal 619 (2005) 914-930; A. G. G. M. Tielens, The Physics and Chemistry of the Interstellar Medium, Cambridge University Press, 2005, capitoli 1, 4 e 6, capitolo 4; Libro della galassia, capitolo «Elementi e molecole della vita nello spazio», sezione «I limiti del metodo»
+fonti: C. H. Townes, A. L. Schawlow, Microwave Spectroscopy, McGraw-Hill, 1955, capitoli 1 e 4; B. A. McGuire, 2021 Census of Interstellar Molecules, Astrophysical Journal Supplement 259 (2022) 30; L. E. Snyder e altri, A Rigorous Attempt to Verify Interstellar Glycine, Astrophysical Journal 619 (2005) 914-930; A. G. G. M. Tielens, The Physics and Chemistry of the Interstellar Medium, Cambridge University Press, 2005, capitoli 1, 4 e 6; Libro della galassia, capitolo «Elementi e molecole della vita nello spazio», sezione «I limiti del metodo»
 ---
 
 ## Che cosa il metodo fa bene {#bene}

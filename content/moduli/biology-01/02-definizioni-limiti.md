@@ -7,7 +7,7 @@ livello: applica
 minuti: 50
 luogo: base
 concetti: definizione operativa della NASA; casi limite; virus; evoluzione per selezione naturale; riproduzione; metabolismo
-fonti: G. F. Joyce, in Origins of Life: The Central Concepts, Jones and Bartlett, 1994, prefazione; C. E. Cleland, C. F. Chyba, Defining «Life», Origins of Life and Evolution of Biospheres 32 (2002) 387-393; S. A. Benner, Defining Life, Astrobiology 10 (2010) 1021-1030; L. Pearce Williams e altri, in Viruses and the Definition of Life, Studies in History and Philosophy of Biological Sciences 43 (2012) 775-778; Libro della galassia, capitolo «Che cos'è la vita», sezioni «Definizioni a confronto» e «Casi limite»
+fonti: G. F. Joyce, in Origins of Life: The Central Concepts, Jones and Bartlett, 1994, prefazione; C. E. Cleland, C. F. Chyba, Defining «Life», Origins of Life and Evolution of Biospheres 32 (2002) 387-393; S. A. Benner, Defining Life, Astrobiology 10 (2010) 1021-1030; D. Moreira, P. López-García, Ten Reasons to Exclude Viruses from the Tree of Life, Nature Reviews Microbiology 7 (2009) 306-311; Libro della galassia, capitolo «Che cos'è la vita», sezioni «Definizioni a confronto» e «Casi limite»
 ---
 
 ## La definizione operativa {#operativa}
@@ -74,7 +74,7 @@ Il quaderno delle definizioni riporta un confronto che Oskar Lindgren usa con le
 | cristallo | no | nei difetti | no | no |
 | programma che si copia | no | sì | sì | no, perché non è chimico |
 
-Due righe della tabella meritano attenzione. Il virus ha tre caselle su quattro e viene escluso dalla quarta, il che rende la decisione dipendente da un solo criterio. Il programma ha le stesse tre caselle e viene escluso dalla clausola sulla chimica.
+Due righe della tabella meritano attenzione. Il virus ha due caselle piene, informazione ed evoluzione, e la clausola «autosostenuto» lo esclude, il che rende la decisione dipendente da un solo criterio. Il programma ha le stesse due caselle e viene escluso dalla clausola sulla chimica.
 
 Chi elimina quella clausola include i programmi; chi la tiene esclude anche forme di vita chimiche diverse dalle nostre, se dipendessero da un ospite come i virus.
 
@@ -111,7 +111,7 @@ La riga che il laboratorio considera più interessante è la terza, perché unis
 
 ## Un esercizio di applicazione {#applicazione}
 
-Hanna Virtanen propone alle classi un esercizio che il quaderno riporta, e che consiste nell'applicare le quattro definizioni a cinque casi.
+Hanna Virtanen propone alle classi un esercizio che il quaderno riporta, e che consiste nell'applicare le quattro definizioni a qualche caso.
 
 | Caso | NASA | Termodinamica | Informazionale | Lista chiusa |
 |---|---|---|---|---|
@@ -124,7 +124,7 @@ Hanna Virtanen propone alle classi un esercizio che il quaderno riporta, e che c
 
 La riga del batterio extraterrestre è quella decisiva per l'astrobiologia, e mostra perché la definizione per lista chiusa, pur essendo la più precisa, resti inutilizzabile.
 
-La riga del robot mostra invece che tre definizioni su quattro dipendono da una clausola, quella sulla chimica, che nessuno ha mai giustificato in modo convincente.
+La riga del robot mostra invece che la definizione della NASA lo esclude per una sola clausola, quella sulla chimica, che nessuno ha mai giustificato in modo convincente.
 
 ## Perché la questione importa in pratica {#pratica}
 

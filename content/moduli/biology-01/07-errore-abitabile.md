@@ -76,7 +76,7 @@ La classe chiede sempre che cosa avrebbe reso convincente il ritrovamento, e la 
 
 **Strutture interne**, cioè pareti, compartimenti o organizzazione su scale diverse, che i depositi minerali non producono.
 
-Nessuno dei quattro, da solo, sarebbe stato decisivo. Insieme, sarebbero bastati a far scrivere al laboratorio la parola che in sei anni non ha ancora scritto.
+Nessuno dei quattro, da solo, sarebbe stato decisivo. Insieme, sarebbero bastati a far scrivere al laboratorio la parola che in tutti questi anni non ha ancora scritto.
 
 ## Domande {#esercizi}
 

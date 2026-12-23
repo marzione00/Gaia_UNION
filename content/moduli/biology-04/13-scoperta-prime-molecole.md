@@ -7,7 +7,7 @@ livello: base
 minuti: 40
 luogo: minore:cippo
 concetti: censimento delle molecole interstellari; righe spettrali; spettroscopia rotazionale; nube molecolare
-fonti: P. Ehrenfreund, S. B. Charnley, Organic Molecules in the Interstellar Medium, Comets and Meteorites, Annual Review of Astronomy and Astrophysics 38 (2000) 427-483; A. G. G. M. Tielens, The Physics and Chemistry of the Interstellar Medium, Cambridge University Press, 2005, capitoli 6 e 10, capitolo 4; J. R. Cronin, S. Pizzarello, Enantiomeric Excesses in Meteoritic Amino Acids, Science 275 (1997) 951-955; Libro della galassia, capitolo «Elementi e molecole della vita nello spazio», sezione «Riconoscere le molecole a distanza»
+fonti: P. Ehrenfreund, S. B. Charnley, Organic Molecules in the Interstellar Medium, Comets and Meteorites, Annual Review of Astronomy and Astrophysics 38 (2000) 427-483; A. G. G. M. Tielens, The Physics and Chemistry of the Interstellar Medium, Cambridge University Press, 2005, capitoli 4, 6 e 10; J. R. Cronin, S. Pizzarello, Enantiomeric Excesses in Meteoritic Amino Acids, Science 275 (1997) 951-955; Libro della galassia, capitolo «Elementi e molecole della vita nello spazio», sezione «Riconoscere le molecole a distanza»
 ---
 
 ## Le prime tre, 1937-1941 {#prime}

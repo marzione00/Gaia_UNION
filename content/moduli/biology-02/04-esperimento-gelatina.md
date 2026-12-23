@@ -7,7 +7,7 @@ livello: base
 minuti: 45
 luogo: sito:serre
 concetti: rapporto fra superficie e volume; diffusione; legge di Fick; limite di dimensione
-fonti: S. Vogel, Life in Moving Fluids, 2ª edizione, Princeton University Press, 1994, capitolo 5, capitolo 5; H. C. Berg, Random Walks in Biology, Princeton University Press, 1993, capitoli 1 e 2, capitolo 1; N. A. Campbell, J. B. Reece, Biology, 12ª edizione, Pearson, 2021, capitoli 6 e 7, capitolo 7; Libro della galassia, capitolo «Cellule, scala e superficie», sezione «Un'esperienza: cubi di gelatina e cavolo rosso»
+fonti: S. Vogel, Life in Moving Fluids, 2ª edizione, Princeton University Press, 1994, capitolo 5; H. C. Berg, Random Walks in Biology, Princeton University Press, 1993, capitoli 1 e 2; N. A. Campbell, J. B. Reece, Biology, 12ª edizione, Pearson, 2021, capitoli 6 e 7; Libro della galassia, capitolo «Cellule, scala e superficie», sezione «Un'esperienza: cubi di gelatina e cavolo rosso»
 ---
 
 ## La domanda {#domanda}

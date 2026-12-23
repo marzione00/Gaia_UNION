@@ -7,7 +7,7 @@ livello: applica
 minuti: 50
 luogo: base
 concetti: abbondanze cosmiche; mezzo interstellare; nube molecolare; grani di polvere; elementi della vita
-fonti: M. Asplund e altri, The Chemical Composition of the Sun, Annual Review of Astronomy and Astrophysics 47 (2009) 481-522; A. G. G. M. Tielens, The Physics and Chemistry of the Interstellar Medium, Cambridge University Press, 2005, capitoli 1, 4 e 10, capitoli 1 e 4; E. Herbst, E. F. van Dishoeck, Complex Organic Interstellar Molecules, Annual Review of Astronomy and Astrophysics 47 (2009) 427-480; Libro della galassia, capitolo «Elementi e molecole della vita nello spazio», sezioni «Le abbondanze cosmiche» e «Il mezzo interstellare»
+fonti: M. Asplund e altri, The Chemical Composition of the Sun, Annual Review of Astronomy and Astrophysics 47 (2009) 481-522; A. G. G. M. Tielens, The Physics and Chemistry of the Interstellar Medium, Cambridge University Press, 2005, capitoli 1, 4 e 10; E. Herbst, E. F. van Dishoeck, Complex Organic Interstellar Molecules, Annual Review of Astronomy and Astrophysics 47 (2009) 427-480; Libro della galassia, capitolo «Elementi e molecole della vita nello spazio», sezioni «Le abbondanze cosmiche» e «Il mezzo interstellare»
 ---
 
 ## Il conto degli atomi {#conto}

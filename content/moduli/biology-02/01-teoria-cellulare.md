@@ -7,7 +7,7 @@ livello: base
 minuti: 50
 luogo: colonia
 concetti: teoria cellulare; membrana plasmatica; citoplasma; materiale genetico; ribosomi; compartimentazione
-fonti: R. Hooke, Micrographia, Londra, 1665, osservazione XVIII; A. van Leeuwenhoek, lettera alla Royal Society del 9 ottobre 1676, Philosophical Transactions 12 (1677) 821-831; T. Schwann, Mikroskopische Untersuchungen, Berlino, 1839; R. Virchow, Die Cellularpathologie, Berlino, 1858, capitolo 1; N. A. Campbell, J. B. Reece, Biology, 12ª edizione, Pearson, 2021, capitoli 6 e 7, capitolo 6; Libro della galassia, capitolo «Cellule, scala e superficie», sezioni «Dalla lente di Hooke alla teoria cellulare» e «Che cosa c'è in ogni cellula»
+fonti: R. Hooke, Micrographia, Londra, 1665, osservazione XVIII; A. van Leeuwenhoek, lettera alla Royal Society del 9 ottobre 1676, Philosophical Transactions 12 (1677) 821-831; T. Schwann, Mikroskopische Untersuchungen, Berlino, 1839; R. Virchow, Die Cellularpathologie, Berlino, 1858, capitolo 1; N. A. Campbell, J. B. Reece, Biology, 12ª edizione, Pearson, 2021, capitoli 6 e 7; Libro della galassia, capitolo «Cellule, scala e superficie», sezioni «Dalla lente di Hooke alla teoria cellulare» e «Che cosa c'è in ogni cellula»
 c-fluxp: 100*flux
 ---
 

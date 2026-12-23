@@ -12,7 +12,7 @@ fonti: F. Redi, Esperienze intorno alla generazione degl'insetti, Firenze, 1668;
 
 ## Il cippo {#cippo}
 
-Il cippo che segna il bivio verso i pozzi porta una targa con cinque nomi e cinque date, posata dalla prima missione. Oskar Lindgren vi porta le classi e racconta la storia in ordine.
+Il cippo che segna il bivio verso i pozzi porta una targa con cinque nomi e sei date, posata dalla prima missione. Oskar Lindgren vi porta le classi e racconta la storia in ordine.
 
 ## Redi, 1668 {#redi}
 
@@ -42,7 +42,7 @@ L'ipotesi trasformò l'origine della vita in un problema di chimica sperimentale
 
 ## Schrödinger, 1944 {#schrodinger}
 
-Erwin Schrödinger, fisico, tenne a Dublino tre conferenze su che cosa sia la vita dal punto di vista della fisica, pubblicate l'anno dopo.
+Nel 1943 Erwin Schrödinger, fisico, tenne a Dublino tre conferenze su che cosa sia la vita dal punto di vista della fisica, pubblicate l'anno dopo.
 
 Due idee del libro hanno avuto séguito.
 

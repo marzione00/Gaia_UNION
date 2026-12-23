@@ -7,7 +7,7 @@ livello: base
 minuti: 40
 luogo: raro:arco
 concetti: molecola anfifilica; doppio strato; effetto idrofobico; vescicola; micella
-fonti: J. N. Israelachvili, Intermolecular and Surface Forces, 3ª edizione, Academic Press, 2011, capitoli 19 e 20, capitolo 19; S. E. Maurer, D. W. Deamer, Self-Assembly of Amphiphilic Molecules, Life 1 (2011) 34-48; N. A. Campbell, J. B. Reece, Biology, 12ª edizione, Pearson, 2021, capitoli 5 e 7, capitolo 5; Libro della galassia, capitolo «Membrane e protocellule», sezione «Molecole anfifiliche»
+fonti: J. N. Israelachvili, Intermolecular and Surface Forces, 3ª edizione, Academic Press, 2011, capitoli 19 e 20; S. E. Maurer, D. W. Deamer, Self-Assembly of Amphiphilic Molecules, Life 1 (2011) 34-48; N. A. Campbell, J. B. Reece, Biology, 12ª edizione, Pearson, 2021, capitoli 5 e 7; Libro della galassia, capitolo «Membrane e protocellule», sezione «Molecole anfifiliche»
 c-gr: g/9.81
 ---
 

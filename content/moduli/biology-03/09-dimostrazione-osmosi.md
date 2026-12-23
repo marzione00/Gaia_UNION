@@ -7,7 +7,7 @@ livello: approfondisci
 minuti: 50
 luogo: raro:cristalli
 concetti: osmosi; pressione osmotica; gradiente di concentrazione; equazione di Nernst; permeabilità della membrana
-fonti: J. H. van 't Hoff, Die Rolle des osmotischen Druckes, Zeitschrift für physikalische Chemie 1 (1887) 481-508; W. Nernst, Zur Kinetik der in Lösung befindlichen Körper, Zeitschrift für physikalische Chemie 2 (1888) 613-637; P. Atkins, J. de Paula, Physical Chemistry, 11ª edizione, Oxford University Press, 2018, capitoli 5 e 6, capitoli 5 e 6; P. Mitchell, Coupling of Phosphorylation to Electron and Hydrogen Transfer, Nature 191 (1961) 144-148; Libro della galassia, capitolo «Membrane e protocellule», sezioni «Osmosi» e «Il potenziale di membrana»
+fonti: J. H. van 't Hoff, Die Rolle des osmotischen Druckes, Zeitschrift für physikalische Chemie 1 (1887) 481-508; W. Nernst, Zur Kinetik der in Lösung befindlichen Körper, Zeitschrift für physikalische Chemie 2 (1888) 613-637; P. Atkins, J. de Paula, Physical Chemistry, 11ª edizione, Oxford University Press, 2018, capitoli 5 e 6; P. Mitchell, Coupling of Phosphorylation to Electron and Hydrogen Transfer, Nature 191 (1961) 144-148; Libro della galassia, capitolo «Membrane e protocellule», sezioni «Osmosi» e «Il potenziale di membrana»
 ---
 
 ## La pressione osmotica {#osmotica}

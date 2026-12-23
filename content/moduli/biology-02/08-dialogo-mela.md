@@ -7,7 +7,7 @@ livello: applica
 minuti: 40
 luogo: sito:osservatorio
 concetti: limite di dimensione; diffusione; rapporto fra superficie e volume; cellule giganti; compartimentazione
-fonti: S. Vogel, Life in Moving Fluids, 2ª edizione, Princeton University Press, 1994, capitolo 5, capitolo 5; N. A. Campbell, J. B. Reece, Biology, 12ª edizione, Pearson, 2021, capitoli 6 e 7, capitolo 7; H. N. Schulz e altri, Dense Populations of a Giant Sulfur Bacterium, Science 284 (1999) 493-495; Libro della galassia, capitolo «Cellule, scala e superficie», sezione «Cellule giganti»
+fonti: S. Vogel, Life in Moving Fluids, 2ª edizione, Princeton University Press, 1994, capitolo 5; N. A. Campbell, J. B. Reece, Biology, 12ª edizione, Pearson, 2021, capitoli 6 e 7; H. N. Schulz e altri, Dense Populations of a Giant Sulfur Bacterium, Science 284 (1999) 493-495; Libro della galassia, capitolo «Cellule, scala e superficie», sezione «Cellule giganti»
 ---
 
 ## La domanda {#domanda}

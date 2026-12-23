@@ -65,7 +65,7 @@ L'idea di Schrödinger si misura, e la colonia la misura ogni giorno sui propri 
 
 Un essere umano a riposo consuma circa 100 watt, cioè 2 000 chilocalorie al giorno. La sua massa è di 70 chilogrammi, quindi il consumo specifico vale 1,4 watt per chilogrammo.
 
-Un batterio in crescita attiva consuma, per unità di massa, fra mille e diecimila volte tanto: da 1 a 10 kilowatt per chilogrammo. Un sasso della stessa massa consuma zero.
+Un batterio in crescita attiva consuma, per unità di massa, fra settecento e settemila volte tanto: da 1 a 10 kilowatt per chilogrammo. Un sasso della stessa massa consuma zero.
 
 | Sistema | Consumo specifico (W/kg) |
 |---|---|
@@ -94,7 +94,7 @@ Hanna Virtanen formula la regola che il laboratorio applica: un risultato negati
 
 Su {{pianeta}} la distinzione conta più che altrove, perché le condizioni della superficie sono quelle in cui qualunque organismo terrestre entrerebbe in quiescenza.
 
-La temperatura media vale {{Tc|1}} gradi, la pressione {{pBar|3}} bar, e l'aria è per il {{co2p|1}} per cento anidride carbonica. L'acqua liquida alla superficie è impossibile, e un organismo senza acqua liquida non ha metabolismo.
+La temperatura media vale {{Tc|1}} gradi, la pressione {{pBar|3}} bar, e l'aria è per il {{co2p|1}} per cento anidride carbonica. L'acqua liquida alla superficie non può durare, e un organismo senza acqua liquida non ha metabolismo.
 
 La conseguenza pratica è che un campione raccolto alla superficie, qualunque cosa contenga, arriva in laboratorio senza segni di attività. Il laboratorio deve quindi cercare la struttura invece dell'attività, e decidere se la struttura che trova possa essere opera di qualcosa di vivo.
 
@@ -155,7 +155,7 @@ Perché un organismo può avere metabolismo sotto la soglia di misura e struttur
 ::: esercizio Il consumo specifico [medio]
 Un campione di 2,0 grammi mostra un consumo di 0,8 milliwatt. A quale riga della tabella corrisponde?
 >>> soluzione
-Il consumo specifico vale $0{,}8\times10^{-3}/2{,}0\times10^{-3} = 0{,}40$ watt per chilogrammo, cioè fra un albero adulto e un essere umano a riposo. Per un campione microbico il valore è basso, quindi indica una popolazione poco attiva oppure una frazione viva piccola rispetto alla massa totale.
+Il consumo specifico vale $0{,}8\times10^{-3}/2{,}0\times10^{-3} = 0{,}40$ watt per chilogrammo, cioè dentro l'intervallo di un albero adulto e sotto un essere umano a riposo. Per un campione microbico il valore è basso, quindi indica una popolazione poco attiva oppure una frazione viva piccola rispetto alla massa totale.
 :::
 
 ::: esercizio Il risultato negativo [avanzato]

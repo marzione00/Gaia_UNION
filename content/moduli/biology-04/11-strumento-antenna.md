@@ -7,7 +7,7 @@ livello: applica
 minuti: 40
 luogo: sito:avamposto
 concetti: righe spettrali; spettroscopia rotazionale; nube molecolare; censimento delle molecole interstellari
-fonti: J. D. Kraus, Radio Astronomy, 2ª edizione, Cygnus-Quasar Books, 1986, capitoli 3 e 6, capitoli 3 e 6; P. Ryan e altri, in Radio Astronomy Instrumentation, Proceedings of the IEEE 97 (2009) 1382-1394; A. G. G. M. Tielens, The Physics and Chemistry of the Interstellar Medium, Cambridge University Press, 2005, capitoli 6 e 10, capitolo 4; Libro della galassia, capitolo «Elementi e molecole della vita nello spazio», sezione «Riconoscere le molecole a distanza»
+fonti: J. D. Kraus, Radio Astronomy, 2ª edizione, Cygnus-Quasar Books, 1986, capitoli 3 e 6; P. Ryan e altri, in Radio Astronomy Instrumentation, Proceedings of the IEEE 97 (2009) 1382-1394; A. G. G. M. Tielens, The Physics and Chemistry of the Interstellar Medium, Cambridge University Press, 2005, capitoli 4, 6 e 10; Libro della galassia, capitolo «Elementi e molecole della vita nello spazio», sezione «Riconoscere le molecole a distanza»
 c-fluxp: 100*flux
 c-Lstarp: 100*Lstar
 ---

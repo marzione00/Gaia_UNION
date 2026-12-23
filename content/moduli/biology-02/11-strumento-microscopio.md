@@ -7,7 +7,7 @@ livello: applica
 minuti: 40
 luogo: sito:stazione
 concetti: microscopia ottica; microscopia elettronica; potere risolutivo; ordini di grandezza; teoria cellulare
-fonti: E. Abbe, Beiträge zur Theorie des Mikroskops, Archiv für mikroskopische Anatomie 9 (1873) 413-468; E. Ruska, The Development of the Electron Microscope, Reviews of Modern Physics 59 (1987) 627-638; E. Betzig e altri, Imaging Intracellular Fluorescent Proteins at Nanometer Resolution, Science 313 (2006) 1642-1645; B. Alberts e altri, Molecular Biology of the Cell, 7ª edizione, Norton, 2022, capitoli 1, 9 e 11, capitolo 9; Libro della galassia, capitolo «Cellule, scala e superficie», sezione «Vedere le cellule»
+fonti: E. Abbe, Beiträge zur Theorie des Mikroskops, Archiv für mikroskopische Anatomie 9 (1873) 413-468; E. Ruska, The Development of the Electron Microscope, Reviews of Modern Physics 59 (1987) 627-638; E. Betzig e altri, Imaging Intracellular Fluorescent Proteins at Nanometer Resolution, Science 313 (2006) 1642-1645; B. Alberts e altri, Molecular Biology of the Cell, 7ª edizione, Norton, 2022, capitoli 1, 9 e 11; Libro della galassia, capitolo «Cellule, scala e superficie», sezione «Vedere le cellule»
 ---
 
 ## Il limite della diffrazione {#diffrazione}

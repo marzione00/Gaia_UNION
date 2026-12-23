@@ -7,7 +7,7 @@ livello: applica
 minuti: 40
 luogo: sito:abbandonato
 concetti: ordini di grandezza; procarioti; dimensione minima di una cellula; teoria cellulare; microscopia ottica
-fonti: R. Milo, R. Phillips, Cell Biology by the Numbers, Garland Science, 2015, capitoli 1 e 2, capitolo 1; National Research Council, Size Limits of Very Small Microorganisms, National Academies Press, 1999; N. A. Campbell, J. B. Reece, Biology, 12ª edizione, Pearson, 2021, capitoli 6, 7 e 40, capitolo 27; Libro della galassia, capitolo «Cellule, scala e superficie», sezione «Quanto può essere piccola una cellula»
+fonti: R. Milo, R. Phillips, Cell Biology by the Numbers, Garland Science, 2015, capitoli 1 e 2; National Research Council, Size Limits of Very Small Microorganisms, National Academies Press, 1999; N. A. Campbell, J. B. Reece, Biology, 12ª edizione, Pearson, 2021, capitoli 6, 7, 27 e 40; Libro della galassia, capitolo «Cellule, scala e superficie», sezione «Quanto può essere piccola una cellula»
 ---
 
 ## Il problema {#problema}

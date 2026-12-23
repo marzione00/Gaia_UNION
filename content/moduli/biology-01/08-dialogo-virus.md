@@ -28,7 +28,7 @@ fonti: E. V. Koonin, P. Starokadomskyy, Are Viruses Alive?, Studies in History a
 
 **Studente.** Informazione genetica, certamente.
 
-**Hanna.** Da quattro geni, nei virus più piccoli, a oltre duemila nei giganti. Un virus gigante ha più geni di molti batteri parassiti.
+**Hanna.** Da due geni, nei virus più piccoli, a oltre duemila nei giganti. Un virus gigante ha più geni di molti batteri parassiti.
 
 **Studente.** E si riproduce.
 
@@ -88,7 +88,7 @@ fonti: E. V. Koonin, P. Starokadomskyy, Are Viruses Alive?, Studies in History a
 
 **Elias.** Un esempio: la differenza fra una struttura con metabolismo proprio e una senza è una differenza vera, misurabile, con conseguenze. La definizione che la usa taglia in un punto dove qualcosa cambia.
 
-**Hanna.** Il problema dei virus è che tagliano in un punto diverso da quello dell'evoluzione, e la natura ha costruito entrambi i confini in posti un po' diversi.
+**Hanna.** Il problema dei virus è che il metabolismo taglia in un punto diverso da quello dell'evoluzione, e la natura ha messo i due confini in posti un po' diversi.
 
 **Studente.** Quindi la domanda iniziale ha una risposta?
 

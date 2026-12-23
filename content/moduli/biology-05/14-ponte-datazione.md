@@ -7,7 +7,7 @@ livello: approfondisci
 minuti: 50
 luogo: raro:fossili
 concetti: datazione radiometrica; disco protoplanetario; accrezione; differenziazione; classificazione dei meteoriti
-fonti: C. T. Patterson, Age of Meteorites and the Earth, Geochimica et Cosmochimica Acta 10 (1956) 230-237; T. Kleine e altri, Hf-W Chronology of the Accretion and Early Evolution of Asteroids, Geochimica et Cosmochimica Acta 73 (2009) 5150-5188; G. B. Dalrymple, The Age of the Earth, Stanford University Press, 1991, capitoli 3 e 4, capitoli 3 e 4; G. Faure, T. M. Mensing, Isotopes: Principles and Applications, 3ª edizione, Wiley, 2005, capitoli 10 e 16, capitoli 10 e 16; Libro della galassia, capitolo «Meteoriti, comete e campioni di asteroidi», sezione «La nascita del sistema solare»
+fonti: C. T. Patterson, Age of Meteorites and the Earth, Geochimica et Cosmochimica Acta 10 (1956) 230-237; T. Kleine e altri, Hf-W Chronology of the Accretion and Early Evolution of Asteroids, Geochimica et Cosmochimica Acta 73 (2009) 5150-5188; G. B. Dalrymple, The Age of the Earth, Stanford University Press, 1991, capitoli 3 e 4; G. Faure, T. M. Mensing, Isotopes: Principles and Applications, 3ª edizione, Wiley, 2005, capitoli 10 e 16; Libro della galassia, capitolo «Meteoriti, comete e campioni di asteroidi», sezione «La nascita del sistema solare»
 ---
 
 ## Il principio {#principio}
