@@ -6,12 +6,12 @@ Il programma dei moduli chiede venti moduli per pianeta scritti per quel pianeta
 
 ## Quanto è grande il programma
 
-I 125 pianeti con moduli portano 2365 moduli e 2.868.097 parole, di cui 426.931 nell'autovalutazione (15%), con 8539 esercizi e domande di controllo, 19.004 sezioni e 102.890 minuti di lavoro dichiarati. Le 30 aree della galassia hanno tutte almeno un pianeta con moduli.
+I 125 pianeti con moduli portano 2365 moduli e 2.868.101 parole, di cui 426.934 nell'autovalutazione (15%), con 8539 esercizi e domande di controllo, 19.004 sezioni e 102.890 minuti di lavoro dichiarati. Le 30 aree della galassia hanno tutte almeno un pianeta con moduli.
 
 | Disciplina | Pianeti | Moduli | Parole | Autovalutazione | Esercizi | Concetti distinti |
 |---|---:|---:|---:|---:|---:|---:|
 | Matematica | 25 | 450 | 559.260 | 14% | 1702 | 466 |
-| Fisica | 40 | 720 | 895.336 | 14% | 2658 | 597 |
+| Fisica | 40 | 720 | 895.340 | 14% | 2658 | 597 |
 | Chimica | 25 | 497 | 570.572 | 15% | 1639 | 437 |
 | Biologia | 35 | 698 | 842.929 | 17% | 2540 | 711 |
 
@@ -156,7 +156,7 @@ Parole del modulo più corto e del più lungo nell'ultima colonna.
 | 110. Tecnofirme, SETI ed equazione di Drake | Biologia | 20 | 18 | 30.105 | 18% | 70 | 23 | 19 | 1046 / 2450 |
 | 111. Onde elettromagnetiche e pressione della luce | Fisica | 18 | 16 | 22.329 | 14% | 91 | 14 | 17 | 689 / 1758 |
 | 112. Specchi, lenti e telescopi | Fisica | 18 | 16 | 22.385 | 14% | 89 | 12 | 17 | 633 / 1795 |
-| 113. Interferenza e interferometri | Fisica | 18 | 16 | 22.504 | 13% | 72 | 12 | 17 | 993 / 1664 |
+| 113. Interferenza e interferometri | Fisica | 18 | 16 | 22.508 | 13% | 72 | 12 | 17 | 993 / 1664 |
 | 114. Diffrazione e potere risolutivo | Fisica | 18 | 16 | 22.351 | 13% | 73 | 12 | 17 | 944 / 1628 |
 | 115. Radiazione termica e luce delle stelle | Fisica | 18 | 16 | 22.392 | 13% | 74 | 12 | 17 | 778 / 1643 |
 | 116. Legge di Gauss: gusci, pianeti e condensatori | Fisica | 18 | 16 | 22.533 | 13% | 68 | 12 | 17 | 772 / 1756 |

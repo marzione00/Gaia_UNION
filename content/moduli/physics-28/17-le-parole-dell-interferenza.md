@@ -7,7 +7,7 @@ livello: base
 minuti: 25
 luogo: base
 concetti: sovrapposizione e fase; differenza di cammino; coerenza; esperimento di Young; intensità delle frange; interferenza nei film sottili; strati antiriflesso e specchi dielettrici; interferometro di Michelson; misure di lunghezza con la luce; onde gravitazionali; interferometri astronomici; colori strutturali
-fonti: Libro della galassia, capitolo «Interferenza e interferometri», dal paragrafo «Fase, cammino e coerenza» al paragrafo «Colori strutturali», glossario e sintesi
+fonti: Libro della galassia, capitolo «Interferenza e interferometri», dal paragrafo «Fase, cammino e coerenza» al paragrafo «Interferometri astronomici», glossario e sintesi
 ---
 ## Come sono ordinate le voci {#ordine}
 

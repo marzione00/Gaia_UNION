@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.868.097 parole, di cui 426.931 negli esercizi e nelle domande di autovalutazione (15%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.868.101 parole, di cui 426.934 negli esercizi e nelle domande di autovalutazione (15%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -118,7 +118,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 50. Fotoni ed energia quantizzata | 18 | 16 | 6 | 22.133 | 14% | 86 | 715 |
 | 111. Onde elettromagnetiche e pressione della luce | 18 | 16 | 6 | 22.329 | 14% | 91 | 685 |
 | 112. Specchi, lenti e telescopi | 18 | 16 | 6 | 22.385 | 14% | 89 | 685 |
-| 113. Interferenza e interferometri | 18 | 16 | 6 | 22.504 | 13% | 72 | 695 |
+| 113. Interferenza e interferometri | 18 | 16 | 6 | 22.508 | 13% | 72 | 695 |
 | 114. Diffrazione e potere risolutivo | 18 | 16 | 6 | 22.351 | 13% | 73 | 720 |
 | 115. Radiazione termica e luce delle stelle | 18 | 16 | 6 | 22.392 | 13% | 74 | 725 |
 | 116. Legge di Gauss: gusci, pianeti e condensatori | 18 | 16 | 6 | 22.533 | 13% | 68 | 720 |
@@ -3280,9 +3280,9 @@ Concetti: sovrapposizione e fase; differenza di cammino; coerenza; esperimento d
 | N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
 |---:|---|---|---|---:|---:|---:|---|
 | 01 | Le frange nella cupola | Capitolo di campo | Base | 45 | 1547 | 151 | Vicus Casolis |
-| 02 | I telescopi che diventano uno | Capitolo di campo | Applica | 45 | 1621 | 178 | Observatorium Momar |
+| 02 | I telescopi che diventano uno | Capitolo di campo | Applica | 45 | 1622 | 178 | Observatorium Momar |
 | 03 | Il braccio di Tenten | Capitolo di campo | Approfondisci | 50 | 1664 | 148 | Excubitorium Tenten |
-| 04 | Le file di tronchi | Analogia guidata | Base | 25 | 1182 | 107 | Silva lapidea Silza |
+| 04 | Le file di tronchi | Analogia guidata | Base | 25 | 1185 | 110 | Silva lapidea Silza |
 | 05 | Il righello di luce | Esperimento sul campo | Applica | 40 | 1057 | 98 | Domus vitreae Verse |
 | 06 | Quanto deve stare fermo | Stima di Fermi | Applica | 30 | 1042 | 102 | Crater Alton |
 | 07 | La somma di due onde | Dimostrazione | Approfondisci | 40 | 1260 | 128 | Monolithus Rinrin |

@@ -7,7 +7,7 @@ livello: approfondisci
 minuti: 40
 luogo: sito:sonda
 concetti: misure di lunghezza con la luce; differenza di cammino; sovrapposizione e fase; coerenza
-fonti: Libro della galassia, capitolo «Interferenza e interferometri», paragrafi «Fase, cammino e coerenza» e «Misurare con le frange»; per l'interferogramma del terremoto di Landers, l'articolo di Massonnet e collaboratori su Nature del 1993; la sonda, le sue immagini e le misure del pianeta sono di fantasia
+fonti: Libro della galassia, capitolo «Interferenza e interferometri», paragrafi «Fase, cammino e coerenza» e «L'interferometro di Michelson»; per l'interferogramma del terremoto di Landers, l'articolo di Massonnet e collaboratori su Nature del 1993; la sonda, le sue immagini e le misure del pianeta sono di fantasia
 c-fr: 10/2
 ---
 ## La sonda di Para {#sonda}

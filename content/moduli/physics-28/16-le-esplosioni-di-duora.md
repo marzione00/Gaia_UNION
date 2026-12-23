@@ -7,7 +7,7 @@ livello: applica
 minuti: 35
 luogo: sito:miniera
 concetti: interferometri astronomici; coerenza; misure di lunghezza con la luce; sovrapposizione e fase
-fonti: Libro della galassia, capitolo «Interferenza e interferometri», paragrafi «Gli interferometri astronomici» e «Le onde gravitazionali»; per l'isolamento sismico del rivelatore LIGO di Livingston, i documenti pubblici della collaborazione LIGO sul sistema installato nel 2004; la riunione del consiglio e i nomi sono di fantasia
+fonti: Libro della galassia, capitolo «Interferenza e interferometri», paragrafi «Interferometri astronomici» e «Onde gravitazionali: LIGO e Virgo»; per l'isolamento sismico del rivelatore LIGO di Livingston, i documenti pubblici della collaborazione LIGO sul sistema installato nel 2004; la riunione del consiglio e i nomi sono di fantasia
 c-dh: dayH
 c-perc: 4*3/(dayH*60)*100
 c-gt: sqrt(g*3000)

@@ -11,7 +11,7 @@ fonti: Libro della galassia, capitolo «Interferenza e interferometri», paragra
 c-om: 2*pi/(dayH*3600)
 c-om6: 2*pi/(dayH*3600)*1e6
 c-ph: 8*pi*25*om/(1.55e-6*3e8)*1e6
-c-rl: 4*1*(2*pi/(dayH*3600))/633e-9
+c-rl: 4*1*(2*pi/(dayH*3600))/(633e-9*4)
 ---
 ## Senza bussola {#bussola}
 

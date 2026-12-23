@@ -54,7 +54,7 @@ Due file di tronchi con passi leggermente diversi, sovrapposte, producono bande 
 ::: esercizio Le bande dei tronchi [base]
 Due file hanno tronchi a 1,00 m e a 0,95 m. Quanto distano le bande?
 >>> soluzione
-La differenza di passo è 5 cm per tronco: i tronchi coincidono di nuovo dopo $1{,}00/0{,}05 = 20$ tronchi, cioè circa 20 m.
+La differenza di passo è 5 cm per tronco: i tronchi coincidono di nuovo dopo $1{,}00/0{,}05 = 20$ tronchi della seconda fila, cioè dopo 19 m.
 :::
 
 ::: esercizio Le fenditure più vicine [base]
