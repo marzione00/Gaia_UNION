@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.868.411 parole, di cui 426.977 negli esercizi e nelle domande di autovalutazione (15%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.868.427 parole, di cui 426.977 negli esercizi e nelle domande di autovalutazione (15%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -51,7 +51,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 58. Geometria molecolare e VSEPR | 20 | 18 | 6 | 22.703 | 13% | 58 | 880 |
 | 59. Forze intermolecolari | 20 | 18 | 6 | 22.465 | 14% | 55 | 885 |
 | 60. Gas e stato aeriforme | 20 | 18 | 6 | 22.388 | 13% | 57 | 900 |
-| 61. Stati della materia e transizioni | 20 | 18 | 6 | 22.329 | 13% | 55 | 900 |
+| 61. Stati della materia e transizioni | 20 | 18 | 6 | 22.345 | 13% | 55 | 900 |
 | 62. Soluzioni e concentrazione | 20 | 18 | 6 | 22.257 | 14% | 66 | 900 |
 | 63. Solubilità ed equilibrio eterogeneo | 20 | 18 | 6 | 22.393 | 12% | 65 | 900 |
 | 64. Stechiometria e reagente limitante | 20 | 18 | 6 | 22.260 | 15% | 68 | 895 |
@@ -1443,23 +1443,23 @@ Concetti: stati della materia e grado di ordine; solidi cristallini e amorfi; cl
 | N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
 |---:|---|---|---|---:|---:|---:|---|
 | 01 | Tre stati e i passaggi fra loro | Capitolo di campo | Base | 60 | 1627 | 109 | Portus Duse |
-| 02 | Tensione di vapore ed ebollizione | Capitolo di campo | Applica | 60 | 1625 | 100 | Statio tempestatum Solse |
+| 02 | Tensione di vapore ed ebollizione | Capitolo di campo | Applica | 60 | 1626 | 100 | Statio tempestatum Solse |
 | 03 | I diagrammi di stato | Capitolo di campo | Approfondisci | 60 | 1660 | 114 | Observatorium Vael |
 | 04 | La curva di riscaldamento | Esperimento sul campo | Base | 45 | 966 | 82 | Domus vitreae Nemo |
 | 05 | Le tabelle della sonda | Lettura di dati | Applica | 45 | 1060 | 63 | Bolis Elca |
 | 06 | La sala e il cortile | Analogia guidata | Base | 30 | 1050 | 128 | Spelunca Mifen |
 | 07 | Bollire non vuol dire cento gradi | Errore del colono | Base | 30 | 1011 | 101 | Pharus Tenri |
 | 08 | Acqua liquida sul pendio? | Dialogo | Applica | 35 | 1002 | 131 | Castrum primae expeditionis |
-| 09 | Da dove viene l'equazione di Clausius e Clapeyron | Dimostrazione | Approfondisci | 45 | 951 | 108 | Excubitorium Tenva |
+| 09 | Da dove viene l'equazione di Clausius e Clapeyron | Dimostrazione | Approfondisci | 45 | 954 | 108 | Excubitorium Tenva |
 | 10 | Fondere o sublimare? | Caso della colonia | Applica | 45 | 1043 | 134 | Fodina Pael |
-| 11 | Il calorimetro che scandisce le temperature | Biografia di uno strumento | Applica | 40 | 962 | 133 | Excubitorium Never |
-| 12 | Quanto gas sotto la lastra | Stima di Fermi | Applica | 40 | 919 | 65 | Aranei Corza |
-| 13 | Il calore nascosto | Storia di una scoperta | Base | 40 | 1148 | 100 | Domus vitreae Rase |
+| 11 | Il calorimetro che scandisce le temperature | Biografia di uno strumento | Applica | 40 | 965 | 133 | Excubitorium Never |
+| 12 | Quanto gas sotto la lastra | Stima di Fermi | Applica | 40 | 922 | 65 | Aranei Corza |
+| 13 | Il calore nascosto | Storia di una scoperta | Base | 40 | 1152 | 100 | Domus vitreae Rase |
 | 14 | Le lame del ghiaccio che sublima | Ponte fra discipline | Approfondisci | 50 | 1036 | 91 | Paenitentes Zasil |
 | 15 | Una notte al relitto | Cronaca della colonia | Applica | 40 | 1002 | 98 | Naufragium Seora |
 | 16 | Le parole dei passaggi di stato | Glossario ragionato | Base | 25 | 1112 | 118 | base delle stazioni |
 | 17 | L'acqua che bolle a ogni pressione | Relazione di campo | Applica | 45 | 957 | 67 | Fodina Toca |
-| 18 | Dove i modelli dei passaggi di stato si fermano | Modello e limiti | Approfondisci | 50 | 1037 | 125 | Scopuli Fennor |
+| 18 | Dove i modelli dei passaggi di stato si fermano | Modello e limiti | Approfondisci | 50 | 1039 | 125 | Scopuli Fennor |
 | 19 | Sintesi dei passaggi di stato | Sintesi | Base | 25 | 930 | 105 | Vena Ulrin |
 | 20 | Problemi | Banca di problemi | Applica | 90 | 1231 | 843 | base delle stazioni |
 

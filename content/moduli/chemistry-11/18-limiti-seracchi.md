@@ -25,7 +25,7 @@ Un diagramma di stato indica lo stato di equilibrio, cioè quello che una sostan
 
 ## Il terzo confine: le sostanze pure {#purezza}
 
-Il diagramma descrive una sostanza pura. L'acqua del suolo contiene sali, che ne abbassano la temperatura di fusione e la tensione di vapore: una salamoia di cloruro di sodio fonde fino a $-21$ gradi, e alcune salamoie di sali più solubili restano liquide a temperature molto più basse. All'aperto, poi, l'acqua è a contatto con un'aria che contiene anidride carbonica e pochissimo vapore, e la sua evaporazione dipende dalla pressione parziale del vapore, molto più che dalla pressione totale. Per descrivere queste situazioni servono diagrammi a più componenti, che riportano anche la composizione.
+Il diagramma descrive una sostanza pura. L'acqua del suolo contiene sali, che ne abbassano la temperatura di fusione e la tensione di vapore: una salamoia di cloruro di sodio può restare liquida fino a $-21$ gradi, e alcune salamoie di sali più solubili restano liquide a temperature molto più basse. All'aperto, poi, l'acqua è a contatto con un'aria che contiene anidride carbonica e pochissimo vapore, e la sua evaporazione dipende dalla pressione parziale del vapore, molto più che dalla pressione totale. Per descrivere queste situazioni servono diagrammi a più componenti, che riportano anche la composizione.
 
 ## Il quarto confine: le dimensioni {#dimensioni}
 
