@@ -480,5 +480,13 @@
  "fotoni/(m": "photons/(m",
  "mol/anno": "mol/year",
  "molecole/anno": "molecules/year",
- "turni": "turns"
+ "turni": "turns",
+ "lavoro": "work",
+ "ingresso": "in",
+ "ceduto": "given off",
+ "azoto recuperato": "nitrogen recovered",
+ "attività": "activity",
+ "persa": "lost",
+ "awaruite": "awaruite",
+ "pirrotite": "pyrrhotite"
 }

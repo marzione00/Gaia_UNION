@@ -67,7 +67,7 @@ La tabella che il verbale allega confronta le due classi su cinque parametri.
 | stabilità a 100 °C | alta | bassa, l'RNA si idrolizza |
 | disponibilità prebiotica | immediata | richiede molti stadi |
 
-Le righe si dividono due a tre: i minerali vincono su disponibilità e stabilità, i ribozimi su accelerazione e selettività.
+Le righe si dividono tre a due: i minerali vincono su informazione, stabilità e disponibilità, i ribozimi su accelerazione e selettività.
 
 La quarta riga è quella che Mansour considera decisiva per gli ambienti caldi: a cento gradi l'RNA si idrolizza con tempo di dimezzamento di ore, quindi un mondo a RNA caldo è difficile da sostenere.
 
@@ -91,7 +91,7 @@ La terza riga è la più insidiosa, perché un esperimento che cerca formiato e 
 
 Il laboratorio di {{colonia}} ha adottato per questo una regola: ogni prova di catalisi minerale misura anche il bilancio di massa del carbonio, per sapere quale frazione finisca nei prodotti cercati.
 
-I risultati sulle prove dei camini danno il quattro per cento del carbonio in formiato, l'uno per cento in acetato, lo 0,2 per cento in piruvato e il resto in carbonati e materiale insolubile.
+I risultati sulle prove dei camini danno il quattro per cento del carbonio in formiato, quasi il due per cento in acetato, lo 0,5 per cento in piruvato e il resto in carbonati, altri composti e anidride carbonica residua.
 
 Il verbale conclude che quelle rese bastano a sostenere una chimica lenta e sono lontane da qualunque metabolismo, e che la distanza è il vero oggetto della discussione fra i due.
 

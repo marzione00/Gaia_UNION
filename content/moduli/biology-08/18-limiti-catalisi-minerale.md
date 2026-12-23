@@ -17,16 +17,17 @@ Tarek Mansour vi ha prelevato i campioni più antichi del programma, e il modulo
 
 ## Prima obiezione: le rese {#rese}
 
-Il bilancio del carbonio dà il 5,3 per cento nei tre prodotti e il settantadue per cento in carbonati.
+Il bilancio del carbonio dà il 6,4 per cento nei tre prodotti e il settantadue per cento in carbonati.
 
 | Destinazione | Frazione | Reversibile |
 |---|---|---|
-| formiato, acetato, piruvato | 5,3 % | sì |
+| formiato, acetato, piruvato | 6,4 % | sì |
+| altri composti solubili | 1,9 % | sì |
 | carbonati precipitati | 72 % | parzialmente |
 | materiale insolubile | 1,3 % | no |
-| anidride carbonica residua | 21 % | sì |
+| anidride carbonica residua | 18 % | sì |
 
-La seconda riga è il problema: il carbonio che precipita come carbonato esce dal sistema, e lo fa proprio nelle condizioni alcaline che la catalisi richiede.
+La riga dei carbonati è il problema: il carbonio che precipita come carbonato esce dal sistema, e lo fa proprio nelle condizioni alcaline che la catalisi richiede.
 
 Il conflitto è strutturale invece che sperimentale. La riduzione dell'anidride carbonica sui solfuri richiede pH alcalino, e a pH alcalino il carbonato precipita con il calcio e il magnesio disponibili.
 
@@ -121,7 +122,7 @@ Il valore del risultato sta nel togliere un'obiezione: prima del 2020 si poteva 
 
 ## L'obiezione di Orgel sulla complessità {#orgel}
 
-Nel 2008 Leslie Orgel pubblicò un'obiezione generale agli scenari metabolici per l'origine della vita, e il modulo la riporta perché riguarda la catalisi minerale più di ogni altra.
+Nel 2008 uscì postuma un'obiezione generale di Leslie Orgel agli scenari metabolici per l'origine della vita, e il modulo la riporta perché riguarda la catalisi minerale più di ogni altra.
 
 L'argomento è il seguente. Una rete metabolica che si autosostiene richiede che ogni reazione della rete sia catalizzata con selettività sufficiente, perché una sola reazione laterale abbondante drena i materiali e la rete collassa.
 
@@ -129,12 +130,12 @@ L'argomento è il seguente. Una rete metabolica che si autosostiene richiede che
 |---|---|---|
 | 1 | 90 % | plausibile |
 | 5 | 98 % | difficile |
-| 11, ciclo di Wood-Ljungdahl | 99,1 % | implausibile senza catalizzatori specifici |
+| 11, ciclo di Krebs inverso | 99,1 % | implausibile senza catalizzatori specifici |
 | 20 | 99,5 % | implausibile |
 
-La terza riga è quella che interessa: la via con cui alcuni microrganismi fissano il carbonio ha undici passaggi, e perché il novanta per cento del materiale arrivi in fondo serve che ciascuno sia selettivo al 99,1 per cento.
+La terza riga è quella che interessa: il ciclo di Krebs percorso all'inverso, con cui alcuni microrganismi fissano il carbonio, ha undici passaggi, e perché il novanta per cento del materiale arrivi in fondo serve che ciascuno sia selettivo al 99,1 per cento.
 
-Il conto si fa con la potenza: $0{,}991^{11} = 0{,}906$.
+Il conto si fa con la potenza: $0{,}991^{11} = 0{,}905$.
 
 Una superficie minerale, che fornisce il settantuno per cento del carbonio ridotto nella classe giusta e lo distribuisce fra quattro composti, è lontanissima da quel requisito.
 

@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.870.704 parole, di cui 427.379 negli esercizi e nelle domande di autovalutazione (15%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.870.866 parole, di cui 427.426 negli esercizi e nelle domande di autovalutazione (15%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -13,7 +13,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 80. Meteoriti, comete e campioni di asteroidi | 20 | 18 | 6 | 22.624 | 16% | 87 | 900 |
 | 81. Chiralità e omochiralità | 20 | 18 | 6 | 24.889 | 17% | 71 | 895 |
 | 82. Miller-Urey e la sintesi prebiotica | 20 | 18 | 6 | 22.612 | 16% | 71 | 900 |
-| 83. Energia, enzimi e catalisi | 20 | 18 | 6 | 22.884 | 17% | 71 | 905 |
+| 83. Energia, enzimi e catalisi | 20 | 18 | 6 | 23.046 | 17% | 71 | 905 |
 | 84. Sorgenti idrotermali e metabolismo primordiale | 20 | 18 | 6 | 22.424 | 17% | 71 | 905 |
 | 85. Il mondo a RNA | 20 | 18 | 6 | 22.340 | 15% | 71 | 885 |
 | 86. DNA, codice genetico ed espressione | 20 | 18 | 6 | 22.284 | 15% | 71 | 865 |
@@ -343,26 +343,26 @@ Concetti: metabolismo; catabolismo; anabolismo; fototrofi e chemiotrofi; autotro
 
 | N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
 |---:|---|---|---|---:|---:|---:|---|
-| 01 | Metabolismo e due principi | Capitolo di campo | Base | 55 | 1648 | 137 | Nova Verduis |
-| 02 | Energia di Gibbs, accoppiamento e barriere | Capitolo di campo | Applica | 60 | 1967 | 177 | base delle stazioni |
-| 03 | Enzimi, cinetica e primi catalizzatori | Capitolo di campo | Approfondisci | 65 | 1772 | 121 | base delle stazioni |
-| 04 | La catalasi delle patate | Esperimento sul campo | Base | 50 | 868 | 186 | Domus vitreae Elten |
-| 05 | Costanti di Michaelis e numeri di turnover | Lettura di dati | Applica | 45 | 1215 | 158 | Statio tempestatum Tenten |
+| 01 | Metabolismo e due principi | Capitolo di campo | Base | 55 | 1669 | 167 | Nova Verduis |
+| 02 | Energia di Gibbs, accoppiamento e barriere | Capitolo di campo | Applica | 60 | 1981 | 177 | base delle stazioni |
+| 03 | Enzimi, cinetica e primi catalizzatori | Capitolo di campo | Approfondisci | 65 | 1779 | 121 | base delle stazioni |
+| 04 | La catalasi delle patate | Esperimento sul campo | Base | 50 | 867 | 186 | Domus vitreae Elten |
+| 05 | Costanti di Michaelis e numeri di turnover | Lettura di dati | Applica | 45 | 1266 | 158 | Statio tempestatum Tenten |
 | 06 | Valichi, dislivelli e guide alpine | Analogia guidata | Base | 35 | 915 | 201 | Arcus Zanor |
-| 07 | Possibile non vuol dire rapido | Errore del colono | Applica | 40 | 930 | 183 | Excubitorium Marmo |
-| 08 | Metalli oppure RNA | Dialogo | Approfondisci | 40 | 942 | 164 | Observatorium Pase |
+| 07 | Possibile non vuol dire rapido | Errore del colono | Applica | 40 | 931 | 183 | Excubitorium Marmo |
+| 08 | Metalli oppure RNA | Dialogo | Approfondisci | 40 | 947 | 164 | Observatorium Pase |
 | 09 | Ricavare l'equazione di Michaelis-Menten | Dimostrazione | Approfondisci | 50 | 1011 | 155 | Crystalli Dater |
-| 10 | I camini spenti della piana orientale | Caso della colonia | Applica | 45 | 1318 | 160 | Obelisci Velton |
-| 11 | Lo spettrofotometro | Biografia di uno strumento | Applica | 45 | 1337 | 166 | Excubitorium Rine |
-| 12 | Quanta vita può sostenere un pianeta | Stima di Fermi | Applica | 40 | 1043 | 143 | Lapis Fenter |
+| 10 | I camini spenti della piana orientale | Caso della colonia | Applica | 45 | 1325 | 160 | Obelisci Velton |
+| 11 | Lo spettrofotometro | Biografia di uno strumento | Applica | 45 | 1339 | 169 | Excubitorium Rine |
+| 12 | Quanta vita può sostenere un pianeta | Stima di Fermi | Applica | 40 | 1056 | 143 | Lapis Fenter |
 | 13 | Da Fischer a Düsseldorf | Storia di una scoperta | Base | 40 | 919 | 214 | Cippus Cornor |
 | 14 | Dalla catalisi al metabolismo | Ponte fra discipline | Approfondisci | 40 | 970 | 161 | Silva lapidea Daton |
-| 15 | Dodici giorni ai camini | Cronaca della colonia | Base | 40 | 922 | 197 | Castrum primae expeditionis |
+| 15 | Dodici giorni ai camini | Cronaca della colonia | Base | 40 | 924 | 197 | Castrum primae expeditionis |
 | 16 | Le parole dell'energia e della catalisi | Glossario ragionato | Base | 30 | 900 | 132 | Terebra Corsil |
-| 17 | Relazione sugli enzimi della colonia | Relazione di campo | Approfondisci | 45 | 1171 | 173 | Bolis Isto |
-| 18 | Che cosa la catalisi minerale non risolve | Modello e limiti | Approfondisci | 40 | 1250 | 168 | Crater Ulrin |
+| 17 | Relazione sugli enzimi della colonia | Relazione di campo | Approfondisci | 45 | 1183 | 173 | Bolis Isto |
+| 18 | Che cosa la catalisi minerale non risolve | Modello e limiti | Approfondisci | 40 | 1264 | 168 | Crater Ulrin |
 | 19 | Le cinque idee del percorso | Sintesi | Base | 30 | 907 | 191 | Vena Norda |
-| 20 | Quattordici problemi su energia e catalisi | Banca di problemi | Applica | 70 | 879 | 704 | Naufragium Arver |
+| 20 | Quattordici problemi su energia e catalisi | Banca di problemi | Applica | 70 | 893 | 718 | Naufragium Arver |
 
 ## 84. Sorgenti idrotermali e metabolismo primordiale
 

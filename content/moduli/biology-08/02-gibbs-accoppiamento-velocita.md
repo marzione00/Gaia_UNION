@@ -32,7 +32,7 @@ Una reazione con energia di Gibbs negativa si dice **esoergonica** e può fornir
 | positivo | positivo | spontanea ad alta temperatura |
 | positivo | negativo | mai spontanea |
 
-La terza riga è quella che spiega perché molte reazioni biosintetiche diventino possibili solo con l'accoppiamento: costruire una molecola complessa riduce l'entropia e richiede energia, quindi cade nella quarta riga, e serve una spinta.
+La quarta riga è quella che spiega perché molte reazioni biosintetiche diventino possibili solo con l'accoppiamento: costruire una molecola complessa riduce l'entropia e richiede energia, quindi serve una spinta.
 
 ## Le condizioni non standard {#nonstandard}
 
@@ -153,15 +153,15 @@ Dubois usa due reazioni degli impianti di {{colonia}} come esempi, perché le cl
 
 **L'elettrolisi dell'acqua.** La reazione che separa acqua in idrogeno e ossigeno ha energia di Gibbs standard di più 237 chilojoule per mole: è endoergonica, e l'impianto la spinge con l'elettricità.
 
-**La sintesi dell'ammoniaca.** La reazione fra azoto e idrogeno ha energia di Gibbs standard di meno 33 chilojoule per mole a venticinque gradi: è esoergonica, e l'impianto la conduce a quattrocento gradi perché a temperatura ambiente sarebbe troppo lenta.
+**La sintesi dell'ammoniaca.** La reazione fra azoto e idrogeno ha energia di Gibbs standard di meno 33 chilojoule per mole di azoto a venticinque gradi: è esoergonica, e l'impianto la conduce a quattrocento gradi perché a temperatura ambiente sarebbe troppo lenta.
 
 Il secondo caso è l'esempio migliore della distinzione fra le due colonne del cartello.
 
 | Temperatura | ΔG° (kJ/mol) | K | Velocità relativa |
 |---|---|---|---|
 | 25 °C | −33 | 6,1×10⁵ | 1 |
-| 200 °C | −6 | 4,6 | 7,8×10³ |
-| 400 °C | +23 | 1,6×10⁻² | 7,3×10⁵ |
+| 200 °C | +2 | 0,66 | 7,8×10³ |
+| 400 °C | +41 | 6,2×10⁻⁴ | 7,3×10⁵ |
 
 L'ultima colonna assume una barriera di sessanta chilojoule per mole, il valore tipico per la reazione sul ferro catalitico dell'impianto.
 
@@ -175,7 +175,7 @@ Gli organismi risolvono lo stesso problema in modo diverso: invece di scaldare, 
 
 La nitrogenasi, l'enzima che fissa l'azoto, lavora a temperatura ambiente e consuma sedici molecole di ATP per ogni molecola di azoto fissata, cioè paga in energia chimica quello che l'impianto paga in calore e pressione.
 
-Il confronto quantitativo è istruttivo: sedici ATP valgono circa ottocento chilojoule per mole di azoto, mentre l'impianto industriale ne consuma circa quattrocentottanta. L'enzima è quindi meno efficiente dell'impianto in termini di energia, e lavora in condizioni che nessun impianto potrebbe sostenere.
+Il confronto quantitativo è istruttivo: sedici ATP valgono circa ottocento chilojoule per mole di azoto, mentre l'impianto industriale ne consuma circa novecentocinquanta, idrogeno compreso. L'enzima riceve però anche otto elettroni, che valgono altri novecento chilojoule abbondanti. Il suo conto arriva quindi quasi al doppio di quello dell'impianto, e l'enzima lavora in condizioni che nessun impianto potrebbe sostenere.
 
 ## Perché l'accoppiamento richiede un intermedio {#intermedio}
 

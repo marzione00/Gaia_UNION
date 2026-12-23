@@ -1,13 +1,13 @@
 ---
 id: m13
 titolo: Da Fischer a Düsseldorf
-sottotitolo: Un secolo e mezzo di idee su catalisi, enzimi e origine del metabolismo
+sottotitolo: Quasi due secoli di idee su catalisi, enzimi e origine del metabolismo
 tipo: scoperta
 livello: base
 minuti: 40
 luogo: minore:cippo
 concetti: enzima; sito attivo; equazione di Michaelis-Menten; ribozimi; catalizzatori minerali; cofattore
-fonti: L. Michaelis, M. L. Menten, Biochemische Zeitschrift 49, 333 (1913); T. R. Cech et al., Cell 31, 147 (1982); M. Preiner et al., Nature Ecology and Evolution 4, 534 (2020); Libro della galassia, capitolo «Energia, enzimi e catalisi», sezioni Gli enzimi e I primi catalizzatori
+fonti: L. Michaelis, M. L. Menten, Biochemische Zeitschrift 49, 333 (1913); K. Kruger et al., Cell 31, 147 (1982); M. Preiner et al., Nature Ecology and Evolution 4, 534 (2020); Libro della galassia, capitolo «Energia, enzimi e catalisi», sezioni Gli enzimi e I primi catalizzatori
 c-gr: g/9.81
 ---
 

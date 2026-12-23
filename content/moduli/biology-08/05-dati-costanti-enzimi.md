@@ -24,11 +24,11 @@ La stazione di {{colonia}} tiene l'archivio delle costanti misurate sugli enzimi
 | acetilcolinesterasi | 0,095 | 1,4×10⁴ | 1,5×10⁸ |
 | ureasi | 25 | 1,0×10⁴ | 4,0×10⁵ |
 | chimotripsina | 15 | 1,0×10² | 6,7×10³ |
-| lisozima | 6,0 | 0,5 | 83 |
+| lisozima | 0,006 | 0,5 | 8,3×10⁴ |
 | DNA polimerasi | 0,01 | 15 | 1,5×10⁶ |
 | rubisco | 0,012 | 3,3 | 2,8×10⁵ |
 
-L'ultima colonna, l'efficienza catalitica, copre sette ordini di grandezza, dagli ottantatré litri per mole al secondo del lisozima ai quattrocento milioni della catalasi.
+L'ultima colonna, l'efficienza catalitica, copre quasi cinque ordini di grandezza, dai seimilasettecento litri per mole al secondo della chimotripsina ai quattrocento milioni della catalasi.
 
 ## Che cosa il limite di diffusione significa {#diffusione}
 
@@ -46,7 +46,7 @@ $$k_{\text{diff}} = 4\pi \times 1{,}1\times10^{-9} \times 3{,}5\times10^{-9} \ti
 
 cioè $2{,}9\times10^{10}$ litri per mole al secondo.
 
-Il valore è l'ordine di grandezza del limite, e gli enzimi delle prime due righe arrivano all'uno per cento di esso.
+Il valore è l'ordine di grandezza del limite, e l'enzima migliore della tabella, la catalasi, arriva a poco più dell'uno per cento di esso.
 
 Gli enzimi che si avvicinano al limite si chiamano catalizzatori perfetti, nel senso che quasi ogni incontro con il substrato produce una reazione.
 
@@ -56,13 +56,15 @@ Gli enzimi che si avvicinano al limite si chiamano catalizzatori perfetti, nel s
 | fumarasi | 0,55 % |
 | acetilcolinesterasi | 0,52 % |
 | trioso fosfato isomerasi | 0,031 % |
-| lisozima | 3×10⁻⁷ % |
+| chimotripsina | 2×10⁻⁵ % |
+
+Il valore della trioso fosfato isomerasi è riferito al substrato totale. L'enzima agisce soltanto sulla forma aldeidica libera, pochi per cento del totale, e riferita a quella forma la sua efficienza sale a 2,4×10⁸, vicina alle prime della tabella.
 
 L'ultima riga mostra quanto lo spazio di miglioramento sia ampio per la maggior parte degli enzimi, e la letteratura ne trae una conclusione importante: la selezione naturale spinge verso il limite di diffusione soltanto gli enzimi la cui velocità limita davvero la cellula.
 
 ## Perché la rubisco è lenta {#rubisco}
 
-La rubisco, l'enzima che fissa l'anidride carbonica nella fotosintesi, ha un numero di turnover di 3,3 al secondo, cioè centinaia di milioni di volte minore della catalasi.
+La rubisco, l'enzima che fissa l'anidride carbonica nella fotosintesi, ha un numero di turnover di 3,3 al secondo, cioè tre milioni di volte minore di quello della catalasi.
 
 È anche l'enzima più abbondante della biosfera terrestre, con una massa stimata di centinaia di milioni di tonnellate.
 
@@ -125,7 +127,7 @@ Un enzima con costante molto minore lavorerebbe sempre saturato, quindi la sua v
 | Regime | Conseguenza | Giudizio evolutivo |
 |---|---|---|
 | Km molto maggiore della concentrazione | proteina sprecata | svantaggioso |
-| Km vicina alla concentrazione | metà capacità usata, sensibilità massima | ottimale |
+| Km vicina alla concentrazione | metà capacità usata, sensibilità ancora alta | ottimale |
 | Km molto minore | saturazione permanente, nessuna regolazione | svantaggioso |
 
 La riga centrale è il compromesso, e la sensibilità ne è la ragione principale: alla concentrazione pari alla costante, una variazione dell'uno per cento del substrato produce una variazione dello 0,5 per cento della velocità, cioè la risposta massima compatibile con un uso ragionevole dell'enzima.

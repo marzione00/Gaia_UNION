@@ -152,9 +152,9 @@ Il paragone ha due limiti che Dubois sottolinea.
 
 Il secondo limite è quello istruttivo. Una cellula vive di flusso invece che di scorta, e questa è la ragione per cui la morte sopraggiunge in minuti quando il flusso si interrompe.
 
-Il rapporto fra riserva e consumo si calcola facilmente: una cellula umana contiene circa un millimole per litro di ATP e ne consuma qualche millimole per litro al secondo, quindi la riserva dura meno di un secondo.
+Il rapporto fra riserva e consumo si calcola facilmente: una cellula umana contiene qualche millimole per litro di ATP e ne consuma circa una al secondo, quindi la riserva dura pochi secondi.
 
-La colonia, con quattordici tonnellate di idrogeno in serbatoio e un consumo di cento chilogrammi al giorno, ha una riserva di centoquaranta giorni, cioè undici milioni di volte più lunga in termini relativi.
+La colonia, con quattordici tonnellate di idrogeno in serbatoio e un consumo di cento chilogrammi al giorno, ha una riserva di centoquaranta giorni, cioè milioni di volte più lunga.
 
 ## Le molecole che trasportano energia {#trasporto}
 
@@ -215,5 +215,5 @@ $32 \times 97 = 3{,}1$ kilowatt, cioè il 39 per cento di 8 kilowatt. Il contrib
 ::: esercizio L'entropia che si paga [avanzato]
 Stimare l'ordine mantenuto da una cellula in termini di entropia e confrontarlo con l'entropia ceduta all'ambiente.
 >>> soluzione
-Una cellula batterica contiene circa $10^{10}$ atomi organizzati in $10^{8}$ molecole. L'entropia associata all'ordine della loro disposizione è dell'ordine di $k_B \ln W$ con $W$ enorme, e tuttavia resta sotto i millijoule per kelvin per grammo di materiale.
+Una cellula batterica contiene circa $10^{10}$ atomi organizzati in $10^{8}$ molecole. L'entropia associata all'ordine della loro disposizione è dell'ordine di $k_B \ln W$ con $W$ enorme, e tuttavia resta attorno a un decimo di joule per kelvin per grammo di materiale. Il calore che un batterio cede crescendo aumenta l'entropia dell'ambiente di una decina di joule per kelvin per grammo, cioè circa cento volte di più.
 :::

@@ -5004,8 +5004,8 @@
      "I moduli partono dal metabolismo e dai due principi della termodinamica, passano all'energia di Gibbs, all'accoppiamento e alla barriera di attivazione, poi agli enzimi, alla cinetica di Michaelis-Menten e ai fattori che la alterano. La seconda metà riguarda i primi catalizzatori: ioni metallici, superfici minerali, cofattori e ribozimi. Chiudono quattordici problemi su tre livelli."
     ]
    },
-   "parole": 22884,
-   "autovalutazione": 3891,
+   "parole": 23046,
+   "autovalutazione": 3938,
    "moduli": [
     {
      "id": "m01",
@@ -5014,8 +5014,8 @@
      "tipo": "capitolo",
      "livello": "base",
      "minuti": 55,
-     "parole": 1648,
-     "autovalutazione": 137,
+     "parole": 1669,
+     "autovalutazione": 167,
      "esercizi": 3,
      "sezioni": [
       "metabolismo",
@@ -5050,7 +5050,7 @@
      "tipo": "capitolo",
      "livello": "applica",
      "minuti": 60,
-     "parole": 1967,
+     "parole": 1981,
      "autovalutazione": 177,
      "esercizi": 3,
      "sezioni": [
@@ -5088,7 +5088,7 @@
      "tipo": "capitolo",
      "livello": "approfondisci",
      "minuti": 65,
-     "parole": 1772,
+     "parole": 1779,
      "autovalutazione": 121,
      "esercizi": 3,
      "sezioni": [
@@ -5128,7 +5128,7 @@
      "tipo": "esperimento",
      "livello": "base",
      "minuti": 50,
-     "parole": 868,
+     "parole": 867,
      "autovalutazione": 186,
      "esercizi": 3,
      "sezioni": [
@@ -5159,7 +5159,7 @@
      "tipo": "dati",
      "livello": "applica",
      "minuti": 45,
-     "parole": 1215,
+     "parole": 1266,
      "autovalutazione": 158,
      "esercizi": 3,
      "sezioni": [
@@ -5219,7 +5219,7 @@
      "tipo": "errore",
      "livello": "applica",
      "minuti": 40,
-     "parole": 930,
+     "parole": 931,
      "autovalutazione": 183,
      "esercizi": 3,
      "sezioni": [
@@ -5250,7 +5250,7 @@
      "tipo": "dialogo",
      "livello": "approfondisci",
      "minuti": 40,
-     "parole": 942,
+     "parole": 947,
      "autovalutazione": 164,
      "esercizi": 3,
      "sezioni": [
@@ -5312,7 +5312,7 @@
      "tipo": "caso",
      "livello": "applica",
      "minuti": 45,
-     "parole": 1318,
+     "parole": 1325,
      "autovalutazione": 160,
      "esercizi": 3,
      "sezioni": [
@@ -5345,8 +5345,8 @@
      "tipo": "strumento",
      "livello": "applica",
      "minuti": 45,
-     "parole": 1337,
-     "autovalutazione": 166,
+     "parole": 1339,
+     "autovalutazione": 169,
      "esercizi": 3,
      "sezioni": [
       "principio",
@@ -5377,7 +5377,7 @@
      "tipo": "stima",
      "livello": "applica",
      "minuti": 40,
-     "parole": 1043,
+     "parole": 1056,
      "autovalutazione": 143,
      "esercizi": 3,
      "sezioni": [
@@ -5478,7 +5478,7 @@
      "tipo": "cronaca",
      "livello": "base",
      "minuti": 40,
-     "parole": 922,
+     "parole": 924,
      "autovalutazione": 197,
      "esercizi": 3,
      "sezioni": [
@@ -5554,7 +5554,7 @@
      "tipo": "relazione",
      "livello": "approfondisci",
      "minuti": 45,
-     "parole": 1171,
+     "parole": 1183,
      "autovalutazione": 173,
      "esercizi": 3,
      "sezioni": [
@@ -5586,7 +5586,7 @@
      "tipo": "limiti",
      "livello": "approfondisci",
      "minuti": 40,
-     "parole": 1250,
+     "parole": 1264,
      "autovalutazione": 168,
      "esercizi": 3,
      "sezioni": [
@@ -5653,8 +5653,8 @@
      "tipo": "problemi",
      "livello": "applica",
      "minuti": 70,
-     "parole": 879,
-     "autovalutazione": 704,
+     "parole": 893,
+     "autovalutazione": 718,
      "esercizi": 14,
      "sezioni": [
       "come",

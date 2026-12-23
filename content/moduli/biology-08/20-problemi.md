@@ -86,7 +86,7 @@ Con 50 kJ/mol per molecola ne servono due, che forniscono 100 kJ/mol e lasciano 
 ::: esercizio La temperatura delle serre [medio]
 Con una barriera di 50 kJ/mol, quale frazione della velocità si perde scendendo da 25 a 18 gradi?
 >>> soluzione
-$e^{-(50\,000/8{,}314)(1/291 - 1/298)} = 0{,}60$, quindi si perde il quaranta per cento.
+$e^{-(50\,000/8{,}314)(1/291 - 1/298)} = 0{,}62$, quindi si perde poco meno del quaranta per cento.
 :::
 
 ::: esercizio La disattivazione del catalizzatore [medio]
@@ -108,9 +108,9 @@ $E_a = R \ln(190/28)/(1/373 - 1/413) = 8{,}314 \times 1{,}915/2{,}60\times10^{-4
 :::
 
 ::: esercizio Il bilancio energetico di una biosfera [avanzato]
-Un ambiente riceve 4×10¹⁰ mol/anno di idrogeno e lo usa in metanogenesi con 71 kJ/mol di anidride carbonica. Quante cellule in mantenimento sostiene, a 10⁻¹⁶ W ciascuna?
+Un ambiente riceve 4×10¹⁰ mol/anno di idrogeno e lo usa in metanogenesi con 133 kJ/mol di anidride carbonica. Quante cellule in mantenimento sostiene, a 10⁻¹⁶ W ciascuna?
 >>> soluzione
-Con quattro moli di idrogeno per mole di anidride carbonica, le moli di anidride carbonica ridotte valgono $1{,}0\times10^{10}$ all'anno, per un'energia di $7{,}1\times10^{14}$ joule all'anno, cioè $2{,}2\times10^{7}$ watt.
+Con quattro moli di idrogeno per mole di anidride carbonica, le moli di anidride carbonica ridotte valgono $1{,}0\times10^{10}$ all'anno, per un'energia di $1{,}33\times10^{15}$ joule all'anno, cioè $4{,}2\times10^{7}$ watt. A 10⁻¹⁶ watt per cellula bastano per 4,2×10²³ cellule.
 :::
 
 ::: esercizio Il confronto enzima-minerale [avanzato]

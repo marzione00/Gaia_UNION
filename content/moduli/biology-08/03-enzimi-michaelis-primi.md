@@ -184,7 +184,7 @@ Oggi si preferisce l'adattamento diretto della curva ai dati, che pesa tutti i p
 | doppi reciproci | riconosce il tipo di inibizione | amplifica gli errori a bassa concentrazione |
 | adattamento diretto | pesa i punti correttamente | richiede un calcolo numerico |
 
-Per i dati della tabella l'adattamento diretto dà velocità massima di 10,7 micromoli al minuto e costante di 1,58 millimoli per litro, con scarti sotto il due per cento su tutti e sette i punti.
+Per i dati della tabella l'adattamento diretto dà velocità massima di 10,7 micromoli al minuto e costante di 1,58 millimoli per litro, con scarti sotto il due per cento sui cinque punti più alti e fino al quattro sui due più bassi.
 
 ## Domande {#esercizi}
 
