@@ -67,7 +67,7 @@ L'ultima pagina della relazione distingue tre gruppi di affermazioni: quelle che
 
 ## Il confronto fra le quattro stagioni {#confronto}
 
-La relazione confronta le stagioni su grandezze omogenee, come stabilito dalla seconda. Le serie di occultazione sono cresciute del sessanta per cento fra la prima e la quarta, per effetto dell'automazione del puntamento, mentre il numero di bande misurate è cresciuto meno, perché le bande disponibili nell'intervallo dello strumento sono state coperte tutte entro la terza stagione. L'attività si è spostata dalla raccolta alla verifica, come il numero di controlli della catena mostra.
+La relazione confronta le stagioni su grandezze omogenee, come stabilito dalla seconda. Le serie di occultazione sono cresciute del settantasei per cento fra la prima e la quarta, per effetto dell'automazione del puntamento, mentre il numero di bande misurate è cresciuto meno, perché le bande disponibili nell'intervallo dello strumento sono state coperte tutte entro la terza stagione. L'attività si è spostata dalla raccolta alla verifica, come il numero di controlli della catena mostra.
 
 | Stagione | Serie raccolte | Bande misurate | Verifiche della catena |
 |---|---|---|---|

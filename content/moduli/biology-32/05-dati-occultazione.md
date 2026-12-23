@@ -28,7 +28,7 @@ Quando {{stella}} scende verso l'orizzonte, la sua luce attraversa percorsi semp
 | durata dell'intervallo utile | circa undici minuti |
 | numero di spettri raccolti per tramonto | da 90 a 130 |
 
-La quarta riga si ottiene dalla geometria di una corda tangente a una sfera, e vale il doppio della radice del prodotto fra il raggio del pianeta e l'altezza di scala.
+La quarta riga si ottiene dalla geometria di una corda tangente a una sfera, e vale il doppio della radice del prodotto fra il diametro del pianeta e l'altezza di scala.
 
 ## Le bande misurate {#bande}
 

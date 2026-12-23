@@ -133,7 +133,7 @@ Ilario Bevilacqua, che cura i rivelatori della stazione, osserva che gli stessi 
 
 ## Perché la geometria amplifica il segnale {#amplifica}
 
-Un'atmosfera di pochi chilometri di altezza di scala produce assorbimenti misurabili perché la luce la attraversa lungo una corda tangente lunga centinaia di chilometri invece che verticalmente. Il guadagno si calcola: la corda che resta entro un'altezza di scala dalla quota di tangenza misura il doppio della radice del prodotto fra il raggio del pianeta e l'altezza di scala, quindi per {{pianeta}}, con 5,11 chilometri di altezza di scala e {{R|0}} di raggio, vale circa cinquecentosettanta chilometri. Il rapporto fra questa lunghezza e l'altezza di scala stessa vale centododici, e misura l'amplificazione geometrica.
+Un'atmosfera di pochi chilometri di altezza di scala produce assorbimenti misurabili perché la luce la attraversa lungo una corda tangente lunga centinaia di chilometri invece che verticalmente. Il guadagno si calcola: la corda che resta entro un'altezza di scala dalla quota di tangenza misura il doppio della radice del prodotto fra il diametro del pianeta e l'altezza di scala, quindi per {{pianeta}}, con 5,11 chilometri di altezza di scala e {{R|0}} di raggio, vale circa cinquecentosettanta chilometri. Il rapporto fra questa lunghezza e l'altezza di scala stessa vale centododici, e misura l'amplificazione geometrica.
 
 | Grandezza | Valore per {{pianeta}} |
 |---|---|
