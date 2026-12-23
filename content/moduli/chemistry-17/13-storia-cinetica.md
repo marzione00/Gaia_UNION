@@ -27,7 +27,7 @@ Il passo successivo venne da Oxford, dove il chimico Augustus Harcourt e il mate
 
 Negli anni Sessanta dell'Ottocento studiarono due reazioni, quella fra acqua ossigenata e acido iodidrico e quella fra permanganato e acido ossalico, scelte perché se ne poteva seguire comodamente il decorso. Per ciascuna scrissero le equazioni differenziali, le integrarono e ne ricavarono la relazione fra concentrazione e tempo, confrontandola con le misure.
 
-Gli studenti riconoscono nel loro lavoro il contenuto del terzo capitolo: le leggi integrate e i grafici che riconoscono l'ordine nascono da lì.
+Gli studenti riconoscono nel loro lavoro il contenuto del terzo modulo: le leggi integrate e i grafici che riconoscono l'ordine nascono da lì.
 
 ## Guldberg e Waage {#guldberg}
 

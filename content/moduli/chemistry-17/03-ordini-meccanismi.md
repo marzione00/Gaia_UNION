@@ -73,7 +73,7 @@ La colonna dei logaritmi cala di circa 0,90 ogni dieci minuti, cioè in modo reg
 
 ## I meccanismi {#meccanismi}
 
-Resta la domanda che il capitolo precedente ha lasciato aperta: perché gli ordini differiscono dai coefficienti. La risposta sta nel fatto che quasi nessuna reazione avviene in un solo urto.
+Resta la domanda che il modulo precedente ha lasciato aperta: perché gli ordini differiscono dai coefficienti. La risposta sta nel fatto che quasi nessuna reazione avviene in un solo urto.
 
 Un **passaggio elementare** è una trasformazione che avviene davvero in un singolo evento: una molecola che si rompe, due molecole che si urtano, raramente tre. Per un passaggio elementare, e soltanto per quello, gli ordini coincidono con i coefficienti, perché la legge cinetica descrive direttamente la frequenza degli urti.
 
@@ -117,13 +117,13 @@ Anjali segnala l'uso pratico sul banco della stazione: il metodo dell'isolamento
 
 Il meccanismo spiega anche che cosa fa un catalizzatore. Una sostanza che partecipa a un passaggio e viene restituita in un altro apre un cammino alternativo, con uno stadio lento più facile. La reazione complessiva resta la stessa, con la stessa entalpia e lo stesso punto d'arrivo, e cambia soltanto la strada.
 
-Dagny Solheim, che cerca da due anni un catalizzatore per il reattore lento, riassume il suo lavoro proprio così: non sta cercando una reazione nuova, sta cercando un corridoio più largo per quella che già avviene.
+Dagny Solheim, che cerca da due anni un catalizzatore per il reattore lento, riassume il suo lavoro proprio così: cerca un corridoio più largo per la reazione che già avviene.
 
 ## Un controllo sui dati del reattore lento {#lento}
 
 Prima di chiudere, la classe applica il metodo ai dati del reattore lento, che Dagny ha portato su una chiavetta: undici punti presi uno al giorno. Il grafico della concentrazione contro il tempo è quasi una retta, e quello del logaritmo si incurva: la reazione è di ordine zero rispetto al reagente, com'era prevedibile per un sistema catalizzato su una superficie satura.
 
-La pendenza dà una costante di $1{,}9 \times 10^{-2}$ moli per litro al giorno, e da lì si legge il destino del reattore: finché il catalizzatore resta saturo, il tempo di ciclo dipende soltanto dalla quantità da trasformare, e raddoppiare la carica raddoppia i giorni. Un catalizzatore con il doppio dei siti attivi dimezzerebbe il tempo, e un reagente più concentrato lo lascerebbe uguale.
+La pendenza dà una costante di $1{,}9 \times 10^{-2}$ moli per litro al giorno, e da lì si legge il destino del reattore: finché il catalizzatore resta saturo, il tempo di ciclo dipende soltanto dalla quantità da trasformare, e raddoppiare la carica raddoppia i giorni. Un catalizzatore con il doppio dei siti attivi dimezzerebbe il tempo, e un reagente più concentrato lascerebbe uguale la produzione giornaliera.
 
 Rasmus fa notare quanto sia utile un grafico ben scelto: undici punti, tre disegni e una pendenza hanno detto, in un pomeriggio, che cosa conviene cambiare in un impianto che funziona da anni.
 

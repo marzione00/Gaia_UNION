@@ -81,7 +81,7 @@ Nella terza ora la classe ripete la prova a due temperature. Le beute vengono te
 | 20 | 42 |
 | 35 | 18 |
 
-Ogni quindici gradi il tempo si riduce di circa due volte e mezzo, cioè la velocità aumenta altrettanto. La regola pratica citata nel primo capitolo, che una reazione tipica raddoppia la velocità ogni dieci gradi, è dello stesso ordine.
+Ogni quindici gradi il tempo si riduce di circa due volte e mezzo, cioè la velocità aumenta altrettanto. La regola pratica citata nel primo modulo, che una reazione tipica raddoppia la velocità ogni dieci gradi, è dello stesso ordine.
 
 Rasmus coglie l'occasione per un confronto con la superficie del pianeta. Se la stessa reazione avvenisse all'esterno, a {{Tc|0}} gradi, cioè settanta gradi sotto la temperatura del laboratorio, il fattore sarebbe di circa due elevato a sette, cioè più di cento: la croce sparirebbe dopo più di un'ora invece che in quaranta secondi, ammesso che la soluzione restasse liquida.
 

@@ -426,5 +426,15 @@
  "reazione": "reaction",
  "calorimetro": "calorimeter",
  "area del picco": "area of the peak",
- "massa del campione": "mass of the sample"
+ "massa del campione": "mass of the sample",
+ "per un reagente": "for a reactant",
+ "per un prodotto": "for a product",
+ "veloce": "fast",
+ "giorni terrestri": "terrestrial days",
+ "figlio": "daughter",
+ "padre": "parent",
+ "colorante": "dye",
+ "litri per mole al secondo": "litres per mole per second",
+ "al secondo": "per second",
+ "m/anno": "m/year"
 }

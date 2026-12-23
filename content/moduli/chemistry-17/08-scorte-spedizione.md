@@ -26,7 +26,7 @@ Il campo della spedizione è un modulo rigido ancorato alla roccia, a quattro gi
 
 **Teodor.** $200/0{,}59 \approx 340$ millilitri. Ne porto 350.
 
-**Saoirse.** Attenta a una cosa: il reagente attivo ti serve all'ultimo giorno, e quindi il conto è giusto. Ma in quale cassa lo tieni?
+**Saoirse.** Attento a una cosa: il reagente attivo ti serve all'ultimo giorno, e quindi il conto è giusto. Ma in quale cassa lo tieni?
 
 **Teodor.** Nella cassa coibentata, con gli altri liquidi, a meno venti.
 
@@ -50,20 +50,20 @@ Il campo della spedizione è un modulo rigido ancorato alla roccia, a quattro gi
 
 **Saoirse.** A venti gradi il dimezzamento scende a due giorni. Se lo tieni caldo due ore per ogni uso, il fattore è $e^{-0{,}693 \times (2/24)/2}$, cioè 0,971: perdi il tre per cento a ogni ciclo.
 
-**Teodor.** Dieci usi, trenta per cento. È tanto.
+**Teodor.** Dieci usi, un quarto del totale. È tanto.
 
 **Saoirse.** È il conto che devi fare: scaldare poco alla volta. Scalda soltanto l'aliquota che ti serve, e lascia il resto fuori.
 
-**Teodor.** Allora divido i 215 millilitri in dieci fiale da venti e ne scaldo una per volta.
+**Teodor.** Allora divido i 215 millilitri in dieci fiale da poco più di venti e ne scaldo una per volta.
 
-**Saoirse.** Esatto. Così ogni fiala subisce un solo riscaldamento, e il tre per cento lo perdi su un decimo del totale.
+**Saoirse.** Esatto. Così ogni fiala subisce un solo riscaldamento, e il tre per cento lo perdi una volta sola.
 
 ## Il conto finale {#finale}
 
 | Strategia | Conservazione | Carico necessario |
 |---|---|---|
 | cassa coibentata | −20 °C per 30 giorni | 350 mL |
-| esposto, fiala unica | −50 °C, dieci riscaldamenti | 300 mL |
+| esposto, fiala unica | −50 °C, dieci riscaldamenti | 290 mL |
 | esposto, dieci fiale | −50 °C, un riscaldamento per fiala | 222 mL |
 
 Teodor carica dieci fiale da 23 millilitri, con un margine del cinque per cento, e annota nel quaderno la frase che Saoirse gli ripete: una scorta si dimensiona sul tempo in cui resta calda, invece che su quello in cui esiste.

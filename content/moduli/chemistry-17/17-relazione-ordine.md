@@ -79,7 +79,7 @@ La relazione si chiude con la frase che Rasmus fa scrivere a tutti: un ordine de
 
 ## Una verifica in più: la prova con il prodotto {#prodotto}
 
-Prima di chiudere, la classe esegue il controllo suggerito dal secondo capitolo. Si ripete la prova con base 0,100 molare aggiungendo fin dall'inizio una quantità del prodotto scolorito, pari a quella che si formerebbe a metà reazione.
+Prima di chiudere, la classe esegue il controllo suggerito dal secondo modulo. Si ripete la prova con base 0,100 molare aggiungendo fin dall'inizio una quantità del prodotto scolorito, pari a quella che si formerebbe a metà reazione.
 
 La velocità iniziale misurata è $3{,}48 \times 10^{-3}$ unità di assorbanza al secondo, contro i $3{,}52 \times 10^{-3}$ della prova senza prodotto: la differenza è dell'uno per cento, dentro l'errore della misura. Il prodotto, quindi, lascia la velocità immutata, e la legge cinetica ricavata vale per tutta la reazione invece che per i soli primi istanti.
 

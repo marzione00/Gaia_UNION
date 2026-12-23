@@ -6,13 +6,13 @@ Il programma dei moduli chiede venti moduli per pianeta scritti per quel pianeta
 
 ## Quanto è grande il programma
 
-I 125 pianeti con moduli portano 2365 moduli e 2.868.554 parole, di cui 426.984 nell'autovalutazione (15%), con 8539 esercizi e domande di controllo, 19.004 sezioni e 102.890 minuti di lavoro dichiarati. Le 30 aree della galassia hanno tutte almeno un pianeta con moduli.
+I 125 pianeti con moduli portano 2365 moduli e 2.868.566 parole, di cui 426.984 nell'autovalutazione (15%), con 8539 esercizi e domande di controllo, 19.004 sezioni e 102.890 minuti di lavoro dichiarati. Le 30 aree della galassia hanno tutte almeno un pianeta con moduli.
 
 | Disciplina | Pianeti | Moduli | Parole | Autovalutazione | Esercizi | Concetti distinti |
 |---|---:|---:|---:|---:|---:|---:|
 | Matematica | 25 | 450 | 559.260 | 14% | 1702 | 466 |
 | Fisica | 40 | 720 | 895.564 | 14% | 2658 | 597 |
-| Chimica | 25 | 497 | 570.801 | 15% | 1639 | 437 |
+| Chimica | 25 | 497 | 570.813 | 15% | 1639 | 437 |
 | Biologia | 35 | 698 | 842.929 | 17% | 2540 | 711 |
 
 ## Nessun pianeta scritto come un altro
@@ -36,7 +36,7 @@ Ogni modulo è collocato in un luogo della zona del pianeta. I moduli dei 125 pi
 
 ## Quanto sono lunghi i moduli
 
-I moduli vanno da 507 a 3013 parole. Per pianeta la somma va da 22.009 a 30.105 parole, in mediana 22.369, e l'autovalutazione resta fra 12% e 18% delle parole.
+I moduli vanno da 507 a 3013 parole. Per pianeta la somma va da 22.014 a 30.105 parole, in mediana 22.369, e l'autovalutazione resta fra 12% e 18% delle parole.
 
 ## Pianeti
 
@@ -110,7 +110,7 @@ Parole del modulo più corto e del più lungo nell'ultima colonna.
 | 64. Stechiometria e reagente limitante | Chimica | 20 | 18 | 22.267 | 15% | 68 | 13 | 19 | 921 / 1605 |
 | 65. Resa e bilanci di materia | Chimica | 20 | 18 | 22.280 | 13% | 59 | 13 | 19 | 947 / 1638 |
 | 66. Termochimica e calorimetria | Chimica | 20 | 18 | 22.856 | 12% | 63 | 15 | 19 | 806 / 1794 |
-| 67. Velocità di reazione | Chimica | 20 | 18 | 22.009 | 12% | 65 | 16 | 19 | 808 / 1599 |
+| 67. Velocità di reazione | Chimica | 20 | 18 | 22.021 | 12% | 65 | 16 | 19 | 808 / 1595 |
 | 68. Temperatura e attivazione | Chimica | 20 | 18 | 22.215 | 12% | 67 | 16 | 19 | 708 / 1669 |
 | 69. Equilibrio chimico | Chimica | 20 | 18 | 22.733 | 18% | 86 | 23 | 19 | 787 / 1754 |
 | 70. Perturbazioni dell’equilibrio | Chimica | 20 | 18 | 24.453 | 18% | 87 | 23 | 19 | 978 / 1822 |

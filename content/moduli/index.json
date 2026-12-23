@@ -35754,10 +35754,10 @@
     "filo": [
      "Colonia Vadu è una colonia di C-17, un pianeta roccioso grande il doppio della Terra in massa, privo d'atmosfera, che orbita a 7,2 unità astronomiche da una stella bianca molto più calda e più luminosa del Sole e impiega quasi 14 anni terrestri per un giro; il giorno dura circa 50 ore e la gravità è 1,28 volte quella terrestre. Lontano dalla stella e senza un'aria che trattenga il calore, la superficie resta intorno ai −50 gradi.",
      "Per chi vive nella colonia, la domanda ricorrente riguarda il tempo. A queste temperature le reazioni che altrove durano minuti durano giorni, e quelle che altrove durano giorni restano ferme per sempre. I reattori di Dagny Solheim lavorano quindi scaldati e sotto pressione, il laboratorio di Anjali Raghunathan misura quanto in fretta una reazione procede e da che cosa dipende, e Saoirse Bannon sfrutta la lentezza del freddo per conservare materiali e scorte che altrove si rovinerebbero.",
-     "I moduli partono dalla definizione di velocità e dai modi di misurarla, passano ai fattori che la cambiano e alla teoria degli urti, e arrivano alla legge cinetica, agli ordini di reazione, alle leggi integrate del primo e del secondo ordine e ai meccanismi in più passaggi. Altri moduli raccontano la storia della cinetica, dalla misura di Wilhelmy sullo zucchero alla legge di van 't Hoff, un cratere che data una superficie con una reazione di primo ordine, un relitto corroso in trent'anni e i cristalli cresciuti in una cavità al ritmo di un micrometro all'anno."
+     "I moduli partono dalla definizione di velocità e dai modi di misurarla, passano ai fattori che la cambiano e alla teoria degli urti, e arrivano alla legge cinetica, agli ordini di reazione, alle leggi integrate del primo e del secondo ordine e ai meccanismi in più passaggi. Altri moduli raccontano la storia della cinetica, dalla misura di Wilhelmy sullo zucchero agli studi di van 't Hoff, un cratere sul cui bordo si impara a datare le rocce con una legge del primo ordine, un relitto misurato per nove anni e i cristalli cresciuti in una cavità al ritmo di un micrometro all'anno."
     ]
    },
-   "parole": 22009,
+   "parole": 22021,
    "autovalutazione": 2666,
    "moduli": [
     {
@@ -35802,7 +35802,7 @@
      "tipo": "capitolo",
      "livello": "applica",
      "minuti": 60,
-     "parole": 1582,
+     "parole": 1583,
      "autovalutazione": 112,
      "esercizi": 2,
      "sezioni": [
@@ -35841,7 +35841,7 @@
      "tipo": "capitolo",
      "livello": "approfondisci",
      "minuti": 70,
-     "parole": 1599,
+     "parole": 1595,
      "autovalutazione": 98,
      "esercizi": 2,
      "sezioni": [
@@ -35917,7 +35917,7 @@
      "tipo": "dati",
      "livello": "applica",
      "minuti": 45,
-     "parole": 1007,
+     "parole": 1010,
      "autovalutazione": 103,
      "esercizi": 3,
      "sezioni": [
@@ -35951,7 +35951,7 @@
      "tipo": "analogia",
      "livello": "base",
      "minuti": 35,
-     "parole": 949,
+     "parole": 948,
      "autovalutazione": 60,
      "esercizi": 2,
      "sezioni": [
@@ -35984,7 +35984,7 @@
      "tipo": "errore",
      "livello": "base",
      "minuti": 35,
-     "parole": 867,
+     "parole": 884,
      "autovalutazione": 91,
      "esercizi": 3,
      "sezioni": [
@@ -36017,7 +36017,7 @@
      "tipo": "dialogo",
      "livello": "applica",
      "minuti": 40,
-     "parole": 903,
+     "parole": 905,
      "autovalutazione": 54,
      "esercizi": 2,
      "sezioni": [
@@ -36049,7 +36049,7 @@
      "tipo": "dimostrazione",
      "livello": "approfondisci",
      "minuti": 50,
-     "parole": 836,
+     "parole": 835,
      "autovalutazione": 125,
      "esercizi": 3,
      "sezioni": [
@@ -36084,7 +36084,7 @@
      "tipo": "caso",
      "livello": "applica",
      "minuti": 50,
-     "parole": 1095,
+     "parole": 1094,
      "autovalutazione": 161,
      "esercizi": 3,
      "sezioni": [
@@ -36118,7 +36118,7 @@
      "tipo": "strumento",
      "livello": "applica",
      "minuti": 45,
-     "parole": 1054,
+     "parole": 1051,
      "autovalutazione": 117,
      "esercizi": 3,
      "sezioni": [
@@ -36248,11 +36248,11 @@
     {
      "id": "m15",
      "file": "content/moduli/chemistry-17/15-relitto-corrosione.md",
-     "titolo": "Trent'anni per mangiare una paratia",
+     "titolo": "Settantatré anni per mangiare una paratia",
      "tipo": "cronaca",
      "livello": "applica",
      "minuti": 40,
-     "parole": 1035,
+     "parole": 1034,
      "autovalutazione": 106,
      "esercizi": 3,
      "sezioni": [

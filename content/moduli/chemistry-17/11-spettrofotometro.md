@@ -41,7 +41,7 @@ Poiché l'assorbanza è proporzionale alla concentrazione, il grafico del logari
 
 Lo strumento lavora bene fra assorbanze di circa 0,1 e 1,5. Sotto 0,1 la differenza fra la luce entrante e quella uscente è piccola e il rumore domina; sopra 1,5 la luce che arriva al rivelatore è troppo poca, e piccole deviazioni dalla legge diventano grandi errori sulla concentrazione.
 
-Da qui due regole pratiche del laboratorio. La prima è scegliere la lunghezza d'onda del massimo di assorbimento, dove il coefficiente è grande e la misura poco sensibile a un piccolo errore di taratura del monocromatore. La seconda è diluire o cambiare cuvetta, invece di lavorare fuori intervallo: cuvette da 0,5 e da 5 centimetri permettono di spostare l'assorbanza di un fattore dieci in entrambe le direzioni.
+Da qui due regole pratiche del laboratorio. La prima è scegliere la lunghezza d'onda del massimo di assorbimento, dove il coefficiente è grande e la misura poco sensibile a un piccolo errore di taratura del monocromatore. La seconda è diluire o cambiare cuvetta, invece di lavorare fuori intervallo: cuvette da 0,5 e da 5 centimetri permettono di dimezzare l'assorbanza o di moltiplicarla per cinque.
 
 ## Le reazioni veloci {#veloci}
 

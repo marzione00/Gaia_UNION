@@ -45,7 +45,7 @@ cioè $[\mathrm{A}] = [\mathrm{A}]_0 e^{-kt}$. Il dimezzamento:
 
 $$\frac{1}{2} = e^{-k t_{1/2}} \qquad \Longrightarrow \qquad t_{1/2} = \frac{\ln 2}{k} ,$$
 
-che non contiene la concentrazione iniziale. Anjali sottolinea il punto: la costanza del dimezzamento non è una proprietà osservata per caso, è una conseguenza algebrica della forma della legge.
+che non contiene la concentrazione iniziale. Anjali sottolinea il punto: la costanza del dimezzamento è una conseguenza algebrica della forma della legge, ben più di una regolarità osservata.
 
 ## Il secondo ordine {#secondo}
 
@@ -69,7 +69,7 @@ Il dimezzamento vale $t_{1/2} = 1/(k[\mathrm{A}]_0)$, inversamente proporzionale
 
 ## Lo stadio lento {#lento}
 
-Resta da dimostrare l'affermazione usata nei capitoli: in un meccanismo con uno stadio molto più lento degli altri, la legge cinetica complessiva è quella dello stadio lento.
+Resta da dimostrare l'affermazione usata nei moduli: in un meccanismo con uno stadio molto più lento degli altri, la legge cinetica complessiva è quella dello stadio lento.
 
 Si consideri il meccanismo
 
@@ -87,7 +87,7 @@ La costante $k_2$ e la concentrazione di C sono sparite: la legge cinetica è qu
 
 ## Quando i due stadi hanno velocità simili {#simili}
 
-L'ultima osservazione riguarda il caso in cui nessuno stadio domina. Allora la legge cinetica contiene le costanti di entrambi, in una frazione, e gli ordini osservati risultano frazionari o dipendenti dalle concentrazioni. Gli studenti riconoscono qui l'origine delle leggi cinetiche complicate citate nel secondo capitolo, come quella della reazione fra idrogeno e bromo.
+L'ultima osservazione riguarda il caso in cui nessuno stadio domina. Allora la legge cinetica contiene le costanti di entrambi, in una frazione, e gli ordini osservati risultano frazionari o dipendenti dalle concentrazioni. Gli studenti riconoscono qui l'origine delle leggi cinetiche complicate citate nel secondo modulo, come quella della reazione fra idrogeno e bromo.
 
 Anjali chiude elencando le ipotesi di tutto il modulo: volume costante, temperatura costante, miscelazione completa e reazione che procede in un solo verso. In un reattore reale la prima si viola con i gas, la seconda con le reazioni molto esotermiche, la terza nei liquidi viscosi, e la quarta appena la reazione inversa diventa apprezzabile, cioè quando ci si avvicina all'equilibrio.
 

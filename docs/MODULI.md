@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.868.554 parole, di cui 426.984 negli esercizi e nelle domande di autovalutazione (15%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.868.566 parole, di cui 426.984 negli esercizi e nelle domande di autovalutazione (15%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -57,7 +57,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 64. Stechiometria e reagente limitante | 20 | 18 | 6 | 22.267 | 15% | 68 | 895 |
 | 65. Resa e bilanci di materia | 20 | 18 | 6 | 22.280 | 13% | 59 | 945 |
 | 66. Termochimica e calorimetria | 20 | 18 | 6 | 22.856 | 12% | 63 | 945 |
-| 67. Velocità di reazione | 20 | 18 | 6 | 22.009 | 12% | 65 | 945 |
+| 67. Velocità di reazione | 20 | 18 | 6 | 22.021 | 12% | 65 | 945 |
 | 68. Temperatura e attivazione | 20 | 18 | 6 | 22.215 | 12% | 67 | 945 |
 | 69. Equilibrio chimico | 20 | 18 | 6 | 22.733 | 18% | 86 | 865 |
 | 70. Perturbazioni dell’equilibrio | 20 | 18 | 6 | 24.453 | 18% | 87 | 890 |
@@ -1617,20 +1617,20 @@ Concetti: velocità di reazione; velocità media e velocità istantanea; misura 
 | N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
 |---:|---|---|---|---:|---:|---:|---|
 | 01 | Quanto in fretta avviene una reazione | Capitolo di campo | Base | 60 | 1518 | 86 | Colonia Vadu |
-| 02 | La legge che lega velocità e concentrazioni | Capitolo di campo | Applica | 60 | 1582 | 112 | Statio tempestatum Caar |
-| 03 | Leggere il tempo in un grafico | Capitolo di campo | Approfondisci | 70 | 1599 | 98 | Observatorium Rara |
+| 02 | La legge che lega velocità e concentrazioni | Capitolo di campo | Applica | 60 | 1583 | 112 | Statio tempestatum Caar |
+| 03 | Leggere il tempo in un grafico | Capitolo di campo | Approfondisci | 70 | 1595 | 98 | Observatorium Rara |
 | 04 | La croce che scompare | Esperimento sul campo | Base | 50 | 1148 | 109 | Domus vitreae Maris |
-| 05 | Sessanta giorni di una sonda | Lettura di dati | Applica | 45 | 1007 | 103 | Bolis Riis |
-| 06 | Il passaggio stretto | Analogia guidata | Base | 35 | 949 | 60 | Spelunca Mibe |
-| 07 | Gli esponenti presi dall'equazione | Errore del colono | Base | 35 | 867 | 91 | Pharus Marli |
-| 08 | Quanto dura un reagente | Dialogo | Applica | 40 | 903 | 54 | Castrum primae expeditionis |
-| 09 | Da come cambia a dove sarà | Dimostrazione | Approfondisci | 50 | 836 | 125 | Excubitorium Nese |
-| 10 | Quanto macinare il minerale | Caso della colonia | Applica | 50 | 1095 | 161 | Fodina Solten |
-| 11 | Seguire una reazione con la luce | Biografia di uno strumento | Applica | 45 | 1054 | 117 | Excubitorium Neli |
+| 05 | Sessanta giorni di una sonda | Lettura di dati | Applica | 45 | 1010 | 103 | Bolis Riis |
+| 06 | Il passaggio stretto | Analogia guidata | Base | 35 | 948 | 60 | Spelunca Mibe |
+| 07 | Gli esponenti presi dall'equazione | Errore del colono | Base | 35 | 884 | 91 | Pharus Marli |
+| 08 | Quanto dura un reagente | Dialogo | Applica | 40 | 905 | 54 | Castrum primae expeditionis |
+| 09 | Da come cambia a dove sarà | Dimostrazione | Approfondisci | 50 | 835 | 125 | Excubitorium Nese |
+| 10 | Quanto macinare il minerale | Caso della colonia | Applica | 50 | 1094 | 161 | Fodina Solten |
+| 11 | Seguire una reazione con la luce | Biografia di uno strumento | Applica | 45 | 1051 | 117 | Excubitorium Neli |
 | 12 | Quanti anni per un cristallo | Stima di Fermi | Applica | 40 | 983 | 72 | Crystalli Sada |
 | 13 | Il primo che misurò una velocità | Storia di una scoperta | Base | 40 | 1065 | 173 | Domus vitreae Isel |
 | 14 | Contare il tempo con una legge del primo ordine | Ponte fra discipline | Approfondisci | 50 | 1178 | 75 | Crater Dacor |
-| 15 | Trent'anni per mangiare una paratia | Cronaca della colonia | Applica | 40 | 1035 | 106 | Naufragium Marsol |
+| 15 | Settantatré anni per mangiare una paratia | Cronaca della colonia | Applica | 40 | 1034 | 106 | Naufragium Marsol |
 | 16 | Le parole della velocità | Glossario ragionato | Base | 25 | 1195 | 138 | base delle stazioni |
 | 17 | L'ordine di una reazione, determinato due volte | Relazione di campo | Applica | 50 | 1001 | 70 | Fodina Near |
 | 18 | Dove una legge cinetica smette di valere | Modello e limiti | Approfondisci | 45 | 1227 | 162 | Arcus Tonul |

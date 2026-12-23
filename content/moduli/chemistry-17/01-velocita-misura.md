@@ -90,7 +90,7 @@ Prima di chiudere, Anjali mette in fila le scale di tempo delle reazioni, perch�
 | corrosione di un acciaio verniciato | anni |
 | trasformazione del diamante in grafite | miliardi di anni |
 
-Fra la prima riga e l'ultima ci sono più di venticinque ordini di grandezza, e tutte quelle trasformazioni obbediscono alle stesse leggi. La cinetica è la disciplina che spiega come un intervallo così grande possa nascere da differenze piccole nell'energia dei legami e nella temperatura.
+Fra la prima riga e l'ultima ci sono più di venti ordini di grandezza, e tutte quelle trasformazioni obbediscono alle stesse leggi. La cinetica è la disciplina che spiega come un intervallo così grande possa nascere da differenze piccole nell'energia dei legami e nella temperatura.
 
 Gli studenti notano che sulla scala manca una riga intermedia utile per il loro lavoro: le reazioni che durano giorni, cioè proprio quelle del reattore lento, sono le più scomode da studiare, perché richiedono misure ripetute per settimane e una sorveglianza che nessuno vuole fare. Per questo il laboratorio le misura a temperature più alte e poi estrapola, con il metodo che il capitolo successivo introdurrà.
 
