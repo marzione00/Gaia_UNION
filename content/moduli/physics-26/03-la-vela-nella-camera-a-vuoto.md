@@ -90,7 +90,7 @@ Una vela è incapace di puntare dritta verso la stella, eppure può cambiare la 
 
 La prima vela solare in volo fra i pianeti fu IKAROS, dell'agenzia spaziale giapponese, lanciata nel maggio del 2010 verso Venere, con una vela quadrata di quattordici metri di lato. Il tracciamento della sonda misurò una spinta di poco più di un millinewton, pari a quella attesa. La sonda pesava circa trecento chili, e la sua densità superficiale complessiva era molto più alta di quella di una vela da viaggio veloce: IKAROS doveva dimostrare il principio.
 
-Benedetta osserva che il campione nella camera si torce appena, e chiede come si possa essere certi che a spingere sia la luce e non il gas residuo scaldato dalla lampada. Tomasz risponde che è il problema che tormentò i primi sperimentatori, e che per questo la camera viene svuotata fino a una pressione milioni di volte inferiore a quella dell'aria del pianeta.
+Benedetta osserva che il campione nella camera si torce appena, e chiede come si possa essere certi che a spingere sia la luce e non il gas residuo scaldato dalla lampada. Tomasz risponde che è il problema che tormentò i primi sperimentatori, e che per questo la camera viene svuotata fino a una pressione miliardi di volte inferiore a quella dell'aria del pianeta.
 
 ## Riassunto {#riassunto}
 

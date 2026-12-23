@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.868.065 parole, di cui 426.931 negli esercizi e nelle domande di autovalutazione (15%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.868.086 parole, di cui 426.931 negli esercizi e nelle domande di autovalutazione (15%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -116,7 +116,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 48. Circuiti e legge di Ohm | 18 | 16 | 6 | 22.266 | 14% | 81 | 740 |
 | 49. Induzione elettromagnetica | 18 | 16 | 6 | 22.148 | 13% | 82 | 740 |
 | 50. Fotoni ed energia quantizzata | 18 | 16 | 6 | 22.133 | 14% | 86 | 715 |
-| 111. Onde elettromagnetiche e pressione della luce | 18 | 16 | 6 | 22.308 | 14% | 91 | 685 |
+| 111. Onde elettromagnetiche e pressione della luce | 18 | 16 | 6 | 22.329 | 14% | 91 | 685 |
 | 112. Specchi, lenti e telescopi | 18 | 16 | 6 | 22.374 | 14% | 89 | 685 |
 | 113. Interferenza e interferometri | 18 | 16 | 6 | 22.504 | 13% | 72 | 695 |
 | 114. Diffrazione e potere risolutivo | 18 | 16 | 6 | 22.351 | 13% | 73 | 720 |
@@ -3233,13 +3233,13 @@ Concetti: campi che si propagano; velocità della luce e costanti del vuoto; spe
 | 06 | La spinta nel cratere | Stima di Fermi | Applica | 30 | 1149 | 181 | Crater Tonvel |
 | 07 | Dai campi alla pressione | Dimostrazione | Approfondisci | 40 | 1203 | 130 | Monolithus Daal |
 | 08 | Il mulinello nel relitto | Errore del colono | Base | 25 | 1147 | 180 | Naufragium Rise |
-| 09 | La spinta che nessuno vedeva | Storia di una scoperta | Base | 30 | 1196 | 165 | Pharus Seva |
+| 09 | La spinta che nessuno vedeva | Storia di una scoperta | Base | 30 | 1202 | 165 | Pharus Seva |
 | 10 | Il radiometro di Riel | Biografia di uno strumento | Applica | 35 | 1351 | 124 | Statio tempestatum Riel |
 | 11 | I colori che non si vedono | Dialogo | Applica | 30 | 1130 | 129 | Vena Daler |
 | 12 | La luce fuori dall'aria | Lettura di dati | Applica | 35 | 1066 | 131 | Castrum primae expeditionis |
 | 13 | Il pallone di Vaar | Caso della colonia | Applica | 35 | 1332 | 214 | Excubitorium Vaar |
-| 14 | Le spinte che la formula dimentica | Modello e limiti | Approfondisci | 35 | 1265 | 173 | Fodina Sear |
-| 15 | La bussola delle api | Ponte fra discipline | Approfondisci | 35 | 1240 | 216 | Domus vitreae Rito |
+| 14 | Le spinte che la formula dimentica | Modello e limiti | Approfondisci | 35 | 1267 | 173 | Fodina Sear |
+| 15 | La bussola delle api | Ponte fra discipline | Approfondisci | 35 | 1253 | 216 | Domus vitreae Rito |
 | 16 | L'antenna fra i camini | Scienza e società | Applica | 35 | 1223 | 153 | Obelisci Peda |
 | 17 | Le parole della luce | Glossario ragionato | Base | 25 | 899 | 35 | base delle stazioni |
 | 18 | Problemi di onde e luce su F-26 | Banca di problemi | Applica | 90 | 689 | 478 | base delle stazioni |
