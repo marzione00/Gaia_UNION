@@ -16,13 +16,13 @@ La condotta che porta la soluzione di lisciviazione dalla miniera all'impianto e
 
 Nel sesto anno cominciò a perdere. Le perdite comparvero in nove punti nell'arco di quattordici mesi, tutte nel tratto fra il chilometro 0,4 e il chilometro 1,1, e tutte sul lato inferiore del tubo.
 
-Il resto della condotta era intatto, con uno spessore residuo misurato a ultrasuoni di 3,8 millimetri contro i 4,0 nominali.
+Il resto della condotta era assottigliato in modo regolare e senza fori, con uno spessore residuo misurato a ultrasuoni di 3,3 millimetri contro i 4,0 nominali.
 
 ## Le prime ipotesi {#ipotesi}
 
 Ivan Horvat ne considerò tre, e le scartò una per una.
 
-La prima fu la corrosione interna, dovuta alla soluzione acida trasportata. Fu scartata perché le perforazioni partivano dall'esterno, come il profilo dei crateri mostrava al microscopio, e perché il tratto a valle, che trasporta la stessa soluzione, era intatto.
+La prima fu la corrosione interna, dovuta alla soluzione acida trasportata. Fu scartata perché le perforazioni partivano dall'esterno, come il profilo dei crateri mostrava al microscopio, e perché il tratto a valle, che trasporta la stessa soluzione, era senza fori.
 
 La seconda fu un difetto di materiale, cioè un lotto di tubo mal fabbricato. Fu scartata perché i certificati mostravano che il tratto interessato proveniva da tre lotti diversi, e perché l'analisi metallografica non trovava anomalie.
 
@@ -45,9 +45,9 @@ La diagnosi venne da un profilo di potenziale, cioè dalla misura del potenziale
 | 2,0 | −0,59 |
 | 3,0 | −0,58 |
 
-Il profilo mostra una regione in cui il potenziale è molto più positivo del resto, e la regione coincide esattamente con quella delle perforazioni.
+Il profilo mostra una regione in cui il potenziale è molto più positivo del resto, e la regione coincide con quella delle perforazioni.
 
-Un potenziale più positivo significa che in quel tratto la condotta si comporta da anodo rispetto al resto: la corrente esce dal metallo verso il suolo, e dove la corrente esce il metallo si scioglie.
+Un potenziale più positivo significa che in quel tratto l'acciaio tocca qualcosa di più nobile, che lo spinge verso l'ossidazione: il metallo fa da anodo, la corrente ne esce verso il suolo, e dove la corrente esce il metallo si scioglie.
 
 ## Perché quel tratto {#quel}
 
@@ -77,7 +77,7 @@ Tre soluzioni erano possibili, e la riunione le valutò tutte.
 
 **Proteggere catodicamente**, forzando il potenziale dell'intero tratto sotto il criterio. Non richiede scavo, e richiede un alimentatore, un anodo interrato e la verifica che la corrente raggiunga i punti schermati.
 
-Fu scelta la terza, con due condizioni. La prima è la sostituzione immediata dei nove tratti perforati, già fatta in emergenza. La seconda è il monitoraggio del potenziale in cinque punti del tratto protetto, con registrazione continua, perché la presenza della scoria rende la distribuzione della corrente difficile da prevedere.
+Fu scelta la terza, con due condizioni. La prima è la sostituzione immediata dei nove spezzoni perforati, già fatta in emergenza. La seconda è il monitoraggio del potenziale in cinque punti del tratto protetto, con registrazione continua, perché la presenza della scoria rende la distribuzione della corrente difficile da prevedere.
 
 ## Il risultato {#risultato}
 
@@ -87,7 +87,7 @@ Il profilo di potenziale dopo la messa in esercizio dà valori fra meno 0,91 e m
 
 Nei nove anni successivi non ci sono state nuove perforazioni. Le sonde a perdita di massa interrate accanto alla condotta danno una velocità residua di 4 micrometri all'anno, contro i 118 misurati prima.
 
-Il consumo dell'impianto vale $4{,}2 \times 3{,}5 \times 24 \times 365 = 1{,}29\times10^{5}$ wattora all'anno, cioè 129 chilowattora, cioè l'equivalente di quattro giorni di consumo di un modulo abitativo, e il quaderno osserva che è il rapporto costi-benefici migliore fra tutti gli interventi che l'ufficio ha eseguito.
+Il consumo dell'impianto vale $4{,}2 \times 3{,}5 \times 24 \times 365 = 1{,}29\times10^{5}$ wattora per anno terrestre, cioè 129 chilowattora, l'equivalente di quattro giorni di consumo di un modulo abitativo, e il quaderno osserva che è il rapporto costi-benefici migliore fra tutti gli interventi che l'ufficio ha eseguito.
 
 ## Che cosa cambiò nelle procedure {#procedure}
 
@@ -104,7 +104,7 @@ Ivan fa notare che la seconda modifica è la più utile delle due, perché il pr
 ::: esercizio Il profilo di potenziale [base]
 Che cosa indica un tratto di condotta con potenziale più positivo del resto?
 >>> soluzione
-Che quel tratto si comporta da anodo rispetto al resto della condotta: la corrente esce dal metallo verso il suolo, e dove la corrente esce il metallo si ossida.
+Che in quel tratto l'acciaio è a contatto con un materiale più nobile e fa da anodo: la corrente esce dal metallo verso il suolo, e dove la corrente esce il metallo si ossida.
 :::
 
 ::: esercizio Il rapporto delle aree [medio]

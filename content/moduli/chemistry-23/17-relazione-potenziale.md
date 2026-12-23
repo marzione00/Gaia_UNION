@@ -64,11 +64,11 @@ $$E^\circ = 1{,}126 + 0{,}237 = 1{,}363 \ \text{V} .$$
 
 Il valore tabulato per il biossido di manganese puro, in forma di pirolusite, vale più 1,224 volt.
 
-Il valore misurato, 1,363 volt, è maggiore di 0,139 volt, e lo scarto richiede una spiegazione perché supera di trenta volte l'incertezza sperimentale.
+Il valore misurato, 1,363 volt, è maggiore di 0,139 volt, e lo scarto richiede una spiegazione perché supera più di trenta volte l'incertezza sperimentale.
 
-La relazione propone tre ipotesi.
+La relazione considera tre ipotesi.
 
-La prima è la composizione. Il minerale locale è un ossido misto, con il dieci per cento di ferro e il quattro di alluminio in sostituzione, e un ossido misto ha un'attività diversa da quella dell'ossido puro. Un'attività minore di uno sposta il potenziale verso valori più positivi, nel verso osservato.
+La prima è la composizione. Il minerale locale è un ossido misto, con il dieci per cento di ferro e il quattro di alluminio in sostituzione, e un ossido misto ha un'attività diversa da quella dell'ossido puro. Un'attività minore di uno sposta il potenziale verso valori meno positivi, cioè nel verso opposto a quello osservato.
 
 La seconda è la forma cristallina. Il biossido di manganese esiste in almeno sei forme, con potenziali che differiscono fino a 0,2 volt: la pirolusite tabulata è la forma beta, e il minerale locale, secondo la diffrattometria, è prevalentemente nella forma gamma.
 
@@ -80,11 +80,11 @@ La seconda ipotesi è la più plausibile, e la verifica proposta consiste nel ri
 
 Qualunque sia la causa dello scarto, il valore misurato è quello che il reparto deve usare, perché descrive il minerale che l'impianto tratta.
 
-Un potenziale di più 1,363 volt colloca la coppia sopra l'ossigeno, che sta a più 1,23: il biossido di manganese del minerale locale è un ossidante più forte dell'ossigeno, e in soluzione acida ossida l'acqua liberando ossigeno.
+Un potenziale di più 1,363 volt colloca la coppia sopra l'ossigeno, che sta a più 1,23: il biossido di manganese del minerale locale è un ossidante più forte dell'ossigeno, e sulla carta potrebbe sciogliersi in acido ossidando l'acqua e liberando ossigeno.
 
-La conseguenza per l'impianto è che il manganese non si può lisciviare in acido senza un riducente, perché l'ossido resta tale. La lisciviazione richiede l'aggiunta di solfato ferroso, che riduce il manganese a bivalente, e la procedura è stata modificata di conseguenza.
+In pratica quella reazione è così lenta che l'ossido resta tale, e la conseguenza per l'impianto è che il manganese non si può lisciviare in acido senza un riducente. La lisciviazione richiede l'aggiunta di solfato ferroso, che riduce il manganese a bivalente, e la procedura è stata modificata di conseguenza.
 
-Beatrix annota nel quaderno che il valore tabulato, usato senza verifica, avrebbe portato a progettare una lisciviazione senza riducente, e a scoprire il problema dopo il primo lotto.
+Beatrix annota nel quaderno che il potenziale da solo avrebbe ingannato: chi si fosse fermato alla termodinamica avrebbe progettato una lisciviazione senza riducente, e avrebbe scoperto il problema dopo il primo lotto.
 
 ## Domande {#esercizi}
 
@@ -101,13 +101,13 @@ Perché la semireazione coinvolge quattro ioni idrogeno, che compaiono nel quozi
 :::
 
 ::: esercizio Le tre ipotesi [avanzato]
-Quali tre cause possono spiegare uno scarto di 0,139 volt dal valore tabulato, e quale verifica le distingue?
+Quali tre cause la relazione considera per uno scarto di 0,139 volt dal valore tabulato, e quale verifica le distingue?
 >>> soluzione
-La composizione dell'ossido misto, la forma cristallina e la non idealità dell'elettrolita. La verifica proposta è la misura su un campione sintetico puro della forma cristallina osservata, che isola il contributo della forma.
+La composizione dell'ossido misto, che agisce nel verso opposto, la forma cristallina e la non idealità dell'elettrolita. La verifica proposta è la misura su un campione sintetico puro della forma cristallina osservata, che isola il contributo della forma.
 :::
 
 ::: esercizio La conseguenza operativa [medio]
 Che cosa implica un potenziale di più 1,363 volt per la lisciviazione del minerale?
 >>> soluzione
-Che l'ossido è un ossidante più forte dell'ossigeno, quindi in acido resta tale invece di sciogliersi. La lisciviazione richiede un riducente, per esempio solfato ferroso, che porti il manganese allo stato bivalente solubile.
+Che l'ossido è un ossidante più forte dell'ossigeno: la termodinamica gli permetterebbe di sciogliersi ossidando l'acqua, e la lentezza della reazione lo impedisce. La lisciviazione richiede un riducente, per esempio solfato ferroso, che porti il manganese allo stato bivalente solubile.
 :::

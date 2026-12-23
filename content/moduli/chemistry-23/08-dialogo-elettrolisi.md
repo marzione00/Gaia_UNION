@@ -68,7 +68,7 @@ fonti: F. A. Lowenheim, Electroplating, McGraw-Hill, 1978, capitoli 1 e 5; A. J.
 
 **Studente.** È tanto o poco?
 
-**Beatrix.** L'estrazione dello zinco dal minerale, per via elettrolitica, costa 3,3 kilowattora per chilogrammo, perché lì la tensione di cella vale 3,3 volt invece di 1,5: la reazione complessiva è una vera riduzione, con sviluppo di ossigeno all'anodo.
+**Beatrix.** L'estrazione dello zinco dal minerale, per via elettrolitica, costa 3,3 kilowattora per chilogrammo, perché lì la tensione di cella vale 3,6 volt invece di 1,5: la reazione complessiva è una vera riduzione, con sviluppo di ossigeno all'anodo.
 
 **Studente.** Quindi la zincatura costa meno dell'estrazione.
 
@@ -90,7 +90,7 @@ fonti: F. A. Lowenheim, Electroplating, McGraw-Hill, 1978, capitoli 1 e 5; A. J.
 
 **Studente.** Quindi la capacità tamponante serve localmente, allo strato sulla superficie, più che all'intero bagno.
 
-**Beatrix.** Esatto, e questo è il motivo per cui la concentrazione è così alta: il consumo è concentrato in uno strato di pochi micrometri sulla superficie, dove l'agitazione non arriva, e il tampone deve sostenerlo lì.
+**Beatrix.** Esatto. A pH 5 l'acido borico è lontano dal suo pKa, e nel bagno tampona poco; entra in funzione nello strato di poche decine di micrometri alla superficie, dove l'agitazione non arriva e il pH sale. Per questo la concentrazione è così alta.
 
 ## La decisione {#decisione}
 
@@ -125,11 +125,11 @@ Perché la stessa semireazione avviene nei due versi ai due elettrodi: lo zinco 
 ::: esercizio Il tampone locale [avanzato]
 Perché un bagno di zincatura richiede un tampone a concentrazione elevata, 25 grammi al litro di acido borico?
 >>> soluzione
-Perché il consumo di ioni idrogeno è concentrato nello strato di diffusione alla superficie del catodo, spesso pochi micrometri, dove l'agitazione non rinnova la soluzione. Il tampone deve sostenere lì un carico locale molto maggiore di quello medio del bagno.
+Perché il consumo di ioni idrogeno è concentrato nello strato di diffusione alla superficie del catodo, spesso poche decine di micrometri, dove l'agitazione non rinnova la soluzione. Il tampone deve sostenere lì un carico locale molto maggiore di quello medio del bagno.
 :::
 
 ::: esercizio Il confronto energetico [avanzato]
 Perché la zincatura costa 1,3 kilowattora per chilogrammo e l'estrazione 3,3?
 >>> soluzione
-Perché nella zincatura la reazione complessiva è un trasporto di zinco fra due elettrodi, con tensione termodinamica nulla e 1,5 volt di sole perdite; nell'estrazione è una riduzione vera, con sviluppo di ossigeno all'anodo, e la tensione di cella vale 3,3 volt.
+Perché nella zincatura la reazione complessiva è un trasporto di zinco fra due elettrodi, con tensione termodinamica nulla e 1,5 volt di sole perdite; nell'estrazione è una riduzione vera, con sviluppo di ossigeno all'anodo, e la tensione di cella vale 3,6 volt.
 :::

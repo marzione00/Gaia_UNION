@@ -42,13 +42,13 @@ L'ordine coincide con quello dei potenziali standard, e questo è il punto dell'
 
 ## Seconda parte: la pila {#pila}
 
-Si prepara un ponte salino riempiendo un tubo a U con una soluzione calda di cloruro di potassio al venti per cento in agar al tre per cento, e lasciandolo raffreddare.
+Si prepara un ponte salino riempiendo un tubo a U con una soluzione calda di cloruro di potassio al venti per cento in agar al tre per cento, e lasciandolo raffreddare. Per le celle con argento o piombo si usa al suo posto nitrato di potassio, perché il cloruro farebbe precipitare entrambi gli ioni.
 
 Si montano due becher, uno con la lamina di zinco in solfato di zinco 1,00 molari, l'altro con la lamina di rame in solfato di rame 1,00 molari, collegati dal ponte.
 
 Si collega il multimetro, con il puntale nero allo zinco e il rosso al rame, e si legge la tensione a vuoto.
 
-Il valore atteso è 1,10 volt. La classe di quest'anno ha letto 1,08, con uno scostamento di due centesimi attribuibile alla resistenza del ponte salino e alla pulizia delle lamine.
+Il valore atteso è 1,10 volt. La classe di quest'anno ha letto 1,08, con uno scostamento di due centesimi attribuibile soprattutto alla pulizia delle lamine.
 
 Si ripete con le altre combinazioni di metalli, e si confrontano le tensioni misurate con le differenze dei potenziali tabulati.
 
@@ -61,7 +61,7 @@ Si ripete con le altre combinazioni di metalli, e si confrontano le tensioni mis
 | Cu / Ag | 0,46 | 0,45 |
 | Pb / Cu | 0,47 | 0,45 |
 
-Gli scostamenti sono tutti negativi e dell'ordine dei due o tre centesimi, il che indica una causa sistematica invece di errori casuali.
+Gli scostamenti sono tutti negativi e compresi fra uno e tre centesimi, il che indica una causa sistematica invece di errori casuali.
 
 ## Terza parte: Nernst {#nernstparte}
 
@@ -76,13 +76,13 @@ Si sostituisce il solfato di rame 1,00 molari con le soluzioni diluite, mantenen
 
 Il valore atteso si calcola con l'equazione di Nernst: $E = 1{,}100 - (0{,}0592/2)\log(1/[\mathrm{Cu^{2+}}])$, cioè 0,0296 volt in meno per ogni fattore dieci di diluizione.
 
-La misura dà una pendenza di 0,0303 volt per decade, contro i 0,0296 teorici: l'accordo è entro il due per cento, e la differenza è dentro l'errore della lettura.
+La misura dà una pendenza di 0,0303 volt per decade, contro i 0,0296 teorici: l'accordo è entro il due e mezzo per cento, e la differenza è dentro l'errore della lettura.
 
 ## Elaborazione {#elaborazione}
 
 La prima parte dà l'ordine dei metalli, che si confronta con la tabella dei potenziali.
 
-La seconda parte dà le forze elettromotrici, e lo scostamento sistematico di due o tre centesimi si attribuisce a tre cause: la caduta sul ponte salino, che pur essendo a corrente quasi nulla non è trascurabile con un multimetro a dieci megaohm; il potenziale di giunzione liquida, cioè la differenza che si forma all'interfaccia fra due soluzioni diverse; e la pulizia delle lamine, che porta uno strato di ossido.
+La seconda parte dà le forze elettromotrici, e lo scostamento sistematico, di uno fino a tre centesimi, si attribuisce a tre cause: la pulizia delle lamine, che portano uno strato di ossido, ed è la più importante; il potenziale di giunzione liquida, cioè la differenza che si forma all'interfaccia fra due soluzioni diverse; e la caduta sul ponte salino, che con un multimetro da dieci megaohm resta sotto il millivolt e diventa sensibile solo se il ponte è asciutto o mal immerso.
 
 La terza parte dà la pendenza di Nernst, che è il risultato più informativo perché resta indipendente sia dai potenziali standard sia dagli scostamenti sistematici. Una pendenza corretta conferma che il numero di elettroni scambiati è due e che l'equazione descrive il sistema.
 
@@ -109,7 +109,7 @@ Perché ogni metallo riduce gli ioni dei metalli meno reattivi e lascia inaltera
 ::: esercizio Lo scostamento sistematico [medio]
 Perché gli scostamenti della seconda parte sono tutti negativi?
 >>> soluzione
-Perché le cause in gioco riducono tutte la tensione misurata: la caduta sul ponte salino, il potenziale di giunzione liquida e lo strato di ossido sulle lamine. Un errore casuale darebbe scostamenti di entrambi i segni.
+Perché la causa principale, lo strato di ossido sulle lamine, abbassa sempre la tensione misurata, e le altre due contribuiscono poco. Un errore casuale darebbe scostamenti di entrambi i segni.
 :::
 
 ::: esercizio La pendenza di Nernst [avanzato]

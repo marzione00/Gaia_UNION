@@ -20,7 +20,7 @@ Il quaderno degli elettrodi dedica all'operazione cinque pagine, e Chiara le fa 
 
 ## Lo stato di partenza {#stato}
 
-I moduli erano rimasti sette anni a temperature fra meno quaranta e più venti gradi, senza carica di mantenimento.
+I moduli erano rimasti sette anni a temperature dell'aria fra meno dieci e più trenta gradi, senza carica di mantenimento.
 
 Le misure di tensione a vuoto, fatte sul posto, diedero questo quadro.
 
@@ -43,7 +43,7 @@ Ogni cella ha un'autoscarica, cioè una lenta reazione parassita che la scarica 
 
 Il problema non è la scarica in sé, che sarebbe reversibile. Il problema è che una cella al litio scaricata sotto 2,0 volt subisce una reazione irreversibile: il rame del collettore anodico, che a potenziale normale è protetto, si ossida e passa in soluzione.
 
-Il conto lo conferma. Il potenziale del collettore di rame rispetto al litio vale 3,4 volt a cella carica, e scende con la cella. Quando la tensione di cella scende sotto 2,0 volt, il collettore si trova a un potenziale al quale la coppia rame-rame bivalente diventa attiva, e il rame si scioglie.
+Il conto lo conferma. Il collettore di rame sta al potenziale dell'anodo, circa 0,1 volt rispetto al litio a cella carica, e sale mentre la cella si scarica. Quando la tensione di cella scende sotto 2,0 volt, può raggiungere i 3,4 volt a cui la coppia rame-rame bivalente diventa attiva, e il rame si scioglie.
 
 Il rame disciolto migra verso il catodo e vi si deposita, formando filamenti che perforano il separatore. La cella diventa un cortocircuito interno, e il modulo con essa.
 
@@ -53,9 +53,9 @@ La differenza fra i moduli recuperabili e quelli perduti fu spiegata dalla posiz
 
 I moduli 1 e 4 erano nel vano posteriore, rimasto sotto la polvere e quindi a temperatura più stabile e più fredda. L'autoscarica dipende dalla temperatura con la legge di Arrhenius del pianeta della temperatura, e una decina di gradi in meno la dimezza.
 
-I moduli 3 e 6 erano nel vano anteriore, esposto al sole durante le ore di luce, con escursioni che raggiungevano i cinquanta gradi di superficie. La loro autoscarica è stata tre o quattro volte maggiore.
+I moduli 3 e 6 erano nel vano anteriore, esposto al sole durante le ore di luce, dove la superficie del metallo raggiungeva i cinquanta gradi. La loro autoscarica è stata tre o quattro volte maggiore.
 
-Chiara riporta il calcolo: con un'energia di attivazione di 50 kilojoule per mole, tipica per le reazioni di autoscarica, dieci gradi in più moltiplicano la velocità per 1,9, e trenta gradi per 7.
+Chiara riporta il calcolo: con un'energia di attivazione di 50 kilojoule per mole, tipica per le reazioni di autoscarica, dieci gradi in più moltiplicano la velocità per 2, e trenta gradi per 7.
 
 ## Il recupero {#recupero}
 
@@ -74,19 +74,19 @@ I moduli 1 e 4 furono riportati in colonia e sottoposti a una procedura di recup
 | 1 | 220 | 161 | 2,1 volte la nominale |
 | 4 | 220 | 174 | 1,8 volte la nominale |
 
-I due moduli hanno conservato il 73 e il 79 per cento della capacità, e hanno più del doppio della resistenza interna originale. Sono stati messi in servizio come accumulo per l'illuminazione dei corridoi, dove la corrente richiesta è bassa e la resistenza interna conta poco.
+I due moduli hanno conservato il 73 e il 79 per cento della capacità, e hanno circa il doppio della resistenza interna originale. Sono stati messi in servizio come accumulo per l'illuminazione dei corridoi, dove la corrente richiesta è bassa e la resistenza interna conta poco.
 
 ## Dai moduli perduti {#perduti}
 
 I moduli 2, 3, 5 e 6 furono smontati per il recupero dei materiali.
 
-Il litio delle celle è in quantità modesta, circa 180 grammi per modulo, e il suo recupero richiede un processo che la colonia non ha. È stato stoccato in attesa.
+Il litio delle celle è in quantità modesta, circa 900 grammi per modulo, e il suo recupero richiede un processo che la colonia non ha. È stato stoccato in attesa.
 
 Il rame dei collettori, 4,2 chilogrammi per modulo, è andato all'impianto elettrolitico ed è stato raffinato insieme al resto.
 
 L'alluminio dei collettori catodici e delle strutture, 6,8 chilogrammi per modulo, è stato recuperato come metallo e rifuso.
 
-Il cobalto e il nichel degli ossidi catodici, 2,9 chilogrammi per modulo, sono il materiale di maggior valore, e il loro recupero richiede una lisciviazione acida che l'impianto esegue in piccoli lotti.
+Il cobalto e il nichel degli ossidi catodici, 7,5 chilogrammi per modulo, sono il materiale di maggior valore, e il loro recupero richiede una lisciviazione acida che l'impianto esegue in piccoli lotti.
 
 Chiara annota che il recupero dei quattro moduli perduti ha fruttato più materiale utile del recupero dei due funzionanti, e che la lezione per il futuro riguarda la manutenzione: una carica di mantenimento trimestrale avrebbe salvato tutti e sei.
 
@@ -96,7 +96,7 @@ Due modifiche permanenti seguirono l'operazione.
 
 La prima è la carica di mantenimento su tutti gli accumulatori di riserva della colonia, con un ciclo trimestrale registrato.
 
-La seconda riguarda lo stoccaggio: gli accumulatori di riserva sono conservati al freddo, nel magazzino interrato a meno dieci gradi, invece che nei depositi a temperatura ambiente. Il ciclo di mantenimento è stato di conseguenza portato a sei mesi, perché l'autoscarica a quella temperatura è quattro volte minore.
+La seconda riguarda lo stoccaggio: gli accumulatori di riserva sono conservati al freddo, nel magazzino interrato a meno dieci gradi, invece che nei depositi a temperatura ambiente. Il ciclo di mantenimento è stato di conseguenza portato a sei mesi, perché l'autoscarica a quella temperatura è almeno sette volte minore.
 
 Il quaderno riporta la nota di Chiara: un accumulatore scarico si ricarica, uno scaricato troppo a lungo no, e la differenza fra i due casi è una procedura di manutenzione che costa mezza giornata all'anno.
 
@@ -123,5 +123,5 @@ Perché cresce con la degradazione delle interfacce e dei contatti molto prima c
 ::: esercizio Il bilancio del recupero [avanzato]
 Perché i quattro moduli perduti hanno fruttato più materiale utile dei due recuperati?
 >>> soluzione
-Perché il valore dei metalli contenuti, rame, alluminio, cobalto e nichel, supera il valore residuo di due moduli con il settanta per cento della capacità e il doppio della resistenza interna. Il recupero materiale è stato quindi più redditizio della rimessa in servizio.
+Perché il valore dei metalli contenuti, rame, alluminio, cobalto e nichel, supera il valore residuo di due moduli con poco più del settanta per cento della capacità e il doppio della resistenza interna. Il recupero materiale è stato quindi più redditizio della rimessa in servizio.
 :::

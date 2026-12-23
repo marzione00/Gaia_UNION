@@ -74,9 +74,9 @@ Ivan usa tutti e tre, con la regola che il quaderno prescrive: il potenziostato 
 
 La curva di polarizzazione è il risultato più usato nell'avamposto, e la sua lettura richiede qualche cautela.
 
-Si riporta il potenziale contro il logaritmo del valore assoluto della densità di corrente. La curva ha la forma di una V rovesciata e appiattita, con un minimo al potenziale di corrosione, dove la corrente misurata si annulla perché le due componenti si compensano.
+Si riporta il potenziale contro il logaritmo del valore assoluto della densità di corrente. La curva ha la forma di una V coricata, con il vertice al potenziale di corrosione, dove la corrente misurata si annulla perché le due componenti si compensano.
 
-Lontano dal minimo, le due branche diventano rettilinee: sono le rette di Tafel, e le loro pendenze caratterizzano le due reazioni. Estrapolando le due rette fino al potenziale di corrosione si ottiene la corrente di corrosione, cioè la velocità con cui il metallo si ossida in condizioni libere.
+Lontano dal vertice, le due branche diventano rettilinee: sono le rette di Tafel, e le loro pendenze caratterizzano le due reazioni. Estrapolando le due rette fino al potenziale di corrosione si ottiene la corrente di corrosione, cioè la velocità con cui il metallo si ossida in condizioni libere.
 
 Tre controlli accompagnano l'estrapolazione.
 

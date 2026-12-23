@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.869.020 parole, di cui 427.120 negli esercizi e nelle domande di autovalutazione (15%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.869.232 parole, di cui 427.139 negli esercizi e nelle domande di autovalutazione (15%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -63,7 +63,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 70. Perturbazioni dell’equilibrio | 20 | 18 | 6 | 24.574 | 18% | 87 | 890 |
 | 71. Acidi, basi e pH | 18 | 16 | 6 | 22.799 | 17% | 61 | 700 |
 | 72. Soluzioni tampone | 20 | 18 | 6 | 25.794 | 18% | 89 | 890 |
-| 73. Ossidazione, riduzione ed elettrochimica | 20 | 18 | 6 | 23.868 | 18% | 89 | 900 |
+| 73. Ossidazione, riduzione ed elettrochimica | 20 | 18 | 6 | 24.080 | 18% | 89 | 900 |
 | 74. Chimica organica e scheletri carboniosi | 20 | 18 | 6 | 24.066 | 18% | 90 | 900 |
 | 75. Polimeri e materiali | 20 | 18 | 6 | 22.346 | 18% | 86 | 900 |
 | 12. Dagli zeri alla struttura di un polinomio | 18 | 16 | 6 | 22.152 | 12% | 81 | 705 |
@@ -1788,26 +1788,26 @@ Concetti: ossidoriduzione; numero di ossidazione; semireazione; bilanciamento re
 
 | N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
 |---:|---|---|---|---:|---:|---:|---|
-| 01 | Riconoscere e bilanciare una redox | Capitolo di campo | Base | 55 | 1605 | 187 | Colonia Vaten |
+| 01 | Riconoscere e bilanciare una redox | Capitolo di campo | Base | 55 | 1628 | 187 | Colonia Vaten |
 | 02 | Le pile e i potenziali standard | Capitolo di campo | Applica | 60 | 1609 | 200 | base delle stazioni |
-| 03 | Nernst, Gibbs e Faraday | Capitolo di campo | Approfondisci | 60 | 1902 | 124 | base delle stazioni |
-| 04 | Costruire una pila e misurarla | Esperimento sul campo | Base | 50 | 1041 | 134 | Statio tempestatum Mora |
-| 05 | Le condotte della colonia | Lettura di dati | Applica | 45 | 1159 | 225 | Bolis Neel |
-| 06 | La cascata e il dislivello | Analogia guidata | Base | 35 | 1383 | 153 | Arcus Bemi |
-| 07 | Il segno invertito | Errore del colono | Applica | 40 | 820 | 167 | Domus vitreae Armar |
-| 08 | Dimensionare una cella elettrolitica | Dialogo | Applica | 45 | 931 | 200 | Observatorium Rava |
-| 09 | Da dove viene l'equazione di Nernst | Dimostrazione | Approfondisci | 45 | 904 | 173 | Crystalli Osda |
-| 10 | La condotta che si perforava a monte | Caso della colonia | Applica | 50 | 1216 | 210 | Fodina Orato |
-| 11 | Il potenziostato | Biografia di uno strumento | Applica | 40 | 1465 | 183 | Excubitorium Duca |
-| 12 | Quanta energia costa un metallo | Stima di Fermi | Applica | 40 | 940 | 200 | Crater Corza |
-| 13 | Volta, Faraday, Nernst | Storia di una scoperta | Base | 35 | 1188 | 133 | Cippus Terter |
-| 14 | Nernst e Henderson-Hasselbalch | Ponte fra discipline | Approfondisci | 40 | 953 | 184 | Monolithus Alrin |
-| 15 | Gli accumulatori del relitto | Cronaca della colonia | Applica | 40 | 1198 | 213 | Naufragium Solli |
+| 03 | Nernst, Gibbs e Faraday | Capitolo di campo | Approfondisci | 60 | 1909 | 124 | base delle stazioni |
+| 04 | Costruire una pila e misurarla | Esperimento sul campo | Base | 50 | 1067 | 128 | Statio tempestatum Mora |
+| 05 | Le condotte della colonia | Lettura di dati | Applica | 45 | 1160 | 225 | Bolis Neel |
+| 06 | La cascata e il dislivello | Analogia guidata | Base | 35 | 1407 | 153 | Arcus Bemi |
+| 07 | Il segno invertito | Errore del colono | Applica | 40 | 831 | 168 | Domus vitreae Armar |
+| 08 | Dimensionare una cella elettrolitica | Dialogo | Applica | 45 | 942 | 202 | Observatorium Rava |
+| 09 | Da dove viene l'equazione di Nernst | Dimostrazione | Approfondisci | 45 | 902 | 173 | Crystalli Osda |
+| 10 | La condotta che si perforava a monte | Caso della colonia | Applica | 50 | 1236 | 216 | Fodina Orato |
+| 11 | Il potenziostato | Biografia di uno strumento | Applica | 40 | 1463 | 183 | Excubitorium Duca |
+| 12 | Quanta energia costa un metallo | Stima di Fermi | Applica | 40 | 965 | 199 | Crater Corza |
+| 13 | Volta, Faraday, Nernst | Storia di una scoperta | Base | 35 | 1201 | 133 | Cippus Terter |
+| 14 | Nernst e Henderson-Hasselbalch | Ponte fra discipline | Approfondisci | 40 | 956 | 184 | Monolithus Alrin |
+| 15 | Gli accumulatori del relitto | Cronaca della colonia | Applica | 40 | 1206 | 215 | Naufragium Solli |
 | 16 | Glossario dell'elettrochimica | Glossario ragionato | Base | 30 | 1367 | 184 | Spelunca Rinnor |
-| 17 | Relazione sulla misura di un potenziale standard | Relazione di campo | Approfondisci | 45 | 980 | 193 | Castrum primae expeditionis |
-| 18 | Dove la termodinamica non basta | Modello e limiti | Approfondisci | 45 | 1270 | 229 | Obelisci Osda |
-| 19 | Che cosa portare via | Sintesi | Base | 30 | 999 | 178 | Scaturigo Fenqua |
-| 20 | Problemi del pianeta | Banca di problemi | Applica | 70 | 938 | 771 | Fodina Elmo |
+| 17 | Relazione sulla misura di un potenziale standard | Relazione di campo | Approfondisci | 45 | 1016 | 208 | Castrum primae expeditionis |
+| 18 | Dove la termodinamica non basta | Modello e limiti | Approfondisci | 45 | 1266 | 229 | Obelisci Osda |
+| 19 | Che cosa portare via | Sintesi | Base | 30 | 1001 | 178 | Scaturigo Fenqua |
+| 20 | Problemi del pianeta | Banca di problemi | Applica | 70 | 948 | 771 | Fodina Elmo |
 
 ## 74. Chimica organica e scheletri carboniosi
 

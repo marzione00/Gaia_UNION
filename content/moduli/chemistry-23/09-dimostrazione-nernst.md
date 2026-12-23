@@ -78,7 +78,7 @@ Due limiti vanno segnati, e il modulo sui limiti li riprende.
 
 Il primo riguarda la corrente. L'equazione descrive la condizione di equilibrio, cioè la situazione a corrente nulla. Quando la corrente scorre, l'interfaccia non è all'equilibrio e il potenziale si discosta dal valore di Nernst di una quantità chiamata sovratensione, che l'equazione non prevede.
 
-Il secondo riguarda le coppie che non si equilibrano. Alcune semireazioni sono così lente che l'elettrodo non raggiunge mai l'equilibrio con esse, e il potenziale misurato è determinato da un'altra coppia presente in soluzione, spesso l'ossigeno disciolto. Il potenziale di un elettrodo di platino in acqua aerata vale circa 0,8 volt, ed è quello della coppia ossigeno-acqua invece di qualunque cosa si volesse misurare.
+Il secondo riguarda le coppie che non si equilibrano. Alcune semireazioni sono così lente che l'elettrodo non raggiunge mai l'equilibrio con esse, e il potenziale misurato è determinato da un'altra coppia presente in soluzione, spesso l'ossigeno disciolto. Il potenziale di un elettrodo di platino in acqua aerata vale circa 0,8 volt, e viene dall'ossigeno invece che da qualunque cosa si volesse misurare.
 
 ## Domande {#esercizi}
 

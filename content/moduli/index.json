@@ -39953,16 +39953,16 @@
    "carta": {
     "angolo": "Un pianeta dove i metalli si estraggono con la corrente e si perdono con la ruggine, e dove il bilancio energetico della colonia si misura in elettroni spostati",
     "filo": [
-     "C-23 ha un'aria sottile e carbonica, 0,580 bar di cui il 34,1 per cento è anidride carbonica, una temperatura media di 14,6 gradi e una gravità di 12,72 metri al secondo quadrato, cioè 1,297 volte quella terrestre. Il giorno dura 34,2 ore e l'anno 3190 giorni terrestri.",
-     "La gravità elevata è la ragione per cui la colonia è qui. Il pianeta è il più denso della serie, con una massa due volte quella terrestre su un raggio che la supera di poco, e il suo mantello è ricco di metalli pesanti. Colonia Vaten estrae rame, nichel, zinco e piombo, e li raffina per via elettrolitica.",
-     "Non lontano dalla colonia sorge Pagus Kashama, un villaggio del popolo nativo, e qualche modulo racconta il lavoro svolto insieme sulle sorgenti metallifere.",
+     "C-23 ha un'aria sottile e ricca di anidride carbonica, 0,580 bar di cui il 34,1 per cento è anidride carbonica, una temperatura media di 14,6 gradi e una gravità di 12,72 metri al secondo quadrato, cioè 1,297 volte quella terrestre. Il giorno dura 34,2 ore e l'anno 3190 giorni terrestri.",
+     "I metalli sono la ragione per cui la colonia è qui. Il pianeta ha una massa poco più che doppia di quella terrestre su un raggio maggiore del trenta per cento, e la sua crosta è ricca di metalli pesanti. Colonia Vaten estrae rame, nichel e zinco, e li raffina per via elettrolitica.",
+     "Non lontano dalla colonia sorge Pagus Kashama, un villaggio del popolo nativo, con cui la colonia condivide l'uso delle sorgenti metallifere.",
      "Il filo di questo pianeta è l'elettrone. Ogni estrazione di un metallo dal suo minerale consiste nel dargli elettroni, e ogni corrosione consiste nel riprenderglieli; le due operazioni sono la stessa reazione percorsa nei due versi, e la colonia spende per la prima e paga per la seconda. L'impianto elettrolitico di Beatrix Keller consuma il quarantuno per cento dell'energia della colonia, e l'ufficio di Ivan Horvat esiste perché la ruggine se ne riprende una parte.",
      "Il pianeta tratta tre cose insieme. La prima è il modo di riconoscere e bilanciare una reazione in cui si trasferiscono elettroni, con i numeri di ossidazione e le semireazioni. La seconda è la misura della tendenza a trasferirli, cioè il potenziale di riduzione, e il suo legame con l'energia di Gibbs e con la costante di equilibrio. La terza è l'uso di tutto questo: le pile, gli accumulatori, la corrosione e la sua prevenzione, l'elettrolisi e le leggi che dicono quanta corrente serve.",
      "Il pianeta precedente ha trattato i tamponi, cioè le soluzioni che tengono costante il pH. Qui ricompare la stessa struttura con il potenziale al posto del pH, e il modulo sul ponte la mette in fila: l'equazione di Nernst e quella di Henderson-Hasselbalch sono la stessa formula scritta per due grandezze diverse."
     ]
    },
-   "parole": 23868,
-   "autovalutazione": 4241,
+   "parole": 24080,
+   "autovalutazione": 4260,
    "moduli": [
     {
      "id": "m01",
@@ -39971,7 +39971,7 @@
      "tipo": "capitolo",
      "livello": "base",
      "minuti": 55,
-     "parole": 1605,
+     "parole": 1628,
      "autovalutazione": 187,
      "esercizi": 4,
      "sezioni": [
@@ -40045,7 +40045,7 @@
      "tipo": "capitolo",
      "livello": "approfondisci",
      "minuti": 60,
-     "parole": 1902,
+     "parole": 1909,
      "autovalutazione": 124,
      "esercizi": 4,
      "sezioni": [
@@ -40082,8 +40082,8 @@
      "tipo": "esperimento",
      "livello": "base",
      "minuti": 50,
-     "parole": 1041,
-     "autovalutazione": 134,
+     "parole": 1067,
+     "autovalutazione": 128,
      "esercizi": 3,
      "sezioni": [
       "scopo",
@@ -40117,7 +40117,7 @@
      "tipo": "dati",
      "livello": "applica",
      "minuti": 45,
-     "parole": 1159,
+     "parole": 1160,
      "autovalutazione": 225,
      "esercizi": 4,
      "sezioni": [
@@ -40150,7 +40150,7 @@
      "tipo": "analogia",
      "livello": "base",
      "minuti": 35,
-     "parole": 1383,
+     "parole": 1407,
      "autovalutazione": 153,
      "esercizi": 3,
      "sezioni": [
@@ -40184,8 +40184,8 @@
      "tipo": "errore",
      "livello": "applica",
      "minuti": 40,
-     "parole": 820,
-     "autovalutazione": 167,
+     "parole": 831,
+     "autovalutazione": 168,
      "esercizi": 4,
      "sezioni": [
       "episodio",
@@ -40216,8 +40216,8 @@
      "tipo": "dialogo",
      "livello": "applica",
      "minuti": 45,
-     "parole": 931,
-     "autovalutazione": 200,
+     "parole": 942,
+     "autovalutazione": 202,
      "esercizi": 4,
      "sezioni": [
       "richiesta",
@@ -40250,7 +40250,7 @@
      "tipo": "dimostrazione",
      "livello": "approfondisci",
      "minuti": 45,
-     "parole": 904,
+     "parole": 902,
      "autovalutazione": 173,
      "esercizi": 4,
      "sezioni": [
@@ -40281,8 +40281,8 @@
      "tipo": "caso",
      "livello": "applica",
      "minuti": 50,
-     "parole": 1216,
-     "autovalutazione": 210,
+     "parole": 1236,
+     "autovalutazione": 216,
      "esercizi": 4,
      "sezioni": [
       "problema",
@@ -40316,7 +40316,7 @@
      "tipo": "strumento",
      "livello": "applica",
      "minuti": 40,
-     "parole": 1465,
+     "parole": 1463,
      "autovalutazione": 183,
      "esercizi": 4,
      "sezioni": [
@@ -40351,8 +40351,8 @@
      "tipo": "stima",
      "livello": "applica",
      "minuti": 40,
-     "parole": 940,
-     "autovalutazione": 200,
+     "parole": 965,
+     "autovalutazione": 199,
      "esercizi": 4,
      "sezioni": [
       "domanda",
@@ -40383,7 +40383,7 @@
      "tipo": "scoperta",
      "livello": "base",
      "minuti": 35,
-     "parole": 1188,
+     "parole": 1201,
      "autovalutazione": 133,
      "esercizi": 3,
      "sezioni": [
@@ -40416,7 +40416,7 @@
      "tipo": "ponte",
      "livello": "approfondisci",
      "minuti": 40,
-     "parole": 953,
+     "parole": 956,
      "autovalutazione": 184,
      "esercizi": 4,
      "sezioni": [
@@ -40448,8 +40448,8 @@
      "tipo": "cronaca",
      "livello": "applica",
      "minuti": 40,
-     "parole": 1198,
-     "autovalutazione": 213,
+     "parole": 1206,
+     "autovalutazione": 215,
      "esercizi": 4,
      "sezioni": [
       "relitto",
@@ -40526,8 +40526,8 @@
      "tipo": "relazione",
      "livello": "approfondisci",
      "minuti": 45,
-     "parole": 980,
-     "autovalutazione": 193,
+     "parole": 1016,
+     "autovalutazione": 208,
      "esercizi": 4,
      "sezioni": [
       "scopo",
@@ -40558,7 +40558,7 @@
      "tipo": "limiti",
      "livello": "approfondisci",
      "minuti": 45,
-     "parole": 1270,
+     "parole": 1266,
      "autovalutazione": 229,
      "esercizi": 4,
      "sezioni": [
@@ -40592,7 +40592,7 @@
      "tipo": "sintesi",
      "livello": "base",
      "minuti": 30,
-     "parole": 999,
+     "parole": 1001,
      "autovalutazione": 178,
      "esercizi": 3,
      "sezioni": [
@@ -40627,7 +40627,7 @@
      "tipo": "problemi",
      "livello": "applica",
      "minuti": 70,
-     "parole": 938,
+     "parole": 948,
      "autovalutazione": 771,
      "esercizi": 18,
      "sezioni": [

@@ -62,7 +62,7 @@ $$2\,\mathrm{H^+}(1\ \mathrm{M}) + 2\,\mathrm{e^-} \rightleftharpoons \mathrm{H_
 
 È costituito da una lamina di platino platinato immersa in una soluzione di ioni idrogeno a attività unitaria, su cui gorgoglia idrogeno a un bar.
 
-L'elettrodo a idrogeno è scomodo da usare, perché richiede idrogeno puro, platino pulito e una soluzione a attività nota. Nella pratica i laboratori usano elettrodi di riferimento secondari, tarati contro di esso: il più comune è l'argento e cloruro d'argento, che vale più 0,222 volt in cloruro di potassio saturo.
+L'elettrodo a idrogeno è scomodo da usare, perché richiede idrogeno puro, platino pulito e una soluzione a attività nota. Nella pratica i laboratori usano elettrodi di riferimento secondari, tarati contro di esso: il più comune è l'argento e cloruro d'argento, che vale più 0,197 volt in cloruro di potassio saturo.
 
 ## La serie dei potenziali {#serie}
 
@@ -124,7 +124,7 @@ La tabella dei potenziali è potente e tace su tre cose, che i moduli successivi
 
 **Tace sulle sovratensioni.** La tensione necessaria perché una reazione elettrodica proceda a velocità utile supera quella di equilibrio, e il supplemento dipende dal materiale dell'elettrodo. Il modulo sui limiti lo tratta, e il modulo sulla stima lo quantifica per l'impianto.
 
-**Tace sulle condizioni reali.** I valori tabulati valgono a attività unitaria, cioè in condizioni che nessun impianto realizza. L'equazione di Nernst, nel capitolo successivo, dà la correzione.
+**Tace sulle condizioni reali.** I valori tabulati valgono a attività unitaria, cioè in condizioni che nessun impianto realizza. L'equazione di Nernst, nel modulo successivo, dà la correzione.
 
 ## Le celle che la colonia usa {#usa}
 

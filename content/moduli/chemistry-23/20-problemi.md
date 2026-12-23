@@ -12,7 +12,7 @@ fonti: R. H. Petrucci e altri, General Chemistry, 11ª edizione, Pearson, 2017, 
 
 ## Come usare questi problemi {#uso}
 
-I primi sei riguardano numeri di ossidazione e bilanciamento, i successivi sette potenziali e Nernst, gli ultimi cinque Faraday, elettrolisi e corrosione.
+I primi sei riguardano numeri di ossidazione, bilanciamento e potenziali, i successivi sette il legame con l'equilibrio, Nernst e le leggi di Faraday, gli ultimi cinque celle complete, elettrolisi e corrosione.
 
 ## I dati che ricorrono {#dati}
 
@@ -108,7 +108,7 @@ $\Delta G^\circ = -nFE^\circ = -2 \times 96\,485 \times 1{,}10 = -2{,}12\times10
 :::
 
 ::: esercizio La massa depositata [medio]
-Quanta argento si deposita con 5,0 ampere per 45 minuti, con resa di corrente del 97 per cento?
+Quanto argento si deposita con 5,0 ampere per 45 minuti, con resa di corrente del 97 per cento?
 >>> soluzione
 $Q = 5{,}0 \times 2700 = 13\,500$ coulomb, di cui utili $13\,500 \times 0{,}97 = 13\,095$. Con $n = 1$: $m = 13\,095 \times 107{,}87/96\,485 = 14{,}6$ grammi.
 :::

@@ -61,7 +61,7 @@ Attribuire un potenziale misurato a una coppia senza verificare che sia l'unica 
 
 ## Il filo {#filo}
 
-{{pianeta}} ha messo insieme quattro scene. Un impianto che consuma il quarantuno per cento dell'energia della colonia per dare elettroni ai metalli. Una condotta che si perforava perché la scoria nel letto di posa le faceva da catodo. Un impianto di protezione montato al contrario, che corrodeva ciò che doveva salvare. Sei moduli di accumulatori persi per un ciclo di manutenzione mancato.
+{{pianeta}} ha messo insieme quattro scene. Un impianto che consuma il quarantuno per cento dell'energia della colonia per dare elettroni ai metalli. Una condotta che si perforava perché la scoria nel letto di posa le faceva da catodo. Un impianto di protezione montato al contrario, che corrodeva ciò che doveva salvare. Quattro moduli di accumulatori su sei, persi per un ciclo di manutenzione mancato.
 
 Il filo è l'elettrone contato. Ogni grammo di metallo estratto, ogni micrometro di parete perduto, ogni amperora erogato da un accumulatore si riconduce a un numero di elettroni spostati, e le leggi di Faraday permettono di passare dall'uno all'altro in una riga.
 
@@ -79,7 +79,7 @@ Quanta carica serve, e quanta tensione? La prima viene da Faraday, la seconda da
 
 Che cosa succede alle specie che non partecipano? Le reazioni parassite determinano la resa di corrente, e quelle alle pareti determinano la corrosione.
 
-Le cinque domande si pongono in quest'ordine, e nei quattro episodi raccontati nel pianeta ne è stata saltata una ciascuno: la seconda nel caso del minerale di manganese, la quarta nel dimensionamento della zincatura, la prima nel montaggio dell'impianto di protezione, la terza nel recupero degli accumulatori.
+Le cinque domande si pongono in quest'ordine, e in quattro episodi raccontati nel pianeta ne è stata saltata una ciascuno: la seconda nella condotta posata sulla scoria, la quarta nel primo conto della zincatura, la prima nel montaggio dell'impianto di protezione, la terza negli accumulatori del relitto.
 
 ## Il collegamento con i pianeti vicini {#collegamento}
 
