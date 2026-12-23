@@ -11,7 +11,7 @@ fonti: M. C. Weiss et al., Nature Microbiology 1, 16116 (2016); W. Martin et al.
 c-gr: g/9.81
 ---
 
-Le stromatoliti fossili del promontorio a nord di {{colonia}}, in un calcare di 2,3 miliardi di anni, sono le tracce più antiche di vita che questo pianeta conservi.
+Le stromatoliti fossili del promontorio a nord di {{colonia}}, in un calcare di 0,7 miliardi di anni, sono le tracce più antiche di vita che questo pianeta conservi.
 
 Fra un camino alcalino e quelle strutture stanno tutti i passaggi che questo modulo mette in fila.
 
@@ -47,7 +47,7 @@ La prima riga descrive un organismo che fissava il carbonio con la via dell'acet
 |---|---|
 | anaerobio | nessun enzima per l'ossigeno |
 | chemioautotrofo | enzimi della via dell'acetil-CoA |
-| dipendente dall'idrogeno | idrogenasi con ferro e ferro-ferro |
+| dipendente dall'idrogeno | idrogenasi nichel-ferro e ferro-ferro |
 | ricco di cluster ferro-zolfo | ferredossine e proteine analoghe |
 | dipendente da nichel, cobalto, molibdeno | cofattori metallici |
 | termofilo | reverse gyrase, enzima dei termofili |
@@ -75,7 +75,7 @@ Il metodo ha tre punti deboli, discussi ampiamente in letteratura.
 
 Le prime due obiezioni spingono in direzioni opposte, e questo è il motivo per cui il risultato resta discusso: l'errore netto dipende da quale dei due effetti prevalga, e nessuno sa dirlo.
 
-Le stime successive hanno dato numeri molto diversi, da un centinaio a oltre mille famiglie, secondo i criteri adottati.
+Le stime successive hanno dato numeri molto diversi, da qualche centinaio a oltre duemila famiglie, secondo i criteri adottati.
 
 ## Che cosa manca fra il camino e le stromatoliti {#manca}
 
@@ -98,7 +98,7 @@ La soluzione proposta è un ordine preciso: prima la membrana, poi l'antiporto f
 
 ## Che cosa le stromatoliti locali aggiungono {#locali}
 
-Le strutture del promontorio hanno 2,3 miliardi di anni e mostrano laminazioni regolari di origine microbica.
+Le strutture del promontorio hanno 0,7 miliardi di anni e mostrano laminazioni regolari di origine microbica.
 
 La loro analisi isotopica dà un frazionamento del carbonio compatibile con la fotosintesi, quindi quelle comunità erano già fototrofe.
 

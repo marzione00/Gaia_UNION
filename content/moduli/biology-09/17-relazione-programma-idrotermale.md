@@ -42,7 +42,7 @@ Il quarto campo, quello meridionale, compare nella prima riga e non nella second
 
 La quarta riga ha il flusso maggiore, e il campo è inabitato: la relazione la riporta accanto alle altre perché il confronto è il risultato più istruttivo del programma.
 
-Il flusso complessivo dei quattro campi, centodieci milioni di moli all'anno, va confrontato con la stima globale del pianeta, fra tre e quattordici miliardi: i campi noti rappresentano quindi fra l'uno e il quattro per cento del totale.
+Il flusso complessivo dei quattro campi, centodieci milioni di moli all'anno, va confrontato con la stima globale del pianeta, fra tre e diciassette miliardi: i campi noti rappresentano quindi fra lo 0,6 e il 3 per cento del totale.
 
 ## La biomassa misurata {#biomassa}
 
@@ -53,7 +53,7 @@ Il flusso complessivo dei quattro campi, centodieci milioni di moli all'anno, va
 | profondo | 2,2×10⁶ | 5 800 | 1,3×10¹⁶ |
 | meridionale | 3×10³ | 3 100 | 9,3×10¹² |
 
-La colonna di destra copre quattro ordini di grandezza, e il campo con la massa di parete maggiore ha la popolazione minore.
+La colonna di destra copre quattro ordini di grandezza, e il campo con la portata maggiore ha la popolazione minore.
 
 Il confronto con la potenza disponibile chiude il quadro.
 
@@ -73,8 +73,8 @@ La relazione presenta questo come il risultato principale della quarta stagione:
 | Grandezza | {{pianeta}}, campi noti | Encelado, stime |
 |---|---|---|
 | flusso di idrogeno (mol/anno) | 1,1×10⁸ | 1-5×10⁹ |
-| energia per mole di metano (kJ) | 126-133 | 50-120 |
-| potenza disponibile (W) | 8,8×10⁴ | 1-3×10⁶ |
+| energia per mole di metano (kJ) | 127-131 | 50-120 |
+| potenza disponibile (W) | 1,1×10⁵ | 1-3×10⁶ |
 | cellule sostenibili in mantenimento | 1,1×10²¹ | 1-3×10²² |
 | biomassa osservata | 2,2×10¹⁷ cellule | ignota |
 
@@ -104,7 +104,7 @@ Perché il campo meridionale compare fra quelli individuati e non fra quelli mon
 Perché il conteggio cellulare ha dato tremila cellule per grammo, quattro ordini di grandezza meno degli altri campi, nonostante il flusso di idrogeno maggiore: il monitoraggio è stato interrotto e l'avamposto abbandonato.
 :::
 
-::: esercizio Lo 0,002 per cento [medio]
+::: esercizio Lo 0,02 per cento [medio]
 Che cosa significa che le popolazioni osservate stanno molto sotto il limite energetico?
 >>> soluzione
 Che l'energia disponibile non limita la biomassa in nessuno dei campi, quindi il fattore limitante è un altro: i candidati sono la disponibilità di azoto, fosforo e metalli, e il tempo di permanenza del fluido nei pori, troppo breve perché le cellule si moltiplichino.

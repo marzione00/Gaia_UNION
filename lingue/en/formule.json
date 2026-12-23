@@ -488,5 +488,7 @@
  "attività": "activity",
  "persa": "lost",
  "awaruite": "awaruite",
- "pirrotite": "pyrrhotite"
+ "pirrotite": "pyrrhotite",
+ "totale": "total",
+ "bio": "bio"
 }

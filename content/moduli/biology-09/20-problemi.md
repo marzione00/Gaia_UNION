@@ -103,13 +103,13 @@ $45 \times 11\times10^{-3} = 0{,}495$ moli al secondo, cioè $1{,}56\times10^{7}
 ::: esercizio Il metanogeno al limite [avanzato]
 Un metanogeno vive a 70 gradi con idrogeno a 2×10⁻⁴ bar, metano e anidride carbonica alla stessa pressione. La reazione gli rende abbastanza?
 >>> soluzione
-A 343 kelvin il termine entalpico ed entropico dà $-253{,}0 + 343 \times 0{,}4104 = -112{,}2$ chilojoule per mole. Il fattore $RT\ln 10$ vale $8{,}314\times10^{-3} \times 343 \times 2{,}303 = 6{,}57$, quindi il termine dell'idrogeno vale $-4 \times 6{,}57 \times \log_{10}(2\times10^{-4}) = +97{,}2$ chilojoule per mole.
+A 343 kelvin il termine entalpico ed entropico dà $-253{,}0 + 343 \times 0{,}4104 = -112{,}2$ chilojoule per mole. Il fattore $RT\ln 10$ vale $8{,}314\times10^{-3} \times 343 \times 2{,}303 = 6{,}57$, quindi il termine dell'idrogeno vale $-4 \times 6{,}57 \times \log_{10}(2\times10^{-4}) = +97{,}2$ chilojoule per mole. La somma vale −15 chilojoule per mole: la reazione è favorevole e rende meno della soglia di venti.
 :::
 
 ::: esercizio Il bilancio dell'idrogeno planetario [avanzato]
 Da tre campi con portate 31, 9 e 74 L/s e concentrazioni 9,4, 6,1 e 13,8 mmol/kg, stimare il flusso totale del pianeta assumendo che i campi noti siano il 2 per cento del totale.
 >>> soluzione
-I flussi dei tre campi valgono $31 \times 9{,}4\times10^{-3} = 0{,}291$, $9 \times 6{,}1\times10^{-3} = 0{,}055$ e $74 \times 13{,}8\times10^{-3} = 1{,}021$ moli al secondo, per un totale di 1,37 moli al secondo, cioè $4{,}3\times10^{7}$ moli all'anno.
+I flussi dei tre campi valgono $31 \times 9{,}4\times10^{-3} = 0{,}291$, $9 \times 6{,}1\times10^{-3} = 0{,}055$ e $74 \times 13{,}8\times10^{-3} = 1{,}021$ moli al secondo, per un totale di 1,37 moli al secondo, cioè $4{,}3\times10^{7}$ moli all'anno. Se sono il 2 per cento del totale, il pianeta ne produce $2{,}2\times10^{9}$ all'anno.
 :::
 
 ::: esercizio Energia contro biomassa [avanzato]

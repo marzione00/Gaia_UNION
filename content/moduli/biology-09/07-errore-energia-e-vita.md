@@ -122,7 +122,7 @@ Le righe dell'azoto e del fosforo sono quelle che contano, perché la serpentini
 | Pagus Urtalha | 4,0×10³ | 2,8×10² | 2,8×10²¹ |
 | meridionale | 2,3×10³ | 2,8×10² | 2,8×10²¹ |
 
-La colonna di destra si ottiene dal fosforo, che risulta il limitante in tutti e tre i casi: una cellula contiene circa $10^{-16}$ moli di fosforo, quindi $2{,}8\times10^{2}$ moli all'anno ne sostengono $2{,}8\times10^{18}$ nuove all'anno.
+La colonna di destra si ottiene dal fosforo, che risulta il limitante nei primi due casi e quasi alla pari con l'azoto nel terzo: una cellula contiene circa $10^{-16}$ moli di fosforo, quindi $2{,}8\times10^{2}$ moli all'anno ne sostengono $2{,}8\times10^{18}$ nuove all'anno.
 
 Il numero va confrontato con la popolazione stazionaria attraverso il tempo di generazione: con generazioni di mille anni, una produzione di $2{,}8\times10^{18}$ cellule all'anno sostiene una popolazione di $2{,}8\times10^{21}$.
 
@@ -132,7 +132,7 @@ Il numero va confrontato con la popolazione stazionaria attraverso il tempo di g
 | Pagus Urtalha | 1,8×10¹⁹ | 2,8×10²¹ | 1,1×10¹⁷ |
 | meridionale | 6,5×10²⁰ | 2,8×10²¹ | 9,3×10¹² |
 
-Nessuno dei due limiti spiega le popolazioni osservate, che stanno tre o più ordini di grandezza sotto entrambi.
+Nessuno dei due limiti spiega le popolazioni osservate, che stanno due o più ordini di grandezza sotto entrambi.
 
 Il registro dei camini annota la conclusione, scomoda e onesta: nel campo meridionale il fosforo è scarsissimo in concentrazione, e il conto sul flusso annuo lo nasconde, perché una concentrazione bassa impedisce l'assorbimento anche quando il flusso totale è grande.
 

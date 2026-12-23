@@ -167,13 +167,13 @@ La prima riga mostra l'anomalia: la crosta giovane emette per conduzione molto m
 
 L'unico meccanismo candidato era la circolazione dell'acqua nelle fratture, che trasporta calore per convezione invece che per conduzione.
 
-Il bilancio globale dava, per l'intero sistema delle dorsali terrestri, una potenza mancante di circa $1{,}1\times10^{13}$ watt, cioè un terzo del flusso geotermico totale del pianeta.
+Il bilancio globale dava, per l'intero sistema delle dorsali terrestri, una potenza mancante di circa $1{,}1\times10^{13}$ watt, cioè un quarto del flusso geotermico totale del pianeta.
 
 Una quantità così grande di calore trasportata dall'acqua implica un volume di fluido imponente: con un salto termico di trecento gradi e la capacità termica dell'acqua, la portata necessaria risulta
 
 $$Q = \frac{1{,}1\times10^{13}}{4\,200 \times 300} = 8{,}7\times10^{6} \ \text{kg/s} ,$$
 
-cioè l'equivalente di due o tre dei maggiori fiumi terrestri che attraversano la crosta oceanica in continuazione.
+cioè circa metà della portata del Mississippi, che attraversa la crosta oceanica in continuazione.
 
 La spedizione del 1977 andò quindi a cercare dove quell'acqua uscisse, e la risposta fu più interessante della domanda.
 

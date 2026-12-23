@@ -5700,8 +5700,8 @@
      "I moduli partono dalla scoperta dei camini e dalla distinzione fra fumarole nere e camini alcalini, passano alla serpentinizzazione, alla chemiosintesi e al calcolo dell'energia della metanogenesi fuori dalle condizioni standard. La seconda metà riguarda le ipotesi sull'origine del metabolismo: il mondo a ferro e zolfo, i gradienti naturali di protoni, la via dell'acetil-CoA e l'ultimo antenato comune. In chiusura, quattordici problemi distribuiti su tre livelli."
     ]
    },
-   "parole": 22424,
-   "autovalutazione": 3823,
+   "parole": 22492,
+   "autovalutazione": 3858,
    "moduli": [
     {
      "id": "m01",
@@ -5710,7 +5710,7 @@
      "tipo": "capitolo",
      "livello": "base",
      "minuti": 55,
-     "parole": 1722,
+     "parole": 1718,
      "autovalutazione": 173,
      "esercizi": 3,
      "sezioni": [
@@ -5746,7 +5746,7 @@
      "tipo": "capitolo",
      "livello": "applica",
      "minuti": 60,
-     "parole": 1618,
+     "parole": 1619,
      "autovalutazione": 141,
      "esercizi": 3,
      "sezioni": [
@@ -5783,7 +5783,7 @@
      "tipo": "capitolo",
      "livello": "approfondisci",
      "minuti": 65,
-     "parole": 1877,
+     "parole": 1876,
      "autovalutazione": 198,
      "esercizi": 3,
      "sezioni": [
@@ -5819,7 +5819,7 @@
      "tipo": "esperimento",
      "livello": "base",
      "minuti": 50,
-     "parole": 1034,
+     "parole": 1036,
      "autovalutazione": 198,
      "esercizi": 3,
      "sezioni": [
@@ -5849,8 +5849,8 @@
      "tipo": "dati",
      "livello": "applica",
      "minuti": 45,
-     "parole": 1303,
-     "autovalutazione": 186,
+     "parole": 1330,
+     "autovalutazione": 188,
      "esercizi": 3,
      "sezioni": [
       "campionare",
@@ -5911,7 +5911,7 @@
      "tipo": "errore",
      "livello": "applica",
      "minuti": 40,
-     "parole": 1151,
+     "parole": 1158,
      "autovalutazione": 169,
      "esercizi": 3,
      "sezioni": [
@@ -6066,8 +6066,8 @@
      "tipo": "stima",
      "livello": "applica",
      "minuti": 40,
-     "parole": 821,
-     "autovalutazione": 138,
+     "parole": 826,
+     "autovalutazione": 139,
      "esercizi": 3,
      "sezioni": [
       "generale",
@@ -6246,7 +6246,7 @@
      "tipo": "relazione",
      "livello": "approfondisci",
      "minuti": 45,
-     "parole": 845,
+     "parole": 844,
      "autovalutazione": 181,
      "esercizi": 3,
      "sezioni": [
@@ -6344,8 +6344,8 @@
      "tipo": "problemi",
      "livello": "applica",
      "minuti": 70,
-     "parole": 766,
-     "autovalutazione": 588,
+     "parole": 798,
+     "autovalutazione": 620,
      "esercizi": 14,
      "sezioni": [
       "come",

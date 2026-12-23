@@ -133,7 +133,7 @@ La prima riga rappresenta il sessanta per cento del costo della campagna, e il d
 
 **Terzo modo.** Esercitarsi su pareti di prova, cioè su depositi di travertino secco ricostruiti in vasca, prima di ogni immersione.
 
-Il terzo modo è quello che la squadra ha adottato per prima, con un risultato misurabile: nelle ultime otto immersioni la rottura di elettrodi è scesa da cinque su dieci a due su tredici.
+Il terzo modo è quello che la squadra ha adottato per prima, con un risultato misurabile: nelle ultime tredici immersioni la rottura di elettrodi è scesa da cinque su dieci a due su tredici.
 
 ## Che cosa la campagna ha lasciato in sospeso {#sospeso}
 

@@ -161,7 +161,7 @@ Il disco ha spessore di 0,4 millimetri e porosità del venti per cento, misurata
 | valore previsto dalla differenza di pH | 224 mV |
 | rapporto | 88 % |
 | corrente di cortocircuito | 14 µA/cm² |
-| resistenza interna | 2,4 kΩ·cm² |
+| resistenza interna | 14 kΩ·cm² |
 
 La differenza fra potenziale misurato e previsto, del dodici per cento, misura la permeabilità del disco ai protoni, analogamente a quanto le misure in posto hanno trovato per le pareti naturali.
 
