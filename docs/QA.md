@@ -1,4 +1,4 @@
-# Collaudo GAIA 3.0.0, prima tappa delle due lingue
+# Collaudo GAIA 3.0.0, le due lingue
 
 Eseguito il 22 dicembre 2026 sul ramo `feat/3.0.0-bilingue`, costruito sopra la 2.8.0 (pull request #134), con Node.js 22.
 
