@@ -47,9 +47,9 @@ Sia $S$ la portata spurgata e $y$ la frazione molare d'inerte in quella corrente
 
 $$yS = I \qquad \Longrightarrow \qquad S = \frac{I}{y} .$$
 
-Con l'inerte al due per cento dell'alimentazione e $y = 0{,}20$, lo spurgo vale dieci volte la portata d'inerte entrante; con $y = 0{,}05$ ne vale venti. La frazione di reagente utile persa nello spurgo è $S(1-y)$, cioè $I(1-y)/y$: tanto minore quanto più alta è la concentrazione d'inerti che si accetta nel circuito. Da qui il compromesso: $y$ grande significa poco prodotto buttato via e un reattore diluito; $y$ piccolo significa un reattore pulito e molto reagente sprecato.
+Con $y = 0{,}20$, lo spurgo vale cinque volte la portata d'inerte entrante; con $y = 0{,}05$ ne vale venti. La quantità di reagente utile persa nello spurgo è $S(1-y)$, cioè $I(1-y)/y$: tanto minore quanto più alta è la concentrazione d'inerti che si accetta nel circuito. Da qui il compromesso: $y$ grande significa poco prodotto buttato via e un reattore diluito; $y$ piccolo significa un reattore pulito e molto reagente sprecato.
 
-Ingrid mostra la valvoletta. «Chi l'ha installata ha risolto questa disuguaglianza una volta per tutte, e poi ha saldato il diametro del foro. Nel forno nuovo la valvola è regolabile, e si regola ogni settimana.»
+Ingrid mostra la valvoletta. «Chi l'ha installata ha risolto questo compromesso una volta per tutte, e poi ha saldato il diametro del foro. Nel forno nuovo la valvola è regolabile, e si regola ogni settimana.»
 
 ## Perché le rese si moltiplicano {#moltiplicano}
 

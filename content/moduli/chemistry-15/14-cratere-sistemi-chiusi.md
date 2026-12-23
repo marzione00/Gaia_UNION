@@ -13,7 +13,7 @@ fonti: J. P. Severinghaus, W. S. Broecker, W. F. Dempster, T. MacCallum, M. Wahl
 
 A nord della colonia, in mezzo alla piana, c'è un cratere largo una quarantina di metri e profondo quattro, con il bordo ancora netto: segno che è recente. Sul bordo sono sparsi frammenti di ferro e nichel, resti del corpo che lo ha scavato, grande forse un paio di metri. Ingrid Solbakken ci porta i ragazzi più grandi e comincia da un'osservazione: questo cratere è una delle pochissime cose che su {{pianeta}} entrano dall'esterno.
 
-Senz'aria, il pianeta non perde gas e non ne riceve; l'acqua è quella intrappolata nelle rocce; i metalli sono quelli che c'erano. Dal punto di vista di un bilancio di materia, il pianeta è un sistema chiuso, e i crateri sono gli unici ingressi: qualche tonnellata di meteoriti all'anno su tutta la superficie, una quantità trascurabile rispetto a qualunque cosa la colonia faccia.
+Senz'aria, il pianeta non perde gas e non ne riceve; l'acqua è quella intrappolata nelle rocce; i metalli sono quelli che c'erano. Dal punto di vista di un bilancio di materia, il pianeta è un sistema chiuso, e i crateri sono gli unici ingressi: forse qualche decina di migliaia di tonnellate di meteoriti e polvere all'anno su tutta la superficie, meno di un decimo di grammo per metro quadrato, una quantità trascurabile rispetto a qualunque cosa la colonia faccia.
 
 ## Il ponte {#ponte}
 

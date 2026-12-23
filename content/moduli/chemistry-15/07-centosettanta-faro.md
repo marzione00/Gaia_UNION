@@ -7,7 +7,7 @@ livello: base
 minuti: 35
 luogo: sito:faro
 concetti: rese superiori al cento per cento; resa teorica, effettiva e percentuale; purezza e ricristallizzazione; perdite di prodotto
-fonti: A. I. Vogel, Vogel's Textbook of Practical Organic Chemistry, 5ª edizione, Longman, 1989, sezione 2.24; IUPAC, Compendium of Chemical Terminology (Gold Book), voce «stoichiometric yield»; Libro della galassia, capitolo «Resa e bilanci di materia», sezione «Interpretare rese anomale»
+fonti: A. I. Vogel, Vogel's Textbook of Practical Organic Chemistry, 5ª edizione, Longman, 1989, sezione 2.24; IUPAC, Compendium of Chemical Terminology (Gold Book), voce «stoichiometric yield»; Libro della galassia, capitolo «Resa e bilanci di materia», sezione «Errori frequenti»
 ---
 ## L'annotazione {#annotazione}
 
@@ -31,7 +31,7 @@ Il rapporto fra le due masse molari, $287{,}54/161{,}44 = 1{,}78$, è esattament
 
 ## La seconda annotazione {#seconda}
 
-Il custode ha poi ripetuto la preparazione e, per sicurezza, ha messo i cristalli in stufa a centodieci gradi fino a massa costante. Questa volta ha pesato 12,1 grammi, e la resa, calcolata sull'anidro, è risultata del 98 per cento. Il risultato è coerente con il primo: l'eptaidrato, scaldato, perde l'acqua di cristallizzazione e lascia il sale anidro, bianco e opaco.
+Il custode ha poi ripetuto la preparazione e, per sicurezza, ha messo i cristalli in un piccolo forno a trecento gradi fino a massa costante. Questa volta ha pesato 12,1 grammi, e la resa, calcolata sull'anidro, è risultata del 98 per cento. Il risultato è coerente con il primo: l'eptaidrato, scaldato, perde l'acqua di cristallizzazione e lascia il sale anidro, bianco e opaco.
 
 I due lotti sono quindi equivalenti dal punto di vista della sostanza utile, e differiscono per l'acqua. Per le serre la differenza conta: chi dosa il solfato di zinco nella soluzione nutritiva deve sapere quale dei due ha in mano, perché un grammo d'eptaidrato contiene soltanto 0,56 grammi di sale. Nel registro, da allora, accanto a ogni massa c'è la formula completa del prodotto pesato.
 
@@ -43,7 +43,7 @@ Il caso opposto, una resa molto bassa, ha cause altrettanto comuni: un prodotto 
 
 ## La correzione nel registro {#correzione}
 
-La riga del registro è stata corretta così: cinque grammi di zinco, resa teorica 22,0 grammi di $\mathrm{ZnSO_4 \cdot 7\,H_2O}$, resa effettiva 21,5 grammi, resa 97,7 per cento, prodotto non essiccato in stufa. Tre righe sotto, la preparazione successiva riporta la stessa resa riferita all'anidro. Il custode ha aggiunto una nota per chi verrà dopo di lui: la massa da sola non dice nulla finché non si sa di che cosa è la massa.
+La riga del registro è stata corretta così: cinque grammi di zinco, resa teorica 22,0 grammi di $\mathrm{ZnSO_4 \cdot 7\,H_2O}$, resa effettiva 21,5 grammi, resa 97,7 per cento, prodotto non essiccato in forno. Tre righe sotto, la preparazione successiva riporta la stessa resa riferita all'anidro. Il custode ha aggiunto una nota per chi verrà dopo di lui: la massa da sola non dice nulla finché non si sa di che cosa è la massa.
 
 ## Il conto dell'acqua perduta {#acqua}
 

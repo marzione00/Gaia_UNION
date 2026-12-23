@@ -1,7 +1,7 @@
 ---
 id: m20
 titolo: Problemi
-sottotitolo: Diciassette problemi su tre livelli, dalle rese percentuali alle rese sopra il cento per cento, da conversione e selettività alle catene di passaggi, dai bilanci di materia con riciclo e spurgo all'economia atomica e al fattore E, con i numeri degli impianti di {{colonia}}
+sottotitolo: Diciotto problemi su tre livelli, dalle rese percentuali alle rese sopra il cento per cento, da conversione e selettività alle catene di passaggi, dai bilanci di materia con riciclo e spurgo all'economia atomica e al fattore E, con i numeri degli impianti di {{colonia}}
 tipo: problemi
 livello: applica
 minuti: 90

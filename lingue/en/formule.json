@@ -409,5 +409,13 @@
  "rame:": "copper:",
  "idrogeno:": "hydrogen:",
  "azoto:": "nitrogen:",
- "ossigeno:": "oxygen:"
+ "ossigeno:": "oxygen:",
+ "resa percentuale": "percentage yield",
+ "resa effettiva": "actual yield",
+ "resa teorica": "theoretical yield",
+ "per cento": "per cent",
+ "massa molare del prodotto": "molar mass of the product",
+ "somma delle masse molari dei reagenti": "sum of the molar masses of the reactants",
+ "coulomb": "coulombs",
+ "metri cubi": "cubic metres"
 }

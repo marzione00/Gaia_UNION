@@ -26,13 +26,13 @@ $$\mathrm{2\,H_2O \longrightarrow 2\,H_2 + O_2} ,$$
 
 e l'idrogeno torna al forno. Il bilancio complessivo è semplice: l'idrogeno gira in circolo e non compare, e ciò che resta è l'ilmenite che diventa ferro, biossido di titanio e ossigeno. Per ogni mole d'ossigeno servono due moli d'ilmenite, cioè 303,4 grammi di minerale puro, e si ottengono 111,7 grammi di ferro e 159,8 di biossido di titanio.
 
-L'energia minima la impone l'elettrolisi: scindere una mole d'acqua richiede almeno 286 kilojoule, e per una mole d'ossigeno ne servono due, cioè 572. Per un chilogrammo d'ossigeno, 31 250 moli, servono 62 500 moli d'acqua, e il minimo è {{oss|2}} kilowattora. Il forno, in più, va tenuto a novecento gradi, e l'impianto reale consuma dal doppio al triplo del minimo.
+L'energia minima la impone l'elettrolisi: scindere una mole d'acqua richiede almeno 286 kilojoule, e per una mole d'ossigeno ne servono due, cioè 572. Per un chilogrammo d'ossigeno, 31,25 moli, servono 62,5 moli d'acqua, e il minimo è {{oss|2}} kilowattora. Il forno, in più, va tenuto a novecento gradi, e l'impianto reale consuma dal doppio al triplo del minimo.
 
 ## La seconda strada: l'elettrolisi del fuso {#fuso}
 
 La strada alternativa salta i passaggi intermedi. Il minerale viene fuso in un bagno a milleseicento gradi, e una corrente continua decompone gli ossidi direttamente: all'anodo si libera ossigeno gassoso, al catodo si raccoglie una lega di ferro e silicio fusa. Sulla Terra il metodo è stato sviluppato per l'acciaio e provato in laboratorio proprio pensando al suolo lunare; il problema più difficile è l'anodo, che a quella temperatura e immerso nell'ossigeno nascente si consuma in fretta, a meno di usare leghe speciali che formano uno strato protettivo.
 
-L'energia minima si calcola dalle entalpie di formazione degli ossidi. Per l'ossido di ferro, $\mathrm{Fe_2O_3}$, la decomposizione richiede 824 kilojoule per mole, che liberano una mole e mezza d'ossigeno: 549 kilojoule per mole d'ossigeno, cioè 4,77 kilowattora per chilogrammo. Per la silice, più stabile, il minimo è circa una volta e mezza maggiore. Il bagno fuso, inoltre, va portato e tenuto a milleseicento gradi, e questa è la voce che decide.
+L'energia minima si calcola dalle entalpie di formazione degli ossidi. Per l'ossido di ferro, $\mathrm{Fe_2O_3}$, la decomposizione richiede 824 kilojoule per mole, che liberano una mole e mezza d'ossigeno: 549 kilojoule per mole d'ossigeno, cioè 4,77 kilowattora per chilogrammo. Per la silice, più stabile, il minimo è più di una volta e mezza quello dell'ossido di ferro. Il bagno fuso, inoltre, va portato e tenuto a milleseicento gradi, e questa è la voce che decide.
 
 ## Il confronto {#confronto}
 
@@ -40,13 +40,13 @@ L'energia minima si calcola dalle entalpie di formazione degli ossidi. Per l'oss
 |---|---|---|
 | passaggi | tre | uno |
 | temperatura | 900 gradi | 1600 gradi |
-| energia minima per kg d'ossigeno | 4,97 kWh | da 4,8 a 7 kWh |
+| energia minima per kg d'ossigeno | 4,97 kWh | da 4,8 a 8 kWh |
 | resa complessiva attuale | 30 per cento | ignota, stimata alta |
 | minerale per kg d'ossigeno | 31 kg | da 4 a 10 kg |
 | sottoprodotti | ferro e biossido di titanio puliti | lega di ferro e silicio |
 | parti critiche | letto del forno, separatore | anodo |
 
-Il dato che colpisce la classe è il minerale: la strada attuale ne consuma dieci volte tanto, perché lavora solo sull'ilmenite, usa solo l'ossigeno che l'idrogeno riesce a strappare e ha una resa complessiva bassa. L'elettrolisi del fuso attacca tutti gli ossidi del minerale, compresa la silice, e in linea di principio può estrarre buona parte dell'ossigeno contenuto nella roccia, che è circa il 40 per cento della sua massa.
+Il dato che colpisce la classe è il minerale: la strada attuale ne consuma da tre a otto volte tanto, perché lavora solo sull'ilmenite, usa solo l'ossigeno che l'idrogeno riesce a strappare e ha una resa complessiva bassa. L'elettrolisi del fuso attacca tutti gli ossidi del minerale, compresa la silice, e in linea di principio può estrarre buona parte dell'ossigeno contenuto nella roccia, che è circa il 40 per cento della sua massa.
 
 ## Che cosa pesa davvero {#pesa}
 

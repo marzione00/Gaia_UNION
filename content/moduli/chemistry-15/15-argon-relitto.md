@@ -15,7 +15,7 @@ L'impianto che produce il propellente dei veicoli di {{colonia}} è stato montat
 
 ## Primo giorno: il calo {#primo}
 
-Yusra Baran, la tecnica di turno, porta a Ingrid Solbakken quattro mesi di registrazioni. La conversione per passaggio, che all'avvio era del 20 per cento, è scesa gradualmente al 13, e la produzione giornaliera di propellente è calata con lei. Nessun allarme è mai suonato, perché ogni settimana la differenza è di qualche decimo di punto.
+Yusra Baran, la tecnica di turno, porta a Ingrid Solbakken tre mesi di registrazioni. La conversione per passaggio, che all'avvio era del 20 per cento, è scesa gradualmente al 13, e la produzione giornaliera di propellente è calata con lei. Nessun allarme è mai suonato, perché ogni settimana la differenza è di qualche decimo di punto.
 
 Le ipotesi in campo sono tre: il catalizzatore invecchiato, una perdita di calore, un guasto al compressore. Ingrid ne aggiunge una quarta e chiede l'analisi del gas che circola nel riciclo.
 
@@ -29,19 +29,19 @@ L'argon, però, attraversa il reattore intatto, resta in fase gassosa al condens
 
 ## Terzo giorno: il conto {#terzo}
 
-Ingrid fa con Yusra il conto che spiega i quattro mesi, e poi lo rifà in classe per gli studenti di Elif Karaca.
+Ingrid fa con Yusra il conto che spiega i tre mesi, e poi lo rifà in classe per gli studenti di Elif Karaca.
 
 Il circuito contiene circa 2000 moli di gas. L'alimentazione fresca porta 100 moli all'ora di idrogeno utile e 0,3 moli all'ora d'argon. Senza spurgo, l'argon si accumula tutto: dopo cento ore ce ne sono trenta moli, l'1,5 per cento; dopo mille ore, trecento moli, il 15 per cento; dopo duemila ore, circa tre mesi, il 30 per cento.
 
-L'effetto sulla conversione segue dalla pressione parziale. Se un terzo del gas è argon, l'idrogeno che arriva al catalizzatore è un terzo in meno a parità di pressione totale, e la velocità della reazione scende di conseguenza. I numeri del registro, 20 per cento di conversione all'avvio e 13 adesso, stanno quasi nel rapporto di due a tre, vicino al rapporto fra il gas utile di allora e quello di oggi.
+L'effetto sulla conversione segue dalla pressione parziale. Se un terzo del gas è argon, l'idrogeno che arriva al catalizzatore è un terzo in meno a parità di pressione totale, e la velocità della reazione scende di conseguenza. I numeri del registro, 20 per cento di conversione all'avvio e 13 adesso, stanno quasi nel rapporto di tre a due, vicino al rapporto fra il gas utile di allora e quello di oggi.
 
-Gli studenti chiedono perché il calo sia stato graduale invece che improvviso. Ingrid risponde con la forma della curva: l'argon entra a portata costante, quindi la sua frazione cresce quasi linearmente, e una grandezza che cambia dello 0,3 per cento alla settimana resta sotto la soglia di qualunque allarme per mesi. È il tipo di guasto che solo un bilancio trova.
+Gli studenti chiedono perché il calo sia stato graduale invece che improvviso. Ingrid risponde con la forma della curva: l'argon entra a portata costante, quindi la sua frazione cresce quasi linearmente, e una conversione che cala di mezzo punto alla settimana resta sotto la soglia di qualunque allarme per mesi. È il tipo di guasto che solo un bilancio trova.
 
 ## Quarto giorno: la valvola {#quarto}
 
 La squadra va al relitto e risale la linea di ritorno. La valvola di spurgo c'è, con la sua targhetta, e il volantino gira; a valle, però, il tubo finisce in un tappo cieco saldato. Nelle registrazioni dei lavori di dodici anni fa compare la riga che spiega tutto: il tubo di scarico doveva essere portato fuori dalla galleria, il lavoro era stato rinviato, e la valvola era stata chiusa e tappata «in attesa».
 
-Nessuno, nei dodici anni successivi, ha avuto motivo di riaprirla: l'impianto funzionava, e la conversione dei primi anni era alta perché l'argon stava ancora salendo.
+Nessuno, nei dodici anni successivi, ha avuto motivo di riaprirla: fino a quest'anno l'impianto lavorava a cicli di poche settimane, e a ogni fermata il circuito veniva svuotato e l'argon se ne andava con tutto il resto. Da tre mesi lavora senza interruzioni, e l'argon ha avuto il tempo di salire.
 
 ## Quinto giorno: il prezzo {#quinto}
 

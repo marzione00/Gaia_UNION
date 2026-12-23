@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.868.467 parole, di cui 426.984 negli esercizi e nelle domande di autovalutazione (15%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.868.528 parole, di cui 426.984 negli esercizi e nelle domande di autovalutazione (15%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -55,7 +55,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 62. Soluzioni e concentrazione | 20 | 18 | 6 | 22.276 | 14% | 66 | 900 |
 | 63. Solubilità ed equilibrio eterogeneo | 20 | 18 | 6 | 22.407 | 12% | 65 | 900 |
 | 64. Stechiometria e reagente limitante | 20 | 18 | 6 | 22.267 | 15% | 68 | 895 |
-| 65. Resa e bilanci di materia | 20 | 18 | 6 | 22.219 | 13% | 59 | 945 |
+| 65. Resa e bilanci di materia | 20 | 18 | 6 | 22.280 | 13% | 59 | 945 |
 | 66. Termochimica e calorimetria | 20 | 18 | 6 | 22.830 | 12% | 63 | 945 |
 | 67. Velocità di reazione | 20 | 18 | 6 | 22.009 | 12% | 65 | 945 |
 | 68. Temperatura e attivazione | 20 | 18 | 6 | 22.215 | 12% | 67 | 945 |
@@ -1564,17 +1564,17 @@ Concetti: resa teorica, effettiva e percentuale; perdite di prodotto; rese super
 | 04 | Tre filtrazioni e un grammo che manca | Esperimento sul campo | Base | 50 | 1046 | 89 | Domus vitreae Rito |
 | 05 | Sei mesi di quaderno di marcia | Lettura di dati | Applica | 45 | 1097 | 104 | Bolis Elmar |
 | 06 | La catena dei secchi | Analogia guidata | Base | 35 | 1067 | 126 | Spelunca Silton |
-| 07 | Il centosettantaquattro per cento del faro | Errore del colono | Base | 35 | 965 | 104 | Pharus Rael |
+| 07 | Il centosettantaquattro per cento del faro | Errore del colono | Base | 35 | 967 | 104 | Pharus Rael |
 | 08 | Portare più idrogeno o portare il separatore | Dialogo | Applica | 40 | 1004 | 148 | Castrum primae expeditionis |
-| 09 | Le formule del riciclo, ricavate | Dimostrazione | Approfondisci | 50 | 1129 | 143 | Excubitorium Moten |
-| 10 | Due strade per l'ossigeno | Caso della colonia | Applica | 50 | 939 | 84 | Fodina Dura |
+| 09 | Le formule del riciclo, ricavate | Dimostrazione | Approfondisci | 50 | 1120 | 143 | Excubitorium Moten |
+| 10 | Due strade per l'ossigeno | Caso della colonia | Applica | 50 | 947 | 84 | Fodina Dura |
 | 11 | Misurare l'acqua che non si vede | Biografia di uno strumento | Applica | 45 | 1012 | 91 | Excubitorium Elto |
-| 12 | Quanta roccia pesa un secolo di respiro | Stima di Fermi | Applica | 40 | 997 | 97 | Monolithus Norul |
+| 12 | Quanta roccia pesa un secolo di respiro | Stima di Fermi | Applica | 40 | 998 | 97 | Monolithus Norul |
 | 13 | Quando lo scarto diventò un numero | Storia di una scoperta | Base | 40 | 1034 | 100 | Domus vitreae Solmo |
-| 14 | Il bilancio di un mondo chiuso | Ponte fra discipline | Approfondisci | 50 | 1013 | 138 | Crater Gisil |
-| 15 | Cinque giorni per un gas che non reagiva | Cronaca della colonia | Applica | 40 | 1003 | 102 | Naufragium Orara |
+| 14 | Il bilancio di un mondo chiuso | Ponte fra discipline | Approfondisci | 50 | 1029 | 138 | Crater Gisil |
+| 15 | Cinque giorni per un gas che non reagiva | Cronaca della colonia | Applica | 40 | 1029 | 102 | Naufragium Orara |
 | 16 | Le parole della resa | Glossario ragionato | Base | 25 | 975 | 76 | base delle stazioni |
-| 17 | Due cristallizzazioni e il prezzo della purezza | Relazione di campo | Applica | 50 | 1036 | 74 | Fodina Verca |
+| 17 | Due cristallizzazioni e il prezzo della purezza | Relazione di campo | Applica | 50 | 1053 | 74 | Fodina Verca |
 | 18 | Dove la resa smette di dire la verità | Modello e limiti | Approfondisci | 45 | 954 | 127 | Polygona Osler |
 | 19 | Sintesi della resa e dei bilanci | Sintesi | Base | 25 | 980 | 78 | Vena Velcor |
 | 20 | Problemi | Banca di problemi | Applica | 90 | 1124 | 950 | base delle stazioni |

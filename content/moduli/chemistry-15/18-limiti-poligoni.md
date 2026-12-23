@@ -41,7 +41,7 @@ Infine, alcune rese sono basse per ragioni che nessuna tecnica può rimuovere. U
 
 ## La regola pratica {#regola}
 
-Ingrid riassume per Elif, che riporterà la discussione in classe. Un indicatore serve a confrontare due alternative, e certifica nulla sulla bontà di un processo preso da solo. Prima di usarne uno conviene chiedersi che cosa lascia fuori, e prima di confrontare due numeri conviene verificare che siano calcolati sulla stessa base. Tomasz aggiunge l'osservazione finale, guardando la crosta: i poligoni sembrano uguali e nessuno è identico a un altro, e un numero che li descrivesse tutti con la stessa cifra nasconderebbe proprio ciò che li rende interessanti.
+Ingrid riassume per Elif, che riporterà la discussione in classe. Un indicatore serve a confrontare due alternative, e dice poco sulla bontà di un processo preso da solo. Prima di usarne uno conviene chiedersi che cosa lascia fuori, e prima di confrontare due numeri conviene verificare che siano calcolati sulla stessa base. Tomasz aggiunge l'osservazione finale, guardando la crosta: i poligoni sembrano uguali e nessuno è identico a un altro, e un numero che li descrivesse tutti con la stessa cifra nasconderebbe proprio ciò che li rende interessanti.
 
 ## Domande {#esercizi}
 

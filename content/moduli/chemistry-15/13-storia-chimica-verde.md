@@ -29,7 +29,7 @@ Elif fa notare la conseguenza inattesa: l'acido cloridrico raccolto, che prima e
 
 La soluzione definitiva arrivò dall'altra direzione. Nel 1861 il chimico industriale belga Ernest Solvay affrontò il problema della soda con una strada diversa: una torre alta ventiquattro metri in cui l'anidride carbonica gorgogliava in una salamoia satura d'ammoniaca, e il bicarbonato di sodio, poco solubile, precipitava. Scaldandolo si otteneva la soda, e l'anidride carbonica liberata tornava nella torre; l'ammoniaca, recuperata trattando con calce la soluzione residua, tornava anch'essa.
 
-Gli unici ingressi importanti del processo sono sale, calcare ed energia termica, e l'unico sottoprodotto importante è il cloruro di calcio. L'ammoniaca, che pure è la sostanza chiave, resta fuori dal bilancio complessivo perché gira in circolo. È il riciclo visto nei capitoli, applicato su scala industriale per necessità economica, dato che l'ammoniaca costava cara. Negli anni Ottanta dell'Ottocento la soda Leblanc costava il 70 per cento in più di quella Solvay, e verso il 1890 il processo Solvay dominava la produzione mondiale.
+Gli unici ingressi importanti del processo sono sale, calcare ed energia termica, e l'unico sottoprodotto importante è il cloruro di calcio. L'ammoniaca, che pure è la sostanza chiave, resta fuori dal bilancio complessivo perché gira in circolo. È il riciclo visto nei moduli, applicato su scala industriale per necessità economica, dato che l'ammoniaca costava cara. Negli anni Ottanta dell'Ottocento la soda Leblanc costava il 70 per cento in più di quella Solvay, e verso il 1890 il processo Solvay dominava la produzione mondiale.
 
 ## L'economia atomica {#economia}
 

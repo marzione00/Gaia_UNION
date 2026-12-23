@@ -47,7 +47,7 @@ Nella seconda parte i gruppi purificano venti grammi di nitrato di potassio grez
 
 Il calcolo della perdita è immediato. A zero gradi, venti millilitri d'acqua trattengono $0{,}13 \times 20 = 2{,}6$ grammi di nitrato di potassio: quella parte resta nelle acque madri, la soluzione che si separa dai cristalli. Il recupero massimo è quindi $(20 - 2{,}6)/20 = 87$ per cento, e nessuna tecnica di filtrazione può superarlo. I gruppi ottengono fra 16,1 e 17,1 grammi, cioè fra l'81 e l'86 per cento.
 
-Qui la perdita è chimica nel senso che dipende dalla solubilità, ed è prevedibile prima di cominciare. Si riduce usando meno acqua, raffreddando di più, oppure recuperando il sale dalle acque madri con una seconda cristallizzazione dopo averle concentrate. Nelle serre di {{colonia}} le acque madri di tutti i lotti vengono riunite, concentrate e rimesse in circolo: è il riciclo visto nei capitoli, applicato a un solvente invece che a un gas.
+Qui la perdita è chimica nel senso che dipende dalla solubilità, ed è prevedibile prima di cominciare. Si riduce usando meno acqua, raffreddando di più, oppure recuperando il sale dalle acque madri con una seconda cristallizzazione dopo averle concentrate. Nelle serre di {{colonia}} le acque madri di tutti i lotti vengono riunite, concentrate e rimesse in circolo: è il riciclo visto nei moduli, applicato a un solvente invece che a un gas.
 
 ## Che cosa si impara {#conclusioni}
 
