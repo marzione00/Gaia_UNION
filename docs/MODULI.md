@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.868.116 parole, di cui 426.940 negli esercizi e nelle domande di autovalutazione (15%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.868.148 parole, di cui 426.954 negli esercizi e nelle domande di autovalutazione (15%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -121,9 +121,9 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 113. Interferenza e interferometri | 18 | 16 | 6 | 22.508 | 13% | 72 | 695 |
 | 114. Diffrazione e potere risolutivo | 18 | 16 | 6 | 22.365 | 13% | 73 | 720 |
 | 115. Radiazione termica e luce delle stelle | 18 | 16 | 6 | 22.393 | 13% | 74 | 725 |
-| 116. Legge di Gauss: gusci, pianeti e condensatori | 18 | 16 | 6 | 22.533 | 13% | 68 | 720 |
+| 116. Legge di Gauss: gusci, pianeti e condensatori | 18 | 16 | 6 | 22.562 | 13% | 68 | 720 |
 | 117. Particelle cariche nei campi magnetici | 18 | 16 | 6 | 22.537 | 14% | 66 | 720 |
-| 118. Correnti, dipoli e dinamo dei pianeti | 18 | 16 | 6 | 22.556 | 13% | 65 | 720 |
+| 118. Correnti, dipoli e dinamo dei pianeti | 18 | 16 | 6 | 22.559 | 13% | 65 | 720 |
 | 119. Induzione, circuiti oscillanti e radio | 18 | 16 | 6 | 22.324 | 13% | 65 | 720 |
 | 120. Equazioni di Maxwell e magnetismo della materia | 18 | 16 | 6 | 22.366 | 13% | 66 | 720 |
 | 121. Relatività ristretta | 18 | 16 | 6 | 22.344 | 13% | 78 | 720 |
@@ -3367,15 +3367,15 @@ Concetti: flusso di un campo; legge di Gauss; conduttori e gabbia di Faraday; po
 | 05 | Il condensatore di cucina | Esperimento sul campo | Applica | 40 | 1123 | 115 | Domus vitreae Nemar |
 | 06 | Il vuoto sotto il cratere | Stima di Fermi | Applica | 35 | 1032 | 152 | Crater Osler |
 | 07 | Tre simmetrie | Dimostrazione | Approfondisci | 45 | 1268 | 115 | Monolithus Ulrin |
-| 08 | Le gomme e il fulmine | Errore del colono | Base | 25 | 1176 | 202 | Naufragium Lora |
-| 09 | Il guscio vuoto | Storia di una scoperta | Base | 30 | 1335 | 190 | Pharus Solra |
+| 08 | Le gomme e il fulmine | Errore del colono | Base | 25 | 1182 | 202 | Naufragium Lora |
+| 09 | Il guscio vuoto | Storia di una scoperta | Base | 30 | 1349 | 196 | Pharus Solra |
 | 10 | Il gravimetro nel pozzo | Biografia di uno strumento | Applica | 35 | 1153 | 110 | Fodina Verel |
-| 11 | Le punte che brillano | Dialogo | Applica | 30 | 1158 | 233 | Pagus Enziok |
+| 11 | Le punte che brillano | Dialogo | Applica | 30 | 1171 | 241 | Pagus Enziok |
 | 12 | Il pallone di Galimberti | Lettura di dati | Applica | 35 | 1259 | 154 | Castrum primae expeditionis |
 | 13 | L'umidità che non c'era | Caso della colonia | Applica | 35 | 1110 | 208 | Domus vitreae Lira |
 | 14 | Quando la simmetria manca | Modello e limiti | Approfondisci | 40 | 1197 | 137 | Fodina Rael |
 | 15 | L'eco sotto la pianura | Ponte fra discipline | Approfondisci | 40 | 1332 | 112 | Bolis Lomo |
-| 16 | L'energia della sorgente | Scienza e società | Applica | 35 | 1235 | 127 | Scaturigo Rinter |
+| 16 | L'energia della sorgente | Scienza e società | Applica | 35 | 1231 | 127 | Scaturigo Rinter |
 | 17 | Le parole del campo | Glossario ragionato | Base | 25 | 1041 | 47 | base delle stazioni |
 | 18 | Problemi di legge di Gauss su F-31 | Banca di problemi | Applica | 90 | 772 | 553 | base delle stazioni |
 
@@ -3428,7 +3428,7 @@ Concetti: legge di Biot-Savart; campo di un filo e di una spira; forze fra corre
 | 12 | L'avvicinamento della sonda Capa | Lettura di dati | Applica | 35 | 1144 | 158 | Bolis Capa |
 | 13 | Il carrello che perdeva la strada | Caso della colonia | Applica | 35 | 1147 | 126 | Domus vitreae Solis |
 | 14 | Quando il dipolo non basta | Modello e limiti | Approfondisci | 40 | 1221 | 176 | Fodina Elra |
-| 15 | Le inversioni che datano i fossili | Ponte fra discipline | Approfondisci | 40 | 1248 | 143 | Silva lapidea Pevel |
+| 15 | Le inversioni che datano i fossili | Ponte fra discipline | Approfondisci | 40 | 1251 | 143 | Silva lapidea Pevel |
 | 16 | La linea attraverso i poligoni | Scienza e società | Applica | 35 | 1266 | 130 | Polygona Corbe |
 | 17 | Le parole delle correnti e dei campi | Glossario ragionato | Base | 25 | 1172 | 38 | base delle stazioni |
 | 18 | Problemi di correnti e campi su F-33 | Banca di problemi | Applica | 90 | 979 | 712 | base delle stazioni |

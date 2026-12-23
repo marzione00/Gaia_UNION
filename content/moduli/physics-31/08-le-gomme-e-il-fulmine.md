@@ -39,7 +39,7 @@ Viola chiede se allora la gomma non serva a nulla. Amaranta le spiega che la gom
 
 ## La scarica laterale {#laterale}
 
-Amaranta aggiunge un consiglio che vale anche per chi si trova all'aperto, lontano da veicoli e da cupole. Un albero isolato colpito da un fulmine porta la corrente verso il suolo attraverso il tronco, ma il legno e la corteccia bagnata conducono male, e una parte della scarica può saltare dall'albero a un oggetto o a una persona vicina, che offre una via migliore. È la scarica laterale, una delle cause più comuni degli incidenti da fulmine. Per questo ripararsi sotto un albero isolato durante un temporale è pericoloso, e conviene stare lontano dagli oggetti alti e isolati, accovacciati, con i piedi uniti, dentro un edificio o un veicolo di metallo quando possibile. Nel villaggio e nel borgo le stesse regole valgono per le canne alte del fiume e per i pali delle antenne.
+Amaranta aggiunge un consiglio che vale anche per chi si trova all'aperto, lontano da veicoli e da cupole. Un albero isolato colpito da un fulmine porta la corrente verso il suolo attraverso il tronco, ma il legno e la corteccia bagnata conducono male, e una parte della scarica può saltare dall'albero a un oggetto o a una persona vicina, che offre una via migliore. È la scarica laterale, una delle cause più comuni degli incidenti da fulmine. Per questo ripararsi sotto un albero isolato durante un temporale è pericoloso: conviene entrare in un edificio o in un veicolo di metallo appena possibile e, se manca un riparo, stare lontano dagli oggetti alti e isolati, accovacciati, con i piedi uniti. Nel villaggio e nel borgo le stesse regole valgono per le canne alte del fiume e per i pali delle antenne.
 
 ## Riassunto {#riassunto}
 

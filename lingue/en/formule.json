@@ -382,5 +382,8 @@
  "mezzo": "medium",
  "sabbia": "sand",
  "vetro": "glass",
- "netta": "net"
+ "netta": "net",
+ "cm/anno": "cm/year",
+ "migliaia di anni": "thousand years",
+ "keV": "keV"
 }

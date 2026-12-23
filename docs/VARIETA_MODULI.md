@@ -6,12 +6,12 @@ Il programma dei moduli chiede venti moduli per pianeta scritti per quel pianeta
 
 ## Quanto è grande il programma
 
-I 125 pianeti con moduli portano 2365 moduli e 2.868.116 parole, di cui 426.940 nell'autovalutazione (15%), con 8539 esercizi e domande di controllo, 19.004 sezioni e 102.890 minuti di lavoro dichiarati. Le 30 aree della galassia hanno tutte almeno un pianeta con moduli.
+I 125 pianeti con moduli portano 2365 moduli e 2.868.148 parole, di cui 426.954 nell'autovalutazione (15%), con 8539 esercizi e domande di controllo, 19.004 sezioni e 102.890 minuti di lavoro dichiarati. Le 30 aree della galassia hanno tutte almeno un pianeta con moduli.
 
 | Disciplina | Pianeti | Moduli | Parole | Autovalutazione | Esercizi | Concetti distinti |
 |---|---:|---:|---:|---:|---:|---:|
 | Matematica | 25 | 450 | 559.260 | 14% | 1702 | 466 |
-| Fisica | 40 | 720 | 895.355 | 14% | 2658 | 597 |
+| Fisica | 40 | 720 | 895.387 | 14% | 2658 | 597 |
 | Chimica | 25 | 497 | 570.572 | 15% | 1639 | 437 |
 | Biologia | 35 | 698 | 842.929 | 17% | 2540 | 711 |
 
@@ -159,9 +159,9 @@ Parole del modulo più corto e del più lungo nell'ultima colonna.
 | 113. Interferenza e interferometri | Fisica | 18 | 16 | 22.508 | 13% | 72 | 12 | 17 | 993 / 1664 |
 | 114. Diffrazione e potere risolutivo | Fisica | 18 | 16 | 22.365 | 13% | 73 | 12 | 17 | 944 / 1628 |
 | 115. Radiazione termica e luce delle stelle | Fisica | 18 | 16 | 22.393 | 13% | 74 | 12 | 17 | 778 / 1643 |
-| 116. Legge di Gauss: gusci, pianeti e condensatori | Fisica | 18 | 16 | 22.533 | 13% | 68 | 12 | 17 | 772 / 1756 |
+| 116. Legge di Gauss: gusci, pianeti e condensatori | Fisica | 18 | 16 | 22.562 | 13% | 68 | 12 | 17 | 772 / 1756 |
 | 117. Particelle cariche nei campi magnetici | Fisica | 18 | 16 | 22.537 | 14% | 66 | 12 | 17 | 1076 / 1770 |
-| 118. Correnti, dipoli e dinamo dei pianeti | Fisica | 18 | 16 | 22.556 | 13% | 65 | 12 | 17 | 979 / 1655 |
+| 118. Correnti, dipoli e dinamo dei pianeti | Fisica | 18 | 16 | 22.559 | 13% | 65 | 12 | 17 | 979 / 1655 |
 | 119. Induzione, circuiti oscillanti e radio | Fisica | 18 | 16 | 22.324 | 13% | 65 | 12 | 17 | 979 / 1654 |
 | 120. Equazioni di Maxwell e magnetismo della materia | Fisica | 18 | 16 | 22.366 | 13% | 66 | 12 | 17 | 869 / 1686 |
 | 121. Relatività ristretta | Fisica | 18 | 16 | 22.344 | 13% | 78 | 12 | 17 | 853 / 1639 |

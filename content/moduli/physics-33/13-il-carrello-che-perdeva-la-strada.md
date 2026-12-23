@@ -23,7 +23,7 @@ Dai disegni dell'impianto risulta che la nuova linea porta 250 ampere e corre so
 
 $$B = \frac{\mu_0 I}{2\pi r} = \frac{4\pi\times10^{-7}\times250}{2\pi\times0{,}30}\ \text{T} \approx 1{,}7\times10^{-4}\ \text{T},$$
 
-circa 170 microtesla. Il conduttore di ritorno, a più di un metro e mezzo, aggiunge un campo di circa 33 microtesla, quasi verticale, che cambia poco la componente orizzontale. La componente orizzontale del campo del pianeta, quella che una bussola usa per trovare il nord, vale nelle serre circa 26 microtesla. Il campo della linea è cinque volte più intenso: il carrello misura la somma, e crede che il nord stia da un'altra parte.
+circa 170 microtesla. Il conduttore di ritorno, a più di un metro e mezzo, aggiunge un campo di circa 33 microtesla, quasi verticale, che cambia poco la componente orizzontale. La componente orizzontale del campo del pianeta, quella che una bussola usa per trovare il nord, vale nelle serre circa 26 microtesla. Il campo della linea è sei volte più intenso: il carrello misura la somma, e crede che il nord stia da un'altra parte.
 
 ## La conferma {#conferma}
 

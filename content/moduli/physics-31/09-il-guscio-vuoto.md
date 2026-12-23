@@ -11,7 +11,7 @@ fonti: Libro della galassia, capitolo «Legge di Gauss: gusci, pianeti e condens
 ---
 ## La pallina nel barattolo {#barattolo}
 
-Il faro di Solra guidava le barche della prima spedizione lungo la costa, a qualche chilometro da {{colonia}}, ed è in rovina da quando il borgo usa i radiofari. Nella stanza della lanterna Lucía Ibarra e Viola Sartirana hanno trovato un barattolo di metallo, il vecchio contenitore dei ricambi della lampada. Lucía vi appende all'interno, con un filo di seta, una pallina di carta stagnola, poi carica il barattolo toccandolo con un bastone di plastica strofinato su un panno di lana. Una seconda pallina appesa fuori, vicino al barattolo, viene respinta con decisione. Quella dentro resta immobile, anche quando Lucía la avvicina alle pareti. Viola chiede perché. Lucía le risponde che questa domanda ha occupato i migliori fisici del Settecento.
+Il faro di Solra guidava le barche della prima spedizione lungo la costa, a qualche chilometro da {{colonia}}, ed è in rovina da quando il borgo usa i radiofari. Nella stanza della lanterna Lucía Ibarra e Viola Sartirana hanno trovato un barattolo di metallo, il vecchio contenitore dei ricambi della lampada. Lucía vi appende all'interno, con un filo di seta, una pallina di carta stagnola, poi carica il barattolo toccandolo con un bastone di plastica strofinato su un panno di lana. Una seconda pallina appesa fuori, vicino al barattolo, ne viene attratta, lo tocca e subito dopo è respinta con decisione. Quella dentro resta immobile, anche quando Lucía la avvicina alle pareti. Viola chiede perché. Lucía le risponde che questa domanda ha occupato i migliori fisici del Settecento.
 
 ## L'osservazione di Franklin {#franklin}
 
@@ -50,7 +50,7 @@ Nel 1755 Franklin osservò che una pallina dentro un barattolo carico non sente 
 ::: esercizio La pallina esterna [base]
 Perché la pallina appesa fuori dal barattolo viene respinta, mentre quella dentro resta ferma?
 >>> soluzione
-Fuori dal barattolo c'è il campo della carica distribuita sulla superficie esterna, che carica per induzione la pallina e la respinge. Dentro, per la legge di Gauss, il campo è nullo, e la pallina non sente forze.
+Fuori dal barattolo c'è il campo della carica distribuita sulla superficie esterna: attira la pallina, che toccando il barattolo prende parte della sua carica e viene respinta. Dentro, per la legge di Gauss, il campo è nullo, e la pallina non sente forze.
 :::
 
 ::: esercizio Il secchio di Faraday [medio]
