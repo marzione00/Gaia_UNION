@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.871.624 parole, di cui 427.698 negli esercizi e nelle domande di autovalutazione (15%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.871.659 parole, di cui 427.701 negli esercizi e nelle domande di autovalutazione (15%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -19,7 +19,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 86. DNA, codice genetico ed espressione | 20 | 18 | 6 | 22.459 | 15% | 71 | 865 |
 | 87. Mutazioni e soglia d'errore | 20 | 18 | 6 | 22.412 | 15% | 71 | 865 |
 | 88. Ereditarietà e selezione naturale | 20 | 18 | 6 | 22.262 | 15% | 71 | 865 |
-| 89. Deriva genetica | 20 | 18 | 6 | 22.244 | 15% | 71 | 865 |
+| 89. Deriva genetica | 20 | 18 | 6 | 22.279 | 15% | 71 | 865 |
 | 90. L'albero universale e LUCA | 20 | 18 | 6 | 22.863 | 17% | 71 | 905 |
 | 91. Le prime tracce della vita e il tempo geologico | 20 | 18 | 6 | 22.370 | 15% | 71 | 910 |
 | 92. Ossigeno, endosimbiosi e cellule complesse | 20 | 18 | 6 | 22.091 | 16% | 71 | 905 |
@@ -518,25 +518,25 @@ Concetti: deriva genetica; popolazione efficace; varianza della frequenza; etero
 | N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
 |---:|---|---|---|---:|---:|---:|---|
 | 01 | Il caso in una popolazione finita | Capitolo di campo | Base | 50 | 1628 | 166 | Vicus Pato |
-| 02 | La perdita di variabilità e la fissazione | Capitolo di campo | Applica | 55 | 1767 | 109 | base delle stazioni |
-| 03 | Deriva contro selezione, e la coalescenza | Capitolo di campo | Approfondisci | 55 | 1870 | 146 | base delle stazioni |
+| 02 | La perdita di variabilità e la fissazione | Capitolo di campo | Applica | 55 | 1776 | 109 | base delle stazioni |
+| 03 | Deriva contro selezione, e la coalescenza | Capitolo di campo | Approfondisci | 55 | 1867 | 146 | base delle stazioni |
 | 04 | L'urna di Wright e Fisher | Esperimento sul campo | Base | 45 | 993 | 172 | Domus vitreae Arel |
-| 05 | Cento linee per duecento generazioni | Lettura di dati | Applica | 45 | 889 | 121 | Statio tempestatum Sera |
+| 05 | Cento linee per duecento generazioni | Lettura di dati | Applica | 45 | 893 | 125 | Statio tempestatum Sera |
 | 06 | Dune, monete e cognomi | Analogia guidata | Base | 35 | 976 | 152 | Arenae Pepe |
-| 07 | La deriva non è un'alternativa | Errore del colono | Applica | 40 | 1255 | 176 | Excubitorium Orane |
+| 07 | La deriva non è un'alternativa | Errore del colono | Applica | 40 | 1264 | 176 | Excubitorium Orane |
 | 08 | Quanto è neutro il polimorfismo | Dialogo | Approfondisci | 40 | 1054 | 163 | Observatorium Line |
 | 09 | Il decadimento dell'eterozigosi, ricavato | Dimostrazione | Approfondisci | 50 | 869 | 136 | Crystalli Ulsil |
-| 10 | I colli di bottiglia della miniera | Caso della colonia | Applica | 45 | 1216 | 154 | Fodina Elri |
+| 10 | I colli di bottiglia della miniera | Caso della colonia | Applica | 45 | 1223 | 154 | Fodina Elri |
 | 11 | Stimare la dimensione efficace | Biografia di uno strumento | Applica | 45 | 997 | 138 | Excubitorium Momo |
-| 12 | Quanta variabilità resta alla colonia | Stima di Fermi | Applica | 40 | 986 | 151 | Lapis Ulul |
+| 12 | Quanta variabilità resta alla colonia | Stima di Fermi | Applica | 40 | 994 | 151 | Lapis Ulul |
 | 13 | Da Wright a Kimura | Storia di una scoperta | Base | 35 | 948 | 170 | Cippus Bebe |
 | 14 | Dalla deriva all'albero della vita | Ponte fra discipline | Base | 35 | 886 | 111 | Silva lapidea Quaos |
-| 15 | La sesta stagione del programma | Cronaca della colonia | Base | 35 | 836 | 132 | Castrum primae expeditionis |
+| 15 | La sesta stagione del programma | Cronaca della colonia | Base | 35 | 839 | 132 | Castrum primae expeditionis |
 | 16 | Glossario della deriva genetica | Glossario ragionato | Base | 30 | 1208 | 154 | Terebra Silpe |
-| 17 | Relazione sulle duecento generazioni | Relazione di campo | Approfondisci | 45 | 875 | 146 | Bolis Mois |
+| 17 | Relazione sulle duecento generazioni | Relazione di campo | Approfondisci | 45 | 874 | 146 | Bolis Mois |
 | 18 | Che cosa la deriva non lascia distinguere | Modello e limiti | Approfondisci | 45 | 965 | 172 | Monolithus Gipe |
 | 19 | Il capitolo in cinque affermazioni | Sintesi | Applica | 35 | 942 | 145 | Vena Alton |
-| 20 | Quattordici problemi sulla deriva genetica | Banca di problemi | Applica | 60 | 1084 | 548 | Naufragium Orapa |
+| 20 | Quattordici problemi sulla deriva genetica | Banca di problemi | Applica | 60 | 1083 | 547 | Naufragium Orapa |
 
 ## 90. L'albero universale e LUCA
 

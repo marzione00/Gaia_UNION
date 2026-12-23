@@ -41,8 +41,8 @@ La quarta operazione è il passaggio che molti sbagliano. La nuova urna deve con
 | Generazione | Urne con 8-12 rosse | Urne fissate | Urne con allele perso |
 |---|---|---|---|
 | 0 | 20 | 0 | 0 |
-| 3 | 12 | 0 | 0 |
-| 6 | 8 | 1 | 0 |
+| 3 | 9 | 0 | 0 |
+| 6 | 7 | 1 | 0 |
 | 10 | 5 | 2 | 2 |
 | 15 | 3 | 4 | 4 |
 | 20 | 2 | 6 | 5 |
@@ -52,7 +52,7 @@ La terza e la quarta colonna crescono quasi insieme, e la seconda si svuota: dop
 | Grandezza | Previsione | Osservato |
 |---|---|---|
 | dispersione delle frequenze alla generazione 1 | 0,112 | 0,118 |
-| urne fissate o perse alla generazione 20 | 10,7 | 11 |
+| urne fissate o perse alla generazione 20 | 10,0 | 11 |
 | frequenza media su tutte le urne | 0,500 | 0,508 |
 
 Le tre righe concordano, e la terza è la verifica più importante: la media resta a metà, quindi la deriva ha spostato le singole urne senza preferire un colore.

@@ -155,9 +155,9 @@ La prima riga è il metodo più usato: contando le differenze fra due sequenze e
 |---|---|---|---|
 | riciclo dell'aria | 0,71 | 2,45 | 4,4×10⁸ |
 | laboratorio | 0,0061 | 6,1×10⁻³ | 1,1×10⁶ |
-| linee parallele | 0,019 | fuori equilibrio | non stimabile |
+| linee parallele | 0,019 | campione distorto | non stimabile |
 
-La terza riga mostra il limite del metodo: le linee parallele sono troppo giovani rispetto alla propria dimensione per aver raggiunto l'equilibrio fra deriva e mutazione, quindi la formula non si applica e la loro eterozigosi residua va interpretata come accumulo recente invece che come equilibrio.
+La terza riga mostra il limite del metodo: i sei siti seguiti sono stati scelti perché polimorfici, quindi la loro eterozigosi sovrastima di cinque ordini di grandezza la media del genoma, e la formula applicata a quel valore darebbe una dimensione priva di senso.
 
 | Metodo di stima della dimensione efficace | Applicabile a |
 |---|---|

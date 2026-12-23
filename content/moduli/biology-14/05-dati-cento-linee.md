@@ -20,23 +20,23 @@ La stazione di conteggio è la nicchia in cui il programma esamina le piastre, e
 | ceppo | batterio di riferimento, sei siti biallelici |
 | linee parallele | 100 |
 | dimensione efficace per linea | 50 |
-| trasferimento | ogni 12 h, 50 cellule prelevate |
+| trasferimento | ogni 21 h, 60 cellule prelevate |
 | generazioni fra due trasferimenti | 6,4 |
-| durata complessiva | 200 generazioni, 16 giorni locali |
+| durata complessiva | 200 generazioni, 34 giorni locali |
 
-La quarta riga è il punto che fissa la dimensione efficace: prelevando cinquanta cellule a ogni trasferimento, la popolazione passa per un collo di bottiglia periodico che domina il calcolo.
+La quarta riga è il punto che fissa la dimensione efficace: prelevando sessanta cellule a ogni trasferimento, la popolazione passa per un collo di bottiglia periodico che domina il calcolo.
 
 ## La serie {#serie}
 
 | Generazione | Dispersione delle frequenze | Eterozigosi media | Linee fissate o perse |
 |---|---|---|---|
 | 0 | 0,000 | 0,500 | 0 |
-| 10 | 0,151 | 0,452 | 0 |
-| 25 | 0,221 | 0,389 | 3 |
-| 50 | 0,282 | 0,303 | 17 |
-| 100 | 0,340 | 0,183 | 43 |
-| 150 | 0,369 | 0,111 | 60 |
-| 200 | 0,384 | 0,067 | 77 |
+| 10 | 0,155 | 0,452 | 0 |
+| 25 | 0,236 | 0,389 | 3 |
+| 50 | 0,314 | 0,303 | 17 |
+| 100 | 0,398 | 0,183 | 43 |
+| 150 | 0,441 | 0,111 | 60 |
+| 200 | 0,465 | 0,067 | 77 |
 
 La seconda colonna cresce e si appiattisce, la terza decade esponenzialmente, la quarta cresce verso cento.
 
@@ -69,11 +69,11 @@ La dispersione cresce come la radice del tempo soltanto all'inizio, poi satura.
 
 | Generazione | Dispersione osservata | Prevista dalla formula cumulata | Massima possibile |
 |---|---|---|---|
-| 10 | 0,151 | 0,158 | 0,500 |
-| 25 | 0,221 | 0,250 | 0,500 |
-| 50 | 0,282 | 0,354 | 0,500 |
-| 100 | 0,340 | 0,500 | 0,500 |
-| 200 | 0,384 | 0,707 | 0,500 |
+| 10 | 0,155 | 0,158 | 0,500 |
+| 25 | 0,236 | 0,250 | 0,500 |
+| 50 | 0,314 | 0,354 | 0,500 |
+| 100 | 0,398 | 0,500 | 0,500 |
+| 200 | 0,465 | 0,707 | 0,500 |
 
 La terza colonna supera la quarta dopo cento generazioni, quindi la formula cumulata cessa di valere, e il valore osservato tende a 0,5 dal basso perché le linee si accumulano agli estremi.
 
@@ -136,7 +136,7 @@ Il registro delle linee annota che questo confronto è più stringente di quello
 ::: esercizio La dimensione efficace [base]
 Perché la dimensione efficace delle linee coincide con il numero di cellule trasferite?
 >>> soluzione
-Perché il trasferimento impone un collo di bottiglia periodico: la popolazione cresce fra un passaggio e l'altro, e tutta la discendenza proviene dalle cinquanta cellule prelevate, che fissano la dimensione efficace.
+Perché il trasferimento impone un collo di bottiglia periodico: la popolazione cresce fra un passaggio e l'altro, e tutta la discendenza proviene dalle sessanta cellule prelevate, di cui cinquantadue vitali, che fissano la dimensione efficace.
 :::
 
 ::: esercizio Il decadimento dell'eterozigosi [medio]

@@ -49,8 +49,8 @@ Il programma mantiene cento linee parallele di un ceppo microbico, ciascuna di c
 | Generazione | Linee con p fra 0,4 e 0,6 | Linee fissate | Linee perse |
 |---|---|---|---|
 | 0 | 100 | 0 | 0 |
-| 10 | 61 | 0 | 0 |
-| 25 | 38 | 2 | 1 |
+| 10 | 49 | 0 | 0 |
+| 25 | 31 | 2 | 1 |
 | 50 | 21 | 9 | 8 |
 | 100 | 9 | 22 | 21 |
 | 200 | 3 | 39 | 38 |
@@ -135,7 +135,7 @@ La terza riga descrive il momento in cui la distribuzione cambia forma, e corris
 |---|---|
 | tempo in cui la distribuzione diventa piatta | circa N |
 | tempo medio di fissazione partendo da 0,5 | circa 2,8 N |
-| tempo in cui metà delle linee è fissata o persa | circa 1,4 N |
+| tempo in cui metà delle linee è fissata o persa | circa 2,2 N |
 
 La seconda riga è un risultato che il modulo sulla dimostrazione ricava, e vale soltanto per le linee che finiscono per fissazione invece che per perdita.
 

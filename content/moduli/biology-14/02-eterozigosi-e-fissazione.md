@@ -87,12 +87,12 @@ Un allele che raggiunge la frequenza uno è fissato, e la popolazione diventa om
 |---|---|
 | probabilità di fissazione | pari alla frequenza iniziale |
 | probabilità per una mutazione nuova | 1/2N |
-| tempo medio di fissazione, partendo da p | −4N[p ln p + (1−p)ln(1−p)] |
+| tempo medio fino alla fissazione o alla perdita, partendo da p | −4N[p ln p + (1−p)ln(1−p)] |
 | tempo medio per una mutazione nuova che si fissa | circa 4N |
 
 La quarta riga sorprende: una mutazione nuova che per caso si fissa impiega in media quattro volte la dimensione della popolazione, quindi il processo è lento anche quando riesce.
 
-| Frequenza iniziale | Tempo medio di fissazione, N = 50 |
+| Frequenza iniziale | Tempo medio fino all'esito, N = 50 |
 |---|---|
 | 0,10 | 65 generazioni |
 | 0,25 | 112 |
@@ -100,7 +100,7 @@ La quarta riga sorprende: una mutazione nuova che per caso si fissa impiega in m
 | 0,75 | 112 |
 | 0,90 | 65 |
 
-La tabella è simmetrica, perché la formula contiene entrambi gli alleli in modo simmetrico, e il tempo va inteso come media sulle sole linee che terminano con la fissazione.
+La tabella è simmetrica, perché la formula contiene entrambi gli alleli in modo simmetrico, e il tempo va inteso come media su tutte le linee, qualunque sia l'esito.
 
 ::: figura libro-fissazione
 {"w":640,"h":295,"items":[{"t":"line","p":[68,250,580,250],"c":"ax","w":1.2},{"t":"arrow","p":[260,250,260,24.0],"c":"ax","w":1.6,"head":9},{"t":"text","p":[268,28.0],"s":"probabilità di fissazione / valore neutro","c":"ax","size":11,"a":"start"},{"t":"line","p":[68,250,68,255],"c":"ax","w":1},{"t":"text","p":[68,270],"s":"−6","c":"muted","size":11},{"t":"line","p":[132,250,132,255],"c":"ax","w":1},{"t":"text","p":[132,270],"s":"−4","c":"muted","size":11},{"t":"line","p":[196,250,196,255],"c":"ax","w":1},{"t":"text","p":[196,270],"s":"−2","c":"muted","size":11},{"t":"line","p":[260,250,260,255],"c":"ax","w":1},{"t":"text","p":[260,270],"s":"0","c":"muted","size":11},{"t":"line","p":[324,250,324,255],"c":"ax","w":1},{"t":"text","p":[324,270],"s":"2","c":"muted","size":11},{"t":"line","p":[388,250,388,255],"c":"ax","w":1},{"t":"text","p":[388,270],"s":"4","c":"muted","size":11},{"t":"line","p":[452,250,452,255],"c":"ax","w":1},{"t":"text","p":[452,270],"s":"6","c":"muted","size":11},{"t":"line","p":[516,250,516,255],"c":"ax","w":1},{"t":"text","p":[516,270],"s":"8","c":"muted","size":11},{"t":"line","p":[580,250,580,255],"c":"ax","w":1},{"t":"text","p":[580,270],"s":"10","c":"muted","size":11},{"t":"line","p":[255,210,260,210],"c":"ax","w":1},{"t":"text","p":[251,214],"s":"2","c":"muted","size":11,"a":"end"},{"t":"line","p":[255,170,260,170],"c":"ax","w":1},{"t":"text","p":[251,174],"s":"4","c":"muted","size":11,"a":"end"},{"t":"line","p":[255,130,260,130],"c":"ax","w":1},{"t":"text","p":[251,134],"s":"6","c":"muted","size":11,"a":"end"},{"t":"line","p":[255,90,260,90],"c":"ax","w":1},{"t":"text","p":[251,94],"s":"8","c":"muted","size":11,"a":"end"},{"t":"line","p":[255,50,260,50],"c":"ax","w":1},{"t":"text","p":[251,54],"s":"10","c":"muted","size":11,"a":"end"},{"t":"text","p":[580,290],"s":"S = 4Ns","c":"ax","size":12,"a":"end"},{"t":"plot","o":[260,250],"sx":32,"sy":20,"pts":[[-6.0,0.0149095],[-5.9,0.0162071],[-5.8,0.0176131],[-5.7,0.019136],[-5.6,0.0207849],[-5.5,0.0225695],[-5.4,0.0245002],[-5.3,0.0265882],[-5.2,0.0288453],[-5.1,0.0312841],[-5.0,0.0339183],[-4.9,0.036762],[-4.8,0.0398306],[-4.7,0.0431402],[-4.6,0.0467079],[-4.5,0.0505521],[-4.4,0.0546918],[-4.3,0.0591473],[-4.2,0.0639402],[-4.1,0.069093],[-4.0,0.0746294],[-3.9,0.0805744],[-3.8,0.0869542],[-3.7,0.093796],[-3.6,0.1011286],[-3.5,0.1089818],[-3.4,0.1173867],[-3.3,0.1263756],[-3.2,0.135982],[-3.1,0.1462405],[-3.0,0.1571871],[-2.9,0.1688585],[-2.8,0.1812926],[-2.7,0.1945283],[-2.6,0.2086052],[-2.5,0.2235637],[-2.4,0.2394451],[-2.3,0.2562908],[-2.2,0.2741428],[-2.1,0.2930436],[-2.0,0.3130353],[-1.9,0.3341603],[-1.8,0.3564605],[-1.7,0.3799776],[-1.6,0.4047526],[-1.5,0.4308254],[-1.4,0.4582351],[-1.3,0.4870197],[-1.2,0.5172153],[-1.1,0.5488567],[-1.0,0.5819767],[-0.9,0.616606],[-0.8,0.652773],[-0.7,0.6905037],[-0.6,0.7298215],[-0.5,0.770747],[-0.4,0.8132979],[-0.3,0.8574888],[-0.2,0.9033311],[-0.1,0.9508332],[0.0,1.0],[0.1,1.0508332],[0.2,1.1033311],[0.3,1.1574888],[0.4,1.2132979],[0.5,1.270747],[0.6,1.3298215],[0.7,1.3905037],[0.8,1.452773],[0.9,1.516606],[1.0,1.5819767],[1.1,1.6488567],[1.2,1.7172153],[1.3,1.7870197],[1.4,1.8582351],[1.5,1.9308254],[1.6,2.0047526],[1.7,2.0799776],[1.8,2.1564605],[1.9,2.2341603],[2.0,2.3130353],[2.1,2.3930436],[2.2,2.4741428],[2.3,2.5562908],[2.4,2.6394451],[2.5,2.7235637],[2.6,2.8086052],[2.7,2.8945283],[2.8,2.9812926],[2.9,3.0688585],[3.0,3.1571871],[3.1,3.2462405],[3.2,3.335982],[3.3,3.4263756],[3.4,3.5173867],[3.5,3.6089818],[3.6,3.7011286],[3.7,3.793796],[3.8,3.8869542],[3.9,3.9805744],[4.0,4.0746294],[4.1,4.169093],[4.2,4.2639402],[4.3,4.3591473],[4.4,4.4546918],[4.5,4.5505521],[4.6,4.6467079],[4.7,4.7431402],[4.8,4.8398306],[4.9,4.936762],[5.0,5.0339183],[5.1,5.1312841],[5.2,5.2288453],[5.3,5.3265882],[5.4,5.4245002],[5.5,5.5225695],[5.6,5.6207849],[5.7,5.719136],[5.8,5.8176131],[5.9,5.9162071],[6.0,6.0149095],[6.1,6.1137122],[6.2,6.2126081],[6.3,6.31159],[6.4,6.4106517],[6.5,6.5097871],[6.6,6.6089907],[6.7,6.7082573],[6.8,6.8075821],[6.9,6.9069607],[7.0,7.006389],[7.1,7.1058631],[7.2,7.2053794],[7.3,7.3049348],[7.4,7.404526],[7.5,7.5041504],[7.6,7.6038053],[7.7,7.7034883],[7.8,7.8031972],[7.9,7.90293],[8.0,8.0026846],[8.1,8.1024594],[8.2,8.2022528],[8.3,8.3020632],[8.4,8.4018893],[8.5,8.5017298],[8.6,8.6015836],[8.7,8.7014495],[8.8,8.8013267],[8.9,8.901214],[9.0,9.0011108],[9.1,9.1010163],[9.2,9.2009297],[9.3,9.3008503],[9.4,9.4007777],[9.5,9.5007111],[9.6,9.6006502],[9.7,9.7005945],[9.8,9.8005435],[9.9,9.9004968],[10.0,10.000454]],"c":"force2","w":2.6},{"t":"circle","p":[260,230,5],"c":"force"},{"t":"text","p":[268,222],"s":"neutro: 1","c":"force","size":11,"a":"start"},{"t":"line","p":[260,250,580,50],"c":"muted","w":1,"dash":true},{"t":"text","p":[540,66],"s":"≈ S","c":"muted","size":11,"a":"end"}]}
@@ -112,7 +112,7 @@ Probabilità di fissazione di una mutazione nuova, divisa per il valore neutro $
 
 | Esito | Probabilità con p = 0,1 | Tempo medio |
 |---|---|---|
-| fissazione | 0,10 | 65 generazioni |
+| fissazione | 0,10 | 190 generazioni |
 | perdita | 0,90 | 51 generazioni |
 
 L'esito più probabile è anche il più rapido, e questo rende difficile osservare le fissazioni, perché la maggior parte delle linee perde l'allele raro prima che accada qualunque altra cosa.
@@ -238,17 +238,17 @@ Il registro delle linee riporta il calcolo che Zofia Krawiec esegue a ogni fine 
 
 | Coltura | Perdita di eterozigosi per giorno locale | In un anno locale |
 |---|---|---|
-| linee sperimentali | 1,9 % | 72 % |
-| colture di laboratorio | 8,6×10⁻⁵ % | 0,0057 % |
-| riciclo dell'aria | 2,2×10⁻⁷ % | 1,5×10⁻⁵ % |
+| linee sperimentali | 5,8 % | oltre il 99 % |
+| colture di laboratorio | 2,9×10⁻⁴ % | 2,4×10⁻² % |
+| riciclo dell'aria | 1,0×10⁻⁶ % | 8,3×10⁻⁵ % |
 
 La prima riga è il motivo per cui le linee sperimentali si esauriscono in una stagione, e la terza quello per cui la coltura di riciclo conserva la variabilità portata dalla fondazione.
 
 | Coltura | Tempo per dimezzare l'eterozigosi |
 |---|---|
-| linee sperimentali | 36 giorni locali |
-| colture di laboratorio | 12 000 anni locali |
-| riciclo dell'aria | 4,8×10⁶ anni locali |
+| linee sperimentali | 12 giorni locali |
+| colture di laboratorio | 2 900 anni locali |
+| riciclo dell'aria | 8,3×10⁵ anni locali |
 
 La terza riga eccede di molto l'età del pianeta come sede della colonia, quindi la coltura di riciclo è, a tutti gli effetti pratici, una popolazione in cui la deriva è assente.
 

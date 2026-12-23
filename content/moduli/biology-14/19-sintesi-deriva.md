@@ -134,7 +134,7 @@ Le prime cinque righe riguardano la variabilità, le quattro centrali la fissazi
 | 0,5 % | soglia di neutralità delle linee |
 | 2 900 | generazioni dalla fondazione |
 
-Il registro delle linee raccomanda di memorizzare le formule invece dei valori, perché le dimensioni efficaci variano di nove ordini di grandezza fra le colture della colonia mentre le relazioni restano, e di annotare accanto a ogni numero la coltura e il numero di linee su cui è calcolato.
+Il registro delle linee raccomanda di memorizzare le formule invece dei valori, perché le dimensioni efficaci variano di sette ordini di grandezza fra le colture della colonia mentre le relazioni restano, e di annotare accanto a ogni numero la coltura e il numero di linee su cui è calcolato.
 
 ## Domande {#esercizi}
 

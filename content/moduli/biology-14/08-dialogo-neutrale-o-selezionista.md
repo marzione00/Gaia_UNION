@@ -97,7 +97,7 @@ Il verbale allega l'elenco delle misure che il programma di {{colonia}} potrebbe
 | dodici siti scelti a caso | 40 h aggiuntive | elimina la distorsione del campione |
 | linee a dimensione 500 | 300 m³ di terreno | verifica la dipendenza dalla dimensione |
 | sequenziamento di regioni codificanti | un apparecchio che la colonia non ha | il confronto sinonimo e non sinonimo |
-| serie estesa a 600 generazioni | 48 giorni locali | il tempo medio di fissazione |
+| serie estesa a 600 generazioni | 101 giorni locali | il tempo medio di fissazione |
 
 La terza riga è la misura decisiva e richiede attrezzatura assente, quindi resta fuori portata.
 

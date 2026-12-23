@@ -9108,8 +9108,8 @@
      "Tutte le colture della colonia discendono da un campione di fondazione di quarantadue ceppi microbici e nove varietà vegetali, portati in un singolo contenitore refrigerato. Nessun rifornimento è arrivato in sei anni locali, e il materiale si è riprodotto in volumi piccoli e isolati. Zofia Krawiec ha scritto nel registro delle linee, il quaderno in cui il programma annota la composizione di ogni coltura, che una colonia fondata da poche decine di ceppi è un esperimento di deriva che nessuno ha progettato e che tutti abitano."
     ]
    },
-   "parole": 22244,
-   "autovalutazione": 3362,
+   "parole": 22279,
+   "autovalutazione": 3365,
    "moduli": [
     {
      "id": "m01",
@@ -9153,7 +9153,7 @@
      "tipo": "capitolo",
      "livello": "applica",
      "minuti": 55,
-     "parole": 1767,
+     "parole": 1776,
      "autovalutazione": 109,
      "esercizi": 3,
      "sezioni": [
@@ -9190,7 +9190,7 @@
      "tipo": "capitolo",
      "livello": "approfondisci",
      "minuti": 55,
-     "parole": 1870,
+     "parole": 1867,
      "autovalutazione": 146,
      "esercizi": 3,
      "sezioni": [
@@ -9260,8 +9260,8 @@
      "tipo": "dati",
      "livello": "applica",
      "minuti": 45,
-     "parole": 889,
-     "autovalutazione": 121,
+     "parole": 893,
+     "autovalutazione": 125,
      "esercizi": 3,
      "sezioni": [
       "protocollo",
@@ -9324,7 +9324,7 @@
      "tipo": "errore",
      "livello": "applica",
      "minuti": 40,
-     "parole": 1255,
+     "parole": 1264,
      "autovalutazione": 176,
      "esercizi": 3,
      "sezioni": [
@@ -9423,7 +9423,7 @@
      "tipo": "caso",
      "livello": "applica",
      "minuti": 45,
-     "parole": 1216,
+     "parole": 1223,
      "autovalutazione": 154,
      "esercizi": 3,
      "sezioni": [
@@ -9490,7 +9490,7 @@
      "tipo": "stima",
      "livello": "applica",
      "minuti": 40,
-     "parole": 986,
+     "parole": 994,
      "autovalutazione": 151,
      "esercizi": 3,
      "sezioni": [
@@ -9589,7 +9589,7 @@
      "tipo": "cronaca",
      "livello": "base",
      "minuti": 35,
-     "parole": 836,
+     "parole": 839,
      "autovalutazione": 132,
      "esercizi": 3,
      "sezioni": [
@@ -9660,7 +9660,7 @@
      "tipo": "relazione",
      "livello": "approfondisci",
      "minuti": 45,
-     "parole": 875,
+     "parole": 874,
      "autovalutazione": 146,
      "esercizi": 3,
      "sezioni": [
@@ -9765,8 +9765,8 @@
      "tipo": "problemi",
      "livello": "applica",
      "minuti": 60,
-     "parole": 1084,
-     "autovalutazione": 548,
+     "parole": 1083,
+     "autovalutazione": 547,
      "esercizi": 14,
      "sezioni": [
       "dati",
