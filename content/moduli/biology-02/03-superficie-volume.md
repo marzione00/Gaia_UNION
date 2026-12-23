@@ -116,7 +116,7 @@ Per una data concentrazione di biomassa, la superficie totale è inversamente pr
 
 Il calcolo spiega perché il reparto preferisca *Synechococcus*, che è piccolo, nonostante la raccolta sia più difficile: le cellule piccole attraversano i filtri, e la separazione richiede centrifughe invece che filtrazione.
 
-La scelta finale dipende quindi dal confronto fra il guadagno di produttività e il costo di separazione, e il modulo sulla stima lo quantifica.
+La scelta finale dipende quindi dal confronto fra il guadagno di produttività e il costo di separazione, che il reparto rifà per ogni specie.
 
 ## Il caso delle colonie e dei biofilm {#biofilm}
 
@@ -188,7 +188,7 @@ Un tubo di diametro maggiore di una trentina di millimetri ha quindi un nucleo b
 | 48 | 0,56 | 0,20 |
 | 64 | 0,44 | 0,063 |
 
-Il prodotto delle due colonne, pesato con il costo dell'energia, ha un massimo a 32 millimetri, che è il valore scelto.
+Il bilancio fra le due colonne, pesato con il costo dell'energia, è migliore a 32 millimetri, che è il valore scelto.
 
 Il calcolo va rifatto a ogni cambiamento di concentrazione, perché la frazione illuminata dipende da essa: a 3,0 grammi per litro l'ottimo scende a 22 millimetri.
 
@@ -200,11 +200,11 @@ Su {{pianeta}} la scelta è impossibile per tre ragioni, e vale la pena di elenc
 
 **La pressione.** A {{pBar|3}} bar l'acqua evaporerebbe rapidamente da una superficie libera, e il recupero del vapore costerebbe più del risparmio sulla struttura.
 
-**L'anidride carbonica.** Un sistema aperto scambia gas con l'atmosfera, che qui è per il {{co2p|1}} per cento anidride carbonica. Il vantaggio apparente è grande e la pressione parziale resta bassa, perché la pressione totale è bassa.
+**L'anidride carbonica.** Un sistema aperto scambia gas con l'atmosfera, che qui è per il {{co2p|1}} per cento anidride carbonica. La pressione parziale, quasi duecento volte quella terrestre, acidificherebbe l'acqua della vasca oltre quello che molte alghe sopportano.
 
 **La contaminazione.** Una vasca aperta raccoglie polvere, che il modulo precedente ha mostrato essere delle stesse dimensioni delle cellule.
 
-La terza ragione è quella che ha deciso, perché la polvere di questo pianeta contiene perclorati, tossici per le alghe a concentrazioni di poche parti per milione.
+La terza ragione è quella che ha deciso, perché la polvere di questo pianeta contiene perclorati, tossici per le alghe a concentrazioni di qualche centinaio di parti per milione.
 
 ## Domande {#esercizi}
 

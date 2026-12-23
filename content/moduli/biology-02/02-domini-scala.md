@@ -1,7 +1,7 @@
 ---
 id: m02
 titolo: Procarioti, eucarioti e la scala delle grandezze
-sottotitolo: Due architetture cellulari e sette ordini di grandezza
+sottotitolo: Due architetture cellulari e dieci ordini di grandezza
 tipo: capitolo
 livello: applica
 minuti: 50
@@ -22,7 +22,7 @@ La differenza di dimensione tipica è di un fattore dieci in lunghezza, quindi m
 
 ## I tre domini {#domini}
 
-La classificazione in tre domini, proposta da Carl Woese nel 1977 a partire dal confronto delle sequenze dell'acido ribonucleico ribosomale, ha sostituito la divisione in due regni.
+La classificazione in tre domini, proposta da Carl Woese nel 1977 a partire dal confronto delle sequenze dell'acido ribonucleico ribosomale, ha sostituito la divisione in procarioti ed eucarioti.
 
 | Dominio | Architettura | Membrana | Parete | Esempi di ambiente |
 |---|---|---|---|---|
@@ -38,7 +38,7 @@ La scoperta che gli archei formassero un dominio a sé fu resa possibile dal con
 
 ## La scala {#scala}
 
-Le dimensioni della biologia coprono sette ordini di grandezza, e la tabella li percorre.
+Le dimensioni della biologia coprono dieci ordini di grandezza, e la tabella li percorre.
 
 | Oggetto | Dimensione |
 |---|---|
@@ -63,7 +63,7 @@ Nikolai Arvidsson fa costruire alle classi una scala disegnata su carta lunga, c
 
 Ogni estremo della scala ha una ragione fisica.
 
-**Il minimo** è fissato dallo spazio necessario a contenere i componenti essenziali: una membrana, un genoma, qualche centinaio di ribosomi. Il modulo sulla relazione fa il conto e trova circa 200 nanometri.
+**Il minimo** è fissato dallo spazio necessario a contenere i componenti essenziali: una membrana, un genoma, qualche centinaio di ribosomi. Il modulo sulla relazione fa il conto e trova fra 200 e 250 nanometri.
 
 **Il massimo delle cellule ordinarie** è fissato dalla diffusione: oltre una certa dimensione, le sostanze impiegano troppo tempo ad attraversare la cellula. Il modulo sulla dimostrazione fa il conto.
 
@@ -71,13 +71,13 @@ Ogni estremo della scala ha una ragione fisica.
 
 ## Vedere le cellule {#vedere}
 
-Nessuna delle dimensioni della tabella si vede a occhio nudo, che risolve circa 0,1 millimetri.
+Fino alla cellula eucariotica compresa, quasi nulla di ciò che la tabella elenca si vede a occhio nudo, che risolve circa 0,1 millimetri.
 
 Il potere risolutivo di uno strumento ottico è limitato dalla diffrazione, secondo il criterio di Abbe:
 
 $$d = \frac{\lambda}{2n\sin\theta} ,$$
 
-con $\lambda$ la lunghezza d'onda, $n$ l'indice di rifrazione del mezzo e $\theta$ il semiangolo di apertura dell'obiettivo. Il denominatore si chiama apertura numerica e arriva a 1,4 con obiettivi a immersione in olio.
+con $\lambda$ la lunghezza d'onda, $n$ l'indice di rifrazione del mezzo e $\theta$ il semiangolo di apertura dell'obiettivo. Il denominatore contiene l'apertura numerica, che arriva a 1,4 con obiettivi a immersione in olio.
 
 Con luce verde, $\lambda = 550$ nanometri, il limite vale $550/2{,}8 = 196$ nanometri, cioè circa 0,2 micrometri.
 
@@ -110,9 +110,9 @@ Il limite è tornato importante nell'esame delle stromatoliti fossili, dove la q
 
 La scala delle grandezze ha una conseguenza diretta per la colonia, che riguarda la polvere.
 
-L'aria di {{pianeta}}, pur essendo sottile, solleva polvere, perché la gravità maggiore rende le particelle più difficili da sollevare e il vento, nelle tempeste, raggiunge velocità elevate proprio perché la densità bassa richiede velocità alte per trasportare la stessa quantità di moto.
+L'aria di {{pianeta}}, pur essendo sottile, solleva polvere: la gravità maggiore rende le particelle più difficili da sollevare, e il vento delle tempeste raggiunge velocità abbastanza alte da compensare la densità bassa.
 
-La distribuzione delle dimensioni della polvere, misurata dalla sonda, ha un massimo attorno ai 3 micrometri, cioè nello stesso intervallo delle cellule.
+Secondo la distribuzione delle dimensioni misurata dalla sonda, metà dei granuli di polvere sta fra 1 e 10 micrometri, cioè nello stesso intervallo delle cellule.
 
 | Classe (μm) | Frazione in numero | Frazione in massa |
 |---|---|---|
@@ -151,7 +151,7 @@ Una cellula molto più grande avrebbe reazioni limitate dal trasporto invece che
 
 ## Che cosa cambia fra i tre domini, oltre alla membrana {#oltre}
 
-La tabella dei domini elencava quattro righe, e vale la pena di estenderla, perché le differenze molecolari sono quelle che il capitolo sull'albero universale userà.
+La tabella dei domini elencava quattro caratteri, e vale la pena di estenderla, perché le differenze molecolari sono quelle che il capitolo sull'albero universale userà.
 
 | Carattere | Bacteria | Archaea | Eukarya |
 |---|---|---|---|
@@ -178,37 +178,37 @@ La stazione di {{colonia}} dispone di tre metodi, e nessuno è decisivo da solo.
 
 **La resistenza agli antibiotici** che bersagliano il peptidoglicano distingue i batteri dagli archei, perché i secondi non hanno quel bersaglio. Il metodo richiede giorni e colture.
 
-**Il sequenziamento del gene ribosomale** è l'unico decisivo, e la stazione lo esegue con un apparecchio portatile a nanopori, che legge direttamente le molecole.
+**Il sequenziamento del gene ribosomale** è il più affidabile, e la stazione lo esegue con un apparecchio portatile a nanopori, che legge direttamente le molecole.
 
 Il terzo metodo ha trasformato il lavoro del reparto. Prima del suo arrivo, nel sesto anno, l'identificazione di un contaminante richiedeva settimane di colture; ora richiede un giorno, e identifica anche gli organismi che in coltura non crescono, che sono la maggioranza.
 
 ## Un esercizio di scala che la classe svolge ogni anno {#esercizio-scala}
 
-Nikolai Arvidsson fa costruire una scala lunga trenta metri lungo il corridoio dell'avamposto, con un metro per ogni fattore dieci.
+Nikolai Arvidsson fa costruire una scala lunga dieci metri lungo il corridoio dell'avamposto, con un metro per ogni fattore dieci.
 
-L'origine si pone a un angstrom, cioè un decimo di nanometro, che è il raggio di un atomo di idrogeno.
+L'origine si pone a un angstrom, cioè un decimo di nanometro, che è il diametro di un atomo di idrogeno.
 
 | Posizione (m) | Dimensione | Oggetto |
 |---|---|---|
 | 0 | 0,1 nm | atomo di idrogeno |
-| 1 | 1 nm | giro dell'elica del DNA |
+| 1 | 1 nm | molecola di glucosio |
 | 2 | 10 nm | spessore della membrana, ribosoma |
 | 3 | 100 nm | virus grande, limite inferiore delle cellule |
 | 4 | 1 μm | batterio |
 | 5 | 10 μm | cellula eucariotica |
 | 6 | 100 μm | cellula grande, spessore di un capello |
-| 7 | 1 mm | raggio critico di un tessuto a riposo |
-| 8 | 1 cm | *Thiomargarita magnifica*, uovo di rana |
+| 7 | 1 mm | diametro critico di un tessuto a riposo, uovo di rana |
+| 8 | 1 cm | *Thiomargarita magnifica* |
 | 9 | 10 cm | uovo di struzzo |
 | 10 | 1 m | organismo grande |
 
 La scala mostra due cose che le tabelle nascondono.
 
-La prima è che la vita cellulare occupa soltanto tre metri su dieci, dalla posizione 3 alla 6, e che tutto il resto riguarda molecole oppure organismi.
+La prima è che le cellule ordinarie occupano tre metri su dieci, dalla posizione 3 alla 6, e che tutto il resto riguarda molecole oppure organismi.
 
 La seconda è che la distanza fra un ribosoma e un batterio è la stessa che separa un batterio da una cellula grande: due fattori dieci in entrambi i casi, che la percezione tende a comprimere.
 
-Nikolai aggiunge una domanda finale che le classi trovano difficile: dove si colloca la polvere di {{pianeta}}, con il suo massimo a tre micrometri. La risposta, poco dopo la posizione 4, mostra perché distinguere un granulo da una cellula sia un problema reale per il laboratorio.
+Nikolai aggiunge una domanda finale che le classi trovano difficile: dove si colloca la polvere di {{pianeta}}, che per metà sta fra uno e dieci micrometri. La risposta, fra le posizioni 4 e 5, mostra perché distinguere un granulo da una cellula sia un problema reale per il laboratorio.
 
 ## Domande {#esercizi}
 

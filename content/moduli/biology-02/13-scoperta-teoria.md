@@ -78,11 +78,11 @@ Un microscopio di Leeuwenhoek è una piastrina di ottone di quattro centimetri p
 
 Il campione si fissa sulla punta di uno spillo, regolabile con due viti, e si guarda attraverso la lente tenendo lo strumento vicinissimo all'occhio.
 
-L'ingrandimento di una lente sferica dipende dal suo raggio: per una sfera di un millimetro di diametro, la distanza focale è attorno al mezzo millimetro, e l'ingrandimento rispetto alla visione a venticinque centimetri vale circa cinquecento.
+L'ingrandimento di una lente sferica dipende dal suo raggio: per una sfera di un millimetro di diametro, la distanza focale è attorno ai tre quarti di millimetro, e l'ingrandimento rispetto alla visione a venticinque centimetri vale circa trecentotrenta.
 
 Il limite di risoluzione di una sfera di vetro è fissato dall'aberrazione sferica, che peggiora con l'apertura. Leeuwenhoek lo riduceva usando aperture piccolissime, al prezzo di un'immagine scura.
 
-Dei circa cinquecento strumenti che costruì ne sopravvivono undici, e il migliore, misurato nel 2021 con la tomografia a raggi X, ha una lente di 1,3 millimetri e un ingrandimento di 266 volte con risoluzione attorno a 1,4 micrometri.
+Dei circa cinquecento strumenti che costruì ne sopravvivono undici, e il migliore, misurato nel 2021 con la tomografia a neutroni, ha una lente di 1,3 millimetri e un ingrandimento di 266 volte con risoluzione attorno a 1,4 micrometri.
 
 Con quella risoluzione i batteri più grandi si vedono come puntini in movimento, che è esattamente come Leeuwenhoek li descrisse.
 

@@ -99,7 +99,7 @@ La procedura della stazione di {{colonia}} prevede quattro vie, scelte secondo l
 
 **La preparazione per il microscopio elettronico.** Disidratazione in alcol a concentrazione crescente, essiccamento al punto critico con anidride carbonica, rivestimento con oro. La procedura richiede sei ore e distrugge il campione.
 
-La terza colonna della tabella riassume quello che ciascuna via costa.
+La tabella riassume quello che ciascuna via costa.
 
 | Via | Tempo | Che cosa mostra | Che cosa distrugge |
 |---|---|---|---|

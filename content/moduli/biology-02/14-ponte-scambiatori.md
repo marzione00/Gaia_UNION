@@ -46,7 +46,7 @@ La seconda riga della tabella si quantifica.
 
 Un'aletta aumenta la superficie di scambio di una parete, e il guadagno dipende dal rapporto fra altezza e spaziatura. Alette alte dieci millimetri, spesse uno e spaziate tre, moltiplicano la superficie per 7,7.
 
-Un microvillo è una estroflessione cilindrica della membrana, lunga circa un micrometro e larga 0,1. La superficie assorbente dell'intestino tenue umano, grazie a pieghe, villi e microvilli, è moltiplicata per circa seicento rispetto a quella di un tubo liscio.
+Un microvillo è una estroflessione cilindrica della membrana, lunga circa un micrometro e larga 0,1. La superficie assorbente dell'intestino tenue umano, grazie a pieghe, villi e microvilli, è moltiplicata, nella stima classica, per circa seicento rispetto a quella di un tubo liscio.
 
 | Struttura | Guadagno di superficie |
 |---|---|
@@ -55,7 +55,7 @@ Un microvillo è una estroflessione cilindrica della membrana, lunga circa un mi
 | microvilli | ×20 |
 | totale | ×600 |
 
-Il fattore seicento porta la superficie assorbente da circa mezzo metro quadrato a trecento, e spiega come un intestino di sette metri basti.
+Il fattore seicento porterebbe la superficie assorbente da circa mezzo metro quadrato a trecento; le misure recenti, con fattori più bassi a ogni livello, si fermano a una trentina. In entrambi i casi un intestino di qualche metro basta.
 
 ## Il limite comune {#limite}
 
@@ -79,9 +79,9 @@ Il valore 0,67 sarebbe atteso se il consumo fosse limitato dalla dissipazione de
 
 Il valore 0,75 è stato spiegato nel 1997 da West, Brown ed Enquist con un modello di rete di distribuzione: una rete ramificata che riempie un volume in modo ottimale, con un'unità terminale di dimensione fissa, produce esattamente quell'esponente.
 
-L'unità terminale di dimensione fissa è il capillare, che ha lo stesso diametro nel topo e nell'elefante, perché la sua dimensione è fissata dal raggio critico di Krogh.
+L'unità terminale di dimensione fissa è il capillare, che ha quasi lo stesso diametro nel topo e nell'elefante, perché deve lasciar passare i globuli rossi uno alla volta e rifornire un cilindro di tessuto che il raggio critico di Krogh limita.
 
-Il ponte è quindi completo: la dimensione del capillare, che il modulo sulla dimostrazione ha calcolato, determina l'esponente di una legge che riguarda tutti gli animali.
+Il ponte è quindi completo: il raggio di tessuto servito da un capillare, che il modulo sulla dimostrazione ha calcolato, contribuisce a fissare l'esponente di una legge che riguarda tutti gli animali.
 
 ## Che cosa la colonia ne ricava {#ricava}
 
@@ -91,7 +91,7 @@ Il reparto di Saoirse Doyle applica queste relazioni al progetto dei reattori, c
 
 **La controcorrente si usa dove due flussi si scambiano qualcosa.** Nei reattori riguarda il recupero di calore fra il liquido in uscita e quello in entrata, che recupera il settantotto per cento dell'energia termica.
 
-**Le reti ramificate si dimensionano a partire dall'unità terminale.** Nel caso dei reattori, l'unità terminale è la bolla di gas, il cui diametro ottimale è fissato dal raggio critico di diffusione dell'ossigeno nella coltura.
+**Le reti ramificate si dimensionano a partire dall'unità terminale.** Nel caso dei reattori, l'unità terminale è la bolla di gas, la cui spaziatura è fissata dal raggio critico di diffusione dell'ossigeno nella coltura.
 
 ## Domande {#esercizi}
 
@@ -102,9 +102,9 @@ Perché la differenza di temperatura fra i due fluidi resta quasi costante lungo
 :::
 
 ::: esercizio Il fattore seicento [medio]
-Come l'intestino moltiplica per seicento la propria superficie assorbente?
+Come l'intestino moltiplica per seicento, nella stima classica, la propria superficie assorbente?
 >>> soluzione
-Con tre livelli di struttura: le pieghe circolari danno un fattore tre, i villi dieci, i microvilli venti. Il prodotto vale seicento, e porta la superficie da mezzo metro quadrato a trecento.
+Con tre livelli di struttura: le pieghe circolari danno un fattore tre, i villi dieci, i microvilli venti. Il prodotto vale seicento, e porterebbe la superficie da mezzo metro quadrato a trecento; le misure recenti ne danno una trentina.
 :::
 
 ::: esercizio Lo strato non mescolato [avanzato]

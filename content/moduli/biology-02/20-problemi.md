@@ -90,7 +90,7 @@ Ciascuna ha superficie $4\pi (1{,}6)^2 = 32{,}2$ μm², cioè $3{,}22\times10^{-
 :::
 
 ::: esercizio La dimensione minima [avanzato]
-Una cellula contiene componenti per $4{,}0\times10^{6}$ nm³, con il 50 % di acqua in più. Qual è il suo diametro minimo?
+Una cellula contiene componenti per $4{,}0\times10^{6}$ nm³, e un volume uguale di acqua. Qual è il suo diametro minimo?
 >>> soluzione
 Il volume totale vale $8{,}0\times10^{6}$ nm³. Il raggio vale $(3 \times 8{,}0\times10^{6}/4\pi)^{1/3} = (1{,}91\times10^{6})^{1/3} = 124$ nm, quindi il diametro è 248 nanometri, a cui si aggiungono 16 nanometri di membrana.
 :::

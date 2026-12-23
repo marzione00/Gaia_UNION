@@ -1,7 +1,7 @@
 ---
 id: m16
 titolo: Glossario della scala cellulare
-sottotitolo: Venti termini e le distinzioni che si confondono
+sottotitolo: Ventuno termini e le distinzioni che si confondono
 tipo: glossario
 livello: base
 minuti: 30
@@ -56,7 +56,7 @@ Tempo di diffusione in funzione della distanza, $t=x^2/(6D)$, per l'ossigeno in 
 
 **Raggio critico di Krogh.** Il raggio massimo di una sfera che si rifornisca per sola diffusione, pari a $\sqrt{6Dc_0/M}$.
 
-**Dimensione minima di una cellula.** Circa 200 nanometri di diametro, stimata dallo spazio necessario a membrana, genoma e ribosomi.
+**Dimensione minima di una cellula.** Fra 200 e 250 nanometri di diametro, stimata dallo spazio necessario a membrana, genoma e ribosomi.
 
 **Cellula gigante.** Cellula singola di dimensione molto superiore alla norma, resa possibile da vacuoli, forma filamentosa, nuclei multipli o riserve inerti.
 
@@ -78,7 +78,7 @@ Quattro coppie, raccolte sulla parete degli attrezzi.
 
 **Procariote e piccolo.** La maggior parte dei procarioti è piccola, e alcuni arrivano a un centimetro. L'architettura descrive l'organizzazione interna invece della taglia.
 
-**Superficie della cellula e superficie di membrana.** La prima è quella esterna; la seconda comprende anche le membrane interne, che in una cellula eucariotica superano di trenta volte la prima.
+**Superficie della cellula e superficie di membrana.** La prima è quella esterna; la seconda comprende anche le membrane interne, che in un epatocita sono cinquanta volte la prima.
 
 ## Come leggere la parete {#leggere}
 

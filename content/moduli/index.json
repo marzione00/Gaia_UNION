@@ -744,12 +744,12 @@
     "filo": [
      "B-02 riceve il 161 per cento della luce che arriva sulla Terra, perché gira a 0,418 unità astronomiche da una nana arancione, e il suo anno dura 112 giorni terrestri. La temperatura media alla superficie è di 44,1 gradi, l'aria è sottile, 0,157 bar per il 51,7 per cento di anidride carbonica, e la gravità vale 11,36 metri al secondo quadrato, cioè 1,158 volte quella terrestre. Il giorno dura 25,3 ore.",
      "La colonia Appulsus Elelora vive di microrganismi. I fotobioreattori producono ossigeno, proteine e lipidi, e la loro resa dipende da quanto in fretta le cellule scambiano sostanze con il liquido che le circonda. La domanda tecnica che il reparto di Teodora Marchetti si pone ogni settimana, cioè perché una coltura smetta di crescere quando le cellule diventano più grandi, è la stessa domanda che la biologia si pone sulla dimensione delle cellule.",
-     "Il pianeta offre anche un giacimento di stromatoliti fossili, strutture stratificate costruite da tappeti microbici, che la prima missione ha trovato sul bordo di un bacino. Le lamine conservano impronte di cellule, e la loro misura ha aperto la discussione su quanto piccola possa essere una cellula.",
+     "Il pianeta offre anche un giacimento di stromatoliti fossili, strutture stratificate costruite da tappeti microbici, che la prima missione ha trovato sul bordo di un bacino. Le lamine conservano cavità lette come impronte di cellule, e la loro misura ha aperto la discussione su quanto piccola possa essere una cellula.",
      "I moduli partono dalla teoria cellulare e dai componenti che ogni cellula possiede, passano alla distinzione fra procarioti ed eucarioti e alla scala delle grandezze, poi al rapporto fra superficie e volume e alla diffusione, che insieme spiegano il limite di dimensione. Seguono le eccezioni, cioè le cellule giganti, la questione della dimensione minima, gli strumenti con cui si guarda e i loro limiti. Quattordici problemi su tre livelli chiudono il percorso."
     ]
    },
-   "parole": 22623,
-   "autovalutazione": 3780,
+   "parole": 22745,
+   "autovalutazione": 3795,
    "moduli": [
     {
      "id": "m01",
@@ -758,7 +758,7 @@
      "tipo": "capitolo",
      "livello": "base",
      "minuti": 50,
-     "parole": 1950,
+     "parole": 1955,
      "autovalutazione": 171,
      "esercizi": 4,
      "sezioni": [
@@ -797,7 +797,7 @@
      "tipo": "capitolo",
      "livello": "applica",
      "minuti": 50,
-     "parole": 2027,
+     "parole": 2031,
      "autovalutazione": 174,
      "esercizi": 4,
      "sezioni": [
@@ -836,7 +836,7 @@
      "tipo": "capitolo",
      "livello": "approfondisci",
      "minuti": 55,
-     "parole": 1944,
+     "parole": 1948,
      "autovalutazione": 159,
      "esercizi": 4,
      "sezioni": [
@@ -874,7 +874,7 @@
      "tipo": "esperimento",
      "livello": "base",
      "minuti": 45,
-     "parole": 1198,
+     "parole": 1202,
      "autovalutazione": 177,
      "esercizi": 4,
      "sezioni": [
@@ -908,7 +908,7 @@
      "tipo": "dati",
      "livello": "applica",
      "minuti": 45,
-     "parole": 867,
+     "parole": 869,
      "autovalutazione": 208,
      "esercizi": 4,
      "sezioni": [
@@ -940,7 +940,7 @@
      "tipo": "analogia",
      "livello": "base",
      "minuti": 40,
-     "parole": 946,
+     "parole": 948,
      "autovalutazione": 214,
      "esercizi": 4,
      "sezioni": [
@@ -971,7 +971,7 @@
      "tipo": "errore",
      "livello": "applica",
      "minuti": 45,
-     "parole": 960,
+     "parole": 958,
      "autovalutazione": 184,
      "esercizi": 4,
      "sezioni": [
@@ -1004,8 +1004,8 @@
      "tipo": "dialogo",
      "livello": "applica",
      "minuti": 40,
-     "parole": 863,
-     "autovalutazione": 159,
+     "parole": 871,
+     "autovalutazione": 164,
      "esercizi": 4,
      "sezioni": [
       "domanda",
@@ -1036,7 +1036,7 @@
      "tipo": "dimostrazione",
      "livello": "approfondisci",
      "minuti": 50,
-     "parole": 967,
+     "parole": 981,
      "autovalutazione": 156,
      "esercizi": 4,
      "sezioni": [
@@ -1071,7 +1071,7 @@
      "tipo": "caso",
      "livello": "applica",
      "minuti": 45,
-     "parole": 978,
+     "parole": 982,
      "autovalutazione": 174,
      "esercizi": 4,
      "sezioni": [
@@ -1105,7 +1105,7 @@
      "tipo": "strumento",
      "livello": "applica",
      "minuti": 40,
-     "parole": 1146,
+     "parole": 1143,
      "autovalutazione": 169,
      "esercizi": 4,
      "sezioni": [
@@ -1137,7 +1137,7 @@
      "tipo": "stima",
      "livello": "applica",
      "minuti": 45,
-     "parole": 1157,
+     "parole": 1170,
      "autovalutazione": 181,
      "esercizi": 4,
      "sezioni": [
@@ -1170,7 +1170,7 @@
      "tipo": "scoperta",
      "livello": "base",
      "minuti": 40,
-     "parole": 1130,
+     "parole": 1131,
      "autovalutazione": 114,
      "esercizi": 3,
      "sezioni": [
@@ -1204,8 +1204,8 @@
      "tipo": "ponte",
      "livello": "approfondisci",
      "minuti": 50,
-     "parole": 1048,
-     "autovalutazione": 195,
+     "parole": 1095,
+     "autovalutazione": 205,
      "esercizi": 4,
      "sezioni": [
       "stesso",
@@ -1235,8 +1235,8 @@
      "tipo": "cronaca",
      "livello": "applica",
      "minuti": 40,
-     "parole": 1143,
-     "autovalutazione": 199,
+     "parole": 1149,
+     "autovalutazione": 200,
      "esercizi": 4,
      "sezioni": [
       "problema",
@@ -1320,7 +1320,7 @@
      "tipo": "relazione",
      "livello": "approfondisci",
      "minuti": 50,
-     "parole": 881,
+     "parole": 887,
      "autovalutazione": 155,
      "esercizi": 4,
      "sezioni": [
@@ -1353,7 +1353,7 @@
      "tipo": "limiti",
      "livello": "approfondisci",
      "minuti": 45,
-     "parole": 1059,
+     "parole": 1061,
      "autovalutazione": 181,
      "esercizi": 4,
      "sezioni": [
@@ -1387,7 +1387,7 @@
      "tipo": "sintesi",
      "livello": "base",
      "minuti": 30,
-     "parole": 732,
+     "parole": 738,
      "autovalutazione": 157,
      "esercizi": 3,
      "sezioni": [
@@ -1428,8 +1428,8 @@
      "tipo": "problemi",
      "livello": "applica",
      "minuti": 60,
-     "parole": 673,
-     "autovalutazione": 555,
+     "parole": 672,
+     "autovalutazione": 554,
      "esercizi": 14,
      "sezioni": [
       "dati",

@@ -36,7 +36,7 @@ Nelle cellule reali il citoplasma si muove, per corrente citoplasmatica, per mov
 
 Il trasporto attivo lungo microtubuli procede a un micrometro al secondo, mentre la diffusione di una proteina copre un micrometro in otto millisecondi: a quella scala la diffusione vince.
 
-Il confronto si rovescia a cento micrometri: la diffusione impiega ottanta secondi, il trasporto attivo cento. A un millimetro la diffusione impiega due ore e il trasporto attivo diciassette minuti.
+Il confronto si pareggia attorno ai cento micrometri: la diffusione impiega ottanta secondi, il trasporto attivo cento. A un millimetro la diffusione impiega due ore e il trasporto attivo diciassette minuti.
 
 La distanza alla quale conviene passare al trasporto attivo è quindi attorno ai cento micrometri, e corrisponde alla dimensione delle cellule più grandi che ne fanno a meno.
 
@@ -82,7 +82,7 @@ La soluzione non aumenta il rapporto superficie-volume e cambia il modo di trasm
 
 Il registro delle scale chiude con una valutazione.
 
-Il modello geometrico spiega correttamente l'ordine di grandezza delle dimensioni cellulari e le strategie delle cellule giganti. Sbaglia sulle previsioni precise, per le cinque ragioni elencate, e sbaglia sempre nella stessa direzione: prevede limiti più stringenti di quelli reali, perché trascura i meccanismi che la biologia ha evoluto per aggirarli.
+Il modello geometrico spiega correttamente l'ordine di grandezza delle dimensioni cellulari e le strategie delle cellule giganti. Sbaglia sulle previsioni precise, per le cinque ragioni elencate, e sbaglia quasi sempre nella stessa direzione: prevede limiti più stringenti di quelli reali, perché trascura i meccanismi che la biologia ha evoluto per aggirarli.
 
 Yusuf Demir formula la regola che il reparto usa: il modello dice dove sta il problema, e la biologia dice come è stato risolto.
 

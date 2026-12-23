@@ -64,11 +64,11 @@ fonti: S. Vogel, Life in Moving Fluids, 2ª edizione, Princeton University Press
 
 **Il secondo** è la poliploidia, cioè avere molte copie del genoma distribuite nel volume. Una cellula grande con un solo nucleo avrebbe un problema di trasporto dell'informazione, oltre che delle sostanze. Le fibre muscolari, lunghe centimetri, hanno centinaia di nuclei.
 
-**Il terzo** è il movimento interno. Le cellule delle alghe del genere *Chara* hanno una corrente citoplasmatica che gira a cento micrometri al secondo, cioè trasporta in un secondo la distanza che la diffusione percorrerebbe in ottanta.
+**Il terzo** è il movimento interno. Le cellule delle alghe del genere *Chara* hanno una corrente citoplasmatica che gira a cento micrometri al secondo, cioè trasporta in un secondo la distanza che la diffusione di una proteina percorrerebbe in ottanta.
 
 **Studente.** Il terzo costa energia.
 
-**Yusuf.** Sì, e il conto è favorevole: la corrente costa meno dell'uno per cento del metabolismo della cellula e guadagna un fattore cento nei tempi di trasporto.
+**Yusuf.** Sì, e il conto è favorevole: la corrente costa meno dell'uno per cento del metabolismo della cellula e accorcia di quasi cento volte i tempi di trasporto.
 
 ## La domanda rovesciata {#rovesciata}
 
@@ -84,7 +84,7 @@ fonti: S. Vogel, Life in Moving Fluids, 2ª edizione, Princeton University Press
 
 **Yusuf.** Una cellula grande cresce più lentamente, si riproduce meno spesso e resiste quanto una piccola. I due vantaggi documentati sono sfuggire ai predatori filtratori, che hanno una dimensione massima di preda, e accumulare riserve, che è il caso di *Thiomargarita*.
 
-**Teodora.** Le cellule giganti note vivono tutte in ambienti dove le riserve contano: sedimenti dove il nitrato arriva a ondate e va immagazzinato quando c'è.
+**Teodora.** I batteri giganti noti vivono in ambienti dove le riserve contano: sedimenti dove il nitrato arriva a ondate e va immagazzinato quando c'è.
 
 ## Che cosa ne resta {#resta}
 
@@ -115,7 +115,7 @@ Il novantotto per cento del suo volume è un vacuolo pieno di nitrato, e il cito
 ::: esercizio Il costo della corrente [avanzato]
 Perché la corrente citoplasmatica conviene?
 >>> soluzione
-Perché costa meno dell'uno per cento del metabolismo e trasporta cento volte più in fretta della diffusione, guadagnando un fattore diecimila sui tempi, dato che il tempo di diffusione cresce con il quadrato della distanza.
+Perché costa meno dell'uno per cento del metabolismo e percorre in un secondo i cento micrometri che una proteina, per diffusione, percorre in ottanta; sulle distanze maggiori il guadagno cresce, dato che il tempo di diffusione va con il quadrato.
 :::
 
 ::: esercizio Grandi o spessi [base]

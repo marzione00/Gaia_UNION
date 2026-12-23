@@ -450,5 +450,8 @@
  "oss": "ox",
  "metallo": "metal",
  "testa": "top",
- "coda": "bottom"
+ "coda": "bottom",
+ "in una dimensione": "in one dimension",
+ "in tre": "in three",
+ "liquido": "liquid"
 }

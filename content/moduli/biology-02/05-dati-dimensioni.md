@@ -21,11 +21,11 @@ La tabella riporta i valori dell'ultimo censimento, con la media, lo scarto quad
 | *Synechococcus* | bastoncino | 1,04 × 2,11 μm | 0,18 | 4,8 |
 | *Chlorella* | sfera | 3,24 μm | 0,51 | 1,85 |
 | *Saccharomyces* | sfera | 5,48 μm | 1,12 | 1,09 |
-| *Arthrospira* | filamento elicoidale | 6,2 μm di spessore | 0,9 | 0,68 |
+| *Arthrospira* | filamento elicoidale | 6,2 μm di spessore | 0,9 | 0,65 |
 
-La colonna dello scarto merita attenzione. Il lievito ha uno scarto del venti per cento della media, molto maggiore degli altri, perché si riproduce per gemmazione: in ogni momento la popolazione contiene cellule appena nate, piccole, e cellule mature, grandi.
+La colonna dello scarto merita attenzione. Il lievito ha uno scarto del venti per cento della media, il più alto della tabella, perché si riproduce per gemmazione: in ogni momento la popolazione contiene cellule appena nate, piccole, e cellule mature, grandi.
 
-Le specie che si dividono in due parti uguali hanno distribuzioni più strette, perché la dimensione oscilla fra un valore e il suo doppio.
+Le specie che si dividono in due parti uguali hanno distribuzioni più strette, perché il volume oscilla fra un valore e il suo doppio.
 
 ## La distribuzione nel dettaglio {#distribuzione}
 
@@ -43,9 +43,9 @@ La distribuzione delle dimensioni di *Chlorella*, misurata su duemila cellule, m
 
 La distribuzione è asimmetrica, con una coda verso le dimensioni grandi, e questa forma è la firma di una popolazione in crescita: le cellule crescono continuamente e si dividono a una dimensione soglia, quindi la popolazione contiene tutte le fasi del ciclo.
 
-Una popolazione ferma, che ha esaurito i nutrienti, dà una distribuzione più stretta e simmetrica, centrata sulla dimensione di divisione.
+Una popolazione ferma, che ha esaurito i nutrienti, dà una distribuzione più stretta e simmetrica, centrata vicino alla dimensione delle cellule appena divise.
 
-Il modulo sull'errore usa questa differenza come criterio diagnostico.
+Il reparto usa questa differenza come criterio diagnostico.
 
 ## Le impronte nelle stromatoliti {#stromatoliti}
 
@@ -95,7 +95,7 @@ Le tre misure richiedono strumenti che la colonia non ha, e i campioni sono stat
 ::: esercizio Lo scarto del lievito [medio]
 Perché il lievito ha uno scarto di dimensione maggiore delle altre specie?
 >>> soluzione
-Perché si riproduce per gemmazione, quindi la popolazione contiene in ogni momento cellule appena nate, molto piccole, e cellule mature, grandi. Le specie che si dividono in due parti uguali hanno dimensioni comprese fra un valore e il suo doppio.
+Perché si riproduce per gemmazione, quindi la popolazione contiene in ogni momento cellule appena nate, molto piccole, e cellule mature, grandi. Le specie che si dividono in due parti uguali hanno volumi compresi fra un valore e il suo doppio.
 :::
 
 ::: esercizio La forma della distribuzione [medio]

@@ -2,12 +2,12 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.869.790 parole, di cui 427.204 negli esercizi e nelle domande di autovalutazione (15%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.869.912 parole, di cui 427.219 negli esercizi e nelle domande di autovalutazione (15%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | 76. Che cos'è la vita | 20 | 18 | 6 | 22.963 | 18% | 87 | 895 |
-| 77. Cellule, scala e superficie | 20 | 18 | 6 | 22.623 | 17% | 87 | 895 |
+| 77. Cellule, scala e superficie | 20 | 18 | 6 | 22.745 | 17% | 87 | 895 |
 | 78. Membrane e protocellule | 20 | 18 | 6 | 22.427 | 16% | 87 | 895 |
 | 79. Elementi e molecole della vita nello spazio | 20 | 18 | 6 | 22.227 | 16% | 87 | 900 |
 | 80. Meteoriti, comete e campioni di asteroidi | 20 | 18 | 6 | 22.477 | 16% | 87 | 900 |
@@ -169,26 +169,26 @@ Concetti: teoria cellulare; membrana plasmatica; citoplasma; materiale genetico;
 
 | N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
 |---:|---|---|---|---:|---:|---:|---|
-| 01 | La teoria cellulare | Capitolo di campo | Base | 50 | 1950 | 171 | Appulsus Elelora |
-| 02 | Procarioti, eucarioti e la scala delle grandezze | Capitolo di campo | Applica | 50 | 2027 | 174 | base delle stazioni |
-| 03 | Superficie, volume e diffusione | Capitolo di campo | Approfondisci | 55 | 1944 | 159 | base delle stazioni |
-| 04 | I cubi di gelatina | Esperimento sul campo | Base | 45 | 1198 | 177 | Domus vitreae Radu |
-| 05 | Le dimensioni misurate | Lettura di dati | Applica | 45 | 867 | 208 | Bolis Oraora |
-| 06 | Il magazzino e le sue banchine | Analogia guidata | Base | 40 | 946 | 214 | Arcus Alsil |
-| 07 | Le cellule troppo piccole | Errore del colono | Applica | 45 | 960 | 184 | Silva lapidea Coros |
-| 08 | Perché non esistono cellule grandi come una mela | Dialogo | Applica | 40 | 863 | 159 | Observatorium Elsol |
-| 09 | Il raggio critico di Krogh | Dimostrazione | Approfondisci | 50 | 967 | 156 | Obelisci Norvel |
-| 10 | Le cellule che superano il limite | Caso della colonia | Applica | 45 | 978 | 174 | Fodina Rael |
-| 11 | Il microscopio e i suoi limiti | Biografia di uno strumento | Applica | 40 | 1146 | 169 | Statio tempestatum Mone |
-| 12 | Quante cellule | Stima di Fermi | Applica | 45 | 1157 | 181 | Excubitorium Tensol |
-| 13 | Dalla Micrographia a Virchow | Storia di una scoperta | Base | 40 | 1130 | 114 | Cippus Norda |
-| 14 | La stessa geometria negli scambiatori | Ponte fra discipline | Approfondisci | 50 | 1048 | 195 | Monolithus Terqua |
-| 15 | Il filtro che lasciava passare | Cronaca della colonia | Applica | 40 | 1143 | 199 | Excubitorium Limar |
+| 01 | La teoria cellulare | Capitolo di campo | Base | 50 | 1955 | 171 | Appulsus Elelora |
+| 02 | Procarioti, eucarioti e la scala delle grandezze | Capitolo di campo | Applica | 50 | 2031 | 174 | base delle stazioni |
+| 03 | Superficie, volume e diffusione | Capitolo di campo | Approfondisci | 55 | 1948 | 159 | base delle stazioni |
+| 04 | I cubi di gelatina | Esperimento sul campo | Base | 45 | 1202 | 177 | Domus vitreae Radu |
+| 05 | Le dimensioni misurate | Lettura di dati | Applica | 45 | 869 | 208 | Bolis Oraora |
+| 06 | Il magazzino e le sue banchine | Analogia guidata | Base | 40 | 948 | 214 | Arcus Alsil |
+| 07 | Le cellule troppo piccole | Errore del colono | Applica | 45 | 958 | 184 | Silva lapidea Coros |
+| 08 | Perché non esistono cellule grandi come una mela | Dialogo | Applica | 40 | 871 | 164 | Observatorium Elsol |
+| 09 | Il raggio critico di Krogh | Dimostrazione | Approfondisci | 50 | 981 | 156 | Obelisci Norvel |
+| 10 | Le cellule che superano il limite | Caso della colonia | Applica | 45 | 982 | 174 | Fodina Rael |
+| 11 | Il microscopio e i suoi limiti | Biografia di uno strumento | Applica | 40 | 1143 | 169 | Statio tempestatum Mone |
+| 12 | Quante cellule | Stima di Fermi | Applica | 45 | 1170 | 181 | Excubitorium Tensol |
+| 13 | Dalla Micrographia a Virchow | Storia di una scoperta | Base | 40 | 1131 | 114 | Cippus Norda |
+| 14 | La stessa geometria negli scambiatori | Ponte fra discipline | Approfondisci | 50 | 1095 | 205 | Monolithus Terqua |
+| 15 | Il filtro che lasciava passare | Cronaca della colonia | Applica | 40 | 1149 | 200 | Excubitorium Limar |
 | 16 | Glossario della scala cellulare | Glossario ragionato | Base | 30 | 954 | 98 | Terebra Lerfen |
-| 17 | Quanto piccola può essere una cellula | Relazione di campo | Approfondisci | 50 | 881 | 155 | Crystalli Lerqua |
-| 18 | I limiti del modello geometrico | Modello e limiti | Approfondisci | 45 | 1059 | 181 | Saxum Alal |
-| 19 | Sintesi del capitolo | Sintesi | Base | 30 | 732 | 157 | Vena Velter |
-| 20 | Problemi su scala e superficie | Banca di problemi | Applica | 60 | 673 | 555 | Naufragium Verne |
+| 17 | Quanto piccola può essere una cellula | Relazione di campo | Approfondisci | 50 | 887 | 155 | Crystalli Lerqua |
+| 18 | I limiti del modello geometrico | Modello e limiti | Approfondisci | 45 | 1061 | 181 | Saxum Alal |
+| 19 | Sintesi del capitolo | Sintesi | Base | 30 | 738 | 157 | Vena Velter |
+| 20 | Problemi su scala e superficie | Banca di problemi | Applica | 60 | 672 | 554 | Naufragium Verne |
 
 ## 78. Membrane e protocellule
 
