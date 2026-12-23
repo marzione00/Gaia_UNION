@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.871.583 parole, di cui 427.688 negli esercizi e nelle domande di autovalutazione (15%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.871.624 parole, di cui 427.698 negli esercizi e nelle domande di autovalutazione (15%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -18,7 +18,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 85. Il mondo a RNA | 20 | 18 | 6 | 22.771 | 15% | 71 | 885 |
 | 86. DNA, codice genetico ed espressione | 20 | 18 | 6 | 22.459 | 15% | 71 | 865 |
 | 87. Mutazioni e soglia d'errore | 20 | 18 | 6 | 22.412 | 15% | 71 | 865 |
-| 88. Ereditarietà e selezione naturale | 20 | 18 | 6 | 22.221 | 15% | 71 | 865 |
+| 88. Ereditarietà e selezione naturale | 20 | 18 | 6 | 22.262 | 15% | 71 | 865 |
 | 89. Deriva genetica | 20 | 18 | 6 | 22.244 | 15% | 71 | 865 |
 | 90. L'albero universale e LUCA | 20 | 18 | 6 | 22.863 | 17% | 71 | 905 |
 | 91. Le prime tracce della vita e il tempo geologico | 20 | 18 | 6 | 22.370 | 15% | 71 | 910 |
@@ -498,13 +498,13 @@ Concetti: carattere; allele; omozigote; eterozigote; genotipo; fenotipo; dominan
 | 08 | Robustezza oppure resa | Dialogo | Approfondisci | 40 | 1100 | 181 | Observatorium Nedu |
 | 09 | La frequenza allelica, ricavata | Dimostrazione | Approfondisci | 50 | 905 | 123 | Crystalli Sada |
 | 10 | Le serre abbandonate | Caso della colonia | Applica | 45 | 1072 | 171 | Domus vitreae Isel |
-| 11 | Il registro degli incroci | Biografia di uno strumento | Applica | 45 | 1138 | 168 | Excubitorium Orato |
-| 12 | Quanto serve selezionare | Stima di Fermi | Applica | 40 | 948 | 143 | Lapis Bequa |
+| 11 | Il registro degli incroci | Biografia di uno strumento | Applica | 45 | 1140 | 168 | Excubitorium Orato |
+| 12 | Quanto serve selezionare | Stima di Fermi | Applica | 40 | 957 | 143 | Lapis Bequa |
 | 13 | Da Mendel alla sintesi moderna | Storia di una scoperta | Base | 35 | 974 | 159 | Cippus Quacor |
 | 14 | Dalla mutazione alla specie | Ponte fra discipline | Base | 35 | 1134 | 140 | Saxum Velpe |
 | 15 | L'ottava stagione nelle serre | Cronaca della colonia | Base | 35 | 899 | 164 | Castrum primae expeditionis |
 | 16 | Glossario dell'ereditarietà e della selezione | Glossario ragionato | Base | 30 | 1077 | 170 | Terebra Tercor |
-| 17 | Relazione sulle sette generazioni di selezione | Relazione di campo | Approfondisci | 45 | 1018 | 149 | Bolis Isten |
+| 17 | Relazione sulle sette generazioni di selezione | Relazione di campo | Approfondisci | 45 | 1048 | 159 | Bolis Isten |
 | 18 | Che cosa una selezione non dimostra | Modello e limiti | Approfondisci | 45 | 1170 | 179 | Monolithus Osgi |
 | 19 | Il capitolo in cinque affermazioni | Sintesi | Applica | 35 | 955 | 135 | Vena Zacor |
 | 20 | Quattordici problemi su ereditarietà e selezione | Banca di problemi | Applica | 60 | 1061 | 499 | Naufragium Raver |

@@ -145,5 +145,5 @@ Perché la sua ereditabilità è circa il doppio, 0,48 contro 0,26, e il differe
 ::: esercizio La grandezza mancante [avanzato]
 Perché l'intera discussione dipende da una grandezza non misurabile?
 >>> soluzione
-Perché il confronto fra gli scenari si fa sulla resa netta, che richiede di moltiplicare la resa lorda per la frazione di piante che sopravvive agli eventi di pressione, e quella frazione dipende dalla frequenza degli eventi. Un solo evento osservato in cinque stagioni permette di stimare la frequenza con un'incertezza che copre almeno un ordine di grandezza, perché il numero di eventi segue una distribuzione di Poisson e un conteggio di uno è compatibile con una media compresa fra un decimo e tre.
+Perché il confronto fra gli scenari si fa sulla resa netta, che richiede di moltiplicare la resa lorda per la frazione di piante che sopravvive agli eventi di pressione, e quella frazione dipende dalla frequenza degli eventi. Un solo evento osservato in cinque stagioni permette di stimare la frequenza con un'incertezza che copre almeno un ordine di grandezza, perché il numero di eventi segue una distribuzione di Poisson e un conteggio di uno è compatibile con una media compresa fra un ventesimo e cinque.
 :::

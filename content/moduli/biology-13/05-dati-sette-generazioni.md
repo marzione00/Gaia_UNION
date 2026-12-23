@@ -22,7 +22,7 @@ La stazione di misura accanto al secondo modulo di serre registra altezza, diame
 | piante per generazione | 480 |
 | frazione scelta come genitori | 10 % |
 | metodo | selezione ricorrente |
-| durata di una generazione | 132 giorni locali |
+| durata di una generazione | 140 giorni locali |
 | rotazione delle posizioni | sì, dalla terza generazione |
 
 La terza riga fissa l'intensità della selezione: scegliendo il dieci per cento migliore, il differenziale vale circa 1,76 scarti tipo.
@@ -81,7 +81,7 @@ La seconda riga quantifica la perdita di variabilità, e la terza il suo effetto
 
 $$\text{guadagno totale} = 6{,}69 - 4{,}12 = 2{,}57\ \text{mm}$$
 
-cioè quattro scarti tipo e mezzo della popolazione iniziale, ottenuti in sette generazioni, pari a 2,6 anni locali.
+cioè quattro scarti tipo e mezzo della popolazione iniziale, ottenuti in sette generazioni, pari a 3,9 anni locali.
 
 | Confronto | Guadagno in scarti tipo |
 |---|---|

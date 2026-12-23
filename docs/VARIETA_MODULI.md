@@ -6,14 +6,14 @@ Il programma dei moduli chiede venti moduli per pianeta scritti per quel pianeta
 
 ## Quanto è grande il programma
 
-I 125 pianeti con moduli portano 2365 moduli e 2.871.583 parole, di cui 427.688 nell'autovalutazione (15%), con 8539 esercizi e domande di controllo, 19.004 sezioni e 102.890 minuti di lavoro dichiarati. Le 30 aree della galassia hanno tutte almeno un pianeta con moduli.
+I 125 pianeti con moduli portano 2365 moduli e 2.871.624 parole, di cui 427.698 nell'autovalutazione (15%), con 8539 esercizi e domande di controllo, 19.004 sezioni e 102.890 minuti di lavoro dichiarati. Le 30 aree della galassia hanno tutte almeno un pianeta con moduli.
 
 | Disciplina | Pianeti | Moduli | Parole | Autovalutazione | Esercizi | Concetti distinti |
 |---|---:|---:|---:|---:|---:|---:|
 | Matematica | 25 | 450 | 559.260 | 14% | 1702 | 466 |
 | Fisica | 40 | 720 | 895.564 | 14% | 2658 | 597 |
 | Chimica | 25 | 497 | 571.890 | 15% | 1639 | 437 |
-| Biologia | 35 | 698 | 844.869 | 17% | 2540 | 711 |
+| Biologia | 35 | 698 | 844.910 | 17% | 2540 | 711 |
 
 ## Nessun pianeta scritto come un altro
 
@@ -131,7 +131,7 @@ Parole del modulo più corto e del più lungo nell'ultima colonna.
 | 85. Il mondo a RNA | Biologia | 20 | 18 | 22.771 | 15% | 71 | 25 | 19 | 711 / 1933 |
 | 86. DNA, codice genetico ed espressione | Biologia | 20 | 18 | 22.459 | 15% | 71 | 25 | 19 | 912 / 1698 |
 | 87. Mutazioni e soglia d'errore | Biologia | 20 | 18 | 22.412 | 15% | 71 | 25 | 19 | 915 / 1718 |
-| 88. Ereditarietà e selezione naturale | Biologia | 20 | 18 | 22.221 | 15% | 71 | 25 | 19 | 899 / 1651 |
+| 88. Ereditarietà e selezione naturale | Biologia | 20 | 18 | 22.262 | 15% | 71 | 25 | 19 | 899 / 1651 |
 | 89. Deriva genetica | Biologia | 20 | 18 | 22.244 | 15% | 71 | 25 | 19 | 836 / 1870 |
 | 90. L'albero universale e LUCA | Biologia | 20 | 18 | 22.863 | 17% | 71 | 25 | 19 | 924 / 1659 |
 | 91. Le prime tracce della vita e il tempo geologico | Biologia | 20 | 18 | 22.370 | 15% | 71 | 20 | 19 | 925 / 1613 |

@@ -62,7 +62,7 @@ La ridondanza è voluta: il registro riporta che alla terza stagione la perdita 
 | ore di conteggio | 190 |
 | righe di quaderno compilate | 2 600 |
 
-La quarta riga corrisponde a quattro persone per cinque settimane, cioè la voce di lavoro più pesante del programma dopo la coltivazione stessa.
+La quarta riga corrisponde a quattro persone per una settimana e mezza, cioè la voce di lavoro più pesante del programma dopo la coltivazione stessa.
 
 | Operazione | Minuti per unità |
 |---|---|
