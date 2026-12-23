@@ -6,14 +6,14 @@ Il programma dei moduli chiede venti moduli per pianeta scritti per quel pianeta
 
 ## Quanto è grande il programma
 
-I 125 pianeti con moduli portano 2365 moduli e 2.871.704 parole, di cui 427.719 nell'autovalutazione (15%), con 8539 esercizi e domande di controllo, 19.004 sezioni e 102.890 minuti di lavoro dichiarati. Le 30 aree della galassia hanno tutte almeno un pianeta con moduli.
+I 125 pianeti con moduli portano 2365 moduli e 2.871.708 parole, di cui 427.720 nell'autovalutazione (15%), con 8539 esercizi e domande di controllo, 19.004 sezioni e 102.890 minuti di lavoro dichiarati. Le 30 aree della galassia hanno tutte almeno un pianeta con moduli.
 
 | Disciplina | Pianeti | Moduli | Parole | Autovalutazione | Esercizi | Concetti distinti |
 |---|---:|---:|---:|---:|---:|---:|
 | Matematica | 25 | 450 | 559.260 | 14% | 1702 | 466 |
 | Fisica | 40 | 720 | 895.564 | 14% | 2658 | 597 |
 | Chimica | 25 | 497 | 571.890 | 15% | 1639 | 437 |
-| Biologia | 35 | 698 | 844.990 | 17% | 2540 | 711 |
+| Biologia | 35 | 698 | 844.994 | 17% | 2540 | 711 |
 
 ## Nessun pianeta scritto come un altro
 
@@ -141,7 +141,7 @@ Parole del modulo più corto e del più lungo nell'ultima colonna.
 | 95. Fotosintesi e luce di altre stelle | Biologia | 20 | 18 | 22.673 | 18% | 71 | 20 | 19 | 929 / 1758 |
 | 96. Crescita delle popolazioni microbiche | Biologia | 20 | 18 | 23.353 | 18% | 71 | 23 | 19 | 972 / 1888 |
 | 97. La zona abitabile | Biologia | 20 | 18 | 24.605 | 18% | 71 | 20 | 19 | 997 / 2070 |
-| 98. Atmosfere, effetto serra e clima | Biologia | 20 | 18 | 25.211 | 18% | 71 | 21 | 19 | 984 / 2181 |
+| 98. Atmosfere, effetto serra e clima | Biologia | 20 | 18 | 25.215 | 18% | 71 | 21 | 19 | 984 / 2182 |
 | 99. Abitabilità attorno alle nane rosse | Biologia | 20 | 18 | 24.616 | 18% | 71 | 22 | 19 | 951 / 1956 |
 | 100. Biosfera, albedo e Daisyworld | Biologia | 20 | 18 | 24.689 | 18% | 71 | 25 | 19 | 1028 / 1715 |
 | 101. Marte: acqua e abitabilità passata | Biologia | 18 | 16 | 22.687 | 16% | 53 | 19 | 17 | 817 / 2059 |

@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.871.704 parole, di cui 427.719 negli esercizi e nelle domande di autovalutazione (15%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.871.708 parole, di cui 427.720 negli esercizi e nelle domande di autovalutazione (15%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -28,7 +28,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 95. Fotosintesi e luce di altre stelle | 20 | 18 | 6 | 22.673 | 18% | 71 | 910 |
 | 96. Crescita delle popolazioni microbiche | 20 | 18 | 6 | 23.353 | 18% | 71 | 940 |
 | 97. La zona abitabile | 20 | 18 | 6 | 24.605 | 18% | 71 | 935 |
-| 98. Atmosfere, effetto serra e clima | 20 | 18 | 6 | 25.211 | 18% | 71 | 935 |
+| 98. Atmosfere, effetto serra e clima | 20 | 18 | 6 | 25.215 | 18% | 71 | 935 |
 | 99. Abitabilità attorno alle nane rosse | 20 | 18 | 6 | 24.616 | 18% | 71 | 935 |
 | 100. Biosfera, albedo e Daisyworld | 20 | 18 | 6 | 24.689 | 18% | 71 | 1150 |
 | 101. Marte: acqua e abitabilità passata | 18 | 16 | 6 | 22.687 | 16% | 53 | 675 |
@@ -779,23 +779,23 @@ Concetti: pressione atmosferica; composizione atmosferica; profondità ottica; l
 | N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
 |---:|---|---|---|---:|---:|---:|---|
 | 01 | Pressione, composizione e profondità ottica | Capitolo di campo | Base | 60 | 1834 | 189 | Portus Pais |
-| 02 | L'atmosfera grigia e il livello di emissione | Capitolo di campo | Applica | 60 | 2181 | 186 | base delle stazioni |
+| 02 | L'atmosfera grigia e il livello di emissione | Capitolo di campo | Applica | 60 | 2182 | 186 | base delle stazioni |
 | 03 | Retroazioni, sensibilità climatica ed equilibri multipli | Capitolo di campo | Approfondisci | 60 | 1938 | 224 | base delle stazioni |
 | 04 | Misurare una profondità ottica | Esperimento sul campo | Base | 50 | 1258 | 177 | Domus vitreae Cadu |
 | 05 | I dati dei sondaggi atmosferici | Lettura di dati | Applica | 45 | 1199 | 191 | Statio tempestatum Isten |
 | 06 | L'analogia dei penitenti e della coperta | Analogia guidata | Base | 40 | 1111 | 207 | Paenitentes Norqua |
-| 07 | Errori frequenti sull'effetto serra | Errore del colono | Base | 40 | 1098 | 183 | Excubitorium Isto |
+| 07 | Errori frequenti sull'effetto serra | Errore del colono | Base | 40 | 1097 | 183 | Excubitorium Isto |
 | 08 | Dialogo sui due stati del pianeta | Dialogo | Approfondisci | 45 | 984 | 215 | Observatorium Marse |
 | 09 | Dalla legge di Beer e Lambert alla formula di Eddington | Dimostrazione | Approfondisci | 50 | 1091 | 173 | Monolithus Beza |
-| 10 | Il caso della Terra a palla di neve | Caso della colonia | Base | 45 | 1130 | 198 | Crater Fenqua |
+| 10 | Il caso della Terra a palla di neve | Caso della colonia | Base | 45 | 1131 | 199 | Crater Fenqua |
 | 11 | Il radiometro infrarosso a bande | Biografia di uno strumento | Applica | 45 | 1061 | 202 | Excubitorium Tendu |
 | 12 | Quanta energia per sciogliere la calotta | Stima di Fermi | Applica | 40 | 1089 | 207 | Lapis Coral |
 | 13 | La scoperta dei depositi lacustri equatoriali | Storia di una scoperta | Approfondisci | 45 | 1085 | 189 | Vena Alsil |
 | 14 | Dal clima di un pianeta ai bilanci con retroazione | Ponte fra discipline | Approfondisci | 45 | 1135 | 224 | Arenae Nornor |
-| 15 | Cronaca delle prime stagioni di misura | Cronaca della colonia | Base | 40 | 1090 | 226 | Castrum primae expeditionis |
+| 15 | Cronaca delle prime stagioni di misura | Cronaca della colonia | Base | 40 | 1091 | 226 | Castrum primae expeditionis |
 | 16 | Glossario del clima planetario | Glossario ragionato | Base | 35 | 1131 | 194 | Terebra Velfen |
 | 17 | Relazione sulla sesta stagione climatica | Relazione di campo | Applica | 45 | 1001 | 192 | Bolis Arver |
-| 18 | I limiti dei modelli climatici | Modello e limiti | Approfondisci | 45 | 1080 | 207 | Spelunca Corton |
+| 18 | I limiti dei modelli climatici | Modello e limiti | Approfondisci | 45 | 1082 | 207 | Spelunca Corton |
 | 19 | Sintesi: che cosa determina il clima di un pianeta | Sintesi | Approfondisci | 40 | 1339 | 180 | Saxum Beton |
 | 20 | Problemi sull'effetto serra e sul clima | Banca di problemi | Applica | 60 | 1376 | 695 | Naufragium Rito |
 

@@ -201,7 +201,7 @@ La quarta riga distingue la stratosfera dalla troposfera, e il quaderno del clim
 
 | Pianeta | Quota della tropopausa | Pressione a quella quota |
 |---|---|---|
-| {{pianeta}} | 11 chilometri | 4,2 millibar |
+| {{pianeta}} | 11 chilometri | 0,42 millibar |
 | Terra | da 8 a 17 | da 100 a 250 |
 | Marte | mal definita | non applicabile |
 
@@ -225,7 +225,7 @@ La terza riga non è una misura diretta, e il quaderno del clima prescrive di ri
 | profondità ottica totale | trasmittanza alla sommità | confronto con l'inversione |
 | scala di altezza | dal profilo di pressione | 3,7 chilometri |
 
-L'ultima riga discende dal rapporto fra la temperatura media e il prodotto della gravità per la massa molare, e il quaderno del clima la confronta con gli 8,5 chilometri terrestri: la gravità maggiore e la molecola più pesante la riducono di due terzi.
+L'ultima riga discende dal rapporto fra la temperatura media e il prodotto della gravità per la massa molare, e il quaderno del clima la confronta con gli 8,5 chilometri terrestri: la gravità maggiore e la molecola più pesante la riducono di oltre la metà.
 
 ## Il bilancio radiativo verificato {#bilancio}
 
@@ -242,7 +242,7 @@ L'ultima riga rientra nell'incertezza combinata delle due misure, e il quaderno 
 | Grandezza | Valore |
 |---|---|
 | squilibrio massimo compatibile con le misure | 1,1 watt al metro quadrato |
-| variazione di temperatura implicata in mille anni locali | sotto 0,4 kelvin |
+| variazione di temperatura implicata in un anno locale | sotto 0,9 kelvin |
 | capacità termica efficace della superficie e della calotta | 2,3×10⁸ joule al metro quadrato e kelvin |
 
 L'ultima riga è dominata dal ghiaccio, che immagazzina calore senza cambiare temperatura finché non fonde, e il quaderno del clima annota che questo rende il clima locale lentissimo a rispondere a qualunque perturbazione.
@@ -272,7 +272,7 @@ La seconda riga colloca {{pianeta}} fra i due casi, e il quaderno del clima anno
 |---|---|---|
 | modello adeguato | a uno strato | grigio con profondità ottica |
 | profondità ottica | 0,035 | 0,207 |
-| emissività nel modello a uno strato | 0,070 | 0,37 |
+| emissività nel modello a uno strato | 0,070 | 0,27 |
 | effetto serra | 2,84 gradi | 7,99 |
 | gradiente adiabatico | 9,6 kelvin al chilometro | 13,5 |
 
@@ -282,7 +282,7 @@ La terza riga mostra che i due modelli usano parametri diversi per la stessa atm
 |---|---|
 | da profondità ottica a emissività di uno strato | $\varepsilon=1-e^{-\tau}$ |
 | per {{pianeta}} | 0,187 |
-| valore che riproduce l'effetto serra nel modello a uno strato | 0,37 |
+| valore che riproduce l'effetto serra nel modello a uno strato | 0,27 |
 | motivo della differenza | l'atmosfera non è isoterma |
 
 L'ultima riga è la ragione per cui il programma preferisce il modello grigio: tiene conto della variazione di temperatura con la quota, che su {{pianeta}} vale quasi dodici kelvin al chilometro.

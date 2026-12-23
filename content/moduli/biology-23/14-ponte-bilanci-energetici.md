@@ -41,14 +41,14 @@ La terza riga è la proprietà che rende {{pianeta}} difficile da classificare, 
 |---|---|
 | flusso attuale | {{S|0}} watt al metro quadrato |
 | flusso che farebbe sciogliere la calotta partendo dallo stato ghiacciato | 2 484 |
-| flusso che farebbe formare la calotta partendo dallo stato libero | 1 401 |
-| larghezza dell'intervallo di isteresi | da 1 401 a 2 484 |
+| flusso che farebbe formare la calotta partendo dallo stato libero | 1 035 |
+| larghezza dell'intervallo di isteresi | da 1 035 a 2 484 |
 
 L'ultima riga comprende il flusso attuale, e questa è la definizione operativa di un pianeta con due stati: entrambi sono stabili al flusso che riceve.
 
 | Sistema | Grandezza di controllo | Intervallo di isteresi |
 |---|---|---|
-| clima di {{pianeta}} | flusso stellare | da 1 401 a 2 484 watt al metro quadrato |
+| clima di {{pianeta}} | flusso stellare | da 1 035 a 2 484 watt al metro quadrato |
 | campo di barcane | velocità del vento | da 4,1 a 9,3 metri al secondo |
 | interruttore a scatto | forza applicata | dipende dalla molla |
 
@@ -113,7 +113,7 @@ Le righe quarta e seconda hanno velocità simili e configurazioni diverse, e que
 | larghezza dell'isteresi | 5,2 metri al secondo |
 | rapporto fra le due soglie | 2,27 |
 
-L'ultima riga è confrontabile con il rapporto fra le due soglie di flusso del clima locale, pari a 1,77, e il quaderno del clima annota che i due sistemi hanno isteresi di ampiezza relativa simile.
+L'ultima riga è confrontabile con il rapporto fra le due soglie di flusso del clima locale, pari a 2,40, e il quaderno del clima annota che i due sistemi hanno isteresi di ampiezza relativa simile.
 
 ## La rappresentazione comune {#rappresentazione}
 
@@ -147,7 +147,7 @@ Una retroazione positiva che produce due stati stabili separati da uno instabile
 ::: esercizio L'isteresi [medio]
 Che cosa significa che il flusso attuale cade dentro l'intervallo di isteresi?
 >>> soluzione
-Che entrambi gli stati sono stabili al flusso che il pianeta riceve: per uscire dallo stato ghiacciato servirebbe un flusso di 2 484 watt al metro quadrato, mentre scendendo dallo stato libero la calotta si formerebbe sotto i 1 401, e il valore attuale di {{S|0}} sta fra i due.
+Che entrambi gli stati sono stabili al flusso che il pianeta riceve: per uscire dallo stato ghiacciato servirebbe un flusso di 2 484 watt al metro quadrato, mentre scendendo dallo stato libero la calotta si formerebbe sotto i 1 035, e il valore attuale di {{S|0}} sta fra i due.
 :::
 
 ::: esercizio Più di due stati [avanzato]

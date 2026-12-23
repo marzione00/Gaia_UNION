@@ -65,7 +65,7 @@ La quarta riga è l'unica retroazione negativa attiva, e da sola stabilizza il c
 | sensibilità climatica | variazione di temperatura per un raddoppio dell'anidride carbonica | 3,4 gradi |
 | fattore di amplificazione | rapporto fra sensibilità con e senza retroazioni | 1,1 |
 | equilibri multipli | più stati stabili a parità di condizioni esterne | due, con uno instabile fra essi |
-| isteresi | dipendenza dello stato dalla storia | intervallo da 1 401 a 2 484 watt al metro quadrato |
+| isteresi | dipendenza dello stato dalla storia | intervallo da 1 035 a 2 484 watt al metro quadrato |
 
 L'ultima riga comprende il flusso attuale di {{S|0}} watt al metro quadrato, e il quaderno del clima la riporta come la definizione operativa di un pianeta a due stati.
 
@@ -151,5 +151,5 @@ Quanto la convezione contribuisce al trasporto verticale: su {{pianeta}} vale 0,
 ::: esercizio L'isteresi come definizione [avanzato]
 Perché l'intervallo di isteresi definisce un pianeta a due stati?
 >>> soluzione
-Perché un pianeta ha due stati stabili esattamente quando il flusso che riceve cade dentro quell'intervallo. Sopra il limite superiore solo lo stato libero dal ghiaccio è stabile, perché la calotta si scioglierebbe comunque; sotto il limite inferiore solo lo stato ghiacciato lo è, perché la calotta si formerebbe comunque. Dentro l'intervallo entrambi resistono, e quale si realizzi dipende dalla storia. Su {{pianeta}} l'intervallo va da 1 401 a 2 484 watt al metro quadrato e il flusso attuale vale {{S|0}}, quindi il pianeta si trova nella condizione in cui la posizione orbitale non determina il clima.
+Perché un pianeta ha due stati stabili esattamente quando il flusso che riceve cade dentro quell'intervallo. Sopra il limite superiore solo lo stato libero dal ghiaccio è stabile, perché la calotta si scioglierebbe comunque; sotto il limite inferiore solo lo stato ghiacciato lo è, perché la calotta si formerebbe comunque. Dentro l'intervallo entrambi resistono, e quale si realizzi dipende dalla storia. Su {{pianeta}} l'intervallo va da 1 035 a 2 484 watt al metro quadrato e il flusso attuale vale {{S|0}}, quindi il pianeta si trova nella condizione in cui la posizione orbitale non determina il clima.
 :::
