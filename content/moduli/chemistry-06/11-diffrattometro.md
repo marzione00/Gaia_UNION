@@ -62,5 +62,5 @@ $\theta = 14{,}175$ gradi, $\sin\theta \approx 0{,}2449$; $d = 154{,}06/(2 \time
 ::: esercizio Un sale sconosciuto [medio]
 Un sale cubico con la struttura del salgemma dà il picco $(200)$ a 33,5 gradi in $2\theta$. Calcola il lato della cella e proponi un sale compatibile fra cloruro di sodio, fluoruro di potassio e bromuro di sodio, con lati 564, 535 e 597 picometri.
 >>> soluzione
-$d = 154{,}06/(2\sin 16{,}75°) \approx 267{,}5$ picometri, quindi $a \approx 535$ picometri: il fluoruro di potassio.
+$d = 154{,}06/(2\sin 16{,}75°) \approx 267{,}3$ picometri, quindi $a \approx 535$ picometri: il fluoruro di potassio.
 :::

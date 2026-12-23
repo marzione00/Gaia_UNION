@@ -53,7 +53,7 @@ Lo scioglimento di un sale in acqua è a sua volta un bilancio di energie. Per s
 
 ## Gli ioni poliatomici nel cristallo {#poliatomici}
 
-Le stesse regole valgono per i sali con ioni poliatomici, con un dettaglio in più. I carbonati dei metalli del gruppo 2, scaldati, si decompongono in ossido e anidride carbonica, e la temperatura di decomposizione cresce scendendo lungo il gruppo: il carbonato di magnesio si decompone a poche centinaia di gradi, quello di bario a più di mille. Lo ione magnesio, piccolo e molto carico, forma con lo ione ossido un reticolo molto più stabile di quello che forma con il grande ione carbonato, e la reazione verso l'ossido è favorita; per lo ione bario, grande, la differenza fra i due reticoli è minore. Sul pianeta, dove l'aria contiene poca anidride carbonica, le decomposizioni avvengono un po' più facilmente che sulla Terra.
+Le stesse regole valgono per i sali con ioni poliatomici, con un dettaglio in più. I carbonati dei metalli del gruppo 2, scaldati, si decompongono in ossido e anidride carbonica, e la temperatura di decomposizione cresce scendendo lungo il gruppo: il carbonato di magnesio si decompone a poche centinaia di gradi, quello di bario a più di mille. Lo ione magnesio, piccolo e molto carico, forma con lo ione ossido un reticolo molto più stabile di quello che forma con il grande ione carbonato, e la reazione verso l'ossido è favorita; per lo ione bario, grande, la differenza fra i due reticoli è minore. Sul pianeta, dove la pressione parziale dell'anidride carbonica è una quarantina di volte maggiore che sulla Terra, le decomposizioni richiedono temperature un po' più alte.
 
 ## Fra ionico e covalente {#carattere}
 

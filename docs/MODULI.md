@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.868.383 parole, di cui 426.971 negli esercizi e nelle domande di autovalutazione (15%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.868.389 parole, di cui 426.971 negli esercizi e nelle domande di autovalutazione (15%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -46,7 +46,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 53. Mole e quantità di sostanza | 20 | 18 | 6 | 22.446 | 13% | 50 | 810 |
 | 54. Livelli atomici e spettri | 20 | 18 | 6 | 23.626 | 13% | 58 | 905 |
 | 55. Periodicità e carica efficace | 20 | 18 | 6 | 22.543 | 13% | 56 | 910 |
-| 56. Legame ionico e interazioni elettrostatiche | 20 | 18 | 6 | 22.360 | 13% | 56 | 905 |
+| 56. Legame ionico e interazioni elettrostatiche | 20 | 18 | 6 | 22.366 | 13% | 56 | 905 |
 | 57. Legame covalente ed energia di legame | 20 | 18 | 6 | 22.558 | 14% | 57 | 910 |
 | 58. Geometria molecolare e VSEPR | 20 | 18 | 6 | 22.702 | 13% | 58 | 880 |
 | 59. Forze intermolecolari | 20 | 18 | 6 | 22.456 | 14% | 55 | 885 |
@@ -1299,7 +1299,7 @@ Concetti: elettroni di valenza e simboli di Lewis; regola dell'ottetto; ioni deg
 |---:|---|---|---|---:|---:|---:|---|
 | 01 | Il sale della pianura | Capitolo di campo | Base | 60 | 1592 | 121 | Colonia Maris |
 | 02 | Il cristallo e la sua energia | Capitolo di campo | Applica | 65 | 1609 | 157 | Statio tempestatum Mora |
-| 03 | Cariche, raggi e proprietà | Capitolo di campo | Approfondisci | 70 | 1565 | 177 | Fodina Isri |
+| 03 | Cariche, raggi e proprietà | Capitolo di campo | Approfondisci | 70 | 1572 | 177 | Fodina Isri |
 | 04 | Conducono o no? | Esperimento sul campo | Base | 45 | 1095 | 126 | Excubitorium Riri |
 | 05 | Quattordici sali in una tabella | Lettura di dati | Applica | 45 | 1035 | 118 | Observatorium Isne |
 | 06 | Calamite su una lavagna | Analogia guidata | Base | 30 | 1022 | 162 | Spelunca Fenfen |
@@ -1316,7 +1316,7 @@ Concetti: elettroni di valenza e simboli di Lewis; regola dell'ottetto; ioni deg
 | 17 | Il numero di Avogadro dal salgemma | Relazione di campo | Applica | 60 | 1103 | 99 | Fodina Maris |
 | 18 | Dove finisce il modello ionico | Modello e limiti | Approfondisci | 40 | 1062 | 106 | Excubitorium Rilo |
 | 19 | Sintesi del legame ionico | Sintesi | Base | 25 | 750 | 83 | Vena Miter |
-| 20 | Problemi | Banca di problemi | Applica | 85 | 941 | 731 | base delle stazioni |
+| 20 | Problemi | Banca di problemi | Applica | 85 | 940 | 731 | base delle stazioni |
 
 ## 57. Legame covalente ed energia di legame
 
