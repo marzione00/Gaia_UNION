@@ -34,7 +34,7 @@ Nell'acqua salata, o in un gas ionizzato, c'è un effetto ulteriore. Ogni carica
 
 ## Gli isolanti cedono {#rottura}
 
-L'isolatore della miniera ricorda un altro limite. Un isolante resiste a un campo elettrico soltanto fino a una certa intensità, la sua rigidità dielettrica. Oltre quella soglia, il campo strappa elettroni agli atomi, gli elettroni accelerati ne strappano altri in una valanga, e il materiale diventa conduttore lungo un canale sottile: la scarica lo attraversa e spesso lo danneggia per sempre. Per l'aria terrestre la soglia è di circa 3 milioni di volt per metro; per l'aria più rarefatta del pianeta, circa {{eb|1}}; per una buona ceramica è decine di volte più alta.
+L'isolatore della miniera ricorda un altro limite. Un isolante resiste a un campo elettrico soltanto fino a una certa intensità, la sua rigidità dielettrica. Oltre quella soglia, il campo strappa elettroni agli atomi, gli elettroni accelerati ne strappano altri in una valanga, e il materiale diventa conduttore lungo un canale sottile: la scarica lo attraversa e spesso lo danneggia per sempre. Per l'aria terrestre la soglia è di circa 3 milioni di volt per metro; per l'aria più rarefatta del pianeta, circa {{eb|1}}; per una buona ceramica è almeno dieci volte più alta.
 
 La ceramica dell'isolatore probabilmente si era incrinata con il tempo, e nella crepa si era raccolta polvere umida e conduttiva. Il campo si concentrò sui bordi della crepa, e la scarica trovò la sua strada. Un isolante è perfetto soltanto finché è integro e pulito.
 
