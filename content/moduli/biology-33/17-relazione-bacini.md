@@ -16,7 +16,7 @@ Gli uffici del programma occupano i locali della miniera sul bordo esterno del c
 
 ## I risultati della stagione {#risultati}
 
-La campagna ha completato il bilancio del metano, ha esteso le misure di produzione a undici nuovi bacini e ha eseguito la verifica alla cieca sul proprio pianeta con il protocollo dell'esperimento del 1990. Il bilancio chiude entro il tre per cento, con le sorgenti misurate che rendono conto del flusso richiesto dall'abbondanza atmosferica.
+La campagna ha completato il bilancio del metano, ha esteso le misure di produzione a otto nuovi bacini e ha eseguito la verifica alla cieca sul proprio pianeta con il protocollo dell'esperimento del 1990. Il bilancio chiude entro il tre per cento, con le sorgenti misurate che rendono conto del flusso richiesto dall'abbondanza atmosferica.
 
 | Grandezza | Valore cumulativo sulle quattro stagioni |
 |---|---|
@@ -56,7 +56,7 @@ L'ambiguità costituisce il risultato della verifica, e la relazione la presenta
 | calcolo dei tempi di vita | 310 | tre valori per il metano |
 | verifica alla cieca | 90 | esito ambiguo documentato |
 
-L'ultima riga ha richiesto meno del tre per cento delle ore e costituisce il risultato più citato dal resto della disciplina, e la relazione la indica come l'attività con il miglior rendimento.
+L'ultima riga ha richiesto poco più del tre per cento delle ore e costituisce il risultato più citato dal resto della disciplina, e la relazione la indica come l'attività con il miglior rendimento.
 
 La proposta per la stagione successiva prevede di triplicare il campionamento dei camini geologici, portandolo a diciotto, perché quel termine è l'unico con un'incertezza di un fattore due e la sua riduzione migliorerebbe la chiusura del bilancio. L'operazione richiede circa cinquecento ore, perché i camini si trovano sul versante interno del cratere e il loro raggiungimento richiede spedizioni.
 
