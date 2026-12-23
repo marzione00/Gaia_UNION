@@ -28,7 +28,7 @@ dove $k$ è la costante di forza del legame e $\mu$ la massa ridotta dei due ato
 
 Dalla formula seguono due regole pratiche.
 
-I legami più forti vibrano a frequenze più alte. Un legame triplo carbonio-carbonio, con costante di forza tripla di quella di un singolo, assorbe a 2 200 centimetri reciproci contro i 1 000 di un singolo.
+I legami più forti vibrano a frequenze più alte. Un legame triplo carbonio-carbonio, con costante di forza circa tripla di quella di un singolo, assorbe attorno a 2 150 centimetri reciproci contro i 1 200 di un singolo.
 
 I legami con atomi leggeri vibrano a frequenze più alte. Un legame carbonio-idrogeno assorbe attorno a 3 000, un legame carbonio-cloro attorno a 700, perché il cloro è trentacinque volte più pesante dell'idrogeno.
 
@@ -56,13 +56,13 @@ Il procedimento che il taccuino prescrive ha quattro passaggi, nell'ordine.
 
 **Si guarda la regione del carbonile.** Una banda intensa attorno a 1 700 dice subito che la molecola ha un gruppo carbonilico, e restringe le possibilità a cinque classi.
 
-**Si guarda la regione dell'ossidrile.** Una banda larga sopra 3 200 indica un alcol o un acido; la sua assenza li esclude entrambi.
+**Si guarda la regione dell'ossidrile.** Una banda larga sopra 3 200 indica un alcol, una ancora più larga che scende fino a 2 500 un acido; l'assenza di entrambe li esclude.
 
 **Si guarda la regione fra 3 000 e 3 100.** Bande sopra 3 000 indicano idrogeni su carboni insaturi, cioè alcheni o aromatici.
 
 **Si guarda la regione delle impronte digitali**, sotto 1 500, che contiene bande complesse caratteristiche della molecola intera. Non si interpreta banda per banda, e serve per il confronto con uno spettro di riferimento.
 
-L'ultima regione è quella che dà il nome al metodo. Due composti diversi hanno spettri diversi in quella regione, sempre, e il confronto con una libreria identifica un composto noto con certezza.
+L'ultima regione è quella che dà la sua forza al metodo. Due composti diversi hanno spettri diversi in quella regione, e il confronto con una libreria identifica un composto noto con grande affidabilità.
 
 ## Che cosa lo strumento non dice {#tace}
 
@@ -70,15 +70,15 @@ Tre limiti, che il taccuino riporta accanto alla tabella.
 
 **Non dà la formula bruta.** L'infrarosso dice quali gruppi ci sono, lasciando il conteggio degli atomi ad altri metodi. Per la formula serve l'analisi elementare o la spettrometria di massa.
 
-**Non distingue gli isomeri di posizione.** Il 2-pentanone e il 3-pentanone hanno spettri quasi identici nella regione diagnostica, perché contengono gli stessi gruppi. La distinzione richiede la risonanza magnetica nucleare.
+**Distingue male gli isomeri di posizione.** Il 2-pentanone e il 3-pentanone hanno spettri quasi identici nella regione diagnostica, perché contengono gli stessi gruppi. La distinzione, senza uno spettro di riferimento, richiede la risonanza magnetica nucleare.
 
-**Non quantifica facilmente.** L'intensità di una banda dipende dal momento dipolare della vibrazione, che varia molto fra gruppi diversi, quindi il confronto fra bande di gruppi diversi non dà proporzioni.
+**Non quantifica facilmente.** L'intensità di una banda dipende da quanto cambia il momento dipolare durante la vibrazione, che varia molto fra gruppi diversi, quindi il confronto fra bande di gruppi diversi non dà proporzioni.
 
 ## La procedura dell'avamposto {#procedura}
 
 Il laboratorio combina tre strumenti, e la procedura di identificazione di un composto incognito li usa in sequenza.
 
-L'analisi elementare o la spettrometria di massa danno la formula bruta, e da essa il grado di insaturazione.
+L'analisi elementare e la spettrometria di massa danno la formula bruta, e da essa il grado di insaturazione.
 
 L'infrarosso dà i gruppi funzionali presenti, e insieme al grado di insaturazione restringe le strutture possibili a poche.
 

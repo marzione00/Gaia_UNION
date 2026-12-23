@@ -49,7 +49,7 @@ Il numero di isomeri cresce in modo impressionante con la lunghezza della catena
 | 20 | 366 319 |
 | 30 | oltre 4 miliardi |
 
-La crescita è più che esponenziale, e il modulo sulla stima mostra come contarli. Il fatto pratico è che oltre i dieci atomi di carbonio nessuna miscela si separa in composti puri: l'impianto di {{colonia}} lavora con frazioni, cioè con insiemi di isomeri che bollono nello stesso intervallo, invece che con sostanze individuali.
+La crescita è esponenziale, con un fattore che si avvicina a 2,8 per ogni atomo aggiunto, e il modulo sulla dimostrazione mostra come contarli. Il fatto pratico è che oltre i dieci atomi di carbonio nessuna miscela si separa in composti puri: l'impianto di {{colonia}} lavora con frazioni, cioè con insiemi di isomeri che bollono nello stesso intervallo, invece che con sostanze individuali.
 
 ## Le conformazioni {#conformazioni}
 
@@ -67,7 +67,7 @@ L'effetto si vede nei materiali. Un polimero flessibile a temperatura ambiente d
 
 Una catena può chiudersi su sé stessa formando un anello, e i composti che ne risultano si chiamano **cicloalcani**, con formula generale $\mathrm{C}_n\mathrm{H}_{2n}$.
 
-La chiusura dell'anello costa due idrogeni, e la formula perde quindi due unità rispetto all'alcano corrispondente. La differenza fra la formula di un composto e quella dell'alcano con lo stesso numero di carboni si chiama **grado di insaturazione**, e ogni unità corrisponde a un anello oppure a un legame multiplo.
+La chiusura dell'anello costa due idrogeni, e la formula perde quindi due unità rispetto all'alcano corrispondente. La metà degli idrogeni che mancano rispetto all'alcano con lo stesso numero di carboni si chiama **grado di insaturazione**, e ogni unità corrisponde a un anello oppure a un doppio legame, mentre un triplo legame ne vale due.
 
 La stabilità degli anelli dipende dalla loro dimensione, e la tabella riporta la tensione d'anello, cioè l'energia in eccesso rispetto a una catena aperta equivalente.
 
@@ -79,7 +79,7 @@ La stabilità degli anelli dipende dalla loro dimensione, e la tabella riporta l
 | cicloesano | 6 | 0 | conformazione a sedia, nessuna tensione |
 | cicloeptano | 7 | 27 | leggermente teso |
 
-Il cicloesano è il caso notevole. La sua conformazione a sedia dispone i sei atomi in modo che tutti gli angoli valgano 109,5 gradi e nessun idrogeno sia eclissato: la tensione è nulla. Gli anelli a sei termini sono per questo i più diffusi in natura e nei prodotti di sintesi.
+Il cicloesano è il caso notevole. La sua conformazione a sedia dispone i sei atomi in modo che tutti gli angoli siano vicini a 109,5 gradi e nessun idrogeno sia eclissato: la tensione è nulla. Gli anelli a sei termini sono per questo i più diffusi in natura e nei prodotti di sintesi.
 
 ## Gli alcheni e gli alchini {#alcheni}
 
@@ -89,7 +89,7 @@ La differenza rispetto agli alcani è di due tipi.
 
 La prima è chimica. Un doppio legame è una posizione reattiva, dove si possono addizionare altri atomi, e questa è la ragione per cui gli alcheni sono i monomeri dei polimeri: il doppio legame si apre e la molecola si lega alla successiva.
 
-La seconda è geometrica. Un doppio legame impedisce la rotazione, perché romperla richiede di spezzare il legame greco: la barriera vale circa 260 kilojoule per mole, cioè venti volte quella di un legame singolo. I due frammenti restano quindi nella disposizione in cui si sono formati.
+La seconda è geometrica. Un doppio legame impedisce la rotazione, perché ruotare richiede di spezzare il legame pi greco: la barriera vale circa 260 kilojoule per mole, cioè venti volte quella di un legame singolo. I due frammenti restano quindi nella disposizione in cui si sono formati.
 
 ## L'isomeria geometrica {#geometrica}
 
@@ -107,7 +107,7 @@ La nomenclatura moderna usa i prefissi Z ed E, assegnati secondo le priorità de
 
 La condizione perché l'isomeria geometrica esista è che ciascun atomo del doppio legame porti due sostituenti diversi fra loro. Il propene, che porta due idrogeni su un carbonio, ne è quindi privo.
 
-Il reparto di Rafael Pires si occupa di questa distinzione per una ragione pratica: un polimero costruito da un monomero cis ha una catena che si piega a ogni unità, mentre uno costruito da un trans ha una catena distesa. La differenza si traduce in cristallinità, rigidità e punto di fusione, ed è la stessa che distingue la gomma naturale dalla guttaperca.
+Il reparto di Rafael Pires si occupa di questa distinzione per una ragione pratica: un polimero costruito con unità cis ha una catena che si piega a ogni unità, mentre uno costruito con unità trans ha una catena distesa. La differenza si traduce in cristallinità, rigidità e punto di fusione, ed è la stessa che distingue la gomma naturale dalla guttaperca.
 
 ## Un conto di conformazioni {#conto}
 
@@ -138,7 +138,7 @@ Il taccuino degli scheletri riporta tre proprietà che dipendono direttamente da
 
 **La temperatura di transizione vetrosa.** È la temperatura sotto la quale le rotazioni attorno ai legami della catena principale si bloccano, e il materiale passa da gommoso a vetroso. Il reparto di Rafael Pires la misura per ogni materiale, perché determina la temperatura minima di esercizio.
 
-La terza grandezza è quella che decide quali materiali {{colonia}} possa usare all'aperto: un polimero con transizione vetrosa sopra {{Tc|1}} gradi è inutilizzabile fuori dai moduli, qualunque siano le sue altre proprietà.
+La terza grandezza è quella che decide quali materiali {{colonia}} possa usare all'aperto: un polimero flessibile con transizione vetrosa sopra {{Tc|1}} gradi è inutilizzabile fuori dai moduli, qualunque siano le sue altre proprietà.
 
 ## Domande {#esercizi}
 

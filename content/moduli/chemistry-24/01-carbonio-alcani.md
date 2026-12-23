@@ -26,9 +26,9 @@ La conseguenza è il numero di composti. Si conoscono oltre cento milioni di com
 
 ## I quattro modi di disegnare una molecola {#disegnare}
 
-La stessa molecola si rappresenta in quattro modi, con livelli di dettaglio crescenti, e saperli convertire è la prima abilità del capitolo.
+La stessa molecola si rappresenta in quattro modi, con livelli di dettaglio diversi, e saperli convertire è la prima abilità del capitolo.
 
-**La formula bruta** dà soltanto il numero di atomi: $\mathrm{C_4H_{10}}$. È quello che un'analisi elementare fornisce, e per i composti organici è quasi sempre insufficiente, perché molti composti diversi la condividono.
+**La formula bruta** dà soltanto il numero di atomi: $\mathrm{C_4H_{10}}$. È quello che l'analisi elementare e la massa molare forniscono, e per i composti organici è quasi sempre insufficiente, perché molti composti diversi la condividono.
 
 **La formula condensata** indica l'ordine dei legami senza disegnarli: $\mathrm{CH_3CH_2CH_2CH_3}$ per il butano lineare, $\mathrm{CH_3CH(CH_3)CH_3}$ per quello ramificato. Le parentesi indicano i gruppi laterali.
 
@@ -65,9 +65,9 @@ I primi dieci alcani formano una **serie omologa**, cioè una successione in cui
 | 9 | nonano | $\mathrm{C_9H_{20}}$ | 151 | −54 |
 | 10 | decano | $\mathrm{C_{10}H_{22}}$ | 174 | −30 |
 
-La regolarità dei punti di ebollizione è la proprietà che l'impianto sfrutta: la distillazione frazionata separa gli alcani uno dall'altro proprio perché ciascun gruppo $\mathrm{CH_2}$ aggiunge una ventina di gradi.
+La regolarità dei punti di ebollizione è la proprietà che l'impianto sfrutta: la distillazione frazionata separa gli alcani uno dall'altro proprio perché ciascun gruppo $\mathrm{CH_2}$ aggiunge fra venti e trenta gradi.
 
-Su {{pianeta}}, dove la temperatura media è di {{Tc|1}} gradi, la tabella si legge in modo particolare: tutto ciò che sta sotto il butano è gassoso anche nei magazzini interrati, e il pentano è il primo composto che resta liquido all'aperto in piena estate.
+Su {{pianeta}}, dove la temperatura media è di {{Tc|1}} gradi, la tabella si legge in modo particolare: tutto ciò che sta sotto il butano è gassoso anche nei magazzini interrati, e il pentano, che a questa pressione bolle attorno a meno trenta gradi, è il primo composto che resta liquido all'aperto.
 
 ::: figura libro-ebollizione
 {"w":660,"h":306,"items":[{"t":"axes","o":[80,250],"x":[560,""],"y":[215,""],"sx":52,"sy":0.55,"xt":[[1,"1"],[2,"2"],[3,"3"],[4,"4"],[5,"5"],[6,"6"],[7,"7"],[8,"8"],[9,"9"],[10,"10"]],"yt":[[50,"−150"],[100,"−100"],[150,"−50"],[200,"0"],[250,"50"],[300,"100"],[350,"150"]]},{"t":"text","p":[40,28],"s":"temperatura di ebollizione (°C)","c":"ax","size":12,"a":"start"},{"t":"text","p":[630,292],"s":"atomi di carbonio","c":"ax","size":13,"a":"end"},{"t":"plot","o":[80,250],"sx":52,"sy":0.55,"pts":[[-0.0,225],[10.6,225]],"c":"muted","w":1,"dash":true},{"t":"text","p":[629.2,120.2],"s":"25 °C","c":"muted","size":11,"a":"end"},{"t":"plot","o":[80,250],"sx":52,"sy":0.55,"pts":[[1,38.5],[2,111.4],[3,157.9],[4,199.5],[5,236.1],[6,268.7],[7,298.4],[8,325.6],[9,350.8],[10,374.1]],"c":"force2","w":2.2},{"t":"circle","p":[132,228.8,4.5],"c":"force2"},{"t":"circle","p":[184,188.7,4.5],"c":"force2"},{"t":"circle","p":[236,163.2,4.5],"c":"force2"},{"t":"circle","p":[288,140.3,4.5],"c":"force2"},{"t":"circle","p":[340,120.1,4.5],"c":"force2"},{"t":"circle","p":[392,102.2,4.5],"c":"force2"},{"t":"circle","p":[444,85.9,4.5],"c":"force2"},{"t":"circle","p":[496,70.9,4.5],"c":"force2"},{"t":"circle","p":[548,57.1,4.5],"c":"force2"},{"t":"circle","p":[600,44.2,4.5],"c":"force2"},{"t":"text","p":[210.0,206.0],"s":"gas","c":"force3","size":12},{"t":"text","p":[511.6,107.0],"s":"liquidi","c":"force4","size":12},{"t":"text","p":[140,240.8],"s":"metano","c":"ax","size":11,"a":"start"},{"t":"text","p":[296,152.3],"s":"butano","c":"ax","size":11,"a":"start"},{"t":"text","p":[504,82.9],"s":"ottano","c":"ax","size":11,"a":"start"}]}
@@ -153,7 +153,7 @@ La nomenclatura sistematica copre tutto, e per alcuni composti i nomi d'uso sono
 
 La IUPAC accetta alcuni di questi nomi come alternative consentite, e altri li considera obsoleti. Il taccuino di {{colonia}} prescrive il nome sistematico in tutte le richieste di sintesi e tollera il nome d'uso nelle comunicazioni interne, purché compaia almeno una volta accanto al sistematico.
 
-La ragione della prescrizione è l'episodio che il modulo sull'errore racconta, dove un nome ambiguo è costato un lotto da sessanta chilogrammi.
+La ragione della prescrizione è l'episodio che il modulo sull'errore racconta, dove un nome letto male è costato un lotto da sessanta chilogrammi.
 
 ## Domande {#esercizi}
 

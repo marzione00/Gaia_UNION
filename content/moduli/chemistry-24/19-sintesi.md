@@ -14,11 +14,11 @@ fonti: T. W. G. Solomons, C. B. Fryhle, S. A. Snyder, Organic Chemistry, 12ª ed
 
 **Il carbonio forma scheletri.** Quattro legami, legami forti e nessuna preferenza marcata per altri elementi: da qui vengono cento milioni di composti.
 
-**La stessa formula bruta copre molte sostanze.** Gli isomeri di struttura sono composti distinti con proprietà diverse, e il loro numero cresce più che esponenzialmente con la lunghezza della catena.
+**La stessa formula bruta copre molte sostanze.** Gli isomeri di struttura sono composti distinti con proprietà diverse, e il loro numero cresce in modo esponenziale con la lunghezza della catena.
 
 **La forma dello scheletro decide le proprietà.** Ramificazione, anelli, simmetria e rigidità determinano punti di ebollizione e di fusione, viscosità e cristallinità.
 
-**Il nome contiene la struttura.** Un nome sistematico si legge e si disegna, e due nomi diversi sono due molecole diverse.
+**Il nome contiene la struttura.** Un nome sistematico si legge e si disegna, e due nomi sistematici diversi sono due molecole diverse.
 
 **I gruppi funzionali portano la reattività.** Lo scheletro è poco reattivo; quasi tutta la chimica avviene sui gruppi, e questo rende la materia ordinabile.
 
@@ -52,7 +52,7 @@ Il carbonile assorbe attorno a 1 700 centimetri reciproci nell'infrarosso, e la 
 
 Contare due volte lo stesso isomero, che si evita nominando ogni struttura.
 
-Scegliere male la catena principale, che si riconosce dal fatto che un sostituente risulta più lungo del tratto da cui si dirama.
+Scegliere male la catena principale, che si riconosce dal fatto che un sostituente risulta più lungo del tratto di catena che sta oltre.
 
 Trattare un nome come un'etichetta invece che come una descrizione.
 
@@ -62,7 +62,7 @@ Credere che un aromatico si comporti come un alchene.
 
 ## Il filo {#filo}
 
-{{pianeta}} ha messo insieme quattro scene. Un impianto che costruisce idrocarburi dall'anidride carbonica, perché il pianeta non ne ha. Un lotto di sessanta chilogrammi sintetizzato con lo scheletro sbagliato per una cifra illeggibile. Guarnizioni che si spaccavano finché non si è introdotto un comonomero che interrompe la cristallinità. Pellicole che si sono depolimerizzate sotto una radiazione ottanta volte quella terrestre.
+{{pianeta}} ha messo insieme quattro scene. Un impianto che costruisce idrocarburi dall'anidride carbonica, perché il pianeta non ne ha. Un lotto di sessanta chilogrammi sintetizzato con lo scheletro sbagliato per una cifra illeggibile. Guarnizioni che si spaccavano finché non si è introdotto un comonomero che interrompe la cristallinità. Lastre che si sono depolimerizzate sotto una radiazione ottanta volte quella terrestre.
 
 In tutte e quattro la composizione era giusta e la forma decideva. Il filo del pianeta è questo: in chimica organica la formula bruta è l'inizio della descrizione, e lo scheletro è il resto.
 
@@ -90,7 +90,7 @@ Con il pianeta dell'ossidoriduzione il legame è diretto: i numeri di ossidazion
 
 Con il pianeta dell'equilibrio il legame è l'esterificazione, che è l'esempio di reazione reversibile su cui quel pianeta si è costruito, e che qui ricompare come una delle otto trasformazioni dell'impianto.
 
-Il pianeta successivo tratta i polimeri e i materiali, cioè le molecole grandi, e riprende da dove questo si ferma: l'ultima scena di questo pianeta, le pellicole depolimerizzate, è il primo problema di quello.
+Il pianeta successivo tratta i polimeri e i materiali, cioè le molecole grandi, e riprende da dove questo si ferma: l'ultima scena di questo pianeta, le lastre depolimerizzate, è il primo problema di quello.
 
 Emil Brandt fa disegnare agli studenti lo schema delle connessioni fra i quattro pianeti e chiede che cosa manchi. La risposta che considera migliore riguarda la biochimica: le molecole dei viventi sono composti organici con gruppi funzionali multipli, e tutto quello che il pianeta insegna si applica a esse senza modifiche, con una complicazione in più data dalla chiralità, che in biologia non si può ignorare.
 

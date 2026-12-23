@@ -38,23 +38,23 @@ La tabella raccoglie i gruppi funzionali ordinati per numero di ossidazione del 
 |---|---|---|
 | −4 | metano | $\mathrm{CH_4}$ |
 | −3 | metile terminale | $\mathrm{CH_3{-}}$ |
-| −2 | metilene, alcol primario | $\mathrm{-CH_2{-}}$, $\mathrm{CH_3CH_2OH}$ |
-| −1 | metino, alcol secondario | $\mathrm{CH_3CH(OH)CH_3}$ |
-| 0 | aldeide, alcol terziario, dialogenuro | $\mathrm{CH_3CHO}$ |
-| +1 | ... | ... |
-| +2 | acido carbossilico, estere, ammide | $\mathrm{CH_3COOH}$ |
-| +3 | ... | ... |
+| −2 | metilene, metanolo | $\mathrm{-CH_2{-}}$, $\mathrm{CH_3OH}$ |
+| −1 | metino, alcol primario | $\mathrm{CH_3CH_2OH}$ |
+| 0 | alcol secondario, metanale | $\mathrm{CH_3CH(OH)CH_3}$ |
+| +1 | aldeide, alcol terziario | $\mathrm{CH_3CHO}$ |
+| +2 | chetone, acido metanoico | $\mathrm{CH_3COCH_3}$ |
+| +3 | acido carbossilico, estere, ammide | $\mathrm{CH_3COOH}$ |
 | +4 | anidride carbonica, tetracloruro | $\mathrm{CO_2}$ |
 
-Le righe con i puntini esistono e sono meno frequenti nei composti ordinari.
+Ogni gradino è occupato da qualche gruppo, e il gradino di un atomo si legge contando i suoi quattro legami.
 
-La tabella si legge così: salire di riga è ossidare, scendere è ridurre. La sequenza alcol primario, aldeide, acido carbossilico, anidride carbonica percorre la scala da meno due a più quattro in tre ossidazioni successive, ed è la sequenza su cui si fonda metà della chimica organica di sintesi.
+La tabella si legge così: andare verso il basso è ossidare, verso l'alto è ridurre. La sequenza alcol primario, aldeide, acido carbossilico, anidride carbonica percorre la scala da meno uno a più quattro in tre ossidazioni successive: due unità, due unità, e una sola per l'ultimo passaggio, che rompe lo scheletro. È la sequenza su cui si fonda metà della chimica organica di sintesi.
 
 ## Le tre reazioni riviste {#riviste}
 
 Il modulo sulle reazioni fondamentali distingueva addizione, sostituzione ed eliminazione. La scala dei numeri di ossidazione permette di classificarle in modo trasversale.
 
-**Un'addizione di idrogeno riduce.** Idrogenando un alchene, ciascuno dei due carboni acquista un legame con l'idrogeno e perde mezzo doppio legame carbonio-carbonio: il numero di ossidazione cala di uno per atomo.
+**Un'addizione di idrogeno riduce.** Idrogenando un alchene, ciascuno dei due carboni acquista un legame con l'idrogeno al posto del secondo legame carbonio-carbonio: il numero di ossidazione cala di uno per atomo.
 
 **Un'addizione di ossigeno ossida.** Lo stesso alchene, trattato con un ossidante, dà un diolo: ciascun carbonio guadagna un legame con l'ossigeno, e il numero sale.
 
@@ -70,7 +70,7 @@ Il taccuino degli scheletri riporta la regola riassuntiva: ossidare significa ag
 
 Tre usi, che il reparto di Signe Dahlberg esercita ogni giorno.
 
-**Bilanciare.** Una trasformazione organica che cambia il numero di ossidazione richiede un ossidante o un riducente in quantità stechiometrica, e il conto dice quanto. Per ossidare un alcol primario ad acido carbossilico servono quattro elettroni per molecola, cioè otto per ogni molecola di dicromato.
+**Bilanciare.** Una trasformazione organica che cambia il numero di ossidazione richiede un ossidante o un riducente in quantità stechiometrica, e il conto dice quanto. Per ossidare un alcol primario ad acido carbossilico servono quattro elettroni per molecola: uno ione dicromato ne prende sei, quindi due ioni dicromato bastano per tre molecole di alcol.
 
 **Progettare.** Per passare da un composto a un altro, il conto dice se serve un'ossidazione, una riduzione o nessuna delle due, e di quante unità. Una sintesi che richiede tre ossidazioni successive è più lunga e più costosa di una che ne richiede una.
 
@@ -84,7 +84,7 @@ Il salto è di sei o sette unità per atomo, cioè una riduzione imponente, ed �
 
 Il conto complessivo: per produrre un chilogrammo di idrocarburo, cioè circa settantuno moli di carbonio a numero di ossidazione medio meno due, partendo dall'anidride carbonica a più quattro, servono $71 \times 6 \times 120 = 5{,}1\times10^{4}$ kilojoule, cioè 14 chilowattora.
 
-Il consumo reale dell'impianto, misurato, vale 23 chilowattora per chilogrammo. Il rapporto di 1,6 fra reale e teorico è il rendimento complessivo della catena, e il taccuino lo considera buono.
+Il consumo reale dell'impianto, misurato, vale 23 chilowattora per chilogrammo. Il rapporto di 1,6 fra reale e teorico corrisponde a un rendimento complessivo della catena di circa il sessanta per cento, e il taccuino lo considera buono.
 
 ## Domande {#esercizi}
 
@@ -103,7 +103,7 @@ Perché un carbonio acquista un ossidrile, salendo di uno, e l'altro acquista un
 ::: esercizio La sequenza di ossidazione [medio]
 Quante unità di numero di ossidazione separano un alcol primario dall'acido carbossilico corrispondente?
 >>> soluzione
-Quattro: l'alcol primario ha il carbonio a meno due, l'aldeide a zero, l'acido carbossilico a più due. Servono quindi quattro elettroni per molecola.
+Quattro: l'alcol primario ha il carbonio a meno uno, l'aldeide a più uno, l'acido carbossilico a più tre. Servono quindi quattro elettroni per molecola.
 :::
 
 ::: esercizio Il costo della riduzione [avanzato]

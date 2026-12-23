@@ -119,7 +119,7 @@ Metanolo $-2$; metanale $0$; acido metanoico $+2$; anidride carbonica $+4$. La s
 :::
 
 ::: esercizio Dalla formula alla struttura [avanzato]
-Un composto ha formula $\mathrm{C_4H_8O}$, banda infrarossa intensa a 1 715 e nessuna sopra 3 100. Quali strutture sono compatibili?
+Un composto ha formula $\mathrm{C_4H_8O}$, banda infrarossa intensa a 1 715 e nessuna sopra 3 000. Quali strutture sono compatibili?
 >>> soluzione
 Un grado di insaturazione, speso nel carbonile a 1 715, che è la posizione di un chetone. L'unica struttura compatibile con quattro atomi di carbonio è il 2-butanone, perché un chetone richiede il carbonile interno.
 :::
@@ -131,7 +131,7 @@ L'unità ripetitiva è $\mathrm{-CH_2CH_2-}$, di massa 28,05, quindi servono $10
 :::
 
 ::: esercizio La cristallinità [avanzato]
-Perché inserire il due per cento di un comonomero con una ramificazione lunga abbassa la cristallinità di quasi trenta punti?
+Perché inserire il due o tre per cento di un comonomero con una ramificazione lunga abbassa la cristallinità di quasi trenta punti?
 >>> soluzione
 Perché ogni ramificazione impedisce localmente l'impacchettamento regolare delle catene nel reticolo cristallino, e una ramificazione lunga ostacola un tratto di catena molto maggiore della singola unità in cui è inserita.
 :::

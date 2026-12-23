@@ -14,7 +14,7 @@ fonti: A. I. Vogel, Vogel’s Textbook of Practical Organic Chemistry, 5ª edizi
 
 L'esperienza ha due parti indipendenti e complementari. La prima separa una miscela di alcani per distillazione frazionata e verifica la regolarità dei punti di ebollizione nella serie omologa. La seconda costruisce con i modelli molecolari tutti gli isomeri di una formula data, e li confronta con il conteggio teorico.
 
-Emil Brandt le assegna insieme perché la prima mostra che gli isomeri esistono e si separano, e la seconda che si contano.
+Emil Brandt le assegna insieme perché la prima mostra che gli alcani si distinguono e si separano, e la seconda che gli isomeri si contano.
 
 ## Materiale, prima parte {#materiale1}
 
@@ -39,7 +39,7 @@ Si registra, per ciascuna frazione, l'intervallo di temperatura e il volume racc
 | 3 | 92-101 | 43 | 6 % esano, 88 % eptano, 6 % ottano |
 | 4 | 120-128 | 46 | 9 % eptano, 91 % ottano |
 
-La separazione è buona e imperfetta: ogni frazione contiene fra il cinque e il dieci per cento dei vicini. Il risultato è normale per una colonna Vigreux da trenta centimetri, che ha l'equivalente di cinque o sei piatti teorici.
+La separazione è buona e imperfetta: ogni frazione contiene fra il cinque e il dieci per cento di ciascuno dei vicini. Il risultato è normale per una colonna Vigreux da trenta centimetri, che ha l'equivalente di cinque o sei piatti teorici.
 
 ## Elaborazione, prima parte {#elaborazione1}
 
@@ -81,13 +81,13 @@ L'ultimo passaggio è il controllo decisivo: la nomenclatura sistematica dà un 
 | C | $\mathrm{C_7H_{16}}$ | 11 | 8 | 2 | 1 |
 | D | $\mathrm{C_7H_{16}}$ | 8 | 8 | 0 | 0 |
 
-Il gruppo C ha costruito una struttura impossibile, con un carbonio a cinque legami, e il gruppo B ha contato due volte lo stesso isomero. Il gruppo D ne ha trovati otto su nove, perdendo il 2,2,3-trimetilbutano.
+Il gruppo C ha costruito una struttura impossibile, con un carbonio a cinque legami, e il gruppo B ha contato due volte due isomeri. Il gruppo D ne ha trovati otto su nove, perdendo il 2,2,3-trimetilbutano.
 
 Emil fa notare che l'errore più frequente è il duplicato, e che il metodo di nominare ogni struttura lo elimina del tutto.
 
 ## Errori da evitare {#errori}
 
-Nella distillazione: scaldare troppo in fretta, che manda vapori non equilibrati in colonna e peggiora la separazione; posizionare male il bulbo del termometro, che allora misura il liquido invece del vapore; dimenticare le pietre pomice, che provoca l'ebollizione a scatti.
+Nella distillazione: scaldare troppo in fretta, che manda vapori non equilibrati in colonna e peggiora la separazione; posizionare male il bulbo del termometro, che così non misura il vapore in uscita verso il refrigerante; dimenticare le pietre pomice, che provoca l'ebollizione a scatti.
 
 Nei modelli: costruire strutture con carboni a cinque legami, contare come isomeri due conformazioni della stessa molecola, e dimenticare gli isomeri più ramificati, che sono quelli che si trovano per ultimi.
 

@@ -36,15 +36,15 @@ fonti: A. I. Vogel, Vogel’s Textbook of Practical Organic Chemistry, 5ª edizi
 
 **Studente.** Bolle.
 
-**Signe.** A meno quarantacinque gradi e cinquantadue millesimi di bar? Tutto quello che a pressione atmosferica terrestre bolle sotto i venti gradi, qui bolle. La pressione conta quanto la temperatura.
+**Signe.** A meno quarantacinque gradi e cinquantadue millesimi di bar? Tutto quello che a pressione atmosferica terrestre bolle sotto i venticinque gradi, qui bolle. La pressione conta quanto la temperatura.
 
 **Nadira.** Quindi l'intervallo utile è stretto.
 
-**Signe.** Facciamo il conto. Alla nostra pressione, il punto di ebollizione scende di circa trentacinque gradi rispetto al valore tabulato a un bar. Serve quindi un composto che bolla sopra i dieci gradi a un bar, per non evaporare istantaneamente, e che fonda sotto i meno cinquanta.
+**Signe.** Facciamo il conto. Alla nostra pressione, il punto di ebollizione scende di circa settanta gradi rispetto al valore tabulato a un bar. Serve quindi un composto che bolla sopra i venticinque gradi a un bar, per non evaporare istantaneamente, e che fonda sotto i meno cinquanta.
 
 | Composto | T. fusione (°C) | T. ebollizione a 1 bar (°C) | Utilizzabile |
 |---|---|---|---|
-| pentano | −130 | 36 | sì |
+| pentano | −130 | 36 | sì, evapora subito |
 | esano | −95 | 69 | sì, evapora lento |
 | eptano | −91 | 98 | troppo lento |
 | cicloesano | +6,5 | 81 | no, congela |
@@ -91,7 +91,7 @@ fonti: A. I. Vogel, Vogel’s Textbook of Practical Organic Chemistry, 5ª edizi
 
 **Nadira.** Quindi la polarità dipende dal rapporto fra la parte polare e quella apolare.
 
-**Signe.** Esattamente, e questa è la regola che il taccuino chiama la regola del rapporto. Fino a quattro atomi di carbonio un alcol è sostanzialmente polare e miscibile con l'acqua; oltre gli otto è sostanzialmente apolare e insolubile in acqua; in mezzo si comporta da intermedio ed è utile proprio per questo, perché scioglie entrambe le famiglie.
+**Signe.** Esattamente, e questa è la regola che il taccuino chiama la regola del rapporto. Fino a tre atomi di carbonio un alcol è sostanzialmente polare e si mescola con l'acqua in ogni proporzione; oltre gli otto è sostanzialmente apolare e insolubile in acqua; in mezzo si comporta da intermedio ed è utile proprio per questo, perché scioglie entrambe le famiglie.
 
 **Studente.** Quindi per un residuo misto si userebbe un alcol intermedio.
 
@@ -102,7 +102,7 @@ fonti: A. I. Vogel, Vogel’s Textbook of Practical Organic Chemistry, 5ª edizi
 ::: esercizio La pressione del pianeta [medio]
 Perché a {{pianeta}} l'intervallo di temperature utilizzabile per un solvente è più stretto che sulla Terra?
 >>> soluzione
-Perché la pressione atmosferica vale un cinquantesimo di quella terrestre, quindi i punti di ebollizione scendono di circa trentacinque gradi. Il limite superiore dell'intervallo si abbassa mentre quello inferiore, dato dal punto di fusione, resta.
+Perché la pressione atmosferica vale un ventesimo di quella terrestre, quindi i punti di ebollizione scendono di circa settanta gradi. Il limite superiore dell'intervallo si abbassa mentre quello inferiore, dato dal punto di fusione, resta.
 :::
 
 ::: esercizio Il cicloesano che congela [medio]

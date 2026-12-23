@@ -40665,7 +40665,7 @@
    "carta": {
     "angolo": "Un pianeta gelido con un velo d'aria, dove tutto ciò che è morbido, flessibile o trasparente va sintetizzato a partire dall'anidride carbonica, e dove la chimica del carbonio è la differenza fra una colonia abitabile e un rifugio",
     "filo": [
-     "C-24 ha un velo d'atmosfera di 0,0524 bar, cioè un cinquantesimo di quella terrestre, composta per il 61,6 per cento di anidride carbonica. La temperatura media è di −45,5 gradi, la gravità vale 9,09 metri al secondo quadrato, cioè 0,927 volte quella terrestre. Il giorno dura 23,1 ore e l'anno 3790 giorni terrestri, perché la stella sta a 5,97 unità astronomiche.",
+     "C-24 ha un velo d'atmosfera di 0,0524 bar, cioè un ventesimo di quella terrestre, composta per il 61,6 per cento di anidride carbonica. La temperatura media è di −45,5 gradi, la gravità vale 9,09 metri al secondo quadrato, cioè 0,927 volte quella terrestre. Il giorno dura 23,1 ore e l'anno 3790 giorni terrestri, perché la stella sta a 5,97 unità astronomiche.",
      "Il pianeta è privo di qualunque deposito di idrocarburi, perché non ha mai avuto vita. Tutto ciò che a Colonia Moismo è morbido, flessibile, isolante o trasparente viene sintetizzato a partire dall'anidride carbonica dell'aria e dall'acqua del ghiaccio profondo.",
      "L'impianto di Signe Dahlberg fa questo lavoro. Riduce l'anidride carbonica a monossido di carbonio, combina il monossido con l'idrogeno dell'elettrolisi per ottenere una miscela di idrocarburi, e da quella miscela ricava i solventi, i lubrificanti, i monomeri e tutto il resto. Il reparto di Rafael Pires trasforma i monomeri in polimeri: guarnizioni, tubi flessibili, pellicole, isolanti.",
      "Il filo di questo pianeta è lo scheletro. Il carbonio forma catene, anelli e ramificazioni, e la forma di quello scheletro decide quasi tutto: il punto di ebollizione di un solvente, la viscosità di un lubrificante, la flessibilità di una guarnizione a quaranta gradi sotto zero. Due composti con la stessa formula bruta e scheletri diversi sono sostanze diverse, e il taccuino degli scheletri esiste per tenere traccia di quali scheletri l'impianto sappia produrre.",
@@ -40673,8 +40673,8 @@
      "Il pianeta precedente ha trattato le reazioni di ossidoriduzione, e il modulo sul ponte riprende quel filo: i numeri di ossidazione del carbonio sono lo strumento che permette di leggere come una serie di trasformazioni organiche ossidi o riduca uno scheletro."
     ]
    },
-   "parole": 24066,
-   "autovalutazione": 4241,
+   "parole": 24359,
+   "autovalutazione": 4262,
    "moduli": [
     {
      "id": "m01",
@@ -40683,7 +40683,7 @@
      "tipo": "capitolo",
      "livello": "base",
      "minuti": 55,
-     "parole": 1661,
+     "parole": 1674,
      "autovalutazione": 179,
      "esercizi": 4,
      "sezioni": [
@@ -40721,7 +40721,7 @@
      "tipo": "capitolo",
      "livello": "applica",
      "minuti": 60,
-     "parole": 1581,
+     "parole": 1599,
      "autovalutazione": 199,
      "esercizi": 4,
      "sezioni": [
@@ -40757,7 +40757,7 @@
      "tipo": "capitolo",
      "livello": "approfondisci",
      "minuti": 60,
-     "parole": 1683,
+     "parole": 1693,
      "autovalutazione": 177,
      "esercizi": 4,
      "sezioni": [
@@ -40795,7 +40795,7 @@
      "tipo": "esperimento",
      "livello": "base",
      "minuti": 50,
-     "parole": 1029,
+     "parole": 1036,
      "autovalutazione": 188,
      "esercizi": 4,
      "sezioni": [
@@ -40830,7 +40830,7 @@
      "tipo": "dati",
      "livello": "applica",
      "minuti": 45,
-     "parole": 1045,
+     "parole": 1074,
      "autovalutazione": 175,
      "esercizi": 4,
      "sezioni": [
@@ -40863,8 +40863,8 @@
      "tipo": "analogia",
      "livello": "base",
      "minuti": 35,
-     "parole": 1186,
-     "autovalutazione": 143,
+     "parole": 1208,
+     "autovalutazione": 152,
      "esercizi": 3,
      "sezioni": [
       "mattoncini",
@@ -40897,8 +40897,8 @@
      "tipo": "errore",
      "livello": "applica",
      "minuti": 40,
-     "parole": 826,
-     "autovalutazione": 174,
+     "parole": 833,
+     "autovalutazione": 169,
      "esercizi": 4,
      "sezioni": [
       "episodio",
@@ -40928,7 +40928,7 @@
      "tipo": "dialogo",
      "livello": "applica",
      "minuti": 45,
-     "parole": 938,
+     "parole": 944,
      "autovalutazione": 211,
      "esercizi": 4,
      "sezioni": [
@@ -40960,7 +40960,7 @@
      "tipo": "dimostrazione",
      "livello": "approfondisci",
      "minuti": 45,
-     "parole": 1306,
+     "parole": 1325,
      "autovalutazione": 168,
      "esercizi": 4,
      "sezioni": [
@@ -40994,7 +40994,7 @@
      "tipo": "caso",
      "livello": "applica",
      "minuti": 50,
-     "parole": 1428,
+     "parole": 1437,
      "autovalutazione": 215,
      "esercizi": 4,
      "sezioni": [
@@ -41030,7 +41030,7 @@
      "tipo": "strumento",
      "livello": "applica",
      "minuti": 40,
-     "parole": 955,
+     "parole": 976,
      "autovalutazione": 192,
      "esercizi": 4,
      "sezioni": [
@@ -41062,8 +41062,8 @@
      "tipo": "stima",
      "livello": "applica",
      "minuti": 40,
-     "parole": 1227,
-     "autovalutazione": 200,
+     "parole": 1237,
+     "autovalutazione": 208,
      "esercizi": 4,
      "sezioni": [
       "domanda",
@@ -41097,8 +41097,8 @@
      "tipo": "scoperta",
      "livello": "base",
      "minuti": 35,
-     "parole": 1249,
-     "autovalutazione": 151,
+     "parole": 1274,
+     "autovalutazione": 155,
      "esercizi": 3,
      "sezioni": [
       "urea",
@@ -41130,8 +41130,8 @@
      "tipo": "ponte",
      "livello": "approfondisci",
      "minuti": 40,
-     "parole": 1027,
-     "autovalutazione": 196,
+     "parole": 1072,
+     "autovalutazione": 197,
      "esercizi": 4,
      "sezioni": [
       "problema",
@@ -41158,11 +41158,11 @@
     {
      "id": "m15",
      "file": "content/moduli/chemistry-24/15-serre-abbandonate-plastica.md",
-     "titolo": "Le pellicole che si sbriciolavano",
+     "titolo": "Le lastre che si sbriciolavano",
      "tipo": "cronaca",
      "livello": "applica",
      "minuti": 40,
-     "parole": 1046,
+     "parole": 1045,
      "autovalutazione": 194,
      "esercizi": 4,
      "sezioni": [
@@ -41195,8 +41195,8 @@
      "tipo": "glossario",
      "livello": "base",
      "minuti": 30,
-     "parole": 1159,
-     "autovalutazione": 114,
+     "parole": 1174,
+     "autovalutazione": 113,
      "esercizi": 3,
      "sezioni": [
       "uso",
@@ -41240,7 +41240,7 @@
      "tipo": "relazione",
      "livello": "approfondisci",
      "minuti": 45,
-     "parole": 1394,
+     "parole": 1405,
      "autovalutazione": 184,
      "esercizi": 4,
      "sezioni": [
@@ -41276,8 +41276,8 @@
      "tipo": "limiti",
      "livello": "approfondisci",
      "minuti": 45,
-     "parole": 1329,
-     "autovalutazione": 191,
+     "parole": 1352,
+     "autovalutazione": 194,
      "esercizi": 4,
      "sezioni": [
       "rappresenta",
@@ -41312,7 +41312,7 @@
      "tipo": "sintesi",
      "livello": "base",
      "minuti": 30,
-     "parole": 950,
+     "parole": 952,
      "autovalutazione": 128,
      "esercizi": 3,
      "sezioni": [
@@ -41346,8 +41346,8 @@
      "tipo": "problemi",
      "livello": "applica",
      "minuti": 70,
-     "parole": 1047,
-     "autovalutazione": 862,
+     "parole": 1049,
+     "autovalutazione": 864,
      "esercizi": 18,
      "sezioni": [
       "uso",

@@ -22,13 +22,13 @@ La richiesta indicava il composto con un nome sistematico. L'impianto lo sinteti
 
 La verifica richiese una settimana e consisteva nel rifare la nomenclatura.
 
-Il composto voluto era un estere con una catena di otto atomi ramificata, che il reparto aveva indicato come «2-etilesanoato di 2-etilesile». Il nome è corretto e indica il composto giusto.
+Il composto voluto era un estere con un gruppo ramificato di otto atomi, che il reparto aveva indicato come «2-etilesanoato di 2-etilesile». Il nome è corretto e indica il composto giusto.
 
-La richiesta scritta diceva «2-etilesanoato di 2-etilesile», e l'impianto aveva sintetizzato un composto diverso: aveva interpretato «2-etilesile» come un gruppo con otto atomi contati in modo diverso, producendo l'estere dell'isoottile, cioè del 6-metileptile.
+Nella richiesta arrivata all'impianto si leggeva «2-etilesanoato di 6-etilesile», e l'impianto aveva sintetizzato quello che leggeva: un etile sull'ultimo carbonio di una catena di sei fa una catena lineare di otto, cioè l'estere dell'ottile lineare.
 
-La ragione dell'ambiguità è che la richiesta era stata trascritta a mano e il numero era illeggibile: «2» e «6» si confondono in una scrittura frettolosa.
+La ragione è che la richiesta era stata trascritta a mano: «2» e «6» si confondono in una scrittura frettolosa. Un segnale c'era: nessuna nomenclatura corretta produce «6-etilesile», perché il nome giusto di quel gruppo è ottile.
 
-Il prodotto ottenuto ha la stessa formula bruta del voluto, $\mathrm{C_{16}H_{32}O_2}$, e proprietà diverse: punto di scorrimento di meno diciotto gradi invece di meno sessanta, perché la ramificazione in posizione 6 lascia una catena lineare lunga che cristallizza.
+Il prodotto ottenuto ha la stessa formula bruta del voluto, $\mathrm{C_{16}H_{32}O_2}$, e proprietà diverse: punto di scorrimento di meno diciotto gradi invece di meno sessanta, perché la catena lineare di otto atomi si impacchetta e cristallizza.
 
 ## Perché la formula bruta non bastava {#bruta}
 
@@ -85,7 +85,7 @@ Perché i due isomeri hanno la stessa formula bruta, quindi la stessa analisi el
 ::: esercizio La proprietà di controllo [avanzato]
 Quale proprietà avrebbe distinto i due isomeri, e perché?
 >>> soluzione
-Il punto di scorrimento, che differisce di oltre quaranta gradi: la ramificazione in posizione 6 lascia una catena lineare lunga che cristallizza, mentre quella in posizione 2 la interrompe vicino al gruppo estereo.
+Il punto di scorrimento, che differisce di oltre quaranta gradi: la catena lineare di otto atomi si impacchetta e cristallizza, mentre la ramificazione in posizione 2 lo impedisce.
 :::
 
 ::: esercizio I tre elementi [medio]

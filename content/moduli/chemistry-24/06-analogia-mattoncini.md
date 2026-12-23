@@ -22,7 +22,7 @@ L'immagine rende bene tre cose. La prima è il numero: pochi tipi di atomo danno
 
 Tre limiti, che la classe trova da sé.
 
-Il primo riguarda la rigidità. Una costruzione di mattoncini è rigida, mentre una molecola ruota attorno ai legami singoli e cambia forma in continuazione. L'immagine dei mattoncini rende l'ordine dei legami e non la geometria mutevole, che è proprio quello che le conformazioni descrivono.
+Il primo riguarda la rigidità. Una costruzione di mattoncini è rigida, mentre una molecola ruota attorno ai legami singoli e cambia forma in continuazione. L'immagine dei mattoncini rende l'ordine dei legami e lascia fuori la geometria mutevole, che è proprio quello che le conformazioni descrivono.
 
 Il secondo riguarda la reattività. Due costruzioni accostate restano accostate, mentre due molecole accostate possono reagire. Il gioco non ha un analogo della reazione chimica, cioè del riarrangiamento degli agganci.
 
@@ -32,7 +32,7 @@ Il terzo riguarda l'energia. Tutti i modi di montare i pezzi sono ugualmente buo
 
 La seconda immagine riguarda la combinatoria, ed è quella che il taccuino degli scheletri preferisce.
 
-Con ventisei lettere si scrivono tutte le parole di una lingua, e il numero di parole possibili cresce come una potenza della lunghezza. Il significato di una parola dipende dall'ordine delle lettere, e due parole con le stesse lettere in ordine diverso sono parole diverse.
+Con ventisei lettere si scrivono tutte le parole di una lingua, e il numero di parole possibili cresce come una potenza che ha la lunghezza per esponente. Il significato di una parola dipende dall'ordine delle lettere, e due parole con le stesse lettere in ordine diverso sono parole diverse.
 
 Il parallelo con l'isomeria è stretto, e la tabella del numero di isomeri somiglia a quella del numero di anagrammi.
 
@@ -46,9 +46,9 @@ La terza immagine riguarda la chiralità, ed è l'unica che funziona per essa.
 
 Un nodo può essere annodato in due modi speculari, e i due nodi restano distinti per quanto li si ruoti, perché sovrapporli richiede di disfarli e rifarli. La differenza si vede soltanto confrontandoli, perché ciascuno dei due, preso da solo, sembra un nodo qualunque.
 
-Il parallelo con gli enantiomeri è esatto. Due enantiomeri hanno tutte le proprietà fisiche uguali, e la differenza si manifesta soltanto nel confronto con un altro oggetto chirale.
+Il parallelo con gli enantiomeri è esatto. Due enantiomeri hanno gli stessi punti di fusione e di ebollizione, e la differenza si manifesta soltanto davanti alla luce polarizzata o a un altro oggetto chirale.
 
-Il limite è che un nodo si disfa e si rifà, mentre la conversione di un enantiomero nell'altro richiede di rompere e riformare legami, con un costo energetico che a temperatura ordinaria la rende impossibile.
+Il limite è che un nodo si disfa e si rifà, mentre la conversione di un enantiomero nell'altro richiede di rompere e riformare legami, con un costo energetico che a temperatura ordinaria la rende di solito impossibile.
 
 ## La carta geografica {#carta}
 
@@ -115,5 +115,5 @@ Perché un gruppo funzionale porta con sé una reattività che si conserva in mo
 ::: esercizio I nodi [avanzato]
 Perché l'immagine dei nodi è l'unica che funziona per la chiralità?
 >>> soluzione
-Perché un nodo e il suo speculare non si sovrappongono per quanto li si ruoti, e la differenza si manifesta solo nel confronto. È esattamente la situazione di due enantiomeri, che hanno proprietà fisiche identiche e si distinguono solo davanti a un altro oggetto chirale.
+Perché un nodo e il suo speculare non si sovrappongono per quanto li si ruoti, e la differenza si manifesta solo nel confronto. È esattamente la situazione di due enantiomeri, che hanno gli stessi punti di fusione e di ebollizione e si distinguono solo davanti alla luce polarizzata o a un altro oggetto chirale.
 :::

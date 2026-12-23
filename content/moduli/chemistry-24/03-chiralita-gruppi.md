@@ -38,7 +38,7 @@ La conseguenza pratica è che per un solvente o un lubrificante i due enantiomer
 
 ## Gli idrocarburi aromatici {#aromatici}
 
-Il benzene, $\mathrm{C_6H_6}$, ha sei gradi di insaturazione meno due, cioè quattro: un anello e tre doppi legami. La sua chimica, però, si discosta da quella di un alchene.
+Il benzene, $\mathrm{C_6H_6}$, ha otto idrogeni in meno dell'esano, cioè quattro gradi di insaturazione: un anello e tre doppi legami. La sua chimica, però, si discosta da quella di un alchene.
 
 Un alchene addiziona rapidamente il bromo e decolora la soluzione; il benzene non lo fa. Un alchene si ossida facilmente; il benzene resiste. La stabilità in eccesso rispetto a quella prevista per tre doppi legami vale 150 kilojoule per mole, e si chiama energia di risonanza.
 
@@ -56,7 +56,7 @@ Le due strutture di Kekulé del benzene e l'ibrido di risonanza, rappresentato d
 
 ## I gruppi funzionali {#gruppi}
 
-Uno scheletro carbonioso è poco reattivo. Quasi tutta la chimica organica avviene su gruppi di atomi che contengono elementi diversi dal carbonio e dall'idrogeno, e che si chiamano **gruppi funzionali**.
+Uno scheletro carbonioso è poco reattivo. Quasi tutta la chimica organica avviene su gruppi di atomi che contengono elementi diversi dal carbonio e dall'idrogeno, oppure un legame multiplo, e che si chiamano **gruppi funzionali**.
 
 Un gruppo funzionale determina la reattività della molecola quasi indipendentemente dallo scheletro a cui è attaccato, e questa è l'idea che rende la chimica organica una materia ordinabile invece di un elenco di cento milioni di composti.
 
@@ -79,7 +79,7 @@ L'impianto di {{colonia}} produce composti delle prime sei classi. Le ammine e l
 
 Quasi tutte le trasformazioni organiche appartengono a tre tipi, e riconoscere il tipo è il primo passo per prevedere l'esito.
 
-**L'addizione.** Due frammenti si aggiungono ai due atomi di un legame multiplo, che diventa singolo. È la reazione tipica degli alcheni e degli alchini, e il meccanismo con cui si costruiscono i polimeri.
+**L'addizione.** Due frammenti si aggiungono ai due atomi di un legame multiplo, che perde uno dei suoi legami. È la reazione tipica degli alcheni e degli alchini, e il meccanismo con cui si costruiscono i polimeri.
 
 $$\mathrm{CH_2{=}CH_2} + \mathrm{H_2} \rightarrow \mathrm{CH_3CH_3}$$
 
@@ -117,9 +117,9 @@ Il procedimento ha tre passaggi.
 
 **Si guarda il verso** in cui i tre gruppi rimanenti si succedono dalla priorità maggiore alla minore: orario dà la configurazione R, antiorario la S.
 
-Un esempio: il 2-butanolo ha sul secondo carbonio un ossidrile, un etile, un metile e un idrogeno. Le priorità sono ossigeno, poi etile, poi metile, poi idrogeno, perché l'etile ha un carbonio legato a due carboni mentre il metile ne ha uno legato a tre idrogeni.
+Un esempio: il 2-butanolo ha sul secondo carbonio un ossidrile, un etile, un metile e un idrogeno. Le priorità sono ossigeno, poi etile, poi metile, poi idrogeno, perché il primo carbonio dell'etile è legato a un altro carbonio, mentre quello del metile è legato a tre idrogeni.
 
-Il sistema è meccanico e si applica senza ambiguità, e il taccuino degli scheletri lo riporta per intero perché le richieste di sintesi dei composti chirali lo richiedono.
+Il sistema è meccanico e si applica senza ambiguità, e il taccuino degli scheletri lo riporta per intero perché le richieste di composti chirali ne hanno bisogno.
 
 ## I gruppi funzionali in ordine di priorità {#priorita}
 
@@ -157,7 +157,7 @@ Signe Dahlberg fa notare che le otto righe coprono il novanta per cento di quell
 ## Domande {#esercizi}
 
 ::: esercizio Il centro stereogenico [base]
-Quale condizione rende chirale un atomo di carbonio?
+Quale condizione rende stereogenico un atomo di carbonio?
 >>> soluzione
 L'essere legato a quattro gruppi diversi fra loro. Con due gruppi uguali, lo scambio dei due identici riporta alla disposizione di partenza e la molecola coincide con la propria immagine speculare.
 :::

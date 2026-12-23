@@ -14,7 +14,7 @@ fonti: E. L. Eliel, S. H. Wilen, Stereochemistry of Organic Compounds, Wiley, 19
 
 Una formula di struttura rappresenta la connettività, cioè quale atomo è legato a quale. Tutto il resto è convenzione o è assente.
 
-Il taccuino degli scheletri raccoglie i cinque casi in cui la differenza fra la formula e la molecola produce errori, e Emil Brandt li fa copiare agli studenti all'inizio del capitolo sulla chiralità.
+Il taccuino degli scheletri raccoglie i cinque casi in cui la differenza fra la formula e la molecola produce errori, e Emil Brandt li fa copiare agli studenti all'inizio del modulo sulla chiralità.
 
 ## Primo caso: gli angoli {#angoli}
 
@@ -32,15 +32,15 @@ Per rappresentarla servono convenzioni aggiuntive: i cunei pieni per i legami ve
 
 L'errore frequente è dimenticare che una molecola disegnata piana, con un centro stereogenico, rappresenta in realtà due composti. Una sintesi che produce entrambi in parti uguali dà una miscela racemica, che per un farmaco è metà prodotto e metà impurezza.
 
-{{colonia}} evita il problema sintetizzando soltanto composti achirali, e il modulo sulla chiralità spiega perché.
+{{colonia}} evita il problema destinando i propri composti chirali agli usi in cui i due enantiomeri sono equivalenti, come i solventi e i plastificanti, e il modulo sulla chiralità spiega perché.
 
 ## Terzo caso: le conformazioni {#conformazioni}
 
 Una formula rappresenta una molecola come se avesse una forma fissa, e la molecola ne ha molte.
 
-Il cicloesano disegnato come un esagono regolare è un'idealizzazione: la molecola reale è ripiegata a sedia, e i dodici idrogeni si dividono in sei assiali e sei equatoriali, con reattività diverse.
+Il cicloesano disegnato come un esagono regolare è un'idealizzazione: la molecola reale è ripiegata a sedia, e i dodici idrogeni si dividono in sei assiali e sei equatoriali, in posizioni diverse.
 
-L'errore che ne deriva riguarda la previsione delle reazioni sugli anelli. Un sostituente in posizione assiale è schermato e reagisce poco; lo stesso sostituente in equatoriale è accessibile. La formula piana non distingue i due casi, e la distinzione decide l'esito.
+L'errore che ne deriva riguarda la previsione delle reazioni sugli anelli. Un sostituente voluminoso in posizione assiale è ostacolato dai vicini; lo stesso sostituente in equatoriale è accessibile. La formula piana non distingue i due casi, e la distinzione decide spesso l'esito.
 
 ## Quarto caso: la delocalizzazione {#delocalizzazione}
 
@@ -54,7 +54,7 @@ Lo stesso problema riguarda lo ione carbossilato, dove i due legami carbonio-oss
 
 Una formula è statica, e una molecola si muove.
 
-I legami vibrano con frequenze dell'ordine di $10^{13}$ al secondo, le rotazioni attorno ai legami singoli avvengono miliardi di volte al secondo, e le molecole collidono fra loro altrettanto spesso.
+I legami vibrano con frequenze dell'ordine di $10^{13}$ al secondo, le rotazioni attorno ai legami singoli avvengono miliardi di volte al secondo, e le molecole di un liquido si urtano ancora più spesso.
 
 La conseguenza riguarda l'interpretazione degli spettri. La risonanza magnetica nucleare, che opera su una scala di tempi lunga, vede la media delle conformazioni invece che ciascuna, e due idrogeni che in una conformazione sono diversi possono dare un segnale solo. L'infrarosso, che opera su una scala molto più breve, li distingue.
 
@@ -86,7 +86,7 @@ Il modulo si chiude con l'elenco di ciò che un modello mostra e una formula tac
 
 **La differenza fra assiale ed equatoriale.** Su un anello a sei termini, la distinzione si vede soltanto in tre dimensioni.
 
-**La chiralità.** Due modelli speculari si costruiscono e si prova a sovrapporli, ed è l'unico modo per convincersene davvero.
+**La chiralità.** Due modelli speculari si costruiscono e si prova a sovrapporli, ed è il modo migliore per convincersene davvero.
 
 Il taccuino riporta la nota di Signe: i modelli costano poco, si costruiscono in cinque minuti e risolvono discussioni che sulla lavagna durerebbero un'ora, e il loro unico limite è che non si possono allegare a una relazione.
 
@@ -107,13 +107,13 @@ Emil fa imparare tutte e tre, e fa notare che ciascuna è stata inventata per un
 ::: esercizio Gli angoli disegnati [base]
 Perché una formula disegnata con angoli di novanta gradi può far sottovalutare l'ingombro?
 >>> soluzione
-Perché gli angoli reali valgono 109,5 gradi per un carbonio con legami singoli, quindi i gruppi disegnati come lontani possono essere vicini nello spazio, e l'ingombro decide se una reazione avviene.
+Perché gli angoli reali valgono 109,5 gradi per un carbonio con legami singoli e manca la terza dimensione, quindi i gruppi disegnati come lontani possono essere vicini nello spazio, e l'ingombro decide se una reazione avviene.
 :::
 
 ::: esercizio Gli idrogeni dell'anello [medio]
 Perché il cicloesano disegnato come esagono regolare nasconde un'informazione importante?
 >>> soluzione
-Perché la molecola reale è a sedia, e i suoi idrogeni si dividono in assiali ed equatoriali, con accessibilità e reattività diverse. La formula piana li rappresenta tutti uguali.
+Perché la molecola reale è a sedia, e i suoi idrogeni si dividono in assiali ed equatoriali, in posizioni diverse. La formula piana li rappresenta tutti uguali.
 :::
 
 ::: esercizio La media temporale [avanzato]

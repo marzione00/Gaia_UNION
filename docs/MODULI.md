@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.869.232 parole, di cui 427.139 negli esercizi e nelle domande di autovalutazione (15%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.869.525 parole, di cui 427.160 negli esercizi e nelle domande di autovalutazione (15%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -64,7 +64,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 71. Acidi, basi e pH | 18 | 16 | 6 | 22.799 | 17% | 61 | 700 |
 | 72. Soluzioni tampone | 20 | 18 | 6 | 25.794 | 18% | 89 | 890 |
 | 73. Ossidazione, riduzione ed elettrochimica | 20 | 18 | 6 | 24.080 | 18% | 89 | 900 |
-| 74. Chimica organica e scheletri carboniosi | 20 | 18 | 6 | 24.066 | 18% | 90 | 900 |
+| 74. Chimica organica e scheletri carboniosi | 20 | 18 | 6 | 24.359 | 17% | 90 | 900 |
 | 75. Polimeri e materiali | 20 | 18 | 6 | 22.346 | 18% | 86 | 900 |
 | 12. Dagli zeri alla struttura di un polinomio | 18 | 16 | 6 | 22.152 | 12% | 81 | 705 |
 | 13. Esistenza, unicità e approssimazione | 18 | 16 | 6 | 22.131 | 13% | 66 | 705 |
@@ -1817,26 +1817,26 @@ Concetti: catena carboniosa; formula bruta; formula di struttura; formula conden
 
 | N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
 |---:|---|---|---|---:|---:|---:|---|
-| 01 | Il carbonio e gli alcani | Capitolo di campo | Base | 55 | 1661 | 179 | Colonia Moismo |
-| 02 | Le forme dello scheletro | Capitolo di campo | Applica | 60 | 1581 | 199 | base delle stazioni |
-| 03 | Chiralità, anelli aromatici e gruppi funzionali | Capitolo di campo | Approfondisci | 60 | 1683 | 177 | base delle stazioni |
-| 04 | Separare una miscela di idrocarburi | Esperimento sul campo | Base | 50 | 1029 | 188 | Statio tempestatum Isse |
-| 05 | Il cromatogramma della frazione media | Lettura di dati | Applica | 45 | 1045 | 175 | Bolis Riva |
-| 06 | Mattoncini, alfabeto e nodi | Analogia guidata | Base | 35 | 1186 | 143 | Crystalli Rinal |
-| 07 | Il nome che indicava un'altra molecola | Errore del colono | Applica | 40 | 826 | 174 | Domus vitreae Cais |
-| 08 | Scegliere un solvente | Dialogo | Applica | 45 | 938 | 211 | Observatorium Neto |
-| 09 | Come si contano gli isomeri | Dimostrazione | Approfondisci | 45 | 1306 | 168 | Aranei Alsil |
-| 10 | Le guarnizioni che si spaccavano | Caso della colonia | Applica | 50 | 1428 | 215 | Fodina Rili |
-| 11 | Lo spettrometro infrarosso | Biografia di uno strumento | Applica | 40 | 955 | 192 | Excubitorium Marmo |
-| 12 | Quanti isomeri servono davvero | Stima di Fermi | Applica | 40 | 1227 | 200 | Crater Osbe |
-| 13 | Wöhler, Kekulé, van 't Hoff | Storia di una scoperta | Base | 35 | 1249 | 151 | Cippus Rinbe |
-| 14 | I numeri di ossidazione del carbonio | Ponte fra discipline | Approfondisci | 40 | 1027 | 196 | Monolithus Bepe |
-| 15 | Le pellicole che si sbriciolavano | Cronaca della colonia | Applica | 40 | 1046 | 194 | Domus vitreae Solar |
-| 16 | Glossario degli scheletri | Glossario ragionato | Base | 30 | 1159 | 114 | Spelunca Rinvel |
-| 17 | Relazione sull'identificazione di un composto | Relazione di campo | Approfondisci | 45 | 1394 | 184 | Castrum primae expeditionis |
-| 18 | Dove le formule ingannano | Modello e limiti | Approfondisci | 45 | 1329 | 191 | Paenitentes Teral |
-| 19 | Che cosa portare via | Sintesi | Base | 30 | 950 | 128 | Arenae Ulul |
-| 20 | Problemi del pianeta | Banca di problemi | Applica | 70 | 1047 | 862 | Naufragium Lodu |
+| 01 | Il carbonio e gli alcani | Capitolo di campo | Base | 55 | 1674 | 179 | Colonia Moismo |
+| 02 | Le forme dello scheletro | Capitolo di campo | Applica | 60 | 1599 | 199 | base delle stazioni |
+| 03 | Chiralità, anelli aromatici e gruppi funzionali | Capitolo di campo | Approfondisci | 60 | 1693 | 177 | base delle stazioni |
+| 04 | Separare una miscela di idrocarburi | Esperimento sul campo | Base | 50 | 1036 | 188 | Statio tempestatum Isse |
+| 05 | Il cromatogramma della frazione media | Lettura di dati | Applica | 45 | 1074 | 175 | Bolis Riva |
+| 06 | Mattoncini, alfabeto e nodi | Analogia guidata | Base | 35 | 1208 | 152 | Crystalli Rinal |
+| 07 | Il nome che indicava un'altra molecola | Errore del colono | Applica | 40 | 833 | 169 | Domus vitreae Cais |
+| 08 | Scegliere un solvente | Dialogo | Applica | 45 | 944 | 211 | Observatorium Neto |
+| 09 | Come si contano gli isomeri | Dimostrazione | Approfondisci | 45 | 1325 | 168 | Aranei Alsil |
+| 10 | Le guarnizioni che si spaccavano | Caso della colonia | Applica | 50 | 1437 | 215 | Fodina Rili |
+| 11 | Lo spettrometro infrarosso | Biografia di uno strumento | Applica | 40 | 976 | 192 | Excubitorium Marmo |
+| 12 | Quanti isomeri servono davvero | Stima di Fermi | Applica | 40 | 1237 | 208 | Crater Osbe |
+| 13 | Wöhler, Kekulé, van 't Hoff | Storia di una scoperta | Base | 35 | 1274 | 155 | Cippus Rinbe |
+| 14 | I numeri di ossidazione del carbonio | Ponte fra discipline | Approfondisci | 40 | 1072 | 197 | Monolithus Bepe |
+| 15 | Le lastre che si sbriciolavano | Cronaca della colonia | Applica | 40 | 1045 | 194 | Domus vitreae Solar |
+| 16 | Glossario degli scheletri | Glossario ragionato | Base | 30 | 1174 | 113 | Spelunca Rinvel |
+| 17 | Relazione sull'identificazione di un composto | Relazione di campo | Approfondisci | 45 | 1405 | 184 | Castrum primae expeditionis |
+| 18 | Dove le formule ingannano | Modello e limiti | Approfondisci | 45 | 1352 | 194 | Paenitentes Teral |
+| 19 | Che cosa portare via | Sintesi | Base | 30 | 952 | 128 | Arenae Ulul |
+| 20 | Problemi del pianeta | Banca di problemi | Applica | 70 | 1049 | 864 | Naufragium Lodu |
 
 ## 75. Polimeri e materiali
 

@@ -28,7 +28,7 @@ Il conto dà trentacinque alcani, più una ventina fra alcheni e cicli, per un t
 
 Il laboratorio chiede quattro prodotti dalla frazione.
 
-Il solvente per ottiche, che richiede il 2-metilpentano con meno dell'uno per cento di composti più pesanti.
+Il solvente per ottiche, che richiede il 2-metilpentano con meno dell'uno per cento di eptani e di composti più pesanti.
 
 Il solvente generico per sgrassaggio, che richiede soltanto un intervallo di ebollizione e tollera qualunque miscela.
 
@@ -75,11 +75,11 @@ Signe annota nel taccuino che la stima è servita a scoprire che uno dei quattro
 
 Il taccuino chiude con un'osservazione generale sulle separazioni.
 
-Il costo di separare due composti cresce molto più in fretta della loro somiglianza: dimezzare la differenza fra i punti di ebollizione raddoppia abbondantemente i piatti necessari, e i piatti si pagano in altezza di colonna e in riflusso, cioè in energia.
+Il costo di separare due composti cresce in fretta con la loro somiglianza: dimezzare la differenza fra i punti di ebollizione raddoppia i piatti necessari, e i piatti si pagano in altezza di colonna e in riflusso, cioè in energia.
 
 La conseguenza è che le separazioni spinte si fanno soltanto quando il prodotto le richiede, e che la maggior parte dell'industria degli idrocarburi lavora su miscele proprio per questo.
 
-La seconda conseguenza riguarda la progettazione. Quando una separazione è troppo costosa, conviene cambiare la sintesi per produrre meno isomeri invece di separarli dopo. È il principio che il reparto chiama selettività, e il modulo sui limiti lo riprende.
+La seconda conseguenza riguarda la progettazione. Quando una separazione è troppo costosa, conviene cambiare la sintesi per produrre meno isomeri invece di separarli dopo. È il principio che il reparto chiama selettività.
 
 ## La tabella dei piatti {#piatti}
 
@@ -93,13 +93,13 @@ dove le temperature sono in kelvin e l'entalpia di vaporizzazione si prende dall
 
 Per due composti che bollono attorno a 350 kelvin con una differenza di dieci gradi, la relazione dà $\ln \alpha = (10/350) \times (88 \times 350/(8{,}314 \times 350)) = 0{,}30$, cioè una volatilità relativa di 1,35.
 
-Il numero minimo di piatti, per una separazione quasi completa, si ottiene dall'equazione di Fenske:
+Il numero minimo di piatti si ottiene dall'equazione di Fenske:
 
 $$N_{\min} = \frac{\ln\left[\frac{x_A}{x_B}\Big|_{\text{testa}} \times \frac{x_B}{x_A}\Big|_{\text{coda}}\right]}{\ln \alpha} .$$
 
-Per ottenere il novantanove per cento di purezza da entrambe le parti, il numeratore vale $\ln(99 \times 99) = 9{,}2$, quindi $N_{\min} = 9{,}2/0{,}30 = 31$ piatti.
+Per ottenere il novanta per cento di purezza da entrambe le parti, il numeratore vale $\ln(9 \times 9) = 4{,}4$, quindi $N_{\min} = 4{,}4/0{,}30 = 15$ piatti.
 
-Il valore minimo vale a riflusso totale, cioè senza prelievo, e un funzionamento reale ne richiede il doppio circa. La tabella del modulo, costruita su questa base, riporta valori dello stesso ordine.
+Il valore minimo vale a riflusso totale, cioè senza prelievo, e un funzionamento reale ne richiede circa la metà in più, cioè ventidue. La tabella del modulo è costruita su questa base; per il novantanove per cento il numeratore raddoppia, e con esso i piatti.
 
 ## Il compromesso riflusso-piatti {#compromesso}
 
@@ -118,7 +118,7 @@ Signe Dahlberg fa notare che su {{pianeta}} il calcolo pende sempre verso i piat
 ::: esercizio I piatti necessari [medio]
 Perché separare il 2-metilpentano dal 3-metilpentano richiede sessantacinque piatti e separarlo dall'esano solo ventidue?
 >>> soluzione
-Perché i punti di ebollizione differiscono di tre gradi nel primo caso e di nove nel secondo, e il numero di piatti necessari cresce rapidamente al diminuire della differenza.
+Perché i punti di ebollizione differiscono di tre gradi nel primo caso e di nove nel secondo, e il numero di piatti necessari cresce al diminuire della differenza: un terzo della differenza, il triplo dei piatti.
 :::
 
 ::: esercizio Il requisito che cade [medio]
@@ -130,7 +130,7 @@ Perché la taratura del gascromatografo si può fare identificando i picchi con 
 ::: esercizio Separare o non produrre [avanzato]
 Perché conviene cambiare la sintesi invece di migliorare la separazione, quando gli isomeri da separare sono troppo simili?
 >>> soluzione
-Perché il costo della separazione cresce molto più in fretta della somiglianza, mentre una sintesi più selettiva produce meno isomeri a monte. Intervenire sulla reazione costa una volta sola, mentre la separazione si paga a ogni lotto.
+Perché il costo della separazione cresce senza limite quando la differenza si riduce, mentre una sintesi più selettiva produce meno isomeri a monte. Intervenire sulla reazione costa una volta sola, mentre la separazione si paga a ogni lotto.
 :::
 
 ::: esercizio Il conto dei composti [medio]
