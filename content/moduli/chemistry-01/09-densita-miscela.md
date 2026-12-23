@@ -82,7 +82,7 @@ $$\rho_{\mathrm{id}} = \left(\frac{{{we|4}}}{0{,}7893} + \frac{{{ww|4}}}{0{,}998
 
 Le tabelle sperimentali, interpolate fra il 40 e il 50% in massa, danno invece {{rre|4}}, più alta di circa il {{dex|1}}%. Il volume della miscela è di circa {{vre|1}} millilitri, meno dei 100 attesi. La contrazione nasce dai legami a idrogeno fra le molecole di etanolo e d'acqua, che si dispongono in modo più compatto di quanto facciano nei liquidi puri.
 
-Il confronto delimita l'uso delle formule. Per i miscugli eterogenei e per le leghe dei metalli simili, come oro e argento, la regola dei volumi additivi sbaglia di poco, e la composizione ricavata dalla densità è affidabile entro l'incertezza della misura. Per le soluzioni con forti interazioni fra i componenti, come etanolo e acqua o sali e acqua, la composizione va ricavata da tabelle sperimentali; usare la formula ideale per l'etanolo porterebbe a sottostimare la frazione d'acqua di diversi punti percentuali.
+Il confronto delimita l'uso delle formule. Per i miscugli eterogenei e per le leghe dei metalli simili, come oro e argento, la regola dei volumi additivi sbaglia di poco, e la composizione ricavata dalla densità è affidabile entro l'incertezza della misura. Per le soluzioni con forti interazioni fra i componenti, come etanolo e acqua o sali e acqua, la composizione va ricavata da tabelle sperimentali; usare la formula ideale per l'etanolo porterebbe a sovrastimare la frazione d'acqua di una quindicina di punti percentuali.
 
 ## Domande di controllo {#controllo}
 

@@ -94,7 +94,7 @@ Parole del modulo più corto e del più lungo nell'ultima colonna.
 | 48. Circuiti e legge di Ohm | Fisica | 18 | 16 | 22.266 | 14% | 81 | 16 | 17 | 737 / 1596 |
 | 49. Induzione elettromagnetica | Fisica | 18 | 16 | 22.148 | 13% | 82 | 16 | 17 | 659 / 1718 |
 | 50. Fotoni ed energia quantizzata | Fisica | 18 | 16 | 22.133 | 14% | 86 | 16 | 17 | 754 / 1548 |
-| 51. Materia, proprietà e densità | Chimica | 19 | 17 | 22.441 | 16% | 48 | 20 | 18 | 930 / 1899 |
+| 51. Materia, proprietà e densità | Chimica | 19 | 17 | 22.441 | 16% | 48 | 20 | 18 | 932 / 1899 |
 | 52. Atomi, isotopi e massa media | Chimica | 20 | 18 | 22.790 | 14% | 48 | 20 | 19 | 736 / 1701 |
 | 53. Mole e quantità di sostanza | Chimica | 20 | 18 | 22.415 | 13% | 50 | 18 | 19 | 850 / 1638 |
 | 54. Livelli atomici e spettri | Chimica | 20 | 18 | 23.619 | 13% | 58 | 23 | 19 | 717 / 2022 |

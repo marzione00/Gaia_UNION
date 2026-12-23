@@ -24437,7 +24437,7 @@
      "tipo": "capitolo",
      "livello": "applica",
      "minuti": 50,
-     "parole": 1625,
+     "parole": 1623,
      "autovalutazione": 275,
      "esercizi": 3,
      "sezioni": [
@@ -24596,7 +24596,7 @@
      "tipo": "errore",
      "livello": "base",
      "minuti": 25,
-     "parole": 1104,
+     "parole": 1105,
      "autovalutazione": 162,
      "esercizi": 2,
      "sezioni": [
@@ -24659,7 +24659,7 @@
      "tipo": "dimostrazione",
      "livello": "approfondisci",
      "minuti": 40,
-     "parole": 930,
+     "parole": 932,
      "autovalutazione": 150,
      "esercizi": 2,
      "sezioni": [
@@ -24791,7 +24791,7 @@
      "tipo": "scoperta",
      "livello": "base",
      "minuti": 30,
-     "parole": 1036,
+     "parole": 1035,
      "autovalutazione": 128,
      "esercizi": 2,
      "sezioni": [

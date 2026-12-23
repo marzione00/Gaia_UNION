@@ -1154,18 +1154,18 @@ Concetti: materia, massa e peso; stati di aggregazione; proprietà intensive ed 
 | N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
 |---:|---|---|---|---:|---:|---:|---|
 | 01 | Massa, volume e densità a Colonia Ramarsol | Capitolo di campo | Base | 45 | 1899 | 322 | Colonia Ramarsol |
-| 02 | Pesare sott'acqua | Capitolo di campo | Applica | 50 | 1625 | 275 | Scaturigo Fenmi |
+| 02 | Pesare sott'acqua | Capitolo di campo | Applica | 50 | 1623 | 275 | Scaturigo Fenmi |
 | 03 | L'aria leggera e il gas che scende | Capitolo di campo | Approfondisci | 55 | 1690 | 241 | Pharus Tenri |
 | 04 | Tre metodi per un sasso | Laboratorio rapido | Applica | 40 | 1208 | 225 | Vena Tonqua |
 | 05 | Il registro delle soluzioni di riferimento | Lettura di dati | Applica | 35 | 1130 | 166 | Domus vitreae Verpa |
 | 06 | La folla nella piazza | Analogia guidata | Base | 25 | 1115 | 145 | Cippus Alrin |
-| 07 | L'oro del relitto | Errore del colono | Base | 25 | 1104 | 162 | Naufragium Verca |
+| 07 | L'oro del relitto | Errore del colono | Base | 25 | 1105 | 162 | Naufragium Verca |
 | 08 | Il ghiaccio nella vasca | Dialogo | Applica | 30 | 1161 | 174 | Arcus Qualer |
-| 09 | La densità di una miscela | Dimostrazione | Approfondisci | 40 | 930 | 150 | Statio tempestatum Orara |
+| 09 | La densità di una miscela | Dimostrazione | Approfondisci | 40 | 932 | 150 | Statio tempestatum Orara |
 | 10 | La sabbia del pozzo | Caso della colonia | Applica | 40 | 1233 | 122 | Fodina Raca |
 | 11 | Biografia di un galleggiante graduato | Biografia di uno strumento | Base | 30 | 1040 | 160 | Excubitorium Moto |
 | 12 | Quanto pesa l'aria di una serra | Stima di Fermi | Base | 25 | 1120 | 167 | Domus vitreae Tenri |
-| 13 | La corona di Gerone e la bilancetta di Galileo | Storia di una scoperta | Base | 30 | 1036 | 128 | Ruinae Urokno |
+| 13 | La corona di Gerone e la bilancetta di Galileo | Storia di una scoperta | Base | 30 | 1035 | 128 | Ruinae Urokno |
 | 14 | Dal sasso al pianeta | Ponte fra discipline | Approfondisci | 35 | 1036 | 147 | Lapis Rinsa |
 | 15 | I fusti dell'alluvione | Cronaca della colonia | Applica | 30 | 1072 | 114 | Castrum Shaqe |
 | 16 | Le parole della materia | Glossario ragionato | Base | 25 | 1175 | 76 | base delle stazioni |
