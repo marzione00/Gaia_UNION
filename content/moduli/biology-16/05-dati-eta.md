@@ -28,7 +28,7 @@ La prima riga copre meno di un millesimo della storia del pianeta e raccoglie un
 |---|---|---|
 | colate laviche | 108 | potassio-argon |
 | zirconi da arenarie | 41 | uranio-piombo |
-| croste carbonatiche | 72 | carbonio-14 |
+| croste carbonatiche | 90 | carbonio-14 |
 | rocce del basamento | 34 | rubidio-stronzio |
 | meteoriti | 6 | uranio-piombo |
 

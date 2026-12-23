@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.871.661 parole, di cui 427.701 negli esercizi e nelle domande di autovalutazione (15%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.871.664 parole, di cui 427.701 negli esercizi e nelle domande di autovalutazione (15%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -21,7 +21,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 88. Ereditarietà e selezione naturale | 20 | 18 | 6 | 22.262 | 15% | 71 | 865 |
 | 89. Deriva genetica | 20 | 18 | 6 | 22.279 | 15% | 71 | 865 |
 | 90. L'albero universale e LUCA | 20 | 18 | 6 | 22.865 | 17% | 71 | 905 |
-| 91. Le prime tracce della vita e il tempo geologico | 20 | 18 | 6 | 22.370 | 15% | 71 | 910 |
+| 91. Le prime tracce della vita e il tempo geologico | 20 | 18 | 6 | 22.373 | 15% | 71 | 910 |
 | 92. Ossigeno, endosimbiosi e cellule complesse | 20 | 18 | 6 | 22.091 | 16% | 71 | 905 |
 | 93. Estremofili | 20 | 18 | 6 | 22.126 | 17% | 71 | 905 |
 | 94. Respirazione, fermentazione e chemiosintesi | 20 | 18 | 6 | 22.255 | 17% | 71 | 905 |
@@ -577,13 +577,13 @@ Concetti: decadimento radioattivo; tempo di dimezzamento; costante di decadiment
 |---:|---|---|---|---:|---:|---:|---|
 | 01 | Il decadimento radioattivo come orologio | Capitolo di campo | Base | 50 | 1613 | 149 | Statio Ripa |
 | 02 | L'isocrona e la scala dei tempi | Capitolo di campo | Applica | 55 | 1553 | 116 | base delle stazioni |
-| 03 | Riconoscere una traccia di vita | Capitolo di campo | Approfondisci | 60 | 1509 | 150 | base delle stazioni |
+| 03 | Riconoscere una traccia di vita | Capitolo di campo | Approfondisci | 60 | 1511 | 150 | base delle stazioni |
 | 04 | Il decadimento con i dadi | Esperimento sul campo | Base | 45 | 1051 | 165 | Domus vitreae Sepa |
 | 05 | Le età misurate in quattro stagioni | Lettura di dati | Applica | 40 | 1082 | 166 | Statio tempestatum Tois |
 | 06 | Clessidre, candele e stalattiti | Analogia guidata | Base | 35 | 1038 | 159 | Crystalli Alul |
 | 07 | Sette errori di datazione | Errore del colono | Applica | 45 | 1055 | 177 | Excubitorium Duar |
 | 08 | Le strutture del fiume caldo | Dialogo | Approfondisci | 45 | 925 | 139 | Observatorium Nedu |
-| 09 | Da dove viene la formula dell'età | Dimostrazione | Approfondisci | 55 | 1108 | 117 | Scalae Corton |
+| 09 | Da dove viene la formula dell'età | Dimostrazione | Approfondisci | 55 | 1109 | 117 | Scalae Corton |
 | 10 | Il caso delle rocce di Strelley Pool | Caso della colonia | Base | 45 | 1026 | 162 | Silva lapidea Osfen |
 | 11 | Lo spettrometro di massa dell'avamposto | Biografia di uno strumento | Applica | 45 | 1019 | 151 | Excubitorium Oradu |
 | 12 | Da quanto tempo scorrono le sorgenti | Stima di Fermi | Applica | 40 | 1175 | 151 | Lapis Beul |

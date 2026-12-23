@@ -123,7 +123,7 @@ La terza riga fornisce un controllo immediato: una pendenza prossima all'unità 
 | 0,0104 | 0,74 miliardi di anni |
 | 0,0446 | 3,12 miliardi di anni |
 
-L'ultima riga corrisponde all'isocrona più antica ottenuta dal programma, e la pendenza resta molto inferiore all'unità, come atteso per un sistema con tempo di dimezzamento dieci volte l'età dell'universo.
+L'ultima riga corrisponde all'isocrona più antica ottenuta dal programma, e la pendenza resta molto inferiore all'unità, come atteso per un sistema con tempo di dimezzamento oltre tre volte l'età dell'universo.
 
 ## Che cosa la derivazione richiede alla roccia {#richiede}
 
