@@ -57,7 +57,7 @@ Con la termocamera, che mostra un'immagine invece di un solo numero, Wanjiru cer
 
 ## Riassunto {#riassunto}
 
-Herschel scoprì nel 1800 la radiazione infrarossa, e Langley inventò nel 1880 il bolometro per misurarla; le termocamere moderne usano matrici di microbolometri. Ogni corpo irraggia con un massimo alla lunghezza d'onda data dalla legge di Wien, $\lambda_\text{max} = b/T$: i corpi a temperatura ambiente nell'infrarosso intorno ai 10 micrometri, la lava e le stelle più a lungo verso il visibile. Un pirometro deduce la temperatura dalla radiazione ricevuta, assumendo un'emissività; sulle superfici metalliche lucide, che riflettono l'ambiente, l'errore può essere enorme. Un nastro nero risolve il problema. Le termocamere rivelano le perdite d'isolamento come piccole differenze di temperatura.
+Herschel scoprì nel 1800 la radiazione infrarossa, e Langley inventò nel 1880 il bolometro per misurarla; le termocamere moderne usano matrici di microbolometri. Ogni corpo irraggia con un massimo alla lunghezza d'onda data dalla legge di Wien, $\lambda_\text{max} = b/T$: i corpi a temperatura ambiente nell'infrarosso intorno ai 10 micrometri, la lava e le stelle a lunghezze d'onda più corte, verso il visibile. Un pirometro deduce la temperatura dalla radiazione ricevuta, assumendo un'emissività; sulle superfici metalliche lucide, che riflettono l'ambiente, l'errore può essere enorme. Un nastro nero risolve il problema. Le termocamere rivelano le perdite d'isolamento come piccole differenze di temperatura.
 
 ## Domande di controllo {#controllo}
 

@@ -73,7 +73,7 @@ Lo stesso succo raffreddato con acqua fredda a 5 °C, senza cambiamento di fase,
 
 ## L'inerzia di un'atmosfera densa {#inerzia}
 
-Tornati nella stazione, Itzel mostra a Lukas la curva della temperatura dell'aria durante l'ultima eclissi, quando una delle due lune ha coperto la stella per quasi un'ora. La curva è quasi piatta. Lukas si aspettava un calo di qualche grado, come in un giorno nuvoloso sulla Terra.
+Tornati nella stazione, Itzel mostra a Lukas la curva della temperatura dell'aria durante l'ultima eclissi, quando una delle due lune ha coperto la stella per quaranta minuti. La curva è quasi piatta. Lukas si aspettava un calo di qualche grado, come in un giorno nuvoloso sulla Terra.
 
 La spiegazione è l'[inerzia termica](unit:physics-19#s-6-4) dell'atmosfera, cioè la sua capacità termica. Su ogni metro quadrato di suolo grava una colonna d'aria la cui massa è il rapporto fra la pressione e la gravità. La capacità termica di quella colonna vale
 

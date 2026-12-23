@@ -37,9 +37,9 @@ Con sei sassolini l'equilibrio è soltanto la divisione più probabile, e le flu
 
 ## Tavole più grandi {#grandi}
 
-Lukas vuole vedere il picco stringersi, e la sera fa i conti al calcolatore della scuola con tavole immaginarie sempre più grandi, mantenendo due sassolini per buca in media. Con due file di tre buche e sei sassolini, la probabilità che tutti i sassolini finiscano in una sola fila è di circa il 6 per cento, e le divisioni entro il dieci per cento dall'equilibrio raccolgono circa il 41 per cento dei microstati.
+Lukas vuole vedere il picco stringersi, e la sera fa i conti al calcolatore della scuola con tavole immaginarie sempre più grandi, mantenendo un sassolino per buca in media. Con due file di tre buche e sei sassolini, la probabilità che tutti i sassolini finiscano nella fila A è di circa il 6 per cento, e le divisioni che si scostano dalla metà al massimo del dieci per cento dei sassolini raccolgono circa il 22 per cento dei microstati.
 
-Con due file di dieci buche e venti sassolini, la probabilità che tutti i sassolini stiano in A scende a poco più di uno su diecimila, e le divisioni vicine all'equilibrio salgono al 57 per cento. Con due file di cento buche e duecento sassolini, la probabilità di trovarli tutti in A è di circa $3 \times 10^{-38}$, e le divisioni entro il dieci per cento dall'equilibrio raccolgono il 96 per cento dei microstati.
+Con due file di dieci buche e venti sassolini, la probabilità che tutti i sassolini stiano in A scende a poco più di uno su diecimila, e le divisioni vicine all'equilibrio salgono al 57 per cento. Con due file di cento buche e duecento sassolini, la probabilità di trovarli tutti in A è di circa $3 \times 10^{-38}$, e le divisioni vicine all'equilibrio raccolgono il 96 per cento dei microstati.
 
 Un granello di sabbia contiene circa $10^{19}$ atomi. Per un granello, la probabilità di vedere il calore concentrarsi spontaneamente in una sua metà è così piccola che non basterebbe aspettare per un tempo pari a molte volte l'età dell'universo per osservarla una volta.
 

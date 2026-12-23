@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.868.033 parole, di cui 426.927 negli esercizi e nelle domande di autovalutazione (15%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.868.036 parole, di cui 426.927 negli esercizi e nelle domande di autovalutazione (15%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -109,7 +109,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 41. Oscillazioni armoniche | 18 | 16 | 6 | 24.524 | 14% | 51 | 590 |
 | 42. Onde e sovrapposizione | 18 | 16 | 6 | 22.148 | 14% | 66 | 765 |
 | 43. Gas ideali | 18 | 16 | 6 | 22.755 | 15% | 71 | 735 |
-| 44. Calore e capacità termica | 18 | 16 | 6 | 22.223 | 14% | 69 | 735 |
+| 44. Calore e capacità termica | 18 | 16 | 6 | 22.226 | 14% | 69 | 735 |
 | 45. Termodinamica e rendimento | 18 | 16 | 6 | 22.205 | 13% | 69 | 750 |
 | 46. Cariche e campo elettrico | 18 | 16 | 6 | 22.118 | 14% | 68 | 745 |
 | 47. Potenziale ed energia elettrica | 18 | 16 | 6 | 22.333 | 14% | 73 | 740 |
@@ -3037,15 +3037,15 @@ Concetti: calore e temperatura; calore specifico e capacità termica; capacità 
 | N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
 |---:|---|---|---|---:|---:|---:|---|
 | 01 | La cucina a venti bar | Capitolo di campo | Base | 50 | 1563 | 188 | Appulsus Liduar |
-| 02 | L'energia che cambia stato | Capitolo di campo | Applica | 55 | 1530 | 143 | Statio tempestatum Pamar |
+| 02 | L'energia che cambia stato | Capitolo di campo | Applica | 55 | 1529 | 143 | Statio tempestatum Pamar |
 | 03 | Le tre vie del calore | Capitolo di campo | Approfondisci | 60 | 1599 | 187 | Fodina Lito |
-| 04 | Sassolini nelle buche | Analogia guidata | Base | 25 | 1434 | 157 | Cippus Terfen |
+| 04 | Sassolini nelle buche | Analogia guidata | Base | 25 | 1435 | 157 | Cippus Terfen |
 | 05 | Il calore del travertino | Esperimento sul campo | Applica | 40 | 1188 | 207 | Scalae Davel |
 | 06 | Quanto scalda il lago di lava | Stima di Fermi | Applica | 35 | 1206 | 117 | Lacus ignis Silza |
 | 07 | Dall'equipartizione a Einstein | Dimostrazione | Approfondisci | 45 | 1237 | 101 | Crystalli Alza |
 | 08 | Il metallo che scotta | Errore del colono | Base | 25 | 1200 | 167 | Naufragium Orane |
 | 09 | Il calore nascosto | Storia di una scoperta | Base | 30 | 1148 | 160 | Castrum primae expeditionis |
-| 10 | Il termometro che guarda | Biografia di uno strumento | Applica | 35 | 1120 | 143 | Bolis Lira |
+| 10 | Il termometro che guarda | Biografia di uno strumento | Applica | 35 | 1123 | 143 | Bolis Lira |
 | 11 | Le foglie al sole | Dialogo | Applica | 30 | 1082 | 122 | Domus vitreae Ismar |
 | 12 | La roccia durante l'eclissi | Lettura di dati | Applica | 35 | 1283 | 109 | Pharus Oramar |
 | 13 | La notte in cui l'avamposto si scaldò | Caso della colonia | Applica | 40 | 1149 | 123 | Excubitorium Orari |

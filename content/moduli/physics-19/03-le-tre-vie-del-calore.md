@@ -49,7 +49,7 @@ Le pareti dei moduli di {{colonia}} sono fatte con venti centimetri di pannelli 
 
 $$q = \frac{k\,\Delta T}{L} \approx \frac{0{,}05 \times ({{Tc|0}} - 30)}{0{,}2} \approx {{qw|0}}\ \text{W/m}^2.$$
 
-Per i duemila metri quadrati di pareti e tetti della colonia, sono circa {{Qh|0}} kW che Wanjiru deve pompare fuori ogni secondo di ogni giorno, oltre al calore prodotto dentro.
+Per i duemila metri quadrati di pareti e tetti della colonia, sono circa {{Qh|0}} kW che Wanjiru deve pompare fuori senza sosta, giorno e notte, oltre al calore prodotto dentro.
 
 ## La convezione {#convezione}
 
@@ -59,7 +59,7 @@ $$\dot{Q} = h\,A\,(T_s - T_\infty),$$
 
 dove $h$ è un coefficiente di scambio che dipende dal fluido, dalla sua velocità e dalla forma della superficie.
 
-Nell'aria terrestre, con un vento leggero, $h$ vale qualche decina di W/(m²·K). Nell'aria del pianeta è molto più grande, perché a parità di velocità ogni metro cubo d'aria porta con sé una massa quindici volte maggiore e una capacità termica altrettanto grande. Wanjiru usa per le gallerie, dove i ventilatori muovono l'aria, un valore di 60 W/(m²·K). Una tuta di due metri quadrati, con la superficie a 35 gradi, riceverebbe per convezione circa {{Qs|1}} kW: una potenza enorme, quella di una stufa elettrica accesa al massimo.
+Nell'aria terrestre, con un vento leggero, $h$ vale qualche decina di W/(m²·K). Nell'aria del pianeta è molto più grande, perché a parità di velocità ogni metro cubo d'aria porta con sé una massa quindici volte maggiore e una capacità termica altrettanto grande. Wanjiru usa per le gallerie, dove i ventilatori muovono l'aria, un valore di 60 W/(m²·K). Una tuta di due metri quadrati, con la superficie a 35 gradi, riceverebbe per convezione circa {{Qs|1}} kW: una potenza enorme, quella di tre stufe elettriche accese al massimo.
 
 ## L'irraggiamento {#irraggiamento}
 
