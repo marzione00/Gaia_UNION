@@ -30,13 +30,13 @@ Il fattore $c^2$, circa $9\times10^{16}$ metri quadrati al secondo quadrato, è 
 
 Prima stima: scaldare una tonnellata d'acqua di 40 gradi richiede $1000\times4186\times40$ joule, circa $1{,}7\times10^8$. La massa dell'acqua cresce di circa $1{,}9\times10^{-9}$ chilogrammi, meno di due milionesimi di grammo: due parti su mille miliardi. Nessuna bilancia della colonia, e nessuna della Terra, potrebbe pesare una tonnellata con questa precisione.
 
-Seconda stima: lo scambiatore. Dieci chilogrammi d'acqua al secondo che scendono di 100 gradi cedono circa 4,2 megawatt. In un giorno sono circa $3{,}6\times10^{11}$ joule, e la massa che l'acqua perde raffreddandosi, sotto forma di calore passato alle serre, è di circa 4 milligrammi. Ivano commenta che in un anno sarebbe un grammo e mezzo: la massa di un fermaglio, distribuita in milioni di tonnellate d'acqua.
+Seconda stima: lo scambiatore. Dieci chilogrammi d'acqua al secondo che scendono di 100 gradi cedono circa 4,2 megawatt. In un giorno sono circa $3{,}6\times10^{11}$ joule, e la massa che l'acqua perde raffreddandosi, sotto forma di calore passato alle serre, è di circa 4 milligrammi. Ivano commenta che in un anno sarebbe un grammo e mezzo: la massa di un fermaglio, distribuita in trecentomila tonnellate d'acqua.
 
 ## Una batteria e una fiamma {#batteria}
 
 Terza stima: la batteria di accumulo della colonia, che immagazzina 500 chilowattora per le notti senza vento. Cinquecento chilowattora sono $1{,}8\times10^9$ joule; carica, la batteria ha una massa maggiore di circa 20 microgrammi rispetto a quando è scarica.
 
-Quarta stima: una fiamma. Bruciando un chilogrammo di metano si liberano circa $5{,}5\times10^7$ joule, e i prodotti della combustione, raccolti tutti, avrebbero una massa minore di quella dei reagenti di circa $6\times10^{-10}$ chilogrammi: sei parti su dieci miliardi. Per questo Antoine Lavoisier, pesando con cura i reagenti e i prodotti delle reazioni chimiche, poté enunciare alla fine del Settecento che la massa si conserva: la differenza era, e resta, molto al di sotto della sensibilità di qualunque bilancia chimica.
+Quarta stima: una fiamma. Bruciando un chilogrammo di metano si liberano circa $5{,}5\times10^7$ joule, e i prodotti della combustione, raccolti tutti, avrebbero una massa minore di quella dei reagenti di circa $6\times10^{-10}$ chilogrammi: circa una parte su dieci miliardi dei cinque chilogrammi di metano e ossigeno consumati. Per questo Antoine Lavoisier, pesando con cura i reagenti e i prodotti delle reazioni chimiche, poté enunciare alla fine del Settecento che la massa si conserva: la differenza era, e resta, molto al di sotto della sensibilità di qualunque bilancia chimica.
 
 ## Dove la differenza si vede {#nuclei}
 

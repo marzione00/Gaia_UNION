@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.868.181 parole, di cui 426.954 negli esercizi e nelle domande di autovalutazione (15%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.868.195 parole, di cui 426.954 negli esercizi e nelle domande di autovalutazione (15%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -126,7 +126,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 118. Correnti, dipoli e dinamo dei pianeti | 18 | 16 | 6 | 22.559 | 13% | 65 | 720 |
 | 119. Induzione, circuiti oscillanti e radio | 18 | 16 | 6 | 22.353 | 13% | 65 | 720 |
 | 120. Equazioni di Maxwell e magnetismo della materia | 18 | 16 | 6 | 22.370 | 13% | 66 | 720 |
-| 121. Relatività ristretta | 18 | 16 | 6 | 22.344 | 13% | 78 | 720 |
+| 121. Relatività ristretta | 18 | 16 | 6 | 22.358 | 13% | 78 | 720 |
 | 122. Onde di materia, atomi e righe spettrali | 18 | 16 | 6 | 22.407 | 14% | 69 | 720 |
 | 123. Nuclei, decadimenti e datazioni | 18 | 16 | 6 | 22.406 | 15% | 68 | 745 |
 | 124. Energia dal nucleo: fusione nelle stelle | 18 | 16 | 6 | 22.473 | 13% | 72 | 745 |
@@ -3497,14 +3497,14 @@ Concetti: postulati della relatività; relatività della simultaneità; dilatazi
 |---:|---|---|---|---:|---:|---:|---|
 | 01 | L'orologio di luce | Capitolo di campo | Base | 50 | 1639 | 135 | Nova Ravadu |
 | 02 | Gli orologi che corrono in orbita | Capitolo di campo | Applica | 50 | 1558 | 115 | Statio tempestatum Rais |
-| 03 | I muoni sotto sette atmosfere | Capitolo di campo | Approfondisci | 55 | 1580 | 115 | Excubitorium Vapa |
+| 03 | I muoni sotto sette atmosfere | Capitolo di campo | Approfondisci | 55 | 1581 | 115 | Excubitorium Vapa |
 | 04 | I due topografi dell'arco | Analogia guidata | Base | 25 | 1240 | 188 | Arcus Termi |
-| 05 | Le tracce nella nebbia | Esperimento sul campo | Applica | 40 | 1336 | 139 | Domus vitreae Isra |
-| 06 | Il peso del calore | Stima di Fermi | Applica | 35 | 1257 | 153 | Scaturigo Zavel |
+| 05 | Le tracce nella nebbia | Esperimento sul campo | Applica | 40 | 1340 | 139 | Domus vitreae Isra |
+| 06 | Il peso del calore | Stima di Fermi | Applica | 35 | 1265 | 153 | Scaturigo Zavel |
 | 07 | Dai postulati alle trasformazioni | Dimostrazione | Approfondisci | 45 | 1232 | 134 | Monolithus Lerbe |
 | 08 | Cinque errori nella navetta | Errore del colono | Base | 25 | 1139 | 154 | Naufragium Tenlo |
 | 09 | Il signor Orologio | Storia di una scoperta | Base | 30 | 1192 | 176 | Castrum primae expeditionis |
-| 10 | L'orologio del faro | Biografia di uno strumento | Applica | 35 | 1158 | 138 | Pharus Marver |
+| 10 | L'orologio del faro | Biografia di uno strumento | Applica | 35 | 1159 | 138 | Pharus Marver |
 | 11 | La gemella che torna giovane | Dialogo | Applica | 30 | 1142 | 145 | Bolis Moora |
 | 12 | Il getto più veloce della luce | Lettura di dati | Applica | 35 | 1209 | 148 | Observatorium Isri |
 | 13 | I rilievi che scivolavano | Caso della colonia | Applica | 35 | 1111 | 138 | Fodina Cato |
