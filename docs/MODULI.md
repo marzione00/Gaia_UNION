@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.868.412 parole, di cui 426.977 negli esercizi e nelle domande di autovalutazione (15%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.868.411 parole, di cui 426.977 negli esercizi e nelle domande di autovalutazione (15%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -50,7 +50,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 57. Legame covalente ed energia di legame | 20 | 18 | 6 | 22.571 | 14% | 57 | 910 |
 | 58. Geometria molecolare e VSEPR | 20 | 18 | 6 | 22.703 | 13% | 58 | 880 |
 | 59. Forze intermolecolari | 20 | 18 | 6 | 22.465 | 14% | 55 | 885 |
-| 60. Gas e stato aeriforme | 20 | 18 | 6 | 22.389 | 13% | 57 | 900 |
+| 60. Gas e stato aeriforme | 20 | 18 | 6 | 22.388 | 13% | 57 | 900 |
 | 61. Stati della materia e transizioni | 20 | 18 | 6 | 22.329 | 13% | 55 | 900 |
 | 62. Soluzioni e concentrazione | 20 | 18 | 6 | 22.257 | 14% | 66 | 900 |
 | 63. Solubilità ed equilibrio eterogeneo | 20 | 18 | 6 | 22.393 | 12% | 65 | 900 |
@@ -1427,9 +1427,9 @@ Concetti: pressione e sue unità; legge di Boyle; legge di Charles e temperatura
 | 12 | Quanto pesa il cielo | Stima di Fermi | Applica | 40 | 955 | 91 | Arenae Rinbe |
 | 13 | Due secoli e mezzo di aria | Storia di una scoperta | Base | 40 | 1076 | 130 | Domus vitreae Tenmar |
 | 14 | Il gas che costruisce le terrazze | Ponte fra discipline | Approfondisci | 50 | 881 | 118 | Scalae Cornor |
-| 15 | Le bombole del relitto | Cronaca della colonia | Applica | 40 | 986 | 97 | Naufragium Tenmo |
+| 15 | Le bombole del relitto | Cronaca della colonia | Applica | 40 | 988 | 97 | Naufragium Tenmo |
 | 16 | Le parole dei gas | Glossario ragionato | Base | 25 | 1122 | 135 | base delle stazioni |
-| 17 | La camera stagna che perde | Relazione di campo | Applica | 45 | 894 | 82 | Fodina Mosol |
+| 17 | La camera stagna che perde | Relazione di campo | Applica | 45 | 891 | 82 | Fodina Mosol |
 | 18 | Fin dove regge il gas ideale | Modello e limiti | Approfondisci | 50 | 1118 | 132 | Arcus Pevel |
 | 19 | Sintesi dei gas | Sintesi | Base | 25 | 980 | 128 | Vena Girin |
 | 20 | Problemi | Banca di problemi | Applica | 90 | 1232 | 833 | base delle stazioni |

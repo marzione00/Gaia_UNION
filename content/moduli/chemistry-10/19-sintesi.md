@@ -45,7 +45,7 @@ La pressione si misura in pascal; un bar vale centomila pascal, un'atmosfera sta
 | densità dell'aria | circa 19 chilogrammi per metro cubo |
 | massa molare media | circa 28,5 grammi per mole |
 | cammino libero medio | circa 4 nanometri |
-| massa della colonna d'aria | circa 178 tonnellate per metro quadrato |
+| massa della colonna d'aria | circa 177 tonnellate per metro quadrato |
 
 Il volume molare all'aperto è sedici volte più piccolo che sulla Terra, e la densità sedici volte più grande: le due cose sono la stessa legge di Boyle vista da due lati.
 

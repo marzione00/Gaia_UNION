@@ -44,7 +44,7 @@ La velocità quadratica media è una media: nel gas alcune molecole sono quasi f
 
 ## Quanto spazio hanno {#spazio}
 
-Un gas è soprattutto spazio vuoto, anche sotto l'aria densa di {{pianeta}}. A sedici bar e alla temperatura media, ogni molecola dispone in media di un cubetto di circa 1,4 nanometri di lato; una molecola di azoto ha un diametro di circa 0,37 nanometri. Le molecole occupano dunque un paio di centesimi del volume del gas, contro un millesimo circa nell'aria terrestre. Fra un urto e il successivo, una molecola di azoto percorre in media un tratto detto cammino libero medio,
+Un gas è soprattutto spazio vuoto, anche sotto l'aria densa di {{pianeta}}. A sedici bar e alla temperatura media, ogni molecola dispone in media di un cubetto di circa 1,4 nanometri di lato; una molecola di azoto ha un diametro di circa 0,37 nanometri. Le molecole occupano dunque circa un centesimo del volume del gas, contro meno di un millesimo nell'aria terrestre. Fra un urto e il successivo, una molecola di azoto percorre in media un tratto detto cammino libero medio,
 
 $$\lambda = \frac{k_B T}{\sqrt2\, \pi d^2 P} ,$$
 

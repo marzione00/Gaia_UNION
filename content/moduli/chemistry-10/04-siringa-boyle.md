@@ -35,7 +35,7 @@ La classe propone tre spiegazioni. Una perdita d'aria dallo stantuffo farebbe sc
 
 ## La correzione {#correzione}
 
-Se il volume nascosto vale $V_0$, la legge di Boyle si scrive $P(V + V_0) = $ costante. Per trovare $V_0$, la classe prova alcuni valori. Con $V_0 = 2$ millilitri i prodotti corretti diventano 62,0, 62,0, 62,0, 62,0 e 62,0 bar per millilitro, entro l'ultima cifra: il volume nascosto è di due millilitri, e la legge di Boyle vale esattamente. Una misura del tubicino con un righello, lungo venti centimetri con un foro di poco più di un millimetro di raggio, conferma un volume interno di un millilitro abbondante; il resto sta nel sensore.
+Se il volume nascosto vale $V_0$, la legge di Boyle si scrive $P(V + V_0) = $ costante. Per trovare $V_0$, la classe prova alcuni valori. Con $V_0 = 2$ millilitri i prodotti corretti diventano 62,0, 62,0, 62,0, 62,0 e 62,0 bar per millilitro, entro l'ultima cifra: il volume nascosto è di due millilitri, e la legge di Boyle vale esattamente. Una misura del tubicino con un righello, lungo venti centimetri con un foro di poco più di un millimetro di raggio, conferma un volume interno di circa un millilitro; il resto sta nel sensore.
 
 ## Un grafico per vederlo {#grafico}
 
