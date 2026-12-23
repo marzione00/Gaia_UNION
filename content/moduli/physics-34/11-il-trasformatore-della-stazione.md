@@ -17,7 +17,7 @@ La stazione di Dune sorveglia lo spazio attorno al pianeta da una dorsale a dodi
 
 **Matilde.** È tutto qui? Due bobine e un anello di ferro, senza niente che si muova?
 
-**Duccio.** Tutto qui. La bobina dalla parte della colonia ha molte spire, quella dalla parte degli strumenti poche. La corrente alternata nella prima produce nel ferro un campo che cambia direzione cinquanta volte al secondo. Il ferro guida quasi tutte le linee di quel campo attraverso la seconda bobina.
+**Duccio.** Tutto qui. La bobina dalla parte della colonia ha molte spire, quella dalla parte degli strumenti poche. La corrente alternata nella prima produce nel ferro un campo che si inverte cento volte al secondo. Il ferro guida quasi tutte le linee di quel campo attraverso la seconda bobina.
 
 **Matilde.** E un flusso che cambia induce una tensione. La legge di Faraday.
 
@@ -33,7 +33,7 @@ La stazione di Dune sorveglia lo spazio attorno al pianeta da una dorsale a dodi
 
 **Matilde.** Perché allora non mandare direttamente i 230 volt lungo il cavo?
 
-**Duccio.** Per le perdite. Il cavo è lungo dodici chilometri, e il suo rame, andata e ritorno, ha una resistenza di circa due ohm. La potenza persa nel cavo vale $RI^2$. Con sette ampere sono circa cento watt. Con novanta ampere sarebbero circa quindicimila watt, quasi tutta la potenza che vogliamo mandare.
+**Duccio.** Per le perdite. Il cavo è lungo dodici chilometri, e il suo rame, andata e ritorno, ha una resistenza di circa due ohm. La potenza persa nel cavo vale $RI^2$. Con sette ampere sono circa cento watt. Con novanta ampere sarebbero circa quindicimila watt, circa tre quarti di tutta la potenza che vogliamo mandare.
 
 **Matilde.** Il quadrato della corrente. Basta dividere la corrente per tredici per dividere le perdite per quasi centosettanta.
 

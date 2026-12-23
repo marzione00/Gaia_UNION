@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.868.148 parole, di cui 426.954 negli esercizi e nelle domande di autovalutazione (15%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.868.177 parole, di cui 426.954 negli esercizi e nelle domande di autovalutazione (15%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -124,7 +124,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 116. Legge di Gauss: gusci, pianeti e condensatori | 18 | 16 | 6 | 22.562 | 13% | 68 | 720 |
 | 117. Particelle cariche nei campi magnetici | 18 | 16 | 6 | 22.537 | 14% | 66 | 720 |
 | 118. Correnti, dipoli e dinamo dei pianeti | 18 | 16 | 6 | 22.559 | 13% | 65 | 720 |
-| 119. Induzione, circuiti oscillanti e radio | 18 | 16 | 6 | 22.324 | 13% | 65 | 720 |
+| 119. Induzione, circuiti oscillanti e radio | 18 | 16 | 6 | 22.353 | 13% | 65 | 720 |
 | 120. Equazioni di Maxwell e magnetismo della materia | 18 | 16 | 6 | 22.366 | 13% | 66 | 720 |
 | 121. Relatività ristretta | 18 | 16 | 6 | 22.344 | 13% | 78 | 720 |
 | 122. Onde di materia, atomi e righe spettrali | 18 | 16 | 6 | 22.407 | 14% | 69 | 720 |
@@ -3445,15 +3445,15 @@ Concetti: legge di Faraday; legge di Lenz; campi elettrici indotti; forza elettr
 | 02 | Il circuito che sceglie | Capitolo di campo | Applica | 50 | 1654 | 100 | Observatorium Palo |
 | 03 | La risposta del sottosuolo | Capitolo di campo | Approfondisci | 55 | 1619 | 151 | Excubitorium Nemo |
 | 04 | L'acqua nel tubo lungo | Analogia guidata | Base | 25 | 1250 | 152 | Arcus Tongi |
-| 05 | La curva di risonanza | Esperimento sul campo | Applica | 40 | 1103 | 175 | Castrum primae expeditionis |
+| 05 | La curva di risonanza | Esperimento sul campo | Applica | 40 | 1105 | 175 | Castrum primae expeditionis |
 | 06 | La piazzola senza fili | Stima di Fermi | Applica | 35 | 1139 | 111 | Crater Savel |
 | 07 | Dal solenoide all'energia del campo | Dimostrazione | Approfondisci | 45 | 1148 | 107 | Monolithus Gicor |
 | 08 | Il magnete che non regalava energia | Errore del colono | Base | 25 | 1083 | 170 | Naufragium Rase |
 | 09 | Il fruscio che seguiva le stelle | Storia di una scoperta | Base | 30 | 1229 | 120 | Pharus Rari |
-| 10 | Il cercametalli a impulsi | Biografia di uno strumento | Applica | 35 | 1269 | 157 | Fodina Eldu |
-| 11 | Il trasformatore della stazione | Dialogo | Applica | 30 | 1143 | 118 | Statio tempestatum Dune |
+| 10 | Il cercametalli a impulsi | Biografia di uno strumento | Applica | 35 | 1281 | 157 | Fodina Eldu |
+| 11 | Il trasformatore della stazione | Dialogo | Applica | 30 | 1146 | 118 | Statio tempestatum Dune |
 | 12 | I registri della radio di Neis | Lettura di dati | Applica | 35 | 1194 | 156 | Bolis Neis |
-| 13 | Il relè che bruciava i transistor | Caso della colonia | Applica | 35 | 1186 | 140 | Domus vitreae Cava |
+| 13 | Il relè che bruciava i transistor | Caso della colonia | Applica | 35 | 1198 | 140 | Domus vitreae Cava |
 | 14 | Quando il circuito diventa un'antenna | Modello e limiti | Approfondisci | 40 | 1246 | 122 | Fodina Arlo |
 | 15 | Il cristallo che batte il tempo | Ponte fra discipline | Approfondisci | 40 | 1225 | 157 | Crystalli Tonal |
 | 16 | La zona del silenzio | Scienza e società | Applica | 35 | 1198 | 135 | Excubitorium Raar |

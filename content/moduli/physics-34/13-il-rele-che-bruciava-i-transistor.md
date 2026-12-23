@@ -39,7 +39,7 @@ Il piccolo componente nero della vecchia scheda era un diodo, collegato ai capi 
 
 ## Il prezzo del diodo {#prezzo}
 
-Lorenza chiede perché il progettista della nuova scheda abbia tolto il diodo. Duccio ipotizza una ragione: con il diodo la corrente si spegne in qualche decina di millisecondi, e la valvola si chiude con un leggero ritardo, perché il pistone resta attirato finché la corrente non cala abbastanza. Per una valvola d'irrigazione, un ritardo di qualche centesimo di secondo non conta nulla. Se servisse una chiusura più rapida, aggiunge Duccio, si potrebbe mettere in serie al diodo un componente che lascia salire la tensione fino a una soglia scelta, per esempio 40 volt, sotto il limite del transistor: la corrente si spegnerebbe più in fretta, perché la tensione che la frena è più alta, e il transistor resterebbe al sicuro.
+Lorenza chiede perché il progettista della nuova scheda abbia tolto il diodo. Duccio ipotizza una ragione: con il diodo la corrente si spegne in qualche decina di millisecondi, e la valvola si chiude con un leggero ritardo, perché il pistone resta attirato finché la corrente non cala abbastanza. Per una valvola d'irrigazione, un ritardo di qualche centesimo di secondo non conta nulla. Se servisse una chiusura più rapida, aggiunge Duccio, si potrebbe mettere in serie al diodo un componente che lascia salire la tensione fino a una soglia scelta, per esempio 30 volt oltre l'alimentazione, 54 volt in tutto ai capi del transistor, sotto il suo limite di 60: la corrente si spegnerebbe più in fretta, perché la tensione che la frena è più alta, e il transistor resterebbe al sicuro.
 
 ## Perché le vecchie schede resistevano {#vecchie}
 
@@ -67,8 +67,8 @@ Con il diodo, la corrente di 0,30 A nella bobina da 0,8 H e 80 Ω cala con la co
 $\tau = 0{,}8/80 = 0{,}010$ s; la corrente scende a un decimo dopo $\tau\ln10 \approx 0{,}023$ s.
 :::
 
-::: esercizio La soglia a 40 V [avanzato]
-Se la corrente si spegne contro una tensione costante di 40 V oltre quella di alimentazione, cioè con $L\,dI/dt \approx -40$ V trascurando la resistenza, in quanto tempo si annulla partendo da 0,30 A? Confronta con il diodo semplice.
+::: esercizio La soglia a 30 V [avanzato]
+Se la corrente si spegne contro una tensione costante di 30 V oltre quella di alimentazione, cioè con $L\,dI/dt \approx -30$ V trascurando la resistenza, in quanto tempo si annulla partendo da 0,30 A? Confronta con il diodo semplice.
 >>> soluzione
-$\Delta t = L\,\Delta I/V = 0{,}8\times0{,}30/40 = 6{,}0\times10^{-3}$ s, circa 6 ms, contro una ventina di millisecondi con il solo diodo.
+$\Delta t = L\,\Delta I/V = 0{,}8\times0{,}30/30 = 8{,}0\times10^{-3}$ s, circa 8 ms, contro una ventina di millisecondi con il solo diodo.
 :::

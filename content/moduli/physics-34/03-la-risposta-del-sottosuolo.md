@@ -41,7 +41,7 @@ Dopo mesi di registrazioni, il risultato è sorprendente. Fino a una ventina di 
 
 ## Le correnti nelle reti {#reti}
 
-Matilde chiede se lo stesso campo indotto possa fare danni. Yuki le racconta che sulla Terra, durante le tempeste magnetiche più forti, il campo al suolo cambia di centinaia di nanotesla in pochi minuti, e il campo elettrico indotto nel terreno raggiunge qualche volt per chilometro. Una linea elettrica lunga centinaia di chilometri, collegata a terra alle due estremità, chiude un circuito enorme, e in essa scorrono correnti quasi continue che saturano i trasformatori. Su {{pianeta}}, senza un campo magnetico proprio e senza una magnetosfera che smorzi le variazioni, il campo del vento arriva diretto al suolo, e la colonia ha costruito la sua rete corta e isolata da terra in un solo punto, perché nessun circuito lungo possa raccogliere quelle correnti.
+Matilde chiede se lo stesso campo indotto possa fare danni. Yuki le racconta che sulla Terra, durante le tempeste magnetiche più forti, il campo al suolo cambia di centinaia di nanotesla in pochi minuti, e il campo elettrico indotto nel terreno raggiunge qualche volt per chilometro. Una linea elettrica lunga centinaia di chilometri, collegata a terra alle due estremità, chiude un circuito enorme, e in essa scorrono correnti quasi continue che saturano i trasformatori. Su {{pianeta}}, senza un campo magnetico proprio e senza una magnetosfera che smorzi le variazioni, il campo del vento arriva diretto al suolo, e la colonia ha costruito la sua rete corta e collegata a terra in un solo punto, perché nessun circuito lungo possa raccogliere quelle correnti.
 
 ## L'oceano di Europa {#europa}
 
