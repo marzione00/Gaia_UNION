@@ -6,14 +6,14 @@ Il programma dei moduli chiede venti moduli per pianeta scritti per quel pianeta
 
 ## Quanto è grande il programma
 
-I 125 pianeti con moduli portano 2365 moduli e 2.871.712 parole, di cui 427.705 nell'autovalutazione (15%), con 8539 esercizi e domande di controllo, 19.004 sezioni e 102.890 minuti di lavoro dichiarati. Le 30 aree della galassia hanno tutte almeno un pianeta con moduli.
+I 125 pianeti con moduli portano 2365 moduli e 2.871.713 parole, di cui 427.706 nell'autovalutazione (15%), con 8539 esercizi e domande di controllo, 19.004 sezioni e 102.890 minuti di lavoro dichiarati. Le 30 aree della galassia hanno tutte almeno un pianeta con moduli.
 
 | Disciplina | Pianeti | Moduli | Parole | Autovalutazione | Esercizi | Concetti distinti |
 |---|---:|---:|---:|---:|---:|---:|
 | Matematica | 25 | 450 | 559.260 | 14% | 1702 | 466 |
 | Fisica | 40 | 720 | 895.564 | 14% | 2658 | 597 |
 | Chimica | 25 | 497 | 571.890 | 15% | 1639 | 437 |
-| Biologia | 35 | 698 | 844.998 | 17% | 2540 | 711 |
+| Biologia | 35 | 698 | 844.999 | 17% | 2540 | 711 |
 
 ## Nessun pianeta scritto come un altro
 
@@ -147,7 +147,7 @@ Parole del modulo più corto e del più lungo nell'ultima colonna.
 | 101. Marte: acqua e abitabilità passata | Biologia | 18 | 16 | 22.687 | 16% | 53 | 19 | 17 | 817 / 2059 |
 | 102. Cercare la vita su Marte | Biologia | 20 | 18 | 27.418 | 18% | 71 | 25 | 19 | 1141 / 1925 |
 | 103. Europa e gli oceani sotto il ghiaccio | Biologia | 20 | 18 | 27.151 | 18% | 71 | 23 | 19 | 1077 / 1917 |
-| 104. Encelado e i suoi pennacchi | Biologia | 20 | 18 | 26.400 | 18% | 70 | 25 | 19 | 1072 / 1988 |
+| 104. Encelado e i suoi pennacchi | Biologia | 20 | 18 | 26.401 | 18% | 70 | 25 | 19 | 1072 / 1988 |
 | 105. Titano, la chimica senza acqua | Biologia | 20 | 18 | 26.081 | 18% | 70 | 25 | 19 | 685 / 1777 |
 | 106. Scoprire gli esopianeti | Biologia | 20 | 18 | 26.604 | 18% | 70 | 24 | 19 | 1036 / 1753 |
 | 107. Atmosfere degli esopianeti e JWST | Biologia | 20 | 18 | 27.803 | 18% | 70 | 22 | 19 | 1104 / 2029 |

@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.871.712 parole, di cui 427.705 negli esercizi e nelle domande di autovalutazione (15%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.871.713 parole, di cui 427.706 negli esercizi e nelle domande di autovalutazione (15%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -34,7 +34,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 101. Marte: acqua e abitabilità passata | 18 | 16 | 6 | 22.687 | 16% | 53 | 675 |
 | 102. Cercare la vita su Marte | 20 | 18 | 6 | 27.418 | 18% | 71 | 1150 |
 | 103. Europa e gli oceani sotto il ghiaccio | 20 | 18 | 6 | 27.151 | 18% | 71 | 1150 |
-| 104. Encelado e i suoi pennacchi | 20 | 18 | 6 | 26.400 | 18% | 70 | 1130 |
+| 104. Encelado e i suoi pennacchi | 20 | 18 | 6 | 26.401 | 18% | 70 | 1130 |
 | 105. Titano, la chimica senza acqua | 20 | 18 | 6 | 26.081 | 18% | 70 | 1120 |
 | 106. Scoprire gli esopianeti | 20 | 18 | 6 | 26.604 | 18% | 70 | 1120 |
 | 107. Atmosfere degli esopianeti e JWST | 20 | 18 | 6 | 27.803 | 18% | 70 | 1120 |
@@ -969,7 +969,7 @@ Concetti: criovulcanismo; pennacchio; strisce di tigre; velocità di fuga; veloc
 | 17 | La relazione della quarta stagione | Relazione di campo | Applica | 50 | 1154 | 213 | Fodina Orara |
 | 18 | I limiti di quel che sappiamo | Modello e limiti | Approfondisci | 50 | 1150 | 234 | Cippus Norsil |
 | 19 | Che cosa resta del capitolo | Sintesi | Approfondisci | 50 | 1221 | 226 | Sceletus Mida |
-| 20 | Problemi sui pennacchi | Banca di problemi | Applica | 60 | 1192 | 540 | Naufragium Verpa |
+| 20 | Problemi sui pennacchi | Banca di problemi | Applica | 60 | 1193 | 541 | Naufragium Verpa |
 
 ## 105. Titano, la chimica senza acqua
 

@@ -58,7 +58,7 @@ La quarta riga è la stessa ragione del precedente, e il registro annota che in 
 | durata della missione attorno a Saturno | tredici anni |
 | passaggi ravvicinati di Encelado | più di venti |
 | passaggi attraverso il pennacchio | numerosi |
-| quota minima | 21 chilometri, nel 2008 |
+| quota minima | 25 chilometri, nel 2008 |
 
 L'ultima riga è il passaggio i cui dati sono stati riesaminati nel 2025, e i granelli raccolti erano stati espulsi pochi minuti prima.
 
