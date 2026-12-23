@@ -46,11 +46,11 @@ Hanne Vestergaard propose di tamponare la soluzione di irrorazione invece di aci
 
 Il ragionamento è quello del capitolo. Il vincolo è la capacità invece dell'acidità iniziale, perché la soluzione deve portare con sé abbastanza acido da sciogliere il minerale lungo tutto il percorso, mantenendo il pH nella finestra utile.
 
-La coppia scelta fu il bisolfato con il solfato, che ha pKa 1,99, cioè esattamente al centro della finestra fra 1,5 e 2,5. La soluzione di irrorazione fu preparata a pH 2,0, con 0,60 moli al litro di solfato totale.
+La coppia scelta fu il bisolfato con il solfato, che ha pKa 1,99, cioè esattamente al centro della finestra fra 1,5 e 2,5. La soluzione di irrorazione fu preparata a pH 1,5, con 0,60 moli al litro di solfato totale.
 
-La capacità risultante vale $0{,}576 \times 0{,}60 = 0{,}35$ moli al litro per unità di pH, cioè ventidue volte quella della soluzione originale.
+La capacità al pKa vale $0{,}576 \times 0{,}60 = 0{,}35$ moli al litro per unità di pH, cioè quasi dieci volte quella della soluzione originale.
 
-Il conto del percorso: un litro di soluzione incontra tre chilogrammi di minerale attraversando il cumulo, che consumano 1,14 moli di acido. Con una capacità di 0,35 per unità di pH, il pH salirebbe di 3,3 unità, cioè troppo. La concentrazione fu quindi portata a 1,80 molari, per una capacità di 1,04, che dà una salita di pH di 1,1 unità lungo tutto il cumulo: da 2,0 a 3,1.
+Il conto del percorso: un litro di soluzione incontra tre chilogrammi di minerale attraversando il cumulo, che consumano 1,14 moli di acido. Con una capacità di 0,35 per unità di pH, il pH salirebbe di oltre tre unità, cioè troppo. La concentrazione fu quindi portata a 2,2 molari. Fra pH 1,5 e 2,5 la capacità media vale nove decimi della massima, cioè 0,52 volte la concentrazione: 1,14 moli al litro per unità di pH, che danno una salita di una unità lungo tutto il cumulo, da 1,5 a 2,5.
 
 ## Il risultato {#risultato}
 
@@ -66,7 +66,7 @@ Il quaderno dei tamponi riporta la conclusione di Hanne: un processo che consuma
 
 La procedura dell'impianto prescrive tre misure su ogni cumulo.
 
-Il pH della soluzione in ingresso e in uscita, con la differenza che non deve superare 1,3 unità.
+Il pH della soluzione in ingresso e in uscita, con la differenza che non deve superare una unità.
 
 La capacità della soluzione in ingresso, determinata per titolazione una volta a settimana.
 
@@ -80,7 +80,7 @@ L'impianto funziona e il quaderno registra tre problemi aperti, perché una pagi
 
 Il primo riguarda il solfato in eccesso. La soluzione tamponata ne porta più di quanto la reazione consumi, e la differenza si accumula nel circuito di ricircolo. Oggi viene spurgata, con una perdita di acqua che su {{pianeta}} costa energia; la precipitazione come gesso richiederebbe calcio, che la colonia usa altrove.
 
-Il secondo riguarda la variabilità dei lotti. Il consumo di acido varia fra 0,28 e 0,52 moli per chilogrammo, cioè quasi di un fattore due, e il dimensionamento viene fatto sul valore medio con un margine. I lotti più consumanti escono dal cumulo a pH 3,4, cioè fuori dalla finestra, e la loro resa è inferiore di una decina di punti.
+Il secondo riguarda la variabilità dei lotti. Il consumo di acido varia fra 0,28 e 0,52 moli per chilogrammo, cioè quasi di un fattore due, e il dimensionamento viene fatto sul valore medio con un margine. I lotti più consumanti escono dal cumulo a pH 3,3, cioè fuori dalla finestra, e la loro resa è inferiore di una decina di punti.
 
 Il terzo riguarda il tempo. Un cumulo richiede novanta giorni di irrorazione, e la capacità della soluzione viene verificata una volta a settimana all'ingresso; nessuno misura che cosa succeda a metà cumulo, perché non ci sono punti di prelievo intermedi.
 
@@ -94,11 +94,11 @@ Il lotto in corso ha un consumo di acido misurato di 0,44 moli per chilogrammo. 
 
 Il rapporto fra minerale e soluzione vale $180\,000/5\,400\,000 = 0{,}0333$ chilogrammi per litro, quindi ogni litro incontra 33,3 grammi di minerale e ne consuma $0{,}0333 \times 0{,}44 = 0{,}0147$ moli di acido.
 
-Con una salita di pH ammessa di 1,3 unità, la capacità richiesta vale $0{,}0147/1{,}3 = 0{,}0113$ moli al litro per unità di pH, e la concentrazione $0{,}0113/0{,}576 = 0{,}020$ molari.
+Con una salita di pH ammessa di una unità, la capacità media richiesta vale $0{,}0147/1{,}0 = 0{,}0147$ moli al litro per unità di pH, e la concentrazione $0{,}0147/0{,}52 = 0{,}028$ molari.
 
-Il risultato è molto minore degli 1,8 molari del dimensionamento originale, e la differenza merita attenzione. Il conto originale riguardava un singolo passaggio attraverso il cumulo, con un litro che incontra tre chilogrammi; questo riguarda l'intera campagna, con il minerale diluito su novanta giorni di irrorazione.
+Il risultato è molto minore dei 2,2 molari del dimensionamento originale, e la differenza merita attenzione. Il conto originale riguardava un singolo passaggio attraverso il cumulo, con un litro che incontra tre chilogrammi; questo riguarda l'intera campagna, con il minerale diluito su novanta giorni di irrorazione.
 
-La soluzione dell'impianto è a 1,8 molari, perché il vincolo è il singolo passaggio: la soluzione deve restare nella finestra di pH lungo tutto il percorso di un attraversamento, invece che in media sulla campagna.
+La soluzione dell'impianto è a 2,2 molari, perché il vincolo è il singolo passaggio: la soluzione deve restare nella finestra di pH lungo tutto il percorso di un attraversamento, invece che in media sulla campagna.
 
 Il quaderno riporta la lezione: il dimensionamento va fatto sul passaggio più sfavorevole invece che sulla media, e confondere i due conti è l'errore che il primo cumulo tamponato ha commesso.
 
@@ -117,9 +117,9 @@ A quel pH si scioglie anche il ferro, che poi va separato precipitandolo a pH 3,
 :::
 
 ::: esercizio Il dimensionamento [avanzato]
-Con un consumo di 1,14 moli di acido per litro di soluzione lungo il cumulo e una salita di pH ammessa di 1,1 unità, quale capacità serve?
+Con un consumo di 1,14 moli di acido per litro di soluzione lungo il cumulo e una salita di pH ammessa di una unità, da 1,5 a 2,5, quale capacità serve?
 >>> soluzione
-$\beta = 1{,}14/1{,}1 = 1{,}04$ moli al litro per unità di pH, che richiede una concentrazione totale di $1{,}04/0{,}576 = 1{,}8$ molari.
+$\beta = 1{,}14/1{,}0 = 1{,}14$ moli al litro per unità di pH, che, con una capacità media di 0,52 volte la concentrazione in quell'intervallo, richiede una concentrazione totale di $1{,}14/0{,}52 = 2{,}2$ molari.
 :::
 
 ::: esercizio La misura più importante [medio]

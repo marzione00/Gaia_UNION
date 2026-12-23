@@ -102,11 +102,11 @@ Poiché la capacità è una derivata, e la derivata di una somma è la somma del
 
 $$\beta_{\text{tot}} = 2{,}303\left(\sum_i \frac{C_i K_i h}{(K_i + h)^2} + h + \frac{K_w}{h}\right) .$$
 
-La formula spiega il funzionamento del tampone universale descritto nel capitolo sulla preparazione: sommando coppie con pKa distribuiti si ottiene una capacità quasi uniforme su un intervallo ampio.
+La formula spiega il funzionamento del tampone universale descritto nel modulo sulla preparazione: sommando coppie con pKa distribuiti si ottiene una capacità quasi uniforme su un intervallo ampio.
 
 La formula spiega anche un fatto che il modulo sui dati del circuito mostra: la capacità misurata su un'acqua reale è la somma dei contributi di tutte le coppie presenti, comprese quelle che nessuno ha messo di proposito. Attribuirla interamente al tampone aggiunto sovrastima quel tampone.
 
-Il caso del punto D del circuito, a pH 9,4, è l'esempio. La capacità misurata vale 0,0009, e il calcolo mostra che il contributo della prima coppia del carbonato vale 0,00001 e quello della seconda 0,00082: la capacità osservata viene quasi interamente dalla coppia che a quel pH sta entrando in funzione, invece che da quella che ci si aspetterebbe.
+Il caso del punto D del circuito, a pH 9,4, è l'esempio. La capacità misurata vale 0,00083, e il calcolo mostra che il contributo della prima coppia del carbonato vale 0,00001 e quello della seconda 0,00082: la capacità osservata viene quasi interamente dalla coppia che a quel pH sta entrando in funzione, invece che da quella che ci si aspetterebbe.
 
 ## Una verifica numerica {#verifica}
 

@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.868.761 parole, di cui 427.033 negli esercizi e nelle domande di autovalutazione (15%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.869.020 parole, di cui 427.120 negli esercizi e nelle domande di autovalutazione (15%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -62,7 +62,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 69. Equilibrio chimico | 20 | 18 | 6 | 22.794 | 18% | 86 | 865 |
 | 70. Perturbazioni dell’equilibrio | 20 | 18 | 6 | 24.574 | 18% | 87 | 890 |
 | 71. Acidi, basi e pH | 18 | 16 | 6 | 22.799 | 17% | 61 | 700 |
-| 72. Soluzioni tampone | 20 | 18 | 6 | 25.535 | 18% | 89 | 890 |
+| 72. Soluzioni tampone | 20 | 18 | 6 | 25.794 | 18% | 89 | 890 |
 | 73. Ossidazione, riduzione ed elettrochimica | 20 | 18 | 6 | 23.868 | 18% | 89 | 900 |
 | 74. Chimica organica e scheletri carboniosi | 20 | 18 | 6 | 24.066 | 18% | 90 | 900 |
 | 75. Polimeri e materiali | 20 | 18 | 6 | 22.346 | 18% | 86 | 900 |
@@ -1759,26 +1759,26 @@ Concetti: effetto dello ione comune; soluzione tampone; coppia coniugata; equazi
 
 | N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
 |---:|---|---|---|---:|---:|---:|---|
-| 01 | Che cos'è un tampone | Capitolo di campo | Base | 55 | 1616 | 221 | Nova Paten |
-| 02 | L'equazione di Henderson-Hasselbalch | Capitolo di campo | Applica | 55 | 1563 | 154 | base delle stazioni |
-| 03 | Capacità tamponante e titolazioni | Capitolo di campo | Approfondisci | 60 | 1802 | 203 | base delle stazioni |
+| 01 | Che cos'è un tampone | Capitolo di campo | Base | 55 | 1617 | 222 | Nova Paten |
+| 02 | L'equazione di Henderson-Hasselbalch | Capitolo di campo | Applica | 55 | 1576 | 154 | base delle stazioni |
+| 03 | Capacità tamponante e titolazioni | Capitolo di campo | Approfondisci | 60 | 1803 | 203 | base delle stazioni |
 | 04 | Il tampone alla prova | Esperimento sul campo | Base | 50 | 1185 | 166 | Statio tempestatum Sear |
-| 05 | Le sei acque della colonia | Lettura di dati | Applica | 45 | 1090 | 200 | Bolis Solver |
+| 05 | Le sei acque della colonia | Lettura di dati | Applica | 45 | 1124 | 205 | Bolis Solver |
 | 06 | Il magazzino con la scorta | Analogia guidata | Base | 35 | 1311 | 134 | Arcus Alos |
-| 07 | Il tampone preparato fuori intervallo | Errore del colono | Applica | 40 | 914 | 186 | Domus vitreae Orato |
-| 08 | Il pH delle serre | Dialogo | Applica | 45 | 1033 | 204 | Observatorium Arto |
+| 07 | Il tampone preparato fuori intervallo | Errore del colono | Applica | 40 | 939 | 186 | Domus vitreae Orato |
+| 08 | Il pH delle serre | Dialogo | Applica | 45 | 1045 | 204 | Observatorium Arto |
 | 09 | Da dove viene la formula della capacità | Dimostrazione | Approfondisci | 45 | 1092 | 184 | Crystalli Pefen |
-| 10 | La lisciviazione che si fermava | Caso della colonia | Applica | 45 | 1462 | 204 | Fodina Tover |
+| 10 | La lisciviazione che si fermava | Caso della colonia | Applica | 45 | 1502 | 222 | Fodina Tover |
 | 11 | Il pH-metro | Biografia di uno strumento | Applica | 40 | 1457 | 209 | Excubitorium Never |
 | 12 | Quanto tampone serve | Stima di Fermi | Applica | 40 | 1138 | 204 | Crater Pevel |
-| 13 | Chi ha costruito la scala del pH | Storia di una scoperta | Base | 35 | 1219 | 139 | Cippus Rinbe |
-| 14 | Il tampone dentro la titolazione | Ponte fra discipline | Approfondisci | 40 | 1441 | 202 | Monolithus Terter |
-| 15 | Il collasso del primo circuito | Cronaca della colonia | Applica | 40 | 1306 | 204 | Domus vitreae Marra |
-| 16 | Glossario dei tamponi | Glossario ragionato | Base | 30 | 1035 | 173 | Spelunca Coral |
-| 17 | Relazione sulla determinazione di un pKa | Relazione di campo | Approfondisci | 45 | 1237 | 206 | Castrum primae expeditionis |
-| 18 | Dove l'equazione sbaglia | Modello e limiti | Approfondisci | 45 | 1509 | 207 | Saxum Peul |
-| 19 | Che cosa portare via | Sintesi | Base | 30 | 941 | 148 | Vena Danor |
-| 20 | Problemi del pianeta | Banca di problemi | Applica | 70 | 1184 | 1001 | Naufragium Tone |
+| 13 | Chi ha costruito la scala del pH | Storia di una scoperta | Base | 35 | 1220 | 139 | Cippus Rinbe |
+| 14 | Il tampone dentro la titolazione | Ponte fra discipline | Approfondisci | 40 | 1449 | 202 | Monolithus Terter |
+| 15 | Il collasso del primo circuito | Cronaca della colonia | Applica | 40 | 1327 | 208 | Domus vitreae Marra |
+| 16 | Glossario dei tamponi | Glossario ragionato | Base | 30 | 1035 | 172 | Spelunca Coral |
+| 17 | Relazione sulla determinazione di un pKa | Relazione di campo | Approfondisci | 45 | 1255 | 207 | Castrum primae expeditionis |
+| 18 | Dove l'equazione sbaglia | Modello e limiti | Approfondisci | 45 | 1539 | 209 | Saxum Peul |
+| 19 | Che cosa portare via | Sintesi | Base | 30 | 939 | 148 | Vena Danor |
+| 20 | Problemi del pianeta | Banca di problemi | Applica | 70 | 1241 | 1058 | Naufragium Tone |
 
 ## 73. Ossidazione, riduzione ed elettrochimica
 

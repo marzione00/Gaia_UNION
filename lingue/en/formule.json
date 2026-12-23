@@ -440,5 +440,6 @@
  "(concentrazioni istantanee)": "(instantaneous concentrations)",
  "reag": "react",
  "calore": "heat",
- "neutro": "neutral"
+ "neutro": "neutral",
+ "mol/(L·unità di pH)": "mol/(L·pH unit)"
 }

@@ -53,7 +53,7 @@ Il valore interpolato dalla retta alla forza ionica delle serre, 0,04 molari, va
 
 Il valore tabulato per questo composto vale 6,15 a 25 gradi e forza ionica 0,1 molari.
 
-La determinazione a 22 gradi e forza ionica 0,1 ha dato 6,141, con uno scarto di 0,009 rispetto al tabulato. Lo scarto si spiega quasi interamente con la differenza di temperatura: la dipendenza del pKa dalla temperatura, per questo composto, vale meno 0,011 unità per grado, quindi tre gradi in meno dovrebbero alzare il pKa di 0,033.
+La determinazione a 22 gradi e forza ionica 0,1 ha dato 6,141, con uno scarto di 0,009 rispetto al tabulato. La prima spiegazione che viene in mente è la differenza di temperatura: la dipendenza del pKa dalla temperatura, per questo composto, vale meno 0,011 unità per grado, quindi tre gradi in meno dovrebbero alzare il pKa di 0,033.
 
 La correzione va nel verso opposto allo scarto osservato, e la discrepanza residua di 0,042 richiede una spiegazione. Le due ipotesi che la relazione propone sono una differenza nella composizione ionica, perché il valore tabulato è stato determinato in cloruro di sodio invece che di potassio, e un errore sistematico nella taratura.
 
@@ -94,13 +94,13 @@ La dipendenza è lineare entro l'errore, con una pendenza di meno 0,0110 unità 
 
 Dalla pendenza si ricava l'entalpia di dissociazione, con la relazione di van 't Hoff applicata alla costante di dissociazione:
 
-$$\frac{\mathrm{d\,p}K_a}{\mathrm{d}T} = \frac{\Delta H^\circ}{2{,}303\,R\,T^2} ,$$
+$$\frac{\mathrm{d\,p}K_a}{\mathrm{d}T} = -\frac{\Delta H^\circ}{2{,}303\,R\,T^2} ,$$
 
-da cui, a 295 kelvin, $\Delta H^\circ = -0{,}0110 \times 2{,}303 \times 8{,}314 \times 295^2 = -18{,}3$ kilojoule per mole.
+da cui, a 295 kelvin, $\Delta H^\circ = 0{,}0110 \times 2{,}303 \times 8{,}314 \times 295^2 = 18{,}3$ kilojoule per mole.
 
-Il valore negativo indica che la dissociazione libera calore, cosa inusuale per un acido: la maggior parte degli acidi carbossilici ha entalpie di dissociazione vicine a zero o positive. La spiegazione, per i composti di questa famiglia, sta nella protonazione dell'azoto dell'anello, che è un processo esotermico.
+Il valore positivo indica che la dissociazione assorbe calore, come accade di solito quando il protone lascia un atomo di azoto: qui lascia l'azoto dell'anello. Per gli acidi carbossilici, invece, l'entalpia di dissociazione è vicina a zero e il pKa si muove appena con la temperatura.
 
-Il valore di letteratura per l'entalpia di dissociazione di questo composto vale meno 18,8 kilojoule per mole, e l'accordo è entro il tre per cento.
+Il valore calorimetrico di letteratura per questo composto è di circa 15 kilojoule per mole. Lo scarto, poco più del venti per cento, figura fra le discrepanze rimaste, e la prima cosa da verificare è la taratura dell'elettrodo a ciascuna delle quattro temperature.
 
 ## Perché la dipendenza dalla temperatura conta {#conta}
 
@@ -117,7 +117,7 @@ Pietro Sandri aggiunge che la stessa regola vale per i tamponi di taratura comme
 ::: esercizio La forza ionica [medio]
 Perché il pKa apparente cala al crescere della forza ionica?
 >>> soluzione
-Perché i coefficienti di attività degli ioni prodotti dalla dissociazione scendono sotto l'unità, quindi l'acido appare più dissociato di quanto le concentrazioni suggeriscano, e la costante apparente risulta maggiore.
+Perché i coefficienti di attività degli ioni prodotti dalla dissociazione scendono sotto l'unità, quindi l'acido appare più dissociato di quanto la costante termodinamica suggerisca, e la costante apparente risulta maggiore.
 :::
 
 ::: esercizio L'estrapolazione [avanzato]

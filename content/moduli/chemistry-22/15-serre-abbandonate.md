@@ -24,9 +24,9 @@ Il bicarbonato era disponibile, perché l'impianto di trattamento dell'aria ne p
 
 Il sistema è compatibile con le piante, che lo tollerano a concentrazioni elevate.
 
-Il pKa del bicarbonato, 6,35, è vicino al pH voluto dalle colture di allora, che era 6,2.
+Il primo pKa del sistema, 6,35, è vicino al pH voluto dalle colture di allora, che era 6,2.
 
-La concentrazione era di 4,0 millimoli al litro, con una capacità calcolata di 0,0022 moli al litro per unità di pH, giudicata sufficiente per un carico acido stimato in 0,0012 moli al litro al giorno con correzioni settimanali.
+La concentrazione era di 4,0 millimoli al litro, con una capacità calcolata di 0,0022 moli al litro per unità di pH, giudicata sufficiente per un carico acido stimato in 0,06 millimoli al litro al giorno con correzioni settimanali.
 
 ## Che cosa successe {#successe}
 
@@ -44,11 +44,11 @@ Il sistema carbonato ha una particolarità che lo distingue da tutti gli altri t
 
 Nelle serre l'aria circola in continuazione, per il ricambio richiesto dalle piante e dall'equipaggio. L'anidride carbonica dell'aria delle serre, su {{pianeta}}, è mantenuta a 900 parti per milione, che è un valore basso rispetto a quello che il bicarbonato richiederebbe per restare in equilibrio.
 
-Il risultato è che il bicarbonato perde anidride carbonica all'aria e si converte in carbonato:
+Il risultato è che ogni protone catturato dal bicarbonato produce anidride carbonica che se ne va con l'aria:
 
-$$2\,\mathrm{HCO_3^-} \rightleftharpoons \mathrm{CO_3^{2-}} + \mathrm{CO_2(g)} + \mathrm{H_2O} .$$
+$$\mathrm{HCO_3^-} + \mathrm{H^+} \rightarrow \mathrm{CO_2(g)} + \mathrm{H_2O} .$$
 
-La conversione sposta il sistema verso la seconda coppia del carbonato, quella con pKa 10,33, che a pH 6,2 ha capacità nulla. Il tampone si svuota senza che la concentrazione totale cambi.
+La perdita di gas alza il pH e il carico acido lo abbassa, quindi la lettura resta ferma. Il carbonio disciolto invece cala mese dopo mese, e con esso la capacità: il tampone si svuota dalla parte dell'aria.
 
 ## Perché nessuno se ne accorse {#accorse}
 
@@ -56,7 +56,7 @@ L'aspetto più istruttivo dell'episodio è che il pH restò giusto per quattordi
 
 Le correzioni settimanali con bicarbonato ne ricostituivano una parte, e nel frattempo il pH restava nell'intervallo voluto perché la capacità residua, pur calante, bastava al carico giornaliero. La misura del pH non poteva mostrare nulla, per la ragione che il registro ripete a ogni pagina.
 
-Il collasso arrivò quando la capacità scese sotto il carico, e fu rapido perché un tampone esaurito si comporta come acqua pura.
+Il collasso arrivò quando la capacità scese sotto quella che il carico richiedeva, e fu rapido perché un tampone esaurito si comporta come acqua pura.
 
 Hanne ricostruì la curva della capacità a posteriori, titolando i campioni conservati nel congelatore del laboratorio.
 
@@ -87,9 +87,9 @@ Amara annota in fondo alla pagina che la terza modifica è quella che i tecnici 
 
 Amara Sissoko porta lì i tecnici nuovi una volta all'anno, e la visita serve a mostrare due cose.
 
-La prima sono le vasche, ancora incrostate di carbonato di calcio sul bordo, che segna il livello a cui l'acqua stava. L'incrostazione è il residuo di quello che il tampone era: il carbonato precipitato con il calcio dell'acqua di irrigazione, cioè la stessa reazione che oggi limita l'uso del fosfato.
+La prima sono le vasche, ancora incrostate di carbonato di calcio sul bordo, che segna il livello a cui l'acqua stava. L'incrostazione è il residuo di quello che il tampone era: il carbonato precipitato con il calcio dell'acqua di irrigazione, e il calcio è ciò che oggi limita l'uso del fosfato.
 
-La seconda è il registro delle misure, ancora appeso accanto alla vasca principale, con quattordici mesi di pH compilati ogni mattina in una colonna sola. Nessuna colonna per la capacità, nessuna per l'alcalinità, nessuna per la quantità di bicarbonato aggiunta nelle correzioni settimanali.
+La seconda è il registro delle misure, ancora appeso accanto alla vasca principale, con quattordici mesi di pH compilati ogni mattina in una colonna sola. Nessuna colonna per la capacità, nessuna per l'alcalinità, e le quantità di bicarbonato delle correzioni settimanali annotate a margine.
 
 Il registro, dice Amara, è il documento che spiega l'episodio meglio di qualunque ricostruzione. Chi lo compilava misurava la grandezza che sapeva misurare, e la grandezza che contava non aveva una colonna.
 
@@ -99,7 +99,7 @@ La domanda che i tecnici nuovi pongono sempre è se ci fosse un modo per accorge
 
 La risposta è sì, e di tre modi diversi.
 
-Il primo è la quantità di bicarbonato consumata nelle correzioni settimanali, che il registro riportava e che nessuno sommava. Crescendo nei mesi, segnalava che il sistema richiedeva sempre più ricostituzione.
+Il primo è la quantità di bicarbonato consumata nelle correzioni settimanali, che era annotata a margine del registro e che nessuno sommava. Crescendo nei mesi, segnalava che il sistema richiedeva sempre più ricostituzione.
 
 Il secondo è l'alcalinità, che l'impianto di trattamento misurava già per il circuito principale e che nessuno misurava sulle serre. Una titolazione a pH 4,5 avrebbe mostrato il calo del bicarbonato.
 
@@ -112,7 +112,7 @@ Hanne Vestergaard fa notare che tutti e tre i dati esistevano, e che nessuno li 
 ::: esercizio Il componente volatile [base]
 Perché il sistema carbonato si impoverisce in un circuito ventilato?
 >>> soluzione
-Perché uno dei suoi componenti è l'anidride carbonica disciolta, in equilibrio con quella dell'aria. Se l'aria ne contiene poca, il bicarbonato la perde e si converte in carbonato, che a pH acido non tampona.
+Perché uno dei suoi componenti è l'anidride carbonica disciolta, in equilibrio con quella dell'aria. Se l'aria ne contiene poca, l'anidride carbonica che si forma quando il bicarbonato cattura protoni lascia la soluzione, e il carbonio disciolto cala.
 :::
 
 ::: esercizio Il pH che ingannava [medio]
@@ -128,7 +128,7 @@ Correggere il pH significa aggiungere acido o base fino a riportare la lettura a
 :::
 
 ::: esercizio La tabella a posteriori [medio]
-Che cosa dimostra la tabella con sei righe di pH costante e capacità calante?
+Che cosa dimostra la tabella, con il pH quasi costante e la capacità calante?
 >>> soluzione
 Che pH e capacità sono grandezze indipendenti, e che la sola misura del pH non segnala l'esaurimento di un tampone. È l'argomento su cui si fonda la misura settimanale della capacità.
 :::

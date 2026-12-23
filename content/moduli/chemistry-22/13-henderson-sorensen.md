@@ -22,7 +22,7 @@ Il problema era pratico. Le concentrazioni di interesse coprono quattordici ordi
 
 Søren Peter Lauritz Sørensen dirigeva il laboratorio chimico dei birrifici Carlsberg a Copenaghen, e studiava l'effetto dell'acidità sugli enzimi della fermentazione.
 
-Nel 1909 pubblicò una memoria in due parti, in danese e in tedesco, in cui introdusse la notazione che oggi si usa. Propose di esprimere la concentrazione di ioni idrogeno come l'esponente negativo della potenza di dieci, chiamandolo inizialmente «esponente di idrogeno» e indicandolo con una p seguita da H.
+Nel 1909 pubblicò una memoria in due parti, in danese e in tedesco, in cui introdusse la notazione che oggi si usa. Propose di esprimere la concentrazione di ioni idrogeno come l'esponente negativo della potenza di dieci, chiamandolo inizialmente «esponente degli ioni idrogeno» e indicandolo con una p seguita da H.
 
 L'origine della lettera p è discussa. Le ipotesi sono tre: che venga dal danese «potens», potenza; che venga dal tedesco «Potenz»; che fosse semplicemente l'etichetta di una delle due soluzioni nei suoi quaderni, dove p e q indicavano i due comparti di una cella elettrochimica. Nessuna delle tre ha prove decisive.
 
@@ -58,7 +58,7 @@ Van Slyke è noto anche per l'apparato che porta il suo nome, usato per decenni 
 
 All'ingresso del laboratorio di {{colonia}} c'è una targa con quattro nomi: Sørensen, Henderson, Hasselbalch, Van Slyke. La posò Pietro Sandri quando il laboratorio fu ampliato.
 
-La targa riporta anche quattro date, 1908, 1909, 1916, 1922, e Linnea la usa per far notare una cosa: in quattordici anni quattro persone hanno costruito l'intero apparato concettuale che il capitolo insegna, e tre di loro lavoravano su problemi biologici invece che chimici.
+La targa riporta anche quattro date, 1908, 1909, 1916, 1922, e Linnea la usa per far notare una cosa: in quattordici anni quattro persone hanno costruito l'intero apparato concettuale che il capitolo insegna, e tutti e quattro lavoravano su problemi biologici invece che chimici.
 
 La domanda che pone alla classe è perché la fisiologia abbia prodotto la teoria dei tamponi. La risposta migliore, secondo lei, è che il sangue è il tampone meglio studiato e il più importante, e che una teoria nasce dove serve.
 
