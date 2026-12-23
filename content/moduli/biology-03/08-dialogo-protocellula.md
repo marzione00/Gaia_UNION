@@ -7,7 +7,7 @@ livello: applica
 minuti: 40
 luogo: sito:osservatorio
 concetti: protocellula; vescicola; crescita e divisione delle vescicole; permeabilità della membrana; gradiente di concentrazione
-fonti: J. W. Szostak, D. P. Bartel, P. L. Luisi, Synthesizing Life, Nature 409 (2001) 387-390; I. A. Chen, J. W. Szostak, Membrane Growth Can Generate a Transmembrane pH Gradient in Fatty Acid Vesicles, PNAS 101 (2004) 7965-7970; D. W. Deamer, The First Living Systems: A Bioenergetic Perspective, Microbiology and Molecular Biology Reviews 61 (1997) 239-261; Libro della galassia, capitolo «Membrane e protocellule», sezione «Dalla vescicola alla protocellula»
+fonti: J. W. Szostak, D. P. Bartel, P. L. Luisi, Synthesizing Life, Nature 409 (2001) 387-390; I. A. Chen, J. W. Szostak, Membrane Growth Can Generate a Transmembrane pH Gradient in Fatty Acid Vesicles, PNAS 101 (2004) 7965-7970; D. W. Deamer, The First Living Systems: A Bioenergetic Perspective, Microbiology and Molecular Biology Reviews 61 (1997) 239-261; Libro della galassia, capitolo «Membrane e protocellule», sezione «Dalla protocellula alla cellula minima»
 ---
 
 ## La domanda di partenza {#partenza}
@@ -40,7 +40,7 @@ fonti: J. W. Szostak, D. P. Bartel, P. L. Luisi, Synthesizing Life, Nature 409 (
 
 **Studente.** Perché il quarto punto è un problema? Una membrana trattiene.
 
-**Anselm.** Una membrana di fosfolipidi trattiene. Una di acidi grassi, che è quella che si forma da sola, lascia passare quasi tutto.
+**Anselm.** Una membrana di fosfolipidi trattiene. Una di acidi grassi, che è quella che si forma da sola, lascia passare quasi tutto ciò che è piccolo.
 
 ## Il dilemma della permeabilità {#dilemma}
 
@@ -54,7 +54,7 @@ fonti: J. W. Szostak, D. P. Bartel, P. L. Luisi, Synthesizing Life, Nature 409 (
 
 **Marisol.** Esatto, e la soluzione corrente è che sia stata permeabile e che la selezione abbia favorito chi riusciva a trattenere di più.
 
-**Anselm.** I dati sulla permeabilità del modulo precedente mostrano che il nucleotide esce in circa un'ora da una vescicola di acidi grassi. Un polimero di dieci nucleotidi, che è molto più grande, esce in giorni o mesi.
+**Anselm.** I dati sulla permeabilità del modulo sulle misure mostrano che il nucleotide esce in circa un'ora da una vescicola di acidi grassi. Un polimero di dieci nucleotidi, che è molto più grande, esce in giorni o mesi.
 
 **Marisol.** Questo è il punto. Una membrana di acidi grassi lascia entrare i mattoni e trattiene il polimero. È esattamente la selettività che serve.
 
@@ -76,7 +76,7 @@ fonti: J. W. Szostak, D. P. Bartel, P. L. Luisi, Synthesizing Life, Nature 409 (
 
 **Studente.** E collegare la copia alla divisione?
 
-**Marisol.** Qui c'è un risultato sorprendente, che il modulo sul capitolo ha anticipato. Il collegamento esiste già, ed è osmotico.
+**Marisol.** Qui c'è un risultato sorprendente, che il modulo sulla crescita ha anticipato. Il collegamento esiste già, ed è osmotico.
 
 **Anselm.** Un polimero dentro una vescicola esercita pressione osmotica. La vescicola si gonfia, la membrana si tende, e una membrana tesa cresce più in fretta prendendo molecole alle vicine.
 
@@ -110,7 +110,7 @@ fonti: J. W. Szostak, D. P. Bartel, P. L. Luisi, Synthesizing Life, Nature 409 (
 
 **Marisol.** Il volume vale $\frac{4}{3}\pi (1{,}5\times10^{-6})^3 = 1{,}4\times10^{-17}$ metri cubi, cioè 14 femtolitri.
 
-**Anselm.** La concentrazione di polimero misurata nelle pozze vale 0,8 micromoli per litro, quindi in quel volume ci sono $0{,}8\times10^{-6} \times 1{,}4\times10^{-14} \times 6{,}022\times10^{23} = 6\,700$ molecole.
+**Anselm.** La concentrazione di polimero misurata nelle pozze vale 0,8 nanomoli per litro, quindi in quel volume ci sono $0{,}8\times10^{-6} \times 1{,}4\times10^{-14} \times 6{,}022\times10^{23} = 6\,700$ molecole.
 
 **Studente.** Settemila molecole sembrano molte.
 

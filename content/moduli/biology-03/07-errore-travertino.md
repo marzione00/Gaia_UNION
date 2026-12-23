@@ -7,7 +7,7 @@ livello: applica
 minuti: 45
 luogo: raro:travertino
 concetti: vescicola; protocellula; crescita e divisione delle vescicole; molecola anfifilica; ambienti per l'origine delle membrane
-fonti: D. W. Deamer, The First Living Systems: A Bioenergetic Perspective, Microbiology and Molecular Biology Reviews 61 (1997) 239-261; S. E. Maurer, D. W. Deamer, Self-Assembly of Amphiphilic Molecules, Life 1 (2011) 34-48; I. A. Chen, J. W. Szostak, Membrane Growth Can Generate a Transmembrane pH Gradient in Fatty Acid Vesicles, PNAS 101 (2004) 7965-7970; N. A. Campbell, J. B. Reece, Biology, 12ª edizione, Pearson, 2021, capitoli 5, 7 e 25; Libro della galassia, capitolo «Membrane e protocellule», sezione «Errori frequenti»
+fonti: D. W. Deamer, The First Living Systems: A Bioenergetic Perspective, Microbiology and Molecular Biology Reviews 61 (1997) 239-261; I. A. Chen, P. Walde, From Self-Assembled Vesicles to Protocells, Cold Spring Harbor Perspectives in Biology 2 (2010) a002170; I. A. Chen, J. W. Szostak, Membrane Growth Can Generate a Transmembrane pH Gradient in Fatty Acid Vesicles, PNAS 101 (2004) 7965-7970; N. A. Campbell, J. B. Reece, Biology, 12ª edizione, Pearson, 2021, capitoli 5, 7 e 25; Libro della galassia, capitolo «Membrane e protocellule», sezione «Errori frequenti»
 ---
 
 ## Il ritrovamento {#ritrovamento}
@@ -40,7 +40,7 @@ $$\sqrt{\langle x^2 \rangle} = \sqrt{2Dt} , \qquad D = \frac{k_B T}{6\pi\eta r} 
 
 A sessanta gradi, con viscosità dell'acqua di $4{,}7\times10^{-4}$ pascal per secondo e raggio di 2,5 micrometri, il coefficiente vale $2{,}1\times10^{-13}$ metri quadrati al secondo, e in un minuto la particella percorre 5,0 micrometri.
 
-Lo spostamento supera la dimensione della particella, quindi è visibile al microscopio e privo di significato biologico, perché una sfera inerte si muove allo stesso modo.
+Lo spostamento eguaglia il diametro della particella, quindi è visibile al microscopio e privo di significato biologico, perché una sfera inerte si muove allo stesso modo.
 
 **La crescita.** Le vescicole di acidi grassi crescono incorporando molecole dal mezzo, come il capitolo ha descritto. Una crescita in un'ora, in una pozza ricca di acidi grassi, è quello che la chimica prevede.
 
@@ -58,17 +58,17 @@ Tre misure hanno chiuso la questione.
 
 **La composizione.** L'analisi del materiale delle sfere diede acidi grassi a catena lineare da otto a sedici carboni, senza proteine, senza acidi nucleici e senza zuccheri.
 
-Il quadro è univoco: le sfere sono vescicole di acidi grassi, che il capitolo chiama anche protocellule quando contengono qualcosa.
+Il quadro è univoco: le sfere sono vescicole di acidi grassi, che il capitolo chiama anche protocellule quando contengono qualcosa che si copia.
 
 ## Perché l'errore è istruttivo {#istruttivo}
 
 Il quaderno dei confini conserva il caso come il migliore esempio di un problema generale.
 
-Le vescicole possiedono tre delle proprietà che si attribuiscono alla vita: confine, crescita, divisione. Ne possiedono anche una quarta, la competizione, come il modulo sul capitolo ha mostrato.
+Le vescicole possiedono tre delle proprietà che si attribuiscono alla vita: confine, crescita, divisione. Ne possiedono anche una quarta, la competizione, come il modulo sulla crescita ha mostrato.
 
 Quello che manca è l'informazione ereditabile. Una vescicola che si divide distribuisce il contenuto a caso, e le figlie non somigliano alla madre in nulla di sistematico.
 
-Marisol formula la conclusione che le classi ricordano: la vita non si riconosce da quello che fa, bensì da quello che trasmette.
+Marisol formula la conclusione che le classi ricordano: la vita si riconosce da quello che trasmette, prima che da quello che fa.
 
 ## Che cosa resta interessante {#interessante}
 

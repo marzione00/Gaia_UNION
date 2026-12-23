@@ -7,7 +7,7 @@ livello: base
 minuti: 45
 luogo: sito:serre
 concetti: molecola anfifilica; concentrazione micellare critica; vescicola; acidi grassi; doppio strato
-fonti: A. Walde, in Preparation of Vesicles, Origins of Life and Evolution of Biospheres 36 (2006) 109-150; S. E. Maurer, D. W. Deamer, Self-Assembly of Amphiphilic Molecules, Life 1 (2011) 34-48; D. W. Deamer, The First Living Systems: A Bioenergetic Perspective, Microbiology and Molecular Biology Reviews 61 (1997) 239-261; Libro della galassia, capitolo «Membrane e protocellule», sezione «Un'esperienza: vescicole da acidi grassi»
+fonti: P. Walde, Surfactant Assemblies and Their Various Possible Roles for the Origin(s) of Life, Origins of Life and Evolution of Biospheres 36 (2006) 109-150; I. A. Chen, P. Walde, From Self-Assembled Vesicles to Protocells, Cold Spring Harbor Perspectives in Biology 2 (2010) a002170; D. W. Deamer, The First Living Systems: A Bioenergetic Perspective, Microbiology and Molecular Biology Reviews 61 (1997) 239-261; Libro della galassia, capitolo «Membrane e protocellule», sezione «Le prime membrane: acidi grassi»
 c-co2p: 100*co2
 ---
 
@@ -79,9 +79,9 @@ I punti si dispongono su due rette: una quasi orizzontale fino a circa 2 millimo
 
 L'intersezione delle due rette dà la concentrazione critica, che per questa serie vale 2,1 millimoli per litro.
 
-Il valore di letteratura per l'acido decanoico è 43 millimoli per litro a pH neutro, e la differenza di venti volte si spiega con il pH: a pH 8,5 la forma carica e quella neutra coesistono, e la coppia è molto meno solubile delle molecole singole.
+Il valore di letteratura per l'acido decanoico puro è 43 millimoli per litro, e la differenza di venti volte si spiega con le impurezze: l'acido sintetizzato dall'impianto contiene circa il quattro per cento di catene da sedici carboni, che come mostra il modulo precedente abbassano moltissimo la soglia della miscela.
 
-Il risultato va riportato con il pH, perché senza quello è privo di significato.
+Il risultato va riportato con la purezza e con il pH, perché senza quelli è privo di significato.
 
 ## Gli errori tipici {#errori}
 
@@ -149,9 +149,9 @@ Perché sotto la soglia le molecole restano disciolte e non diffondono la luce, 
 :::
 
 ::: esercizio La discrepanza di venti volte [avanzato]
-Perché la concentrazione critica misurata a pH 8,5 è venti volte minore di quella di letteratura a pH neutro?
+Perché la concentrazione critica misurata è venti volte minore di quella di letteratura dell'acido puro?
 >>> soluzione
-Perché a pH 8,5 coesistono la forma neutra e quella carica dell'acido grasso, che formano una coppia legata da un legame a idrogeno. La coppia è molto meno solubile delle molecole singole, quindi aggrega a concentrazioni minori.
+Perché l'acido decanoico dell'impianto contiene circa il quattro per cento di catene da sedici carboni, la cui concentrazione critica è cinquecento volte minore. Nella media armonica quella piccola frazione domina, e la soglia della miscela scende a 2,1 millimoli per litro.
 :::
 
 ::: esercizio L'anidride carbonica dell'aria [medio]

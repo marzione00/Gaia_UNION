@@ -7,7 +7,7 @@ livello: approfondisci
 minuti: 45
 luogo: raro:cratere
 concetti: protocellula; vescicola; crescita e divisione delle vescicole; permeabilità della membrana; concentrazione micellare critica; ambienti per l'origine delle membrane
-fonti: J. W. Szostak, D. P. Bartel, P. L. Luisi, Synthesizing Life, Nature 409 (2001) 387-390; W. Martin e altri, Hydrothermal Vents and the Origin of Life, Nature Reviews Microbiology 6 (2008) 805-814; B. Damer, D. Deamer, The Hot Spring Hypothesis for an Origin of Life, Astrobiology 20 (2020) 429-452; D. W. Deamer, The First Living Systems: A Bioenergetic Perspective, Microbiology and Molecular Biology Reviews 61 (1997) 239-261; Libro della galassia, capitolo «Membrane e protocellule», sezione «I limiti del modello»
+fonti: J. W. Szostak, D. P. Bartel, P. L. Luisi, Synthesizing Life, Nature 409 (2001) 387-390; W. Martin e altri, Hydrothermal Vents and the Origin of Life, Nature Reviews Microbiology 6 (2008) 805-814; B. Damer, D. Deamer, The Hot Spring Hypothesis for an Origin of Life, Astrobiology 20 (2020) 429-452; D. W. Deamer, The First Living Systems: A Bioenergetic Perspective, Microbiology and Molecular Biology Reviews 61 (1997) 239-261; Libro della galassia, capitolo «Membrane e protocellule», sezione «Dalla protocellula alla cellula minima»
 ---
 
 ## Che cosa il modello spiega bene {#bene}
@@ -26,7 +26,7 @@ Un ambiente naturale contiene decine di molecole anfifiliche diverse, ioni che d
 
 Il punto più critico riguarda gli ioni bivalenti. Le vescicole di acidi grassi sono distrutte dal magnesio e dal calcio a concentrazioni superiori a qualche millimole per litro, perché quegli ioni legano due teste carbossilate e precipitano i sali corrispondenti.
 
-L'acqua di mare terrestre contiene 53 millimoli per litro di magnesio e 10 di calcio, cioè concentrazioni dieci volte superiori alla soglia.
+L'acqua di mare terrestre contiene 53 millimoli per litro di magnesio e 10 di calcio, cioè concentrazioni molto superiori alla soglia.
 
 Le pozze di {{pianeta}} ne contengono 4,1 e 0,9 rispettivamente, che sono valori bassi e vicini alla soglia.
 
@@ -82,7 +82,7 @@ Marisol Ocampo riassume la valutazione in tre punti.
 
 **Il modello è muto su quello che conta di più.** L'ereditarietà, il metabolismo e l'accoppiamento fra i due restano fuori.
 
-**Il modello ha spostato il problema.** Prima degli anni sessanta l'origine del confine sembrava difficile quanto quella dell'informazione. Oggi il confine è un problema risolto e l'informazione è il problema aperto.
+**Il modello ha spostato il problema.** Prima degli anni sessanta l'origine del confine sembrava difficile quanto quella dell'informazione. Oggi il confine è un problema in gran parte risolto e l'informazione è il problema aperto.
 
 Lo spostamento è un progresso, e il quaderno lo registra come tale.
 

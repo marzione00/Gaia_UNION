@@ -1472,8 +1472,8 @@
      "I moduli partono dalle molecole anfifiliche e dall'effetto idrofobico, che spiega perché un doppio strato si formi da solo, e passano alla concentrazione micellare critica, cioè alla soglia oltre la quale gli aggregati compaiono. Seguono la permeabilità delle membrane, l'osmosi e i gradienti, la crescita e la divisione delle vescicole, le prove di laboratorio sulle protocellule e i materiali trovati nei meteoriti. In fondo al capitolo quattordici problemi, su tre livelli, permettono di verificare che cosa si è capito."
     ]
    },
-   "parole": 22427,
-   "autovalutazione": 3689,
+   "parole": 22532,
+   "autovalutazione": 3694,
    "moduli": [
     {
      "id": "m01",
@@ -1482,7 +1482,7 @@
      "tipo": "capitolo",
      "livello": "base",
      "minuti": 50,
-     "parole": 1872,
+     "parole": 1897,
      "autovalutazione": 182,
      "esercizi": 4,
      "sezioni": [
@@ -1520,7 +1520,7 @@
      "tipo": "capitolo",
      "livello": "applica",
      "minuti": 50,
-     "parole": 1741,
+     "parole": 1744,
      "autovalutazione": 179,
      "esercizi": 4,
      "sezioni": [
@@ -1557,8 +1557,8 @@
      "tipo": "capitolo",
      "livello": "approfondisci",
      "minuti": 55,
-     "parole": 1883,
-     "autovalutazione": 185,
+     "parole": 1894,
+     "autovalutazione": 186,
      "esercizi": 4,
      "sezioni": [
       "soglia",
@@ -1595,8 +1595,8 @@
      "tipo": "esperimento",
      "livello": "base",
      "minuti": 45,
-     "parole": 1203,
-     "autovalutazione": 197,
+     "parole": 1213,
+     "autovalutazione": 198,
      "esercizi": 4,
      "sezioni": [
       "domanda",
@@ -1629,8 +1629,8 @@
      "tipo": "dati",
      "livello": "applica",
      "minuti": 45,
-     "parole": 1126,
-     "autovalutazione": 171,
+     "parole": 1140,
+     "autovalutazione": 177,
      "esercizi": 4,
      "sezioni": [
       "metodo",
@@ -1663,7 +1663,7 @@
      "tipo": "analogia",
      "livello": "base",
      "minuti": 40,
-     "parole": 989,
+     "parole": 998,
      "autovalutazione": 174,
      "esercizi": 4,
      "sezioni": [
@@ -1695,7 +1695,7 @@
      "tipo": "errore",
      "livello": "applica",
      "minuti": 45,
-     "parole": 791,
+     "parole": 794,
      "autovalutazione": 172,
      "esercizi": 4,
      "sezioni": [
@@ -1727,7 +1727,7 @@
      "tipo": "dialogo",
      "livello": "applica",
      "minuti": 40,
-     "parole": 1222,
+     "parole": 1227,
      "autovalutazione": 200,
      "esercizi": 4,
      "sezioni": [
@@ -1761,7 +1761,7 @@
      "tipo": "dimostrazione",
      "livello": "approfondisci",
      "minuti": 50,
-     "parole": 1014,
+     "parole": 1008,
      "autovalutazione": 142,
      "esercizi": 4,
      "sezioni": [
@@ -1830,7 +1830,7 @@
      "tipo": "strumento",
      "livello": "applica",
      "minuti": 40,
-     "parole": 1119,
+     "parole": 1121,
      "autovalutazione": 144,
      "esercizi": 4,
      "sezioni": [
@@ -1863,7 +1863,7 @@
      "tipo": "stima",
      "livello": "applica",
      "minuti": 45,
-     "parole": 767,
+     "parole": 781,
      "autovalutazione": 129,
      "esercizi": 4,
      "sezioni": [
@@ -1896,7 +1896,7 @@
      "tipo": "scoperta",
      "livello": "base",
      "minuti": 40,
-     "parole": 1155,
+     "parole": 1163,
      "autovalutazione": 134,
      "esercizi": 3,
      "sezioni": [
@@ -1930,8 +1930,8 @@
      "tipo": "ponte",
      "livello": "approfondisci",
      "minuti": 50,
-     "parole": 895,
-     "autovalutazione": 162,
+     "parole": 889,
+     "autovalutazione": 160,
      "esercizi": 4,
      "sezioni": [
       "direzioni",
@@ -1961,7 +1961,7 @@
      "tipo": "cronaca",
      "livello": "applica",
      "minuti": 40,
-     "parole": 842,
+     "parole": 845,
      "autovalutazione": 159,
      "esercizi": 4,
      "sezioni": [
@@ -1992,7 +1992,7 @@
      "tipo": "glossario",
      "livello": "base",
      "minuti": 30,
-     "parole": 1070,
+     "parole": 1073,
      "autovalutazione": 137,
      "esercizi": 3,
      "sezioni": [
@@ -2041,8 +2041,8 @@
      "tipo": "relazione",
      "livello": "approfondisci",
      "minuti": 50,
-     "parole": 968,
-     "autovalutazione": 185,
+     "parole": 973,
+     "autovalutazione": 184,
      "esercizi": 4,
      "sezioni": [
       "oggetto",
@@ -2077,7 +2077,7 @@
      "tipo": "limiti",
      "livello": "approfondisci",
      "minuti": 45,
-     "parole": 956,
+     "parole": 958,
      "autovalutazione": 174,
      "esercizi": 4,
      "sezioni": [

@@ -7,7 +7,7 @@ livello: applica
 minuti: 45
 luogo: raro:lava
 concetti: vescicola; concentrazione micellare critica; acidi grassi; crescita e divisione delle vescicole; ambienti per l'origine delle membrane
-fonti: B. Damer, D. Deamer, The Hot Spring Hypothesis for an Origin of Life, Astrobiology 20 (2020) 429-452; D. W. Deamer, The First Living Systems: A Bioenergetic Perspective, Microbiology and Molecular Biology Reviews 61 (1997) 239-261; S. E. Maurer, D. W. Deamer, Self-Assembly of Amphiphilic Molecules, Life 1 (2011) 34-48; Libro della galassia, capitolo «Membrane e protocellule», sezione «Ambienti per l'origine delle membrane»
+fonti: B. Damer, D. Deamer, The Hot Spring Hypothesis for an Origin of Life, Astrobiology 20 (2020) 429-452; D. W. Deamer, The First Living Systems: A Bioenergetic Perspective, Microbiology and Molecular Biology Reviews 61 (1997) 239-261; I. A. Chen, P. Walde, From Self-Assembled Vesicles to Protocells, Cold Spring Harbor Perspectives in Biology 2 (2010) a002170; Libro della galassia, capitolo «Membrane e protocellule», sezione «Dove si sono formate le prime protocellule»
 ---
 
 ## La domanda {#domanda}
@@ -36,7 +36,7 @@ $$N = 2\times10^{7} \times 3{,}1\times10^{7} \times 68 = 4{,}2\times10^{16}$$
 
 vescicole all'anno.
 
-Il campo esiste, secondo la datazione dei depositi di travertino, da circa 240 000 anni.
+Il campo esiste, secondo la datazione dei depositi di travertino, da circa 240 000 anni locali, poco meno di trentamila anni terrestri.
 
 Il numero complessivo di vescicole formate vale quindi $4{,}2\times10^{16} \times 2{,}4\times10^{5} = 1{,}0\times10^{22}$, cioè diecimila miliardi di miliardi.
 
@@ -44,11 +44,11 @@ Il numero complessivo di vescicole formate vale quindi $4{,}2\times10^{16} \time
 
 Diecimila miliardi di miliardi di vescicole sembrano tantissime, e il confronto utile è con il numero di combinazioni possibili del loro contenuto.
 
-Una vescicola di questo campo contiene in media quindici unità di polimero. Se le unità fossero di quattro tipi, come i nucleotidi, le sequenze possibili sarebbero $4^{15} = 1{,}1\times10^{9}$.
+Una vescicola di questo campo contiene polimeri lunghi in media quindici unità. Se le unità fossero di quattro tipi, come i nucleotidi, le sequenze possibili sarebbero $4^{15} = 1{,}1\times10^{9}$.
 
 Il campo ha quindi prodotto, nella sua storia, un numero di vescicole novemila miliardi di volte maggiore del numero di sequenze possibili di quella lunghezza.
 
-Ogni sequenza di quindici unità è quindi stata realizzata, in media, novemila miliardi di volte.
+Contando anche un solo polimero per vescicola, ogni sequenza di quindici unità è stata realizzata, in media, novemila miliardi di volte.
 
 ## Dove il conto si rompe {#rompe}
 
@@ -67,7 +67,7 @@ La riga dei quaranta è quella che conta. Un polimero di quaranta unità ha più
 
 Il capitolo sul mondo a RNA mostra che una molecola capace di copiare sé stessa richiede almeno un centinaio di unità, e la riga corrispondente della tabella darebbe $1{,}6\times10^{60}$ sequenze possibili.
 
-Il conto dice quindi che la comparsa casuale di un replicatore in questo campo termale è impossibile, e che serve un meccanismo che riduca lo spazio da esplorare.
+Il conto dice quindi che la comparsa casuale di un replicatore in questo campo termale è fuori portata, e che serve un meccanismo che riduca lo spazio da esplorare.
 
 ## I meccanismi che riducono lo spazio {#riducono}
 

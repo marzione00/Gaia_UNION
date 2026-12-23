@@ -7,7 +7,7 @@ livello: approfondisci
 minuti: 50
 luogo: sito:avamposto
 concetti: osmosi; pressione osmotica; permeabilità della membrana; gradiente di concentrazione; doppio strato
-fonti: M. Elimelech, W. A. Phillip, The Future of Seawater Desalination, Science 333 (2011) 712-717; P. Atkins, J. de Paula, Physical Chemistry, 11ª edizione, Oxford University Press, 2018, capitolo 5; B. Alberts e altri, Molecular Biology of the Cell, 7ª edizione, Norton, 2022, capitoli 10 e 11; Libro della galassia, capitolo «Membrane e protocellule», sezione «Osmosi»
+fonti: M. Elimelech, W. A. Phillip, The Future of Seawater Desalination, Science 333 (2011) 712-717; P. Atkins, J. de Paula, Physical Chemistry, 11ª edizione, Oxford University Press, 2018, capitolo 5; B. Alberts e altri, Molecular Biology of the Cell, 7ª edizione, Norton, 2022, capitoli 10 e 11; Libro della galassia, capitolo «Membrane e protocellule», sezione «Osmosi e pressione osmotica»
 ---
 
 ## Lo stesso fenomeno in due direzioni {#direzioni}
@@ -90,9 +90,9 @@ L'impianto ha una membrana selettiva e paga energia per spostare l'acqua contro 
 
 Una cellula ha una membrana selettiva e lascia che l'acqua si sposti secondo il gradiente, regolando invece la propria concentrazione interna con pompe che spostano i soluti.
 
-Spostare i soluti costa molto meno che spostare l'acqua, perché i soluti sono molto meno numerosi: in una soluzione 0,3 molare le molecole d'acqua sono 185 volte più numerose delle particelle di soluto.
+Spostare i soluti conviene perché i soluti sono molto meno numerosi: in una soluzione 0,3 molare le molecole d'acqua sono 185 volte più numerose delle particelle di soluto.
 
-La scelta della cellula è quindi termodinamicamente migliore, e l'impianto la segue dove può, con i sistemi di recupero dell'energia dal concentrato.
+La scelta della cellula è quindi adatta alle soluzioni diluite, e l'ingegneria la segue dove può, spostando i sali attraverso membrane cariche invece dell'acqua.
 
 ## Domande {#esercizi}
 
@@ -115,7 +115,7 @@ Perché i sali poco solubili precipitano sulla membrana formando una crosta, e p
 :::
 
 ::: esercizio La strategia della cellula [avanzato]
-Perché spostare i soluti costa meno che spostare l'acqua?
+Perché conviene spostare i soluti invece dell'acqua?
 >>> soluzione
 Perché in una soluzione fisiologica le molecole d'acqua sono circa centottantacinque volte più numerose delle particelle di soluto. Regolare la concentrazione interna richiede quindi di muovere molte meno particelle.
 :::

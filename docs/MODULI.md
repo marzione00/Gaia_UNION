@@ -2,13 +2,13 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.869.912 parole, di cui 427.219 negli esercizi e nelle domande di autovalutazione (15%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.870.017 parole, di cui 427.224 negli esercizi e nelle domande di autovalutazione (15%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | 76. Che cos'è la vita | 20 | 18 | 6 | 22.963 | 18% | 87 | 895 |
 | 77. Cellule, scala e superficie | 20 | 18 | 6 | 22.745 | 17% | 87 | 895 |
-| 78. Membrane e protocellule | 20 | 18 | 6 | 22.427 | 16% | 87 | 895 |
+| 78. Membrane e protocellule | 20 | 18 | 6 | 22.532 | 16% | 87 | 895 |
 | 79. Elementi e molecole della vita nello spazio | 20 | 18 | 6 | 22.227 | 16% | 87 | 900 |
 | 80. Meteoriti, comete e campioni di asteroidi | 20 | 18 | 6 | 22.477 | 16% | 87 | 900 |
 | 81. Chiralità e omochiralità | 20 | 18 | 6 | 24.739 | 17% | 71 | 895 |
@@ -198,24 +198,24 @@ Concetti: molecola anfifilica; testa idrofilica; coda idrofobica; effetto idrofo
 
 | N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
 |---:|---|---|---|---:|---:|---:|---|
-| 01 | Molecole con due facce | Capitolo di campo | Base | 50 | 1872 | 182 | Portus Cacali |
-| 02 | Che cosa passa e che cosa resta | Capitolo di campo | Applica | 50 | 1741 | 179 | base delle stazioni |
-| 03 | La soglia, la crescita e la divisione | Capitolo di campo | Approfondisci | 55 | 1883 | 185 | base delle stazioni |
-| 04 | Fare vescicole in dieci minuti | Esperimento sul campo | Base | 45 | 1203 | 197 | Domus vitreae Vadu |
-| 05 | Le misure di permeabilità | Lettura di dati | Applica | 45 | 1126 | 171 | Bolis Verver |
-| 06 | La bolla di sapone e la vescicola | Analogia guidata | Base | 40 | 989 | 174 | Arcus Termi |
-| 07 | Le microsfere del travertino | Errore del colono | Applica | 45 | 791 | 172 | Scalae Dape |
-| 08 | Quando una vescicola diventa una protocellula | Dialogo | Applica | 40 | 1222 | 200 | Observatorium Tenpa |
-| 09 | Da dove vengono l'osmosi e il potenziale di membrana | Dimostrazione | Approfondisci | 50 | 1014 | 142 | Crystalli Begi |
+| 01 | Molecole con due facce | Capitolo di campo | Base | 50 | 1897 | 182 | Portus Cacali |
+| 02 | Che cosa passa e che cosa resta | Capitolo di campo | Applica | 50 | 1744 | 179 | base delle stazioni |
+| 03 | La soglia, la crescita e la divisione | Capitolo di campo | Approfondisci | 55 | 1894 | 186 | base delle stazioni |
+| 04 | Fare vescicole in dieci minuti | Esperimento sul campo | Base | 45 | 1213 | 198 | Domus vitreae Vadu |
+| 05 | Le misure di permeabilità | Lettura di dati | Applica | 45 | 1140 | 177 | Bolis Verver |
+| 06 | La bolla di sapone e la vescicola | Analogia guidata | Base | 40 | 998 | 174 | Arcus Termi |
+| 07 | Le microsfere del travertino | Errore del colono | Applica | 45 | 794 | 172 | Scalae Dape |
+| 08 | Quando una vescicola diventa una protocellula | Dialogo | Applica | 40 | 1227 | 200 | Observatorium Tenpa |
+| 09 | Da dove vengono l'osmosi e il potenziale di membrana | Dimostrazione | Approfondisci | 50 | 1008 | 142 | Crystalli Begi |
 | 10 | I cicli della sorgente | Caso della colonia | Applica | 45 | 1270 | 170 | Scaturigo Quabe |
-| 11 | Misurare vescicole che non si vedono | Biografia di uno strumento | Applica | 40 | 1119 | 144 | Statio tempestatum Seis |
-| 12 | Quante vescicole, e quanto durano | Stima di Fermi | Applica | 45 | 767 | 129 | Lacus ignis Ulal |
-| 13 | Bangham, Deamer e la meteorite | Storia di una scoperta | Base | 40 | 1155 | 134 | Cippus Silmi |
-| 14 | Le membrane dell'impianto | Ponte fra discipline | Approfondisci | 50 | 895 | 162 | Excubitorium Arver |
-| 15 | La membrana che cedette di notte | Cronaca della colonia | Applica | 40 | 842 | 159 | Excubitorium Raora |
-| 16 | Glossario delle membrane | Glossario ragionato | Base | 30 | 1070 | 137 | Terebra Norgi |
-| 17 | Il campo termale favorisce le protocellule? | Relazione di campo | Approfondisci | 50 | 968 | 185 | Castrum primae expeditionis |
-| 18 | I limiti del modello delle vescicole | Modello e limiti | Approfondisci | 45 | 956 | 174 | Crater Sasil |
+| 11 | Misurare vescicole che non si vedono | Biografia di uno strumento | Applica | 40 | 1121 | 144 | Statio tempestatum Seis |
+| 12 | Quante vescicole, e quanto durano | Stima di Fermi | Applica | 45 | 781 | 129 | Lacus ignis Ulal |
+| 13 | Bangham, Deamer e la meteorite | Storia di una scoperta | Base | 40 | 1163 | 134 | Cippus Silmi |
+| 14 | Le membrane dell'impianto | Ponte fra discipline | Approfondisci | 50 | 889 | 160 | Excubitorium Arver |
+| 15 | La membrana che cedette di notte | Cronaca della colonia | Applica | 40 | 845 | 159 | Excubitorium Raora |
+| 16 | Glossario delle membrane | Glossario ragionato | Base | 30 | 1073 | 137 | Terebra Norgi |
+| 17 | Il campo termale favorisce le protocellule? | Relazione di campo | Approfondisci | 50 | 973 | 184 | Castrum primae expeditionis |
+| 18 | I limiti del modello delle vescicole | Modello e limiti | Approfondisci | 45 | 958 | 174 | Crater Sasil |
 | 19 | Sintesi del capitolo | Sintesi | Base | 30 | 876 | 143 | Vena Safen |
 | 20 | Problemi su membrane e protocellule | Banca di problemi | Applica | 60 | 668 | 550 | Naufragium Ello |
 

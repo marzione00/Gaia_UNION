@@ -7,12 +7,12 @@ livello: applica
 minuti: 50
 luogo: base
 concetti: permeabilità della membrana; osmosi; pressione osmotica; gradiente di concentrazione; doppio strato; vescicola
-fonti: A. D. Bangham, M. M. Standish, J. C. Watkins, Diffusion of Univalent Ions across the Lamellae of Swollen Phospholipids, Journal of Molecular Biology 13 (1965) 238-252; B. Alberts e altri, Molecular Biology of the Cell, 7ª edizione, Norton, 2022, capitoli 10 e 11; N. A. Campbell, J. B. Reece, Biology, 12ª edizione, Pearson, 2021, capitoli 5 e 7; P. Atkins, J. de Paula, Physical Chemistry, 11ª edizione, Oxford University Press, 2018, capitolo 5; Libro della galassia, capitolo «Membrane e protocellule», sezioni «Permeabilità» e «Osmosi»
+fonti: A. D. Bangham, M. M. Standish, J. C. Watkins, Diffusion of Univalent Ions across the Lamellae of Swollen Phospholipids, Journal of Molecular Biology 13 (1965) 238-252; B. Alberts e altri, Molecular Biology of the Cell, 7ª edizione, Norton, 2022, capitoli 10 e 11; N. A. Campbell, J. B. Reece, Biology, 12ª edizione, Pearson, 2021, capitoli 5 e 7; P. Atkins, J. de Paula, Physical Chemistry, 11ª edizione, Oxford University Press, 2018, capitolo 5; Libro della galassia, capitolo «Membrane e protocellule», sezioni «Attraversare la membrana: permeabilità e legge di Fick» e «Osmosi e pressione osmotica»
 ---
 
 ## La selettività del doppio strato {#selettivita}
 
-Un doppio strato lipidico è una barriera eccellente per alcune sostanze e quasi trasparente per altre, e la differenza copre dodici ordini di grandezza.
+Un doppio strato lipidico è una barriera eccellente per alcune sostanze e quasi trasparente per altre, e la differenza copre più di quattordici ordini di grandezza.
 
 La regola generale è che una molecola attraversa facilmente il doppio strato se è piccola e priva di carica, perché deve sciogliersi nella regione di idrocarburo al centro della membrana.
 
@@ -22,7 +22,7 @@ La regola generale è che una molecola attraversa facilmente il doppio strato se
 | anidride carbonica | 3×10⁻¹ | piccola e non polare |
 | ossigeno | 2,3 | non polare |
 | urea | 4×10⁻⁶ | polare, piccola |
-| glucosio | 5×10⁻⁸ | polare, grande |
+| glucosio | 3×10⁻⁹ | polare, grande |
 | ione potassio | 1×10⁻¹² | carico |
 | ione sodio | 1×10⁻¹⁴ | carico, con guscio d'acqua grande |
 
@@ -40,7 +40,7 @@ L'impermeabilità agli ioni è la proprietà che rende una membrana utile, per t
 
 **Permette di segnalare.** Aprendo un canale, la cellula lascia passare ioni e ottiene un cambiamento rapido, che può controllare.
 
-Le tre funzioni richiedono una membrana che perda poco, e il confronto fra le membrane di acidi grassi e quelle di fosfolipidi, che il modulo sui limiti riprende, si decide su questo punto.
+Le tre funzioni richiedono una membrana che perda poco, e il confronto fra le membrane di acidi grassi e quelle di fosfolipidi, che il modulo sui dati riprende, si decide su questo punto.
 
 ## L'osmosi {#osmosi}
 
@@ -90,7 +90,7 @@ $$E = \Pi V = 3{,}1\times10^{5} \times 1 = 3{,}1\times10^{5} \ \text{J} = 0{,}08
 
 e il consumo reale dell'impianto vale 0,72 chilowattora per metro cubo, cioè otto volte tanto.
 
-Il rapporto fra consumo reale e minimo teorico è il rendimento termodinamico dell'impianto, e il dodici per cento è un valore normale per un impianto piccolo.
+Il rapporto fra minimo teorico e consumo reale è il rendimento termodinamico dell'impianto, e il dodici per cento è un valore normale per un impianto piccolo.
 
 ## Il legame con le protocellule {#legame}
 
@@ -118,9 +118,9 @@ L'ultimo metodo è il più sensibile, e misura permeabilità fino a $10^{-14}$ c
 | perdita del contenuto | 10⁻⁸ - 10⁻⁴ | minuti o ore |
 | conduttanza elettrica | 10⁻¹⁴ - 10⁻⁹ | minuti |
 
-La tabella spiega perché i valori delle righe degli ioni, nel modulo precedente, abbiano incertezze maggiori: vengono da misure elettriche su membrane piane invece che su vescicole.
+La tabella spiega perché i valori delle righe degli ioni, nella tabella iniziale, abbiano incertezze maggiori: vengono da misure elettriche su membrane piane invece che su vescicole.
 
-## Il trasporto che la membrana non fa {#trasporto}
+## Il trasporto che il doppio strato non fa {#trasporto}
 
 Una membrana biologica lascia passare attivamente molte sostanze che il doppio strato da solo bloccherebbe, e lo fa con proteine.
 
@@ -176,8 +176,8 @@ Il dato spiega perché i batteri, che hanno una parete, se ne siano liberati: la
 
 ## Domande {#esercizi}
 
-::: esercizio Dodici ordini di grandezza [medio]
-Perché l'ossigeno attraversa una membrana mille miliardi di volte più facilmente di uno ione sodio?
+::: esercizio Quattordici ordini di grandezza [medio]
+Perché l'ossigeno attraversa una membrana centomila miliardi di volte più facilmente di uno ione sodio?
 >>> soluzione
 Perché l'ossigeno è piccolo e privo di carica, quindi si scioglie nella regione di idrocarburo. Lo ione sodio porta un guscio di molecole d'acqua orientate, e perderlo per entrare nella membrana costa centinaia di chilojoule per mole.
 :::
