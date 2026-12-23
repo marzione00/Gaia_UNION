@@ -25,7 +25,7 @@ Le voci seguono il percorso dei moduli del pianeta: la pressione e le sue unità
 
 **Bar, atmosfera, millimetro di mercurio.** Unità pratiche: il bar vale centomila pascal; l'atmosfera, 101 325 pascal, è la pressione media dell'aria terrestre al livello del mare; il millimetro di mercurio, circa 133 pascal, sopravvive in medicina.
 
-**Densità.** La massa per unità di volume, in kilogrammi per metro cubo: circa mille per l'acqua dolce, poco più per quella del porto, circa 1,7 per l'aria del pianeta.
+**Densità.** La massa per unità di volume, in chilogrammi per metro cubo: circa mille per l'acqua dolce, poco più per quella del porto, circa 1,7 per l'aria del pianeta.
 
 ## I fluidi in quiete {#quiete}
 

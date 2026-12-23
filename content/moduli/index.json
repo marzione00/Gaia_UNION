@@ -66156,8 +66156,8 @@
      "Alcuni moduli raccontano come Torricelli, Pascal e il cognato di Pascal pesarono l'aria salendo su una montagna e come un tubo inventato per misurare la corrente della Senna sia diventato lo strumento che dà la velocità agli aerei; altri seguono la colonia mentre misura la pressione sotto la barra del porto, svuota con le pompe una miniera allagata, indaga sulla cisterna di un avamposto abbandonato e discute con il villaggio la costruzione di una diga sul fiume. Concludono il percorso un glossario ragionato e quindici problemi divisi in tre livelli di difficoltà."
     ]
    },
-   "parole": 22354,
-   "autovalutazione": 3000,
+   "parole": 22362,
+   "autovalutazione": 2999,
    "moduli": [
     {
      "id": "m01",
@@ -66340,7 +66340,7 @@
      "tipo": "stima",
      "livello": "applica",
      "minuti": 40,
-     "parole": 1024,
+     "parole": 1030,
      "autovalutazione": 92,
      "esercizi": 2,
      "sezioni": [
@@ -66407,8 +66407,8 @@
      "tipo": "errore",
      "livello": "base",
      "minuti": 30,
-     "parole": 1034,
-     "autovalutazione": 146,
+     "parole": 1033,
+     "autovalutazione": 145,
      "esercizi": 2,
      "sezioni": [
       "relitto",
@@ -66595,7 +66595,7 @@
      "tipo": "limiti",
      "livello": "approfondisci",
      "minuti": 40,
-     "parole": 1193,
+     "parole": 1196,
      "autovalutazione": 142,
      "esercizi": 2,
      "sezioni": [

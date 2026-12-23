@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.868.006 parole, di cui 426.926 negli esercizi e nelle domande di autovalutazione (15%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.868.014 parole, di cui 426.925 negli esercizi e nelle domande di autovalutazione (15%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -104,7 +104,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 36. Momenti, leve ed equilibrio | 18 | 16 | 6 | 22.328 | 13% | 57 | 770 |
 | 37. Gravitazione | 18 | 16 | 6 | 22.343 | 14% | 67 | 785 |
 | 38. Orbite circolari | 18 | 16 | 6 | 22.385 | 15% | 65 | 765 |
-| 39. Fluidi e pressione | 18 | 16 | 6 | 22.354 | 13% | 58 | 765 |
+| 39. Fluidi e pressione | 18 | 16 | 6 | 22.362 | 13% | 58 | 765 |
 | 40. Galleggiamento e Archimede | 18 | 16 | 6 | 22.134 | 14% | 55 | 765 |
 | 41. Oscillazioni armoniche | 18 | 16 | 6 | 24.523 | 14% | 51 | 590 |
 | 42. Onde e sovrapposizione | 18 | 16 | 6 | 22.131 | 14% | 66 | 765 |
@@ -2906,15 +2906,15 @@ Concetti: pressione; legge di Stevino; pressione assoluta e relativa; vasi comun
 | 03 | Fluidi in moto | Capitolo di campo | Approfondisci | 60 | 2266 | 230 | Excubitorium Arra |
 | 04 | La grandine sul faro | Analogia guidata | Base | 30 | 1044 | 133 | Pharus Daler |
 | 05 | Il bidone alla sorgente | Esperimento sul campo | Applica | 45 | 1127 | 124 | Scaturigo Rinsil |
-| 06 | La miniera allagata | Stima di Fermi | Applica | 40 | 1024 | 92 | Fodina Caar |
+| 06 | La miniera allagata | Stima di Fermi | Applica | 40 | 1030 | 92 | Fodina Caar |
 | 07 | Bernoulli dal lavoro | Dimostrazione | Approfondisci | 40 | 1085 | 177 | Obelisci Silpe |
-| 08 | Il tubo che affondò la chiatta | Errore del colono | Base | 30 | 1034 | 146 | Naufragium Mova |
+| 08 | Il tubo che affondò la chiatta | Errore del colono | Base | 30 | 1033 | 145 | Naufragium Mova |
 | 09 | L'aria sulla montagna | Storia di una scoperta | Base | 35 | 1001 | 108 | Monolithus Norton |
 | 10 | Il tubo di Pitot | Biografia di uno strumento | Applica | 35 | 1058 | 83 | Bolis Liar |
 | 11 | L'ultima fila delle serre | Dialogo | Applica | 30 | 1024 | 64 | Domus vitreae Nene |
 | 12 | La strada dell'osservatorio | Lettura di dati | Applica | 40 | 838 | 77 | Observatorium Lira |
 | 13 | La cisterna di Moar | Caso della colonia | Applica | 40 | 1111 | 128 | Excubitorium Moar |
-| 14 | Fin dove vale il fluido ideale | Modello e limiti | Approfondisci | 40 | 1193 | 142 | Castrum primae expeditionis |
+| 14 | Fin dove vale il fluido ideale | Modello e limiti | Approfondisci | 40 | 1196 | 142 | Castrum primae expeditionis |
 | 15 | Il cuore e la gravità | Ponte fra discipline | Approfondisci | 35 | 1105 | 111 | Sceletus Daler |
 | 16 | La diga sul fiume | Scienza e società | Approfondisci | 40 | 1105 | 153 | Pagus Noqeti |
 | 17 | Le parole dei fluidi | Glossario ragionato | Base | 25 | 1202 | 135 | base delle stazioni |
