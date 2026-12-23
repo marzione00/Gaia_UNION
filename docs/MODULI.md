@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.868.195 parole, di cui 426.954 negli esercizi e nelle domande di autovalutazione (15%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.868.227 parole, di cui 426.954 negli esercizi e nelle domande di autovalutazione (15%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -127,7 +127,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 119. Induzione, circuiti oscillanti e radio | 18 | 16 | 6 | 22.353 | 13% | 65 | 720 |
 | 120. Equazioni di Maxwell e magnetismo della materia | 18 | 16 | 6 | 22.370 | 13% | 66 | 720 |
 | 121. Relatività ristretta | 18 | 16 | 6 | 22.358 | 13% | 78 | 720 |
-| 122. Onde di materia, atomi e righe spettrali | 18 | 16 | 6 | 22.407 | 14% | 69 | 720 |
+| 122. Onde di materia, atomi e righe spettrali | 18 | 16 | 6 | 22.439 | 14% | 69 | 720 |
 | 123. Nuclei, decadimenti e datazioni | 18 | 16 | 6 | 22.406 | 15% | 68 | 745 |
 | 124. Energia dal nucleo: fusione nelle stelle | 18 | 16 | 6 | 22.473 | 13% | 72 | 745 |
 | 125. Particelle, espansione e Big Bang | 18 | 16 | 6 | 22.435 | 15% | 68 | 710 |
@@ -3524,17 +3524,17 @@ Concetti: onde di materia e diffrazione degli elettroni; principio di indetermin
 |---:|---|---|---|---:|---:|---:|---|
 | 01 | La luce scomposta | Capitolo di campo | Base | 50 | 1557 | 108 | Portus Sepa |
 | 02 | Il laser delle nubi di ghiaccio | Capitolo di campo | Applica | 50 | 1620 | 146 | Statio tempestatum Rael |
-| 03 | Il verde del cielo | Capitolo di campo | Approfondisci | 55 | 1517 | 131 | Observatorium Elne |
-| 04 | Le note dei seracchi | Analogia guidata | Base | 25 | 1165 | 112 | Scopuli Velfen |
-| 05 | Il righello delle righe | Esperimento sul campo | Applica | 40 | 1088 | 134 | Domus vitreae Tova |
+| 03 | Il verde del cielo | Capitolo di campo | Approfondisci | 55 | 1518 | 131 | Observatorium Elne |
+| 04 | Le note dei seracchi | Analogia guidata | Base | 25 | 1167 | 112 | Scopuli Velfen |
+| 05 | Il righello delle righe | Esperimento sul campo | Applica | 40 | 1114 | 134 | Domus vitreae Tova |
 | 06 | La sabbia e l'atomo | Stima di Fermi | Applica | 35 | 1034 | 88 | Arenae Miton |
 | 07 | Perché l'idrogeno si vede poco | Dimostrazione | Approfondisci | 45 | 1299 | 127 | Observatorium Duto |
 | 08 | Cinque errori nella nave del ghiaccio | Errore del colono | Base | 25 | 1099 | 151 | Naufragium Sear |
 | 09 | L'elemento del Sole | Storia di una scoperta | Base | 30 | 1227 | 136 | Castrum primae expeditionis |
 | 10 | La pistola a raggi X | Biografia di uno strumento | Applica | 35 | 1174 | 94 | Fodina Rimar |
 | 11 | I colori della fiamma | Dialogo | Applica | 30 | 1150 | 159 | Fodina Duli |
-| 12 | La stella che va e viene | Lettura di dati | Applica | 35 | 1062 | 92 | Bolis Isdu |
-| 13 | La compagna che mancava | Caso della colonia | Applica | 35 | 1131 | 124 | Excubitorium Cari |
+| 12 | La stella che va e viene | Lettura di dati | Applica | 35 | 1063 | 92 | Bolis Isdu |
+| 13 | La compagna che mancava | Caso della colonia | Applica | 35 | 1133 | 124 | Excubitorium Cari |
 | 14 | La lampada di Lomar | Modello e limiti | Approfondisci | 40 | 1426 | 245 | Excubitorium Lomar |
 | 15 | L'antenna del monolite | Ponte fra discipline | Approfondisci | 40 | 1262 | 234 | Monolithus Velda |
 | 16 | La luce del porto | Scienza e società | Applica | 35 | 1349 | 175 | Pharus Marca |

@@ -8,7 +8,7 @@ minuti: 35
 luogo: raro:barcane
 concetti: principio di indeterminazione e larghezza delle righe; onde di materia e diffrazione degli elettroni; livelli dell'atomo di idrogeno
 fonti: Libro della galassia, capitolo «Onde di materia, atomi e righe spettrali», paragrafi «Onde di materia» e «Il principio di indeterminazione»
-c-ln: 6.626e-34/sqrt(3*1.675e-27*1.381e-23*T)*1e9
+c-ln: 6.626e-34/sqrt(2*1.675e-27*1.381e-23*T)*1e9
 ---
 ## Le dune a mezzaluna {#dune}
 
@@ -16,7 +16,7 @@ Le Arenae Miton sono dune a forma di mezzaluna, con le corna rivolte sottovento,
 
 ## L'onda di un granello {#granello}
 
-Per Louis de Broglie, ogni corpo con quantità di moto $p$ ha una lunghezza d'onda $\lambda=h/p$, con $h\approx6{,}63\times10^{-34}$ J·s. Un granello di sabbia largo due decimi di millimetro ha una massa di circa $10^{-8}$ chilogrammi. Saltando a un metro al secondo, ha una lunghezza d'onda di circa $6\times10^{-26}$ metri: dieci miliardi di volte più piccola di un nucleo atomico. Nessuna fessura e nessun reticolo potranno mai diffrangerlo, e il granello si comporta in tutto come una particella classica.
+Per Louis de Broglie, ogni corpo con quantità di moto $p$ ha una lunghezza d'onda $\lambda=h/p$, con $h\approx6{,}63\times10^{-34}$ J·s. Un granello di sabbia largo due decimi di millimetro ha una massa di circa $10^{-8}$ chilogrammi. Saltando a un metro al secondo, ha una lunghezza d'onda di circa $7\times10^{-26}$ metri: dieci miliardi di volte più piccola di un nucleo atomico. Nessuna fessura e nessun reticolo potranno mai diffrangerlo, e il granello si comporta in tutto come una particella classica.
 
 Per un elettrone le cose cambiano. Accelerato da 54 volt, ha una lunghezza d'onda di circa 0,167 nanometri, simile alla distanza fra gli atomi di un cristallo, che diventa per lui un reticolo di diffrazione: lo mostrarono Clinton Davisson e Lester Germer nel 1927. Un neutrone lento, con l'energia di agitazione termica di un gas a temperatura ambiente, ha una lunghezza d'onda di circa 0,18 nanometri, e i fasci di neutroni servono a studiare la struttura dei cristalli e dei materiali magnetici. Persino le molecole si diffrangono: nel 1999 il gruppo di Markus Arndt, a Vienna, fece interferire molecole di fullerene, gabbie di sessanta atomi di carbonio, e nel 2019 lo stesso gruppo ottenne frange con molecole di più di venticinquemila unità di massa atomica, formate da quasi duemila atomi.
 

@@ -47,13 +47,13 @@ La tabella riporta, per otto date distribuite lungo l'anno del pianeta, la lungh
 | {{t6|0}} | {{l6|3}} |
 | {{t7|0}} | {{l5|3}} |
 
-Tobia nota subito due cose. Tutte le misure sono un po' più lunghe di 656,460 nanometri, e oscillano: crescono fino a un massimo a un quarto d'anno, tornano al valore di partenza a metà anno, scendono a un minimo a tre quarti d'anno e risalgono. Il ciclo dura esattamente un anno del pianeta.
+Tobia nota subito due cose. Le misure sono in media un po' più lunghe di 656,460 nanometri, e oscillano: crescono fino a un massimo a un quarto d'anno, tornano al valore di partenza a metà anno, scendono a un minimo a tre quarti d'anno e risalgono. Il ciclo dura esattamente un anno del pianeta.
 
 ## Due moti {#moti}
 
 Lavinia lo guida a separare due moti. La riga si sposta per l'effetto Doppler: per velocità piccole rispetto a quella della luce, lo spostamento relativo $\Delta\lambda/\lambda$ è uguale alla velocità di allontanamento divisa per $c$. La media delle misure, circa {{l0|3}} nanometri, è più lunga del valore di laboratorio di circa 0,026 nanometri: la stella lontana si allontana dal sistema del pianeta a circa 12 chilometri al secondo. Questa parte è costante.
 
-L'oscillazione, invece, segue l'anno del pianeta, un ritmo che la stella lontana ignora del tutto. Viene dal pianeta stesso, che corre attorno alla sua stella. Quando il pianeta, nella sua orbita, si allontana dalla direzione della stella lontana, la riga si sposta verso il rosso; sei mesi dopo, quando le corre incontro, verso il blu. L'ampiezza dell'oscillazione misura quindi la velocità orbitale del pianeta, a patto che la stella lontana stia vicino al piano dell'orbita, come quella scelta dalla sonda.
+L'oscillazione, invece, segue l'anno del pianeta, un ritmo che la stella lontana ignora del tutto. Viene dal pianeta stesso, che corre attorno alla sua stella. Quando il pianeta, nella sua orbita, si allontana dalla direzione della stella lontana, la riga si sposta verso il rosso; mezzo anno dopo, quando le corre incontro, verso il blu. L'ampiezza dell'oscillazione misura quindi la velocità orbitale del pianeta, a patto che la stella lontana stia vicino al piano dell'orbita, come quella scelta dalla sonda.
 
 ## La velocità del pianeta {#velocita}
 

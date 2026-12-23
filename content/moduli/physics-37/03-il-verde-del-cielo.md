@@ -31,7 +31,7 @@ In un gas denso, come l'aria di un laboratorio, un atomo in quei livelli subisce
 
 ## La larghezza di una riga {#larghezza}
 
-Un livello che vive poco ha un'energia poco definita, per il principio di indeterminazione: un'energia incerta di circa $\hbar/\tau$, dove $\tau$ è la vita media. La riga che ne nasce ha quindi una **larghezza naturale** in frequenza di circa $1/(2\pi\tau)$. Per la riga Lyman alfa dell'idrogeno, con un livello che vive 1,6 nanosecondi, la larghezza naturale è di circa cento megahertz. Per la riga verde dell'ossigeno, con 0,7 secondi di vita, è di circa due decimi di hertz: un miliardo di volte più stretta.
+Un livello che vive poco ha un'energia poco definita, per il principio di indeterminazione: un'energia incerta di circa $\hbar/\tau$, dove $\tau$ è la vita media. La riga che ne nasce ha quindi una **larghezza naturale** in frequenza di circa $1/(2\pi\tau)$. Per la riga Lyman alfa dell'idrogeno, con un livello che vive 1,6 nanosecondi, la larghezza naturale è di circa cento megahertz. Per la riga verde dell'ossigeno, con 0,7 secondi di vita, è di circa due decimi di hertz: circa mezzo miliardo di volte più stretta.
 
 Lavinia mostra a Tobia che nello spettrografo la riga verde appare comunque larga, molto più di due decimi di hertz. La larghezza che si misura viene da un'altra causa: gli atomi si muovono, e l'effetto Doppler sposta la luce di ciascuno in proporzione alla sua velocità lungo la linea di vista. Nell'alta atmosfera del pianeta gli atomi d'ossigeno si muovono a qualche centinaio di metri al secondo, e la riga si allarga di circa un milionesimo della sua lunghezza d'onda. Misurando con cura quella larghezza, Lavinia misura la temperatura dell'aria a cento chilometri di quota: le righe sono termometri.
 

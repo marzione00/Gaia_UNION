@@ -45,7 +45,7 @@ Le righe X mostrano anche la struttura a gusci degli atomi. Il guscio K contiene
 
 ## Lo strumento sul pianeta {#pianeta}
 
-Aurelia osserva che l'aria rarefatta del pianeta aiuta. I raggi X deboli emessi dagli elementi leggeri, come il magnesio, l'alluminio e il silicio, vengono assorbiti da pochi centimetri d'aria terrestre, e sulla Terra si devono analizzare in una camera vuota o piena d'elio. Con un'aria dieci volte meno densa, la pistola di Rimar li legge un po' meglio. Strumenti simili lavorano anche su Marte: il rover Perseverance porta all'estremità del braccio uno spettrometro a fluorescenza X che mappa la composizione delle rocce punto per punto, su macchie più piccole di un granello di sabbia.
+Aurelia osserva che l'aria rarefatta del pianeta aiuta. I raggi X deboli emessi dagli elementi leggeri, come il magnesio, l'alluminio e il silicio, vengono assorbiti da pochi centimetri d'aria terrestre, e sulla Terra si devono analizzare in una camera vuota o piena d'elio. Con un'aria cinque volte meno densa, la pistola di Rimar li legge un po' meglio. Strumenti simili lavorano anche su Marte: il rover Perseverance porta all'estremità del braccio uno spettrometro a fluorescenza X che mappa la composizione delle rocce punto per punto, su macchie più piccole di un granello di sabbia.
 
 ## Le caselle vuote {#caselle}
 

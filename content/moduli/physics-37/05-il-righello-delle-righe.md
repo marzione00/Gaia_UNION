@@ -32,7 +32,7 @@ La tabella di Tobia, a fine serata, contiene cinque valori.
 | Riga | Distanza $x$ (cm) | Lunghezza d'onda ricavata (nm) |
 |---|---|---|
 | violetta | 20,7 | 405 |
-| blu | 22,3 | 436 |
+| blu | 22,3 | 435 |
 | verde | 28,4 | 546 |
 | gialla, prima | 30,1 | 577 |
 | gialla, seconda | 30,3 | 580 |
@@ -49,7 +49,7 @@ Tornando in città Tobia punta il reticolo su uno dei vecchi lampioni del porto,
 
 ## La costante di Rydberg {#rydberg}
 
-L'ultima misura è quella che Tobia aspettava. Accende la lampada d'idrogeno davanti alla fessura e trova la riga rossa a 34,7 centimetri e quella azzurra a 25,1. Ne ricava 656 e 486 nanometri. Con la formula di Rydberg, la riga rossa corrisponde al salto da $n=3$ a $n=2$; rovesciando la formula,
+L'ultima misura è quella che Tobia aspettava. Accende la lampada d'idrogeno davanti alla fessura e trova la riga rossa a 34,7 centimetri e quella azzurra a 25,1. Ne ricava 656 e 487 nanometri. Con la formula di Rydberg, la riga rossa corrisponde al salto da $n=3$ a $n=2$; rovesciando la formula,
 
 $$R_H=\frac1{\lambda\,(1/4-1/9)},$$
 
@@ -59,9 +59,9 @@ Un avvertimento lo accompagna fuori dal magazzino: il reticolo non va mai puntat
 
 ## Quante righe separa il reticolo {#risoluzione}
 
-Tobia vuole sapere se il suo reticolo di plastica può separare le due righe gialle del sodio, a 589,0 e 589,6 nanometri. Smeraldo gli mostra la regola: il potere risolutivo di un reticolo, il rapporto $\lambda/\Delta\lambda$ fra la lunghezza d'onda e la più piccola differenza che si riesce a distinguere, vale il numero di fenditure illuminate moltiplicato per l'ordine dello spettro. Per il sodio servono circa mille. Il reticolo ha mille fenditure per millimetro, e una fessura larga due millimetri ne illumina duemila: già nel primo ordine le due righe si separano, e nel secondo si allontanano il doppio, se la luce basta.
+Tobia vuole sapere se il suo reticolo di plastica può separare le due righe gialle del sodio, a 589,0 e 589,6 nanometri. Smeraldo gli mostra la regola: il potere risolutivo di un reticolo, il rapporto $\lambda/\Delta\lambda$ fra la lunghezza d'onda e la più piccola differenza che si riesce a distinguere, vale il numero di fenditure illuminate moltiplicato per l'ordine dello spettro. Per il sodio servono circa mille. Il reticolo ha cinquecento fenditure per millimetro, e la pupilla dell'occhio, larga circa cinque millimetri al buio, ne usa duemilacinquecento: già nel primo ordine il reticolo basterebbe, e a confondere le due righe è la fessura, troppo larga. Con una fessura di due decimi di millimetro le due immagini, distanti circa tre decimi, si separano, se la luce basta.
 
-La stessa regola dice che cosa resta fuori portata. Per separare la riga H alfa dell'idrogeno da quella del deuterio, distanti circa 0,18 nanometri, serve un potere risolutivo di circa tremilasettecento, ancora possibile con una fessura più larga. Per separare le componenti della struttura fine di H alfa, distanti poco più di un centesimo di nanometro, ne servono quasi cinquantamila, e la larghezza delle righe di una lampada le confonderebbe comunque. Tobia segna nel quaderno i tre numeri: mille, quattromila, cinquantamila.
+La stessa regola dice che cosa resta fuori portata. Per separare la riga H alfa dell'idrogeno da quella del deuterio, distanti circa 0,18 nanometri, serve un potere risolutivo di circa tremilasettecento, ancora possibile nel secondo ordine, con una fessura sottile. Per separare le componenti della struttura fine di H alfa, distanti poco più di un centesimo di nanometro, ne servono quasi cinquantamila, e la larghezza delle righe di una lampada le confonderebbe comunque. Tobia segna nel quaderno i tre numeri: mille, quattromila, cinquantamila.
 
 ## Domande di controllo {#controllo}
 
