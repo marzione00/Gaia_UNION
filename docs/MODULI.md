@@ -3095,17 +3095,17 @@ Concetti: carica elettrica e sua conservazione; quantizzazione della carica; con
 | 03 | La gabbia dell'avamposto | Capitolo di campo | Approfondisci | 60 | 1508 | 154 | Excubitorium Pamo |
 | 04 | La lanterna e il paralume | Analogia guidata | Base | 25 | 1257 | 155 | Cippus Terpe |
 | 05 | Due palline nel faro | Esperimento sul campo | Applica | 40 | 1250 | 124 | Pharus Orato |
-| 06 | Quanti elettroni in una scossa | Stima di Fermi | Applica | 35 | 1209 | 85 | Fodina Solsol |
+| 06 | Quanti elettroni in una scossa | Stima di Fermi | Applica | 35 | 1210 | 85 | Fodina Solsol |
 | 07 | Da Coulomb a Gauss | Dimostrazione | Approfondisci | 45 | 1163 | 151 | Arcus Dada |
 | 08 | Le gomme del rover | Errore del colono | Base | 25 | 1223 | 165 | Naufragium Neca |
-| 09 | Dall'ambra alla bilancia | Storia di una scoperta | Base | 30 | 1242 | 121 | Observatorium Marca |
+| 09 | Dall'ambra alla bilancia | Storia di una scoperta | Base | 30 | 1243 | 121 | Observatorium Marca |
 | 10 | Il mulino del campo | Biografia di uno strumento | Applica | 35 | 1148 | 146 | Bolis Tova |
-| 11 | Le gocce che girano intorno | Dialogo | Applica | 30 | 1214 | 187 | Domus vitreae Pasol |
+| 11 | Le gocce che girano intorno | Dialogo | Applica | 30 | 1213 | 187 | Domus vitreae Pasol |
 | 12 | Un giorno di campo | Lettura di dati | Applica | 35 | 1194 | 122 | Castrum primae expeditionis |
 | 13 | La scintilla nell'hangar | Caso della colonia | Applica | 40 | 1372 | 181 | Excubitorium Loar |
 | 14 | Fin dove vale Coulomb | Modello e limiti | Approfondisci | 40 | 1223 | 175 | Fodina Semo |
 | 15 | Campi nei viventi | Ponte fra discipline | Approfondisci | 40 | 1211 | 110 | Crustae Tonsa |
-| 16 | La linea sul fiordo | Scienza e società | Approfondisci | 40 | 1400 | 211 | Pagus Noyaen |
+| 16 | La linea sul fiordo | Scienza e società | Approfondisci | 40 | 1399 | 211 | Pagus Noyaen |
 | 17 | Le parole del campo elettrico | Glossario ragionato | Base | 25 | 854 | 98 | base delle stazioni |
 | 18 | Problemi di elettrostatica su F-21 | Banca di problemi | Applica | 90 | 608 | 488 | base delle stazioni |
 

@@ -27,9 +27,9 @@ Le Domus vitreae Pasol sono tre lunghe cupole di vetro e legno sulla riva del fi
 
 **Akosua.** Quando una goccia negativa si avvicina alla foglia, spinge via gli elettroni liberi della pianta, che scendono verso terra, e sulla superficie della foglia vicino alla goccia resta una carica positiva. È l'induzione, la stessa che hai visto con la lattina e il palloncino. La goccia è attratta da quella carica positiva, e la carica positiva si forma su tutta la superficie della foglia che la goccia vede, anche sul bordo e sulla pagina di sotto.
 
-**Nicola.** Quindi le linee di campo partono dalle gocce e finiscono sulla foglia.
+**Nicola.** Quindi le linee di campo partono dalla foglia, positiva, e finiscono sulle gocce.
 
-**Akosua.** Esatto. E finiscono su tutta la foglia, comprese le parti nascoste. Una goccia che passa accanto al bordo viene tirata verso il retro, e si posa lì. Con uno spruzzo normale, senza carica, le gocce viaggiano dritte e bagnano soltanto la pagina rivolta verso l'ugello, e molte vanno perse nell'aria.
+**Akosua.** Esatto. E partono da tutta la foglia, comprese le parti nascoste. Una goccia che passa accanto al bordo viene tirata verso il retro, e si posa lì. Con uno spruzzo normale, senza carica, le gocce viaggiano dritte e bagnano soltanto la pagina rivolta verso l'ugello, e molte vanno perse nell'aria.
 
 **Nicola.** Ma la forza è abbastanza grande da piegare la traiettoria di una goccia?
 
@@ -69,7 +69,7 @@ Le Domus vitreae Pasol sono tre lunghe cupole di vetro e legno sulla riva del fi
 
 ## Che cosa resta {#bilancio}
 
-Il dialogo mostra l'induzione al lavoro. Una carica che si avvicina a un conduttore collegato a terra induce sulla sua superficie una carica di segno opposto e ne è attratta; le linee di campo finiscono su tutta la superficie, anche su quella nascosta, e per questo le gocce cariche avvolgono le foglie. Vicino alla foglia la forza elettrica su una goccia fine è paragonabile al suo peso. Le stesse forze guidano il polline fra i fiori e i bombi, che percepiscono i campi elettrici con i loro peli.
+Il dialogo mostra l'induzione al lavoro. Una carica che si avvicina a un conduttore collegato a terra induce sulla sua superficie una carica di segno opposto e ne è attratta; le linee di campo toccano tutta la superficie, anche quella nascosta, e per questo le gocce cariche avvolgono le foglie. Vicino alla foglia la forza elettrica su una goccia fine è paragonabile al suo peso. Le stesse forze guidano il polline fra i fiori e i bombi, che percepiscono i campi elettrici con i loro peli.
 
 ## Domande di controllo {#controllo}
 
