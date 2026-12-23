@@ -129,7 +129,7 @@ L'ultima riga discende dalle due precedenti, e il quaderno della zona la riporta
 |---|---|---|
 | oltre il bordo interno | sì | sì |
 | acqua perduta | sì | sì, secondo le argille |
-| arricchimento in deuterio | 150 volte | da 61 a 95 |
+| arricchimento in deuterio | 150 volte | da 60 a 95 |
 | atmosfera residua | 92 bar di anidride carbonica | {{pBar|3}} bar |
 | campo magnetico | assente | assente |
 

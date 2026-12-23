@@ -11,7 +11,7 @@ fonti: quaderno della zona di {{colonia}}, esercitazioni scolastiche; J. F. Kast
 c-gr: g/9.81
 ---
 
-Le serre pressionate ospitano il laboratorio didattico, dove Perpetua Vannacci fa misurare la temperatura di equilibrio di una lastra prima di scrivere la legge di Stefan e Boltzmann.
+Le serre pressurizzate ospitano il laboratorio didattico, dove Perpetua Vannacci fa misurare la temperatura di equilibrio di una lastra prima di scrivere la legge di Stefan e Boltzmann.
 
 ## Che cosa si misura {#misura}
 

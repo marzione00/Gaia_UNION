@@ -43,12 +43,12 @@ La terza riga è l'incertezza che il programma considera il proprio riferimento,
 | livella | garantisce l'orizzontalità |
 | altezza di montaggio | definisce l'area di suolo osservata |
 
-La quarta riga è la grandezza che decide che cosa lo strumento misura, e il manuale prescrive un'altezza di due metri, che raccoglie il novanta per cento del segnale da un cerchio di dodici metri di raggio.
+La quarta riga è la grandezza che decide che cosa lo strumento misura, e il manuale prescrive un'altezza di due metri, che raccoglie il novantasette per cento del segnale da un cerchio di dodici metri di raggio.
 
 | Grandezza | Valore |
 |---|---|
 | altezza di montaggio | 2,0 metri |
-| raggio del cerchio che fornisce il novanta per cento del segnale | 12 metri |
+| raggio del cerchio che fornisce il novantasette per cento del segnale | 12 metri |
 | superficie corrispondente | 452 metri quadrati |
 | incertezza sull'albedo | 4 per cento |
 
