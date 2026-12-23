@@ -111,7 +111,7 @@ Le quattro righe mostrano che il censimento è passato da un elenco di candidate
 | seconda | misura delle parallassi | 23 stelle collocate nello spazio |
 | terza | classificazione spettroscopica | 29 tipi determinati |
 | quarta | periodi di rotazione | correlazione con l'attività |
-| quinta | catalogo dei brillamenti | 2 100 eventi |
+| quinta | catalogo dei brillamenti | 2 510 eventi |
 | sesta | atmosfere | undicesima misura |
 
 La quarta riga ha fornito la relazione che consente di stimare l'attività di una stella dal solo periodo di rotazione, e il registro delle nane la cita come il risultato di metodo più utile del censimento.

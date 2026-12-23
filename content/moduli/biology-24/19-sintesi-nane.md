@@ -133,8 +133,8 @@ L'ultima riga è la coincidenza che il registro delle nane segnala: la stella pi
 | Risultato | Numero di stelle o pianeti |
 |---|---|
 | stelle caratterizzate completamente | 29 |
-| pianeti individuati | 61 |
-| pianeti nella zona conservativa | 11 |
+| pianeti individuati | 44 |
+| pianeti con misura dell'atmosfera | 11 |
 | atmosfere rilevate | 2 |
 | atmosfere escluse | 3 |
 | casi indeterminati | 6 |
@@ -154,8 +154,8 @@ Le tre righe non raggiungono la significatività statistica, e la relazione le r
 | Grandezza | Valore nel censimento |
 |---|---|
 | stelle caratterizzate | 29 |
-| pianeti individuati | 61 |
-| pianeti nella zona conservativa | 11 |
+| pianeti individuati | 44 |
+| pianeti con misura dell'atmosfera | 11 |
 | atmosfere rilevate | 2 |
 | brillamenti catalogati | 3 078 |
 | superbrillamenti catalogati | 114 |
@@ -164,9 +164,9 @@ La quinta e la sesta riga provengono da quarantatré anni-stella di osservazione
 
 | Grandezza derivata | Valore |
 |---|---|
-| pianeti per stella, osservati | 2,1 |
-| pianeti per stella, corretti per completezza | 2,9 |
-| frazione di pianeti nella zona | 0,18 |
+| pianeti per stella, osservati | 1,52 |
+| pianeti per stella, corretti per completezza | 2,1 |
+| frazione di pianeti nella zona | 0,16 |
 | frazione di atmosfere fra le misure concluse | 0,40 |
 
 L'ultima riga riguarda cinque misure concluse su undici, e la relazione annota che il valore non va confuso con la frazione di pianeti con atmosfera, che resta ignota.

@@ -121,7 +121,7 @@ Le ultime due righe dipendono da grandezze che l'osservazione non fornisce, e il
 | brillamento | espulsione di massa coronale | radiazione contro plasma |
 | perdita calcolata | perdita effettiva | la prima è un limite superiore |
 
-La terza riga è la confusione più frequente nei problemi, e il registro delle nane annota che i due flussi differiscono di un fattore trentamila per il Sole e di circa trecento per una nana rossa attiva.
+La terza riga è la confusione più frequente nei problemi, e il registro delle nane annota che i due flussi differiscono di un fattore trecentomila per il Sole e di circa settemila per una nana rossa attiva.
 
 | Termine | Unità abituale nel programma |
 |---|---|

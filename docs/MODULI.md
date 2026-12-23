@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.871.708 parole, di cui 427.720 negli esercizi e nelle domande di autovalutazione (15%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.871.709 parole, di cui 427.709 negli esercizi e nelle domande di autovalutazione (15%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -29,7 +29,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 96. Crescita delle popolazioni microbiche | 20 | 18 | 6 | 23.353 | 18% | 71 | 940 |
 | 97. La zona abitabile | 20 | 18 | 6 | 24.605 | 18% | 71 | 935 |
 | 98. Atmosfere, effetto serra e clima | 20 | 18 | 6 | 25.215 | 18% | 71 | 935 |
-| 99. Abitabilità attorno alle nane rosse | 20 | 18 | 6 | 24.616 | 18% | 71 | 935 |
+| 99. Abitabilità attorno alle nane rosse | 20 | 18 | 6 | 24.617 | 18% | 71 | 935 |
 | 100. Biosfera, albedo e Daisyworld | 20 | 18 | 6 | 24.689 | 18% | 71 | 1150 |
 | 101. Marte: acqua e abitabilità passata | 18 | 16 | 6 | 22.687 | 16% | 53 | 675 |
 | 102. Cercare la vita su Marte | 20 | 18 | 6 | 27.418 | 18% | 71 | 1150 |
@@ -809,23 +809,23 @@ Concetti: nana rossa; tipo spettrale; massa stellare; luminosità; convezione co
 |---:|---|---|---|---:|---:|---:|---|
 | 01 | Le nane rosse e le orbite dei loro pianeti | Capitolo di campo | Base | 60 | 1956 | 178 | Nova Mose |
 | 02 | La rotazione sincrona e le maree | Capitolo di campo | Applica | 60 | 1696 | 198 | base delle stazioni |
-| 03 | Attività stellare, giovinezza e atmosfere | Capitolo di campo | Approfondisci | 60 | 1679 | 217 | base delle stazioni |
+| 03 | Attività stellare, giovinezza e atmosfere | Capitolo di campo | Approfondisci | 60 | 1681 | 217 | base delle stazioni |
 | 04 | La sedia girevole e la rotazione sincrona | Esperimento sul campo | Base | 50 | 1284 | 181 | Domus vitreae Loca |
 | 05 | Il catalogo dei brillamenti | Lettura di dati | Applica | 45 | 1371 | 199 | Statio tempestatum Orael |
 | 06 | L'analogia della stazione radio e del fulmine | Analogia guidata | Base | 40 | 1066 | 201 | Crystalli Ospe |
-| 07 | Errori frequenti sulle nane rosse | Errore del colono | Base | 40 | 1286 | 212 | Excubitorium Elpa |
-| 08 | Dialogo sull'abitabilità delle nane rosse | Dialogo | Approfondisci | 45 | 1055 | 180 | Observatorium Risol |
-| 09 | Dalla terza legge di Keplero ai periodi di pochi giorni | Dimostrazione | Approfondisci | 50 | 1068 | 162 | Arcus Zagi |
+| 07 | Errori frequenti sulle nane rosse | Errore del colono | Base | 40 | 1279 | 205 | Excubitorium Elpa |
+| 08 | Dialogo sull'abitabilità delle nane rosse | Dialogo | Approfondisci | 45 | 1058 | 180 | Observatorium Risol |
+| 09 | Dalla terza legge di Keplero ai periodi di pochi giorni | Dimostrazione | Approfondisci | 50 | 1066 | 158 | Arcus Zagi |
 | 10 | Il caso di TRAPPIST-1 | Caso della colonia | Base | 45 | 1149 | 208 | Crater Terton |
 | 11 | Lo spettrografo in transito | Biografia di uno strumento | Applica | 45 | 1254 | 203 | Excubitorium Vaver |
-| 12 | Quanta atmosfera perde un pianeta di nana rossa | Stima di Fermi | Applica | 40 | 1045 | 187 | Lapis Corton |
+| 12 | Quanta atmosfera perde un pianeta di nana rossa | Stima di Fermi | Applica | 40 | 1048 | 187 | Lapis Corton |
 | 13 | La scoperta delle due atmosfere | Storia di una scoperta | Approfondisci | 45 | 1056 | 202 | Vena Velfen |
 | 14 | Dalle nane rosse alle popolazioni stellari | Ponte fra discipline | Approfondisci | 45 | 1018 | 211 | Monolithus Zasil |
 | 15 | Cronaca del primo censimento | Cronaca della colonia | Base | 40 | 951 | 203 | Castrum primae expeditionis |
 | 16 | Glossario delle nane rosse | Glossario ragionato | Base | 35 | 1092 | 188 | Terebra Peler |
 | 17 | Relazione sulla sesta stagione di osservazione | Relazione di campo | Applica | 45 | 1047 | 202 | Bolis Lidu |
 | 18 | I limiti dei modelli di abitabilità | Modello e limiti | Approfondisci | 45 | 1230 | 192 | Spelunca Cornor |
-| 19 | Sintesi: la questione delle nane rosse | Sintesi | Approfondisci | 40 | 1255 | 198 | Saxum Alsil |
+| 19 | Sintesi: la questione delle nane rosse | Sintesi | Approfondisci | 40 | 1257 | 198 | Saxum Alsil |
 | 20 | Problemi sulle nane rosse e sui loro pianeti | Banca di problemi | Applica | 60 | 1058 | 666 | Naufragium Arva |
 
 ## 100. Biosfera, albedo e Daisyworld

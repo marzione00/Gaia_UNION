@@ -142,7 +142,7 @@ L'energia si accumula lentamente in un campo, elettrico nel primo caso e magneti
 ::: esercizio Energia e potenza [medio]
 Perché il rapporto fra le energie e quello fra le potenze di picco sono diversi?
 >>> soluzione
-Perché la potenza è l'energia divisa per la durata: il brillamento ha 10¹⁷ volte l'energia di un fulmine e dura un miliardo di volte di più, quindi la potenza di picco è solo 10¹⁰ volte maggiore.
+Perché la potenza è l'energia divisa per la durata: il brillamento ha 10¹⁷ volte l'energia di un fulmine e dura dieci milioni di volte di più, quindi la potenza di picco è solo 10¹⁰ volte maggiore.
 :::
 
 ::: esercizio La lacuna comune [avanzato]

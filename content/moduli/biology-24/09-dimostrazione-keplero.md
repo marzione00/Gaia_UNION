@@ -79,9 +79,9 @@ Le quattro righe mostrano che il periodo al bordo interno cresce con la massa de
 | bordo interno | $a=\sqrt{L/S_{eff}}$ |
 | sostituzione nella terza legge | $P=365{,}25\sqrt{L^{3/2}/(S_{eff}^{3/2}M)}$ |
 | relazione fra massa e luminosità per le stelle piccole | $L\propto M^{2{,}5}$ circa |
-| esito | $P\propto M^{2{,}75}$ |
+| esito | $P\propto M^{1{,}375}$ |
 
-L'ultima riga è il risultato notevole di questa combinazione: il periodo al bordo della zona abitabile cresce quasi come la massa stellare elevata alla terza, quindi una stella dieci volte meno massiccia dà un periodo circa cinquecentosessanta volte più breve.
+L'ultima riga è il risultato notevole di questa combinazione: il periodo al bordo della zona abitabile cresce quasi come la massa stellare elevata alla potenza tre mezzi, quindi una stella dieci volte meno massiccia dà un periodo circa ventiquattro volte più breve.
 
 ## Verifica sui dati del censimento {#verifica}
 
@@ -167,7 +167,7 @@ $a=\sqrt{0{,}0215/1{,}107}=0{,}139$ unità astronomiche, quindi $P=365{,}25\sqrt
 :::
 
 ::: esercizio La dipendenza dalla massa [avanzato]
-Perché il periodo al bordo della zona abitabile cresce quasi come il cubo della massa stellare?
+Perché il periodo al bordo della zona abitabile cresce quasi come la potenza tre mezzi della massa stellare?
 >>> soluzione
-Perché due dipendenze si compongono. La distanza del bordo scala come la radice della luminosità, e per le stelle di piccola massa la luminosità scala come la massa elevata a circa 2,5, quindi la distanza va come $M^{1{,}25}$. Il periodo scala come la radice del cubo della distanza diviso la massa, cioè come $a^{1{,}5}M^{-0{,}5}$, e sostituendo si ottiene $M^{1{,}875}M^{-0{,}5}=M^{1{,}375}$ per il periodo al quadrato, quindi $M^{2{,}75}$ per il periodo. Una stella dieci volte meno massiccia dà quindi un periodo circa cinquecentosessanta volte più breve.
+Perché due dipendenze si compongono. La distanza del bordo scala come la radice della luminosità, e per le stelle di piccola massa la luminosità scala come la massa elevata a circa 2,5, quindi la distanza va come $M^{1{,}25}$. Il periodo scala come la radice del cubo della distanza diviso la massa, cioè come $a^{1{,}5}M^{-0{,}5}$, e sostituendo si ottiene $M^{1{,}875}M^{-0{,}5}=M^{1{,}375}$ per il periodo. Una stella dieci volte meno massiccia dà quindi un periodo circa ventiquattro volte più breve.
 :::

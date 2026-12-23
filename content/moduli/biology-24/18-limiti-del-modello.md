@@ -142,14 +142,14 @@ L'ultima riga è la sola voce senza prospettiva di miglioramento, e la relazione
 |---|---|
 | i pianeti sotto il decimo di bar non mostrano atmosfera | tre esclusioni su tre |
 | le atmosfere rilevate appartengono a stelle meno attive | due su due |
-| i periodi orbitali seguono la terza legge | sessantuno pianeti su sessantuno |
-| le profondità dei transiti seguono il rapporto dei raggi | sessantuno su sessantuno |
+| i periodi orbitali seguono la terza legge | quarantaquattro pianeti su quarantaquattro |
+| le profondità dei transiti seguono il rapporto dei raggi | quarantaquattro su quarantaquattro |
 
 Le ultime due righe riguardano la dinamica e la geometria, dove il modello non ha margini di incertezza, e il registro delle nane annota che le prime due poggiano su campioni di tre e di due casi.
 
 | Categoria di previsione | Affidabilità |
 |---|---|
-| dinamica orbitale | elevata, verificata su sessantuno casi |
+| dinamica orbitale | elevata, verificata su quarantaquattro casi |
 | geometria dei transiti | elevata |
 | bilancio radiativo | buona, dipende dall'albedo ignoto |
 | sopravvivenza dell'atmosfera | bassa, limite superiore |

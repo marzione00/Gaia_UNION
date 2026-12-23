@@ -164,5 +164,5 @@ Perché la permanenza in sequenza principale è il rapporto fra il combustibile 
 ::: esercizio Il campione e la popolazione [avanzato]
 Perché il fatto di vedere poche nane rosse non dice nulla sulla loro frequenza?
 >>> soluzione
-Perché il campione visibile è selezionato dalla luminosità apparente, che dipende dalla luminosità intrinseca e dalla distanza. Una stella mille volte meno luminosa del Sole è visibile su un volume mille volte minore in termini di flusso, cioè su un raggio trentadue volte inferiore e un volume trentaduemila volte minore. Un campione limitato dalla luminosità apparente favorisce quindi enormemente le stelle luminose, che sono rare. Per contare le stelle occorre un campione limitato dalla distanza, e in quel campione le nane rosse risultano tre su quattro.
+Perché il campione visibile è selezionato dalla luminosità apparente, che dipende dalla luminosità intrinseca e dalla distanza. Una stella mille volte meno luminosa del Sole raggiunge lo stesso flusso apparente a una distanza trentadue volte inferiore, cioè su un volume trentaduemila volte minore. Un campione limitato dalla luminosità apparente favorisce quindi enormemente le stelle luminose, che sono rare. Per contare le stelle occorre un campione limitato dalla distanza, e in quel campione le nane rosse risultano tre su quattro.
 :::
