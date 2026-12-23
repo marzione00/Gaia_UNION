@@ -7,7 +7,7 @@ livello: approfondisci
 minuti: 45
 luogo: raro:masso
 concetti: ribozima polimerasi; soglia d'errore; nucleotidi attivati; spazio delle sequenze; compartimentazione
-fonti: G. F. Joyce, Nature 418, 214 (2002); J. W. Szostak, Journal of Systems Chemistry 3, 2 (2012); Libro della galassia, capitolo «Il mondo a RNA», sezione Problemi aperti
+fonti: G. F. Joyce, Nature 418, 214 (2002); J. W. Szostak, Journal of Systems Chemistry 3, 2 (2012); Libro della galassia, capitolo «Il mondo a RNA», sezioni Ribozimi che copiano l'RNA e Da dove viene l'RNA?
 c-gr: g/9.81
 ---
 
@@ -62,7 +62,7 @@ La soglia d'errore impone che un genoma lungo richieda precisione alta, e la pre
 
 La soluzione dell'iperciclo risolve il paradosso e introduce il problema dei parassiti, quindi richiede compartimenti.
 
-Il capitolo sulle protocellule mostra che i compartimenti sono ottenibili, quindi questo problema è il meno grave dei sei.
+Il capitolo «Membrane e protocellule» mostra che i compartimenti sono ottenibili, quindi questo problema è il meno grave dei sei.
 
 ## Quinto problema: l'omochiralità {#omochiralita}
 
@@ -144,5 +144,5 @@ Perché la polimerasi deve essere piegata per funzionare, e le forcine che le da
 ::: esercizio La graduatoria che cambia [avanzato]
 Perché il problema della concentrazione è sceso dalla seconda alla quinta posizione?
 >>> soluzione
-Perché la gravità di un problema dipende dall'esistenza di soluzioni verificate invece che dalla sua difficoltà intrinseca. La concentrazione sembrava un ostacolo grave finché il confronto era fra la chimica richiesta e un oceano diluito, perché il divario era di sei ordini di grandezza.
+Perché la gravità di un problema dipende dall'esistenza di soluzioni verificate invece che dalla sua difficoltà intrinseca. La concentrazione sembrava un ostacolo grave finché il confronto era fra la chimica richiesta e un oceano diluito, perché il divario era di sei ordini di grandezza. Le vene di salamoia hanno mostrato che un ambiente reale concentra i soluti di cento volte e più, e l'ostacolo è diventato un vincolo sul luogo.
 :::

@@ -7,7 +7,7 @@ livello: approfondisci
 minuti: 45
 luogo: raro:masso
 concetti: definizione operativa della NASA; casi limite; ambiente abitabile; attività dell'acqua; diagramma di fase; proprietà dei viventi
-fonti: C. E. Cleland, C. F. Chyba, Defining «Life», Origins of Life and Evolution of Biospheres 32 (2002) 387-393; S. A. Benner, Defining Life, Astrobiology 10 (2010) 1021-1030; C. Mariscal, W. F. Doolittle, Life and Life Only: A Radical Alternative to Life Definitionism, Synthese 197 (2020) 2975-2989; J. E. Hallsworth e altri, Limits of Life in MgCl₂-Containing Environments: Chaotropicity Defines the Window, Environmental Microbiology 9 (2007) 801-813; Libro della galassia, capitolo «Che cos'è la vita», sezioni «Definizioni a confronto» e «I limiti del modello»
+fonti: C. E. Cleland, C. F. Chyba, Defining «Life», Origins of Life and Evolution of Biospheres 32 (2002) 387-393; S. A. Benner, Defining Life, Astrobiology 10 (2010) 1021-1030; C. Mariscal, W. F. Doolittle, Life and Life Only: A Radical Alternative to Life Definitionism, Synthese 197 (2020) 2975-2989; J. E. Hallsworth e altri, Limits of Life in MgCl₂-Containing Environments: Chaotropicity Defines the Window, Environmental Microbiology 9 (2007) 801-813; Libro della galassia, capitolo «Che cos'è la vita», sezioni «Definizioni a confronto» e «Casi limite»
 ---
 
 ## Il problema del campione unico {#campione}

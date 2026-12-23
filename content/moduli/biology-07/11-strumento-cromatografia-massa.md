@@ -7,7 +7,7 @@ livello: applica
 minuti: 45
 luogo: sito:avamposto
 concetti: esperimento di Miller; amminonitrile; aldeidi; acido cianidrico
-fonti: J. L. Bada et al., Science 322, 404 (2008); D. C. Harris, Quantitative Chemical Analysis, 10ª ed., capp. 22, 24; Libro della galassia, capitolo «Miller-Urey e la sintesi prebiotica», sezione Il riesame del 2008
+fonti: J. L. Bada et al., Science 322, 404 (2008); D. C. Harris, Quantitative Chemical Analysis, 10ª ed., capp. 22, 24; Libro della galassia, capitolo «Miller-Urey e la sintesi prebiotica», sezione L'esperimento del 1953
 c-gr: g/9.81
 ---
 

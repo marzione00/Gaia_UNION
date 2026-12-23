@@ -1,7 +1,7 @@
 ---
 id: m16
 titolo: Glossario del mondo a RNA
-sottotitolo: Ventidue termini, con le distinzioni che contano
+sottotitolo: Ventitré termini, con le distinzioni che contano
 tipo: glossario
 livello: base
 minuti: 30
@@ -31,7 +31,7 @@ Il modulo lo riproduce con le definizioni per esteso.
 
 **Aptamero.** Molecola di RNA o DNA selezionata per legare un bersaglio. Lega senza catalizzare.
 
-**TNA.** Acido treosonucleico, con treosio al posto del ribosio. Si appaia con l'RNA, e nessun suo ribozima è stato ottenuto.
+**TNA.** Acido treosonucleico, con treosio al posto del ribosio. Si appaia con l'RNA, e dal 2021 se ne conoscono alcuni catalizzatori, che tagliano o uniscono catene di RNA.
 
 **PNA.** Acido peptidonucleico, con scheletro peptidico senza carica. Stabile e capace di appaiarsi con l'RNA, privo di attività catalitica.
 

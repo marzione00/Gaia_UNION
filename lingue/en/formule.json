@@ -490,5 +490,9 @@
  "awaruite": "awaruite",
  "pirrotite": "pyrrhotite",
  "totale": "total",
- "bio": "bio"
+ "bio": "bio",
+ "corretta": "correct",
+ "errata": "wrong",
+ "nucleotidi": "nucleotides",
+ "nucleotidi/giorno": "nucleotides/day"
 }

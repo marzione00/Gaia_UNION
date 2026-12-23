@@ -7,7 +7,7 @@ livello: applica
 minuti: 45
 luogo: sito:avamposto
 concetti: Miller experiment; aminonitrile; aldehydes; hydrogen cyanide
-fonti: J. L. Bada et al., Science 322, 404 (2008); D. C. Harris, Quantitative Chemical Analysis, 10th ed., chs. 22, 24; Book of the galaxy, chapter “Miller-Urey and prebiotic synthesis”, section “The re-examination of 2008”
+fonti: J. L. Bada et al., Science 322, 404 (2008); D. C. Harris, Quantitative Chemical Analysis, 10th ed., chs. 22, 24; Book of the galaxy, chapter “Miller-Urey and prebiotic synthesis”, section “The 1953 experiment”
 c-gr: g/9.81
 ---
 

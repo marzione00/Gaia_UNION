@@ -7,7 +7,7 @@ livello: approfondisci
 minuti: 55
 luogo: base
 concetti: concentrazione micellare critica; acidi grassi; fosfolipidi; vescicola; crescita e divisione delle vescicole; protocellula
-fonti: I. A. Chen, P. Walde, From Self-Assembled Vesicles to Protocells, Cold Spring Harbor Perspectives in Biology 2 (2010) a002170; I. A. Chen, J. W. Szostak, Membrane Growth Can Generate a Transmembrane pH Gradient in Fatty Acid Vesicles, PNAS 101 (2004) 7965-7970; P. Walde, Surfactant Assemblies and Their Various Possible Roles for the Origin(s) of Life, Origins of Life and Evolution of Biospheres 36 (2006) 109-150; J. N. Israelachvili, Intermolecular and Surface Forces, 3ª edizione, Academic Press, 2011, capitoli 19 e 20; Libro della galassia, capitolo «Membrane e protocellule», sezioni «La concentrazione critica» e «Crescere e dividersi senza proteine»
+fonti: I. A. Chen, P. Walde, From Self-Assembled Vesicles to Protocells, Cold Spring Harbor Perspectives in Biology 2 (2010) a002170; I. A. Chen, J. W. Szostak, Membrane Growth Can Generate a Transmembrane pH Gradient in Fatty Acid Vesicles, PNAS 101 (2004) 7965-7970; P. Walde, Surfactant Assemblies and Their Various Possible Roles for the Origin(s) of Life, Origins of Life and Evolution of Biospheres 36 (2006) 109-150; J. N. Israelachvili, Intermolecular and Surface Forces, 3ª edizione, Academic Press, 2011, capitoli 19 e 20; Libro della galassia, capitolo «Membrane e protocellule», sezioni «Micelle, doppi strati e vescicole» e «Crescere e dividersi senza proteine»
 ---
 
 ## La soglia {#soglia}

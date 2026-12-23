@@ -19,7 +19,7 @@ Nel 1967 Sol Spiegelman mise l'RNA di un batteriofago, lungo oltre quattromila n
 
 Dopo un breve intervallo trasferiva una goccia in una provetta fresca, e così via.
 
-In quelle condizioni conta soltanto la velocità di copiatura: al settantaquattresimo trasferimento la molecola dominante aveva perso circa l'ottantatré per cento della sequenza originale, conservando le parti riconosciute dall'enzima.
+In quelle condizioni conta soltanto la velocità di copiatura: al settantaquattresimo trasferimento la molecola dominante aveva perso oltre quattro quinti della sequenza originale, conservando le parti riconosciute dall'enzima.
 
 | Grandezza | Valore |
 |---|---|
@@ -137,15 +137,15 @@ L'ipotesi sposta il problema dell'origine più indietro invece di risolverlo.
 | i nucleotidi richiedono che base, zucchero e fosfato si uniscano | attenuata, sintesi di Sutherland |
 | servono nucleotidi di una sola forma speculare | irrisolta |
 | le catene devono superare qualche decina di nucleotidi | parziale, argille e cicli |
-| serve un polimerasi primordiale | irrisolta |
+| serve una polimerasi primordiale | irrisolta |
 
-Gerald Joyce e Leslie Orgel definirono il ribozima polimerasi primordiale il mostro dell'ipotesi, perché la sua esistenza è richiesta e la sua origine è inspiegata.
+Gerald Joyce e Leslie Orgel chiamarono il ribozima polimerasi primordiale «il sogno del biologo molecolare», perché la sua esistenza è richiesta e la sua comparsa da una miscela prebiotica resta inspiegata.
 
 Un'alternativa è che l'RNA sia stato preceduto da un polimero più semplice, capace di appaiarsi con esso e trasmettergli l'informazione.
 
 | Candidato | Differenza dall'RNA | Prove |
 |---|---|---|
-| TNA | treosio, zucchero a quattro carboni, invece del ribosio | forma doppie eliche con l'RNA, evolve aptameri |
+| TNA | treosio, zucchero a quattro carboni, invece del ribosio | forma doppie eliche con l'RNA, evolve aptameri e qualche catalizzatore |
 | PNA | scheletro peptidico invece di zuccheri e fosfati | forma doppie eliche con l'RNA |
 | GNA | glicerolo invece del ribosio | forma doppie eliche fra sé |
 
@@ -174,23 +174,23 @@ Le polimerasi a RNA hanno tutte la stessa origine, la ligasi di classe I ottenut
 | Passaggio | Intervento | Risultato |
 |---|---|---|
 | ligasi di classe I, 1993 | selezione da libreria casuale | unisce due frammenti appaiati |
-| aggiunta di un dominio di legame, 2001 | progetto razionale | estende uno stampo di 14 nucleotidi |
-| selezione di varianti, 2005 | mutazione e selezione | 20 nucleotidi |
-| selezione nel ghiaccio, 2011 | cambio dell'ambiente di selezione | 95 nucleotidi |
-| selezione per processività, 2013 | mutazione mirata di nove posizioni | 206 nucleotidi |
+| aggiunta di un secondo dominio, 2001 | progetto e selezione | estende uno stampo di 14 nucleotidi |
+| selezione di varianti, 2007 | mutazione e selezione | 20 nucleotidi |
+| selezione su microsfere, 2011 | nuovo metodo di selezione | 95 nucleotidi |
+| selezione nel ghiaccio, 2013 | cambio dell'ambiente di selezione | 206 nucleotidi |
 
-La quarta riga merita attenzione perché l'intervento riguarda l'ambiente invece della molecola: selezionando nel ghiaccio eutettico, dove i reagenti si concentrano e la degradazione rallenta, sono emerse varianti che in soluzione non si sarebbero mai affermate.
+L'ultima riga merita attenzione perché l'intervento riguarda l'ambiente invece della molecola: selezionando nel ghiaccio eutettico, dove i reagenti si concentrano e la degradazione rallenta, sono emerse varianti che in soluzione non si sarebbero mai affermate.
 
-Il fatto che un cambio di ambiente valga un miglioramento di cinque volte è il risultato che ha orientato il programma di questa colonia.
+Il fatto che un cambio di ambiente abbia più che raddoppiato la lunghezza copiata è il risultato che ha orientato il programma di questa colonia.
 
 | Grandezza | Ligasi del 1993 | Polimerasi del 2013 |
 |---|---|---|
 | lunghezza | 186 nucleotidi | circa 200 |
-| posizioni mutate rispetto all'origine | 0 | 9 |
+| modifiche rispetto all'origine | nessuna | un dominio in più e una decina di sostituzioni |
 | nucleotidi copiati | 0 | 206 |
 | precisione | non applicabile | 0,989 |
 
-La seconda riga è quella che sorprende: nove sostituzioni separano una ligasi che unisce due frammenti da una polimerasi che copia duecento nucleotidi.
+La seconda riga è quella che sorprende: un dominio accessorio e una decina di sostituzioni separano una ligasi che unisce due frammenti da una polimerasi che copia duecento nucleotidi.
 
 La vicinanza nello spazio delle sequenze fra due funzioni così diverse sostiene l'immagine delle isole funzionali connesse da creste, discussa nel modulo sulla stima, e indica che l'evoluzione di una polimerasi primordiale non richiedeva di attraversare un deserto di molecole inattive.
 

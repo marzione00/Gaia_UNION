@@ -7,7 +7,7 @@ livello: approfondisci
 minuti: 45
 luogo: raro:masso
 concetti: surface-to-volume ratio; diffusion; Krogh's critical radius; size limit; giant cells
-fonti: E. M. Purcell, Life at Low Reynolds Number, American Journal of Physics 45 (1977) 3-11; S. Vogel, Life in Moving Fluids, 2nd edition, Princeton University Press, 1994, chapter 5; H. C. Berg, Random Walks in Biology, Princeton University Press, 1993, chapters 1, 2 and 6; R. Milo, R. Phillips, Cell Biology by the Numbers, Garland Science, 2015, chapters 1 and 2; Book of the galaxy, chapter “Cells, scale and surface”, section “The model of the laboratory”
+fonti: E. M. Purcell, Life at Low Reynolds Number, American Journal of Physics 45 (1977) 3-11; S. Vogel, Life in Moving Fluids, 2nd edition, Princeton University Press, 1994, chapter 5; H. C. Berg, Random Walks in Biology, Princeton University Press, 1993, chapters 1, 2 and 6; R. Milo, R. Phillips, Cell Biology by the Numbers, Garland Science, 2015, chapters 1 and 2; Book of the galaxy, chapter “Cells, scale and surface”, section “Surface and volume”
 ---
 
 ## What the model explains well {#bene}

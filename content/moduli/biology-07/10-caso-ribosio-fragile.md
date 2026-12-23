@@ -7,7 +7,7 @@ livello: applica
 minuti: 45
 luogo: raro:masso
 concetti: ribosio; borato; legge di Arrhenius; tempo di dimezzamento; reazione del formosio
-fonti: R. Larralde, M. P. Robertson, S. L. Miller, PNAS 92, 8158 (1995); A. Ricardo et al., Science 303, 196 (2004); Libro della galassia, capitolo «Miller-Urey e la sintesi prebiotica», sezione Il ribosio, una molecola fragile
+fonti: R. Larralde, M. P. Robertson, S. L. Miller, PNAS 92, 8158 (1995); A. Ricardo et al., Science 303, 196 (2004); Libro della galassia, capitolo «Miller-Urey e la sintesi prebiotica», sezione Zuccheri: la reazione del formosio
 c-gr: g/9.81
 ---
 

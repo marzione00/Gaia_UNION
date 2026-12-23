@@ -7,7 +7,7 @@ livello: approfondisci
 minuti: 45
 luogo: raro:masso
 concetti: rapporto fra superficie e volume; diffusione; raggio critico di Krogh; limite di dimensione; cellule giganti
-fonti: E. M. Purcell, Life at Low Reynolds Number, American Journal of Physics 45 (1977) 3-11; S. Vogel, Life in Moving Fluids, 2ª edizione, Princeton University Press, 1994, capitolo 5; H. C. Berg, Random Walks in Biology, Princeton University Press, 1993, capitoli 1, 2 e 6; R. Milo, R. Phillips, Cell Biology by the Numbers, Garland Science, 2015, capitoli 1 e 2; Libro della galassia, capitolo «Cellule, scala e superficie», sezione «Il modello del laboratorio»
+fonti: E. M. Purcell, Life at Low Reynolds Number, American Journal of Physics 45 (1977) 3-11; S. Vogel, Life in Moving Fluids, 2ª edizione, Princeton University Press, 1994, capitolo 5; H. C. Berg, Random Walks in Biology, Princeton University Press, 1993, capitoli 1, 2 e 6; R. Milo, R. Phillips, Cell Biology by the Numbers, Garland Science, 2015, capitoli 1 e 2; Libro della galassia, capitolo «Cellule, scala e superficie», sezione «Superficie e volume»
 ---
 
 ## Che cosa il modello spiega bene {#bene}

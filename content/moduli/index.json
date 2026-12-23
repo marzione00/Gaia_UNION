@@ -6380,17 +6380,17 @@
    "colonia": "Appulsus Verarri",
    "villaggio": "",
    "carta": {
-    "angolo": "Una superterra fredda con atmosfera quasi assente, dove la pressione sfiora il punto triplo dell'acqua e il ghiaccio sublima e ricongela a ogni giorno, e dove la colonia sfrutta le vene di salamoia fra i cristalli come reattori naturali per la chimica dell'RNA",
+    "angolo": "Una superterra con atmosfera quasi assente, dove la pressione supera di poco il punto triplo dell'acqua e il ghiaccio delle alte latitudini sublima e ricondensa ogni giorno, e dove la colonia sfrutta le vene di salamoia fra i cristalli come reattori naturali per la chimica dell'RNA",
     "filo": [
      "B-10 è una superterra: il raggio vale 7754 chilometri, la massa 1,80 volte quella terrestre, e la gravità alla superficie 11,93 metri al secondo quadrato, cioè 1,217 volte quella terrestre. Gira a 0,8215 unità astronomiche da G5V e riceve il 132 per cento della luce che arriva sulla Terra. L'anno dura 274,7 giorni terrestri, il giorno 24,0 ore.",
-     "L'atmosfera è quasi assente, 0,015 bar, composta per il 65,3 per cento di anidride carbonica, e la temperatura media vale 9,9 gradi. La combinazione è insolita: una pressione di quindici millibar sta appena sopra il punto triplo dell'acqua, quindi il ghiaccio esposto sublima di giorno e ricondensa di notte invece di fondere.",
+     "L'atmosfera è quasi assente, 0,015 bar, composta per il 65,3 per cento di anidride carbonica, e la temperatura media globale vale 9,9 gradi. La combinazione è insolita: a quindici millibar l'acqua pura bolle già a tredici gradi, e alle alte latitudini, dove la media scende a quattordici gradi sotto zero, il ghiaccio esposto sublima di giorno e ricondensa di notte invece di fondere.",
      "Quel ciclo ha fatto di Appulsus Verarri un luogo adatto a un programma che altrove richiederebbe apparecchiature costose. Quando una salamoia gela, il ghiaccio esclude i soluti, che si raccolgono in vene di liquido fra i cristalli: lì le concentrazioni crescono di ordini di grandezza e le reazioni procedono lentamente senza che i prodotti si decompongano. Le piane poligonali del settore orientale offrono quelle vene a profusione, e il laboratorio le usa come reattori.",
      "Il programma ha un oggetto preciso: capire fin dove l'RNA possa arrivare da solo, come gene e come enzima insieme.",
      "I moduli partono dalla struttura dell'RNA e dai suoi due mestieri, passano ai ribozimi naturali, al ribosoma e ai fossili molecolari, poi alla copiatura su stampo e ai modelli di crescita. La seconda metà riguarda l'evoluzione in provetta, i ribozimi polimerasi, la soglia d'errore e i problemi aperti, dall'origine dei nucleotidi al passaggio alle proteine e al DNA. In fondo, quattordici problemi su tre livelli."
     ]
    },
-   "parole": 22340,
-   "autovalutazione": 3357,
+   "parole": 22771,
+   "autovalutazione": 3517,
    "moduli": [
     {
      "id": "m01",
@@ -6399,7 +6399,7 @@
      "tipo": "capitolo",
      "livello": "base",
      "minuti": 55,
-     "parole": 1845,
+     "parole": 1848,
      "autovalutazione": 190,
      "esercizi": 3,
      "sezioni": [
@@ -6437,7 +6437,7 @@
      "tipo": "capitolo",
      "livello": "applica",
      "minuti": 60,
-     "parole": 1882,
+     "parole": 1933,
      "autovalutazione": 125,
      "esercizi": 3,
      "sezioni": [
@@ -6471,7 +6471,7 @@
      "tipo": "capitolo",
      "livello": "approfondisci",
      "minuti": 65,
-     "parole": 1783,
+     "parole": 1802,
      "autovalutazione": 136,
      "esercizi": 3,
      "sezioni": [
@@ -6508,8 +6508,8 @@
      "tipo": "esperimento",
      "livello": "base",
      "minuti": 45,
-     "parole": 1354,
-     "autovalutazione": 118,
+     "parole": 1392,
+     "autovalutazione": 156,
      "esercizi": 3,
      "sezioni": [
       "procedura",
@@ -6539,8 +6539,8 @@
      "tipo": "dati",
      "livello": "applica",
      "minuti": 45,
-     "parole": 1023,
-     "autovalutazione": 177,
+     "parole": 1084,
+     "autovalutazione": 211,
      "esercizi": 3,
      "sezioni": [
       "perche",
@@ -6569,7 +6569,7 @@
      "tipo": "analogia",
      "livello": "base",
      "minuti": 35,
-     "parole": 1015,
+     "parole": 1020,
      "autovalutazione": 164,
      "esercizi": 3,
      "sezioni": [
@@ -6599,7 +6599,7 @@
      "tipo": "errore",
      "livello": "applica",
      "minuti": 40,
-     "parole": 1248,
+     "parole": 1252,
      "autovalutazione": 151,
      "esercizi": 3,
      "sezioni": [
@@ -6631,8 +6631,8 @@
      "tipo": "dialogo",
      "livello": "approfondisci",
      "minuti": 40,
-     "parole": 1138,
-     "autovalutazione": 163,
+     "parole": 1178,
+     "autovalutazione": 169,
      "esercizi": 3,
      "sezioni": [
       "sorokina",
@@ -6663,8 +6663,8 @@
      "tipo": "dimostrazione",
      "livello": "approfondisci",
      "minuti": 50,
-     "parole": 826,
-     "autovalutazione": 148,
+     "parole": 879,
+     "autovalutazione": 178,
      "esercizi": 3,
      "sezioni": [
       "partenza",
@@ -6694,8 +6694,8 @@
      "tipo": "caso",
      "livello": "applica",
      "minuti": 45,
-     "parole": 1184,
-     "autovalutazione": 160,
+     "parole": 1226,
+     "autovalutazione": 177,
      "esercizi": 3,
      "sezioni": [
       "formano",
@@ -6756,8 +6756,8 @@
      "tipo": "stima",
      "livello": "applica",
      "minuti": 40,
-     "parole": 1040,
-     "autovalutazione": 162,
+     "parole": 1050,
+     "autovalutazione": 165,
      "esercizi": 3,
      "sezioni": [
       "problema",
@@ -6787,7 +6787,7 @@
      "tipo": "scoperta",
      "livello": "base",
      "minuti": 35,
-     "parole": 1035,
+     "parole": 1061,
      "autovalutazione": 158,
      "esercizi": 3,
      "sezioni": [
@@ -6820,7 +6820,7 @@
      "tipo": "ponte",
      "livello": "base",
      "minuti": 35,
-     "parole": 717,
+     "parole": 721,
      "autovalutazione": 135,
      "esercizi": 3,
      "sezioni": [
@@ -6850,8 +6850,8 @@
      "tipo": "cronaca",
      "livello": "base",
      "minuti": 35,
-     "parole": 935,
-     "autovalutazione": 142,
+     "parole": 948,
+     "autovalutazione": 143,
      "esercizi": 3,
      "sezioni": [
       "posa",
@@ -6881,7 +6881,7 @@
      "tipo": "glossario",
      "livello": "base",
      "minuti": 30,
-     "parole": 725,
+     "parole": 733,
      "autovalutazione": 103,
      "esercizi": 3,
      "sezioni": [
@@ -6912,7 +6912,7 @@
      "tipo": "relazione",
      "livello": "approfondisci",
      "minuti": 45,
-     "parole": 698,
+     "parole": 711,
      "autovalutazione": 141,
      "esercizi": 3,
      "sezioni": [
@@ -6943,8 +6943,8 @@
      "tipo": "limiti",
      "livello": "approfondisci",
      "minuti": 45,
-     "parole": 1065,
-     "autovalutazione": 144,
+     "parole": 1093,
+     "autovalutazione": 171,
      "esercizi": 3,
      "sezioni": [
       "polimerasi",
@@ -6977,7 +6977,7 @@
      "tipo": "sintesi",
      "livello": "applica",
      "minuti": 35,
-     "parole": 761,
+     "parole": 768,
      "autovalutazione": 148,
      "esercizi": 3,
      "sezioni": [
@@ -7010,8 +7010,8 @@
      "tipo": "problemi",
      "livello": "applica",
      "minuti": 60,
-     "parole": 960,
-     "autovalutazione": 530,
+     "parole": 966,
+     "autovalutazione": 534,
      "esercizi": 14,
      "sezioni": [
       "dati",

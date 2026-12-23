@@ -42,10 +42,10 @@ $$C_n = 4 \times \left(1 + \frac{1}{2}\cdot\frac{5}{6}\right)^n = 4 \times 1{,}4
 | 0 | 4,0 | 4,0 | 100 % |
 | 1 | 6,0 | 5,67 | 94,4 % |
 | 2 | 9,0 | 8,03 | 89,2 % |
-| 3 | 13,5 | 11,4 | 84,3 % |
+| 3 | 13,5 | 11,4 | 84,2 % |
 | 4 | 20,3 | 16,1 | 79,6 % |
-| 5 | 30,4 | 22,8 | 75,2 % |
-| 6 | 45,6 | 32,3 | 70,9 % |
+| 5 | 30,4 | 22,8 | 75,1 % |
+| 6 | 45,6 | 32,3 | 71,0 % |
 
 L'ultima colonna cala di circa cinque punti per ciclo, e il suo andamento è geometrico con ragione 0,944.
 
@@ -62,7 +62,7 @@ La tabella riporta la media di sette gruppi.
 | 5 | 31,6 | 23,4 |
 | 6 | 47,3 | 33,1 |
 
-Gli scarti dal modello stanno entro il quattro per cento su tutte le righe, e la media di sette gruppi è molto più vicina alla previsione di qualunque gruppo singolo.
+Gli scarti dal modello stanno entro il cinque per cento su tutte le righe, e la media di sette gruppi è molto più vicina alla previsione di qualunque gruppo singolo.
 
 Il confronto è il punto didattico principale: il gruppo che ha ottenuto il totale più alto dopo sei cicli ne aveva 61, quello più basso 34, cioè uno scarto del trenta per cento attorno alla media.
 
@@ -92,12 +92,12 @@ L'esercitazione prosegue cambiando la regola: l'errore si verifica se esce uno o
 | Ciclo | Frazione corretta con errore 1/6 | Con errore 1/3 |
 |---|---|---|
 | 1 | 94,4 % | 88,9 % |
-| 3 | 84,3 % | 70,2 % |
-| 6 | 70,9 % | 49,3 % |
+| 3 | 84,2 % | 70,2 % |
+| 6 | 71,0 % | 49,3 % |
 | 10 | 56,5 % | 30,8 % |
 | 20 | 31,9 % | 9,5 % |
 
-Con errori doppi la frazione corretta scende sotto la metà in sei cicli invece che in venti, e con molti cicli i gettoni corretti diventano una minoranza trascurabile.
+Con errori doppi la frazione corretta scende sotto la metà in sei cicli invece che in tredici, e con molti cicli i gettoni corretti diventano una minoranza trascurabile.
 
 ## Il pezzo che manca {#manca}
 
@@ -168,11 +168,11 @@ $4 \times 1{,}5^{8} = 4 \times 25{,}6 = 102{,}5$ gettoni.
 ::: esercizio La frazione corretta [medio]
 Dopo quanti cicli la frazione corretta scende sotto il cinquanta per cento, con probabilità di errore un sesto?
 >>> soluzione
-La frazione segue $0{,}944^n$, quindi da $0{,}944^n = 0{,}5$ si ricava $n = \ln 0{,}5/\ln 0{,}944 = 12$ cicli.
+La frazione segue $0{,}944^n$, quindi da $0{,}944^n = 0{,}5$ si ricava $n = \ln 0{,}5/\ln 0{,}944 = 12$: dal tredicesimo ciclo in poi i gettoni corretti sono in minoranza.
 :::
 
 ::: esercizio La dispersione fra gruppi [avanzato]
 Spiegare perché la dispersione fra i gruppi è del trenta per cento, e come dipende dal numero di cicli.
 >>> soluzione
-Perché a ogni ciclo il numero di copie è una variabile binomiale con scarto relativo pari a un mezzo diviso la radice del numero di gettoni presenti. Gli scarti dei cicli successivi si compongono: un eccesso iniziale viene amplificato da tutti i cicli seguenti, perché la crescita è moltiplicativa.
+Perché a ogni ciclo il numero di copie è una variabile binomiale con scarto relativo pari a un mezzo diviso la radice del numero di gettoni presenti. Gli scarti dei cicli successivi si compongono: un eccesso iniziale viene amplificato da tutti i cicli seguenti, perché la crescita è moltiplicativa. Con quattro gettoni iniziali lo scarto arriva al ventotto per cento dopo sei cicli e si ferma attorno al ventinove, perché i cicli successivi partono da molti gettoni.
 :::

@@ -23,7 +23,7 @@ I quattordici problemi coprono l'intero capitolo in ordine di livello crescente.
 | gravità superficiale | {{g|2}} m/s², pari a {{gr|3}} volte quella terrestre |
 | pressione atmosferica | {{pBar|3}} bar |
 | anidride carbonica | {{co2p|1}} % |
-| temperatura media | {{Tc|1}} °C |
+| temperatura media globale | {{Tc|1}} °C |
 | durata del giorno | {{dayH|1}} h |
 | durata dell'anno | {{year|1}} giorni |
 
@@ -51,7 +51,7 @@ I problemi di questa raccolta si risolvono tutti con cinque relazioni, e riconos
 
 **Secondo passaggio.** Controllare le unità. Le velocità di copiatura si danno in nucleotidi al giorno, le durate in giorni locali oppure terrestri, e il pianeta ha un anno di {{year|1}} giorni terrestri.
 
-**Terzo passaggio.** Verificare l'ordine di grandezza prima di scrivere il risultato. Una frazione di copie esatte è sempre compresa fra zero e uno, una lunghezza di soglia è dell'ordine delle decine o delle centinaia, e una massa di libreria completa cresce talmente in fretta che oltre i sessanta nucleotidi supera qualunque confronto planetario.
+**Terzo passaggio.** Verificare l'ordine di grandezza prima di scrivere il risultato. Una frazione di copie esatte è sempre compresa fra zero e uno, una lunghezza di soglia è dell'ordine delle decine o delle centinaia, e una massa di libreria completa cresce talmente in fretta che a ottanta nucleotidi supera la massa di questo pianeta.
 
 **Quarto passaggio.** Nei problemi di livello avanzato, dichiarare le assunzioni. Il problema sulla lunghezza raggiungibile dalle vene richiede di assumere per quanti tempi di dimezzamento la reazione resti utile, e il risultato dipende da quella scelta.
 
@@ -96,9 +96,9 @@ Il fattore di concentrazione vale $100/0{,}8 = 125$, quindi la concentrazione fi
 :::
 
 ::: esercizio Crescita parabolica [medio]
-Un replicatore parabolico cresce come la radice quadrata del tempo. Se dopo 4 unità di tempo ha 20 molecole, quante ne ha dopo 25 unità?
+A tempi lunghi un replicatore parabolico cresce come il quadrato del tempo. Se dopo 4 unità di tempo ha 20 molecole, quante ne ha dopo 25 unità?
 >>> soluzione
-Il rapporto delle radici vale $\sqrt{25}/\sqrt{4} = 5/2$, quindi $20 \times 2{,}5 = 50$ molecole.
+Il rapporto dei quadrati vale $(25/4)^2 = 39$, quindi $20 \times 39 = 780$ molecole.
 :::
 
 ::: esercizio Funzionali attesi [medio]
@@ -126,9 +126,9 @@ Dalla soglia $L < \ln s/(1-q)$ segue $1-q < \ln 5/200 = 8{,}05\times10^{-3}$, qu
 :::
 
 ::: esercizio Dalla velocità alla lunghezza [avanzato]
-Nelle vene la copiatura procede a 0,13 nucleotidi al giorno e gli stampi decadono con tempo di dimezzamento di 240 giorni. Stimare la lunghezza massima raggiungibile.
+Nelle vene la copiatura procede a 0,13 nucleotidi al giorno e gli stampi decadono con tempo di dimezzamento di 160 giorni. Stimare la lunghezza massima raggiungibile.
 >>> soluzione
-La copiatura si arresta quando gli stampi si esauriscono. Assumendo che la reazione utile duri circa tre tempi di dimezzamento, cioè 720 giorni, dopo i quali resta un ottavo degli stampi, la lunghezza raggiungibile vale $0{,}13 \times 720 = 94$ nucleotidi.
+La copiatura si arresta quando gli stampi si esauriscono. Assumendo che la reazione utile duri circa tre tempi di dimezzamento, cioè 480 giorni, dopo i quali resta un ottavo degli stampi, la lunghezza raggiungibile vale $0{,}13 \times 480 = 62$ nucleotidi.
 :::
 
 ::: esercizio Il confronto fra ambienti [avanzato]
@@ -138,7 +138,7 @@ La soglia nelle vene vale $\ln 5/0{,}028 = 57$ nucleotidi, nelle fratture $\ln 5
 :::
 
 ::: esercizio Dalla libreria al pianeta [avanzato]
-Quale massa di RNA servirebbe per contenere una copia di ogni sequenza di 60 nucleotidi, e come si confronta con la massa dell'atmosfera di questo pianeta, pari a 2,4×10¹⁴ kg?
+Quale massa di RNA servirebbe per contenere una copia di ogni sequenza di 60 nucleotidi, e come si confronta con la massa dell'atmosfera di questo pianeta, pari a 9,5×10¹⁶ kg?
 >>> soluzione
-Le sequenze sono $4^{60} = 1{,}33\times10^{36}$. Ciascuna molecola ha massa $60 \times 320/(6{,}022\times10^{23}) = 3{,}19\times10^{-20}$ g, quindi la massa totale vale $1{,}33\times10^{36} \times 3{,}19\times10^{-20} = 4{,}2\times10^{16}$ g, cioè $4{,}2\times10^{13}$ kg. Il rapporto con la massa atmosferica vale $4{,}2\times10^{13}/2{,}4\times10^{14} = 0{,}18$, quindi una libreria completa di sessanta nucleotidi peserebbe circa un sesto dell'atmosfera: grande e non assurda, a differenza del caso dei cento nucleotidi, che supera di molti ordini di grandezza la massa della Galassia.
+Le sequenze sono $4^{60} = 1{,}33\times10^{36}$. Ciascuna molecola ha massa $60 \times 320/(6{,}022\times10^{23}) = 3{,}19\times10^{-20}$ g, quindi la massa totale vale $1{,}33\times10^{36} \times 3{,}19\times10^{-20} = 4{,}2\times10^{16}$ g, cioè $4{,}2\times10^{13}$ kg. Il rapporto con la massa atmosferica vale $4{,}2\times10^{13}/9{,}5\times10^{16} = 4{,}4\times10^{-4}$, quindi una libreria completa di sessanta nucleotidi peserebbe meno di mezzo millesimo dell'atmosfera, cioè quarantadue miliardi di tonnellate. Il caso dei cento nucleotidi è fuori scala: la libreria completa peserebbe più di quaranta milioni di Soli.
 :::

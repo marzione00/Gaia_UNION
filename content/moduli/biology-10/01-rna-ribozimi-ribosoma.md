@@ -7,7 +7,7 @@ livello: base
 minuti: 55
 luogo: colonia
 concetti: RNA; nucleotide; legame fosfodiesterico; appaiamento delle basi; forcina; ribozima; ribosoma; centro della peptidil transferasi; fossili molecolari; viroidi
-fonti: T. R. Cech et al., Cell 31, 147 (1982); N. Ban et al., Science 289, 905 (2000); W. Gilbert, Nature 319, 618 (1986); Libro della galassia, capitolo «Il mondo a RNA», sezioni L'RNA, una molecola con due mestieri, La scoperta dei ribozimi, Il ribosoma è un ribozima e Fossili molecolari
+fonti: K. Kruger et al., Cell 31, 147 (1982); N. Ban et al., Science 289, 905 (2000); W. Gilbert, Nature 319, 618 (1986); Libro della galassia, capitolo «Il mondo a RNA», sezioni L'RNA, una molecola con due mestieri, La scoperta dei ribozimi, Il ribosoma è un ribozima e Fossili molecolari
 c-gr: g/9.81
 ---
 
@@ -143,14 +143,14 @@ L'RNA compensa in tre modi, e ciascuno è documentato nei ribozimi noti.
 
 | Fattore di accelerazione tipico | Esempio |
 |---|---|
-| 10⁵-10⁶ | testa di martello, taglio della catena |
-| 10⁷ | ligasi di classe I selezionata in provetta |
-| 10¹¹ | ribosoma, formazione del legame peptidico |
+| 10⁵-10⁶ | testa di martello, forma minima |
+| 10⁷ | ligasi di classe I e ribosoma |
+| 10¹¹ | introne di gruppo I, taglio di un altro RNA |
 | 10¹⁷ | migliori enzimi proteici |
 
 Il divario fra la terza e la quarta riga, sei ordini di grandezza, misura quanto le proteine abbiano aggiunto.
 
-La terza riga è però notevole: la reazione centrale di tutta la biologia, la formazione del legame peptidico, è catalizzata da RNA con un'accelerazione di undici ordini di grandezza, quindi la modestia dell'RNA come catalizzatore ha un limite inferiore molto alto.
+Le due righe centrali sono però notevoli: un RNA naturale accelera una reazione di undici ordini di grandezza, e il ribosoma, con sette, forma tutti i legami peptidici della biosfera, quindi la modestia dell'RNA come catalizzatore ha un limite inferiore molto alto.
 
 ## Quanto sono veloci i ribozimi {#veloci}
 
@@ -158,25 +158,25 @@ Il confronto fra ribozimi ed enzimi proteici si misura con la costante catalitic
 
 | Catalizzatore | Natura | Reazioni al secondo |
 |---|---|---|
+| catalasi | proteina | 10⁷ |
 | anidrasi carbonica | proteina | 10⁶ |
-| catalasi | proteina | 4×10⁴ |
 | ribonucleasi A | proteina | 10³ |
 | ribosoma, formazione del legame peptidico | ribozima | 10-20 |
-| testa di martello, taglio | ribozima | 1 |
+| testa di martello completa, taglio | ribozima | 1 |
 | introne di gruppo I, autoescissione | ribozima | 0,1 |
 | ligasi di classe I | ribozima | 0,02 |
 
-Le proteine occupano le prime tre righe e superano i ribozimi di tre o sei ordini di grandezza, e la ragione è chimica: venti catene laterali diverse offrono una varietà di gruppi reattivi che quattro basi azotate non possono eguagliare.
+Le proteine occupano le prime tre righe e superano i ribozimi di un fattore compreso fra cinquanta e cinquecento milioni, e la ragione è chimica: venti catene laterali diverse offrono una varietà di gruppi reattivi che quattro basi azotate non possono eguagliare.
 
 Il confronto corretto non è però fra ribozimi ed enzimi, bensì fra ribozimi e reazione non catalizzata.
 
 | Reazione | Senza catalisi | Con il ribozima |
 |---|---|---|
 | taglio di un legame fosfodiesterico | 10⁻⁷ al secondo | 1 al secondo |
-| formazione del legame peptidico | 10⁻⁹ al secondo | 10 al secondo |
+| formazione del legame peptidico | 10⁻⁶ al secondo | 10 al secondo |
 | legatura di due frammenti di RNA | trascurabile | 0,02 al secondo |
 
-L'accelerazione è di sette o dieci ordini di grandezza, quindi i ribozimi sono catalizzatori mediocri rispetto alle proteine ed eccellenti rispetto al nulla.
+L'accelerazione è di circa sette ordini di grandezza, quindi i ribozimi sono catalizzatori mediocri rispetto alle proteine ed eccellenti rispetto al nulla.
 
 Il punto rilevante per l'ipotesi del mondo a RNA è il secondo confronto, perché la domanda storica riguarda ciò che poteva funzionare prima delle proteine invece di ciò che funziona meglio oggi.
 

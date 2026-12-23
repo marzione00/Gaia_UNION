@@ -7,7 +7,7 @@ livello: approfondisci
 minuti: 45
 luogo: raro:masso
 concetti: NASA working definition; limiting cases; habitable environment; water activity; phase diagram; properties of living things
-fonti: C. E. Cleland, C. F. Chyba, Defining “Life”, Origins of Life and Evolution of Biospheres 32 (2002) 387-393; S. A. Benner, Defining Life, Astrobiology 10 (2010) 1021-1030; C. Mariscal, W. F. Doolittle, Life and Life Only: A Radical Alternative to Life Definitionism, Synthese 197 (2020) 2975-2989; J. E. Hallsworth et al., Limits of Life in MgCl₂-Containing Environments: Chaotropicity Defines the Window, Environmental Microbiology 9 (2007) 801-813; Book of the galaxy, chapter “What life is”, sections “Definitions compared” and “The limits of the model”
+fonti: C. E. Cleland, C. F. Chyba, Defining “Life”, Origins of Life and Evolution of Biospheres 32 (2002) 387-393; S. A. Benner, Defining Life, Astrobiology 10 (2010) 1021-1030; C. Mariscal, W. F. Doolittle, Life and Life Only: A Radical Alternative to Life Definitionism, Synthese 197 (2020) 2975-2989; J. E. Hallsworth et al., Limits of Life in MgCl₂-Containing Environments: Chaotropicity Defines the Window, Environmental Microbiology 9 (2007) 801-813; Book of the galaxy, chapter “What life is”, sections “Definitions compared” and “Borderline cases”
 ---
 
 ## The problem of the single sample {#campione}

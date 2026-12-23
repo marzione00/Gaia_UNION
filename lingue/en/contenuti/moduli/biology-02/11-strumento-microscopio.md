@@ -7,7 +7,7 @@ livello: applica
 minuti: 40
 luogo: sito:stazione
 concetti: optical microscopy; electron microscopy; resolving power; orders of magnitude; cell theory
-fonti: E. Abbe, Beiträge zur Theorie des Mikroskops, Archiv für mikroskopische Anatomie 9 (1873) 413-468; E. Ruska, The Development of the Electron Microscope, Reviews of Modern Physics 59 (1987) 627-638; E. Betzig et al., Imaging Intracellular Fluorescent Proteins at Nanometer Resolution, Science 313 (2006) 1642-1645; B. Alberts et al., Molecular Biology of the Cell, 7th edition, Norton, 2022, chapters 1, 9 and 11; Book of the galaxy, chapter “Cells, scale and surface”, section “Seeing cells”
+fonti: E. Abbe, Beiträge zur Theorie des Mikroskops, Archiv für mikroskopische Anatomie 9 (1873) 413-468; E. Ruska, The Development of the Electron Microscope, Reviews of Modern Physics 59 (1987) 627-638; E. Betzig et al., Imaging Intracellular Fluorescent Proteins at Nanometer Resolution, Science 313 (2006) 1642-1645; B. Alberts et al., Molecular Biology of the Cell, 7th edition, Norton, 2022, chapters 1, 9 and 11; Book of the galaxy, chapter “Cells, scale and surface”, section “A scale of sizes”
 ---
 
 ## The diffraction limit {#diffrazione}

@@ -1,13 +1,13 @@
 ---
 id: m15
 titolo: Quarta stagione sulla piana orientale
-sottotitolo: Ventidue giorni di campo, 275 cicli e un risultato inatteso
+sottotitolo: Ventidue giorni di campo, diciannove cicli e un risultato inatteso
 tipo: cronaca
 livello: base
 minuti: 35
 luogo: sito:spedizione
 concetti: copiatura su stampo; precisione di copiatura; nucleotidi attivati; spazio delle sequenze
-fonti: Diario di campo del programma sull'RNA, quarta stagione; J. Attwater et al., Nature Communications 1, 76 (2010); Libro della galassia, capitolo «Il mondo a RNA», sezione Esperimenti sul campo
+fonti: Diario di campo del programma sull'RNA, quarta stagione; J. Attwater et al., Nature Communications 1, 76 (2010); Libro della galassia, capitolo «Il mondo a RNA», sezione Ribozimi che copiano l'RNA
 c-gr: g/9.81
 ---
 
@@ -21,10 +21,10 @@ La squadra dispose quarantotto campioni in sei fratture, a profondità comprese 
 
 | Profondità | Campioni | Escursione termica locale |
 |---|---|---|
-| 20 cm | 12 | 24 °C |
-| 60 cm | 12 | 11 °C |
-| 120 cm | 12 | 3,5 °C |
-| 180 cm | 12 | 0,8 °C |
+| 20 cm | 12 | 9,3 °C |
+| 60 cm | 12 | 1,0 °C |
+| 120 cm | 12 | 0,04 °C |
+| 180 cm | 12 | minore di 0,01 °C |
 
 La diminuzione dell'escursione con la profondità segue l'attenuazione dell'onda termica nel suolo, e serviva a ottenere quattro regimi di ciclaggio diversi con una posa sola.
 
@@ -32,7 +32,7 @@ Con una gravità di {{g|2}} metri al secondo quadrato, pari a {{gr|3}} volte que
 
 ## Sesto giorno: il primo prelievo {#primo}
 
-Dopo cinque cicli la copiatura era già misurabile nei campioni a venti centimetri, e invisibile negli altri.
+Dopo cinque cicli la copiatura era già misurabile nei campioni a venti centimetri, e appena percettibile negli altri.
 
 | Profondità | Lunghezza media copiata al sesto giorno |
 |---|---|
@@ -55,17 +55,17 @@ I campioni a venti centimetri persero il ciclaggio, e il diario registra la deci
 | giorni 11-14, tempesta | 1 |
 | giorni 15-22 | 8 |
 
-I tre periodi diedero una serie con una pausa al centro, e il confronto fra la lunghezza copiata prima e dopo la pausa mostrò che la reazione riparte più lentamente di come si era fermata. Dopo la tempesta la crescita riprese a un ritmo inferiore del trenta per cento, segno che una parte degli stampi si era degradata durante i quattro giorni di sosta.
+I tre periodi diedero una serie con una pausa al centro, e il confronto fra la lunghezza copiata prima e dopo la pausa mostrò che la reazione riparte più lentamente di come si era fermata. Dopo la tempesta la crescita riprese a un ritmo inferiore del trenta per cento, segno che una parte dei nucleotidi attivati si era idrolizzata durante i quattro giorni di sosta.
 
 ## Diciottesimo giorno: il risultato inatteso {#inatteso}
 
-Un campione a centoventi centimetri, che avrebbe dovuto mostrare copiatura minima, presentò la lunghezza più alta dell'intera serie.
+Un campione a centoventi centimetri, che avrebbe dovuto mostrare copiatura minima, presentò la lunghezza media più alta dell'intera serie.
 
-| Campione | Profondità | Lunghezza copiata | Nota |
+| Campione | Profondità | Lunghezza media copiata | Nota |
 |---|---|---|---|
-| 31 | 120 cm | 29 | anomalo |
+| 31 | 120 cm | 16 | anomalo |
 | media a 120 cm | 120 cm | 4,8 | atteso |
-| media a 20 cm | 20 cm | 21 | atteso |
+| media a 20 cm | 20 cm | 13 | atteso |
 
 L'esame del sito mostrò che il campione 31 si trovava accanto a una vena di salamoia concentrata, che lo manteneva in condizione eutettica permanente.
 
@@ -80,11 +80,11 @@ Il diario annota che l'anomalia ha cambiato il piano della quinta stagione, spos
 | campioni posati | 48 |
 | campioni recuperati | 45 |
 | cicli massimi completati | 19 |
-| lunghezza massima copiata | 29 |
+| lunghezza massima di una singola copia | 29 |
 | giorni persi per tempesta | 4 |
 | risultato principale | la concentrazione conta più del ciclaggio |
 
-I tre campioni perduti erano nella frattura più profonda, dove un crollo parziale li ha sepolti sotto due metri di detriti.
+I tre campioni perduti erano nella frattura più profonda, dove un crollo parziale li ha sepolti sotto quasi due metri di detriti.
 
 Il registro delle copie riporta il giudizio della squadra: una stagione mediocre nei numeri previsti e utile per quelli imprevisti.
 
@@ -108,7 +108,7 @@ La polvere depositata sui campioni superficiali ne ha modificato il comportament
 |---|---|---|---|
 | superficiale, coperto | 0,24 | 0,11 | da +6 a +13 °C |
 | superficiale, pulito | 0,24 | 0,24 | +6 °C |
-| interrato a 60 cm | non applicabile | non applicabile | −9 °C |
+| interrato a 60 cm | non applicabile | non applicabile | −13 °C |
 
 La prima riga descrive un effetto che il diario registra come imprevisto e utile: i campioni coperti di polvere hanno raggiunto temperature più alte, quindi hanno copiato più in fretta durante i giorni successivi alla tempesta, compensando in parte la pausa.
 
@@ -127,7 +127,7 @@ Perché l'escursione termica si attenua con la profondità, quindi quei campioni
 ::: esercizio La ripresa dopo la pausa [medio]
 Perché dopo la tempesta la crescita riprese più lenta?
 >>> soluzione
-Perché durante i quattro giorni senza ciclaggio gli stampi hanno continuato a degradarsi senza che la copiatura procedesse, quindi alla ripresa ne restavano meno e la velocità risultò inferiore del trenta per cento.
+Perché durante i quattro giorni senza ciclaggio i nucleotidi attivati hanno continuato a idrolizzarsi senza che la copiatura procedesse, quindi alla ripresa ne restavano meno e la velocità risultò inferiore del trenta per cento.
 :::
 
 ::: esercizio Il campione anomalo [avanzato]

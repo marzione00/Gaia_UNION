@@ -126,13 +126,13 @@ $$\frac{dN}{dt} = k\sqrt{N} \quad \Longrightarrow \quad N(t) = \left(\sqrt{N_0} 
 
 | Tempo (unità di 2/k) | Esponenziale con la stessa velocità iniziale | Parabolica |
 |---|---|---|
-| 1 | 2,72 | 4,0 |
-| 2 | 7,39 | 9,0 |
-| 5 | 148 | 36 |
-| 10 | 2,2×10⁴ | 121 |
-| 20 | 4,9×10⁸ | 441 |
+| 1 | 7,39 | 4,0 |
+| 2 | 54,6 | 9,0 |
+| 5 | 2,2×10⁴ | 36 |
+| 10 | 4,9×10⁸ | 121 |
+| 20 | 2,4×10¹⁷ | 441 |
 
-Nelle prime righe la parabolica è persino più veloce, e dalla terza in poi l'esponenziale la supera di ordini di grandezza.
+L'esponenziale è avanti già alla prima riga, e il divario cresce fino a superare i quattordici ordini di grandezza nell'ultima.
 
 ## Perché la differenza decide l'evoluzione {#decide}
 
@@ -146,7 +146,7 @@ La ragione è aritmetica: con crescita parabolica il rapporto fra due popolazion
 |---|---|---|
 | esponenziale | diverge | il più veloce vince |
 | parabolica | tende a una costante | coesistenza |
-| sublineare in generale | tende a una costante | coesistenza |
+| più lenta dell'esponenziale, in generale | tende a una costante | coesistenza |
 
 Un sistema chimico che si copia senza liberare i propri prodotti è quindi incapace di evoluzione darwiniana.
 
@@ -158,20 +158,20 @@ Il registro delle copie annota che questo è il criterio con cui il laboratorio 
 
 Il terzo ostacolo della tabella merita un conto, perché è quello che nessuna chimica ha superato.
 
-Una doppia elica di RNA di venti coppie di basi ha un'energia di appaiamento di circa meno 130 chilojoule per mole, quindi la sua costante di dissociazione a venticinque gradi vale
+Una doppia elica di RNA di venti coppie di basi ha un'energia libera di appaiamento di circa meno 160 chilojoule per mole a trentasette gradi, quindi la sua costante di dissociazione vale
 
-$$K_d = e^{-130\,000/(8{,}314 \times 298)} = 1{,}6\times10^{-23} \ \text{mol/L} ,$$
+$$K_d = e^{-160\,000/(8{,}314 \times 310)} = 1{,}1\times10^{-27} \ \text{mol/L} ,$$
 
 cioè la coppia resta unita in qualunque condizione realistica.
 
-Scaldare la separa: la temperatura di fusione di un'elica di venti coppie, in soluzione salina, sta attorno ai sessanta gradi.
+Scaldare la separa: la temperatura di fusione di un'elica di venti coppie, in soluzione salina, sta attorno ai settantacinque gradi.
 
 Il problema compare al raffreddamento.
 
 | Processo | Tempo caratteristico |
 |---|---|
-| riappaiamento di due filamenti complementari a 1 µmol/L | 30 s |
-| riappaiamento a 1 mmol/L | 30 ms |
+| riappaiamento di due filamenti complementari a 1 µmol/L | 1 s |
+| riappaiamento a 1 mmol/L | 1 ms |
 | aggiunta di un nucleotide attivato su stampo | 10-60 min |
 | copiatura di venti nucleotidi | ore o giorni |
 
@@ -197,16 +197,16 @@ La separazione di una doppia elica richiede di rompere gli appaiamenti, e il cos
 | una G con C e una A con U | −2,2 kcal/mol |
 | due coppie A con U | −1,1 kcal/mol |
 
-Per una doppia elica di venti coppie con metà G e C, il totale vale circa −44 kcal/mol, cioè −184 kJ/mol.
+Per una doppia elica di venti coppie con metà G e C, si sommano diciannove contributi, in media di −2,2 kcal/mol, e il costo di avvio dell'elica ne toglie circa 4: il totale vale circa −38 kcal/mol, cioè i −160 kJ/mol usati sopra.
 
-La temperatura a cui metà delle molecole si separa si stima dalla relazione fra entalpia ed entropia di appaiamento, e per sequenze corte cresce di circa cinque gradi ogni cinque coppie aggiunte.
+La temperatura a cui metà delle molecole si separa si stima dalla relazione fra entalpia ed entropia di appaiamento, e cresce in fretta per le sequenze corte e sempre più lentamente per quelle lunghe. I valori valgono per filamenti a 1 µmol/L in una soluzione salina a 0,1 mol/L.
 
 | Lunghezza dell'elica | Temperatura di separazione, stima |
 |---|---|
-| 10 coppie | 35 °C |
-| 20 coppie | 58 °C |
-| 30 coppie | 68 °C |
-| 50 coppie | 76 °C |
+| 10 coppie | 46 °C |
+| 20 coppie | 74 °C |
+| 30 coppie | 84 °C |
+| 50 coppie | 91 °C |
 
 La seconda colonna spiega perché la copiatura su stampo si ferma: appena la copia supera una ventina di nucleotidi, separarla richiede temperature che idrolizzano i nucleotidi attivati rimasti in soluzione.
 

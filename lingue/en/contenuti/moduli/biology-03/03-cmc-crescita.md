@@ -7,7 +7,7 @@ livello: approfondisci
 minuti: 55
 luogo: base
 concetti: critical micelle concentration; fatty acids; phospholipids; vesicle; growth and division of vesicles; protocell
-fonti: I. A. Chen, P. Walde, From Self-Assembled Vesicles to Protocells, Cold Spring Harbor Perspectives in Biology 2 (2010) a002170; I. A. Chen, J. W. Szostak, Membrane Growth Can Generate a Transmembrane pH Gradient in Fatty Acid Vesicles, PNAS 101 (2004) 7965-7970; P. Walde, Surfactant Assemblies and Their Various Possible Roles for the Origin(s) of Life, Origins of Life and Evolution of Biospheres 36 (2006) 109-150; J. N. Israelachvili, Intermolecular and Surface Forces, 3rd edition, Academic Press, 2011, chapters 19 and 20; Book of the galaxy, chapter “Membranes and protocells”, sections “The critical concentration” and “Growing and dividing without proteins”
+fonti: I. A. Chen, P. Walde, From Self-Assembled Vesicles to Protocells, Cold Spring Harbor Perspectives in Biology 2 (2010) a002170; I. A. Chen, J. W. Szostak, Membrane Growth Can Generate a Transmembrane pH Gradient in Fatty Acid Vesicles, PNAS 101 (2004) 7965-7970; P. Walde, Surfactant Assemblies and Their Various Possible Roles for the Origin(s) of Life, Origins of Life and Evolution of Biospheres 36 (2006) 109-150; J. N. Israelachvili, Intermolecular and Surface Forces, 3rd edition, Academic Press, 2011, chapters 19 and 20; Book of the galaxy, chapter “Membranes and protocells”, sections “Micelles, bilayers and vesicles” and “Growing and dividing without proteins”
 ---
 
 ## The threshold {#soglia}

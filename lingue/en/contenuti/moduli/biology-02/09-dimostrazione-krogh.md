@@ -7,7 +7,7 @@ livello: approfondisci
 minuti: 50
 luogo: raro:camini
 concetti: diffusion; Fick's law; Krogh's critical radius; size limit; surface-to-volume ratio
-fonti: A. Krogh, The Number and Distribution of Capillaries in Muscles, Journal of Physiology 52 (1919) 409-415; H. C. Berg, Random Walks in Biology, Princeton University Press, 1993, chapters 1 and 2; S. Vogel, Life in Moving Fluids, 2nd edition, Princeton University Press, 1994, chapter 5; B. Alberts et al., Molecular Biology of the Cell, 7th edition, Norton, 2022, chapters 1 and 11; Book of the galaxy, chapter “Cells, scale and surface”, section “The maximum size of an organism without circulation”
+fonti: A. Krogh, The Number and Distribution of Capillaries in Muscles, Journal of Physiology 52 (1919) 409-415; H. C. Berg, Random Walks in Biology, Princeton University Press, 1993, chapters 1 and 2; S. Vogel, Life in Moving Fluids, 2nd edition, Princeton University Press, 1994, chapter 5; B. Alberts et al., Molecular Biology of the Cell, 7th edition, Norton, 2022, chapters 1 and 11; Book of the galaxy, chapter “Cells, scale and surface”, section “Diffusion: why cells are small”
 ---
 
 ## The problem {#problema}

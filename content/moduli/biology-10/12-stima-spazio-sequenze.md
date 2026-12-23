@@ -7,7 +7,7 @@ livello: applica
 minuti: 40
 luogo: minore:meteorite
 concetti: spazio delle sequenze; aptamero; evoluzione in provetta; ribozima polimerasi
-fonti: D. S. Wilson, J. W. Szostak, Annual Review of Biochemistry 68, 611 (1999); J. Attwater et al., Nature Chemistry 5, 1011 (2013); Libro della galassia, capitolo «Il mondo a RNA», sezione Lo spazio delle sequenze
+fonti: D. S. Wilson, J. W. Szostak, Annual Review of Biochemistry 68, 611 (1999); J. Attwater et al., Nature Chemistry 5, 1011 (2013); Libro della galassia, capitolo «Il mondo a RNA», sezione L'evoluzione in provetta
 c-gr: g/9.81
 ---
 
@@ -36,9 +36,9 @@ $$m = 1{,}6\times10^{60} \times 5{,}3\times10^{-20}\ \text{g} = 8{,}5\times10^{4
 | Sole | 2,0×10³⁰ kg |
 | Via Lattea in stelle | 2,4×10⁴¹ kg |
 
-La prima riga vale un quarto di milionesimo della massa stellare della Galassia, quindi un campionamento completo è fuori discussione per qualunque lunghezza interessante.
+La prima riga vale più di quaranta milioni di Soli, cioè un terzo di millesimo della massa stellare della Galassia, quindi un campionamento completo è fuori discussione per qualunque lunghezza interessante.
 
-Il frammento di meteorite, in questo confronto, corrisponde a $7{,}5\times10^{24}$ molecole di RNA, cioè a una libreria dieci miliardi di volte più grande di quella del laboratorio e comunque infinitesima rispetto allo spazio.
+Il frammento di meteorite, in questo confronto, corrisponde a $7{,}5\times10^{24}$ molecole di RNA, cioè a una libreria venticinque miliardi di volte più grande di quella del laboratorio e comunque infinitesima rispetto allo spazio.
 
 ## Seconda stima: la densità dei funzionali {#densita}
 
@@ -140,7 +140,7 @@ Lena Vogt osserva che la stima inverte la gerarchia abituale dei problemi: la ra
 ::: esercizio La libreria completa [base]
 Quante molecole servirebbero per avere una copia di ogni sequenza di 40 nucleotidi?
 >>> soluzione
-$4^{40} = 1{,}2\times10^{24}$ molecole, cioè circa due moli: fattibile in linea di principio, con una massa di circa venticinque grammi.
+$4^{40} = 1{,}2\times10^{24}$ molecole, cioè circa due moli, con una massa di circa ventisei chilogrammi: fattibile in linea di principio, su scala industriale.
 :::
 
 ::: esercizio I funzionali attesi [medio]

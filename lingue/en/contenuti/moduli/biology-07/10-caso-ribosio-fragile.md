@@ -7,7 +7,7 @@ livello: applica
 minuti: 45
 luogo: raro:masso
 concetti: ribose; borate; Arrhenius law; half-life; formose reaction
-fonti: R. Larralde, M. P. Robertson, S. L. Miller, PNAS 92, 8158 (1995); A. Ricardo et al., Science 303, 196 (2004); Book of the galaxy, chapter “Miller-Urey and prebiotic synthesis”, section “Ribose, a fragile molecule”
+fonti: R. Larralde, M. P. Robertson, S. L. Miller, PNAS 92, 8158 (1995); A. Ricardo et al., Science 303, 196 (2004); Book of the galaxy, chapter “Miller-Urey and prebiotic synthesis”, section “Sugars: the formose reaction”
 c-gr: g/9.81
 ---
 
