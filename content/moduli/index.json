@@ -2913,8 +2913,8 @@
      "I moduli partono dalla formazione del sistema e dalla classificazione dei meteoriti, passano alle condriti carbonacee e alle molecole organiche che contengono, alle comete e alle missioni che ne hanno riportato campioni. Seguono il rapporto fra deuterio e idrogeno, che traccia l'origine dell'acqua, la datazione radiometrica e la stima dell'apporto di materia organica. Il percorso si chiude con quattordici problemi su tre livelli."
     ]
    },
-   "parole": 22477,
-   "autovalutazione": 3645,
+   "parole": 22624,
+   "autovalutazione": 3668,
    "moduli": [
     {
      "id": "m01",
@@ -2923,7 +2923,7 @@
      "tipo": "capitolo",
      "livello": "base",
      "minuti": 55,
-     "parole": 1660,
+     "parole": 1664,
      "autovalutazione": 183,
      "esercizi": 4,
      "sezioni": [
@@ -2962,8 +2962,8 @@
      "tipo": "capitolo",
      "livello": "applica",
      "minuti": 50,
-     "parole": 1583,
-     "autovalutazione": 169,
+     "parole": 1589,
+     "autovalutazione": 170,
      "esercizi": 4,
      "sezioni": [
       "caduta",
@@ -2998,7 +2998,7 @@
      "tipo": "capitolo",
      "livello": "approfondisci",
      "minuti": 55,
-     "parole": 1753,
+     "parole": 1750,
      "autovalutazione": 209,
      "esercizi": 4,
      "sezioni": [
@@ -3035,8 +3035,8 @@
      "tipo": "esperimento",
      "livello": "base",
      "minuti": 45,
-     "parole": 829,
-     "autovalutazione": 178,
+     "parole": 841,
+     "autovalutazione": 180,
      "esercizi": 4,
      "sezioni": [
       "principio",
@@ -3067,7 +3067,7 @@
      "tipo": "dati",
      "livello": "applica",
      "minuti": 45,
-     "parole": 1067,
+     "parole": 1081,
      "autovalutazione": 169,
      "esercizi": 4,
      "sezioni": [
@@ -3101,7 +3101,7 @@
      "tipo": "analogia",
      "livello": "base",
      "minuti": 40,
-     "parole": 1187,
+     "parole": 1186,
      "autovalutazione": 189,
      "esercizi": 4,
      "sezioni": [
@@ -3135,7 +3135,7 @@
      "tipo": "errore",
      "livello": "applica",
      "minuti": 45,
-     "parole": 1278,
+     "parole": 1289,
      "autovalutazione": 174,
      "esercizi": 4,
      "sezioni": [
@@ -3169,7 +3169,7 @@
      "tipo": "dialogo",
      "livello": "applica",
      "minuti": 40,
-     "parole": 1073,
+     "parole": 1075,
      "autovalutazione": 166,
      "esercizi": 4,
      "sezioni": [
@@ -3202,8 +3202,8 @@
      "tipo": "dimostrazione",
      "livello": "approfondisci",
      "minuti": 50,
-     "parole": 1132,
-     "autovalutazione": 184,
+     "parole": 1150,
+     "autovalutazione": 195,
      "esercizi": 4,
      "sezioni": [
       "partenza",
@@ -3235,7 +3235,7 @@
      "tipo": "caso",
      "livello": "applica",
      "minuti": 45,
-     "parole": 1244,
+     "parole": 1247,
      "autovalutazione": 159,
      "esercizi": 4,
      "sezioni": [
@@ -3270,7 +3270,7 @@
      "tipo": "strumento",
      "livello": "applica",
      "minuti": 40,
-     "parole": 1105,
+     "parole": 1103,
      "autovalutazione": 149,
      "esercizi": 4,
      "sezioni": [
@@ -3303,7 +3303,7 @@
      "tipo": "stima",
      "livello": "applica",
      "minuti": 45,
-     "parole": 1097,
+     "parole": 1125,
      "autovalutazione": 144,
      "esercizi": 4,
      "sezioni": [
@@ -3336,7 +3336,7 @@
      "tipo": "scoperta",
      "livello": "base",
      "minuti": 40,
-     "parole": 760,
+     "parole": 786,
      "autovalutazione": 127,
      "esercizi": 3,
      "sezioni": [
@@ -3368,8 +3368,8 @@
      "tipo": "ponte",
      "livello": "approfondisci",
      "minuti": 50,
-     "parole": 929,
-     "autovalutazione": 195,
+     "parole": 932,
+     "autovalutazione": 196,
      "esercizi": 4,
      "sezioni": [
       "principio",
@@ -3432,7 +3432,7 @@
      "tipo": "glossario",
      "livello": "base",
      "minuti": 30,
-     "parole": 1092,
+     "parole": 1093,
      "autovalutazione": 131,
      "esercizi": 3,
      "sezioni": [
@@ -3482,7 +3482,7 @@
      "tipo": "relazione",
      "livello": "approfondisci",
      "minuti": 50,
-     "parole": 1214,
+     "parole": 1230,
      "autovalutazione": 161,
      "esercizi": 4,
      "sezioni": [
@@ -3518,8 +3518,8 @@
      "tipo": "limiti",
      "livello": "approfondisci",
      "minuti": 45,
-     "parole": 1260,
-     "autovalutazione": 173,
+     "parole": 1261,
+     "autovalutazione": 175,
      "esercizi": 4,
      "sezioni": [
       "bene",
@@ -3554,7 +3554,7 @@
      "tipo": "sintesi",
      "livello": "base",
      "minuti": 30,
-     "parole": 753,
+     "parole": 755,
      "autovalutazione": 165,
      "esercizi": 3,
      "sezioni": [
@@ -3593,8 +3593,8 @@
      "tipo": "problemi",
      "livello": "applica",
      "minuti": 60,
-     "parole": 558,
-     "autovalutazione": 435,
+     "parole": 564,
+     "autovalutazione": 441,
      "esercizi": 14,
      "sezioni": [
       "dati",

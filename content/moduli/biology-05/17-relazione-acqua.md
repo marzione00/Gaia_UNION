@@ -7,7 +7,7 @@ livello: approfondisci
 minuti: 50
 luogo: raro:travertino
 concetti: rapporto fra deuterio e idrogeno; origine dell'acqua; condriti carbonacee; comete; disco protoplanetario
-fonti: C. M. O. Alexander e altri, The Provenances of Asteroids and Their Contributions to the Volatile Inventories of the Terrestrial Planets, Science 337 (2012) 721-723; A. Morbidelli e altri, Source Regions and Timescales for the Delivery of Water to the Earth, Meteoritics and Planetary Science 35 (2000) 1309-1320; K. Altwegg e altri, 67P/Churyumov-Gerasimenko, a Jupiter Family Comet with a High D/H Ratio, Science 347 (2015) 1261952; G. Faure, T. M. Mensing, Isotopes: Principles and Applications, 3ª edizione, Wiley, 2005, capitoli 10 e 16; H. Lammer e altri, Origin and Loss of Nebula-Captured Hydrogen Envelopes, Astronomy and Astrophysics Review 26 (2018) 2; Libro della galassia, capitolo «Meteoriti, comete e campioni di asteroidi», sezione «Il deuterio e l'origine dell'acqua terrestre»
+fonti: C. M. O. Alexander e altri, The Provenances of Asteroids and Their Contributions to the Volatile Inventories of the Terrestrial Planets, Science 337 (2012) 721-723; A. Morbidelli e altri, Source Regions and Timescales for the Delivery of Water to the Earth, Meteoritics and Planetary Science 35 (2000) 1309-1320; K. Altwegg e altri, 67P/Churyumov-Gerasimenko, a Jupiter Family Comet with a High D/H Ratio, Science 347 (2015) 1261952; G. Faure, T. M. Mensing, Isotopes: Principles and Applications, 3ª edizione, Wiley, 2005, capitoli 10 e 16; H. Lammer e altri, Origin and Evolution of the Atmospheres of Early Venus, Earth and Mars, Astronomy and Astrophysics Review 26 (2018) 2; Libro della galassia, capitolo «Meteoriti, comete e campioni di asteroidi», sezione «Il deuterio e l'origine dell'acqua terrestre»
 c-gr: g/9.81
 ---
 
@@ -27,7 +27,7 @@ Il problema si attenua considerando che la linea della neve si sposta durante l'
 
 Il rapporto fra deuterio e idrogeno atteso per l'acqua condensata localmente in quelle condizioni vale fra 0,3 e 0,8 volte dieci alla meno quattro.
 
-Il valore misurato, 1,52, è due o cinque volte maggiore, quindi l'ipotesi locale non basta da sola.
+Il valore misurato, 1,52, è da due a cinque volte maggiore, quindi l'ipotesi locale non basta da sola.
 
 ## Seconda ipotesi: consegna da corpi carbonacei {#carbonacei}
 
@@ -117,36 +117,36 @@ La relazione confronta l'acqua di {{pianeta}} con quella dei tre candidati, usan
 
 | Serbatoio | D/H (×10⁻⁴) | Rapporto con l'acqua del pianeta |
 |---|---|---|
-| acqua di superficie del pianeta | 2,24 | 1,00 |
-| condriti carbonacee dell'archivio | 1,96 | 0,88 |
-| comete misurate dalla sonda | 3,85 | 1,72 |
-| nebulosa primordiale (stimata) | 0,21 | 0,09 |
+| acqua delle sorgenti del pianeta | 1,52 | 1,00 |
+| condriti carbonacee dell'archivio | 1,41 | 0,93 |
+| comete misurate dalla sonda | 3,85 | 2,53 |
+| nebulosa primordiale (stimata) | 0,21 | 0,14 |
 
-Le carbonacee stanno a meno del dodici per cento di distanza, le comete a settantadue, la nebulosa a un fattore dieci.
+Le carbonacee stanno a meno dell'otto per cento di distanza, le comete a un fattore due e mezzo, la nebulosa a un fattore sette.
 
-La conclusione aritmetica è che le carbonacee bastano da sole, le comete da sole darebbero un valore troppo alto, e la nebulosa da sola uno troppo basso.
+La conclusione aritmetica è che le carbonacee bastano quasi da sole, le comete da sole darebbero un valore troppo alto, e la nebulosa da sola uno troppo basso.
 
 Una miscela di carbonacee e comete che riproduca il valore osservato richiede una frazione cometaria
 
-$$f = \frac{2{,}24 - 1{,}96}{3{,}85 - 1{,}96} = 0{,}148 ,$$
+$$f = \frac{1{,}52 - 1{,}41}{3{,}85 - 1{,}41} = 0{,}045 ,$$
 
-cioè il quindici per cento.
+cioè il quattro e mezzo per cento, come nel conto precedente.
 
-Il valore è compatibile con le stime dinamiche, che danno fra il cinque e il venti per cento.
+Il valore è compatibile con le stime dinamiche, che danno meno del dieci per cento.
 
 ## I limiti del ragionamento isotopico {#limitiiso}
 
 La relazione dedica una sezione ai limiti, perché il calcolo precedente nasconde tre assunzioni.
 
-**Prima assunzione: l'acqua del pianeta non è frazionata.** La fuga preferenziale dell'idrogeno leggero arricchisce il residuo in deuterio, quindi l'acqua primordiale aveva un D/H minore di quello misurato oggi. La correzione dipende dalla massa d'acqua perduta, che nessuno conosce.
+**Prima assunzione: l'acqua del pianeta non è frazionata.** La fuga preferenziale dell'idrogeno leggero arricchisce il residuo in deuterio, quindi l'acqua primordiale aveva un D/H minore di quello misurato oggi. La correzione dipende dalla massa d'acqua perduta, che è nota soltanto per stima.
 
-**Seconda assunzione: i campioni sono rappresentativi.** Le diciannove famiglie dell'archivio hanno D/H fra 1,4 e 2,8, quindi il valore medio di 1,96 nasconde una dispersione del quaranta per cento.
+**Seconda assunzione: i campioni sono rappresentativi.** Le diciannove famiglie dell'archivio hanno D/H fra 1,18 e 1,93, quindi il valore medio di 1,41 nasconde scarti che arrivano quasi al quaranta per cento.
 
 **Terza assunzione: due sorgenti bastano.** Con tre sorgenti, qualunque valore osservato si riproduce con infinite combinazioni, quindi il calcolo perde potere.
 
 Solveig Aamodt riassume il problema dicendo che un singolo numero non distingue più di due sorgenti, e che per andare oltre servono altri traccianti: gli isotopi dell'azoto, quelli dei gas nobili, il rapporto fra acqua e carbonio.
 
-La relazione chiude chiedendo che la prossima missione misuri l'azoto, perché è il tracciante che separa meglio comete e carbonacee.
+La relazione chiude chiedendo che la prossima missione misuri l'azoto delle comete, perché è il tracciante che separa meglio comete e carbonacee.
 
 ## Domande {#esercizi}
 

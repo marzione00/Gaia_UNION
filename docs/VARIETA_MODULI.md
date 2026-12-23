@@ -6,14 +6,14 @@ Il programma dei moduli chiede venti moduli per pianeta scritti per quel pianeta
 
 ## Quanto è grande il programma
 
-I 125 pianeti con moduli portano 2365 moduli e 2.870.257 parole, di cui 427.246 nell'autovalutazione (15%), con 8539 esercizi e domande di controllo, 19.004 sezioni e 102.890 minuti di lavoro dichiarati. Le 30 aree della galassia hanno tutte almeno un pianeta con moduli.
+I 125 pianeti con moduli portano 2365 moduli e 2.870.404 parole, di cui 427.269 nell'autovalutazione (15%), con 8539 esercizi e domande di controllo, 19.004 sezioni e 102.890 minuti di lavoro dichiarati. Le 30 aree della galassia hanno tutte almeno un pianeta con moduli.
 
 | Disciplina | Pianeti | Moduli | Parole | Autovalutazione | Esercizi | Concetti distinti |
 |---|---:|---:|---:|---:|---:|---:|
 | Matematica | 25 | 450 | 559.260 | 14% | 1702 | 466 |
 | Fisica | 40 | 720 | 895.564 | 14% | 2658 | 597 |
 | Chimica | 25 | 497 | 571.890 | 15% | 1639 | 437 |
-| Biologia | 35 | 698 | 843.543 | 17% | 2540 | 711 |
+| Biologia | 35 | 698 | 843.690 | 17% | 2540 | 711 |
 
 ## Nessun pianeta scritto come un altro
 
@@ -123,7 +123,7 @@ Parole del modulo più corto e del più lungo nell'ultima colonna.
 | 77. Cellule, scala e superficie | Biologia | 20 | 18 | 22.745 | 17% | 87 | 20 | 19 | 672 / 2031 |
 | 78. Membrane e protocellule | Biologia | 20 | 18 | 22.532 | 16% | 87 | 20 | 19 | 668 / 1897 |
 | 79. Elementi e molecole della vita nello spazio | Biologia | 20 | 18 | 22.467 | 16% | 87 | 20 | 19 | 605 / 1862 |
-| 80. Meteoriti, comete e campioni di asteroidi | Biologia | 20 | 18 | 22.477 | 16% | 87 | 20 | 19 | 558 / 1753 |
+| 80. Meteoriti, comete e campioni di asteroidi | Biologia | 20 | 18 | 22.624 | 16% | 87 | 20 | 19 | 564 / 1750 |
 | 81. Chiralità e omochiralità | Biologia | 20 | 18 | 24.739 | 17% | 71 | 24 | 19 | 735 / 2304 |
 | 82. Miller-Urey e la sintesi prebiotica | Biologia | 20 | 18 | 22.462 | 16% | 71 | 24 | 19 | 777 / 1689 |
 | 83. Energia, enzimi e catalisi | Biologia | 20 | 18 | 22.884 | 17% | 71 | 30 | 19 | 868 / 1967 |

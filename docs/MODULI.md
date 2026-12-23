@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.870.257 parole, di cui 427.246 negli esercizi e nelle domande di autovalutazione (15%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.870.404 parole, di cui 427.269 negli esercizi e nelle domande di autovalutazione (15%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -10,7 +10,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 77. Cellule, scala e superficie | 20 | 18 | 6 | 22.745 | 17% | 87 | 895 |
 | 78. Membrane e protocellule | 20 | 18 | 6 | 22.532 | 16% | 87 | 895 |
 | 79. Elementi e molecole della vita nello spazio | 20 | 18 | 6 | 22.467 | 16% | 87 | 900 |
-| 80. Meteoriti, comete e campioni di asteroidi | 20 | 18 | 6 | 22.477 | 16% | 87 | 900 |
+| 80. Meteoriti, comete e campioni di asteroidi | 20 | 18 | 6 | 22.624 | 16% | 87 | 900 |
 | 81. Chiralità e omochiralità | 20 | 18 | 6 | 24.739 | 17% | 71 | 895 |
 | 82. Miller-Urey e la sintesi prebiotica | 20 | 18 | 6 | 22.462 | 16% | 71 | 900 |
 | 83. Energia, enzimi e catalisi | 20 | 18 | 6 | 22.884 | 17% | 71 | 905 |
@@ -256,26 +256,26 @@ Concetti: disco protoplanetario; condrule; accrezione; differenziazione; classif
 
 | N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
 |---:|---|---|---|---:|---:|---:|---|
-| 01 | Come nasce un sistema, e che cosa ne resta | Capitolo di campo | Base | 55 | 1660 | 183 | Portus Molo |
-| 02 | Le condriti carbonacee | Capitolo di campo | Applica | 50 | 1583 | 169 | base delle stazioni |
-| 03 | Comete, campioni riportati e l'acqua | Capitolo di campo | Approfondisci | 55 | 1753 | 209 | base delle stazioni |
-| 04 | Cercare micrometeoriti | Esperimento sul campo | Base | 45 | 829 | 178 | Domus vitreae Mois |
-| 05 | L'inventario delle cadute | Lettura di dati | Applica | 45 | 1067 | 169 | Bolis Duora |
-| 06 | I meteoriti come archivio | Analogia guidata | Base | 40 | 1187 | 189 | Arcus Dasil |
-| 07 | Gli amminoacidi che venivano dalle mani | Errore del colono | Applica | 45 | 1278 | 174 | Excubitorium Marra |
-| 08 | Cometa, asteroide, meteorite, meteora | Dialogo | Applica | 40 | 1073 | 166 | Statio tempestatum Lilo |
-| 09 | Perché il deuterio si concentra nel freddo | Dimostrazione | Approfondisci | 50 | 1132 | 184 | Scaturigo Beda |
-| 10 | Il masso di settecento chili | Caso della colonia | Applica | 45 | 1244 | 159 | Saxum Silvel |
-| 11 | Lo spettrometro di massa | Biografia di uno strumento | Applica | 40 | 1105 | 149 | Excubitorium Moten |
-| 12 | Quanto cade ogni anno | Stima di Fermi | Applica | 45 | 1097 | 144 | Lapis Besa |
-| 13 | Da Chladni a Rosetta | Storia di una scoperta | Base | 40 | 760 | 127 | Cippus Begi |
-| 14 | Gli orologi delle rocce | Ponte fra discipline | Approfondisci | 50 | 929 | 195 | Silva lapidea Zabe |
+| 01 | Come nasce un sistema, e che cosa ne resta | Capitolo di campo | Base | 55 | 1664 | 183 | Portus Molo |
+| 02 | Le condriti carbonacee | Capitolo di campo | Applica | 50 | 1589 | 170 | base delle stazioni |
+| 03 | Comete, campioni riportati e l'acqua | Capitolo di campo | Approfondisci | 55 | 1750 | 209 | base delle stazioni |
+| 04 | Cercare micrometeoriti | Esperimento sul campo | Base | 45 | 841 | 180 | Domus vitreae Mois |
+| 05 | L'inventario delle cadute | Lettura di dati | Applica | 45 | 1081 | 169 | Bolis Duora |
+| 06 | I meteoriti come archivio | Analogia guidata | Base | 40 | 1186 | 189 | Arcus Dasil |
+| 07 | Gli amminoacidi che venivano dalle mani | Errore del colono | Applica | 45 | 1289 | 174 | Excubitorium Marra |
+| 08 | Cometa, asteroide, meteorite, meteora | Dialogo | Applica | 40 | 1075 | 166 | Statio tempestatum Lilo |
+| 09 | Perché il deuterio si concentra nel freddo | Dimostrazione | Approfondisci | 50 | 1150 | 195 | Scaturigo Beda |
+| 10 | Il masso di settecento chili | Caso della colonia | Applica | 45 | 1247 | 159 | Saxum Silvel |
+| 11 | Lo spettrometro di massa | Biografia di uno strumento | Applica | 40 | 1103 | 149 | Excubitorium Moten |
+| 12 | Quanto cade ogni anno | Stima di Fermi | Applica | 45 | 1125 | 144 | Lapis Besa |
+| 13 | Da Chladni a Rosetta | Storia di una scoperta | Base | 40 | 786 | 127 | Cippus Begi |
+| 14 | Gli orologi delle rocce | Ponte fra discipline | Approfondisci | 50 | 932 | 196 | Silva lapidea Zabe |
 | 15 | La caduta del dodicesimo anno | Cronaca della colonia | Applica | 40 | 903 | 185 | Castrum primae expeditionis |
-| 16 | Glossario dei corpi minori | Glossario ragionato | Base | 30 | 1092 | 131 | Terebra Beda |
-| 17 | Da dove viene l'acqua di questo pianeta | Relazione di campo | Approfondisci | 50 | 1214 | 161 | Scalae Ulda |
-| 18 | I limiti di un archivio di pietre | Modello e limiti | Approfondisci | 45 | 1260 | 173 | Monolithus Rinsil |
-| 19 | Sintesi del capitolo | Sintesi | Base | 30 | 753 | 165 | Vena Befen |
-| 20 | Problemi su meteoriti e comete | Banca di problemi | Applica | 60 | 558 | 435 | Naufragium Paora |
+| 16 | Glossario dei corpi minori | Glossario ragionato | Base | 30 | 1093 | 131 | Terebra Beda |
+| 17 | Da dove viene l'acqua di questo pianeta | Relazione di campo | Approfondisci | 50 | 1230 | 161 | Scalae Ulda |
+| 18 | I limiti di un archivio di pietre | Modello e limiti | Approfondisci | 45 | 1261 | 175 | Monolithus Rinsil |
+| 19 | Sintesi del capitolo | Sintesi | Base | 30 | 755 | 165 | Vena Befen |
+| 20 | Problemi su meteoriti e comete | Banca di problemi | Applica | 60 | 564 | 441 | Naufragium Paora |
 
 ## 81. Chiralità e omochiralità
 

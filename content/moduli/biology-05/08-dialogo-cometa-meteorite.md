@@ -1,7 +1,7 @@
 ---
 id: m08
 titolo: Cometa, asteroide, meteorite, meteora
-sottotitolo: Un dialogo per rimettere in ordine quattro parole
+sottotitolo: Un dialogo per rimettere in ordine cinque parole
 tipo: dialogo
 livello: applica
 minuti: 40
@@ -10,7 +10,7 @@ concetti: comete; nucleo cometario; classificazione dei meteoriti; micrometeorit
 fonti: A. N. Krot e altri, Classification of Meteorites, in Treatise on Geochemistry, 2ª edizione, Elsevier, 2014, volume 1, capitolo 1.1; D. Brownlee e altri, Comet 81P/Wild 2 Under a Microscope, Science 314 (2006) 1711-1716; IAU, Definitions of Terms in Meteor Astronomy, 2017; Libro della galassia, capitolo «Meteoriti, comete e campioni di asteroidi», sezione «Le comete»
 ---
 
-## Le quattro parole {#parole}
+## Le cinque parole {#parole}
 
 **Studente.** Nei rapporti leggo cometa, asteroide, meteoroide, meteora e meteorite, e la distinzione mi sfugge.
 
@@ -123,7 +123,7 @@ Il conto dinamico basato sulle popolazioni attuali sottostima quindi il contribu
 
 La correzione richiede di stimare quanti degli asteroidi attuali siano comete estinte, e le stime variano fra il due e il dieci per cento della popolazione che interseca l'orbita del pianeta.
 
-Con il valore alto, il contributo di corpi di origine ghiacciata raddoppierebbe rispetto alla stima della relazione, e la frazione cometaria del quindici per cento diventerebbe trenta.
+Con il valore alto, il contributo di corpi di origine ghiacciata raddoppierebbe rispetto alla stima della relazione, e la frazione cometaria del quattro e mezzo per cento diventerebbe nove.
 
 Il dialogo si chiude senza accordo, e il registro annota che il disaccordo riguarda numeri misurabili, quindi è risolvibile in linea di principio.
 

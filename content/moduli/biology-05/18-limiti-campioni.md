@@ -38,7 +38,7 @@ Ogni filtro favorisce i materiali resistenti, e tutti e quattro agiscono nella s
 
 Un meteorite arriva senza indirizzo.
 
-L'orbita è nota per una trentina di casi terrestri e per tre casi su questo pianeta, tutti con cadute osservate da più stazioni.
+L'orbita è nota per poche decine di casi terrestri e per tre casi su questo pianeta, tutti con cadute osservate da più stazioni.
 
 Per tutti gli altri la provenienza si deduce dallo spettro di riflessione e dalla composizione isotopica, con incertezze notevoli.
 
@@ -59,9 +59,9 @@ Ogni meteorite trovato è stato alterato, e il grado si misura con scale apposit
 | W4 | metallo completamente ossidato | analisi organiche inattendibili |
 | W5-W6 | silicati alterati | soltanto classificazione |
 
-L'archivio di {{colonia}} ha, su 118 condriti carbonacee, undici esemplari a W0 o W1, e l'analisi organica si fa soltanto su quelli.
+L'archivio di {{colonia}} ha, su 118 condriti carbonacee, dodici esemplari a W0 o W1, e l'analisi organica si fa soltanto su quelli.
 
-Il materiale utile è quindi il nove per cento del raccolto, e questo moltiplica per undici il costo effettivo di ogni analisi.
+Il materiale utile è quindi il dieci per cento del raccolto, e questo moltiplica per dieci il costo effettivo di ogni analisi.
 
 ## Quarto limite: il campione del corpo parentale {#parentale}
 
@@ -91,7 +91,7 @@ Solveig Aamodt riassume in tre punti.
 
 **L'archivio è inaffidabile per le proporzioni.** Qualunque statistica sulla popolazione degli asteroidi costruita sui meteoriti è distorta, e la correzione richiede dati indipendenti.
 
-**L'archivio e le missioni sono complementari.** Le missioni danno pochi grammi con provenienza nota e senza alterazione; l'archivio dà tonnellate senza provenienza e con alterazione.
+**L'archivio e le missioni sono complementari.** Le missioni danno pochi grammi con provenienza nota e senza alterazione; l'archivio dà centinaia di chilogrammi senza provenienza e con alterazione.
 
 La conclusione pratica, che il registro delle cadute riporta, è che una missione di ritorno di campioni verso un asteroide carbonaceo di questo sistema sarebbe il singolo investimento scientifico più produttivo della colonia.
 
@@ -111,12 +111,12 @@ Un elenco delle assenze è più istruttivo di uno delle presenze, perché mostra
 
 | Materiale | Presente nell'archivio | Perché manca o abbonda |
 |---|---|---|
-| condriti ordinarie | 1 594 esemplari | resistenti, numerose, facili da riconoscere |
+| condriti ordinarie | 1 994 esemplari | resistenti, numerose, facili da riconoscere |
 | carbonacee di grado 2 | 44 esemplari | fragili, scure, difficili da trovare |
 | carbonacee di grado 1 | 0 | si disgregano nell'atmosfera |
 | ghiaccio cometario | 0 | sublima durante la discesa |
 | materiale interstellare puro | 0 | diluito nei grani presolari, meno di 0,1 % |
-| campioni di corpi grandi differenziati | 11 | pochi corpi, espulsione difficile |
+| campioni di corpi differenziati | 165 | pochi corpi, espulsione difficile |
 | materiale dalla fascia esterna | 0 riconosciuto | la dinamica non lo porta qui |
 
 Le quattro righe con zero sono quelle che contano, perché indicano categorie fisicamente esistenti e assenti dalla collezione.
@@ -133,7 +133,7 @@ Il flusso che arriva è filtrato tre volte: dalla dinamica, che seleziona le orb
 
 Correggere per i tre filtri è possibile in linea di principio e difficile in pratica, perché ciascuno richiede un modello.
 
-Casimir Nowak, che insegna la materia, nota che questo è il motivo per cui il modulo rimanda l'archivio alla fine. Chi studia i meteoriti deve sapere prima di tutto che cosa i meteoriti non sono.
+Casimir Nowak, che insegna la materia, nota che questo è il motivo per cui il capitolo insiste sui limiti. Chi studia i meteoriti deve sapere prima di tutto che cosa i meteoriti non sono.
 
 La frase che il registro delle cadute riporta come conclusione è che la collezione misura la storia del suo pianeta quanto la storia del sistema.
 
@@ -145,16 +145,16 @@ Quali passaggi distorcono la composizione dell'archivio?
 L'espulsione dal corpo parentale, l'erosione durante il viaggio, la disintegrazione all'ingresso in atmosfera e l'alterazione al suolo. Tutti e quattro favoriscono i materiali resistenti.
 :::
 
-::: esercizio Il nove per cento [avanzato]
-Perché soltanto undici condriti carbonacee su 118 sono utilizzabili per le analisi organiche?
+::: esercizio Il dieci per cento [avanzato]
+Perché soltanto dodici condriti carbonacee su 118 sono utilizzabili per le analisi organiche?
 >>> soluzione
-Perché l'alterazione terrestre oltre il grado W1 compromette il profilo dei composti solubili. Soltanto gli esemplari a W0 o W1 danno risultati attendibili, e sono il nove per cento del raccolto.
+Perché l'alterazione terrestre oltre il grado W1 compromette il profilo dei composti solubili. Soltanto gli esemplari a W0 o W1 danno risultati attendibili, e sono il dieci per cento del raccolto.
 :::
 
 ::: esercizio La complementarità [medio]
 Perché archivio e missioni sono complementari?
 >>> soluzione
-Perché l'archivio fornisce tonnellate di materiale senza provenienza nota e alterato, mentre una missione fornisce pochi grammi con provenienza nota e senza alterazione. Ciascuno copre il limite dell'altro.
+Perché l'archivio fornisce centinaia di chilogrammi di materiale senza provenienza nota e alterato, mentre una missione fornisce pochi grammi con provenienza nota e senza alterazione. Ciascuno copre il limite dell'altro.
 :::
 
 ::: esercizio L'asimmetria temporale [avanzato]

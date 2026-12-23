@@ -42,7 +42,7 @@ Il valore sembra piccolo e basta, perché entra in un esponenziale.
 
 Si consideri la reazione di scambio fra due specie che contengono idrogeno:
 
-$$\mathrm{HDO} + \mathrm{H_2} \rightleftharpoons \mathrm{H_2O} + \mathrm{HD} .$$
+$$\mathrm{HD} + \mathrm{H_2O} \rightleftharpoons \mathrm{HDO} + \mathrm{H_2} .$$
 
 La costante di equilibrio vale
 
@@ -70,11 +70,11 @@ Il conto precedente descrive l'equilibrio, e a dieci kelvin le reazioni di scamb
 
 Il frazionamento osservato nelle nubi è quindi cinetico invece che di equilibrio, e il meccanismo è diverso.
 
-Lo ione $\mathrm{H_3^+}$ reagisce con il deuterio molecolare dando $\mathrm{H_2D^+}$, e la reazione inversa richiede un'energia di 232 kelvin, che a dieci kelvin è proibitiva.
+Lo ione $\mathrm{H_3^+}$ reagisce con l'idrogeno deuterato HD dando $\mathrm{H_2D^+}$, e la reazione inversa richiede un'energia di 232 kelvin, che a dieci kelvin è proibitiva.
 
 Il risultato è che lo ione deuterato si accumula, e cede il proprio deuterio a tutto quello che incontra.
 
-Il frazionamento che ne risulta è ancora più forte di quello di equilibrio, e spiega gli arricchimenti di un fattore mille osservati in alcune molecole delle nubi fredde.
+Il frazionamento che ne risulta resta molto sotto il valore teorico di equilibrio, ed è comunque enorme: spiega gli arricchimenti di un fattore mille osservati in alcune molecole delle nubi fredde.
 
 ## Il tracciante {#tracciante}
 
@@ -103,7 +103,7 @@ La differenza dell'otto per cento richiede una spiegazione, e il modulo sulla re
 
 La seconda ipotesi è quantificabile. Un pianeta che perde atmosfera perde preferenzialmente l'idrogeno leggero, quindi il rapporto residuo cresce nel tempo.
 
-Un aumento dell'otto per cento corrisponde, con i modelli di fuga, a una perdita di circa il quindici per cento dell'inventario iniziale d'acqua.
+Un aumento dell'otto per cento corrisponde, con i modelli di fuga, a una perdita di circa il ventidue per cento dell'inventario iniziale d'acqua.
 
 Il valore è plausibile per questo pianeta, e il modulo sulla relazione lo confronta con altri indizi.
 
@@ -125,11 +125,11 @@ dove per l'acqua i coefficienti valgono $A = 24\,844$, $B = -76{,}248$ e $C = 0{
 | 350 | 1,038 | 3,8 % |
 | 400 | 1,017 | 1,7 % |
 
-L'arricchimento diminuisce al crescere della temperatura, e tende a uno ad alta temperatura.
+L'arricchimento diminuisce al crescere della temperatura, e il fattore tende a uno ad alta temperatura.
 
 La ragione fisica è che il frazionamento dipende dalla differenza di energia di punto zero fra le molecole leggere e pesanti, mentre l'energia termica cresce con la temperatura: quando l'energia termica domina, la differenza diventa irrilevante.
 
-A {{T|0}} kelvin, la temperatura media della superficie di {{pianeta}}, il fattore vale 1,088, e questo è il valore usato nel calcolo del modulo.
+A {{T|0}} kelvin, la temperatura media della superficie di {{pianeta}}, il fattore vale 1,088, e questo è il valore atteso fra acqua e vapore in equilibrio.
 
 ## Perché il termometro funziona al contrario {#contrario}
 
@@ -137,15 +137,15 @@ Il risultato sorprendente del ragionamento è che il frazionamento misurato perm
 
 Se si misurano i rapporti D/H di due fasi in equilibrio, il loro rapporto dà $\alpha$, e invertendo la relazione si ottiene $T$.
 
-Per il campione discusso, con $\alpha = 1{,}072$ misurato fra l'acqua inclusa nei minerali idrati e quella dei minerali anidri adiacenti, la temperatura risulta
+Per il campione discusso, con $\alpha = 1{,}072$ misurato fra l'acqua e il vapore rimasti nelle inclusioni fluide dei minerali idrati, la temperatura risulta
 
-$$T \approx 304 \ \text{K} ,$$
+$$T \approx 305 \ \text{K} ,$$
 
-cioè trentun gradi.
+cioè trentadue gradi.
 
 L'alterazione acquosa del corpo parentale è quindi avvenuta attorno a quella temperatura, un valore coerente con quanto si ricava dagli isotopi dell'ossigeno sugli stessi campioni.
 
-La coerenza fra due termometri indipendenti è la verifica che rende credibile il metodo, e Jun-ho Pak la indica come l'esempio migliore di quanto gli isotopi possano dire su eventi avvenuti miliardi di anni fa su un corpo che non esiste più.
+La coerenza fra due termometri indipendenti è la verifica che rende credibile il metodo, e Solveig Aamodt la indica come l'esempio migliore di quanto gli isotopi possano dire su eventi avvenuti miliardi di anni fa su un corpo che non esiste più.
 
 ## Domande {#esercizi}
 
@@ -162,9 +162,9 @@ $\sqrt{\mu_{\mathrm{OH}}/\mu_{\mathrm{OD}}} = \sqrt{0{,}948/1{,}789} = 0{,}728$,
 :::
 
 ::: esercizio Il frazionamento cinetico [avanzato]
-Perché nelle nubi fredde il frazionamento supera quello di equilibrio?
+Perché nelle nubi fredde il frazionamento è cinetico invece che di equilibrio?
 >>> soluzione
-Perché lo ione $\mathrm{H_2D^+}$ si forma facilmente e la reazione inversa richiede 232 kelvin di energia, proibitiva a dieci kelvin. Lo ione deuterato si accumula e cede deuterio a tutto quello che incontra.
+Perché a dieci kelvin gli scambi diretti sono troppo lenti. Lo ione $\mathrm{H_2D^+}$ si forma facilmente e la reazione inversa richiede 232 kelvin di energia, proibitiva a dieci kelvin. Lo ione deuterato si accumula e cede deuterio a tutto quello che incontra.
 :::
 
 ::: esercizio La perdita di atmosfera [avanzato]

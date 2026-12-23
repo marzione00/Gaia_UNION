@@ -54,7 +54,7 @@ L'isocrona è insieme una misura e un controllo: se i punti non si allineano, il
 | rubidio-stronzio | 48,8 miliardi | oltre 10 milioni | rocce crostali |
 | potassio-argon | 1,25 miliardi | oltre 100 000 anni | vulcaniti |
 | alluminio 26-magnesio 26 | 0,717 milioni | primi milioni di anni del sistema | condrule, inclusioni refrattarie |
-| afnio-tungsteno | 8,9 milioni | primi decine di milioni | differenziazione dei corpi |
+| afnio-tungsteno | 8,9 milioni | prime decine di milioni | differenziazione dei corpi |
 
 Le ultime due righe sono quelle che interessano la cosmochimica.
 
@@ -81,7 +81,7 @@ Due osservazioni, che Bruno Esposito sottolinea.
 
 **I corpi differenziati sono più antichi dei corpi primitivi.** Sembra un paradosso e ha una spiegazione semplice. Un corpo che si forma prima contiene più alluminio 26, quindi si scalda di più e fonde. I corpi formatisi tardi hanno perso la sorgente di calore e sono rimasti freddi.
 
-**Tutto avviene in pochi milioni di anni.** La costruzione dei corpi di un sistema planetario occupa meno di un millesimo della sua storia successiva.
+**Tutto avviene in pochi milioni di anni.** La costruzione dei corpi di un sistema planetario occupa circa un millesimo della sua storia successiva.
 
 ## Il giacimento di fossili {#fossili}
 
@@ -95,7 +95,7 @@ $$v = \frac{280}{5\times10^{7}} = 5{,}6\times10^{-6} \ \text{m/anno} ,$$
 
 cioè 5,6 micrometri all'anno.
 
-Il valore è confrontabile con quello delle stromatoliti terrestri, che crescono fra uno e cento micrometri all'anno.
+Il valore è confrontabile con quello delle stromatoliti terrestri, che sul lungo periodo crescono fra uno e cento micrometri all'anno.
 
 Il collegamento con il capitolo è che la stessa fisica nucleare data una meteorite di quattro miliardi e mezzo di anni e uno strato sedimentario di due, con metodi diversi scelti secondo l'intervallo.
 
@@ -126,7 +126,7 @@ Perché il suo prodotto di decadimento, il magnesio 26, resta in eccesso dove l'
 ::: esercizio Il paradosso dei differenziati [avanzato]
 Perché i corpi fusi sono più antichi di quelli primitivi?
 >>> soluzione
-Perché il calore veniva dal decadimento dell'alluminio 26, che ha un tempo di dimezzamento di 717 000 anni. Un corpo formatosi presto ne conteneva abbastanza da fondere; uno formatosi dopo tre milioni di anni ne aveva un sedicesimo e restava freddo.
+Perché il calore veniva dal decadimento dell'alluminio 26, che ha un tempo di dimezzamento di 717 000 anni. Un corpo formatosi presto ne conteneva abbastanza da fondere; uno formatosi dopo tre milioni di anni ne aveva circa un diciottesimo e restava freddo.
 :::
 
 ::: esercizio I due orologi [medio]

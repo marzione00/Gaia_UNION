@@ -29,7 +29,7 @@ Il flusso di polvere si misura in tre modi indipendenti sulla Terra: i crateri s
 
 I tre metodi concordano su $4\times10^{7}$ chilogrammi all'anno.
 
-Per {{pianeta}} valgono le correzioni del capitolo precedente, e la relazione completa dà un flusso di $2{,}7\times10^{6}$ chilogrammi all'anno, cioè 2 700 tonnellate.
+Per {{pianeta}} valgono le correzioni del capitolo precedente, con una in più: la polvere di questo sistema è circa ottanta volte più rada, perché il vento della nana rossa la fa cadere in fretta sulla stella. Il flusso risulta di $2{,}7\times10^{6}$ chilogrammi all'anno, cioè 2 700 tonnellate.
 
 La superficie del pianeta vale $4\pi R^2 = 3{,}60\times10^{8}$ chilometri quadrati, quindi il flusso per unità di superficie è di 7,5 microgrammi per metro quadrato all'anno.
 
@@ -43,7 +43,7 @@ $$N = 2{,}2\times10^{-4} \times 3{,}60\times10^{8} = 7{,}9\times10^{4} \ \text{c
 
 cioè circa duecentodiciassette al giorno.
 
-La massa media per caduta, dall'archivio, vale 384 grammi, quindi la massa totale è di $3{,}0\times10^{4}$ chilogrammi all'anno, cioè trenta tonnellate.
+La massa media per caduta, dall'archivio, vale 392 grammi, quindi la massa totale è di $3{,}1\times10^{4}$ chilogrammi all'anno, cioè trentuno tonnellate.
 
 Il confronto con la polvere è istruttivo: i meteoriti portano l'uno per cento della massa che porta la polvere.
 
@@ -73,12 +73,12 @@ Il valore è confrontabile con quello della polvere, e la differenza è che arri
 | Scala | Massa (kg/anno) | Regolarità | Carbonio organico sopravvissuto (kg/anno) |
 |---|---|---|---|
 | polvere | 2,7×10⁶ | continua | 2,0×10⁴ |
-| meteoriti | 3,0×10⁴ | quasi continua | 4,5×10² |
+| meteoriti | 3,1×10⁴ | quasi continua | circa 50 |
 | corpi grandi | 1,3×10⁶ | episodica | sotto 10² |
 
 L'ultima colonna richiede le frazioni di carbonio organico e di sopravvivenza che il capitolo precedente ha stabilito.
 
-La polvere domina la consegna di materiale organico, con il novantotto per cento del totale.
+La polvere domina la consegna di materiale organico, con oltre il novantanove per cento del totale.
 
 Il risultato giustifica l'attenzione del capitolo precedente alla polvere, e spiega perché gli impatti grandi contino poco per la chimica prebiotica.
 
@@ -92,7 +92,7 @@ Solveig Aamodt chiede tre controlli, e il secondo è quello che corregge.
 
 Una prova condotta nel settimo anno, seminando quaranta pietre scure di massa nota in un'area e ripassandola con la procedura standard, ne ha ritrovate ventisei, cioè il sessantacinque per cento.
 
-Il flusso corretto vale quindi $2{,}2\times10^{-4}/0{,}65 = 3{,}4\times10^{-4}$ cadute per chilometro quadrato all'anno, e la massa sale a quarantasei tonnellate.
+Il flusso corretto vale quindi $2{,}2\times10^{-4}/0{,}65 = 3{,}4\times10^{-4}$ cadute per chilometro quadrato all'anno, e la massa sale a quarantotto tonnellate.
 
 **Il terzo riguarda la rappresentatività dell'area.** Gli 840 chilometri quadrati battuti stanno tutti attorno alla colonia, e la loro superficie è particolarmente favorevole alla conservazione.
 
@@ -108,17 +108,17 @@ La condizione si scrive
 
 $$\rho_0 H \frac{A}{m} \approx 1 ,$$
 
-con $H$ l'altezza di scala dell'atmosfera, che per {{pianeta}} vale 11,4 chilometri, e $\rho_0$ la densità alla superficie, 7,6 chilogrammi per metro cubo.
+con $H$ l'altezza di scala dell'atmosfera, che per {{pianeta}} vale 9,7 chilometri, e $\rho_0$ la densità alla superficie, 6,7 chilogrammi per metro cubo.
 
-Per un corpo sferico di raggio $r$ e densità 3 000 chilogrammi per metro cubo, $A/m = 3/(4\rho_c r)$, quindi la condizione diventa
+Per un corpo sferico di raggio $r$ e densità 2 250 chilogrammi per metro cubo, tipica dei corpi porosi, $A/m = 3/(4\rho_c r)$, quindi la condizione diventa
 
-$$r \approx \frac{3\rho_0 H}{4\rho_c} = \frac{3 \times 7{,}6 \times 1{,}14\times10^{4}}{4 \times 3\,000} = 21{,}7 \ \text{m} .$$
+$$r \approx \frac{3\rho_0 H}{4\rho_c} = \frac{3 \times 6{,}7 \times 9{,}7\times10^{3}}{4 \times 2\,250} = 21{,}7 \ \text{m} .$$
 
 Un corpo di raggio molto minore di ventidue metri viene frenato quasi completamente; uno molto maggiore arriva a velocità quasi cosmica.
 
-Il valore terrestre, con densità 1,2 e altezza di scala 8,5 chilometri, è di 2,6 metri.
+Il valore terrestre, con densità 1,2 e altezza di scala 8,5 chilometri, è di 3,4 metri.
 
-L'atmosfera di questo pianeta protegge quindi fino a dimensioni otto volte maggiori, e questa è la ragione del numero insolito di meteoriti interi dell'archivio.
+L'atmosfera di questo pianeta protegge quindi fino a dimensioni sei volte maggiori, e questa è la ragione del numero insolito di meteoriti interi dell'archivio.
 
 ## Il conto dei crateri {#crateri}
 

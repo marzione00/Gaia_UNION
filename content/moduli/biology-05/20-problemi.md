@@ -88,9 +88,9 @@ $V = \frac{4}{3}\pi (1{,}9\times10^{-4})^3 = 2{,}87\times10^{-11}$ m³, quindi $
 :::
 
 ::: esercizio Il numero di condrule [medio]
-Quante condrule contiene un meteorite di 712 kg che ne è fatto per il 55 % in volume, con densità media 3 000 kg/m³?
+Quante condrule contiene un meteorite di 712 kg che ne è fatto per il 28 % in volume, con densità media 3 000 kg/m³?
 >>> soluzione
-Il volume vale $712/3\,000 = 0{,}237$ m³, di cui il 55 per cento è $0{,}131$ m³. Dividendo per il volume di una condrula, $2{,}87\times10^{-11}$ m³, si ottengono $4{,}6\times10^{9}$ condrule.
+Il volume vale $712/3\,000 = 0{,}237$ m³, di cui il 28 per cento è $0{,}0664$ m³. Dividendo per il volume di una condrula, $2{,}87\times10^{-11}$ m³, si ottengono $2{,}3\times10^{9}$ condrule.
 :::
 
 ::: esercizio La velocità di alterazione [medio]
@@ -100,9 +100,9 @@ Il fronte deve percorrere 4 centimetri, cioè $4\times10^{4}$ micrometri, quindi
 :::
 
 ::: esercizio La consegna organica [avanzato]
-Con 2 700 t/anno di polvere al 3 % di carbonio organico e il 9 % di sopravvivenza, quanto carbonio organico arriva ogni anno?
+Con 2 700 t/anno di polvere al 7,5 % di carbonio organico e il 9 % di sopravvivenza, quanto carbonio organico arriva ogni anno?
 >>> soluzione
-$2{,}7\times10^{6} \times 0{,}03 \times 0{,}09 = 7{,}3\times10^{3}$ chilogrammi all'anno.
+$2{,}7\times10^{6} \times 0{,}075 \times 0{,}09 = 1{,}8\times10^{4}$ chilogrammi all'anno.
 :::
 
 ::: esercizio Il frazionamento di fuga [avanzato]
@@ -112,7 +112,7 @@ $R/R_0 = (M/M_0)^{f-1} = 0{,}60^{-0{,}4} = 1{,}23$, cioè del ventitré per cent
 :::
 
 ::: esercizio Due classi, due letture [medio]
-Un frammento contiene ferro metallico e nessun minerale idrato. È una condrite carbonacea?
+Un frammento contiene ferro metallico e nessun minerale idrato. È una condrite carbonacea ricca di acqua?
 >>> soluzione
-No. Le condriti carbonacee alterate hanno perso il ferro metallico e contengono minerali idrati. La presenza del primo e l'assenza dei secondi indicano una condrite ordinaria o un corpo differenziato.
+No. Le condriti carbonacee ricche di acqua hanno perso il ferro metallico e contengono minerali idrati. La presenza del primo e l'assenza dei secondi indicano una condrite ordinaria o un corpo differenziato.
 :::

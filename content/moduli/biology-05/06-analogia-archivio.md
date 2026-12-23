@@ -65,23 +65,23 @@ Tre differenze, e la seconda è quella importante.
 
 Ogni filtro favorisce i corpi resistenti, quindi l'archivio sovrarappresenta le condriti ordinarie e le ferrose, e sottorappresenta il materiale fragile.
 
-**I documenti si leggono una volta sola.** Molte analisi distruggono il campione, e questo è il motivo della regola delle tre parti che il modulo sui capitoli ha citato.
+**I documenti si leggono una volta sola.** Molte analisi distruggono il campione, e questo è il motivo della regola delle tre parti che il secondo modulo ha citato.
 
 ## La selezione in numeri {#numeri}
 
 La seconda differenza si quantifica confrontando le frazioni osservate con quelle stimate per gli oggetti in orbita.
 
-| Classe | Frazione fra le cadute | Frazione stimata fra gli asteroidi |
+| Classe | Frazione nell'archivio | Frazione stimata fra gli asteroidi |
 |---|---|---|
 | condriti ordinarie | 86 % | 25 % |
 | condriti carbonacee | 5 % | 50 % |
-| acondriti e ferrose | 9 % | 25 % |
+| acondriti, ferrose e altre | 9 % | 25 % |
 
 La discrepanza è enorme e ha spiegazioni note: i corpi carbonacei sono fragili e si frammentano durante l'ingresso, e quelli che arrivano si alterano in fretta al suolo.
 
 L'archivio, quindi, è un campione fortemente distorto della popolazione reale.
 
-La correzione di questa distorsione è uno dei problemi aperti della cosmochimica, e le missioni di ritorno di campioni servono proprio a aggirarlo: prelevare direttamente da un asteroide elimina tutti i filtri.
+La correzione di questa distorsione è uno dei problemi aperti della cosmochimica, e le missioni di ritorno di campioni servono proprio ad aggirarla: prelevare direttamente da un asteroide elimina tutti i filtri.
 
 ## L'arco {#arco}
 

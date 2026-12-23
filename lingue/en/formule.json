@@ -465,5 +465,11 @@
  "reale": "true",
  "millikelvin": "millikelvins",
  "velocità di distruzione per molecola": "destruction rate per molecule",
- "velocità di formazione": "rate of formation"
+ "velocità di formazione": "rate of formation",
+ "anno locale)": "local year)",
+ "anno)": "year)",
+ "cadute all'anno": "falls a year",
+ "cadute/(km": "falls/(km",
+ "impatti/(km": "impacts/(km",
+ "stabile": "stable"
 }

@@ -49,7 +49,7 @@ Il confronto con i ghiacci delle nubi, che il capitolo precedente ha riportato, 
 | metanolo | 5-12 | 0,4-7 |
 | ammoniaca | 5 | 0,2-1,4 |
 
-Le comete sono più povere nei componenti volatili, coerentemente con la perdita durante i passaggi vicino alla stella, e le proporzioni fra i componenti meno volatili coincidono.
+Le comete sono più povere nei componenti volatili, coerentemente con la perdita durante i passaggi vicino alla stella, e le proporzioni fra i componenti meno volatili sono simili.
 
 La conclusione corrente è che i nuclei cometari conservino, in buona parte, il materiale della nube da cui il sistema si è formato, senza averlo rielaborato.
 
@@ -57,7 +57,7 @@ Questo rende le comete il campione più primitivo accessibile.
 
 ## Le missioni di ritorno {#missioni}
 
-Portare un campione a terra permette analisi impossibili a distanza, e cinque missioni lo hanno fatto per corpi primitivi.
+Portare un campione a terra permette analisi impossibili a distanza, e la tabella riporta quattro missioni verso corpi minori, con una lunare per confronto.
 
 | Missione | Bersaglio | Campione | Risultato principale |
 |---|---|---|---|
@@ -84,8 +84,8 @@ Il deuterio si concentra nell'acqua formata a bassa temperatura, quindi il rappo
 | nebulosa protosolare, idrogeno | 0,21 |
 | oceani terrestri | 1,56 |
 | condriti carbonacee | 1,2-2,2 |
-| comete della fascia di Kuiper | 1,6-6,5 |
-| comete della famiglia di Giove | 1,6-3,4 |
+| comete di periodo lungo | 1,4-6,5 |
+| comete della famiglia di Giove | 1,6-5,3 |
 | cometa Hartley 2 | 1,6 |
 | cometa 67P | 5,3 |
 
@@ -129,7 +129,7 @@ Il rapporto va misurato con una precisione dell'uno per cento per essere utile, 
 
 **La contaminazione con acqua terrestre.** Un campione esposto all'aria scambia idrogeno con il vapore ambiente, e il valore misurato si sposta verso quello locale.
 
-La terza difficoltà è la più insidiosa, perché produce sempre errori nello stesso verso, e il modulo sull'errore racconta un caso.
+La terza difficoltà è la più insidiosa, perché produce sempre errori nello stesso verso, e il modulo sull'errore racconta un caso analogo.
 
 ## Le due famiglie dinamiche di comete {#famiglie}
 
@@ -176,7 +176,7 @@ La misura richiede di attraversare la chioma, cosa che la sonda ha fatto a 1 200
 |---|---|---|
 | distanza dalla stella al momento della misura | 0,31 UA | 0,24 UA |
 | distanza dal nucleo | 1 200 km | 840 km |
-| densità di gas misurata | 2,1×10⁸ cm⁻³ | 7,4×10⁸ cm⁻³ |
+| densità di gas misurata | 3,6×10⁵ cm⁻³ | 3,2×10⁶ cm⁻³ |
 | produzione d'acqua | 4,2×10²⁷ molecole/s | 1,8×10²⁸ molecole/s |
 | rapporto D/H | 3,1×10⁻⁴ | 4,6×10⁻⁴ |
 | diametro stimato del nucleo | 2,8 km | 5,1 km |
@@ -187,9 +187,9 @@ $$Q = 4\pi r^2 n v ,$$
 
 dove $r$ è la distanza dal nucleo, $n$ la densità e $v$ la velocità, attorno a 0,8 chilometri al secondo.
 
-Per la prima cometa, $Q = 4\pi (1{,}2\times10^{8})^2 \times 2{,}1\times10^{8} \times 8\times10^{4} = 3{,}0\times10^{30}$, che va corretto per la frazione d'acqua sul totale del gas, circa l'ottanta per cento, e per il fatto che la densità misurata include le specie figlie.
+Per la prima cometa, $Q = 4\pi (1{,}2\times10^{8})^2 \times 3{,}6\times10^{5} \times 8\times10^{4} = 5{,}2\times10^{27}$ molecole al secondo, che va corretto per la frazione d'acqua sul totale del gas, circa l'ottanta per cento.
 
-Il valore riportato in tabella tiene conto di quelle correzioni.
+Il valore riportato in tabella tiene conto di quella correzione.
 
 ## Che cosa la perdita implica {#perdita}
 
