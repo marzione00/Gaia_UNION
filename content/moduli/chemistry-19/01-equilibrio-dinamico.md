@@ -46,7 +46,7 @@ Nella seconda, le molecole continuano a reagire in entrambi i versi, alla stessa
 
 La differenza sembra filosofica e si decide con un esperimento. Núria preparò una carica di equilibrio, attese che la composizione si stabilizzasse e poi aggiunse una piccola quantità di etanolo marcato, in cui l'ossigeno è l'isotopo 18 invece del 16. L'etanolo marcato è chimicamente identico all'altro, e lo spettrometro di massa lo distingue.
 
-Se le molecole avessero smesso di reagire, l'ossigeno 18 sarebbe rimasto nell'etanolo. Dopo dodici ore lo spettrometro lo trovò nell'acetato di etile e nell'acqua, nelle proporzioni attese se tutte le molecole avessero partecipato allo scambio. La composizione complessiva era rimasta la stessa entro un punto percentuale.
+Se le molecole avessero smesso di reagire, l'ossigeno 18 sarebbe rimasto nell'etanolo. Dopo dodici ore lo spettrometro lo trovò nell'acetato di etile, nella proporzione attesa se tutte le molecole avessero partecipato allo scambio. La composizione complessiva era rimasta la stessa entro un punto percentuale.
 
 L'equilibrio è quindi **dinamico**: le due reazioni continuano, e il pareggio fra le loro velocità tiene ferma la composizione.
 
@@ -74,7 +74,7 @@ Nadia Belkacem fa svolgere i tre controlli agli studenti sulla prima esperienza 
 
 ## Quanto resta indietro {#resta}
 
-Il capitolo si chiude con una tabella che il registro degli equilibri riporta all'inizio, perché mette in fila i casi che un tecnico incontra.
+Il modulo si chiude con una tabella che il registro degli equilibri riporta all'inizio, perché mette in fila i casi che un tecnico incontra.
 
 | Reazione | Composizione all'equilibrio | Come si tratta |
 |---|---|---|
@@ -87,7 +87,7 @@ Il capitolo si chiude con una tabella che il registro degli equilibri riporta al
 
 La tabella mostra che la distinzione fra reazione completa e reazione di equilibrio è una questione di grado invece che di natura. Ogni reazione ha un equilibrio, e si chiama completa quella il cui equilibrio lascia residui più piccoli dell'errore di misura.
 
-Il criterio pratico che la colonia adotta è il milleximo. Se i reagenti residui all'equilibrio stanno sotto il per mille della carica, la reazione si tratta come completa nei bilanci di materia, e si scrive con la freccia semplice. Oltre quella soglia, si tiene conto dell'equilibrio.
+Il criterio pratico che la colonia adotta è il millesimo. Se i reagenti residui all'equilibrio stanno sotto il per mille della carica, la reazione si tratta come completa nei bilanci di materia, e si scrive con la freccia semplice. Oltre quella soglia, si tiene conto dell'equilibrio.
 
 La soglia dipende da che cosa si sta calcolando. Un bilancio di massa su un impianto tollera il per mille; un calcolo di pH, dove la specie minoritaria è proprio quella di interesse, richiede di tenere conto di equilibri con costanti di $10^{-14}$. Núria fa notare agli studenti che la stessa reazione può quindi essere completa in un contesto e di equilibrio in un altro, e che la domanda da porsi è sempre quale grandezza si vuole calcolare e con quale precisione.
 
@@ -112,7 +112,7 @@ La freccia semplice indica una reazione che si considera completa, cioè che pro
 ::: esercizio La prova dell'isotopo [medio]
 Perché il risultato dell'esperimento con l'etanolo marcato esclude l'ipotesi del sistema fermo?
 >>> soluzione
-Perché l'ossigeno 18, inizialmente presente solo nell'etanolo, si ritrova nell'estere e nell'acqua. Il passaggio richiede che la reazione diretta sia ancora attiva, e la composizione costante richiede che lo sia anche quella inversa.
+Perché l'ossigeno 18, inizialmente presente solo nell'etanolo, si ritrova nell'estere. Il passaggio richiede che la reazione diretta sia ancora attiva, e la composizione costante richiede che lo sia anche quella inversa.
 :::
 
 ::: esercizio Il catalizzatore e la resa [medio]

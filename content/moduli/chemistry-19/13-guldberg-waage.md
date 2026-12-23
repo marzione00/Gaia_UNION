@@ -12,7 +12,7 @@ fonti: C. L. Berthollet, Essai de statique chimique, Demonville, Parigi, 1803; C
 
 ## I laghi di Berthollet {#laghi}
 
-Nel 1799 Claude Louis Berthollet accompagnò la spedizione francese in Egitto come chimico, e lungo le rive dei laghi salati della valle del Natron osservò qualcosa che contraddiceva la chimica del suo tempo.
+Nel 1798 Claude Louis Berthollet accompagnò la spedizione francese in Egitto come chimico, e lungo le rive dei laghi salati della valle del Natron osservò qualcosa che contraddiceva la chimica del suo tempo.
 
 Sulle rive si depositava carbonato di sodio. In laboratorio, il carbonato di sodio e il cloruro di calcio reagiscono dando carbonato di calcio e cloruro di sodio, e la reazione si considerava completa: il carbonato di calcio è poco solubile e precipita, e la reazione non torna indietro.
 
@@ -38,7 +38,7 @@ La loro prima formulazione era cinetica. La velocità di una reazione, scrissero
 
 La memoria del 1864 conteneva una complicazione: gli esponenti delle masse attive erano trattati come costanti empiriche da determinare, invece che come coefficienti stechiometrici. I due autori li determinarono sperimentalmente per diverse reazioni, trovando valori prossimi ai coefficienti senza riconoscere la regola.
 
-La pubblicazione in norvegese ne limitò la diffusione. La versione tedesca del 1867 e quella definitiva del 1879, in cui gli esponenti diventano i coefficienti stechiometrici, resero la legge nota alla comunità chimica.
+La pubblicazione in norvegese ne limitò la diffusione. La versione francese del 1867 e quella definitiva del 1879, in tedesco, in cui gli esponenti diventano i coefficienti stechiometrici, resero la legge nota alla comunità chimica.
 
 ## Che cosa mancava ancora {#mancava}
 
@@ -46,7 +46,7 @@ La formulazione di Guldberg e Waage era corretta nei risultati e fragile nella g
 
 Il lavoro di Gibbs rimase quasi sconosciuto in Europa fino alla traduzione tedesca di Ostwald del 1892, e la storia si ripete: una memoria decisiva pubblicata nel posto sbagliato aspetta quindici anni.
 
-Jacobus Henricus van 't Hoff, nel 1884, raccolse i due filoni nei suoi studi di dinamica chimica, introducendo la notazione con la doppia freccia e la relazione fra costante di equilibrio e temperatura che il pianeta successivo userà. Il primo premio Nobel per la chimica, nel 1901, gli fu assegnato proprio per questo lavoro.
+Jacobus Henricus van 't Hoff, nel 1884, raccolse i due filoni nei suoi studi di dinamica chimica, introducendo la notazione con la doppia freccia e la relazione fra costante di equilibrio e temperatura che il pianeta successivo userà. Il primo premio Nobel per la chimica, nel 1901, gli fu assegnato per questo lavoro e per quello sulla pressione osmotica.
 
 ## Il cippo {#cippo}
 

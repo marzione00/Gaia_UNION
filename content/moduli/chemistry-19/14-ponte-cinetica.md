@@ -31,7 +31,7 @@ L'indipendenza ha un'eccezione, ed è quella dimostrata nel modulo sulla derivaz
 
 $$K = \frac{k_d}{k_i} .$$
 
-Il rapporto è vincolato, le due costanti separatamente no. Dato un valore di $K$, esiste un'infinità di coppie di costanti cinetiche che lo producono, e ciascuna corrisponde a una velocità diversa di raggiungimento dell'equilibrio.
+Il rapporto è vincolato, le due costanti separatamente sono libere. Dato un valore di $K$, esiste un'infinità di coppie di costanti cinetiche che lo producono, e ciascuna corrisponde a una velocità diversa di raggiungimento dell'equilibrio.
 
 Da qui discende una conseguenza pratica che vale la pena di enunciare per esteso: modificare la velocità di un impianto senza modificarne la resa richiede di agire su entrambe le costanti cinetiche nella stessa misura, ed è esattamente quello che fa un catalizzatore. Modificare la resa richiede di cambiare il rapporto, cioè di cambiare la termodinamica, e questo si ottiene con la temperatura o con la composizione.
 

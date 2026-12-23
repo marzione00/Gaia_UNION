@@ -436,5 +436,7 @@
  "colorante": "dye",
  "litri per mole al secondo": "litres per mole per second",
  "al secondo": "per second",
- "m/anno": "m/year"
+ "m/anno": "m/year",
+ "(concentrazioni istantanee)": "(instantaneous concentrations)",
+ "reag": "react"
 }

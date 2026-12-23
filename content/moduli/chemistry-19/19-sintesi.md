@@ -41,7 +41,7 @@ A 298 kelvin, $RT$ vale 2,48 kilojoule per mole, e una differenza di 5,7 kilojou
 
 Una costante di 1 dà il cinquanta per cento di conversione in una reazione uno a uno, una di 10 il novantuno, una di 100 il novantanove.
 
-La prima dissociazione dell'acido carbonico vale $4{,}3\times10^{-7}$ a venticinque gradi in acqua pura, e nelle acque delle sorgenti ne vale circa un terzo.
+La prima dissociazione dell'acido carbonico vale $4{,}3\times10^{-7}$ a venticinque gradi in acqua pura, e nelle acque delle sorgenti il valore misurato è circa un terzo.
 
 La decomposizione del carbonato di calcio raggiunge una pressione di equilibrio di un bar attorno agli 837 gradi, e di 2,8 bar a 900.
 

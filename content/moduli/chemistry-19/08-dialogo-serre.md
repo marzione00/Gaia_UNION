@@ -58,7 +58,7 @@ fonti: W. Stumm, J. J. Morgan, Aquatic Chemistry, 3ª edizione, Wiley, 1996, cap
 
 **Rohan.** La pressione parziale è $6{,}3\times10^{-4}$ bar, cioè 63 pascal. Il volume 250 metri cubi, la temperatura 295 kelvin. $n = pV/(RT) = 63 \times 250/(8{,}314 \times 295) = 6{,}4$ moli, cioè 280 grammi.
 
-**Nadia.** Quindi nel gas ci sono 280 grammi e nell'acqua 3,8. Il serbatoio liquido è l'uno e mezzo per cento di quello gassoso. Non basta a spiegare il tuo quaranta per cento.
+**Nadia.** Quindi nel gas ci sono 280 grammi e nell'acqua 3,8. Il serbatoio liquido è poco meno dell'uno e mezzo per cento di quello gassoso. Non basta a spiegare il tuo quaranta per cento.
 
 **Rohan.** E allora?
 
@@ -66,7 +66,7 @@ fonti: W. Stumm, J. J. Morgan, Aquatic Chemistry, 3ª edizione, Wiley, 1996, cap
 
 **Rohan.** Otto e due. La correggiamo per i nutrienti.
 
-**Nadia.** Ecco. A pH 8,2 la maggior parte del carbonio disciolto non è anidride carbonica, è bicarbonato. La legge di Henry governa solo la prima specie, e il bicarbonato si aggiunge sopra.
+**Nadia.** Ecco. A pH 8,2 la maggior parte del carbonio disciolto è in forma di bicarbonato. La legge di Henry governa solo l'anidride carbonica disciolta, e il bicarbonato si aggiunge sopra.
 
 ## Il conto rifatto con il pH {#ph}
 
@@ -82,7 +82,7 @@ fonti: W. Stumm, J. J. Morgan, Aquatic Chemistry, 3ª edizione, Wiley, 1996, cap
 
 **Rohan.** Posso usarlo a mio vantaggio?
 
-**Nadia.** Puoi. Abbassa il pH delle vasche a sette e il serbatoio si riduce di un fattore sedici, perché il rapporto bicarbonato su anidride carbonica scende a 4,3. Il tenore nel gas diventa molto più facile da tenere, e la reintegrazione cala.
+**Nadia.** Puoi. Abbassa il pH delle vasche a sette e il serbatoio si riduce di un fattore tredici, perché il rapporto bicarbonato su anidride carbonica scende a 4,3. Il tenore nel gas diventa molto più facile da tenere, e la reintegrazione cala.
 
 **Rohan.** Le piante preferiscono otto e due.
 

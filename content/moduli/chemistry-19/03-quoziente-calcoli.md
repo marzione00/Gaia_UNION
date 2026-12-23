@@ -136,7 +136,7 @@ Il problema è quello che Rohan Mistry pose a Núria. Una vasca delle serre cont
 
 **Totale.** Il carbonio inorganico vale $2{,}14\times10^{-5} + 2{,}91\times10^{-4} = 3{,}12\times10^{-4}$ molari, cioè 0,156 moli nei 500 litri, pari a 6,9 grammi di anidride carbonica equivalente.
 
-**Controlli.** Tutte le concentrazioni sono positive. Il quoziente della prima dissociazione, ricalcolato, dà $3{,}16\times10^{-8} \times 2{,}91\times10^{-4}/2{,}14\times10^{-5} = 4{,}3\times10^{-7}$, cioè la costante. Il risultato è plausibile: poche grammi di gas in mezza tonnellata d'acqua, in accordo con l'ordine di grandezza del modulo sulle serre.
+**Controlli.** Tutte le concentrazioni sono positive. Il quoziente della prima dissociazione, ricalcolato, dà $3{,}16\times10^{-8} \times 2{,}91\times10^{-4}/2{,}14\times10^{-5} = 4{,}3\times10^{-7}$, cioè la costante. Il risultato è plausibile: pochi grammi di gas in mezza tonnellata d'acqua, in accordo con l'ordine di grandezza del modulo sulle serre.
 
 ## Domande {#esercizi}
 

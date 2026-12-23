@@ -82,13 +82,13 @@ Núria usa un'immagine per fissare il punto: la cinetica racconta come il sistem
 
 ## Una verifica sperimentale {#verifica}
 
-La relazione fra costante di equilibrio e costanti cinetiche si può controllare, e il controllo è uno degli esercizi che Nadia fa svolgere con i dati del laboratorio.
+La relazione fra costante di equilibrio e costanti cinetiche si può controllare, e il controllo è uno degli esercizi che Nadia fa svolgere con dati di letteratura.
 
-Per la reazione fra ioduro e acqua ossigenata, misurata sul pianeta precedente, la costante cinetica diretta a 25 gradi vale $1{,}1\times10^{-2}$ litri per mole e per secondo. La reazione inversa, la riossidazione dello iodio da parte dell'acqua, ha una costante cinetica di $4{,}6\times10^{-27}$ nelle stesse unità, misurata con metodi isotopici.
+Per la formazione dell'acido iodidrico da idrogeno e iodio, in fase gassosa, la costante cinetica diretta a 700 kelvin vale $6{,}42\times10^{-2}$ litri per mole e per secondo. La reazione inversa, la decomposizione dell'acido iodidrico, ha una costante cinetica di $1{,}17\times10^{-3}$ nelle stesse unità, misurata a parte partendo dal prodotto puro.
 
-Il rapporto vale $2{,}4\times10^{24}$, e la costante di equilibrio della reazione complessiva, calcolata dalle energie di Gibbs di formazione, vale $2{,}2\times10^{24}$. L'accordo entro il dieci per cento su ventiquattro ordini di grandezza è il genere di verifica che dà fiducia in una relazione teorica.
+Il rapporto vale $55$, e la costante di equilibrio della stessa reazione, ricavata dalla composizione finale della miscela, vale $54$. L'accordo entro il due per cento fra due misure indipendenti è il genere di verifica che dà fiducia in una relazione teorica.
 
-Il risultato mostra anche perché la reazione inversa sia inosservabile. Con una costante cinetica di $10^{-27}$, in una soluzione concentrata un litro produrrebbe una molecola ogni tremila anni, e nessuno strumento la rileverebbe. La reazione si scrive quindi con la freccia semplice, e la doppia freccia resta vera in linea di principio.
+Quando la costante di equilibrio è enorme la verifica diventa impossibile, perché la reazione inversa non si osserva più. Con una costante cinetica inversa di $10^{-27}$, un litro di soluzione concentrata produrrebbe una molecola ogni mezz'ora circa, e nessuno strumento la rileverebbe. La reazione si scrive allora con la freccia semplice, e la doppia freccia resta vera in linea di principio.
 
 ## Domande {#esercizi}
 

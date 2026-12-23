@@ -40,9 +40,9 @@ Núria Bastida arrivò sul pianeta con il terzo carico e fece il conto nel primo
 
 A 450 gradi, cioè 723 kelvin, la costante di equilibrio della sintesi dell'ammoniaca vale circa $6{,}4\times10^{-5}$ in bar alla meno due. A tre bar totali, con la miscela stechiometrica, la frazione di ammoniaca all'equilibrio si calcola dalla tabella delle quantità e risulta dello 0,77 per cento in volume.
 
-Il progetto era stato copiato da un impianto terrestre che lavora a duecento bar, dove la stessa temperatura dà una frazione di ammoniaca del ventisette per cento. La differenza sta nel numero di moli di gas: quattro moli di reagenti danno due moli di prodotto, quindi la pressione sposta l'equilibrio verso l'ammoniaca, e il progetto terrestre sceglie duecento bar per questa ragione e non per robustezza.
+Il progetto era stato copiato da un impianto terrestre che lavora a duecento bar, dove la stessa temperatura dà una frazione di ammoniaca del ventisette per cento. La differenza sta nel numero di moli di gas: quattro moli di reagenti danno due moli di prodotto, quindi la pressione sposta l'equilibrio verso l'ammoniaca, ed è per questo che il progetto terrestre sceglie duecento bar.
 
-La resa a tre bar era quella che l'equilibrio consentiva. Undici mesi di ricerca di un guasto avevano cercato un guasto che non esisteva.
+La resa a tre bar era quella che l'equilibrio consentiva. Undici mesi erano stati spesi a cercare un guasto che non esisteva.
 
 ## Il conto rifatto {#conto}
 
@@ -52,7 +52,7 @@ Partendo da una mole di azoto e tre di idrogeno, con avanzamento $x$, all'equili
 
 Per $x$ piccolo l'equazione si semplifica, e con $K_p = 6{,}4\times10^{-5}$ e $p = 3$ bar si ottiene $x = 0{,}0152$, cioè una frazione di ammoniaca dello 0,77 per cento in volume, in accordo con l'analisi dell'uscita del reattore.
 
-Rifatto il conto a duecento bar, la stessa formula dà $x = 0{,}430$, cioè una frazione del ventisette per cento: trentacinque volte quella raggiungibile a tre bar, e abbastanza per i quaranta chilogrammi al giorno previsti dal progetto.
+Rifatto il conto a duecento bar, lo stesso procedimento dà $x = 0{,}430$, cioè una frazione del ventisette per cento: trentacinque volte quella raggiungibile a tre bar, e abbastanza per i quaranta chilogrammi al giorno previsti dal progetto.
 
 ## Che cosa si fece {#fece}
 
@@ -62,7 +62,7 @@ Alzare la pressione richiedeva recipienti nuovi, cioè un'acciaieria.
 
 Abbassare la temperatura avrebbe aumentato la costante, perché la reazione è esotermica, e la velocità sarebbe diventata troppo bassa anche con il catalizzatore migliore disponibile. È il compromesso che il pianeta successivo descrive in dettaglio, e a tre bar nessuna temperatura dà insieme resa e velocità accettabili.
 
-Sottrarre l'ammoniaca dalla miscela per spostare l'equilibrio richiede di condensarla, e a tre bar l'ammoniaca condensa a meno trentatré gradi, con un impianto frigorifero che la colonia non poteva alimentare.
+Sottrarre l'ammoniaca dalla miscela per spostare l'equilibrio richiede di condensarla, e a tre bar, con meno dell'uno per cento di ammoniaca nel gas, la separazione comincia soltanto sotto i meno ottanta gradi, con un impianto frigorifero che la colonia non poteva alimentare.
 
 I fertilizzanti azotati furono prodotti per altra via, con la coltura di batteri fissatori nelle vasche, e dieci anni dopo l'acciaieria rese possibile il reattore attuale, che lavora a centoventi bar con una frazione di ammoniaca del venti per cento.
 
@@ -96,8 +96,8 @@ Elenca le tre vie per aumentare la resa di una sintesi limitata dall'equilibrio 
 Aumentare la pressione, che richiedeva recipienti nuovi; abbassare la temperatura, che rendeva la reazione troppo lenta; sottrarre il prodotto condensandolo, che richiedeva un impianto frigorifero. Tutte e tre superavano i mezzi della colonia di allora.
 :::
 
-::: esercizio La condizione copiata [medio]
-Quale condizione del progetto terrestre era stata copiata senza capirne la ragione, e quale ragione le era stata attribuita?
+::: esercizio La condizione cambiata [medio]
+Quale condizione del progetto terrestre era stata cambiata senza capirne la ragione, e quale ragione le era stata attribuita?
 >>> soluzione
 La pressione di esercizio. Era stata attribuita a una scelta strutturale, mentre serviva a spostare l'equilibrio verso il prodotto in una reazione che riduce il numero di moli gassose.
 :::

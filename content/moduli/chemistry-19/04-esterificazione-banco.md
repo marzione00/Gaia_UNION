@@ -18,13 +18,13 @@ Nadia Belkacem la assegna come prima esperienza del capitolo, perché il risulta
 
 ## Materiale {#materiale}
 
-Otto provette con tappo a vite, da venti millilitri. Acido acetico glaciale, etanolo anidro, acetato di etile, acqua distillata, acido solforico concentrato come catalizzatore. Una micropipetta da un millilitro, una bilancia al centesimo di grammo, una buretta da venticinque millilitri, soluzione di idrossido di sodio 0,500 molari, fenolftaleina. Un bagno termostatato a 30 gradi.
+Otto provette con tappo a vite, da venti millilitri. Acido acetico glaciale, etanolo anidro, acetato di etile, acqua distillata, acido solforico concentrato come catalizzatore. Una micropipetta da un millilitro e una da dieci microlitri, una bilancia al centesimo di grammo, una buretta da venticinque millilitri, soluzione di idrossido di sodio 0,500 molari, fenolftaleina. Un bagno termostatato a 30 gradi.
 
 ## Procedimento {#procedimento}
 
 Si preparano due serie di quattro provette. Nella prima serie si mettono quantità note di acido acetico ed etanolo, in rapporto da uno a uno fino a uno a tre. Nella seconda si mettono acetato di etile e acqua, nelle stesse proporzioni molari dei prodotti corrispondenti.
 
-A ogni provetta si aggiungono due gocce di acido solforico, si tappa, si pesa e si mette nel bagno a 30 gradi. La pesata serve a controllare che nulla evapori durante la settimana.
+A ogni provetta si aggiungono quattro microlitri di acido solforico, si tappa, si pesa e si mette nel bagno a 30 gradi. La pesata serve a controllare che nulla evapori durante la settimana.
 
 Si attende sette giorni. Il tempo è lungo perché la reazione, pur catalizzata, è lenta a questa temperatura, e un'attesa breve darebbe una composizione intermedia scambiata per equilibrio.
 
@@ -36,23 +36,23 @@ Dall'acido residuo si ricava quanto ne ha reagito, e dalla stechiometria si rica
 
 | Provetta | Carica | Acido residuo (mmol) | Estere formato (mmol) | $K$ |
 |---|---|---|---|---|
-| A1 | 10 acido + 10 alcol | 3,40 | 6,60 | 3,77 |
-| A2 | 10 acido + 20 alcol | 1,74 | 8,26 | 3,91 |
-| A3 | 10 acido + 30 alcol | 1,09 | 8,91 | 3,68 |
+| A1 | 10 acido + 10 alcol | 3,40 | 6,60 | 3,90 |
+| A2 | 10 acido + 20 alcol | 1,62 | 8,38 | 3,89 |
+| A3 | 10 acido + 30 alcol | 1,05 | 8,95 | 3,82 |
 | B1 | 10 estere + 10 acqua | 3,32 | 6,68 | 4,05 |
-| B2 | 10 estere + 20 acqua | 5,04 | 4,96 | 3,88 |
+| B2 | 10 estere + 20 acqua | 4,62 | 5,38 | 3,88 |
 
-Il valore medio è 3,86, con una dispersione del quattro per cento. Le provette B, cariche di prodotti, danno lo stesso valore delle provette A, cariche di reagenti.
+Il valore medio è 3,91, con una dispersione del due per cento. Le provette B, cariche di prodotti, danno lo stesso valore delle provette A, cariche di reagenti.
 
 ## Il calcolo riga per riga {#calcolo}
 
-La provetta A2 serve da esempio. La carica era di 10,0 millimoli di acido e 20,0 di alcol; all'equilibrio restano 1,74 millimoli di acido, quindi ne hanno reagito 8,26.
+La provetta A2 serve da esempio. La carica era di 10,0 millimoli di acido e 20,0 di alcol; all'equilibrio restano 1,62 millimoli di acido, quindi ne hanno reagito 8,38.
 
-Per la stechiometria, hanno reagito anche 8,26 millimoli di alcol, lasciandone 11,74, e si sono formate 8,26 millimoli di estere e altrettante di acqua. Il volume della provetta non serve, perché nella costante di questa reazione i volumi si semplificano: due termini al numeratore e due al denominatore.
+Per la stechiometria, hanno reagito anche 8,38 millimoli di alcol, lasciandone 11,62, e si sono formate 8,38 millimoli di estere e altrettante di acqua. Il volume della provetta non serve, perché nella costante di questa reazione i volumi si semplificano: due termini al numeratore e due al denominatore.
 
-$$K = \frac{8{,}26 \times 8{,}26}{1{,}74 \times 11{,}74} = 3{,}34 .$$
+$$K = \frac{8{,}38 \times 8{,}38}{1{,}62 \times 11{,}62} = 3{,}73 .$$
 
-Il conto diretto dà 3,34 contro il 3,91 della tabella, e la differenza richiede una spiegazione. La tabella di classe riporta i valori corretti per l'acqua introdotta con l'acido acetico glaciale, che ne contiene lo 0,3 per cento, e con l'etanolo anidro, che ne contiene lo 0,5. In una provetta dove l'acqua all'equilibrio è il termine più piccolo, mezzo per cento di acqua iniziale sposta la costante del quindici per cento.
+Il conto diretto dà 3,73 contro il 3,89 della tabella, e la differenza richiede una spiegazione. La tabella di classe riporta i valori corretti per l'acqua introdotta con l'acido acetico glaciale, che ne contiene lo 0,3 per cento, e con l'etanolo anidro, che ne contiene lo 0,5. In una provetta dove l'acqua formata vale 8,38 millimoli, le 0,36 millimoli portate dai reagenti spostano la costante del quattro per cento.
 
 Nadia usa questo scarto come esempio di correzione sistematica. L'acqua di partenza si misura una volta sola, con il metodo di Karl Fischer o leggendo la scheda del reagente, e poi si corregge ogni calcolo.
 
@@ -60,13 +60,13 @@ Nadia usa questo scarto come esempio di correzione sistematica. L'acqua di parte
 
 Il primo è titolare a caldo. L'idrossido di sodio idrolizza l'estere, e a temperatura ambiente la reazione è abbastanza lenta da permettere la titolazione; a quaranta gradi diventa rapida e il risultato sovrastima l'acido.
 
-Il secondo è dimenticare il catalizzatore nel conteggio. Due gocce di acido solforico concentrato sono circa 0,07 millimoli di acido diprotico, cioè 0,14 millimoli di acidità titolabile, e su una provetta che ne contiene 1,74 fanno l'otto per cento.
+Il secondo è dimenticare il catalizzatore nel conteggio. Quattro microlitri di acido solforico concentrato sono circa 0,07 millimoli di acido diprotico, cioè 0,14 millimoli di acidità titolabile, e su una provetta che ne contiene 1,62 fanno quasi il nove per cento.
 
 Il terzo è aprire le provette prima della titolazione. L'acetato di etile bolle a 77 gradi e l'etanolo a 78, e una provetta lasciata aperta perde abbastanza da falsare il bilancio; la pesata iniziale serve proprio a scoprire questo.
 
 ## Varianti {#varianti}
 
-Chi ha tempo può aggiungere una provetta a 50 gradi, per misurare la dipendenza della costante dalla temperatura. La costante di questa reazione cambia poco, perché l'entalpia di reazione è piccola, e il risultato è istruttivo: non tutte le costanti sono sensibili al calore.
+Chi ha tempo può aggiungere una provetta a 50 gradi, per misurare la dipendenza della costante dalla temperatura. La costante di questa reazione cambia poco, perché l'entalpia di reazione è piccola, e il risultato è istruttivo: alcune costanti sono quasi insensibili al calore.
 
 Chi ha a disposizione un gascromatografo può misurare direttamente le quattro specie invece di ricavarle per differenza, e confrontare i due metodi. L'accordo, quando il bilancio è fatto bene, sta entro il tre per cento.
 
@@ -84,7 +84,7 @@ La correzione per l'acqua introdotta con i reagenti, con la fonte del dato, che 
 
 La media delle costanti con la dispersione, e il confronto fra le provette cariche di reagenti e quelle cariche di prodotti, che è il risultato qualitativo dell'esperienza.
 
-Nadia insiste su un punto. La dispersione del quattro per cento va riportata come dispersione, invece di scegliere il valore che piace di più o di scartare la provetta che si discosta. Una provetta si scarta soltanto se si sa perché, per esempio perché ha perso peso, e il motivo va scritto.
+Nadia insiste su un punto. La dispersione del due per cento va riportata come dispersione, invece di scegliere il valore che piace di più o di scartare la provetta che si discosta. Una provetta si scarta soltanto se si sa perché, per esempio perché ha perso peso, e il motivo va scritto.
 
 ## Domande {#esercizi}
 
@@ -101,7 +101,7 @@ Che la reazione è reversibile e che l'equilibrio raggiunto dipende dalle quanti
 :::
 
 ::: esercizio La correzione dell'acqua [avanzato]
-Nella provetta A3 l'acqua all'equilibrio vale 8,91 millimoli secondo la stechiometria. Se i reagenti ne avevano introdotte 0,25, di quanto cambia la costante calcolata?
+Nella provetta A3 l'acqua all'equilibrio vale 8,95 millimoli secondo la stechiometria. Se i reagenti ne avevano introdotte 0,48, di quanto cambia la costante calcolata?
 >>> soluzione
-L'acqua diventa 9,16 invece di 8,91, cioè il 2,8 per cento in più, e la costante cresce della stessa frazione perché l'acqua compare al numeratore con esponente uno: da 3,68 a 3,78.
+L'acqua diventa 9,43 invece di 8,95, cioè il 5,4 per cento in più, e la costante cresce della stessa frazione perché l'acqua compare al numeratore con esponente uno: da 3,62 a 3,82.
 :::

@@ -14,11 +14,11 @@ fonti: P. Debye, E. Hückel, Zur Theorie der Elektrolyte, Physikalische Zeitschr
 
 La legge dell'azione di massa scritta con le concentrazioni funziona nelle soluzioni diluite e si scosta dai dati quando le concentrazioni crescono. Il fenomeno è generale e ha una causa precisa.
 
-Gli ioni in soluzione si attraggono e si respingono a distanza, e ciascuno si circonda di una nuvola di ioni di carica opposta. La nuvola schermala carica, e lo ione si comporta come se fosse presente in quantità minore di quella effettiva. La grandezza che descrive il comportamento effettivo è l'attività, legata alla concentrazione dal coefficiente di attività:
+Gli ioni in soluzione si attraggono e si respingono a distanza, e ciascuno si circonda di una nuvola di ioni di carica opposta. La nuvola scherma la carica, e lo ione si comporta come se fosse presente in quantità minore di quella effettiva. La grandezza che descrive il comportamento effettivo è l'attività, legata alla concentrazione dal coefficiente di attività:
 
 $$a_i = \gamma_i\,\frac{c_i}{c^\circ} .$$
 
-Nelle soluzioni molto diluite $\gamma$ tende a uno, e la costante scritta con le concentrazioni coincide con quella termodinamica. A forza ionica 0,1 molari i coefficienti degli ioni monovalenti valgono circa 0,78 e quelli dei bivalenti circa 0,36, con scostamenti dalla costante apparente di un fattore due o tre.
+Nelle soluzioni molto diluite $\gamma$ tende a uno, e la costante scritta con le concentrazioni coincide con quella termodinamica. A forza ionica 0,1 molari i coefficienti degli ioni monovalenti valgono circa 0,78 e quelli dei bivalenti circa 0,36, con scostamenti della costante apparente di un fattore due o tre.
 
 La forza ionica si calcola come
 
@@ -40,13 +40,13 @@ La temperatura deve essere quella di misura, o la dipendenza dalla temperatura d
 
 Fuori da queste condizioni una costante apparente va rimisurata, e questa è la ragione per cui la spedizione ha determinato la costante dell'acido carbonico nelle acque locali invece di usare quella tabulata.
 
-## Il terzo limite: i solidi non puri {#solidi}
+## Il terzo limite: i solidi impuri {#solidi}
 
 L'attività unitaria dei solidi vale per i solidi puri, e il travertino delle terrazze non lo è.
 
 Il deposito contiene magnesio in sostituzione del calcio, in frazione variabile fra il due e il nove per cento, e un carbonato misto è una soluzione solida. La sua attività, rispetto alla calcite pura, è minore di uno, e il prodotto di solubilità apparente ne risulta modificato.
 
-L'effetto si misura: campioni di travertino con il nove per cento di magnesio hanno mostrato una solubilità superiore del venti per cento a quella della calcite pura. Per i conti sulle terrazze la correzione è dello stesso ordine delle altre incertezze, e per i conti sulle incrostazioni nelle tubazioni conta, perché lì il solido che precipita è quasi puro.
+L'effetto si misura: campioni di travertino con il nove per cento di magnesio hanno mostrato una solubilità superiore del venti per cento a quella della calcite pura. Per i conti sulle terrazze la correzione è dello stesso ordine delle altre incertezze, e per i conti sulle incrostazioni nelle tubazioni si può trascurare, perché lì il solido che precipita è quasi puro.
 
 Un secondo caso riguarda la forma cristallina. Il carbonato di calcio esiste come calcite e come aragonite, con prodotti di solubilità diversi di un fattore 1,5. Un deposito di aragonite e uno di calcite in equilibrio con la stessa acqua danno concentrazioni diverse, e l'aragonite si trasforma lentamente in calcite, che è la forma stabile. Un sistema con due forme solide presenti non è quindi all'equilibrio, anche se sembra fermo.
 

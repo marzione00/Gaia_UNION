@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.868.579 parole, di cui 426.983 negli esercizi e nelle domande di autovalutazione (15%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.868.640 parole, di cui 427.005 negli esercizi e nelle domande di autovalutazione (15%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -59,7 +59,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 66. Termochimica e calorimetria | 20 | 18 | 6 | 22.856 | 12% | 63 | 945 |
 | 67. Velocità di reazione | 20 | 18 | 6 | 22.021 | 12% | 65 | 945 |
 | 68. Temperatura e attivazione | 20 | 18 | 6 | 22.228 | 12% | 67 | 945 |
-| 69. Equilibrio chimico | 20 | 18 | 6 | 22.733 | 18% | 86 | 865 |
+| 69. Equilibrio chimico | 20 | 18 | 6 | 22.794 | 18% | 86 | 865 |
 | 70. Perturbazioni dell’equilibrio | 20 | 18 | 6 | 24.453 | 18% | 87 | 890 |
 | 71. Acidi, basi e pH | 18 | 16 | 6 | 22.799 | 17% | 61 | 700 |
 | 72. Soluzioni tampone | 20 | 18 | 6 | 25.535 | 18% | 89 | 890 |
@@ -1674,26 +1674,26 @@ Concetti: equilibrio chimico; reazione reversibile; equilibrio dinamico; legge d
 
 | N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
 |---:|---|---|---|---:|---:|---:|---|
-| 01 | Reazioni che si fermano prima | Capitolo di campo | Base | 50 | 1754 | 259 | Vicus Lomo |
-| 02 | La costante di equilibrio | Capitolo di campo | Applica | 55 | 1687 | 126 | base delle stazioni |
+| 01 | Reazioni che si fermano prima | Capitolo di campo | Base | 50 | 1748 | 256 | Vicus Lomo |
+| 02 | La costante di equilibrio | Capitolo di campo | Applica | 55 | 1683 | 126 | base delle stazioni |
 | 03 | Quoziente, calcoli ed energia di Gibbs | Capitolo di campo | Approfondisci | 60 | 1600 | 151 | base delle stazioni |
-| 04 | Due cariche, un pareggio | Esperimento sul campo | Base | 40 | 1161 | 168 | Excubitorium Molo |
+| 04 | Due cariche, un pareggio | Esperimento sul campo | Base | 40 | 1165 | 168 | Excubitorium Molo |
 | 05 | Le acque delle sorgenti | Lettura di dati | Applica | 45 | 1042 | 226 | Crustae Lervel |
 | 06 | Il ponte fra le due rive | Analogia guidata | Base | 35 | 959 | 151 | Arcus Rinsil |
-| 07 | La carica calcolata al contrario | Errore del colono | Applica | 35 | 1062 | 182 | Statio tempestatum Vaca |
-| 08 | Quanta anidride carbonica nelle serre | Dialogo | Applica | 40 | 920 | 151 | Domus vitreae Nemo |
-| 09 | La costante dalle due velocità | Dimostrazione | Approfondisci | 45 | 881 | 167 | Observatorium Ramar |
+| 07 | La carica calcolata al contrario | Errore del colono | Applica | 35 | 1059 | 182 | Statio tempestatum Vaca |
+| 08 | Quanta anidride carbonica nelle serre | Dialogo | Applica | 40 | 922 | 151 | Domus vitreae Nemo |
+| 09 | La costante dalle due velocità | Dimostrazione | Approfondisci | 45 | 889 | 167 | Observatorium Ramar |
 | 10 | Il forno da calce che non cuoceva | Caso della colonia | Applica | 45 | 1021 | 189 | Fodina Marra |
-| 11 | La sonda a membrana | Biografia di uno strumento | Applica | 40 | 1173 | 143 | Bolis Solli |
-| 12 | Quanto cresce una terrazza | Stima di Fermi | Applica | 40 | 979 | 190 | Scalae Peos |
-| 13 | Come si arrivò alla legge | Storia di una scoperta | Base | 35 | 1088 | 143 | Cippus Sada |
-| 14 | Dove e quando | Ponte fra discipline | Approfondisci | 40 | 1354 | 197 | Pharus Girin |
-| 15 | Le serre del secondo anno | Cronaca della colonia | Applica | 40 | 1046 | 208 | Domus vitreae Vadu |
-| 16 | Glossario dell'equilibrio | Glossario ragionato | Base | 30 | 1038 | 160 | Spelunca Silfen |
-| 17 | Relazione sulla misura di una costante | Relazione di campo | Approfondisci | 45 | 1022 | 133 | Castrum primae expeditionis |
-| 18 | Dove la costante smette di essere costante | Modello e limiti | Approfondisci | 45 | 1029 | 192 | Vena Gida |
-| 19 | Che cosa portare via | Sintesi | Base | 30 | 787 | 132 | Arenae Rinfen |
-| 20 | Problemi del pianeta | Banca di problemi | Applica | 70 | 1130 | 788 | Naufragium Rane |
+| 11 | La sonda a membrana | Biografia di uno strumento | Applica | 40 | 1168 | 143 | Bolis Solli |
+| 12 | Quanto cresce una terrazza | Stima di Fermi | Applica | 40 | 996 | 190 | Scalae Peos |
+| 13 | Come si arrivò alla legge | Storia di una scoperta | Base | 35 | 1095 | 143 | Cippus Sada |
+| 14 | Dove e quando | Ponte fra discipline | Approfondisci | 40 | 1355 | 197 | Pharus Girin |
+| 15 | Le serre del secondo anno | Cronaca della colonia | Applica | 40 | 1053 | 208 | Domus vitreae Vadu |
+| 16 | Glossario dell'equilibrio | Glossario ragionato | Base | 30 | 1040 | 162 | Spelunca Silfen |
+| 17 | Relazione sulla misura di una costante | Relazione di campo | Approfondisci | 45 | 1026 | 133 | Castrum primae expeditionis |
+| 18 | Dove la costante smette di essere costante | Modello e limiti | Approfondisci | 45 | 1031 | 192 | Vena Gida |
+| 19 | Che cosa portare via | Sintesi | Base | 30 | 789 | 132 | Arenae Rinfen |
+| 20 | Problemi del pianeta | Banca di problemi | Applica | 70 | 1153 | 811 | Naufragium Rane |
 
 ## 70. Perturbazioni dell’equilibrio
 
