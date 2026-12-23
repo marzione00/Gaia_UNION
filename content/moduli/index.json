@@ -32891,8 +32891,8 @@
      "I moduli partono dalle regole di solubilità e dall'equilibrio fra un sale poco solubile e la sua soluzione satura, introducono il prodotto di solubilità e lo usano per calcolare solubilità, per confrontare sali, per prevedere precipitazioni e per separare ioni diversi, e infine mostrano come l'acidità e gli ioni complessi cambiano la solubilità. Altri moduli raccontano la storia del prodotto di solubilità, le croste di sale delle pianure, gli alberi di pietra di una foresta fossile e il piombo delle batterie di un relitto."
     ]
    },
-   "parole": 22393,
-   "autovalutazione": 2742,
+   "parole": 22407,
+   "autovalutazione": 2741,
    "moduli": [
     {
      "id": "m01",
@@ -33050,7 +33050,7 @@
      "tipo": "dati",
      "livello": "applica",
      "minuti": 45,
-     "parole": 1085,
+     "parole": 1087,
      "autovalutazione": 127,
      "esercizi": 3,
      "sezioni": [
@@ -33214,7 +33214,7 @@
      "tipo": "caso",
      "livello": "applica",
      "minuti": 45,
-     "parole": 1166,
+     "parole": 1180,
      "autovalutazione": 140,
      "esercizi": 3,
      "sezioni": [
@@ -33250,8 +33250,8 @@
      "tipo": "strumento",
      "livello": "applica",
      "minuti": 40,
-     "parole": 1035,
-     "autovalutazione": 140,
+     "parole": 1032,
+     "autovalutazione": 139,
      "esercizi": 3,
      "sezioni": [
       "scopo",
@@ -33352,7 +33352,7 @@
      "tipo": "ponte",
      "livello": "approfondisci",
      "minuti": 50,
-     "parole": 1089,
+     "parole": 1090,
      "autovalutazione": 99,
      "esercizi": 2,
      "sezioni": [
@@ -33496,7 +33496,7 @@
      "tipo": "limiti",
      "livello": "approfondisci",
      "minuti": 50,
-     "parole": 1062,
+     "parole": 1063,
      "autovalutazione": 121,
      "esercizi": 3,
      "sezioni": [
@@ -33574,7 +33574,7 @@
      "tipo": "problemi",
      "livello": "applica",
      "minuti": 90,
-     "parole": 966,
+     "parole": 965,
      "autovalutazione": 640,
      "esercizi": 17,
      "sezioni": [

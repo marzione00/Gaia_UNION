@@ -34,7 +34,7 @@ Riportando il logaritmo naturale del prodotto di solubilità in funzione dell'in
 
 ## Terza osservazione: il confronto con il calorimetro {#calorimetro}
 
-Le misure dirette con il calorimetro danno per la dissoluzione dell'idrossido di calcio un calore di circa $-16$ kilojoule per mole: il segno è lo stesso, ma il valore ricavato dalla retta è più grande di circa un terzo. La differenza nasce dal fatto che la tabella dà concentrazioni, mentre la relazione di van 't Hoff vale per le attività, le concentrazioni efficaci. In una soluzione satura di idrossido di calcio gli ioni sono abbastanza numerosi da interagire, e una parte del calcio e dell'idrossido resta unita in coppie; questi effetti cambiano con la temperatura, e si sommano alla pendenza.
+Le misure dirette con il calorimetro danno per la dissoluzione dell'idrossido di calcio un calore di circa $-16$ kilojoule per mole: il segno è lo stesso, ma il valore ricavato dalla retta è più grande di circa il quaranta per cento. La differenza nasce dal fatto che la tabella dà concentrazioni, mentre la relazione di van 't Hoff vale per le attività, le concentrazioni efficaci. In una soluzione satura di idrossido di calcio gli ioni sono abbastanza numerosi da interagire, e una parte del calcio e dell'idrossido resta unita in coppie; questi effetti cambiano con la temperatura, e si sommano alla pendenza.
 
 ## Quarta osservazione: la tabella e il manuale {#manuale}
 

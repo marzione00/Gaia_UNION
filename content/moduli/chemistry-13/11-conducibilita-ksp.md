@@ -20,7 +20,7 @@ Una soluzione di ioni conduce la corrente, e la sua conducibilità è proporzion
 
 $$\kappa = \Lambda_0\,c ,$$
 
-dove $c$ è la concentrazione del sale e $\Lambda_0$ la sua conducibilità molare limite, la somma dei contributi dei suoi ioni, misurati una volta per tutte in soluzioni molto diluite. Per il cloruro d'argento, a 25 gradi, lo ione argento contribuisce circa 61,9 e lo ione cloruro circa 76,3 siemens per centimetro quadrato per mole: $\Lambda_0 \approx 138{,}2$. Misurando la conducibilità della soluzione satura, si ottiene la sua concentrazione, cioè la solubilità.
+dove $c$ è la concentrazione del sale e $\Lambda_0$ la sua conducibilità molare limite, la somma dei contributi dei suoi ioni, misurati una volta per tutte in soluzioni molto diluite. Per il cloruro d'argento, a 25 gradi, lo ione argento contribuisce circa 61,9 e lo ione cloruro circa 76,3 siemens centimetri quadrati per mole: $\Lambda_0 \approx 138{,}2$. Misurando la conducibilità della soluzione satura, si ottiene la sua concentrazione, cioè la solubilità.
 
 ## La misura {#misura}
 
@@ -32,7 +32,7 @@ e il prodotto di solubilità vale $s^2 \approx 1{,}77\cdot10^{-10}$, in accordo 
 
 ## Il solfato di bario {#bario}
 
-Lo stesso metodo funziona per il solfato di bario, il sale con cui la medica della colonia prepara i mezzi di contrasto per le radiografie. I suoi ioni hanno due cariche ciascuno, e trasportano più corrente: la conducibilità molare limite vale circa 287 siemens per centimetro quadrato per mole. Con una solubilità di circa $1{,}04\cdot10^{-5}$ moli per litro, la soluzione satura conduce circa tre microsiemens per centimetro, più dell'acqua ultrapura e meno di qualunque acqua del rubinetto. Kohlrausch e Rose, nel 1893, misurarono così la solubilità di diversi sali poco solubili, fra cui proprio il solfato di bario e il cloruro d'argento.
+Lo stesso metodo funziona per il solfato di bario, il sale con cui la medica della colonia prepara i mezzi di contrasto per le radiografie. I suoi ioni hanno due cariche ciascuno, e trasportano più corrente: la conducibilità molare limite vale circa 287 siemens centimetri quadrati per mole. Con una solubilità di circa $1{,}04\cdot10^{-5}$ moli per litro, la soluzione satura conduce circa tre microsiemens per centimetro, più dell'acqua ultrapura e meno di qualunque acqua del rubinetto. Kohlrausch e Rose, nel 1893, misurarono così la solubilità di diversi sali poco solubili, fra cui proprio il solfato di bario e il cloruro d'argento.
 
 ## Il nemico dell'aria {#aria}
 
@@ -53,7 +53,7 @@ Friedrich Kohlrausch dedicò gran parte della sua carriera alla conducibilità d
 ## Domande {#esercizi}
 
 ::: esercizio La solubilità dal segnale [medio]
-Una soluzione satura di bromuro d'argento, con $\Lambda_0 \approx 140$ siemens per centimetro quadrato per mole, ha una conducibilità di 0,162 microsiemens per centimetro, mentre l'acqua ultrapura ne ha 0,060. Calcola la solubilità e il prodotto di solubilità.
+Una soluzione satura di bromuro d'argento, con $\Lambda_0 \approx 140$ siemens centimetri quadrati per mole, ha una conducibilità di 0,162 microsiemens per centimetro, mentre l'acqua ultrapura ne ha 0,060. Calcola la solubilità e il prodotto di solubilità.
 >>> soluzione
 $s = 0{,}102\cdot10^{-6}/140 \times 1000 \approx 7{,}3\cdot10^{-7}$ moli per litro; $K_{\mathrm{sp}} = s^2 \approx 5{,}3\cdot10^{-13}$.
 :::

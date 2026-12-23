@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.868.446 parole, di cui 426.985 negli esercizi e nelle domande di autovalutazione (15%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.868.460 parole, di cui 426.984 negli esercizi e nelle domande di autovalutazione (15%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -53,7 +53,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 60. Gas e stato aeriforme | 20 | 18 | 6 | 22.388 | 13% | 57 | 900 |
 | 61. Stati della materia e transizioni | 20 | 18 | 6 | 22.345 | 13% | 55 | 900 |
 | 62. Soluzioni e concentrazione | 20 | 18 | 6 | 22.276 | 14% | 66 | 900 |
-| 63. Solubilità ed equilibrio eterogeneo | 20 | 18 | 6 | 22.393 | 12% | 65 | 900 |
+| 63. Solubilità ed equilibrio eterogeneo | 20 | 18 | 6 | 22.407 | 12% | 65 | 900 |
 | 64. Stechiometria e reagente limitante | 20 | 18 | 6 | 22.260 | 15% | 68 | 895 |
 | 65. Resa e bilanci di materia | 20 | 18 | 6 | 22.219 | 13% | 59 | 945 |
 | 66. Termochimica e calorimetria | 20 | 18 | 6 | 22.830 | 12% | 63 | 945 |
@@ -1504,22 +1504,22 @@ Concetti: regole di solubilità; equilibrio di solubilità; prodotto di solubili
 | 02 | Dalla costante alla solubilità e ritorno | Capitolo di campo | Applica | 60 | 1665 | 62 | Statio tempestatum Lolo |
 | 03 | Spostare l'equilibrio | Capitolo di campo | Approfondisci | 60 | 1589 | 75 | Observatorium Duel |
 | 04 | Il cloruro che diventa rosso | Esperimento sul campo | Base | 45 | 1111 | 148 | Domus vitreae Orael |
-| 05 | La calce che si scioglie meno a caldo | Lettura di dati | Applica | 45 | 1085 | 127 | Bolis Solsol |
+| 05 | La calce che si scioglie meno a caldo | Lettura di dati | Applica | 45 | 1087 | 127 | Bolis Solsol |
 | 06 | Viti e dadi in un secchio | Analogia guidata | Base | 30 | 1185 | 127 | Spelunca Ulos |
 | 07 | La cartuccia d'argento del faro | Errore del colono | Base | 30 | 878 | 115 | Pharus Solar |
 | 08 | I denti e l'acqua della neve | Dialogo | Applica | 35 | 1016 | 125 | Castrum primae expeditionis |
 | 09 | Tre formule della solubilità | Dimostrazione | Approfondisci | 45 | 876 | 99 | Excubitorium Neli |
-| 10 | Tre metalli e una vasca di calce | Caso della colonia | Applica | 45 | 1166 | 140 | Fodina Lilo |
-| 11 | Misurare una solubilità di due milligrammi | Biografia di uno strumento | Applica | 40 | 1035 | 140 | Excubitorium Eldu |
+| 10 | Tre metalli e una vasca di calce | Caso della colonia | Applica | 45 | 1180 | 140 | Fodina Lilo |
+| 11 | Misurare una solubilità di due milligrammi | Biografia di uno strumento | Applica | 40 | 1032 | 139 | Excubitorium Eldu |
 | 12 | Quanta acqua è evaporata | Stima di Fermi | Applica | 40 | 1063 | 125 | Polygona Tonton |
 | 13 | Dai laghi di natron al prodotto di solubilità | Storia di una scoperta | Base | 40 | 1132 | 159 | Domus vitreae Pael |
-| 14 | Il legno diventato pietra | Ponte fra discipline | Approfondisci | 50 | 1089 | 99 | Silva lapidea Tersa |
+| 14 | Il legno diventato pietra | Ponte fra discipline | Approfondisci | 50 | 1090 | 99 | Silva lapidea Tersa |
 | 15 | Il piombo del relitto | Cronaca della colonia | Applica | 40 | 1039 | 86 | Naufragium Toel |
 | 16 | Le parole della solubilità | Glossario ragionato | Base | 25 | 955 | 105 | base delle stazioni |
 | 17 | Il prodotto di solubilità dell'idrossido di calcio | Relazione di campo | Applica | 45 | 976 | 118 | Fodina Nene |
-| 18 | Dove il prodotto di solubilità si ferma | Modello e limiti | Approfondisci | 50 | 1062 | 121 | Crystalli Quater |
+| 18 | Dove il prodotto di solubilità si ferma | Modello e limiti | Approfondisci | 50 | 1063 | 121 | Crystalli Quater |
 | 19 | Sintesi della solubilità | Sintesi | Base | 25 | 893 | 50 | Vena Norvel |
-| 20 | Problemi | Banca di problemi | Applica | 90 | 966 | 640 | base delle stazioni |
+| 20 | Problemi | Banca di problemi | Applica | 90 | 965 | 640 | base delle stazioni |
 
 ## 64. Stechiometria e reagente limitante
 

@@ -21,7 +21,7 @@ Il prodotto di solubilità delle tabelle è definito con le attività, le concen
 
 Una parte del calcio e del solfato disciolti, nel gesso, si associa in coppie neutre, $\mathrm{CaSO_4^0}$, che restano in soluzione ma non contano nel prodotto di solubilità. In una soluzione satura di gesso, le coppie contengono una frazione importante del calcio disciolto. È la seconda ragione per cui il gesso si scioglie circa il doppio di quanto il prodotto di solubilità, letto in modo semplice, farebbe prevedere. Le coppie ioniche sono comuni con gli ioni a carica alta, e diventano rare con quelli a una sola carica.
 
-## Il terzo confine: l'ione comune che scioglie {#complessi}
+## Il terzo confine: lo ione comune che scioglie {#complessi}
 
 L'effetto dello ione comune dice che un eccesso di cloruro fa diminuire la solubilità del cloruro d'argento. Fino a un certo punto. Con molto cloruro, l'argento forma ioni complessi con il cloruro stesso, come $\mathrm{AgCl_2^-}$, che restano disciolti. La solubilità del cloruro d'argento scende fino a un minimo di circa $3\cdot10^{-7}$ moli per litro, con qualche millesimo di mole di cloruro, e poi risale: in una soluzione 1 M di cloruro supera quella in acqua pura. Halvor lo ha imparato a sue spese: aggiungere troppo reagente, per spingere una precipitazione, può ridisciogliere una parte del precipitato. Lo stesso accade all'idrossido di zinco con troppo idrossido.
 
@@ -31,7 +31,7 @@ Il prodotto di solubilità presuppone che gli ioni disciolti restino come sono. 
 
 ## Il quinto confine: l'acqua che decide {#acqua}
 
-Per un idrossido estremamente poco solubile, come quello di ferro con tre cariche, la formula $27s^4$ dà una concentrazione di idrossido di circa $3\cdot10^{-10}$ moli per litro, mille volte meno di quella già presente nell'acqua pura, $10^{-7}$. Il calcolo è quindi incoerente: l'idrossido in soluzione viene dall'acqua stessa, quasi per nulla dal sale, e la solubilità va calcolata con $[\mathrm{OH^-}] = 10^{-7}$. In generale, quando un sale libera uno ione che l'acqua contiene già, la formula semplice vale soltanto se il sale ne libera molto di più.
+Per un idrossido estremamente poco solubile, come quello di ferro con tre cariche, la formula $27s^4$ dà una concentrazione di idrossido di circa $3\cdot10^{-10}$ moli per litro, circa trecento volte meno di quella già presente nell'acqua pura, $10^{-7}$. Il calcolo è quindi incoerente: l'idrossido in soluzione viene dall'acqua stessa, quasi per nulla dal sale, e la solubilità va calcolata con $[\mathrm{OH^-}] = 10^{-7}$. In generale, quando un sale libera uno ione che l'acqua contiene già, la formula semplice vale soltanto se il sale ne libera molto di più.
 
 ## Il sesto confine: il tempo {#tempo}
 
