@@ -55,7 +55,7 @@ Le tre righe con esito di mancata ricomparsa costituiscono il caso più frequent
 
 Le ultime due righe contengono l'informazione, perché sopra otto deviazioni standard il rumore non produce praticamente nulla e i ventuno canali contati corrispondono quindi a sorgenti reali, sulle quali la verifica stabilisce se siano locali.
 
-Il conto dei canali attesi merita un passaggio. Con trecento milioni di canali per sessione e un rumore con distribuzione normale, la frazione di canali che supera cinque deviazioni standard vale 2,9 parti su dieci milioni, cioè ottantasei canali per sessione; sulle millotrecentonovanta sessioni della quarta stagione il numero atteso raggiunge i centodiciannovemilacentoventi canali, in accordo con quanto contato. La corrispondenza fra le prime due colonne ai rapporti bassi verifica che il rumore si comporta come previsto, e Nadia Barsukova la considera il controllo più importante dell'intera catena di analisi.
+Il conto dei canali attesi merita un passaggio. Con trecento milioni di canali per sessione e un rumore con distribuzione normale, la frazione di canali che supera cinque deviazioni standard vale 2,9 parti su dieci milioni, cioè ottantasei canali per sessione; sulle millotrecentonovanta sessioni della quarta stagione il numero atteso raggiunge i centodiciannovemilacinquecento canali, in accordo con quanto contato. La corrispondenza fra le prime due colonne ai rapporti bassi verifica che il rumore si comporta come previsto, e Nadia Barsukova la considera il controllo più importante dell'intera catena di analisi.
 
 | Criterio applicato | Canali rimanenti nella quarta stagione |
 |---|---|
@@ -108,7 +108,7 @@ Le tre restrizioni dell'ultima frase vanno ripetute ogni volta, e Nadia Barsukov
 | Restrizione | Frazione dello spazio delle possibilità coperta |
 |---|---|
 | soltanto trasmettitori continui | ignota, dipende dalle abitudini di chi trasmette |
-| soltanto la banda da 1,2 a 3,2 gigahertz | due ottave su oltre venti osservabili |
+| soltanto la banda da 1,2 a 3,2 gigahertz | un'ottava e mezza su oltre venti osservabili |
 | soltanto le ore di osservazione | per la stella mediana, 3,5 ore su quattro stagioni |
 
 L'ultima riga fornisce il dato più sobrio dell'intero catalogo: la stella mediana dell'elenco è stata ascoltata per tre ore e mezza, e dedurne qualcosa sulla sua eventuale civiltà richiede un ottimismo che il programma non condivide.
@@ -160,7 +160,7 @@ Per il catalogo delle interferenze note, passato da trecento voci a oltre quattr
 ::: esercizio La verifica del rumore [medio]
 Che cosa stabilisce l'accordo fra candidate attese e osservate ai rapporti bassi?
 >>> soluzione
-Che il rumore si comporta come una distribuzione normale: con trecento milioni di canali per sessione, le trecentomila candidate fra cinque e sei deviazioni standard corrispondono a quanto il rumore produce da solo.
+Che il rumore si comporta come una distribuzione normale: con trecento milioni di canali per sessione, le centodiciannovemila candidate oltre cinque deviazioni standard corrispondono a quanto il rumore produce da solo.
 :::
 
 ::: esercizio Il problema dei segnali intermittenti [avanzato]

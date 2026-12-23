@@ -23709,7 +23709,7 @@
     ]
    },
    "parole": 30105,
-   "autovalutazione": 5384,
+   "autovalutazione": 5382,
    "moduli": [
     {
      "id": "m01",
@@ -23862,7 +23862,7 @@
      "livello": "applica",
      "minuti": 55,
      "parole": 1704,
-     "autovalutazione": 202,
+     "autovalutazione": 200,
      "esercizi": 3,
      "sezioni": [
       "bilancio",

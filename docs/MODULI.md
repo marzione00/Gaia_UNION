@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.871.720 parole, di cui 427.709 negli esercizi e nelle domande di autovalutazione (15%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.871.720 parole, di cui 427.707 negli esercizi e nelle domande di autovalutazione (15%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -1128,7 +1128,7 @@ Concetti: tecnofirma; biofirma; SETI; equazione di Drake; paradosso di Fermi; se
 | 02 | La ricerca di segnali radio | Capitolo di campo | Applica | 70 | 1885 | 218 | base delle stazioni |
 | 03 | L'equazione di Drake e il paradosso di Fermi | Capitolo di campo | Approfondisci | 75 | 2450 | 232 | base delle stazioni |
 | 04 | Il telescopio e la schiera di dipoli | Biografia di uno strumento | Applica | 55 | 1358 | 228 | Observatorium Loel |
-| 05 | Il catalogo delle candidate | Lettura di dati | Applica | 55 | 1704 | 202 | Terebra Mipe |
+| 05 | Il catalogo delle candidate | Lettura di dati | Applica | 55 | 1704 | 200 | Terebra Mipe |
 | 06 | L'ago nel pagliaio a nove dimensioni | Analogia guidata | Base | 50 | 1237 | 235 | Bolis Eldu |
 | 07 | Cinque errori su SETI | Errore del colono | Base | 50 | 1599 | 211 | Excubitorium Vaar |
 | 08 | Mandare segnali o soltanto ascoltare | Dialogo | Approfondisci | 55 | 1250 | 246 | Domus vitreae Mori |
