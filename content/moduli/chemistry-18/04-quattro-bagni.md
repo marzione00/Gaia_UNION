@@ -48,13 +48,13 @@ e l'energia di attivazione è
 
 $$E_a = 5100 \times 8{,}314 \approx 42\ \text{kJ mol}^{-1} .$$
 
-Il valore è plausibile per una reazione in soluzione, e rientra nella fascia che il capitolo chiama comoda da seguire.
+Il valore è plausibile per una reazione in soluzione, e rientra nella fascia che il secondo modulo chiama comoda da seguire.
 
 ## La verifica con la regola dei dieci gradi {#verifica}
 
-Gli studenti controllano il risultato con la regola pratica. Fra 20 e 35 gradi il tempo passa da 42 a 18 secondi, cioè la velocità cresce di 2,3 volte in quindici gradi: circa 1,7 volte ogni dieci.
+Gli studenti controllano il risultato con la regola pratica. Fra 20 e 35 gradi il tempo passa da 42 a 18 secondi, cioè la velocità cresce di 2,3 volte in quindici gradi: circa 1,8 volte ogni dieci.
 
-La tabella del capitolo dà, per un'energia di attivazione di 42 kilojoule per mole a temperatura ambiente, un fattore di circa 1,8 ogni dieci gradi. L'accordo conferma la pendenza, e mostra che la regola del raddoppio sarebbe stata un poco ottimistica per questa reazione.
+La tabella del secondo modulo dà, per un'energia di attivazione di 42 kilojoule per mole a temperatura ambiente, un fattore di circa 1,8 ogni dieci gradi. L'accordo conferma la pendenza, e mostra che la regola del raddoppio sarebbe stata un poco ottimistica per questa reazione.
 
 ## La previsione per la superficie {#previsione}
 
@@ -80,7 +80,7 @@ Gli studenti discutono e arrivano alla risposta giusta. La pendenza di una retta
 
 C'è però un controllo da fare prima. Ampliare l'intervallo aumenta il rischio che il meccanismo cambi, e una retta tirata su punti che non appartengono alla stessa legge è peggio di una retta su pochi punti. Il controllo consiste nel verificare che il nuovo punto cada sulla retta dei precedenti: se ci cade, l'intervallo è valido e l'incertezza migliora; se se ne discosta, l'informazione è ancora più preziosa, perché segnala il confine della legge.
 
-La classe aggiunge la prova a 65 gradi e trova un tempo di 4,2 secondi, contro i 4,0 previsti dalla retta. La differenza è dentro l'errore, e la nuova pendenza, calcolata su tutti e cinque i punti, dà 42,8 kilojoule per mole con un'incertezza ridotta di un terzo.
+La classe aggiunge la prova a 65 gradi e trova un tempo di 4,2 secondi, contro i 4,0 previsti dalla retta. La differenza è dentro l'errore, e la nuova pendenza, calcolata su tutti e cinque i punti, dà 42,0 kilojoule per mole con un'incertezza ridotta di un terzo.
 
 ## Domande {#esercizi}
 

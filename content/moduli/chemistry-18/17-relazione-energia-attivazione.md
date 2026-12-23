@@ -1,7 +1,7 @@
 ---
 id: m17
 titolo: Un'energia di attivazione, misurata con cura
-sottotitolo: La relazione di laboratorio di una classe di {{colonia}}, scritta nel vecchio laboratorio della miniera abbandonata di {{pianeta}}: la stessa reazione a cinque temperature, la retta di Arrhenius con la sua pendenza e la sua incertezza, e la prova con il catalizzatore che abbassa la barriera di diciassette kilojoule per mole
+sottotitolo: La relazione di laboratorio di una classe di {{colonia}}, scritta nel vecchio laboratorio della miniera abbandonata di {{pianeta}}: la stessa reazione a cinque temperature, la retta di Arrhenius con la sua pendenza e la sua incertezza, e la prova con il catalizzatore che abbassa la barriera di sette kilojoule per mole
 tipo: relazione
 livello: applica
 minuti: 50

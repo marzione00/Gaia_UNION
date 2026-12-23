@@ -13,9 +13,9 @@ fonti: S. Arrhenius, Über die Reaktionsgeschwindigkeit bei der Inversion von Ro
 
 Nelle prime serre di {{colonia}}, dismesse da anni, è rimasto un armadio con i manuali della prima spedizione, e Ingvild Rasch ne prende uno per raccontare una storia che le piace.
 
-Nel 1884 un giovane svedese, Svante Arrhenius, discusse a Uppsala una tesi di dottorato in cui sosteneva che i sali, sciolti in acqua, si separano in ioni liberi. La commissione la giudicò poco convincente e gli assegnò il voto minimo. Diciassette anni dopo, nel 1903, la stessa idea gli valse il premio Nobel per la chimica.
+Nel 1884 un giovane svedese, Svante Arrhenius, discusse a Uppsala una tesi di dottorato in cui sosteneva che i sali, sciolti in acqua, si separano in ioni liberi. La commissione la giudicò poco convincente e gli assegnò il voto minimo. Diciannove anni dopo, nel 1903, la stessa idea gli valse il premio Nobel per la chimica.
 
-«La morale non è che le commissioni sbagliano», dice Ingvild. «È che un'idea nuova, al momento in cui nasce, sembra a tutti una complicazione inutile.»
+«La morale riguarda le idee più che le commissioni», dice Ingvild. «Un'idea nuova, al momento in cui nasce, sembra a tutti una complicazione inutile.»
 
 ## L'equazione {#equazione}
 

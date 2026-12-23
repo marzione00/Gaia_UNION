@@ -19,7 +19,7 @@ Chi attraversa la grotta finisce più in basso di dove è partito: il viaggio, n
 
 La strettoia in cima è il complesso attivato. Chi ci arriva può proseguire oppure tornare indietro, e fermarsi lì è impossibile: quella strettoia è un passaggio, mai un luogo.
 
-Dall'altra parte il dislivello da scalare per il viaggio inverso è di venti metri, cioè quindici più i cinque di dislivello: è l'energia di attivazione della reazione inversa, e la differenza fra le due, cinque metri, è il dislivello complessivo, cioè l'entalpia della reazione. Gli studenti ritrovano la relazione del primo capitolo in una forma che si cammina.
+Dall'altra parte il dislivello da scalare per il viaggio inverso è di venti metri, cioè quindici più i cinque di dislivello: è l'energia di attivazione della reazione inversa, e la differenza fra le due, cinque metri, è il dislivello complessivo, cioè l'entalpia della reazione. Gli studenti ritrovano la relazione del primo modulo in una forma che si cammina.
 
 ## La folla {#folla}
 
@@ -72,5 +72,5 @@ Dodici metri all'andata, diciotto al ritorno; il dislivello complessivo è di se
 ::: esercizio La galleria [base]
 Se la galleria porta la salita da quindici a sei metri, e la frazione di chi passa dipende dall'altezza come un esponenziale, il flusso cresce di più al caldo o al freddo?
 >>> soluzione
-Al freddo: con energie minori in circolazione, abbassare la barriera conta di più, come mostra la tabella del capitolo sui catalizzatori.
+Al freddo: con energie minori in circolazione, abbassare la barriera conta di più, come mostra la tabella del modulo sui catalizzatori.
 :::

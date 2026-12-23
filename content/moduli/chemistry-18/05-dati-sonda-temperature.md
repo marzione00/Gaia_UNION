@@ -24,7 +24,7 @@ Una sonda posata accanto all'impianto di {{colonia}} misura la stessa reazione i
 
 ## Prima osservazione: la retta non c'è {#curva}
 
-Gli studenti riportano i punti e trovano una curva. Fra 270 e 310 kelvin la pendenza vale circa $-6800$ kelvin; fra 330 e 360, circa $-5000$. L'energia di attivazione apparente passa quindi da 57 a 42 kilojoule per mole al crescere della temperatura: il grafico si piega verso l'alto.
+Gli studenti riportano i punti e trovano una curva. Fra 270 e 310 kelvin la pendenza vale circa $-6800$ kelvin; fra 330 e 360, circa $-5000$. L'energia di attivazione apparente passa quindi da 57 a 42 kilojoule per mole al crescere della temperatura: il grafico si piega verso il basso.
 
 Ingvild ferma subito la conclusione affrettata che qualcuno propone, cioè che l'equazione di Arrhenius sia sbagliata. L'equazione descrive un singolo cammino di reazione; una curvatura significa che il sistema ha più di un cammino, oppure che qualcosa cambia con la temperatura.
 
@@ -58,7 +58,7 @@ La seconda è a scegliere dove intervenire. Poiché a bassa temperatura domina i
 
 Gli studenti notano la differenza rispetto al pianeta precedente: lì una legge che cambiava segnalava un guasto o un limite, qui segnala un'informazione sul meccanismo che si può sfruttare.
 
-## Sesta osservazione: che cosa riportare {#riportare}
+## Quarta osservazione: che cosa riportare {#riportare}
 
 Olof chiude mostrando come il laboratorio riporta una misura come questa, perché un grafico curvo richiede più attenzione di una retta.
 

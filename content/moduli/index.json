@@ -36494,8 +36494,8 @@
      "I moduli partono dalla barriera di energia e dal complesso attivato, passano alla distribuzione delle energie molecolari e all'equazione di Arrhenius con il suo grafico, e arrivano ai catalizzatori, alla catalisi omogenea ed eterogenea e agli enzimi. Altri moduli raccontano la scoperta dell'equazione nel 1889, un lotto rovinato da cinque gradi di troppo, i camini di roccia che misurano l'escursione termica di un giorno e un confronto fra scaldare e catalizzare che la miniera rifà ogni anno."
     ]
    },
-   "parole": 22215,
-   "autovalutazione": 2756,
+   "parole": 22228,
+   "autovalutazione": 2755,
    "moduli": [
     {
      "id": "m01",
@@ -36541,7 +36541,7 @@
      "tipo": "capitolo",
      "livello": "applica",
      "minuti": 60,
-     "parole": 1657,
+     "parole": 1656,
      "autovalutazione": 55,
      "esercizi": 2,
      "sezioni": [
@@ -36580,7 +36580,7 @@
      "tipo": "capitolo",
      "livello": "approfondisci",
      "minuti": 70,
-     "parole": 1603,
+     "parole": 1604,
      "autovalutazione": 151,
      "esercizi": 3,
      "sezioni": [
@@ -36618,7 +36618,7 @@
      "tipo": "esperimento",
      "livello": "base",
      "minuti": 50,
-     "parole": 1071,
+     "parole": 1073,
      "autovalutazione": 111,
      "esercizi": 3,
      "sezioni": [
@@ -36720,7 +36720,7 @@
      "tipo": "errore",
      "livello": "base",
      "minuti": 35,
-     "parole": 1003,
+     "parole": 1005,
      "autovalutazione": 77,
      "esercizi": 2,
      "sezioni": [
@@ -36753,7 +36753,7 @@
      "tipo": "dialogo",
      "livello": "applica",
      "minuti": 40,
-     "parole": 969,
+     "parole": 975,
      "autovalutazione": 129,
      "esercizi": 3,
      "sezioni": [
@@ -36819,7 +36819,7 @@
      "tipo": "caso",
      "livello": "applica",
      "minuti": 50,
-     "parole": 1026,
+     "parole": 1023,
      "autovalutazione": 71,
      "esercizi": 2,
      "sezioni": [
@@ -36854,7 +36854,7 @@
      "tipo": "strumento",
      "livello": "applica",
      "minuti": 45,
-     "parole": 1042,
+     "parole": 1044,
      "autovalutazione": 154,
      "esercizi": 3,
      "sezioni": [
@@ -36886,8 +36886,8 @@
      "tipo": "stima",
      "livello": "applica",
      "minuti": 40,
-     "parole": 924,
-     "autovalutazione": 128,
+     "parole": 927,
+     "autovalutazione": 127,
      "esercizi": 3,
      "sezioni": [
       "camini",
@@ -36919,7 +36919,7 @@
      "tipo": "scoperta",
      "livello": "base",
      "minuti": 40,
-     "parole": 1011,
+     "parole": 1010,
      "autovalutazione": 127,
      "esercizi": 2,
      "sezioni": [
@@ -37133,7 +37133,7 @@
      "tipo": "sintesi",
      "livello": "base",
      "minuti": 25,
-     "parole": 1145,
+     "parole": 1147,
      "autovalutazione": 122,
      "esercizi": 3,
      "sezioni": [

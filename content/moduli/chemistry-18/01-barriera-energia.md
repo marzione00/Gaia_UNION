@@ -24,7 +24,7 @@ La spiegazione è che fra i reagenti e i prodotti c'è una collina. Perché due 
 
 ## Il complesso attivato {#complesso}
 
-La configurazione che sta sulla cima della collina si chiama complesso attivato, o stato di transizione. Si tratta di un arrangiamento istantaneo di atomi, con legami a metà strada fra quelli dei reagenti e quelli dei prodotti, che dura il tempo di una vibrazione molecolare, cioè qualche decimo di milionesimo di miliardesimo di secondo. Chiamarlo sostanza sarebbe improprio.
+La configurazione che sta sulla cima della collina si chiama complesso attivato, o stato di transizione. Si tratta di un arrangiamento istantaneo di atomi, con legami a metà strada fra quelli dei reagenti e quelli dei prodotti, che dura il tempo di una vibrazione molecolare, cioè qualche decina di milionesimi di miliardesimo di secondo. Chiamarlo sostanza sarebbe improprio.
 
 Chi arriva in cima può ricadere dalla parte da cui è venuto oppure proseguire verso i prodotti. Il complesso attivato, quindi, sfugge a ogni tentativo di isolarlo, ed è questa la differenza con un intermedio, che invece è una sostanza vera, con una sua piccola valle sul profilo di energia.
 

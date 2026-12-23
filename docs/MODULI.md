@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.868.566 parole, di cui 426.984 negli esercizi e nelle domande di autovalutazione (15%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.868.579 parole, di cui 426.983 negli esercizi e nelle domande di autovalutazione (15%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -58,7 +58,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 65. Resa e bilanci di materia | 20 | 18 | 6 | 22.280 | 13% | 59 | 945 |
 | 66. Termochimica e calorimetria | 20 | 18 | 6 | 22.856 | 12% | 63 | 945 |
 | 67. Velocità di reazione | 20 | 18 | 6 | 22.021 | 12% | 65 | 945 |
-| 68. Temperatura e attivazione | 20 | 18 | 6 | 22.215 | 12% | 67 | 945 |
+| 68. Temperatura e attivazione | 20 | 18 | 6 | 22.228 | 12% | 67 | 945 |
 | 69. Equilibrio chimico | 20 | 18 | 6 | 22.733 | 18% | 86 | 865 |
 | 70. Perturbazioni dell’equilibrio | 20 | 18 | 6 | 24.453 | 18% | 87 | 890 |
 | 71. Acidi, basi e pH | 18 | 16 | 6 | 22.799 | 17% | 61 | 700 |
@@ -1646,24 +1646,24 @@ Concetti: barriera di energia; complesso attivato; energia di attivazione; distr
 | N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
 |---:|---|---|---|---:|---:|---:|---|
 | 01 | La collina che ogni reazione deve scavalcare | Capitolo di campo | Base | 60 | 1669 | 65 | Appulsus Elraar |
-| 02 | L'equazione che lega velocità e temperatura | Capitolo di campo | Applica | 60 | 1657 | 55 | Statio tempestatum Oraca |
-| 03 | Abbassare la collina invece di scalarla | Capitolo di campo | Approfondisci | 70 | 1603 | 151 | Observatorium Mora |
-| 04 | La stessa reazione in quattro bagni | Esperimento sul campo | Base | 50 | 1071 | 111 | Domus vitreae Vane |
+| 02 | L'equazione che lega velocità e temperatura | Capitolo di campo | Applica | 60 | 1656 | 55 | Statio tempestatum Oraca |
+| 03 | Abbassare la collina invece di scalarla | Capitolo di campo | Approfondisci | 70 | 1604 | 151 | Observatorium Mora |
+| 04 | La stessa reazione in quattro bagni | Esperimento sul campo | Base | 50 | 1073 | 111 | Domus vitreae Vane |
 | 05 | Una curva che si piega | Lettura di dati | Applica | 45 | 977 | 124 | Bolis Ello |
 | 06 | Il valico e la folla | Analogia guidata | Base | 35 | 1041 | 103 | Spelunca Corrin |
-| 07 | I gradi sbagliati nell'esponente | Errore del colono | Base | 35 | 1003 | 77 | Pharus Marri |
-| 08 | Scaldare quanto basta | Dialogo | Applica | 40 | 969 | 129 | Castrum primae expeditionis |
+| 07 | I gradi sbagliati nell'esponente | Errore del colono | Base | 35 | 1005 | 77 | Pharus Marri |
+| 08 | Scaldare quanto basta | Dialogo | Applica | 40 | 975 | 129 | Castrum primae expeditionis |
 | 09 | Da dove viene l'esponenziale | Dimostrazione | Approfondisci | 50 | 964 | 119 | Excubitorium Cato |
-| 10 | Scaldare o catalizzare | Caso della colonia | Applica | 50 | 1026 | 71 | Fodina Camar |
-| 11 | Tenere ferma la temperatura | Biografia di uno strumento | Applica | 45 | 1042 | 154 | Excubitorium Lica |
-| 12 | La temperatura che conta in un giorno | Stima di Fermi | Applica | 40 | 924 | 128 | Obelisci Norda |
-| 13 | L'equazione del 1889 | Storia di una scoperta | Base | 40 | 1011 | 127 | Domus vitreae Tenora |
+| 10 | Scaldare o catalizzare | Caso della colonia | Applica | 50 | 1023 | 71 | Fodina Camar |
+| 11 | Tenere ferma la temperatura | Biografia di uno strumento | Applica | 45 | 1044 | 154 | Excubitorium Lica |
+| 12 | La temperatura che conta in un giorno | Stima di Fermi | Applica | 40 | 927 | 127 | Obelisci Norda |
+| 13 | L'equazione del 1889 | Storia di una scoperta | Base | 40 | 1010 | 127 | Domus vitreae Tenora |
 | 14 | Il freddo che conserva | Ponte fra discipline | Approfondisci | 50 | 1194 | 149 | Silva lapidea Corza |
 | 15 | Cinque gradi di troppo | Cronaca della colonia | Applica | 40 | 1004 | 146 | Naufragium Isora |
 | 16 | Le parole della temperatura | Glossario ragionato | Base | 25 | 1130 | 81 | base delle stazioni |
 | 17 | Un'energia di attivazione, misurata con cura | Relazione di campo | Applica | 50 | 1038 | 117 | Fodina Seva |
 | 18 | Dove l'equazione di Arrhenius si piega | Modello e limiti | Approfondisci | 45 | 1039 | 154 | Arcus Zanor |
-| 19 | Sintesi della temperatura e dell'attivazione | Sintesi | Base | 25 | 1145 | 122 | Vena Terza |
+| 19 | Sintesi della temperatura e dell'attivazione | Sintesi | Base | 25 | 1147 | 122 | Vena Terza |
 | 20 | Problemi | Banca di problemi | Applica | 90 | 708 | 573 | base delle stazioni |
 
 ## 69. Equilibrio chimico

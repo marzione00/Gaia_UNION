@@ -58,11 +58,11 @@ La classe divide il giorno in tre fasce e calcola quale quota della trasformazio
 
 | Fascia | Ore | Quota della trasformazione |
 |---|---|---|
-| intorno al mezzogiorno | 8 | 79 per cento |
-| mattina e pomeriggio | 14 | 19 per cento |
-| notte | 22 | 2 per cento |
+| intorno al mezzogiorno | 3,5 | 79 per cento |
+| mattina e pomeriggio | 6 | 19 per cento |
+| notte | 9,5 | 2 per cento |
 
-Otto ore su quarantaquattro portano quattro quinti della reazione. Olof fa notare la conseguenza pratica per i materiali esposti: la degradazione di un rivestimento, di un sigillante o di un film si misura in ore di sole invece che in giorni, ed è il motivo per cui i provini della rastrelliera hanno accanto un registratore di temperatura oltre che una data.
+Tre ore e mezzo su diciannove portano quattro quinti della reazione. Olof fa notare la conseguenza pratica per i materiali esposti: la degradazione di un rivestimento, di un sigillante o di un film si misura in ore di sole invece che in giorni, ed è il motivo per cui i provini della rastrelliera hanno accanto un registratore di temperatura oltre che una data.
 
 ## Quarto passo: che cosa cambierebbe l'energia di attivazione {#cambia}
 
@@ -103,7 +103,7 @@ Perché la costante dipende in modo esponenziale dalla temperatura, e la media d
 :::
 
 ::: esercizio La fascia che conta [medio]
-Se la reazione avesse un'energia di attivazione di 30 invece che di 70 kilojoule per mole, la quota di trasformazione nelle otto ore centrali sarebbe maggiore o minore del 79 per cento?
+Se la reazione avesse un'energia di attivazione di 30 invece che di 70 kilojoule per mole, la quota di trasformazione nelle ore centrali sarebbe maggiore o minore del 79 per cento?
 >>> soluzione
 Minore: con una barriera più bassa il rapporto fra le velocità di giorno e di notte si riduce, e le ore fredde contribuiscono di più.
 :::

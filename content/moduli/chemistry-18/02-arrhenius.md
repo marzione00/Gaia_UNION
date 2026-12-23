@@ -19,7 +19,7 @@ La dipendenza della costante di velocità dalla temperatura è descritta dall'eq
 
 $$k = A\,e^{-E_a/RT} .$$
 
-Il fattore esponenziale è quello del capitolo precedente: la frazione di molecole che superano la barriera. Il fattore $A$, chiamato fattore preesponenziale o fattore di frequenza, raccoglie tutto il resto, cioè quanti urti avvengono per secondo e quale frazione ha l'orientamento giusto. Ha le stesse unità della costante di velocità, e per le reazioni in soluzione vale tipicamente fra $10^{10}$ e $10^{13}$.
+Il fattore esponenziale è quello del modulo precedente: la frazione di molecole che superano la barriera. Il fattore $A$, chiamato fattore preesponenziale o fattore di frequenza, raccoglie tutto il resto, cioè quanti urti avvengono per secondo e quale frazione ha l'orientamento giusto. Ha le stesse unità della costante di velocità, e per le reazioni in soluzione vale tipicamente fra $10^{10}$ e $10^{13}$.
 
 Dei due fattori, l'esponenziale è quello che cambia tanto con la temperatura; $A$ dipende dalla temperatura in modo debole, e nell'intervallo di una misura ordinaria si tratta come costante.
 
@@ -124,7 +124,7 @@ Olof fa notare la sensibilità del risultato. Con un'energia di attivazione di 4
 
 ## Un avvertimento sulle unità {#unita}
 
-Ingvild chiude la mattina con l'errore che vede più spesso nei compiti. Nell'equazione di Arrhenius la temperatura è assoluta, in kelvin, perché compare come $1/T$ in un esponente: usare i gradi Celsius dà risultati privi di senso, e vicino a zero gradi dà una divisione per zero.
+Ingvild chiude la mattina con l'errore che vede più spesso nei compiti. Nell'equazione di Arrhenius la temperatura è assoluta, in kelvin, perché compare come $1/T$ in un esponente: usare i gradi Celsius dà risultati privi di senso, e a zero gradi dà una divisione per zero.
 
 La costante dei gas va presa coerente con l'energia di attivazione: 8,314 joule per mole e per kelvin con $E_a$ in joule per mole, oppure 8,314 × 10⁻³ kilojoule se si preferisce lavorare in kilojoule. Mescolare le due cose sposta il risultato di un fattore mille, che però si riconosce subito.
 

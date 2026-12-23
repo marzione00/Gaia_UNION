@@ -1,7 +1,7 @@
 ---
 id: m08
 titolo: Scaldare quanto basta
-sottotitolo: Un dialogo al campo di una spedizione su {{pianeta}} fra il responsabile dell'energia e una chimica che deve far reagire un campione sul posto: quanta energia costa portare un reattorino a sessanta gradi, quanto si guadagna in tempo, e il punto in cui conviene fermarsi
+sottotitolo: Un dialogo al campo di una spedizione su {{pianeta}} fra il responsabile dell'energia e una chimica che deve far reagire un campione sul posto: quanta energia costa portare un reattorino a quarantotto gradi, quanto si guadagna in tempo, e il punto in cui conviene fermarsi
 tipo: dialogo
 livello: applica
 minuti: 40
@@ -34,7 +34,7 @@ Il campo della spedizione è un modulo rigido ancorato alla roccia, a tre giorni
 
 **Chiara.** $\ln 12 = 2{,}48$, quindi $1/T = 1/293 - 3{,}04 \times 10^{-4}$, cioè $T = 322$ kelvin: quarantotto gradi, ventotto sopra la cabina.
 
-**Bakary.** Che in energia sono circa 350 kilojoule per il riscaldamento, più le perdite, che a ventisette gradi di differenza diventano serie. Dodici campioni, forse sei megajoule in tutto. Hai un generatore da ottocento watt: due ore di generatore.
+**Bakary.** Che in energia sono circa 350 kilojoule per il riscaldamento, più le perdite, che a ventotto gradi di differenza diventano serie. Dodici campioni, forse sei megajoule in tutto. Hai un generatore da ottocento watt: due ore di generatore.
 
 **Chiara.** Quindi posso.
 
@@ -62,7 +62,7 @@ Il campo della spedizione è un modulo rigido ancorato alla roccia, a tre giorni
 
 **Chiara.** E la terza?
 
-**Bakary.** Il consumo. Le perdite crescono con la differenza di temperatura, e fuori ci sono {{tc|0}} gradi: ogni grado in più costa più del precedente, in un modulo isolato come il nostro.
+**Bakary.** Il consumo. Le perdite crescono con la differenza di temperatura, e fuori ci sono {{tc|0}} gradi: ogni grado in più si paga in tutti i minuti della reazione, in un modulo isolato come il nostro.
 
 **Chiara.** Allora quarantotto.
 
@@ -95,7 +95,7 @@ Chiara annota nel quaderno delle temperature la frase che Bakary ripete a ogni s
 
 **Chiara.** Una domanda, però. Se analizzo sul posto e un risultato è strano, come faccio a ripetere l'analisi in colonia?
 
-**Bakary.** Per quello si tiene un'aliquota di ogni campione, piccola, al freddo. Analizzi tutto sul posto e riporti un decimo di ciascuno: mezzo chilogrammo invece di otto, e la possibilità di controllare.
+**Bakary.** Per quello si tiene un'aliquota di ogni campione, piccola, al freddo. Analizzi tutto sul posto e riporti un decimo di ciascuno: meno di un chilogrammo invece di otto, e la possibilità di controllare.
 
 **Chiara.** Lo metto nel piano.
 
