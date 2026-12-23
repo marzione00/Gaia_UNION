@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.871.365 parole, di cui 427.621 negli esercizi e nelle domande di autovalutazione (15%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.871.540 parole, di cui 427.686 negli esercizi e nelle domande di autovalutazione (15%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -16,7 +16,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 83. Energia, enzimi e catalisi | 20 | 18 | 6 | 23.046 | 17% | 71 | 905 |
 | 84. Sorgenti idrotermali e metabolismo primordiale | 20 | 18 | 6 | 22.492 | 17% | 71 | 905 |
 | 85. Il mondo a RNA | 20 | 18 | 6 | 22.771 | 15% | 71 | 885 |
-| 86. DNA, codice genetico ed espressione | 20 | 18 | 6 | 22.284 | 15% | 71 | 865 |
+| 86. DNA, codice genetico ed espressione | 20 | 18 | 6 | 22.459 | 15% | 71 | 865 |
 | 87. Mutazioni e soglia d'errore | 20 | 18 | 6 | 22.369 | 15% | 71 | 865 |
 | 88. Ereditarietà e selezione naturale | 20 | 18 | 6 | 22.221 | 15% | 71 | 865 |
 | 89. Deriva genetica | 20 | 18 | 6 | 22.244 | 15% | 71 | 865 |
@@ -430,26 +430,26 @@ Concetti: DNA; desossiribosio; doppia elica; appaiamento delle basi; regole di C
 
 | N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
 |---:|---|---|---|---:|---:|---:|---|
-| 01 | La doppia elica e la sua copia | Capitolo di campo | Base | 50 | 1613 | 163 | Colonia Tenmar |
+| 01 | La doppia elica e la sua copia | Capitolo di campo | Base | 50 | 1618 | 163 | Colonia Tenmar |
 | 02 | Dalla sequenza alla proteina | Capitolo di campo | Applica | 55 | 1698 | 115 | base delle stazioni |
-| 03 | Il codice genetico | Capitolo di campo | Approfondisci | 55 | 1562 | 124 | base delle stazioni |
-| 04 | Estrarre il DNA in serra | Esperimento sul campo | Base | 45 | 1033 | 157 | Domus vitreae Pamo |
-| 05 | Misurare la risposta di un gene | Lettura di dati | Applica | 45 | 978 | 118 | Statio tempestatum Marar |
-| 06 | Alfabeto, ricetta e cifrario | Analogia guidata | Base | 35 | 950 | 145 | Paenitentes Gida |
-| 07 | Il DNA non è un progetto | Errore del colono | Applica | 40 | 1052 | 156 | Excubitorium Liis |
-| 08 | Incidente congelato oppure ottimizzazione | Dialogo | Approfondisci | 40 | 1073 | 165 | Observatorium Paten |
-| 09 | Il livello di un messaggero, ricavato | Dimostrazione | Approfondisci | 50 | 911 | 123 | Crystalli Quaqua |
-| 10 | Il DNA trovato troppo in basso | Caso della colonia | Applica | 45 | 1124 | 150 | Scopuli Corbe |
-| 11 | Il banco del sequenziamento | Biografia di uno strumento | Applica | 45 | 1051 | 190 | Excubitorium Issol |
-| 12 | Quanto DNA c'è nel ghiaccio | Stima di Fermi | Applica | 40 | 1021 | 118 | Lapis Perin |
+| 03 | Il codice genetico | Capitolo di campo | Approfondisci | 55 | 1568 | 124 | base delle stazioni |
+| 04 | Estrarre il DNA in serra | Esperimento sul campo | Base | 45 | 1034 | 158 | Domus vitreae Pamo |
+| 05 | Misurare la risposta di un gene | Lettura di dati | Applica | 45 | 997 | 137 | Statio tempestatum Marar |
+| 06 | Alfabeto, ricetta e cifrario | Analogia guidata | Base | 35 | 954 | 150 | Paenitentes Gida |
+| 07 | Il DNA non è un progetto | Errore del colono | Applica | 40 | 1053 | 156 | Excubitorium Liis |
+| 08 | Incidente congelato oppure ottimizzazione | Dialogo | Approfondisci | 40 | 1084 | 165 | Observatorium Paten |
+| 09 | Il livello di un messaggero, ricavato | Dimostrazione | Approfondisci | 50 | 912 | 123 | Crystalli Quaqua |
+| 10 | Il DNA trovato troppo in basso | Caso della colonia | Applica | 45 | 1133 | 150 | Scopuli Corbe |
+| 11 | Il banco del sequenziamento | Biografia di uno strumento | Applica | 45 | 1053 | 190 | Excubitorium Issol |
+| 12 | Quanto DNA c'è nel ghiaccio | Stima di Fermi | Applica | 40 | 1048 | 118 | Lapis Perin |
 | 13 | Dalle regole di Chargaff al codice | Storia di una scoperta | Base | 35 | 979 | 167 | Cippus Zanor |
-| 14 | Dall'RNA al DNA, e oltre | Ponte fra discipline | Base | 35 | 1008 | 115 | Spelunca Lerton |
-| 15 | Undici fronti in trentadue giorni | Cronaca della colonia | Base | 35 | 1020 | 145 | Castrum primae expeditionis |
+| 14 | Dall'RNA al DNA, e oltre | Ponte fra discipline | Base | 35 | 1027 | 123 | Spelunca Lerton |
+| 15 | Undici fronti in trentadue giorni | Cronaca della colonia | Base | 35 | 1041 | 165 | Castrum primae expeditionis |
 | 16 | Glossario dell'informazione genetica | Glossario ragionato | Base | 30 | 1027 | 138 | Terebra Mios |
-| 17 | Relazione sulla contaminazione misurata | Relazione di campo | Approfondisci | 45 | 992 | 128 | Bolis Isver |
-| 18 | Che cosa una sequenza non dice | Modello e limiti | Approfondisci | 45 | 1127 | 154 | Saxum Dabe |
-| 19 | Il capitolo in cinque affermazioni | Sintesi | Applica | 35 | 973 | 152 | Vena Lerter |
-| 20 | Quattordici problemi su DNA ed espressione | Banca di problemi | Applica | 60 | 1092 | 550 | Naufragium Solten |
+| 17 | Relazione sulla contaminazione misurata | Relazione di campo | Approfondisci | 45 | 1015 | 128 | Bolis Isver |
+| 18 | Che cosa una sequenza non dice | Modello e limiti | Approfondisci | 45 | 1144 | 156 | Saxum Dabe |
+| 19 | Il capitolo in cinque affermazioni | Sintesi | Applica | 35 | 972 | 152 | Vena Lerter |
+| 20 | Quattordici problemi su DNA ed espressione | Banca di problemi | Applica | 60 | 1102 | 560 | Naufragium Solten |
 
 ## 87. Mutazioni e soglia d'errore
 

@@ -79,7 +79,7 @@ Il codice è quasi universale, e le eccezioni note sono poche e tutte derivate.
 | mitocondri dei mammiferi | un codone di arresto legge triptofano |
 | mitocondri dei lieviti | quattro codoni leggono treonina |
 | alcuni ciliati | due codoni di arresto leggono glutammina |
-| alcuni batteri | un codone di arresto legge selenocisteina |
+| molti organismi, con un segnale dedicato | un codone di arresto legge selenocisteina |
 | alcuni archei | un codone di arresto legge pirrolisina |
 
 Tutte le varianti riguardano uno o pochi codoni e derivano dal codice standard, quindi confermano l'antenato comune invece di contraddirlo.
@@ -180,7 +180,7 @@ Aditi Venkataraman fa notare che il metodo è sensibile anche a un solo codone r
 
 Il registro delle lettere riporta che nelle cinque stagioni di lavoro il laboratorio ha applicato la verifica a duecentotrenta campioni, e che in tutti i casi la tabella standard ha prodotto tratti leggibili lunghi, cioè un risultato compatibile con l'origine terrestre di ogni campione analizzato.
 
-Il registro aggiunge una nota di cautela metodologica: un risultato negativo ripetuto duecentotrenta volte conferma soltanto che il metodo funziona e che il pianeta, per quanto esaminato finora, ospita materiale organico di provenienza nota. Il campionamento ha coperto undici fronti di seracchi su una superficie glaciale di milioni di chilometri quadrati, quindi la conclusione vale per i siti esaminati invece che per il pianeta.
+Il registro aggiunge una nota di cautela metodologica: un risultato negativo ripetuto duecentotrenta volte conferma soltanto che il metodo funziona e che il pianeta, per quanto esaminato finora, ospita materiale organico di provenienza nota. Il campionamento ha coperto undici fronti di seracchi su una superficie glaciale di centinaia di milioni di chilometri quadrati, quindi la conclusione vale per i siti esaminati invece che per il pianeta.
 
 ## Che cosa cercherebbe una sonda {#sonda}
 

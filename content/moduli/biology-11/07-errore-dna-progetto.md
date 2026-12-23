@@ -102,7 +102,7 @@ Quattro delle cinque affermazioni hanno un'origine storica identificabile, e con
 | il DNA non codificante è inutile | termine coniato nel 1972, in un contesto preciso |
 | il codice è ottimale | lettura affrettata dei confronti statistici |
 
-La seconda riga merita attenzione: l'ipotesi «un gene, un enzima» era corretta nel sistema in cui fu formulata, cioè in funghi con geni privi di introni, e divenne sbagliata quando venne estesa agli organismi complessi.
+La seconda riga merita attenzione: l'ipotesi «un gene, un enzima» era corretta nel sistema in cui fu formulata, cioè in funghi con geni quasi privi di introni, e divenne sbagliata quando venne estesa agli organismi complessi.
 
 La terza riga ha una storia simile. Il termine fu introdotto per indicare le sequenze ripetute senza funzione nota, con l'avvertenza esplicita che una funzione potesse esistere, e perse l'avvertenza nella divulgazione successiva.
 

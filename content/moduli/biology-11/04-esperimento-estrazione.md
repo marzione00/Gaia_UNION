@@ -7,7 +7,7 @@ livello: base
 minuti: 45
 luogo: sito:serre
 concetti: DNA; appaiamento delle basi; doppia elica; contaminazione
-fonti: J. R. Morris et al., Biology: How Life Works, 2ª ed., §3.1; Procedura del laboratorio di {{colonia}}, scheda 4; Libro della galassia, capitolo «DNA, codice genetico ed espressione», sezione L'esperienza di laboratorio
+fonti: J. R. Morris et al., Biology: How Life Works, 2ª ed., §3.1; Procedura del laboratorio di {{colonia}}, scheda 4; Libro della galassia, capitolo «DNA, codice genetico ed espressione», sezione Un'esperienza: il DNA delle fragole
 c-gr: g/9.81
 ---
 
@@ -88,7 +88,7 @@ Lualdi chiude l'esperimento con una domanda che il registro delle lettere riport
 
 ## I controlli dell'esperimento {#controlli}
 
-Lualdi fa eseguire tre controlli accanto alla procedura principale, perché un precipitato bianco non è di per sé una prova.
+Lualdi fa eseguire quattro controlli accanto alla procedura principale, perché un precipitato bianco non è di per sé una prova.
 
 | Controllo | Procedura | Risultato atteso |
 |---|---|---|
@@ -135,7 +135,7 @@ Perché la precipitazione del DNA in alcol è reversibile e la denaturazione di 
 :::
 
 ::: esercizio La resa e la temperatura [avanzato]
-Perché l'alcol freddo dà una resa tripla rispetto a quello a temperatura ambiente?
+Perché l'alcol freddo dà una resa quasi tripla rispetto a quello a temperatura ambiente?
 >>> soluzione
 Perché la precipitazione dipende dalla solubilità del DNA nella miscela, che cala con la temperatura, e dalla velocità con cui le molecole si aggregano. A temperatura bassa la solubilità è minore, quindi una frazione maggiore di DNA lascia la soluzione, e l'agitazione termica ridotta favorisce la formazione di aggregati stabili invece di disperderli.
 :::

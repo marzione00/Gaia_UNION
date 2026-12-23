@@ -7,7 +7,7 @@ livello: base
 minuti: 35
 luogo: sito:spedizione
 concetti: contaminazione; DNA; firma biologica
-fonti: Diario di campagna del laboratorio di {{colonia}}, quinta stagione; Libro della galassia, capitolo «DNA, codice genetico ed espressione», sezione Il lavoro sul campo
+fonti: Diario di campagna del laboratorio di {{colonia}}, quinta stagione; Libro della galassia, capitolo «DNA, codice genetico ed espressione», sezione Il codice come firma
 c-gr: g/9.81
 c-albp: 100*albedo
 ---
@@ -125,13 +125,13 @@ La campagna si sposta a piedi con slitte trainate, perché i mezzi cingolati non
 | autonomia delle tute | 9 h |
 | temperatura durante la marcia | da −52 a −18 °C |
 
-La terza riga ha determinato il percorso: la campagna ha aggirato tre campi di penitenti con deviazioni complessive di ventidue chilometri, per evitare quaranta ore di marcia lenta.
+La terza riga ha determinato il percorso: la campagna ha aggirato tre campi di penitenti con deviazioni complessive di ventidue chilometri, per evitare quasi quaranta ore di marcia lenta.
 
 | Tratta | Lunghezza diretta | Lunghezza percorsa | Ore risparmiate |
 |---|---|---|---|
 | secondo-terzo fronte | 11 km | 18 km | 7 |
-| quinto-sesto | 9 km | 14 km | 5 |
-| ottavo-nono | 14 km | 24 km | 11 |
+| quinto-sesto | 9 km | 14 km | 6 |
+| ottavo-nono | 14 km | 24 km | 8 |
 
 La gravità di {{g|2}} metri al secondo quadrato, pari a {{gr|3}} volte quella terrestre, rende il traino leggermente più facile che sulla Terra, e il diario annota che la differenza si sente sulle salite e sparisce in piano, dove domina l'attrito.
 
@@ -163,5 +163,5 @@ Perché il DNA si frammenta progressivamente nel tempo, quindi un campione antic
 ::: esercizio Il bilancio di una campagna negativa [avanzato]
 Perché una campagna che non trova nulla di nuovo produce comunque un risultato utile?
 >>> soluzione
-Perché misura la propria sensibilità, cioè quanto materiale di origine indipendente sarebbe stato necessario perché la campagna lo rilevasse. Con quarantaquattro campioni analizzati, la soglia si calcola dalla frazione minima rilevabile: se una origine indipendente fosse presente in più di una certa percentuale dei siti, l'assenza di rilevamenti sarebbe improbabile.
+Perché misura la propria sensibilità, cioè quanto materiale di origine indipendente sarebbe stato necessario perché la campagna lo rilevasse. Con quarantaquattro campioni analizzati, la soglia si calcola dalla frazione minima rilevabile: se una origine indipendente fosse presente in più di una certa percentuale dei campioni, l'assenza di rilevamenti sarebbe improbabile. Con quarantaquattro esiti negativi quella percentuale, al livello di fiducia del 95 per cento, vale circa il sette per cento.
 :::

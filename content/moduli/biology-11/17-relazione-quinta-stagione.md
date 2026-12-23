@@ -7,7 +7,7 @@ livello: approfondisci
 minuti: 45
 luogo: sito:sonda
 concetti: contaminazione; firma biologica; DNA; codice genetico
-fonti: Relazione del laboratorio di {{colonia}}, quinta stagione; Libro della galassia, capitolo «DNA, codice genetico ed espressione», sezione Risultati del programma
+fonti: Relazione del laboratorio di {{colonia}}, quinta stagione; Libro della galassia, capitolo «DNA, codice genetico ed espressione», sezione Il codice come firma
 c-gr: g/9.81
 c-albp: 100*albedo
 ---
@@ -71,21 +71,21 @@ La stima indipendente si ottiene dalla lunghezza dei frammenti: assumendo che il
 |---|---|
 | 120 basi | 0 % |
 | 160 basi | 1,1 % |
-| 300 basi | 4,9 % |
-| 800 basi | 18 % |
+| 260 basi | 3,8 % |
+| 740 basi | 17 % |
 
-La seconda colonna si calcola trattando la lunghezza media come media pesata delle due popolazioni, e il valore della terza riga, quasi il cinque per cento, corrisponde a quanto si osserva negli strati intermedi.
+La seconda colonna si calcola trattando la lunghezza media come media pesata delle due popolazioni, e il valore della terza riga, quasi il quattro per cento, corrisponde a quanto si osserva fra cinque e quindici metri. Negli strati meno profondi il materiale antico ha frammenti più lunghi di centoventi basi, quindi lì la stima è un limite superiore.
 
-Le due stime, tre e sette per cento dal tracciante e circa cinque dalla lunghezza, concordano entro il loro margine.
+Le due stime, 3,7 per cento dal tracciante e 3,8 dalla lunghezza, concordano entro il loro margine.
 
 ## La soglia di profondità {#soglia}
 
 | Profondità | Frazione moderna stimata | Giudizio |
 |---|---|---|
 | 0-1 m | oltre 90 % | inutilizzabile |
-| 1-5 m | 18 % | utilizzabile con cautela |
-| 5-15 m | 4,9 % | utilizzabile |
-| oltre 15 m | 1,1 % | pienamente utilizzabile |
+| 1-5 m | 17 % | utilizzabile con cautela |
+| 5-15 m | 3,8 % | utilizzabile |
+| oltre 15 m | sotto l'1 % | pienamente utilizzabile |
 
 La relazione fissa la soglia a cinque metri, e raccomanda di non usare campioni meno profondi per conclusioni sull'origine del materiale.
 
@@ -113,16 +113,16 @@ La relazione riporta le fonti di incertezza delle stime, ordinate per peso.
 | contaminazione dei reagenti | ±0,3 |
 | errore di quantificazione | ±0,2 |
 
-La somma in quadratura dei cinque contributi vale ±2,4 punti percentuali, quindi la stima del quattro e nove per cento negli strati intermedi va letta come compresa fra due e mezzo e sette e mezzo.
+La somma in quadratura dei cinque contributi vale ±2,3 punti percentuali, quindi la stima del 3,8 per cento negli strati intermedi va letta come compresa fra l'uno e mezzo e il sei.
 
 La prima riga domina ed è irriducibile con il metodo attuale, perché le due popolazioni di frammenti hanno distribuzioni di lunghezza ampie e parzialmente sovrapposte.
 
 | Popolazione | Lunghezza media | Dispersione |
 |---|---|---|
 | materiale antico, oltre 15 m | 118 basi | da 40 a 340 |
-| materiale recente | 3 800 basi | da 900 a 11 000 |
+| materiale recente | 3 800 basi | da 200 a 11 000 |
 
-La sovrapposizione fra i due intervalli riguarda i frammenti fra trecento e novecento basi, cioè una minoranza in entrambe le popolazioni, e la relazione stima che quella minoranza spieghi per intero l'incertezza della prima riga.
+La sovrapposizione fra i due intervalli riguarda i frammenti fra duecento e trecentoquaranta basi, cioè una minoranza in entrambe le popolazioni, e la relazione stima che quella minoranza spieghi per intero l'incertezza della prima riga.
 
 | Via di riduzione dell'incertezza | Guadagno atteso |
 |---|---|

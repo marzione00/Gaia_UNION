@@ -7047,11 +7047,11 @@
      "L'atmosfera vale 0,518 bar, composta per il 79,1 per cento di anidride carbonica, e la temperatura media è di −36,7 gradi. La ragione del freddo sta soltanto in parte nella distanza: il ghiaccio copre quasi tutta la superficie e riflette il 63 per cento della luce incidente, quindi il pianeta scalda poco di quel poco che riceve.",
      "Il risultato è un paesaggio di ghiaccio secco e inciso. Dove il sole batte di taglio, la sublimazione scava campi di penitenti alti qualche metro; dove il ghiaccio scorre su un gradino di roccia, si spezza in seracchi che espongono strati sovrapposti di millenni. Colonia Tenmar sorge all'imbocco di una valle glaciale, a tre chilometri da uno di quei fronti.",
      "Il laboratorio della colonia fa una cosa sola: legge sequenze. Il ghiaccio conserva molecole per tempi lunghissimi, e ogni carota estratta dai seracchi contiene materiale organico. La domanda che il laboratorio deve risolvere a ogni campione è se quel materiale provenga dalla colonia stessa, arrivato con le tute e gli scarichi, oppure da qualcosa di indipendente.",
-     "La risposta sta nel codice genetico. Un organismo imparentato con la vita terrestre usa la stessa tabella di triplette, le stesse venti unità proteiche, la stessa chiralità. Un organismo nato altrove, quasi certamente, no. Marguerite Dulac ha scritto nel registro delle lettere, il quaderno in cui il laboratorio annota le decisioni di metodo, che il codice genetico è l'unico strumento di datazione disponibile a una colonia che è essa stessa la principale fonte di contaminazione del pianeta."
+     "La risposta sta nel codice genetico. Un organismo imparentato con la vita terrestre usa la stessa tabella di triplette, le stesse venti unità proteiche, la stessa chiralità. Un organismo nato altrove, quasi certamente, no. Marguerite Dulac ha scritto nel registro delle lettere, il quaderno in cui il laboratorio annota le decisioni di metodo, che il codice genetico è l'unico strumento di riconoscimento disponibile a una colonia che è essa stessa la principale fonte di contaminazione del pianeta."
     ]
    },
-   "parole": 22284,
-   "autovalutazione": 3273,
+   "parole": 22459,
+   "autovalutazione": 3338,
    "moduli": [
     {
      "id": "m01",
@@ -7060,7 +7060,7 @@
      "tipo": "capitolo",
      "livello": "base",
      "minuti": 50,
-     "parole": 1613,
+     "parole": 1618,
      "autovalutazione": 163,
      "esercizi": 3,
      "sezioni": [
@@ -7135,7 +7135,7 @@
      "tipo": "capitolo",
      "livello": "approfondisci",
      "minuti": 55,
-     "parole": 1562,
+     "parole": 1568,
      "autovalutazione": 124,
      "esercizi": 3,
      "sezioni": [
@@ -7170,8 +7170,8 @@
      "tipo": "esperimento",
      "livello": "base",
      "minuti": 45,
-     "parole": 1033,
-     "autovalutazione": 157,
+     "parole": 1034,
+     "autovalutazione": 158,
      "esercizi": 3,
      "sezioni": [
       "materiali",
@@ -7201,8 +7201,8 @@
      "tipo": "dati",
      "livello": "applica",
      "minuti": 45,
-     "parole": 978,
-     "autovalutazione": 118,
+     "parole": 997,
+     "autovalutazione": 137,
      "esercizi": 3,
      "sezioni": [
       "protocollo",
@@ -7233,8 +7233,8 @@
      "tipo": "analogia",
      "livello": "base",
      "minuti": 35,
-     "parole": 950,
-     "autovalutazione": 145,
+     "parole": 954,
+     "autovalutazione": 150,
      "esercizi": 3,
      "sezioni": [
       "alfabeto",
@@ -7263,7 +7263,7 @@
      "tipo": "errore",
      "livello": "applica",
      "minuti": 40,
-     "parole": 1052,
+     "parole": 1053,
      "autovalutazione": 156,
      "esercizi": 3,
      "sezioni": [
@@ -7295,7 +7295,7 @@
      "tipo": "dialogo",
      "livello": "approfondisci",
      "minuti": 40,
-     "parole": 1073,
+     "parole": 1084,
      "autovalutazione": 165,
      "esercizi": 3,
      "sezioni": [
@@ -7326,7 +7326,7 @@
      "tipo": "dimostrazione",
      "livello": "approfondisci",
      "minuti": 50,
-     "parole": 911,
+     "parole": 912,
      "autovalutazione": 123,
      "esercizi": 3,
      "sezioni": [
@@ -7356,7 +7356,7 @@
      "tipo": "caso",
      "livello": "applica",
      "minuti": 45,
-     "parole": 1124,
+     "parole": 1133,
      "autovalutazione": 150,
      "esercizi": 3,
      "sezioni": [
@@ -7388,7 +7388,7 @@
      "tipo": "strumento",
      "livello": "applica",
      "minuti": 45,
-     "parole": 1051,
+     "parole": 1053,
      "autovalutazione": 190,
      "esercizi": 3,
      "sezioni": [
@@ -7419,7 +7419,7 @@
      "tipo": "stima",
      "livello": "applica",
      "minuti": 40,
-     "parole": 1021,
+     "parole": 1048,
      "autovalutazione": 118,
      "esercizi": 3,
      "sezioni": [
@@ -7483,8 +7483,8 @@
      "tipo": "ponte",
      "livello": "base",
      "minuti": 35,
-     "parole": 1008,
-     "autovalutazione": 115,
+     "parole": 1027,
+     "autovalutazione": 123,
      "esercizi": 3,
      "sezioni": [
       "precedente",
@@ -7516,8 +7516,8 @@
      "tipo": "cronaca",
      "livello": "base",
      "minuti": 35,
-     "parole": 1020,
-     "autovalutazione": 145,
+     "parole": 1041,
+     "autovalutazione": 165,
      "esercizi": 3,
      "sezioni": [
       "tracciante",
@@ -7581,7 +7581,7 @@
      "tipo": "relazione",
      "livello": "approfondisci",
      "minuti": 45,
-     "parole": 992,
+     "parole": 1015,
      "autovalutazione": 128,
      "esercizi": 3,
      "sezioni": [
@@ -7613,8 +7613,8 @@
      "tipo": "limiti",
      "livello": "approfondisci",
      "minuti": 45,
-     "parole": 1127,
-     "autovalutazione": 154,
+     "parole": 1144,
+     "autovalutazione": 156,
      "esercizi": 3,
      "sezioni": [
       "attivita",
@@ -7648,7 +7648,7 @@
      "tipo": "sintesi",
      "livello": "applica",
      "minuti": 35,
-     "parole": 973,
+     "parole": 972,
      "autovalutazione": 152,
      "esercizi": 3,
      "sezioni": [
@@ -7683,8 +7683,8 @@
      "tipo": "problemi",
      "livello": "applica",
      "minuti": 60,
-     "parole": 1092,
-     "autovalutazione": 550,
+     "parole": 1102,
+     "autovalutazione": 560,
      "esercizi": 14,
      "sezioni": [
       "dati",

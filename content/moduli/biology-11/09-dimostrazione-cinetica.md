@@ -7,7 +7,7 @@ livello: approfondisci
 minuti: 50
 luogo: raro:cristalli
 concetti: RNA messaggero; trascrizione; tempo di risposta; regolazione genica
-fonti: J. R. Morris et al., Biology: How Life Works, 2ª ed., §12.1; U. Alon, An Introduction to Systems Biology, 2ª ed., cap. 2; Libro della galassia, capitolo «DNA, codice genetico ed espressione», sezione Un modello per l'espressione
+fonti: J. R. Morris et al., Biology: How Life Works, 2ª ed., §12.1; U. Alon, An Introduction to Systems Biology, 2ª ed., cap. 2; Libro della galassia, capitolo «DNA, codice genetico ed espressione», sezione Quanto RNA messaggero?
 c-gr: g/9.81
 ---
 
@@ -90,7 +90,7 @@ L'ultima riga descrive un compromesso reale: un gene che deve essere espresso mo
 | strutturale, livello alto | 0,5 al minuto | 300 min | 216 copie |
 | di emergenza, entrambi | 20 al minuto | 2 min | 58 copie |
 
-La terza riga costa quaranta volte la prima in trascritti prodotti, per un livello dieci volte maggiore.
+La terza riga costa quaranta volte la seconda in trascritti prodotti, per un livello quasi quattro volte minore.
 
 Venkataraman chiude la dimostrazione osservando che lo stesso bilancio descrive il cristallo di gesso accanto a cui la classe è seduta, con l'apporto di soluto al posto della trascrizione e la dissoluzione al posto della degradazione, e che la forma della soluzione è identica perché identiche sono le due ipotesi.
 

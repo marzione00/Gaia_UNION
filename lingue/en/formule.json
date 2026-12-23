@@ -494,5 +494,10 @@
  "corretta": "correct",
  "errata": "wrong",
  "nucleotidi": "nucleotides",
- "nucleotidi/giorno": "nucleotides/day"
+ "nucleotidi/giorno": "nucleotides/day",
+ "campioni con tracciante": "samples with tracer",
+ "campioni totali": "total samples",
+ "cm all'anno": "cm per year",
+ "copie": "copies",
+ "trascritti al minuto": "transcripts per minute"
 }

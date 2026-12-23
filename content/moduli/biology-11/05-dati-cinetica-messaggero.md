@@ -7,7 +7,7 @@ livello: applica
 minuti: 45
 luogo: sito:stazione
 concetti: RNA messaggero; trascrizione; operone del lattosio; regolazione genica; tempo di risposta
-fonti: Serie di controllo del laboratorio di {{colonia}}, stagioni 3-5; J. R. Morris et al., Biology: How Life Works, 2ª ed., §12.1; Libro della galassia, capitolo «DNA, codice genetico ed espressione», sezione Un modello per l'espressione
+fonti: Serie di controllo del laboratorio di {{colonia}}, stagioni 3-5; J. R. Morris et al., Biology: How Life Works, 2ª ed., §12.1; Libro della galassia, capitolo «DNA, codice genetico ed espressione», sezione Quanto RNA messaggero?
 c-gr: g/9.81
 ---
 
@@ -111,7 +111,7 @@ La costanza su tre stagioni è il motivo per cui la serie viene usata come rifer
 
 ## Come appare un controllo fallito {#fallito}
 
-La serie di riferimento serve a riconoscere i guasti, e il registro delle lettere conserva tre serie anomale raccolte in cinque stagioni.
+La serie di riferimento serve a riconoscere i guasti, e il registro delle lettere conserva quattro serie anomale raccolte in cinque stagioni.
 
 | Anomalia osservata | Causa accertata |
 |---|---|
@@ -163,5 +163,5 @@ Da $\alpha/\delta = 43{,}3$ e $\delta = \ln 2/3{,}0 = 0{,}231$ al minuto segue $
 ::: esercizio Gli scarti sistematici [avanzato]
 Gli scarti nei primi minuti sono tutti negativi. Che cosa indica, e come si verificherebbe?
 >>> soluzione
-Indica un ritardo fra l'aggiunta dello zucchero e l'inizio effettivo della trascrizione, cioè il tempo che il segnale impiega a entrare nella cellula, a essere convertito nella forma che lega il repressore e a staccarlo dal promotore.
+Indica un ritardo fra l'aggiunta dello zucchero e l'inizio effettivo della trascrizione, cioè il tempo che il segnale impiega a entrare nella cellula, a essere convertito nella forma che lega il repressore e a staccarlo dal promotore. Si verificherebbe usando un analogo dello zucchero che lega direttamente il repressore: senza la conversione il ritardo dovrebbe accorciarsi.
 :::

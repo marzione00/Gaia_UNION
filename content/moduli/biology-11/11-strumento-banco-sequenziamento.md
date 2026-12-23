@@ -7,7 +7,7 @@ livello: applica
 minuti: 45
 luogo: sito:avamposto
 concetti: DNA; DNA polimerasi; appaiamento delle basi; contaminazione; codice genetico
-fonti: J. R. Morris et al., Biology: How Life Works, 2ª ed., §12.5; Procedura del laboratorio di {{colonia}}, schede 9-14; Libro della galassia, capitolo «DNA, codice genetico ed espressione», sezione Leggere una sequenza
+fonti: J. R. Morris et al., Biology: How Life Works, 2ª ed., §12.5; Procedura del laboratorio di {{colonia}}, schede 9-14; Libro della galassia, capitolo «DNA, codice genetico ed espressione», sezione Il codice come firma
 c-gr: g/9.81
 ---
 
@@ -89,7 +89,7 @@ La differenza indica che la quantità iniziale era minore, cioè che la superfic
 
 La prima riga è la più frequente e la meno grave, perché indica semplicemente che il campione conteneva troppo poco materiale.
 
-Kazimierz Wisniewski annota nel registro che il banco è stato scelto per la sua riparabilità invece che per le sue prestazioni: ogni componente si sostituisce con pezzi stampati nella colonia, e in cinque stagioni il banco è rimasto fermo per undici giorni in tutto.
+Kazimierz Wisniewski annota nel registro che il banco è stato scelto per la sua riparabilità invece che per le sue prestazioni: quasi ogni componente meccanico si sostituisce con pezzi stampati nella colonia, e in cinque stagioni il banco è rimasto fermo per undici giorni in tutto.
 
 ## La manutenzione {#manutenzione}
 
@@ -115,7 +115,7 @@ L'ultima riga è la più lunga e la più importante, perché la resa di estrazio
 
 La quarta riga mostra un calo che la verifica mensile ha intercettato, dovuto alla saturazione delle colonne a scambio ionico.
 
-Senza quel controllo, tutte le stime del quarto mese avrebbero sottostimato di quasi la metà la quantità di DNA presente nei campioni.
+Senza quel controllo, tutte le stime del quarto mese avrebbero sottostimato del quaranta per cento la quantità di DNA presente nei campioni.
 
 | Componente | Durata attesa | Sostituito nella colonia |
 |---|---|---|
