@@ -134,7 +134,7 @@ Durata del giorno: {{dayh|2}} ore, cioè 69 300 secondi, dei quali metà illumin
 ::: esercizio Dalla curva ai raccolti [avanzato]
 Con l'assimilazione di 16,9 micromoli per dodici ore equivalenti di luce piena, calcola la massa di carbonio fissata al metro quadrato per giorno locale e confrontala con la resa misurata.
 >>> soluzione
-$16{,}9\times10^{-6}\cdot43\,200=0{,}730$ moli di anidride carbonica, pari a 8,76 grammi di carbonio e a circa 21,9 grammi di sostanza secca. In un ciclo di novantasette giorni terrestri questo darebbe oltre due chilogrammi al metro quadrato, mentre la resa misurata è 3,6 chilogrammi per raccolto: i due valori si avvicinano solo includendo le perdite per respirazione notturna, intercettazione incompleta e parti non edibili, che il bilancio delle serre quantifica in un fattore complessivo intorno a dodici.
+$16{,}9\times10^{-6}\cdot43\,200=0{,}730$ moli di anidride carbonica, pari a 8,76 grammi di carbonio e a circa 21,9 grammi di sostanza secca. In un ciclo di novantasette giorni terrestri questo darebbe oltre due chilogrammi al metro quadrato, mentre la resa misurata è 3,6 chilogrammi per raccolto: il conto resta sotto la misura perché parte dall'assimilazione di una singola foglia, mentre la chioma ne sovrappone più strati per unità di superficie di suolo, e il bilancio delle serre tiene conto a parte delle perdite per respirazione notturna, intercettazione incompleta e parti non edibili.
 :::
 
 ::: esercizio Superficie necessaria [avanzato]

@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.871.677 parole, di cui 427.701 negli esercizi e nelle domande di autovalutazione (15%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.871.702 parole, di cui 427.717 negli esercizi e nelle domande di autovalutazione (15%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -25,7 +25,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 92. Ossigeno, endosimbiosi e cellule complesse | 20 | 18 | 6 | 22.102 | 16% | 71 | 905 |
 | 93. Estremofili | 20 | 18 | 6 | 22.126 | 17% | 71 | 905 |
 | 94. Respirazione, fermentazione e chemiosintesi | 20 | 18 | 6 | 22.257 | 17% | 71 | 905 |
-| 95. Fotosintesi e luce di altre stelle | 20 | 18 | 6 | 22.648 | 18% | 71 | 910 |
+| 95. Fotosintesi e luce di altre stelle | 20 | 18 | 6 | 22.673 | 18% | 71 | 910 |
 | 96. Crescita delle popolazioni microbiche | 20 | 18 | 6 | 23.351 | 18% | 71 | 940 |
 | 97. La zona abitabile | 20 | 18 | 6 | 24.605 | 18% | 71 | 935 |
 | 98. Atmosfere, effetto serra e clima | 20 | 18 | 6 | 25.211 | 18% | 71 | 935 |
@@ -692,7 +692,7 @@ Concetti: fotosintesi; fase luminosa; fase oscura; fotone; energia del fotone; r
 | N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
 |---:|---|---|---|---:|---:|---:|---|
 | 01 | Le due fasi e il conto dei fotoni | Capitolo di campo | Base | 50 | 1696 | 150 | Vicus Vermarlo |
-| 02 | Pigmenti e curva di risposta alla luce | Capitolo di campo | Applica | 55 | 1756 | 168 | base delle stazioni |
+| 02 | Pigmenti e curva di risposta alla luce | Capitolo di campo | Applica | 55 | 1758 | 168 | base delle stazioni |
 | 03 | La luce di altre stelle e il bordo rosso | Capitolo di campo | Approfondisci | 60 | 1736 | 186 | base delle stazioni |
 | 04 | I dischetti di foglia che galleggiano | Esperimento sul campo | Base | 45 | 1115 | 147 | Domus vitreae Elca |
 | 05 | Quattro stagioni di curve di risposta | Lettura di dati | Applica | 40 | 1069 | 161 | Statio tempestatum Ramar |
@@ -707,10 +707,10 @@ Concetti: fotosintesi; fase luminosa; fase oscura; fotone; energia del fotone; r
 | 14 | Dalla fotosintesi alla chimica della luce | Ponte fra discipline | Approfondisci | 45 | 1216 | 218 | Arenae Lerter |
 | 15 | Cronaca della prima stagione colturale | Cronaca della colonia | Base | 40 | 1000 | 196 | Castrum primae expeditionis |
 | 16 | Glossario della luce e della fotosintesi | Glossario ragionato | Base | 35 | 984 | 188 | Terebra Osqua |
-| 17 | Relazione sulla quarta stagione colturale | Relazione di campo | Applica | 45 | 922 | 179 | Bolis Solten |
+| 17 | Relazione sulla quarta stagione colturale | Relazione di campo | Applica | 45 | 929 | 179 | Bolis Solten |
 | 18 | I limiti del modello di curva | Modello e limiti | Approfondisci | 45 | 968 | 178 | Spelunca Tonrin |
 | 19 | Sintesi: la luce come vincolo e come risorsa | Sintesi | Approfondisci | 40 | 1090 | 188 | Lacus ignis Velvel |
-| 20 | Problemi sulla luce e sulla fotosintesi | Banca di problemi | Applica | 60 | 1066 | 698 | Naufragium Elsol |
+| 20 | Problemi sulla luce e sulla fotosintesi | Banca di problemi | Applica | 60 | 1082 | 714 | Naufragium Elsol |
 
 ## 96. Crescita delle popolazioni microbiche
 

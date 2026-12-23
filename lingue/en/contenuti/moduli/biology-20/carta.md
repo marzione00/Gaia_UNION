@@ -1,0 +1,15 @@
+---
+angolo: A hot and extremely bright planet under a white star, covered by clouds that reflect two thirds of its light, where the greenhouses of the colony receive seven times the terrestrial flux with a spectrum shifted towards the blue and the programme studies how the photosynthesis responds to a light different from the one for which it evolved
+voci: Ragnhild Lindblad, fisiologa vegetale, che misura curve di risposta alla luce e diffida di ogni estrapolazione oltre i punti misurati; Ottilia Sollazzo, ingegnere delle serre, che progetta schermi e filtri per adattare lo spettro; Eustachio Ferranti, spettroscopista, che misura la luce che arriva al suolo lunghezza d'onda per lunghezza d'onda; Vittoria Ottaviani, insegnante, che fa galleggiare dischetti di foglia prima di nominare un solo pigmento
+concetti: photosynthesis; light reactions; dark reactions; photon; photon energy; quantum yield; pigment; chlorophyll; carotenoid; absorption spectrum; light-response curve; compensation point; light saturation; photoinhibition; Wien's law; stellar spectrum; red edge; spectral biosignature; photosynthetically active radiation; vegetation index
+c-gr: g/9.81
+c-albp: 100*albedo
+c-co2p: 100*co2
+---
+{{pianeta}} has a radius of {{R|0}} kilometres and a mass {{MRel|2}} times that of the Earth, whence a gravity of {{g|2}} metres per second squared, equal to {{gr|3}} times the terrestrial one. It orbits at {{a|4}} astronomical units from {{stella}}, a white star of class F with a temperature of {{teff|0}} kelvins and a luminosity {{Lstar|2}} times the solar one, and it receives {{flux|2}} times the flux that arrives on the Earth. The year lasts {{year|1}} terrestrial days and the day {{dayH|1}} hours.
+
+The atmosphere is worth {{pBar|3}} bar and the cloud cover is almost continuous, with an albedo of {{albp|1}} per cent that reflects two thirds of the light arriving. With no such clouds the surface would be uninhabitable; with them the mean temperature stops at {{Tc|1}} degrees, with {{co2p|1}} per cent of carbon dioxide and a greenhouse effect of eighteen degrees.
+
+The light that reaches the ground is abundant all the same and different from the terrestrial one. A star of six thousand five hundred kelvins emits its own maximum around the four hundred and forty nanometres, in the blue, while the Sun emits it at five hundred, and the spectrum of {{stella}} contains more ultraviolet and more blue for an equal total energy.
+
+{{colonia}} occupies a complex of pressurised greenhouses on the shaded slope of the central relief, where the cloud cover and the orientation reduce the luminous load. The programme that works there measures how the crops respond to a spectrum rich in blue and to an irradiance that on a clear day exceeds the terrestrial one by seven times, and calculates what the photosynthesis yields under different stars. Ragnhild Lindblad wrote at the opening of the notebook of the light, the register in which the response curves are recorded, that the plants brought by the colony are adapted to a star that is not here, and that all the work consists in measuring how much this counts.

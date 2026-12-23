@@ -152,5 +152,5 @@ Perché il modello presuppone che ogni fotone sia assorbito allo stesso modo, me
 ::: esercizio Lo stato stazionario [avanzato]
 Perché un modello di stato stazionario rende inutilizzabili le misure nei primi minuti?
 >>> soluzione
-Perché descrive il regime raggiunto quando stomi, enzimi e meccanismi di dissipazione hanno completato la loro risposta. Nei primi minuti la conduttanza stomatica è ancora in aumento e l'apparato enzimatico non è attivato, quindi l'assimilazione misurata è inferiore al valore di regime di un fattore fino a quattro. Confrontare quel valore con la curva significa attribuire al modello un errore che proviene dal protocollo di misura.
+Perché descrive il regime raggiunto quando stomi, enzimi e meccanismi di dissipazione hanno completato la loro risposta. Nei primi minuti la conduttanza stomatica è ancora in aumento e l'apparato enzimatico non è attivato, quindi l'assimilazione misurata è inferiore al valore di regime di un fattore fino a cinque. Confrontare quel valore con la curva significa attribuire al modello un errore che proviene dal protocollo di misura.
 :::

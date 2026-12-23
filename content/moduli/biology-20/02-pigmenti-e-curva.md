@@ -200,8 +200,8 @@ L'ultima riga mostra il guadagno della fertilizzazione carbonica, che le serre p
 
 | Grandezza | Valore |
 |---|---|
-| anidride carbonica atmosferica di {{pianeta}} | {{co2p|1}} per cento, pari a 772 parti per milione in volume |
-| pressione parziale corrispondente | 59 pascal |
+| anidride carbonica atmosferica di {{pianeta}} | {{co2p|1}} per cento, pari a 77 200 parti per milione in volume |
+| pressione parziale corrispondente | 5 860 pascal |
 | pressione parziale terrestre | 42 pascal |
 
 L'ultima riga mostra che il pianeta offre più anidride carbonica della Terra in termini di pressione parziale, e il quaderno della luce lo annota come il solo vantaggio spettante alle serre rispetto a quelle terrestri.
@@ -224,7 +224,7 @@ L'ultima riga porta i valori più alti in tutte le colonne, e il quaderno della 
 | ortaggio | 11,4 |
 | alga | 24,3 |
 
-L'ultima riga eccede la terza di oltre il doppio, e la differenza è la ragione per cui le vasche algali forniscono metà della produzione primaria dell'insediamento pur occupando un quarto della superficie coltivata. Il quaderno della luce riporta le quattro curve in appendice a ogni relazione, perché ogni decisione sugli schermi dipende da esse.
+L'ultima riga eccede la terza di oltre il doppio, e la differenza è la ragione per cui le vasche algali forniscono metà della produzione primaria dell'insediamento pur occupando un decimo della superficie coltivata. Il quaderno della luce riporta le quattro curve in appendice a ogni relazione, perché ogni decisione sugli schermi dipende da esse.
 
 ## La composizione pigmentaria delle colture {#composizione}
 
@@ -240,7 +240,7 @@ L'ultima colonna contiene valori superiori di circa il cinquanta per cento a que
 | Grandezza | Colture locali | Corrispondenti terrestri |
 |---|---|---|
 | rapporto carotenoidi su clorofilla | da 0,33 a 0,42 | da 0,22 a 0,28 |
-| clorofilla per unità di superficie | 0,71 | 1,00 |
+| clorofilla per unità di superficie | 0,78 | 1,00 |
 | assimilazione massima | 1,09 | 1,00 |
 
 Le ultime due righe vanno in direzioni opposte, e insieme descrivono la strategia che le piante adottano quando la luce eccede: raccogliere meno e proteggersi di più.

@@ -52,7 +52,7 @@ La terza riga contiene l'aumento maggiore, e la relazione lo attribuisce al prot
 | fabbisogno dell'equipaggio per anno locale | 959 chilogrammi |
 | margine | fattore 2,4 |
 
-L'ultima riga misura la ridondanza effettiva della stagione, inferiore al fattore teorico perché una serra è rimasta ferma ventidue giorni per manutenzione.
+L'ultima riga misura la ridondanza effettiva della stagione, inferiore al fattore teorico perché la stagione comprende un solo raccolto e una serra è rimasta ferma ventidue giorni per manutenzione.
 
 ## Interventi {#interventi}
 
@@ -77,7 +77,7 @@ La differenza nelle ultime due righe rientra nell'incertezza delle misure, e la 
 
 | Problema | Stato |
 |---|---|
-| invecchiamento delle reti ombreggianti | trasmittanza in aumento di un punto all'anno locale |
+| invecchiamento delle reti ombreggianti | trasmittanza in aumento di tre punti all'anno locale |
 | scorta di lampade di riferimento spettrale | sufficiente per otto stagioni |
 | selezione di varietà adattate alla luce elevata | avviata, due generazioni compiute |
 | misura diretta della fluorescenza | strumento non disponibile |
@@ -130,5 +130,5 @@ Perché a 1 200 parti per milione l'anidride carbonica aveva già smesso di limi
 ::: esercizio Le reti che invecchiano [avanzato]
 Perché l'invecchiamento delle reti è il problema più serio della relazione?
 >>> soluzione
-Perché è progressivo e silenzioso. La trasmittanza sale di un punto per stagione, quindi l'irradianza trasmessa cresce lentamente e la fotoinibizione con essa, senza che compaia un guasto da individuare. L'effetto si manifesta come una differenza di resa fra serre di età diversa, che richiede il confronto per essere riconosciuta. La misura diretta della trasmittanza, eseguita a ogni stagione, è l'unico controllo disponibile.
+Perché è progressivo e silenzioso. La trasmittanza sale di tre punti per stagione, quindi l'irradianza trasmessa cresce lentamente e la fotoinibizione con essa, senza che compaia un guasto da individuare. L'effetto si manifesta come una differenza di resa fra serre di età diversa, che richiede il confronto per essere riconosciuta. La misura diretta della trasmittanza, eseguita a ogni stagione, è l'unico controllo disponibile.
 :::
