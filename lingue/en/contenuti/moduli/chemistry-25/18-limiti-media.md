@@ -102,26 +102,26 @@ That disagreement between product and averages is the signal that the missing in
 
 ## Questions {#esercizi}
 
-::: esercizio Questions [medio]
-The bimodal distribution
->>> soluzione
+::: esercizio The bimodal distribution [medio]
 Why does the polydispersity index not distinguish a bimodal distribution from a continuous one?
+>>> soluzione
+Because it measures the overall width of the distribution, as a ratio between two averages, and two distributions of different shape can have the same width.
 :::
 
-::: esercizio Because it measures the overall width of the distribution, as a ratio between two averages, and two distributions of different shape can have the same width. [avanzato]
-The two per cent of oligomers
->>> soluzione
+::: esercizio The two per cent of oligomers [avanzato]
 Calculate the number average of a sample of 50,000 to which two per cent by mass of oligomers of 500 is added.
+>>> soluzione
+$\bar{M}_n = 1/(0.98/50{,}000 + 0.02/500) = 1/(1.96\times10^{-5} + 4.0\times10^{-5}) = 16{,}800$ approximately, that is, about a third of the initial value.
 :::
 
-::: esercizio #1 approximately, that is, about a third of the initial value. [avanzato]
-The long tail and the viscosity
->>> soluzione
+::: esercizio The long tail and the viscosity [avanzato]
 Why does 0.5 per cent of chains of a million change the viscosity disproportionately?
+>>> soluzione
+Because the viscosity of the melt scales with the weight-average mass raised to 3.4, and those chains raise the weight average by nine and a half per cent, which corresponds to an increase in viscosity of about thirty-six per cent.
 :::
 
-::: esercizio Because the viscosity of the melt scales with the weight-average mass raised to 3.4, and those chains raise the weight average by nine and a half per cent, which corresponds to an increase in viscosity of about thirty-six per cent. [avanzato]
-The groups that lengthen nothing
->>> soluzione
+::: esercizio The groups that lengthen nothing [avanzato]
 Why does a side reaction make the Carothers equation fail?
+>>> soluzione
+Because the measured conversion also counts the groups consumed without forming a bond between two chains. The equation, applied to that conversion, attributes to them a lengthening that did not happen and overestimates the degree of polymerisation.
 :::
