@@ -67,18 +67,18 @@ Le ultime due righe non si possono determinare separatamente con i dati disponib
 | Coppia di valori compatibile | Inoculo | Tempo di raddoppio iniziale |
 |---|---|---|
 | prima | 10⁶ | 115 giorni |
-| seconda | 10⁹ | 173 |
-| terza | 10¹² | 346 |
+| seconda | 10⁹ | 169 |
+| terza | 10¹² | 318 |
 
 Le tre righe descrivono soluzioni equivalenti dello stesso conto, e il programma non sa quale sia corretta, perché manca una misura indipendente dell'inoculo.
 
 ## Il significato per la sorveglianza {#sorveglianza}
 
-| Scenario | Tempo di raddoppio attuale | Popolazione fra cinquant'anni terrestri |
+| Scenario | Tempo di raddoppio attuale | Popolazione fra cinque anni terrestri |
 |---|---|---|
-| crescita come stimata | 16 100 giorni | 2,9×10⁵ |
-| crescita dieci volte più rapida | 1 610 | 5,6×10⁵ |
-| crescita come nella fase iniziale | 173 | oltre la capacità portante |
+| crescita come stimata | 16 100 giorni | 3,0×10⁵ |
+| crescita dieci volte più rapida | 1 610 | 6,1×10⁵ |
+| crescita come nella fase iniziale | 169 | oltre la capacità portante |
 
 L'ultima riga descrive lo scenario che la sorveglianza deve escludere, e il programma lo considera improbabile perché richiederebbe un rifornimento di nutrimento che la galleria non mostra.
 

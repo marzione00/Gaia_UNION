@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.871.702 parole, di cui 427.717 negli esercizi e nelle domande di autovalutazione (15%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.871.704 parole, di cui 427.719 negli esercizi e nelle domande di autovalutazione (15%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -26,7 +26,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 93. Estremofili | 20 | 18 | 6 | 22.126 | 17% | 71 | 905 |
 | 94. Respirazione, fermentazione e chemiosintesi | 20 | 18 | 6 | 22.257 | 17% | 71 | 905 |
 | 95. Fotosintesi e luce di altre stelle | 20 | 18 | 6 | 22.673 | 18% | 71 | 910 |
-| 96. Crescita delle popolazioni microbiche | 20 | 18 | 6 | 23.351 | 18% | 71 | 940 |
+| 96. Crescita delle popolazioni microbiche | 20 | 18 | 6 | 23.353 | 18% | 71 | 940 |
 | 97. La zona abitabile | 20 | 18 | 6 | 24.605 | 18% | 71 | 935 |
 | 98. Atmosfere, effetto serra e clima | 20 | 18 | 6 | 25.211 | 18% | 71 | 935 |
 | 99. Abitabilità attorno alle nane rosse | 20 | 18 | 6 | 24.616 | 18% | 71 | 935 |
@@ -720,8 +720,8 @@ Concetti: scissione binaria; tempo di raddoppio; tasso specifico di crescita; cr
 
 | N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
 |---:|---|---|---|---:|---:|---:|---|
-| 01 | La crescita esponenziale e il tempo di raddoppio | Capitolo di campo | Base | 60 | 1887 | 159 | Colonia Movapa |
-| 02 | Le fasi di una coltura e i modi di contarla | Capitolo di campo | Applica | 60 | 1746 | 195 | base delle stazioni |
+| 01 | La crescita esponenziale e il tempo di raddoppio | Capitolo di campo | Base | 60 | 1888 | 160 | Colonia Movapa |
+| 02 | Le fasi di una coltura e i modi di contarla | Capitolo di campo | Applica | 60 | 1745 | 195 | base delle stazioni |
 | 03 | Risorse limitate, capacità portante e nutrimento | Capitolo di campo | Approfondisci | 60 | 1765 | 189 | base delle stazioni |
 | 04 | Il lievito e la temperatura | Esperimento sul campo | Base | 50 | 975 | 172 | Domus vitreae Elto |
 | 05 | I dati dei reattori del trattamento | Lettura di dati | Applica | 45 | 1113 | 202 | Statio tempestatum Rari |
@@ -737,7 +737,7 @@ Concetti: scissione binaria; tempo di raddoppio; tasso specifico di crescita; cr
 | 15 | Cronaca dei primi reattori | Cronaca della colonia | Base | 40 | 972 | 168 | Castrum primae expeditionis |
 | 16 | Glossario della crescita microbica | Glossario ragionato | Base | 35 | 1181 | 216 | Terebra Oston |
 | 17 | Relazione sulla sesta campagna di campionamento | Relazione di campo | Applica | 45 | 1028 | 201 | Bolis Verten |
-| 18 | I limiti dei modelli di crescita | Modello e limiti | Approfondisci | 45 | 1312 | 179 | Spelunca Osler |
+| 18 | I limiti dei modelli di crescita | Modello e limiti | Approfondisci | 45 | 1314 | 180 | Spelunca Osler |
 | 19 | Sintesi: crescere come criterio | Sintesi | Approfondisci | 40 | 1137 | 179 | Saxum Sasa |
 | 20 | Problemi sulla crescita delle popolazioni | Banca di problemi | Applica | 60 | 989 | 616 | Naufragium Riar |
 

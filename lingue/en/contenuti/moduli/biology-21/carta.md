@@ -1,0 +1,20 @@
+---
+angolo: A planet with no atmosphere, where every culture lives inside a container and the colony measures the growth of the microbial populations in the bioreactors of the treatment and in the samples drawn from the galleries of the mine
+voci: Aslaug Thorsen, microbiologa, che conta cellule da vent'anni e considera ogni curva di crescita una dichiarazione sul metodo di conteggio; Ismael Ouedraogo, ingegnere dei bioreattori, che tiene il trattamento dei reflui in fase esponenziale controllata; Benedetta Craveri, geomicrobiologa, che campiona le gallerie profonde e tratta i tempi di raddoppio in secoli; Gertrude Vasilache, insegnante, che fa disegnare curve su carta semilogaritmica prima di introdurre qualunque formula
+concetti: binary fission; doubling time; specific growth rate; exponential growth; semi-logarithmic scale; lag phase; exponential phase; stationary phase; death phase; plate count; colony-forming units; turbidity; great plate count anomaly; carrying capacity; logistic growth; inflection point; Monod equation; maximum growth rate; half-saturation constant; growth yield; oligotroph; life in slow motion; planetary protection
+c-gr: g/9.81
+c-dayh: dayH
+c-fluxp: 100*flux
+---
+
+{{pianeta}} has a radius of {{R|0}} kilometres and a mass {{MRel|2}} times that of the Earth, whence a gravity of {{g|2}} metres per second squared, equal to {{gr|3}} times the terrestrial one. It orbits at {{a|3}} astronomical units from {{stella}}, a white star of class F with a luminosity {{Lstar|2}} times the solar one, and it receives {{fluxp|0}} per cent of the flux that arrives on the Earth. The year lasts {{year|1}} terrestrial days and the day {{dayH|1}} hours.
+
+The planet has lost the atmosphere and the surface pressure is worth zero. The temperature of equilibrium coincides with the mean temperature, {{Tc|1}} degrees, because no gas holds heat and no greenhouse effect intervenes. The absence of an atmosphere entails that the excursion between the day and the night is wide and that the surface receives the ultraviolet radiation of {{stella}} unfiltered.
+
+The absence of air determines the condition that this chapter illustrates: every population living on {{pianeta}} is inside a container. The cultures of the bioreactors, the tanks of the treatment of the waste water, the samples of the galleries and the pressurised greenhouses are all closed volumes of known size, with a measurable quantity of nutrient and a calculable carrying capacity. The planet therefore offers a laboratory in which the distinction between exponential growth and limited growth presents itself in practical form at every shift of work.
+
+{{colonia}} occupies a basaltic plateau beside the mouth of a mine of sulphides, dug by the first expedition and today in part flooded by the water released by the heating of the rocks. The deep galleries contain microbial populations introduced by the equipment of the expedition, and the programme has watched over them for six local years in order to establish whether they grow there instead of confining themselves to surviving.
+
+The programme has three tasks. The first is to keep the bioreactors of the treatment in a controlled exponential phase, because the yield of the process depends on the rate of growth and not on the biomass accumulated. The second is to measure the growth in the samples of the galleries, where the doubling times are measured in years instead of in hours. The third is of a normative nature: to establish whether the organisms brought by the expedition can replicate outside the containers, because the classification of the planet for the purposes of the planetary protection depends on this answer.
+
+Aslaug Thorsen opened the register of the cultures, the notebook in which counts and curves are recorded, with a note that the programme repeats to every new arrival: a curve of growth describes the population and the method with which it was counted together, and separating the two things is the first task of whoever reads it.

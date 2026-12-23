@@ -14159,8 +14159,8 @@
      "Aslaug Thorsen ha aperto il registro delle colture, il quaderno in cui si annotano conteggi e curve, con una nota che il programma ripete a ogni nuovo arrivato: una curva di crescita descrive insieme la popolazione e il metodo con cui è stata contata, e separare le due cose è il primo compito di chi la legge."
     ]
    },
-   "parole": 23351,
-   "autovalutazione": 4122,
+   "parole": 23353,
+   "autovalutazione": 4124,
    "moduli": [
     {
      "id": "m01",
@@ -14169,8 +14169,8 @@
      "tipo": "capitolo",
      "livello": "base",
      "minuti": 60,
-     "parole": 1887,
-     "autovalutazione": 159,
+     "parole": 1888,
+     "autovalutazione": 160,
      "esercizi": 3,
      "sezioni": [
       "divisione",
@@ -14207,7 +14207,7 @@
      "tipo": "capitolo",
      "livello": "applica",
      "minuti": 60,
-     "parole": 1746,
+     "parole": 1745,
      "autovalutazione": 195,
      "esercizi": 3,
      "sezioni": [
@@ -14750,8 +14750,8 @@
      "tipo": "limiti",
      "livello": "approfondisci",
      "minuti": 45,
-     "parole": 1312,
-     "autovalutazione": 179,
+     "parole": 1314,
+     "autovalutazione": 180,
      "esercizi": 3,
      "sezioni": [
       "contiene",
