@@ -21,7 +21,7 @@ Su un pianeta come la Terra un estintore ad anidride carbonica spegne il fuoco t
 
 $$2\,\mathrm{Mg} + \mathrm{CO_2} \longrightarrow 2\,\mathrm{MgO} + \mathrm{C}.$$
 
-Il bilancio energetico si calcola dalle entalpie di formazione: $-601{,}6$ kilojoule per mole per l'ossido di magnesio, $-393{,}5$ per l'anidride carbonica. La reazione libera $2 \times 601{,}6 - 393{,}5 \approx 810$ kilojoule per ogni mole di anidride carbonica consumata. È una delle dimostrazioni classiche dei laboratori: un nastro di magnesio acceso, immerso in un recipiente pieno di anidride carbonica, continua a bruciare e lascia sulle pareti fiocchi bianchi di ossido e granelli neri di carbonio. Su {{pianeta}} l'atmosfera stessa, quasi tutta anidride carbonica, alimenta il fuoco, e l'estintore della squadra ha aggiunto altro combustibile.
+Il bilancio energetico si calcola dalle entalpie di formazione: $-601{,}6$ kilojoule per mole per l'ossido di magnesio, $-393{,}5$ per l'anidride carbonica. La reazione libera $2 \times 601{,}6 - 393{,}5 \approx 810$ kilojoule per ogni mole di anidride carbonica consumata. È una delle dimostrazioni classiche dei laboratori: un nastro di magnesio acceso, immerso in un recipiente pieno di anidride carbonica, continua a bruciare e lascia sulle pareti fiocchi bianchi di ossido e granelli neri di carbonio. Su {{pianeta}} l'atmosfera stessa, quasi tutta anidride carbonica, alimenta il fuoco, e l'estintore della squadra ha aggiunto altro comburente.
 
 ## La tavola dei metalli pericolosi {#metalli}
 

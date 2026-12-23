@@ -54,5 +54,5 @@ $\mathrm{Nd^{3+}}$: $[\mathrm{Xe}]\,4f^3$, con tre elettroni spaiati negli orbit
 ::: esercizio Quanti stadi [medio]
 In ogni stadio di estrazione il rapporto fra neodimio e praseodimio nella fase arricchita aumenta di un fattore 1,5. Partendo da un rapporto uguale a uno, quanti stadi servono per arrivare a un rapporto di mille?
 >>> soluzione
-Serve $1{,}5^n \ge 1000$, cioè $n \ge \ln 1000/\ln 1{,}5 \approx 17$ stadi. Nella pratica ne servono molti di più, perché una parte del prodotto viene ricircolata per non perderlo.
+Serve $1{,}5^n \ge 1000$, cioè $n \ge \ln 1000/\ln 1{,}5 \approx 17{,}04$, quindi 18 stadi. Nella pratica ne servono molti di più, perché una parte del prodotto viene ricircolata per non perderlo.
 :::

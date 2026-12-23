@@ -27129,8 +27129,8 @@
      "I moduli ripercorrono la nascita della tavola, da Mendeleev a Moseley, e la sua spiegazione con gli orbitali: lo schermo e la penetrazione, la carica nucleare efficace, il principio di costruzione, le configurazioni di atomi e ioni, e da queste gli andamenti di raggi, energie di ionizzazione, affinità elettronica ed elettronegatività. Altri moduli raccontano la scoperta dell'afnio, l'analisi dei raggi X di una vecchia sonda e una vena di terre rare, discutono errori, analogie e domande aperte, e affrontano casi della stazione come un incendio di magnesio in un'atmosfera di anidride carbonica. In fondo si trovano una sintesi delle relazioni da ricordare e una raccolta di problemi su tre livelli di difficoltà."
     ]
    },
-   "parole": 22530,
-   "autovalutazione": 2929,
+   "parole": 22543,
+   "autovalutazione": 2931,
    "moduli": [
     {
      "id": "m01",
@@ -27139,7 +27139,7 @@
      "tipo": "capitolo",
      "livello": "base",
      "minuti": 60,
-     "parole": 1670,
+     "parole": 1677,
      "autovalutazione": 130,
      "esercizi": 3,
      "sezioni": [
@@ -27570,7 +27570,7 @@
      "tipo": "ponte",
      "livello": "approfondisci",
      "minuti": 45,
-     "parole": 1097,
+     "parole": 1101,
      "autovalutazione": 150,
      "esercizi": 2,
      "sezioni": [
@@ -27601,8 +27601,8 @@
      "tipo": "cronaca",
      "livello": "base",
      "minuti": 35,
-     "parole": 1063,
-     "autovalutazione": 91,
+     "parole": 1065,
+     "autovalutazione": 93,
      "esercizi": 2,
      "sezioni": [
       "settimana-1",

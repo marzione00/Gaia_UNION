@@ -1,0 +1,92 @@
+---
+id: m03
+titolo: From configurations to properties
+sottotitolo: The building-up principle, Hund’s rule and the configurations of atoms and ions, and from these the trends in radii, ionisation energies, affinities and electronegativity
+tipo: capitolo
+livello: approfondisci
+minuti: 75
+luogo: sito:osservatorio
+concetti: Aufbau principle and Madelung rule; Hund's rule; electron configurations of atoms; configurations of ions; periods, groups and blocks; atomic radius; ionic radius and isoelectronic series; lanthanide contraction; ionisation energy; successive ionisation energies; electron affinity; electronegativity
+fonti: B. Cordero et al., Covalent radii revisited, Dalton Transactions (2008) 2832-2838; R. D. Shannon, Revised effective ionic radii and systematic studies of interatomic distances in halides and chalcogenides, Acta Crystallographica A 32 (1976) 751-767; A. Kramida, Yu. Ralchenko, J. Reader and NIST ASD Team, NIST Atomic Spectra Database, version 5; L. Pauling, The nature of the chemical bond. IV, Journal of the American Chemical Society 54 (1932) 3570-3582; Book of the galaxy, chapter “Periodicity and effective charge”, sections from “The building-up principle” to “Electronegativity”
+---
+## A table on the wall {#parete}
+
+In the common room of the observatory on {{pianeta}} an entire wall is taken up by an illuminated periodic table, built by Matías Lagos’s students: each box gives, besides the symbol, the electron configuration and three numbers, the radius of the atom, the first ionisation energy and the electronegativity. Seen from a distance, the wall shows shades of colour that cross the table diagonally. This module explains where the configurations come from and why the three numbers change in just that way.
+
+## Building the atoms {#aufbau}
+
+The electron configuration of an atom is the distribution of its electrons among the orbitals. The ground state is obtained, to a first approximation, by adding electrons one at a time to the available orbitals starting from the one of lowest energy: this is the building-up principle, or Aufbau principle, from the German for “construction”. Three rules govern it. Electrons first occupy the orbitals of lowest energy, which in neutral atoms follow Madelung’s rule: they are filled in order of increasing $n + l$ and, for equal $n + l$, of increasing $n$. An orbital contains at most two electrons with opposite spins, by the Pauli principle. When several orbitals have the same energy, the electrons first occupy them one by one with parallel spins, by Hund’s rule.
+
+Madelung’s rule translates the effect of penetration into numbers. A $4s$ orbital has $n + l = 4$, a $3d$ has $n + l = 5$: the first, which penetrates deep into the core, is filled before the second. The resulting sequence is $1s$, $2s$, $2p$, $3s$, $3p$, $4s$, $3d$, $4p$, $5s$, $4d$, $5p$, $6s$, $4f$, $5d$, $6p$, $7s$, $5f$, $6d$, $7p$.
+
+## Hund’s rule {#hund}
+
+Hund’s rule has a physical justification. Two electrons with parallel spins tend to avoid each other in space, a consequence of the Pauli principle that goes by the name of exchange correlation; being further apart on average, they repel each other less. In carbon, $[\mathrm{He}]\,2s^2\,2p^2$, the two $2p$ electrons occupy two different orbitals with parallel spins; in nitrogen the three $2p$ electrons occupy all three orbitals; in oxygen the fourth $2p$ electron has to pair with one of the previous ones. Carbon and oxygen therefore have two unpaired electrons, nitrogen three.
+
+::: figura libro-caselle
+{"w":640,"h":350,"items":[{"t":"text","p":[30,50],"s":"C","c":"ax","size":14,"a":"start"},{"t":"rect","p":[150,30,30,30],"c":"muted","r":2},{"t":"arrow","p":[160,55,160,35],"c":"force","w":2,"head":6},{"t":"arrow","p":[170,35,170,55],"c":"force2","w":2,"head":6},{"t":"text","p":[165,75],"s":"1s","c":"muted","size":12},{"t":"rect","p":[206,30,30,30],"c":"muted","r":2},{"t":"arrow","p":[216,55,216,35],"c":"force","w":2,"head":6},{"t":"arrow","p":[226,35,226,55],"c":"force2","w":2,"head":6},{"t":"text","p":[221,75],"s":"2s","c":"muted","size":12},{"t":"rect","p":[262,30,30,30],"c":"muted","r":2},{"t":"arrow","p":[272,55,272,35],"c":"force","w":2,"head":6},{"t":"rect","p":[292,30,30,30],"c":"muted","r":2},{"t":"arrow","p":[302,55,302,35],"c":"force","w":2,"head":6},{"t":"rect","p":[322,30,30,30],"c":"muted","r":2},{"t":"text","p":[307,75],"s":"2p","c":"muted","size":12},{"t":"text","p":[30,115],"s":"N","c":"ax","size":14,"a":"start"},{"t":"rect","p":[150,95,30,30],"c":"muted","r":2},{"t":"arrow","p":[160,120,160,100],"c":"force","w":2,"head":6},{"t":"arrow","p":[170,100,170,120],"c":"force2","w":2,"head":6},{"t":"text","p":[165,140],"s":"1s","c":"muted","size":12},{"t":"rect","p":[206,95,30,30],"c":"muted","r":2},{"t":"arrow","p":[216,120,216,100],"c":"force","w":2,"head":6},{"t":"arrow","p":[226,100,226,120],"c":"force2","w":2,"head":6},{"t":"text","p":[221,140],"s":"2s","c":"muted","size":12},{"t":"rect","p":[262,95,30,30],"c":"muted","r":2},{"t":"arrow","p":[272,120,272,100],"c":"force","w":2,"head":6},{"t":"rect","p":[292,95,30,30],"c":"muted","r":2},{"t":"arrow","p":[302,120,302,100],"c":"force","w":2,"head":6},{"t":"rect","p":[322,95,30,30],"c":"muted","r":2},{"t":"arrow","p":[332,120,332,100],"c":"force","w":2,"head":6},{"t":"text","p":[307,140],"s":"2p","c":"muted","size":12},{"t":"text","p":[30,180],"s":"O","c":"ax","size":14,"a":"start"},{"t":"rect","p":[150,160,30,30],"c":"muted","r":2},{"t":"arrow","p":[160,185,160,165],"c":"force","w":2,"head":6},{"t":"arrow","p":[170,165,170,185],"c":"force2","w":2,"head":6},{"t":"text","p":[165,205],"s":"1s","c":"muted","size":12},{"t":"rect","p":[206,160,30,30],"c":"muted","r":2},{"t":"arrow","p":[216,185,216,165],"c":"force","w":2,"head":6},{"t":"arrow","p":[226,165,226,185],"c":"force2","w":2,"head":6},{"t":"text","p":[221,205],"s":"2s","c":"muted","size":12},{"t":"rect","p":[262,160,30,30],"c":"muted","r":2},{"t":"arrow","p":[272,185,272,165],"c":"force","w":2,"head":6},{"t":"arrow","p":[282,165,282,185],"c":"force2","w":2,"head":6},{"t":"rect","p":[292,160,30,30],"c":"muted","r":2},{"t":"arrow","p":[302,185,302,165],"c":"force","w":2,"head":6},{"t":"rect","p":[322,160,30,30],"c":"muted","r":2},{"t":"arrow","p":[332,185,332,165],"c":"force","w":2,"head":6},{"t":"text","p":[307,205],"s":"2p","c":"muted","size":12},{"t":"text","p":[30,250],"s":"Fe  [Ar]","c":"ax","size":14,"a":"start"},{"t":"rect","p":[150,230,30,30],"c":"muted","r":2},{"t":"arrow","p":[160,255,160,235],"c":"force","w":2,"head":6},{"t":"arrow","p":[170,235,170,255],"c":"force2","w":2,"head":6},{"t":"rect","p":[180,230,30,30],"c":"muted","r":2},{"t":"arrow","p":[190,255,190,235],"c":"force","w":2,"head":6},{"t":"rect","p":[210,230,30,30],"c":"muted","r":2},{"t":"arrow","p":[220,255,220,235],"c":"force","w":2,"head":6},{"t":"rect","p":[240,230,30,30],"c":"muted","r":2},{"t":"arrow","p":[250,255,250,235],"c":"force","w":2,"head":6},{"t":"rect","p":[270,230,30,30],"c":"muted","r":2},{"t":"arrow","p":[280,255,280,235],"c":"force","w":2,"head":6},{"t":"text","p":[225,275],"s":"3d","c":"muted","size":12},{"t":"rect","p":[326,230,30,30],"c":"muted","r":2},{"t":"arrow","p":[336,255,336,235],"c":"force","w":2,"head":6},{"t":"arrow","p":[346,235,346,255],"c":"force2","w":2,"head":6},{"t":"text","p":[341,275],"s":"4s","c":"muted","size":12},{"t":"text","p":[30,315],"s":"Fe³⁺  [Ar]","c":"ax","size":14,"a":"start"},{"t":"rect","p":[150,295,30,30],"c":"muted","r":2},{"t":"arrow","p":[160,320,160,300],"c":"force","w":2,"head":6},{"t":"rect","p":[180,295,30,30],"c":"muted","r":2},{"t":"arrow","p":[190,320,190,300],"c":"force","w":2,"head":6},{"t":"rect","p":[210,295,30,30],"c":"muted","r":2},{"t":"arrow","p":[220,320,220,300],"c":"force","w":2,"head":6},{"t":"rect","p":[240,295,30,30],"c":"muted","r":2},{"t":"arrow","p":[250,320,250,300],"c":"force","w":2,"head":6},{"t":"rect","p":[270,295,30,30],"c":"muted","r":2},{"t":"arrow","p":[280,320,280,300],"c":"force","w":2,"head":6},{"t":"text","p":[225,340],"s":"3d","c":"muted","size":12},{"t":"rect","p":[326,295,30,30],"c":"muted","r":2},{"t":"text","p":[341,340],"s":"4s","c":"muted","size":12},{"t":"text","p":[430,250],"s":"4 unpaired electrons","c":"muted","size":12,"a":"start"},{"t":"text","p":[430,315],"s":"5 unpaired electrons","c":"muted","size":12,"a":"start"}]}
+---
+Box diagrams for carbon, nitrogen and oxygen and for iron and its ion $\mathrm{Fe^{3+}}$. Each box is an orbital and each arrow an electron, with the direction indicating the spin. In carbon and nitrogen the $2p$ electrons occupy different orbitals with parallel spins; in oxygen the fourth $2p$ electron must pair up.
+:::
+
+## The configurations of the elements {#configurazioni}
+
+The second period fills the shell $n = 2$: from lithium, $[\mathrm{He}]\,2s^1$, to neon, $[\mathrm{He}]\,2s^2\,2p^6$, eight elements. The third period repeats the same pattern with the subshells $3s$ and $3p$, from sodium, $[\mathrm{Ne}]\,3s^1$, to argon. This is why sodium resembles lithium and chlorine resembles fluorine: they have the same outer configuration, with a different $n$. In the fourth period the $4s$ orbital comes before the $3d$: potassium and calcium are $[\mathrm{Ar}]\,4s^1$ and $[\mathrm{Ar}]\,4s^2$; from scandium to zinc the five $3d$ orbitals are filled, and from gallium to krypton the $4p$. Selenium, for example, is $[\mathrm{Ar}]\,3d^{10}\,4s^2\,4p^4$, with two unpaired electrons like the oxygen above it.
+
+Madelung’s rule is empirical, and some twenty elements break it. In the first transition series chromium is $[\mathrm{Ar}]\,3d^5\,4s^1$ and copper $[\mathrm{Ar}]\,3d^{10}\,4s^1$, instead of $3d^4\,4s^2$ and $3d^9\,4s^2$. The usual explanation appeals to the stability of half-filled or complete $d$ subshells; the full picture is subtler, because in the transition metals the $3d$ and $4s$ orbitals have very close energies and the ground state arises from a delicate balance between orbital energy and repulsion between electrons.
+
+## The configurations of ions {#ioni}
+
+For the elements of the main groups the configuration of an ion is obtained by removing or adding electrons in the outer shell: $\mathrm{Na^+}$ has the configuration of neon, $\mathrm{Cl^-}$ that of argon. Species with the same number of electrons are called isoelectronic. For the transition metals a rule holds that comes as a surprise: when an atom is ionised it first loses the $ns$ electrons and only afterwards the $(n-1)d$ ones. Iron, $[\mathrm{Ar}]\,3d^6\,4s^2$, forms $\mathrm{Fe^{2+}}$, $[\mathrm{Ar}]\,3d^6$, and $\mathrm{Fe^{3+}}$, $[\mathrm{Ar}]\,3d^5$. The contradiction with the filling order is only apparent: Madelung’s rule describes neutral atoms, and in an ion, where the effective charge is greater, the $3d$ orbitals drop below the $4s$. The rule is verified with a magnetic balance. A species with unpaired electrons is attracted by a magnetic field, that is, paramagnetic, and its magnetic moment reveals the number of unpaired electrons: the ion $\mathrm{Fe^{3+}}$ shows five, as the configuration $3d^5$ requires, while a configuration $3d^3\,4s^2$ would give only three. The module on the magnetic separation of the mine’s minerals exploits precisely this property.
+
+## Blocks and valence {#blocchi}
+
+The table is a map of the configurations. In the $s$ block, groups 1 and 2, the $ns$ orbitals are filled; in the $p$ block, groups 13 to 18, the $np$; in the $d$ block, groups 3 to 12, the $(n-1)d$; in the $f$ block, lanthanoids and actinoids, the $(n-2)f$. The number of the period coincides with the highest value of $n$. The valence electrons, those that take part in bonds, are the electrons of the outer shell and, for the transition metals, also those of the $d$ subshell being filled. Helium, $1s^2$, belongs by configuration to the $s$ block and stands in group 18 because of its behaviour as a noble gas.
+
+## The radii of atoms {#raggi}
+
+An atom has no sharp edge, and the radius is defined from the distances between nuclei in substances: the covalent radius is half the distance between two identical atoms joined by a single bond. Two trends dominate. Down a group the radius grows: lithium 128 picometres, sodium 166, potassium 203, rubidium 220, because the outer shell has a higher $n$. Along a period the radius decreases: from lithium to fluorine it goes from 128 to 57 picometres, because the effective charge grows and draws the cloud closer to the nucleus. Among the transition metals the radius changes little, because the added electrons enter inner $d$ orbitals, which screen the outer ones well.
+
+Along the lanthanoids the electrons enter the $4f$ orbitals, which screen badly, and the radius decreases slowly: the ion $\mathrm{La^{3+}}$ measures 103 picometres, the ion $\mathrm{Lu^{3+}}$ 86. This lanthanoid contraction makes up almost exactly for the increase one would expect in going from the fifth to the sixth period: zirconium and hafnium, one below the other in group 4, have almost the same size and an almost identical chemistry.
+
+## Ions and isoelectronic series {#isoelettroniche}
+
+A cation is smaller than the atom it derives from, an anion larger. Sodium goes from a covalent radius of 166 picometres to an ionic radius of 102; chlorine from 102 to 181. The effect of the nuclear charge is seen most cleanly in an isoelectronic series. From the oxide ion $\mathrm{O^{2-}}$, with $Z = 8$, to the aluminium ion $\mathrm{Al^{3+}}$, with $Z = 13$, the electrons are the same ten, in the same configuration, and the radius falls from 140 to 53.5 picometres: the volume shrinks almost eighteen times.
+
+::: figura libro-isoelettronici
+{"w":640,"h":250,"items":[{"t":"circle","p":[70,110,46.2],"c":"body"},{"t":"text","p":[70,116],"s":"O²⁻","c":"ax","size":14},{"t":"text","p":[70,180],"s":"140 pm","c":"muted","size":12},{"t":"text","p":[70,200],"s":"Z = 8","c":"muted","size":12},{"t":"circle","p":[200.1,110,43.9],"c":"body"},{"t":"text","p":[200.1,116],"s":"F⁻","c":"ax","size":14},{"t":"text","p":[200.1,180],"s":"133 pm","c":"muted","size":12},{"t":"text","p":[200.1,200],"s":"Z = 9","c":"muted","size":12},{"t":"circle","p":[317.6,110,33.7],"c":"body"},{"t":"text","p":[317.6,116],"s":"Na⁺","c":"ax","size":14},{"t":"text","p":[317.6,180],"s":"102 pm","c":"muted","size":12},{"t":"text","p":[317.6,200],"s":"Z = 11","c":"muted","size":12},{"t":"circle","p":[415.1,110,23.8],"c":"body"},{"t":"text","p":[415.1,116],"s":"Mg²⁺","c":"ax","size":14},{"t":"text","p":[415.1,180],"s":"72 pm","c":"muted","size":12},{"t":"text","p":[415.1,200],"s":"Z = 12","c":"muted","size":12},{"t":"circle","p":[496.5,110,17.7],"c":"body"},{"t":"text","p":[496.5,116],"s":"Al³⁺","c":"ax","size":14},{"t":"text","p":[496.5,180],"s":"53.5 pm","c":"muted","size":12},{"t":"text","p":[496.5,200],"s":"Z = 13","c":"muted","size":12},{"t":"text","p":[320,234],"s":"all with 10 electrons, configuration 1s² 2s² 2p⁶","c":"ax","size":12}]}
+---
+Five ions isoelectronic with neon, drawn to scale with Shannon’s ionic radii for octahedral coordination. For the same number of electrons, a larger nuclear charge corresponds to a smaller cloud.
+:::
+
+## Ionisation energy {#ionizzazione}
+
+The first ionisation energy is the minimum energy to remove an electron from an isolated gaseous atom in its ground state. Along a period it grows, from the 520 kilojoules per mole of lithium to the 2081 of neon; down a group it decreases, from 520 for lithium to 496 for sodium and 419 for potassium. Every period shows two small, instructive irregularities. Boron, 801, has a lower energy than beryllium, 900, because the electron removed is a $2p$, which penetrates less than the $2s$. Oxygen, 1314, has a lower energy than nitrogen, 1402, because the fourth $2p$ electron shares an orbital with another and the repulsion makes it easier to remove.
+
+The successive energies always grow, and the largest jump marks the passage from the valence electrons to those of the core. In sodium the second energy, 4562, is more than nine times the first; in magnesium the jump falls between the second, 1451, and the third, 7733; in aluminium between the third, 2745, and the fourth, 11,577. This is why these metals form the ions $\mathrm{Na^+}$, $\mathrm{Mg^{2+}}$ and $\mathrm{Al^{3+}}$ and never higher charges.
+
+## Electron affinity and electronegativity {#affinita}
+
+Electron affinity is the energy released when a gaseous atom captures an electron. The halogens have the highest values, because the electron completes the $p$ subshell; the record belongs to chlorine, 349 kilojoules per mole, while fluorine, with a small, crowded shell, stops at 328. The noble gases, beryllium, magnesium and nitrogen do not form stable anions.
+
+Electronegativity describes the tendency of an atom bound in a molecule to attract the bonding electrons. On Linus Pauling’s scale, obtained from bond energies, it goes from 0.98 for lithium to 3.98 for fluorine in the second period; it grows along a period and decreases down a group, for the same reasons as the ionisation energy. Robert Mulliken proposed defining it as the average of ionisation energy and electron affinity: an atom attracts electrons if it holds on to its own and willingly takes in those of others. The diagonal shades on the observatory wall are just this: radii growing downwards to the left, energies and electronegativity growing upwards to the right.
+
+## Exercises {#esercizi}
+
+::: esercizio Configurations and spin [base]
+Write the configuration of sulfur, of manganese and of the ion $\mathrm{Mn^{2+}}$, and count the unpaired electrons.
+>>> soluzione
+Sulfur $[\mathrm{Ne}]\,3s^2\,3p^4$, two unpaired. Manganese $[\mathrm{Ar}]\,3d^5\,4s^2$, five unpaired. $\mathrm{Mn^{2+}}$ loses the two $4s$ electrons: $[\mathrm{Ar}]\,3d^5$, five unpaired.
+:::
+
+::: esercizio The telltale jump [medio]
+An element of the third period has successive ionisation energies 578, 1817, 2745, 11,577 kilojoules per mole. How many valence electrons does it have? Which ion does it form?
+>>> soluzione
+The sharp jump falls between the third and fourth energies: three valence electrons. It is aluminium, which forms $\mathrm{Al^{3+}}$.
+:::
+
+::: esercizio In order of radius [medio]
+Arrange in order of increasing radius $\mathrm{Cl^-}$, $\mathrm{K^+}$, $\mathrm{S^{2-}}$, $\mathrm{Ca^{2+}}$ and $\mathrm{Ar}$.
+>>> soluzione
+They are isoelectronic, with eighteen electrons; the radius decreases as $Z$ grows: $\mathrm{Ca^{2+}} < \mathrm{K^+} < \mathrm{Ar} < \mathrm{Cl^-} < \mathrm{S^{2-}}$.
+:::

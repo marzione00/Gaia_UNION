@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.868.370 parole, di cui 426.969 negli esercizi e nelle domande di autovalutazione (15%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.868.383 parole, di cui 426.971 negli esercizi e nelle domande di autovalutazione (15%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -45,7 +45,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 52. Atomi, isotopi e massa media | 20 | 18 | 6 | 22.797 | 14% | 48 | 800 |
 | 53. Mole e quantità di sostanza | 20 | 18 | 6 | 22.446 | 13% | 50 | 810 |
 | 54. Livelli atomici e spettri | 20 | 18 | 6 | 23.626 | 13% | 58 | 905 |
-| 55. Periodicità e carica efficace | 20 | 18 | 6 | 22.530 | 13% | 56 | 910 |
+| 55. Periodicità e carica efficace | 20 | 18 | 6 | 22.543 | 13% | 56 | 910 |
 | 56. Legame ionico e interazioni elettrostatiche | 20 | 18 | 6 | 22.360 | 13% | 56 | 905 |
 | 57. Legame covalente ed energia di legame | 20 | 18 | 6 | 22.558 | 14% | 57 | 910 |
 | 58. Geometria molecolare e VSEPR | 20 | 18 | 6 | 22.702 | 13% | 58 | 880 |
@@ -1268,7 +1268,7 @@ Concetti: legge periodica e storia della tavola; numero atomico e legge di Mosel
 
 | N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
 |---:|---|---|---|---:|---:|---:|---|
-| 01 | Una tavola che prevede | Capitolo di campo | Base | 60 | 1670 | 130 | Statio Orapa |
+| 01 | Una tavola che prevede | Capitolo di campo | Base | 60 | 1677 | 130 | Statio Orapa |
 | 02 | Schermo, penetrazione e carica efficace | Capitolo di campo | Applica | 65 | 1625 | 132 | Statio tempestatum Rael |
 | 03 | Dalle configurazioni alle proprietà | Capitolo di campo | Approfondisci | 75 | 1591 | 99 | Observatorium Lica |
 | 04 | Metalli che cedono elettroni | Esperimento sul campo | Base | 45 | 1041 | 104 | Statio tempestatum Solse |
@@ -1281,8 +1281,8 @@ Concetti: legge periodica e storia della tavola; numero atomico e legge di Mosel
 | 11 | La bilancia magnetica e il separatore | Biografia di uno strumento | Applica | 40 | 1082 | 94 | Fodina Lito |
 | 12 | Quanto corrono gli elettroni interni? | Stima di Fermi | Approfondisci | 40 | 1022 | 99 | Crystalli Norbe |
 | 13 | L'afnio nascosto | Storia di una scoperta | Base | 35 | 1170 | 128 | Monolithus Ossa |
-| 14 | Due ioni quasi uguali | Ponte fra discipline | Approfondisci | 45 | 1097 | 150 | Domus vitreae Lisol |
-| 15 | La vena delle terre rare | Cronaca della colonia | Base | 35 | 1063 | 91 | Fodina Loca |
+| 14 | Due ioni quasi uguali | Ponte fra discipline | Approfondisci | 45 | 1101 | 150 | Domus vitreae Lisol |
+| 15 | La vena delle terre rare | Cronaca della colonia | Base | 35 | 1065 | 93 | Fodina Loca |
 | 16 | Le parole della tavola | Glossario ragionato | Base | 25 | 824 | 79 | base delle stazioni |
 | 17 | Il grafico di Lothar Meyer | Relazione di campo | Applica | 60 | 1090 | 130 | Fodina Orase |
 | 18 | Le caselle contese | Questione aperta | Approfondisci | 40 | 1078 | 157 | Cippus Osza |

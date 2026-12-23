@@ -27,7 +27,7 @@ A queste velocità la meccanica di Newton non basta più. Secondo la relatività
 
 $$\gamma = \frac{1}{\sqrt{1 - v^2/c^2}}.$$
 
-Per l'argento $\gamma$ vale circa 1,07; per l'oro circa 1,22. Nel modello di Bohr il raggio dell'orbita è inversamente proporzionale alla massa dell'elettrone: un elettrone più pesante di un quinto ha un'orbita più piccola di circa un sesto. L'orbitale $1s$ dell'oro si contrae del 18 per cento circa, quello dell'argento soltanto del 6.
+Per l'argento $\gamma$ vale circa 1,06; per l'oro circa 1,22. Nel modello di Bohr il raggio dell'orbita è inversamente proporzionale alla massa dell'elettrone: un elettrone più pesante di un quinto ha un'orbita più piccola di circa un sesto. L'orbitale $1s$ dell'oro si contrae del 18 per cento circa, quello dell'argento soltanto del 6.
 
 ## Terzo passo: dagli orbitali interni a quelli esterni {#esterni}
 
