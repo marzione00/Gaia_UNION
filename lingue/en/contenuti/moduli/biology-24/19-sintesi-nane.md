@@ -144,7 +144,7 @@ The last row comprises the planets for which the number of transits collected do
 | Class of the star | Planets in the zone | Atmospheres detected |
 |---|---|---|
 | M0 and M1 | 3 | 1 |
-| da M2 a M4 | 5 | 1 |
+| from M2 to M4 | 5 | 1 |
 | from M5 to M8 | 3 | none |
 
 The three rows do not reach statistical significance, and the report reports them as an indication to be verified with the seventh season instead of as a result.

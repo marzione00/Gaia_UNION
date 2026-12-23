@@ -28,8 +28,8 @@ The last row comprises the events comparable with the one observed on Proxima Ce
 | Spectral class | Flares per star and per year | Superflares per star and per year |
 |---|---|---|
 | M0 and M1 | 20 | 0.6 |
-| da M2 a M4 | 60 | 2.0 |
-| da M5 a M8 | 125 | 5.0 |
+| from M2 to M4 | 60 | 2.0 |
+| from M5 to M8 | 125 | 5.0 |
 
 The three rows show a frequency that grows towards the smallest stars, and the register attributes it to the complete convection, present below 0.35 solar masses alone.
 
@@ -92,8 +92,8 @@ The third row is the most frequent operational decision, because a flare during 
 | Class of the star | Probability of a flare during a transit of two hours |
 |---|---|
 | M0 and M1 | 0.003 |
-| da M2 a M4 | 0.007 |
-| da M5 a M8 | 0.013 |
+| from M2 to M4 | 0.007 |
+| from M5 to M8 | 0.013 |
 
 The last row entails that about one transit in seventy-seven is compromised, and Mazzaferro records in the register of the dwarfs that for this reason the programme always observes at least five transits per target.
 

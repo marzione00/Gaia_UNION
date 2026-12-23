@@ -121,8 +121,8 @@ The three rows together show an advantage of over five hundred in the ratio betw
 | Spectral class | Stars counted within forty light years | Known planets |
 |---|---|---|
 | M0 and M1 | 6 | 9 |
-| da M2 a M4 | 14 | 21 |
-| da M5 a M8 | 9 | 14 |
+| from M2 to M4 | 14 | 21 |
+| from M5 to M8 | 9 | 14 |
 | overall | 29 | 44 |
 
 The third row comprises the coldest and smallest stars, and the register of the dwarfs records that they are also the ones with the planets that are easiest to detect and the atmospheres that are least probable.
@@ -181,8 +181,8 @@ The first two rows are the bands in which the stellar activity is measured, and 
 | Class | Mean mass | Mean luminosity | Mean conservative zone |
 |---|---|---|---|
 | M0 and M1 | 0.52 solar masses | 0.047 solar luminosities | from 0.206 to 0.363 astronomical units |
-| da M2 a M4 | 0.31 | 0.0087 | 0.089 to 0.156 |
-| da M5 a M8 | 0.12 | 0.0012 | 0.033 to 0.058 |
+| from M2 to M4 | 0.31 | 0.0087 | 0.089 to 0.156 |
+| from M5 to M8 | 0.12 | 0.0012 | 0.033 to 0.058 |
 
 The three rows show that the habitable zone approaches the star by a factor of six on passing from the one to the other end of the sample.
 
@@ -238,8 +238,8 @@ The last row approaches the ratio between the luminosities, and the residual dif
 | Class | Number of stars | Median distance |
 |---|---|---|
 | M0 and M1 | 7 | 28 light years |
-| da M2 a M4 | 14 | 31 |
-| da M5 a M8 | 8 | 19 |
+| from M2 to M4 | 14 | 31 |
+| from M5 to M8 | 8 | 19 |
 
 The last row has the smallest median distance because the smallest stars are detected only from close by, and the register of the dwarfs records that the sample stays incomplete precisely for the most numerous class in the galaxy.
 

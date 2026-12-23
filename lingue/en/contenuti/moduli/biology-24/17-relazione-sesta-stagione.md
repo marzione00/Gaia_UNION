@@ -39,8 +39,8 @@ The last row is the new quantity of this season, obtained from the modulation of
 | Spectral class | Mean period of rotation | Flares per year |
 |---|---|---|
 | M0 and M1 | 68.4 days | 20 |
-| da M2 a M4 | 41.6 | 60 |
-| da M5 a M8 | 23.1 | 125 |
+| from M2 to M4 | 41.6 | 60 |
+| from M5 to M8 | 23.1 | 125 |
 
 The three rows show that the stars that rotate faster are also the most active, and the report reports it as confirmation of the link between rotation and magnetic field.
 
@@ -66,8 +66,8 @@ The first two rows both concern stars of a relatively large mass for a red dwarf
 | Class of the host star | Planets measured | With an atmosphere |
 |---|---|---|
 | M0 and M1 | 3 | 1 |
-| da M2 a M4 | 5 | 1 |
-| da M5 a M8 | 3 | 0 |
+| from M2 to M4 | 5 | 1 |
+| from M5 to M8 | 3 | 0 |
 
 The three rows suggest a fraction decreasing towards the smallest stars, and the report records that with eleven cases the tendency is not significant.
 

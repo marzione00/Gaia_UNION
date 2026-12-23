@@ -123,8 +123,8 @@ The last row describes the most evident practical difference between the two cas
 
 | Class of the star | Planets in the habitable zone | Time of synchronisation relative to the Earth |
 |---|---|---|
-| da M5 a M8 | 4 | 10⁻⁸ to 10⁻⁷ |
-| da M2 a M4 | 2 | 10⁻⁷ to 10⁻⁶ |
+| from M5 to M8 | 4 | 10⁻⁸ to 10⁻⁷ |
+| from M2 to M4 | 2 | 10⁻⁷ to 10⁻⁶ |
 | M0 and M1 | 1 | about 10⁻⁵ |
 
 The three rows show that all seven of the planets in the habitable zone have times of synchronisation at least a hundred thousand times lower than the terrestrial one, and the register of the dwarfs considers them all synchronous.

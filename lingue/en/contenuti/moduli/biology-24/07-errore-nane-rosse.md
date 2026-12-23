@@ -123,8 +123,8 @@ The third row is the step that distinguishes a census from a list, and the regis
 | Class | Planets observed | Completeness estimated | Planets expected |
 |---|---|---|---|
 | M0 and M1 | 14 | 0.61 | 23 |
-| da M2 a M4 | 31 | 0.74 | 42 |
-| da M5 a M8 | 16 | 0.83 | 19 |
+| from M2 to M4 | 31 | 0.74 | 42 |
+| from M5 to M8 | 16 | 0.83 | 19 |
 
 The last column is the result that the report reports, and the register records that the completeness grows towards the small stars because a planet of the same size produces a deeper transit there.
 
