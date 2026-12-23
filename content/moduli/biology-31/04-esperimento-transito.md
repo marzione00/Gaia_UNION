@@ -46,7 +46,7 @@ Le classi registrano i dati in una tavola con il diametro della pallina, il rapp
 
 | Pallina | Rapporto fra i diametri | Quadrato previsto | Calo misurato |
 |---|---|---|---|
-| 1 centimetro | 0,17 | 0,029 | 0,021 |
+| 1 centimetro | 0,17 | 0,029 | 0,026 |
 | 2 centimetri | 0,33 | 0,111 | 0,094 |
 | 4 centimetri | 0,67 | 0,444 | 0,392 |
 
@@ -75,7 +75,7 @@ La prova rende inoltre percepibile la questione della sensibilità. Con questo a
 | 0,264 per cento | {{pianeta}} davanti a {{stella}} |
 | 0,0084 per cento | Terra davanti al Sole |
 
-Le quattro righe coprono quasi cinque ordini di grandezza, e il programma le affigge accanto all'apparato.
+Le quattro righe coprono quasi quattro ordini di grandezza, e il programma le affigge accanto all'apparato.
 
 ## Perché la prova resta utile malgrado i suoi limiti {#utilita}
 
