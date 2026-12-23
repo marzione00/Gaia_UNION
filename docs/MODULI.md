@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.868.325 parole, di cui 426.953 negli esercizi e nelle domande di autovalutazione (15%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.868.332 parole, di cui 426.951 negli esercizi e nelle domande di autovalutazione (15%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -42,7 +42,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 109. Panspermia e protezione planetaria | 20 | 18 | 6 | 28.442 | 18% | 70 | 1110 |
 | 110. Tecnofirme, SETI ed equazione di Drake | 20 | 18 | 6 | 30.105 | 18% | 70 | 1120 |
 | 51. Materia, proprietà e densità | 19 | 17 | 6 | 22.441 | 16% | 48 | 755 |
-| 52. Atomi, isotopi e massa media | 20 | 18 | 6 | 22.790 | 14% | 48 | 800 |
+| 52. Atomi, isotopi e massa media | 20 | 18 | 6 | 22.797 | 14% | 48 | 800 |
 | 53. Mole e quantità di sostanza | 20 | 18 | 6 | 22.415 | 13% | 50 | 810 |
 | 54. Livelli atomici e spettri | 20 | 18 | 6 | 23.619 | 13% | 58 | 905 |
 | 55. Periodicità e carica efficace | 20 | 18 | 6 | 22.530 | 13% | 56 | 910 |
@@ -1181,10 +1181,10 @@ Concetti: leggi ponderali; legge delle proporzioni multiple; teoria atomica di D
 
 | N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
 |---:|---|---|---|---:|---:|---:|---|
-| 01 | Dentro l'atomo | Capitolo di campo | Base | 45 | 1701 | 126 | Portus Lora |
+| 01 | Dentro l'atomo | Capitolo di campo | Base | 45 | 1708 | 126 | Portus Lora |
 | 02 | Pesare gli atomi uno per uno | Capitolo di campo | Applica | 50 | 1586 | 115 | Observatorium Isri |
 | 03 | La massa che manca e gli orologi delle rocce | Capitolo di campo | Approfondisci | 55 | 1591 | 101 | Statio tempestatum Elto |
-| 04 | Il rapporto fra carica e massa nel vuoto di C-02 | Esperimento sul campo | Applica | 45 | 1186 | 117 | Excubitorium Neli |
+| 04 | Il rapporto fra carica e massa nel vuoto di C-02 | Esperimento sul campo | Applica | 45 | 1185 | 117 | Excubitorium Neli |
 | 05 | Il neon del regolito | Lettura di dati | Applica | 40 | 1022 | 103 | Bolis Risol |
 | 06 | Il sacchetto di biglie | Analogia guidata | Base | 25 | 1066 | 158 | Cippus Oston |
 | 07 | Mezzo neutrone | Errore del colono | Base | 25 | 1071 | 176 | Vena Mipe |
@@ -1193,14 +1193,14 @@ Concetti: leggi ponderali; legge delle proporzioni multiple; teoria atomica di D
 | 10 | Una perdita sotto la cupola | Caso della colonia | Applica | 40 | 1088 | 144 | Domus vitreae Pava |
 | 11 | Biografia di uno spettrometro di massa | Biografia di uno strumento | Base | 30 | 1092 | 156 | Pharus Moto |
 | 12 | Quanti atomi in un granello di polvere | Stima di Fermi | Base | 25 | 945 | 142 | Lapis Ulsil |
-| 13 | Una lamina d'oro e una particella senza carica | Storia di una scoperta | Base | 30 | 1164 | 159 | Castrum primae expeditionis |
+| 13 | Una lamina d'oro e una particella senza carica | Storia di una scoperta | Base | 30 | 1162 | 159 | Castrum primae expeditionis |
 | 14 | Gli isotopi come lingua comune | Ponte fra discipline | Approfondisci | 35 | 1160 | 166 | Silva lapidea Tonos |
-| 15 | L'allarme del fertilizzante | Cronaca della colonia | Applica | 30 | 1058 | 129 | Domus vitreae Tenri |
+| 15 | L'allarme del fertilizzante | Cronaca della colonia | Applica | 30 | 1063 | 129 | Domus vitreae Tenri |
 | 16 | Le parole dell'atomo | Glossario ragionato | Base | 25 | 1021 | 78 | base delle stazioni |
 | 17 | Relazione sulla massa atomica del magnesio | Relazione di campo | Approfondisci | 90 | 1009 | 89 | Excubitorium Vermar |
 | 18 | Il litio che manca | Questione aperta | Approfondisci | 35 | 1147 | 170 | Crystalli Misa |
 | 19 | Sintesi dell'atomo e dei suoi isotopi | Sintesi | Base | 25 | 736 | 79 | Naufragium Elmo |
-| 20 | Problemi | Banca di problemi | Applica | 80 | 897 | 634 | base delle stazioni |
+| 20 | Problemi | Banca di problemi | Applica | 80 | 895 | 632 | base delle stazioni |
 
 ## 53. Mole e quantità di sostanza
 

@@ -7,7 +7,7 @@ livello: base
 minuti: 30
 luogo: sito:faro
 concetti: spettrometria di massa; isotopi; unità di massa atomica; scoperta dell'elettrone; massa atomica media
-fonti: J. J. Thomson, Bakerian Lecture. Rays of positive electricity, Proceedings of the Royal Society A 89 (1913) 1-20; F. W. Aston, Isotopes, Edward Arnold, Londra, 1922; The Nobel Prize in Chemistry 1922, Francis William Aston, biografia e discorso di presentazione, NobelPrize.org; A. O. Nier, A mass spectrometer for isotope and gas analysis, Review of Scientific Instruments 18 (1947) 398-411; Libro della galassia, capitolo «Atomi, isotopi e massa media», paragrafo «Spettrometria»
+fonti: J. J. Thomson, Bakerian Lecture. Rays of positive electricity, Proceedings of the Royal Society A 89 (1913) 1-20; F. W. Aston, Isotopes, Edward Arnold, Londra, 1922; The Nobel Prize in Chemistry 1922, Francis William Aston, biografia e discorso di presentazione, NobelPrize.org; A. O. Nier, A mass spectrometer for isotope and gas analysis, Review of Scientific Instruments 18 (1947) 398-411; Libro della galassia, capitolo «Atomi, isotopi e massa media», paragrafo «Lo spettrometro di massa»
 ---
 ## Lo strumento della colonia {#colonia}
 

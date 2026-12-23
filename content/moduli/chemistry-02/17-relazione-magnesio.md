@@ -7,7 +7,7 @@ livello: approfondisci
 minuti: 90
 luogo: sito:abbandonato
 concetti: spettrometria di massa; abbondanza isotopica; massa atomica media; isotopi; unità di massa atomica
-fonti: J. Meija e altri, Isotopic compositions of the elements 2013 (IUPAC Technical Report), Pure and Applied Chemistry 88 (2016) 293-306; M. Wang e altri, The AME 2020 atomic mass evaluation, Chinese Physics C 45 (2021) 030003; JCGM 100:2008, Evaluation of measurement data. Guide to the expression of uncertainty in measurement, BIPM, 2008; Libro della galassia, capitolo «Atomi, isotopi e massa media», paragrafi «Spettrometria» e «Massa media»
+fonti: J. Meija e altri, Isotopic compositions of the elements 2013 (IUPAC Technical Report), Pure and Applied Chemistry 88 (2016) 293-306; M. Wang e altri, The AME 2020 atomic mass evaluation, Chinese Physics C 45 (2021) 030003; JCGM 100:2008, Evaluation of measurement data. Guide to the expression of uncertainty in measurement, BIPM, 2008; Libro della galassia, capitolo «Atomi, isotopi e massa media», paragrafi «Lo spettrometro di massa» e «La massa atomica media»
 c-i24: 157.3
 c-i25: 20.03
 c-i26: 22.11

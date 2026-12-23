@@ -6,13 +6,13 @@ Il programma dei moduli chiede venti moduli per pianeta scritti per quel pianeta
 
 ## Quanto è grande il programma
 
-I 125 pianeti con moduli portano 2365 moduli e 2.868.325 parole, di cui 426.953 nell'autovalutazione (15%), con 8539 esercizi e domande di controllo, 19.004 sezioni e 102.890 minuti di lavoro dichiarati. Le 30 aree della galassia hanno tutte almeno un pianeta con moduli.
+I 125 pianeti con moduli portano 2365 moduli e 2.868.332 parole, di cui 426.951 nell'autovalutazione (15%), con 8539 esercizi e domande di controllo, 19.004 sezioni e 102.890 minuti di lavoro dichiarati. Le 30 aree della galassia hanno tutte almeno un pianeta con moduli.
 
 | Disciplina | Pianeti | Moduli | Parole | Autovalutazione | Esercizi | Concetti distinti |
 |---|---:|---:|---:|---:|---:|---:|
 | Matematica | 25 | 450 | 559.260 | 14% | 1702 | 466 |
 | Fisica | 40 | 720 | 895.564 | 14% | 2658 | 597 |
-| Chimica | 25 | 497 | 570.572 | 15% | 1639 | 437 |
+| Chimica | 25 | 497 | 570.579 | 15% | 1639 | 437 |
 | Biologia | 35 | 698 | 842.929 | 17% | 2540 | 711 |
 
 ## Nessun pianeta scritto come un altro
@@ -95,7 +95,7 @@ Parole del modulo più corto e del più lungo nell'ultima colonna.
 | 49. Induzione elettromagnetica | Fisica | 18 | 16 | 22.148 | 13% | 82 | 16 | 17 | 659 / 1718 |
 | 50. Fotoni ed energia quantizzata | Fisica | 18 | 16 | 22.133 | 14% | 86 | 16 | 17 | 754 / 1548 |
 | 51. Materia, proprietà e densità | Chimica | 19 | 17 | 22.441 | 16% | 48 | 20 | 18 | 932 / 1899 |
-| 52. Atomi, isotopi e massa media | Chimica | 20 | 18 | 22.790 | 14% | 48 | 20 | 19 | 736 / 1701 |
+| 52. Atomi, isotopi e massa media | Chimica | 20 | 18 | 22.797 | 14% | 48 | 20 | 19 | 736 / 1708 |
 | 53. Mole e quantità di sostanza | Chimica | 20 | 18 | 22.415 | 13% | 50 | 18 | 19 | 850 / 1638 |
 | 54. Livelli atomici e spettri | Chimica | 20 | 18 | 23.619 | 13% | 58 | 23 | 19 | 717 / 2022 |
 | 55. Periodicità e carica efficace | Chimica | 20 | 18 | 22.530 | 13% | 56 | 21 | 19 | 824 / 1670 |

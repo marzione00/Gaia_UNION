@@ -78,7 +78,7 @@ Ci sono anche errori sistematici da considerare. Il primo è il campo magnetico 
 
 ## Che cosa dice il risultato {#significato}
 
-Con una velocità di circa {{vel|2}} milioni di metri al secondo, gli elettroni della misura viaggiano a meno di un centesimo della velocità della luce, e la meccanica classica usata nella formula è un'ottima approssimazione. Il risultato dice qualcosa di sorprendente quando lo si confronta con il rapporto fra carica e massa di uno ione idrogeno, ricavato dall'elettrolisi: il rapporto dell'elettrone è circa 1836 volte maggiore. Se le due particelle hanno la stessa carica in valore assoluto, l'elettrone deve avere una massa circa 1836 volte minore.
+Con una velocità di circa {{vel|2}} milioni di metri al secondo, gli elettroni della misura viaggiano a circa un quarantesimo della velocità della luce, e la meccanica classica usata nella formula è un'ottima approssimazione. Il risultato dice qualcosa di sorprendente quando lo si confronta con il rapporto fra carica e massa di uno ione idrogeno, ricavato dall'elettrolisi: il rapporto dell'elettrone è circa 1836 volte maggiore. Se le due particelle hanno la stessa carica in valore assoluto, l'elettrone deve avere una massa circa 1836 volte minore.
 
 È la conclusione a cui arrivò Thomson. Le particelle dei raggi catodici, qualunque fosse il gas del tubo o il metallo del catodo, avevano lo stesso rapporto fra carica e massa, molto più grande di quello di qualunque ione conosciuto. Thomson ne dedusse che si trattava di costituenti comuni a tutta la materia, molto più leggeri dell'atomo più leggero. La misura della carica dell'elettrone, fatta da Robert Millikan con le goccioline d'olio negli anni successivi, permise poi di ricavarne la massa.
 

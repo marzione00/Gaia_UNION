@@ -25042,8 +25042,8 @@
      "I moduli partono dalle leggi ponderali e dalla teoria atomica di Dalton, seguono la scoperta dell'elettrone e del nucleo, introducono protoni, neutroni, numeri atomici e isotopi, e arrivano alla spettrometria di massa, alla massa atomica media e all'energia che tiene insieme i nuclei. Altri moduli raccontano lo strumento di Aston e la lamina d'oro di Rutherford, discutono errori e analogie, misurano il rapporto fra carica e massa dell'elettrone nel vuoto naturale del pianeta e seguono un sensore di radioattività che scatta davanti a un carico di fertilizzante. Il percorso si chiude con una sintesi e una banca di problemi."
     ]
    },
-   "parole": 22790,
-   "autovalutazione": 3138,
+   "parole": 22797,
+   "autovalutazione": 3136,
    "moduli": [
     {
      "id": "m01",
@@ -25052,7 +25052,7 @@
      "tipo": "capitolo",
      "livello": "base",
      "minuti": 45,
-     "parole": 1701,
+     "parole": 1708,
      "autovalutazione": 126,
      "esercizi": 2,
      "sezioni": [
@@ -25158,7 +25158,7 @@
      "tipo": "esperimento",
      "livello": "applica",
      "minuti": 45,
-     "parole": 1186,
+     "parole": 1185,
      "autovalutazione": 117,
      "esercizi": 2,
      "sezioni": [
@@ -25443,7 +25443,7 @@
      "tipo": "scoperta",
      "livello": "base",
      "minuti": 30,
-     "parole": 1164,
+     "parole": 1162,
      "autovalutazione": 159,
      "esercizi": 2,
      "sezioni": [
@@ -25508,7 +25508,7 @@
      "tipo": "cronaca",
      "livello": "applica",
      "minuti": 30,
-     "parole": 1058,
+     "parole": 1063,
      "autovalutazione": 129,
      "esercizi": 2,
      "sezioni": [
@@ -25685,8 +25685,8 @@
      "tipo": "problemi",
      "livello": "applica",
      "minuti": 80,
-     "parole": 897,
-     "autovalutazione": 634,
+     "parole": 895,
+     "autovalutazione": 632,
      "esercizi": 13,
      "sezioni": [
       "dati",

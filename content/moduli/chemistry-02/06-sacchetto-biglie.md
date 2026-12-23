@@ -7,7 +7,7 @@ livello: base
 minuti: 25
 luogo: minore:cippo
 concetti: massa atomica media; abbondanza isotopica; isotopi; difetto di massa ed energia di legame; unità di massa atomica
-fonti: T. Prohaska e altri, Standard atomic weights of the elements 2021 (IUPAC Technical Report), Pure and Applied Chemistry 94 (2022) 573-600; J. Meija e altri, Isotopic compositions of the elements 2013 (IUPAC Technical Report), Pure and Applied Chemistry 88 (2016) 293-306; Libro della galassia, capitolo «Atomi, isotopi e massa media», paragrafo «Massa media»
+fonti: T. Prohaska e altri, Standard atomic weights of the elements 2021 (IUPAC Technical Report), Pure and Applied Chemistry 94 (2022) 573-600; J. Meija e altri, Isotopic compositions of the elements 2013 (IUPAC Technical Report), Pure and Applied Chemistry 88 (2016) 293-306; Libro della galassia, capitolo «Atomi, isotopi e massa media», paragrafo «La massa atomica media»
 c-n1: 760
 c-n2: 240
 c-mt: n1*35+n2*37

@@ -1,7 +1,7 @@
 ---
 id: m16
 titolo: Le parole dell'atomo
-sottotitolo: Ventisei termini dell'unità, ciascuno con il suo uso nel laboratorio di {{colonia}} e gli equivoci da evitare
+sottotitolo: Ventisette termini dell'unità, ciascuno con il suo uso nel laboratorio di {{colonia}} e gli equivoci da evitare
 tipo: glossario
 livello: base
 minuti: 25

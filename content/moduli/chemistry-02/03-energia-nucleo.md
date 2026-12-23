@@ -7,7 +7,7 @@ livello: approfondisci
 minuti: 55
 luogo: sito:stazione
 concetti: difetto di massa ed energia di legame; radioattività e decadimenti; tempo di dimezzamento; isotopi come traccianti; unità di massa atomica; notazione dei nuclidi
-fonti: M. Wang e altri, The AME 2020 atomic mass evaluation, Chinese Physics C 45 (2021) 030003; R. H. Steiger, E. Jäger, Subcommission on geochronology. Convention on the use of decay constants in geo- and cosmochronology, Earth and Planetary Science Letters 36 (1977) 359-362; G. B. Dalrymple, The Age of the Earth, Stanford University Press, 1991; Libro della galassia, capitolo «Atomi, isotopi e massa media», paragrafi «Radioattività» e «Difetto di massa»
+fonti: M. Wang e altri, The AME 2020 atomic mass evaluation, Chinese Physics C 45 (2021) 030003; R. H. Steiger, E. Jäger, Subcommission on geochronology. Convention on the use of decay constants in geo- and cosmochronology, Earth and Planetary Science Letters 36 (1977) 359-362; G. B. Dalrymple, The Age of the Earth, Stanford University Press, 1991; Libro della galassia, capitolo «Atomi, isotopi e massa media», paragrafi «La radioattività» e «Masse non intere»
 c-dhe: 2*1.007825+2*1.008665-4.002603
 c-ehe: dhe*931.494
 c-ehn: ehe/4

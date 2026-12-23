@@ -1,7 +1,7 @@
 ---
 id: m20
 titolo: Problemi
-sottotitolo: Quattordici problemi su tre livelli, dal conteggio delle particelle di uno ione alla datazione di una colata, passando per spettrometri, masse medie, energie di legame e traccianti
+sottotitolo: Tredici problemi su tre livelli, dal conteggio delle particelle di uno ione alla datazione di una colata, passando per spettrometri, masse medie, energie di legame e traccianti
 tipo: problemi
 livello: applica
 minuti: 80
@@ -92,7 +92,7 @@ $\lambda = \ln 2/(1{,}25\cdot10^9) \approx 5{,}55\cdot10^{-10}$ all'anno. $t = \
 ::: esercizio La densità del nucleo [avanzato]
 Stima la densità di un nucleo di ossigeno 16 con la formula del raggio $1{,}2\un{fm}\cdot A^{1/3}$ e confrontala con quella dell'acqua.
 >>> soluzione
-Raggio circa 3,02 femtometri, volume circa $1{,}15\cdot10^{-43}$ metri cubi, massa circa $2{,}66\cdot10^{-26}$ chilogrammi: densità circa $2{,}3\cdot10^{17}$ chilogrammi per metro cubo, oltre duecento milioni di miliardi di volte quella dell'acqua. Il risultato non dipende quasi da $A$, perché volume e massa crescono entrambi in proporzione al numero di nucleoni.
+Raggio circa 3,02 femtometri, volume circa $1{,}15\cdot10^{-43}$ metri cubi, massa circa $2{,}66\cdot10^{-26}$ chilogrammi: densità circa $2{,}3\cdot10^{17}$ chilogrammi per metro cubo, oltre duecentomila miliardi di volte quella dell'acqua. Il risultato non dipende quasi da $A$, perché volume e massa crescono entrambi in proporzione al numero di nucleoni.
 :::
 
 ::: esercizio La diluizione isotopica [avanzato]

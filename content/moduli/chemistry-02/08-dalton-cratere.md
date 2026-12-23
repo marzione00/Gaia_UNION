@@ -7,7 +7,7 @@ livello: applica
 minuti: 30
 luogo: raro:cratere
 concetti: teoria atomica di Dalton; leggi ponderali; legge delle proporzioni multiple; isotopi; radioattività e decadimenti; protoni, neutroni ed elettroni
-fonti: J. Dalton, A New System of Chemical Philosophy, parte I, Manchester, 1808; J.-L. Proust, Recherches sur le cuivre, Annales de chimie 32 (1799) 26-54; A. J. Rocke, Chemical Atomism in the Nineteenth Century. From Dalton to Cannizzaro, Ohio State University Press, 1984; Libro della galassia, capitolo «Atomi, isotopi e massa media», paragrafi «Leggi» e «Dalton»
+fonti: J. Dalton, A New System of Chemical Philosophy, parte I, Manchester, 1808; J.-L. Proust, Recherches sur le cuivre, Annales de chimie 32 (1799) 26-54; A. J. Rocke, Chemical Atomism in the Nineteenth Century. From Dalton to Cannizzaro, Ohio State University Press, 1984; Libro della galassia, capitolo «Atomi, isotopi e massa media», paragrafi «Le leggi delle combinazioni» e «La teoria atomica di Dalton»
 c-o1: 16/12
 c-o2: 32/12
 c-rat: o2/o1
