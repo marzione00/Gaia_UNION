@@ -34,7 +34,7 @@ Andoni sceglie di accendere le lampade per dodici ore durante la lunga notte di 
 
 $$\frac{9\cdot10^{6}\un{\mu mol}}{43\,200\un{s}} \simeq 208\un{\mu mol\,m^{-2}\,s^{-1}}.$$
 
-Per duecento metri quadrati servono circa 41 700 micromoli al secondo. Con una miscela di fotoni per l'85 per cento rossi e per il 15 per cento blu, e tenendo conto delle perdite degli alimentatori e delle ottiche, un apparecchio completo fornisce circa 3,4 micromoli per joule. La potenza elettrica è quindi di circa 12 kilowatt, e l'energia consumata in una notte di dodici ore di circa 147 kilowattora. Con le vecchie lampade al sodio, per la stessa luce, sarebbero serviti circa 24 kilowatt e 294 kilowattora: il nuovo impianto dimezza il consumo.
+Per duecento metri quadrati servono circa 41 700 micromoli al secondo. Con una miscela di fotoni per l'85 per cento rossi e per il 15 per cento blu, e tenendo conto delle perdite degli alimentatori e delle ottiche, un apparecchio completo fornisce circa 3,4 micromoli per joule. La potenza elettrica è quindi di circa 12 kilowatt, e l'energia consumata in una notte di dodici ore di circa 147 kilowattora. Con le vecchie lampade al sodio, per la stessa luce, sarebbero serviti circa 24,5 kilowatt e 294 kilowattora: il nuovo impianto dimezza il consumo.
 
 ## Perché anche il blu {#blu}
 

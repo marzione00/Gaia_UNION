@@ -11,7 +11,7 @@ fonti: E. W. Knutsen e altri, Detection of visible-wavelength aurora on Mars, Sc
 ---
 ## Primo giorno: l'allarme {#giorno-1}
 
-Il quaderno dell'osservatorio registra, poco dopo mezzogiorno, un brillamento sul bordo orientale della stella: per alcuni minuti una regione della superficie diventa molto più luminosa, e lo spettrografo mostra righe di emissione dove di solito ci sono righe scure. Marisol Valdés avverte la torre di controllo del porto. Un brillamento di quella potenza può essere seguito dall'espulsione di una nube di gas caldo e di particelle cariche, che viaggia nello spazio a centinaia di chilometri al secondo e raggiunge il pianeta in uno o due giorni. Le navette in arrivo vengono avvisate di possibili disturbi alle comunicazioni.
+Il quaderno dell'osservatorio registra, poco dopo mezzogiorno, un brillamento sul bordo orientale della stella: per alcuni minuti una regione della superficie diventa molto più luminosa, e lo spettrografo mostra righe di emissione dove di solito ci sono righe scure. Marisol Valdés avverte la torre di controllo del porto. Un brillamento di quella potenza può essere seguito dall'espulsione di una nube di gas caldo e di particelle cariche, che viaggia nello spazio a un migliaio di chilometri al secondo e raggiunge il pianeta in un paio di giorni. Le navette in arrivo vengono avvisate di possibili disturbi alle comunicazioni.
 
 ## Terzo giorno: il cielo verde {#giorno-3}
 

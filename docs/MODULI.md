@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.868.363 parole, di cui 426.971 negli esercizi e nelle domande di autovalutazione (15%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.868.370 parole, di cui 426.969 negli esercizi e nelle domande di autovalutazione (15%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -44,7 +44,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 51. Materia, proprietà e densità | 19 | 17 | 6 | 22.441 | 16% | 48 | 755 |
 | 52. Atomi, isotopi e massa media | 20 | 18 | 6 | 22.797 | 14% | 48 | 800 |
 | 53. Mole e quantità di sostanza | 20 | 18 | 6 | 22.446 | 13% | 50 | 810 |
-| 54. Livelli atomici e spettri | 20 | 18 | 6 | 23.619 | 13% | 58 | 905 |
+| 54. Livelli atomici e spettri | 20 | 18 | 6 | 23.626 | 13% | 58 | 905 |
 | 55. Periodicità e carica efficace | 20 | 18 | 6 | 22.530 | 13% | 56 | 910 |
 | 56. Legame ionico e interazioni elettrostatiche | 20 | 18 | 6 | 22.360 | 13% | 56 | 905 |
 | 57. Legame covalente ed energia di legame | 20 | 18 | 6 | 22.558 | 14% | 57 | 910 |
@@ -1240,20 +1240,20 @@ Concetti: luce come onda elettromagnetica; lunghezza d'onda, frequenza e numero 
 | N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
 |---:|---|---|---|---:|---:|---:|---|
 | 01 | Colori, onde e righe | Capitolo di campo | Base | 60 | 2022 | 155 | Portus Mopa |
-| 02 | Fotoni e livelli | Capitolo di campo | Applica | 65 | 1922 | 140 | Castrum Yasha |
+| 02 | Fotoni e livelli | Capitolo di campo | Applica | 65 | 1927 | 140 | Castrum Yasha |
 | 03 | Dall'orbita all'orbitale | Capitolo di campo | Approfondisci | 70 | 1994 | 150 | Statio tempestatum Pari |
 | 04 | I colori della fiamma | Esperimento sul campo | Base | 50 | 1104 | 161 | Fodina Orato |
 | 05 | Le righe della stella | Lettura di dati | Applica | 45 | 1059 | 152 | Observatorium Liora |
-| 06 | Le note della grotta | Analogia guidata | Base | 30 | 1080 | 127 | Spelunca Quagi |
-| 07 | Basta più luce? | Errore del colono | Base | 30 | 1057 | 155 | Excubitorium Dumar |
+| 06 | Le note della grotta | Analogia guidata | Base | 30 | 1081 | 125 | Spelunca Quagi |
+| 07 | Basta più luce? | Errore del colono | Base | 30 | 1054 | 155 | Excubitorium Dumar |
 | 08 | Come passa da un lobo all'altro? | Dialogo | Applica | 35 | 1117 | 171 | Castrum primae expeditionis |
 | 09 | Dalla corda all'atomo | Dimostrazione | Approfondisci | 50 | 1057 | 131 | Excubitorium Tolo |
-| 10 | Le lampade delle serre | Caso della colonia | Applica | 45 | 1189 | 125 | Domus vitreae Tenpa |
+| 10 | Le lampade delle serre | Caso della colonia | Applica | 45 | 1190 | 125 | Domus vitreae Tenpa |
 | 11 | Il sensore delle camere stagne | Biografia di uno strumento | Applica | 40 | 1168 | 128 | Excubitorium Neva |
-| 12 | Quanti fotoni cadono dal cielo? | Stima di Fermi | Applica | 35 | 952 | 112 | Monolithus Rinter |
+| 12 | Quanti fotoni cadono dal cielo? | Stima di Fermi | Applica | 35 | 954 | 112 | Monolithus Rinter |
 | 13 | Due righe azzurre | Storia di una scoperta | Base | 35 | 1069 | 135 | Scaturigo Terter |
 | 14 | Le vibrazioni che scaldano un pianeta | Ponte fra discipline | Approfondisci | 45 | 1191 | 129 | Obelisci Tergi |
-| 15 | La luce verde sul porto | Cronaca della colonia | Base | 35 | 1052 | 122 | Pharus Siller |
+| 15 | La luce verde sul porto | Cronaca della colonia | Base | 35 | 1053 | 122 | Pharus Siller |
 | 16 | Le parole della luce e dei livelli | Glossario ragionato | Base | 25 | 806 | 74 | base delle stazioni |
 | 17 | Il rame nell'acqua della miniera | Relazione di campo | Applica | 60 | 1160 | 117 | Fodina Toli |
 | 18 | Quando nessuno guarda | Questione aperta | Approfondisci | 40 | 1018 | 140 | Ruinae Tiqeqe |

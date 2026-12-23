@@ -26439,8 +26439,8 @@
      "I moduli seguono il percorso che ha portato dagli spettri a righe alla teoria quantistica dell'atomo: la luce come onda e come flusso di fotoni, il modello di Bohr, le onde di materia, il principio di indeterminazione e gli orbitali. Altri moduli raccontano Bunsen e Kirchhoff, la riga verde delle aurore e lo strumento che sorveglia le camere stagne, discutono errori, analogie e domande ancora aperte, e affrontano casi della colonia come l'illuminazione delle serre e il rame nell'acqua della miniera. Chiudono il percorso una sintesi delle relazioni da ricordare e una raccolta di problemi su tre livelli di difficoltà."
     ]
    },
-   "parole": 23619,
-   "autovalutazione": 3120,
+   "parole": 23626,
+   "autovalutazione": 3118,
    "moduli": [
     {
      "id": "m01",
@@ -26486,7 +26486,7 @@
      "tipo": "capitolo",
      "livello": "applica",
      "minuti": 65,
-     "parole": 1922,
+     "parole": 1927,
      "autovalutazione": 140,
      "esercizi": 3,
      "sezioni": [
@@ -26623,8 +26623,8 @@
      "tipo": "analogia",
      "livello": "base",
      "minuti": 30,
-     "parole": 1080,
-     "autovalutazione": 127,
+     "parole": 1081,
+     "autovalutazione": 125,
      "esercizi": 2,
      "sezioni": [
       "grotta",
@@ -26654,7 +26654,7 @@
      "tipo": "errore",
      "livello": "base",
      "minuti": 30,
-     "parole": 1057,
+     "parole": 1054,
      "autovalutazione": 155,
      "esercizi": 2,
      "sezioni": [
@@ -26745,7 +26745,7 @@
      "tipo": "caso",
      "livello": "applica",
      "minuti": 45,
-     "parole": 1189,
+     "parole": 1190,
      "autovalutazione": 125,
      "esercizi": 2,
      "sezioni": [
@@ -26809,7 +26809,7 @@
      "tipo": "stima",
      "livello": "applica",
      "minuti": 35,
-     "parole": 952,
+     "parole": 954,
      "autovalutazione": 112,
      "esercizi": 2,
      "sezioni": [
@@ -26905,7 +26905,7 @@
      "tipo": "cronaca",
      "livello": "base",
      "minuti": 35,
-     "parole": 1052,
+     "parole": 1053,
      "autovalutazione": 122,
      "esercizi": 2,
      "sezioni": [

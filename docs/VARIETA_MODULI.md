@@ -6,13 +6,13 @@ Il programma dei moduli chiede venti moduli per pianeta scritti per quel pianeta
 
 ## Quanto è grande il programma
 
-I 125 pianeti con moduli portano 2365 moduli e 2.868.363 parole, di cui 426.971 nell'autovalutazione (15%), con 8539 esercizi e domande di controllo, 19.004 sezioni e 102.890 minuti di lavoro dichiarati. Le 30 aree della galassia hanno tutte almeno un pianeta con moduli.
+I 125 pianeti con moduli portano 2365 moduli e 2.868.370 parole, di cui 426.969 nell'autovalutazione (15%), con 8539 esercizi e domande di controllo, 19.004 sezioni e 102.890 minuti di lavoro dichiarati. Le 30 aree della galassia hanno tutte almeno un pianeta con moduli.
 
 | Disciplina | Pianeti | Moduli | Parole | Autovalutazione | Esercizi | Concetti distinti |
 |---|---:|---:|---:|---:|---:|---:|
 | Matematica | 25 | 450 | 559.260 | 14% | 1702 | 466 |
 | Fisica | 40 | 720 | 895.564 | 14% | 2658 | 597 |
-| Chimica | 25 | 497 | 570.610 | 15% | 1639 | 437 |
+| Chimica | 25 | 497 | 570.617 | 15% | 1639 | 437 |
 | Biologia | 35 | 698 | 842.929 | 17% | 2540 | 711 |
 
 ## Nessun pianeta scritto come un altro
@@ -97,7 +97,7 @@ Parole del modulo più corto e del più lungo nell'ultima colonna.
 | 51. Materia, proprietà e densità | Chimica | 19 | 17 | 22.441 | 16% | 48 | 20 | 18 | 932 / 1899 |
 | 52. Atomi, isotopi e massa media | Chimica | 20 | 18 | 22.797 | 14% | 48 | 20 | 19 | 736 / 1708 |
 | 53. Mole e quantità di sostanza | Chimica | 20 | 18 | 22.446 | 13% | 50 | 18 | 19 | 850 / 1638 |
-| 54. Livelli atomici e spettri | Chimica | 20 | 18 | 23.619 | 13% | 58 | 23 | 19 | 717 / 2022 |
+| 54. Livelli atomici e spettri | Chimica | 20 | 18 | 23.626 | 13% | 58 | 23 | 19 | 717 / 2022 |
 | 55. Periodicità e carica efficace | Chimica | 20 | 18 | 22.530 | 13% | 56 | 21 | 19 | 824 / 1670 |
 | 56. Legame ionico e interazioni elettrostatiche | Chimica | 20 | 18 | 22.360 | 13% | 56 | 18 | 19 | 750 / 1609 |
 | 57. Legame covalente ed energia di legame | Chimica | 20 | 18 | 22.558 | 14% | 57 | 16 | 19 | 965 / 1589 |
