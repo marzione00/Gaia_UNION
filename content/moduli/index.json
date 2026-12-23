@@ -32165,8 +32165,8 @@
      "I moduli partono dalla formazione delle soluzioni e dagli elettroliti, passano alla molarità, alla preparazione e alla diluizione delle soluzioni e alle reazioni in soluzione, poi alle altre misure della concentrazione, percentuali, parti per milione, frazione molare e molalità, e infine alla solubilità dei solidi e dei gas, con le soluzioni sature e soprassature e la legge di Henry. Altri moduli raccontano la storia degli ioni in soluzione, i cristalli giganti di gesso di una cavità del pianeta, l'iridio di un cratere misurato in parti per miliardo e un fusto d'acido trovato in un relitto."
     ]
    },
-   "parole": 22257,
-   "autovalutazione": 3065,
+   "parole": 22276,
+   "autovalutazione": 3073,
    "moduli": [
     {
      "id": "m01",
@@ -32286,7 +32286,7 @@
      "tipo": "esperimento",
      "livello": "base",
      "minuti": 45,
-     "parole": 1021,
+     "parole": 1018,
      "autovalutazione": 138,
      "esercizi": 3,
      "sezioni": [
@@ -32320,7 +32320,7 @@
      "tipo": "dati",
      "livello": "applica",
      "minuti": 45,
-     "parole": 1075,
+     "parole": 1079,
      "autovalutazione": 86,
      "esercizi": 2,
      "sezioni": [
@@ -32523,7 +32523,7 @@
      "tipo": "strumento",
      "livello": "applica",
      "minuti": 40,
-     "parole": 1086,
+     "parole": 1090,
      "autovalutazione": 82,
      "esercizi": 2,
      "sezioni": [
@@ -32558,7 +32558,7 @@
      "tipo": "stima",
      "livello": "applica",
      "minuti": 40,
-     "parole": 919,
+     "parole": 920,
      "autovalutazione": 114,
      "esercizi": 3,
      "sezioni": [
@@ -32625,8 +32625,8 @@
      "tipo": "ponte",
      "livello": "approfondisci",
      "minuti": 50,
-     "parole": 1081,
-     "autovalutazione": 169,
+     "parole": 1092,
+     "autovalutazione": 177,
      "esercizi": 3,
      "sezioni": [
       "cratere",
@@ -32658,7 +32658,7 @@
      "tipo": "cronaca",
      "livello": "applica",
      "minuti": 40,
-     "parole": 948,
+     "parole": 950,
      "autovalutazione": 123,
      "esercizi": 3,
      "sezioni": [

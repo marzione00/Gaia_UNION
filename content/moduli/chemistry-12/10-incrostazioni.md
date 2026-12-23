@@ -25,7 +25,7 @@ Teresa fa un conto. A ottanta gradi l'acqua può tenere circa un grammo per litr
 
 ## Prima soluzione: abbassare la temperatura {#temperatura}
 
-La soluzione più semplice è non superare i quaranta gradi, dove il gesso è stabile e l'acqua resta insatura. La sterilizzazione si farebbe allora con la luce ultravioletta invece che con il calore. Il costo è il recupero di calore: lo scambiatore cede ai forni meno energia, e la colonia deve spenderne di più per scaldare l'acqua dove serve.
+La soluzione più semplice è non superare i quaranta gradi, dove il gesso è stabile e l'acqua resta insatura. La sterilizzazione si farebbe allora con la luce ultravioletta invece che con il calore. Il costo è il recupero di calore: lo scambiatore recupera dai forni meno energia, e la colonia deve spenderne di più per scaldare l'acqua dove serve.
 
 ## Seconda soluzione: togliere il calcio {#addolcimento}
 

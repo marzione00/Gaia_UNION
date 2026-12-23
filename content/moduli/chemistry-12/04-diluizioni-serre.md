@@ -30,7 +30,7 @@ L'acqua distillata conduce pochissimo, perché contiene pochissimi ioni. Le solu
 
 ## La proporzionalità {#proporzione}
 
-Ogni diluizione divide la concentrazione per dieci, e la conducibilità si divide quasi per dieci. Quasi, però. Dividendo la conducibilità per la concentrazione si ottiene una grandezza che, se la proporzionalità fosse perfetta, dovrebbe restare costante: vale circa 142 per la soluzione più diluita, 133 per quella intermedia, 120 per la soluzione madre, in unità di siemens per centimetro quadrato per mole. Gli studenti notano che diminuisce quando la soluzione è più concentrata. Park spiega la ragione: in una soluzione concentrata ogni ione è circondato da ioni di carica opposta, che lo trattengono un poco e ne rallentano il moto verso l'elettrodo. Nelle soluzioni molto diluite gli ioni sono lontani, e ciascuno si muove quasi libero.
+Ogni diluizione divide la concentrazione per dieci, e la conducibilità si divide quasi per dieci. Quasi, però. Dividendo la conducibilità per la concentrazione si ottiene una grandezza che, se la proporzionalità fosse perfetta, dovrebbe restare costante: vale circa 142 per la soluzione più diluita, 133 per quella intermedia, 120 per la soluzione madre, in siemens centimetri quadrati per mole. Gli studenti notano che diminuisce quando la soluzione è più concentrata. Park spiega la ragione: in una soluzione concentrata ogni ione è circondato da ioni di carica opposta, che lo trattengono un poco e ne rallentano il moto verso l'elettrodo. Nelle soluzioni molto diluite gli ioni sono lontani, e ciascuno si muove quasi libero.
 
 ## La precisione delle diluizioni {#precisione}
 

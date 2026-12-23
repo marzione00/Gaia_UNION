@@ -35,7 +35,7 @@ Nel 2011 Alexander Van Driessche e colleghi misurarono in laboratorio la velocit
 
 $$\frac{0{,}40\ \text{m}}{4{,}4\cdot10^{-7}\ \text{m/anno}} \approx 9\cdot10^{5}\ \text{anni} ,$$
 
-quasi un milione di anni. Con questa durata, l'acqua necessaria corrisponde a circa due metri cubi all'anno, cinque litri al giorno, che attraversano la cavità e cedono ciascuno il loro centesimo di grammo.
+quasi un milione di anni. Con questa durata, l'acqua necessaria corrisponde a circa un metro cubo all'anno, quasi tre litri al giorno, che attraversano la cavità e cedono ciascuno il loro centesimo di grammo.
 
 ## Quinto passo: gli strati di molecole {#strati}
 

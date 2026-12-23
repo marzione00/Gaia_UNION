@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.868.427 parole, di cui 426.977 negli esercizi e nelle domande di autovalutazione (15%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.868.446 parole, di cui 426.985 negli esercizi e nelle domande di autovalutazione (15%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -52,7 +52,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 59. Forze intermolecolari | 20 | 18 | 6 | 22.465 | 14% | 55 | 885 |
 | 60. Gas e stato aeriforme | 20 | 18 | 6 | 22.388 | 13% | 57 | 900 |
 | 61. Stati della materia e transizioni | 20 | 18 | 6 | 22.345 | 13% | 55 | 900 |
-| 62. Soluzioni e concentrazione | 20 | 18 | 6 | 22.257 | 14% | 66 | 900 |
+| 62. Soluzioni e concentrazione | 20 | 18 | 6 | 22.276 | 14% | 66 | 900 |
 | 63. Solubilità ed equilibrio eterogeneo | 20 | 18 | 6 | 22.393 | 12% | 65 | 900 |
 | 64. Stechiometria e reagente limitante | 20 | 18 | 6 | 22.260 | 15% | 68 | 895 |
 | 65. Resa e bilanci di materia | 20 | 18 | 6 | 22.219 | 13% | 59 | 945 |
@@ -1474,18 +1474,18 @@ Concetti: soluzioni, soluti e solventi; dissoluzione e idratazione degli ioni; e
 | 01 | Che cos'è una soluzione | Capitolo di campo | Base | 60 | 1538 | 65 | Appulsus Liisra |
 | 02 | Molarità, preparazione e diluizione | Capitolo di campo | Applica | 60 | 1596 | 72 | Statio tempestatum Issol |
 | 03 | Le altre misure della concentrazione e la solubilità | Capitolo di campo | Approfondisci | 60 | 1588 | 124 | Observatorium Raora |
-| 04 | Tre diluizioni e un conduttimetro | Esperimento sul campo | Base | 45 | 1021 | 138 | Domus vitreae Lise |
-| 05 | La salamoia della sonda | Lettura di dati | Applica | 45 | 1075 | 86 | Bolis Vasol |
+| 04 | Tre diluizioni e un conduttimetro | Esperimento sul campo | Base | 45 | 1018 | 138 | Domus vitreae Lise |
+| 05 | La salamoia della sonda | Lettura di dati | Applica | 45 | 1079 | 86 | Bolis Vasol |
 | 06 | La tazza, la caraffa e la vasca | Analogia guidata | Base | 30 | 1011 | 87 | Spelunca Terter |
 | 07 | Un litro d'acqua non fa un litro di soluzione | Errore del colono | Base | 30 | 965 | 143 | Pharus Orapa |
 | 08 | L'azoto nel sangue | Dialogo | Applica | 35 | 1062 | 126 | Castrum primae expeditionis |
 | 09 | Da una concentrazione all'altra | Dimostrazione | Approfondisci | 45 | 1039 | 109 | Excubitorium Pari |
 | 10 | Le incrostazioni dello scambiatore | Caso della colonia | Applica | 45 | 1090 | 173 | Fodina Rari |
-| 11 | Lo strumento che misura i colori | Biografia di uno strumento | Applica | 40 | 1086 | 82 | Excubitorium Seca |
-| 12 | Quanta acqua per un cristallo | Stima di Fermi | Applica | 40 | 919 | 114 | Crystalli Pecor |
+| 11 | Lo strumento che misura i colori | Biografia di uno strumento | Applica | 40 | 1090 | 82 | Excubitorium Seca |
+| 12 | Quanta acqua per un cristallo | Stima di Fermi | Applica | 40 | 920 | 114 | Crystalli Pecor |
 | 13 | Gli ioni che nessuno voleva | Storia di una scoperta | Base | 40 | 1090 | 153 | Domus vitreae Verva |
-| 14 | L'iridio del cratere | Ponte fra discipline | Approfondisci | 50 | 1081 | 169 | Crater Oscor |
-| 15 | Il fusto d'acido del relitto | Cronaca della colonia | Applica | 40 | 948 | 123 | Naufragium Nera |
+| 14 | L'iridio del cratere | Ponte fra discipline | Approfondisci | 50 | 1092 | 177 | Crater Oscor |
+| 15 | Il fusto d'acido del relitto | Cronaca della colonia | Applica | 40 | 950 | 123 | Naufragium Nera |
 | 16 | Le parole delle soluzioni | Glossario ragionato | Base | 25 | 974 | 163 | base delle stazioni |
 | 17 | La curva di solubilità del nitrato di potassio | Relazione di campo | Applica | 45 | 1050 | 158 | Fodina Isva |
 | 18 | Dove le regole delle soluzioni si fermano | Modello e limiti | Approfondisci | 50 | 1087 | 138 | Arcus Dada |
