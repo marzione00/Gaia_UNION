@@ -97,19 +97,19 @@ $$N(t) = 36 \left[1 - \left(\frac{5}{6}\right)^{t}\right] .$$
 | 12 | 32,0 | 33,4 |
 | 20 | 35,1 | 35,8 |
 
-Gli scarti sono positivi in tutte e cinque le righe, e crescono fino al turno dodici, e questo andamento sistematico è il risultato che l'esercitazione serve a far notare.
+Gli scarti sono positivi in tutte e cinque le righe, e crescono fino al turno dodici, e questo andamento è quello che l'esercitazione serve a far discutere.
 
-## L'errore sistematico da scoprire {#errore}
+## Uno scarto da giudicare {#errore}
 
-Lo scarto sistematico ha una causa che le classi trovano discutendo, e che Salas lascia scoprire.
+Le classi propongono spesso un errore sistematico, e Salas chiede di metterlo alla prova prima di crederci.
 
-Nella procedura i dadi nuovi vengono aggiunti dopo il lancio, quindi non partecipano all'estrazione del turno in cui entrano.
+Nella procedura i dadi nuovi entrano dopo il lancio e il conteggio viene per ultimo: la formula per turni interi descrive esattamente questa sequenza.
 
-Il modello continuo invece li espone alla perdita fin dall'istante in cui entrano.
+Aggiungere i dadi prima del lancio esporrebbe subito anche quelli nuovi, e il valore stazionario scenderebbe a trenta, lontano dal dato.
 
-La correzione sposta la previsione verso l'alto di un turno, e con essa gli scarti dei turni avanzati scendono sotto l'unità.
+Resta l'ipotesi di un turno contato in meno, cioè di una previsione spostata in avanti di un turno.
 
-| Turno | Previsione corretta | Osservato |
+| Turno | Previsione spostata di un turno | Osservato |
 |---|---|---|
 | 2 | 15,2 | 11,2 |
 | 4 | 21,5 | 19,4 |
@@ -117,19 +117,19 @@ La correzione sposta la previsione verso l'alto di un turno, e con essa gli scar
 | 12 | 32,6 | 33,4 |
 | 20 | 35,2 | 35,8 |
 
-La correzione migliora l'accordo nei turni avanzati e lo peggiora nei primi, perché nei primi turni lo sfasamento di un turno pesa molto di più.
+Lo spostamento migliora l'accordo nei turni avanzati e lo rovina nei primi, dove un turno pesa molto di più, quindi anche questa ipotesi cade.
 
-La lezione metodologica è che un modello continuo applicato a un processo a passi discreti sbaglia di circa mezzo passo, e che l'errore conta solo quando i passi sono pochi.
+La spiegazione che resta è il caso. Lo scarto tipo di un gruppo è di circa quattro dadi, quindi quello della media di sei gruppi arriva a 1,6, quanto lo scarto più grande della tabella; il segno comune viene dal fatto che ogni turno eredita quasi tutti i dadi del precedente.
 
 ## La fluttuazione {#fluttuazione}
 
 L'ultima parte dell'esercitazione riguarda l'ampiezza delle oscillazioni attorno al valore stazionario.
 
-I sei gruppi hanno registrato, negli ultimi dieci turni, uno scarto tipo medio di 5,4 dadi attorno a 36.
+I sei gruppi hanno registrato, negli ultimi dieci turni, uno scarto tipo medio di 3,8 dadi attorno a 36.
 
-La previsione teorica per un processo di nascita e morte è che lo scarto tipo valga la radice del valore stazionario, cioè sei.
+La previsione teorica è 4,0: le uscite fluttuano, mentre gli ingressi sono fissi a sei. Se anche gli ingressi fossero casuali, come in una soluzione, lo scarto tipo salirebbe alla radice del valore stazionario, cioè a sei.
 
-L'accordo fra 5,4 e 6,0 chiude l'esercitazione, e introduce il fatto che una concentrazione stazionaria oscilla sempre, con ampiezza relativa tanto minore quanto più grande è il numero di molecole.
+L'accordo fra 3,8 e 4,0 chiude l'esercitazione, e introduce il fatto che una concentrazione stazionaria oscilla sempre, con ampiezza relativa tanto minore quanto più grande è il numero di molecole.
 
 Per un volume di soluzione con $10^{15}$ molecole, l'ampiezza relativa della fluttuazione vale una parte su trentadue milioni, quindi invisibile.
 
@@ -148,7 +148,7 @@ La probabilità di sopravvivere a un turno vale un mezzo, quindi il tempo di dim
 :::
 
 ::: esercizio Perché l'ampiezza è la radice [avanzato]
-Spiegare perché la fluttuazione attorno al valore stazionario abbia ampiezza pari alla radice di quel valore, e che cosa implica per le concentrazioni chimiche.
+Spiegare perché in una soluzione la fluttuazione attorno al valore stazionario abbia ampiezza pari alla radice di quel valore, e che cosa implica per le concentrazioni chimiche.
 >>> soluzione
-Perché l'uscita di ciascun dado è un evento indipendente con probabilità fissa, quindi il numero di uscite per turno segue una distribuzione binomiale, il cui scarto tipo vale la radice del prodotto fra numero di prove e probabilità.
+Perché l'arrivo e la scomparsa di ciascuna molecola sono eventi indipendenti con probabilità fissa, quindi il numero di molecole presenti segue una distribuzione di Poisson, il cui scarto tipo vale la radice della media. Con molte molecole l'ampiezza relativa diventa invisibile. Nei dadi gli ingressi sono fissi, quindi lo scarto è minore.
 :::

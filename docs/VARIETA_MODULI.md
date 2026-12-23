@@ -6,14 +6,14 @@ Il programma dei moduli chiede venti moduli per pianeta scritti per quel pianeta
 
 ## Quanto è grande il programma
 
-I 125 pianeti con moduli portano 2365 moduli e 2.870.554 parole, di cui 427.341 nell'autovalutazione (15%), con 8539 esercizi e domande di controllo, 19.004 sezioni e 102.890 minuti di lavoro dichiarati. Le 30 aree della galassia hanno tutte almeno un pianeta con moduli.
+I 125 pianeti con moduli portano 2365 moduli e 2.870.663 parole, di cui 427.379 nell'autovalutazione (15%), con 8539 esercizi e domande di controllo, 19.004 sezioni e 102.890 minuti di lavoro dichiarati. Le 30 aree della galassia hanno tutte almeno un pianeta con moduli.
 
 | Disciplina | Pianeti | Moduli | Parole | Autovalutazione | Esercizi | Concetti distinti |
 |---|---:|---:|---:|---:|---:|---:|
 | Matematica | 25 | 450 | 559.260 | 14% | 1702 | 466 |
 | Fisica | 40 | 720 | 895.564 | 14% | 2658 | 597 |
 | Chimica | 25 | 497 | 571.890 | 15% | 1639 | 437 |
-| Biologia | 35 | 698 | 843.840 | 17% | 2540 | 711 |
+| Biologia | 35 | 698 | 843.949 | 17% | 2540 | 711 |
 
 ## Nessun pianeta scritto come un altro
 
@@ -125,7 +125,7 @@ Parole del modulo più corto e del più lungo nell'ultima colonna.
 | 79. Elementi e molecole della vita nello spazio | Biologia | 20 | 18 | 22.467 | 16% | 87 | 20 | 19 | 605 / 1862 |
 | 80. Meteoriti, comete e campioni di asteroidi | Biologia | 20 | 18 | 22.624 | 16% | 87 | 20 | 19 | 564 / 1750 |
 | 81. Chiralità e omochiralità | Biologia | 20 | 18 | 24.889 | 17% | 71 | 24 | 19 | 740 / 2299 |
-| 82. Miller-Urey e la sintesi prebiotica | Biologia | 20 | 18 | 22.462 | 16% | 71 | 24 | 19 | 777 / 1689 |
+| 82. Miller-Urey e la sintesi prebiotica | Biologia | 20 | 18 | 22.571 | 16% | 71 | 24 | 19 | 783 / 1689 |
 | 83. Energia, enzimi e catalisi | Biologia | 20 | 18 | 22.884 | 17% | 71 | 30 | 19 | 868 / 1967 |
 | 84. Sorgenti idrotermali e metabolismo primordiale | Biologia | 20 | 18 | 22.424 | 17% | 71 | 26 | 19 | 637 / 1877 |
 | 85. Il mondo a RNA | Biologia | 20 | 18 | 22.340 | 15% | 71 | 25 | 19 | 698 / 1882 |

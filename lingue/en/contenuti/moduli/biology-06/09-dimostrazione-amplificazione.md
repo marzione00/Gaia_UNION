@@ -101,11 +101,11 @@ To get from 10 per cent to 99 per cent the logistic part slows down, and the com
 
 | Transition | Characteristic times |
 |---|---|
-| da 0.001 % a 0.1 % | 4.61 |
-| da 0.1 % a 10 % | 4.61 |
-| da 10 % a 90 % | 3.02 |
-| da 90 % a 99 % | 1.22 |
-| da 0.1 % a 99 % | 8.86 |
+| 0.001 % to 0.1 % | 4.61 |
+| 0.1 % to 10 % | 4.61 |
+| 10 % to 90 % | 3.02 |
+| 90 % to 99 % | 1.22 |
+| 0.1 % to 99 % | 8.86 |
 
 The last row is the result the lesson is after: an excess of a thousandth becomes almost total in less than nine characteristic times.
 

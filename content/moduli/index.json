@@ -4320,8 +4320,8 @@
      "I moduli partono dall'ipotesi di Oparin e Haldane e dall'esperimento di Miller con il suo riesame moderno, passano alla composizione dell'atmosfera primitiva e alle vie di sintesi degli amminoacidi, delle basi azotate e degli zuccheri, poi al problema dei nucleotidi e alla chimica cianosolfidica. La seconda metà riguarda l'accumulo: il bilancio fra produzione e decomposizione, la fragilità del ribosio, gli ambienti che concentrano. Chiudono il percorso quattordici problemi distribuiti su tre livelli."
     ]
    },
-   "parole": 22462,
-   "autovalutazione": 3655,
+   "parole": 22571,
+   "autovalutazione": 3693,
    "moduli": [
     {
      "id": "m01",
@@ -4437,8 +4437,8 @@
      "tipo": "esperimento",
      "livello": "base",
      "minuti": 45,
-     "parole": 892,
-     "autovalutazione": 135,
+     "parole": 953,
+     "autovalutazione": 153,
      "esercizi": 3,
      "sezioni": [
       "procedura",
@@ -4686,8 +4686,8 @@
      "tipo": "stima",
      "livello": "applica",
      "minuti": 40,
-     "parole": 777,
-     "autovalutazione": 136,
+     "parole": 816,
+     "autovalutazione": 156,
      "esercizi": 3,
      "sezioni": [
       "perche",
@@ -4754,7 +4754,7 @@
      "tipo": "ponte",
      "livello": "approfondisci",
      "minuti": 40,
-     "parole": 936,
+     "parole": 943,
      "autovalutazione": 162,
      "esercizi": 3,
      "sezioni": [
@@ -4785,7 +4785,7 @@
      "tipo": "cronaca",
      "livello": "base",
      "minuti": 40,
-     "parole": 1246,
+     "parole": 1247,
      "autovalutazione": 137,
      "esercizi": 3,
      "sezioni": [
@@ -4856,7 +4856,7 @@
      "tipo": "relazione",
      "livello": "approfondisci",
      "minuti": 45,
-     "parole": 1314,
+     "parole": 1315,
      "autovalutazione": 158,
      "esercizi": 3,
      "sezioni": [

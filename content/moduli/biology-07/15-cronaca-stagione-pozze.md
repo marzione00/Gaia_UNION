@@ -44,11 +44,11 @@ Le misure di questa fase servono a stimare le costanti del modello.
 | volume | 240 m³ |
 | tempo di ricambio | 300 giorni |
 | cianuro stazionario | 26 µmol/L |
-| cianuro nell'immissario | 44 µmol/L |
+| cianuro nell'immissario | 35 µmol/L |
 
 Dal confronto fra le ultime due righe si ricava la perdita: se l'unica uscita fosse il ricambio, la concentrazione nella pozza eguaglierebbe quella dell'immissario.
 
-Il rapporto 26 su 44 indica che circa il quaranta per cento del cianuro in arrivo si decompone prima di uscire, e questo fornisce una stima indipendente della costante di idrolisi.
+Il rapporto 26 su 35 indica che circa un quarto del cianuro in arrivo si decompone prima di uscire, e questo fornisce una stima indipendente della costante di idrolisi.
 
 ## L'asciugatura {#asciugatura}
 
@@ -91,11 +91,11 @@ La concentrazione massima si ottiene annullando la derivata:
 
 $$c_{\max} = \frac{e - k_1}{k_2} .$$
 
-Con i valori stimati dalla campagna, $e = 0{,}0039$ giorni⁻¹, $k_1 = 0{,}00095$ giorni⁻¹ e $k_2 = 7{,}4$ litri per mole al giorno, si ottiene
+Con i valori stimati dalla campagna, $e = 0{,}0085$ giorni⁻¹, $k_1 = 0{,}00095$ giorni⁻¹ e $k_2 = 18$ litri per mole al giorno, si ottiene
 
-$$c_{\max} = \frac{0{,}0039 - 0{,}00095}{7{,}4} = 4{,}0\times10^{-4} \ \text{mol/L} ,$$
+$$c_{\max} = \frac{0{,}0085 - 0{,}00095}{18} = 4{,}2\times10^{-4} \ \text{mol/L} ,$$
 
-cioè quattrocento micromoli per litro, esattamente il massimo osservato.
+cioè quattrocentoventi micromoli per litro, a pochi punti percentuali dal massimo osservato.
 
 L'accordo fra il modello a tre termini e la misura è il risultato principale della quarta stagione.
 

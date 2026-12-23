@@ -130,11 +130,11 @@ Lo strumento misura quello che gli arriva, e quello che gli arriva dipende da ci
 | concentrazione | 91 % | media |
 | derivatizzazione | 84 % | media |
 | iniezione | 99 % | bassa |
-| complessivo | 54 % | alta |
+| complessivo | 53 % | alta |
 
 La seconda riga è il collo di bottiglia, e la sua variabilità è il motivo per cui lo standard interno va aggiunto prima di quel passaggio invece che dopo.
 
-Il recupero complessivo del cinquantaquattro per cento significa che quasi metà del campione si perde lungo la catena, e che senza correzione tutte le concentrazioni risulterebbero quasi dimezzate.
+Il recupero complessivo del cinquantatré per cento significa che quasi metà del campione si perde lungo la catena, e che senza correzione tutte le concentrazioni risulterebbero quasi dimezzate.
 
 Il laboratorio verifica il recupero una volta al mese con un campione sintetico a composizione nota, e nelle quattro stagioni il valore è oscillato fra il quarantotto e il sessantuno per cento.
 

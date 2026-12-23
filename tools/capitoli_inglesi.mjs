@@ -26,7 +26,7 @@ const frase=t=>{const k=t.trim();if(P[k]!==undefined)return t.replace(k,P[k]);if
 const ignote=()=>[...sconosciute];
 const parole=t=>/[A-Za-zà-ÿ]{3,}/.test(mask(t)[0].replace(/#\d+/g,' '));
 /** Parole di una o due lettere: una riga che ha soltanto queste e formule non arriva a chi traduce. */
-const BREVI=[[/^Si ha(?![\wà-ÿ])/,'We have'],[/(?<![\wà-ÿ])[Ss]i ha(?![\wà-ÿ])/g,'we have'],[/^Da(?= #)/,'From'],[/^Se(?= #)/,'If'],[/^È(?![\wà-ÿ])/,'It is'],[/(?<![\wà-ÿ.])ed?(?![\wà-ÿ.])/g,'and'],[/(?<![\wà-ÿ])o(?![\wà-ÿ])/g,'or'],[/(?<![\wà-ÿ])se(?= #)/g,'if'],[/(?<![\wà-ÿ])a(?= #)/g,'at'],[/^da(?= \d)/,'from'],[/(?<=^from [\d,.]+ )a(?= \d)/,'to'],[/(?<![\wà-ÿ])sì(?![\wà-ÿ])/g,'yes'],[/(?<![\wà-ÿ])è(?= #)/g,'is']];
+const BREVI=[[/(?<=\| *)da ([\d#−+][^|]*?) a (?=[\d#−+])/g,'$1 to '],[/^Si ha(?![\wà-ÿ])/,'We have'],[/(?<![\wà-ÿ])[Ss]i ha(?![\wà-ÿ])/g,'we have'],[/^Da(?= #)/,'From'],[/^Se(?= #)/,'If'],[/^È(?![\wà-ÿ])/,'It is'],[/(?<![\wà-ÿ.])ed?(?![\wà-ÿ.])/g,'and'],[/(?<![\wà-ÿ])o(?![\wà-ÿ])/g,'or'],[/(?<![\wà-ÿ])se(?= #)/g,'if'],[/(?<![\wà-ÿ])a(?= #)/g,'at'],[/^da(?= \d)/,'from'],[/(?<=^from [\d,.]+ )a(?= \d)/,'to'],[/(?<![\wà-ÿ])sì(?![\wà-ÿ])/g,'yes'],[/(?<![\wà-ÿ])è(?= #)/g,'is']];
 /** I segni con cui l'elenco dice di che testo si tratta: chi traduce può lasciarli, nel file non entrano. */
 const SEGNO=/^\[(?:tit|blocco|fig|sottotitolo|fonti|angolo)\] /;
 const numeri=t=>t.replace(/(\d),(?=\d)/g,'$1.').replace(/(\d{2,3}) (?=\d{3}(?!\d))/g,'$1,');
