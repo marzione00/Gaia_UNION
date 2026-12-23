@@ -2192,13 +2192,13 @@
     "angolo": "Un pianeta gelido attorno a una nana rossa debolissima, dove il cielo è sempre scuro abbastanza da osservare e dove la colonia tiene un'antenna puntata sulle nubi molecolari, perché gli elementi e le molecole di cui è fatta la vita si contano meglio da lontano che da vicino",
     "filo": [
      "B-04 gira a 0,1399 unità astronomiche da una nana rossa che emette lo 0,72 per cento della luce del Sole, quindi riceve il 37 per cento della radiazione che arriva sulla Terra. L'anno dura 40 giorni terrestri e il giorno 18,0 ore. L'aria pesa 0,557 bar ed è per il 92,2 per cento anidride carbonica; la temperatura media vale −46,3 gradi. La gravità è forte, 11,97 metri al secondo quadrato, cioè 1,221 volte quella terrestre, perché il pianeta ha una massa di 1,82 volte quella della Terra.",
-     "La colonia Portus Verdumar è nata attorno a un osservatorio. Una stella fredda illumina poco e disturba poco: il cielo resta scuro, l'atmosfera è tenue e il pianeta ruota lentamente, quindi le osservazioni lunghe sono facili. L'antenna da dodici metri dell'avamposto osserva le nubi molecolari del braccio vicino da undici anni.",
+     "La colonia Portus Verdumar è nata attorno a un osservatorio. Una stella fredda illumina poco e disturba poco: il cielo resta scuro, l'atmosfera è tenue e il vapore acqueo è quasi assente, quindi le osservazioni lunghe sono facili. L'antenna da dodici metri dell'avamposto osserva le nubi molecolari del braccio vicino da undici anni.",
      "La domanda che il capitolo affronta nasce da lì. Le molecole di cui la vita è fatta esistono nello spazio, in nubi fredde e rarefatte dove la chimica dovrebbe essere impossibile, e arrivano sui pianeti con la polvere e i meteoriti. Capire quali esistano, come si formino e quante ne arrivino è il primo passo per capire con che cosa un pianeta comincia.",
      "I moduli partono dagli elementi e dalla loro origine, dal Big Bang alle stelle alle esplosioni, e passano alle abbondanze cosmiche e al mezzo interstellare. Seguono la spettroscopia, che permette di riconoscere una molecola a migliaia di anni luce, la chimica a dieci kelvin, i ghiacci sui grani di polvere, le molecole complesse e quelle trovate nei meteoriti. In fondo quattordici problemi su tre livelli permettono di verificare che cosa si è capito."
     ]
    },
-   "parole": 22227,
-   "autovalutazione": 3617,
+   "parole": 22467,
+   "autovalutazione": 3639,
    "moduli": [
     {
      "id": "m01",
@@ -2207,8 +2207,8 @@
      "tipo": "capitolo",
      "livello": "base",
      "minuti": 55,
-     "parole": 1802,
-     "autovalutazione": 179,
+     "parole": 1862,
+     "autovalutazione": 192,
      "esercizi": 4,
      "sezioni": [
       "classi",
@@ -2243,8 +2243,8 @@
      "tipo": "capitolo",
      "livello": "applica",
      "minuti": 50,
-     "parole": 1815,
-     "autovalutazione": 200,
+     "parole": 1819,
+     "autovalutazione": 201,
      "esercizi": 4,
      "sezioni": [
       "conto",
@@ -2279,7 +2279,7 @@
      "tipo": "capitolo",
      "livello": "approfondisci",
      "minuti": 55,
-     "parole": 1594,
+     "parole": 1610,
      "autovalutazione": 157,
      "esercizi": 4,
      "sezioni": [
@@ -2318,7 +2318,7 @@
      "tipo": "esperimento",
      "livello": "base",
      "minuti": 45,
-     "parole": 1097,
+     "parole": 1110,
      "autovalutazione": 161,
      "esercizi": 4,
      "sezioni": [
@@ -2351,7 +2351,7 @@
      "tipo": "dati",
      "livello": "applica",
      "minuti": 45,
-     "parole": 1167,
+     "parole": 1182,
      "autovalutazione": 175,
      "esercizi": 4,
      "sezioni": [
@@ -2384,7 +2384,7 @@
      "tipo": "analogia",
      "livello": "base",
      "minuti": 40,
-     "parole": 1097,
+     "parole": 1106,
      "autovalutazione": 175,
      "esercizi": 4,
      "sezioni": [
@@ -2416,7 +2416,7 @@
      "tipo": "errore",
      "livello": "applica",
      "minuti": 45,
-     "parole": 1083,
+     "parole": 1086,
      "autovalutazione": 168,
      "esercizi": 4,
      "sezioni": [
@@ -2449,7 +2449,7 @@
      "tipo": "dialogo",
      "livello": "applica",
      "minuti": 40,
-     "parole": 1174,
+     "parole": 1183,
      "autovalutazione": 169,
      "esercizi": 4,
      "sezioni": [
@@ -2482,7 +2482,7 @@
      "tipo": "dimostrazione",
      "livello": "approfondisci",
      "minuti": 50,
-     "parole": 612,
+     "parole": 627,
      "autovalutazione": 127,
      "esercizi": 4,
      "sezioni": [
@@ -2513,7 +2513,7 @@
      "tipo": "caso",
      "livello": "applica",
      "minuti": 45,
-     "parole": 1300,
+     "parole": 1308,
      "autovalutazione": 171,
      "esercizi": 4,
      "sezioni": [
@@ -2547,7 +2547,7 @@
      "tipo": "strumento",
      "livello": "applica",
      "minuti": 40,
-     "parole": 1072,
+     "parole": 1078,
      "autovalutazione": 158,
      "esercizi": 4,
      "sezioni": [
@@ -2581,7 +2581,7 @@
      "tipo": "stima",
      "livello": "applica",
      "minuti": 45,
-     "parole": 1330,
+     "parole": 1354,
      "autovalutazione": 157,
      "esercizi": 4,
      "sezioni": [
@@ -2615,8 +2615,8 @@
      "tipo": "scoperta",
      "livello": "base",
      "minuti": 40,
-     "parole": 1071,
-     "autovalutazione": 131,
+     "parole": 1083,
+     "autovalutazione": 132,
      "esercizi": 3,
      "sezioni": [
       "prime",
@@ -2647,8 +2647,8 @@
      "tipo": "ponte",
      "livello": "approfondisci",
      "minuti": 50,
-     "parole": 991,
-     "autovalutazione": 191,
+     "parole": 998,
+     "autovalutazione": 193,
      "esercizi": 4,
      "sezioni": [
       "collegamento",
@@ -2712,7 +2712,7 @@
      "tipo": "glossario",
      "livello": "base",
      "minuti": 30,
-     "parole": 704,
+     "parole": 706,
      "autovalutazione": 123,
      "esercizi": 3,
      "sezioni": [
@@ -2759,8 +2759,8 @@
      "tipo": "relazione",
      "livello": "approfondisci",
      "minuti": 50,
-     "parole": 1199,
-     "autovalutazione": 191,
+     "parole": 1226,
+     "autovalutazione": 193,
      "esercizi": 4,
      "sezioni": [
       "oggetto",
@@ -2794,8 +2794,8 @@
      "tipo": "limiti",
      "livello": "approfondisci",
      "minuti": 45,
-     "parole": 924,
-     "autovalutazione": 174,
+     "parole": 926,
+     "autovalutazione": 176,
      "esercizi": 4,
      "sezioni": [
       "bene",
@@ -2828,7 +2828,7 @@
      "tipo": "sintesi",
      "livello": "base",
      "minuti": 30,
-     "parole": 736,
+     "parole": 743,
      "autovalutazione": 158,
      "esercizi": 3,
      "sezioni": [
@@ -2869,8 +2869,8 @@
      "tipo": "problemi",
      "livello": "applica",
      "minuti": 60,
-     "parole": 604,
-     "autovalutazione": 483,
+     "parole": 605,
+     "autovalutazione": 484,
      "esercizi": 14,
      "sezioni": [
       "dati",

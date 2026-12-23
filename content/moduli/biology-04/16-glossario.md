@@ -16,7 +16,7 @@ fonti: IUPAC, Compendium of Chemical Terminology (Gold Book), voci «abundance»
 
 **Nucleosintesi stellare.** La formazione dei nuclei nelle stelle, per fusione, fino al ferro.
 
-**Nucleosintesi esplosiva.** La formazione dei nuclei più pesanti del ferro in supernove e fusioni di stelle di neutroni.
+**Nucleosintesi esplosiva.** La formazione di molti dei nuclei più pesanti del ferro in supernove e fusioni di stelle di neutroni.
 
 **Metallicità.** In astronomia, l'abbondanza di tutti gli elementi più pesanti dell'elio. Cresce nel tempo man mano che le stelle restituiscono materiale.
 

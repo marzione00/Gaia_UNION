@@ -2,14 +2,14 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.870.017 parole, di cui 427.224 negli esercizi e nelle domande di autovalutazione (15%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.870.257 parole, di cui 427.246 negli esercizi e nelle domande di autovalutazione (15%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | 76. Che cos'è la vita | 20 | 18 | 6 | 22.963 | 18% | 87 | 895 |
 | 77. Cellule, scala e superficie | 20 | 18 | 6 | 22.745 | 17% | 87 | 895 |
 | 78. Membrane e protocellule | 20 | 18 | 6 | 22.532 | 16% | 87 | 895 |
-| 79. Elementi e molecole della vita nello spazio | 20 | 18 | 6 | 22.227 | 16% | 87 | 900 |
+| 79. Elementi e molecole della vita nello spazio | 20 | 18 | 6 | 22.467 | 16% | 87 | 900 |
 | 80. Meteoriti, comete e campioni di asteroidi | 20 | 18 | 6 | 22.477 | 16% | 87 | 900 |
 | 81. Chiralità e omochiralità | 20 | 18 | 6 | 24.739 | 17% | 71 | 895 |
 | 82. Miller-Urey e la sintesi prebiotica | 20 | 18 | 6 | 22.462 | 16% | 71 | 900 |
@@ -227,26 +227,26 @@ Concetti: elementi della vita; abbondanze cosmiche; nucleosintesi primordiale; n
 
 | N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
 |---:|---|---|---|---:|---:|---:|---|
-| 01 | Da dove vengono gli atomi | Capitolo di campo | Base | 55 | 1802 | 179 | Portus Verdumar |
-| 02 | Le abbondanze e il mezzo interstellare | Capitolo di campo | Applica | 50 | 1815 | 200 | base delle stazioni |
-| 03 | Riconoscere molecole a mille anni luce | Capitolo di campo | Approfondisci | 55 | 1594 | 157 | base delle stazioni |
-| 04 | Uno spettroscopio con un disco | Esperimento sul campo | Base | 45 | 1097 | 161 | Domus vitreae Verlo |
-| 05 | Il censimento delle molecole interstellari | Lettura di dati | Applica | 45 | 1167 | 175 | Bolis Rilo |
-| 06 | Lo spettro come impronta | Analogia guidata | Base | 40 | 1097 | 175 | Arenae Alos |
-| 07 | La glicina che non c'era | Errore del colono | Applica | 45 | 1083 | 168 | Observatorium Arse |
-| 08 | Come può esserci chimica a dieci kelvin | Dialogo | Applica | 40 | 1174 | 169 | Statio tempestatum Riten |
-| 09 | Da dove vengono le righe rotazionali | Dimostrazione | Approfondisci | 50 | 612 | 127 | Monolithus Tonler |
-| 10 | I ghiacci sui grani | Caso della colonia | Applica | 45 | 1300 | 171 | Spelunca Norler |
-| 11 | L'antenna dell'avamposto | Biografia di uno strumento | Applica | 40 | 1072 | 158 | Excubitorium Rane |
-| 12 | Quanta materia organica arriva dal cielo | Stima di Fermi | Applica | 45 | 1330 | 157 | Lapis Giter |
-| 13 | Le prime molecole viste nello spazio | Storia di una scoperta | Base | 40 | 1071 | 131 | Cippus Silbe |
-| 14 | La fabbrica degli elementi | Ponte fra discipline | Approfondisci | 50 | 991 | 191 | Crater Zarin |
+| 01 | Da dove vengono gli atomi | Capitolo di campo | Base | 55 | 1862 | 192 | Portus Verdumar |
+| 02 | Le abbondanze e il mezzo interstellare | Capitolo di campo | Applica | 50 | 1819 | 201 | base delle stazioni |
+| 03 | Riconoscere molecole a mille anni luce | Capitolo di campo | Approfondisci | 55 | 1610 | 157 | base delle stazioni |
+| 04 | Uno spettroscopio con un disco | Esperimento sul campo | Base | 45 | 1110 | 161 | Domus vitreae Verlo |
+| 05 | Il censimento delle molecole interstellari | Lettura di dati | Applica | 45 | 1182 | 175 | Bolis Rilo |
+| 06 | Lo spettro come impronta | Analogia guidata | Base | 40 | 1106 | 175 | Arenae Alos |
+| 07 | La glicina che non c'era | Errore del colono | Applica | 45 | 1086 | 168 | Observatorium Arse |
+| 08 | Come può esserci chimica a dieci kelvin | Dialogo | Applica | 40 | 1183 | 169 | Statio tempestatum Riten |
+| 09 | Da dove vengono le righe rotazionali | Dimostrazione | Approfondisci | 50 | 627 | 127 | Monolithus Tonler |
+| 10 | I ghiacci sui grani | Caso della colonia | Applica | 45 | 1308 | 171 | Spelunca Norler |
+| 11 | L'antenna dell'avamposto | Biografia di uno strumento | Applica | 40 | 1078 | 158 | Excubitorium Rane |
+| 12 | Quanta materia organica arriva dal cielo | Stima di Fermi | Applica | 45 | 1354 | 157 | Lapis Giter |
+| 13 | Le prime molecole viste nello spazio | Storia di una scoperta | Base | 40 | 1083 | 132 | Cippus Silbe |
+| 14 | La fabbrica degli elementi | Ponte fra discipline | Approfondisci | 50 | 998 | 193 | Crater Zarin |
 | 15 | L'antenna che ascoltava sé stessa | Cronaca della colonia | Applica | 40 | 855 | 169 | Excubitorium Tomo |
-| 16 | Glossario della chimica cosmica | Glossario ragionato | Base | 30 | 704 | 123 | Terebra Mirin |
-| 17 | L'inventario organico del sistema | Relazione di campo | Approfondisci | 50 | 1199 | 191 | Castrum primae expeditionis |
-| 18 | I limiti della spettroscopia a distanza | Modello e limiti | Approfondisci | 45 | 924 | 174 | Saxum Zape |
-| 19 | Sintesi del capitolo | Sintesi | Base | 30 | 736 | 158 | Vena Oston |
-| 20 | Problemi sulle molecole dello spazio | Banca di problemi | Applica | 60 | 604 | 483 | Naufragium Lopa |
+| 16 | Glossario della chimica cosmica | Glossario ragionato | Base | 30 | 706 | 123 | Terebra Mirin |
+| 17 | L'inventario organico del sistema | Relazione di campo | Approfondisci | 50 | 1226 | 193 | Castrum primae expeditionis |
+| 18 | I limiti della spettroscopia a distanza | Modello e limiti | Approfondisci | 45 | 926 | 176 | Saxum Zape |
+| 19 | Sintesi del capitolo | Sintesi | Base | 30 | 743 | 158 | Vena Oston |
+| 20 | Problemi sulle molecole dello spazio | Banca di problemi | Applica | 60 | 605 | 484 | Naufragium Lopa |
 
 ## 80. Meteoriti, comete e campioni di asteroidi
 

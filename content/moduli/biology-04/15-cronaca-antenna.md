@@ -46,7 +46,7 @@ Le verifiche procedettero per esclusione.
 
 Accendendo gli strumenti uno per volta, la fonte risultò essere l'oscillatore di un vecchio contatore di particelle, lasciato acceso in un armadio, la cui quarantunesima armonica cadeva a 97,0 gigahertz.
 
-La potenza irradiata era di qualche nanowatt, sufficiente a produrre un segnale cinquanta volte il rumore in un ricevitore progettato per rilevare microkelvin.
+La potenza irradiata era di qualche nanowatt, sufficiente a produrre un segnale cinquanta volte il rumore in un ricevitore progettato per rilevare millikelvin.
 
 ## Perché nessuno lo aveva notato prima {#prima}
 

@@ -40,11 +40,11 @@ con $v_{\text{esc}} = {{vesc|1}}$ chilometri al secondo e una velocità tipica a
 
 Il flusso complessivo risulta
 
-$$\Phi = 40\,000 \times \frac{7{,}60}{5{,}10} \times \frac{2{,}29}{2{,}3} \times 7{,}1 = 4{,}2\times10^{5} \ \text{t/anno} ,$$
+$$\Phi = 40\,000 \times \frac{7{,}60}{5{,}10} \times \frac{2{,}29}{1{,}87} \times 7{,}1 = 5{,}2\times10^{5} \ \text{t/anno} ,$$
 
-dove il rapporto fra i fattori gravitazionali è quasi unitario perché anche la Terra ha un'amplificazione simile.
+dove 1,87 è l'amplificazione della Terra, che ha una velocità di fuga di 11,2 chilometri al secondo.
 
-Il carbonio organico corrispondente vale fra 2,1 e 4,2 × 10⁴ tonnellate all'anno.
+Il carbonio organico corrispondente vale fra 2,6 e 5,2 × 10⁴ tonnellate all'anno.
 
 ## La sopravvivenza {#sopravvivenza}
 
@@ -62,15 +62,15 @@ I grani più piccoli si fermano in alto, dove la densità è bassa, e decelerano
 
 La distribuzione di massa della polvere ha un massimo attorno ai 200 micrometri, quindi la maggior parte della massa arriva nella classe peggiore.
 
-Pesando la tabella con la distribuzione di massa si ottiene una frazione sopravvissuta complessiva del nove per cento, quindi la consegna effettiva di carbonio organico vale fra 1,9 e 3,8 × 10³ tonnellate all'anno.
+Pesando la tabella con la distribuzione di massa si ottiene una frazione sopravvissuta complessiva del nove per cento, quindi la consegna effettiva di carbonio organico vale fra 2,3 e 4,7 × 10³ tonnellate all'anno.
 
 ## Il confronto con la superficie {#confronto}
 
 La cifra si valuta distribuendola sulla superficie del pianeta.
 
-Con $3\times10^{3}$ tonnellate all'anno su $7{,}60\times10^{8}$ chilometri quadrati si ottengono 3,9 chilogrammi per chilometro quadrato all'anno, cioè 3,9 milligrammi per metro quadrato.
+Con $3\times10^{3}$ tonnellate all'anno su $7{,}60\times10^{8}$ chilometri quadrati si ottengono 3,9 grammi per chilometro quadrato all'anno, cioè 3,9 microgrammi per metro quadrato.
 
-Il valore sembra piccolo e va integrato nel tempo: in cento milioni di anni diventano 390 chilogrammi per metro quadrato, cioè uno strato di materiale organico spesso mezzo metro se fosse accumulato senza degradarsi.
+Il valore sembra piccolo e va integrato nel tempo: in cento milioni di anni diventano 390 grammi per metro quadrato, cioè uno strato di materiale organico spesso meno di mezzo millimetro se fosse accumulato senza degradarsi.
 
 La degradazione, però, c'è. Il materiale organico esposto alla radiazione della stella e all'ossidazione si distrugge con tempi caratteristici di migliaia di anni in superficie.
 
@@ -84,13 +84,13 @@ Le condriti carbonacee contengono amminoacidi in concentrazioni misurate fra die
 
 La varietà è l'argomento decisivo contro la contaminazione: una contaminazione terrestre produrrebbe i venti amminoacidi delle proteine, mentre le condriti ne contengono decine che la biologia non usa.
 
-Con una concentrazione di 30 parti per milione e una consegna organica di $3\times10^{3}$ tonnellate all'anno, gli amminoacidi consegnati valgono
+Con 30 parti per milione in una condrite che contiene il tre per cento di carbonio organico, gli amminoacidi sono un millesimo della materia organica, e su una consegna di $3\times10^{3}$ tonnellate all'anno valgono
 
-$$M = 3\times10^{9} \times 30\times10^{-6} = 9{,}0\times10^{4} \ \text{g/anno} = 90 \ \text{kg/anno} .$$
+$$M = 3\times10^{9} \times \frac{30\times10^{-6}}{0{,}03} = 3{,}0\times10^{6} \ \text{g/anno} = 3\,000 \ \text{kg/anno} .$$
 
-Novanta chilogrammi all'anno su un pianeta intero sono pochissimi: distribuiti sulla superficie danno $1{,}2\times10^{-7}$ grammi per metro quadrato all'anno.
+Tre tonnellate all'anno su un pianeta intero sono pochissime: distribuite sulla superficie danno $3{,}9\times10^{-9}$ grammi per metro quadrato all'anno.
 
-In cento milioni di anni diventano 12 grammi per metro quadrato, che in uno strato d'acqua profondo un metro darebbero una concentrazione di $1{,}6\times10^{-4}$ moli per litro.
+In cento milioni di anni diventano 0,39 grammi per metro quadrato, che in uno strato d'acqua profondo un metro darebbero una concentrazione di $5{,}2\times10^{-6}$ moli per litro.
 
 ## Il controllo {#controllo}
 
@@ -98,7 +98,7 @@ Dag Sørensen chiede sempre tre controlli, e il secondo cambia il risultato.
 
 **Il primo riguarda il flusso di polvere.** Il valore terrestre ha un'incertezza di un fattore due, e la correzione per la distanza dalla stella ne ha una maggiore, perché la distribuzione di polvere in questo sistema è nota male.
 
-**Il secondo riguarda l'accumulo.** Il conto presuppone che tutto quello che arriva resti. In realtà il materiale organico si distrugge, e il suo tempo di residenza in superficie è di qualche migliaio di anni. La concentrazione stazionaria, invece di quella accumulata, vale $1{,}6\times10^{-4} \times 3\,000/10^{8} = 4{,}8\times10^{-9}$ moli per litro.
+**Il secondo riguarda l'accumulo.** Il conto presuppone che tutto quello che arriva resti. In realtà il materiale organico si distrugge, e il suo tempo di residenza in superficie è di qualche migliaio di anni. La concentrazione stazionaria, invece di quella accumulata, vale $5{,}2\times10^{-6} \times 3\,000/10^{8} = 1{,}6\times10^{-10}$ moli per litro.
 
 **Il terzo riguarda la concentrazione locale.** Un valore medio planetario è privo di interesse, perché quello che conta è la concentrazione in un ambiente dove qualcosa possa succedere. Un bacino chiuso che raccolga il dilavamento di mille chilometri quadrati concentra di un fattore mille.
 
@@ -123,9 +123,9 @@ La frazione che sopravvive, però, è piccolissima: un impatto a dieci chilometr
 | 1 km | 1,0×10¹² | 3,1×10¹⁰ | 0,01 % | 3,1×10⁶ |
 | 10 km | 1,0×10¹⁵ | 3,1×10¹³ | sotto 10⁻⁶ | sotto 3×10⁷ |
 
-La colonna della frazione sopravvissuta cala più rapidamente di quanto la massa cresca, quindi i corpi grandi sono inefficienti.
+La frazione sopravvissuta cala al crescere della massa, quindi il carbonio consegnato cresce molto meno di quello portato, e i corpi grandi sono inefficienti.
 
-Tenendo conto della frequenza degli impatti, che cala approssimativamente con il cubo del diametro, il contributo integrato dei corpi grandi risulta confrontabile con quello della polvere, e molto più irregolare.
+Tenendo conto della frequenza degli impatti, che cala approssimativamente con il cubo del diametro, il contributo integrato dei corpi grandi risulta minore di quello della polvere, e molto più irregolare.
 
 La conclusione del quaderno è che la polvere conta per la consegna continua e gli impatti per quella episodica, e che un ambiente che accumuli lentamente è favorito dalla prima.
 

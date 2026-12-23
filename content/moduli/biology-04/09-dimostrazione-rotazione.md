@@ -68,7 +68,7 @@ Il prodotto di un fattore crescente e di uno decrescente dà un massimo, e il li
 
 $$J_{\max} \approx \sqrt{\frac{k_BT}{2hcB}} - \frac{1}{2} .$$
 
-Per il monossido di carbonio, con $B = 1{,}931$ numeri d'onda per centimetro, a dieci kelvin si ottiene
+Per il monossido di carbonio, con $B = 1{,}931$ cm⁻¹, a dieci kelvin si ottiene
 
 $$J_{\max} = \sqrt{\frac{1{,}381\times10^{-23} \times 10}{2 \times 6{,}626\times10^{-34} \times 3\times10^{10} \times 1{,}931}} - 0{,}5 = \sqrt{1{,}80} - 0{,}5 = 0{,}84 ,$$
 
@@ -100,7 +100,7 @@ con $D$ la costante di distorsione centrifuga, tipicamente $10^{-6}$ volte $B$.
 
 L'effetto è piccolo per i primi livelli e cresce con la quarta potenza di $J$, quindi diventa misurabile per le transizioni alte.
 
-La correzione spiega lo scarto dello 0,5 per cento che il modulo sui capitoli aveva trovato fra la frequenza calcolata e quella osservata del monossido di carbonio.
+Sulla prima riga del monossido di carbonio la correzione vale poche parti per milione, quindi lo scarto dello 0,5 per cento trovato nel terzo modulo ha un'altra causa: la vibrazione di punto zero, che allunga in media il legame rispetto alla distanza di equilibrio.
 
 Per le identificazioni, la distorsione centrifuga è una risorsa: due molecole con costanti rotazionali simili hanno distorsioni diverse, quindi le loro successioni di righe divergono alle alte frequenze.
 

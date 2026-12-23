@@ -40,13 +40,13 @@ La successione è la firma: misurando la spaziatura si ricava il momento d'inerz
 
 Il monossido di carbonio è la molecola più usata per tracciare le nubi, dopo l'idrogeno molecolare che è quasi invisibile.
 
-Il suo momento d'inerzia vale $1{,}45\times10^{-46}$ chilogrammi per metro quadrato, quindi
+Il suo momento d'inerzia vale $1{,}45\times10^{-46}$ kg·m², quindi
 
 $$\frac{2B}{h} = \frac{h}{4\pi^2 I} = \frac{6{,}626\times10^{-34}}{4\pi^2 \times 1{,}45\times10^{-46}} = 1{,}158\times10^{11} \ \text{Hz} ,$$
 
 cioè 115,8 gigahertz.
 
-La riga osservata, la transizione da $J=1$ a $J=0$, sta a 115,271 gigahertz, e lo scarto dello 0,5 per cento rispetto al conto deriva dall'approssimazione di rotatore rigido.
+La riga osservata, la transizione da $J=1$ a $J=0$, sta a 115,271 gigahertz, e lo scarto dello 0,5 per cento rispetto al conto deriva dalla vibrazione di punto zero, che allunga in media il legame rispetto alla distanza di equilibrio usata qui.
 
 Le transizioni successive stanno a 230,5, 345,8, 461,0 gigahertz, cioè a multipli interi della prima, e la regolarità è ciò che rende l'identificazione sicura.
 
@@ -168,9 +168,9 @@ Il confronto con le osservazioni dà risultati molto diversi secondo la classe d
 | specie con 5-6 atomi | entro un fattore 10 |
 | specie con 7 atomi o più | sottostimate di 10-1 000 volte |
 | ioni | entro un fattore 3 |
-| specie contenenti zolfo | sottostimate di 10-100 volte |
+| specie contenenti zolfo | sovrastimate di 10-100 volte |
 
-Le ultime due righe sono i problemi aperti del campo.
+La quarta riga e l'ultima sono i problemi aperti del campo.
 
 **Le molecole grandi.** I modelli le producono soltanto nelle fasi calde, quando i ghiacci evaporano, e le osservazioni le trovano anche in nuclei freddi che non si sono mai scaldati.
 
@@ -178,7 +178,7 @@ Le ultime due righe sono i problemi aperti del campo.
 
 Fatima Al-Rashid considera il problema dello zolfo il più imbarazzante della disciplina, perché riguarda un elemento abbondante e un novantanove per cento mancante.
 
-## Perché i modelli sbagliano in un verso solo {#verso}
+## Perché sulle molecole grandi i modelli sbagliano in un verso solo {#verso}
 
 La sottostima sistematica delle molecole grandi ha una causa probabile.
 

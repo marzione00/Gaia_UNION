@@ -74,7 +74,7 @@ con $\alpha$ la polarizzabilità della molecola neutra e $\mu$ la massa ridotta.
 
 **Fatima.** Per addizione successiva di idrogeno: dall'ossigeno l'acqua, dal carbonio il metano, dall'azoto l'ammoniaca, dal monossido di carbonio la formaldeide e poi il metanolo.
 
-**Dag.** Queste quattro sono le componenti principali dei ghiacci interstellari, e il modulo sul caso riporta le loro proporzioni misurate.
+**Dag.** Queste sono fra le componenti principali dei ghiacci interstellari, e il modulo sul caso riporta le loro proporzioni misurate.
 
 ## Che cosa manca ancora {#manca}
 
@@ -98,7 +98,7 @@ con $\alpha$ la polarizzabilità della molecola neutra e $\mu$ la massa ridotta.
 
 **Fatima.** La povertà è una questione di confronto. Trecento specie sembrano molte rispetto a quello che ci si aspetta e sono pochissime rispetto alla chimica organica terrestre, che ne conta milioni.
 
-**Dag.** E sono quasi tutte piccole. La molecola interstellare più grande identificata con certezza ha una ventina di atomi, mentre una proteina ne ha migliaia.
+**Dag.** E sono quasi tutte piccole. Fullereni a parte, le molecole interstellari più grandi identificate con certezza hanno qualche decina di atomi, mentre una proteina ne ha migliaia.
 
 **Studente.** Quindi il freddo limita la dimensione.
 
@@ -128,7 +128,7 @@ con $\alpha$ la polarizzabilità della molecola neutra e $\mu$ la massa ridotta.
 
 **Studente.** E la vita usa quale di questi prodotti?
 
-**Fatima.** Nessuno direttamente. La vita usa amminoacidi, zuccheri e nucleotidi, e di questi soltanto gli amminoacidi compaiono nel materiale cosmico, nei meteoriti invece che nelle nubi.
+**Fatima.** Nessuno direttamente. La vita usa amminoacidi, zuccheri e nucleotidi, e di questi il materiale cosmico contiene gli amminoacidi, con tracce di zuccheri e di basi, nei meteoriti invece che nelle nubi.
 
 **Dag.** Il resto va costruito sul posto, ed è l'argomento dei capitoli seguenti.
 

@@ -454,5 +454,16 @@
  "in una dimensione": "in one dimension",
  "in tre": "in three",
  "liquido": "liquid",
- "cmc": "cmc"
+ "cmc": "cmc",
+ "calda": "hot",
+ "cielo": "sky",
+ "fredda": "cold",
+ "g/anno": "g/year",
+ "kg/anno": "kg/year",
+ "t/anno": "t/year",
+ "osservata": "observed",
+ "reale": "true",
+ "millikelvin": "millikelvins",
+ "velocità di distruzione per molecola": "destruction rate per molecule",
+ "velocità di formazione": "rate of formation"
 }

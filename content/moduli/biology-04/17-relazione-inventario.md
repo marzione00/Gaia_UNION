@@ -28,19 +28,19 @@ Il campo di meteoriti del settore orientale ha prodotto, in undici anni, 1 847 f
 | acondriti | 118 | 28 | sotto 0,01 % |
 | ferrose | 23 | 5 | tracce |
 
-Le condriti carbonacee sono il cinque per cento dei frammenti e contengono il novanta per cento del carbonio organico.
+Le condriti carbonacee sono il cinque per cento dei frammenti e contengono più dell'ottanta per cento del carbonio organico.
 
 L'analisi di dodici condriti carbonacee ha dato amminoacidi in concentrazioni fra 8 e 44 parti per milione, con cinquantasette specie identificate, di cui diciannove compaiono nelle proteine terrestri e trentotto no.
 
-Il rapporto fra le due famiglie, circa uno a due, è compatibile con quello misurato nelle condriti terrestri, e sostiene l'origine abiotica.
+Il rapporto fra le due famiglie, circa uno a due, è compatibile con quello misurato nelle condriti cadute sulla Terra, e sostiene l'origine abiotica.
 
 ## Seconda sorgente: la nube vicina {#nube}
 
-La nube osservata dall'antenna contiene le molecole che il modulo sui dati ha elencato, in abbondanze simili a quelle delle nubi terrestri di riferimento.
+La nube osservata dall'antenna contiene le molecole che il modulo sui dati ha elencato, in abbondanze simili a quelle delle nubi di riferimento osservate dalla Terra.
 
 La massa complessiva della nube, stimata dall'emissione del monossido di carbonio, vale $3{,}1\times10^{3}$ masse solari.
 
-Il carbonio organico corrispondente, con un'abbondanza relativa all'idrogeno di $10^{-6}$, vale circa 0,04 masse solari, cioè $8\times10^{25}$ chilogrammi.
+Il materiale organico corrispondente, con un'abbondanza relativa all'idrogeno di $10^{-6}$, vale circa 0,04 masse solari, cioè $8\times10^{28}$ chilogrammi.
 
 La cifra è enorme e irraggiungibile: la nube sta a 420 anni luce.
 
@@ -75,9 +75,9 @@ La relazione raccomanda di ripetere la misura in orbita, dove la sonda ha un rac
 | amminoacidi nelle carbonacee | 10-60 ppm | 8-44 ppm |
 | specie di amminoacidi | oltre 80 | 57 identificate |
 | metanolo nelle comete | 1-7 % | 2,1-3,8 % |
-| consegna di carbonio organico | 10⁴ t/anno sulla Terra | 3×10³ t/anno, qui |
+| consegna di carbonio organico | 3×10² t/anno sulla Terra | 3×10³ t/anno, qui |
 
-Le righe concordano entro i margini di incertezza, con una sola eccezione: il numero di specie di amminoacidi, minore qui, che la relazione attribuisce al numero di campioni analizzati invece che a una differenza reale.
+Le righe concordano entro i margini di incertezza, con due eccezioni: la consegna, dieci volte maggiore perché il pianeta sta molto più vicino alla stella, e il numero di specie di amminoacidi, minore qui, che la relazione attribuisce al numero di campioni analizzati invece che a una differenza reale.
 
 La conclusione è che la chimica organica di questo sistema è indistinguibile da quella del sistema solare, entro la precisione disponibile.
 
@@ -91,7 +91,7 @@ Quattro azioni.
 
 **Osservare la prossima cometa con il massimo di frequenze disponibili**, perché le chiome cometarie sono il materiale primitivo più accessibile.
 
-**Cercare il fosforo organico.** Nessuna delle analisi ha incluso i composti del fosforo, e la loro presenza nelle condriti terrestri è documentata. Il fosforo è il fattore limitante di cui il capitolo sulle abbondanze ha parlato.
+**Cercare il fosforo organico.** Nessuna delle analisi ha incluso i composti del fosforo, e la loro presenza nelle condriti terrestri è documentata. Il fosforo è il fattore limitante di cui il modulo sulle abbondanze ha parlato.
 
 L'ultima raccomandazione è quella che Fatima Al-Rashid considera prioritaria, perché riempirebbe l'unica casella vuota dell'inventario.
 
@@ -101,14 +101,14 @@ La relazione include un bilancio complessivo del carbonio di {{pianeta}}, per co
 
 | Serbatoio | Massa di carbonio (kg) | Forma |
 |---|---|---|
-| atmosfera | 2,1×10¹⁸ | anidride carbonica |
+| atmosfera | 9,1×10¹⁷ | anidride carbonica |
 | carbonati nella crosta | 8×10¹⁹ | minerali |
 | carbonio nei silicati profondi | 10²¹ (stima) | disciolto |
 | ghiacci superficiali | 3×10¹⁵ | anidride carbonica solida |
 | materia organica meteoritica accumulata | 10⁹ (stima) | varia |
 | consegna annua | 3×10⁶ | organica |
 
-L'ultima riga è dodici ordini di grandezza sotto la prima, e questo mette la consegna esterna nella giusta prospettiva.
+L'ultima riga è più di undici ordini di grandezza sotto la prima, e questo mette la consegna esterna nella giusta prospettiva.
 
 La materia organica consegnata è irrilevante per il bilancio del carbonio, e resta importante per la chimica, perché arriva già in forme complesse che il pianeta non produrrebbe.
 
@@ -128,16 +128,16 @@ Ridurre un chilogrammo di carbonio dall'anidride carbonica costa, con il process
 
 Estrarlo da una condrite richiede la raccolta, il trasporto e l'estrazione con solventi, per un totale stimato in 180 chilowattora per chilogrammo.
 
-La via meteoritica è quindi cinque volte più costosa, e il suo valore resta scientifico.
+La via meteoritica è quindi da cinque a sei volte più costosa, e il suo valore resta scientifico.
 
 La relazione raccomanda di conservare integre tutte le condriti carbonacee raccolte, invece di usarle come materia prima, e il consiglio di colonia ha adottato la raccomandazione nel nono anno.
 
 ## Domande {#esercizi}
 
 ::: esercizio Il cinque per cento [medio]
-Perché le condriti carbonacee, che sono il cinque per cento dei frammenti, contengono il novanta per cento del carbonio organico?
+Perché le condriti carbonacee, che sono il cinque per cento dei frammenti, contengono più dell'ottanta per cento del carbonio organico?
 >>> soluzione
-Perché la loro concentrazione di carbonio organico, fra l'uno e mezzo e il tre e mezzo per cento, è da venti a cento volte maggiore di quella delle condriti ordinarie.
+Perché la loro concentrazione di carbonio organico, fra l'uno e mezzo e il tre e mezzo per cento, è da quindici a oltre cento volte maggiore di quella delle condriti ordinarie.
 :::
 
 ::: esercizio Il rapporto fra le famiglie [avanzato]

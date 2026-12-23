@@ -46,7 +46,7 @@ Tre ostacoli determinano quali elementi si formino e in quali quantità.
 
 **I nuclei instabili.** L'assenza di nuclei stabili con cinque e con otto nucleoni blocca la catena di addizione, e il blocco è superato soltanto dal processo a tre corpi che produce carbonio.
 
-**I tempi.** Una stella massiccia brucia idrogeno per milioni di anni, elio per centomila, carbonio per secoli, silicio per giorni. Le fasi finali sono così brevi che gli elementi prodotti dipendono da quanto materiale riesce a essere mescolato verso l'esterno prima dell'esplosione.
+**I tempi.** Una stella massiccia brucia idrogeno per milioni di anni, elio per centinaia di migliaia, carbonio per secoli, silicio per giorni. Le fasi finali sono così brevi che gli elementi prodotti dipendono da quanto materiale riesce a essere mescolato verso l'esterno prima dell'esplosione.
 
 ## Le temperature {#temperature}
 
@@ -61,7 +61,7 @@ Ogni combustione richiede una temperatura propria, fissata dalla barriera coulom
 | ossigeno | 2,0 | 6 mesi |
 | silicio | 3,5 | 1 giorno |
 
-L'ultima colonna è quella che sorprende: la stella trascorre il novantanove per cento della propria vita nella prima riga, e produce la maggior parte degli elementi pesanti nell'ultimo giorno.
+L'ultima colonna è quella che sorprende: la stella trascorre più del novanta per cento della propria vita nella prima riga, e costruisce gli elementi del gruppo del ferro nell'ultimo giorno.
 
 ## Il ritorno al mezzo interstellare {#ritorno}
 
@@ -89,15 +89,15 @@ Perché esista un pianeta roccioso con la chimica della vita servono quattro con
 
 **Elementi pesanti per un nucleo planetario.** Richiedono generazioni precedenti di stelle.
 
-**Un'età dell'universo sufficiente.** Le prime generazioni di stelle erano prive di elementi pesanti, e la metallicità ha raggiunto valori adatti a pianeti rocciosi solo dopo qualche miliardo di anni.
+**Un'età dell'universo sufficiente.** Le prime generazioni di stelle erano prive di elementi pesanti, e la metallicità ha raggiunto valori adatti a pianeti rocciosi solo dopo circa un miliardo di anni.
 
-Il quarto punto ha una conseguenza interessante: pianeti come {{pianeta}} non potevano esistere nei primi miliardi di anni dell'universo, e la vita, se è comparsa, è comparsa dopo.
+Il quarto punto ha una conseguenza interessante: pianeti come {{pianeta}} non potevano esistere nel primo miliardo di anni dell'universo, e la vita, se è comparsa, è comparsa dopo.
 
 ## Il cratere {#cratere}
 
 Mira Kovač porta le classi al cratere da impatto per un'osservazione sul tempo.
 
-Il materiale che ha scavato il cratere conteneva nichel e iridio in concentrazioni cento volte superiori a quelle della crosta, e i due elementi si formano nelle supernove.
+Il materiale che ha scavato il cratere conteneva nichel e iridio in concentrazioni cento volte superiori a quelle della crosta, e i due elementi si formano in eventi esplosivi.
 
 Quegli atomi hanno attraversato lo spazio per miliardi di anni, si sono condensati in un asteroide, hanno orbitato per altri miliardi, e sono finiti qui undicimila anni fa.
 
@@ -124,7 +124,7 @@ I venti delle stelle di massa intermedia nelle fasi finali, che perdono material
 :::
 
 ::: esercizio La condizione temporale [avanzato]
-Perché un pianeta roccioso non poteva esistere nei primi miliardi di anni?
+Perché un pianeta roccioso non poteva esistere nelle prime centinaia di milioni di anni?
 >>> soluzione
 Perché gli elementi pesanti necessari a costruirlo si formano nelle stelle, e la metallicità del mezzo interstellare ha raggiunto valori adeguati soltanto dopo che diverse generazioni stellari li avevano prodotti e dispersi.
 :::

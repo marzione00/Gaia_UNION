@@ -84,7 +84,7 @@ Si forniscono cinque righe osservate, con frequenza, intensità e larghezza, e t
 
 Il primo passo è guardare le larghezze: quattro righe hanno circa 310 chilohertz, la quinta novanta.
 
-La riga E ha quindi un'origine diversa, e il modulo sulla cronaca ha spiegato quale sospetto.
+La riga E ha quindi un'origine diversa, e il modulo con la cronaca spiega che cosa sospettare.
 
 Il secondo passo è guardare le frequenze delle quattro restanti: 96,741, 145,103, 193,454, 241,791.
 
@@ -94,7 +94,7 @@ Si tratta quindi di una successione rotazionale con $2cB = 48{,}35$ gigahertz, d
 
 $$I = \frac{h}{4\pi^2 \times 48{,}35\times10^{9}} = 3{,}47\times10^{-46} \ \text{kg} \cdot \text{m}^2 .$$
 
-Il terzo passo è confrontare con i cataloghi, e il valore corrisponde al solfuro di carbonio.
+Il terzo passo è confrontare con i cataloghi, e le quattro frequenze corrispondono al metanolo, le cui transizioni principali formano una successione quasi regolare.
 
 Il quarto passo è il controllo delle intensità: una successione rotazionale ha un massimo di intensità al livello più popolato, e qui il massimo cade sulla seconda riga, compatibile con una temperatura di una ventina di kelvin.
 

@@ -12,7 +12,7 @@ fonti: M. Asplund e altri, The Chemical Composition of the Sun, Annual Review of
 
 ## Prima idea: gli atomi hanno una storia {#prima}
 
-Idrogeno ed elio vengono dal Big Bang; carbonio, azoto e ossigeno dalle stelle; gli elementi oltre il ferro dalle esplosioni.
+Idrogeno ed elio vengono dal Big Bang; carbonio, azoto e ossigeno dalle stelle; gli elementi oltre il ferro dalla cattura di neutroni, in buona parte nelle esplosioni.
 
 La composizione della materia vivente riflette quindi la fisica nucleare: le abbondanze seguono le energie di legame, e i sei elementi della vita sono fra i più abbondanti di quelli reattivi.
 
@@ -44,7 +44,7 @@ Le molecole complesse restano il punto debole dei modelli, che le sottostimano d
 
 Le condriti carbonacee contengono amminoacidi in decine di parti per milione, con molte specie che la biologia non usa, il che dimostra l'origine abiotica.
 
-La consegna su un pianeta vale migliaia di tonnellate di carbonio organico all'anno, che diventano rilevanti soltanto dove si accumulano.
+La consegna su questo pianeta vale migliaia di tonnellate di carbonio organico all'anno, che diventano rilevanti soltanto dove si accumulano.
 
 La chimica organica di questo sistema, per quanto misurato, è indistinguibile da quella del sistema solare.
 

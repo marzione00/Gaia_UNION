@@ -61,7 +61,7 @@ $3{,}1\times10^{-6} \times 10^{4} = 3{,}1\times10^{-2}$ molecole per centimetro 
 ::: esercizio La barriera a dieci kelvin [avanzato]
 Calcola il fattore di Boltzmann per una barriera di 5 kJ/mol a 10 K e a 300 K.
 >>> soluzione
-A 10 K: $e^{-5\,000/(8{,}314 \times 10)} = e^{-60{,}1} = 7{,}9\times10^{-27}$. A 300 K: $e^{-2{,}00} = 0{,}135$. Il rapporto è di ventisei ordini di grandezza.
+A 10 K: $e^{-5\,000/(8{,}314 \times 10)} = e^{-60{,}1} = 7{,}9\times10^{-27}$. A 300 K: $e^{-2{,}00} = 0{,}135$. Il rapporto è di venticinque ordini di grandezza.
 :::
 
 ::: esercizio Il livello più popolato [avanzato]
@@ -115,5 +115,5 @@ Che la riga della specie abbondante è otticamente spessa, cioè assorbe la prop
 ::: esercizio L'identificazione [medio]
 Uno spettro mostra due righe compatibili con una specie nuova, con larghezze di 180 e 320 kHz. L'identificazione regge?
 >>> soluzione
-No. Righe della stessa molecola nella stessa regione devono avere la stessa larghezza, perché riflettono la dispersione di velocità del gas. Larghezze diverse di un fattore due indicano origini diverse.
+No. Righe della stessa molecola nella stessa regione devono avere la stessa larghezza, perché riflettono la dispersione di velocità del gas. Larghezze diverse di un fattore quasi due indicano origini diverse.
 :::

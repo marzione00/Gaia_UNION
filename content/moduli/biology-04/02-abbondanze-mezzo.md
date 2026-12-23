@@ -42,9 +42,9 @@ Abbondanze degli elementi nella fotosfera solare, in scala logaritmica con l'idr
 
 Tre letture, in ordine di importanza.
 
-**La prima.** Idrogeno ed elio sono il 99,8 per cento degli atomi dell'universo. Tutto il resto è una traccia.
+**La prima.** Idrogeno ed elio sono il 99,9 per cento degli atomi dell'universo. Tutto il resto è una traccia.
 
-**La seconda.** Fra gli elementi pesanti, i quattro della vita, ossigeno, carbonio e azoto, occupano il primo, il secondo e il quarto posto, con il neon al terzo. Il neon è inerte, quindi chimicamente irrilevante.
+**La seconda.** Fra gli elementi pesanti, tre di quelli della vita, ossigeno, carbonio e azoto, occupano il primo, il secondo e il quarto posto, con il neon al terzo. Il neon è inerte, quindi chimicamente irrilevante.
 
 L'osservazione è importante: la vita è costruita con gli elementi reattivi più abbondanti, e questa coincidenza è il principale argomento a favore dell'universalità della chimica del carbonio.
 
@@ -78,7 +78,7 @@ La materia fra le stelle si distribuisce in fasi con densità e temperature molt
 
 Le nubi molecolari occupano l'uno per cento del volume e contengono circa la metà della massa, perché sono molto più dense del resto.
 
-La densità di una nube molecolare, mille particelle per centimetro cubo, sembra alta e corrisponde a un vuoto molto migliore di quelli ottenibili in laboratorio: l'aria di {{pianeta}}, a {{pBar|3}} bar, contiene $1{,}8\times10^{19}$ molecole per centimetro cubo, cioè sedici ordini di grandezza in più.
+La densità di una nube molecolare, mille particelle per centimetro cubo, sembra alta e corrisponde a un vuoto migliore di quasi tutti quelli ottenuti in laboratorio: l'aria di {{pianeta}}, a {{pBar|3}} bar, contiene $1{,}8\times10^{19}$ molecole per centimetro cubo, cioè sedici ordini di grandezza in più.
 
 ## I grani di polvere {#grani}
 
@@ -100,11 +100,11 @@ La formazione dell'idrogeno molecolare, la reazione più importante del mezzo in
 
 Il conto che Fatima Al-Rashid fa fare alle classi chiarisce quanto i grani siano rari e quanto contino.
 
-Con un grano ogni $10^{12}$ atomi di idrogeno e una nube a $10^{3}$ particelle per centimetro cubo, la densità dei grani vale $10^{-9}$ per centimetro cubo, cioè un grano per chilometro cubo.
+Con un grano ogni $10^{12}$ atomi di idrogeno e una nube a $10^{3}$ particelle per centimetro cubo, la densità dei grani vale $10^{-9}$ per centimetro cubo, cioè un grano ogni mille metri cubi.
 
-Il tempo fra due collisioni di un atomo con un grano, a quelle densità, vale circa centomila anni.
+Il tempo fra due collisioni di un atomo con un grano, a quelle densità, vale circa un milione di anni.
 
-Il numero sembra scoraggiante e regge il confronto con la durata delle nubi, che vivono dieci milioni di anni. Ogni atomo incontra un grano un centinaio di volte nella vita della nube.
+Il numero sembra scoraggiante e regge il confronto con la durata delle nubi, che vivono dieci milioni di anni. Ogni atomo incontra un grano una decina di volte nella vita della nube.
 
 ## Come si misura una densità a mille anni luce {#densita-misura}
 
@@ -112,7 +112,7 @@ Le densità della tabella delle fasi sembrano misure impossibili, e il metodo me
 
 **Per il gas atomico freddo** si usa la riga a 21 centimetri dell'idrogeno atomico, dovuta al capovolgimento dello spin dell'elettrone rispetto al protone. La riga è debolissima, con una probabilità di emissione spontanea di una volta ogni undici milioni di anni per atomo, e si osserva comunque perché gli atomi sono moltissimi.
 
-**Per il gas molecolare** si usa il monossido di carbonio, con il fattore di conversione che il modulo sullo strumento ha citato.
+**Per il gas molecolare** si usa il monossido di carbonio, con il fattore di conversione che il modulo sullo strumento discute.
 
 **Per i nuclei densi** si usano molecole che emettono soltanto a densità alte, perché richiedono collisioni frequenti per essere eccitate. La densità critica di una transizione vale
 
@@ -147,7 +147,7 @@ Il carbonio di una nube si distribuisce fra quattro serbatoi, e la ripartizione 
 
 Il passaggio da una colonna all'altra avviene quando la nube diventa abbastanza densa da schermare la radiazione ultravioletta, che ionizza il carbonio.
 
-La transizione è netta e avviene a una profondità ottica di circa due magnitudini di estinzione, corrispondente a una colonna di $4\times10^{21}$ atomi di idrogeno per centimetro quadrato.
+La transizione è netta e avviene a una profondità di circa due magnitudini di estinzione, corrispondente a una colonna di $4\times10^{21}$ atomi di idrogeno per centimetro quadrato.
 
 Il dato ha una conseguenza pratica per le osservazioni: le righe del carbonio ionizzato tracciano i bordi delle nubi, quelle del monossido di carbonio l'interno.
 
@@ -177,7 +177,7 @@ La pressione magnetica è confrontabile con quella termica e con quella turbolen
 
 La turbolenza ha un effetto doppio: sostiene la nube contro il collasso su grandi scale, e lo favorisce su piccole scale, perché comprime localmente il gas.
 
-Le larghezze delle righe osservate, che il modulo sulla cronaca ha usato come criterio diagnostico, sono dominate dalla turbolenza invece che dalla temperatura.
+Le larghezze delle righe osservate, che il modulo con la cronaca usa come criterio diagnostico, sono dominate dalla turbolenza invece che dalla temperatura.
 
 Per la nube vicina, l'antenna misura larghezze di 2,4 chilometri al secondo, contro gli 0,06 che la temperatura di 11 kelvin darebbe per il monossido di carbonio.
 
@@ -185,7 +185,7 @@ Il rapporto di quaranta misura quanto la turbolenza domini, ed è un valore norm
 
 ## Domande {#esercizi}
 
-::: esercizio I primi quattro reattivi [medio]
+::: esercizio I tre elementi reattivi [medio]
 Perché la vita usa proprio ossigeno, carbonio e azoto?
 >>> soluzione
 Perché sono i tre elementi reattivi più abbondanti dopo l'idrogeno: occupano il primo, il secondo e il quarto posto fra gli elementi pesanti, con il neon al terzo, che è inerte.
@@ -200,7 +200,7 @@ Perché ha numero atomico dispari, quindici, e i nuclei con protoni appaiati son
 ::: esercizio Il vuoto delle nubi [medio]
 Confronta la densità di una nube molecolare con quella dell'aria di questo pianeta.
 >>> soluzione
-Una nube ha $10^{3}$ particelle per centimetro cubo, l'aria del pianeta $1{,}8\times10^{19}$: la differenza è di sedici ordini di grandezza, quindi la nube è un vuoto molto migliore di quelli di laboratorio.
+Una nube ha $10^{3}$ particelle per centimetro cubo, l'aria del pianeta $1{,}8\times10^{19}$: la differenza è di sedici ordini di grandezza, quindi la nube è un vuoto migliore di quasi tutti quelli di laboratorio.
 :::
 
 ::: esercizio Perché servono i grani [avanzato]
