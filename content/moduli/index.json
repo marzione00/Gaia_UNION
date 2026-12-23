@@ -75600,8 +75600,8 @@
      "Alcuni moduli raccontano come in due secoli si passò dalle frange ai bordi delle ombre di Grimaldi ai reticoli di Fraunhofer, e come il diffrattometro della stazione riconosce i minerali della polvere; altri seguono la base mentre misura con un laser il passo di un disco e lo spessore di un capello, ricostruisce dai registri della prima spedizione la velocità del pianeta lungo la sua orbita, indaga su una stella doppia scoperta per errore dietro una rete di protezione e discute in consiglio se riservare un cratere a un radiotelescopio o ai detriti della miniera. Un glossario delle parole della diffrazione e quindici problemi su tre livelli completano il percorso."
     ]
    },
-   "parole": 22351,
-   "autovalutazione": 2981,
+   "parole": 22365,
+   "autovalutazione": 2987,
    "moduli": [
     {
      "id": "m01",
@@ -75770,8 +75770,8 @@
      "tipo": "stima",
      "livello": "applica",
      "minuti": 35,
-     "parole": 1251,
-     "autovalutazione": 185,
+     "parole": 1257,
+     "autovalutazione": 191,
      "esercizi": 4,
      "sezioni": [
       "cratere",
@@ -75931,7 +75931,7 @@
      "tipo": "dialogo",
      "livello": "applica",
      "minuti": 30,
-     "parole": 1170,
+     "parole": 1178,
      "autovalutazione": 100,
      "esercizi": 3,
      "sezioni": [

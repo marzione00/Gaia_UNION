@@ -12,11 +12,11 @@ c-ang: 550e-9/1e-3*206265
 ---
 ## La scoperta {#scoperta}
 
-Sul tetto delle serre di Line, a qualche chilometro da {{colonia}}, una camera con un obiettivo di dieci centimetri sorveglia il cielo durante le piogge di meteoriti, per prevedere gli impatti più pericolosi. Davanti all'obiettivo è montata una rete d'acciaio a maglie quadrate, che lo protegge dalle schegge. Ottone Mairani, il tecnico che cura la camera, notò un mattino, esaminando le immagini della notte, che accanto a una stella brillante comparivano quattro stelline deboli, disposte a croce a circa due primi d'arco di distanza. Le cercò nei cataloghi e non le trovò, e per qualche giorno il bollettino della base annunciò la scoperta di un sistema stellare quadruplo.
+Sul tetto delle serre di Line, a qualche chilometro da {{colonia}}, una camera con un obiettivo di dieci centimetri sorveglia il cielo durante le piogge di meteoriti, per prevedere gli impatti più pericolosi. Davanti all'obiettivo è montata una rete d'acciaio a maglie quadrate, che lo protegge dalle schegge. Ottone Mairani, il tecnico che cura la camera, notò un mattino, esaminando le immagini della notte, che accanto a una stella brillante comparivano quattro stelline deboli, disposte a croce a circa due primi d'arco di distanza. Le cercò nei cataloghi e non le trovò, e per qualche giorno il bollettino della base annunciò la scoperta di un sistema stellare quintuplo.
 
 ## Il primo dubbio {#dubbio}
 
-Ludovica Ferrandi lesse il bollettino e scrisse a Mairani una domanda sola: le altre stelle brillanti hanno compagne? Mairani controllò. Ne avevano tutte, quattro ciascuna, alla stessa distanza e nelle stesse direzioni, e tanto più deboli quanto più debole era la stella principale. Un insieme di sistemi quadrupli tutti identici e tutti orientati allo stesso modo nel cielo era impossibile. Le compagne dovevano nascere nello strumento.
+Ludovica Ferrandi lesse il bollettino e scrisse a Mairani una domanda sola: le altre stelle brillanti hanno compagne? Mairani controllò. Ne avevano tutte, quattro ciascuna, alla stessa distanza e nelle stesse direzioni, e tanto più deboli quanto più debole era la stella principale. Un insieme di sistemi quintupli tutti identici e tutti orientati allo stesso modo nel cielo era impossibile. Le compagne dovevano nascere nello strumento.
 
 ## L'indizio dei colori {#colori}
 

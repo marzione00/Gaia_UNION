@@ -55,7 +55,7 @@ Un telescopio di 25 cm in orbita a 250 km distingue sul suolo dettagli di circa 
 ::: esercizio Il telescopio più piccolo [base]
 Quale dettaglio distinguerebbe sul suolo, dalla stessa quota, un telescopio di 10 cm?
 >>> soluzione
-$s \approx 1{,}22 \times 550 \times 10^{-9} \times 2{,}5 \times 10^{5}/0{,}10 \approx 1{,}7$ m: i due solchi si confonderebbero.
+$s \approx 1{,}22 \times 550 \times 10^{-9} \times 2{,}5 \times 10^{5}/0{,}10 \approx 1{,}7$ m: i due solchi, distanti 1,8 m, si distinguerebbero a malapena.
 :::
 
 ::: esercizio Nel vicino infrarosso [medio]

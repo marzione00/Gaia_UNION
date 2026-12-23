@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.868.101 parole, di cui 426.934 negli esercizi e nelle domande di autovalutazione (15%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.868.115 parole, di cui 426.940 negli esercizi e nelle domande di autovalutazione (15%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -119,7 +119,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 111. Onde elettromagnetiche e pressione della luce | 18 | 16 | 6 | 22.329 | 14% | 91 | 685 |
 | 112. Specchi, lenti e telescopi | 18 | 16 | 6 | 22.385 | 14% | 89 | 685 |
 | 113. Interferenza e interferometri | 18 | 16 | 6 | 22.508 | 13% | 72 | 695 |
-| 114. Diffrazione e potere risolutivo | 18 | 16 | 6 | 22.351 | 13% | 73 | 720 |
+| 114. Diffrazione e potere risolutivo | 18 | 16 | 6 | 22.365 | 13% | 73 | 720 |
 | 115. Radiazione termica e luce delle stelle | 18 | 16 | 6 | 22.392 | 13% | 74 | 725 |
 | 116. Legge di Gauss: gusci, pianeti e condensatori | 18 | 16 | 6 | 22.533 | 13% | 68 | 720 |
 | 117. Particelle cariche nei campi magnetici | 18 | 16 | 6 | 22.537 | 14% | 66 | 720 |
@@ -3311,12 +3311,12 @@ Concetti: diffrazione da una fenditura; principio di Babinet; disco di Airy; cri
 | 03 | Lo spettrografo di Arora | Capitolo di campo | Approfondisci | 55 | 1628 | 114 | Excubitorium Arora |
 | 04 | Il mare dietro l'arco | Analogia guidata | Base | 25 | 1184 | 185 | Arcus Teros |
 | 05 | I dischi di Ripa | Esperimento sul campo | Applica | 40 | 1068 | 141 | Domus vitreae Ripa |
-| 06 | Che cosa vedeva la sonda | Stima di Fermi | Applica | 35 | 1251 | 185 | Crater Gisil |
+| 06 | Che cosa vedeva la sonda | Stima di Fermi | Applica | 35 | 1257 | 191 | Crater Gisil |
 | 07 | La spirale delle frecce | Dimostrazione | Approfondisci | 45 | 1206 | 150 | Monolithus Gibe |
 | 08 | L'ingrandimento vuoto | Errore del colono | Base | 25 | 1143 | 156 | Naufragium Risol |
 | 09 | Dalle ombre alle righe | Storia di una scoperta | Base | 30 | 1312 | 135 | Pharus Vara |
 | 10 | Il diffrattometro di Arel | Biografia di uno strumento | Applica | 35 | 1312 | 152 | Statio tempestatum Arel |
-| 11 | Le stelle ferme | Dialogo | Applica | 30 | 1170 | 100 | Saxum Terza |
+| 11 | Le stelle ferme | Dialogo | Applica | 30 | 1178 | 100 | Saxum Terza |
 | 12 | La velocità del pianeta | Lettura di dati | Applica | 35 | 1176 | 132 | Castrum primae expeditionis |
 | 13 | Le compagne della rete | Caso della colonia | Applica | 35 | 1175 | 162 | Domus vitreae Line |
 | 14 | Sotto il limite | Modello e limiti | Approfondisci | 40 | 1241 | 83 | Fodina Tova |
