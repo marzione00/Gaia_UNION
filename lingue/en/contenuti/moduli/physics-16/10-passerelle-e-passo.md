@@ -71,7 +71,7 @@ A reasonable decision combines the solutions: the transit rules at once, as a pr
 ## Check questions {#controllo}
 
 ::: esercizio The factor of the stiffness [base]
-Why, to bring the frequency from {{fw|2}} to {{ft|1}} Hz, must the stiffness grow by a factor {{kr|1}} instead of a factor 1.3/0.85?
+Why, to bring the frequency from {{fw|2}} to {{ft|1}} Hz, must the stiffness grow by a factor {{kr|1}} instead of a factor 1.3/0.86?
 >>> soluzione
 Because the frequency is proportional to the square root of the stiffness: $f \propto \sqrt k$. To increase the frequency by the factor $1.3/0.86 \approx 1.51$ the stiffness has to be increased by the square of that factor, about {{kr|1}}.
 :::

@@ -1,7 +1,7 @@
 ---
 id: m18
 titolo: Problem bank on oscillations
-sottotitolo: Eighteen problems on three levels, with the numbers of {{pianeta}} and complete solutions
+sottotitolo: Seventeen problems on three levels, with the numbers of {{pianeta}} and complete solutions
 tipo: problemi
 livello: applica
 minuti: 90
