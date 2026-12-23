@@ -69876,10 +69876,10 @@
     "filo": [
      "La colonia Portus Lova è un gruppo di moduli sigillati su un altopiano di sabbia e di sale, fra dune a mezzaluna e poligoni di crosta salina. Il pianeta è più grande e più massiccio della Terra, e la gravità vale 11,93 metri al secondo quadrato: chi arriva dalla Terra si sente un quinto più pesante. Gira vicino a una nana rossa, con un anno di appena 20,9 giorni terrestri e un giorno di 24,9 ore, e una sola luna che di tanto in tanto eclissa la stella. In cima all'atmosfera la stella porta circa 3076 watt per metro quadrato, più del doppio della luce del Sole sulla Terra. L'aria, fatta per il 19% d'anidride carbonica e per il resto d'azoto, è sottilissima: preme con appena 49 ettopascal, e a quella pressione l'acqua bolle già a circa 33 gradi. La temperatura media del suolo è di circa 47 gradi.",
      "I moduli di questo pianeta studiano la termodinamica. Partono dal primo principio, che lega l'energia interna al calore e al lavoro, e dal lavoro di un gas che si espande o si comprime. Leggono sul piano della pressione e del volume le trasformazioni isobare, isocore, isoterme e adiabatiche, e le combinano in cicli. Studiano i motori termici e il loro rendimento, il ciclo di Carnot, i frigoriferi e le pompe di calore. Passano al secondo principio e all'entropia, nella forma di Clausius e in quella statistica di Boltzmann, all'entropia di mescolamento e alla produzione di entropia, che misura quanto un'energia perde di qualità. Si chiudono con le energie libere di Helmholtz e di Gibbs e con l'entalpia.",
-     "Alcuni moduli raccontano come Sadi Carnot pensò il motore ideale ragionando su una cascata d'acqua e come Clausius diede un nome all'entropia; altri seguono la colonia mentre misura il rapporto dei calori specifici dell'aria con una bottiglia, scopre quanto lavoro si perde nell'aria compressa della miniera, legge i registri degli specchi sul bordo di un cratere, indaga sui radiatori ricoperti di polvere che lasciarono un avamposto senza fresco e discute quali fluidi usare nei frigoriferi senza ripetere gli errori della Terra. Completano il percorso un glossario ragionato e una raccolta di quindici problemi graduati."
+     "Alcuni moduli raccontano come Sadi Carnot pensò il motore ideale ragionando su una cascata d'acqua e come Clausius diede un nome all'entropia; altri seguono la colonia mentre misura il rapporto dei calori specifici dell'aria con una bottiglia, scopre quanto lavoro si perde nell'aria compressa della miniera, legge i registri degli specchi sul bordo di un cratere, indaga sui radiatori ricoperti di sabbia che lasciarono un avamposto senza fresco e discute quali fluidi usare nei frigoriferi senza ripetere gli errori della Terra. Completano il percorso un glossario ragionato e una raccolta di quindici problemi graduati."
     ]
    },
-   "parole": 22205,
+   "parole": 22206,
    "autovalutazione": 2961,
    "moduli": [
     {
@@ -70257,7 +70257,7 @@
      "tipo": "dati",
      "livello": "applica",
      "minuti": 40,
-     "parole": 1183,
+     "parole": 1182,
      "autovalutazione": 112,
      "esercizi": 4,
      "sezioni": [
@@ -70421,7 +70421,7 @@
      "tipo": "glossario",
      "livello": "base",
      "minuti": 25,
-     "parole": 823,
+     "parole": 825,
      "autovalutazione": 73,
      "esercizi": 2,
      "sezioni": [

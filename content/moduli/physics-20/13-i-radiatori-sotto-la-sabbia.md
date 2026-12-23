@@ -29,7 +29,7 @@ Con i radiatori sepolti per tre quinti, la superficie utile scese a sedici metri
 
 Ma più i radiatori si scaldano, più cresce il salto di temperatura che la pompa deve superare, e più cala il suo coefficiente di prestazione. Hamid risolve il bilancio con i numeri dell'avamposto: per smaltire i 6 kW del modulo con sedici metri quadrati, i radiatori avrebbero dovuto salire a circa 374 K, il limite di Carnot sarebbe sceso a circa {{cd|1}}, e il compressore avrebbe dovuto assorbire circa 4,2 kW, più del doppio del normale. I radiatori, a loro volta, avrebbero dovuto cedere oltre 10 kW.
 
-Il compressore dell'avamposto non poteva superare i 2,5 kW. Al massimo della sua potenza, con i radiatori sepolti, la pompa riusciva a togliere al modulo circa 4,6 kW invece di 6. Ogni ora restavano nel modulo circa 1,4 kW in più, e la temperatura saliva. Il compressore, costretto a lavorare sempre al massimo, si scaldò fino a far intervenire la protezione: a quel punto il raffreddamento si fermò del tutto.
+Il compressore dell'avamposto non poteva superare i 2,5 kW. Al massimo della sua potenza, con i radiatori sepolti, la pompa riusciva a togliere al modulo circa 4,6 kW invece di 6. Nel modulo restavano circa 1,4 kW di calore in eccesso, e la temperatura saliva. Il compressore, costretto a lavorare sempre al massimo, si scaldò fino a far intervenire la protezione: a quel punto il raffreddamento si fermò del tutto.
 
 ## Perché la sabbia isola {#sabbia}
 

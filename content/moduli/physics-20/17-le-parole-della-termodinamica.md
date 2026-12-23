@@ -33,7 +33,7 @@ Le voci seguono il cammino dei moduli del pianeta: il primo principio e le trasf
 
 **Isoterma.** Una trasformazione a temperatura costante; per un gas ideale il calore ricevuto è uguale al lavoro compiuto.
 
-**Adiabatica.** Una trasformazione senza scambi di calore; per un gas ideale quasi statico vale $pV^\gamma$ costante. *Equivoco comune:* pensare che senza calore la temperatura resti costante; nelle adiabatiche cambia, perché cambia l'energia interna.
+**Adiabatica.** Una trasformazione senza scambi di calore; per un gas ideale, se è quasi statica, vale $pV^\gamma$ costante. *Equivoco comune:* pensare che senza calore la temperatura resti costante; nelle adiabatiche cambia, perché cambia l'energia interna.
 
 **Rapporto dei calori specifici.** Il rapporto $\gamma = C_P/C_V$: 5/3 per i gas monoatomici, 7/5 per i biatomici.
 

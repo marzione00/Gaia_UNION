@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.868.036 parole, di cui 426.927 negli esercizi e nelle domande di autovalutazione (15%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.868.037 parole, di cui 426.927 negli esercizi e nelle domande di autovalutazione (15%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -110,7 +110,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 42. Onde e sovrapposizione | 18 | 16 | 6 | 22.148 | 14% | 66 | 765 |
 | 43. Gas ideali | 18 | 16 | 6 | 22.755 | 15% | 71 | 735 |
 | 44. Calore e capacità termica | 18 | 16 | 6 | 22.226 | 14% | 69 | 735 |
-| 45. Termodinamica e rendimento | 18 | 16 | 6 | 22.205 | 13% | 69 | 750 |
+| 45. Termodinamica e rendimento | 18 | 16 | 6 | 22.206 | 13% | 69 | 750 |
 | 46. Cariche e campo elettrico | 18 | 16 | 6 | 22.118 | 14% | 68 | 745 |
 | 47. Potenziale ed energia elettrica | 18 | 16 | 6 | 22.333 | 14% | 73 | 740 |
 | 48. Circuiti e legge di Ohm | 18 | 16 | 6 | 22.264 | 14% | 81 | 740 |
@@ -3074,12 +3074,12 @@ Concetti: primo principio della termodinamica; lavoro termodinamico; trasformazi
 | 09 | Il libro di Carnot | Storia di una scoperta | Base | 30 | 1288 | 178 | Castrum primae expeditionis |
 | 10 | Il generatore senza parti mobili | Biografia di uno strumento | Applica | 35 | 1173 | 107 | Bolis Rase |
 | 11 | L'ossigeno costa | Dialogo | Applica | 30 | 1187 | 137 | Domus vitreae Raver |
-| 12 | Una giornata di specchi | Lettura di dati | Applica | 40 | 1183 | 112 | Crater Mida |
+| 12 | Una giornata di specchi | Lettura di dati | Applica | 40 | 1182 | 112 | Crater Mida |
 | 13 | I radiatori sotto la sabbia | Caso della colonia | Applica | 40 | 1264 | 122 | Excubitorium Tomar |
 | 14 | Dove finiscono i principi | Modello e limiti | Approfondisci | 40 | 1241 | 133 | Fodina Mora |
 | 15 | L'ordine dei viventi | Ponte fra discipline | Approfondisci | 40 | 1312 | 188 | Silva lapidea Ringi |
 | 16 | Il fluido dei frigoriferi | Scienza e società | Approfondisci | 35 | 1327 | 164 | Domus vitreae Vadu |
-| 17 | Le parole della termodinamica | Glossario ragionato | Base | 25 | 823 | 73 | base delle stazioni |
+| 17 | Le parole della termodinamica | Glossario ragionato | Base | 25 | 825 | 73 | base delle stazioni |
 | 18 | Problemi di termodinamica su F-20 | Banca di problemi | Applica | 90 | 659 | 539 | base delle stazioni |
 
 ## 46. Cariche e campo elettrico

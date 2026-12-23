@@ -23,7 +23,7 @@ Tendai Moyo vi porta Fatou Ndiaye per mostrarle un motore termico molto diverso 
 
 Il cuore del generatore è una pila di piccoli blocchi di ossido di plutonio-238, un isotopo radioattivo che decade emettendo particelle alfa. Le particelle si fermano subito nel materiale stesso e lo scaldano. Il plutonio-238 ha un tempo di dimezzamento di circa 88 anni, e la sua potenza termica cala lentamente: è una sorgente di calore stabile per decenni.
 
-Generatori di questo tipo alimentano da quasi cinquant'anni le sonde terrestri che lavorano lontano dal Sole o in luoghi bui. Le due sonde Voyager, lanciate nel 1977, hanno ancora a bordo i loro generatori a radioisotopi, che alimentano gli strumenti rimasti accesi ai confini del sistema solare. Il generatore usato dai rover marziani più recenti contiene circa 4,8 chili di ossido di plutonio, che all'inizio producono circa 2000 watt di calore; la potenza elettrica, all'inizio della missione, è di circa 110 watt. Il generatore della Bolis Rase ha una taglia simile.
+Generatori di questo tipo alimentano da oltre mezzo secolo le sonde terrestri che lavorano lontano dal Sole o in luoghi bui. Le due sonde Voyager, lanciate nel 1977, hanno ancora a bordo i loro generatori a radioisotopi, che alimentano gli strumenti rimasti accesi ai confini del sistema solare. Il generatore usato dai rover marziani più recenti contiene circa 4,8 chili di ossido di plutonio, che all'inizio producono circa 2000 watt di calore; la potenza elettrica, all'inizio della missione, è di circa 110 watt. Il generatore della Bolis Rase ha una taglia simile.
 
 ## L'effetto Seebeck {#seebeck}
 

@@ -6,12 +6,12 @@ Il programma dei moduli chiede venti moduli per pianeta scritti per quel pianeta
 
 ## Quanto è grande il programma
 
-I 125 pianeti con moduli portano 2365 moduli e 2.868.036 parole, di cui 426.927 nell'autovalutazione (15%), con 8539 esercizi e domande di controllo, 19.004 sezioni e 102.890 minuti di lavoro dichiarati. Le 30 aree della galassia hanno tutte almeno un pianeta con moduli.
+I 125 pianeti con moduli portano 2365 moduli e 2.868.037 parole, di cui 426.927 nell'autovalutazione (15%), con 8539 esercizi e domande di controllo, 19.004 sezioni e 102.890 minuti di lavoro dichiarati. Le 30 aree della galassia hanno tutte almeno un pianeta con moduli.
 
 | Disciplina | Pianeti | Moduli | Parole | Autovalutazione | Esercizi | Concetti distinti |
 |---|---:|---:|---:|---:|---:|---:|
 | Matematica | 25 | 450 | 559.260 | 14% | 1702 | 466 |
-| Fisica | 40 | 720 | 895.275 | 14% | 2658 | 597 |
+| Fisica | 40 | 720 | 895.276 | 14% | 2658 | 597 |
 | Chimica | 25 | 497 | 570.572 | 15% | 1639 | 437 |
 | Biologia | 35 | 698 | 842.929 | 17% | 2540 | 711 |
 
@@ -88,7 +88,7 @@ Parole del modulo più corto e del più lungo nell'ultima colonna.
 | 42. Onde e sovrapposizione | Fisica | 18 | 16 | 22.148 | 14% | 66 | 16 | 17 | 734 / 1756 |
 | 43. Gas ideali | Fisica | 18 | 16 | 22.755 | 15% | 71 | 16 | 17 | 707 / 1904 |
 | 44. Calore e capacità termica | Fisica | 18 | 16 | 22.226 | 14% | 69 | 16 | 17 | 750 / 1599 |
-| 45. Termodinamica e rendimento | Fisica | 18 | 16 | 22.205 | 13% | 69 | 16 | 17 | 659 / 1578 |
+| 45. Termodinamica e rendimento | Fisica | 18 | 16 | 22.206 | 13% | 69 | 16 | 17 | 659 / 1578 |
 | 46. Cariche e campo elettrico | Fisica | 18 | 16 | 22.118 | 14% | 68 | 16 | 17 | 608 / 1533 |
 | 47. Potenziale ed energia elettrica | Fisica | 18 | 16 | 22.333 | 14% | 73 | 16 | 17 | 762 / 1699 |
 | 48. Circuiti e legge di Ohm | Fisica | 18 | 16 | 22.264 | 14% | 81 | 16 | 17 | 737 / 1596 |

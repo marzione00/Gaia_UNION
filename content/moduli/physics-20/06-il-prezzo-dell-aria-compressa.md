@@ -12,7 +12,7 @@ c-wi: 1e5*ln(7)/1000
 c-wa: 3.5*1e5*(7^(0.4/1.4)-1)/1000
 c-we: 3.5*1e5*(7^(0.4/1.4)-1)/0.75/1000
 c-t2: 295*7^(0.4/1.4)-273.15
-c-wx: 2.5*1e5*(1-(1/7)^(0.4/1.4))/1000
+c-wx: 3.5*1e5*(1-(1/7)^(0.4/1.4))/1000
 c-wp: 6e5/7/1000
 c-wu: 0.7*6e5/7/1000
 c-eta: 0.7*6e5/7/(3.5*1e5*(7^(0.4/1.4)-1)/0.75)*100
@@ -66,7 +66,7 @@ Il gelo è un'altra faccia del primo principio. L'aria che compie lavoro senza r
 
 Tendai, leggendo la stima, osserva che l'aria compressa ha anche un uso diverso: immagazzinare energia. Sulla Terra due centrali lo fanno da decenni. Quella di Huntorf, in Germania, costruita nel 1978, comprime l'aria in caverne di sale sotterranee quando la rete ha energia in eccesso e la usa, quando serve, per alimentare una turbina a gas; quella di McIntosh, in Alabama, in funzione dal 1991, fa lo stesso.
 
-Il problema termodinamico è quello della miniera. L'aria compressa si scalda, e se il calore va perso il rendimento del ciclo completo, dall'elettricità all'elettricità, resta modesto; nelle due centrali l'aria va riscaldata bruciando gas prima della turbina. I progetti più recenti cercano di conservare il calore della compressione in serbatoi di materiale refrigerato, per restituirlo all'aria durante l'espansione: un rigeneratore su scala industriale, con la stessa idea del pastore Stirling.
+Il problema termodinamico è quello della miniera. L'aria compressa si scalda, e se il calore va perso il rendimento del ciclo completo, dall'elettricità all'elettricità, resta modesto; nelle due centrali l'aria va riscaldata bruciando gas prima della turbina. I progetti più recenti cercano di conservare il calore della compressione in serbatoi di materiale refrattario, per restituirlo all'aria durante l'espansione: un rigeneratore su scala industriale, con la stessa idea del pastore Stirling.
 
 Nella colonia l'idea è allettante, perché le miniere esaurite offrono gallerie già scavate. Tendai sta valutando di usare la Fodina Mora, chiusa da anni, come serbatoio d'aria per le notti senza stella.
 

@@ -53,7 +53,7 @@ Un radiatore più caldo abbassa il limite di Carnot. Se a mezzogiorno il radiato
 
 Sommando le potenze orarie si ottiene l'energia prodotta nella giornata, perché ogni valore è una media su un'ora: circa 508 kWh. Il calore ricevuto nello stesso tempo è di circa 1400 kWh, e il rendimento medio della giornata è di circa il 36 per cento.
 
-Dei circa 1650 kWh di luce che hanno colpito la parabola, circa 250 si sono persi nell'ottica, circa 900 sono usciti come calore dal radiatore e circa 500 sono diventati elettricità. Il primo principio è rispettato: l'energia entrata è uguale a quella uscita, in forme diverse. Il secondo principio spiega la parte più grande, i 900 kWh di calore di scarto, che nessun motore fra quelle temperature avrebbe potuto evitare del tutto: anche un motore di Carnot perfetto ne avrebbe ceduti circa un terzo del calore ricevuto.
+Dei circa 1650 kWh di luce che hanno colpito la parabola, circa 250 si sono persi nell'ottica, circa 900 sono usciti come calore dal radiatore e circa 500 sono diventati elettricità. Il primo principio è rispettato: l'energia entrata è uguale a quella uscita, in forme diverse. Il secondo principio spiega la parte più grande, i 900 kWh di calore di scarto, che nessun motore fra quelle temperature avrebbe potuto evitare del tutto: anche un motore di Carnot perfetto avrebbe ceduto circa un terzo del calore ricevuto.
 
 ## Specchi o pannelli {#pannelli}
 
