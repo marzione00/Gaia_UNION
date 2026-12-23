@@ -388,5 +388,8 @@
  "keV": "keV",
  "MHz": "MHz",
  "MeV": "MeV",
- "mm all'anno": "mm per year"
+ "mm all'anno": "mm per year",
+ "MeV fm": "MeV fm",
+ "keV/K": "keV/K",
+ "kg al secondo": "kg per second"
 }

@@ -46,7 +46,7 @@ Albertina nota che nei tronchi c'è anche qualche traccia di elementi più pesan
 ::: esercizio Il ferro della supernova [base]
 Il cobalto-56 decade con un tempo di dimezzamento di 77 giorni. Di quale fattore diminuisce in un anno la luminosità di una supernova alimentata soltanto da quel decadimento?
 >>> soluzione
-$2^{-365/77}\approx2^{-4{,}7}\approx0{,}038$: circa venticinque volte.
+$2^{-365/77}\approx2^{-4{,}7}\approx0{,}038$: circa ventisei volte.
 :::
 
 ::: esercizio Il carbonio dall'elio [medio]

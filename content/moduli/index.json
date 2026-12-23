@@ -81639,8 +81639,8 @@
      "Alcuni moduli raccontano come Lise Meitner e Otto Frisch capirono la fissione durante una passeggiata nella neve, come Raymond Davis contò per trent'anni gli atomi d'argon prodotti dai neutrini del Sole e come un reattore americano si spense da solo per un veleno che nessuno aveva previsto; altri seguono la colonia mentre misura la luminosità e la massa della sua stella, calcola quanto idrogeno brucia ogni secondo, costruisce un rivelatore di antineutrini in miniera e discute in consiglio se trarre la nuova energia dall'uranio o dal calore del vulcano. Un glossario delle parole della fusione e quindici problemi su tre livelli completano il percorso."
     ]
    },
-   "parole": 22473,
-   "autovalutazione": 2977,
+   "parole": 22547,
+   "autovalutazione": 2976,
    "moduli": [
     {
      "id": "m01",
@@ -81773,8 +81773,8 @@
      "tipo": "esperimento",
      "livello": "applica",
      "minuti": 45,
-     "parole": 1228,
-     "autovalutazione": 109,
+     "parole": 1274,
+     "autovalutazione": 108,
      "esercizi": 4,
      "sezioni": [
       "visita",
@@ -81805,7 +81805,7 @@
      "tipo": "stima",
      "livello": "applica",
      "minuti": 35,
-     "parole": 1187,
+     "parole": 1188,
      "autovalutazione": 157,
      "esercizi": 4,
      "sezioni": [
@@ -81836,7 +81836,7 @@
      "tipo": "dimostrazione",
      "livello": "approfondisci",
      "minuti": 45,
-     "parole": 1117,
+     "parole": 1139,
      "autovalutazione": 103,
      "esercizi": 4,
      "sezioni": [
@@ -81867,7 +81867,7 @@
      "tipo": "errore",
      "livello": "base",
      "minuti": 30,
-     "parole": 1058,
+     "parole": 1059,
      "autovalutazione": 139,
      "esercizi": 3,
      "sezioni": [
@@ -81964,7 +81964,7 @@
      "tipo": "dialogo",
      "livello": "applica",
      "minuti": 35,
-     "parole": 1177,
+     "parole": 1181,
      "autovalutazione": 147,
      "esercizi": 3,
      "sezioni": [

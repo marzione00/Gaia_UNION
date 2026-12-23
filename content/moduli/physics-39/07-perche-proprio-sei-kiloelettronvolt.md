@@ -12,7 +12,7 @@ c-yd: year
 ---
 ## Un tavolo fra le serre {#serre}
 
-Nelle serre di Lodu nove coltivatori producono il cibo di {{colonia}}. Un anno del pianeta dura {{yd|0}} giorni terrestri, e le serre seguono stagioni proprie, annotate in grandi registri. Rosmunda Casalegno, che le dirige, ha prestato il suo tavolo a Eleonora Bassignana e ad Albertina Quaglieri. Albertina ha trovato con il foglio di calcolo il picco di Gamow a 6 keV e ha visto il ritmo delle reazioni crescere del 65% per un aumento del 10% della temperatura; ora vuole sapere da dove vengano quei numeri, senza foglio di calcolo. Eleonora propone di ricavarli con il calcolo, in quattro passi.
+Nelle serre di Lodu nove coltivatori producono il cibo di {{colonia}}. Un anno del pianeta dura {{yd|0}} giorni terrestri, e le serre seguono stagioni proprie, annotate in grandi registri. Rosmunda Casalegno, che le dirige, ha prestato il suo tavolo a Eleonora Bassignana e ad Albertina Quaglieri. Albertina ha trovato con il foglio di calcolo il picco di Gamow a 6 keV e ha visto la somma dei contributi crescere del 65% per un aumento del 10% della temperatura; ora vuole sapere da dove vengano quei numeri, senza foglio di calcolo. Eleonora propone di ricavarli con il calcolo, in quattro passi.
 
 ## La posizione del picco {#posizione}
 
@@ -36,7 +36,7 @@ Il terzo passo spiega le potenze. Nel minimo, usando ancora la relazione per $E_
 $$\nu=\frac{d\ln r}{d\ln T}\approx\frac{\tau-2}{3}.$$
 Il ritmo cresce quindi come $T^\nu$. Per due protoni nel Sole $\tau=3\times6{,}1/1{,}353\approx13{,}5$, e $\nu\approx3{,}8$: la quarta potenza della temperatura. Per un protone e un nucleo di carbonio-12, con il picco a circa 25 keV, $\tau\approx55$ e $\nu\approx17{,}6$: la diciassettesima potenza. Le due regole, che il libro riporta come risultati, nascono dalla stessa formula, con cariche diverse.
 
-Albertina controlla con il foglio di calcolo: un aumento del 10% della temperatura dava il 65% in più per i protoni e un fattore sei per il carbonio. Con le potenze, $1{,}1^{3{,}8}\approx1{,}44$ e $1{,}1^{17{,}6}\approx5{,}4$. Eleonora spiega la piccola differenza per i protoni: la regola della potenza vale per variazioni piccole, e il foglio, sommando su tutte le energie, include anche il cambiamento della larghezza in modo esatto.
+Albertina controlla con il foglio di calcolo: un aumento del 10% della temperatura dava il 65% in più per i protoni e un fattore sei per il carbonio. Con le potenze, $1{,}1^{3{,}8}\approx1{,}44$ e $1{,}1^{17{,}6}\approx5{,}4$. Eleonora spiega la differenza: il foglio usa soltanto l'esponenziale dell'energia, mentre la distribuzione termica completa contiene anche un fattore lento, che diminuisce come la potenza tre mezzi della temperatura. Per un aumento del 10% quel fattore vale 0,87, e 1,65 per 0,87 dà circa 1,43: le due strade concordano.
 
 ## La regola della durata {#durata}
 

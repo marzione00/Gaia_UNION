@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.868.226 parole, di cui 426.954 negli esercizi e nelle domande di autovalutazione (15%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.868.300 parole, di cui 426.953 negli esercizi e nelle domande di autovalutazione (15%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -129,7 +129,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 121. Relatività ristretta | 18 | 16 | 6 | 22.358 | 13% | 78 | 720 |
 | 122. Onde di materia, atomi e righe spettrali | 18 | 16 | 6 | 22.439 | 14% | 69 | 720 |
 | 123. Nuclei, decadimenti e datazioni | 18 | 16 | 6 | 22.405 | 15% | 68 | 745 |
-| 124. Energia dal nucleo: fusione nelle stelle | 18 | 16 | 6 | 22.473 | 13% | 72 | 745 |
+| 124. Energia dal nucleo: fusione nelle stelle | 18 | 16 | 6 | 22.547 | 13% | 72 | 745 |
 | 125. Particelle, espansione e Big Bang | 18 | 16 | 6 | 22.435 | 15% | 68 | 710 |
 
 ## 76. Che cos'è la vita
@@ -3580,13 +3580,13 @@ Concetti: fissione e reazione a catena; reattore nucleare e neutroni ritardati; 
 | 02 | Il muro e il tunnel | Capitolo di campo | Applica | 50 | 1726 | 160 | Observatorium Vapa |
 | 03 | La stella come un lago di lava | Capitolo di campo | Approfondisci | 55 | 1740 | 166 | Lacus ignis Fenbe |
 | 04 | La pentola e la stella | Analogia guidata | Base | 30 | 1119 | 192 | Scaturigo Norvel |
-| 05 | Il foglio di calcolo di Pael | Esperimento sul campo | Applica | 45 | 1228 | 109 | Statio tempestatum Pael |
-| 06 | Quanto brucia la stella | Stima di Fermi | Applica | 35 | 1187 | 157 | Pharus Liri |
-| 07 | Perché proprio sei kiloelettronvolt | Dimostrazione | Approfondisci | 45 | 1117 | 103 | Domus vitreae Lodu |
-| 08 | Cinque errori sulla luce delle stelle | Errore del colono | Base | 30 | 1058 | 139 | Domus vitreae Arel |
+| 05 | Il foglio di calcolo di Pael | Esperimento sul campo | Applica | 45 | 1274 | 108 | Statio tempestatum Pael |
+| 06 | Quanto brucia la stella | Stima di Fermi | Applica | 35 | 1188 | 157 | Pharus Liri |
+| 07 | Perché proprio sei kiloelettronvolt | Dimostrazione | Approfondisci | 45 | 1139 | 103 | Domus vitreae Lodu |
+| 08 | Cinque errori sulla luce delle stelle | Errore del colono | Base | 30 | 1059 | 139 | Domus vitreae Arel |
 | 09 | Da ieri so perché brillano | Storia di una scoperta | Base | 30 | 1115 | 119 | Castrum primae expeditionis |
 | 10 | Il lampo e l'eco | Biografia di uno strumento | Applica | 35 | 1262 | 133 | Fodina Isse |
-| 11 | I neutrini attraverso la luna | Dialogo | Applica | 35 | 1177 | 147 | Naufragium Maris |
+| 11 | I neutrini attraverso la luna | Dialogo | Applica | 35 | 1181 | 147 | Naufragium Maris |
 | 12 | Cinque colonie, una stella | Lettura di dati | Applica | 40 | 1154 | 108 | Bolis Raver |
 | 13 | Il veleno del reattore | Caso della colonia | Applica | 35 | 1243 | 182 | Fodina Lori |
 | 14 | Dove i modelli si fermano | Modello e limiti | Approfondisci | 40 | 1246 | 112 | Excubitorium Marne |
