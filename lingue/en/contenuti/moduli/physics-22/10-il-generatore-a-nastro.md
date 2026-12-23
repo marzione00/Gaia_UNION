@@ -39,7 +39,7 @@ The current that the belt carries is also limited by the dielectric strength of 
 
 $$I \approx 2.7 \times 10^{-5} \cdot 0.05 \cdot 10\ \text{A} \approx 13\ \mu\text{A},$$
 
-a few tens of microamperes at the very most, as in real machines. With this current the sphere would reach its maximum voltage in less than a second; in practice it takes a few seconds, because part of the charge leaks away along the column and into the air.
+a few tens of microamperes, as in real machines. With this current the sphere would reach its maximum voltage in less than a second; in practice it takes a few seconds, because part of the charge leaks away along the column and into the air.
 
 ## Van de Graaff’s machine {#storia}
 
