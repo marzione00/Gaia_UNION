@@ -47,7 +47,7 @@ Il punto di osservazione sul Lago di lava è una piattaforma di roccia scura, a 
 
 **Davide.** Allora la mia conclusione era giusta per il motivo sbagliato?
 
-**Hana.** In parte. Il cloridrico va filtrato, ma l'anidride solforosa non è meno importante solo perché la tabella la chiama debole. E c'è un ultimo confronto che chiarisce le cose. Un'acqua satura di anidride carbonica a un'atmosfera, circa 0,034 moli per litro, ha pH di circa {{phc1|1}}. Una soluzione di acido cloridrico diecimila volte più diluita di quella di prima, $1{,}0 \times 10^{-4}$ moli per litro, ha pH 4,0. Un acido debole concentrato può essere più acido di un acido forte diluito.
+**Hana.** In parte. Il cloridrico va filtrato, ma l'anidride solforosa non è meno importante solo perché la tabella la chiama debole. E c'è un ultimo confronto che chiarisce le cose. Un'acqua satura di anidride carbonica a un'atmosfera, circa 0,034 moli per litro, ha pH di circa {{phc1|1}}. Una soluzione di acido cloridrico cento volte più diluita di quella di prima, $1{,}0 \times 10^{-4}$ moli per litro, ha pH 4,0. Un acido debole concentrato può essere più acido di un acido forte diluito.
 
 ## Il lettore giudica {#giudizio}
 

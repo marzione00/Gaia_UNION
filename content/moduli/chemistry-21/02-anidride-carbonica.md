@@ -104,7 +104,7 @@ Un modo indipendente per verificare il calcolo è il bilancio delle cariche. Una
 
 $$[\mathrm{H_3O^+}] = [\mathrm{HCO_3^-}] + 2\,[\mathrm{CO_3^{2-}}] + [\mathrm{OH^-}] .$$
 
-Il coefficiente 2 compare perché ogni ione carbonato porta due cariche negative. Con i valori trovati il secondo e il terzo termine del membro destro sono migliaia di volte più piccoli del primo, e l'uguaglianza si riduce a $[\mathrm{H_3O^+}] = [\mathrm{HCO_3^-}]$, l'ipotesi da cui si era partiti. Il bilancio delle cariche è uno strumento generale: nelle acque delle sorgenti, ricche di ioni calcio, sodio e cloruro, conterrà molti più termini, e sarà la chiave per capire perché alcune sorgenti sono acide e altre basiche.
+Il coefficiente 2 compare perché ogni ione carbonato porta due cariche negative. Con i valori trovati il secondo e il terzo termine del membro destro sono almeno mille volte più piccoli del primo, e l'uguaglianza si riduce a $[\mathrm{H_3O^+}] = [\mathrm{HCO_3^-}]$, l'ipotesi da cui si era partiti. Il bilancio delle cariche è uno strumento generale: nelle acque delle sorgenti, ricche di ioni calcio, sodio e cloruro, conterrà molti più termini, e sarà la chiave per capire perché alcune sorgenti sono acide e altre basiche.
 
 ## Tre acque a confronto {#confronto}
 

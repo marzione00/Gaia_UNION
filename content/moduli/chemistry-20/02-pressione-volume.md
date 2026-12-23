@@ -76,7 +76,7 @@ Negli equilibri eterogenei il conto si fa sulle sole specie gassose, perché i s
 
 La decomposizione del carbonato di calcio, $\mathrm{CaCO_3(s)} \rightleftharpoons \mathrm{CaO(s)} + \mathrm{CO_2(g)}$, ha $\Delta n = +1$ contando solo i gas. Comprimendo, il sistema si sposta verso il solido, cioè l'ossido si ricarbonata.
 
-L'effetto è la ragione per cui su {{pianeta}}, con {{patm|1}} bar di pressione ambiente, un forno da calce aperto all'atmosfera non conviene: la pressione di equilibrio dell'anidride carbonica dovrebbe superare quella esterna, e la temperatura necessaria supererebbe i millecento gradi. I forni della stazione lavorano in camere depressurizzate, e il costo della pompa a vuoto è la voce principale del bilancio della calce.
+L'effetto è la ragione per cui su {{pianeta}}, con {{patm|1}} bar di pressione ambiente, tenere un forno da calce aperto all'atmosfera costerebbe troppo: la pressione di equilibrio dell'anidride carbonica dovrebbe superare quella esterna, e la temperatura necessaria supererebbe i millecento gradi. I forni della stazione lavorano in camere depressurizzate, e il costo della pompa a vuoto è la voce principale del bilancio della calce.
 
 ## Un conto svolto per esteso {#svolto}
 

@@ -6,13 +6,13 @@ Il programma dei moduli chiede venti moduli per pianeta scritti per quel pianeta
 
 ## Quanto è grande il programma
 
-I 125 pianeti con moduli portano 2365 moduli e 2.868.760 parole, di cui 427.033 nell'autovalutazione (15%), con 8539 esercizi e domande di controllo, 19.004 sezioni e 102.890 minuti di lavoro dichiarati. Le 30 aree della galassia hanno tutte almeno un pianeta con moduli.
+I 125 pianeti con moduli portano 2365 moduli e 2.868.761 parole, di cui 427.033 nell'autovalutazione (15%), con 8539 esercizi e domande di controllo, 19.004 sezioni e 102.890 minuti di lavoro dichiarati. Le 30 aree della galassia hanno tutte almeno un pianeta con moduli.
 
 | Disciplina | Pianeti | Moduli | Parole | Autovalutazione | Esercizi | Concetti distinti |
 |---|---:|---:|---:|---:|---:|---:|
 | Matematica | 25 | 450 | 559.260 | 14% | 1702 | 466 |
 | Fisica | 40 | 720 | 895.564 | 14% | 2658 | 597 |
-| Chimica | 25 | 497 | 571.007 | 15% | 1639 | 437 |
+| Chimica | 25 | 497 | 571.008 | 15% | 1639 | 437 |
 | Biologia | 35 | 698 | 842.929 | 17% | 2540 | 711 |
 
 ## Nessun pianeta scritto come un altro
@@ -113,7 +113,7 @@ Parole del modulo più corto e del più lungo nell'ultima colonna.
 | 67. Velocità di reazione | Chimica | 20 | 18 | 22.021 | 12% | 65 | 16 | 19 | 808 / 1595 |
 | 68. Temperatura e attivazione | Chimica | 20 | 18 | 22.228 | 12% | 67 | 16 | 19 | 708 / 1669 |
 | 69. Equilibrio chimico | Chimica | 20 | 18 | 22.794 | 18% | 86 | 23 | 19 | 789 / 1748 |
-| 70. Perturbazioni dell’equilibrio | Chimica | 20 | 18 | 24.573 | 18% | 87 | 23 | 19 | 998 / 1834 |
+| 70. Perturbazioni dell’equilibrio | Chimica | 20 | 18 | 24.574 | 18% | 87 | 23 | 19 | 998 / 1834 |
 | 71. Acidi, basi e pH | Chimica | 18 | 16 | 22.799 | 17% | 61 | 20 | 17 | 605 / 2168 |
 | 72. Soluzioni tampone | Chimica | 20 | 18 | 25.535 | 18% | 89 | 22 | 19 | 914 / 1802 |
 | 73. Ossidazione, riduzione ed elettrochimica | Chimica | 20 | 18 | 23.868 | 18% | 89 | 25 | 19 | 820 / 1902 |
