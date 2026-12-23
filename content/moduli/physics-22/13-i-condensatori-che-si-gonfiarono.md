@@ -17,13 +17,13 @@ Nel giro di due anni il convertitore si guastò tre volte. La prima volta si fer
 
 ## Il condensatore elettrolitico {#elettrolitico}
 
-I condensatori del convertitore erano elettrolitici all'alluminio, cilindri grandi come un pollice con capacità di migliaia di microfarad a qualche centinaio di volt. Dentro c'è un nastro d'alluminio arrotolato, che fa da prima armatura. La sua superficie è stata incisa chimicamente fino a diventare una spugna di cavità microscopiche, che ne moltiplicano l'area per decine di volte. Su di essa, con un processo elettrochimico, si fa crescere uno strato d'ossido d'alluminio, un ottimo isolante con una costante dielettrica di circa 9. La seconda armatura è un liquido conduttore, l'elettrolita, che penetra in tutte le cavità e si adatta alla superficie dell'ossido come l'acqua al fondo di una spugna.
+I condensatori del convertitore erano elettrolitici all'alluminio, cilindri grandi come una lattina con capacità di migliaia di microfarad a qualche centinaio di volt. Dentro c'è un nastro d'alluminio arrotolato, che fa da prima armatura. La sua superficie è stata incisa chimicamente fino a diventare una spugna di cavità microscopiche, che ne moltiplicano l'area per decine di volte. Su di essa, con un processo elettrochimico, si fa crescere uno strato d'ossido d'alluminio, un ottimo isolante con una costante dielettrica di circa 9. La seconda armatura è un liquido conduttore, l'elettrolita, che penetra in tutte le cavità e si adatta alla superficie dell'ossido come l'acqua al fondo di una spugna.
 
 Il segreto della capacità sta nello spessore dell'ossido. Lo strato cresce di poco più di un nanometro per ogni volt della tensione con cui viene formato: per un condensatore da 450 V è spesso circa sei decimi di micrometro. Con la formula del condensatore piano, ogni metro quadrato di superficie vale
 
 $$\frac{C}{A} = \frac{\varepsilon_r\varepsilon_0}{d} \approx \frac{9 \cdot 8{,}85 \times 10^{-12}}{6 \times 10^{-7}}\ \text{F/m}^2 \approx 1{,}3 \times 10^{-4}\ \text{F/m}^2,$$
 
-e l'area moltiplicata dall'incisione porta la capacità di un piccolo cilindro alle migliaia di microfarad. Il campo nell'ossido, alla tensione nominale, è enorme: $450\ \text{V}/6 \times 10^{-7}\ \text{m} \approx 7 \times 10^8$ V/m, più di duecento volte la rigidità dell'aria terrestre. L'ossido regge perché è compatto e privo di difetti; quando si danneggia in un punto, la piccola corrente che passa lo ripara facendolo ricrescere.
+e l'area moltiplicata dall'incisione porta la capacità di un cilindro così alle migliaia di microfarad. Il campo nell'ossido, alla tensione nominale, è enorme: $450\ \text{V}/6 \times 10^{-7}\ \text{m} \approx 7 \times 10^8$ V/m, più di duecento volte la rigidità dell'aria terrestre. L'ossido regge perché è compatto e privo di difetti; quando si danneggia in un punto, la piccola corrente che passa lo ripara facendolo ricrescere.
 
 ## Che cosa fa il calore {#calore}
 

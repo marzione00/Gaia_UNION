@@ -67,7 +67,7 @@ Akosua shows Nicola a detail of the aerial on the roof of the outpost: a thin me
 
 The reason can be understood with two conducting spheres of different radii, connected by a thin wire. The two spheres must be in the same electrical state, and the calculation, which the module on potential will carry out in full, shows that their charges are proportional to their radii. The charge density, that is the charge divided by the surface area, is then inversely proportional to the radius: the small sphere has a stronger field.
 
-Near a point the field can become so strong that it tears electrons from the molecules of the air and makes it a conductor: the point loses charge slowly, with a faint glow and a slight crackling. It is the sailors’ St Elmo’s fire, and it is the principle of Franklin’s lightning rod: a point connected to earth discharges the surrounding air and, if the lightning does come, offers it a safe road to the ground.
+Near a point the field can become so strong that it tears electrons from the molecules of the air and makes it a conductor: the point loses charge slowly, with a faint glow and a slight crackling. It is the sailors’ St Elmo’s fire, and it is the principle of Franklin’s lightning rod: a point connected to earth concentrates the field around itself and, if the lightning does come, offers it a safe road to the ground.
 
 ## The law in local form {#locale}
 

@@ -67,7 +67,7 @@ Akosua mostra a Nicola un dettaglio dell'antenna sul tetto dell'avamposto: una s
 
 Si capisce il perché con due sfere conduttrici di raggi diversi, collegate da un filo sottile. Le due sfere devono trovarsi nello stesso stato elettrico, e il conto, che il modulo sul potenziale svolgerà per intero, mostra che le loro cariche sono proporzionali ai raggi. La densità di carica, cioè la carica divisa per la superficie, è allora inversamente proporzionale al raggio: la sfera piccola ha un campo più intenso.
 
-Vicino a una punta il campo può diventare così forte da strappare elettroni alle molecole dell'aria e renderla conduttrice: la punta perde carica lentamente, con un debole bagliore e un lieve crepitio. È il fuoco di Sant'Elmo dei marinai, ed è il principio del parafulmine di Franklin: una punta collegata a terra scarica l'aria circostante e, se il fulmine arriva, gli offre una strada sicura verso il suolo.
+Vicino a una punta il campo può diventare così forte da strappare elettroni alle molecole dell'aria e renderla conduttrice: la punta perde carica lentamente, con un debole bagliore e un lieve crepitio. È il fuoco di Sant'Elmo dei marinai, ed è il principio del parafulmine di Franklin: una punta collegata a terra concentra il campo intorno a sé e, se il fulmine arriva, gli offre una strada sicura verso il suolo.
 
 ## La legge in forma locale {#locale}
 

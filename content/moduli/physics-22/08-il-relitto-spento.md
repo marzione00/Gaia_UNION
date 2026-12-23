@@ -14,7 +14,7 @@ c-ty: 100000*1000e-6
 
 Il relitto Loten è un lander da carico che si posò male, molti anni fa, su un pendio di ghiaia a sud dell'altopiano. Lo scafo è inclinato e la stiva aperta, ma l'elettronica di bordo è in buona parte intatta, e i coloni di {{colonia}} lo visitano di tanto in tanto per recuperare cavi, motori e convertitori di potenza. Questa volta Elisa Lombardi accompagna Rodrigo Albornoz, che deve smontare l'alimentatore di un argano.
 
-La batteria del lander è stata staccata da anni, e il quadro elettrico è spento. Elisa allunga la mano verso i morsetti di un grosso cilindro grigio dentro l'alimentatore, e Rodrigo la ferma. Il cilindro è un condensatore da mille microfarad, e sulla sua etichetta c'è scritto 900 volt.
+La batteria del lander, ricollegata il giorno prima per provare l'argano, è stata staccata di nuovo, e il quadro elettrico è spento. Elisa allunga la mano verso i morsetti di un grosso cilindro grigio dentro l'alimentatore, e Rodrigo la ferma. Il cilindro è un condensatore da mille microfarad, e sulla sua etichetta c'è scritto 900 volt.
 
 ## L'errore {#errore}
 
@@ -40,7 +40,7 @@ Anche la tensione da sola conta. Sopra qualche decina di volt la corrente attrav
 
 ## Il modo giusto {#procedura}
 
-Rodrigo mostra a Elisa la procedura. Prima misura la tensione ai capi del condensatore con un voltmetro adatto a quelle tensioni, tenendo le mani sui puntali isolati. Il voltmetro segna 312 volt: dopo anni, il condensatore conserva ancora una cinquantina di joule. Poi collega ai morsetti un'asta di scarica, un bastone isolante che porta una resistenza di qualche migliaio di ohm in serie con un cavo: la resistenza limita la corrente e trasforma l'energia in calore in un paio di secondi, senza scintille violente. Infine misura di nuovo, trova zero, e lascia i morsetti collegati fra loro con un filo per tutto il tempo del lavoro.
+Rodrigo mostra a Elisa la procedura. Prima misura la tensione ai capi del condensatore con un voltmetro adatto a quelle tensioni, tenendo le mani sui puntali isolati. Il voltmetro segna 312 volt: a un giorno dallo spegnimento, il condensatore conserva ancora una cinquantina di joule. Poi collega ai morsetti un'asta di scarica, un bastone isolante che porta una resistenza di qualche migliaio di ohm in serie con un cavo: la resistenza limita la corrente e trasforma l'energia in calore in una decina di secondi, senza scintille violente. Infine misura di nuovo, trova zero, e lascia i morsetti collegati fra loro con un filo per tutto il tempo del lavoro.
 
 ## La tensione che ritorna {#ritorno}
 

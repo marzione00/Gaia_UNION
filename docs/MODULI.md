@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.868.037 parole, di cui 426.927 negli esercizi e nelle domande di autovalutazione (15%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.868.050 parole, di cui 426.927 negli esercizi e nelle domande di autovalutazione (15%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -111,8 +111,8 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 43. Gas ideali | 18 | 16 | 6 | 22.755 | 15% | 71 | 735 |
 | 44. Calore e capacità termica | 18 | 16 | 6 | 22.226 | 14% | 69 | 735 |
 | 45. Termodinamica e rendimento | 18 | 16 | 6 | 22.206 | 13% | 69 | 750 |
-| 46. Cariche e campo elettrico | 18 | 16 | 6 | 22.118 | 14% | 68 | 745 |
-| 47. Potenziale ed energia elettrica | 18 | 16 | 6 | 22.333 | 14% | 73 | 740 |
+| 46. Cariche e campo elettrico | 18 | 16 | 6 | 22.120 | 14% | 68 | 745 |
+| 47. Potenziale ed energia elettrica | 18 | 16 | 6 | 22.344 | 14% | 73 | 740 |
 | 48. Circuiti e legge di Ohm | 18 | 16 | 6 | 22.264 | 14% | 81 | 740 |
 | 49. Induzione elettromagnetica | 18 | 16 | 6 | 22.141 | 13% | 82 | 740 |
 | 50. Fotoni ed energia quantizzata | 18 | 16 | 6 | 22.127 | 14% | 86 | 715 |
@@ -3092,7 +3092,7 @@ Concetti: carica elettrica e sua conservazione; quantizzazione della carica; con
 |---:|---|---|---|---:|---:|---:|---|
 | 01 | La scintilla della tuta | Capitolo di campo | Base | 55 | 1533 | 156 | Statio Vaver |
 | 02 | Il campo dell'aria | Capitolo di campo | Applica | 55 | 1509 | 161 | Statio tempestatum Oralo |
-| 03 | La gabbia dell'avamposto | Capitolo di campo | Approfondisci | 60 | 1508 | 154 | Excubitorium Pamo |
+| 03 | La gabbia dell'avamposto | Capitolo di campo | Approfondisci | 60 | 1510 | 154 | Excubitorium Pamo |
 | 04 | La lanterna e il paralume | Analogia guidata | Base | 25 | 1257 | 155 | Cippus Terpe |
 | 05 | Due palline nel faro | Esperimento sul campo | Applica | 40 | 1250 | 124 | Pharus Orato |
 | 06 | Quanti elettroni in una scossa | Stima di Fermi | Applica | 35 | 1210 | 85 | Fodina Solsol |
@@ -3124,7 +3124,7 @@ Concetti: lavoro del campo e forza conservativa; energia potenziale elettrica; p
 | 05 | Due fogli d'alluminio | Esperimento sul campo | Applica | 40 | 1123 | 180 | Domus vitreae Isse |
 | 06 | L'energia di un fulmine | Stima di Fermi | Applica | 35 | 1308 | 168 | Pharus Dupa |
 | 07 | L'energia sta nel campo | Dimostrazione | Approfondisci | 45 | 1176 | 142 | Obelisci Sanor |
-| 08 | Il relitto spento | Errore del colono | Base | 25 | 1129 | 95 | Naufragium Loten |
+| 08 | Il relitto spento | Errore del colono | Base | 25 | 1140 | 95 | Naufragium Loten |
 | 09 | La bottiglia di Leida | Storia di una scoperta | Base | 30 | 1246 | 139 | Observatorium Lito |
 | 10 | Il generatore a nastro | Biografia di uno strumento | Applica | 35 | 1157 | 104 | Terebra Lervel |
 | 11 | Il passo durante la tempesta | Dialogo | Applica | 30 | 1131 | 152 | Fodina Nera |

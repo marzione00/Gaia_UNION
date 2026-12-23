@@ -374,5 +374,7 @@
  "vortici": "vortices",
  "vera": "true",
  "moli": "moles",
- "pareti": "walls"
+ "pareti": "walls",
+ "libera": "free",
+ "rottura": "breakdown"
 }
