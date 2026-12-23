@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.871.714 parole, di cui 427.706 negli esercizi e nelle domande di autovalutazione (15%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.871.720 parole, di cui 427.709 negli esercizi e nelle domande di autovalutazione (15%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -39,7 +39,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 106. Scoprire gli esopianeti | 20 | 18 | 6 | 26.604 | 18% | 70 | 1120 |
 | 107. Atmosfere degli esopianeti e JWST | 20 | 18 | 6 | 27.803 | 18% | 70 | 1120 |
 | 108. Biofirme e falsi positivi | 20 | 18 | 6 | 26.877 | 17% | 70 | 1120 |
-| 109. Panspermia e protezione planetaria | 20 | 18 | 6 | 28.442 | 18% | 70 | 1110 |
+| 109. Panspermia e protezione planetaria | 20 | 18 | 6 | 28.448 | 18% | 70 | 1110 |
 | 110. Tecnofirme, SETI ed equazione di Drake | 20 | 18 | 6 | 30.105 | 18% | 70 | 1120 |
 | 51. Materia, proprietà e densità | 19 | 17 | 6 | 22.441 | 16% | 48 | 755 |
 | 52. Atomi, isotopi e massa media | 20 | 18 | 6 | 22.797 | 14% | 48 | 800 |
@@ -1111,7 +1111,7 @@ Concetti: panspermia; litopanspermia; espulsione; pressione d'urto; traversata; 
 | 14 | Verso le tecnofirme | Ponte fra discipline | Approfondisci | 50 | 1025 | 218 | Vena Tonsil |
 | 15 | Da Kelvin a Tianwen-3 | Cronaca della colonia | Base | 50 | 1424 | 218 | Pharus Ulmi |
 | 16 | Glossario della panspermia | Glossario ragionato | Base | 45 | 1555 | 201 | Terebra Zada |
-| 17 | La relazione sul rastrello di esposizione | Relazione di campo | Applica | 55 | 989 | 217 | Fodina Oradu |
+| 17 | La relazione sul rastrello di esposizione | Relazione di campo | Applica | 55 | 995 | 220 | Fodina Oradu |
 | 18 | Che cosa la panspermia non stabilisce | Modello e limiti | Approfondisci | 50 | 1542 | 207 | Cippus Silgi |
 | 19 | Sintesi del ciclo | Sintesi | Approfondisci | 50 | 1503 | 214 | Pharus Riar |
 | 20 | Problemi sulla panspermia | Banca di problemi | Applica | 70 | 1053 | 866 | Naufragium Verel |

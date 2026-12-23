@@ -81,8 +81,8 @@ Il programma applica il paragone ai propri voli, che costituiscono il caso più 
 | Grandezza del volo locale | Valore |
 |---|---|
 | durata del trasferimento | da tre a cinque settimane |
-| dose accumulata dietro la struttura del veicolo | circa 0,05 gray |
-| riduzioni di dieci volte per spore con dose decimale di due kilogray | 0,000025 |
+| dose accumulata dietro la struttura del veicolo | circa 0,013 gray |
+| riduzioni di dieci volte per spore con dose decimale di due kilogray | 0,0000065 |
 | sopravvivenza attesa del carico biologico | praticamente completa |
 
 La quarta riga definisce il problema che la camera pulita affronta: tutto quanto parte arriva, quindi il controllo deve avvenire alla partenza.

@@ -105,7 +105,7 @@ Le prove di distacco che forniscono il terzo fattore meritano una descrizione. S
 | pannelli compositi | 0,8 |
 | media pesata sulle aree | 1,0 |
 
-La seconda e la terza riga individuano le parti su cui il programma ha concentrato le modifiche, perché il rivestimento termico e le guarnizioni contribuiscono per oltre due terzi del totale malgrado coprano un quinto della superficie.
+La seconda e la terza riga individuano le parti su cui il programma ha concentrato le modifiche, perché il rivestimento termico e le guarnizioni contribuiscono per oltre la metà del totale malgrado coprano un quinto della superficie.
 
 ## La stessa stima per la contaminazione inversa {#inversa}
 

@@ -57,14 +57,14 @@ Il terzo passo costituisce la particolarità del metodo: il riscaldamento uccide
 | punti campionati per velivolo | 40 |
 | area complessiva campionata | 1 000 centimetri quadrati |
 | superficie esterna del velivolo | 38 metri quadrati |
-| frazione campionata | 0,026 per cento |
+| frazione campionata | 0,26 per cento |
 | requisito adottato | 30 spore in tutto |
 
 La quarta riga definisce il problema statistico del metodo: il conteggio misura una frazione minima della superficie, e l'estrapolazione al totale introduce un'incertezza che domina il risultato.
 
 ## Il problema dell'estrapolazione {#estrapolazione}
 
-Con quaranta tamponi su una superficie di trentotto metri quadrati, il conteggio misura una parte su quattromila. Se i tamponi danno in tutto due colonie, la densità stimata vale 0,002 spore per centimetro quadrato e il totale sulla superficie vale 760 spore, assai sopra il requisito; se danno zero colonie, il totale stimato vale zero e l'incertezza resta enorme, perché un conteggio nullo su una frazione minima non esclude numeri elevati.
+Con quaranta tamponi su una superficie di trentotto metri quadrati, il conteggio misura una parte su quattrocento. Se i tamponi danno in tutto due colonie, la densità stimata vale 0,002 spore per centimetro quadrato e il totale sulla superficie vale 760 spore, assai sopra il requisito; se danno zero colonie, il totale stimato vale zero e l'incertezza resta enorme, perché un conteggio nullo su una frazione minima non esclude numeri elevati.
 
 | Colonie contate sui 40 tamponi | Totale stimato | Limite superiore al 95 per cento |
 |---|---|---|
@@ -155,7 +155,7 @@ Per uccidere le cellule vegetative e lasciare le spore: il conteggio misura cos�
 ::: esercizio Perché il campionamento non basta [avanzato]
 Perché il requisito di trenta spore non si verifica con i tamponi?
 >>> soluzione
-Perché quaranta tamponi coprono mille centimetri quadrati su una superficie di trentotto metri quadrati, cioè una parte su quattromila, e l'estrapolazione moltiplica per quel fattore sia il conteggio sia la sua incertezza. Un conteggio nullo su quella frazione resta compatibile con oltre mille spore sulla superficie complessiva, quindi la misura non può dimostrare il rispetto di un requisito di trenta. La verifica viene allora affidata al processo: le parti esterne subiscono una sterilizzazione a secco a 125 gradi per trenta ore, che riduce il carico biologico di almeno quattro ordini di grandezza, e il campionamento serve a confermare che il carico prima del trattamento rientri nell'intervallo per cui quella riduzione è sufficiente.
+Perché quaranta tamponi coprono mille centimetri quadrati su una superficie di trentotto metri quadrati, cioè una parte su quattrocento, e l'estrapolazione moltiplica per quel fattore sia il conteggio sia la sua incertezza. Un conteggio nullo su quella frazione resta compatibile con oltre mille spore sulla superficie complessiva, quindi la misura non può dimostrare il rispetto di un requisito di trenta. La verifica viene allora affidata al processo: le parti esterne subiscono una sterilizzazione a secco a 125 gradi per trenta ore, che riduce il carico biologico di almeno quattro ordini di grandezza, e il campionamento serve a confermare che il carico prima del trattamento rientri nell'intervallo per cui quella riduzione è sufficiente.
 :::
 
 ## Fonti {#fonti}

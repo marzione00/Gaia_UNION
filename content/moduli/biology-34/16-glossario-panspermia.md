@@ -1,7 +1,7 @@
 ---
 id: m16
 titolo: Glossario della panspermia
-sottotitolo: Ventitré termini e il loro uso preciso
+sottotitolo: Ventiquattro termini e il loro uso preciso
 tipo: glossario
 livello: base
 minuti: 45

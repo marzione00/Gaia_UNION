@@ -65,7 +65,7 @@ Il confronto fra la quinta riga dei dati e la sesta chiarisce il punto. Negli al
 
 Le incertezze statistiche risultano minime rispetto alla dispersione fra i sei campioni della stessa condizione, che raggiunge il venti per cento del valore: la relazione deve riportare la seconda invece della prima.
 
-La convenzione adottata prescrive di riportare entrambe, con la dispersione fra campioni come incertezza principale e quella statistica come nota. La ragione è che un lettore abituato ai conteggi potrebbe interpretare la radice del numero come incertezza complessiva, e sottostimare così di un fattore cento l'errore da attribuire al risultato.
+La convenzione adottata prescrive di riportare entrambe, con la dispersione fra campioni come incertezza principale e quella statistica come nota. La ragione è che un lettore abituato ai conteggi potrebbe interpretare la radice del numero come incertezza complessiva, e sottostimare così di un fattore fra dieci e sessanta l'errore da attribuire al risultato.
 
 ## La tavola dei controlli {#controlli}
 
@@ -104,13 +104,13 @@ Perché scriverla all'inizio impedisce di presentare come conclusione quanto i d
 ::: esercizio La perdita negli alloggiamenti ciechi [medio]
 Perché la radiazione non spiega la perdita dell'ottantotto per cento?
 >>> soluzione
-Perché in tre anni la dose accumulata ammonta a circa due gray, cioè sotto un millesimo di dose decimale: la legge prevede una perdita di qualche parte su mille, e la perdita osservata è quattrocento volte maggiore.
+Perché in tre anni la dose accumulata ammonta a circa mezzo gray, cioè un quarto di millesimo di dose decimale: la legge prevede una perdita di qualche parte su diecimila, e la perdita osservata è millecinquecento volte maggiore.
 :::
 
 ::: esercizio Quale incertezza riportare [avanzato]
 Perché la relazione riporta la dispersione fra campioni invece di quella statistica?
 >>> soluzione
-Perché la dispersione fra i sei campioni della stessa condizione raggiunge il venti per cento del valore, mentre l'incertezza statistica del conteggio resta sotto l'uno per cento: la prima domina di due ordini di grandezza. L'origine della differenza sta nella variabilità biologica e nelle condizioni locali di ciascun alloggiamento, come lo spessore effettivo della regolite e l'esposizione al sole durante il giorno. Riportare soltanto l'incertezza statistica suggerirebbe una precisione cento volte superiore a quella reale, errore che un lettore abituato ai conteggi commetterebbe facilmente, quindi la convenzione del programma prescrive di riportare entrambe con la dispersione fra campioni come incertezza principale.
+Perché la dispersione fra i sei campioni della stessa condizione raggiunge il venti per cento del valore, mentre l'incertezza statistica del conteggio resta sotto l'uno per cento: la prima domina di oltre un ordine di grandezza. L'origine della differenza sta nella variabilità biologica e nelle condizioni locali di ciascun alloggiamento, come lo spessore effettivo della regolite e l'esposizione al sole durante il giorno. Riportare soltanto l'incertezza statistica suggerirebbe una precisione almeno dieci volte superiore a quella reale, errore che un lettore abituato ai conteggi commetterebbe facilmente, quindi la convenzione del programma prescrive di riportare entrambe con la dispersione fra campioni come incertezza principale.
 :::
 
 ## Fonti {#fonti}
