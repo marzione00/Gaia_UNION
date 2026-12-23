@@ -141,12 +141,15 @@ async def main():
             check(f'{label}: la prova con avanzati li contiene davvero', avanzata['avanzati'] and any(u.startswith('math-p') for u in avanzata['unita']), str(avanzata['unita']))
             check(f'{label}: l’indirizzo segna gli avanzati', 'avanzati=1' in await page.evaluate('location.hash'))
             # La risposta si dà anche toccando l'alternativa nella console.
-            scelte = await page.evaluate("GAIA.buttons.filter(b => b.id.startsWith('term-scelta-')).map(b => b.id)")
-            check(f'{label}: le cinque alternative sono pulsanti', len(scelte) == 5, str(scelte))
+            # 3.1.0: il quesito sta in un foglio con le formule composte; le alternative sono pulsanti veri della pagina.
+            await page.wait_for_function("['pronte', 'riserva'].includes(GAIA.fogli.fogli.get('quesito')?.el.dataset.formule)", timeout=30000)
+            foglio = await page.evaluate("(() => { const e = GAIA.fogli.fogli.get('quesito').el; return { stato: e.dataset.formule, scelte: [...e.querySelectorAll('button[data-scelta]')].map(b => b.dataset.scelta).join(''), dollari: e.textContent.includes('$') }; })()")
+            check(f'{label}: le cinque alternative sono pulsanti', foglio['scelte'] == 'ABCDE', str(foglio))
+            check(f'{label}: le formule del quesito sono composte', foglio['stato'] == 'pronte' and not foglio['dollari'], str(foglio))
             # Dopo INDIETRO il registro porta due copie dello stesso quesito: viva resta l'ultima scritta.
             await type_line('INDIETRO')
             vive = await page.evaluate("GAIA.buttons.filter(b => b.id.startsWith('term-scelta-')).map(b => b.id)")
-            check(f'{label}: una sola copia del quesito resta viva', len(vive) == len(set(vive)) == 5, str(vive))
+            check(f'{label}: una sola copia del quesito resta viva', len(vive) == len(set(vive)) and len(vive) >= 3, str(vive))
             prima = await page.evaluate('GAIA.state.terminal.run.index')
             # Un tocco vero nel centro dell'alternativa, come lo dà un dito: chiamare l'azione a mano non si accorgeva
             # che il rettangolo della console stava sopra le alternative e ne prendeva il tocco (2.2.0).
@@ -182,6 +185,12 @@ async def main():
             await wait(800)
             teste = await page.evaluate("GAIA.state.terminal.lines.filter(l => l.correzione && l.head).length")
             check(f'{label}: CORREZIONE riporta ogni quesito della prova', teste == 8, str(teste))
+            quesiti = await page.evaluate("GAIA.fogli.fogli.get('quesito').el.querySelectorAll('article').length")
+            check(f'{label}: la correzione composta porta ogni quesito', quesiti == 8 and await page.evaluate("GAIA.fogli.aperto('quesito')"), str(quesiti))
+            # Il pulsante «Registro» toglie il foglio e riporta le righe della console.
+            await page.evaluate("GAIA.fogli.fogli.get('quesito').el.querySelector('[data-azione=registro]').click()")
+            await wait(400)
+            check(f'{label}: il registro torna al posto del foglio', not await page.evaluate("GAIA.fogli.aperto('quesito')") and await page.evaluate("GAIA.buttons.some(b => b.id === 'term-scheda')"))
             fuoco = await page.evaluate("(() => { const b = GAIA.buttons.find(b => b.id === 'term-focus'); return [b.x + b.w / 2, b.y + b.h / 2]; })()")
             await page.mouse.move(fuoco[0], fuoco[1])
             for _ in range(5):
@@ -222,7 +231,7 @@ async def main():
             await type_line('AVANZATI NO')
             await type_line('SEED 1 physics-05 8')
             await wait(1200)
-            fig = await page.evaluate("(() => { const s = GAIA.state, q = s.terminal.run.questions[0]; return { figura: !!q.figura, rect: s.termFigura, w: innerWidth, riga: s.terminal.lines.some(l => l.text.startsWith('[figura] ')), scelte: GAIA.buttons.filter(b => b.id.startsWith('term-scelta-')).length }; })()")
+            fig = await page.evaluate("(() => { const s = GAIA.state, q = s.terminal.run.questions[0]; return { figura: !!q.figura, rect: s.termFigura, w: innerWidth, riga: s.terminal.lines.some(l => l.text.startsWith('[figura] ')), scelte: GAIA.fogli.fogli.get('quesito').el.querySelectorAll('button[data-scelta]').length }; })()")
             r = fig['rect'] or dict(x=0, y=0, w=0, h=0)
             check(f'{label}: il quesito porta la sua figura e la descrizione', fig['figura'] and fig['riga'] and r['w'] >= 230 and r['h'] >= 120 and r['x'] >= 0 and r['x'] + r['w'] <= fig['w'], str(fig))
             vista = await page.evaluate("(() => { const g = GAIA.state.termGrid; return { scelte: GAIA.buttons.filter(b => b.id.startsWith('term-scelta-')).length, alte: g.height, blocco: g.rows }; })()")

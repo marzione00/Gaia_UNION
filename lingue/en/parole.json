@@ -42,5 +42,10 @@
  "atmosfera secondaria": "secondary atmosphere",
  "costante di dissociazione": "dissociation constant",
  "cella a combustibile": "fuel cell",
- "polimero naturale": "natural polymer"
+ "polimero naturale": "natural polymer",
+ "media": "medium",
+ "alta": "high",
+ "saltata": "skipped",
+ "trascorso": "elapsed",
+ "valutazione": "mark"
 }

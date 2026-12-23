@@ -62,6 +62,8 @@ function showQuestion(t) {
     const n = t.run.index + 1, tot = t.run.questions.length;
     // 2.5.0: il punto più avanzato raggiunto distingue nella mappa i quesiti saltati da quelli ancora da vedere.
     t.run.massimo = Math.max(t.run.massimo || 0, t.run.index);
+    // 3.1.0: la scheda che la pagina compone con le formule; ogni altro comando la toglie e torna il registro.
+    t.scheda = { tipo: 'quesito', id: q.id };
     say(t, '');
     say(t, `[${n}/${tot}] ${q.unita} · ${q.topic} · ${parola(q.difficulty)}`, 'note', { question: q.id, head: true });
     say(t, plain(q.prompt), 'ask', { question: q.id });
@@ -132,6 +134,7 @@ function correggi(t, n = null) {
     if (n !== null) {
         if (!(n >= 1 && n <= tot)) { say(t, `I quesiti vanno da 1 a ${tot}.`, 'bad'); return t; }
         correzione(t, run.questions[n - 1], n);
+        t.scheda = { tipo: 'correzione', id: run.questions[n - 1].id };
         return t;
     }
     say(t, '');
@@ -139,6 +142,7 @@ function correggi(t, n = null) {
     say(t, `Corrette ${t.report.correct} · errate ${t.report.wrong} · omesse ${t.report.unanswered}; scorri all’indietro per rileggere tutto.`, 'note');
     run.questions.forEach((q, i) => correzione(t, q, i + 1));
     say(t, '');
+    t.scheda = { tipo: 'correzioni' };
     say(t, 'Fine della correzione; PDF scarica lo stesso contenuto in un risultato stampabile.', 'note');
     return t;
 }
@@ -280,6 +284,7 @@ function reviewStep(t) {
     if (!list || !list.queue.length) { say(t, 'Ripasso concluso.', 'note'); t.review = null; return t; }
     const q = list.queue.shift();
     const given = list.answers[q.id];
+    t.scheda = { tipo: 'ripasso', id: q.id, restano: list.queue.length };
     say(t, '');
     say(t, `${q.unita} · ${q.topic}`, 'note');
     say(t, plain(q.prompt), 'ask');
@@ -297,6 +302,7 @@ function reviewStep(t) {
 export function execute(t, input, { banks = [], catalogo = null, now = Date.now(), padronanza = null, moduli = null } = {}) {
     const raw = String(input || '').trim();
     if (raw) { t.history.push(raw); if (t.history.length > 50) t.history.shift(); }
+    t.scheda = null;
     say(t, `${PROMPT} ${raw}`, 'cmd');
     if (!raw) return t;
     const [head, ...rest] = raw.split(/\s+/);
@@ -305,7 +311,7 @@ export function execute(t, input, { banks = [], catalogo = null, now = Date.now(
     if (LETTERS.includes(cmd) && cmd.length === 1) {
         if (!q) { say(t, 'Nessuna prova in corso: avviala con SIM.', 'note'); return t; }
         t.run.answers[q.id] = cmd;
-        if (t.run.index + 1 >= t.run.questions.length) { say(t, 'Ultimo quesito registrato; CONSEGNA chiude la prova.', 'note'); return t; }
+        if (t.run.index + 1 >= t.run.questions.length) { t.scheda = { tipo: 'quesito', id: q.id }; say(t, 'Ultimo quesito registrato; CONSEGNA chiude la prova.', 'note'); return t; }
         t.run.index++;
         showQuestion(t);
         return t;

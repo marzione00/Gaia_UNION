@@ -1,0 +1,17 @@
+{
+ "<dt>{0}</dt><dd>{1} di {2}{3}</dd><span class=\"barra\" aria-hidden=\"true\"><i style=\"--q:{4}\"></i></span>": "<dt>{0}</dt><dd>{1} of {2}{3}</dd><span class=\"barra\" aria-hidden=\"true\"><i style=\"--q:{4}\"></i></span>",
+ "<div class=\"prossimo\"><p><small>Da dove riprendere</small>{0}</p><button type=\"button\" class=\"primo\" data-azione=\"riprendi\">Riprendi</button><button type=\"button\" data-azione=\"argomenti\">Scegli un argomento</button></div>": "<div class=\"prossimo\"><p><small>Where you left off</small>{0}</p><button type=\"button\" class=\"primo\" data-azione=\"riprendi\">Resume</button><button type=\"button\" data-azione=\"argomenti\">Choose a topic</button></div>",
+ "<div class=\"prossimo\"><p><small>Per cominciare</small>Apri un’unità: da qui in poi il quadro segue quello che studi.</p><button type=\"button\" class=\"primo\" data-azione=\"argomenti\">Scegli un argomento</button></div>": "<div class=\"prossimo\"><p><small>To begin</small>Open a unit: from here on the board follows what you study.</p><button type=\"button\" class=\"primo\" data-azione=\"argomenti\">Choose a topic</button></div>",
+ "<section class=\"materia\" style=\"--c:{0}\"><h3><i class=\"anello\" style=\"--c:{1};--q:{2}\" aria-hidden=\"true\"></i>{3}</h3><dl>{4}{5}{6}<dt>Concetti acquisiti</dt><dd>{7}</dd><dt>Concetti da riprendere</dt><dd>{8}</dd></dl></section>": "<section class=\"materia\" style=\"--c:{0}\"><h3><i class=\"anello\" style=\"--c:{1};--q:{2}\" aria-hidden=\"true\"></i>{3}</h3><dl>{4}{5}{6}<dt>Concepts mastered</dt><dd>{7}</dd><dt>Concepts to revise</dt><dd>{8}</dd></dl></section>",
+ "Unità completate": "Units completed",
+ ", {0} in corso": ", {0} in progress",
+ "Moduli letti": "Modules read",
+ "Sezioni del libro": "Sections of the book",
+ "<li><span>{0}<small>{1} · {2} su {3}</small></span>{4}</li>": "<li><span>{0}<small>{1} · {2} of {3}</small></span>{4}</li>",
+ "<button type=\"button\" data-azione=\"studia\" data-modulo=\"{0}\">Studia</button>": "<button type=\"button\" data-azione=\"studia\" data-modulo=\"{0}\">Study</button>",
+ "<p class=\"nota\">Ogni prova consegnata misura i concetti delle sue unità: quelli deboli compaiono qui, con il modulo che li spiega.</p>": "<p class=\"nota\">Every test you submit measures the concepts of its units: the weak ones appear here, with the module that explains them.</p>",
+ "<li><span>{0}<small>{1}{2} corrette, {3} errate, {4} omesse</small></span><b class=\"voto{5}\">{6}</b></li>": "<li><span>{0}<small>{1}{2} correct, {3} wrong, {4} omitted</small></span><b class=\"voto{5}\">{6}</b></li>",
+ "<p class=\"nota\">Nessuna prova consegnata.</p>": "<p class=\"nota\">No test submitted yet.</p>",
+ "{0}<h2>Le discipline</h2><div class=\"materie\">{1}</div><h2>Concetti da riprendere</h2>{2}<h2>Ultime prove</h2>{3}": "{0}<h2>The subjects</h2><div class=\"materie\">{1}</div><h2>Concepts to revise</h2>{2}<h2>Latest tests</h2>{3}",
+ " ok": null
+}

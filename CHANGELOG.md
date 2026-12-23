@@ -1,3 +1,17 @@
+# 3.1.0: un'interfaccia che si legge
+
+- Le formule dei quesiti sono composte. Nella console la consegna, le cinque alternative e la correzione stanno in un foglio di testo vero sopra il registro, con frazioni, radici, matrici e bra-ket scritti dalla stessa libreria del libro. Le alternative si toccano, si raggiungono con Tab e mostrano a prova chiusa la soluzione e il motivo dell'errore. Il pulsante «Registro» riporta le righe della console, e senza la libreria il quesito resta leggibile nella forma semplice.
+- Il testo delle lezioni scorre in un foglio, senza pagine da girare, e si può selezionare. La tappa «Capisci» apre con la relazione dell'unità composta, e la stessa relazione sta accanto ai parametri: 125 formule scritte a mano in `src/models/formule.js` e confrontate con quelle dei modelli.
+- I messaggi hanno una fascia loro: in basso a sinistra sullo schermo largo, sotto il nome del sito sul telefono. Prima coprivano titoli, testi e pulsanti. Un messaggio lungo si legge un pezzo per volta.
+- Argomenti: le unità sono in un elenco unico che scorre, raccolte per area nell'ordine di studio, con quanto si è fatto di ciascuna. Prima erano 11 pagine sullo schermo largo e 32 sul telefono.
+- Diario: la prima scheda è il quadro dello studio, con il punto da cui riprendere, l'avanzamento di ogni disciplina, i concetti da riprendere con il loro modulo e le ultime prove. Usa ciò che il diario registra già.
+- I progressi si vedono: sulla mappa l'arco di un'area cresce dal primo modulo letto, nella regione ogni area ha la sua barra e nei percorsi le unità sono le tappe di una rotta.
+- Il centro della galassia è libero: il pulsante del Nucleo sta accanto al Rapporto e il punto luminoso al centro apre la stessa pagina. In superficie le stazioni portano il numero e il nome compare su quella scelta; «Mappa della zona» sta nella fila dei comandi.
+- Sul telefono si leggono intere le etichette della scheda dell'unità, dei percorsi tematici, dei laboratori e del diario. Nella mappa della prova il conto delle risposte e la legenda stanno nel loro riquadro.
+- Edizione inglese: le parole «trascorso», «valutazione», «saltata», «media» e «alta» comparivano ancora in italiano nella console.
+- La scheda dell'unità non riporta più la nota sulla numerazione della dispensa, che serviva a chi lavora sui testi.
+- Collaudo: `tests/fogli.test.mjs` e i controlli nuovi di `tools/qa_console_browser.py`.
+
 # 3.0.0: GAIA in due lingue
 
 - Il sito ha un'edizione inglese all'indirizzo `en/`, con lo stesso diario e gli stessi collegamenti di quella italiana. Il pulsante EN nella barra, o la voce «English» del menù sul telefono, apre la stessa vista nell'altra lingua, e il browser ricorda la scelta. Anche la schermata di caricamento e la versione leggera portano da una lingua all'altra.

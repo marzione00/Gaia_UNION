@@ -140,5 +140,7 @@
  "mini": null,
  "micro": null,
  "base": null,
- " · testo in italiano": " · text in Italian"
+ " · testo in italiano": " · text in Italian",
+ "<div class=\"legge\"><small>La relazione dell’unità</small><span class=\"f\">$\\displaystyle {0}$</span></div>": "<div class=\"legge\"><small>The relation of the unit</small><span class=\"f\">$\\displaystyle {0}$</span></div>",
+ "<div class=\"legge\"><small>La relazione dell’unità</small>{0}</div>": "<div class=\"legge\"><small>The relation of the unit</small>{0}</div>"
 }

@@ -1,3 +1,25 @@
+# Collaudo GAIA 3.1.0, un'interfaccia che si legge
+
+Eseguito il 23 dicembre 2026 sul ramo `feat/3.1.0-interfaccia`, costruito sopra la 3.0.0 (pull request #135), con Node.js 22.
+
+| Controllo | Comando | Risultato |
+|---|---|---:|
+| Test Node | `node --test tests/*.test.mjs` | 1031 / 1031 |
+| Fogli: 125 relazioni composte, scheda del quesito, elenco degli argomenti, quadro dello studio, fascia dei messaggi | `node --test tests/fogli.test.mjs` | 5 / 5 |
+| Edizione inglese in Chromium, su computer e telefono | `python3 tools/qa_inglese_browser.py` | 48 controlli |
+| Riferimenti e risorse | `node scripts/check.mjs` | 5119 / 5119 |
+| Distribuzione `dist/` servita via HTTP | `node scripts/http_smoke.mjs` | 377 controlli |
+| Flussi applicativi | `node tools/qa_application_curriculum.mjs` | 283 controlli |
+| Atlante in Chromium con WebGL 2 | `python3 tools/qa_atlas_browser.py --root dist` | 23 controlli |
+| Avvio e ingresso in Chromium | `python3 tools/qa_ingresso_browser.py` | 55 controlli |
+| Console in Chromium | `python3 tools/qa_console_browser.py` | 123 controlli |
+| Versione leggera in Chromium | `python3 tools/qa_leggera_browser.py` | 84 controlli |
+| Coerenza del sito in Chromium | `python3 tools/qa_coerenza_browser.py` | 45 controlli |
+
+Le 125 relazioni composte sono state confrontate una per una con la forma semplice del modello, su un foglio unico. Le
+viste cambiate sono state guardate a 1440 × 900, 390 × 844, 844 × 390 e 820 × 1180. Su un telefono tenuto in orizzontale le
+pagine di studio restano strette, e il sito continua a consigliare di girarlo. WebKit si prova alla pubblicazione.
+
 # Collaudo GAIA 3.0.0, le due lingue
 
 Eseguito il 22 dicembre 2026 sul ramo `feat/3.0.0-bilingue`, costruito sopra la 2.8.0 (pull request #134), con Node.js 22.

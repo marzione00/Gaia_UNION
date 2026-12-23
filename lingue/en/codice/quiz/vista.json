@@ -57,5 +57,7 @@
  "esatte {0} · errate {1} · omesse {2}": "correct {0} · wrong {1} · omitted {2}",
  "cyan": null,
  "esito": "result",
- "console": null
+ "console": null,
+ "{0} sì · {1} no · {2} omesse": "{0} right · {1} wrong · {2} blank",
+ "risposte {0} · mancano {1}": "answered {0} · left {1}"
 }

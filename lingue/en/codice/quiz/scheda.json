@@ -1,0 +1,20 @@
+{
+ "la tua risposta, esatta": "your answer, correct",
+ "la tua risposta": "your answer",
+ "<button type=\"button\" data-azione=\"registro\">Registro</button>": "<button type=\"button\" data-azione=\"registro\">Log</button>",
+ "<p class=\"motivo\"><small>Risposta registrata: {0}</small>Un’altra lettera la cambia.</p>": "<p class=\"motivo\"><small>Answer recorded: {0}</small>Another letter changes it.</p>",
+ "{0}<div class=\"motivo\"><small>Soluzione</small>{1}</div>{2}": "{0}<div class=\"motivo\"><small>Solution</small>{1}</div>{2}",
+ "<div class=\"motivo no\"><small>Perché {0} è sbagliata</small>{1}</div>": "<div class=\"motivo no\"><small>Why {0} is wrong</small>{1}</div>",
+ "Risposta errata.": "Wrong answer.",
+ "<button type=\"button\" class=\"studia\" data-azione=\"studia\" data-modulo=\"{0}\">Studia: {1}</button>": "<button type=\"button\" class=\"studia\" data-azione=\"studia\" data-modulo=\"{0}\">Study: {1}</button>",
+ "<p class=\"motivo\"><small>Ripasso</small>{0}</p>": "<p class=\"motivo\"><small>Review</small>{0}</p>",
+ "Resta un quesito: RIPASSA prosegue.": "One question left: REVIEW continues.",
+ "Restano {0} quesiti: RIPASSA prosegue.": "{0} questions left: REVIEW continues.",
+ "Era l’ultimo quesito da ripassare.": "That was the last question to review.",
+ "data": null,
+ "ferma": null,
+ "giusta": null,
+ "sbagliata": null,
+ "esatta": null,
+ " bad": null
+}

@@ -4,7 +4,7 @@
 import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
 import { riscrivi, parolaMostrata } from './lettore.mjs';
 import { REGOLE, virgolette } from './regole.mjs';
-import { radice, sorgenti, dizionario, mostrabile } from './estrai.mjs';
+import { radice, sorgenti, dizionario, mostrabile, DUE_LINGUE } from './estrai.mjs';
 import { traduciContenuti } from './contenuti.mjs';
 const leggi = p => fs.readFileSync(path.join(radice, p), 'utf8');
 export const SENZA_DIZIONARIO = new Set(['src/lingua.js']);
@@ -37,7 +37,7 @@ export function costruisci(dest) {
     const scrivi = (p, t) => { const f = path.join(base, p); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, t); };
     for (const f of sorgenti()) scrivi(f, codiceInglese(f, t => mancano.push([f, t]), conta));
     REGOLE.forEach((r, i) => { if (conta[i] < r.almeno) throw Error(`Regola ${r.cerca}: ${conta[i]} volte invece di almeno ${r.almeno}`); });
-    for (const f of ['src/book/reader.css', 'src/leggera/leggera.css']) scrivi(f, leggi(f));
+    for (const f of ['src/book/reader.css', 'src/leggera/leggera.css', 'src/ui/fogli.css', ...DUE_LINGUE]) scrivi(f, leggi(f));
     for (const f of ['index.html', 'leggera.html']) scrivi(f, paginaInglese(f));
     const contenuti = traduciContenuti(base);
     return { mancano, contenuti };

@@ -1,11 +1,11 @@
 {
- "sullo schermo": "on the screen",
- "risposta data": "answered",
  "da vedere": "to see",
  "CORREZIONE {0}": "ANSWERS {0}",
  "VAI {0}": "GO {0}",
  "corrente": null,
  "data": null,
  "saltata": null,
- "nuova": null
+ "nuova": null,
+ "in vista": "in view",
+ "con risposta": "answered"
 }

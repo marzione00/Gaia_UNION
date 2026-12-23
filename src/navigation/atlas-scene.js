@@ -102,8 +102,10 @@ export class AtlasScene {
             if(!signal)R.drawMesh('atlas-hex-fill',world.vp,frame,{eye:world.eye,tint,material,opacity:opacity*(active?.42:highlighted||p.active?.3:.16)+.25*glow});
             R.drawMesh('atlas-hex',world.vp,frame,{eye:world.eye,tint:active?[1,1,1,1]:tint,material,opacity});
             if(signal)this.signals++;
-            // Completed units of the area, as a clockwise arc; the faint track shows the whole.
-            if(p.done>0&&(onPath||active)){const k=Math.max(1,Math.round(ARC_STEPS*p.done/p.n));R.drawMesh('atlas-arc-track',world.vp,frame,{eye:world.eye,tint,material,opacity:.22});R.drawMesh('atlas-arc-'+k,world.vp,frame,{eye:world.eye,tint,material,opacity:1});}
+            // What has been done in the area, as a clockwise arc over a faint track: the completed units or, when they are
+            // fewer, the light of modules and expeditions (3.1.0), so the arc starts with the first module read.
+            const share=Math.max(p.done/p.n,Math.min(1,light[point.index]||0));
+            if(share>.004&&(onPath||active)){const k=Math.max(1,Math.round(ARC_STEPS*share));R.drawMesh('atlas-arc-track',world.vp,frame,{eye:world.eye,tint,material,opacity:.22});R.drawMesh('atlas-arc-'+k,world.vp,frame,{eye:world.eye,tint,material,opacity:1});}
             if(active)R.drawMesh('atlas-hex',world.vp,billboard(position,world.eye,world.target,scale*1.3),{eye:world.eye,tint,material,opacity:.55});
             this.drawn++;
         }

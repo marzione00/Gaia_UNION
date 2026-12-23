@@ -1,5 +1,5 @@
 {
-  "version": "3.0.0",
+  "version": "3.1.0",
   "passed": 377,
   "checks": [
     {
@@ -881,7 +881,7 @@
     {
       "path": "src/education/course-ui.js",
       "status": 200,
-      "bytes": 34191,
+      "bytes": 36454,
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1349,7 +1349,7 @@
     {
       "path": "content/libro/chemistry-17.md",
       "status": 200,
-      "bytes": 53626,
+      "bytes": 53621,
       "type": "text/markdown; charset=utf-8"
     },
     {
@@ -1433,7 +1433,7 @@
     {
       "path": "content/libro/biology-06.md",
       "status": 200,
-      "bytes": 57698,
+      "bytes": 57701,
       "type": "text/markdown; charset=utf-8"
     },
     {
@@ -1607,7 +1607,7 @@
     {
       "path": "content/libro/biology-35.md",
       "status": 200,
-      "bytes": 89930,
+      "bytes": 89937,
       "type": "text/markdown; charset=utf-8"
     },
     {
@@ -1685,7 +1685,7 @@
     {
       "path": "src/quiz/terminale.js",
       "status": 200,
-      "bytes": 27686,
+      "bytes": 28092,
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1697,7 +1697,7 @@
     {
       "path": "src/quiz/vista.js",
       "status": 200,
-      "bytes": 29349,
+      "bytes": 29607,
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1709,7 +1709,7 @@
     {
       "path": "src/quiz/mappa.js",
       "status": 200,
-      "bytes": 2948,
+      "bytes": 2942,
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1727,7 +1727,7 @@
     {
       "path": "src/moduli/moduli.js",
       "status": 200,
-      "bytes": 18049,
+      "bytes": 18315,
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1889,13 +1889,13 @@
     {
       "path": "content/moduli/index.json",
       "status": 200,
-      "bytes": 2177893,
+      "bytes": 2178116,
       "type": "application/json; charset=utf-8"
     },
     {
       "path": "content/moduli/ricerca.json",
       "status": 200,
-      "bytes": 517022,
+      "bytes": 517102,
       "type": "application/json; charset=utf-8"
     },
     {
@@ -1967,13 +1967,13 @@
     {
       "path": "src/navigation/atlas-scene.js",
       "status": 200,
-      "bytes": 10359,
+      "bytes": 10577,
       "type": "text/javascript; charset=utf-8"
     },
     {
       "path": "src/navigation/atlas-ui.js",
       "status": 200,
-      "bytes": 51623,
+      "bytes": 53091,
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1991,7 +1991,7 @@
     {
       "path": "src/app.js",
       "status": 200,
-      "bytes": 489285,
+      "bytes": 496961,
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -2201,13 +2201,13 @@
     {
       "path": "en/src/app.js",
       "status": 200,
-      "bytes": 487285,
+      "bytes": 494925,
       "type": "text/javascript; charset=utf-8"
     },
     {
       "path": "en/src/lingua.js",
       "status": 200,
-      "bytes": 3229,
+      "bytes": 3338,
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -2237,7 +2237,7 @@
     {
       "path": "en/content/moduli/index.json",
       "status": 200,
-      "bytes": 2028564,
+      "bytes": 1986407,
       "type": "application/json; charset=utf-8"
     },
     {
@@ -2255,7 +2255,7 @@
     {
       "path": "en/content/ricerca/indice.json",
       "status": 200,
-      "bytes": 338469,
+      "bytes": 336870,
       "type": "application/json; charset=utf-8"
     },
     {

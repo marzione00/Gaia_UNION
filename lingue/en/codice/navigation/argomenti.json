@@ -1,0 +1,13 @@
+{
+ "percorso completato": "study completed",
+ "esperimento registrato": "experiment recorded",
+ "percorso iniziato": "study started",
+ "moduli letti {0} di {1}": "modules read {0} of {1}",
+ "da iniziare": "not started yet",
+ "{0} di {1} completate": "{0} of {1} completed",
+ "una unità": "one unit",
+ "{0} unità": "{0} units",
+ "<button type=\"button\" class=\"lezione\" data-azione=\"capitolo\" data-unita=\"{0}\" aria-label=\"{1}\">Capitolo</button>": "<button type=\"button\" class=\"lezione\" data-azione=\"capitolo\" data-unita=\"{0}\" aria-label=\"{1}\">Chapter</button>",
+ "Leggi il capitolo ": "Read the chapter ",
+ "scelta": null
+}

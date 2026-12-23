@@ -52,10 +52,7 @@ test('dispositivi: impaginazione su tablet, telefoni e schermi di circa 1000 pix
     // The zoom of the system clear of FLY VIATOR, the bands under the header without overlaps.
     assert.match(app, /const zx=Math\.max\(w\/2-66,263\+220\+12\);/);
     assert.match(app, /function titleFade\([^\n]*at = i => Math\.round\(y0 \+ \(y1 - y0\) \* i \/ n\);[^\n]*R\.rect\(0, at\(i\), R\.w, at\(i \+ 1\) - at\(i\)/);
-    // Messages clear of buttons and of the joystick; on phones the middle of the view first.
-    const toast = app.slice(app.indexOf('const ph = 62 + up, stick = stickZone()'), app.indexOf("U.panel(x, h - 47 - 68 - up - rise"));
-    assert.ok(toast.includes('const order = w < 850 ? [bottom, middle, topBar, bottom - rise] : [bottom, bottom - rise, middle, topBar]'));
-    assert.ok(toast.includes('stick.x - stick.r - 10'));
+    // Messages have a band of their own since 3.1.0: tests/fogli.test.mjs.
     // The guide opens by itself only where it covers nothing; the bottom back button in a free stretch.
     assert.match(app, /if \(covers\) sayAfter\('H, o il pulsante TASTI in basso, apre l’elenco dei tasti di questa vista\.'\); else S\.keyGuide = true;/);
     assert.match(app, /const from = 26 \+ \(both \? R\.textWidth\(lead, 'micro'\) : cw\) \+ 16, to = both \? cx - 16 : w - 12;/);
