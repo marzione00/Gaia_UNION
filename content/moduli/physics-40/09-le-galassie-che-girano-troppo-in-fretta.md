@@ -39,7 +39,7 @@ La massa totale si misura con le lenti gravitazionali, cioè dalla deformazione 
 
 ## Che cosa è diventata la scoperta {#oggi}
 
-Le curve di rotazione convinsero gli astronomi che il problema di Zwicky era reale. Oggi le lenti gravitazionali, la formazione delle galassie e le fluttuazioni della radiazione di fondo indicano la stessa conclusione: la materia oscura è circa cinque volte più abbondante della materia ordinaria. Che cosa sia resta ignoto. Rubin non ricevette il premio Nobel; morì nel 2016. Nel 2020 il grande osservatorio allora in costruzione in Cile fu chiamato Observatorium Vera C. Rubin; dal 2025 fotografa l'intero cielo australe a intervalli di pochi giorni.
+Le curve di rotazione convinsero gli astronomi che il problema di Zwicky era reale. Oggi le lenti gravitazionali, la formazione delle galassie e le fluttuazioni della radiazione di fondo indicano la stessa conclusione: la materia oscura è circa cinque volte più abbondante della materia ordinaria. Che cosa sia resta ignoto. Rubin non ricevette il premio Nobel; morì nel 2016. Nel 2020 il grande osservatorio allora in costruzione in Cile fu chiamato Osservatorio Vera C. Rubin; dal 2025 fotografa l'intero cielo australe a intervalli di pochi giorni.
 
 Mirko chiede che cosa abbia insegnato la storia. Teodolinda risponde che una misura ben fatta che contraddice le attese va presa sul serio: a volte, come per le correnti della laguna, la causa è ordinaria e la si trova; a volte, come per le galassie, la causa è una parte dell'universo che nessuno aveva mai visto. Kesaru nota che, in entrambi i casi, qualcuno aveva scritto «manca qualcosa».
 

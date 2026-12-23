@@ -40,7 +40,7 @@ Il Naufragium Solmo giace a qualche ora di cammino da {{colonia}}. Diciotto anni
 
 **Prospero.** Si spezza, sì. Quando l'energia del tubo è sufficiente, nel punto di rottura nasce una coppia formata da un quark e un antiquark. Ciascun troncone del tubo si chiude allora attorno a una coppia nuova, e ottieni due particelle composte. Succede come con una calamita: se la spezzi, ottieni due calamite, ciascuna con il suo polo nord e il suo polo sud, e mai un polo isolato. Negli urti più violenti i frammenti diventano getti di particelle che volano nella direzione del quark originale. Nel 1979, all'acceleratore PETRA di Amburgo, si videro urti con tre getti invece di due: il terzo veniva da un gluone emesso da un quark. Fu la prima prova diretta dei gluoni.
 
-**Mirko.** Quindi la forza cresce con la distanza. Da vicino invece?
+**Mirko.** Quindi da lontano la forza resta intensa. Da vicino invece?
 
 **Prospero.** Da vicino si indebolisce. Nel 1973 David Gross, Frank Wilczek e David Politzer mostrarono che a distanze molto piccole i quark si comportano quasi come particelle libere. Si chiama libertà asintotica, e per questa scoperta ricevettero il premio Nobel nel 2004. È il contrario di ciò che accade con le cariche elettriche, la cui attrazione diminuisce allontanandole.
 
@@ -66,7 +66,7 @@ Il Naufragium Solmo giace a qualche ora di cammino da {{colonia}}. Diciotto anni
 
 ## Che cosa resta {#bilancio}
 
-Il dialogo ripercorre la scala della materia fino ai quark, che si rivelano negli urti ad alta energia e restano sempre legati in particelle composte. La forza di colore cresce con la distanza, e quando il tubo di campo si spezza nascono coppie nuove. Quasi tutta la massa della materia ordinaria è energia del campo dei gluoni; il campo di Higgs dà la massa alle particelle elementari, fra cui l'elettrone e i bosoni W e Z.
+Il dialogo ripercorre la scala della materia fino ai quark, che si rivelano negli urti ad alta energia e restano sempre legati in particelle composte. La forza di colore resta intensa anche quando i quark si allontanano, l'energia del campo cresce con la distanza, e quando il tubo di campo si spezza nascono coppie nuove. Quasi tutta la massa della materia ordinaria è energia del campo dei gluoni; il campo di Higgs dà la massa alle particelle elementari, fra cui l'elettrone e i bosoni W e Z.
 
 ## Domande di controllo {#controllo}
 

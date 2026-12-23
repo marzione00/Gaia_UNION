@@ -6,12 +6,12 @@ Il programma dei moduli chiede venti moduli per pianeta scritti per quel pianeta
 
 ## Quanto è grande il programma
 
-I 125 pianeti con moduli portano 2365 moduli e 2.868.300 parole, di cui 426.953 nell'autovalutazione (15%), con 8539 esercizi e domande di controllo, 19.004 sezioni e 102.890 minuti di lavoro dichiarati. Le 30 aree della galassia hanno tutte almeno un pianeta con moduli.
+I 125 pianeti con moduli portano 2365 moduli e 2.868.325 parole, di cui 426.953 nell'autovalutazione (15%), con 8539 esercizi e domande di controllo, 19.004 sezioni e 102.890 minuti di lavoro dichiarati. Le 30 aree della galassia hanno tutte almeno un pianeta con moduli.
 
 | Disciplina | Pianeti | Moduli | Parole | Autovalutazione | Esercizi | Concetti distinti |
 |---|---:|---:|---:|---:|---:|---:|
 | Matematica | 25 | 450 | 559.260 | 14% | 1702 | 466 |
-| Fisica | 40 | 720 | 895.539 | 14% | 2658 | 597 |
+| Fisica | 40 | 720 | 895.564 | 14% | 2658 | 597 |
 | Chimica | 25 | 497 | 570.572 | 15% | 1639 | 437 |
 | Biologia | 35 | 698 | 842.929 | 17% | 2540 | 711 |
 
@@ -168,4 +168,4 @@ Parole del modulo più corto e del più lungo nell'ultima colonna.
 | 122. Onde di materia, atomi e righe spettrali | Fisica | 18 | 16 | 22.439 | 14% | 69 | 12 | 17 | 1034 / 1620 |
 | 123. Nuclei, decadimenti e datazioni | Fisica | 18 | 16 | 22.405 | 15% | 68 | 12 | 17 | 960 / 1875 |
 | 124. Energia dal nucleo: fusione nelle stelle | Fisica | 18 | 16 | 22.547 | 13% | 72 | 12 | 17 | 884 / 1740 |
-| 125. Particelle, espansione e Big Bang | Fisica | 18 | 16 | 22.435 | 15% | 68 | 12 | 17 | 874 / 1729 |
+| 125. Particelle, espansione e Big Bang | Fisica | 18 | 16 | 22.460 | 15% | 68 | 12 | 17 | 874 / 1734 |

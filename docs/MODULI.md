@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.868.300 parole, di cui 426.953 negli esercizi e nelle domande di autovalutazione (15%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.868.325 parole, di cui 426.953 negli esercizi e nelle domande di autovalutazione (15%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -130,7 +130,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 122. Onde di materia, atomi e righe spettrali | 18 | 16 | 6 | 22.439 | 14% | 69 | 720 |
 | 123. Nuclei, decadimenti e datazioni | 18 | 16 | 6 | 22.405 | 15% | 68 | 745 |
 | 124. Energia dal nucleo: fusione nelle stelle | 18 | 16 | 6 | 22.547 | 13% | 72 | 745 |
-| 125. Particelle, espansione e Big Bang | 18 | 16 | 6 | 22.435 | 15% | 68 | 710 |
+| 125. Particelle, espansione e Big Bang | 18 | 16 | 6 | 22.460 | 15% | 68 | 710 |
 
 ## 76. Che cos'è la vita
 
@@ -3603,8 +3603,8 @@ Concetti: particelle e antiparticelle; annichilazione e produzione di coppie; le
 
 | N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
 |---:|---|---|---|---:|---:|---:|---|
-| 01 | Le tracce nell'emulsione | Capitolo di campo | Base | 50 | 1729 | 199 | Statio Oratenca |
-| 02 | Le galassie che fuggono | Capitolo di campo | Applica | 50 | 1601 | 133 | Observatorium Vaar |
+| 01 | Le tracce nell'emulsione | Capitolo di campo | Base | 50 | 1734 | 199 | Statio Oratenca |
+| 02 | Le galassie che fuggono | Capitolo di campo | Applica | 50 | 1609 | 133 | Observatorium Vaar |
 | 03 | Le stromatoliti e i primi minuti | Capitolo di campo | Approfondisci | 55 | 1591 | 160 | Crustae Bequa |
 | 04 | Il pallone della stazione | Analogia guidata | Base | 30 | 1116 | 163 | Statio tempestatum Verra |
 | 05 | Le righe del Sombrero | Esperimento sul campo | Applica | 45 | 1096 | 123 | Pharus Momar |
@@ -3613,7 +3613,7 @@ Concetti: particelle e antiparticelle; annichilazione e produzione di coppie; le
 | 08 | Cinque risposte sbagliate | Errore del colono | Base | 30 | 874 | 145 | Domus vitreae Tenne |
 | 09 | Le galassie che girano troppo in fretta | Storia di una scoperta | Base | 30 | 1140 | 116 | Castrum primae expeditionis |
 | 10 | Lo xeno sotto il fiordo | Biografia di uno strumento | Applica | 30 | 1376 | 180 | Fodina Pali |
-| 11 | Lo scafo spezzato e il protone intero | Dialogo | Approfondisci | 30 | 1230 | 188 | Naufragium Solmo |
+| 11 | Lo scafo spezzato e il protone intero | Dialogo | Approfondisci | 30 | 1242 | 188 | Naufragium Solmo |
 | 12 | Otto galassie e una retta | Lettura di dati | Applica | 35 | 1248 | 120 | Bolis Verora |
 | 13 | La polvere che sembrava l'inizio | Caso della colonia | Approfondisci | 35 | 1216 | 141 | Fodina Vamar |
 | 14 | Le domande rimaste aperte | Modello e limiti | Approfondisci | 35 | 1449 | 199 | Excubitorium Paora |
