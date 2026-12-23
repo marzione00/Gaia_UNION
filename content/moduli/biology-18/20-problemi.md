@@ -40,7 +40,7 @@ L'ultima riga serve negli esercizi sul bilancio stagionale, dove il numero di ge
 
 | Ceppo | Temperatura minima | Attività minima | Dose per il decimo |
 |---|---|---|---|
-| X-1 | −4 gradi | 0,88 | 250 gray |
+| X-1 | −9 gradi | 0,88 | 250 gray |
 | X-2 | −11 | 0,81 | 300 |
 | X-3 | 1 | 0,74 | 1 800 |
 

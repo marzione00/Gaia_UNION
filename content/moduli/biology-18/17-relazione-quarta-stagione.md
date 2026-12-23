@@ -96,7 +96,7 @@ La relazione si chiude con la nota che il quaderno richiede: ogni esito è ripor
 
 | Categoria | Siti nella stagione | Siti cumulativi |
 |---|---|---|
-| abitabile per la crescita | 2 | 4 |
+| abitabile per la crescita | 2 | 3 |
 | abitabile per la persistenza | 1 | 1 |
 | abitabile per la conservazione | 15 | 61 |
 | inabitabile | 5 | 19 |

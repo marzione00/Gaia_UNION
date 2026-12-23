@@ -8,7 +8,7 @@ c-fluxp: 100*flux
 ---
 {{pianeta}} ha raggio {{R|0}} chilometri e massa {{MRel|2}} volte quella terrestre, da cui una gravità di {{g|2}} metri al secondo quadrato. Orbita a {{a|3}} unità astronomiche da {{stella}}, una stella bianca di classe F con temperatura di {{teff|0}} kelvin e luminosità {{Lstar|2}} volte quella solare, e riceve l'{{fluxp|0}} per cento del flusso che arriva sulla Terra. L'anno dura {{year|1}} giorni terrestri e il giorno {{dayH|1}} ore.
 
-L'asse è inclinato di venticinque gradi, quindi le stagioni sono marcate e lunghe oltre duecento giorni terrestri ciascuna. L'atmosfera vale {{pBar|4}} bar, trentaquattro volte più rarefatta di quella terrestre, con un quarto di anidride carbonica; l'effetto serra aggiunge quattro gradi e la temperatura media resta a {{Tc|1}} gradi.
+L'asse è inclinato di venticinque gradi, quindi le stagioni sono marcate e lunghe oltre duecento giorni terrestri ciascuna. L'atmosfera vale {{pBar|4}} bar, trenta volte più rarefatta di quella terrestre, con un quarto di anidride carbonica; l'effetto serra aggiunge quattro gradi e la temperatura media resta a {{Tc|1}} gradi.
 
 A quella pressione l'acqua pura bollirebbe a ventisei gradi e congelerebbe come ovunque, quindi l'intervallo in cui esiste liquida è stretto e cade sopra le temperature che il pianeta raggiunge. L'acqua liquida sopravvive soltanto dove il sale abbassa il punto di congelamento: nelle salamoie intercluse nei ghiacci e nelle lenti saline sotto la coltre.
 
