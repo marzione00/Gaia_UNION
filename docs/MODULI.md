@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.871.659 parole, di cui 427.701 negli esercizi e nelle domande di autovalutazione (15%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.871.661 parole, di cui 427.701 negli esercizi e nelle domande di autovalutazione (15%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -20,7 +20,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 87. Mutazioni e soglia d'errore | 20 | 18 | 6 | 22.412 | 15% | 71 | 865 |
 | 88. Ereditarietà e selezione naturale | 20 | 18 | 6 | 22.262 | 15% | 71 | 865 |
 | 89. Deriva genetica | 20 | 18 | 6 | 22.279 | 15% | 71 | 865 |
-| 90. L'albero universale e LUCA | 20 | 18 | 6 | 22.863 | 17% | 71 | 905 |
+| 90. L'albero universale e LUCA | 20 | 18 | 6 | 22.865 | 17% | 71 | 905 |
 | 91. Le prime tracce della vita e il tempo geologico | 20 | 18 | 6 | 22.370 | 15% | 71 | 910 |
 | 92. Ossigeno, endosimbiosi e cellule complesse | 20 | 18 | 6 | 22.091 | 16% | 71 | 905 |
 | 93. Estremofili | 20 | 18 | 6 | 22.126 | 17% | 71 | 905 |
@@ -550,7 +550,7 @@ Concetti: albero filogenetico; punta; nodo; radice; gruppo fratello; lunghezza d
 | 02 | Costruire un albero e correggere le distanze | Capitolo di campo | Applica | 55 | 1563 | 164 | base delle stazioni |
 | 03 | La radice dell'albero universale e LUCA | Capitolo di campo | Approfondisci | 60 | 1659 | 197 | base delle stazioni |
 | 04 | Sei sequenze, tre metodi | Esperimento sul campo | Applica | 45 | 1175 | 155 | Domus vitreae Liver |
-| 05 | I valori di sostegno di cinque stagioni | Lettura di dati | Applica | 40 | 1114 | 164 | Statio tempestatum Tenten |
+| 05 | I valori di sostegno di cinque stagioni | Lettura di dati | Applica | 40 | 1113 | 164 | Statio tempestatum Tenten |
 | 06 | Copisti e manoscritti | Analogia guidata | Base | 35 | 1155 | 147 | Arcus Osza |
 | 07 | Sette modi di leggere male un albero | Errore del colono | Base | 40 | 1120 | 189 | Excubitorium Caar |
 | 08 | Due domini o tre | Dialogo | Approfondisci | 45 | 1140 | 197 | Observatorium Ralo |
@@ -559,10 +559,10 @@ Concetti: albero filogenetico; punta; nodo; radice; gruppo fratello; lunghezza d
 | 11 | Il sequenziatore dell'avamposto | Biografia di uno strumento | Applica | 45 | 948 | 192 | Excubitorium Caar II |
 | 12 | Quanto tempo prima di vedere una differenza | Stima di Fermi | Applica | 40 | 924 | 178 | Lapis Velos |
 | 13 | Il ramo profondo della sorgente tre | Storia di una scoperta | Approfondisci | 45 | 1095 | 166 | Cippus Gida |
-| 14 | Che cosa questo capitolo riceve e che cosa consegna | Ponte fra discipline | Base | 35 | 1062 | 181 | Arenae Velmi |
+| 14 | Che cosa questo capitolo riceve e che cosa consegna | Ponte fra discipline | Base | 35 | 1063 | 181 | Arenae Velmi |
 | 15 | Cronaca della serie dodici | Cronaca della colonia | Base | 40 | 1003 | 158 | Castrum primae expeditionis |
 | 16 | Glossario dell'albero | Glossario ragionato | Base | 30 | 999 | 136 | Terebra Silvel |
-| 17 | Relazione sulla quinta stagione | Relazione di campo | Applica | 45 | 1052 | 173 | Bolis Arten |
+| 17 | Relazione sulla quinta stagione | Relazione di campo | Applica | 45 | 1054 | 173 | Bolis Arten |
 | 18 | I limiti del programma filogenetico | Modello e limiti | Approfondisci | 45 | 1005 | 167 | Spelunca Gisil |
 | 19 | Sintesi del capitolo | Sintesi | Base | 40 | 1148 | 154 | Vena Osos |
 | 20 | Problemi | Banca di problemi | Applica | 70 | 963 | 580 | Naufragium Cane |

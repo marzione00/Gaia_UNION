@@ -21,7 +21,7 @@ La sonda piantata al margine del fronte misura la portata delle sorgenti, e la r
 | portata media delle sorgenti | 41 litri al secondo |
 | temperatura all'emergenza | 68 gradi |
 | temperatura al fronte delle terrazze | 29 gradi |
-| deposizione di travertino | 7 millimetri per anno locale |
+| deposizione di travertino | 0,07 millimetri per anno locale |
 | anidride carbonica atmosferica | {{co2p|1}} per cento |
 
 La quarta riga fornisce la scala temporale del sito: una terrazza alta dieci metri si è formata in circa centoquarantamila anni locali, quindi i tappeti attuali crescono su un substrato molto più antico della colonia.
@@ -122,7 +122,7 @@ La sonda registra la portata ogni ora locale, e la relazione include la serie de
 | portata minima | 29 litri al secondo |
 | portata massima | 58 litri al secondo |
 | variazione nell'arco di un giorno locale | sotto il 3 per cento |
-| variazione nell'arco della stagione | 42 per cento fra gli estremi |
+| variazione nell'arco della stagione | la massima è il doppio della minima |
 
 La terza riga esclude un effetto giornaliero e la quarta indica un andamento lento, che il programma attribuisce alla ricarica del sistema idrotermale invece che a cause superficiali, dato che il pianeta è privo di stagioni.
 

@@ -150,7 +150,7 @@ L'ultima riga dimezzerebbe le ramificazioni riportate, e il registro dei rami ha
 | riduzione delle conclusioni errate | nulla nei dati esaminati |
 | allungamento delle relazioni | moderato |
 
-La seconda riga è il dato che ha deciso: nessuna delle conclusioni corrette negli ultimi tre anni dipendeva da nodi fra 70 e 95 e nessuna delle due conclusioni errate aveva un nodo sopra 70, quindi la soglia più severa avrebbe tolto informazione senza togliere errori.
+La seconda riga è il dato che ha deciso: diverse conclusioni corrette negli ultimi tre anni dipendevano da nodi fra 70 e 95 e nessuna delle due conclusioni errate aveva un nodo sopra 70, quindi la soglia più severa avrebbe tolto informazione senza togliere errori.
 
 ## Domande {#esercizi}
 
