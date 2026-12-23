@@ -148,7 +148,7 @@ Parole del modulo più corto e del più lungo nell'ultima colonna.
 | 102. Cercare la vita su Marte | Biologia | 20 | 18 | 27.418 | 18% | 71 | 25 | 19 | 1141 / 1925 |
 | 103. Europa e gli oceani sotto il ghiaccio | Biologia | 20 | 18 | 27.151 | 18% | 71 | 23 | 19 | 1077 / 1917 |
 | 104. Encelado e i suoi pennacchi | Biologia | 20 | 18 | 26.401 | 18% | 70 | 25 | 19 | 1072 / 1988 |
-| 105. Titano, la chimica senza acqua | Biologia | 20 | 18 | 26.081 | 18% | 70 | 25 | 19 | 685 / 1777 |
+| 105. Titano, la chimica senza acqua | Biologia | 20 | 18 | 26.081 | 18% | 70 | 25 | 19 | 685 / 1781 |
 | 106. Scoprire gli esopianeti | Biologia | 20 | 18 | 26.604 | 18% | 70 | 24 | 19 | 1036 / 1753 |
 | 107. Atmosfere degli esopianeti e JWST | Biologia | 20 | 18 | 27.803 | 18% | 70 | 22 | 19 | 1104 / 2029 |
 | 108. Biofirme e falsi positivi | Biologia | 20 | 18 | 26.876 | 17% | 70 | 23 | 19 | 976 / 1925 |

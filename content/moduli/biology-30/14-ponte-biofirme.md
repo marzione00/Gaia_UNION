@@ -57,7 +57,7 @@ Il caso dell'acetilene merita attenzione perché illustra la struttura logica de
 
 | Elemento | Contenuto |
 |---|---|
-| categoria di Titano | fra le più severe, per la presenza di acqua liquida in profondità |
+| categoria di Titano | intermedia, perché l'acqua liquida sta in profondità |
 | fine di Cassini | caduta nell'atmosfera di Saturno il 15 settembre 2017 |
 | motivo | evitare un impatto accidentale su Titano o su Encelado |
 | vincoli per Dragonfly | limiti al carico biologico, sterilizzazione dei componenti |

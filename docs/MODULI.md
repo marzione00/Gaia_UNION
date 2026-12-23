@@ -981,7 +981,7 @@ Concetti: altezza di scala; atmosfera di azoto; fotochimica; radicale; tholin; n
 |---:|---|---|---|---:|---:|---:|---|
 | 01 | Una luna con un'atmosfera | Capitolo di campo | Base | 65 | 1572 | 248 | Portus Sollidu |
 | 02 | Fotochimica e nebbie organiche | Capitolo di campo | Applica | 70 | 1659 | 251 | base delle stazioni |
-| 03 | Serra, anti-serra e il ciclo del metano | Capitolo di campo | Approfondisci | 70 | 1777 | 250 | base delle stazioni |
+| 03 | Serra, anti-serra e il ciclo del metano | Capitolo di campo | Approfondisci | 70 | 1781 | 250 | base delle stazioni |
 | 04 | Che cosa scioglie che cosa | Esperimento sul campo | Base | 55 | 1283 | 215 | Domus vitreae Tosol |
 | 05 | I dati di Huygens | Lettura di dati | Applica | 55 | 1250 | 231 | Statio tempestatum Liten |
 | 06 | Le pozze e i laghi | Analogia guidata | Base | 50 | 1168 | 177 | Saxum Quada |
@@ -992,7 +992,7 @@ Concetti: altezza di scala; atmosfera di azoto; fotochimica; radicale; tholin; n
 | 11 | Gli strumenti di Dragonfly | Biografia di uno strumento | Applica | 55 | 1348 | 228 | Bolis Tenora |
 | 12 | La potenza per volare | Stima di Fermi | Applica | 55 | 1330 | 220 | Spelunca Velgi |
 | 13 | L'interno rianalizzato | Storia di una scoperta | Approfondisci | 55 | 1354 | 212 | Crystalli Dacor |
-| 14 | Dalla chimica senza acqua alle biofirme | Ponte fra discipline | Approfondisci | 55 | 1413 | 223 | Vena Osbe |
+| 14 | Dalla chimica senza acqua alle biofirme | Ponte fra discipline | Approfondisci | 55 | 1409 | 223 | Vena Osbe |
 | 15 | Da Huygens a Dragonfly | Cronaca della colonia | Base | 50 | 1301 | 189 | Pharus Rais |
 | 16 | Glossario della chimica senza acqua | Glossario ragionato | Base | 45 | 1339 | 202 | Terebra Giton |
 | 17 | La relazione della quarta stagione | Relazione di campo | Applica | 55 | 1214 | 194 | Fodina Riel |

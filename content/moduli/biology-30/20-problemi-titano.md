@@ -96,7 +96,7 @@ $v=\sqrt{3R_gT/M_m}=\sqrt{3\cdot 8{,}314\cdot 93{,}65/0{,}028}=289$ metri al sec
 ::: esercizio Temperatura di equilibrio [medio]
 Verifica la temperatura di equilibrio di un corpo che riceve 15 watt per metro quadrato con albedo 0,25.
 >>> soluzione
-$T=\left[\frac{15(1-0{,}25)}{4\sigma}\right]^{1/4}$ con $\sigma=5{,}67\times10^{-8}$ dà 83,6 kelvin, circa dieci gradi sotto la temperatura misurata.
+$T=\left[\frac{15(1-0{,}25)}{4\sigma}\right]^{1/4}$ con $\sigma=5{,}67\times10^{-8}$ dà 83,9 kelvin, circa dieci gradi sotto la temperatura misurata.
 :::
 
 ::: esercizio Arrhenius al freddo [avanzato]

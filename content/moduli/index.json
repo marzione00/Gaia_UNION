@@ -20379,7 +20379,7 @@
     "filo": [
      "B-30 ha raggio 8059 chilometri e massa 2,026 volte quella terrestre, da cui una gravità di 12,41 metri al secondo quadrato, pari a 1,265 volte quella terrestre. Orbita a 1,065 unità astronomiche da G8V, una stella gialla con temperatura efficace di 5480 kelvin e luminosità 0,6761 volte quella solare. L'anno dura 414,3 giorni terrestri e il giorno 26,73 ore.",
      "L'atmosfera è sottile e pesante: 0,412 bar di pressione al suolo, con una frazione di anidride carbonica del 87,7 per cento e il resto quasi tutto azoto. La massa molare media della miscela risulta attorno ai quarantadue grammi per mole, e insieme alla gravità elevata produce un'atmosfera schiacciata, in cui la pressione dimezza ogni tre chilometri di quota. La temperatura al suolo è di 12,7 gradi, con un effetto serra di 62,0 kelvin sopra la temperatura di equilibrio.",
-     "A quattordici chilometri dal porto si stende un campo di pozze di idrocarburi liquidi, alimentate da risalite che attraversano una formazione sedimentaria ricca di materia organica. Ventitré pozze sono state censite, la maggiore con una superficie di millequattrocento metri quadrati e una profondità massima di nove metri. Il liquido è una miscela di idrocarburi saturi, aromatici e resine, con una viscosità che varia di tre ordini di grandezza secondo la temperatura del giorno. Attorno alle pozze si forma una crosta di materiale organico indurito, che il vento sbriciola e trasporta in piccole dune sottovento.",
+     "A quattordici chilometri dal porto si stende un campo di pozze di idrocarburi liquidi, alimentate da risalite che attraversano una formazione sedimentaria ricca di materia organica. Ventitré pozze sono state censite, la maggiore con una superficie di millequattrocento metri quadrati e una profondità massima di nove metri. Il liquido è una miscela di idrocarburi saturi, aromatici e resine, con una viscosità che varia di un fattore due secondo la temperatura del giorno. Attorno alle pozze si forma una crosta di materiale organico indurito, che il vento sbriciola e trasporta in piccole dune sottovento.",
      "Al programma che vi lavora spettano quattro questioni. La prima è la chimica di un solvente privo di acqua, dove si sciolgono gli idrocarburi e quasi nulla dei sali e delle molecole polari. La seconda è la velocità delle reazioni al freddo, studiata nella camera fredda che scende a novanta kelvin, dove il metano resta liquido. La terza è il destino del materiale organico depositato, che qui si indurisce in croste e dune come su Titano. La quarta è il volo con rotori in un'atmosfera di densità diversa da quella terrestre, questione pratica per i droni della colonia e analoga a quella della missione Dragonfly.",
      "Il confronto con Titano procede per differenze oltre che per somiglianze. Qui l'atmosfera è sottile e schiacciata, lì densa e alta; qui il solvente non acquoso è un bitume a temperatura mite, lì è metano a novantaquattro kelvin; qui il volo richiede quasi il doppio della potenza terrestre, lì ne richiede quaranta volte meno. Il registro delle pozze riporta ogni misura locale accanto al valore corrispondente di Titano, affinché la distanza fra i due sistemi resti visibile."
     ]
@@ -20459,7 +20459,7 @@
      "tipo": "capitolo",
      "livello": "approfondisci",
      "minuti": 70,
-     "parole": 1777,
+     "parole": 1781,
      "autovalutazione": 250,
      "esercizi": 3,
      "sezioni": [
@@ -20797,7 +20797,7 @@
      "tipo": "ponte",
      "livello": "approfondisci",
      "minuti": 55,
-     "parole": 1413,
+     "parole": 1409,
      "autovalutazione": 223,
      "esercizi": 3,
      "sezioni": [
