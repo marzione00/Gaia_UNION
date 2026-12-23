@@ -36,7 +36,7 @@ L'indagine che seguì, pubblicata nel 1994 da Jeffrey Severinghaus, Wallace Broe
 
 Biosphere 2 aveva anche una soluzione elegante a un problema di fisica dei gas. Una struttura sigillata, scaldata dal sole di giorno e raffreddata di notte, vede l'aria interna dilatarsi e contrarsi: a volume costante, la pressione segue la temperatura assoluta, come nel termometro a gas. Per evitare che le differenze di pressione stressassero i vetri, la struttura era collegata a due grandi camere a volume variabile, chiamate polmoni, con una membrana mobile che saliva e scendeva assorbendo la dilatazione dell'aria.
 
-Le serre della colonia hanno adottato la stessa idea. In una serra a 25 kPa, un riscaldamento di 10 gradi a volume costante farebbe salire la pressione di circa {{dpl|2}} kPa, quasi {{dpp|0}} pascal: su un pannello di un metro quadrato, una forza aggiuntiva di quasi novanta chilogrammi peso terrestri. Un polmone collegato alla serra cambia il volume invece della pressione, e i pannelli restano tranquilli.
+Le serre della colonia hanno adottato la stessa idea. In una serra a 25 kPa, un riscaldamento di 10 gradi a volume costante farebbe salire la pressione di circa {{dpl|2}} kPa, cioè {{dpp|0}} pascal: su un pannello di un metro quadrato, una forza aggiuntiva di quasi novanta chilogrammi peso terrestri. Un polmone collegato alla serra cambia il volume invece della pressione, e i pannelli restano tranquilli.
 
 ## Le domande della comunità {#domande}
 

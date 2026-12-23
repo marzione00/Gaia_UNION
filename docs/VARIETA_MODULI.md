@@ -6,12 +6,12 @@ Il programma dei moduli chiede venti moduli per pianeta scritti per quel pianeta
 
 ## Quanto è grande il programma
 
-I 125 pianeti con moduli portano 2365 moduli e 2.868.011 parole, di cui 426.925 nell'autovalutazione (15%), con 8539 esercizi e domande di controllo, 19.004 sezioni e 102.890 minuti di lavoro dichiarati. Le 30 aree della galassia hanno tutte almeno un pianeta con moduli.
+I 125 pianeti con moduli portano 2365 moduli e 2.868.033 parole, di cui 426.927 nell'autovalutazione (15%), con 8539 esercizi e domande di controllo, 19.004 sezioni e 102.890 minuti di lavoro dichiarati. Le 30 aree della galassia hanno tutte almeno un pianeta con moduli.
 
 | Disciplina | Pianeti | Moduli | Parole | Autovalutazione | Esercizi | Concetti distinti |
 |---|---:|---:|---:|---:|---:|---:|
 | Matematica | 25 | 450 | 559.260 | 14% | 1702 | 466 |
-| Fisica | 40 | 720 | 895.250 | 14% | 2658 | 597 |
+| Fisica | 40 | 720 | 895.272 | 14% | 2658 | 597 |
 | Chimica | 25 | 497 | 570.572 | 15% | 1639 | 437 |
 | Biologia | 35 | 698 | 842.929 | 17% | 2540 | 711 |
 
@@ -84,9 +84,9 @@ Parole del modulo più corto e del più lungo nell'ultima colonna.
 | 38. Orbite circolari | Fisica | 18 | 16 | 22.385 | 15% | 65 | 16 | 17 | 926 / 1614 |
 | 39. Fluidi e pressione | Fisica | 18 | 16 | 22.362 | 13% | 58 | 16 | 17 | 838 / 2266 |
 | 40. Galleggiamento e Archimede | Fisica | 18 | 16 | 22.131 | 14% | 55 | 16 | 17 | 727 / 1816 |
-| 41. Oscillazioni armoniche | Fisica | 18 | 16 | 24.523 | 14% | 51 | 20 | 17 | 507 / 3013 |
-| 42. Onde e sovrapposizione | Fisica | 18 | 16 | 22.131 | 14% | 66 | 16 | 17 | 734 / 1755 |
-| 43. Gas ideali | Fisica | 18 | 16 | 22.751 | 15% | 71 | 16 | 17 | 707 / 1904 |
+| 41. Oscillazioni armoniche | Fisica | 18 | 16 | 24.524 | 14% | 51 | 20 | 17 | 507 / 3013 |
+| 42. Onde e sovrapposizione | Fisica | 18 | 16 | 22.148 | 14% | 66 | 16 | 17 | 734 / 1756 |
+| 43. Gas ideali | Fisica | 18 | 16 | 22.755 | 15% | 71 | 16 | 17 | 707 / 1904 |
 | 44. Calore e capacità termica | Fisica | 18 | 16 | 22.223 | 14% | 69 | 16 | 17 | 750 / 1599 |
 | 45. Termodinamica e rendimento | Fisica | 18 | 16 | 22.205 | 13% | 69 | 16 | 17 | 659 / 1578 |
 | 46. Cariche e campo elettrico | Fisica | 18 | 16 | 22.118 | 14% | 68 | 16 | 17 | 608 / 1533 |

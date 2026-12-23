@@ -36,7 +36,7 @@ Le Domus vitreae Vara sono una fila di cupole trasparenti a qualche centinaio di
 
 **Oluwaseun.** Allora perché non dare loro direttamente l'aria del pianeta? Fuori c'è anidride carbonica in abbondanza.
 
-**Defne.** Troppa, e senza ossigeno. Fuori la pressione parziale dell'anidride carbonica è di quasi 3,5 kPa, circa {{cx|0}} volte quella che teniamo nelle serre. Le prove fatte sulla Terra indicano che, oltre un paio di decimi di kilopascal, il guadagno nella fotosintesi si esaurisce, e livelli molto più alti danneggiano alcune specie. Le radici, poi, respirano: hanno bisogno d'ossigeno, e l'aria esterna ne è quasi priva. Usiamo comunque l'aria del pianeta come riserva: i compressori la aspirano, ne estraggono l'anidride carbonica e la dosano nelle serre. È la nostra fonte di carbonio.
+**Defne.** Troppa, e senza ossigeno. Fuori la pressione parziale dell'anidride carbonica è di circa 3,5 kPa, circa {{cx|0}} volte quella che teniamo nelle serre. Le prove fatte sulla Terra indicano che, oltre un paio di decimi di kilopascal, il guadagno nella fotosintesi si esaurisce, e livelli molto più alti danneggiano alcune specie. Le radici, poi, respirano: hanno bisogno d'ossigeno, e l'aria esterna ne è quasi priva. Usiamo comunque l'aria del pianeta come riserva: i compressori la aspirano, ne estraggono l'anidride carbonica e la dosano nelle serre. È la nostra fonte di carbonio.
 
 **Oluwaseun.** E perché tenere le serre a bassa pressione? Non sarebbe più semplice usare l'aria dei moduli?
 

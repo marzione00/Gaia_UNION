@@ -369,5 +369,9 @@
  "costante lungo il tubo di flusso": "constant along the flow tube",
  "pozza": "pool",
  "olio": "oil",
- "legno": "wood"
+ "legno": "wood",
+ "boa": "buoy",
+ "vortici": "vortices",
+ "vera": "true",
+ "moli": "moles"
 }

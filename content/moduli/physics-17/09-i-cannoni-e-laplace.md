@@ -36,7 +36,7 @@ La soluzione venne nel 1816 da Pierre-Simon Laplace. Le compressioni dell'aria a
 
 $$c = \sqrt{\frac{\gamma\, p}{\rho}} = \sqrt{\frac{\gamma R T}{M}}.$$
 
-Per l'aria terrestre $\gamma$ vale circa 1,4, e la sua radice, circa 1,18, spiegava esattamente la discrepanza del quindici per cento. La velocità del suono divenne anzi un modo per misurare $\gamma$, una grandezza difficile da ottenere con le misure di calore dell'epoca.
+Per l'aria terrestre $\gamma$ vale circa 1,4, e la sua radice, circa 1,18, bastava a colmare la distanza fra la formula e le misure. La velocità del suono divenne anzi un modo per misurare $\gamma$, una grandezza difficile da ottenere con le misure di calore dell'epoca.
 
 ## Lampi e scoppi sul pianeta {#pianeta}
 
@@ -52,7 +52,7 @@ L'aria sottile ha reso l'esperimento più difficile di quello di Parigi in un so
 
 Prima di lasciare le rovine, Kwabena mostra a Davi una registrazione dei suoi geofoni, piantati nella banchisa: lo stesso scoppio della collina, arrivato attraverso il ghiaccio del mare con molto anticipo rispetto al suono nell'aria. Nel ghiaccio l'onda di compressione viaggia a quasi quattro chilometri al secondo, quindici volte più veloce che nell'aria del pianeta. La formula di Laplace vale per i gas; per i liquidi e i solidi la velocità dipende dalla loro rigidità e dalla loro densità, e un mezzo molto rigido, anche se denso, trasmette le onde molto più in fretta di un gas.
 
-Il primo a misurare con precisione la velocità del suono in un liquido fu un esperimento del 1826 sul lago di Ginevra: il fisico svizzero Daniel Colladon e il matematico francese Charles Sturm fecero suonare una campana sott'acqua, accendendo nello stesso istante una carica di polvere sulla barca, e su un'altra barca, a una quindicina di chilometri, Colladon ascoltò con un cornetto immerso nell'acqua e misurò il ritardo. Trovarono una velocità di circa 1435 metri al secondo, più di quattro volte quella nell'aria, in buon accordo con la compressibilità dell'acqua misurata in laboratorio.
+Il primo a misurare con precisione la velocità del suono in un liquido fu un esperimento del 1826 sul lago di Ginevra: il fisico svizzero Daniel Colladon e il matematico francese Charles Sturm fecero suonare una campana sott'acqua, accendendo nello stesso istante una carica di polvere sulla barca, e su un'altra barca, a più di tredici chilometri, Colladon ascoltò con un cornetto immerso nell'acqua e misurò il ritardo. Trovarono una velocità di circa 1435 metri al secondo, più di quattro volte quella nell'aria, in buon accordo con la compressibilità dell'acqua misurata in laboratorio.
 
 ## Domande di controllo {#controllo}
 

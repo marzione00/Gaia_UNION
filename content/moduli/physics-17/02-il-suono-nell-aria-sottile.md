@@ -38,7 +38,7 @@ dove $T$ è la temperatura assoluta, $M$ la massa molare del gas e $\gamma$ il r
 
 Sul pianeta, con una temperatura di {{Tc|0}} gradi e una massa molare di circa 38 grammi per mole, il suono viaggia a circa {{cs|0}} m/s, tre quarti della velocità che ha sulla Terra. Il freddo lo rallenta, e la massa molare dell'anidride carbonica lo rallenta ancora. Freya lo misura ogni giorno, con un metodo semplice: un piccolo petardo scoppia a una distanza nota, e due microfoni registrano l'istante del suono.
 
-Il registro della stazione contiene un'osservazione curiosa: i suoni gravi e quelli acuti non viaggiano esattamente alla stessa velocità. La differenza è di qualche metro al secondo, e nasce dalle molecole di anidride carbonica, che assorbono e restituiscono l'energia delle compressioni con un piccolo ritardo, più importante per le vibrazioni rapide. Su Marte, dove l'aria è ancora più sottile e quasi tutta di anidride carbonica, i microfoni del rover Perseverance hanno misurato nel 2022 due velocità del suono, a circa 240 e a circa 250 metri al secondo, separate da una frequenza di circa 240 hertz.
+Il registro della stazione contiene un'osservazione curiosa: i suoni gravi e quelli acuti non viaggiano esattamente alla stessa velocità. La differenza è di qualche metro al secondo, e nasce dalle molecole di anidride carbonica, che assorbono e restituiscono l'energia delle compressioni con un piccolo ritardo, più importante per le vibrazioni rapide. Su Marte, dove l'aria è ancora più sottile e quasi tutta di anidride carbonica, i microfoni del rover Perseverance hanno rivelato due velocità del suono, circa 240 e circa 250 metri al secondo, separate da una frequenza di circa 240 hertz, secondo uno studio del 2022.
 
 ## Intensità e livello sonoro {#intensita}
 

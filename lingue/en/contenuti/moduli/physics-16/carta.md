@@ -1,0 +1,11 @@
+---
+angolo: On an ocean planet, with a gravity equal to {{gRel|2}} of the Earth’s, every clock of the colony has to be thought out anew.
+voci: Ines Maralda, geofisica della stazione meteorologica, che misura tutto due volte; Teo Brannick, ingegnere delle passerelle dell'Approdo, pratico e frettoloso; Sabri Oduya, insegnante della scuola della colonia, che chiede sempre perché; la prima spedizione, attraverso il suo diario di bordo
+c-T1: 2*pi*sqrt(1/g)
+concetti: restoring force and equilibrium position; Hooke's law and spring constant; equation of harmonic motion; amplitude, angular frequency, phase; period and frequency; isochronism; solution x(t) = A cos(ωt + φ); velocity and acceleration in harmonic motion; kinetic energy and elastic potential energy; conservation of energy and phase portrait; simple pendulum; small-angle approximation; dependence of the period on g and on the length; measuring g with a pendulum; uncertainty of a time measurement; harmonic motion and uniform circular motion; limits of the ideal model (large amplitudes, friction); natural frequency and resonance; molecular oscillations; clocks, from the pendulum to quartz and the atom
+---
+On the planet {{pianeta}} a pendulum one metre long takes about {{T1|2}} seconds for a complete oscillation, well over a tenth longer than on Earth. For the settlers of {{colonia}} this difference has practical consequences: clocks brought from Earth have to be corrected, the walkways above the lagoon sway with rhythms of their own, the instruments of the weather station vibrate in the wind.
+
+The modules of this planet follow a single question, what makes a thing oscillate and what fixes its rhythm, and go through it from several sides: the law of harmonic motion and its solution, the energy that passes between motion and deformation, the pendulum as an instrument for measuring gravity, the history of clocks from Galileo to atomic clocks, the limits of the ideal model and its applications in the colony.
+
+Many modules are set in the places of the area: a marker of the first expedition with its pendulum, the observatory, the weather station, the walkways of the colony. They can also be read from the base, in the order that you prefer; the problem bank closes the course.

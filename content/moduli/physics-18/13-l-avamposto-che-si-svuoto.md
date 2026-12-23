@@ -53,7 +53,7 @@ Dopo l'incidente, i cosmonauti sovietici indossarono sempre una tuta pressurizza
 
 ## Riassunto {#riassunto}
 
-La curva di pressione di un modulo che perde aria da un piccolo foro è esponenziale, perché il flusso attraverso il foro è critico e proporzionale alla pressione interna. Il tempo caratteristico vale $\tau = V/(Ac^*)$, con $c^*$ circa metà della velocità del suono. Dal tempo di dimezzamento si ricava l'area della falla: per l'Excubitorium Nemo, un foro di pochi millimetri quadrati, compatibile con la guarnizione staccata di un passacavo. Un tempo caratteristico di ore lascia tempo di reagire; nella Soyuz 11, con un volume piccolo e un'apertura grande, la pressione cadde quasi a zero in meno di due minuti, e la tragedia portò all'uso obbligatorio delle tute pressurizzate.
+La curva di pressione di un modulo che perde aria da un piccolo foro è esponenziale, perché il flusso attraverso il foro è critico e proporzionale alla pressione interna. Il tempo caratteristico vale $\tau = V/(Ac^*)$, con $c^*$ circa metà della velocità del suono. Dal tempo di dimezzamento si ricava l'area della falla: per l'Excubitorium Nemo, un foro di una dozzina di millimetri quadrati, compatibile con la guarnizione staccata di un passacavo. Un tempo caratteristico di ore lascia tempo di reagire; nella Soyuz 11, con un volume piccolo e un'apertura grande, la pressione cadde quasi a zero in meno di due minuti, e la tragedia portò all'uso obbligatorio delle tute pressurizzate.
 
 ## Domande di controllo {#controllo}
 

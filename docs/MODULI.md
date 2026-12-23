@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.868.011 parole, di cui 426.925 negli esercizi e nelle domande di autovalutazione (15%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.868.033 parole, di cui 426.927 negli esercizi e nelle domande di autovalutazione (15%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -106,9 +106,9 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 38. Orbite circolari | 18 | 16 | 6 | 22.385 | 15% | 65 | 765 |
 | 39. Fluidi e pressione | 18 | 16 | 6 | 22.362 | 13% | 58 | 765 |
 | 40. Galleggiamento e Archimede | 18 | 16 | 6 | 22.131 | 14% | 55 | 765 |
-| 41. Oscillazioni armoniche | 18 | 16 | 6 | 24.523 | 14% | 51 | 590 |
-| 42. Onde e sovrapposizione | 18 | 16 | 6 | 22.131 | 14% | 66 | 765 |
-| 43. Gas ideali | 18 | 16 | 6 | 22.751 | 15% | 71 | 735 |
+| 41. Oscillazioni armoniche | 18 | 16 | 6 | 24.524 | 14% | 51 | 590 |
+| 42. Onde e sovrapposizione | 18 | 16 | 6 | 22.148 | 14% | 66 | 765 |
+| 43. Gas ideali | 18 | 16 | 6 | 22.755 | 15% | 71 | 735 |
 | 44. Calore e capacità termica | 18 | 16 | 6 | 22.223 | 14% | 69 | 735 |
 | 45. Termodinamica e rendimento | 18 | 16 | 6 | 22.205 | 13% | 69 | 750 |
 | 46. Cariche e campo elettrico | 18 | 16 | 6 | 22.118 | 14% | 68 | 745 |
@@ -2957,9 +2957,9 @@ Concetti: forza di richiamo e posizione di equilibrio; legge di Hooke e costante
 |---:|---|---|---|---:|---:|---:|---|
 | 01 | La forza che riporta indietro | Capitolo di campo | Base | 35 | 3013 | 219 | Excubitorium Pamo |
 | 02 | Energia che passa di mano | Capitolo di campo | Applica | 35 | 2627 | 165 | Fodina Lolo |
-| 03 | Il pendolo e la gravità del pianeta | Capitolo di campo | Applica | 40 | 2407 | 167 | Castrum primae expeditionis |
+| 03 | Il pendolo e la gravità del pianeta | Capitolo di campo | Applica | 40 | 2409 | 167 | Castrum primae expeditionis |
 | 04 | Misurare la gravità al cippo | Esperimento sul campo | Base | 40 | 1466 | 144 | Cippus Osgi |
-| 05 | Il registro dell'albero dell'anemometro | Lettura di dati | Applica | 30 | 1270 | 127 | Statio tempestatum Tense |
+| 05 | Il registro dell'albero dell'anemometro | Lettura di dati | Applica | 30 | 1269 | 127 | Statio tempestatum Tense |
 | 06 | Dalla lampada di Pisa all'orologio dell'Aia | Storia di una scoperta | Base | 30 | 1459 | 194 | Ruinae Zinolu |
 | 07 | La cassa caduta sul relitto | Errore del colono | Base | 25 | 1065 | 147 | Naufragium Moel |
 | 08 | Due altalene al villaggio | Dialogo | Applica | 25 | 1232 | 150 | Pagus Maruya |
@@ -2982,18 +2982,18 @@ Concetti: onda meccanica; onde trasversali e longitudinali; lunghezza d'onda, fr
 
 | N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
 |---:|---|---|---|---:|---:|---:|---|
-| 01 | Che cos'è un'onda | Capitolo di campo | Base | 55 | 1755 | 251 | Statio Rielmo |
-| 02 | Il suono nell'aria sottile | Capitolo di campo | Applica | 55 | 1623 | 194 | Statio tempestatum Arra |
+| 01 | Che cos'è un'onda | Capitolo di campo | Base | 55 | 1756 | 251 | Statio Rielmo |
+| 02 | Il suono nell'aria sottile | Capitolo di campo | Applica | 55 | 1624 | 194 | Statio tempestatum Arra |
 | 03 | Sommare e scomporre le onde | Capitolo di campo | Approfondisci | 60 | 1646 | 135 | Excubitorium Solra |
-| 04 | La duna che cammina | Analogia guidata | Base | 30 | 1309 | 187 | Arenae Rinnor |
+| 04 | La duna che cammina | Analogia guidata | Base | 30 | 1319 | 187 | Arenae Rinnor |
 | 05 | La corda di Melde | Esperimento sul campo | Applica | 45 | 1124 | 164 | Domus vitreae Oraar |
 | 06 | Fin dove si sente il faro | Stima di Fermi | Applica | 40 | 1234 | 125 | Pharus Mimi |
 | 07 | L'equazione della corda | Dimostrazione | Approfondisci | 40 | 1074 | 142 | Monolithus Rinfen |
-| 08 | L'altimetro che mentiva | Errore del colono | Base | 30 | 1202 | 188 | Naufragium Duse |
-| 09 | I cannoni e Laplace | Storia di una scoperta | Base | 35 | 1232 | 144 | Observatorium Limo |
+| 08 | L'altimetro che mentiva | Errore del colono | Base | 30 | 1206 | 190 | Naufragium Duse |
+| 09 | I cannoni e Laplace | Storia di una scoperta | Base | 35 | 1235 | 144 | Observatorium Limo |
 | 10 | Il microfono | Biografia di uno strumento | Applica | 35 | 1231 | 136 | Bolis Lica |
 | 11 | Gli echi della roccia | Dialogo | Applica | 30 | 1197 | 148 | Fodina Verca |
-| 12 | Gli echi del cratere | Lettura di dati | Applica | 40 | 1047 | 114 | Crater Fenos |
+| 12 | Gli echi del cratere | Lettura di dati | Applica | 40 | 1045 | 114 | Crater Fenos |
 | 13 | La passerella che ballava | Caso della colonia | Applica | 40 | 1335 | 147 | Excubitorium Isten |
 | 14 | Quando le onde si ribellano | Modello e limiti | Approfondisci | 40 | 1119 | 124 | Castrum primae expeditionis |
 | 15 | L'orecchio e l'impedenza | Ponte fra discipline | Approfondisci | 35 | 1191 | 106 | Sceletus Terqua |
@@ -3012,7 +3012,7 @@ Concetti: temperatura e principio zero; scale termometriche; dilatazione termica
 | 01 | Che cosa misura un termometro | Capitolo di campo | Base | 55 | 1904 | 223 | Appulsus Carise |
 | 02 | L'equazione dei gas | Capitolo di campo | Applica | 55 | 1716 | 194 | Statio tempestatum Raca |
 | 03 | Le molecole che nessuno vede | Capitolo di campo | Approfondisci | 60 | 1901 | 166 | Excubitorium Marca |
-| 04 | Due sale da ballo | Analogia guidata | Base | 25 | 1171 | 163 | Cippus Ossa |
+| 04 | Due sale da ballo | Analogia guidata | Base | 25 | 1173 | 163 | Cippus Ossa |
 | 05 | Il termometro dei seracchi | Esperimento sul campo | Applica | 40 | 1208 | 219 | Scopuli Osrin |
 | 06 | L'aria della miniera | Stima di Fermi | Applica | 35 | 1255 | 211 | Fodina Neten |
 | 07 | La pressione dagli urti | Dimostrazione | Approfondisci | 40 | 1287 | 216 | Aranei Fenter |
@@ -3021,7 +3021,7 @@ Concetti: temperatura e principio zero; scale termometriche; dilatazione termica
 | 10 | Il sensore della sonda | Biografia di uno strumento | Applica | 35 | 1321 | 148 | Bolis Toto |
 | 11 | L'aria delle piante | Dialogo | Applica | 30 | 1042 | 116 | Domus vitreae Vara |
 | 12 | Il respiro del pianeta | Lettura di dati | Applica | 35 | 1111 | 182 | Pharus Neel |
-| 13 | L'avamposto che si svuotò | Caso della colonia | Applica | 40 | 1058 | 114 | Excubitorium Nemo |
+| 13 | L'avamposto che si svuotò | Caso della colonia | Applica | 40 | 1060 | 114 | Excubitorium Nemo |
 | 14 | Quando il gas smette di essere ideale | Modello e limiti | Approfondisci | 40 | 1337 | 165 | Castrum primae expeditionis |
 | 15 | Gas nel sangue | Ponte fra discipline | Approfondisci | 40 | 1314 | 205 | Sceletus Norler |
 | 16 | Chi decide l'aria | Scienza e società | Approfondisci | 35 | 1246 | 175 | Domus vitreae Verdu |

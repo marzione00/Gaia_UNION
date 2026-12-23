@@ -40,7 +40,7 @@ c-dg: relg*gm
 ---
 ## L'orologio che arrivò in ritardo {#ritardo}
 
-Fra gli oggetti conservati al campo della prima spedizione c'è un orologio a pendolo, portato dalla Terra quasi per scherzo da un membro dell'equipaggio appassionato di strumenti antichi. Il diario di bordo racconta che, dopo la prima notte sul pianeta, l'orologio era in ritardo di parecchie ore rispetto ai cronometri elettronici della navetta. Qualcuno pensò a un guasto del meccanismo. La spiegazione era un'altra, e la prima spedizione la trovò in poche righe di calcolo: l'orologio funzionava benissimo, ma su un pianeta con una gravità più debole il suo pendolo oscillava più lentamente.
+Fra gli oggetti conservati al campo della prima spedizione c'è un orologio a pendolo, portato dalla Terra quasi per scherzo da un membro dell'equipaggio appassionato di strumenti antichi. Il diario di bordo racconta che, dopo le prime ventiquattro ore sul pianeta, l'orologio era in ritardo di quasi tre ore rispetto ai cronometri elettronici della navetta. Qualcuno pensò a un guasto del meccanismo. La spiegazione era un'altra, e la prima spedizione la trovò in poche righe di calcolo: l'orologio funzionava benissimo, ma su un pianeta con una gravità più debole il suo pendolo oscillava più lentamente.
 
 Su {{pianeta}} la gravità vale {{gRel|2}} volte quella terrestre. Il periodo di un pendolo è inversamente proporzionale alla radice quadrata di $g$, quindi ogni oscillazione dura un fattore $\sqrt{g_0/g}$ in più, e l'orologio, che conta le oscillazioni, avanza al ritmo di {{rate|3}} secondi per ogni secondo vero. In un giorno terrestre di 86 400 secondi perde {{lossDay|0}} secondi, circa {{lossH|1}} ore. È il ritardo che sorprese la spedizione.
 

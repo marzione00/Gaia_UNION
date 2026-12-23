@@ -44,7 +44,7 @@ Ogni analogia regge fino a un certo punto, e Solveig ne indica tre limiti.
 
 Il primo riguarda la volontà. I ballerini scelgono come ballare, e possono stancarsi; le molecole seguono le leggi della meccanica, e gli urti elastici conservano l'energia. Un gas isolato, a differenza di una sala da ballo, resta agitato per sempre.
 
-Il secondo riguarda i numeri. In una sala ci sono qualche decina di ballerini, e l'agitazione media fluttua di molto; in un litro di gas ci sono decine di miliardi di miliardi di molecole, e le medie sono stabilissime. Le leggi dei gas sono precise proprio perché i numeri sono enormi.
+Il secondo riguarda i numeri. In una sala ci sono qualche decina di ballerini, e l'agitazione media fluttua di molto; in un litro di gas ci sono decine di migliaia di miliardi di miliardi di molecole, e le medie sono stabilissime. Le leggi dei gas sono precise proprio perché i numeri sono enormi.
 
 Il terzo è il più profondo. Nella sala, ogni ballerino può fare una piroetta piccola quanto vuole. Nelle molecole certi movimenti, come le vibrazioni degli atomi, si possono eccitare soltanto a gradini di energia fissati; se gli urti sono troppo deboli, quei gradini non vengono superati, e il modo resta spento. È come se certe piroette richiedessero una spinta minima, sotto la quale nessun ballerino riesce a farle. Al freddo, quindi, alcuni modi non ricevono la loro parte di energia, e l'equipartizione fallisce. La spiegazione richiede la meccanica quantistica.
 
