@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.868.460 parole, di cui 426.984 negli esercizi e nelle domande di autovalutazione (15%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.868.467 parole, di cui 426.984 negli esercizi e nelle domande di autovalutazione (15%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -54,7 +54,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 61. Stati della materia e transizioni | 20 | 18 | 6 | 22.345 | 13% | 55 | 900 |
 | 62. Soluzioni e concentrazione | 20 | 18 | 6 | 22.276 | 14% | 66 | 900 |
 | 63. Solubilità ed equilibrio eterogeneo | 20 | 18 | 6 | 22.407 | 12% | 65 | 900 |
-| 64. Stechiometria e reagente limitante | 20 | 18 | 6 | 22.260 | 15% | 68 | 895 |
+| 64. Stechiometria e reagente limitante | 20 | 18 | 6 | 22.267 | 15% | 68 | 895 |
 | 65. Resa e bilanci di materia | 20 | 18 | 6 | 22.219 | 13% | 59 | 945 |
 | 66. Termochimica e calorimetria | 20 | 18 | 6 | 22.830 | 12% | 63 | 945 |
 | 67. Velocità di reazione | 20 | 18 | 6 | 22.009 | 12% | 65 | 945 |
@@ -1529,7 +1529,7 @@ Concetti: conservazione della massa; equazioni chimiche e bilanciamento; tipi di
 
 | N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
 |---:|---|---|---|---:|---:|---:|---|
-| 01 | La massa che non si perde | Capitolo di campo | Base | 60 | 1535 | 55 | Statio Ispaver |
+| 01 | La massa che non si perde | Capitolo di campo | Base | 60 | 1538 | 55 | Statio Ispaver |
 | 02 | Dalle moli alle masse, ai gas, alle soluzioni | Capitolo di campo | Applica | 60 | 1561 | 79 | Statio tempestatum Rili |
 | 03 | Il reagente che finisce prima | Capitolo di campo | Approfondisci | 60 | 1605 | 100 | Observatorium Toca |
 | 04 | Cinque beute e un gomito nella curva | Esperimento sul campo | Base | 45 | 1076 | 106 | Domus vitreae Dudu |
@@ -1540,7 +1540,7 @@ Concetti: conservazione della massa; equazioni chimiche e bilanciamento; tipi di
 | 09 | Bilanciare con l'algebra | Dimostrazione | Approfondisci | 45 | 1020 | 97 | Excubitorium Vava |
 | 10 | Ferro con l'idrogeno | Caso della colonia | Applica | 45 | 1009 | 124 | Fodina Cari |
 | 11 | Bruciare due milligrammi | Biografia di uno strumento | Applica | 40 | 1060 | 162 | Excubitorium Caten |
-| 12 | Quanto ossigeno da una riva di stromatoliti | Stima di Fermi | Applica | 40 | 997 | 120 | Crustae Lersa |
+| 12 | Quanto ossigeno da una riva di stromatoliti | Stima di Fermi | Applica | 40 | 1001 | 120 | Crustae Lersa |
 | 13 | Contare ciò che non si vede | Storia di una scoperta | Base | 40 | 1141 | 152 | Domus vitreae Pais |
 | 14 | Il travertino e il termostato del pianeta | Ponte fra discipline | Approfondisci | 50 | 995 | 141 | Scalae Beos |
 | 15 | I fusti del relitto | Cronaca della colonia | Applica | 40 | 995 | 93 | Naufragium Vamar |

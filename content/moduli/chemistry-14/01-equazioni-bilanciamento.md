@@ -52,7 +52,7 @@ Il ciclo che tiene in vita {{colonia}} è fatto di poche reazioni, tutte bilanci
 
 $$\mathrm{2\,H_2O \longrightarrow 2\,H_2 + O_2} .$$
 
-L'ossigeno va all'aria delle gallerie, l'idrogeno al reattore di Sabatier. Il metano prodotto brucia nelle caldaie e nei motori dei veicoli, $\mathrm{CH_4 + 2\,O_2 \rightarrow CO_2 + 2\,H_2O}$, e restituisce anidride carbonica e acqua. Le serre di Signe Nyhus usano l'ammoniaca, prodotta dall'azoto dell'aria e dall'idrogeno, $\mathrm{N_2 + 3\,H_2 \rightarrow 2\,NH_3}$, per fabbricare i concimi. Su una stazione spaziale terrestre, la Stazione Spaziale Internazionale, un reattore di Sabatier funziona dal 2010 per recuperare l'ossigeno dell'anidride carbonica espirata dagli astronauti, sotto forma d'acqua.
+L'ossigeno va all'aria delle gallerie, l'idrogeno al reattore di Sabatier. Il metano prodotto brucia nelle caldaie e nei motori dei veicoli, $\mathrm{CH_4 + 2\,O_2 \rightarrow CO_2 + 2\,H_2O}$, e restituisce anidride carbonica e acqua. Le serre di Signe Nyhus usano l'ammoniaca, prodotta dall'azoto dell'aria e dall'idrogeno, $\mathrm{N_2 + 3\,H_2 \rightarrow 2\,NH_3}$, per fabbricare i concimi. Su una stazione spaziale terrestre, la Stazione Spaziale Internazionale, un reattore di Sabatier è entrato in funzione nel 2010 per recuperare l'ossigeno dell'anidride carbonica espirata dagli astronauti, sotto forma d'acqua.
 
 ## Leggere un'equazione in tre modi {#letture}
 

@@ -7,7 +7,7 @@ livello: applica
 minuti: 45
 luogo: sito:miniera-abbandonata
 concetti: equazioni ioniche nette; reagente limitante e reagente in eccesso; resa teorica e resa percentuale; calcoli fra masse; stechiometria con gas e soluzioni
-fonti: J. R. Harris, The Copper King: A Biography of Thomas Williams of Llanidan, Liverpool University Press, 1964; D. A. Skoog, D. M. West, F. J. Holler, S. R. Crouch, Fundamentals of Analytical Chemistry, 9ª edizione, Cengage, 2014, capitolo 12; Libro della galassia, capitolo «Stechiometria e reagente limitante», sezioni «Reagente limitante» e «Resa teorica e resa percentuale»
+fonti: J. R. Harris, The Copper King: A Biography of Thomas Williams of Llanidan, Liverpool University Press, 1964; D. A. Skoog, D. M. West, F. J. Holler, S. R. Crouch, Fundamentals of Analytical Chemistry, 9ª edizione, Cengage, 2014, capitolo 12; Libro della galassia, capitolo «Stechiometria e reagente limitante», sezioni «Il reagente limitante» ed «Equazioni ioniche»
 ---
 ## Scopo {#scopo}
 
