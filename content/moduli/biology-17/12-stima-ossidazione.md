@@ -108,7 +108,7 @@ La prima riga comprende il valore misurato su {{pianeta}}, pari a {{albedo|3}}, 
 |---|---|
 | albedo misurata | {{albedo|3}} |
 | ossidi di ferro compatibili | sotto il due per cento |
-| ossigeno già consumato dalla superficie | sotto l'otto per cento della stima |
+| ossigeno già consumato dalla superficie | sotto il quindici per cento della stima |
 
 L'ultima riga è il limite superiore che l'albedo pone al processo: anche ammettendo un'ossidazione parziale avvenuta in passato, la quantità di ossigeno coinvolta resterebbe una frazione piccola del totale calcolato.
 

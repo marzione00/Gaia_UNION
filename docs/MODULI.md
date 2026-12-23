@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.871.664 parole, di cui 427.701 negli esercizi e nelle domande di autovalutazione (15%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.871.675 parole, di cui 427.701 negli esercizi e nelle domande di autovalutazione (15%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -22,7 +22,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 89. Deriva genetica | 20 | 18 | 6 | 22.279 | 15% | 71 | 865 |
 | 90. L'albero universale e LUCA | 20 | 18 | 6 | 22.865 | 17% | 71 | 905 |
 | 91. Le prime tracce della vita e il tempo geologico | 20 | 18 | 6 | 22.373 | 15% | 71 | 910 |
-| 92. Ossigeno, endosimbiosi e cellule complesse | 20 | 18 | 6 | 22.091 | 16% | 71 | 905 |
+| 92. Ossigeno, endosimbiosi e cellule complesse | 20 | 18 | 6 | 22.102 | 16% | 71 | 905 |
 | 93. Estremofili | 20 | 18 | 6 | 22.126 | 17% | 71 | 905 |
 | 94. Respirazione, fermentazione e chemiosintesi | 20 | 18 | 6 | 22.255 | 17% | 71 | 905 |
 | 95. Fotosintesi e luce di altre stelle | 20 | 18 | 6 | 22.648 | 18% | 71 | 910 |
@@ -610,7 +610,7 @@ Concetti: fotosintesi ossigenica; cianobatteri; grande ossidazione; serbatoio di
 | 04 | Il serbatoio passo per passo | Esperimento sul campo | Applica | 45 | 1030 | 161 | Domus vitreae Mois |
 | 05 | Quattro anni di bilanci dei reattori | Lettura di dati | Applica | 40 | 1140 | 157 | Statio tempestatum Arva |
 | 06 | Secchi, conti correnti e magazzini | Analogia guidata | Base | 35 | 1059 | 157 | Crystalli Lerton |
-| 07 | Sette errori sull'ossigeno | Errore del colono | Base | 40 | 1056 | 155 | Excubitorium Cais |
+| 07 | Sette errori sull'ossigeno | Errore del colono | Base | 40 | 1067 | 155 | Excubitorium Cais |
 | 08 | L'ossigeno vale come biosegnatura | Dialogo | Approfondisci | 45 | 1030 | 181 | Observatorium Rari |
 | 09 | Da dove viene il limite di diffusione | Dimostrazione | Approfondisci | 55 | 1070 | 166 | Spelunca Terton |
 | 10 | Il caso delle glaciazioni uroniane | Caso della colonia | Base | 45 | 1083 | 152 | Crater Zanor |
