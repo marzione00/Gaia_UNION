@@ -57,7 +57,7 @@ Il collegamento con la quinta idea è aritmetico: dal due per cento al cento per
 
 ## Quinta idea: l'amplificazione fa il resto {#quinta}
 
-Un sistema autocatalitico con inibizione reciproca trasforma qualunque eccesso iniziale in una forma quasi pura, in meno di nove tempi caratteristici.
+Un sistema autocatalitico con inibizione reciproca trasforma qualunque eccesso iniziale in una forma quasi pura, in meno di nove tempi caratteristici se parte da un millesimo.
 
 Il modello risale al 1953 e la sua realizzazione chimica al 1995, con reagenti incompatibili con l'acqua.
 
@@ -73,7 +73,7 @@ Questo chiude il cerchio e giustifica il programma della colonia: l'unica inform
 | distinguibilità | serve un partner chirale | quanto la vita le distingua |
 | necessità | l'omochiralità è richiesta | da dove venga la prima differenza |
 | origine | piccoli eccessi senza vita | come arrivare al cento per cento |
-| amplificazione | l'autocatalisi basta | quale fosse la causa iniziale |
+| amplificazione | l'autocatalisi con inibizione basta | quale fosse la causa iniziale |
 
 L'ultima colonna dell'ultima riga riporta alla quarta idea, e questo è il motivo per cui il percorso resta aperto. La catena è circolare, e il punto di ingresso dipende da quali dati si possiedono.
 

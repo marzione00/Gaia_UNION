@@ -119,7 +119,7 @@ I dati sperimentali danno, per quattro cicli, il passaggio dallo 0,6 per cento a
 
 Il modello prevede per quella transizione
 
-$$\ln \frac{10}{0{,}6} = 2{,}82$$
+$$\ln \frac{10}{0{,}6} = 2{,}81$$
 
 tempi caratteristici per arrivare al dieci per cento, più i 4,60 della parte logistica fino al 99,5, cioè 7,41 in tutto.
 
@@ -149,7 +149,7 @@ Il conto si fa confrontando due tempi.
 
 Il tempo di esaurimento del substrato vale circa
 
-$$t_A = \frac{1}{k \Sigma_0} \ln\frac{A_0}{\Sigma_0} ,$$
+$$t_A = \frac{1}{k A_0} \ln\frac{A_0}{\Sigma_0} ,$$
 
 mentre il tempo di amplificazione richiesto vale, come la sezione precedente mostra, circa nove volte $2/(j\Sigma)$.
 

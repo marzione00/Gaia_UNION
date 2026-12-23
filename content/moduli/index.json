@@ -3637,8 +3637,8 @@
      "I moduli cominciano dalla geometria delle molecole chirali e dalle notazioni che le distinguono, passano all'attività ottica, alla rotazione specifica e all'eccesso enantiomerico, poi all'omochiralità della vita e all'inibizione incrociata. Seguono le quattro ipotesi sull'origine della prima asimmetria, gli eccessi misurati nei meteoriti e i modelli di amplificazione. Alla fine, quattordici problemi su tre livelli mettono alla prova quello che il percorso ha costruito."
     ]
    },
-   "parole": 24739,
-   "autovalutazione": 4200,
+   "parole": 24889,
+   "autovalutazione": 4272,
    "moduli": [
     {
      "id": "m01",
@@ -3647,8 +3647,8 @@
      "tipo": "capitolo",
      "livello": "base",
      "minuti": 55,
-     "parole": 2094,
-     "autovalutazione": 270,
+     "parole": 2129,
+     "autovalutazione": 298,
      "esercizi": 3,
      "sezioni": [
       "chirale",
@@ -3682,7 +3682,7 @@
      "tipo": "capitolo",
      "livello": "applica",
      "minuti": 55,
-     "parole": 1784,
+     "parole": 1787,
      "autovalutazione": 175,
      "esercizi": 3,
      "sezioni": [
@@ -3718,8 +3718,8 @@
      "tipo": "capitolo",
      "livello": "approfondisci",
      "minuti": 60,
-     "parole": 2304,
-     "autovalutazione": 212,
+     "parole": 2299,
+     "autovalutazione": 214,
      "esercizi": 3,
      "sezioni": [
       "fatto",
@@ -3757,8 +3757,8 @@
      "tipo": "esperimento",
      "livello": "applica",
      "minuti": 50,
-     "parole": 1353,
-     "autovalutazione": 189,
+     "parole": 1411,
+     "autovalutazione": 219,
      "esercizi": 3,
      "sezioni": [
       "materiale",
@@ -3821,8 +3821,8 @@
      "tipo": "analogia",
      "livello": "base",
      "minuti": 35,
-     "parole": 943,
-     "autovalutazione": 191,
+     "parole": 954,
+     "autovalutazione": 202,
      "esercizi": 3,
      "sezioni": [
       "guanto",
@@ -3851,7 +3851,7 @@
      "tipo": "errore",
      "livello": "applica",
      "minuti": 40,
-     "parole": 1429,
+     "parole": 1441,
      "autovalutazione": 200,
      "esercizi": 3,
      "sezioni": [
@@ -3948,8 +3948,8 @@
      "tipo": "caso",
      "livello": "applica",
      "minuti": 45,
-     "parole": 1474,
-     "autovalutazione": 207,
+     "parole": 1479,
+     "autovalutazione": 206,
      "esercizi": 3,
      "sezioni": [
       "problema",
@@ -4012,7 +4012,7 @@
      "tipo": "stima",
      "livello": "applica",
      "minuti": 40,
-     "parole": 817,
+     "parole": 821,
      "autovalutazione": 130,
      "esercizi": 3,
      "sezioni": [
@@ -4078,7 +4078,7 @@
      "tipo": "ponte",
      "livello": "approfondisci",
      "minuti": 40,
-     "parole": 960,
+     "parole": 955,
      "autovalutazione": 173,
      "esercizi": 3,
      "sezioni": [
@@ -4108,7 +4108,7 @@
      "tipo": "cronaca",
      "livello": "base",
      "minuti": 40,
-     "parole": 1058,
+     "parole": 1063,
      "autovalutazione": 193,
      "esercizi": 3,
      "sezioni": [
@@ -4176,7 +4176,7 @@
      "tipo": "relazione",
      "livello": "approfondisci",
      "minuti": 45,
-     "parole": 1372,
+     "parole": 1387,
      "autovalutazione": 219,
      "esercizi": 3,
      "sezioni": [
@@ -4242,7 +4242,7 @@
      "tipo": "sintesi",
      "livello": "base",
      "minuti": 30,
-     "parole": 913,
+     "parole": 920,
      "autovalutazione": 192,
      "esercizi": 3,
      "sezioni": [
@@ -4276,8 +4276,8 @@
      "tipo": "problemi",
      "livello": "applica",
      "minuti": 70,
-     "parole": 735,
-     "autovalutazione": 530,
+     "parole": 740,
+     "autovalutazione": 532,
      "esercizi": 14,
      "sezioni": [
       "come",

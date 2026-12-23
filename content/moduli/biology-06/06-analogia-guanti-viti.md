@@ -74,7 +74,7 @@ Nessuna delle tre copre l'attività ottica, che richiede di pensare alla luce co
 ::: esercizio Conformazione e configurazione [base]
 Una molecola di butano può ruotare attorno al legame centrale assumendo forme diverse. Questo la rende chirale?
 >>> soluzione
-No. La rotazione attorno a un legame singolo cambia la conformazione e lascia inalterata la configurazione. Il butano manca di centri stereogenici, quindi coincide con la propria immagine speculare in qualunque conformazione.
+No. La rotazione attorno a un legame singolo cambia la conformazione e lascia inalterata la configurazione. Il butano manca di centri stereogenici, e le sue conformazioni si convertono di continuo l'una nell'altra, quindi in media coincide con la propria immagine speculare.
 :::
 
 ::: esercizio La frase da correggere [medio]

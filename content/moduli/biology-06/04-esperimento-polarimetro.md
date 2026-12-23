@@ -60,21 +60,21 @@ $$\alpha = 186{,}4 - 179{,}93 = 6{,}47^\circ ,$$
 
 cioè una rotazione specifica di 64,7 gradi invece di 66,5, uno scarto del 2,7 per cento.
 
-Lo scarto si spiega con l'errore sulla concentrazione: dieci grammi pesati con una bilancia a 0,05 grammi di sensibilità danno già lo 0,5 per cento, e il volume di cento millilitri misurato con un matraccio da classe A ne aggiunge altrettanto. Il resto viene dalla temperatura, perché la rotazione del saccarosio cambia di circa lo 0,02 per cento per grado.
+Lo scarto si spiega quasi tutto con l'incertezza dello zero: 0,15 gradi su 6,47 valgono il 2,3 per cento. La concentrazione pesa meno: dieci grammi pesati con una bilancia a 0,05 grammi di sensibilità danno lo 0,5 per cento, e il volume di cento millilitri misurato con un matraccio di classe A ne aggiunge lo 0,1. La temperatura conta ancora meno, perché la rotazione del saccarosio cambia di circa lo 0,02 per cento per grado.
 
 ## La misura di un campione {#campione}
 
 Il terzo passo è la sostanza sconosciuta.
 
-Il gruppo ha misurato una soluzione di L-alanina a 0,0500 grammi per millilitro, ottenendo 179,2 gradi.
+Il gruppo ha misurato una soluzione di L-alanina a 0,0500 grammi per millilitro in acido cloridrico diluito, ottenendo in media 180,66 gradi.
 
-$$\alpha = 179{,}2 - 179{,}93 = -0{,}73^\circ$$
+$$\alpha = 180{,}66 - 179{,}93 = 0{,}73^\circ$$
 
-$$[\alpha] = \frac{-0{,}73}{1{,}00 \times 0{,}0500} = -14{,}6^\circ$$
+$$[\alpha] = \frac{0{,}73}{1{,}00 \times 0{,}0500} = 14{,}6^\circ$$
 
-Il valore di riferimento per la L-alanina in acqua vale meno 14,5 gradi, quindi l'accordo è entro lo 0,7 per cento.
+Il valore di riferimento per la L-alanina in acido cloridrico vale più 14,5 gradi, quindi l'accordo è entro lo 0,7 per cento.
 
-Il segno negativo dice che la sostanza è levogira, e il modulo ricorda che questo è un fatto indipendente dalla lettera L: il nome viene dal confronto con la gliceraldeide, il segno dalla misura.
+Il segno positivo dice che la sostanza è destrogira pur portando la lettera L, e il modulo ricorda che i due fatti sono indipendenti: il nome viene dal confronto con la gliceraldeide, il segno dalla misura.
 
 ## Che cosa lo strumento da banco non può fare {#limite}
 
@@ -108,7 +108,7 @@ Il gruppo di quest'anno ha misurato lo zero a intervalli di venti minuti per due
 | 100 | 180,6 |
 | 120 | 180,5 |
 
-Lo zero si sposta di 0,7 gradi nella prima ora e poi si stabilizza, quindi una misura fatta al minuto venti usando lo zero del minuto zero sbaglia di 0,3 gradi, il doppio dell'incertezza statistica.
+Lo zero si sposta di 0,6 gradi nella prima ora e poi si stabilizza, quindi una misura fatta al minuto venti usando lo zero del minuto zero sbaglia di 0,3 gradi, il doppio dell'incertezza statistica.
 
 La regola che ne è uscita, e che vale per lo strumento buono quanto per quello da banco, impone di accendere la lampada un'ora prima e di rimisurare lo zero ogni cinque campioni.
 
@@ -141,14 +141,14 @@ La parte finale dell'esercitazione consegna a ciascun gruppo un campione senza e
 |---|---|---|
 | saccarosio | +66,5 | 342,3 |
 | D-glucosio | +52,7 | 180,2 |
-| L-alanina | −14,5 | 89,1 |
+| D-alanina | −14,5 | 89,1 |
 | acido L-tartarico | +12,0 | 150,1 |
 
 La procedura richiede tre passaggi.
 
 **Primo passaggio.** Si pesa una quantità nota, si scioglie in un volume noto, si misura la rotazione e si ricava la rotazione specifica.
 
-**Secondo passaggio.** Si confronta il valore con i quattro candidati, tenendo conto dell'incertezza. Il segno separa subito la L-alanina dagli altri tre.
+**Secondo passaggio.** Si confronta il valore con i quattro candidati, tenendo conto dell'incertezza. Il segno separa subito la D-alanina dagli altri tre.
 
 **Terzo passaggio.** Se due candidati restano compatibili, si ripete la misura a una concentrazione diversa, perché un errore di concentrazione sposta il valore e una ripetizione indipendente lo rivela.
 
@@ -167,11 +167,11 @@ $\alpha = 183{,}4 - 179{,}9 = 3{,}5$ gradi, quindi $[\alpha] = 3{,}5/(1{,}00 \ti
 ::: esercizio Lo zero che scivola [medio]
 Un gruppo misura lo zero all'accensione e poi otto campioni nell'ora seguente. Usando i dati della tabella, quale errore sistematico medio introduce sulla rotazione?
 >>> soluzione
-Lo zero cresce da 179,9 a 180,5 nell'ora, quindi lo scostamento medio nel periodo vale circa 0,35 gradi. Tutte le rotazioni risultano sistematicamente minori di quella quantità, un errore che non si riduce ripetendo le letture, perché è sistematico invece che casuale.
+Lo zero cresce da 179,9 a 180,5 nell'ora, quindi lo scostamento medio nel periodo vale circa 0,35 gradi. Tutte le rotazioni risultano sistematicamente maggiori di quella quantità, un errore che non si riduce ripetendo le letture, perché è sistematico invece che casuale.
 :::
 
 ::: esercizio Il peso della concentrazione [avanzato]
 Nel confronto con lo standard, lo scarto osservato è del 2,7 per cento. Verificare se l'incertezza sulla concentrazione lo giustifica, assumendo 0,05 grammi di incertezza sulla pesata di 10 grammi e 0,10 millilitri su 100.
 >>> soluzione
-L'incertezza relativa sulla massa vale $0{,}05/10 = 0{,}5$ per cento, quella sul volume $0{,}10/100 = 0{,}1$ per cento. Sommate in quadratura danno 0,51 per cento sulla concentrazione, quindi 0,51 per cento sulla rotazione specifica.
+L'incertezza relativa sulla massa vale $0{,}05/10 = 0{,}5$ per cento, quella sul volume $0{,}10/100 = 0{,}1$ per cento. Sommate in quadratura danno 0,51 per cento sulla concentrazione, quindi 0,51 per cento sulla rotazione specifica. Lo scarto del 2,7 per cento va perciò attribuito quasi tutto allo zero, la cui incertezza di 0,15 gradi su 6,47 vale il 2,3 per cento.
 :::

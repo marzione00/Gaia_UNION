@@ -39,7 +39,7 @@ Una biofirma chirale convincente richiede quattro caratteristiche insieme.
 
 **Prima: eccesso vicino al cento per cento.** I processi abiotici arrivano al novanta nei casi più favorevoli, e solo su molecole particolari.
 
-**Seconda: coerenza fra molte molecole.** La biosintesi usa una stessa forma per tutti gli amminoacidi, perché gli stessi enzimi li producono. Un processo fisico agisce su ciascuna molecola secondo le sue proprietà, quindi produce eccessi diversi.
+**Seconda: coerenza fra molte molecole.** La biosintesi usa una stessa forma per tutti gli amminoacidi, perché li producono enzimi imparentati. Un processo fisico agisce su ciascuna molecola secondo le sue proprietà, quindi produce eccessi diversi.
 
 **Terza: coerenza fra classi diverse.** La vita terrestre accoppia amminoacidi L e zuccheri D. Un accoppiamento sistematico fra classi è difficile da ottenere per via fisica.
 
@@ -74,7 +74,7 @@ Il risultato ha tre conseguenze, tutte limitanti.
 
 **Seconda conseguenza.** La preferenza della vita terrestre potrebbe non dipendere da un'asimmetria consegnata dagli asteroidi.
 
-**Terza conseguenza.** Il confronto fra Bennu e Murchison richiede spiegazioni, e le tre disponibili sono tutte compatibili con i dati, come il modulo sul caso dell'isovalina discute.
+**Terza conseguenza.** Il confronto fra Bennu e Murchison richiede spiegazioni, e le tre disponibili sono tutte compatibili con i dati, come il terzo modulo discute.
 
 ## Che cosa questo cratere ha aggiunto {#cratere}
 
@@ -105,7 +105,7 @@ Il modulo chiude con tre limiti che nessun dato della colonia supera.
 
 **Secondo limite.** Un solo pianeta, un solo verso di polarizzazione locale. Il confronto che deciderebbe fra le ipotesi richiede altri corpi.
 
-**Terzo limite.** Nessun meccanismo di amplificazione che funzioni in acqua è noto, quindi il passaggio dall'eccesso misurato all'omochiralità resta non spiegato, qualunque sia l'origine del primo.
+**Terzo limite.** Nessun meccanismo di amplificazione che in acqua arrivi fino alla forma pura è noto, quindi il passaggio dall'eccesso misurato all'omochiralità resta non spiegato, qualunque sia l'origine del primo.
 
 ## Domande {#esercizi}
 

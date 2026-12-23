@@ -72,7 +72,7 @@ La seconda previsione è quella che i dati seguono.
 
 La spiegazione corrente collega l'eccesso alla cristallizzazione in presenza di acqua.
 
-Una soluzione con un piccolo eccesso di una forma, fatta cristallizzare lentamente, può dare cristalli arricchiti, perché molti amminoacidi cristallizzano come racemo vero, cioè con le due forme nello stesso cristallo.
+Una soluzione con un piccolo eccesso di una forma, fatta cristallizzare lentamente, può arricchirsi moltissimo, perché molti amminoacidi cristallizzano come racemo vero, cioè con le due forme nello stesso cristallo.
 
 Quando il racemo cristallizza, la forma in eccesso resta in soluzione, e la soluzione residua si arricchisce.
 
@@ -126,12 +126,12 @@ Il confronto fra la lista degli amminoacidi di un meteorite e quella delle prote
 | Caratteristica | Meteoriti carbonacei | Proteine terrestri |
 |---|---|---|
 | numero di amminoacidi diversi | oltre 80 | 20 |
-| isomeri di struttura per formula | tutti i possibili | uno solo |
+| isomeri di struttura per formula | tutti i possibili | quasi sempre uno |
 | amminoacidi con il gruppo amminico in posizioni diverse | sì | no, sempre in alfa |
 | alfa-metil amminoacidi | abbondanti | assenti |
 | abbondanza relativa | decresce con il numero di atomi di carbonio | nessuna regolarità |
 
-La seconda riga è la firma più chiara di una sintesi abiotica: una reazione chimica che costruisce amminoacidi produce tutti gli isomeri compatibili con la formula, mentre la biosintesi ne produce uno solo.
+La seconda riga è la firma più chiara di una sintesi abiotica: una reazione chimica che costruisce amminoacidi produce tutti gli isomeri compatibili con la formula, mentre la biosintesi ne produce soltanto uno o due.
 
 Per la formula con cinque atomi di carbonio esistono molti isomeri, e i meteoriti li contengono quasi tutti, in abbondanze simili fra loro.
 
@@ -161,7 +161,7 @@ Uno standard sintetico in solvente puro non riproduce quelle condizioni, quindi 
 |---|---|---|
 | racemo sintetico in solvente | bias della colonna | effetti di matrice |
 | standard isotopico | recupero complessivo | asimmetrie della colonna |
-| frammento del masso | matrice, recupero, bias insieme | nulla di noto |
+| frammento del masso | matrice, recupero, bias insieme | valore vero, noto soltanto da questa misura |
 
 La terza riga spiega perché il frammento sia diventato lo standard primario, e la relazione annuale raccomanda di estendere la pratica a tutti i laboratori del programma, con frammenti dello stesso masso distribuiti come materiale di riferimento comune.
 
@@ -180,7 +180,7 @@ La prima ragione è che la vita terrestre non usa l'isovalina, quindi nessuna co
 ::: esercizio L'amplificazione eutettica [medio]
 Dalla tabella, quante volte cresce l'eccesso partendo dall'uno per cento e quante partendo dal venti?
 >>> soluzione
-Dall'uno per cento si arriva al dodici, quindi un fattore dodici. Dal venti si arriva al novantuno, quindi un fattore 4,6. L'amplificazione relativa è maggiore per eccessi piccoli, mentre l'eccesso finale assoluto cresce con quello iniziale, come la natura logistica del processo richiede.
+Dall'uno per cento si arriva al dodici, quindi un fattore dodici. Dal venti si arriva al novantuno, quindi un fattore 4,6. L'amplificazione relativa è maggiore per eccessi piccoli, mentre l'eccesso finale assoluto cresce con quello iniziale, fino al limite fissato dall'eutettico.
 :::
 
 ::: esercizio Il confronto fra due sistemi [avanzato]

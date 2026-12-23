@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.870.404 parole, di cui 427.269 negli esercizi e nelle domande di autovalutazione (15%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.870.554 parole, di cui 427.341 negli esercizi e nelle domande di autovalutazione (15%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -11,7 +11,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 78. Membrane e protocellule | 20 | 18 | 6 | 22.532 | 16% | 87 | 895 |
 | 79. Elementi e molecole della vita nello spazio | 20 | 18 | 6 | 22.467 | 16% | 87 | 900 |
 | 80. Meteoriti, comete e campioni di asteroidi | 20 | 18 | 6 | 22.624 | 16% | 87 | 900 |
-| 81. Chiralità e omochiralità | 20 | 18 | 6 | 24.739 | 17% | 71 | 895 |
+| 81. Chiralità e omochiralità | 20 | 18 | 6 | 24.889 | 17% | 71 | 895 |
 | 82. Miller-Urey e la sintesi prebiotica | 20 | 18 | 6 | 22.462 | 16% | 71 | 900 |
 | 83. Energia, enzimi e catalisi | 20 | 18 | 6 | 22.884 | 17% | 71 | 905 |
 | 84. Sorgenti idrotermali e metabolismo primordiale | 20 | 18 | 6 | 22.424 | 17% | 71 | 905 |
@@ -285,26 +285,26 @@ Concetti: chiralità; centro stereogenico; enantiomeri; notazione D e L; notazio
 
 | N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
 |---:|---|---|---|---:|---:|---:|---|
-| 01 | Mani, specchi e molecole | Capitolo di campo | Base | 55 | 2094 | 270 | Colonia Vapais |
-| 02 | Attività ottica ed eccesso enantiomerico | Capitolo di campo | Applica | 55 | 1784 | 175 | base delle stazioni |
-| 03 | Omochiralità, origine e amplificazione | Capitolo di campo | Approfondisci | 60 | 2304 | 212 | base delle stazioni |
-| 04 | Costruire e tarare un polarimetro | Esperimento sul campo | Applica | 50 | 1353 | 189 | Domus vitreae Pali |
+| 01 | Mani, specchi e molecole | Capitolo di campo | Base | 55 | 2129 | 298 | Colonia Vapais |
+| 02 | Attività ottica ed eccesso enantiomerico | Capitolo di campo | Applica | 55 | 1787 | 175 | base delle stazioni |
+| 03 | Omochiralità, origine e amplificazione | Capitolo di campo | Approfondisci | 60 | 2299 | 214 | base delle stazioni |
+| 04 | Costruire e tarare un polarimetro | Esperimento sul campo | Applica | 50 | 1411 | 219 | Domus vitreae Pali |
 | 05 | La polarizzazione circolare del cielo | Lettura di dati | Applica | 45 | 1293 | 192 | Observatorium Vermo |
-| 06 | Guanti, viti e scale a chiocciola | Analogia guidata | Base | 35 | 943 | 191 | Arcus Ternor |
-| 07 | Quando l'eccesso svanisce | Errore del colono | Applica | 40 | 1429 | 200 | Excubitorium Armo |
+| 06 | Guanti, viti e scale a chiocciola | Analogia guidata | Base | 35 | 954 | 202 | Arcus Ternor |
+| 07 | Quando l'eccesso svanisce | Errore del colono | Applica | 40 | 1441 | 200 | Excubitorium Armo |
 | 08 | Il caso oppure la luce | Dialogo | Approfondisci | 40 | 981 | 181 | Statio tempestatum Mosol |
 | 09 | Come un vantaggio dello 0,1 per cento diventa totale | Dimostrazione | Approfondisci | 50 | 1359 | 194 | Crystalli Rinul |
-| 10 | L'isovalina di Murchison | Caso della colonia | Applica | 45 | 1474 | 207 | Saxum Velvel |
+| 10 | L'isovalina di Murchison | Caso della colonia | Applica | 45 | 1479 | 206 | Saxum Velvel |
 | 11 | La colonna che separa le due mani | Biografia di uno strumento | Applica | 45 | 878 | 153 | Excubitorium Camar |
-| 12 | Quanto eccesso dà il puro caso | Stima di Fermi | Applica | 40 | 817 | 130 | Lapis Osza |
+| 12 | Quanto eccesso dà il puro caso | Stima di Fermi | Applica | 40 | 821 | 130 | Lapis Osza |
 | 13 | Da Pasteur a Soai | Storia di una scoperta | Base | 40 | 885 | 217 | Cippus Besa |
-| 14 | Dal guanto alla replicazione | Ponte fra discipline | Approfondisci | 40 | 960 | 173 | Monolithus Ulfen |
-| 15 | Nove giorni nei crateri in ombra | Cronaca della colonia | Base | 40 | 1058 | 193 | Castrum primae expeditionis |
+| 14 | Dal guanto alla replicazione | Ponte fra discipline | Approfondisci | 40 | 955 | 173 | Monolithus Ulfen |
+| 15 | Nove giorni nei crateri in ombra | Cronaca della colonia | Base | 40 | 1063 | 193 | Castrum primae expeditionis |
 | 16 | Le parole della chiralità | Glossario ragionato | Base | 30 | 1038 | 177 | Terebra Mial |
-| 17 | Relazione sugli eccessi misurati in sette anni | Relazione di campo | Approfondisci | 45 | 1372 | 219 | Bolis Vali |
+| 17 | Relazione sugli eccessi misurati in sette anni | Relazione di campo | Approfondisci | 45 | 1387 | 219 | Bolis Vali |
 | 18 | Quando un eccesso non è una biofirma | Modello e limiti | Approfondisci | 40 | 1069 | 205 | Crater Tonfen |
-| 19 | Le cinque idee del percorso | Sintesi | Base | 30 | 913 | 192 | Vena Zanor |
-| 20 | Quattordici problemi sulla chiralità | Banca di problemi | Applica | 70 | 735 | 530 | Naufragium Verel |
+| 19 | Le cinque idee del percorso | Sintesi | Base | 30 | 920 | 192 | Vena Zanor |
+| 20 | Quattordici problemi sulla chiralità | Banca di problemi | Applica | 70 | 740 | 532 | Naufragium Verel |
 
 ## 82. Miller-Urey e la sintesi prebiotica
 

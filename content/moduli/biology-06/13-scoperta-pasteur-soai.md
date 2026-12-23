@@ -1,7 +1,7 @@
 ---
 id: m13
 titolo: Da Pasteur a Soai
-sottotitolo: Centocinquant'anni di scoperte sulla chiralità, in ordine
+sottotitolo: Due secoli di scoperte sulla chiralità, in ordine
 tipo: scoperta
 livello: base
 minuti: 40

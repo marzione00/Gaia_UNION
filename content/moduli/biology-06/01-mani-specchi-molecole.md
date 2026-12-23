@@ -45,7 +45,7 @@ Un atomo di carbonio forma quattro legami singoli diretti verso i vertici di un 
 
 Un carbonio di questo tipo si chiama **centro stereogenico**, e le due forme della molecola si chiamano **enantiomeri**.
 
-La verifica è meccanica. Si fissano tre gruppi e si scambiano gli altri due: il risultato è l'altra forma. Due scambi riportano alla forma di partenza.
+La verifica è meccanica. Si fissano due gruppi e si scambiano gli altri due: il risultato è l'altra forma. Due scambi riportano alla forma di partenza.
 
 Se due dei quattro gruppi sono uguali, lo scambio fra di loro non cambia nulla, quindi la molecola coincide con la propria immagine speculare.
 
@@ -60,11 +60,11 @@ La glicina ha al posto del metile un secondo idrogeno, quindi due gruppi uguali,
 | valina | isopropile | 1 |
 | isoleucina | sec-butile | 2 |
 | treonina | 1-idrossietile | 2 |
-| cisteina | tiometile | 1 |
+| cisteina | mercaptometile | 1 |
 
 Dei venti amminoacidi che la vita terrestre usa nelle proteine, diciannove sono chirali, e due hanno due centri.
 
-Gli zuccheri ne hanno di più: il ribosio in forma ad anello ne ha quattro, il glucosio altrettanti.
+Gli zuccheri ne hanno di più: il ribosio in forma ad anello ne ha quattro, il glucosio cinque.
 
 Il numero di stereoisomeri cresce come due elevato al numero di centri, quindi una molecola con quattro centri ne ha fino a sedici, e soltanto una coppia alla volta è una coppia di enantiomeri.
 
@@ -86,7 +86,7 @@ Il secondo sistema è generale e si applica a qualunque centro stereogenico, men
 
 La corrispondenza fra i due è irregolare, e il modulo insiste su questo punto perché è la fonte di errore più comune.
 
-Quasi tutti gli L-amminoacidi sono S, e la L-cisteina è R: lo zolfo del gruppo laterale ha numero atomico 16, superiore a quello dell'azoto del gruppo amminico, quindi l'ordine di priorità cambia e con esso la lettera.
+Quasi tutti gli L-amminoacidi sono S, e la L-cisteina è R: lo zolfo del gruppo laterale ha numero atomico 16, superiore a quello dell'ossigeno del carbossile, quindi il gruppo laterale supera il carbossile nell'ordine di priorità e con esso cambia la lettera.
 
 | Molecola | Fischer | Cahn-Ingold-Prelog |
 |---|---|---|
@@ -111,7 +111,7 @@ Per un laboratorio attrezzato con strumenti ordinari, due enantiomeri sono indis
 | massa molare (g/mol) | 89,09 | 89,09 |
 | temperatura di fusione (°C) | 297 con decomposizione | 297 con decomposizione |
 | solubilità in acqua a 25 °C (g/L) | 166 | 166 |
-| rotazione specifica (gradi) | +14,5 | −14,5 |
+| rotazione specifica in acido (gradi) | +14,5 | −14,5 |
 | odore | assente | assente |
 
 L'unica riga diversa è quella della rotazione ottica, e il modulo successivo la riprende per intero.
@@ -190,13 +190,13 @@ Nei campioni di {{colonia}} la glicina è l'amminoacido più abbondante, con cir
 ::: esercizio Chirale o no [base]
 Per ciascun oggetto dire se è chirale: un paio di occhiali simmetrici, una conchiglia a spirale, un cucchiaio, un cavatappi, una tazza con manico.
 >>> soluzione
-Gli occhiali simmetrici sono achirali, perché un piano verticale li divide in due metà speculari. La conchiglia a spirale è chirale, perché l'avvolgimento ha un verso. Il cucchiaio è achirale, con un piano di simmetria longitudinale. Il cavatappi è chirale, come ogni elica.
+Gli occhiali simmetrici sono achirali, perché un piano verticale li divide in due metà speculari. La conchiglia a spirale è chirale, perché l'avvolgimento ha un verso. Il cucchiaio è achirale, con un piano di simmetria longitudinale. Il cavatappi è chirale, come ogni elica. La tazza con manico è achirale, perché il piano che passa per il manico la divide a metà.
 :::
 
 ::: esercizio Lettere diverse [medio]
 Perché la L-cisteina si chiama R mentre la L-alanina si chiama S, se entrambe appartengono alla stessa serie di Fischer?
 >>> soluzione
-Perché i due sistemi usano criteri diversi. Fischer confronta la disposizione con quella della gliceraldeide, e in entrambi i casi il risultato è L. Cahn, Ingold e Prelog ordinano i gruppi per numero atomico: nell'alanina la priorità più alta dopo il carbossile spetta all'azoto, nella cisteina spetta allo zolfo del gruppo laterale, che ha numero atomico maggiore.
+Perché i due sistemi usano criteri diversi. Fischer confronta la disposizione con quella della gliceraldeide, e in entrambi i casi il risultato è L. Cahn, Ingold e Prelog ordinano i gruppi per numero atomico: in entrambe le molecole l'azoto viene per primo, nell'alanina segue il carbossile, mentre nella cisteina il gruppo laterale con il suo zolfo, che ha numero atomico maggiore dell'ossigeno, passa davanti al carbossile.
 :::
 
 ::: esercizio Il ghiaccio in ombra [avanzato]

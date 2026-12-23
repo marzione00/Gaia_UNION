@@ -87,7 +87,7 @@ La relazione è lineare, quindi raddoppiare la concentrazione raddoppia l'angolo
 | 0,05 | 2 | 6,65 |
 | 0,30 | 0,5 | 9,98 |
 
-Le righe prima e ultima della colonna mostrano che un tubo più lungo compensa una soluzione più diluita, e questa è la strada che si segue quando il campione è poco.
+La prima e la quarta riga mostrano che un tubo più lungo compensa una soluzione più diluita, e questa è la strada che si segue quando il campione è poco.
 
 ## Il racemo {#racemo}
 
@@ -159,11 +159,11 @@ Gli eccessi dei meteoriti, di qualche per cento su quantità di microgrammi, son
 
 Il laboratorio di {{colonia}} usa il polarimetro per i controlli e la cromatografia per i campioni veri.
 
-Il polarimetro serve a verificare gli standard: una soluzione di L-alanina pura deve dare meno 14,5 gradi di rotazione specifica, e qualunque scostamento segnala un errore di pesata o una contaminazione.
+Il polarimetro serve a verificare gli standard: una soluzione di L-alanina pura in acido cloridrico diluito deve dare più 14,5 gradi di rotazione specifica, e qualunque scostamento segnala un errore di pesata o una contaminazione.
 
 I campioni di ghiaccio danno quantità troppo piccole, quindi passano in cromatografia.
 
-La procedura di controllo che Ferreira ha imposto prevede che ogni serie cromatografica includa un racemo sintetico preparato in laboratorio: se la colonna restituisce per quel racemo un eccesso diverso da zero entro l'incertezza, l'intera serie va scartata, perché la colonna sta introducendo un'asimmetria propria.
+La procedura di controllo che Ferreira ha imposto prevede che ogni serie cromatografica includa un racemo sintetico preparato in laboratorio: se la colonna restituisce per quel racemo un eccesso diverso da zero oltre l'incertezza, l'intera serie è sospetta, perché la colonna sta introducendo un'asimmetria propria.
 
 Negli ultimi due anni questo controllo ha scartato tre serie su quarantuno.
 

@@ -85,7 +85,7 @@ Per un micrometro:
 
 $$t_{\text{mix}} = \frac{(10^{-6})^2}{6\times10^{-9}} = 1{,}7\times10^{-4} \ \text{s} .$$
 
-L'amplificazione richiede, come il modulo sulla dimostrazione mostra, circa nove tempi caratteristici, e nessuna reazione chimica ha tempi caratteristici di decine di microsecondi.
+L'amplificazione richiede, come il modulo sulla dimostrazione mostra, circa nove tempi caratteristici, e nessuna reazione di amplificazione nota ha tempi caratteristici di decine di microsecondi.
 
 La conclusione è netta: in soluzione libera l'ipotesi del caso non funziona, perché il mescolamento è troppo rapido.
 
@@ -116,7 +116,7 @@ Mettendo insieme i pezzi, l'ipotesi del caso richiede tre condizioni.
 
 **Terza condizione.** Un meccanismo di amplificazione che funzioni in acqua, che resta da trovare.
 
-Le prime due sono soddisfatte dalle inclusioni fluide e dai pori minerali; la terza è il problema aperto che accomuna tutte le ipotesi.
+Le prime due sono soddisfatte dalle inclusioni fluide più piccole e dai pori minerali; la terza è il problema aperto che accomuna tutte le ipotesi.
 
 Zoll chiude la lezione osservando che la stima lascia l'ipotesi del caso indimostrata e indica dove cercarla, cioè in volumi piccoli, isolati e persistenti: esattamente i minerali che il giacimento di cristalli offre a poche ore di cammino.
 
