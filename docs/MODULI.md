@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.868.115 parole, di cui 426.940 negli esercizi e nelle domande di autovalutazione (15%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.868.116 parole, di cui 426.940 negli esercizi e nelle domande di autovalutazione (15%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -120,7 +120,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 112. Specchi, lenti e telescopi | 18 | 16 | 6 | 22.385 | 14% | 89 | 685 |
 | 113. Interferenza e interferometri | 18 | 16 | 6 | 22.508 | 13% | 72 | 695 |
 | 114. Diffrazione e potere risolutivo | 18 | 16 | 6 | 22.365 | 13% | 73 | 720 |
-| 115. Radiazione termica e luce delle stelle | 18 | 16 | 6 | 22.392 | 13% | 74 | 725 |
+| 115. Radiazione termica e luce delle stelle | 18 | 16 | 6 | 22.393 | 13% | 74 | 725 |
 | 116. Legge di Gauss: gusci, pianeti e condensatori | 18 | 16 | 6 | 22.533 | 13% | 68 | 720 |
 | 117. Particelle cariche nei campi magnetici | 18 | 16 | 6 | 22.537 | 14% | 66 | 720 |
 | 118. Correnti, dipoli e dinamo dei pianeti | 18 | 16 | 6 | 22.556 | 13% | 65 | 720 |
@@ -3337,7 +3337,7 @@ Concetti: irraggiamento ed emissività; corpo nero; legge di Planck e quanti; le
 | 02 | I colori delle stelle | Capitolo di campo | Applica | 50 | 1530 | 114 | Observatorium Oradu |
 | 03 | Il bilancio del pianeta | Capitolo di campo | Approfondisci | 55 | 1643 | 189 | Statio tempestatum Rari |
 | 04 | Le trappole di luce | Analogia guidata | Base | 25 | 1322 | 154 | Paenitentes Corbe |
-| 05 | La piastra nera | Esperimento sul campo | Applica | 45 | 1110 | 158 | Domus vitreae Arca |
+| 05 | La piastra nera | Esperimento sul campo | Applica | 45 | 1111 | 158 | Domus vitreae Arca |
 | 06 | Quanti fotoni | Stima di Fermi | Applica | 35 | 1131 | 163 | Crater Fennor |
 | 07 | Tre leggi da una formula | Dimostrazione | Approfondisci | 45 | 1171 | 104 | Monolithus Fenos |
 | 08 | Il freddo che arriva | Errore del colono | Base | 25 | 1179 | 113 | Naufragium Solva |
