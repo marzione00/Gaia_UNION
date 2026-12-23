@@ -46,7 +46,7 @@ Atomic absorption spectrometer with an air-acetylene flame; copper hollow-cathod
 
 The ten measurements of the blank have a standard deviation of 0.0015 absorbance units.
 
-## Processing {#elaborazione}
+## Analysis {#elaborazione}
 
 The least-squares line through the five calibration points has a slope of 0.0976 litres per milligram and an intercept of 0.0021, with a correlation coefficient of 0.99999. The mean of the three measurements of the sample is 0.1373, with a standard deviation of 0.0015. The concentration in the diluted sample is
 

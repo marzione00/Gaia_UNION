@@ -47,7 +47,7 @@ Analytical balance with a sensitivity of one milligram and a hook for hydrostati
 | side of the cell | 564.02 pm |
 | molar mass of sodium chloride | 58.443 g/mol |
 
-## Processing {#elaborazione}
+## Analysis {#elaborazione}
 
 With the geometrical method the volume is $2.002 \times 1.498 \times 1.004 \simeq 3.011$ cubic centimetres, and the density $6.522/3.011 \simeq 2.166$ grams per cubic centimetre. With Archimedes’ method the volume is $(6.522 - 4.110)/0.8000 \simeq 3.015$ cubic centimetres, and the density $2.163$. The two values differ by a little over one part in a thousand.
 

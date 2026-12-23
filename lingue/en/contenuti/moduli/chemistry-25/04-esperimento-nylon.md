@@ -66,7 +66,7 @@ The filament is washed with water and then with ethanol, dried and weighed.
 
 The theoretical mass is calculated from the limiting reagent. The sebacoyl chloride, 1.5 grams with a molar mass of 239.1, is 6.27 millimoles; the diamine, 2.2 grams with a molar mass of 116.2, is 18.9 millimoles. The limiting one is the chloride, and 6.27 millimoles of repeating unit, with a mass of 282.4, give the 1.77 grams of the table.
 
-## Processing {#elaborazione}
+## Analysis {#elaborazione}
 
 The data show a clear correlation: pulling slowly gives shorter and heavier filaments, pulling fast gives longer and lighter ones.
 
