@@ -366,5 +366,8 @@
  "ponte": "bridge",
  "carrello": "trolley",
  "lontano": "far",
- "costante lungo il tubo di flusso": "constant along the flow tube"
+ "costante lungo il tubo di flusso": "constant along the flow tube",
+ "pozza": "pool",
+ "olio": "oil",
+ "legno": "wood"
 }

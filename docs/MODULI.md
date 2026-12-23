@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.868.014 parole, di cui 426.925 negli esercizi e nelle domande di autovalutazione (15%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.868.011 parole, di cui 426.925 negli esercizi e nelle domande di autovalutazione (15%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -105,7 +105,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 37. Gravitazione | 18 | 16 | 6 | 22.343 | 14% | 67 | 785 |
 | 38. Orbite circolari | 18 | 16 | 6 | 22.385 | 15% | 65 | 765 |
 | 39. Fluidi e pressione | 18 | 16 | 6 | 22.362 | 13% | 58 | 765 |
-| 40. Galleggiamento e Archimede | 18 | 16 | 6 | 22.134 | 14% | 55 | 765 |
+| 40. Galleggiamento e Archimede | 18 | 16 | 6 | 22.131 | 14% | 55 | 765 |
 | 41. Oscillazioni armoniche | 18 | 16 | 6 | 24.523 | 14% | 51 | 590 |
 | 42. Onde e sovrapposizione | 18 | 16 | 6 | 22.131 | 14% | 66 | 765 |
 | 43. Gas ideali | 18 | 16 | 6 | 22.751 | 15% | 71 | 735 |
@@ -2930,7 +2930,7 @@ Concetti: spinta di Archimede; volume spostato; origine della spinta dalla press
 |---:|---|---|---|---:|---:|---:|---|
 | 01 | La spinta dei fluidi | Capitolo di campo | Base | 55 | 1816 | 210 | Statio Arseri |
 | 02 | Quanto si affonda | Capitolo di campo | Applica | 55 | 1649 | 158 | Statio tempestatum Momo |
-| 03 | Palloni, chiatte e pesi che cadono | Capitolo di campo | Approfondisci | 60 | 1662 | 129 | Excubitorium Losol |
+| 03 | Palloni, chiatte e pesi che cadono | Capitolo di campo | Approfondisci | 60 | 1657 | 129 | Excubitorium Losol |
 | 04 | Il gemello d'acqua | Analogia guidata | Base | 30 | 1207 | 156 | Cippus Miton |
 | 05 | Il peso dei cristalli | Esperimento sul campo | Applica | 45 | 1146 | 180 | Crystalli Ulal |
 | 06 | Che cosa galleggia sulla lava | Stima di Fermi | Applica | 40 | 1254 | 120 | Lacus ignis Fenvel |
@@ -2940,8 +2940,8 @@ Concetti: spinta di Archimede; volume spostato; origine della spinta dalla press
 | 10 | Il densimetro | Biografia di uno strumento | Applica | 35 | 1239 | 144 | Domus vitreae Lone |
 | 11 | Bolle e liquidi pesanti | Dialogo | Applica | 30 | 1207 | 128 | Fodina Verli |
 | 12 | Le vasche delle terrazze | Lettura di dati | Applica | 40 | 1075 | 124 | Scalae Oscor |
-| 13 | La conca del gas | Caso della colonia | Applica | 40 | 1270 | 153 | Excubitorium Rimo |
-| 14 | Quando la spinta cambia | Modello e limiti | Approfondisci | 40 | 1233 | 114 | Castrum primae expeditionis |
+| 13 | La conca del gas | Caso della colonia | Applica | 40 | 1271 | 153 | Excubitorium Rimo |
+| 14 | Quando la spinta cambia | Modello e limiti | Approfondisci | 40 | 1234 | 114 | Castrum primae expeditionis |
 | 15 | Ossa, vesciche e zavorre | Ponte fra discipline | Approfondisci | 35 | 1113 | 109 | Sceletus Besil |
 | 16 | Idrogeno o elio | Scienza e società | Approfondisci | 40 | 1222 | 141 | Pharus Loca |
 | 17 | Le parole del galleggiamento | Glossario ragionato | Base | 25 | 998 | 117 | base delle stazioni |
