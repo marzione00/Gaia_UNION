@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.869.525 parole, di cui 427.160 negli esercizi e nelle domande di autovalutazione (15%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.869.643 parole, di cui 427.190 negli esercizi e nelle domande di autovalutazione (15%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -64,8 +64,8 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 71. Acidi, basi e pH | 18 | 16 | 6 | 22.799 | 17% | 61 | 700 |
 | 72. Soluzioni tampone | 20 | 18 | 6 | 25.794 | 18% | 89 | 890 |
 | 73. Ossidazione, riduzione ed elettrochimica | 20 | 18 | 6 | 24.080 | 18% | 89 | 900 |
-| 74. Chimica organica e scheletri carboniosi | 20 | 18 | 6 | 24.359 | 17% | 90 | 900 |
-| 75. Polimeri e materiali | 20 | 18 | 6 | 22.346 | 18% | 86 | 900 |
+| 74. Chimica organica e scheletri carboniosi | 20 | 18 | 6 | 24.364 | 17% | 90 | 900 |
+| 75. Polimeri e materiali | 20 | 18 | 6 | 22.459 | 18% | 86 | 900 |
 | 12. Dagli zeri alla struttura di un polinomio | 18 | 16 | 6 | 22.152 | 12% | 81 | 705 |
 | 13. Esistenza, unicità e approssimazione | 18 | 16 | 6 | 22.131 | 13% | 66 | 705 |
 | 1. Linguaggio e ragionamento matematico | 18 | 16 | 6 | 22.148 | 15% | 59 | 660 |
@@ -1825,7 +1825,7 @@ Concetti: catena carboniosa; formula bruta; formula di struttura; formula conden
 | 06 | Mattoncini, alfabeto e nodi | Analogia guidata | Base | 35 | 1208 | 152 | Crystalli Rinal |
 | 07 | Il nome che indicava un'altra molecola | Errore del colono | Applica | 40 | 833 | 169 | Domus vitreae Cais |
 | 08 | Scegliere un solvente | Dialogo | Applica | 45 | 944 | 211 | Observatorium Neto |
-| 09 | Come si contano gli isomeri | Dimostrazione | Approfondisci | 45 | 1325 | 168 | Aranei Alsil |
+| 09 | Come si contano gli isomeri | Dimostrazione | Approfondisci | 45 | 1330 | 168 | Aranei Alsil |
 | 10 | Le guarnizioni che si spaccavano | Caso della colonia | Applica | 50 | 1437 | 215 | Fodina Rili |
 | 11 | Lo spettrometro infrarosso | Biografia di uno strumento | Applica | 40 | 976 | 192 | Excubitorium Marmo |
 | 12 | Quanti isomeri servono davvero | Stima di Fermi | Applica | 40 | 1237 | 208 | Crater Osbe |
@@ -1846,26 +1846,26 @@ Concetti: monomero; polimero; unità ripetuta; grado di polimerizzazione; polime
 
 | N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
 |---:|---|---|---|---:|---:|---:|---|
-| 01 | Monomeri e polimerizzazione per addizione | Capitolo di campo | Base | 55 | 1745 | 192 | Appulsus Sepato |
-| 02 | Catene ordinate e catene per condensazione | Capitolo di campo | Applica | 60 | 1798 | 189 | base delle stazioni |
-| 03 | Le medie e le proprietà | Capitolo di campo | Approfondisci | 60 | 1703 | 182 | base delle stazioni |
-| 04 | Il nylon all'interfaccia | Esperimento sul campo | Base | 50 | 1037 | 129 | Statio tempestatum Marra |
-| 05 | La distribuzione dei pesi molecolari | Lettura di dati | Applica | 45 | 1098 | 190 | Bolis Lose |
+| 01 | Monomeri e polimerizzazione per addizione | Capitolo di campo | Base | 55 | 1751 | 192 | Appulsus Sepato |
+| 02 | Catene ordinate e catene per condensazione | Capitolo di campo | Applica | 60 | 1797 | 189 | base delle stazioni |
+| 03 | Le medie e le proprietà | Capitolo di campo | Approfondisci | 60 | 1704 | 182 | base delle stazioni |
+| 04 | Il nylon all'interfaccia | Esperimento sul campo | Base | 50 | 1029 | 129 | Statio tempestatum Marra |
+| 05 | La distribuzione dei pesi molecolari | Lettura di dati | Applica | 45 | 1091 | 190 | Bolis Lose |
 | 06 | Collane, spaghetti e reti | Analogia guidata | Base | 35 | 849 | 157 | Arcus Alda |
-| 07 | Il lotto con le catene corte | Errore del colono | Applica | 40 | 921 | 182 | Domus vitreae Isri |
-| 08 | Scegliere il materiale per una tenuta | Dialogo | Applica | 45 | 1041 | 202 | Observatorium Liis |
+| 07 | Il lotto con le catene corte | Errore del colono | Applica | 40 | 945 | 179 | Domus vitreae Isri |
+| 08 | Scegliere il materiale per una tenuta | Dialogo | Applica | 45 | 1083 | 210 | Observatorium Liis |
 | 09 | Da dove viene l'equazione di Carothers | Dimostrazione | Approfondisci | 45 | 815 | 176 | Crustae Mios |
-| 10 | Il riciclo che peggiorava il materiale | Caso della colonia | Applica | 50 | 1326 | 202 | Fodina Loar |
-| 11 | La calorimetria differenziale | Biografia di uno strumento | Applica | 40 | 1152 | 186 | Excubitorium Tois |
-| 12 | Quanto polimero serve alla colonia | Stima di Fermi | Applica | 40 | 953 | 213 | Arenae Peda |
-| 13 | Staudinger, Carothers, Ziegler e Natta | Storia di una scoperta | Base | 35 | 1041 | 123 | Cippus Quanor |
+| 10 | Il riciclo che peggiorava il materiale | Caso della colonia | Applica | 50 | 1358 | 213 | Fodina Loar |
+| 11 | La calorimetria differenziale | Biografia di uno strumento | Applica | 40 | 1155 | 187 | Excubitorium Tois |
+| 12 | Quanto polimero serve alla colonia | Stima di Fermi | Applica | 40 | 969 | 209 | Arenae Peda |
+| 13 | Staudinger, Carothers, Ziegler e Natta | Storia di una scoperta | Base | 35 | 1026 | 123 | Cippus Quanor |
 | 14 | Polimeri naturali e sintetici | Ponte fra discipline | Approfondisci | 45 | 958 | 201 | Scalae Norul |
 | 15 | Le serre che si sbriciolarono | Cronaca della colonia | Applica | 40 | 828 | 183 | Domus vitreae Oraora |
 | 16 | Glossario dei polimeri | Glossario ragionato | Base | 30 | 1046 | 170 | Terebra Fensil |
-| 17 | Caratterizzare un polimero sconosciuto | Relazione di campo | Approfondisci | 50 | 1197 | 191 | Castrum primae expeditionis |
-| 18 | Dove la media inganna | Modello e limiti | Approfondisci | 45 | 1056 | 183 | Scaturigo Girin |
+| 17 | Caratterizzare un polimero sconosciuto | Relazione di campo | Approfondisci | 50 | 1198 | 192 | Castrum primae expeditionis |
+| 18 | Dove la media inganna | Modello e limiti | Approfondisci | 45 | 1070 | 194 | Scaturigo Girin |
 | 19 | Sintesi del capitolo | Sintesi | Base | 30 | 1064 | 138 | Vena Tonter |
-| 20 | Problemi sui polimeri | Banca di problemi | Applica | 60 | 718 | 577 | Naufragium Nese |
+| 20 | Problemi sui polimeri | Banca di problemi | Applica | 60 | 723 | 582 | Naufragium Nese |
 
 ## 12. Dagli zeri alla struttura di un polinomio
 

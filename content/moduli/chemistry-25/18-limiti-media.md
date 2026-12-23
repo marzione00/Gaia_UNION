@@ -26,7 +26,7 @@ Il caso che il registro riporta riguarda una miscela.
 |---|---|---|---|---|
 | A | distribuzione continua | 25 000 | 50 000 | 2,00 |
 | B | metà a 5 000, metà a 95 000 | 9 500 | 50 000 | 5,26 |
-| C | 76,9 % a 20 000, 23,1 % a 150 000 | 25 000 | 50 000 | 2,00 |
+| C | miscela: 76,9 % a 20 000 e 23,1 % a 150 000 | 25 000 | 50 000 | 2,00 |
 
 Il campione C ha medie e indice identici a quelli di A, pur essendo una miscela di due popolazioni distinte, e si comporta in modo diverso. Fonde in due intervalli, cristallizza in due stadi e, in lavorazione, mostra una dipendenza della viscosità dalla velocità che A non ha.
 
@@ -42,7 +42,7 @@ Il calcolo lo mostra. Un campione con $\bar{M}_n$ pari a 50 000, a cui si aggiun
 
 $$\bar{M}_n = \frac{1}{0{,}98/50\,000 + 0{,}02/500} = 16\,800 ,$$
 
-cioè un terzo scarso, mentre la media ponderale scende appena, da 50 000 a 49 010 se l'indice iniziale era uno.
+cioè circa un terzo, mentre la media ponderale scende appena, da 50 000 a 49 010 se l'indice iniziale era uno.
 
 Il due per cento di oligomeri, di cui le proprietà meccaniche si accorgono appena, riduce la media numerale a un terzo. Un confronto fra lotti basato su quella media confonde la quantità di oligomeri con la lunghezza delle catene.
 
@@ -54,7 +54,7 @@ Lo stesso campione a 50 000, con l'aggiunta dello 0,5 per cento in massa di cate
 
 $$\bar{M}_w = 0{,}995 \times 50\,000 + 0{,}005 \times 10^6 = 54\,750 ,$$
 
-cioè nove per cento più alta, mentre la numerale resta praticamente invariata.
+cioè più alta del nove e mezzo per cento, mentre la numerale resta praticamente invariata.
 
 Lo 0,5 per cento di catene lunghissime, invisibile alla media numerale, cambia la viscosità del fuso in modo sproporzionato, perché la viscosità scala con la massa ponderale elevata a 3,4.
 
@@ -66,15 +66,15 @@ Il primo cristallizza poco e in modo uniforme, il secondo separa una frazione mo
 
 Il registro riporta che la distinzione costò al reparto un lotto di film, prodotto con un materiale che aveva composizione media corretta e distribuzione del comonomero sbagliata: le zone ricche di comonomero formavano punti deboli, e il film si lacerava a carichi bassi.
 
-## Quinto limite: l'equazione di Carothers presuppone l'uguale reattività {#carothers}
+## Quinto limite: l'equazione di Carothers conta ogni gruppo consumato come un legame {#carothers}
 
-Il modulo sulla dimostrazione ha elencato le ipotesi, e questa è la più spesso violata.
+Il modulo sulla dimostrazione ha elencato le ipotesi, e l'assenza di reazioni secondarie è la più spesso violata.
 
-Il caso concreto riguarda una policondensazione con un monomero a reattività asimmetrica, in cui il primo gruppo reagisce dieci volte più in fretta del secondo.
+Il caso concreto riguarda una policondensazione portata a una conversione del novantanove per cento, misurata sui gruppi scomparsi.
 
-In quel caso, a conversione complessiva del novantanove per cento, l'equazione di Carothers predirebbe un grado di polimerizzazione pari a cento, e il valore misurato era quarantuno.
+Con quella conversione l'equazione di Carothers predirebbe un grado di polimerizzazione pari a cento, e il valore misurato era quarantadue.
 
-La ragione è che la conversione complessiva nasconde due conversioni diverse: i gruppi veloci erano reagiti al 99,8 per cento e i lenti al 98,2, e sono i secondi a determinare quanto le catene si allungano.
+La ragione è che la conversione sommava due destini diversi: il 97,6 per cento dei gruppi aveva formato legami fra le catene, e l'1,4 per cento era stato consumato in una reazione secondaria che non allunga nulla.
 
 ## Che cosa misurare in più {#piu}
 
@@ -86,7 +86,7 @@ Il registro chiude con l'elenco delle misure che colmano le lacune, ciascuna acc
 | coda corta | estrazione dei solubili a freddo |
 | coda lunga | reologia a bassa frequenza |
 | distribuzione dei rami | frazionamento per cristallizzazione |
-| reattività asimmetrica | analisi dei gruppi terminali |
+| gruppi persi in reazioni secondarie | analisi dei gruppi terminali |
 
 Aurora Benedetti annota in margine la regola che ne ricava: le medie servono a confrontare lotti dello stesso materiale fatto nello stesso modo, e servono poco a confrontare materiali diversi.
 
@@ -111,17 +111,17 @@ Perché misura la larghezza complessiva della distribuzione, come rapporto fra d
 ::: esercizio Il due per cento di oligomeri [avanzato]
 Calcola la media numerale di un campione da 50 000 a cui si aggiunge il due per cento in massa di oligomeri da 500.
 >>> soluzione
-$\bar{M}_n = 1/(0{,}98/50\,000 + 0{,}02/500) = 1/(1{,}96\times10^{-5} + 4{,}0\times10^{-5}) = 16\,800$ circa, cioè un terzo scarso del valore iniziale.
+$\bar{M}_n = 1/(0{,}98/50\,000 + 0{,}02/500) = 1/(1{,}96\times10^{-5} + 4{,}0\times10^{-5}) = 16\,800$ circa, cioè circa un terzo del valore iniziale.
 :::
 
 ::: esercizio La coda lunga e la viscosità [avanzato]
 Perché lo 0,5 per cento di catene da un milione cambia la viscosità in modo sproporzionato?
 >>> soluzione
-Perché la viscosità del fuso scala con la massa ponderale elevata a 3,4, e quelle catene alzano la media ponderale del nove per cento, il che corrisponde a un aumento di viscosità di circa il trentaquattro per cento.
+Perché la viscosità del fuso scala con la massa ponderale elevata a 3,4, e quelle catene alzano la media ponderale del nove e mezzo per cento, il che corrisponde a un aumento di viscosità di circa il trentasei per cento.
 :::
 
-::: esercizio Le due conversioni [avanzato]
-Perché una reattività asimmetrica fa fallire l'equazione di Carothers?
+::: esercizio I gruppi che non allungano nulla [avanzato]
+Perché una reazione secondaria fa fallire l'equazione di Carothers?
 >>> soluzione
-Perché la conversione complessiva media due conversioni diverse, e il grado di polimerizzazione è determinato dalla minore, cioè da quella dei gruppi lenti. L'equazione, applicata alla media, sovrastima la lunghezza.
+Perché la conversione misurata conta anche i gruppi consumati senza formare un legame fra due catene. L'equazione, applicata a quella conversione, attribuisce loro un allungamento che non c'è stato e sovrastima il grado di polimerizzazione.
 :::

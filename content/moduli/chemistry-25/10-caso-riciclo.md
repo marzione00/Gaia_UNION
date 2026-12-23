@@ -47,7 +47,7 @@ Ogni passaggio in estrusore porta il materiale a duecento gradi per qualche minu
 
 Per il polietilene lineare la scissione prevale, e la massa molare cala; per il polipropilene prevale la scissione in modo ancora più marcato, perché il suo carbonio terziario forma radicali più stabili.
 
-L'indice di polidispersione cresce perché la scissione avviene a caso lungo la catena, quindi produce frammenti di tutte le lunghezze: una distribuzione inizialmente stretta diventa larga.
+L'indice di polidispersione cresce perché le due reazioni agiscono sulle due code: la scissione accorcia una parte delle catene e la reticolazione ne allunga altre. La scissione da sola, che avviene a caso, porterebbe l'indice verso due.
 
 ## Perché l'allungamento crolla per primo {#allungamento}
 
@@ -69,7 +69,7 @@ Il programma attuale usa quattro accorgimenti.
 
 **La miscelazione con materiale vergine.** Ogni lotto riciclato contiene al massimo il sessanta per cento di riciclato e almeno il quaranta di vergine, così che la massa molare media resti dentro la specifica.
 
-**La destinazione per qualità.** Il materiale con più cicli alle spalle va in prodotti meno esigenti. Il registro definisce tre livelli: contenitori a pressione e tubazioni dal vergine o dal primo riciclo; teli e sacchi dal secondo e terzo; riempimenti e distanziali dal quarto in poi.
+**La destinazione per qualità.** Il materiale con più cicli alle spalle va in prodotti meno esigenti. Il registro definisce quattro livelli: contenitori a pressione e tubazioni dal vergine o dal primo riciclo; teli e sacchi dal secondo e terzo; riempimenti e distanziali dal quarto al sesto; oltre, il materiale esce dall'uso strutturale.
 
 | Livello | Cicli ammessi | $\bar{M}_w$ minima | Destinazione |
 |---|---|---|---|
@@ -86,7 +86,7 @@ Il materiale che scende sotto i novantamila di massa molare ponderale non è pi�
 
 **La combustione con recupero di calore**, che restituisce circa 12 chilowattora per chilogrammo e produce anidride carbonica che l'impianto riprende dall'atmosfera.
 
-Il bilancio favorisce la seconda via sul piano energetico e la prima su quello dei materiali, perché la carica recuperata evita di ridurre altra anidride carbonica. Il registro delle catene riporta il calcolo: produrre un chilogrammo di polietilene dall'anidride carbonica costa 23 chilowattora, depolimerizzarne uno ne costa 1,8 e ne restituisce 0,7 chilogrammi di carica, cioè l'equivalente di 14 chilowattora risparmiati.
+Il bilancio favorisce la prima via, perché la carica recuperata evita di ridurre altra anidride carbonica. Il registro delle catene riporta il calcolo: produrre un chilogrammo di polietilene dall'anidride carbonica costa 23 chilowattora, depolimerizzarne uno ne costa 1,8 e ne restituisce 0,7 chilogrammi di carica, cioè l'equivalente di 14 chilowattora risparmiati, contro i 12 della combustione, che per di più arrivano come calore.
 
 La depolimerizzazione è quindi conveniente, e la colonia la pratica per tutto il materiale di livello D.
 
@@ -137,7 +137,7 @@ Perché il degrado è graduale, e un materiale troppo degradato per una tubazion
 :::
 
 ::: esercizio Il bilancio della depolimerizzazione [avanzato]
-Perché la depolimerizzazione conviene rispetto alla combustione, pur restituendo meno energia?
+Perché la depolimerizzazione conviene rispetto alla combustione, pur richiedendo energia invece di fornirne?
 >>> soluzione
-Perché la carica recuperata evita di ridurre altrettanta anidride carbonica, operazione che costa 23 chilowattora per chilogrammo. Con una resa del settanta per cento e un consumo di 1,8, il risparmio netto equivale a circa 14 chilowattora per chilogrammo trattato.
+Perché la carica recuperata evita di ridurre altrettanta anidride carbonica, operazione che costa 23 chilowattora per chilogrammo. Con una resa del settanta per cento e un consumo di 1,8, il risparmio netto equivale a circa 14 chilowattora per chilogrammo trattato, contro i 12 che la combustione restituisce come calore.
 :::

@@ -41,7 +41,7 @@ Il metodo funziona fino a otto o nove atomi di carbonio e diventa impraticabile 
 
 Per $n = 10$ gli isomeri sono settantacinque, e le strutture candidate da esaminare sono diverse centinaia. Per $n = 15$ gli isomeri sono 4 347, e nessuna enumerazione manuale è affidabile.
 
-Il problema attirò l'attenzione dei matematici proprio per questo. Arthur Cayley, nel 1874, pubblicò il primo tentativo di una formula generale, nell'ambito della sua teoria degli alberi. Il suo conteggio conteneva un errore per $n = 13$, scoperto molti anni dopo.
+Il problema attirò l'attenzione dei matematici proprio per questo. Arthur Cayley, nel 1874, pubblicò il primo tentativo di una formula generale, nell'ambito della sua teoria degli alberi. I suoi conteggi contenevano errori per dodici e tredici atomi di carbonio, scoperti pochi anni dopo.
 
 ## La formula ricorsiva {#ricorsiva}
 

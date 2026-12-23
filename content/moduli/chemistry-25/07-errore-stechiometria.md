@@ -58,9 +58,9 @@ Il controllo delle pesate rivelò la causa.
 
 Il diacido usato era stato prelevato da un fusto conservato nel magazzino non climatizzato. L'acido assorbe umidità, e il fusto, aperto da tre mesi, ne conteneva il 7,2 per cento in massa.
 
-La pesata era stata fatta sul prodotto umido, quindi la quantità effettiva di diacido era inferiore del 7,2 per cento a quella voluta, e lo squilibrio risultante coincide con quello calcolato dal grado di polimerizzazione.
+La pesata era stata fatta sul prodotto umido, quindi la quantità effettiva di diacido era inferiore del 7,2 per cento a quella voluta, e lo squilibrio risultante coincide quasi con quello calcolato dal grado di polimerizzazione: il mezzo punto che manca viene dalla conversione, che era rimasta poco sotto il completo.
 
-L'acqua in più, oltre a falsare la pesata, aveva anche consumato una parte dell'altro monomero per idrolisi, peggiorando lo squilibrio.
+L'acqua in più, oltre a falsare la pesata, sposta indietro l'equilibrio della condensazione, e la linea aveva dovuto distillarla prima di raggiungere la conversione voluta.
 
 ## Perché il margine è così stretto {#stretto}
 
@@ -78,7 +78,7 @@ La tabella mostra il grado massimo raggiungibile in funzione dello squilibrio, a
 | 5 % | 0,950 | 39 |
 | 7,7 % | 0,923 | 25 |
 
-Uno squilibrio dell'uno per cento limita il grado a 199, cioè dimezza la lunghezza utile; uno del cinque per cento la riduce a un quinto.
+Uno squilibrio dell'uno per cento limita il grado a 199, la metà di quello che consente il mezzo per cento; uno del cinque per cento lo riduce ancora a un quinto.
 
 Il confronto con la polimerizzazione per addizione è netto: lì uno squilibrio fra i reagenti cambia la resa senza toccare la lunghezza delle catene, perché ogni catena cresce da sola. Nella condensazione la lunghezza è un risultato collettivo, e un gruppo terminale in eccesso blocca una catena per sempre.
 
@@ -125,7 +125,7 @@ Perché nella condensazione la lunghezza è un risultato collettivo, e un gruppo
 ::: esercizio L'umidità nel fusto [medio]
 Perché l'umidità assorbita dal diacido produce uno squilibrio?
 >>> soluzione
-Perché la pesata include l'acqua, quindi la quantità effettiva di diacido è inferiore a quella voluta della stessa percentuale. L'acqua in più idrolizza anche una parte dell'altro monomero, peggiorando lo squilibrio.
+Perché la pesata include l'acqua, quindi la quantità effettiva di diacido è inferiore a quella voluta della stessa percentuale. L'acqua in più, inoltre, sposta indietro l'equilibrio della condensazione.
 :::
 
 ::: esercizio La verifica in corso [avanzato]

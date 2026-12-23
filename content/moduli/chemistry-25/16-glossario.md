@@ -1,7 +1,7 @@
 ---
 id: m16
 titolo: Glossario dei polimeri
-sottotitolo: Venti termini, con le distinzioni che generano errori
+sottotitolo: Ventuno termini, con le distinzioni che generano errori
 tipo: glossario
 livello: base
 minuti: 30
@@ -72,7 +72,7 @@ Quattro coppie meritano attenzione, e il registro delle catene le elenca in test
 
 **Transizione vetrosa e fusione.** La prima riguarda la fase amorfa ed è un cambiamento di mobilità; la seconda riguarda la fase cristallina ed è una transizione di fase con calore latente. Un materiale completamente amorfo ha soltanto la prima.
 
-**Termoplastico e termoindurente.** La distinzione non dipende dalla temperatura d'uso bensì dalla presenza di reticolazione. Un termoplastico può essere rigido a temperatura ambiente, e un termoindurente può essere morbido.
+**Termoplastico e termoindurente.** La distinzione dipende dalla presenza di reticolazione, qualunque sia la temperatura d'uso. Un termoplastico può essere rigido a temperatura ambiente, e un termoindurente può essere morbido.
 
 ## Come leggere questa parete {#leggere}
 

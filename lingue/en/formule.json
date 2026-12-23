@@ -441,5 +441,14 @@
  "reag": "react",
  "calore": "heat",
  "neutro": "neutral",
- "mol/(L·unità di pH)": "mol/(L·pH unit)"
+ "mol/(L·unità di pH)": "mol/(L·pH unit)",
+ "(ossidazione)": "(oxidation)",
+ "(riduzione)": "(reduction)",
+ "V per definizione": "V by definition",
+ "g all'anno": "g per year",
+ "rid": "red",
+ "oss": "ox",
+ "metallo": "metal",
+ "testa": "top",
+ "coda": "bottom"
 }

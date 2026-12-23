@@ -99,7 +99,7 @@ $M_c = 180 \times 68{,}12 = 1{,}23\times10^{4}$ g/mol. La grandezza governa il m
 :::
 
 ::: esercizio La vita del telo [medio]
-Un telo perde il dieci per cento dell'allungamento iniziale ogni anno, con andamento esponenziale. Dopo quanti anni raggiunge la soglia di sostituzione del cinquanta per cento?
+Un telo perde il dieci per cento dell'allungamento residuo ogni anno, con andamento esponenziale. Dopo quanti anni raggiunge la soglia di sostituzione del cinquanta per cento?
 >>> soluzione
 Da $0{,}90^{n} = 0{,}50$ segue $n = \ln 0{,}50 / \ln 0{,}90 = 6{,}58$ anni, cioè poco più di sei anni e mezzo.
 :::
@@ -114,7 +114,7 @@ Energia $= 26\,000 \times 23 + 108\,000 \times 1{,}1 = 5{,}98\times10^{5} + 1{,}
 ::: esercizio La scelta del materiale [medio]
 Una tenuta deve lavorare fra −20 e +60 °C e resistere a oli minerali. Fra gomma naturale, gomma nitrilica e polistirene, quale si sceglie e perché gli altri due si scartano?
 >>> soluzione
-La gomma nitrilica, perché ha transizione vetrosa a −25 °C, quindi resta elastica nell'intervallo, e resiste agli oli. La gomma naturale ha la transizione adatta e cede agli oli; il polistirene ha transizione a +100 °C, quindi è rigido in tutto l'intervallo.
+La gomma nitrilica, perché ha transizione vetrosa a −25 °C, quindi resta elastica nell'intervallo, con poco margine al freddo, e resiste agli oli. La gomma naturale ha la transizione adatta e cede agli oli; il polistirene ha transizione a +100 °C, quindi è rigido in tutto l'intervallo.
 :::
 
 ::: esercizio La viscosità e la massa [avanzato]

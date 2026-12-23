@@ -39,7 +39,7 @@ Il confronto con la Terra è istruttivo: il consumo pro capite terrestre si aggi
 
 Le categorie con vita breve dominano il flusso di materiale da riciclare.
 
-Pellicole e imballaggi interni sommano quaranta tonnellate all'anno, con vite di uno e due anni: costituiscono il quaranta per cento del consumo e quasi il settanta per cento del materiale che torna al riciclo ogni anno.
+Pellicole e imballaggi interni sommano quaranta tonnellate all'anno, con vite di uno e due anni: costituiscono il quaranta per cento del consumo e, finché i materiali di lunga durata installati nei primi anni restano in servizio, quasi il settanta per cento del materiale che torna al riciclo ogni anno.
 
 Il bilancio del materiale, a regime, si scrive così: il consumo annuo vale cento tonnellate, il materiale che esce dal servizio ogni anno vale anch'esso cento tonnellate, e la differenza fra i due flussi è nulla.
 
@@ -55,7 +55,7 @@ Le ottantuno tonnellate riciclate costano l'energia di macinazione, estrusione e
 
 Il totale vale $5{,}3\times10^{5}$ chilowattora all'anno, cioè il sette per cento del consumo energetico complessivo della colonia.
 
-Senza riciclo, le cento tonnellate costerebbero $2{,}3\times10^{6}$ chilowattora, cioè quattro volte e mezzo tanto. Il riciclo risparmia quindi il settantasette per cento dell'energia che i materiali polimerici richiederebbero.
+Senza riciclo, le cento tonnellate costerebbero $2{,}3\times10^{6}$ chilowattora, cioè più di quattro volte tanto. Il riciclo risparmia quindi il settantasette per cento dell'energia che i materiali polimerici richiederebbero.
 
 ## La proiezione a dieci anni {#proiezione}
 
@@ -75,7 +75,7 @@ Il primo riguarda il tasso di raccolta. L'ottantotto per cento vale per i materi
 
 Il secondo riguarda la qualità. La proiezione assume che il materiale riciclato sostituisca il vergine uno a uno, e il modulo sul caso ha mostrato che ogni ciclo lo degrada. Il vincolo del quaranta per cento minimo di vergine nei lotti riciclati impone un flusso di materiale nuovo maggiore di quello calcolato.
 
-Rifatto il conto con il vincolo di qualità, il materiale nuovo necessario a dieci anni sale a trentotto tonnellate invece di venticinque, e l'ampliamento diventa sostanziale.
+Rifatto il conto con il vincolo di qualità, il materiale nuovo necessario a dieci anni sale a cinquantaquattro tonnellate, cioè il quaranta per cento del consumo, invece di venticinque, e l'ampliamento diventa sostanziale.
 
 ## La lezione {#lezione}
 
@@ -90,7 +90,7 @@ Un ciclo chiuso sulla massa è quindi aperto sulla qualità, e il flusso di mate
 ::: esercizio Le categorie che dominano [medio]
 Perché pellicole e imballaggi dominano il flusso al riciclo pur essendo il quaranta per cento del consumo?
 >>> soluzione
-Perché hanno le vite più brevi, uno e due anni, quindi tornano al riciclo ogni anno; le categorie con vita di dieci o vent'anni contribuiscono al flusso annuo solo per un decimo o un ventesimo della loro massa in servizio.
+Perché hanno le vite più brevi, uno e due anni, quindi tornano subito al riciclo; i materiali con vita di dieci o vent'anni, installati nei primi anni della colonia, sono in gran parte ancora in servizio.
 :::
 
 ::: esercizio Il risparmio del riciclo [medio]

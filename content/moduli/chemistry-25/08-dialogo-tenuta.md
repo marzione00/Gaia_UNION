@@ -16,11 +16,11 @@ fonti: R. J. Young, P. A. Lovell, Introduction to Polymers, 3ª edizione, CRC Pr
 
 **Aurora.** Quante rotazioni?
 
-**Kasper.** Duecento all'anno, ciascuna di mezzo giro. La tenuta percorre quindi circa centoventi metri all'anno.
+**Kasper.** Duecento all'anno, ciascuna di mezzo giro. Su una cupola di sei metri di diametro la tenuta percorre quindi quasi millenovecento metri all'anno.
 
 **Studente.** E la temperatura?
 
-**Kasper.** Dentro la cupola, fra i cinque e i trenta gradi. All'esterno della guarnizione, la temperatura ambiente, cioè {{Tc|1}}.
+**Kasper.** Dentro la cupola, fra i cinque e i trenta gradi, attorno ai {{Tc|1}} dell'aria esterna. Dall'altra parte della guarnizione c'è lo strumento, che è raffreddato.
 
 **Aurora.** Allora cominciamo dal requisito più stringente. Una tenuta che scorre deve essere elastica, quindi serve un elastomero.
 
@@ -46,9 +46,9 @@ fonti: R. J. Young, P. A. Lovell, Introduction to Polymers, 3ª edizione, CRC Pr
 
 **Studente.** Che è cinque gradi dentro la cupola.
 
-**Kasper.** No. La guarnizione ha un lato esterno, e quello sta a {{Tc|1}} gradi. Il gradiente attraverso la sezione è di una ventina di gradi, quindi il lato freddo lavora attorno ai cinque e il lato caldo attorno ai venticinque.
+**Kasper.** No. La guarnizione ha due lati, e quello rivolto allo strumento è molto più freddo. Il gradiente attraverso la sezione è di una ventina di gradi: con l'aria ai soliti {{Tc|1}} gradi quel lato resta appena sopra lo zero, e con l'aria a cinque scende a meno quindici.
 
-**Aurora.** Allora serve una transizione vetrosa sotto zero, con margine. Guardiamo che cosa abbiamo.
+**Aurora.** Allora serve una transizione vetrosa ben sotto i meno quindici, con margine. Guardiamo che cosa abbiamo.
 
 | Elastomero | Transizione vetrosa (°C) | Resistenza agli oli | Produzione locale |
 |---|---|---|---|
@@ -77,11 +77,11 @@ fonti: R. J. Young, P. A. Lovell, Introduction to Polymers, 3ª edizione, CRC Pr
 
 **Kasper.** Su una cupola esposta alla luce, l'ossidazione conta.
 
-**Aurora.** Conta, e si combatte con gli antiossidanti. Però l'esperienza delle pellicole del pianeta vicino suggerisce di preferire un materiale che il problema non ce l'ha.
+**Aurora.** Conta, e si combatte con gli antiossidanti. Però l'esperienza delle lastre del pianeta vicino suggerisce di preferire un materiale che il problema non ce l'ha.
 
 ## La decisione {#decisione}
 
-**Kasper.** Copolimero etene-propene, allora. Transizione a meno cinquantacinque, margine di sessanta gradi sul lato freddo.
+**Kasper.** Copolimero etene-propene, allora. Transizione a meno cinquantacinque, margine di quaranta gradi sul lato freddo.
 
 **Aurora.** Con due precisazioni. La prima è la reticolazione: un copolimero etene-propene puro non ha doppi legami, quindi non si reticola con lo zolfo. Si usa un terpolimero, cioè si aggiunge una piccola quantità di un terzo monomero con un doppio legame pendente, che serve soltanto da punto di reticolazione.
 
@@ -99,7 +99,7 @@ fonti: R. J. Young, P. A. Lovell, Introduction to Polymers, 3ª edizione, CRC Pr
 
 ## Che cosa successe {#successe}
 
-Il registro delle catene riporta l'esito. La tenuta fu prodotta in terpolimero etene-propene-diene, reticolata con perossido invece che con zolfo per migliorare la resistenza termica, caricata al trenta per cento di nerofumo, con durezza misurata di 72 Shore A.
+Il registro delle catene riporta l'esito. La tenuta fu prodotta in terpolimero etene-propene-diene, reticolata con perossido invece che con zolfo per migliorare la resistenza termica, caricata con trenta parti di nerofumo per cento di gomma, con durezza misurata di 72 Shore A.
 
 È in servizio da nove anni, con una sostituzione preventiva programmata ogni cinque, e il controllo all'ultima sostituzione ha mostrato una perdita di elasticità del dodici per cento, misurata come aumento della deformazione residua dopo compressione.
 
@@ -116,7 +116,7 @@ Perché le sue catene, senza reticolazione, scivolano le une sulle altre sotto c
 ::: esercizio Il lato freddo [medio]
 Perché la temperatura minima di esercizio della tenuta è più bassa di quella dentro la cupola?
 >>> soluzione
-Perché la guarnizione ha un lato esposto all'ambiente, che sta a ventidue gradi sotto il valore interno. Il gradiente attraverso la sezione porta il lato esterno vicino alla temperatura ambiente.
+Perché la guarnizione ha un lato rivolto allo strumento, che è raffreddato. Il gradiente attraverso la sezione è di una ventina di gradi, quindi quando dentro la cupola ce ne sono cinque quel lato scende attorno a meno quindici.
 :::
 
 ::: esercizio Il terzo monomero [avanzato]

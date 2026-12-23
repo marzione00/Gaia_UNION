@@ -6,13 +6,13 @@ Il programma dei moduli chiede venti moduli per pianeta scritti per quel pianeta
 
 ## Quanto è grande il programma
 
-I 125 pianeti con moduli portano 2365 moduli e 2.869.525 parole, di cui 427.160 nell'autovalutazione (15%), con 8539 esercizi e domande di controllo, 19.004 sezioni e 102.890 minuti di lavoro dichiarati. Le 30 aree della galassia hanno tutte almeno un pianeta con moduli.
+I 125 pianeti con moduli portano 2365 moduli e 2.869.643 parole, di cui 427.190 nell'autovalutazione (15%), con 8539 esercizi e domande di controllo, 19.004 sezioni e 102.890 minuti di lavoro dichiarati. Le 30 aree della galassia hanno tutte almeno un pianeta con moduli.
 
 | Disciplina | Pianeti | Moduli | Parole | Autovalutazione | Esercizi | Concetti distinti |
 |---|---:|---:|---:|---:|---:|---:|
 | Matematica | 25 | 450 | 559.260 | 14% | 1702 | 466 |
 | Fisica | 40 | 720 | 895.564 | 14% | 2658 | 597 |
-| Chimica | 25 | 497 | 571.772 | 15% | 1639 | 437 |
+| Chimica | 25 | 497 | 571.890 | 15% | 1639 | 437 |
 | Biologia | 35 | 698 | 842.929 | 17% | 2540 | 711 |
 
 ## Nessun pianeta scritto come un altro
@@ -36,7 +36,7 @@ Ogni modulo è collocato in un luogo della zona del pianeta. I moduli dei 125 pi
 
 ## Quanto sono lunghi i moduli
 
-I moduli vanno da 507 a 3013 parole. Per pianeta la somma va da 22.014 a 30.105 parole, in mediana 22.369, e l'autovalutazione resta fra 12% e 18% delle parole.
+I moduli vanno da 507 a 3013 parole. Per pianeta la somma va da 22.014 a 30.105 parole, in mediana 22.370, e l'autovalutazione resta fra 12% e 18% delle parole.
 
 ## Pianeti
 
@@ -117,8 +117,8 @@ Parole del modulo più corto e del più lungo nell'ultima colonna.
 | 71. Acidi, basi e pH | Chimica | 18 | 16 | 22.799 | 17% | 61 | 20 | 17 | 605 / 2168 |
 | 72. Soluzioni tampone | Chimica | 20 | 18 | 25.794 | 18% | 89 | 22 | 19 | 939 / 1803 |
 | 73. Ossidazione, riduzione ed elettrochimica | Chimica | 20 | 18 | 24.080 | 18% | 89 | 25 | 19 | 831 / 1909 |
-| 74. Chimica organica e scheletri carboniosi | Chimica | 20 | 18 | 24.359 | 17% | 90 | 25 | 19 | 833 / 1693 |
-| 75. Polimeri e materiali | Chimica | 20 | 18 | 22.346 | 18% | 86 | 23 | 19 | 718 / 1798 |
+| 74. Chimica organica e scheletri carboniosi | Chimica | 20 | 18 | 24.364 | 17% | 90 | 25 | 19 | 833 / 1693 |
+| 75. Polimeri e materiali | Chimica | 20 | 18 | 22.459 | 18% | 86 | 23 | 19 | 723 / 1797 |
 | 76. Che cos'è la vita | Biologia | 20 | 18 | 22.816 | 18% | 87 | 25 | 19 | 770 / 2112 |
 | 77. Cellule, scala e superficie | Biologia | 20 | 18 | 22.623 | 17% | 87 | 20 | 19 | 673 / 2027 |
 | 78. Membrane e protocellule | Biologia | 20 | 18 | 22.427 | 16% | 87 | 20 | 19 | 668 / 1883 |

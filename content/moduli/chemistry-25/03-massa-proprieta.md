@@ -148,7 +148,7 @@ $$[\eta] = K \bar{M}_v^{a} ,$$
 
 dove $[\eta]$ è la viscosità intrinseca, cioè l'aumento di viscosità per unità di concentrazione estrapolato a diluizione infinita, mentre $K$ e $a$ sono costanti del sistema polimero-solvente-temperatura.
 
-L'esponente $a$ vale fra 0,5 e 0,8 per i polimeri flessibili e si avvicina a uno per quelli rigidi, perché una catena rigida occupa un volume maggiore a parità di massa.
+L'esponente $a$ vale fra 0,5 e 0,8 per i polimeri flessibili e arriva a uno e oltre per quelli rigidi, perché una catena rigida occupa un volume maggiore a parità di massa.
 
 La media che ne risulta, detta viscosimetrica, sta fra la numerale e la ponderale, più vicina alla seconda.
 

@@ -40673,7 +40673,7 @@
      "Il pianeta precedente ha trattato le reazioni di ossidoriduzione, e il modulo sul ponte riprende quel filo: i numeri di ossidazione del carbonio sono lo strumento che permette di leggere come una serie di trasformazioni organiche ossidi o riduca uno scheletro."
     ]
    },
-   "parole": 24359,
+   "parole": 24364,
    "autovalutazione": 4262,
    "moduli": [
     {
@@ -40960,7 +40960,7 @@
      "tipo": "dimostrazione",
      "livello": "approfondisci",
      "minuti": 45,
-     "parole": 1325,
+     "parole": 1330,
      "autovalutazione": 168,
      "esercizi": 4,
      "sezioni": [
@@ -41384,16 +41384,16 @@
    "carta": {
     "angolo": "Un pianeta con quattordici bar d'aria e una temperatura da serra, dove la colonia produce ogni materiale flessibile che usa e misura la propria autonomia in catene di carbonio",
     "filo": [
-     "C-25 ha un'atmosfera densa, 13,7 bar, con appena il 1,99 per cento di anidride carbonica, e una temperatura media di 22,7 gradi, la più vicina a quella terrestre fra i pianeti di questa serie. La gravità vale 10,30 metri al secondo quadrato, cioè 1,050 volte quella terrestre; il giorno dura 23,5 ore e l'anno 2668 giorni terrestri.",
-     "Appulsus Sepato è la colonia più grande dell'area, con ottocento persone, e il suo impianto di polimerizzazione rifornisce quattro pianeti vicini. Non lontano sorge Pagus Okluru, un villaggio del popolo nativo, e qualche modulo racconta il lavoro svolto insieme sulle fibre vegetali.",
+     "C-25 ha un'atmosfera densa, 13,7 bar, con appena il 1,99 per cento di anidride carbonica, e una temperatura media di 22,7 gradi, mite per un pianeta di questa serie. La gravità vale 10,30 metri al secondo quadrato, cioè 1,050 volte quella terrestre; il giorno dura 23,5 ore e l'anno 2668 giorni terrestri.",
+     "Appulsus Sepato è la colonia più grande dell'area, con ottocento persone, e il suo impianto di polimerizzazione rifornisce quattro pianeti vicini. Non lontano sorge Pagus Okluru, un villaggio del popolo nativo con cui la colonia collabora sulle fibre vegetali, e qualche modulo racconta il lavoro svolto insieme.",
      "Il filo di questo pianeta è la catena lunga. Una molecola con centomila atomi di carbonio in fila si comporta in modo che nessuna molecola piccola prevede: è solida a temperatura ambiente senza essere cristallina, si allunga di dieci volte senza rompersi, diventa fragile a una temperatura precisa che dipende da come la catena ruota. Le proprietà dei materiali che la colonia usa vengono quasi tutte dalla lunghezza e dall'ordine delle catene, invece che dalla loro composizione chimica.",
      "Il registro delle catene, che Aurora Benedetti tiene dal primo anno dell'impianto, esiste per tenere traccia di quattro numeri per ogni lotto prodotto: la massa molare media, la sua dispersione, la cristallinità e la temperatura di transizione vetrosa. Quei quattro numeri, più la composizione, descrivono un materiale meglio di qualunque altra misura.",
      "I moduli seguono tre tracce. La prima tratta che cosa sia un polimero e i due modi di costruirlo, per addizione e per condensazione. La seconda tratta le medie, la loro distribuzione e il legame fra struttura e proprietà. La terza tratta i materiali che ne risultano, i polimeri naturali, la degradazione e il riciclo.",
      "Il pianeta precedente ha trattato gli scheletri carboniosi e le loro forme. Questo prende quegli scheletri e li allunga, e il modulo sul ponte mostra che la differenza fra una molecola piccola e un polimero è quantitativa nella chimica e qualitativa nelle proprietà."
     ]
    },
-   "parole": 22346,
-   "autovalutazione": 3966,
+   "parole": 22459,
+   "autovalutazione": 3996,
    "moduli": [
     {
      "id": "m01",
@@ -41402,7 +41402,7 @@
      "tipo": "capitolo",
      "livello": "base",
      "minuti": 55,
-     "parole": 1745,
+     "parole": 1751,
      "autovalutazione": 192,
      "esercizi": 4,
      "sezioni": [
@@ -41437,7 +41437,7 @@
      "tipo": "capitolo",
      "livello": "applica",
      "minuti": 60,
-     "parole": 1798,
+     "parole": 1797,
      "autovalutazione": 189,
      "esercizi": 4,
      "sezioni": [
@@ -41473,7 +41473,7 @@
      "tipo": "capitolo",
      "livello": "approfondisci",
      "minuti": 60,
-     "parole": 1703,
+     "parole": 1704,
      "autovalutazione": 182,
      "esercizi": 4,
      "sezioni": [
@@ -41513,7 +41513,7 @@
      "tipo": "esperimento",
      "livello": "base",
      "minuti": 50,
-     "parole": 1037,
+     "parole": 1029,
      "autovalutazione": 129,
      "esercizi": 3,
      "sezioni": [
@@ -41547,7 +41547,7 @@
      "tipo": "dati",
      "livello": "applica",
      "minuti": 45,
-     "parole": 1098,
+     "parole": 1091,
      "autovalutazione": 190,
      "esercizi": 4,
      "sezioni": [
@@ -41612,8 +41612,8 @@
      "tipo": "errore",
      "livello": "applica",
      "minuti": 40,
-     "parole": 921,
-     "autovalutazione": 182,
+     "parole": 945,
+     "autovalutazione": 179,
      "esercizi": 4,
      "sezioni": [
       "episodio",
@@ -41645,8 +41645,8 @@
      "tipo": "dialogo",
      "livello": "applica",
      "minuti": 45,
-     "parole": 1041,
-     "autovalutazione": 202,
+     "parole": 1083,
+     "autovalutazione": 210,
      "esercizi": 4,
      "sezioni": [
       "richiesta",
@@ -41709,8 +41709,8 @@
      "tipo": "caso",
      "livello": "applica",
      "minuti": 50,
-     "parole": 1326,
-     "autovalutazione": 202,
+     "parole": 1358,
+     "autovalutazione": 213,
      "esercizi": 4,
      "sezioni": [
       "contesto",
@@ -41744,8 +41744,8 @@
      "tipo": "strumento",
      "livello": "applica",
      "minuti": 40,
-     "parole": 1152,
-     "autovalutazione": 186,
+     "parole": 1155,
+     "autovalutazione": 187,
      "esercizi": 4,
      "sezioni": [
       "cosa",
@@ -41777,8 +41777,8 @@
      "tipo": "stima",
      "livello": "applica",
      "minuti": 40,
-     "parole": 953,
-     "autovalutazione": 213,
+     "parole": 969,
+     "autovalutazione": 209,
      "esercizi": 4,
      "sezioni": [
       "domanda",
@@ -41810,7 +41810,7 @@
      "tipo": "scoperta",
      "livello": "base",
      "minuti": 35,
-     "parole": 1041,
+     "parole": 1026,
      "autovalutazione": 123,
      "esercizi": 3,
      "sezioni": [
@@ -41954,8 +41954,8 @@
      "tipo": "relazione",
      "livello": "approfondisci",
      "minuti": 50,
-     "parole": 1197,
-     "autovalutazione": 191,
+     "parole": 1198,
+     "autovalutazione": 192,
      "esercizi": 4,
      "sezioni": [
       "campione",
@@ -41993,8 +41993,8 @@
      "tipo": "limiti",
      "livello": "approfondisci",
      "minuti": 45,
-     "parole": 1056,
-     "autovalutazione": 183,
+     "parole": 1070,
+     "autovalutazione": 194,
      "esercizi": 4,
      "sezioni": [
       "generale",
@@ -42073,8 +42073,8 @@
      "tipo": "problemi",
      "livello": "applica",
      "minuti": 60,
-     "parole": 718,
-     "autovalutazione": 577,
+     "parole": 723,
+     "autovalutazione": 582,
      "esercizi": 14,
      "sezioni": [
       "dati",
