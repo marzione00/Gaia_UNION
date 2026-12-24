@@ -6,7 +6,7 @@
 - «Volumi e regioni» riempie un volume di colonne, lo affetta in due direzioni e mostra le celle che un cambio di coordinate allarga. «Curve e campi» percorre una curva con il cerchio che la segue, misura il lavoro di un campo, cerca vortici e sorgenti, piega un foglio nello spazio.
 - La pagina di un laboratorio con più strumenti li offre tutti, con gli esempi delle lezioni.
 - Ogni funzione si scrive come testo: il sito la legge, la deriva e la compone, senza valutare codice.
-- Dentro una lezione la punteggiatura resta attaccata alla formula che la precede, e una formula più larga dello schermo scorre nel suo spazio.
+- Sul telefono una formula lunga va a capo prima di un uguale, come farebbe chi scrive a mano, invece di uscire dallo schermo; vale per le lezioni e per i capitoli del libro. La punteggiatura resta attaccata alla formula che la precede.
 - Correzione: in una formula inglese della seconda lezione sull'entropia era rimasta la parola italiana accanto alla sua traduzione.
 - Per chi scrive: le figure delle lezioni sono divise per settore in `tools/lezioni/figure/`, e i nomi degli esempi dentro un laboratorio si scrivono nelle due lingue. Un segno di traduzione rimasto nel testo ferma la scrittura della lezione.
 
