@@ -236,5 +236,9 @@
  "La media che si ferma": "The mean that settles",
  "Due teoremi e le loro ipotesi": "Two theorems and their assumptions",
  "Quanti dati servono": "How much data is needed",
- "Simulare, sondare, diffidare": "Simulating, surveying, distrusting"
+ "Simulare, sondare, diffidare": "Simulating, surveying, distrusting",
+ "Quante domande servono": "How many questions are needed",
+ "Entropia, divergenza, informazione": "Entropy, divergence, information",
+ "Scrivere con meno bit": "Writing with fewer bits",
+ "Password, modelli, canali": "Passwords, models, channels"
 }
