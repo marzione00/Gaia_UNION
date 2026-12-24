@@ -46,7 +46,7 @@ export function quadro(
     function mostra() {
         const { figura, frase, bene, toccato = null } = aperto.disegna();
         piano = toccato;
-        disegno.replaceChildren(...figura.flat().filter(Boolean));
+        disegno.replaceChildren(...figura.flat(3).filter(Boolean));
         disegno.setAttribute('aria-label', frase);
         esito.textContent = frase;
         esito.className = 'lab-esito' + (bene ? ' si' : '');

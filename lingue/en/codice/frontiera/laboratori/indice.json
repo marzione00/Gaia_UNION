@@ -36,5 +36,7 @@
  "Armoniche": "Harmonics",
  "Ricostruisci un’onda sommando seni e coseni e guarda quanta energia raccoglie ogni armonica.": "Rebuild a wave by adding sines and cosines and see how much energy each harmonic collects.",
  "Campi di pendenze": "Slope fields",
- "Scegli un punto di partenza e segui la soluzione fra le pendenze, poi smorza o spingi un oscillatore.": "Choose a starting point and follow the solution among the slopes, then damp or push an oscillator."
+ "Scegli un punto di partenza e segui la soluzione fra le pendenze, poi smorza o spingi un oscillatore.": "Choose a starting point and follow the solution among the slopes, then damp or push an oscillator.",
+ "Mappe di livello": "Level maps",
+ "Un terreno visto dall’alto: segui il gradiente, scendi in una valle, cerca il punto più alto lungo una strada.": "A terrain seen from above: follow the gradient, go down into a valley, look for the highest point along a road."
 }

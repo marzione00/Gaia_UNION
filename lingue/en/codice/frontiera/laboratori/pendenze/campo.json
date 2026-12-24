@@ -12,5 +12,6 @@
  "punto forte": null,
  "Da ({0}; {1}) la soluzione arriva a {2} in x = {3}.": "From ({0}; {1}) the solution reaches {2} at x = {3}.",
  "Da ({0}; {1}) la soluzione supera ogni limite prima di x = {2}.": "From ({0}; {1}) the solution exceeds every bound before x = {2}.",
- "assente": "none"
+ "assente": "none",
+ "!assente": "none"
 }

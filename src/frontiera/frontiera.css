@@ -1015,7 +1015,8 @@
 .lab-funzioni .lab-formula,
 .lab-successioni .lab-formula,
 .lab-fourier .lab-formula,
-.lab-pendenze .lab-formula {
+.lab-pendenze .lab-formula,
+.lab-livelli .lab-formula {
     margin: 10px 0 0;
     font-size: 16px;
     overflow-x: auto;
@@ -1041,6 +1042,24 @@
     stroke: var(--v);
     stroke-width: 2;
     stroke-linejoin: round;
+}
+.lab-piano .isolinea {
+    fill: none;
+    stroke: #c9d8ef;
+    stroke-width: 1;
+    opacity: 0.55;
+}
+.lab-piano .isolinea.viva {
+    stroke: var(--ok);
+    stroke-width: 2.4;
+    opacity: 1;
+}
+.lab-piano .eulero.chiara {
+    stroke: #eef2f8;
+    stroke-width: 1.6;
+}
+.lab-piano .passo.chiaro {
+    fill: #eef2f8;
 }
 .lab-piano .fascia-y {
     fill: #8ab8ff24;

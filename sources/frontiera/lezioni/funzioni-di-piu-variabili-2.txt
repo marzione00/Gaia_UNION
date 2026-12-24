@@ -1,0 +1,290 @@
+unit: funzioni-di-piu-variabili-2
+titolo: Un piano che tocca la superficie ¦ A plane touching the surface
+sottotitolo: Quando le derivate parziali bastano a descrivere una funzione da vicino ¦ When partial derivatives are enough to describe a function from close up
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Un errore di misura in due direzioni ¦ A measurement error in two directions
+Un serbatoio cilindrico ha raggio $5$ metri e altezza $10$. Il raggio è misurato con un errore fino a $5$ centimetri, l'altezza con uno fino a $10$. Di quanto può sbagliare il volume? Per una variabile la risposta è la retta tangente. Con due serve un piano, e prima di usarlo occorre sapere quando una superficie ne possiede uno.
+@ A cylindrical tank has radius $5$ metres and height $10$. The radius is measured with an error of up to $5$ centimetres, the height with one of up to $10$. How wrong can the volume be? For one variable the answer is the tangent line. With two we need a plane, and before using it we must know when a surface has one.
+:::
+Nella lezione precedente una funzione aveva entrambe le derivate parziali in un punto ed era discontinua proprio lì. Le parziali guardano soltanto lungo due strade; una superficie si può avvicinare da infinite altre. Per poter dire «da vicino è un piano» serve una richiesta più forte, che si chiama differenziabilità. Fortunatamente quasi tutte le funzioni che si incontrano la soddisfano, e riconoscerlo è facile.
+@ In the previous lesson a function had both partial derivatives at a point and was discontinuous right there. The partials look only along two roads; a surface can be approached by infinitely many others. To be able to say “from close up it is a plane” a stronger request is needed, called differentiability. Fortunately almost all the functions we meet satisfy it, and recognising it is easy.
+
+# idea
+::: idea Ingrandire finché la superficie si appiattisce ¦ Magnifying until the surface flattens
+Si ingrandisca una superficie attorno a un punto. Se con l'ingrandimento diventa indistinguibile da un piano, qualunque sia la direzione da cui la si guarda, la funzione è **differenziabile**. Se resta uno spigolo, una punta o una piega, nessun ingrandimento la spianerà.
+@ Magnify a surface around a point. If with magnification it becomes indistinguishable from a plane, whatever the direction from which we look, the function is **differentiable**. If an edge, a tip or a fold remains, no magnification will flatten it.
+:::
+Le piastrelle di un pavimento sono piane e la Terra è curva: nessuno se ne accorge, perché su un metro lo scarto è circa un millesimo dello spessore di un capello. Il piano tangente è la piastrella. Le due derivate parziali ne fissano l'inclinazione: una verso est, una verso nord, e un piano è determinato da queste due.
+@ The tiles of a floor are flat and the Earth is curved: nobody notices, because over a metre the deviation is about a thousandth of the thickness of a hair. The tangent plane is the tile. The two partial derivatives fix its inclination: one towards the east, one towards the north, and a plane is determined by these two.
+La punta di un cono fa eccezione. $\sqrt{x^2+y^2}$ vicino all'origine è un cono comunque la si ingrandisca, e nessun piano le somiglia. Qui le parziali mancano. In altri casi le parziali ci sono e il piano che descrivono è sbagliato: è la situazione più insidiosa.
+@ The tip of a cone is an exception. $\sqrt{x^2+y^2}$ near the origin is a cone however much we magnify it, and no plane resembles it. Here the partials are missing. In other cases the partials are there and the plane they describe is wrong: it is the most insidious situation.
+L'analogia della piastrella ha due limiti.
+@ The analogy of the tile has two limits.
+- Una piastrella ha una misura. Il piano tangente è tanto migliore quanto più ci si avvicina, e la domanda giusta è quanto in fretta migliora.
+@ A tile has a size. The tangent plane is better the closer we get, and the right question is how fast it improves.
+- Un pavimento si posa quasi in piano. Il piano tangente può essere ripidissimo, e lo si misura sempre in verticale, sulla quota.
+@ A floor is laid almost level. The tangent plane can be very steep, and we always measure it vertically, on the height.
+
+# esperimento
+::: previsione Dieci volte più vicino ¦ Ten times closer
+Per una superficie liscia il piano tangente a distanza $0{,}1$ dal punto sbaglia di $0{,}02$. A distanza $0{,}01$ sbaglia di circa:
+@ For a smooth surface the tangent plane at distance $0.1$ from the point is wrong by $0.02$. At distance $0.01$ it is wrong by about:
+( ) $0{,}002$
+@ $0.002$
+(x) $0{,}0002$
+@ $0.0002$
+( ) $0{,}01$
+@ $0.01$
+>>> esito
+Il primo termine lasciato fuori è di secondo grado: la distanza si divide per $10$ e l'errore per $100$. Se si dividesse soltanto per $10$ il piano sarebbe quello sbagliato, oppure la superficie avrebbe una punta.
+@ The first term left out is of second degree: the distance is divided by $10$ and the error by $100$. If it were divided only by $10$ the plane would be the wrong one, or the surface would have a tip.
+:::
+::: laboratorio livelli
+{"vista":"gradiente","f":"sqrt(x^2+y^2)","x":[-3,3],"x0":1,"y0":0.8,"angolo":40,"scelte":[{"nome":"⟦cono¦cone⟧","f":"sqrt(x^2+y^2)","x":[-3,3],"x0":1,"y0":0.8,"angolo":40},{"nome":"⟦cupola¦dome⟧","f":"sqrt(16-x^2-y^2)","x":[-3,3],"x0":1,"y0":0.8,"angolo":40},{"nome":"x²y/(x² + y²)","f":"x^2*y/(x^2+y^2)","x":[-3,3],"x0":1,"y0":0.8,"angolo":40}]}
+---
+Nel profilo la retta verde ha la pendenza prevista dal gradiente. Avvicina il punto all'origine nei tre casi e ruota la direzione: la retta accompagna ancora la curva? Per il cono, quanto resta lungo il gradiente vicino alla punta?
+@ In the profile the green line has the slope predicted by the gradient. Bring the point close to the origin in the three cases and turn the direction: does the line still accompany the curve? For the cone, how long does the gradient remain near the tip?
+:::
+Sulla cupola la retta e la curva si toccano sempre bene. Sul cono il gradiente ha lunghezza $1$ in ogni punto, anche a un millimetro dalla punta, e nell'origine la sua direzione è indecisa. Nella terza funzione le curve di livello arrivano tutte nell'origine da angoli diversi: lì il disegno resta uguale a sé stesso a ogni ingrandimento.
+@ On the dome the line and the curve always touch well. On the cone the gradient has length $1$ at every point, even a millimetre from the tip, and at the origin its direction is undecided. In the third function the level curves all arrive at the origin from different angles: there the drawing stays the same at every magnification.
+
+# formalismo
+::: definizione Limite e continuità in due variabili ¦ Limit and continuity in two variables
+$f(x,y)\to L$ per $(x,y)\to(a,b)$ se per ogni $\varepsilon>0$ esiste un disco di raggio $\delta$ attorno ad $(a,b)$ in cui, escluso il centro, $|f-L|<\varepsilon$. La funzione è continua in $(a,b)$ se $L=f(a,b)$.
+@ $f(x,y)\to L$ for $(x,y)\to(a,b)$ if for every $\varepsilon>0$ there is a disc of radius $\delta$ around $(a,b)$ in which, centre excluded, $|f-L|<\varepsilon$. The function is continuous at $(a,b)$ if $L=f(a,b)$.
+:::
+Il disco contiene tutte le strade, dritte e curve. Per **negare** un limite bastano due strade con valori diversi. Per **dimostrarlo** le strade sono troppe, e si maggiora: con $x=r\cos\theta$, $y=r\sin\theta$ si cerca un tetto che dipenda soltanto da $r$ e tenda a zero.
+@ The disc contains all the roads, straight and curved. To **deny** a limit two roads with different values are enough. To **prove** it the roads are too many, and we bound: with $x=r\cos\theta$, $y=r\sin\theta$ we look for a ceiling depending only on $r$ and tending to zero.
+::: definizione Differenziabilità ¦ Differentiability
+$f$ è **differenziabile** in $(a,b)$ se le parziali esistono e
+@ $f$ is **differentiable** at $(a,b)$ if the partials exist and
+$$f(a+h,b+k)=f(a,b)+f_x\,h+f_y\,k+o\left(\sqrt{h^2+k^2}\right).$$
+La parte $f_xh+f_yk$ si chiama **differenziale**.
+@ The part $f_xh+f_yk$ is called the **differential**.
+:::
+::: lettura Due rette che fanno un piano ¦ Two lines that make a plane
+{{fig:tangente}}
+---
+$$\parte{p}{z}=f(a,b)+\parte{x}{f_x}\,(x-a)+\parte{y}{f_y}\,(y-b)$$
+[x] $f_x$ : la pendenza della sezione con $y$ fermo
+@ the slope of the section with $y$ fixed
+[y] $f_y$ : la pendenza della sezione con $x$ fermo
+@ the slope of the section with $x$ fixed
+[p] $z$ : il piano che contiene entrambe le tangenti
+@ the plane containing both tangents
+[z] $f(x,y)$ : la superficie, che da vicino si confonde con il piano
+@ the surface, which from close up merges with the plane
+:::
+::: legge Come riconoscerla ¦ How to recognise it
+Se $f_x$ e $f_y$ esistono vicino ad $(a,b)$ e sono continue lì, $f$ è differenziabile in $(a,b)$. Una funzione differenziabile è continua, e vale $D_{\mathbf u}f=\nabla f\cdot\mathbf u$ in ogni direzione.
+@ If $f_x$ and $f_y$ exist near $(a,b)$ and are continuous there, $f$ is differentiable at $(a,b)$. A differentiable function is continuous, and $D_{\mathbf u}f=\nabla f\cdot\mathbf u$ holds in every direction.
+:::
+Polinomi, esponenziali, seni, e tutto ciò che si ottiene componendoli lontano da denominatori nulli e radici di zero, hanno parziali continue: il criterio risolve quasi ogni caso con un'occhiata. Le frecce delle implicazioni vanno in un verso solo.
+@ Polynomials, exponentials, sines, and everything obtained by composing them away from zero denominators and roots of zero, have continuous partials: the criterion settles almost every case at a glance. The arrows of the implications go in one direction only.
+| Se vale | Allora vale | Il viceversa fallisce per |
+@ | If this holds | Then this holds | The converse fails for |
+|---|---|---|
+| parziali continue | differenziabile | $x^2\sin\tfrac1x$, estesa a due variabili |
+@ | continuous partials | differentiable | $x^2\sin\tfrac1x$, extended to two variables |
+| differenziabile | continua | $\sqrt{x^2+y^2}$ nell'origine |
+@ | differentiable | continuous | $\sqrt{x^2+y^2}$ at the origin |
+| differenziabile | parziali in ogni direzione | $\tfrac{x^2y}{x^2+y^2}$ nell'origine |
+@ | differentiable | slopes in every direction | $\tfrac{x^2y}{x^2+y^2}$ at the origin |
+Il differenziale è lo strumento delle stime. Per piccole variazioni $\Delta f\approx f_x\,\Delta x+f_y\,\Delta y$: ogni variabile contribuisce per conto suo, e i contributi si sommano. L'errore dell'approssimazione è di secondo ordine.
+@ The differential is the tool of estimates. For small changes $\Delta f\approx f_x\,\Delta x+f_y\,\Delta y$: every variable contributes on its own, and the contributions add up. The error of the approximation is of second order.
+::: approfondimento Che cosa conserva un ingrandimento ¦ What a magnification preserves
+Una funzione che manda il piano nel piano, $(x,y)\mapsto(u,v)$, ha quattro derivate parziali, che stanno in una matrice: la **jacobiana**. Da molto vicino la trasformazione somiglia a quella matrice, e tutto ciò che si sa delle applicazioni lineari diventa utile per quelle curve: il determinante dice di quanto si dilatano le aree, gli autovalori se un punto fisso attrae o respinge. Le carte geografiche ne sono un esempio antico. Quella di Mercatore, del 1569, stira le regioni lontane dall'equatore, e in ogni punto la sua jacobiana è un multiplo di una rotazione: le forme piccole e gli angoli della bussola si conservano, le aree no. Gauss dimostrò nel 1827 che una carta senza alcuna deformazione è impossibile, perché la curvatura della sfera si misura restando sulla superficie, e un foglio ne è privo.
+@ A function sending the plane into the plane, $(x,y)\mapsto(u,v)$, has four partial derivatives, which sit in a matrix: the **Jacobian**. From very close the transformation resembles that matrix, and everything we know about linear maps becomes useful for curved ones: the determinant says by how much areas expand, the eigenvalues whether a fixed point attracts or repels. Geographical maps are an ancient example. Mercator's, from 1569, stretches the regions far from the equator, and at every point its Jacobian is a multiple of a rotation: small shapes and the angles of the compass are preserved, areas are not. Gauss proved in 1827 that a map without any distortion is impossible, because the curvature of the sphere can be measured while staying on the surface, and a sheet has none.
+:::
+
+# dimostrazione
+**Parziali continue danno il piano tangente.** Si va da $(a,b)$ ad $(a+h,b+k)$ con due passi paralleli agli assi:
+@ **Continuous partials give the tangent plane.** We go from $(a,b)$ to $(a+h,b+k)$ with two steps parallel to the axes:
+$$f(a+h,b+k)-f(a,b)=\big[f(a+h,b+k)-f(a,b+k)\big]+\big[f(a,b+k)-f(a,b)\big].$$
+A ogni parentesi si applica il teorema del valor medio per una variabile: la prima è $f_x(\xi,b+k)\,h$, la seconda $f_y(a,\eta)\,k$, con $\xi$ fra $a$ e $a+h$ ed $\eta$ fra $b$ e $b+k$. Per $(h,k)\to0$ i due punti tendono ad $(a,b)$, e per la continuità $f_x(\xi,b+k)=f_x(a,b)+o(1)$, $f_y(a,\eta)=f_y(a,b)+o(1)$. Lo scarto dal piano è quindi $o(1)\,h+o(1)\,k=o\left(\sqrt{h^2+k^2}\right)$. $\square$
+@ To each bracket we apply the mean value theorem for one variable: the first is $f_x(\xi,b+k)\,h$, the second $f_y(a,\eta)\,k$, with $\xi$ between $a$ and $a+h$ and $\eta$ between $b$ and $b+k$. For $(h,k)\to0$ the two points tend to $(a,b)$, and by continuity $f_x(\xi,b+k)=f_x(a,b)+o(1)$, $f_y(a,\eta)=f_y(a,b)+o(1)$. The deviation from the plane is therefore $o(1)\,h+o(1)\,k=o\left(\sqrt{h^2+k^2}\right)$. $\square$
+
+# esempi
+::: esempio Il serbatoio ¦ The tank
+$V=\pi r^2h$ con $r=5$, $h=10$, errori $\Delta r=0{,}05$ e $\Delta h=0{,}1$.
+@ $V=\pi r^2h$ with $r=5$, $h=10$, errors $\Delta r=0.05$ and $\Delta h=0.1$.
+**Le parziali.** $V_r=2\pi rh=314$, $V_h=\pi r^2=78{,}5$.
+@ **The partials.** $V_r=2\pi rh=314$, $V_h=\pi r^2=78.5$.
+**L'errore.** $\Delta V\approx314\cdot0{,}05+78{,}5\cdot0{,}1=15{,}7+7{,}9=23{,}6$ metri cubi, su un volume di $785$: il $3\%$.
+@ **The error.** $\Delta V\approx314\cdot0.05+78.5\cdot0.1=15.7+7.9=23.6$ cubic metres, on a volume of $785$: $3\%$.
+**Dove investire.** Il raggio pesa il doppio, pur essendo misurato meglio. In termini relativi $\tfrac{\Delta V}V\approx2\tfrac{\Delta r}r+\tfrac{\Delta h}h=2\%+1\%$: l'esponente diventa un moltiplicatore.
+@ **Where to invest.** The radius weighs twice as much, although it is measured better. In relative terms $\tfrac{\Delta V}V\approx2\tfrac{\Delta r}r+\tfrac{\Delta h}h=2\%+1\%$: the exponent becomes a multiplier.
+:::
+::: esempio Una radice a memoria ¦ A root from memory
+Stimare $\sqrt{3{,}02^2+3{,}97^2}$ senza calcolatrice.
+@ Estimate $\sqrt{3.02^2+3.97^2}$ without a calculator.
+**Il punto comodo.** $f=\sqrt{x^2+y^2}$ in $(3,4)$ vale $5$; $f_x=\tfrac x f=0{,}6$, $f_y=\tfrac y f=0{,}8$.
+@ **The convenient point.** $f=\sqrt{x^2+y^2}$ at $(3,4)$ is $5$; $f_x=\tfrac x f=0.6$, $f_y=\tfrac y f=0.8$.
+**Il differenziale.** $0{,}6\cdot0{,}02+0{,}8\cdot(-0{,}03)=-0{,}012$.
+@ **The differential.** $0.6\cdot0.02+0.8\cdot(-0.03)=-0.012$.
+**La stima.** $4{,}988$. Il valore vero è $4{,}98812$, con uno scarto di un decimillesimo.
+@ **The estimate.** $4.988$. The true value is $4.98812$, a difference of one ten-thousandth.
+:::
+::: esempio Un limite negato e uno dimostrato ¦ A limit denied and one proved
+Studiare in $(0,0)$ le funzioni $f=\tfrac{x^2y}{x^4+y^2}$ e $g=\tfrac{x^2y}{x^2+y^2}$.
+@ Study at $(0,0)$ the functions $f=\tfrac{x^2y}{x^4+y^2}$ and $g=\tfrac{x^2y}{x^2+y^2}$.
+**La prima, lungo le rette.** Con $y=mx$ si ha $\tfrac{mx}{x^2+m^2}\to0$: ogni retta dà zero.
+@ **The first, along lines.** With $y=mx$ we have $\tfrac{mx}{x^2+m^2}\to0$: every line gives zero.
+**La prima, lungo una parabola.** Con $y=x^2$ vale $\tfrac12$. Due strade, due valori: il limite non esiste, benché tutte le rette siano d'accordo.
+@ **The first, along a parabola.** With $y=x^2$ it is $\tfrac12$. Two roads, two values: the limit does not exist, although all the lines agree.
+**La seconda.** In coordinate polari $g=r\cos^2\theta\sin\theta$, quindi $|g|\le r$. Il tetto dipende soltanto da $r$ e tende a zero: il limite è $0$.
+@ **The second.** In polar coordinates $g=r\cos^2\theta\sin\theta$, hence $|g|\le r$. The ceiling depends only on $r$ and tends to zero: the limit is $0$.
+:::
+Il programma misura lo scarto dal piano tangente, diviso per la distanza, in tre casi. Se il rapporto tende a zero la funzione è differenziabile.
+@ The program measures the deviation from the tangent plane, divided by the distance, in three cases. If the ratio tends to zero the function is differentiable.
+```python Un esame per il piano tangente ¦ An exam for the tangent plane
+from math import cos, exp, hypot, pi, sin
+
+⟦casi¦cases⟧ = {
+    "e^x cos y": (lambda x, y: exp(x) * cos(y), 1, 0),
+    "⟦cono¦cone⟧": (lambda x, y: hypot(x, y), 0, 0),
+    "x²y/(x²+y²)": (lambda x, y: x * x * y / (x * x + y * y) if x or y else 0, 0, 0),
+}
+print("⟦distanza¦distance⟧     0.1     0.01    0.001")
+for ⟦nome¦name⟧, (f, fx, fy) in ⟦casi¦cases⟧.items():
+    ⟦righe¦row⟧ = []
+    for r in (0.1, 0.01, 0.001):
+        ⟦scarti¦errors⟧ = []
+        for k in range(360):
+            h, l = r * cos(k * pi / 180), r * sin(k * pi / 180)
+            ⟦scarti¦errors⟧.append(abs(f(h, l) - f(0, 0) - fx * h - fy * l) / r)
+        ⟦righe¦row⟧.append(max(⟦scarti¦errors⟧))
+    print(f"{⟦nome¦name⟧:12}", *[f"{v:7.4f}" for v in ⟦righe¦row⟧])
+>>> uscita
+⟦distanza     0.1     0.01    0.001¦distance     0.1     0.01    0.001⟧
+e^x cos y     0.0517  0.0050  0.0005
+⟦cono          1.0000  1.0000  1.0000¦cone          1.0000  1.0000  1.0000⟧
+x²y/(x²+y²)   0.3849  0.3849  0.3849
+```
+La prima supera l'esame. Il cono no, con qualunque piano. La terza è la più istruttiva: ha entrambe le parziali uguali a zero, è continua, e il piano orizzontale che esse indicano sbaglia sempre della stessa frazione.
+@ The first passes the exam. The cone does not, with any plane. The third is the most instructive: it has both partials equal to zero, it is continuous, and the horizontal plane they indicate is always wrong by the same fraction.
+
+# errori
+::: errore Dedurre la continuità dalle parziali ¦ Deducing continuity from the partials
+In una variabile derivabile implica continua. In due le parziali possono esistere e la funzione saltare: serve la differenziabilità, o parziali continue.
+@ In one variable differentiable implies continuous. In two the partials may exist and the function jump: differentiability is needed, or continuous partials.
+:::
+::: errore Controllare un limite soltanto lungo le rette ¦ Checking a limit only along lines
+$\tfrac{x^2y}{x^4+y^2}$ dà zero su ogni retta e $\tfrac12$ sulla parabola. Le strade servono a smentire; per confermare serve una maggiorazione.
+@ $\tfrac{x^2y}{x^4+y^2}$ gives zero on every line and $\tfrac12$ on the parabola. Roads serve to refute; to confirm we need a bound.
+:::
+::: errore Usare il piano lontano dal punto ¦ Using the plane far from the point
+Per il serbatoio con un errore di un metro sul raggio il differenziale dà $314$ metri cubi, il conto esatto $346$. Il secondo ordine cresce con il quadrato.
+@ For the tank with an error of one metre on the radius the differential gives $314$ cubic metres, the exact calculation $346$. The second order grows with the square.
+:::
+
+# esercizi
+::: esercizio Scrivere un piano tangente ¦ Writing a tangent plane [base]
+Trova il piano tangente a $z=x^2+3xy$ in $(1,2)$ e usalo per stimare $f(1{,}1;\,1{,}9)$.
+@ Find the tangent plane to $z=x^2+3xy$ at $(1,2)$ and use it to estimate $f(1.1;\,1.9)$.
+>>> soluzione
+**Il piano.** $f=7$, $f_x=2x+3y=8$, $f_y=3x=3$: $z=7+8(x-1)+3(y-2)$.
+@ **The plane.** $f=7$, $f_x=2x+3y=8$, $f_y=3x=3$: $z=7+8(x-1)+3(y-2)$.
+---
+**La stima.** $7+0{,}8-0{,}3=7{,}5$. Il valore esatto è $1{,}21+6{,}27=7{,}48$.
+@ **The estimate.** $7+0.8-0.3=7.5$. The exact value is $1.21+6.27=7.48$.
+:::
+::: esercizio Errori relativi ¦ Relative errors [base]
+La resistenza si misura come $R=\tfrac VI$, con $V$ incerto del $2\%$ e $I$ del $3\%$. Quanto può essere l'incertezza relativa su $R$?
+@ Resistance is measured as $R=\tfrac VI$, with $V$ uncertain by $2\%$ and $I$ by $3\%$. How large can the relative uncertainty on $R$ be?
+>>> soluzione
+**Il differenziale.** $\Delta R\approx\tfrac{\Delta V}I-\tfrac{V\,\Delta I}{I^2}$.
+@ **The differential.** $\Delta R\approx\tfrac{\Delta V}I-\tfrac{V\,\Delta I}{I^2}$.
+---
+**In relativo.** Dividendo per $R$: $\tfrac{\Delta R}R\approx\tfrac{\Delta V}V-\tfrac{\Delta I}I$. Nel caso peggiore i due errori hanno segno opposto e si sommano: $5\%$.
+@ **In relative terms.** Dividing by $R$: $\tfrac{\Delta R}R\approx\tfrac{\Delta V}V-\tfrac{\Delta I}I$. In the worst case the two errors have opposite signs and add up: $5\%$.
+:::
+::: esercizio Due limiti nell'origine ¦ Two limits at the origin [medio]
+Studia per $(x,y)\to(0,0)$ le funzioni $\tfrac{x^2-y^2}{x^2+y^2}$ e $\tfrac{x^3+y^3}{x^2+y^2}$.
+@ Study for $(x,y)\to(0,0)$ the functions $\tfrac{x^2-y^2}{x^2+y^2}$ and $\tfrac{x^3+y^3}{x^2+y^2}$.
+>>> soluzione
+**La prima.** Lungo l'asse $x$ vale $1$, lungo l'asse $y$ vale $-1$: il limite manca.
+@ **The first.** Along the $x$ axis it is $1$, along the $y$ axis it is $-1$: there is no limit.
+---
+**La seconda.** In polari è $r(\cos^3\theta+\sin^3\theta)$, in valore assoluto al massimo $2r$: tende a $0$.
+@ **The second.** In polar form it is $r(\cos^3\theta+\sin^3\theta)$, at most $2r$ in absolute value: it tends to $0$.
+:::
+::: esercizio La normale a una superficie ¦ The normal to a surface [medio]
+La sfera $x^2+y^2+z^2=14$ passa per $(1,2,3)$. Trova un vettore perpendicolare e il piano tangente in quel punto.
+@ The sphere $x^2+y^2+z^2=14$ passes through $(1,2,3)$. Find a perpendicular vector and the tangent plane at that point.
+>>> soluzione
+**L'idea.** La sfera è una superficie di livello di $F=x^2+y^2+z^2$, e il gradiente è perpendicolare ai livelli.
+@ **The idea.** The sphere is a level surface of $F=x^2+y^2+z^2$, and the gradient is perpendicular to the levels.
+---
+**La normale.** $\nabla F=(2,4,6)$, parallela al raggio $(1,2,3)$.
+@ **The normal.** $\nabla F=(2,4,6)$, parallel to the radius $(1,2,3)$.
+---
+**Il piano.** $1(x-1)+2(y-2)+3(z-3)=0$, cioè $x+2y+3z=14$.
+@ **The plane.** $1(x-1)+2(y-2)+3(z-3)=0$, that is $x+2y+3z=14$.
+:::
+::: esercizio Tutte le direzioni, e nessun piano ¦ All directions, and no plane [avanzato]
+Per $g=\tfrac{x^2y}{x^2+y^2}$, $g(0,0)=0$, calcola la derivata in ogni direzione nell'origine e mostra che $g$ non è differenziabile lì.
+@ For $g=\tfrac{x^2y}{x^2+y^2}$, $g(0,0)=0$, calculate the derivative in every direction at the origin and show that $g$ is not differentiable there.
+>>> soluzione
+**Le direzioni.** Lungo $\mathbf u=(\cos\theta,\sin\theta)$: $g(t\mathbf u)=t\cos^2\theta\sin\theta$, quindi $D_{\mathbf u}g=\cos^2\theta\sin\theta$. Esistono tutte.
+@ **The directions.** Along $\mathbf u=(\cos\theta,\sin\theta)$: $g(t\mathbf u)=t\cos^2\theta\sin\theta$, hence $D_{\mathbf u}g=\cos^2\theta\sin\theta$. They all exist.
+---
+**Le parziali.** Per $\theta=0$ e $\theta=\tfrac\pi2$ si ottiene $0$: il gradiente è nullo.
+@ **The partials.** For $\theta=0$ and $\theta=\tfrac\pi2$ we get $0$: the gradient is zero.
+---
+**La contraddizione.** Se $g$ fosse differenziabile, ogni derivata direzionale sarebbe $\nabla g\cdot\mathbf u=0$. A $45°$ vale invece $\tfrac{\sqrt2}4\approx0{,}354$. Le pendenze esistono e non si combinano come quelle di un piano.
+@ **The contradiction.** If $g$ were differentiable, every directional derivative would be $\nabla g\cdot\mathbf u=0$. At $45°$ it is instead $\tfrac{\sqrt2}4\approx0.354$. The slopes exist and do not combine like those of a plane.
+:::
+
+# domande
+::: domanda Che cosa garantisce il criterio ¦ What the criterion guarantees
+$f_x$ e $f_y$ sono continue in tutto il piano. Allora:
+@ $f_x$ and $f_y$ are continuous in the whole plane. Then:
+(x) $f$ è differenziabile ovunque, e quindi anche continua. | È il criterio di riconoscimento.
+@ $f$ is differentiable everywhere, and hence continuous too. | It is the recognition criterion.
+( ) $f$ coincide con il suo piano tangente. | Vale soltanto per le funzioni di primo grado.
+@ $f$ coincides with its tangent plane. | That holds only for first degree functions.
+( ) $f$ è continua, e per la differenziabilità serve altro. | Le parziali continue bastano per entrambe.
+@ $f$ is continuous, and for differentiability something more is needed. | Continuous partials are enough for both.
+:::
+::: domanda Smentire un limite ¦ Refuting a limit
+Si trovano due curve per l'origine lungo le quali $f$ tende a $1$ e a $1{,}001$. Si conclude che:
+@ We find two curves through the origin along which $f$ tends to $1$ and to $1.001$. We conclude that:
+( ) Il limite è circa $1$. | Un limite è un numero solo, e qui i candidati sono due.
+@ The limit is about $1$. | A limit is a single number, and here there are two candidates.
+(x) Il limite manca. | Due strade con valori diversi bastano, per quanto vicini siano i valori.
+@ There is no limit. | Two roads with different values are enough, however close the values are.
+( ) Servono altre strade per decidere. | Per smentire ne bastano due.
+@ More roads are needed to decide. | To refute, two are enough.
+:::
+::: domanda Il peso di un esponente ¦ The weight of an exponent
+Il periodo di un pendolo è $T=2\pi\sqrt{\tfrac\ell g}$. Un errore dell'$1\%$ su $\ell$ produce su $T$ un errore di circa:
+@ The period of a pendulum is $T=2\pi\sqrt{\tfrac\ell g}$. An error of $1\%$ on $\ell$ produces on $T$ an error of about:
+( ) $1\%$ | Varrebbe per una proporzionalità diretta.
+@ $1\%$ | That would hold for direct proportionality.
+(x) $0{,}5\%$ | L'esponente di $\ell$ è $\tfrac12$, e moltiplica l'errore relativo.
+@ $0.5\%$ | The exponent of $\ell$ is $\tfrac12$, and multiplies the relative error.
+( ) $2\%$ | È ciò che accade nel verso opposto, da $T$ a $\ell$.
+@ $2\%$ | That is what happens in the opposite direction, from $T$ to $\ell$.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Differenziabile vuol dire che da vicino la superficie è un piano, con scarto più piccolo della distanza.
+@ Differentiable means that from close up the surface is a plane, with a deviation smaller than the distance.
+- Parziali continue bastano; parziali che esistono soltanto, no.
+@ Continuous partials are enough; partials that merely exist are not.
+- Un limite in due variabili riguarda tutte le strade insieme.
+@ A limit in two variables concerns all roads together.
+- Il differenziale $f_x\,\Delta x+f_y\,\Delta y$ stima gli errori e dice quale misura conta di più.
+@ The differential $f_x\,\Delta x+f_y\,\Delta y$ estimates errors and says which measurement counts more.
+:::
+**Prima di questa lezione**: [Un paesaggio da leggere](unit:funzioni-di-piu-variabili-1).
+@ **Before this lesson**: [A landscape to read](unit:funzioni-di-piu-variabili-1).
+**Dopo questa lezione**: [Catene e seconde derivate](unit:funzioni-di-piu-variabili-3).
+@ **After this lesson**: [Chains and second derivatives](unit:funzioni-di-piu-variabili-3).
+**Per approfondire**: J. H. Hubbard e B. B. Hubbard, *Vector Calculus, Linear Algebra, and Differential Forms*, il capitolo 1; N. Fusco, P. Marcellini e C. Sbordone, *Lezioni di analisi matematica due*.
+@ **Further reading**: J. H. Hubbard and B. B. Hubbard, *Vector Calculus, Linear Algebra, and Differential Forms*, chapter 1; T. M. Apostol, *Calculus*, volume 2.

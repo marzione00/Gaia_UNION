@@ -29,6 +29,13 @@ export const LABORATORI = {
         testo: 'Scegli un punto di partenza e segui la soluzione fra le pendenze, poi smorza o spingi un oscillatore.',
         apri: () => import('./pendenze.js')
     },
+    livelli: {
+        nome: 'Mappe di livello',
+        galassia: 'matematica',
+        stazione: 'funzioni-di-piu-variabili',
+        testo: 'Un terreno visto dall’alto: segui il gradiente, scendi in una valle, cerca il punto più alto lungo una strada.',
+        apri: () => import('./livelli.js')
+    },
     gauss: {
         nome: 'Eliminazione di Gauss',
         galassia: 'matematica',

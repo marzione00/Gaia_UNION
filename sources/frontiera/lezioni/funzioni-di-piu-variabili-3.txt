@@ -1,0 +1,288 @@
+unit: funzioni-di-piu-variabili-3
+titolo: Catene e seconde derivate ¦ Chains and second derivatives
+sottotitolo: Derivare funzioni composte, curve nascoste in un'equazione, superfici che si piegano ¦ Differentiating composite functions, curves hidden in an equation, surfaces that bend
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema La temperatura sentita da chi cammina ¦ The temperature felt by someone walking
+In una sala la temperatura $T(x,y)$ dipende dal posto. Una persona attraversa la sala seguendo una traiettoria $(x(t),y(t))$, e un termometro nella sua tasca segna un numero che cambia nel tempo. Con quale ritmo? La sala è ferma, la persona si muove: il ritmo dipende insieme dalla pendenza del campo e dalla velocità.
+@ In a hall the temperature $T(x,y)$ depends on the place. A person crosses the hall following a trajectory $(x(t),y(t))$, and a thermometer in their pocket shows a number that changes in time. At what rate? The hall is still, the person moves: the rate depends on both the slope of the field and the velocity.
+:::
+Quando le grandezze sono annidate una nell'altra, il calcolo delle derivate diventa una contabilità di percorsi: quanto influisce ogni variabile, attraverso ogni strada. In questa lezione impariamo a tenerla in ordine. Poi facciamo un passo oltre il piano tangente e descriviamo come una superficie si curva, con quattro derivate seconde raccolte in una matrice. Sono gli attrezzi con cui, nella prossima stazione, cercheremo massimi e minimi.
+@ When quantities are nested inside one another, calculating derivatives becomes a bookkeeping of paths: how much every variable influences, along every road. In this lesson we learn to keep it in order. Then we take a step beyond the tangent plane and describe how a surface curves, with four second derivatives gathered in a matrix. They are the tools with which, in the next station, we shall look for maxima and minima.
+
+# idea
+::: idea Sommare i contributi di ogni strada ¦ Adding the contributions of every road
+Se $z$ dipende da $x$ e da $y$, ed entrambe dipendono da $t$, un piccolo cambiamento di $t$ arriva a $z$ per due strade. Lungo ciascuna gli effetti si moltiplicano, come i rapporti di una catena di ingranaggi. Alla fine i contributi delle strade si sommano.
+@ If $z$ depends on $x$ and on $y$, and both depend on $t$, a small change of $t$ reaches $z$ by two roads. Along each the effects multiply, like the ratios of a train of gears. At the end the contributions of the roads add up.
+:::
+È il modo in cui un aumento del petrolio arriva al prezzo del pane: attraverso il trasporto, attraverso i concimi, attraverso il forno. Su ogni strada si moltiplicano le sensibilità, e l'effetto totale è la somma. Se una strada manca il suo contributo è zero; se una sensibilità è negativa quella strada compensa le altre.
+@ It is the way a rise in the price of oil reaches the price of bread: through transport, through fertilisers, through the oven. On every road the sensitivities multiply, and the total effect is the sum. If a road is missing its contribution is zero; if a sensitivity is negative that road offsets the others.
+Per la curvatura serve un'altra immagine. Una sella da cavallo si piega in su dalla testa alla coda e in giù da un fianco all'altro. Un numero solo è insufficiente a descriverla: servono la curvatura in $x$, quella in $y$, e una terza grandezza che dice quanto la superficie è svergolata, cioè quanto la pendenza in $x$ cambia mentre ci si sposta in $y$.
+@ For curvature we need another image. A horse's saddle bends upwards from head to tail and downwards from one flank to the other. A single number is insufficient to describe it: we need the curvature in $x$, that in $y$, and a third quantity saying how twisted the surface is, that is how much the slope in $x$ changes as we move in $y$.
+L'analogia dei prezzi ha due limiti.
+@ The analogy of prices has two limits.
+- Nell'economia gli effetti arrivano in tempi diversi. Qui sono istantanei, e valgono per variazioni piccolissime.
+@ In the economy effects arrive at different times. Here they are instantaneous, and hold for very small changes.
+- Le strade di un'economia possono formare cicli. Nella regola della catena il percorso va dalle variabili al risultato senza ritorni.
+@ The roads of an economy can form cycles. In the chain rule the path goes from the variables to the result without returns.
+
+# esperimento
+::: previsione Una sella che non sembra una sella ¦ A saddle that does not look like one
+$f=x^2+3xy+y^2$. Lungo l'asse $x$ è una parabola che sale, lungo l'asse $y$ anche. Che cos'è l'origine?
+@ $f=x^2+3xy+y^2$. Along the $x$ axis it is a parabola going up, along the $y$ axis too. What is the origin?
+( ) un minimo, perché sale in entrambe le direzioni
+@ a minimum, because it goes up in both directions
+( ) un massimo
+@ a maximum
+(x) una sella
+@ a saddle
+>>> esito
+Lungo $y=-x$ si ha $f=x^2-3x^2+x^2=-x^2$: si scende. Il termine misto, invisibile sugli assi, vince in diagonale. Guardare due direzioni non basta, e la derivata mista serve a questo.
+@ Along $y=-x$ we have $f=x^2-3x^2+x^2=-x^2$: it goes down. The mixed term, invisible on the axes, wins on the diagonal. Looking at two directions is not enough, and the mixed derivative is there for this.
+:::
+::: laboratorio livelli
+{"vista":"gradiente","f":"x^2+3*x*y+y^2","x":[-3,3],"x0":0,"y0":0,"angolo":0,"scelte":[{"nome":"x² + 3xy + y²","f":"x^2+3*x*y+y^2","x":[-3,3],"x0":0,"y0":0,"angolo":0},{"nome":"x² + xy + y²","f":"x^2+x*y+y^2","x":[-3,3],"x0":0,"y0":0,"angolo":0},{"nome":"x³ − 3xy²","f":"x^3-3*x*y^2","x":[-3,3],"x0":0,"y0":0,"angolo":0}]}
+---
+Resta nell'origine e ruota la direzione: il profilo sotto la mappa si piega in su o in giù? Per quali angoli cambia? Nella seconda funzione il termine misto è più piccolo: che cosa succede? Nella terza conta quante volte il profilo si capovolge in un giro.
+@ Stay at the origin and turn the direction: does the profile below the map bend upwards or downwards? For which angles does it change? In the second function the mixed term is smaller: what happens? In the third count how many times the profile turns over in one round.
+:::
+Nella prima il profilo è in su attorno a $45°$ e in giù attorno a $135°$. Nella seconda è sempre in su: il termine misto è troppo debole per vincere. Nella terza la curvatura è nulla in ogni direzione, e il profilo è una cubica; il paesaggio ha tre salite e tre discese, e si chiama sella di scimmia, perché c'è posto anche per la coda.
+@ In the first the profile is upwards around $45°$ and downwards around $135°$. In the second it is always upwards: the mixed term is too weak to win. In the third the curvature is zero in every direction, and the profile is a cubic; the landscape has three climbs and three descents, and it is called a monkey saddle, because there is room for the tail too.
+
+# formalismo
+::: legge Regola della catena ¦ Chain rule
+Se $z=f(x,y)$ con $x=x(t)$, $y=y(t)$, tutte lisce,
+@ If $z=f(x,y)$ with $x=x(t)$, $y=y(t)$, all smooth,
+$$\frac{dz}{dt}=\frac{\partial f}{\partial x}\frac{dx}{dt}+\frac{\partial f}{\partial y}\frac{dy}{dt}=\nabla f\cdot\mathbf r'(t).$$
+Se $x$ e $y$ dipendono da più variabili, si scrive una riga come questa per ciascuna.
+@ If $x$ and $y$ depend on several variables, we write a line like this for each of them.
+:::
+::: lettura Le strade da t a z ¦ The roads from t to z
+{{fig:strade}}
+---
+$$\frac{dz}{dt}=\parte{a}{\frac{\partial z}{\partial x}\frac{dx}{dt}}+\parte{b}{\frac{\partial z}{\partial y}\frac{dy}{dt}}$$
+[a] $\tfrac{\partial z}{\partial x}\tfrac{dx}{dt}$ : la strada che passa per $x$: si moltiplica lungo il percorso
+@ the road through $x$: multiply along the path
+[b] $\tfrac{\partial z}{\partial y}\tfrac{dy}{dt}$ : quella che passa per $y$: alla fine si somma
+@ the one through $y$: at the end, add
+:::
+In forma di matrici la regola è una riga sola: la jacobiana di una composizione è il **prodotto** delle jacobiane. Comporre funzioni lisce, da vicino, è comporre applicazioni lineari.
+@ In matrix form the rule is a single line: the Jacobian of a composition is the **product** of the Jacobians. Composing smooth functions, from close up, is composing linear maps.
+La regola risolve anche un problema antico. Un'equazione $F(x,y)=0$ descrive spesso una curva senza che si sappia ricavare $y$. Se la si pensa come $y(x)$ e si deriva $F(x,y(x))=0$, si ottiene $F_x+F_y\,y'=0$.
+@ The rule also solves an ancient problem. An equation $F(x,y)=0$ often describes a curve without our being able to solve for $y$. If we think of it as $y(x)$ and differentiate $F(x,y(x))=0$, we obtain $F_x+F_y\,y'=0$.
+::: legge Funzione implicita ¦ Implicit function
+Se $F$ è liscia, $F(a,b)=0$ e $F_y(a,b)\neq0$, vicino ad $(a,b)$ l'equazione definisce una sola funzione liscia $y(x)$, con $y'=-\dfrac{F_x}{F_y}$.
+@ If $F$ is smooth, $F(a,b)=0$ and $F_y(a,b)\neq0$, near $(a,b)$ the equation defines a single smooth function $y(x)$, with $y'=-\dfrac{F_x}{F_y}$.
+:::
+**Derivare due volte.** Le derivate seconde sono quattro: $f_{xx}$, $f_{xy}$, $f_{yx}$, $f_{yy}$. Se sono continue, l'ordine è irrilevante: $f_{xy}=f_{yx}$, il **teorema di Schwarz**. Si raccolgono nella matrice **hessiana**, che quindi è simmetrica:
+@ **Differentiating twice.** The second derivatives are four: $f_{xx}$, $f_{xy}$, $f_{yx}$, $f_{yy}$. If they are continuous, the order is irrelevant: $f_{xy}=f_{yx}$, **Schwarz's theorem**. They are gathered in the **Hessian** matrix, which is therefore symmetric:
+$$H=\begin{pmatrix}f_{xx}&f_{xy}\\f_{xy}&f_{yy}\end{pmatrix}.$$
+::: legge Formula di Taylor in due variabili ¦ Taylor's formula in two variables
+Con $\mathbf h=(h,k)$ e le derivate calcolate in $(a,b)$,
+@ With $\mathbf h=(h,k)$ and the derivatives calculated at $(a,b)$,
+$$f(a+h,b+k)=f(a,b)+\nabla f\cdot\mathbf h+\tfrac12\,\mathbf h^T H\,\mathbf h+o\big(|\mathbf h|^2\big).$$
+:::
+Il termine quadratico è $\tfrac12(f_{xx}h^2+2f_{xy}hk+f_{yy}k^2)$: una forma quadratica. La curvatura lungo una direzione $\mathbf u$ è $\mathbf u^TH\mathbf u$, e gli autovettori di $H$ sono le direzioni in cui il termine misto sparisce. Il settore di algebra lineare ha già fatto il lavoro.
+@ The quadratic term is $\tfrac12(f_{xx}h^2+2f_{xy}hk+f_{yy}k^2)$: a quadratic form. The curvature along a direction $\mathbf u$ is $\mathbf u^TH\mathbf u$, and the eigenvectors of $H$ are the directions in which the mixed term vanishes. The linear algebra sector has already done the work.
+| Che cosa si cerca | Formula |
+@ | What we look for | Formula |
+|---|---|
+| ritmo lungo un cammino | $\nabla f\cdot\mathbf r'$ |
+@ | rate along a path | $\nabla f\cdot\mathbf r'$ |
+| pendenza di una curva $F=0$ | $-F_x/F_y$ |
+@ | slope of a curve $F=0$ | $-F_x/F_y$ |
+| curvatura nella direzione $\mathbf u$ | $\mathbf u^TH\,\mathbf u$ |
+@ | curvature in the direction $\mathbf u$ | $\mathbf u^TH\,\mathbf u$ |
+::: approfondimento Un'uguaglianza che i fisici usano al buio ¦ An equality physicists use in the dark
+L'energia libera $F(T,V)$ di un gas dipende da temperatura e volume, e le sue derivate sono l'entropia, $S=-F_T$, e la pressione, $p=-F_V$. Il teorema di Schwarz dice che $F_{TV}=F_{VT}$, cioè $\tfrac{\partial S}{\partial V}=\tfrac{\partial p}{\partial T}$. A sinistra c'è una grandezza che nessuno strumento misura, a destra una che si legge scaldando un recipiente chiuso con un manometro. James Clerk Maxwell pubblicò quattro uguaglianze di questo tipo nel 1871, e gli ingegneri le usano ancora per compilare le tavole del vapore. Un fatto di pura analisi, l'ordine di derivazione è irrilevante, permette di conoscere una cosa misurandone un'altra.
+@ The free energy $F(T,V)$ of a gas depends on temperature and volume, and its derivatives are the entropy, $S=-F_T$, and the pressure, $p=-F_V$. Schwarz's theorem says that $F_{TV}=F_{VT}$, that is $\tfrac{\partial S}{\partial V}=\tfrac{\partial p}{\partial T}$. On the left there is a quantity no instrument measures, on the right one that is read by heating a closed vessel with a pressure gauge. James Clerk Maxwell published four equalities of this kind in 1871, and engineers still use them to compile steam tables. A fact of pure analysis, that the order of differentiation is irrelevant, makes it possible to know one thing by measuring another.
+:::
+
+# dimostrazione
+**La catena.** Per la differenziabilità, $\Delta z=f_x\,\Delta x+f_y\,\Delta y+o\left(\sqrt{\Delta x^2+\Delta y^2}\right)$. Si divide per $\Delta t$ e si fa tendere $\Delta t$ a zero: $\tfrac{\Delta x}{\Delta t}\to x'$, $\tfrac{\Delta y}{\Delta t}\to y'$, e l'ultimo termine, che è $o(1)$ per una quantità limitata, svanisce. $\square$
+@ **The chain.** By differentiability, $\Delta z=f_x\,\Delta x+f_y\,\Delta y+o\left(\sqrt{\Delta x^2+\Delta y^2}\right)$. Divide by $\Delta t$ and let $\Delta t$ tend to zero: $\tfrac{\Delta x}{\Delta t}\to x'$, $\tfrac{\Delta y}{\Delta t}\to y'$, and the last term, which is $o(1)$ times a bounded quantity, vanishes. $\square$
+**Taylor da una variabile.** Si ponga $\varphi(t)=f(a+th,b+tk)$. Per la catena $\varphi'(t)=f_xh+f_yk$ e $\varphi''(t)=f_{xx}h^2+2f_{xy}hk+f_{yy}k^2$, dove si è usato Schwarz. La formula di Taylor per $\varphi$ fra $0$ e $1$, $\varphi(1)=\varphi(0)+\varphi'(0)+\tfrac12\varphi''(\xi)$, è quella cercata; la continuità delle derivate seconde permette di sostituire $\xi$ con $0$ a meno di $o(|\mathbf h|^2)$. $\square$
+@ **Taylor from one variable.** Set $\varphi(t)=f(a+th,b+tk)$. By the chain rule $\varphi'(t)=f_xh+f_yk$ and $\varphi''(t)=f_{xx}h^2+2f_{xy}hk+f_{yy}k^2$, where Schwarz has been used. Taylor's formula for $\varphi$ between $0$ and $1$, $\varphi(1)=\varphi(0)+\varphi'(0)+\tfrac12\varphi''(\xi)$, is the one we want; the continuity of the second derivatives lets us replace $\xi$ with $0$ up to $o(|\mathbf h|^2)$. $\square$
+
+# esempi
+::: esempio Il termometro in tasca ¦ The thermometer in the pocket
+$T(x,y)=20+0{,}5x-0{,}1y^2$ in gradi, con $x$ e $y$ in metri. Si passa per $(2,3)$ con velocità $(1,\,0{,}5)$ metri al secondo.
+@ $T(x,y)=20+0.5x-0.1y^2$ in degrees, with $x$ and $y$ in metres. We pass through $(2,3)$ with velocity $(1,\,0.5)$ metres per second.
+**Il campo.** $\nabla T=(0{,}5,\,-0{,}2y)=(0{,}5,\,-0{,}6)$ gradi al metro.
+@ **The field.** $\nabla T=(0.5,\,-0.2y)=(0.5,\,-0.6)$ degrees per metre.
+**Il ritmo.** $0{,}5\cdot1-0{,}6\cdot0{,}5=0{,}2$ gradi al secondo: il termometro sale.
+@ **The rate.** $0.5\cdot1-0.6\cdot0.5=0.2$ degrees per second: the thermometer rises.
+**Se anche la sala si scalda.** Con $T(x,y,t)$ si aggiunge una terza strada, $\tfrac{\partial T}{\partial t}$. Meteorologi e fluidodinamici chiamano la somma derivata materiale: è il ritmo sentito da chi si muove con l'aria.
+@ **If the hall warms up too.** With $T(x,y,t)$ a third road is added, $\tfrac{\partial T}{\partial t}$. Meteorologists and fluid dynamicists call the sum the material derivative: it is the rate felt by whoever moves with the air.
+:::
+::: esempio Una pendenza senza ricavare y ¦ A slope without solving for y
+La curva $x^3+y^3=6xy$ passa per $(3,3)$. Qual è la tangente?
+@ The curve $x^3+y^3=6xy$ passes through $(3,3)$. What is the tangent?
+**La funzione.** $F=x^3+y^3-6xy$: $F_x=3x^2-6y=9$, $F_y=3y^2-6x=9$.
+@ **The function.** $F=x^3+y^3-6xy$: $F_x=3x^2-6y=9$, $F_y=3y^2-6x=9$.
+**La pendenza.** $y'=-\tfrac99=-1$: la tangente è $x+y=6$.
+@ **The slope.** $y'=-\tfrac99=-1$: the tangent is $x+y=6$.
+**Dove il metodo si ferma.** Nell'origine $F_x=F_y=0$: la curva si incrocia con sé stessa, e una tangente sola manca.
+@ **Where the method stops.** At the origin $F_x=F_y=0$: the curve crosses itself, and there is no single tangent.
+:::
+::: esempio Una seconda approssimazione ¦ A second approximation
+Approssimare $f=e^x\ln(1+y)$ vicino a $(0,0)$ fino al secondo ordine.
+@ Approximate $f=e^x\ln(1+y)$ near $(0,0)$ up to second order.
+**Le derivate.** $f_x=0$, $f_y=1$; $f_{xx}=0$, $f_{xy}=1$, $f_{yy}=-1$.
+@ **The derivatives.** $f_x=0$, $f_y=1$; $f_{xx}=0$, $f_{xy}=1$, $f_{yy}=-1$.
+**Il polinomio.** $y+xy-\tfrac{y^2}2$. È lo stesso che si ottiene moltiplicando $1+x$ per $y-\tfrac{y^2}2$ e scartando il terzo grado.
+@ **The polynomial.** $y+xy-\tfrac{y^2}2$. It is the same as multiplying $1+x$ by $y-\tfrac{y^2}2$ and discarding the third degree.
+**La prova.** In $(0{,}1;\,0{,}2)$ dà $0{,}2$; il valore vero è $0{,}2015$.
+@ **The check.** At $(0.1;\,0.2)$ it gives $0.2$; the true value is $0.2015$.
+:::
+Il programma usa la jacobiana per il metodo di Newton in due variabili: cerca dove il cerchio $x^2+y^2=4$ incontra l'iperbole $xy=1$.
+@ The program uses the Jacobian for Newton's method in two variables: it looks for where the circle $x^2+y^2=4$ meets the hyperbola $xy=1$.
+```python Newton con una matrice ¦ Newton with a matrix
+x, y = 2.0, 0.5
+for ⟦giro¦round_⟧ in range(1, 6):
+    F, G = x * x + y * y - 4, x * y - 1
+    a, b, c, d = 2 * x, 2 * y, y, x          # ⟦la jacobiana¦the Jacobian⟧
+    det = a * d - b * c
+    x -= (d * F - b * G) / det
+    y -= (a * G - c * F) / det
+    ⟦resto¦residual⟧ = abs(x * x + y * y - 4) + abs(x * y - 1)
+    print(f"{⟦giro¦round_⟧}  x = {x:.12f}  y = {y:.12f}  {⟦resto¦residual⟧:.0e}")
+>>> uscita
+1  x = 1.933333333333  y = 0.516666666667  6e-03
+2  x = 1.931852741096  y = 0.517637054822  5e-06
+3  x = 1.931851652579  y = 0.517638090204  3e-12
+4  x = 1.931851652578  y = 0.517638090205  4e-16
+5  x = 1.931851652578  y = 0.517638090205  2e-16
+```
+A ogni giro le due equazioni si sostituiscono con i loro piani tangenti e si risolve un sistema lineare. Le cifre giuste raddoppiano, come in una variabile.
+@ At every round the two equations are replaced by their tangent planes and a linear system is solved. The correct digits double, as in one variable.
+
+# errori
+::: errore Dimenticare una strada ¦ Forgetting a road
+Per $f(x,y)$ con $y=x^2$ la derivata totale è $f_x+2x\,f_y$. Scrivere soltanto $f_x$ tiene ferma $y$, che invece si muove con $x$.
+@ For $f(x,y)$ with $y=x^2$ the total derivative is $f_x+2x\,f_y$. Writing only $f_x$ keeps $y$ fixed, while it moves with $x$.
+:::
+::: errore Perdere il segno nella funzione implicita ¦ Losing the sign in the implicit function
+$y'=-\tfrac{F_x}{F_y}$: il segno meno viene dal portare un termine dall'altra parte. Per il cerchio $x^2+y^2=1$ si ottiene $-\tfrac xy$, che nel primo quadrante scende, come deve.
+@ $y'=-\tfrac{F_x}{F_y}$: the minus sign comes from moving a term to the other side. For the circle $x^2+y^2=1$ we obtain $-\tfrac xy$, which in the first quadrant goes down, as it must.
+:::
+::: errore Giudicare la curvatura dai soli assi ¦ Judging curvature from the axes alone
+$f_{xx}>0$ e $f_{yy}>0$ lasciano aperta la possibilità di una sella. Decide il determinante $f_{xx}f_{yy}-f_{xy}^2$.
+@ $f_{xx}>0$ and $f_{yy}>0$ leave open the possibility of a saddle. The determinant $f_{xx}f_{yy}-f_{xy}^2$ decides.
+:::
+
+# esercizi
+::: esercizio Una catena da due lati ¦ A chain from two sides [base]
+$z=x^2y$ con $x=\cos t$, $y=\sin t$. Calcola $\tfrac{dz}{dt}$ con la catena e controlla sostituendo prima.
+@ $z=x^2y$ with $x=\cos t$, $y=\sin t$. Calculate $\tfrac{dz}{dt}$ with the chain rule and check by substituting first.
+>>> soluzione
+**La catena.** $2xy(-\sin t)+x^2\cos t=-2\cos t\sin^2t+\cos^3t$.
+@ **The chain.** $2xy(-\sin t)+x^2\cos t=-2\cos t\sin^2t+\cos^3t$.
+---
+**Il controllo.** $z=\cos^2t\sin t$, con derivata $-2\cos t\sin^2t+\cos^3t$. Coincidono.
+@ **The check.** $z=\cos^2t\sin t$, with derivative $-2\cos t\sin^2t+\cos^3t$. They agree.
+:::
+::: esercizio Le quattro seconde ¦ The four second derivatives [base]
+Calcola l'hessiana di $f=x^3y+y^2$ e verifica Schwarz. Quanto vale in $(1,2)$?
+@ Calculate the Hessian of $f=x^3y+y^2$ and check Schwarz. What is it at $(1,2)$?
+>>> soluzione
+**Le prime.** $f_x=3x^2y$, $f_y=x^3+2y$.
+@ **The first ones.** $f_x=3x^2y$, $f_y=x^3+2y$.
+---
+**Le seconde.** $f_{xx}=6xy$, $f_{xy}=3x^2$, $f_{yx}=3x^2$, $f_{yy}=2$.
+@ **The second ones.** $f_{xx}=6xy$, $f_{xy}=3x^2$, $f_{yx}=3x^2$, $f_{yy}=2$.
+---
+**Nel punto.** $\begin{pmatrix}12&3\\3&2\end{pmatrix}$, con determinante $15$.
+@ **At the point.** $\begin{pmatrix}12&3\\3&2\end{pmatrix}$, with determinant $15$.
+:::
+::: esercizio Un gas che si scalda e si espande ¦ A gas that heats up and expands [medio]
+Per una mole di gas ideale $p=\tfrac{RT}V$. In un istante $T=300$ K cresce di $2$ K/s e $V=0{,}025$ m³ cresce di $10^{-4}$ m³/s. La pressione sale o scende? ($R=8{,}314$)
+@ For one mole of ideal gas $p=\tfrac{RT}V$. At an instant $T=300$ K grows by $2$ K/s and $V=0.025$ m³ grows by $10^{-4}$ m³/s. Does the pressure rise or fall? ($R=8.314$)
+>>> soluzione
+**Le due strade.** $p'=\tfrac RV\,T'-\tfrac{RT}{V^2}\,V'$.
+@ **The two roads.** $p'=\tfrac RV\,T'-\tfrac{RT}{V^2}\,V'$.
+---
+**I numeri.** $\tfrac{8{,}314}{0{,}025}\cdot2=665$ Pa/s; $\tfrac{8{,}314\cdot300}{0{,}000625}\cdot10^{-4}=399$ Pa/s.
+@ **The numbers.** $\tfrac{8.314}{0.025}\cdot2=665$ Pa/s; $\tfrac{8.314\cdot300}{0.000625}\cdot10^{-4}=399$ Pa/s.
+---
+**Il bilancio.** $p'=266$ Pa/s: sale, perché il riscaldamento prevale sull'espansione.
+@ **The balance.** $p'=266$ Pa/s: it rises, because heating prevails over expansion.
+:::
+::: esercizio Derivare in polari ¦ Differentiating in polar form [medio]
+Con $x=r\cos\theta$, $y=r\sin\theta$ esprimi $f_r$ e $\tfrac1rf_\theta$ con $f_x$ e $f_y$, e mostra che $f_r^2+\tfrac1{r^2}f_\theta^2=|\nabla f|^2$.
+@ With $x=r\cos\theta$, $y=r\sin\theta$ express $f_r$ and $\tfrac1rf_\theta$ by means of $f_x$ and $f_y$, and show that $f_r^2+\tfrac1{r^2}f_\theta^2=|\nabla f|^2$.
+>>> soluzione
+**La catena.** $f_r=f_x\cos\theta+f_y\sin\theta$; $f_\theta=-f_xr\sin\theta+f_yr\cos\theta$.
+@ **The chain.** $f_r=f_x\cos\theta+f_y\sin\theta$; $f_\theta=-f_xr\sin\theta+f_yr\cos\theta$.
+---
+**La lettura.** $f_r$ e $\tfrac1rf_\theta$ sono le componenti di $\nabla f$ lungo due direzioni perpendicolari, quella radiale e quella che gira.
+@ **The reading.** $f_r$ and $\tfrac1rf_\theta$ are the components of $\nabla f$ along two perpendicular directions, the radial one and the one that turns.
+---
+**La somma.** Elevando al quadrato i termini misti si cancellano e resta $f_x^2+f_y^2$. La lunghezza di un vettore è la stessa in ogni base ortonormale.
+@ **The sum.** Squaring, the mixed terms cancel and $f_x^2+f_y^2$ remains. The length of a vector is the same in every orthonormal basis.
+:::
+::: esercizio Onde che viaggiano ¦ Travelling waves [avanzato]
+Mostra che $u(x,t)=g(x-ct)+h(x+ct)$, con $g$ e $h$ lisce qualunque, risolve $u_{tt}=c^2u_{xx}$. Che cosa rappresentano i due pezzi?
+@ Show that $u(x,t)=g(x-ct)+h(x+ct)$, with $g$ and $h$ any smooth functions, solves $u_{tt}=c^2u_{xx}$. What do the two pieces represent?
+>>> soluzione
+**In x.** $u_x=g'+h'$, $u_{xx}=g''+h''$.
+@ **In x.** $u_x=g'+h'$, $u_{xx}=g''+h''$.
+---
+**In t.** Per la catena $u_t=-c\,g'+c\,h'$, $u_{tt}=c^2g''+c^2h''$. Coincide con $c^2u_{xx}$.
+@ **In t.** By the chain rule $u_t=-c\,g'+c\,h'$, $u_{tt}=c^2g''+c^2h''$. It coincides with $c^2u_{xx}$.
+---
+**Il significato.** $g(x-ct)$ è una forma che si sposta verso destra a velocità $c$ senza deformarsi, $h(x+ct)$ una che va a sinistra. È la soluzione generale dell'equazione della corda, trovata da d'Alembert nel 1747.
+@ **The meaning.** $g(x-ct)$ is a shape moving to the right at speed $c$ without deforming, $h(x+ct)$ one going to the left. It is the general solution of the equation of the string, found by d'Alembert in 1747.
+:::
+
+# domande
+::: domanda Contare le strade ¦ Counting the roads
+$w$ dipende da $x,y,z$, e ciascuna dipende da $s$ e $t$. Quanti termini ha $\tfrac{\partial w}{\partial s}$?
+@ $w$ depends on $x,y,z$, and each depends on $s$ and $t$. How many terms does $\tfrac{\partial w}{\partial s}$ have?
+( ) Due. | Sono le variabili finali, $s$ e $t$; i termini corrispondono alle intermedie.
+@ Two. | Those are the final variables, $s$ and $t$; the terms correspond to the intermediate ones.
+(x) Tre. | Uno per ogni variabile intermedia attraverso cui $s$ agisce.
+@ Three. | One for each intermediate variable through which $s$ acts.
+( ) Sei. | Sono le strade in totale, contando anche quelle di $t$.
+@ Six. | Those are the roads in total, counting also those of $t$.
+:::
+::: domanda Il teorema di Schwarz ¦ Schwarz's theorem
+Uno studente calcola $f_{xy}=2x$ e $f_{yx}=2y$ per un polinomio. Che cosa si conclude?
+@ A student calculates $f_{xy}=2x$ and $f_{yx}=2y$ for a polynomial. What do we conclude?
+( ) Il polinomio viola il teorema. | I polinomi hanno derivate di ogni ordine continue.
+@ The polynomial violates the theorem. | Polynomials have continuous derivatives of every order.
+(x) C'è un errore nei conti. | Le due miste devono coincidere: il confronto è un controllo gratuito.
+@ There is an error in the calculations. | The two mixed derivatives must coincide: the comparison is a free check.
+( ) Vanno bene entrambe, dipende dall'ordine. | Per funzioni così regolari l'ordine è irrilevante.
+@ Both are fine, it depends on the order. | For functions this regular the order is irrelevant.
+:::
+::: domanda Dove la curva è verticale ¦ Where the curve is vertical
+Per la curva $F(x,y)=0$, in un punto $F_y=0$ e $F_x\neq0$. Allora:
+@ For the curve $F(x,y)=0$, at a point $F_y=0$ and $F_x\neq0$. Then:
+( ) La curva ha una tangente orizzontale. | Succede quando è $F_x$ a essere zero.
+@ The curve has a horizontal tangent. | That happens when it is $F_x$ that is zero.
+( ) Vicino al punto la curva manca. | Il punto è regolare: basta scambiare i ruoli delle variabili.
+@ Near the point there is no curve. | The point is regular: it is enough to swap the roles of the variables.
+(x) La tangente è verticale, e conviene pensare $x$ come funzione di $y$. | Il gradiente è orizzontale, e la curva gli è perpendicolare.
+@ The tangent is vertical, and it is better to think of $x$ as a function of $y$. | The gradient is horizontal, and the curve is perpendicular to it.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Catena: si moltiplica lungo ogni strada e si somma fra le strade.
+@ Chain: multiply along every road and add over the roads.
+- Una curva $F=0$ ha pendenza $-\tfrac{F_x}{F_y}$, anche quando $y$ è impossibile da ricavare.
+@ A curve $F=0$ has slope $-\tfrac{F_x}{F_y}$, even when $y$ is impossible to solve for.
+- Le derivate miste coincidono, e l'hessiana è una matrice simmetrica.
+@ The mixed derivatives coincide, and the Hessian is a symmetric matrix.
+- Al secondo ordine una funzione è un numero, un gradiente e una forma quadratica.
+@ At second order a function is a number, a gradient and a quadratic form.
+:::
+**Prima di questa lezione**: [Un piano che tocca la superficie](unit:funzioni-di-piu-variabili-2). Per le forme quadratiche: [Colline, valli e selle](unit:teorema-spettrale-e-forme-quadratiche-1).
+@ **Before this lesson**: [A plane touching the surface](unit:funzioni-di-piu-variabili-2). For quadratic forms: [Hills, valleys and saddles](unit:teorema-spettrale-e-forme-quadratiche-1).
+**Dopo questa lezione**: [Errori, reti, temperature](unit:funzioni-di-piu-variabili-4).
+@ **After this lesson**: [Errors, networks, temperatures](unit:funzioni-di-piu-variabili-4).
+**Per approfondire**: J. H. Hubbard e B. B. Hubbard, *Vector Calculus, Linear Algebra, and Differential Forms*, i capitoli 1 e 2; H. B. Callen, *Thermodynamics*, sulle relazioni di Maxwell.
+@ **Further reading**: J. H. Hubbard and B. B. Hubbard, *Vector Calculus, Linear Algebra, and Differential Forms*, chapters 1 and 2; H. B. Callen, *Thermodynamics*, on Maxwell's relations.

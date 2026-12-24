@@ -1,0 +1,20 @@
+{
+ "Il gradiente sulla mappa": "The gradient on the map",
+ "un minimo: il terreno sale in ogni direzione": "a minimum: the terrain rises in every direction",
+ "un massimo: il terreno scende in ogni direzione": "a maximum: the terrain falls in every direction",
+ "una sella: sale in certe direzioni e scende in altre": "a saddle: it rises in some directions and falls in others",
+ "punto x": "point x",
+ "punto y": "point y",
+ "punto forte": null,
+ "In ({0}; {1})": "At ({0}; {1})",
+ "valore f": "value f",
+ "derivata parziale in x": "partial derivative in x",
+ "derivata parziale in y": "partial derivative in y",
+ "lunghezza del gradiente": "length of the gradient",
+ "pendenza nella direzione scelta": "slope in the chosen direction",
+ "isolinea viva": null,
+ "{0} il gradiente è quasi zero: {1}.": "{0} the gradient is almost zero: {1}.",
+ "il criterio delle derivate seconde tace": "the second derivative test is silent",
+ "{0} la salita più ripida va verso {1}° con pendenza {2}, perpendicolare alla curva di livello.": "{0} the steepest climb goes towards {1}° with slope {2}, perpendicular to the level curve.",
+ "!direzione": "direction"
+}

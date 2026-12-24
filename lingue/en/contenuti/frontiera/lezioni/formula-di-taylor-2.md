@@ -40,7 +40,7 @@ The first term left out is $\tfrac{x^5}{120}$, and $\left(\tfrac12\right)^5=\tfr
 :::
 
 ::: laboratorio funzioni
-{"vista":"taylor","f":"sin(x)","x":[-3,3],"y":[-1.6,1.6],"c":0,"grado":3,"punto":1,"scelte":[{"nome":"sin x","f":"sin(x)","x":[-3,3],"y":[-1.6,1.6],"c":0,"grado":3,"punto":1},{"nome":"eˣ","f":"exp(x)","x":[-3,3],"y":[-2,12],"c":0,"grado":3,"punto":1},{"nome":"√x attorno a 4","f":"sqrt(x)","x":[0,9],"y":[-0.2,3.4],"c":4,"grado":2,"punto":5}]}
+{"vista":"taylor","f":"sin(x)","x":[-3,3],"y":[-1.6,1.6],"c":0,"grado":3,"punto":1,"scelte":[{"nome":"sin x","f":"sin(x)","x":[-3,3],"y":[-1.6,1.6],"c":0,"grado":3,"punto":1},{"nome":"eˣ","f":"exp(x)","x":[-3,3],"y":[-2,12],"c":0,"grado":3,"punto":1},{"nome":"⟦√x attorno a 4¦√x around 4⟧","f":"sqrt(x)","x":[0,9],"y":[-0.2,3.4],"c":4,"grado":2,"punto":5}]}
 ---
 Keep degree $3$ and move the point from $1$ to $0.5$ and to $0.25$: by how much is the error divided each time? Then stay at $1$ and raise the degree two at a time. In the root compare the error at $5$ and at $3$: same distance from the centre, different errors.
 :::

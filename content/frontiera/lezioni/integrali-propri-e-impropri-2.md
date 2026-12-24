@@ -42,7 +42,7 @@ Finché $f$ è positiva si continua ad aggiungere, anche se sempre meno. Superat
 :::
 
 ::: laboratorio funzioni
-{"vista":"studio","f":"2*x-x^2/2","x":[0,5],"c":1,"scelte":[{"nome":"area sotto 2 − t","f":"2*x-x^2/2","x":[0,5],"c":1},{"nome":"area sotto sin t","f":"1-cos(x)","x":[0,9.42],"c":1.5},{"nome":"area sotto 1/t, da 1","f":"ln(x)","x":[0.2,6],"c":1}]}
+{"vista":"studio","f":"2*x-x^2/2","x":[0,5],"c":1,"scelte":[{"nome":"⟦area sotto 2 − t¦area under 2 − t⟧","f":"2*x-x^2/2","x":[0,5],"c":1},{"nome":"⟦area sotto sin t¦area under sin t⟧","f":"1-cos(x)","x":[0,9.42],"c":1.5},{"nome":"⟦area sotto 1/t, da 1¦area under 1/t, from 1⟧","f":"ln(x)","x":[0.2,6],"c":1}]}
 ---
 Sopra c'è l'area accumulata $A(x)$, sotto la sua derivata, cioè la curva di partenza. Sposta il punto e verifica le tre corrispondenze: dove la curva di sotto è positiva quella di sopra sale; dove si annulla c'è un estremo; dove è più alta, quella di sopra è più ripida.
 :::

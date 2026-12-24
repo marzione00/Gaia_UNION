@@ -42,7 +42,7 @@ As long as $f$ is positive we keep adding, even if less and less. Past $x=2$ we 
 :::
 
 ::: laboratorio funzioni
-{"vista":"studio","f":"2*x-x^2/2","x":[0,5],"c":1,"scelte":[{"nome":"area sotto 2 − t","f":"2*x-x^2/2","x":[0,5],"c":1},{"nome":"area sotto sin t","f":"1-cos(x)","x":[0,9.42],"c":1.5},{"nome":"area sotto 1/t, da 1","f":"ln(x)","x":[0.2,6],"c":1}]}
+{"vista":"studio","f":"2*x-x^2/2","x":[0,5],"c":1,"scelte":[{"nome":"⟦area sotto 2 − t¦area under 2 − t⟧","f":"2*x-x^2/2","x":[0,5],"c":1},{"nome":"⟦area sotto sin t¦area under sin t⟧","f":"1-cos(x)","x":[0,9.42],"c":1.5},{"nome":"⟦area sotto 1/t, da 1¦area under 1/t, from 1⟧","f":"ln(x)","x":[0.2,6],"c":1}]}
 ---
 Above is the accumulated area $A(x)$, below its derivative, that is the starting curve. Move the point and check the three correspondences: where the lower curve is positive the upper one rises; where it vanishes there is an extremum; where it is highest, the upper one is steepest.
 :::

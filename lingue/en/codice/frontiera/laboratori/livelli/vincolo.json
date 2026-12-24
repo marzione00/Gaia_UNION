@@ -1,0 +1,11 @@
+{
+ "Massimi e minimi con un vincolo": "Maxima and minima with a constraint",
+ "posizione sul vincolo": "position on the constraint",
+ "quota f nel punto": "height f at the point",
+ "angolo fra le rette dei gradienti": "angle between the lines of the gradients",
+ "moltiplicatore λ": "multiplier λ",
+ "isolinea viva": null,
+ "punto forte": null,
+ "I due gradienti sono sulla stessa retta: qui la quota, {0}, è ferma lungo il vincolo.": "The two gradients are on the same line: here the height, {0}, is stationary along the constraint.",
+ "La quota è {0}. I gradienti formano un angolo di {1}°: spostandosi sul vincolo la quota cambia ancora.": "The height is {0}. The gradients form an angle of {1}°: moving along the constraint the height still changes."
+}

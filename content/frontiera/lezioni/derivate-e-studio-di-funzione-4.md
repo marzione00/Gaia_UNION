@@ -40,7 +40,7 @@ $f'(x)=2(x-1)$, quindi la distanza da $1$ si moltiplica per $1-2\eta=-1{,}1$: ca
 :::
 
 ::: laboratorio funzioni
-{"vista":"studio","f":"2*pi*x^2+660/x","x":[1.5,7],"y":[200,520],"c":2.5,"scelte":[{"nome":"metallo della lattina","f":"2*pi*x^2+660/x","x":[1.5,7],"y":[200,520],"c":2.5},{"nome":"due valli","f":"x^4/4-x^3/3-x^2+1","x":[-1.9,2.9],"c":-1.5}]}
+{"vista":"studio","f":"2*pi*x^2+660/x","x":[1.5,7],"y":[200,520],"c":2.5,"scelte":[{"nome":"⟦metallo della lattina¦metal of the can⟧","f":"2*pi*x^2+660/x","x":[1.5,7],"y":[200,520],"c":2.5},{"nome":"⟦due valli¦two valleys⟧","f":"x^4/4-x^3/3-x^2+1","x":[-1.9,2.9],"c":-1.5}]}
 ---
 La prima curva è la superficie della lattina in funzione del raggio, in centimetri. Trova il raggio migliore e guarda quanto cambia la superficie se lo sbagli di mezzo centimetro. Nella seconda ci sono due valli: partendo da $-1{,}5$ e scendendo sempre, in quale si finisce? È la più profonda?
 :::

@@ -1014,7 +1014,7 @@ def regimi(en):
         items=[
             *P.assi(-0.15, 9.1, -0.95, 1.15),
             P.curva(lambda t: math.exp(-0.25 * t), 0, 9, c='muted', w=1.5, dash=True, parte='a'),
-            P.curva(lambda t: -math.exp(-0.25 * t), 0, 9, c='muted', w=1.5, dash=True, parte='a'),
+            P.curva(lambda t: -math.exp(-0.25 * t), 0, 5.4, c='muted', w=1.5, dash=True, parte='a'),
             P.curva(poco, 0, 9, c='force', w=3, passi=160, parte='a'),
             P.curva(molto, 0, 9, c='force3', w=3, parte='c'),
             P.curva(critico, 0, 9, c='force2', w=3, parte='b'),
@@ -1062,3 +1062,186 @@ def epidemia(en):
             P.testo(cima[0], 0, T(en, 'picco', 'peak'), c='accent', size=14.5, dy=22, parte='p'),
         ],
     )
+
+
+def _livello(f, valore, x, y, nx=60, ny=44):
+    """I tratti della curva f = valore nella finestra, cella per cella, riuniti in spezzate."""
+    dx, dy = (x[1] - x[0]) / nx, (y[1] - y[0]) / ny
+    vicini = {}
+    for i in range(nx):
+        for j in range(ny):
+            a, b = x[0] + i * dx, y[0] + j * dy
+            lati = [
+                ((a, b), (a + dx, b)),
+                ((a + dx, b), (a + dx, b + dy)),
+                ((a, b + dy), (a + dx, b + dy)),
+                ((a, b), (a, b + dy)),
+            ]
+            incroci = []
+            for p, q in lati:
+                u, v = f(*p) - valore, f(*q) - valore
+                if (u < 0) != (v < 0):
+                    t = u / (u - v)
+                    incroci.append((round(p[0] + t * (q[0] - p[0]), 6), round(p[1] + t * (q[1] - p[1]), 6)))
+            if len(incroci) >= 2:
+                vicini.setdefault(incroci[0], []).append(incroci[1])
+                vicini.setdefault(incroci[1], []).append(incroci[0])
+    spezzate = []
+    while vicini:
+        capo = next((p for p, altri in vicini.items() if len(altri) == 1), next(iter(vicini)))
+        via = [capo]
+        while vicini.get(via[-1]):
+            qui = via[-1]
+            dopo = vicini[qui].pop()
+            vicini[dopo].remove(qui)
+            if not vicini[qui]:
+                del vicini[qui]
+            via.append(dopo)
+        vicini.pop(via[-1], None)
+        if len(via) > 1:
+            spezzate.append(via)
+    return spezzate
+
+
+def _livelli(P, f, valori, x, y, **stile):
+    return [P.spezzata(via, **stile) for v in valori for via in _livello(f, v, x, y)]
+
+
+@fig
+def mappa(en):
+    """Le curve di livello di una conca, il gradiente perpendicolare e una direzione qualunque."""
+    P = Piano(206, 128, 62)
+    f = lambda x, y: x * x / 2 + y * y
+    x, y = (-3.2, 3.2), (-1.95, 1.95)
+    a, b = 1.5, 0.75
+    g = (a, 2 * b)
+    norma = math.hypot(*g)
+    v = (g[0] / norma * 1.05, g[1] / norma * 1.05)
+    t = (-g[1] / norma, g[0] / norma)
+    return dict(
+        w=412,
+        h=256,
+        items=[
+            *_livelli(P, f, (0.2, 0.7, 2.6, 3.8), x, y, c='muted', w=1.7, parte='l'),
+            *_livelli(P, f, (f(a, b),), x, y, c='force3', w=3, parte='l'),
+            P.linea(a - 1.1 * t[0], b - 1.1 * t[1], a + 1.1 * t[0], b + 1.1 * t[1], c='muted', w=1.5, dash=True),
+            P.freccia(a, b, a + v[0], b + v[1], c='force', w=3.6, parte='g'),
+            P.freccia(a, b, a + 0.98, b - 0.2, c='force2', w=3.2, parte='u'),
+            P.punto(a, b, c='accent', r=6),
+            P.testo(a + v[0], b + v[1], '∇f', c='force', size=19, dx=14, dy=-4, parte='g'),
+            P.testo(a + 0.98, b - 0.2, 'u', c='force2', size=19, dx=14, dy=8, v=True, parte='u'),
+            P.testo(0, 0, T(en, 'fondo', 'bottom'), c='muted', size=14, dy=5),
+            P.testo(0, 1.385, 'f = c', c='force3', size=15, parte='l'),
+        ],
+    )
+
+
+@fig
+def tangente(en):
+    """Una superficie a cupola tagliata lungo le due direzioni, e il piano che la tocca in un punto."""
+    f = lambda x, y: 1.9 - 0.32 * x * x - 0.26 * y * y
+
+    def P(x, y, z):
+        return [round(196 + 74 * x - 46 * y, 1), round(214 + 24 * x + 30 * y - 74 * z, 1)]
+
+    x0, y0 = 0.55, 0.45
+    fx, fy = -0.64 * x0, -0.52 * y0
+    piano = lambda x, y: f(x0, y0) + fx * (x - x0) + fy * (y - y0)
+    lato = [k / 20 * 1.5 for k in range(-20, 21)]
+    it = []
+    for k in range(-3, 4):
+        s = k / 2
+        it.append(dict(t='poly', pts=[P(x, s, f(x, s)) for x in lato], c='muted', w=1.3, parte='z'))
+        it.append(dict(t='poly', pts=[P(s, y, f(s, y)) for y in lato], c='muted', w=1.3, parte='z'))
+    m = 0.95
+    angoli = [(x0 - m, y0 - m), (x0 + m, y0 - m), (x0 + m, y0 + m), (x0 - m, y0 + m)]
+    it += [
+        dict(t='poly', pts=[P(x, y0, f(x, y0)) for x in lato], c='force', w=3, parte='x'),
+        dict(t='poly', pts=[P(x0, y, f(x0, y)) for y in lato], c='force2', w=3, parte='y'),
+        dict(t='poly', pts=[P(x, y, piano(x, y)) for x, y in angoli], close=True, c='force3', w=2.6, parte='p'),
+        dict(
+            t='line',
+            p=[*P(x0 - m, y0, piano(x0 - m, y0)), *P(x0 + m, y0, piano(x0 + m, y0))],
+            c='force',
+            w=2,
+            dash=True,
+            parte='x',
+        ),
+        dict(
+            t='line',
+            p=[*P(x0, y0 - m, piano(x0, y0 - m)), *P(x0, y0 + m, piano(x0, y0 + m))],
+            c='force2',
+            w=2,
+            dash=True,
+            parte='y',
+        ),
+        dict(t='circle', p=[*P(x0, y0, f(x0, y0)), 6], c='accent'),
+        dict(t='text', p=[356, 92], s=T(en, 'piano', 'plane'), c='force3', size=16, parte='p'),
+        dict(t='text', p=[310, 198], s='f', sub='x', c='force', size=19, parte='x'),
+        dict(t='text', p=[146, 200], s='f', sub='y', c='force2', size=19, parte='y'),
+    ]
+    return dict(w=412, h=262, items=it)
+
+
+def _nodo(x, y, s, c, parte=None, largo=46):
+    """Una casella con una scritta al centro, per i disegni di grandezze che dipendono una dall'altra."""
+    legata = dict(parte=parte) if parte else {}
+    return [
+        dict(t='rect', p=[x - largo / 2, y - 20, largo, 40], c='body', r=9, **legata),
+        dict(t='text', p=[x, y + 6], s=s, c=c, size=19, i=True, **legata),
+    ]
+
+
+@fig
+def strade(en):
+    """Le due strade per cui una variazione di t arriva a z."""
+    return dict(
+        w=412,
+        h=212,
+        items=[
+            dict(t='arrow', p=[74, 92, 176, 52], c='force', w=3, parte='a'),
+            dict(t='arrow', p=[234, 52, 336, 92], c='force', w=3, parte='a'),
+            dict(t='arrow', p=[74, 120, 176, 160], c='force2', w=3, parte='b'),
+            dict(t='arrow', p=[234, 160, 336, 120], c='force2', w=3, parte='b'),
+            *_nodo(46, 106, 't', 'ax'),
+            *_nodo(205, 44, 'x', 'force', 'a'),
+            *_nodo(205, 168, 'y', 'force2', 'b'),
+            *_nodo(366, 106, 'z', 'ax'),
+            dict(t='text', p=[108, 56], s='dx/dt', c='force', size=16, parte='a'),
+            dict(t='text', p=[306, 56], s='∂z/∂x', c='force', size=16, parte='a'),
+            dict(t='text', p=[108, 168], s='dy/dt', c='force2', size=16, parte='b'),
+            dict(t='text', p=[306, 168], s='∂z/∂y', c='force2', size=16, parte='b'),
+        ],
+    )
+
+
+@fig
+def ritroso(en):
+    """Un neurone: in alto il calcolo in avanti, in basso le derivate che tornano indietro."""
+    nodi = ((44, 'w'), (152, 'z'), (260, 'a'), (368, 'E'))
+    it = []
+    for (x0, _), (x1, _) in zip(nodi, nodi[1:], strict=False):
+        it.append(dict(t='arrow', p=[x0 + 28, 62, x1 - 28, 62], c='force2', w=3, parte='a'))
+        it.append(dict(t='arrow', p=[x1 - 28, 158, x0 + 28, 158], c='force', w=3, parte='r'))
+    for x, s in nodi:
+        it += _nodo(x, 62, s, 'force2', 'a')
+        it += _nodo(x, 158, s + '̄' if s != 'E' else '1', 'force', 'r')
+    it += [
+        dict(
+            t='text', p=[206, 24], s=T(en, 'avanti: i valori', 'forwards: the values'), c='force2', size=15.5, parte='a'
+        ),
+        dict(
+            t='text',
+            p=[206, 206],
+            s=T(en, 'indietro: le derivate di E', 'backwards: the derivatives of E'),
+            c='force',
+            size=15.5,
+            parte='r',
+        ),
+        dict(t='text', p=[98, 50], s='x', c='force2', size=15, i=True, parte='a'),
+        dict(t='text', p=[206, 50], s='σ', c='force2', size=15, i=True, parte='a'),
+        dict(t='text', p=[98, 146], s='x', c='force', size=15, i=True, parte='r'),
+        dict(t='text', p=[206, 146], s='σ′', c='force', size=15, i=True, parte='r'),
+        dict(t='text', p=[314, 146], s='2(a−t)', c='force', size=14, parte='r'),
+    ]
+    return dict(w=412, h=220, items=it)

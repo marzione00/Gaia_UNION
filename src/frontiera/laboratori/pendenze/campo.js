@@ -1,7 +1,7 @@
 /** Il campo delle pendenze di y' = f(x, y): un trattino in ogni punto, la soluzione che li segue, i passi di Eulero. */
 import { eulero, inTeX, traiettoria } from '../../analisi.js';
 import { numero } from '../../calcolo.js';
-import { casella } from '../comune.js';
+import { casella, fraEstremi } from '../comune.js';
 import { Piano } from '../piano.js';
 
 export const titolo = 'Il campo delle pendenze';
@@ -39,20 +39,12 @@ export function apri(q) {
     let { x0, y0, h } = conf,
         conEulero = conf.eulero;
     const corsaX = q.corsa('punto di partenza x₀', x0, {
-            min: 0,
-            max: 1,
-            passo: 0.01,
-            da: k => conf.x[0] + k * (conf.x[1] - conf.x[0]),
-            a: x => (x - conf.x[0]) / (conf.x[1] - conf.x[0]),
+            ...fraEstremi(() => conf.x),
             scritto: n3,
             al: v => (x0 = v)
         }),
         corsaY = q.corsa('valore di partenza y₀', y0, {
-            min: 0,
-            max: 1,
-            passo: 0.01,
-            da: k => conf.y[0] + k * (conf.y[1] - conf.y[0]),
-            a: y => (y - conf.y[0]) / (conf.y[1] - conf.y[0]),
+            ...fraEstremi(() => conf.y),
             scritto: n3,
             al: v => (y0 = v)
         }),

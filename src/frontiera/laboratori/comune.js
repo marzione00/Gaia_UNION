@@ -116,6 +116,14 @@ export function corsa(nome, valore, { min, max, passo = 1, da = x => x, a = x =>
 }
 /** La scala di un cursore che si muove per potenze di dieci. */
 export const PER_POTENZE = { da: x => 10 ** x, a: x => Math.log10(x) };
+/** La scala di un cursore che va da un estremo all'altro di un intervallo che può cambiare: `estremi()` lo dice ogni volta. */
+export const fraEstremi = (estremi, passo = 0.01) => ({
+    min: 0,
+    max: 1,
+    passo,
+    da: k => estremi()[0] + k * (estremi()[1] - estremi()[0]),
+    a: v => (v - estremi()[0]) / (estremi()[1] - estremi()[0])
+});
 /** Un elenco di grandezze con il loro valore: si riscrive con coppie [nome, valore]. */
 export function elenco() {
     const nodo = el('dl', { class: 'lab-somme' });

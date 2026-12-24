@@ -41,7 +41,7 @@ The terms are $\tfrac{2^n}n$ with alternating sign: $2$, $2$, $2.7$, $4$, $6.4$,
 :::
 
 ::: laboratorio funzioni
-{"vista":"taylor","f":"ln(1+x)","x":[-0.95,2.5],"y":[-3,3],"c":0,"grado":4,"punto":0.5,"scelte":[{"nome":"ln(1 + x)","f":"ln(1+x)","x":[-0.95,2.5],"y":[-3,3],"c":0,"grado":4,"punto":0.5},{"nome":"1/(1 − x)","f":"1/(1-x)","x":[-2.5,0.9],"y":[-2,6],"c":0,"grado":4,"punto":-0.5},{"nome":"1/(1 − x), centro −1","f":"1/(1-x)","x":[-3.5,0.9],"y":[-2,6],"c":-1,"grado":4,"punto":-2},{"nome":"eˣ","f":"exp(x)","x":[-4,3],"y":[-3,12],"c":0,"grado":4,"punto":-2}]}
+{"vista":"taylor","f":"ln(1+x)","x":[-0.95,2.5],"y":[-3,3],"c":0,"grado":4,"punto":0.5,"scelte":[{"nome":"ln(1 + x)","f":"ln(1+x)","x":[-0.95,2.5],"y":[-3,3],"c":0,"grado":4,"punto":0.5},{"nome":"1/(1 − x)","f":"1/(1-x)","x":[-2.5,0.9],"y":[-2,6],"c":0,"grado":4,"punto":-0.5},{"nome":"⟦1/(1 − x), centro −1¦1/(1 − x), centre −1⟧","f":"1/(1-x)","x":[-3.5,0.9],"y":[-2,6],"c":-1,"grado":4,"punto":-2},{"nome":"eˣ","f":"exp(x)","x":[-4,3],"y":[-3,12],"c":0,"grado":4,"punto":-2}]}
 ---
 Raise the degree and watch where the polynomial leaves the curve. For the logarithm the parting stops around $x=1$. Then compare $\tfrac1{1-x}$ with the two centres: by how much does the good zone widen on moving to $-1$?
 :::
