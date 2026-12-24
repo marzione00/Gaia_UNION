@@ -2,6 +2,9 @@
  * ospita, che cosa si impara e il modulo che lo apre. Un
  * laboratorio si carica quando serve. */
 export const LABORATORI = {
+    successioni: { nome: 'Successioni e somme', galassia: 'matematica', stazione: 'successioni-e-serie-numeriche', testo: 'Stringi una fascia attorno a un limite e trova l’indice da cui nessun termine ne esce più.', apri: () => import('./successioni.js') },
+    funzioni: { nome: 'Funzioni da vicino', galassia: 'matematica', stazione: 'limiti-e-continuita', testo: 'La stessa curva con sei strumenti: limiti, secanti, derivata, polinomi di Taylor, aree e aree senza fine.', apri: () => import('./funzioni.js') },
+    fourier: { nome: 'Armoniche', galassia: 'matematica', stazione: 'serie-di-potenze-e-di-fourier', testo: 'Ricostruisci un’onda sommando seni e coseni e guarda quanta energia raccoglie ogni armonica.', apri: () => import('./fourier.js') },
     gauss: { nome: 'Eliminazione di Gauss', galassia: 'matematica', stazione: 'sistemi-lineari', testo: 'Risolvi un sistema una mossa alla volta e guarda le rette che cambiano mentre il punto comune resta.', apri: () => import('./gauss.js') },
     trasformazioni: { nome: 'Trasformazioni del piano', galassia: 'matematica', stazione: 'applicazioni-lineari', testo: 'Scegli una matrice e guarda che cosa fa alla griglia, alle aree e al verso di una figura.', apri: () => import('./trasformazioni.js') },
     minimi: { nome: 'Minimi quadrati', galassia: 'matematica', stazione: 'ortogonalita-e-minimi-quadrati', testo: 'Sposta una retta fra i punti e rendi più piccola possibile la somma dei quadrati degli scarti.', apri: () => import('./minimi.js') },

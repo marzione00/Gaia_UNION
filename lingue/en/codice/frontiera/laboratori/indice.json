@@ -28,5 +28,11 @@
  "Medie di molti": "Means of many",
  "Segui la media di molte estrazioni mentre si assesta e scopri la forma che prendono mille medie.": "Follow the mean of many draws as it settles and discover the shape that a thousand means take.",
  "Entropia": "Entropy",
- "Sposta i pesi dei simboli, misura la sorpresa media in bit e guarda nascere il codice più corto.": "Move the weights of the symbols, measure the mean surprise in bits and watch the shortest code take shape."
+ "Sposta i pesi dei simboli, misura la sorpresa media in bit e guarda nascere il codice più corto.": "Move the weights of the symbols, measure the mean surprise in bits and watch the shortest code take shape.",
+ "Successioni e somme": "Sequences and sums",
+ "Stringi una fascia attorno a un limite e trova l’indice da cui nessun termine ne esce più.": "Tighten a band around a limit and find the index after which no term leaves it.",
+ "Funzioni da vicino": "Functions up close",
+ "La stessa curva con sei strumenti: limiti, secanti, derivata, polinomi di Taylor, aree e aree senza fine.": "The same curve with six tools: limits, secants, the derivative, Taylor polynomials, areas and endless areas.",
+ "Armoniche": "Harmonics",
+ "Ricostruisci un’onda sommando seni e coseni e guarda quanta energia raccoglie ogni armonica.": "Rebuild a wave by adding sines and cosines and see how much energy each harmonic collects."
 }
