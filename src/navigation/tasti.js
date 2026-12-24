@@ -10,7 +10,7 @@ export const KEY_PLACES = Object.freeze({
     galassia: 'Mappa della galassia', sistema: 'Vista del sistema', orbita: 'Orbita del pianeta', superficie: 'Stazione sulla superficie',
     piedi: 'Esplorazione a piedi', rover: 'Alla guida del rover', mappa: 'Mappa della zona', volo: 'Volo della nave', carta: 'Carta del pianeta',
     incrociatore: 'Comando dell’incrociatore', attracco: 'Attracco a una stazione', porto: 'Attracco a un porto polare', shuttle: 'Volo dello shuttle',
-    pagina: 'Pagine di testo', terminale: 'Console delle simulazioni'
+    frontiera: 'Ammasso e galassie della frontiera', pagina: 'Pagine di testo', terminale: 'Console delle simulazioni'
 });
 
 /** Each entry: the keys, what they do, and the id of the button that does the same (null when there is none). */
@@ -63,6 +63,10 @@ export const KEYS = Object.freeze({
         [['Esc'], 'sgancia e riparte', 'dock-leave']
     ],
     shuttle: [[['Esc'], 'aspetta: lo shuttle vola da solo', null]],
+    frontiera: [
+        [['←', '→', '↑', '↓'], 'ruotano la vista', null], [['+', '−'], 'avvicinano e allontanano la vista', null], [['Home'], 'riporta la vista all’inizio', null],
+        [['Esc'], 'risale: stazione, galassia, ammasso, sito', null]
+    ],
     pagina: [[['↑', '↓'], 'scorrono la pagina', null], [['PagSu', 'PagGiù'], 'scorrono di una schermata', null], [['Esc'], 'torna alla vista da cui è stata aperta la pagina', 'back-page']],
     // The console of the simulations (2.1.0): everything is typed, so here the keys are letters and words.
     terminale: [
@@ -100,6 +104,7 @@ export function keyPlace(S) {
         return 'incrociatore';
     }
     if (S.scene === 'terminale') return 'terminale';
+    if (S.scene === 'frontiera' && !S.frontiera?.lezione && !S.frontiera?.lab && !S.frontiera?.vista) return 'frontiera';
     if (S.scene === 'orbit') return 'orbita';
     if (S.scene === 'surface') {
         if (S.flight) return S.chart ? 'carta' : 'volo';

@@ -1479,5 +1479,17 @@
  "{0} tappe · lette {1}": "{0} stages · {1} read",
  "Salvataggio attivo in questo browser.": "Your work is saved in this browser.",
  "Itinerari fra pianeti diversi": "Itineraries across planets",
- "Le unità per area, nell’ordine di studio; la barra dice quanto ne hai fatto.": "The units by area, in study order; the bar shows how much you have done."
+ "Le unità per area, nell’ordine di studio; la barra dice quanto ne hai fatto.": "The units by area, in study order; the bar shows how much you have done.",
+ "FRONTIERA": "FRONTIER",
+ "Lezione di frontiera": "Frontier lesson",
+ "la lezione": "the lesson",
+ "Frontiera": "Frontier",
+ "Lezione mancante: ": "Missing lesson: ",
+ "GAIA frontiera:": null,
+ "La frontiera non si è caricata. Riprova.": "The frontier did not load. Try again.",
+ "Laboratori di frontiera: autovettori, ricorsione, automi, macchina di Turing, circuiti quantistici": "Frontier labs: eigenvectors, recursion, automata, Turing machine, quantum circuits",
+ "università": "university",
+ "Continua ad allontanarti per vedere l’ammasso, con le galassie della frontiera.": "Keep zooming out to see the cluster, with the galaxies of the frontier.",
+ "gaia": null,
+ "Rotta verso la frontiera…": "Course for the frontier…"
 }

@@ -43,6 +43,7 @@ Dalla 3.0.0 il sito è in italiano e, all'indirizzo `en/`, in inglese. I sorgent
 | Gaia | Sei nuove sezioni trasversali con ipotesi, formule, protocollo e limiti |
 | Verifiche | 40 quesiti interattivi originali di Funzioni, spiegazioni e alternative errate; gli altri quesiti rimangono nella fonte PDF |
 | Laboratori | Daisyworld e sei laboratori matematici collegati ai motori precedenti |
+| Frontiera (università) | Cinque galassie oltre il catalogo, con 128 stazioni in programma: 12 sono pronte, con 48 lezioni e nove laboratori, in italiano e in inglese; l'algebra lineare è completa. Guida in `docs/FRONTIERA.md`, termini in `docs/GLOSSARIO_FRONTIERA.md` |
 | Fisica, chimica, biologia | 40 unità di fisica, 15 delle quali di astrofisica, 25 di chimica e 35 di biologia, orientate all'astrobiologia; ogni unità ha un percorso guidato e un capitolo del libro |
 
 **“Piattaforma integrata” non significa cento corsi terminati.** Il catalogo dichiara la disponibilità reale di ogni unità. La matematica non ancora rielaborata sul web si apre nella fonte originale, non in una lezione generica sostitutiva.

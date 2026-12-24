@@ -36,6 +36,7 @@ export const PAGES = Object.freeze([
     ['paths', 'Percorsi delle unità', 'Le unità di ogni disciplina e tre percorsi fra le discipline', 'percorsi curricolo itinerari', { to: 'paths', kind: 'unita' }],
     ['tematici', 'Percorsi tematici dei moduli', 'Sedici itinerari nelle quattro discipline', 'percorsi tematici itinerari moduli', { to: 'paths', kind: 'tematici' }],
     ['lab', 'Laboratori', 'Modelli da esplorare con i parametri', 'laboratori simulazioni modelli', { to: 'route', scene: 'lab' }],
+    ['frontiera', 'La frontiera', 'Laboratori e lezioni di matematica universitaria, informatica, dati, quantum e cybersecurity', 'frontiera galassie universita informatica quantum cybersecurity', { to: 'frontiera', dove: {} }],
     ['journal', 'Diario', 'Note, scoperte e misure', 'diario note quaderno scoperte esplorazione', { to: 'route', scene: 'journal' }],
     ['ship', 'Nave', 'Gli strumenti di bordo', 'nave strumenti bordo', { to: 'route', scene: 'ship' }],
     ['gaia', 'Nucleo di Gaia', 'I mondi di sintesi', 'nucleo gaia sintesi mondi', { to: 'route', scene: 'gaia' }],
@@ -74,6 +75,10 @@ export function pathEntries(unitPaths = [], thematic = []) {
 }
 /** The laboratories, from their names. */
 export const labEntries = names => Object.entries(names).map(([id, name]) => entry('laboratorio', 'laboratorio:' + id, name, 'Laboratorio', ['modello simulazione'], { to: 'lab', id }));
+/** The galaxies, the laboratories and the lessons of the frontier (3.2.0; the galaxies since 3.4.0). */
+export const frontierEntries = (labs, ammasso) => [...(ammasso?.galassie || []).map(g => entry('area', 'frontiera:' + g.id, g.nome, 'Galassia della frontiera · ' + g.materia, [g.testo, ...g.settori.map(s => s.nome)], { to: 'frontiera', dove: { galassia: g.id } })),
+    ...Object.entries(labs).map(([id, L]) => entry('laboratorio', 'frontiera:' + id, L.nome, 'Laboratorio di frontiera', [L.testo], { to: 'frontiera', dove: { lab: id } })),
+    ...(ammasso?.lezioni || []).map(l => entry('modulo', 'frontiera:' + l.id, l.titolo, 'Lezione di frontiera · ' + ammasso.stazione(l.stazione).titolo, [ammasso.galassia(l.galassia).nome, ammasso.galassia(l.galassia).materia], { to: 'frontiera', dove: { lezione: l.id } }))];
 const KIND_OF_LIFE = { plant: 'Pianta', animal: 'Animale', fungus: 'Fungo' };
 const SETTLEMENT = { colonia: 'colonia', villaggio: 'villaggio' };
 /** The species and the places of the zones (content/ricerca/indice.json); `planet(i)` gives the title of the unit

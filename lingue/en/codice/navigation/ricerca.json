@@ -81,5 +81,11 @@
  "a ad al alla alle ai agli che con da dal dalla dalle dei degli del della delle dello di e ed fra gli i il in la le lo nei nel nella nelle o per su sul sulla tra un una uno": "a an the and or of in on at to for from by with into over under between is are as that this its",
  "{0} · {1} · pianeta {2} · {3}": "{0} · {1} · planet {2} · {3}",
  "pianeta {0}": "planet {0}",
- "pianeta {0}, {1}": "planet {0}, {1}"
+ "pianeta {0}, {1}": "planet {0}, {1}",
+ "La frontiera": "The frontier",
+ "Laboratori e lezioni di matematica universitaria, informatica, dati, quantum e cybersecurity": "Labs and lessons on university mathematics, computer science, data, quantum computing and cybersecurity",
+ "frontiera galassie universita informatica quantum cybersecurity": "frontier galaxies university computer science quantum cybersecurity",
+ "Laboratorio di frontiera": "Frontier lab",
+ "Lezione di frontiera · ": "Frontier lesson · ",
+ "Galassia della frontiera · ": "Galaxy of the frontier · "
 }

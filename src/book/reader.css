@@ -91,7 +91,7 @@
 /* Open lines never take the fill of their colour class (the colour rules above set both stroke and fill). */
 .libro-svg .f-stroke.f-nofill,.libro-svg line.f-stroke{fill:none}
 .libro-svg .f-shape{stroke-width:1.6}
-.libro-svg .f-shape.f-ax,.libro-svg .f-shape.f-muted{fill:#121d31}
+.libro-svg .f-shape.f-ax,.libro-svg .f-shape.f-muted{fill:#121d31}.libro-svg .f-shape.f-vuoto{fill:#18243a}
 .libro-svg text{stroke:none;font-family:Inter,system-ui,sans-serif}
 .libro-svg text.f-ax{fill:#e4eaf4}
 @media (max-width:849px){
@@ -131,7 +131,7 @@
  .libro-svg-esterno svg{filter:invert(1) hue-rotate(180deg)}
  .libro details{display:block}.libro details>*{display:block}
  .libro-svg .f-ax,.libro-svg .f-force,.libro-svg .f-force2,.libro-svg .f-force3,.libro-svg .f-force4,.libro-svg .f-accent{stroke:#000;fill:#000}
- .libro-svg .f-body,.libro-svg .f-shape.f-ax{fill:#eee;stroke:#000}.libro-svg text.f-ax{fill:#000}
+ .libro-svg .f-body,.libro-svg .f-shape.f-ax{fill:#eee;stroke:#000}.libro-svg .f-shape.f-vuoto{fill:#fff;stroke:#000}.libro-svg text.f-ax{fill:#000}
 }
 .libro-spedizioni{font:600 14px/1.5 Inter,system-ui,sans-serif;color:#9fe0bf;margin:0 0 4px}
 .libro-nota-spedizioni{font-size:14px;color:#aeb9cb;margin:0 0 18px}

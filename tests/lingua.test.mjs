@@ -48,7 +48,7 @@ test('nelle unità i rimandi portano i titoli inglesi e i valori prendono la scr
     assert.deepEqual(v({ text: '(−1,5; 0,25)', result: '10 000 m', formula: 'pow(2,3)*4', tex: '\\([0,4]\\)' }), { text: '(−1.5; 0.25)', result: '10,000 m', formula: 'pow(2,3)*4', tex: '\\([0,4]\\)' });
 });
 test('ogni segno dei testi dell’interfaccia ha il suo glifo', () => {
-    for (const [f, , en] of voci) if (f.includes('/codice/') && !/leggera|book|vista|referto|qr/.test(f)) for (const c of en.replace(/<[^>]*>/g, '')) assert.ok(c in glifi || c === '\n' || c === '\u00b5', `${f}: «${c}» in ${en.slice(0, 80)}`);
+    for (const [f, , en] of voci) if (f.includes('/codice/') && !/leggera|book|vista|referto|qr|frontiera\//.test(f)) for (const c of en.replace(/<[^>]*>/g, '')) assert.ok(c in glifi || c === '\n' || c === '\u00b5', `${f}: «${c}» in ${en.slice(0, 80)}`);
 });
 test('il codice inglese è valido e cambia lingua, cartella e parole', () => {
     const file = sorgenti();

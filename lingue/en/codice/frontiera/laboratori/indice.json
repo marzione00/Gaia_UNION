@@ -1,0 +1,22 @@
+{
+ "Autovettori": "Eigenvectors",
+ "Ruota un vettore e cerca le direzioni che una matrice lascia sulla loro retta.": "Rotate a vector and look for the directions that a matrix leaves on their own line.",
+ "Ricorsione": "Recursion",
+ "Segui la pila e l’albero delle chiamate di sette funzioni, in Python e in C++.": "Follow the call stack and the call tree of seven functions, in Python and in C++.",
+ "Automi finiti": "Finite automata",
+ "Costruisci un automa, dagli una parola e guarda quali stati si accendono.": "Build an automaton, give it a word and watch which states light up.",
+ "Macchina di Turing": "Turing machine",
+ "Fai avanzare la testina sul nastro e leggi quale regola decide ogni mossa.": "Move the head along the tape and read which rule decides each move.",
+ "Circuiti quantistici": "Quantum circuits",
+ "Posa le porte su otto qubit al massimo e osserva ampiezze, fasi, sfera di Bloch e misure.": "Place gates on up to eight qubits and watch amplitudes, phases, Bloch sphere and measurements.",
+ "Laboratorio sconosciuto: ": "Unknown lab: ",
+ "Il laboratorio non si apre: ": "The lab does not open: ",
+ "Sfera di Bloch": "Bloch sphere",
+ "Muovi un qubit sulla sfera, ruotalo con le porte e misuralo lungo tre assi.": "Move a qubit on the sphere, rotate it with the gates and measure it along three axes.",
+ "Eliminazione di Gauss": "Gaussian elimination",
+ "Risolvi un sistema una mossa alla volta e guarda le rette che cambiano mentre il punto comune resta.": "Solve a system one move at a time and watch the lines change while the common point stays.",
+ "Trasformazioni del piano": "Transformations of the plane",
+ "Scegli una matrice e guarda che cosa fa alla griglia, alle aree e al verso di una figura.": "Choose a matrix and see what it does to the grid, to areas and to the sense of a figure.",
+ "Minimi quadrati": "Least squares",
+ "Sposta una retta fra i punti e rendi più piccola possibile la somma dei quadrati degli scarti.": "Move a line among the points and make the sum of the squared deviations as small as possible."
+}

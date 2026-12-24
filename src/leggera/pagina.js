@@ -15,6 +15,7 @@ import { quesito, leggi, indirizzo, impronta, ambitoBreve, MASSIMO_UNITA } from 
 import { semi, foglioTesto, foglioSoluzioni } from './docente.js';
 import { qrSvg } from './qr.js';
 import { cambiaLingua, parola, avviso } from '../lingua.js';
+import { creaAmmasso, indirizzo as indirizzoFrontiera, leggiIndirizzo } from '../frontiera/ammasso.js';
 
 const main = document.querySelector('#contenuto'), annuncio = document.querySelector('#annuncio');
 const json = async p => { const r = await fetch(p); if (!r.ok) throw Error('Risorsa mancante: ' + p); return r.json(); };
@@ -78,6 +79,19 @@ function apriCapitolo(unit, sezione) {
         unitInfo: u => ({ title: titoloDi(u), area: '' }), top: alto, labels: { close: 'Elenco delle unità', closeShort: 'Unità' }
     });
     main.innerHTML = ''; lettore.show(unit, sezione); document.title = 'Capitolo · ' + titoloDi(unit) + ' · GAIA';
+}
+
+/** La frontiera (3.2.0): la stessa pagina del sito 3D, sotto l'intestazione della versione leggera. */
+let frontiera = null;
+async function apriFrontiera(dove, vivo) {
+    if (!frontiera) {
+        const [{ Frontiera }, registro] = await Promise.all([import('../frontiera/pagina.js'), json('content/frontiera/index.json')]); if (!vivo()) return;
+        frontiera ||= new Frontiera({ ammasso: creaAmmasso(registro, catalogo.modules), fetchText: testo, vai: d => { location.hash = indirizzoFrontiera(d); }, esci: () => { location.hash = '#/'; }, unita: (u, s) => { location.hash = '#/capitolo?unit=' + u + (s ? '&s=' + s : ''); }, uscita: 'Elenco delle unità', top: alto,
+            livello: () => diario.data.preferences.lettura, onLivello: l => { diario.data.preferences.lettura = l; diario.save(); },
+            onRead: (l, s) => segnaLetto('frontiera:' + l + '#' + s), isRead: (l, s) => diario.data.read.includes('frontiera:' + l + '#' + s),
+            onSolved: (l, x, v) => { if (setSolved(diario.data, l, x, v)) diario.save(); }, isSolved: (l, x) => diario.data.solved.includes(solvedKey(l, x)) });
+    }
+    main.innerHTML = ''; frontiera.mostra(dove); document.title = frontiera.titolo() + ' · GAIA';
 }
 
 function unita() {
@@ -225,15 +239,17 @@ ${caselle(reg)}${CAMPO_ERRORE}<button>Prepara la prova</button></form><p class="
 
 async function vai() {
     const io = ++giro, vivo = () => io === giro, [via, query = ''] = location.hash.replace(/^#\/?/, '').split('?'), q = new URLSearchParams(query);
-    const unit = catalogo.modules.some(m => m.id === q.get('unit')) ? q.get('unit') : null, nelLettore = !!unit && (via === 'moduli' || via === 'capitolo');
+    const unit = catalogo.modules.some(m => m.id === q.get('unit')) ? q.get('unit') : null, allaFrontiera = via === 'frontiera', nelLettore = allaFrontiera || !!unit && (via === 'moduli' || via === 'capitolo');
     // Dentro il lettore la pagina ha già il suo contenuto principale; fuori, il lettore si chiude.
     main.hidden = nelLettore; document.body.classList.toggle('pagina', !nelLettore); document.body.classList.remove('solo-testi', 'solo-soluzioni');
     if (!(unit && via === 'capitolo')) lettore?.hide();
+    if (!allaFrontiera) frontiera?.nascondi();
     if (!(unit && via === 'moduli') && scaffale?.open) scaffale.close();
-    const voce = ['prova', 'ripasso', 'docente'].includes(via) ? via : '';
+    const voce = ['prova', 'ripasso', 'docente', 'frontiera'].includes(via) ? via : '';
     document.querySelectorAll('nav a').forEach(a => { if (a.getAttribute('href') === '#/' + voce) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     try {
-        if (nelLettore && via === 'moduli') await apriModuli(unit, q.get('m'), vivo);
+        if (allaFrontiera) await apriFrontiera(leggiIndirizzo(q), vivo);
+        else if (nelLettore && via === 'moduli') await apriModuli(unit, q.get('m'), vivo);
         else if (nelLettore) apriCapitolo(unit, /^[\w-]{1,80}$/.test(q.get('s') || '') ? q.get('s') : null);
         else if (via === 'prova') await prova(q, vivo);
         else if (via === 'ripasso') await ripasso(q, vivo);

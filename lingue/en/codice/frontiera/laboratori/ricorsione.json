@@ -1,0 +1,21 @@
+{
+ "Ricorsione: la pila e l’albero": "Recursion: the stack and the tree",
+ "Codice": "Code",
+ "Pila delle chiamate": "Call stack",
+ "Esecuzione passo per passo": "Step-by-step execution",
+ "Chiamate: {0}": "Calls: {0}",
+ "Diverse fra loro: {0}": "Different from one another: {0}",
+ "Profondità massima della pila: {0}": "Greatest depth of the stack: {0}",
+ "Albero delle chiamate: {0} su {1}": "Call tree: {0} out of {1}",
+ "Funzione": "Function",
+ "Linguaggio": "Language",
+ "Python": null,
+ "Albero delle chiamate": "Call tree",
+ "cima": null,
+ "ramo": null,
+ " vivo": null,
+ "nodo": null,
+ " qui": null,
+ " chiuso": null,
+ "px": null
+}

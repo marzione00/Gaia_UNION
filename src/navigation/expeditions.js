@@ -16,7 +16,8 @@ export const EXPEDITIONS = Object.freeze([
 export const SOLVED_MAX = 5000;
 /** Key of a solved exercise in the save. */
 export const solvedKey = (unit, id) => unit + '#' + id;
-const KEY = /^[a-z]+-[a-z0-9]{1,4}#[a-z0-9-]{1,40}$/;
+// 3.2.0: also the lessons of the frontier, whose names are words, as «autovalori-1».
+const KEY = /^[a-z]+(-[a-z0-9]{1,20}){1,10}#[a-z0-9-]{1,40}$/;
 
 /** Solved exercises of a loaded save: unique well-formed keys only. */
 export function cleanSolved(list) {

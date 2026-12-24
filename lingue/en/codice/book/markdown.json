@@ -26,5 +26,8 @@
  "Riga {0}: chiusura di blocco senza apertura": "Line {0}: block closed without being opened",
  "ol": null,
  "ul": null,
- "base": null
+ "base": null,
+ "<ol class=\"fr-svolgimento\">{0}</ol><button type=\"button\" data-azione=\"passo\">Passo successivo</button>": "<ol class=\"fr-svolgimento\">{0}</ol><button type=\"button\" data-azione=\"passo\">Next step</button>",
+ " hidden": null,
+ "Codice senza riga finale": "Code without a closing line"
 }

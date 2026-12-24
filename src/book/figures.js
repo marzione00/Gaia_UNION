@@ -30,8 +30,8 @@ function item(it) {
             if (it.s) { const at = it.at === 'mid' ? [(x1 + x2) / 2, (y1 + y2) / 2] : [x2, y2], off = it.off || [ux * 16 + (it.dx || 0), uy * 16 + 5 + (it.dy || 0)]; s += label(at[0] + off[0], at[1] + off[1], { ...it, v: it.v !== false }, it.a || 'middle'); }
             return s;
         }
-        case 'rect': { const [x, y, ww, hh] = it.p; return `<rect x="${n(x)}" y="${n(y)}" width="${n(ww)}" height="${n(hh)}" rx="${it.r || 4}" class="${cls(c, 'body')} f-shape"${it.rot ? ` transform="rotate(${it.rot} ${n(it.rc ? it.rc[0] : x + ww / 2)} ${n(it.rc ? it.rc[1] : y + hh / 2)})"` : ''}/>` + (it.s ? label(x + ww / 2, y + hh / 2 + 5, { ...it, c: 'ax', i: false }) : ''); }
-        case 'circle': { const [x, y, r] = it.p; return `<circle cx="${n(x)}" cy="${n(y)}" r="${n(r)}" class="${cls(c, 'body')} f-shape"/>` + (it.s ? label(x, y + 5, { ...it, c: 'ax', i: false }) : ''); }
+        case 'rect': { const [x, y, ww, hh] = it.p; return `<rect x="${n(x)}" y="${n(y)}" width="${n(ww)}" height="${n(hh)}" rx="${it.r || 4}" class="${cls(c, 'body')} f-shape${it.vuoto ? ' f-vuoto' : ''}"${it.rot ? ` transform="rotate(${it.rot} ${n(it.rc ? it.rc[0] : x + ww / 2)} ${n(it.rc ? it.rc[1] : y + hh / 2)})"` : ''}/>` + (it.s ? label(x + ww / 2, y + hh / 2 + 5, { ...it, c: 'ax', i: false }) : ''); }
+        case 'circle': { const [x, y, r] = it.p; return `<circle cx="${n(x)}" cy="${n(y)}" r="${n(r)}" class="${cls(c, 'body')} f-shape${it.vuoto ? ' f-vuoto' : ''}"/>` + (it.s ? label(x, y + 5, { ...it, c: 'ax', i: false }) : ''); }
         case 'poly': return `<polyline points="${it.pts.map(q => q.map(n).join(',')).join(' ')}${it.close ? ' ' + it.pts[0].map(n).join(',') : ''}" class="${cls(c, 'ax')} ${it.fill ? 'f-shape' : 'f-stroke f-nofill'}" stroke-width="${w}"${dash}/>`;
         case 'text': return label(it.p[0], it.p[1], { ...it, i: it.i ?? false }, it.a || 'middle');
         case 'spring': {
@@ -57,8 +57,9 @@ function item(it) {
         default: throw new Error('Elemento di figura sconosciuto: ' + it.t);
     }
 }
-/** SVG of a figure spec `{w, h, items}`; `title` becomes the accessible name. */
+/** SVG of a figure spec `{w, h, items}`; `title` becomes the accessible name. An item with `parte` (3.2.0) is tied to
+ * the symbol of the same name in a formula: see the «lettura» block of src/frontiera/lezione.js. */
 export function renderFigure(spec, title = '') {
     if (!spec || !Array.isArray(spec.items) || !(spec.w > 0) || !(spec.h > 0)) throw new Error('Figura non valida');
-    return `<svg class="libro-svg" viewBox="0 0 ${spec.w} ${spec.h}" role="img" aria-label="${escapeHtml(title.replace(/\$/g, ''))}" xmlns="http://www.w3.org/2000/svg">${spec.items.map(item).join('')}</svg>`;
+    return `<svg class="libro-svg" viewBox="0 0 ${spec.w} ${spec.h}" role="img" aria-label="${escapeHtml(title.replace(/\$/g, ''))}" xmlns="http://www.w3.org/2000/svg">${spec.items.map(it => it.parte ? `<g class="p-${escapeHtml(it.parte)}">${item(it)}</g>` : item(it)).join('')}</svg>`;
 }

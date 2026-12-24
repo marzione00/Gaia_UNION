@@ -1,3 +1,50 @@
+# 3.5.0: algebra lineare
+
+- Il settore «Algebra lineare» di Numerantia è completo: alle lezioni su autovalori e diagonalizzazione si aggiungono otto stazioni, da «Sistemi lineari» a «Spazi complessi e prodotto tensoriale». Sono trentadue lezioni nuove, in italiano e in inglese, con 160 esercizi svolti a passi e 96 domande che spiegano ogni risposta. Il cammino è quello delle stazioni campione: l'intuizione, il formalismo, il metodo, le applicazioni.
+- Laboratorio nuovo, l'eliminazione di Gauss: un sistema si risolve una mossa alla volta, con le frazioni esatte, scegliendo la mossa oppure chiedendo la prossima. Con due incognite si vedono le rette che cambiano mentre il punto comune resta.
+- Laboratorio nuovo, le trasformazioni del piano: la griglia che si deforma con la sua area, due trasformazioni una dopo l'altra, un cambio di base, il cerchio che diventa ellisse, le linee di livello di una forma quadratica.
+- Laboratorio nuovo, i minimi quadrati: una retta da avvicinare ai punti, con i quadrati degli scarti in vista, e la proiezione di un vettore su una retta.
+- L'ultima stazione prepara Quantumbra: numeri complessi come rotazioni, matrici unitarie, prodotto tensoriale, i bit scritti come vettori. Le lezioni quantistiche seguiranno l'impostazione di N. David Mermin, *Quantum Computer Science: An Introduction*; le regole sono in `docs/FRONTIERA.md`.
+- Nei riquadri «Come si legge» figura e formula stanno affiancate quando c'è posto; altrimenti la formula passa sotto, intera. Prima, sugli schermi medi, restava tagliata. Una barra verticale dentro una formula non divide più la cella di una tabella.
+- Per chi scrive: `docs/GLOSSARIO_FRONTIERA.md` fissa il corrispondente inglese di ogni termine, dall'algebra lineare alla probabilità e all'analisi. Collaudo: `tests/frontiera-conti.test.mjs` rifà i numeri delle lezioni con i motori dei laboratori, e `tools/qa_frontiera_browser.py` apre tutte le lezioni del registro.
+
+# 3.4.0: l'ammasso
+
+- Sei galassie in una sola vista. Accanto a quella di GAIA compaiono le cinque della frontiera, ciascuna con la propria forma: un anello, una spirale barrata, una galassia ellittica con i suoi ammassi globulari, un anello polare, un nucleo attivo con due getti. Toccandone una la camera ci vola dentro.
+- Ogni galassia ha la sua mappa, con le 128 stazioni divise per settore. Quelle pronte sono accese e hanno quattro bracci, uno per lezione, che si riempiono con la lettura; le altre restano spente e si possono comunque scegliere per sapere che cosa ospiteranno.
+- Accanto alla mappa un pannello elenca le stazioni e i laboratori della galassia. Scegliendo una stazione si leggono i titoli delle sue quattro lezioni, e chiudendo una lezione si torna lì.
+- Si arriva all'ammasso dal menu, dall'ingresso con la voce «Università: la frontiera», dal pulsante «Ammasso» della mappa e allontanandosi dalla galassia con la rotella o con due dita. Esc risale di un livello alla volta. La frontiera riapre l'ultima galassia visitata, e dall'ingresso a ogni lezione bastano tre tocchi.
+- La versione leggera ha le stesse mappe, disegnate, con lo stesso pannello.
+- La ricerca trova anche le galassie. L'elenco di lezioni e laboratori ha un indirizzo proprio, `#/frontiera?vista=elenco`.
+- Il testo del pannello e dell'elenco segue la dimensione scelta nell'accessibilità; con il movimento ridotto i voli diventano passaggi immediati.
+- Per chi scrive: `docs/FRONTIERA.md`. Collaudo: `tests/frontiera-ammasso.test.mjs` e i controlli nuovi di `tools/qa_frontiera_browser.py`.
+
+# 3.3.0: quattro stazioni campione
+
+- Le prime quattro stazioni della frontiera sono complete: «Autovalori e diagonalizzazione» in Numerantia, «Ricorsione» e «Automi finiti ed espressioni regolari» in Logimachina, «Qubit e sfera di Bloch» in Quantumbra. Sedici lezioni, in italiano e in inglese, di circa 2.200 parole ciascuna, con ottanta esercizi svolti a passi e quarantotto domande che spiegano ogni risposta.
+- Ogni stazione segue lo stesso cammino: l'intuizione, il formalismo, il metodo, le applicazioni. In fondo a una lezione si passa alla precedente o alla seguente, e la pagina della frontiera raccoglie le lezioni per stazione e segna quelle lette.
+- Un laboratorio nuovo, la sfera di Bloch: due cursori muovono un qubit, le porte lo ruotano lasciando la traccia del giro, una misura lungo un asse lo porta su uno dei due estremi e lo stato si può ripreparare.
+- Autovettori: il pulsante «Metti v dove sta Av» ripete la trasformazione e mostra v che si avvicina alla direzione dell'autovalore maggiore.
+- Automi: un tornello fra gli esempi, e lezioni che aprono il laboratorio con un automa proprio.
+- I programmi in Python e in C++ dentro le lezioni hanno colori, un pulsante per copiarli e l'uscita sotto. Il collaudo li esegue e confronta ciò che stampano.
+- La sfera di Bloch del laboratorio dei circuiti usa una proiezione ortogonale, e il punto resta dentro il contorno.
+- Nei libri il grassetto e i collegamenti possono contenere formule: in 52 capitoli si vedevano gli asterischi. Sul telefono una formula larga dentro un elenco o un passo scorre da sola.
+- Una lezione stampata è nera su bianco, con il codice intero, le tabelle non spezzate e tutti gli svolgimenti; dei laboratori resta la guida.
+- Per chi scrive: `docs/FRONTIERA.md`. Collaudo: `tests/frontiera-codice.test.mjs`, `tests/frontiera-conti.test.mjs` e i controlli nuovi di `tools/qa_frontiera_browser.py`.
+
+# 3.2.0: il motore della frontiera
+
+- Il sito passa da una galassia a molte. Quella di GAIA resta com'è; accanto nasce la frontiera, con il registro di cinque galassie nuove e delle loro 128 stazioni: Numerantia (matematica universitaria), Logimachina (informatica), Cogitastra (dati e IA), Quantumbra (quantum) e Vallarcana (cybersecurity). Per ora la pagina mostra ciò che è pronto: cinque laboratori e una lezione. Si apre dalla scheda «Frontiera» dei laboratori, dalla ricerca e dalla versione leggera.
+- Autovettori: si trascina un vettore, si vede dove lo manda la matrice e si cercano le direzioni che restano sulla loro retta, con il calcolo degli autovalori composto accanto.
+- Ricorsione: sette funzioni in Python e in C++, un passo alla volta, con la riga in esecuzione, la pila delle chiamate e l'albero che cresce.
+- Automi finiti: si costruisce un automa, gli si dà una parola e si guarda quali stati si accendono. Quelli non deterministici si trasformano in deterministici e si riducono al minimo.
+- Macchina di Turing: il nastro, la testina e la regola che decide ogni mossa, con tre macchine.
+- Circuiti quantistici fino a otto qubit: porte da posare con un tocco, stato in notazione di Dirac, ampiezze con la loro fase, sfera di Bloch, misure simulate e codice Qiskit con l'avvertenza sull'ordine dei qubit.
+- Un formato nuovo per le lezioni, dove la didattica viene prima delle domande: il problema, l'idea in parole, l'esperimento con una previsione, le formule lette simbolo per simbolo accanto alla figura, gli svolgimenti che si scoprono un passo alla volta, tre domande che spiegano ogni risposta e danno sempre un'altra possibilità. Tre livelli di lettura, Base, Applica e Approfondisci. In fondo, un collegamento segnala un errore nel punto esatto.
+- La prima lezione, «La direzione che resta», introduce gli autovettori in circa 2.400 parole, in italiano e in inglese.
+- Nella versione leggera l'indice dei capitoli e dei moduli non si distribuisce più lungo la colonna. Nelle soluzioni del libro, sul telefono, una formula larga scorre da sola.
+- Per chi scrive: `docs/FRONTIERA.md`. Collaudo: `tests/frontiera-motori.test.mjs`, `tests/frontiera-lezioni.test.mjs` e `tools/qa_frontiera_browser.py`.
+
 # 3.1.0: un'interfaccia che si legge
 
 - Le formule dei quesiti sono composte. Nella console la consegna, le cinque alternative e la correzione stanno in un foglio di testo vero sopra il registro, con frazioni, radici, matrici e bra-ket scritti dalla stessa libreria del libro. Le alternative si toccano, si raggiungono con Tab e mostrano a prova chiusa la soluzione e il motivo dell'errore. Il pulsante «Registro» riporta le righe della console, e senza la libreria il quesito resta leggibile nella forma semplice.

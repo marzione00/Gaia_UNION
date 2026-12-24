@@ -47,7 +47,7 @@ export function disposizione(R, scale, { voci = [], visita = false } = {}) {
         const conIcona = L.spiega && cw >= 220, hc = L.spiega ? 14 + (conIcona ? 34 : 0) + Math.max(hn, conIcona ? 0 : 24) + 6 + hd + 12 : Math.max(52, hn + 16), file = Math.ceil(4 / cols), hC = file * hc + (file - 1) * gap;
         // Sotto le vie: le voci brevi e, finché non è stata fatta, la prima visita guidata.
         const larghe = voci.map(v => R.textWidth(v.esteso || v.nome, 'mini') * sc + 34), giro = L.giro && visita, unaRiga = wide && larghe.reduce((a, b) => a + b + 8, 0) + (giro ? 3 * 104 + 190 * sc : 0) <= W;
-        const doppia = cols === 2 && voci.length === 3, fileVoci = voci.length ? doppia ? 2 : 1 : 0, etichetta = giro && !unaRiga ? 20 * sc : 0, hV = fileVoci * 52 - (fileVoci ? 8 : 0), hG = giro && !unaRiga ? etichetta + 44 + 8 : 0;
+        const doppia = cols === 2 && voci.length >= 3, fileVoci = voci.length ? doppia ? 2 : 1 : 0, etichetta = giro && !unaRiga ? 20 * sc : 0, hV = fileVoci * 52 - (fileVoci ? 8 : 0), hG = giro && !unaRiga ? etichetta + 44 + 8 : 0;
         const hB = hC + gap + hV + hG, resto = bottom - top - hB - (wide ? 0 : ht + hs), basta = wide ? bottom - top - hB - 24 >= ht + hs : resto >= L.vista;
         esito = { wide, pad, top, bottom, W, cols, gap, cw, sc, scale, tw, titolo, sotto, stileSotto: st, ht, hs, carte, hc, conIcona, hB, spiega: L.spiega, giro, unaRiga, doppia, etichetta, larghe };
         if (basta) break;
@@ -113,7 +113,10 @@ export function disegnaIngresso(R, U, D, { voci, azioni, nomi = [] }) {
     let x = pad, yy = D.y0 + Math.ceil(4 / cols) * (D.hc + gap);
     const primaVoce = voci[0]?.attiva ? 1 : 0;
     if (D.unaRiga) voci.forEach((v, i) => { breve(v.id, v.esteso || v.nome, x, yy, D.larghe[i], v.vai, v.attiva); x += D.larghe[i] + 8; });
-    else if (D.doppia) { breve(voci[0].id, voci[0].nome, x, yy, D.W, voci[0].vai, voci[0].attiva); const ww = (D.W - 8) / 2; [1, 2].forEach(i => breve(voci[i].id, voci[i].nome, pad + (i - 1) * (ww + 8), yy + 52, ww, voci[i].vai)); yy += 104; }
+    else if (D.doppia) {
+        // Due file: con tre voci la prima prende la fila intera, con quattro stanno due a due (3.4.0).
+        const ww = (D.W - 8) / 2, sola = voci.length === 3; voci.forEach((v, i) => { const k = sola ? i + 1 : i, intera = sola && !i; breve(v.id, v.nome, intera ? pad : pad + (k % 2) * (ww + 8), yy + (intera ? 0 : Math.floor(k / 2) * 52), intera ? D.W : ww, v.vai, v.attiva); }); yy += 104;
+    }
     else if (voci.length) { const ww = (D.W - 8 * (voci.length - 1)) / (voci.length + primaVoce * .6); voci.forEach((v, i) => { const q = i === 0 && primaVoce ? ww * 1.6 : ww; breve(v.id, v.nome, x, yy, q, v.vai, v.attiva); x += q + 8; }); yy += 52; }
     if (D.giro) {
         const chi = [['studente', 'Studente'], ['docente', 'Docente'], ['curioso', 'Curioso']];
