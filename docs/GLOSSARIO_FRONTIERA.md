@@ -62,7 +62,8 @@ Convenzioni comuni: in italiano la virgola decimale (`$1{,}5$`), in inglese il p
 | probabilità totale | total probability |
 | probabilità a priori, a posteriori | prior, posterior probability |
 | verosimiglianza | likelihood |
-| indipendenti, incompatibili | independent, mutually exclusive |
+| indipendenti, disgiunti | independent, disjoint |
+| rapporto di verosimiglianza, quota | likelihood ratio, odds |
 | sensibilità, specificità | sensitivity, specificity |
 | falso positivo, falso negativo | false positive, false negative |
 | variabile aleatoria | random variable |
@@ -74,15 +75,26 @@ Convenzioni comuni: in italiano la virgola decimale (`$1{,}5$`), in inglese il p
 | assenza di memoria | memorylessness |
 | legge congiunta, marginale, condizionata | joint, marginal, conditional distribution |
 | covarianza, correlazione | covariance, correlation |
+| valore atteso condizionato | conditional expectation |
 | legge dei grandi numeri | law of large numbers |
 | teorema del limite centrale | central limit theorem |
 | convergenza in probabilità, in legge | convergence in probability, in distribution |
 | disuguaglianza di Chebyshev | Chebyshev's inequality |
+| intervallo di confidenza, errore standard | confidence interval, standard error |
+| correzione di continuità | continuity correction |
+| distorsione | bias |
+| coda pesante | heavy tail |
+| campionamento per importanza | importance sampling |
 | passeggiata aleatoria | random walk |
+| sorpresa | surprise |
 | entropia, entropia incrociata | entropy, cross-entropy |
+| entropia condizionata, della coppia | conditional, joint entropy |
 | informazione mutua | mutual information |
 | divergenza di Kullback-Leibler | Kullback-Leibler divergence |
-| codice prefisso | prefix code |
+| codice prefisso, lunghezza media | prefix code, mean length |
+| codifica aritmetica | arithmetic coding |
+| capacità di un canale | channel capacity |
+| perplessità | perplexity |
 
 ## Analisi
 

@@ -12,7 +12,7 @@ SCATTI = Path(os.environ.get('GAIA_SCATTI', '/tmp/frontiera')); SCATTI.mkdir(par
 esiti = []
 REGISTRO = json.loads((Path(__file__).resolve().parent.parent / 'content/frontiera/index.json').read_text())
 PRONTE = [s['id'] for g in REGISTRO['galassie'] for k in g['settori'] for s in k['stazioni'] if s['lezioni']]
-LABORATORI, LEZIONI = 9, 4 * len(PRONTE)
+LABORATORI, LEZIONI = 14, 4 * len(PRONTE)
 STAZIONI = {'matematica': (40, 5), 'informatica': (24, 4), 'dati': (20, 3), 'quantum': (24, 6), 'cybersecurity': (20, 5)}
 # Parole comuni dell'italiano che l'inglese non ha: se una compare nell'edizione inglese, manca una traduzione.
 ITALIANO = re.compile(r"\b(della|delle|degli|dello|sulla|nella|alla|che|sono|una|perché|può|più|con|per|non(?!-)|gli|stato|parola|passo|dopo|primo|porta|filo|vettore|matrice|autovettore|lezione|laboratorio|esercizio|soluzione|pari|dispari|destra|sinistra|ferma|riporto|scorri|torna|cerca|segna|fine|inizio|chiamate|pila|albero|nessuno|legge|scrive)\b", re.I)
@@ -123,6 +123,21 @@ async def giro(b, nome, vista, lingua):
     # Trasformazioni e minimi quadrati, come si aprono dalla pagina dei laboratori.
     await apri('trasformazioni'); await comune('trasformazioni'); await pg.screenshot(path=SCATTI / f'{nome}-trasformazioni.png')
     await apri('minimi'); await comune('minimi'); testi.append(await esito()); await pg.locator('.lab-minimi button', has_text=T('Metti la retta migliore', 'Place the best line')).click(); e = await esito(); z = await pg.evaluate("[...document.querySelectorAll('.lab-somme dd')].map(x=>x.textContent).join()"); check(f'{nome}: la retta migliore annulla le due somme degli scarti', await pg.locator('.lab-esito.si').count() == 1 and z.replace('.', ',').split(',')[-2:] == ['0', '0'], [e, z]); testi.append(e); await pg.screenshot(path=SCATTI / f'{nome}-minimi.png')
+    # Probabilità (3.6.0): ogni laboratorio dà i numeri noti, risponde ai comandi e torna alla partenza.
+    punto = lambda t: t.replace(',', '.'); conti = "[...document.querySelectorAll('.lab-somme dd')].map(x=>x.textContent).join('|')"; tasto = lambda it, inglese: pg.locator('.lab button', has_text=T(it, inglese)).first
+    await apri('bayes'); await comune('bayes'); e = punto(await esito()); testi.append(e); check(f'{nome}: un positivo su sei e mezzo è malato', '59' in e and '15.4%' in e, e); await tasto('Arriva un secondo segnale', 'A second signal').click(); e = punto(await esito()); testi.append(e); check(f'{nome}: il secondo segnale porta la fiducia al 76,6%', '76.6%' in e, e)
+    await tasto('Ricomincia', 'Start again').click(); check(f'{nome}: Bayes torna alla partenza', '15.4%' in punto(await esito()))
+    for k in ['posta', 'allarme']: await pg.locator('.lab-comandi select').select_option(k); testi.append(await pg.evaluate(TESTO))
+    await pg.screenshot(path=SCATTI / f'{nome}-bayes.png')
+    await apri('leggi'); await comune('leggi')
+    for k, v in {'binomiale': '2.5', 'geometrica': '12', 'poisson': '3', 'uniforme': '0.0833', 'esponenziale': '4', 'normale': '1'}.items(): await pg.locator('.lab-comandi select').select_option(k); c = punto(await pg.evaluate(conti)); check(f'{nome}: {k}, la varianza è {v}', c.split('|')[1] == v, c); testi.append(await pg.evaluate(TESTO))
+    for k in ['poisson', 'normale']: await pg.locator('.lab-comandi select').select_option(k)
+    e = punto(await esito()); check(f'{nome}: la normale entro una deviazione vale 0,6827', '0.6827' in e, e); await pg.locator('.lab-comandi input[type=checkbox]').click(); await pg.wait_for_timeout(100); check(f'{nome}: la ripartizione si disegna', await pg.locator('.lab-legge .livella').count() == 2); await pg.screenshot(path=SCATTI / f'{nome}-leggi.png')
+    await apri('congiunte'); await comune('congiunte'); await pg.locator('.lab-tabella thead button').first.click(); testi.append(await pg.evaluate(TESTO)); check(f'{nome}: toccando una colonna si condiziona', await pg.locator('.lab-tabella td.spenta').count() > 0); await tasto('Rendi indipendenti', 'Make independent').click(); c = (await pg.evaluate(conti)).split('|'); check(f'{nome}: le variabili rese indipendenti hanno covarianza zero', c[2:] == ['0', '0'], c); testi.append(await pg.evaluate(TESTO)); await pg.screenshot(path=SCATTI / f'{nome}-congiunte.png')
+    await apri('campioni'); await comune('campioni'); a = await esito(); await tasto('Estrai di nuovo', 'Draw again').click(); check(f'{nome}: una nuova estrazione cambia le cinque medie', a != await esito(), a)
+    for k in ['moneta', 'attesa', 'raro', 'pesante']: await pg.locator('.lab-comandi select').select_option(k); testi.append(await pg.evaluate(TESTO))
+    await pg.screenshot(path=SCATTI / f'{nome}-campioni.png')
+    await apri('entropia'); await comune('entropia'); c = punto(await pg.evaluate(conti)); check(f'{nome}: entropia e codice valgono 1,75 bit', c.split('|')[0].startswith('1.75 ') and c.split('|')[2].startswith('1.75 '), c); await tasto('Rendi uguali i pesi', 'Make the weights equal').click(); c = punto(await pg.evaluate(conti)); check(f'{nome}: con pesi uguali servono due bit', c.split('|')[0].startswith('2 '), c); testi.append(await pg.evaluate(TESTO)); await pg.screenshot(path=SCATTI / f'{nome}-entropia.png')
     # La lezione: formule, previsione, simboli legati alla figura, svolgimento a passi, domande, livelli.
     await pg.goto(URL + '#/frontiera?lezione=autovalori-1'); await pg.reload(); await pg.wait_for_selector('.libro[data-formule=pronte]', timeout=90000)
     check(f'{nome}: le formule della lezione sono composte senza errori', await pg.evaluate("document.querySelectorAll('.libro-capitolo mjx-container').length>150&&!document.querySelector('mjx-merror,[data-mjx-error]')"))

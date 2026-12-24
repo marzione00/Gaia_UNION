@@ -90,3 +90,26 @@ test('valori singolari: prodotto, somma dei quadrati, immagini perpendicolari', 
     for (let g = 0; g < 60; g++) { const A = [0, 1].map(() => [0, 1].map(() => Math.round(r() * 20 - 10) / 2)), { sigma, v } = singolari(A), [p, q] = v.map(x => mat.vettore(A, x)); vicino(sigma[0] * sigma[1], Math.abs(mat.det(A)), '', 1e-6); vicino(sigma[0] ** 2 + sigma[1] ** 2, A.flat().reduce((t, x) => t + x * x, 0), '', 1e-6); vicino(p[0] * q[0] + p[1] * q[1], 0, '', 1e-6); vicino(Math.hypot(...p), sigma[0], '', 1e-6); }
 });
 
+test('probabilità: Bayes, leggi e ripartizioni coincidono con i valori noti', async () => {
+    const { bayes, LEGGI, fra, ripartizione, phi, lgamma } = await import('../src/frontiera/probabilita.js'), B = bayes(.01, .9, .05);
+    vicino(B.segnale, .0585); vicino(B.dopo, .009 / .0585); vicino(B.senza, .001 / .9415); vicino(B.rapporto, 18); assert.equal(bayes(0, .9, .05).dopo, 0); assert.equal(bayes(1, .9, .05).dopo, 1);
+    vicino(lgamma(6), Math.log(120)); vicino(lgamma(.5), Math.log(Math.PI) / 2); vicino(phi(1.96), .9750021048517795, 'phi', 1e-12); vicino(phi(-6), 9.865876450376981e-10, 'coda', 1e-20); vicino(phi(3) + phi(-3), 1, '', 1e-14);
+    vicino(fra('binomiale', 0, 10, { n: 10, p: .3 }), 1); vicino(LEGGI.binomiale.f(3, { n: 10, p: .3 }), .266827932); vicino(1 - fra('poisson', 0, 3, { m: 3 }), .35276811121776874); vicino(fra('geometrica', 1, 2, { p: .5 }), .75);
+    vicino(fra('esponenziale', 0, 10, { m: 10 }), 1 - Math.exp(-1)); vicino(fra('uniforme', 3, 5, { a: 0, b: 10 }), .2); vicino(ripartizione('normale', 27, { m: 24, s: 2 }), .9331927987311419, '', 1e-12); assert.equal(fra('normale', 2, 1, { m: 0, s: 1 }), 0);
+    for (const [k, q] of [['binomiale', { n: 12, p: .35 }], ['geometrica', { p: .2 }], ['poisson', { m: 4.5 }]]) { let m = 0, v = 0; for (let x = 0; x < 400; x++) { const f = LEGGI[k].f(x, q); m += x * f; v += x * x * f; } vicino(m, LEGGI[k].media(q), k); vicino(v - m * m, LEGGI[k].varianza(q), k, 1e-8); }
+});
+
+test('probabilità: estrazioni ripetibili, medie vicine al valore atteso, tabelle congiunte', async () => {
+    const { generatore, corsa, medie, SORGENTI, congiunta, mutua } = await import('../src/frontiera/probabilita.js'), a = generatore(3), b = generatore(3); for (let i = 0; i < 50; i++) { const x = a(); assert.equal(x, b()); assert.ok(x >= 0 && x < 1); }
+    for (const k of ['moneta', 'dado', 'attesa', 'raro']) { const S = SORGENTI[k], M = medie(k, 100, 2000, 5), m = M.reduce((s, x) => s + x, 0) / 2000, d = Math.sqrt(M.reduce((s, x) => s + (x - m) ** 2, 0) / 2000); vicino(m, S.media, k, 5 * S.sigma / Math.sqrt(2e5)); vicino(d / (S.sigma / 10), 1, k, .08); assert.equal(corsa(k, 30, 1).length, 30); }
+    const C = congiunta([[50, 15, 5], [5, 10, 15]], [0, 1], [0, 10, 20]); vicino(C.mx, .3); vicino(C.my, 6.5); vicino(C.cov, 2.05); assert.equal(C.indipendenti, false); const I = congiunta([[2, 4], [3, 6]]); assert.equal(I.indipendenti, true); vicino(I.rho, 0); vicino(mutua([[2, 4], [3, 6]]), 0);
+});
+
+test('informazione: entropia, divergenza e codice di Huffman', async () => {
+    const { entropia, incrociata, divergenza, normalizza, huffman, lunghezza, generatore } = await import('../src/frontiera/probabilita.js'), h = p => entropia([p, 1 - p]);
+    vicino(entropia(normalizza([4, 2, 1, 1])), 1.75); vicino(h(.1), .4689955935892812); assert.equal(entropia([1, 0]), 0); assert.equal(incrociata([.5, .5], [1, 0]), Infinity); vicino(divergenza([.5, .5], [.9, .1]), .7369655941662061); vicino(divergenza([.2, .8], [.2, .8]), 0);
+    const r = generatore(11); for (let t = 0; t < 300; t++) {
+        const p = normalizza(Array.from({ length: 2 + Math.floor(r() * 9) }, () => r() ** 3 + 1e-6)), q = normalizza(p.map(() => r() + 1e-6)), W = huffman(p), H = entropia(p), L = lunghezza(p, W);
+        assert.ok(L >= H - 1e-9 && L < H + 1, 'Shannon'); vicino(W.reduce((s, w) => s + 2 ** -w.length, 0), 1, 'Kraft'); for (const u of W) for (const w of W) assert.ok(u === w || !w.startsWith(u), 'prefisso'); assert.ok(divergenza(p, q) > -1e-12, 'Gibbs'); assert.ok(H <= Math.log2(p.length) + 1e-12);
+    }
+});

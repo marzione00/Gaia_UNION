@@ -53,7 +53,8 @@ I conti stanno in moduli puri, provati da `tests/frontiera-motori.test.mjs`:
 - `automi.js`: automi finiti anche con ε, trasformazione in deterministico, automa minimo, macchine di Turing;
 - `circuiti.js`: circuiti fino a otto qubit, ampiezze, sfera di Bloch, misure con seme, codice Qiskit. Il primo qubit è quello a sinistra nel ket, come in Nielsen-Chuang; Qiskit usa l'ordine opposto e il codice generato lo dice;
 - `bloch.js`: la sfera di Bloch, con le porte come rotazioni, le probabilità lungo un asse e la proiezione sullo schermo;
-- `tracce.js`: sette funzioni ricorsive eseguite una mossa alla volta.
+- `tracce.js`: sette funzioni ricorsive eseguite una mossa alla volta;
+- `probabilita.js`: teorema di Bayes, sei leggi con densità e ripartizione, estrazioni ripetibili con un seme, tabelle congiunte, entropia, divergenza e codice di Huffman.
 
 I laboratori in `src/frontiera/laboratori/` li disegnano in HTML e SVG. Ognuno esporta `crea(contenitore, configurazione)` e restituisce `{ chiudi }`; `indice.js` li elenca e li carica quando servono. Un laboratorio dentro una lezione si apre con una riga JSON. Oltre agli esempi già pronti:
 
@@ -64,7 +65,12 @@ I laboratori in `src/frontiera/laboratori/` li disegnano in HTML e SVG. Ognuno e
 - `bloch`: `{"theta":60,"phi":0}`, in gradi;
 - `gauss`: `{"matrice":[[2,1,5],[1,-1,1]]}`, con i termini noti nell'ultima colonna; `"termini":false` per una matrice senza termini noti, per esempio per leggere rango e basi o per calcolare un'inversa. Con due incognite compaiono anche le rette;
 - `trasformazioni`: `{"matrice":[[1,1],[0,1]]}` mostra la griglia e l'area; con `"vista"` si sceglie `composizione` (vuole anche `seconda`), `base` (vuole `vettore`), `assi` (`angolo` in gradi, per i valori singolari) oppure `forma` (matrice simmetrica, per le forme quadratiche). I numeri stanno fra −5 e 5;
-- `minimi`: `{"punti":[[1,1],[2,3],[3,2],[4,5]],"retta":[2,0]}`, con intercetta e pendenza di partenza, oppure `{"vista":"proiezione","a":[3,1],"b":[1,3],"t":0}`.
+- `minimi`: `{"punti":[[1,1],[2,3],[3,2],[4,5]],"retta":[2,0]}`, con intercetta e pendenza di partenza, oppure `{"vista":"proiezione","a":[3,1],"b":[1,3],"t":0}`;
+- `bayes`: `{"storia":"esame","prima":1,"vero":90,"falso":5}`, in percentuale; le storie sono `esame`, `posta` e `allarme`, e senza `storia` compare un elenco;
+- `leggi`: `{"legge":"binomiale","n":10,"p":0.3,"intervallo":[3,3]}`. Le leggi sono `binomiale` (`n`, `p`), `geometrica` (`p`), `poisson` (`m`), `uniforme` (`a`, `b`), `esponenziale` (`m`, la media) e `normale` (`m`, `s`); `"cumulata":true` mostra la ripartizione, `"scelte"` elenca le leggi fra cui passare;
+- `congiunte`: `{"righe":[0,1],"colonne":[0,10,20],"pesi":[[50,15,5],[5,10,15]]}`, con pesi da 0 a 99, oppure `{"vista":"nuvola","rho":0.5,"taglio":2}`;
+- `campioni`: `{"vista":"corse","sorgente":"dado","n":100}` per cinque medie progressive (`n` fra 10, 30, 100, 300, 1000, 3000, 10000), `{"vista":"forma","sorgente":"raro","n":100}` per l'istogramma di quattromila medie (`n` fra 1, 2, 3, 5, 10, 20, 30, 50, 100, 200). Le sorgenti sono `moneta`, `dado`, `attesa`, `raro` e `pesante`;
+- `entropia`: `{"p":[4,2,1,1]}`, con al più otto pesi, mostra il codice di Huffman; aggiungendo `"q":[1,1,1,1]` confronta la legge vera con una previsione.
 
 Per aggiungerne uno servono il modulo, la voce nell'indice, i testi inglesi e i controlli in `tools/qa_frontiera_browser.py`.
 

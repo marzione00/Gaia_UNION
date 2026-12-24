@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Un padre di due deviazioni
+::: previsione Un padre due deviazioni sopra la media
 Le stature sono misurate in deviazioni standard dalla media. Il legame fra padri e figli, detto correlazione, è circa $0{,}5$. Un padre sta due deviazioni sopra la media. Quanto ci si aspetta dal figlio?
 ( ) Due deviazioni sopra la media.
 (x) Una deviazione sopra la media.
@@ -62,7 +62,7 @@ Se $p_X(x)>0$, la legge di $Y$ sapendo che $X=x$ è $p(y\mid x)=\dfrac{p(x,y)}{p
 ::: lettura La tabella della pioggia
 {"w":420,"h":204,"items":[{"t":"text","p":[151.0,36],"s":"0 min","size":14,"c":"muted"},{"t":"text","p":[217.0,36],"s":"10 min","size":14,"c":"muted"},{"t":"text","p":[283.0,36],"s":"20 min","size":14,"c":"muted"},{"t":"text","p":[363.0,36],"s":"totale","size":14,"c":"muted"},{"t":"text","p":[106,75],"s":"asciutto","size":14,"c":"muted","a":"end"},{"t":"text","p":[106,117],"s":"pioggia","size":14,"c":"muted","a":"end"},{"t":"text","p":[106,171],"s":"totale","size":14,"c":"muted","a":"end"},{"t":"rect","vuoto":true,"p":[120,50,62,38],"c":"body","r":5},{"t":"text","p":[151.0,75],"s":"0,50","size":15.5,"c":"ax"},{"t":"rect","vuoto":true,"p":[186,50,62,38],"c":"body","r":5},{"t":"text","p":[217.0,75],"s":"0,15","size":15.5,"c":"ax"},{"t":"rect","vuoto":true,"p":[252,50,62,38],"c":"body","r":5},{"t":"text","p":[283.0,75],"s":"0,05","size":15.5,"c":"ax"},{"t":"rect","vuoto":true,"p":[332,50,62,38],"c":"muted","r":5},{"t":"text","p":[363.0,75],"s":"0,70","size":15.5,"c":"ax"},{"t":"rect","vuoto":true,"p":[120,92,62,38],"c":"body","r":5},{"t":"text","p":[151.0,117],"s":"0,05","size":15.5,"c":"ax"},{"t":"rect","vuoto":true,"p":[186,92,62,38],"c":"body","r":5},{"t":"text","p":[217.0,117],"s":"0,10","size":15.5,"c":"ax"},{"t":"rect","vuoto":true,"p":[252,92,62,38],"c":"accent","r":5,"parte":"c"},{"t":"text","p":[283.0,117],"s":"0,15","size":15.5,"c":"accent","parte":"c"},{"t":"rect","vuoto":true,"p":[332,92,62,38],"c":"force","r":5,"parte":"r"},{"t":"text","p":[363.0,117],"s":"0,30","size":15.5,"c":"force","parte":"r"},{"t":"rect","vuoto":true,"p":[120,146,62,38],"c":"muted","r":5},{"t":"text","p":[151.0,171],"s":"0,55","size":15.5,"c":"ax"},{"t":"rect","vuoto":true,"p":[186,146,62,38],"c":"muted","r":5},{"t":"text","p":[217.0,171],"s":"0,25","size":15.5,"c":"ax"},{"t":"rect","vuoto":true,"p":[252,146,62,38],"c":"force3","r":5,"parte":"m"},{"t":"text","p":[283.0,171],"s":"0,20","size":15.5,"c":"force3","parte":"m"},{"t":"rect","vuoto":true,"p":[332,146,62,38],"c":"muted","r":5},{"t":"text","p":[363.0,171],"s":"1","size":15.5,"c":"ax"}]}
 ---
-$$P(Y=20\mid X=1)=\frac{\parte{c}{0{,}15}}{\parte{r}{0{,}30}}=0{,}5\qquad P(Y=20)=\parte{m}{0{,}20}$$
+$$\begin{aligned}P(Y=20\mid X=1)&=\frac{\parte{c}{0{,}15}}{\parte{r}{0{,}30}}=0{,}5\\ P(Y=20)&=\parte{m}{0{,}20}\end{aligned}$$
 
 [c] $0{,}15$ : la casella: piove e il treno ha venti minuti di ritardo
 [r] $0{,}30$ : il margine della riga: la probabilità che piova

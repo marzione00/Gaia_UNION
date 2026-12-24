@@ -1,3 +1,11 @@
+# 3.6.0: probabilità e informazione
+
+- Il settore «Probabilità» di Numerantia è completo: sei stazioni, dal teorema di Bayes all'entropia, con ventiquattro lezioni in italiano e in inglese, 120 esercizi svolti a passi e 72 domande che spiegano ogni risposta. Il cammino è quello delle altre stazioni: l'intuizione, il formalismo, il metodo, le applicazioni.
+- Cinque laboratori nuovi. «Un segnale e la sua causa» mostra mille casi uno per uno e la fiducia che resta dopo un esame positivo. «Leggi di probabilità» disegna sei leggi con il loro punto di equilibrio e misura l'area di un intervallo. «Due variabili» condiziona una tabella toccandone una riga, oppure taglia una nuvola di punti.
+- «Medie di molti» fa correre cinque medie verso il valore atteso e fa apparire la campana, anche dove la campana manca: una sorgente è priva di media, e si vede. «Entropia» sposta i pesi dei simboli e costruisce il codice più corto.
+- Le lezioni preparano le galassie seguenti: filtri antispam e filtri di Bloom, code e affidabilità, sondaggi e prove A/B, compressione, password, canali disturbati, funzioni di perdita delle reti neurali.
+- Per chi scrive: le configurazioni dei laboratori sono in `docs/FRONTIERA.md`, i termini inglesi in `docs/GLOSSARIO_FRONTIERA.md`. Collaudo: i numeri delle lezioni sono rifatti in `tests/frontiera-conti.test.mjs`, i motori in `tests/frontiera-motori.test.mjs`.
+
 # 3.5.0: algebra lineare
 
 - Il settore «Algebra lineare» di Numerantia è completo: alle lezioni su autovalori e diagonalizzazione si aggiungono otto stazioni, da «Sistemi lineari» a «Spazi complessi e prodotto tensoriale». Sono trentadue lezioni nuove, in italiano e in inglese, con 160 esercizi svolti a passi e 96 domande che spiegano ogni risposta. Il cammino è quello delle stazioni campione: l'intuizione, il formalismo, il metodo, le applicazioni.

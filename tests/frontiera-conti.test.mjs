@@ -11,6 +11,7 @@ import { CIRCUITI } from '../src/frontiera/laboratori/circuiti.js';
 import { esamina } from '../src/frontiera/laboratori/gauss.js';
 import { singolari, tipoForma } from '../src/frontiera/laboratori/trasformazioni.js';
 import { migliore, scarti } from '../src/frontiera/laboratori/minimi.js';
+import { bayes, LEGGI, fra, SORGENTI, congiunta, entropia, incrociata, divergenza, normalizza, mutua, huffman, lunghezza } from '../src/frontiera/probabilita.js';
 const cartella = new URL('../content/frontiera/lezioni/', import.meta.url), lezioni = fs.readdirSync(cartella).filter(f => f.endsWith('.md')), testo = f => fs.readFileSync(new URL(f, cartella), 'utf8');
 const vicino = (a, b, nota = '', e = 1e-9) => assert.ok(Math.abs(a - b) <= e, `${nota}: ${a} e ${b}`), stato = (A, w) => leggi(A, w).passi.map(p => p.stati.join('+')).join(' '), A = x => automa(daLezione(x));
 const terzultimo = A({ alfabeto: '01', finali: ['q3'], delta: { q0: { 0: 'q0', 1: ['q0', 'q1'] }, q1: { 0: 'q2', 1: 'q2' }, q2: { 0: 'q3', 1: 'q3' }, q3: {} } });
@@ -31,6 +32,11 @@ test('ogni laboratorio di una lezione si apre con la sua configurazione', () => 
         else if (id === 'gauss') { assert.ok(c.matrice.every(r => r.length === c.matrice[0].length), f); assert.ok(ridotta(c).ridotta, f); }
         else if (id === 'trasformazioni') { assert.ok(!c.vista || ['griglia', 'composizione', 'base', 'assi', 'forma'].includes(c.vista), f); assert.ok(c.matrice.flat().every(x => Math.abs(x) <= 5), f); if (c.vista === 'forma') assert.equal(c.matrice[0][1], c.matrice[1][0], f); }
         else if (id === 'minimi') { if (c.vista === 'proiezione') assert.ok([...c.a, ...c.b].every(x => Math.abs(x) <= 6), f); else assert.ok(migliore(c.punti).retta, f); }
+        else if (id === 'bayes') { assert.ok(['esame', 'posta', 'allarme'].includes(c.storia), f); assert.ok([c.prima, c.vero, c.falso].every(x => x > 0 && x < 100), f); }
+        else if (id === 'leggi') { const { legge, intervallo, scelte = [], cumulata, ...q } = c; for (const k of [legge, ...scelte]) assert.ok(LEGGI[k], f); assert.deepEqual(Object.keys(q).sort(), Object.keys(LEGGI[legge].parametri).sort(), f); const P = fra(legge, ...intervallo, q); assert.ok(P > 0 && P <= 1, f); }
+        else if (id === 'congiunte') { if (c.vista === 'nuvola') assert.ok(Math.abs(c.rho) < 1, f); else { assert.equal(c.pesi.length, c.righe.length, f); assert.ok(c.pesi.every(r => r.length === c.colonne.length), f); assert.ok(congiunta(c.pesi, c.righe, c.colonne).vx > 0, f); } }
+        else if (id === 'campioni') { assert.ok(SORGENTI[c.sorgente], f); assert.ok((c.vista === 'corse' ? [10, 30, 100, 300, 1000, 3000, 10000] : [1, 2, 3, 5, 10, 20, 30, 50, 100, 200]).includes(c.n), f); }
+        else if (id === 'entropia') { assert.ok(c.p.length <= 8 && c.p.every(x => x > 0), f); if (c.q) assert.equal(c.q.length, c.p.length, f); }
         else assert.fail(`${f}: laboratorio ${id}`);
     }
     assert.ok(quanti >= 20);
@@ -100,4 +106,23 @@ test('algebra lineare: rette dei minimi quadrati e proiezioni', () => {
     for (const [f, x] of [['ortogonalita-e-minimi-quadrati-1.md', 1], ['ortogonalita-e-minimi-quadrati-2.md', .84], ['decomposizione-ai-valori-singolari-3.md', 1]]) { const { a, b } = lab(f, 'minimi'); vicino((a[0] * b[0] + a[1] * b[1]) / (a[0] ** 2 + a[1] ** 2), x, f); }
     // La somma degli scarti e quella pesata con x si annullano insieme.
     const r = scarti(quattro, m.retta); vicino(r.reduce((a, x) => a + x, 0), 0); vicino(r.reduce((a, x, i) => a + x * quattro[i][0], 0), 0);
+});
+
+test('probabilità: Bayes, conteggi e attese detti nelle lezioni', () => {
+    const E = lab('probabilita-e-teorema-di-bayes-1.md', 'bayes'), B = bayes(E.prima / 100, E.vero / 100, E.falso / 100); vicino(B.dopo, .154, '', .001); vicino(bayes(B.dopo, .9, .05).dopo, .766, '', .001); vicino(B.senza, .001, '', .0001);
+    vicino(1 - .8 ** 3, .488); vicino(fra('binomiale', 1, 4, { n: 4, p: 1 / 6 }), .518, '', .001); vicino(1 - fra('poisson', 0, 3, { m: 3 }), .353, '', .001); vicino(fra('esponenziale', 0, 10, { m: 10 }), .632, '', .001);
+    const T = lab('variabili-congiunte-2.md', 'congiunte'), C = congiunta(T.pesi, T.righe, T.colonne); vicino(C.px[1], .3); vicino(C.py[2], .2); vicino(C.P[1][2] / C.py[2], .75); vicino(C.P[1][2] / C.px[1], .5);
+});
+
+test('teoremi limite: errori, correzione di continuità e copertura degli intervalli', () => {
+    const M = { n: 100, p: .5 }, N = (a, b) => fra('normale', a, b, { m: 0, s: 1 }); vicino(fra('binomiale', 60, 100, M), .0284, '', 5e-5); vicino(N(2, 40), .0228, '', 5e-5); vicino(N(1.9, 40), .0287, '', 5e-5); vicino(fra('binomiale', 45, 55, M), .7287, '', 5e-5); vicino(N(-1.1, 1.1), .7287, '', 5e-5);
+    const copertura = (n, p) => { let t = 0; for (let k = 0; k <= n; k++) { const q = k / n, r = 1.96 * Math.sqrt(q * (1 - q) / n); if (q - r <= p && p <= q + r) t += LEGGI.binomiale.f(k, { n, p }); } return t; }; for (const [n, p, c] of [[100, .5, .943], [100, .1, .932], [100, .02, .866]]) vicino(copertura(n, p), c, `${n}, ${p}`, .0006);
+    vicino(.99 ** 300, .049, '', .0005); vicino((1.96 * .5 / .03) ** 2, 1067.1, '', .1); vicino(Math.log(40) / .0018, 2050, '', 1); vicino(fra('poisson', 0, 4, { m: 1 }), .996, '', .0005);
+});
+
+test('entropia: i numeri delle quattro lezioni', () => {
+    const h = p => entropia([p, 1 - p]), H = x => entropia(normalizza(x)), media = p => { const a = normalizza(p); return lunghezza(a, huffman(a)); }; vicino(H(lab('entropia-e-informazione-1.md', 'entropia').p), 1.75); vicino(entropia([1 / 2, 1 / 4, 1 / 8, 1 / 16, 1 / 64, 1 / 64, 1 / 64, 1 / 64]), 2);
+    const T = [[50, 15, 5], [5, 10, 15]]; vicino(mutua(T), .235, '', .0005); vicino(H([5, 10, 15]), 1.459, '', .0005); vicino(H([50, 15, 5]), 1.095, '', .0005); vicino(incrociata([.9, .1], [.9999, .0001]), 1.33, '', .002); vicino(divergenza([.9, .1], [.5, .5]), .531, '', .0005);
+    const C = lab('entropia-e-informazione-3.md', 'entropia').p; vicino(media(C), 2.2); vicino(H(C), 2.122, '', .0005); [[1, 1], [2, .645], [3, .533], [4, .493]].forEach(([n, x]) => { let b = [1]; for (let k = 0; k < n; k++) b = b.flatMap(q => [q * .9, q * .1]); vicino(media(b) / n, x, `blocchi ${n}`, .0006); });
+    const D = lab('entropia-e-informazione-4.md', 'entropia'); vicino(incrociata(normalizza(D.p), normalizza(D.q)), 1.28, '', .0005); vicino(H(D.p), 1.157, '', .0005); [[.01, .919], [.05, .714], [.11, .5]].forEach(([p, c]) => vicino(1 - h(p), c, '', .0005)); vicino(8 * Math.log2(94), 52.4, '', .05); vicino(5 * Math.log2(7776), 64.6, '', .05);
 });
