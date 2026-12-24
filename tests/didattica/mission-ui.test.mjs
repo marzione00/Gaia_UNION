@@ -6,7 +6,7 @@ import { UI } from '../../src/ui/toolkit.js';
 import { MissionUI } from '../../src/education/mission-ui.js';
 import { fresh } from '../../src/store.js';
 import { REFERENCE_SIGNAL } from '../../src/models/signal.js';
-import { checkMissions } from '../../scripts/controlli/check-missions.mjs';
+import { controllaMissioni } from '../../scripts/controlli/missioni.mjs';
 import { fileURLToPath } from 'node:url';
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const definition = JSON.parse(readFileSync(root + 'content/missions/echo08-signal.json', 'utf8'));
@@ -172,7 +172,7 @@ test('every quiz choice has a nonempty accessible label', () => {
     }
 });
 test('build-time mission validation includes source references and existing glyph coverage', () => {
-    const report = checkMissions(root);
-    assert.equal(report.errors.length, 0, JSON.stringify(report.errors));
-    assert.ok(report.checks >= 10);
+    const report = controllaMissioni(root);
+    assert.equal(report.errori.length, 0, JSON.stringify(report.errori));
+    assert.ok(report.controlli >= 10);
 });
