@@ -2,30 +2,31 @@
 // HTML, per chi manca di WebGL 2, ha una connessione lenta oppure usa un lettore di schermo. Il diario è lo stesso
 // del sito 3D, quindi letture, prove e padronanza dei concetti si ritrovano da entrambe le parti.
 import '../compat.js';
-import { BookReader, loadMathJax } from '../book/reader.js';
 import { escapeHtml as e } from '../book/markdown.js';
+import { BookReader, loadMathJax } from '../book/reader.js';
+import { creaAmmasso, indirizzo as indirizzoFrontiera, leggiIndirizzo } from '../frontiera/ammasso.js';
+import { avviso, cambiaLingua, parola } from '../lingua.js';
+import { setReview, touchRecent } from '../moduli/biblioteca.js';
 import { ModuleView, splitKey } from '../moduli/vista.js';
-import { touchRecent, setReview } from '../moduli/biblioteca.js';
 import { setSolved, solvedKey } from '../navigation/expeditions.js';
-import { openStore } from '../store.js';
-import { store as bankStore, entriesFor, knownScope } from '../quiz/banche.js';
-import { compose, score, scopeLabel, defaultLength, SCORING } from '../quiz/simulazione.js';
+import { entriesFor, knownScope, store as bankStore } from '../quiz/banche.js';
 import {
     aggiorna,
-    deboli,
+    AMBITO_RIPASSO,
     conta,
+    deboli,
     modelliDaRipassare,
-    unitaDaRipassare,
     moduloPer,
-    registraNomi,
     nomeConcetto,
-    AMBITO_RIPASSO
+    registraNomi,
+    unitaDaRipassare
 } from '../quiz/padronanza.js';
-import { quesito, leggi, indirizzo, impronta, ambitoBreve, MASSIMO_UNITA } from './prova.js';
-import { semi, foglioTesto, foglioSoluzioni } from './docente.js';
+import { compose, defaultLength, scopeLabel, score, SCORING } from '../quiz/simulazione.js';
+import { openStore } from '../store.js';
+import { html } from '../ui/html.js';
+import { foglioSoluzioni, foglioTesto, semi } from './docente.js';
+import { ambitoBreve, impronta, indirizzo, leggi, MASSIMO_UNITA, quesito } from './prova.js';
 import { qrSvg } from './qr.js';
-import { cambiaLingua, parola, avviso } from '../lingua.js';
-import { creaAmmasso, indirizzo as indirizzoFrontiera, leggiIndirizzo } from '../frontiera/ammasso.js';
 
 const main = document.querySelector('#contenuto'),
     annuncio = document.querySelector('#annuncio');
@@ -254,13 +255,65 @@ async function apriFrontiera(dove, vivo) {
 function unita() {
     const gruppi = DISCIPLINE.map(([codice, nome]) => {
         const l = catalogo.modules.filter(m => m.id.startsWith(codice));
-        return `<details><summary>${parola(nome)} · ${l.length} unità</summary><ul class="unita">${l.map(m => `<li><strong>${e(m.title)}</strong><div class="azioni"><a href="#/moduli?unit=${m.id}" aria-label="Moduli: ${e(m.title)}">Moduli</a>${capitoli.some(c => c.unit === m.id) ? `<a href="#/capitolo?unit=${m.id}" aria-label="Capitolo del libro: ${e(m.title)}">Capitolo del libro</a>` : ''}<a href="#/prova?ambito=${m.id}" aria-label="Prova di 20 quesiti: ${e(m.title)}">Prova di 20 quesiti</a></div></li>`).join('')}</ul></details>`;
+        return html`
+            <details>
+                <summary>${parola(nome)} · ${l.length} unità</summary>
+                <ul class="unita">
+                    ${l
+                        .map(
+                            m => html`
+                                <li>
+                                    <strong>${e(m.title)}</strong>
+                                    <div class="azioni">
+                                        <a href="#/moduli?unit=${m.id}" aria-label="Moduli: ${e(m.title)}">Moduli</a>
+                                        ${
+                                            capitoli.some(c => c.unit === m.id)
+                                                ? html`
+                                                      <a
+                                                          href="#/capitolo?unit=${m.id}"
+                                                          aria-label="Capitolo del libro: ${e(m.title)}"
+                                                      >
+                                                          Capitolo del libro
+                                                      </a>
+                                                  `
+                                                : ''
+                                        }
+                                        <a
+                                            href="#/prova?ambito=${m.id}"
+                                            aria-label="Prova di 20 quesiti: ${e(m.title)}"
+                                        >
+                                            Prova di 20 quesiti
+                                        </a>
+                                    </div>
+                                </li>
+                            `
+                        )
+                        .join('')}
+                </ul>
+            </details>
+        `;
     }).join('');
     const n = conta(diario.data.padronanza).debole;
     mostra(
         'Unità',
-        `<h1>Le unità di GAIA</h1><p>Lezioni, moduli e prove delle quattro discipline, senza grafica 3D. Letture ed esiti restano nel diario di questo browser, lo stesso del sito 3D.</p>
-${n ? `<p class="avviso">Hai ${n === 1 ? 'un concetto' : n + ' concetti'} da riprendere. <a href="#/ripasso">Apri il ripasso</a>.</p>` : ''}${diario.persistent ? '' : '<p class="avviso">Questo browser nega la memoria al sito: letture ed esiti si perdono alla chiusura della pagina.</p>'}${gruppi}`
+        html`
+            <h1>Le unità di GAIA</h1>
+            <p>
+                Lezioni, moduli e prove delle quattro discipline, senza grafica 3D. Letture ed esiti restano nel diario
+                di questo browser, lo stesso del sito 3D.
+            </p>
+            ${
+                n
+                    ? html`
+                          <p class="avviso">
+                              Hai ${n === 1 ? 'un concetto' : n + ' concetti'} da riprendere.
+                              <a href="#/ripasso">Apri il ripasso</a>
+                              .
+                          </p>
+                      `
+                    : ''
+            }${diario.persistent ? '' : '<p class="avviso">Questo browser nega la memoria al sito: letture ed esiti si perdono alla chiusura della pagina.</p>'}${gruppi}
+        `
     );
 }
 
@@ -268,7 +321,24 @@ ${n ? `<p class="avviso">Hai ${n === 1 ? 'un concetto' : n + ' concetti'} da rip
 function caselle(registro) {
     return DISCIPLINE.map(([, d]) => {
         const l = registro.banche.filter(b => b.discipline === d).sort((a, b) => a.planet - b.planet);
-        return `<details><summary>${parola(d)} · ${l.length} unità</summary><div><label class="spunta"><input type="checkbox" data-tutte="${d}"> Tutta la disciplina</label><div class="griglia">${l.map(b => `<label><input type="checkbox" name="unita" data-d="${d}"${b.livello === 'avanzato' ? ' data-avanzata' : ''} value="${b.unit}"><span>${e(titoloDi(b.unit))}${b.livello === 'avanzato' ? ' <span class="tenue">(avanzata)</span>' : ''}</span></label>`).join('')}</div></div></details>`;
+        return `<details><summary>${parola(d)} · ${l.length} unità</summary><div><label class="spunta"><input type="checkbox" data-tutte="${d}"> Tutta la disciplina</label><div class="griglia">${l
+            .map(
+                b => html`
+                    <label>
+                        <input
+                            type="checkbox"
+                            name="unita"
+                            data-d="${d}"
+                            ${b.livello === 'avanzato' ? ' data-avanzata' : ''}
+                            value="${b.unit}"
+                        />
+                        <span>
+                            ${e(titoloDi(b.unit))}${b.livello === 'avanzato' ? ' <span class="tenue">(avanzata)</span>' : ''}
+                        </span>
+                    </label>
+                `
+            )
+            .join('')}</div></div></details>`;
     }).join('');
 }
 /** «Tutta la disciplina» prende le unità di base, e quelle avanzate quando la prova include gli argomenti avanzati. */
@@ -359,7 +429,19 @@ async function svolgi(sim, { nome, nota = '', chiave, vivo, extra = {} }) {
     if (stato.consegnata) return correggi(sim, risposte, { nome, nota, chiave, vivo });
     mostra(
         'Prova',
-        `<h1>Prova: ${e(nome)}</h1>${nota}${banche.loaded().some(b => avviso(b) && sim.unita.includes(b.unit)) ? '<p class="avviso">I quesiti di questa prova per ora esistono soltanto in italiano.</p>' : ''}<p>${qs.length === 1 ? 'Un quesito' : qs.length + ' quesiti'}. Un punto per ogni risposta esatta, zero per le omesse, ${num(SCORING.errata)} per le errate. Nessun limite di tempo.</p><form>${qs.map((q, i) => quesito(q, i, { data: risposte[q.id] })).join('')}<p id="conto" class="tenue"></p><button>Consegna</button></form>`
+        html`
+            <h1>Prova: ${e(nome)}</h1>
+            ${nota}${banche.loaded().some(b => avviso(b) && sim.unita.includes(b.unit)) ? '<p class="avviso">I quesiti di questa prova per ora esistono soltanto in italiano.</p>' : ''}
+            <p>
+                ${qs.length === 1 ? 'Un quesito' : qs.length + ' quesiti'}. Un punto per ogni risposta esatta, zero per
+                le omesse, ${num(SCORING.errata)} per le errate. Nessun limite di tempo.
+            </p>
+            <form>
+                ${qs.map((q, i) => quesito(q, i, { data: risposte[q.id] })).join('')}
+                <p id="conto" class="tenue"></p>
+                <button>Consegna</button>
+            </form>
+        `
     );
     const f = main.querySelector('form'),
         date = () => qs.filter(q => risposte[q.id]).length,
@@ -410,13 +492,30 @@ async function correggi(sim, risposte, { nome, nota, chiave, vivo }) {
         `<h1>Esito: ${e(nome)}</h1>${nota}<p class="voto ${r.centesimi >= 60 ? 'ok' : 'no'}">${num(r.centesimi)}<span class="su tenue"> su 100</span></p><p>Esatte ${r.correct}, errate ${r.wrong}, omesse ${r.unanswered}.</p>
 ${
     da.length
-        ? `<h2>Concetti da riprendere</h2><ul>${da
-              .slice(0, 10)
-              .map(c => {
-                  const v = viaModulo(index, c.unita, c.concetto);
-                  return `<li>${e(nomeConcetto(c.concetto))}, ${c.correct} su ${c.total}${v ? `: <a href="${v.href}">${e(v.titolo)}</a>` : ''}</li>`;
-              })
-              .join('')}</ul>`
+        ? html`
+              <h2>Concetti da riprendere</h2>
+              <ul>
+                  ${da
+                      .slice(0, 10)
+                      .map(c => {
+                          const v = viaModulo(index, c.unita, c.concetto);
+                          return html`
+                              <li>
+                                  ${e(nomeConcetto(c.concetto))}, ${c.correct} su
+                                  ${c.total}${
+                                      v
+                                          ? html`
+                                                :
+                                                <a href="${v.href}">${e(v.titolo)}</a>
+                                            `
+                                          : ''
+                                  }
+                              </li>
+                          `;
+                      })
+                      .join('')}
+              </ul>
+          `
         : '<p>Nessun concetto lasciato indietro.</p>'
 }
 <p class="niente-stampa azioni-esito"><a class="bottone" href="#/ripasso">Ripasso</a> <button type="button" class="secondario" id="stampa">Stampa la correzione</button> <button type="button" class="secondario" id="rifai">Svuota e rifai</button></p><h2>Correzione</h2>${qs.map((q, i) => quesito(q, i, { data: risposte[q.id], corretto: true, studia: viaModulo(index, q.unita, q.concetti[0]) })).join('')}`
@@ -501,18 +600,65 @@ async function ripasso(q, vivo) {
     if (!vivo()) return;
     mostra(
         'Ripasso',
-        `<h1>Ripasso</h1>${n.debole + n.avviato + n.saldo ? `<p>Concetti da riprendere: ${n.debole}. Avviati: ${n.avviato}. Acquisiti: ${n.saldo}. Contano gli ultimi sei esiti di ciascuno.</p>` : '<p>Il ripasso nasce dalle prove consegnate: comincia da <a href="#/prova">una prova</a>.</p>'}
-${unitaDaRipassare(p).length ? `<p><a class="bottone" href="#/ripasso?seme=${aCaso()}">Prova sugli errori passati</a></p>` : ''}${
-            d.length
-                ? `<h2>Concetti da riprendere</h2>${d.length > 40 ? `<p class="tenue">I primi 40 di ${d.length}, dal più debole.</p>` : ''}<ul class="unita concetti">${d
-                      .slice(0, 40)
-                      .map(c => {
-                          const m = viaModulo(index, c.unita, c.concetto);
-                          return `<li><strong>${e(nomeConcetto(c.concetto))}</strong><div class="azioni"><span class="tenue">${e(titoloDi(c.unita))}, ${Math.round(c.quota * c.esiti)} su ${c.esiti}</span>${m ? `<a href="${m.href}">${e(m.titolo)}</a>` : ''}</div></li>`;
-                      })
-                      .join('')}</ul>`
-                : ''
-        }`
+        html`
+            <h1>Ripasso</h1>
+            ${
+                n.debole + n.avviato + n.saldo
+                    ? html`
+                          <p>
+                              Concetti da riprendere: ${n.debole}. Avviati: ${n.avviato}. Acquisiti: ${n.saldo}. Contano
+                              gli ultimi sei esiti di ciascuno.
+                          </p>
+                      `
+                    : '<p>Il ripasso nasce dalle prove consegnate: comincia da <a href="#/prova">una prova</a>.</p>'
+            }
+            ${
+                unitaDaRipassare(p).length
+                    ? html`
+                          <p><a class="bottone" href="#/ripasso?seme=${aCaso()}">Prova sugli errori passati</a></p>
+                      `
+                    : ''
+            }${
+                d.length
+                    ? html`
+                          <h2>Concetti da riprendere</h2>
+                          ${
+                              d.length > 40
+                                  ? html`
+                                        <p class="tenue">I primi 40 di ${d.length}, dal più debole.</p>
+                                    `
+                                  : ''
+                          }
+                          <ul class="unita concetti">
+                              ${d
+                                  .slice(0, 40)
+                                  .map(c => {
+                                      const m = viaModulo(index, c.unita, c.concetto);
+                                      return html`
+                                          <li>
+                                              <strong>${e(nomeConcetto(c.concetto))}</strong>
+                                              <div class="azioni">
+                                                  <span class="tenue">
+                                                      ${e(titoloDi(c.unita))}, ${Math.round(c.quota * c.esiti)} su
+                                                      ${c.esiti}
+                                                  </span>
+                                                  ${
+                                                      m
+                                                          ? html`
+                                                                <a href="${m.href}">${e(m.titolo)}</a>
+                                                            `
+                                                          : ''
+                                                  }
+                                              </div>
+                                          </li>
+                                      `;
+                                  })
+                                  .join('')}
+                          </ul>
+                      `
+                    : ''
+            }
+        `
     );
 }
 
@@ -624,7 +770,11 @@ async function vai() {
         document.body.classList.add('pagina');
         mostra(
             'Errore',
-            `<h1>Pagina non disponibile</h1><p>${e(err.message)}</p><p><button type="button">Riprova</button></p>`
+            html`
+                <h1>Pagina non disponibile</h1>
+                <p>${e(err.message)}</p>
+                <p><button type="button">Riprova</button></p>
+            `
         );
         main.querySelector('button').onclick = vai;
     }
@@ -647,5 +797,8 @@ try {
     addEventListener('hashchange', vai);
     await vai();
 } catch (err) {
-    main.innerHTML = `<h1>GAIA non si è caricata</h1><p>${e(err.message)}</p>`;
+    main.innerHTML = html`
+        <h1>GAIA non si è caricata</h1>
+        <p>${e(err.message)}</p>
+    `;
 }

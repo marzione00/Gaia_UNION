@@ -17,6 +17,7 @@
  *
  * Math is left to MathJax: it is only HTML-escaped. Everything else is escaped before formatting, so a
  * chapter cannot inject markup. */
+import { html } from '../ui/html.js';
 import { renderFigure } from './figures.js';
 
 const BLOCKS = {
@@ -64,10 +65,25 @@ export function inline(text, links = []) {
         links.push(target);
         if (/^unit:/.test(target)) {
             const [unit, anchor = ''] = target.slice(5).split('#');
-            return `<a class="libro-rimando" data-unit="${unit}" data-anchor="${anchor}" href="#/libro?unit=${unit}${anchor ? '&sezione=' + anchor : ''}">${label}</a>`;
+            return html`
+                <a
+                    class="libro-rimando"
+                    data-unit="${unit}"
+                    data-anchor="${anchor}"
+                    href="#/libro?unit=${unit}${anchor ? '&sezione=' + anchor : ''}"
+                >
+                    ${label}
+                </a>
+            `;
         }
-        if (target.startsWith('#')) return `<a href="${target}" data-anchor="${target.slice(1)}">${label}</a>`;
-        if (/^https:\/\//.test(target)) return `<a href="${target}" target="_blank" rel="noopener">${label}</a>`;
+        if (target.startsWith('#'))
+            return html`
+                <a href="${target}" data-anchor="${target.slice(1)}">${label}</a>
+            `;
+        if (/^https:\/\//.test(target))
+            return html`
+                <a href="${target}" target="_blank" rel="noopener">${label}</a>
+            `;
         return label;
     });
     // The formulas set aside above come back between two control characters, which no text contains.
@@ -135,7 +151,9 @@ export function parseChapter(source, { blocchi = null } = {}) {
                     if (k < L.length) block.push(L[k]);
                 }
                 k++;
-                html.push(`<div class="libro-formula">${escapeHtml(block.join('\n'))}</div>`);
+                html.push(html`
+                    <div class="libro-formula">${escapeHtml(block.join('\n'))}</div>
+                `);
                 continue;
             }
             if (/^- /.test(l) || /^\d+\. /.test(l)) {
@@ -146,7 +164,9 @@ export function parseChapter(source, { blocchi = null } = {}) {
                     k++;
                     while (k < L.length && /^ {2,}\S/.test(L[k])) item += ' ' + L[k++].trim();
                     words += wordsOf(item);
-                    items.push(`<li>${inline(item, links)}</li>`);
+                    items.push(html`
+                        <li>${inline(item, links)}</li>
+                    `);
                 }
                 html.push(`<${ordered ? 'ol' : 'ul'}>${items.join('')}</${ordered ? 'ol' : 'ul'}>`);
                 continue;
@@ -169,9 +189,21 @@ export function parseChapter(source, { blocchi = null } = {}) {
                 images.push(src);
                 words += wordsOf(caption);
                 k++;
-                html.push(
-                    `<figure class="libro-figura" id="${id}"><div class="libro-svg-esterno" data-src="${escapeHtml(src)}" role="img" aria-label="${escapeHtml(caption.replace(/\$/g, '') || 'Figura ' + figures.length)}" style="--w:${w}px;aspect-ratio:${w}/${h}"></div><figcaption><span class="libro-etichetta">Figura ${figures.length}.</span>${caption ? ' ' + inline(caption, links) : ''}</figcaption></figure>`
-                );
+                html.push(html`
+                    <figure class="libro-figura" id="${id}">
+                        <div
+                            class="libro-svg-esterno"
+                            data-src="${escapeHtml(src)}"
+                            role="img"
+                            aria-label="${escapeHtml(caption.replace(/\$/g, '') || 'Figura ' + figures.length)}"
+                            style="--w:${w}px;aspect-ratio:${w}/${h}"
+                        ></div>
+                        <figcaption>
+                            <span class="libro-etichetta">Figura ${figures.length}.</span>
+                            ${caption ? ' ' + inline(caption, links) : ''}
+                        </figcaption>
+                    </figure>
+                `);
                 continue;
             }
             if (l.startsWith('|')) {
@@ -185,9 +217,42 @@ export function parseChapter(source, { blocchi = null } = {}) {
                 [head, ...rest].flat().forEach(c => {
                     words += wordsOf(c);
                 });
-                html.push(
-                    `<div class="libro-tabella"><table><thead><tr>${head.map(c => (c.trim() ? `<th scope="col">${inline(c, links)}</th>` : '<td></td>')).join('')}</tr></thead><tbody>${rest.map(r => `<tr>${r.map(c => `<td>${inline(c, links)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`
-                );
+                html.push(html`
+                    <div class="libro-tabella">
+                        <table>
+                            <thead>
+                                <tr>
+                                    ${head
+                                        .map(c =>
+                                            c.trim()
+                                                ? html`
+                                                      <th scope="col">${inline(c, links)}</th>
+                                                  `
+                                                : '<td></td>'
+                                        )
+                                        .join('')}
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${rest
+                                    .map(
+                                        r => html`
+                                            <tr>
+                                                ${r
+                                                    .map(
+                                                        c => html`
+                                                            <td>${inline(c, links)}</td>
+                                                        `
+                                                    )
+                                                    .join('')}
+                                            </tr>
+                                        `
+                                    )
+                                    .join('')}
+                            </tbody>
+                        </table>
+                    </div>
+                `);
                 continue;
             }
             const para = [l];
@@ -195,7 +260,9 @@ export function parseChapter(source, { blocchi = null } = {}) {
             while (k < L.length && L[k].trim() && !structural(L[k])) para.push(L[k++]);
             const text = para.join(' ').trim();
             words += wordsOf(text);
-            html.push(`<p>${inline(text, links)}</p>`);
+            html.push(html`
+                <p>${inline(text, links)}</p>
+            `);
         }
         return html.join('\n');
     };
@@ -207,7 +274,12 @@ export function parseChapter(source, { blocchi = null } = {}) {
             else parti.at(-1).push(r);
         return parti.length === 1
             ? body(L)
-            : `<ol class="fr-svolgimento">${parti.map((p, k) => `<li${k ? ' hidden' : ''}>${body(p)}</li>`).join('')}</ol><button type="button" data-azione="passo">Passo successivo</button>`;
+            : html`
+                  <ol class="fr-svolgimento">
+                      ${parti.map((p, k) => html`<li${k ? ' hidden' : ''}>${body(p)}</li>`).join('')}
+                  </ol>
+                  <button type="button" data-azione="passo">Passo successivo</button>
+              `;
     };
     // Collect lines up to the next block or heading, then render them as body text.
     let buffer = [];
@@ -230,7 +302,10 @@ export function parseChapter(source, { blocchi = null } = {}) {
                     `<section class="libro-sezione" id="${id}" aria-labelledby="${id}-titolo"><h2 id="${id}-titolo">${inline(title, links)}</h2>`
                 );
                 open = true;
-            } else out.push(`<h3 id="${id}">${inline(title, links)}</h3>`);
+            } else
+                out.push(html`
+                    <h3 id="${id}">${inline(title, links)}</h3>
+                `);
             toc.push({ id, title, level });
             continue;
         }
@@ -293,22 +368,49 @@ export function parseChapter(source, { blocchi = null } = {}) {
                 const n = exercises.length,
                     task = body(sep < 0 ? inner : inner.slice(0, sep)),
                     sol = sep < 0 ? '' : (blocchi ? solutionSteps : body)(inner.slice(sep + 1));
-                out.push(
-                    `<div class="libro-blocco libro-esercizio" id="${id}"><div class="libro-intestazione"><span class="libro-etichetta">Esercizio ${n}</span>${title ? ` <span class="libro-titolo-blocco">${inline(title, links)}</span>` : ''}<span class="libro-livello libro-livello-${lv ? lv[1] : 'base'}">${LEVELS[lv ? lv[1] : 'base']}</span></div>${task}${sol ? `<details class="libro-soluzione"><summary>Soluzione</summary>${sol}</details>` : ''}</div>`
-                );
+                out.push(html`
+                    <div class="libro-blocco libro-esercizio" id="${id}">
+                        <div class="libro-intestazione">
+                            <span class="libro-etichetta">Esercizio ${n}</span>
+                            ${title ? ` <span class="libro-titolo-blocco">${inline(title, links)}</span>` : ''}
+                            <span class="libro-livello libro-livello-${lv ? lv[1] : 'base'}">
+                                ${LEVELS[lv ? lv[1] : 'base']}
+                            </span>
+                        </div>
+                        ${task}${
+                            sol
+                                ? html`
+                                      <details class="libro-soluzione">
+                                          <summary>Soluzione</summary>
+                                          ${sol}
+                                      </details>
+                                  `
+                                : ''
+                        }
+                    </div>
+                `);
                 continue;
             }
             const content = body(inner);
             words += wordsOf(arg);
-            const head = `<span class="libro-etichetta">${BLOCKS[type]}</span>${arg ? ` <span class="libro-titolo-blocco">${inline(arg, links)}</span>` : ''}`;
+            const head = html`
+                <span class="libro-etichetta">${BLOCKS[type]}</span>
+                ${arg ? ` <span class="libro-titolo-blocco">${inline(arg, links)}</span>` : ''}
+            `;
             if (type === 'approfondimento')
-                out.push(
-                    `<details class="libro-blocco libro-approfondimento"><summary>${head}</summary>${content}</details>`
-                );
+                out.push(html`
+                    <details class="libro-blocco libro-approfondimento">
+                        <summary>${head}</summary>
+                        ${content}
+                    </details>
+                `);
             else
-                out.push(
-                    `<div class="libro-blocco libro-${type}"><div class="libro-intestazione">${head}</div>${content}</div>`
-                );
+                out.push(html`
+                    <div class="libro-blocco libro-${type}">
+                        <div class="libro-intestazione">${head}</div>
+                        ${content}
+                    </div>
+                `);
             continue;
         }
         if (l.trim() === ':::') throw new Error(`Riga ${i + 1}: chiusura di blocco senza apertura`);

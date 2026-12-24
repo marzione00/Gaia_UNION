@@ -1,28 +1,29 @@
-import { clamp, color } from '../renderer.js';
+import { escapeHtml } from '../book/markdown.js';
+import { docOf, DOCUMENTS } from '../documents.js';
+import { avviso } from '../lingua.js';
+import { defaults, descriptor, parameterKey, probePoints, samples, value } from '../models/curriculum.js';
+import { formulaTeX } from '../models/formule.js';
 import { scaledText } from '../navigation/text.js';
-import { palette, theme, DISCIPLINE, DISCIPLINE_HEX, caseLabel } from '../ui/toolkit.js';
-import { DOCUMENTS, docOf } from '../documents.js';
-import { descriptor, defaults, value, samples, probePoints, parameterKey } from '../models/curriculum.js';
+import { clamp, color } from '../renderer.js';
+import { html } from '../ui/html.js';
+import { caseLabel, DISCIPLINE, DISCIPLINE_HEX, palette, theme } from '../ui/toolkit.js';
+import { freshActivity } from './activities.js';
+import { ActivityUI } from './activity-ui.js';
 import {
-    LEVELS,
-    PREDICTIONS,
-    freshCourse,
-    validateBundle,
-    changeCourseParameters,
-    predictCourse,
-    captureCourse,
     answerCourse,
-    experimentResult,
+    captureCourse,
+    changeCourseParameters,
+    completeCourse,
     courseProgress,
-    completeCourse
+    experimentResult,
+    freshCourse,
+    LEVELS,
+    predictCourse,
+    PREDICTIONS,
+    validateBundle
 } from './course-engine.js';
 import { CourseScene, formatNumber as num, SCHEMATIC_KINDS } from './course-scene.js';
-import { ActivityUI } from './activity-ui.js';
-import { freshActivity } from './activities.js';
 import { orderedOptions } from './order.js';
-import { avviso } from '../lingua.js';
-import { formulaTeX } from '../models/formule.js';
-import { escapeHtml } from '../book/markdown.js';
 const names = { increases: 'CRESCE', decreases: 'DIMINUISCE', constant: 'UGUALE', undefined: 'NON DEFINITO' };
 /** Existing glyph atlas only: explicit fallbacks for the few characters it lacks, never missing squares.
  * Superscripts ⁰ to ⁹ with ⁺ and ⁻, σ, ′ and ⇌ are in the atlas since 1.9.0. */
@@ -573,14 +574,27 @@ export class CourseUI {
             const tex = formula ? formulaTeX(this.id) : null,
                 tinta = DISCIPLINE_HEX[this.definition.sector],
                 legge = tex
-                    ? `<div class="legge"><small>La relazione dell’unità</small><span class="f">$\\displaystyle ${tex}$</span></div>`
+                    ? html`
+                          <div class="legge">
+                              <small>La relazione dell’unità</small>
+                              <span class="f">$\\displaystyle ${tex}$</span>
+                          </div>
+                      `
                     : '';
             const chiave = [this.id, formula ? 1 : 0, heading, paragraphs.join('\n')].join('|');
             fogli.mostra(
                 'lezione',
                 { x, y, w: rect.w - 20, h: by - 8 - y },
                 chiave,
-                () => legge + paragraphs.map(t => `<p>${escapeHtml(t)}</p>`).join(''),
+                () =>
+                    legge +
+                    paragraphs
+                        .map(
+                            t => html`
+                                <p>${escapeHtml(t)}</p>
+                            `
+                        )
+                        .join(''),
                 {
                     classe: 'f-lezione',
                     scala: scale,
@@ -588,8 +602,20 @@ export class CourseUI {
                     etichetta: heading,
                     riserva: () =>
                         (tex
-                            ? `<div class="legge"><small>La relazione dell’unità</small>${escapeHtml(displayText(descriptor(this.id).formula))}</div>`
-                            : '') + paragraphs.map(t => `<p>${escapeHtml(t)}</p>`).join('')
+                            ? html`
+                                  <div class="legge">
+                                      <small>La relazione dell’unità</small>
+                                      ${escapeHtml(displayText(descriptor(this.id).formula))}
+                                  </div>
+                              `
+                            : '') +
+                        paragraphs
+                            .map(
+                                t => html`
+                                    <p>${escapeHtml(t)}</p>
+                                `
+                            )
+                            .join('')
                 }
             );
             U.button('course-focus', this.focusReading ? 'Riduci' : 'Espandi', x, by, 96, bh, () => {
@@ -985,7 +1011,9 @@ export class CourseUI {
                         'formula',
                         { x, y: rect.y + rect.h - 112, w, h: 62 },
                         this.id,
-                        () => `<span class="f">$\\displaystyle ${tex}$</span>`,
+                        () => html`
+                            <span class="f">$\\displaystyle ${tex}$</span>
+                        `,
                         {
                             classe: 'f-formula',
                             scala: this.R.readingScale || 1,

@@ -1,6 +1,7 @@
 /** L'elenco degli argomenti (3.1.0): le unità raccolte per area, nell'ordine di studio, con quello che è già stato
  * fatto. Qui si prepara soltanto l'HTML del foglio; la pagina lo mostra e risponde ai tocchi (src/app.js). */
 import { escapeHtml } from '../book/markdown.js';
+import { html } from '../ui/html.js';
 import { DISCIPLINE_HEX } from '../ui/toolkit.js';
 
 const percento = q => Math.round(100 * Math.max(0, Math.min(1, q || 0)));
@@ -34,13 +35,63 @@ export function sezioni(aree, unita) {
         .sort((a, b) => a.settore - b.settore || a.id - b.id);
 }
 export function elenco(sez, { discipline, scelta = null, vuoto = '' } = {}) {
-    if (!sez.length) return `<p class="vuoto">${escapeHtml(vuoto)}</p>`;
+    if (!sez.length)
+        return html`
+            <p class="vuoto">${escapeHtml(vuoto)}</p>
+        `;
     return sez
         .map(s => {
             const q = percento(s.unita.reduce((a, u) => a + u.quota, 0) / s.unita.length),
                 finite = s.unita.filter(u => u.stato === 'complete').length;
             const n = s.unita.length;
-            return `<section style="--c:${DISCIPLINE_HEX[s.settore]}"><header style="--c:${DISCIPLINE_HEX[s.settore]}"><i class="anello" style="--q:${q}" role="img" aria-label="${q}%"></i><h2><small>${escapeHtml(discipline[s.settore])}</small>${escapeHtml(s.nome)}</h2><span>${finite ? `${finite} di ${n} completate` : n === 1 ? 'una unità' : `${n} unità`}</span></header><ul>${s.unita.map(u => `<li class="${u.id === scelta ? 'scelta' : ''}" style="--c:${DISCIPLINE_HEX[s.settore]}"><button type="button" class="unita" data-azione="unita" data-unita="${u.id}"><span class="codice">${escapeHtml(u.codice)}</span><span class="titolo">${escapeHtml(u.titolo)}</span><span class="fatto">${escapeHtml(u.fatto)}</span><span class="barra" aria-hidden="true"><i style="--q:${percento(u.quota)}"></i></span></button>${u.capitolo ? `<button type="button" class="lezione" data-azione="capitolo" data-unita="${u.id}" aria-label="${escapeHtml('Leggi il capitolo ' + u.titolo)}">Capitolo</button>` : ''}</li>`).join('')}</ul></section>`;
+            return html`
+                <section style="--c:${DISCIPLINE_HEX[s.settore]}">
+                    <header style="--c:${DISCIPLINE_HEX[s.settore]}">
+                        <i class="anello" style="--q:${q}" role="img" aria-label="${q}%"></i>
+                        <h2>
+                            <small>${escapeHtml(discipline[s.settore])}</small>
+                            ${escapeHtml(s.nome)}
+                        </h2>
+                        <span>${finite ? `${finite} di ${n} completate` : n === 1 ? 'una unità' : `${n} unità`}</span>
+                    </header>
+                    <ul>
+                        ${s.unita
+                            .map(
+                                u => html`
+                                    <li
+                                        class="${u.id === scelta ? 'scelta' : ''}"
+                                        style="--c:${DISCIPLINE_HEX[s.settore]}"
+                                    >
+                                        <button type="button" class="unita" data-azione="unita" data-unita="${u.id}">
+                                            <span class="codice">${escapeHtml(u.codice)}</span>
+                                            <span class="titolo">${escapeHtml(u.titolo)}</span>
+                                            <span class="fatto">${escapeHtml(u.fatto)}</span>
+                                            <span class="barra" aria-hidden="true">
+                                                <i style="--q:${percento(u.quota)}"></i>
+                                            </span>
+                                        </button>
+                                        ${
+                                            u.capitolo
+                                                ? html`
+                                                      <button
+                                                          type="button"
+                                                          class="lezione"
+                                                          data-azione="capitolo"
+                                                          data-unita="${u.id}"
+                                                          aria-label="${escapeHtml('Leggi il capitolo ' + u.titolo)}"
+                                                      >
+                                                          Capitolo
+                                                      </button>
+                                                  `
+                                                : ''
+                                        }
+                                    </li>
+                                `
+                            )
+                            .join('')}
+                    </ul>
+                </section>
+            `;
         })
         .join('');
 }

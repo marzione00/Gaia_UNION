@@ -5,8 +5,9 @@
  * Each exercise has a «Risolto» button, enabled once its solution has been opened, that calls
  * `onSolved(unit, exerciseId, value)`; `expeditionNote(unit)` is the line on the expeditions shown at the
  * start of the exercises. */
-import { parseChapter, escapeHtml } from './markdown.js';
-import { risorsa, avviso } from '../lingua.js';
+import { avviso, risorsa } from '../lingua.js';
+import { html } from '../ui/html.js';
+import { escapeHtml, parseChapter } from './markdown.js';
 
 let mathjax = null;
 /** Loads MathJax once, with the macros of the physics handout (\vect, \dd) and \un{…} for units. */
@@ -163,7 +164,11 @@ export class BookReader {
             this.root.innerHTML = this.missing(unit);
             return;
         }
-        this.root.innerHTML = `<div class="libro-pagina"><div class="libro-colonna"><p class="libro-dati">Caricamento del capitolo…</p></div></div>`;
+        this.root.innerHTML = html`
+            <div class="libro-pagina">
+                <div class="libro-colonna"><p class="libro-dati">Caricamento del capitolo…</p></div>
+            </div>
+        `;
         try {
             let chapter = this.cache.get(unit);
             if (!chapter) {
@@ -180,7 +185,15 @@ export class BookReader {
             await this.typeset(section);
             if (section && this.unit === unit && this.section === section) this.scrollTo(section);
         } catch (e) {
-            this.root.innerHTML = `<div class="libro-pagina"><div class="libro-colonna"><h1>Capitolo non disponibile</h1><p>${escapeHtml(e.message)}</p><button data-azione="chiudi">${escapeHtml(this.labels.close)}</button></div></div>`;
+            this.root.innerHTML = html`
+                <div class="libro-pagina">
+                    <div class="libro-colonna">
+                        <h1>Capitolo non disponibile</h1>
+                        <p>${escapeHtml(e.message)}</p>
+                        <button data-azione="chiudi">${escapeHtml(this.labels.close)}</button>
+                    </div>
+                </div>
+            `;
         }
     }
     hide() {
@@ -196,7 +209,19 @@ export class BookReader {
     monta() {}
     missing(unit) {
         const info = this.unitInfo(unit);
-        return `<div class="libro-pagina"><div class="libro-colonna"><p class="libro-occhiello">Il libro della galassia</p><h1>${escapeHtml(info?.title || unit)}</h1><p>Il capitolo di questa unità è in preparazione. Il percorso guidato e le stazioni in superficie restano disponibili.</p><button data-azione="chiudi">Vai al pianeta</button></div></div>`;
+        return html`
+            <div class="libro-pagina">
+                <div class="libro-colonna">
+                    <p class="libro-occhiello">Il libro della galassia</p>
+                    <h1>${escapeHtml(info?.title || unit)}</h1>
+                    <p>
+                        Il capitolo di questa unità è in preparazione. Il percorso guidato e le stazioni in superficie
+                        restano disponibili.
+                    </p>
+                    <button data-azione="chiudi">Vai al pianeta</button>
+                </div>
+            </div>
+        `;
     }
     render(unit, entry, ch) {
         const info = this.unitInfo(unit) || {},
@@ -204,26 +229,63 @@ export class BookReader {
             sections = ch.toc.filter(t => t.level === 2);
         const toc = ch.toc
             .map(
-                t =>
-                    `<li><a href="#" data-anchor="${t.id}" class="${t.level === 3 ? 'sotto' : ''}${this.isRead(unit, t.id) ? ' letta' : ''}">${escapeHtml(plainTitle(t.title))}</a></li>`
+                t => html`
+                    <li>
+                        <a
+                            href="#"
+                            data-anchor="${t.id}"
+                            class="${t.level === 3 ? 'sotto' : ''}${this.isRead(unit, t.id) ? ' letta' : ''}"
+                        >
+                            ${escapeHtml(plainTitle(t.title))}
+                        </a>
+                    </li>
+                `
             )
             .join('');
         const nota = avviso(entry),
             it = nota ? ' lang="it"' : '';
         const prev = this.index[this.index.indexOf(entry) - 1],
             next = this.index[this.index.indexOf(entry) + 1];
-        this.root.innerHTML = `
+        this.root.innerHTML = html`
 <nav class="libro-indice" aria-label="${escapeHtml(this.labels.toc)}"><h2>${escapeHtml(this.labels.toc)}</h2><ol${it}>${toc}</ol>
  <div class="libro-avanzamento"><span data-avanzamento></span><div class="libro-barra-progresso"><span data-barra></span></div></div>
  <div class="libro-azioni"><button data-azione="chiudi">${escapeHtml(this.labels.close)}</button><button data-azione="stampa">Stampa</button></div></nav>
 <main class="libro-pagina" tabindex="-1" aria-label="${escapeHtml(this.labels.region)}"><div class="libro-colonna">
  <div class="libro-strumenti-mobile"><button class="libro-indice-mobile" data-azione="indice">Indice</button><button class="libro-chiudi-mobile" data-azione="chiudi">${escapeHtml(this.labels.closeShort)}</button></div>
- <header class="libro-testata"><p class="libro-occhiello">${escapeHtml(ch.meta.volume || 'Il libro della galassia')}${info.area ? ' · ' + escapeHtml(info.area) : ''}</p><h1>${escapeHtml((nota && entry.titolo) || ch.meta.titolo || info.title || unit)}</h1>${ch.meta.sottotitolo ? `<p class="libro-sottotitolo"${it}>${escapeHtml(ch.meta.sottotitolo)}</p>` : ''}${nota ? `<p class="libro-lingua">${escapeHtml(nota)}</p>` : ''}
- ${this.onMission ? `<p class="libro-missione"><button data-azione="missione">Apri la missione dell’unità: lezione guidata, laboratorio e verifica</button></p>` : ''}
+ <header class="libro-testata"><p class="libro-occhiello">${escapeHtml(ch.meta.volume || 'Il libro della galassia')}${info.area ? ' · ' + escapeHtml(info.area) : ''}</p><h1>${escapeHtml((nota && entry.titolo) || ch.meta.titolo || info.title || unit)}</h1>${ch.meta.sottotitolo ? `<p class="libro-sottotitolo"${it}>${escapeHtml(ch.meta.sottotitolo)}</p>` : ''}${
+     nota
+         ? html`
+               <p class="libro-lingua">${escapeHtml(nota)}</p>
+           `
+         : ''
+ }
+ ${
+     this.onMission
+         ? html`
+               <p class="libro-missione">
+                   <button data-azione="missione">
+                       Apri la missione dell’unità: lezione guidata, laboratorio e verifica
+                   </button>
+               </p>
+           `
+         : ''
+ }
  <p class="libro-dati">${sections.length} sezioni · ${ch.figures.length ? ch.figures.length + (ch.figures.length === 1 ? ' figura · ' : ' figure · ') : ''}${ch.exercises.length} esercizi · circa ${ch.words.toLocaleString('it-IT')} parole, ${minutes} minuti di lettura${ch.meta.fonte ? ' · ' + escapeHtml(ch.meta.fonte) : ''}</p></header>
  <article class="libro-capitolo"${it}>${ch.html}</article>
  ${this.after(unit) || ''}
- <footer class="libro-piede"><div class="libro-navigazione">${prev ? `<a href="#" data-unit="${prev.unit}">◂ ${escapeHtml(prev.titolo)}</a>` : '<span></span>'}${next ? `<a href="#" data-unit="${next.unit}">${escapeHtml(next.titolo)} ▸</a>` : '<span></span>'}</div></footer>
+ <footer class="libro-piede"><div class="libro-navigazione">${
+     prev
+         ? html`
+               <a href="#" data-unit="${prev.unit}">◂ ${escapeHtml(prev.titolo)}</a>
+           `
+         : '<span></span>'
+ }${
+     next
+         ? html`
+               <a href="#" data-unit="${next.unit}">${escapeHtml(next.titolo)} ▸</a>
+           `
+         : '<span></span>'
+ }</div></footer>
 </div></main>`;
         this.page = this.root.querySelector('.libro-pagina');
         this.exercises(unit);
@@ -285,12 +347,13 @@ export class BookReader {
         if (!this.onSolved) return;
         const section = this.root.querySelector('#esercizi');
         if (section)
-            section
-                .querySelector('h2')
-                ?.insertAdjacentHTML(
-                    'afterend',
-                    `<p class="libro-spedizioni" data-spedizioni></p><p class="libro-nota-spedizioni">${escapeHtml(this.labels.risolto)}</p>`
-                );
+            section.querySelector('h2')?.insertAdjacentHTML(
+                'afterend',
+                html`
+                    <p class="libro-spedizioni" data-spedizioni></p>
+                    <p class="libro-nota-spedizioni">${escapeHtml(this.labels.risolto)}</p>
+                `
+            );
         for (const ex of this.root.querySelectorAll('.libro-esercizio')) {
             const solution = ex.querySelector('details.libro-soluzione'),
                 done = this.isSolved(unit, ex.id);
@@ -298,10 +361,26 @@ export class BookReader {
                 later =
                     review === null
                         ? ''
-                        : `<button data-azione="rivedere" data-esercizio="${ex.id}" aria-pressed="${review}">${review ? 'Da rivedere ✓' : 'Da rivedere'}</button>`;
+                        : html`
+                              <button data-azione="rivedere" data-esercizio="${ex.id}" aria-pressed="${review}">
+                                  ${review ? 'Da rivedere ✓' : 'Da rivedere'}
+                              </button>
+                          `;
             ex.insertAdjacentHTML(
                 'beforeend',
-                `<div class="libro-risolto-riga"><button data-azione="risolto" data-esercizio="${ex.id}" aria-pressed="${done}"${done || !solution ? '' : ' disabled'}>${done ? 'Risolto ✓' : 'Segna come risolto'}</button>${later}${done || !solution ? '' : '<span>Apri la soluzione per confrontarla con il tuo svolgimento.</span>'}</div>`
+                html`
+                    <div class="libro-risolto-riga">
+                        <button
+                            data-azione="risolto"
+                            data-esercizio="${ex.id}"
+                            aria-pressed="${done}"
+                            ${done || !solution ? '' : ' disabled'}
+                        >
+                            ${done ? 'Risolto ✓' : 'Segna come risolto'}
+                        </button>
+                        ${later}${done || !solution ? '' : '<span>Apri la soluzione per confrontarla con il tuo svolgimento.</span>'}
+                    </div>
+                `
             );
             // The button wakes up once the solution has been opened.
             solution?.addEventListener('toggle', () => {

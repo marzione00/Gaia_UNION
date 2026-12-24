@@ -4,5 +4,6 @@
     "singleQuote": true,
     "arrowParens": "avoid",
     "trailingComma": "none",
+    "htmlWhitespaceSensitivity": "ignore",
     "overrides": [{ "files": ["*.json", "*.yml", "*.md"], "options": { "tabWidth": 2 } }]
 }

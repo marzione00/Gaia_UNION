@@ -1,14 +1,21 @@
 // Il quesito composto (3.1.0): lo stesso contenuto che il registro della console scrive su una riga sola, qui in HTML
 // con le formule fra dollari, pronte per il compositore. La pagina lo mostra in un foglio sopra il registro
 // (src/ui/fogli.js); la logica della prova resta in terminale.js, che dice con `t.scheda` che cosa c'è da mostrare.
-import { matematica } from '../leggera/prova.js';
 import { escapeHtml } from '../book/markdown.js';
+import { matematica } from '../leggera/prova.js';
 import { parola } from '../lingua.js';
-import { plain } from './testo.js';
+import { html } from '../ui/html.js';
 import { esito } from './terminale.js';
+import { plain } from './testo.js';
 
 /** Ogni formula sta nel suo elemento, che resta vuoto finché il compositore non l'ha scritta. */
-export const formule = html => html.replace(/\$[^$]+\$/g, f => `<span class="f">${f}</span>`);
+export const formule = html =>
+    html.replace(
+        /\$[^$]+\$/g,
+        f => html`
+            <span class="f">${f}</span>
+        `
+    );
 const composto = s => formule(matematica(s)),
     semplice = s => escapeHtml(plain(s));
 
@@ -64,8 +71,38 @@ function scelte(q, data, chiusa, T) {
                     : sbagliata
                       ? 'la tua risposta'
                       : '';
-                const dentro = `<b>${o.id}</b><span>${T(o.text)}</span>${nota ? `<em>${nota}</em>` : ''}`;
-                return `<li>${chiusa ? `<div class="${cl}" data-scelta="${o.id}">${dentro}</div>` : `<button type="button" class="${cl}" data-azione="scelta" data-scelta="${o.id}" aria-pressed="${o.id === data}">${dentro}</button>`}</li>`;
+                const dentro = html`
+                    <b>${o.id}</b>
+                    <span>${T(o.text)}</span>
+                    ${
+                        nota
+                            ? html`
+                                  <em>${nota}</em>
+                              `
+                            : ''
+                    }
+                `;
+                return html`
+                    <li>
+                        ${
+                            chiusa
+                                ? html`
+                                      <div class="${cl}" data-scelta="${o.id}">${dentro}</div>
+                                  `
+                                : html`
+                                      <button
+                                          type="button"
+                                          class="${cl}"
+                                          data-azione="scelta"
+                                          data-scelta="${o.id}"
+                                          aria-pressed="${o.id === data}"
+                                      >
+                                          ${dentro}
+                                      </button>
+                                  `
+                        }
+                    </li>
+                `;
             })
             .join('') +
         '</ol>'
@@ -80,25 +117,82 @@ export function scheda(t, { formuleComposte = true, studia = () => null } = {}) 
         chiusa = c.tipo !== 'quesito';
     const righe = premessa(t).filter(l => c.tipo === 'quesito' || l.tone === 'bad');
     const testa = righe.length
-        ? `<div class="premessa${righe.every(l => l.tone === 'bad') ? ' bad' : ''}">${righe.map((l, i) => `<span${i ? ' class="altro"' : ''}>${escapeHtml(l.text)} </span>`).join('')}</div>`
+        ? html`
+              <div class="premessa${righe.every(l => l.tone === 'bad') ? ' bad' : ''}">
+                  ${righe.map((l, i) => html`<span${i ? ' class="altro"' : ''}>${escapeHtml(l.text)} </span>`).join('')}
+              </div>
+          `
         : '';
     const corpo = c.quesiti
         .map(({ q, n }) => {
             const data = t.run.answers[q.id] || null,
                 stato = chiusa ? esito(q, t.run.answers) : null;
-            const capo = `<div class="testata"><span>[${n}/${tot}] ${escapeHtml(q.unita)} · ${escapeHtml(q.topic)} · ${parola(q.difficulty)}${stato ? ' · ' + parola(stato) : ''}</span>${n === c.quesiti[0].n ? '<button type="button" data-azione="registro">Registro</button>' : ''}</div>`;
+            const capo = html`
+                <div class="testata">
+                    <span>
+                        [${n}/${tot}] ${escapeHtml(q.unita)} · ${escapeHtml(q.topic)} ·
+                        ${parola(q.difficulty)}${stato ? ' · ' + parola(stato) : ''}
+                    </span>
+                    ${n === c.quesiti[0].n ? '<button type="button" data-azione="registro">Registro</button>' : ''}
+                </div>
+            `;
             const m = chiusa && stato !== 'esatta' ? studia(q) : null;
             const dopo = !chiusa
                 ? data
-                    ? `<p class="motivo"><small>Risposta registrata: ${data}</small>Un’altra lettera la cambia.</p>`
+                    ? html`
+                          <p class="motivo">
+                              <small>Risposta registrata: ${data}</small>
+                              Un’altra lettera la cambia.
+                          </p>
+                      `
                     : ''
-                : `${stato === 'errata' ? `<div class="motivo no"><small>Perché ${data} è sbagliata</small>${T(q.distractors[data] || 'Risposta errata.')}</div>` : ''}<div class="motivo"><small>Soluzione</small>${T(q.explanation)}</div>${m ? `<button type="button" class="studia" data-azione="studia" data-modulo="${escapeHtml(m.key)}">Studia: ${escapeHtml(m.titolo)}</button>` : ''}`;
-            return `<article>${capo}<p class="consegna">${T(q.prompt)}</p>${scelte(q, data, chiusa, T)}${dopo}</article>`;
+                : html`
+                      ${
+                          stato === 'errata'
+                              ? html`
+                                    <div class="motivo no">
+                                        <small>Perché ${data} è sbagliata</small>
+                                        ${T(q.distractors[data] || 'Risposta errata.')}
+                                    </div>
+                                `
+                              : ''
+                      }
+                      <div class="motivo">
+                          <small>Soluzione</small>
+                          ${T(q.explanation)}
+                      </div>
+                      ${
+                          m
+                              ? html`
+                                    <button
+                                        type="button"
+                                        class="studia"
+                                        data-azione="studia"
+                                        data-modulo="${escapeHtml(m.key)}"
+                                    >
+                                        Studia: ${escapeHtml(m.titolo)}
+                                    </button>
+                                `
+                              : ''
+                      }
+                  `;
+            return html`
+                <article>
+                    ${capo}
+                    <p class="consegna">${T(q.prompt)}</p>
+                    ${scelte(q, data, chiusa, T)}${dopo}
+                </article>
+            `;
         })
         .join('');
     const coda =
         c.tipo === 'ripasso'
-            ? `<p class="motivo"><small>Ripasso</small>${c.restano ? (c.restano === 1 ? 'Resta un quesito: RIPASSA prosegue.' : `Restano ${c.restano} quesiti: RIPASSA prosegue.`) : 'Era l’ultimo quesito da ripassare.'}</p>`
+            ? html`
+                  <p class="motivo">
+                      <small>Ripasso</small>
+                      ${c.restano ? (c.restano === 1 ? 'Resta un quesito: RIPASSA prosegue.' : `Restano ${c.restano} quesiti: RIPASSA prosegue.`) : 'Era l’ultimo quesito da ripassare.'}
+                  </p>
+              `
             : '';
     return testa + corpo + coda;
 }

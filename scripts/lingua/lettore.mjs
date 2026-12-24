@@ -1,6 +1,8 @@
 /** Legge i testi di un file JavaScript senza dipendenze (3.0.0): trova le stringhe e i modelli fra accenti gravi, anche
  * annidati, saltando commenti ed espressioni regolari, e li riscrive tradotti lasciando il resto com'è.
  * La chiave di un modello mette un numero al posto di ogni espressione: `Tappa ${k + 1} di ${n}` è «Tappa {0} di {1}». */
+import { onOneLine } from '../../src/ui/html.js';
+
 const PAROLA = /[\p{L}\p{N}_$]/u;
 const PRIMA_DI_REGEX = new Set([
     'return',
@@ -19,6 +21,7 @@ const PRIMA_DI_REGEX = new Set([
     'instanceof'
 ]);
 const FUGHE = { n: '\n', t: '\t', r: '\r', b: '\b', f: '\f', v: '\v', 0: '\0' };
+const suUnaRiga = parti => onOneLine(parti.join('\0')).split('\0');
 /** Il valore di un testo scritto con le barre inverse. */
 export function valore(grezzo) {
     return grezzo.replace(
@@ -98,7 +101,9 @@ export function pezzi(s, da = 0, chiusa = null) {
             }
             parti.push(s.slice(p, j));
             codice(i);
-            out.push({ tipo: 'modello', da: i, a: j + 1, parti: parti.map(valore), espressioni });
+            // La marcatura su più righe vale come se fosse su una sola (src/ui/html.js).
+            const testi = s.slice(i - 4, i) === 'html' ? suUnaRiga(parti.map(valore)) : parti.map(valore);
+            out.push({ tipo: 'modello', da: i, a: j + 1, parti: testi, espressioni });
             i = inizio = j + 1;
             segna('x');
             continue;

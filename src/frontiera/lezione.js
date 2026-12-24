@@ -15,9 +15,10 @@
  *
  * In un esercizio, dentro `>>> soluzione`, righe `---` dividono lo svolgimento in passi che si scoprono uno alla volta.
  * Le voci `applica` e `approfondisci` in testa al file elencano le sezioni dei due livelli di lettura più alti. */
-import { parseChapter, escapeHtml } from '../book/markdown.js';
 import { renderFigure } from '../book/figures.js';
+import { escapeHtml, parseChapter } from '../book/markdown.js';
 import { BookReader } from '../book/reader.js';
+import { html } from '../ui/html.js';
 import { apriLaboratorio, LABORATORI } from './laboratori/indice.js';
 
 const cornice = (tipo, etichetta, titolo, dentro, extra = '') =>
@@ -39,8 +40,20 @@ function alternative(righe, tipo) {
         throw Error('Ogni alternativa di una domanda spiega il suo perché');
     return l;
 }
-const elenco = (l, f) =>
-    `<ul class="fr-scelte">${l.map(a => `<li data-giusta="${a.giusta ? 1 : 0}"><button type="button" data-azione="alternativa" aria-pressed="false">${f(a.testo)}</button>${a.perche ? `<p class="fr-perche" hidden>${a.giusta ? '<strong>Sì.</strong>' : '<strong>Rivedi.</strong>'} ${f(a.perche)}</p>` : ''}</li>`).join('')}</ul>`;
+const elenco = (l, f) => html`
+    <ul class="fr-scelte">
+        ${l
+            .map(
+                a => html`
+                    <li data-giusta="${a.giusta ? 1 : 0}">
+                        <button type="button" data-azione="alternativa" aria-pressed="false">${f(a.testo)}</button>
+                        ${a.perche ? `<p class="fr-perche" hidden>${a.giusta ? '<strong>Sì.</strong>' : '<strong>Rivedi.</strong>'} ${f(a.perche)}</p>` : ''}
+                    </li>
+                `
+            )
+            .join('')}
+    </ul>
+`;
 /** Le righe JSON in testa a un blocco, fino al separatore. */
 function testaJson(righe) {
     const i = righe.findIndex(r => r.trim() === '---');
@@ -66,7 +79,11 @@ export function colora(testo, lingua) {
         const c = m[1] ? 'c' : m[2] ? 's' : m[4] ? 'n' : parole.has(m[3]) ? 'k' : '';
         html +=
             escapeHtml(testo.slice(da, m.index)) +
-            (c ? `<span class="${c}">${escapeHtml(m[0])}</span>` : escapeHtml(m[0]));
+            (c
+                ? html`
+                      <span class="${c}">${escapeHtml(m[0])}</span>
+                  `
+                : escapeHtml(m[0]));
         da = m.index + m[0].length;
     }
     return html + escapeHtml(testo.slice(da));
@@ -85,12 +102,15 @@ export const BLOCCHI = {
         return `<figure class="fr-codice"><figcaption><span>${LINGUAGGI[lingua]}</span> ${riga(titolo.join(' '))}<button type="button" data-azione="copia">Copia</button></figcaption><pre tabindex="0"><code data-lingua="${lingua}">${colora(codice, lingua)}</code></pre>${
             i < 0
                 ? ''
-                : `<p class="fr-uscita-nome">Uscita</p><pre class="fr-uscita" tabindex="0"><samp>${escapeHtml(
-                      righe
-                          .slice(i + 1)
-                          .join('\n')
-                          .replace(/\s+$/, '')
-                  )}</samp></pre>`
+                : html`
+                      <p class="fr-uscita-nome">Uscita</p>
+                      <pre class="fr-uscita" tabindex="0"><samp>${escapeHtml(
+                          righe
+                              .slice(i + 1)
+                              .join('\n')
+                              .replace(/\s+$/, '')
+                      )}</samp></pre>
+                  `
         }</figure>`;
     },
     problema: ({ arg, righe, corpo, riga }) => cornice('problema', 'Il problema', riga(arg), corpo(righe)),
@@ -98,7 +118,15 @@ export const BLOCCHI = {
     laboratorio: ({ arg, righe, corpo, unico }) => {
         if (!LABORATORI[arg]) throw Error('Laboratorio sconosciuto: ' + arg);
         const [conf, guida] = testaJson(righe);
-        return `${corpo(guida)}<div class="fr-lab" id="${unico('laboratorio-' + arg)}" data-laboratorio="${arg}" data-configurazione="${escapeHtml(JSON.stringify(conf || {}))}"></div>`;
+        return html`
+            ${corpo(guida)}
+            <div
+                class="fr-lab"
+                id="${unico('laboratorio-' + arg)}"
+                data-laboratorio="${arg}"
+                data-configurazione="${escapeHtml(JSON.stringify(conf || {}))}"
+            ></div>
+        `;
     },
     lettura: ({ arg, righe, corpo, riga }) => {
         const [figura, resto] = testaJson(righe),
@@ -115,7 +143,26 @@ export const BLOCCHI = {
             'lettura',
             'Come si legge',
             riga(arg),
-            `<div class="fr-lettura">${figura ? renderFigure(figura, arg) : ''}<div>${corpo(resto.filter(r => !SIMBOLO.test(r)))}</div></div><ul class="fr-simboli">${voci.map(([k, s, t]) => `<li><button type="button" data-azione="parte" data-parte="${k}" aria-pressed="false"><span>${riga(s)}</span><span>${riga(t)}</span></button></li>`).join('')}</ul>`,
+            html`
+                <div class="fr-lettura">
+                    ${figura ? renderFigure(figura, arg) : ''}
+                    <div>${corpo(resto.filter(r => !SIMBOLO.test(r)))}</div>
+                </div>
+                <ul class="fr-simboli">
+                    ${voci
+                        .map(
+                            ([k, s, t]) => html`
+                                <li>
+                                    <button type="button" data-azione="parte" data-parte="${k}" aria-pressed="false">
+                                        <span>${riga(s)}</span>
+                                        <span>${riga(t)}</span>
+                                    </button>
+                                </li>
+                            `
+                        )
+                        .join('')}
+                </ul>
+            `,
             ' data-lettura'
         );
     },
@@ -130,7 +177,9 @@ export const BLOCCHI = {
             riga(arg),
             corpo(prima.filter(r => !SCELTA.test(r))) +
                 elenco(l, riga) +
-                `<div class="fr-esito" hidden>${corpo(righe.slice(i + 1))}</div>`,
+                html`
+                    <div class="fr-esito" hidden>${corpo(righe.slice(i + 1))}</div>
+                `,
             ' data-previsione'
         );
     },
@@ -276,12 +325,26 @@ export class LettoreLezioni extends BookReader {
         }
         const presenti = LIVELLI.filter(l => l === 'base' || Object.values(lezione.livello).includes(l));
         if (presenti.length > 1)
-            this.root
-                .querySelector('.libro-testata')
-                ?.insertAdjacentHTML(
-                    'beforeend',
-                    `<div class="fr-livelli"><span id="fr-livello">Livello di lettura</span><div role="group" aria-labelledby="fr-livello">${presenti.map(l => `<button type="button" data-azione="livello" data-livello="${l}">${NOMI_LIVELLI[l][0]}</button>`).join('')}</div><p role="status" data-nota-livello></p></div>`
-                );
+            this.root.querySelector('.libro-testata')?.insertAdjacentHTML(
+                'beforeend',
+                html`
+                    <div class="fr-livelli">
+                        <span id="fr-livello">Livello di lettura</span>
+                        <div role="group" aria-labelledby="fr-livello">
+                            ${presenti
+                                .map(
+                                    l => html`
+                                        <button type="button" data-azione="livello" data-livello="${l}">
+                                            ${NOMI_LIVELLI[l][0]}
+                                        </button>
+                                    `
+                                )
+                                .join('')}
+                        </div>
+                        <p role="status" data-nota-livello></p>
+                    </div>
+                `
+            );
         this.livello(presenti.includes(this.leggiLivello()) ? this.leggiLivello() : presenti.at(-1), false);
     }
     /** Mostra le sezioni fino al livello scelto; le altre escono anche dall'indice. */

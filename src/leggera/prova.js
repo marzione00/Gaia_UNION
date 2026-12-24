@@ -1,9 +1,10 @@
 // Le prove fuori dalla console (2.7.0): l'indirizzo di una prova, l'impronta dei suoi quesiti e la loro forma in HTML. Gli
 // stessi ambito, seme e lunghezza danno gli stessi quesiti nella console, nella pagina leggera e nei fogli stampati.
-import { seedOf } from '../quiz/modelli.js';
-import { svg } from '../quiz/figura.js';
 import { escapeHtml } from '../book/markdown.js';
 import { parola } from '../lingua.js';
+import { svg } from '../quiz/figura.js';
+import { seedOf } from '../quiz/modelli.js';
+import { html } from '../ui/html.js';
 
 /** Un testo dei quesiti in HTML: le formule fra dollari, come le vuole il compositore del libro. */
 export const matematica = s =>
@@ -95,7 +96,32 @@ export function quesito(q, i, { data = null, corretto = false, studia = null } =
         })
         .join('');
     const dopo = corretto
-        ? `<p class="esito ${stato === 'esatta' ? 'ok' : 'no'}">Risposta ${parola(stato)}</p>${stato === 'errata' ? `<p>${matematica(q.distractors[data] || '')}</p>` : ''}<p>${matematica(q.explanation)}</p>${stato !== 'esatta' && studia ? `<p><a href="${studia.href}">Studia: ${escapeHtml(studia.titolo)}</a></p>` : ''}`
+        ? html`
+              <p class="esito ${stato === 'esatta' ? 'ok' : 'no'}">Risposta ${parola(stato)}</p>
+              ${
+                  stato === 'errata'
+                      ? html`
+                            <p>${matematica(q.distractors[data] || '')}</p>
+                        `
+                      : ''
+              }
+              <p>${matematica(q.explanation)}</p>
+              ${
+                  stato !== 'esatta' && studia
+                      ? html`
+                            <p><a href="${studia.href}">Studia: ${escapeHtml(studia.titolo)}</a></p>
+                        `
+                      : ''
+              }
+          `
         : '';
-    return `<fieldset data-quesito="${i}"><legend>Quesito ${i + 1}</legend><p>${matematica(q.prompt)}</p>${q.figura ? svg(q.figura) : ''}<div class="scelte">${voci}</div>${dopo}</fieldset>`;
+    return html`
+        <fieldset data-quesito="${i}">
+            <legend>Quesito ${i + 1}</legend>
+            <p>${matematica(q.prompt)}</p>
+            ${q.figura ? svg(q.figura) : ''}
+            <div class="scelte">${voci}</div>
+            ${dopo}
+        </fieldset>
+    `;
 }

@@ -3,6 +3,7 @@
 // un'espressione dei parametri, i testi portano i segnaposti `{{…}}`, e l'elemento «curva» campiona una funzione.
 // Da una figura risolta escono tre disegni: SVG per la pagina leggera, tratti per la console e per il PDF.
 import { evaluate } from '../moduli/moduli.js';
+import { html } from '../ui/html.js';
 
 const NUMERI = 60;
 /** Un valore della descrizione con i parametri al loro posto. */
@@ -327,11 +328,26 @@ export function svg(spec) {
     const corpo = tratti(spec)
         .map(o =>
             o.t === 'linea'
-                ? `<polyline points="${P(o.pts)}" class="q-linea q-${o.c}" stroke-width="${o.w}"${o.dash ? ' stroke-dasharray="6 5"' : ''}/>`
+                ? html`
+                      <polyline
+                          points="${P(o.pts)}"
+                          class="q-linea q-${o.c}"
+                          stroke-width="${o.w}"
+                          ${o.dash ? ' stroke-dasharray="6 5"' : ''}
+                      />
+                  `
                 : o.t === 'area'
-                  ? `<polygon points="${P(o.pts)}" class="q-area q-${o.c}"/>`
-                  : `<text x="${n(o.x)}" y="${n(o.y)}" text-anchor="${o.a}" class="q-testo q-${o.c}">${esc(o.s)}</text>`
+                  ? html`
+                        <polygon points="${P(o.pts)}" class="q-area q-${o.c}" />
+                    `
+                  : html`
+                        <text x="${n(o.x)}" y="${n(o.y)}" text-anchor="${o.a}" class="q-testo q-${o.c}">
+                            ${esc(o.s)}
+                        </text>
+                    `
         )
         .join('');
-    return `<svg class="q-figura" viewBox="0 0 ${spec.w} ${spec.h}" role="img" aria-label="${esc(spec.alt)}">${corpo}</svg>`;
+    return html`
+        <svg class="q-figura" viewBox="0 0 ${spec.w} ${spec.h}" role="img" aria-label="${esc(spec.alt)}">${corpo}</svg>
+    `;
 }

@@ -3,11 +3,12 @@
  * HTML over the 3D scene, so the exploration under them keeps its place. The index of the modules
  * (content/moduli/index.json, written by scripts/moduli.mjs) is small; the text of a module is fetched when it
  * is opened, and its numbers are those of its planet (src/moduli/moduli.js). */
-import { BookReader } from '../book/reader.js';
 import { escapeHtml } from '../book/markdown.js';
-import { TYPES, FAMILIES, LEVELS, moduleChapter, planetVars } from './moduli.js';
-import { catalogueOf, conceptWeights, relatedModules, sharedWords, DISCIPLINES } from './biblioteca.js';
+import { BookReader } from '../book/reader.js';
 import { avviso } from '../lingua.js';
+import { html } from '../ui/html.js';
+import { catalogueOf, conceptWeights, DISCIPLINES, relatedModules, sharedWords } from './biblioteca.js';
+import { FAMILIES, LEVELS, moduleChapter, planetVars, TYPES } from './moduli.js';
 
 /** Key of a module in the reader and in the diary: unit and module, as «physics-16/m03». */
 export const moduleKey = (unit, id) => unit + '/' + id;
@@ -139,7 +140,11 @@ export class ModuleView {
         const done = P.moduli.filter(m => m.sezioni?.length && this.readCount(unit, m) >= m.sezioni.length).length,
             hours = P.moduli.reduce((a, m) => a + m.minuti, 0) / 60;
         const chips = [['tutti', 'Tutti'], ...Object.entries(FAMILIES), ...Object.entries(LEVELS)]
-            .map(([k, v]) => `<button data-filtro="${k}" aria-pressed="${this.filter === k}">${escapeHtml(v)}</button>`)
+            .map(
+                ([k, v]) => html`
+                    <button data-filtro="${k}" aria-pressed="${this.filter === k}">${escapeHtml(v)}</button>
+                `
+            )
             .join('');
         const go = this.canGo(unit),
             nota = P.moduli.some(m => avviso(m))
@@ -153,13 +158,39 @@ export class ModuleView {
                 key = moduleKey(unit, m.id);
             const state = !read ? 'Da leggere' : read >= n ? 'Letto ✓' : `Sezioni lette: ${read} di ${n}`;
             const place = m.luogo.type === 'base' ? 'Alla base delle stazioni' : 'Luogo: ' + m.luogo.name;
-            return `<li class="moduli-voce" data-famiglia="${t.family}" data-livello="${m.livello}"><button class="moduli-apri" data-modulo="${key}"><span class="moduli-tipo">${escapeHtml(t.name)} · ${LEVELS[m.livello]} · ${m.minuti} min · ${m.parole.toLocaleString('it-IT')} parole</span><span class="moduli-titolo">${escapeHtml(m.titolo)}</span><span class="moduli-luogo">${escapeHtml(place)}</span><span class="moduli-stato">${state}</span></button>${go && m.luogo.type !== 'base' ? `<button class="moduli-vai" data-vai="${key}">Vai al luogo</button>` : ''}</li>`;
+            return html`
+                <li class="moduli-voce" data-famiglia="${t.family}" data-livello="${m.livello}">
+                    <button class="moduli-apri" data-modulo="${key}">
+                        <span class="moduli-tipo">
+                            ${escapeHtml(t.name)} · ${LEVELS[m.livello]} · ${m.minuti} min ·
+                            ${m.parole.toLocaleString('it-IT')} parole
+                        </span>
+                        <span class="moduli-titolo">${escapeHtml(m.titolo)}</span>
+                        <span class="moduli-luogo">${escapeHtml(place)}</span>
+                        <span class="moduli-stato">${state}</span>
+                    </button>
+                    ${
+                        go && m.luogo.type !== 'base'
+                            ? html`
+                                  <button class="moduli-vai" data-vai="${key}">Vai al luogo</button>
+                              `
+                            : ''
+                    }
+                </li>
+            `;
         };
         const groups = Object.entries(FAMILIES)
             .map(([f, name]) => {
                 const list = P.moduli.filter(m => TYPES[m.tipo].family === f);
                 return list.length
-                    ? `<section class="moduli-famiglia" data-famiglia="${f}"><h2>${escapeHtml(name)}</h2><ul class="moduli-elenco">${list.map(card).join('')}</ul></section>`
+                    ? html`
+                          <section class="moduli-famiglia" data-famiglia="${f}">
+                              <h2>${escapeHtml(name)}</h2>
+                              <ul class="moduli-elenco">
+                                  ${list.map(card).join('')}
+                              </ul>
+                          </section>
+                      `
                     : '';
             })
             .join('');
@@ -167,8 +198,20 @@ export class ModuleView {
  <div class="libro-strumenti-mobile"><button data-azione="chiudi">${escapeHtml(this.labels.chiudiBreve)}</button></div>
  <header class="libro-testata"><p class="libro-occhiello">Moduli del pianeta · ${escapeHtml(P.area)}</p><h1>${escapeHtml(P.titolo)}</h1><p class="libro-sottotitolo"${it}>${escapeHtml(P.carta.angolo)}</p>
  <p class="libro-dati">${P.moduli.length} moduli di ${new Set(P.moduli.map(m => m.tipo)).size} tipi · ${P.parole.toLocaleString('it-IT')} parole · circa ${Math.round(hours)} ore · letti ${done} di ${P.moduli.length}</p></header>
- ${nota ? `<p class="libro-lingua">${escapeHtml(nota)}</p>` : ''}
- <div class="moduli-intro"${it}>${P.carta.filo.map(p => `<p>${escapeHtml(p)}</p>`).join('')}</div>
+ ${
+     nota
+         ? html`
+               <p class="libro-lingua">${escapeHtml(nota)}</p>
+           `
+         : ''
+ }
+ <div class="moduli-intro"${it}>${P.carta.filo
+     .map(
+         p => html`
+             <p>${escapeHtml(p)}</p>
+         `
+     )
+     .join('')}</div>
  <div class="moduli-filtri" role="group" aria-label="Filtra i moduli per famiglia o livello">${chips}</div>
  ${groups}
  <footer class="libro-piede"><button data-azione="chiudi">${escapeHtml(this.labels.chiudi)}</button>${this.labels.biblioteca ? ` <button data-azione="biblioteca">${escapeHtml(this.labels.biblioteca)}</button>` : ''}</footer>
@@ -248,9 +291,31 @@ export class ModuleView {
         this.weights ||= conceptWeights(this.catalogue);
         const near = relatedModules(this.catalogue, key, { weights: this.weights });
         if (!near.length) return '';
-        const item = ({ entry: e, shared }) =>
-            `<li class="moduli-voce"><a href="#" class="moduli-apri" data-unit="${e.key}"><span class="moduli-tipo">${escapeHtml(DISCIPLINES[e.discipline] || '')} · ${escapeHtml(e.planet)} · ${escapeHtml(e.typeName)}</span><span class="moduli-titolo">${escapeHtml(e.title)}</span><span class="moduli-luogo">Concetti in comune: ${escapeHtml(sharedWords(e, shared).join(', '))}</span></a></li>`;
-        return `<section class="moduli-collegati" aria-label="Lo stesso concetto altrove"><h2>Lo stesso concetto altrove</h2><p class="moduli-collegati-nota">Moduli di altri pianeti che lavorano su concetti vicini a quelli di questo modulo.</p><ul class="moduli-elenco">${near.map(item).join('')}</ul></section>`;
+        const item = ({ entry: e, shared }) => html`
+            <li class="moduli-voce">
+                <a href="#" class="moduli-apri" data-unit="${e.key}">
+                    <span class="moduli-tipo">
+                        ${escapeHtml(DISCIPLINES[e.discipline] || '')} · ${escapeHtml(e.planet)} ·
+                        ${escapeHtml(e.typeName)}
+                    </span>
+                    <span class="moduli-titolo">${escapeHtml(e.title)}</span>
+                    <span class="moduli-luogo">
+                        Concetti in comune: ${escapeHtml(sharedWords(e, shared).join(', '))}
+                    </span>
+                </a>
+            </li>
+        `;
+        return html`
+            <section class="moduli-collegati" aria-label="Lo stesso concetto altrove">
+                <h2>Lo stesso concetto altrove</h2>
+                <p class="moduli-collegati-nota">
+                    Moduli di altri pianeti che lavorano su concetti vicini a quelli di questo modulo.
+                </p>
+                <ul class="moduli-elenco">
+                    ${near.map(item).join('')}
+                </ul>
+            </section>
+        `;
     }
     /** Hidden while a menu of the canvas is open. */
     setVisible(on) {

@@ -5,18 +5,19 @@
  * opened last and the exercises marked «da rivedere». A module opens in the reader of the modules
  * (src/moduli/vista.js); «Vai al luogo» lands on its planet and walks to its place in the zone. */
 import { escapeHtml } from '../book/markdown.js';
-import { TYPES, FAMILIES, LEVELS } from './moduli.js';
+import { html } from '../ui/html.js';
 import {
     catalogueOf,
-    planetsOf,
-    searchModules,
-    readPaths,
-    pathProgress,
-    progressOf,
-    stateOf,
     DISCIPLINES,
-    DURATIONS
+    DURATIONS,
+    pathProgress,
+    planetsOf,
+    progressOf,
+    readPaths,
+    searchModules,
+    stateOf
 } from './biblioteca.js';
+import { FAMILIES, LEVELS, TYPES } from './moduli.js';
 
 const STATES = { nuovo: 'Da leggere', iniziato: 'Iniziati', letto: 'Letti' };
 const STEP = 40;
@@ -143,7 +144,11 @@ export class ModuleLibrary {
             ['percorsi', 'Percorsi tematici'],
             ['avanzamento', 'Avanzamento']
         ]
-            .map(([k, v]) => `<button data-scheda="${k}" role="tab" aria-selected="${this.tab === k}">${v}</button>`)
+            .map(
+                ([k, v]) => html`
+                    <button data-scheda="${k}" role="tab" aria-selected="${this.tab === k}">${v}</button>
+                `
+            )
             .join('');
         const body =
             this.tab === 'percorsi'
@@ -151,15 +156,29 @@ export class ModuleLibrary {
                 : this.tab === 'avanzamento'
                   ? this.progressHtml()
                   : this.searchHtml();
-        this.root.innerHTML = `<main class="libro-pagina" tabindex="-1" aria-label="Biblioteca dei moduli"><div class="libro-colonna">
- <div class="libro-strumenti-mobile"><button data-azione="chiudi">Chiudi</button></div>
- <header class="libro-testata"><p class="libro-occhiello">Biblioteca dei moduli</p><h1>I moduli dei pianeti</h1>
- <p class="libro-sottotitolo">Tutti i moduli didattici della galassia in un unico luogo: cerca un argomento, segui un percorso fra le discipline o riprendi da dove eri rimasto. Ogni modulo si apre qui, e «Vai al luogo» porta nel punto del pianeta dove è ambientato.</p>
- <p class="libro-dati">${it(this.list.length)} moduli su ${this.planets.length} pianeti · letti ${it(read)}</p>${this.coverageNote()}</header>
- <div class="biblioteca-schede" role="tablist" aria-label="Sezioni della biblioteca">${tabs}</div>
- ${body}
- <footer class="libro-piede"><button data-azione="chiudi">Chiudi la biblioteca</button></footer>
-</div></main>`;
+        this.root.innerHTML = html`
+            <main class="libro-pagina" tabindex="-1" aria-label="Biblioteca dei moduli">
+                <div class="libro-colonna">
+                    <div class="libro-strumenti-mobile"><button data-azione="chiudi">Chiudi</button></div>
+                    <header class="libro-testata">
+                        <p class="libro-occhiello">Biblioteca dei moduli</p>
+                        <h1>I moduli dei pianeti</h1>
+                        <p class="libro-sottotitolo">
+                            Tutti i moduli didattici della galassia in un unico luogo: cerca un argomento, segui un
+                            percorso fra le discipline o riprendi da dove eri rimasto. Ogni modulo si apre qui, e «Vai
+                            al luogo» porta nel punto del pianeta dove è ambientato.
+                        </p>
+                        <p class="libro-dati">
+                            ${it(this.list.length)} moduli su ${this.planets.length} pianeti · letti ${it(read)}
+                        </p>
+                        ${this.coverageNote()}
+                    </header>
+                    <div class="biblioteca-schede" role="tablist" aria-label="Sezioni della biblioteca">${tabs}</div>
+                    ${body}
+                    <footer class="libro-piede"><button data-azione="chiudi">Chiudi la biblioteca</button></footer>
+                </div>
+            </main>
+        `;
         if (this.tab === 'cerca') this.results();
         this.root.querySelector('.libro-pagina')?.focus?.({ preventScroll: true });
         // A path chosen on the page PERCORSI or in the search of the site comes into view.
@@ -174,13 +193,36 @@ export class ModuleLibrary {
             .map(d => [d, this.planets.filter(P => P.discipline === d)])
             .filter(([, P]) => P.length > 0 && P.length <= 3);
         if (!thin.length) return '';
-        return `<p class="biblioteca-nota">Per ora ${thin.map(([d, P]) => `${DISCIPLINES[d].toLowerCase()} ha moduli ${P.length === 1 ? 'su un solo pianeta' : 'su ' + P.length + ' pianeti'}, ${P.map(p => '«' + escapeHtml(p.title) + '»').join(' e ')}`).join('; ')}.</p>`;
+        return html`
+            <p class="biblioteca-nota">
+                Per ora
+                ${thin.map(([d, P]) => `${DISCIPLINES[d].toLowerCase()} ha moduli ${P.length === 1 ? 'su un solo pianeta' : 'su ' + P.length + ' pianeti'}, ${P.map(p => '«' + escapeHtml(p.title) + '»').join(' e ')}`).join('; ')}.
+            </p>
+        `;
     }
     /** The search form: the query and the filters, with the results below. */
     searchHtml() {
         const f = this.filters,
-            sel = (name, label, options, value) =>
-                `<label class="biblioteca-campo"><span>${label}</span><select data-filtro="${name}"><option value="">Tutti</option>${options.map(([v, t]) => `<option value="${escapeHtml(String(v))}"${String(value ?? '') === String(v) ? ' selected' : ''}>${escapeHtml(t)}</option>`).join('')}</select></label>`;
+            sel = (name, label, options, value) => html`
+                <label class="biblioteca-campo">
+                    <span>${label}</span>
+                    <select data-filtro="${name}">
+                        <option value="">Tutti</option>
+                        ${options
+                            .map(
+                                ([v, t]) => html`
+                                    <option
+                                        value="${escapeHtml(String(v))}"
+                                        ${String(value ?? '') === String(v) ? ' selected' : ''}
+                                    >
+                                        ${escapeHtml(t)}
+                                    </option>
+                                `
+                            )
+                            .join('')}
+                    </select>
+                </label>
+            `;
         const present = new Set(this.list.map(e => e.discipline)),
             areas = [
                 ...new Set(
@@ -198,20 +240,52 @@ export class ModuleLibrary {
         const types = Object.entries(TYPES)
             .filter(([k]) => this.list.some(e => e.type === k))
             .map(([k, t]) => [k, t.name]);
-        const chips = (name, options, value) =>
-            `<div class="moduli-filtri" role="group" aria-label="${name}">${options.map(([v, t]) => `<button data-chip="${name}" data-valore="${v}" aria-pressed="${String(value ?? '') === String(v)}">${escapeHtml(t)}</button>`).join('')}</div>`;
-        return `<form class="biblioteca-cerca" role="search"><label class="biblioteca-campo biblioteca-testo"><span>Cerca un argomento, un concetto o un luogo</span><input type="search" data-cerca value="${escapeHtml(this.query)}" placeholder="per esempio risonanza, probabilità, faro" autocomplete="off"></label></form>
- ${chips('discipline', [['', 'Tutte le discipline'], ...DISCIPLINES.map((d, i) => [i, d]).filter(([i]) => present.has(i))], f.discipline)}
- <div class="biblioteca-selezioni">${sel(
-     'area',
-     'Area',
-     areas.map(a => [a, a]),
-     f.area
- )}${sel('unit', 'Pianeta', planets, f.unit)}${sel('family', 'Famiglia', Object.entries(FAMILIES), f.family)}${sel('type', 'Tipo', types, f.type)}</div>
- ${chips('level', [['', 'Tutti i livelli'], ...Object.entries(LEVELS)], f.level)}
- ${chips('duration', [['', 'Ogni durata'], ...Object.entries(DURATIONS).map(([k, d]) => [k, d.name])], f.duration)}
- ${chips('state', [['', 'Tutti'], ...Object.entries(STATES)], f.state)}
- <p class="biblioteca-conteggio" data-conteggio aria-live="polite"></p><ul class="moduli-elenco" data-risultati></ul><div class="biblioteca-altri" data-altri></div>`;
+        const chips = (name, options, value) => html`
+            <div class="moduli-filtri" role="group" aria-label="${name}">
+                ${options
+                    .map(
+                        ([v, t]) => html`
+                            <button
+                                data-chip="${name}"
+                                data-valore="${v}"
+                                aria-pressed="${String(value ?? '') === String(v)}"
+                            >
+                                ${escapeHtml(t)}
+                            </button>
+                        `
+                    )
+                    .join('')}
+            </div>
+        `;
+        return html`
+            <form class="biblioteca-cerca" role="search">
+                <label class="biblioteca-campo biblioteca-testo">
+                    <span>Cerca un argomento, un concetto o un luogo</span>
+                    <input
+                        type="search"
+                        data-cerca
+                        value="${escapeHtml(this.query)}"
+                        placeholder="per esempio risonanza, probabilità, faro"
+                        autocomplete="off"
+                    />
+                </label>
+            </form>
+            ${chips('discipline', [['', 'Tutte le discipline'], ...DISCIPLINES.map((d, i) => [i, d]).filter(([i]) => present.has(i))], f.discipline)}
+            <div class="biblioteca-selezioni">
+                ${sel(
+                    'area',
+                    'Area',
+                    areas.map(a => [a, a]),
+                    f.area
+                )}${sel('unit', 'Pianeta', planets, f.unit)}${sel('family', 'Famiglia', Object.entries(FAMILIES), f.family)}${sel('type', 'Tipo', types, f.type)}
+            </div>
+            ${chips('level', [['', 'Tutti i livelli'], ...Object.entries(LEVELS)], f.level)}
+            ${chips('duration', [['', 'Ogni durata'], ...Object.entries(DURATIONS).map(([k, d]) => [k, d.name])], f.duration)}
+            ${chips('state', [['', 'Tutti'], ...Object.entries(STATES)], f.state)}
+            <p class="biblioteca-conteggio" data-conteggio aria-live="polite"></p>
+            <ul class="moduli-elenco" data-risultati></ul>
+            <div class="biblioteca-altri" data-altri></div>
+        `;
     }
     /** The card of a module in a list. */
     card(e, extra = '') {
@@ -220,8 +294,29 @@ export class ModuleLibrary {
             r = this.readCount(e);
         const state = st === 'letto' ? 'Letto ✓' : st === 'iniziato' ? `Sezioni lette: ${r} di ${n}` : 'Da leggere';
         const place = e.place?.type === 'base' ? 'Alla base delle stazioni' : 'Luogo: ' + (e.place?.name || '');
-        const go = this.goTo && e.place ? `<button class="moduli-vai" data-vai="${e.key}">Vai al luogo</button>` : '';
-        return `<li class="moduli-voce" data-stato="${st}"><button class="moduli-apri" data-modulo="${e.key}"><span class="moduli-tipo">${escapeHtml(DISCIPLINES[e.discipline] || '')} · ${escapeHtml(e.typeName)} · ${LEVELS[e.level]} · ${e.minutes} min</span><span class="moduli-titolo">${escapeHtml(e.title)}</span><span class="moduli-luogo">Unità «${escapeHtml(e.planet)}» · pianeta ${e.indice + 1} · ${escapeHtml(place)}</span>${extra}<span class="moduli-stato">${state}</span></button>${go}</li>`;
+        const go =
+            this.goTo && e.place
+                ? html`
+                      <button class="moduli-vai" data-vai="${e.key}">Vai al luogo</button>
+                  `
+                : '';
+        return html`
+            <li class="moduli-voce" data-stato="${st}">
+                <button class="moduli-apri" data-modulo="${e.key}">
+                    <span class="moduli-tipo">
+                        ${escapeHtml(DISCIPLINES[e.discipline] || '')} · ${escapeHtml(e.typeName)} · ${LEVELS[e.level]}
+                        · ${e.minutes} min
+                    </span>
+                    <span class="moduli-titolo">${escapeHtml(e.title)}</span>
+                    <span class="moduli-luogo">
+                        Unità «${escapeHtml(e.planet)}» · pianeta ${e.indice + 1} · ${escapeHtml(place)}
+                    </span>
+                    ${extra}
+                    <span class="moduli-stato">${state}</span>
+                </button>
+                ${go}
+            </li>
+        `;
     }
     /** The results of the search, the first `limit` of them. */
     results() {
@@ -240,13 +335,17 @@ export class ModuleLibrary {
         ul.innerHTML = shown.map(e => this.card(e)).join('');
         more.innerHTML =
             list.length > shown.length
-                ? `<button data-azione="altri">Mostra altri ${Math.min(STEP, list.length - shown.length)}</button>`
+                ? html`
+                      <button data-azione="altri">Mostra altri ${Math.min(STEP, list.length - shown.length)}</button>
+                  `
                 : '';
     }
     /** The thematic paths, each with its stages in order. */
     pathsHtml() {
         if (this.pathError)
-            return `<p class="biblioteca-nota">I percorsi non sono disponibili: ${escapeHtml(this.pathError)}</p>`;
+            return html`
+                <p class="biblioteca-nota">I percorsi non sono disponibili: ${escapeHtml(this.pathError)}</p>
+            `;
         if (!this.paths) return '<p class="biblioteca-nota">Caricamento dei percorsi…</p>';
         const done = e => this.state(e) === 'letto';
         const path = p => {
@@ -254,43 +353,99 @@ export class ModuleLibrary {
                 tags = p.disciplines.map(d => DISCIPLINES[d]).join(' e ');
             const stages = p.stages
                 .map(
-                    (s, i) =>
-                        `<li class="biblioteca-tappa" data-stato="${this.state(s.entry)}"><button class="moduli-apri" data-modulo="${s.entry.key}"><span class="moduli-tipo">Tappa ${i + 1} · ${escapeHtml(DISCIPLINES[s.entry.discipline])} · ${escapeHtml(s.entry.planet)} · ${s.entry.minutes} min</span><span class="moduli-titolo">${escapeHtml(s.entry.title)}</span><span class="moduli-luogo">${escapeHtml(s.why)}</span><span class="moduli-stato">${done(s.entry) ? 'Letto ✓' : this.state(s.entry) === 'iniziato' ? 'Iniziato' : 'Da leggere'}</span></button></li>`
+                    (s, i) => html`
+                        <li class="biblioteca-tappa" data-stato="${this.state(s.entry)}">
+                            <button class="moduli-apri" data-modulo="${s.entry.key}">
+                                <span class="moduli-tipo">
+                                    Tappa ${i + 1} · ${escapeHtml(DISCIPLINES[s.entry.discipline])} ·
+                                    ${escapeHtml(s.entry.planet)} · ${s.entry.minutes} min
+                                </span>
+                                <span class="moduli-titolo">${escapeHtml(s.entry.title)}</span>
+                                <span class="moduli-luogo">${escapeHtml(s.why)}</span>
+                                <span class="moduli-stato">
+                                    ${done(s.entry) ? 'Letto ✓' : this.state(s.entry) === 'iniziato' ? 'Iniziato' : 'Da leggere'}
+                                </span>
+                            </button>
+                        </li>
+                    `
                 )
                 .join('');
             const action = g.next
-                ? `<button class="biblioteca-azione" data-modulo="${g.next.entry.key}">${g.done ? 'Continua' : 'Comincia'}: ${escapeHtml(g.next.entry.title)}</button>`
+                ? html`
+                      <button class="biblioteca-azione" data-modulo="${g.next.entry.key}">
+                          ${g.done ? 'Continua' : 'Comincia'}: ${escapeHtml(g.next.entry.title)}
+                      </button>
+                  `
                 : '<p class="biblioteca-nota">Percorso completato ✓</p>';
-            return `<section class="biblioteca-percorso" id="percorso-${p.id}"><h2>${escapeHtml(p.title)}</h2><p class="biblioteca-dati">${tags} · ${p.stages.length} tappe · ${hours(p.minutes)} · tappe lette: ${g.done} di ${g.total}</p>
- <div class="libro-barra-progresso"><span style="width:${Math.round(g.share * 100)}%"></span></div>
- <p>${escapeHtml(p.about)}</p><p class="biblioteca-nota">Prima di cominciare: ${escapeHtml(p.needs)}</p>${action}<ol class="moduli-elenco biblioteca-tappe">${stages}</ol></section>`;
+            return html`
+                <section class="biblioteca-percorso" id="percorso-${p.id}">
+                    <h2>${escapeHtml(p.title)}</h2>
+                    <p class="biblioteca-dati">
+                        ${tags} · ${p.stages.length} tappe · ${hours(p.minutes)} · tappe lette: ${g.done} di ${g.total}
+                    </p>
+                    <div class="libro-barra-progresso"><span style="width:${Math.round(g.share * 100)}%"></span></div>
+                    <p>${escapeHtml(p.about)}</p>
+                    <p class="biblioteca-nota">Prima di cominciare: ${escapeHtml(p.needs)}</p>
+                    ${action}
+                    <ol class="moduli-elenco biblioteca-tappe">
+                        ${stages}
+                    </ol>
+                </section>
+            `;
         };
         const units = this.onUnitPaths
             ? ' <button class="biblioteca-collegamento" data-azione="unita">Percorsi delle unità</button>'
             : '';
-        return `<p class="biblioteca-nota">Ogni percorso attraversa più pianeti, quasi sempre di discipline diverse, in un ordine pensato per costruire un'idea un passo alla volta. Una tappa conta come letta quando tutte le sue sezioni sono state lette. Le unità di studio hanno i loro percorsi, per disciplina e fra le discipline, nella pagina PERCORSI.${units}</p>${this.paths.map(path).join('')}`;
+        return html`
+            <p class="biblioteca-nota">
+                Ogni percorso attraversa più pianeti, quasi sempre di discipline diverse, in un ordine pensato per
+                costruire un'idea un passo alla volta. Una tappa conta come letta quando tutte le sue sezioni sono state
+                lette. Le unità di studio hanno i loro percorsi, per disciplina e fra le discipline, nella pagina
+                PERCORSI.${units}
+            </p>
+            ${this.paths.map(path).join('')}
+        `;
     }
     /** Progress by discipline and planet, the recent modules and the exercises to review. */
     progressHtml() {
         const G = progressOf(this.list, e => this.state(e)),
             L = this.log();
-        const bar = (a, b, n) =>
-            `<div class="libro-barra-progresso biblioteca-barra"><span style="width:${n ? Math.round((100 * a) / n) : 0}%"></span><span class="biblioteca-iniziati" style="width:${n ? Math.round((100 * b) / n) : 0}%"></span></div>`;
+        const bar = (a, b, n) => html`
+            <div class="libro-barra-progresso biblioteca-barra">
+                <span style="width:${n ? Math.round((100 * a) / n) : 0}%"></span>
+                <span class="biblioteca-iniziati" style="width:${n ? Math.round((100 * b) / n) : 0}%"></span>
+            </div>
+        `;
         const recent = L.recenti
             .map(k => this.byKey.get(k))
             .filter(Boolean)
             .slice(0, 6);
         const disciplines = G.disciplines
             .map(
-                D =>
-                    `<li><span class="moduli-titolo">${D.name}</span><span class="moduli-luogo">${it(D.read)} letti e ${it(D.started)} iniziati su ${it(D.total)}</span>${bar(D.read, D.started, D.total)}</li>`
+                D => html`
+                    <li>
+                        <span class="moduli-titolo">${D.name}</span>
+                        <span class="moduli-luogo">
+                            ${it(D.read)} letti e ${it(D.started)} iniziati su ${it(D.total)}
+                        </span>
+                        ${bar(D.read, D.started, D.total)}
+                    </li>
+                `
             )
             .join('');
         const touched = G.planets.filter(P => P.read || P.started);
         const planets = touched
             .map(
-                P =>
-                    `<li><button class="moduli-apri" data-filtra-pianeta="${P.unit}"><span class="moduli-tipo">${DISCIPLINES[P.discipline]} · pianeta ${P.indice + 1}</span><span class="moduli-titolo">${escapeHtml(P.title)}</span><span class="moduli-luogo">${P.read} letti e ${P.started} iniziati su ${P.total}</span>${bar(P.read, P.started, P.total)}</button></li>`
+                P => html`
+                    <li>
+                        <button class="moduli-apri" data-filtra-pianeta="${P.unit}">
+                            <span class="moduli-tipo">${DISCIPLINES[P.discipline]} · pianeta ${P.indice + 1}</span>
+                            <span class="moduli-titolo">${escapeHtml(P.title)}</span>
+                            <span class="moduli-luogo">${P.read} letti e ${P.started} iniziati su ${P.total}</span>
+                            ${bar(P.read, P.started, P.total)}
+                        </button>
+                    </li>
+                `
             )
             .join('');
         const review = L.rivedere
@@ -298,14 +453,69 @@ export class ModuleLibrary {
                 const [key, ex] = x.k.split('#'),
                     e = this.byKey.get(key);
                 return e
-                    ? `<li class="moduli-voce"><button class="moduli-apri" data-modulo="${key}" data-sezione="${ex}"><span class="moduli-tipo">${escapeHtml(DISCIPLINES[e.discipline])} · ${escapeHtml(e.planet)}</span><span class="moduli-titolo">${escapeHtml(x.t || 'Esercizio')}</span><span class="moduli-luogo">Nel modulo «${escapeHtml(e.title)}»</span></button><button class="moduli-vai" data-togli="${x.k}">Togli</button></li>`
+                    ? html`
+                          <li class="moduli-voce">
+                              <button class="moduli-apri" data-modulo="${key}" data-sezione="${ex}">
+                                  <span class="moduli-tipo">
+                                      ${escapeHtml(DISCIPLINES[e.discipline])} · ${escapeHtml(e.planet)}
+                                  </span>
+                                  <span class="moduli-titolo">${escapeHtml(x.t || 'Esercizio')}</span>
+                                  <span class="moduli-luogo">Nel modulo «${escapeHtml(e.title)}»</span>
+                              </button>
+                              <button class="moduli-vai" data-togli="${x.k}">Togli</button>
+                          </li>
+                      `
                     : '';
             })
             .join('');
-        return `<section class="biblioteca-sezione"><h2>Riprendi da qui</h2>${recent.length ? `<ul class="moduli-elenco">${recent.map(e => this.card(e)).join('')}</ul>` : '<p class="biblioteca-nota">I moduli che apri compaiono qui, dal più recente.</p>'}</section>
- <section class="biblioteca-sezione"><h2>Per disciplina</h2><ul class="moduli-elenco biblioteca-discipline">${disciplines}</ul><p class="biblioteca-nota">Un modulo conta come letto quando tutte le sue sezioni sono state lette, e come iniziato quando almeno una lo è.</p></section>
- <section class="biblioteca-sezione"><h2>Pianeti iniziati</h2>${planets ? `<ul class="moduli-elenco">${planets}</ul>` : '<p class="biblioteca-nota">Nessun pianeta ancora iniziato.</p>'}</section>
- <section class="biblioteca-sezione"><h2>Esercizi da rivedere</h2>${review ? `<ul class="moduli-elenco">${review}</ul>` : '<p class="biblioteca-nota">Durante la lettura, il pulsante «Da rivedere» sotto un esercizio lo aggiunge a questo elenco.</p>'}</section>`;
+        return html`
+            <section class="biblioteca-sezione">
+                <h2>Riprendi da qui</h2>
+                ${
+                    recent.length
+                        ? html`
+                              <ul class="moduli-elenco">
+                                  ${recent.map(e => this.card(e)).join('')}
+                              </ul>
+                          `
+                        : '<p class="biblioteca-nota">I moduli che apri compaiono qui, dal più recente.</p>'
+                }
+            </section>
+            <section class="biblioteca-sezione">
+                <h2>Per disciplina</h2>
+                <ul class="moduli-elenco biblioteca-discipline">
+                    ${disciplines}
+                </ul>
+                <p class="biblioteca-nota">
+                    Un modulo conta come letto quando tutte le sue sezioni sono state lette, e come iniziato quando
+                    almeno una lo è.
+                </p>
+            </section>
+            <section class="biblioteca-sezione">
+                <h2>Pianeti iniziati</h2>
+                ${
+                    planets
+                        ? html`
+                              <ul class="moduli-elenco">
+                                  ${planets}
+                              </ul>
+                          `
+                        : '<p class="biblioteca-nota">Nessun pianeta ancora iniziato.</p>'
+                }
+            </section>
+            <section class="biblioteca-sezione">
+                <h2>Esercizi da rivedere</h2>
+                ${
+                    review
+                        ? html`
+                              <ul class="moduli-elenco">
+                                  ${review}
+                              </ul>
+                          `
+                        : '<p class="biblioteca-nota">Durante la lettura, il pulsante «Da rivedere» sotto un esercizio lo aggiunge a questo elenco.</p>'
+                }
+            </section>
+        `;
     }
     input(e) {
         const t = e.target;

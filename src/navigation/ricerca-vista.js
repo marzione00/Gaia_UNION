@@ -4,6 +4,7 @@
  * site. The arrows move among the results, Enter opens the first one from the field, Escape closes the page. The
  * entries and their order come from src/navigation/ricerca.js; src/app.js turns the `go` of an entry into a route. */
 import { escapeHtml } from '../book/markdown.js';
+import { html } from '../ui/html.js';
 import { searchAll } from './ricerca.js';
 
 const MORE = 40;
@@ -57,13 +58,33 @@ export class SiteSearch {
             this.visible = true;
             this.root.hidden = false;
             this.root.style?.setProperty?.('--libro-top', this.top() + 'px');
-            this.root.innerHTML = `<main class="libro-pagina" tabindex="-1"><div class="libro-colonna">
- <div class="libro-strumenti-mobile"><button data-azione="chiudi">Chiudi</button></div>
- <form class="cerca-sito-campo" role="search"><label class="biblioteca-campo biblioteca-testo"><span>Cerca in GAIA</span><input type="search" data-cerca-sito value="${escapeHtml(this.query)}" placeholder="per esempio entropia, Keplero, faro, felce" autocomplete="off" aria-describedby="cerca-sito-aiuto"></label></form>
- <p class="biblioteca-nota" id="cerca-sito-aiuto">Pagine, unità, capitoli e loro sezioni, moduli, percorsi, laboratori, aree della mappa, luoghi e specie dei 125 pianeti. Invio apre il primo risultato, le frecce scorrono l'elenco, Esc chiude.</p>
- <div data-risultati-sito aria-live="polite"></div>
- <footer class="libro-piede"><button data-azione="chiudi">Chiudi la ricerca</button></footer>
-</div></main>`;
+            this.root.innerHTML = html`
+                <main class="libro-pagina" tabindex="-1">
+                    <div class="libro-colonna">
+                        <div class="libro-strumenti-mobile"><button data-azione="chiudi">Chiudi</button></div>
+                        <form class="cerca-sito-campo" role="search">
+                            <label class="biblioteca-campo biblioteca-testo">
+                                <span>Cerca in GAIA</span>
+                                <input
+                                    type="search"
+                                    data-cerca-sito
+                                    value="${escapeHtml(this.query)}"
+                                    placeholder="per esempio entropia, Keplero, faro, felce"
+                                    autocomplete="off"
+                                    aria-describedby="cerca-sito-aiuto"
+                                />
+                            </label>
+                        </form>
+                        <p class="biblioteca-nota" id="cerca-sito-aiuto">
+                            Pagine, unità, capitoli e loro sezioni, moduli, percorsi, laboratori, aree della mappa,
+                            luoghi e specie dei 125 pianeti. Invio apre il primo risultato, le frecce scorrono l'elenco,
+                            Esc chiude.
+                        </p>
+                        <div data-risultati-sito aria-live="polite"></div>
+                        <footer class="libro-piede"><button data-azione="chiudi">Chiudi la ricerca</button></footer>
+                    </div>
+                </main>
+            `;
         }
         this.results();
         const input = this.root.querySelector('[data-cerca-sito]');
@@ -100,15 +121,35 @@ export class SiteSearch {
         const i = this.shown.push(e) - 1;
         const extra =
             e.go.to === 'module'
-                ? `<button class="moduli-vai" data-luogo="${i}">Vai al luogo</button>`
+                ? html`
+                      <button class="moduli-vai" data-luogo="${i}">Vai al luogo</button>
+                  `
                 : e.go.to === 'unit'
-                  ? `<button class="moduli-vai" data-pianeta="${i}">Pianeta</button>`
+                  ? html`
+                        <button class="moduli-vai" data-pianeta="${i}">Pianeta</button>
+                    `
                   : '';
-        return `<li class="moduli-voce"><button class="moduli-apri cerca-sito-voce" data-i="${i}"><span class="moduli-tipo">${escapeHtml(e.sub)}</span><span class="moduli-titolo">${escapeHtml(e.title)}</span></button>${extra}</li>`;
+        return html`
+            <li class="moduli-voce">
+                <button class="moduli-apri cerca-sito-voce" data-i="${i}">
+                    <span class="moduli-tipo">${escapeHtml(e.sub)}</span>
+                    <span class="moduli-titolo">${escapeHtml(e.title)}</span>
+                </button>
+                ${extra}
+            </li>
+        `;
     }
     group(name, list, more = '') {
         return list.length
-            ? `<section class="biblioteca-sezione"><h2>${escapeHtml(name)}</h2><ul class="moduli-elenco">${list.map(e => this.item(e)).join('')}</ul>${more}</section>`
+            ? html`
+                  <section class="biblioteca-sezione">
+                      <h2>${escapeHtml(name)}</h2>
+                      <ul class="moduli-elenco">
+                          ${list.map(e => this.item(e)).join('')}
+                      </ul>
+                      ${more}
+                  </section>
+              `
             : '';
     }
     results() {
@@ -128,7 +169,11 @@ export class SiteSearch {
         }
         const groups = searchAll(this.entries(), q, { limit: 5 });
         const total = groups.reduce((a, g) => a + g.total, 0);
-        const head = `<p class="biblioteca-conteggio">${total ? `${total.toLocaleString('it-IT')} risultati` : 'Nessun risultato'}${this.loading ? ' · caricamento dei luoghi, delle specie e delle sezioni…' : ''}</p>`;
+        const head = html`
+            <p class="biblioteca-conteggio">
+                ${total ? `${total.toLocaleString('it-IT')} risultati` : 'Nessun risultato'}${this.loading ? ' · caricamento dei luoghi, delle specie e delle sezioni…' : ''}
+            </p>
+        `;
         box.innerHTML =
             head +
             groups
@@ -137,7 +182,11 @@ export class SiteSearch {
                         list = g.all.slice(0, n);
                     const more =
                         g.total > n
-                            ? `<button class="cerca-sito-altri" data-gruppo="${g.kind}">Mostra altri ${Math.min(MORE, g.total - n)} di ${g.total}</button>`
+                            ? html`
+                                  <button class="cerca-sito-altri" data-gruppo="${g.kind}">
+                                      Mostra altri ${Math.min(MORE, g.total - n)} di ${g.total}
+                                  </button>
+                              `
                             : '';
                     return this.group(`${g.name} · ${g.total}`, list, more);
                 })

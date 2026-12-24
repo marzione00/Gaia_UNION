@@ -5,6 +5,7 @@
  * Items: line, arrow (with label), rect, circle, poly, text, spring, ground, arc (angle with label), axes and
  * plot (data coordinates mapped with origin `o`, scales `sx`, `sy`, y upwards). Arrowheads are drawn as
  * polygons, so they take the colour of their arrow in every browser. */
+import { html } from '../ui/html.js';
 const escapeHtml = s =>
     String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -17,9 +18,24 @@ function label(x, y, it, anchor = 'middle') {
         weight = it.v || it.b ? ' font-weight="700"' : '',
         style = it.i !== false && (it.v || /^[A-Za-zα-ω]{1,3}$/.test(it.s || '')) ? ' font-style="italic"' : '';
     const sub = it.sub
-        ? `<tspan dy="${n(size * 0.3)}" font-size="${n(size * 0.72)}" font-style="normal">${escapeHtml(it.sub)}</tspan>`
+        ? html`
+              <tspan dy="${n(size * 0.3)}" font-size="${n(size * 0.72)}" font-style="normal">
+                  ${escapeHtml(it.sub)}
+              </tspan>
+          `
         : '';
-    return `<text x="${n(x)}" y="${n(y)}" text-anchor="${anchor}" font-size="${size}" class="f-label ${cls(it.lc || it.c, 'ax')}"${weight}${style}>${escapeHtml(it.s || '')}${sub}</text>`;
+    return html`
+        <text
+            x="${n(x)}"
+            y="${n(y)}"
+            text-anchor="${anchor}"
+            font-size="${size}"
+            class="f-label ${cls(it.lc || it.c, 'ax')}"
+            ${weight}${style}
+        >
+            ${escapeHtml(it.s || '')}${sub}
+        </text>
+    `;
 }
 function arrowhead(x1, y1, x2, y2, size, c) {
     const a = Math.atan2(y2 - y1, x2 - x1),
@@ -29,7 +45,9 @@ function arrowhead(x1, y1, x2, y2, size, c) {
             [x2 - s * Math.cos(a - 0.42), y2 - s * Math.sin(a - 0.42)],
             [x2 - s * Math.cos(a + 0.42), y2 - s * Math.sin(a + 0.42)]
         ];
-    return `<polygon points="${p.map(q => q.map(n).join(',')).join(' ')}" class="${cls(c)} f-fill"/>`;
+    return html`
+        <polygon points="${p.map(q => q.map(n).join(',')).join(' ')}" class="${cls(c)} f-fill" />
+    `;
 }
 function item(it) {
     const c = it.c,
@@ -38,7 +56,17 @@ function item(it) {
     switch (it.t) {
         case 'line': {
             const [x1, y1, x2, y2] = it.p;
-            return `<line x1="${n(x1)}" y1="${n(y1)}" x2="${n(x2)}" y2="${n(y2)}" class="${cls(c)} f-stroke" stroke-width="${w}"${dash}/>`;
+            return html`
+                <line
+                    x1="${n(x1)}"
+                    y1="${n(y1)}"
+                    x2="${n(x2)}"
+                    y2="${n(y2)}"
+                    class="${cls(c)} f-stroke"
+                    stroke-width="${w}"
+                    ${dash}
+                />
+            `;
         }
         case 'arrow': {
             const [x1, y1, x2, y2] = it.p,
@@ -47,8 +75,17 @@ function item(it) {
                 ux = (x2 - x1) / len,
                 uy = (y2 - y1) / len;
             let s =
-                `<line x1="${n(x1)}" y1="${n(y1)}" x2="${n(x2 - ux * hs * 0.7)}" y2="${n(y2 - uy * hs * 0.7)}" class="${cls(c)} f-stroke" stroke-width="${w}"${dash}/>` +
-                arrowhead(x1, y1, x2, y2, hs, c);
+                html`
+                    <line
+                        x1="${n(x1)}"
+                        y1="${n(y1)}"
+                        x2="${n(x2 - ux * hs * 0.7)}"
+                        y2="${n(y2 - uy * hs * 0.7)}"
+                        class="${cls(c)} f-stroke"
+                        stroke-width="${w}"
+                        ${dash}
+                    />
+                ` + arrowhead(x1, y1, x2, y2, hs, c);
             if (it.s) {
                 const at = it.at === 'mid' ? [(x1 + x2) / 2, (y1 + y2) / 2] : [x2, y2],
                     off = it.off || [ux * 16 + (it.dx || 0), uy * 16 + 5 + (it.dy || 0)];
@@ -59,19 +96,41 @@ function item(it) {
         case 'rect': {
             const [x, y, ww, hh] = it.p;
             return (
-                `<rect x="${n(x)}" y="${n(y)}" width="${n(ww)}" height="${n(hh)}" rx="${it.r || 4}" class="${cls(c, 'body')} f-shape${it.vuoto ? ' f-vuoto' : ''}"${it.rot ? ` transform="rotate(${it.rot} ${n(it.rc ? it.rc[0] : x + ww / 2)} ${n(it.rc ? it.rc[1] : y + hh / 2)})"` : ''}/>` +
-                (it.s ? label(x + ww / 2, y + hh / 2 + 5, { ...it, c: 'ax', i: false }) : '')
+                html`
+                    <rect
+                        x="${n(x)}"
+                        y="${n(y)}"
+                        width="${n(ww)}"
+                        height="${n(hh)}"
+                        rx="${it.r || 4}"
+                        class="${cls(c, 'body')} f-shape${it.vuoto ? ' f-vuoto' : ''}"
+                        ${it.rot ? ` transform="rotate(${it.rot} ${n(it.rc ? it.rc[0] : x + ww / 2)} ${n(it.rc ? it.rc[1] : y + hh / 2)})"` : ''}
+                    />
+                ` + (it.s ? label(x + ww / 2, y + hh / 2 + 5, { ...it, c: 'ax', i: false }) : '')
             );
         }
         case 'circle': {
             const [x, y, r] = it.p;
             return (
-                `<circle cx="${n(x)}" cy="${n(y)}" r="${n(r)}" class="${cls(c, 'body')} f-shape${it.vuoto ? ' f-vuoto' : ''}"/>` +
-                (it.s ? label(x, y + 5, { ...it, c: 'ax', i: false }) : '')
+                html`
+                    <circle
+                        cx="${n(x)}"
+                        cy="${n(y)}"
+                        r="${n(r)}"
+                        class="${cls(c, 'body')} f-shape${it.vuoto ? ' f-vuoto' : ''}"
+                    />
+                ` + (it.s ? label(x, y + 5, { ...it, c: 'ax', i: false }) : '')
             );
         }
         case 'poly':
-            return `<polyline points="${it.pts.map(q => q.map(n).join(',')).join(' ')}${it.close ? ' ' + it.pts[0].map(n).join(',') : ''}" class="${cls(c, 'ax')} ${it.fill ? 'f-shape' : 'f-stroke f-nofill'}" stroke-width="${w}"${dash}/>`;
+            return html`
+                <polyline
+                    points="${it.pts.map(q => q.map(n).join(',')).join(' ')}${it.close ? ' ' + it.pts[0].map(n).join(',') : ''}"
+                    class="${cls(c, 'ax')} ${it.fill ? 'f-shape' : 'f-stroke f-nofill'}"
+                    stroke-width="${w}"
+                    ${dash}
+                />
+            `;
         case 'text':
             return label(it.p[0], it.p[1], { ...it, i: it.i ?? false }, it.a || 'middle');
         case 'spring': {
@@ -92,18 +151,39 @@ function item(it) {
                 pts.push([x1 + ux * t - uy * amp * side, y1 + uy * t + ux * amp * side]);
             }
             pts.push([x2 - ux * lead, y2 - uy * lead], [x2, y2]);
-            return `<polyline points="${pts.map(q => q.map(n).join(',')).join(' ')}" class="${cls(c, 'ax')} f-stroke f-nofill" stroke-width="${it.w || 2}"/>`;
+            return html`
+                <polyline
+                    points="${pts.map(q => q.map(n).join(',')).join(' ')}"
+                    class="${cls(c, 'ax')} f-stroke f-nofill"
+                    stroke-width="${it.w || 2}"
+                />
+            `;
         }
         case 'ground': {
             const [x1, y, x2] = it.p,
                 ticks = [];
             for (let x = x1 + 6; x < x2; x += 12)
-                ticks.push(
-                    `<line x1="${n(x)}" y1="${n(y)}" x2="${n(x - 8)}" y2="${n(y + 9)}" class="f-muted f-stroke" stroke-width="1.2"/>`
-                );
+                ticks.push(html`
+                    <line
+                        x1="${n(x)}"
+                        y1="${n(y)}"
+                        x2="${n(x - 8)}"
+                        y2="${n(y + 9)}"
+                        class="f-muted f-stroke"
+                        stroke-width="1.2"
+                    />
+                `);
             return (
-                `<line x1="${n(x1)}" y1="${n(y)}" x2="${n(x2)}" y2="${n(y)}" class="f-ax f-stroke" stroke-width="2"/>` +
-                ticks.join('')
+                html`
+                    <line
+                        x1="${n(x1)}"
+                        y1="${n(y)}"
+                        x2="${n(x2)}"
+                        y2="${n(y)}"
+                        class="f-ax f-stroke"
+                        stroke-width="2"
+                    />
+                ` + ticks.join('')
             );
         }
         case 'arc': {
@@ -115,7 +195,13 @@ function item(it) {
                 large = Math.abs(it.a[1] - it.a[0]) > 180 ? 1 : 0,
                 mid = (a0 + a1) / 2;
             return (
-                `<path d="M${n(p0[0])},${n(p0[1])} A${r},${r} 0 ${large} ${it.a[1] > it.a[0] ? 0 : 1} ${n(p1[0])},${n(p1[1])}" class="${cls(c, 'ax')} f-stroke f-nofill" stroke-width="1.6"/>` +
+                html`
+                    <path
+                        d="M${n(p0[0])},${n(p0[1])} A${r},${r} 0 ${large} ${it.a[1] > it.a[0] ? 0 : 1} ${n(p1[0])},${n(p1[1])}"
+                        class="${cls(c, 'ax')} f-stroke f-nofill"
+                        stroke-width="1.6"
+                    />
+                ` +
                 (it.s
                     ? label(cx + (r + 14) * Math.cos(mid), cy + (r + 14) * Math.sin(mid) + 5, {
                           s: it.s,
@@ -136,12 +222,26 @@ function item(it) {
                 label(x0 + 8, y0 - ly + 4, { s: it.y[1], c: 'ax', i: false, size: 14 }, 'start');
             for (const [v, t] of it.xt || [])
                 s +=
-                    `<line x1="${n(x0 + v * it.sx)}" y1="${n(y0)}" x2="${n(x0 + v * it.sx)}" y2="${n(y0 + 5)}" class="f-ax f-stroke"/>` +
-                    label(x0 + v * it.sx, y0 + 20, { s: t, c: 'muted', i: false, size: 12 });
+                    html`
+                        <line
+                            x1="${n(x0 + v * it.sx)}"
+                            y1="${n(y0)}"
+                            x2="${n(x0 + v * it.sx)}"
+                            y2="${n(y0 + 5)}"
+                            class="f-ax f-stroke"
+                        />
+                    ` + label(x0 + v * it.sx, y0 + 20, { s: t, c: 'muted', i: false, size: 12 });
             for (const [v, t] of it.yt || [])
                 s +=
-                    `<line x1="${n(x0 - 5)}" y1="${n(y0 - v * it.sy)}" x2="${n(x0)}" y2="${n(y0 - v * it.sy)}" class="f-ax f-stroke"/>` +
-                    label(x0 - 9, y0 - v * it.sy + 4, { s: t, c: 'muted', i: false, size: 12 }, 'end');
+                    html`
+                        <line
+                            x1="${n(x0 - 5)}"
+                            y1="${n(y0 - v * it.sy)}"
+                            x2="${n(x0)}"
+                            y2="${n(y0 - v * it.sy)}"
+                            class="f-ax f-stroke"
+                        />
+                    ` + label(x0 - 9, y0 - v * it.sy + 4, { s: t, c: 'muted', i: false, size: 12 }, 'end');
             return s;
         }
         case 'plot': {
@@ -167,5 +267,23 @@ function item(it) {
  * the symbol of the same name in a formula: see the «lettura» block of src/frontiera/lezione.js. */
 export function renderFigure(spec, title = '') {
     if (!spec || !Array.isArray(spec.items) || !(spec.w > 0) || !(spec.h > 0)) throw new Error('Figura non valida');
-    return `<svg class="libro-svg" viewBox="0 0 ${spec.w} ${spec.h}" role="img" aria-label="${escapeHtml(title.replace(/\$/g, ''))}" xmlns="http://www.w3.org/2000/svg">${spec.items.map(it => (it.parte ? `<g class="p-${escapeHtml(it.parte)}">${item(it)}</g>` : item(it))).join('')}</svg>`;
+    return html`
+        <svg
+            class="libro-svg"
+            viewBox="0 0 ${spec.w} ${spec.h}"
+            role="img"
+            aria-label="${escapeHtml(title.replace(/\$/g, ''))}"
+            xmlns="http://www.w3.org/2000/svg"
+        >
+            ${spec.items
+                .map(it =>
+                    it.parte
+                        ? html`
+                              <g class="p-${escapeHtml(it.parte)}">${item(it)}</g>
+                          `
+                        : item(it)
+                )
+                .join('')}
+        </svg>
+    `;
 }
