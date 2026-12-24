@@ -1,0 +1,17 @@
+{
+ "Serie di carte non valide": "Invalid card series",
+ "Serie non valida: ": "Invalid series: ",
+ "Carte non valide: ": "Invalid cards: ",
+ "Carta non valida: ": "Invalid card: ",
+ "Categorie non valide: ": "Invalid categories: ",
+ "Soglia non valida: ": "Invalid threshold: ",
+ "Obiettivo non valido": "Invalid goal",
+ "Carta non valida": "Invalid card",
+ "Giusto. ": "Right. ",
+ "No: la carta va in «{0}». {1}": "No: the card goes in “{0}”. {1}",
+ "Ordine non valido": "Invalid order",
+ "Ordine corretto. ": "Correct order. ",
+ "{0} {1} al posto giusto su {2}. La carta in posizione {3}, «{4}», va spostata. {5}": "{0} {1} in the right place out of {2}. The card in position {3}, “{4}”, has to move. {5}",
+ "carta è": "card is",
+ "carte sono": "cards are"
+}

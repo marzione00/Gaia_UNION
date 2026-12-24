@@ -2,7 +2,7 @@
  * one order, the filters of the 3D catalogue and the card of each model, with its system, its work in the
  * economy (src/craft/economy.js) and, for the defence fleet, its strength against the Sciame. */
 import { CATALOG, EXTRAS, SHIP_EXTRAS, DEFENCE, DEFENCE_FLEET } from './catalog.js';
-import { RECIPES, RESOURCES, FLEET } from './economy.js';
+import { RECIPES, RESOURCES, FLEET } from './economy/recipes.js';
 import { POWER } from './threats.js';
 import { AREAS, DISCIPLINE_NAMES, SYSTEM_COUNT } from '../scene/layout.js';
 

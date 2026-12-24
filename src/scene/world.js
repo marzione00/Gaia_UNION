@@ -1,5 +1,7 @@
+import { compose } from '../compose.js';
 import { Frontier } from '../craft/swarm.js';
-import { project, sphereMesh, TAU } from '../renderer.js';
+import { project, TAU } from '../renderer/math.js';
+import { sphereMesh } from '../renderer/meshes.js';
 import { ZoneFactory } from '../worlds/zone-factory.js';
 import { bendDirection } from './bend.js';
 import { backgroundStars, random } from './data.js';
@@ -166,8 +168,8 @@ export class World {
     }
 }
 
-Object.assign(
-    World.prototype,
+compose(
+    World,
     followMethods,
     cameraMethods,
     surfaceMethods,

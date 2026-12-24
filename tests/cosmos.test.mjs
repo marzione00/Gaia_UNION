@@ -16,7 +16,7 @@ import {
     REGION_STAR_SHARE
 } from '../src/scene/cosmos.js';
 import { asteroidBelt, cometTail } from '../src/scene/minor-bodies.js';
-import { sphereMesh } from '../src/renderer.js';
+import { sphereMesh } from '../src/renderer/meshes.js';
 const points = stars(MIN_STARS),
     systems = buildSystems(points),
     cosmos = createCosmos(systems);

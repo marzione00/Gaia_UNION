@@ -1,4 +1,4 @@
-import { clamp } from '../renderer.js';
+import { clamp } from '../renderer/math.js';
 import { palette } from '../ui/toolkit.js';
 import {
     PARAMETER_LIMITS,

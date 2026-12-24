@@ -1,6 +1,6 @@
 /** Camera-facing 3D hexagons in the colour of each discipline, progress arcs and conceptual routes. */
 import { mergeMeshes, tubePath } from '../education/geometry.js';
-import { transform } from '../renderer.js';
+import { transform } from '../renderer/math.js';
 import { AREAS } from '../scene/systems.js';
 import { DISCIPLINE } from '../ui/toolkit.js';
 import { contains, edgeIndicator, routeSystems } from './atlas-model.js';

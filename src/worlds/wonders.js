@@ -15,7 +15,7 @@ import { seededRandom } from '../scene/systems.js';
 import { axesOf } from './compass.js';
 import { EDGE } from './explorer.js';
 import { planetPhysics } from './planet-physics.js';
-import { clearingOf } from './sites.js';
+import { clearingOf } from './sites/model.js';
 import { crystalModels } from './wonders/crystal.js';
 import { heatModels } from './wonders/heat.js';
 import { iceModels } from './wonders/ice.js';

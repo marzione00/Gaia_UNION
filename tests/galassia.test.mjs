@@ -5,7 +5,8 @@ import { systemArchitecture, AREAS } from '../src/scene/systems.js';
 import { minorBodies } from '../src/scene/world/meshes.js';
 import { FOLLOW_ZOOM, FOLLOW_LIMITS } from '../src/scene/world/constants.js';
 import { meteorShowers, cometAt, V_EARTH } from '../src/scene/comete.js';
-import { CONCEPT_UNITS, whatHappens } from '../src/craft/succede.js';
+import { CONCEPT_UNITS } from '../src/craft/succede/concepts.js';
+import { whatHappens } from '../src/craft/succede.js';
 import { planetCards } from '../src/worlds/genome.js';
 import { BUDGET, QUALITIES, FOLLOWS, world, measureSystem, beltCost, minorCost } from '../scripts/prestazioni.mjs';
 // The series «Galassia viva» as a whole (1.61.0): structural limits of a frame of every kind, the belts kept in

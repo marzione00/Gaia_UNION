@@ -5,9 +5,9 @@
 import { planetSurface, regionSurface, surfaceScatter } from './surface.js';
 import { prepareZone } from './lander.js';
 import { GroundClipmap } from './clipmap.js';
-import { siteModel } from './sites.js';
+import { siteModel } from './sites/model.js';
 import { rareModel } from './wonders.js';
-import { findModel } from './finds.js';
+import { findModel } from './finds/models.js';
 import { bodyMesh } from './bodyplan.js';
 import { archMesh } from './architecture.js';
 import { worksMesh, roverMesh } from './architecture/works.js';

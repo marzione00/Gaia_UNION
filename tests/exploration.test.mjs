@@ -2,12 +2,14 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { planetGenomes, planetSpecies, planetSurface, surfaceScatter } from '../src/worlds/surface.js';
-import { speciesOf, allSpecies, FORMS, FLIGHT_DENSITY, FLOAT_SEA } from '../src/worlds/species.js';
+import { speciesOf } from '../src/worlds/species.js';
+import { allSpecies } from '../src/worlds/species/web.js';
+import { FORMS, FLIGHT_DENSITY, FLOAT_SEA } from '../src/worlds/species/forms.js';
 import { placeList, STYLE_PLACES } from '../src/worlds/places.js';
 import { STYLES } from '../src/worlds/genome.js';
 import { cleanExplore, cleanState, fresh } from '../src/store.js';
 import { World } from '../src/scene/world.js';
-import { project } from '../src/renderer.js';
+import { project } from '../src/renderer/math.js';
 const root = new URL('../', import.meta.url),
     biomes = JSON.parse(await readFile(new URL('assets/scenes/manifest.json', root))).biomes;
 const genomes = planetGenomes(),

@@ -1,5 +1,6 @@
 /** A system of the galaxy: star, planets, belts, comets and meteors. */
-import { project, sphereMesh, transform } from '../../renderer.js';
+import { project, transform } from '../../renderer/math.js';
+import { sphereMesh } from '../../renderer/meshes.js';
 import { DISCIPLINE } from '../../ui/toolkit.js';
 import { APPRECIABLE_DENSITY } from '../../worlds/physics.js';
 import { systemStarLight } from '../../worlds/surface.js';

@@ -1,5 +1,5 @@
 /** The marks over stations and planets of a system. */
-import { color } from '../../../renderer.js';
+import { color } from '../../../renderer/math.js';
 import { palette, theme } from '../../../ui/toolkit.js';
 import { catalogue, renderer, ui, world } from '../../core/context.js';
 import { state } from '../../core/state.js';

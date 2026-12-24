@@ -1,3 +1,4 @@
+import { compose } from '../compose.js';
 import { cameraMethods } from './atlas-ui/camera.js';
 import { controlsMethods } from './atlas-ui/controls.js';
 import { drawMethods } from './atlas-ui/draw.js';
@@ -5,7 +6,7 @@ import { sheetsMethods } from './atlas-ui/sheets.js';
 import { welcomeMethods } from './atlas-ui/welcome.js';
 import { studyMethods } from './atlas-ui/study.js';
 import { semanticMethods } from './atlas-ui/semantic.js';
-import { color } from '../renderer.js';
+import { color } from '../renderer/math.js';
 import { AREAS, indicesForSystem, SYSTEM_COUNT, systemForPlanet } from '../scene/systems.js';
 import { palette, caseLabel, DISCIPLINE } from '../ui/toolkit.js';
 import { atlasLayout, cleanAtlas, contains, DISCIPLINES, rememberVisit, searchModules } from './atlas-model.js';
@@ -268,8 +269,8 @@ export class AtlasUI {
     }
 }
 
-Object.assign(
-    AtlasUI.prototype,
+compose(
+    AtlasUI,
     cameraMethods,
     controlsMethods,
     drawMethods,

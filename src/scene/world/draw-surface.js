@@ -1,6 +1,6 @@
 /** The surface of a planet as it is drawn: ground, sea, living things, buildings, explorer and sky. Each method draws
  * one layer; drawSurface() calls them in the order the translucent parts need. */
-import { lookAt, mul, transform } from '../../renderer.js';
+import { lookAt, mul, transform } from '../../renderer/math.js';
 import { CHUNK } from '../../worlds/biomes/rocks.js';
 import { SCAN_RANGE } from '../../worlds/compass.js';
 import { gaitHeading } from '../../worlds/ecosystem.js';

@@ -1,7 +1,7 @@
 /** The 3D catalogue of stations, ships and living things. */
 import { chainable } from '../../../craft/esercizi-catene.js';
 import { craftStep } from '../../../craft/registry.js';
-import { clamp, color } from '../../../renderer.js';
+import { clamp, color } from '../../../renderer/math.js';
 import { AREAS } from '../../../scene/systems.js';
 import { palette, DISCIPLINE } from '../../../ui/toolkit.js';
 import { catalogue, renderer, ui, world } from '../../core/context.js';

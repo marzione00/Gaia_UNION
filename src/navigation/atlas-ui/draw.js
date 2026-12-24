@@ -1,6 +1,6 @@
 /** The map with its panel, the legend and the card of a unit. */
-import { fittedRows } from '../../education/course-ui.js';
-import { clamp, color, project } from '../../renderer.js';
+import { fittedRows } from '../../ui/text-rows.js';
+import { clamp, color, project } from '../../renderer/math.js';
 import { AREAS, systemForPlanet } from '../../scene/systems.js';
 import { palette, theme } from '../../ui/toolkit.js';
 import { contains, DISCIPLINES, placeLabels, unitStatus } from '../atlas-model.js';

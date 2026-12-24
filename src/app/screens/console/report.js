@@ -1,11 +1,8 @@
 /** The result of a simulation as a PDF. */
-import {
-    contenuto as contenutoReferto,
-    impagina as impaginaReferto,
-    misura as misuraReferto,
-    nomeFile as nomeReferto,
-    pdf as pdfReferto
-} from '../../../quiz/referto.js';
+import { contenuto as contenutoReferto } from '../../../quiz/referto/contenuto.js';
+import { impagina as impaginaReferto } from '../../../quiz/referto/blocchi.js';
+import { misura as misuraReferto } from '../../../quiz/referto/misure.js';
+import { nomeFile as nomeReferto, pdf as pdfReferto } from '../../../quiz/referto/pdf.js';
 import { say as scriviTerm } from '../../../quiz/terminale/registro.js';
 import { state } from '../../core/state.js';
 

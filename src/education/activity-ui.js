@@ -1,27 +1,19 @@
 /** Canvas UI for the activities of the hand-written units. Everything is laid out in a flow that pages itself,
  * so the same activity fits a desktop column and a 320-pixel phone screen. */
+import { compose } from '../compose.js';
 import { orderMethods } from './activity-ui/order.js';
 import { graphsMethods } from './activity-ui/graphs.js';
 import { chemistryMethods } from './activity-ui/chemistry.js';
 import { tablesMethods } from './activity-ui/tables.js';
 import { descriptor } from '../models/curriculum.js';
 import { palette } from '../ui/toolkit.js';
-import {
-    activityProgress,
-    BISECTION_TASKS,
-    fitData,
-    fitError,
-    formatNumber,
-    ion,
-    IONIC_CHALLENGES,
-    punnett,
-    recordSolved,
-    signed,
-    STATEMENTS,
-    testValue,
-    VSEPR_CHALLENGES,
-    vseprInfo
-} from './activities.js';
+import { activityProgress, recordSolved } from './activities.js';
+import { BISECTION_TASKS, formatNumber } from './activities/bisection.js';
+import { fitData, fitError } from './activities/fit.js';
+import { ion, IONIC_CHALLENGES, signed } from './activities/ions.js';
+import { punnett } from './activities/heredity.js';
+import { STATEMENTS, testValue } from './activities/logic.js';
+import { VSEPR_CHALLENGES, vseprInfo } from './activities/molecules.js';
 import { Flow, fmt, pct, stepOrder } from './activity-ui/flow.js';
 
 export class ActivityUI {
@@ -259,4 +251,4 @@ export class ActivityUI {
     }
 }
 
-Object.assign(ActivityUI.prototype, orderMethods, graphsMethods, chemistryMethods, tablesMethods);
+compose(ActivityUI, orderMethods, graphsMethods, chemistryMethods, tablesMethods);

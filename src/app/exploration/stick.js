@@ -1,5 +1,5 @@
 /** The joystick of touch screens. */
-import { color } from '../../renderer.js';
+import { color } from '../../renderer/math.js';
 import { palette, theme } from '../../ui/toolkit.js';
 import { renderer } from '../core/context.js';
 import { input } from '../core/input.js';

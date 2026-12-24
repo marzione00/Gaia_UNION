@@ -9,7 +9,7 @@ import {
     nomeConcetto
 } from '../../../quiz/padronanza.js';
 import { scopeLabel } from '../../../quiz/simulazione.js';
-import { clamp, color } from '../../../renderer.js';
+import { clamp, color } from '../../../renderer/math.js';
 import { portName } from '../../../scene/porto.js';
 import { AREAS } from '../../../scene/systems.js';
 import { palette, theme } from '../../../ui/toolkit.js';

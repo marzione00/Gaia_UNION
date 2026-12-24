@@ -2,12 +2,13 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { systemArchitecture } from '../src/scene/systems.js';
-import { perspective, lookAt, mul, project } from '../src/renderer.js';
+import { perspective, lookAt, mul, project } from '../src/renderer/math.js';
 import { World } from '../src/scene/world.js';
 import { FOLLOW_ZOOM, FOLLOW_LIMITS } from '../src/scene/world/constants.js';
 import { followFrame, followKey } from '../src/scene/world/follow.js';
 import { planetPhysics } from '../src/worlds/planet-physics.js';
-import { CONCEPT_UNITS, WIEN, T_SUN, V_EARTH, orbitOf, starOf, whatHappens } from '../src/craft/succede.js';
+import { CONCEPT_UNITS, WIEN, T_SUN, V_EARTH, orbitOf, starOf } from '../src/craft/succede/concepts.js';
+import { whatHappens } from '../src/craft/succede.js';
 // «Che cosa succede» (1.58.0): the camera follows an object of the system and a panel explains it with live
 // numbers and a concept of a unit worked out on them.
 const glyphs = JSON.parse(fs.readFileSync(new URL('../assets/glyphs.json', import.meta.url), 'utf8')).styles.body

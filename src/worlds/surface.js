@@ -8,9 +8,11 @@ import { stitch, CORE, RINGS, ANGLE } from './field.js';
 import { frameField, regionOf, regionDay, offPlane, reachEdge } from './globe.js';
 import { sunAt } from './ecosystem.js';
 import { seededRandom } from '../scene/systems.js';
-import { allSpecies, allEndemics, populate } from './species.js';
+import { allSpecies, allEndemics } from './species/web.js';
+import { populate } from './species/populate.js';
 import { placeList, locatePlaces } from './places.js';
-import { settle, clearance } from './settlements.js';
+import { settle } from './settlements.js';
+import { clearance } from './settlements/ground.js';
 
 export const planetGenomes = planetCards;
 let speciesCache = null;

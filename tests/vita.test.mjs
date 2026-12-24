@@ -3,12 +3,14 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { systemArchitecture, bodyAtTime } from '../src/scene/systems.js';
 import { asteroidBelt } from '../src/scene/minor-bodies.js';
-import { sphereMesh } from '../src/renderer.js';
+import { sphereMesh } from '../src/renderer/meshes.js';
 import { displayRadius } from '../src/scene/world/constants.js';
 import { minorLanes } from '../src/scene/world/meshes.js';
 import { systemCraft, systemExtras, systemShipExtras } from '../src/craft/catalog.js';
 import { placeStations, stationPosition } from '../src/craft/placement.js';
-import { Economy, RESOURCES, GROWTH, LAUNCH, CONVOY, stationReport, shipReport } from '../src/craft/economy.js';
+import { Economy } from '../src/craft/economy.js';
+import { RESOURCES, GROWTH, LAUNCH, CONVOY } from '../src/craft/economy/recipes.js';
+import { stationReport, shipReport } from '../src/craft/economy/reports.js';
 // Life of the systems (1.46.0): stations that grow, shipyards that launch ships, convoys from the neighbouring
 // systems, the news of the system and the minor traffic.
 const glyphs = JSON.parse(fs.readFileSync(new URL('../assets/glyphs.json', import.meta.url), 'utf8')).styles.body

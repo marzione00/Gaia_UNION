@@ -13,11 +13,12 @@ import {
     BUILDING_NAMES
 } from '../src/worlds/catalogo.js';
 import { planetSurface, planetGenomes, planetSpecies } from '../src/worlds/surface.js';
-import { colonyParams, colonySpec, villageParams, villageSpec, ROLE_COLORS } from '../src/worlds/settlements.js';
+import { colonyParams, colonySpec, villageParams, villageSpec } from '../src/worlds/settlements/rules.js';
+import { ROLE_COLORS } from '../src/worlds/settlements/colony.js';
 import { ARCH_TYPES } from '../src/worlds/architecture/spec.js';
 import { VILLAGE_TYPES } from '../src/worlds/buildings.js';
 import { CRAFT } from '../src/craft/registry.js';
-import { CONCEPT_UNITS, GROUND_UNITS } from '../src/craft/succede.js';
+import { CONCEPT_UNITS, GROUND_UNITS } from '../src/craft/succede/concepts.js';
 import { resolveRoute } from '../src/routing.js';
 import { sorgente } from './aiuti/sorgenti.mjs';
 const root = new URL('../', import.meta.url),

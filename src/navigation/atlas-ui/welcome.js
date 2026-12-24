@@ -1,5 +1,5 @@
 /** The entrance of the site and the settings of accessibility. */
-import { clamp } from '../../renderer.js';
+import { clamp } from '../../renderer/math.js';
 import { AREAS } from '../../scene/systems.js';
 import { palette } from '../../ui/toolkit.js';
 import { TEXT_SCALES } from '../atlas-model.js';

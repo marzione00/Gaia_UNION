@@ -2,7 +2,7 @@
 import { AUTHOR, CREDIT, LICENCE } from '../../licenza.js';
 import { cambiaLingua, inglese } from '../../lingua.js';
 import { buttonKey, keyPlace } from '../../navigation/tasti.js';
-import { color } from '../../renderer.js';
+import { color } from '../../renderer/math.js';
 import { palette, caseLabel, theme } from '../../ui/toolkit.js';
 import { atlas, renderer, siteSearch, ui } from '../core/context.js';
 import { nav, navActive, navNote, sceneNames } from '../core/names.js';

@@ -2,7 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { fresh, cleanState, openStore, grade, STORE_KEY } from '../src/store.js';
 import { stars, planetPositions, raySphere } from '../src/scene/data.js';
-import { sphereMesh, prismHexWorld, lookAt, perspective, mul, project } from '../src/renderer.js';
+import { sphereMesh, prismHexWorld } from '../src/renderer/meshes.js';
+import { lookAt, perspective, mul, project } from '../src/renderer/math.js';
 import { UI } from '../src/ui/toolkit.js';
 test('UI: slider resta un metodo, non è oscurato da uno stato', () =>
     assert.equal(typeof new UI({}).slider, 'function'));

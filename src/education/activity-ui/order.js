@@ -1,7 +1,7 @@
 /** Activities of choice and order: cards, classes, sequences. */
-import { color } from '../../renderer.js';
+import { color } from '../../renderer/math.js';
 import { palette } from '../../ui/toolkit.js';
-import { checkCard, checkOrder, scrambled } from '../activities.js';
+import { checkCard, checkOrder, scrambled } from '../activities/cards.js';
 
 export const orderMethods = {
     // ---------- Cards: classify or order ----------

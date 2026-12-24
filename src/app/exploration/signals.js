@@ -1,6 +1,6 @@
 /** The places of the teaching modules seen from the exploration. */
 import { arrivalText, moduleSignals, signalHere } from '../../moduli/segnali.js';
-import { color } from '../../renderer.js';
+import { color } from '../../renderer/math.js';
 import { theme } from '../../ui/toolkit.js';
 import { distanceText } from '../../worlds/compass.js';
 import { moduleShelf, renderer, ui, world } from '../core/context.js';

@@ -1,5 +1,5 @@
 /** The view of a dock at a station or at a port. */
-import { stationReport } from '../../craft/economy.js';
+import { stationReport } from '../../craft/economy/reports.js';
 import { chainable } from '../../craft/esercizi-catene.js';
 import { CRAFT_BY_ID } from '../../craft/registry.js';
 import { portTraffic } from '../../scene/porto.js';

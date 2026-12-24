@@ -2,7 +2,7 @@
 import { METRE } from '../../worlds/explorer.js';
 import { onPlane, regionOf as globeRegion } from '../../worlds/globe.js';
 import { landerStory, prepareZone, SHIP_NAME } from '../../worlds/lander.js';
-import { siteList } from '../../worlds/sites.js';
+import { siteList } from '../../worlds/sites/list.js';
 import { planetSurface } from '../../worlds/surface.js';
 import { rareList } from '../../worlds/wonders.js';
 import { world, worldIndex } from '../core/context.js';

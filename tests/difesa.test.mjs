@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { AREAS, systemArchitecture, bodyAtTime } from '../src/scene/systems.js';
 import { asteroidBelt } from '../src/scene/minor-bodies.js';
-import { sphereMesh } from '../src/renderer.js';
+import { sphereMesh } from '../src/renderer/meshes.js';
 import { displayRadius } from '../src/scene/world/constants.js';
 import {
     CATALOG,
@@ -23,7 +23,9 @@ import {
 } from '../src/craft/catalog.js';
 import { DEFENCE_SHIPS, DEFENCE_STATIONS, DEFENCE_SHIP_KEYS, DEFENCE_STATION_KEYS } from '../src/craft/defence.js';
 import { placeStations, stationPosition } from '../src/craft/placement.js';
-import { Economy, RECIPES, stationReport, shipReport } from '../src/craft/economy.js';
+import { Economy } from '../src/craft/economy.js';
+import { RECIPES } from '../src/craft/economy/recipes.js';
+import { stationReport, shipReport } from '../src/craft/economy/reports.js';
 import { style } from '../src/craft/styles.js';
 import { dice } from '../src/craft/kit.js';
 // Defence fleet (1.47.0): eleven ship classes, five defensive stations, the defence line and the patrols.

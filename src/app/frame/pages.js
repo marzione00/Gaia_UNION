@@ -1,6 +1,6 @@
 /** Panels of blocks divided into pages and tabs. */
-import { fittedRows } from '../../education/course-ui.js';
-import { clamp } from '../../renderer.js';
+import { fittedRows } from '../../ui/text-rows.js';
+import { clamp } from '../../renderer/math.js';
 import { palette } from '../../ui/toolkit.js';
 import { renderer, ui } from '../core/context.js';
 import { state } from '../core/state.js';

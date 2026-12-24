@@ -13,12 +13,12 @@ import {
     craftCounts,
     groupOf
 } from '../src/craft/registry.js';
-import { RECIPES } from '../src/craft/economy.js';
+import { RECIPES } from '../src/craft/economy/recipes.js';
 import { POWER } from '../src/craft/threats.js';
 import { CraftFactory } from '../src/craft/factory.js';
 import { resolveRoute } from '../src/routing.js';
 import { World } from '../src/scene/world.js';
-import { perspective, lookAt, mul } from '../src/renderer.js';
+import { perspective, lookAt, mul } from '../src/renderer/math.js';
 import { catalogueMarkdown } from '../scripts/craft-catalogue.mjs';
 // The 3D catalogue of stations and ships (1.51.0): every model in one order, the filters, the cards, the
 // route, the model drawn by the viewer and the generated documentation.

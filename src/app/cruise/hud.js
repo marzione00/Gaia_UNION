@@ -1,5 +1,5 @@
 /** The view of the cruiser. */
-import { color } from '../../renderer.js';
+import { color } from '../../renderer/math.js';
 import { CRUISE } from '../../scene/cruise.js';
 import { palette, theme } from '../../ui/toolkit.js';
 import { renderer, ui, world } from '../core/context.js';

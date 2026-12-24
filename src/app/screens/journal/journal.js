@@ -8,7 +8,7 @@ import {
     nomeConcetto
 } from '../../../quiz/padronanza.js';
 import { scopeLabel } from '../../../quiz/simulazione.js';
-import { clamp } from '../../../renderer.js';
+import { clamp } from '../../../renderer/math.js';
 import { palette } from '../../../ui/toolkit.js';
 import { catalogue, chapterSections, fogli, moduleShelf, renderer, ui } from '../../core/context.js';
 import { editor } from '../../core/dom.js';

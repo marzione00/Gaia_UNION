@@ -24,7 +24,8 @@ import {
 } from '../src/worlds/explorer.js';
 import { roverMesh } from '../src/worlds/architecture/works.js';
 import { archPalette, typologyOf } from '../src/worlds/architecture/spec.js';
-import { whatHappens, CONCEPT_UNITS } from '../src/craft/succede.js';
+import { whatHappens } from '../src/craft/succede.js';
+import { CONCEPT_UNITS } from '../src/craft/succede/concepts.js';
 import { cleanExplore } from '../src/store.js';
 import { planetGenomes } from '../src/worlds/surface.js';
 import { World } from '../src/scene/world.js';

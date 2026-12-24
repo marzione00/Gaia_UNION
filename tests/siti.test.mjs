@@ -2,17 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { planetSurface } from '../src/worlds/surface.js';
-import {
-    SITE_KINDS,
-    STATES,
-    SITE_GAP,
-    SITE_INNER,
-    FEWEST_SITES,
-    MOST_SITES,
-    siteList,
-    siteModel,
-    clearingOf
-} from '../src/worlds/sites.js';
+import { SITE_KINDS, STATES, SITE_GAP, SITE_INNER, FEWEST_SITES, MOST_SITES } from '../src/worlds/sites/names.js';
+import { siteList } from '../src/worlds/sites/list.js';
+import { siteModel, clearingOf } from '../src/worlds/sites/model.js';
 import { chunkRocks, CHUNK } from '../src/worlds/biomes/rocks.js';
 import { planetPhysics } from '../src/worlds/planet-physics.js';
 import { CATALOG } from '../src/craft/catalog.js';

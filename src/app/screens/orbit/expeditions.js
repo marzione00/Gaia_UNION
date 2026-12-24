@@ -1,6 +1,6 @@
 /** The three expeditions of a planet and their progress. */
 import { expeditionProgress } from '../../../navigation/expeditions.js';
-import { color } from '../../../renderer.js';
+import { color } from '../../../renderer/math.js';
 import { palette, theme } from '../../../ui/toolkit.js';
 import { book, catalogue, expeditionLists, renderer, ui } from '../../core/context.js';
 import { capital } from '../../core/numbers.js';

@@ -1,14 +1,10 @@
 /** Guided curriculum state: all results are recomputed from declared models.
  * Importing a diary cannot inject executable content or claim arbitrary model outputs. */
 import { MODEL_IDS, defaults, parameters, parameterKey, value, probePoints, trend } from '../models/curriculum.js';
-import {
-    ACTIVITY_KINDS,
-    cleanActivity,
-    activityProgress,
-    validateCards,
-    validateFit,
-    validateSteps
-} from './activities.js';
+import { ACTIVITY_KINDS, cleanActivity, activityProgress } from './activities.js';
+import { validateCards } from './activities/cards.js';
+import { validateFit } from './activities/fit.js';
+import { validateSteps } from './activities/steps.js';
 export const LEVELS = Object.freeze(['base', 'intermediate', 'advanced']);
 export const PREDICTIONS = Object.freeze(['increases', 'decreases', 'constant', 'undefined']);
 const ids = new Set(MODEL_IDS),

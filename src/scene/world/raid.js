@@ -1,7 +1,7 @@
 /** The raids of the frontier: pirates, defenders and their fire. */
 import { THREAT, Threats } from '../../craft/threats.js';
 import { shipPose } from '../../craft/traffic.js';
-import { project, TAU, transform } from '../../renderer.js';
+import { project, TAU, transform } from '../../renderer/math.js';
 import { FREE_CORE } from './constants.js';
 import { droneMesh, normal, xyToObj } from './meshes.js';
 import { scatter } from './threats.js';

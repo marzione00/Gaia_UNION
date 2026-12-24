@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { AREAS, systemArchitecture, bodyAtTime } from '../src/scene/systems.js';
 import { asteroidBelt } from '../src/scene/minor-bodies.js';
-import { sphereMesh, perspective, lookAt, mul } from '../src/renderer.js';
+import { sphereMesh } from '../src/renderer/meshes.js';
+import { perspective, lookAt, mul } from '../src/renderer/math.js';
 import { World } from '../src/scene/world.js';
 import { displayRadius } from '../src/scene/world/constants.js';
 import {
@@ -15,7 +16,8 @@ import {
     frontierRank
 } from '../src/craft/catalog.js';
 import { placeStations, stationPosition } from '../src/craft/placement.js';
-import { Economy, stationReport, shipReport } from '../src/craft/economy.js';
+import { Economy } from '../src/craft/economy.js';
+import { stationReport, shipReport } from '../src/craft/economy/reports.js';
 import { Threats, THREAT } from '../src/craft/threats.js';
 import { Frontier, SWARM, defencePower, raidLength } from '../src/craft/swarm.js';
 // The Sciame della Frontiera (1.49.0): the front across the galaxy, the incursions fought in a system, the

@@ -1,5 +1,5 @@
 /** The quick travel to a known place. */
-import { color } from '../../renderer.js';
+import { color } from '../../renderer/math.js';
 import { theme } from '../../ui/toolkit.js';
 import { toggleRover, travelTo } from '../../worlds/explorer.js';
 import { renderer, world } from '../core/context.js';

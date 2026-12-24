@@ -1,5 +1,5 @@
 /** The card of what the pointer is over. */
-import { clamp, color } from '../../../renderer.js';
+import { clamp, color } from '../../../renderer/math.js';
 import { unitPlace } from '../../../scene/systems.js';
 import { followKey } from '../../../scene/world/follow.js';
 import { fmtNum, palette } from '../../../ui/toolkit.js';

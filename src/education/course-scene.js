@@ -1,5 +1,6 @@
 import { descriptor, parameterKey, samples, value } from '../models/curriculum.js';
-import { clamp, lookAt, mul, perspective, project, sphereMesh, transform } from '../renderer.js';
+import { clamp, lookAt, mul, perspective, project, transform } from '../renderer/math.js';
+import { sphereMesh } from '../renderer/meshes.js';
 import { fmtNum, palette, SUP } from '../ui/toolkit.js';
 import { mergeMeshes, tubePath } from './geometry.js';
 export function formatNumber(x) {

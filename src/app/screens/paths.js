@@ -1,6 +1,6 @@
 /** PERCORSI: the paths of the units and the thematic paths of the modules. */
 import { pathProgress } from '../../moduli/biblioteca.js';
-import { clamp, color } from '../../renderer.js';
+import { clamp, color } from '../../renderer/math.js';
 import { palette, theme } from '../../ui/toolkit.js';
 import { atlas, education, library, moduleShelf, renderer, ui } from '../core/context.js';
 import { signatures } from '../core/input.js';

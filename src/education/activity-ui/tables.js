@@ -1,7 +1,7 @@
 /** Activities on tables: Punnett squares and truth tables. */
 import { palette } from '../../ui/toolkit.js';
+import { checkStatement, STATEMENTS, testValue } from '../activities/logic.js';
 import {
-    checkStatement,
     chiSquare,
     EVIDENCE_SEEDS,
     GENOTYPES,
@@ -9,10 +9,8 @@ import {
     newMystery,
     punnett,
     sow,
-    STATEMENTS,
-    testcross,
-    testValue
-} from '../activities.js';
+    testcross
+} from '../activities/heredity.js';
 import { fmt, pct } from './flow.js';
 
 export const tablesMethods = {

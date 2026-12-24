@@ -1,21 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {
-    layout,
-    visible,
-    maxScroll,
-    status,
-    keys,
-    paint,
-    paintMappa,
-    heading,
-    band,
-    barra,
-    posizione,
-    accensione,
-    TONE
-} from '../src/quiz/vista.js';
+import { layout, visible, maxScroll, status, keys, heading, band, barra, posizione, accensione, TONE } from '../src/quiz/vista/righe.js';
+import { paint } from '../src/quiz/vista/pannello.js';
+import { paintMappa } from '../src/quiz/vista/mappa.js';
 import { newTerminal, PROMPT } from '../src/quiz/terminale/registro.js';
 import { execute } from '../src/quiz/terminale.js';
 import { help } from '../src/quiz/terminale/elenchi.js';

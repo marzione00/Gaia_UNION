@@ -3,7 +3,7 @@ import { craftList } from '../../craft/registry.js';
 import { docKey, docOf, DOCUMENTS } from '../../documents.js';
 import { indirizzo as indirizzoFrontiera } from '../../frontiera/ammasso.js';
 import { moduleKey } from '../../moduli/vista.js';
-import { clamp } from '../../renderer.js';
+import { clamp } from '../../renderer/math.js';
 import { systemForPlanet } from '../../scene/systems.js';
 import { atlas, book, catalogue, education, lessons, library, moduleShelf, siteSearch, ui } from '../core/context.js';
 import { editor } from '../core/dom.js';

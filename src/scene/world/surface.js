@@ -9,7 +9,7 @@ import { dayOf, ecosystem } from '../../worlds/ecosystem.js';
 import { curtain, rock, seaPlane, seaRing, slab, spire, station as stationMesh, tuft } from '../../worlds/geometry.js';
 import { adoptZone, currentShip, landerMeshes, padMesh, prepareZone } from '../../worlds/lander.js';
 import { colonistMesh, colonistSpec, GEAR, nativeLegs, nativeMesh } from '../../worlds/people.js';
-import { WALK } from '../../worlds/settlements.js';
+import { WALK } from '../../worlds/settlements/rules.js';
 import { GRID, planetGenomes, planetSurface, regionSurface, surfaceScatter } from '../../worlds/surface.js';
 import { assemblages } from '../../worlds/zone-life.js';
 import { planetProfile } from '../assets.js';

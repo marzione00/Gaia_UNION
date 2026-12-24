@@ -2,19 +2,11 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import zlib from 'node:zlib';
-import {
-    contenuto,
-    avvolgi,
-    impagina,
-    pdf,
-    nomeFile,
-    stringaPdf,
-    durata,
-    collegamenti,
-    misura,
-    pezzi,
-    PAGINA
-} from '../src/quiz/referto.js';
+import { contenuto, durata } from '../src/quiz/referto/contenuto.js';
+import { avvolgi, impagina } from '../src/quiz/referto/blocchi.js';
+import { pdf, nomeFile, stringaPdf } from '../src/quiz/referto/pdf.js';
+import { collegamenti } from '../src/quiz/referto/pdf.js';
+import { misura, pezzi, PAGINA } from '../src/quiz/referto/misure.js';
 import { plain } from '../src/quiz/testo.js';
 import { drawQuestion } from '../src/quiz/modelli.js';
 import { newTerminal } from '../src/quiz/terminale/registro.js';

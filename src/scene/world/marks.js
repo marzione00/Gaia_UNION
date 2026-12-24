@@ -1,5 +1,5 @@
 /** The marks of the exploration: over the places, the settlements, the sites and the living things of the open zone. */
-import { transform } from '../../renderer.js';
+import { transform } from '../../renderer/math.js';
 import { FIND_MARK, FIND_TINT, PLACE_TINTS, RARE_TINT, SITE_MARK, SITE_TINTS, TOWN_FAR } from './constants.js';
 import { xyToObj } from './meshes.js';
 

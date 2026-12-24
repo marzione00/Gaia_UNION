@@ -1,5 +1,5 @@
 /** From the address of the page to the state: views, units and simulations named by the hash. */
-import { clamp } from '../../renderer.js';
+import { clamp } from '../../renderer/math.js';
 import { resolveRoute } from '../../routing.js';
 import { catalogue, education, lessons, world } from '../core/context.js';
 import { hover, navigation, state, store, WORLD_SCENES } from '../core/state.js';

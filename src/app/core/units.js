@@ -1,5 +1,5 @@
 /** The units of the first galaxy: the selected one, search by identifier, coverage, and the tests on what is open. */
-import { clamp } from '../../renderer.js';
+import { clamp } from '../../renderer/math.js';
 import { systemForPlanet, UNIT_COUNT } from '../../scene/systems.js';
 import { DISCIPLINE } from '../../ui/toolkit.js';
 import { catalogue, education, pilotEducation, world, worlds } from './context.js';

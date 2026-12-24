@@ -1,5 +1,5 @@
 /** The quiz of the unit on functions. */
-import { clamp, color } from '../../renderer.js';
+import { clamp, color } from '../../renderer/math.js';
 import { grade } from '../../store.js';
 import { palette } from '../../ui/toolkit.js';
 import { questions, renderer, ui } from '../core/context.js';

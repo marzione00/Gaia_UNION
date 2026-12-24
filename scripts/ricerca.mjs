@@ -13,7 +13,7 @@ import { parseChapter } from '../src/book/markdown.js';
 import { plainTitle } from '../src/book/reader.js';
 import { planetSurface } from '../src/worlds/surface.js';
 import { prepareZone } from '../src/worlds/lander.js';
-import { SITE_KINDS } from '../src/worlds/sites.js';
+import { SITE_KINDS } from '../src/worlds/sites/names.js';
 import { RARE_KINDS } from '../src/worlds/wonders/kinds.js';
 
 const root = new URL('../', import.meta.url),

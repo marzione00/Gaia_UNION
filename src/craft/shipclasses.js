@@ -5,7 +5,8 @@
  * width R and a half length S along the hull; ship modules are drawn in that frame, with their length
  * along the hull. Speed and hold of a class come from the role and change with the family. */
 import { AMBER, assemble, GREEN, hash, Kit, RED, section, TAU, WHITE } from './kit.js';
-import { HOT, MODULES, ORE } from './modules.js';
+import { HOT, ORE } from './modules/parts.js';
+import { MODULES } from './modules.js';
 import { capsuleTank, coil, hazardBand, mast, smallDish, tank, windowRing } from './parts.js';
 import { canopy, engines, fins, hull, nozzle, styleDetail, wingPair } from './ships.js';
 

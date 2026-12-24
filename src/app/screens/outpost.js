@@ -1,5 +1,5 @@
 /** The research outpost of an area: what has been done and what is left. */
-import { fittedRows } from '../../education/course-ui.js';
+import { fittedRows } from '../../ui/text-rows.js';
 import { LAB_STAGE, outpostReport, PATH_STEPS } from '../../navigation/outposts.js';
 import { ARM_NAMES } from '../../navigation/regions.js';
 import { palette } from '../../ui/toolkit.js';

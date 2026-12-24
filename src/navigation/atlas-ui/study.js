@@ -3,8 +3,8 @@ import { growthExercises } from '../../craft/esercizi-crescita.js';
 import { energyExercises } from '../../craft/esercizi-energia.js';
 import { exercises } from '../../craft/esercizi.js';
 import { rapporto } from '../../craft/swarm.js';
-import { fittedRows } from '../../education/course-ui.js';
-import { clamp, color } from '../../renderer.js';
+import { fittedRows } from '../../ui/text-rows.js';
+import { clamp, color } from '../../renderer/math.js';
 import { palette, DISCIPLINE, theme } from '../../ui/toolkit.js';
 import { scaledText } from '../text.js';
 

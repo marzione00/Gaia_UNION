@@ -1,6 +1,6 @@
 /** The ship on the ground, the signals of the modules and the beacons of the places. */
 import { signalInstances, sparkInstances } from '../../moduli/segnali.js';
-import { transform } from '../../renderer.js';
+import { transform } from '../../renderer/math.js';
 import { flightMatrix } from '../../worlds/flight.js';
 import { currentShip, landerBlocks, landerLegs, landerMatrix, landerMeshes, SHIP_NAME } from '../../worlds/lander.js';
 import { random } from '../data.js';

@@ -1,15 +1,15 @@
 /** The card of a species or of a place. */
-import { fittedRows } from '../../education/course-ui.js';
+import { fittedRows } from '../../ui/text-rows.js';
 import { moduleKey } from '../../moduli/vista.js';
-import { color } from '../../renderer.js';
+import { color } from '../../renderer/math.js';
 import { FIND_TINT, RARE_TINT } from '../../scene/world/constants.js';
 import { palette, theme } from '../../ui/toolkit.js';
 import { BIOME } from '../../worlds/biomes/catalogue.js';
 import { METRE } from '../../worlds/explorer.js';
-import { FIND_KINDS } from '../../worlds/finds.js';
+import { FIND_KINDS } from '../../worlds/finds/list.js';
 import { RADIUS as GLOBE_RADIUS } from '../../worlds/globe.js';
 import { LANDER_METRES } from '../../worlds/lander.js';
-import { SITE_KINDS, STATES } from '../../worlds/sites.js';
+import { SITE_KINDS, STATES } from '../../worlds/sites/names.js';
 import { lifelessReason } from '../../worlds/species.js';
 import { RARE_KINDS } from '../../worlds/wonders/kinds.js';
 import { moduleShelf, renderer, ui, world } from '../core/context.js';

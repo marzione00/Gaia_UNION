@@ -1,0 +1,11 @@
+{
+ "Percorso non disponibile: ": "Study not available: ",
+ "{0} registrato. Previsione {1} nei due punti scelti.{2}": "{0} recorded. Prediction {1} at the two chosen points.{2}",
+ "da rivedere": "to be revised",
+ " A e B hanno gli stessi parametri: cambia un parametro in «Regola» e salva di nuovo B.": " A and B have the same parameters: change a parameter in “Adjust” and save B again.",
+ "Scrivi previsione, parametri, risultati e limiti: almeno 60 caratteri per registrare la riflessione.": "Write prediction, parameters, results and limits: at least 60 characters to record the reflection.",
+ "GAIA_": null,
+ "attività,elemento risolto": "activity,item solved",
+ "text/csv;charset=utf-8": null,
+ "confermata": "confirmed"
+}

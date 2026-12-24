@@ -4,7 +4,7 @@
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { planetSurface } from '../src/worlds/surface.js';
-import { siteList } from '../src/worlds/sites.js';
+import { siteList } from '../src/worlds/sites/list.js';
 import { rareList } from '../src/worlds/wonders.js';
 import { RARE_KINDS, RARE_GAP, RARE_INNER, MOST_RARE } from '../src/worlds/wonders/kinds.js';
 import { SCAN_RANGE, SCAN_COOLDOWN, COMPASS_FIELD } from '../src/worlds/compass.js';

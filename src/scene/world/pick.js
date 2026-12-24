@@ -1,5 +1,5 @@
 /** What lies under a point of the screen. */
-import { project } from '../../renderer.js';
+import { project } from '../../renderer/math.js';
 import { EDGE } from '../../worlds/explorer.js';
 import { bendPoint } from '../bend.js';
 import { raySphere } from '../data.js';

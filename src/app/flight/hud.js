@@ -1,5 +1,5 @@
 /** The panel and the buttons of the flight. */
-import { color } from '../../renderer.js';
+import { color } from '../../renderer/math.js';
 import { palette, theme } from '../../ui/toolkit.js';
 import { axesOf, bearingOf, pointOf } from '../../worlds/compass.js';
 import { METRE } from '../../worlds/explorer.js';

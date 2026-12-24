@@ -8,7 +8,7 @@ import {
 } from '../../navigation/argomenti.js';
 import { unitStatus } from '../../navigation/atlas-model.js';
 import { knownScope } from '../../quiz/banche.js';
-import { clamp } from '../../renderer.js';
+import { clamp } from '../../renderer/math.js';
 import { areaOf, AREAS, UNIT_COUNT } from '../../scene/systems.js';
 import { palette } from '../../ui/toolkit.js';
 import { book, catalogue, education, fogli, moduleShelf, renderer, ui } from '../core/context.js';

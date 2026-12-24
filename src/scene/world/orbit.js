@@ -1,5 +1,5 @@
 /** A planet seen from space. */
-import { transform } from '../../renderer.js';
+import { transform } from '../../renderer/math.js';
 import { LANDING_SITES } from '../../worlds/landing-sites.js';
 import { orbitMap } from '../../worlds/orbit-texture.js';
 import { APPRECIABLE_DENSITY, pressureFromDensity } from '../../worlds/physics.js';

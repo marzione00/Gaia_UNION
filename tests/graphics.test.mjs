@@ -5,7 +5,7 @@ import { createHash } from 'node:crypto';
 import { loadScenes, sceneMetadata, planetProfile } from '../src/scene/assets.js';
 import { backgroundStars } from '../src/scene/data.js';
 import { World } from '../src/scene/world.js';
-import { project } from '../src/renderer.js';
+import { project } from '../src/renderer/math.js';
 import { sorgente } from './aiuti/sorgenti.mjs';
 const root = new URL('../', import.meta.url),
     manifest = JSON.parse(await readFile(new URL('assets/scenes/manifest.json', root)));

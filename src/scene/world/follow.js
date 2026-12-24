@@ -1,5 +1,5 @@
 /** The followed object: its frame for the camera and the numbers of «Che cosa succede». */
-import { RESOURCES } from '../../craft/economy.js';
+import { RESOURCES } from '../../craft/economy/recipes.js';
 import { CRAFT_BY_ID } from '../../craft/registry.js';
 import { SERVICE_NAMES, servicePose } from '../../craft/servizio.js';
 import { SHIP_SIZE, shipPose } from '../../craft/traffic.js';

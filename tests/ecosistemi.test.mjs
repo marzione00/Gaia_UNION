@@ -13,7 +13,8 @@ import {
     DAY_SECONDS,
     STEP
 } from '../src/worlds/ecosystem.js';
-import { whatHappens, CONCEPT_UNITS as SYSTEM_UNITS, GROUND_UNITS } from '../src/craft/succede.js';
+import { whatHappens } from '../src/craft/succede.js';
+import { CONCEPT_UNITS as SYSTEM_UNITS, GROUND_UNITS } from '../src/craft/succede/concepts.js';
 import { sorgente } from './aiuti/sorgenti.mjs';
 const CONCEPT_UNITS = { ...SYSTEM_UNITS, ...GROUND_UNITS };
 import { World } from '../src/scene/world.js';

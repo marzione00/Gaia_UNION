@@ -7,7 +7,8 @@ import { shellOf } from '../src/scene/world/meshes.js';
 import { planetPhysics } from '../src/worlds/planet-physics.js';
 import { planetCards } from '../src/worlds/genome.js';
 import { pressureFromDensity, APPRECIABLE_DENSITY } from '../src/worlds/physics.js';
-import { CONCEPT_UNITS, WIEN, whatHappens, twilightOf, colourName } from '../src/craft/succede.js';
+import { CONCEPT_UNITS, WIEN, twilightOf, colourName } from '../src/craft/succede/concepts.js';
+import { whatHappens } from '../src/craft/succede.js';
 // Visible atmospheres (1.59.0): a shell, a twilight and clouds that follow the card of each planet, and the
 // pages «Atmosfera» and «Cielo» of the panel «Che cosa succede».
 const glyphs = JSON.parse(fs.readFileSync(new URL('../assets/glyphs.json', import.meta.url), 'utf8')).styles.body

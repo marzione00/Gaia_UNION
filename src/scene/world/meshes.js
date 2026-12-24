@@ -1,7 +1,8 @@
 /** Small meshes and matrices the World builds by itself: orbits, boxes, streets, rain and snow, jets. */
 import { Kit } from '../../craft/kit.js';
 import { polyhedron } from '../../craft/parts.js';
-import { mesh, mul, TAU } from '../../renderer.js';
+import { mesh } from '../../renderer/meshes.js';
+import { mul, TAU } from '../../renderer/math.js';
 import { beacon } from '../../worlds/geometry.js';
 import { distanceMap, systemBelts, systemComets } from '../comete.js';
 import { bodyAtTime } from '../systems.js';

@@ -1,5 +1,5 @@
 import { inglese } from '../lingua.js';
-import { clamp, color } from '../renderer.js';
+import { clamp, color } from '../renderer/math.js';
 // Direction A, "osservatorio notturno": deep navy surfaces, one interactive accent, one colour per discipline.
 export const palette = {
     pale: color('#eef2f8'),

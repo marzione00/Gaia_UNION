@@ -1,5 +1,5 @@
 /** The levels of the map (galaxy, system, orbit, surface): the view one level up, the way back to it and the zoom that climbs. */
-import { clamp } from '../../renderer.js';
+import { clamp } from '../../renderer/math.js';
 import { parentOf, zoomStep } from '../../scene/levels.js';
 import { AREAS } from '../../scene/systems.js';
 import { FOLLOW_LIMITS, FOLLOW_ZOOM } from '../../scene/world/constants.js';

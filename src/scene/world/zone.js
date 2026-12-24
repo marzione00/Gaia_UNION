@@ -2,8 +2,8 @@
 import { CHUNK, chunkRocks } from '../../worlds/biomes/rocks.js';
 import { gaitHeading } from '../../worlds/ecosystem.js';
 import { EDGE } from '../../worlds/explorer.js';
-import { findModel } from '../../worlds/finds.js';
-import { siteModel } from '../../worlds/sites.js';
+import { findModel } from '../../worlds/finds/models.js';
+import { siteModel } from '../../worlds/sites/model.js';
 import { rareModel } from '../../worlds/wonders.js';
 import { chunkLife } from '../../worlds/zone-life.js';
 import {

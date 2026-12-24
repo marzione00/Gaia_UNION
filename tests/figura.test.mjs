@@ -5,7 +5,10 @@ import { risolvi, tratti, trattini, svg, controlla } from '../src/quiz/figura.js
 import { fill, drawQuestion } from '../src/quiz/modelli.js';
 import { newTerminal } from '../src/quiz/terminale/registro.js';
 import { execute } from '../src/quiz/terminale.js';
-import { contenuto, impagina, misura, flusso } from '../src/quiz/referto.js';
+import { contenuto } from '../src/quiz/referto/contenuto.js';
+import { impagina } from '../src/quiz/referto/blocchi.js';
+import { misura } from '../src/quiz/referto/misure.js';
+import { flusso } from '../src/quiz/referto/pdf.js';
 const json = f => JSON.parse(readFileSync(new URL('../' + f, import.meta.url), 'utf8'));
 const banche = json('content/quiz-modelli/index.json').banche.map(b => json(b.path));
 const conFigura = banche.flatMap(b => b.templates.filter(t => t.figura));

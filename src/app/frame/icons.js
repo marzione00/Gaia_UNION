@@ -1,5 +1,5 @@
 /** Icons and small drawings made of lines: dashboard, plates of the living things, stamps. */
-import { color } from '../../renderer.js';
+import { color } from '../../renderer/math.js';
 import { palette, caseLabel, theme } from '../../ui/toolkit.js';
 import { renderer, ui } from '../core/context.js';
 

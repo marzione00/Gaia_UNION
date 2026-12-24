@@ -3,20 +3,9 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { planetSurface } from '../src/worlds/surface.js';
 import { prepareZone, PAD_R } from '../src/worlds/lander.js';
-import { clearingOf } from '../src/worlds/sites.js';
-import {
-    FIND_KINDS,
-    FIND_TARGET,
-    FIND_STEP,
-    MOST_FINDS,
-    FIND_GAP,
-    FIND_SEARCH,
-    FIND_SCAN,
-    MINERALS,
-    findList,
-    findModel,
-    marksOf
-} from '../src/worlds/finds.js';
+import { clearingOf } from '../src/worlds/sites/model.js';
+import { FIND_KINDS, FIND_TARGET, FIND_STEP, MOST_FINDS, FIND_GAP, FIND_SEARCH, FIND_SCAN, MINERALS, findList, marksOf } from '../src/worlds/finds/list.js';
+import { findModel } from '../src/worlds/finds/models.js';
 import { knownPlaces, PLACE_WORDS } from '../src/worlds/travel.js';
 import { planetPhysics } from '../src/worlds/planet-physics.js';
 import { EDGE, METRE } from '../src/worlds/explorer.js';

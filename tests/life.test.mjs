@@ -3,11 +3,13 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { systemArchitecture, bodyAtTime } from '../src/scene/systems.js';
 import { asteroidBelt } from '../src/scene/minor-bodies.js';
-import { sphereMesh } from '../src/renderer.js';
+import { sphereMesh } from '../src/renderer/meshes.js';
 import { displayRadius } from '../src/scene/world/constants.js';
 import { systemCraft } from '../src/craft/catalog.js';
 import { placeStations, stationPosition } from '../src/craft/placement.js';
-import { Economy, RECIPES, FLEET, RESOURCES, stationReport, shipReport } from '../src/craft/economy.js';
+import { Economy } from '../src/craft/economy.js';
+import { RECIPES, FLEET, RESOURCES } from '../src/craft/economy/recipes.js';
+import { stationReport, shipReport } from '../src/craft/economy/reports.js';
 import { shipPose, shipMatrix, SHIP_SIZE } from '../src/craft/traffic.js';
 // Life of the systems: stations produce and consume, ships carry goods; every seed gives other routes.
 const rock = sphereMesh(6, 4),

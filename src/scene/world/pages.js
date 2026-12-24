@@ -1,5 +1,5 @@
 /** The 3D scenes beside the pages of text: the network of the research, Daisyworld and the blue planet. */
-import { project, transform } from '../../renderer.js';
+import { project, transform } from '../../renderer/math.js';
 import { EDGES, RESEARCH, TINTS } from './constants.js';
 import { xyToObj } from './meshes.js';
 

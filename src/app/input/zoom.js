@@ -1,5 +1,5 @@
 /** The wheel and the pinch of the trackpad: zoom of the camera, scroll of the pages and of the console. */
-import { clamp } from '../../renderer.js';
+import { clamp } from '../../renderer/math.js';
 import { input } from '../core/input.js';
 import { state } from '../core/state.js';
 import { covered, mappaFrontiera, scrolls } from '../core/where.js';

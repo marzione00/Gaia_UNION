@@ -4,7 +4,8 @@
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { planetSurface } from '../src/worlds/surface.js';
-import { siteList, SITE_KINDS, STATES, SITE_GAP, SITE_INNER, FEWEST_SITES, MOST_SITES } from '../src/worlds/sites.js';
+import { siteList } from '../src/worlds/sites/list.js';
+import { SITE_KINDS, STATES, SITE_GAP, SITE_INNER, FEWEST_SITES, MOST_SITES } from '../src/worlds/sites/names.js';
 import { METRE } from '../src/worlds/explorer.js';
 import { PLANET_TYPES } from '../src/scene/planet-types.js';
 

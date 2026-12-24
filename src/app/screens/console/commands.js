@@ -5,7 +5,7 @@ import { nuovaScelta, riallinea } from '../../../quiz/scelta.js';
 import { chiaveAmbito } from '../../../quiz/simulazione.js';
 import { execute as runCommand } from '../../../quiz/terminale.js';
 import { say as scriviTerm } from '../../../quiz/terminale/registro.js';
-import { clamp } from '../../../renderer.js';
+import { clamp } from '../../../renderer/math.js';
 import { fogli, moduleShelf, renderer } from '../../core/context.js';
 import { say } from '../../core/messages.js';
 import { state, store } from '../../core/state.js';

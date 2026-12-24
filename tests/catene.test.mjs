@@ -2,7 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { CRAFT, CRAFT_BY_ID } from '../src/craft/registry.js';
-import { RECIPES, RESOURCES, Economy } from '../src/craft/economy.js';
+import { RECIPES, RESOURCES } from '../src/craft/economy/recipes.js';
+import { Economy } from '../src/craft/economy.js';
 import { THREAT } from '../src/craft/threats.js';
 import { CHAIN_UNITS, CHAIN_STATIONS, chainable, chainStation, chainExercises } from '../src/craft/esercizi-catene.js';
 import {
@@ -14,7 +15,7 @@ import {
 } from '../src/craft/catalog.js';
 import { systemArchitecture, bodyAtTime } from '../src/scene/systems.js';
 import { asteroidBelt } from '../src/scene/minor-bodies.js';
-import { sphereMesh } from '../src/renderer.js';
+import { sphereMesh } from '../src/renderer/meshes.js';
 import { displayRadius } from '../src/scene/world/constants.js';
 import { placeStations, stationPosition } from '../src/craft/placement.js';
 // Exercises on the chains of production (1.53.0): every answer recomputed here from the station, four distinct

@@ -3,7 +3,7 @@
 
 import { THREAT, Threats } from '../../craft/threats.js';
 import { shipPose } from '../../craft/traffic.js';
-import { project, TAU, transform } from '../../renderer.js';
+import { project, TAU, transform } from '../../renderer/math.js';
 import { freeMesh } from './constants.js';
 import { minorLanes, normal, xyToObj } from './meshes.js';
 

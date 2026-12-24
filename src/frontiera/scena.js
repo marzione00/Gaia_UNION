@@ -1,7 +1,7 @@
 /** La scena dell'ammasso (3.4.0): sei galassie viste da lontano e, una alla volta, le cinque della frontiera da vicino, con
  * le loro stazioni. Le stelle nascono da forme.js un tratto per quadro, così l'ingresso resta fluido; le mappe non girano
  * da sole. Chi la usa passa lo stato (la galassia aperta e la stazione scelta) e il riquadro libero dalle pagine. */
-import { clamp, color, lookAt, mul, perspective, project, transform } from '../renderer.js';
+import { clamp, color, lookAt, mul, perspective, project, transform } from '../renderer/math.js';
 import { palette, theme } from '../ui/toolkit.js';
 import { contains, placeLabels } from '../navigation/atlas-model.js';
 import { scaledText } from '../navigation/text.js';

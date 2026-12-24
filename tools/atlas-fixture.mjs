@@ -1,6 +1,7 @@
 /** Deterministic geometry/UI fixture. Not a browser. */
 import fs from 'node:fs';
-import { GPU, project, lookAt, perspective, mul } from '../src/renderer.js';
+import { GPU } from '../src/renderer.js';
+import { project, lookAt, perspective, mul } from '../src/renderer/math.js';
 import { UI, palette } from '../src/ui/toolkit.js';
 import { AtlasUI } from '../src/navigation/atlas-ui.js';
 import { galaxyCamera } from '../src/navigation/atlas-model.js';

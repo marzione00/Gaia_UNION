@@ -1,6 +1,6 @@
 /** The exercises on a station of the catalogue. */
 import { CHAIN_STATIONS, chainExercises, chainStation } from '../../../craft/esercizi-catene.js';
-import { clamp } from '../../../renderer.js';
+import { clamp } from '../../../renderer/math.js';
 import { systemForPlanet } from '../../../scene/systems.js';
 import { palette } from '../../../ui/toolkit.js';
 import { renderer, ui, world } from '../../core/context.js';

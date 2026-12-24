@@ -2,7 +2,7 @@
 import { LOW_DETAIL } from '../../craft/catalog.js';
 import { CraftFactory } from '../../craft/factory.js';
 import { CRAFT, CRAFT_BY_ID } from '../../craft/registry.js';
-import { mul, TAU, transform } from '../../renderer.js';
+import { mul, TAU, transform } from '../../renderer/math.js';
 import { meshSize, worldLook, worldMesh } from '../../worlds/catalogo.js';
 import { gaitHeading } from '../../worlds/ecosystem.js';
 import { landerMeshes, LEG, LENGTH } from '../../worlds/lander.js';

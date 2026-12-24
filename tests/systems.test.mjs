@@ -18,7 +18,8 @@ import {
 import { NavigationMemory } from '../src/scene/navigation.js';
 import { fresh, cleanState } from '../src/store.js';
 import { resolveRoute } from '../src/routing.js';
-import { GPU, project } from '../src/renderer.js';
+import { GPU } from '../src/renderer.js';
+import { project } from '../src/renderer/math.js';
 import { World } from '../src/scene/world.js';
 const modules = JSON.parse(fs.readFileSync(new URL('../content/catalogue.json', import.meta.url))).modules;
 const points = stars(MIN_STARS),

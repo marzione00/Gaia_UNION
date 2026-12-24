@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { AREAS, systemArchitecture, bodyAtTime } from '../src/scene/systems.js';
 import { asteroidBelt } from '../src/scene/minor-bodies.js';
-import { sphereMesh, perspective, lookAt, mul } from '../src/renderer.js';
+import { sphereMesh } from '../src/renderer/meshes.js';
+import { perspective, lookAt, mul } from '../src/renderer/math.js';
 import { World } from '../src/scene/world.js';
 import { displayRadius } from '../src/scene/world/constants.js';
 import {

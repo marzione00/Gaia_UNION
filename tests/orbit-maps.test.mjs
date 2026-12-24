@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { planetGenomes } from '../src/worlds/surface.js';
 import { orbitMap, sphereTerrain, texelDirection } from '../src/worlds/orbit-texture.js';
-import { sphereMesh } from '../src/renderer.js';
+import { sphereMesh } from '../src/renderer/meshes.js';
 const genomes = planetGenomes();
 
 test('Mappe d’orbita: direzione dei texel coerente con le coordinate UV della sfera', () => {

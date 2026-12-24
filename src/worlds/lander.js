@@ -14,10 +14,11 @@ import { Kit } from '../craft/kit.js';
 import { EDGE, METRE } from './explorer.js';
 import { CORE } from './field.js';
 import { planetPhysics } from './planet-physics.js';
-import { siteList, clearingOf } from './sites.js';
+import { siteList } from './sites/list.js';
+import { clearingOf } from './sites/model.js';
 import { rareList } from './wonders.js';
 import { reliefOf } from './wonders/relief.js';
-import { findList } from './finds.js';
+import { findList } from './finds/list.js';
 
 export const LANDER = CATALOG.find(e => e.id === 's06-6');
 /** The ship of the explorer since 1.96.0: the Rondine, with the length of the shuttle of the catalogue and a model of

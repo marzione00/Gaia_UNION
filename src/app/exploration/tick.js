@@ -2,8 +2,8 @@
 import { signalHere } from '../../moduli/segnali.js';
 import { distanceText } from '../../worlds/compass.js';
 import { EDGE, stepExplorer } from '../../worlds/explorer.js';
-import { FIND_KINDS } from '../../worlds/finds.js';
-import { SITE_KINDS } from '../../worlds/sites.js';
+import { FIND_KINDS } from '../../worlds/finds/list.js';
+import { SITE_KINDS } from '../../worlds/sites/names.js';
 import { RARE_KINDS } from '../../worlds/wonders/kinds.js';
 import { renderer, world } from '../core/context.js';
 import { input } from '../core/input.js';

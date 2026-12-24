@@ -15,7 +15,7 @@ import {
     atlasLayout
 } from '../src/navigation/atlas-model.js';
 import { hexGeometry, billboard, routeGeometry } from '../src/navigation/atlas-scene.js';
-import { project, mul, perspective, lookAt } from '../src/renderer.js';
+import { project, mul, perspective, lookAt } from '../src/renderer/math.js';
 import { fixture, layoutErrors, catalogue, bundle } from '../tools/atlas-fixture.mjs';
 
 test('Atlas search: normalized accents, topic, discipline, thematic area and path restriction', () => {

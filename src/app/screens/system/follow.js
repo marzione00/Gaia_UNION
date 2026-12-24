@@ -2,7 +2,7 @@
 import { CRAFT_BY_ID } from '../../../craft/registry.js';
 import { whatHappens } from '../../../craft/succede.js';
 import { instrumentForRow } from '../../../navigation/instruments.js';
-import { color } from '../../../renderer.js';
+import { color } from '../../../renderer/math.js';
 import { followFrame } from '../../../scene/world/follow.js';
 import { caseLabel, palette } from '../../../ui/toolkit.js';
 import { catalogue, renderer, ui, world } from '../../core/context.js';

@@ -10,7 +10,7 @@ import { GRAMMAR_STATIONS, TYPE_BY_KEY, worksOf } from './grammar.js';
 import { FAMILY_KEYS } from './families.js';
 import { SHIPS } from './ships.js';
 import { GRAMMAR_SHIPS, SHIP_TYPE_BY_KEY, SHIP_ROLES, HULL_KEYS, shipTrade } from './shipclasses.js';
-import { FLEET } from './economy.js';
+import { FLEET } from './economy/recipes.js';
 import { DEFENCE_SHIPS, DEFENCE_STATIONS } from './defence.js';
 
 const CODE = {

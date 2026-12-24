@@ -1,7 +1,7 @@
 /** The menu and the settings. */
 import { docKey, DOCUMENTS } from '../../documents.js';
 import { cambiaLingua } from '../../lingua.js';
-import { color } from '../../renderer.js';
+import { color } from '../../renderer/math.js';
 import { MIN_STARS } from '../../scene/systems.js';
 import { palette, caseLabel, theme } from '../../ui/toolkit.js';
 import { atlas, education, renderer, ui } from '../core/context.js';

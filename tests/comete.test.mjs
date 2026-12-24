@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { systemArchitecture } from '../src/scene/systems.js';
-import { project } from '../src/renderer.js';
+import { project } from '../src/renderer/math.js';
 import { World } from '../src/scene/world.js';
 import { minorBodies, basisMatrix } from '../src/scene/world/meshes.js';
 import { displayRadius } from '../src/scene/world/constants.js';
@@ -31,7 +31,8 @@ import {
     ACTIVATION,
     V_EARTH
 } from '../src/scene/comete.js';
-import { CONCEPT_UNITS, whatHappens } from '../src/craft/succede.js';
+import { CONCEPT_UNITS } from '../src/craft/succede/concepts.js';
+import { whatHappens } from '../src/craft/succede.js';
 // Comets, meteor streams, showers and belts (1.60.0).
 const glyphs = JSON.parse(fs.readFileSync(new URL('../assets/glyphs.json', import.meta.url), 'utf8')).styles.body
     .glyphs;

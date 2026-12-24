@@ -2,9 +2,9 @@
 // cominciare con la loro spiegazione e i nomi delle discipline accanto ai bracci. Prima era una finestra scura che
 // copriva la galassia con quattro pulsanti senza spiegazione. La disposizione sceglie quanto testo mostrare secondo lo
 // spazio, così i pulsanti restano di almeno 44 pixel e nulla si tocca su qualunque schermo.
-import { color } from '../renderer.js';
+import { color } from '../renderer/math.js';
 import { palette, theme, DISCIPLINE } from '../ui/toolkit.js';
-import { fittedRows } from '../education/course-ui.js';
+import { fittedRows } from '../ui/text-rows.js';
 import { AREAS, UNIT_COUNT } from '../scene/systems.js';
 import { scaledText } from './text.js';
 

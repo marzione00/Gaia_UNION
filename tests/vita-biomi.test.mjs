@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { planetGenomes, planetSpecies, planetEndemics, planetSurface, surfaceScatter } from '../src/worlds/surface.js';
-import { allSpecies, allEndemics, FORMS, FLIGHT_DENSITY, FLOAT_SEA } from '../src/worlds/species.js';
+import { allSpecies, allEndemics } from '../src/worlds/species/web.js';
+import { FORMS, FLIGHT_DENSITY, FLOAT_SEA } from '../src/worlds/species/forms.js';
 import { BIOME, LIFE, BASE_LIFE, BIOMES } from '../src/worlds/biomes/catalogue.js';
 import { biomesOf } from '../src/worlds/biomes.js';
 import { CHUNK } from '../src/worlds/biomes/rocks.js';

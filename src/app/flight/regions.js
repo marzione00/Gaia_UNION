@@ -1,7 +1,7 @@
 /** The regions seen from the ship and its scanner. */
 import { axesOf, bearingOf, detect, distanceText, pointOf, SCAN_COOLDOWN } from '../../worlds/compass.js';
 import { METRE } from '../../worlds/explorer.js';
-import { FIND_SCAN } from '../../worlds/finds.js';
+import { FIND_SCAN } from '../../worlds/finds/list.js';
 import { currentShip } from '../../worlds/lander.js';
 import { markRegion, scanReach } from '../../worlds/regioni.js';
 import { world } from '../core/context.js';

@@ -1,5 +1,5 @@
 /** The journeys between orbit and surface: the dive, the climb and the veil drawn over them. */
-import { clamp, color } from '../../renderer.js';
+import { clamp, color } from '../../renderer/math.js';
 import { renderer, world } from '../core/context.js';
 import { state } from '../core/state.js';
 import { exploreReady, motionReduced } from '../core/units.js';

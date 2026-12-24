@@ -1,5 +1,5 @@
 /** Small meshes for the planet phenomena. Every vertex: position, normal, uv, colour (12 floats). */
-import { sphereMesh } from '../renderer.js';
+import { sphereMesh } from '../renderer/meshes.js';
 import { tubePath, mergeMeshes } from '../education/geometry.js';
 
 /** Copy of a mesh with a transform applied to positions and normals and a uniform colour. */

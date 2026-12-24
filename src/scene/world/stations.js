@@ -8,11 +8,13 @@ import {
     systemShipExtras
 } from '../../craft/catalog.js';
 import { chooseLevels, LOW_SHARE } from '../../craft/detail.js';
-import { Economy, RESOURCES, shipReport, stationReport } from '../../craft/economy.js';
+import { Economy } from '../../craft/economy.js';
+import { RESOURCES } from '../../craft/economy/recipes.js';
+import { shipReport, stationReport } from '../../craft/economy/reports.js';
 import { CraftFactory } from '../../craft/factory.js';
 import { placeStations, stationPosition, stationYaw } from '../../craft/placement.js';
 import { SHIP_SIZE, shipMatrix, shipPose } from '../../craft/traffic.js';
-import { mul, project, TAU, transform } from '../../renderer.js';
+import { mul, project, TAU, transform } from '../../renderer/math.js';
 import { systemStarLight } from '../../worlds/surface.js';
 import { bodyAtTime } from '../systems.js';
 import { CRAFT_TINTS, displayRadius, IDENTITY, SESSION, WINGMEN } from './constants.js';

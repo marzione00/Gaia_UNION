@@ -3,11 +3,13 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { AREAS, systemArchitecture, bodyAtTime } from '../src/scene/systems.js';
 import { asteroidBelt } from '../src/scene/minor-bodies.js';
-import { sphereMesh } from '../src/renderer.js';
+import { sphereMesh } from '../src/renderer/meshes.js';
 import { displayRadius } from '../src/scene/world/constants.js';
 import { systemCraft, systemExtras, systemShipExtras, EXTRAS } from '../src/craft/catalog.js';
 import { placeStations, stationPosition } from '../src/craft/placement.js';
-import { Economy, RESOURCES, RECIPES, FLEET, GROWTH, kitOf, stationReport } from '../src/craft/economy.js';
+import { Economy } from '../src/craft/economy.js';
+import { RESOURCES, RECIPES, FLEET, GROWTH, kitOf } from '../src/craft/economy/recipes.js';
+import { stationReport } from '../src/craft/economy/reports.js';
 import { ROLES, TYPES, worksOf } from '../src/craft/grammar.js';
 // Economy 2.0 (1.45.0): 24 goods in production chains, gates that balance the chains, carriers for every good.
 const glyphs = JSON.parse(fs.readFileSync(new URL('../assets/glyphs.json', import.meta.url), 'utf8')).styles.body

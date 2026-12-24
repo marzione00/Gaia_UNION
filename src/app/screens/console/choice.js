@@ -10,7 +10,7 @@ import {
     unitaDi
 } from '../../../quiz/scelta.js';
 import { scopeLabel } from '../../../quiz/simulazione.js';
-import { clamp, color } from '../../../renderer.js';
+import { clamp, color } from '../../../renderer/math.js';
 import { palette } from '../../../ui/toolkit.js';
 import { catalogue, renderer, ui } from '../../core/context.js';
 import { asset } from '../../core/resources.js';

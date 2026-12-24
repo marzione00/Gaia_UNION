@@ -1,4 +1,5 @@
-import { mul, perspective, lookAt, transform, sphereMesh, project, clamp } from '../renderer.js';
+import { mul, perspective, lookAt, transform, project, clamp } from '../renderer/math.js';
+import { sphereMesh } from '../renderer/meshes.js';
 import { sampleSignal, signalValue, signalRange, parameterKey, OBSERVATIONS } from '../models/signal.js';
 import { tubePath, mergeMeshes } from './geometry.js';
 import { palette } from '../ui/toolkit.js';

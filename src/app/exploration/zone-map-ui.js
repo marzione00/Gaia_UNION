@@ -1,5 +1,5 @@
 /** The panel of the map of the zone. */
-import { color } from '../../renderer.js';
+import { color } from '../../renderer/math.js';
 import { FIND_TINT, RARE_TINT, SITE_TINTS } from '../../scene/world/constants.js';
 import { palette, theme } from '../../ui/toolkit.js';
 import { axesOf, distanceText } from '../../worlds/compass.js';

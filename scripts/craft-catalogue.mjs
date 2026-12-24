@@ -4,7 +4,7 @@
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { CRAFT, STYLE_NAMES, craftCounts, craftList, kindName } from '../src/craft/registry.js';
-import { RECIPES, FLEET } from '../src/craft/economy.js';
+import { RECIPES, FLEET } from '../src/craft/economy/recipes.js';
 import { POWER } from '../src/craft/threats.js';
 import { AREAS, DISCIPLINE_NAMES } from '../src/scene/layout.js';
 

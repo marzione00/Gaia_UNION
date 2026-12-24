@@ -1,21 +1,11 @@
 /** Activities on a graph: fit of a curve, steps, bisection. */
 import { descriptor, samples } from '../../models/curriculum.js';
-import { clamp, color } from '../../renderer.js';
+import { clamp, color } from '../../renderer/math.js';
 import { palette } from '../../ui/toolkit.js';
-import {
-    BISECTION_TASKS,
-    bisectionStep,
-    checkFit,
-    checkGuarantee,
-    checkStep,
-    fitData,
-    fitError,
-    fitStart,
-    fitStep,
-    formatNumber,
-    signWord
-} from '../activities.js';
-import { fittedRows } from '../course-ui.js';
+import { BISECTION_TASKS, bisectionStep, checkGuarantee, formatNumber, signWord } from '../activities/bisection.js';
+import { checkFit, fitData, fitError, fitStart, fitStep } from '../activities/fit.js';
+import { checkStep } from '../activities/steps.js';
+import { fittedRows } from '../../ui/text-rows.js';
 import { LINE, stepOrder } from './flow.js';
 
 export const graphsMethods = {

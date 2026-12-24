@@ -2,7 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { planetSurface } from '../src/worlds/surface.js';
-import { siteList, clearingOf } from '../src/worlds/sites.js';
+import { siteList } from '../src/worlds/sites/list.js';
+import { clearingOf } from '../src/worlds/sites/model.js';
 import {
     RARE_KINDS,
     RARE_GAP,

@@ -1,7 +1,7 @@
 /** The progress along the arm of a discipline. */
-import { fittedRows } from '../../education/course-ui.js';
+import { fittedRows } from '../../ui/text-rows.js';
 import { ARM_NAMES, regionReport } from '../../navigation/regions.js';
-import { color } from '../../renderer.js';
+import { color } from '../../renderer/math.js';
 import { AREAS } from '../../scene/systems.js';
 import { palette, theme } from '../../ui/toolkit.js';
 import { chapterSections, expeditionLists, passages, renderer, ui } from '../core/context.js';

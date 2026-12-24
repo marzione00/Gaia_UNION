@@ -12,7 +12,8 @@ import { archPalette, typologyOf, ARCH_TYPES, TYPOLOGIES } from './architecture/
 import { roverMesh } from './architecture/works.js';
 import { buildingMesh, VILLAGE_TYPES } from './buildings.js';
 import { colonistMesh, colonistSpec, nativeMesh, nativeLegs, COLONIST_FIGURES, GEAR } from './people.js';
-import { colonyParams, colonySpec, villageParams, villageSpec, HUB, ROLE_COLORS } from './settlements.js';
+import { colonyParams, colonySpec, villageParams, villageSpec } from './settlements/rules.js';
+import { HUB, ROLE_COLORS } from './settlements/colony.js';
 import { METRE } from './explorer.js';
 import { parola } from '../lingua.js';
 import { systemForPlanet, AREAS, UNIT_COUNT } from '../scene/layout.js';

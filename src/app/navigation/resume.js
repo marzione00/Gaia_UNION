@@ -1,6 +1,6 @@
 /** «Riprendi»: the last activity, kept in the diary and opened again where it was left. */
 import { splitKey } from '../../moduli/vista.js';
-import { color } from '../../renderer.js';
+import { color } from '../../renderer/math.js';
 import { palette, theme } from '../../ui/toolkit.js';
 import { book, education, frontiera, moduleShelf, renderer, siteSearch, ui } from '../core/context.js';
 import { labNames } from '../core/names.js';

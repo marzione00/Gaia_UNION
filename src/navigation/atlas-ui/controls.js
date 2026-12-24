@@ -1,6 +1,6 @@
 /** The pieces of every sheet: text, buttons, body of the panel, pages. */
-import { displayText, fittedRows } from '../../education/course-ui.js';
-import { clamp, color } from '../../renderer.js';
+import { displayText, fittedRows } from '../../ui/text-rows.js';
+import { clamp, color } from '../../renderer/math.js';
 import { indicesForSystem } from '../../scene/systems.js';
 import { palette, caseLabel, theme } from '../../ui/toolkit.js';
 import { contains, unitStatus } from '../atlas-model.js';

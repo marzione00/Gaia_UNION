@@ -1,5 +1,5 @@
 /** The movement of the map: flights between systems, framing, drags. */
-import { clamp } from '../../renderer.js';
+import { clamp } from '../../renderer/math.js';
 import { disposizione } from '../ingresso.js';
 
 export const cameraMethods = {

@@ -1,7 +1,7 @@
 /** Nucleo di Gaia: the diagnosis of the planets and the worlds of synthesis. */
-import { fittedRows } from '../../education/course-ui.js';
+import { fittedRows } from '../../ui/text-rows.js';
 import { explorerMode } from '../../navigation/instruments.js';
-import { color } from '../../renderer.js';
+import { color } from '../../renderer/math.js';
 import { areaOf, UNIT_COUNT } from '../../scene/systems.js';
 import { palette, theme } from '../../ui/toolkit.js';
 import {

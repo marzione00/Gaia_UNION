@@ -1,7 +1,7 @@
 /** Text, buttons and drawings one below the other, on as many pages as they need. */
-import { clamp } from '../../renderer.js';
+import { clamp } from '../../renderer/math.js';
 import { palette } from '../../ui/toolkit.js';
-import { fittedRows } from '../course-ui.js';
+import { fittedRows } from '../../ui/text-rows.js';
 import { optionOrder } from '../order.js';
 
 /** The options of step `k` of a problem in the order shown. */

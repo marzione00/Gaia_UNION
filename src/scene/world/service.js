@@ -9,7 +9,7 @@ import {
     servicePose
 } from '../../craft/servizio.js';
 import { shipPose } from '../../craft/traffic.js';
-import { project } from '../../renderer.js';
+import { project } from '../../renderer/math.js';
 import { ringOmega } from '../comete.js';
 import { SERVICE_LIGHT } from './constants.js';
 import { minorBodies, xyToObj } from './meshes.js';

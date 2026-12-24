@@ -1,5 +1,5 @@
 /** The chart of the planet. */
-import { color } from '../../renderer.js';
+import { color } from '../../renderer/math.js';
 import { palette, theme } from '../../ui/toolkit.js';
 import { offPlane, regionOf as globeRegion, regionsOf as globeRegions } from '../../worlds/globe.js';
 import {

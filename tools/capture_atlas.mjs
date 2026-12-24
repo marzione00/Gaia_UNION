@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import vm from 'node:vm';
 import { resolve } from 'node:path';
 import { fixture } from './atlas-fixture.mjs';
-import { color } from '../src/renderer.js';
+import { color } from '../src/renderer/math.js';
 import { palette } from '../src/ui/toolkit.js';
 import { vsMesh, fsMesh } from '../src/scene/shaders.js';
 const out = resolve(process.argv[2] || 'qa-atlas/render');

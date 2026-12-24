@@ -1,7 +1,7 @@
 /** The panel of the phenomenon of a planet, with its parameters. */
-import { fittedRows } from '../../education/course-ui.js';
+import { fittedRows } from '../../ui/text-rows.js';
 import { descriptor as modelDescriptor } from '../../models/curriculum.js';
-import { clamp, color } from '../../renderer.js';
+import { clamp, color } from '../../renderer/math.js';
 import { palette, fmtNum, theme } from '../../ui/toolkit.js';
 import { pilotWorld, worldParameters } from '../../worlds/pilots.js';
 import { renderer, ui, world } from '../core/context.js';

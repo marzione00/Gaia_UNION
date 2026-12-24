@@ -1,7 +1,7 @@
 /** The scanner and its impulse. */
 import { axesOf, bearingOf, detect, distanceText, pointOf, SCAN_COOLDOWN } from '../../worlds/compass.js';
 import { forward as aheadOf, METRE } from '../../worlds/explorer.js';
-import { FIND_SCAN } from '../../worlds/finds.js';
+import { FIND_SCAN } from '../../worlds/finds/list.js';
 import { world } from '../core/context.js';
 import { say } from '../core/messages.js';
 import { state, store } from '../core/state.js';

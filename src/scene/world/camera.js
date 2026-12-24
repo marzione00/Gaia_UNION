@@ -1,6 +1,6 @@
 /** The camera of each view and its movement from one to the other. */
 import { galaxyCamera } from '../../navigation/atlas-model.js';
-import { lookAt, mul, perspective } from '../../renderer.js';
+import { lookAt, mul, perspective } from '../../renderer/math.js';
 import { landerMeshes, LEG, LENGTH, RAMP } from '../../worlds/lander.js';
 import { bendPoint, bendState, bendStrength } from '../bend.js';
 import { chaseCruise, dockShare, dockView } from '../cruise.js';

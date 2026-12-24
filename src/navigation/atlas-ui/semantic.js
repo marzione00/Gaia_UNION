@@ -1,6 +1,6 @@
 /** The map as text, for the keyboard and for screen readers. */
 import { rapporto } from '../../craft/swarm.js';
-import { clamp } from '../../renderer.js';
+import { clamp } from '../../renderer/math.js';
 import { SYSTEM_COUNT, systemForPlanet } from '../../scene/systems.js';
 import { GUIDE, unitStatus } from '../atlas-model.js';
 import { LUNGA, TITOLO } from '../ingresso.js';

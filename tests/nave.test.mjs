@@ -2,7 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { planetSurface } from '../src/worlds/surface.js';
-import { siteList, clearingOf } from '../src/worlds/sites.js';
+import { siteList } from '../src/worlds/sites/list.js';
+import { clearingOf } from '../src/worlds/sites/model.js';
 import { rareList } from '../src/worlds/wonders.js';
 import {
     LANDER,
@@ -42,7 +43,7 @@ import { CATALOG } from '../src/craft/catalog.js';
 import { EDGE, METRE } from '../src/worlds/explorer.js';
 import { CORE } from '../src/worlds/field.js';
 import { planetPhysics } from '../src/worlds/planet-physics.js';
-import { transform } from '../src/renderer.js';
+import { transform } from '../src/renderer/math.js';
 import { cleanExplore } from '../src/store.js';
 import { sorgente } from './aiuti/sorgenti.mjs';
 const { world, buildCost } = await import('../scripts/prestazioni-mondi.mjs');

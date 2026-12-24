@@ -1,5 +1,5 @@
 /** The dashboard of the explorer. */
-import { color } from '../../renderer.js';
+import { color } from '../../renderer/math.js';
 import { caseLabel, palette, theme } from '../../ui/toolkit.js';
 import { pointOf } from '../../worlds/compass.js';
 import { jumpOf, METRE, PACK } from '../../worlds/explorer.js';

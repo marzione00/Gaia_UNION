@@ -1,6 +1,6 @@
 /** The exploration ship and its instruments. */
 import { explorerMode, INSTRUMENTS, obtainedBy, onBoard, sectionsLeft } from '../../navigation/instruments.js';
-import { clamp } from '../../renderer.js';
+import { clamp } from '../../renderer/math.js';
 import { palette } from '../../ui/toolkit.js';
 import { book, instrumentSections, renderer, ui } from '../core/context.js';
 import { capital } from '../core/numbers.js';

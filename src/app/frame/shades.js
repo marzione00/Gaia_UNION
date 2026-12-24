@@ -1,5 +1,5 @@
 /** The veils that keep text readable over the 3D scene. */
-import { color } from '../../renderer.js';
+import { color } from '../../renderer/math.js';
 import { theme } from '../../ui/toolkit.js';
 import { education, pilotEducation, renderer } from '../core/context.js';
 import { state } from '../core/state.js';

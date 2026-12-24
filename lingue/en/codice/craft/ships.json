@@ -1,11 +1,4 @@
 {
- "alette di prua": "bow fins",
- "container per fila": "containers per row",
- "container alti": "stacked containers",
- "anello strumenti": "instrument ring",
- "file di boe": "rows of buoys",
- "bracci di energia": "energy arms",
- "icosaedro troncato": "truncated icosahedron",
  "Navicula": null,
  "Porta gli equipaggi fra le stazioni del sistema.": "Carries the crews between the stations of the system.",
  "Tabellarius": null,
@@ -39,6 +32,5 @@
  "circa 100 m": "about 100 m",
  "circa 120 m": "about 120 m",
  "circa 60 m": "about 60 m",
- "circa 15 m": "about 15 m",
- "dodecaedro": null
+ "circa 15 m": "about 15 m"
 }

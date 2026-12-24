@@ -10,7 +10,7 @@ import { LIFE, BASE_LIFE } from './biomes/catalogue.js';
 import { CHUNK } from './biomes/rocks.js';
 import { hash3 } from './biomes/noise.js';
 import { noiseField } from './terrain.js';
-import { FORMS } from './species.js';
+import { FORMS } from './species/forms.js';
 
 /** Candidate points for plants in a chunk, and the share of chunks with a group of animals at most. */
 export const PLANTS_MOST = 72,

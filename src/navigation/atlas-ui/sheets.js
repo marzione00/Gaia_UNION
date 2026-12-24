@@ -1,8 +1,8 @@
 /** The sheets of the map: list of the units, detail, routes, history, guide. */
 import { CHAIN_UNITS } from '../../craft/esercizi-catene.js';
 import { EXERCISE_UNITS } from '../../craft/esercizi.js';
-import { fittedRows } from '../../education/course-ui.js';
-import { clamp, color } from '../../renderer.js';
+import { fittedRows } from '../../ui/text-rows.js';
+import { clamp, color } from '../../renderer/math.js';
 import { AREAS, indicesForSystem, systemForPlanet } from '../../scene/systems.js';
 import { palette } from '../../ui/toolkit.js';
 import { DISCIPLINES, GUIDE, unitStatus } from '../atlas-model.js';

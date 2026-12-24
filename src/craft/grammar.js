@@ -4,7 +4,8 @@
  * its seed, the parameters of the family and the main, second and minor module of the role; the choices
  * are the recipe of the model, as for the twelve classic stations of src/craft/stations.js. */
 import { assemble, hash } from './kit.js';
-import { mount, HOT, LEAF } from './modules.js';
+import { mount } from './modules.js';
+import { HOT, LEAF } from './modules/parts.js';
 import { FAMILY_BUILDERS, FAMILIES, FAMILY_KEYS } from './families.js';
 
 export const ROLES = {

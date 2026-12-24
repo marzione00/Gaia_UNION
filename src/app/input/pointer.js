@@ -1,5 +1,5 @@
 /** Mouse, pen and fingers on the canvas: buttons, sliders, drags of the view, joystick and pinch. */
-import { clamp } from '../../renderer.js';
+import { clamp } from '../../renderer/math.js';
 import { pinchFactor } from '../../scene/levels.js';
 import { atlas, renderer, scenaFrontiera, ui } from '../core/context.js';
 import { canvas } from '../core/dom.js';

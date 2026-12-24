@@ -19,7 +19,7 @@ import {
 } from '../src/worlds/biomes.js';
 import { CHUNK } from '../src/worlds/biomes/rocks.js';
 import { planetSpecies, planetEndemics } from '../src/worlds/surface.js';
-import { FORMS, FLIGHT_DENSITY as FLIGHT } from '../src/worlds/species.js';
+import { FORMS, FLIGHT_DENSITY as FLIGHT } from '../src/worlds/species/forms.js';
 import { PLANTS_MOST, GROUP_SHARE, ENDEMIC_WEIGHT } from '../src/worlds/zone-life.js';
 import { EDGE, METRE } from '../src/worlds/explorer.js';
 import { PLANET_TYPES } from '../src/scene/planet-types.js';

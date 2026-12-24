@@ -5,17 +5,7 @@ import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { planetSurface } from '../src/worlds/surface.js';
 import { prepareZone } from '../src/worlds/lander.js';
-import {
-    FIND_KINDS,
-    FIND_TARGET,
-    FIND_STEP,
-    MOST_FINDS,
-    FIND_GAP,
-    FIND_SEARCH,
-    FIND_SCAN,
-    MINERALS,
-    marksOf
-} from '../src/worlds/finds.js';
+import { FIND_KINDS, FIND_TARGET, FIND_STEP, MOST_FINDS, FIND_GAP, FIND_SEARCH, FIND_SCAN, MINERALS, marksOf } from '../src/worlds/finds/list.js';
 import { FIND_MARK } from '../src/scene/world/constants.js';
 import { EDGE, METRE } from '../src/worlds/explorer.js';
 import { PLANET_TYPES } from '../src/scene/planet-types.js';

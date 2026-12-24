@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import vm from 'node:vm';
 import { resolve } from 'node:path';
 import { fixture, bundle, root } from './course-fixture.mjs';
-import { color } from '../src/renderer.js';
+import { color } from '../src/renderer/math.js';
 import { palette } from '../src/ui/toolkit.js';
 import { vsMesh, fsMesh } from '../src/scene/shaders.js';
 import { descriptor, trend } from '../src/models/curriculum.js';

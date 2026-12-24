@@ -1,6 +1,6 @@
 /** The first visit: the choice of a profile, then the steps of the guided tour. */
 import { PROFILES, TOURS, tourTarget } from '../../navigation/visita.js';
-import { clamp, color } from '../../renderer.js';
+import { clamp, color } from '../../renderer/math.js';
 import { palette } from '../../ui/toolkit.js';
 import { atlas, renderer, siteSearch, ui } from '../core/context.js';
 import { signatures } from '../core/input.js';

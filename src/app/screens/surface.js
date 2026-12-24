@@ -1,5 +1,5 @@
 /** The surface of a planet seen from its stations. */
-import { color } from '../../renderer.js';
+import { color } from '../../renderer/math.js';
 import { palette, theme } from '../../ui/toolkit.js';
 import { pilotWorld } from '../../worlds/pilots.js';
 import { moduleShelf, renderer, ui, world } from '../core/context.js';

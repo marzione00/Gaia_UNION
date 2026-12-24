@@ -2,14 +2,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { fixture, bundle, layoutErrors } from '../tools/course-fixture.mjs';
 import { descriptor, trend } from '../src/models/curriculum.js';
-import {
-    VSEPR_CHALLENGES,
-    vseprInfo,
-    STATEMENTS,
-    BISECTION_TASKS,
-    IONIC_CHALLENGES,
-    ion
-} from '../src/education/activities.js';
+import { VSEPR_CHALLENGES, vseprInfo } from '../src/education/activities/molecules.js';
+import { STATEMENTS } from '../src/education/activities/logic.js';
+import { BISECTION_TASKS } from '../src/education/activities/bisection.js';
+import { IONIC_CHALLENGES, ion } from '../src/education/activities/ions.js';
 /** Solve a prototype activity through its own buttons. */
 function solveActivity(f, kind) {
     const A = f.E.activity;

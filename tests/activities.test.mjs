@@ -1,47 +1,15 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {
-    VSEPR_CHALLENGES,
-    VSEPR_SHAPES,
-    vseprInfo,
-    vseprValid,
-    vseprPositions,
-    shapeOptions,
-    checkVsepr,
-    punnett,
-    sow,
-    chiSquare,
-    testcross,
-    judgeMystery,
-    EVIDENCE_SEEDS,
-    STATEMENTS,
-    testValue,
-    checkStatement,
-    freshActivity,
-    cleanActivity,
-    recordSolved,
-    activityProgress,
-    BISECTION_TASKS,
-    checkGuarantee,
-    bisectionStep,
-    IONIC_CHALLENGES,
-    ion,
-    ionicFormula,
-    checkIonic,
-    validateCards,
-    checkCard,
-    checkOrder,
-    scrambled,
-    validateFit,
-    fitData,
-    fitError,
-    fitStart,
-    fitStep,
-    checkFit,
-    validateSteps,
-    checkStep
-} from '../src/education/activities.js';
+import { VSEPR_CHALLENGES, VSEPR_SHAPES, vseprInfo, vseprValid, vseprPositions, shapeOptions, checkVsepr } from '../src/education/activities/molecules.js';
+import { punnett, sow, chiSquare, testcross, judgeMystery, EVIDENCE_SEEDS } from '../src/education/activities/heredity.js';
+import { STATEMENTS, testValue, checkStatement } from '../src/education/activities/logic.js';
+import { freshActivity, cleanActivity, recordSolved, activityProgress } from '../src/education/activities.js';
+import { BISECTION_TASKS, checkGuarantee, bisectionStep } from '../src/education/activities/bisection.js';
+import { IONIC_CHALLENGES, ion, ionicFormula, checkIonic } from '../src/education/activities/ions.js';
+import { validateCards, checkCard, checkOrder, scrambled } from '../src/education/activities/cards.js';
+import { validateFit, fitData, fitError, fitStart, fitStep, checkFit } from '../src/education/activities/fit.js';
+import { validateSteps, checkStep } from '../src/education/activities/steps.js';
 import { descriptor } from '../src/models/curriculum.js';
 import { validateBundle } from '../src/education/course-engine.js';
 import {

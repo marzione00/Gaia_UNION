@@ -26,7 +26,7 @@ import {
     completeCourse
 } from '../src/education/course-engine.js';
 import { graphGeometry, schematicGeometry, SCHEMATIC_KINDS } from '../src/education/course-scene.js';
-import { displayText } from '../src/education/course-ui.js';
+import { displayText } from '../src/ui/text-rows.js';
 import { fresh, cleanState, openStore } from '../src/store.js';
 import { resolveRoute } from '../src/routing.js';
 const root = new URL('../', import.meta.url),

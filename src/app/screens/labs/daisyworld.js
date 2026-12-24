@@ -1,5 +1,5 @@
 /** The laboratory of Daisyworld. */
-import { color } from '../../../renderer.js';
+import { color } from '../../../renderer/math.js';
 import { palette } from '../../../ui/toolkit.js';
 import { renderer, ui } from '../../core/context.js';
 import { dec } from '../../core/numbers.js';

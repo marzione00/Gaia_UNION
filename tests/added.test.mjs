@@ -3,11 +3,13 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { AREAS, systemArchitecture, bodyAtTime } from '../src/scene/systems.js';
 import { asteroidBelt } from '../src/scene/minor-bodies.js';
-import { sphereMesh } from '../src/renderer.js';
+import { sphereMesh } from '../src/renderer/meshes.js';
 import { displayRadius } from '../src/scene/world/constants.js';
 import { CATALOG, EXTRAS, systemCraft, systemExtras, stationCount, build } from '../src/craft/catalog.js';
 import { placeStations, stationPosition } from '../src/craft/placement.js';
-import { Economy, RECIPES, stationReport } from '../src/craft/economy.js';
+import { Economy } from '../src/craft/economy.js';
+import { RECIPES } from '../src/craft/economy/recipes.js';
+import { stationReport } from '../src/craft/economy/reports.js';
 import { DISCIPLINE_STYLES } from '../src/craft/styles.js';
 // Stations of the grammar added to the systems in 1.43.0: catalogue, placement and economy.
 const glyphs = JSON.parse(fs.readFileSync(new URL('../assets/glyphs.json', import.meta.url), 'utf8')).styles.body

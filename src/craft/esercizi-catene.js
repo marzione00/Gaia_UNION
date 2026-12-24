@@ -4,7 +4,7 @@
  * (chemistry-17). The stores are those of the open system when the station is there, otherwise stores drawn
  * as the economy draws them at the start. As on the Rapporto, every answer is computed from the numbers shown. */
 import { seededRandom } from '../scene/layout.js';
-import { RECIPES, RESOURCES } from './economy.js';
+import { RECIPES, RESOURCES } from './economy/recipes.js';
 import { THREAT } from './threats.js';
 import { CRAFT } from './registry.js';
 import { dec, options } from './esercizi.js';

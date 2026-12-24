@@ -1,19 +1,15 @@
 /** Activities of chemistry: ions and shapes of molecules. */
-import { clamp, color } from '../../renderer.js';
+import { clamp, color } from '../../renderer/math.js';
 import { palette } from '../../ui/toolkit.js';
+import { checkIonic, ion, IONIC_CHALLENGES, ionLabel, signed } from '../activities/ions.js';
 import {
-    checkIonic,
     checkVsepr,
-    ion,
-    IONIC_CHALLENGES,
-    ionLabel,
     shapeOptions,
-    signed,
     VSEPR_CHALLENGES,
     vseprInfo,
     vseprPositions,
     vseprValid
-} from '../activities.js';
+} from '../activities/molecules.js';
 
 export const chemistryMethods = {
     // ---------- Ionic compounds ----------

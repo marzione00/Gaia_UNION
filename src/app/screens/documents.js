@@ -1,6 +1,6 @@
 /** The pages of the handouts and of the theory, drawn as images. */
 import { docKey, DOCUMENTS, printedLabel } from '../../documents.js';
-import { clamp, color } from '../../renderer.js';
+import { clamp, color } from '../../renderer/math.js';
 import { palette } from '../../ui/toolkit.js';
 import { cache, lessons, readerIndex, renderer, ui } from '../core/context.js';
 import { say } from '../core/messages.js';
