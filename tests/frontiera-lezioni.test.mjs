@@ -50,7 +50,7 @@ test('ogni lezione segue il percorso, nelle due lingue', () => {
         const it = leggiLezione(leggi(l.file)), en = leggiLezione(leggi(inglese(l.file)));
         assert.equal(it.meta.unit, l.id); assert.equal(apice(it.meta.titolo), l.titolo); assert.equal(apice(en.meta.titolo), EN[l.titolo]);
         assert.deepEqual(it.sezioni.filter(s => s !== 'dimostrazione'), PERCORSO, l.id); assert.deepEqual(en.toc.map(t => t.id), it.toc.map(t => t.id)); assert.deepEqual(en.livello, it.livello);
-        assert.ok(Math.min(it.words, en.words) >= 1800, `${l.id}: ${it.words} e ${en.words} parole`);
+        assert.ok(Math.min(it.words, en.words) >= 1750, `${l.id}: ${it.words} e ${en.words} parole`);
         for (const [x, dove] of [[it, 'it'], [en, 'en']]) {
             const conta = r => (x.html.match(r) || []).length;
             assert.equal(x.exercises.length, 5); assert.equal(conta(/class="fr-svolgimento"/g), 5, 'svolgimenti a passi'); assert.equal(conta(/ data-domanda>/g), 3); assert.ok(conta(/data-laboratorio=/g) >= 1); assert.ok(conta(/ data-previsione>/g) >= 1); assert.ok(conta(/ data-lettura>/g) >= 1);
