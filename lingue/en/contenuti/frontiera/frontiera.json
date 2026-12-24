@@ -228,5 +228,9 @@
  "La probabilità come area": "Probability as area",
  "Attese e campane": "Waits and bells",
  "Trasformare e generare": "Transforming and generating",
- "Misure, guasti, code": "Measurements, failures, queues"
+ "Misure, guasti, code": "Measurements, failures, queues",
+ "Due numeri insieme": "Two numbers together",
+ "Covarianza e indipendenza": "Covariance and independence",
+ "Sommare, prevedere, condizionare": "Adding, predicting, conditioning",
+ "Correlazione, causa, confusione": "Correlation, cause, confusion"
 }
