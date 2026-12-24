@@ -89,7 +89,7 @@ Quando l'ultima riga della matrice è diversa da $(0,0,1)$, la terza coordinata 
 
 **L'inversa.** Cerchiamo $L',\vect{t}'$ per cui la composizione con $M$ sia l'identità: $L'L=I$ e $L'\vect{t}+\vect{t}'=\vect{0}$. Dalla prima $L'=L^{-1}$, dalla seconda $\vect{t}'=-L^{-1}\vect{t}$. $\square$
 
-**Ogni rotazione con spostamento ha un punto fermo.** Sia $L$ una rotazione di un angolo $\theta$ diverso dai multipli di $360°$. Il punto fermo risolve $L\vect{x}+\vect{t}=\vect{x}$, cioè $(I-L)\vect{x}=\vect{t}$. Il determinante di $I-L$ è $(1-\cos\theta)^2+\sin^2\theta=2-2\cos\theta$, diverso da zero. Esiste quindi un solo punto fermo, e il movimento è una rotazione attorno a esso. $\square$
+**Ogni rotazione con spostamento ha un punto fisso.** Sia $L$ una rotazione di un angolo $\theta$ diverso dai multipli di $360°$. Il punto fisso risolve $L\vect{x}+\vect{t}=\vect{x}$, cioè $(I-L)\vect{x}=\vect{t}$. Il determinante di $I-L$ è $(1-\cos\theta)^2+\sin^2\theta=2-2\cos\theta$, diverso da zero. Esiste quindi un solo punto fisso, e il movimento è una rotazione attorno a esso. $\square$
 
 ## Esempi svolti {#esempi}
 
@@ -175,7 +175,7 @@ Un modello ha $50\,000$ vertici e subisce una catena di dieci movimenti nello sp
 :::
 
 ::: errore Trattare allo stesso modo punti e frecce
-Una velocità o una direzione resta uguale quando si trasla il sistema. Per i vettori liberi si usa la terza coordinata $0$, e lo spostamento non li tocca: $(x,y,0)$ diventa $(L(x,y),0)$.
+Una velocità o una direzione resta uguale quando si trasla il sistema. Per i vettori liberi si usa la terza coordinata $0$, e lo spostamento li lascia intatti: $(x,y,0)$ diventa $(L(x,y),0)$.
 :::
 
 ::: errore Accumulare arrotondamenti a ogni fotogramma

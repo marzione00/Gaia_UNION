@@ -12,7 +12,7 @@ approfondisci: dimostrazione
 Three engines push a platform. Two requests are known: the total thrust and the difference between the first and the third. There are three unknowns, two equations, and infinitely many solutions. Which should we choose? In another laboratory there are a hundred measurements for three unknowns, and no exact solution. Is there a single rule that gives the most sensible answer in both cases?
 :::
 
-In the first case the shortest solution is best, which for engines means less energy. In the second we take the one with the smallest deviations. The singular value decomposition produces a matrix, the pseudoinverse, that does both things and that coincides with the inverse when the inverse exists. To use it we must be able to build it, and the procedure is a short sequence of known steps.
+In the first case the shortest solution is best, which for engines means less energy. In the second we take the one with the smallest residuals. The singular value decomposition produces a matrix, the pseudoinverse, that does both things and that coincides with the inverse when the inverse exists. To use it we must be able to build it, and the procedure is a short sequence of known steps.
 
 ## The idea in words {#idea}
 
@@ -81,7 +81,7 @@ Among all the vectors that minimise $\lVert A\vect{x}-\vect{b}\rVert$, $\vect{x}
 | $A$ invertible | $A^{-1}$ | the solution |
 | independent columns | $(A^{\mathsf T}A)^{-1}A^{\mathsf T}$ | the least squares solution |
 | independent rows | $A^{\mathsf T}(AA^{\mathsf T})^{-1}$ | the shortest of the exact solutions |
-| neither | the decomposition is needed | the shortest among those with least deviation |
+| neither | the decomposition is needed | the shortest among those with least residual |
 
 The four rows are a single formula, seen in different circumstances. In numerical programs it is a ready-made function, and accepts a threshold below which the singular values are considered zero.
 
@@ -95,7 +95,7 @@ We start from any arrow and apply $A$, then $A^{\mathsf T}$, then bring the leng
 
 $$\lVert A\vect{x}-\vect{b}\rVert^2=\sum_{i=1}^{r}(\sigma_iy_i-\beta_i)^2+\sum_{i=r+1}^{m}\beta_i^2.$$
 
-The second sum is out of our control: it is the unavoidable deviation. The first vanishes by choosing $y_i=\tfrac{\beta_i}{\sigma_i}$ for $i\le r$, and in no other way. The coordinates $y_{r+1},\dots,y_n$ remain free, and have no influence on the deviation. The length is $\lVert\vect{x}\rVert^2=\sum y_i^2$, least when the free coordinates are zero. We obtain $\vect{x}=\sum_{i\le r}\tfrac{\beta_i}{\sigma_i}\vect{v}_i=A^+\vect{b}$. $\square$
+The second sum is out of our control: it is the unavoidable residual. The first vanishes by choosing $y_i=\tfrac{\beta_i}{\sigma_i}$ for $i\le r$, and in no other way. The coordinates $y_{r+1},\dots,y_n$ remain free, and have no influence on the residual. The length is $\lVert\vect{x}\rVert^2=\sum y_i^2$, least when the free coordinates are zero. We obtain $\vect{x}=\sum_{i\le r}\tfrac{\beta_i}{\sigma_i}\vect{v}_i=A^+\vect{b}$. $\square$
 
 **The special cases.** If the columns are independent, $A^{\mathsf T}A=\sum\sigma_i^2\vect{v}_i\vect{v}_i^{\mathsf T}$ is invertible, with inverse $\sum\sigma_i^{-2}\vect{v}_i\vect{v}_i^{\mathsf T}$. Multiplying by $A^{\mathsf T}=\sum\sigma_i\vect{v}_i\vect{u}_i^{\mathsf T}$ we find $\sum\sigma_i^{-1}\vect{v}_i\vect{u}_i^{\mathsf T}=A^+$. For independent rows the calculation is the same, from the other side. $\square$
 
@@ -120,7 +120,7 @@ Find $A^+$ for $A=\begin{pmatrix}1&2\\2&4\end{pmatrix}$ and use it with $\vect{b
 
 **First case.** $A^+(5,10)=\tfrac1{25}(25,50)=(1,2)$: the shortest exact solution.
 
-**Second case.** $A^+(5,0)=\left(\tfrac15,\tfrac25\right)$. The system is impossible; $A\vect{x}=(1,2)$ is the projection of $(5,0)$, and the deviation $(4,-2)$ is perpendicular to $(1,2)$.
+**Second case.** $A^+(5,0)=\left(\tfrac15,\tfrac25\right)$. The system is impossible; $A\vect{x}=(1,2)$ is the projection of $(5,0)$, and the residual $(4,-2)$ is perpendicular to $(1,2)$.
 :::
 
 ::: esempio The three engines
@@ -138,7 +138,7 @@ A matrix of measurements has singular values $8,\,3,\,0.002$, and the data $\vec
 
 **With all of them.** The coordinates of the solution are $\tfrac{16}8=2$, $\tfrac63=2$ and $\tfrac{0.009}{0.002}=4.5$. The third dominates, and comes from a value smaller than its own error.
 
-**With two.** Treating $0.002$ as zero, the solution has coordinates $2,\,2,\,0$. The deviation increases by $0.009$, less than the uncertainty of the measurements, so the two solutions explain the data equally well.
+**With two.** Treating $0.002$ as zero, the solution has coordinates $2,\,2,\,0$. The residual increases by $0.009$, less than the uncertainty of the measurements, so the two solutions explain the data equally well.
 
 **The choice.** We keep the second. The third layer was asking the data for more than they could tell, and another series of measurements would have given $-4.5$ just as easily.
 :::
@@ -239,7 +239,7 @@ Find $A^+\vect{b}$ for the system $x+y=1$, $x+y=5$.
 ---
 **The result.** $\tfrac14(6,6)=(1.5;\;1.5)$.
 ---
-**The reading.** The reconstructed sum is $3$, the mean of $1$ and $5$: here is the least deviation. And among all the pairs with sum $3$, the one with equal numbers is the shortest.
+**The reading.** The reconstructed sum is $3$, the mean of $1$ and $5$: here is the least residual. And among all the pairs with sum $3$, the one with equal numbers is the shortest.
 :::
 
 ::: esercizio There, back, there [avanzato]
@@ -282,7 +282,7 @@ $A$ is $2\times 100$. Which is best to diagonalise?
 ::: sintesi What to take away
 - To decompose: eigenvalues of the smaller of $A^{\mathsf T}A$ and $AA^{\mathsf T}$, then $\vect{u}_i=\tfrac1{\sigma_i}A\vect{v}_i$.
 - The pseudoinverse inverts the positive singular values and leaves the zeros alone.
-- $A^+\vect{b}$ is the shortest solution among those with least deviation.
+- $A^+\vect{b}$ is the shortest solution among those with least residual.
 - $A^+A$ and $AA^+$ are projections.
 - With real data a threshold is needed to decide which values are zero.
 :::

@@ -57,7 +57,7 @@ $$\ell_i(x)=\prod_{j\neq i}\frac{x-x_j}{x_i-x_j},\qquad \ell_i(x_i)=1,\quad \ell
 The polynomials $\ell_0,\dots,\ell_n$ are a basis of $\mathcal P_n$, and the coordinates of a polynomial $p$ with respect to it are its values: $p(x)=p(x_0)\ell_0(x)+\dots+p(x_n)\ell_n(x)$.
 :::
 
-For every group of $n+1$ points with different abscissas there is thus only one polynomial of degree at most $n$ that passes through them.
+For every group of $n+1$ points with different x-coordinates there is thus only one polynomial of degree at most $n$ that passes through them.
 
 **Words of bits.** With only the numbers $0$ and $1$ and the rule $1+1=0$, the words of $n$ bits form a vector space $\mathbb{F}_2^n$ of dimension $n$. Addition compares two words position by position, and gives $1$ where they differ.
 
@@ -246,7 +246,7 @@ A signal is the sum of two pure notes. In which basis does it have the fewest no
 ## Summary and links {#sintesi}
 
 ::: sintesi What to take away
-- Through $n+1$ points with different abscissas passes a single polynomial of degree at most $n$, and the values are its coordinates.
+- Through $n+1$ points with different x-coordinates passes a single polynomial of degree at most $n$, and the values are its coordinates.
 - Changing basis means changing question: powers or values, samples or frequencies.
 - A linear code is a subspace; the extra dimensions are the redundancy.
 - The syndrome $H\vect{r}$ is zero on the allowed words, and in the Hamming code it points to the wrong bit.

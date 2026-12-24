@@ -25,7 +25,7 @@ On a real seesaw a child sitting at the end lifts an adult sitting near the cent
 The analogy has two limits.
 
 - The seesaw rotates about a fixed pivot. Here the pivot is the point of the means, and an anomalous point moves that too.
-- On a seesaw the weight is a property of the child. In least squares the push is proportional to the deviation: the further a point is from the line, the harder it pulls, which is why a gross error counts so much.
+- On a seesaw the weight is a property of the child. In least squares the push is proportional to the residual: the further a point is from the line, the harder it pulls, which is why a gross error counts so much.
 
 ## The guided experiment {#esperimento}
 
@@ -45,7 +45,7 @@ With the wrong data $\sum y=16$ and $\sum xy=50$; from the normal equations $m=\
 Find the best line, then drag the last point from $2$ to $6$ and look for it again. Repeat moving the third point, the central one, by the same amount, and compare the two effects.
 :::
 
-Moving the central point the line rises or falls as a whole, and the slope stays the same: $x=3$ is the mean of the abscissas, the lever arm is zero. Moving the last one the line rotates. The laboratory also shows a trap. With the wrong point the largest deviations are $-1.6$ for the erroneous value and $1.6$ for the correct one next to it: the line has moved towards the culprit, and an innocent point looks suspicious. Looking only at the deviations can therefore be misleading; it is best to repeat the calculation removing one point at a time and see how much the result changes.
+Moving the central point the line rises or falls as a whole, and the slope stays the same: $x=3$ is the mean of the x-coordinates, the lever arm is zero. Moving the last one the line rotates. The laboratory also shows a trap. With the wrong point the largest residuals are $-1.6$ for the erroneous value and $1.6$ for the correct one next to it: the line has moved towards the culprit, and an innocent point looks suspicious. Looking only at the residuals can therefore be misleading; it is best to repeat the calculation removing one point at a time and see how much the result changes.
 
 ## The formalism {#formalismo}
 
@@ -78,14 +78,14 @@ If the values $y_i$ have independent errors with the same variance $\sigma^2$, t
 
 The result is advice for whoever plans the measurements: widening the interval of the $x$ values is worth more than repeating many close readings. Doubling the width halves the uncertainty, and to obtain the same effect by repetition four times as much data would be needed.
 
-| What the deviations show | Suspicion | What to do |
+| What the residuals show | Suspicion | What to do |
 |---|---|---|
 | mixed signs, similar size | none | use the line |
 | first positive, then negative, then positive | the relation is curved | add a column, for example $x^2$ |
 | size growing with $x$ | the precision changes | weight the measurements |
 | one much larger than the others | a mistake, or a rare and interesting case | check the source before removing it |
 
-::: approfondimento More columns, smaller deviations, worse predictions
+::: approfondimento More columns, smaller residuals, worse predictions
 Adding columns to $A$ the column space grows and the error on the data always decreases. With as many unknowns as there are points it vanishes: a polynomial of degree $6$ passes through any seven points. The advantage is illusory, because that curve has also learned the measurement errors, and between one point and the next it oscillates. The remedy is simple: hide one data point, build the model with the others, compare the prediction with the hidden value. Repeating for every point we obtain an honest judgement, and usually a model with few columns wins. The program of this lesson carries out the test.
 :::
 
@@ -93,7 +93,7 @@ Adding columns to $A$ the column space grows and the error on the data always de
 
 **The formula for the slope.** Using $u_i=x_i-\bar x$ in place of $x_i$, the columns $(1,\dots,1)$ and $(u_1,\dots,u_n)$ are orthogonal, because $\sum u_i=0$. Each unknown is therefore found with its own projection: the intercept is $\bar y$ and the slope $m=\tfrac{\sum u_iy_i}{\sum u_i^2}$. Since $\sum u_i\bar y=0$, in the numerator we can write $\sum u_i(y_i-\bar y)$. $\square$
 
-**The splitting of the spread.** The vector with components $y_i-\bar y$ splits into $mu_i$, the part along $\vect{u}$, and $r_i$, the deviation, orthogonal to $\vect{u}$. By Pythagoras $S_{\text{tot}}=m^2\sum u_i^2+S_{\text{res}}$. Hence $0\le S_{\text{res}}\le S_{\text{tot}}$ and $0\le R^2\le 1$. Moreover $R^2=\tfrac{m^2\sum u_i^2}{S_{\text{tot}}}=\tfrac{(\sum u_i(y_i-\bar y))^2}{\sum u_i^2\;S_{\text{tot}}}$, the square of the cosine between the two vectors of the deviations from the mean. $\square$
+**The splitting of the spread.** The vector with components $y_i-\bar y$ splits into $mu_i$, the part along $\vect{u}$, and $r_i$, the residual, orthogonal to $\vect{u}$. By Pythagoras $S_{\text{tot}}=m^2\sum u_i^2+S_{\text{res}}$. Hence $0\le S_{\text{res}}\le S_{\text{tot}}$ and $0\le R^2\le 1$. Moreover $R^2=\tfrac{m^2\sum u_i^2}{S_{\text{tot}}}=\tfrac{(\sum u_i(y_i-\bar y))^2}{\sum u_i^2\;S_{\text{tot}}}$, the square of the cosine between the two vectors of the deviations from the mean. $\square$
 
 **The uncertainty of the slope.** $m=\sum c_iy_i$ with $c_i=\tfrac{u_i}{\sum u_j^2}$. The variance of a sum of independent terms is the sum of the variances, and a constant factor comes out squared: $\sigma^2\sum c_i^2=\sigma^2\tfrac{\sum u_i^2}{(\sum u_j^2)^2}=\tfrac{\sigma^2}{\sum u_i^2}$. $\square$
 
@@ -108,7 +108,7 @@ Find the line that links the reading $y$ to the true temperature $x$ and correct
 
 **The correction.** We invert the relation: $x=\tfrac{27-1.8}{1.01}\approx 24.95$ degrees.
 
-**The confidence.** The deviations are $0.2$; $0.1$; $-1$; $0.9$; $-0.2$: we can expect an error of around one degree. For a reading of $90$ the formula would give $87.3$, outside the tested interval. The sensor might behave in a completely different way, and the only serious answer is to measure.
+**The confidence.** The residuals are $0.2$; $0.1$; $-1$; $0.9$; $-0.2$: we can expect an error of around one degree. For a reading of $90$ the formula would give $87.3$, outside the tested interval. The sensor might behave in a completely different way, and the only serious answer is to measure.
 :::
 
 ::: esempio How much the line explains
@@ -178,7 +178,7 @@ Ice cream sales and drownings rise together, because both increase in summer. Th
 :::
 
 ::: errore Inverting the line by swapping the axes
-The best line for predicting $y$ from $x$ minimises the vertical deviations. The one for predicting $x$ from $y$ minimises the horizontal deviations, and is a different line, except when $R^2=1$. The product of the two slopes equals $R^2$.
+The best line for predicting $y$ from $x$ minimises the vertical residuals. The one for predicting $x$ from $y$ minimises the horizontal residuals, and is a different line, except when $R^2=1$. The product of the two slopes equals $R^2$.
 :::
 
 ::: errore Extending the line beyond the data
@@ -188,17 +188,17 @@ A child grows by about $6$ centimetres a year between the ages of four and ten. 
 ## Exercises {#esercizi}
 
 ::: esercizio Using the line [base]
-A regression line is $y=4+1.5x$, found with $x$ between $0$ and $20$. Predict $y$ for $x=8$ and calculate the deviation if the observed value is $15.2$.
+A regression line is $y=4+1.5x$, found with $x$ between $0$ and $20$. Predict $y$ for $x=8$ and calculate the residual if the observed value is $15.2$.
 >>> soluzione
 **The prediction.** $4+12=16$.
 ---
-**The deviation.** $15.2-16=-0.8$: the data point lies below the line. The point $x=8$ is inside the interval, so the prediction is legitimate.
+**The residual.** $15.2-16=-0.8$: the data point lies below the line. The point $x=8$ is inside the interval, so the prediction is legitimate.
 :::
 
 ::: esercizio From the means to the line [base]
 For the points $(2,1)$, $(4,4)$, $(6,4)$, $(8,7)$ find the line with the formula of the means.
 >>> soluzione
-**The means.** $\bar x=5$, $\bar y=4$. Deviations from them: $(-3,-1,1,3)$ and $(-3,0,0,3)$.
+**The means.** $\bar x=5$, $\bar y=4$. Residuals from them: $(-3,-1,1,3)$ and $(-3,0,0,3)$.
 ---
 **The slope.** $m=\tfrac{9+0+0+9}{9+1+1+9}=\tfrac{18}{20}=0.9$.
 ---
@@ -208,7 +208,7 @@ For the points $(2,1)$, $(4,4)$, $(6,4)$, $(8,7)$ find the line with the formula
 ::: esercizio The coefficient of determination [medio]
 Calculate $R^2$ for the previous exercise in two ways.
 >>> soluzione
-**With the deviations.** Predicted values: $1.3$; $3.1$; $4.9$; $6.7$. Deviations: $-0.3$; $0.9$; $-0.9$; $0.3$. $S_{\text{res}}=1.8$, $S_{\text{tot}}=18$, so $R^2=0.9$.
+**With the residuals.** Predicted values: $1.3$; $3.1$; $4.9$; $6.7$. Residuals: $-0.3$; $0.9$; $-0.9$; $0.3$. $S_{\text{res}}=1.8$, $S_{\text{tot}}=18$, so $R^2=0.9$.
 ---
 **With the cosine.** $\tfrac{18^2}{20\cdot 18}=0.9$.
 :::
@@ -220,7 +220,7 @@ A line $y=q+mx$ links the height $x$ in centimetres to the mass $y$ in kilograms
 ---
 **The coefficients.** $q$ stays the same, the slope is multiplied by $100$.
 ---
-**The quality.** The column space is the same, and so are the projection, the deviations and $R^2$. A large slope depends on the units, and by itself says little about the strength of the link.
+**The quality.** The column space is the same, and so are the projection, the residuals and $R^2$. A large slope depends on the units, and by itself says little about the strength of the link.
 :::
 
 ::: esercizio Where to place six measurements [avanzato]
@@ -238,7 +238,7 @@ Six measurements can be made with $x$ between $0$ and $10$. Compare the uncertai
 ## Did you get it? {#domande}
 
 ::: domanda The point in the centre
-An anomalous data point has abscissa equal to the mean $\bar x$. What effect does it have on the slope?
+An anomalous data point has x-coordinate equal to the mean $\bar x$. What effect does it have on the slope?
 (x) None. | Its weight in the formula is $(x_i-\bar x)^2=0$. It shifts the line vertically.
 ( ) The greatest, because it lies at the most important point. | The influence grows with the distance from the centre, which here is zero.
 ( ) It depends on how anomalous it is. | Multiplying by a zero weight, any anomaly disappears from the slope.
@@ -246,13 +246,13 @@ An anomalous data point has abscissa equal to the mean $\bar x$. What effect doe
 
 ::: domanda A perfect $R^2$
 A polynomial of degree $9$ built on ten points has $R^2=1$. What do we deduce?
-( ) That it describes the phenomenon perfectly. | Any group of ten points with different abscissas would give the same result, even numbers chosen at random.
+( ) That it describes the phenomenon perfectly. | Any group of ten points with different x-coordinates would give the same result, even numbers chosen at random.
 (x) Nothing about the phenomenon. | Ten unknowns always pass through ten points. The judgement requires data that the model did not know.
 ( ) That the data are free of errors. | The errors have been absorbed by the curve together with everything else.
 :::
 
-::: domanda Deviations in the shape of a smile
-The deviations of a line are $+3,0,-1,-2,-2,-1,0,+3$, in the order of the $x$ values. What do they suggest?
+::: domanda Residuals in the shape of a smile
+The residuals of a line are $+3,0,-1,-2,-2,-1,0,+3$, in the order of the $x$ values. What do they suggest?
 ( ) That the line is good, because the sum is zero. | The sum is zero for every regression line with an intercept.
 ( ) That the first value should be removed. | It is among the largest, and is part of a regular pattern shared by all.
 (x) That a curved term is needed. | The signs change in an orderly way: at the sides the data lie above, in the centre below. Adding $x^2$ would capture the pattern.
@@ -263,7 +263,7 @@ The deviations of a line are $+3,0,-1,-2,-2,-1,0,+3$, in the order of the $x$ va
 ::: sintesi What to take away
 - The line passes through the point of the means, and the slope is decided above all by the data far from it.
 - $R^2$ measures how much spread the line explains, and is silent about causes and the shape of the relation.
-- The deviations should be looked at in order: a regular pattern calls for another model.
+- The residuals should be looked at in order: a regular pattern calls for another model.
 - An anomalous value is checked, discussed, and only then decided upon.
 - A model is judged on data it has not seen.
 :::

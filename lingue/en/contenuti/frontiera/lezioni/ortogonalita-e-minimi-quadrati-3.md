@@ -30,29 +30,29 @@ The analogy has two limits.
 ## The guided experiment {#esperimento}
 
 ::: previsione Which line wins
-For the points $(1,1)$, $(2,3)$, $(3,2)$, $(4,5)$, which line minimises the sum of the squared vertical deviations?
+For the points $(1,1)$, $(2,3)$, $(3,2)$, $(4,5)$, which line minimises the sum of the squared vertical residuals?
 ( ) $y=\tfrac43x-\tfrac13$, which passes through the first and last points.
 (x) $y=1.1x$
 ( ) $y=x$
 ( ) $y=2.75$, the mean of the values.
 >>> esito
-With $q=0$ and $m=1.1$ the deviations are $-0.1$; $0.8$; $-1.3$; $0.6$, and the sum of the squares is $2.7$. The line through the extremes gives about $3.33$, $y=x$ gives $3$, the mean gives $8.75$. The best line misses all four points, as almost always happens, because it satisfies the group.
+With $q=0$ and $m=1.1$ the residuals are $-0.1$; $0.8$; $-1.3$; $0.6$, and the sum of the squares is $2.7$. The line through the extremes gives about $3.33$, $y=x$ gives $3$, the mean gives $8.75$. The best line misses all four points, as almost always happens, because it satisfies the group.
 :::
 
 ::: laboratorio minimi
 {"punti":[[1,1],[2,3],[3,2],[4,5]],"retta":[2,0]}
 ---
-Adjust intercept and slope to reduce the area of the squares. Keep an eye on the two sums of the deviations, plain and weighted by $x$: they vanish together only for the best line.
+Adjust intercept and slope to reduce the area of the squares. Keep an eye on the two sums of the residuals, plain and weighted by $x$: they vanish together only for the best line.
 :::
 
-Those two zero sums are orthogonality seen in the data. The matrix of the system has columns $(1,1,1,1)$ and $(1,2,3,4)$. Saying that the sum of the deviations is zero means that the vector of the deviations is orthogonal to the first column; saying that the sum weighted by $x$ is zero means that it is orthogonal to the second. Two conditions, two unknowns: a square system, which has a solution.
+Those two zero sums are orthogonality seen in the data. The matrix of the system has columns $(1,1,1,1)$ and $(1,2,3,4)$. Saying that the sum of the residuals is zero means that the vector of the residuals is orthogonal to the first column; saying that the sum weighted by $x$ is zero means that it is orthogonal to the second. Two conditions, two unknowns: a square system, which has a solution.
 
 There is a second way of seeing the same figure. The two unknowns are the controls with which we move on a plane inside $\mathbb{R}^4$, and every line tried in the laboratory is a point of that plane. The total area of the squares is the squared distance between that point and the vector of the data, $(1,3,2,5)$. Looking for the best line and looking for the foot of a perpendicular are the same operation, told once in the plane of the graph and once in the space of the data.
 
 ## The formalism {#formalismo}
 
 ::: definizione Least squares solution
-Let $A$ be an $m\times n$ matrix. A vector $\hat{\vect{x}}$ is a **least squares solution** of $A\vect{x}=\vect{b}$ if it minimises $\lVert\vect{b}-A\vect{x}\rVert$. The vector $\vect{r}=\vect{b}-A\hat{\vect{x}}$ contains the **deviations**, or residuals.
+Let $A$ be an $m\times n$ matrix. A vector $\hat{\vect{x}}$ is a **least squares solution** of $A\vect{x}=\vect{b}$ if it minimises $\lVert\vect{b}-A\vect{x}\rVert$. The vector $\vect{r}=\vect{b}-A\hat{\vect{x}}$ contains the **residuals**.
 :::
 
 ::: legge Normal equations
@@ -67,7 +67,7 @@ $$\begin{pmatrix}\parte{n}{n}&\sum x_i\\\sum x_i&\sum x_i^2\end{pmatrix}\begin{p
 [n] $n$ : the number of points
 [q] $q$ : the intercept, unknown
 [m] $m$ : the slope, unknown
-[r] $r_i=y_i-q-mx_i$ : the vertical deviation of point $i$
+[r] $r_i=y_i-q-mx_i$ : the vertical residual of point $i$
 :::
 
 **Gram-Schmidt.** Given independent $\vect{a}_1,\dots,\vect{a}_n$, we set $\vect{v}_1=\vect{a}_1$ and, for $k=2,\dots,n$,
@@ -106,7 +106,7 @@ Find $q$ and $m$ for the points of the problem.
 
 **The system.** $4q+10m=11$ and $10q+30m=33$. Multiplying the first by $3$ and subtracting: $2q=0$.
 
-**The result.** $q=0$, $m=1.1$. The deviations $-0.1$; $0.8$; $-1.3$; $0.6$ add up to $0$, and weighted by $x$ they give $-0.1+1.6-3.9+2.4=0$.
+**The result.** $q=0$, $m=1.1$. The residuals $-0.1$; $0.8$; $-1.3$; $0.6$ add up to $0$, and weighted by $x$ they give $-0.1+1.6-3.9+2.4=0$.
 :::
 
 ::: esempio Straightening three vectors
@@ -128,7 +128,7 @@ Find the best $y=a+cx^2$ for $x=-2,-1,0,1,2$ and $y=9,3,1,2,10$.
 
 **The normal equations.** $5a+10c=25$ and $10a+34c=36+3+0+2+40=81$.
 
-**The solution.** Subtracting twice the first: $14c=31$, $c\approx 2.21$ and $a=5-2c\approx 0.57$. The deviations, about $-0.43$; $0.21$; $0.43$; $-0.79$; $0.57$, have mixed signs: the chosen form is suitable.
+**The solution.** Subtracting twice the first: $14c=31$, $c\approx 2.21$ and $a=5-2c\approx 0.57$. The residuals, about $-0.43$; $0.21$; $0.43$; $-0.79$; $0.57$, have mixed signs: the chosen form is suitable.
 :::
 
 ::: esempio A tide with only two extra unknowns
@@ -138,7 +138,7 @@ The water level in a harbour is read every three hours: $2.0$; $3.4$; $4.0$; $2.
 
 **The projections.** $a=\tfrac{12}{4}=3$; $b=\tfrac{2.0-4.0}{2}=-1$; $c=\tfrac{3.4-2.6}{2}=0.4$.
 
-**The deviations.** The values of the model are $2$; $3.4$; $4$; $2.6$: they coincide with the readings. Three unknowns for four data leave a single possibility of disagreement, which here is zero. With readings taken for many days the deviations would tell what the model neglects, such as the wind and the cycle of the Moon.
+**The residuals.** The values of the model are $2$; $3.4$; $4$; $2.6$: they coincide with the readings. Three unknowns for four data leave a single possibility of disagreement, which here is zero. With readings taken for many days the residuals would tell what the model neglects, such as the wind and the cycle of the Moon.
 
 **The choice of the instants.** The columns turned out orthogonal because the readings were evenly spread over the cycle. A well designed experiment simplifies the algebra that will come later.
 :::
@@ -190,7 +190,7 @@ In Gram-Schmidt we subtract the projections onto the already straightened $\vect
 :::
 
 ::: errore Making a model linear without thinking
-For $y=ae^{kx}$ one often moves to logarithms, $\ln y=\ln a+kx$. The calculation becomes linear, and the deviations being minimised are those of the logarithms: the small values of $y$ acquire great weight.
+For $y=ae^{kx}$ one often moves to logarithms, $\ln y=\ln a+kx$. The calculation becomes linear, and the residuals being minimised are those of the logarithms: the small values of $y$ acquire great weight.
 :::
 
 ## Exercises {#esercizi}
@@ -202,7 +202,7 @@ Find the least squares line for $(0,1)$, $(1,2)$, $(2,6)$.
 ---
 **The system.** $3q+3m=9$ and $3q+5m=14$: $2m=5$.
 ---
-**The line.** $m=2.5$, $q=0.5$. Deviations: $0.5$; $-1$; $0.5$.
+**The line.** $m=2.5$, $q=0.5$. Residuals: $0.5$; $-1$; $0.5$.
 :::
 
 ::: esercizio Straightening two vectors [base]
@@ -222,7 +222,7 @@ Find the least squares solution of $x=1$, $y=2$, $x+y=6$.
 ---
 **The solution.** $2x+y=7$, $x+2y=8$: $x=2$, $y=3$.
 ---
-**The deviations.** $(-1,-1,1)$. The three equations share the disagreement in equal parts: the expected sum was $3$, the measured one $6$.
+**The residuals.** $(-1,-1,1)$. The three equations share the disagreement in equal parts: the expected sum was $3$, the measured one $6$.
 :::
 
 ::: esercizio The line passes through the centroid [medio]
@@ -249,8 +249,8 @@ Let $A$ have independent columns. Write the matrix $\Pi$ that takes $\vect{b}$ t
 
 ## Did you get it? {#domande}
 
-::: domanda What the deviations say
-The vector of the deviations of a least squares solution is always:
+::: domanda What the residuals say
+The vector of the residuals of a least squares solution is always:
 ( ) Zero. | It is so only when the system has an exact solution.
 (x) Orthogonal to every column of $A$. | It is the content of the normal equations, $A^{\mathsf T}\vect{r}=\vect{0}$.
 ( ) Orthogonal to $\vect{b}$. | $\vect{r}\cdot\vect{b}=\lVert\vect{r}\rVert^2$, zero only if $\vect{r}=\vect{0}$.
@@ -267,7 +267,7 @@ In a model two columns of $A$ coincide. What happens to the least squares soluti
 For which model can the normal equations in the unknowns $a$ and $b$ be written directly?
 (x) $y=a\sin x+b\ln x$ | The unknowns multiply known functions: the columns are $\sin x_i$ and $\ln x_i$.
 ( ) $y=a\sin(bx)$ | $b$ is inside the sine, and doubling it does not double anything.
-( ) $y=\dfrac{a}{x+b}$ | $b$ is in the denominator. We can rewrite $xy=a-by$, which however minimises other deviations.
+( ) $y=\dfrac{a}{x+b}$ | $b$ is in the denominator. We can rewrite $xy=a-by$, which however minimises other residuals.
 :::
 
 ## Summary and links {#sintesi}

@@ -42,7 +42,7 @@ The inverse is $\begin{pmatrix}-8&10\\10&-12\end{pmatrix}$, so the variation is 
 ::: laboratorio trasformazioni
 {"vista":"assi","matrice":[[3,2.5],[2.5,2]],"angolo":25}
 ---
-The ellipse is almost a segment. Find the pair with perpendicular images and read the two singular values: their ratio measures how dangerous the way back is.
+The ellipse is almost a segment. Find the pair with perpendicular images, with the help of the “Go to the right pair” button because one degree of error is enough to lose it, and read the two singular values: their ratio measures how dangerous the way back is.
 :::
 
 The values are about $5.05$ and $0.05$, with ratio $102$. The two lines of the system have slopes $-1.2$ and $-1.25$, almost equal: they cross at one point, and a small shift of one of them is enough for the crossing to slide far away. The determinant equals $-0.25$, a number of harmless appearance that hides the danger. The ratio between the singular values reveals it.
@@ -126,7 +126,7 @@ For the system of the experiment, with the value $5.51$, compare the exact solut
 
 **With one layer.** $\vect{v}_1\approx(0.773;\;0.634)$, $\sigma_1\approx 5.05$. Since the matrix is symmetric with a dominant positive eigenvalue, $\vect{u}_1=\vect{v}_1$, and $\vect{u}_1\cdot\vect{b}\approx 7.11$. The solution is $\tfrac{7.11}{5.05}\vect{v}_1\approx(1.09;\;0.89)$.
 
-**The balance.** The deviation in the equations is about one hundredth, as much as the uncertainty of the data. The truncated solution changes by one thousandth going from $5.5$ to $5.51$, the exact one by a tenth. We have exchanged a large, unpredictable imprecision for a small and certain one.
+**The balance.** The residual in the equations is about one hundredth, as much as the uncertainty of the data. The truncated solution changes by one thousandth going from $5.5$ to $5.51$, the exact one by a tenth. We have exchanged a large, unpredictable imprecision for a small and certain one.
 :::
 
 ```python A figure rebuilt layer by layer

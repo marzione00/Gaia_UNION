@@ -36,7 +36,7 @@ Per i punti $(1,1)$, $(2,3)$, $(3,2)$, $(4,5)$, quale retta rende minima la somm
 ( ) $y=x$
 ( ) $y=2{,}75$, la media dei valori.
 >>> esito
-Con $q=0$ e $m=1{,}1$ gli scarti sono $-0{,}1$; $0{,}8$; $-1{,}3$; $0{,}6$, e la somma dei quadrati è $2{,}7$. La retta per gli estremi dà circa $3{,}33$, $y=x$ dà $3$, la media dà $8{,}75$. La retta migliore manca tutti e quattro i punti, come accade quasi sempre, perché accontenta l'insieme.
+Con $q=0$ e $m=1{,}1$ gli scarti sono $-0{,}1$; $0{,}8$; $-1{,}3$; $0{,}6$, e la somma dei quadrati è $2{,}7$. La retta per gli estremi dà circa $3{,}22$, $y=x$ dà $3$, la media dà $8{,}75$. La retta migliore manca tutti e quattro i punti, come accade quasi sempre, perché accontenta l'insieme.
 :::
 
 ::: laboratorio minimi

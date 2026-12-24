@@ -222,7 +222,7 @@ Show that $\det\begin{pmatrix}1&a&a^2\\1&b&b^2\\1&c&c^2\end{pmatrix}=(b-a)(c-a)(
 ---
 **The last move.** Subtracting the second from the third: $(0,0,c-b)$. The matrix is triangular, with $1$, $1$, $c-b$ on the diagonal.
 ---
-**The meaning.** The determinant vanishes when two of the three numbers coincide. It is the matrix of the system that looks for a parabola through three points: with different abscissas the solution is unique, as in the lesson [Networks, reactions and curves](unit:sistemi-lineari-4#dimostrazione).
+**The meaning.** The determinant vanishes when two of the three numbers coincide. It is the matrix of the system that looks for a parabola through three points: with different x-coordinates the solution is unique, as in the lesson [Networks, reactions and curves](unit:sistemi-lineari-4#dimostrazione).
 :::
 
 ## Did you get it? {#domande}

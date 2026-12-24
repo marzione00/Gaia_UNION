@@ -1,14 +1,18 @@
 #!/usr/bin/env python3
-"""Collaudo della frontiera (3.4.0): l'ammasso e le mappe delle galassie, i sei laboratori, le sedici lezioni campione e la
-pagina che elenca tutto, nelle due lingue, sullo schermo largo e sul telefono, dalla versione leggera e dal sito 3D. GAIA_URL cambia indirizzo,
-GAIA_BROWSER cambia motore; con webkit o firefox si salta la parte 3D."""
-import asyncio, os, re, sys
+"""Collaudo della frontiera: l'ammasso e le mappe delle galassie, i laboratori, tutte le lezioni del registro e la pagina
+che le elenca, nelle due lingue, sullo schermo largo e sul telefono, dalla versione leggera e dal sito 3D. GAIA_URL cambia
+indirizzo, GAIA_BROWSER cambia motore (con webkit o firefox si salta la parte 3D), GAIA_STAZIONI limita le stazioni lette
+(per esempio GAIA_STAZIONI=sistemi-lineari,qubit) e GAIA_PARTI le parti eseguite: giri, lezioni, sito, ammasso."""
+import asyncio, json, os, re, sys
 from pathlib import Path
 from playwright.async_api import async_playwright
 BASE = os.environ.get('GAIA_URL', 'http://127.0.0.1:8137').rstrip('/')
 MOTORE = os.environ.get('GAIA_BROWSER', 'chromium')
 SCATTI = Path(os.environ.get('GAIA_SCATTI', '/tmp/frontiera')); SCATTI.mkdir(parents=True, exist_ok=True)
 esiti = []
+REGISTRO = json.loads((Path(__file__).resolve().parent.parent / 'content/frontiera/index.json').read_text())
+PRONTE = [s['id'] for g in REGISTRO['galassie'] for k in g['settori'] for s in k['stazioni'] if s['lezioni']]
+LABORATORI, LEZIONI = 9, 4 * len(PRONTE)
 STAZIONI = {'matematica': (40, 5), 'informatica': (24, 4), 'dati': (20, 3), 'quantum': (24, 6), 'cybersecurity': (20, 5)}
 # Parole comuni dell'italiano che l'inglese non ha: se una compare nell'edizione inglese, manca una traduzione.
 ITALIANO = re.compile(r"\b(della|delle|degli|dello|sulla|nella|alla|che|sono|una|perché|può|più|con|per|non(?!-)|gli|stato|parola|passo|dopo|primo|porta|filo|vettore|matrice|autovettore|lezione|laboratorio|esercizio|soluzione|pari|dispari|destra|sinistra|ferma|riporto|scorri|torna|cerca|segna|fine|inizio|chiamate|pila|albero|nessuno|legge|scrive)\b", re.I)
@@ -41,7 +45,7 @@ async def giro(b, nome, vista, lingua):
 
     async def ultimo(): await pg.locator('.lab-freccia').nth(4).click(); await pg.wait_for_timeout(60)
     await pg.goto(URL + '#/frontiera'); await pg.reload(); await pg.wait_for_selector('.fr-galassie li')
-    check(f'{nome}: la pagina elenca sei laboratori, cinque galassie e le lezioni di quattro stazioni', await pg.evaluate("[document.querySelectorAll('[data-va^=\"lab:\"]').length,document.querySelectorAll('.fr-galassie li').length,document.querySelectorAll('[data-va^=\"lezione:\"]').length].join()") == '6,5,16')
+    check(f'{nome}: la pagina elenca {LABORATORI} laboratori, cinque galassie e {LEZIONI} lezioni', await pg.evaluate("[document.querySelectorAll('[data-va^=\"lab:\"]').length,document.querySelectorAll('.fr-galassie li').length,document.querySelectorAll('[data-va^=\"lezione:\"]').length].join()") == f'{LABORATORI},5,{LEZIONI}')
     await comune('indice'); await pg.screenshot(path=SCATTI / f'{nome}-indice.png')
     # Le mappe disegnate: ogni galassia ha tutte le sue stazioni, e una stazione accesa porta alle sue lezioni.
     for g, quante in STAZIONI.items():
@@ -109,6 +113,16 @@ async def giro(b, nome, vista, lingua):
     check(f'{nome}: la misura ripetuta lungo x conferma il primo esito', await pg.evaluate(barre) == uno and ('|+⟩100%' in uno or '|−⟩100%' in uno) and '5' in await pg.locator('.lab-bloch .lab-lato > .lab-legenda').text_content(), uno); testi.append(await pg.evaluate(TESTO))
     await pg.locator('.lab-bloch button', has_text=T('Prepara di nuovo', 'Prepare the state')).click(); check(f'{nome}: lo stato si riprepara', '|0⟩85.4%' in await pg.evaluate(barre))
     await pg.locator('.lab-corsa input').first.fill('90'); await pg.locator('.lab-corsa input').last.fill('90'); check(f'{nome}: con θ e φ a 90° lo stato è |i⟩', '|i⟩100%' in await pg.evaluate(barre), await pg.evaluate(barre)); await pg.screenshot(path=SCATTI / f'{nome}-bloch.png')
+    # Eliminazione di Gauss: una mossa scelta a mano, un moltiplicatore scritto male, l'algoritmo fino in fondo, il ritorno.
+    await apri('gauss'); await comune('gauss'); k = pg.locator('.lab-comandi input[type=text]'); applica = pg.locator('.lab-comandi button.lab-forte')
+    await k.fill('mezzo'); await applica.click(); a = await pg.locator('.lab-avviso').text_content(); check(f'{nome}: un moltiplicatore che non è un numero è spiegato', '−3/2' in a, a); testi.append(a)
+    await k.fill('-1/2'); await applica.click(); check(f'{nome}: R2 − ½ R1 porta il sistema a gradini', await pg.locator('.lab-mosse li').count() == 1 and await pg.locator('.lab-esito.si').count() == 1, await esito()); testi.append(await esito())
+    await pg.locator('.lab-gauss button', has_text=T('Fino in fondo', 'All the way')).click(); e = await esito(); check(f'{nome}: la forma ridotta dà x = 2, y = 1', 'x = 2, y = 1' in e, e); testi.append(e)
+    for v in ['scambia', 'scala', 'somma']: await pg.locator('.lab-comandi select').first.select_option(v); testi.append(await pg.evaluate(TESTO))
+    await pg.locator('.lab-gauss button', has_text=T('Ricomincia', 'Start again')).click(); check(f'{nome}: si torna al sistema di partenza', await pg.locator('.lab-mosse li').count() == 0); await pg.screenshot(path=SCATTI / f'{nome}-gauss.png')
+    # Trasformazioni e minimi quadrati, come si aprono dalla pagina dei laboratori.
+    await apri('trasformazioni'); await comune('trasformazioni'); await pg.screenshot(path=SCATTI / f'{nome}-trasformazioni.png')
+    await apri('minimi'); await comune('minimi'); testi.append(await esito()); await pg.locator('.lab-minimi button', has_text=T('Metti la retta migliore', 'Place the best line')).click(); e = await esito(); z = await pg.evaluate("[...document.querySelectorAll('.lab-somme dd')].map(x=>x.textContent).join()"); check(f'{nome}: la retta migliore annulla le due somme degli scarti', await pg.locator('.lab-esito.si').count() == 1 and z.replace('.', ',').split(',')[-2:] == ['0', '0'], [e, z]); testi.append(e); await pg.screenshot(path=SCATTI / f'{nome}-minimi.png')
     # La lezione: formule, previsione, simboli legati alla figura, svolgimento a passi, domande, livelli.
     await pg.goto(URL + '#/frontiera?lezione=autovalori-1'); await pg.reload(); await pg.wait_for_selector('.libro[data-formule=pronte]', timeout=90000)
     check(f'{nome}: le formule della lezione sono composte senza errori', await pg.evaluate("document.querySelectorAll('.libro-capitolo mjx-container').length>150&&!document.querySelector('mjx-merror,[data-mjx-error]')"))
@@ -136,10 +150,11 @@ PAROLE = lambda t: sorted({m.group(0) for m in ITALIANO.finditer(t)} - {'per', '
 
 
 async def lezioni(b, lingua):
-    """Le sedici lezioni sul telefono: formule senza errori, nessuno scorrimento di lato con tutto aperto, laboratori accesi, codice."""
-    en = lingua == 'en'; ctx = await b.new_context(viewport={'width': 390, 'height': 844}, has_touch=True); pg = await ctx.new_page(); errori = []
+    """Le lezioni sul telefono: formule senza errori, nessuno scorrimento di lato con tutto aperto, laboratori accesi, codice."""
+    en = lingua == 'en'; T = lambda it, inglese: inglese if en else it; ctx = await b.new_context(viewport={'width': 390, 'height': 844}, has_touch=True); pg = await ctx.new_page(); errori = []
     pg.on('pageerror', lambda e: errori.append(str(e))); pg.on('console', lambda m: errori.append(m.text) if m.type in ('error', 'warning') else None)
-    for st in ['autovalori', 'ricorsione', 'automi', 'qubit']:
+    scelte = os.environ.get('GAIA_STAZIONI'); elenco = [s for s in PRONTE if not scelte or s in scelte.split(',')]
+    for st in elenco:
         for k in range(1, 5):
             l = f'{st}-{k}'; await pg.goto(BASE + ('/en' if en else '') + f'/leggera.html#/frontiera?lezione={l}'); await pg.reload(); await pg.wait_for_selector('.libro[data-formule=pronte]', timeout=120000)
             await pg.evaluate("document.querySelector('[data-livello=approfondisci]').click();document.querySelectorAll('.libro-capitolo details').forEach(d=>{d.open=true;const b=d.querySelector('[data-azione=passo]');while(b&&!b.hidden)b.click()});document.querySelectorAll('.libro-capitolo [data-domanda],.libro-capitolo [data-previsione]').forEach(d=>d.querySelectorAll('button').forEach(b=>b.click()))")
@@ -149,8 +164,10 @@ async def lezioni(b, lingua):
             fuori = await pg.evaluate("[...document.querySelectorAll('.libro-capitolo mjx-container')].filter(c=>{const r=c.getBoundingClientRect(),q=c.closest('.libro-formula,.libro-formula-lunga,table,.lab,.libro-tabella,svg');return r.width&&!q&&r.right>innerWidth-8}).length")
             check(f'{l} {lingua}: formule, larghezza, nomi e {n} laboratori', not await pg.locator('mjx-merror,[data-mjx-error],.lab-guasto').count() and await pg.evaluate(LARGO) and not x and not fuori and '$' not in t, [x, fuori, await pg.evaluate(LARGO), t[max(0, t.find('$') - 60):][:120] if '$' in t else ''])
             if en: check(f'{l}: nessuna parola italiana', not PAROLE(t), PAROLE(t))
+            tasto = {'ortogonalita-e-minimi-quadrati-1': T('Vai alla proiezione', 'Go to the projection'), 'decomposizione-ai-valori-singolari-4': T('Vai alla coppia giusta', 'Go to the right pair')}.get(l)
+            if tasto: await pg.locator('.fr-lab .lab button', has_text=tasto).first.click(); await pg.wait_for_timeout(200); check(f'{l} {lingua}: il pulsante porta alla posizione giusta', await pg.locator('.fr-lab .lab-esito.si').count() >= 1)
             if st == 'ricorsione': check(f'{l} {lingua}: il codice porta titolo, uscita e pulsante', await pg.evaluate("[...document.querySelectorAll('.fr-codice')].length>=1&&[...document.querySelectorAll('.fr-codice')].every(f=>f.querySelector('.fr-uscita')&&f.querySelector('[data-azione=copia]')&&f.querySelector('b,i,em,span'))"))
-    await pg.evaluate("document.querySelector('.fr-accanto a,.fr-accanto button').click()"); await pg.wait_for_function("location.hash.includes('qubit-3')", timeout=8000); check(f'{lingua}: dalla quarta lezione si passa alla terza', True)
+    await pg.evaluate("document.querySelector('.fr-accanto a,.fr-accanto button').click()"); await pg.wait_for_function("x=>location.hash.includes(x)", arg=elenco[-1] + '-3', timeout=8000); check(f'{lingua}: dalla quarta lezione si passa alla terza', True)
     check(f'lezioni {lingua}: nessun errore', not errori, errori); await ctx.close()
 
 
@@ -188,7 +205,7 @@ async def galassie(b, lingua, vista):
     check(f'{nome}: Esc risale di un livello alla volta', luoghi == ['/frontiera?lezione=qubit-1', '/frontiera?galassia=quantum&stazione=qubit', '/frontiera?galassia=quantum', '/frontiera', '/galaxy'], luoghi)
     # Tre tocchi al massimo: la frontiera riapre l'ultima galassia, e da lì l'elenco porta a ogni lezione.
     await pg.evaluate("GAIA.apriFrontiera&&GAIA.atlas.open('welcome')"); await premi('atlas-welcome-frontier'); await ferma(); check(f'{nome}: la frontiera riapre l’ultima galassia visitata', pg.url.endswith('galassia=quantum'), pg.url)
-    await pg.locator('.fr-elenco').click(); await pg.wait_for_selector('.fr-galassie li'); check(f'{nome}: ingresso, elenco, lezione: tre tocchi', await pg.locator('[data-va^="lezione:"]').count() == 16); await pg.locator('.fr-galassie button').nth(1).click(); await ferma()
+    await pg.locator('.fr-elenco').click(); await pg.wait_for_selector('.fr-galassie li'); check(f'{nome}: ingresso, elenco, lezione: tre tocchi', await pg.locator('[data-va^="lezione:"]').count() == LEZIONI); await pg.locator('.fr-galassie button').nth(1).click(); await ferma()
     # Tutte le mappe: ogni stazione dentro il riquadro libero, raggiungibile col puntatore.
     for g, quante in STAZIONI.items():
         await pg.evaluate("g=>GAIA.apriFrontiera({galassia:g})", g); await pg.wait_for_function("g=>GAIA.ammasso.scelta===g", arg=g); await ferma()
@@ -208,12 +225,15 @@ async def galassie(b, lingua, vista):
 async def main():
     async with async_playwright() as p:
         b = await getattr(p, MOTORE).launch(args=['--no-sandbox', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] if MOTORE == 'chromium' else [])
-        for lingua in ('it', 'en'):
-            await giro(b, f'largo {lingua}', {'width': 1366, 'height': 900}, lingua); await giro(b, f'telefono {lingua}', {'width': 390, 'height': 844}, lingua)
-        for lingua in ('it', 'en'): await lezioni(b, lingua)
-        if MOTORE == 'chromium':
+        parti = (os.environ.get('GAIA_PARTI') or 'giri,lezioni,sito,ammasso').split(',')
+        if 'giri' in parti:
+            for lingua in ('it', 'en'):
+                await giro(b, f'largo {lingua}', {'width': 1366, 'height': 900}, lingua); await giro(b, f'telefono {lingua}', {'width': 390, 'height': 844}, lingua)
+        if 'lezioni' in parti:
+            for lingua in ('it', 'en'): await lezioni(b, lingua)
+        if MOTORE == 'chromium' and 'sito' in parti:
             for lingua in ('it', 'en'): await tre(b, lingua)
-            await galassie(b, 'it', {'width': 1366, 'height': 768}); await galassie(b, 'en', {'width': 390, 'height': 844})
+        if MOTORE == 'chromium' and 'ammasso' in parti: await galassie(b, 'it', {'width': 1366, 'height': 768}); await galassie(b, 'en', {'width': 390, 'height': 844})
         await b.close()
     print(f'{sum(esiti)}/{len(esiti)}'); sys.exit(0 if all(esiti) else 1)
 

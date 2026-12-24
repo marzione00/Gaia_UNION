@@ -65,7 +65,7 @@ $$\parte{e}{x_4}+\parte{s}{400}=\parte{u}{x_1}$$
 [e] $x_4$ : the cars reaching the first crossroads from the inner street
 [s] $400$ : the cars entering from outside, counted by the sensor
 [u] $x_1$ : the cars leaving the crossroads towards the second
-[g] giro : the flow that travels the whole ring and escapes every balance
+[g] loop : the flow that travels the whole ring and escapes every balance
 :::
 
 Other problems lead to the same type of system by different routes. The table gathers the three we shall use.
@@ -85,12 +85,12 @@ Recognising which quantities are unknown is often the decisive step: a problem c
 ## The proofs {#dimostrazione}
 
 ::: legge The polynomial through $n+1$ points is unique
-Given $n+1$ points with all different abscissas, there is one and only one polynomial of degree at most $n$ passing through all of them.
+Given $n+1$ points with all different x-coordinates, there is one and only one polynomial of degree at most $n$ passing through all of them.
 :::
 
 **Proof.** The system has $n+1$ equations and $n+1$ unknowns. Consider the associated homogeneous system: it asks for a polynomial of degree at most $n$ that equals zero at $n+1$ different points. A non-zero polynomial of degree at most $n$ has at most $n$ roots, so the only solution is the zero polynomial.
 
-The homogeneous system thus has no free parameters, and the rank of the matrix is $n+1$, the number of rows. With a pivot in every row the column of constant terms has no pivot, and the system has a solution, a unique one, for any choice of the ordinates. $\square$
+The homogeneous system thus has no free parameters, and the rank of the matrix is $n+1$, the number of rows. With a pivot in every row the column of constant terms has no pivot, and the system has a solution, a unique one, for any choice of the y-coordinates. $\square$
 
 The argument is instructive because it avoids any calculation on the matrix: knowing how many roots a polynomial can have tells how many solutions the system has.
 
@@ -215,7 +215,7 @@ We look for $A$ and $B$ such that $A\sin t+B\cos t$ takes two given values at tw
 ::: domanda Too many points
 We want a parabola through five points chosen at random. What should we expect?
 ( ) Infinitely many parabolas. | The unknowns are three and the conditions five: there are plenty of conditions and no freedom.
-( ) One parabola, because there is always one through different points. | This holds for three points with different abscissas. Each additional point adds a row that usually contradicts the others.
+( ) One parabola, because there is always one through different points. | This holds for three points with different x-coordinates. Each additional point adds a row that usually contradicts the others.
 (x) None, barring coincidences. | The system has five rows and three columns: the two extra rows reduce to zero only if the points already lie on a parabola.
 :::
 

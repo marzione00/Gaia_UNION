@@ -12,7 +12,7 @@ approfondisci: dimostrazione
 Un escursionista nella nebbia sente che il terreno sotto i piedi è orizzontale. Potrebbe essere in cima a una collina, in fondo a una valle, oppure su un valico, dove si sale da due parti e si scende dalle altre due. La pendenza è nulla in tutti e tre i casi. Quale informazione permette di distinguerli?
 :::
 
-La risposta sta nella curvatura, che può essere diversa in ogni direzione. Vicino a un punto fermo la quota si comporta come una funzione di secondo grado, $ax^2+2bxy+cy^2$, e i tre numeri $a,b,c$ si raccolgono in una matrice simmetrica. Studiare quella matrice significa sapere se una struttura è stabile, se un punto è un minimo dei costi, se una nuvola di dati è allungata, e in quale direzione.
+La risposta sta nella curvatura, che può essere diversa in ogni direzione. Vicino a un punto in cui il terreno è orizzontale la quota si comporta come una funzione di secondo grado, $ax^2+2bxy+cy^2$, e i tre numeri $a,b,c$ si raccolgono in una matrice simmetrica. Studiare quella matrice significa sapere se una struttura è stabile, se un punto è un minimo dei costi, se una nuvola di dati è allungata, e in quale direzione.
 
 ## L'idea in parole {#idea}
 
@@ -80,10 +80,10 @@ Il determinante $ac-b^2$ mette a confronto i due termini puri con quello misto: 
 
 La simmetria della matrice è una scelta di comodo e ha conseguenze profonde. Il polinomio $x^2+4xy+y^2$ si potrebbe scrivere anche con $4$ in un posto e $0$ nell'altro, e i valori della forma sarebbero gli stessi. Dividendo il termine misto in due parti uguali si ottiene l'unica matrice simmetrica, ed è quella che possiede assi perpendicolari. La prossima lezione dimostra che accade sempre.
 
-Il collegamento con l'escursionista passa per le derivate. Vicino a un punto fermo di una funzione $f(x,y)$, spostandosi di $(h,k)$ la quota varia di circa $\tfrac12\left(f_{xx}h^2+2f_{xy}hk+f_{yy}k^2\right)$. La matrice delle derivate seconde, detta **hessiana**, è simmetrica, e la forma quadratica che le corrisponde decide se il punto è un minimo, un massimo o una sella.
+Il collegamento con l'escursionista passa per le derivate. Vicino a un **punto stazionario** di una funzione $f(x,y)$, dove le due derivate parziali sono zero, spostandosi di $(h,k)$ la quota varia di circa $\tfrac12\left(f_{xx}h^2+2f_{xy}hk+f_{yy}k^2\right)$. La matrice delle derivate seconde, detta **hessiana**, è simmetrica, e la forma quadratica che le corrisponde decide se il punto è un minimo, un massimo o una sella.
 
 ::: approfondimento Selle ovunque, quando le variabili sono tante
-Una funzione di due variabili ha valli, colline e selle in proporzioni simili. Con mille variabili un punto fermo è un minimo soltanto se la superficie sale in mille direzioni perpendicolari. Se il segno di ciascuna fosse deciso lanciando una moneta, la probabilità sarebbe $2^{-1000}$: quasi tutti i punti fermi sarebbero selle. I problemi reali hanno più struttura di una moneta, e l'indicazione resta valida. Chi addestra una rete neurale, scendendo lungo la pendenza in uno spazio con milioni di dimensioni, rallenta di solito vicino a selle, e ne esce seguendo la direzione in cui la curvatura è negativa.
+Una funzione di due variabili ha valli, colline e selle in proporzioni simili. Con mille variabili un punto stazionario è un minimo soltanto se la superficie sale in mille direzioni perpendicolari. Se il segno di ciascuna fosse deciso lanciando una moneta, la probabilità sarebbe $2^{-1000}$: quasi tutti i punti fermi sarebbero selle. I problemi reali hanno più struttura di una moneta, e l'indicazione resta valida. Chi addestra una rete neurale, scendendo lungo la pendenza in uno spazio con milioni di dimensioni, rallenta di solito vicino a selle, e ne esce seguendo la direzione in cui la curvatura è negativa.
 :::
 
 ## Le dimostrazioni {#dimostrazione}
@@ -117,7 +117,7 @@ Classificare $q_1=2x^2+2xy+3y^2$, $q_2=-x^2+4xy-5y^2$, $q_3=x^2-6xy+9y^2$.
 ::: esempio Il costo più basso
 Il costo di produzione, in migliaia di euro, è $f(x,y)=x^2+xy+y^2-9x-6y+30$, con $x$ e $y$ quantità di due materie prime. Dove è minimo?
 
-**Il punto fermo.** $2x+y-9=0$ e $x+2y-6=0$: $x=4$, $y=1$.
+**Il punto stazionario.** $2x+y-9=0$ e $x+2y-6=0$: $x=4$, $y=1$.
 
 **La curvatura.** L'hessiana è $\begin{pmatrix}2&1\\1&2\end{pmatrix}$, con determinante $3$ e primo elemento positivo: è un minimo.
 
@@ -168,8 +168,8 @@ Scrivi la matrice di $q=x^2+2y^2+3z^2+4xy-2yz$.
 **La matrice.** $\begin{pmatrix}1&2&0\\2&2&-1\\0&-1&3\end{pmatrix}$.
 :::
 
-::: esercizio Punti fermi di una funzione [medio]
-Trova e classifica i punti fermi di $f(x,y)=x^3-3x+y^2$.
+::: esercizio Punti stazionari di una funzione [medio]
+Trova e classifica i punti stazionari di $f(x,y)=x^3-3x+y^2$.
 >>> soluzione
 **I punti.** $3x^2-3=0$ e $2y=0$: $(1,0)$ e $(-1,0)$.
 ---
@@ -229,7 +229,7 @@ $A$ è una matrice $2\times 2$ definita negativa. Che cosa si può dire di $\det
 - Una forma quadratica è $\vect{x}^{\mathsf T}A\vect{x}$ con $A$ simmetrica; il coefficiente di $xy$ si divide in due.
 - Valle, collina, sella, canale: definita positiva, definita negativa, indefinita, semidefinita.
 - In due variabili decidono $a$ e $ac-b^2$.
-- Nei punti fermi di una funzione decide l'hessiana.
+- Nei punti stazionari di una funzione decide l'hessiana.
 - Il controllo lungo gli assi può ingannare: contano le direzioni proprie della superficie.
 :::
 

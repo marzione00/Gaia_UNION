@@ -89,7 +89,7 @@ When the last row of the matrix differs from $(0,0,1)$, the third coordinate of 
 
 **The inverse.** We look for $L',\vect{t}'$ such that the composition with $M$ is the identity: $L'L=I$ and $L'\vect{t}+\vect{t}'=\vect{0}$. From the first $L'=L^{-1}$, from the second $\vect{t}'=-L^{-1}\vect{t}$. $\square$
 
-**Every rotation with a shift has a still point.** Let $L$ be a rotation by an angle $\theta$ that is not a multiple of $360°$. The still point solves $L\vect{x}+\vect{t}=\vect{x}$, that is $(I-L)\vect{x}=\vect{t}$. The determinant of $I-L$ is $(1-\cos\theta)^2+\sin^2\theta=2-2\cos\theta$, different from zero. There is therefore a single still point, and the movement is a rotation about it. $\square$
+**Every rotation with a shift has a fixed point.** Let $L$ be a rotation by an angle $\theta$ that is not a multiple of $360°$. The fixed point solves $L\vect{x}+\vect{t}=\vect{x}$, that is $(I-L)\vect{x}=\vect{t}$. The determinant of $I-L$ is $(1-\cos\theta)^2+\sin^2\theta=2-2\cos\theta$, different from zero. There is therefore a single fixed point, and the movement is a rotation about it. $\square$
 
 ## Worked examples {#esempi}
 

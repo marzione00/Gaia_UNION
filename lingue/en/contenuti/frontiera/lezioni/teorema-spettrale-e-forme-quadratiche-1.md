@@ -12,7 +12,7 @@ approfondisci: dimostrazione
 A hiker in the fog feels that the ground underfoot is horizontal. He could be on top of a hill, at the bottom of a valley, or on a pass, where the ground rises on two sides and falls on the other two. The slope is zero in all three cases. Which piece of information tells them apart?
 :::
 
-The answer lies in the curvature, which can differ in every direction. Near a still point the height behaves like a function of second degree, $ax^2+2bxy+cy^2$, and the three numbers $a,b,c$ are collected in a symmetric matrix. Studying that matrix means knowing whether a structure is stable, whether a point is a minimum of the costs, whether a cloud of data is elongated, and in which direction.
+The answer lies in the curvature, which can differ in every direction. Near a point where the ground is level the height behaves like a function of second degree, $ax^2+2bxy+cy^2$, and the three numbers $a,b,c$ are collected in a symmetric matrix. Studying that matrix means knowing whether a structure is stable, whether a point is a minimum of the costs, whether a cloud of data is elongated, and in which direction.
 
 ## The idea in words {#idea}
 
@@ -80,10 +80,10 @@ The determinant $ac-b^2$ compares the two pure terms with the mixed one: when $b
 
 The symmetry of the matrix is a choice of convenience and has deep consequences. The polynomial $x^2+4xy+y^2$ could also be written with $4$ in one place and $0$ in the other, and the values of the form would be the same. Dividing the mixed term into two equal parts we obtain the only symmetric matrix, and it is the one that has perpendicular axes. The next lesson proves that this always happens.
 
-The link with the hiker goes through derivatives. Near a still point of a function $f(x,y)$, moving by $(h,k)$ the height changes by about $\tfrac12\left(f_{xx}h^2+2f_{xy}hk+f_{yy}k^2\right)$. The matrix of the second derivatives, called the **Hessian**, is symmetric, and the corresponding quadratic form decides whether the point is a minimum, a maximum or a saddle.
+The link with the hiker goes through derivatives. Near a **stationary point** of a function $f(x,y)$, where both partial derivatives are zero, moving by $(h,k)$ the height changes by about $\tfrac12\left(f_{xx}h^2+2f_{xy}hk+f_{yy}k^2\right)$. The matrix of the second derivatives, called the **Hessian**, is symmetric, and the corresponding quadratic form decides whether the point is a minimum, a maximum or a saddle.
 
 ::: approfondimento Saddles everywhere, when there are many variables
-A function of two variables has valleys, hills and saddles in similar proportions. With a thousand variables a still point is a minimum only if the surface rises in a thousand perpendicular directions. If the sign of each were decided by tossing a coin, the probability would be $2^{-1000}$: almost all still points would be saddles. Real problems have more structure than a coin, and the indication remains valid. Whoever trains a neural network, going down the slope in a space with millions of dimensions, usually slows down near saddles, and leaves them by following the direction in which the curvature is negative.
+A function of two variables has valleys, hills and saddles in similar proportions. With a thousand variables a stationary point is a minimum only if the surface rises in a thousand perpendicular directions. If the sign of each were decided by tossing a coin, the probability would be $2^{-1000}$: almost all still points would be saddles. Real problems have more structure than a coin, and the indication remains valid. Whoever trains a neural network, going down the slope in a space with millions of dimensions, usually slows down near saddles, and leaves them by following the direction in which the curvature is negative.
 :::
 
 ## The proofs {#dimostrazione}
@@ -117,7 +117,7 @@ Classify $q_1=2x^2+2xy+3y^2$, $q_2=-x^2+4xy-5y^2$, $q_3=x^2-6xy+9y^2$.
 ::: esempio The lowest cost
 The production cost, in thousands of euros, is $f(x,y)=x^2+xy+y^2-9x-6y+30$, with $x$ and $y$ quantities of two raw materials. Where is it lowest?
 
-**The still point.** $2x+y-9=0$ and $x+2y-6=0$: $x=4$, $y=1$.
+**The stationary point.** $2x+y-9=0$ and $x+2y-6=0$: $x=4$, $y=1$.
 
 **The curvature.** The Hessian is $\begin{pmatrix}2&1\\1&2\end{pmatrix}$, with determinant $3$ and first element positive: it is a minimum.
 
@@ -168,8 +168,8 @@ Write the matrix of $q=x^2+2y^2+3z^2+4xy-2yz$.
 **The matrix.** $\begin{pmatrix}1&2&0\\2&2&-1\\0&-1&3\end{pmatrix}$.
 :::
 
-::: esercizio Still points of a function [medio]
-Find and classify the still points of $f(x,y)=x^3-3x+y^2$.
+::: esercizio Stationary points of a function [medio]
+Find and classify the stationary points of $f(x,y)=x^3-3x+y^2$.
 >>> soluzione
 **The points.** $3x^2-3=0$ and $2y=0$: $(1,0)$ and $(-1,0)$.
 ---
@@ -229,7 +229,7 @@ $A$ is a negative definite $2\times 2$ matrix. What can we say about $\det A$?
 - A quadratic form is $\vect{x}^{\mathsf T}A\vect{x}$ with $A$ symmetric; the coefficient of $xy$ is split in two.
 - Valley, hill, saddle, channel: positive definite, negative definite, indefinite, semidefinite.
 - In two variables $a$ and $ac-b^2$ decide.
-- At the still points of a function the Hessian decides.
+- At the stationary points of a function the Hessian decides.
 - Checking along the axes can mislead: the surface's own directions count.
 :::
 

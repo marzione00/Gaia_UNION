@@ -84,7 +84,8 @@ export function parseChapter(source, { blocchi = null } = {}) {
             }
             if (l.startsWith('|')) {
                 const rows = []; while (k < L.length && L[k].startsWith('|')) rows.push(L[k++]);
-                const cells = r => r.replace(/^\||\|$/g, '').split('|').map(c => c.trim());
+                // Una barra dentro una formula, come in $|x|$, appartiene alla cella.
+                const cells = r => ('|' + r.replace(/^\||\|$/g, '')).match(/\|(?:\$[^$]*\$|[^|])*/g).map(c => c.slice(1).trim());
                 const head = cells(rows[0]), rest = rows.slice(rows[1] && /^\|[\s:-]+\|/.test(rows[1]) ? 2 : 1).map(cells);
                 [head, ...rest].flat().forEach(c => { words += wordsOf(c); });
                 html.push(`<div class="libro-tabella"><table><thead><tr>${head.map(c => c.trim() ? `<th scope="col">${inline(c, links)}</th>` : '<td></td>').join('')}</tr></thead><tbody>${rest.map(r => `<tr>${r.map(c => `<td>${inline(c, links)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`); continue;

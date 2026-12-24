@@ -12,7 +12,7 @@ approfondisci: dimostrazione
 In a greenhouse twelve sensors record temperature and humidity every hour. After a few days we suspect that some are superfluous, because their values can be obtained from those of the others. How many sensors carry new information? Which can be removed? And how are the values of the removed ones reconstructed?
 :::
 
-The measurements form a table: one column per sensor, one row per hour. The three questions ask for the number of independent columns, which they are, and with which coefficients the others are obtained. A single reduction to steps answers everything, provided we know where to look: in the reduced matrix or in the original one, in the rows or in the columns.
+The measurements form a table: one column per sensor, one row per hour. The three questions ask for the number of independent columns, which they are, and with which coefficients the others are obtained. A single reduction to echelon form answers everything, provided we know where to look: in the reduced matrix or in the original one, in the rows or in the columns.
 
 ## The idea in words {#idea}
 
@@ -254,7 +254,7 @@ A $5\times 8$ matrix has rank $3$. What are the dimensions of the null space and
 :::
 
 ::: domanda What changes when reducing
-After a reduction to steps, which object may differ from the original one?
+After a reduction to echelon form, which object may differ from the original one?
 ( ) The null space. | The operations preserve the solutions of $A\vect{x}=\vect{0}$.
 ( ) The row space. | The new rows are combinations of the old ones, and vice versa.
 (x) The column space. | With $A=\begin{pmatrix}1\\1\end{pmatrix}$ we go from the line of $(1,1)$ to that of $(1,0)$.
@@ -270,7 +270,7 @@ The matrix $P$ goes from the coordinates in the basis $\mathcal B$ to the usual 
 ## Summary and links {#sintesi}
 
 ::: sintesi What to take away
-- One reduction to steps gives a basis of columns, rows and null space.
+- One reduction to echelon form gives a basis of columns, rows and null space.
 - For the columns we return to the original matrix; for the rows we use the reduced one.
 - Rows and columns have the same dimension, the rank.
 - $P$ has the new vectors as columns and goes from the new coordinates to the usual ones.

@@ -82,7 +82,7 @@ If $K$ is positive definite with eigenvectors $\vect{q}_i$ and eigenvalues $\lam
 | data | covariance $C$ | principal components | variances along them |
 | vibrations | stiffness $K$ | normal modes | $m\omega^2$ |
 | rigid bodies | inertia $J$ | principal axes | moments of inertia |
-| still points | Hessian $H$ | directions of greatest and least curvature | curvatures |
+| stationary points | Hessian $H$ | directions of greatest and least curvature | curvatures |
 
 ::: approfondimento The racket that flips
 Throwing a tennis racket in the air and spinning it about its handle, it turns regularly. The same happens when it spins like a wheel, about the axis perpendicular to the face. Spinning it about the third axis, the one that crosses the face sideways, it always also makes an unexpected half turn. The three principal axes have different moments of inertia, and a calculation on small perturbations shows that about the largest and the smallest the motion is stable, about the intermediate one it is unstable. It is again the difference between a valley and a saddle, this time in the space of rotations.

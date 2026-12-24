@@ -42,7 +42,7 @@ L'inversa è $\begin{pmatrix}-8&10\\10&-12\end{pmatrix}$, quindi la variazione �
 ::: laboratorio trasformazioni
 {"vista":"assi","matrice":[[3,2.5],[2.5,2]],"angolo":25}
 ---
-L'ellisse è quasi un segmento. Trova la coppia con immagini perpendicolari e leggi i due valori singolari: il loro rapporto misura quanto il ritorno sia pericoloso.
+L'ellisse è quasi un segmento. Trova la coppia con immagini perpendicolari, aiutandoti con il pulsante «Vai alla coppia giusta» perché basta un grado di errore a perderla, e leggi i due valori singolari: il loro rapporto misura quanto il ritorno sia pericoloso.
 :::
 
 I valori sono circa $5{,}05$ e $0{,}05$, con rapporto $102$. Le due rette del sistema hanno pendenze $-1{,}2$ e $-1{,}25$, quasi uguali: si incrociano in un punto, e basta spostarne una di poco perché l'incrocio scivoli lontano. Il determinante vale $-0{,}25$, un numero dall'aspetto innocuo che nasconde il pericolo. Il rapporto fra i valori singolari lo rivela.

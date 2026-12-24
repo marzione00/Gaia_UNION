@@ -82,7 +82,7 @@ Se $K$ è definita positiva con autovettori $\vect{q}_i$ e autovalori $\lambda_i
 | dati | covarianza $C$ | componenti principali | varianze lungo di esse |
 | vibrazioni | rigidità $K$ | modi normali | $m\omega^2$ |
 | corpi rigidi | inerzia $J$ | assi principali | momenti d'inerzia |
-| punti fermi | hessiana $H$ | direzioni di massima e minima curvatura | curvature |
+| punti stazionari | hessiana $H$ | direzioni di massima e minima curvatura | curvature |
 
 ::: approfondimento La racchetta che si ribalta
 Lanciando in aria una racchetta da tennis e facendola ruotare attorno al manico, gira regolare. Lo stesso accade ruotandola come una ruota, attorno all'asse perpendicolare al piatto. Ruotandola attorno al terzo asse, quello che attraversa il piatto di lato, compie sempre anche un mezzo giro inaspettato. I tre assi principali hanno momenti d'inerzia diversi, e un calcolo sulle piccole perturbazioni mostra che attorno al più grande e al più piccolo il moto è stabile, attorno a quello intermedio no. È di nuovo la differenza fra una valle e una sella, questa volta nello spazio delle rotazioni.
