@@ -1,0 +1,289 @@
+unit: ortogonalita-e-minimi-quadrati-2
+titolo: Prodotto scalare, basi ortonormali, proiezioni ¦ Dot product, orthonormal bases, projections
+sottotitolo: Le regole dell'angolo retto in qualunque dimensione ¦ The rules of the right angle in any dimension
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Quanto si somigliano due testi ¦ How similar two texts are
+Un motore di ricerca descrive ogni documento con un vettore: una componente per parola, con il numero di volte in cui compare. Un testo breve e uno lungo sullo stesso argomento hanno vettori di lunghezza molto diversa. Come si misura la somiglianza senza farsi ingannare dalla lunghezza?
+@ A search engine describes every document with a vector: one component per word, with the number of times it appears. A short text and a long one on the same subject have vectors of very different length. How do we measure similarity without being deceived by length?
+:::
+Si guarda l'angolo. Due documenti che parlano della stessa cosa puntano in direzioni vicine, qualunque sia la loro mole. L'angolo fra due frecce si vede a occhio nel piano; in uno spazio con cinquantamila dimensioni va calcolato, e bisogna essere certi che il calcolo abbia sempre senso. Il prodotto scalare fornisce la formula, e una disuguaglianza garantisce che funzioni ovunque.
+@ We look at the angle. Two documents that speak of the same thing point in nearby directions, whatever their size. The angle between two arrows can be seen by eye in the plane; in a space with fifty thousand dimensions it must be calculated, and we need to be certain that the calculation always makes sense. The dot product supplies the formula, and an inequality guarantees that it works everywhere.
+
+# idea
+::: idea Direzioni che non si disturbano ¦ Directions that do not disturb each other
+Quando i vettori di una base sono perpendicolari fra loro, ogni coordinata si calcola da sola, senza sapere nulla delle altre. Con una base storta le coordinate sono intrecciate e serve un sistema. Se inoltre i vettori sono lunghi uno, la coordinata è semplicemente il prodotto scalare.
+@ When the vectors of a basis are perpendicular to one another, each coordinate is calculated on its own, without knowing anything about the others. With a slanted basis the coordinates are intertwined and a system is needed. If moreover the vectors have length one, the coordinate is simply the dot product.
+:::
+Pensiamo a un banco di manopole. In uno ben progettato ogni manopola regola una sola cosa: volume, bassi, acuti. In uno progettato male ogni manopola ne cambia tre insieme, e per ottenere il suono voluto occorre tornare più volte su ciascuna.
+@ Think of a panel of knobs. In a well designed one each knob adjusts a single thing: volume, bass, treble. In a badly designed one each knob changes three things together, and to obtain the desired sound we must return to each several times.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Le manopole di un impianto agiscono in modo approssimativamente separato. L'ortogonalità è una separazione esatta, e il suo controllo è un'uguaglianza a zero.
+@ The knobs of a sound system act in an approximately separate way. Orthogonality is an exact separation, and checking it is an equality to zero.
+- Un impianto ha poche manopole. Uno spazio di funzioni può avere infinite direzioni ortogonali, e tutte le regole di questa lezione continuano a valere.
+@ A sound system has few knobs. A space of functions can have infinitely many orthogonal directions, and all the rules of this lesson continue to hold.
+
+# esperimento
+::: previsione Coordinate a costo zero ¦ Coordinates at no cost
+La base $\vect{q}_1=\left(\tfrac35,\tfrac45\right)$, $\vect{q}_2=\left(-\tfrac45,\tfrac35\right)$ è fatta di vettori lunghi uno e perpendicolari. Quali sono le coordinate di $\vect{x}=(5,10)$?
+@ The basis $\vect{q}_1=\left(\tfrac35,\tfrac45\right)$, $\vect{q}_2=\left(-\tfrac45,\tfrac35\right)$ is made of perpendicular vectors of length one. What are the coordinates of $\vect{x}=(5,10)$?
+( ) $(5,10)$, perché i vettori sono lunghi uno.
+@ $(5,10)$, because the vectors have length one.
+(x) $(11,2)$
+@ $(11,2)$
+( ) $(3,8)$
+@ $(3,8)$
+( ) Si possono trovare soltanto risolvendo un sistema.
+@ They can be found only by solving a system.
+>>> esito
+Bastano due prodotti scalari: $\vect{q}_1\cdot\vect{x}=3+8=11$ e $\vect{q}_2\cdot\vect{x}=-4+6=2$. Il controllo: $11\left(\tfrac35,\tfrac45\right)+2\left(-\tfrac45,\tfrac35\right)=\left(\tfrac{33-8}{5},\tfrac{44+6}{5}\right)=(5,10)$. Anche le lunghezze tornano: $25+100=125=121+4$.
+@ Two dot products are enough: $\vect{q}_1\cdot\vect{x}=3+8=11$ and $\vect{q}_2\cdot\vect{x}=-4+6=2$. The check: $11\left(\tfrac35,\tfrac45\right)+2\left(-\tfrac45,\tfrac35\right)=\left(\tfrac{33-8}{5},\tfrac{44+6}{5}\right)=(5,10)$. The lengths agree too: $25+100=125=121+4$.
+:::
+::: laboratorio minimi
+{"vista":"proiezione","a":[3,4],"b":[1,4.5],"t":0.2}
+---
+Porta $t$ al valore che rende perpendicolare l'errore. Confronta il risultato con $\tfrac{\vect{a}\cdot\vect{b}}{\vect{a}\cdot\vect{a}}$, poi cambia la direzione $\vect{a}$ e ripeti.
+@ Bring $t$ to the value that makes the error perpendicular. Compare the result with $\tfrac{\vect{a}\cdot\vect{b}}{\vect{a}\cdot\vect{a}}$, then change the direction $\vect{a}$ and repeat.
+:::
+Qui $\vect{a}\cdot\vect{b}=3+18=21$ e $\vect{a}\cdot\vect{a}=25$, quindi $t=0{,}84$. Se la freccia $\vect{a}$ fosse lunga uno la divisione sparirebbe, e la proiezione sarebbe il prodotto scalare stesso. Scegliere vettori di lunghezza uno significa fare quella divisione una volta per tutte, quando si costruisce la base.
+@ Here $\vect{a}\cdot\vect{b}=3+18=21$ and $\vect{a}\cdot\vect{a}=25$, so $t=0.84$. If the arrow $\vect{a}$ had length one the division would disappear, and the projection would be the dot product itself. Choosing vectors of length one means doing that division once and for all, when the basis is built.
+
+Prova infine a scegliere $\vect{a}$ e $\vect{b}$ perpendicolari, per esempio $(3,4)$ e $(-4,3)$. Il valore giusto diventa $t=0$: la proiezione è il vettore nullo, e l'errore coincide con $\vect{b}$. Una direzione ortogonale al dato è inutile per descriverlo, mentre una parallela lo descrive per intero. Tutti gli altri casi stanno in mezzo, e il coseno dell'angolo misura dove.
+@ Finally try choosing $\vect{a}$ and $\vect{b}$ perpendicular, for example $(3,4)$ and $(-4,3)$. The right value becomes $t=0$: the projection is the zero vector, and the error coincides with $\vect{b}$. A direction orthogonal to the data is useless for describing it, while a parallel one describes it entirely. All the other cases lie in between, and the cosine of the angle measures where.
+# formalismo
+Il prodotto scalare è simmetrico, lineare in ciascun fattore, e $\vect{x}\cdot\vect{x}>0$ per ogni $\vect{x}\neq\vect{0}$. In forma di matrici si scrive $\vect{u}\cdot\vect{v}=\vect{u}^{\mathsf T}\vect{v}$, con $\vect{u}^{\mathsf T}$ riga e $\vect{v}$ colonna.
+@ The dot product is symmetric, linear in each factor, and $\vect{x}\cdot\vect{x}>0$ for every $\vect{x}\neq\vect{0}$. In matrix form it is written $\vect{u}\cdot\vect{v}=\vect{u}^{\mathsf T}\vect{v}$, with $\vect{u}^{\mathsf T}$ a row and $\vect{v}$ a column.
+::: legge Disuguaglianza di Cauchy e Schwarz ¦ Cauchy-Schwarz inequality
+Per ogni coppia di vettori $|\vect{u}\cdot\vect{v}|\le\lVert\vect{u}\rVert\,\lVert\vect{v}\rVert$, con uguaglianza soltanto se sono uno multiplo dell'altro.
+@ For every pair of vectors $|\vect{u}\cdot\vect{v}|\le\lVert\vect{u}\rVert\,\lVert\vect{v}\rVert$, with equality only if one is a multiple of the other.
+:::
+Il rapporto fra i due membri è quindi compreso fra $-1$ e $1$, e si può leggere come un coseno: l'**angolo** fra $\vect{u}$ e $\vect{v}$, diversi da zero, è definito da $\cos\theta=\dfrac{\vect{u}\cdot\vect{v}}{\lVert\vect{u}\rVert\,\lVert\vect{v}\rVert}$. Nel piano coincide con l'angolo consueto.
+@ The ratio between the two sides therefore lies between $-1$ and $1$, and can be read as a cosine: the **angle** between non-zero $\vect{u}$ and $\vect{v}$ is defined by $\cos\theta=\dfrac{\vect{u}\cdot\vect{v}}{\lVert\vect{u}\rVert\,\lVert\vect{v}\rVert}$. In the plane it coincides with the usual angle.
+::: definizione Base ortonormale ¦ Orthonormal basis
+I vettori $\vect{q}_1,\dots,\vect{q}_k$ sono **ortonormali** se $\vect{q}_i\cdot\vect{q}_j=0$ per $i\neq j$ e $\vect{q}_i\cdot\vect{q}_i=1$. Una matrice quadrata $Q$ con colonne ortonormali si dice **ortogonale**, e soddisfa $Q^{\mathsf T}Q=I$, cioè $Q^{-1}=Q^{\mathsf T}$.
+@ The vectors $\vect{q}_1,\dots,\vect{q}_k$ are **orthonormal** if $\vect{q}_i\cdot\vect{q}_j=0$ for $i\neq j$ and $\vect{q}_i\cdot\vect{q}_i=1$. A square matrix $Q$ with orthonormal columns is called **orthogonal**, and satisfies $Q^{\mathsf T}Q=I$, that is $Q^{-1}=Q^{\mathsf T}$.
+:::
+Per una matrice ortogonale invertire significa trasporre. Queste matrici conservano lunghezze e angoli: sono le rotazioni e le riflessioni, in ogni dimensione.
+@ For an orthogonal matrix inverting means transposing. These matrices preserve lengths and angles: they are the rotations and reflections, in every dimension.
+::: legge Proiezione su un sottospazio ¦ Projection onto a subspace
+Sia $U$ un sottospazio con base ortonormale $\vect{q}_1,\dots,\vect{q}_k$. Il punto di $U$ più vicino a $\vect{b}$ è $\hat{\vect{b}}=(\vect{q}_1\cdot\vect{b})\vect{q}_1+\dots+(\vect{q}_k\cdot\vect{b})\vect{q}_k$, e $\vect{b}-\hat{\vect{b}}$ è ortogonale a ogni vettore di $U$.
+@ Let $U$ be a subspace with orthonormal basis $\vect{q}_1,\dots,\vect{q}_k$. The point of $U$ nearest to $\vect{b}$ is $\hat{\vect{b}}=(\vect{q}_1\cdot\vect{b})\vect{q}_1+\dots+(\vect{q}_k\cdot\vect{b})\vect{q}_k$, and $\vect{b}-\hat{\vect{b}}$ is orthogonal to every vector of $U$.
+:::
+::: lettura Una proiezione per ogni direzione, poi la somma ¦ One projection for each direction, then the sum
+{{fig:piano}}
+---
+$$\parte{p}{\hat{\vect{b}}}=(\vect{q}_1\cdot\parte{b}{\vect{b}})\,\parte{q}{\vect{q}_1}+(\vect{q}_2\cdot\parte{b}{\vect{b}})\,\parte{r}{\vect{q}_2}$$
+[b] $\vect{b}$ : il vettore da avvicinare, fuori dal piano
+@ the vector to approach, off the plane
+[q] $\vect{q}_1$ : la prima direzione del piano, con la sua coordinata
+@ the first direction of the plane, with its coordinate
+[r] $\vect{q}_2$ : la seconda, perpendicolare alla prima: il suo contributo si aggiunge senza correggere l'altro
+@ the second, perpendicular to the first: its contribution is added without correcting the other
+[p] $\hat{\vect{b}}$ : la somma, cioè il punto del piano più vicino a $\vect{b}$
+@ the sum, that is the point of the plane nearest to $\vect{b}$
+:::
+La figura mostra perché l'angolo retto semplifica tutto. I due contributi sono i lati di un rettangolo, e ciascuno si trova lasciando cadere una perpendicolare su una sola direzione. Con lati storti il parallelogramma avrebbe la stessa punta, e la lunghezza di un lato dipenderebbe dalla scelta dell'altro: per questo servirebbe un sistema da risolvere tutto insieme.
+@ The figure shows why the right angle simplifies everything. The two contributions are the sides of a rectangle, and each is found by dropping a perpendicular onto a single direction. With slanted sides the parallelogram would have the same tip, and the length of one side would depend on the choice of the other: this is why a system would have to be solved all at once.
+I vettori ortogonali a tutto $U$ formano a loro volta un sottospazio, il **complemento ortogonale** $U^{\perp}$, con $\dim U+\dim U^{\perp}=n$. Ogni vettore di $\mathbb{R}^n$ si divide in un solo modo in una parte in $U$ e una in $U^{\perp}$.
+@ The vectors orthogonal to all of $U$ form in turn a subspace, the **orthogonal complement** $U^{\perp}$, with $\dim U+\dim U^{\perp}=n$. Every vector of $\mathbb{R}^n$ splits in a single way into a part in $U$ and a part in $U^{\perp}$.
+| | Base qualsiasi | Base ortonormale |
+@ | | Any basis | Orthonormal basis |
+|---|---|---|
+| coordinate di $\vect{x}$ | si risolve $P\vect{y}=\vect{x}$ | $y_i=\vect{q}_i\cdot\vect{x}$ |
+@ | coordinates of $\vect{x}$ | solve $P\vect{y}=\vect{x}$ | $y_i=\vect{q}_i\cdot\vect{x}$ |
+| lunghezza | dipende dagli angoli fra i vettori | $\lVert\vect{x}\rVert^2=y_1^2+\dots+y_n^2$ |
+@ | length | depends on the angles between the vectors | $\lVert\vect{x}\rVert^2=y_1^2+\dots+y_n^2$ |
+| inversa del cambiamento di base | $P^{-1}$, da calcolare | $Q^{\mathsf T}$, gratis |
+@ | inverse of the change of basis | $P^{-1}$, to be calculated | $Q^{\mathsf T}$, for free |
+| aggiungere un vettore alla base | tutte le coordinate cambiano | le vecchie restano |
+@ | adding a vector to the basis | all the coordinates change | the old ones stay |
+L'ultima riga è quella che conta di più nelle applicazioni. Chi approssima un segnale con dieci onde ortogonali e poi ne aggiunge un'undicesima calcola un numero solo, e tiene gli altri dieci.
+@ The last row is the one that matters most in applications. Whoever approximates a signal with ten orthogonal waves and then adds an eleventh calculates a single number, and keeps the other ten.
+::: approfondimento Angoli fra funzioni ¦ Angles between functions
+La definizione di prodotto scalare si estende alle funzioni, sostituendo la somma con un integrale: $f\cdot g=\int_a^b f(x)g(x)\,dx$. Le proprietà richieste valgono ancora, quindi valgono la disuguaglianza di Cauchy e Schwarz, il teorema di Pitagora e la formula della proiezione. Sull'intervallo da $0$ a $2\pi$ le funzioni $\sin x,\sin 2x,\sin 3x,\dots$ sono a due a due ortogonali: ogni nota è perpendicolare a tutte le altre. L'analisi di un suono nelle sue frequenze è una proiezione su queste direzioni, e i suoi coefficienti si calcolano uno per volta.
+@ The definition of the dot product extends to functions, replacing the sum with an integral: $f\cdot g=\int_a^b f(x)g(x)\,dx$. The required properties still hold, so the Cauchy-Schwarz inequality, Pythagoras' theorem and the projection formula hold too. On the interval from $0$ to $2\pi$ the functions $\sin x,\sin 2x,\sin 3x,\dots$ are pairwise orthogonal: every note is perpendicular to all the others. The analysis of a sound into its frequencies is a projection onto these directions, and its coefficients are calculated one at a time.
+:::
+
+# dimostrazione
+**Cauchy e Schwarz.** Se $\vect{u}=\vect{0}$ i due membri sono zero. Altrimenti proiettiamo $\vect{v}$ sulla retta di $\vect{u}$: l'errore $\vect{e}$ è ortogonale alla proiezione, e per Pitagora
+@ **Cauchy-Schwarz.** If $\vect{u}=\vect{0}$ both sides are zero. Otherwise we project $\vect{v}$ onto the line of $\vect{u}$: the error $\vect{e}$ is orthogonal to the projection, and by Pythagoras
+$$\lVert\vect{v}\rVert^2=\frac{(\vect{u}\cdot\vect{v})^2}{\lVert\vect{u}\rVert^2}+\lVert\vect{e}\rVert^2\ge\frac{(\vect{u}\cdot\vect{v})^2}{\lVert\vect{u}\rVert^2}.$$
+Moltiplicando per $\lVert\vect{u}\rVert^2$ e prendendo la radice si ha la tesi. L'uguaglianza vale quando $\vect{e}=\vect{0}$, cioè quando $\vect{v}$ sta sulla retta di $\vect{u}$. $\square$
+@ Multiplying by $\lVert\vect{u}\rVert^2$ and taking the root we get the claim. Equality holds when $\vect{e}=\vect{0}$, that is when $\vect{v}$ lies on the line of $\vect{u}$. $\square$
+**La proiezione su un sottospazio.** Per ogni $j$, $\vect{q}_j\cdot\hat{\vect{b}}=\vect{q}_j\cdot\vect{b}$, perché gli altri addendi sono ortogonali a $\vect{q}_j$. Quindi $\vect{b}-\hat{\vect{b}}$ è ortogonale a ogni $\vect{q}_j$ e, per linearità, a tutto $U$. Se $\vect{u}$ è un altro punto di $U$, la differenza $\hat{\vect{b}}-\vect{u}$ sta in $U$, e per Pitagora $\lVert\vect{b}-\vect{u}\rVert^2=\lVert\vect{b}-\hat{\vect{b}}\rVert^2+\lVert\hat{\vect{b}}-\vect{u}\rVert^2$, che è più grande di $\lVert\vect{b}-\hat{\vect{b}}\rVert^2$ appena $\vect{u}\neq\hat{\vect{b}}$. $\square$
+@ **The projection onto a subspace.** For every $j$, $\vect{q}_j\cdot\hat{\vect{b}}=\vect{q}_j\cdot\vect{b}$, because the other terms are orthogonal to $\vect{q}_j$. So $\vect{b}-\hat{\vect{b}}$ is orthogonal to every $\vect{q}_j$ and, by linearity, to all of $U$. If $\vect{u}$ is another point of $U$, the difference $\hat{\vect{b}}-\vect{u}$ lies in $U$, and by Pythagoras $\lVert\vect{b}-\vect{u}\rVert^2=\lVert\vect{b}-\hat{\vect{b}}\rVert^2+\lVert\hat{\vect{b}}-\vect{u}\rVert^2$, which is larger than $\lVert\vect{b}-\hat{\vect{b}}\rVert^2$ as soon as $\vect{u}\neq\hat{\vect{b}}$. $\square$
+**Vettori ortogonali e non nulli sono indipendenti.** Se $c_1\vect{v}_1+\dots+c_k\vect{v}_k=\vect{0}$, moltiplicando scalarmente per $\vect{v}_j$ resta $c_j\lVert\vect{v}_j\rVert^2=0$, quindi $c_j=0$. $\square$
+@ **Non-zero orthogonal vectors are independent.** If $c_1\vect{v}_1+\dots+c_k\vect{v}_k=\vect{0}$, taking the dot product with $\vect{v}_j$ leaves $c_j\lVert\vect{v}_j\rVert^2=0$, so $c_j=0$. $\square$
+
+# esempi
+::: esempio Due recensioni ¦ Two reviews
+Si contano le parole «trama», «attori», «musica». Prima recensione $(2,1,0)$, seconda $(6,3,1)$, terza $(0,1,4)$. Quale delle ultime due somiglia di più alla prima?
+@ We count the words “plot”, “actors”, “music”. First review $(2,1,0)$, second $(6,3,1)$, third $(0,1,4)$. Which of the last two is more similar to the first?
+**Con la seconda.** Prodotto $12+3=15$, lunghezze $\sqrt5$ e $\sqrt{46}$: $\cos\theta=\tfrac{15}{\sqrt{230}}\approx 0{,}989$, un angolo di circa $8{,}5°$.
+@ **With the second.** Product $12+3=15$, lengths $\sqrt5$ and $\sqrt{46}$: $\cos\theta=\tfrac{15}{\sqrt{230}}\approx 0.989$, an angle of about $8.5°$.
+**Con la terza.** Prodotto $1$, lunghezze $\sqrt5$ e $\sqrt{17}$: $\cos\theta\approx 0{,}108$, circa $84°$.
+@ **With the third.** Product $1$, lengths $\sqrt5$ and $\sqrt{17}$: $\cos\theta\approx 0.108$, about $84°$.
+**Perché l'angolo.** Con le distanze la terza sembrerebbe la più vicina: $\sqrt{4+0+16}\approx 4{,}5$ contro $\sqrt{16+4+1}\approx 4{,}6$. La seconda è lunga, e la distanza la penalizza. L'angolo guarda le proporzioni.
+@ **Why the angle.** With distances the third would seem the nearest: $\sqrt{4+0+16}\approx 4.5$ against $\sqrt{16+4+1}\approx 4.6$. The second is long, and distance penalises it. The angle looks at the proportions.
+:::
+::: esempio Proiettare su un piano ¦ Projecting onto a plane
+Proiettare $\vect{b}=(1,5,3)$ sul piano generato da $\vect{a}_1=(1,1,0)$ e $\vect{a}_2=(1,-1,1)$.
+@ Project $\vect{b}=(1,5,3)$ onto the plane generated by $\vect{a}_1=(1,1,0)$ and $\vect{a}_2=(1,-1,1)$.
+**Sono ortogonali.** $1-1+0=0$. Basta dividere per le lunghezze al quadrato, $2$ e $3$, senza introdurre radici.
+@ **They are orthogonal.** $1-1+0=0$. It is enough to divide by the squared lengths, $2$ and $3$, without introducing roots.
+**I coefficienti.** $\tfrac{\vect{a}_1\cdot\vect{b}}{2}=\tfrac62=3$ e $\tfrac{\vect{a}_2\cdot\vect{b}}{3}=\tfrac{1-5+3}{3}=-\tfrac13$.
+@ **The coefficients.** $\tfrac{\vect{a}_1\cdot\vect{b}}{2}=\tfrac62=3$ and $\tfrac{\vect{a}_2\cdot\vect{b}}{3}=\tfrac{1-5+3}{3}=-\tfrac13$.
+**Il punto.** $3(1,1,0)-\tfrac13(1,-1,1)=\left(\tfrac83,\tfrac{10}3,-\tfrac13\right)$. L'errore è $\left(-\tfrac53,\tfrac53,\tfrac{10}3\right)=\tfrac53(-1,1,2)$, ortogonale a entrambi.
+@ **The point.** $3(1,1,0)-\tfrac13(1,-1,1)=\left(\tfrac83,\tfrac{10}3,-\tfrac13\right)$. The error is $\left(-\tfrac53,\tfrac53,\tfrac{10}3\right)=\tfrac53(-1,1,2)$, orthogonal to both.
+:::
+::: esempio Una matrice che si inverte da sola ¦ A matrix that inverts by itself
+Verificare che $Q=\tfrac13\begin{pmatrix}2&-1&2\\2&2&-1\\-1&2&2\end{pmatrix}$ è ortogonale e risolvere $Q\vect{x}=(3,6,9)$.
+@ Verify that $Q=\tfrac13\begin{pmatrix}2&-1&2\\2&2&-1\\-1&2&2\end{pmatrix}$ is orthogonal and solve $Q\vect{x}=(3,6,9)$.
+**Le colonne.** Lunghezza al quadrato $\tfrac{4+4+1}{9}=1$ per ognuna. Prodotti: $-2+4-2=0$, $4-2-2=0$, $-2-2+4=0$.
+@ **The columns.** Squared length $\tfrac{4+4+1}{9}=1$ for each. Products: $-2+4-2=0$, $4-2-2=0$, $-2-2+4=0$.
+**La soluzione.** $\vect{x}=Q^{\mathsf T}(3,6,9)=\tfrac13(6+12-9,\;-3+12+18,\;6-6+18)=(3,9,6)$.
+@ **The solution.** $\vect{x}=Q^{\mathsf T}(3,6,9)=\tfrac13(6+12-9,\;-3+12+18,\;6-6+18)=(3,9,6)$.
+**Il controllo.** Le lunghezze si conservano: $9+36+81=126$ e $9+81+36=126$.
+@ **The check.** Lengths are preserved: $9+36+81=126$ and $9+81+36=126$.
+:::
+
+::: esempio La correlazione è un coseno ¦ Correlation is a cosine
+Tre studenti hanno studiato $1,2,3$ ore e preso $2,3,7$ punti in una prova. Quanto vanno insieme le due serie?
+@ Three students studied for $1,2,3$ hours and scored $2,3,7$ points in a test. How much do the two series go together?
+**Togliere la media.** Conta lo scostamento dal valore tipico, quindi si sottraggono le medie $2$ e $4$: $\vect{u}=(-1,0,1)$ e $\vect{v}=(-2,-1,3)$. In termini di vettori si è tolta la proiezione su $(1,1,1)$.
+@ **Removing the mean.** What matters is the deviation from the typical value, so we subtract the means $2$ and $4$: $\vect{u}=(-1,0,1)$ and $\vect{v}=(-2,-1,3)$. In terms of vectors we have removed the projection onto $(1,1,1)$.
+**Il coseno.** $\vect{u}\cdot\vect{v}=2+3=5$, lunghezze $\sqrt2$ e $\sqrt{14}$: $\cos\theta=\tfrac{5}{\sqrt{28}}\approx 0{,}945$.
+@ **The cosine.** $\vect{u}\cdot\vect{v}=2+3=5$, lengths $\sqrt2$ and $\sqrt{14}$: $\cos\theta=\tfrac{5}{\sqrt{28}}\approx 0.945$.
+**La lettura.** Questo numero è il coefficiente di correlazione della statistica. La disuguaglianza di Cauchy e Schwarz spiega perché sia sempre compreso fra $-1$ e $1$, e l'ortogonalità dà un significato preciso alla correlazione nulla, in cui i vettori degli scostamenti sono perpendicolari.
+@ **The reading.** This number is the correlation coefficient of statistics. The Cauchy-Schwarz inequality explains why it always lies between $-1$ and $1$, and orthogonality gives a precise meaning to the expression “uncorrelated variables”: the vectors of the deviations are perpendicular.
+:::
+
+# errori
+::: errore Sommare le proiezioni su direzioni storte ¦ Adding the projections onto slanted directions
+La formula a somma richiede direzioni ortogonali. Con $(1,0)$ e $(1,1)$ e $\vect{b}=(1,1)$ la somma delle due proiezioni è $(1,0)+(1,1)=(2,1)$, mentre il punto più vicino a $\vect{b}$ nel piano è $\vect{b}$ stesso.
+@ The sum formula requires orthogonal directions. With $(1,0)$ and $(1,1)$ and $\vect{b}=(1,1)$ the sum of the two projections is $(1,0)+(1,1)=(2,1)$, while the point of the plane nearest to $\vect{b}$ is $\vect{b}$ itself.
+:::
+::: errore Chiamare ortogonale una matrice con colonne soltanto perpendicolari ¦ Calling orthogonal a matrix whose columns are only perpendicular
+Per avere $Q^{-1}=Q^{\mathsf T}$ le colonne devono anche essere lunghe uno. Il nome è tradizionale e un po' ingannevole.
+@ To have $Q^{-1}=Q^{\mathsf T}$ the columns must also have length one. The name is traditional and a little misleading.
+:::
+::: errore Pensare che l'ortogonalità si trasmetta ¦ Thinking that orthogonality is passed on
+Se $\vect{u}\perp\vect{v}$ e $\vect{v}\perp\vect{w}$, nulla si può dire di $\vect{u}$ e $\vect{w}$: nel piano sarebbero addirittura paralleli.
+@ If $\vect{u}\perp\vect{v}$ and $\vect{v}\perp\vect{w}$, nothing can be said about $\vect{u}$ and $\vect{w}$: in the plane they would even be parallel.
+:::
+
+# esercizi
+::: esercizio Un angolo nello spazio ¦ An angle in space [base]
+Trova l'angolo fra $(1,2,2)$ e $(2,1,-2)$, e quello fra $(1,1,0)$ e $(0,1,1)$.
+@ Find the angle between $(1,2,2)$ and $(2,1,-2)$, and that between $(1,1,0)$ and $(0,1,1)$.
+>>> soluzione
+**Il primo.** $2+2-4=0$: sono perpendicolari.
+@ **The first.** $2+2-4=0$: they are perpendicular.
+---
+**Il secondo.** $\cos\theta=\tfrac{1}{\sqrt2\sqrt2}=\tfrac12$, quindi $60°$.
+@ **The second.** $\cos\theta=\tfrac{1}{\sqrt2\sqrt2}=\tfrac12$, so $60°$.
+:::
+::: esercizio Coordinate in una base ortonormale ¦ Coordinates in an orthonormal basis [base]
+Con $\vect{q}_1=\tfrac{1}{\sqrt2}(1,1)$ e $\vect{q}_2=\tfrac{1}{\sqrt2}(1,-1)$, trova le coordinate di $(7,1)$ e controlla la lunghezza.
+@ With $\vect{q}_1=\tfrac{1}{\sqrt2}(1,1)$ and $\vect{q}_2=\tfrac{1}{\sqrt2}(1,-1)$, find the coordinates of $(7,1)$ and check the length.
+>>> soluzione
+**Le coordinate.** $\tfrac{8}{\sqrt2}=4\sqrt2$ e $\tfrac{6}{\sqrt2}=3\sqrt2$.
+@ **The coordinates.** $\tfrac{8}{\sqrt2}=4\sqrt2$ and $\tfrac{6}{\sqrt2}=3\sqrt2$.
+---
+**La lunghezza.** $32+18=50=49+1$.
+@ **The length.** $32+18=50=49+1$.
+:::
+::: esercizio Il complemento di un piano ¦ The complement of a plane [medio]
+Trova $U^{\perp}$ per $U=\operatorname{span}\{(1,2,-1),(2,1,1)\}$ e dividi $(3,0,3)$ in una parte in $U$ e una in $U^{\perp}$.
+@ Find $U^{\perp}$ for $U=\operatorname{span}\{(1,2,-1),(2,1,1)\}$ and split $(3,0,3)$ into a part in $U$ and a part in $U^{\perp}$.
+>>> soluzione
+**Il complemento.** $x+2y-z=0$ e $2x+y+z=0$. Sommando, $3x+3y=0$, quindi $y=-x$ e $z=-x$: la retta di $\vect{n}=(1,-1,-1)$.
+@ **The complement.** $x+2y-z=0$ and $2x+y+z=0$. Adding, $3x+3y=0$, so $y=-x$ and $z=-x$: the line of $\vect{n}=(1,-1,-1)$.
+---
+**La parte in $U^{\perp}$.** $\vect{n}\cdot(3,0,3)=0$: è nulla.
+@ **The part in $U^{\perp}$.** $\vect{n}\cdot(3,0,3)=0$: it is zero.
+---
+**La conclusione.** $(3,0,3)$ sta già in $U$. Infatti $-(1,2,-1)+2(2,1,1)=(3,0,3)$.
+@ **The conclusion.** $(3,0,3)$ already lies in $U$. Indeed $-(1,2,-1)+2(2,1,1)=(3,0,3)$.
+:::
+::: esercizio Lunghezza di una somma ¦ Length of a sum [medio]
+$\lVert\vect{u}\rVert=3$, $\lVert\vect{v}\rVert=4$. Fra quali valori può variare $\lVert\vect{u}+\vect{v}\rVert$? Quanto vale se $\vect{u}\cdot\vect{v}=6$?
+@ $\lVert\vect{u}\rVert=3$, $\lVert\vect{v}\rVert=4$. Between which values can $\lVert\vect{u}+\vect{v}\rVert$ vary? What is it if $\vect{u}\cdot\vect{v}=6$?
+>>> soluzione
+**Lo sviluppo.** $\lVert\vect{u}+\vect{v}\rVert^2=9+2\,\vect{u}\cdot\vect{v}+16$.
+@ **The expansion.** $\lVert\vect{u}+\vect{v}\rVert^2=9+2\,\vect{u}\cdot\vect{v}+16$.
+---
+**I limiti.** Per Cauchy e Schwarz $-12\le\vect{u}\cdot\vect{v}\le 12$, quindi il quadrato va da $1$ a $49$ e la lunghezza da $1$ a $7$.
+@ **The limits.** By Cauchy-Schwarz $-12\le\vect{u}\cdot\vect{v}\le 12$, so the square goes from $1$ to $49$ and the length from $1$ to $7$.
+---
+**Il caso dato.** $25+12=37$, lunghezza $\sqrt{37}\approx 6{,}08$. L'angolo ha coseno $\tfrac{6}{12}$, cioè $60°$.
+@ **The given case.** $25+12=37$, length $\sqrt{37}\approx 6.08$. The angle has cosine $\tfrac{6}{12}$, that is $60°$.
+:::
+::: esercizio Quanti vettori ad angolo ottuso ¦ How many vectors at an obtuse angle [avanzato]
+Dimostra che in $\mathbb{R}^2$ si possono avere tre vettori con angoli a due a due maggiori di $90°$, e che quattro sono troppi.
+@ Prove that in $\mathbb{R}^2$ there can be three vectors with pairwise angles greater than $90°$, and that four are too many.
+>>> soluzione
+**Tre.** Le direzioni a $0°$, $120°$, $240°$ formano a due a due angoli di $120°$.
+@ **Three.** The directions at $0°$, $120°$, $240°$ form pairwise angles of $120°$.
+---
+**Quattro.** Ordinando quattro vettori per direzione, i quattro angoli fra vicini hanno somma $360°$. Se fossero tutti maggiori di $90°$ la somma supererebbe $360°$.
+@ **Four.** Ordering four vectors by direction, the four angles between neighbours add up to $360°$. If all were greater than $90°$ the sum would exceed $360°$.
+---
+**In generale.** In $\mathbb{R}^n$ il massimo è $n+1$. La dimostrazione usa i prodotti scalari negativi al posto degli angoli in fila.
+@ **In general.** In $\mathbb{R}^n$ the maximum is $n+1$. The proof uses negative dot products instead of angles in a row.
+:::
+
+# domande
+::: domanda Un coseno impossibile ¦ An impossible cosine
+Un programma calcola $\tfrac{\vect{u}\cdot\vect{v}}{\lVert\vect{u}\rVert\lVert\vect{v}\rVert}=1{,}3$. Che cosa si deduce?
+@ A program calculates $\tfrac{\vect{u}\cdot\vect{v}}{\lVert\vect{u}\rVert\lVert\vect{v}\rVert}=1.3$. What do we deduce?
+( ) Che i due vettori sono molto simili. | Il massimo è $1$, raggiunto dai vettori con la stessa direzione e lo stesso verso.
+@ That the two vectors are very similar. | The maximum is $1$, reached by vectors with the same direction and sense.
+(x) Che c'è un errore nel calcolo. | Cauchy e Schwarz vietano valori maggiori di $1$ in ogni dimensione.
+@ That there is an error in the calculation. | Cauchy-Schwarz forbids values greater than $1$ in every dimension.
+( ) Che la dimensione è maggiore di tre. | La disuguaglianza vale per ogni dimensione.
+@ That the dimension is greater than three. | The inequality holds for every dimension.
+:::
+::: domanda Aggiungere una direzione ¦ Adding a direction
+Hai approssimato $\vect{b}$ con la proiezione su $\vect{q}_1,\vect{q}_2$, ortonormali. Aggiungi $\vect{q}_3$, ortonormale agli altri. Che cosa cambia?
+@ You approximated $\vect{b}$ with its projection onto the orthonormal $\vect{q}_1,\vect{q}_2$. You add $\vect{q}_3$, orthonormal to the others. What changes?
+( ) Tutti i coefficienti vanno ricalcolati. | Accadrebbe con direzioni storte.
+@ All the coefficients must be recalculated. | That would happen with slanted directions.
+(x) Si aggiunge $(\vect{q}_3\cdot\vect{b})\vect{q}_3$, e l'errore diminuisce o resta uguale. | Il quadrato dell'errore cala esattamente di $(\vect{q}_3\cdot\vect{b})^2$.
+@ We add $(\vect{q}_3\cdot\vect{b})\vect{q}_3$, and the error decreases or stays the same. | The squared error drops by exactly $(\vect{q}_3\cdot\vect{b})^2$.
+( ) L'errore può aumentare. | Un sottospazio più grande contiene il punto di prima, quindi il migliore è almeno altrettanto buono.
+@ The error may increase. | A larger subspace contains the previous point, so the best one is at least as good.
+:::
+::: domanda Una matrice ortogonale ¦ An orthogonal matrix
+$Q$ è ortogonale. Quale affermazione è falsa?
+@ $Q$ is orthogonal. Which statement is false?
+( ) $\lVert Q\vect{x}\rVert=\lVert\vect{x}\rVert$ | È vera: $(Q\vect{x})\cdot(Q\vect{x})=\vect{x}^{\mathsf T}Q^{\mathsf T}Q\vect{x}=\vect{x}\cdot\vect{x}$.
+@ $\lVert Q\vect{x}\rVert=\lVert\vect{x}\rVert$ | It is true: $(Q\vect{x})\cdot(Q\vect{x})=\vect{x}^{\mathsf T}Q^{\mathsf T}Q\vect{x}=\vect{x}\cdot\vect{x}$.
+( ) $\det Q=\pm1$ | È vera: da $Q^{\mathsf T}Q=I$ segue $(\det Q)^2=1$.
+@ $\det Q=\pm1$ | It is true: from $Q^{\mathsf T}Q=I$ follows $(\det Q)^2=1$.
+(x) $Q^{\mathsf T}=Q$ | Vale solo per alcune, come le riflessioni. Per la rotazione di $90°$ la trasposta è la rotazione opposta.
+@ $Q^{\mathsf T}=Q$ | It holds only for some, such as reflections. For the rotation by $90°$ the transpose is the opposite rotation.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- $|\vect{u}\cdot\vect{v}|\le\lVert\vect{u}\rVert\lVert\vect{v}\rVert$: è ciò che dà senso agli angoli in ogni dimensione.
+@ $|\vect{u}\cdot\vect{v}|\le\lVert\vect{u}\rVert\lVert\vect{v}\rVert$: it is what gives meaning to angles in every dimension.
+- In una base ortonormale le coordinate sono prodotti scalari.
+@ In an orthonormal basis the coordinates are dot products.
+- La proiezione su un sottospazio è la somma delle proiezioni sulle direzioni ortogonali di una sua base.
+@ The projection onto a subspace is the sum of the projections onto the orthogonal directions of a basis of it.
+- Per una matrice ortogonale l'inversa è la trasposta, e lunghezze e angoli si conservano.
+@ For an orthogonal matrix the inverse is the transpose, and lengths and angles are preserved.
+- Aggiungere una direzione ortogonale lascia intatti i coefficienti già trovati.
+@ Adding an orthogonal direction leaves the coefficients already found intact.
+:::
+**Prima di questa lezione**: [Il punto più vicino](unit:ortogonalita-e-minimi-quadrati-1).
+@ **Before this lesson**: [The nearest point](unit:ortogonalita-e-minimi-quadrati-1).
+**Dopo questa lezione**: [Raddrizzare una base, risolvere i minimi quadrati](unit:ortogonalita-e-minimi-quadrati-3).
+@ **After this lesson**: [Straightening a basis, solving least squares](unit:ortogonalita-e-minimi-quadrati-3).
+**Per approfondire**: S. Axler, *Linear Algebra Done Right*, il capitolo sugli spazi con prodotto interno; M. Steele, *The Cauchy-Schwarz Master Class*.
+@ **Further reading**: S. Axler, *Linear Algebra Done Right*, the chapter on inner product spaces; M. Steele, *The Cauchy-Schwarz Master Class*.

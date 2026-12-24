@@ -1,0 +1,311 @@
+unit: teorema-spettrale-e-forme-quadratiche-3
+titolo: Trovare gli assi ¦ Finding the axes
+sottotitolo: Diagonalizzazione ortogonale, coniche, criterio di Sylvester ¦ Orthogonal diagonalisation, conics, Sylvester's criterion
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Che curva è questa? ¦ What curve is this?
+L'equazione $5x^2-4xy+8y^2=36$ descrive una curva. Senza il termine $-4xy$ si riconoscerebbe subito un'ellisse con gli assi lungo $x$ e $y$. Con quel termine la curva è girata. Di quanto? Quanto sono lunghi i suoi assi? E come si fa la stessa domanda per una superficie in dieci dimensioni, dove nessuno può disegnarla?
+@ The equation $5x^2-4xy+8y^2=36$ describes a curve. Without the term $-4xy$ we would recognise at once an ellipse with its axes along $x$ and $y$. With that term the curve is turned. By how much? How long are its axes? And how do we ask the same question about a surface in ten dimensions, where nobody can draw it?
+:::
+Il teorema spettrale assicura che gli assi esistono. Questa lezione mette in fila i passi per trovarli e due scorciatoie. La prima dice di che tipo è la forma senza calcolare gli autovalori, contando i segni dei pivot. La seconda, per tre o più variabili, usa una catena di determinanti sempre più grandi.
+@ The spectral theorem assures us that the axes exist. This lesson lines up the steps for finding them and two shortcuts. The first says what type the form is without calculating the eigenvalues, by counting the signs of the pivots. The second, for three or more variables, uses a chain of larger and larger determinants.
+
+# idea
+::: idea Scegliere tra gli assi veri e una descrizione veloce ¦ Choosing between the true axes and a quick description
+Ci sono due modi di ridurre una forma a somma di quadrati. Gli autovettori danno gli assi veri, perpendicolari, con le lunghezze giuste: costano la soluzione di un'equazione di grado $n$. Il completamento dei quadrati, che è l'eliminazione di Gauss sotto altro nome, dà assi storti in poche moltiplicazioni. I coefficienti sono diversi, i segni sono gli stessi. Per sapere se si è in una valle bastano i segni.
+@ There are two ways of reducing a form to a sum of squares. The eigenvectors give the true, perpendicular axes, with the right lengths: they cost the solution of an equation of degree $n$. Completing the squares, which is Gaussian elimination under another name, gives slanted axes in a few multiplications. The coefficients are different, the signs are the same. To know whether we are in a valley the signs are enough.
+:::
+Per descrivere un mobile a chi deve costruirlo servono misure prese ad angolo retto. Per sapere se passa dalla porta basta una stima fatta a occhio.
+@ To describe a piece of furniture to someone who must build it we need measurements taken at right angles. To know whether it goes through the door a rough estimate is enough.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Una stima a occhio può sbagliare. Il conteggio dei segni è esatto, ed è garantito da un teorema.
+@ A rough estimate can be wrong. Counting the signs is exact, and it is guaranteed by a theorem.
+- Le misure di un mobile non dipendono da chi le prende. I coefficienti del completamento dei quadrati cambiano con l'ordine delle variabili, e resta uguale soltanto quanti sono positivi e quanti negativi.
+@ The measurements of a piece of furniture do not depend on who takes them. The coefficients of the completed squares change with the order of the variables, and only how many are positive and how many negative stays the same.
+
+# esperimento
+::: previsione Assi dell'ellisse ¦ Axes of the ellipse
+La matrice di $5x^2-4xy+8y^2$ è $\begin{pmatrix}5&-2\\-2&8\end{pmatrix}$, con autovalori $4$ e $9$. La curva è $q=36$. Quanto misurano i semiassi?
+@ The matrix of $5x^2-4xy+8y^2$ is $\begin{pmatrix}5&-2\\-2&8\end{pmatrix}$, with eigenvalues $4$ and $9$. The curve is $q=36$. How long are the semi-axes?
+( ) $4$ e $9$
+@ $4$ and $9$
+( ) $2$ e $3$, con quello lungo in direzione dell'autovalore $9$
+@ $2$ and $3$, with the long one in the direction of the eigenvalue $9$
+(x) $3$ e $2$, con quello lungo in direzione dell'autovalore $4$
+@ $3$ and $2$, with the long one in the direction of the eigenvalue $4$
+( ) $6$ e $6$, perché $36=6^2$
+@ $6$ and $6$, because $36=6^2$
+>>> esito
+Negli assi propri l'equazione è $4u^2+9v^2=36$, cioè $\tfrac{u^2}{9}+\tfrac{v^2}{4}=1$. Lungo la direzione dell'autovalore piccolo la superficie sale piano, e per raggiungere quota $36$ occorre andare più lontano: il semiasse è $\sqrt{36/4}=3$.
+@ In its own axes the equation is $4u^2+9v^2=36$, that is $\tfrac{u^2}{9}+\tfrac{v^2}{4}=1$. Along the direction of the small eigenvalue the surface rises slowly, and to reach height $36$ we must go further: the semi-axis is $\sqrt{36/4}=3$.
+:::
+::: laboratorio trasformazioni
+{"vista":"forma","matrice":[[2,-1],[-1,3]]}
+---
+Questa forma somiglia a quella del problema, con numeri più piccoli. Leggi la direzione dei due assi e gli autovalori. Poi rendi uguali i due coefficienti puri e guarda dove si dispongono gli assi.
+@ This form resembles the one of the problem, with smaller numbers. Read the direction of the two axes and the eigenvalues. Then make the two pure coefficients equal and see where the axes settle.
+:::
+Con $a=c$ gli assi stanno sempre a $45°$, qualunque sia il termine misto. In generale l'angolo $\theta$ fra l'asse $x$ e un asse proprio soddisfa $\tan 2\theta=\tfrac{2b}{a-c}$: conta il rapporto fra il termine misto e la differenza fra i due puri. Se $b$ è piccolo rispetto ad $a-c$ gli assi restano vicini a quelli consueti. Se la differenza è piccola, anche un termine misto minuscolo li fa ruotare parecchio, e la direzione degli assi diventa un'informazione delicata.
+@ With $a=c$ the axes are always at $45°$, whatever the mixed term. In general the angle $\theta$ between the $x$ axis and one of the form's own axes satisfies $\tan 2\theta=\tfrac{2b}{a-c}$: what counts is the ratio between the mixed term and the difference between the two pure ones. If $b$ is small with respect to $a-c$ the axes stay close to the usual ones. If the difference is small, even a tiny mixed term makes them rotate a great deal, and the direction of the axes becomes delicate information.
+
+# formalismo
+**Diagonalizzazione ortogonale.** Per una matrice simmetrica $A$ si seguono cinque passi.
+@ **Orthogonal diagonalisation.** For a symmetric matrix $A$ we follow five steps.
+1. Si trovano gli autovalori, risolvendo $\det(A-\lambda I)=0$.
+@ Find the eigenvalues, by solving $\det(A-\lambda I)=0$.
+2. Per ogni autovalore si trova una base del nucleo di $A-\lambda I$.
+@ For each eigenvalue find a basis of the null space of $A-\lambda I$.
+3. Se un autovalore è ripetuto, si raddrizza la sua base con Gram e Schmidt.
+@ If an eigenvalue is repeated, straighten its basis with Gram-Schmidt.
+4. Si divide ogni vettore per la propria lunghezza e li si mette in colonna in $Q$.
+@ Divide each vector by its own length and place them as columns in $Q$.
+5. Si controlla: $Q^{\mathsf T}Q=I$ e $AQ=Q\Lambda$.
+@ Check: $Q^{\mathsf T}Q=I$ and $AQ=Q\Lambda$.
+::: lettura Un'ellisse nei suoi assi ¦ An ellipse in its own axes
+{{fig:ellisse}}
+---
+$$5x^2-4xy+8y^2=36\;\longrightarrow\;\parte{u}{4u^2}+\parte{v}{9v^2}=36\;\longrightarrow\;\frac{u^2}{\parte{u}{3^2}}+\frac{v^2}{\parte{v}{2^2}}=1$$
+[u] $u$ : la coordinata lungo $(2,1)$, autovalore $4$: asse lungo, semiasse $\sqrt{36/4}=3$
+@ the coordinate along $(2,1)$, eigenvalue $4$: long axis, semi-axis $\sqrt{36/4}=3$
+[v] $v$ : la coordinata lungo $(-1,2)$, autovalore $9$: asse corto, semiasse $\sqrt{36/9}=2$
+@ the coordinate along $(-1,2)$, eigenvalue $9$: short axis, semi-axis $\sqrt{36/9}=2$
+:::
+**Coniche con i termini di primo grado.** Per $\vect{x}^{\mathsf T}A\vect{x}+\vect{d}\cdot\vect{x}=k$ si cerca prima il **centro**, il punto in cui il gradiente $2A\vect{x}+\vect{d}$ si annulla. Spostando lì l'origine i termini di primo grado spariscono, e poi si ruotano gli assi. Se $\det A=0$ il centro può mancare: è il caso della parabola.
+@ **Conics with first-degree terms.** For $\vect{x}^{\mathsf T}A\vect{x}+\vect{d}\cdot\vect{x}=k$ we first look for the **centre**, the point where the gradient $2A\vect{x}+\vect{d}$ vanishes. Moving the origin there the first-degree terms disappear, and then the axes are rotated. If $\det A=0$ the centre may be missing: this is the case of the parabola.
+::: legge Legge di inerzia ¦ Law of inertia
+Comunque si riduca una forma quadratica a somma di quadrati con vettori indipendenti, il numero dei coefficienti positivi, quello dei negativi e quello dei nulli sono sempre gli stessi, uguali al numero di autovalori positivi, negativi e nulli.
+@ However a quadratic form is reduced to a sum of squares with independent vectors, the numbers of positive, negative and zero coefficients are always the same, equal to the numbers of positive, negative and zero eigenvalues.
+:::
+::: legge Criterio di Sylvester ¦ Sylvester's criterion
+Sia $\Delta_k$ il determinante del quadrato $k\times k$ in alto a sinistra di $A$, simmetrica. $A$ è definita positiva esattamente quando $\Delta_1,\Delta_2,\dots,\Delta_n$ sono tutti positivi. È definita negativa esattamente quando i segni si alternano cominciando dal meno: $\Delta_1<0$, $\Delta_2>0$, $\Delta_3<0$, e così via.
+@ Let $\Delta_k$ be the determinant of the top left $k\times k$ square of the symmetric matrix $A$. $A$ is positive definite exactly when $\Delta_1,\Delta_2,\dots,\Delta_n$ are all positive. It is negative definite exactly when the signs alternate starting with a minus: $\Delta_1<0$, $\Delta_2>0$, $\Delta_3<0$, and so on.
+:::
+| Domanda | Strumento più rapido |
+@ | Question | Quickest tool |
+|---|---|
+| la forma è definita positiva? | pivot dell'eliminazione, oppure Sylvester |
+@ | is the form positive definite? | pivots of elimination, or Sylvester |
+| quante direzioni salgono e quante scendono? | segni dei pivot |
+@ | how many directions rise and how many fall? | signs of the pivots |
+| quali sono gli assi, quanto sono lunghi? | autovalori e autovettori |
+@ | which are the axes, how long are they? | eigenvalues and eigenvectors |
+| qual è il massimo sulla sfera? | autovalore più grande |
+@ | what is the maximum on the sphere? | largest eigenvalue |
+::: approfondimento Come li trova un calcolatore ¦ How a computer finds them
+Per matrici grandi nessuno scrive il polinomio caratteristico: i suoi coefficienti sono troppo sensibili agli arrotondamenti. Un metodo antico e robusto, dovuto a Jacobi, ragiona così. Si cerca l'elemento più grande fuori dalla diagonale, si ruota il piano delle due coordinate coinvolte in modo da annullarlo, e si ripete. Ogni rotazione può far ricomparire piccoli numeri dove prima c'era zero, e però la somma dei quadrati fuori dalla diagonale diminuisce sempre. Dopo pochi giri la matrice è diagonale entro la precisione del calcolatore, e il prodotto delle rotazioni contiene gli assi.
+@ For large matrices nobody writes the characteristic polynomial: its coefficients are too sensitive to rounding. An old and robust method, due to Jacobi, reasons as follows. Look for the largest element off the diagonal, rotate the plane of the two coordinates involved so as to cancel it, and repeat. Each rotation may bring back small numbers where there was a zero, and yet the sum of the squares off the diagonal always decreases. After a few rounds the matrix is diagonal within the precision of the computer, and the product of the rotations contains the axes.
+:::
+
+# dimostrazione
+**I pivot e i determinanti.** Eseguiamo l'eliminazione senza scambi su $A$ simmetrica, con pivot $d_1,\dots,d_n$. Le mosse conservano i determinanti $\Delta_k$, quindi $\Delta_k=d_1d_2\cdots d_k$ e $d_k=\tfrac{\Delta_k}{\Delta_{k-1}}$, con $\Delta_0=1$. Il completamento dei quadrati produce esattamente
+@ **The pivots and the determinants.** We carry out elimination without swaps on the symmetric matrix $A$, with pivots $d_1,\dots,d_n$. The moves preserve the determinants $\Delta_k$, so $\Delta_k=d_1d_2\cdots d_k$ and $d_k=\tfrac{\Delta_k}{\Delta_{k-1}}$, with $\Delta_0=1$. Completing the squares produces exactly
+$$\vect{x}^{\mathsf T}A\vect{x}=d_1\ell_1^2+d_2\ell_2^2+\dots+d_n\ell_n^2,$$
+dove $\ell_k=x_k+(\text{⟦termini con¦terms with⟧ }x_{k+1},\dots,x_n)$ è la riga $k$ divisa per il suo pivot. In forma di matrici è $A=LDL^{\mathsf T}$, che si ottiene da $A=LU$ osservando che per la simmetria $U=DL^{\mathsf T}$.
+@ where $\ell_k=x_k+(\text{terms with }x_{k+1},\dots,x_n)$ is row $k$ divided by its pivot. In matrix form it is $A=LDL^{\mathsf T}$, which is obtained from $A=LU$ by observing that by symmetry $U=DL^{\mathsf T}$.
+**Il criterio.** Se tutti i $\Delta_k$ sono positivi, l'eliminazione procede senza intoppi e tutti i pivot sono positivi. La forma è una somma di quadrati con coefficienti positivi, e si annulla soltanto se $\ell_n=\dots=\ell_1=0$, cioè per $\vect{x}=\vect{0}$: è definita positiva.
+@ **The criterion.** If all the $\Delta_k$ are positive, elimination proceeds smoothly and all the pivots are positive. The form is a sum of squares with positive coefficients, and vanishes only if $\ell_n=\dots=\ell_1=0$, that is for $\vect{x}=\vect{0}$: it is positive definite.
+Viceversa, sia $A$ definita positiva. Il quadrato $k\times k$ in alto a sinistra è la matrice della forma ristretta ai vettori con $x_{k+1}=\dots=x_n=0$, quindi è anch'esso definito positivo. I suoi autovalori sono positivi, e il determinante $\Delta_k$, che è il loro prodotto, è positivo. Per il caso negativo si applica il criterio a $-A$, i cui determinanti sono $(-1)^k\Delta_k$. $\square$
+@ Conversely, let $A$ be positive definite. The top left $k\times k$ square is the matrix of the form restricted to the vectors with $x_{k+1}=\dots=x_n=0$, so it too is positive definite. Its eigenvalues are positive, and the determinant $\Delta_k$, which is their product, is positive. For the negative case we apply the criterion to $-A$, whose determinants are $(-1)^k\Delta_k$. $\square$
+**L'inerzia.** Supponiamo che una riduzione abbia $p$ coefficienti positivi e un'altra $p'>p$. I vettori su cui la seconda è positiva riempiono, insieme allo zero, un sottospazio di dimensione $p'$. Quelli su cui la prima è negativa o nulla ne riempiono uno di dimensione $n-p$. Poiché $p'+(n-p)>n$, i due sottospazi hanno in comune un vettore non nullo, su cui la forma sarebbe insieme positiva e minore o uguale a zero: impossibile. $\square$
+@ **The inertia.** Suppose that one reduction has $p$ positive coefficients and another $p'>p$. The vectors on which the second is positive fill, together with zero, a subspace of dimension $p'$. Those on which the first is negative or zero fill one of dimension $n-p$. Since $p'+(n-p)>n$, the two subspaces share a non-zero vector, on which the form would be both positive and less than or equal to zero: impossible. $\square$
+
+# esempi
+::: esempio La curva del problema ¦ The curve of the problem
+Trovare gli assi di $5x^2-4xy+8y^2=36$.
+@ Find the axes of $5x^2-4xy+8y^2=36$.
+**Gli autovalori.** $\lambda^2-13\lambda+36=0$: $4$ e $9$.
+@ **The eigenvalues.** $\lambda^2-13\lambda+36=0$: $4$ and $9$.
+**Gli autovettori.** Per $4$: $x-2y=0$, direzione $(2,1)$. Per $9$ la perpendicolare, $(-1,2)$. Infatti $A(-1,2)=(-9,18)$.
+@ **The eigenvectors.** For $4$: $x-2y=0$, direction $(2,1)$. For $9$ the perpendicular, $(-1,2)$. Indeed $A(-1,2)=(-9,18)$.
+**La curva.** $4u^2+9v^2=36$: ellisse con semiassi $3$ e $2$, asse maggiore lungo $(2,1)$, inclinato di circa $26{,}6°$. Un vertice è $\tfrac{3}{\sqrt5}(2,1)$, e sostituendo: $\tfrac95(20-8+8)=36$.
+@ **The curve.** $4u^2+9v^2=36$: an ellipse with semi-axes $3$ and $2$, major axis along $(2,1)$, inclined by about $26.6°$. One vertex is $\tfrac{3}{\sqrt5}(2,1)$, and substituting: $\tfrac95(20-8+8)=36$.
+:::
+::: esempio Una curva con il centro altrove ¦ A curve with its centre elsewhere
+Riconoscere $x^2-4xy+y^2+2x+2y=5$.
+@ Recognise $x^2-4xy+y^2+2x+2y=5$.
+**Il centro.** $2x-4y+2=0$ e $-4x+2y+2=0$: $x=1$, $y=1$. Lì il primo membro vale $1-4+1+2+2=2$.
+@ **The centre.** $2x-4y+2=0$ and $-4x+2y+2=0$: $x=1$, $y=1$. There the left-hand side equals $1-4+1+2+2=2$.
+**La forma.** Misurando dal centro resta $X^2-4XY+Y^2=5-2=3$. Autovalori: $3$ lungo $(1,-1)$, $-1$ lungo $(1,1)$.
+@ **The form.** Measuring from the centre what remains is $X^2-4XY+Y^2=5-2=3$. Eigenvalues: $3$ along $(1,-1)$, $-1$ along $(1,1)$.
+**La curva.** $3u^2-v^2=3$, cioè $u^2-\tfrac{v^2}{3}=1$: un'iperbole con centro $(1,1)$ e vertici a distanza $1$ dal centro, nella direzione $(1,-1)$.
+@ **The curve.** $3u^2-v^2=3$, that is $u^2-\tfrac{v^2}{3}=1$: a hyperbola with centre $(1,1)$ and vertices at distance $1$ from the centre, in the direction $(1,-1)$.
+:::
+::: esempio Tre variabili, senza autovalori ¦ Three variables, without eigenvalues
+Dire se $\begin{pmatrix}4&2&0\\2&5&3\\0&3&6\end{pmatrix}$ è definita positiva.
+@ Say whether $\begin{pmatrix}4&2&0\\2&5&3\\0&3&6\end{pmatrix}$ is positive definite.
+**Con Sylvester.** $\Delta_1=4$, $\Delta_2=20-4=16$, $\Delta_3=4(30-9)-2(12-0)=60$. Tutti positivi: sì.
+@ **With Sylvester.** $\Delta_1=4$, $\Delta_2=20-4=16$, $\Delta_3=4(30-9)-2(12-0)=60$. All positive: yes.
+**Con i pivot.** $4$; poi $5-1=4$; poi $6-\tfrac94=\tfrac{15}4$. Il loro prodotto è $60$, come deve essere.
+@ **With the pivots.** $4$; then $5-1=4$; then $6-\tfrac94=\tfrac{15}4$. Their product is $60$, as it must be.
+**La somma di quadrati.** $4\left(x+\tfrac12y\right)^2+4\left(y+\tfrac34z\right)^2+\tfrac{15}4z^2$. Gli assi veri richiederebbero le radici di un'equazione di terzo grado, e per la domanda posta sono superflui.
+@ **The sum of squares.** $4\left(x+\tfrac12y\right)^2+4\left(y+\tfrac34z\right)^2+\tfrac{15}4z^2$. The true axes would require the roots of an equation of third degree, and for the question asked they are superfluous.
+:::
+```python Gli assi con le rotazioni di Jacobi ¦ The axes with Jacobi rotations
+from math import atan2, cos, sin, sqrt
+
+def jacobi(A):
+    n = len(A)
+    A = [list(map(float, r)) for r in A]
+    Q = [[float(i == j) for j in range(n)] for i in range(n)]
+    ⟦giri¦rounds⟧ = 0
+    while True:
+        p, q = max(((i, j) for i in range(n) for j in range(i)), key=lambda t: abs(A[t[0]][t[1]]))
+        if abs(A[p][q]) < 1e-12:
+            return [A[i][i] for i in range(n)], Q, ⟦giri¦rounds⟧
+        t = atan2(2 * A[p][q], A[p][p] - A[q][q]) / 2       # tan 2t = 2b / (a - c)
+        c, s = cos(t), sin(t)
+        for M in (A, Q):                                    # ⟦ruota le colonne p e q¦rotate columns p and q⟧
+            for r in M:
+                r[p], r[q] = c * r[p] + s * r[q], -s * r[p] + c * r[q]
+        A[p], A[q] = ([c * x + s * y for x, y in zip(A[p], A[q])],
+                      [-s * x + c * y for x, y in zip(A[p], A[q])])
+        ⟦giri¦rounds⟧ += 1
+
+for A in ([[5, -2], [-2, 8]], [[4, 2, 0], [2, 5, 3], [0, 3, 6]]):
+    ⟦valori¦values⟧, Q, ⟦giri¦rounds⟧ = jacobi(A)
+    print("⟦autovalori¦eigenvalues⟧:", sorted(round(v, 4) for v in ⟦valori¦values⟧), "⟦rotazioni¦rotations⟧:", ⟦giri¦rounds⟧)
+    ⟦errore¦error⟧ = max(abs(sum(A[i][k] * Q[k][j] for k in range(len(A))) - ⟦valori¦values⟧[j] * Q[i][j])
+                 for i in range(len(A)) for j in range(len(A)))
+    print("AQ = QΛ:", ⟦errore¦error⟧ < 1e-10)
+>>> uscita
+⟦autovalori: [4.0, 9.0] rotazioni: 1¦eigenvalues: [4.0, 9.0] rotations: 1⟧
+AQ = QΛ: True
+⟦autovalori: [1.4516, 4.6395, 8.9089] rotazioni: 9¦eigenvalues: [1.4516, 4.6395, 8.9089] rotations: 9⟧
+AQ = QΛ: True
+```
+
+# errori
+::: errore Associare l'asse lungo all'autovalore grande ¦ Associating the long axis with the large eigenvalue
+Il semiasse di $q=k$ lungo $\vect{q}_i$ è $\sqrt{k/\lambda_i}$: autovalore grande, asse corto. Per le nuvole di dati, dove la matrice misura la dispersione, accade il contrario, e conviene sempre chiedersi che cosa rappresenti la matrice.
+@ The semi-axis of $q=k$ along $\vect{q}_i$ is $\sqrt{k/\lambda_i}$: large eigenvalue, short axis. For clouds of data, where the matrix measures the spread, the opposite happens, and it is always best to ask what the matrix represents.
+:::
+::: errore Controllare soltanto il determinante in tre variabili ¦ Checking only the determinant in three variables
+La matrice diagonale con elementi $1,-1,-1$ ha determinante $1$ e descrive una forma indefinita. Servono tutti i $\Delta_k$.
+@ The diagonal matrix with elements $1,-1,-1$ has determinant $1$ and describes an indefinite form. All the $\Delta_k$ are needed.
+:::
+::: errore Usare Sylvester con il «maggiore o uguale» ¦ Using Sylvester with “greater than or equal”
+$\begin{pmatrix}0&0\\0&-1\end{pmatrix}$ ha $\Delta_1=0$ e $\Delta_2=0$, ed è semidefinita negativa. Per le forme semidefinite positive vanno controllati tutti i quadrati disposti lungo la diagonale, scelti in ogni modo.
+@ $\begin{pmatrix}0&0\\0&-1\end{pmatrix}$ has $\Delta_1=0$ and $\Delta_2=0$, and is negative semidefinite. For positive semidefinite forms all the squares placed along the diagonal, chosen in every way, must be checked.
+:::
+
+# esercizi
+::: esercizio Un'ellisse a quarantacinque gradi ¦ An ellipse at forty-five degrees [base]
+Riconosci $3x^2+2xy+3y^2=8$ e trova i semiassi.
+@ Recognise $3x^2+2xy+3y^2=8$ and find the semi-axes.
+>>> soluzione
+**Gli autovalori.** $\begin{pmatrix}3&1\\1&3\end{pmatrix}$: $4$ lungo $(1,1)$, $2$ lungo $(1,-1)$.
+@ **The eigenvalues.** $\begin{pmatrix}3&1\\1&3\end{pmatrix}$: $4$ along $(1,1)$, $2$ along $(1,-1)$.
+---
+**La curva.** $4u^2+2v^2=8$: ellisse con semiassi $\sqrt2$ lungo $(1,1)$ e $2$ lungo $(1,-1)$.
+@ **The curve.** $4u^2+2v^2=8$: an ellipse with semi-axes $\sqrt2$ along $(1,1)$ and $2$ along $(1,-1)$.
+:::
+::: esercizio Sylvester con un parametro ¦ Sylvester with a parameter [base]
+Per quali $k$ è definita positiva $\begin{pmatrix}1&1&1\\1&2&2\\1&2&k\end{pmatrix}$?
+@ For which $k$ is $\begin{pmatrix}1&1&1\\1&2&2\\1&2&k\end{pmatrix}$ positive definite?
+>>> soluzione
+**I primi due.** $\Delta_1=1$, $\Delta_2=2-1=1$: positivi.
+@ **The first two.** $\Delta_1=1$, $\Delta_2=2-1=1$: positive.
+---
+**Il terzo.** $1(2k-4)-1(k-2)+1(2-2)=k-2$.
+@ **The third.** $1(2k-4)-1(k-2)+1(2-2)=k-2$.
+---
+**La risposta.** Per $k>2$. Con $k=2$ la forma è semidefinita: le ultime due righe diventano uguali.
+@ **The answer.** For $k>2$. With $k=2$ the form is semidefinite: the last two rows become equal.
+:::
+::: esercizio L'angolo di rotazione ¦ The angle of rotation [medio]
+Trova di quanto ruotare gli assi per $7x^2-6\sqrt3\,xy+13y^2=16$ e scrivi la curva.
+@ Find by how much to rotate the axes for $7x^2-6\sqrt3\,xy+13y^2=16$ and write the curve.
+>>> soluzione
+**L'angolo.** $a=7$, $c=13$, $b=-3\sqrt3$: $\tan2\theta=\tfrac{-6\sqrt3}{-6}=\sqrt3$, quindi $\theta=30°$.
+@ **The angle.** $a=7$, $c=13$, $b=-3\sqrt3$: $\tan2\theta=\tfrac{-6\sqrt3}{-6}=\sqrt3$, so $\theta=30°$.
+---
+**Gli autovalori.** Somma $20$, prodotto $91-27=64$: $4$ e $16$. Lungo $\left(\tfrac{\sqrt3}2,\tfrac12\right)$ la forma vale $\tfrac{21-18+13}{4}=4$.
+@ **The eigenvalues.** Sum $20$, product $91-27=64$: $4$ and $16$. Along $\left(\tfrac{\sqrt3}2,\tfrac12\right)$ the form equals $\tfrac{21-18+13}{4}=4$.
+---
+**La curva.** $4u^2+16v^2=16$, cioè $\tfrac{u^2}{4}+v^2=1$: ellisse con semiassi $2$ e $1$.
+@ **The curve.** $4u^2+16v^2=16$, that is $\tfrac{u^2}{4}+v^2=1$: an ellipse with semi-axes $2$ and $1$.
+:::
+::: esercizio Contare salite e discese ¦ Counting rises and falls [medio]
+Senza calcolare gli autovalori, trova quanti sono positivi e quanti negativi per $\begin{pmatrix}1&2&0\\2&1&1\\0&1&1\end{pmatrix}$.
+@ Without calculating the eigenvalues, find how many are positive and how many negative for $\begin{pmatrix}1&2&0\\2&1&1\\0&1&1\end{pmatrix}$.
+>>> soluzione
+**L'eliminazione.** Primo pivot $1$. Con $R_2\leftarrow R_2-2R_1$ la seconda riga è $(0,-3,1)$: secondo pivot $-3$.
+@ **The elimination.** First pivot $1$. With $R_2\leftarrow R_2-2R_1$ the second row is $(0,-3,1)$: second pivot $-3$.
+---
+**Il terzo.** $R_3\leftarrow R_3+\tfrac13R_2$ dà $\left(0,0,\tfrac43\right)$: terzo pivot $\tfrac43$.
+@ **The third.** $R_3\leftarrow R_3+\tfrac13R_2$ gives $\left(0,0,\tfrac43\right)$: third pivot $\tfrac43$.
+---
+**Il conteggio.** Due positivi e uno negativo. Controllo: il determinante è $1\cdot(-3)\cdot\tfrac43=-4$, negativo come deve essere con un solo autovalore negativo.
+@ **The count.** Two positive and one negative. Check: the determinant is $1\cdot(-3)\cdot\tfrac43=-4$, negative as it must be with a single negative eigenvalue.
+:::
+::: esercizio Gli elementi più grandi stanno sulla diagonale ¦ The largest elements are on the diagonal [avanzato]
+$A$ è definita positiva. Dimostra che $a_{ii}>0$, che $a_{ij}^2<a_{ii}a_{jj}$ per $i\neq j$, e che l'elemento più grande in valore assoluto sta sulla diagonale.
+@ $A$ is positive definite. Prove that $a_{ii}>0$, that $a_{ij}^2<a_{ii}a_{jj}$ for $i\neq j$, and that the element largest in absolute value lies on the diagonal.
+>>> soluzione
+**La diagonale.** $a_{ii}=\vect{e}_i^{\mathsf T}A\vect{e}_i>0$.
+@ **The diagonal.** $a_{ii}=\vect{e}_i^{\mathsf T}A\vect{e}_i>0$.
+---
+**Le coppie.** Sui vettori con le sole componenti $i$ e $j$ la forma è quella della matrice $\begin{pmatrix}a_{ii}&a_{ij}\\a_{ij}&a_{jj}\end{pmatrix}$, ancora definita positiva, quindi con determinante positivo.
+@ **The pairs.** On vectors with only components $i$ and $j$ the form is that of the matrix $\begin{pmatrix}a_{ii}&a_{ij}\\a_{ij}&a_{jj}\end{pmatrix}$, still positive definite, hence with positive determinant.
+---
+**Il più grande.** Se $m$ è il massimo della diagonale, $a_{ij}^2<a_{ii}a_{jj}\le m^2$, quindi $|a_{ij}|<m$ per $i\neq j$.
+@ **The largest.** If $m$ is the maximum of the diagonal, $a_{ij}^2<a_{ii}a_{jj}\le m^2$, so $|a_{ij}|<m$ for $i\neq j$.
+---
+**Un uso.** È un controllo istantaneo: una matrice con un elemento fuori dalla diagonale più grande di tutti quelli sulla diagonale non può essere definita positiva.
+@ **A use.** It is an instant check: a matrix with an off-diagonal element larger than all those on the diagonal cannot be positive definite.
+:::
+
+# domande
+::: domanda Pivot e autovalori ¦ Pivots and eigenvalues
+I pivot di una matrice simmetrica sono $2,\,5,\,-1$. Che cosa si sa degli autovalori?
+@ The pivots of a symmetric matrix are $2,\,5,\,-1$. What do we know about the eigenvalues?
+( ) Sono $2$, $5$ e $-1$. | I valori in generale differiscono; coincidono i segni e il prodotto.
+@ They are $2$, $5$ and $-1$. | The values differ in general; what coincides is the signs and the product.
+(x) Due sono positivi e uno negativo, con prodotto $-10$. | La legge di inerzia conserva i segni, e il determinante è il prodotto di entrambi i gruppi.
+@ Two are positive and one negative, with product $-10$. | The law of inertia preserves the signs, and the determinant is the product of both groups.
+( ) La loro somma è $6$. | La somma degli autovalori è la traccia della matrice di partenza, che i pivot non conservano.
+@ Their sum is $6$. | The sum of the eigenvalues is the trace of the original matrix, which the pivots do not preserve.
+:::
+::: domanda Tre determinanti ¦ Three determinants
+Per una matrice simmetrica $3\times 3$ si trova $\Delta_1=-2$, $\Delta_2=3$, $\Delta_3=-1$. Di che tipo è la forma?
+@ For a symmetric $3\times 3$ matrix we find $\Delta_1=-2$, $\Delta_2=3$, $\Delta_3=-1$. What type is the form?
+( ) Indefinita, perché i segni sono diversi. | Per il caso negativo i segni devono proprio alternarsi, cominciando dal meno.
+@ Indefinite, because the signs differ. | For the negative case the signs must indeed alternate, starting with a minus.
+(x) Definita negativa. | I pivot sono $-2,\,-\tfrac32,\,-\tfrac13$, tutti negativi.
+@ Negative definite. | The pivots are $-2,\,-\tfrac32,\,-\tfrac13$, all negative.
+( ) Definita positiva. | Servirebbero tre determinanti positivi.
+@ Positive definite. | Three positive determinants would be needed.
+:::
+::: domanda L'asse di un'ellisse ¦ The axis of an ellipse
+Un'ellisse $\vect{x}^{\mathsf T}A\vect{x}=1$ ha autovalori $\tfrac1{25}$ e $\tfrac14$. Quanto è lunga da un capo all'altro nella direzione maggiore?
+@ An ellipse $\vect{x}^{\mathsf T}A\vect{x}=1$ has eigenvalues $\tfrac1{25}$ and $\tfrac14$. How long is it from end to end in the major direction?
+( ) $5$ | È il semiasse, $\tfrac{1}{\sqrt{1/25}}$.
+@ $5$ | It is the semi-axis, $\tfrac{1}{\sqrt{1/25}}$.
+(x) $10$ | Il doppio del semiasse $5$.
+@ $10$ | Twice the semi-axis $5$.
+( ) $4$ | È la lunghezza nell'altra direzione, con semiasse $2$.
+@ $4$ | It is the length in the other direction, with semi-axis $2$.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Autovalori, autovettori, raddrizzare, normalizzare, controllare: $A=Q\Lambda Q^{\mathsf T}$.
+@ Eigenvalues, eigenvectors, straighten, normalise, check: $A=Q\Lambda Q^{\mathsf T}$.
+- La curva $q=k$ ha semiassi $\sqrt{k/\lambda_i}$ lungo gli autovettori.
+@ The curve $q=k$ has semi-axes $\sqrt{k/\lambda_i}$ along the eigenvectors.
+- Con termini di primo grado si trova prima il centro.
+@ With first-degree terms we find the centre first.
+- I segni dei pivot sono i segni degli autovalori.
+@ The signs of the pivots are the signs of the eigenvalues.
+- Tutti i determinanti $\Delta_k$ positivi: forma definita positiva.
+@ All the determinants $\Delta_k$ positive: positive definite form.
+:::
+**Prima di questa lezione**: [Il teorema spettrale](unit:teorema-spettrale-e-forme-quadratiche-2) e [Raddrizzare una base, risolvere i minimi quadrati](unit:ortogonalita-e-minimi-quadrati-3).
+@ **Before this lesson**: [The spectral theorem](unit:teorema-spettrale-e-forme-quadratiche-2) and [Straightening a basis, solving least squares](unit:ortogonalita-e-minimi-quadrati-3).
+**Dopo questa lezione**: [Vibrazioni, inerzia, nuvole di dati](unit:teorema-spettrale-e-forme-quadratiche-4).
+@ **After this lesson**: [Vibrations, inertia, clouds of data](unit:teorema-spettrale-e-forme-quadratiche-4).
+**Per approfondire**: C. Meyer, *Matrix Analysis and Applied Linear Algebra*, il capitolo su autovalori e forme quadratiche; G. Golub e C. Van Loan, *Matrix Computations*, sul metodo di Jacobi.
+@ **Further reading**: C. Meyer, *Matrix Analysis and Applied Linear Algebra*, the chapter on eigenvalues and quadratic forms; G. Golub and C. Van Loan, *Matrix Computations*, on the Jacobi method.

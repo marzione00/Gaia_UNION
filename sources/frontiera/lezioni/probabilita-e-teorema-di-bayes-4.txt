@@ -1,0 +1,291 @@
+unit: probabilita-e-teorema-di-bayes-4
+titolo: Filtri, guasti, tribunali ¦ Filters, faults, courtrooms
+sottotitolo: Molti indizi deboli, una decisione, e il modo in cui un conto giusto diventa ingiusto ¦ Many weak clues, one decision, and how a right calculation becomes unjust
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Una casella piena ¦ A full mailbox
+Su cento messaggi ricevuti quaranta sono indesiderati. Nessuna parola basta a riconoscerli: «gratis» compare anche in qualche messaggio onesto, «riunione» in qualche truffa. Come può un programma mettere insieme decine di indizi così deboli e decidere in un millesimo di secondo?
+@ Out of a hundred messages received forty are unwanted. No single word is enough to recognise them: “free” also appears in some honest messages, “meeting” in some scams. How can a program put together dozens of such weak clues and decide in a thousandth of a second?
+:::
+La risposta usa le quote della lezione precedente e una semplificazione audace. Dopo il calcolo resta una scelta: a quale fiducia un messaggio va nascosto? Perdere una lettera importante costa più che leggere una pubblicità. La stessa struttura, indizi più costi, ritorna nella ricerca dei guasti, nelle diagnosi e nei processi, dove un numero corretto usato male ha prodotto condanne ingiuste.
+@ The answer uses the odds of the previous lesson and a bold simplification. After the calculation a choice remains: at what confidence should a message be hidden? Losing an important letter costs more than reading an advertisement. The same structure, clues plus costs, returns in fault finding, in diagnoses and in trials, where a correct number badly used has produced unjust convictions.
+
+# idea
+::: idea Ogni parola vota ¦ Every word votes
+Ogni parola del messaggio vota, con un peso che dipende da quanto è più frequente fra gli indesiderati che fra i buoni. I voti si sommano, e il totale si confronta con una soglia. Una parola ugualmente frequente nei due gruppi vota zero; una parola tipica di uno solo dei due pesa molto.
+@ Every word in the message votes, with a weight that depends on how much more frequent it is among the unwanted than among the good. The votes add up, and the total is compared with a threshold. A word equally frequent in the two groups votes zero; a word typical of only one of the two weighs a lot.
+:::
+È un'assemblea in cui ogni partecipante ha un'opinione modesta. Nessuno convince da solo, e insieme arrivano a una decisione netta.
+@ It is an assembly in which every participant has a modest opinion. No one is convincing alone, and together they reach a clear decision.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- In un'assemblea le persone si influenzano. Il filtro suppone che, dentro ciascun gruppo di messaggi, le parole compaiano indipendentemente: è falso, e di solito basta.
+@ In an assembly people influence one another. The filter assumes that, within each group of messages, words appear independently: it is false, and usually good enough.
+- L'assemblea decide a maggioranza. Qui la soglia dipende da quanto costano i due tipi di errore.
+@ The assembly decides by majority. Here the threshold depends on how much the two kinds of error cost.
+
+# esperimento
+::: previsione Due parole contrarie ¦ Two opposing words
+«Gratis» compare in trenta indesiderati su cento e in due buoni su cento; «riunione» in un indesiderato su cento e in dieci buoni su cento. Un messaggio le contiene entrambe, e gli indesiderati sono quaranta su cento. Quanto è probabile che lo sia?
+@ “Free” appears in thirty unwanted messages in a hundred and in two good ones in a hundred; “meeting” in one unwanted in a hundred and in ten good in a hundred. A message contains both, and the unwanted are forty in a hundred. How likely is it to be unwanted?
+( ) Circa $90\%$: «gratis» è un segnale forte.
+@ About $90\%$: “free” is a strong signal.
+(x) $50\%$.
+@ $50\%$.
+( ) $40\%$: le due parole si annullano.
+@ $40\%$: the two words cancel out.
+( ) Circa $9\%$: «riunione» assolve.
+@ About $9\%$: “meeting” acquits.
+>>> esito
+Le quote: partenza $40:60=2:3$. «Gratis» moltiplica per $\tfrac{30}{2}=15$, «riunione» per $\tfrac1{10}$. Il prodotto è $\tfrac23\cdot 15\cdot\tfrac1{10}=1$, cioè quota $1:1$. I due voti quasi si bilanciano, con un piccolo vantaggio di «gratis» che compensa la partenza.
+@ The odds: start $40:60=2:3$. “Free” multiplies by $\tfrac{30}{2}=15$, “meeting” by $\tfrac1{10}$. The product is $\tfrac23\cdot 15\cdot\tfrac1{10}=1$, that is odds of $1:1$. The two votes almost balance, with a small advantage for “free” that makes up for the start.
+:::
+::: laboratorio bayes
+{"storia":"posta","prima":40,"vero":30,"falso":2}
+---
+Il segnale è la parola «gratis». Leggi la fiducia dopo il segnale, poi scrivi al suo posto i dati di «riunione»: uno su cento fra gli indesiderati, dieci su cento fra i buoni. Quale delle due parole sposta di più la fiducia?
+@ The signal is the word “free”. Read the confidence after the signal, then put in its place the data for “meeting”: one in a hundred among the unwanted, ten in a hundred among the good. Which of the two words shifts confidence more?
+:::
+Con «gratis» la fiducia sale dal $40\%$ al $90{,}9\%$; con «riunione» scende al $6{,}3\%$. Per confrontare gli spostamenti conviene guardare i fattori: $15$ da una parte, $10$ dall'altra. In percentuali il confronto inganna, perché vicino a zero e a cento la stessa spinta produce spostamenti piccoli. I programmi lavorano infatti con i logaritmi delle quote, dove ogni parola ha un peso fisso.
+@ With “free” the confidence rises from $40\%$ to $90.9\%$; with “meeting” it falls to $6.3\%$. To compare the shifts it is best to look at the factors: $15$ on one side, $10$ on the other. In percentages the comparison misleads, because near zero and one hundred the same push produces small shifts. Programs in fact work with the logarithms of the odds, where every word has a fixed weight.
+
+# formalismo
+::: definizione Indipendenza condizionata ¦ Conditional independence
+$E_1$ ed $E_2$ sono **indipendenti dato** $H$ se $P(E_1\cap E_2\mid H)=P(E_1\mid H)\,P(E_2\mid H)$.
+@ $E_1$ and $E_2$ are **independent given** $H$ if $P(E_1\cap E_2\mid H)=P(E_1\mid H)\,P(E_2\mid H)$.
+:::
+Due parole tipiche degli indesiderati compaiono spesso insieme nella casella intera, quindi sono dipendenti; dentro il gruppo degli indesiderati possono ignorarsi. Il **classificatore bayesiano ingenuo** suppone che accada sempre così.
+@ Two words typical of unwanted messages often appear together in the whole mailbox, so they are dependent; within the group of the unwanted they may ignore each other. The **naive Bayes classifier** assumes that this is always so.
+::: legge Somma dei pesi ¦ Sum of the weights
+Se i segnali $w_1,\dots,w_n$ sono indipendenti dato $H$ e dato $H^c$, il logaritmo della quota finale è $\ln\dfrac{P(H)}{P(H^c)}+\sum_{i=1}^{n}\ln\dfrac{P(w_i\mid H)}{P(w_i\mid H^c)}$.
+@ If the signals $w_1,\dots,w_n$ are independent given $H$ and given $H^c$, the logarithm of the final odds is $\ln\dfrac{P(H)}{P(H^c)}+\sum_{i=1}^{n}\ln\dfrac{P(w_i\mid H)}{P(w_i\mid H^c)}$.
+:::
+::: lettura I voti sulla linea dei pesi ¦ The votes on the line of weights
+{{fig:voti}}
+---
+$$\parte{t}{\ln\tfrac{40}{60}}+\parte{g}{\ln\tfrac{30}{2}}+\parte{r}{\ln\tfrac{1}{10}}=0$$
+[t] $\ln\tfrac{40}{60}\approx{-0{,}41}$ : il punto di partenza, prima di leggere
+@ the starting point, before reading
+[g] $\ln 15\approx 2{,}71$ : il voto di «gratis», verso gli indesiderati
+@ the vote of “free”, towards the unwanted
+[r] $\ln\tfrac1{10}\approx{-2{,}30}$ : il voto di «riunione», verso i buoni
+@ the vote of “meeting”, towards the good
+:::
+Le probabilità $P(w\mid H)$ si stimano contando in un archivio di messaggi già classificati. Una parola mai vista fra i buoni avrebbe frequenza zero e un peso infinito, capace di annullare tutti gli altri voti. Si corregge aggiungendo un'osservazione finta per parte: con $k$ presenze su $n$ messaggi si usa $\tfrac{k+1}{n+2}$.
+@ The probabilities $P(w\mid H)$ are estimated by counting in an archive of already classified messages. A word never seen among the good ones would have frequency zero and an infinite weight, capable of cancelling all the other votes. This is corrected by adding one imaginary observation on each side: with $k$ occurrences in $n$ messages we use $\tfrac{k+1}{n+2}$.
+::: legge La soglia dai costi ¦ The threshold from the costs
+Se nascondere un messaggio buono costa $c$ volte più che lasciare passare un indesiderato, conviene nascondere quando la quota finale supera $c$, cioè quando la probabilità supera $\tfrac{c}{1+c}$.
+@ If hiding a good message costs $c$ times as much as letting an unwanted one through, it is best to hide it when the final odds exceed $c$, that is when the probability exceeds $\tfrac{c}{1+c}$.
+:::
+| Campo | Ipotesi | Segnali | Errore più caro |
+@ | Field | Hypothesis | Signals | Costlier error |
+|---|---|---|---|
+| posta | indesiderato | parole, mittente | perdere una lettera |
+@ | mail | unwanted | words, sender | losing a letter |
+| officina | guasto in un modulo | rumori, misure | smontare il pezzo sano o ripartire col guasto |
+@ | workshop | fault in a module | noises, measurements | dismantling the sound part or restarting with the fault |
+| ambulatorio | malattia | sintomi, esami | dipende dalla malattia e dalla cura |
+@ | surgery | disease | symptoms, tests | depends on the disease and the treatment |
+| tribunale | colpevolezza | prove, testimoni | condannare un innocente |
+@ | courtroom | guilt | evidence, witnesses | convicting an innocent person |
+::: approfondimento Un quadrato di troppo ¦ One square too many
+In Inghilterra, alla fine degli anni Novanta, una madre perse due figli nella culla e fu accusata di averli uccisi. Un esperto disse alla giuria che la probabilità di due morti naturali era una su $73$ milioni: aveva elevato al quadrato la stima di una su $8543$ valida per un caso. Gli errori erano due. Le due morti potevano avere una causa familiare comune, quindi il quadrato era illecito. Inoltre quel numero era la probabilità del fatto se l'imputata era innocente, e fu ascoltato come la probabilità che fosse innocente. Anche un doppio omicidio è rarissimo, e il confronto andava fatto fra le due rarità. La Royal Statistical Society protestò pubblicamente nel 2001; la condanna fu annullata nel 2003.
+@ In England, at the end of the 1990s, a mother lost two children in the cot and was accused of having killed them. An expert told the jury that the probability of two natural deaths was one in $73$ million: he had squared the estimate of one in $8543$ valid for a single case. The errors were two. The two deaths could have a common family cause, so the square was illegitimate. Moreover that number was the probability of the fact if the accused was innocent, and it was heard as the probability that she was innocent. A double murder is extremely rare too, and the comparison had to be made between the two rarities. The Royal Statistical Society protested publicly in 2001; the conviction was quashed in 2003.
+:::
+
+# dimostrazione
+**La somma.** La regola delle quote dà quota finale $=\tfrac{P(H)}{P(H^c)}\prod_i\tfrac{P(w_i\mid H)}{P(w_i\mid H^c)}$, dove il prodotto si giustifica con l'indipendenza condizionata. Il logaritmo trasforma il prodotto in somma. $\square$
+@ **The sum.** The odds rule gives final odds $=\tfrac{P(H)}{P(H^c)}\prod_i\tfrac{P(w_i\mid H)}{P(w_i\mid H^c)}$, where the product is justified by conditional independence. The logarithm turns the product into a sum. $\square$
+**La soglia.** Sia $p$ la probabilità che il messaggio sia indesiderato, e sia uno il costo di lasciarlo passare. Nascondendolo si paga in media $c\,(1-p)$, lasciandolo passare si paga $p$. Nascondere conviene quando $c\,(1-p)<p$, cioè $\tfrac{p}{1-p}>c$. $\square$
+@ **The threshold.** Let $p$ be the probability that the message is unwanted, and let one be the cost of letting it through. Hiding it costs $c\,(1-p)$ on average, letting it through costs $p$. Hiding is worthwhile when $c\,(1-p)<p$, that is $\tfrac{p}{1-p}>c$. $\square$
+**La correzione $\tfrac{k+1}{n+2}$.** Se prima di contare ogni frequenza $x$ fra $0$ e $1$ è ugualmente credibile, dopo $k$ presenze su $n$ la credibilità di $x$ è proporzionale a $x^k(1-x)^{n-k}$. La probabilità della presenza successiva è la media di $x$ con questi pesi, $\tfrac{\int_0^1x^{k+1}(1-x)^{n-k}dx}{\int_0^1x^k(1-x)^{n-k}dx}$. Con la formula $\int_0^1x^a(1-x)^b\,dx=\tfrac{a!\,b!}{(a+b+1)!}$ il quoziente vale $\tfrac{k+1}{n+2}$. $\square$
+@ **The correction $\tfrac{k+1}{n+2}$.** If before counting every frequency $x$ between $0$ and $1$ is equally credible, after $k$ occurrences in $n$ the credibility of $x$ is proportional to $x^k(1-x)^{n-k}$. The probability of the next occurrence is the mean of $x$ with these weights, $\tfrac{\int_0^1x^{k+1}(1-x)^{n-k}dx}{\int_0^1x^k(1-x)^{n-k}dx}$. With the formula $\int_0^1x^a(1-x)^b\,dx=\tfrac{a!\,b!}{(a+b+1)!}$ the quotient equals $\tfrac{k+1}{n+2}$. $\square$
+
+# esempi
+::: esempio Un'impronta in una grande città ¦ A match in a large city
+Una traccia genetica coincide con quella di una persona su un milione. In una città di due milioni di abitanti si trova qualcuno che coincide, cercando a caso in un archivio e senza altri indizi. Quanto è probabile che sia la fonte della traccia?
+@ A genetic trace matches that of one person in a million. In a city of two million inhabitants someone who matches is found, searching at random in an archive and with no other clues. How likely are they to be the source of the trace?
+**La folla.** Supponiamo che la fonte abiti in città. Oltre a lei ci si aspetta che coincidano altre $\tfrac{2\,000\,000-1}{1\,000\,000}\approx 2$ persone.
+@ **The crowd.** Suppose the source lives in the city. Besides them we expect another $\tfrac{2\,000\,000-1}{1\,000\,000}\approx 2$ people to match.
+**La quota.** $1:2$, cioè circa $\tfrac13$.
+@ **The odds.** $1:2$, that is about $\tfrac13$.
+**Il confronto.** «Una su un milione» descrive la rarità della coincidenza. Bastano pochi indizi ordinari, come la presenza sul posto, per portare la quota molto in alto: la prova genetica è fortissima insieme ad altro, debole da sola.
+@ **The comparison.** “One in a million” describes the rarity of the match. A few ordinary clues, such as presence at the scene, are enough to raise the odds a great deal: genetic evidence is very strong together with something else, weak alone.
+:::
+::: esempio Quando nascondere un messaggio ¦ When to hide a message
+Perdere un messaggio buono costa quanto leggere cinquanta indesiderati. Con «gratis» la fiducia è $90{,}9\%$. Conviene nasconderlo?
+@ Losing a good message costs as much as reading fifty unwanted ones. With “free” the confidence is $90.9\%$. Should it be hidden?
+**La soglia.** Quota maggiore di $50$, cioè probabilità maggiore di $\tfrac{50}{51}\approx 98\%$.
+@ **The threshold.** Odds greater than $50$, that is a probability greater than $\tfrac{50}{51}\approx 98\%$.
+**La decisione.** La quota con «gratis» è $\tfrac23\cdot 15=10$: il messaggio resta visibile.
+@ **The decision.** The odds with “free” are $\tfrac23\cdot 15=10$: the message stays visible.
+**Un altro indizio.** Una seconda parola con fattore $6$ porterebbe la quota a $60$, sopra la soglia.
+@ **Another clue.** A second word with a factor of $6$ would take the odds to $60$, above the threshold.
+:::
+::: esempio Cercare nel posto giusto ¦ Looking in the right place
+Una nave ha perso un contenitore: nella zona A con probabilità $0{,}6$, nella B con probabilità $0{,}4$. Ogni giorno si può esplorare una zona, e se il contenitore è lì lo si trova con probabilità $0{,}8$. In quale ordine conviene cercare?
+@ A ship has lost a container: in zone A with probability $0.6$, in zone B with probability $0.4$. Every day one zone can be explored, and if the container is there it is found with probability $0.8$. In what order should we search?
+**Il primo giorno.** In A il successo ha probabilità $0{,}48$, in B $0{,}32$: si comincia da A.
+@ **The first day.** In A success has probability $0.48$, in B $0.32$: we start from A.
+**Dopo un giorno a vuoto.** Le quote diventano $0{,}6\cdot 0{,}2:0{,}4=3:10$. La fiducia in B è $\tfrac{10}{13}\approx 0{,}77$, e il successo in B vale $0{,}62$ contro $0{,}18$ in A: si passa a B.
+@ **After a fruitless day.** The odds become $0.6\cdot 0.2:0.4=3:10$. The confidence in B is $\tfrac{10}{13}\approx 0.77$, and success in B is worth $0.62$ against $0.18$ in A: we move to B.
+**Dopo due giorni a vuoto.** $0{,}12:0{,}08=3:2$, le quote di partenza: si torna ad A, e il ciclo riprende.
+@ **After two fruitless days.** $0.12:0.08=3:2$, the starting odds: we go back to A, and the cycle starts again.
+:::
+Un filtro completo sta in poche righe. Impara da sei messaggi già classificati e giudica due messaggi nuovi.
+@ A complete filter fits in a few lines. It learns from six already classified messages and judges two new ones.
+```python Un filtro bayesiano ingenuo ¦ A naive Bayes filter
+from math import exp, log
+
+⟦brutti¦bad⟧ = ["⟦vinci premio subito¦win prize now⟧", "⟦premio gratis subito¦free prize now⟧", "⟦gratis domani¦free tomorrow⟧"]
+⟦buoni¦good⟧ = ["⟦riunione domani ufficio¦meeting tomorrow office⟧", "⟦appunti riunione¦meeting notes⟧", "⟦pranzo domani¦lunch tomorrow⟧"]
+
+def ⟦quota¦share⟧(⟦parola¦word⟧, ⟦messaggi¦messages⟧):          # (k + 1) / (n + 2)
+    k = sum(⟦parola¦word⟧ in m.split() for m in ⟦messaggi¦messages⟧)
+    return (k + 1) / (len(⟦messaggi¦messages⟧) + 2)
+
+def ⟦giudica¦judge⟧(⟦testo¦text⟧):
+    ⟦peso¦weight⟧ = log(len(⟦brutti¦bad⟧) / len(⟦buoni¦good⟧))
+    for ⟦parola¦word⟧ in ⟦testo¦text⟧.split():
+        ⟦voto¦vote⟧ = log(⟦quota¦share⟧(⟦parola¦word⟧, ⟦brutti¦bad⟧) / ⟦quota¦share⟧(⟦parola¦word⟧, ⟦buoni¦good⟧))
+        print(f"  {⟦parola¦word⟧:9} {⟦voto¦vote⟧:+.2f}")
+        ⟦peso¦weight⟧ += ⟦voto¦vote⟧
+    return 1 / (1 + exp(-⟦peso¦weight⟧))
+
+for ⟦testo¦text⟧ in ["⟦premio gratis¦free prize⟧", "⟦gratis riunione domani¦free meeting tomorrow⟧"]:
+    print(f"{⟦testo¦text⟧}: {⟦giudica¦judge⟧(⟦testo¦text⟧):.2f}")
+>>> uscita
+⟦  premio    +1.10¦  free      +1.10⟧
+⟦  gratis    +1.10¦  prize     +1.10⟧
+⟦premio gratis: 0.90¦free prize: 0.90⟧
+⟦  gratis    +1.10¦  free      +1.10⟧
+⟦  riunione  -1.10¦  meeting   -1.10⟧
+⟦  domani    -0.41¦  tomorrow  -0.41⟧
+⟦gratis riunione domani: 0.40¦free meeting tomorrow: 0.40⟧
+```
+La funzione $\tfrac1{1+e^{-x}}$, che riporta il peso totale a una probabilità, è la stessa che si incontra nella regressione logistica e nelle reti neurali.
+@ The function $\tfrac1{1+e^{-x}}$, which turns the total weight back into a probability, is the same one met in logistic regression and in neural networks.
+
+# errori
+::: errore Contare parole gemelle come indizi separati ¦ Counting twin words as separate clues
+«Premio» e «vinci» arrivano spesso insieme. Il filtro ingenuo somma due voti pieni e diventa troppo sicuro. L'ordine fra i messaggi resta di solito buono, e le probabilità dichiarate vanno prese con cautela.
+@ “Prize” and “win” often come together. The naive filter adds two full votes and becomes overconfident. The ranking of the messages usually stays good, and the declared probabilities should be taken with caution.
+:::
+::: errore Lasciare uno zero nelle stime ¦ Leaving a zero in the estimates
+Una parola assente dall'archivio dei buoni avrebbe probabilità zero, e un solo nome proprio condannerebbe qualunque lettera. L'osservazione finta aggiunta a ogni conteggio evita il problema.
+@ A word absent from the archive of good messages would have probability zero, and a single proper name would condemn any letter. The imaginary observation added to every count avoids the problem.
+:::
+::: errore Presentare la rarità di un fatto come prova di colpa ¦ Presenting the rarity of a fact as proof of guilt
+Un fatto raro se l'imputato è innocente può esserlo anche se è colpevole. Conta il rapporto fra le due rarità, e poi la quota di partenza.
+@ A fact that is rare if the accused is innocent may be rare even if they are guilty. What counts is the ratio between the two rarities, and then the starting odds.
+:::
+
+# esercizi
+::: esercizio Tre parole ¦ Three words [base]
+Quota di partenza $2:3$. Un messaggio contiene tre parole con fattori $15$, $4$ e $0{,}5$. Quanto è probabile che sia indesiderato?
+@ Starting odds $2:3$. A message contains three words with factors $15$, $4$ and $0.5$. How likely is it to be unwanted?
+>>> soluzione
+**Il prodotto.** $\tfrac23\cdot 15\cdot 4\cdot 0{,}5=20$.
+@ **The product.** $\tfrac23\cdot 15\cdot 4\cdot 0.5=20$.
+---
+**La probabilità.** $\tfrac{20}{21}\approx 95{,}2\%$.
+@ **The probability.** $\tfrac{20}{21}\approx 95.2\%$.
+:::
+::: esercizio Mai visto ¦ Never seen [base]
+Un componente ha superato dieci collaudi su dieci. Quale probabilità di guasto al prossimo collaudo dà la regola $\tfrac{k+1}{n+2}$? E dopo cento collaudi superati?
+@ A component has passed ten tests out of ten. What probability of failure at the next test does the rule $\tfrac{k+1}{n+2}$ give? And after a hundred tests passed?
+>>> soluzione
+**Dieci.** Zero guasti: $\tfrac{0+1}{10+2}=\tfrac1{12}\approx 8{,}3\%$.
+@ **Ten.** Zero failures: $\tfrac{0+1}{10+2}=\tfrac1{12}\approx 8.3\%$.
+---
+**Cento.** $\tfrac1{102}\approx 1\%$. L'assenza di guasti rassicura in proporzione al numero delle prove, e mai del tutto.
+@ **A hundred.** $\tfrac1{102}\approx 1\%$. The absence of failures reassures in proportion to the number of trials, and never completely.
+:::
+::: esercizio La soglia di un allarme ¦ The threshold of an alarm [medio]
+Fermare un impianto sano costa $2000$ euro; lasciare in funzione un impianto guasto costa $100\,000$ euro. Da quale probabilità di guasto conviene fermarlo?
+@ Stopping a sound plant costs $2000$ euros; leaving a faulty plant running costs $100\,000$ euros. From what probability of a fault is it worth stopping it?
+>>> soluzione
+**I due costi medi.** Fermare: $2000\,(1-p)$. Proseguire: $100\,000\,p$.
+@ **The two mean costs.** Stopping: $2000\,(1-p)$. Continuing: $100\,000\,p$.
+---
+**La soglia.** Conviene fermare se $\tfrac{p}{1-p}>\tfrac{2000}{100\,000}=\tfrac1{50}$, cioè $p>\tfrac1{51}\approx 2\%$.
+@ **The threshold.** Stopping is worthwhile if $\tfrac{p}{1-p}>\tfrac{2000}{100\,000}=\tfrac1{50}$, that is $p>\tfrac1{51}\approx 2\%$.
+---
+**La lettura.** Qui si agisce anche quando il guasto è improbabile, al contrario della posta.
+@ **The reading.** Here we act even when the fault is unlikely, the opposite of the mail.
+:::
+::: esercizio Le due rarità ¦ The two rarities [medio]
+Un fatto ha probabilità $10^{-6}$ se l'imputato è innocente e $10^{-7}$ se è colpevole. L'accusa dice: «la spiegazione innocente ha una probabilità su un milione». Che cosa dice il rapporto?
+@ A fact has probability $10^{-6}$ if the accused is innocent and $10^{-7}$ if guilty. The prosecution says: “the innocent explanation has one chance in a million”. What does the ratio say?
+>>> soluzione
+**Il rapporto.** $\tfrac{10^{-7}}{10^{-6}}=\tfrac1{10}$ in favore della colpa: il fatto è dieci volte più atteso se l'imputato è innocente.
+@ **The ratio.** $\tfrac{10^{-7}}{10^{-6}}=\tfrac1{10}$ in favour of guilt: the fact is ten times more expected if the accused is innocent.
+---
+**La conclusione.** La prova scagiona, pur essendo rarissima la spiegazione innocente.
+@ **The conclusion.** The evidence clears the accused, although the innocent explanation is extremely rare.
+:::
+::: esercizio Due parole gemelle ¦ Two twin words [avanzato]
+Fra gli indesiderati «premio» e «vinci» compaiono sempre insieme, in trenta messaggi su cento; fra i buoni compaiono sempre insieme, in due su cento. Confronta la quota vera e quella del filtro ingenuo per un messaggio che le contiene, partendo da $2:3$.
+@ Among the unwanted “prize” and “win” always appear together, in thirty messages in a hundred; among the good they always appear together, in two in a hundred. Compare the true odds and those of the naive filter for a message that contains them, starting from $2:3$.
+>>> soluzione
+**La vera.** Le due parole sono un solo indizio, di fattore $15$: quota $10$, probabilità $90{,}9\%$.
+@ **The true ones.** The two words are a single clue, with factor $15$: odds $10$, probability $90.9\%$.
+---
+**L'ingenua.** Due fattori $15$: quota $\tfrac23\cdot 225=150$, probabilità $99{,}3\%$.
+@ **The naive ones.** Two factors of $15$: odds $\tfrac23\cdot 225=150$, probability $99.3\%$.
+---
+**La conseguenza.** Con la soglia a quota $50$ il filtro ingenuo nasconde il messaggio e il conto giusto lo lascia passare. Per questo si uniscono le parole molto legate, oppure si impara la soglia dai dati.
+@ **The consequence.** With the threshold at odds of $50$ the naive filter hides the message and the right calculation lets it through. This is why closely linked words are merged, or the threshold is learned from the data.
+:::
+
+# domande
+::: domanda Che cosa suppone il filtro ¦ What the filter assumes
+Il filtro ingenuo suppone che le parole siano:
+@ The naive filter assumes that words are:
+( ) Indipendenti nella casella intera. | Se fossero indipendenti lì, le parole tipiche degli indesiderati sarebbero sparse a caso, e inutili.
+@ Independent in the whole mailbox. | If they were independent there, the words typical of the unwanted would be scattered at random, and useless.
+(x) Indipendenti dentro ciascuno dei due gruppi. | È l'indipendenza condizionata, che permette di sommare i pesi.
+@ Independent within each of the two groups. | It is conditional independence, which allows the weights to be added.
+( ) Ugualmente frequenti nei due gruppi. | In questo caso ogni peso sarebbe zero.
+@ Equally frequent in the two groups. | In this case every weight would be zero.
+:::
+::: domanda Costi più alti ¦ Higher costs
+Il costo di perdere un messaggio buono raddoppia. Che cosa cambia?
+@ The cost of losing a good message doubles. What changes?
+( ) La probabilità che un messaggio sia indesiderato. | Le probabilità descrivono i fatti; i costi riguardano la scelta.
+@ The probability that a message is unwanted. | Probabilities describe the facts; costs concern the choice.
+( ) I pesi delle parole. | Vengono dai conteggi nell'archivio, che restano uguali.
+@ The weights of the words. | They come from the counts in the archive, which stay the same.
+(x) La soglia, che raddoppia in quota. | Da $c$ a $2c$: servono indizi più forti per nascondere.
+@ The threshold, whose odds double. | From $c$ to $2c$: stronger clues are needed to hide.
+:::
+::: domanda La parola neutra ¦ The neutral word
+«Il» compare in novanta indesiderati su cento e in novanta buoni su cento. Quanto pesa?
+@ “The” appears in ninety unwanted messages in a hundred and in ninety good ones in a hundred. How much does it weigh?
+(x) Zero: $\ln 1=0$. | Conta il confronto fra i gruppi, e qui sono uguali.
+@ Zero: $\ln 1=0$. | What counts is the comparison between the groups, and here they are equal.
+( ) Molto, perché è frequentissima. | La frequenza alta, uguale nei due gruppi, lascia la quota com'era.
+@ A lot, because it is very frequent. | High frequency, equal in the two groups, leaves the odds as they were.
+( ) Meno di zero, perché è una parola comune. | Un peso negativo richiede che sia più frequente fra i buoni.
+@ Less than zero, because it is a common word. | A negative weight requires it to be more frequent among the good.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Con indizi indipendenti in ciascun gruppo, i logaritmi dei rapporti si sommano.
+@ With clues independent within each group, the logarithms of the ratios add up.
+- Le frequenze si stimano contando, con una correzione che evita gli zeri.
+@ Frequencies are estimated by counting, with a correction that avoids zeros.
+- La probabilità descrive; la decisione richiede anche i costi.
+@ Probability describes; the decision also requires the costs.
+- La rarità di un fatto prova qualcosa soltanto nel confronto fra due spiegazioni.
+@ The rarity of a fact proves something only in the comparison between two explanations.
+:::
+**Prima di questa lezione**: [Alberi, tabelle, rapporti](unit:probabilita-e-teorema-di-bayes-3).
+@ **Before this lesson**: [Trees, tables, ratios](unit:probabilita-e-teorema-di-bayes-3).
+**Dopo questa lezione**: [Un numero deciso dal caso](unit:variabili-discrete-1), dove gli esiti diventano numeri.
+@ **After this lesson**: [A number decided by chance](unit:variabili-discrete-1), where outcomes become numbers.
+**Per approfondire**: L. Schneps e C. Colmez, *Math on Trial*, sui numeri usati male nei processi; C. D. Manning, P. Raghavan e H. Schütze, *Introduction to Information Retrieval*, il capitolo 13.
+@ **Further reading**: L. Schneps and C. Colmez, *Math on Trial*, on numbers misused in trials; C. D. Manning, P. Raghavan and H. Schütze, *Introduction to Information Retrieval*, chapter 13.

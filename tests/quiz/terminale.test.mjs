@@ -241,7 +241,7 @@ test('terminale: VAI porta a un quesito qualunque e la mappa distingue i saltati
     }
     assert.equal(t.run.index, 1);
     // Il punto raggiunto viaggia con la prova salvata.
-    const { snapshot, resume } = await import('../../src/quiz/terminale.js');
+    const { snapshot, resume } = await import('../../src/quiz/terminale/prova.js');
     const u = newTerminal();
     assert.ok(resume(u, snapshot(t), banks, T0));
     assert.equal(stati(u)[5].stato, 'saltata');

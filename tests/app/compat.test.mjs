@@ -35,7 +35,8 @@ test('compat: i ripieghi per Safari 15.0-15.3 funzionano e vengono caricati per 
         Object.hasOwn = saved.hasOwn;
         globalThis.structuredClone = saved.clone;
     }
-    assert.ok(read('src/app.js').startsWith("import './compat.js';"));
+    const ingresso = read('src/app.js');
+    assert.ok(ingresso.indexOf("import './compat.js';") === ingresso.indexOf('import '), 'per primo');
     for (const p of ['src/scene/worker.js', 'src/craft/worker.js', 'src/worlds/zone-worker.js']) {
         const s = read(p);
         assert.ok(s.includes("import '../compat.js';"), p);

@@ -24,7 +24,7 @@ const { systemArchitecture } = await import('../../src/scene/systems.js');
 const { stars } = await import('../../src/scene/data.js');
 const { beltRing, dustBand } = await import('../../src/scene/minor-bodies.js');
 const { meteorShowers, cometState, streamOf } = await import('../../src/scene/comete.js');
-const { sphereMesh } = await import('../../src/renderer.js');
+const { sphereMesh } = await import('../../src/renderer/meshes.js');
 const { whatHappens } = await import('../../src/craft/succede.js');
 
 export const QUALITIES = ['high', 'balanced', 'low'];

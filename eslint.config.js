@@ -55,7 +55,7 @@ export default [
     { files: CATALOGHI, rules: { 'max-lines': 'off' } },
     { files: ['src/**/*worker*.js'], languageOptions: { globals: { ...globals.worker } } },
     { files: ['scripts/**', 'tests/**', 'tools/**', '*.config.js'], languageOptions: { globals: { ...globals.node } } },
-    { files: ['tools/collaudo/**'], languageOptions: { globals: { ...globals.browser, GAIA: 'readonly' } } },
+    { files: ['tools/**'], languageOptions: { globals: { ...globals.browser, GAIA: 'readonly' } } },
     {
         // I test ricalcolano i numeri scritti nelle lezioni e cercano caratteri di controllo rimasti nei testi.
         files: ['tests/**'],

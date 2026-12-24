@@ -1,0 +1,332 @@
+unit: decomposizione-ai-valori-singolari-4
+titolo: Comprimere, consigliare, diffidare ¦ Compressing, recommending, distrusting
+sottotitolo: Immagini, gusti nascosti e sistemi che ingigantiscono gli errori ¦ Images, hidden tastes and systems that magnify errors
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Tre domande, una sola risposta ¦ Three questions, a single answer
+Una fotografia in bianco e nero di mille righe per ottocento colonne contiene ottocentomila numeri: quanti ne servono davvero? Un servizio di film conosce pochi voti per ogni utente: come indovina quelli mancanti? Un programma risolve un sistema lineare e restituisce un numero con sedici cifre: quante sono vere?
+@ A black and white photograph of one thousand rows by eight hundred columns contains eight hundred thousand numbers: how many are really needed? A film service knows few ratings for each user: how does it guess the missing ones? A program solves a linear system and returns a number with sixteen digits: how many are true?
+:::
+Le tre domande riguardano la stessa lista, quella dei valori singolari. Se decrescono in fretta, pochi strati bastano: la fotografia si comprime, i gusti si riassumono in pochi fattori. Se il rapporto fra il primo e l'ultimo è enorme, un errore minuscolo sui dati può diventare grande nel risultato, e le ultime cifre sono rumore. La velocità con cui la lista scende è un vantaggio per chi comprime e un pericolo per chi inverte.
+@ The three questions concern the same list, that of the singular values. If they decrease quickly, few layers are enough: the photograph can be compressed, tastes can be summed up in a few factors. If the ratio between the first and the last is enormous, a tiny error in the data can become large in the result, and the last digits are noise. The speed with which the list falls is an advantage for whoever compresses and a danger for whoever inverts.
+
+# idea
+::: idea Andata facile, ritorno difficile ¦ Easy there, hard back
+Una matrice che schiaccia molto una direzione è comoda in un verso solo. All'andata quella direzione quasi sparisce, e trascurarla costa poco. Al ritorno occorre ingrandirla di altrettanto, e insieme a essa si ingrandisce ogni piccolo errore. Lo stesso valore singolare, piccolissimo, è un dettaglio trascurabile per chi comprime e il centro del problema per chi inverte.
+@ A matrix that flattens one direction a great deal is convenient in one sense only. On the way there that direction almost disappears, and neglecting it costs little. On the way back it must be enlarged by the same amount, and with it every small error is enlarged too. The same tiny singular value is a negligible detail for whoever compresses and the heart of the problem for whoever inverts.
+:::
+Chi osserva una statua da lontano la descrive bene in due parole. Chi volesse ricostruirne le rughe da quella stessa distanza sbaglierebbe di molto, perché un tremolio dell'aria sposta tutto ciò che è così piccolo.
+@ Whoever looks at a statue from afar describes it well in a few words. Whoever wanted to reconstruct its wrinkles from that same distance would go badly wrong, because a tremor in the air displaces everything that is so small.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Con una statua ci si può avvicinare. Con una matrice data l'informazione schiacciata è quella che è, e per migliorarla servono misure diverse.
+@ With a statue we can move closer. With a given matrix the flattened information is what it is, and to improve it different measurements are needed.
+- La distanza confonde tutti i dettagli allo stesso modo. Una matrice confonde soltanto certe direzioni, e la decomposizione dice quali.
+@ Distance blurs all details in the same way. A matrix blurs only certain directions, and the decomposition says which.
+
+# esperimento
+::: previsione Un centesimo di differenza ¦ One hundredth of a difference
+Il sistema $3x+2{,}5y=5{,}5$, $2{,}5x+2y=4{,}5$ ha soluzione $(1,1)$. Il primo termine noto viene misurato di nuovo e risulta $5{,}51$. Di quanto cambia la soluzione?
+@ The system $3x+2.5y=5.5$, $2.5x+2y=4.5$ has solution $(1,1)$. The first constant term is measured again and turns out to be $5.51$. How much does the solution change?
+( ) Di circa un centesimo.
+@ By about one hundredth.
+( ) Di circa due millesimi, la stessa variazione relativa del dato.
+@ By about two thousandths, the same relative variation as the data.
+(x) Di circa un decimo.
+@ By about one tenth.
+( ) Il sistema diventa impossibile.
+@ The system becomes impossible.
+>>> esito
+L'inversa è $\begin{pmatrix}-8&10\\10&-12\end{pmatrix}$, quindi la variazione è $0{,}01\cdot(-8,\;10)=(-0{,}08;\;0{,}10)$: la nuova soluzione è $(0{,}92;\;1{,}10)$. Un dato cambiato di due parti su mille ha spostato le incognite di otto e dieci parti su cento.
+@ The inverse is $\begin{pmatrix}-8&10\\10&-12\end{pmatrix}$, so the variation is $0.01\cdot(-8,\;10)=(-0.08;\;0.10)$: the new solution is $(0.92;\;1.10)$. A value changed by two parts in a thousand has shifted the unknowns by eight and ten parts in a hundred.
+:::
+::: laboratorio trasformazioni
+{"vista":"assi","matrice":[[3,2.5],[2.5,2]],"angolo":25}
+---
+L'ellisse è quasi un segmento. Trova la coppia con immagini perpendicolari, aiutandoti con il pulsante «Vai alla coppia giusta» perché basta un grado di errore a perderla, e leggi i due valori singolari: il loro rapporto misura quanto il ritorno sia pericoloso.
+@ The ellipse is almost a segment. Find the pair with perpendicular images, with the help of the “Go to the right pair” button because one degree of error is enough to lose it, and read the two singular values: their ratio measures how dangerous the way back is.
+:::
+I valori sono circa $5{,}05$ e $0{,}05$, con rapporto $102$. Le due rette del sistema hanno pendenze $-1{,}2$ e $-1{,}25$, quasi uguali: si incrociano in un punto, e basta spostarne una di poco perché l'incrocio scivoli lontano. Il determinante vale $-0{,}25$, un numero dall'aspetto innocuo che nasconde il pericolo. Il rapporto fra i valori singolari lo rivela.
+@ The values are about $5.05$ and $0.05$, with ratio $102$. The two lines of the system have slopes $-1.2$ and $-1.25$, almost equal: they cross at one point, and a small shift of one of them is enough for the crossing to slide far away. The determinant equals $-0.25$, a number of harmless appearance that hides the danger. The ratio between the singular values reveals it.
+
+# formalismo
+**Comprimere.** Conservare $k$ strati di una matrice $m\times n$ richiede $k(m+n+1)$ numeri al posto di $mn$. La quota di informazione conservata, in somma di quadrati, è $\tfrac{\sigma_1^2+\dots+\sigma_k^2}{\sum\sigma_i^2}$.
+@ **Compressing.** Storing $k$ layers of an $m\times n$ matrix requires $k(m+n+1)$ numbers instead of $mn$. The share of information kept, in sum of squares, is $\tfrac{\sigma_1^2+\dots+\sigma_k^2}{\sum\sigma_i^2}$.
+**Consigliare.** Una tabella di voti, con gli utenti in riga e i film in colonna, è quasi di rango basso, perché i gusti dipendono da poche tendenze. Si scrive $A\approx FG^{\mathsf T}$, con $F$ di dimensione $m\times k$ e $G$ di dimensione $n\times k$: la riga $i$ di $F$ dice quanto l'utente $i$ ama ciascuna tendenza, la riga $j$ di $G$ quanto il film $j$ la contiene. Queste tendenze si chiamano **fattori latenti**, perché nessuno le ha indicate: emergono dai dati. Il voto mancante si stima con il prodotto scalare fra le due righe.
+@ **Recommending.** A table of ratings, with users as rows and films as columns, is almost of low rank, because tastes depend on a few tendencies. We write $A\approx FG^{\mathsf T}$, with $F$ of size $m\times k$ and $G$ of size $n\times k$: row $i$ of $F$ says how much user $i$ likes each tendency, row $j$ of $G$ how much film $j$ contains it. These tendencies are called **latent factors**, because nobody has pointed them out: they emerge from the data. A missing rating is estimated by the dot product of the two rows.
+**Diffidare.** Per misurare il pericolo dell'inversione serve un numero solo.
+@ **Distrusting.** To measure the danger of inversion a single number is needed.
+::: definizione Numero di condizionamento ¦ Condition number
+Il **numero di condizionamento** di una matrice invertibile è $\kappa(A)=\dfrac{\sigma_1}{\sigma_n}=\lVert A\rVert\,\lVert A^{-1}\rVert$. Vale sempre $\kappa\ge 1$, con uguaglianza per i multipli delle matrici ortogonali.
+@ The **condition number** of an invertible matrix is $\kappa(A)=\dfrac{\sigma_1}{\sigma_n}=\lVert A\rVert\,\lVert A^{-1}\rVert$. We always have $\kappa\ge 1$, with equality for multiples of orthogonal matrices.
+:::
+::: legge Quanto cresce l'errore relativo ¦ How much the relative error grows
+Se $A\vect{x}=\vect{b}$ e $A(\vect{x}+\vect{\delta})=\vect{b}+\vect{\beta}$, allora $\dfrac{\lVert\vect{\delta}\rVert}{\lVert\vect{x}\rVert}\le\kappa(A)\,\dfrac{\lVert\vect{\beta}\rVert}{\lVert\vect{b}\rVert}$.
+@ If $A\vect{x}=\vect{b}$ and $A(\vect{x}+\vect{\delta})=\vect{b}+\vect{\beta}$, then $\dfrac{\lVert\vect{\delta}\rVert}{\lVert\vect{x}\rVert}\le\kappa(A)\,\dfrac{\lVert\vect{\beta}\rVert}{\lVert\vect{b}\rVert}$.
+:::
+::: lettura Un cerchio di errori diventa un ago ¦ A circle of errors becomes a needle
+{{fig:ago}}
+---
+$$\parte{d}{\text{⟦errore relativo su¦relative error on⟧ }\vect{x}}\;\le\;\frac{\parte{g}{\sigma_1}}{\parte{p}{\sigma_n}}\cdot\parte{b}{\text{⟦errore relativo su¦relative error on⟧ }\vect{b}}$$
+[b] ⟦errore su¦error on⟧ $\vect{b}$ : un cerchietto di valori possibili attorno al dato
+@ a small circle of possible values around the data
+[g] $\sigma_1$ : la direzione in cui il ritorno riduce l'errore
+@ the direction in which the way back reduces the error
+[p] $\sigma_n$ : la direzione in cui il ritorno lo ingrandisce di più
+@ the direction in which the way back enlarges it the most
+[d] ⟦errore su¦error on⟧ $\vect{x}$ : un'ellisse lunga e sottile di soluzioni possibili
+@ a long, thin ellipse of possible solutions
+:::
+Una regola pratica: risolvendo un sistema con $\kappa\approx 10^p$ si perdono circa $p$ cifre decimali. Un numero ordinario di un calcolatore ne ha sedici, e con $\kappa=10^{12}$ ne restano quattro.
+@ A rule of thumb: solving a system with $\kappa\approx 10^p$ we lose about $p$ decimal digits. An ordinary computer number has sixteen, and with $\kappa=10^{12}$ four remain.
+| $\kappa(A)$ | Giudizio | Che cosa fare |
+@ | $\kappa(A)$ | Judgement | What to do |
+|---|---|---|
+| vicino a $1$ | ottimo | procedere |
+@ | close to $1$ | excellent | proceed |
+| $10^2$–$10^4$ | accettabile | guardare la precisione dei dati |
+@ | $10^2$–$10^4$ | acceptable | look at the precision of the data |
+| $10^8$ e oltre | cattivo | usare QR o la decomposizione, evitare $A^{\mathsf T}A$ |
+@ | $10^8$ and beyond | bad | use QR or the decomposition, avoid $A^{\mathsf T}A$ |
+| $10^{16}$ | indistinguibile da una matrice senza inversa | cambiare domanda |
+@ | $10^{16}$ | indistinguishable from a matrix without an inverse | change the question |
+Quando l'inversione è pericolosa si rinuncia a una parte del risultato. **Troncare** significa ignorare gli strati con $\sigma_i$ sotto una soglia. **Regolarizzare** significa sostituire $\tfrac1{\sigma_i}$ con $\tfrac{\sigma_i}{\sigma_i^2+\alpha}$: per $\sigma_i$ grande non cambia quasi nulla, per $\sigma_i$ piccolo il fattore si spegne con dolcezza.
+@ When inversion is dangerous we give up part of the result. **Truncating** means ignoring the layers with $\sigma_i$ below a threshold. **Regularising** means replacing $\tfrac1{\sigma_i}$ with $\tfrac{\sigma_i}{\sigma_i^2+\alpha}$: for large $\sigma_i$ almost nothing changes, for small $\sigma_i$ the factor fades out gently.
+::: approfondimento Rimettere a fuoco una fotografia ¦ Bringing a photograph back into focus
+Una foto mossa è l'immagine nitida moltiplicata per una matrice, che sostituisce ogni punto con una media dei vicini. Conoscendo il movimento la matrice è nota, e sembrerebbe bastare l'inversa. Il risultato di quell'inversa è un mare di puntini senza forma. La sfocatura cancella quasi del tutto i dettagli fini, cioè ha valori singolari piccolissimi in quelle direzioni, e il ritorno li ingrandisce insieme al rumore del sensore. Con la regolarizzazione si ottiene un'immagine più nitida della foto e meno dell'originale. Il telescopio Hubble, lanciato con uno specchio difettoso nel 1990, fu usato per tre anni con tecniche di questa famiglia, in attesa della riparazione.
+@ A blurred photo is the sharp image multiplied by a matrix, which replaces every point with an average of its neighbours. Knowing the movement the matrix is known, and its inverse would seem to be enough. The result of that inverse is a sea of shapeless dots. Blurring erases fine details almost entirely, that is it has tiny singular values in those directions, and the way back enlarges them together with the noise of the sensor. With regularisation we obtain an image sharper than the photo and less sharp than the original. The Hubble telescope, launched with a defective mirror in 1990, was used for three years with techniques of this family, while waiting for the repair.
+:::
+
+# dimostrazione
+**Il limite sull'errore.** Per linearità $A\vect{\delta}=\vect{\beta}$, quindi $\vect{\delta}=A^{-1}\vect{\beta}$. I valori singolari di $A^{-1}$ sono gli inversi di quelli di $A$, e il più grande è $\tfrac1{\sigma_n}$: $\lVert\vect{\delta}\rVert\le\tfrac1{\sigma_n}\lVert\vect{\beta}\rVert$. D'altra parte $\lVert\vect{b}\rVert=\lVert A\vect{x}\rVert\le\sigma_1\lVert\vect{x}\rVert$, cioè $\tfrac1{\lVert\vect{x}\rVert}\le\tfrac{\sigma_1}{\lVert\vect{b}\rVert}$. Moltiplicando le due disuguaglianze si ottiene la tesi. $\square$
+@ **The limit on the error.** By linearity $A\vect{\delta}=\vect{\beta}$, so $\vect{\delta}=A^{-1}\vect{\beta}$. The singular values of $A^{-1}$ are the inverses of those of $A$, and the largest is $\tfrac1{\sigma_n}$: $\lVert\vect{\delta}\rVert\le\tfrac1{\sigma_n}\lVert\vect{\beta}\rVert$. On the other hand $\lVert\vect{b}\rVert=\lVert A\vect{x}\rVert\le\sigma_1\lVert\vect{x}\rVert$, that is $\tfrac1{\lVert\vect{x}\rVert}\le\tfrac{\sigma_1}{\lVert\vect{b}\rVert}$. Multiplying the two inequalities we get the claim. $\square$
+**Il caso peggiore si raggiunge.** Se $\vect{b}$ ha la direzione di $\vect{u}_1$ e l'errore $\vect{\beta}$ quella di $\vect{u}_n$, allora $\lVert\vect{x}\rVert=\tfrac{\lVert\vect{b}\rVert}{\sigma_1}$ e $\lVert\vect{\delta}\rVert=\tfrac{\lVert\vect{\beta}\rVert}{\sigma_n}$: le due disuguaglianze diventano uguaglianze. $\square$
+@ **The worst case is reached.** If $\vect{b}$ has the direction of $\vect{u}_1$ and the error $\vect{\beta}$ that of $\vect{u}_n$, then $\lVert\vect{x}\rVert=\tfrac{\lVert\vect{b}\rVert}{\sigma_1}$ and $\lVert\vect{\delta}\rVert=\tfrac{\lVert\vect{\beta}\rVert}{\sigma_n}$: the two inequalities become equalities. $\square$
+**Perché evitare le equazioni normali.** Gli autovalori di $A^{\mathsf T}A$ sono i $\sigma_i^2$, quindi $\kappa(A^{\mathsf T}A)=\kappa(A)^2$. Un problema che costava sei cifre ne costa dodici. $\square$
+@ **Why avoid the normal equations.** The eigenvalues of $A^{\mathsf T}A$ are the $\sigma_i^2$, so $\kappa(A^{\mathsf T}A)=\kappa(A)^2$. A problem that cost six digits costs twelve. $\square$
+
+# esempi
+::: esempio Una fotografia più leggera ¦ A lighter photograph
+Per una foto di $1000\times 800$ pixel si conservano $50$ strati. Quanto si risparmia?
+@ For a photo of $1000\times 800$ pixels we store $50$ layers. How much do we save?
+**Il conto.** $50\cdot(1000+800+1)=90\,050$ numeri al posto di $800\,000$: circa l'$11\%$.
+@ **The calculation.** $50\cdot(1000+800+1)=90\,050$ numbers instead of $800\,000$: about $11\%$.
+**Il pareggio.** Il metodo conviene finché $k<\tfrac{mn}{m+n+1}\approx 444$.
+@ **The break-even point.** The method pays off as long as $k<\tfrac{mn}{m+n+1}\approx 444$.
+**Quando funziona.** Grandi zone uniformi e linee orizzontali o verticali richiedono pochi strati. Una diagonale netta ne richiede moltissimi, perché ogni riga è diversa dalle altre. I formati comuni per le immagini usano altre basi, pensate per l'occhio e più economiche.
+@ **When it works.** Large uniform areas and horizontal or vertical lines require few layers. A sharp diagonal requires very many, because every row differs from the others. The common image formats use other bases, designed for the eye and more economical.
+:::
+::: esempio Indovinare un voto ¦ Guessing a rating
+Due tendenze, avventura e romanticismo. Tre film le contengono così: $(1;\,0)$, $(0{,}8;\,0{,}2)$, $(0;\,1)$. Un'utente ha dato $2$ al primo film e $4$ al terzo. Che voto darebbe al secondo?
+@ Two tendencies, adventure and romance. Three films contain them as follows: $(1;\,0)$, $(0.8;\,0.2)$, $(0;\,1)$. A user gave $2$ to the first film and $4$ to the third. What rating would she give to the second?
+**I gusti.** Il primo e il terzo film sono «puri», quindi il suo vettore di gusti è $(2,4)$.
+@ **The tastes.** The first and third films are “pure”, so her taste vector is $(2,4)$.
+**La stima.** $0{,}8\cdot2+0{,}2\cdot4=2{,}4$.
+@ **The estimate.** $0.8\cdot2+0.2\cdot4=2.4$.
+**La realtà.** Nessuno conosce in anticipo le tendenze, e la tabella ha più caselle vuote che piene. Si cercano $F$ e $G$ che riproducano bene i voti noti, e in quel caso la decomposizione va sostituita con un procedimento che ignori i vuoti. L'idea del rango basso resta il motore di tutto. Resta anche il rischio: un sistema che propone soltanto ciò che somiglia al passato restringe a poco a poco il panorama.
+@ **The reality.** Nobody knows the tendencies in advance, and the table has more empty cells than full ones. We look for $F$ and $G$ that reproduce the known ratings well, and in that case the decomposition must be replaced by a procedure that ignores the gaps. The idea of low rank remains the engine of it all. A risk remains too: a system that proposes only what resembles the past gradually narrows the view.
+:::
+::: esempio Rinunciare a una direzione ¦ Giving up a direction
+Per il sistema dell'esperimento, con dato $5{,}51$, confrontare la soluzione esatta e quella con uno strato solo.
+@ For the system of the experiment, with the value $5.51$, compare the exact solution and the one with a single layer.
+**L'esatta.** $(0{,}92;\;1{,}10)$, molto sensibile al dato.
+@ **The exact one.** $(0.92;\;1.10)$, very sensitive to the data.
+**Con uno strato.** $\vect{v}_1\approx(0{,}773;\;0{,}634)$, $\sigma_1\approx 5{,}05$. Poiché la matrice è simmetrica con autovalore positivo dominante, $\vect{u}_1=\vect{v}_1$, e $\vect{u}_1\cdot\vect{b}\approx 7{,}11$. La soluzione è $\tfrac{7{,}11}{5{,}05}\vect{v}_1\approx(1{,}09;\;0{,}89)$.
+@ **With one layer.** $\vect{v}_1\approx(0.773;\;0.634)$, $\sigma_1\approx 5.05$. Since the matrix is symmetric with a dominant positive eigenvalue, $\vect{u}_1=\vect{v}_1$, and $\vect{u}_1\cdot\vect{b}\approx 7.11$. The solution is $\tfrac{7.11}{5.05}\vect{v}_1\approx(1.09;\;0.89)$.
+**Il bilancio.** Lo scarto nelle equazioni è di circa un centesimo, quanto l'incertezza del dato. La soluzione troncata cambia di un millesimo passando da $5{,}5$ a $5{,}51$, quella esatta di un decimo. Si è scambiata una piccola imprecisione sicura con una grande e imprevedibile.
+@ **The balance.** The residual in the equations is about one hundredth, as much as the uncertainty of the data. The truncated solution changes by one thousandth going from $5.5$ to $5.51$, the exact one by a tenth. We have exchanged a large, unpredictable imprecision for a small and certain one.
+:::
+```python Una figura ricostruita strato dopo strato ¦ A figure rebuilt layer by layer
+from math import sqrt
+
+⟦figura¦figure⟧ = ["................", "....########....", "..##........##..", ".#...##..##...#.",
+          ".#............#.", ".#..#......#..#.", ".#...######...#.", "..##........##..",
+          "....########....", "................"]
+A = [[1.0 if c == "#" else 0.0 for c in r] for r in ⟦figura¦figure⟧]
+
+def ⟦strato¦layer⟧(A):
+    v = [1 / (j + 1.7) for j in range(len(A[0]))]
+    for _ in range(400):
+        u = [sum(a * b for a, b in zip(r, v)) for r in A]
+        v = [sum(r[j] * p for r, p in zip(A, u)) for j in range(len(v))]
+        l = sqrt(sum(x * x for x in v)) or 1.0
+        v = [x / l for x in v]
+    u = [sum(a * b for a, b in zip(r, v)) for r in A]          # ⟦contiene già sigma¦already contains sigma⟧
+    return u, v
+
+⟦resto¦rest⟧, S, ⟦totale¦total⟧ = A, [[0.0] * 16 for _ in range(10)], sum(x for r in A for x in r)
+for k in range(1, 6):
+    u, v = ⟦strato¦layer⟧(⟦resto¦rest⟧)
+    S = [[s + p * q for s, q in zip(r, v)] for r, p in zip(S, u)]
+    ⟦resto¦rest⟧ = [[a - p * q for a, q in zip(r, v)] for r, p in zip(⟦resto¦rest⟧, u)]
+    ⟦quota¦share⟧ = 100 * (1 - sum(x * x for r in ⟦resto¦rest⟧ for x in r) / ⟦totale¦total⟧)
+    if k in (1, 3, 5):
+        print(f"k = {k}   {⟦quota¦share⟧:.1f}%")
+        print("\n".join("".join("#" if x > .5 else "." for x in r) for r in S))
+>>> uscita
+k = 1   58.5%
+................
+.#..########..#.
+................
+.....######.....
+................
+................
+.#..########..#.
+................
+.#..########..#.
+................
+k = 3   90.6%
+................
+....########....
+..##........##..
+.#...##..##...#.
+.#............#.
+.#............#.
+.#..########..#.
+..##........##..
+....########....
+................
+k = 5   100.0%
+................
+....########....
+..##........##..
+.#...##..##...#.
+.#............#.
+.#..#......#..#.
+.#...######...#.
+..##........##..
+....########....
+................
+```
+
+Il primo strato coglie soltanto le due direzioni prevalenti, il terzo mostra già un volto, il quinto è esatto: la figura è simmetrica e ha rango $5$. Conservarlo costa $5\cdot27=135$ numeri contro $160$, un risparmio modesto, perché il disegno è piccolo. Il guadagno cresce con le dimensioni.
+@ The first layer catches only the two prevailing directions, the third already shows a face, the fifth is exact: the figure is symmetric and has rank $5$. Storing it costs $5\cdot27=135$ numbers against $160$, a modest saving, because the drawing is small. The gain grows with size.
+
+# errori
+::: errore Giudicare dal determinante ¦ Judging from the determinant
+$0{,}1\,I$ in dimensione $20$ ha determinante $10^{-20}$ e condizionamento $1$: si inverte senza alcun rischio. La matrice dell'esperimento ha determinante $-0{,}25$ e condizionamento $102$.
+@ $0.1\,I$ in dimension $20$ has determinant $10^{-20}$ and condition number $1$: it can be inverted without any risk. The matrix of the experiment has determinant $-0.25$ and condition number $102$.
+:::
+::: errore Fidarsi del controllo per sostituzione ¦ Trusting the check by substitution
+Con una matrice mal condizionata una soluzione molto sbagliata può soddisfare le equazioni quasi perfettamente. Nell'esempio due soluzioni che differiscono di circa due decimi danno termini noti uguali a meno di un centesimo circa.
+@ With an ill-conditioned matrix a very wrong solution can satisfy the equations almost perfectly. In the example two solutions that differ by about two tenths give constant terms equal to within about one hundredth.
+:::
+::: errore Dare la colpa al programma ¦ Blaming the program
+Il condizionamento appartiene al problema. Un algoritmo perfetto, con dati imprecisi, darebbe la stessa incertezza. Per migliorare occorrono altre misure, scelte in modo che le righe della matrice puntino in direzioni ben diverse.
+@ The conditioning belongs to the problem. A perfect algorithm, with imprecise data, would give the same uncertainty. To improve we need other measurements, chosen so that the rows of the matrix point in clearly different directions.
+:::
+
+# esercizi
+::: esercizio Il condizionamento di una diagonale ¦ The conditioning of a diagonal matrix [base]
+Calcola $\kappa$ per $\begin{pmatrix}100&0\\0&0{,}5\end{pmatrix}$ e per una rotazione.
+@ Calculate $\kappa$ for $\begin{pmatrix}100&0\\0&0.5\end{pmatrix}$ and for a rotation.
+>>> soluzione
+**La diagonale.** $\tfrac{100}{0{,}5}=200$.
+@ **The diagonal one.** $\tfrac{100}{0.5}=200$.
+---
+**La rotazione.** Tutti i valori singolari sono $1$, quindi $\kappa=1$. Le rotazioni conservano gli errori senza ingrandirli, e per questo gli algoritmi affidabili le usano volentieri.
+@ **The rotation.** All the singular values are $1$, so $\kappa=1$. Rotations preserve errors without enlarging them, which is why reliable algorithms use them gladly.
+:::
+::: esercizio Quanti numeri conservare ¦ How many numbers to store [base]
+Un'immagine è $600\times 400$. Quanti strati si possono conservare usando al massimo un quinto dei numeri di partenza?
+@ An image is $600\times 400$. How many layers can be stored using at most one fifth of the original numbers?
+>>> soluzione
+**Il limite.** $\tfrac{240\,000}5=48\,000$ numeri.
+@ **The limit.** $\tfrac{240\,000}5=48\,000$ numbers.
+---
+**Gli strati.** Ciascuno ne chiede $1001$: $\tfrac{48\,000}{1001}\approx 47{,}95$, quindi $47$.
+@ **The layers.** Each requires $1001$: $\tfrac{48\,000}{1001}\approx 47.95$, so $47$.
+:::
+::: esercizio Cifre perdute ¦ Lost digits [medio]
+I dati di un sistema hanno sei cifre affidabili e $\kappa\approx 3\cdot10^4$. Quante cifre della soluzione sono credibili? E se si passa dalle equazioni normali in un calcolo con sei cifre?
+@ The data of a system have six reliable digits and $\kappa\approx 3\cdot10^4$. How many digits of the solution are credible? And if we go through the normal equations in a calculation with six digits?
+>>> soluzione
+**La perdita.** $\log_{10}(3\cdot10^4)\approx 4{,}5$: restano una o due cifre.
+@ **The loss.** $\log_{10}(3\cdot10^4)\approx 4.5$: one or two digits remain.
+---
+**Con le equazioni normali.** $\kappa^2\approx 9\cdot10^8$: si perdono nove cifre su sei, cioè il risultato è privo di valore.
+@ **With the normal equations.** $\kappa^2\approx 9\cdot10^8$: nine digits are lost out of six, that is the result is worthless.
+:::
+::: esercizio Regolarizzare ¦ Regularising [medio]
+Con $\sigma_1=10$, $\sigma_2=0{,}01$ e $\alpha=0{,}01$ confronta $\tfrac1{\sigma_i}$ e $\tfrac{\sigma_i}{\sigma_i^2+\alpha}$.
+@ With $\sigma_1=10$, $\sigma_2=0.01$ and $\alpha=0.01$ compare $\tfrac1{\sigma_i}$ and $\tfrac{\sigma_i}{\sigma_i^2+\alpha}$.
+>>> soluzione
+**Il primo.** $0{,}1$ contro $\tfrac{10}{100{,}01}\approx 0{,}09999$: nessuna differenza pratica.
+@ **The first.** $0.1$ against $\tfrac{10}{100.01}\approx 0.09999$: no practical difference.
+---
+**Il secondo.** $100$ contro $\tfrac{0{,}01}{0{,}0101}\approx 0{,}99$: l'ingrandimento degli errori si riduce di cento volte.
+@ **The second.** $100$ against $\tfrac{0.01}{0.0101}\approx 0.99$: the enlargement of the errors is reduced a hundred times.
+---
+**Il passaggio.** La transizione avviene attorno a $\sigma=\sqrt\alpha=0{,}1$, che fa quindi da soglia morbida.
+@ **The transition.** The changeover happens around $\sigma=\sqrt\alpha=0.1$, which thus acts as a soft threshold.
+:::
+::: esercizio Misure ben scelte ¦ Well chosen measurements [avanzato]
+Si possono misurare due combinazioni $\cos\theta_i\,x+\sin\theta_i\,y$ con $\theta_1=0$ e $\theta_2=\theta$ a scelta. Per quale $\theta$ il condizionamento è migliore, e quanto vale in generale?
+@ We can measure two combinations $\cos\theta_i\,x+\sin\theta_i\,y$ with $\theta_1=0$ and $\theta_2=\theta$ to be chosen. For which $\theta$ is the conditioning best, and what is it in general?
+>>> soluzione
+**La matrice.** $A=\begin{pmatrix}1&0\\\cos\theta&\sin\theta\end{pmatrix}$, $AA^{\mathsf T}=\begin{pmatrix}1&\cos\theta\\\cos\theta&1\end{pmatrix}$.
+@ **The matrix.** $A=\begin{pmatrix}1&0\\\cos\theta&\sin\theta\end{pmatrix}$, $AA^{\mathsf T}=\begin{pmatrix}1&\cos\theta\\\cos\theta&1\end{pmatrix}$.
+---
+**I valori.** Autovalori $1\pm|\cos\theta|$, quindi $\kappa=\sqrt{\tfrac{1+|\cos\theta|}{1-|\cos\theta|}}$.
+@ **The values.** Eigenvalues $1\pm|\cos\theta|$, so $\kappa=\sqrt{\tfrac{1+|\cos\theta|}{1-|\cos\theta|}}$.
+---
+**Il migliore.** $\theta=90°$ dà $\kappa=1$. Per $\theta=10°$, $\cos\theta\approx 0{,}985$ e $\kappa\approx 11{,}4$.
+@ **The best.** $\theta=90°$ gives $\kappa=1$. For $\theta=10°$, $\cos\theta\approx 0.985$ and $\kappa\approx 11.4$.
+---
+**Il senso.** Chi localizza un punto con due antenne vuole vederlo da direzioni perpendicolari. Il navigatore satellitare sceglie per la stessa ragione satelliti sparsi nel cielo.
+@ **The meaning.** Whoever locates a point with two antennas wants to see it from perpendicular directions. A satellite navigator chooses satellites spread across the sky for the same reason.
+:::
+
+# domande
+::: domanda Una lista di valori ¦ A list of values
+I valori singolari di una matrice $100\times 100$ sono $1,\,\tfrac12,\,\tfrac14,\,\tfrac18,\dots$, ognuno la metà del precedente. Che cosa si può dire?
+@ The singular values of a $100\times 100$ matrix are $1,\,\tfrac12,\,\tfrac14,\,\tfrac18,\dots$, each half of the previous one. What can we say?
+( ) È facile da comprimere e da invertire. | L'inversione richiede di dividere per $2^{-99}$: con sedici cifre è senza speranza.
+@ It is easy to compress and to invert. | Inversion requires dividing by $2^{-99}$: with sixteen digits it is hopeless.
+(x) È facile da comprimere e pessima da invertire. | Pochi strati bastano, e $\kappa=2^{99}$.
+@ It is easy to compress and terrible to invert. | Few layers are enough, and $\kappa=2^{99}$.
+( ) È difficile da comprimere e facile da invertire. | Sarebbe il caso di valori tutti simili.
+@ It is hard to compress and easy to invert. | That would be the case with all similar values.
+:::
+::: domanda Moltiplicare per mille ¦ Multiplying by a thousand
+Si moltiplicano tutte le equazioni di un sistema per $1000$. Che cosa succede a $\kappa$?
+@ All the equations of a system are multiplied by $1000$. What happens to $\kappa$?
+(x) Resta uguale. | Tutti i valori singolari crescono dello stesso fattore, e il rapporto si conserva.
+@ It stays the same. | All the singular values grow by the same factor, and the ratio is preserved.
+( ) Cresce di mille volte. | Cresce $\sigma_1$, e anche $\sigma_n$.
+@ It grows a thousand times. | $\sigma_1$ grows, and so does $\sigma_n$.
+( ) Diminuisce, perché i numeri sono più grandi. | La grandezza dei numeri è indifferente: conta il loro rapporto.
+@ It decreases, because the numbers are larger. | The size of the numbers is irrelevant: what counts is their ratio.
+:::
+::: domanda Chi ha nominato i fattori ¦ Who named the factors
+In un sistema di raccomandazione il terzo fattore latente ha valori alti per film molto diversi fra loro. Che cosa si conclude?
+@ In a recommendation system the third latent factor has high values for very different films. What do we conclude?
+( ) Che il calcolo è sbagliato. | Il fattore riduce l'errore sui voti, e può farlo senza avere un nome.
+@ That the calculation is wrong. | The factor reduces the error on the ratings, and can do so without having a name.
+(x) Che un fattore può mescolare più tendenze. | Il metodo cerca direzioni ortogonali e utili a ricostruire i dati; l'interpretazione è un'aggiunta nostra.
+@ That a factor can mix several tendencies. | The method looks for orthogonal directions useful for rebuilding the data; the interpretation is our addition.
+( ) Che quei film piacciono a tutti. | Un gradimento comune starebbe nel primo strato.
+@ That everyone likes those films. | A common liking would be in the first layer.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Valori singolari che scendono in fretta: compressione facile, inversione pericolosa.
+@ Singular values that fall quickly: easy compression, dangerous inversion.
+- $k$ strati costano $k(m+n+1)$ numeri.
+@ $k$ layers cost $k(m+n+1)$ numbers.
+- I fattori latenti sono direzioni utili a ricostruire i dati, ricavate dai dati stessi.
+@ Latent factors are directions useful for rebuilding the data, obtained from the data themselves.
+- $\kappa=\sigma_1/\sigma_n$ dice quanto può crescere l'errore relativo, e $\log_{10}\kappa$ quante cifre si perdono.
+@ $\kappa=\sigma_1/\sigma_n$ says how much the relative error can grow, and $\log_{10}\kappa$ how many digits are lost.
+- Troncare e regolarizzare rinunciano a ciò che i dati non sanno dire.
+@ Truncating and regularising give up what the data cannot tell.
+:::
+**Prima di questa lezione**: [Calcolare la decomposizione, invertire l'impossibile](unit:decomposizione-ai-valori-singolari-3).
+@ **Before this lesson**: [Calculating the decomposition, inverting the impossible](unit:decomposizione-ai-valori-singolari-3).
+**Dopo questa lezione**: [Frecce che girano, sistemi che si uniscono](unit:spazi-complessi-e-prodotto-tensoriale-1).
+@ **After this lesson**: [Arrows that turn, systems that join](unit:spazi-complessi-e-prodotto-tensoriale-1).
+**Per approfondire**: Y. Koren, R. Bell e C. Volinsky, «Matrix Factorization Techniques for Recommender Systems», *Computer*, 2009; P. C. Hansen, *Discrete Inverse Problems*.
+@ **Further reading**: Y. Koren, R. Bell and C. Volinsky, “Matrix Factorization Techniques for Recommender Systems”, *Computer*, 2009; P. C. Hansen, *Discrete Inverse Problems*.

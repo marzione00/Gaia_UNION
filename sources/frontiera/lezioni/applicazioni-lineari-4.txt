@@ -1,0 +1,309 @@
+unit: applicazioni-lineari-4
+titolo: Muovere immagini e robot ¦ Moving images and robots
+sottotitolo: Coordinate omogenee, catene di trasformazioni, filtri ¦ Homogeneous coordinates, chains of transformations, filters
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Spostare senza uscire dalle matrici ¦ Shifting without leaving matrices
+Un videogioco muove migliaia di oggetti sessanta volte al secondo. Ogni oggetto ruota, si ingrandisce, si sposta. Rotazioni e ingrandimenti sono prodotti per una matrice, e si fondono in una matrice sola. Lo spostamento sfugge, perché muove l'origine. Esiste un modo per trattare anche le traslazioni come matrici?
+@ A video game moves thousands of objects sixty times per second. Each object rotates, is enlarged, is shifted. Rotations and enlargements are products by a matrix, and they merge into a single matrix. Shifting escapes, because it moves the origin. Is there a way to treat translations as matrices too?
+:::
+La soluzione consiste nell'aggiungere una dimensione. Il piano viene pensato come un foglio posato a quota $1$ nello spazio: uno scorrimento dello spazio, che è lineare, trascina il foglio parallelamente a se stesso, e chi abita sul foglio vede una traslazione. Con questo accorgimento ogni movimento diventa un prodotto, e una catena di cento movimenti si riduce a una matrice.
+@ The solution is to add a dimension. The plane is thought of as a sheet placed at height $1$ in space: a shear of space, which is linear, drags the sheet parallel to itself, and whoever lives on the sheet sees a translation. With this device every movement becomes a product, and a chain of one hundred movements reduces to one matrix.
+
+# idea
+::: idea Un numero in più per portarsi dietro lo spostamento ¦ One more number to carry the shift along
+Il punto $(x,y)$ si scrive $(x,y,1)$. Il terzo numero serve da gancio: moltiplicandolo per $a$ e per $b$ si possono sommare quantità fisse alle prime due coordinate. Le trasformazioni lineari lo ignorano, le traslazioni lo usano, e tutte hanno la stessa forma.
+@ The point $(x,y)$ is written $(x,y,1)$. The third number serves as a hook: multiplying it by $a$ and by $b$ we can add fixed quantities to the first two coordinates. Linear transformations ignore it, translations use it, and all have the same form.
+:::
+Una bolletta funziona così: quantità per prezzo, più una quota fissa. Se si finge che ogni cliente compri sempre una unità di un prodotto chiamato «quota», anche la quota fissa diventa quantità per prezzo, e la regola è una sola.
+@ A bill works this way: quantity times price, plus a fixed charge. If we pretend that every customer always buys one unit of a product called “charge”, the fixed charge too becomes quantity times price, and there is a single rule.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Nella bolletta l'unità aggiunta è una finzione contabile. Nella geometria la terza coordinata acquista un senso proprio quando può valere altro da $1$: con essa si descrive la prospettiva.
+@ In the bill the added unit is an accounting fiction. In geometry the third coordinate acquires its own meaning when it can differ from $1$: with it perspective is described.
+- Le voci di una bolletta si possono scambiare. I movimenti no: ruotare e poi spostare è diverso da spostare e poi ruotare.
+@ The items of a bill can be swapped. Movements cannot: rotating and then shifting differs from shifting and then rotating.
+
+# esperimento
+::: previsione Ruotare e spostare ¦ Rotating and shifting
+Un oggetto sta nell'origine. Primo programma: lo si ruota di $90°$ in senso antiorario e poi lo si sposta di $(3,0)$. Secondo programma: lo si sposta di $(3,0)$ e poi lo si ruota di $90°$ attorno all'origine. Dove si trova alla fine?
+@ An object is at the origin. First program: rotate it by $90°$ anticlockwise and then shift it by $(3,0)$. Second program: shift it by $(3,0)$ and then rotate it by $90°$ about the origin. Where does it end up?
+( ) In $(3,0)$ in entrambi i casi.
+@ At $(3,0)$ in both cases.
+(x) In $(3,0)$ con il primo, in $(0,3)$ con il secondo.
+@ At $(3,0)$ with the first, at $(0,3)$ with the second.
+( ) In $(0,3)$ con il primo, in $(3,0)$ con il secondo.
+@ At $(0,3)$ with the first, at $(3,0)$ with the second.
+( ) In $(3,3)$ in entrambi i casi.
+@ At $(3,3)$ in both cases.
+>>> esito
+Con il primo programma l'oggetto gira su se stesso nell'origine e poi si sposta. Con il secondo la rotazione trascina anche lo spostamento già fatto: $(3,0)$ diventa $(0,3)$. L'orientamento finale è lo stesso, la posizione no.
+@ With the first program the object turns on itself at the origin and then moves. With the second the rotation drags along the shift already made: $(3,0)$ becomes $(0,3)$. The final orientation is the same, the position is not.
+:::
+::: laboratorio trasformazioni
+{"vista":"composizione","matrice":[[0,-1],[1,0]],"seconda":[[1,1],[0,1]]}
+---
+Qui la terza coordinata è nascosta, e si vede l'effetto dell'ordine sulle matrici $2\times 2$. Prova una rotazione seguita da uno scorrimento e poi l'inverso, e confronta le due F.
+@ Here the third coordinate is hidden, and we see the effect of the order on $2\times 2$ matrices. Try a rotation followed by a shear and then the reverse, and compare the two Fs.
+:::
+Il legame fra lo scorrimento e la traslazione è l'idea della lezione. Nel laboratorio lo scorrimento $\begin{pmatrix}1&1\\0&1\end{pmatrix}$ sposta ogni punto di una quantità uguale alla sua altezza. Ora si guardi soltanto la riga dei punti di altezza $1$: tutti si spostano di $1$, della stessa quantità. Per gli abitanti di quella riga lo scorrimento del piano è una traslazione. Con una dimensione in più, il piano a quota $1$ dentro lo spazio subisce la stessa sorte.
+@ The link between shear and translation is the idea of the lesson. In the laboratory the shear $\begin{pmatrix}1&1\\0&1\end{pmatrix}$ moves every point by an amount equal to its height. Now look only at the row of points of height $1$: they all move by $1$, by the same amount. For the inhabitants of that row the shear of the plane is a translation. With one more dimension, the plane at height $1$ inside space meets the same fate.
+
+# formalismo
+::: definizione Coordinate omogenee ¦ Homogeneous coordinates
+Il punto $(x,y)$ del piano ha **coordinate omogenee** $(x,y,1)$. Una **trasformazione affine** $\vect{x}\mapsto L\vect{x}+\vect{t}$, con $L$ matrice $2\times 2$ e $\vect{t}$ vettore, si scrive come prodotto per una matrice $3\times 3$.
+@ The point $(x,y)$ of the plane has **homogeneous coordinates** $(x,y,1)$. An **affine transformation** $\vect{x}\mapsto L\vect{x}+\vect{t}$, with $L$ a $2\times 2$ matrix and $\vect{t}$ a vector, is written as multiplication by a $3\times 3$ matrix.
+:::
+::: lettura Una matrice con due mestieri ¦ A matrix with two jobs
+{{fig:omogenee}}
+---
+$$\begin{pmatrix}\parte{L}{l_{11}}&\parte{L}{l_{12}}&\parte{t}{t_1}\\\parte{L}{l_{21}}&\parte{L}{l_{22}}&\parte{t}{t_2}\\0&0&\parte{u}{1}\end{pmatrix}\begin{pmatrix}x\\y\\\parte{u}{1}\end{pmatrix}=\begin{pmatrix}l_{11}x+l_{12}y+t_1\\l_{21}x+l_{22}y+t_2\\1\end{pmatrix}$$
+[L] $L$ : la parte lineare: ruota, ingrandisce, inclina
+@ the linear part: it rotates, enlarges, slants
+[t] $\vect{t}$ : lo spostamento, nell'ultima colonna
+@ the shift, in the last column
+[u] $1$ : il gancio: moltiplica $\vect{t}$ e resta $1$ dopo ogni passaggio
+@ the hook: it multiplies $\vect{t}$ and stays $1$ after every step
+:::
+::: legge Comporre e invertire movimenti ¦ Composing and inverting movements
+Se $M_1$ ha parti $L_1,\vect{t}_1$ e $M_2$ ha parti $L_2,\vect{t}_2$, il prodotto $M_2M_1$ ha parti $L_2L_1$ e $L_2\vect{t}_1+\vect{t}_2$. Se $L$ è invertibile, l'inversa di $M$ ha parti $L^{-1}$ e $-L^{-1}\vect{t}$.
+@ If $M_1$ has parts $L_1,\vect{t}_1$ and $M_2$ has parts $L_2,\vect{t}_2$, the product $M_2M_1$ has parts $L_2L_1$ and $L_2\vect{t}_1+\vect{t}_2$. If $L$ is invertible, the inverse of $M$ has parts $L^{-1}$ and $-L^{-1}\vect{t}$.
+:::
+La formula del prodotto contiene la spiegazione dell'esperimento: lo spostamento già compiuto, $\vect{t}_1$, viene trasformato da $L_2$. Nello spazio si usa la stessa costruzione con matrici $4\times 4$.
+@ The product formula contains the explanation of the experiment: the shift already made, $\vect{t}_1$, is transformed by $L_2$. In space the same construction is used with $4\times 4$ matrices.
+| Compito | Ricetta, da leggere da destra |
+@ | Task | Recipe, to be read from the right |
+|---|---|
+| ruotare attorno al punto $\vect{c}$ | $T_{\vect{c}}\,R\,T_{-\vect{c}}$ |
+@ | rotating about the point $\vect{c}$ | $T_{\vect{c}}\,R\,T_{-\vect{c}}$ |
+| ingrandire tenendo fermo $\vect{c}$ | $T_{\vect{c}}\,S\,T_{-\vect{c}}$ |
+@ | enlarging while keeping $\vect{c}$ still | $T_{\vect{c}}\,S\,T_{-\vect{c}}$ |
+| braccio con due giunti | $R_{\alpha}\,T_{(a,0)}\,R_{\beta}\,T_{(b,0)}$ |
+@ | arm with two joints | $R_{\alpha}\,T_{(a,0)}\,R_{\beta}\,T_{(b,0)}$ |
+Nella tabella $T_{\vect{c}}$ è la traslazione di $\vect{c}$, $R$ una rotazione, $S$ un ingrandimento attorno all'origine. La prima riga è ancora «tradurre, agire, ritradurre»: si porta il centro nell'origine, si ruota, si riporta il centro al suo posto.
+@ In the table $T_{\vect{c}}$ is the translation by $\vect{c}$, $R$ a rotation, $S$ an enlargement about the origin. The first row is again “translate, act, translate back”: bring the centre to the origin, rotate, bring the centre back to its place.
+**Filtri.** Le applicazioni lineari non riguardano soltanto la geometria. Una fila di $n$ campioni di un segnale, o una riga di pixel, è un vettore di $\mathbb{R}^n$. Sostituire ogni valore con la media dei suoi vicini è lineare, e così la differenza fra un valore e il successivo. Il primo filtro sfuma, il secondo mette in evidenza i bordi, e applicarne due di seguito significa moltiplicare le loro matrici.
+@ **Filters.** Linear maps are at work outside geometry too. A row of $n$ samples of a signal, or a row of pixels, is a vector of $\mathbb{R}^n$. Replacing every value with the average of its neighbours is linear, and so is the difference between a value and the next. The first filter blurs, the second brings out the edges, and applying two in a row means multiplying their matrices.
+::: approfondimento La prospettiva in una riga ¦ Perspective in one row
+Quando l'ultima riga della matrice è diversa da $(0,0,1)$, la terza coordinata del risultato può essere un numero $w$ diverso da $1$. Si stabilisce allora che $(x,y,w)$ rappresenti il punto $\left(\tfrac xw,\tfrac yw\right)$. Dividere per $w$ fa apparire più piccoli gli oggetti lontani, e due binari paralleli possono incontrarsi in un punto dell'orizzonte. Le schede grafiche eseguono questa divisione per ogni vertice: la trasformazione completa resta un prodotto di matrici, e l'unico passaggio curvo arriva per ultimo.
+@ When the last row of the matrix differs from $(0,0,1)$, the third coordinate of the result can be a number $w$ different from $1$. We then agree that $(x,y,w)$ represents the point $\left(\tfrac xw,\tfrac yw\right)$. Dividing by $w$ makes distant objects look smaller, and two parallel rails can meet at a point of the horizon. Graphics cards perform this division for every vertex: the complete transformation remains a product of matrices, and the only curved step comes last.
+:::
+
+# dimostrazione
+**La formula della composizione.** Applicando prima $M_1$: $\vect{x}\mapsto L_1\vect{x}+\vect{t}_1$. Poi $M_2$: $L_2(L_1\vect{x}+\vect{t}_1)+\vect{t}_2=L_2L_1\vect{x}+(L_2\vect{t}_1+\vect{t}_2)$, per la linearità di $L_2$. È una trasformazione affine con le parti annunciate, e il prodotto delle matrici $3\times 3$ dà gli stessi blocchi. $\square$
+@ **The composition formula.** Applying $M_1$ first: $\vect{x}\mapsto L_1\vect{x}+\vect{t}_1$. Then $M_2$: $L_2(L_1\vect{x}+\vect{t}_1)+\vect{t}_2=L_2L_1\vect{x}+(L_2\vect{t}_1+\vect{t}_2)$, by the linearity of $L_2$. It is an affine transformation with the announced parts, and the product of the $3\times 3$ matrices gives the same blocks. $\square$
+**L'inversa.** Cerchiamo $L',\vect{t}'$ per cui la composizione con $M$ sia l'identità: $L'L=I$ e $L'\vect{t}+\vect{t}'=\vect{0}$. Dalla prima $L'=L^{-1}$, dalla seconda $\vect{t}'=-L^{-1}\vect{t}$. $\square$
+@ **The inverse.** We look for $L',\vect{t}'$ such that the composition with $M$ is the identity: $L'L=I$ and $L'\vect{t}+\vect{t}'=\vect{0}$. From the first $L'=L^{-1}$, from the second $\vect{t}'=-L^{-1}\vect{t}$. $\square$
+**Ogni rotazione con spostamento ha un punto fisso.** Sia $L$ una rotazione di un angolo $\theta$ diverso dai multipli di $360°$. Il punto fisso risolve $L\vect{x}+\vect{t}=\vect{x}$, cioè $(I-L)\vect{x}=\vect{t}$. Il determinante di $I-L$ è $(1-\cos\theta)^2+\sin^2\theta=2-2\cos\theta$, diverso da zero. Esiste quindi un solo punto fisso, e il movimento è una rotazione attorno a esso. $\square$
+@ **Every rotation with a shift has a fixed point.** Let $L$ be a rotation by an angle $\theta$ that is not a multiple of $360°$. The fixed point solves $L\vect{x}+\vect{t}=\vect{x}$, that is $(I-L)\vect{x}=\vect{t}$. The determinant of $I-L$ is $(1-\cos\theta)^2+\sin^2\theta=2-2\cos\theta$, different from zero. There is therefore a single fixed point, and the movement is a rotation about it. $\square$
+
+# esempi
+::: esempio Ruotare attorno a un punto ¦ Rotating about a point
+Scrivere la rotazione di $90°$ in senso antiorario attorno a $\vect{c}=(4,1)$ e applicarla a $(6,1)$.
+@ Write the anticlockwise rotation by $90°$ about $\vect{c}=(4,1)$ and apply it to $(6,1)$.
+**La parte lineare.** $L=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$.
+@ **The linear part.** $L=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$.
+**Lo spostamento.** $\vect{t}=\vect{c}-L\vect{c}=(4,1)-(-1,4)=(5,-3)$.
+@ **The shift.** $\vect{t}=\vect{c}-L\vect{c}=(4,1)-(-1,4)=(5,-3)$.
+**Il punto.** $L(6,1)+\vect{t}=(-1,6)+(5,-3)=(4,3)$. Era due unità a destra del centro, ora sta due unità sopra. E $\vect{c}$ va in $(-1,4)+(5,-3)=(4,1)$: resta fermo.
+@ **The point.** $L(6,1)+\vect{t}=(-1,6)+(5,-3)=(4,3)$. It was two units to the right of the centre, now it is two units above. And $\vect{c}$ goes to $(-1,4)+(5,-3)=(4,1)$: it stays still.
+:::
+::: esempio Un braccio con due giunti ¦ An arm with two joints
+Un braccio ha segmenti lunghi $3$ e $2$. Il primo giunto ruota di $\alpha=90°$, il secondo di $\beta=-90°$ rispetto al primo segmento. Dove sta la mano?
+@ An arm has segments of length $3$ and $2$. The first joint rotates by $\alpha=90°$, the second by $\beta=-90°$ with respect to the first segment. Where is the hand?
+**Da destra.** Nel sistema della mano il punto è l'origine. $T_{(2,0)}$ la porta in $(2,0)$, $R_{\beta}$ in $(0,-2)$, $T_{(3,0)}$ in $(3,-2)$, $R_{\alpha}$ in $(2,3)$.
+@ **From the right.** In the system of the hand the point is the origin. $T_{(2,0)}$ takes it to $(2,0)$, $R_{\beta}$ to $(0,-2)$, $T_{(3,0)}$ to $(3,-2)$, $R_{\alpha}$ to $(2,3)$.
+**Il controllo.** Il primo segmento sale fino a $(0,3)$, il secondo è girato indietro di $90°$ e torna orizzontale: la mano sta in $(0,3)+(2,0)=(2,3)$.
+@ **The check.** The first segment rises to $(0,3)$, the second is turned back by $90°$ and is horizontal again: the hand is at $(0,3)+(2,0)=(2,3)$.
+**Il vantaggio.** Per un braccio con sette giunti si moltiplicano sette coppie di matrici, sempre con la stessa regola.
+@ **The advantage.** For an arm with seven joints we multiply seven pairs of matrices, always with the same rule.
+:::
+::: esempio Trovare il bordo di un'immagine ¦ Finding the edge of an image
+Una riga di pixel vale $(2,2,2,9,9)$. Il filtro restituisce la differenza fra ogni pixel e il precedente, a partire dal secondo.
+@ A row of pixels has values $(2,2,2,9,9)$. The filter returns the difference between each pixel and the previous one, starting from the second.
+**La matrice.** $\begin{pmatrix}-1&1&0&0&0\\0&-1&1&0&0\\0&0&-1&1&0\\0&0&0&-1&1\end{pmatrix}$, e il risultato è $(0,0,7,0)$.
+@ **The matrix.** $\begin{pmatrix}-1&1&0&0&0\\0&-1&1&0&0\\0&0&-1&1&0\\0&0&0&-1&1\end{pmatrix}$, and the result is $(0,0,7,0)$.
+**La lettura.** Il filtro tace dove il colore è uniforme e segnala il salto fra il terzo e il quarto pixel. Il suo nucleo è formato dalle righe di colore costante: per ricostruire l'immagine dai bordi serve conoscere almeno un pixel.
+@ **The reading.** The filter is silent where the colour is uniform and signals the jump between the third and fourth pixel. Its null space consists of the rows of constant colour: to reconstruct the image from its edges we need to know at least one pixel.
+:::
+```python Movimenti in fila e un braccio che si piega ¦ Movements in a row and an arm that bends
+from math import cos, sin, radians
+
+def ⟦per¦times⟧(A, B):
+    return [[sum(a * b for a, b in zip(r, c)) for c in zip(*B)] for r in A]
+
+def R(⟦gradi¦degrees⟧):
+    t = radians(⟦gradi¦degrees⟧)
+    return [[cos(t), -sin(t), 0], [sin(t), cos(t), 0], [0, 0, 1]]
+
+def T(x, y):
+    return [[1, 0, x], [0, 1, y], [0, 0, 1]]
+
+def ⟦catena¦chain⟧(*M):
+    ⟦tutto¦whole⟧ = M[0]
+    for m in M[1:]:
+        ⟦tutto¦whole⟧ = ⟦per¦times⟧(⟦tutto¦whole⟧, m)
+    return ⟦tutto¦whole⟧
+
+def ⟦applica¦apply⟧(M, p):
+    x, y, _ = (r[0] * p[0] + r[1] * p[1] + r[2] for r in M)
+    return round(x, 3) + 0.0, round(y, 3) + 0.0
+
+print(⟦applica¦apply⟧(⟦catena¦chain⟧(T(4, 1), R(90), T(-4, -1)), (6, 1)))     # ⟦attorno a¦about⟧ (4, 1)
+print(⟦applica¦apply⟧(⟦catena¦chain⟧(T(3, 0), R(90)), (0, 0)), ⟦applica¦apply⟧(⟦catena¦chain⟧(R(90), T(3, 0)), (0, 0)))
+for ⟦beta¦beta⟧ in (-90, 0, 60, 180):
+    ⟦mano¦hand⟧ = ⟦catena¦chain⟧(R(90), T(3, 0), R(⟦beta¦beta⟧), T(2, 0))
+    print(⟦beta¦beta⟧, ⟦applica¦apply⟧(⟦mano¦hand⟧, (0, 0)))
+>>> uscita
+(4.0, 3.0)
+(3.0, 0.0) (0.0, 3.0)
+-90 (2.0, 3.0)
+0 (0.0, 5.0)
+60 (-1.732, 4.0)
+180 (0.0, 1.0)
+```
+
+::: esempio Quante operazioni si risparmiano ¦ How many operations are saved
+Un modello ha $50\,000$ vertici e subisce una catena di dieci movimenti nello spazio. Conviene applicarli uno alla volta oppure fonderli prima?
+@ A model has $50\,000$ vertices and undergoes a chain of ten movements in space. Is it better to apply them one at a time or to merge them first?
+**Uno alla volta.** Un prodotto di una matrice $4\times 4$ per un vettore chiede $16$ moltiplicazioni: in tutto $50\,000\cdot 10\cdot 16=8\,000\,000$.
+@ **One at a time.** A product of a $4\times 4$ matrix and a vector requires $16$ multiplications: in all $50\,000\cdot 10\cdot 16=8\,000\,000$.
+**Prima la fusione.** Nove prodotti fra matrici costano $9\cdot 64=576$ moltiplicazioni, poi ogni vertice ne chiede $16$: in tutto $800\,576$, dieci volte meno.
+@ **Merging first.** Nine products of matrices cost $9\cdot 64=576$ multiplications, then each vertex requires $16$: in all $800\,576$, ten times fewer.
+**La ragione.** È l'associatività: $(M_{10}\cdots M_1)\vect{x}$ e $M_{10}(\cdots(M_1\vect{x}))$ danno lo stesso punto. Una proprietà astratta del prodotto si traduce qui in fotogrammi al secondo.
+@ **The reason.** It is associativity: $(M_{10}\cdots M_1)\vect{x}$ and $M_{10}(\cdots(M_1\vect{x}))$ give the same point. An abstract property of the product is translated here into frames per second.
+:::
+# errori
+::: errore Scrivere la catena nell'ordine in cui si parla ¦ Writing the chain in the order in which we speak
+«Ruota, poi sposta» si scrive $TR$, con la rotazione a destra, accanto al vettore. Scrivere $RT$ sposta l'oggetto per primo e poi fa girare anche lo spostamento.
+@ “Rotate, then shift” is written $TR$, with the rotation on the right, next to the vector. Writing $RT$ shifts the object first and then makes the shift turn as well.
+:::
+::: errore Trattare allo stesso modo punti e frecce ¦ Treating points and arrows in the same way
+Una velocità o una direzione resta uguale quando si trasla il sistema. Per i vettori liberi si usa la terza coordinata $0$, e lo spostamento li lascia intatti: $(x,y,0)$ diventa $(L(x,y),0)$.
+@ A velocity or a direction does not change when the system is shifted. For free vectors the third coordinate $0$ is used, and the shift leaves them untouched: $(x,y,0)$ becomes $(L(x,y),0)$.
+:::
+::: errore Accumulare arrotondamenti a ogni fotogramma ¦ Accumulating rounding at every frame
+Moltiplicando ogni volta la matrice precedente per una piccola rotazione, dopo migliaia di fotogrammi l'oggetto risulta deformato. Conviene conservare l'angolo totale e ricostruire la matrice, oppure correggerla di tanto in tanto.
+@ By multiplying the previous matrix by a small rotation each time, after thousands of frames the object turns out deformed. It is best to keep the total angle and rebuild the matrix, or to correct it from time to time.
+:::
+
+# esercizi
+::: esercizio Una matrice affine ¦ An affine matrix [base]
+Scrivi la matrice $3\times 3$ che raddoppia le lunghezze attorno all'origine e poi sposta di $(-1,5)$. Dove va $(3,2)$?
+@ Write the $3\times 3$ matrix that doubles lengths about the origin and then shifts by $(-1,5)$. Where does $(3,2)$ go?
+>>> soluzione
+**La matrice.** $\begin{pmatrix}2&0&-1\\0&2&5\\0&0&1\end{pmatrix}$.
+@ **The matrix.** $\begin{pmatrix}2&0&-1\\0&2&5\\0&0&1\end{pmatrix}$.
+---
+**Il punto.** $(6-1,\;4+5)=(5,9)$.
+@ **The point.** $(6-1,\;4+5)=(5,9)$.
+:::
+::: esercizio Annullare un movimento ¦ Undoing a movement [base]
+Un oggetto è stato ruotato di $90°$ in senso antiorario e poi spostato di $(2,-1)$. Scrivi il movimento inverso.
+@ An object was rotated by $90°$ anticlockwise and then shifted by $(2,-1)$. Write the inverse movement.
+>>> soluzione
+**La parte lineare.** $L^{-1}=\begin{pmatrix}0&1\\-1&0\end{pmatrix}$, la rotazione di $-90°$.
+@ **The linear part.** $L^{-1}=\begin{pmatrix}0&1\\-1&0\end{pmatrix}$, the rotation by $-90°$.
+---
+**Lo spostamento.** $-L^{-1}(2,-1)=-(-1,-2)=(1,2)$.
+@ **The shift.** $-L^{-1}(2,-1)=-(-1,-2)=(1,2)$.
+---
+**Il controllo.** L'origine era finita in $(2,-1)$; ora $L^{-1}(2,-1)+(1,2)=(-1,-2)+(1,2)=(0,0)$.
+@ **The check.** The origin had ended up at $(2,-1)$; now $L^{-1}(2,-1)+(1,2)=(-1,-2)+(1,2)=(0,0)$.
+:::
+::: esercizio Ingrandire una finestra ¦ Enlarging a window [medio]
+Un programma di disegno triplica le dimensioni di una finestra tenendo fermo il vertice $(2,5)$. Scrivi la matrice e trova dove va $(4,6)$.
+@ A drawing program triples the size of a window while keeping the vertex $(2,5)$ still. Write the matrix and find where $(4,6)$ goes.
+>>> soluzione
+**Lo spostamento.** $\vect{t}=\vect{c}-3\vect{c}=-2\,(2,5)=(-4,-10)$.
+@ **The shift.** $\vect{t}=\vect{c}-3\vect{c}=-2\,(2,5)=(-4,-10)$.
+---
+**La matrice.** $\begin{pmatrix}3&0&-4\\0&3&-10\\0&0&1\end{pmatrix}$.
+@ **The matrix.** $\begin{pmatrix}3&0&-4\\0&3&-10\\0&0&1\end{pmatrix}$.
+---
+**Il punto.** $(12-4,\;18-10)=(8,8)$. La distanza dal vertice fermo, $(2,1)$, è diventata $(6,3)$.
+@ **The point.** $(12-4,\;18-10)=(8,8)$. The displacement from the still vertex, $(2,1)$, has become $(6,3)$.
+:::
+::: esercizio Il centro nascosto ¦ The hidden centre [medio]
+Il movimento $\vect{x}\mapsto\begin{pmatrix}0&-1\\1&0\end{pmatrix}\vect{x}+(2,4)$ è una rotazione attorno a un punto. Quale?
+@ The movement $\vect{x}\mapsto\begin{pmatrix}0&-1\\1&0\end{pmatrix}\vect{x}+(2,4)$ is a rotation about a point. Which one?
+>>> soluzione
+**La condizione.** $x=-y+2$ e $y=x+4$.
+@ **The condition.** $x=-y+2$ and $y=x+4$.
+---
+**La soluzione.** Sostituendo, $x=-x-4+2$, quindi $x=-1$ e $y=3$.
+@ **The solution.** Substituting, $x=-x-4+2$, so $x=-1$ and $y=3$.
+---
+**Il controllo.** $(-1,3)$ va in $(-3,-1)+(2,4)=(-1,3)$.
+@ **The check.** $(-1,3)$ goes to $(-3,-1)+(2,4)=(-1,3)$.
+:::
+::: esercizio Due riflessioni ¦ Two reflections [avanzato]
+Si riflette prima rispetto alla retta con angolo $\alpha$ e poi rispetto a quella con angolo $\beta$, entrambe per l'origine. Che movimento si ottiene?
+@ We reflect first across the line with angle $\alpha$ and then across the one with angle $\beta$, both through the origin. What movement do we obtain?
+>>> soluzione
+**Le matrici.** La riflessione con angolo $\theta$ è $\begin{pmatrix}\cos2\theta&\sin2\theta\\\sin2\theta&-\cos2\theta\end{pmatrix}$.
+@ **The matrices.** The reflection with angle $\theta$ is $\begin{pmatrix}\cos2\theta&\sin2\theta\\\sin2\theta&-\cos2\theta\end{pmatrix}$.
+---
+**Il prodotto.** L'elemento in alto a sinistra è $\cos2\beta\cos2\alpha+\sin2\beta\sin2\alpha=\cos(2\beta-2\alpha)$, quello sotto è $\sin2\beta\cos2\alpha-\cos2\beta\sin2\alpha=\sin(2\beta-2\alpha)$.
+@ **The product.** The top left element is $\cos2\beta\cos2\alpha+\sin2\beta\sin2\alpha=\cos(2\beta-2\alpha)$, the one below is $\sin2\beta\cos2\alpha-\cos2\beta\sin2\alpha=\sin(2\beta-2\alpha)$.
+---
+**La conclusione.** È la rotazione di $2(\beta-\alpha)$, il doppio dell'angolo fra i due specchi. Il determinante lo conferma: $(-1)(-1)=1$.
+@ **The conclusion.** It is the rotation by $2(\beta-\alpha)$, twice the angle between the two mirrors. The determinant confirms it: $(-1)(-1)=1$.
+---
+**Il senso.** È il principio del caleidoscopio: due specchi a $60°$ producono copie ruotate di $120°$.
+@ **The meaning.** It is the principle of the kaleidoscope: two mirrors at $60°$ produce copies rotated by $120°$.
+:::
+
+# domande
+::: domanda Il ruolo dell'uno ¦ The role of the one
+Perché al punto $(x,y)$ si aggiunge un terzo numero uguale a $1$?
+@ Why is a third number equal to $1$ added to the point $(x,y)$?
+( ) Per indicare che il punto sta nello spazio. | Il punto resta nel piano; la terza coordinata è uno strumento di calcolo.
+@ To indicate that the point lies in space. | The point stays in the plane; the third coordinate is a calculating tool.
+(x) Perché così l'ultima colonna della matrice può aggiungere quantità fisse. | Il prodotto dà $t_1\cdot 1$ e $t_2\cdot 1$, cioè lo spostamento.
+@ Because in this way the last column of the matrix can add fixed quantities. | The product gives $t_1\cdot 1$ and $t_2\cdot 1$, that is the shift.
+( ) Per rendere quadrata la matrice delle rotazioni. | Le rotazioni del piano hanno già matrice quadrata, $2\times 2$.
+@ To make the matrix of rotations square. | The rotations of the plane already have a square matrix, $2\times 2$.
+:::
+::: domanda Una catena da leggere ¦ A chain to read
+Che cosa fa $T_{(5,0)}\,R\,T_{(-5,0)}$, con $R$ rotazione attorno all'origine?
+@ What does $T_{(5,0)}\,R\,T_{(-5,0)}$ do, with $R$ a rotation about the origin?
+( ) Niente, perché le due traslazioni si cancellano. | Si cancellerebbero se fossero vicine; in mezzo c'è una rotazione, con cui in generale non si scambiano.
+@ Nothing, because the two translations cancel. | They would cancel if they were next to each other; between them there is a rotation, with which in general they do not commute.
+(x) Ruota attorno al punto $(5,0)$. | $(5,0)$ va nell'origine, resta fermo sotto $R$ e torna al suo posto.
+@ It rotates about the point $(5,0)$. | $(5,0)$ goes to the origin, stays still under $R$ and returns to its place.
+( ) Ruota attorno al punto $(-5,0)$. | Il punto $(-5,0)$ va in $(-10,0)$, viene ruotato e finisce altrove.
+@ It rotates about the point $(-5,0)$. | The point $(-5,0)$ goes to $(-10,0)$, is rotated and ends up elsewhere.
+:::
+::: domanda Una traslazione è lineare? ¦ Is a translation linear?
+La traslazione del piano di $(3,0)$, senza coordinate omogenee, è un'applicazione lineare?
+@ Is the translation of the plane by $(3,0)$, without homogeneous coordinates, a linear map?
+(x) No, perché sposta l'origine. | $T(\vect{0})=(3,0)$, mentre un'applicazione lineare tiene ferma l'origine.
+@ No, because it moves the origin. | $T(\vect{0})=(3,0)$, while a linear map keeps the origin still.
+( ) Sì, perché manda rette in rette. | È una condizione necessaria, comune a tutte le trasformazioni affini.
+@ Yes, because it sends lines to lines. | This is a necessary condition, common to all affine transformations.
+( ) Sì, perché conserva le distanze. | Conservare le distanze e rispettare le somme sono proprietà diverse.
+@ Yes, because it preserves distances. | Preserving distances and respecting sums are different properties.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Con una coordinata in più anche le traslazioni diventano prodotti per una matrice.
+@ With one more coordinate translations too become products by a matrix.
+- Una catena di movimenti si fonde in una sola matrice, scritta da destra a sinistra.
+@ A chain of movements merges into a single matrix, written from right to left.
+- Per agire attorno a un punto lo si porta nell'origine, si agisce, lo si riporta indietro.
+@ To act about a point, bring it to the origin, act, take it back.
+- Ruotare e spostare in ordine diverso porta in posti diversi.
+@ Rotating and shifting in a different order lead to different places.
+- Anche sfumare un'immagine o cercarne i bordi sono applicazioni lineari.
+@ Blurring an image or looking for its edges are linear maps too.
+:::
+**Prima di questa lezione**: [Dalla trasformazione alla matrice](unit:applicazioni-lineari-3).
+@ **Before this lesson**: [From the transformation to the matrix](unit:applicazioni-lineari-3).
+**Dopo questa lezione**: [Il punto più vicino](unit:ortogonalita-e-minimi-quadrati-1), dove entrano in gioco angoli e distanze.
+@ **After this lesson**: [The nearest point](unit:ortogonalita-e-minimi-quadrati-1), where angles and distances come into play.
+**Per approfondire**: J. Hughes e altri, *Computer Graphics: Principles and Practice*, i capitoli sulle trasformazioni; J. Craig, *Introduction to Robotics*, sulla cinematica dei bracci.
+@ **Further reading**: J. Hughes et al., *Computer Graphics: Principles and Practice*, the chapters on transformations; J. Craig, *Introduction to Robotics*, on the kinematics of arms.

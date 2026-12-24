@@ -1,0 +1,273 @@
+unit: sistemi-lineari-4
+titolo: Reti, reazioni e curve ¦ Networks, reactions and curves
+sottotitolo: Dal problema al sistema, e dal sistema alla risposta ¦ From the problem to the system, and from the system to the answer
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Quattro incroci ¦ Four crossroads
+In un quartiere ci sono quattro incroci collegati ad anello da strade a senso unico. I sensori contano le auto che entrano nel quartiere e quelle che escono, all'ora di punta: nel primo incrocio ne entrano $400$, nel secondo ne escono $250$, nel terzo ne entrano $300$, nel quarto ne escono $450$. Sulle quattro strade interne mancano i sensori. Quante auto le percorrono in un'ora?
+@ In a neighbourhood four crossroads are linked in a ring by one-way streets. Sensors count the cars entering and leaving the neighbourhood at rush hour: $400$ enter at the first crossroads, $250$ leave at the second, $300$ enter at the third, $450$ leave at the fourth. The four inner streets have no sensors. How many cars travel along them in one hour?
+:::
+La legge che governa il traffico è semplice: a un incrocio nessuna auto sparisce e nessuna compare, quindi quelle che arrivano sono tante quante quelle che ripartono. Ogni incrocio fornisce un'equazione, ogni strada interna è un'incognita. Quattro equazioni, quattro incognite: sembra tutto a posto, e la risposta riserva una sorpresa.
+@ The law governing traffic is simple: at a crossroads no car vanishes and none appears, so as many arrive as depart. Each crossroads supplies an equation, each inner street is an unknown. Four equations, four unknowns: everything seems in order, and the answer holds a surprise.
+
+# idea
+::: idea Un bilancio per ogni nodo ¦ One balance for every node
+Molti sistemi lineari nascono da un bilancio. In ogni punto di una rete, in ogni reazione, in ogni scambio c'è una quantità che si conserva, e la frase «ciò che entra è uguale a ciò che esce» diventa una riga. Il lavoro difficile è scegliere le incognite e scrivere un bilancio per volta; la soluzione è affidata all'eliminazione.
+@ Many linear systems come from a balance. At every point of a network, in every reaction, in every exchange there is a quantity that is conserved, and the sentence “what goes in equals what comes out” becomes a row. The hard work is choosing the unknowns and writing one balance at a time; the solution is left to elimination.
+:::
+Somiglia alla contabilità di una famiglia con più conti correnti. Per ogni conto si scrive quanto è entrato e quanto è uscito; un bonifico interno compare due volte, come uscita da una parte e come entrata dall'altra. Se i totali tornano, i movimenti mancanti si ricostruiscono.
+@ It resembles the bookkeeping of a family with several bank accounts. For each account we write how much came in and how much went out; an internal transfer appears twice, as an outflow on one side and an inflow on the other. If the totals agree, the missing movements can be reconstructed.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Un estratto conto dice tutto. In una rete con pochi sensori i bilanci possono lasciare qualche flusso indeterminato, e serve una misura in più.
+@ A bank statement tells everything. In a network with few sensors the balances may leave some flow undetermined, and one more measurement is needed.
+- In un conto gli importi hanno un segno scritto. In una rete il verso va scelto prima, e un risultato negativo significa che il flusso reale va nel verso opposto.
+@ In an account the amounts come with a written sign. In a network the direction must be chosen first, and a negative result means that the actual flow runs the other way.
+
+# esperimento
+Chiamiamo $x_1$ le auto fra il primo e il secondo incrocio, $x_2$ fra il secondo e il terzo, $x_3$ fra il terzo e il quarto, $x_4$ fra il quarto e il primo. I bilanci sono $x_1-x_4=400$, $x_1-x_2=250$, $x_3-x_2=300$, $x_3-x_4=450$. Nel laboratorio i numeri sono divisi per $50$.
+@ Let $x_1$ be the cars between the first and second crossroads, $x_2$ between the second and third, $x_3$ between the third and fourth, $x_4$ between the fourth and first. The balances are $x_1-x_4=400$, $x_1-x_2=250$, $x_3-x_2=300$, $x_3-x_4=450$. In the lab the numbers are divided by $50$.
+::: previsione Bastano quattro bilanci? ¦ Are four balances enough?
+Quante soluzioni avrà il sistema dei quattro incroci?
+@ How many solutions will the system of the four crossroads have?
+( ) Una, perché equazioni e incognite sono quattro.
+@ One, because there are four equations and four unknowns.
+(x) Infinite: i bilanci lasciano un flusso libero.
+@ Infinitely many: the balances leave one flow free.
+( ) Nessuna, perché i contatori sono in disaccordo.
+@ None, because the counters disagree.
+( ) Dipende dal numero di corsie.
+@ It depends on the number of lanes.
+>>> esito
+Sommando i quattro bilanci con i segni giusti ogni strada interna compare una volta in entrata e una in uscita, e si cancella: resta $400+300-250-450=0$, cioè «nel quartiere entra quanto esce». Un'equazione è quindi una conseguenza delle altre tre. Il flusso che resta libero è quello di chi gira in tondo attorno all'isolato: aggiungendo dieci auto che percorrono tutto l'anello, ogni bilancio resta in pari.
+@ Adding the four balances with the right signs, each inner street appears once as an inflow and once as an outflow, and cancels: what remains is $400+300-250-450=0$, that is “as much enters the neighbourhood as leaves it”. One equation is therefore a consequence of the other three. The flow that stays free is that of whoever drives round the block: adding ten cars that travel the whole ring, every balance stays even.
+:::
+::: laboratorio gauss
+{"matrice":[[1,0,0,-1,8],[1,-1,0,0,5],[0,-1,1,0,6],[0,0,1,-1,9]]}
+---
+Premi «Fino in fondo». La quarta riga diventa tutta zeri e la quarta colonna resta senza pivot. Leggi le altre tre righe: ciascuna lega una strada alla strada $x_4$.
+@ Press “To the end”. The fourth row becomes all zeros and the fourth column has no pivot. Read the other three rows: each ties one street to the street $x_4$.
+:::
+Moltiplicando di nuovo per $50$ si trova $x_1=x_4+400$, $x_2=x_4+150$, $x_3=x_4+450$. Un solo sensore, su una strada qualunque, basta a conoscere le altre tre. Sapendo inoltre che i flussi sono positivi, si conclude già ora che sulla terza strada passano almeno $450$ auto: anche una soluzione incompleta può dare un'informazione certa.
+@ Multiplying by $50$ again we find $x_1=x_4+400$, $x_2=x_4+150$, $x_3=x_4+450$. A single sensor, on any street, is enough to know the other three. Knowing also that flows are positive, we can already conclude that at least $450$ cars travel along the third street: even an incomplete solution can give certain information.
+
+# formalismo
+::: definizione Legge dei nodi ¦ The node law
+In una rete a regime, per ogni nodo la somma dei flussi entranti è uguale alla somma dei flussi uscenti. Con $n$ nodi e $m$ collegamenti si ottiene un sistema di $n$ equazioni in $m$ incognite, i cui coefficienti sono $1$, $-1$ e $0$.
+@ In a network at steady state, at every node the sum of the incoming flows equals the sum of the outgoing flows. With $n$ nodes and $m$ links we obtain a system of $n$ equations in $m$ unknowns, whose coefficients are $1$, $-1$ and $0$.
+:::
+La stessa legge vale per l'acqua nei tubi, per le merci fra magazzini e per la corrente elettrica, dove porta il nome di Kirchhoff.
+@ The same law holds for water in pipes, for goods between warehouses and for electric current, where it bears the name of Kirchhoff.
+::: lettura Il bilancio di un incrocio ¦ The balance of a crossroads
+{{fig:rete}}
+---
+$$\parte{e}{x_4}+\parte{s}{400}=\parte{u}{x_1}$$
+[e] $x_4$ : le auto che arrivano al primo incrocio dalla strada interna
+@ the cars reaching the first crossroads from the inner street
+[s] $400$ : le auto che entrano da fuori, contate dal sensore
+@ the cars entering from outside, counted by the sensor
+[u] $x_1$ : le auto che lasciano l'incrocio verso il secondo
+@ the cars leaving the crossroads towards the second
+[g] ⟦giro¦loop⟧ : il flusso che percorre l'anello intero e sfugge a ogni bilancio
+@ the flow that travels the whole ring and escapes every balance
+:::
+Altri problemi portano allo stesso tipo di sistema per vie diverse. La tabella raccoglie le tre che useremo.
+@ Other problems lead to the same type of system by different routes. The table gathers the three we shall use.
+| Problema | Incognite | Una riga dice |
+@ | Problem | Unknowns | One row says |
+|---|---|---|
+| rete | i flussi nei collegamenti | in un nodo entra quanto esce |
+@ | network | the flows in the links | at a node as much enters as leaves |
+| reazione chimica | i coefficienti delle sostanze | gli atomi di un elemento sono gli stessi prima e dopo |
+@ | chemical reaction | the coefficients of the substances | the atoms of an element are the same before and after |
+| curva per punti dati | i coefficienti del polinomio | la curva passa per un punto |
+@ | curve through given points | the coefficients of the polynomial | the curve passes through one point |
+Nel terzo caso si cerca un polinomio $p(x)=c_0+c_1x+\dots+c_nx^n$ che assuma valori dati in $n+1$ punti. Sembra un problema di altra natura, perché $x$ compare elevato a potenza. Le incognite però sono i coefficienti $c_0,\dots,c_n$, e rispetto a loro ogni condizione $p(x_i)=y_i$ è lineare:
+@ In the third case we look for a polynomial $p(x)=c_0+c_1x+\dots+c_nx^n$ that takes given values at $n+1$ points. It looks like a problem of a different nature, because $x$ appears raised to powers. The unknowns, however, are the coefficients $c_0,\dots,c_n$, and with respect to them each condition $p(x_i)=y_i$ is linear:
+$$\begin{pmatrix}1&x_0&\cdots&x_0^n\\1&x_1&\cdots&x_1^n\\\vdots&&&\vdots\\1&x_n&\cdots&x_n^n\end{pmatrix}\begin{pmatrix}c_0\\c_1\\\vdots\\c_n\end{pmatrix}=\begin{pmatrix}y_0\\y_1\\\vdots\\y_n\end{pmatrix}.$$
+Riconoscere quali quantità sono incognite è spesso il passo decisivo: un problema può essere complicato nei dati e lineare in ciò che si cerca.
+@ Recognising which quantities are unknown is often the decisive step: a problem can be complicated in its data and linear in what we are looking for.
+
+# dimostrazione
+::: legge Il polinomio per $n+1$ punti è uno solo ¦ The polynomial through $n+1$ points is unique
+Dati $n+1$ punti con ascisse tutte diverse, esiste uno e un solo polinomio di grado al massimo $n$ che passa per tutti.
+@ Given $n+1$ points with all different x-coordinates, there is one and only one polynomial of degree at most $n$ passing through all of them.
+:::
+**Dimostrazione.** Il sistema ha $n+1$ equazioni e $n+1$ incognite. Consideriamo il sistema omogeneo associato: chiede un polinomio di grado al massimo $n$ che valga zero in $n+1$ punti diversi. Un polinomio non nullo di grado al massimo $n$ ha al massimo $n$ radici, quindi l'unica soluzione è il polinomio nullo.
+@ **Proof.** The system has $n+1$ equations and $n+1$ unknowns. Consider the associated homogeneous system: it asks for a polynomial of degree at most $n$ that equals zero at $n+1$ different points. A non-zero polynomial of degree at most $n$ has at most $n$ roots, so the only solution is the zero polynomial.
+Il sistema omogeneo ha dunque zero parametri liberi, e il rango della matrice è $n+1$, il numero delle righe. Con un pivot in ogni riga la colonna dei termini noti resta senza pivot, e il sistema ha una soluzione, unica, per qualunque scelta delle ordinate. $\square$
+@ The homogeneous system thus has no free parameters, and the rank of the matrix is $n+1$, the number of rows. With a pivot in every row the column of constant terms has no pivot, and the system has a solution, a unique one, for any choice of the y-coordinates. $\square$
+Il ragionamento è istruttivo perché evita ogni conto sulla matrice: sapere quante radici può avere un polinomio dice quante soluzioni ha il sistema.
+@ The argument is instructive because it avoids any calculation on the matrix: knowing how many roots a polynomial can have tells how many solutions the system has.
+
+# esempi
+::: esempio Bilanciare una combustione ¦ Balancing a combustion
+Trovare i coefficienti interi più piccoli di $a\,\mathrm{C_3H_8}+b\,\mathrm{O_2}\to c\,\mathrm{CO_2}+d\,\mathrm{H_2O}$.
+@ Find the smallest whole coefficients of $a\,\mathrm{C_3H_8}+b\,\mathrm{O_2}\to c\,\mathrm{CO_2}+d\,\mathrm{H_2O}$.
+**Una riga per elemento.** Carbonio: $3a=c$. Idrogeno: $8a=2d$. Ossigeno: $2b=2c+d$. Tre equazioni omogenee in quattro incognite: almeno un parametro resta libero, com'è giusto, perché una reazione si può scrivere anche con tutti i coefficienti raddoppiati.
+@ **One row per element.** Carbon: $3a=c$. Hydrogen: $8a=2d$. Oxygen: $2b=2c+d$. Three homogeneous equations in four unknowns: at least one parameter stays free, as it should, since a reaction can also be written with all coefficients doubled.
+**La soluzione.** Con $a=t$: $c=3t$, $d=4t$, $2b=6t+4t$, quindi $b=5t$.
+@ **The solution.** With $a=t$: $c=3t$, $d=4t$, $2b=6t+4t$, so $b=5t$.
+**La scelta.** Con $t=1$ si ha $\mathrm{C_3H_8}+5\,\mathrm{O_2}\to 3\,\mathrm{CO_2}+4\,\mathrm{H_2O}$. Dieci atomi di ossigeno a sinistra, $6+4$ a destra.
+@ **The choice.** With $t=1$ we have $\mathrm{C_3H_8}+5\,\mathrm{O_2}\to 3\,\mathrm{CO_2}+4\,\mathrm{H_2O}$. Ten oxygen atoms on the left, $6+4$ on the right.
+:::
+::: esempio Una parabola per tre punti ¦ A parabola through three points
+Trovare $p(x)=c_0+c_1x+c_2x^2$ che passa per $(1,2)$, $(2,3)$ e $(4,11)$.
+@ Find $p(x)=c_0+c_1x+c_2x^2$ through $(1,2)$, $(2,3)$ and $(4,11)$.
+**Il sistema.** Una riga per punto:
+@ **The system.** One row per point:
+$$\left(\begin{array}{rrr|r}1&1&1&2\\1&2&4&3\\1&4&16&11\end{array}\right).$$
+**Le mosse.** Togliendo la prima riga dalle altre si ha $(0,1,3\mid 1)$ e $(0,3,15\mid 9)$. Poi $R_3\leftarrow R_3-3R_2$ dà $(0,0,6\mid 6)$.
+@ **The moves.** Subtracting the first row from the others gives $(0,1,3\mid 1)$ and $(0,3,15\mid 9)$. Then $R_3\leftarrow R_3-3R_2$ gives $(0,0,6\mid 6)$.
+**All'indietro.** $c_2=1$, $c_1=1-3=-2$, $c_0=2+2-1=3$. La parabola è $p(x)=x^2-2x+3$, e infatti $p(4)=16-8+3=11$.
+@ **Backwards.** $c_2=1$, $c_1=1-3=-2$, $c_0=2+2-1=3$. The parabola is $p(x)=x^2-2x+3$, and indeed $p(4)=16-8+3=11$.
+:::
+::: esempio Un circuito con due maglie ¦ A circuit with two loops
+Una pila da $10$ volt alimenta una resistenza da $2$ ohm, dopo la quale la corrente $I_1$ si divide in $I_2$, attraverso $4$ ohm, e $I_3$, attraverso $4$ ohm. Trovare le correnti.
+@ A $10$ volt battery feeds a $2$ ohm resistor, after which the current $I_1$ splits into $I_2$, through $4$ ohms, and $I_3$, through $4$ ohms. Find the currents.
+**Le equazioni.** Il nodo dà $I_1=I_2+I_3$. Lungo la prima maglia le cadute sommano a $10$: $2I_1+4I_2=10$. Lungo la seconda, $4I_2-4I_3=0$.
+@ **The equations.** The node gives $I_1=I_2+I_3$. Along the first loop the drops add up to $10$: $2I_1+4I_2=10$. Along the second, $4I_2-4I_3=0$.
+**La soluzione.** Dall'ultima $I_2=I_3$, quindi $I_1=2I_2$ e $4I_2+4I_2=10$. Le correnti sono $I_2=I_3=1{,}25$ e $I_1=2{,}5$ ampere.
+@ **The solution.** From the last $I_2=I_3$, so $I_1=2I_2$ and $4I_2+4I_2=10$. The currents are $I_2=I_3=1.25$ and $I_1=2.5$ amperes.
+:::
+
+# errori
+::: errore Cambiare verso a metà strada ¦ Changing direction halfway
+Il verso di ogni collegamento si fissa all'inizio e vale in tutti i bilanci. Se una strada è positiva quando esce da un incrocio, nell'incrocio successivo entra. Decidere il segno ogni volta in base a ciò che sembra plausibile produce un sistema incoerente. Un verso sbagliato, purché tenuto sempre uguale, è innocuo: il risultato esce negativo e avverte da solo.
+@ The direction of every link is fixed at the start and holds in all the balances. If a street is positive when it leaves one crossroads, it enters the next. Deciding the sign each time according to what seems plausible produces an inconsistent system. A wrong direction, as long as it is kept the same throughout, is harmless: the result comes out negative and gives its own warning.
+:::
+::: errore Scartare un sistema con infinite soluzioni ¦ Discarding a system with infinitely many solutions
+Nei problemi reali un parametro libero è un'informazione. Nel quartiere dice che serve un altro sensore; nella reazione, che conta soltanto la proporzione fra i coefficienti.
+@ In real problems a free parameter is information. In the neighbourhood it says that another sensor is needed; in the reaction, that only the proportion among the coefficients matters.
+:::
+::: errore Accettare il risultato senza guardarlo ¦ Accepting the result without looking at it
+Un flusso di $-30$ auto su una strada a senso unico, $2{,}5$ molecole o una quantità negativa di metallo sono soluzioni del sistema e risposte sbagliate al problema. Le equazioni ignorano i vincoli che nessuno ha scritto.
+@ A flow of $-30$ cars on a one-way street, $2.5$ molecules or a negative quantity of metal are solutions of the system and wrong answers to the problem. The equations ignore the constraints nobody wrote down.
+:::
+
+# esercizi
+::: esercizio Il quinto sensore ¦ The fifth sensor [base]
+Nel quartiere del problema un sensore conta $120$ auto l'ora sulla strada $x_4$. Trova gli altri tre flussi.
+@ In the neighbourhood of the problem a sensor counts $120$ cars an hour on street $x_4$. Find the other three flows.
+>>> soluzione
+**Le relazioni.** $x_1=x_4+400$, $x_2=x_4+150$, $x_3=x_4+450$.
+@ **The relations.** $x_1=x_4+400$, $x_2=x_4+150$, $x_3=x_4+450$.
+---
+**I valori.** $x_1=520$, $x_2=270$, $x_3=570$.
+@ **The values.** $x_1=520$, $x_2=270$, $x_3=570$.
+---
+**Un controllo.** Nel terzo incrocio arrivano $270+300=570$ auto, tante quante ripartono.
+@ **A check.** At the third crossroads $270+300=570$ cars arrive, as many as depart.
+:::
+::: esercizio Una lega ¦ An alloy [base]
+Si hanno due leghe, una con il $60\%$ di rame e una con l'$85\%$. Quanti grammi di ciascuna servono per $500$ grammi di lega al $70\%$?
+@ We have two alloys, one with $60\%$ copper and one with $85\%$. How many grams of each are needed for $500$ grams of a $70\%$ alloy?
+>>> soluzione
+**Il sistema.** $x+y=500$ e $0{,}60x+0{,}85y=350$.
+@ **The system.** $x+y=500$ and $0.60x+0.85y=350$.
+---
+**L'eliminazione.** Togliendo $0{,}60$ volte la prima: $0{,}25y=50$, quindi $y=200$ e $x=300$.
+@ **The elimination.** Subtracting $0.60$ times the first: $0.25y=50$, so $y=200$ and $x=300$.
+---
+**Il controllo.** $180+170=350$ grammi di rame, il $70\%$ di $500$.
+@ **The check.** $180+170=350$ grams of copper, $70\%$ of $500$.
+:::
+::: esercizio Bilanciare con una matrice ¦ Balancing with a matrix [medio]
+Bilancia $a\,\mathrm{Fe}+b\,\mathrm{O_2}\to c\,\mathrm{Fe_2O_3}$.
+@ Balance $a\,\mathrm{Fe}+b\,\mathrm{O_2}\to c\,\mathrm{Fe_2O_3}$.
+>>> soluzione
+**Le righe.** Ferro: $a=2c$. Ossigeno: $2b=3c$.
+@ **The rows.** Iron: $a=2c$. Oxygen: $2b=3c$.
+---
+**Il parametro.** Con $c=t$: $a=2t$ e $b=\tfrac32t$.
+@ **The parameter.** With $c=t$: $a=2t$ and $b=\tfrac32t$.
+---
+**Numeri interi.** Il più piccolo $t$ che elimina la frazione è $2$: $4\,\mathrm{Fe}+3\,\mathrm{O_2}\to 2\,\mathrm{Fe_2O_3}$.
+@ **Whole numbers.** The smallest $t$ that removes the fraction is $2$: $4\,\mathrm{Fe}+3\,\mathrm{O_2}\to 2\,\mathrm{Fe_2O_3}$.
+:::
+::: esercizio Una cubica con quattro condizioni ¦ A cubic with four conditions [medio]
+Trova il polinomio $p(x)=c_0+c_1x+c_2x^2+c_3x^3$ con $p(0)=1$, $p'(0)=0$, $p(1)=0$, $p'(1)=0$, usato per raccordare due tratti di una curva.
+@ Find the polynomial $p(x)=c_0+c_1x+c_2x^2+c_3x^3$ with $p(0)=1$, $p'(0)=0$, $p(1)=0$, $p'(1)=0$, used to join two pieces of a curve.
+>>> soluzione
+**In zero.** $c_0=1$ e $c_1=0$.
+@ **At zero.** $c_0=1$ and $c_1=0$.
+---
+**In uno.** $1+c_2+c_3=0$ e, dalla derivata, $2c_2+3c_3=0$.
+@ **At one.** $1+c_2+c_3=0$ and, from the derivative, $2c_2+3c_3=0$.
+---
+**L'eliminazione.** Togliendo dalla seconda il doppio della prima: $c_3-2=0$, quindi $c_3=2$ e $c_2=-3$. Il polinomio è $2x^3-3x^2+1$.
+@ **The elimination.** Subtracting twice the first from the second: $c_3-2=0$, so $c_3=2$ and $c_2=-3$. The polynomial is $2x^3-3x^2+1$.
+---
+**La lettura.** Anche le condizioni sulla derivata sono lineari nei coefficienti: è ciò che rende trattabili le curve usate nel disegno al calcolatore.
+@ **The reading.** Conditions on the derivative too are linear in the coefficients: this is what makes the curves used in computer drawing tractable.
+:::
+::: esercizio Un sensore di troppo ¦ One sensor too many [avanzato]
+Nel quartiere si contano ora $450$ auto in uscita dal quarto incrocio e $260$ dal secondo, mentre in entrata restano $400$ e $300$. Che cosa dice il sistema? Da dove può venire l'incoerenza?
+@ In the neighbourhood the counters now read $450$ cars leaving the fourth crossroads and $260$ the second, while $400$ and $300$ still enter. What does the system say? Where can the inconsistency come from?
+>>> soluzione
+**La somma dei bilanci.** Entrano $700$ auto e ne escono $710$. Sommando le quattro equazioni le strade interne si cancellano e resta $700=710$.
+@ **The sum of the balances.** $700$ cars enter and $710$ leave. Adding the four equations the inner streets cancel and what remains is $700=710$.
+---
+**Il responso.** Nella matrice completa compare un pivot nella colonna dei termini noti: il sistema è impossibile.
+@ **The verdict.** In the augmented matrix a pivot appears in the column of constant terms: the system is impossible.
+---
+**L'origine.** Il modello suppone che nel quartiere nessuna auto resti ferma e che i sensori siano esatti. Dieci auto uscite da un parcheggio, o un contatore impreciso, violano una delle due ipotesi.
+@ **The origin.** The model assumes that no car stays parked in the neighbourhood and that the sensors are exact. Ten cars leaving a car park, or an inaccurate counter, violate one of the two assumptions.
+---
+**Che cosa fare.** Con misure imprecise si cercano i flussi che rispettano i bilanci «il più possibile»: è il problema dei [minimi quadrati](unit:ortogonalita-e-minimi-quadrati-1).
+@ **What to do.** With imprecise measurements one looks for the flows that respect the balances “as closely as possible”: this is the problem of [least squares](unit:ortogonalita-e-minimi-quadrati-1).
+:::
+
+# domande
+::: domanda Il bilancio ripetuto ¦ The repeated balance
+In una rete chiusa ogni collegamento va da un nodo a un altro. Perché le equazioni dei nodi sono sempre dipendenti?
+@ In a closed network every link goes from one node to another. Why are the node equations always dependent?
+(x) Perché ogni collegamento compare una volta con $+1$ e una con $-1$, e la somma di tutte le righe è nulla. | Ciò che esce da un nodo entra in un altro: sommando su tutti i nodi i flussi interni si cancellano.
+@ Because every link appears once with $+1$ and once with $-1$, and the sum of all the rows is zero. | What leaves one node enters another: adding over all the nodes the inner flows cancel.
+( ) Perché i flussi sono tutti positivi. | Il segno dei flussi riguarda le soluzioni. La dipendenza è già visibile nei coefficienti.
+@ Because the flows are all positive. | The sign of the flows concerns the solutions. The dependence is already visible in the coefficients.
+( ) Perché i nodi sono pari ai collegamenti. | La somma delle righe è nulla con qualunque numero di nodi e di collegamenti.
+@ Because there are as many nodes as links. | The sum of the rows is zero for any number of nodes and links.
+:::
+::: domanda Che cosa è lineare ¦ What is linear
+Si cercano $A$ e $B$ tali che $A\sin t+B\cos t$ assuma due valori dati in due istanti dati. Il sistema è lineare?
+@ We look for $A$ and $B$ such that $A\sin t+B\cos t$ takes two given values at two given instants. Is the system linear?
+( ) Mai, perché seno e coseno sono funzioni curve. | Gli istanti sono dati, quindi $\sin t$ e $\cos t$ sono numeri: fanno da coefficienti.
+@ Never, because sine and cosine are curved functions. | The instants are given, so $\sin t$ and $\cos t$ are numbers: they play the part of coefficients.
+(x) Sì, perché le incognite $A$ e $B$ compaiono al primo grado. | La linearità si giudica rispetto a ciò che si cerca. I dati possono entrare in modo complicato quanto si vuole.
+@ Yes, because the unknowns $A$ and $B$ appear to the first degree. | Linearity is judged with respect to what we are looking for. The data may enter in as complicated a way as we like.
+( ) Soltanto se i due istanti sono uguali. | Con istanti uguali le due righe sarebbero uguali, e resterebbe un'equazione sola.
+@ Only if the two instants are the same. | With equal instants the two rows would be the same, and a single equation would remain.
+:::
+::: domanda Troppi punti ¦ Too many points
+Si vuole una parabola che passi per cinque punti scelti a caso. Che cosa ci si aspetta?
+@ We want a parabola through five points chosen at random. What should we expect?
+( ) Infinite parabole. | Le incognite sono tre e le condizioni cinque: abbondano le condizioni, mancano le libertà.
+@ Infinitely many parabolas. | The unknowns are three and the conditions five: there are plenty of conditions and no freedom.
+( ) Una parabola, perché per punti diversi ne passa sempre una. | Vale per tre punti con ascisse diverse. Ogni punto in più aggiunge una riga che di solito contraddice le altre.
+@ One parabola, because there is always one through different points. | This holds for three points with different x-coordinates. Each additional point adds a row that usually contradicts the others.
+(x) Nessuna, salvo coincidenze. | Il sistema ha cinque righe e tre colonne: le due righe in eccesso si riducono a zero soltanto se i punti sono già su una parabola.
+@ None, barring coincidences. | The system has five rows and three columns: the two extra rows reduce to zero only if the points already lie on a parabola.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Un bilancio per ogni nodo, per ogni elemento, per ogni punto: ciascuno è una riga.
+@ One balance for every node, every element, every point: each is a row.
+- La linearità si giudica rispetto alle incognite.
+@ Linearity is judged with respect to the unknowns.
+- Un parametro libero segnala una misura che manca oppure una scala arbitraria.
+@ A free parameter signals a missing measurement or an arbitrary scale.
+- Un sistema impossibile segnala un'ipotesi violata o un dato impreciso.
+@ An impossible system signals a violated assumption or an imprecise datum.
+- La soluzione del sistema va confrontata con i vincoli del problema.
+@ The solution of the system must be compared with the constraints of the problem.
+:::
+**Prima di questa lezione**: [L'eliminazione, una mossa alla volta](unit:sistemi-lineari-3).
+@ **Before this lesson**: [Elimination, one move at a time](unit:sistemi-lineari-3).
+**Dopo questa lezione**: [Il punto più vicino](unit:ortogonalita-e-minimi-quadrati-1), per i sistemi con troppe equazioni, e la stazione su [matrici e determinanti](unit:matrici-e-determinanti-1).
+@ **After this lesson**: [The nearest point](unit:ortogonalita-e-minimi-quadrati-1), for systems with too many equations, and the station on [matrices and determinants](unit:matrici-e-determinanti-1).
+**Per approfondire**: G. Strang, *Introduction to Applied Mathematics*, sulle reti e sulle equazioni di equilibrio; per le reazioni, le unità di chimica della prima galassia.
+@ **Further reading**: G. Strang, *Introduction to Applied Mathematics*, on networks and equilibrium equations; for reactions, the chemistry units of the first galaxy.

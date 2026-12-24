@@ -1,0 +1,322 @@
+unit: ortogonalita-e-minimi-quadrati-3
+titolo: Raddrizzare una base, risolvere i minimi quadrati ¦ Straightening a basis, solving least squares
+sottotitolo: Gram e Schmidt, la fattorizzazione QR, le equazioni normali ¦ Gram-Schmidt, the QR factorisation, the normal equations
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Una retta per quattro punti che non vogliono allinearsi ¦ A line for four points that refuse to line up
+Quattro misure danno i punti $(1,1)$, $(2,3)$, $(3,2)$, $(4,5)$. La teoria prevede una retta $y=q+mx$. Nessuna retta passa per tutti e quattro. Quale scegliere, e con quale procedimento che funzioni anche con mille punti e dieci incognite?
+@ Four measurements give the points $(1,1)$, $(2,3)$, $(3,2)$, $(4,5)$. Theory predicts a line $y=q+mx$. No line passes through all four. Which should we choose, and with what procedure that also works with a thousand points and ten unknowns?
+:::
+Il problema è il sistema $A\vect{x}=\vect{b}$ con quattro equazioni e due incognite, $q$ ed $m$. Al variare delle incognite $A\vect{x}$ percorre un piano dentro $\mathbb{R}^4$, e $\vect{b}$ ne sta fuori. Si cerca il punto del piano più vicino a $\vect{b}$, e le incognite che lo producono. Esistono due strade: scrivere che l'errore è ortogonale al piano, oppure costruire prima una base ortonormale del piano.
+@ The problem is the system $A\vect{x}=\vect{b}$ with four equations and two unknowns, $q$ and $m$. As the unknowns vary $A\vect{x}$ sweeps a plane inside $\mathbb{R}^4$, and $\vect{b}$ lies off it. We look for the point of the plane nearest to $\vect{b}$, and the unknowns that produce it. There are two roads: writing that the error is orthogonal to the plane, or first building an orthonormal basis of the plane.
+
+# idea
+::: idea Togliere da ogni vettore ciò che è già stato detto ¦ Remove from each vector what has already been said
+Per raddrizzare una base si procede un vettore alla volta. Il primo si tiene. Dal secondo si toglie la sua proiezione sul primo: resta la parte nuova, perpendicolare. Dal terzo si tolgono le proiezioni sui primi due, e così via. Lo spazio generato resta lo stesso, e alla fine le direzioni sono tutte ad angolo retto.
+@ To straighten a basis we proceed one vector at a time. The first is kept. From the second we remove its projection onto the first: what remains is the new, perpendicular part. From the third we remove the projections onto the first two, and so on. The space generated stays the same, and in the end all the directions are at right angles.
+:::
+Chi scrive il verbale di una riunione fa lo stesso: di ogni intervento annota soltanto ciò che aggiunge ai precedenti. Alla fine il verbale contiene tutto, senza ripetizioni.
+@ Whoever writes the minutes of a meeting does the same: of each contribution only what it adds to the previous ones is noted. In the end the minutes contain everything, without repetition.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Nel verbale conta l'ordine degli interventi, e così qui: partendo da un altro vettore si ottiene un'altra base ortonormale dello stesso spazio, ugualmente valida.
+@ In the minutes the order of the contributions matters, and so it does here: starting from another vector we obtain another orthonormal basis of the same space, equally valid.
+- Un intervento può essere quasi una ripetizione. Allora la parte nuova è minuscola, e gli arrotondamenti la rovinano: è il punto debole del metodo.
+@ A contribution may be almost a repetition. Then the new part is tiny, and rounding spoils it: this is the weak point of the method.
+
+# esperimento
+::: previsione Quale retta vince ¦ Which line wins
+Per i punti $(1,1)$, $(2,3)$, $(3,2)$, $(4,5)$, quale retta rende minima la somma dei quadrati degli scarti verticali?
+@ For the points $(1,1)$, $(2,3)$, $(3,2)$, $(4,5)$, which line minimises the sum of the squared vertical residuals?
+( ) $y=\tfrac43x-\tfrac13$, che passa per il primo e l'ultimo punto.
+@ $y=\tfrac43x-\tfrac13$, which passes through the first and last points.
+(x) $y=1{,}1x$
+@ $y=1.1x$
+( ) $y=x$
+@ $y=x$
+( ) $y=2{,}75$, la media dei valori.
+@ $y=2.75$, the mean of the values.
+>>> esito
+Con $q=0$ e $m=1{,}1$ gli scarti sono $-0{,}1$; $0{,}8$; $-1{,}3$; $0{,}6$, e la somma dei quadrati è $2{,}7$. La retta per gli estremi dà circa $3{,}22$, $y=x$ dà $3$, la media dà $8{,}75$. La retta migliore manca tutti e quattro i punti, come accade quasi sempre, perché accontenta l'insieme.
+@ With $q=0$ and $m=1.1$ the residuals are $-0.1$; $0.8$; $-1.3$; $0.6$, and the sum of the squares is $2.7$. The line through the extremes gives about $3.33$, $y=x$ gives $3$, the mean gives $8.75$. The best line misses all four points, as almost always happens, because it satisfies the group.
+:::
+::: laboratorio minimi
+{"punti":[[1,1],[2,3],[3,2],[4,5]],"retta":[2,0]}
+---
+Regola intercetta e pendenza per ridurre l'area dei quadrati. Tieni d'occhio le due somme degli scarti, semplice e pesata con $x$: si annullano insieme soltanto per la retta migliore.
+@ Adjust intercept and slope to reduce the area of the squares. Keep an eye on the two sums of the residuals, plain and weighted by $x$: they vanish together only for the best line.
+:::
+Quelle due somme nulle sono l'ortogonalità vista nei dati. La matrice del sistema ha per colonne $(1,1,1,1)$ e $(1,2,3,4)$. Dire che la somma degli scarti è zero significa che il vettore degli scarti è ortogonale alla prima colonna; dire che è zero la somma pesata con $x$ significa che è ortogonale alla seconda. Due condizioni, due incognite: un sistema quadrato, che ha soluzione.
+@ Those two zero sums are orthogonality seen in the data. The matrix of the system has columns $(1,1,1,1)$ and $(1,2,3,4)$. Saying that the sum of the residuals is zero means that the vector of the residuals is orthogonal to the first column; saying that the sum weighted by $x$ is zero means that it is orthogonal to the second. Two conditions, two unknowns: a square system, which has a solution.
+
+C'è un secondo modo di vedere la stessa figura. Le due incognite sono i comandi con cui ci si muove su un piano dentro $\mathbb{R}^4$, e ogni retta provata nel laboratorio è un punto di quel piano. L'area totale dei quadrati è il quadrato della distanza fra quel punto e il vettore dei dati, $(1,3,2,5)$. Cercare la retta migliore e cercare il piede di una perpendicolare sono la stessa operazione, raccontata una volta nel piano del grafico e una volta nello spazio dei dati.
+@ There is a second way of seeing the same figure. The two unknowns are the controls with which we move on a plane inside $\mathbb{R}^4$, and every line tried in the laboratory is a point of that plane. The total area of the squares is the squared distance between that point and the vector of the data, $(1,3,2,5)$. Looking for the best line and looking for the foot of a perpendicular are the same operation, told once in the plane of the graph and once in the space of the data.
+# formalismo
+::: definizione Soluzione ai minimi quadrati ¦ Least squares solution
+Sia $A$ una matrice $m\times n$. Un vettore $\hat{\vect{x}}$ è una **soluzione ai minimi quadrati** di $A\vect{x}=\vect{b}$ se rende minima $\lVert\vect{b}-A\vect{x}\rVert$. Il vettore $\vect{r}=\vect{b}-A\hat{\vect{x}}$ contiene gli **scarti**, o residui.
+@ Let $A$ be an $m\times n$ matrix. A vector $\hat{\vect{x}}$ is a **least squares solution** of $A\vect{x}=\vect{b}$ if it minimises $\lVert\vect{b}-A\vect{x}\rVert$. The vector $\vect{r}=\vect{b}-A\hat{\vect{x}}$ contains the **residuals**.
+:::
+::: legge Equazioni normali ¦ Normal equations
+$\hat{\vect{x}}$ è soluzione ai minimi quadrati esattamente quando $A^{\mathsf T}A\hat{\vect{x}}=A^{\mathsf T}\vect{b}$. Se le colonne di $A$ sono indipendenti, $A^{\mathsf T}A$ è invertibile e la soluzione è unica.
+@ $\hat{\vect{x}}$ is a least squares solution exactly when $A^{\mathsf T}A\hat{\vect{x}}=A^{\mathsf T}\vect{b}$. If the columns of $A$ are independent, $A^{\mathsf T}A$ is invertible and the solution is unique.
+:::
+::: lettura Le equazioni normali per una retta ¦ The normal equations for a line
+{{fig:scarti}}
+---
+$$\begin{pmatrix}\parte{n}{n}&\sum x_i\\\sum x_i&\sum x_i^2\end{pmatrix}\begin{pmatrix}\parte{q}{q}\\\parte{m}{m}\end{pmatrix}=\begin{pmatrix}\sum y_i\\\sum x_iy_i\end{pmatrix}\;\Longleftrightarrow\;\sum\parte{r}{r_i}=0,\;\;\sum x_i\parte{r}{r_i}=0$$
+[n] $n$ : il numero dei punti
+@ the number of points
+[q] $q$ : l'intercetta, incognita
+@ the intercept, unknown
+[m] $m$ : la pendenza, incognita
+@ the slope, unknown
+[r] $r_i=y_i-q-mx_i$ : lo scarto verticale del punto $i$
+@ the vertical residual of point $i$
+:::
+**Gram e Schmidt.** Dati $\vect{a}_1,\dots,\vect{a}_n$ indipendenti, si pone $\vect{v}_1=\vect{a}_1$ e, per $k=2,\dots,n$,
+@ **Gram-Schmidt.** Given independent $\vect{a}_1,\dots,\vect{a}_n$, we set $\vect{v}_1=\vect{a}_1$ and, for $k=2,\dots,n$,
+$$\vect{v}_k=\vect{a}_k-\sum_{j<k}\frac{\vect{v}_j\cdot\vect{a}_k}{\vect{v}_j\cdot\vect{v}_j}\,\vect{v}_j,\qquad \vect{q}_k=\frac{\vect{v}_k}{\lVert\vect{v}_k\rVert}.$$
+I vettori $\vect{q}_1,\dots,\vect{q}_n$ sono ortonormali, e per ogni $k$ i primi $k$ generano lo stesso spazio dei primi $k$ vettori di partenza.
+@ The vectors $\vect{q}_1,\dots,\vect{q}_n$ are orthonormal, and for every $k$ the first $k$ generate the same space as the first $k$ starting vectors.
+Leggendo il procedimento al contrario, ogni $\vect{a}_k$ è una combinazione di $\vect{q}_1,\dots,\vect{q}_k$. In forma di matrici è la **fattorizzazione QR**: $A=QR$, con $Q$ a colonne ortonormali e $R$ triangolare superiore, $r_{jk}=\vect{q}_j\cdot\vect{a}_k$.
+@ Reading the procedure backwards, every $\vect{a}_k$ is a combination of $\vect{q}_1,\dots,\vect{q}_k$. In matrix form this is the **QR factorisation**: $A=QR$, with $Q$ having orthonormal columns and $R$ upper triangular, $r_{jk}=\vect{q}_j\cdot\vect{a}_k$.
+| Strada | Che cosa si risolve | Quando conviene |
+@ | Road | What we solve | When it is best |
+|---|---|---|
+| equazioni normali | $A^{\mathsf T}A\hat{\vect{x}}=A^{\mathsf T}\vect{b}$ | conti a mano, poche incognite, colonne ben distinte |
+@ | normal equations | $A^{\mathsf T}A\hat{\vect{x}}=A^{\mathsf T}\vect{b}$ | hand calculation, few unknowns, well separated columns |
+| QR | $R\hat{\vect{x}}=Q^{\mathsf T}\vect{b}$, dal basso verso l'alto | calcolo numerico, colonne quasi dipendenti |
+@ | QR | $R\hat{\vect{x}}=Q^{\mathsf T}\vect{b}$, from the bottom up | numerical calculation, almost dependent columns |
+Il modello può contenere qualunque funzione nota, purché le incognite vi compaiano in modo lineare. $y=a+bx+cx^2$ e $y=a+b\cos t+c\sin t$ si trattano allo stesso modo della retta: ogni funzione diventa una colonna di $A$.
+@ The model may contain any known function, provided the unknowns appear in it linearly. $y=a+bx+cx^2$ and $y=a+b\cos t+c\sin t$ are treated in the same way as the line: every function becomes a column of $A$.
+::: approfondimento Perché i programmi preferiscono QR ¦ Why programs prefer QR
+Formare $A^{\mathsf T}A$ sembra innocuo e costa precisione. Se due colonne sono quasi uguali, per esempio $(1,1)$ e $(1,\,1+\varepsilon)$ con $\varepsilon=10^{-9}$, nella matrice $A^{\mathsf T}A$ la differenza compare come $\varepsilon^2=10^{-18}$, più piccola di quanto un numero ordinario di un calcolatore possa registrare accanto a $2$. La matrice diventa singolare per il programma, benché le colonne siano indipendenti. La fattorizzazione QR lavora direttamente su $A$, dove la differenza vale ancora $10^{-9}$ e si vede bene.
+@ Forming $A^{\mathsf T}A$ seems harmless and costs precision. If two columns are almost equal, for example $(1,1)$ and $(1,\,1+\varepsilon)$ with $\varepsilon=10^{-9}$, in the matrix $A^{\mathsf T}A$ the difference appears as $\varepsilon^2=10^{-18}$, smaller than what an ordinary computer number can record next to $2$. The matrix becomes singular for the program, although the columns are independent. The QR factorisation works directly on $A$, where the difference is still $10^{-9}$ and can be seen clearly.
+:::
+
+# dimostrazione
+**Le equazioni normali.** I vettori $A\vect{x}$ formano lo spazio colonna di $A$. Il più vicino a $\vect{b}$ è quello con errore ortogonale a tutto lo spazio colonna, cioè a ogni colonna. Le righe di $A^{\mathsf T}$ sono le colonne di $A$, quindi la condizione si scrive $A^{\mathsf T}(\vect{b}-A\hat{\vect{x}})=\vect{0}$, che è l'equazione annunciata. $\square$
+@ **The normal equations.** The vectors $A\vect{x}$ form the column space of $A$. The nearest to $\vect{b}$ is the one whose error is orthogonal to the whole column space, that is to every column. The rows of $A^{\mathsf T}$ are the columns of $A$, so the condition is written $A^{\mathsf T}(\vect{b}-A\hat{\vect{x}})=\vect{0}$, which is the announced equation. $\square$
+**L'unicità.** Se $A^{\mathsf T}A\vect{x}=\vect{0}$, moltiplicando a sinistra per $\vect{x}^{\mathsf T}$ si ha $\vect{x}^{\mathsf T}A^{\mathsf T}A\vect{x}=\lVert A\vect{x}\rVert^2=0$, quindi $A\vect{x}=\vect{0}$. Con colonne indipendenti segue $\vect{x}=\vect{0}$: la matrice quadrata $A^{\mathsf T}A$ ha nucleo nullo, e dunque è invertibile. $\square$
+@ **Uniqueness.** If $A^{\mathsf T}A\vect{x}=\vect{0}$, multiplying on the left by $\vect{x}^{\mathsf T}$ we get $\vect{x}^{\mathsf T}A^{\mathsf T}A\vect{x}=\lVert A\vect{x}\rVert^2=0$, so $A\vect{x}=\vect{0}$. With independent columns $\vect{x}=\vect{0}$ follows: the square matrix $A^{\mathsf T}A$ has zero null space, and is therefore invertible. $\square$
+**Con QR.** Sostituendo $A=QR$ nelle equazioni normali e usando $Q^{\mathsf T}Q=I$: $R^{\mathsf T}R\hat{\vect{x}}=R^{\mathsf T}Q^{\mathsf T}\vect{b}$. $R$ è invertibile, perché ha sulla diagonale le lunghezze $\lVert\vect{v}_k\rVert\neq 0$, e semplificando $R^{\mathsf T}$ resta $R\hat{\vect{x}}=Q^{\mathsf T}\vect{b}$. $\square$
+@ **With QR.** Substituting $A=QR$ in the normal equations and using $Q^{\mathsf T}Q=I$: $R^{\mathsf T}R\hat{\vect{x}}=R^{\mathsf T}Q^{\mathsf T}\vect{b}$. $R$ is invertible, because its diagonal contains the lengths $\lVert\vect{v}_k\rVert\neq 0$, and cancelling $R^{\mathsf T}$ leaves $R\hat{\vect{x}}=Q^{\mathsf T}\vect{b}$. $\square$
+
+# esempi
+::: esempio La retta dei quattro punti ¦ The line of the four points
+Trovare $q$ ed $m$ per i punti del problema.
+@ Find $q$ and $m$ for the points of the problem.
+**Le somme.** $n=4$, $\sum x=10$, $\sum x^2=30$, $\sum y=11$, $\sum xy=1+6+6+20=33$.
+@ **The sums.** $n=4$, $\sum x=10$, $\sum x^2=30$, $\sum y=11$, $\sum xy=1+6+6+20=33$.
+**Il sistema.** $4q+10m=11$ e $10q+30m=33$. Moltiplicando la prima per $3$ e sottraendo: $2q=0$.
+@ **The system.** $4q+10m=11$ and $10q+30m=33$. Multiplying the first by $3$ and subtracting: $2q=0$.
+**Il risultato.** $q=0$, $m=1{,}1$. Gli scarti $-0{,}1$; $0{,}8$; $-1{,}3$; $0{,}6$ hanno somma $0$, e pesati con $x$ danno $-0{,}1+1{,}6-3{,}9+2{,}4=0$.
+@ **The result.** $q=0$, $m=1.1$. The residuals $-0.1$; $0.8$; $-1.3$; $0.6$ add up to $0$, and weighted by $x$ they give $-0.1+1.6-3.9+2.4=0$.
+:::
+::: esempio Raddrizzare tre vettori ¦ Straightening three vectors
+Applicare Gram e Schmidt a $(1,1,0)$, $(1,0,1)$, $(0,1,1)$.
+@ Apply Gram-Schmidt to $(1,1,0)$, $(1,0,1)$, $(0,1,1)$.
+**Il primo.** $\vect{v}_1=(1,1,0)$, con $\vect{v}_1\cdot\vect{v}_1=2$.
+@ **The first.** $\vect{v}_1=(1,1,0)$, with $\vect{v}_1\cdot\vect{v}_1=2$.
+**Il secondo.** $\vect{v}_2=(1,0,1)-\tfrac12(1,1,0)=\left(\tfrac12,-\tfrac12,1\right)$, con quadrato $\tfrac32$. Conviene sostituirlo con $(1,-1,2)$, che ha la stessa direzione e quadrato $6$.
+@ **The second.** $\vect{v}_2=(1,0,1)-\tfrac12(1,1,0)=\left(\tfrac12,-\tfrac12,1\right)$, with square $\tfrac32$. It is best replaced with $(1,-1,2)$, which has the same direction and square $6$.
+**Il terzo.** $(0,1,1)-\tfrac12(1,1,0)-\tfrac16(1,-1,2)=\left(-\tfrac23,\tfrac23,\tfrac23\right)$, parallelo a $(-1,1,1)$.
+@ **The third.** $(0,1,1)-\tfrac12(1,1,0)-\tfrac16(1,-1,2)=\left(-\tfrac23,\tfrac23,\tfrac23\right)$, parallel to $(-1,1,1)$.
+**Le lunghezze alla fine.** $\tfrac1{\sqrt2}(1,1,0)$, $\tfrac1{\sqrt6}(1,-1,2)$, $\tfrac1{\sqrt3}(-1,1,1)$. Rimandare le radici all'ultimo passo evita la maggior parte degli errori.
+@ **The lengths at the end.** $\tfrac1{\sqrt2}(1,1,0)$, $\tfrac1{\sqrt6}(1,-1,2)$, $\tfrac1{\sqrt3}(-1,1,1)$. Postponing the roots to the last step avoids most of the errors.
+:::
+::: esempio Una parabola fra cinque punti ¦ A parabola among five points
+Trovare la migliore $y=a+cx^2$ per $x=-2,-1,0,1,2$ e $y=9,3,1,2,10$.
+@ Find the best $y=a+cx^2$ for $x=-2,-1,0,1,2$ and $y=9,3,1,2,10$.
+**Le colonne.** $(1,1,1,1,1)$ e $(4,1,0,1,4)$.
+@ **The columns.** $(1,1,1,1,1)$ and $(4,1,0,1,4)$.
+**Le equazioni normali.** $5a+10c=25$ e $10a+34c=36+3+0+2+40=81$.
+@ **The normal equations.** $5a+10c=25$ and $10a+34c=36+3+0+2+40=81$.
+**La soluzione.** Sottraendo il doppio della prima: $14c=31$, $c\approx 2{,}21$ e $a=5-2c\approx 0{,}57$. Gli scarti, circa $-0{,}43$; $0{,}21$; $0{,}43$; $-0{,}79$; $0{,}57$, hanno segno alterno: la forma scelta va bene.
+@ **The solution.** Subtracting twice the first: $14c=31$, $c\approx 2.21$ and $a=5-2c\approx 0.57$. The residuals, about $-0.43$; $0.21$; $0.43$; $-0.79$; $0.57$, have mixed signs: the chosen form is suitable.
+:::
+::: esempio Una marea con due sole incognite in più ¦ A tide with only two extra unknowns
+Il livello dell'acqua in un porto viene letto ogni tre ore: $2{,}0$; $3{,}4$; $4{,}0$; $2{,}6$ metri. Il ciclo dura dodici ore. Trovare la migliore $y=a+b\cos\omega t+c\sin\omega t$, con $\omega t=0°,90°,180°,270°$.
+@ The water level in a harbour is read every three hours: $2.0$; $3.4$; $4.0$; $2.6$ metres. The cycle lasts twelve hours. Find the best $y=a+b\cos\omega t+c\sin\omega t$, with $\omega t=0°,90°,180°,270°$.
+**Le colonne.** $(1,1,1,1)$, $(1,0,-1,0)$, $(0,1,0,-1)$. Sono ortogonali a due a due, quindi ogni incognita si trova da sola, con una proiezione.
+@ **The columns.** $(1,1,1,1)$, $(1,0,-1,0)$, $(0,1,0,-1)$. They are pairwise orthogonal, so every unknown is found on its own, with a projection.
+**Le proiezioni.** $a=\tfrac{12}{4}=3$; $b=\tfrac{2{,}0-4{,}0}{2}=-1$; $c=\tfrac{3{,}4-2{,}6}{2}=0{,}4$.
+@ **The projections.** $a=\tfrac{12}{4}=3$; $b=\tfrac{2.0-4.0}{2}=-1$; $c=\tfrac{3.4-2.6}{2}=0.4$.
+**Gli scarti.** I valori del modello sono $2$; $3{,}4$; $4$; $2{,}6$: coincidono con le letture. Tre incognite per quattro dati lasciano una sola possibilità di disaccordo, che qui è nulla. Con letture prese per molti giorni gli scarti racconterebbero ciò che il modello trascura, come il vento e il ciclo della Luna.
+@ **The residuals.** The values of the model are $2$; $3.4$; $4$; $2.6$: they coincide with the readings. Three unknowns for four data leave a single possibility of disagreement, which here is zero. With readings taken for many days the residuals would tell what the model neglects, such as the wind and the cycle of the Moon.
+**La scelta degli istanti.** Le colonne sono risultate ortogonali perché le letture erano distribuite in modo regolare sul ciclo. Un esperimento ben progettato semplifica l'algebra che verrà dopo.
+@ **The choice of the instants.** The columns turned out orthogonal because the readings were evenly spread over the cycle. A well designed experiment simplifies the algebra that will come later.
+:::
+```python Minimi quadrati in due modi ¦ Least squares in two ways
+from fractions import Fraction as F
+from math import sqrt
+
+def ⟦scalare¦dot⟧(u, v):
+    return sum(a * b for a, b in zip(u, v))
+
+def ⟦gram_schmidt¦gram_schmidt⟧(⟦colonne¦columns⟧):
+    Q, R = [], []
+    for a in ⟦colonne¦columns⟧:
+        v, r = list(a), []
+        for q in Q:
+            r.append(⟦scalare¦dot⟧(q, v))
+            v = [x - r[-1] * y for x, y in zip(v, q)]
+        r.append(sqrt(⟦scalare¦dot⟧(v, v)))
+        Q.append([x / r[-1] for x in v])
+        R.append(r)
+    return Q, R
+
+xs, ys = [1, 2, 3, 4], [1, 3, 2, 5]
+A = [[1] * 4, xs]
+
+n, sx, sxx, sy, sxy = 4, sum(xs), ⟦scalare¦dot⟧(xs, xs), sum(ys), ⟦scalare¦dot⟧(xs, ys)
+d = n * sxx - sx * sx
+print("⟦normali¦normal⟧:", F(sy * sxx - sx * sxy, d), F(n * sxy - sx * sy, d))
+
+Q, R = ⟦gram_schmidt¦gram_schmidt⟧(A)
+c = [⟦scalare¦dot⟧(q, ys) for q in Q]
+m = c[1] / R[1][1]                       # ⟦si risolve dal basso¦solve from the bottom⟧
+q = (c[0] - R[1][0] * m) / R[0][0]
+print("QR:", round(q, 10) + 0.0, round(m, 10))
+>>> uscita
+⟦normali: 0 11/10¦normal: 0 11/10⟧
+QR: 0.0 1.1
+```
+
+# errori
+::: errore Moltiplicare per l'inversa di una matrice rettangolare ¦ Multiplying by the inverse of a rectangular matrix
+$A$ ha più righe che colonne, quindi è priva di inversa, e la scrittura $\hat{\vect{x}}=A^{-1}\vect{b}$ è senza significato. L'oggetto invertibile è $A^{\mathsf T}A$.
+@ $A$ has more rows than columns, so it has no inverse, and writing $\hat{\vect{x}}=A^{-1}\vect{b}$ is meaningless. The invertible object is $A^{\mathsf T}A$.
+:::
+::: errore Togliere le proiezioni sui vettori sbagliati ¦ Removing the projections onto the wrong vectors
+In Gram e Schmidt si sottraggono le proiezioni sui $\vect{v}_j$ già raddrizzati. Usando gli $\vect{a}_j$ di partenza, ancora storti, il risultato non è ortogonale.
+@ In Gram-Schmidt we subtract the projections onto the already straightened $\vect{v}_j$. Using the original $\vect{a}_j$, still slanted, the result is not orthogonal.
+:::
+::: errore Rendere lineare un modello senza pensarci ¦ Making a model linear without thinking
+Per $y=ae^{kx}$ si passa spesso ai logaritmi, $\ln y=\ln a+kx$. Il calcolo diventa lineare, e gli scarti che si rendono minimi sono quelli dei logaritmi: i valori piccoli di $y$ acquistano molto peso.
+@ For $y=ae^{kx}$ one often moves to logarithms, $\ln y=\ln a+kx$. The calculation becomes linear, and the residuals being minimised are those of the logarithms: the small values of $y$ acquire great weight.
+:::
+
+# esercizi
+::: esercizio Una retta per tre punti ¦ A line for three points [base]
+Trova la retta dei minimi quadrati per $(0,1)$, $(1,2)$, $(2,6)$.
+@ Find the least squares line for $(0,1)$, $(1,2)$, $(2,6)$.
+>>> soluzione
+**Le somme.** $n=3$, $\sum x=3$, $\sum x^2=5$, $\sum y=9$, $\sum xy=14$.
+@ **The sums.** $n=3$, $\sum x=3$, $\sum x^2=5$, $\sum y=9$, $\sum xy=14$.
+---
+**Il sistema.** $3q+3m=9$ e $3q+5m=14$: $2m=5$.
+@ **The system.** $3q+3m=9$ and $3q+5m=14$: $2m=5$.
+---
+**La retta.** $m=2{,}5$, $q=0{,}5$. Scarti: $0{,}5$; $-1$; $0{,}5$.
+@ **The line.** $m=2.5$, $q=0.5$. Residuals: $0.5$; $-1$; $0.5$.
+:::
+::: esercizio Raddrizzare due vettori ¦ Straightening two vectors [base]
+Applica Gram e Schmidt a $(3,4)$ e $(5,10)$.
+@ Apply Gram-Schmidt to $(3,4)$ and $(5,10)$.
+>>> soluzione
+**Il primo.** $\vect{v}_1=(3,4)$, quadrato $25$, $\vect{q}_1=\left(\tfrac35,\tfrac45\right)$.
+@ **The first.** $\vect{v}_1=(3,4)$, square $25$, $\vect{q}_1=\left(\tfrac35,\tfrac45\right)$.
+---
+**Il secondo.** Coefficiente $\tfrac{15+40}{25}=\tfrac{11}5$; $\vect{v}_2=(5,10)-\left(\tfrac{33}5,\tfrac{44}5\right)=\left(-\tfrac85,\tfrac65\right)$, lungo $2$.
+@ **The second.** Coefficient $\tfrac{15+40}{25}=\tfrac{11}5$; $\vect{v}_2=(5,10)-\left(\tfrac{33}5,\tfrac{44}5\right)=\left(-\tfrac85,\tfrac65\right)$, of length $2$.
+---
+**Il risultato.** $\vect{q}_2=\left(-\tfrac45,\tfrac35\right)$.
+@ **The result.** $\vect{q}_2=\left(-\tfrac45,\tfrac35\right)$.
+:::
+::: esercizio Un sistema impossibile ¦ An impossible system [medio]
+Trova la soluzione ai minimi quadrati di $x=1$, $y=2$, $x+y=6$.
+@ Find the least squares solution of $x=1$, $y=2$, $x+y=6$.
+>>> soluzione
+**La matrice.** $A=\begin{pmatrix}1&0\\0&1\\1&1\end{pmatrix}$, $A^{\mathsf T}A=\begin{pmatrix}2&1\\1&2\end{pmatrix}$, $A^{\mathsf T}\vect{b}=(7,8)$.
+@ **The matrix.** $A=\begin{pmatrix}1&0\\0&1\\1&1\end{pmatrix}$, $A^{\mathsf T}A=\begin{pmatrix}2&1\\1&2\end{pmatrix}$, $A^{\mathsf T}\vect{b}=(7,8)$.
+---
+**La soluzione.** $2x+y=7$, $x+2y=8$: $x=2$, $y=3$.
+@ **The solution.** $2x+y=7$, $x+2y=8$: $x=2$, $y=3$.
+---
+**Gli scarti.** $(-1,-1,1)$. Le tre equazioni si dividono il disaccordo in parti uguali: la somma prevista era $3$, quella misurata $6$.
+@ **The residuals.** $(-1,-1,1)$. The three equations share the disagreement in equal parts: the expected sum was $3$, the measured one $6$.
+:::
+::: esercizio La retta passa per il baricentro ¦ The line passes through the centroid [medio]
+Mostra che la retta dei minimi quadrati passa sempre per il punto $(\bar x,\bar y)$ delle medie.
+@ Show that the least squares line always passes through the point $(\bar x,\bar y)$ of the means.
+>>> soluzione
+**La prima equazione.** $nq+m\sum x_i=\sum y_i$.
+@ **The first equation.** $nq+m\sum x_i=\sum y_i$.
+---
+**Dividere per $n$.** $q+m\bar x=\bar y$, cioè il punto delle medie soddisfa l'equazione della retta.
+@ **Dividing by $n$.** $q+m\bar x=\bar y$, that is the point of the means satisfies the equation of the line.
+---
+**Un uso.** Misurando le $x$ a partire dalla loro media, $\sum x_i=0$ e il sistema si separa: $q=\bar y$ e $m=\tfrac{\sum x_iy_i}{\sum x_i^2}$. Le due colonne sono diventate ortogonali.
+@ **A use.** Measuring the $x$ values from their mean, $\sum x_i=0$ and the system separates: $q=\bar y$ and $m=\tfrac{\sum x_iy_i}{\sum x_i^2}$. The two columns have become orthogonal.
+:::
+::: esercizio La matrice che proietta ¦ The matrix that projects [avanzato]
+Sia $A$ a colonne indipendenti. Scrivi la matrice $\Pi$ che porta $\vect{b}$ nella sua proiezione sullo spazio colonna, e mostra che $\Pi^2=\Pi$ e $\Pi^{\mathsf T}=\Pi$.
+@ Let $A$ have independent columns. Write the matrix $\Pi$ that takes $\vect{b}$ to its projection onto the column space, and show that $\Pi^2=\Pi$ and $\Pi^{\mathsf T}=\Pi$.
+>>> soluzione
+**La formula.** $\hat{\vect{b}}=A\hat{\vect{x}}=A(A^{\mathsf T}A)^{-1}A^{\mathsf T}\vect{b}$, quindi $\Pi=A(A^{\mathsf T}A)^{-1}A^{\mathsf T}$.
+@ **The formula.** $\hat{\vect{b}}=A\hat{\vect{x}}=A(A^{\mathsf T}A)^{-1}A^{\mathsf T}\vect{b}$, so $\Pi=A(A^{\mathsf T}A)^{-1}A^{\mathsf T}$.
+---
+**Il quadrato.** Nel prodotto $\Pi\Pi$ compare $A^{\mathsf T}A$ accanto alla sua inversa, e resta $\Pi$. Proiettare ciò che è già proiettato lo lascia fermo.
+@ **The square.** In the product $\Pi\Pi$ the matrix $A^{\mathsf T}A$ appears next to its inverse, and $\Pi$ remains. Projecting what is already projected leaves it still.
+---
+**La trasposta.** $(XYZ)^{\mathsf T}=Z^{\mathsf T}Y^{\mathsf T}X^{\mathsf T}$, e $A^{\mathsf T}A$ è simmetrica come la sua inversa: $\Pi^{\mathsf T}=\Pi$.
+@ **The transpose.** $(XYZ)^{\mathsf T}=Z^{\mathsf T}Y^{\mathsf T}X^{\mathsf T}$, and $A^{\mathsf T}A$ is symmetric like its inverse: $\Pi^{\mathsf T}=\Pi$.
+---
+**Il caso di una colonna.** $\Pi=\tfrac{\vect{a}\vect{a}^{\mathsf T}}{\vect{a}^{\mathsf T}\vect{a}}$, la proiezione su una retta.
+@ **The case of one column.** $\Pi=\tfrac{\vect{a}\vect{a}^{\mathsf T}}{\vect{a}^{\mathsf T}\vect{a}}$, the projection onto a line.
+:::
+
+# domande
+::: domanda Che cosa dicono gli scarti ¦ What the residuals say
+Il vettore degli scarti di una soluzione ai minimi quadrati è sempre:
+@ The vector of the residuals of a least squares solution is always:
+( ) Nullo. | Lo è soltanto quando il sistema ha una soluzione esatta.
+@ Zero. | It is so only when the system has an exact solution.
+(x) Ortogonale a ogni colonna di $A$. | È il contenuto delle equazioni normali, $A^{\mathsf T}\vect{r}=\vect{0}$.
+@ Orthogonal to every column of $A$. | It is the content of the normal equations, $A^{\mathsf T}\vect{r}=\vect{0}$.
+( ) Ortogonale a $\vect{b}$. | $\vect{r}\cdot\vect{b}=\lVert\vect{r}\rVert^2$, nullo soltanto se $\vect{r}=\vect{0}$.
+@ Orthogonal to $\vect{b}$. | $\vect{r}\cdot\vect{b}=\lVert\vect{r}\rVert^2$, zero only if $\vect{r}=\vect{0}$.
+:::
+::: domanda Due colonne uguali ¦ Two equal columns
+In un modello due colonne di $A$ coincidono. Che cosa succede alla soluzione ai minimi quadrati?
+@ In a model two columns of $A$ coincide. What happens to the least squares solution?
+( ) Non esiste. | Il punto più vicino esiste sempre; manca l'unicità delle incognite che lo producono.
+@ It does not exist. | The nearest point always exists; what is missing is the uniqueness of the unknowns that produce it.
+( ) È unica come sempre. | $A^{\mathsf T}A$ ha due righe uguali e determinante nullo.
+@ It is unique as always. | $A^{\mathsf T}A$ has two equal rows and zero determinant.
+(x) Ce ne sono infinite. | Si può spostare peso da una colonna all'altra senza cambiare $A\vect{x}$.
+@ There are infinitely many. | Weight can be moved from one column to the other without changing $A\vect{x}$.
+:::
+::: domanda Quale modello è lineare ¦ Which model is linear
+Per quale modello si possono scrivere direttamente le equazioni normali nelle incognite $a$ e $b$?
+@ For which model can the normal equations in the unknowns $a$ and $b$ be written directly?
+(x) $y=a\sin x+b\ln x$ | Le incognite moltiplicano funzioni note: le colonne sono $\sin x_i$ e $\ln x_i$.
+@ $y=a\sin x+b\ln x$ | The unknowns multiply known functions: the columns are $\sin x_i$ and $\ln x_i$.
+( ) $y=a\sin(bx)$ | $b$ sta dentro il seno, e raddoppiarla non raddoppia nulla.
+@ $y=a\sin(bx)$ | $b$ is inside the sine, and doubling it does not double anything.
+( ) $y=\dfrac{a}{x+b}$ | $b$ sta al denominatore. Si può riscrivere $xy=a-by$, che però rende minimi altri scarti.
+@ $y=\dfrac{a}{x+b}$ | $b$ is in the denominator. We can rewrite $xy=a-by$, which however minimises other residuals.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Un sistema con troppe equazioni si risolve proiettando $\vect{b}$ sullo spazio colonna.
+@ A system with too many equations is solved by projecting $\vect{b}$ onto the column space.
+- Equazioni normali: $A^{\mathsf T}A\hat{\vect{x}}=A^{\mathsf T}\vect{b}$.
+@ Normal equations: $A^{\mathsf T}A\hat{\vect{x}}=A^{\mathsf T}\vect{b}$.
+- Gram e Schmidt tolgono da ogni vettore le proiezioni sui precedenti già raddrizzati.
+@ Gram-Schmidt removes from each vector the projections onto the previous, already straightened ones.
+- $A=QR$ porta a un sistema triangolare, più sicuro nei calcoli.
+@ $A=QR$ leads to a triangular system, safer in calculations.
+- Il modello può avere curve di ogni tipo, purché sia lineare nelle incognite.
+@ The model can contain curves of every kind, as long as it is linear in the unknowns.
+:::
+**Prima di questa lezione**: [Prodotto scalare, basi ortonormali, proiezioni](unit:ortogonalita-e-minimi-quadrati-2) e [L'eliminazione, una mossa alla volta](unit:sistemi-lineari-3).
+@ **Before this lesson**: [Dot product, orthonormal bases, projections](unit:ortogonalita-e-minimi-quadrati-2) and [Elimination, one move at a time](unit:sistemi-lineari-3).
+**Dopo questa lezione**: [Prevedere, tarare, dubitare](unit:ortogonalita-e-minimi-quadrati-4).
+@ **After this lesson**: [Predicting, calibrating, doubting](unit:ortogonalita-e-minimi-quadrati-4).
+**Per approfondire**: L. N. Trefethen e D. Bau, *Numerical Linear Algebra*, le lezioni su QR e minimi quadrati; Å. Björck, *Numerical Methods for Least Squares Problems*.
+@ **Further reading**: L. N. Trefethen and D. Bau, *Numerical Linear Algebra*, the lectures on QR and least squares; Å. Björck, *Numerical Methods for Least Squares Problems*.

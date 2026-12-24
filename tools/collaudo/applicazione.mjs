@@ -1,215 +1,32 @@
-/** Integration smoke of the real application with a DOM/WebGL adapter. Not a browser test. */
+/** L'applicazione intera provata in Node, senza browser (npm run test:applicazione): ogni unità, le viste, i pulsanti, il
+ * diario, i percorsi, gli indirizzi, su più misure di schermo. La pagina finta è in tools/aiuti/pagina-finta.mjs. */
 import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
-import { fileURLToPath } from 'node:url';
-const root = fileURLToPath(new URL('../../', import.meta.url)),
-    out = path.resolve(process.argv[2] || root + 'qa-all/application.json');
-const constants = {
-    ARRAY_BUFFER: 0x8892,
-    ELEMENT_ARRAY_BUFFER: 0x8893,
-    BLEND: 0x0be2,
-    CLAMP_TO_EDGE: 0x812f,
-    COLOR_ATTACHMENT0: 0x8ce0,
-    COLOR_BUFFER_BIT: 0x4000,
-    DEPTH_ATTACHMENT: 0x8d00,
-    DEPTH_BUFFER_BIT: 0x100,
-    DEPTH_COMPONENT: 0x1902,
-    DEPTH_COMPONENT24: 0x81a6,
-    DEPTH_TEST: 0xb71,
-    DYNAMIC_DRAW: 0x88e8,
-    FLOAT: 0x1406,
-    FRAMEBUFFER: 0x8d40,
-    FRAMEBUFFER_COMPLETE: 0x8cd5,
-    LINEAR: 0x2601,
-    MAX_TEXTURE_SIZE: 0x0d33,
-    NEAREST: 0x2600,
-    NONE: 0,
-    ONE: 1,
-    ONE_MINUS_SRC_ALPHA: 0x303,
-    POINTS: 0,
-    POLYGON_OFFSET_FILL: 0x8037,
-    RENDERBUFFER: 0x8d41,
-    RGBA: 0x1908,
-    RGBA8: 0x8058,
-    SRC_ALPHA: 0x302,
-    TEXTURE0: 0x84c0,
-    TEXTURE1: 0x84c1,
-    TEXTURE2: 0x84c2,
-    TEXTURE_2D: 0xde1,
-    TEXTURE_MAG_FILTER: 0x2800,
-    TEXTURE_MIN_FILTER: 0x2801,
-    TEXTURE_WRAP_S: 0x2802,
-    TEXTURE_WRAP_T: 0x2803,
-    TRIANGLES: 4,
-    UNSIGNED_BYTE: 0x1401,
-    UNSIGNED_INT: 0x1405,
-    COMPILE_STATUS: 0x8b81,
-    FRAGMENT_SHADER: 0x8b30,
-    LINEAR_MIPMAP_LINEAR: 0x2703,
-    LINK_STATUS: 0x8b82,
-    RENDERER: 0x1f01,
-    SHADING_LANGUAGE_VERSION: 0x8b8c,
-    STATIC_DRAW: 0x88e4,
-    UNPACK_FLIP_Y_WEBGL: 0x9240,
-    VERSION: 0x1f02,
-    VERTEX_SHADER: 0x8b31,
-    SCISSOR_TEST: 0x0c11
-};
-let id = 0,
-    points = [],
-    draws = 0;
-const gl = new Proxy(constants, {
-    get(t, k) {
-        if (k in t) return t[k];
-        if (k === 'getParameter') return key => (key === constants.MAX_TEXTURE_SIZE ? 4096 : 'Adapter, not GPU');
-        if (k === 'getExtension') return () => null;
-        if (k === 'getError') return () => 0;
-        if (k === 'getShaderParameter' || k === 'getProgramParameter') return () => true;
-        if (k === 'checkFramebufferStatus') return () => constants.FRAMEBUFFER_COMPLETE;
-        return (...a) => {
-            if (k === 'drawElements') draws++;
-            if (k === 'drawArrays' && a[0] === 0) points.push(a[2]);
-            return k.startsWith('create') || k === 'getUniformLocation' ? { ref: ++id } : null;
-        };
-    }
-});
-const listeners = new Map();
-function element(name) {
-    return {
-        name,
-        style: {},
-        dataset: {},
-        value: '',
-        textContent: '',
-        children: [],
-        clientWidth: 1280,
-        clientHeight: 900,
-        width: 1280,
-        height: 900,
-        addEventListener(k, f) {
-            listeners.set(name + ':' + k, f);
-        },
-        append(...x) {
-            this.children.push(...x);
-        },
-        replaceChildren(...x) {
-            this.children = x;
-        },
-        querySelector(s) {
-            const m = /data-id="([^"]+)"/.exec(s);
-            return m ? this.children.find(e => e.dataset?.id === m[1]) || null : null;
-        },
-        setAttribute() {},
-        focus() {
-            document.activeElement = this;
-            this.onfocus?.();
-        },
-        blur() {
-            this.onblur?.();
-            document.activeElement = null;
-        },
-        setSelectionRange() {},
-        select() {},
-        setPointerCapture() {},
-        releasePointerCapture() {},
-        getContext() {
-            return gl;
-        },
-        getBoundingClientRect() {
-            return { left: 0, top: 0, width: this.clientWidth, height: this.clientHeight };
-        }
-    };
-}
-const elements = Object.fromEntries(
-    ['gaia', 'error', 'editor', 'semantic', 'status', 'fileInput', 'semantic-text'].map(x => ['#' + x, element(x)])
-);
-globalThis.window = globalThis;
-window.devicePixelRatio = 1;
-window.addEventListener = (k, f) => listeners.set('window:' + k, f);
-window.open = () => null;
-let clock = 1000;
-globalThis.performance = { now: () => clock };
-globalThis.document = {
-    querySelector: s => elements[s] || null,
-    createElement: element,
-    addEventListener() {},
-    hidden: false
-};
-globalThis.matchMedia = () => ({ matches: false });
-globalThis.location = { href: 'http://gaia.local/', hash: '#/mission?unit=math-c01' };
-globalThis.history = {
-    pushState(a, b, h) {
-        location.hash = h;
-    },
-    replaceState(a, b, h) {
-        location.hash = h;
-    }
-};
-const storage = new Map();
-globalThis.localStorage = { getItem: k => storage.get(k) || null, setItem: (k, v) => storage.set(k, v) };
-globalThis.fetch = async p => {
-    const file = path.resolve(root, p);
-    return {
-        ok: fs.existsSync(file),
-        json: async () => JSON.parse(fs.readFileSync(file, 'utf8')),
-        arrayBuffer: async () => {
-            const b = fs.readFileSync(file);
-            return b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength);
-        }
-    };
-};
-globalThis.Image = class {
-    set src(p) {
-        this._src = p;
-        queueMicrotask(() => this.onload?.());
-    }
-    get src() {
-        return this._src;
-    }
-};
-const { stars } = await import('../../src/scene/data.js');
-globalThis.Worker = class {
-    postMessage({ count, seed }) {
-        queueMicrotask(() => this.onmessage({ data: { values: stars(count, seed) } }));
-    }
-    terminate() {}
-};
-let nextFrame;
-globalThis.requestAnimationFrame = f => {
-    nextFrame = f;
-    return 1;
-};
-globalThis.cancelAnimationFrame = () => {};
-await import('../../src/app.js');
-for (let n = 0; n < 500 && !window.GAIA; n++) await new Promise(r => setImmediate(r));
-if (!window.GAIA) throw Error('Init: ' + elements['#error'].children.map(x => x.textContent).join(' '));
+import { apriPagina } from '../aiuti/pagina-finta.mjs';
+
+const root = path.resolve(import.meta.dirname, '../..') + '/',
+    out = path.resolve(process.argv[2] || root + 'qa-applicazione/esiti.json');
+const {
+    elementi: elements,
+    eventi: listeners,
+    fotogramma,
+    tocca
+} = await apriPagina({ indirizzo: '#/mission?unit=math-c01' });
 const results = [];
+
 async function tick(label) {
-    points = [];
-    draws = 0;
-    clock += 16;
-    nextFrame(clock);
-    await new Promise(r => setImmediate(r));
-    assert.notEqual(
-        elements['#error'].style.display,
-        'block',
-        label + ': ' + elements['#error'].children.map(x => x.textContent).join(' ')
-    );
-    return { draws, points };
+    try {
+        return await fotogramma();
+    } catch (e) {
+        throw Error(`${label}: ${e.message}`, { cause: e });
+    }
 }
+
 function activate(id) {
     const b = GAIA.buttons.find(x => x.id === id);
     assert.ok(b && !b.disabled, id);
-    const e = {
-        clientX: b.x + b.w / 2,
-        clientY: b.y + b.h / 2,
-        pointerId: 1,
-        pointerType: 'mouse',
-        preventDefault() {}
-    };
-    listeners.get('gaia:pointerdown')(e);
-    listeners.get('gaia:pointerup')(e);
+    tocca(b.x + b.w / 2, b.y + b.h / 2);
 }
 const catalog = JSON.parse(fs.readFileSync(root + 'content/catalogue.json', 'utf8'));
 for (const m of catalog.modules) {

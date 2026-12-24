@@ -1,0 +1,278 @@
+unit: sistemi-lineari-2
+titolo: Gradini, rango e parametri liberi ¦ Steps, rank and free parameters
+sottotitolo: Matrici a gradini, teorema di Rouché-Capelli, struttura delle soluzioni ¦ Echelon matrices, the Rouché-Capelli theorem, the structure of the solutions
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Quante sono davvero le equazioni? ¦ How many equations are there really?
+Un sistema ha quattro incognite e tre equazioni:
+@ A system has four unknowns and three equations:
+$$\begin{cases}x_1+2x_2+x_3+x_4=4\\2x_1+4x_2+3x_3+x_4=9\\x_1+2x_2+2x_3=5\end{cases}$$
+Ha soluzioni? E se ne ha infinite, quanti numeri si possono scegliere a piacere?
+@ Does it have solutions? And if it has infinitely many, how many numbers can be chosen freely?
+:::
+Con quattro incognite manca un disegno da guardare. Osservando i numeri, la seconda equazione meno la prima dà $x_1+2x_2+2x_3=5$, che è la terza. Le equazioni scritte sono tre, le informazioni indipendenti soltanto due. In un sistema di cinquanta equazioni una coincidenza simile sfuggirebbe a chiunque, e serve un modo sicuro per scoprirla.
+@ With four unknowns there is no drawing to look at. Examining the numbers, the second equation minus the first gives $x_1+2x_2+2x_3=5$, which is the third. Three equations are written, and only two pieces of information are independent. In a system of fifty equations such a coincidence would escape anyone, and a reliable way to uncover it is needed.
+
+# idea
+::: idea Una scala che conta da sola ¦ A staircase that counts by itself
+Con le mosse sulle righe ogni sistema si porta in una forma in cui ogni equazione comincia più a destra della precedente. In quella forma le equazioni superflue diventano righe di zeri e si vedono. Il numero di gradini dice quante informazioni c'erano davvero; le incognite senza gradino sono quelle che si possono scegliere.
+@ With moves on the rows every system can be brought to a form in which each equation starts further to the right than the previous one. In that form the redundant equations become rows of zeros and can be seen. The number of steps tells how many pieces of information there really were; the unknowns without a step are those that can be chosen.
+:::
+Si può pensare a un gruppo di testimoni. Dopo averli ascoltati tutti, si riordinano le deposizioni in modo che ciascuna aggiunga qualcosa a quelle già lette. Chi ripete ciò che altri hanno detto finisce in fondo, con un foglio vuoto. Chi si contraddice finisce in fondo con un foglio che dice «zero uguale uno».
+@ Think of a group of witnesses. After hearing them all, the statements are rearranged so that each one adds something to those already read. Whoever repeats what others have said ends up at the bottom, with a blank sheet. Whoever contradicts the others ends up at the bottom with a sheet that says “zero equals one”.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Un testimone ripete una frase intera. Una riga può essere superflua perché è la somma di altre tre, ciascuna moltiplicata per un numero diverso, e a occhio sembra nuova.
+@ A witness repeats a whole sentence. A row may be redundant because it is the sum of three others, each multiplied by a different number, and to the eye it looks new.
+- Fra testimoni si può indicare chi mente. In un sistema impossibile la contraddizione appartiene all'insieme: spesso basta togliere una riga qualunque fra quelle coinvolte per farla sparire.
+@ Among witnesses one can point at the liar. In an impossible system the contradiction belongs to the whole: removing any one of the rows involved is often enough to make it disappear.
+
+# esperimento
+::: previsione Il gradino che manca ¦ The missing step
+Il sistema del problema, portato a gradini, ha una riga di zeri. Quante incognite resteranno libere?
+@ The system of the problem, once in echelon form, has a row of zeros. How many unknowns will remain free?
+( ) Nessuna, perché le equazioni di partenza sono tre.
+@ None, because there are three equations to start with.
+( ) Una, la differenza fra quattro incognite e tre equazioni.
+@ One, the difference between four unknowns and three equations.
+(x) Due, la differenza fra quattro incognite e due gradini.
+@ Two, the difference between four unknowns and two steps.
+( ) Quattro, perché le soluzioni sono infinite.
+@ Four, because the solutions are infinitely many.
+>>> esito
+Contano i gradini. Le righe diverse da zero sono due, e ciascuna permette di ricavare un'incognita dalle altre. Delle quattro incognite due si ricavano e due si scelgono. Il conto con le equazioni di partenza darebbe una sola libertà, e sarebbe sbagliato proprio perché una di esse era una ripetizione.
+@ The steps are what counts. The non-zero rows are two, and each allows one unknown to be obtained from the others. Of the four unknowns two are obtained and two are chosen. Counting the original equations would give a single freedom, and it would be wrong precisely because one of them was a repetition.
+:::
+::: laboratorio gauss
+{"matrice":[[1,2,1,1,4],[2,4,3,1,9],[1,2,2,0,5]]}
+---
+Premi «Prossima mossa» finché la matrice è ridotta. Conta i gradini e guarda le colonne in cui mancano: sono la seconda e la quarta.
+@ Press “Next move” until the matrix is reduced. Count the steps and look at the columns where they are missing: they are the second and the fourth.
+:::
+Nella forma finale le due righe rimaste dicono $x_1+2x_2+2x_4=3$ e $x_3-x_4=1$. Ogni valore di $x_2$ e di $x_4$ determina gli altri due numeri. Provando a cambiare l'ultimo termine noto da $5$ a $6$, la riga di zeri diventerebbe $0=1$: la stessa ripetizione, con una bugia nel termine noto, rende tutto impossibile.
+@ In the final form the two remaining rows say $x_1+2x_2+2x_4=3$ and $x_3-x_4=1$. Each value of $x_2$ and of $x_4$ determines the other two numbers. If the last constant term were changed from $5$ to $6$, the row of zeros would become $0=1$: the same repetition, with a lie in the constant term, makes everything impossible.
+
+# formalismo
+::: definizione Matrice completa e operazioni elementari ¦ Augmented matrix and elementary operations
+La **matrice completa** di $A\vect{x}=\vect{b}$ è $(A\mid\vect{b})$, la matrice dei coefficienti con in più la colonna dei termini noti. Le **operazioni elementari** sulle righe sono tre: scambiare due righe, $R_i\leftrightarrow R_j$; moltiplicare una riga per un numero $k\neq 0$; aggiungere a una riga un multiplo di un'altra, $R_i\leftarrow R_i+kR_j$ con $j\neq i$.
+@ The **augmented matrix** of $A\vect{x}=\vect{b}$ is $(A\mid\vect{b})$, the coefficient matrix with the column of constant terms added. There are three **elementary operations** on rows: swapping two rows, $R_i\leftrightarrow R_j$; multiplying a row by a number $k\neq 0$; adding to a row a multiple of another, $R_i\leftarrow R_i+kR_j$ with $j\neq i$.
+:::
+Ciascuna si annulla con un'operazione dello stesso tipo, e per questo le soluzioni restano le stesse.
+@ Each can be undone by an operation of the same type, and for this reason the solutions stay the same.
+::: definizione Matrice a gradini, pivot, rango ¦ Echelon matrix, pivot, rank
+Una matrice è **a gradini** se le righe nulle stanno in fondo e il primo elemento non nullo di ogni riga si trova più a destra di quello della riga precedente. Quei primi elementi si chiamano **pivot**. La matrice è in forma **ridotta** se ogni pivot vale $1$ ed è l'unico elemento non nullo della sua colonna. Il **rango** di $A$, scritto $\operatorname{rg}A$, è il numero di pivot di una sua forma a gradini.
+@ A matrix is in **echelon form** if the zero rows are at the bottom and the first non-zero element of each row lies further to the right than that of the previous row. Those first elements are called **pivots**. The matrix is in **reduced** form if every pivot equals $1$ and is the only non-zero element of its column. The **rank** of $A$, written $\operatorname{rg}A$, is the number of pivots of one of its echelon forms.
+:::
+Forme a gradini di una stessa matrice possono avere numeri diversi, secondo le mosse scelte. Il numero di pivot e le colonne in cui cadono sono invece sempre gli stessi, e la forma ridotta è una sola.
+@ Echelon forms of the same matrix may contain different numbers, depending on the moves chosen. The number of pivots and the columns they fall in are always the same, and the reduced form is unique.
+::: lettura La matrice completa dopo le mosse ¦ The augmented matrix after the moves
+{{fig:gradini}}
+---
+$$\parte{p}{x_1}+2\,\parte{l}{x_2}+2\,\parte{l}{x_4}=\parte{b}{3},\qquad \parte{p}{x_3}-\parte{l}{x_4}=\parte{b}{1}$$
+[p] $x_1,\;x_3$ : le incognite dei pivot: ciascuna si ricava dalla propria riga
+@ the pivot unknowns: each is obtained from its own row
+[l] $x_2,\;x_4$ : le incognite libere, nelle colonne senza pivot: si scelgono a piacere
+@ the free unknowns, in the columns without a pivot: they are chosen at will
+[b] $3,\;1$ : i termini noti dopo le mosse
+@ the constant terms after the moves
+[z] $0=0$ : la riga che era una ripetizione delle altre
+@ the row that was a repetition of the others
+:::
+::: legge Teorema di Rouché-Capelli ¦ The Rouché-Capelli theorem
+Il sistema $A\vect{x}=\vect{b}$ in $n$ incognite ha soluzioni se e solo se $\operatorname{rg}A=\operatorname{rg}(A\mid\vect{b})$. In quel caso le soluzioni dipendono da $n-\operatorname{rg}A$ parametri liberi.
+@ The system $A\vect{x}=\vect{b}$ in $n$ unknowns has solutions if and only if $\operatorname{rg}A=\operatorname{rg}(A\mid\vect{b})$. In that case the solutions depend on $n-\operatorname{rg}A$ free parameters.
+:::
+| Confronto dei ranghi | Che cosa si vede nei gradini | Soluzioni |
+@ | Comparison of ranks | What the steps show | Solutions |
+|---|---|---|
+| $\operatorname{rg}(A\mid\vect{b})=\operatorname{rg}A+1$ | un pivot nella colonna dei termini noti | nessuna |
+@ | $\operatorname{rg}(A\mid\vect{b})=\operatorname{rg}A+1$ | a pivot in the column of constant terms | none |
+| ranghi uguali a $n$ | un pivot per ogni incognita | una |
+@ | ranks equal to $n$ | one pivot for every unknown | one |
+| ranghi uguali e minori di $n$ | qualche colonna senza pivot | infinite |
+@ | equal ranks smaller than $n$ | some columns without a pivot | infinitely many |
+Poiché ogni riga porta al massimo un pivot, e così ogni colonna, il rango è minore o uguale sia al numero di righe sia al numero di colonne. Se ne ricava un fatto utile prima ancora di calcolare: un sistema compatibile con meno equazioni che incognite ha sempre infinite soluzioni, perché i pivot non bastano a coprire tutte le colonne. Con più equazioni che incognite succede spesso il contrario. Le righe in eccesso devono ridursi a zero, e basta un termine noto fuori posto perché una di loro diventi impossibile.
+@ Since each row carries at most one pivot, and so does each column, the rank is at most the number of rows and at most the number of columns. A useful fact follows before any calculation: a compatible system with fewer equations than unknowns always has infinitely many solutions, because there are too few pivots to cover all the columns. With more equations than unknowns the opposite often happens. The extra rows must reduce to zero, and a single constant term out of place is enough to make one of them impossible.
+Resta da descrivere l'insieme delle soluzioni quando sono infinite. Il sistema $A\vect{x}=\vect{0}$, con gli stessi coefficienti e termini noti nulli, si chiama **omogeneo associato**. Ha sempre almeno la soluzione nulla, e tutte le altre raccontano le libertà del sistema.
+@ It remains to describe the set of solutions when they are infinitely many. The system $A\vect{x}=\vect{0}$, with the same coefficients and zero constant terms, is called the **associated homogeneous** system. It always has at least the zero solution, and all the others describe the freedoms of the system.
+::: legge Struttura delle soluzioni ¦ Structure of the solutions
+Se $\vect{p}$ è una soluzione di $A\vect{x}=\vect{b}$, le soluzioni sono tutti e soli i vettori $\vect{p}+\vect{h}$, con $\vect{h}$ soluzione di $A\vect{x}=\vect{0}$.
+@ If $\vect{p}$ is a solution of $A\vect{x}=\vect{b}$, the solutions are exactly the vectors $\vect{p}+\vect{h}$, with $\vect{h}$ a solution of $A\vect{x}=\vect{0}$.
+:::
+Nel problema iniziale, scegliendo $x_2=x_4=0$ si trova $\vect{p}=(3,0,1,0)$. Le libertà corrispondono ai vettori $(-2,1,0,0)$ e $(-2,0,1,1)$, ottenuti mettendo a $1$ un'incognita libera per volta nel sistema omogeneo. Quindi
+@ In the opening problem, choosing $x_2=x_4=0$ gives $\vect{p}=(3,0,1,0)$. The freedoms correspond to the vectors $(-2,1,0,0)$ and $(-2,0,1,1)$, obtained by setting one free unknown at a time to $1$ in the homogeneous system. Hence
+$$\vect{x}=\begin{pmatrix}3\\0\\1\\0\end{pmatrix}+s\begin{pmatrix}-2\\1\\0\\0\end{pmatrix}+t\begin{pmatrix}-2\\0\\1\\1\end{pmatrix}.$$
+Letta così, la formula separa due informazioni. Il vettore $\vect{p}$ dice dove si trova l'insieme delle soluzioni, e dipende dai termini noti. I vettori che moltiplicano $s$ e $t$ dicono in quali direzioni ci si può muovere restando dentro, e dipendono soltanto dai coefficienti. Con un parametro l'insieme è una retta, con due un piano, con zero un punto. Quando i termini noti cambiano, l'insieme delle soluzioni si sposta parallelamente a se stesso, oppure sparisce del tutto.
+@ Read this way, the formula separates two pieces of information. The vector $\vect{p}$ tells where the set of solutions lies, and depends on the constant terms. The vectors multiplying $s$ and $t$ tell in which directions one can move while staying inside, and depend on the coefficients alone. With one parameter the set is a line, with two a plane, with none a point. When the constant terms change, the set moves parallel to itself, or disappears.
+
+# dimostrazione
+**Rouché-Capelli.** Le operazioni elementari conservano le soluzioni, quindi si può supporre $(A\mid\vect{b})$ già in forma ridotta. Un pivot nella colonna dei termini noti significa una riga $0=1$, e il sistema è impossibile. I pivot di $(A\mid\vect{b})$ sono quelli di $A$ con in più, eventualmente, quello nella colonna di $\vect{b}$: i due ranghi sono diversi esattamente quando questo pivot c'è.
+@ **Rouché-Capelli.** Elementary operations preserve the solutions, so we may assume $(A\mid\vect{b})$ is already in reduced form. A pivot in the column of constant terms means a row $0=1$, and the system is impossible. The pivots of $(A\mid\vect{b})$ are those of $A$ plus, possibly, the one in the column of $\vect{b}$: the two ranks differ exactly when this pivot is present.
+Se invece manca, ogni riga non nulla ha il pivot in una colonna di $A$ e afferma che l'incognita del pivot, sommata a una combinazione di incognite libere, è uguale a un numero. Dati valori qualsiasi alle $n-\operatorname{rg}A$ incognite libere, ogni riga fornisce il valore della propria incognita, in un modo solo. $\square$
+@ If it is absent, every non-zero row has its pivot in a column of $A$ and states that the pivot unknown, added to a combination of free unknowns, equals a number. Given any values of the $n-\operatorname{rg}A$ free unknowns, each row provides the value of its own unknown, in one way only. $\square$
+**Struttura delle soluzioni.** Se $A\vect{p}=\vect{b}$ e $A\vect{h}=\vect{0}$, allora $A(\vect{p}+\vect{h})=\vect{b}+\vect{0}=\vect{b}$. Viceversa, se $\vect{q}$ è una soluzione qualsiasi, la differenza $\vect{h}=\vect{q}-\vect{p}$ soddisfa $A\vect{h}=\vect{b}-\vect{b}=\vect{0}$, e $\vect{q}=\vect{p}+\vect{h}$. $\square$
+@ **Structure of the solutions.** If $A\vect{p}=\vect{b}$ and $A\vect{h}=\vect{0}$, then $A(\vect{p}+\vect{h})=\vect{b}+\vect{0}=\vect{b}$. Conversely, if $\vect{q}$ is any solution, the difference $\vect{h}=\vect{q}-\vect{p}$ satisfies $A\vect{h}=\vect{b}-\vect{b}=\vect{0}$, and $\vect{q}=\vect{p}+\vect{h}$. $\square$
+::: approfondimento Perché il rango dipende soltanto dalla matrice ¦ Why the rank depends only on the matrix
+Due forme a gradini della stessa $A$ descrivono lo stesso sistema omogeneo, quindi hanno le stesse soluzioni di $A\vect{x}=\vect{0}$. Una colonna è priva di pivot quando la sua incognita può essere diversa da zero mentre sono nulle tutte quelle alla sua destra. Questa condizione parla delle soluzioni e ignora le mosse: le colonne libere sono perciò le stesse in tutte e due le forme, e con loro il numero dei pivot.
+@ Two echelon forms of the same $A$ describe the same homogeneous system, so they have the same solutions of $A\vect{x}=\vect{0}$. A column has no pivot when its unknown can be different from zero while all those to its right vanish. This condition is about the solutions and ignores the moves: the free columns are therefore the same in both forms, and with them the number of pivots.
+:::
+
+# esempi
+::: esempio Portare a gradini il sistema iniziale ¦ Bringing the opening system to echelon form
+**Prima colonna.** Con $R_2\leftarrow R_2-2R_1$ e $R_3\leftarrow R_3-R_1$ si ha
+@ **First column.** With $R_2\leftarrow R_2-2R_1$ and $R_3\leftarrow R_3-R_1$ we get
+$$\left(\begin{array}{rrrr|r}1&2&1&1&4\\0&0&1&-1&1\\0&0&1&-1&1\end{array}\right).$$
+**Terza colonna.** La seconda colonna, sotto la prima riga, è già nulla: il gradino successivo cade nella terza. Con $R_3\leftarrow R_3-R_2$ l'ultima riga si annulla.
+@ **Third column.** The second column, below the first row, is already zero: the next step falls in the third. With $R_3\leftarrow R_3-R_2$ the last row vanishes.
+**Forma ridotta.** Con $R_1\leftarrow R_1-R_2$ si toglie il numero sopra il pivot:
+@ **Reduced form.** With $R_1\leftarrow R_1-R_2$ the number above the pivot is removed:
+$$\left(\begin{array}{rrrr|r}1&2&0&2&3\\0&0&1&-1&1\\0&0&0&0&0\end{array}\right).$$
+**La lettura.** I ranghi di $A$ e della matrice completa sono entrambi $2$. Le incognite sono $4$, quindi i parametri liberi sono $2$.
+@ **The reading.** The ranks of $A$ and of the augmented matrix are both $2$. The unknowns are $4$, so the free parameters are $2$.
+:::
+::: esempio Un parametro nei coefficienti ¦ A parameter in the coefficients
+Studiare al variare di $k$ il sistema di matrice completa $\left(\begin{array}{rrr|r}1&1&1&1\\1&k&1&1\\1&1&k&2\end{array}\right)$.
+@ Study, as $k$ varies, the system with augmented matrix $\left(\begin{array}{rrr|r}1&1&1&1\\1&k&1&1\\1&1&k&2\end{array}\right)$.
+**Le mosse.** Sottraendo la prima riga dalle altre due:
+@ **The moves.** Subtracting the first row from the other two:
+$$\left(\begin{array}{rrr|r}1&1&1&1\\0&k-1&0&0\\0&0&k-1&1\end{array}\right).$$
+**Se $k\neq 1$** i pivot sono tre, uno per incognita. La soluzione è unica: $z=\dfrac{1}{k-1}$, $y=0$, $x=1-\dfrac{1}{k-1}=\dfrac{k-2}{k-1}$.
+@ **If $k\neq 1$** there are three pivots, one per unknown. The solution is unique: $z=\dfrac{1}{k-1}$, $y=0$, $x=1-\dfrac{1}{k-1}=\dfrac{k-2}{k-1}$.
+**Se $k=1$** la terza riga dice $0=1$. Il rango di $A$ è $1$, quello della matrice completa è $2$, e il sistema è impossibile. Dividere per $k-1$ senza discutere il caso $k=1$ avrebbe nascosto questa possibilità.
+@ **If $k=1$** the third row says $0=1$. The rank of $A$ is $1$, that of the augmented matrix is $2$, and the system is impossible. Dividing by $k-1$ without discussing the case $k=1$ would have hidden this possibility.
+:::
+
+# errori
+::: errore Usare una riga mentre la si cambia ¦ Using a row while changing it
+Fare insieme $R_1\leftarrow R_1-R_2$ e $R_2\leftarrow R_2-R_1$ leggendo in entrambe i valori vecchi è scorretto: le due righe nuove sono una l'opposta dell'altra, e un'informazione è andata persa. Le mosse si eseguono una dopo l'altra, e ciascuna usa le righe come sono in quel momento.
+@ Performing $R_1\leftarrow R_1-R_2$ and $R_2\leftarrow R_2-R_1$ together, reading the old values in both, is wrong: the two new rows are opposites of each other, and a piece of information has been lost. Moves are carried out one after the other, and each uses the rows as they are at that moment.
+:::
+::: errore Leggere il rango sulla matrice di partenza ¦ Reading the rank off the starting matrix
+Una matrice con tre righe tutte diverse può avere rango $2$, come nel problema iniziale. Il rango si conta sui gradini, dopo le mosse.
+@ A matrix with three rows, all different, can have rank $2$, as in the opening problem. The rank is counted on the steps, after the moves.
+:::
+::: errore Mescolare righe e colonne ¦ Mixing rows and columns
+Le mosse sulle righe conservano le soluzioni. Aggiungere a una colonna un multiplo di un'altra cambia il significato delle incognite, e la soluzione letta alla fine appartiene a un altro problema. Per risolvere un sistema si lavora soltanto sulle righe.
+@ Moves on rows preserve the solutions. Adding to a column a multiple of another changes the meaning of the unknowns, and the solution read at the end belongs to another problem. To solve a system we work on rows only.
+:::
+
+# esercizi
+::: esercizio Contare le libertà ¦ Counting the freedoms [base]
+Un sistema compatibile ha $7$ incognite, $5$ equazioni e rango $4$. Quanti parametri liberi ha? Quante equazioni erano superflue?
+@ A compatible system has $7$ unknowns, $5$ equations and rank $4$. How many free parameters does it have? How many equations were redundant?
+>>> soluzione
+**I parametri.** Sono $n-\operatorname{rg}A=7-4=3$.
+@ **The parameters.** They are $n-\operatorname{rg}A=7-4=3$.
+---
+**Le equazioni.** Le righe non nulle a gradini sono $4$, quindi una delle $5$ era una combinazione delle altre.
+@ **The equations.** The non-zero rows of the echelon form are $4$, so one of the $5$ was a combination of the others.
+:::
+::: esercizio Dalla forma ridotta alle soluzioni ¦ From the reduced form to the solutions [base]
+La forma ridotta di un sistema è $\left(\begin{array}{rrr|r}1&0&-2&5\\0&1&3&-1\\0&0&0&0\end{array}\right)$. Scrivi tutte le soluzioni.
+@ The reduced form of a system is $\left(\begin{array}{rrr|r}1&0&-2&5\\0&1&3&-1\\0&0&0&0\end{array}\right)$. Write all the solutions.
+>>> soluzione
+**Le incognite libere.** La terza colonna è priva di pivot: $z=t$.
+@ **The free unknowns.** The third column has no pivot: $z=t$.
+---
+**Le altre.** $x=5+2t$ e $y=-1-3t$.
+@ **The others.** $x=5+2t$ and $y=-1-3t$.
+---
+**In forma di vettori.** $(x,y,z)=(5,-1,0)+t\,(2,-3,1)$: una retta nello spazio.
+@ **In vector form.** $(x,y,z)=(5,-1,0)+t\,(2,-3,1)$: a line in space.
+:::
+::: esercizio Un sistema tre per tre ¦ A three by three system [medio]
+Risolvi $x+y+z=6$, $x+2y+3z=14$, $2x+y-z=1$.
+@ Solve $x+y+z=6$, $x+2y+3z=14$, $2x+y-z=1$.
+>>> soluzione
+**Prima colonna.** $R_2\leftarrow R_2-R_1$ e $R_3\leftarrow R_3-2R_1$ danno $y+2z=8$ e $-y-3z=-11$.
+@ **First column.** $R_2\leftarrow R_2-R_1$ and $R_3\leftarrow R_3-2R_1$ give $y+2z=8$ and $-y-3z=-11$.
+---
+**Seconda colonna.** Sommando le due: $-z=-3$, quindi $z=3$. I pivot sono tre e la soluzione è unica.
+@ **Second column.** Adding the two: $-z=-3$, so $z=3$. There are three pivots and the solution is unique.
+---
+**All'indietro.** $y=8-6=2$ e $x=6-2-3=1$. Controllo nella terza: $2+2-3=1$.
+@ **Backwards.** $y=8-6=2$ and $x=6-2-3=1$. Check in the third: $2+2-3=1$.
+:::
+::: esercizio Quando è compatibile ¦ When it is compatible [medio]
+Quale relazione devono soddisfare $a$, $b$ e $c$ perché il sistema $x+y=a$, $y+z=b$, $x+2y+z=c$ abbia soluzioni?
+@ Which relation must $a$, $b$ and $c$ satisfy for the system $x+y=a$, $y+z=b$, $x+2y+z=c$ to have solutions?
+>>> soluzione
+**Le mosse.** $R_3\leftarrow R_3-R_1$ dà $y+z=c-a$. Poi $R_3\leftarrow R_3-R_2$ dà $0=c-a-b$.
+@ **The moves.** $R_3\leftarrow R_3-R_1$ gives $y+z=c-a$. Then $R_3\leftarrow R_3-R_2$ gives $0=c-a-b$.
+---
+**La condizione.** Il sistema è compatibile esattamente quando $c=a+b$.
+@ **The condition.** The system is compatible exactly when $c=a+b$.
+---
+**Il senso.** Il primo membro della terza equazione è la somma dei primi due. I termini noti devono rispettare la stessa relazione.
+@ **The meaning.** The left-hand side of the third equation is the sum of the first two. The constant terms must obey the same relation.
+:::
+::: esercizio Costruire un sistema dalle soluzioni ¦ Building a system from its solutions [avanzato]
+Trova un sistema lineare in tre incognite le cui soluzioni siano esattamente i punti $(1,0,2)+t\,(1,1,-1)$.
+@ Find a linear system in three unknowns whose solutions are exactly the points $(1,0,2)+t\,(1,1,-1)$.
+>>> soluzione
+**Eliminare il parametro.** Da $y=t$ si ha $x=1+y$ e $z=2-y$.
+@ **Eliminating the parameter.** From $y=t$ we have $x=1+y$ and $z=2-y$.
+---
+**Le equazioni.** $x-y=1$ e $y+z=2$.
+@ **The equations.** $x-y=1$ and $y+z=2$.
+---
+**Il controllo dei gradini.** I pivot sono due e le incognite tre: resta un parametro, come richiesto. Le soluzioni sono proprio una retta.
+@ **Checking the steps.** There are two pivots and three unknowns: one parameter remains, as required. The solutions are indeed a line.
+---
+**La risposta è libera.** Ogni sistema ottenuto da questo con operazioni elementari, per esempio $x+z=3$ e $y+z=2$, va altrettanto bene.
+@ **The answer is not unique.** Any system obtained from this one by elementary operations, for example $x+z=3$ and $y+z=2$, is equally good.
+:::
+
+# domande
+::: domanda Poche equazioni ¦ Few equations
+Un sistema omogeneo ha $3$ equazioni e $5$ incognite. Che cosa è sicuramente vero?
+@ A homogeneous system has $3$ equations and $5$ unknowns. What is certainly true?
+( ) Ha soltanto la soluzione nulla. | I pivot sono al massimo $3$, quindi almeno due incognite restano libere e danno soluzioni diverse da zero.
+@ It has only the zero solution. | The pivots are at most $3$, so at least two unknowns stay free and give solutions other than zero.
+(x) Ha infinite soluzioni. | La soluzione nulla c'è sempre, e con al massimo $3$ pivot restano almeno $5-3=2$ parametri liberi.
+@ It has infinitely many solutions. | The zero solution is always there, and with at most $3$ pivots at least $5-3=2$ free parameters remain.
+( ) Può essere impossibile. | Un sistema omogeneo ha sempre la soluzione nulla: con termini noti nulli una riga $0=1$ non può comparire.
+@ It may be impossible. | A homogeneous system always has the zero solution: with zero constant terms a row $0=1$ cannot appear.
+:::
+::: domanda Il pivot fuori posto ¦ The misplaced pivot
+Nella forma a gradini della matrice completa un pivot sta nella colonna dei termini noti. Che cosa significa?
+@ In the echelon form of the augmented matrix a pivot lies in the column of constant terms. What does it mean?
+(x) Il sistema è impossibile. | Quella riga ha coefficienti tutti nulli e un termine noto diverso da zero: dice $0=c$ con $c\neq 0$.
+@ The system is impossible. | That row has all zero coefficients and a non-zero constant term: it says $0=c$ with $c\neq 0$.
+( ) L'ultima incognita è libera. | La colonna dei termini noti è fuori dal gruppo delle incognite, e un pivot indica comunque il contrario della libertà.
+@ The last unknown is free. | The column of constant terms is outside the group of unknowns, and a pivot indicates the opposite of freedom anyway.
+( ) Le soluzioni sono infinite. | Le soluzioni infinite si riconoscono dalle colonne di $A$ senza pivot, purché il sistema sia compatibile.
+@ The solutions are infinitely many. | Infinitely many solutions are recognised from the columns of $A$ without a pivot, provided the system is compatible.
+:::
+::: domanda Due soluzioni e la loro differenza ¦ Two solutions and their difference
+$\vect{p}$ e $\vect{q}$ risolvono $A\vect{x}=\vect{b}$, con $\vect{b}\neq\vect{0}$. Quale vettore risolve lo stesso sistema?
+@ $\vect{p}$ and $\vect{q}$ solve $A\vect{x}=\vect{b}$, with $\vect{b}\neq\vect{0}$. Which vector solves the same system?
+( ) $\vect{p}+\vect{q}$ | Si ottiene $A(\vect{p}+\vect{q})=2\vect{b}$, diverso da $\vect{b}$.
+@ $\vect{p}+\vect{q}$ | We get $A(\vect{p}+\vect{q})=2\vect{b}$, different from $\vect{b}$.
+( ) $\vect{p}-\vect{q}$ | Si ottiene $\vect{0}$: la differenza risolve il sistema omogeneo associato.
+@ $\vect{p}-\vect{q}$ | We get $\vect{0}$: the difference solves the associated homogeneous system.
+(x) $\tfrac12\vect{p}+\tfrac12\vect{q}$ | $A$ dà $\tfrac12\vect{b}+\tfrac12\vect{b}=\vect{b}$. È il punto a metà strada fra le due soluzioni.
+@ $\tfrac12\vect{p}+\tfrac12\vect{q}$ | $A$ gives $\tfrac12\vect{b}+\tfrac12\vect{b}=\vect{b}$. It is the point halfway between the two solutions.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Le tre operazioni elementari sulle righe conservano le soluzioni.
+@ The three elementary operations on rows preserve the solutions.
+- Nella forma a gradini si contano i pivot: il loro numero è il rango.
+@ In echelon form we count the pivots: their number is the rank.
+- Il sistema ha soluzioni quando il rango dei coefficienti e quello della matrice completa coincidono.
+@ The system has solutions when the rank of the coefficients and that of the augmented matrix coincide.
+- I parametri liberi sono le incognite meno il rango.
+@ The free parameters are the unknowns minus the rank.
+- Ogni soluzione è una soluzione particolare più una soluzione del sistema omogeneo.
+@ Every solution is a particular solution plus a solution of the homogeneous system.
+:::
+**Prima di questa lezione**: [Un punto che accontenta tutti](unit:sistemi-lineari-1).
+@ **Before this lesson**: [One point that satisfies everyone](unit:sistemi-lineari-1).
+**Dopo questa lezione**: [L'eliminazione, una mossa alla volta](unit:sistemi-lineari-3), con l'algoritmo completo e il suo costo; [Spazi vettoriali, basi, dimensione](unit:spazi-basi-e-dimensione-2), dove il numero di parametri liberi diventa una dimensione.
+@ **After this lesson**: [Elimination, one move at a time](unit:sistemi-lineari-3), with the complete algorithm and its cost; [Vector spaces, bases, dimension](unit:spazi-basi-e-dimensione-2), where the number of free parameters becomes a dimension.
+**Per approfondire**: S. Lang, *Algebra lineare*, i capitoli sui sistemi e sul rango; G. Strang, *Introduction to Linear Algebra*, sulle colonne libere e sulla soluzione completa.
+@ **Further reading**: S. Lang, *Linear Algebra*, the chapters on systems and rank; G. Strang, *Introduction to Linear Algebra*, on free columns and the complete solution.

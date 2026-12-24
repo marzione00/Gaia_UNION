@@ -1,0 +1,288 @@
+unit: variabili-discrete-4
+titolo: Code, copie, collisioni ¦ Queues, copies, collisions
+sottotitolo: Quanto spazio, quanti tentativi e quanta fortuna servono a un calcolatore ¦ How much space, how many attempts and how much luck a computer needs
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Mille chiavi e mille cassetti ¦ A thousand keys and a thousand drawers
+Un programma sistema mille chiavi in mille cassetti. Per ogni chiave calcola un numero di cassetto con una regola che sembra casuale, e la mette lì. Quanti cassetti restano vuoti? Quante chiavi finiscono in compagnia?
+@ A program arranges a thousand keys in a thousand drawers. For each key it calculates a drawer number with a rule that looks random, and puts it there. How many drawers stay empty? How many keys end up in company?
+:::
+Così funzionano gli archivi più veloci dei calcolatori, le tabelle hash: si calcola il posto invece di cercarlo. Il prezzo sono le collisioni. La stessa domanda, con altri nomi, ritorna quando i messaggi si distribuiscono fra i server, quando due file diversi hanno la stessa impronta, quando si analizzano molti campioni di sangue in un colpo solo. Le leggi delle lezioni precedenti danno risposte numeriche prima di costruire la macchina.
+@ This is how the fastest archives in computers work, the hash tables: the place is calculated instead of searched for. The price is collisions. The same question, under other names, returns when messages are spread among servers, when two different files have the same fingerprint, when many blood samples are analysed in one go. The distributions of the previous lessons give numerical answers before the machine is built.
+
+# idea
+::: idea Pioggia sulle piastrelle ¦ Rain on the tiles
+Lanciare oggetti a caso in contenitori somiglia alla pioggia su un pavimento di piastrelle. Quando sono cadute tante gocce quante sono le piastrelle, alcune ne hanno prese tre e molte sono asciutte. Il caso distribuisce a grumi, e l'uniformità perfetta è rarissima.
+@ Throwing objects at random into containers resembles rain on a tiled floor. When as many drops have fallen as there are tiles, some have caught three and many are dry. Chance distributes in clumps, and perfect uniformity is extremely rare.
+:::
+Ogni piastrella riceve in media una goccia, e il numero effettivo segue quasi esattamente la legge di Poisson di media uno: moltissime gocce, ciascuna con una probabilità minuscola di cadere proprio lì.
+@ Each tile receives one drop on average, and the actual number follows almost exactly the Poisson distribution with mean one: a great many drops, each with a tiny probability of falling exactly there.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- La pioggia ignora le piastrelle già bagnate. Un programma può scegliere: guardando due cassetti e usando il meno pieno riduce moltissimo i grumi.
+@ Rain ignores the tiles that are already wet. A program can choose: by looking at two drawers and using the emptier it greatly reduces the clumps.
+- Una regola di calcolo è fissa e può essere studiata da chi vuole ingannarla. Il caso è un buon modello finché nessuno sceglie le chiavi apposta.
+@ A calculation rule is fixed and can be studied by someone who wants to trick it. Chance is a good model as long as no one chooses the keys on purpose.
+
+# esperimento
+::: previsione I cassetti vuoti ¦ The empty drawers
+Mille chiavi a caso in mille cassetti. Quanti restano vuoti, circa?
+@ A thousand random keys in a thousand drawers. How many stay empty, roughly?
+( ) Nessuno o pochissimi.
+@ None or very few.
+( ) Circa $100$.
+@ About $100$.
+(x) Circa $370$.
+@ About $370$.
+( ) Circa $500$.
+@ About $500$.
+>>> esito
+Un cassetto resta vuoto se tutte le mille chiavi lo mancano: $\left(1-\tfrac1{1000}\right)^{1000}\approx e^{-1}\approx 0{,}368$. Con un interruttore per cassetto la media è circa $368$. Più di un terzo dello spazio è inutilizzato, mentre altrove le chiavi si affollano.
+@ A drawer stays empty if all the thousand keys miss it: $\left(1-\tfrac1{1000}\right)^{1000}\approx e^{-1}\approx 0.368$. With one switch per drawer the mean is about $368$. More than a third of the space is unused, while elsewhere the keys crowd together.
+:::
+::: laboratorio leggi
+{"legge":"poisson","m":1,"intervallo":[0,0]}
+---
+Ogni barra è la quota di cassetti con $0,1,2,\dots$ chiavi. La media è il numero di chiavi per cassetto. Leggi la quota di cassetti con due o più chiavi, poi dimezza la media, come se i cassetti raddoppiassero.
+@ Each bar is the share of drawers with $0,1,2,\dots$ keys. The mean is the number of keys per drawer. Read the share of drawers with two or more keys, then halve the mean, as if the drawers were doubled.
+:::
+Con una chiave per cassetto in media, $0{,}3679$ dei cassetti sono vuoti, altrettanti hanno una chiave sola, e $0{,}2642$ ne hanno due o più. Dimezzando il carico i vuoti salgono a $0{,}6065$ e gli affollati scendono a $0{,}0902$. Lo spazio in più compra velocità: chi progetta sceglie il carico guardando queste barre, e molte librerie allargano la tabella quando il carico supera circa $0{,}7$.
+@ With one key per drawer on average, $0.3679$ of the drawers are empty, the same number have a single key, and $0.2642$ have two or more. Halving the load, the empty ones rise to $0.6065$ and the crowded ones drop to $0.0902$. The extra space buys speed: designers choose the load by looking at these bars, and many libraries enlarge the table when the load exceeds about $0.7$.
+
+# formalismo
+Siano $n$ gli oggetti, $m$ i contenitori, $c=\tfrac nm$ il **carico**.
+@ Let $n$ be the objects, $m$ the containers, $c=\tfrac nm$ the **load**.
+::: legge Occupazione di un contenitore ¦ Occupancy of a container
+Se ogni oggetto sceglie un contenitore a caso, indipendentemente, il numero di oggetti in un contenitore fissato è binomiale con $n$ prove e $p=\tfrac1m$. Per $m$ grande è vicino a Poisson di media $c$, e la quota media di contenitori vuoti è $\left(1-\tfrac1m\right)^n\approx e^{-c}$.
+@ If every object chooses a container at random, independently, the number of objects in a fixed container is binomial with $n$ trials and $p=\tfrac1m$. For large $m$ it is close to Poisson with mean $c$, and the mean share of empty containers is $\left(1-\tfrac1m\right)^n\approx e^{-c}$.
+:::
+::: legge Prima collisione ¦ First collision
+La probabilità che $n$ oggetti cadano tutti in contenitori diversi è circa $e^{-n^2/(2m)}$, quando $n$ è molto più piccolo di $m$. La prima collisione diventa probabile attorno a $n\approx\sqrt m$.
+@ The probability that $n$ objects all fall in different containers is about $e^{-n^2/(2m)}$, when $n$ is much smaller than $m$. The first collision becomes likely around $n\approx\sqrt m$.
+:::
+Una struttura che sfrutta le collisioni invece di temerle è il **filtro di Bloom**. È una fila di $m$ bit, tutti a zero. Per ricordare una parola si accendono i $k$ bit indicati da $k$ regole diverse. Per chiedere se una parola è presente si guardano i suoi $k$ bit: se uno è spento la parola è certamente nuova; se sono tutti accesi è probabilmente già vista.
+@ A structure that exploits collisions instead of fearing them is the **Bloom filter**. It is a row of $m$ bits, all zero. To remember a word we turn on the $k$ bits indicated by $k$ different rules. To ask whether a word is present we look at its $k$ bits: if one is off the word is certainly new; if they are all on it has probably been seen before.
+::: lettura Quando il filtro si sbaglia ¦ When the filter is wrong
+{{fig:bloom}}
+---
+$$P(\text{⟦falso sì¦false yes⟧})\approx\Big(1-\parte{v}{e^{-kn/m}}\Big)^{\parte{k}{k}}$$
+[v] $e^{-kn/m}$ : la probabilità che un bit sia ancora spento dopo $kn$ accensioni
+@ the probability that a bit is still off after $kn$ switchings
+[k] $k$ : i bit da controllare: devono essere tutti accesi per caso
+@ the bits to check: they must all be on by chance
+:::
+Con dieci bit per parola e $k=7$ gli errori sono circa otto su mille: $\left(1-e^{-0{,}7}\right)^7\approx 0{,}0082$. Le parole stesse, di qualunque lunghezza, si possono buttare. I browser hanno usato filtri di questo tipo per riconoscere in un attimo gli indirizzi pericolosi, controllando per esteso soltanto i pochi segnalati.
+@ With ten bits per word and $k=7$ the errors are about eight in a thousand: $\left(1-e^{-0.7}\right)^7\approx 0.0082$. The words themselves, of any length, can be thrown away. Browsers have used filters of this kind to recognise dangerous addresses in an instant, checking in full only the few that were flagged.
+| Domanda | Legge | Numero da ricordare |
+@ | Question | Distribution | Number to remember |
+|---|---|---|
+| cassetti vuoti a carico $1$ | Poisson, media $1$ | $37\%$ |
+@ | empty drawers at load $1$ | Poisson, mean $1$ | $37\%$ |
+| prima collisione | compleanni | $n\approx 1{,}2\sqrt m$ |
+@ | first collision | birthdays | $n\approx 1.2\sqrt m$ |
+| trasmissioni fino al successo | geometrica | $\tfrac1p$ |
+@ | transmissions until success | geometric | $\tfrac1p$ |
+| posti per il traffico di punta | Poisson, coda | media più $2$ o $3$ radici della media |
+@ | places for peak traffic | Poisson, tail | mean plus $2$ or $3$ square roots of the mean |
+::: approfondimento Bombe a caso ¦ Bombs at random
+Durante i bombardamenti del 1944 molti londinesi erano convinti che i missili colpissero di preferenza certi quartieri. Dopo la guerra R. D. Clarke divise la zona sud della città in $576$ quadrati uguali e contò $537$ impatti, in media $0{,}93$ per quadrato. La legge di Poisson prevedeva $227$ quadrati intatti, $211$ colpiti una volta, $99$ due volte, $31$ tre volte e una decina di più; i conteggi furono $229$, $211$, $93$, $35$ e $8$. I grumi erano quelli del puro caso: i missili erano incapaci di mirare a un quartiere. L'occhio umano vede disegni nelle macchie casuali, e il confronto con una legge è il modo per difendersi.
+@ During the bombing of 1944 many Londoners were convinced that the missiles preferred certain districts. After the war R. D. Clarke divided the southern area of the city into $576$ equal squares and counted $537$ hits, on average $0.93$ per square. The Poisson distribution predicted $227$ untouched squares, $211$ hit once, $99$ twice, $31$ three times and about ten more often; the counts were $229$, $211$, $93$, $35$ and $8$. The clumps were those of pure chance: the missiles were incapable of aiming at a district. The human eye sees patterns in random blots, and comparison with a distribution is the way to defend ourselves.
+:::
+
+# dimostrazione
+**I vuoti.** Un contenitore è mancato da un oggetto con probabilità $1-\tfrac1m$, da tutti con probabilità $\left(1-\tfrac1m\right)^n$. Le indicatrici danno in media $m\left(1-\tfrac1m\right)^n$ vuoti, e $\left(1-\tfrac1m\right)^m\to e^{-1}$. $\square$
+@ **The empty ones.** A container is missed by one object with probability $1-\tfrac1m$, by all with probability $\left(1-\tfrac1m\right)^n$. The indicators give on average $m\left(1-\tfrac1m\right)^n$ empty ones, and $\left(1-\tfrac1m\right)^m\to e^{-1}$. $\square$
+**La prima collisione.** Tutti diversi: $\prod_{k=0}^{n-1}\left(1-\tfrac km\right)$. Con $1-x\approx e^{-x}$ il prodotto è circa $e^{-n(n-1)/(2m)}$. Vale $\tfrac12$ quando $n^2\approx 2m\ln 2$, cioè $n\approx 1{,}18\sqrt m$. $\square$
+@ **The first collision.** All different: $\prod_{k=0}^{n-1}\left(1-\tfrac km\right)$. With $1-x\approx e^{-x}$ the product is about $e^{-n(n-1)/(2m)}$. It equals $\tfrac12$ when $n^2\approx 2m\ln 2$, that is $n\approx 1.18\sqrt m$. $\square$
+**Il numero migliore di regole.** Sia $q=e^{-kn/m}$ la quota di bit spenti, così $k=-\tfrac mn\ln q$. L'errore è $(1-q)^k$, e il suo logaritmo $k\ln(1-q)=-\tfrac mn\ln q\,\ln(1-q)$. Il prodotto $\ln q\,\ln(1-q)$ è simmetrico scambiando $q$ con $1-q$, e raggiunge il massimo in $q=\tfrac12$. Quindi conviene $k=\tfrac mn\ln 2$, con metà dei bit accesi. Con dieci bit per parola $k\approx 6{,}9$. $\square$
+@ **The best number of rules.** Let $q=e^{-kn/m}$ be the share of bits off, so $k=-\tfrac mn\ln q$. The error is $(1-q)^k$, and its logarithm $k\ln(1-q)=-\tfrac mn\ln q\,\ln(1-q)$. The product $\ln q\,\ln(1-q)$ is symmetric when $q$ and $1-q$ are swapped, and reaches its maximum at $q=\tfrac12$. The best choice is therefore $k=\tfrac mn\ln 2$, with half the bits on. With ten bits per word $k\approx 6.9$. $\square$
+
+# esempi
+::: esempio Quante linee servono ¦ How many lines are needed
+A un centralino arrivano in media tre chiamate al minuto, e ognuna dura un minuto. Quante linee servono perché il traffico di un minuto le superi meno di una volta su cento?
+@ A switchboard receives three calls a minute on average, and each lasts one minute. How many lines are needed so that the traffic of a minute exceeds them less than one time in a hundred?
+**La legge.** Poisson di media $3$: serve il più piccolo $c$ con $P(X\le c)\ge 0{,}99$.
+@ **The distribution.** Poisson with mean $3$: we need the smallest $c$ with $P(X\le c)\ge 0.99$.
+**I valori.** $P(X\le 7)\approx 0{,}988$ e $P(X\le 8)\approx 0{,}996$: otto linee.
+@ **The values.** $P(X\le 7)\approx 0.988$ and $P(X\le 8)\approx 0.996$: eight lines.
+**La lettura.** Con tre linee, tante quante la media, il traffico le supererebbe una volta su tre. Dimensionare sulla media è l'errore più comune.
+@ **The reading.** With three lines, as many as the mean, the traffic would exceed them one time in three. Sizing on the mean is the commonest mistake.
+:::
+::: esempio Riprovare tre volte ¦ Trying three times
+Un messaggio arriva con probabilità $0{,}9$. Il programma riprova al massimo fino a tre invii. Quanto è probabile che fallisca del tutto, e quanti invii fa in media?
+@ A message arrives with probability $0.9$. The program tries again up to a maximum of three sendings. How likely is it to fail completely, and how many sendings does it make on average?
+**Il fallimento.** $0{,}1^3=0{,}001$.
+@ **The failure.** $0.1^3=0.001$.
+**Gli invii.** Il primo c'è sempre, il secondo una volta su dieci, il terzo una su cento: $1+0{,}1+0{,}01=1{,}11$.
+@ **The sendings.** The first is always there, the second one time in ten, the third one in a hundred: $1+0.1+0.01=1.11$.
+**La lettura.** Undici centesimi di traffico in più portano l'affidabilità da nove decimi a novecentonovantanove millesimi, se gli errori sono indipendenti. Se la rete è ferma, riprovare subito serve a poco: conviene aspettare sempre di più fra un tentativo e l'altro.
+@ **The reading.** Eleven hundredths of extra traffic take reliability from nine tenths to nine hundred and ninety-nine thousandths, if the errors are independent. If the network is down, trying again at once is of little use: it is better to wait longer and longer between attempts.
+:::
+::: esempio Impronte di file ¦ File fingerprints
+Un archivio identifica un miliardo di file con impronte di $64$ bit. Quanto è probabile che due file diversi abbiano la stessa impronta? E con $128$ bit?
+@ An archive identifies a billion files with fingerprints of $64$ bits. How likely is it that two different files have the same fingerprint? And with $128$ bits?
+**Con 64.** $m=2^{64}\approx 1{,}8\cdot 10^{19}$ ed $\tfrac{n^2}{2m}\approx\tfrac{10^{18}}{3{,}7\cdot 10^{19}}\approx 0{,}027$: quasi tre casi su cento.
+@ **With 64.** $m=2^{64}\approx 1.8\cdot 10^{19}$ and $\tfrac{n^2}{2m}\approx\tfrac{10^{18}}{3.7\cdot 10^{19}}\approx 0.027$: almost three cases in a hundred.
+**Con 128.** $\tfrac{10^{18}}{6{,}8\cdot 10^{38}}\approx 1{,}5\cdot 10^{-21}$: trascurabile.
+@ **With 128.** $\tfrac{10^{18}}{6.8\cdot 10^{38}}\approx 1.5\cdot 10^{-21}$: negligible.
+**La regola.** Un'impronta di $b$ bit regge circa $2^{b/2}$ oggetti prima che le collisioni diventino probabili.
+@ **The rule.** A fingerprint of $b$ bits stands up to about $2^{b/2}$ objects before collisions become likely.
+:::
+Un filtro di Bloom vero, con mille parole e dieci bit per parola, provato su diecimila parole mai viste.
+@ A real Bloom filter, with a thousand words and ten bits per word, tested on ten thousand words never seen.
+```python Un filtro di Bloom ¦ A Bloom filter
+from hashlib import sha256
+from math import exp
+
+M, K, N = 10_000, 7, 1000
+bit = bytearray(M)
+
+def ⟦posti¦places⟧(⟦parola¦word⟧):                      # ⟦K posizioni ricavate dall'impronta¦K positions taken from the hash⟧
+    h = sha256(⟦parola¦word⟧.encode()).digest()
+    return [int.from_bytes(h[4 * i:4 * i + 4], "big") % M for i in range(K)]
+
+for i in range(N):
+    for p in ⟦posti¦places⟧(f"w{i}"):
+        bit[p] = 1
+
+⟦falsi¦false_yes⟧ = sum(all(bit[p] for p in ⟦posti¦places⟧(f"x{i}")) for i in range(10_000))
+print("⟦perse:¦missed:⟧", sum(not all(bit[p] for p in ⟦posti¦places⟧(f"w{i}")) for i in range(N)))
+print("⟦bit accesi:¦bits on:⟧", round(sum(bit) / M, 3))
+print("⟦falsi sì:¦false yes:⟧", ⟦falsi¦false_yes⟧ / 10_000, "⟦previsti:¦predicted:⟧", round((1 - exp(-K * N / M)) ** K, 4))
+>>> uscita
+⟦perse: 0¦missed: 0⟧
+⟦bit accesi: 0.501¦bits on: 0.501⟧
+⟦falsi sì: 0.0084 previsti: 0.0082¦false yes: 0.0084 predicted: 0.0082⟧
+```
+Nessuna parola memorizzata va persa, metà dei bit è accesa, e gli errori sono quelli previsti dalla formula.
+@ No stored word is lost, half of the bits are on, and the errors are those predicted by the formula.
+
+# errori
+::: errore Dimensionare sulla media ¦ Sizing on the mean
+La media dice quanto lavoro arriva in un anno. Il servizio si inceppa nei minuti sopra la media, che sono quasi metà. Si progetta guardando la coda della distribuzione.
+@ The mean says how much work arrives in a year. The service jams in the minutes above the mean, which are almost half. We design by looking at the tail of the distribution.
+:::
+::: errore Credere che il caso sia uniforme ¦ Believing that chance is uniform
+Una distribuzione senza grumi è sospetta. Il caso vero lascia vuoti e addensamenti, e la legge di Poisson dice quanti.
+@ A distribution without clumps is suspicious. True chance leaves gaps and clusters, and the Poisson distribution says how many.
+:::
+::: errore Confondere le due collisioni ¦ Confusing the two collisions
+Che un file fissato abbia un gemello fra $n$ è un evento di probabilità circa $\tfrac nm$. Che due qualsiasi coincidano ha probabilità circa $\tfrac{n^2}{2m}$, molto più grande.
+@ That a fixed file has a twin among $n$ is an event of probability about $\tfrac nm$. That any two coincide has probability about $\tfrac{n^2}{2m}$, much larger.
+:::
+
+# esercizi
+::: esercizio Metà delle chiavi ¦ Half the keys [base]
+In $1000$ cassetti si mettono $500$ chiavi a caso. Quanti restano vuoti, in media? Quanti contengono esattamente una chiave?
+@ In $1000$ drawers $500$ keys are placed at random. How many stay empty on average? How many contain exactly one key?
+>>> soluzione
+**I vuoti.** Carico $0{,}5$: $1000\,e^{-0{,}5}\approx 607$.
+@ **The empty ones.** Load $0.5$: $1000\,e^{-0.5}\approx 607$.
+---
+**Con una chiave.** $1000\cdot 0{,}5\,e^{-0{,}5}\approx 303$.
+@ **With one key.** $1000\cdot 0.5\,e^{-0.5}\approx 303$.
+:::
+::: esercizio Cinque nove ¦ Five nines [base]
+Un server è raggiungibile con probabilità $0{,}99$. Quanti server indipendenti servono perché almeno uno lo sia con probabilità $0{,}99999$?
+@ A server is reachable with probability $0.99$. How many independent servers are needed for at least one to be reachable with probability $0.99999$?
+>>> soluzione
+**La condizione.** $0{,}01^k\le 0{,}00001$, cioè $10^{-2k}\le 10^{-5}$.
+@ **The condition.** $0.01^k\le 0.00001$, that is $10^{-2k}\le 10^{-5}$.
+---
+**Il numero.** $k\ge 2{,}5$: tre server.
+@ **The number.** $k\ge 2.5$: three servers.
+:::
+::: esercizio Dimensionare un filtro ¦ Sizing a filter [medio]
+Con la scelta migliore di $k$ l'errore di un filtro di Bloom è $\left(\tfrac12\right)^k$ con $k=\tfrac mn\ln 2$. Quanti bit per parola servono per un errore dell'$1\%$? Quanta memoria per un milione di parole?
+@ With the best choice of $k$ the error of a Bloom filter is $\left(\tfrac12\right)^k$ with $k=\tfrac mn\ln 2$. How many bits per word are needed for an error of $1\%$? How much memory for a million words?
+>>> soluzione
+**Le regole.** $2^{-k}=0{,}01$: $k=\log_2 100\approx 6{,}64$.
+@ **The rules.** $2^{-k}=0.01$: $k=\log_2 100\approx 6.64$.
+---
+**I bit.** $\tfrac mn=\tfrac{k}{\ln 2}\approx\tfrac{6{,}64}{0{,}693}\approx 9{,}6$.
+@ **The bits.** $\tfrac mn=\tfrac{k}{\ln 2}\approx\tfrac{6.64}{0.693}\approx 9.6$.
+---
+**La memoria.** $9{,}6$ milioni di bit, circa $1{,}2$ megabyte, qualunque sia la lunghezza delle parole.
+@ **The memory.** $9.6$ million bits, about $1.2$ megabytes, whatever the length of the words.
+:::
+::: esercizio Analisi di gruppo ¦ Group testing [medio]
+Una malattia colpisce due persone su cento. Si mescolano i campioni di dieci persone e si fa un'analisi sola; se è positiva si analizzano tutti e dieci. Quante analisi servono in media per gruppo?
+@ A disease affects two people in a hundred. The samples of ten people are mixed and a single analysis is made; if it is positive all ten are analysed. How many analyses are needed on average per group?
+>>> soluzione
+**Il gruppo positivo.** $1-0{,}98^{10}\approx 0{,}183$.
+@ **The positive group.** $1-0.98^{10}\approx 0.183$.
+---
+**La media.** $1+10\cdot 0{,}183=2{,}83$ analisi invece di dieci: un risparmio del $72\%$.
+@ **The mean.** $1+10\cdot 0.183=2.83$ analyses instead of ten: a saving of $72\%$.
+---
+**La storia.** L'idea è di Robert Dorfman, che la propose nel 1943 per esaminare le reclute.
+@ **The history.** The idea is Robert Dorfman's, who proposed it in 1943 for examining recruits.
+:::
+::: esercizio Il gruppo migliore ¦ The best group [avanzato]
+Nel problema precedente, quale dimensione $g$ del gruppo rende minimo il numero medio di analisi per persona? Trova anche una regola approssimata per una frequenza $p$ piccola.
+@ In the previous problem, what group size $g$ minimises the mean number of analyses per person? Find also an approximate rule for a small frequency $p$.
+>>> soluzione
+**La funzione.** $f(g)=\tfrac1g+1-(1-p)^g$.
+@ **The function.** $f(g)=\tfrac1g+1-(1-p)^g$.
+---
+**L'approssimazione.** Per $gp$ piccolo $1-(1-p)^g\approx gp$, e $\tfrac1g+gp$ è minimo per $g=\tfrac1{\sqrt p}$. Con $p=0{,}02$: $g\approx 7{,}1$.
+@ **The approximation.** For small $gp$, $1-(1-p)^g\approx gp$, and $\tfrac1g+gp$ is smallest for $g=\tfrac1{\sqrt p}$. With $p=0.02$: $g\approx 7.1$.
+---
+**I valori esatti.** $f(7)\approx 0{,}2747$, $f(8)\approx 0{,}2742$, $f(9)\approx 0{,}2774$: il migliore è $8$.
+@ **The exact values.** $f(7)\approx 0.2747$, $f(8)\approx 0.2742$, $f(9)\approx 0.2774$: the best is $8$.
+---
+**La lettura.** Attorno al minimo la curva è piatta, quindi sette, otto o nove vanno quasi ugualmente bene.
+@ **The reading.** Around the minimum the curve is flat, so seven, eight or nine do almost equally well.
+:::
+
+# domande
+::: domanda Che cosa può sbagliare il filtro ¦ What the filter can get wrong
+Un filtro di Bloom risponde che una parola è nuova. Che cosa si può concludere?
+@ A Bloom filter answers that a word is new. What can we conclude?
+(x) È nuova di sicuro. | Se fosse stata inserita, tutti i suoi bit sarebbero accesi, e un bit acceso resta acceso.
+@ It is certainly new. | If it had been inserted, all its bits would be on, and a bit that is on stays on.
+( ) È probabilmente nuova. | L'incertezza riguarda la risposta opposta, «già vista».
+@ It is probably new. | The uncertainty concerns the opposite answer, “already seen”.
+( ) Niente, perché il filtro può sbagliare. | Sbaglia in una sola direzione.
+@ Nothing, because the filter can be wrong. | It errs in one direction only.
+:::
+::: domanda Raddoppiare i bit ¦ Doubling the bits
+Un'impronta passa da $32$ a $64$ bit. Il numero di oggetti sostenibile prima di una collisione probabile:
+@ A fingerprint goes from $32$ to $64$ bits. The number of objects that can be handled before a likely collision:
+( ) Raddoppia. | Raddoppiano i bit; il numero di impronte possibili si eleva al quadrato.
+@ Doubles. | It is the bits that double; the number of possible fingerprints is squared.
+(x) Passa da circa $2^{16}$ a circa $2^{32}$. | È la radice del numero di impronte possibili.
+@ Goes from about $2^{16}$ to about $2^{32}$. | It is the square root of the number of possible fingerprints.
+( ) Passa da $2^{32}$ a $2^{64}$. | Queste sono le impronte possibili; la collisione arriva molto prima.
+@ Goes from $2^{32}$ to $2^{64}$. | These are the possible fingerprints; the collision comes much earlier.
+:::
+::: domanda Tre linee per tre chiamate ¦ Three lines for three calls
+Con una media di tre chiamate al minuto e tre linee, quanto spesso il traffico di un minuto supera le linee?
+@ With a mean of three calls a minute and three lines, how often does the traffic of a minute exceed the lines?
+( ) Mai, perché la media è tre. | La media nasconde i minuti più affollati.
+@ Never, because the mean is three. | The mean hides the more crowded minutes.
+( ) Circa due volte su tre. | Questa è la probabilità di avere al massimo tre chiamate.
+@ About two times in three. | This is the probability of having at most three calls.
+(x) Circa una volta su tre. | $1-P(X\le 3)\approx 1-0{,}647=0{,}353$.
+@ About one time in three. | $1-P(X\le 3)\approx 1-0.647=0.353$.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Oggetti a caso in contenitori: occupazione di Poisson, con media uguale al carico.
+@ Objects at random in containers: Poisson occupancy, with mean equal to the load.
+- La prima collisione arriva attorno alla radice del numero di contenitori.
+@ The first collision comes around the square root of the number of containers.
+- Un filtro di Bloom scambia memoria con una piccola probabilità di errore, in una sola direzione.
+@ A Bloom filter trades memory for a small probability of error, in one direction only.
+- Si progetta sulla coda della distribuzione, dopo aver controllato che gli eventi siano davvero indipendenti.
+@ We design on the tail of the distribution, after checking that the events really are independent.
+:::
+**Prima di questa lezione**: [Riconoscere la legge](unit:variabili-discrete-3).
+@ **Before this lesson**: [Recognising the distribution](unit:variabili-discrete-3).
+**Dopo questa lezione**: [La probabilità come area](unit:variabili-continue-1).
+@ **After this lesson**: [Probability as area](unit:variabili-continue-1).
+**Per approfondire**: M. Mitzenmacher ed E. Upfal, *Probability and Computing*, il capitolo 5; W. Feller, *An Introduction to Probability Theory and Its Applications*, volume 1, il capitolo VI.
+@ **Further reading**: M. Mitzenmacher and E. Upfal, *Probability and Computing*, chapter 5; W. Feller, *An Introduction to Probability Theory and Its Applications*, volume 1, chapter VI.

@@ -1,0 +1,289 @@
+unit: variabili-continue-3
+titolo: Trasformare e generare ¦ Transforming and generating
+sottotitolo: Come cambia una densità quando si cambia variabile, e come ottenere qualunque legge da un numero a caso ¦ How a density changes when the variable changes, and how to obtain any distribution from one random number
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Il calcolatore sa fare un solo dado ¦ The computer has only one die
+Un calcolatore produce numeri a caso uniformi fra zero e uno, e nient'altro. Un simulatore di traffico ha bisogno di attese esponenziali, un videogioco di altezze normali, un fisico di direzioni nello spazio. Come si ottengono da quell'unica sorgente?
+@ A computer produces random numbers uniform between zero and one, and nothing else. A traffic simulator needs exponential waits, a video game normal heights, a physicist directions in space. How are they obtained from that single source?
+:::
+La via è trasformare: si applica una funzione al numero uniforme e si ottiene un numero con un'altra legge. Per scegliere la funzione giusta bisogna sapere come si deforma una densità quando la variabile viene allungata, compressa o piegata. La stessa domanda si presenta ogni volta che si cambia unità, che si passa dalla velocità al tempo di percorrenza, o dal raggio al volume.
+@ The way is to transform: we apply a function to the uniform number and obtain a number with another distribution. To choose the right function we must know how a density is deformed when the variable is stretched, compressed or bent. The same question arises whenever we change units, or go from speed to travel time, or from radius to volume.
+
+# idea
+::: idea Un elastico con della vernice ¦ A rubber band with paint
+Dipingiamo un elastico in modo uniforme e tiriamolo in modo disuguale. Dove si allunga molto la vernice si dirada, dove resta corto rimane fitta. La quantità di vernice fra due segni è sempre la stessa, perché i segni si muovono insieme alla vernice. La probabilità si comporta così: il peso fra due punti si conserva, e la densità cambia per compensare l'allungamento.
+@ Let us paint a rubber band uniformly and pull it unevenly. Where it stretches a lot the paint thins out, where it stays short the paint stays dense. The amount of paint between two marks is always the same, because the marks move together with the paint. Probability behaves like this: the weight between two points is preserved, and the density changes to compensate for the stretching.
+:::
+Per ottenere una forma voluta basta tirare l'elastico nel modo giusto. La ripartizione della legge desiderata dice esattamente come.
+@ To obtain a wanted shape it is enough to pull the band in the right way. The cumulative function of the desired distribution says exactly how.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Un elastico si tira senza sovrapporsi. Una funzione come il quadrato manda due punti nello stesso, e lì le due quantità di vernice si sommano.
+@ A rubber band is pulled without overlapping. A function such as the square sends two points to the same one, and there the two amounts of paint add up.
+- La vernice si vede. Della trasformazione conta soltanto il risultato numerico, e funzioni diverse possono produrre la stessa legge.
+@ Paint can be seen. Of the transformation only the numerical result matters, and different functions can produce the same distribution.
+
+# esperimento
+::: previsione Il quadrato di un numero a caso ¦ The square of a random number
+$U$ è uniforme fra $0$ e $1$. Quanto è probabile che $U^2$ sia minore di $0{,}25$?
+@ $U$ is uniform between $0$ and $1$. How likely is $U^2$ to be less than $0.25$?
+( ) $0{,}25$, perché anche $U^2$ sta fra $0$ e $1$.
+@ $0.25$, because $U^2$ too lies between $0$ and $1$.
+(x) $0{,}5$.
+@ $0.5$.
+( ) $0{,}0625$.
+@ $0.0625$.
+( ) $0{,}75$.
+@ $0.75$.
+>>> esito
+$U^2<0{,}25$ accade quando $U<0{,}5$. Il quadrato schiaccia verso lo zero, e metà della vernice finisce nel primo quarto. Stare fra zero e uno descrive l'intervallo dei valori, e lascia aperto come sono distribuiti.
+@ $U^2<0.25$ happens when $U<0.5$. The square squashes towards zero, and half of the paint ends up in the first quarter. Lying between zero and one describes the range of the values, and leaves open how they are distributed.
+:::
+::: laboratorio leggi
+{"legge":"esponenziale","m":2,"cumulata":true,"intervallo":[0,1.39]}
+---
+La curva è la ripartizione di un'attesa di media $2$. Leggila al contrario: scegli un'altezza sull'asse verticale, segui il tratteggio fino alla curva e scendi. All'altezza $0{,}5$ corrisponde circa $1{,}39$. Che cosa corrisponde a $0{,}9$?
+@ The curve is the cumulative function of a wait with mean $2$. Read it in reverse: choose a height on the vertical axis, follow the dashes to the curve and go down. The height $0.5$ corresponds to about $1.39$. What corresponds to $0.9$?
+:::
+All'altezza $0{,}9$ si trova $4{,}61$, perché $1-e^{-t/2}=0{,}9$ dà $t=2\ln 10$. Scegliendo le altezze a caso, uniformemente, le ascisse che si trovano seguono proprio la legge disegnata. Dove la curva è ripida molte altezze cadono in un tratto breve, e i valori si addensano; dove è quasi piatta poche altezze coprono un tratto lungo. Il problema di partenza è risolto: basta leggere la ripartizione dall'asse verticale a quello orizzontale.
+@ At the height $0.9$ we find $4.61$, because $1-e^{-t/2}=0.9$ gives $t=2\ln 10$. Choosing the heights at random, uniformly, the values found on the horizontal axis follow exactly the distribution drawn. Where the curve is steep many heights fall in a short stretch, and the values crowd together; where it is almost flat few heights cover a long stretch. The opening problem is solved: it is enough to read the cumulative function from the vertical axis to the horizontal one.
+
+# formalismo
+::: legge Cambio di variabile ¦ Change of variable
+Sia $X$ con densità $f_X$ e sia $Y=g(X)$, con $g$ crescente oppure decrescente e derivabile. Se $x=g^{-1}(y)$, allora $f_Y(y)=f_X(x)\,\left|\dfrac{dx}{dy}\right|$.
+@ Let $X$ have density $f_X$ and let $Y=g(X)$, with $g$ increasing or decreasing and differentiable. If $x=g^{-1}(y)$, then $f_Y(y)=f_X(x)\,\left|\dfrac{dx}{dy}\right|$.
+:::
+La regola pratica passa sempre dalla ripartizione: si scrive $P(Y\le y)$, si traduce in una condizione su $X$, si deriva. Funziona anche quando $g$ sale e scende.
+@ The practical rule always goes through the cumulative function: we write $P(Y\le y)$, translate it into a condition on $X$, differentiate. It also works when $g$ goes up and down.
+::: legge Metodo dell'inversa ¦ Inverse method
+Se $F$ è una ripartizione continua e strettamente crescente e $U$ è uniforme fra $0$ e $1$, allora $X=F^{-1}(U)$ ha ripartizione $F$.
+@ If $F$ is a continuous, strictly increasing cumulative function and $U$ is uniform between $0$ and $1$, then $X=F^{-1}(U)$ has cumulative function $F$.
+:::
+::: lettura Dall'asse verticale a quello orizzontale ¦ From the vertical axis to the horizontal one
+{{fig:inversa}}
+---
+$$\parte{x}{x}=F^{-1}(\parte{u}{u})=-\parte{m}{m}\,\ln(1-\parte{u}{u})$$
+[u] $u$ : il numero uniforme fornito dal calcolatore, un'altezza fra $0$ e $1$
+@ the uniform number supplied by the computer, a height between $0$ and $1$
+[x] $x$ : l'attesa ottenuta scendendo dalla curva
+@ the wait obtained by going down from the curve
+[m] $m$ : la media dell'esponenziale: allunga tutto in proporzione
+@ the mean of the exponential: it stretches everything in proportion
+:::
+| Si vuole | Ricetta da $U$ uniforme | Motivo |
+@ | We want | Recipe from uniform $U$ | Reason |
+|---|---|---|
+| uniforme su $[a,b]$ | $a+(b-a)U$ | allungare e spostare |
+@ | uniform on $[a,b]$ | $a+(b-a)U$ | stretch and shift |
+| evento di probabilità $p$ | $U<p$ | la lunghezza del tratto è $p$ |
+@ | event with probability $p$ | $U<p$ | the length of the stretch is $p$ |
+| dado a sei facce | parte intera di $6U$, più $1$ | sei tratti uguali |
+@ | six-sided die | whole part of $6U$, plus $1$ | six equal stretches |
+| esponenziale di media $m$ | $-m\ln(1-U)$ | inversa della ripartizione |
+@ | exponential with mean $m$ | $-m\ln(1-U)$ | inverse of the cumulative function |
+| normale $\mu,\sigma$ | $\mu+\sigma Z$, con $Z$ standard | standardizzazione al contrario |
+@ | normal $\mu,\sigma$ | $\mu+\sigma Z$, with $Z$ standard | standardising in reverse |
+I numeri «a caso» del calcolatore vengono in realtà da una formula deterministica: partendo da un valore iniziale, il seme, ogni numero si ricava dal precedente. Lo stesso seme ridà la stessa sequenza, e questo permette di ripetere un esperimento e di cercare un errore. Per simulazioni e giochi basta che la sequenza superi molti test statistici. Per le chiavi crittografiche serve di più: chi osserva alcuni numeri deve essere incapace di prevedere i successivi, e si usano generatori diversi.
+@ The “random” numbers of the computer come in fact from a deterministic formula: starting from an initial value, the seed, each number is obtained from the previous one. The same seed gives back the same sequence, and this makes it possible to repeat an experiment and to look for a mistake. For simulations and games it is enough that the sequence passes many statistical tests. Cryptographic keys need more: whoever observes some numbers must be unable to predict the next ones, and different generators are used.
+::: approfondimento Due normali da un cerchio ¦ Two normals from a circle
+La ripartizione normale è priva di un'inversa semplice, e nel 1958 George Box e Mervin Muller trovarono una scorciatoia. Due normali indipendenti, viste come coordinate di un punto del piano, hanno una densità che dipende soltanto dalla distanza dal centro. La direzione è quindi uniforme, e il quadrato della distanza è esponenziale di media $2$. Da due numeri uniformi si costruiscono la distanza, $\sqrt{-2\ln(1-U_1)}$, e l'angolo, $2\pi U_2$; tornando alle coordinate cartesiane si ottengono due normali standard indipendenti. È uno dei casi in cui il problema a due dimensioni è più facile di quello a una. Il laboratorio delle variabili congiunte disegna le sue nuvole in questo modo.
+@ The normal cumulative function has no simple inverse, and in 1958 George Box and Mervin Muller found a shortcut. Two independent normals, seen as coordinates of a point of the plane, have a density that depends only on the distance from the centre. The direction is therefore uniform, and the square of the distance is exponential with mean $2$. From two uniform numbers we build the distance, $\sqrt{-2\ln(1-U_1)}$, and the angle, $2\pi U_2$; going back to Cartesian coordinates we obtain two independent standard normals. It is one of the cases in which the problem in two dimensions is easier than the one in one. The laboratory of joint variables draws its clouds in this way.
+:::
+
+# dimostrazione
+**Il cambio di variabile.** Se $g$ è crescente, $F_Y(y)=P(g(X)\le y)=P(X\le g^{-1}(y))=F_X(g^{-1}(y))$. Derivando con la regola della catena, $f_Y(y)=f_X(g^{-1}(y))\,\tfrac{d}{dy}g^{-1}(y)$. Se $g$ è decrescente la disuguaglianza si rovescia, $F_Y(y)=1-F_X(g^{-1}(y))$, e la derivata cambia segno come quella di $g^{-1}$: il valore assoluto copre i due casi. $\square$
+@ **The change of variable.** If $g$ is increasing, $F_Y(y)=P(g(X)\le y)=P(X\le g^{-1}(y))=F_X(g^{-1}(y))$. Differentiating with the chain rule, $f_Y(y)=f_X(g^{-1}(y))\,\tfrac{d}{dy}g^{-1}(y)$. If $g$ is decreasing the inequality is reversed, $F_Y(y)=1-F_X(g^{-1}(y))$, and the derivative changes sign like that of $g^{-1}$: the absolute value covers both cases. $\square$
+**Il metodo dell'inversa.** $P(F^{-1}(U)\le x)=P(U\le F(x))=F(x)$, perché per una variabile uniforme fra $0$ e $1$ la probabilità di stare sotto $c$ è $c$. $\square$
+@ **The inverse method.** $P(F^{-1}(U)\le x)=P(U\le F(x))=F(x)$, because for a variable uniform between $0$ and $1$ the probability of being below $c$ is $c$. $\square$
+**Al contrario.** Se $X$ ha ripartizione $F$ continua e strettamente crescente, $F(X)$ è uniforme: $P(F(X)\le u)=P(X\le F^{-1}(u))=u$. Applicare la ripartizione ipotizzata ai dati e controllare che i risultati siano uniformi è un buon modo di mettere alla prova un modello. $\square$
+@ **In reverse.** If $X$ has a continuous, strictly increasing cumulative function $F$, then $F(X)$ is uniform: $P(F(X)\le u)=P(X\le F^{-1}(u))=u$. Applying the assumed cumulative function to the data and checking that the results are uniform is a good way of testing a model. $\square$
+
+# esempi
+::: esempio La densità del quadrato ¦ The density of the square
+$U$ è uniforme fra $0$ e $1$ e $Y=U^2$. Trovare densità e media di $Y$.
+@ $U$ is uniform between $0$ and $1$ and $Y=U^2$. Find the density and mean of $Y$.
+**La ripartizione.** $P(U^2\le y)=P(U\le\sqrt y)=\sqrt y$.
+@ **The cumulative function.** $P(U^2\le y)=P(U\le\sqrt y)=\sqrt y$.
+**La densità.** $f_Y(y)=\tfrac1{2\sqrt y}$, altissima vicino a zero e uguale a $\tfrac12$ in $1$.
+@ **The density.** $f_Y(y)=\tfrac1{2\sqrt y}$, very high near zero and equal to $\tfrac12$ at $1$.
+**La media.** Senza passare dalla densità: $E(U^2)=\int_0^1u^2du=\tfrac13$. Per una media basta integrare $g(u)$ con la densità di partenza.
+@ **The mean.** Without going through the density: $E(U^2)=\int_0^1u^2du=\tfrac13$. For a mean it is enough to integrate $g(u)$ with the starting density.
+:::
+::: esempio Velocità media, tempo medio ¦ Mean speed, mean time
+Un percorso di $120$ km si fa a una velocità uniforme fra $60$ e $120$ km all'ora. Quanto dura in media il viaggio?
+@ A route of $120$ km is covered at a speed uniform between $60$ and $120$ km per hour. How long does the trip take on average?
+**La tentazione.** Velocità media $90$, tempo $\tfrac{120}{90}\approx 1{,}33$ ore.
+@ **The temptation.** Mean speed $90$, time $\tfrac{120}{90}\approx 1.33$ hours.
+**Il conto.** $E\!\left(\tfrac{120}{V}\right)=\int_{60}^{120}\tfrac{120}{v}\cdot\tfrac1{60}\,dv=2\ln 2\approx 1{,}386$ ore.
+@ **The calculation.** $E\!\left(\tfrac{120}{V}\right)=\int_{60}^{120}\tfrac{120}{v}\cdot\tfrac1{60}\,dv=2\ln 2\approx 1.386$ hours.
+**La lettura.** Tre minuti in più: i viaggi lenti pesano più di quanto i veloci recuperino. Per una funzione curva la media della funzione e la funzione della media sono diverse.
+@ **The reading.** Three minutes more: the slow trips weigh more than the fast ones recover. For a curved function the mean of the function and the function of the mean are different.
+:::
+::: esempio Punti a caso in un cerchio ¦ Random points in a circle
+Si vogliono punti uniformi in un cerchio di raggio $1$. Come si genera la distanza dal centro?
+@ We want uniform points in a circle of radius $1$. How is the distance from the centre generated?
+**La ripartizione.** In proporzione all'area, $F(r)=r^2$.
+@ **The cumulative function.** In proportion to the area, $F(r)=r^2$.
+**L'inversa.** $R=\sqrt U$. L'angolo è $2\pi U'$, con un secondo numero.
+@ **The inverse.** $R=\sqrt U$. The angle is $2\pi U'$, with a second number.
+**L'errore tipico.** Con $R=U$ metà dei punti cadrebbe entro mezzo raggio, cioè in un quarto dell'area: si vedrebbe un addensamento al centro.
+@ **The typical mistake.** With $R=U$ half of the points would fall within half the radius, that is in a quarter of the area: we would see a cluster at the centre.
+:::
+Il programma genera centomila attese con il metodo dell'inversa e le confronta con la teoria.
+@ The program generates a hundred thousand waits with the inverse method and compares them with the theory.
+```python Attese esponenziali da numeri uniformi ¦ Exponential waits from uniform numbers
+import random
+from math import exp, log
+
+random.seed(3)
+m, N = 2.0, 100_000
+⟦attese¦waits⟧ = [-m * log(1 - random.random()) for _ in range(N)]
+
+⟦media¦mean⟧ = sum(⟦attese¦waits⟧) / N
+print("⟦media:¦mean:⟧", round(⟦media¦mean⟧, 1))
+for t in (1, 2, 5):
+    ⟦quota¦share⟧ = sum(x > t for x in ⟦attese¦waits⟧) / N
+    print(f"P(T > {t}) = {⟦quota¦share⟧:.2f}   ⟦teoria¦theory⟧ {exp(-t / m):.2f}")
+>>> uscita
+⟦media: 2.0¦mean: 2.0⟧
+⟦P(T > 1) = 0.61   teoria 0.61¦P(T > 1) = 0.61   theory 0.61⟧
+⟦P(T > 2) = 0.37   teoria 0.37¦P(T > 2) = 0.37   theory 0.37⟧
+⟦P(T > 5) = 0.08   teoria 0.08¦P(T > 5) = 0.08   theory 0.08⟧
+```
+Si usa $1-U$ al posto di $U$ perché molti generatori possono restituire zero, e il logaritmo di zero fermerebbe il programma.
+@ We use $1-U$ instead of $U$ because many generators can return zero, and the logarithm of zero would stop the program.
+
+# errori
+::: errore Trasformare soltanto l'argomento ¦ Transforming only the argument
+Sostituire $x=g^{-1}(y)$ in $f_X$ lasciando fuori $\left|\tfrac{dx}{dy}\right|$ dà una curva la cui area è diversa da uno. L'area è il controllo più rapido.
+@ Substituting $x=g^{-1}(y)$ into $f_X$ and leaving out $\left|\tfrac{dx}{dy}\right|$ gives a curve whose area differs from one. The area is the quickest check.
+:::
+::: errore Scambiare la media con la funzione ¦ Swapping the mean with the function
+$E(g(X))=g(E(X))$ vale per le funzioni lineari. Per l'inverso, il quadrato, il logaritmo la differenza può essere grande.
+@ $E(g(X))=g(E(X))$ holds for linear functions. For the reciprocal, the square, the logarithm the difference can be large.
+:::
+::: errore Dimenticare un ramo ¦ Forgetting a branch
+Con $Y=X^2$ e $X$ anche negativa, $P(Y\le y)=P(-\sqrt y\le X\le\sqrt y)$. I due rami contribuiscono entrambi alla densità.
+@ With $Y=X^2$ and $X$ also negative, $P(Y\le y)=P(-\sqrt y\le X\le\sqrt y)$. The two branches both contribute to the density.
+:::
+::: errore Riusare lo stesso numero due volte ¦ Reusing the same number twice
+Distanza e angolo di un punto a caso richiedono due numeri diversi. Con lo stesso $U$ per entrambi i punti si dispongono su una spirale.
+@ The distance and angle of a random point need two different numbers. With the same $U$ for both, the points line up on a spiral.
+:::
+
+# esercizi
+::: esercizio Due ricette ¦ Two recipes [base]
+Da $U$ uniforme fra $0$ e $1$ costruisci un numero uniforme fra $5$ e $8$ e un evento di probabilità $0{,}35$. Che cosa danno per $U=0{,}2$?
+@ From $U$ uniform between $0$ and $1$ build a number uniform between $5$ and $8$ and an event of probability $0.35$. What do they give for $U=0.2$?
+>>> soluzione
+**Il numero.** $5+3U$, che per $U=0{,}2$ vale $5{,}6$.
+@ **The number.** $5+3U$, which for $U=0.2$ is $5.6$.
+---
+**L'evento.** $U<0{,}35$: con $0{,}2$ accade.
+@ **The event.** $U<0.35$: with $0.2$ it happens.
+:::
+::: esercizio Leggere la ripartizione al contrario ¦ Reading the cumulative function in reverse [base]
+$X$ ha ripartizione $F(x)=\tfrac{x^2}{16}$ fra $0$ e $4$. Scrivi la ricetta per generarla e il valore che si ottiene da $U=0{,}25$.
+@ $X$ has cumulative function $F(x)=\tfrac{x^2}{16}$ between $0$ and $4$. Write the recipe for generating it and the value obtained from $U=0.25$.
+>>> soluzione
+**L'inversa.** $u=\tfrac{x^2}{16}$ dà $x=4\sqrt u$.
+@ **The inverse.** $u=\tfrac{x^2}{16}$ gives $x=4\sqrt u$.
+---
+**Il valore.** $4\cdot 0{,}5=2$, il punto sotto il quale sta un quarto dell'area.
+@ **The value.** $4\cdot 0.5=2$, the point below which a quarter of the area lies.
+:::
+::: esercizio Il logaritmo ¦ The logarithm [medio]
+$X$ è esponenziale di tasso $1$. Trova la densità di $Y=e^X$. Il suo valore atteso esiste?
+@ $X$ is exponential with rate $1$. Find the density of $Y=e^X$. Does its expected value exist?
+>>> soluzione
+**La coda.** Per $y\ge 1$, $P(Y>y)=P(X>\ln y)=e^{-\ln y}=\tfrac1y$.
+@ **The tail.** For $y\ge 1$, $P(Y>y)=P(X>\ln y)=e^{-\ln y}=\tfrac1y$.
+---
+**La densità.** $f_Y(y)=\tfrac1{y^2}$ per $y\ge 1$.
+@ **The density.** $f_Y(y)=\tfrac1{y^2}$ for $y\ge 1$.
+---
+**La media.** $\int_1^\infty y\cdot\tfrac1{y^2}dy=\int_1^\infty\tfrac{dy}y$ diverge: manca un valore atteso. L'esponenziale di un'attesa ordinaria produce già una coda pesante.
+@ **The mean.** $\int_1^\infty y\cdot\tfrac1{y^2}dy=\int_1^\infty\tfrac{dy}y$ diverges: there is no expected value. The exponential of an ordinary wait already produces a heavy tail.
+:::
+::: esercizio Il quadrato di una normale ¦ The square of a normal [medio]
+$Z$ è normale standard e $Y=Z^2$. Calcola $P(Y\le 1)$, $P(Y\le 4)$ ed $E(Y)$.
+@ $Z$ is standard normal and $Y=Z^2$. Calculate $P(Y\le 1)$, $P(Y\le 4)$ and $E(Y)$.
+>>> soluzione
+**Le probabilità.** $P(-1\le Z\le 1)\approx 0{,}683$ e $P(-2\le Z\le 2)\approx 0{,}954$.
+@ **The probabilities.** $P(-1\le Z\le 1)\approx 0.683$ and $P(-2\le Z\le 2)\approx 0.954$.
+---
+**La media.** $E(Z^2)=\operatorname{Var}(Z)+E(Z)^2=1$.
+@ **The mean.** $E(Z^2)=\operatorname{Var}(Z)+E(Z)^2=1$.
+---
+**Il nome.** È la legge chi quadrato con un grado di libertà, molto usata nei test statistici.
+@ **The name.** It is the chi-square distribution with one degree of freedom, widely used in statistical tests.
+:::
+::: esercizio Generare per tentativi ¦ Generating by trial [avanzato]
+Si vuole la densità $f(x)=6x(1-x)$ fra $0$ e $1$, che vale al massimo $\tfrac32$. Si estraggono $x$ uniforme fra $0$ e $1$ e un'altezza $h$ uniforme fra $0$ e $\tfrac32$; se $h\le f(x)$ si tiene $x$, altrimenti si ricomincia. Perché funziona? Quanti tentativi servono in media?
+@ We want the density $f(x)=6x(1-x)$ between $0$ and $1$, which is at most $\tfrac32$. We draw $x$ uniform between $0$ and $1$ and a height $h$ uniform between $0$ and $\tfrac32$; if $h\le f(x)$ we keep $x$, otherwise we start again. Why does it work? How many attempts are needed on average?
+>>> soluzione
+**La figura.** $(x,h)$ è un punto a caso in un rettangolo di area $\tfrac32$, e si tengono i punti sotto la curva.
+@ **The picture.** $(x,h)$ is a random point in a rectangle of area $\tfrac32$, and we keep the points under the curve.
+---
+**La legge.** Fra i punti tenuti, quelli con ascissa in un tratto sono in proporzione all'area sotto la curva in quel tratto: è la definizione di densità $f$.
+@ **The distribution.** Among the points kept, those with $x$ in a stretch are in proportion to the area under the curve over that stretch: this is the definition of density $f$.
+---
+**I tentativi.** Si accetta con probabilità $\tfrac{1}{3/2}=\tfrac23$. L'attesa è geometrica: in media $1{,}5$ tentativi.
+@ **The attempts.** We accept with probability $\tfrac{1}{3/2}=\tfrac23$. The wait is geometric: on average $1.5$ attempts.
+---
+**Quando conviene.** Serve soltanto saper calcolare $f$, anche quando la ripartizione è priva di un'inversa. Diventa lento se la curva è stretta e il rettangolo grande.
+@ **When it suits.** It only requires being able to calculate $f$, even when the cumulative function has no inverse. It becomes slow if the curve is narrow and the rectangle large.
+:::
+
+# domande
+::: domanda Cambiare unità ¦ Changing units
+$X$ in metri ha densità $f$. In centimetri, $Y=100X$, la densità in $y$ è:
+@ $X$ in metres has density $f$. In centimetres, $Y=100X$, the density at $y$ is:
+( ) $f\!\left(\tfrac y{100}\right)$. | Manca il fattore: l'area diventerebbe $100$.
+@ $f\!\left(\tfrac y{100}\right)$. | The factor is missing: the area would become $100$.
+( ) $100\,f(100y)$. | È il cambio opposto, dai centimetri ai metri.
+@ $100\,f(100y)$. | This is the opposite change, from centimetres to metres.
+(x) $\tfrac1{100}f\!\left(\tfrac y{100}\right)$. | Il tratto è cento volte più lungo, l'altezza cento volte più bassa.
+@ $\tfrac1{100}f\!\left(\tfrac y{100}\right)$. | The stretch is a hundred times longer, the height a hundred times lower.
+:::
+::: domanda Da uniforme a esponenziale ¦ From uniform to exponential
+Applicando $-m\ln(1-U)$, da quali valori di $U$ nascono le attese più lunghe?
+@ Applying $-m\ln(1-U)$, from which values of $U$ do the longest waits come?
+(x) Dai valori vicini a $1$. | Lì $1-U$ è piccolissimo e il logaritmo molto negativo.
+@ From the values near $1$. | There $1-U$ is tiny and the logarithm very negative.
+( ) Dai valori vicini a $0$. | Con $U=0$ l'attesa è zero.
+@ From the values near $0$. | With $U=0$ the wait is zero.
+( ) Da tutti allo stesso modo. | La funzione è crescente: ogni $U$ più grande dà un'attesa più lunga.
+@ From all of them equally. | The function is increasing: every larger $U$ gives a longer wait.
+:::
+::: domanda Media di un inverso ¦ Mean of a reciprocal
+$X$ è positiva e varia. Rispetto a $\tfrac1{E(X)}$, il valore di $E\!\left(\tfrac1X\right)$ è:
+@ $X$ is positive and varies. Compared with $\tfrac1{E(X)}$, the value of $E\!\left(\tfrac1X\right)$ is:
+( ) Uguale. | Vale soltanto se $X$ è costante.
+@ Equal. | This holds only if $X$ is constant.
+(x) Maggiore. | La curva $\tfrac1x$ è convessa: i valori piccoli di $X$ alzano la media più di quanto i grandi la abbassino.
+@ Greater. | The curve $\tfrac1x$ is convex: the small values of $X$ raise the mean more than the large ones lower it.
+( ) Minore. | Accade con funzioni concave, come il logaritmo.
+@ Smaller. | This happens with concave functions, such as the logarithm.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- In una trasformazione il peso fra due punti si conserva, e la densità si corregge con $\left|\tfrac{dx}{dy}\right|$.
+@ In a transformation the weight between two points is preserved, and the density is corrected by $\left|\tfrac{dx}{dy}\right|$.
+- Nei casi dubbi si passa dalla ripartizione e si deriva.
+@ In doubtful cases we go through the cumulative function and differentiate.
+- $F^{-1}(U)$ genera qualunque legge di cui si sappia invertire la ripartizione.
+@ $F^{-1}(U)$ generates any distribution whose cumulative function we can invert.
+- La media di una funzione curva è diversa dalla funzione della media.
+@ The mean of a curved function differs from the function of the mean.
+:::
+**Prima di questa lezione**: [Attese e campane](unit:variabili-continue-2).
+@ **Before this lesson**: [Waits and bells](unit:variabili-continue-2).
+**Dopo questa lezione**: [Misure, guasti, code](unit:variabili-continue-4).
+@ **After this lesson**: [Measurements, failures, queues](unit:variabili-continue-4).
+**Per approfondire**: L. Devroye, *Non-Uniform Random Variate Generation*, il capitolo 2; J. K. Blitzstein e J. Hwang, *Introduction to Probability*, il capitolo 8.
+@ **Further reading**: L. Devroye, *Non-Uniform Random Variate Generation*, chapter 2; J. K. Blitzstein and J. Hwang, *Introduction to Probability*, chapter 8.

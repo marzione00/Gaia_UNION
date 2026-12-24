@@ -1,0 +1,296 @@
+unit: matrici-e-determinanti-4
+titolo: Aree, orientamento e messaggi cifrati ¦ Areas, orientation and secret messages
+sottotitolo: Il determinante al lavoro nella geometria, nella grafica e nella crittografia ¦ The determinant at work in geometry, graphics and cryptography
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Misurare un terreno camminandoci intorno ¦ Measuring a field by walking around it
+Un campo ha la forma di un poligono irregolare. Un rilevatore satellitare registra le coordinate dei vertici mentre qualcuno ne percorre il bordo. Come si ricava l'area dai soli vertici, senza dividere il campo in triangoli sul posto?
+@ A field has the shape of an irregular polygon. A satellite receiver records the coordinates of the vertices while someone walks along its edge. How do we get the area from the vertices alone, without dividing the field into triangles on the spot?
+:::
+La risposta è una somma di piccoli determinanti, uno per ogni lato. La stessa idea serve a un motore grafico per sapere quale faccia di un oggetto guarda verso l'osservatore, e a un robot per capire se deve girare a destra o a sinistra. In una versione con i resti della divisione il determinante decide anche se un messaggio cifrato si può decifrare.
+@ The answer is a sum of small determinants, one for each side. The same idea tells a graphics engine which face of an object looks towards the observer, and a robot whether it must turn right or left. In a version with remainders of division, the determinant also decides whether an encrypted message can be deciphered.
+
+# idea
+::: idea Aree che si aggiungono e si tolgono ¦ Areas that add and subtract
+Ogni lato del poligono forma con l'origine un triangolo. Camminando lungo il bordo in senso antiorario, i triangoli percorsi in un verso contano con il segno più, quelli percorsi nel verso opposto con il segno meno. Le parti esterne vengono aggiunte una volta e tolte un'altra, e alla fine resta soltanto l'interno.
+@ Each side of the polygon forms a triangle with the origin. Walking along the edge anticlockwise, triangles swept in one sense count with a plus sign, those swept in the opposite sense with a minus sign. The outer parts are added once and removed once, and in the end only the inside remains.
+:::
+È il modo in cui lavora un planimetro, lo strumento con cui gli ingegneri misuravano le aree sulle mappe: una punta percorre il contorno, una rotella avanza e arretra, e lo spostamento netto dà l'area.
+@ This is how a planimeter works, the instrument with which engineers used to measure areas on maps: a tip follows the outline, a small wheel moves forwards and backwards, and the net displacement gives the area.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Il planimetro segue curve qualsiasi. La somma di determinanti vale per poligoni, e una curva va prima sostituita da molti segmenti corti.
+@ The planimeter follows any curve. The sum of determinants holds for polygons, and a curve must first be replaced by many short segments.
+- Se il bordo si incrocia, come in un otto, le due parti hanno segni opposti e si compensano: il risultato smette di essere l'area che si vede.
+@ If the edge crosses itself, as in a figure of eight, the two parts have opposite signs and cancel out: the result is no longer the area we see.
+
+# esperimento
+::: previsione Il verso del percorso ¦ The sense of the walk
+Un triangolo ha vertici $A(0,0)$, $B(4,1)$, $C(1,3)$. Il determinante con colonne $B-A$ e $C-A$ vale $11$. Quanto vale quello con colonne $C-A$ e $B-A$, e che cosa dice sul triangolo?
+@ A triangle has vertices $A(0,0)$, $B(4,1)$, $C(1,3)$. The determinant with columns $B-A$ and $C-A$ equals $11$. What is the one with columns $C-A$ and $B-A$, and what does it say about the triangle?
+( ) $11$: il triangolo è lo stesso.
+@ $11$: the triangle is the same.
+(x) $-11$: il triangolo è lo stesso, percorso nel verso opposto.
+@ $-11$: the triangle is the same, walked in the opposite sense.
+( ) $\tfrac{1}{11}$: scambiare le colonne dà l'inversa.
+@ $\tfrac{1}{11}$: swapping the columns gives the inverse.
+( ) $0$: i due contributi si cancellano.
+@ $0$: the two contributions cancel.
+>>> esito
+Scambiare due colonne cambia il segno del determinante. Il valore assoluto misura l'area del parallelogramma, doppia di quella del triangolo, che è quindi $\tfrac{11}{2}$. Il segno dice da che parte si gira: positivo in senso antiorario, negativo in senso orario.
+@ Swapping two columns changes the sign of the determinant. The absolute value measures the area of the parallelogram, twice that of the triangle, which is therefore $\tfrac{11}{2}$. The sign says which way we turn: positive anticlockwise, negative clockwise.
+:::
+::: laboratorio trasformazioni
+{"vista":"griglia","matrice":[[4,1],[1,3]],"esempi":false}
+---
+Le colonne sono i lati $B-A$ e $C-A$. Leggi il determinante, poi scambia le due colonne con i pulsanti e guarda la F: si vede allo specchio, e il segno si inverte.
+@ The columns are the sides $B-A$ and $C-A$. Read the determinant, then swap the two columns with the buttons and look at the F: it is mirrored, and the sign is reversed.
+:::
+Prova anche a far scivolare la punta della seconda colonna lungo una direzione parallela alla prima, per esempio passando da $(1,3)$ a $(5,4)$. L'area resta $11$: la base è la stessa e l'altezza anche. È la proprietà usata per calcolare i determinanti con le mosse, vista qui in una figura. Quando invece la seconda colonna attraversa la retta della prima, il segno passa per lo zero, e tre punti allineati danno area nulla. Un controllo sull'allineamento di tre punti è quindi un determinante da confrontare con zero.
+@ Try also to slide the tip of the second column along a direction parallel to the first, for example going from $(1,3)$ to $(5,4)$. The area stays $11$: the base is the same and so is the height. It is the property used to calculate determinants with moves, seen here in a figure. When instead the second column crosses the line of the first, the sign passes through zero, and three aligned points give zero area. A check on the alignment of three points is thus a determinant to compare with zero.
+
+# formalismo
+::: legge Area di un triangolo e di un poligono ¦ Area of a triangle and of a polygon
+Il triangolo di vertici $P_1,P_2,P_3$ ha area con segno $\tfrac12\det(P_2-P_1,\;P_3-P_1)$. Il poligono semplice di vertici $P_1,\dots,P_n$, con $P_{n+1}=P_1$, ha area con segno
+@ The triangle with vertices $P_1,P_2,P_3$ has signed area $\tfrac12\det(P_2-P_1,\;P_3-P_1)$. The simple polygon with vertices $P_1,\dots,P_n$, with $P_{n+1}=P_1$, has signed area
+$$S=\frac12\sum_{i=1}^{n}\left(x_iy_{i+1}-x_{i+1}y_i\right),$$
+positiva se il bordo è percorso in senso antiorario.
+@ positive if the edge is walked anticlockwise.
+:::
+**Semplice** significa che il bordo si chiude senza attraversarsi. La formula è nota come **formula dei lacci**, per il modo incrociato in cui si moltiplicano le coordinate scritte in colonna.
+@ **Simple** means that the edge closes without crossing itself. The formula is known as the **shoelace formula**, because of the crossed way in which the coordinates written in a column are multiplied.
+::: lettura I lacci sulle coordinate ¦ The laces on the coordinates
+{{fig:lacci}}
+---
+$$S=\tfrac12\bigl(\parte{p}{x_1y_2+x_2y_3+x_3y_1}-\parte{m}{(x_2y_1+x_3y_2+x_1y_3)}\bigr)$$
+[p] $x_iy_{i+1}$ : i prodotti in discesa verso destra, da sommare
+@ the products going down to the right, to be added
+[m] $x_{i+1}y_i$ : i prodotti in discesa verso sinistra, da sottrarre
+@ the products going down to the left, to be subtracted
+:::
+In tre dimensioni il ruolo dell'area passa al volume. Tre vettori $\vect{u},\vect{v},\vect{w}$ formano un parallelepipedo di volume $|\det(\vect{u},\vect{v},\vect{w})|$, e il tetraedro con gli stessi tre spigoli ha un sesto di quel volume. Il segno distingue le terne orientate come le prime tre dita della mano destra da quelle orientate come la sinistra.
+@ In three dimensions the role of area passes to volume. Three vectors $\vect{u},\vect{v},\vect{w}$ form a parallelepiped of volume $|\det(\vect{u},\vect{v},\vect{w})|$, and the tetrahedron with the same three edges has one sixth of that volume. The sign distinguishes triples oriented like the first three fingers of the right hand from those oriented like the left.
+| Domanda | Determinante | Risposta |
+@ | Question | Determinant | Answer |
+|---|---|---|
+| Il percorso $P\to Q\to R$ gira a sinistra? | $\det(Q-P,\;R-P)$ | sì se positivo, a destra se negativo |
+@ | Does the walk $P\to Q\to R$ turn left? | $\det(Q-P,\;R-P)$ | yes if positive, right if negative |
+| Tre punti sono allineati? | lo stesso | sì se vale $0$ |
+@ | Are three points aligned? | the same one | yes if it is $0$ |
+| Quattro punti sono complanari? | $\det(Q-P,\;R-P,\;S-P)$ | sì se vale $0$ |
+@ | Are four points coplanar? | $\det(Q-P,\;R-P,\;S-P)$ | yes if it is $0$ |
+| Una trasformazione ribalta le figure? | $\det A$ | sì se negativo |
+@ | Does a transformation flip figures? | $\det A$ | yes if negative |
+Anche i messaggi si trasformano con le matrici. Nel **cifrario di Hill**, proposto nel 1929, le lettere diventano numeri da $0$ a $25$, il testo si divide in coppie, e ogni coppia si moltiplica per una matrice segreta $K$. I risultati si riportano fra $0$ e $25$ prendendo il resto della divisione per $26$.
+@ Messages too are transformed with matrices. In the **Hill cipher**, proposed in 1929, letters become numbers from $0$ to $25$, the text is divided into pairs, and each pair is multiplied by a secret matrix $K$. The results are brought back between $0$ and $25$ by taking the remainder of division by $26$.
+::: legge Quando si può decifrare ¦ When deciphering is possible
+La matrice $K$ a elementi interi ha un'inversa modulo $26$ esattamente quando $\det K$ e $26$ sono primi fra loro, cioè quando $\det K$ è dispari e non è multiplo di $13$. In quel caso $K^{-1}\equiv d\begin{pmatrix}k_{22}&-k_{12}\\-k_{21}&k_{11}\end{pmatrix}$, dove $d$ è l'inverso di $\det K$ modulo $26$.
+@ The matrix $K$ with whole elements has an inverse modulo $26$ exactly when $\det K$ and $26$ are coprime, that is when $\det K$ is odd and is not a multiple of $13$. In that case $K^{-1}\equiv d\begin{pmatrix}k_{22}&-k_{12}\\-k_{21}&k_{11}\end{pmatrix}$, where $d$ is the inverse of $\det K$ modulo $26$.
+:::
+La formula è la stessa dell'inversa $2\times 2$; cambia il significato di «dividere per il determinante», che qui vuol dire moltiplicare per il numero $d$ con $d\cdot\det K\equiv 1$.
+@ The formula is the same as for the $2\times 2$ inverse; what changes is the meaning of “dividing by the determinant”, which here means multiplying by the number $d$ with $d\cdot\det K\equiv 1$.
+
+::: approfondimento Lo stesso controllo, milioni di volte ¦ The same check, millions of times
+La domanda «si gira a sinistra o a destra?» è il mattone della geometria al calcolatore. Con essa si decide se due segmenti si incrociano, se un punto sta dentro un poligono, quali punti di una nuvola formano il contorno esterno. Ogni risposta costa due moltiplicazioni e qualche sottrazione, senza angoli né radici. Il punto delicato è lo zero: con numeri arrotondati, tre punti quasi allineati possono dare un segno sbagliato, e un programma che si fida ciecamente finisce per costruire un contorno impossibile. Le librerie serie ricalcolano con numeri esatti quando il determinante è troppo piccolo per essere creduto.
+@ The question “do we turn left or right?” is the building block of computational geometry. With it we decide whether two segments cross, whether a point lies inside a polygon, which points of a cloud form the outer outline. Each answer costs two multiplications and a few subtractions, without angles or roots. The delicate point is zero: with rounded numbers, three almost aligned points can give the wrong sign, and a program that trusts it blindly ends up building an impossible outline. Serious libraries recalculate with exact numbers when the determinant is too small to be believed.
+:::
+
+# dimostrazione
+**La formula dei lacci per il triangolo.** Con $P_1=(x_1,y_1)$ e simili, il determinante con colonne $P_2-P_1$ e $P_3-P_1$ è $(x_2-x_1)(y_3-y_1)-(x_3-x_1)(y_2-y_1)$. Sviluppando, i due termini $x_1y_1$ si cancellano, e resta $x_1y_2-x_2y_1+x_2y_3-x_3y_2+x_3y_1-x_1y_3$, che è la somma dei tre lacci. La metà è l'area con segno. $\square$
+@ **The shoelace formula for the triangle.** With $P_1=(x_1,y_1)$ and so on, the determinant with columns $P_2-P_1$ and $P_3-P_1$ is $(x_2-x_1)(y_3-y_1)-(x_3-x_1)(y_2-y_1)$. Expanding, the two terms $x_1y_1$ cancel, and what remains is $x_1y_2-x_2y_1+x_2y_3-x_3y_2+x_3y_1-x_1y_3$, which is the sum of the three laces. Half of it is the signed area. $\square$
+**Dal triangolo al poligono.** Indichiamo con $\ell(P,Q)=x_Py_Q-x_Qy_P$ il laccio di un lato; vale $\ell(Q,P)=-\ell(P,Q)$. Ogni poligono semplice si può dividere, con una diagonale interna, in due poligoni con meno vertici. Se la formula vale per i due pezzi, percorsi entrambi in senso antiorario, la si ottiene per l'intero sommando: la diagonale compare due volte, percorsa nei due versi, e i suoi contributi $\ell(P,Q)$ ed $\ell(Q,P)$ si annullano. Si comincia dai triangoli, e l'induzione sul numero dei vertici conclude. $\square$
+@ **From the triangle to the polygon.** Let $\ell(P,Q)=x_Py_Q-x_Qy_P$ be the lace of a side; we have $\ell(Q,P)=-\ell(P,Q)$. Every simple polygon can be divided, by an internal diagonal, into two polygons with fewer vertices. If the formula holds for the two pieces, both walked anticlockwise, we obtain it for the whole by adding: the diagonal appears twice, walked in the two senses, and its contributions $\ell(P,Q)$ and $\ell(Q,P)$ cancel. We start from triangles, and induction on the number of vertices concludes. $\square$
+**La condizione per decifrare.** Se esiste $L$ intera con $LK\equiv I$ modulo $26$, passando ai determinanti $\det L\det K\equiv 1$: quindi $\det K$ ha un inverso modulo $26$, e un numero lo ha soltanto quando è primo con $26$. Viceversa, se $d\det K\equiv 1$, moltiplicando la matrice $d\begin{pmatrix}k_{22}&-k_{12}\\-k_{21}&k_{11}\end{pmatrix}$ per $K$ si trova $d\det K\,I\equiv I$. $\square$
+@ **The condition for deciphering.** If there is a whole matrix $L$ with $LK\equiv I$ modulo $26$, passing to determinants $\det L\det K\equiv 1$: so $\det K$ has an inverse modulo $26$, and a number has one only when it is coprime with $26$. Conversely, if $d\det K\equiv 1$, multiplying the matrix $d\begin{pmatrix}k_{22}&-k_{12}\\-k_{21}&k_{11}\end{pmatrix}$ by $K$ we find $d\det K\,I\equiv I$. $\square$
+
+# esempi
+::: esempio L'area di un campo ¦ The area of a field
+Un campo ha vertici, in decametri e in senso antiorario, $(1,1)$, $(7,2)$, $(8,6)$, $(4,8)$, $(2,5)$. Quanto è grande?
+@ A field has vertices, in decametres and anticlockwise, $(1,1)$, $(7,2)$, $(8,6)$, $(4,8)$, $(2,5)$. How large is it?
+**I lacci.** $1\cdot 2-7\cdot 1=-5$; $7\cdot 6-8\cdot 2=26$; $8\cdot 8-4\cdot 6=40$; $4\cdot 5-2\cdot 8=4$; $2\cdot 1-1\cdot 5=-3$.
+@ **The laces.** $1\cdot 2-7\cdot 1=-5$; $7\cdot 6-8\cdot 2=26$; $8\cdot 8-4\cdot 6=40$; $4\cdot 5-2\cdot 8=4$; $2\cdot 1-1\cdot 5=-3$.
+**La somma.** $-5+26+40+4-3=62$, quindi $S=31$ decametri quadrati, cioè $3100$ metri quadrati.
+@ **The sum.** $-5+26+40+4-3=62$, so $S=31$ square decametres, that is $3100$ square metres.
+**La lettura.** Due lacci sono negativi: corrispondono ai lati che, visti dall'origine, si percorrono in senso orario. Tolgono la zona fra l'origine e il campo, che gli altri tre avevano contato di troppo.
+@ **The reading.** Two laces are negative: they correspond to the sides that, seen from the origin, are walked clockwise. They remove the region between the origin and the field, which the other three had counted in excess.
+:::
+::: esempio Cifrare e decifrare una coppia ¦ Encrypting and decrypting a pair
+Con la chiave $K=\begin{pmatrix}3&3\\2&5\end{pmatrix}$ si cifra «NO», cioè $(13,14)$ con $\text{A}=0$.
+@ With the key $K=\begin{pmatrix}3&3\\2&5\end{pmatrix}$ we encrypt “NO”, that is $(13,14)$ with $\text{A}=0$.
+**Cifrare.** $K(13,14)=(39+42,\;26+70)=(81,96)$. I resti modulo $26$ sono $(3,18)$: si trasmette «DS».
+@ **Encrypting.** $K(13,14)=(39+42,\;26+70)=(81,96)$. The remainders modulo $26$ are $(3,18)$: we transmit “DS”.
+**La chiave inversa.** $\det K=9$, primo con $26$. Il suo inverso è $d=3$, perché $27=26+1$. Quindi $K^{-1}\equiv 3\begin{pmatrix}5&-3\\-2&3\end{pmatrix}=\begin{pmatrix}15&-9\\-6&9\end{pmatrix}\equiv\begin{pmatrix}15&17\\20&9\end{pmatrix}$.
+@ **The inverse key.** $\det K=9$, coprime with $26$. Its inverse is $d=3$, because $27=26+1$. Hence $K^{-1}\equiv 3\begin{pmatrix}5&-3\\-2&3\end{pmatrix}=\begin{pmatrix}15&-9\\-6&9\end{pmatrix}\equiv\begin{pmatrix}15&17\\20&9\end{pmatrix}$.
+**Decifrare.** $K^{-1}(3,18)=(45+306,\;60+162)=(351,222)$, con resti $(13,14)$: di nuovo «NO».
+@ **Decrypting.** $K^{-1}(3,18)=(45+306,\;60+162)=(351,222)$, with remainders $(13,14)$: “NO” again.
+:::
+::: esempio La faccia che guarda verso di noi ¦ The face that looks at us
+Un motore grafico registra i vertici di ogni triangolo in senso antiorario, visti da fuori. Sullo schermo un triangolo appare con vertici $(2,1)$, $(3,5)$, $(6,2)$ in quest'ordine. Va disegnato?
+@ A graphics engine records the vertices of every triangle anticlockwise, as seen from outside. On the screen a triangle appears with vertices $(2,1)$, $(3,5)$, $(6,2)$ in this order. Should it be drawn?
+**Il determinante.** I lati sono $(1,4)$ e $(4,1)$: $1\cdot 1-4\cdot 4=-15$.
+@ **The determinant.** The sides are $(1,4)$ and $(4,1)$: $1\cdot 1-4\cdot 4=-15$.
+**La decisione.** Il segno è negativo: sullo schermo il percorso è orario, quindi si sta guardando il triangolo da dietro. Appartiene al lato nascosto dell'oggetto e si può saltare. In un solido chiuso questo controllo risparmia circa metà del lavoro.
+@ **The decision.** The sign is negative: on the screen the walk is clockwise, so we are looking at the triangle from behind. It belongs to the hidden side of the object and can be skipped. In a closed solid this check saves about half of the work.
+:::
+```python Area di un poligono e cifrario di Hill ¦ Area of a polygon and Hill cipher
+def area(P):
+    ⟦lacci¦laces⟧ = (a[0] * b[1] - b[0] * a[1] for a, b in zip(P, P[1:] + P[:1]))
+    return sum(⟦lacci¦laces⟧) / 2
+
+⟦campo¦field⟧ = [(1, 1), (7, 2), (8, 6), (4, 8), (2, 5)]
+print(area(⟦campo¦field⟧), area(⟦campo¦field⟧[::-1]))
+
+def hill(⟦testo¦text⟧, K):
+    v = [ord(c) - 65 for c in ⟦testo¦text⟧]
+    ⟦uscita¦output⟧ = []
+    for x, y in zip(v[::2], v[1::2]):
+        ⟦uscita¦output⟧ += [(r[0] * x + r[1] * y) % 26 for r in K]
+    return "".join(chr(n + 65) for n in ⟦uscita¦output⟧)
+
+def ⟦inversa¦inverse⟧(K):
+    (a, b), (c, d) = K
+    e = pow(a * d - b * c, -1, 26)          # ⟦errore se il determinante non è primo con 26¦error if the determinant is not coprime with 26⟧
+    return [[e * d % 26, -e * b % 26], [-e * c % 26, e * a % 26]]
+
+K = [[3, 3], [2, 5]]
+c = hill("⟦NOTTESERENA¦QUIETNIGHTS⟧X", K)
+print(c, hill(c, ⟦inversa¦inverse⟧(K)))
+>>> uscita
+31.0 -31.0
+⟦DSKDOULPZVRL NOTTESERENAX¦ECKKSZQUAFTV QUIETNIGHTSX⟧
+```
+
+# errori
+::: errore Elencare i vertici in disordine ¦ Listing the vertices out of order
+La formula dei lacci segue il bordo. Scambiando due vertici consecutivi del campo si ottiene un percorso che si incrocia, e il numero che esce non è l'area di alcuna figura riconoscibile.
+@ The shoelace formula follows the edge. Swapping two consecutive vertices of the field gives a walk that crosses itself, and the number that comes out is not the area of any recognisable figure.
+:::
+::: errore Dimenticare la metà o il sesto ¦ Forgetting the half or the sixth
+Il determinante misura parallelogrammi e parallelepipedi. Un triangolo è la metà del suo parallelogramma, un tetraedro un sesto del suo parallelepipedo.
+@ The determinant measures parallelograms and parallelepipeds. A triangle is half of its parallelogram, a tetrahedron one sixth of its parallelepiped.
+:::
+::: errore Credere sicuro il cifrario di Hill ¦ Believing the Hill cipher to be secure
+Chi conosce qualche coppia di testo in chiaro insieme alla sua versione cifrata ricava $K$ risolvendo un sistema lineare. La linearità, che rende comodo il calcolo, qui è il punto debole: i cifrari moderni inseriscono apposta passaggi che lineari non sono.
+@ Whoever knows a few pairs of plain text together with their encrypted version recovers $K$ by solving a linear system. Linearity, which makes the calculation convenient, is here the weak point: modern ciphers deliberately insert steps that are not linear.
+:::
+
+# esercizi
+::: esercizio Un triangolo ¦ A triangle [base]
+Trova l'area del triangolo di vertici $(1,2)$, $(5,3)$, $(3,7)$ e il verso in cui è percorso.
+@ Find the area of the triangle with vertices $(1,2)$, $(5,3)$, $(3,7)$ and the sense in which it is walked.
+>>> soluzione
+**I lati.** Dal primo vertice: $(4,1)$ e $(2,5)$.
+@ **The sides.** From the first vertex: $(4,1)$ and $(2,5)$.
+---
+**Il determinante.** $4\cdot 5-2\cdot 1=18$.
+@ **The determinant.** $4\cdot 5-2\cdot 1=18$.
+---
+**Il risultato.** Area $9$, percorso antiorario.
+@ **The result.** Area $9$, anticlockwise walk.
+:::
+::: esercizio Tre punti in fila ¦ Three points in a row [base]
+Per quale $k$ i punti $(1,1)$, $(4,3)$, $(10,k)$ sono allineati?
+@ For which $k$ are the points $(1,1)$, $(4,3)$, $(10,k)$ aligned?
+>>> soluzione
+**Il determinante.** Con colonne $(3,2)$ e $(9,k-1)$: $3(k-1)-18$.
+@ **The determinant.** With columns $(3,2)$ and $(9,k-1)$: $3(k-1)-18$.
+---
+**La condizione.** Si annulla quando $k-1=6$, cioè $k=7$. Infatti da un punto all'altro si sale di $2$ ogni $3$.
+@ **The condition.** It vanishes when $k-1=6$, that is $k=7$. Indeed from one point to the next we rise by $2$ every $3$.
+:::
+::: esercizio Il volume di un tetraedro ¦ The volume of a tetrahedron [medio]
+Calcola il volume del tetraedro di vertici $(0,0,0)$, $(2,1,0)$, $(0,3,1)$, $(1,0,4)$.
+@ Calculate the volume of the tetrahedron with vertices $(0,0,0)$, $(2,1,0)$, $(0,3,1)$, $(1,0,4)$.
+>>> soluzione
+**La matrice.** Gli spigoli dall'origine, in riga: $(2,1,0)$, $(0,3,1)$, $(1,0,4)$.
+@ **The matrix.** The edges from the origin, as rows: $(2,1,0)$, $(0,3,1)$, $(1,0,4)$.
+---
+**Il determinante.** Lungo la prima riga: $2(12-0)-1(0-1)+0=25$.
+@ **The determinant.** Along the first row: $2(12-0)-1(0-1)+0=25$.
+---
+**Il volume.** Un sesto: $\tfrac{25}{6}\approx 4{,}17$.
+@ **The volume.** One sixth: $\tfrac{25}{6}\approx 4.17$.
+:::
+::: esercizio Chiavi buone e chiavi cattive ¦ Good keys and bad keys [medio]
+Quali di queste matrici possono servire da chiave per il cifrario di Hill con $26$ lettere: $\begin{pmatrix}2&1\\3&4\end{pmatrix}$, $\begin{pmatrix}1&2\\3&1\end{pmatrix}$, $\begin{pmatrix}5&2\\1&3\end{pmatrix}$, $\begin{pmatrix}4&2\\3&5\end{pmatrix}$?
+@ Which of these matrices can serve as a key for the Hill cipher with $26$ letters: $\begin{pmatrix}2&1\\3&4\end{pmatrix}$, $\begin{pmatrix}1&2\\3&1\end{pmatrix}$, $\begin{pmatrix}5&2\\1&3\end{pmatrix}$, $\begin{pmatrix}4&2\\3&5\end{pmatrix}$?
+>>> soluzione
+**I determinanti.** $5$, $-5$, $13$, $14$.
+@ **The determinants.** $5$, $-5$, $13$, $14$.
+---
+**Il controllo.** $5$ e $-5$ sono primi con $26$. $13$ divide $26$, e $14$ è pari.
+@ **The check.** $5$ and $-5$ are coprime with $26$. $13$ divides $26$, and $14$ is even.
+---
+**La conclusione.** Le prime due vanno bene. Con le altre due testi diversi darebbero la stessa cifra, benché come matrici di numeri reali siano entrambe invertibili.
+@ **The conclusion.** The first two are fine. With the other two, different texts would give the same encryption, although as matrices of real numbers both are invertible.
+:::
+::: esercizio Ricavare la chiave ¦ Recovering the key [avanzato]
+Un messaggio cifrato con Hill manda $(1,0)$ in $(7,2)$ e $(3,1)$ in $(0,11)$, modulo $26$. Trova la chiave e controlla che si possa decifrare.
+@ A message encrypted with Hill sends $(1,0)$ to $(7,2)$ and $(3,1)$ to $(0,11)$, modulo $26$. Find the key and check that it can be deciphered.
+>>> soluzione
+**La prima colonna.** $K(1,0)$ è la prima colonna: $(7,2)$.
+@ **The first column.** $K(1,0)$ is the first column: $(7,2)$.
+---
+**La seconda.** $K(0,1)=K(3,1)-3K(1,0)=(0,11)-(21,6)=(-21,5)\equiv(5,5)$.
+@ **The second.** $K(0,1)=K(3,1)-3K(1,0)=(0,11)-(21,6)=(-21,5)\equiv(5,5)$.
+---
+**La chiave.** $K=\begin{pmatrix}7&5\\2&5\end{pmatrix}$, con determinante $35-10=25\equiv-1$.
+@ **The key.** $K=\begin{pmatrix}7&5\\2&5\end{pmatrix}$, with determinant $35-10=25\equiv-1$.
+---
+**Il controllo.** $-1$ è primo con $26$ ed è l'inverso di se stesso: la chiave è valida. Due coppie note sono bastate per scoprirla tutta.
+@ **The check.** $-1$ is coprime with $26$ and is its own inverse: the key is valid. Two known pairs were enough to discover all of it.
+:::
+
+# domande
+::: domanda Un'area negativa ¦ A negative area
+La formula dei lacci applicata a un poligono semplice dà $-12$. Che cosa significa?
+@ The shoelace formula applied to a simple polygon gives $-12$. What does it mean?
+( ) Uno dei vertici è stato letto male. | Il segno dipende dal verso in cui sono elencati i vertici, e un poligono letto bene può darlo negativo.
+@ One of the vertices was misread. | The sign depends on the sense in which the vertices are listed, and a polygon read correctly can give a negative one.
+(x) L'area è $12$ e i vertici sono in senso orario. | Leggendoli al contrario ogni laccio cambia segno e si ottiene $+12$.
+@ The area is $12$ and the vertices are clockwise. | Reading them backwards every lace changes sign and we get $+12$.
+( ) L'origine è fuori dal poligono. | La posizione dell'origine è indifferente: i contributi esterni si cancellano comunque.
+@ The origin is outside the polygon. | The position of the origin is irrelevant: the outer contributions cancel anyway.
+:::
+::: domanda Una trasformazione dell'area ¦ A transformation of the area
+Una figura di area $6$ viene trasformata con una matrice di determinante $-\tfrac12$. Che cosa si ottiene?
+@ A figure of area $6$ is transformed with a matrix of determinant $-\tfrac12$. What do we get?
+( ) Una figura di area $5{,}5$. | Il determinante moltiplica le aree, quindi la differenza non c'entra.
+@ A figure of area $5.5$. | The determinant multiplies areas, so subtraction has nothing to do with it.
+( ) Una figura di area $12$, ribaltata. | Dimezzare e raddoppiare sono azioni opposte: qui il fattore è $\tfrac12$.
+@ A figure of area $12$, flipped. | Halving and doubling are opposite actions: here the factor is $\tfrac12$.
+(x) Una figura di area $3$, ribaltata. | L'area si moltiplica per $\left|-\tfrac12\right|$, e il segno meno indica lo specchio.
+@ A figure of area $3$, flipped. | The area is multiplied by $\left|-\tfrac12\right|$, and the minus sign indicates the mirror.
+:::
+::: domanda Due aritmetiche ¦ Two arithmetics
+Una matrice intera ha determinante $2$. Quale affermazione è corretta?
+@ A whole matrix has determinant $2$. Which statement is correct?
+(x) Ha un'inversa con numeri reali e nessuna modulo $26$. | $2$ è diverso da zero, e però ha un divisore in comune con $26$.
+@ It has an inverse with real numbers and none modulo $26$. | $2$ is different from zero, yet it shares a divisor with $26$.
+( ) Ha un'inversa in entrambi i casi. | Modulo $26$ i multipli di $2$ sono tutti pari, e nessuno è congruo a $1$.
+@ It has an inverse in both cases. | Modulo $26$ the multiples of $2$ are all even, and none is congruent to $1$.
+( ) È priva di inversa in entrambi i casi. | Con i numeri reali basta un determinante diverso da zero.
+@ It has no inverse in either case. | With real numbers a non-zero determinant is enough.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Il valore assoluto del determinante misura aree e volumi, il segno l'orientamento.
+@ The absolute value of the determinant measures areas and volumes, the sign measures orientation.
+- L'area di un poligono si ottiene sommando i lacci lungo il bordo e dividendo per due.
+@ The area of a polygon is obtained by adding the laces along the edge and dividing by two.
+- Un determinante nullo riconosce punti allineati e punti complanari.
+@ A zero determinant recognises aligned points and coplanar points.
+- Con i resti modulo $26$ l'inversa esiste quando il determinante è primo con $26$.
+@ With remainders modulo $26$ the inverse exists when the determinant is coprime with $26$.
+- Un cifrario lineare si rompe risolvendo un sistema lineare.
+@ A linear cipher is broken by solving a linear system.
+:::
+**Prima di questa lezione**: [Calcolare un determinante e un'inversa](unit:matrici-e-determinanti-3).
+@ **Before this lesson**: [Calculating a determinant and an inverse](unit:matrici-e-determinanti-3).
+**Dopo questa lezione**: [Quante direzioni servono](unit:spazi-basi-e-dimensione-1), sulle direzioni che bastano per raggiungere ogni punto.
+@ **After this lesson**: [How many directions are needed](unit:spazi-basi-e-dimensione-1), on the directions that are enough to reach every point.
+**Per approfondire**: L. S. Hill, «Cryptography in an Algebraic Alphabet», *The American Mathematical Monthly*, 1929; J. O'Rourke, *Computational Geometry in C*, il primo capitolo.
+@ **Further reading**: L. S. Hill, “Cryptography in an Algebraic Alphabet”, *The American Mathematical Monthly*, 1929; J. O'Rourke, *Computational Geometry in C*, the first chapter.

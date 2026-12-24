@@ -1,0 +1,292 @@
+unit: variabili-congiunte-3
+titolo: Sommare, prevedere, condizionare ¦ Adding, predicting, conditioning
+sottotitolo: Tre strumenti per fare i conti quando le variabili sono più di una ¦ Three tools for calculating when there is more than one variable
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema L'incasso di domani ¦ Tomorrow's takings
+In un negozio entrano in media quaranta clienti al giorno, qualche volta venticinque e qualche volta cinquantacinque. Ognuno spende in media quindici euro, con grandi differenze. Quanto si incasserà domani, e con quale incertezza?
+@ Forty customers a day enter a shop on average, sometimes twenty-five and sometimes fifty-five. Each spends fifteen euros on average, with large differences. How much will be taken tomorrow, and with what uncertainty?
+:::
+Il caso agisce due volte, sul numero dei clienti e sulla spesa di ciascuno. Per la media l'intuito basta: quaranta per quindici. Per l'incertezza serve un metodo che separi le due sorgenti e le ricomponga. Lo stesso metodo calcola l'usura di un ponte, i risarcimenti di un'assicurazione, l'energia depositata da un fascio di particelle. La lezione raccoglie tre strumenti: la somma di variabili legate, la previsione con una retta, il conto a tappe.
+@ Chance acts twice, on the number of customers and on what each spends. For the mean intuition is enough: forty times fifteen. For the uncertainty we need a method that separates the two sources and puts them together again. The same method calculates the wear of a bridge, the claims of an insurance company, the energy deposited by a beam of particles. The lesson collects three tools: the sum of linked variables, prediction with a straight line, the calculation in stages.
+
+# idea
+::: idea Fingere di sapere, poi fare la media ¦ Pretending to know, then averaging
+Quando un problema dipende da due incertezze, si finge di conoscerne una. Con il numero dei clienti fissato, l'incasso è una somma ordinaria e il conto è facile. Il risultato dipende dal numero supposto. A quel punto si fa la media su tutti i numeri possibili, ciascuno con la sua probabilità.
+@ When a problem depends on two uncertainties, we pretend to know one of them. With the number of customers fixed, the takings are an ordinary sum and the calculation is easy. The result depends on the number supposed. At that point we average over all the possible numbers, each with its probability.
+:::
+Un cuoco che prepara la spesa ragiona così. Per ogni ospite servono due patate, a volte tre. Prima calcola quante ne servirebbero per dieci, per quindici, per venti ospiti, poi si chiede quanti verranno.
+@ A cook preparing the shopping reasons like this. Every guest needs two potatoes, sometimes three. First they work out how many would be needed for ten, for fifteen, for twenty guests, then they ask how many will come.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Per la media basta concatenare i due conti. Per l'incertezza le tappe sono due, e dimenticarne una è l'errore più frequente.
+@ For the mean it is enough to chain the two calculations. For the uncertainty there are two stages, and forgetting one is the most frequent mistake.
+- Il cuoco suppone che un ospite in più mangi come gli altri. Se quando c'è folla tutti spendono meno, il conto condizionato deve tenerne conto.
+@ The cook assumes that one more guest eats like the others. If when it is crowded everyone spends less, the conditional calculation must take this into account.
+
+# esperimento
+::: previsione Dove sta l'incertezza ¦ Where the uncertainty lies
+I clienti sono di Poisson con media $40$; ogni spesa ha media $15$ euro e deviazione $20$. Da dove viene la maggior parte della varianza dell'incasso?
+@ The customers are Poisson with mean $40$; each purchase has mean $15$ euros and standard deviation $20$. Where does most of the variance of the takings come from?
+( ) Dal numero dei clienti, quasi per intero.
+@ From the number of customers, almost entirely.
+(x) Dalle spese diverse, per circa due terzi.
+@ From the different purchases, for about two thirds.
+( ) Metà e metà, sempre.
+@ Half and half, always.
+( ) Le due sorgenti si annullano.
+@ The two sources cancel out.
+>>> esito
+Con $40$ clienti fissi la varianza sarebbe $40\cdot 20^2=16\,000$. Il numero variabile aggiunge $40\cdot 15^2=9000$. In tutto $25\,000$: due terzi circa vengono dalle spese, e la deviazione standard è $158$ euro su un incasso medio di $600$.
+@ With $40$ fixed customers the variance would be $40\cdot 20^2=16\,000$. The variable number adds $40\cdot 15^2=9000$. In all $25\,000$: about two thirds come from the purchases, and the standard deviation is $158$ euros on mean takings of $600$.
+:::
+::: laboratorio congiunte
+{"vista":"nuvola","rho":-0.6,"taglio":1.5}
+---
+Immagina che $X$ sia la temperatura e $Y$ il consumo di gas, entrambi in deviazioni standard. Muovi la striscia da sinistra a destra: il suo centro percorre la retta verde. Quanto vale la pendenza della retta? E cambia la lunghezza della barra?
+@ Imagine that $X$ is the temperature and $Y$ the gas consumption, both in standard deviations. Move the strip from left to right: its centre runs along the green line. What is the slope of the line? And does the length of the bar change?
+:::
+Il centro della striscia sta in $-0{,}6\,x$: con $x=1{,}5$ il consumo previsto è $0{,}9$ deviazioni sotto la media. La barra è lunga $0{,}8$ in ogni posizione, perché $\sqrt{1-0{,}36}=0{,}8$. In una nuvola normale la previsione è quindi una retta con errore costante, e bastano cinque numeri a descrivere tutto: due medie, due deviazioni e la correlazione. Tornando alle unità vere, la pendenza $-0{,}6$ va moltiplicata per $\tfrac{\sigma_Y}{\sigma_X}$.
+@ The centre of the strip is at $-0.6\,x$: with $x=1.5$ the predicted consumption is $0.9$ standard deviations below the mean. The bar has length $0.8$ in every position, because $\sqrt{1-0.36}=0.8$. In a normal cloud the prediction is therefore a line with constant error, and five numbers are enough to describe everything: two means, two standard deviations and the correlation. Going back to the true units, the slope $-0.6$ must be multiplied by $\tfrac{\sigma_Y}{\sigma_X}$.
+
+# formalismo
+::: definizione Media condizionata ¦ Conditional expectation
+$E(Y\mid X=x)=\sum_y y\,p(y\mid x)$, oppure $\int y\,f(y\mid x)\,dy$. Al variare di $x$ è una funzione; valutata in $X$ è una nuova variabile aleatoria, $E(Y\mid X)$.
+@ $E(Y\mid X=x)=\sum_y y\,p(y\mid x)$, or $\int y\,f(y\mid x)\,dy$. As $x$ varies it is a function; evaluated at $X$ it is a new random variable, $E(Y\mid X)$.
+:::
+::: legge Media e varianza a tappe ¦ Mean and variance in stages
+$E(Y)=E\big(E(Y\mid X)\big)$ e $\operatorname{Var}(Y)=E\big(\operatorname{Var}(Y\mid X)\big)+\operatorname{Var}\big(E(Y\mid X)\big)$.
+@ $E(Y)=E\big(E(Y\mid X)\big)$ and $\operatorname{Var}(Y)=E\big(\operatorname{Var}(Y\mid X)\big)+\operatorname{Var}\big(E(Y\mid X)\big)$.
+:::
+Il primo termine della varianza è l'incertezza media che resta quando $X$ è noto; il secondo è quella dovuta al fatto che $X$ è ignoto.
+@ The first term of the variance is the mean uncertainty that remains when $X$ is known; the second is that due to $X$ being unknown.
+::: lettura Una somma con un numero di termini a caso ¦ A sum with a random number of terms
+{{fig:tappe}}
+---
+$$\operatorname{Var}(S)=\parte{d}{E(N)\,\sigma^2}+\parte{f}{\operatorname{Var}(N)\,\mu^2}$$
+[d] $E(N)\,\sigma^2$ : dentro ogni colonna: le spese variano anche a clienti fissati
+@ inside each column: purchases vary even with the customers fixed
+[f] $\operatorname{Var}(N)\,\mu^2$ : fra una colonna e l'altra: i clienti cambiano da un giorno all'altro
+@ between one column and another: the customers change from day to day
+:::
+Le due formule valgono per ogni coppia, discreta o continua, legata in qualunque modo. Il guadagno pratico sta nella scelta della variabile da fissare: si prende quella che, una volta nota, rende ordinario il resto del problema. Nel negozio è il numero dei clienti, in una coda è il numero di persone davanti, in un gioco è l'esito della prima mossa.
+@ The two formulas hold for any pair, discrete or continuous, linked in any way. The practical gain lies in the choice of the variable to fix: we take the one which, once known, makes the rest of the problem ordinary. In the shop it is the number of customers, in a queue the number of people ahead, in a game the outcome of the first move.
+::: legge La retta che prevede meglio ¦ The line that predicts best
+Fra tutte le rette, quella che rende minimo l'errore quadratico medio $E\big((Y-a-bX)^2\big)$ è $\hat Y=E(Y)+\rho\,\dfrac{\sigma_Y}{\sigma_X}\,(X-E(X))$, con errore $\sigma_Y^2(1-\rho^2)$. Se la coppia è normale, è anche la migliore fra tutte le funzioni.
+@ Among all lines, the one that minimises the mean squared error $E\big((Y-a-bX)^2\big)$ is $\hat Y=E(Y)+\rho\,\dfrac{\sigma_Y}{\sigma_X}\,(X-E(X))$, with error $\sigma_Y^2(1-\rho^2)$. If the pair is normal, it is also the best among all functions.
+:::
+Per la legge della somma di due variabili indipendenti si percorrono tutti i modi di ottenere lo stesso totale: $P(X+Y=s)=\sum_xp_X(x)\,p_Y(s-x)$, e nel caso continuo $f_{X+Y}(s)=\int f_X(x)\,f_Y(s-x)\,dx$. L'operazione si chiama **convoluzione**.
+@ For the distribution of the sum of two independent variables we go through all the ways of obtaining the same total: $P(X+Y=s)=\sum_xp_X(x)\,p_Y(s-x)$, and in the continuous case $f_{X+Y}(s)=\int f_X(x)\,f_Y(s-x)\,dx$. The operation is called **convolution**.
+| Si cerca | Strumento |
+@ | We want | Tool |
+|---|---|
+| media di una somma | linearità, senza ipotesi |
+@ | mean of a sum | linearity, with no assumptions |
+| varianza di una somma | varianze più due volte le covarianze |
+@ | variance of a sum | variances plus twice the covariances |
+| legge di una somma | convoluzione, con indipendenza |
+@ | distribution of a sum | convolution, with independence |
+| quantità che dipende da un'altra incerta | condizionare, poi mediare |
+@ | quantity that depends on another uncertain one | condition, then average |
+::: approfondimento Il triangolo dei due dadi ¦ The triangle of the two dice
+La somma di due dadi ha un profilo a triangolo, da due a dodici con il massimo a sette: è la convoluzione di due rettangoli. Aggiungendo un terzo dado il profilo si arrotonda, con dieci è una campana quasi perfetta. Ogni convoluzione smussa gli angoli, e questa è una prima spiegazione della normale, che le convoluzioni lasciano di forma invariata. La stessa operazione sfoca una fotografia, dove ogni punto viene distribuito sui vicini, e riverbera un suono in una cattedrale. Nelle reti neurali che analizzano le immagini i pesi della convoluzione si imparano dai dati, e il nome del metodo è rimasto quello.
+@ The sum of two dice has a triangular profile, from two to twelve with its peak at seven: it is the convolution of two rectangles. Adding a third die the profile rounds off, with ten it is an almost perfect bell. Every convolution smooths the corners, and this is a first explanation of the normal, whose shape convolutions leave unchanged. The same operation blurs a photograph, where every point is spread over its neighbours, and makes a sound reverberate in a cathedral. In the neural networks that analyse images the weights of the convolution are learned from the data, and the name of the method has stayed the same.
+:::
+
+# dimostrazione
+**La varianza a tappe.** Sia $M=E(Y\mid X)$. Dalla media a tappe, $E(Y^2)=E\big(E(Y^2\mid X)\big)=E\big(\operatorname{Var}(Y\mid X)+M^2\big)$. Sottraendo $E(Y)^2=E(M)^2$ resta $E\big(\operatorname{Var}(Y\mid X)\big)+E(M^2)-E(M)^2$, e gli ultimi due termini sono $\operatorname{Var}(M)$. $\square$
+@ **The variance in stages.** Let $M=E(Y\mid X)$. From the mean in stages, $E(Y^2)=E\big(E(Y^2\mid X)\big)=E\big(\operatorname{Var}(Y\mid X)+M^2\big)$. Subtracting $E(Y)^2=E(M)^2$ leaves $E\big(\operatorname{Var}(Y\mid X)\big)+E(M^2)-E(M)^2$, and the last two terms are $\operatorname{Var}(M)$. $\square$
+**La somma casuale.** Sia $S=X_1+\dots+X_N$ con termini indipendenti fra loro e da $N$, di media $\mu$ e varianza $\sigma^2$. Dato $N=n$, la media è $n\mu$ e la varianza $n\sigma^2$. Quindi $E(S)=E(N)\mu$ e $\operatorname{Var}(S)=E(N)\sigma^2+\operatorname{Var}(N)\mu^2$. $\square$
+@ **The random sum.** Let $S=X_1+\dots+X_N$ with terms independent of one another and of $N$, with mean $\mu$ and variance $\sigma^2$. Given $N=n$, the mean is $n\mu$ and the variance $n\sigma^2$. Hence $E(S)=E(N)\mu$ and $\operatorname{Var}(S)=E(N)\sigma^2+\operatorname{Var}(N)\mu^2$. $\square$
+**La retta.** Con variabili centrate l'errore è $E((Y-bX)^2)=\sigma_Y^2-2b\operatorname{Cov}(X,Y)+b^2\sigma_X^2$, una parabola in $b$ con minimo in $b=\tfrac{\operatorname{Cov}(X,Y)}{\sigma_X^2}=\rho\tfrac{\sigma_Y}{\sigma_X}$. Sostituendo, il minimo vale $\sigma_Y^2-\rho^2\sigma_Y^2$. $\square$
+@ **The line.** With centred variables the error is $E((Y-bX)^2)=\sigma_Y^2-2b\operatorname{Cov}(X,Y)+b^2\sigma_X^2$, a parabola in $b$ with its minimum at $b=\tfrac{\operatorname{Cov}(X,Y)}{\sigma_X^2}=\rho\tfrac{\sigma_Y}{\sigma_X}$. Substituting, the minimum equals $\sigma_Y^2-\rho^2\sigma_Y^2$. $\square$
+
+# esempi
+::: esempio Il negozio, per intero ¦ The shop, in full
+Clienti di Poisson con media $40$, spesa di media $15$ e deviazione $20$. Quanto è probabile incassare meno di $300$ euro, se l'incasso è circa normale?
+@ Customers Poisson with mean $40$, purchases with mean $15$ and standard deviation $20$. How likely are takings below $300$ euros, if the takings are roughly normal?
+**La media.** $40\cdot 15=600$.
+@ **The mean.** $40\cdot 15=600$.
+**La varianza.** $40\cdot 400+40\cdot 225=25\,000$; $\sigma\approx 158$.
+@ **The variance.** $40\cdot 400+40\cdot 225=25\,000$; $\sigma\approx 158$.
+**La probabilità.** $z=\tfrac{300-600}{158}\approx -1{,}90$, e $\Phi(-1{,}90)\approx 0{,}029$: un giorno su trentacinque.
+@ **The probability.** $z=\tfrac{300-600}{158}\approx -1.90$, and $\Phi(-1.90)\approx 0.029$: one day in thirty-five.
+:::
+::: esempio Una previsione in unità vere ¦ A prediction in true units
+In un gruppo la statura ha media $175$ cm e deviazione $7$; il peso ha media $72$ kg e deviazione $10$; la correlazione è $0{,}5$. Quale peso si prevede per una persona di $189$ cm?
+@ In a group height has mean $175$ cm and standard deviation $7$; weight has mean $72$ kg and standard deviation $10$; the correlation is $0.5$. What weight is predicted for a person of $189$ cm?
+**La pendenza.** $0{,}5\cdot\tfrac{10}7\approx 0{,}714$ kg per centimetro.
+@ **The slope.** $0.5\cdot\tfrac{10}7\approx 0.714$ kg per centimetre.
+**La previsione.** $72+0{,}714\cdot 14=82$ kg, con deviazione $10\sqrt{0{,}75}\approx 8{,}7$ kg.
+@ **The prediction.** $72+0.714\cdot 14=82$ kg, with standard deviation $10\sqrt{0.75}\approx 8.7$ kg.
+**Al contrario.** Per una persona di $82$ kg si prevedono $175+0{,}5\cdot 0{,}7\cdot 10=178{,}5$ cm. Le due rette sono diverse, perché rispondono a domande diverse.
+@ **In reverse.** For a person of $82$ kg we predict $175+0.5\cdot 0.7\cdot 10=178.5$ cm. The two lines are different, because they answer different questions.
+:::
+::: esempio La somma di due uniformi ¦ The sum of two uniforms
+$X$ e $Y$ sono uniformi fra $0$ e $1$, indipendenti. Trovare la densità di $S=X+Y$ e $P(S\le 0{,}5)$.
+@ $X$ and $Y$ are uniform between $0$ and $1$, independent. Find the density of $S=X+Y$ and $P(S\le 0.5)$.
+**La convoluzione.** Per $s\le 1$, $x$ può andare da $0$ a $s$: $f(s)=s$. Per $s$ fra $1$ e $2$, $x$ va da $s-1$ a $1$: $f(s)=2-s$.
+@ **The convolution.** For $s\le 1$, $x$ can go from $0$ to $s$: $f(s)=s$. For $s$ between $1$ and $2$, $x$ goes from $s-1$ to $1$: $f(s)=2-s$.
+**La forma.** Un triangolo con il vertice in $1$, come per i due dadi.
+@ **The shape.** A triangle with its vertex at $1$, as for the two dice.
+**La probabilità.** $\tfrac{0{,}5^2}2=0{,}125$, l'area del triangolo sotto la retta $x+y=0{,}5$ nel quadrato.
+@ **The probability.** $\tfrac{0.5^2}2=0.125$, the area of the triangle under the line $x+y=0.5$ in the square.
+:::
+Il programma simula ventimila giornate del negozio e scompone la varianza nelle due parti.
+@ The program simulates twenty thousand days of the shop and splits the variance into the two parts.
+```python L'incasso, simulato ¦ The takings, simulated
+import random
+from math import exp
+
+def poisson(m):
+    k, p, ⟦limite¦limit⟧ = 0, random.random(), exp(-m)
+    while p > ⟦limite¦limit⟧:
+        k, p = k + 1, p * random.random()
+    return k
+
+random.seed(2)
+⟦giorni¦days⟧ = []
+for _ in range(20_000):
+    n = poisson(40)
+    # ⟦ogni spesa: 5 euro, oppure 55 una volta su cinque (media 15, varianza 400)¦every purchase: 5 euros, or 55 one time in five (mean 15, variance 400)⟧
+    ⟦giorni¦days⟧.append(sum(5 if random.random() < 0.8 else 55 for _ in range(n)))
+
+m = sum(⟦giorni¦days⟧) / len(⟦giorni¦days⟧)
+v = sum((x - m) ** 2 for x in ⟦giorni¦days⟧) / len(⟦giorni¦days⟧)
+print("⟦media¦mean⟧", round(m, -1), " ⟦deviazione¦deviation⟧", round(v ** 0.5, -1))
+print("⟦formula:¦formula:⟧", 40 * 15, round((40 * 400 + 40 * 225) ** 0.5, -1))
+print("⟦sotto 300 euro:¦below 300 euros:⟧", round(sum(x < 300 for x in ⟦giorni¦days⟧) / len(⟦giorni¦days⟧), 2))
+>>> uscita
+⟦media 600.0  deviazione 160.0¦mean 600.0  deviation 160.0⟧
+formula: 600 160.0
+⟦sotto 300 euro: 0.02¦below 300 euros: 0.02⟧
+```
+La media e la deviazione tornano. Sotto i trecento euro la simulazione trova circa due giorni su cento, la campana ne prevedeva quasi tre: con acquisti tanto diversi la distribuzione è un po' asimmetrica, e la coda a sinistra è più corta.
+@ The mean and the standard deviation agree. Below three hundred euros the simulation finds about two days in a hundred, the bell predicted almost three: with such different purchases the distribution is slightly asymmetric, and the tail on the left is shorter.
+
+# errori
+::: errore Trattare il numero dei termini come fisso ¦ Treating the number of terms as fixed
+$\operatorname{Var}(S)=E(N)\sigma^2$ dimentica che anche $N$ varia. Nel negozio darebbe una deviazione di $126$ euro al posto di $158$.
+@ $\operatorname{Var}(S)=E(N)\sigma^2$ forgets that $N$ varies too. In the shop it would give a standard deviation of $126$ euros instead of $158$.
+:::
+::: errore Rovesciare la retta di previsione ¦ Inverting the prediction line
+Risolvere $\hat y=a+bx$ rispetto a $x$ per prevedere $X$ da $Y$ dà una retta troppo ripida. Si scambiano i ruoli nella formula, e la pendenza diventa $\rho\tfrac{\sigma_X}{\sigma_Y}$.
+@ Solving $\hat y=a+bx$ for $x$ to predict $X$ from $Y$ gives a line that is too steep. We swap the roles in the formula, and the slope becomes $\rho\tfrac{\sigma_X}{\sigma_Y}$.
+:::
+::: errore Sommare le densità per avere la densità della somma ¦ Adding the densities to get the density of the sum
+$f_X+f_Y$ ha area due e descrive un'altra cosa. La densità di $X+Y$ è la convoluzione.
+@ $f_X+f_Y$ has area two and describes something else. The density of $X+Y$ is the convolution.
+:::
+
+# esercizi
+::: esercizio Tre dadi e una moneta ¦ Three dice and a coin [base]
+Si lancia una moneta: con testa si lanciano tre dadi, con croce uno solo. Quanto vale in media il punteggio totale?
+@ A coin is tossed: with heads three dice are thrown, with tails only one. What is the mean total score?
+>>> soluzione
+**Le due tappe.** Con testa $10{,}5$, con croce $3{,}5$.
+@ **The two stages.** With heads $10.5$, with tails $3.5$.
+---
+**La media.** $\tfrac{10{,}5+3{,}5}2=7$, cioè due dadi in media per $3{,}5$.
+@ **The mean.** $\tfrac{10.5+3.5}2=7$, that is two dice on average times $3.5$.
+:::
+::: esercizio Prevedere con una retta ¦ Predicting with a line [base]
+$E(X)=10$, $\sigma_X=2$, $E(Y)=50$, $\sigma_Y=8$, $\rho=0{,}75$. Scrivi la retta di previsione di $Y$ e l'errore tipico. Quanto si prevede per $X=14$?
+@ $E(X)=10$, $\sigma_X=2$, $E(Y)=50$, $\sigma_Y=8$, $\rho=0.75$. Write the prediction line for $Y$ and the typical error. What is predicted for $X=14$?
+>>> soluzione
+**La retta.** Pendenza $0{,}75\cdot\tfrac82=3$: $\hat Y=50+3(X-10)$.
+@ **The line.** Slope $0.75\cdot\tfrac82=3$: $\hat Y=50+3(X-10)$.
+---
+**La previsione.** $62$, con errore $8\sqrt{1-0{,}5625}\approx 5{,}3$.
+@ **The prediction.** $62$, with error $8\sqrt{1-0.5625}\approx 5.3$.
+:::
+::: esercizio Un numero di guasti incerto ¦ An uncertain number of failures [medio]
+In un mese i guasti sono di Poisson con media $5$. Ogni riparazione costa in media $200$ euro con deviazione $100$. Calcola media e deviazione della spesa mensile.
+@ In a month the failures are Poisson with mean $5$. Every repair costs $200$ euros on average with standard deviation $100$. Calculate the mean and standard deviation of the monthly expense.
+>>> soluzione
+**La media.** $5\cdot 200=1000$ euro.
+@ **The mean.** $5\cdot 200=1000$ euros.
+---
+**La varianza.** $5\cdot 100^2+5\cdot 200^2=250\,000$.
+@ **The variance.** $5\cdot 100^2+5\cdot 200^2=250\,000$.
+---
+**La deviazione.** $500$ euro. Qui domina il numero dei guasti: quattro quinti della varianza.
+@ **The standard deviation.** $500$ euros. Here the number of failures dominates: four fifths of the variance.
+:::
+::: esercizio Il topo e le tre porte ¦ The mouse and the three doors [medio]
+Un topo sceglie a caso fra tre porte. La prima porta fuori dopo $2$ minuti; la seconda lo riporta al punto di partenza dopo $3$; la terza dopo $5$. Ogni volta sceglie di nuovo a caso. Quanto impiega in media a uscire?
+@ A mouse chooses at random among three doors. The first leads out after $2$ minutes; the second brings it back to the starting point after $3$; the third after $5$. Each time it chooses again at random. How long does it take on average to get out?
+>>> soluzione
+**Condizionare alla prima scelta.** $m=\tfrac13\cdot 2+\tfrac13(3+m)+\tfrac13(5+m)$.
+@ **Conditioning on the first choice.** $m=\tfrac13\cdot 2+\tfrac13(3+m)+\tfrac13(5+m)$.
+---
+**L'equazione.** $3m=10+2m$, quindi $m=10$ minuti.
+@ **The equation.** $3m=10+2m$, hence $m=10$ minutes.
+---
+**Il controllo.** In media fa tre scelte, ciascuna lunga in media $\tfrac{10}3$ minuti.
+@ **The check.** On average it makes three choices, each taking $\tfrac{10}3$ minutes on average.
+:::
+::: esercizio Due rette, una correlazione ¦ Two lines, one correlation [avanzato]
+Per la stessa nuvola la retta che prevede $Y$ da $X$ ha pendenza $b=1{,}2$, e quella che prevede $X$ da $Y$ ha pendenza $b'=0{,}3$. Ricava la correlazione e il rapporto fra le deviazioni standard. Può esistere una nuvola con $b=2$ e $b'=1$?
+@ For the same cloud the line that predicts $Y$ from $X$ has slope $b=1.2$, and the one that predicts $X$ from $Y$ has slope $b'=0.3$. Find the correlation and the ratio between the standard deviations. Can there be a cloud with $b=2$ and $b'=1$?
+>>> soluzione
+**Il prodotto.** $b\,b'=\rho\tfrac{\sigma_Y}{\sigma_X}\cdot\rho\tfrac{\sigma_X}{\sigma_Y}=\rho^2$: $0{,}36$, quindi $\rho=0{,}6$, con il segno delle pendenze.
+@ **The product.** $b\,b'=\rho\tfrac{\sigma_Y}{\sigma_X}\cdot\rho\tfrac{\sigma_X}{\sigma_Y}=\rho^2$: $0.36$, hence $\rho=0.6$, with the sign of the slopes.
+---
+**Il rapporto.** $\tfrac{b}{b'}=\tfrac{\sigma_Y^2}{\sigma_X^2}=4$: $\sigma_Y=2\sigma_X$.
+@ **The ratio.** $\tfrac{b}{b'}=\tfrac{\sigma_Y^2}{\sigma_X^2}=4$: $\sigma_Y=2\sigma_X$.
+---
+**L'impossibile.** Con $b=2$ e $b'=1$ si avrebbe $\rho^2=2$, più di uno: nessuna nuvola ha queste due rette.
+@ **The impossible.** With $b=2$ and $b'=1$ we would have $\rho^2=2$, more than one: no cloud has these two lines.
+:::
+
+# domande
+::: domanda Le due parti della varianza ¦ The two parts of the variance
+$Y$ dipende da $X$. Se conoscessi $X$ con certezza ogni volta, quale parte di $\operatorname{Var}(Y)$ resterebbe?
+@ $Y$ depends on $X$. If you knew $X$ with certainty every time, which part of $\operatorname{Var}(Y)$ would remain?
+( ) $\operatorname{Var}\big(E(Y\mid X)\big)$. | È la parte che sparisce, perché viene dall'ignoranza di $X$.
+@ $\operatorname{Var}\big(E(Y\mid X)\big)$. | This is the part that disappears, because it comes from not knowing $X$.
+(x) $E\big(\operatorname{Var}(Y\mid X)\big)$. | È la variabilità di $Y$ dentro ogni fetta.
+@ $E\big(\operatorname{Var}(Y\mid X)\big)$. | It is the variability of $Y$ inside each slice.
+( ) Nessuna. | Sarebbe così soltanto se $Y$ fosse una funzione di $X$.
+@ None. | This would be so only if $Y$ were a function of $X$.
+:::
+::: domanda Correlazione zero ¦ Zero correlation
+Se $\rho=0$, la retta di previsione migliore è:
+@ If $\rho=0$, the best prediction line is:
+( ) Verticale. | La pendenza è $\rho\tfrac{\sigma_Y}{\sigma_X}=0$.
+@ Vertical. | The slope is $\rho\tfrac{\sigma_Y}{\sigma_X}=0$.
+( ) Impossibile da calcolare. | La formula funziona, e dà una costante.
+@ Impossible to calculate. | The formula works, and gives a constant.
+(x) Orizzontale, all'altezza della media di $Y$. | Senza legame lineare si prevede la media, con errore $\sigma_Y$.
+@ Horizontal, at the height of the mean of $Y$. | Without a linear link we predict the mean, with error $\sigma_Y$.
+:::
+::: domanda Clienti più regolari ¦ More regular customers
+Il negozio passa agli appuntamenti: i clienti sono esattamente $40$ ogni giorno, con le stesse spese. La varianza dell'incasso:
+@ The shop moves to appointments: the customers are exactly $40$ every day, with the same purchases. The variance of the takings:
+(x) Scende da $25\,000$ a $16\,000$. | Sparisce il termine $\operatorname{Var}(N)\mu^2$.
+@ Drops from $25\,000$ to $16\,000$. | The term $\operatorname{Var}(N)\mu^2$ disappears.
+( ) Va a zero. | Le spese dei singoli clienti continuano a variare.
+@ Goes to zero. | The purchases of the single customers go on varying.
+( ) Resta uguale, perché la media è la stessa. | La media resta $600$; la varianza dipende anche dalla regolarità.
+@ Stays the same, because the mean is the same. | The mean stays $600$; the variance also depends on regularity.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Con due incertezze: si fissa la prima, si calcola, si fa la media.
+@ With two uncertainties: we fix the first, calculate, average.
+- La varianza totale è quella dentro le fette più quella fra le fette.
+@ The total variance is that within the slices plus that between the slices.
+- La retta di previsione ha pendenza $\rho\tfrac{\sigma_Y}{\sigma_X}$ ed errore $\sigma_Y\sqrt{1-\rho^2}$.
+@ The prediction line has slope $\rho\tfrac{\sigma_Y}{\sigma_X}$ and error $\sigma_Y\sqrt{1-\rho^2}$.
+- La legge di una somma di indipendenti è la convoluzione delle leggi.
+@ The distribution of a sum of independent variables is the convolution of the distributions.
+:::
+**Prima di questa lezione**: [Covarianza e indipendenza](unit:variabili-congiunte-2).
+@ **Before this lesson**: [Covariance and independence](unit:variabili-congiunte-2).
+**Dopo questa lezione**: [Correlazione, causa, confusione](unit:variabili-congiunte-4).
+@ **After this lesson**: [Correlation, cause, confusion](unit:variabili-congiunte-4).
+**Per approfondire**: J. K. Blitzstein e J. Hwang, *Introduction to Probability*, il capitolo 9; S. Ross, *Introduction to Probability Models*, il capitolo sul condizionamento.
+@ **Further reading**: J. K. Blitzstein and J. Hwang, *Introduction to Probability*, chapter 9; S. Ross, *Introduction to Probability Models*, the chapter on conditioning.

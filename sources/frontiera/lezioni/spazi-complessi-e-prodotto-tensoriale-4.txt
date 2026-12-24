@@ -1,0 +1,328 @@
+unit: spazi-complessi-e-prodotto-tensoriale-4
+titolo: Verso i qubit ¦ Towards qubits
+sottotitolo: Bit scritti come vettori, porte scritte come matrici, e una numerazione da fissare una volta ¦ Bits written as vectors, gates written as matrices, and a numbering to be fixed once and for all
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Una colonna di zeri con un solo uno ¦ A column of zeros with a single one
+Un registro di sei bit contiene $010011$. Un informatico lo scrive con sei cifre. Qui lo scriveremo con una colonna di sessantaquattro numeri, tutti zero tranne uno. A che cosa può servire una scrittura così dispendiosa?
+@ A register of six bits contains $010011$. A computer scientist writes it with six digits. Here we shall write it with a column of sixty-four numbers, all zero except one. What can such a wasteful notation be good for?
+:::
+La risposta arriva in due tempi. Con quella colonna ogni operazione sui bit diventa una matrice, e concatenare operazioni diventa moltiplicare matrici. Poi si osserva che le matrici disponibili sono molte di più delle operazioni possibili sui bit. Un **qubit** è ciò che si ottiene quando la natura mette a disposizione anche le altre: tutte le unitarie, e tutte le colonne lunghe uno. La strada è quella indicata da N. David Mermin per avvicinare gli informatici alla meccanica quantistica, e i capitoli su Quantumbra la seguiranno.
+@ The answer comes in two stages. With that column every operation on the bits becomes a matrix, and chaining operations becomes multiplying matrices. Then we observe that the available matrices are many more than the possible operations on bits. A **qubit** is what we obtain when nature makes the others available too: all the unitary matrices, and all the columns of length one. The road is the one pointed out by N. David Mermin for bringing computer scientists to quantum mechanics, and the chapters on Quantumbra will follow it.
+
+# idea
+::: idea Dal cassetto acceso alla sovrapposizione ¦ From the lit drawer to superposition
+Un registro ordinario è un armadio con $2^n$ cassetti di cui uno solo è acceso: il numero del cassetto è il contenuto del registro. Le operazioni reversibili sui bit spostano la luce da un cassetto all'altro. Nel caso quantistico la luce si può distribuire su più cassetti, con intensità e fasi diverse, e le operazioni la mescolano. Guardando, si trova acceso un cassetto solo, con probabilità uguale al quadrato del modulo della sua ampiezza.
+@ An ordinary register is a cabinet with $2^n$ drawers of which only one is lit: the number of the drawer is the content of the register. The reversible operations on bits move the light from one drawer to another. In the quantum case the light can be spread over several drawers, with different intensities and phases, and the operations mix it. On looking, we find a single drawer lit, with probability equal to the squared modulus of its amplitude.
+:::
+Un mixer audio aiuta a vedere la differenza. Un selettore sceglie una sola sorgente alla volta. Un mixer le può dosare tutte insieme, e due sorgenti in opposizione si cancellano.
+@ An audio mixer helps to see the difference. A selector chooses a single source at a time. A mixer can blend them all together, and two sources in opposition cancel out.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Il segnale di un mixer si può ascoltare quanto si vuole. Una misura quantistica restituisce un cassetto solo e cancella il resto della distribuzione.
+@ The signal of a mixer can be listened to as much as we like. A quantum measurement returns a single drawer and erases the rest of the distribution.
+- Un mixer con cinquanta sorgenti ha cinquanta cursori. Cinquanta qubit ne avrebbero più di un milione di miliardi, uno per ogni configurazione.
+@ A mixer with fifty sources has fifty sliders. Fifty qubits would have more than a million billion, one for each configuration.
+
+# esperimento
+::: previsione Quale cifra cambia ¦ Which digit changes
+Le cifre di $\ket{010011}$ si numerano da destra, cominciando da zero. L'operazione $X_4$ rovescia la cifra numero $4$. Quale numero contiene il registro dopo $X_4$, se prima conteneva $19$?
+@ The digits of $\ket{010011}$ are numbered from the right, starting from zero. The operation $X_4$ flips digit number $4$. Which number does the register contain after $X_4$, if before it contained $19$?
+(x) $3$
+@ $3$
+( ) $17$
+@ $17$
+( ) $23$
+@ $23$
+( ) $27$
+@ $27$
+>>> esito
+Contando da destra e da zero, la cifra $4$ è l'$1$ che vale $2^4=16$. Rovesciandola resta $000011$, cioè $19-16=3$. Con questa numerazione l'indice di una cifra è l'esponente della sua potenza di due: per questo è comoda, e per questo la adottiamo.
+@ Counting from the right and from zero, digit $4$ is the $1$ worth $2^4=16$. Flipping it leaves $000011$, that is $19-16=3$. With this numbering the index of a digit is the exponent of its power of two: this is why it is convenient, and why we adopt it.
+:::
+::: laboratorio circuiti
+{"qubit":3,"porte":"X 0; CNOT 0 1; CNOT 1 2","esempi":false,"strumenti":["ampiezze"]}
+---
+Il filo in alto porta la cifra più a sinistra, quella che vale $4$; il filo in basso quella che vale $1$. Avanza una porta alla volta e annota il numero scritto nel registro. Sostituisci poi la prima porta con $H$ e guarda quanti cassetti si accendono.
+@ The top wire carries the leftmost digit, the one worth $4$; the bottom wire the one worth $1$. Advance one gate at a time and note the number written in the register. Then replace the first gate with $H$ and see how many drawers light up.
+:::
+Con la porta $X$ il registro passa da $0$ a $4$, poi a $6$, poi a $7$: una sola barra che si sposta. Con $H$ le barre accese alla fine sono due, $000$ e $111$, ciascuna con ampiezza $0{,}71$. Le due porte collegate hanno lavorato su entrambe le possibilità nello stesso passaggio, perché sono lineari. È il comportamento che rende interessante questo modo di calcolare, e le lezioni sulla misura mostreranno anche quanto sia difficile approfittarne.
+@ With the $X$ gate the register goes from $0$ to $4$, then to $6$, then to $7$: a single bar that moves. With $H$ the bars lit at the end are two, $000$ and $111$, each with amplitude $0.71$. The two linked gates worked on both possibilities in the same step, because they are linear. It is the behaviour that makes this way of calculating interesting, and the lessons on measurement will also show how hard it is to take advantage of it.
+
+# formalismo
+::: definizione Stati di base di un registro ¦ Basis states of a register
+Poniamo $\ket0=\begin{pmatrix}1\\0\end{pmatrix}$ e $\ket1=\begin{pmatrix}0\\1\end{pmatrix}$. Se $x$ è un intero fra $0$ e $2^n-1$ con cifre binarie $x_{n-1}\dots x_1x_0$, si scrive $\ket{x}_n=\ket{x_{n-1}\dots x_1x_0}=\ket{x_{n-1}}\otimes\dots\otimes\ket{x_1}\otimes\ket{x_0}$. È la colonna di $2^n$ elementi con un $1$ nel posto $x$, contando da zero.
+@ We set $\ket0=\begin{pmatrix}1\\0\end{pmatrix}$ and $\ket1=\begin{pmatrix}0\\1\end{pmatrix}$. If $x$ is an integer between $0$ and $2^n-1$ with binary digits $x_{n-1}\dots x_1x_0$, we write $\ket{x}_n=\ket{x_{n-1}\dots x_1x_0}=\ket{x_{n-1}}\otimes\dots\otimes\ket{x_1}\otimes\ket{x_0}$. It is the column of $2^n$ elements with a $1$ in place $x$, counting from zero.
+:::
+::: lettura Un numero, sei cifre, sei pesi ¦ A number, six digits, six weights
+{{fig:registro}}
+---
+$$\ket{19}_6=\ket{\parte{a}{0}\parte{b}{1}\parte{c}{0}\parte{c}{0}\parte{d}{1}\parte{e}{1}},\qquad 19=\parte{b}{2^4}+\parte{d}{2^1}+\parte{e}{2^0}$$
+[a] $x_5$ : la cifra più a sinistra, con l'indice più alto: il filo in alto nel disegno di un circuito
+@ the leftmost digit, with the highest index: the top wire in the drawing of a circuit
+[b] $x_4$ : vale $16$: la cifra rovesciata da $X_4$
+@ worth $16$: the digit flipped by $X_4$
+[c] $x_3,x_2$ : valgono $8$ e $4$, e qui sono zero
+@ worth $8$ and $4$, and here they are zero
+[d] $x_1$ : vale $2$
+@ worth $2$
+[e] $x_0$ : vale $1$: la cifra più a destra, il filo in basso
+@ worth $1$: the rightmost digit, the bottom wire
+:::
+**Porte su una cifra.** $U_k$ indica l'operazione $U$ sulla cifra $k$ e l'identità sulle altre: $U_k=I\otimes\dots\otimes U\otimes\dots\otimes I$, con esattamente $k$ fattori $I$ a destra di $U$.
+@ **Gates on one digit.** $U_k$ denotes the operation $U$ on digit $k$ and the identity on the others: $U_k=I\otimes\dots\otimes U\otimes\dots\otimes I$, with exactly $k$ factors $I$ to the right of $U$.
+**La porta controllata.** $C_{ij}$ rovescia la cifra $j$, il **bersaglio**, quando la cifra $i$, il **controllo**, è $1$: $C_{10}\ket{x_1x_0}=\ket{x_1}\ket{x_0\oplus x_1}$, dove $\oplus$ è la somma senza riporto. In matrici
+@ **The controlled gate.** $C_{ij}$ flips digit $j$, the **target**, when digit $i$, the **control**, is $1$: $C_{10}\ket{x_1x_0}=\ket{x_1}\ket{x_0\oplus x_1}$, where $\oplus$ is addition without carry. In matrices
+$$C_{10}=\begin{pmatrix}1&0&0&0\\0&1&0&0\\0&0&0&1\\0&0&1&0\end{pmatrix},\qquad C_{01}=\begin{pmatrix}1&0&0&0\\0&0&0&1\\0&0&1&0\\0&1&0&0\end{pmatrix}.$$
+| | Bit ordinari | Qubit |
+@ | | Ordinary bits | Qubits |
+|---|---|---|
+| stati di $n$ cifre | $2^n$ colonne $\ket{x}_n$ | tutte le $\sum_x\alpha_x\ket{x}_n$ con $\sum|\alpha_x|^2=1$ |
+@ | states of $n$ digits | $2^n$ columns $\ket{x}_n$ | all the $\sum_x\alpha_x\ket{x}_n$ with $\sum|\alpha_x|^2=1$ |
+| operazioni reversibili | permutazioni dei $2^n$ stati | tutte le unitarie $2^n\times2^n$ |
+@ | reversible operations | permutations of the $2^n$ states | all the $2^n\times2^n$ unitary matrices |
+| lettura | restituisce $x$ senza disturbare | dà $x$ con probabilità $|\alpha_x|^2$, e lascia $\ket{x}_n$ |
+@ | reading | returns $x$, without disturbance | gives $x$ with probability $|\alpha_x|^2$, and leaves $\ket{x}_n$ |
+Due famiglie di matrici tornano in quasi tutti gli algoritmi.
+@ Two families of matrices return in almost all the algorithms.
+::: legge Hadamard e Fourier ¦ Hadamard and Fourier
+Per $n$ cifre, $H^{\otimes n}\ket{x}_n=\dfrac1{2^{n/2}}\sum_{y=0}^{2^n-1}(-1)^{x\cdot y}\ket{y}_n$, dove $x\cdot y=x_0y_0\oplus x_1y_1\oplus\dots\oplus x_{n-1}y_{n-1}$. La **matrice di Fourier** di ordine $N$ ha elementi $F_{jk}=\dfrac1{\sqrt N}\,e^{2\pi ijk/N}$, con $j,k=0,\dots,N-1$. Entrambe sono unitarie, e per $N=2$ coincidono.
+@ For $n$ digits, $H^{\otimes n}\ket{x}_n=\dfrac1{2^{n/2}}\sum_{y=0}^{2^n-1}(-1)^{x\cdot y}\ket{y}_n$, where $x\cdot y=x_0y_0\oplus x_1y_1\oplus\dots\oplus x_{n-1}y_{n-1}$. The **Fourier matrix** of order $N$ has elements $F_{jk}=\dfrac1{\sqrt N}\,e^{2\pi ijk/N}$, with $j,k=0,\dots,N-1$. Both are unitary, and for $N=2$ they coincide.
+:::
+Con $x=0$ la prima formula dà la **sovrapposizione uniforme**: $n$ porte $H$ accendono tutti i $2^n$ cassetti con la stessa ampiezza.
+@ With $x=0$ the first formula gives the **uniform superposition**: $n$ gates $H$ light all $2^n$ drawers with the same amplitude.
+::: approfondimento Testi diversi, numerazioni diverse ¦ Different texts, different numberings
+La formula di uno stato è la stessa per tutti, la numerazione delle cifre no. Mermin conta da destra partendo da zero, e così fa Qiskit nelle etichette dei risultati. Altri testi, fra cui quello di Nielsen e Chuang, contano i qubit da sinistra partendo da uno. Tradurre è facile: la cifra $k$ di Mermin, in un registro di $n$, è la numero $n-k$ dell'altro sistema. Resta un tranello. Nei disegni di Qiskit il filo $0$ sta in alto, mentre qui in alto c'è la cifra con l'indice più grande. Prima di copiare un circuito da una fonte all'altra conviene provarlo su un solo stato di base, per esempio $\ket{01}$, e guardare quale cifra cambia.
+@ The formula of a state is the same for everyone, the numbering of the digits is not. Mermin counts from the right starting from zero, and so does Qiskit in the labels of the results. Other texts, including that of Nielsen and Chuang, count the qubits from the left starting from one. Translating is easy: Mermin's digit $k$, in a register of $n$, is number $n-k$ in the other system. One trap remains. In Qiskit's drawings wire $0$ is at the top, while here the top holds the digit with the largest index. Before copying a circuit from one source to another it is best to try it on a single basis state, for example $\ket{01}$, and see which digit changes.
+:::
+
+# dimostrazione
+**La formula di Hadamard.** Per una cifra, $H\ket{x}=\tfrac1{\sqrt2}\left(\ket0+(-1)^x\ket1\right)=\tfrac1{\sqrt2}\sum_{y=0}^1(-1)^{xy}\ket{y}$: basta controllare $x=0$ e $x=1$. Per $n$ cifre
+@ **The Hadamard formula.** For one digit, $H\ket{x}=\tfrac1{\sqrt2}\left(\ket0+(-1)^x\ket1\right)=\tfrac1{\sqrt2}\sum_{y=0}^1(-1)^{xy}\ket{y}$: it is enough to check $x=0$ and $x=1$. For $n$ digits
+$$H^{\otimes n}\ket{x}_n=\bigotimes_{k}\frac1{\sqrt2}\sum_{y_k}(-1)^{x_ky_k}\ket{y_k}=\frac1{2^{n/2}}\sum_{y}(-1)^{\sum_kx_ky_k}\ket{y}_n,$$
+perché distribuendo il prodotto tensoriale compare ogni scelta delle cifre $y_k$, cioè ogni numero $y$, una volta sola. L'esponente conta soltanto per la sua parità, quindi si può sostituire la somma con $x\cdot y$. $\square$
+@ because distributing the tensor product every choice of the digits $y_k$ appears, that is every number $y$, exactly once. The exponent counts only for its parity, so the sum can be replaced by $x\cdot y$. $\square$
+**La matrice di Fourier è unitaria.** Il prodotto hermitiano delle colonne $k$ e $l$ è $\tfrac1N\sum_{j=0}^{N-1}e^{2\pi ij(l-k)/N}$. Per $l=k$ vale $\tfrac1N\cdot N=1$. Per $l\neq k$ si pone $\omega=e^{2\pi i(l-k)/N}\neq1$: la somma $1+\omega+\dots+\omega^{N-1}$, moltiplicata per $\omega$, resta uguale perché $\omega^N=1$, quindi è zero. $\square$
+@ **The Fourier matrix is unitary.** The Hermitian product of columns $k$ and $l$ is $\tfrac1N\sum_{j=0}^{N-1}e^{2\pi ij(l-k)/N}$. For $l=k$ it equals $\tfrac1N\cdot N=1$. For $l\neq k$ we set $\omega=e^{2\pi i(l-k)/N}\neq1$: the sum $1+\omega+\dots+\omega^{N-1}$, multiplied by $\omega$, stays the same because $\omega^N=1$, so it is zero. $\square$
+**Le operazioni reversibili sui bit sono unitarie.** Una funzione reversibile permuta gli stati $\ket{x}_n$, quindi la sua matrice ha un solo $1$ in ogni riga e in ogni colonna. Le colonne sono vettori diversi della base consueta, dunque ortonormali. $\square$
+@ **The reversible operations on bits are unitary.** A reversible function permutes the states $\ket{x}_n$, so its matrix has a single $1$ in every row and in every column. The columns are different vectors of the usual basis, hence orthonormal. $\square$
+
+# esempi
+::: esempio Leggere una matrice dal suo effetto ¦ Reading a matrix from its effect
+Ricavare $C_{01}$ e controllarne la matrice.
+@ Derive $C_{01}$ and check its matrix.
+**Chi controlla.** L'indice $0$ è la cifra di destra: quando è $1$ si rovescia quella di sinistra.
+@ **Who controls.** Index $0$ is the right-hand digit: when it is $1$ the left-hand one is flipped.
+**Gli effetti.** $00\to00$, $01\to11$, $10\to10$, $11\to01$. In decimale: $0\to0$, $1\to3$, $2\to2$, $3\to1$.
+@ **The effects.** $00\to00$, $01\to11$, $10\to10$, $11\to01$. In decimal: $0\to0$, $1\to3$, $2\to2$, $3\to1$.
+**La matrice.** La colonna $1$ ha l'uno nella riga $3$, la colonna $3$ nella riga $1$, le altre due restano sulla diagonale: è quella scritta sopra. Per ogni porta il metodo è lo stesso, colonna per colonna.
+@ **The matrix.** Column $1$ has its one in row $3$, column $3$ in row $1$, the other two stay on the diagonal: it is the one written above. For every gate the method is the same, column by column.
+:::
+::: esempio Scambiare due cifre con tre porte ¦ Swapping two digits with three gates
+Mostrare che $C_{10}C_{01}C_{10}$ scambia le due cifre di $\ket{x_1x_0}$.
+@ Show that $C_{10}C_{01}C_{10}$ swaps the two digits of $\ket{x_1x_0}$.
+**Il primo passo.** $C_{10}$: $\ket{x_1}\ket{x_0\oplus x_1}$.
+@ **The first step.** $C_{10}$: $\ket{x_1}\ket{x_0\oplus x_1}$.
+**Il secondo.** $C_{01}$ somma la cifra di destra a quella di sinistra: $x_1\oplus x_0\oplus x_1=x_0$, quindi $\ket{x_0}\ket{x_0\oplus x_1}$.
+@ **The second.** $C_{01}$ adds the right-hand digit to the left-hand one: $x_1\oplus x_0\oplus x_1=x_0$, so $\ket{x_0}\ket{x_0\oplus x_1}$.
+**Il terzo.** $C_{10}$: $x_0\oplus x_1\oplus x_0=x_1$, cioè $\ket{x_0x_1}$.
+@ **The third.** $C_{10}$: $x_0\oplus x_1\oplus x_0=x_1$, that is $\ket{x_0x_1}$.
+**La portata.** Il conto è stato fatto sui bit ordinari, e vale per ogni sovrapposizione: due matrici che coincidono su una base coincidono ovunque.
+@ **The reach.** The calculation was done on ordinary bits, and holds for every superposition: two matrices that agree on a basis agree everywhere.
+:::
+::: esempio Chi controlla chi ¦ Who controls whom
+Calcolare $(H\otimes H)\,C_{10}\,(H\otimes H)$.
+@ Calculate $(H\otimes H)\,C_{10}\,(H\otimes H)$.
+**Sulla base.** $(H\otimes H)\ket{x_1x_0}=\tfrac12\sum_{y_1,y_0}(-1)^{x_1y_1+x_0y_0}\ket{y_1y_0}$. La porta manda $\ket{y_1y_0}$ in $\ket{y_1,\;y_0\oplus y_1}$.
+@ **On the basis.** $(H\otimes H)\ket{x_1x_0}=\tfrac12\sum_{y_1,y_0}(-1)^{x_1y_1+x_0y_0}\ket{y_1y_0}$. The gate sends $\ket{y_1y_0}$ to $\ket{y_1,\;y_0\oplus y_1}$.
+**Rinominare.** Con $z_0=y_0\oplus y_1$ l'esponente diventa $x_1y_1+x_0(z_0\oplus y_1)$, che ha la stessa parità di $(x_1\oplus x_0)y_1+x_0z_0$.
+@ **Renaming.** With $z_0=y_0\oplus y_1$ the exponent becomes $x_1y_1+x_0(z_0\oplus y_1)$, which has the same parity as $(x_1\oplus x_0)y_1+x_0z_0$.
+**Riconoscere.** È lo stato $(H\otimes H)\ket{x_1\oplus x_0,\;x_0}$. Le ultime due porte $H$ si cancellano con queste, e resta $\ket{x_1\oplus x_0,\;x_0}=C_{01}\ket{x_1x_0}$.
+@ **Recognising.** It is the state $(H\otimes H)\ket{x_1\oplus x_0,\;x_0}$. The last two $H$ gates cancel with these, and what remains is $\ket{x_1\oplus x_0,\;x_0}=C_{01}\ket{x_1x_0}$.
+**La sorpresa.** Controllo e bersaglio si sono scambiati i ruoli. Con i bit ordinari il controllo resta intatto; con i qubit, guardando nella base giusta, l'influenza va in entrambi i versi.
+@ **The surprise.** Control and target have swapped roles. With ordinary bits the control stays intact; with qubits, looking in the right basis, the influence goes both ways.
+:::
+```python Porte costruite con i prodotti tensoriali ¦ Gates built with tensor products
+from cmath import exp, pi
+from math import sqrt
+
+def kron(A, B):
+    return [[a * b for a in ra for b in rb] for ra in A for rb in B]
+
+def ⟦per¦times⟧(*M):
+    ⟦tutto¦whole⟧ = M[0]
+    for B in M[1:]:
+        ⟦tutto¦whole⟧ = [[sum(a * b for a, b in zip(r, c)) for c in zip(*B)] for r in ⟦tutto¦whole⟧]
+    return ⟦tutto¦whole⟧
+
+def ⟦uguali¦equal⟧(A, B):
+    return all(abs(a - b) < 1e-12 for r, s in zip(A, B) for a, b in zip(r, s))
+
+I, X = [[1, 0], [0, 1]], [[0, 1], [1, 0]]
+H = [[1 / sqrt(2), 1 / sqrt(2)], [1 / sqrt(2), -1 / sqrt(2)]]
+
+def ⟦porta¦gate⟧(U, k, n):                          # ⟦U sulla cifra k, contata da destra a partire da 0¦U on digit k, counted from the right starting at 0⟧
+    M = [[1]]
+    for q in range(n - 1, -1, -1):
+        M = kron(M, U if q == k else I)
+    return M
+
+def C(i, j, n):                              # ⟦controllo i, bersaglio j¦control i, target j⟧
+    N = 2 ** n
+    f = [x ^ (((x >> i) & 1) << j) for x in range(N)]
+    return [[int(f[x] == y) for x in range(N)] for y in range(N)]
+
+def F(N):
+    return [[exp(2j * pi * j * k / N) / sqrt(N) for k in range(N)] for j in range(N)]
+
+ket = [[int(x == 19)] for x in range(64)]
+v = ⟦per¦times⟧(⟦porta¦gate⟧(X, 4, 6), ket)
+print("X_4 |19> = |%d>" % [r[0] for r in v].index(1))
+print("C10 C01 C10 = SWAP:", ⟦per¦times⟧(C(1, 0, 2), C(0, 1, 2), C(1, 0, 2)) == [[1, 0, 0, 0], [0, 0, 1, 0], [0, 1, 0, 0], [0, 0, 0, 1]])
+HH = kron(H, H)
+print("HH C10 HH = C01:", ⟦uguali¦equal⟧(⟦per¦times⟧(HH, C(1, 0, 2), HH), C(0, 1, 2)))
+Fh = [[z.conjugate() for z in r] for r in zip(*F(8))]
+print("⟦F unitaria¦F unitary⟧:", ⟦uguali¦equal⟧(⟦per¦times⟧(Fh, F(8)), [[int(i == j) for j in range(8)] for i in range(8)]))
+print("⟦F(2) = H¦F(2) = H⟧:", ⟦uguali¦equal⟧(F(2), H))
+>>> uscita
+X_4 |19> = |3>
+C10 C01 C10 = SWAP: True
+HH C10 HH = C01: True
+⟦F unitaria: True¦F unitary: True⟧
+F(2) = H: True
+```
+
+# errori
+::: errore Numerare da sinistra per abitudine ¦ Numbering from the left out of habit
+In $\ket{011}$ la cifra $0$ è l'ultima, e vale $1$; la cifra $2$ è la prima, e vale $0$. Applicare $X_0$ dà $\ket{010}$.
+@ In $\ket{011}$ digit $0$ is the last, and equals $1$; digit $2$ is the first, and equals $0$. Applying $X_0$ gives $\ket{010}$.
+:::
+::: errore Confondere $\ket{x}_n$ con il numero $x$ ¦ Confusing $\ket{x}_n$ with the number $x$
+$\ket3_2=\ket{11}$ e $\ket3_4=\ket{0011}$ sono colonne di lunghezza diversa, $4$ e $16$. E $\ket1+\ket2$ è diverso da $\ket3$: i nomi degli stati si sommano come vettori.
+@ $\ket3_2=\ket{11}$ and $\ket3_4=\ket{0011}$ are columns of different length, $4$ and $16$. And $\ket1+\ket2$ differs from $\ket3$: the names of the states are added as vectors.
+:::
+::: errore Copiare uno stato con la porta controllata ¦ Copying a state with the controlled gate
+$C_{10}$ trasforma $\ket{x}\ket0$ in $\ket{x}\ket{x}$ per $x=0,1$, e sembra una fotocopiatrice. Su $\tfrac1{\sqrt2}(\ket0+\ket1)\ket0$ dà $\tfrac1{\sqrt2}(\ket{00}+\ket{11})$, uno stato intrecciato, mentre due copie sarebbero $\tfrac12(\ket{00}+\ket{01}+\ket{10}+\ket{11})$.
+@ $C_{10}$ turns $\ket{x}\ket0$ into $\ket{x}\ket{x}$ for $x=0,1$, and looks like a photocopier. On $\tfrac1{\sqrt2}(\ket0+\ket1)\ket0$ it gives $\tfrac1{\sqrt2}(\ket{00}+\ket{11})$, an entangled state, while two copies would be $\tfrac12(\ket{00}+\ket{01}+\ket{10}+\ket{11})$.
+:::
+
+# esercizi
+::: esercizio Dal numero alle cifre ¦ From the number to the digits [base]
+Scrivi $\ket{13}_5$ in cifre binarie. Che cosa danno $X_0$, $X_3$ e $C_{20}$?
+@ Write $\ket{13}_5$ in binary digits. What do $X_0$, $X_3$ and $C_{20}$ give?
+>>> soluzione
+**Le cifre.** $13=8+4+1$: $\ket{01101}$.
+@ **The digits.** $13=8+4+1$: $\ket{01101}$.
+---
+**Le due porte $X$.** $X_0$: $\ket{01100}=\ket{12}$. $X_3$: $\ket{00101}=\ket5$.
+@ **The two $X$ gates.** $X_0$: $\ket{01100}=\ket{12}$. $X_3$: $\ket{00101}=\ket5$.
+---
+**La controllata.** La cifra $2$ è $1$, quindi la cifra $0$ si rovescia: $\ket{01100}=\ket{12}$.
+@ **The controlled one.** Digit $2$ is $1$, so digit $0$ is flipped: $\ket{01100}=\ket{12}$.
+:::
+::: esercizio Dove sta il fattore ¦ Where the factor goes [base]
+Scrivi come prodotti tensoriali $H_0$, $H_1$ e $H_2$ su tre cifre, e calcola $H_1\ket{000}$.
+@ Write $H_0$, $H_1$ and $H_2$ on three digits as tensor products, and calculate $H_1\ket{000}$.
+>>> soluzione
+**I fattori.** $I\otimes I\otimes H$, $I\otimes H\otimes I$, $H\otimes I\otimes I$.
+@ **The factors.** $I\otimes I\otimes H$, $I\otimes H\otimes I$, $H\otimes I\otimes I$.
+---
+**Il calcolo.** Si accende la cifra centrale: $\tfrac1{\sqrt2}(\ket{000}+\ket{010})=\tfrac1{\sqrt2}(\ket0_3+\ket2_3)$.
+@ **The calculation.** The central digit is involved: $\tfrac1{\sqrt2}(\ket{000}+\ket{010})=\tfrac1{\sqrt2}(\ket0_3+\ket2_3)$.
+:::
+::: esercizio La formula di Hadamard ¦ The Hadamard formula [medio]
+Calcola $H^{\otimes 2}\ket3_2$ con la formula e verificalo con il prodotto tensoriale.
+@ Calculate $H^{\otimes 2}\ket3_2$ with the formula and verify it with the tensor product.
+>>> soluzione
+**La formula.** $x=11$: $x\cdot y=y_1\oplus y_0$. I segni per $y=00,01,10,11$ sono $+,-,-,+$.
+@ **The formula.** $x=11$: $x\cdot y=y_1\oplus y_0$. The signs for $y=00,01,10,11$ are $+,-,-,+$.
+---
+**Il risultato.** $\tfrac12(\ket0-\ket1-\ket2+\ket3)$.
+@ **The result.** $\tfrac12(\ket0-\ket1-\ket2+\ket3)$.
+---
+**La verifica.** $\tfrac1{\sqrt2}(1,-1)\otimes\tfrac1{\sqrt2}(1,-1)=\tfrac12(1,-1,-1,1)$.
+@ **The verification.** $\tfrac1{\sqrt2}(1,-1)\otimes\tfrac1{\sqrt2}(1,-1)=\tfrac12(1,-1,-1,1)$.
+:::
+::: esercizio Fourier di ordine quattro ¦ Fourier of order four [medio]
+Scrivi $F$ per $N=4$ e calcola $F$ applicata a $\tfrac1{\sqrt2}(1,0,1,0)$. Che cosa rivela il risultato?
+@ Write $F$ for $N=4$ and calculate $F$ applied to $\tfrac1{\sqrt2}(1,0,1,0)$. What does the result reveal?
+>>> soluzione
+**La matrice.** Con $e^{2\pi i/4}=i$: $F=\tfrac12\begin{pmatrix}1&1&1&1\\1&i&-1&-i\\1&-1&1&-1\\1&-i&-1&i\end{pmatrix}$.
+@ **The matrix.** With $e^{2\pi i/4}=i$: $F=\tfrac12\begin{pmatrix}1&1&1&1\\1&i&-1&-i\\1&-1&1&-1\\1&-i&-1&i\end{pmatrix}$.
+---
+**Il calcolo.** Somma delle colonne $0$ e $2$, divisa per $\sqrt2$: $\tfrac1{2\sqrt2}(2,0,2,0)=\tfrac1{\sqrt2}(1,0,1,0)$.
+@ **The calculation.** Sum of columns $0$ and $2$, divided by $\sqrt2$: $\tfrac1{2\sqrt2}(2,0,2,0)=\tfrac1{\sqrt2}(1,0,1,0)$.
+---
+**La lettura.** Un segnale che si ripete ogni $2$ passi su $4$ ha ampiezze diverse da zero soltanto nei multipli di $\tfrac42=2$. Trovare un periodo nascosto con questa matrice è il cuore dell'algoritmo di Shor.
+@ **The reading.** A signal that repeats every $2$ steps out of $4$ has non-zero amplitudes only at the multiples of $\tfrac42=2$. Finding a hidden period with this matrix is the heart of Shor's algorithm.
+:::
+::: esercizio Nessuna macchina può copiare ¦ No machine can copy [avanzato]
+Supponi che una unitaria $U$ copi due stati diversi: $U(\ket{\psi}\ket0)=\ket{\psi}\ket{\psi}$ e $U(\ket{\varphi}\ket0)=\ket{\varphi}\ket{\varphi}$. Mostra che allora $\ket\psi$ e $\ket\varphi$ sono ortogonali, oppure uguali a meno di una fase.
+@ Suppose a unitary matrix $U$ copies two different states: $U(\ket{\psi}\ket0)=\ket{\psi}\ket{\psi}$ and $U(\ket{\varphi}\ket0)=\ket{\varphi}\ket{\varphi}$. Show that then $\ket\psi$ and $\ket\varphi$ are orthogonal, or equal up to a phase.
+>>> soluzione
+**Conservare il prodotto.** Le unitarie conservano il prodotto hermitiano. Prima: $\langle\psi|\varphi\rangle\langle0|0\rangle=\langle\psi|\varphi\rangle$. Dopo: $\langle\psi|\varphi\rangle^2$.
+@ **Preserving the product.** Unitary matrices preserve the Hermitian product. Before: $\langle\psi|\varphi\rangle\langle0|0\rangle=\langle\psi|\varphi\rangle$. After: $\langle\psi|\varphi\rangle^2$.
+---
+**L'equazione.** Con $z=\langle\psi|\varphi\rangle$ si ha $z=z^2$, quindi $z=0$ oppure $z=1$.
+@ **The equation.** With $z=\langle\psi|\varphi\rangle$ we have $z=z^2$, so $z=0$ or $z=1$.
+---
+**I due casi.** $z=0$: ortogonali. $z=1$ con vettori lunghi uno: per Cauchy e Schwarz coincidono.
+@ **The two cases.** $z=0$: orthogonal. $z=1$ with vectors of length one: by Cauchy-Schwarz they coincide.
+---
+**Il senso.** Si può costruire una macchina che copia $\ket0$ e $\ket1$, e nessuna che copi anche $\tfrac1{\sqrt2}(\ket0+\ket1)$. Tre righe di algebra lineare escludono la fotocopiatrice quantistica, e rendono possibile la crittografia quantistica.
+@ **The meaning.** We can build a machine that copies $\ket0$ and $\ket1$, and none that also copies $\tfrac1{\sqrt2}(\ket0+\ket1)$. Three lines of linear algebra rule out the quantum photocopier, and make quantum cryptography possible.
+:::
+
+# domande
+::: domanda L'indice giusto ¦ The right index
+In un registro di quattro cifre, quale prodotto tensoriale rappresenta $X_1$?
+@ In a register of four digits, which tensor product represents $X_1$?
+( ) $X\otimes I\otimes I\otimes I$ | Ha tre identità a destra: è $X_3$.
+@ $X\otimes I\otimes I\otimes I$ | It has three identities on the right: it is $X_3$.
+( ) $I\otimes X\otimes I\otimes I$ | Due identità a destra: è $X_2$. Contando da sinistra e da zero si cade in questo errore.
+@ $I\otimes X\otimes I\otimes I$ | Two identities on the right: it is $X_2$. Counting from the left and from zero we fall into this mistake.
+(x) $I\otimes I\otimes X\otimes I$ | Un'identità a destra di $X$: la cifra che vale $2^1$.
+@ $I\otimes I\otimes X\otimes I$ | One identity to the right of $X$: the digit worth $2^1$.
+:::
+::: domanda Tre bersagli ¦ Three targets
+Lo stato $\ket{110}$ attraversa $C_{20}$. Che cosa diventa?
+@ The state $\ket{110}$ goes through $C_{20}$. What does it become?
+(x) $\ket{111}$ | La cifra $2$, la prima da sinistra, è $1$: la cifra $0$, l'ultima, si rovescia.
+@ $\ket{111}$ | Digit $2$, the first from the left, is $1$: digit $0$, the last, is flipped.
+( ) $\ket{010}$ | Sarebbe l'effetto di una porta con bersaglio la cifra $2$.
+@ $\ket{010}$ | That would be the effect of a gate with target digit $2$.
+( ) $\ket{110}$ | Il controllo è acceso, quindi la porta agisce.
+@ $\ket{110}$ | The control is on, so the gate acts.
+:::
+::: domanda Che cosa hanno in più i qubit ¦ What qubits have in addition
+Quale operazione su un registro è possibile con i qubit e impossibile con i bit ordinari?
+@ Which operation on a register is possible with qubits and impossible with ordinary bits?
+( ) Scambiare due cifre. | È una permutazione degli stati di base, disponibile in entrambi i casi.
+@ Swapping two digits. | It is a permutation of the basis states, available in both cases.
+(x) Un'operazione che, ripetuta due volte, dà $X$. | Serve una matrice $V$ con $V^2=X$. Ne esistono di unitarie, con elementi complessi; nessuna permutazione dei due stati ha per quadrato lo scambio.
+@ An operation that, repeated twice, gives $X$. | We need a matrix $V$ with $V^2=X$. Unitary ones exist, with complex elements; no permutation of the two states has the swap as its square.
+( ) Rovesciare una cifra a seconda di un'altra. | È la porta controllata, che è una permutazione.
+@ Flipping one digit depending on another. | It is the controlled gate, which is a permutation.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- $\ket{x}_n$ è la colonna con un $1$ nel posto $x$, e il prodotto tensoriale delle sue cifre.
+@ $\ket{x}_n$ is the column with a $1$ in place $x$, and the tensor product of its digits.
+- Le cifre si contano da destra a partire da zero: la cifra $k$ vale $2^k$, e la più alta sta sul filo in alto.
+@ Digits are counted from the right starting from zero: digit $k$ is worth $2^k$, and the highest is on the top wire.
+- $U_k$ ha $k$ identità a destra; $C_{ij}$ ha controllo $i$ e bersaglio $j$.
+@ $U_k$ has $k$ identities on its right; $C_{ij}$ has control $i$ and target $j$.
+- Le operazioni reversibili sui bit sono permutazioni, quelle sui qubit sono tutte le unitarie.
+@ The reversible operations on bits are permutations, those on qubits are all the unitary matrices.
+- $H^{\otimes n}$ e la matrice di Fourier sono i due mescolatori fondamentali.
+@ $H^{\otimes n}$ and the Fourier matrix are the two fundamental mixers.
+:::
+**Prima di questa lezione**: [Calcolare con i prodotti tensoriali](unit:spazi-complessi-e-prodotto-tensoriale-3).
+@ **Before this lesson**: [Calculating with tensor products](unit:spazi-complessi-e-prodotto-tensoriale-3).
+**Dopo questa lezione**: la galassia Quantumbra, a partire da [La moneta che interferisce](unit:qubit-1).
+@ **After this lesson**: the Quantumbra galaxy, starting from [The coin that interferes](unit:qubit-1).
+**Per approfondire**: N. D. Mermin, *Quantum Computer Science: An Introduction*, il primo capitolo; N. D. Mermin, «From Cbits to Qbits: Teaching Computer Scientists Quantum Mechanics», *American Journal of Physics*, 2003.
+@ **Further reading**: N. D. Mermin, *Quantum Computer Science: An Introduction*, the first chapter; N. D. Mermin, “From Cbits to Qbits: Teaching Computer Scientists Quantum Mechanics”, *American Journal of Physics*, 2003.

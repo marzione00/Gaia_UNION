@@ -1,0 +1,283 @@
+unit: teoremi-limite-3
+titolo: Quanti dati servono ¦ How much data is needed
+sottotitolo: Intervalli, approssimazioni e garanzie da calcolare prima di cominciare ¦ Intervals, approximations and guarantees to calculate before starting
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Trecento prove senza un guasto ¦ Three hundred trials without a failure
+Un pezzo ha superato trecento collaudi su trecento. Il produttore scrive «probabilità di guasto: zero». Quale affermazione sarebbe corretta? E quanti collaudi servono per dichiarare un guasto su diecimila?
+@ A part has passed three hundred tests out of three hundred. The maker writes “probability of failure: zero”. Which statement would be correct? And how many tests are needed to declare one failure in ten thousand?
+:::
+I teoremi limite dicono che la media si avvicina al valore vero. Chi lavora con i dati deve sapere quanto è vicina adesso, con i dati che ha, oppure quanti raccoglierne per arrivare alla precisione voluta. Servono formule rapide per il caso ordinario, correzioni per i casi in cui la campana è imprecisa, e garanzie per quando un errore costa caro. La lezione mette in fila gli attrezzi e dice quando prendere ciascuno.
+@ The limit theorems say that the mean approaches the true value. Whoever works with data must know how close it is now, with the data available, or how many to collect to reach the desired precision. We need quick formulas for the ordinary case, corrections for the cases in which the bell is inaccurate, and guarantees for when an error is expensive. The lesson lines up the tools and says when to pick each.
+
+# idea
+::: idea Una rete attorno al valore vero ¦ A net around the true value
+La media del campione cade vicino al valore vero, entro due deviazioni standard nel $95\%$ dei casi. Rovesciando il punto di vista: costruendo attorno alla media osservata un intervallo largo due deviazioni per parte, nel $95\%$ dei casi l'intervallo contiene il valore vero. Il valore vero sta fermo; è la rete che cambia posto da un campione all'altro.
+@ The sample mean falls near the true value, within two standard deviations in $95\%$ of cases. Reversing the point of view: building around the observed mean an interval two standard deviations wide on each side, in $95\%$ of cases the interval contains the true value. The true value stays still; it is the net that changes place from one sample to another.
+:::
+Chi lancia un cerchio attorno a un piolo lo centra diciannove volte su venti. Dopo un singolo lancio, a occhi chiusi, può dire quanto è affidabile il proprio braccio.
+@ Someone who throws a ring around a peg rings it nineteen times out of twenty. After a single throw, with eyes closed, they can say how reliable their own arm is.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Il lanciatore conosce il proprio braccio da mille lanci. Qui l'affidabilità viene da un teorema, e vale quanto le sue ipotesi.
+@ The thrower knows their own arm from a thousand throws. Here the reliability comes from a theorem, and is worth as much as its assumptions.
+- Il cerchio ha sempre la stessa grandezza. L'intervallo si calcola dai dati, e con pochi dati può essere troppo stretto senza avvertire.
+@ The ring always has the same size. The interval is calculated from the data, and with few data it can be too narrow without warning.
+
+# esperimento
+::: previsione Zero su trecento ¦ Zero out of three hundred
+Trecento collaudi, nessun guasto. Quale probabilità di guasto è ancora compatibile con questo risultato, se si accetta di sbagliare al massimo una volta su venti?
+@ Three hundred tests, no failures. What probability of failure is still compatible with this result, if we accept being wrong at most one time in twenty?
+( ) Soltanto zero.
+@ Only zero.
+( ) Fino a $\tfrac1{300}$.
+@ Up to $\tfrac1{300}$.
+(x) Fino a circa $\tfrac1{100}$.
+@ Up to about $\tfrac1{100}$.
+( ) Fino al $5\%$.
+@ Up to $5\%$.
+>>> esito
+Con probabilità di guasto $p$, trecento successi di fila hanno probabilità $(1-p)^{300}$. Per $p=0{,}01$ vale $0{,}049$, circa una volta su venti. La regola pratica è «tre diviso il numero delle prove». Per dichiarare al massimo uno su diecimila servono trentamila collaudi senza guasti.
+@ With probability of failure $p$, three hundred successes in a row have probability $(1-p)^{300}$. For $p=0.01$ it is $0.049$, about one time in twenty. The rule of thumb is “three divided by the number of trials”. To declare at most one in ten thousand we need thirty thousand tests without failures.
+:::
+::: laboratorio campioni
+{"vista":"forma","sorgente":"raro","n":100}
+---
+Ogni media è la quota di eventi rari in cento prove, con probabilità vera $0{,}05$. La campana segue le colonne? Guarda la coda sinistra: dove si ferma quella vera, e dove arriva la campana? Porta poi $n$ a $20$ e a $200$.
+@ Every mean is the share of rare events in a hundred trials, with true probability $0.05$. Does the bell follow the columns? Look at the left tail: where does the true one stop, and where does the bell reach? Then take $n$ to $20$ and to $200$.
+:::
+Con $n=20$ ci si aspetta un solo evento, e le colonne sono pochissime, addossate allo zero: la campana assegna probabilità a quote negative. Con $n=200$ gli eventi attesi sono dieci e la somiglianza è buona. La regola in uso chiede almeno una decina di successi e una decina di insuccessi attesi, $np\ge 10$ e $n(1-p)\ge 10$. Conta quindi il numero di eventi osservati più della grandezza del campione.
+@ With $n=20$ we expect a single event, and the columns are very few, huddled against zero: the bell assigns probability to negative shares. With $n=200$ the expected events are ten and the resemblance is good. The rule in use asks for at least about ten expected successes and ten expected failures, $np\ge 10$ and $n(1-p)\ge 10$. What counts is therefore the number of events observed more than the size of the sample.
+
+# formalismo
+::: definizione Intervallo di confidenza ¦ Confidence interval
+Per $n$ grande, l'intervallo $\bar x\pm z\,\dfrac{s}{\sqrt n}$, con $s$ deviazione standard del campione, contiene $\mu$ in una quota di campioni vicina a $2\Phi(z)-1$. Con $z=1{,}96$ la quota è il $95\%$. Per una proporzione $s=\sqrt{\hat p(1-\hat p)}$.
+@ For large $n$, the interval $\bar x\pm z\,\dfrac{s}{\sqrt n}$, with $s$ the standard deviation of the sample, contains $\mu$ in a share of samples close to $2\Phi(z)-1$. With $z=1.96$ the share is $95\%$. For a proportion $s=\sqrt{\hat p(1-\hat p)}$.
+:::
+::: legge Quante osservazioni ¦ How many observations
+Per avere un errore $\varepsilon$ al livello scelto servono circa $n=\left(\dfrac{z\,\sigma}{\varepsilon}\right)^2$ osservazioni.
+@ To have an error $\varepsilon$ at the chosen level we need about $n=\left(\dfrac{z\,\sigma}{\varepsilon}\right)^2$ observations.
+:::
+::: lettura Dal requisito al numero ¦ From the requirement to the number
+{{fig:reti}}
+---
+$$n=\left(\frac{\parte{z}{z}\;\parte{s}{\sigma}}{\parte{e}{\varepsilon}}\right)^{2}$$
+[z] $z$ : quanto si vuole essere sicuri: $1{,}96$ per il $95\%$, $2{,}58$ per il $99\%$
+@ how sure we want to be: $1.96$ for $95\%$, $2.58$ for $99\%$
+[s] $\sigma$ : quanto varia una singola osservazione
+@ how much a single observation varies
+[e] $\varepsilon$ : la semilarghezza della rete: la precisione richiesta
+@ the half-width of the net: the precision required
+:::
+Quando la campana è insufficiente si usano disuguaglianze valide per ogni $n$. Per osservazioni comprese fra $0$ e $1$ la più comoda è quella di Hoeffding: $P(|\bar X_n-\mu|\ge\varepsilon)\le 2e^{-2n\varepsilon^2}$.
+@ When the bell is not enough we use inequalities valid for every $n$. For observations between $0$ and $1$ the most convenient is Hoeffding's: $P(|\bar X_n-\mu|\ge\varepsilon)\le 2e^{-2n\varepsilon^2}$.
+| Metodo | $n$ per $\varepsilon=0{,}03$ al $95\%$ | Quando si usa |
+@ | Method | $n$ for $\varepsilon=0.03$ at $95\%$ | When it is used |
+|---|---|---|
+| campana | $1068$ | casi ordinari, $n$ grande |
+@ | bell | $1068$ | ordinary cases, large $n$ |
+| Hoeffding | $2050$ | garanzia per dati fra $0$ e $1$ |
+@ | Hoeffding | $2050$ | guarantee for data between $0$ and $1$ |
+| Chebyshev | $5556$ | si conosce soltanto la varianza |
+@ | Chebyshev | $5556$ | only the variance is known |
+Per i conteggi c'è un ritocco utile. Una variabile che assume valori interi ha barre larghe uno, e la barra di $60$ va da $59{,}5$ a $60{,}5$. Usando questi bordi, la **correzione di continuità**, la campana migliora molto.
+@ For counts there is a useful adjustment. A variable that takes whole values has bars of width one, and the bar of $60$ goes from $59.5$ to $60.5$. Using these edges, the **continuity correction**, the bell improves a great deal.
+Prima di raccogliere i dati conviene quindi fare tre passi. Si stabilisce quale errore è accettabile per la decisione da prendere. Si stima $\sigma$, con una prova ridotta o con il caso peggiore. Si calcola $n$, e ci si chiede se è raggiungibile. Se è troppo grande, è meglio saperlo subito: si può accettare un errore maggiore, ridurre la variabilità delle misure, oppure rinunciare senza sprecare tempo.
+@ Before collecting the data it is therefore best to take three steps. We establish what error is acceptable for the decision to be made. We estimate $\sigma$, with a small trial or with the worst case. We calculate $n$, and ask whether it can be reached. If it is too large, it is better to know at once: we can accept a larger error, reduce the variability of the measurements, or give up without wasting time.
+::: approfondimento Che cosa vuol dire novantacinque per cento ¦ What ninety-five per cent means
+Un intervallo calcolato, per esempio fra $0{,}49$ e $0{,}55$, contiene il valore vero oppure no. Il $95\%$ descrive il procedimento: applicato a molti campioni, colpisce diciannove volte su venti. Dire «c'è il $95\%$ di probabilità che il valore stia qui» richiede un passo in più, assegnare una probabilità ai valori possibili prima di vedere i dati, come nella stazione sul teorema di Bayes. Con molti dati e nessuna opinione forte di partenza le due letture danno numeri quasi uguali. Con pochi dati possono separarsi molto, e conviene dichiarare quale si sta usando.
+@ A calculated interval, for example between $0.49$ and $0.55$, either contains the true value or does not. The $95\%$ describes the procedure: applied to many samples, it hits nineteen times out of twenty. Saying “there is a $95\%$ probability that the value lies here” requires one more step, assigning a probability to the possible values before seeing the data, as in the station on Bayes' theorem. With many data and no strong initial opinion the two readings give almost equal numbers. With few data they can part a great deal, and it is best to declare which one is being used.
+:::
+
+# dimostrazione
+**L'intervallo.** Per il teorema centrale $P\!\left(-z\le\tfrac{\bar X_n-\mu}{\sigma/\sqrt n}\le z\right)\approx 2\Phi(z)-1$. Le due disuguaglianze, risolte rispetto a $\mu$, dicono $\bar X_n-z\tfrac{\sigma}{\sqrt n}\le\mu\le\bar X_n+z\tfrac{\sigma}{\sqrt n}$. Sostituire $\sigma$ con $s$ introduce un errore che svanisce per $n$ grande. $\square$
+@ **The interval.** By the central theorem $P\!\left(-z\le\tfrac{\bar X_n-\mu}{\sigma/\sqrt n}\le z\right)\approx 2\Phi(z)-1$. The two inequalities, solved for $\mu$, say $\bar X_n-z\tfrac{\sigma}{\sqrt n}\le\mu\le\bar X_n+z\tfrac{\sigma}{\sqrt n}$. Replacing $\sigma$ with $s$ introduces an error that vanishes for large $n$. $\square$
+**La regola del tre.** Zero eventi in $n$ prove: $(1-p)^n=0{,}05$ dà $n\ln(1-p)=-3{,}00$. Per $p$ piccolo $\ln(1-p)\approx -p$, quindi $p\approx\tfrac3n$. $\square$
+@ **The rule of three.** Zero events in $n$ trials: $(1-p)^n=0.05$ gives $n\ln(1-p)=-3.00$. For small $p$, $\ln(1-p)\approx -p$, hence $p\approx\tfrac3n$. $\square$
+**Il caso peggiore di una proporzione.** $p(1-p)=\tfrac14-\left(p-\tfrac12\right)^2\le\tfrac14$. Senza informazioni su $p$ si usa $\sigma=\tfrac12$, e per il $95\%$ si ottiene la formula rapida $n\approx\tfrac1{\varepsilon^2}$. $\square$
+@ **The worst case of a proportion.** $p(1-p)=\tfrac14-\left(p-\tfrac12\right)^2\le\tfrac14$. With no information on $p$ we use $\sigma=\tfrac12$, and for $95\%$ we get the quick formula $n\approx\tfrac1{\varepsilon^2}$. $\square$
+
+# esempi
+::: esempio Sessanta teste su cento ¦ Sixty heads out of a hundred
+Con una moneta equa, quanto è probabile ottenere almeno $60$ teste in $100$ lanci?
+@ With a fair coin, how likely is it to get at least $60$ heads in $100$ tosses?
+**La campana semplice.** Media $50$, deviazione $5$: $z=2$, e $1-\Phi(2)\approx 0{,}0228$.
+@ **The simple bell.** Mean $50$, standard deviation $5$: $z=2$, and $1-\Phi(2)\approx 0.0228$.
+**Con la correzione.** «Almeno $60$» comincia a $59{,}5$: $z=1{,}9$, e $1-\Phi(1{,}9)\approx 0{,}0287$.
+@ **With the correction.** “At least $60$” starts at $59.5$: $z=1.9$, and $1-\Phi(1.9)\approx 0.0287$.
+**Il valore esatto.** $0{,}0284$, sommando la binomiale. Mezzo punto di attenzione ha ridotto l'errore di venti volte.
+@ **The exact value.** $0.0284$, adding up the binomial. Half a point of care has reduced the error twentyfold.
+:::
+::: esempio Due versioni di una pagina ¦ Two versions of a page
+La versione A di una pagina è vista da $10\,000$ persone e $300$ comprano; la B da altre $10\,000$ e $340$ comprano. La B è migliore?
+@ Version A of a page is seen by $10\,000$ people and $300$ buy; B by another $10\,000$ and $340$ buy. Is B better?
+**La differenza.** $0{,}034-0{,}030=0{,}004$.
+@ **The difference.** $0.034-0.030=0.004$.
+**La sua deviazione.** Le varianze si sommano: $\sqrt{\tfrac{0{,}030\cdot 0{,}970}{10\,000}+\tfrac{0{,}034\cdot 0{,}966}{10\,000}}\approx 0{,}0025$.
+@ **Its standard deviation.** The variances add: $\sqrt{\tfrac{0.030\cdot 0.970}{10\,000}+\tfrac{0.034\cdot 0.966}{10\,000}}\approx 0.0025$.
+**Il giudizio.** $\tfrac{0{,}004}{0{,}0025}\approx 1{,}6$ deviazioni: l'intervallo al $95\%$, da $-0{,}001$ a $0{,}009$, contiene lo zero. I dati sono insufficienti.
+@ **The verdict.** $\tfrac{0.004}{0.0025}\approx 1.6$ standard deviations: the $95\%$ interval, from $-0.001$ to $0.009$, contains zero. The data are insufficient.
+**Quanti servivano.** Per portare quella differenza a $1{,}96$ deviazioni, circa $15\,000$ visite per versione. Questo conto andava fatto prima.
+@ **How many were needed.** To bring that difference to $1.96$ standard deviations, about $15\,000$ visits per version. This calculation should have been made beforehand.
+:::
+::: esempio Dodici giorni di traffico ¦ Twelve days of traffic
+In $144$ intervalli il tempo medio di risposta è $20$ ms, con deviazione $6$ ms. Intervallo di confidenza al $95\%$ e al $99\%$?
+@ In $144$ intervals the mean response time is $20$ ms, with standard deviation $6$ ms. Confidence interval at $95\%$ and at $99\%$?
+**La deviazione della media.** $\tfrac6{12}=0{,}5$ ms.
+@ **The standard deviation of the mean.** $\tfrac6{12}=0.5$ ms.
+**Gli intervalli.** $20\pm 0{,}98$ e $20\pm 1{,}29$.
+@ **The intervals.** $20\pm 0.98$ and $20\pm 1.29$.
+**Il dubbio.** Intervalli vicini nel tempo si somigliano. Se il rallentamento delle dieci riguarda anche quello delle dieci e un minuto, le osservazioni efficaci sono meno di $144$ e la rete vera è più larga.
+@ **The doubt.** Intervals close in time resemble one another. If the slowdown at ten o'clock also concerns one minute past ten, the effective observations are fewer than $144$ and the true net is wider.
+:::
+Il programma calcola quante volte la rete al $95\%$ prende davvero una proporzione, sommando la binomiale.
+@ The program calculates how often the $95\%$ net really catches a proportion, by adding up the binomial.
+```python La copertura vera di un intervallo ¦ The true coverage of an interval
+from math import comb, sqrt
+
+def ⟦copertura¦coverage⟧(n, p):
+    ⟦totale¦total⟧ = 0.0
+    for k in range(n + 1):
+        q = k / n
+        ⟦raggio¦radius⟧ = 1.96 * sqrt(q * (1 - q) / n)
+        if q - ⟦raggio¦radius⟧ <= p <= q + ⟦raggio¦radius⟧:
+            ⟦totale¦total⟧ += comb(n, k) * p ** k * (1 - p) ** (n - k)
+    return ⟦totale¦total⟧
+
+for n, p in [(100, 0.5), (100, 0.1), (100, 0.02), (1000, 0.02)]:
+    print(f"n = {n:4}  p = {p:4}  ⟦copertura¦coverage⟧ {⟦copertura¦coverage⟧(n, p):.3f}")
+>>> uscita
+⟦n =  100  p =  0.5  copertura 0.943¦n =  100  p =  0.5  coverage 0.943⟧
+⟦n =  100  p =  0.1  copertura 0.932¦n =  100  p =  0.1  coverage 0.932⟧
+⟦n =  100  p = 0.02  copertura 0.866¦n =  100  p = 0.02  coverage 0.866⟧
+⟦n = 1000  p = 0.02  copertura 0.950¦n = 1000  p = 0.02  coverage 0.950⟧
+```
+Con $p=0{,}02$ e cento prove la rete dichiara $95$ e prende $87$: gli eventi attesi sono due, troppo pochi. Con mille prove torna onesta.
+@ With $p=0.02$ and a hundred trials the net claims $95$ and catches $87$: the expected events are two, too few. With a thousand trials it becomes honest again.
+
+# errori
+::: errore Leggere l'intervallo come dispersione dei dati ¦ Reading the interval as the spread of the data
+$20\pm 0{,}98$ ms riguarda la media. I singoli tempi, con deviazione $6$, vanno da circa $8$ a $32$ ms.
+@ $20\pm 0.98$ ms concerns the mean. The single times, with standard deviation $6$, go from about $8$ to $32$ ms.
+:::
+::: errore Fermarsi quando il risultato piace ¦ Stopping when the result pleases
+Guardare i dati ogni giorno e chiudere la prova appena la differenza supera due deviazioni porta a scoperte false molto più spesso del $5\%$. Il numero di osservazioni si fissa prima, oppure si usano metodi pensati per i controlli ripetuti.
+@ Looking at the data every day and ending the trial as soon as the difference exceeds two standard deviations leads to false discoveries much more often than $5\%$. The number of observations is fixed beforehand, or we use methods designed for repeated checks.
+:::
+::: errore Usare la campana con due o tre eventi ¦ Using the bell with two or three events
+Se gli eventi osservati sono pochi si usano la binomiale o Poisson direttamente. Il calcolatore somma cento termini in un istante.
+@ If the events observed are few we use the binomial or Poisson directly. The computer adds up a hundred terms in an instant.
+:::
+
+# esercizi
+::: esercizio Millecinquecento voli ¦ Fifteen hundred flights [base]
+Un drone ha completato $1500$ voli senza incidenti. Quale probabilità di incidente per volo si può escludere, con fiducia del $95\%$?
+@ A drone has completed $1500$ flights without accidents. What probability of an accident per flight can be excluded, with $95\%$ confidence?
+>>> soluzione
+**La regola.** $\tfrac3{1500}=0{,}002$.
+@ **The rule.** $\tfrac3{1500}=0.002$.
+---
+**La lettura.** Si escludono probabilità superiori a due su mille. Un uso quotidiano richiede molto di più.
+@ **The reading.** Probabilities above two in a thousand are excluded. Daily use requires much more.
+:::
+::: esercizio Il diametro medio ¦ The mean diameter [base]
+La deviazione di un processo è $0{,}08$ mm. Quanti pezzi misurare per stimare il diametro medio entro $0{,}01$ mm al $95\%$? E al $99\%$?
+@ The standard deviation of a process is $0.08$ mm. How many parts must be measured to estimate the mean diameter within $0.01$ mm at $95\%$? And at $99\%$?
+>>> soluzione
+**Al 95%.** $\left(\tfrac{1{,}96\cdot 0{,}08}{0{,}01}\right)^2=15{,}68^2\approx 246$.
+@ **At 95%.** $\left(\tfrac{1.96\cdot 0.08}{0.01}\right)^2=15.68^2\approx 246$.
+---
+**Al 99%.** $\left(2{,}58\cdot 8\right)^2\approx 426$.
+@ **At 99%.** $\left(2.58\cdot 8\right)^2\approx 426$.
+:::
+::: esercizio Fra quarantacinque e cinquantacinque ¦ Between forty-five and fifty-five [medio]
+Con la campana, con e senza correzione, calcola la probabilità di ottenere fra $45$ e $55$ teste, estremi compresi, in $100$ lanci. Il valore esatto è $0{,}7287$.
+@ With the bell, with and without the correction, calculate the probability of getting between $45$ and $55$ heads, ends included, in $100$ tosses. The exact value is $0.7287$.
+>>> soluzione
+**Senza.** $z=\pm1$: $0{,}683$.
+@ **Without.** $z=\pm1$: $0.683$.
+---
+**Con.** Da $44{,}5$ a $55{,}5$, $z=\pm 1{,}1$: $0{,}7287$.
+@ **With.** From $44.5$ to $55.5$, $z=\pm 1.1$: $0.7287$.
+---
+**La ragione.** Le due mezze barre agli estremi valgono quasi cinque centesimi.
+@ **The reason.** The two half bars at the ends are worth almost five hundredths.
+:::
+::: esercizio Prima o dopo ¦ Before or after [medio]
+Si vuole scoprire se un farmaco alza la guarigione dal $50\%$ al $60\%$. Con due gruppi di $n$ persone, quale $n$ rende la differenza pari a $2{,}8$ deviazioni standard, valore usato in genere per avere l'$80\%$ di probabilità di accorgersene?
+@ We want to find out whether a drug raises recovery from $50\%$ to $60\%$. With two groups of $n$ people, what $n$ makes the difference equal to $2.8$ standard deviations, the value generally used to have an $80\%$ probability of noticing it?
+>>> soluzione
+**La varianza della differenza.** $\tfrac{0{,}25+0{,}24}n=\tfrac{0{,}49}n$.
+@ **The variance of the difference.** $\tfrac{0.25+0.24}n=\tfrac{0.49}n$.
+---
+**La condizione.** $0{,}1=2{,}8\cdot\tfrac{0{,}7}{\sqrt n}$, quindi $\sqrt n=19{,}6$.
+@ **The condition.** $0.1=2.8\cdot\tfrac{0.7}{\sqrt n}$, hence $\sqrt n=19.6$.
+---
+**Il numero.** $n\approx 385$ per gruppo. Per una differenza di cinque punti ne servirebbero circa quattro volte tanti.
+@ **The number.** $n\approx 385$ per group. For a difference of five points about four times as many would be needed.
+:::
+::: esercizio Mille domande insieme ¦ A thousand questions at once [avanzato]
+Si stimano mille proporzioni sugli stessi $n$ dati, e si vuole che tutte abbiano errore minore di $0{,}05$ con probabilità almeno $95\%$. Con Hoeffding quanto deve valere $n$? E per una sola proporzione?
+@ A thousand proportions are estimated on the same $n$ data, and we want all of them to have an error below $0.05$ with probability at least $95\%$. With Hoeffding what must $n$ be? And for a single proportion?
+>>> soluzione
+**Una sola.** $2e^{-2n\cdot 0{,}0025}\le 0{,}05$: $n\ge\tfrac{\ln 40}{0{,}005}\approx 738$.
+@ **A single one.** $2e^{-2n\cdot 0.0025}\le 0.05$: $n\ge\tfrac{\ln 40}{0.005}\approx 738$.
+---
+**Mille.** La probabilità che almeno una sbagli è al massimo la somma: $2000\,e^{-0{,}005n}\le 0{,}05$, $n\ge\tfrac{\ln 40\,000}{0{,}005}\approx 2120$.
+@ **A thousand.** The probability that at least one is wrong is at most the sum: $2000\,e^{-0.005n}\le 0.05$, $n\ge\tfrac{\ln 40\,000}{0.005}\approx 2120$.
+---
+**La lettura.** Mille domande costano meno del triplo di una, perché il numero di domande entra in un logaritmo. Su questo fatto poggia la teoria dell'apprendimento automatico.
+@ **The reading.** A thousand questions cost less than three times one, because the number of questions enters a logarithm. The theory of machine learning rests on this fact.
+:::
+
+# domande
+::: domanda Più sicuri, stessi dati ¦ Surer, same data
+Con gli stessi dati si passa dal $95\%$ al $99\%$. L'intervallo:
+@ With the same data we go from $95\%$ to $99\%$. The interval:
+(x) Si allarga. | $z$ passa da $1{,}96$ a $2{,}58$: la sicurezza si paga in precisione.
+@ Widens. | $z$ goes from $1.96$ to $2.58$: certainty is paid for in precision.
+( ) Si restringe. | Una rete più stretta mancherebbe più spesso il bersaglio.
+@ Narrows. | A narrower net would miss the target more often.
+( ) Resta uguale. | Resta uguale il centro.
+@ Stays the same. | What stays the same is the centre.
+:::
+::: domanda Il significato della rete ¦ The meaning of the net
+Un intervallo al $95\%$ è $[0{,}49;\,0{,}55]$. Quale lettura è corretta?
+@ A $95\%$ interval is $[0.49,\,0.55]$. Which reading is correct?
+( ) Il $95\%$ dei dati sta fra $0{,}49$ e $0{,}55$. | L'intervallo riguarda la media; i dati sono molto più dispersi.
+@ $95\%$ of the data lie between $0.49$ and $0.55$. | The interval concerns the mean; the data are much more spread out.
+( ) Il prossimo campione darà una media in quell'intervallo nel $95\%$ dei casi. | Anche il prossimo campione oscilla, attorno al valore vero e lontano da questo centro.
+@ The next sample will give a mean in that interval in $95\%$ of cases. | The next sample fluctuates too, around the true value and away from this centre.
+(x) Il procedimento usato contiene il valore vero in circa $95$ campioni su $100$. | La percentuale descrive l'affidabilità del metodo.
+@ The procedure used contains the true value in about $95$ samples out of $100$. | The percentage describes the reliability of the method.
+:::
+::: domanda Pochi eventi ¦ Few events
+Su $50\,000$ persone si osservano $4$ casi di una malattia. Perché la formula con la campana è inaffidabile?
+@ Out of $50\,000$ people $4$ cases of a disease are observed. Why is the formula with the bell unreliable?
+( ) Il campione è troppo piccolo. | Il campione è enorme; sono pochi gli eventi.
+@ The sample is too small. | The sample is huge; it is the events that are few.
+(x) Gli eventi sono troppo pochi. | Con quattro casi la distribuzione è asimmetrica: conviene Poisson.
+@ The events are too few. | With four cases the distribution is asymmetric: Poisson is better.
+( ) La malattia è ignota. | Il conto usa soltanto i numeri.
+@ The disease is unknown. | The calculation uses only the numbers.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Media più o meno $1{,}96$ volte $\tfrac s{\sqrt n}$: la rete al $95\%$.
+@ Mean plus or minus $1.96$ times $\tfrac s{\sqrt n}$: the $95\%$ net.
+- Il numero di dati si calcola prima: $n=(z\sigma/\varepsilon)^2$.
+@ The number of data is calculated beforehand: $n=(z\sigma/\varepsilon)^2$.
+- Zero eventi in $n$ prove: il massimo credibile è circa $\tfrac3n$.
+@ Zero events in $n$ trials: the largest credible value is about $\tfrac3n$.
+- Con meno di una decina di eventi attesi si lascia la campana e si usa la legge esatta.
+@ With fewer than about ten expected events we leave the bell and use the exact distribution.
+:::
+**Prima di questa lezione**: [Due teoremi e le loro ipotesi](unit:teoremi-limite-2).
+@ **Before this lesson**: [Two theorems and their assumptions](unit:teoremi-limite-2).
+**Dopo questa lezione**: [Simulare, sondare, diffidare](unit:teoremi-limite-4).
+@ **After this lesson**: [Simulating, surveying, distrusting](unit:teoremi-limite-4).
+**Per approfondire**: L. Wasserman, *All of Statistics*, i capitoli 4, 5 e 6; D. Freedman, R. Pisani e R. Purves, *Statistica*, i capitoli sugli intervalli di confidenza.
+@ **Further reading**: L. Wasserman, *All of Statistics*, chapters 4, 5 and 6; D. Freedman, R. Pisani and R. Purves, *Statistics*, the chapters on confidence intervals.

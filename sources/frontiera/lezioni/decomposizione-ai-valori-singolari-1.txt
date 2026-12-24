@@ -1,0 +1,270 @@
+unit: decomposizione-ai-valori-singolari-1
+titolo: Dal cerchio all'ellisse ¦ From circle to ellipse
+sottotitolo: Ogni matrice allunga lungo direzioni perpendicolari e poi ruota ¦ Every matrix stretches along perpendicular directions and then rotates
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Quale direzione si allunga di più? ¦ Which direction is stretched the most?
+Uno scorrimento inclina le figure senza cambiarne l'area. Alcune frecce si allungano, altre si accorciano. Lo scorrimento non è una matrice simmetrica, e il teorema spettrale tace. Esistono comunque due direzioni speciali, e in che cosa sono speciali?
+@ A shear slants figures without changing their area. Some arrows get longer, others shorter. The matrix of a shear is not symmetric, and the spectral theorem is silent. Are there special directions all the same, and in what way are they special?
+:::
+Gli autovettori qui deludono: lo scorrimento $\begin{pmatrix}1&1\\0&1\end{pmatrix}$ ne ha una sola direzione, e una matrice rettangolare ne è del tutto priva, perché l'arrivo e la partenza sono spazi diversi. Conviene cambiare domanda. Invece di cercare frecce che mantengono la propria direzione, si cercano frecce perpendicolari che restano perpendicolari dopo la trasformazione. Queste esistono sempre, per ogni matrice, e portano alla scomposizione più utile di tutta l'algebra lineare.
+@ Eigenvectors are disappointing here: the shear $\begin{pmatrix}1&1\\0&1\end{pmatrix}$ has only one direction of them, and a rectangular matrix has none at all, because the arrival and starting spaces differ. It is best to change the question. Instead of looking for arrows that keep their own direction, we look for perpendicular arrows that stay perpendicular after the transformation. These always exist, for every matrix, and they lead to the most useful decomposition in all of linear algebra.
+
+# idea
+::: idea Ruotare, allungare, ruotare ¦ Rotate, stretch, rotate
+Una matrice trasforma il cerchio di raggio uno in un'ellisse. Gli assi dell'ellisse sono perpendicolari, e vengono da due frecce del cerchio che erano anch'esse perpendicolari. Qualunque matrice fa quindi tre cose semplici, una dopo l'altra: gira il cerchio in modo da portare quelle due frecce sugli assi, allunga o accorcia lungo gli assi, gira il risultato nella posizione finale. Le due lunghezze dell'ellisse dicono quanto la matrice è capace di ingrandire e di schiacciare.
+@ A matrix transforms the circle of radius one into an ellipse. The axes of the ellipse are perpendicular, and they come from two arrows of the circle that were perpendicular too. Every matrix therefore does three simple things, one after the other: it turns the circle so as to bring those two arrows onto the axes, stretches or shortens along the axes, turns the result into its final position. The two lengths of the ellipse say how much the matrix can enlarge and flatten.
+:::
+Un fornaio che schiaccia una pallina di impasto con il mattarello ottiene un ovale. La pallina era uguale da ogni parte; l'ovale ha una direzione lunga e una corta, decise da come è stato mosso il mattarello.
+@ A baker who flattens a ball of dough with a rolling pin obtains an oval. The ball was the same on every side; the oval has a long direction and a short one, decided by how the pin was moved.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- L'impasto si allarga in modo irregolare. Una matrice trasforma il cerchio in un'ellisse esatta, oppure in un segmento o in un punto.
+@ The dough spreads irregularly. A matrix transforms the circle into an exact ellipse, or into a segment or a point.
+- Guardando l'ovale si vedono gli assi e si ignora da quali punti della pallina provengano. La matrice conserva questa informazione, ed è metà della scomposizione.
+@ Looking at the oval we see the axes and do not know which points of the ball they come from. The matrix keeps this information, and it is half of the decomposition.
+
+# esperimento
+::: previsione Lo scorrimento e il cerchio ¦ The shear and the circle
+Lo scorrimento $\begin{pmatrix}1&1\\0&1\end{pmatrix}$ conserva le aree. Che cosa diventa il cerchio di raggio uno?
+@ The shear $\begin{pmatrix}1&1\\0&1\end{pmatrix}$ preserves areas. What does the circle of radius one become?
+( ) Un cerchio, perché l'area è la stessa.
+@ A circle, because the area is the same.
+(x) Un'ellisse, con i semiassi che hanno prodotto $1$.
+@ An ellipse, whose semi-axes have product $1$.
+( ) Un'ellisse con i semiassi lungo $x$ e lungo $y$.
+@ An ellipse with semi-axes along $x$ and along $y$.
+( ) Una figura con due punte, a forma di foglia.
+@ A figure with two tips, shaped like a leaf.
+>>> esito
+L'area di un'ellisse è $\pi$ per il prodotto dei semiassi, e deve restare $\pi$: il prodotto è $1$. I semiassi sono circa $1{,}618$ e $0{,}618$, il rapporto aureo e il suo inverso, e gli assi sono inclinati. In generale il prodotto dei due semiassi è $|\det A|$.
+@ The area of an ellipse is $\pi$ times the product of the semi-axes, and it must remain $\pi$: the product is $1$. The semi-axes are about $1.618$ and $0.618$, the golden ratio and its inverse, and the axes are tilted. In general the product of the two semi-axes is $|\det A|$.
+:::
+::: laboratorio trasformazioni
+{"vista":"assi","matrice":[[1,1],[0,1]],"angolo":10}
+---
+A sinistra due frecce perpendicolari sul cerchio, a destra le loro immagini sull'ellisse. Gira la coppia finché anche le immagini formano un angolo retto, e leggi le due lunghezze.
+@ On the left two perpendicular arrows on the circle, on the right their images on the ellipse. Turn the pair until the images form a right angle too, and read the two lengths.
+:::
+L'angolo retto a destra compare a circa $58°$, e in quel momento una delle due immagini è l'asse lungo dell'ellisse, l'altra l'asse corto. Le due richieste, «immagini perpendicolari» e «allungamento massimo», individuano la stessa coppia: è il fatto centrale della lezione. Prova poi una matrice simmetrica, per esempio $\begin{pmatrix}2&1\\1&2\end{pmatrix}$: le frecce speciali puntano nella stessa direzione delle loro immagini, e si ritrovano gli autovettori.
+@ The right angle on the right appears at about $58°$, and at that moment one of the two images is the long axis of the ellipse, the other the short axis. The two requests, “perpendicular images” and “greatest stretch”, identify the same pair: it is the central fact of the lesson. Then try a symmetric matrix, for example $\begin{pmatrix}2&1\\1&2\end{pmatrix}$: the special arrows point in the same direction as their images, and we find the eigenvectors again.
+
+# formalismo
+::: definizione Valori e vettori singolari ¦ Singular values and vectors
+Sia $A$ una matrice $m\times n$. Un numero $\sigma\ge 0$ è un **valore singolare** di $A$ se esistono due vettori di lunghezza uno, $\vect{v}$ in $\mathbb{R}^n$ e $\vect{u}$ in $\mathbb{R}^m$, con $A\vect{v}=\sigma\vect{u}$ e $A^{\mathsf T}\vect{u}=\sigma\vect{v}$. I due vettori si dicono **singolari**, destro e sinistro.
+@ Let $A$ be an $m\times n$ matrix. A number $\sigma\ge 0$ is a **singular value** of $A$ if there are two vectors of length one, $\vect{v}$ in $\mathbb{R}^n$ and $\vect{u}$ in $\mathbb{R}^m$, with $A\vect{v}=\sigma\vect{u}$ and $A^{\mathsf T}\vect{u}=\sigma\vect{v}$. The two vectors are called **singular**, right and left.
+:::
+Il vettore destro $\vect{v}$ sta sul cerchio di partenza, il sinistro $\vect{u}$ indica la direzione dell'asse di arrivo, $\sigma$ è la lunghezza del semiasse. L'ordine tradizionale è dal più grande al più piccolo: $\sigma_1\ge\sigma_2\ge\dots\ge 0$.
+@ The right vector $\vect{v}$ lies on the starting circle, the left one $\vect{u}$ gives the direction of the arrival axis, $\sigma$ is the length of the semi-axis. The traditional order is from the largest to the smallest: $\sigma_1\ge\sigma_2\ge\dots\ge 0$.
+::: lettura Due frecce sul cerchio, due assi dell'ellisse ¦ Two arrows on the circle, two axes of the ellipse
+{{fig:cerchio}}
+---
+$$A\,\parte{v}{\vect{v}_1}=\parte{s}{\sigma_1}\,\parte{u}{\vect{u}_1},\qquad A\,\parte{w}{\vect{v}_2}=\parte{s}{\sigma_2}\,\parte{z}{\vect{u}_2}$$
+[v] $\vect{v}_1$ : la freccia del cerchio che viene allungata di più
+@ the arrow of the circle that is stretched the most
+[w] $\vect{v}_2$ : quella perpendicolare, che viene allungata di meno
+@ the perpendicular one, which is stretched the least
+[u] $\vect{u}_1$ : la direzione dell'asse lungo
+@ the direction of the long axis
+[z] $\vect{u}_2$ : la direzione dell'asse corto
+@ the direction of the short axis
+[s] $\sigma_1,\sigma_2$ : le lunghezze dei due semiassi
+@ the lengths of the two semi-axes
+:::
+La definizione vale senza cambiamenti in ogni dimensione. Una matrice $3\times 3$ trasforma la sfera in un ellissoide con tre semiassi; una $1000\times 20$ porta la sfera di uno spazio a venti dimensioni in un ellissoide che ne ha al massimo venti, immerso in uno spazio che ne ha mille. Nessuno può disegnarlo, e i suoi semiassi si calcolano come nel piano.
+@ The definition holds unchanged in every dimension. A $3\times 3$ matrix transforms the sphere into an ellipsoid with three semi-axes; a $1000\times 20$ one takes the sphere of a space with twenty dimensions to an ellipsoid that has at most twenty, immersed in a space that has a thousand. Nobody can draw it, and its semi-axes are calculated as in the plane.
+I valori singolari si calcolano passando per una matrice simmetrica già incontrata, quella delle equazioni normali.
+@ The singular values are calculated through a symmetric matrix we have already met, the one of the normal equations.
+::: legge Da $A^{\mathsf T}A$ ai valori singolari ¦ From $A^{\mathsf T}A$ to the singular values
+I vettori singolari destri sono gli autovettori di $A^{\mathsf T}A$, e i valori singolari sono le radici quadrate dei suoi autovalori: $\sigma_i=\sqrt{\lambda_i(A^{\mathsf T}A)}$. Inoltre $\sigma_1$ è il massimo di $\lVert A\vect{x}\rVert$ sui vettori di lunghezza uno.
+@ The right singular vectors are the eigenvectors of $A^{\mathsf T}A$, and the singular values are the square roots of its eigenvalues: $\sigma_i=\sqrt{\lambda_i(A^{\mathsf T}A)}$. Moreover $\sigma_1$ is the maximum of $\lVert A\vect{x}\rVert$ over the vectors of length one.
+:::
+Il massimo allungamento $\sigma_1$ si chiama **norma** della matrice e si scrive $\lVert A\rVert$. Vale sempre $\lVert A\vect{x}\rVert\le\sigma_1\lVert\vect{x}\rVert$, e questo limite serve ogni volta che si vuole sapere quanto un errore possa crescere attraversando un calcolo.
+@ The greatest stretch $\sigma_1$ is called the **norm** of the matrix and is written $\lVert A\rVert$. We always have $\lVert A\vect{x}\rVert\le\sigma_1\lVert\vect{x}\rVert$, and this limit is useful whenever we want to know how much an error can grow in passing through a calculation.
+| | Autovalori | Valori singolari |
+@ | | Eigenvalues | Singular values |
+|---|---|---|
+| per quali matrici | quadrate | tutte |
+@ | for which matrices | square | all |
+| esistono sempre? | possono essere complessi, o mancare gli autovettori | sempre, reali e mai negativi |
+@ | do they always exist? | they can be complex, or eigenvectors may be missing | always, real and never negative |
+| che cosa descrivono | direzioni che restano se stesse | allungamento massimo e minimo |
+@ | what they describe | directions that remain themselves | greatest and least stretch |
+| utili per | applicare la matrice molte volte | capire che cosa fa una volta |
+@ | useful for | applying the matrix many times | understanding what it does once |
+| se $A$ è simmetrica | $\lambda_i$ | $|\lambda_i|$ |
+@ | if $A$ is symmetric | $\lambda_i$ | $|\lambda_i|$ |
+::: approfondimento Una freccia lunga dopo un passo, corta dopo cento ¦ An arrow long after one step, short after a hundred
+Autovalori e valori singolari possono raccontare storie opposte. La matrice $\begin{pmatrix}0{,}5&10\\0&0{,}5\end{pmatrix}$ ha un solo autovalore, $0{,}5$: applicandola cento volte ogni vettore svanisce. Eppure il suo primo valore singolare supera $10$, quindi al primo passo una freccia può diventare dieci volte più lunga. Un sistema può dunque essere stabile a lungo andare e pericoloso subito, come un'influenza che passa da sola dopo una febbre altissima. Chi progetta ponti, aerei o reti elettriche guarda entrambe le liste.
+@ Eigenvalues and singular values can tell opposite stories. The matrix $\begin{pmatrix}0.5&10\\0&0.5\end{pmatrix}$ has a single eigenvalue, $0.5$: applying it a hundred times every vector vanishes. And yet its first singular value exceeds $10$, so at the first step an arrow can become ten times longer. A system can thus be stable in the long run and dangerous at once, like an influenza that passes by itself after a very high fever. Whoever designs bridges, aircraft or power networks looks at both lists.
+:::
+
+# dimostrazione
+**La coppia speciale esiste.** $A^{\mathsf T}A$ è simmetrica, e $\vect{x}^{\mathsf T}A^{\mathsf T}A\vect{x}=\lVert A\vect{x}\rVert^2\ge 0$: è semidefinita positiva. Per il teorema spettrale ha una base ortonormale di autovettori $\vect{v}_1,\dots,\vect{v}_n$, con autovalori $\lambda_1\ge\dots\ge\lambda_n\ge 0$.
+@ **The special pair exists.** $A^{\mathsf T}A$ is symmetric, and $\vect{x}^{\mathsf T}A^{\mathsf T}A\vect{x}=\lVert A\vect{x}\rVert^2\ge 0$: it is positive semidefinite. By the spectral theorem it has an orthonormal basis of eigenvectors $\vect{v}_1,\dots,\vect{v}_n$, with eigenvalues $\lambda_1\ge\dots\ge\lambda_n\ge 0$.
+**Le immagini sono perpendicolari.** $(A\vect{v}_i)\cdot(A\vect{v}_j)=\vect{v}_i^{\mathsf T}A^{\mathsf T}A\vect{v}_j=\lambda_j\,\vect{v}_i\cdot\vect{v}_j$. Per $i\neq j$ è zero; per $i=j$ dà $\lVert A\vect{v}_i\rVert^2=\lambda_i$.
+@ **The images are perpendicular.** $(A\vect{v}_i)\cdot(A\vect{v}_j)=\vect{v}_i^{\mathsf T}A^{\mathsf T}A\vect{v}_j=\lambda_j\,\vect{v}_i\cdot\vect{v}_j$. For $i\neq j$ it is zero; for $i=j$ it gives $\lVert A\vect{v}_i\rVert^2=\lambda_i$.
+**Le due uguaglianze della definizione.** Poniamo $\sigma_i=\sqrt{\lambda_i}$ e, se $\sigma_i>0$, $\vect{u}_i=\tfrac1{\sigma_i}A\vect{v}_i$, che ha lunghezza uno. Allora $A\vect{v}_i=\sigma_i\vect{u}_i$, e $A^{\mathsf T}\vect{u}_i=\tfrac1{\sigma_i}A^{\mathsf T}A\vect{v}_i=\tfrac{\lambda_i}{\sigma_i}\vect{v}_i=\sigma_i\vect{v}_i$. $\square$
+@ **The two equalities of the definition.** We set $\sigma_i=\sqrt{\lambda_i}$ and, if $\sigma_i>0$, $\vect{u}_i=\tfrac1{\sigma_i}A\vect{v}_i$, which has length one. Then $A\vect{v}_i=\sigma_i\vect{u}_i$, and $A^{\mathsf T}\vect{u}_i=\tfrac1{\sigma_i}A^{\mathsf T}A\vect{v}_i=\tfrac{\lambda_i}{\sigma_i}\vect{v}_i=\sigma_i\vect{v}_i$. $\square$
+**Il cerchio diventa un'ellisse.** Sia $\vect{x}=\cos t\,\vect{v}_1+\sin t\,\vect{v}_2$ un punto del cerchio, con $n=2$. L'immagine è $\sigma_1\cos t\,\vect{u}_1+\sigma_2\sin t\,\vect{u}_2$: le sue coordinate lungo gli assi perpendicolari $\vect{u}_1,\vect{u}_2$ soddisfano $\tfrac{X^2}{\sigma_1^2}+\tfrac{Y^2}{\sigma_2^2}=1$. $\square$
+@ **The circle becomes an ellipse.** Let $\vect{x}=\cos t\,\vect{v}_1+\sin t\,\vect{v}_2$ be a point of the circle, with $n=2$. The image is $\sigma_1\cos t\,\vect{u}_1+\sigma_2\sin t\,\vect{u}_2$: its coordinates along the perpendicular axes $\vect{u}_1,\vect{u}_2$ satisfy $\tfrac{X^2}{\sigma_1^2}+\tfrac{Y^2}{\sigma_2^2}=1$. $\square$
+
+# esempi
+::: esempio Lo scorrimento in numeri ¦ The shear in numbers
+Calcolare i valori singolari di $A=\begin{pmatrix}1&1\\0&1\end{pmatrix}$.
+@ Calculate the singular values of $A=\begin{pmatrix}1&1\\0&1\end{pmatrix}$.
+**La matrice simmetrica.** $A^{\mathsf T}A=\begin{pmatrix}1&1\\1&2\end{pmatrix}$, con traccia $3$ e determinante $1$.
+@ **The symmetric matrix.** $A^{\mathsf T}A=\begin{pmatrix}1&1\\1&2\end{pmatrix}$, with trace $3$ and determinant $1$.
+**Gli autovalori.** $\lambda=\tfrac{3\pm\sqrt5}{2}$, circa $2{,}618$ e $0{,}382$.
+@ **The eigenvalues.** $\lambda=\tfrac{3\pm\sqrt5}{2}$, about $2.618$ and $0.382$.
+**I valori singolari.** $\sigma_1=\tfrac{\sqrt5+1}2\approx 1{,}618$ e $\sigma_2=\tfrac{\sqrt5-1}2\approx 0{,}618$: i loro quadrati sono proprio $\tfrac{3\pm\sqrt5}2$. Il prodotto è $\tfrac{5-1}4=1$, cioè $\det A$.
+@ **The singular values.** $\sigma_1=\tfrac{\sqrt5+1}2\approx 1.618$ and $\sigma_2=\tfrac{\sqrt5-1}2\approx 0.618$: their squares are precisely $\tfrac{3\pm\sqrt5}2$. The product is $\tfrac{5-1}4=1$, that is $\det A$.
+:::
+::: esempio Una matrice con numeri tondi ¦ A matrix with round numbers
+Trovare valori e vettori singolari di $A=\begin{pmatrix}3&0\\4&5\end{pmatrix}$.
+@ Find the singular values and vectors of $A=\begin{pmatrix}3&0\\4&5\end{pmatrix}$.
+**La matrice simmetrica.** $A^{\mathsf T}A=\begin{pmatrix}25&20\\20&25\end{pmatrix}$: autovalori $45$ lungo $(1,1)$ e $5$ lungo $(1,-1)$.
+@ **The symmetric matrix.** $A^{\mathsf T}A=\begin{pmatrix}25&20\\20&25\end{pmatrix}$: eigenvalues $45$ along $(1,1)$ and $5$ along $(1,-1)$.
+**I valori.** $\sigma_1=3\sqrt5\approx 6{,}71$ e $\sigma_2=\sqrt5\approx 2{,}24$. Prodotto $15=\det A$.
+@ **The values.** $\sigma_1=3\sqrt5\approx 6.71$ and $\sigma_2=\sqrt5\approx 2.24$. Product $15=\det A$.
+**Le immagini.** $A(1,1)=(3,9)$ e $A(1,-1)=(3,-1)$: perpendicolari, perché $9-9=0$. Gli assi dell'ellisse sono lungo $(1,3)$ e $(3,-1)$.
+@ **The images.** $A(1,1)=(3,9)$ and $A(1,-1)=(3,-1)$: perpendicular, because $9-9=0$. The axes of the ellipse are along $(1,3)$ and $(3,-1)$.
+**Il confronto.** Gli autovalori sono $3$ e $5$. La freccia che viene allungata di più, $(1,1)$, supera entrambi: diventa $6{,}71$ volte più lunga.
+@ **The comparison.** The eigenvalues are $3$ and $5$. The arrow that is stretched the most, $(1,1)$, exceeds both: it becomes $6.71$ times longer.
+:::
+::: esempio Dallo spazio al piano ¦ From space to the plane
+Per $A=\begin{pmatrix}1&0&1\\0&1&1\end{pmatrix}$ trovare i valori singolari e la direzione che sparisce.
+@ For $A=\begin{pmatrix}1&0&1\\0&1&1\end{pmatrix}$ find the singular values and the direction that disappears.
+**La strada breve.** Conviene la matrice più piccola: $AA^{\mathsf T}=\begin{pmatrix}2&1\\1&2\end{pmatrix}$, con autovalori $3$ e $1$. Quelli diversi da zero sono gli stessi di $A^{\mathsf T}A$.
+@ **The short road.** The smaller matrix is more convenient: $AA^{\mathsf T}=\begin{pmatrix}2&1\\1&2\end{pmatrix}$, with eigenvalues $3$ and $1$. The non-zero ones are the same as those of $A^{\mathsf T}A$.
+**I valori.** $\sigma_1=\sqrt3$, $\sigma_2=1$. La sfera dello spazio diventa un'ellisse piena, con semiassi $\sqrt3$ e $1$.
+@ **The values.** $\sigma_1=\sqrt3$, $\sigma_2=1$. The sphere of space becomes a filled ellipse, with semi-axes $\sqrt3$ and $1$.
+**Che cosa sparisce.** Il nucleo è la retta di $(1,1,-1)$: è la terza direzione singolare, con $\sigma=0$. Le altre due, perpendicolari a essa, sono $(1,1,2)$ e $(1,-1,0)$.
+@ **What disappears.** The null space is the line of $(1,1,-1)$: it is the third singular direction, with $\sigma=0$. The other two, perpendicular to it, are $(1,1,2)$ and $(1,-1,0)$.
+:::
+
+# errori
+::: errore Prendere gli autovalori di $A$ al posto dei valori singolari ¦ Taking the eigenvalues of $A$ instead of the singular values
+Coincidono soltanto per matrici simmetriche con autovalori maggiori o uguali a zero. Per lo scorrimento gli autovalori sono $1$ e $1$, i valori singolari $1{,}618$ e $0{,}618$.
+@ They coincide only for symmetric matrices with eigenvalues greater than or equal to zero. For the shear the eigenvalues are $1$ and $1$, the singular values $1.618$ and $0.618$.
+:::
+::: errore Dimenticare la radice quadrata ¦ Forgetting the square root
+Gli autovalori di $A^{\mathsf T}A$ sono i quadrati dei valori singolari. Un controllo veloce: il prodotto dei $\sigma_i$ deve essere $|\det A|$, e la somma dei quadrati deve essere la somma dei quadrati di tutti gli elementi di $A$.
+@ The eigenvalues of $A^{\mathsf T}A$ are the squares of the singular values. A quick check: the product of the $\sigma_i$ must be $|\det A|$, and the sum of the squares must be the sum of the squares of all the elements of $A$.
+:::
+::: errore Pensare che le colonne siano gli assi dell'ellisse ¦ Thinking that the columns are the axes of the ellipse
+Le colonne sono le immagini di $\vect{e}_1$ ed $\vect{e}_2$, due punti qualsiasi dell'ellisse. Diventano gli assi soltanto quando sono perpendicolari fra loro.
+@ The columns are the images of $\vect{e}_1$ and $\vect{e}_2$, two arbitrary points of the ellipse. They become the axes only when they are perpendicular to each other.
+:::
+
+# esercizi
+::: esercizio Matrici diagonali ¦ Diagonal matrices [base]
+Trova i valori singolari di $\begin{pmatrix}3&0\\0&-2\end{pmatrix}$ e di una rotazione.
+@ Find the singular values of $\begin{pmatrix}3&0\\0&-2\end{pmatrix}$ and of a rotation.
+>>> soluzione
+**La diagonale.** $A^{\mathsf T}A$ ha $9$ e $4$: $\sigma_1=3$, $\sigma_2=2$. Il segno meno finisce nel vettore sinistro, $\vect{u}_2=(0,-1)$.
+@ **The diagonal one.** $A^{\mathsf T}A$ has $9$ and $4$: $\sigma_1=3$, $\sigma_2=2$. The minus sign ends up in the left vector, $\vect{u}_2=(0,-1)$.
+---
+**La rotazione.** $R^{\mathsf T}R=I$: entrambi valgono $1$. Il cerchio resta un cerchio.
+@ **The rotation.** $R^{\mathsf T}R=I$: both equal $1$. The circle stays a circle.
+:::
+::: esercizio Tutto il calcolo ¦ The whole calculation [base]
+Trova i valori singolari di $\begin{pmatrix}2&2\\-1&1\end{pmatrix}$ e verifica con il determinante.
+@ Find the singular values of $\begin{pmatrix}2&2\\-1&1\end{pmatrix}$ and check with the determinant.
+>>> soluzione
+**La matrice simmetrica.** $A^{\mathsf T}A=\begin{pmatrix}5&3\\3&5\end{pmatrix}$, autovalori $8$ e $2$.
+@ **The symmetric matrix.** $A^{\mathsf T}A=\begin{pmatrix}5&3\\3&5\end{pmatrix}$, eigenvalues $8$ and $2$.
+---
+**I valori.** $2\sqrt2$ e $\sqrt2$, con prodotto $4$. Infatti $\det A=2+2=4$.
+@ **The values.** $2\sqrt2$ and $\sqrt2$, with product $4$. Indeed $\det A=2+2=4$.
+:::
+::: esercizio La somma dei quadrati ¦ The sum of the squares [medio]
+Dimostra che la somma dei quadrati degli elementi di $A$ è uguale a $\sigma_1^2+\sigma_2^2+\dots$.
+@ Prove that the sum of the squares of the elements of $A$ equals $\sigma_1^2+\sigma_2^2+\dots$.
+>>> soluzione
+**La diagonale.** L'elemento $(j,j)$ di $A^{\mathsf T}A$ è $\sum_ia_{ij}^2$, la somma dei quadrati della colonna $j$.
+@ **The diagonal.** The element $(j,j)$ of $A^{\mathsf T}A$ is $\sum_ia_{ij}^2$, the sum of the squares of column $j$.
+---
+**La traccia.** Sommando su $j$ si ottiene la somma dei quadrati di tutti gli elementi.
+@ **The trace.** Adding over $j$ we obtain the sum of the squares of all the elements.
+---
+**Gli autovalori.** La traccia è anche la somma degli autovalori, cioè $\sum\sigma_i^2$.
+@ **The eigenvalues.** The trace is also the sum of the eigenvalues, that is $\sum\sigma_i^2$.
+:::
+::: esercizio Quanto cresce un errore ¦ How much an error grows [medio]
+Un calcolo applica $A=\begin{pmatrix}3&0\\4&5\end{pmatrix}$ a un vettore noto con un errore lungo al massimo $0{,}01$. Quanto può essere grande l'errore sul risultato? E quanto piccolo, come minimo, se l'errore iniziale è esattamente $0{,}01$?
+@ A calculation applies $A=\begin{pmatrix}3&0\\4&5\end{pmatrix}$ to a vector known with an error of length at most $0.01$. How large can the error on the result be? And how small, at least, if the initial error is exactly $0.01$?
+>>> soluzione
+**Il massimo.** $\sigma_1\cdot0{,}01=3\sqrt5\cdot0{,}01\approx 0{,}067$, quando l'errore è lungo $(1,1)$.
+@ **The maximum.** $\sigma_1\cdot0.01=3\sqrt5\cdot0.01\approx 0.067$, when the error is along $(1,1)$.
+---
+**Il minimo.** $\sigma_2\cdot0{,}01\approx 0{,}022$, quando è lungo $(1,-1)$.
+@ **The minimum.** $\sigma_2\cdot0.01\approx 0.022$, when it is along $(1,-1)$.
+:::
+::: esercizio Le due liste a confronto ¦ The two lists compared [avanzato]
+Dimostra che per ogni autovalore reale $\lambda$ di una matrice quadrata si ha $\sigma_n\le|\lambda|\le\sigma_1$.
+@ Prove that for every real eigenvalue $\lambda$ of a square matrix we have $\sigma_n\le|\lambda|\le\sigma_1$.
+>>> soluzione
+**L'autovettore.** Sia $\vect{x}$ di lunghezza uno con $A\vect{x}=\lambda\vect{x}$. Allora $\lVert A\vect{x}\rVert=|\lambda|$.
+@ **The eigenvector.** Let $\vect{x}$ have length one with $A\vect{x}=\lambda\vect{x}$. Then $\lVert A\vect{x}\rVert=|\lambda|$.
+---
+**I limiti.** Sulla sfera $\lVert A\vect{x}\rVert^2=\vect{x}^{\mathsf T}A^{\mathsf T}A\vect{x}$ sta fra il più piccolo e il più grande autovalore di $A^{\mathsf T}A$, cioè fra $\sigma_n^2$ e $\sigma_1^2$.
+@ **The limits.** On the sphere $\lVert A\vect{x}\rVert^2=\vect{x}^{\mathsf T}A^{\mathsf T}A\vect{x}$ lies between the smallest and largest eigenvalues of $A^{\mathsf T}A$, that is between $\sigma_n^2$ and $\sigma_1^2$.
+---
+**La conclusione.** Prendendo le radici, $\sigma_n\le|\lambda|\le\sigma_1$. Per $\begin{pmatrix}3&0\\4&5\end{pmatrix}$ sia $3$ sia $5$ stanno fra $2{,}24$ e $6{,}71$.
+@ **The conclusion.** Taking roots, $\sigma_n\le|\lambda|\le\sigma_1$. For $\begin{pmatrix}3&0\\4&5\end{pmatrix}$ both $3$ and $5$ lie between $2.24$ and $6.71$.
+:::
+
+# domande
+::: domanda Un valore singolare nullo ¦ A zero singular value
+Una matrice $2\times 2$ ha $\sigma_1=4$ e $\sigma_2=0$. Che cosa diventa il cerchio?
+@ A $2\times 2$ matrix has $\sigma_1=4$ and $\sigma_2=0$. What does the circle become?
+( ) Un cerchio di raggio $4$. | Servirebbero due valori uguali a $4$.
+@ A circle of radius $4$. | Two values equal to $4$ would be needed.
+(x) Un segmento lungo $8$. | L'asse corto si riduce a zero, e quello lungo va da $-4$ a $4$.
+@ A segment of length $8$. | The short axis is reduced to zero, and the long one goes from $-4$ to $4$.
+( ) Un punto. | Accadrebbe con entrambi i valori nulli, cioè per la matrice zero.
+@ A point. | That would happen with both values zero, that is for the zero matrix.
+:::
+::: domanda Le frecce giuste ¦ The right arrows
+Che cosa distingue i vettori singolari destri dalle altre coppie di frecce perpendicolari?
+@ What distinguishes the right singular vectors from the other pairs of perpendicular arrows?
+( ) Mantengono la propria direzione. | Questa è la proprietà degli autovettori.
+@ They keep their own direction. | This is the property of eigenvectors.
+(x) Le loro immagini sono ancora perpendicolari. | Per una matrice generica con due valori singolari diversi e non nulli, succede soltanto a quella coppia.
+@ Their images are still perpendicular. | For a generic matrix with two different non-zero singular values, this happens only to that pair.
+( ) Mantengono la propria lunghezza. | La lunghezza cambia, e diventa $\sigma_1$ e $\sigma_2$.
+@ They keep their own length. | The length changes, and becomes $\sigma_1$ and $\sigma_2$.
+:::
+::: domanda Trasporre ¦ Transposing
+Come sono i valori singolari di $A^{\mathsf T}$ rispetto a quelli di $A$?
+@ How do the singular values of $A^{\mathsf T}$ compare with those of $A$?
+(x) Gli stessi, a parte eventuali zeri in più o in meno. | Nella definizione $A$ e $A^{\mathsf T}$ hanno ruoli simmetrici: si scambiano $\vect{u}$ e $\vect{v}$.
+@ The same, apart from possible extra or missing zeros. | In the definition $A$ and $A^{\mathsf T}$ have symmetric roles: $\vect{u}$ and $\vect{v}$ are swapped.
+( ) Gli inversi. | Sarebbe il caso di $A^{-1}$, quando esiste.
+@ The inverses. | That would be the case of $A^{-1}$, when it exists.
+( ) Dipende dalla matrice. | L'uguaglianza vale per ogni matrice.
+@ It depends on the matrix. | The equality holds for every matrix.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Ogni matrice trasforma il cerchio in un'ellisse: i semiassi sono i valori singolari.
+@ Every matrix transforms the circle into an ellipse: the semi-axes are the singular values.
+- Esistono sempre frecce perpendicolari con immagini perpendicolari.
+@ There are always perpendicular arrows with perpendicular images.
+- $\sigma_i=\sqrt{\lambda_i(A^{\mathsf T}A)}$; il più grande è l'allungamento massimo.
+@ $\sigma_i=\sqrt{\lambda_i(A^{\mathsf T}A)}$; the largest is the greatest stretch.
+- Il prodotto è $|\det A|$, la somma dei quadrati è quella di tutti gli elementi.
+@ The product is $|\det A|$, the sum of the squares is that of all the elements.
+- Gli autovalori parlano del lungo periodo, i valori singolari di un passo solo.
+@ Eigenvalues speak of the long run, singular values of a single step.
+:::
+**Prima di questa lezione**: [Il teorema spettrale](unit:teorema-spettrale-e-forme-quadratiche-2) e [Che cosa fa una matrice](unit:applicazioni-lineari-1).
+@ **Before this lesson**: [The spectral theorem](unit:teorema-spettrale-e-forme-quadratiche-2) and [What a matrix does](unit:applicazioni-lineari-1).
+**Dopo questa lezione**: [La fattorizzazione di ogni matrice](unit:decomposizione-ai-valori-singolari-2).
+@ **After this lesson**: [The factorisation of every matrix](unit:decomposizione-ai-valori-singolari-2).
+**Per approfondire**: L. N. Trefethen e D. Bau, *Numerical Linear Algebra*, le lezioni 4 e 5; G. Strang, *Introduction to Linear Algebra*, il capitolo sui valori singolari.
+@ **Further reading**: L. N. Trefethen and D. Bau, *Numerical Linear Algebra*, lectures 4 and 5; G. Strang, *Introduction to Linear Algebra*, the chapter on singular values.

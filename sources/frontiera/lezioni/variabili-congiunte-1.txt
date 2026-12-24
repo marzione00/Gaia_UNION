@@ -1,0 +1,260 @@
+unit: variabili-congiunte-1
+titolo: Due numeri insieme ¦ Two numbers together
+sottotitolo: Padri e figli, pioggia e ritardi: che cosa dice un numero su un altro ¦ Fathers and sons, rain and delays: what one number says about another
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema I figli dei giganti ¦ The sons of giants
+Un padre molto alto ha figli alti, in media meno di lui. Un padre molto basso ha figli bassi, in media meno di lui. Francis Galton lo notò a fine Ottocento e ne fu turbato: se ogni generazione torna verso la statura media, fra qualche secolo saremo tutti uguali?
+@ A very tall father has tall sons, on average less tall than he is. A very short father has short sons, on average less short than he is. Francis Galton noticed this at the end of the nineteenth century and was troubled: if every generation goes back towards the mean height, will we all be the same in a few centuries?
+:::
+La popolazione resta varia da una generazione all'altra, e il ritorno verso la media avviene lo stesso. Per capire come le due cose convivano bisogna guardare due numeri insieme: la statura del padre e quella del figlio, come coordinate di un punto. Da soli i due numeri hanno ciascuno la propria campana. Insieme hanno qualcosa in più, un legame, che nessuna delle due campane lascia vedere.
+@ The population stays varied from one generation to the next, and the return towards the mean takes place all the same. To understand how the two things live together we must look at two numbers together: the height of the father and that of the son, as coordinates of a point. Alone, the two numbers each have their own bell. Together they have something more, a link, which neither of the two bells reveals.
+
+# idea
+::: idea Una nuvola e le sue ombre ¦ A cloud and its shadows
+Ogni coppia è un punto, e molte coppie formano una nuvola. Illuminandola dall'alto si ottiene un'ombra sull'asse orizzontale: è la distribuzione del primo numero. Illuminandola di lato si ottiene la distribuzione del secondo. Le due ombre dicono quanto è larga e quanto è alta la nuvola. La sua inclinazione, cioè il legame, si vede soltanto guardando la nuvola intera, oppure tagliandola a fette.
+@ Every pair is a point, and many pairs form a cloud. Lighting it from above we get a shadow on the horizontal axis: this is the distribution of the first number. Lighting it from the side we get the distribution of the second. The two shadows say how wide and how tall the cloud is. Its tilt, that is the link, can be seen only by looking at the whole cloud, or by cutting it into slices.
+:::
+Una fetta verticale contiene tutte le coppie con lo stesso primo numero. Guardare la fetta significa rispondere alla domanda: sapendo il primo, che cosa ci si aspetta dal secondo?
+@ A vertical slice contains all the pairs with the same first number. Looking at the slice means answering the question: knowing the first, what do we expect of the second?
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Le ombre di un oggetto dipendono da dove sta la luce. Qui le direzioni sono due, fissate dagli assi, e nuvole molto diverse possono avere le stesse ombre.
+@ The shadows of an object depend on where the light is. Here there are two directions, fixed by the axes, and very different clouds can have the same shadows.
+- Una nuvola inclinata mostra un legame e tace sulla ragione. L'ombrello e la pioggia vanno insieme, e aprire l'ombrello lascia il cielo com'è.
+@ A tilted cloud shows a link and says nothing about the reason. Umbrellas and rain go together, and opening the umbrella leaves the sky as it is.
+
+# esperimento
+::: previsione Un padre due deviazioni sopra la media ¦ A father two standard deviations above the mean
+Le stature sono misurate in deviazioni standard dalla media. Il legame fra padri e figli, detto correlazione, è circa $0{,}5$. Un padre sta due deviazioni sopra la media. Quanto ci si aspetta dal figlio?
+@ Heights are measured in standard deviations from the mean. The link between fathers and sons, called correlation, is about $0.5$. A father is two standard deviations above the mean. What do we expect of the son?
+( ) Due deviazioni sopra la media.
+@ Two standard deviations above the mean.
+(x) Una deviazione sopra la media.
+@ One standard deviation above the mean.
+( ) La media.
+@ The mean.
+( ) Una deviazione sotto la media, per compensazione.
+@ One standard deviation below the mean, to compensate.
+>>> esito
+La previsione è la correlazione moltiplicata per il valore noto: $0{,}5\cdot 2=1$. Il padre eccezionale lo è in parte per ragioni che trasmette e in parte per circostanze soltanto sue. La prima parte passa al figlio, la seconda si rimescola.
+@ The prediction is the correlation multiplied by the known value: $0.5\cdot 2=1$. The exceptional father is so partly for reasons he passes on and partly for circumstances that are only his. The first part goes to the son, the second is reshuffled.
+:::
+::: laboratorio congiunte
+{"vista":"nuvola","rho":0.5,"taglio":2}
+---
+Ogni punto è una coppia padre e figlio. La striscia raccoglie i padri vicini a due deviazioni. Guarda dove sta il centro della striscia e quanto è lunga la barra verticale. Poi muovi la correlazione verso zero, verso uno e sotto zero.
+@ Every point is a pair of father and son. The strip collects the fathers near two standard deviations. Look at where the centre of the strip is and how long the vertical bar is. Then move the correlation towards zero, towards one and below zero.
+:::
+Nella striscia i figli hanno media $1$ e deviazione $\sqrt{1-0{,}25}\approx 0{,}87$. Alcuni superano il padre, la maggior parte sta sotto. La popolazione resta varia proprio grazie a quella barra: i figli dei padri alti sono meno eccezionali in media, e i nuovi giganti nascono anche da padri ordinari, che sono molti di più. Con correlazione zero la barra ha lunghezza uno in ogni striscia, e la nuvola è rotonda; con correlazione uno la nuvola si riduce a una retta e il ritorno verso la media sparisce.
+@ In the strip the sons have mean $1$ and standard deviation $\sqrt{1-0.25}\approx 0.87$. Some exceed the father, most are below. The population stays varied precisely thanks to that bar: the sons of tall fathers are less exceptional on average, and the new giants are also born to ordinary fathers, who are far more numerous. With zero correlation the bar has length one in every strip, and the cloud is round; with correlation one the cloud shrinks to a line and the return towards the mean disappears.
+
+# formalismo
+Per due variabili discrete si usa una tabella. Prendiamo $X$, che vale $1$ se piove e $0$ altrimenti, e $Y$, i minuti di ritardo di un treno: $0$, $10$ o $20$.
+@ For two discrete variables we use a table. Let us take $X$, equal to $1$ if it rains and $0$ otherwise, and $Y$, the minutes of delay of a train: $0$, $10$ or $20$.
+::: definizione Funzione di probabilità congiunta ¦ Joint probability mass function
+$p(x,y)=P(X=x\text{ ⟦e¦and⟧ }Y=y)$. Le **marginali** sono le leggi delle singole variabili: $p_X(x)=\sum_y p(x,y)$ e $p_Y(y)=\sum_x p(x,y)$.
+@ $p(x,y)=P(X=x\text{ and }Y=y)$. The **marginals** are the distributions of the single variables: $p_X(x)=\sum_y p(x,y)$ and $p_Y(y)=\sum_x p(x,y)$.
+:::
+::: definizione Legge condizionata ¦ Conditional distribution
+Se $p_X(x)>0$, la legge di $Y$ sapendo che $X=x$ è $p(y\mid x)=\dfrac{p(x,y)}{p_X(x)}$: la riga $x$ della tabella, riportata a somma uno.
+@ If $p_X(x)>0$, the distribution of $Y$ given that $X=x$ is $p(y\mid x)=\dfrac{p(x,y)}{p_X(x)}$: row $x$ of the table, brought back to a sum of one.
+:::
+::: lettura La tabella della pioggia ¦ The rain table
+{{fig:pioggia}}
+---
+$$\begin{aligned}P(Y=20\mid X=1)&=\frac{\parte{c}{0{,}15}}{\parte{r}{0{,}30}}=0{,}5\\ P(Y=20)&=\parte{m}{0{,}20}\end{aligned}$$
+[c] $0{,}15$ : la casella: piove e il treno ha venti minuti di ritardo
+@ the cell: it rains and the train is twenty minutes late
+[r] $0{,}30$ : il margine della riga: la probabilità che piova
+@ the margin of the row: the probability of rain
+[m] $0{,}20$ : il margine della colonna: venti minuti di ritardo, con qualunque tempo
+@ the margin of the column: twenty minutes late, whatever the weather
+:::
+Le parole «margine» e «marginale» vengono proprio da qui: nei registri si scrivevano i totali ai bordi del foglio. Dalla tabella ai margini si va sommando. Dai margini alla tabella manca la strada: ogni casella può essere spostata senza cambiare i totali, come nelle parole crociate con troppe soluzioni.
+@ The words “margin” and “marginal” come precisely from here: in ledgers the totals were written at the edges of the page. From the table to the margins we go by adding. From the margins to the table there is no road: every cell can be shifted without changing the totals, as in a crossword with too many solutions.
+| Domanda | Dove si legge |
+@ | Question | Where to read it |
+|---|---|
+| quanto è probabile che piova con dieci minuti di ritardo? | una casella |
+@ | how likely are rain and ten minutes of delay together? | a cell |
+| quanto è probabile un ritardo di dieci minuti? | il margine di una colonna |
+@ | how likely is a delay of ten minutes? | the margin of a column |
+| piove: quanto ritardo mi aspetto? | la riga, divisa per il suo margine |
+@ | it is raining: how much delay do I expect? | the row, divided by its margin |
+| il treno è in ritardo: avrà piovuto? | la colonna, divisa per il suo margine |
+@ | the train is late: has it rained? | the column, divided by its margin |
+Con questi numeri il ritardo medio è di $6{,}5$ minuti. Nei giorni di pioggia sale a $13{,}3$, negli altri scende a $3{,}6$. Le ultime due domande della tabella usano la stessa casella con denominatori diversi: è il teorema di Bayes, disegnato.
+@ With these numbers the mean delay is $6.5$ minutes. On rainy days it rises to $13.3$, on the others it drops to $3.6$. The last two questions of the table use the same cell with different denominators: it is Bayes' theorem, drawn.
+::: approfondimento Il ritorno verso la media, fuori dalla genetica ¦ The return towards the mean, outside genetics
+Il fenomeno di Galton compare ovunque due misure siano legate in modo imperfetto. Gli istruttori di volo raccontavano che un rimprovero dopo una manovra pessima funzionava, e una lode dopo una ottima peggiorava la successiva. Daniel Kahneman fece notare che sarebbe accaduto anche in silenzio: una manovra pessima è in parte sfortuna, e la successiva è di solito migliore. Lo stesso inganno riguarda la squadra che licenzia l'allenatore nel momento peggiore, il paziente che prende un rimedio quando sta malissimo, gli incroci in cui si installa un semaforo dopo un anno di molti incidenti. Per attribuire il miglioramento all'intervento serve un gruppo di confronto, scelto allo stesso modo e lasciato stare.
+@ Galton's phenomenon appears wherever two measurements are imperfectly linked. Flight instructors used to say that a rebuke after a terrible manoeuvre worked, and praise after an excellent one made the next worse. Daniel Kahneman pointed out that it would have happened in silence too: a terrible manoeuvre is partly bad luck, and the next one is usually better. The same deception concerns the team that dismisses its coach at the worst moment, the patient who takes a remedy when feeling dreadful, the junctions where a traffic light is installed after a year of many accidents. To attribute the improvement to the intervention we need a comparison group, chosen in the same way and left alone.
+:::
+
+# dimostrazione
+**I margini sono leggi.** I termini sono positivi, e $\sum_xp_X(x)=\sum_x\sum_yp(x,y)=1$, perché la tabella intera somma a uno. Anche ogni riga condizionata somma a uno: $\sum_y\tfrac{p(x,y)}{p_X(x)}=\tfrac{p_X(x)}{p_X(x)}$. $\square$
+@ **The margins are distributions.** The terms are positive, and $\sum_xp_X(x)=\sum_x\sum_yp(x,y)=1$, because the whole table adds up to one. Every conditional row also adds up to one: $\sum_y\tfrac{p(x,y)}{p_X(x)}=\tfrac{p_X(x)}{p_X(x)}$. $\square$
+**La media come media di medie.** $E(Y)=\sum_yy\sum_xp(x,y)=\sum_xp_X(x)\sum_yy\,p(y\mid x)$. Il ritardo medio è la media dei ritardi medi nei due tipi di giornata, pesata con la loro frequenza: $0{,}3\cdot 13{,}33+0{,}7\cdot 3{,}57=4+2{,}5=6{,}5$. $\square$
+@ **The mean as a mean of means.** $E(Y)=\sum_yy\sum_xp(x,y)=\sum_xp_X(x)\sum_yy\,p(y\mid x)$. The mean delay is the mean of the mean delays on the two kinds of day, weighted by their frequency: $0.3\cdot 13.33+0.7\cdot 3.57=4+2.5=6.5$. $\square$
+
+# esempi
+::: esempio Leggere la tabella nei due versi ¦ Reading the table both ways
+Le caselle sono: senza pioggia $0{,}50$, $0{,}15$, $0{,}05$; con pioggia $0{,}05$, $0{,}10$, $0{,}15$, per ritardi di $0$, $10$, $20$ minuti. Il treno arriva con venti minuti di ritardo. Quanto è probabile che piova?
+@ The cells are: without rain $0.50$, $0.15$, $0.05$; with rain $0.05$, $0.10$, $0.15$, for delays of $0$, $10$, $20$ minutes. The train arrives twenty minutes late. How likely is it to be raining?
+**La colonna.** $0{,}05+0{,}15=0{,}20$.
+@ **The column.** $0.05+0.15=0.20$.
+**La quota.** $\tfrac{0{,}15}{0{,}20}=0{,}75$, contro lo $0{,}30$ di partenza.
+@ **The share.** $\tfrac{0.15}{0.20}=0.75$, against the starting $0.30$.
+**Il confronto.** Un treno puntuale porta invece la probabilità di pioggia a $\tfrac{0{,}05}{0{,}55}\approx 0{,}09$. Il ritardo informa sul tempo, e il tempo sul ritardo.
+@ **The comparison.** A punctual train instead takes the probability of rain to $\tfrac{0.05}{0.55}\approx 0.09$. The delay informs us about the weather, and the weather about the delay.
+:::
+::: esempio Il primo dado e la somma ¦ The first die and the sum
+Si lanciano due dadi; $X$ è il primo punteggio, $S$ la somma. Come cambia la legge di $S$ se $X=5$? E sapendo che $S=10$, quanto può valere $X$?
+@ Two dice are thrown; $X$ is the first score, $S$ the sum. How does the distribution of $S$ change if $X=5$? And knowing that $S=10$, what can $X$ be?
+**Dato il primo.** $S=5+$ secondo dado: uniforme da $6$ a $11$, con media $8{,}5$ al posto di $7$.
+@ **Given the first.** $S=5+$ second die: uniform from $6$ to $11$, with mean $8.5$ instead of $7$.
+**Data la somma.** Le coppie $(4,6)$, $(5,5)$, $(6,4)$: $X$ è $4$, $5$ o $6$, ciascuno con probabilità $\tfrac13$.
+@ **Given the sum.** The pairs $(4,6)$, $(5,5)$, $(6,4)$: $X$ is $4$, $5$ or $6$, each with probability $\tfrac13$.
+**Un caso speciale.** Per $S=7$ tutti i valori di $X$ restano ugualmente probabili: sapere che la somma è sette è inutile per indovinare il primo dado.
+@ **A special case.** For $S=7$ all the values of $X$ stay equally probable: knowing that the sum is seven is useless for guessing the first die.
+:::
+::: esempio Le stesse ombre ¦ The same shadows
+Due monete eque. Nel primo esperimento si lanciano separatamente; nel secondo sono incollate, e danno sempre la stessa faccia. Che cosa distingue le due tabelle?
+@ Two fair coins. In the first experiment they are tossed separately; in the second they are glued together, and always give the same face. What sets the two tables apart?
+**Separate.** Quattro caselle da $\tfrac14$.
+@ **Separate.** Four cells of $\tfrac14$.
+**Incollate.** Due caselle da $\tfrac12$ sulla diagonale, zero altrove.
+@ **Glued.** Two cells of $\tfrac12$ on the diagonal, zero elsewhere.
+**I margini.** $\tfrac12$ e $\tfrac12$ in entrambi i casi. Chi osserva una moneta alla volta trova i due esperimenti indistinguibili. Con i qubit questa differenza diventerà il tema centrale.
+@ **The margins.** $\tfrac12$ and $\tfrac12$ in both cases. Whoever observes one coin at a time finds the two experiments indistinguishable. With qubits this difference will become the central theme.
+:::
+
+# errori
+::: errore Credere che i margini bastino ¦ Believing that the margins are enough
+Conoscere quanti fumano e quanti si ammalano dice poco su quanti fumatori si ammalano. Il legame sta nelle caselle.
+@ Knowing how many people smoke and how many fall ill says little about how many smokers fall ill. The link is in the cells.
+:::
+::: errore Leggere il ritorno verso la media come una forza ¦ Reading the return towards the mean as a force
+Niente spinge i figli verso la media. Un valore eccezionale contiene di solito un po' di fortuna, e la fortuna si ripete raramente.
+@ Nothing pushes the sons towards the mean. An exceptional value usually contains a little luck, and luck rarely repeats itself.
+:::
+::: errore Condizionare dividendo per il margine sbagliato ¦ Conditioning by dividing by the wrong margin
+«Piove, quanto ritardo?» divide per il totale della riga; «è in ritardo, piove?» per il totale della colonna. Dopo aver diviso, i numeri della riga o della colonna devono sommare a uno.
+@ “It is raining, how much delay?” divides by the total of the row; “it is late, is it raining?” by the total of the column. After dividing, the numbers of the row or column must add up to one.
+:::
+
+# esercizi
+::: esercizio Completare la tabella ¦ Completing the table [base]
+$X$ e $Y$ valgono $0$ o $1$. $P(X=0,Y=0)=0{,}4$, $P(X=0)=0{,}6$, $P(Y=0)=0{,}5$. Trova le altre caselle e $P(Y=1\mid X=1)$.
+@ $X$ and $Y$ equal $0$ or $1$. $P(X=0,Y=0)=0.4$, $P(X=0)=0.6$, $P(Y=0)=0.5$. Find the other cells and $P(Y=1\mid X=1)$.
+>>> soluzione
+**Le caselle.** $(0,1)$: $0{,}2$. $(1,0)$: $0{,}1$. $(1,1)$: $0{,}3$.
+@ **The cells.** $(0,1)$: $0.2$. $(1,0)$: $0.1$. $(1,1)$: $0.3$.
+---
+**La condizionata.** $\tfrac{0{,}3}{0{,}4}=0{,}75$.
+@ **The conditional.** $\tfrac{0.3}{0.4}=0.75$.
+:::
+::: esercizio Il ritardo medio ¦ The mean delay [base]
+Con la tabella della pioggia calcola il ritardo medio nei giorni di pioggia e in quelli asciutti.
+@ With the rain table calculate the mean delay on rainy days and on dry days.
+>>> soluzione
+**Con pioggia.** $\tfrac{10\cdot 0{,}10+20\cdot 0{,}15}{0{,}30}=\tfrac{4}{0{,}3}\approx 13{,}3$ minuti.
+@ **With rain.** $\tfrac{10\cdot 0.10+20\cdot 0.15}{0.30}=\tfrac{4}{0.3}\approx 13.3$ minutes.
+---
+**Senza.** $\tfrac{10\cdot 0{,}15+20\cdot 0{,}05}{0{,}70}=\tfrac{2{,}5}{0{,}7}\approx 3{,}6$ minuti.
+@ **Without.** $\tfrac{10\cdot 0.15+20\cdot 0.05}{0.70}=\tfrac{2.5}{0.7}\approx 3.6$ minutes.
+:::
+::: esercizio Minimo e massimo ¦ Minimum and maximum [medio]
+Si lanciano due dadi; $A$ è il minore e $B$ il maggiore dei punteggi. Quanto vale $P(A=2,B=5)$? E $P(A=3,B=3)$? Quanto vale la legge di $A$ dato $B=2$?
+@ Two dice are thrown; $A$ is the smaller and $B$ the larger of the scores. What is $P(A=2,B=5)$? And $P(A=3,B=3)$? What is the distribution of $A$ given $B=2$?
+>>> soluzione
+**Punteggi diversi.** $(2,5)$ e $(5,2)$: $\tfrac2{36}$.
+@ **Different scores.** $(2,5)$ and $(5,2)$: $\tfrac2{36}$.
+---
+**Punteggi uguali.** Soltanto $(3,3)$: $\tfrac1{36}$.
+@ **Equal scores.** Only $(3,3)$: $\tfrac1{36}$.
+---
+**Dato $B=2$.** Le coppie sono $(1,2)$, $(2,1)$, $(2,2)$: $A=1$ con probabilità $\tfrac23$, $A=2$ con $\tfrac13$.
+@ **Given $B=2$.** The pairs are $(1,2)$, $(2,1)$, $(2,2)$: $A=1$ with probability $\tfrac23$, $A=2$ with $\tfrac13$.
+:::
+::: esercizio Il secondo esame ¦ The second exam [medio]
+In un corso i voti di due prove hanno correlazione $0{,}6$ e le stesse media, $24$, e deviazione, $3$. Uno studente ha preso $30$ alla prima. Quale voto ci si aspetta alla seconda, con quale deviazione standard?
+@ In a course the marks of two tests have correlation $0.6$ and the same mean, $24$, and standard deviation, $3$. A student scored $30$ in the first. What mark do we expect in the second, with what standard deviation?
+>>> soluzione
+**In deviazioni.** $\tfrac{30-24}3=2$; la previsione è $0{,}6\cdot 2=1{,}2$ deviazioni.
+@ **In standard deviations.** $\tfrac{30-24}3=2$; the prediction is $0.6\cdot 2=1.2$ standard deviations.
+---
+**In voti.** $24+1{,}2\cdot 3=27{,}6$.
+@ **In marks.** $24+1.2\cdot 3=27.6$.
+---
+**La dispersione.** $3\sqrt{1-0{,}36}=2{,}4$. Un $27$ alla seconda prova sarebbe del tutto ordinario, senza che lo studente abbia smesso di studiare.
+@ **The spread.** $3\sqrt{1-0.36}=2.4$. A $27$ in the second test would be entirely ordinary, without the student having stopped studying.
+:::
+::: esercizio Quante tabelle possibili ¦ How many possible tables [avanzato]
+$X$ e $Y$ valgono $0$ o $1$, ciascuna con probabilità $\tfrac12$. Descrivi tutte le tabelle congiunte possibili con un solo parametro. Quali valori sono ammessi, e a che cosa corrispondono gli estremi?
+@ $X$ and $Y$ equal $0$ or $1$, each with probability $\tfrac12$. Describe all the possible joint tables with a single parameter. Which values are allowed, and what do the extremes correspond to?
+>>> soluzione
+**Il parametro.** Sia $t=P(X=1,Y=1)$. I margini obbligano le altre caselle: $P(1,0)=P(0,1)=\tfrac12-t$ e $P(0,0)=t$.
+@ **The parameter.** Let $t=P(X=1,Y=1)$. The margins force the other cells: $P(1,0)=P(0,1)=\tfrac12-t$ and $P(0,0)=t$.
+---
+**I limiti.** Tutte le caselle devono essere positive o nulle: $0\le t\le\tfrac12$.
+@ **The limits.** All the cells must be positive or zero: $0\le t\le\tfrac12$.
+---
+**Gli estremi.** $t=\tfrac12$: sempre uguali. $t=0$: sempre opposte. $t=\tfrac14$: indipendenti.
+@ **The extremes.** $t=\tfrac12$: always equal. $t=0$: always opposite. $t=\tfrac14$: independent.
+---
+**La lettura.** I margini lasciano libero un numero, e quel numero misura il legame.
+@ **The reading.** The margins leave one number free, and that number measures the link.
+:::
+
+# domande
+::: domanda Dalle ombre alla nuvola ¦ From the shadows to the cloud
+Conosci le distribuzioni di $X$ e di $Y$, separatamente. Che cosa puoi ricavare?
+@ You know the distributions of $X$ and $Y$, separately. What can you obtain?
+( ) La tabella congiunta. | Molte tabelle hanno gli stessi margini.
+@ The joint table. | Many tables have the same margins.
+(x) $E(X+Y)$. | La media della somma usa soltanto i margini, qualunque sia il legame.
+@ $E(X+Y)$. | The mean of the sum uses only the margins, whatever the link.
+( ) Se sono indipendenti. | L'indipendenza si legge nelle caselle.
+@ Whether they are independent. | Independence is read in the cells.
+:::
+::: domanda Il campione dell'anno ¦ The champion of the year
+Un atleta ha una stagione straordinaria e quella dopo è buona, meno della precedente. La spiegazione più semplice?
+@ An athlete has an extraordinary season and the next one is good, less so than the previous. The simplest explanation?
+( ) La fama lo ha distratto. | È possibile, e per sostenerlo serve un confronto con atleti che hanno avuto stagioni simili.
+@ Fame has distracted him. | It is possible, and to claim it we need a comparison with athletes who had similar seasons.
+( ) È in declino. | Un declino si vede su molte stagioni.
+@ He is in decline. | A decline shows over many seasons.
+(x) Una stagione straordinaria contiene anche fortuna, che si ripete raramente. | È il ritorno verso la media, atteso con ogni correlazione minore di uno.
+@ An extraordinary season also contains luck, which rarely repeats itself. | It is the return towards the mean, expected with any correlation below one.
+:::
+::: domanda Righe che si somigliano ¦ Rows that look alike
+In una tabella congiunta tutte le righe, divise per il proprio margine, sono identiche. Che cosa significa?
+@ In a joint table all the rows, divided by their own margin, are identical. What does it mean?
+(x) Conoscere $X$ è inutile per prevedere $Y$. | La legge condizionata è la stessa per ogni $x$: le variabili sono indipendenti.
+@ Knowing $X$ is useless for predicting $Y$. | The conditional distribution is the same for every $x$: the variables are independent.
+( ) $X$ e $Y$ hanno la stessa legge. | Le due leggi possono essere diversissime.
+@ $X$ and $Y$ have the same distribution. | The two distributions can be very different.
+( ) $Y$ è costante. | Ogni riga può avere più valori diversi da zero.
+@ $Y$ is constant. | Every row can have several non-zero values.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- La legge congiunta contiene i margini, e i margini perdono il legame.
+@ The joint distribution contains the margins, and the margins lose the link.
+- Condizionare è prendere una riga o una colonna e riportarla a somma uno.
+@ Conditioning is taking a row or a column and bringing it back to a sum of one.
+- Con un legame imperfetto un valore estremo ne annuncia uno meno estremo.
+@ With an imperfect link an extreme value announces a less extreme one.
+- La media di $Y$ è la media, pesata, delle medie condizionate.
+@ The mean of $Y$ is the weighted mean of the conditional means.
+:::
+**Prima di questa lezione**: [Un numero deciso dal caso](unit:variabili-discrete-1).
+@ **Before this lesson**: [A number decided by chance](unit:variabili-discrete-1).
+**Dopo questa lezione**: [Covarianza e indipendenza](unit:variabili-congiunte-2).
+@ **After this lesson**: [Covariance and independence](unit:variabili-congiunte-2).
+**Per approfondire**: D. Kahneman, *Pensieri lenti e veloci*, il capitolo sulla regressione verso la media; J. K. Blitzstein e J. Hwang, *Introduction to Probability*, il capitolo 7.
+@ **Further reading**: D. Kahneman, *Thinking, Fast and Slow*, the chapter on regression to the mean; J. K. Blitzstein and J. Hwang, *Introduction to Probability*, chapter 7.

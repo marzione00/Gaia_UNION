@@ -1,0 +1,285 @@
+unit: entropia-e-informazione-2
+titolo: Entropia, divergenza, informazione ¦ Entropy, divergence, information
+sottotitolo: Tre misure legate fra loro, e la disuguaglianza da cui discendono quasi tutte le altre ¦ Three linked measures, and the inequality from which almost all the others follow
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Quanto dice la pioggia sul treno ¦ How much the rain says about the train
+Piove tre giorni su dieci, e quando piove il treno tarda più spesso. Guardando fuori dalla finestra impari qualcosa sul ritardo. Quanto, in bit? E il ritardo del treno dice altrettanto sulla pioggia?
+@ It rains three days out of ten, and when it rains the train is late more often. Looking out of the window you learn something about the delay. How much, in bits? And does the delay of the train say as much about the rain?
+:::
+Nella lezione precedente l'entropia misurava una variabile sola. Con due variabili compaiono tre domande nuove. Quanta incertezza c'è nella coppia? Quanta ne resta sulla seconda dopo aver visto la prima? Quanta ne hanno in comune? Una quarta riguarda chi fa previsioni: quanto si paga se si crede a probabilità diverse da quelle vere? Le quattro risposte sono legate da identità semplici, e una sola disuguaglianza le governa.
+@ In the previous lesson entropy measured a single variable. With two variables three new questions appear. How much uncertainty is there in the pair? How much remains about the second after seeing the first? How much do they have in common? A fourth concerns those who make forecasts: how much do we pay if we believe probabilities different from the true ones? The four answers are linked by simple identities, and a single inequality governs them.
+
+# idea
+::: idea Due barre che si sovrappongono ¦ Two overlapping bars
+Disegna l'incertezza di $X$ come una barra e quella di $Y$ come un'altra. Se le variabili sono indipendenti le barre stanno una accanto all'altra, e la coppia è lunga quanto la somma. Se sono legate le barre si sovrappongono. La parte in comune è l'**informazione mutua**: quanto si impara su una guardando l'altra, uguale nei due versi.
+@ Draw the uncertainty of $X$ as a bar and that of $Y$ as another. If the variables are independent the bars stand side by side, and the pair is as long as the sum. If they are linked the bars overlap. The common part is the **mutual information**: how much we learn about one by looking at the other, equal in both directions.
+:::
+Due amici raccontano la stessa serata. Il primo racconto porta la propria informazione; il secondo aggiunge soltanto ciò che il primo aveva taciuto. La parte ripetuta è quella comune, e resta la stessa se parlano nell'ordine inverso.
+@ Two friends tell the story of the same evening. The first account brings its own information; the second adds only what the first had left out. The repeated part is the common one, and it stays the same if they speak in the opposite order.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Gli amici possono mentire o contraddirsi. Qui le due variabili hanno una distribuzione congiunta nota, e la sovrapposizione si calcola da quella.
+@ The friends may lie or contradict each other. Here the two variables have a known joint distribution, and the overlap is calculated from it.
+- Con tre variabili il disegno delle barre si rompe: esistono terne in cui ogni coppia ha sovrapposizione zero e la terza variabile è determinata dalle altre due. L'ultimo esercizio ne costruisce una.
+@ With three variables the drawing of the bars breaks down: there are triples in which every pair has zero overlap and the third variable is determined by the other two. The last exercise builds one.
+
+# esperimento
+::: previsione Due previsori ¦ Two forecasters
+In una località c'è il sole nove giorni su dieci. Il previsore A dice sempre «$50\%$». Il previsore B dice sempre «$99{,}99\%$ sole». Chi viene sorpreso di più, in media, dai giorni che arrivano?
+@ In a certain place it is sunny nine days out of ten. Forecaster A always says “$50\%$”. Forecaster B always says “$99.99\%$ sun”. Who is surprised more, on average, by the days that come?
+( ) A, che dice qualcosa di inutile.
+@ A, who says something useless.
+(x) B, che è troppo sicuro.
+@ B, who is too sure.
+( ) Sono pari.
+@ They are equal.
+>>> esito
+A paga un bit ogni giorno. B paga quasi niente nei giorni di sole e $13{,}3$ bit in quelli di pioggia: in media $1{,}33$ bit. Chi dicesse «$90\%$» pagherebbe $0{,}47$, il minimo possibile. Una previsione che dà zero a un evento possibile paga un prezzo infinito la prima volta che accade.
+@ A pays one bit every day. B pays almost nothing on sunny days and $13.3$ bits on rainy ones: on average $1.33$ bits. Whoever said “$90\%$” would pay $0.47$, the minimum possible. A forecast that gives zero to a possible event pays an infinite price the first time it happens.
+:::
+::: laboratorio entropia
+{"p":[4,2,1,1],"q":[1,1,1,1]}
+---
+In alto la legge vera, in basso la previsione, che ora tratta tutti i simboli allo stesso modo. Quanti bit si sprecano? Sposta $q$ per ridurre lo spreco, poi prova a portare a zero la previsione di un simbolo che esiste.
+@ At the top the true distribution, below the prediction, which now treats all symbols in the same way. How many bits are wasted? Move $q$ to reduce the waste, then try taking to zero the prediction of a symbol that exists.
+:::
+Lo spreco di partenza è $0{,}25$ bit per simbolo: $2$ spesi contro $1{,}75$ inevitabili. Scende a zero soltanto quando le due leggi coincidono, da qualunque parte ci si avvicini. È una bussola: chi costruisce un modello può misurare lo spreco sui dati e muoversi nella direzione in cui diminuisce, anche se la legge vera gli è ignota.
+@ The starting waste is $0.25$ bits per symbol: $2$ spent against $1.75$ unavoidable. It drops to zero only when the two distributions coincide, from whatever side we approach. It is a compass: whoever builds a model can measure the waste on the data and move in the direction in which it decreases, even if the true distribution is unknown.
+
+# formalismo
+::: definizione Entropia della coppia, entropia condizionata, informazione mutua ¦ Joint entropy, conditional entropy, mutual information
+$H(X,Y)$ è l'entropia della coppia, calcolata sulla tabella congiunta. $H(Y\mid X)=\sum_xP(x)\,H(Y\mid X=x)$ è l'incertezza media che resta su $Y$ dopo aver visto $X$. L'**informazione mutua** è $I(X;Y)=H(Y)-H(Y\mid X)$.
+@ $H(X,Y)$ is the entropy of the pair, calculated on the joint table. $H(Y\mid X)=\sum_xP(x)\,H(Y\mid X=x)$ is the mean uncertainty that remains about $Y$ after seeing $X$. The **mutual information** is $I(X;Y)=H(Y)-H(Y\mid X)$.
+:::
+::: definizione Entropia incrociata e divergenza ¦ Cross-entropy and divergence
+Se i dati seguono $p$ e si ragiona con $q$, la sorpresa media è l'**entropia incrociata** $H(p,q)=\sum_ip_i\log_2\dfrac1{q_i}$. Lo spreco è la **divergenza di Kullback-Leibler** $D(p\,\|\,q)=H(p,q)-H(p)=\sum_ip_i\log_2\dfrac{p_i}{q_i}$.
+@ If the data follow $p$ and we reason with $q$, the mean surprise is the **cross-entropy** $H(p,q)=\sum_ip_i\log_2\dfrac1{q_i}$. The waste is the **Kullback-Leibler divergence** $D(p\,\|\,q)=H(p,q)-H(p)=\sum_ip_i\log_2\dfrac{p_i}{q_i}$.
+:::
+::: lettura La parte contata due volte ¦ The part counted twice
+{{fig:sovrapposte}}
+---
+$$I(X;Y)=\parte{x}{H(X)}+\parte{y}{H(Y)}-\parte{c}{H(X,Y)}$$
+[x] $H(X)$ : l'incertezza sulla pioggia, $0{,}881$ bit
+@ the uncertainty about the rain, $0.881$ bits
+[y] $H(Y)$ : l'incertezza sul ritardo, $1{,}439$ bit
+@ the uncertainty about the delay, $1.439$ bits
+[c] $H(X,Y)$ : l'incertezza sulla coppia, $2{,}085$ bit
+@ the uncertainty about the pair, $2.085$ bits
+:::
+::: legge Disuguaglianza di Gibbs ¦ Gibbs' inequality
+$D(p\,\|\,q)\ge 0$, e vale zero soltanto se $p=q$.
+@ $D(p\,\|\,q)\ge 0$, and it is zero only if $p=q$.
+:::
+Da questa riga discendono, scegliendo bene $p$ e $q$, le proprietà che si usano ogni giorno.
+@ From this line follow, with a good choice of $p$ and $q$, the properties used every day.
+| Proprietà | Che cosa dice |
+@ | Property | What it says |
+|---|---|
+| $H(X)\le\log_2n$ | l'incertezza massima è quella uniforme |
+@ | $H(X)\le\log_2n$ | the greatest uncertainty is the uniform one |
+| $H(X,Y)=H(X)+H(Y\mid X)$ | la coppia si scopre un pezzo alla volta |
+@ | $H(X,Y)=H(X)+H(Y\mid X)$ | the pair is discovered one piece at a time |
+| $H(Y\mid X)\le H(Y)$ | in media, sapere aiuta |
+@ | $H(Y\mid X)\le H(Y)$ | on average, knowing helps |
+| $I(X;Y)\ge 0$ | è zero soltanto per variabili indipendenti |
+@ | $I(X;Y)\ge 0$ | it is zero only for independent variables |
+| $H(g(X))\le H(X)$ | rielaborare i dati non crea informazione |
+@ | $H(g(X))\le H(X)$ | reprocessing data creates no information |
+La divergenza somiglia a una distanza e si comporta in modo diverso: scambiando $p$ e $q$ il valore cambia. Per una moneta equa creduta $90/10$ vale $0{,}737$ bit; per una moneta $90/10$ creduta equa vale $0{,}531$.
+@ Divergence resembles a distance and behaves differently: swapping $p$ and $q$ changes the value. For a fair coin believed to be $90/10$ it is $0.737$ bits; for a $90/10$ coin believed to be fair it is $0.531$.
+::: approfondimento Cancellare un bit scalda ¦ Erasing a bit produces heat
+Nel 1961 Rolf Landauer osservò che dimenticare ha un prezzo fisico. Cancellare un bit di memoria riduce i possibili stati di un oggetto da due a uno, e quell'entropia deve finire nell'ambiente sotto forma di calore: almeno $kT\ln2$, cioè $2{,}9\cdot 10^{-21}$ joule a temperatura ambiente. I processori di oggi ne spendono migliaia di volte tanti per ogni operazione. Il limite è stato misurato in laboratorio nel 2012 su una singola particella. Le operazioni che si possono percorrere all'indietro sfuggono a questa tassa, almeno in linea di principio: è uno dei motivi per cui nel calcolo quantistico le porte sono tutte reversibili.
+@ In 1961 Rolf Landauer observed that forgetting has a physical price. Erasing a bit of memory reduces the possible states of an object from two to one, and that entropy must end up in the environment as heat: at least $kT\ln2$, that is $2.9\cdot 10^{-21}$ joules at room temperature. Today's processors spend thousands of times as much for every operation. The limit was measured in the laboratory in 2012 on a single particle. Operations that can be run backwards escape this tax, at least in principle: it is one of the reasons why in quantum computing the gates are all reversible.
+:::
+
+# dimostrazione
+**La disuguaglianza di Gibbs.** Per ogni $t>0$ vale $\ln t\le t-1$, con uguaglianza soltanto in $t=1$: la retta tangente sta sopra la curva. Con $t=\tfrac{q_i}{p_i}$ si ha $-\sum p_i\ln\tfrac{p_i}{q_i}=\sum p_i\ln\tfrac{q_i}{p_i}\le\sum p_i\left(\tfrac{q_i}{p_i}-1\right)\le 1-1=0$. Quindi $D\ge 0$, e vale zero soltanto se tutti i rapporti sono $1$. $\square$
+@ **Gibbs' inequality.** For every $t>0$ we have $\ln t\le t-1$, with equality only at $t=1$: the tangent line lies above the curve. With $t=\tfrac{q_i}{p_i}$ we get $-\sum p_i\ln\tfrac{p_i}{q_i}=\sum p_i\ln\tfrac{q_i}{p_i}\le\sum p_i\left(\tfrac{q_i}{p_i}-1\right)\le 1-1=0$. Hence $D\ge 0$, and it is zero only if all the ratios are $1$. $\square$
+**Il massimo è l'uniforme.** Con $q_i=\tfrac1n$ si trova $D(p\,\|\,q)=\log_2n-H(p)\ge 0$. $\square$
+@ **The maximum is the uniform one.** With $q_i=\tfrac1n$ we find $D(p\,\|\,q)=\log_2n-H(p)\ge 0$. $\square$
+**Regola della catena.** Da $P(x,y)=P(x)\,P(y\mid x)$, prendendo $\log_2$ del reciproco, la sorpresa della coppia è la somma delle due sorprese. Facendo la media, $H(X,Y)=H(X)+H(Y\mid X)$. $\square$
+@ **Chain rule.** From $P(x,y)=P(x)\,P(y\mid x)$, taking $\log_2$ of the reciprocal, the surprise of the pair is the sum of the two surprises. Averaging, $H(X,Y)=H(X)+H(Y\mid X)$. $\square$
+**L'informazione mutua è una divergenza.** Sostituendo la catena nella definizione, $I(X;Y)=\sum P(x,y)\log_2\tfrac{P(x,y)}{P(x)P(y)}$: lo spreco di chi tratta come indipendenti due variabili legate. Per Gibbs è positiva o nulla, e la formula è simmetrica in $X$ e $Y$. $\square$
+@ **Mutual information is a divergence.** Substituting the chain rule in the definition, $I(X;Y)=\sum P(x,y)\log_2\tfrac{P(x,y)}{P(x)P(y)}$: the waste of whoever treats two linked variables as independent. By Gibbs it is positive or zero, and the formula is symmetric in $X$ and $Y$. $\square$
+
+# esempi
+::: esempio La pioggia e il treno ¦ The rain and the train
+Senza pioggia le caselle sono $0{,}50$, $0{,}15$, $0{,}05$; con pioggia $0{,}05$, $0{,}10$, $0{,}15$, per ritardi di $0$, $10$, $20$ minuti. Quanto dice la pioggia sul ritardo?
+@ Without rain the cells are $0.50$, $0.15$, $0.05$; with rain $0.05$, $0.10$, $0.15$, for delays of $0$, $10$, $20$ minutes. How much does the rain say about the delay?
+**I margini.** Pioggia $0{,}7$ e $0{,}3$: $H(X)=0{,}881$. Ritardi $0{,}55$, $0{,}25$, $0{,}20$: $H(Y)=1{,}439$.
+@ **The marginals.** Rain $0.7$ and $0.3$: $H(X)=0.881$. Delays $0.55$, $0.25$, $0.20$: $H(Y)=1.439$.
+**La coppia.** Dalle sei caselle $H(X,Y)=2{,}085$.
+@ **The pair.** From the six cells $H(X,Y)=2.085$.
+**L'informazione.** $0{,}881+1{,}439-2{,}085=0{,}235$ bit. La finestra toglie un sesto dell'incertezza sul treno, e il treno dice altri $0{,}235$ bit sulla pioggia a chi sta in una stanza cieca.
+@ **The information.** $0.881+1.439-2.085=0.235$ bits. The window removes a sixth of the uncertainty about the train, and the train says the same $0.235$ bits about the rain to someone in a windowless room.
+:::
+::: esempio Una notizia che confonde ¦ News that confuses
+Con gli stessi dati, l'incertezza sul ritardo può aumentare dopo aver guardato fuori?
+@ With the same data, can the uncertainty about the delay increase after looking outside?
+**Giorno asciutto.** Ritardi con probabilità $\tfrac57$, $\tfrac{3}{14}$, $\tfrac1{14}$: $1{,}095$ bit.
+@ **Dry day.** Delays with probabilities $\tfrac57$, $\tfrac{3}{14}$, $\tfrac1{14}$: $1.095$ bits.
+**Giorno di pioggia.** Probabilità $\tfrac16$, $\tfrac13$, $\tfrac12$: $1{,}459$ bit, più degli $1{,}439$ di partenza.
+@ **Rainy day.** Probabilities $\tfrac16$, $\tfrac13$, $\tfrac12$: $1.459$ bits, more than the initial $1.439$.
+**La media.** $0{,}7\cdot 1{,}095+0{,}3\cdot 1{,}459=1{,}204$. Un singolo indizio può confondere le idee; in media gli indizi aiutano.
+@ **The mean.** $0.7\cdot 1.095+0.3\cdot 1.459=1.204$. A single clue can muddle things; on average clues help.
+:::
+::: esempio Un legame che la correlazione ignora ¦ A link that correlation ignores
+$X$ vale $-1$, $0$ o $1$ con la stessa probabilità, e $Y=X^2$. Quanto valgono covarianza e informazione mutua?
+@ $X$ is $-1$, $0$ or $1$ with equal probability, and $Y=X^2$. What are the covariance and the mutual information?
+**La covarianza.** $E(X^3)-E(X)E(X^2)=0$.
+@ **The covariance.** $E(X^3)-E(X)E(X^2)=0$.
+**L'informazione.** Conoscendo $X$ si conosce $Y$, quindi $H(Y\mid X)=0$ e $I=H(Y)=h\!\left(\tfrac13\right)\approx 0{,}918$ bit, il massimo possibile per questa $Y$.
+@ **The information.** Knowing $X$ we know $Y$, hence $H(Y\mid X)=0$ and $I=H(Y)=h\!\left(\tfrac13\right)\approx 0.918$ bits, the maximum possible for this $Y$.
+**La lettura.** La covarianza vede le relazioni rettilinee. L'informazione mutua vede qualunque dipendenza, e per stimarla dai dati ne servono molti di più.
+@ **The reading.** Covariance sees straight-line relations. Mutual information sees any dependence, and many more data are needed to estimate it.
+:::
+Con $h(p)$ si indica l'entropia di una moneta con probabilità $p$. Il programma calcola l'informazione mutua da una tabella di pesi qualsiasi.
+@ With $h(p)$ we denote the entropy of a coin with probability $p$. The program calculates the mutual information from any table of weights.
+```python L'informazione in una tabella ¦ The information in a table
+from math import log2
+
+def ⟦informazione¦information⟧(⟦tabella¦table⟧):
+    ⟦totale¦total⟧ = sum(map(sum, ⟦tabella¦table⟧))
+    p = [[x / ⟦totale¦total⟧ for x in ⟦riga¦row⟧] for ⟦riga¦row⟧ in ⟦tabella¦table⟧]
+    ⟦righe¦rows⟧ = [sum(⟦riga¦row⟧) for ⟦riga¦row⟧ in p]
+    ⟦colonne¦columns⟧ = [sum(⟦col¦column⟧) for ⟦col¦column⟧ in zip(*p)]
+    return sum(x * log2(x / (r * c))
+               for ⟦riga¦row⟧, r in zip(p, ⟦righe¦rows⟧)
+               for x, c in zip(⟦riga¦row⟧, ⟦colonne¦columns⟧) if x > 0)
+
+print("⟦pioggia e treno¦rain and train⟧ ", round(⟦informazione¦information⟧([[50, 15, 5], [5, 10, 15]]), 3))
+print("⟦due monete     ¦two coins     ⟧ ", round(⟦informazione¦information⟧([[1, 1], [1, 1]]), 3))
+print("⟦X e X quadro   ¦X and X squared⟧ ", round(⟦informazione¦information⟧([[0, 1], [1, 0], [0, 1]]), 3))
+>>> uscita
+⟦pioggia e treno  0.235¦rain and train  0.235⟧
+⟦due monete       0.0¦two coins       0.0⟧
+⟦X e X quadro     0.918¦X and X squared  0.918⟧
+```
+
+# errori
+::: errore Dire che la divergenza è una distanza ¦ Saying that divergence is a distance
+Manca la simmetria, e manca la disuguaglianza triangolare. Prima di calcolarla va deciso chi è la verità e chi è il modello: $D(p\,\|\,q)$ fa la media secondo $p$.
+@ It lacks symmetry, and it lacks the triangle inequality. Before calculating it we must decide which one is the truth and which one is the model: $D(p\,\|\,q)$ averages according to $p$.
+:::
+::: errore Leggere l'informazione mutua come causa ¦ Reading mutual information as cause
+È simmetrica, quindi incapace di indicare un verso. Il ritardo del treno informa sulla pioggia senza provocarla.
+@ It is symmetric, hence unable to indicate a direction. The delay of the train informs about the rain without causing it.
+:::
+::: errore Assegnare probabilità zero per comodità ¦ Assigning zero probability for convenience
+Un evento mai visto nei dati può accadere domani. Un modello che gli dà zero paga un prezzo infinito; si usa un piccolo valore positivo, scelto con criterio.
+@ An event never seen in the data can happen tomorrow. A model that gives it zero pays an infinite price; we use a small positive value, chosen sensibly.
+:::
+
+# esercizi
+::: esercizio Due dadi e la loro somma ¦ Two dice and their sum [base]
+L'entropia di un dado è $2{,}585$ bit, quella della somma di due dadi è $3{,}274$. Quanto vale l'entropia della coppia? Quanta incertezza resta sulla coppia, nota la somma?
+@ The entropy of one die is $2.585$ bits, that of the sum of two dice is $3.274$. What is the entropy of the pair? How much uncertainty remains about the pair, once the sum is known?
+>>> soluzione
+**La coppia.** I dadi sono indipendenti: $5{,}170$ bit.
+@ **The pair.** The dice are independent: $5.170$ bits.
+---
+**Il resto.** La somma dipende dalla coppia, quindi $H(\text{⟦coppia¦pair⟧}\mid S)=5{,}170-3{,}274=1{,}896$ bit.
+@ **The rest.** The sum depends on the pair, hence $H(\text{⟦coppia¦pair⟧}\mid S)=5.170-3.274=1.896$ bits.
+:::
+::: esercizio Una moneta creduta truccata ¦ A coin believed to be biased [base]
+Una moneta è equa e qualcuno la crede $\tfrac34$, $\tfrac14$. Quanto vale lo spreco?
+@ A coin is fair and someone believes it is $\tfrac34$, $\tfrac14$. What is the waste?
+>>> soluzione
+**Il conto.** $\tfrac12\log_2\tfrac{1/2}{3/4}+\tfrac12\log_2\tfrac{1/2}{1/4}=\tfrac12(-0{,}585)+\tfrac12\cdot1\approx 0{,}208$ bit per lancio.
+@ **The calculation.** $\tfrac12\log_2\tfrac{1/2}{3/4}+\tfrac12\log_2\tfrac{1/2}{1/4}=\tfrac12(-0.585)+\tfrac12\cdot1\approx 0.208$ bits per toss.
+---
+**Un uso.** Dopo cento lanci la spiegazione giusta è in media $2^{20{,}8}$ volte più credibile dell'altra, circa due milioni: la divergenza dice quanto in fretta i dati smascherano un modello.
+@ **A use.** After a hundred tosses the right explanation is on average $2^{20.8}$ times more credible than the other, about two million: divergence says how quickly data unmask a model.
+:::
+::: esercizio Un bit trasmesso male ¦ A badly transmitted bit [medio]
+$X$ è un bit equo. $Y$ è la copia ricevuta, sbagliata una volta su dieci. Quanto vale $I(X;Y)$? E se l'errore capita una volta su due?
+@ $X$ is a fair bit. $Y$ is the received copy, wrong one time in ten. What is $I(X;Y)$? And if the error happens one time in two?
+>>> soluzione
+**L'incertezza che resta.** Vista $Y$, il bit spedito è uguale con probabilità $0{,}9$: $H(X\mid Y)=h(0{,}1)=0{,}469$.
+@ **The remaining uncertainty.** Having seen $Y$, the bit sent is equal with probability $0.9$: $H(X\mid Y)=h(0.1)=0.469$.
+---
+**L'informazione.** $1-0{,}469=0{,}531$ bit. Un errore su dieci costa quasi metà dell'informazione.
+@ **The information.** $1-0.469=0.531$ bits. One error in ten costs almost half of the information.
+---
+**Il caso estremo.** Con errore $\tfrac12$, $h=1$ e $I=0$: la copia è una moneta lanciata a parte.
+@ **The extreme case.** With error $\tfrac12$, $h=1$ and $I=0$: the copy is a coin tossed separately.
+:::
+::: esercizio Pari o dispari ¦ Even or odd [medio]
+$X$ è uniforme fra $1$ e $8$, e $Y$ dice se è pari. Calcola $H(X)$, $H(Y)$, $I(X;Y)$ e $H(X\mid Y)$. Che cosa cambia se $Y$ dice se $X$ è uguale a $8$?
+@ $X$ is uniform between $1$ and $8$, and $Y$ says whether it is even. Calculate $H(X)$, $H(Y)$, $I(X;Y)$ and $H(X\mid Y)$. What changes if $Y$ says whether $X$ is equal to $8$?
+>>> soluzione
+**Pari o dispari.** $H(X)=3$, $H(Y)=1$, $I=1$, $H(X\mid Y)=2$: restano quattro casi uguali.
+@ **Even or odd.** $H(X)=3$, $H(Y)=1$, $I=1$, $H(X\mid Y)=2$: four equal cases remain.
+---
+**È otto?** $H(Y)=h\!\left(\tfrac18\right)\approx 0{,}544$, $I=0{,}544$ e $H(X\mid Y)\approx 2{,}456$. Se $Y$ dipende da $X$, l'informazione è tutta l'entropia di $Y$.
+@ **Is it eight?** $H(Y)=h\!\left(\tfrac18\right)\approx 0.544$, $I=0.544$ and $H(X\mid Y)\approx 2.456$. If $Y$ depends on $X$, the information is the whole entropy of $Y$.
+:::
+::: esercizio Tre variabili, coppie mute ¦ Three variables, silent pairs [avanzato]
+$X$ e $Y$ sono bit equi e indipendenti, e $Z$ vale $1$ quando sono diversi, $0$ quando sono uguali. Calcola $I(X;Y)$, $I(X;Z)$, $I(Y;Z)$ e l'informazione che la coppia $(X,Y)$ dà su $Z$. Quanto vale $I(X;Y)$ per chi conosce già $Z$?
+@ $X$ and $Y$ are fair and independent bits, and $Z$ is $1$ when they differ, $0$ when they are equal. Calculate $I(X;Y)$, $I(X;Z)$, $I(Y;Z)$ and the information that the pair $(X,Y)$ gives about $Z$. What is $I(X;Y)$ for someone who already knows $Z$?
+>>> soluzione
+**Le coppie.** Noto $X$, $Z$ dipende da $Y$ ed è ancora un bit equo: $I(X;Z)=0$, e così $I(Y;Z)=0$. Per ipotesi $I(X;Y)=0$.
+@ **The pairs.** Once $X$ is known, $Z$ depends on $Y$ and is still a fair bit: $I(X;Z)=0$, and likewise $I(Y;Z)=0$. By assumption $I(X;Y)=0$.
+---
+**La coppia intera.** $(X,Y)$ determina $Z$: un bit intero.
+@ **The whole pair.** $(X,Y)$ determines $Z$: a whole bit.
+---
+**Conoscendo $Z$.** Sapendo se sono uguali, da $X$ si ricava $Y$: l'informazione passa da $0$ a $1$ bit. Un terzo dato può creare un legame dove mancava.
+@ **Knowing $Z$.** Knowing whether they are equal, from $X$ we get $Y$: the information goes from $0$ to $1$ bit. A third piece of data can create a link where there was none.
+---
+**Dove serve.** È il principio del cifrario perfetto: $X$ il messaggio, $Y$ la chiave, $Z$ il testo cifrato. Chi vede soltanto $Z$ non sa niente di $X$. La quarta lezione riprende il caso.
+@ **Where it is used.** It is the principle of the perfect cipher: $X$ the message, $Y$ the key, $Z$ the ciphertext. Whoever sees only $Z$ knows nothing about $X$. The fourth lesson returns to the case.
+:::
+
+# domande
+::: domanda Informazione zero ¦ Zero information
+$I(X;Y)=0$. Che cosa si può concludere?
+@ $I(X;Y)=0$. What can we conclude?
+( ) Soltanto che la correlazione è zero. | La conclusione è più forte: esclude ogni tipo di legame.
+@ Only that the correlation is zero. | The conclusion is stronger: it rules out every kind of link.
+( ) Che $X$ e $Y$ hanno la stessa distribuzione. | Due monete uguali e separate danno zero, e anche una moneta e un dado.
+@ That $X$ and $Y$ have the same distribution. | Two equal and separate coins give zero, and so do a coin and a die.
+(x) Che $X$ e $Y$ sono indipendenti. | È il caso di uguaglianza nella disuguaglianza di Gibbs.
+@ That $X$ and $Y$ are independent. | It is the case of equality in Gibbs' inequality.
+:::
+::: domanda Elaborare i dati ¦ Processing the data
+Da una fotografia si ricava una versione ritoccata con un programma, senza usare altri dati. L'informazione sulla scena:
+@ From a photograph a retouched version is made with a program, using no other data. The information about the scene:
+(x) Può soltanto restare uguale o diminuire. | L'elaborazione rende più leggibile ciò che c'era già.
+@ Can only stay the same or decrease. | Processing makes what was already there easier to read.
+( ) Aumenta, se il programma è buono. | Un buon programma mette in evidenza; per aggiungere dettagli veri servono altri dati.
+@ Increases, if the program is good. | A good program brings out; to add true details other data are needed.
+( ) Aumenta soltanto se l'immagine cresce di dimensioni. | Più pixel calcolati dagli stessi pixel contengono la stessa informazione.
+@ Increases only if the image grows in size. | More pixels calculated from the same pixels contain the same information.
+:::
+::: domanda Scegliere un modello ¦ Choosing a model
+Sugli stessi dati il modello A ha entropia incrociata $1{,}9$ bit, il modello B $1{,}6$. L'entropia vera è ignota. Quale ha la divergenza minore?
+@ On the same data model A has cross-entropy $1.9$ bits, model B $1.6$. The true entropy is unknown. Which has the smaller divergence?
+( ) È impossibile dirlo senza l'entropia vera. | L'entropia vera è la stessa per entrambi e nella differenza si cancella.
+@ It is impossible to say without the true entropy. | The true entropy is the same for both and cancels in the difference.
+(x) B, di $0{,}3$ bit. | Entropia incrociata e divergenza differiscono per una quantità comune ai due modelli.
+@ B, by $0.3$ bits. | Cross-entropy and divergence differ by an amount common to the two models.
+( ) A, perché spende di più. | Spendere di più significa sprecare di più.
+@ A, because it spends more. | Spending more means wasting more.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- $H(X,Y)=H(X)+H(Y\mid X)$: le incertezze si scoprono in sequenza e si sommano.
+@ $H(X,Y)=H(X)+H(Y\mid X)$: uncertainties are discovered in sequence and add up.
+- L'informazione mutua è la parte comune, simmetrica, zero soltanto per variabili indipendenti.
+@ Mutual information is the common part, symmetric, zero only for independent variables.
+- La divergenza è lo spreco di chi ragiona con $q$ mentre i dati seguono $p$.
+@ Divergence is the waste of whoever reasons with $q$ while the data follow $p$.
+- Tutto discende da $D\ge 0$.
+@ Everything follows from $D\ge 0$.
+:::
+**Prima di questa lezione**: [Quante domande servono](unit:entropia-e-informazione-1); [Due numeri insieme](unit:variabili-congiunte-1).
+@ **Before this lesson**: [How many questions are needed](unit:entropia-e-informazione-1); [Two numbers together](unit:variabili-congiunte-1).
+**Dopo questa lezione**: [Scrivere con meno bit](unit:entropia-e-informazione-3).
+@ **After this lesson**: [Writing with fewer bits](unit:entropia-e-informazione-3).
+**Per approfondire**: T. M. Cover e J. A. Thomas, *Elements of Information Theory*, il capitolo 2; D. J. C. MacKay, *Information Theory, Inference, and Learning Algorithms*, i capitoli 2 e 8.
+@ **Further reading**: T. M. Cover and J. A. Thomas, *Elements of Information Theory*, chapter 2; D. J. C. MacKay, *Information Theory, Inference, and Learning Algorithms*, chapters 2 and 8.

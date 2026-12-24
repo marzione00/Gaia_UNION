@@ -153,7 +153,7 @@ test('Superfici generate: stazioni selezionabili, camera sopra il terreno, una s
         w.activatePlanet(index);
         w.camera('surface', s);
         const S = w.surface;
-        assert.equal(state.key, 'planet-' + index);
+        assert.equal(S.key, 'planet-' + index);
         assert.ok(w.eye[1] > S.heightAt(w.eye[0], w.eye[2]) + 4.9);
         assert.ok(w.vp.every(Number.isFinite));
         w.projections = S.stations.map(st => {
@@ -165,9 +165,9 @@ test('Superfici generate: stazioni selezionabili, camera sopra il terreno, una s
     const signatures = new Set();
     for (let index = 0; index < 125; index++) {
         const S = planetSurface(index, 41);
-        assert.ok(state.mesh.v.every(Number.isFinite));
-        assert.equal(state.stations.length, 4);
-        for (const st of S.stations) assert.ok(state.seaY === null || st.position[1] >= S.seaY + 0.44);
+        assert.ok(S.mesh.v.every(Number.isFinite));
+        assert.equal(S.stations.length, 4);
+        for (const st of S.stations) assert.ok(S.seaY === null || st.position[1] >= S.seaY + 0.44);
         signatures.add(
             Array.from(
                 S.heights.filter((_, k) => k % 97 === 0),

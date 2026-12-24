@@ -1,0 +1,267 @@
+unit: decomposizione-ai-valori-singolari-2
+titolo: La fattorizzazione di ogni matrice ¦ The factorisation of every matrix
+sottotitolo: Tre fattori, molti strati, e la migliore approssimazione con pochi pezzi ¦ Three factors, many layers, and the best approximation with few pieces
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Una tabella da raccontare in una riga ¦ A table to be told in one line
+Una tabella contiene le vendite di cento prodotti in cinquanta negozi: cinquemila numeri. Chi la guarda intuisce che gran parte si spiega così: ci sono negozi grandi e piccoli, e prodotti richiesti e poco richiesti. Bastano allora cinquanta numeri per i negozi e cento per i prodotti. Come si trova la migliore descrizione di questo tipo, e quanto si perde accontentandosi?
+@ A table contains the sales of a hundred products in fifty shops: five thousand numbers. Whoever looks at it senses that a large part is explained as follows: there are large and small shops, and products in high and low demand. Fifty numbers for the shops and a hundred for the products are then enough. How do we find the best description of this kind, and how much do we lose by settling for it?
+:::
+Una tabella fatta di prodotti «numero del negozio per numero del prodotto» è una matrice di rango $1$. La domanda chiede la matrice di rango $1$ più vicina a quella data; se non basta, si aggiunge una seconda correzione dello stesso tipo, poi una terza. La decomposizione ai valori singolari fornisce tutte queste correzioni in ordine di importanza, e un teorema assicura che nessun altro metodo può fare meglio.
+@ A table made of products “number of the shop times number of the product” is a matrix of rank $1$. The question asks for the matrix of rank $1$ nearest to the given one; if it is not enough, we add a second correction of the same kind, then a third. The singular value decomposition supplies all these corrections in order of importance, and a theorem assures us that no other method can do better.
+
+# idea
+::: idea Una matrice è una somma di strati, dal più importante al meno ¦ A matrix is a sum of layers, from the most to the least important
+Ogni coppia di vettori singolari, con il suo valore, produce uno strato semplicissimo: una riga di numeri ripetuta con intensità diverse. Sovrapponendo tutti gli strati si ritrova la matrice esatta. Fermandosi ai primi si ottiene una versione semplificata, e i valori singolari rimasti fuori dicono con precisione quanto si è perso.
+@ Every pair of singular vectors, with its value, produces a very simple layer: a row of numbers repeated with different intensities. Superimposing all the layers we recover the exact matrix. Stopping at the first ones we obtain a simplified version, and the singular values left out say precisely how much has been lost.
+:::
+Un ritrattista procede così. Con pochi tratti fissa la forma del viso, poi le ombre principali, poi i dettagli. A ogni passo il ritratto è già riconoscibile, e si può smettere quando basta.
+@ A portrait painter proceeds this way. With a few strokes the shape of the face is fixed, then the main shadows, then the details. At every step the portrait is already recognisable, and one can stop when it is enough.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Il ritrattista sceglie i tratti con il gusto. Qui la scelta è obbligata: ogni strato è quello che riduce di più l'errore rimasto.
+@ The painter chooses the strokes by taste. Here the choice is forced: each layer is the one that most reduces the remaining error.
+- I tratti di un ritratto si possono sovrapporre e correggere a vicenda. Gli strati della decomposizione sono perpendicolari: aggiungerne uno lascia intatti quelli già tracciati.
+@ The strokes of a portrait can overlap and correct one another. The layers of the decomposition are perpendicular: adding one leaves those already drawn intact.
+
+# esperimento
+::: previsione Il primo strato ¦ The first layer
+Si vuole approssimare $A=\begin{pmatrix}3&0\\4&5\end{pmatrix}$ con una matrice di rango $1$. Quale strato è il migliore?
+@ We want to approximate $A=\begin{pmatrix}3&0\\4&5\end{pmatrix}$ with a matrix of rank $1$. Which layer is the best?
+( ) $\begin{pmatrix}0&0\\4&5\end{pmatrix}$, la riga con i numeri più grandi.
+@ $\begin{pmatrix}0&0\\4&5\end{pmatrix}$, the row with the largest numbers.
+( ) $\begin{pmatrix}3&0\\4&0\end{pmatrix}$, la prima colonna.
+@ $\begin{pmatrix}3&0\\4&0\end{pmatrix}$, the first column.
+(x) $\begin{pmatrix}1{,}5&1{,}5\\4{,}5&4{,}5\end{pmatrix}$
+@ $\begin{pmatrix}1.5&1.5\\4.5&4.5\end{pmatrix}$
+( ) Tutte equivalenti, perché hanno lo stesso rango.
+@ All equivalent, because they have the same rank.
+>>> esito
+Gli errori, misurati con la somma dei quadrati degli elementi, sono $9$ per la prima, $25$ per la seconda, $2{,}25+2{,}25+0{,}25+0{,}25=5$ per la terza. Il valore $5$ è $\sigma_2^2$, e nessuna matrice di rango $1$ può scendere sotto.
+@ The errors, measured by the sum of the squares of the elements, are $9$ for the first, $25$ for the second, $2.25+2.25+0.25+0.25=5$ for the third. The value $5$ is $\sigma_2^2$, and no matrix of rank $1$ can go below it.
+:::
+::: laboratorio trasformazioni
+{"vista":"assi","matrice":[[3,0],[2,2]],"angolo":15}
+---
+Trova la coppia di frecce con immagini perpendicolari. Immagina poi di cancellare l'asse corto dell'ellisse: ciò che resta, un segmento, è l'azione della migliore matrice di rango $1$.
+@ Find the pair of arrows with perpendicular images. Then imagine deleting the short axis of the ellipse: what remains, a segment, is the action of the best matrix of rank $1$.
+:::
+La matrice del laboratorio ha $A^{\mathsf T}A=\begin{pmatrix}13&4\\4&4\end{pmatrix}$ e valori singolari vicini a $3{,}81$ e $1{,}57$. Cancellare l'asse corto produce un errore pari alla sua lunghezza: per ogni vettore di lunghezza uno il risultato si sposta al massimo di $1{,}57$. Se l'asse corto fosse lungo un centesimo, la matrice semplificata sarebbe quasi indistinguibile dall'originale, benché sia priva di inversa. Il rango esatto è un'informazione fragile; i valori singolari raccontano quanto manca a perderne uno.
+@ The matrix of the laboratory has $A^{\mathsf T}A=\begin{pmatrix}13&4\\4&4\end{pmatrix}$ and singular values close to $3.81$ and $1.57$. Deleting the short axis produces an error equal to its length: for every vector of length one the result shifts by at most $1.57$. If the short axis were one hundredth long, the simplified matrix would be almost indistinguishable from the original, although it has no inverse. The exact rank is fragile information; the singular values tell how close we are to losing one unit of it.
+
+# formalismo
+::: legge Decomposizione ai valori singolari ¦ Singular value decomposition
+Ogni matrice reale $A$ di dimensione $m\times n$ si scrive $A=U\Sigma V^{\mathsf T}$, con $U$ ortogonale $m\times m$, $V$ ortogonale $n\times n$ e $\Sigma$ della stessa forma di $A$, con i valori singolari $\sigma_1\ge\sigma_2\ge\dots\ge 0$ sulla diagonale e zeri altrove.
+@ Every real matrix $A$ of size $m\times n$ can be written $A=U\Sigma V^{\mathsf T}$, with $U$ orthogonal $m\times m$, $V$ orthogonal $n\times n$ and $\Sigma$ of the same shape as $A$, with the singular values $\sigma_1\ge\sigma_2\ge\dots\ge 0$ on the diagonal and zeros elsewhere.
+:::
+Le colonne di $V$ sono i vettori singolari destri, quelle di $U$ i sinistri. Letta da destra, la formula ripete l'idea della lezione precedente: $V^{\mathsf T}$ porta le frecce speciali sugli assi, $\Sigma$ allunga, $U$ porta gli assi al loro posto finale.
+@ The columns of $V$ are the right singular vectors, those of $U$ the left ones. Read from the right, the formula repeats the idea of the previous lesson: $V^{\mathsf T}$ brings the special arrows onto the axes, $\Sigma$ stretches, $U$ brings the axes to their final place.
+::: lettura La somma degli strati ¦ The sum of the layers
+{{fig:strati}}
+---
+$$A=\parte{s}{\sigma_1}\,\parte{u}{\vect{u}_1}\parte{v}{\vect{v}_1^{\mathsf T}}+\sigma_2\,\vect{u}_2\vect{v}_2^{\mathsf T}+\dots+\sigma_r\,\vect{u}_r\vect{v}_r^{\mathsf T}$$
+[u] $\vect{u}_1$ : una colonna: quanto conta ogni riga in questo strato (i negozi)
+@ a column: how much each row counts in this layer (the shops)
+[v] $\vect{v}_1^{\mathsf T}$ : una riga: quanto conta ogni colonna (i prodotti)
+@ a row: how much each column counts (the products)
+[s] $\sigma_1$ : l'intensità dello strato
+@ the intensity of the layer
+:::
+Il numero $r$ di valori singolari diversi da zero è il rango. La decomposizione contiene anche i quattro sottospazi legati alla matrice, ognuno con una base ortonormale pronta.
+@ The number $r$ of non-zero singular values is the rank. The decomposition also contains the four subspaces linked to the matrix, each with an orthonormal basis ready.
+| Vettori | Generano | Dimensione |
+@ | Vectors | They generate | Dimension |
+|---|---|---|
+| $\vect{u}_1,\dots,\vect{u}_r$ | lo spazio colonna di $A$ | $r$ |
+@ | $\vect{u}_1,\dots,\vect{u}_r$ | the column space of $A$ | $r$ |
+| $\vect{u}_{r+1},\dots,\vect{u}_m$ | il nucleo di $A^{\mathsf T}$, cioè ciò che $A$ non raggiunge mai | $m-r$ |
+@ | $\vect{u}_{r+1},\dots,\vect{u}_m$ | the null space of $A^{\mathsf T}$, that is what $A$ never reaches | $m-r$ |
+| $\vect{v}_1,\dots,\vect{v}_r$ | lo spazio riga di $A$ | $r$ |
+@ | $\vect{v}_1,\dots,\vect{v}_r$ | the row space of $A$ | $r$ |
+| $\vect{v}_{r+1},\dots,\vect{v}_n$ | il nucleo di $A$ | $n-r$ |
+@ | $\vect{v}_{r+1},\dots,\vect{v}_n$ | the null space of $A$ | $n-r$ |
+Per misurare la distanza fra due matrici si usa la **norma di Frobenius**, la radice della somma dei quadrati degli elementi: $\lVert A\rVert_F=\sqrt{\sum a_{ij}^2}=\sqrt{\sigma_1^2+\dots+\sigma_r^2}$.
+@ To measure the distance between two matrices we use the **Frobenius norm**, the root of the sum of the squares of the elements: $\lVert A\rVert_F=\sqrt{\sum a_{ij}^2}=\sqrt{\sigma_1^2+\dots+\sigma_r^2}$.
+::: legge Teorema di Eckart e Young ¦ Eckart-Young theorem
+Sia $A_k=\sum_{i=1}^{k}\sigma_i\vect{u}_i\vect{v}_i^{\mathsf T}$ la somma dei primi $k$ strati. Fra tutte le matrici $B$ di rango al massimo $k$, $A_k$ è la più vicina ad $A$, sia con la norma del massimo allungamento sia con quella di Frobenius: $\lVert A-A_k\rVert=\sigma_{k+1}$ e $\lVert A-A_k\rVert_F=\sqrt{\sigma_{k+1}^2+\dots+\sigma_r^2}$.
+@ Let $A_k=\sum_{i=1}^{k}\sigma_i\vect{u}_i\vect{v}_i^{\mathsf T}$ be the sum of the first $k$ layers. Among all matrices $B$ of rank at most $k$, $A_k$ is the nearest to $A$, both with the norm of the greatest stretch and with the Frobenius norm: $\lVert A-A_k\rVert=\sigma_{k+1}$ and $\lVert A-A_k\rVert_F=\sqrt{\sigma_{k+1}^2+\dots+\sigma_r^2}$.
+:::
+La quota $\tfrac{\sigma_1^2+\dots+\sigma_k^2}{\sigma_1^2+\dots+\sigma_r^2}$ dice quanta parte della matrice, in somma di quadrati, è spiegata dai primi $k$ strati.
+@ The share $\tfrac{\sigma_1^2+\dots+\sigma_k^2}{\sigma_1^2+\dots+\sigma_r^2}$ says how much of the matrix, in sum of squares, is explained by the first $k$ layers.
+::: approfondimento Una teoria nata cinque volte ¦ A theory born five times
+La decomposizione fu scoperta separatamente da Beltrami nel 1873, da Jordan nel 1874, e poi da Sylvester, Schmidt e Weyl, ognuno partendo da un problema diverso: forme bilineari, equazioni integrali, disuguaglianze fra autovalori. Eckart e Young, nel 1936, la usarono per la psicologia, cercando di riassumere tabelle di punteggi. Restò uno strumento teorico finché negli anni Sessanta Golub, Kahan e Reinsch trovarono un modo stabile di calcolarla. Da allora compare nella compressione delle immagini, nei motori di ricerca, nella genetica, nella visione dei robot. È un caso frequente in matematica: un'idea è pronta da un secolo quando arriva il calcolatore capace di usarla.
+@ The decomposition was discovered separately by Beltrami in 1873, by Jordan in 1874, and then by Sylvester, Schmidt and Weyl, each starting from a different problem: bilinear forms, integral equations, inequalities among eigenvalues. Eckart and Young, in 1936, used it for psychology, trying to sum up tables of scores. It remained a theoretical tool until in the 1960s Golub, Kahan and Reinsch found a stable way of calculating it. Since then it has appeared in image compression, in search engines, in genetics, in robot vision. It is a frequent case in mathematics: an idea has been ready for a century when the computer capable of using it arrives.
+:::
+
+# dimostrazione
+**Esistenza.** Dalla lezione precedente abbiamo una base ortonormale $\vect{v}_1,\dots,\vect{v}_n$ di autovettori di $A^{\mathsf T}A$ e, per i primi $r$ con $\sigma_i>0$, i vettori ortonormali $\vect{u}_i=\tfrac1{\sigma_i}A\vect{v}_i$. Se $r<m$ li completiamo a una base ortonormale di $\mathbb{R}^m$. Per costruzione $A\vect{v}_i=\sigma_i\vect{u}_i$ per $i\le r$, e $A\vect{v}_i=\vect{0}$ per $i>r$, perché $\lVert A\vect{v}_i\rVert^2=\lambda_i=0$. Le due affermazioni insieme sono $AV=U\Sigma$, e moltiplicando a destra per $V^{\mathsf T}$ si ha $A=U\Sigma V^{\mathsf T}$. $\square$
+@ **Existence.** From the previous lesson we have an orthonormal basis $\vect{v}_1,\dots,\vect{v}_n$ of eigenvectors of $A^{\mathsf T}A$ and, for the first $r$ with $\sigma_i>0$, the orthonormal vectors $\vect{u}_i=\tfrac1{\sigma_i}A\vect{v}_i$. If $r<m$ we complete them to an orthonormal basis of $\mathbb{R}^m$. By construction $A\vect{v}_i=\sigma_i\vect{u}_i$ for $i\le r$, and $A\vect{v}_i=\vect{0}$ for $i>r$, because $\lVert A\vect{v}_i\rVert^2=\lambda_i=0$. The two statements together are $AV=U\Sigma$, and multiplying on the right by $V^{\mathsf T}$ we get $A=U\Sigma V^{\mathsf T}$. $\square$
+**La migliore approssimazione, con la norma del massimo allungamento.** L'errore $A-A_k$ ha valori singolari $\sigma_{k+1},\sigma_{k+2},\dots$, quindi norma $\sigma_{k+1}$. Sia ora $B$ una matrice qualsiasi di rango al massimo $k$. Il suo nucleo ha dimensione almeno $n-k$. Lo spazio generato da $\vect{v}_1,\dots,\vect{v}_{k+1}$ ha dimensione $k+1$. La somma delle dimensioni è almeno $n+1$, quindi i due spazi hanno in comune un vettore $\vect{x}$ di lunghezza uno, $\vect{x}=\sum_{i\le k+1}c_i\vect{v}_i$ con $\sum c_i^2=1$. Per esso
+@ **The best approximation, with the norm of the greatest stretch.** The error $A-A_k$ has singular values $\sigma_{k+1},\sigma_{k+2},\dots$, hence norm $\sigma_{k+1}$. Now let $B$ be any matrix of rank at most $k$. Its null space has dimension at least $n-k$. The space generated by $\vect{v}_1,\dots,\vect{v}_{k+1}$ has dimension $k+1$. The sum of the dimensions is at least $n+1$, so the two spaces share a vector $\vect{x}$ of length one, $\vect{x}=\sum_{i\le k+1}c_i\vect{v}_i$ with $\sum c_i^2=1$. For it
+$$\lVert(A-B)\vect{x}\rVert^2=\lVert A\vect{x}\rVert^2=\sum_{i\le k+1}\sigma_i^2c_i^2\ge\sigma_{k+1}^2.$$
+Quindi $\lVert A-B\rVert\ge\sigma_{k+1}$, e $A_k$ raggiunge il minimo. Il caso della norma di Frobenius richiede un passaggio in più, dovuto a Weyl, e porta alla stessa matrice. $\square$
+@ Hence $\lVert A-B\rVert\ge\sigma_{k+1}$, and $A_k$ reaches the minimum. The case of the Frobenius norm requires one more step, due to Weyl, and leads to the same matrix. $\square$
+
+# esempi
+::: esempio Scomporre una matrice due per due ¦ Decomposing a two by two matrix
+Scrivere $U$, $\Sigma$, $V$ e gli strati di $A=\begin{pmatrix}3&0\\4&5\end{pmatrix}$.
+@ Write $U$, $\Sigma$, $V$ and the layers of $A=\begin{pmatrix}3&0\\4&5\end{pmatrix}$.
+**Gli ingredienti.** $\sigma_1=3\sqrt5$, $\sigma_2=\sqrt5$; $\vect{v}_1=\tfrac1{\sqrt2}(1,1)$, $\vect{v}_2=\tfrac1{\sqrt2}(1,-1)$; $\vect{u}_1=\tfrac1{\sqrt{10}}(1,3)$, $\vect{u}_2=\tfrac1{\sqrt{10}}(3,-1)$.
+@ **The ingredients.** $\sigma_1=3\sqrt5$, $\sigma_2=\sqrt5$; $\vect{v}_1=\tfrac1{\sqrt2}(1,1)$, $\vect{v}_2=\tfrac1{\sqrt2}(1,-1)$; $\vect{u}_1=\tfrac1{\sqrt{10}}(1,3)$, $\vect{u}_2=\tfrac1{\sqrt{10}}(3,-1)$.
+**Gli strati.** $\sigma_1\vect{u}_1\vect{v}_1^{\mathsf T}=\tfrac32\begin{pmatrix}1&1\\3&3\end{pmatrix}$ e $\sigma_2\vect{u}_2\vect{v}_2^{\mathsf T}=\tfrac12\begin{pmatrix}3&-3\\-1&1\end{pmatrix}$, perché $\tfrac{3\sqrt5}{\sqrt{20}}=\tfrac32$ e $\tfrac{\sqrt5}{\sqrt{20}}=\tfrac12$.
+@ **The layers.** $\sigma_1\vect{u}_1\vect{v}_1^{\mathsf T}=\tfrac32\begin{pmatrix}1&1\\3&3\end{pmatrix}$ and $\sigma_2\vect{u}_2\vect{v}_2^{\mathsf T}=\tfrac12\begin{pmatrix}3&-3\\-1&1\end{pmatrix}$, because $\tfrac{3\sqrt5}{\sqrt{20}}=\tfrac32$ and $\tfrac{\sqrt5}{\sqrt{20}}=\tfrac12$.
+**La somma.** $\begin{pmatrix}1{,}5+1{,}5&1{,}5-1{,}5\\4{,}5-0{,}5&4{,}5+0{,}5\end{pmatrix}=\begin{pmatrix}3&0\\4&5\end{pmatrix}$. Il primo strato spiega $\tfrac{45}{50}=90\%$ della somma dei quadrati.
+@ **The sum.** $\begin{pmatrix}1.5+1.5&1.5-1.5\\4.5-0.5&4.5+0.5\end{pmatrix}=\begin{pmatrix}3&0\\4&5\end{pmatrix}$. The first layer explains $\tfrac{45}{50}=90\%$ of the sum of the squares.
+:::
+::: esempio Tre negozi e due prodotti ¦ Three shops and two products
+Le vendite sono $A=\begin{pmatrix}2&4\\1&2\\3&6\end{pmatrix}$, negozi in riga e prodotti in colonna. Trovare la decomposizione.
+@ The sales are $A=\begin{pmatrix}2&4\\1&2\\3&6\end{pmatrix}$, shops as rows and products as columns. Find the decomposition.
+**L'osservazione.** La seconda colonna è il doppio della prima: rango $1$, un solo strato. $A=(2,1,3)^{\mathsf T}(1,2)$.
+@ **The observation.** The second column is twice the first: rank $1$, a single layer. $A=(2,1,3)^{\mathsf T}(1,2)$.
+**La forma normale.** Le lunghezze sono $\sqrt{14}$ e $\sqrt5$: $\sigma_1=\sqrt{70}\approx 8{,}37$, $\vect{u}_1=\tfrac1{\sqrt{14}}(2,1,3)$, $\vect{v}_1=\tfrac1{\sqrt5}(1,2)$.
+@ **The normal form.** The lengths are $\sqrt{14}$ and $\sqrt5$: $\sigma_1=\sqrt{70}\approx 8.37$, $\vect{u}_1=\tfrac1{\sqrt{14}}(2,1,3)$, $\vect{v}_1=\tfrac1{\sqrt5}(1,2)$.
+**Il controllo.** La somma dei quadrati di $A$ è $4+16+1+4+9+36=70$. I negozi stanno come $2:1:3$, i prodotti come $1:2$, e sei numeri si riducono a cinque. Con tabelle grandi il risparmio diventa enorme.
+@ **The check.** The sum of the squares of $A$ is $4+16+1+4+9+36=70$. The shops are in the ratio $2:1:3$, the products $1:2$, and six numbers are reduced to five. With large tables the saving becomes enormous.
+:::
+::: esempio Quanto si perde ¦ How much is lost
+Una matrice $100\times 50$ ha valori singolari $80,\,20,\,5,\,2$ e poi soltanto valori minori di $0{,}1$. Quanti strati servono per spiegare il $99\%$ della somma dei quadrati, e quanti numeri occorre conservare?
+@ A $100\times 50$ matrix has singular values $80,\,20,\,5,\,2$ and then only values smaller than $0.1$. How many layers are needed to explain $99\%$ of the sum of the squares, and how many numbers must be stored?
+**La somma.** $6400+400+25+4=6829$; i restanti $46$ valori aggiungono meno di $0{,}5$.
+@ **The sum.** $6400+400+25+4=6829$; the remaining $46$ values add less than $0.5$.
+**Le quote.** Uno strato: $93{,}7\%$. Due: $\tfrac{6800}{6829}\approx 99{,}6\%$. Ne bastano due.
+@ **The shares.** One layer: $93.7\%$. Two: $\tfrac{6800}{6829}\approx 99.6\%$. Two are enough.
+**La memoria.** Ogni strato chiede $100+50+1=151$ numeri: in tutto $302$ al posto di $5000$.
+@ **The memory.** Each layer requires $100+50+1=151$ numbers: in all $302$ instead of $5000$.
+:::
+
+# errori
+::: errore Scrivere $V$ al posto di $V^{\mathsf T}$ ¦ Writing $V$ instead of $V^{\mathsf T}$
+Nel prodotto compare $V^{\mathsf T}$, con i vettori singolari destri in riga. Molti programmi restituiscono direttamente la trasposta: conviene controllare moltiplicando i tre fattori.
+@ In the product $V^{\mathsf T}$ appears, with the right singular vectors as rows. Many programs return the transpose directly: it is best to check by multiplying the three factors.
+:::
+::: errore Scegliere i segni di $\vect{u}_i$ e $\vect{v}_i$ ognuno per conto suo ¦ Choosing the signs of $\vect{u}_i$ and $\vect{v}_i$ independently
+Cambiando segno a entrambi lo strato resta uguale; cambiandolo a uno solo lo strato si rovescia. Per questo si calcola $\vect{u}_i=\tfrac1{\sigma_i}A\vect{v}_i$, senza cercarlo a parte.
+@ Changing the sign of both, the layer stays the same; changing only one, the layer is reversed. This is why we calculate $\vect{u}_i=\tfrac1{\sigma_i}A\vect{v}_i$, without looking for it separately.
+:::
+::: errore Leggere un significato in ogni strato ¦ Reading a meaning into every layer
+Gli strati sono i migliori per ridurre l'errore, e la perpendicolarità li obbliga a contenere segni misti. Il primo ha spesso un'interpretazione chiara, i successivi sono correzioni, che possono mescolare più cause.
+@ The layers are the best for reducing the error, and perpendicularity forces them to contain mixed signs. The first often has a clear interpretation, the next ones are corrections, which can mix several causes.
+:::
+
+# esercizi
+::: esercizio Uno strato solo ¦ A single layer [base]
+Trova la decomposizione di $\begin{pmatrix}2&2\\1&1\end{pmatrix}$.
+@ Find the decomposition of $\begin{pmatrix}2&2\\1&1\end{pmatrix}$.
+>>> soluzione
+**Il prodotto.** $(2,1)^{\mathsf T}(1,1)$: rango $1$.
+@ **The product.** $(2,1)^{\mathsf T}(1,1)$: rank $1$.
+---
+**Il valore.** $\sigma_1=\sqrt5\cdot\sqrt2=\sqrt{10}$, e la somma dei quadrati è $4+4+1+1=10$.
+@ **The value.** $\sigma_1=\sqrt5\cdot\sqrt2=\sqrt{10}$, and the sum of the squares is $4+4+1+1=10$.
+---
+**I vettori.** $\vect{u}_1=\tfrac1{\sqrt5}(2,1)$, $\vect{v}_1=\tfrac1{\sqrt2}(1,1)$; $\sigma_2=0$.
+@ **The vectors.** $\vect{u}_1=\tfrac1{\sqrt5}(2,1)$, $\vect{v}_1=\tfrac1{\sqrt2}(1,1)$; $\sigma_2=0$.
+:::
+::: esercizio Dalle quote agli strati ¦ From the shares to the layers [base]
+I valori singolari sono $12,\,5,\,1$. Quanta parte della somma dei quadrati spiegano i primi due strati, e quanto vale $\lVert A-A_2\rVert_F$?
+@ The singular values are $12,\,5,\,1$. What part of the sum of the squares do the first two layers explain, and what is $\lVert A-A_2\rVert_F$?
+>>> soluzione
+**La quota.** $\tfrac{144+25}{170}\approx 99{,}4\%$.
+@ **The share.** $\tfrac{144+25}{170}\approx 99.4\%$.
+---
+**L'errore.** Resta soltanto $\sigma_3$: vale $1$.
+@ **The error.** Only $\sigma_3$ remains: it equals $1$.
+:::
+::: esercizio Una decomposizione completa ¦ A complete decomposition [medio]
+Scrivi la decomposizione di $A=\begin{pmatrix}2&2\\-1&1\end{pmatrix}$ e la migliore approssimazione di rango $1$.
+@ Write the decomposition of $A=\begin{pmatrix}2&2\\-1&1\end{pmatrix}$ and the best approximation of rank $1$.
+>>> soluzione
+**A destra.** $A^{\mathsf T}A=\begin{pmatrix}5&3\\3&5\end{pmatrix}$: $\sigma_1=2\sqrt2$ con $\tfrac1{\sqrt2}(1,1)$, $\sigma_2=\sqrt2$ con $\tfrac1{\sqrt2}(1,-1)$.
+@ **On the right.** $A^{\mathsf T}A=\begin{pmatrix}5&3\\3&5\end{pmatrix}$: $\sigma_1=2\sqrt2$ with $\tfrac1{\sqrt2}(1,1)$, $\sigma_2=\sqrt2$ with $\tfrac1{\sqrt2}(1,-1)$.
+---
+**A sinistra.** $\vect{u}_1=\tfrac1{2\sqrt2}\cdot\tfrac1{\sqrt2}(4,0)=(1,0)$ e $\vect{u}_2=\tfrac1{\sqrt2}\cdot\tfrac1{\sqrt2}(0,-2)=(0,-1)$.
+@ **On the left.** $\vect{u}_1=\tfrac1{2\sqrt2}\cdot\tfrac1{\sqrt2}(4,0)=(1,0)$ and $\vect{u}_2=\tfrac1{\sqrt2}\cdot\tfrac1{\sqrt2}(0,-2)=(0,-1)$.
+---
+**Il primo strato.** $2\sqrt2\,(1,0)^{\mathsf T}\tfrac1{\sqrt2}(1,1)=\begin{pmatrix}2&2\\0&0\end{pmatrix}$. Qui il migliore strato è proprio la prima riga, perché le due righe sono perpendicolari.
+@ **The first layer.** $2\sqrt2\,(1,0)^{\mathsf T}\tfrac1{\sqrt2}(1,1)=\begin{pmatrix}2&2\\0&0\end{pmatrix}$. Here the best layer is precisely the first row, because the two rows are perpendicular.
+:::
+::: esercizio Matrici ortogonali e simmetriche ¦ Orthogonal and symmetric matrices [medio]
+Descrivi la decomposizione ai valori singolari di una matrice ortogonale $Q$ e di una simmetrica con autovalori $5$ e $-2$.
+@ Describe the singular value decomposition of an orthogonal matrix $Q$ and of a symmetric one with eigenvalues $5$ and $-2$.
+>>> soluzione
+**L'ortogonale.** $Q=Q\,I\,I^{\mathsf T}$: tutti i valori singolari sono $1$. Nessuno strato è più importante degli altri.
+@ **The orthogonal one.** $Q=Q\,I\,I^{\mathsf T}$: all the singular values are $1$. No layer is more important than the others.
+---
+**La simmetrica.** $A=5\vect{q}_1\vect{q}_1^{\mathsf T}-2\vect{q}_2\vect{q}_2^{\mathsf T}$. I valori singolari devono essere positivi: $5$ e $2$, con $\vect{u}_2=-\vect{q}_2$ e $\vect{v}_2=\vect{q}_2$.
+@ **The symmetric one.** $A=5\vect{q}_1\vect{q}_1^{\mathsf T}-2\vect{q}_2\vect{q}_2^{\mathsf T}$. The singular values must be positive: $5$ and $2$, with $\vect{u}_2=-\vect{q}_2$ and $\vect{v}_2=\vect{q}_2$.
+:::
+::: esercizio La distanza dalla singolarità ¦ The distance from singularity [avanzato]
+$A$ è quadrata e invertibile. Quanto è grande, come minimo, una modifica $E$ che rende $A+E$ priva di inversa? Applica il risultato a $\begin{pmatrix}3&0\\4&5\end{pmatrix}$.
+@ $A$ is square and invertible. How large, at least, is a change $E$ that makes $A+E$ non-invertible? Apply the result to $\begin{pmatrix}3&0\\4&5\end{pmatrix}$.
+>>> soluzione
+**La traduzione.** $A+E$ è priva di inversa quando ha rango al massimo $n-1$. Si cerca la distanza di $A$ dalle matrici di quel rango.
+@ **The translation.** $A+E$ has no inverse when it has rank at most $n-1$. We look for the distance of $A$ from the matrices of that rank.
+---
+**Il teorema.** Eckart e Young con $k=n-1$: la distanza è $\sigma_n$, il valore singolare più piccolo.
+@ **The theorem.** Eckart-Young with $k=n-1$: the distance is $\sigma_n$, the smallest singular value.
+---
+**L'esempio.** $\sigma_2=\sqrt5\approx 2{,}24$. La modifica minima è $-\sigma_2\vect{u}_2\vect{v}_2^{\mathsf T}=\tfrac12\begin{pmatrix}-3&3\\1&-1\end{pmatrix}$.
+@ **The example.** $\sigma_2=\sqrt5\approx 2.24$. The smallest change is $-\sigma_2\vect{u}_2\vect{v}_2^{\mathsf T}=\tfrac12\begin{pmatrix}-3&3\\1&-1\end{pmatrix}$.
+---
+**Il confronto con il determinante.** $\det A=15$ tace sulla distanza: $\begin{pmatrix}1000&0\\0&0{,}015\end{pmatrix}$ ha lo stesso determinante, e dista $0{,}015$ da una matrice senza inversa.
+@ **The comparison with the determinant.** $\det A=15$ says nothing about the distance: $\begin{pmatrix}1000&0\\0&0.015\end{pmatrix}$ has the same determinant, and is $0.015$ away from a matrix without an inverse.
+:::
+
+# domande
+::: domanda Il rango dai valori singolari ¦ The rank from the singular values
+Una matrice $5\times 3$ ha valori singolari $7,\,2,\,0$. Qual è il rango, e quanto misura il nucleo?
+@ A $5\times 3$ matrix has singular values $7,\,2,\,0$. What is the rank, and how large is the null space?
+(x) Rango $2$, nucleo di dimensione $1$. | Due valori diversi da zero, e $3-2=1$.
+@ Rank $2$, null space of dimension $1$. | Two non-zero values, and $3-2=1$.
+( ) Rango $3$, nucleo nullo. | Lo zero conta come una direzione perduta.
+@ Rank $3$, zero null space. | The zero counts as a lost direction.
+( ) Rango $2$, nucleo di dimensione $3$. | Il nucleo sta nello spazio di partenza, che ha dimensione $3$; $5-2=3$ è la dimensione del nucleo di $A^{\mathsf T}$.
+@ Rank $2$, null space of dimension $3$. | The null space lies in the starting space, which has dimension $3$; $5-2=3$ is the dimension of the null space of $A^{\mathsf T}$.
+:::
+::: domanda Aggiungere uno strato ¦ Adding a layer
+Hai già calcolato $A_3$ e vuoi $A_4$. Che cosa devi fare?
+@ You have already calculated $A_3$ and want $A_4$. What must you do?
+( ) Ricalcolare i primi tre strati. | Gli strati sono perpendicolari e restano gli stessi.
+@ Recalculate the first three layers. | The layers are perpendicular and stay the same.
+(x) Sommare $\sigma_4\vect{u}_4\vect{v}_4^{\mathsf T}$. | Il quadrato dell'errore diminuisce esattamente di $\sigma_4^2$.
+@ Add $\sigma_4\vect{u}_4\vect{v}_4^{\mathsf T}$. | The squared error drops by exactly $\sigma_4^2$.
+( ) Cercare la migliore matrice di rango $4$ provando molte combinazioni. | Il teorema dà la risposta senza tentativi.
+@ Look for the best matrix of rank $4$ by trying many combinations. | The theorem gives the answer without trials.
+:::
+::: domanda Valori tutti simili ¦ All similar values
+I valori singolari di una matrice sono $10{,}2;\;10{,}1;\;9{,}9;\;9{,}8$. Che cosa si può dire della compressione?
+@ The singular values of a matrix are $10.2;\;10.1;\;9.9;\;9.8$. What can we say about compression?
+( ) Due strati bastano, perché i valori sono grandi. | Conta il confronto fra loro: due strati spiegano circa metà.
+@ Two layers are enough, because the values are large. | What counts is the comparison between them: two layers explain about half.
+( ) Il rango è $1$. | Il rango è $4$, perché quattro valori sono diversi da zero.
+@ The rank is $1$. | The rank is $4$, because four values are different from zero.
+(x) Con pochi strati si perde molto. | Ogni strato conta quanto gli altri, e toglierne uno costa un quarto della somma dei quadrati.
+@ With few layers much is lost. | Each layer counts as much as the others, and removing one costs a quarter of the sum of the squares.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Ogni matrice si scrive $A=U\Sigma V^{\mathsf T}$: ruotare, allungare, ruotare.
+@ Every matrix can be written $A=U\Sigma V^{\mathsf T}$: rotate, stretch, rotate.
+- È anche una somma di strati di rango $1$, in ordine di importanza.
+@ It is also a sum of layers of rank $1$, in order of importance.
+- I primi $k$ strati danno la migliore approssimazione di rango $k$, con errore $\sigma_{k+1}$.
+@ The first $k$ layers give the best approximation of rank $k$, with error $\sigma_{k+1}$.
+- Il rango è il numero di valori singolari diversi da zero.
+@ The rank is the number of non-zero singular values.
+- Il più piccolo valore singolare misura la distanza dalle matrici senza inversa.
+@ The smallest singular value measures the distance from the matrices without an inverse.
+:::
+**Prima di questa lezione**: [Dal cerchio all'ellisse](unit:decomposizione-ai-valori-singolari-1).
+@ **Before this lesson**: [From circle to ellipse](unit:decomposizione-ai-valori-singolari-1).
+**Dopo questa lezione**: [Calcolare la decomposizione, invertire l'impossibile](unit:decomposizione-ai-valori-singolari-3).
+@ **After this lesson**: [Calculating the decomposition, inverting the impossible](unit:decomposizione-ai-valori-singolari-3).
+**Per approfondire**: G. W. Stewart, «On the Early History of the Singular Value Decomposition», *SIAM Review*, 1993; C. Eckart e G. Young, «The Approximation of One Matrix by Another of Lower Rank», *Psychometrika*, 1936.
+@ **Further reading**: G. W. Stewart, “On the Early History of the Singular Value Decomposition”, *SIAM Review*, 1993; C. Eckart and G. Young, “The Approximation of One Matrix by Another of Lower Rank”, *Psychometrika*, 1936.

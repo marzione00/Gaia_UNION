@@ -1,0 +1,270 @@
+unit: entropia-e-informazione-4
+titolo: Password, modelli, canali ¦ Passwords, models, channels
+sottotitolo: La stessa unità di misura per chi difende un segreto, chi addestra una rete e chi parla nel rumore ¦ The same unit of measurement for those who defend a secret, train a network and speak through noise
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Quale password resiste ¦ Which password holds out
+La prima è una parola comune con la maiuscola, due lettere sostituite da cifre, l'anno e un punto esclamativo: tredici caratteri di ogni tipo. La seconda è fatta di cinque parole estratte a dadi da un elenco. Quale resiste di più a chi conosce tutti i trucchi?
+@ The first is a common word with a capital letter, two letters replaced by digits, the year and an exclamation mark: thirteen characters of every kind. The second is made of five words drawn with dice from a list. Which one holds out longer against someone who knows all the tricks?
+:::
+Contare i caratteri porta fuori strada. Conta quante scelte equiprobabili ha fatto chi l'ha creata, cioè i bit. Con la stessa misura si giudica un modello che riconosce immagini o prevede parole: i bit dicono quanto resta sorpreso dalla risposta giusta. E con la stessa misura si progetta una linea disturbata: i bit dicono quanto si può trasmettere senza errori. Questa lezione percorre i tre casi.
+@ Counting the characters leads astray. What counts is how many equally likely choices were made by whoever created it, that is the bits. The same measure judges a model that recognises images or predicts words: the bits say how surprised it is by the right answer. And the same measure is used to design a noisy line: the bits say how much can be transmitted without errors. This lesson goes through the three cases.
+
+# idea
+::: idea Un tentativo, una sorpresa, un disturbo ¦ An attempt, a surprise, a disturbance
+Per chi attacca un segreto, ogni bit di entropia raddoppia i tentativi. Per un modello, ogni bit di entropia incrociata è un dimezzamento della probabilità data alla risposta giusta. Per un canale, l'entropia del rumore è la parte di ogni bit che si perde per strada. Un solo numero, tre letture.
+@ For whoever attacks a secret, every bit of entropy doubles the attempts. For a model, every bit of cross-entropy is a halving of the probability given to the right answer. For a channel, the entropy of the noise is the part of every bit lost on the way. A single number, three readings.
+:::
+Parlare in una stanza rumorosa insegna il terzo caso. Si ripete, si scandisce, si fa lo spelling: si aggiungono parole prive di novità, perché l'altro possa correggere quelle perdute. Più rumore c'è, più ridondanza serve, e il discorso procede più lentamente.
+@ Talking in a noisy room teaches the third case. We repeat, articulate, spell: we add words that carry no news, so that the other person can correct the lost ones. The more noise there is, the more redundancy is needed, and the talk proceeds more slowly.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Ripetere tutto tre volte è il modo più ingenuo. I codici veri mescolano i bit fra loro, e ottengono la stessa protezione a un costo molto minore.
+@ Repeating everything three times is the most naive way. Real codes mix the bits with one another, and obtain the same protection at a much lower cost.
+- Nella stanza si può chiedere «come?». Molti canali vanno in un solo verso, per esempio una sonda che trasmette dal bordo del sistema solare.
+@ In the room we can ask “pardon?”. Many channels go in one direction only, for example a probe transmitting from the edge of the solar system.
+
+# esperimento
+::: previsione Una linea che sbaglia ¦ A line that makes mistakes
+Una linea rovescia l'$11\%$ dei bit, a caso. Quanti bit utili si possono far passare, con errori rari quanto si vuole, ogni cento bit trasmessi?
+@ A line flips $11\%$ of the bits, at random. How many useful bits can be passed, with errors as rare as we like, for every hundred bits transmitted?
+( ) Ottantanove.
+@ Eighty-nine.
+(x) Cinquanta.
+@ Fifty.
+( ) Undici.
+@ Eleven.
+( ) Nessuno: qualche errore resterà sempre.
+@ None: some error will always remain.
+>>> esito
+Oltre ai bit perduti va pagata l'informazione su quali siano sbagliati. L'entropia del rumore è $h(0{,}11)\approx 0{,}5$, e resta l'altra metà. Prima di Shannon si credeva che per ridurre gli errori verso zero bisognasse ridurre verso zero anche la velocità.
+@ Besides the lost bits we must pay for the information about which ones are wrong. The entropy of the noise is $h(0.11)\approx 0.5$, and the other half remains. Before Shannon it was believed that to reduce the errors towards zero the speed too had to be reduced towards zero.
+:::
+::: laboratorio entropia
+{"p":[7,2,1],"q":[5,3,2]}
+---
+In alto le frequenze vere di tre categorie, in basso quelle previste da un modello. L'entropia incrociata è la quantità che si riduce durante l'addestramento. Abbassala finché puoi: a quale valore si ferma, e perché?
+@ At the top the true frequencies of three categories, below those predicted by a model. Cross-entropy is the quantity reduced during training. Lower it as far as you can: at which value does it stop, and why?
+:::
+Si parte da $1{,}280$ bit e si può scendere fino a $1{,}157$, l'entropia vera: sotto quel livello c'è l'incertezza propria del fenomeno, e nessun modello la elimina. Per abbassarla servono dati diversi, cioè nuove variabili che dicano qualcosa sulla categoria.
+@ We start from $1.280$ bits and can go down to $1.157$, the true entropy: below that level lies the uncertainty of the phenomenon itself, and no model removes it. To lower it we need different data, that is new variables that say something about the category.
+
+# formalismo
+::: definizione Tre usi degli stessi bit ¦ Three uses of the same bits
+- **Segreto.** Una scelta uniforme fra $N$ possibilità, ripetuta $n$ volte, ha $n\log_2N$ bit, e si trova in media dopo metà delle $N^n$ prove.
+@ - **Secret.** A uniform choice among $N$ possibilities, repeated $n$ times, has $n\log_2N$ bits, and is found on average after half of the $N^n$ attempts.
+- **Modello.** Su $m$ esempi, dove il modello assegna probabilità $q_k$ alla risposta giusta, la perdita è $\dfrac1m\sum_k\log_2\dfrac1{q_k}$.
+@ - **Model.** On $m$ examples, where the model assigns probability $q_k$ to the right answer, the loss is $\dfrac1m\sum_k\log_2\dfrac1{q_k}$.
+- **Canale.** La **capacità** è il massimo di $I(X;Y)$ al variare della legge di $X$: quanti bit utili porta al più ogni uso.
+@ - **Channel.** The **capacity** is the maximum of $I(X;Y)$ as the distribution of $X$ varies: how many useful bits each use carries at most.
+:::
+::: lettura Quanto passa in una linea che rovescia i bit ¦ How much gets through a line that flips bits
+{{fig:canale}}
+---
+$$\parte{c}{C}=\parte{u}{1}-\parte{r}{h(p)}$$
+[c] $C$ : i bit utili per ogni bit trasmesso
+@ the useful bits for every bit transmitted
+[u] $1$ : quanto porterebbe la linea senza disturbi
+@ what the line would carry without disturbances
+[r] $h(p)$ : l'incertezza su quali bit siano stati rovesciati
+@ the uncertainty about which bits have been flipped
+:::
+::: legge Secondo teorema di Shannon ¦ Shannon's second theorem
+Per ogni velocità minore di $C$ esistono codici con probabilità di errore piccola quanto si vuole, purché i blocchi siano abbastanza lunghi. Per velocità maggiori di $C$ è impossibile.
+@ For every rate below $C$ there are codes with a probability of error as small as we like, provided the blocks are long enough. For rates above $C$ it is impossible.
+:::
+| Errore $p$ | $0$ | $0{,}01$ | $0{,}05$ | $0{,}11$ | $0{,}5$ |
+@ | Error $p$ | $0$ | $0.01$ | $0.05$ | $0.11$ | $0.5$ |
+|---|---|---|---|---|---|
+| Capacità | $1$ | $0{,}919$ | $0{,}714$ | $0{,}500$ | $0$ |
+@ | Capacity | $1$ | $0.919$ | $0.714$ | $0.500$ | $0$ |
+Le reti neurali usano di solito il logaritmo naturale: la perdita si misura in **nat**, e un bit vale $\ln 2\approx 0{,}693$ nat. Cambia l'unità, resta la classifica fra modelli.
+@ Neural networks usually use the natural logarithm: the loss is measured in **nats**, and one bit is worth $\ln 2\approx 0.693$ nats. The unit changes, the ranking of the models stays.
+::: approfondimento Un segreto perfetto ¦ A perfect secret
+Un messaggio $M$ di $n$ bit viene sommato, cifra per cifra e senza riporti, a una chiave $K$ di $n$ bit estratti a caso. Il testo cifrato $Z$ è uniforme qualunque sia il messaggio, quindi $I(M;Z)=0$: chi intercetta non impara niente, anche con un calcolatore di potenza illimitata. Shannon dimostrò anche il rovescio: la segretezza perfetta richiede $H(K)\ge H(M)$, una chiave lunga quanto tutto ciò che si vuole proteggere, usata una volta sola. Riusandola, la somma di due testi cifrati fa sparire la chiave e lascia la somma dei due messaggi. I cifrari di ogni giorno accettano chiavi di $128$ o $256$ bit e una garanzia diversa, fondata sulla fatica del calcolo.
+@ A message $M$ of $n$ bits is added, digit by digit and without carries, to a key $K$ of $n$ bits drawn at random. The ciphertext $Z$ is uniform whatever the message, hence $I(M;Z)=0$: whoever intercepts it learns exactly nothing, even with a computer of unlimited power. Shannon also proved the converse: perfect secrecy requires $H(K)\ge H(M)$, a key as long as everything to be protected, used only once. When it is reused, the sum of two ciphertexts makes the key vanish and leaves the sum of the two messages. Everyday ciphers accept keys of $128$ or $256$ bits and a different guarantee, founded on the labour of computation.
+:::
+
+# dimostrazione
+**La capacità della linea.** $I(X;Y)=H(Y)-H(Y\mid X)$. Fissato $X$, l'uscita è una moneta con probabilità di errore $p$, quindi $H(Y\mid X)=h(p)$ per qualunque legge di $X$. Il primo termine è al più $1$, e lo raggiunge con $X$ uniforme. Il massimo è $1-h(p)$. $\square$
+@ **The capacity of the line.** $I(X;Y)=H(Y)-H(Y\mid X)$. Once $X$ is fixed, the output is a coin with probability of error $p$, hence $H(Y\mid X)=h(p)$ for any distribution of $X$. The first term is at most $1$, and reaches it with $X$ uniform. The maximum is $1-h(p)$. $\square$
+**Verosimiglianza ed entropia incrociata.** La probabilità che un modello dà a $m$ osservazioni indipendenti è $\prod_kq_k$. Il suo $\log_2$, cambiato di segno e diviso per $m$, è la perdita. Raggruppando i valori uguali, con $\hat p$ le frequenze osservate, la perdita è $H(\hat p,q)=H(\hat p)+D(\hat p\,\|\,q)$. Il primo addendo è fisso: rendere massima la verosimiglianza, ridurre la perdita e ridurre la divergenza dai dati sono la stessa operazione. $\square$
+@ **Likelihood and cross-entropy.** The probability that a model gives to $m$ independent observations is $\prod_kq_k$. Its $\log_2$, with the sign changed and divided by $m$, is the loss. Grouping equal values, with $\hat p$ the observed frequencies, the loss is $H(\hat p,q)=H(\hat p)+D(\hat p\,\|\,q)$. The first addend is fixed: maximising the likelihood, reducing the loss and reducing the divergence from the data are the same operation. $\square$
+**Perché il secondo teorema è credibile.** In $n$ usi il rumore produce circa $2^{nh(p)}$ configurazioni tipiche. Ogni parola spedita può quindi arrivare in $2^{nh(p)}$ modi, e le parole ricevibili sono $2^n$. Senza sovrapposizioni ci stanno al più $2^{n-nh(p)}=2^{nC}$ parole. Shannon mostrò che, scegliendole a caso, le sovrapposizioni diventano trascurabili appena si sta sotto quel numero.
+@ **Why the second theorem is credible.** In $n$ uses the noise produces about $2^{nh(p)}$ typical configurations. Every word sent can therefore arrive in $2^{nh(p)}$ ways, and the receivable words are $2^n$. Without overlaps at most $2^{n-nh(p)}=2^{nC}$ words fit. Shannon showed that, choosing them at random, the overlaps become negligible as soon as we stay below that number.
+
+# esempi
+::: esempio Il conto delle password ¦ The count of passwords
+Confrontare tre segreti contro un avversario che fa dieci miliardi di prove al secondo: $8$ lettere minuscole a caso, $8$ caratteri a caso fra $94$, $5$ parole a caso da un elenco di $7776$.
+@ Compare three secrets against an adversary who makes ten billion attempts per second: $8$ random lower-case letters, $8$ random characters out of $94$, $5$ random words from a list of $7776$.
+**I bit.** $37{,}6$; $52{,}4$; $64{,}6$.
+@ **The bits.** $37.6$; $52.4$; $64.6$.
+**Il tempo medio.** Dieci secondi; tre giorni e mezzo; quarantacinque anni.
+@ **The mean time.** Ten seconds; three and a half days; forty-five years.
+**La parola travestita.** Una parola fra le $10\,000$ più usate, una ventina di sostituzioni comuni, cinquanta anni possibili, dieci segni finali: $10^8$ combinazioni, meno di $27$ bit. Cade in un centesimo di secondo. Il calcolo riguarda il modo di sceglierla, qualunque aspetto abbia.
+@ **The disguised word.** A word among the $10\,000$ most used, about twenty common substitutions, fifty possible years, ten final marks: $10^8$ combinations, less than $27$ bits. It falls in a hundredth of a second. The calculation concerns the way it was chosen, whatever it looks like.
+:::
+::: esempio La perdita di tre previsioni ¦ The loss of three predictions
+Un modello dà alla risposta giusta probabilità $0{,}9$, $0{,}7$ e $0{,}05$ su tre immagini. Quanto vale la perdita?
+@ A model gives the right answer probability $0.9$, $0.7$ and $0.05$ on three images. What is the loss?
+**Le sorprese.** $0{,}152$, $0{,}515$, $4{,}322$ bit.
+@ **The surprises.** $0.152$, $0.515$, $4.322$ bits.
+**La media.** $1{,}663$ bit, cioè $1{,}153$ nat. L'errore commesso con sicurezza pesa più delle due risposte buone messe insieme.
+@ **The mean.** $1.663$ bits, that is $1.153$ nats. The mistake made with confidence weighs more than the two good answers together.
+**Una traduzione.** $2^{1{,}663}\approx 3{,}2$: in media il modello esita come chi deve scegliere fra poco più di tre alternative uguali. Questo numero si chiama **perplessità** e si usa per i modelli del linguaggio.
+@ **A translation.** $2^{1.663}\approx 3.2$: on average the model hesitates like someone who must choose between just over three equal alternatives. This number is called **perplexity** and is used for language models.
+:::
+::: esempio Quale domanda fare a un'email ¦ Which question to ask an email
+Su $16$ messaggi, $8$ sono indesiderati. Sette contengono un collegamento sospetto, e $6$ di questi sono indesiderati. Otto arrivano di notte, e $5$ di questi sono indesiderati. Quale indizio conviene guardare per primo?
+@ Out of $16$ messages, $8$ are spam. Seven contain a suspicious link, and $6$ of these are spam. Eight arrive at night, and $5$ of these are spam. Which clue should we look at first?
+**Prima di guardare.** $h\!\left(\tfrac12\right)=1$ bit.
+@ **Before looking.** $h\!\left(\tfrac12\right)=1$ bit.
+**Il collegamento.** $1-\tfrac7{16}h\!\left(\tfrac67\right)-\tfrac9{16}h\!\left(\tfrac29\right)\approx 0{,}311$ bit.
+@ **The link.** $1-\tfrac7{16}h\!\left(\tfrac67\right)-\tfrac9{16}h\!\left(\tfrac29\right)\approx 0.311$ bits.
+**L'ora.** $1-h\!\left(\tfrac58\right)\approx 0{,}046$ bit. Il primo indizio vale quasi sette volte il secondo. Gli **alberi di decisione** scelgono così ogni bivio.
+@ **The time.** $1-h\!\left(\tfrac58\right)\approx 0.046$ bits. The first clue is worth almost seven times the second. **Decision trees** choose every fork in this way.
+:::
+Il programma misura quanto rende la ripetizione su una linea che sbaglia una volta su dieci.
+@ The program measures how well repetition performs on a line that is wrong one time in ten.
+```python Ripetere conviene? ¦ Does repeating pay?
+from math import comb, log2
+
+p = 0.1
+⟦capacità¦capacity⟧ = 1 - p * log2(1 / p) - (1 - p) * log2(1 / (1 - p))
+print(f"⟦capacità¦capacity⟧ {⟦capacità¦capacity⟧:.3f}")
+for k in (1, 3, 5, 7, 9):
+    ⟦errore¦error⟧ = sum(comb(k, j) * p ** j * (1 - p) ** (k - j)
+                 for j in range(k // 2 + 1, k + 1))
+    print(f"{k} ⟦copie¦copies⟧  ⟦velocità¦rate⟧ {1 / k:.3f}  ⟦errore¦error⟧ {⟦errore¦error⟧:.5f}")
+>>> uscita
+⟦capacità 0.531¦capacity 0.531⟧
+⟦1 copie  velocità 1.000  errore 0.10000¦1 copies  rate 1.000  error 0.10000⟧
+⟦3 copie  velocità 0.333  errore 0.02800¦3 copies  rate 0.333  error 0.02800⟧
+⟦5 copie  velocità 0.200  errore 0.00856¦5 copies  rate 0.200  error 0.00856⟧
+⟦7 copie  velocità 0.143  errore 0.00273¦7 copies  rate 0.143  error 0.00273⟧
+⟦9 copie  velocità 0.111  errore 0.00089¦9 copies  rate 0.111  error 0.00089⟧
+```
+Con nove copie l'errore è circa uno su mille e la velocità è scesa a $0{,}111$. Il teorema promette errori ancora più rari a velocità $0{,}5$. I codici che ci arrivano vicino, scoperti negli anni Sessanta e riscoperti negli anni Novanta, lavorano oggi in ogni telefono.
+@ With nine copies the error is about one in a thousand and the rate has fallen to $0.111$. The theorem promises even rarer errors at rate $0.5$. The codes that come close to it, discovered in the nineteen sixties and rediscovered in the nineties, work today in every telephone.
+
+# errori
+::: errore Misurare una password dal suo aspetto ¦ Measuring a password by its looks
+La formula $n\log_2N$ vale per caratteri scelti a caso. Le persone scelgono date, nomi e schemi della tastiera, e gli avversari provano quelli per primi. Un gestore di password o i dadi fanno la scelta al posto nostro.
+@ The formula $n\log_2N$ holds for characters chosen at random. People choose dates, names and keyboard patterns, and adversaries try those first. A password manager or dice make the choice for us.
+:::
+::: errore Volere una perdita uguale a zero ¦ Wanting a loss equal to zero
+Sui dati di addestramento si può ottenere, imparando a memoria. Sui dati nuovi la perdita resta sopra l'entropia vera, e un valore più basso indica quasi sempre che le risposte sono trapelate nei dati di prova.
+@ On the training data it can be obtained, by learning them by heart. On new data the loss stays above the true entropy, and a lower value almost always indicates that the answers have leaked into the test data.
+:::
+::: errore Pensare che errore al cinquanta per cento sia il caso medio ¦ Thinking that a fifty per cent error is the average case
+È il caso peggiore. Una linea che sbaglia sempre ha capacità $1$: basta rovesciare tutto ciò che arriva.
+@ It is the worst case. A line that is always wrong has capacity $1$: it is enough to flip everything that arrives.
+:::
+
+# esercizi
+::: esercizio Il codice del telefono ¦ The phone code [base]
+Quanti bit ha un codice casuale di $4$ cifre? E di $6$? Perché ne bastano così pochi per sbloccare un telefono?
+@ How many bits are there in a random code of $4$ digits? And of $6$? Why are so few enough to unlock a phone?
+>>> soluzione
+**I bit.** $4\log_210\approx 13{,}3$ e $6\log_210\approx 19{,}9$.
+@ **The bits.** $4\log_210\approx 13.3$ and $6\log_210\approx 19.9$.
+---
+**La ragione.** Il telefono limita le prove. Con dieci tentativi la probabilità di indovinare sei cifre è $10^{-5}$. Se qualcuno copiasse la memoria e provasse altrove, un milione di casi finirebbe in un istante.
+@ **The reason.** The phone limits the attempts. With ten attempts the probability of guessing six digits is $10^{-5}$. If someone copied the memory and tried elsewhere, a million cases would be over in an instant.
+:::
+::: esercizio Tre linee ¦ Three lines [base]
+Quanti bit utili al secondo portano al più tre linee da un milione di bit al secondo, con errore $0{,}01$, $0{,}5$ e $1$?
+@ How many useful bits per second do three lines of one million bits per second carry at most, with error $0.01$, $0.5$ and $1$?
+>>> soluzione
+**La prima.** $1-h(0{,}01)\approx 0{,}919$: circa $919\,000$ bit al secondo.
+@ **The first.** $1-h(0.01)\approx 0.919$: about $919\,000$ bits per second.
+---
+**Le altre.** Zero la seconda, un milione la terza.
+@ **The others.** Zero the second, one million the third.
+:::
+::: esercizio Quale modello scegliere ¦ Which model to choose [medio]
+Il modello A dà $0{,}99$ alla risposta giusta nel $95\%$ dei casi e $0{,}001$ negli altri. Il modello B dà $0{,}9$ nel $93\%$ dei casi e $0{,}3$ negli altri. Calcola le perdite. Chi ha più risposte esatte? Chi sceglieresti per una diagnosi?
+@ Model A gives $0.99$ to the right answer in $95\%$ of cases and $0.001$ in the others. Model B gives $0.9$ in $93\%$ of cases and $0.3$ in the others. Calculate the losses. Who has more correct answers? Which would you choose for a diagnosis?
+>>> soluzione
+**A.** $0{,}95\cdot 0{,}0145+0{,}05\cdot 9{,}97\approx 0{,}512$ bit.
+@ **A.** $0.95\cdot 0.0145+0.05\cdot 9.97\approx 0.512$ bits.
+---
+**B.** $0{,}93\cdot 0{,}152+0{,}07\cdot 1{,}737\approx 0{,}263$ bit.
+@ **B.** $0.93\cdot 0.152+0.07\cdot 1.737\approx 0.263$ bits.
+---
+**La scelta.** A sbaglia meno spesso, e quando sbaglia è sicurissimo. B segnala i casi dubbi, e un medico può ricontrollarli. Accuratezza e perdita misurano qualità diverse.
+@ **The choice.** A is wrong less often, and when it is wrong it is extremely sure. B flags the doubtful cases, and a doctor can check them again. Accuracy and loss measure different qualities.
+:::
+::: esercizio Quante parole ¦ How many words [medio]
+Quante parole a caso da un elenco di $7776$ servono per almeno $77$ bit? E se una persona sceglie quattro parole «a caso» fra le cento che le vengono in mente?
+@ How many random words from a list of $7776$ are needed for at least $77$ bits? And if a person chooses four words “at random” among the hundred that come to mind?
+>>> soluzione
+**A dadi.** Ogni parola vale $\log_27776\approx 12{,}92$ bit, cinque lanci di dado: $\tfrac{77}{12{,}92}\approx 5{,}96$, quindi $6$ parole.
+@ **With dice.** Every word is worth $\log_27776\approx 12.92$ bits, five rolls of a die: $\tfrac{77}{12.92}\approx 5.96$, hence $6$ words.
+---
+**A mente.** Al più $4\log_2100\approx 26{,}6$ bit: poco più di due parole estratte davvero a caso.
+@ **By heart.** At most $4\log_2100\approx 26.6$ bits: a little more than two words really drawn at random.
+:::
+::: esercizio Sapere dove manca ¦ Knowing where it is missing [avanzato]
+Una rete perde ogni pacchetto con probabilità $e$, e chi riceve sa quali mancano. Calcola la capacità per bit. Confronta $e=0{,}1$ con una linea che rovescia il $10\%$ dei bit di nascosto.
+@ A network loses every packet with probability $e$, and the receiver knows which are missing. Calculate the capacity per bit. Compare $e=0.1$ with a line that secretly flips $10\%$ of the bits.
+>>> soluzione
+**L'incertezza dopo l'arrivo.** Se il bit è arrivato, zero. Se manca, tutta $H(X)$. Quindi $H(X\mid Y)=e\,H(X)$.
+@ **The uncertainty after the arrival.** If the bit has arrived, zero. If it is missing, the whole $H(X)$. Hence $H(X\mid Y)=e\,H(X)$.
+---
+**La capacità.** $I(X;Y)=(1-e)\,H(X)$, massima con bit equi: $C=1-e$.
+@ **The capacity.** $I(X;Y)=(1-e)\,H(X)$, greatest with fair bits: $C=1-e$.
+---
+**Il confronto.** $0{,}9$ contro $1-h(0{,}1)=0{,}531$. Sapere dove si trova il danno vale $0{,}37$ bit per ogni bit trasmesso. Per questo i protocolli aggiungono controlli che trasformano gli errori nascosti in pacchetti scartati.
+@ **The comparison.** $0.9$ against $1-h(0.1)=0.531$. Knowing where the damage lies is worth $0.37$ bits for every bit transmitted. This is why protocols add checks that turn hidden errors into discarded packets.
+:::
+
+# domande
+::: domanda Allungare o complicare ¦ Lengthening or complicating
+Una password casuale di $12$ lettere minuscole viene confrontata con una casuale di $8$ caratteri fra $94$. Quale ha più bit?
+@ A random password of $12$ lower-case letters is compared with a random one of $8$ characters out of $94$. Which has more bits?
+(x) Quella di $12$ lettere. | $12\log_226\approx 56{,}4$ contro $8\log_294\approx 52{,}4$: la lunghezza moltiplica, la varietà entra in un logaritmo.
+@ The one with $12$ letters. | $12\log_226\approx 56.4$ against $8\log_294\approx 52.4$: length multiplies, variety enters a logarithm.
+( ) Quella di $8$ caratteri, che usa simboli e cifre. | L'alfabeto più ricco vale circa due bit in più per carattere, e mancano quattro caratteri.
+@ The one with $8$ characters, which uses symbols and digits. | The richer alphabet is worth about two more bits per character, and four characters are missing.
+( ) Sono uguali. | La differenza è di quattro bit, cioè un fattore sedici.
+@ They are equal. | The difference is four bits, that is a factor of sixteen.
+:::
+::: domanda Una perdita bassa ¦ A low loss
+La perdita di un modello sui dati nuovi scende da $2$ a $1$ bit. Che cosa è cambiato?
+@ The loss of a model on new data drops from $2$ to $1$ bit. What has changed?
+( ) Risponde giusto il doppio delle volte. | La perdita guarda la probabilità assegnata; le risposte esatte seguono altre regole.
+@ It answers correctly twice as often. | The loss looks at the probability assigned; correct answers follow other rules.
+( ) Ha dimezzato i parametri. | La grandezza del modello è estranea al conto.
+@ It has halved its parameters. | The size of the model has no part in the calculation.
+(x) La probabilità data in media alla risposta giusta è raddoppiata. | Si parla di media geometrica: un bit in meno per esempio è un fattore due.
+@ The probability given on average to the right answer has doubled. | This is a geometric mean: one bit less per example is a factor of two.
+:::
+::: domanda Oltre la capacità ¦ Beyond capacity
+Una linea ha capacità $0{,}5$. Un ingegnere vuole trasmettere a velocità $0{,}6$ con errori rarissimi, usando blocchi enormi. È possibile?
+@ A line has capacity $0.5$. An engineer wants to transmit at rate $0.6$ with extremely rare errors, using enormous blocks. Is it possible?
+( ) Sì, se i blocchi sono abbastanza lunghi. | I blocchi lunghi aiutano sotto la capacità; sopra peggiorano la situazione.
+@ Yes, if the blocks are long enough. | Long blocks help below capacity; above it they make things worse.
+(x) No: sopra la capacità gli errori restano. | È la seconda metà del teorema, e vale per ogni codice, anche futuro.
+@ No: above capacity the errors remain. | It is the second half of the theorem, and holds for every code, even future ones.
+( ) Dipende dalla potenza del calcolatore. | Il limite riguarda l'informazione arrivata, e nessun calcolo la ricostruisce.
+@ It depends on the power of the computer. | The limit concerns the information that has arrived, and no computation rebuilds it.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- I bit di un segreto dipendono dal modo di sceglierlo: $n\log_2N$ se la scelta è casuale.
+@ The bits of a secret depend on the way it is chosen: $n\log_2N$ if the choice is random.
+- La perdita di un modello è la sorpresa media davanti alla risposta giusta.
+@ The loss of a model is its mean surprise at the right answer.
+- Una linea che rovescia i bit con probabilità $p$ porta al più $1-h(p)$ bit utili.
+@ A line that flips bits with probability $p$ carries at most $1-h(p)$ useful bits.
+- Sotto la capacità gli errori si possono rendere rari quanto si vuole.
+@ Below capacity the errors can be made as rare as we like.
+:::
+**Prima di questa lezione**: [Scrivere con meno bit](unit:entropia-e-informazione-3).
+@ **Before this lesson**: [Writing with fewer bits](unit:entropia-e-informazione-3).
+**Per approfondire**: D. J. C. MacKay, *Information Theory, Inference, and Learning Algorithms*, i capitoli 1, 9 e 10; T. M. Cover e J. A. Thomas, *Elements of Information Theory*, il capitolo 7.
+@ **Further reading**: D. J. C. MacKay, *Information Theory, Inference, and Learning Algorithms*, chapters 1, 9 and 10; T. M. Cover and J. A. Thomas, *Elements of Information Theory*, chapter 7.

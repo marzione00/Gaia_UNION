@@ -259,7 +259,7 @@ test('le pagine disegnate delle lezioni inglesi corrispondono ai testi inglesi',
         assert.ok(n(en[q.id + '-question'].plainSource).includes(g(q.prompt)), q.id);
         assert.ok(n(en[q.id + '-solution'].plainSource).includes(g(q.explanation)), q.id);
     }
-    assert.match(inglese('src/app.js'), /assets\/reader\/en\/index\.json/);
+    assert.match(inglese('src/app/start/contents.js'), /assets\/reader\/en\/index\.json/);
 });
 test('un modulo inglese scrive i numeri e i nomi del pianeta all’inglese', () => {
     assert.equal(formatNumber(12345.678, 1, false, true), '12,345.7');
