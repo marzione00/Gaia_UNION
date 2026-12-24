@@ -17,7 +17,8 @@ import {
 } from '../src/quiz/referto.js';
 import { plain } from '../src/quiz/testo.js';
 import { drawQuestion } from '../src/quiz/modelli.js';
-import { newTerminal, execute } from '../src/quiz/terminale.js';
+import { newTerminal } from '../src/quiz/terminale/registro.js';
+import { execute } from '../src/quiz/terminale.js';
 
 const banks = ['math-c04.json', 'chemistry-23.json'].map(f =>
     JSON.parse(fs.readFileSync('content/quiz-modelli/' + f, 'utf8'))

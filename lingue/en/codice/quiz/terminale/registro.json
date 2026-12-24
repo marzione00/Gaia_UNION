@@ -1,0 +1,9 @@
+{
+ "GAIA · TERMINALE DELLE SIMULAZIONI": "GAIA · PRACTICE TEST TERMINAL",
+ "[ok] registro dei modelli parametrici": "[ok] register of the parametric templates",
+ "[ok] generatore dei quesiti": "[ok] question generator",
+ "[ok] cronometro e registro delle risposte": "[ok] timer and log of the answers",
+ "Due prove: SIM <codice unità> su una sola unità, SIM <disciplina> su una materia intera.": "Two kinds of test: SIM <unit code> on a single unit, SIM <discipline> on a whole subject.",
+ "SCEGLI apre la scelta delle unità; UNITA e DISCIPLINE spiegano le due strade, AIUTO i comandi.": "CHOOSE opens the choice of units; UNIT and DISCIPLINES explain the two ways, HELP the commands.",
+ "Nessun limite di tempo; il cronometro conta e CONSEGNA chiude la prova quando vuoi.": "No time limit; the timer counts and SUBMIT closes the test whenever you like."
+}

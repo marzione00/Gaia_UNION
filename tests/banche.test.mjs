@@ -2,7 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { store, scopesFromRegister, entriesFor, knownScope, reserveFor } from '../src/quiz/banche.js';
-import { newTerminal, execute } from '../src/quiz/terminale.js';
+import { newTerminal } from '../src/quiz/terminale/registro.js';
+import { execute } from '../src/quiz/terminale.js';
 
 const register = JSON.parse(fs.readFileSync('content/quiz-modelli/index.json', 'utf8'));
 /** Reads a file of the site and counts the readings, so a test sees what the page would download. */

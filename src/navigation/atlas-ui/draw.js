@@ -8,18 +8,9 @@ import { SECTOR_COLORS } from '../atlas-ui.js';
 import { scaledText } from '../text.js';
 
 export const drawMethods = {
-    draw(U) {
-        if (this.sheet === 'welcome') {
-            this.rects = {};
-            this.welcomeUI(U);
-            return;
-        }
-        const l = this.layout,
-            R = this.R,
-            S = this.S;
-        const { toolbar: t, card: c, controls: k } = l;
-        this.rects = {};
-        const area = AREAS[systemForPlanet(S.selected)];
+    /** Le schede in alto e la traccia di dove ci si trova. */
+    drawTabs(p) {
+        const { l, t, area, R, U } = p;
         // One row: the trail on the left (wide screens), the sheets on the right.
         // Names of the map (1.92.0): the search and «Riprendi» of the whole site are in the bar at the top.
         const tabs = [
@@ -50,7 +41,11 @@ export const drawMethods = {
             this.rects[id] = { x, y, w, h: 44 };
             x += w + gap;
         });
-        const extra = this.extras(l);
+    },
+
+    /** I nomi dei sistemi, un braccio alla volta. */
+    drawNames(p, extra) {
+        const { S, l, R } = p;
         if (this.prefs.showLabels) {
             const selected = this.hoverId ?? S.system,
                 focus = S.sector >= 0 ? S.sector : AREAS[S.system]?.sector,
@@ -94,9 +89,11 @@ export const drawMethods = {
                 this.text(p.text, p.x + 6, p.y + 4, p.w - 8, 'micro', on ? palette.pale : SECTOR_COLORS[sector], 1);
             }
         }
-        // The front of the Sciame della Frontiera (1.49.0): a cyan ring on each system where the Sciame is present,
-        // pulsing where an incursion is under way or stations are converted.
-        const front = this.world.frontier;
+    },
+
+    /** I sistemi sotto incursione o con stazioni convertite pulsano. */
+    drawFrontMarks(p, front) {
+        const { l, R } = p;
         if (front) {
             const pulse = 0.5 + 0.5 * Math.sin(Date.now() / 300);
             for (const p of this.world.projections) {
@@ -119,7 +116,11 @@ export const drawMethods = {
                 }
             }
         }
-        this.legend(U, l);
+    },
+
+    /** Il sistema scelto è fuori dal riquadro: una freccia lo riporta al centro. */
+    drawCentreMark(p) {
+        const { l, U } = p;
         if (this.scene.edge) {
             const e = this.scene.edge;
             this.text(
@@ -141,101 +142,99 @@ export const drawMethods = {
                 action: () => this.focusSystem()
             });
         }
-        if (this.path) {
-            const top = l.controls.y < l.map.y + 30,
-                ly = top ? l.controls.y + l.controls.h + 6 : l.map.y + 8;
-            this.text(
-                (this.path.thematic ? 'ROTTA TEMATICA · ' : 'ROTTA · ') + this.path.title,
-                top ? l.map.x + 8 : l.map.x + 86,
-                ly,
-                Math.max(60, l.map.w - (top ? 16 : 90)),
-                'micro',
-                palette.amber,
-                1
+    },
+
+    /** La rotta aperta, con il viaggio lungo le sue tappe. */
+    drawRoute(p) {
+        const { l, U, R } = p;
+        const top = l.controls.y < l.map.y + 30,
+            ly = top ? l.controls.y + l.controls.h + 6 : l.map.y + 8;
+        this.text(
+            (this.path.thematic ? 'ROTTA TEMATICA · ' : 'ROTTA · ') + this.path.title,
+            top ? l.map.x + 8 : l.map.x + 86,
+            ly,
+            Math.max(60, l.map.w - (top ? 16 : 90)),
+            'micro',
+            palette.amber,
+            1
+        );
+        // A thematic route (1.94.0) can be travelled: the map moves from stage to stage, and a stage opens its module.
+        // With the controls of the map at the top (phones) the journey sits at the bottom of the map.
+        if (this.path.thematic && l.map.h > 220) {
+            const RT = this.routeTour,
+                bw = Math.min(280, l.map.w - 8),
+                s = RT ? this.path.stages[RT.k] : null,
+                room = s && l.map.h > 300,
+                low = top && l.controls.x < l.map.x + bw + 12,
+                lg = this.rects?.legend,
+                floor = lg && lg.y > l.map.y + l.map.h / 2 ? lg.y - 8 : l.map.y + l.map.h,
+                y0 = low ? floor - (room ? 162 : 46) : l.map.y + 30;
+            this.button(
+                U,
+                'route-tour',
+                RT ? 'FERMA IL VIAGGIO' : 'VIAGGIO LUNGO LA ROTTA',
+                l.map.x + 4,
+                y0,
+                bw,
+                () => {
+                    if (this.routeTour) this.routeTour = null;
+                    else this.startRouteTour();
+                },
+                { active: !RT }
             );
-            // A thematic route (1.94.0) can be travelled: the map moves from stage to stage, and a stage opens its module.
-            // With the controls of the map at the top (phones) the journey sits at the bottom of the map.
-            if (this.path.thematic && l.map.h > 220) {
-                const RT = this.routeTour,
-                    bw = Math.min(280, l.map.w - 8),
-                    s = RT ? this.path.stages[RT.k] : null,
-                    room = s && l.map.h > 300,
-                    low = top && l.controls.x < l.map.x + bw + 12,
-                    lg = this.rects?.legend,
-                    floor = lg && lg.y > l.map.y + l.map.h / 2 ? lg.y - 8 : l.map.y + l.map.h,
-                    y0 = low ? floor - (room ? 162 : 46) : l.map.y + 30;
-                this.button(
-                    U,
-                    'route-tour',
-                    RT ? 'FERMA IL VIAGGIO' : 'VIAGGIO LUNGO LA ROTTA',
-                    l.map.x + 4,
-                    y0,
-                    bw,
-                    () => {
-                        if (this.routeTour) this.routeTour = null;
-                        else this.startRouteTour();
-                    },
-                    { active: !RT }
+            if (room) {
+                R.roundRect(l.map.x + 4, y0 + 50, bw, 62, 8, color(theme.bg, 0.9), palette.amber);
+                this.text(
+                    `TAPPA ${RT.k + 1} DI ${this.path.stages.length} · PIANETA ${s.entry.indice + 1}`,
+                    l.map.x + 14,
+                    y0 + 58,
+                    bw - 20,
+                    'micro',
+                    palette.amber,
+                    1
                 );
-                if (room) {
-                    R.roundRect(l.map.x + 4, y0 + 50, bw, 62, 8, color(theme.bg, 0.9), palette.amber);
-                    this.text(
-                        `TAPPA ${RT.k + 1} DI ${this.path.stages.length} · PIANETA ${s.entry.indice + 1}`,
-                        l.map.x + 14,
-                        y0 + 58,
-                        bw - 20,
-                        'micro',
-                        palette.amber,
-                        1
-                    );
-                    this.text(s.entry.title, l.map.x + 14, y0 + 80, bw - 20, 'mini', palette.pale, 1);
-                    this.button(U, 'route-open', 'APRI LA TAPPA', l.map.x + 4, y0 + 118, bw, () => {
-                        this.routeTour = null;
-                        this.api.openModule?.(s.entry.key);
-                    });
-                }
-            }
-        } else {
-            // Exploration summary: top left of the map, below the controls when these sit in the top corner.
-            // The light of the galaxy (1.94.0): the mean light of the thirty areas.
-            const e = this.explored,
-                top = l.controls.y < l.map.y + 30,
-                lights = this.api.light?.() || [],
-                lux = lights.length ? Math.round((100 * lights.reduce((a, b) => a + b, 0)) / lights.length) : 0,
-                long = `ESPLORATI ${e.visited} DI ${e.systems} SISTEMI · PASSAGGI ${e.opened} DI ${e.passages} · LUCE ${lux}%`,
-                short = `SISTEMI ${e.visited}/${e.systems} · PASSAGGI ${e.opened}/${e.passages}`;
-            const y = top ? l.controls.y + l.controls.h + 6 : l.map.y + 4,
-                s = R.textWidth(long, 'micro', 0.7) + 16 <= l.map.w - 16 ? long : short,
-                w = R.textWidth(s, 'micro', 0.7) + 16;
-            if (w <= l.map.w - 8 && y + 24 < l.map.y + l.map.h - 56) {
-                R.roundRect(l.map.x + 4, y, w, 24, 4, color(theme.bg, 0.88));
-                U.tag(s, l.map.x + 12, y + 6, palette.muted);
-            }
-            // State of the front, under the exploration summary.
-            // State of the front, under the exploration summary: it opens the Rapporto (1.50.0).
-            if (front) {
-                const rap = this.rapportoRect(l, extra.region, y);
-                if (rap.y + 44 < l.map.y + l.map.h - 56) {
-                    this.button(U, 'rapporto', rap.label, rap.x, rap.y, rap.w, () => this.open('rapporto'));
-                    U.buttons.at(-1).label =
-                        'Apri il Rapporto sullo Sciame della Frontiera: previsioni, chiavi e droni liberati';
-                }
+                this.text(s.entry.title, l.map.x + 14, y0 + 80, bw - 20, 'mini', palette.pale, 1);
+                this.button(U, 'route-open', 'APRI LA TAPPA', l.map.x + 4, y0 + 118, bw, () => {
+                    this.routeTour = null;
+                    this.api.openModule?.(s.entry.key);
+                });
             }
         }
-        // The region of the highlighted arm, and the Nucleo di Gaia at the centre of the galaxy.
-        if (extra.region) {
-            const r = extra.region,
-                k = S.sector;
-            this.button(U, 'region', 'Regione: ' + DISCIPLINES[k], r.x, r.y, r.w, () => {
-                if (AREAS[S.system].sector !== k)
-                    this.selectSystem(
-                        AREAS.findIndex(a => a.sector === k),
-                        true
-                    );
-                this.api.route('region');
-            });
-            U.buttons.at(-1).label = 'Apri la regione del braccio della ' + DISCIPLINES[k];
+    },
+
+    /** Quanto è stato visitato, quanta luce c'è, lo stato del fronte. */
+    drawExplored(p, front, extra) {
+        const { l, R, U } = p;
+        // Exploration summary: top left of the map, below the controls when these sit in the top corner.
+        // The light of the galaxy (1.94.0): the mean light of the thirty areas.
+        const e = this.explored,
+            top = l.controls.y < l.map.y + 30,
+            lights = this.api.light?.() || [],
+            lux = lights.length ? Math.round((100 * lights.reduce((a, b) => a + b, 0)) / lights.length) : 0,
+            long = `ESPLORATI ${e.visited} DI ${e.systems} SISTEMI · PASSAGGI ${e.opened} DI ${e.passages} · LUCE ${lux}%`,
+            short = `SISTEMI ${e.visited}/${e.systems} · PASSAGGI ${e.opened}/${e.passages}`;
+        const y = top ? l.controls.y + l.controls.h + 6 : l.map.y + 4,
+            s = R.textWidth(long, 'micro', 0.7) + 16 <= l.map.w - 16 ? long : short,
+            w = R.textWidth(s, 'micro', 0.7) + 16;
+        if (w <= l.map.w - 8 && y + 24 < l.map.y + l.map.h - 56) {
+            R.roundRect(l.map.x + 4, y, w, 24, 4, color(theme.bg, 0.88));
+            U.tag(s, l.map.x + 12, y + 6, palette.muted);
         }
+        // State of the front, under the exploration summary.
+        // State of the front, under the exploration summary: it opens the Rapporto (1.50.0).
+        if (front) {
+            const rap = this.rapportoRect(l, extra.region, y);
+            if (rap.y + 44 < l.map.y + l.map.h - 56) {
+                this.button(U, 'rapporto', rap.label, rap.x, rap.y, rap.w, () => this.open('rapporto'));
+                U.buttons.at(-1).label =
+                    'Apri il Rapporto sullo Sciame della Frontiera: previsioni, chiavi e droni liberati';
+            }
+        }
+    },
+
+    /** Il centro della galassia e l'ammasso. */
+    drawCore(p, extra) {
+        const { S, U, R, l } = p;
         if (extra.core) {
             const c0 = extra.core,
                 vai = () => {
@@ -278,7 +277,11 @@ export const drawMethods = {
                 U.buttons.at(-1).label = nome;
             }
         }
-        this.card(U, c, l.compact || c.h < 450);
+    },
+
+    /** I comandi della mappa: girare, avvicinare, tornare al centro. */
+    drawControls(p) {
+        const { k, U } = p;
         const entries = [
             ['left', '◂', () => this.move(-0.18)],
             ['right', '▸', () => this.move(0.18)],
@@ -302,6 +305,53 @@ export const drawMethods = {
             const b = U.buttons.find(b => b.id === 'atlas-' + entries[i][0]);
             if (b) b.label = label;
         });
+    },
+
+    draw(U) {
+        if (this.sheet === 'welcome') {
+            this.rects = {};
+            this.welcomeUI(U);
+            return;
+        }
+        const l = this.layout,
+            R = this.R,
+            S = this.S;
+        const { toolbar: t, card: c, controls: k } = l;
+        this.rects = {};
+        const area = AREAS[systemForPlanet(S.selected)];
+        // Lo schermo della mappa e le sue misure.
+        const p = { U, l, R, S, area, t, k };
+        this.drawTabs(p);
+        const extra = this.extras(l);
+        this.drawNames(p, extra);
+        // The front of the Sciame della Frontiera (1.49.0): a cyan ring on each system where the Sciame is present,
+        // pulsing where an incursion is under way or stations are converted.
+        const front = this.world.frontier;
+        this.drawFrontMarks(p, front);
+        this.legend(U, l);
+        this.drawCentreMark(p);
+        if (this.path) {
+            this.drawRoute(p);
+        } else {
+            this.drawExplored(p, front, extra);
+        }
+        // The region of the highlighted arm, and the Nucleo di Gaia at the centre of the galaxy.
+        if (extra.region) {
+            const r = extra.region,
+                k = S.sector;
+            this.button(U, 'region', 'Regione: ' + DISCIPLINES[k], r.x, r.y, r.w, () => {
+                if (AREAS[S.system].sector !== k)
+                    this.selectSystem(
+                        AREAS.findIndex(a => a.sector === k),
+                        true
+                    );
+                this.api.route('region');
+            });
+            U.buttons.at(-1).label = 'Apri la regione del braccio della ' + DISCIPLINES[k];
+        }
+        this.drawCore(p, extra);
+        this.card(U, c, l.compact || c.h < 450);
+        this.drawControls(p);
     },
 
     /** Places of the region button (with a discipline highlighted) and of the Nucleo di Gaia, the destination at

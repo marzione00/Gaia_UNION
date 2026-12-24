@@ -151,21 +151,9 @@ export const studyMethods = {
         U.buttons.at(-1).label = 'Esercizio successivo';
     },
 
-    /** The Rapporto (1.50.0): forecast of the next incursion of the Sciame by arm, what the Sciame has
-     * learned, the score of the forecasts, samples, keys and free drones, and the last incursions. */
-    rapportoUI(U, r) {
-        const F = this.world.frontier;
-        if (!F) {
-            this.text('Il fronte non è ancora attivo.', r.x, r.y, r.w, 'body');
-            return;
-        }
-        const rp = rapporto(F),
-            R = this.R,
-            scale = this.prefs.textScale,
-            wide = r.w >= 720,
-            cyan = color('#7fe3ff'),
-            end = r.y + r.h - 54;
-        let y = r.y;
+    /** I tre gruppi di esercizi che usano i numeri del Rapporto. */
+    reportButtons(p) {
+        const { r, U } = p;
         const ew = Math.min((r.w - 12) / 3, 280);
         this.button(
             U,
@@ -202,22 +190,11 @@ export const studyMethods = {
         );
         U.buttons.at(-1).label =
             'Esercizi di energia e informazione: limite di Landauer, rendimento di Carnot, entropia delle previsioni';
-        // Wrapped paragraph within the body: returns false when the body is full.
-        const para = (t, style, tint, lh) => {
-            for (const line of fittedRows(R, [t], r.w / scale, style)) {
-                if (y + lh > end) return false;
-                scaledText(R, line, r.x, y, style, tint, scale);
-                y += lh * scale;
-            }
-            return true;
-        };
-        para(
-            `Previsione statistica della prossima incursione, attesa fra circa ${rp.next} s. Vale per molte incursioni insieme: una sola può smentirla.`,
-            'mini',
-            palette.muted,
-            20
-        );
-        y += 8;
+    },
+
+    /** La previsione per ciascun braccio: una tabella, o due righe per voce dove è stretto. */
+    forecastTable(p, wide, y) {
+        const { r, cyan, scale, rp, R } = p;
         if (wide) {
             const cols = [
                 ['BRACCIO', 0.12],
@@ -272,6 +249,45 @@ export const studyMethods = {
                 );
                 y += 54 * scale;
             }
+
+        return y;
+    },
+
+    /** The Rapporto (1.50.0): forecast of the next incursion of the Sciame by arm, what the Sciame has
+     * learned, the score of the forecasts, samples, keys and free drones, and the last incursions. */
+    rapportoUI(U, r) {
+        const F = this.world.frontier;
+        if (!F) {
+            this.text('Il fronte non è ancora attivo.', r.x, r.y, r.w, 'body');
+            return;
+        }
+        const rp = rapporto(F),
+            R = this.R,
+            scale = this.prefs.textScale,
+            wide = r.w >= 720,
+            cyan = color('#7fe3ff'),
+            end = r.y + r.h - 54;
+        // Il foglio e le sue misure.
+        const p = { U, r, R, rp, scale, cyan };
+        let y = r.y;
+        this.reportButtons(p);
+        // Wrapped paragraph within the body: returns false when the body is full.
+        const para = (t, style, tint, lh) => {
+            for (const line of fittedRows(R, [t], r.w / scale, style)) {
+                if (y + lh > end) return false;
+                scaledText(R, line, r.x, y, style, tint, scale);
+                y += lh * scale;
+            }
+            return true;
+        };
+        para(
+            `Previsione statistica della prossima incursione, attesa fra circa ${rp.next} s. Vale per molte incursioni insieme: una sola può smentirla.`,
+            'mini',
+            palette.muted,
+            20
+        );
+        y += 8;
+        y = this.forecastTable(p, wide, y);
         y += 6;
         if (y + 40 > end) return;
         this.text(

@@ -5,7 +5,9 @@ import fs from 'node:fs';
 import { resolveRoute } from '../src/routing.js';
 import { fresh, cleanState, cleanRun, cleanResult } from '../src/store.js';
 import { KEYS, KEY_PLACES, keyPlace } from '../src/navigation/tasti.js';
-import { newTerminal, execute, snapshot } from '../src/quiz/terminale.js';
+import { newTerminal } from '../src/quiz/terminale/registro.js';
+import { execute } from '../src/quiz/terminale.js';
+import { snapshot } from '../src/quiz/terminale/prova.js';
 import { sorgente } from './aiuti/sorgenti.mjs';
 
 const read = p => fs.readFileSync(new URL('../' + p, import.meta.url), 'utf8');

@@ -1,7 +1,8 @@
 /** SIMULAZIONI: the console on screen, with its register and its keys. */
 import { moduloPer } from '../../../quiz/padronanza.js';
 import { chiave as chiaveScheda, scheda as schedaQuesito } from '../../../quiz/scheda.js';
-import { tick as tickTerminal, trascorso as termTrascorso } from '../../../quiz/terminale.js';
+import { tick as tickTerminal } from '../../../quiz/terminale.js';
+import { trascorso as termTrascorso } from '../../../quiz/terminale/registro.js';
 import { keys as consoleKeys, paint as paintConsole, paintFigura, paintMappa } from '../../../quiz/vista.js';
 import { clamp, color } from '../../../renderer.js';
 import { palette } from '../../../ui/toolkit.js';

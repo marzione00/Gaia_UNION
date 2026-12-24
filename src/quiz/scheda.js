@@ -5,7 +5,7 @@ import { escapeHtml } from '../book/markdown.js';
 import { matematica } from '../leggera/prova.js';
 import { parola } from '../lingua.js';
 import { html } from '../ui/html.js';
-import { esito } from './terminale.js';
+import { esito } from './terminale/prova.js';
 import { plain } from './testo.js';
 
 /** Ogni formula sta nel suo elemento, che resta vuoto finché il compositore non l'ha scritta. */

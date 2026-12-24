@@ -14,7 +14,9 @@ import {
     MEMORIA
 } from '../src/quiz/padronanza.js';
 import { compose, score } from '../src/quiz/simulazione.js';
-import { newTerminal, execute, snapshot, resume } from '../src/quiz/terminale.js';
+import { newTerminal } from '../src/quiz/terminale/registro.js';
+import { execute } from '../src/quiz/terminale.js';
+import { snapshot, resume } from '../src/quiz/terminale/prova.js';
 import { cleanState, fresh } from '../src/store.js';
 const json = f => JSON.parse(readFileSync(new URL('../' + f, import.meta.url), 'utf8'));
 const banks = ['physics-05', 'physics-12'].map(u => json(`content/quiz-modelli/${u}.json`));

@@ -1,17 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {
-    newTerminal,
-    execute,
-    current,
-    trascorso,
-    snapshot,
-    resume,
-    tick,
-    PROMPT,
-    BUFFER
-} from '../src/quiz/terminale.js';
+import { newTerminal, current, trascorso, PROMPT, BUFFER } from '../src/quiz/terminale/registro.js';
+import { execute, tick } from '../src/quiz/terminale.js';
+import { snapshot, resume } from '../src/quiz/terminale/prova.js';
 
 const banks = fs
     .readdirSync('content/quiz-modelli')

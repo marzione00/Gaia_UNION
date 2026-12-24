@@ -2,7 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { stati, conta, griglia, comando, LEGENDA } from '../src/quiz/mappa.js';
-import { newTerminal, execute } from '../src/quiz/terminale.js';
+import { newTerminal } from '../src/quiz/terminale/registro.js';
+import { execute } from '../src/quiz/terminale.js';
 
 const banks = ['math-c04.json', 'physics-02.json'].map(f =>
     JSON.parse(fs.readFileSync('content/quiz-modelli/' + f, 'utf8'))

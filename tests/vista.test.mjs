@@ -16,7 +16,9 @@ import {
     accensione,
     TONE
 } from '../src/quiz/vista.js';
-import { newTerminal, execute, help, PROMPT } from '../src/quiz/terminale.js';
+import { newTerminal, PROMPT } from '../src/quiz/terminale/registro.js';
+import { execute } from '../src/quiz/terminale.js';
+import { help } from '../src/quiz/terminale/elenchi.js';
 
 const banks = fs
     .readdirSync('content/quiz-modelli')

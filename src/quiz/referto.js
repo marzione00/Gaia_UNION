@@ -6,7 +6,7 @@
 import { tratti, trattini } from './figura.js';
 import { plain } from './testo.js';
 import { scopeLabel, SCORING } from './simulazione.js';
-import { esito } from './terminale.js';
+import { esito } from './terminale/prova.js';
 import { nomeConcetto } from './padronanza.js';
 import { parola } from '../lingua.js';
 import { HELVETICA, HELVETICA_GRASSETTO, WINANSI, SYMBOL } from './metriche.js';
@@ -302,11 +302,9 @@ function disegno(spec, x0, W) {
     return { h: spec.h * k + 12, ops };
 }
 
-/** I blocchi del risultato: la sintesi in testa, poi un blocco per quesito, ciascuno fatto di righe che non si spezzano. */
-export function blocchi(c, misura, P = PAGINA) {
-    const x0 = P.margine,
-        W = P.w - P.margine * 2,
-        out = [];
+/** La testata: una banda scura con il marchio e il titolo. */
+function testata(foglio, c) {
+    const { out, P, x0, W } = foglio;
     // La testata: una banda scura con il marchio e il titolo.
     out.push({
         righe: [
@@ -330,18 +328,11 @@ export function blocchi(c, misura, P = PAGINA) {
         ],
         dopo: 12
     });
-    // La sintesi: a sinistra i dati della prova, a destra la valutazione con le barre degli esiti.
-    const colW = W - 196,
-        ops = [];
-    let y = 0;
-    for (const [k, v] of c.meta) {
-        const righe = avvolgi(v, 'testo', colW - 104, misura);
-        ops.push({ t: 'testo', x: x0, y: y + 10, s: k.toUpperCase(), f: 'etichetta', c: COLORE.tenue });
-        righe.forEach((s, i) =>
-            ops.push({ t: 'testo', x: x0 + 104, y: y + 10 + i * passo('testo'), s, f: 'testo', c: COLORE.inchiostro })
-        );
-        y += Math.max(1, righe.length) * passo('testo') + 3;
-    }
+}
+
+/** La valutazione, con la barra delle risposte esatte, errate e omesse. */
+function quadroVoto(foglio, c, ops) {
+    const { x0, W, misura } = foglio;
     const cx = x0 + W - 184,
         tono = c.sufficiente ? 'verde' : 'rosso';
     ops.push({ t: 'rett', x: cx, y: 0, w: 184, h: 128, r: 8, fill: COLORE[tono + 'Fondo'], stroke: COLORE[tono] });
@@ -384,7 +375,30 @@ export function blocchi(c, misura, P = PAGINA) {
         f: 'piccolo',
         c: COLORE.tenue
     });
+}
+
+/** A sinistra i dati della prova, a destra la valutazione. */
+function sintesi(foglio, c) {
+    const { W, misura, x0, out } = foglio;
+    // La sintesi: a sinistra i dati della prova, a destra la valutazione con le barre degli esiti.
+    const colW = W - 196,
+        ops = [];
+    let y = 0;
+    for (const [k, v] of c.meta) {
+        const righe = avvolgi(v, 'testo', colW - 104, misura);
+        ops.push({ t: 'testo', x: x0, y: y + 10, s: k.toUpperCase(), f: 'etichetta', c: COLORE.tenue });
+        righe.forEach((s, i) =>
+            ops.push({ t: 'testo', x: x0 + 104, y: y + 10 + i * passo('testo'), s, f: 'testo', c: COLORE.inchiostro })
+        );
+        y += Math.max(1, righe.length) * passo('testo') + 3;
+    }
+    quadroVoto(foglio, c, ops);
     out.push({ righe: [{ h: Math.max(y, 128) + 8, ops }], dopo: 6 });
+}
+
+/** Difficoltà, concetti da riprendere e il modo di ripetere la stessa prova. */
+function ripetere(foglio, c) {
+    const { x0, W, misura, out } = foglio;
     // Difficoltà, concetti da riprendere e il modo di ripetere la stessa prova.
     const coda = [];
     if (c.difficolta)
@@ -411,6 +425,138 @@ export function blocchi(c, misura, P = PAGINA) {
         coda.push(p);
     }
     out.push({ righe: coda, dopo: 14 });
+}
+
+/** Un'opzione del quesito, con il colore del suo esito. */
+function opzione(foglio, o, righe) {
+    const { misura, W, x0 } = foglio;
+    const tag =
+        o.esatta && o.scelta
+            ? 'la tua risposta, esatta'
+            : o.esatta
+              ? 'risposta esatta'
+              : o.scelta
+                ? 'la tua risposta'
+                : '';
+    const tagW = tag ? misura(tag, 'etichetta') + 8 : 0;
+    const corpo = avvolgi(o.testo, 'testo', W - 40 - tagW, misura),
+        lh = passo('testo'),
+        h = corpo.length * lh + 5;
+    const ops = [];
+    const col = o.esatta ? 'verde' : o.scelta ? 'rosso' : null;
+    if (col) ops.push({ t: 'rett', x: x0 + 2, y: 0, w: W - 4, h: h - 1, r: 4, fill: COLORE[col + 'Fondo'] });
+    ops.push({
+        t: 'rett',
+        x: x0 + 8,
+        y: 2.5,
+        w: 14,
+        h: 13,
+        r: 3,
+        fill: col ? COLORE[col] : '#ffffff',
+        stroke: col ? null : COLORE.riga
+    });
+    ops.push({
+        t: 'testo',
+        x: x0 + 15,
+        y: 12.6,
+        s: o.id,
+        f: 'forte',
+        c: col ? '#ffffff' : COLORE.inchiostro,
+        align: 'center'
+    });
+    corpo.forEach((s, i) =>
+        ops.push({ t: 'testo', x: x0 + 30, y: 2 + i * lh + lh * 0.74, s, f: 'testo', c: COLORE.inchiostro })
+    );
+    if (tag)
+        ops.push({
+            t: 'testo',
+            x: x0 + W - 8,
+            y: 12.4,
+            s: tag.toUpperCase(),
+            f: 'etichetta',
+            c: COLORE[col],
+            align: 'right'
+        });
+    righe.push({ h: h + 2, ops });
+}
+
+/** Un quesito: l'esito, il testo, le opzioni, la spiegazione. */
+function quesito(foglio, q) {
+    const { misura, x0, W, out } = foglio;
+    const righe = [],
+        [parola, tono] = STATO[q.stato];
+    const pill = misura(parola, 'etichetta') + 14;
+    righe.push({
+        h: 24,
+        ops: [
+            { t: 'rett', x: x0, y: 0, w: W, h: 19, r: 4, fill: COLORE.fondo },
+            { t: 'rett', x: x0, y: 0, w: 3, h: 19, r: 1.5, fill: COLORE[tono] },
+            { t: 'testo', x: x0 + 10, y: 13, s: `Quesito ${q.n}`, f: 'forte', c: COLORE.inchiostro },
+            {
+                t: 'testo',
+                x: x0 + 70,
+                y: 13,
+                s: q.testa.length > 74 ? q.testa.slice(0, 73) + '…' : q.testa,
+                f: 'piccolo',
+                c: COLORE.tenue
+            },
+            { t: 'rett', x: x0 + W - pill - 5, y: 3.5, w: pill, h: 12, r: 6, fill: COLORE[tono] },
+            {
+                t: 'testo',
+                x: x0 + W - pill / 2 - 5,
+                y: 12.4,
+                s: parola,
+                f: 'etichetta',
+                c: '#ffffff',
+                align: 'center'
+            }
+        ]
+    });
+    righe.push(paragrafo(q.domanda, 'testo', x0 + 4, W - 8, misura, COLORE.inchiostro, 0, 5));
+    if (q.figura) righe.push(disegno(q.figura, x0, W));
+    for (const o of q.opzioni) {
+        opzione(foglio, o, righe);
+    }
+    if (q.stato === 'errata')
+        righe.push(
+            paragrafo(
+                'Perché la tua risposta è sbagliata: ' + q.perche,
+                'testo',
+                x0 + 4,
+                W - 8,
+                misura,
+                COLORE.rosso,
+                4,
+                2
+            )
+        );
+    if (q.stato === 'omessa')
+        righe.push(
+            paragrafo(
+                'Nessuna risposta: un quesito omesso vale zero punti.',
+                'testo',
+                x0 + 4,
+                W - 8,
+                misura,
+                COLORE.ambra,
+                4,
+                2
+            )
+        );
+    righe.push(paragrafo('Spiegazione: ' + q.spiegazione, 'testo', x0 + 4, W - 8, misura, COLORE.inchiostro, 3, 2));
+    out.push({ righe, dopo: 12 });
+}
+
+/** I blocchi del risultato: la sintesi in testa, poi un blocco per quesito, ciascuno fatto di righe che non si spezzano. */
+export function blocchi(c, misura, P = PAGINA) {
+    const x0 = P.margine,
+        W = P.w - P.margine * 2,
+        out = [];
+    // Il foglio che ogni parte riempie: le misure e i blocchi già composti.
+    const foglio = { P, misura, x0, W, out };
+    testata(foglio, c);
+    sintesi(foglio, c);
+    ripetere(foglio, c);
     out.push({
         righe: [
             {
@@ -426,115 +572,7 @@ export function blocchi(c, misura, P = PAGINA) {
     });
     // Un blocco per quesito: intestazione con l'esito, testo, alternative segnate, motivo dell'errore e spiegazione.
     for (const q of c.quesiti) {
-        const righe = [],
-            [parola, tono] = STATO[q.stato];
-        const pill = misura(parola, 'etichetta') + 14;
-        righe.push({
-            h: 24,
-            ops: [
-                { t: 'rett', x: x0, y: 0, w: W, h: 19, r: 4, fill: COLORE.fondo },
-                { t: 'rett', x: x0, y: 0, w: 3, h: 19, r: 1.5, fill: COLORE[tono] },
-                { t: 'testo', x: x0 + 10, y: 13, s: `Quesito ${q.n}`, f: 'forte', c: COLORE.inchiostro },
-                {
-                    t: 'testo',
-                    x: x0 + 70,
-                    y: 13,
-                    s: q.testa.length > 74 ? q.testa.slice(0, 73) + '…' : q.testa,
-                    f: 'piccolo',
-                    c: COLORE.tenue
-                },
-                { t: 'rett', x: x0 + W - pill - 5, y: 3.5, w: pill, h: 12, r: 6, fill: COLORE[tono] },
-                {
-                    t: 'testo',
-                    x: x0 + W - pill / 2 - 5,
-                    y: 12.4,
-                    s: parola,
-                    f: 'etichetta',
-                    c: '#ffffff',
-                    align: 'center'
-                }
-            ]
-        });
-        righe.push(paragrafo(q.domanda, 'testo', x0 + 4, W - 8, misura, COLORE.inchiostro, 0, 5));
-        if (q.figura) righe.push(disegno(q.figura, x0, W));
-        for (const o of q.opzioni) {
-            const tag =
-                o.esatta && o.scelta
-                    ? 'la tua risposta, esatta'
-                    : o.esatta
-                      ? 'risposta esatta'
-                      : o.scelta
-                        ? 'la tua risposta'
-                        : '';
-            const tagW = tag ? misura(tag, 'etichetta') + 8 : 0;
-            const corpo = avvolgi(o.testo, 'testo', W - 40 - tagW, misura),
-                lh = passo('testo'),
-                h = corpo.length * lh + 5;
-            const ops = [];
-            const col = o.esatta ? 'verde' : o.scelta ? 'rosso' : null;
-            if (col) ops.push({ t: 'rett', x: x0 + 2, y: 0, w: W - 4, h: h - 1, r: 4, fill: COLORE[col + 'Fondo'] });
-            ops.push({
-                t: 'rett',
-                x: x0 + 8,
-                y: 2.5,
-                w: 14,
-                h: 13,
-                r: 3,
-                fill: col ? COLORE[col] : '#ffffff',
-                stroke: col ? null : COLORE.riga
-            });
-            ops.push({
-                t: 'testo',
-                x: x0 + 15,
-                y: 12.6,
-                s: o.id,
-                f: 'forte',
-                c: col ? '#ffffff' : COLORE.inchiostro,
-                align: 'center'
-            });
-            corpo.forEach((s, i) =>
-                ops.push({ t: 'testo', x: x0 + 30, y: 2 + i * lh + lh * 0.74, s, f: 'testo', c: COLORE.inchiostro })
-            );
-            if (tag)
-                ops.push({
-                    t: 'testo',
-                    x: x0 + W - 8,
-                    y: 12.4,
-                    s: tag.toUpperCase(),
-                    f: 'etichetta',
-                    c: COLORE[col],
-                    align: 'right'
-                });
-            righe.push({ h: h + 2, ops });
-        }
-        if (q.stato === 'errata')
-            righe.push(
-                paragrafo(
-                    'Perché la tua risposta è sbagliata: ' + q.perche,
-                    'testo',
-                    x0 + 4,
-                    W - 8,
-                    misura,
-                    COLORE.rosso,
-                    4,
-                    2
-                )
-            );
-        if (q.stato === 'omessa')
-            righe.push(
-                paragrafo(
-                    'Nessuna risposta: un quesito omesso vale zero punti.',
-                    'testo',
-                    x0 + 4,
-                    W - 8,
-                    misura,
-                    COLORE.ambra,
-                    4,
-                    2
-                )
-            );
-        righe.push(paragrafo('Spiegazione: ' + q.spiegazione, 'testo', x0 + 4, W - 8, misura, COLORE.inchiostro, 3, 2));
-        out.push({ righe, dopo: 12 });
+        quesito(foglio, q);
     }
     return out;
 }

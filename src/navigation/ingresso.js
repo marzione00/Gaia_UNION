@@ -285,12 +285,9 @@ export function nomiDeiBracci(R, punti, F, sc, prima = null) {
     return [];
 }
 
-/** Disegna l'ingresso e registra i pulsanti. `azioni` ha una funzione per ogni via, voce, disciplina e visita. */
-export function disegnaIngresso(R, U, D, { voci, azioni, nomi = [] }) {
-    const { pad, gap, cw, cols, sc, scale } = D,
-        w = R.w,
-        h = R.h,
-        notte = color(theme.bg, 1);
+/** I veli dietro le scritte, il titolo e il sottotitolo. */
+function titolo(v) {
+    const { D, R, pad, h, notte, w, sc, scale } = v;
     // Veli sotto le scritte, sfumati: la galassia resta visibile e il testo resta leggibile.
     if (D.wide)
         R.shadeRect(0, 82, D.tw + pad + 170, h - 118, notte, u => 0.86 * Math.min(1, Math.max(0, (1 - u) * 1.9)), 14);
@@ -309,11 +306,11 @@ export function disegnaIngresso(R, U, D, { voci, azioni, nomi = [] }) {
         scaledText(R, t, pad, y, D.stileSotto, color('#cbd6e8'), scale);
         y += ALTEZZA[D.stileSotto] * scale;
     });
-    const premibile = (id, label, x, yy, ww, hh, action) =>
-            U.buttons.push({ id: 'atlas-' + id, label, x, y: yy, w: ww, h: hh, action, disabled: false, key: '' }),
-        stato = id => ({ sopra: U.hover === 'atlas-' + id, fuoco: U.focus === 'atlas-' + id });
-    const cornice = (x, yy, ww, hh, r) =>
-        R.roundRect(x - 3, yy - 3, ww + 6, hh + 6, r, color('#000000', 0), color('#ffffff', 0.85));
+}
+
+/** I nomi delle discipline, scritti sui bracci della galassia. */
+function nomiBracci(v, nomi, azioni) {
+    const { stato, sc, R, cornice, premibile } = v;
     nomi.forEach(n => {
         const id = 'braccio-' + n.k,
             s = stato(id),
@@ -328,69 +325,55 @@ export function disegnaIngresso(R, U, D, { voci, azioni, nomi = [] }) {
         scaledText(R, NOMI[n.k], n.x + 26, py + (ph - 14 * sc) / 2 - 1, 'mini', palette.pale, sc);
         premibile(id, `Vai al braccio della ${NOMI[n.k]}`, n.x, n.y, n.w, n.h, () => azioni.braccio(n.k));
     });
-    D.carte.forEach((c, i) => {
-        const x = pad + (i % cols) * (cw + gap),
-            yy = D.y0 + Math.floor(i / cols) * (D.hc + gap),
-            s = stato(c.id),
-            forte = c.icona === 'prova',
-            tinta = forte ? palette.lime : palette.cyan;
-        R.roundRect(x, yy, cw, D.hc, 12, color(s.sopra ? theme.hover : theme.raised, s.sopra ? 0.97 : 0.9), [
-            ...tinta.slice(0, 3),
-            s.sopra ? 0.95 : forte ? 0.8 : 0.32
-        ]);
-        if (s.fuoco) cornice(x, yy, cw, D.hc, 14);
-        if (D.conIcona) {
-            icona(R, c.icona, x + 27, yy + 29, tinta);
-            let ty = yy + 50;
-            c.nomeR.righe.forEach(t => {
-                scaledText(R, t, x + 14, ty, c.nomeR.stile, palette.pale, sc);
-                ty += ALTEZZA[c.nomeR.stile] * sc;
-            });
-            ty += 5;
-            c.spiega.forEach(t => {
-                scaledText(R, t, x + 14, ty, c.stile, color('#b9c6db'), sc);
-                ty += ALTEZZA[c.stile] * sc;
-            });
-        } else {
-            const hn = c.nomeR.righe.length * ALTEZZA[c.nomeR.stile] * sc,
-                primo = D.spiega ? yy + 14 : yy + (D.hc - hn) / 2 + 1;
-            icona(R, c.icona, x + 24, D.spiega ? yy + 14 + Math.max(24, hn) / 2 - 1 : yy + D.hc / 2, tinta);
-            c.nomeR.righe.forEach((t, k) =>
-                scaledText(
-                    R,
-                    t,
-                    x + 44,
-                    primo + k * ALTEZZA[c.nomeR.stile] * sc + (D.spiega && hn < 24 ? (24 - hn) / 2 : 0),
-                    c.nomeR.stile,
-                    palette.pale,
-                    sc
-                )
-            );
-            c.spiega.forEach((t, k) =>
-                scaledText(
-                    R,
-                    t,
-                    x + 14,
-                    yy + D.hc - 12 - (c.spiega.length - k) * ALTEZZA[c.stile] * sc,
-                    c.stile,
-                    color('#b9c6db'),
-                    sc
-                )
-            );
-        }
-        premibile(c.id, `${c.nome}. ${c.detta}`, x, yy, cw, D.hc, azioni[c.id]);
-    });
-    const breve = (id, nome, x, yy, ww, act, active = false) => {
-        U.button('atlas-' + id, '', x, yy, ww, 44, act, { active, aria: nome });
-        let t = nome;
-        const st = R.textWidth(t, 'mini') * sc > ww - 16 ? 'micro' : 'mini';
-        while (t.length > 2 && R.textWidth(t + '…', st) * sc > ww - 14 && R.textWidth(nome, st) * sc > ww - 14)
-            t = t.slice(0, -1);
-        if (t !== nome) t = t.trimEnd() + '…';
-        scaledText(R, t, x + ww / 2, yy + (44 - 14 * sc) / 2 - 1, st, active ? color(theme.ink) : palette.pale, sc, {
-            align: 'center'
+}
+
+/** L'interno di una carta: l'icona, il nome e la spiegazione. */
+function carta(v, c, x, yy, tinta) {
+    const { D, R, sc } = v;
+    if (D.conIcona) {
+        icona(R, c.icona, x + 27, yy + 29, tinta);
+        let ty = yy + 50;
+        c.nomeR.righe.forEach(t => {
+            scaledText(R, t, x + 14, ty, c.nomeR.stile, palette.pale, sc);
+            ty += ALTEZZA[c.nomeR.stile] * sc;
         });
-    };
+        ty += 5;
+        c.spiega.forEach(t => {
+            scaledText(R, t, x + 14, ty, c.stile, color('#b9c6db'), sc);
+            ty += ALTEZZA[c.stile] * sc;
+        });
+    } else {
+        const hn = c.nomeR.righe.length * ALTEZZA[c.nomeR.stile] * sc,
+            primo = D.spiega ? yy + 14 : yy + (D.hc - hn) / 2 + 1;
+        icona(R, c.icona, x + 24, D.spiega ? yy + 14 + Math.max(24, hn) / 2 - 1 : yy + D.hc / 2, tinta);
+        c.nomeR.righe.forEach((t, k) =>
+            scaledText(
+                R,
+                t,
+                x + 44,
+                primo + k * ALTEZZA[c.nomeR.stile] * sc + (D.spiega && hn < 24 ? (24 - hn) / 2 : 0),
+                c.nomeR.stile,
+                palette.pale,
+                sc
+            )
+        );
+        c.spiega.forEach((t, k) =>
+            scaledText(
+                R,
+                t,
+                x + 14,
+                yy + D.hc - 12 - (c.spiega.length - k) * ALTEZZA[c.stile] * sc,
+                c.stile,
+                color('#b9c6db'),
+                sc
+            )
+        );
+    }
+}
+
+/** Le voci sotto le carte, in una riga o in due. */
+function vociRapide(v, voci) {
+    const { pad, D, cols, gap, breve } = v;
     let x = pad,
         yy = D.y0 + Math.ceil(4 / cols) * (D.hc + gap);
     const primaVoce = voci[0]?.attiva ? 1 : 0;
@@ -426,6 +409,13 @@ export function disegnaIngresso(R, U, D, { voci, azioni, nomi = [] }) {
         });
         yy += 52;
     }
+
+    return yy;
+}
+
+/** Le tre visite guidate. */
+function giriGuidati(v, yy, azioni) {
+    const { D, pad, breve, R, sc, U } = v;
     if (D.giro) {
         const chi = [
             ['studente', 'Studente'],
@@ -460,4 +450,48 @@ export function disegnaIngresso(R, U, D, { voci, azioni, nomi = [] }) {
             if (b) b.label = `Prima visita guidata per ${l.toLowerCase()}`;
         });
     }
+}
+
+/** Disegna l'ingresso e registra i pulsanti. `azioni` ha una funzione per ogni via, voce, disciplina e visita. */
+export function disegnaIngresso(R, U, D, { voci, azioni, nomi = [] }) {
+    const { pad, gap, cw, cols, sc, scale } = D,
+        w = R.w,
+        h = R.h,
+        notte = color(theme.bg, 1);
+    titolo(v);
+    const premibile = (id, label, x, yy, ww, hh, action) =>
+            U.buttons.push({ id: 'atlas-' + id, label, x, y: yy, w: ww, h: hh, action, disabled: false, key: '' }),
+        stato = id => ({ sopra: U.hover === 'atlas-' + id, fuoco: U.focus === 'atlas-' + id });
+    const cornice = (x, yy, ww, hh, r) =>
+        R.roundRect(x - 3, yy - 3, ww + 6, hh + 6, r, color('#000000', 0), color('#ffffff', 0.85));
+    nomiBracci(v, nomi, azioni);
+    D.carte.forEach((c, i) => {
+        const x = pad + (i % cols) * (cw + gap),
+            yy = D.y0 + Math.floor(i / cols) * (D.hc + gap),
+            s = stato(c.id),
+            forte = c.icona === 'prova',
+            tinta = forte ? palette.lime : palette.cyan;
+        R.roundRect(x, yy, cw, D.hc, 12, color(s.sopra ? theme.hover : theme.raised, s.sopra ? 0.97 : 0.9), [
+            ...tinta.slice(0, 3),
+            s.sopra ? 0.95 : forte ? 0.8 : 0.32
+        ]);
+        if (s.fuoco) cornice(x, yy, cw, D.hc, 14);
+        carta(v, c, x, yy, tinta);
+        premibile(c.id, `${c.nome}. ${c.detta}`, x, yy, cw, D.hc, azioni[c.id]);
+    });
+    const breve = (id, nome, x, yy, ww, act, active = false) => {
+        U.button('atlas-' + id, '', x, yy, ww, 44, act, { active, aria: nome });
+        let t = nome;
+        const st = R.textWidth(t, 'mini') * sc > ww - 16 ? 'micro' : 'mini';
+        while (t.length > 2 && R.textWidth(t + '…', st) * sc > ww - 14 && R.textWidth(nome, st) * sc > ww - 14)
+            t = t.slice(0, -1);
+        if (t !== nome) t = t.trimEnd() + '…';
+        scaledText(R, t, x + ww / 2, yy + (44 - 14 * sc) / 2 - 1, st, active ? color(theme.ink) : palette.pale, sc, {
+            align: 'center'
+        });
+    };
+    // La pagina e le misure comuni alle sue parti.
+    const v = { R, U, D, pad, gap, cols, sc, scale, w, h, notte, stato, cornice, premibile, breve };
+    const yy = vociRapide(v, voci);
+    giriGuidati(v, yy, azioni);
 }

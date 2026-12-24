@@ -1,7 +1,8 @@
 /** The console of the simulations: opening, banks of questions and saving of the run. */
 import { knownScope, store as bankStore } from '../../../quiz/banche.js';
 import { aggiorna as aggiornaPadronanza } from '../../../quiz/padronanza.js';
-import { newTerminal, resume as termResume, snapshot as termSnapshot } from '../../../quiz/terminale.js';
+import { newTerminal } from '../../../quiz/terminale/registro.js';
+import { resume as termResume, snapshot as termSnapshot } from '../../../quiz/terminale/prova.js';
 import { say } from '../../core/messages.js';
 import { json } from '../../core/resources.js';
 import { state, store } from '../../core/state.js';

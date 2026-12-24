@@ -2,7 +2,7 @@
 // grid and draws them. The logic of the commands lives in terminale.js and knows nothing of the canvas; here there
 // is no state, so the same rows can be measured in a test.
 import { wrapLines } from './testo.js';
-import { PROMPT, trascorso, current, num } from './terminale.js';
+import { PROMPT, trascorso, current, num } from './terminale/registro.js';
 import { scopeLabel } from './simulazione.js';
 import { parola } from '../lingua.js';
 import { dipingi } from './figura.js';
@@ -229,6 +229,201 @@ export function accensione(dopo, ms = 800) {
     return Math.max(0, Math.min(1, dopo / ms));
 }
 
+/** Il pannello: fondo scuro, bordo tenue, righe di scansione e fascia dell'intestazione. */
+function cornice(v) {
+    const { R, rect, color, testa } = v;
+    // Il pannello: fondo scuro, bordo tenue, intestazione in una striscia più chiara.
+    R.roundRect(rect.x, rect.y, rect.w, rect.h, 12, color('#030c12', 0.96), color('#8ab8ff', 0.26), 1);
+    // Le righe di scansione: un velo che ricorda uno schermo a fosfori.
+    for (let y = rect.y + testa + 3; y < rect.y + rect.h - 2; y += 4)
+        R.roundRect(rect.x + 1, y, rect.w - 2, 1, 0, color('#000000', 0.2));
+    R.roundRect(rect.x + 1, rect.y + 1, rect.w - 2, testa - 1, 11, color('#0c1c2e', 0.92));
+}
+
+/** Il titolo della prova, la spia di registrazione, il cronometro. */
+function intestazione(v, t, now) {
+    const { cols, rect, testa, riga, R, pad, C, color, style } = v;
+    const h = heading(t, now, cols);
+    const ty = rect.y + (testa - riga) / 2;
+    // Un pallino segnala che una prova è in corso, come la spia di una registrazione.
+    const corsa = t.run && !t.run.ended;
+    if (corsa)
+        R.roundRect(
+            rect.x + pad,
+            ty + riga / 2 - 3,
+            6,
+            6,
+            3,
+            Math.floor(now / 600) % 2 ? C.red : color('#ff9c8a', 0.35)
+        );
+    if (h.left) R.text(h.left.slice(0, cols), rect.x + pad + (corsa ? 12 : 0), ty, style, C.cyan);
+    const tintaDestra = h.tempo !== null && h.tempo < 60 ? C.red : C.muted;
+    // Senza la parte di sinistra la riga di stato si appoggia al bordo sinistro, per non lasciare un vuoto.
+    if (h.left) R.text(h.right, rect.x + rect.w - pad, ty, style, tintaDestra, { align: 'right' });
+    else R.text(h.right, rect.x + pad + (corsa ? 12 : 0), ty, style, tintaDestra);
+    if (h.tempo !== null) {
+        const bx = rect.x + 1,
+            by = rect.y + testa - 2,
+            bw = rect.w - 2;
+        R.roundRect(bx, by, bw, 3, 1.5, color('#0c1c2e', 0.95));
+        R.roundRect(bx, by, Math.max(3, bw * h.quota), 3, 1.5, C.cyan);
+    }
+}
+
+/** Il risultato della prova sta dentro la sua cornice, verde o ambra secondo la soglia. */
+function corniceEsito(v, shown, t) {
+    const { R, rect, pad, y0, riga, color, C } = v;
+    // Il referto della prova sta dentro la sua cornice, verde o ambra secondo la valutazione.
+    const esiti = shown.map((r, i) => (r.esito ? i : -1)).filter(i => i >= 0);
+    if (esiti.length) {
+        const a0 = esiti[0],
+            b0 = esiti.at(-1),
+            buono = t.report && t.report.centesimi >= 60;
+        // La cornice si chiude sopra la riga seguente, quindi il bordo non taglia il testo che viene dopo il referto.
+        R.roundRect(
+            rect.x + pad / 2,
+            y0 + a0 * riga - 5,
+            rect.w - pad,
+            (b0 - a0 + 1) * riga + 1,
+            8,
+            color(buono ? '#0b2a20' : '#2a1a10', 0.7),
+            buono ? C.lime : C.amber,
+            1
+        );
+    }
+}
+
+/** Le pastiglie delle lettere, nel margine a sinistra delle opzioni. */
+function lettereScelta(v, scelte, answered) {
+    const { R, C, color, riga, style } = v;
+    // Le pastiglie delle lettere stanno nel margine, disegnate dopo il testo.
+    for (const s of scelte) {
+        const scelta = s.viva && answered === s.answer;
+        R.roundRect(
+            s.chipX,
+            s.chipY - 1,
+            s.chip,
+            s.chip,
+            6,
+            scelta ? C.lime : color('#13263a', s.viva ? 0.95 : 0.45),
+            s.viva && !scelta ? color('#8ab8ff', 0.5) : null,
+            1
+        );
+        R.text(
+            s.answer,
+            s.chipX + s.chip / 2,
+            s.chipY - 1 + (s.chip - riga) / 2,
+            style,
+            scelta ? color('#04121b') : s.viva ? C.pale : C.dim,
+            { align: 'center' }
+        );
+    }
+}
+
+/** La riga in basso dove si scrive, con il cursore. */
+function prompt(v, input, caret) {
+    const { rect, pad, stato, riga, R, color, style, C, ch, cols } = v;
+    // Il prompt, in basso, con il cursore che lampeggia, sopra la barra di stato.
+    const by = rect.y + rect.h - pad / 2 - stato + 4;
+    const py = by - riga - 6;
+    R.roundRect(rect.x + 1, py - 3, rect.w - 2, riga + 5, 0, color('#4dffa8', 0.045));
+    R.text(PROMPT, rect.x + pad, py, style, C.lime);
+    const x1 = rect.x + pad + (PROMPT.length + 1) * ch;
+    const scritto = String(input).slice(-(cols - PROMPT.length - 2));
+    R.text(scritto, x1, py, style, C.pale);
+    // Il cursore è un rettangolo disegnato, così nessun carattere deve esistere nell'atlante per rappresentarlo.
+    if (caret) R.roundRect(x1 + scritto.length * ch + 1, py + 2, Math.max(2, ch * 0.62), riga * 0.76, 1, C.lime);
+
+    return { py, by };
+}
+
+/** La barra di stato, come in un multiplexer: marchio e fase a sinistra, posizione a destra. */
+function barraStato({ v, t, rows, height, sc, ora, by }) {
+    const { rect, pad, ch, riga, R, color, C, style } = v;
+    // La barra di stato, come in un multiplexer: marchio e finestra in negativo, poi ambito, posizione e ora.
+    const b = barra(t, {
+        totale: rows.length,
+        altezza: height,
+        scroll: sc,
+        ora,
+        cols: Math.floor((rect.w - pad) / ch)
+    });
+    const bx = rect.x + 1,
+        bw = rect.w - 2,
+        bh = riga + 4;
+    R.roundRect(bx, by, bw, bh, 0, color('#0f2436', 0.98));
+    const marchio = ` ${b.marchio} `,
+        modo = ` ${b.modo} `;
+    R.roundRect(bx, by, marchio.length * ch, bh, 0, C.lime);
+    R.text(marchio, bx, by + 2, style, color('#04121b'));
+    R.roundRect(bx + marchio.length * ch, by, modo.length * ch, bh, 0, color('#1f4a66', 1));
+    R.text(modo, bx + marchio.length * ch, by + 2, style, C.pale);
+    R.text(b.sinistra, bx + (marchio.length + modo.length + 1) * ch, by + 2, style, C.muted);
+    R.text(b.destra, bx + bw - ch, by + 2, style, sc ? C.cyan : C.muted, { align: 'right' });
+}
+
+/** L'accensione: lo schermo si apre da una linea. */
+function aprireSchermo(v, p) {
+    const { rect, R, color } = v;
+    if (p < 1) {
+        const centro = rect.y + rect.h / 2,
+            linea = Math.min(1, p / 0.35),
+            apre = Math.max(0, (p - 0.35) / 0.65);
+        const aperta = apre > 0 ? (rect.h / 2) * (1 - (1 - apre) ** 3) : 1;
+        R.roundRect(rect.x - 1, rect.y - 1, rect.w + 2, centro - aperta - rect.y + 1, 0, color('#010509', 1));
+        R.roundRect(
+            rect.x - 1,
+            centro + aperta,
+            rect.w + 2,
+            rect.y + rect.h - centro - aperta + 1,
+            0,
+            color('#010509', 1)
+        );
+        const lw = rect.w * (1 - (1 - linea) ** 2);
+        R.roundRect(rect.x + (rect.w - lw) / 2, centro - 1.5, lw, 3, 1.5, color('#d8ffee', 0.9 * (1 - apre * 0.8)));
+        if (apre > 0) R.roundRect(rect.x, centro - aperta, rect.w, aperta * 2, 0, color('#c9ffe6', 0.22 * (1 - apre)));
+    }
+}
+
+/** La fascia chiara che scende, i bordi in ombra e l'accensione, come su un tubo catodico. */
+function effettoSchermo(v, crt, now) {
+    const { R, rect, testa, color } = v;
+    // Gli effetti del tubo catodico (2.5.0): la banda di ritraccia che scende piano, la vignettatura agli angoli e
+    // l'accensione, con lo schermo che si apre da una linea luminosa. Spenti quando il moto è disattivato.
+    if (crt && R.shadeRect) {
+        const giro = 7,
+            periodo = ((crt.fase || 0) % giro) / giro,
+            alta = 110;
+        const cy = rect.y + testa + periodo * (rect.h - testa + alta) - alta;
+        const a = Math.max(rect.y + testa, cy),
+            z = Math.min(rect.y + rect.h, cy + alta);
+        if (z > a)
+            R.shadeRect(
+                rect.x + 1,
+                a,
+                rect.w - 2,
+                z - a,
+                color('#9dffd2', 1),
+                (u, v) => {
+                    const k = (a + v * (z - a) - cy) / alta;
+                    return 0.055 * Math.sin(Math.PI * Math.max(0, Math.min(1, k))) ** 2;
+                },
+                6
+            );
+        R.shadeRect(
+            rect.x,
+            rect.y,
+            rect.w,
+            rect.h,
+            color('#000000', 1),
+            (u, v) => 0.34 * Math.max(Math.abs(u - 0.5), Math.abs(v - 0.5)) ** 3 * 8,
+            8
+        );
+        const p = crt.acceso === undefined ? 1 : accensione(now - crt.acceso);
+        aprireSchermo(v, p);
+    }
+}
+
 /**
  * Draws the console inside the rectangle: a heading with the clock, the register, the question on screen inside its
  * own band with a chip for each alternative, and the prompt at the bottom.
@@ -259,58 +454,14 @@ export function paint(
     const fuoco = band(shown, q?.id);
     const x0 = rect.x + pad + gutter,
         y0 = rect.y + pad + testa;
+    // Il pannello su cui disegna ogni parte: la tela, i colori, le misure.
+    const v = { R, C, color, rect, style, ch, riga, pad, testa, stato, cols, y0 };
     const velato = c => [c[0], c[1], c[2], (c[3] ?? 1) * 0.5];
 
-    // Il pannello: fondo scuro, bordo tenue, intestazione in una striscia più chiara.
-    R.roundRect(rect.x, rect.y, rect.w, rect.h, 12, color('#030c12', 0.96), color('#8ab8ff', 0.26), 1);
-    // Le righe di scansione: un velo che ricorda uno schermo a fosfori.
-    for (let y = rect.y + testa + 3; y < rect.y + rect.h - 2; y += 4)
-        R.roundRect(rect.x + 1, y, rect.w - 2, 1, 0, color('#000000', 0.2));
-    R.roundRect(rect.x + 1, rect.y + 1, rect.w - 2, testa - 1, 11, color('#0c1c2e', 0.92));
-    const h = heading(t, now, cols);
-    const ty = rect.y + (testa - riga) / 2;
-    // Un pallino segnala che una prova è in corso, come la spia di una registrazione.
-    const corsa = t.run && !t.run.ended;
-    if (corsa)
-        R.roundRect(
-            rect.x + pad,
-            ty + riga / 2 - 3,
-            6,
-            6,
-            3,
-            Math.floor(now / 600) % 2 ? C.red : color('#ff9c8a', 0.35)
-        );
-    if (h.left) R.text(h.left.slice(0, cols), rect.x + pad + (corsa ? 12 : 0), ty, style, C.cyan);
-    const tintaDestra = h.tempo !== null && h.tempo < 60 ? C.red : C.muted;
-    // Senza la parte di sinistra la riga di stato si appoggia al bordo sinistro, per non lasciare un vuoto.
-    if (h.left) R.text(h.right, rect.x + rect.w - pad, ty, style, tintaDestra, { align: 'right' });
-    else R.text(h.right, rect.x + pad + (corsa ? 12 : 0), ty, style, tintaDestra);
-    if (h.tempo !== null) {
-        const bx = rect.x + 1,
-            by = rect.y + testa - 2,
-            bw = rect.w - 2;
-        R.roundRect(bx, by, bw, 3, 1.5, color('#0c1c2e', 0.95));
-        R.roundRect(bx, by, Math.max(3, bw * h.quota), 3, 1.5, C.cyan);
-    }
+    cornice(v);
+    intestazione(v, t, now);
 
-    // Il referto della prova sta dentro la sua cornice, verde o ambra secondo la valutazione.
-    const esiti = shown.map((r, i) => (r.esito ? i : -1)).filter(i => i >= 0);
-    if (esiti.length) {
-        const a0 = esiti[0],
-            b0 = esiti.at(-1),
-            buono = t.report && t.report.centesimi >= 60;
-        // La cornice si chiude sopra la riga seguente, quindi il bordo non taglia il testo che viene dopo il referto.
-        R.roundRect(
-            rect.x + pad / 2,
-            y0 + a0 * riga - 5,
-            rect.w - pad,
-            (b0 - a0 + 1) * riga + 1,
-            8,
-            color(buono ? '#0b2a20' : '#2a1a10', 0.7),
-            buono ? C.lime : C.amber,
-            1
-        );
-    }
+    corniceEsito(v, shown, t);
 
     // Il quesito sullo schermo sta dentro una fascia, con una barra di colore a sinistra.
     if (fuoco) {
@@ -382,28 +533,7 @@ export function paint(
             viva: r.question === q?.id
         });
     });
-    // Le pastiglie delle lettere stanno nel margine, disegnate dopo il testo.
-    for (const s of scelte) {
-        const scelta = s.viva && answered === s.answer;
-        R.roundRect(
-            s.chipX,
-            s.chipY - 1,
-            s.chip,
-            s.chip,
-            6,
-            scelta ? C.lime : color('#13263a', s.viva ? 0.95 : 0.45),
-            s.viva && !scelta ? color('#8ab8ff', 0.5) : null,
-            1
-        );
-        R.text(
-            s.answer,
-            s.chipX + s.chip / 2,
-            s.chipY - 1 + (s.chip - riga) / 2,
-            style,
-            scelta ? color('#04121b') : s.viva ? C.pale : C.dim,
-            { align: 'center' }
-        );
-    }
+    lettereScelta(v, scelte, answered);
 
     // La barra di scorrimento (2.5.0): il cursore dice quanta parte del registro si vede e dove.
     const ms = maxScroll(rows, height),
@@ -419,16 +549,7 @@ export function paint(
         R.roundRect(tx - 1, cima, 6, alto, 3, sc ? C.cyan : color('#8ab8ff', 0.45));
         guida = { x: tx - 8, y: ty0, w: 20, h: th, cima, alto, maxScroll: ms, height, righe: rows.length };
     }
-    // Il prompt, in basso, con il cursore che lampeggia, sopra la barra di stato.
-    const by = rect.y + rect.h - pad / 2 - stato + 4;
-    const py = by - riga - 6;
-    R.roundRect(rect.x + 1, py - 3, rect.w - 2, riga + 5, 0, color('#4dffa8', 0.045));
-    R.text(PROMPT, rect.x + pad, py, style, C.lime);
-    const x1 = rect.x + pad + (PROMPT.length + 1) * ch;
-    const scritto = String(input).slice(-(cols - PROMPT.length - 2));
-    R.text(scritto, x1, py, style, C.pale);
-    // Il cursore è un rettangolo disegnato, così nessun carattere deve esistere nell'atlante per rappresentarlo.
-    if (caret) R.roundRect(x1 + scritto.length * ch + 1, py + 2, Math.max(2, ch * 0.62), riga * 0.76, 1, C.lime);
+    const { py, by } = prompt(v, input, caret);
 
     // Lontano dal fondo una pastiglia riporta alle ultime righe; dove le righe sono poche sta accanto al prompt,
     // per non coprire il testo (2.7.0).
@@ -444,79 +565,9 @@ export function paint(
         fondo = { x: fx, y: fy, w: fw, h: riga + 4 };
     }
 
-    // La barra di stato, come in un multiplexer: marchio e finestra in negativo, poi ambito, posizione e ora.
-    const b = barra(t, {
-        totale: rows.length,
-        altezza: height,
-        scroll: sc,
-        ora,
-        cols: Math.floor((rect.w - pad) / ch)
-    });
-    const bx = rect.x + 1,
-        bw = rect.w - 2,
-        bh = riga + 4;
-    R.roundRect(bx, by, bw, bh, 0, color('#0f2436', 0.98));
-    const marchio = ` ${b.marchio} `,
-        modo = ` ${b.modo} `;
-    R.roundRect(bx, by, marchio.length * ch, bh, 0, C.lime);
-    R.text(marchio, bx, by + 2, style, color('#04121b'));
-    R.roundRect(bx + marchio.length * ch, by, modo.length * ch, bh, 0, color('#1f4a66', 1));
-    R.text(modo, bx + marchio.length * ch, by + 2, style, C.pale);
-    R.text(b.sinistra, bx + (marchio.length + modo.length + 1) * ch, by + 2, style, C.muted);
-    R.text(b.destra, bx + bw - ch, by + 2, style, sc ? C.cyan : C.muted, { align: 'right' });
+    barraStato({ v, t, rows, height, sc, ora, by });
 
-    // Gli effetti del tubo catodico (2.5.0): la banda di ritraccia che scende piano, la vignettatura agli angoli e
-    // l'accensione, con lo schermo che si apre da una linea luminosa. Spenti quando il moto è disattivato.
-    if (crt && R.shadeRect) {
-        const giro = 7,
-            periodo = ((crt.fase || 0) % giro) / giro,
-            alta = 110;
-        const cy = rect.y + testa + periodo * (rect.h - testa + alta) - alta;
-        const a = Math.max(rect.y + testa, cy),
-            z = Math.min(rect.y + rect.h, cy + alta);
-        if (z > a)
-            R.shadeRect(
-                rect.x + 1,
-                a,
-                rect.w - 2,
-                z - a,
-                color('#9dffd2', 1),
-                (u, v) => {
-                    const k = (a + v * (z - a) - cy) / alta;
-                    return 0.055 * Math.sin(Math.PI * Math.max(0, Math.min(1, k))) ** 2;
-                },
-                6
-            );
-        R.shadeRect(
-            rect.x,
-            rect.y,
-            rect.w,
-            rect.h,
-            color('#000000', 1),
-            (u, v) => 0.34 * Math.max(Math.abs(u - 0.5), Math.abs(v - 0.5)) ** 3 * 8,
-            8
-        );
-        const p = crt.acceso === undefined ? 1 : accensione(now - crt.acceso);
-        if (p < 1) {
-            const centro = rect.y + rect.h / 2,
-                linea = Math.min(1, p / 0.35),
-                apre = Math.max(0, (p - 0.35) / 0.65);
-            const aperta = apre > 0 ? (rect.h / 2) * (1 - (1 - apre) ** 3) : 1;
-            R.roundRect(rect.x - 1, rect.y - 1, rect.w + 2, centro - aperta - rect.y + 1, 0, color('#010509', 1));
-            R.roundRect(
-                rect.x - 1,
-                centro + aperta,
-                rect.w + 2,
-                rect.y + rect.h - centro - aperta + 1,
-                0,
-                color('#010509', 1)
-            );
-            const lw = rect.w * (1 - (1 - linea) ** 2);
-            R.roundRect(rect.x + (rect.w - lw) / 2, centro - 1.5, lw, 3, 1.5, color('#d8ffee', 0.9 * (1 - apre * 0.8)));
-            if (apre > 0)
-                R.roundRect(rect.x, centro - aperta, rect.w, aperta * 2, 0, color('#c9ffe6', 0.22 * (1 - apre)));
-        }
-    }
+    effettoSchermo(v, crt, now);
     // 2.7.0: di quanto risalire perché un quesito più lungo dello schermo si legga dall'inizio. Vale quando il quesito è
     // l'ultima cosa scritta: la risposta a un comando resta in fondo, dove la si aspetta.
     const inizio =
@@ -559,6 +610,104 @@ export function paintFigura(R, C, color, rect, spec) {
     dipingi(R, color, spec, { x: rect.x + 10, y: rect.y + testa, w: rect.w - 20, h: rect.h - testa - 8 });
 }
 
+/** Senza una prova in corso: gli esiti più recenti e i comandi per cominciare. */
+function ultimeProve(v, y, storia) {
+    const { R, x0, style, C, riga, rect, w0, ch, color } = v;
+    R.text('ULTIME PROVE', x0, y, style, C.muted);
+    y += riga + 6;
+    if (!storia.length) {
+        R.text('nessuna prova ancora', x0, y, style, C.dim);
+        y += riga + 8;
+    }
+    for (const e of storia.slice(-6).reverse()) {
+        if (y > rect.y + rect.h - riga * 2) break;
+        const voto = String(e.centesimi).replace('.', ','),
+            tinta = e.centesimi >= 60 ? C.lime : C.amber;
+        const nome = scopeLabel(e.scope, true),
+            spazio = Math.floor(w0 / ch) - voto.length - 2;
+        R.text(nome.length > spazio ? nome.slice(0, spazio - 1) + '…' : nome, x0, y, style, C.pale);
+        R.text(voto, x0 + w0, y, style, tinta, { align: 'right' });
+        R.roundRect(x0, y + riga + 1, w0, 3, 1.5, color('#13263a', 1));
+        R.roundRect(x0, y + riga + 1, Math.max(3, (w0 * Math.min(100, e.centesimi)) / 100), 3, 1.5, tinta);
+        y += riga + 12;
+    }
+    // Sotto, i comandi che servono per muoversi nella console, come la scheda di un terminale.
+    y += 10;
+    const voci = [
+        ['SCEGLI', 'scelta delle unità'],
+        ['SIM <unità>', 'prova al volo'],
+        ['AIUTO', 'tutti i comandi'],
+        ['CORREZIONE', 'dopo la consegna'],
+        ['PDF', 'risultato stampabile'],
+        ['Inizio Fine', 'capi del registro']
+    ];
+    if (y + riga * 2 < rect.y + rect.h - riga - 10) {
+        R.roundRect(x0, y, w0, 1, 0, color('#8ab8ff', 0.18));
+        y += 10;
+        R.text('COMANDI UTILI', x0, y, style, C.muted);
+        y += riga + 4;
+        const largo = Math.max(...voci.map(v => v[0].length)) + 1;
+        for (const [c, d] of voci) {
+            if (y > rect.y + rect.h - riga * 2 - 10) break;
+            R.text(c, x0, y, style, C.cyan);
+            const spazio = Math.floor(w0 / ch) - largo;
+            R.text(d.length > spazio ? d.slice(0, spazio - 1) + '…' : d, x0 + largo * ch, y, style, C.muted);
+            y += riga + 2;
+        }
+    }
+
+    return y;
+}
+
+/** In basso: l'esito per difficoltà dopo la consegna, il tempo indicativo durante la prova. */
+function quadroFinale({ v, y, fine, finita, t, now }) {
+    const { R, x0, w0, color, style, C, riga, ch } = v;
+    if (y + 40 < fine) {
+        R.roundRect(x0, y, w0, 1, 0, color('#8ab8ff', 0.18));
+        y += 10;
+        if (finita) {
+            R.text('PER DIFFICOLTÀ', x0, y, style, C.muted);
+            y += riga + 4;
+            for (const d of t.report.difficolta) {
+                if (y + riga > fine) break;
+                const etichetta = `${parola(d.livello)} ${d.correct}/${d.total}`;
+                R.text(etichetta, x0, y, style, C.pale);
+                const bx = x0 + 13 * ch,
+                    bw = w0 - 13 * ch;
+                R.roundRect(bx, y + riga / 2 - 2, bw, 5, 2.5, color('#13263a', 1));
+                R.roundRect(
+                    bx,
+                    y + riga / 2 - 2,
+                    Math.max(4, (bw * d.correct) / Math.max(1, d.total)),
+                    5,
+                    2.5,
+                    d.correct / Math.max(1, d.total) >= 0.6 ? C.lime : C.amber
+                );
+                y += riga + 4;
+            }
+        } else {
+            const indicativo = t.run.indicativo || 0,
+                trascorsi = Math.max(0, Math.round((now - t.run.startedAt) / 1000));
+            const m = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+            R.text('TEMPO DI UN TEST VERO', x0, y, style, C.muted);
+            y += riga + 4;
+            R.roundRect(x0, y + 4, w0, 6, 3, color('#13263a', 1));
+            R.roundRect(
+                x0,
+                y + 4,
+                Math.max(4, w0 * Math.min(1, trascorsi / Math.max(1, indicativo))),
+                6,
+                3,
+                trascorsi > indicativo ? C.amber : C.cyan
+            );
+            y += 16;
+            R.text(`${m(Math.min(trascorsi, 359999))} su ${m(indicativo)} indicativi`, x0, y, style, C.dim);
+        }
+    }
+
+    return y;
+}
+
 /**
  * La mappa della prova (2.5.0), accanto al registro o sopra di esso sul telefono: il cronometro, una barra fatta di
  * un segmento per quesito, la griglia delle caselle e la legenda; a prova chiusa la valutazione al posto del
@@ -578,6 +727,8 @@ export function paintMappa(
         pad = 14;
     const x0 = rect.x + pad,
         w0 = rect.w - pad * 2;
+    // Il pannello su cui disegna ogni parte: la tela, i colori, le misure.
+    const v = { R, C, color, rect, style, ch, riga, x0, w0 };
     // Sopra il registro, sul telefono, il pannello è opaco: il testo di sotto non deve trasparire.
     R.roundRect(
         rect.x,
@@ -595,48 +746,7 @@ export function paintMappa(
         celle = [];
     let y = rect.y + 46;
     if (!elenco) {
-        R.text('ULTIME PROVE', x0, y, style, C.muted);
-        y += riga + 6;
-        if (!storia.length) {
-            R.text('nessuna prova ancora', x0, y, style, C.dim);
-            y += riga + 8;
-        }
-        for (const e of storia.slice(-6).reverse()) {
-            if (y > rect.y + rect.h - riga * 2) break;
-            const voto = String(e.centesimi).replace('.', ','),
-                tinta = e.centesimi >= 60 ? C.lime : C.amber;
-            const nome = scopeLabel(e.scope, true),
-                spazio = Math.floor(w0 / ch) - voto.length - 2;
-            R.text(nome.length > spazio ? nome.slice(0, spazio - 1) + '…' : nome, x0, y, style, C.pale);
-            R.text(voto, x0 + w0, y, style, tinta, { align: 'right' });
-            R.roundRect(x0, y + riga + 1, w0, 3, 1.5, color('#13263a', 1));
-            R.roundRect(x0, y + riga + 1, Math.max(3, (w0 * Math.min(100, e.centesimi)) / 100), 3, 1.5, tinta);
-            y += riga + 12;
-        }
-        // Sotto, i comandi che servono per muoversi nella console, come la scheda di un terminale.
-        y += 10;
-        const voci = [
-            ['SCEGLI', 'scelta delle unità'],
-            ['SIM <unità>', 'prova al volo'],
-            ['AIUTO', 'tutti i comandi'],
-            ['CORREZIONE', 'dopo la consegna'],
-            ['PDF', 'risultato stampabile'],
-            ['Inizio Fine', 'capi del registro']
-        ];
-        if (y + riga * 2 < rect.y + rect.h - riga - 10) {
-            R.roundRect(x0, y, w0, 1, 0, color('#8ab8ff', 0.18));
-            y += 10;
-            R.text('COMANDI UTILI', x0, y, style, C.muted);
-            y += riga + 4;
-            const largo = Math.max(...voci.map(v => v[0].length)) + 1;
-            for (const [c, d] of voci) {
-                if (y > rect.y + rect.h - riga * 2 - 10) break;
-                R.text(c, x0, y, style, C.cyan);
-                const spazio = Math.floor(w0 / ch) - largo;
-                R.text(d.length > spazio ? d.slice(0, spazio - 1) + '…' : d, x0 + largo * ch, y, style, C.muted);
-                y += riga + 2;
-            }
-        }
+        y = ultimeProve(v, y, storia);
         return { celle };
     }
     const c = conta(elenco),
@@ -719,48 +829,7 @@ export function paintMappa(
     // Il quadro in basso: a prova chiusa gli esiti per difficoltà, durante la prova il tempo rispetto a quello
     // indicativo di un test di ammissione.
     const fine = rect.y + rect.h - riga - 18;
-    if (y + 40 < fine) {
-        R.roundRect(x0, y, w0, 1, 0, color('#8ab8ff', 0.18));
-        y += 10;
-        if (finita) {
-            R.text('PER DIFFICOLTÀ', x0, y, style, C.muted);
-            y += riga + 4;
-            for (const d of t.report.difficolta) {
-                if (y + riga > fine) break;
-                const etichetta = `${parola(d.livello)} ${d.correct}/${d.total}`;
-                R.text(etichetta, x0, y, style, C.pale);
-                const bx = x0 + 13 * ch,
-                    bw = w0 - 13 * ch;
-                R.roundRect(bx, y + riga / 2 - 2, bw, 5, 2.5, color('#13263a', 1));
-                R.roundRect(
-                    bx,
-                    y + riga / 2 - 2,
-                    Math.max(4, (bw * d.correct) / Math.max(1, d.total)),
-                    5,
-                    2.5,
-                    d.correct / Math.max(1, d.total) >= 0.6 ? C.lime : C.amber
-                );
-                y += riga + 4;
-            }
-        } else {
-            const indicativo = t.run.indicativo || 0,
-                trascorsi = Math.max(0, Math.round((now - t.run.startedAt) / 1000));
-            const m = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
-            R.text('TEMPO DI UN TEST VERO', x0, y, style, C.muted);
-            y += riga + 4;
-            R.roundRect(x0, y + 4, w0, 6, 3, color('#13263a', 1));
-            R.roundRect(
-                x0,
-                y + 4,
-                Math.max(4, w0 * Math.min(1, trascorsi / Math.max(1, indicativo))),
-                6,
-                3,
-                trascorsi > indicativo ? C.amber : C.cyan
-            );
-            y += 16;
-            R.text(`${m(Math.min(trascorsi, 359999))} su ${m(indicativo)} indicativi`, x0, y, style, C.dim);
-        }
-    }
+    y = quadroFinale({ v, y, fine, finita, t, now });
     const consiglio = finita ? 'tocca un quesito: la sua correzione' : 'tocca un quesito per andarci';
     R.text(
         consiglio.length * ch > w0 ? consiglio.slice(0, Math.floor(w0 / ch) - 1) + '…' : consiglio,

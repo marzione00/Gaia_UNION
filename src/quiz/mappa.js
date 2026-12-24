@@ -1,6 +1,6 @@
 // La mappa della prova (2.5.0): una casella per quesito, con il suo stato, accanto al registro della console.
 // Qui si tiene soltanto il conto: il disegno sta in vista.js, così la mappa si collauda senza una tela.
-import { esito } from './terminale.js';
+import { esito } from './terminale/prova.js';
 
 /** Gli stati di una casella e come la legenda li chiama. */
 export const LEGENDA = {

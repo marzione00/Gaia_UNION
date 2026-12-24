@@ -6,7 +6,7 @@ import {
     nomeFile as nomeReferto,
     pdf as pdfReferto
 } from '../../../quiz/referto.js';
-import { say as scriviTerm } from '../../../quiz/terminale.js';
+import { say as scriviTerm } from '../../../quiz/terminale/registro.js';
 import { state } from '../../core/state.js';
 
 /**
