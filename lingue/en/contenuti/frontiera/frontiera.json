@@ -244,5 +244,9 @@
  "Una retta senza buchi": "A line without holes",
  "Il più piccolo dei maggioranti": "The smallest of the upper bounds",
  "Potenze, radici, esponenziali complessi": "Powers, roots, complex exponentials",
- "Numeri in macchina, segnali che girano": "Machine numbers, turning signals"
+ "Numeri in macchina, segnali che girano": "Machine numbers, turning signals",
+ "Avvicinarsi senza arrivare": "Drawing near without arriving",
+ "Epsilon, N e le regole del limite": "Epsilon, N and the rules of limits",
+ "Riconoscere una serie che converge": "Recognising a convergent series",
+ "Somme al lavoro": "Sums at work"
 }
