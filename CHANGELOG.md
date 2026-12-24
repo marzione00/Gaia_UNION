@@ -1,3 +1,14 @@
+# 3.6.1: il codice in ordine
+
+- Il sito fa ciò che faceva prima; cambia il modo in cui è scritto. `src/app.js`, mezzo megabyte in un file solo, è diventato la cartella `src/app/`, e ogni modulo grande è diviso per argomento: 460 moduli, ciascuno con un'intestazione che dice a che cosa serve. Nessuna funzione supera 150 righe e nessun modulo 700, tranne cinque cataloghi.
+- Si apre più in fretta: la costruzione unisce i moduli, e all'avvio il codice passa da 159 richieste e 958 kB a 20 richieste e 637 kB. Gli strumenti del browser mostrano comunque i sorgenti.
+- Un formato solo per tutto il codice e un controllo che lo fa rispettare insieme alle altre regole: `npm run lint`.
+- `npm run confronta` dimostra che un riordino lascia il sito com'era: confronta due versioni gesto per gesto, dai pulsanti alle maglie dei modelli.
+- I test sono raggruppati per argomento e leggono i moduli senza dipendere da come sono divisi. I collaudi nel browser si lanciano con `npm run collaudo`, gli indici si riscrivono con `npm run indici`.
+- Entrano nel progetto gli strumenti per scrivere le lezioni della frontiera (`tools/lezioni/`) e i sorgenti bilingui di 56 lezioni.
+- Documentazione nuova: la mappa del codice, le regole e le istruzioni per aggiungere una lezione, un laboratorio o una vista. Le altre pagine sono divise fra `docs/didattica/`, `docs/mondo/` e `docs/generati/`. Escono i rapporti delle versioni 1.x, i registri di collaudo e le immagini vecchie, che restano nella storia di git.
+- Correzioni emerse dal riordino: nei percorsi guidati di matematica il pulsante «Dispensa PDF» apriva la pagina della vecchia edizione, fino a ventiquattro pagine prima di quella giusta; nel risultato in PDF dell'edizione inglese le virgolette “ ” uscivano come « »; nella versione leggera, cambiando pagina in fretta, il compositore delle formule lavorava su una pagina già chiusa.
+
 # 3.6.0: probabilità e informazione
 
 - Il settore «Probabilità» di Numerantia è completo: sei stazioni, dal teorema di Bayes all'entropia, con ventiquattro lezioni in italiano e in inglese, 120 esercizi svolti a passi e 72 domande che spiegano ogni risposta. Il cammino è quello delle altre stazioni: l'intuizione, il formalismo, il metodo, le applicazioni.

@@ -89,14 +89,14 @@ let backdropFrames = 0;
 
 /** Whether this frame can be skipped, because a page of HTML covers the scene. The page itself is kept in step. */
 function skipsBackdrop() {
-    const open = !state.menu && !state.settings,
+    const inView = !state.menu && !state.settings,
         skip = () => ++backdropFrames % BACKDROP_EVERY > 0;
     // The search of the site (1.92.0) hides behind the menu and the settings.
     if (siteSearch?.visible) {
-        siteSearch.setVisible(open);
-        if (open && skip()) return true;
+        siteSearch.setVisible(inView);
+        if (inView && skip()) return true;
     }
-    if (!open) return false;
+    if (!inView) return false;
     if (state.scene === 'libro' && book?.visible && skip()) {
         syncBook();
         return true;

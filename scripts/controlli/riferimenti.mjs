@@ -12,7 +12,7 @@ const radice = path.resolve(import.meta.dirname, '../..'),
     COLLEGAMENTO = /\]\((?!\w+:|#)([^)\s#]+)(?:#[^)]*)?\)/g,
     COMMENTO = /\/\*[^]*?\*\/|(?<=^|\s)\/\/[^\n]*|(?<=^|\s)#[^\n]*|"""[^]*?"""/g,
     /** Un documento chiamato soltanto per nome, come «GRAFICA.md». */
-    NOME = /`([\w-]+\.(?:md|csv|log))`/g,
+    NOME = /`(?!NN-)([\w-]+\.(?:md|csv|log))`/g,
     /** Raccontano la storia del progetto, oppure sono testi generati o di altri. */
     ESCLUSI = /^(CHANGELOG\.md|docs\/generati\/|docs\/licenses\/|sources\/|content\/|lingue\/en\/|vendor\/|models\/)/;
 

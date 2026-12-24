@@ -1,6 +1,6 @@
 {
   "name": "gaia-beyond-knowledge",
-  "version": "3.6.0",
+  "version": "3.6.1",
   "private": true,
   "type": "module",
   "description": "Atlante scientifico in WebGL 2: matematica, fisica, chimica, biologia e i temi di frontiera, in italiano e in inglese",
@@ -8,7 +8,7 @@
     "start": "node scripts/serve.mjs",
     "build": "node scripts/build.mjs",
     "format": "prettier --write .",
-    "lint": "prettier --check . && eslint . && node scripts/controlli/moduli.mjs",
+    "lint": "prettier --check . && eslint . && node scripts/controlli/moduli.mjs && node scripts/controlli/riferimenti.mjs",
     "check": "node scripts/check.mjs",
     "test": "node --test --test-concurrency=2 \"tests/**/*.test.mjs\"",
     "test:applicazione": "node tools/collaudo/applicazione.mjs",

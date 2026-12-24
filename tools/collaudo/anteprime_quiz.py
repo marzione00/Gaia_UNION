@@ -1,11 +1,12 @@
-"""Schermate delle pagine dei quiz, per la revisione: finiscono in previews/."""
+"""Schermate delle pagine dei quiz, per la revisione: finiscono in qa-collaudo/quiz/."""
 
 import asyncio
 
-from comune import RADICE, URL, avvia, sito_pronto
+from comune import SCATTI, URL, avvia, sito_pronto
 from playwright.async_api import async_playwright
 
-OUT = RADICE / 'previews'
+OUT = SCATTI / 'quiz'
+OUT.mkdir(exist_ok=True)
 
 
 async def main():

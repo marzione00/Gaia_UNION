@@ -1,7 +1,7 @@
 """Immagini delle lezioni della frontiera, per guardarle prima di pubblicarle.
 
     python3 tools/lezioni/anteprima.py figure prodotto_scalare gradini     le figure, italiano e inglese affiancati
-    python3 tools/lezioni/anteprima.py lezione gauss-3 gauss-3:en:390      una lezione intera [:lingua[:larghezza]]
+    python3 tools/lezioni/anteprima.py lezione sistemi-lineari-3 sistemi-lineari-3:en:390      una lezione intera [:lingua[:larghezza]]
     python3 tools/lezioni/anteprima.py laboratorio leggi '{"legge":"poisson","m":3}'
 
 Le immagini vanno in qa-lezioni/. Le lezioni si leggono da dist/, quindi prima si esegue `npm run build`; figure e

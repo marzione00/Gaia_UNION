@@ -3,7 +3,7 @@
     python3 tools/lezioni/scrivi.py ortogonalita          le lezioni il cui nome comincia così
     python3 tools/lezioni/scrivi.py --tutte               tutte
     python3 tools/lezioni/scrivi.py --controlla           dice quali lezioni pubblicate differiscono dal sorgente
-    python3 tools/lezioni/scrivi.py --uscite gauss-3      esegue i programmi e scrive ciò che stampano
+    python3 tools/lezioni/scrivi.py --uscite sistemi-lineari-3      esegue i programmi e scrive ciò che stampano
 
 Dopo la scrittura aggiorna il registro content/frontiera/index.json e i titoli inglesi, e dice per ogni lezione quante
 parole contiene. Il formato dei sorgenti è in bilingue.py, la guida in LEGGIMI.md."""

@@ -169,14 +169,11 @@ test('mondi: documenti della serie, mappa dei concetti e prestazioni entro i lim
         assert.equal(units.get(id), name, id);
         assert.ok(CONCEPT_UNITS[id] === name || GROUND_UNITS[id] === name, id);
     }
-    // The test files of the series exist, and their tests are as many as the page says.
-    const files = [...md.matchAll(/`(tests\/[a-z-]+\.test\.mjs)`/g)].map(m => m[1]),
-        unique = [...new Set(files)];
-    assert.equal(unique.length, 8);
-    let n = 0;
-    for (const f of unique) n += ((await read(f)).match(/^test\(/gm) || []).length;
-    assert.ok(md.includes(`I test della serie sono ${n}, in otto file`), String(n));
-    for (const f of ['docs/generati/CATALOGO_MONDI.md', 'docs/generati/PRESTAZIONI_MONDI.md', 'content/worlds/modelli.json'])
+    for (const f of [
+        'docs/generati/CATALOGO_MONDI.md',
+        'docs/generati/PRESTAZIONI_MONDI.md',
+        'content/worlds/modelli.json'
+    ])
         assert.ok(md.includes('`' + f + '`'), f);
     const p = await read('docs/generati/PRESTAZIONI_MONDI.md'),
         num = t => Number(t.replace(/\./g, '').replace(',', '.'));

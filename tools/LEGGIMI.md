@@ -1,0 +1,19 @@
+# tools
+
+Strumenti che chiedono Python 3 o un browser. Il sito funziona e si costruisce senza di loro.
+
+| Cartella | Contenuto |
+|---|---|
+| `collaudo/` | Le prove nel browser. `tutto.mjs` le lancia (`npm run collaudo`), `comune.py` contiene ciò che condividono, `frontiera_parti/` le parti della più lunga |
+| `confronto/` | Il confronto fra due versioni del sito (`npm run confronta`) |
+| `lezioni/` | Scrivere, controllare e fotografare le lezioni della frontiera ([guida](lezioni/LEGGIMI.md)) |
+| `quiz/` | Le banche dei quesiti: `banche/` una per unità, `aggiunte/` i modelli arrivati dopo, in un formato breve; `banca.py` e `aggiunte.py` scrivono `content/quiz-modelli/` |
+| `figure/` | Le figure dei moduli e le larghezze dei caratteri del PDF |
+| `mondi/` | Le carte d'identità dei pianeti |
+| `risorse/` | Atlante dei glifi, pagine disegnate, mappe della NASA, superfici di Blender |
+| `libro/` | La conversione della dispensa di fisica in capitoli |
+| `aiuti/` | La pagina finta su cui l'applicazione gira in Node |
+
+Ogni programma dice in testa come si usa. Il formato di Python lo tengono `ruff format tools` e `ruff check tools` (`pyproject.toml`).
+
+Le cartelle `qa-*/` che questi strumenti creano nel progetto sono risultati provvisori: git le ignora.

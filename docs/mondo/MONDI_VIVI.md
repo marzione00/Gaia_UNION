@@ -46,7 +46,7 @@ Quali tipi di edificio ha costruito una colonia o un villaggio, il corpo dei nat
 
 ## Collaudo della serie
 
-I test della serie sono 40, in otto file elencati nella tabella delle versioni. `tests/mondi/mondi.test.mjs` ricostruisce le superfici dei 125 pianeti e controlla che l'indice e `docs/generati/CATALOGO_MONDI.md` corrispondano al codice, che ognuno dei 2868 modelli si costruisca nei due livelli di dettaglio con meno triangoli nel secondo, che ogni modello abbia un indirizzo valido del catalogo, che i documenti della serie rimandino a unità esistenti e che le misure rispettino i limiti. Il collaudo di ogni versione, con i test, i controlli delle risorse, la distribuzione servita via HTTP, i flussi applicativi, l'atlante in Chromium e le immagini delle superfici, è in `docs/QA.md`.
+I test della serie sono nei file elencati nella tabella delle versioni. `tests/mondi/mondi.test.mjs` ricostruisce le superfici dei 125 pianeti e controlla che l'indice e `docs/generati/CATALOGO_MONDI.md` corrispondano al codice, che ognuno dei 2868 modelli si costruisca nei due livelli di dettaglio con meno triangoli nel secondo, che ogni modello abbia un indirizzo valido del catalogo, che i documenti della serie rimandino a unità esistenti e che le misure rispettino i limiti.
 
 ## Prestazioni
 

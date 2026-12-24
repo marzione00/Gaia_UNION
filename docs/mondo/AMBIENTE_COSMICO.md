@@ -1,4 +1,4 @@
-# Ambiente cosmico 3D — GAIA 1.4.0
+# Ambiente cosmico 3D (1.4.0)
 
 L'intervento riguarda galassia, sistemi e dossier orbitali. Interfaccia, contenuti, texture planetarie NASA e superfici dei tre biomi restano quelli della 1.3.0.
 
@@ -39,15 +39,3 @@ Riferimenti visivi e metodologici consultati:
 - NASA / ESA / STScI, Journey Through the Orion Nebula: https://science.nasa.gov/missions/hubble/nasa-space-telescopes-provide-a-3d-journey-through-the-orion-nebula/ — riferimento per cavità, filamenti e distinzione fra osservazione e interpretazione 3D. Nessun video o fotogramma NASA usato come fondale.
 
 Scala, densità, dimensione apparente e luminosità sono accentuate per la navigazione didattica. I colori non pretendono di riprodurre la visione umana a occhio nudo. Le nebulose non ribollono in pochi secondi e le stelle nello spazio non hanno scintillio atmosferico artificiale.
-
-## Riproduzione delle verifiche e del video
-
-Con Node, Python, NumPy, Pillow e Mesa EGL disponibili:
-
-```sh
-npm test
-node tools/capture_runtime.mjs ../runtime-qa-v140
-python tools/replay_egl.py ../runtime-qa-v140
-```
-
-Per aggiungere 180 fotogrammi di rotazione (tre sequenze di 60): impostare `GAIA_VIDEO=1` nell'ambiente durante la cattura. Il replay usa i comandi reali dell'app e gli shader GLSL ES originali; il DOM è simulato. Non equivale a un test browser o a un benchmark di una GPU fisica. Il video di consegna è codificato a 20 fotogrammi al secondo, non è una misura del frame rate dell'app.

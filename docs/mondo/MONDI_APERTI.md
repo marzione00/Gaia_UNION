@@ -66,7 +66,7 @@ Dalla 1.77.0 una superficie si apre prima: ogni griglia del terreno calcola solt
 
 ## Collaudo della serie
 
-I file di test della serie sono nove, con 46 test, più le prove del terreno in streaming in `tests/mondi/terreno.test.mjs`. `tests/mondi/collaudo-mondi.test.mjs` controlla le griglie del terreno costruite nei fotogrammi seguenti, uguali a quelle costruite subito, la grafica che si adatta al dispositivo, `docs/generati/VARIETA_MONDI.md` e questa pagina.
+I test della serie sono nei file elencati nella tabella delle versioni, con le prove del terreno in streaming in `tests/mondi/terreno.test.mjs`. `tests/mondi/collaudo-mondi.test.mjs` controlla le griglie del terreno costruite nei fotogrammi seguenti, uguali a quelle costruite subito, la grafica che si adatta al dispositivo, `docs/generati/VARIETA_MONDI.md` e questa pagina.
 
 ## Limiti
 

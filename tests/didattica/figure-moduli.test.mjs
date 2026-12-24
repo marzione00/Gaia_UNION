@@ -19,7 +19,7 @@ const mie = m =>
 
 test('figure nei moduli: le scelte salvate e i calcoli danno i file che si pubblicano', () => {
     for (const t of ['figure_moduli', 'figure_matematica'])
-        execFileSync('python3', [`tools/${t}.py`, '--check'], { stdio: 'pipe' });
+        execFileSync('python3', [`tools/figure/${t}.py`, '--check'], { stdio: 'pipe' });
 });
 test('figure nei moduli: ognuna si disegna, ha una didascalia e un SVG che esiste', () => {
     let quante = 0;
@@ -44,13 +44,13 @@ test('figure nei moduli: ogni unità di matematica ne ha una', () => {
 });
 test('figure nei moduli: il percorso di un SVG porta soltanto alle figure del libro', () => {
     const html = p => parseChapter(`## A\n![Una didascalia](${p})\n`);
-    assert.equal(html('../../../libro/fig/scala.svg').images[0], '../../../libro/fig/scala.svg');
+    assert.equal(html('../../libro/fig/scala.svg').images[0], '../../libro/fig/scala.svg');
     for (const p of [
-        '../../libro/fig/a.svg',
-        '../../../../fig/a.svg',
-        '../../../libro/a.svg',
+        '../libro/fig/a.svg',
+        '../../../fig/a.svg',
+        '../../libro/a.svg',
         'https://x.it/fig/a.svg',
-        '../../../libro/a.svg'
+        '../../libro/fig/../a.svg'
     ])
         assert.equal(html(p).images.length, 0, p);
 });

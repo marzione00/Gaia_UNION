@@ -2,7 +2,8 @@
  *
  * - ogni importazione porta a un file che esiste;
  * - nessun giro di importazioni, cioè nessun modulo che finisce per importare sé stesso;
- * - nessun modulo dimenticato: tutti si raggiungono dalle pagine del sito o dai lavori in sottofondo. */
+ * - nessun modulo dimenticato: tutti si raggiungono dalle pagine del sito o dai lavori in sottofondo;
+ * - due confini: i modelli scientifici non dipendono dal sito, e l'applicazione la usa soltanto il suo ingresso. */
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -18,6 +19,12 @@ export const INGRESSI = [
     'src/scene/star-worker.js',
     'src/craft/craft-worker.js',
     'src/worlds/zone-worker.js'
+];
+
+/** Per ogni cartella, da dove si può importare (`da`) oppure chi la può importare (`chi`). */
+const CONFINI = [
+    { cartella: 'src/models/', da: /^src\/(models\/|lingua\.js$)/ },
+    { cartella: 'src/app/', chi: /^src\/app(\/|\.js$)/ }
 ];
 
 const STATICA = /^(?:import|export)\b[^'"`;]*?\bfrom\s*['"]([^'"]+)['"]|^import\s*['"]([^'"]+)['"]/gm,
@@ -71,6 +78,11 @@ export function problemi(moduli = leggiModuli(), ingressi = INGRESSI) {
     for (const [f, { tutte }] of moduli)
         for (const g of tutte)
             if (g.startsWith('src/') && !moduli.has(g)) esito.push(`${f} importa ${g}, che non esiste`);
+    for (const { cartella, da, chi } of CONFINI)
+        for (const [f, { tutte }] of moduli)
+            for (const g of tutte)
+                if ((da && f.startsWith(cartella) && !da.test(g)) || (chi && g.startsWith(cartella) && !chi.test(f)))
+                    esito.push(`${f} importa ${g}: fuori dai confini di ${cartella}`);
     const cerchio = giro(moduli);
     if (cerchio) esito.push('giro di importazioni: ' + cerchio.join(' → '));
     const raggiunti = new Set(),

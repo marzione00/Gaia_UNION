@@ -1,7 +1,7 @@
 """Le domande di comprensione senza la risposta segnata, per risolverle una seconda volta alla cieca.
 
-    python3 tools/lezioni/domande.py bayes variabili        le domande delle lezioni con quei nomi
-    python3 tools/lezioni/domande.py bayes --chiavi         le risposte, nello stesso ordine
+    python3 tools/lezioni/domande.py probabilita variabili        le domande delle lezioni con quei nomi
+    python3 tools/lezioni/domande.py probabilita --chiavi         le risposte, nello stesso ordine
 
 L'ordine delle alternative è rimescolato con un seme fisso, quindi le due uscite si corrispondono."""
 

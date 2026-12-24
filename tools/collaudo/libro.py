@@ -1,7 +1,7 @@
 """Browser check of «Il libro della galassia»: opens every chapter, waits for MathJax, loads every figure.
 
 Usage: start the local server (npm start), then
-    python3 tools/collaudo/libro.py [--url http://127.0.0.1:8000] [--shots previews/libro]
+    python3 tools/collaudo/libro.py [--url http://127.0.0.1:8000] [--shots qa-collaudo/libro]
 Reports, for every chapter, typesetting time, formulas, MathJax errors and figures that failed to load.
 Exit status 1 if any chapter has errors.
 """

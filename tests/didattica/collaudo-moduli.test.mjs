@@ -128,7 +128,7 @@ test('la pagina del programma dei moduli e la guida per il docente', () => {
     assert.ok(md.startsWith('# Il programma dei moduli didattici'));
     assert.ok(guide.startsWith('# Guida per il docente: i moduli didattici dei pianeti'));
     // Every version of the programme, with a section of docs/mondo/GRAFICA.md or its own file, and a test that exists.
-    const rows = [...md.matchAll(/^\| (1\.\d+\.0|2\.0\.0) \| .+ \| (.+) \| `(tests\/[\w-]+\.test\.mjs)` \|$/gm)];
+    const rows = [...md.matchAll(/^\| (1\.\d+\.0|2\.0\.0) \| .+ \| (.+) \| `(tests\/[\w/-]+\.test\.mjs)` \|$/gm)];
     assert.deepEqual(
         rows.map(r => r[1]),
         [
@@ -157,12 +157,12 @@ test('la pagina del programma dei moduli e la guida per il docente', () => {
         assert.ok(fs.existsSync(new URL('../../' + r[3], import.meta.url)), r[3]);
         for (const [, sec] of r[2].matchAll(/«([^»]+\(\d\.\d+\.\d\))»/g))
             assert.ok(graphics.includes('## ' + sec), sec);
-        for (const [, f] of r[2].matchAll(/`(docs\/[\w.]+)`/g))
+        for (const [, f] of r[2].matchAll(/`(docs\/[\w/.]+)`/g))
             assert.ok(fs.existsSync(new URL('../../' + f, import.meta.url)), f);
     }
     // The documents the two pages point at exist.
     for (const text of [md, guide])
-        for (const [, f] of text.matchAll(/`(docs\/[\w.]+)`/g))
+        for (const [, f] of text.matchAll(/`(docs\/[\w/.]+)`/g))
             assert.ok(fs.existsSync(new URL('../../' + f, import.meta.url)), f);
     // The numbers of the programme match the index.
     const planets = allPlanets(),

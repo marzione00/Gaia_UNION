@@ -1,10 +1,8 @@
-# Missioni didattiche 3D — ECHO-08
+# La missione ECHO-08
 
-## Ambito della consegna
+## Che cos'è
 
-Prima implementazione del percorso «Il segnale di Simbiosi», basata su GAIA 1.4.0,
-commit upstream `7e311fbef37dcf912d4e5bb0db382c122eec9ada`.
-Non completa le altre unità del catalogo e non aggiunge corsi alle discipline ancora pianificate.
+Il percorso «Il segnale di Simbiosi» è la prima missione del sito, nata con la 1.5 per l'unità Funzioni.
 
 La voce **MISSIONI** del menu, il dossier di Funzioni e il permalink
 `#/mission?unit=math-c08` aprono il nuovo percorso. Su schermi stretti il menu
@@ -85,54 +83,6 @@ campioni, formule e feedback. Frecce della camera e CENTRA evitano la necessità
 trascinare. Page Up/Down scorrono le pagine della spiegazione. La visualizzazione
 non richiede animazione continua. Non viene dichiarata una conformità WCAG certificata.
 
-## Verifiche riproducibili
+## Verifiche
 
-Con Node 22 o successivo, dalla root del progetto completo:
-
-```sh
-npm test
-npm run check
-npm run build
-npm run test:http
-npm start
-```
-
-Il controllo risorse include registro, schema, fonti, prerequisiti, corrispondenza
-con il modello e disponibilità dei glifi. Il controllo HTTP verifica anche i sette
-nuovi file runtime del modulo. La build originale copia automaticamente `src/` e
-`content/`: non richiede una rigenerazione di texture o pagine del lettore.
-
-Collaudo grafico opzionale Linux, con Python, NumPy, Pillow e Mesa/EGL:
-
-```sh
-node tools/capture_mission.mjs /tmp/gaia-mission-qa
-python tools/replay_mission_egl.py /tmp/gaia-mission-qa
-```
-
-La cattura usa le funzioni effettive del modulo e la tipografia esistente, registra
-mesh, matrici e UI e controlla i rettangoli dei pulsanti. Il replay compila gli shader
-originali. Non comprende l'intero ambiente cosmico, bloom, eventi browser o prestazioni
-su GPU fisiche e non equivale al rendering completo del sito in un browser.
-Il bundle storico `app.bundle.js` non è aggiornato: il runtime normale e la build
-usano i moduli originali. Gli strumenti storici che richiedono il bundle devono
-rigenerarlo prima del loro uso.
-
-## Esito e limiti di questa consegna
-
-56 test Node superati: 37 nuovi test del modulo e 19 regressioni originali dei file
-`core.test.mjs` e `routing.test.mjs`. Non è stata rieseguita l'intera suite storica di
-88 test: il resto non era contenuto nell'artefatto di distribuzione recuperato.
-1.513 controlli risorse superati, build riuscita, 36 verifiche HTTP superate.
-Sette viste del modulo renderizzate su EGL/OpenGL ES 3.2 Mesa senza errori GL.
-I controlli UI coprono 108 combinazioni di fasi, livelli, domande e layout; le sette
-catture comprendono 1600×1000, 1280×720 e 390×844.
-
-Il browser disponibile nell'ambiente di sviluppo non esponeva WebGL 2. Pertanto
-restano da collaudare nel browser di destinazione avvio completo, input/touch,
-rotazione, navigazione avanti/indietro, download/importazione, salvataggio dopo la
-chiusura, lettura assistita, perdita del contesto e prestazioni. Finestre inferiori
-alle dimensioni verificate richiedono un ulteriore controllo.
-
-GitHub ha rifiutato la creazione del branch con HTTP 403 «Resource not accessible
-by integration». Questa implementazione non è stata caricata nella repository,
-non esiste una pull request per essa e il sito pubblico non è stato modificato.
+`npm run check` controlla registro, schema, fonti, prerequisiti, corrispondenza con il modello e caratteri disponibili nell'atlante. `tests/didattica/mission.test.mjs` e `tests/didattica/mission-ui.test.mjs` provano le regole della missione e la disposizione di ogni fase, su più schermi.
