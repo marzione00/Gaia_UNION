@@ -32,7 +32,7 @@
   {"id":"gruppi-anelli-e-campi-finiti","titolo":"Gruppi, anelli e campi finiti","lezioni":[]},
   {"id":"grafi-e-alberi","titolo":"Grafi e alberi","lezioni":[]}]},
  {"nome":"Probabilità","stazioni":[
-  {"id":"probabilita-e-teorema-di-bayes","titolo":"Probabilità e teorema di Bayes","lezioni":[]},
+  {"id":"probabilita-e-teorema-di-bayes","titolo":"Probabilità e teorema di Bayes","lezioni":[{"id":"probabilita-e-teorema-di-bayes-1","passo":1,"titolo":"Quanto vale un indizio","file":"content/frontiera/lezioni/probabilita-e-teorema-di-bayes-1.md"},{"id":"probabilita-e-teorema-di-bayes-2","passo":2,"titolo":"Eventi, regole, indipendenza","file":"content/frontiera/lezioni/probabilita-e-teorema-di-bayes-2.md"},{"id":"probabilita-e-teorema-di-bayes-3","passo":3,"titolo":"Alberi, tabelle, rapporti","file":"content/frontiera/lezioni/probabilita-e-teorema-di-bayes-3.md"},{"id":"probabilita-e-teorema-di-bayes-4","passo":4,"titolo":"Filtri, guasti, tribunali","file":"content/frontiera/lezioni/probabilita-e-teorema-di-bayes-4.md"}]},
   {"id":"variabili-discrete","titolo":"Variabili discrete","lezioni":[]},
   {"id":"variabili-continue","titolo":"Variabili continue","lezioni":[]},
   {"id":"variabili-congiunte","titolo":"Variabili congiunte","lezioni":[]},
