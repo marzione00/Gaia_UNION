@@ -16,9 +16,7 @@ function vociPer(file, voci) {
     const testi = testiDi(file),
         letterali = new Set();
     visita(pezzi(fs.readFileSync(path.join(radice, file), 'utf8')).pezzi, t => letterali.add(t));
-    return Object.entries(voci).filter(([k]) =>
-        k.startsWith('!') ? letterali.has(k.slice(1)) : testi.has(k)
-    );
+    return Object.entries(voci).filter(([k]) => (k.startsWith('!') ? letterali.has(k.slice(1)) : testi.has(k)));
 }
 
 function scrivi(file, voci) {

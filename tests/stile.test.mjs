@@ -3,16 +3,10 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { planetGenomes, planetSpecies, planetSurface } from '../src/worlds/surface.js';
 import { colonyParams, HUB, ZONES } from '../src/worlds/settlements.js';
-import {
-    archMesh,
-    archPalette,
-    typologyOf,
-    worksMesh,
-    weather,
-    ARCH_TYPES,
-    SATURATION,
-    tame
-} from '../src/worlds/architecture.js';
+import { archMesh } from '../src/worlds/architecture.js';
+import { archPalette, typologyOf, ARCH_TYPES, SATURATION, tame } from '../src/worlds/architecture/spec.js';
+import { worksMesh } from '../src/worlds/architecture/works.js';
+import { weather } from '../src/worlds/architecture/parts.js';
 import { colonistSpec, colonistMesh, COLONIST_FIGURES, GEAR } from '../src/worlds/people.js';
 import { sorgente } from './aiuti/sorgenti.mjs';
 const read = p => readFileSync(new URL('../' + p, import.meta.url), 'utf8');

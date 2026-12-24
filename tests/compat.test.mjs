@@ -57,8 +57,16 @@ test('compat: Safari, iPhone e iPad', () => {
     assert.match(html, /#editor,#atlas-search\{font-size:16px\}/);
     assert.match(html, /#error button\{-webkit-appearance:none;appearance:none;background:#10303f/);
     // Sound after the end of a touch, pinch of the trackpad, context given back.
-    assert.ok(app.includes(/for \(const type of \['pointerdown', 'pointerup', 'touchend', 'click', 'keydown'\]\) window\.addEventListener\(type, unlockSound/));
-    assert.ok(app.includes(/canvas\.addEventListener\('gesturechange', e => \{ e\.preventDefault\(\);[^\n]*if \(!input.pinch && k > 0/));
+    assert.ok(
+        app.includes(
+            /for \(const type of \['pointerdown', 'pointerup', 'touchend', 'click', 'keydown'\]\) window\.addEventListener\(type, unlockSound/
+        )
+    );
+    assert.ok(
+        app.includes(
+            /canvas\.addEventListener\('gesturechange', e => \{ e\.preventDefault\(\);[^\n]*if \(!input.pinch && k > 0/
+        )
+    );
     assert.ok(app.includes(/addEventListener\('webglcontextrestored', \(\) => \{[^\n]*location\.reload\(\)/));
 });
 
@@ -75,11 +83,27 @@ test('dispositivi: impaginazione su tablet, telefoni e schermi di circa 1000 pix
     assert.ok(app.includes(/mobile \? h - 106 : h - 72, 'micro', C\.muted, \{ align: 'center' \}\);/));
     // The zoom of the system clear of FLY VIATOR, the bands under the header without overlaps.
     assert.ok(app.includes(/const zx=Math\.max\(w\/2-66,263\+220\+12\);/));
-    assert.ok(app.includes(/function titleFade\([^\n]*at = i => Math\.round\(y0 \+ \(y1 - y0\) \* i \/ n\);[^\n]*renderer\.rect\(0, at\(i\), renderer\.w, at\(i \+ 1\) - at\(i\)/));
+    assert.ok(
+        app.includes(
+            /function titleFade\([^\n]*at = i => Math\.round\(y0 \+ \(y1 - y0\) \* i \/ n\);[^\n]*renderer\.rect\(0, at\(i\), renderer\.w, at\(i \+ 1\) - at\(i\)/
+        )
+    );
     // Messages have a band of their own since 3.1.0: tests/fogli.test.mjs.
     // The guide opens by itself only where it covers nothing; the bottom back button in a free stretch.
-    assert.ok(app.includes(/if \(covers\) sayAfter\('H, o il pulsante TASTI in basso, apre l’elenco dei tasti di questa vista\.'\); else state\.keyGuide = true;/));
-    assert.ok(app.includes(/const from = 26 \+ \(both \? renderer\.textWidth\(lead, 'micro'\) : cw\) \+ 16, to = both \? cx - 16 : w - 12;/));
+    assert.ok(
+        app.includes(
+            /if \(covers\) sayAfter\('H, o il pulsante TASTI in basso, apre l’elenco dei tasti di questa vista\.'\); else state\.keyGuide = true;/
+        )
+    );
+    assert.ok(
+        app.includes(
+            /const from = 26 \+ \(both \? renderer\.textWidth\(lead, 'micro'\) : cw\) \+ 16, to = both \? cx - 16 : w - 12;/
+        )
+    );
     // A phone held sideways is asked to turn.
-    assert.ok(app.includes(/function sidewaysHint\(\) \{[\s\S]*?h >= 460 \|\| w <= h[\s\S]*?'Meglio in verticale: ruota il telefono'/));
+    assert.ok(
+        app.includes(
+            /function sidewaysHint\(\) \{[\s\S]*?h >= 460 \|\| w <= h[\s\S]*?'Meglio in verticale: ruota il telefono'/
+        )
+    );
 });

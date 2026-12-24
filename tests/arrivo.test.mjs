@@ -9,7 +9,7 @@ import { rareModel } from '../src/worlds/wonders.js';
 import { findModel } from '../src/worlds/finds.js';
 import { surfaceData, featureModel, landingMeshes, runJob, movable } from '../src/worlds/zone-jobs.js';
 import { ZoneFactory } from '../src/worlds/zone-factory.js';
-import { GROUND_EAGER, ZONE_ASK } from '../src/scene/world.js';
+import { GROUND_EAGER, ZONE_ASK } from '../src/scene/world/constants.js';
 import { inlineWorker, landing, arrivalRow, PLANETS, FRAMES, SLOW } from '../scripts/arrivo.mjs';
 import { sorgente } from './aiuti/sorgenti.mjs';
 const { world } = await import('../scripts/prestazioni-mondi.mjs');
@@ -243,7 +243,11 @@ test('arrivo: il World usa il worker e ottiene la stessa scena, e il documento d
     assert.deepEqual(c.w.featureBuilt, a.w.featureBuilt);
     // The World asks for the surface in the orbit of the planet, and not for the one already uploaded.
     const src = sorgente('src/scene/world.js');
-    assert.ok(src.includes(/this\.zones\?\?=new ZoneFactory\(\);if\(scene==='orbit'\)this\.prefetchPlanet\(s\.selected\);this\.zones\.pump\(\);/));
+    assert.ok(
+        src.includes(
+            /this\.zones\?\?=new ZoneFactory\(\);if\(scene==='orbit'\)this\.prefetchPlanet\(s\.selected\);this\.zones\.pump\(\);/
+        )
+    );
     const asked = [];
     b.w.zones.wantSurface = k => asked.push(k);
     b.w.prefetchPlanet(i);

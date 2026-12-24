@@ -4,11 +4,10 @@
  * low buildings under high gravity, towers under low gravity. The planets with a sea, an atmosphere of density
  * at least 0.45 and at least 15 species also have a village of a native people, round a fire, with paths to
  * the huts and to the water. Plans are deterministic: the same planet gives the same colony. */
-import { dice } from '../craft/kit.js';
+import { dice, TAU } from '../craft/kit.js';
+import { ARCH_TYPES, archPalette, archSpec, TYPOLOGIES, typologyOf } from './architecture/spec.js';
 import { buildingSpec, VILLAGE_TYPES } from './buildings.js';
-import { archSpec, archPalette, typologyOf, ARCH_TYPES, TYPOLOGIES } from './architecture.js';
-import { TAU } from '../craft/kit.js';
-import { colonistSpec, nativeSpec, COLONIST_FIGURES, GEAR } from './people.js';
+import { COLONIST_FIGURES, colonistSpec, GEAR, nativeSpec } from './people.js';
 
 export const COLONY_ID = 'l8',
     VILLAGE_ID = 'l9';

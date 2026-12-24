@@ -7,7 +7,7 @@
  * panel «Che cosa succede» (src/craft/succede.js) explains the physics with the numbers of the planet. */
 import { planetPhysics } from './planet-physics.js';
 import { planetCards } from './genome.js';
-import { boiling } from './wonders.js';
+import { boiling } from './wonders/kinds.js';
 import { seededRandom } from '../scene/systems.js';
 
 const G0 = 9.80665,

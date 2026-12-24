@@ -1,0 +1,16 @@
+{
+ "SERIE": "SERIES",
+ "Serie": "Series",
+ "Serie superata con {0} {1}. {2}": "Series passed with {0} {1}. {2}",
+ "Serie conclusa con {0} errori: per superarla ne servono al massimo {1}. Rileggi le spiegazioni delle carte e ricomincia.": "Series ended with {0} mistakes: to pass it you need at most {1}. Read the explanations of the cards again and start over.",
+ "RICOMINCIA LA SERIE": "RESTART THE SERIES",
+ "Carta {0} di {1} · errori {2}, al massimo {3}": "Card {0} of {1} · mistakes {2}, at most {3}",
+ "Categoria ": "Category ",
+ "CARTA SUCCESSIVA": "NEXT CARD",
+ "CONCLUDI LA SERIE": "FINISH THE SERIES",
+ "VERIFICA L’ORDINE": "CHECK THE ORDER",
+ "Sposta in su: ": "Move up: ",
+ "Sposta in giù: ": "Move down: ",
+ "errore": "mistake",
+ "errori": "mistakes"
+}

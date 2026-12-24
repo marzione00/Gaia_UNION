@@ -34,7 +34,7 @@ import {
     bayPoint
 } from '../src/scene/cruise.js';
 import { systemArchitecture, bodyAtTime, SYSTEM_COUNT, UNIT_COUNT } from '../src/scene/systems.js';
-import { displayRadius } from '../src/scene/world.js';
+import { displayRadius } from '../src/scene/world/constants.js';
 import { placeStations } from '../src/craft/placement.js';
 import {
     systemCraft,

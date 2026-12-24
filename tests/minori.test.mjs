@@ -20,7 +20,7 @@ import {
 import { knownPlaces, PLACE_WORDS } from '../src/worlds/travel.js';
 import { planetPhysics } from '../src/worlds/planet-physics.js';
 import { EDGE, METRE } from '../src/worlds/explorer.js';
-import { FIND_MARK, FIND_TINT, SITE_REACH } from '../src/scene/world.js';
+import { FIND_MARK, FIND_TINT, SITE_REACH } from '../src/scene/world/constants.js';
 import { cleanExplore } from '../src/store.js';
 import { findsRow } from '../scripts/minori.mjs';
 import { sorgente } from './aiuti/sorgenti.mjs';

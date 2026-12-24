@@ -20,7 +20,7 @@ import { whatHappens } from '../src/craft/succede.js';
 import { planetSurface, planetGenomes } from '../src/worlds/surface.js';
 import { prepareZone } from '../src/worlds/lander.js';
 import { cleanExplore } from '../src/store.js';
-import { jetMeshes } from '../src/scene/world.js';
+import { jetMeshes } from '../src/scene/world/meshes.js';
 import { sorgente } from './aiuti/sorgenti.mjs';
 const { world, buildCost } = await import('../scripts/prestazioni-mondi.mjs');
 // The jetpack and the quick travel between the places discovered (1.76.0).

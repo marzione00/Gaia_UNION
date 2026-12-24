@@ -15,7 +15,7 @@ import {
 import { systemArchitecture, bodyAtTime } from '../src/scene/systems.js';
 import { asteroidBelt } from '../src/scene/minor-bodies.js';
 import { sphereMesh } from '../src/renderer.js';
-import { displayRadius } from '../src/scene/world.js';
+import { displayRadius } from '../src/scene/world/constants.js';
 import { placeStations, stationPosition } from '../src/craft/placement.js';
 // Exercises on the chains of production (1.53.0): every answer recomputed here from the station, four distinct
 // options, live stores of an open system, and prose in the style of the site.

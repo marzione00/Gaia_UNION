@@ -1,6 +1,6 @@
 /** The accessible layer: the buttons and the text of the view for the keyboard and for screen readers. */
 import { docKey } from '../documents.js';
-import { followKey } from '../scene/world.js';
+import { followKey } from '../scene/world/follow.js';
 import { physicsText, planetPhysics, speciesCount } from '../worlds/planet-physics.js';
 import { atlas, education, lessons, library, readerIndex, ui, world } from './core/context.js';
 import { semantic } from './core/dom.js';

@@ -6,11 +6,11 @@ import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { planetSurface } from '../src/worlds/surface.js';
 import { prepareZone } from '../src/worlds/lander.js';
-import { BIOME } from '../src/worlds/biomes.js';
+import { BIOME } from '../src/worlds/biomes/catalogue.js';
 import { SITE_KINDS } from '../src/worlds/sites.js';
-import { RARE_KINDS } from '../src/worlds/wonders.js';
+import { RARE_KINDS } from '../src/worlds/wonders/kinds.js';
 import { FIND_KINDS } from '../src/worlds/finds.js';
-import { typologyOf } from '../src/worlds/architecture.js';
+import { typologyOf } from '../src/worlds/architecture/spec.js';
 import { EDGE, METRE } from '../src/worlds/explorer.js';
 import { PLANET_TYPES } from '../src/scene/planet-types.js';
 

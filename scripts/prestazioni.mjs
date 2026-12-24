@@ -18,7 +18,8 @@ export const SEED = 20261122;
 if (MAIN)
     Object.defineProperty(globalThis, 'crypto', { value: { getRandomValues: a => a.fill(SEED) }, configurable: true });
 
-const { World, minorBodies } = await import('../src/scene/world.js');
+const { World } = await import('../src/scene/world.js');
+const { minorBodies } = await import('../src/scene/world/meshes.js');
 const { systemArchitecture } = await import('../src/scene/systems.js');
 const { stars } = await import('../src/scene/data.js');
 const { beltRing, dustBand } = await import('../src/scene/minor-bodies.js');

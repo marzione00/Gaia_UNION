@@ -6,7 +6,9 @@
  * the density of the air and a noise that gathers them in patches; animals come in herds, pairs or flocks.
  * The square of the stations keeps the individuals placed by populate. Animals of the zone wander around the
  * place where they were set, with pauses, and flyers circle above it. */
-import { LIFE, BASE_LIFE, CHUNK, hash3 } from './biomes.js';
+import { LIFE, BASE_LIFE } from './biomes/catalogue.js';
+import { CHUNK } from './biomes/rocks.js';
+import { hash3 } from './biomes/noise.js';
 import { noiseField } from './terrain.js';
 import { FORMS } from './species.js';
 

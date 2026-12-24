@@ -19,9 +19,9 @@ import {
     DROP
 } from '../src/worlds/weather.js';
 import { planetPhysics } from '../src/worlds/planet-physics.js';
-import { boiling } from '../src/worlds/wonders.js';
+import { boiling } from '../src/worlds/wonders/kinds.js';
 import { whatHappens, GROUND_UNITS } from '../src/craft/succede.js';
-import { WEATHER_BOX, WEATHER_COUNT, WEATHER_LOOK } from '../src/scene/world.js';
+import { WEATHER_BOX, WEATHER_COUNT, WEATHER_LOOK } from '../src/scene/world/constants.js';
 import { METRE } from '../src/worlds/explorer.js';
 import { cleanExplore } from '../src/store.js';
 import { vsMesh } from '../src/scene/shaders.js';

@@ -2,7 +2,7 @@
 import { clamp } from '../../renderer.js';
 import { parentOf, zoomStep } from '../../scene/levels.js';
 import { AREAS } from '../../scene/systems.js';
-import { FOLLOW_LIMITS, FOLLOW_ZOOM } from '../../scene/world.js';
+import { FOLLOW_LIMITS, FOLLOW_ZOOM } from '../../scene/world/constants.js';
 import { atlas, frontiera, scenaFrontiera, world } from '../core/context.js';
 import { say } from '../core/messages.js';
 import { CRUISER_NAME } from '../core/names.js';

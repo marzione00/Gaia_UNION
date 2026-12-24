@@ -2,7 +2,7 @@
 import { shipOf } from '../../craft/hangar.js';
 import { CRUISE, nearest, newCruise, startDock, stepDock } from '../../scene/cruise.js';
 import { bodyAtTime } from '../../scene/systems.js';
-import { displayRadius } from '../../scene/world.js';
+import { displayRadius } from '../../scene/world/constants.js';
 import { world } from '../core/context.js';
 import { say } from '../core/messages.js';
 import { CRUISER_NAME } from '../core/names.js';

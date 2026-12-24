@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { planetSurface } from '../src/worlds/surface.js';
 import { GroundClipmap, LEVELS, CELLS, half } from '../src/worlds/clipmap.js';
-import { GROUND_EAGER, GROUND_MS } from '../src/scene/world.js';
+import { GROUND_EAGER, GROUND_MS } from '../src/scene/world/constants.js';
 import { adaptStep, startGraphics, ORDER, NAMES, WINDOW, SLOW, SKIP, SETTLE, FAST, RISE } from '../src/ui/adaptive.js';
 import { cleanState, fresh } from '../src/store.js';
 import { varietyOf, varietyRow, similarity, GRID, NEAR } from '../scripts/varieta.mjs';

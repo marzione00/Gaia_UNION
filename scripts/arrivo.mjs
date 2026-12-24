@@ -17,7 +17,7 @@ const MAIN = process.argv[1] === fileURLToPath(import.meta.url);
 const { world } = await import('./prestazioni-mondi.mjs');
 const { ZoneFactory } = await import('../src/worlds/zone-factory.js');
 const { runJob, movable } = await import('../src/worlds/zone-jobs.js');
-const { GROUND_EAGER, ZONE_ASK } = await import('../src/scene/world.js');
+const { GROUND_EAGER, ZONE_ASK } = await import('../src/scene/world/constants.js');
 
 /** Planets of the measure, one every ten, and frames drawn after each landing. */
 export const PLANETS = Object.freeze(Array.from({ length: 13 }, (_, k) => k * 10)),

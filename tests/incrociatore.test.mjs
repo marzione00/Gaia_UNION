@@ -268,5 +268,6 @@ test('incrociatore: comandi, pannello e testi nell’applicazione', () => {
         'A D e frecce, o trascina sulla vista, per virare e salire · W S motore · H guida dei tasti'
     ])
         assert.ok(part.includes(s), s);
-    for (const r of STYLE) assert.ok(!sorgente('src/scene/cruise.js').includes(r) && !sorgente('src/craft/airone.js').includes(r));
+    for (const r of STYLE)
+        assert.ok(!sorgente('src/scene/cruise.js').includes(r) && !sorgente('src/craft/airone.js').includes(r));
 });

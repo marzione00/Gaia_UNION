@@ -6,12 +6,8 @@ import { fileURLToPath } from 'node:url';
 import { planetCards } from '../src/worlds/genome.js';
 import { surfaceField } from '../src/worlds/field.js';
 import { LANDING_SITES } from '../src/worlds/landing-sites.js';
+import { BIOMES, BIOME, STYLE_BIOME, LIFE, BASE_LIFE } from '../src/worlds/biomes/catalogue.js';
 import {
-    BIOMES,
-    BIOME,
-    STYLE_BIOME,
-    LIFE,
-    BASE_LIFE,
     planetBiomes,
     conditionOf,
     biomeWeight,
@@ -19,9 +15,9 @@ import {
     BLEND,
     INNER,
     OUTER,
-    MIN_CELLS,
-    CHUNK
+    MIN_CELLS
 } from '../src/worlds/biomes.js';
+import { CHUNK } from '../src/worlds/biomes/rocks.js';
 import { planetSpecies, planetEndemics } from '../src/worlds/surface.js';
 import { FORMS, FLIGHT_DENSITY as FLIGHT } from '../src/worlds/species.js';
 import { PLANTS_MOST, GROUP_SHARE, ENDEMIC_WEIGHT } from '../src/worlds/zone-life.js';

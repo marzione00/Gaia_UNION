@@ -85,7 +85,10 @@ test('gestore: i tasti della tabella sono quelli che il codice ascolta', () => {
             if (!keys.includes('Esc') && !keys.includes('Spazio') && !keys.some(k => /^[←→↑↓+−]$/.test(k)))
                 assert.ok(id, `${place}: ${keys} senza pulsante`);
     // Space pauses the motion in the views of the map and says so.
-    assert.match(handler, /S\.paused = !state\.paused;\n\s+say\(state\.paused \? 'Moto in pausa: Spazio lo riprende\.'/);
+    assert.match(
+        handler,
+        /S\.paused = !state\.paused;\n\s+say\(state\.paused \? 'Moto in pausa: Spazio lo riprende\.'/
+    );
     // Esc and Backspace stay with the cruiser before the climb of one level, which led to the galaxy.
     assert.ok(
         handler.indexOf("(e.key === 'Escape' || e.key === 'Backspace') && state.scene === 'system' && state.cruise") <
@@ -93,7 +96,11 @@ test('gestore: i tasti della tabella sono quelli che il codice ascolta', () => {
     );
     // H opens the guide everywhere on the canvas, before the branches that keep the keys.
     assert.ok(handler.indexOf("['h', 'H', '?'].includes(e.key)") < handler.indexOf('state.flight && !e.ctrlKey'));
-    assert.ok(app.includes(/ui\.keys = !mobile && !state\.touch; const place = keyPlace\(state\); ui\.keyOf = id => buttonKey\(place, id\);/));
+    assert.ok(
+        app.includes(
+            /ui\.keys = !mobile && !state\.touch; const place = keyPlace\(state\); ui\.keyOf = id => buttonKey\(place, id\);/
+        )
+    );
     assert.ok(app.includes(/ui\.button\('key-guide', 'TASTI'/));
 });
 

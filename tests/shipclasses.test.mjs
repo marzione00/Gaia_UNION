@@ -30,7 +30,7 @@ import { FLEET, RESOURCES, Economy } from '../src/craft/economy.js';
 import { AREAS, systemArchitecture, bodyAtTime } from '../src/scene/systems.js';
 import { asteroidBelt } from '../src/scene/minor-bodies.js';
 import { sphereMesh } from '../src/renderer.js';
-import { displayRadius } from '../src/scene/world.js';
+import { displayRadius } from '../src/scene/world/constants.js';
 import { placeStations, stationPosition } from '../src/craft/placement.js';
 // Civil ship classes of the grammar (1.44.0): 40 modules, 12 hull families, 10 roles, 120 classes.
 const glyphs = JSON.parse(fs.readFileSync(new URL('../assets/glyphs.json', import.meta.url), 'utf8')).styles.body

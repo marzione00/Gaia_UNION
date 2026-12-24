@@ -9,7 +9,8 @@ import { EDGE } from '../src/worlds/explorer.js';
 import { LANDING_SITES } from '../src/worlds/landing-sites.js';
 import { planetSurface, surfaceScatter, EXTENT, GRID } from '../src/worlds/surface.js';
 import { HEADER } from '../scripts/landing-sites.mjs';
-import { World, HORIZON, GROUND_EAGER } from '../src/scene/world.js';
+import { World } from '../src/scene/world.js';
+import { HORIZON, GROUND_EAGER } from '../src/scene/world/constants.js';
 import { sorgente } from './aiuti/sorgenti.mjs';
 // Terrain of the landing surfaces (1.62.0): the piece of the planet seen from orbit around its landing site;
 // since 1.70.0 streamed around the camera in six nested grids up to the horizon, with no crack where they meet.

@@ -15,7 +15,8 @@ import { EDGE, METRE } from './explorer.js';
 import { CORE } from './field.js';
 import { planetPhysics } from './planet-physics.js';
 import { siteList, clearingOf } from './sites.js';
-import { rareList, reliefOf } from './wonders.js';
+import { rareList } from './wonders.js';
+import { reliefOf } from './wonders/relief.js';
 import { findList } from './finds.js';
 
 export const LANDER = CATALOG.find(e => e.id === 's06-6');

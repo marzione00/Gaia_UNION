@@ -16,7 +16,7 @@ import {
     MINERALS,
     marksOf
 } from '../src/worlds/finds.js';
-import { FIND_MARK } from '../src/scene/world.js';
+import { FIND_MARK } from '../src/scene/world/constants.js';
 import { EDGE, METRE } from '../src/worlds/explorer.js';
 import { PLANET_TYPES } from '../src/scene/planet-types.js';
 

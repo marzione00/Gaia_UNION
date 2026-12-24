@@ -1,6 +1,6 @@
 /** The panel of the map of the zone. */
 import { color } from '../../renderer.js';
-import { FIND_TINT, RARE_TINT, SITE_TINTS } from '../../scene/world.js';
+import { FIND_TINT, RARE_TINT, SITE_TINTS } from '../../scene/world/constants.js';
 import { C, T } from '../../ui/toolkit.js';
 import { axesOf, distanceText } from '../../worlds/compass.js';
 import { METRE } from '../../worlds/explorer.js';

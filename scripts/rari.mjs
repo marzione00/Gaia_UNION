@@ -5,9 +5,10 @@ import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { planetSurface } from '../src/worlds/surface.js';
 import { siteList } from '../src/worlds/sites.js';
-import { rareList, RARE_KINDS, RARE_GAP, RARE_INNER, MOST_RARE } from '../src/worlds/wonders.js';
+import { rareList } from '../src/worlds/wonders.js';
+import { RARE_KINDS, RARE_GAP, RARE_INNER, MOST_RARE } from '../src/worlds/wonders/kinds.js';
 import { SCAN_RANGE, SCAN_COOLDOWN, COMPASS_FIELD } from '../src/worlds/compass.js';
-import { BIOME } from '../src/worlds/biomes.js';
+import { BIOME } from '../src/worlds/biomes/catalogue.js';
 import { METRE } from '../src/worlds/explorer.js';
 import { PLANET_TYPES } from '../src/scene/planet-types.js';
 

@@ -14,7 +14,7 @@ import { plainTitle } from '../src/book/reader.js';
 import { planetSurface } from '../src/worlds/surface.js';
 import { prepareZone } from '../src/worlds/lander.js';
 import { SITE_KINDS } from '../src/worlds/sites.js';
-import { RARE_KINDS } from '../src/worlds/wonders.js';
+import { RARE_KINDS } from '../src/worlds/wonders/kinds.js';
 
 const root = new URL('../', import.meta.url),
     read = p => fs.readFileSync(new URL(p, root), 'utf8');

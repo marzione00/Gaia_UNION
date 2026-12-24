@@ -5,7 +5,7 @@ import { INSTRUMENTS } from './navigation/instruments.js';
 import { UNIT_COUNT } from './scene/systems.js';
 import { cleanSolved } from './navigation/expeditions.js';
 import { vuota as padronanzaVuota, pulisci as pulisciPadronanza } from './quiz/padronanza.js';
-import { BIOME } from './worlds/biomes.js';
+import { BIOME } from './worlds/biomes/catalogue.js';
 /** Kinds of weather of the zone (1.79.0), as in src/worlds/weather.js. */
 const WEATHER = ['sereno', 'nuvoloso', 'pioggia', 'neve', 'nebbia', 'polvere', 'cenere'];
 export const STORE_KEY = 'gaia.beyond-knowledge.v1';

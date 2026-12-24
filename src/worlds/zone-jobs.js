@@ -9,7 +9,9 @@ import { siteModel } from './sites.js';
 import { rareModel } from './wonders.js';
 import { findModel } from './finds.js';
 import { bodyMesh } from './bodyplan.js';
-import { archMesh, worksMesh, roverMesh, archPalette, typologyOf } from './architecture.js';
+import { archMesh } from './architecture.js';
+import { worksMesh, roverMesh } from './architecture/works.js';
+import { archPalette, typologyOf } from './architecture/spec.js';
 import { buildingMesh } from './buildings.js';
 import { colonistMesh, nativeMesh } from './people.js';
 

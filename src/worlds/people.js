@@ -5,9 +5,9 @@
 import { sphereMesh } from '../renderer.js';
 import { tubePath } from '../education/geometry.js';
 import { shaped } from './geometry.js';
-import { merge } from './bodyplan.js';
+import { merge } from './bodyplan/parts.js';
 import { Kit } from '../craft/kit.js';
-import { smooth, sweep } from './architecture.js';
+import { smooth, sweep } from './architecture/parts.js';
 import { Shape, curve, profile, WHITE as PALE } from './organic.js';
 
 const WHITE = [1, 1, 1, 1],

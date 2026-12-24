@@ -19,7 +19,7 @@ import { sphereTerrain } from './orbit-texture.js';
 import { styleField } from './terrain.js';
 import { planetCards } from './genome.js';
 import { LANDING_SITES } from './landing-sites.js';
-import { hash3 } from './biomes.js';
+import { hash3 } from './biomes/noise.js';
 import { dayOf, sunAt } from './ecosystem.js';
 import { seededRandom } from '../scene/systems.js';
 

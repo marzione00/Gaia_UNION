@@ -1,7 +1,7 @@
 /** A system: the list of its units, the news and what a click on the scene does. */
 import { planetProfile } from '../../../scene/assets.js';
 import { unitPlace } from '../../../scene/systems.js';
-import { followFrame } from '../../../scene/world.js';
+import { followFrame } from '../../../scene/world/follow.js';
 import { C } from '../../../ui/toolkit.js';
 import { atlas, catalogue, renderer, ui, world } from '../../core/context.js';
 import { input } from '../../core/input.js';

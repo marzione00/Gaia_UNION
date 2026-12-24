@@ -8,13 +8,12 @@ import {
     RARE_GAP,
     RARE_INNER,
     MOST_RARE,
-    rareList,
-    rareModel,
-    reliefOf,
     boiling,
     frost,
     LAVA_POWER
-} from '../src/worlds/wonders.js';
+} from '../src/worlds/wonders/kinds.js';
+import { rareList, rareModel } from '../src/worlds/wonders.js';
+import { reliefOf } from '../src/worlds/wonders/relief.js';
 import {
     axesOf,
     bearingOf,

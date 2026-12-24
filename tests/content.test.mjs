@@ -4,7 +4,7 @@ import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
-import { RESEARCH } from '../src/scene/world.js';
+import { RESEARCH } from '../src/scene/world/constants.js';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const json = p => JSON.parse(readFileSync(path.join(root, p)));
 const catalog = json('content/catalogue.json'),

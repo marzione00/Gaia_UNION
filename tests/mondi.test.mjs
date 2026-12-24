@@ -14,7 +14,7 @@ import {
 } from '../src/worlds/catalogo.js';
 import { planetSurface, planetGenomes, planetSpecies } from '../src/worlds/surface.js';
 import { colonyParams, colonySpec, villageParams, villageSpec, ROLE_COLORS } from '../src/worlds/settlements.js';
-import { ARCH_TYPES } from '../src/worlds/architecture.js';
+import { ARCH_TYPES } from '../src/worlds/architecture/spec.js';
 import { VILLAGE_TYPES } from '../src/worlds/buildings.js';
 import { CRAFT } from '../src/craft/registry.js';
 import { CONCEPT_UNITS, GROUND_UNITS } from '../src/craft/succede.js';

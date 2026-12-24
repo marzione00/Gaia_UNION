@@ -120,7 +120,11 @@ test('rotte, luce e taccuino collegati nella mappa, nella pagina dei percorsi e 
         'light:this.api.light?.()'
     ])
         assert.ok(ui.includes(s), s);
-    for (const s of ['path?.thematic?[1,.84,.46,1]', 'alongRoute(this.routeParts', 'renderer.frameStats.atlasLit=this.lit'])
+    for (const s of [
+        'path?.thematic?[1,.84,.46,1]',
+        'alongRoute(this.routeParts',
+        'renderer.frameStats.atlasLit=this.lit'
+    ])
         assert.ok(scene.includes(s), s);
     assert.ok(PAGES.some(p => p[0] === 'taccuino' && p[4].to === 'notebook'));
     assert.ok(GUIDE[0].text.includes('alone') && GUIDE[4].text.includes('in oro'));

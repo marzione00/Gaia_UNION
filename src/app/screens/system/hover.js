@@ -1,7 +1,7 @@
 /** The card of what the pointer is over. */
 import { clamp, color } from '../../../renderer.js';
 import { unitPlace } from '../../../scene/systems.js';
-import { followKey } from '../../../scene/world.js';
+import { followKey } from '../../../scene/world/follow.js';
 import { C, fmtNum } from '../../../ui/toolkit.js';
 import { catalogue, renderer, ui, world } from '../../core/context.js';
 import { canvas } from '../../core/dom.js';

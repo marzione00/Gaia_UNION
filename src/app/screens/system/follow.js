@@ -3,7 +3,7 @@ import { CRAFT_BY_ID } from '../../../craft/registry.js';
 import { whatHappens } from '../../../craft/succede.js';
 import { instrumentForRow } from '../../../navigation/instruments.js';
 import { color } from '../../../renderer.js';
-import { followFrame } from '../../../scene/world.js';
+import { followFrame } from '../../../scene/world/follow.js';
 import { C, caseLabel } from '../../../ui/toolkit.js';
 import { book, catalogue, renderer, ui, world } from '../../core/context.js';
 import { state } from '../../core/state.js';

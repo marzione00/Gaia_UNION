@@ -13,11 +13,11 @@ import {
     siteModel,
     clearingOf
 } from '../src/worlds/sites.js';
-import { chunkRocks, CHUNK } from '../src/worlds/biomes.js';
+import { chunkRocks, CHUNK } from '../src/worlds/biomes/rocks.js';
 import { planetPhysics } from '../src/worlds/planet-physics.js';
 import { CATALOG } from '../src/craft/catalog.js';
 import { EDGE, METRE } from '../src/worlds/explorer.js';
-import { ZONE_NEAR } from '../src/scene/world.js';
+import { ZONE_NEAR } from '../src/scene/world/constants.js';
 import { cleanExplore } from '../src/store.js';
 import { sorgente } from './aiuti/sorgenti.mjs';
 const { allSites, sitesMarkdown } = await import('../scripts/siti.mjs');

@@ -3,8 +3,9 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { systemArchitecture } from '../src/scene/systems.js';
 import { project } from '../src/renderer.js';
-import { World, minorBodies, basisMatrix } from '../src/scene/world.js';
-import { displayRadius } from '../src/scene/world.js';
+import { World } from '../src/scene/world.js';
+import { minorBodies, basisMatrix } from '../src/scene/world/meshes.js';
+import { displayRadius } from '../src/scene/world/constants.js';
 import {
     systemCraft,
     systemExtras,

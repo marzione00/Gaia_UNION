@@ -5,7 +5,7 @@
  * Buildings face +x, where the door is, and stand on a plinth that reaches 2.5 units under the ground, so they
  * sit level on a slope. Sizes are in the units of the surface, where a person is about 1.1 units tall. */
 import { Kit, TAU, WHITE } from '../craft/kit.js';
-import { smooth } from './architecture.js';
+import { smooth } from './architecture/parts.js';
 
 /** Types of the villages, with the Italian name used in the diary. */
 export const VILLAGE_TYPES = Object.freeze({

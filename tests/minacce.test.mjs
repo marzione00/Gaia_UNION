@@ -4,7 +4,8 @@ import fs from 'node:fs';
 import { systemArchitecture, bodyAtTime } from '../src/scene/systems.js';
 import { asteroidBelt } from '../src/scene/minor-bodies.js';
 import { sphereMesh, perspective, lookAt, mul } from '../src/renderer.js';
-import { World, displayRadius } from '../src/scene/world.js';
+import { World } from '../src/scene/world.js';
+import { displayRadius } from '../src/scene/world/constants.js';
 import {
     systemCraft,
     systemExtras,

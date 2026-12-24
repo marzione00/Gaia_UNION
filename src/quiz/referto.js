@@ -554,16 +554,14 @@ export function impagina(c, misura, P = PAGINA) {
         pagine.push({ ops: [] });
         y = alto;
         // Dalla seconda pagina una testatina ricorda di che prova si tratta.
-        pagine
-            .at(-1)
-            .ops.push({
-                t: 'testo',
-                x: P.margine,
-                y: y - 14,
-                s: `GAIA · risultato della simulazione · ${c.ambito.length > 60 ? c.ambito.slice(0, 59) + '…' : c.ambito}`,
-                f: 'piccolo',
-                c: COLORE.tenue
-            });
+        pagine.at(-1).ops.push({
+            t: 'testo',
+            x: P.margine,
+            y: y - 14,
+            s: `GAIA · risultato della simulazione · ${c.ambito.length > 60 ? c.ambito.slice(0, 59) + '…' : c.ambito}`,
+            f: 'piccolo',
+            c: COLORE.tenue
+        });
         pagine
             .at(-1)
             .ops.push({ t: 'rett', x: P.margine, y: y - 8, w: P.w - 2 * P.margine, h: 0.6, fill: COLORE.riga });

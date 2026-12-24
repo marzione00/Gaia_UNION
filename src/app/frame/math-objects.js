@@ -1,7 +1,7 @@
 /** The 3D objects drawn beside the text of the mathematics pages. */
 import { rectangleModel } from '../../models/math.js';
 import { transform } from '../../renderer.js';
-import { box } from '../../scene/world.js';
+import { box } from '../../scene/world/meshes.js';
 import { renderer, world } from '../core/context.js';
 import { state } from '../core/state.js';
 

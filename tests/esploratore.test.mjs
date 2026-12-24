@@ -22,11 +22,13 @@ import {
     lean,
     roverMatrix
 } from '../src/worlds/explorer.js';
-import { roverMesh, archPalette, typologyOf } from '../src/worlds/architecture.js';
+import { roverMesh } from '../src/worlds/architecture/works.js';
+import { archPalette, typologyOf } from '../src/worlds/architecture/spec.js';
 import { whatHappens, CONCEPT_UNITS } from '../src/craft/succede.js';
 import { cleanExplore } from '../src/store.js';
 import { planetGenomes } from '../src/worlds/surface.js';
-import { World, STATION_CLEAR } from '../src/scene/world.js';
+import { World } from '../src/scene/world.js';
+import { STATION_CLEAR } from '../src/scene/world/constants.js';
 import { sorgente } from './aiuti/sorgenti.mjs';
 const root = new URL('../', import.meta.url),
     read = p => readFile(new URL(p, root), 'utf8'),

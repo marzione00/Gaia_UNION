@@ -6,24 +6,19 @@ import { surfaceField, localWeight, CORE } from '../src/worlds/field.js';
 import { styleField, colorAt } from '../src/worlds/terrain.js';
 import { sphereTerrain } from '../src/worlds/orbit-texture.js';
 import { LANDING_SITES } from '../src/worlds/landing-sites.js';
+import { BIOMES, BIOME, STYLE_BIOME, allows } from '../src/worlds/biomes/catalogue.js';
 import {
-    BIOMES,
-    BIOME,
-    STYLE_BIOME,
     planetBiomes,
     biomesOf,
-    allows,
     conditionOf,
     biomeWeight,
-    chunkRocks,
     SPACING,
     BLEND,
     INNER,
     OUTER,
-    MIN_CELLS,
-    CHUNK,
-    CHUNK_MOST
+    MIN_CELLS
 } from '../src/worlds/biomes.js';
+import { chunkRocks, CHUNK, CHUNK_MOST } from '../src/worlds/biomes/rocks.js';
 import { planetSurface } from '../src/worlds/surface.js';
 import { EDGE } from '../src/worlds/explorer.js';
 import { cleanExplore } from '../src/store.js';

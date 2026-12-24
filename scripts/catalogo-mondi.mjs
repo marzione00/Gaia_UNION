@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { planetSurface } from '../src/worlds/surface.js';
 import { indexRecord, worldModels, worldCounts, WORLD_KINDS } from '../src/worlds/catalogo.js';
-import { TYPOLOGIES } from '../src/worlds/architecture.js';
+import { TYPOLOGIES } from '../src/worlds/architecture/spec.js';
 import { AREAS, UNIT_COUNT, indicesForSystem } from '../src/scene/layout.js';
 
 const read = p => JSON.parse(fs.readFileSync(new URL('../' + p, import.meta.url), 'utf8'));

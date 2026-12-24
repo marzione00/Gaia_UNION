@@ -3,8 +3,9 @@
  * their proportions (gravity) and the adaptations described in the exploration diary. These are
  * illustrative hypotheses, inspired by published speculation on life on other worlds, not predictions. */
 import { seededRandom } from '../scene/systems.js';
-import { bodyPlan } from './bodyplan.js';
-import { BIOME, LIFE, biomesOf } from './biomes.js';
+import { bodyPlan } from './bodyplan/plan.js';
+import { BIOME, LIFE } from './biomes/catalogue.js';
+import { biomesOf } from './biomes.js';
 
 /** Body plans. `size` is the scale of the mesh at 1 g; `count` the number of individuals on the surface. */
 export const FORMS = Object.freeze({

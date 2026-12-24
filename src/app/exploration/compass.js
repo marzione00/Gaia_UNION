@@ -1,6 +1,6 @@
 /** The strip of the compass. */
 import { color } from '../../renderer.js';
-import { FIND_TINT, RARE_TINT, SITE_TINTS } from '../../scene/world.js';
+import { FIND_TINT, RARE_TINT, SITE_TINTS } from '../../scene/world/constants.js';
 import { C, T } from '../../ui/toolkit.js';
 import {
     axesOf,

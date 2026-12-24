@@ -16,7 +16,8 @@ if (MAIN)
     Object.defineProperty(globalThis, 'crypto', { value: { getRandomValues: a => a.fill(SEED) }, configurable: true });
 
 const { counter, QUALITIES, QUALITY_NAMES } = await import('./prestazioni.mjs');
-const { World, GROUND_MS } = await import('../src/scene/world.js');
+const { World } = await import('../src/scene/world.js');
+const { GROUND_MS } = await import('../src/scene/world/constants.js');
 const { planetSurface, planetSpecies, planetGenomes } = await import('../src/worlds/surface.js');
 const { newExplorer, stepExplorer, freeSpot, jumpOf, passable, toggleRover, ROVER, METRE } =
     await import('../src/worlds/explorer.js');

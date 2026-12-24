@@ -21,7 +21,8 @@ const FORBIDDEN = [
 test('ritorno: il cambio di vista conserva l’incrociatore per le pagine e lo lascia per le viste della mappa', () => {
     const leave = app.slice(app.indexOf('function leaveView('), app.indexOf('function enterSystem('));
     assert.ok(
-        leave.indexOf('state.cruiseAway = { cruise: state.cruise, system: Number(was[1]) }') < leave.indexOf('cruise: null'),
+        leave.indexOf('state.cruiseAway = { cruise: state.cruise, system: Number(was[1]) }') <
+            leave.indexOf('cruise: null'),
         'conservato prima di essere tolto'
     );
     assert.match(leave, /!WORLD_SCENES\.includes\(state\.scene\)/);
@@ -47,7 +48,9 @@ test('ritorno: ogni pagina torna alla vista da cui è stata aperta, la nave e la
         route.indexOf('state.back.push(backEntry())') < route.indexOf('navigation.move(state, scene, extra)'),
         'prima di lasciare la vista'
     );
-    assert.ok(app.includes(/function parseHash\(\) \{[^\n]*if \(WORLD_SCENES\.includes\(p\.scene\)\) state\.back = \[\];/));
+    assert.ok(
+        app.includes(/function parseHash\(\) \{[^\n]*if \(WORLD_SCENES\.includes\(p\.scene\)\) state\.back = \[\];/)
+    );
     // What is kept: for a walk or a flight the explorer, the ship and the region; for the cruiser its own memory.
     const entry = app.slice(app.indexOf('function backEntry()'), app.indexOf('function backName('));
     for (const k of [
@@ -66,18 +69,47 @@ test('ritorno: ogni pagina torna alla vista da cui è stata aperta, la nave e la
         /if \(walk\) Object\.assign\(S, \{ explore: true, avatar: e\.avatar, lander: e\.lander, flight: e\.flight, region: e\.region/
     );
     // The ways back: the button in the top bar or in the bottom bar, Esc, Backspace, ← and the close of the book and of the library.
-    assert.ok(app.includes(/if \(pageBack\(\)\) \{ const e = state\.back\.at\(-1\); return \{ kind: 'back', scene: e\.scene, name: backName\(e\) \}; \}/));
-    assert.ok(app.includes(/function backToParent\(\) \{[^\n]*if \(pageBack\(\)\) \{ goBack\(\); return; \} if \(orbitFromCruiser\(\)\) \{[^}]*\} if \(state\.scene === 'system' && state\.cruise\) \{ if \(!state\.cruise\.shuttle\) \{ if \(moored\(\)\) leaveDock\(\); else stopCruise\(\); \} return; \}/));
-    assert.ok(app.includes(/e\.key === 'Backspace' && !state\.menu && !state\.settings && !state\.editing && \(parentOf\(state\) \|\| pageBack\(\)\)/));
+    assert.ok(
+        app.includes(
+            /if \(pageBack\(\)\) \{ const e = state\.back\.at\(-1\); return \{ kind: 'back', scene: e\.scene, name: backName\(e\) \}; \}/
+        )
+    );
+    assert.ok(
+        app.includes(
+            /function backToParent\(\) \{[^\n]*if \(pageBack\(\)\) \{ goBack\(\); return; \} if \(orbitFromCruiser\(\)\) \{[^}]*\} if \(state\.scene === 'system' && state\.cruise\) \{ if \(!state\.cruise\.shuttle\) \{ if \(moored\(\)\) leaveDock\(\); else stopCruise\(\); \} return; \}/
+        )
+    );
+    assert.ok(
+        app.includes(
+            /e\.key === 'Backspace' && !state\.menu && !state\.settings && !state\.editing && \(parentOf\(state\) \|\| pageBack\(\)\)/
+        )
+    );
     assert.ok(app.includes("ui.button('back-page', backLabel()"), 'nella barra in alto');
-    assert.ok(app.includes("ui.button('back-page', fitText('← ' + backName(state.back.at(-1))"), 'nella barra in basso');
+    assert.ok(
+        app.includes("ui.button('back-page', fitText('← ' + backName(state.back.at(-1))"),
+        'nella barra in basso'
+    );
     assert.ok(app.includes(/function leaveLibrary\(\) \{ if \(goBack\(\)\) return;/));
     assert.ok(app.includes(/onClose: \(\) => backToParent\(\)/));
-    assert.ok(app.includes(/const back = mothershipHere\(\) \? returnToCruiser : awayOrbit\(\) \? returnToCruise : null;/));
+    assert.ok(
+        app.includes(/const back = mothershipHere\(\) \? returnToCruiser : awayOrbit\(\) \? returnToCruise : null;/)
+    );
     // The orbit reached from the cruiser or by the shuttle leads back to the cruiser, which waits there.
-    assert.ok(app.includes(/function cruiseToOrbit\(\) \{[^\n]*state\.cruiseAway = \{ cruise: state\.cruise, system: state\.system, orbit: t\.index \}; state\.cruise = null;/));
-    assert.ok(app.includes(/const orbitFromCruiser = \(\) => state\.scene === 'orbit' && \(!!mothershipHere\(\) \|\| \(awayOrbit\(\) && state\.cruiseAway\.orbit === state\.selected\)\);/));
-    assert.ok(app.includes(/if \(orbitFromCruiser\(\)\) \{ if \(mothershipHere\(\)\) returnToCruiser\(\); else returnToCruise\(\); return; \}/));
+    assert.ok(
+        app.includes(
+            /function cruiseToOrbit\(\) \{[^\n]*state\.cruiseAway = \{ cruise: state\.cruise, system: state\.system, orbit: t\.index \}; state\.cruise = null;/
+        )
+    );
+    assert.ok(
+        app.includes(
+            /const orbitFromCruiser = \(\) => state\.scene === 'orbit' && \(!!mothershipHere\(\) \|\| \(awayOrbit\(\) && state\.cruiseAway\.orbit === state\.selected\)\);/
+        )
+    );
+    assert.ok(
+        app.includes(
+            /if \(orbitFromCruiser\(\)\) \{ if \(mothershipHere\(\)\) returnToCruiser\(\); else returnToCruise\(\); return; \}/
+        )
+    );
     assert.equal(buttonKey('pagina', 'back-page'), 'Esc');
     assert.equal(buttonKey('orbita', 'mothership'), 'C');
     const msgs = app.slice(app.indexOf('function resumeAway()'), app.indexOf('function resumeAway()') + 400);

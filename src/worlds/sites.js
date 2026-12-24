@@ -11,11 +11,14 @@
  * scorched, half sunk, with debris behind it (and a probe before its parachute where the air is thick enough);
  * stone circles and walls for the ruins of the native peoples. */
 import { colonyParams, colonySpec, villageParams, villageSpec } from './settlements.js';
-import { archMesh, archPalette, roverMesh } from './architecture.js';
+import { archMesh } from './architecture.js';
+import { archPalette } from './architecture/spec.js';
+import { roverMesh } from './architecture/works.js';
 import { buildingMesh } from './buildings.js';
 import { CATALOG, build as buildCraft, LOW_DETAIL } from '../craft/catalog.js';
 import { Kit } from '../craft/kit.js';
-import { BIOME, hash3 } from './biomes.js';
+import { BIOME } from './biomes/catalogue.js';
+import { hash3 } from './biomes/noise.js';
 import { EDGE, METRE } from './explorer.js';
 import { planetPhysics } from './planet-physics.js';
 import { seededRandom } from '../scene/systems.js';

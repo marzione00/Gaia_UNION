@@ -7,7 +7,9 @@
  * built surfaces; tests/mondi.test.mjs checks that the index matches the code. */
 import { planetGenomes, planetSpecies, planetEndemics } from './surface.js';
 import { bodyMesh } from './bodyplan.js';
-import { archMesh, archPalette, roverMesh, typologyOf, ARCH_TYPES, TYPOLOGIES } from './architecture.js';
+import { archMesh } from './architecture.js';
+import { archPalette, typologyOf, ARCH_TYPES, TYPOLOGIES } from './architecture/spec.js';
+import { roverMesh } from './architecture/works.js';
 import { buildingMesh, VILLAGE_TYPES } from './buildings.js';
 import { colonistMesh, colonistSpec, nativeMesh, nativeLegs, COLONIST_FIGURES, GEAR } from './people.js';
 import { colonyParams, colonySpec, villageParams, villageSpec, HUB, ROLE_COLORS } from './settlements.js';

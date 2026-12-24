@@ -1,5 +1,5 @@
 /** The research on the surface of a planet. */
-import { RESEARCH } from '../../scene/world.js';
+import { RESEARCH } from '../../scene/world/constants.js';
 import { C } from '../../ui/toolkit.js';
 import { renderer, ui, world } from '../core/context.js';
 import { state } from '../core/state.js';

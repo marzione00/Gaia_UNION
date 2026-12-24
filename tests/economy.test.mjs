@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import { AREAS, systemArchitecture, bodyAtTime } from '../src/scene/systems.js';
 import { asteroidBelt } from '../src/scene/minor-bodies.js';
 import { sphereMesh } from '../src/renderer.js';
-import { displayRadius } from '../src/scene/world.js';
+import { displayRadius } from '../src/scene/world/constants.js';
 import { systemCraft, systemExtras, systemShipExtras, EXTRAS } from '../src/craft/catalog.js';
 import { placeStations, stationPosition } from '../src/craft/placement.js';
 import { Economy, RESOURCES, RECIPES, FLEET, GROWTH, kitOf, stationReport } from '../src/craft/economy.js';

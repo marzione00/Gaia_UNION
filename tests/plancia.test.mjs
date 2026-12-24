@@ -94,6 +94,7 @@ test("plancia: schede, strumenti con icone per gruppo e visita collegati nell'ap
         !app.includes("'W A S D per camminare, Maiuscolo per correre, spazio per saltare e, tenuto, per lo zaino;")
     );
     assert.ok(
-        sorgente('src/navigation/ingresso.js').includes("'welcome-tour-' + k") && atlas.includes('this.api.tourDone?.()')
+        sorgente('src/navigation/ingresso.js').includes("'welcome-tour-' + k") &&
+            atlas.includes('this.api.tourDone?.()')
     );
 });
