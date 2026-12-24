@@ -224,5 +224,9 @@
  "Un numero deciso dal caso": "A number decided by chance",
  "Media, varianza e tre leggi": "Mean, variance and three distributions",
  "Riconoscere la legge": "Recognising the distribution",
- "Code, copie, collisioni": "Queues, copies, collisions"
+ "Code, copie, collisioni": "Queues, copies, collisions",
+ "La probabilità come area": "Probability as area",
+ "Attese e campane": "Waits and bells",
+ "Trasformare e generare": "Transforming and generating",
+ "Misure, guasti, code": "Measurements, failures, queues"
 }
