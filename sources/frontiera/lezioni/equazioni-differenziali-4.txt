@@ -1,0 +1,288 @@
+unit: equazioni-differenziali-4
+titolo: Oscillazioni, epidemie, circuiti ¦ Oscillations, epidemics, circuits
+sottotitolo: Le stesse equazioni sotto un ponte, in una radio e in una città che si ammala ¦ The same equations under a bridge, in a radio and in a city falling ill
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Rompete il passo ¦ Break step
+Nel 1831 una compagnia di soldati attraversò marciando il ponte sospeso di Broughton, vicino a Manchester. Il ponte cominciò a ondeggiare al ritmo dei passi, i soldati si divertirono ad assecondarlo, e il ponte cedette. Da allora le truppe attraversano i ponti fuori passo. Ogni spinta era troppo debole per fare danni. Come può una forza piccola, ripetuta, distruggere ciò che una forza grande e ferma non scalfisce?
+@ In 1831 a company of soldiers marched across the suspension bridge at Broughton, near Manchester. The bridge began to sway to the rhythm of the steps, the soldiers amused themselves by going along with it, and the bridge gave way. Since then troops cross bridges out of step. Every push was too weak to do damage. How can a small force, repeated, destroy what a large steady force does not scratch?
+:::
+La risposta è un'equazione che abbiamo già risolto, con una forza periodica a destra. La stessa equazione governa il circuito che sintonizza una radio e la sospensione di un'automobile. Accanto a lei metteremo un sistema di tre equazioni che descrive un'epidemia, dove nessuna formula esiste e il calcolo a passi mostra che cosa rende un contagio inarrestabile e che cosa lo spegne.
+@ The answer is an equation we have already solved, with a periodic force on the right. The same equation governs the circuit that tunes a radio and the suspension of a car. Beside it we shall put a system of three equations describing an epidemic, where no formula exists and calculation by steps shows what makes a contagion unstoppable and what puts it out.
+
+# idea
+::: idea Il ritmo conta più della forza ¦ Rhythm matters more than force
+Un oscillatore ha una frequenza sua. Spinte allo stesso ritmo arrivano sempre nel momento giusto e l'energia si accumula; a un altro ritmo una spinta su due frena. L'ampiezza smette di crescere quando l'attrito dissipa, a ogni giro, tanta energia quanta ne entra.
+@ An oscillator has a frequency of its own. Pushes at the same rhythm always arrive at the right moment and the energy accumulates; at another rhythm one push out of two brakes. The amplitude stops growing when friction dissipates, at every cycle, as much energy as comes in.
+:::
+L'altalena lo mostra. Un bambino di tre anni, spingendo al momento giusto, fa oscillare un adulto fino in alto. Un adulto che spinge a caso ottiene poco. È lo stesso setaccio incontrato con le serie di Fourier: di una forza qualunque l'oscillatore ascolta la componente vicina alla sua frequenza e ignora quasi tutto il resto.
+@ The swing shows it. A three-year-old child, pushing at the right moment, makes an adult swing up high. An adult pushing at random obtains little. It is the same sieve met with Fourier series: of any force the oscillator listens to the component close to its own frequency and ignores almost all the rest.
+Anche un'epidemia ha un numero che decide tutto. Se ogni malato ne contagia in media più di uno, il contagio cresce da solo; se ne contagia meno di uno, si spegne da solo. Il cambiamento di comportamento è netto, come quello fra oscillare e rientrare.
+@ An epidemic too has a number that decides everything. If every sick person infects on average more than one other, the contagion grows by itself; if fewer than one, it dies out by itself. The change of behaviour is sharp, like that between oscillating and returning.
+L'analogia dell'altalena ha due limiti.
+@ The analogy of the swing has two limits.
+- Un'altalena ampia rallenta: il suo periodo cresce con l'ampiezza e la risonanza si sfasa da sola. Nell'equazione lineare questo freno manca.
+@ A wide swing slows down: its period grows with the amplitude and the resonance falls out of step by itself. In the linear equation this brake is missing.
+- Chi spinge un'altalena la guarda. Un ponte e i soldati possono influenzarsi a vicenda, e allora la forza dipende dal moto: serve un modello più ricco.
+@ Whoever pushes a swing watches it. A bridge and the soldiers can influence each other, and then the force depends on the motion: a richer model is needed.
+
+# esperimento
+::: previsione Un attrito dieci volte più piccolo ¦ Ten times less friction
+Si spinge un oscillatore esattamente alla sua frequenza. Se lo smorzamento diventa dieci volte più piccolo, l'ampiezza a regime:
+@ We push an oscillator exactly at its frequency. If the damping becomes ten times smaller, the steady amplitude:
+( ) resta uguale, perché la spinta è la stessa
+@ stays the same, because the push is the same
+( ) aumenta del $10\%$
+@ increases by $10\%$
+(x) diventa dieci volte più grande
+@ becomes ten times larger
+>>> esito
+In risonanza l'ampiezza è $\tfrac F{2\gamma\omega}$: soltanto l'attrito la limita. Con $\gamma=0{,}1$ la risposta è $5$ volte quella di una spinta ferma, con $\gamma=0{,}01$ è $50$ volte. Serve però più tempo per arrivarci, circa $\tfrac1\gamma$.
+@ In resonance the amplitude is $\tfrac F{2\gamma\omega}$: only friction limits it. With $\gamma=0.1$ the response is $5$ times that of a steady push, with $\gamma=0.01$ it is $50$ times. It takes longer to get there, though, about $\tfrac1\gamma$.
+:::
+::: laboratorio pendenze
+{"vista":"oscillatore","omega":1,"gamma":0.1,"forza":1,"frequenza":0.5,"x0":0,"t":80,"scelte":[{"nome":"ω = 1","omega":1,"gamma":0.1,"forza":1,"frequenza":0.5,"x0":0,"t":80},{"nome":"ω = 1, γ = 0","omega":1,"gamma":0,"forza":1,"frequenza":0.9,"x0":0,"t":80}]}
+---
+Porta la frequenza della spinta da $0{,}5$ a $2$ e segna l'ampiezza a regime: dove sta il picco? Che cosa resta oltre $2$? Poi scegli il caso senza smorzamento e avvicinati lentamente a $1$: compaiono dei gonfiori periodici. Che cosa succede alla loro durata?
+@ Take the frequency of the push from $0.5$ to $2$ and note the steady amplitude: where is the peak? What remains beyond $2$? Then choose the undamped case and approach $1$ slowly: periodic swellings appear. What happens to their duration?
+:::
+Sotto la risonanza l'oscillatore segue la spinta, sopra si muove appena: è il principio delle sospensioni, che isolano dalle vibrazioni rapide. Senza attrito, le due frequenze vicine si sommano e si annullano a turno; sono i **battimenti**, che chi accorda una chitarra ascolta per sapere quando due corde coincidono. A $\Omega=\omega$ la durata del gonfiore diventa infinita, e l'ampiezza cresce senza fine.
+@ Below resonance the oscillator follows the push, above it barely moves: it is the principle of suspensions, which isolate from rapid vibrations. Without friction, the two nearby frequencies add and cancel in turn; these are **beats**, which whoever tunes a guitar listens to in order to know when two strings coincide. At $\Omega=\omega$ the duration of the swelling becomes infinite, and the amplitude grows without end.
+
+# formalismo
+::: legge Risposta di un oscillatore forzato ¦ Response of a forced oscillator
+Per $x''+2\gamma x'+\omega^2x=F\cos\Omega t$, passato il transitorio che cala come $e^{-\gamma t}$, il moto è $A\cos(\Omega t-\varphi)$ con
+@ For $x''+2\gamma x'+\omega^2x=F\cos\Omega t$, once the transient that falls like $e^{-\gamma t}$ has passed, the motion is $A\cos(\Omega t-\varphi)$ with
+$$A=\frac F{\sqrt{(\omega^2-\Omega^2)^2+4\gamma^2\Omega^2}}.$$
+:::
+La frequenza della risposta è quella della spinta, sempre. L'oscillatore decide quanto rispondere e con quale ritardo. In un circuito con induttanza $L$, resistenza $R$ e capacità $C$ la carica obbedisce alla stessa equazione, con $\omega=\tfrac1{\sqrt{LC}}$ e $2\gamma=\tfrac RL$: girare la manopola della radio cambia $C$ e porta la risonanza sulla stazione scelta.
+@ The frequency of the response is always that of the push. The oscillator decides how much to respond and with what delay. In a circuit with inductance $L$, resistance $R$ and capacitance $C$ the charge obeys the same equation, with $\omega=\tfrac1{\sqrt{LC}}$ and $2\gamma=\tfrac RL$: turning the knob of the radio changes $C$ and brings the resonance onto the chosen station.
+::: definizione Il modello SIR ¦ The SIR model
+Una popolazione si divide in frazioni: $S$ chi può ammalarsi, $I$ chi è contagioso, $R$ chi è guarito e immune. Con contagio $\beta$ e guarigione $g$:
+@ A population is divided into fractions: $S$ those who can fall ill, $I$ those who are contagious, $R$ those who have recovered and are immune. With contagion $\beta$ and recovery $g$:
+$$S'=-\beta SI,\qquad I'=\beta SI-gI,\qquad R'=gI.$$
+Il **numero di riproduzione** è $R_0=\tfrac\beta g$: quante persone contagia un malato in una popolazione tutta suscettibile.
+@ The **reproduction number** is $R_0=\tfrac\beta g$: how many people a sick person infects in a population that is all susceptible.
+:::
+::: lettura Una soglia che ferma la crescita ¦ A threshold that stops the growth
+{{fig:epidemia}}
+---
+$$I'=g\,I\,(R_0\,\parte{s}{S}-1)\qquad\parte{p}{S=\frac1{R_0}}\qquad\parte{i}{I}\qquad\parte{r}{R}$$
+[s] $S$ : i suscettibili calano per tutta l'epidemia
+@ the susceptible fall throughout the epidemic
+[i] $I$ : i contagiosi crescono finché $S$ è sopra la soglia
+@ the contagious grow as long as $S$ is above the threshold
+[p] $S=\tfrac1{R_0}$ : la soglia: in quell'istante $I$ tocca il massimo
+@ the threshold: at that instant $I$ reaches its maximum
+[r] $R$ : chi è passato per la malattia: si ferma prima di tutti
+@ those who have gone through the illness: it stops short of everyone
+:::
+Tutto si legge nella seconda equazione. $I$ cresce se $R_0S>1$. All'inizio $S\approx1$, quindi serve $R_0>1$ perché l'epidemia parta. Quando $S$ scende sotto $\tfrac1{R_0}$ il contagio cala, anche se nessuno interviene. Se una frazione $1-\tfrac1{R_0}$ della popolazione è già immune, l'epidemia si spegne sul nascere: è l'**immunità di gruppo**, che per $R_0=3$ chiede due terzi, per il morbillo, con $R_0$ attorno a $15$, oltre il $93\%$.
+@ Everything is read in the second equation. $I$ grows if $R_0S>1$. At the start $S\approx1$, so $R_0>1$ is needed for the epidemic to start. When $S$ falls below $\tfrac1{R_0}$ the contagion declines, even if nobody intervenes. If a fraction $1-\tfrac1{R_0}$ of the population is already immune, the epidemic dies at birth: it is **herd immunity**, which for $R_0=3$ asks for two thirds, for measles, with $R_0$ around $15$, more than $93\%$.
+| $R_0$ | Picco dei contagiosi | Chi si ammala in tutto |
+@ | $R_0$ | Peak of the contagious | Who falls ill in all |
+|---|---|---|
+| $1{,}5$ | $6\%$ | $58\%$ |
+@ | $1.5$ | $6\%$ | $58\%$ |
+| $2$ | $15\%$ | $80\%$ |
+@ | $2$ | $15\%$ | $80\%$ |
+| $3$ | $30\%$ | $94\%$ |
+@ | $3$ | $30\%$ | $94\%$ |
+Questi numeri descrivono il modello, che suppone una popolazione rimescolata, senza cambi di comportamento. Una città vera ha famiglie, scuole, prudenza: il modello serve a capire il meccanismo e a confrontare interventi, e per prevedere servono dati e versioni più ricche.
+@ These numbers describe the model, which supposes a well-mixed population, without changes of behaviour. A real city has families, schools, caution: the model serves to understand the mechanism and to compare interventions, and to forecast we need data and richer versions.
+::: approfondimento Che cosa abbatté davvero il ponte di Tacoma ¦ What really brought down the Tacoma bridge
+Il 7 novembre 1940 il ponte di Tacoma, nello stato di Washington, si torse per più di un'ora sotto un vento costante di circa $65$ chilometri all'ora e crollò. Molti libri lo citano come esempio di risonanza forzata, con il vento nel ruolo dei soldati. Le analisi successive raccontano una storia diversa: il vento era costante, privo di un ritmo proprio, ed era il ponte stesso, torcendosi, a modificare il flusso d'aria e a ricavarne energia. Nell'equazione è come se lo smorzamento $\gamma$ diventasse negativo oltre una certa velocità del vento: la soluzione contiene $e^{|\gamma|t}$ e cresce da sola. Si chiama instabilità aeroelastica, e da allora i ponti si provano in galleria del vento. Due equazioni simili possono avere cause e rimedi differenti.
+@ On 7 November 1940 the Tacoma bridge, in the state of Washington, twisted for more than an hour under a steady wind of about $65$ kilometres per hour and collapsed. Many books cite it as an example of forced resonance, with the wind in the role of the soldiers. Later analyses tell a different story: the wind was steady, without a rhythm of its own, and it was the bridge itself, by twisting, that changed the air flow and drew energy from it. In the equation it is as if the damping $\gamma$ became negative beyond a certain wind speed: the solution contains $e^{|\gamma|t}$ and grows by itself. It is called aeroelastic instability, and since then bridges are tested in wind tunnels. Two similar equations can have different causes and remedies.
+:::
+
+# dimostrazione
+**L'ampiezza a regime.** Conviene passare ai numeri complessi: $F\cos\Omega t$ è la parte reale di $Fe^{i\Omega t}$. Si prova $x=ze^{i\Omega t}$: ogni derivata moltiplica per $i\Omega$, e resta $z(-\Omega^2+2i\gamma\Omega+\omega^2)=F$. Il modulo di $z$ è l'ampiezza:
+@ **The steady amplitude.** It pays to move to complex numbers: $F\cos\Omega t$ is the real part of $Fe^{i\Omega t}$. Try $x=ze^{i\Omega t}$: every derivative multiplies by $i\Omega$, and there remains $z(-\Omega^2+2i\gamma\Omega+\omega^2)=F$. The modulus of $z$ is the amplitude:
+$$|z|=\frac F{|(\omega^2-\Omega^2)+2i\gamma\Omega|}=\frac F{\sqrt{(\omega^2-\Omega^2)^2+4\gamma^2\Omega^2}}.\qquad\square$$
+**Quanti si ammalano.** Dividendo la prima equazione per la terza si ha $\tfrac{dS}{dR}=-R_0S$, quindi $S=S(0)\,e^{-R_0R}$, partendo da $R=0$. Alla fine $I=0$ e $S=1-R$: con $S(0)\approx1$ il totale $r$ dei malati soddisfa $1-r=e^{-R_0r}$. Per $R_0>1$ la soluzione è compresa fra $0$ e $1$, estremi esclusi: qualcuno resta sempre fuori. $\square$
+@ **How many fall ill.** Dividing the first equation by the third we have $\tfrac{dS}{dR}=-R_0S$, hence $S=S(0)\,e^{-R_0R}$, starting from $R=0$. At the end $I=0$ and $S=1-R$: with $S(0)\approx1$ the total $r$ of the sick satisfies $1-r=e^{-R_0r}$. For $R_0>1$ the solution lies between $0$ and $1$, ends excluded: someone always stays out. $\square$
+
+# esempi
+::: esempio La strada sconnessa ¦ The bumpy road
+Ogni ruota di un'automobile porta $400$ kg su una molla da $40\,000$ N/m. La strada ha una gobba ogni $5$ metri. A quale velocità il viaggio è peggiore?
+@ Each wheel of a car carries $400$ kg on a spring of $40\,000$ N/m. The road has a bump every $5$ metres. At which speed is the ride worst?
+**La frequenza propria.** $\omega=\sqrt{\tfrac km}=\sqrt{100}=10$ rad/s, cioè $1{,}6$ oscillazioni al secondo.
+@ **The natural frequency.** $\omega=\sqrt{\tfrac km}=\sqrt{100}=10$ rad/s, that is $1.6$ oscillations per second.
+**La risonanza.** Le gobbe arrivano $\tfrac v5$ volte al secondo: $v=5\cdot1{,}59=8$ m/s, circa $29$ km/h.
+@ **The resonance.** The bumps arrive $\tfrac v5$ times per second: $v=5\cdot1.59=8$ m/s, about $29$ km/h.
+**Il rimedio.** Gli ammortizzatori alzano $\gamma$ e abbassano il picco. Superata la velocità critica le ruote seguono le gobbe e la carrozzeria quasi le ignora. Sulle piste dei deserti chi guida sa che conviene andare più forte.
+@ **The remedy.** The dampers raise $\gamma$ and lower the peak. Beyond the critical speed the wheels follow the bumps and the body almost ignores them. On desert tracks drivers know that it pays to go faster.
+:::
+::: esempio Quanti vaccini servono ¦ How many vaccines are needed
+Una malattia ha $R_0=3$, e i malati restano contagiosi in media $10$ giorni. Che cosa cambia vaccinando metà della popolazione?
+@ A disease has $R_0=3$, and the sick remain contagious for $10$ days on average. What changes if half the population is vaccinated?
+**I parametri.** $g=0{,}1$ al giorno, $\beta=0{,}3$ al giorno.
+@ **The parameters.** $g=0.1$ per day, $\beta=0.3$ per day.
+**Il nuovo inizio.** $S(0)=0{,}5$: ogni malato contagia all'inizio $3\cdot0{,}5=1{,}5$ persone. L'epidemia parte ancora, più lenta.
+@ **The new start.** $S(0)=0.5$: every sick person infects at the start $3\cdot0.5=1.5$ people. The epidemic still starts, more slowly.
+**I numeri.** Il calcolo a passi dà un picco del $3\%$ invece del $30\%$, e in tutto il $29\%$ di malati invece del $94\%$: anche chi è senza vaccino ne ha tratto vantaggio. Sopra i due terzi di vaccinati il contagio si spegne subito.
+@ **The numbers.** Calculation by steps gives a peak of $3\%$ instead of $30\%$, and in all $29\%$ sick instead of $94\%$: those without the vaccine have benefited too. Above two thirds vaccinated the contagion dies out at once.
+:::
+Il programma risolve il modello con Runge e Kutta e riproduce questi confronti.
+@ The program solves the model with Runge and Kutta and reproduces these comparisons.
+```python Tre versioni della stessa epidemia ¦ Three versions of the same epidemic
+g, h = 0.1, 0.1
+
+def ⟦derivate¦derivatives⟧(S, I, R0):
+    ⟦contagi¦infections⟧ = R0 * g * S * I
+    return -⟦contagi¦infections⟧, ⟦contagi¦infections⟧ - g * I
+
+def ⟦epidemia¦epidemic⟧(R0, ⟦vaccinati¦vaccinated⟧=0.0):
+    I, ⟦giorno¦day⟧, ⟦picco¦peak⟧, ⟦quando¦when⟧ = 0.001, 0.0, 0.0, 0.0
+    S = ⟦inizio¦start⟧ = 1 - I - ⟦vaccinati¦vaccinated⟧
+    while I > 1e-6:
+        a, b = ⟦derivate¦derivatives⟧(S, I, R0)
+        c, d = ⟦derivate¦derivatives⟧(S + h / 2 * a, I + h / 2 * b, R0)
+        e, f = ⟦derivate¦derivatives⟧(S + h / 2 * c, I + h / 2 * d, R0)
+        p, q = ⟦derivate¦derivatives⟧(S + h * e, I + h * f, R0)
+        S += h / 6 * (a + 2 * c + 2 * e + p)
+        I += h / 6 * (b + 2 * d + 2 * f + q)
+        ⟦giorno¦day⟧ += h
+        if I > ⟦picco¦peak⟧:
+            ⟦picco¦peak⟧, ⟦quando¦when⟧ = I, ⟦giorno¦day⟧
+    return ⟦picco¦peak⟧, ⟦quando¦when⟧, ⟦inizio¦start⟧ - S
+
+for R0, v in ((3, 0), (1.5, 0), (3, 0.5), (3, 0.7)):
+    ⟦picco¦peak⟧, ⟦quando¦when⟧, ⟦totale¦total⟧ = ⟦epidemia¦epidemic⟧(R0, v)
+    print(f"R0 = {R0:3}, ⟦vaccinati¦vaccinated⟧ {v:4.0%}: ⟦picco¦peak⟧ {⟦picco¦peak⟧:5.1%} "
+          f"⟦al giorno¦on day⟧ {⟦quando¦when⟧:3.0f}, ⟦in tutto¦in all⟧ {⟦totale¦total⟧:5.1%}")
+>>> uscita
+⟦R0 =   3, vaccinati   0%: picco 30.1% al giorno  38, in tutto 94.0%¦R0 =   3, vaccinated   0%: peak 30.1% on day  38, in all 94.0%⟧
+⟦R0 = 1.5, vaccinati   0%: picco  6.4% al giorno 114, in tutto 58.3%¦R0 = 1.5, vaccinated   0%: peak  6.4% on day 114, in all 58.3%⟧
+⟦R0 =   3, vaccinati  50%: picco  3.2% al giorno 100, in tutto 29.2%¦R0 =   3, vaccinated  50%: peak  3.2% on day 100, in all 29.2%⟧
+⟦R0 =   3, vaccinati  70%: picco  0.1% al giorno   0, in tutto  0.8%¦R0 =   3, vaccinated  70%: peak  0.1% on day   0, in all  0.8%⟧
+```
+Dimezzare i contatti e vaccinare metà delle persone rallentano il contagio allo stesso modo; il secondo protegge in modo stabile, e le persone che si ammalano sono la metà.
+@ Halving the contacts and vaccinating half the people slow the contagion in the same way; the second protects in a lasting manner, and the people who fall ill are half as many.
+
+# errori
+::: errore Confondere la frequenza della spinta con quella propria ¦ Confusing the frequency of the push with the natural one
+A regime l'oscillatore vibra con la frequenza della spinta. La sua frequenza propria si sente soltanto nel transitorio iniziale, che poi si spegne.
+@ In the steady state the oscillator vibrates with the frequency of the push. Its natural frequency is heard only in the initial transient, which then dies out.
+:::
+::: errore Prolungare una crescita esponenziale ¦ Extending an exponential growth
+All'inizio di un'epidemia $I$ cresce come $e^{(\beta-g)t}$. Estrapolando si supera in poche settimane il numero degli abitanti. La crescita rallenta appena $S$ comincia a calare.
+@ At the start of an epidemic $I$ grows like $e^{(\beta-g)t}$. Extrapolating we exceed within a few weeks the number of inhabitants. The growth slows as soon as $S$ begins to fall.
+:::
+::: errore Prendere il picco per la fine ¦ Taking the peak for the end
+Al picco $S=\tfrac1{R_0}$ e i contagiosi sono al massimo: da lì calano, e intanto continuano a contagiare. Con $R_0=3$ al picco si è ammalato circa il $67\%$, alla fine il $94\%$.
+@ At the peak $S=\tfrac1{R_0}$ and the contagious are at their maximum: from there they decline, and meanwhile they keep infecting. With $R_0=3$ at the peak about $67\%$ have fallen ill, at the end $94\%$.
+:::
+
+# esercizi
+::: esercizio Sintonizzare una stazione ¦ Tuning a station [base]
+Un circuito ha $L=0{,}1\ \mu$H. Quale capacità lo mette in risonanza a $100$ MHz?
+@ A circuit has $L=0.1\ \mu$H. Which capacitance puts it in resonance at $100$ MHz?
+>>> soluzione
+**La formula.** $\omega=2\pi f=\tfrac1{\sqrt{LC}}$, quindi $C=\tfrac1{(2\pi f)^2L}$.
+@ **The formula.** $\omega=2\pi f=\tfrac1{\sqrt{LC}}$, hence $C=\tfrac1{(2\pi f)^2L}$.
+---
+**Il numero.** $\tfrac1{(6{,}28\cdot10^8)^2\cdot10^{-7}}=2{,}5\cdot10^{-11}$ F, cioè $25$ picofarad.
+@ **The number.** $\tfrac1{(6.28\cdot10^8)^2\cdot10^{-7}}=2.5\cdot10^{-11}$ F, that is $25$ picofarads.
+:::
+::: esercizio Quanto si amplifica ¦ How much is amplified [base]
+Con $\omega=1$, $\gamma=0{,}05$ e $F=1$ calcola l'ampiezza per $\Omega=0{,}5$, $1$ e $2$.
+@ With $\omega=1$, $\gamma=0.05$ and $F=1$ calculate the amplitude for $\Omega=0.5$, $1$ and $2$.
+>>> soluzione
+**Sotto la risonanza.** $\tfrac1{\sqrt{0{,}75^2+0{,}05^2}}=1{,}33$.
+@ **Below resonance.** $\tfrac1{\sqrt{0.75^2+0.05^2}}=1.33$.
+---
+**In risonanza.** $\tfrac1{2\cdot0{,}05}=10$.
+@ **In resonance.** $\tfrac1{2\cdot0.05}=10$.
+---
+**Sopra.** $\tfrac1{\sqrt{9+0{,}04}}=0{,}33$: l'oscillatore si muove un terzo di quanto farebbe con una spinta ferma.
+@ **Above.** $\tfrac1{\sqrt{9+0.04}}=0.33$: the oscillator moves a third of what it would do with a steady push.
+:::
+::: esercizio La soglia di gruppo ¦ The herd threshold [medio]
+Una malattia si diffonde con $R_0=5$ e un vaccino efficace nel $90\%$ dei casi. Quale parte della popolazione va vaccinata perché il contagio non parta?
+@ A disease spreads with $R_0=5$ and a vaccine is effective in $90\%$ of cases. What part of the population must be vaccinated for the contagion not to start?
+>>> soluzione
+**Gli immuni necessari.** $1-\tfrac15=80\%$.
+@ **The immune needed.** $1-\tfrac15=80\%$.
+---
+**I vaccinati.** $0{,}9\,v=0{,}8$, quindi $v=89\%$. Con un vaccino efficace al $75\%$ servirebbe più del $100\%$: da solo sarebbe insufficiente.
+@ **The vaccinated.** $0.9\,v=0.8$, hence $v=89\%$. With a vaccine effective at $75\%$ more than $100\%$ would be needed: alone it would be insufficient.
+:::
+::: esercizio I battimenti ¦ The beats [medio]
+Senza attrito, $x''+\omega^2x=F\cos\Omega t$ con $x(0)=x'(0)=0$ e $\Omega\neq\omega$. Trova $x(t)$ e scrivila come prodotto di due seni.
+@ Without friction, $x''+\omega^2x=F\cos\Omega t$ with $x(0)=x'(0)=0$ and $\Omega\neq\omega$. Find $x(t)$ and write it as a product of two sines.
+>>> soluzione
+**La soluzione.** Particolare $\tfrac F{\omega^2-\Omega^2}\cos\Omega t$; con le condizioni, $x=\tfrac F{\omega^2-\Omega^2}(\cos\Omega t-\cos\omega t)$.
+@ **The solution.** Particular $\tfrac F{\omega^2-\Omega^2}\cos\Omega t$; with the conditions, $x=\tfrac F{\omega^2-\Omega^2}(\cos\Omega t-\cos\omega t)$.
+---
+**Il prodotto.** $x=\tfrac{2F}{\omega^2-\Omega^2}\sin\tfrac{(\omega-\Omega)t}2\,\sin\tfrac{(\omega+\Omega)t}2$.
+@ **The product.** $x=\tfrac{2F}{\omega^2-\Omega^2}\sin\tfrac{(\omega-\Omega)t}2\,\sin\tfrac{(\omega+\Omega)t}2$.
+---
+**La lettura.** Il secondo seno è l'oscillazione rapida, il primo un involucro lento, di durata $\tfrac{2\pi}{|\omega-\Omega|}$. Per $\Omega\to\omega$ il prodotto tende a $\tfrac{Ft}{2\omega}\sin\omega t$: la crescita lineare della risonanza.
+@ **The reading.** The second sine is the rapid oscillation, the first a slow envelope, of duration $\tfrac{2\pi}{|\omega-\Omega|}$. For $\Omega\to\omega$ the product tends to $\tfrac{Ft}{2\omega}\sin\omega t$: the linear growth of resonance.
+:::
+::: esercizio Prede e predatori ¦ Prey and predators [avanzato]
+$x'=x-0{,}1xy$, $y'=0{,}075xy-1{,}5y$ descrivono lepri e linci. Trova l'equilibrio e linearizza vicino a esso. Che moto prevedi?
+@ $x'=x-0.1xy$, $y'=0.075xy-1.5y$ describe hares and lynxes. Find the equilibrium and linearise near it. What motion do you predict?
+>>> soluzione
+**L'equilibrio.** $1-0{,}1y=0$ e $0{,}075x-1{,}5=0$: $y=10$, $x=20$.
+@ **The equilibrium.** $1-0.1y=0$ and $0.075x-1.5=0$: $y=10$, $x=20$.
+---
+**Gli scarti.** Con $x=20+u$, $y=10+w$ e trascurando i prodotti: $u'=-2w$, $w'=0{,}75u$.
+@ **The deviations.** With $x=20+u$, $y=10+w$ and neglecting the products: $u'=-2w$, $w'=0.75u$.
+---
+**Il moto.** $u''=-1{,}5u$: un'oscillazione con periodo $\tfrac{2\pi}{\sqrt{1{,}5}}=5{,}1$. Le linci seguono le lepri con un quarto di periodo di ritardo, e nessuna delle due specie si stabilizza.
+@ **The motion.** $u''=-1.5u$: an oscillation with period $\tfrac{2\pi}{\sqrt{1.5}}=5.1$. The lynxes follow the hares with a delay of a quarter of a period, and neither species settles.
+:::
+
+# domande
+::: domanda Abbassare il picco ¦ Lowering the peak
+Un macchinario vibra molto perché lavora alla frequenza propria del pavimento. Quale intervento è inutile?
+@ A machine vibrates a lot because it works at the natural frequency of the floor. Which intervention is useless?
+( ) Cambiare la velocità di rotazione. | Allontana la spinta dalla risonanza, e aiuta.
+@ Changing the speed of rotation. | It moves the push away from resonance, and helps.
+( ) Aggiungere ammortizzatori. | Alza $\gamma$, che in risonanza è l'unico limite all'ampiezza.
+@ Adding dampers. | It raises $\gamma$, which in resonance is the only limit on the amplitude.
+(x) Aspettare che il transitorio finisca. | Il transitorio passa, e ciò che resta è proprio l'oscillazione ampia.
+@ Waiting for the transient to end. | The transient passes, and what remains is precisely the wide oscillation.
+:::
+::: domanda Il picco di un'epidemia ¦ The peak of an epidemic
+In un modello SIR con $R_0=4$, quale frazione è ancora suscettibile nel giorno in cui i contagiosi sono al massimo?
+@ In a SIR model with $R_0=4$, what fraction is still susceptible on the day when the contagious are at their maximum?
+(x) Un quarto. | $I'=0$ quando $R_0S=1$.
+@ One quarter. | $I'=0$ when $R_0S=1$.
+( ) Metà. | Varrebbe per $R_0=2$.
+@ Half. | That would hold for $R_0=2$.
+( ) Quasi zero. | Così basso $S$ arriva, semmai, alla fine.
+@ Almost zero. | $S$ gets that low, if ever, at the end.
+:::
+::: domanda La stessa equazione ¦ The same equation
+In un circuito RLC quale grandezza ha il ruolo dell'attrito?
+@ In an RLC circuit which quantity plays the role of friction?
+( ) L'induttanza. | Si oppone alle variazioni di corrente, come una massa alle variazioni di velocità.
+@ The inductance. | It opposes changes in current, as a mass opposes changes in velocity.
+( ) La capacità. | Accumula energia e la restituisce, come una molla.
+@ The capacitance. | It stores energy and gives it back, like a spring.
+(x) La resistenza. | Trasforma l'energia in calore, e $2\gamma=\tfrac RL$.
+@ The resistance. | It turns energy into heat, and $2\gamma=\tfrac RL$.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Un oscillatore risponde molto alle frequenze vicine alla sua; l'attrito fissa l'altezza del picco.
+@ An oscillator responds strongly to frequencies near its own; friction sets the height of the peak.
+- Ponti, circuiti e sospensioni obbediscono alla stessa equazione, con nomi diversi per le costanti.
+@ Bridges, circuits and suspensions obey the same equation, with different names for the constants.
+- Un'epidemia parte se $R_0S>1$ e si ferma prima di avere raggiunto tutti.
+@ An epidemic starts if $R_0S>1$ and stops before reaching everyone.
+- Un modello spiega e confronta; per prevedere servono dati e un'idea dei suoi limiti.
+@ A model explains and compares; to forecast we need data and an idea of its limits.
+:::
+**Prima di questa lezione**: [Metodi per risolvere](unit:equazioni-differenziali-3).
+@ **Before this lesson**: [Methods for solving](unit:equazioni-differenziali-3).
+**Dopo questa lezione**: [Un paesaggio da leggere](unit:funzioni-di-piu-variabili-1). Per i sistemi lineari di equazioni: [Dove portano gli autovalori](unit:autovalori-4).
+@ **After this lesson**: [A landscape to read](unit:funzioni-di-piu-variabili-1). For linear systems of equations: [Where eigenvalues lead](unit:autovalori-4).
+**Per approfondire**: S. H. Strogatz, *Nonlinear Dynamics and Chaos*, i capitoli 5 e 6; K. Y. Billah e R. H. Scanlan, *Resonance, Tacoma Narrows bridge failure, and undergraduate physics textbooks*, 1991.
+@ **Further reading**: S. H. Strogatz, *Nonlinear Dynamics and Chaos*, chapters 5 and 6; K. Y. Billah and R. H. Scanlan, *Resonance, Tacoma Narrows bridge failure, and undergraduate physics textbooks*, 1991.

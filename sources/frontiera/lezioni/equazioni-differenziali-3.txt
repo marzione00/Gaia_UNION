@@ -1,0 +1,313 @@
+unit: equazioni-differenziali-3
+titolo: Metodi per risolvere ¦ Methods for solving
+sottotitolo: Separare, moltiplicare per il fattore giusto, provare un esponenziale, calcolare a passi ¦ Separating, multiplying by the right factor, trying an exponential, calculating by steps
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema La porta che deve chiudersi da sola ¦ The door that must close by itself
+Una porta ha una molla che la richiama e un ammortizzatore che la frena. Con poco freno sbatte e rimbalza, con troppo freno impiega un minuto a chiudersi. Esiste una regolazione che la chiude nel minor tempo senza rimbalzi. L'equazione è $x''+2\gamma x'+\omega^2x=0$: come si passa da qui alla posizione della porta in ogni istante?
+@ A door has a spring that pulls it back and a damper that slows it. With little braking it slams and bounces, with too much it takes a minute to close. There is a setting that closes it in the shortest time without bouncing. The equation is $x''+2\gamma x'+\omega^2x=0$: how do we get from here to the position of the door at every instant?
+:::
+Un metodo generale che risolva ogni equazione differenziale manca, e per la maggior parte una formula manca davvero. Quattro famiglie però coprono una grandissima parte delle applicazioni, e ciascuna si riconosce a vista: le equazioni a variabili separabili, le lineari del primo ordine, le lineari a coefficienti costanti, e tutte le altre, per le quali c'è il calcolo a passi. Questa lezione è un ricettario: come riconoscere la famiglia, che cosa fare, come controllare.
+@ There is no general method that solves every differential equation, and for most of them a formula is truly missing. Four families, however, cover a very large part of the applications, and each is recognised at sight: separable equations, first order linear ones, linear ones with constant coefficients, and all the others, for which there is calculation by steps. This lesson is a recipe book: how to recognise the family, what to do, how to check.
+
+# idea
+::: idea Riportare tutto a un integrale o a un'equazione algebrica ¦ Reducing everything to an integral or an algebraic equation
+Integrare e risolvere equazioni di secondo grado sono cose che sappiamo fare. Ogni metodo di questa lezione è un trucco per arrivare lì: separare le variabili porta a due integrali, un fattore ben scelto trasforma il primo membro in una derivata, un esponenziale trasforma le derivate in potenze.
+@ Integrating and solving quadratic equations are things we know how to do. Every method of this lesson is a trick to get there: separating the variables leads to two integrals, a well-chosen factor turns the left-hand side into a derivative, an exponential turns derivatives into powers.
+:::
+L'ultimo trucco merita uno sguardo in più. Derivare $e^{rx}$ equivale a moltiplicarlo per $r$, e per nessun'altra funzione la derivata è così obbediente. In un'equazione che mescola $y$, $y'$ e $y''$ con coefficienti costanti, mettendo $y=e^{rx}$ la derivata diventa un numero, e resta un polinomio in $r$. È lo stesso ruolo degli autovettori per una matrice: le direzioni in cui un'operazione complicata si riduce a un prodotto.
+@ The last trick deserves a closer look. Differentiating $e^{rx}$ amounts to multiplying it by $r$, and for no other function is the derivative so obedient. In an equation mixing $y$, $y'$ and $y''$ with constant coefficients, putting $y=e^{rx}$ the derivative becomes a number, and there remains a polynomial in $r$. It is the same role as eigenvectors for a matrix: the directions in which a complicated operation reduces to a product.
+Il ricettario è come la borsa di un idraulico: pochi attrezzi, ognuno per un tipo di giunto.
+@ The recipe book is like a plumber's bag: few tools, each for one kind of joint.
+- L'analogia regge finché il giunto è di un tipo noto. Un'equazione si può spesso trasformare da un tipo all'altro con un cambio di variabile, e questo un tubo non lo permette.
+@ The analogy holds as long as the joint is of a known kind. An equation can often be turned from one kind into another by a change of variable, and a pipe does not allow this.
+- Un idraulico vede subito se perde. Una soluzione sbagliata sembra giusta finché qualcuno la sostituisce nell'equazione: la verifica fa parte del metodo.
+@ A plumber sees at once whether it leaks. A wrong solution looks right until someone substitutes it into the equation: checking is part of the method.
+
+# esperimento
+::: previsione Frenare di più ¦ Braking harder
+Un oscillatore con $\omega=1$ parte da $1$. Si aumenta lo smorzamento $\gamma$ da $0{,}5$ a $1$ e poi a $2$. Quando torna più in fretta vicino a zero?
+@ An oscillator with $\omega=1$ starts from $1$. We increase the damping $\gamma$ from $0.5$ to $1$ and then to $2$. When does it return fastest near zero?
+( ) con $\gamma=0{,}5$, perché è più libero
+@ with $\gamma=0.5$, because it is freer
+(x) con $\gamma=1$
+@ with $\gamma=1$
+( ) con $\gamma=2$, perché frena di più
+@ with $\gamma=2$, because it brakes harder
+>>> esito
+Con $\gamma=0{,}5$ supera lo zero e torna indietro. Con $\gamma=2$ il freno rallenta anche il rientro: il termine più lento cala come $e^{-0{,}27t}$. A $\gamma=\omega$ si ha il compromesso migliore, e si chiama smorzamento critico.
+@ With $\gamma=0.5$ it overshoots zero and comes back. With $\gamma=2$ the brake slows the return too: the slowest term falls like $e^{-0.27t}$. At $\gamma=\omega$ we have the best compromise, and it is called critical damping.
+:::
+::: laboratorio pendenze
+{"vista":"oscillatore","omega":1,"gamma":0.2,"t":20,"scelte":[{"nome":"ω = 1","omega":1,"gamma":0.2,"t":20},{"nome":"ω = 2","omega":2,"gamma":0.2,"t":20}]}
+---
+Muovi lo smorzamento da $0$ a $2$ e segui la frase: quando le oscillazioni spariscono? Confronta la posizione alla fine per $\gamma=1$ e per $\gamma=2$. Poi scegli $\omega=2$: a quale smorzamento si arriva adesso al caso critico?
+@ Move the damping from $0$ to $2$ and follow the sentence: when do the oscillations disappear? Compare the position at the end for $\gamma=1$ and for $\gamma=2$. Then choose $\omega=2$: at which damping do we now reach the critical case?
+:::
+Le oscillazioni spariscono esattamente quando $\gamma$ raggiunge $\omega$. Con poco smorzamento anche il periodo cambia, di pochissimo. Tre comportamenti così diversi escono da un'equazione sola: fra poco li leggeremo nel segno di un discriminante.
+@ The oscillations disappear exactly when $\gamma$ reaches $\omega$. With little damping the period changes too, by very little. Three behaviours so different come out of a single equation: shortly we shall read them in the sign of a discriminant.
+
+# formalismo
+::: legge Variabili separabili ¦ Separable variables
+Se $y'=g(x)\,h(y)$, dove $h(y)\neq0$ si scrive $\displaystyle\int\frac{dy}{h(y)}=\int g(x)\,dx+C$ e si ricava $y$. Gli zeri di $h$ danno le soluzioni costanti, da elencare a parte.
+@ If $y'=g(x)\,h(y)$, where $h(y)\neq0$ we write $\displaystyle\int\frac{dy}{h(y)}=\int g(x)\,dx+C$ and solve for $y$. The zeros of $h$ give the constant solutions, to be listed separately.
+:::
+::: legge Lineare del primo ordine ¦ First order linear
+Per $y'+p(x)\,y=q(x)$ si prende $P(x)=\int p$ e si moltiplica tutto per $e^{P}$. Il primo membro diventa $\big(e^{P}y\big)'$, e quindi $\displaystyle y=e^{-P(x)}\left(\int e^{P(x)}q(x)\,dx+C\right)$.
+@ For $y'+p(x)\,y=q(x)$ take $P(x)=\int p$ and multiply everything by $e^{P}$. The left-hand side becomes $\big(e^{P}y\big)'$, and hence $\displaystyle y=e^{-P(x)}\left(\int e^{P(x)}q(x)\,dx+C\right)$.
+:::
+::: legge Secondo ordine a coefficienti costanti ¦ Second order with constant coefficients
+Per $y''+by'+cy=0$ si prova $y=e^{rx}$ e si trova l'**equazione caratteristica** $r^2+br+c=0$. Con radici $r_1,r_2$:
+@ For $y''+by'+cy=0$ try $y=e^{rx}$ and find the **characteristic equation** $r^2+br+c=0$. With roots $r_1,r_2$:
+:::
+| Radici | Soluzione generale |
+@ | Roots | General solution |
+|---|---|
+| reali e distinte | $c_1e^{r_1x}+c_2e^{r_2x}$ |
+@ | real and distinct | $c_1e^{r_1x}+c_2e^{r_2x}$ |
+| una doppia $r$ | $(c_1+c_2x)\,e^{rx}$ |
+@ | one double root $r$ | $(c_1+c_2x)\,e^{rx}$ |
+| complesse $\alpha\pm i\beta$ | $e^{\alpha x}(c_1\cos\beta x+c_2\sin\beta x)$ |
+@ | complex $\alpha\pm i\beta$ | $e^{\alpha x}(c_1\cos\beta x+c_2\sin\beta x)$ |
+::: lettura Tre modi di tornare a zero ¦ Three ways of returning to zero
+{{fig:regimi}}
+---
+$$r=-\gamma\pm\sqrt{\gamma^2-\omega^2}\qquad\parte{a}{\gamma<\omega}\qquad\parte{b}{\gamma=\omega}\qquad\parte{c}{\gamma>\omega}$$
+[a] $\gamma<\omega$ : radici complesse: oscilla dentro un involucro $e^{-\gamma t}$
+@ complex roots: it oscillates inside an envelope $e^{-\gamma t}$
+[b] $\gamma=\omega$ : radice doppia: il rientro più rapido senza rimbalzi
+@ double root: the fastest return without bouncing
+[c] $\gamma>\omega$ : due radici reali: comanda la meno negativa, e il rientro è pigro
+@ two real roots: the less negative one is in charge, and the return is sluggish
+:::
+Se a destra c'è una forzante $g(x)$, si cerca una soluzione particolare **della stessa forma**: un polinomio per un polinomio, $Ae^{kx}$ per $e^{kx}$, $A\cos kx+B\sin kx$ per seni e coseni. Si sostituisce, si trovano i coefficienti, si aggiunge la soluzione dell'omogenea. Se la forma proposta risolve già l'omogenea, la si moltiplica per $x$: è il caso della risonanza.
+@ If on the right there is a forcing term $g(x)$, we look for a particular solution **of the same form**: a polynomial for a polynomial, $Ae^{kx}$ for $e^{kx}$, $A\cos kx+B\sin kx$ for sines and cosines. Substitute, find the coefficients, add the solution of the homogeneous equation. If the proposed form already solves the homogeneous equation, multiply it by $x$: this is the case of resonance.
+Davanti a un'equazione nuova conviene porsi le domande in quest'ordine.
+@ In front of a new equation it pays to ask the questions in this order.
+1. Si può scrivere come funzione di $x$ per funzione di $y$? Allora si separa.
+@ Can it be written as a function of $x$ times a function of $y$? Then separate.
+2. L'incognita e le sue derivate compaiono alla prima potenza? È lineare: fattore integrante al primo ordine, radici al secondo se i coefficienti sono costanti.
+@ Do the unknown and its derivatives appear to the first power? It is linear: integrating factor at first order, roots at second order if the coefficients are constant.
+3. Un cambio di variabile la porta in uno dei casi precedenti? Un rapporto $\tfrac yx$ suggerisce $u=\tfrac yx$; una potenza $y^n$ suggerisce $u=y^{1-n}$.
+@ Does a change of variable bring it to one of the previous cases? A ratio $\tfrac yx$ suggests $u=\tfrac yx$; a power $y^n$ suggests $u=y^{1-n}$.
+4. In tutti gli altri casi si studia il disegno delle pendenze, si trovano gli equilibri e si passa al calcolo.
+@ In all other cases we study the drawing of the slopes, find the equilibria and turn to calculation.
+**Quando nessuna ricetta si adatta** si calcola a passi. Eulero usa la pendenza all'inizio del tratto. Il metodo di **Runge e Kutta** ne legge quattro, una all'inizio, due a metà, una alla fine, e ne fa la media con pesi $1,2,2,1$. L'errore passa dall'ordine $h$ all'ordine $h^4$: dimezzando il passo si divide per sedici.
+@ **When no recipe fits** we calculate by steps. Euler uses the slope at the start of the stretch. The method of **Runge and Kutta** reads four of them, one at the start, two at the middle, one at the end, and averages them with weights $1,2,2,1$. The error goes from order $h$ to order $h^4$: halving the step divides it by sixteen.
+::: approfondimento Le calcolatrici di Langley ¦ The computers of Langley
+Nel 1962 John Glenn doveva compiere tre orbite attorno alla Terra e ammarare in un punto preciso. La traiettoria di rientro passa da un'orbita ellittica a una parabolica, e in mezzo nessuna formula funziona. Alla NASA il problema fu affrontato con metodi a passi come quello di Eulero, vecchi di due secoli, perché servivano numeri e una stima dell'errore, più che formule eleganti. I conti li facevano i nuovi calcolatori elettronici e persone come Katherine Johnson, matematica del centro di Langley, alla quale Glenn chiese di ricontrollare a mano i risultati della macchina prima di partire. Carl Runge e Martin Kutta avevano migliorato il metodo attorno al 1900, quando «calcolatore» era ancora il nome di un mestiere.
+@ In 1962 John Glenn had to complete three orbits around the Earth and splash down at a precise point. The re-entry trajectory passes from an elliptical orbit to a parabolic one, and in between no formula works. At NASA the problem was tackled with step methods like Euler's, two centuries old, because numbers and an estimate of the error were needed, rather than elegant formulas. The calculations were done by the new electronic computers and by people like Katherine Johnson, a mathematician at the Langley centre, whom Glenn asked to recheck by hand the results of the machine before leaving. Carl Runge and Martin Kutta had improved the method around 1900, when “computer” was still the name of a job.
+:::
+
+# dimostrazione
+**Il fattore integrante.** $\big(e^{P}y\big)'=e^{P}y'+P'e^{P}y=e^{P}(y'+p\,y)$, perché $P'=p$. Se $y$ risolve l'equazione, questa quantità è $e^{P}q$; integrando si ha $e^{P}y=\int e^{P}q+C$. I passaggi si possono percorrere al contrario, quindi la formula dà tutte le soluzioni. $\square$
+@ **The integrating factor.** $\big(e^{P}y\big)'=e^{P}y'+P'e^{P}y=e^{P}(y'+p\,y)$, because $P'=p$. If $y$ solves the equation, this quantity is $e^{P}q$; integrating we have $e^{P}y=\int e^{P}q+C$. The steps can be retraced backwards, so the formula gives all the solutions. $\square$
+**La radice doppia.** Se $r^2+br+c=0$ ha una sola radice, $b=-2r$ e $c=r^2$. Si provi $y=u(x)e^{rx}$: $y'=(u'+ru)e^{rx}$, $y''=(u''+2ru'+r^2u)e^{rx}$. Sostituendo, tutti i termini in $u$ e $u'$ si cancellano e resta $u''=0$, cioè $u=c_1+c_2x$. $\square$
+@ **The double root.** If $r^2+br+c=0$ has a single root, $b=-2r$ and $c=r^2$. Try $y=u(x)e^{rx}$: $y'=(u'+ru)e^{rx}$, $y''=(u''+2ru'+r^2u)e^{rx}$. Substituting, all the terms in $u$ and $u'$ cancel and there remains $u''=0$, that is $u=c_1+c_2x$. $\square$
+
+# esempi
+::: esempio La logistica, in formula ¦ The logistic, in formula
+Risolvere $y'=y(1-y)$ con $y(0)=y_0$ fra $0$ e $1$.
+@ Solve $y'=y(1-y)$ with $y(0)=y_0$ between $0$ and $1$.
+**Separare.** $\int\tfrac{dy}{y(1-y)}=\int dx$. Le soluzioni costanti $y=0$ e $y=1$ si annotano a parte.
+@ **Separating.** $\int\tfrac{dy}{y(1-y)}=\int dx$. The constant solutions $y=0$ and $y=1$ are noted separately.
+**Integrare.** $\ln\tfrac y{1-y}=x+C$, già incontrato fra le primitive. Quindi $\tfrac y{1-y}=Ae^x$, con $A=\tfrac{y_0}{1-y_0}$.
+@ **Integrating.** $\ln\tfrac y{1-y}=x+C$, already met among the antiderivatives. Hence $\tfrac y{1-y}=Ae^x$, with $A=\tfrac{y_0}{1-y_0}$.
+**Ricavare.** $y=\tfrac{Ae^x}{1+Ae^x}$. Per $x$ grande tende a $1$; all'inizio cresce come $y_0e^x$. Una crescita che sembra esponenziale può essere la prima parte di una curva che si ferma.
+@ **Solving for y.** $y=\tfrac{Ae^x}{1+Ae^x}$. For large $x$ it tends to $1$; at the start it grows like $y_0e^x$. A growth that looks exponential may be the first part of a curve that stops.
+:::
+::: esempio Una lineare con il fattore ¦ A linear one with the factor
+$y'+2xy=x$, $y(0)=3$.
+@ $y'+2xy=x$, $y(0)=3$.
+**Il fattore.** $P=x^2$: moltiplicando per $e^{x^2}$ si ha $\big(e^{x^2}y\big)'=x\,e^{x^2}$.
+@ **The factor.** $P=x^2$: multiplying by $e^{x^2}$ we have $\big(e^{x^2}y\big)'=x\,e^{x^2}$.
+**L'integrale.** $e^{x^2}y=\tfrac12e^{x^2}+C$, cioè $y=\tfrac12+Ce^{-x^2}$.
+@ **The integral.** $e^{x^2}y=\tfrac12e^{x^2}+C$, that is $y=\tfrac12+Ce^{-x^2}$.
+**La condizione.** $C=\tfrac52$. La struttura è quella attesa: una particolare, $\tfrac12$, più l'omogenea.
+@ **The condition.** $C=\tfrac52$. The structure is the expected one: a particular solution, $\tfrac12$, plus the homogeneous one.
+:::
+::: esempio La porta che rimbalza ¦ The bouncing door
+$x''+2x'+5x=0$, $x(0)=1$, $x'(0)=0$.
+@ $x''+2x'+5x=0$, $x(0)=1$, $x'(0)=0$.
+**Le radici.** $r^2+2r+5=0$ dà $r=-1\pm2i$: $x=e^{-t}(c_1\cos2t+c_2\sin2t)$.
+@ **The roots.** $r^2+2r+5=0$ gives $r=-1\pm2i$: $x=e^{-t}(c_1\cos2t+c_2\sin2t)$.
+**Le condizioni.** $x(0)=c_1=1$. $x'(0)=-c_1+2c_2=0$, quindi $c_2=\tfrac12$.
+@ **The conditions.** $x(0)=c_1=1$. $x'(0)=-c_1+2c_2=0$, hence $c_2=\tfrac12$.
+**La regolazione.** Qui $\gamma=1$ e $\omega=\sqrt5$: per eliminare i rimbalzi il freno va portato a $\gamma=2{,}24$, cioè $x''+4{,}47x'+5x=0$.
+@ **The setting.** Here $\gamma=1$ and $\omega=\sqrt5$: to eliminate the bounces the brake must be brought to $\gamma=2.24$, that is $x''+4.47x'+5x=0$.
+:::
+::: esempio Una spinta sinusoidale ¦ A sinusoidal push
+Trovare una soluzione particolare di $x''+2x'+5x=10\cos t$, la porta di prima mossa da un vento regolare.
+@ Find a particular solution of $x''+2x'+5x=10\cos t$, the door of before moved by a regular wind.
+**La forma.** Si prova $x_p=A\cos t+B\sin t$: servono entrambi, perché la derivata prima scambia seno e coseno.
+@ **The form.** Try $x_p=A\cos t+B\sin t$: both are needed, because the first derivative swaps sine and cosine.
+**La sostituzione.** Raccogliendo, $(4A+2B)\cos t+(4B-2A)\sin t=10\cos t$.
+@ **The substitution.** Collecting, $(4A+2B)\cos t+(4B-2A)\sin t=10\cos t$.
+**I coefficienti.** $4B=2A$ e $4A+2B=10$ danno $B=1$, $A=2$. Quindi $x_p=2\cos t+\sin t$, ampia $\sqrt5$ e in ritardo sulla spinta. L'omogenea aggiunge un termine con $e^{-t}$, che dopo pochi secondi è sparito: a regime resta soltanto $x_p$, da qualunque posizione si parta.
+@ **The coefficients.** $4B=2A$ and $4A+2B=10$ give $B=1$, $A=2$. Hence $x_p=2\cos t+\sin t$, of amplitude $\sqrt5$ and lagging behind the push. The homogeneous part adds a term with $e^{-t}$, which after a few seconds has vanished: in the steady state only $x_p$ remains, whatever the starting position.
+:::
+Il programma mette a confronto Eulero e Runge e Kutta su $y'=x-y$, $y(0)=2$, dove conosciamo la risposta in $x=1$.
+@ The program compares Euler with Runge and Kutta on $y'=x-y$, $y(0)=2$, where we know the answer at $x=1$.
+```python Una pendenza o quattro ¦ One slope or four
+from math import exp
+
+f = lambda x, y: x - y
+
+def ⟦eulero¦euler⟧(x, y, h):
+    return y + h * f(x, y)
+
+def ⟦runge_kutta¦runge_kutta⟧(x, y, h):
+    a = f(x, y)
+    b = f(x + h / 2, y + h / 2 * a)
+    c = f(x + h / 2, y + h / 2 * b)
+    d = f(x + h, y + h * c)
+    return y + h / 6 * (a + 2 * b + 2 * c + d)
+
+print("⟦passi   Eulero    Runge-Kutta¦steps   Euler     Runge-Kutta⟧")
+for n in (2, 4, 8, 16):
+    ⟦errori¦errors⟧ = []
+    for ⟦metodo¦method⟧ in (⟦eulero¦euler⟧, runge_kutta):
+        y = 2.0
+        for k in range(n):
+            y = ⟦metodo¦method⟧(k / n, y, 1 / n)
+        ⟦errori¦errors⟧.append(y - 3 * exp(-1))
+    print(f"{n:5}  {⟦errori¦errors⟧[0]:+.1e}   {⟦errori¦errors⟧[1]:+.1e}")
+>>> uscita
+⟦passi   Eulero    Runge-Kutta¦steps   Euler     Runge-Kutta⟧
+    2  -3.5e-01   +8.7e-04
+    4  -1.5e-01   +4.4e-05
+    8  -7.3e-02   +2.5e-06
+   16  -3.5e-02   +1.5e-07
+```
+Con due soli passi Runge e Kutta batte già Eulero con sedici, pur leggendo otto pendenze contro sedici.
+@ With only two steps Runge and Kutta already beats Euler with sixteen, though reading eight slopes against sixteen.
+
+# errori
+::: errore Dividere per zero separando ¦ Dividing by zero when separating
+In $y'=y^2$ dividere per $y^2$ fa sparire la soluzione $y=0$. Prima di separare si cercano gli zeri di $h$ e si scrivono.
+@ In $y'=y^2$ dividing by $y^2$ makes the solution $y=0$ disappear. Before separating we look for the zeros of $h$ and write them down.
+:::
+::: errore Aggiungere la costante alla fine ¦ Adding the constant at the end
+$C$ nasce insieme all'integrale. In $y'=y$: $\ln|y|=x+C$ dà $y=Ae^x$. Scrivere $\ln|y|=x$ e poi $y=e^x+C$ produce funzioni che sono soluzioni soltanto per $C=0$.
+@ $C$ is born together with the integral. In $y'=y$: $\ln|y|=x+C$ gives $y=Ae^x$. Writing $\ln|y|=x$ and then $y=e^x+C$ produces functions that are solutions only for $C=0$.
+:::
+::: errore Imporre le condizioni alla sola omogenea ¦ Imposing the conditions on the homogeneous part alone
+Le costanti $c_1$ e $c_2$ si trovano sulla soluzione completa, quando la particolare è già stata aggiunta.
+@ The constants $c_1$ and $c_2$ are found on the complete solution, when the particular one has already been added.
+:::
+
+# esercizi
+::: esercizio Due separabili ¦ Two separable ones [base]
+Risolvi $y'=2xy$ con $y(0)=3$ e $y'=\tfrac xy$ con $y(0)=2$.
+@ Solve $y'=2xy$ with $y(0)=3$ and $y'=\tfrac xy$ with $y(0)=2$.
+>>> soluzione
+**La prima.** $\ln|y|=x^2+C$: $y=3e^{x^2}$.
+@ **The first.** $\ln|y|=x^2+C$: $y=3e^{x^2}$.
+---
+**La seconda.** $\tfrac{y^2}2=\tfrac{x^2}2+C$ con $C=2$: $y=\sqrt{x^2+4}$. Verifica: $y'=\tfrac x{\sqrt{x^2+4}}$.
+@ **The second.** $\tfrac{y^2}2=\tfrac{x^2}2+C$ with $C=2$: $y=\sqrt{x^2+4}$. Check: $y'=\tfrac x{\sqrt{x^2+4}}$.
+:::
+::: esercizio Tre equazioni caratteristiche ¦ Three characteristic equations [base]
+Scrivi la soluzione generale di $y''-5y'+6y=0$, $y''+6y'+9y=0$, $y''+4y=0$.
+@ Write the general solution of $y''-5y'+6y=0$, $y''+6y'+9y=0$, $y''+4y=0$.
+>>> soluzione
+**Radici $2$ e $3$.** $c_1e^{2x}+c_2e^{3x}$.
+@ **Roots $2$ and $3$.** $c_1e^{2x}+c_2e^{3x}$.
+---
+**Radice doppia $-3$.** $(c_1+c_2x)e^{-3x}$.
+@ **Double root $-3$.** $(c_1+c_2x)e^{-3x}$.
+---
+**Radici $\pm2i$.** $c_1\cos2x+c_2\sin2x$: oscillazione senza smorzamento.
+@ **Roots $\pm2i$.** $c_1\cos2x+c_2\sin2x$: undamped oscillation.
+:::
+::: esercizio Con una forzante ¦ With a forcing term [medio]
+Risolvi $y''+y'-2y=4x$ con $y(0)=0$, $y'(0)=0$.
+@ Solve $y''+y'-2y=4x$ with $y(0)=0$, $y'(0)=0$.
+>>> soluzione
+**L'omogenea.** Radici $1$ e $-2$: $c_1e^x+c_2e^{-2x}$.
+@ **The homogeneous one.** Roots $1$ and $-2$: $c_1e^x+c_2e^{-2x}$.
+---
+**La particolare.** Si prova $Ax+B$: $A-2Ax-2B=4x$ dà $A=-2$, $B=-1$.
+@ **The particular one.** Try $Ax+B$: $A-2Ax-2B=4x$ gives $A=-2$, $B=-1$.
+---
+**Le condizioni.** $c_1+c_2=1$, $c_1-2c_2=2$: $c_1=\tfrac43$, $c_2=-\tfrac13$. Quindi $y=\tfrac43e^x-\tfrac13e^{-2x}-2x-1$.
+@ **The conditions.** $c_1+c_2=1$, $c_1-2c_2=2$: $c_1=\tfrac43$, $c_2=-\tfrac13$. Hence $y=\tfrac43e^x-\tfrac13e^{-2x}-2x-1$.
+:::
+::: esercizio La corrente in un circuito ¦ The current in a circuit [medio]
+In un circuito con $R=10\ \Omega$ e $L=2$ H si accende una tensione di $20$ V: $2i'+10i=20$, $i(0)=0$. Trova $i(t)$ e l'istante in cui raggiunge il $95\%$ del valore finale.
+@ In a circuit with $R=10\ \Omega$ and $L=2$ H a voltage of $20$ V is switched on: $2i'+10i=20$, $i(0)=0$. Find $i(t)$ and the instant when it reaches $95\%$ of the final value.
+>>> soluzione
+**La forma.** $i'+5i=10$: equilibrio $2$ A, omogenea $Ce^{-5t}$.
+@ **The form.** $i'+5i=10$: equilibrium $2$ A, homogeneous part $Ce^{-5t}$.
+---
+**La soluzione.** $i=2(1-e^{-5t})$.
+@ **The solution.** $i=2(1-e^{-5t})$.
+---
+**Il tempo.** $e^{-5t}=0{,}05$ dà $t=\tfrac{\ln20}5=0{,}60$ s, tre costanti di tempo.
+@ **The time.** $e^{-5t}=0.05$ gives $t=\tfrac{\ln20}5=0.60$ s, three time constants.
+:::
+::: esercizio Una sostituzione che linearizza ¦ A substitution that linearises [avanzato]
+Risolvi $y'=y-y^2e^x$ con $y(0)=1$ ponendo $u=\tfrac1y$.
+@ Solve $y'=y-y^2e^x$ with $y(0)=1$ by setting $u=\tfrac1y$.
+>>> soluzione
+**La nuova equazione.** $u'=-\tfrac{y'}{y^2}=-\tfrac1y+e^x=-u+e^x$: è lineare.
+@ **The new equation.** $u'=-\tfrac{y'}{y^2}=-\tfrac1y+e^x=-u+e^x$: it is linear.
+---
+**La soluzione.** Fattore $e^x$: $(e^xu)'=e^{2x}$, quindi $u=\tfrac12e^x+Ce^{-x}$. Da $u(0)=1$ segue $C=\tfrac12$.
+@ **The solution.** Factor $e^x$: $(e^xu)'=e^{2x}$, hence $u=\tfrac12e^x+Ce^{-x}$. From $u(0)=1$ it follows that $C=\tfrac12$.
+---
+**Il ritorno.** $y=\tfrac2{e^x+e^{-x}}$. Le equazioni con un termine $y^n$ si trattano tutte così: portano il nome di Bernoulli.
+@ **The return.** $y=\tfrac2{e^x+e^{-x}}$. Equations with a term $y^n$ are all treated this way: they bear the name of Bernoulli.
+:::
+
+# domande
+::: domanda Riconoscere la famiglia ¦ Recognising the family
+$y'=e^{x+y}$ è:
+@ $y'=e^{x+y}$ is:
+(x) A variabili separabili. | $e^{x+y}=e^xe^y$: si porta $e^{-y}$ a sinistra.
+@ Separable. | $e^{x+y}=e^xe^y$: we move $e^{-y}$ to the left.
+( ) Lineare del primo ordine. | L'incognita sta in un esponenziale.
+@ First order linear. | The unknown is inside an exponential.
+( ) Risolvibile soltanto a passi. | Il prodotto si vede scomponendo l'esponente.
+@ Solvable only by steps. | The product appears on splitting the exponent.
+:::
+::: domanda Leggere le radici ¦ Reading the roots
+Un'equazione caratteristica ha radici $-0{,}1\pm3i$. La soluzione:
+@ A characteristic equation has roots $-0.1\pm3i$. The solution:
+( ) Oscilla con ampiezza che cresce. | La parte reale è negativa.
+@ Oscillates with growing amplitude. | The real part is negative.
+(x) Oscilla in fretta e si smorza lentamente. | La parte immaginaria dà la frequenza, $3$; la reale lo smorzamento, $e^{-0{,}1t}$.
+@ Oscillates fast and dies out slowly. | The imaginary part gives the frequency, $3$; the real one the damping, $e^{-0.1t}$.
+( ) Decade senza oscillare. | Accadrebbe con radici reali.
+@ Decays without oscillating. | That would happen with real roots.
+:::
+::: domanda Scegliere la particolare ¦ Choosing the particular solution
+Per $y''+4y=\sin2x$ quale forma conviene provare?
+@ For $y''+4y=\sin2x$ which form should we try?
+( ) $A\cos2x+B\sin2x$ | Risolve già l'omogenea: sostituendo si ottiene zero.
+@ $A\cos2x+B\sin2x$ | It already solves the homogeneous equation: substituting gives zero.
+( ) $A\sin2x$ | Ha lo stesso difetto.
+@ $A\sin2x$ | It has the same defect.
+(x) $x(A\cos2x+B\sin2x)$ | La forzante è in risonanza, e il fattore $x$ è l'ampiezza che cresce.
+@ $x(A\cos2x+B\sin2x)$ | The forcing is in resonance, and the factor $x$ is the growing amplitude.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Separabili: ogni variabile dalla sua parte, poi due integrali.
+@ Separable: each variable on its own side, then two integrals.
+- Lineari del primo ordine: si moltiplica per $e^{\int p}$.
+@ First order linear: multiply by $e^{\int p}$.
+- Coefficienti costanti: $e^{rx}$ trasforma l'equazione in un polinomio.
+@ Constant coefficients: $e^{rx}$ turns the equation into a polynomial.
+- Le altre: Runge e Kutta, con due passi diversi per stimare l'errore.
+@ The others: Runge and Kutta, with two different steps to estimate the error.
+:::
+**Prima di questa lezione**: [Una soluzione, una sola](unit:equazioni-differenziali-2) e [Trovare una primitiva](unit:integrali-propri-e-impropri-3).
+@ **Before this lesson**: [One solution, only one](unit:equazioni-differenziali-2) and [Finding an antiderivative](unit:integrali-propri-e-impropri-3).
+**Dopo questa lezione**: [Oscillazioni, epidemie, circuiti](unit:equazioni-differenziali-4).
+@ **After this lesson**: [Oscillations, epidemics, circuits](unit:equazioni-differenziali-4).
+**Per approfondire**: W. E. Boyce e R. C. DiPrima, *Elementary Differential Equations*, i capitoli 2, 3 e 8; M. L. Shetterly, *Il diritto di contare*.
+@ **Further reading**: W. E. Boyce and R. C. DiPrima, *Elementary Differential Equations*, chapters 2, 3 and 8; M. L. Shetterly, *Hidden Figures*.

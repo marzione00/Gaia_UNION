@@ -86,6 +86,14 @@ export class Piano {
         return sv('text', { x, y, class: classe }, testo);
     }
 
+    /** I valori [x, y] del punto toccato nel disegno, o null se è fuori dal riquadro. */
+    valori(disegno, { clientX, clientY }) {
+        const p = new DOMPoint(clientX, clientY).matrixTransform(disegno.getScreenCTM().inverse()),
+            x = this.x0 + ((p.x - this.sinistra) / (this.destra - this.sinistra)) * (this.x1 - this.x0),
+            y = this.y0 + ((this.basso - p.y) / (this.basso - this.alto)) * (this.y1 - this.y0);
+        return x >= this.x0 && x <= this.x1 && y >= this.y0 && y <= this.y1 ? [x, y] : null;
+    }
+
     /** Ciò che sta dentro il riquadro, tagliato al bordo. */
     dentro(...figli) {
         const { sinistra: x, alto: y } = this;

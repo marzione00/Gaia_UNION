@@ -1014,7 +1014,8 @@
 }
 .lab-funzioni .lab-formula,
 .lab-successioni .lab-formula,
-.lab-fourier .lab-formula {
+.lab-fourier .lab-formula,
+.lab-pendenze .lab-formula {
     margin: 10px 0 0;
     font-size: 16px;
     overflow-x: auto;
@@ -1023,6 +1024,23 @@
 .lab-funzioni .lab-comandi input[type='number'],
 .lab-successioni .lab-comandi input[type='number'] {
     width: 80px;
+}
+.lab-piano.da-toccare {
+    cursor: crosshair;
+}
+.lab-piano .pendenza {
+    stroke: #6d83a8;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+}
+.lab-piano .curva.passata {
+    opacity: 0.55;
+}
+.lab-piano .eulero {
+    fill: none;
+    stroke: var(--v);
+    stroke-width: 2;
+    stroke-linejoin: round;
 }
 .lab-piano .fascia-y {
     fill: #8ab8ff24;
@@ -1056,7 +1074,11 @@
 .lab-piano .punto.forte {
     fill: #eef2f8;
 }
+.lab-piano .passo {
+    fill: var(--v);
+}
 .lab-piano .guida {
+    fill: none;
     stroke: #aeb9cb;
     stroke-width: 1.2;
     stroke-dasharray: 3 4;

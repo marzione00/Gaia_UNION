@@ -34,5 +34,7 @@
  "Funzioni da vicino": "Functions up close",
  "La stessa curva con sei strumenti: limiti, secanti, derivata, polinomi di Taylor, aree e aree senza fine.": "The same curve with six tools: limits, secants, the derivative, Taylor polynomials, areas and endless areas.",
  "Armoniche": "Harmonics",
- "Ricostruisci un’onda sommando seni e coseni e guarda quanta energia raccoglie ogni armonica.": "Rebuild a wave by adding sines and cosines and see how much energy each harmonic collects."
+ "Ricostruisci un’onda sommando seni e coseni e guarda quanta energia raccoglie ogni armonica.": "Rebuild a wave by adding sines and cosines and see how much energy each harmonic collects.",
+ "Campi di pendenze": "Slope fields",
+ "Scegli un punto di partenza e segui la soluzione fra le pendenze, poi smorza o spingi un oscillatore.": "Choose a starting point and follow the solution among the slopes, then damp or push an oscillator."
 }

@@ -1,0 +1,282 @@
+unit: equazioni-differenziali-2
+titolo: Una soluzione, una sola ¦ One solution, only one
+sottotitolo: Quando il futuro è determinato, quando si biforca, quando finisce prima del tempo ¦ When the future is determined, when it forks, when it ends ahead of time
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Un secchio vuoto ¦ An empty bucket
+Trovate un secchio con un foro sul fondo, vuoto. Da quanto tempo ha finito di perdere acqua? Può essersi svuotato un minuto fa oppure ieri: dal presente è impossibile saperlo. La legge dello svuotamento è un'equazione differenziale, $y'=-\sqrt y$, e guardata all'indietro ha molte soluzioni che passano per lo stesso punto. Quando possiamo essere certi che una legge e uno stato iniziale fissino un solo destino?
+@ You find a bucket with a hole in the bottom, empty. How long ago did it stop leaking? It may have emptied a minute ago or yesterday: from the present it is impossible to know. The law of emptying is a differential equation, $y'=-\sqrt y$, and looked at backwards it has many solutions passing through the same point. When can we be certain that a law and an initial state fix a single destiny?
+:::
+La domanda ha un peso pratico. Un programma che simula un ponte o un'orbita calcola una soluzione passo dopo passo; se ne esistessero due con lo stesso inizio, il numero sullo schermo sarebbe arbitrario. Serve un teorema che dica quando la soluzione esiste, quando è unica e fino a dove si può prolungare. Poi guarderemo la famiglia più importante, le equazioni lineari, in cui l'insieme di tutte le soluzioni ha una struttura che si conosce prima di calcolarle.
+@ The question has practical weight. A program simulating a bridge or an orbit calculates a solution step by step; if there were two with the same start, the number on the screen would be arbitrary. We need a theorem saying when the solution exists, when it is unique and how far it can be extended. Then we shall look at the most important family, linear equations, in which the set of all solutions has a structure known before calculating them.
+
+# idea
+::: idea Se le pendenze cambiano con gradualità, le strade non si toccano ¦ If slopes change gradually, roads do not touch
+Due soluzioni vicine hanno pendenze vicine. Se la pendenza varia in modo controllato al variare di $y$, la distanza fra le due può restringersi in fretta, ma soltanto in proporzione a sé stessa: un decimo, un centesimo, un millesimo, senza mai arrivare a zero. Due strade distinte restano distinte.
+@ Two nearby solutions have nearby slopes. If the slope varies in a controlled way as $y$ varies, the distance between the two can shrink fast, yet only in proportion to itself: a tenth, a hundredth, a thousandth, without ever reaching zero. Two distinct roads stay distinct.
+:::
+È la situazione del caffè. Due tazze, una a $90$ e una a $50$ gradi, si avvicinano entrambe a $20$ e la loro differenza si dimezza a intervalli regolari. Dopo ore è impercettibile, e in linea di principio un termometro perfetto saprebbe ancora dire quale era più calda.
+@ It is the situation of the coffee. Two cups, one at $90$ and one at $50$ degrees, both approach $20$ and their difference halves at regular intervals. After hours it is imperceptible, and in principle a perfect thermometer could still tell which one was hotter.
+Nel secchio la pendenza $-\sqrt y$ cambia invece con velocità infinita vicino a $y=0$: la derivata di $\sqrt y$ esplode lì. Le soluzioni fanno in tempo a chiudere la distanza, e più strade diverse confluiscono nella stessa.
+@ In the bucket, instead, the slope $-\sqrt y$ changes with infinite speed near $y=0$: the derivative of $\sqrt y$ blows up there. The solutions have time to close the gap, and several different roads flow into the same one.
+Il paragone con le strade ha due limiti.
+@ The comparison with roads has two limits.
+- Due strade possono incrociarsi a un ponte. Per un'equazione del secondo ordine i grafici di due moti si incrociano senza violare nulla: hanno la stessa posizione con velocità diverse. A restare separate sono le coppie posizione e velocità.
+@ Two roads can cross at a bridge. For a second order equation the graphs of two motions cross without violating anything: they have the same position with different velocities. What stays separate are the pairs of position and velocity.
+- Una strada prosegue finché c'è terreno. Una soluzione può andare all'infinito in un tempo finito, e lì la strada termina.
+@ A road goes on as long as there is ground. A solution can go to infinity in a finite time, and there the road ends.
+
+# esperimento
+::: previsione Due equazioni quasi uguali ¦ Two almost equal equations
+$y'=y$ e $y'=y^2$, entrambe con $y(0)=1$. La prima dà $e^x$. Che cosa fa la seconda in $x=1$?
+@ $y'=y$ and $y'=y^2$, both with $y(0)=1$. The first gives $e^x$. What does the second do at $x=1$?
+( ) vale $e^2$
+@ it is $e^2$
+( ) vale $2$
+@ it is $2$
+(x) è già andata all'infinito
+@ it has already gone to infinity
+( ) dipende dal passo di calcolo
+@ it depends on the step of the calculation
+>>> esito
+La soluzione è $y=\tfrac1{1-x}$: in $x=0{,}9$ vale $10$, in $x=0{,}99$ vale $100$, e per $x\to1$ esplode. La legge è liscia ovunque; è la crescita che si autoalimenta a consumare in un tempo finito tutto lo spazio disponibile.
+@ The solution is $y=\tfrac1{1-x}$: at $x=0.9$ it is $10$, at $x=0.99$ it is $100$, and for $x\to1$ it blows up. The law is smooth everywhere; it is the self-feeding growth that consumes in a finite time all the available space.
+:::
+::: laboratorio pendenze
+{"vista":"campo","f":"y^2","x":[0,2],"y":[0,6],"x0":0,"y0":1,"scelte":[{"nome":"y′ = y²","f":"y^2","x":[0,2],"y":[0,6],"x0":0,"y0":1},{"nome":"y′ = y","f":"y","x":[0,2],"y":[0,6],"x0":0,"y0":1},{"nome":"y′ = 2√y","f":"2*sqrt(abs(y))","x":[0,4],"y":[-0.5,6],"x0":0,"y0":0.05}]}
+---
+Con $y'=y^2$ abbassa il punto di partenza e osserva dove la soluzione esce dal disegno: a quale $x$ esplode partendo da $\tfrac12$? Poi scegli $y'=2\sqrt y$: parti da valori sempre più vicini a zero, e infine esattamente da zero. Che cosa calcola il laboratorio, e che cosa ti saresti aspettato?
+@ With $y'=y^2$ lower the starting point and watch where the solution leaves the drawing: at which $x$ does it blow up starting from $\tfrac12$? Then choose $y'=2\sqrt y$: start from values closer and closer to zero, and finally exactly from zero. What does the laboratory calculate, and what would you have expected?
+:::
+Partendo da $y_0$ l'esplosione arriva in $x=\tfrac1{y_0}$: da $\tfrac12$ in $2$. Nell'ultima equazione le curve che partono da valori minuscoli somigliano tutte a $x^2$; da zero esatto il laboratorio resta a zero. Entrambe, $y=x^2$ e $y=0$, soddisfano l'equazione e la condizione $y(0)=0$. Il programma ne ha scelta una senza avvertire.
+@ Starting from $y_0$ the explosion comes at $x=\tfrac1{y_0}$: from $\tfrac12$ at $2$. In the last equation the curves starting from tiny values all resemble $x^2$; from exactly zero the laboratory stays at zero. Both, $y=x^2$ and $y=0$, satisfy the equation and the condition $y(0)=0$. The program chose one without warning.
+
+# formalismo
+::: legge Esistenza e unicità ¦ Existence and uniqueness
+Sia $f(x,y)$ continua vicino a $(x_0,y_0)$, con $\tfrac{\partial f}{\partial y}$ continua. Allora esiste un intervallo attorno a $x_0$ in cui il problema $y'=f(x,y)$, $y(x_0)=y_0$ ha una soluzione, e ne ha una sola. Se $f$ è soltanto continua, l'esistenza resta e l'unicità può mancare.
+@ Let $f(x,y)$ be continuous near $(x_0,y_0)$, with $\tfrac{\partial f}{\partial y}$ continuous. Then there exists an interval around $x_0$ in which the problem $y'=f(x,y)$, $y(x_0)=y_0$ has a solution, and only one. If $f$ is merely continuous, existence remains and uniqueness may fail.
+:::
+::: lettura Dove il futuro si biforca ¦ Where the future forks
+{{fig:bivio}}
+---
+$$y'=2\sqrt y\qquad\parte{z}{y=0}\qquad\parte{c}{y=(x-c)^2\;\;\text{⟦per¦for⟧}\;\;x\ge c}$$
+[z] $y=0$ : una soluzione ferma, valida per sempre
+@ a still solution, valid for ever
+[c] $(x-c)^2$ : si può restare a zero fino a un istante $c$ qualunque e poi partire
+@ we may stay at zero until any instant $c$ and then leave
+:::
+Il teorema garantisce un intervallo, senza dire quanto è lungo. La soluzione si prolunga finché $(x,y)$ resta dove $f$ è regolare: può terminare soltanto uscendo da quella zona o andando all'infinito. Se la pendenza cresce al più in proporzione a $|y|$, l'esplosione è esclusa e la soluzione vive per ogni $x$. È il caso delle equazioni lineari.
+@ The theorem guarantees an interval, without saying how long it is. The solution extends as long as $(x,y)$ stays where $f$ is regular: it can end only by leaving that zone or by going to infinity. If the slope grows at most in proportion to $|y|$, explosion is excluded and the solution lives for every $x$. This is the case of linear equations.
+Un'equazione di ordine $n$ diventa un **sistema** del primo ordine chiamando per nome le derivate. $x''=-x$ diventa $x'=v$, $v'=-x$: lo stato è la coppia $(x,v)$, e il teorema vale per le coppie. Per questo servono due dati iniziali, posizione e velocità.
+@ An equation of order $n$ becomes a first order **system** by giving names to the derivatives. $x''=-x$ becomes $x'=v$, $v'=-x$: the state is the pair $(x,v)$, and the theorem holds for pairs. This is why two initial data are needed, position and velocity.
+::: definizione Equazione lineare ¦ Linear equation
+$a_n(x)\,y^{(n)}+\dots+a_1(x)\,y'+a_0(x)\,y=g(x)$ è **lineare**; è **omogenea** se $g=0$. L'incognita e le sue derivate compaiono alla prima potenza, senza prodotti fra loro.
+@ $a_n(x)\,y^{(n)}+\dots+a_1(x)\,y'+a_0(x)\,y=g(x)$ is **linear**; it is **homogeneous** if $g=0$. The unknown and its derivatives appear to the first power, without products among them.
+:::
+::: legge Struttura delle soluzioni ¦ Structure of the solutions
+Le soluzioni di un'equazione lineare omogenea di ordine $n$, con coefficienti continui e $a_n\neq0$, formano uno spazio vettoriale di dimensione $n$. Le soluzioni della completa sono $y=y_p+y_o$: una soluzione particolare più tutte le soluzioni dell'omogenea.
+@ The solutions of a homogeneous linear equation of order $n$, with continuous coefficients and $a_n\neq0$, form a vector space of dimension $n$. The solutions of the complete equation are $y=y_p+y_o$: one particular solution plus all the solutions of the homogeneous one.
+:::
+È la stessa struttura dei sistemi lineari $A\mathbf x=\mathbf b$: una soluzione qualunque più il nucleo. Per l'omogenea vale il **principio di sovrapposizione**: se $y_1$ e $y_2$ sono soluzioni, lo è anche $c_1y_1+c_2y_2$. Due onde su una corda si attraversano senza disturbarsi per questo motivo; due onde alte sul mare, dove la legge non è lineare, interagiscono.
+@ It is the same structure as linear systems $A\mathbf x=\mathbf b$: any one solution plus the null space. For the homogeneous equation the **superposition principle** holds: if $y_1$ and $y_2$ are solutions, so is $c_1y_1+c_2y_2$. Two waves on a string pass through each other undisturbed for this reason; two high waves on the sea, where the law is nonlinear, interact.
+| Equazione | Lineare | Unica da ogni partenza | Vive per sempre |
+@ | Equation | Linear | Unique from every start | Lives for ever |
+|---|---|---|---|
+| $y'=x-y$ | sì | sì | sì |
+@ | $y'=x-y$ | yes | yes | yes |
+| $y'=y(1-y)$ | no | sì | sì, se $y_0\ge0$ |
+@ | $y'=y(1-y)$ | no | yes | yes, if $y_0\ge0$ |
+| $y'=y^2$ | no | sì | no |
+@ | $y'=y^2$ | no | yes | no |
+| $y'=2\sqrt y$ | no | no, da $y_0=0$ | sì |
+@ | $y'=2\sqrt y$ | no | no, from $y_0=0$ | yes |
+::: approfondimento Determinato e imprevedibile ¦ Determined and unpredictable
+Laplace scrisse nel 1814 che un'intelligenza capace di conoscere le posizioni e le velocità di tutti i corpi avrebbe davanti agli occhi il futuro come il passato. È il teorema di unicità trasformato in filosofia. Manca un dettaglio: due stati quasi uguali restano distinti, e nulla vieta che si allontanino in fretta. Nel 1961 il meteorologo Edward Lorenz fece ripartire una simulazione scrivendo $0{,}506$ al posto di $0{,}506127$; dopo un paio di mesi simulati il tempo era completamente diverso. Il sistema è determinato, e la previsione a lungo termine è impossibile, perché ogni errore si moltiplica a intervalli regolari. Si chiama caos, e convive senza contraddizione con l'unicità.
+@ Laplace wrote in 1814 that an intelligence able to know the positions and velocities of all bodies would have the future before its eyes like the past. It is the uniqueness theorem turned into philosophy. A detail is missing: two almost equal states stay distinct, and nothing forbids them to move apart fast. In 1961 the meteorologist Edward Lorenz restarted a simulation typing $0.506$ in place of $0.506127$; after a couple of simulated months the weather was completely different. The system is determined, and long-term prediction is impossible, because every error multiplies at regular intervals. It is called chaos, and it coexists with uniqueness without contradiction.
+:::
+
+# dimostrazione
+**Unicità.** Siano $y$ e $z$ due soluzioni con lo stesso inizio e $\left|\tfrac{\partial f}{\partial y}\right|\le L$ nella zona in cui stanno. Per il teorema del valor medio $|y'-z'|=|f(x,y)-f(x,z)|\le L|y-z|$. Si ponga $u=(y-z)^2$, che è positiva o nulla e vale $0$ in $x_0$. Allora $u'=2(y-z)(y'-z')\le2Lu$, e quindi
+@ **Uniqueness.** Let $y$ and $z$ be two solutions with the same start and $\left|\tfrac{\partial f}{\partial y}\right|\le L$ in the zone where they lie. By the mean value theorem $|y'-z'|=|f(x,y)-f(x,z)|\le L|y-z|$. Set $u=(y-z)^2$, which is positive or zero and is $0$ at $x_0$. Then $u'=2(y-z)(y'-z')\le2Lu$, and hence
+$$\big(u\,e^{-2Lx}\big)'=(u'-2Lu)\,e^{-2Lx}\le0.$$
+La funzione $u\,e^{-2Lx}$ parte da zero e può soltanto calare, restando positiva o nulla: è zero per ogni $x\ge x_0$. A sinistra si ragiona allo stesso modo. $\square$
+@ The function $u\,e^{-2Lx}$ starts from zero and can only decrease, staying positive or zero: it is zero for every $x\ge x_0$. On the left the argument is the same. $\square$
+**Esistenza, in breve.** Il problema equivale a $y(x)=y_0+\int_{x_0}^xf(t,y(t))\,dt$. Si parte da una funzione qualunque, per esempio la costante $y_0$, e si applica più volte il secondo membro. Su un intervallo abbastanza corto ogni applicazione avvicina due funzioni di un fattore minore di $1$, e la successione converge a una funzione che il secondo membro lascia ferma: è la soluzione. Sono le **approssimazioni di Picard**.
+@ **Existence, in brief.** The problem is equivalent to $y(x)=y_0+\int_{x_0}^xf(t,y(t))\,dt$. We start from any function, for example the constant $y_0$, and apply the right-hand side repeatedly. On a short enough interval each application brings two functions closer by a factor less than $1$, and the sequence converges to a function that the right-hand side leaves still: it is the solution. These are **Picard's approximations**.
+
+# esempi
+::: esempio Il secchio e il suo passato ¦ The bucket and its past
+Il livello segue $y'=-\sqrt y$. Trovare tutte le storie che portano a $y(0)=0$.
+@ The level follows $y'=-\sqrt y$. Find all the histories leading to $y(0)=0$.
+**Una famiglia.** Per $c\le0$ si ponga $y=\left(\tfrac{c-x}2\right)^2$ per $x\le c$ e $y=0$ dopo. Derivando, $y'=-\tfrac{c-x}2=-\sqrt y$.
+@ **A family.** For $c\le0$ set $y=\left(\tfrac{c-x}2\right)^2$ for $x\le c$ and $y=0$ afterwards. Differentiating, $y'=-\tfrac{c-x}2=-\sqrt y$.
+**La lettura.** $c$ è l'istante dello svuotamento, e ogni valore va bene. Il presente $y=0$ ha infiniti passati possibili.
+@ **The reading.** $c$ is the instant of emptying, and any value is fine. The present $y=0$ has infinitely many possible pasts.
+**Il futuro.** In avanti, da $y_0>0$, la soluzione è una sola: finché $y>0$ il teorema vale. L'unicità manca nel punto in cui la derivata di $\sqrt y$ è infinita.
+@ **The future.** Forwards, from $y_0>0$, the solution is unique: as long as $y>0$ the theorem holds. Uniqueness fails at the point where the derivative of $\sqrt y$ is infinite.
+:::
+::: esempio Comporre invece di risolvere ¦ Composing instead of solving
+$y''+y=0$. Trovare la soluzione con $y(0)=2$ e $y'(0)=-3$.
+@ $y''+y=0$. Find the solution with $y(0)=2$ and $y'(0)=-3$.
+**Due soluzioni.** $\cos x$ e $\sin x$ vanno bene entrambe, e nessuna è multipla dell'altra: formano una base.
+@ **Two solutions.** $\cos x$ and $\sin x$ are both fine, and neither is a multiple of the other: they form a basis.
+**La combinazione.** $y=c_1\cos x+c_2\sin x$ ha $y(0)=c_1$ e $y'(0)=c_2$. Quindi $y=2\cos x-3\sin x$.
+@ **The combination.** $y=c_1\cos x+c_2\sin x$ has $y(0)=c_1$ and $y'(0)=c_2$. Hence $y=2\cos x-3\sin x$.
+**La certezza.** Per l'unicità è quella, e cercarne altre è inutile. Il teorema risparmia lavoro.
+@ **The certainty.** By uniqueness it is the one, and looking for others is pointless. The theorem saves work.
+:::
+Il programma applica le approssimazioni di Picard a $y'=y$, $y(0)=1$, con polinomi a coefficienti esatti.
+@ The program applies Picard's approximations to $y'=y$, $y(0)=1$, with polynomials with exact coefficients.
+```python Un esponenziale che si costruisce da solo ¦ An exponential that builds itself
+from fractions import Fraction as F
+
+def ⟦integra¦integrate⟧(p):
+    return [F(0)] + [a / (k + 1) for k, a in enumerate(p)]
+
+def ⟦valore¦value⟧(p, x):
+    return float(sum(a * F(x) ** k for k, a in enumerate(p)))
+
+y = [F(1)]
+for ⟦giro¦round_⟧ in range(1, 6):
+    y = ⟦integra¦integrate⟧(y)
+    y[0] += 1
+    print(⟦giro¦round_⟧, *y, f"  y(1) = {⟦valore¦value⟧(y, 1):.4f}")
+>>> uscita
+1 1 1   y(1) = 2.0000
+2 1 1 1/2   y(1) = 2.5000
+3 1 1 1/2 1/6   y(1) = 2.6667
+4 1 1 1/2 1/6 1/24   y(1) = 2.7083
+5 1 1 1/2 1/6 1/24 1/120   y(1) = 2.7167
+```
+Ogni giro aggiunge un termine della serie di $e^x$. La stessa procedura funziona per equazioni senza soluzione in formula, e lì la successione è la dimostrazione che una soluzione c'è.
+@ Every round adds a term of the series of $e^x$. The same procedure works for equations without a solution in formula, and there the sequence is the proof that a solution exists.
+
+# errori
+::: errore Confondere «non so scriverla» con «non esiste» ¦ Confusing “I cannot write it” with “it does not exist”
+$y'=e^{-x^2}+\sin y$ è priva di una soluzione in formula. Il teorema assicura che c'è ed è unica, e un metodo numerico la calcola con la precisione voluta.
+@ $y'=e^{-x^2}+\sin y$ has no solution in formula. The theorem ensures that there is one and it is unique, and a numerical method calculates it with the desired precision.
+:::
+::: errore Sommare soluzioni di un'equazione completa ¦ Adding solutions of a complete equation
+Se $y_1$ e $y_2$ risolvono $y'+y=1$, la loro somma risolve $y'+y=2$. La sovrapposizione vale per l'omogenea; nella completa si sommano una particolare e un'omogenea.
+@ If $y_1$ and $y_2$ solve $y'+y=1$, their sum solves $y'+y=2$. Superposition holds for the homogeneous equation; in the complete one we add a particular solution and a homogeneous one.
+:::
+::: errore Simulare oltre l'esplosione ¦ Simulating beyond the explosion
+Con passo $h=0{,}1$ Eulero attraversa $x=1$ in $y'=y^2$, $y(0)=1$ e restituisce un numero finito in $x=1{,}1$. È privo di significato: la soluzione è finita prima. Quando i valori crescono molto, si dimezza il passo e si confronta.
+@ With step $h=0.1$ Euler crosses $x=1$ in $y'=y^2$, $y(0)=1$ and returns a finite number at $x=1.1$. It is meaningless: the solution ended before. When the values grow a lot, we halve the step and compare.
+:::
+
+# esercizi
+::: esercizio Il teorema si applica? ¦ Does the theorem apply? [base]
+Di' se il teorema garantisce esistenza e unicità per $y'=\sqrt[3]{y}$ da $y(0)=0$, per $y'=x\,y^2$ da $y(0)=5$, per $y'=\tfrac yx$ da $y(0)=1$.
+@ Say whether the theorem guarantees existence and uniqueness for $y'=\sqrt[3]{y}$ from $y(0)=0$, for $y'=x\,y^2$ from $y(0)=5$, for $y'=\tfrac yx$ from $y(0)=1$.
+>>> soluzione
+**La prima.** La funzione è continua e la derivata rispetto a $y$ è infinita in $0$: esistenza sì, unicità senza garanzia.
+@ **The first.** The function is continuous and the derivative with respect to $y$ is infinite at $0$: existence yes, uniqueness without guarantee.
+---
+**La seconda.** Tutto è regolare: una soluzione, una sola, vicino a $0$.
+@ **The second.** Everything is regular: one solution, only one, near $0$.
+---
+**La terza.** In $x=0$ la funzione è indefinita, e il teorema tace. In effetti le soluzioni $y=Cx$ passano tutte per l'origine e nessuna per $(0,1)$.
+@ **The third.** At $x=0$ the function is undefined, and the theorem is silent. In fact the solutions $y=Cx$ all pass through the origin and none through $(0,1)$.
+:::
+::: esercizio Da secondo ordine a sistema ¦ From second order to system [base]
+Scrivi come sistema $x''+0{,}2x'+4x=\cos t$ e indica lo stato iniziale di un corpo fermo in $x=1$.
+@ Write as a system $x''+0.2x'+4x=\cos t$ and give the initial state of a body at rest at $x=1$.
+>>> soluzione
+**Il sistema.** $x'=v$, $v'=\cos t-0{,}2v-4x$.
+@ **The system.** $x'=v$, $v'=\cos t-0.2v-4x$.
+---
+**Lo stato.** $(x,v)=(1,0)$. In questa forma ogni metodo del primo ordine si applica senza modifiche.
+@ **The state.** $(x,v)=(1,0)$. In this form every first order method applies without changes.
+:::
+::: esercizio Il momento dell'esplosione ¦ The moment of the explosion [medio]
+Verifica che $y=\tfrac{y_0}{1-y_0x}$ risolve $y'=y^2$ con $y(0)=y_0$. Per quali $y_0$ la soluzione vive per ogni $x\ge0$?
+@ Check that $y=\tfrac{y_0}{1-y_0x}$ solves $y'=y^2$ with $y(0)=y_0$. For which $y_0$ does the solution live for every $x\ge0$?
+>>> soluzione
+**La verifica.** $y'=\tfrac{y_0^2}{(1-y_0x)^2}=y^2$, e $y(0)=y_0$.
+@ **The check.** $y'=\tfrac{y_0^2}{(1-y_0x)^2}=y^2$, and $y(0)=y_0$.
+---
+**L'esplosione.** Il denominatore si annulla in $x=\tfrac1{y_0}$, che sta a destra di zero quando $y_0>0$.
+@ **The explosion.** The denominator vanishes at $x=\tfrac1{y_0}$, which lies to the right of zero when $y_0>0$.
+---
+**La risposta.** Per $y_0\le0$ la soluzione vive per sempre, e tende a zero dal basso.
+@ **The answer.** For $y_0\le0$ the solution lives for ever, and tends to zero from below.
+:::
+::: esercizio Una particolare e tutte le altre ¦ One particular and all the others [medio]
+Verifica che $y_p=x-1$ risolve $y'+y=x$ e scrivi tutte le soluzioni. Che cosa hanno in comune per $x$ grande?
+@ Check that $y_p=x-1$ solves $y'+y=x$ and write all the solutions. What do they have in common for large $x$?
+>>> soluzione
+**La particolare.** $1+(x-1)=x$.
+@ **The particular one.** $1+(x-1)=x$.
+---
+**L'omogenea.** $y'+y=0$ ha soluzioni $Ce^{-x}$. Quindi $y=x-1+Ce^{-x}$.
+@ **The homogeneous one.** $y'+y=0$ has solutions $Ce^{-x}$. Hence $y=x-1+Ce^{-x}$.
+---
+**Per $x$ grande.** Il termine con $C$ svanisce e tutte si appoggiano alla retta $x-1$: la condizione iniziale viene dimenticata.
+@ **For large $x$.** The term with $C$ vanishes and all settle on the line $x-1$: the initial condition is forgotten.
+:::
+::: esercizio Quanto si allontanano due storie ¦ How far apart two histories drift [avanzato]
+Due soluzioni di $y'=f(x,y)$ con $\left|\tfrac{\partial f}{\partial y}\right|\le L$ partono a distanza $\delta$. Mostra che dopo un tempo $x$ distano al massimo $\delta\,e^{Lx}$. Se $L=1$ e l'errore iniziale è $10^{-6}$, fino a quando la previsione ha errore sotto $0{,}1$?
+@ Two solutions of $y'=f(x,y)$ with $\left|\tfrac{\partial f}{\partial y}\right|\le L$ start at distance $\delta$. Show that after a time $x$ they are at most $\delta\,e^{Lx}$ apart. If $L=1$ and the initial error is $10^{-6}$, until when does the prediction have error below $0.1$?
+>>> soluzione
+**La stessa disuguaglianza.** Con $u=(y-z)^2$ si ha $u'\le2Lu$, quindi $u\,e^{-2Lx}$ decresce e $u(x)\le\delta^2e^{2Lx}$.
+@ **The same inequality.** With $u=(y-z)^2$ we have $u'\le2Lu$, hence $u\,e^{-2Lx}$ decreases and $u(x)\le\delta^2e^{2Lx}$.
+---
+**La radice.** $|y-z|\le\delta\,e^{Lx}$.
+@ **The root.** $|y-z|\le\delta\,e^{Lx}$.
+---
+**Il tempo garantito.** $10^{-6}e^x\le0{,}1$ per $x\le\ln10^5=11{,}5$. Migliorare di mille volte la misura iniziale allunga l'orizzonte soltanto di $\ln1000=6{,}9$: è il problema di chi prevede il tempo.
+@ **The guaranteed time.** $10^{-6}e^x\le0.1$ for $x\le\ln10^5=11.5$. Improving the initial measurement a thousand times lengthens the horizon only by $\ln1000=6.9$: it is the problem of whoever forecasts the weather.
+:::
+
+# domande
+::: domanda Curve che si incrociano ¦ Curves that cross
+Due soluzioni della stessa equazione del primo ordine, con $f$ regolare, hanno i grafici che si incrociano in un punto. Allora:
+@ Two solutions of the same first order equation, with $f$ regular, have graphs that cross at a point. Then:
+( ) Una delle due è sbagliata per forza di segno. | Il segno è irrilevante: conta che passino per lo stesso punto.
+@ One of the two must have the wrong sign. | The sign is irrelevant: what matters is that they pass through the same point.
+(x) Sono la stessa soluzione. | Da quel punto ne parte una sola, in avanti e all'indietro.
+@ They are the same solution. | From that point only one starts, forwards and backwards.
+( ) È normale, come per due moti di un pendolo. | Il pendolo ha un'equazione del secondo ordine: lì conta anche la velocità.
+@ It is normal, as for two motions of a pendulum. | The pendulum has a second order equation: there the velocity counts too.
+:::
+::: domanda Che cosa promette il teorema ¦ What the theorem promises
+$f$ è regolare in tutto il piano. Il teorema garantisce che la soluzione da $(0,1)$:
+@ $f$ is regular in the whole plane. The theorem guarantees that the solution from $(0,1)$:
+( ) Esiste per ogni $x$. | $y'=y^2$ è regolare ovunque ed esplode in $x=1$.
+@ Exists for every $x$. | $y'=y^2$ is regular everywhere and blows up at $x=1$.
+( ) Si può scrivere con una formula. | Esistenza e formula sono cose diverse.
+@ Can be written with a formula. | Existence and formula are different things.
+(x) Esiste ed è unica su un intervallo attorno a $0$. | La lunghezza dell'intervallo dipende dal caso.
+@ Exists and is unique on an interval around $0$. | The length of the interval depends on the case.
+:::
+::: domanda La somma di due soluzioni ¦ The sum of two solutions
+Per quale equazione la somma di due soluzioni è ancora una soluzione?
+@ For which equation is the sum of two solutions still a solution?
+( ) $y'=y^2$ | $(y_1+y_2)^2$ contiene il doppio prodotto: la legge è priva di linearità.
+@ $y'=y^2$ | $(y_1+y_2)^2$ contains the double product: the law lacks linearity.
+(x) $y''+x\,y=0$ | È lineare e omogenea; il coefficiente $x$ può variare liberamente.
+@ $y''+x\,y=0$ | It is linear and homogeneous; the coefficient $x$ may vary freely.
+( ) $y'+y=3$ | È lineare e completa: la somma risolverebbe l'equazione con $6$.
+@ $y'+y=3$ | It is linear and complete: the sum would solve the equation with $6$.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Con $f$ e $\tfrac{\partial f}{\partial y}$ continue, da ogni punto parte una soluzione, una sola.
+@ With $f$ and $\tfrac{\partial f}{\partial y}$ continuous, from every point one solution starts, only one.
+- La garanzia è locale: una soluzione può esplodere in un tempo finito.
+@ The guarantee is local: a solution can blow up in a finite time.
+- Un'equazione di ordine $n$ è un sistema del primo ordine con $n$ dati iniziali.
+@ An equation of order $n$ is a first order system with $n$ initial data.
+- Nelle lineari la soluzione generale è una particolare più lo spazio delle omogenee.
+@ In linear ones the general solution is a particular one plus the space of the homogeneous ones.
+:::
+**Prima di questa lezione**: [Leggi scritte come pendenze](unit:equazioni-differenziali-1). Per la struttura lineare: [Nucleo, immagine e ciò che si perde](unit:applicazioni-lineari-2).
+@ **Before this lesson**: [Laws written as slopes](unit:equazioni-differenziali-1). For the linear structure: [Null space, image and what is lost](unit:applicazioni-lineari-2).
+**Dopo questa lezione**: [Metodi per risolvere](unit:equazioni-differenziali-3).
+@ **After this lesson**: [Methods for solving](unit:equazioni-differenziali-3).
+**Per approfondire**: M. W. Hirsch, S. Smale e R. L. Devaney, *Differential Equations, Dynamical Systems, and an Introduction to Chaos*, il capitolo 7; J. Gleick, *Caos*.
+@ **Further reading**: M. W. Hirsch, S. Smale and R. L. Devaney, *Differential Equations, Dynamical Systems, and an Introduction to Chaos*, chapter 7; J. Gleick, *Chaos*.

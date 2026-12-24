@@ -957,3 +957,108 @@ def campioni(en):
             dict(t='text', p=[322, 184], s=T(en, 'onda apparente', 'apparent wave'), c='force2', size=15, parte='b'),
         ],
     )
+
+
+@fig
+def retta_fase(en):
+    """Il grafico di f(y) = y(1 − y) e, sull'asse, le frecce che dicono dove vanno le soluzioni."""
+    P = Piano(110, 132, 178, 300)
+    f = lambda y: y * (1 - y)
+    it = [*P.assi(-0.5, 1.6), P.curva(f, -0.3, 1.32, c='force2', w=3, parte='f')]
+    for da, a in ((-0.12, -0.42), (0.18, 0.42), (0.56, 0.8), (1.42, 1.16)):
+        it.append(P.freccia(da, 0, a, 0, c='force3', w=3.2, parte='f'))
+    it += [
+        P.punto(0, 0, c='force', r=7.5, parte='i'),
+        dict(t='circle', p=[*P.p(0, 0), 3.6], c='body', parte='i'),
+        P.punto(1, 0, c='accent', r=7.5, parte='s'),
+        P.testo(0, 0, '0', c='force', size=17, dx=16, dy=26, parte='i'),
+        P.testo(1, 0, '1', c='accent', size=17, dx=-16, dy=26, parte='s'),
+        P.testo(0, 0, T(en, 'instabile', 'unstable'), c='force', size=14.5, dx=-48, dy=-22, parte='i'),
+        P.testo(1, 0, T(en, 'stabile', 'stable'), c='accent', size=14.5, dx=44, dy=-22, parte='s'),
+        P.testo(0.5, 0.25, 'y′ = y(1 − y)', c='force2', size=16, dy=-12, parte='f'),
+        P.testo(1.58, 0, 'y', c='muted', size=16, dy=-12, i=True),
+    ]
+    return dict(w=412, h=248, items=it)
+
+
+@fig
+def bivio(en):
+    """Le soluzioni di y' = 2√y che partono da zero: una resta ferma, le altre si staccano quando vogliono."""
+    P = Piano(50, 206, 82, 44)
+    it = [*P.assi(-0.3, 4.2, -0.2, 4.3)]
+    for c in (0, 0.7, 1.4, 2.1):
+        it.append(P.curva(lambda x, c=c: (x - c) ** 2, c, c + 2.02, c='force', w=2.4, parte='c'))
+        it.append(P.punto(c, 0, c='force', r=4.5, parte='c'))
+    it += [
+        P.linea(-0.3, 0, 4.1, 0, c='force2', w=3.2, parte='z'),
+        P.punto(0, 0, c='accent', r=6),
+        P.testo(1.4, 0, 'c', c='force', size=17, dy=24, i=True, parte='c'),
+        P.testo(3.65, 0, 'y = 0', c='force2', size=15.5, dy=-10, i=True, parte='z'),
+        P.testo(3.42, 0.95, '(x − c)²', c='force', size=16, a='start', i=True, parte='c'),
+        P.testo(0, 0, '(0, 0)', c='accent', size=14.5, dx=-22, dy=22),
+    ]
+    return dict(w=412, h=240, items=it)
+
+
+@fig
+def regimi(en):
+    """Un oscillatore che parte da 1 con tre smorzamenti: poco, critico, molto."""
+    P = Piano(40, 128, 40, 96)
+    poco = lambda t: math.exp(-0.25 * t) * (math.cos(0.968 * t) + 0.258 * math.sin(0.968 * t))
+    critico = lambda t: (1 + t) * math.exp(-t)
+    a, b = 0.2679, 3.7321
+    molto = lambda t: (b * math.exp(-a * t) - a * math.exp(-b * t)) / (b - a)
+    return dict(
+        w=412,
+        h=232,
+        items=[
+            *P.assi(-0.15, 9.1, -0.95, 1.15),
+            P.curva(lambda t: math.exp(-0.25 * t), 0, 9, c='muted', w=1.5, dash=True, parte='a'),
+            P.curva(lambda t: -math.exp(-0.25 * t), 0, 9, c='muted', w=1.5, dash=True, parte='a'),
+            P.curva(poco, 0, 9, c='force', w=3, passi=160, parte='a'),
+            P.curva(molto, 0, 9, c='force3', w=3, parte='c'),
+            P.curva(critico, 0, 9, c='force2', w=3, parte='b'),
+            P.punto(0, 1, c='accent', r=5.5),
+            P.testo(3.2, -0.44, 'γ < ω', c='force', size=16, dy=24, parte='a'),
+            P.testo(4.3, 0.36, 'γ > ω', c='force3', size=16, dx=8, dy=-10, parte='c'),
+            P.testo(6.5, 0, 'γ = ω', c='force2', size=16, dy=24, parte='b'),
+            P.testo(9.05, 0, 't', c='muted', size=16, dx=-2, dy=20, i=True),
+        ],
+    )
+
+
+@fig
+def epidemia(en):
+    """Suscettibili, contagiosi e guariti nel modello SIR con R₀ = 3."""
+    P = Piano(34, 208, 3.5, 178)
+    R0, g, h = 3, 0.1, 0.25
+    s, i = 0.999, 0.001
+    S, I, R = [], [], []
+    for k in range(421):
+        if k % 4 == 0:
+            S.append((k * h, s))
+            I.append((k * h, i))
+            R.append((k * h, 1 - s - i))
+        a, b = -R0 * g * s * i, R0 * g * s * i - g * i
+        u, v = s + h / 2 * a, i + h / 2 * b
+        s, i = s - h * R0 * g * u * v, i + h * (R0 * g * u * v - g * v)
+    cima = max(I, key=lambda q: q[1])
+    return dict(
+        w=412,
+        h=246,
+        items=[
+            *P.assi(-1, 107, -0.03, 1.12),
+            P.linea(0, 1 / R0, cima[0], 1 / R0, c='accent', w=1.8, dash=True, parte='p'),
+            P.linea(cima[0], 0, cima[0], 1 / R0, c='accent', w=1.8, dash=True, parte='p'),
+            P.spezzata(S, c='force2', w=3, parte='s'),
+            P.spezzata(R, c='force3', w=3, parte='r'),
+            P.spezzata(I, c='force', w=3, parte='i'),
+            P.punto(*cima, c='accent', r=5.5, parte='p'),
+            P.testo(14, 0.99, 'S', c='force2', size=18, dy=24, dx=2, i=True, parte='s'),
+            P.testo(64, 0.2, 'I', c='force', size=18, dx=6, dy=2, i=True, parte='i'),
+            P.testo(72, 0.86, 'R', c='force3', size=18, dy=-20, i=True, parte='r'),
+            P.testo(0, 1 / R0, '1/R₀', c='accent', size=15, dx=26, dy=-8, parte='p'),
+            P.testo(97, 0, T(en, 'giorni', 'days'), c='muted', size=14.5, dy=22),
+            P.testo(cima[0], 0, T(en, 'picco', 'peak'), c='accent', size=14.5, dy=22, parte='p'),
+        ],
+    )

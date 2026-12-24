@@ -1,0 +1,92 @@
+/** La forma comune dei laboratori con un disegno, la formula, i cursori, una frase e i numeri (3.7.0). Ogni strumento è un
+ * modulo che esporta:
+ * - `titolo` e `predefiniti`, la configurazione di partenza;
+ * - `apri(q)`, che riceve il quadro e restituisce `disegna()`, `riparti()` quando cambia la scelta in alto, `stato()` per
+ *   il collaudo e, se servono, `scritta()` con la formula da mostrare e `tocca([x, y])` per rispondere a un tocco sul
+ *   piano. `disegna()` restituisce la figura, la frase, `bene` se la frase è un traguardo e il piano da toccare. */
+import { cornice, corsa, el, elenco, formula, scelta, sv } from './comune.js';
+import { LARGO } from './piano.js';
+
+/** `prepara(q)` legge le formule della configurazione ogni volta che cambia. */
+export function quadro(
+    radice,
+    strumento,
+    configurazione,
+    { classe, alto = 316, scelte: nomeScelte = 'Funzione', prepara, diSolito = {} }
+) {
+    const L = cornice(radice, strumento.titolo, classe),
+        disegno = sv('svg', { viewBox: `0 0 ${LARGO} ${alto}`, class: 'lab-piano lab-legge', role: 'img' }),
+        scritta = el('div', { class: 'lab-formula' }),
+        esito = el('p', { class: 'lab-esito' }),
+        conti = elenco(),
+        corse = el('div', { class: 'lab-corse' });
+    let piano = null;
+
+    const q = {
+        conf: { ...diSolito, ...strumento.predefiniti, ...configurazione },
+        comandi: L.comandi,
+        conti: conti.scrivi,
+        mostra,
+        /** Un cursore che ridisegna a ogni movimento. */
+        corsa(nome, valore, opzioni) {
+            const c = corsa(nome, valore, {
+                ...opzioni,
+                al: v => {
+                    opzioni.al(v);
+                    mostra();
+                }
+            });
+            corse.append(c.nodo);
+            return c;
+        }
+    };
+    prepara?.(q);
+    const aperto = strumento.apri(q);
+
+    function mostra() {
+        const { figura, frase, bene, toccato = null } = aperto.disegna();
+        piano = toccato;
+        disegno.replaceChildren(...figura.flat().filter(Boolean));
+        disegno.setAttribute('aria-label', frase);
+        esito.textContent = frase;
+        esito.className = 'lab-esito' + (bene ? ' si' : '');
+        L.di(frase);
+        const tex = aperto.scritta?.();
+        if (tex) formula(scritta, tex);
+    }
+
+    /** Passa a un'altra scelta: ciò che la nuova non dice torna com'è di solito, senza eredità dalla precedente. */
+    function cambia(nuova) {
+        for (const voce of new Set(q.conf.scelte.flatMap(Object.keys))) delete q.conf[voce];
+        Object.assign(q.conf, { ...diSolito, ...strumento.predefiniti, ...nuova });
+        prepara?.(q);
+        aperto.riparti();
+        mostra();
+    }
+
+    const { scelte } = q.conf;
+    if (scelte?.length > 1)
+        L.comandi.prepend(
+            scelta(
+                nomeScelte,
+                scelte.map((s, i) => [i, s.nome || s.f]),
+                0,
+                i => cambia(scelte[i])
+            )
+        );
+    if (aperto.tocca) {
+        disegno.classList.add('da-toccare');
+        disegno.addEventListener('click', e => {
+            const punto = piano?.valori(disegno, e);
+            if (!punto) return;
+            aperto.tocca(punto);
+            mostra();
+        });
+    }
+    L.corpo.append(
+        el('div', { class: 'lab-figura' }, disegno, scritta),
+        el('div', { class: 'lab-lato' }, corse, esito, conti.nodo)
+    );
+    mostra();
+    return { chiudi: L.chiudi, stato: () => aperto.stato() };
+}

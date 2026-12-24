@@ -1,0 +1,282 @@
+unit: equazioni-differenziali-1
+titolo: Leggi scritte come pendenze ¦ Laws written as slopes
+sottotitolo: Quando si conosce il ritmo di una grandezza e si cerca la grandezza ¦ When we know the rate of a quantity and look for the quantity
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Il caffè dimenticato ¦ The forgotten coffee
+Un caffè esce a $90$ gradi in una stanza a $20$. Dopo cinque minuti è a $70$. Dopo dieci sarà a $50$? E quando arriverà a $40$, la temperatura a cui si beve volentieri? Nessuno conosce in anticipo la formula della temperatura. Si conosce soltanto una regola: più il caffè è caldo rispetto alla stanza, più in fretta si raffredda.
+@ A coffee comes out at $90$ degrees in a room at $20$. After five minutes it is at $70$. After ten will it be at $50$? And when will it reach $40$, the temperature at which it is pleasant to drink? Nobody knows the formula for the temperature in advance. Only a rule is known: the hotter the coffee compared with the room, the faster it cools.
+:::
+Molte leggi della natura hanno questa forma. Dicono come una grandezza **cambia** in base a quanto vale adesso: una popolazione, una carica elettrica, un'epidemia, un pianeta. Una regola del genere è un'**equazione differenziale**: l'incognita è una funzione intera, e l'informazione disponibile riguarda la sua derivata. In questa lezione impariamo a leggerla come un disegno di pendenze, e a seguirne le soluzioni con il dito prima che con le formule.
+@ Many laws of nature have this form. They say how a quantity **changes** according to what it is worth now: a population, an electric charge, an epidemic, a planet. A rule of this kind is a **differential equation**: the unknown is a whole function, and the available information concerns its derivative. In this lesson we learn to read it as a drawing of slopes, and to follow its solutions with a finger before doing so with formulas.
+
+# idea
+::: idea Una freccia in ogni punto ¦ An arrow at every point
+$y'=f(x,y)$ assegna una pendenza a ogni punto del piano. Una soluzione è una curva che, dovunque passi, ha esattamente la pendenza scritta lì. Il disegno contiene tutte le soluzioni insieme; il punto di partenza ne sceglie una.
+@ $y'=f(x,y)$ assigns a slope to every point of the plane. A solution is a curve that, wherever it passes, has exactly the slope written there. The drawing contains all the solutions together; the starting point chooses one of them.
+:::
+Si pensi a una foglia caduta in un fiume. In ogni punto l'acqua ha una direzione, e la foglia la segue istante per istante, senza conoscere la meta. Due foglie lasciate in punti diversi fanno percorsi diversi, pur obbedendo alla stessa corrente. La corrente è l'equazione, il percorso è la soluzione, il punto in cui la foglia cade è la **condizione iniziale**.
+@ Think of a leaf fallen into a river. At every point the water has a direction, and the leaf follows it instant by instant, without knowing the destination. Two leaves dropped at different points follow different paths, though obeying the same current. The current is the equation, the path is the solution, the point where the leaf falls is the **initial condition**.
+Per il caffè, $T'=-k(T-20)$. Sopra i venti gradi la pendenza è negativa e si scende; a venti è zero e si resta fermi; sotto si sale. Senza risolvere nulla si vede già il finale: qualunque sia la partenza, si arriva alla temperatura della stanza.
+@ For the coffee, $T'=-k(T-20)$. Above twenty degrees the slope is negative and we go down; at twenty it is zero and we stay still; below we go up. Without solving anything we already see the ending: whatever the start, we arrive at the temperature of the room.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Una foglia ha inerzia e può tagliare una curva della corrente. Una soluzione segue la pendenza in modo esatto, in ogni punto.
+@ A leaf has inertia and can cut a bend of the current. A solution follows the slope exactly, at every point.
+- In un fiume l'acqua si mescola e due foglie possono incontrarsi. Sotto ipotesi miti due soluzioni della stessa equazione non si toccano mai, e la prossima lezione spiega perché.
+@ In a river the water mixes and two leaves can meet. Under mild hypotheses two solutions of the same equation never touch, and the next lesson explains why.
+
+# esperimento
+::: previsione Partire troppo in alto ¦ Starting too high
+$y'=y(1-y)$ descrive una popolazione che cresce fino a riempire lo spazio disponibile, qui uguale a $1$. Che cosa succede se si parte da $1{,}5$?
+@ $y'=y(1-y)$ describes a population growing until it fills the available space, here equal to $1$. What happens if we start from $1.5$?
+( ) continua a crescere
+@ it keeps growing
+(x) scende verso $1$
+@ it falls towards $1$
+( ) scende fino a $0$
+@ it falls to $0$
+( ) resta a $1{,}5$
+@ it stays at $1.5$
+>>> esito
+In $1{,}5$ la pendenza è $1{,}5\cdot(-0{,}5)=-0{,}75$: si scende. Avvicinandosi a $1$ la pendenza si spegne, e la curva si appoggia al livello $1$ senza attraversarlo. La popolazione in eccesso si riduce fino a ciò che l'ambiente sostiene.
+@ At $1.5$ the slope is $1.5\cdot(-0.5)=-0.75$: we go down. As we approach $1$ the slope dies out, and the curve settles on the level $1$ without crossing it. The excess population is reduced to what the environment sustains.
+:::
+::: laboratorio pendenze
+{"vista":"campo","f":"y*(1-y)","x":[0,8],"y":[-0.4,1.8],"x0":0,"y0":0.1,"scelte":[{"nome":"y′ = y(1 − y)","f":"y*(1-y)","x":[0,8],"y":[-0.4,1.8],"x0":0,"y0":0.1},{"nome":"y′ = x − y","f":"x-y","x":[-1,5],"y":[-2,4],"x0":0,"y0":2},{"nome":"y′ = −y/2","f":"-y/2","x":[0,8],"y":[-3,3],"x0":0,"y0":2.5},{"nome":"y′ = cos x","f":"cos(x)","x":[0,10],"y":[-3,3],"x0":0,"y0":0}]}
+---
+Tocca il piano per cambiare il punto di partenza. Per la prima equazione prova sopra $1$, fra $0$ e $1$, sotto $0$: quante storie diverse ci sono? Nell'ultima, dove la pendenza dipende soltanto da $x$, che relazione c'è fra due soluzioni qualunque?
+@ Touch the plane to change the starting point. For the first equation try above $1$, between $0$ and $1$, below $0$: how many different stories are there? In the last one, where the slope depends only on $x$, what relation is there between any two solutions?
+:::
+La prima ha tre storie: chi parte sopra $1$ scende a $1$, chi parte in mezzo sale a $1$, chi parte sotto $0$ precipita. I livelli $0$ e $1$ sono soluzioni ferme. In $y'=\cos x$ tutte le curve sono copie traslate in verticale di $\sin x$: è il caso già noto delle primitive, dove la costante $C$ sceglie la copia.
+@ The first has three stories: whoever starts above $1$ falls to $1$, whoever starts in the middle rises to $1$, whoever starts below $0$ plunges. The levels $0$ and $1$ are still solutions. In $y'=\cos x$ all the curves are copies of $\sin x$ shifted vertically: it is the already known case of antiderivatives, where the constant $C$ chooses the copy.
+
+# formalismo
+::: definizione Equazione differenziale e problema di Cauchy ¦ Differential equation and Cauchy problem
+Un'equazione differenziale lega una funzione incognita $y(x)$ alle sue derivate. L'**ordine** è quello della derivata più alta. Un **problema di Cauchy** del primo ordine è
+@ A differential equation links an unknown function $y(x)$ to its derivatives. The **order** is that of the highest derivative. A first order **Cauchy problem** is
+$$y'=f(x,y),\qquad y(x_0)=y_0.$$
+Una **soluzione** è una funzione derivabile che soddisfa entrambe le condizioni su un intervallo contenente $x_0$.
+@ A **solution** is a differentiable function satisfying both conditions on an interval containing $x_0$.
+:::
+Verificare una soluzione è facile anche quando trovarla è difficile: si deriva e si sostituisce. Per esempio $y=x-1+Ce^{-x}$ soddisfa $y'=x-y$ per ogni $C$, perché $y'=1-Ce^{-x}$ e $x-y=1-Ce^{-x}$. La condizione $y(0)=2$ dà $C=3$.
+@ Checking a solution is easy even when finding it is hard: we differentiate and substitute. For example $y=x-1+Ce^{-x}$ satisfies $y'=x-y$ for every $C$, because $y'=1-Ce^{-x}$ and $x-y=1-Ce^{-x}$. The condition $y(0)=2$ gives $C=3$.
+Quando $f$ dipende soltanto da $y$ l'equazione si dice **autonoma**: la legge è la stessa oggi e domani. Il suo comportamento si legge su una retta sola.
+@ When $f$ depends only on $y$ the equation is called **autonomous**: the law is the same today and tomorrow. Its behaviour is read on a single line.
+::: lettura Una retta che racconta il futuro ¦ A line that tells the future
+{{fig:retta_fase}}
+---
+$$y'=\parte{f}{y(1-y)}\qquad\parte{i}{y=0}\qquad\parte{s}{y=1}$$
+[f] $y(1-y)$ : sopra l'asse si cresce, sotto si cala: le frecce seguono il segno
+@ above the axis we grow, below we decrease: the arrows follow the sign
+[i] $y=0$ : equilibrio instabile: le frecce se ne allontanano
+@ unstable equilibrium: the arrows move away from it
+[s] $y=1$ : equilibrio stabile: le frecce vi arrivano da entrambi i lati
+@ stable equilibrium: the arrows arrive from both sides
+:::
+::: definizione Equilibri ¦ Equilibria
+Un valore $\bar y$ con $f(\bar y)=0$ è un **equilibrio**: la funzione costante $y=\bar y$ è una soluzione. È **stabile** se chi parte vicino resta vicino, e **attrattivo** se vi ritorna. Se $f'(\bar y)<0$ l'equilibrio è stabile e attrattivo; se $f'(\bar y)>0$ è instabile.
+@ A value $\bar y$ with $f(\bar y)=0$ is an **equilibrium**: the constant function $y=\bar y$ is a solution. It is **stable** if whoever starts near stays near, and **attracting** if they return to it. If $f'(\bar y)<0$ the equilibrium is stable and attracting; if $f'(\bar y)>0$ it is unstable.
+:::
+Le equazioni si scrivono traducendo una frase. Il metodo più sicuro è un bilancio: ritmo di variazione uguale a ciò che entra meno ciò che esce, ciascuno per unità di tempo.
+@ Equations are written by translating a sentence. The safest method is a balance: rate of change equals what enters minus what leaves, each per unit of time.
+| Frase | Equazione |
+@ | Sentence | Equation |
+|---|---|
+| ogni nucleo decade con la stessa probabilità in ogni istante | $N'=-\lambda N$ |
+@ | every nucleus decays with the same probability at every instant | $N'=-\lambda N$ |
+| ci si raffredda in proporzione alla differenza | $T'=-k(T-T_a)$ |
+@ | cooling is proportional to the difference | $T'=-k(T-T_a)$ |
+| si cresce in proporzione, con un tetto $K$ | $P'=rP\left(1-\tfrac PK\right)$ |
+@ | growth is proportional, with a ceiling $K$ | $P'=rP\left(1-\tfrac PK\right)$ |
+| massa per accelerazione uguale forza | $m\,x''=F(x,x')$ |
+@ | mass times acceleration equals force | $m\,x''=F(x,x')$ |
+Dal disegno si può anche calcolare. Partendo da un punto si segue la pendenza per un tratto $h$, si rilegge la pendenza nel punto raggiunto, si prosegue: $y_{n+1}=y_n+h\,f(x_n,y_n)$. È il **metodo di Eulero**, e il laboratorio lo mostra spuntando «Passi di Eulero».
+@ From the drawing we can also calculate. Starting from a point we follow the slope for a stretch $h$, read the slope again at the point reached, and go on: $y_{n+1}=y_n+h\,f(x_n,y_n)$. It is **Euler's method**, and the laboratory shows it by ticking “Euler steps”.
+::: approfondimento Un anagramma per una scoperta ¦ An anagram for a discovery
+Nel 1676 Newton scrisse a Leibniz una lunga lettera, in cui dichiarava di possedere un metodo potente senza svelarlo. Per garantirsi la priorità inserì un anagramma: una fila di lettere, `6accdae13eff7i3l…`, che riordinate danno una frase latina. Tradotta liberamente, dice che è utile risolvere equazioni che contengono quantità e i loro ritmi di variazione. Era il cuore della sua fisica: le leggi del moto fissano le derivate, e il moto dei pianeti si trova risolvendo. Tre secoli dopo le previsioni del tempo, le orbite delle sonde e i modelli di un'epidemia partono dalla stessa idea, con il calcolatore al posto della penna.
+@ In 1676 Newton wrote Leibniz a long letter, in which he declared that he possessed a powerful method without revealing it. To secure priority he inserted an anagram: a row of letters, `6accdae13eff7i3l…`, which rearranged give a Latin sentence. Freely translated, it says that it is useful to solve equations containing quantities and their rates of change. It was the heart of his physics: the laws of motion fix the derivatives, and the motion of the planets is found by solving. Three centuries later weather forecasts, the orbits of probes and the models of an epidemic start from the same idea, with the computer in place of the pen.
+:::
+
+# dimostrazione
+**Perché il segno di $f'$ decide la stabilità.** Sia $f(\bar y)=0$ e $f'(\bar y)<0$. Vicino a $\bar y$ la funzione $f$ è positiva a sinistra e negativa a destra. Una soluzione che parte poco sotto $\bar y$ ha quindi derivata positiva e sale; una che parte poco sopra scende. Entrambe si muovono verso $\bar y$ e lo raggiungono come limite: un limite diverso $\ell$ richiederebbe $f(\ell)=0$, e vicino a $\bar y$ l'unico zero è $\bar y$. Con $f'(\bar y)>0$ i segni sono scambiati e ci si allontana. $\square$
+@ **Why the sign of $f'$ decides stability.** Let $f(\bar y)=0$ and $f'(\bar y)<0$. Near $\bar y$ the function $f$ is positive on the left and negative on the right. A solution starting slightly below $\bar y$ therefore has positive derivative and rises; one starting slightly above falls. Both move towards $\bar y$ and have it as their limit: a different limit $\ell$ would require $f(\ell)=0$, and near $\bar y$ the only zero is $\bar y$. With $f'(\bar y)>0$ the signs are swapped and we move away. $\square$
+**Con quale rapidità.** Posto $u=y-\bar y$, lo sviluppo di Taylor dà $u'=f(\bar y+u)\approx f'(\bar y)\,u$. Vicino all'equilibrio lo scarto si comporta come $e^{f'(\bar y)\,x}$: la derivata di $f$ è anche la velocità del ritorno.
+@ **How fast.** With $u=y-\bar y$, the Taylor expansion gives $u'=f(\bar y+u)\approx f'(\bar y)\,u$. Near the equilibrium the deviation behaves like $e^{f'(\bar y)\,x}$: the derivative of $f$ is also the speed of return.
+
+# esempi
+::: esempio Quando bere il caffè ¦ When to drink the coffee
+$T'=-k(T-20)$, $T(0)=90$, $T(5)=70$.
+@ $T'=-k(T-20)$, $T(0)=90$, $T(5)=70$.
+**La soluzione.** $T=20+70e^{-kt}$: si verifica derivando, $T'=-70ke^{-kt}=-k(T-20)$, e $T(0)=90$.
+@ **The solution.** $T=20+70e^{-kt}$: it is checked by differentiating, $T'=-70ke^{-kt}=-k(T-20)$, and $T(0)=90$.
+**La costante.** $70=20+70e^{-5k}$ dà $k=\tfrac15\ln\tfrac75=0{,}0673$ al minuto.
+@ **The constant.** $70=20+70e^{-5k}$ gives $k=\tfrac15\ln\tfrac75=0.0673$ per minute.
+**Le risposte.** Dopo dieci minuti è a $55{,}7$ gradi: nel secondo intervallo ha perso $14{,}3$ gradi, meno dei $20$ del primo. Arriva a $40$ quando $e^{-kt}=\tfrac27$, cioè dopo $18{,}6$ minuti.
+@ **The answers.** After ten minutes it is at $55.7$ degrees: in the second interval it has lost $14.3$ degrees, less than the $20$ of the first. It reaches $40$ when $e^{-kt}=\tfrac27$, that is after $18.6$ minutes.
+:::
+::: esempio Dal rubinetto all'equazione ¦ From the tap to the equation
+Un serbatoio contiene $100$ litri di acqua pura. Entrano $2$ litri al minuto con $30$ grammi di sale per litro, la miscela resta omogenea, e ne escono $2$ litri al minuto. Quanto sale c'è dopo molto tempo?
+@ A tank contains $100$ litres of pure water. $2$ litres per minute come in with $30$ grams of salt per litre, the mixture stays uniform, and $2$ litres per minute go out. How much salt is there after a long time?
+**Il bilancio.** Entrano $60$ grammi al minuto. Escono $2\cdot\tfrac Q{100}=\tfrac Q{50}$. Quindi $Q'=60-\tfrac Q{50}$.
+@ **The balance.** $60$ grams per minute come in. $2\cdot\tfrac Q{100}=\tfrac Q{50}$ go out. Hence $Q'=60-\tfrac Q{50}$.
+**L'equilibrio.** $60=\tfrac Q{50}$ dà $Q=3000$ grammi, cioè la concentrazione dell'acqua che entra. La derivata del secondo membro è $-\tfrac1{50}<0$: l'equilibrio è stabile.
+@ **The equilibrium.** $60=\tfrac Q{50}$ gives $Q=3000$ grams, that is the concentration of the incoming water. The derivative of the right-hand side is $-\tfrac1{50}<0$: the equilibrium is stable.
+**Il tempo.** Lo scarto cala come $e^{-t/50}$: per arrivare al $90\%$ servono $50\ln10\approx115$ minuti.
+@ **The time.** The deviation falls like $e^{-t/50}$: to reach $90\%$ takes $50\ln10\approx115$ minutes.
+:::
+Il programma segue le pendenze del caffè con il metodo di Eulero, a passi sempre più corti.
+@ The program follows the slopes of the coffee with Euler's method, with shorter and shorter steps.
+```python Seguire le pendenze ¦ Following the slopes
+from math import exp, log
+
+k = log(7 / 5) / 5
+⟦vera¦true⟧ = 20 + 70 * exp(-20 * k)
+print("  h     T(20)    ⟦errore¦error⟧")
+for h in (5, 2, 1, 0.5, 0.1):
+    T = 90.0
+    for _ in range(round(20 / h)):
+        T += h * (-k * (T - 20))
+    print(f"{h:4}  {T:7.3f}  {T - ⟦vera¦true⟧:+.3f}")
+print(f"⟦esatta¦exact⟧ {⟦vera¦true⟧:7.3f}")
+>>> uscita
+⟦  h     T(20)    errore¦  h     T(20)    error⟧
+   5   33.569  -4.653
+   2   36.494  -1.728
+   1   37.378  -0.844
+ 0.5   37.804  -0.417
+ 0.1   38.139  -0.083
+⟦esatta  38.222¦exact  38.222⟧
+```
+Dimezzando il passo l'errore si dimezza: Eulero è un metodo di ordine $1$. La stima sta sempre sotto, perché ogni tangente ignora che il raffreddamento rallenta.
+@ Halving the step halves the error: Euler's is a method of order $1$. The estimate is always below, because every tangent ignores the fact that the cooling slows down.
+
+# errori
+::: errore Cercare un numero ¦ Looking for a number
+La soluzione di $y'=2y$ è una funzione, $Ce^{2x}$. Mettere $y'=0$ e trovare $y=0$ dà soltanto l'equilibrio, una delle infinite soluzioni.
+@ The solution of $y'=2y$ is a function, $Ce^{2x}$. Setting $y'=0$ and finding $y=0$ gives only the equilibrium, one of infinitely many solutions.
+:::
+::: errore Trattare il ritmo come costante ¦ Treating the rate as constant
+Il caffè perde $20$ gradi in cinque minuti, e con una proporzione sarebbe a $-10$ dopo venticinque. Il ritmo cambia insieme alla temperatura, e la proporzione vale soltanto per tempi brevissimi.
+@ The coffee loses $20$ degrees in five minutes, and by proportion it would be at $-10$ after twenty-five. The rate changes together with the temperature, and the proportion holds only for very short times.
+:::
+::: errore Dimenticare una condizione iniziale ¦ Forgetting an initial condition
+Un'equazione da sola descrive una famiglia. Per un'equazione del secondo ordine servono due dati: di un sasso lanciato occorre sapere dove parte e con quale velocità.
+@ An equation alone describes a family. For a second order equation two data are needed: of a thrown stone we must know where it starts and with what velocity.
+:::
+
+# esercizi
+::: esercizio Verificare ¦ Checking [base]
+Verifica che $y=\tfrac1{1+Ce^{-x}}$ risolve $y'=y(1-y)$ e trova $C$ se $y(0)=\tfrac1{10}$.
+@ Check that $y=\tfrac1{1+Ce^{-x}}$ solves $y'=y(1-y)$ and find $C$ if $y(0)=\tfrac1{10}$.
+>>> soluzione
+**La derivata.** $y'=\tfrac{Ce^{-x}}{(1+Ce^{-x})^2}$.
+@ **The derivative.** $y'=\tfrac{Ce^{-x}}{(1+Ce^{-x})^2}$.
+---
+**Il secondo membro.** $1-y=\tfrac{Ce^{-x}}{1+Ce^{-x}}$, e il prodotto con $y$ dà la stessa espressione.
+@ **The right-hand side.** $1-y=\tfrac{Ce^{-x}}{1+Ce^{-x}}$, and the product with $y$ gives the same expression.
+---
+**La costante.** $1+C=10$, quindi $C=9$. È la curva di partenza del laboratorio.
+@ **The constant.** $1+C=10$, hence $C=9$. It is the starting curve of the laboratory.
+:::
+::: esercizio Equilibri e frecce ¦ Equilibria and arrows [base]
+Trova gli equilibri di $y'=y^2-4$, di' quali sono stabili e descrivi che cosa fa chi parte da $1$ e chi parte da $3$.
+@ Find the equilibria of $y'=y^2-4$, say which are stable and describe what happens to those starting from $1$ and from $3$.
+>>> soluzione
+**Gli equilibri.** $y=2$ e $y=-2$. La derivata del secondo membro è $2y$: in $2$ vale $4$, instabile; in $-2$ vale $-4$, stabile.
+@ **The equilibria.** $y=2$ and $y=-2$. The derivative of the right-hand side is $2y$: at $2$ it is $4$, unstable; at $-2$ it is $-4$, stable.
+---
+**Le due storie.** Da $1$ la pendenza è $-3$: si scende verso $-2$. Da $3$ è $5$, e la crescita accelera senza fine.
+@ **The two stories.** From $1$ the slope is $-3$: we go down towards $-2$. From $3$ it is $5$, and the growth accelerates without end.
+:::
+::: esercizio La velocità limite ¦ The limiting speed [medio]
+Un paracadutista di $80$ kg cade con resistenza dell'aria $c\,v^2$, $c=0{,}25$ kg/m. Scrivi l'equazione per $v$ e trova la velocità limite.
+@ A parachutist of $80$ kg falls with air resistance $c\,v^2$, $c=0.25$ kg/m. Write the equation for $v$ and find the limiting speed.
+>>> soluzione
+**L'equazione.** $80\,v'=80\cdot9{,}81-0{,}25\,v^2$.
+@ **The equation.** $80\,v'=80\cdot9.81-0.25\,v^2$.
+---
+**L'equilibrio.** $v=\sqrt{\tfrac{784{,}8}{0{,}25}}=56$ m/s, circa $200$ km/h.
+@ **The equilibrium.** $v=\sqrt{\tfrac{784.8}{0.25}}=56$ m/s, about $200$ km/h.
+---
+**La stabilità.** Il secondo membro decresce per $v>0$: chi va più piano accelera, chi va più forte rallenta. Aprendo il paracadute $c$ aumenta, e l'equilibrio si sposta in basso.
+@ **The stability.** The right-hand side decreases for $v>0$: whoever goes slower accelerates, whoever goes faster slows down. Opening the parachute increases $c$, and the equilibrium moves down.
+:::
+::: esercizio Un passo a mano ¦ One step by hand [medio]
+Per $y'=x-y$ con $y(0)=2$, fai due passi di Eulero con $h=0{,}5$ e confronta con la soluzione $y=x-1+3e^{-x}$ in $x=1$.
+@ For $y'=x-y$ with $y(0)=2$, take two Euler steps with $h=0.5$ and compare with the solution $y=x-1+3e^{-x}$ at $x=1$.
+>>> soluzione
+**Il primo passo.** Pendenza $0-2=-2$: $y=2-1=1$ in $x=0{,}5$.
+@ **The first step.** Slope $0-2=-2$: $y=2-1=1$ at $x=0.5$.
+---
+**Il secondo.** Pendenza $0{,}5-1=-0{,}5$: $y=0{,}75$ in $x=1$.
+@ **The second.** Slope $0.5-1=-0.5$: $y=0.75$ at $x=1$.
+---
+**Il confronto.** Il valore esatto è $3e^{-1}=1{,}104$. L'errore è $0{,}35$, grande: con passi così lunghi la pendenza iniziale viene usata troppo a lungo.
+@ **The comparison.** The exact value is $3e^{-1}=1.104$. The error is $0.35$, large: with such long steps the initial slope is used for too long.
+:::
+::: esercizio Pescare troppo ¦ Fishing too much [avanzato]
+Una popolazione di pesci segue $y'=y(1-y)-c$, dove $c$ è il prelievo. Studia gli equilibri al variare di $c$. Che cosa succede a $c=\tfrac14$?
+@ A fish population follows $y'=y(1-y)-c$, where $c$ is the harvest. Study the equilibria as $c$ varies. What happens at $c=\tfrac14$?
+>>> soluzione
+**Gli equilibri.** $y^2-y+c=0$: $y=\tfrac{1\pm\sqrt{1-4c}}2$.
+@ **The equilibria.** $y^2-y+c=0$: $y=\tfrac{1\pm\sqrt{1-4c}}2$.
+---
+**Prelievo moderato.** Per $c<\tfrac14$ sono due. Il maggiore è stabile, il minore instabile ed è una soglia: sotto di essa la popolazione si estingue.
+@ **Moderate harvest.** For $c<\tfrac14$ there are two. The larger is stable, the smaller unstable and it is a threshold: below it the population dies out.
+---
+**La soglia.** A $c=\tfrac14$ i due equilibri si fondono in $\tfrac12$; oltre, spariscono, e la popolazione crolla da qualunque valore. Un aumento minimo del prelievo cambia il destino: si chiama biforcazione, ed è il motivo per cui le riserve di pesca possono crollare all'improvviso.
+@ **The threshold.** At $c=\tfrac14$ the two equilibria merge at $\tfrac12$; beyond it they vanish, and the population collapses from any value. A minimal increase in the harvest changes the fate: it is called a bifurcation, and it is why fish stocks can collapse suddenly.
+:::
+
+# domande
+::: domanda Leggere un campo ¦ Reading a field
+In un campo di pendenze tutti i trattini sulla stessa orizzontale sono paralleli. Che cosa si deduce?
+@ In a slope field all the segments on the same horizontal are parallel. What do we deduce?
+( ) La pendenza dipende soltanto da $x$. | In quel caso sarebbero paralleli i trattini sulla stessa verticale.
+@ The slope depends only on $x$. | In that case the segments on the same vertical would be parallel.
+(x) L'equazione è autonoma. | Lungo un'orizzontale cambia soltanto $x$, e la pendenza lo ignora.
+@ The equation is autonomous. | Along a horizontal only $x$ changes, and the slope ignores it.
+( ) Le soluzioni sono rette. | La pendenza cambia salendo o scendendo, e la curva piega.
+@ The solutions are straight lines. | The slope changes going up or down, and the curve bends.
+:::
+::: domanda Il finale senza la formula ¦ The ending without the formula
+$y'=3-y$ con $y(0)=10$. Per $x\to\infty$ la soluzione tende a:
+@ $y'=3-y$ with $y(0)=10$. For $x\to\infty$ the solution tends to:
+( ) $10$ | È il punto di partenza, dove la pendenza è $-7$.
+@ $10$ | That is the starting point, where the slope is $-7$.
+(x) $3$ | È l'unico equilibrio, e il secondo membro ha derivata $-1$: attrae.
+@ $3$ | It is the only equilibrium, and the right-hand side has derivative $-1$: it attracts.
+( ) $0$ | In $0$ la pendenza è $3$: di lì si riparte salendo.
+@ $0$ | At $0$ the slope is $3$: from there we go up again.
+:::
+::: domanda Tradurre una frase ¦ Translating a sentence
+«Una voce si diffonde in proporzione agli incontri fra chi la sa e chi la ignora.» Con $y$ la frazione di chi la sa:
+@ “A rumour spreads in proportion to the encounters between those who know it and those who do not.” With $y$ the fraction of those who know it:
+( ) $y'=ky$ | Manca chi la ignora: quando tutti sanno, la diffusione deve fermarsi.
+@ $y'=ky$ | Those who do not know are missing: when everyone knows, the spreading must stop.
+( ) $y'=k(1-y)$ | Con $y=0$ nessuno potrebbe raccontarla, eppure la derivata sarebbe positiva.
+@ $y'=k(1-y)$ | With $y=0$ nobody could tell it, and yet the derivative would be positive.
+(x) $y'=ky(1-y)$ | Gli incontri utili sono proporzionali al prodotto delle due frazioni.
+@ $y'=ky(1-y)$ | The useful encounters are proportional to the product of the two fractions.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Un'equazione differenziale assegna una pendenza a ogni punto; una soluzione la rispetta ovunque.
+@ A differential equation assigns a slope to every point; a solution respects it everywhere.
+- La condizione iniziale sceglie una curva nella famiglia.
+@ The initial condition chooses one curve in the family.
+- Gli equilibri sono gli zeri di $f$, stabili dove $f$ passa da positiva a negativa.
+@ The equilibria are the zeros of $f$, stable where $f$ goes from positive to negative.
+- Un bilancio fra entrate e uscite è il modo più sicuro di scriverne una.
+@ A balance between inputs and outputs is the safest way to write one.
+:::
+**Prima di questa lezione**: [Il teorema fondamentale](unit:integrali-propri-e-impropri-2).
+@ **Before this lesson**: [The fundamental theorem](unit:integrali-propri-e-impropri-2).
+**Dopo questa lezione**: [Una soluzione, una sola](unit:equazioni-differenziali-2).
+@ **After this lesson**: [One solution, only one](unit:equazioni-differenziali-2).
+**Per approfondire**: S. H. Strogatz, *Nonlinear Dynamics and Chaos*, i capitoli 2 e 3; V. I. Arnold, *Equazioni differenziali ordinarie*, il primo capitolo.
+@ **Further reading**: S. H. Strogatz, *Nonlinear Dynamics and Chaos*, chapters 2 and 3; V. I. Arnold, *Ordinary Differential Equations*, the first chapter.

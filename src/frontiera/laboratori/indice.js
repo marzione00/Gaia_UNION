@@ -22,6 +22,13 @@ export const LABORATORI = {
         testo: 'Ricostruisci un’onda sommando seni e coseni e guarda quanta energia raccoglie ogni armonica.',
         apri: () => import('./fourier.js')
     },
+    pendenze: {
+        nome: 'Campi di pendenze',
+        galassia: 'matematica',
+        stazione: 'equazioni-differenziali',
+        testo: 'Scegli un punto di partenza e segui la soluzione fra le pendenze, poi smorza o spingi un oscillatore.',
+        apri: () => import('./pendenze.js')
+    },
     gauss: {
         nome: 'Eliminazione di Gauss',
         galassia: 'matematica',
