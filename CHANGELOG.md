@@ -1,3 +1,15 @@
+# 3.7.0: analisi
+
+- Il settore «Analisi» di Numerantia è completo: dodici stazioni, dai numeri reali a divergenza e rotore, con quarantotto lezioni in italiano e in inglese, 240 esercizi svolti a passi e 144 domande che spiegano ogni risposta. Il cammino è quello delle altre stazioni: l'intuizione, il formalismo, il metodo, le applicazioni.
+- Sette laboratori nuovi. «Successioni e somme» stringe una fascia attorno a un limite e trova l'indice da cui nessun termine ne esce più. «Funzioni da vicino» guarda la stessa curva con sei strumenti: limiti, secanti, derivata, polinomi di Taylor, aree, aree senza fine. «Armoniche» ricostruisce un'onda.
+- «Campi di pendenze» segue una soluzione fra le pendenze e smorza o spinge un oscillatore. «Mappe di livello» mostra un terreno dall'alto, con il gradiente, la discesa a passi e il punto più alto lungo una strada.
+- «Volumi e regioni» riempie un volume di colonne, lo affetta in due direzioni e mostra le celle che un cambio di coordinate allarga. «Curve e campi» percorre una curva con il cerchio che la segue, misura il lavoro di un campo, cerca vortici e sorgenti, piega un foglio nello spazio.
+- La pagina di un laboratorio con più strumenti li offre tutti, con gli esempi delle lezioni.
+- Ogni funzione si scrive come testo: il sito la legge, la deriva e la compone, senza valutare codice.
+- Dentro una lezione la punteggiatura resta attaccata alla formula che la precede, e una formula più larga dello schermo scorre nel suo spazio.
+- Correzione: in una formula inglese della seconda lezione sull'entropia era rimasta la parola italiana accanto alla sua traduzione.
+- Per chi scrive: le figure delle lezioni sono divise per settore in `tools/lezioni/figure/`, e i nomi degli esempi dentro un laboratorio si scrivono nelle due lingue. Un segno di traduzione rimasto nel testo ferma la scrittura della lezione.
+
 # 3.6.2: un file scaricato due volte
 
 - Nella 3.6.1 la pagina iniziale annunciava `src/app.js` con un indirizzo e lo apriva con un altro, e il browser lo scaricava due volte: 355 kB in più a ogni prima visita. Ora l'indirizzo è uno solo, e il controllo della distribuzione rifiuta una pagina che apra un modulo diverso da quelli annunciati.

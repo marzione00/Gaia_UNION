@@ -39,7 +39,7 @@ In un esercizio, dentro `>>> soluzione`, le righe `---` dividono lo svolgimento 
 
 In testa al file, `applica` e `approfondisci` elencano le sezioni dei due livelli di lettura più alti; le altre appartengono al livello Base.
 
-Le sezioni hanno sempre gli stessi nomi interni, in quest'ordine: `problema`, `idea`, `esperimento`, `formalismo`, `esempi`, `errori`, `esercizi`, `domande`, `sintesi`; `dimostrazione` è facoltativa. Una lezione ha cinque esercizi e tre domande, almeno 1.450 parole di testo in ogni lingua e almeno 1.800 contando anche le formule dentro le righe. `tests/frontiera/lezioni.test.mjs` controlla tutto questo nelle due lingue, comprese formule, figure e risposte giuste uguali. `tests/frontiera/conti.test.mjs` rifà con i motori i numeri che le lezioni affermano e apre ogni configurazione dei laboratori.
+Le sezioni hanno sempre gli stessi nomi interni, in quest'ordine: `problema`, `idea`, `esperimento`, `formalismo`, `esempi`, `errori`, `esercizi`, `domande`, `sintesi`; `dimostrazione` è facoltativa. Una lezione ha cinque esercizi e tre domande, almeno 1.450 parole di testo in ogni lingua e almeno 1.800 contando anche le formule dentro le righe. `tests/frontiera/lezioni.test.mjs` controlla tutto questo nelle due lingue, comprese formule, figure e risposte giuste uguali. `tests/frontiera/conti.test.mjs` e `tests/frontiera/conti-analisi.test.mjs` rifanno con i motori i numeri che le lezioni affermano e aprono ogni configurazione dei laboratori.
 
 I termini hanno un solo corrispondente inglese, elencato in `docs/didattica/GLOSSARIO_FRONTIERA.md`.
 
@@ -54,7 +54,8 @@ I conti stanno in moduli puri, provati da `tests/frontiera/motori.test.mjs`:
 - `circuiti.js`: circuiti fino a otto qubit, ampiezze, sfera di Bloch, misure con seme, codice Qiskit. Il primo qubit è quello a sinistra nel ket, come in Nielsen-Chuang; Qiskit usa l'ordine opposto e il codice generato lo dice;
 - `bloch.js`: la sfera di Bloch, con le porte come rotazioni, le probabilità lungo un asse e la proiezione sullo schermo;
 - `tracce.js`: sette funzioni ricorsive eseguite una mossa alla volta;
-- `probabilita.js`: teorema di Bayes, sei leggi con densità e ripartizione, estrazioni ripetibili con un seme, tabelle congiunte, entropia, divergenza e codice di Huffman.
+- `probabilita.js`: teorema di Bayes, sei leggi con densità e ripartizione, estrazioni ripetibili con un seme, tabelle congiunte, entropia, divergenza e codice di Huffman;
+- `analisi.js`: espressioni scritte a mano (`x^2*sin(1/x)`) che si calcolano, si derivano e si compongono in LaTeX; serie di Taylor, limiti, aree, armoniche, equazioni differenziali, curve di livello, integrali doppi, curve e campi. Le parti stanno in `analisi/`, le prove in `tests/frontiera/analisi.test.mjs`.
 
 I laboratori in `src/frontiera/laboratori/` li disegnano in HTML e SVG. Ognuno esporta `crea(contenitore, configurazione)` e restituisce `{ chiudi }`; `indice.js` li elenca e li carica quando servono. Un laboratorio dentro una lezione si apre con una riga JSON. Oltre agli esempi già pronti:
 
@@ -72,7 +73,19 @@ I laboratori in `src/frontiera/laboratori/` li disegnano in HTML e SVG. Ognuno e
 - `campioni`: `{"vista":"corse","sorgente":"dado","n":100}` per cinque medie progressive (`n` fra 10, 30, 100, 300, 1000, 3000, 10000), `{"vista":"forma","sorgente":"raro","n":100}` per l'istogramma di quattromila medie (`n` fra 1, 2, 3, 5, 10, 20, 30, 50, 100, 200). Le sorgenti sono `moneta`, `dado`, `attesa`, `raro` e `pesante`;
 - `entropia`: `{"p":[4,2,1,1]}`, con al più otto pesi, mostra il codice di Huffman; aggiungendo `"q":[1,1,1,1]` confronta la legge vera con una previsione.
 
-Per aggiungerne uno servono il modulo, la voce nell'indice, i testi inglesi e i controlli in `tools/collaudo/frontiera.py`.
+I laboratori di analisi hanno più strumenti: `vista` sceglie quale. Le funzioni si scrivono come testo, nella variabile dello strumento, e i valori mancanti si riempiono con quelli in testa al modulo.
+
+- `successioni`: `{"termine":"n/(n+1)","limite":1,"eps":0.1,"quanti":40}`; con `"vista":"somme"` si sommano i termini, con `"limite":null` il limite resta da scoprire;
+- `funzioni`: `{"vista":"limite","f":"x^2","x":[0,4],"y":[0,9],"c":2,"L":4,"eps":1}`; gli altri strumenti sono `tangente` (`c`, `h`), `studio` (`c`), `taylor` (`c`, `grado`, `punto`), `area` (`n`, `regola` fra `sinistra`, `destra`, `centro` e `trapezi`) e `improprio` (`a`, `b`, `fino`, `limite`);
+- `fourier`: `{"onda":"quadra","n":9}`, con le onde `quadra`, `dente`, `triangolo` e `impulso`; `"singole":true` disegna le armoniche una per una;
+- `pendenze`: `{"vista":"campo","f":"x-y","x":[0,5],"y":[-2,4],"x0":0,"y0":1,"h":1,"eulero":true}` oppure `{"vista":"oscillatore","omega":1,"gamma":0.1,"forza":1,"frequenza":0.5,"t":80}`;
+- `livelli`: `{"vista":"gradiente","f":"x^2/2+y^2","x":[-3,3],"x0":1.5,"y0":1}`, `{"vista":"discesa","f":"x^2+4*y^2","x0":-2.5,"y0":1.5,"eta":0.1,"passi":20}` oppure `{"vista":"vincolo","f":"x+y","g":"x^2+y^2-1","curva":["cos(t)","sin(t)"],"t":[0,6.283185307]}`, dove la curva percorre il vincolo;
+- `doppi`: `{"vista":"colonne","f":"4-x^2-y^2","x":[0,1],"y":[0,1],"n":4}`, `fette` con la regione descritta due volte (`sotto` e `sopra` in funzione di x, `altra` in funzione di y), `cambio` con `{"mappa":["u*cos(v)","u*sin(v)"],"u":[0,2],"v":[0,6.283185307],"tex":"..."}`;
+- `campi`: `curva` (`{"curva":["t","t^2"],"t":[-1.6,1.6]}`), `lavoro` (con `"campo":["-y","x"]`), `vortici` (`x0`, `y0`, `r`) e `superficie` (`mappa` in u e v, `scatola`, `maglie`, `cella`).
+
+In ognuno `"scelte"` elenca più esempi fra cui passare, ciascuno con il suo `nome`: il laboratorio parte dal primo. Un nome diverso nelle due lingue si scrive `"nome":"⟦conca¦bowl⟧"`. La pagina di un laboratorio mostra tutti gli strumenti con gli esempi delle lezioni indicate alla voce `banco` di `indice.js`. `tests/frontiera/aiuti-analisi.mjs` ha una regola per laboratorio e la applica a ogni configurazione.
+
+Per aggiungerne uno servono il modulo, la voce nell'indice, i testi inglesi e i controlli in `tools/collaudo/frontiera_parti/laboratori.py`. Un disegno con cursori, scelte e una frase sotto nasce da `quadro.js`; `piano.js` e `spazio.js` disegnano in due e in tre dimensioni.
 
 ## Quantumbra: l'impostazione di Mermin
 
