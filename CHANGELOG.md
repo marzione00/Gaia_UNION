@@ -1,3 +1,15 @@
+# 3.3.0: quattro stazioni campione
+
+- Le prime quattro stazioni della frontiera sono complete: «Autovalori e diagonalizzazione» in Numerantia, «Ricorsione» e «Automi finiti ed espressioni regolari» in Logimachina, «Qubit e sfera di Bloch» in Quantumbra. Sedici lezioni, in italiano e in inglese, di circa 2.200 parole ciascuna, con ottanta esercizi svolti a passi e quarantotto domande che spiegano ogni risposta.
+- Ogni stazione segue lo stesso cammino: l'intuizione, il formalismo, il metodo, le applicazioni. In fondo a una lezione si passa alla precedente o alla seguente, e la pagina della frontiera raccoglie le lezioni per stazione e segna quelle lette.
+- Un laboratorio nuovo, la sfera di Bloch: due cursori muovono un qubit, le porte lo ruotano lasciando la traccia del giro, una misura lungo un asse lo porta su uno dei due estremi e lo stato si può ripreparare.
+- Autovettori: il pulsante «Metti v dove sta Av» ripete la trasformazione e mostra v che si avvicina alla direzione dell'autovalore maggiore.
+- Automi: un tornello fra gli esempi, e lezioni che aprono il laboratorio con un automa proprio.
+- I programmi in Python e in C++ dentro le lezioni hanno colori, un pulsante per copiarli e l'uscita sotto. Il collaudo li esegue e confronta ciò che stampano.
+- La sfera di Bloch del laboratorio dei circuiti usa una proiezione ortogonale, e il punto resta dentro il contorno.
+- Nei libri il grassetto e i collegamenti possono contenere formule: in 52 capitoli si vedevano gli asterischi. Sul telefono una formula larga dentro un elenco o un passo scorre da sola.
+- Per chi scrive: `docs/FRONTIERA.md`. Collaudo: `tests/frontiera-codice.test.mjs`, `tests/frontiera-conti.test.mjs` e i controlli nuovi di `tools/qa_frontiera_browser.py`.
+
 # 3.2.0: il motore della frontiera
 
 - Il sito passa da una galassia a molte. Quella di GAIA resta com'è; accanto nasce la frontiera, con il registro di cinque galassie nuove e delle loro 128 stazioni: Numerantia (matematica universitaria), Logimachina (informatica), Cogitastra (dati e IA), Quantumbra (quantum) e Vallarcana (cybersecurity). Per ora la pagina mostra ciò che è pronto: cinque laboratori e una lezione. Si apre dalla scheda «Frontiera» dei laboratori, dalla ricerca e dalla versione leggera.

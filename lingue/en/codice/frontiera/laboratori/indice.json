@@ -10,5 +10,7 @@
  "Circuiti quantistici": "Quantum circuits",
  "Posa le porte su otto qubit al massimo e osserva ampiezze, fasi, sfera di Bloch e misure.": "Place gates on up to eight qubits and watch amplitudes, phases, Bloch sphere and measurements.",
  "Laboratorio sconosciuto: ": "Unknown lab: ",
- "Il laboratorio non si apre: ": "The lab does not open: "
+ "Il laboratorio non si apre: ": "The lab does not open: ",
+ "Sfera di Bloch": "Bloch sphere",
+ "Muovi un qubit sulla sfera, ruotalo con le porte e misuralo lungo tre assi.": "Move a qubit on the sphere, rotate it with the gates and measure it along three axes."
 }

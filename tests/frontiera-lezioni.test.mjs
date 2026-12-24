@@ -40,11 +40,12 @@ test('il diario conserva l’ultima lezione, gli esercizi svolti e il livello di
     const d = fresh(); assert.ok(setSolved(d, 'numeri-reali-e-complessi-2', 'esercizio-1', true)); assert.ok(setSolved(d, 'autovalori-1', 'esercizio-5', true)); assert.equal(cleanSolved(d.solved).length, 2);
     d.preferences.lettura = 'applica'; assert.equal(cleanState(JSON.parse(JSON.stringify(d))).preferences.lettura, 'applica'); d.preferences.lettura = 'altro'; assert.equal('lettura' in cleanState(JSON.parse(JSON.stringify(d))).preferences, false);
 });
+const apice = t => t.replaceAll("'", '’');
 const PERCORSO = ['problema', 'idea', 'esperimento', 'formalismo', 'esempi', 'errori', 'esercizi', 'domande', 'sintesi'];
 test('ogni lezione segue il percorso, nelle due lingue', () => {
     for (const l of A.lezioni) {
         const it = leggiLezione(leggi(l.file)), en = leggiLezione(leggi(inglese(l.file)));
-        assert.equal(it.meta.unit, l.id); assert.equal(it.meta.titolo, l.titolo); assert.equal(en.meta.titolo, EN[l.titolo]);
+        assert.equal(it.meta.unit, l.id); assert.equal(apice(it.meta.titolo), l.titolo); assert.equal(apice(en.meta.titolo), EN[l.titolo]);
         assert.deepEqual(it.sezioni.filter(s => s !== 'dimostrazione'), PERCORSO, l.id); assert.deepEqual(en.toc.map(t => t.id), it.toc.map(t => t.id)); assert.deepEqual(en.livello, it.livello);
         assert.ok(it.words >= 2000 && en.words >= 2000, `${l.id}: ${it.words} e ${en.words} parole`);
         for (const [x, dove] of [[it, 'it'], [en, 'en']]) {
@@ -55,7 +56,10 @@ test('ogni lezione segue il percorso, nelle due lingue', () => {
         // I laboratori, le figure e le formule composte sono gli stessi nelle due lingue.
         const uguali = (f, nome) => assert.deepEqual(f(en.html), f(it.html), `${l.id}: ${nome}`);
         uguali(h => [...h.matchAll(/data-configurazione="([^"]*)"/g)].map(m => m[1]), 'laboratori'); uguali(h => [...h.matchAll(/data-giusta="(\d)"/g)].map(m => m[1]).join(''), 'alternative');
-        uguali(h => [...h.matchAll(/<div class="libro-formula">([\s\S]*?)<\/div>/g)].map(m => m[1]), 'formule');
+        uguali(h => [...h.matchAll(/<div class="libro-formula">([\s\S]*?)<\/div>/g)].map(m => m[1].replaceAll('{,}', '.').replace(/\\text\{[^}]*\}/g, '')), 'formule');
+        // I rimandi portano a lezioni e unità che esistono, con le sezioni giuste.
+        for (const x of [it, en]) for (const r of x.links.filter(r => r.startsWith('unit:'))) { const [u, sez] = r.slice(5).split('#'), q = A.lezione(u); assert.ok(q || catalogo.modules.some(m => m.id === u), `${l.id}: rimando a ${u}`); if (q && sez) assert.ok(leggiLezione(leggi(q.file)).toc.some(t => t.id === sez), `${l.id}: ${r}`); }
+        assert.deepEqual(en.links, it.links, `${l.id}: rimandi`);
         for (const m of it.html.matchAll(/data-laboratorio="(\w+)" data-configurazione="([^"]*)"/g)) { assert.ok(LABORATORI[m[1]]); JSON.parse(m[2].replaceAll('&quot;', '"')); }
     }
 });

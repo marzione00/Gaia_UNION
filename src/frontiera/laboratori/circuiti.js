@@ -1,6 +1,7 @@
 /** Laboratorio «Circuiti quantistici» (3.2.0): si posano le porte sui fili e si seguono ampiezze, fasi, sfera di Bloch e
  * misure. Il primo qubit è in alto nel disegno e a sinistra nel ket. */
 import { circuito, daTesto, stati, probabilita, ampiezza, bloch, misura, ketTeX, etichetta, colonne, qiskit, PORTE, CON_ANGOLO, MASSIMO } from '../circuiti.js';
+import { proietta } from '../bloch.js';
 import { cx, faseTeX, matriceTeX, numero } from '../calcolo.js';
 import { el, sv, formula, pulsante, scelta, cornice, passi } from './comune.js';
 
@@ -52,7 +53,7 @@ export function crea(radice, { esempio = 'bell', qubit = null, porte = null, ese
         nota.className = 'lab-esito'; nota.textContent = t; L.di(t);
     }
     function disegnaSfera(s) {
-        const [x, y, z] = bloch(s, scelto), l = Math.hypot(x, y, z), O = 115, R = 82, P = (a, b, c) => [O + R * (.95 * b - .42 * a), O - R * (c - .25 * a - .06 * b)], g = [], giro = f => 'M' + Array.from({ length: 49 }, (_, k) => P(...f(k * Math.PI / 24)).map(v => v.toFixed(1)).join(' ')).join('L');
+        const [x, y, z] = bloch(s, scelto), l = Math.hypot(x, y, z), O = 115, R = 82, P = (...v) => { const [x, y] = proietta(v); return [O + R * x, O - R * y]; }, g = [], giro = f => 'M' + Array.from({ length: 49 }, (_, k) => P(...f(k * Math.PI / 24)).map(v => v.toFixed(1)).join(' ')).join('L');
         g.push(sv('circle', { cx: O, cy: O, r: R, class: 'palla' }), sv('path', { d: giro(t => [Math.cos(t), Math.sin(t), 0]), class: 'giro' }), sv('path', { d: giro(t => [0, Math.sin(t), Math.cos(t)]), class: 'giro' }));
         for (const [v, n] of [[[0, 0, 1], '|0⟩'], [[0, 0, -1], '|1⟩'], [[1, 0, 0], '|+⟩'], [[0, 1, 0], '|i⟩']]) { const [a, b] = P(...v.map(q => q * 1.2)), [c, d] = P(...v); g.push(sv('line', { x1: O, y1: O, x2: c, y2: d, class: 'asse' }), sv('text', { x: a, y: b + 4 }, n)); }
         const [a, b] = P(x, y, z); g.push(sv('line', { x1: O, y1: O, x2: a, y2: b, class: 'vettore' }), sv('circle', { cx: a, cy: b, r: 6.5, class: 'punta' })); sfera.replaceChildren(...g);

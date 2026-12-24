@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Collaudo della frontiera (3.2.0): i cinque laboratori, il formato delle lezioni e la pagina delle galassie nuove, nelle
+"""Collaudo della frontiera (3.3.0): i sei laboratori, le sedici lezioni campione e la pagina delle galassie nuove, nelle
 due lingue, sullo schermo largo e sul telefono, dalla versione leggera e dal sito 3D. GAIA_URL cambia indirizzo,
 GAIA_BROWSER cambia motore; con webkit o firefox si salta la parte 3D."""
 import asyncio, os, re, sys
@@ -40,7 +40,7 @@ async def giro(b, nome, vista, lingua):
 
     async def ultimo(): await pg.locator('.lab-freccia').nth(4).click(); await pg.wait_for_timeout(60)
     await pg.goto(URL + '#/frontiera'); await pg.reload(); await pg.wait_for_selector('.fr-galassie li')
-    check(f'{nome}: la pagina elenca cinque laboratori e cinque galassie', await pg.evaluate("[document.querySelectorAll('[data-va^=\"lab:\"]').length,document.querySelectorAll('.fr-galassie li').length,document.querySelectorAll('[data-va^=\"lezione:\"]').length>0].join()") == '5,5,true')
+    check(f'{nome}: la pagina elenca sei laboratori, cinque galassie e le lezioni di quattro stazioni', await pg.evaluate("[document.querySelectorAll('[data-va^=\"lab:\"]').length,document.querySelectorAll('.fr-galassie li').length,document.querySelectorAll('[data-va^=\"lezione:\"]').length].join()") == '6,5,16')
     await comune('indice'); await pg.screenshot(path=SCATTI / f'{nome}-indice.png')
     # Autovettori: le frecce portano v sulla bisettrice, dove il laboratorio riconosce l'autovettore.
     await apri('autovettori'); await comune('autovettori'); await pg.locator('.lab-piano').focus()
@@ -52,6 +52,10 @@ async def giro(b, nome, vista, lingua):
     await pg.locator('.lab-comandi select').select_option('rotazione'); e = await esito(); check(f'{nome}: la rotazione cambia ogni direzione', T('complessi', 'complex') in e, e); testi.append(e)
     await pg.locator('.lab-altro summary').click(); await pg.wait_for_timeout(700); check(f'{nome}: gli autovalori della rotazione sono ±i', await pg.locator('.lab-altro mjx-container').count() == 2)
     await pg.screenshot(path=SCATTI / f'{nome}-autovettori.png')
+    # Il metodo delle potenze: con la matrice simmetrica v si avvicina alla direzione dell'autovalore maggiore.
+    await apri('autovettori'); potenze = pg.locator('.lab-riga button', has_text=T('Metti v dove sta Av', 'Put v where Av is'))
+    for _ in range(8): await potenze.click()
+    e = await esito(); check(f'{nome}: mettendo v dove sta Av si arriva a λ = 3', 'λ = 3' in e and await pg.locator('.lab-piano .scia').count() == 8, e); testi.append(await pg.evaluate(TESTO))
     # Ricorsione: Fibonacci di 4 fa nove chiamate; il codice cambia lingua di programmazione.
     await apri('ricorsione'); await comune('ricorsione'); await pg.locator('.lab-comandi select').first.select_option('fibonacci'); await ultimo()
     check(f'{nome}: fib(4) = 3 con nove chiamate', await esito() == 'fib(4) = 2 + 1 = 3.' and await pg.locator('.lab-albero .nodo').count() == 9 and ': 9' in await pg.locator('.lab-conti').text_content(), await esito())
@@ -87,6 +91,16 @@ async def giro(b, nome, vista, lingua):
         await pg.locator('.lab-comandi select').select_option(k)
         for i in range(3): await pg.locator('.lab-freccia').nth(1).click(); testi.append(await esito())
     await pg.wait_for_timeout(500); await pg.screenshot(path=SCATTI / f'{nome}-circuiti.png')
+    # Sfera di Bloch: H, T, H da |0⟩; una misura ripetuta dà lo stesso esito; lo stato si riprepara.
+    await apri('bloch'); await comune('sfera'); await pg.locator('.lab-comandi select').select_option('0')
+    for g in ['H', 'T', 'H']: await pg.locator('.lab-tavola button', has_text=g).first.click()
+    barre = "[...document.querySelectorAll('.lab-bloch .barra')].map(x=>x.querySelector('.nome').textContent+x.querySelector('.quota').textContent.replace(',','.')).join()"
+    check(f'{nome}: H, T, H danno 0 con probabilità 85,4%', await pg.evaluate(barre) == '|0⟩85.4%,|1⟩14.6%,|+⟩50%,|−⟩50%,|i⟩14.6%,|−i⟩85.4%', await pg.evaluate(barre)); testi.append(await esito())
+    lungo = pg.locator('.lab-bloch button', has_text=T('Misura lungo x', 'Measure along x')); await lungo.click(); uno = await pg.evaluate(barre); testi.append(await esito())
+    for _ in range(4): await lungo.click()
+    check(f'{nome}: la misura ripetuta lungo x conferma il primo esito', await pg.evaluate(barre) == uno and ('|+⟩100%' in uno or '|−⟩100%' in uno) and '5' in await pg.locator('.lab-bloch .lab-lato > .lab-legenda').text_content(), uno); testi.append(await pg.evaluate(TESTO))
+    await pg.locator('.lab-bloch button', has_text=T('Prepara di nuovo', 'Prepare the state')).click(); check(f'{nome}: lo stato si riprepara', '|0⟩85.4%' in await pg.evaluate(barre))
+    await pg.locator('.lab-corsa input').first.fill('90'); await pg.locator('.lab-corsa input').last.fill('90'); check(f'{nome}: con θ e φ a 90° lo stato è |i⟩', '|i⟩100%' in await pg.evaluate(barre), await pg.evaluate(barre)); await pg.screenshot(path=SCATTI / f'{nome}-bloch.png')
     # La lezione: formule, previsione, simboli legati alla figura, svolgimento a passi, domande, livelli.
     await pg.goto(URL + '#/frontiera?lezione=autovalori-1'); await pg.reload(); await pg.wait_for_selector('.libro[data-formule=pronte]', timeout=90000)
     check(f'{nome}: le formule della lezione sono composte senza errori', await pg.evaluate("document.querySelectorAll('.libro-capitolo mjx-container').length>150&&!document.querySelector('mjx-merror,[data-mjx-error]')"))
@@ -109,6 +123,29 @@ async def giro(b, nome, vista, lingua):
     check(f'{nome}: nessun errore', not errori, errori); await ctx.close()
 
 
+# Nelle lezioni inglesi «per» e «fine» sono parole inglesi.
+PAROLE = lambda t: sorted({m.group(0) for m in ITALIANO.finditer(t)} - {'per', 'fine', 'Per', 'Fine'})
+
+
+async def lezioni(b, lingua):
+    """Le sedici lezioni sul telefono: formule senza errori, nessuno scorrimento di lato con tutto aperto, laboratori accesi, codice."""
+    en = lingua == 'en'; ctx = await b.new_context(viewport={'width': 390, 'height': 844}, has_touch=True); pg = await ctx.new_page(); errori = []
+    pg.on('pageerror', lambda e: errori.append(str(e))); pg.on('console', lambda m: errori.append(m.text) if m.type in ('error', 'warning') else None)
+    for st in ['autovalori', 'ricorsione', 'automi', 'qubit']:
+        for k in range(1, 5):
+            l = f'{st}-{k}'; await pg.goto(BASE + ('/en' if en else '') + f'/leggera.html#/frontiera?lezione={l}'); await pg.reload(); await pg.wait_for_selector('.libro[data-formule=pronte]', timeout=120000)
+            await pg.evaluate("document.querySelector('[data-livello=approfondisci]').click();document.querySelectorAll('.libro-capitolo details').forEach(d=>{d.open=true;const b=d.querySelector('[data-azione=passo]');while(b&&!b.hidden)b.click()});document.querySelectorAll('.libro-capitolo [data-domanda],.libro-capitolo [data-previsione]').forEach(d=>d.querySelectorAll('button').forEach(b=>b.click()))")
+            n = await pg.locator('[data-laboratorio]').count()
+            for i in range(n): await pg.evaluate("i=>document.querySelectorAll('[data-laboratorio]')[i].scrollIntoView()", i); await pg.wait_for_function("i=>document.querySelectorAll('[data-laboratorio]')[i].querySelector('.lab')", arg=i, timeout=20000)
+            await pg.wait_for_timeout(700); x = await pg.evaluate(NOMI); t = await pg.evaluate(TESTO)
+            fuori = await pg.evaluate("[...document.querySelectorAll('.libro-capitolo mjx-container')].filter(c=>{const r=c.getBoundingClientRect(),q=c.closest('.libro-formula,.libro-formula-lunga,table,.lab,.libro-tabella,svg');return r.width&&!q&&r.right>innerWidth-8}).length")
+            check(f'{l} {lingua}: formule, larghezza, nomi e {n} laboratori', not await pg.locator('mjx-merror,[data-mjx-error],.lab-guasto').count() and await pg.evaluate(LARGO) and not x and not fuori and '$' not in t, [x, fuori, await pg.evaluate(LARGO), t[max(0, t.find('$') - 60):][:120] if '$' in t else ''])
+            if en: check(f'{l}: nessuna parola italiana', not PAROLE(t), PAROLE(t))
+            if st == 'ricorsione': check(f'{l} {lingua}: il codice porta titolo, uscita e pulsante', await pg.evaluate("[...document.querySelectorAll('.fr-codice')].length>=1&&[...document.querySelectorAll('.fr-codice')].every(f=>f.querySelector('.fr-uscita')&&f.querySelector('[data-azione=copia]')&&f.querySelector('b,i,em,span'))"))
+    await pg.evaluate("document.querySelector('.fr-accanto a,.fr-accanto button').click()"); await pg.wait_for_function("location.hash.includes('qubit-3')", timeout=8000); check(f'{lingua}: dalla quarta lezione si passa alla terza', True)
+    check(f'lezioni {lingua}: nessun errore', not errori, errori); await ctx.close()
+
+
 async def tre(b, lingua):
     en = lingua == 'en'; ctx = await b.new_context(viewport={'width': 1280, 'height': 800}); pg = await ctx.new_page(); errori = []; pg.on('pageerror', lambda e: errori.append(str(e)))
     await pg.goto(BASE + ('/en' if en else '') + '/index.html'); await pg.wait_for_function('window.GAIA?.state.loaded', timeout=120000); await pg.evaluate("GAIA.atlas.close();GAIA.state.tour=null;GAIA.state.keyGuide=false;GAIA.route('lab')"); await pg.wait_for_timeout(900)
@@ -126,6 +163,7 @@ async def main():
         b = await getattr(p, MOTORE).launch(args=['--no-sandbox', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] if MOTORE == 'chromium' else [])
         for lingua in ('it', 'en'):
             await giro(b, f'largo {lingua}', {'width': 1366, 'height': 900}, lingua); await giro(b, f'telefono {lingua}', {'width': 390, 'height': 844}, lingua)
+        for lingua in ('it', 'en'): await lezioni(b, lingua)
         if MOTORE == 'chromium':
             for lingua in ('it', 'en'): await tre(b, lingua)
         await b.close()

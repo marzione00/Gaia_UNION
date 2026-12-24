@@ -82,7 +82,7 @@ import { planetChart, chartPixels, regionsSeen, markRegion, regionPlaces, region
 import { AUTHOR, LICENCE, CREDIT, LICENCE_ROW } from './licenza.js';
 import { simulate, sweep, DEFAULTS } from './models/daisyworld.js';
 import { rectangleModel, transformFunction, radicalValue, intersectLines, exponentialReserve, halfLife, rationalValue, rationalSignAnalysis } from './models/math.js';
-const VERSION = '3.2.0-motore';
+const VERSION = '3.3.0-stazioni';
 const canvas = document.querySelector('#gaia'), error = document.querySelector('#error'), editor = document.querySelector('#editor'), semantic = document.querySelector('#semantic');
 const files = globalThis.__GAIA_FILES__ || {};
 const initialHash = location.hash;
@@ -4497,7 +4497,7 @@ function leaveFrontiera() { if (!goBack()) route('lab'); }
 async function caricaFrontiera() {
     const [{ Frontiera }, ammasso] = await Promise.all([import('./frontiera/pagina.js'), registroFrontiera()]);
     frontiera = new Frontiera({ ammasso, fetchText: async path => { const r = await fetch(asset(path)); if (!r.ok) throw Error('Lezione mancante: ' + path); return r.text(); },
-        vai: apriFrontiera, esci: leaveFrontiera, top: () => R.w < 850 ? 98 : 82, livello: () => store.data.preferences.lettura, onLivello: l => { store.data.preferences.lettura = l; store.save(); },
+        vai: apriFrontiera, esci: leaveFrontiera, unita: (unit, anchor) => openChapter(unit, anchor), top: () => R.w < 850 ? 98 : 82, livello: () => store.data.preferences.lettura, onLivello: l => { store.data.preferences.lettura = l; store.save(); },
         onRead: (l, id) => { const key = 'frontiera:' + l + '#' + id; if (!store.data.read.includes(key)) { store.data.read.push(key); store.save(); } }, isRead: (l, id) => store.data.read.includes('frontiera:' + l + '#' + id),
         onSolved: (l, id, value) => { if (setSolved(store.data, l, id, value)) store.save(); }, isSolved: (l, id) => store.data.solved.includes(solvedKey(l, id)) });
 }

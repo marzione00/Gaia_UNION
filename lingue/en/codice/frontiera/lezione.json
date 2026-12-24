@@ -30,5 +30,13 @@
  "Testo: «{0}»\n": "Text: “{0}”\n",
  ".fr-scelte li": null,
  "giusta": null,
- "altra": null
+ "altra": null,
+ "def return if elif else for while in not and or True False None import from as print len range lambda yield class with is": null,
+ "int long bool char auto void const return if else for while true false using namespace std vector string struct include cout endl map size_t": null,
+ "Python": null,
+ "Linguaggio sconosciuto: ": "Unknown language: ",
+ "<figure class=\"fr-codice\"><figcaption><span>{0}</span> {1}<button type=\"button\" data-azione=\"copia\">Copia</button></figcaption><pre tabindex=\"0\"><code data-lingua=\"{2}\">{3}</code></pre>{4}</figure>": "<figure class=\"fr-codice\"><figcaption><span>{0}</span> {1}<button type=\"button\" data-azione=\"copia\">Copy</button></figcaption><pre tabindex=\"0\"><code data-lingua=\"{2}\">{3}</code></pre>{4}</figure>",
+ "<p class=\"fr-uscita-nome\">Uscita</p><pre class=\"fr-uscita\" tabindex=\"0\"><samp>{0}</samp></pre>": "<p class=\"fr-uscita-nome\">Output</p><pre class=\"fr-uscita\" tabindex=\"0\"><samp>{0}</samp></pre>",
+ "Copiato": "Copied",
+ "Copia": "Copy"
 }

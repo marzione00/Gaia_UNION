@@ -9,7 +9,9 @@ export const sorgenti = (d = 'src') => fs.readdirSync(path.join(radice, d), { wi
 /** Un testo da mostrare: due parole di seguito, una parola tutta maiuscola, con l'iniziale maiuscola o con un accento.
  * Identificatori, selettori, percorsi, colori e programmi della scheda grafica restano fuori. */
 export function mostrabile(t) {
-    const n = t.replace(/\{\d+\}/g, ' ').replace(/<[^>]*>/g, ' ').replace(/&[a-z]+;/g, ' ');
+    // Gli attributi che un lettore di schermo pronuncia o che compaiono al passaggio del puntatore sono testo come il resto.
+    const letti = [...t.matchAll(/\b(?:aria-label|title|alt|placeholder)="([^"]*)"/g)].map(m => m[1]).join(' . ');
+    const n = (t.replace(/<[^>]*>/g, ' ') + (letti ? ' ' + letti : '')).replace(/\{\d+\}/g, ' ').replace(/&[a-z]+;/g, ' ');
     if (!/[A-Za-zÀ-ÿ]{2}/.test(n)) return false;
     if (/gl_|\bvec[234]\b|precision (high|medium)p|#version|void main/.test(t)) return false;
     if (/^(#|\.\/|\.\.\/|https?:|assets\/|content\/|materials\/|vendor\/|data:|M[\d. -]+)/.test(t.trim())) return false;

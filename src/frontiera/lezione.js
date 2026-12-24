@@ -10,6 +10,9 @@
  *   ::: previsione Titolo          domanda, alternative e `>>> esito`: prima si sceglie, poi si legge
  *   ::: domanda                    alternative «( ) testo | perché» con una sola «(x)»; nessun voto
  *
+ *   ```python Titolo             codice in Python o in C++, con `>>> uscita` prima di ciò che stampa; il collaudo lo
+ *                                  esegue davvero (tests/frontiera-codice.test.mjs)
+ *
  * In un esercizio, dentro `>>> soluzione`, righe `---` dividono lo svolgimento in passi che si scoprono uno alla volta.
  * Le voci `applica` e `approfondisci` in testa al file elencano le sezioni dei due livelli di lettura più alti. */
 import { parseChapter, escapeHtml } from '../book/markdown.js';
@@ -30,7 +33,20 @@ const elenco = (l, f) => `<ul class="fr-scelte">${l.map(a => `<li data-giusta="$
 /** Le righe JSON in testa a un blocco, fino al separatore. */
 function testaJson(righe) { const i = righe.findIndex(r => r.trim() === '---'); return i < 0 || !righe[0].trim().startsWith('{') ? [null, righe] : [JSON.parse(righe.slice(0, i).join('\n')), righe.slice(i + 1)]; }
 
+const PAROLE = { python: 'def return if elif else for while in not and or True False None import from as print len range lambda yield class with is', cpp: 'int long bool char auto void const return if else for while true false using namespace std vector string struct include cout endl map size_t' };
+/** Il codice con pochi colori: parole del linguaggio, commenti, testi e numeri. */
+export function colora(testo, lingua) {
+    const parole = new Set(PAROLE[lingua].split(' ')), r = lingua === 'python' ? /(#.*)|("[^"\n]*"|'[^'\n]*')|([A-Za-z_]\w*)|(\d+(?:\.\d+)?)/g : /(\/\/.*)|("[^"\n]*"|'[^'\n]*')|([A-Za-z_]\w*)|(\d+(?:\.\d+)?)/g;
+    let html = '', da = 0; for (const m of testo.matchAll(r)) { const c = m[1] ? 'c' : m[2] ? 's' : m[4] ? 'n' : parole.has(m[3]) ? 'k' : ''; html += escapeHtml(testo.slice(da, m.index)) + (c ? `<span class="${c}">${escapeHtml(m[0])}</span>` : escapeHtml(m[0])); da = m.index + m[0].length; }
+    return html + escapeHtml(testo.slice(da));
+}
+const LINGUAGGI = { python: 'Python', cpp: 'C++' };
+
 export const BLOCCHI = {
+    codice: ({ arg, righe, riga }) => {
+        const [lingua, ...titolo] = arg.split(/\s+/), i = righe.findIndex(r => /^>>> uscita\s*$/.test(r)), codice = righe.slice(0, i < 0 ? righe.length : i).join('\n').replace(/\s+$/, ''); if (!LINGUAGGI[lingua]) throw Error('Linguaggio sconosciuto: ' + lingua);
+        return `<figure class="fr-codice"><figcaption><span>${LINGUAGGI[lingua]}</span> ${riga(titolo.join(' '))}<button type="button" data-azione="copia">Copia</button></figcaption><pre tabindex="0"><code data-lingua="${lingua}">${colora(codice, lingua)}</code></pre>${i < 0 ? '' : `<p class="fr-uscita-nome">Uscita</p><pre class="fr-uscita" tabindex="0"><samp>${escapeHtml(righe.slice(i + 1).join('\n').replace(/\s+$/, ''))}</samp></pre>`}</figure>`;
+    },
     problema: ({ arg, righe, corpo, riga }) => cornice('problema', 'Il problema', riga(arg), corpo(righe)),
     idea: ({ arg, righe, corpo, riga }) => cornice('idea', 'L’idea in parole', riga(arg), corpo(righe)),
     laboratorio: ({ arg, righe, corpo, unico }) => {
@@ -58,7 +74,9 @@ const NOMI_LIVELLI = { base: ['Base', 'Il problema, l’idea, l’esperimento e 
 export function leggiLezione(testo) {
     const l = parseChapter(testo, { blocchi: BLOCCHI }), sezioni = l.toc.filter(t => t.level === 2).map(t => t.id), livello = Object.fromEntries(sezioni.map(s => [s, 'base']));
     for (const k of ['applica', 'approfondisci']) for (const s of (l.meta[k] || '').split(/\s+/).filter(Boolean)) { if (!(s in livello)) throw Error(`Livello «${k}»: manca la sezione ${s}`); livello[s] = k; }
-    return { ...l, sezioni, livello };
+    // Un rimando a un'altra lezione ha l'indirizzo della frontiera; quelli alle unità del catalogo restano del libro.
+    const html = l.html.replace(/href="#\/libro\?unit=([a-z][a-z0-9-]*-[1-4])(?:&(?:amp;)?sezione=([\w-]+))?"/g, (t, u, s) => /^(math|physics|chemistry|biology)-/.test(u) ? t : `href="#/frontiera?lezione=${u}${s ? '&amp;s=' + s : ''}"`);
+    return { ...l, html, sezioni, livello };
 }
 /** Una scelta: in una domanda si vede il perché di quella presa e si può riprovare; in una previsione compare l'esito. */
 export function scegli(pulsante) {
@@ -122,6 +140,7 @@ export class LettoreLezioni extends BookReader {
         const b = e.target.closest?.('[data-azione]'), azione = b?.dataset.azione, lettura = e.target.closest?.('[data-lettura]');
         if (azione === 'alternativa') { e.preventDefault(); scegli(b); this.wideFormulas([b.closest('.libro-blocco')]); return; }
         if (azione === 'passo') { e.preventDefault(); passoDopo(b); this.wideFormulas([b.closest('details')]); return; }
+        if (azione === 'copia') { e.preventDefault(); const t = b.closest('figure').querySelector('code').textContent; navigator.clipboard?.writeText(t).then(() => { b.textContent = 'Copiato'; setTimeout(() => { b.textContent = 'Copia'; }, 1500); }).catch(() => {}); return; }
         if (azione === 'livello') { e.preventDefault(); this.livello(b.dataset.livello); return; }
         if (azione === 'segnala') { b.href = this.segnalazione(); return; }
         if (lettura && !e.target.closest('a')) { const p = parteDi(e.target), stessa = lettura.dataset.ferma === p; if (p && !stessa) lettura.dataset.ferma = p; else delete lettura.dataset.ferma; accendi(lettura, p && !stessa ? p : null); return; }

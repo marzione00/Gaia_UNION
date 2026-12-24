@@ -31,22 +31,19 @@ export const slug = s => String(s).toLowerCase().normalize('NFD').replace(/[̀-�
 
 /** Inline formatting outside math: bold, italic, code, links. Math segments ($…$) are only escaped. */
 export function inline(text, links = []) {
-    const parts = String(text).split(/(\$[^$]+\$)/g);
-    return parts.map(p => {
-        if (/^\$[^$]+\$$/.test(p)) return escapeHtml(p);
-        let s = escapeHtml(p);
-        s = s.replace(/`([^`]+)`/g, '<code>$1</code>');
-        s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
-        s = s.replace(/(^|[^*\w])\*([^*\s][^*]*?)\*(?!\w)/g, '$1<em>$2</em>');
-        s = s.replace(/\[([^\]]+)\]\(((?:[^()\s]|\([^()\s]*\))+)\)/g, (_, label, target) => {
-            links.push(target);
-            if (/^unit:/.test(target)) { const [unit, anchor = ''] = target.slice(5).split('#'); return `<a class="libro-rimando" data-unit="${unit}" data-anchor="${anchor}" href="#/libro?unit=${unit}${anchor ? '&sezione=' + anchor : ''}">${label}</a>`; }
-            if (target.startsWith('#')) return `<a href="${target}" data-anchor="${target.slice(1)}">${label}</a>`;
-            if (/^https:\/\//.test(target)) return `<a href="${target}" target="_blank" rel="noopener">${label}</a>`;
-            return label;
-        });
-        return s;
-    }).join('');
+    // Formulas step aside while the text is formatted, so that bold, italics and links may contain them (3.3.0).
+    const formule = []; let s = escapeHtml(String(text).replace(/\$[^$]+\$/g, m => { formule.push(m); return `\u0001${formule.length - 1}\u0002`; }));
+    s = s.replace(/`([^`]+)`/g, '<code>$1</code>');
+    s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+    s = s.replace(/(^|[^*\w])\*([^*\s][^*]*?)\*(?!\w)/g, '$1<em>$2</em>');
+    s = s.replace(/\[([^\]]+)\]\(((?:[^()\s]|\([^()\s]*\))+)\)/g, (_, label, target) => {
+        links.push(target);
+        if (/^unit:/.test(target)) { const [unit, anchor = ''] = target.slice(5).split('#'); return `<a class="libro-rimando" data-unit="${unit}" data-anchor="${anchor}" href="#/libro?unit=${unit}${anchor ? '&sezione=' + anchor : ''}">${label}</a>`; }
+        if (target.startsWith('#')) return `<a href="${target}" data-anchor="${target.slice(1)}">${label}</a>`;
+        if (/^https:\/\//.test(target)) return `<a href="${target}" target="_blank" rel="noopener">${label}</a>`;
+        return label;
+    });
+    return s.replace(/\u0001(\d+)\u0002/g, (_, k) => escapeHtml(formule[k]));
 }
 // Figure line: caption, path of an SVG in the chapter folder, optional natural size. A teaching module may name a
 // figure of the book (2.7.0), with the one path that leads to its folder.
@@ -77,6 +74,8 @@ export function parseChapter(source, { blocchi = null } = {}) {
                 while (k < L.length && (ordered ? /^\d+\. /.test(L[k]) : /^- /.test(L[k]))) { let item = L[k].replace(/^(- |\d+\. )/, ''); k++; while (k < L.length && /^ {2,}\S/.test(L[k])) item += ' ' + L[k++].trim(); words += wordsOf(item); items.push(`<li>${inline(item, links)}</li>`); }
                 html.push(`<${ordered ? 'ol' : 'ul'}>${items.join('')}</${ordered ? 'ol' : 'ul'}>`); continue;
             }
+            // The code of a frontier lesson (3.3.0), between lines of three backquotes.
+            if (blocchi && l.startsWith('```')) { const code = []; k++; while (k < L.length && !L[k].startsWith('```')) code.push(L[k++]); if (k >= L.length) throw Error('Codice senza riga finale'); k++; html.push(blocchi.codice({ arg: l.slice(3).trim(), righe: code, riga: t => inline(t, links) })); continue; }
             const img = l.match(IMAGE);
             if (img) {
                 const [, caption, src, w = '480', h = '320'] = img, id = unique('figura-' + (figures.length + 1)); figures.push(id); images.push(src); words += wordsOf(caption); k++;
@@ -116,7 +115,7 @@ export function parseChapter(source, { blocchi = null } = {}) {
         const b = l.match(/^::: (\w+)(?:\s+(.*))?$/);
         if (b) {
             flush(); const type = b[1], arg = (b[2] || '').trim(), inner = [];
-            if (!BLOCKS[type] && !blocchi?.[type]) throw new Error(`Riga ${i + 1}: blocco sconosciuto «${type}»`);
+            if (type === 'codice' || !BLOCKS[type] && !blocchi?.[type]) throw new Error(`Riga ${i + 1}: blocco sconosciuto «${type}»`);
             i++; while (i < lines.length && lines[i].trim() !== ':::') inner.push(lines[i++]);
             if (i >= lines.length) throw new Error(`Blocco «${type}» non chiuso`);
             if (blocchi?.[type]) { out.push(blocchi[type]({ arg, righe: inner, corpo: body, riga: t => { words += wordsOf(t); return inline(t, links); }, unico: unique })); continue; }
