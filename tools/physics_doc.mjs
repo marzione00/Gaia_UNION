@@ -4,10 +4,21 @@ import * as P from '../src/worlds/physics.js';
 import { planetPhysics, it, speciesCount } from '../src/worlds/planet-physics.js';
 import { systemArchitecture, AREAS, SYSTEM_COUNT, LOG_SCALE } from '../src/scene/systems.js';
 
-const root = new URL('../', import.meta.url), catalogue = JSON.parse(fs.readFileSync(new URL('content/catalogue.json', root), 'utf8')).modules;
-const planets = planetPhysics(), NAMES = { terrestrial: 'terrestre', oceanic: 'oceanico', desert: 'desertico', barren: 'roccioso senza aria', arctic: 'glaciale', volcanic: 'vulcanico' };
+const root = new URL('../', import.meta.url),
+    catalogue = JSON.parse(fs.readFileSync(new URL('content/catalogue.json', root), 'utf8')).modules;
+const planets = planetPhysics(),
+    NAMES = {
+        terrestrial: 'terrestre',
+        oceanic: 'oceanico',
+        desert: 'desertico',
+        barren: 'roccioso senza aria',
+        arctic: 'glaciale',
+        volcanic: 'vulcanico'
+    };
 const ZONE = { interna: 'interna', abitabile: 'abitabile', esterna: 'esterna' };
-const f = P.FAMILIES, w = k => `${f[k].window[0]}-${f[k].window[1]} K`, a = k => `${it(f[k].albedo[0], 2)}-${it(f[k].albedo[1], 2)}`;
+const f = P.FAMILIES,
+    w = k => `${f[k].window[0]}-${f[k].window[1]} K`,
+    a = k => `${it(f[k].albedo[0], 2)}-${it(f[k].albedo[1], 2)}`;
 const out = [];
 out.push(`# Fisica dei pianeti
 
@@ -23,7 +34,9 @@ Le stelle sono nane di sequenza principale della tabella di E. Mamajek, «A Mode
 |---|---|---:|---:|---:|`);
 for (const [t, list] of Object.entries(P.SUBTYPES)) {
     const d = list.map(s => P.DWARFS[s]);
-    out.push(`| ${t} | ${list.join(', ')} | ${d.at(-1)[0]}-${d[0][0]} | ${it(10 ** d.at(-1)[1], 2)}-${it(10 ** d[0][1], 2)} | ${it(d.at(-1)[3], 3)}-${it(d[0][3], 3)} |`);
+    out.push(
+        `| ${t} | ${list.join(', ')} | ${d.at(-1)[0]}-${d[0][0]} | ${it(10 ** d.at(-1)[1], 2)}-${it(10 ** d[0][1], 2)} | ${it(d.at(-1)[3], 3)}-${it(d[0][3], 3)} |`
+    );
 }
 out.push(`
 ## Zona abitabile
@@ -63,11 +76,17 @@ dove τ è la profondità ottica infrarossa dell'atmosfera. Il modello è tarato
 
 | pianeta | irradianza (W/m²) | albedo di Bond | T_eq (K) | temperatura media (K) | pressione (bar) | profondità ottica |
 |---|---:|---:|---:|---:|---:|---:|`);
-for (const [name, b] of [['Venere', P.CALIBRATION.venus], ['Terra', P.CALIBRATION.earth], ['Marte', P.CALIBRATION.mars]]) {
-    out.push(`| ${name} | ${it(b.irradiance, 5)} | ${it(b.albedo, 3)} | ${it(P.equilibriumTemperature(b.irradiance / P.S_EARTH, b.albedo), 4)} | ${b.ts} | ${it(b.p, 3)} | ${it(P.calibratedDepth(b), 3)} |`);
+for (const [name, b] of [
+    ['Venere', P.CALIBRATION.venus],
+    ['Terra', P.CALIBRATION.earth],
+    ['Marte', P.CALIBRATION.mars]
+]) {
+    out.push(
+        `| ${name} | ${it(b.irradiance, 5)} | ${it(b.albedo, 3)} | ${it(P.equilibriumTemperature(b.irradiance / P.S_EARTH, b.albedo), 4)} | ${b.ts} | ${it(b.p, 3)} | ${it(P.calibratedDepth(b), 3)} |`
+    );
 }
 out.push(`
-Venere e Marte hanno atmosfere quasi di sola anidride carbonica (96,5 e 95,1 per cento in volume). La legge di potenza che passa per i due punti, τ = ${it(P.CO2_ENVELOPE.c, 3)} · p^${it(P.CO2_ENVELOPE.n, 3)} con p in bar, dà la profondità ottica di un'atmosfera di sola anidride carbonica alla pressione p; un'atmosfera reale sta fra zero e questa curva. La Terra, fatta per lo più di azoto e ossigeno, ha il ${it(100 * P.calibratedDepth(P.CALIBRATION.earth) / P.co2Depth(P.CALIBRATION.earth.p), 2)} per cento dell'opacità che avrebbe con sola anidride carbonica alla stessa pressione. Nel modello la profondità ottica di ogni pianeta resta sotto la curva, sopra il minimo della sua famiglia, e ne determina la temperatura superficiale.
+Venere e Marte hanno atmosfere quasi di sola anidride carbonica (96,5 e 95,1 per cento in volume). La legge di potenza che passa per i due punti, τ = ${it(P.CO2_ENVELOPE.c, 3)} · p^${it(P.CO2_ENVELOPE.n, 3)} con p in bar, dà la profondità ottica di un'atmosfera di sola anidride carbonica alla pressione p; un'atmosfera reale sta fra zero e questa curva. La Terra, fatta per lo più di azoto e ossigeno, ha il ${it((100 * P.calibratedDepth(P.CALIBRATION.earth)) / P.co2Depth(P.CALIBRATION.earth.p), 2)} per cento dell'opacità che avrebbe con sola anidride carbonica alla stessa pressione. Nel modello la profondità ottica di ogni pianeta resta sotto la curva, sopra il minimo della sua famiglia, e ne determina la temperatura superficiale.
 
 La pressione al suolo viene dalla densità dell'atmosfera della carta d'identità, d fra 0 e 1, con la scala logaritmica p = 10^(4,5 d − 2,5) bar: d = 0,05 dà la pressione di Marte, d = 0,55 circa un bar, d = 0,95 circa sessanta bar. Sotto d = ${it(P.APPRECIABLE_DENSITY, 1)} il pianeta ha soltanto un'esosfera, senza effetto serra.
 
@@ -80,7 +99,10 @@ Il modello è a dimensione zero: una sola temperatura per pianeta, senza stagion
 Per ogni sistema: sottotipo della stella, e per ogni pianeta esplorabile la distanza dalla stella in unità astronomiche, il periodo, il flusso ricevuto rispetto alla Terra, la posizione rispetto alla zona abitabile, la temperatura superficiale, la pressione e la profondità ottica.
 `);
 for (let id = 0; id < SYSTEM_COUNT; id++) {
-    const L = systemArchitecture(id), s = L.star, lo = Math.sqrt(s.luminosity / s.hz.inner), hi = Math.sqrt(s.luminosity / s.hz.outer);
+    const L = systemArchitecture(id),
+        s = L.star,
+        lo = Math.sqrt(s.luminosity / s.hz.inner),
+        hi = Math.sqrt(s.luminosity / s.hz.outer);
     out.push(`### ${id + 1}. ${AREAS[id].name}
 
 Stella ${s.spt}, ${s.teff} K, luminosità ${it(s.luminosity, 2)} volte quella del Sole, massa ${it(s.mass, 3)}; zona abitabile fra ${it(lo, 2)} e ${it(hi, 2)} UA. Corpi del sistema: ${L.bodies.length}.
@@ -89,7 +111,9 @@ Stella ${s.spt}, ${s.teff} K, luminosità ${it(s.luminosity, 2)} volte quella de
 |---|---|---:|---:|---:|---|---:|---:|---:|`);
     for (const b of L.bodies.filter(b => b.explorable)) {
         const p = planets[b.index];
-        out.push(`| ${catalogue[b.index].title} | ${NAMES[p.family]} | ${it(p.a, 3)} | ${it(p.period, 3)} | ${it(p.flux, 2)} | ${ZONE[p.zone]} | ${Math.round(p.ts)} | ${p.pressure ? it(p.pressure, 2) : 'esosfera'} | ${it(p.tau, 2)} |`);
+        out.push(
+            `| ${catalogue[b.index].title} | ${NAMES[p.family]} | ${it(p.a, 3)} | ${it(p.period, 3)} | ${it(p.flux, 2)} | ${ZONE[p.zone]} | ${Math.round(p.ts)} | ${p.pressure ? it(p.pressure, 2) : 'esosfera'} | ${it(p.tau, 2)} |`
+        );
     }
     out.push('');
 }

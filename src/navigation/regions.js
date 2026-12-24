@@ -17,15 +17,50 @@ export const ARM_SKIES = Object.freeze([
 /** Areas of arm `sector`, from the core outwards in study order. */
 export const armAreas = sector => AREAS.map((a, k) => k).filter(k => AREAS[k].sector === sector);
 /** The cloud of arm `sector`: family name and its share of the extra stars. */
-export const armCloud = sector => ({ family: COSMIC_FAMILIES[ARM_REGION[sector]], share: REGION_STAR_SHARE[ARM_REGION[sector]] });
+export const armCloud = sector => ({
+    family: COSMIC_FAMILIES[ARM_REGION[sector]],
+    share: REGION_STAR_SHARE[ARM_REGION[sector]]
+});
 
 /** Summary of arm `sector`: the outposts of its areas, their totals, and the passages that stay inside the
  * arm (lanes) or leave it (jumps), with the open ones. */
 export function regionReport(sector, modules, data, { lists = {}, sections = {}, passages = [] } = {}) {
-    const areas = armAreas(sector).map(k => outpostReport(k, modules, data, { lists, sections, passages })), own = new Set(armAreas(sector));
-    const t = { areas: areas.length, built: areas.filter(r => r.built).length, units: 0, sectionsRead: 0, sections: 0, paths: 0, done: 0, available: 0, measured: 0, landed: 0 };
-    for (const r of areas) { t.units += r.units.length; for (const key of ['sectionsRead', 'sections', 'paths', 'done', 'available', 'measured', 'landed']) t[key] += r.totals[key]; }
-    const open = openPassages(passages, data), inside = passages.filter(p => p.systems.every(s => own.has(s))), outside = passages.filter(p => p.systems.some(s => own.has(s)) && !p.systems.every(s => own.has(s)));
-    const jumps = outside.filter(p => open.has(p.id)).map(p => { const to = p.systems.find(s => !own.has(s)); return { id: p.id, to, name: AREAS[to].name, sector: AREAS[to].sector }; });
-    return { sector, name: ARM_NAMES[sector], cloud: armCloud(sector), sky: ARM_SKIES[sector], areas, totals: t, lanes: { open: inside.filter(p => open.has(p.id)).length, total: inside.length }, jumps: { open: jumps, total: outside.length } };
+    const areas = armAreas(sector).map(k => outpostReport(k, modules, data, { lists, sections, passages })),
+        own = new Set(armAreas(sector));
+    const t = {
+        areas: areas.length,
+        built: areas.filter(r => r.built).length,
+        units: 0,
+        sectionsRead: 0,
+        sections: 0,
+        paths: 0,
+        done: 0,
+        available: 0,
+        measured: 0,
+        landed: 0
+    };
+    for (const r of areas) {
+        t.units += r.units.length;
+        for (const key of ['sectionsRead', 'sections', 'paths', 'done', 'available', 'measured', 'landed'])
+            t[key] += r.totals[key];
+    }
+    const open = openPassages(passages, data),
+        inside = passages.filter(p => p.systems.every(s => own.has(s))),
+        outside = passages.filter(p => p.systems.some(s => own.has(s)) && !p.systems.every(s => own.has(s)));
+    const jumps = outside
+        .filter(p => open.has(p.id))
+        .map(p => {
+            const to = p.systems.find(s => !own.has(s));
+            return { id: p.id, to, name: AREAS[to].name, sector: AREAS[to].sector };
+        });
+    return {
+        sector,
+        name: ARM_NAMES[sector],
+        cloud: armCloud(sector),
+        sky: ARM_SKIES[sector],
+        areas,
+        totals: t,
+        lanes: { open: inside.filter(p => open.has(p.id)).length, total: inside.length },
+        jumps: { open: jumps, total: outside.length }
+    };
 }

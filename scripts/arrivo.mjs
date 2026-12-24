@@ -20,61 +20,134 @@ const { runJob, movable } = await import('../src/worlds/zone-jobs.js');
 const { GROUND_EAGER, ZONE_ASK } = await import('../src/scene/world.js');
 
 /** Planets of the measure, one every ten, and frames drawn after each landing. */
-export const PLANETS = Object.freeze(Array.from({ length: 13 }, (_, k) => k * 10)), FRAMES = 240;
+export const PLANETS = Object.freeze(Array.from({ length: 13 }, (_, k) => k * 10)),
+    FRAMES = 240;
 /** A frame over SLOW milliseconds is a visible jerk at 60 frames a second (two frames lost). */
 export const SLOW = 33;
 const tick = () => new Promise(r => setImmediate(r));
-const median = list => { const s = [...list].sort((a, b) => a - b); return s.length % 2 ? s[(s.length - 1) / 2] : (s[s.length / 2 - 1] + s[s.length / 2]) / 2; };
+const median = list => {
+    const s = [...list].sort((a, b) => a - b);
+    return s.length % 2 ? s[(s.length - 1) / 2] : (s[s.length / 2 - 1] + s[s.length / 2]) / 2;
+};
 
 /** An object with the interface of a Worker running the jobs of the zone between the frames. `log` collects, for
  * each result, the time of the job (off the main thread) and the time of its copy into the main thread. */
 export function inlineWorker(log) {
     const w = { onmessage: null, terminate() {} };
-    w.postMessage = job => setImmediate(() => {
-        let t = performance.now(); const result = runJob(job), work = performance.now() - t;
-        t = performance.now(); const data = structuredClone({ key: job.key, result, ms: work }, { transfer: movable(result) }), copy = performance.now() - t;
-        log.push({ kind: job.kind, work, copy }); w.onmessage({ data });
-    });
+    w.postMessage = job =>
+        setImmediate(() => {
+            let t = performance.now();
+            const result = runJob(job),
+                work = performance.now() - t;
+            t = performance.now();
+            const data = structuredClone({ key: job.key, result, ms: work }, { transfer: movable(result) }),
+                copy = performance.now() - t;
+            log.push({ kind: job.kind, work, copy });
+            w.onmessage({ data });
+        });
     return w;
 }
 /** Landing on planet `i` of the World `ctx`: the time to open the surface, and the frames after it at the camera of
  * the stations. With `log` the World has the inline worker, and the surface is asked first, as in the orbit. */
 export async function landing(ctx, i, { frames = FRAMES, log = null } = {}) {
-    const { R, w } = ctx; w.planetCache?.delete(i); w.uploadedPlanet = null;
+    const { R, w } = ctx;
+    w.planetCache?.delete(i);
+    w.uploadedPlanet = null;
     let copy = 0;
-    if (log) { const n = log.length; w.prefetchPlanet(i); w.zones.pump(); for (let k = 0; k < 200 && !w.zones.done.has('surface:' + i); k++) await tick(); copy = log.slice(n).reduce((a, r) => a + r.copy, 0); }
-    const t = performance.now(); w.activatePlanet(i); const open = performance.now() - t, made = w.madeAhead;
-    const s = { scene: 'surface', selected: i, time: 30, yaw: 0, pitch: .45, distance: 22, paused: false, lastFrameMs: 1000 / 60 }, ms = [], n0 = log?.length || 0;
-    w.cameraScene = null; w.vp = null;
-    for (let k = 0; k < frames; k++) { const t0 = performance.now(); R.begin(); w.draw('surface', s, { modules: [] }); ms.push(performance.now() - t0); s.time += 1 / 60; if (log) await tick(); }
+    if (log) {
+        const n = log.length;
+        w.prefetchPlanet(i);
+        w.zones.pump();
+        for (let k = 0; k < 200 && !w.zones.done.has('surface:' + i); k++) await tick();
+        copy = log.slice(n).reduce((a, r) => a + r.copy, 0);
+    }
+    const t = performance.now();
+    w.activatePlanet(i);
+    const open = performance.now() - t,
+        made = w.madeAhead;
+    const s = {
+            scene: 'surface',
+            selected: i,
+            time: 30,
+            yaw: 0,
+            pitch: 0.45,
+            distance: 22,
+            paused: false,
+            lastFrameMs: 1000 / 60
+        },
+        ms = [],
+        n0 = log?.length || 0;
+    w.cameraScene = null;
+    w.vp = null;
+    for (let k = 0; k < frames; k++) {
+        const t0 = performance.now();
+        R.begin();
+        w.draw('surface', s, { modules: [] });
+        ms.push(performance.now() - t0);
+        s.time += 1 / 60;
+        if (log) await tick();
+    }
     const models = log ? log.slice(n0).filter(r => r.kind === 'model') : [];
-    return { index: i, made, copy, open, wait: copy + open, worst: Math.max(...ms), slow: ms.filter(x => x > SLOW).length, models: models.length, modelCopy: models.reduce((a, r) => Math.max(a, r.copy), 0), modelWork: models.reduce((a, r) => Math.max(a, r.work), 0) };
+    return {
+        index: i,
+        made,
+        copy,
+        open,
+        wait: copy + open,
+        worst: Math.max(...ms),
+        slow: ms.filter(x => x > SLOW).length,
+        models: models.length,
+        modelCopy: models.reduce((a, r) => Math.max(a, r.copy), 0),
+        modelWork: models.reduce((a, r) => Math.max(a, r.work), 0)
+    };
 }
 /** Both landings on every planet of `planets`, each mode on its own World, opened once on another planet first. */
 export async function measure({ planets = PLANETS, frames = FRAMES } = {}) {
-    const main = world('high'), worker = world('high'), log = [];
-    main.w.zones = new ZoneFactory({ worker: false }); worker.w.zones = new ZoneFactory({ spawn: () => inlineWorker(log) });
-    main.w.activatePlanet(1); worker.w.activatePlanet(1);
+    const main = world('high'),
+        worker = world('high'),
+        log = [];
+    main.w.zones = new ZoneFactory({ worker: false });
+    worker.w.zones = new ZoneFactory({ spawn: () => inlineWorker(log) });
+    main.w.activatePlanet(1);
+    worker.w.activatePlanet(1);
     const rows = [];
     for (const i of planets) {
-        const a = await landing(main, i, { frames }), n = log.length, b = await landing(worker, i, { frames, log });
-        rows.push({ index: i, main: a, worker: b, surfaceWork: log.slice(n).find(r => r.kind === 'surface')?.work ?? null });
+        const a = await landing(main, i, { frames }),
+            n = log.length,
+            b = await landing(worker, i, { frames, log });
+        rows.push({
+            index: i,
+            main: a,
+            worker: b,
+            surfaceWork: log.slice(n).find(r => r.kind === 'surface')?.work ?? null
+        });
         if (MAIN) console.error(`pianeta ${i + 1}: ${a.wait.toFixed(0)} ms → ${b.wait.toFixed(0)} ms`);
     }
     return rows;
 }
-const ms = x => Math.round(x).toLocaleString('it-IT') + ' ms', ms1 = x => x.toFixed(1).replace('.', ',') + ' ms';
+const ms = x => Math.round(x).toLocaleString('it-IT') + ' ms',
+    ms1 = x => x.toFixed(1).replace('.', ',') + ' ms';
 /** How many of `all` frames last more than SLOW milliseconds, in words. */
-const over = (n, all) => n === 0 ? `nessuno dei ${all} fotogrammi supera ${SLOW} ms` : n === 1 ? `1 fotogramma su ${all} supera ${SLOW} ms` : `${n} fotogrammi su ${all} superano ${SLOW} ms`;
+const over = (n, all) =>
+    n === 0
+        ? `nessuno dei ${all} fotogrammi supera ${SLOW} ms`
+        : n === 1
+          ? `1 fotogramma su ${all} supera ${SLOW} ms`
+          : `${n} fotogrammi su ${all} superano ${SLOW} ms`;
 /** The row of planet r in the table. */
 export function arrivalRow(r) {
-    const a = r.main, b = r.worker;
+    const a = r.main,
+        b = r.worker;
     return `| ${r.index + 1} | ${ms(a.wait)} | ${ms1(a.worst)} | ${a.slow} | ${ms(b.copy)} | ${ms(b.open)} | ${ms1(b.worst)} | ${b.slow} | ${ms(r.surfaceWork)} | ${b.models} |`;
 }
 /** The text of docs/ARRIVO.md from the rows of measure. */
 export function arrivalDoc(rows, { frames = FRAMES, date = new Date().toISOString().slice(0, 10) } = {}) {
-    const A = rows.map(r => r.main), B = rows.map(r => r.worker), range = (list, f) => `da ${ms(Math.min(...list.map(f)))} a ${ms(Math.max(...list.map(f)))}`;
-    const slowA = A.reduce((n, a) => n + a.slow, 0), slowB = B.reduce((n, b) => n + b.slow, 0), all = rows.length * frames;
+    const A = rows.map(r => r.main),
+        B = rows.map(r => r.worker),
+        range = (list, f) => `da ${ms(Math.min(...list.map(f)))} a ${ms(Math.max(...list.map(f)))}`;
+    const slowA = A.reduce((n, a) => n + a.slow, 0),
+        slowB = B.reduce((n, b) => n + b.slow, 0),
+        all = rows.length * frames;
     return `# Arrivo sulla superficie
 
 Questo file è generato da \`node scripts/arrivo.mjs\`; \`tests/arrivo.test.mjs\` ne controlla la forma e la coerenza. Misura il ${date}, Node.js ${process.versions.node}, ${os.cpus().length} processori ${os.cpus()[0]?.model?.trim() || ''}.
@@ -91,8 +164,13 @@ ${rows.map(arrivalRow).join('\n')}
 `;
 }
 if (MAIN) {
-    const arg = name => { const k = process.argv.indexOf('--' + name); return k > 0 ? process.argv[k + 1] : null; };
-    const planets = arg('planets') ? arg('planets').split(',').map(Number) : PLANETS, frames = Number(arg('frames') || FRAMES), out = arg('out') || 'docs/ARRIVO.md';
+    const arg = name => {
+        const k = process.argv.indexOf('--' + name);
+        return k > 0 ? process.argv[k + 1] : null;
+    };
+    const planets = arg('planets') ? arg('planets').split(',').map(Number) : PLANETS,
+        frames = Number(arg('frames') || FRAMES),
+        out = arg('out') || 'docs/ARRIVO.md';
     const rows = await measure({ planets, frames });
     fs.writeFileSync(out.startsWith('/') ? out : new URL('../' + out, import.meta.url), arrivalDoc(rows, { frames }));
     console.log(`${out}: ${rows.length} pianeti`);

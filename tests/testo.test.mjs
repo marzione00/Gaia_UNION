@@ -4,7 +4,8 @@ import fs from 'node:fs';
 import { plain, wrapLines } from '../src/quiz/testo.js';
 import { drawQuestion } from '../src/quiz/modelli.js';
 
-const banks = fs.readdirSync('content/quiz-modelli')
+const banks = fs
+    .readdirSync('content/quiz-modelli')
     .filter(f => f.endsWith('.json') && f !== 'index.json')
     .map(f => JSON.parse(fs.readFileSync('content/quiz-modelli/' + f, 'utf8')));
 
@@ -41,40 +42,70 @@ test('testo: il sistema di equazioni resta riconoscibile fra parentesi graffe', 
 
 test('testo: nessun comando sopravvive nei testi delle banche', () => {
     let letti = 0;
-    for (const b of banks) for (const t of b.templates) for (const seed of [1, 7, 23]) {
-        const q = drawQuestion(t, seed);
-        for (const s of [q.prompt, q.explanation, ...q.options.map(o => o.text), ...Object.values(q.distractors)]) {
-            const p = plain(s);
-            letti++;
-            assert.ok(!p.includes('\\'), `${t.id}: comando residuo in «${p.slice(0, 80)}»`);
-            assert.ok(!p.includes('$'), `${t.id}: delimitatore residuo in «${p.slice(0, 80)}»`);
-            // Le sole graffe ammesse sono quelle di un sistema, che le usa come simbolo.
-            if (p.includes('{') || p.includes('}')) assert.match(p, /\{[^{}]*\}/, `${t.id}: graffe spaiate in «${p.slice(0, 80)}»`);
-        }
-    }
+    for (const b of banks)
+        for (const t of b.templates)
+            for (const seed of [1, 7, 23]) {
+                const q = drawQuestion(t, seed);
+                for (const s of [
+                    q.prompt,
+                    q.explanation,
+                    ...q.options.map(o => o.text),
+                    ...Object.values(q.distractors)
+                ]) {
+                    const p = plain(s);
+                    letti++;
+                    assert.ok(!p.includes('\\'), `${t.id}: comando residuo in «${p.slice(0, 80)}»`);
+                    assert.ok(!p.includes('$'), `${t.id}: delimitatore residuo in «${p.slice(0, 80)}»`);
+                    // Le sole graffe ammesse sono quelle di un sistema, che le usa come simbolo.
+                    if (p.includes('{') || p.includes('}'))
+                        assert.match(p, /\{[^{}]*\}/, `${t.id}: graffe spaiate in «${p.slice(0, 80)}»`);
+                }
+            }
     assert.ok(letti > 5000, `testi letti: ${letti}`);
 });
 
 test('testo: ogni comando delle banche diventa un simbolo invece del suo nome', () => {
     // 2.5.0: \simeq, \propto, \hbar e pochi altri restavano scritti per nome, come «Jsimeq» nelle spiegazioni.
-    const funzioni = new Set(['log', 'ln', 'exp', 'sin', 'cos', 'tan', 'arcsin', 'arccos', 'arctan', 'lim', 'max', 'min']);
+    const funzioni = new Set([
+        'log',
+        'ln',
+        'exp',
+        'sin',
+        'cos',
+        'tan',
+        'arcsin',
+        'arccos',
+        'arctan',
+        'lim',
+        'max',
+        'min'
+    ]);
     const comandi = new Set();
-    for (const b of banks) for (const t of b.templates) for (const seed of [1, 7, 23]) {
-        const q = drawQuestion(t, seed);
-        for (const s of [q.prompt, q.explanation, ...q.options.map(o => o.text), ...Object.values(q.distractors)])
-            for (const m of String(s).matchAll(/\\([A-Za-z]+)/g)) comandi.add(m[1]);
-    }
+    for (const b of banks)
+        for (const t of b.templates)
+            for (const seed of [1, 7, 23]) {
+                const q = drawQuestion(t, seed);
+                for (const s of [
+                    q.prompt,
+                    q.explanation,
+                    ...q.options.map(o => o.text),
+                    ...Object.values(q.distractors)
+                ])
+                    for (const m of String(s).matchAll(/\\([A-Za-z]+)/g)) comandi.add(m[1]);
+            }
     assert.ok(comandi.size > 40, `comandi trovati: ${comandi.size}`);
     // Un pedice o un esponente scritto con \mathrm senza graffe porta con sé il suo argomento e dà «pK_a».
     assert.equal(plain('\\(\\mathrm pK_\\mathrm a=7{,}2\\)'), 'pK_a=7,2');
-    for (const b of banks) for (const t of b.templates) {
-        const q = drawQuestion(t, 7);
-        for (const s of [q.prompt, q.explanation, ...q.options.map(o => o.text), ...Object.values(q.distractors)])
-            assert.ok(!/[_^](\s|$)/.test(plain(s)), `${t.id}: pedice vuoto in «${plain(s).slice(0, 80)}»`);
-    }
+    for (const b of banks)
+        for (const t of b.templates) {
+            const q = drawQuestion(t, 7);
+            for (const s of [q.prompt, q.explanation, ...q.options.map(o => o.text), ...Object.values(q.distractors)])
+                assert.ok(!/[_^](\s|$)/.test(plain(s)), `${t.id}: pedice vuoto in «${plain(s).slice(0, 80)}»`);
+        }
     for (const c of comandi) {
         if (funzioni.has(c)) continue;
-        for (const prova of [`\\(a\\${c} b\\)`, `\\(\\${c}{x}\\)`]) assert.ok(!plain(prova).includes(c), `\\${c} resta scritto per nome: «${plain(prova)}»`);
+        for (const prova of [`\\(a\\${c} b\\)`, `\\(\\${c}{x}\\)`])
+            assert.ok(!plain(prova).includes(c), `\\${c} resta scritto per nome: «${plain(prova)}»`);
     }
 });
 
@@ -89,9 +120,11 @@ test('testo: le righe rispettano la larghezza e si spezzano sugli spazi', () => 
 });
 
 test('testo: ogni consegna delle banche sta in poche righe di console', () => {
-    for (const b of banks) for (const t of b.templates) {
-        const q = drawQuestion(t, 5);
-        assert.ok(wrapLines(plain(q.prompt), 76).length <= 6, `${t.id}: consegna su troppe righe`);
-        for (const o of q.options) assert.ok(wrapLines(plain(o.text), 72).length <= 4, `${t.id}: alternativa su troppe righe`);
-    }
+    for (const b of banks)
+        for (const t of b.templates) {
+            const q = drawQuestion(t, 5);
+            assert.ok(wrapLines(plain(q.prompt), 76).length <= 6, `${t.id}: consegna su troppe righe`);
+            for (const o of q.options)
+                assert.ok(wrapLines(plain(o.text), 72).length <= 4, `${t.id}: alternativa su troppe righe`);
+        }
 });

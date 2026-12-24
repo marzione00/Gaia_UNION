@@ -6,7 +6,7 @@ export const REGOLE = [
     { cerca: /'it-IT'/g, metti: "'en-GB'", almeno: 20 },
     { cerca: /toLocaleLowerCase\('it'\)/g, metti: "toLocaleLowerCase('en')", almeno: 3 },
     { cerca: /\[\\d,\]/g, metti: '[\\d.]', almeno: 3 },
-    { cerca: /\/\^-\(0,0\*\)\$\//g, metti: '/^-(0\\.0*)$/', almeno: 1 },
+    { cerca: /\/\^-\(0,0\*\)\$\//g, metti: '/^-(0\\.0*)$/', almeno: 1 }
 ];
 /** Le virgolette basse di un testo senza parole, come «'«' + titolo + '»'», diventano quelle inglesi. */
 export const virgolette = t => t.replace(/«/g, '“').replace(/»/g, '”');

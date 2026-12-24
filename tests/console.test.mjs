@@ -10,7 +10,8 @@ import { newTerminal, execute, snapshot } from '../src/quiz/terminale.js';
 const read = p => fs.readFileSync(new URL('../' + p, import.meta.url), 'utf8');
 const app = read('src/app.js');
 const modules = [{ id: 'math-c08', source: null, curriculum: false }];
-const banks = fs.readdirSync('content/quiz-modelli')
+const banks = fs
+    .readdirSync('content/quiz-modelli')
     .filter(f => f.endsWith('.json') && f !== 'index.json')
     .map(f => JSON.parse(fs.readFileSync('content/quiz-modelli/' + f, 'utf8')));
 
@@ -21,7 +22,8 @@ test('console: la scena è registrata e raggiungibile', () => {
     assert.match(app, /\['terminale', 'SIMULAZIONI'\]/, 'la console non sta nella barra del sito');
     assert.match(app, /terminale: \['terminale'\]/, 'la scena non ha il suo gruppo nel menù');
     assert.match(app, /terminale: 'mettiti alla prova'/, 'manca la riga sotto la voce del menù');
-    for (const id of ['open-terminal', 'brief-sim', 'term-focus']) assert.ok(app.includes(`'${id}'`), `manca il pulsante ${id}`);
+    for (const id of ['open-terminal', 'brief-sim', 'term-focus'])
+        assert.ok(app.includes(`'${id}'`), `manca il pulsante ${id}`);
     assert.equal(resolveRoute('#/terminale', modules, ['math-c08']).scene, 'terminale');
 });
 
@@ -39,11 +41,15 @@ test('console: l’indirizzo porta con sé ambito, seme e numero di quesiti', ()
     assert.deepEqual([r.ambito, r.seme, r.quesiti], ['math-c04', 1234, 30]);
     assert.match(app, /q\.set\('ambito'/, 'l’indirizzo non riceve l’ambito della prova in corso');
     // Una prova aperta da un indirizzo deve ripetersi uguale: SEED con seme, ambito e numero.
-    const a = newTerminal(), b = newTerminal();
+    const a = newTerminal(),
+        b = newTerminal();
     execute(a, 'SEED 1234 math-c04 30', { banks, now: 0 });
     execute(b, 'SEED 1234 math-c04 30', { banks, now: 90000 });
     assert.equal(a.run.questions.length, 30);
-    assert.deepEqual(a.run.questions.map(q => q.id), b.run.questions.map(q => q.id));
+    assert.deepEqual(
+        a.run.questions.map(q => q.id),
+        b.run.questions.map(q => q.id)
+    );
 });
 
 test('console: il diario conserva la prova aperta senza i quesiti', () => {
@@ -62,7 +68,16 @@ test('console: il diario conserva la prova aperta senza i quesiti', () => {
 test('console: la cronologia degli esiti resta corta e pulita', () => {
     assert.equal(fresh().simulazione, null);
     assert.deepEqual(fresh().simulazioni, []);
-    const uno = { scope: 'matematica', centesimi: 72.5, total: 60, correct: 45, wrong: 12, unanswered: 3, seed: 77, at: '2026-12-20' };
+    const uno = {
+        scope: 'matematica',
+        centesimi: 72.5,
+        total: 60,
+        correct: 45,
+        wrong: 12,
+        unanswered: 3,
+        seed: 77,
+        at: '2026-12-20'
+    };
     assert.deepEqual(cleanResult(uno), uno);
     assert.equal(cleanResult({ scope: 'x' }), null);
     assert.equal(cleanResult({ centesimi: 10, total: 5 }), null);
@@ -77,11 +92,17 @@ test('console: gli argomenti avanzati restano fuori finché non li si include', 
     assert.equal(t.avanzati, false, 'di norma la parte avanzata della dispensa resta fuori');
     execute(t, 'SIM Matematica 12', { banks, now: 0 });
     const base = [...new Set(t.run.questions.map(q => q.unita))];
-    assert.ok(base.every(u => !/^math-p/.test(u)), `unità avanzate in una prova di base: ${base.join(' ')}`);
+    assert.ok(
+        base.every(u => !/^math-p/.test(u)),
+        `unità avanzate in una prova di base: ${base.join(' ')}`
+    );
     execute(t, 'AVANZATI', { banks, now: 0 });
     assert.equal(t.avanzati, true);
     execute(t, 'SIM Matematica 12', { banks, now: 0 });
-    assert.ok(t.run.questions.some(q => /^math-p/.test(q.unita)), 'inclusi, gli argomenti avanzati entrano nella prova');
+    assert.ok(
+        t.run.questions.some(q => /^math-p/.test(q.unita)),
+        'inclusi, gli argomenti avanzati entrano nella prova'
+    );
     assert.equal(t.run.avanzati, true);
     execute(t, 'AVANZATI NO', { banks, now: 0 });
     assert.equal(t.avanzati, false);
@@ -110,6 +131,9 @@ test('console: ogni banca dichiara se è base o avanzata, come la dispensa', () 
     for (const b of register.banche) assert.ok(['base', 'avanzato'].includes(b.livello), b.unit);
     const avanzate = register.banche.filter(b => b.livello === 'avanzato').map(b => b.unit);
     // La parte seconda della dispensa «Matematica di base» sono i dodici argomenti avanzati P01-P12.
-    assert.deepEqual(avanzate, Array.from({ length: 12 }, (_, i) => `math-p${String(i + 1).padStart(2, '0')}`));
+    assert.deepEqual(
+        avanzate,
+        Array.from({ length: 12 }, (_, i) => `math-p${String(i + 1).padStart(2, '0')}`)
+    );
     for (const b of banks) assert.equal(b.livello, register.banche.find(x => x.unit === b.unit).livello, b.unit);
 });

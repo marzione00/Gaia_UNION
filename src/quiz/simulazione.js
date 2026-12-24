@@ -12,13 +12,33 @@ export const SCORING = { corretta: 1, omessa: 0, errata: -0.25 };
 
 /** The scopes a simulation can take: one unit, one discipline, or the whole programme. */
 export function scopesOf(banks) {
-    const units = banks.map(b => ({ kind: 'unita', key: b.unit, title: b.title, templates: b.templates.length, discipline: b.discipline }));
+    const units = banks.map(b => ({
+        kind: 'unita',
+        key: b.unit,
+        title: b.title,
+        templates: b.templates.length,
+        discipline: b.discipline
+    }));
     const byDiscipline = new Map();
     for (const b of banks) {
-        const d = byDiscipline.get(b.discipline) || { kind: 'disciplina', key: b.discipline, title: b.discipline, templates: 0, unita: 0 };
-        d.templates += b.templates.length; d.unita++; byDiscipline.set(b.discipline, d);
+        const d = byDiscipline.get(b.discipline) || {
+            kind: 'disciplina',
+            key: b.discipline,
+            title: b.discipline,
+            templates: 0,
+            unita: 0
+        };
+        d.templates += b.templates.length;
+        d.unita++;
+        byDiscipline.set(b.discipline, d);
     }
-    const all = { kind: 'tutto', key: 'tutto', title: 'Tutte le discipline', templates: banks.reduce((n, b) => n + b.templates.length, 0), unita: banks.length };
+    const all = {
+        kind: 'tutto',
+        key: 'tutto',
+        title: 'Tutte le discipline',
+        templates: banks.reduce((n, b) => n + b.templates.length, 0),
+        unita: banks.length
+    };
     return { units, discipline: [...byDiscipline.values()], tutto: all };
 }
 
@@ -29,11 +49,25 @@ export function scopesOf(banks) {
 export function unitsOf(scope) {
     const testo = String(scope || '');
     if (!testo.includes(',')) return null;
-    return [...new Set(testo.split(',').map(x => x.trim()).filter(Boolean))];
+    return [
+        ...new Set(
+            testo
+                .split(',')
+                .map(x => x.trim())
+                .filter(Boolean)
+        )
+    ];
 }
 
 /** I nomi inglesi delle discipline valgono come quelli italiani, che restano negli indirizzi e nel diario (3.0.0). */
-const SINONIMI = { mathematics: 'matematica', maths: 'matematica', physics: 'fisica', chemistry: 'chimica', biology: 'biologia', all: 'tutto' };
+const SINONIMI = {
+    mathematics: 'matematica',
+    maths: 'matematica',
+    physics: 'fisica',
+    chemistry: 'chimica',
+    biology: 'biologia',
+    all: 'tutto'
+};
 export const chiaveAmbito = x => SINONIMI[String(x || '').toLowerCase()] || x;
 /** Come si scrive un ambito in una riga: il nome solo, oppure quante unità e quali. */
 export function scopeLabel(scope, breve = false) {
@@ -77,18 +111,25 @@ export function defaultLength(banks, scope, avanzati = false) {
 /** A seeded shuffle, so the same seed rebuilds the same simulation. */
 function shuffled(list, rnd) {
     const out = list.slice();
-    for (let i = out.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1));[out[i], out[j]] = [out[j], out[i]]; }
+    for (let i = out.length - 1; i > 0; i--) {
+        const j = Math.floor(rnd() * (i + 1));
+        [out[i], out[j]] = [out[j], out[i]];
+    }
     return out;
 }
 
 /** The templates of a unit grouped by the concepts of its card, so no concept is favoured over the others. */
 function conceptGroups(bank, rnd, avanzati = false) {
     const groups = new Map();
-    for (const t of templatesOf(bank, avanzati)) for (const c of t.concepts || []) {
-        if (!groups.has(c)) groups.set(c, []);
-        groups.get(c).push(t);
-    }
-    return shuffled([...groups.entries()].map(([concept, list]) => ({ concept, list: shuffled(list, rnd) })), rnd);
+    for (const t of templatesOf(bank, avanzati))
+        for (const c of t.concepts || []) {
+            if (!groups.has(c)) groups.set(c, []);
+            groups.get(c).push(t);
+        }
+    return shuffled(
+        [...groups.entries()].map(([concept, list]) => ({ concept, list: shuffled(list, rnd) })),
+        rnd
+    );
 }
 
 /**
@@ -110,7 +151,9 @@ export function compose(banks, { scope = 'tutto', length = null, seed = 1, avanz
     const rnd = random(seedOf(String(scope) + (avanzati ? '+avanzati' : ''), seed));
     const want = Math.max(1, Math.min(length || defaultLength(banks, scope, avanzati), 400));
     const queues = shuffled(chosen, rnd).map(bank => ({ bank, groups: conceptGroups(bank, rnd, avanzati), turn: 0 }));
-    const used = new Set(), picked = [], count = Object.fromEntries(DIFFICULTIES.map(d => [d, 0]));
+    const used = new Set(),
+        picked = [],
+        count = Object.fromEntries(DIFFICULTIES.map(d => [d, 0]));
     // A prova longer than the templates of its scope opens a new round: a model returns with another seed, so the
     // question is another one, and no model comes back before all the others have been through (2.1.0).
     let giro = 0;
@@ -125,13 +168,18 @@ export function compose(banks, { scope = 'tutto', length = null, seed = 1, avanz
                 if (!free.length) continue;
                 free.sort((a, b) => count[a.difficulty] - count[b.difficulty]);
                 const t = free[0];
-                used.add(t.id); count[t.difficulty]++; picked.push({ bank: q.bank, template: t });
-                q.turn = (q.turn + step + 1) % q.groups.length; took = true; break;
+                used.add(t.id);
+                count[t.difficulty]++;
+                picked.push({ bank: q.bank, template: t });
+                q.turn = (q.turn + step + 1) % q.groups.length;
+                took = true;
+                break;
             }
         }
         if (!took) {
             if (!picked.length) break;
-            used.clear(); giro++;
+            used.clear();
+            giro++;
             if (giro > want) break;
         }
     }
@@ -141,10 +189,15 @@ export function compose(banks, { scope = 'tutto', length = null, seed = 1, avanz
 function pronta(picked, scope, seed, avanzati) {
     const questions = picked.map(({ bank, template }, i) => ({
         ...drawQuestion(template, seed * 997 + i + 1),
-        unita: bank.unit, disciplina: bank.discipline, concetti: template.concepts || []
+        unita: bank.unit,
+        disciplina: bank.discipline,
+        concetti: template.concepts || []
     }));
     return {
-        scope, seed, avanzati: !!avanzati, questions,
+        scope,
+        seed,
+        avanzati: !!avanzati,
+        questions,
         unita: [...new Set(questions.map(q => q.unita))],
         secondi: questions.reduce((n, q) => n + (q.seconds || 90), 0)
     };
@@ -152,26 +205,43 @@ function pronta(picked, scope, seed, avanzati) {
 
 /** The grade of a simulation: the points of the scoring, the hundredths, and where the answers stand. */
 export function score(questions, answers = {}) {
-    const byConcept = new Map(), byDifficulty = Object.fromEntries(DIFFICULTIES.map(d => [d, { correct: 0, total: 0 }]));
-    let correct = 0, wrong = 0, unanswered = 0;
+    const byConcept = new Map(),
+        byDifficulty = Object.fromEntries(DIFFICULTIES.map(d => [d, { correct: 0, total: 0 }]));
+    let correct = 0,
+        wrong = 0,
+        unanswered = 0;
     for (const q of questions) {
         const given = answers[q.id] || null;
         const right = given === q.correctOptionId;
-        if (!given) unanswered++; else if (right) correct++; else wrong++;
+        if (!given) unanswered++;
+        else if (right) correct++;
+        else wrong++;
         for (const c of q.concetti || []) {
             // Due unità possono dichiarare un concetto con lo stesso nome: il conto resta separato (2.7.0).
-            const k = `${q.unita || ''}|${c}`, e = byConcept.get(k) || { concetto: c, unita: q.unita || null, correct: 0, total: 0 };
-            e.total++; if (right) e.correct++; byConcept.set(k, e);
+            const k = `${q.unita || ''}|${c}`,
+                e = byConcept.get(k) || { concetto: c, unita: q.unita || null, correct: 0, total: 0 };
+            e.total++;
+            if (right) e.correct++;
+            byConcept.set(k, e);
         }
         const d = byDifficulty[q.difficulty];
-        if (d) { d.total++; if (right) d.correct++; }
+        if (d) {
+            d.total++;
+            if (right) d.correct++;
+        }
     }
     const raw = correct * SCORING.corretta + wrong * SCORING.errata;
     const total = questions.length;
     return {
-        correct, wrong, unanswered, total, raw,
-        centesimi: total ? Math.round(1000 * Math.max(0, raw) / total) / 10 : 0,
-        concetti: [...byConcept.values()].sort((a, b) => a.correct / a.total - b.correct / b.total || a.concetto.localeCompare(b.concetto)),
+        correct,
+        wrong,
+        unanswered,
+        total,
+        raw,
+        centesimi: total ? Math.round((1000 * Math.max(0, raw)) / total) / 10 : 0,
+        concetti: [...byConcept.values()].sort(
+            (a, b) => a.correct / a.total - b.correct / b.total || a.concetto.localeCompare(b.concetto)
+        ),
         difficolta: DIFFICULTIES.map(d => ({ livello: d, ...byDifficulty[d] })).filter(d => d.total)
     };
 }

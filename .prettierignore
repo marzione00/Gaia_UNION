@@ -1,0 +1,13 @@
+# Solo il codice scritto a mano: contenuti, traduzioni e risorse hanno i loro generatori.
+assets/
+content/
+dist/
+docs/
+lingue/
+materials/
+previews/
+qa-*/
+sources/
+vendor/
+*.md
+*.html

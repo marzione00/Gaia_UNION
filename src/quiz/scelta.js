@@ -27,7 +27,8 @@ export function nuovaScelta(register, avanzati = false) {
 export function riallinea(s, register, avanzati) {
     if (s.avanzati === avanzati) return s;
     for (const d of DISCIPLINE) {
-        const prima = new Set(unitaDi(register, d, s.avanzati)), ora = unitaDi(register, d, avanzati);
+        const prima = new Set(unitaDi(register, d, s.avanzati)),
+            ora = unitaDi(register, d, avanzati);
         const prese = s.scelte[d] || new Set();
         s.scelte[d] = new Set(ora.filter(u => prese.has(u) || !prima.has(u)));
     }
@@ -38,7 +39,8 @@ export function riallinea(s, register, avanzati) {
 /** Prende o lascia una unità della disciplina in vista. */
 export function alterna(s, unit) {
     const insieme = s.scelte[s.disciplina] || (s.scelte[s.disciplina] = new Set());
-    if (insieme.has(unit)) insieme.delete(unit); else insieme.add(unit);
+    if (insieme.has(unit)) insieme.delete(unit);
+    else insieme.add(unit);
     return s;
 }
 
@@ -54,7 +56,8 @@ export function tutteNessuna(s, register, tutte) {
  * nessun ambito.
  */
 export function ambitoDi(s, register) {
-    const tutte = unitaDi(register, s.disciplina, s.avanzati), prese = s.scelte[s.disciplina] || new Set();
+    const tutte = unitaDi(register, s.disciplina, s.avanzati),
+        prese = s.scelte[s.disciplina] || new Set();
     const elenco = tutte.filter(u => prese.has(u));
     if (!elenco.length) return null;
     if (elenco.length === tutte.length && tutte.length > 1) return s.disciplina.toLowerCase();

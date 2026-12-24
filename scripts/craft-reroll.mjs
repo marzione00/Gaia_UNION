@@ -6,20 +6,30 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { CATALOG, build, seedFor, recipeDistance } from '../src/craft/catalog.js';
 
-const accepted = [], table = {};
+const accepted = [],
+    table = {};
 for (const e of CATALOG) {
-    let attempt = 0, recipe;
+    let attempt = 0,
+        recipe;
     for (; attempt < 200; attempt++) {
         recipe = build(e, seedFor(e.system, e.slot, attempt)).recipe;
-        if (accepted.every(o => o.type !== e.type || o.style !== e.style || recipeDistance(o.recipe, recipe) >= 2)) break;
+        if (accepted.every(o => o.type !== e.type || o.style !== e.style || recipeDistance(o.recipe, recipe) >= 2))
+            break;
     }
     if (attempt === 200) throw new Error('nessun seme valido per ' + e.id);
     if (attempt) table[e.system * 10 + e.slot] = attempt;
     accepted.push({ type: e.type, style: e.style, recipe });
 }
-const line = 'export const REROLL = ' + JSON.stringify(table).replace(/"(\d+)"/g, '$1').replace(/,/g, ', ').replace(/:/g, ': ') + ';';
+const line =
+    'export const REROLL = ' +
+    JSON.stringify(table)
+        .replace(/"(\d+)"/g, '$1')
+        .replace(/,/g, ', ')
+        .replace(/:/g, ': ') +
+    ';';
 console.log(line);
 if (process.argv.includes('--write')) {
-    const file = resolve(dirname(fileURLToPath(import.meta.url)), '../src/craft/catalog.js'), src = await readFile(file, 'utf8');
+    const file = resolve(dirname(fileURLToPath(import.meta.url)), '../src/craft/catalog.js'),
+        src = await readFile(file, 'utf8');
     await writeFile(file, src.replace(/^export const REROLL = .*;$/m, line));
 }

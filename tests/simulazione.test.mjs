@@ -1,9 +1,20 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { scopesOf, banksOf, defaultLength, compose, score, mistakes, PER_UNIT, PER_DISCIPLINE, SCORING } from '../src/quiz/simulazione.js';
+import {
+    scopesOf,
+    banksOf,
+    defaultLength,
+    compose,
+    score,
+    mistakes,
+    PER_UNIT,
+    PER_DISCIPLINE,
+    SCORING
+} from '../src/quiz/simulazione.js';
 
-const banks = fs.readdirSync('content/quiz-modelli')
+const banks = fs
+    .readdirSync('content/quiz-modelli')
     .filter(f => f.endsWith('.json') && f !== 'index.json')
     .map(f => JSON.parse(fs.readFileSync('content/quiz-modelli/' + f, 'utf8')));
 
@@ -11,11 +22,21 @@ test('simulazione: gli ambiti coprono unità, discipline e intero programma', ()
     const s = scopesOf(banks);
     assert.equal(s.units.length, banks.length);
     assert.ok(s.discipline.length >= 1);
-    assert.equal(s.tutto.templates, banks.reduce((n, b) => n + b.templates.length, 0));
-    for (const d of s.discipline) assert.equal(d.templates, banks.filter(b => b.discipline === d.key).reduce((n, b) => n + b.templates.length, 0));
+    assert.equal(
+        s.tutto.templates,
+        banks.reduce((n, b) => n + b.templates.length, 0)
+    );
+    for (const d of s.discipline)
+        assert.equal(
+            d.templates,
+            banks.filter(b => b.discipline === d.key).reduce((n, b) => n + b.templates.length, 0)
+        );
     assert.equal(banksOf(banks, banks[0].unit).length, 1);
     assert.equal(banksOf(banks, 'tutto', true).length, banks.length);
-    assert.equal(banksOf(banks, banks[0].discipline, true).length, banks.filter(b => b.discipline === banks[0].discipline).length);
+    assert.equal(
+        banksOf(banks, banks[0].discipline, true).length,
+        banks.filter(b => b.discipline === banks[0].discipline).length
+    );
     // Senza includerli, la parte avanzata della dispensa resta fuori da disciplina e «tutto».
     assert.equal(banksOf(banks, 'tutto').length, banks.filter(b => b.livello !== 'avanzato').length);
     assert.ok(banksOf(banks, 'tutto').every(b => b.livello !== 'avanzato'));
@@ -54,8 +75,14 @@ test('simulazione: lo stesso seme ricostruisce la stessa prova, semi diversi la 
     const a = compose(banks, { scope: 'tutto', seed: 42 });
     const b = compose(banks, { scope: 'tutto', seed: 42 });
     const c = compose(banks, { scope: 'tutto', seed: 43 });
-    assert.deepEqual(a.questions.map(q => q.id), b.questions.map(q => q.id));
-    assert.deepEqual(a.questions.map(q => q.prompt), b.questions.map(q => q.prompt));
+    assert.deepEqual(
+        a.questions.map(q => q.id),
+        b.questions.map(q => q.id)
+    );
+    assert.deepEqual(
+        a.questions.map(q => q.prompt),
+        b.questions.map(q => q.prompt)
+    );
     const comuni = a.questions.filter(q => c.questions.some(x => x.id === q.id)).length;
     assert.ok(comuni < a.questions.length / 3, `semi diversi condividono ${comuni} quesiti su ${a.questions.length}`);
 });
@@ -67,7 +94,10 @@ test('simulazione: un ambito di unità resta nell’unità, una disciplina attra
     const disciplina = banks[0].discipline;
     const quante = banks.filter(b => b.discipline === disciplina).length;
     const larga = compose(banks, { scope: disciplina, seed: 5 });
-    assert.ok(larga.unita.length >= Math.min(quante, 10), `una prova di disciplina tocca ${larga.unita.length} unità su ${quante}`);
+    assert.ok(
+        larga.unita.length >= Math.min(quante, 10),
+        `una prova di disciplina tocca ${larga.unita.length} unità su ${quante}`
+    );
     for (const q of larga.questions) assert.equal(q.disciplina, disciplina);
 });
 
@@ -81,7 +111,10 @@ test('simulazione: i concetti della carta si alternano invece di affollare un ar
 
 test('simulazione: il tempo della prova somma i tempi dichiarati dai modelli', () => {
     const sim = compose(banks, { scope: 'tutto', length: 20, seed: 4 });
-    assert.equal(sim.secondi, sim.questions.reduce((n, q) => n + q.seconds, 0));
+    assert.equal(
+        sim.secondi,
+        sim.questions.reduce((n, q) => n + q.seconds, 0)
+    );
     assert.ok(sim.secondi > 20 * 40 && sim.secondi < 20 * 200);
 });
 
@@ -89,15 +122,15 @@ test('simulazione: il punteggio applica la penalità e lascia le omesse a zero',
     const sim = compose(banks, { scope: 'tutto', length: 12, seed: 6 });
     const q = sim.questions;
     const risposte = {};
-    q.slice(0, 6).forEach(x => risposte[x.id] = x.correctOptionId);
-    q.slice(6, 10).forEach(x => risposte[x.id] = x.options.find(o => o.id !== x.correctOptionId).id);
+    q.slice(0, 6).forEach(x => (risposte[x.id] = x.correctOptionId));
+    q.slice(6, 10).forEach(x => (risposte[x.id] = x.options.find(o => o.id !== x.correctOptionId).id));
     const g = score(q, risposte);
     assert.equal(g.correct, 6);
     assert.equal(g.wrong, 4);
     assert.equal(g.unanswered, 2);
     assert.equal(g.total, 12);
     assert.equal(g.raw, 6 * SCORING.corretta + 4 * SCORING.errata);
-    assert.equal(g.centesimi, Math.round(1000 * 5 / 12) / 10);
+    assert.equal(g.centesimi, Math.round((1000 * 5) / 12) / 10);
     assert.equal(score(q, {}).raw, 0);
     assert.equal(score(q, {}).unanswered, 12);
     assert.equal(score(q, Object.fromEntries(q.map(x => [x.id, x.correctOptionId]))).centesimi, 100);
@@ -106,15 +139,24 @@ test('simulazione: il punteggio applica la penalità e lascia le omesse a zero',
 test('simulazione: la ripartizione per concetto e difficoltà somma i quesiti', () => {
     const sim = compose(banks, { scope: 'tutto', length: 15, seed: 9 });
     const g = score(sim.questions, {});
-    assert.equal(g.difficolta.reduce((n, d) => n + d.total, 0), 15);
-    assert.equal(g.concetti.reduce((n, c) => n + c.total, 0), sim.questions.reduce((n, q) => n + q.concetti.length, 0));
+    assert.equal(
+        g.difficolta.reduce((n, d) => n + d.total, 0),
+        15
+    );
+    assert.equal(
+        g.concetti.reduce((n, c) => n + c.total, 0),
+        sim.questions.reduce((n, q) => n + q.concetti.length, 0)
+    );
     for (const c of g.concetti) assert.ok(c.total >= 1 && c.correct <= c.total);
 });
 
 test('simulazione: il ripasso raccoglie i soli quesiti sbagliati', () => {
     const sim = compose(banks, { scope: 'tutto', length: 10, seed: 10 });
     const risposte = {};
-    sim.questions.forEach((x, i) => { if (i < 4) risposte[x.id] = x.options.find(o => o.id !== x.correctOptionId).id; else if (i < 7) risposte[x.id] = x.correctOptionId; });
+    sim.questions.forEach((x, i) => {
+        if (i < 4) risposte[x.id] = x.options.find(o => o.id !== x.correctOptionId).id;
+        else if (i < 7) risposte[x.id] = x.correctOptionId;
+    });
     const sbagliati = mistakes(sim.questions, risposte);
     assert.equal(sbagliati.length, 4);
     for (const q of sbagliati) assert.notEqual(risposte[q.id], q.correctOptionId);

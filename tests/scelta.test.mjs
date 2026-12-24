@@ -2,8 +2,25 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { DISCIPLINE, unitaDi, nuovaScelta, riallinea, alterna, tutteNessuna, ambitoDi, quesitiDi } from '../src/quiz/scelta.js';
-import { unitsOf, scopeLabel, banksOf, compose, defaultLength, PER_UNIT, PER_DISCIPLINE } from '../src/quiz/simulazione.js';
+import {
+    DISCIPLINE,
+    unitaDi,
+    nuovaScelta,
+    riallinea,
+    alterna,
+    tutteNessuna,
+    ambitoDi,
+    quesitiDi
+} from '../src/quiz/scelta.js';
+import {
+    unitsOf,
+    scopeLabel,
+    banksOf,
+    compose,
+    defaultLength,
+    PER_UNIT,
+    PER_DISCIPLINE
+} from '../src/quiz/simulazione.js';
 import { entriesFor, knownScope } from '../src/quiz/banche.js';
 import { cleanRun, cleanResult } from '../src/store.js';
 import { resolveRoute } from '../src/routing.js';
@@ -29,7 +46,8 @@ test('scelta: una unità sola, alcune unità, nessuna', () => {
     alterna(s, 'physics-05');
     assert.equal(ambitoDi(s, register), 'physics-05');
     assert.equal(quesitiDi(s, register), PER_UNIT);
-    alterna(s, 'physics-01'); alterna(s, 'physics-12');
+    alterna(s, 'physics-01');
+    alterna(s, 'physics-12');
     // L'elenco segue l'ordine del registro, qualunque sia l'ordine in cui le unità sono state prese.
     assert.equal(ambitoDi(s, register), 'physics-01,physics-05,physics-12');
     assert.equal(quesitiDi(s, register), PER_DISCIPLINE);
@@ -47,7 +65,9 @@ test('scelta: una disciplina con una sola unità chiede quella unità', () => {
 
 test('scelta: gli argomenti avanzati entrano già presi ed escono tolti', () => {
     const s = nuovaScelta(register);
-    const avanzate = register.banche.filter(b => b.discipline === 'Matematica' && b.livello === 'avanzato').map(b => b.unit);
+    const avanzate = register.banche
+        .filter(b => b.discipline === 'Matematica' && b.livello === 'avanzato')
+        .map(b => b.unit);
     assert.ok(avanzate.length > 0);
     alterna(s, base('Matematica')[0]);
     riallinea(s, register, true);
@@ -62,24 +82,43 @@ test('scelta: un elenco di unità è un ambito che la console sa comporre', () =
     assert.deepEqual(unitsOf('math-c04,math-c01,math-c04'), ['math-c04', 'math-c01']);
     assert.equal(scopeLabel('math-c01,math-c04', true), '2 unità');
     assert.equal(scopeLabel('fisica'), 'fisica');
-    assert.deepEqual(entriesFor(register, 'math-c01,math-c04').map(e => e.unit), ['math-c01', 'math-c04']);
+    assert.deepEqual(
+        entriesFor(register, 'math-c01,math-c04').map(e => e.unit),
+        ['math-c01', 'math-c04']
+    );
     assert.equal(entriesFor(register, 'math-c01,non-esiste').length, 0, 'un codice sbagliato fa cadere la richiesta');
     assert.ok(knownScope(register, 'physics-01,physics-02'));
-    const banks = ['math-c01', 'math-c04', 'physics-03'].map(u => JSON.parse(fs.readFileSync(`content/quiz-modelli/${u}.json`, 'utf8')));
+    const banks = ['math-c01', 'math-c04', 'physics-03'].map(u =>
+        JSON.parse(fs.readFileSync(`content/quiz-modelli/${u}.json`, 'utf8'))
+    );
     const scelte = banksOf(banks, 'math-c04,physics-03');
-    assert.deepEqual(scelte.map(b => b.unit), ['math-c04', 'physics-03']);
+    assert.deepEqual(
+        scelte.map(b => b.unit),
+        ['math-c04', 'physics-03']
+    );
     assert.equal(defaultLength(banks, 'math-c04,physics-03'), PER_DISCIPLINE);
     const sim = compose(banks, { scope: 'math-c04,physics-03', seed: 7 });
     assert.equal(sim.questions.length, PER_DISCIPLINE);
-    assert.deepEqual([...new Set(sim.questions.map(q => q.unita))].sort(), ['math-c04', 'physics-03'], 'quesiti soltanto dalle unità prese');
+    assert.deepEqual(
+        [...new Set(sim.questions.map(q => q.unita))].sort(),
+        ['math-c04', 'physics-03'],
+        'quesiti soltanto dalle unità prese'
+    );
 });
 
 test('scelta: il diario e l’indirizzo conservano un elenco di unità', () => {
-    const lungo = register.banche.filter(b => b.discipline === 'Fisica').map(b => b.unit).join(',');
+    const lungo = register.banche
+        .filter(b => b.discipline === 'Fisica')
+        .map(b => b.unit)
+        .join(',');
     assert.ok(lungo.length > 40);
     assert.equal(cleanRun({ scope: lungo, seed: 12, length: 40 })?.scope, lungo);
     assert.equal(cleanResult({ scope: 'math-c01,math-c04', centesimi: 75, total: 40 })?.scope, 'math-c01,math-c04');
-    assert.equal(cleanRun({ scope: 'math-c01;alert(1)', seed: 12, length: 40 }), null, 'soltanto lettere, cifre, trattini e virgole');
+    assert.equal(
+        cleanRun({ scope: 'math-c01;alert(1)', seed: 12, length: 40 }),
+        null,
+        'soltanto lettere, cifre, trattini e virgole'
+    );
     const modules = JSON.parse(fs.readFileSync('content/catalogue.json', 'utf8')).modules;
     const r = resolveRoute('#/terminale?ambito=math-c01,math-c04&seme=33&quesiti=40', modules, []);
     assert.equal(r.ambito, 'math-c01,math-c04');

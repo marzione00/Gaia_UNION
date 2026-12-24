@@ -7,7 +7,10 @@ import { newTerminal, execute } from '../src/quiz/terminale.js';
 const register = JSON.parse(fs.readFileSync('content/quiz-modelli/index.json', 'utf8'));
 /** Reads a file of the site and counts the readings, so a test sees what the page would download. */
 function reader(log = []) {
-    return path => { log.push(path); return Promise.resolve(JSON.parse(fs.readFileSync(path, 'utf8'))); };
+    return path => {
+        log.push(path);
+        return Promise.resolve(JSON.parse(fs.readFileSync(path, 'utf8')));
+    };
 }
 
 const base = register.banche.filter(b => b.livello !== 'avanzato');
@@ -19,7 +22,10 @@ test('banche: il registro dice gli ambiti senza aprire una banca', () => {
     assert.equal(s.units.length, base.length, 'di norma gli ambiti sono quelli di base');
     assert.ok(s.discipline.some(d => d.key === 'Matematica'));
     assert.equal(s.tutto.unita, base.length);
-    assert.equal(s.tutto.templates, base.reduce((n, b) => n + b.modelli, 0));
+    assert.equal(
+        s.tutto.templates,
+        base.reduce((n, b) => n + b.modelli, 0)
+    );
     const tutti = scopesFromRegister(register, true);
     assert.equal(tutti.units.length, register.banche.length, 'con gli avanzati ci sono tutte');
     assert.ok(tutti.units.length > base.length, 'la dispensa ha una parte avanzata');
@@ -28,7 +34,10 @@ test('banche: il registro dice gli ambiti senza aprire una banca', () => {
 
 test('banche: la parte avanzata della dispensa resta fuori finché non la si chiede', () => {
     const avanzate = register.banche.filter(b => b.livello === 'avanzato').map(b => b.unit);
-    assert.deepEqual(avanzate, Array.from({ length: 12 }, (_, i) => `math-p${String(i + 1).padStart(2, '0')}`));
+    assert.deepEqual(
+        avanzate,
+        Array.from({ length: 12 }, (_, i) => `math-p${String(i + 1).padStart(2, '0')}`)
+    );
     assert.equal(entriesFor(register, 'Matematica').length, mateBase.length);
     assert.equal(entriesFor(register, 'Matematica', true).length, mate.length);
     // Chiedere un'unità avanzata per nome vale come includerla.
@@ -38,9 +47,16 @@ test('banche: la parte avanzata della dispensa resta fuori finché non la si chi
 
 test('banche: un ambito sceglie un’unità, una disciplina o tutto', () => {
     const unit = register.banche[0].unit;
-    assert.deepEqual(entriesFor(register, unit).map(b => b.unit), [unit]);
+    assert.deepEqual(
+        entriesFor(register, unit).map(b => b.unit),
+        [unit]
+    );
     assert.equal(entriesFor(register, 'Matematica', true).length, mate.length);
-    assert.equal(entriesFor(register, 'MATEMATICA').length, entriesFor(register, 'matematica').length, 'la disciplina si riconosce comunque sia scritta');
+    assert.equal(
+        entriesFor(register, 'MATEMATICA').length,
+        entriesFor(register, 'matematica').length,
+        'la disciplina si riconosce comunque sia scritta'
+    );
     assert.equal(entriesFor(register, 'tutto', true).length, register.banche.length);
     assert.equal(entriesFor(register, 'astronomia').length, 0);
     assert.ok(knownScope(register, unit) && knownScope(register, 'tutto'));
@@ -49,7 +65,8 @@ test('banche: un ambito sceglie un’unità, una disciplina o tutto', () => {
 });
 
 test('banche: si scaricano solo i file dell’ambito, una volta sola', async () => {
-    const log = [], s = store(reader(log));
+    const log = [],
+        s = store(reader(log));
     await s.register();
     assert.deepEqual(log, ['content/quiz-modelli/index.json']);
     const unit = register.banche[0].unit;

@@ -16,13 +16,17 @@ import { prepareZone } from '../src/worlds/lander.js';
 import { SITE_KINDS } from '../src/worlds/sites.js';
 import { RARE_KINDS } from '../src/worlds/wonders.js';
 
-const root = new URL('../', import.meta.url), read = p => fs.readFileSync(new URL(p, root), 'utf8');
+const root = new URL('../', import.meta.url),
+    read = p => fs.readFileSync(new URL(p, root), 'utf8');
 export const FILE = 'content/ricerca/indice.json';
 
 /** The headings of the chapters of the book, by unit: [id, title, level] for the levels 2 and 3. */
 export function chapterSections() {
     const out = {};
-    for (const c of JSON.parse(read('content/libro/index.json')).capitoli) out[c.unit] = parseChapter(read(c.file)).toc.filter(t => t.level <= 3).map(t => [t.id, plainTitle(t.title), t.level]);
+    for (const c of JSON.parse(read('content/libro/index.json')).capitoli)
+        out[c.unit] = parseChapter(read(c.file))
+            .toc.filter(t => t.level <= 3)
+            .map(t => [t.id, plainTitle(t.title), t.level]);
     return out;
 }
 /** The species and the places of the zone of planet `index`: species as [position, name, kind, label] (the
@@ -40,15 +44,30 @@ export function zoneEntries(index, s = prepareZone(planetSurface(index))) {
 /** The whole file, as text. */
 export function searchIndex(planets = 125, log = () => {}) {
     const pianeti = [];
-    for (let i = 0; i < planets; i++) { pianeti.push(zoneEntries(i)); log(i); }
-    return JSON.stringify({ schemaVersion: 1, nota: 'Generato da node scripts/ricerca.mjs: sezioni dei capitoli e luoghi e specie delle zone per la ricerca del sito.', capitoli: chapterSections(), pianeti }) + '\n';
+    for (let i = 0; i < planets; i++) {
+        pianeti.push(zoneEntries(i));
+        log(i);
+    }
+    return (
+        JSON.stringify({
+            schemaVersion: 1,
+            nota: 'Generato da node scripts/ricerca.mjs: sezioni dei capitoli e luoghi e specie delle zone per la ricerca del sito.',
+            capitoli: chapterSections(),
+            pianeti
+        }) + '\n'
+    );
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-    const text = searchIndex(125, i => { if (i % 25 === 24) process.stderr.write(`zone ${i + 1}/125\n`); });
+    const text = searchIndex(125, i => {
+        if (i % 25 === 24) process.stderr.write(`zone ${i + 1}/125\n`);
+    });
     if (process.argv.includes('--check')) {
         const old = fs.existsSync(new URL(FILE, root)) ? read(FILE) : '';
-        if (old !== text) { console.error(FILE + ' non corrisponde: eseguire node scripts/ricerca.mjs'); process.exit(1); }
+        if (old !== text) {
+            console.error(FILE + ' non corrisponde: eseguire node scripts/ricerca.mjs');
+            process.exit(1);
+        }
         console.log('Indice della ricerca aggiornato.');
     } else {
         fs.mkdirSync(new URL('content/ricerca/', root), { recursive: true });

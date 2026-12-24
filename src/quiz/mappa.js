@@ -4,8 +4,13 @@ import { esito } from './terminale.js';
 
 /** Gli stati di una casella e come la legenda li chiama. */
 export const LEGENDA = {
-    corrente: 'in vista', data: 'con risposta', saltata: 'saltata', nuova: 'da vedere',
-    esatta: 'esatta', errata: 'errata', omessa: 'omessa'
+    corrente: 'in vista',
+    data: 'con risposta',
+    saltata: 'saltata',
+    nuova: 'da vedere',
+    esatta: 'esatta',
+    errata: 'errata',
+    omessa: 'omessa'
 };
 
 /**
@@ -19,8 +24,15 @@ export function stati(t) {
     const visto = Math.max(run.massimo || 0, run.index || 0);
     return run.questions.map((q, i) => {
         const data = run.answers[q.id] || null;
-        const stato = run.ended ? esito(q, run.answers)
-            : i === run.index ? 'corrente' : data ? 'data' : i <= visto ? 'saltata' : 'nuova';
+        const stato = run.ended
+            ? esito(q, run.answers)
+            : i === run.index
+              ? 'corrente'
+              : data
+                ? 'data'
+                : i <= visto
+                  ? 'saltata'
+                  : 'nuova';
         return { n: i + 1, id: q.id, stato, data, corrente: !run.ended && i === run.index, unita: q.unita };
     });
 }
@@ -40,12 +52,15 @@ export function conta(elenco) {
  * così una prova di venti quesiti ha caselle comode e una di sessanta resta tutta in vista.
  */
 export function griglia(n, larghezza, { min = 26, max = 44, gap = 6, alto = Infinity } = {}) {
-    const quanti = Math.max(1, n), w = Math.max(min, larghezza);
+    const quanti = Math.max(1, n),
+        w = Math.max(min, larghezza);
     const misura = colonne => {
-        const lato = Math.max(min, Math.min(max, Math.floor((w - (colonne - 1) * gap) / colonne))), righe = Math.ceil(quanti / colonne);
+        const lato = Math.max(min, Math.min(max, Math.floor((w - (colonne - 1) * gap) / colonne))),
+            righe = Math.ceil(quanti / colonne);
         return { colonne, lato, gap, righe, altezza: righe * (lato + gap) - gap };
     };
-    const poche = Math.max(1, Math.min(quanti, Math.floor((w + gap) / (max + gap)))), tante = Math.max(poche, Math.min(quanti, 12, Math.floor((w + gap) / (min + gap))));
+    const poche = Math.max(1, Math.min(quanti, Math.floor((w + gap) / (max + gap)))),
+        tante = Math.max(poche, Math.min(quanti, 12, Math.floor((w + gap) / (min + gap))));
     let g = misura(poche);
     for (let c = poche + 1; c <= tante && g.altezza > alto; c++) g = misura(c);
     return g;

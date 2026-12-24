@@ -1,10 +1,25 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { layout, visible, maxScroll, status, keys, paint, paintMappa, heading, band, barra, posizione, accensione, TONE } from '../src/quiz/vista.js';
+import {
+    layout,
+    visible,
+    maxScroll,
+    status,
+    keys,
+    paint,
+    paintMappa,
+    heading,
+    band,
+    barra,
+    posizione,
+    accensione,
+    TONE
+} from '../src/quiz/vista.js';
 import { newTerminal, execute, help, PROMPT } from '../src/quiz/terminale.js';
 
-const banks = fs.readdirSync('content/quiz-modelli')
+const banks = fs
+    .readdirSync('content/quiz-modelli')
     .filter(f => f.endsWith('.json') && f !== 'index.json')
     .map(f => JSON.parse(fs.readFileSync('content/quiz-modelli/' + f, 'utf8')));
 
@@ -21,10 +36,19 @@ test('vista: ogni riga del buffer sta nella griglia e conserva il tono', () => {
 
 test('vista: la finestra mostra le ultime righe e sale con lo scorrimento', () => {
     const rows = Array.from({ length: 30 }, (_, i) => ({ text: 'r' + i, tone: 'out' }));
-    assert.deepEqual(visible(rows, 4).map(r => r.text), ['r26', 'r27', 'r28', 'r29']);
-    assert.deepEqual(visible(rows, 4, 3).map(r => r.text), ['r23', 'r24', 'r25', 'r26']);
+    assert.deepEqual(
+        visible(rows, 4).map(r => r.text),
+        ['r26', 'r27', 'r28', 'r29']
+    );
+    assert.deepEqual(
+        visible(rows, 4, 3).map(r => r.text),
+        ['r23', 'r24', 'r25', 'r26']
+    );
     assert.equal(maxScroll(rows, 4), 26);
-    assert.deepEqual(visible(rows, 4, 99).map(r => r.text), ['r0', 'r1', 'r2', 'r3']);
+    assert.deepEqual(
+        visible(rows, 4, 99).map(r => r.text),
+        ['r0', 'r1', 'r2', 'r3']
+    );
     assert.equal(maxScroll(rows.slice(0, 2), 4), 0);
 });
 
@@ -51,7 +75,10 @@ test('vista: la riga di stato dice ambito, posizione e tempo', () => {
 test('vista: i pulsanti seguono lo stato della console', () => {
     const t = newTerminal();
     // 2.3.0: a console ferma il primo pulsante apre la scelta di una disciplina e delle sue unità.
-    assert.deepEqual(keys(t).map(k => k[1]), ['SCEGLI', 'PADRONANZA', 'RECUPERO', 'AVANZATI', 'HELP']);
+    assert.deepEqual(
+        keys(t).map(k => k[1]),
+        ['SCEGLI', 'PADRONANZA', 'RECUPERO', 'AVANZATI', 'HELP']
+    );
     for (const [etichetta] of keys(t)) assert.ok(etichetta.length <= 15, `etichetta lunga: ${etichetta}`);
     assert.equal(keys(t).find(k => k[1] === 'AVANZATI')[0], 'AVANZATI', 'di norma gli avanzati sono fuori');
     t.avanzati = true;
@@ -67,9 +94,18 @@ test('vista: i pulsanti seguono lo stato della console', () => {
     }
     // 2.5.0: sullo schermo stretto un pulsante apre la mappa; a prova chiusa vengono la correzione e il PDF.
     assert.ok(!durante.includes('MAPPA'));
-    assert.ok(keys(t, true).map(k => k[1]).includes('MAPPA'));
+    assert.ok(
+        keys(t, true)
+            .map(k => k[1])
+            .includes('MAPPA')
+    );
     execute(t, 'CONSEGNA', { banks, now: 1000 });
-    assert.deepEqual(keys(t).map(k => k[1]).slice(0, 4), ['SCEGLI', 'CORREZIONE', 'PDF', 'REVIEW']);
+    assert.deepEqual(
+        keys(t)
+            .map(k => k[1])
+            .slice(0, 4),
+        ['SCEGLI', 'CORREZIONE', 'PDF', 'REVIEW']
+    );
     assert.equal(keys(t)[0][0], 'NUOVA PROVA');
     for (const [etichetta] of keys(t, true)) assert.ok(etichetta.length <= 11, `etichetta lunga: ${etichetta}`);
 });
@@ -88,7 +124,10 @@ test('vista: la barra di stato dice finestra, ambito e posizione nel registro', 
     assert.match(barra(t, { totale: 300, altezza: 20, ora: '05:41' }).destra, /^in fondo · 300 righe · 05:41$/);
     for (const cols of [104, 60, 40, 30]) {
         const x = barra(t, { totale: 300, altezza: 20, scroll: 40, ora: '05:41', cols });
-        assert.ok(x.marchio.length + x.modo.length + x.sinistra.length + x.destra.length + 8 <= cols, `${cols}: ${JSON.stringify(x)}`);
+        assert.ok(
+            x.marchio.length + x.modo.length + x.sinistra.length + x.destra.length + 8 <= cols,
+            `${cols}: ${JSON.stringify(x)}`
+        );
     }
     assert.equal(accensione(0), 0);
     assert.equal(accensione(10000), 1);
@@ -101,7 +140,11 @@ test('vista: il registro si spezza una volta e cresce soltanto con le righe nuov
     const dopo = layout(t.lines, 50);
     const daCapo = [];
     for (const l of t.lines) daCapo.push(...layout([l], 50).map(r => r.text));
-    assert.deepEqual(layout(t.lines, 50).map(r => r.text), daCapo, 'l’aggiunta dà le stesse righe del calcolo completo');
+    assert.deepEqual(
+        layout(t.lines, 50).map(r => r.text),
+        daCapo,
+        'l’aggiunta dà le stesse righe del calcolo completo'
+    );
     assert.ok(dopo.length > prima);
     execute(t, 'CLEAR', { banks, now: 0 });
     assert.equal(layout(t.lines, 50).length, 0, 'dopo CLEAR il registro riparte da zero');
@@ -128,12 +171,19 @@ test('vista: la mappa rende una casella per quesito, dentro il suo pannello', ()
     const R = { w: 1600, textWidth: () => 20, text: () => {}, roundRect: () => {} };
     const C = new Proxy({}, { get: () => [1, 1, 1, 1] });
     const rect = { x: 1200, y: 236, w: 320, h: 620 };
-    assert.equal(paintMappa(R, C, () => [0, 0, 0, 1], rect, t, { storia: [{ scope: 'fisica', centesimi: 72.5 }] }).celle.length, 0);
+    assert.equal(
+        paintMappa(R, C, () => [0, 0, 0, 1], rect, t, { storia: [{ scope: 'fisica', centesimi: 72.5 }] }).celle.length,
+        0
+    );
     for (const n of [5, 40, 60]) {
         execute(t, `SIM math-c04 ${n}`, { banks, now: 0 });
         const m = paintMappa(R, C, () => [0, 0, 0, 1], rect, t, { now: 0 });
         assert.equal(m.celle.length, n);
-        for (const c of m.celle) assert.ok(c.x >= rect.x && c.x + c.w <= rect.x + rect.w && c.y + c.h <= rect.y + rect.h, `casella ${c.n} fuori dal pannello`);
+        for (const c of m.celle)
+            assert.ok(
+                c.x >= rect.x && c.x + c.w <= rect.x + rect.w && c.y + c.h <= rect.y + rect.h,
+                `casella ${c.n} fuori dal pannello`
+            );
         assert.equal(m.celle[2].comando, 'VAI 3');
         execute(t, 'CONSEGNA', { banks, now: 1000 });
     }
@@ -158,10 +208,20 @@ test('vista: ogni carattere che la console scrive esiste nell’atlante a spazia
         execute(t, 'TEMPO', { banks, now: seed + 2000 });
         execute(t, 'CONSEGNA', { banks, now: seed + 3000 });
         for (let i = 0; i < 12; i++) execute(t, 'RIPASSA', { banks, now: seed + 4000 });
-        for (const c of ['CORREZIONE', 'CORREZIONE 3', 'VAI 2', 'MAPPA', 'PDF', 'CORREZIONE 99']) execute(t, c, { banks, now: seed + 4500 });
+        for (const c of ['CORREZIONE', 'CORREZIONE 3', 'VAI 2', 'MAPPA', 'PDF', 'CORREZIONE 99'])
+            execute(t, c, { banks, now: seed + 4500 });
         execute(t, 'xyz', { banks, now: seed + 5000 });
         const b = barra(t, { totale: 900, altezza: 30, scroll: 12, ora: '05:41' });
-        for (const riga of [...t.lines.map(l => l.text), status(t, seed + 5000), PROMPT, b.marchio, b.modo, b.sinistra, b.destra, '↓ ultime righe · 12 sotto']) {
+        for (const riga of [
+            ...t.lines.map(l => l.text),
+            status(t, seed + 5000),
+            PROMPT,
+            b.marchio,
+            b.modo,
+            b.sinistra,
+            b.destra,
+            '↓ ultime righe · 12 sotto'
+        ]) {
             letti += riga.length;
             for (const ch of riga) assert.ok(ch in mono, `carattere senza glifo: «${ch}» in «${riga.slice(0, 70)}»`);
         }
@@ -174,7 +234,10 @@ test('vista: un’alternativa su più righe resta un solo pulsante', () => {
     execute(t, 'SIM math-c04 5', { banks, now: 0 });
     // Una griglia stretta manda a capo le alternative: i rettangoli devono restare cinque.
     const R = {
-        w: 320, textWidth: () => 9.031, text: () => {}, roundRect: () => {}
+        w: 320,
+        textWidth: () => 9.031,
+        text: () => {},
+        roundRect: () => {}
     };
     const C = new Proxy({}, { get: () => [1, 1, 1, 1] });
     const g = paint(R, C, () => [0, 0, 0, 1], { x: 0, y: 0, w: 320, h: 600 }, t, { now: 0 });
@@ -208,11 +271,21 @@ test('vista: l’intestazione sta nella sua riga a ogni larghezza', () => {
 test('vista: un quesito più lungo dello schermo si apre dalla sua prima riga, e la figura resta fuori dalle righe (2.7.0)', () => {
     const t = newTerminal();
     execute(t, 'SIM matematica 5', { banks, now: 0 });
-    const R = new Proxy({}, { get: (_, k) => k === 'measure' || k === 'textWidth' ? s => String(s).length * 9 : () => ({ w: 9 }) });
-    const C = new Proxy({}, { get: () => [1, 1, 1, 1] }), color = () => [1, 1, 1, 1];
-    const basso = paint(R, C, color, { x: 0, y: 0, w: 390, h: 200 }, t, { now: 0 }), alto = paint(R, C, color, { x: 0, y: 0, w: 390, h: 1200 }, t, { now: 0 });
-    assert.ok(basso.capo > 0 && basso.capo <= basso.maxScroll); assert.equal(alto.capo, 0);
+    const R = new Proxy(
+        {},
+        { get: (_, k) => (k === 'measure' || k === 'textWidth' ? s => String(s).length * 9 : () => ({ w: 9 })) }
+    );
+    const C = new Proxy({}, { get: () => [1, 1, 1, 1] }),
+        color = () => [1, 1, 1, 1];
+    const basso = paint(R, C, color, { x: 0, y: 0, w: 390, h: 200 }, t, { now: 0 }),
+        alto = paint(R, C, color, { x: 0, y: 0, w: 390, h: 1200 }, t, { now: 0 });
+    assert.ok(basso.capo > 0 && basso.capo <= basso.maxScroll);
+    assert.equal(alto.capo, 0);
     execute(t, 'TEMPO', { banks, now: 1000 });
-    assert.equal(paint(R, C, color, { x: 0, y: 0, w: 390, h: 200 }, t, { now: 1000 }).capo, 0, 'la risposta a un comando resta in fondo');
+    assert.equal(
+        paint(R, C, color, { x: 0, y: 0, w: 390, h: 200 }, t, { now: 1000 }).capo,
+        0,
+        'la risposta a un comando resta in fondo'
+    );
     assert.equal(layout([{ text: '[figura] prova', figura: true }, { text: 'x' }], 40).length, 1);
 });

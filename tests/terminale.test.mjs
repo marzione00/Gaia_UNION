@@ -1,9 +1,20 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { newTerminal, execute, current, trascorso, snapshot, resume, tick, PROMPT, BUFFER } from '../src/quiz/terminale.js';
+import {
+    newTerminal,
+    execute,
+    current,
+    trascorso,
+    snapshot,
+    resume,
+    tick,
+    PROMPT,
+    BUFFER
+} from '../src/quiz/terminale.js';
 
-const banks = fs.readdirSync('content/quiz-modelli')
+const banks = fs
+    .readdirSync('content/quiz-modelli')
     .filter(f => f.endsWith('.json') && f !== 'index.json')
     .map(f => JSON.parse(fs.readFileSync('content/quiz-modelli/' + f, 'utf8')));
 const T0 = 1_700_000_000_000;
@@ -92,7 +103,10 @@ test('terminale: STOP consegna, calcola la valutazione e indica i concetti debol
     execute(t, 'SIM math-c04 6', { banks, now: T0 });
     for (let i = 0; i < 6; i++) {
         const q = current(t);
-        execute(t, i < 4 ? q.correctOptionId : q.options.find(o => o.id !== q.correctOptionId).id, { banks, now: T0 + i * 1000 });
+        execute(t, i < 4 ? q.correctOptionId : q.options.find(o => o.id !== q.correctOptionId).id, {
+            banks,
+            now: T0 + i * 1000
+        });
     }
     execute(t, 'STOP', { banks, now: T0 + 60_000 });
     assert.ok(t.run.ended);
@@ -127,14 +141,18 @@ test('terminale: REVIEW ripercorre un errore per volta con la spiegazione', () =
 test('terminale: SEED ripete la stessa prova e LAST ristampa l’esito', () => {
     const t = newTerminal();
     execute(t, 'SIM math-c03 5', { banks, now: T0 });
-    const seme = t.run.seed, consegne = t.run.questions.map(q => q.id);
+    const seme = t.run.seed,
+        consegne = t.run.questions.map(q => q.id);
     execute(t, 'STOP', { banks, now: T0 + 1000 });
     execute(t, 'LAST', { banks, now: T0 + 2000 });
     assert.equal(text(t).match(/ESITO DELLA SIMULAZIONE/g).length, 2);
     execute(t, `SEED ${seme} math-c03`, { banks, now: T0 + 3000 });
     assert.equal(t.run.seed, seme);
     // Lo stesso seme ricostruisce la stessa successione: una prova più lunga ne è il prolungamento.
-    assert.deepEqual(t.run.questions.slice(0, consegne.length).map(q => q.id), consegne);
+    assert.deepEqual(
+        t.run.questions.slice(0, consegne.length).map(q => q.id),
+        consegne
+    );
 });
 
 test('terminale: la prova non scade e il cronometro sale', () => {
@@ -164,7 +182,10 @@ test('terminale: la prova in corso si riprende dal seme senza salvare i quesiti'
     const altro = newTerminal();
     assert.equal(resume(altro, foto, banks, T0 + 2000), true);
     assert.equal(altro.run.index, t.run.index);
-    assert.deepEqual(altro.run.questions.map(q => q.id), t.run.questions.map(q => q.id));
+    assert.deepEqual(
+        altro.run.questions.map(q => q.id),
+        t.run.questions.map(q => q.id)
+    );
     assert.deepEqual(altro.run.answers, t.run.answers);
     assert.equal(resume(newTerminal(), { scope: 'astrologia', seed: 1, length: 3 }, banks, T0), false);
     assert.equal(snapshot(newTerminal()), null);
@@ -213,7 +234,10 @@ test('terminale: VAI porta a un quesito qualunque e la mappa distingue i saltati
     execute(t, 'VAI 6', { banks, now: T0 });
     assert.equal(t.run.index, 5);
     let s = stati(t);
-    assert.deepEqual(s.map(e => e.stato), ['data', 'saltata', 'saltata', 'saltata', 'saltata', 'corrente', 'nuova', 'nuova']);
+    assert.deepEqual(
+        s.map(e => e.stato),
+        ['data', 'saltata', 'saltata', 'saltata', 'saltata', 'corrente', 'nuova', 'nuova']
+    );
     execute(t, 'VAI 2', { banks, now: T0 });
     s = stati(t);
     assert.equal(s[1].stato, 'corrente');
@@ -255,7 +279,10 @@ test('terminale: CORREZIONE riporta ogni quesito, PDF e MAPPA si chiedono alla p
     assert.match(teste[0], /^\[1\/6\].*ESATTA$/);
     assert.match(teste[1], /^\[2\/6\].*ERRATA$/);
     assert.ok(teste.slice(2).every(x => /OMESSA$/.test(x)));
-    assert.ok(nuove.some(l => /^Perché è sbagliata: /.test(l.text)), 'l’errore porta il suo motivo');
+    assert.ok(
+        nuove.some(l => /^Perché è sbagliata: /.test(l.text)),
+        'l’errore porta il suo motivo'
+    );
     assert.ok(nuove.some(l => /^Hai risposto bene: /.test(l.text)));
     assert.equal(nuove.filter(l => /^Nessuna risposta data\.$/.test(l.text)).length, 4);
     // Il singolo quesito, anche dalla mappa con VAI a prova chiusa.
@@ -266,5 +293,6 @@ test('terminale: CORREZIONE riporta ogni quesito, PDF e MAPPA si chiedono alla p
     assert.match(t.lines.at(-1).text, /da 1 a 6/);
     execute(t, 'STAMPA', { banks, now: T0 });
     assert.equal(t.stampa, true);
-    for (const l of t.lines.filter(l => l.tone !== 'cmd')) assert.ok(!/\\[a-z]|\$/.test(l.text), 'la correzione resta senza comandi TeX: ' + l.text.slice(0, 60));
+    for (const l of t.lines.filter(l => l.tone !== 'cmd'))
+        assert.ok(!/\\[a-z]|\$/.test(l.text), 'la correzione resta senza comandi TeX: ' + l.text.slice(0, 60));
 });
