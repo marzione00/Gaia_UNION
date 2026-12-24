@@ -45,4 +45,23 @@ Quando si riordina il codice, il sito deve restare com'era. `npm run confronta -
 
 ## Risultati della 3.6.1
 
-RISULTATI
+Eseguiti il 24 dicembre 2026 con Node.js 22, prima della pubblicazione.
+
+| Controllo | Risultato |
+|---|---:|
+| `npm run lint` | 460 moduli collegati bene, ogni file nominato esiste |
+| `npm test` | 1074 test |
+| `npm run check` | 5178 controlli, nessun errore |
+| `npm run test:applicazione` | 283 controlli |
+| `npm run test:http` | 6140 indirizzi su 9482 file |
+| `npm run collaudo`, leggera | 83 verifiche |
+| … ingresso | 55 verifiche |
+| … coerenza | 44 verifiche |
+| … inglese | 48 verifiche |
+| … console | 122 verifiche |
+| … atlas | 24 verifiche |
+| … frontiera | 759 verifiche |
+| `python3 tools/collaudo/webkit.py` | 13 verifiche |
+| Confronto con la 3.6.0 | uguali scena (88.348 righe), applicazione (13.766), modelli (15.548), laboratori (14.230) |
+
+Il confronto è la prova principale di questa versione: il codice è stato riscritto in altra forma e il sito fa le stesse cose, a parte le tre correzioni descritte in `CHANGELOG.md`.

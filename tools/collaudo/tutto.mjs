@@ -24,15 +24,21 @@ const COLLAUDI = {
     frontiera: 'galassie, laboratori e lezioni della frontiera'
 };
 
+/** Esegue un collaudo. Il resoconto si legge anche mentre cresce, in qa-collaudo/<nome>.txt. */
 function esegui(nome, indirizzo) {
+    const file = fs.createWriteStream(path.join(uscite, nome + '.txt'));
     return new Promise(finito => {
         const processo = spawn('python3', [path.join(import.meta.dirname, nome + '.py')], {
             cwd: radice,
             env: { ...process.env, GAIA_URL: indirizzo }
         });
         let resoconto = '';
-        for (const flusso of [processo.stdout, processo.stderr]) flusso.on('data', d => (resoconto += d));
-        processo.on('close', codice => finito({ codice, resoconto }));
+        for (const flusso of [processo.stdout, processo.stderr])
+            flusso.on('data', d => {
+                resoconto += d;
+                file.write(d);
+            });
+        processo.on('close', codice => file.end(() => finito({ codice, resoconto })));
     });
 }
 
@@ -58,7 +64,6 @@ for (const nome of richiesti.length ? richiesti : Object.keys(COLLAUDI)) {
         minuti = ((Date.now() - inizio) / 60000).toFixed(1),
         righe = resoconto.split('\n'),
         falliti = righe.filter(r => r.startsWith('FAIL'));
-    fs.writeFileSync(path.join(uscite, nome + '.txt'), resoconto);
     tuttiBene &&= codice === 0;
     console.log(
         `${codice ? '✖' : '✔'} ${nome}: ${righe.filter(r => r.startsWith('PASS')).length} verifiche, ${minuti} min`
