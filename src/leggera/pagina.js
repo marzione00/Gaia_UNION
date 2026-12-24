@@ -91,7 +91,7 @@ async function apriFrontiera(dove, vivo) {
             onRead: (l, s) => segnaLetto('frontiera:' + l + '#' + s), isRead: (l, s) => diario.data.read.includes('frontiera:' + l + '#' + s),
             onSolved: (l, x, v) => { if (setSolved(diario.data, l, x, v)) diario.save(); }, isSolved: (l, x) => diario.data.solved.includes(solvedKey(l, x)) });
     }
-    main.innerHTML = ''; frontiera.mostra(dove); const l = dove.lezione && frontiera.ammasso.lezione(dove.lezione); document.title = (l ? l.titolo : 'Frontiera') + ' · GAIA';
+    main.innerHTML = ''; frontiera.mostra(dove); document.title = frontiera.titolo() + ' · GAIA';
 }
 
 function unita() {

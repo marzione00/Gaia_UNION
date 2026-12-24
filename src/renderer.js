@@ -388,6 +388,22 @@ export class GPU {
         g.uniformMatrix4fv(this.uniform(p,'uVP'),false,vp);g.uniform1f(this.uniform(p,'uPixels'),this.h*this.dpr*this.sceneScale*(background ? .22 : .087));g.uniform1f(this.uniform(p,'uTime'),this.time);
         g.uniform1i(this.uniform(p,'uHoverStar'),background?-1:(this.hoverStarIndex??-1));g.uniform1f(this.uniform(p,'uGain'),gain);const submitted=Math.min(count,(background ? this.backgroundCount : this.starCount)-offset);g.drawArrays(g.POINTS,offset,submitted);this.frameStats.stars+=submitted;this.frameStats.starDrawCalls++;g.depthMask(true);g.disable(g.BLEND);
     }
+    /** Nuvole di stelle con un nome (3.4.0), per le galassie della frontiera: il posto si riserva subito e si riempie a
+     * tratti, un tratto per quadro. La nuvola «gaia» è un tratto iniziale delle stelle già caricate della prima galassia. */
+    makeCloud(id, capacity) {
+        const g=this.gl,vao=g.createVertexArray(),buffer=g.createBuffer();this.deleteCloud(id);(this.clouds??=new Map()).set(id,{vao,buffer,capacity,count:0});
+        g.bindVertexArray(vao);g.bindBuffer(g.ARRAY_BUFFER,buffer);g.bufferData(g.ARRAY_BUFFER,capacity*28,g.STATIC_DRAW);
+        for(const [i,n,off] of [[0,3,0],[1,3,12],[2,1,24]]){g.enableVertexAttribArray(i);g.vertexAttribPointer(i,n,g.FLOAT,false,28,off);}
+        g.bindVertexArray(null);
+    }
+    deleteCloud(id) { const c=this.clouds?.get(id);if(!c)return;this.gl.deleteVertexArray(c.vao);this.gl.deleteBuffer(c.buffer);this.clouds.delete(id); }
+    fillCloud(id, data) { const c=this.clouds.get(id),n=Math.min(data.length/7,c.capacity-c.count),g=this.gl;if(n<=0)return;g.bindBuffer(g.ARRAY_BUFFER,c.buffer);g.bufferSubData(g.ARRAY_BUFFER,c.count*28,data,0,n*7);c.count+=n; }
+    drawCloud(id, vp, { count = Infinity, gain = 1, pixels = 1 } = {}) {
+        const c=id==='gaia'?{vao:this.starVao,count:this.starCount||0}:this.clouds?.get(id),n=c?Math.min(count,c.count):0,g=this.gl,p=this.pStars;if(!n)return;
+        g.enable(g.BLEND);g.blendFunc(g.SRC_ALPHA,g.ONE);g.depthMask(false);g.useProgram(p);g.bindVertexArray(c.vao);
+        g.uniform1i(this.uniform(p,'uDustCount'),0);g.uniformMatrix4fv(this.uniform(p,'uVP'),false,vp);g.uniform1f(this.uniform(p,'uPixels'),this.h*this.dpr*this.sceneScale*.087*pixels);g.uniform1f(this.uniform(p,'uTime'),this.time);
+        g.uniform1i(this.uniform(p,'uHoverStar'),-1);g.uniform1f(this.uniform(p,'uGain'),gain);g.drawArrays(g.POINTS,0,n);this.frameStats.stars+=n;this.frameStats.starDrawCalls++;g.depthMask(true);g.disable(g.BLEND);
+    }
     drawMesh(id, vp, model, { texture = null, tint = [1,1,1,1], opacity = 1, rim = 0, emission = 0, eye = [0,8,40], light = [.4,1,.7], material = 0, seed = 0, center = [0,0,0], radius = 5.3, atmosphere = [.11,.36,.81], ocean = false, disguise = 0, lightColor = [1,1,1], occluders = [], instances = null, instanceMode = 1, count = null, motion = [0,0,0,0], pbr = [0,.65,0,0], blend = false, textureFrom = null, textureFade = 1, shell = [0,0,0,0], depthBias = 0, bend = true } = {}) {
         const m=this.meshes.get(id);if(!m)return;const set=instances?this.instanceSets?.get(instances):null;if(instances&&!set)return;
         const g=this.gl,p=this.pMesh;g.useProgram(p);g.bindVertexArray(set?set.vao:m.vao);

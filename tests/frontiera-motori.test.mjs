@@ -76,3 +76,17 @@ test('tracce: risultati giusti, pila coerente, righe del codice esistenti nelle 
     }
     assert.equal(traccia('fibonacci', { n: 6 }).chiamate, 25); assert.equal(traccia('fibonacci', { n: 6 }).distinte, 7); assert.throws(() => traccia('fattoriale', { n: 99 }));
 });
+test('eliminazione: frazioni scritte a mano, mosse reversibili, lettura della matrice', async () => {
+    const { leggiFrazione, esamina, mossa } = await import('../src/frontiera/laboratori/gauss.js'), { daNumero, elimina, fr } = await import('../src/frontiera/calcolo.js'), T = M => M.map(r => r.map(daNumero)), N = M => M.map(r => r.map(x => x.p / x.q));
+    assert.deepEqual(['3', '−2', '3/4', '-6/4', '0,5', ' 7 '].map(t => { const x = leggiFrazione(t); return x.p / x.q; }), [3, -2, .75, -1.5, .5, 7]); for (const t of ['', 'k', '1/0', '2/3/4', '1e5']) assert.equal(leggiFrazione(t), null, t);
+    const M = T([[2, 1, 5], [1, -1, 1]]), k = leggiFrazione('-1/2'); let R = mossa(M, { op: 'somma', i: 1, j: 0, k }); assert.deepEqual(N(R), [[2, 1, 5], [0, -1.5, -1.5]]); R = mossa(R, { op: 'somma', i: 1, j: 0, k: leggiFrazione('1/2') }); assert.deepEqual(N(R), N(M));
+    assert.deepEqual(N(mossa(mossa(M, { op: 'scambia', i: 0, j: 1 }), { op: 'scambia', i: 0, j: 1 })), N(M)); assert.deepEqual(N(mossa(M, { op: 'scala', i: 0, k: leggiFrazione('1/2') }))[0], [1, .5, 2.5]);
+    const impossibile = esamina(T([[1, 2, 3], [0, 0, 5]]), true); assert.ok(impossibile.impossibile && impossibile.scala); const libera = esamina(T([[1, 2, 3], [0, 0, 0]]), true); assert.equal(libera.libere, 1); assert.ok(libera.ridotta); assert.equal(esamina(T([[0, 1], [1, 0]]), false).scala, false);
+    // Matrici a caso: la forma ridotta conserva le soluzioni e le frazioni restano esatte.
+    const r = caso(5); for (let g = 0; g < 40; g++) { const x = Array.from({ length: 3 }, () => Math.floor(r() * 9) - 4), A = Array.from({ length: 3 }, () => Array.from({ length: 3 }, () => Math.floor(r() * 9) - 4)), C = T(A.map(a => [...a, a.reduce((t, c, i) => t + c * x[i], 0)])), F = elimina(C).M; for (const q of F) assert.equal(q.slice(0, 3).reduce((t, c, i) => fr.piu(t, fr.per(c, daNumero(x[i]))), daNumero(0)).p * q[3].q - q[3].p * q.slice(0, 3).reduce((t, c, i) => fr.piu(t, fr.per(c, daNumero(x[i]))), daNumero(0)).q, 0); assert.ok(esamina(F, true).ridotta); }
+});
+test('valori singolari: prodotto, somma dei quadrati, immagini perpendicolari', async () => {
+    const { singolari } = await import('../src/frontiera/laboratori/trasformazioni.js'), { mat } = await import('../src/frontiera/calcolo.js'), r = caso(3);
+    for (let g = 0; g < 60; g++) { const A = [0, 1].map(() => [0, 1].map(() => Math.round(r() * 20 - 10) / 2)), { sigma, v } = singolari(A), [p, q] = v.map(x => mat.vettore(A, x)); vicino(sigma[0] * sigma[1], Math.abs(mat.det(A)), '', 1e-6); vicino(sigma[0] ** 2 + sigma[1] ** 2, A.flat().reduce((t, x) => t + x * x, 0), '', 1e-6); vicino(p[0] * q[0] + p[1] * q[1], 0, '', 1e-6); vicino(Math.hypot(...p), sigma[0], '', 1e-6); }
+});
+
