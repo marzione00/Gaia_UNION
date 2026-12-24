@@ -62,7 +62,10 @@ if (mancano.length)
     throw Error('Testi del codice senza traduzione inglese:\n' + mancano.map(([f, t]) => `  ${f}: «${t}»`).join('\n'));
 
 // Il codice tradotto passa da una cartella provvisoria: in dist/en/src resta soltanto ciò che si pubblica.
-const tradotti = fs.mkdtempSync(path.join(radice, '.costruzione-'));
+// Il suo nome entra nelle impronte dei file: è sempre lo stesso, così due costruzioni uguali danno gli stessi file.
+const tradotti = path.join(radice, '.costruzione');
+fs.rmSync(tradotti, { recursive: true, force: true });
+fs.mkdirSync(tradotti);
 try {
     fs.renameSync(path.join(inglese, 'src'), path.join(tradotti, 'src'));
     fs.cpSync(path.join(dist, 'src'), path.join(inglese, 'src'), { recursive: true });
