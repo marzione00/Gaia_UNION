@@ -41,7 +41,7 @@ At the centre, at $(0.5;\,0.5)$, the roof is $3.5$ high. The error is $5\%$ with
 :::
 
 ::: laboratorio doppi
-{"f":"4-x^2-y^2","x":[0,1],"y":[0,1],"n":2,"scelte":[{"nome":"⟦un tetto a cupola¦a domed roof⟧","f":"4-x^2-y^2","x":[0,1],"y":[0,1],"n":2},{"nome":"⟦la pioggia nella valle¦the rain in the valley⟧","f":"30+4*x-2*y","x":[0,3],"y":[0,2],"n":3},{"nome":"⟦colline¦hills⟧","f":"2+sin(3*x)*cos(2*y)","x":[-1.5,1.5],"y":[-1.5,1.5],"n":6},{"nome":"⟦sopra e sotto¦above and below⟧","f":"x*y","x":[-1,1],"y":[-1,1],"n":8}]}
+{"f":"4-x^2-y^2","x":[0,1],"y":[0,1],"n":2,"scelte":[{"nome":"a domed roof","f":"4-x^2-y^2","x":[0,1],"y":[0,1],"n":2},{"nome":"the rain in the valley","f":"30+4*x-2*y","x":[0,3],"y":[0,2],"n":3},{"nome":"hills","f":"2+sin(3*x)*cos(2*y)","x":[-1.5,1.5],"y":[-1.5,1.5],"n":6},{"nome":"above and below","f":"x*y","x":[-1,1],"y":[-1,1],"n":8}]}
 ---
 Increase the columns and watch the steps merge into the orange net. With the rain, how many columns are needed for the exact volume? Why? In the last choice turn the view: where are the red columns, and why is the sum zero?
 :::

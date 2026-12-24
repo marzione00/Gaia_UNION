@@ -40,7 +40,7 @@ $f'(x)=2(x-1)$, hence the distance from $1$ is multiplied by $1-2\eta=-1.1$: it 
 :::
 
 ::: laboratorio funzioni
-{"vista":"studio","f":"2*pi*x^2+660/x","x":[1.5,7],"y":[200,520],"c":2.5,"scelte":[{"nome":"⟦metallo della lattina¦metal of the can⟧","f":"2*pi*x^2+660/x","x":[1.5,7],"y":[200,520],"c":2.5},{"nome":"⟦due valli¦two valleys⟧","f":"x^4/4-x^3/3-x^2+1","x":[-1.9,2.9],"c":-1.5}]}
+{"vista":"studio","f":"2*pi*x^2+660/x","x":[1.5,7],"y":[200,520],"c":2.5,"scelte":[{"nome":"metal of the can","f":"2*pi*x^2+660/x","x":[1.5,7],"y":[200,520],"c":2.5},{"nome":"two valleys","f":"x^4/4-x^3/3-x^2+1","x":[-1.9,2.9],"c":-1.5}]}
 ---
 The first curve is the surface of the can as a function of the radius, in centimetres. Find the best radius and see how much the surface changes if you miss it by half a centimetre. In the second there are two valleys: starting from $-1.5$ and always going downhill, in which do we end up? Is it the deepest?
 :::

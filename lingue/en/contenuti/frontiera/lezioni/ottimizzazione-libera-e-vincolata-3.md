@@ -41,7 +41,7 @@ The gradient of the circle is radial, that of $f$ is $(1,2)$ everywhere. They ar
 :::
 
 ::: laboratorio livelli
-{"vista":"vincolo","f":"x+2*y","g":"x^2+y^2-1","curva":["cos(t)","sin(t)"],"t":[0,6.283185307],"x":[-1.9,1.9],"da":0.3,"scelte":[{"nome":"⟦piano e cerchio¦plane and circle⟧","f":"x+2*y","g":"x^2+y^2-1","curva":["cos(t)","sin(t)"],"t":[0,6.283185307],"x":[-1.9,1.9],"da":0.3},{"nome":"⟦rettangolo in un'ellisse¦rectangle in an ellipse⟧","f":"4*x*y","g":"x^2/4+y^2-1","curva":["2*cos(t)","sin(t)"],"t":[0,1.5707963],"x":[-0.3,2.5],"cy":0.7,"da":0.3},{"nome":"⟦conca e retta¦bowl and line⟧","f":"x^2+y^2","g":"x+2*y-3","curva":["t","(3-t)/2"],"t":[-1.5,3],"x":[-2,3.4],"cy":0.9,"da":2.6}]}
+{"vista":"vincolo","f":"x+2*y","g":"x^2+y^2-1","curva":["cos(t)","sin(t)"],"t":[0,6.283185307],"x":[-1.9,1.9],"da":0.3,"scelte":[{"nome":"plane and circle","f":"x+2*y","g":"x^2+y^2-1","curva":["cos(t)","sin(t)"],"t":[0,6.283185307],"x":[-1.9,1.9],"da":0.3},{"nome":"rectangle in an ellipse","f":"4*x*y","g":"x^2/4+y^2-1","curva":["2*cos(t)","sin(t)"],"t":[0,1.5707963],"x":[-0.3,2.5],"cy":0.7,"da":0.3},{"nome":"bowl and line","f":"x^2+y^2","g":"x+2*y-3","curva":["t","(3-t)/2"],"t":[-1.5,3],"x":[-2,3.4],"cy":0.9,"da":2.6}]}
 ---
 The orange curve is the constraint, the green one the level of $f$ through the point. Move along the constraint: what do the two curves do at the highest point? What is the angle between the arrows there? On the circle there are two points with aligned gradients: which is the other?
 :::

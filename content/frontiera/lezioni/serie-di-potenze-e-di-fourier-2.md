@@ -42,7 +42,7 @@ In $1$ è la serie armonica, che diverge. In $-1$ ha segni alterni e termini che
 :::
 
 ::: laboratorio successioni
-{"termine":"0.8^n/n","vista":"somme","limite":1.6094,"eps":0.05,"quanti":40,"scelte":[{"nome":"⟦x = 0,8¦x = 0.8⟧","termine":"0.8^n/n","limite":1.6094},{"nome":"⟦x = 0,95¦x = 0.95⟧","termine":"0.95^n/n","limite":2.9957},{"nome":"x = −1","termine":"(-1)^n/n","limite":-0.6931},{"nome":"x = 1","termine":"1/n","limite":null},{"nome":"⟦x = −1,1¦x = −1.1⟧","termine":"(-1)^n*1.1^n/n","limite":null}]}
+{"termine":"0.8^n/n","vista":"somme","limite":1.6094,"eps":0.05,"quanti":40,"scelte":[{"nome":"x = 0,8","termine":"0.8^n/n","limite":1.6094},{"nome":"x = 0,95","termine":"0.95^n/n","limite":2.9957},{"nome":"x = −1","termine":"(-1)^n/n","limite":-0.6931},{"nome":"x = 1","termine":"1/n","limite":null},{"nome":"x = −1,1","termine":"(-1)^n*1.1^n/n","limite":null}]}
 ---
 Sono le somme parziali di $\sum\tfrac{x^n}n$ in cinque punti. Passa da uno all'altro: dopo quanti termini le somme entrano nella fascia? Che differenza c'è, a occhio, fra $x=0{,}95$ e $x=1$ nei primi quaranta termini?
 :::

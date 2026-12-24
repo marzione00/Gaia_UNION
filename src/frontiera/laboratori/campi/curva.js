@@ -32,7 +32,8 @@ export function apri(q) {
         const m = moto(conf.curva, t),
             [x, y] = m.punto,
             [a, b] = m.velocita,
-            dritta = Math.abs(m.curvatura) < DRITTA,
+            ferma = m.rapidita < DRITTA,
+            dritta = !ferma && Math.abs(m.curvatura) < DRITTA,
             raggio = 1 / m.curvatura,
             fatti = strada.slice(0, Math.max(2, Math.round((300 * (t - conf.t[0])) / (conf.t[1] - conf.t[0])) + 1));
         q.conti([
@@ -40,8 +41,8 @@ export function apri(q) {
             ['velocità', `(${n3(a)}; ${n3(b)})`],
             ['rapidità', n3(m.rapidita)],
             ['strada percorsa', n3(lunghezza(conf.curva, conf.t[0], t))],
-            ['curvatura', n3(m.curvatura)],
-            ['raggio del cerchio', dritta ? 'infinito' : n3(Math.abs(raggio))]
+            ['curvatura', ferma ? 'assente' : n3(m.curvatura)],
+            ['raggio del cerchio', ferma ? 'assente' : dritta ? 'infinito' : n3(Math.abs(raggio))]
         ]);
         return {
             figura: [
@@ -50,6 +51,7 @@ export function apri(q) {
                     P.spezzata(strada, 'curva passata'),
                     P.spezzata(fatti, 'curva'),
                     !dritta &&
+                        !ferma &&
                         cerchio(P, [x - (raggio * b) / m.rapidita, y + (raggio * a) / m.rapidita], raggio, 'livella'),
                     vettore(P, m.punto, m.accelerazione, 'av'),
                     vettore(P, m.punto, m.velocita, 'v'),
@@ -57,9 +59,11 @@ export function apri(q) {
                 )
             ],
             bene: false,
-            frase: dritta
-                ? `Qui la curva va diritta: nessun cerchio la segue meglio della tangente.`
-                : `Qui la curva piega come un cerchio di raggio ${n3(Math.abs(raggio))}, percorsa con rapidità ${n3(m.rapidita)}.`
+            frase: ferma
+                ? `Qui la velocità è zero: il punto è fermo per un istante, e la strada può avere una punta.`
+                : dritta
+                  ? `Qui la curva va diritta: nessun cerchio la segue meglio della tangente.`
+                  : `Qui la curva piega come un cerchio di raggio ${n3(Math.abs(raggio))}, percorsa con rapidità ${n3(m.rapidita)}.`
         };
     }
 

@@ -12,5 +12,7 @@
  "Qui la curva va diritta: nessun cerchio la segue meglio della tangente.": "Here the curve goes straight: no circle follows it better than the tangent.",
  "Qui la curva piega come un cerchio di raggio {0}, percorsa con rapidità {1}.": "Here the curve bends like a circle of radius {0}, travelled at speed {1}.",
  "infinito": "infinite",
- "\\mathbf r(t)=\\left({0}\\right)": null
+ "\\mathbf r(t)=\\left({0}\\right)": null,
+ "!assente": "none",
+ "Qui la velocità è zero: il punto è fermo per un istante, e la strada può avere una punta.": "Here the velocity is zero: the point is at rest for an instant, and the road may have a cusp."
 }

@@ -9,7 +9,8 @@ import { cerchio, frecce, vettore } from './frecce.js';
 export const titolo = 'Vortici e sorgenti';
 export const predefiniti = { campo: ['-y', 'x'], x: [-3, 3], cy: 0, x0: 1, y0: 0.5, r: 0.8 };
 
-const n3 = x => numero(x, 3),
+/** Dove il campo manca, come al centro di un gorgo ideale, il numero è assente. */
+const n3 = x => (Number.isFinite(x) ? numero(x, 3) : 'assente'),
     INTORNO = 8;
 
 export function apri(q) {
@@ -58,9 +59,11 @@ export function apri(q) {
                 P.assi().filter(e => e.tagName === 'text')
             ],
             bene: vicini,
-            frase: vicini
-                ? `Divisi per l’area del cerchio, giro e uscita danno rotore ${n3(rotore)} e divergenza ${n3(divergenza)}.`
-                : `Il cerchio è largo e il campo cambia al suo interno: stringendolo, i due rapporti si avvicinano a rotore e divergenza.`
+            frase: !Number.isFinite(rotore)
+                ? `Al centro il campo manca, e lì rotore e divergenza sono senza valore. La circolazione attorno vale ${n3(circolazione)}.`
+                : vicini
+                  ? `Divisi per l’area del cerchio, giro e uscita danno rotore ${n3(rotore)} e divergenza ${n3(divergenza)}.`
+                  : `Il cerchio è largo e il campo cambia al suo interno: stringendolo, i due rapporti si avvicinano a rotore e divergenza.`
         };
     }
 

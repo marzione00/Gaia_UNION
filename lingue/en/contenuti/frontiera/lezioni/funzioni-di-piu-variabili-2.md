@@ -41,7 +41,7 @@ The first term left out is of second degree: the distance is divided by $10$ and
 :::
 
 ::: laboratorio livelli
-{"vista":"gradiente","f":"sqrt(x^2+y^2)","x":[-3,3],"x0":1,"y0":0.8,"angolo":40,"scelte":[{"nome":"⟦cono¦cone⟧","f":"sqrt(x^2+y^2)","x":[-3,3],"x0":1,"y0":0.8,"angolo":40},{"nome":"⟦cupola¦dome⟧","f":"sqrt(16-x^2-y^2)","x":[-3,3],"x0":1,"y0":0.8,"angolo":40},{"nome":"x²y/(x² + y²)","f":"x^2*y/(x^2+y^2)","x":[-3,3],"x0":1,"y0":0.8,"angolo":40}]}
+{"vista":"gradiente","f":"sqrt(x^2+y^2)","x":[-3,3],"x0":1,"y0":0.8,"angolo":40,"scelte":[{"nome":"cone","f":"sqrt(x^2+y^2)","x":[-3,3],"x0":1,"y0":0.8,"angolo":40},{"nome":"dome","f":"sqrt(16-x^2-y^2)","x":[-3,3],"x0":1,"y0":0.8,"angolo":40},{"nome":"x²y/(x² + y²)","f":"x^2*y/(x^2+y^2)","x":[-3,3],"x0":1,"y0":0.8,"angolo":40}]}
 ---
 In the profile the green line has the slope predicted by the gradient. Bring the point close to the origin in the three cases and turn the direction: does the line still accompany the curve? For the cone, how long does the gradient remain near the tip?
 :::

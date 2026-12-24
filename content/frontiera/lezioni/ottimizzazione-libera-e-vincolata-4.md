@@ -41,7 +41,7 @@ Il numero di passi cresce come il rapporto fra le curvature. Con l'inerzia ben d
 :::
 
 ::: laboratorio livelli
-{"vista":"discesa","f":"x^2/2+10*y^2","x":[-3,3],"x0":-2.6,"y0":0.8,"eta":0.09,"passi":25,"scelte":[{"nome":"⟦valle stretta¦narrow valley⟧","f":"x^2/2+10*y^2","x":[-3,3],"x0":-2.6,"y0":0.8,"eta":0.09,"passi":25},{"nome":"⟦la stessa, riscalata¦the same, rescaled⟧","f":"x^2/2+y^2/2","x":[-3,3],"x0":-2.6,"y0":0.8,"eta":0.9,"passi":4},{"nome":"⟦valle curva¦curved valley⟧","f":"(1-x)^2/4+5*(y-x^2/2)^2","x":[-2.4,2.6],"cy":0.8,"x0":-1.8,"y0":1.6,"eta":0.03,"passi":60}]}
+{"vista":"discesa","f":"x^2/2+10*y^2","x":[-3,3],"x0":-2.6,"y0":0.8,"eta":0.09,"passi":25,"scelte":[{"nome":"valle stretta","f":"x^2/2+10*y^2","x":[-3,3],"x0":-2.6,"y0":0.8,"eta":0.09,"passi":25},{"nome":"la stessa, riscalata","f":"x^2/2+y^2/2","x":[-3,3],"x0":-2.6,"y0":0.8,"eta":0.9,"passi":4},{"nome":"valle curva","f":"(1-x)^2/4+5*(y-x^2/2)^2","x":[-2.4,2.6],"cy":0.8,"x0":-1.8,"y0":1.6,"eta":0.03,"passi":60}]}
 ---
 Nella valle stretta porta $\eta$ appena sotto $0{,}1$ e guarda i rimbalzi; poi dimezzalo: spariscono, e quanto manca al fondo dopo $25$ passi? Nella versione riscalata bastano pochi passi lunghi. Nella valle curva bastano cento passi per arrivare al minimo in $(1;\,0{,}5)$?
 :::

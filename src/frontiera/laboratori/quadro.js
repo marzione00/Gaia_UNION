@@ -23,7 +23,8 @@ export function quadro(
     let piano = null;
 
     const q = {
-        conf: { ...diSolito, ...strumento.predefiniti, ...configurazione },
+        /** Si parte dalla prima scelta: la configurazione può limitarsi a elencarle. */
+        conf: { ...diSolito, ...strumento.predefiniti, ...configurazione, ...configurazione.scelte?.[0] },
         comandi: L.comandi,
         conti: conti.scrivi,
         mostra,

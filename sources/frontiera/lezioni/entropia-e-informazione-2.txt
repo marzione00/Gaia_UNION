@@ -182,7 +182,7 @@ L'entropia di un dado è $2{,}585$ bit, quella della somma di due dadi è $3{,}2
 @ **The pair.** The dice are independent: $5.170$ bits.
 ---
 **Il resto.** La somma dipende dalla coppia, quindi $H(\text{⟦coppia¦pair⟧}\mid S)=5{,}170-3{,}274=1{,}896$ bit.
-@ **The rest.** The sum depends on the pair, hence $H(\text{⟦coppia¦pair⟧}\mid S)=5.170-3.274=1.896$ bits.
+@ **The rest.** The sum depends on the pair, hence $H(\text{pair}\mid S)=5.170-3.274=1.896$ bits.
 :::
 ::: esercizio Una moneta creduta truccata ¦ A coin believed to be biased [base]
 Una moneta è equa e qualcuno la crede $\tfrac34$, $\tfrac14$. Quanto vale lo spreco?

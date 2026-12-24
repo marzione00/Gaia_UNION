@@ -41,7 +41,7 @@ $\nabla T$ points towards the hotter side. Heat goes from hot to cold by the ste
 :::
 
 ::: laboratorio livelli
-{"vista":"gradiente","f":"100*exp(-(x^2+y^2)/2)","x":[-3,3],"x0":1,"y0":0.7,"libera":false,"scelte":[{"nome":"⟦macchia calda¦hot spot⟧","f":"100*exp(-(x^2+y^2)/2)","x":[-3,3],"x0":1,"y0":0.7,"libera":false},{"nome":"⟦piastra a regime¦steady plate⟧","f":"50+5*x*y","x":[-3,3],"x0":1,"y0":0.7,"libera":false},{"nome":"⟦bordo in una foto¦edge in a photo⟧","f":"arctan(6*(y-x/2))","x":[-3,3],"x0":0,"y0":0.6,"libera":false}]}
+{"vista":"gradiente","f":"100*exp(-(x^2+y^2)/2)","x":[-3,3],"x0":1,"y0":0.7,"libera":false,"scelte":[{"nome":"hot spot","f":"100*exp(-(x^2+y^2)/2)","x":[-3,3],"x0":1,"y0":0.7,"libera":false},{"nome":"steady plate","f":"50+5*x*y","x":[-3,3],"x0":1,"y0":0.7,"libera":false},{"nome":"edge in a photo","f":"arctan(6*(y-x/2))","x":[-3,3],"x0":0,"y0":0.6,"libera":false}]}
 ---
 In the hot spot look for the point where the gradient is longest: is it at the centre? In the steady plate look for a maximum inside the figure. In the photograph, where $f$ is the brightness, follow the length of the gradient while crossing the edge.
 :::

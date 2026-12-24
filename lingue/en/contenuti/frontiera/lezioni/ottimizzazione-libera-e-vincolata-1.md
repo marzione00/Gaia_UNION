@@ -41,7 +41,7 @@ In the $y$ direction every step multiplies the distance by $1-8\eta$. With $\eta
 :::
 
 ::: laboratorio livelli
-{"vista":"discesa","f":"x^2+4*y^2","x":[-3,3],"x0":-2.5,"y0":1.5,"eta":0.1,"passi":20,"scelte":[{"nome":"⟦conca¦bowl⟧","f":"x^2+4*y^2","x":[-3,3],"x0":-2.5,"y0":1.5,"eta":0.1,"passi":20},{"nome":"⟦due valli¦two valleys⟧","f":"x^4/4-x^2/2+y^2/2+x/8","x":[-2.2,2.2],"x0":0.4,"y0":1.2,"eta":0.1,"passi":40},{"nome":"⟦sella¦saddle⟧","f":"x^2/2+y^4/4-y^2/2","x":[-2.4,2.4],"x0":-2,"y0":0,"eta":0.1,"passi":60}]}
+{"vista":"discesa","f":"x^2+4*y^2","x":[-3,3],"x0":-2.5,"y0":1.5,"eta":0.1,"passi":20,"scelte":[{"nome":"bowl","f":"x^2+4*y^2","x":[-3,3],"x0":-2.5,"y0":1.5,"eta":0.1,"passi":20},{"nome":"two valleys","f":"x^4/4-x^2/2+y^2/2+x/8","x":[-2.2,2.2],"x0":0.4,"y0":1.2,"eta":0.1,"passi":40},{"nome":"saddle","f":"x^2/2+y^4/4-y^2/2","x":[-2.4,2.4],"x0":-2,"y0":0,"eta":0.1,"passi":60}]}
 ---
 In the bowl raise $\eta$ until you find the value beyond which the descent runs away. In the two valleys touch the map to start from different points: from where do we end in the deepest valley? In the saddle start from $y=0$, then from a point just above.
 :::

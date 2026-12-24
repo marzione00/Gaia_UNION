@@ -172,7 +172,7 @@ The entropy of one die is $2.585$ bits, that of the sum of two dice is $3.274$. 
 >>> soluzione
 **The pair.** The dice are independent: $5.170$ bits.
 ---
-**The rest.** The sum depends on the pair, hence $H(\text{⟦coppia¦pair⟧}\mid S)=5.170-3.274=1.896$ bits.
+**The rest.** The sum depends on the pair, hence $H(\text{pair}\mid S)=5.170-3.274=1.896$ bits.
 :::
 
 ::: esercizio A coin believed to be biased [base]

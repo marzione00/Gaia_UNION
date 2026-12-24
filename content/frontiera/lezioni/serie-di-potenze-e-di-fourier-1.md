@@ -41,7 +41,7 @@ I termini sono $\tfrac{2^n}n$ con segno alterno: $2$, $2$, $2{,}7$, $4$, $6{,}4$
 :::
 
 ::: laboratorio funzioni
-{"vista":"taylor","f":"ln(1+x)","x":[-0.95,2.5],"y":[-3,3],"c":0,"grado":4,"punto":0.5,"scelte":[{"nome":"ln(1 + x)","f":"ln(1+x)","x":[-0.95,2.5],"y":[-3,3],"c":0,"grado":4,"punto":0.5},{"nome":"1/(1 − x)","f":"1/(1-x)","x":[-2.5,0.9],"y":[-2,6],"c":0,"grado":4,"punto":-0.5},{"nome":"⟦1/(1 − x), centro −1¦1/(1 − x), centre −1⟧","f":"1/(1-x)","x":[-3.5,0.9],"y":[-2,6],"c":-1,"grado":4,"punto":-2},{"nome":"eˣ","f":"exp(x)","x":[-4,3],"y":[-3,12],"c":0,"grado":4,"punto":-2}]}
+{"vista":"taylor","f":"ln(1+x)","x":[-0.95,2.5],"y":[-3,3],"c":0,"grado":4,"punto":0.5,"scelte":[{"nome":"ln(1 + x)","f":"ln(1+x)","x":[-0.95,2.5],"y":[-3,3],"c":0,"grado":4,"punto":0.5},{"nome":"1/(1 − x)","f":"1/(1-x)","x":[-2.5,0.9],"y":[-2,6],"c":0,"grado":4,"punto":-0.5},{"nome":"1/(1 − x), centro −1","f":"1/(1-x)","x":[-3.5,0.9],"y":[-2,6],"c":-1,"grado":4,"punto":-2},{"nome":"eˣ","f":"exp(x)","x":[-4,3],"y":[-3,12],"c":0,"grado":4,"punto":-2}]}
 ---
 Aumenta il grado e guarda dove il polinomio si stacca dalla curva. Per il logaritmo il distacco si ferma attorno a $x=1$. Poi confronta $\tfrac1{1-x}$ con i due centri: di quanto si allarga la zona buona spostandosi in $-1$?
 :::

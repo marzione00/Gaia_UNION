@@ -170,7 +170,7 @@ Say whether the theorem guarantees existence and uniqueness for $y'=\sqrt[3]{y}$
 ---
 **The second.** Everything is regular: one solution, only one, near $0$.
 ---
-**The third.** At $x=0$ the function is undefined, and the theorem is silent. In fact the solutions $y=Cx$ all pass through the origin and none through $(0,1)$.
+**The third.** At $x=0$ the function has no value, and the theorem is silent. In fact the solutions $y=Cx$ all pass through the origin and none through $(0,1)$.
 :::
 
 ::: esercizio From second order to system [base]

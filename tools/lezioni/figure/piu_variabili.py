@@ -440,3 +440,157 @@ def vassoio(en):
             P.testo(-0.36, y, '2√(R² − y²)', c='force2', size=15, dy=-14, parte='s'),
         ],
     )
+
+
+@fig
+def osculatore(en):
+    """Una curva con la velocità, le due parti dell'accelerazione e il cerchio che la segue da vicino."""
+    P = Piano(206, 196, 74)
+    f, df, ddf = lambda x: 0.55 * x * x, lambda x: 1.1 * x, 1.1
+    x = 0.75
+    y, d = f(x), df(x)
+    norma = math.hypot(1, d)
+    T_, N = (1 / norma, d / norma), (-d / norma, 1 / norma)
+    raggio = norma**3 / ddf
+    cx, cy = x + raggio * N[0], y + raggio * N[1]
+    arco = [(cx + raggio * math.cos(a / 60), cy + raggio * math.sin(a / 60)) for a in range(-176, 30)]
+    lungo = lambda v, l: (x + v[0] * l, y + v[1] * l)
+    return dict(
+        w=412,
+        h=236,
+        items=[
+            P.spezzata([q for q in arco if q[1] < 2.5], c='force3', w=2, dash=True),
+            P.curva(f, -2.1, 2.15, c='ax', w=3.4),
+            P.linea(x, y, cx, cy, c='force3', w=1.6, dash=True),
+            P.punto(cx, cy, c='force3', r=4),
+            P.freccia(x, y, *lungo(T_, 1.35), c='force2', w=3.4, parte='v'),
+            P.freccia(x, y, *lungo(T_, 0.62), c='accent', w=4.6, parte='t'),
+            P.freccia(x, y, *lungo(N, 0.9), c='force', w=4, parte='n'),
+            P.punto(x, y, c='ax', r=6),
+            P.testo(*lungo(T_, 1.35), 'v', c='force2', size=19, dx=14, dy=-2, v=True, parte='v'),
+            P.testo(*lungo(T_, 0.62), 'T', c='accent', size=17, dx=16, dy=12, v=True, parte='t'),
+            P.testo(*lungo(N, 0.9), 'N', c='force', size=17, dx=16, dy=0, v=True, parte='n'),
+            P.testo(cx, cy, 'R', c='force3', size=17, dx=-8, dy=26, i=True),
+        ],
+    )
+
+
+@fig
+def pezzetto(en):
+    """Un quadratino dei parametri portato su una superficie, con i due lati e la freccia perpendicolare."""
+    f = lambda x, y: 1.15 - 0.16 * (x - 0.3) ** 2 - 0.2 * (y - 0.2) ** 2
+
+    def P(x, y, z):
+        return [round(206 + 84 * x - 46 * y, 1), round(222 + 22 * x + 32 * y - 92 * z, 1)]
+
+    lato = [k / 24 * 3 - 1.5 for k in range(25)]
+    it = []
+    for k in range(-3, 4):
+        s = k / 2
+        it.append(dict(t='poly', pts=[P(x, s, f(x, s)) for x in lato], c='muted', w=1.3))
+        it.append(dict(t='poly', pts=[P(s, y, f(s, y)) for y in lato], c='muted', w=1.3))
+    a, b, p = 0, 0, 0.5
+    O = P(a, b, f(a, b))
+    U, V = P(a + p, b, f(a + p, b)), P(a, b + p, f(a, b + p))
+    bordo = (
+        [P(a + p * k / 8, b, f(a + p * k / 8, b)) for k in range(9)]
+        + [P(a + p, b + p * k / 8, f(a + p, b + p * k / 8)) for k in range(9)]
+        + [P(a + p - p * k / 8, b + p, f(a + p - p * k / 8, b + p)) for k in range(9)]
+        + [P(a, b + p - p * k / 8, f(a, b + p - p * k / 8)) for k in range(9)]
+    )
+    it += [
+        dict(t='poly', pts=bordo, close=True, c='accent', w=2.6),
+        dict(t='arrow', p=[*O, 2 * U[0] - O[0], 2 * U[1] - O[1]], c='force', w=3.6, parte='u'),
+        dict(t='arrow', p=[*O, 2 * V[0] - O[0], 2 * V[1] - O[1]], c='force2', w=3.6, parte='v'),
+        dict(t='arrow', p=[*O, O[0] - 14, O[1] - 92], c='force3', w=3.8, parte='n'),
+        dict(t='circle', p=[*O, 5.5], c='ax'),
+        dict(
+            t='text',
+            p=[2 * U[0] - O[0] + 18, 2 * U[1] - O[1] - 4],
+            s='r',
+            sub='u',
+            c='force',
+            size=18,
+            v=True,
+            parte='u',
+        ),
+        dict(
+            t='text',
+            p=[2 * V[0] - O[0] - 20, 2 * V[1] - O[1] + 8],
+            s='r',
+            sub='v',
+            c='force2',
+            size=18,
+            v=True,
+            parte='v',
+        ),
+        dict(t='text', p=[O[0] + 32, O[1] - 74], s='rᵤ × rᵥ', c='force3', size=17, parte='n'),
+    ]
+    return dict(w=412, h=262, items=it)
+
+
+def _girotondo(x, y, r, c, w, parte, da=0.5):
+    """Un giro antiorario quasi completo, con la punta di una freccia."""
+    a = da + 1.62 * math.pi
+    q = [x + r * math.cos(a), y - r * math.sin(a)]
+    dopo = [x + r * math.cos(a + 0.5), y - r * math.sin(a + 0.5)]
+    return [
+        dict(t='poly', pts=cerchio(x, y, r, da, a, 28), c=c, w=w, parte=parte),
+        dict(t='arrow', p=[*(round(v, 1) for v in q), *(round(v, 1) for v in dopo)], c=c, w=w, parte=parte),
+    ]
+
+
+@fig
+def mulinelli(en):
+    """Una griglia di piccoli giri: sui lati in comune i versi si oppongono, e resta il bordo."""
+    x0, y0, a, nx, ny = 74, 26, 66, 4, 3
+    it = []
+    for i in range(nx):
+        for j in range(ny):
+            it += _girotondo(x0 + (i + 0.5) * a, y0 + (j + 0.5) * a, 19, 'force2', 2.4, 'm')
+    for i in range(1, nx):
+        it.append(dict(t='line', p=[x0 + i * a, y0, x0 + i * a, y0 + ny * a], c='muted', w=2, dash=True, parte='c'))
+    for j in range(1, ny):
+        it.append(dict(t='line', p=[x0, y0 + j * a, x0 + nx * a, y0 + j * a], c='muted', w=2, dash=True, parte='c'))
+    X, Y = x0 + nx * a, y0 + ny * a
+    it.append(dict(t='poly', pts=[[x0, y0], [X, y0], [X, Y], [x0, Y]], close=True, c='force', w=4, parte='b'))
+    for p in (
+        [x0 + 100, Y, x0 + 160, Y],
+        [X, Y - 70, X, Y - 130],
+        [X - 100, y0, X - 160, y0],
+        [x0, y0 + 70, x0, y0 + 130],
+    ):
+        it.append(dict(t='arrow', p=p, c='force', w=4.6, parte='b'))
+    it.append(dict(t='text', p=[X + 24, y0 + 20], s='C', c='force', size=20, i=True, parte='b'))
+    return dict(w=412, h=250, items=it)
+
+
+@fig
+def sorgente(en):
+    """A sinistra un campo che esce da un cerchio, a destra uno che gli gira attorno."""
+    it = []
+    y, r = 104, 50
+    for cx, parte, c in ((106, 'd', 'force'), (306, 'r', 'force2')):
+        it.append(dict(t='poly', pts=cerchio(cx, y, r), close=True, c='ax', w=2, dash=True))
+        for k in range(8):
+            a = k * math.pi / 4 + math.pi / 8
+            n = (math.cos(a), -math.sin(a))
+            p = (cx + r * n[0], y + r * n[1])
+            # verso fuori a sinistra; lungo il bordo, in senso antiorario, a destra
+            v = n if parte == 'd' else (n[1], -n[0])
+            da, a_ = (0, 34) if parte == 'd' else (-17, 19)
+            it.append(
+                dict(
+                    t='arrow',
+                    p=[round(z, 1) for z in (p[0] + da * v[0], p[1] + da * v[1], p[0] + a_ * v[0], p[1] + a_ * v[1])],
+                    c=c,
+                    w=3.4,
+                    parte=parte,
+                )
+            )
+        it.append(dict(t='circle', p=[cx, y, 5], c='accent'))
+    it += [
+        dict(t='text', p=[106, 214], s='div F > 0', c='force', size=17, parte='d'),
+        dict(t='text', p=[306, 214], s=T(en, 'rot F > 0', 'curl F > 0'), c='force2', size=17, parte='r'),
+    ]
+    return dict(w=412, h=230, items=it)

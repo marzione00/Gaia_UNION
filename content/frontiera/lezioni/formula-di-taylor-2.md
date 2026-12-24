@@ -40,7 +40,7 @@ Il primo termine lasciato fuori è $\tfrac{x^5}{120}$, e $\left(\tfrac12\right)^
 :::
 
 ::: laboratorio funzioni
-{"vista":"taylor","f":"sin(x)","x":[-3,3],"y":[-1.6,1.6],"c":0,"grado":3,"punto":1,"scelte":[{"nome":"sin x","f":"sin(x)","x":[-3,3],"y":[-1.6,1.6],"c":0,"grado":3,"punto":1},{"nome":"eˣ","f":"exp(x)","x":[-3,3],"y":[-2,12],"c":0,"grado":3,"punto":1},{"nome":"⟦√x attorno a 4¦√x around 4⟧","f":"sqrt(x)","x":[0,9],"y":[-0.2,3.4],"c":4,"grado":2,"punto":5}]}
+{"vista":"taylor","f":"sin(x)","x":[-3,3],"y":[-1.6,1.6],"c":0,"grado":3,"punto":1,"scelte":[{"nome":"sin x","f":"sin(x)","x":[-3,3],"y":[-1.6,1.6],"c":0,"grado":3,"punto":1},{"nome":"eˣ","f":"exp(x)","x":[-3,3],"y":[-2,12],"c":0,"grado":3,"punto":1},{"nome":"√x attorno a 4","f":"sqrt(x)","x":[0,9],"y":[-0.2,3.4],"c":4,"grado":2,"punto":5}]}
 ---
 Tieni il grado $3$ e porta il punto da $1$ a $0{,}5$ e a $0{,}25$: di quanto si divide lo scarto ogni volta? Poi resta in $1$ e aumenta il grado di due alla volta. Nella radice confronta lo scarto in $5$ e in $3$: stessa distanza dal centro, errori diversi.
 :::

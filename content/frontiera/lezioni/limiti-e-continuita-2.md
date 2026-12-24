@@ -40,7 +40,7 @@ In $x=10$ la parabola è cinque volte più ripida, quindi lo stesso errore in in
 :::
 
 ::: laboratorio funzioni
-{"vista":"limite","f":"x^2","x":[0,4],"y":[0,9],"c":2,"L":4,"eps":1,"scelte":[{"nome":"x² in 2","f":"x^2","x":[0,4],"y":[0,9],"c":2,"L":4,"eps":1},{"nome":"1/x in 0,5","f":"1/x","x":[0.05,1.5],"y":[0,6],"c":0.5,"L":2,"eps":1},{"nome":"⟦√x in 0, da destra¦√x at 0, from the right⟧","f":"sqrt(x)","x":[-0.2,2],"y":[-0.5,1.6],"c":0,"L":0,"eps":0.5,"lato":1}]}
+{"vista":"limite","f":"x^2","x":[0,4],"y":[0,9],"c":2,"L":4,"eps":1,"scelte":[{"nome":"x² in 2","f":"x^2","x":[0,4],"y":[0,9],"c":2,"L":4,"eps":1},{"nome":"1/x in 0,5","f":"1/x","x":[0.05,1.5],"y":[0,6],"c":0.5,"L":2,"eps":1},{"nome":"√x in 0, da destra","f":"sqrt(x)","x":[-0.2,2],"y":[-0.5,1.6],"c":0,"L":0,"eps":0.5,"lato":1}]}
 ---
 Porta $\varepsilon$ a $0{,}1$ e leggi il $\delta$ trovato. Cambia poi il limite proposto, per esempio $4{,}2$: per quali $\varepsilon$ la proposta sembra ancora buona? Nella seconda funzione confronta quanto è larga la zona a sinistra e a destra del punto.
 :::

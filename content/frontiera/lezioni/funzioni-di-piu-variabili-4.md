@@ -41,7 +41,7 @@ $\nabla T$ punta verso il più caldo. Il calore va dal caldo al freddo per la vi
 :::
 
 ::: laboratorio livelli
-{"vista":"gradiente","f":"100*exp(-(x^2+y^2)/2)","x":[-3,3],"x0":1,"y0":0.7,"libera":false,"scelte":[{"nome":"⟦macchia calda¦hot spot⟧","f":"100*exp(-(x^2+y^2)/2)","x":[-3,3],"x0":1,"y0":0.7,"libera":false},{"nome":"⟦piastra a regime¦steady plate⟧","f":"50+5*x*y","x":[-3,3],"x0":1,"y0":0.7,"libera":false},{"nome":"⟦bordo in una foto¦edge in a photo⟧","f":"arctan(6*(y-x/2))","x":[-3,3],"x0":0,"y0":0.6,"libera":false}]}
+{"vista":"gradiente","f":"100*exp(-(x^2+y^2)/2)","x":[-3,3],"x0":1,"y0":0.7,"libera":false,"scelte":[{"nome":"macchia calda","f":"100*exp(-(x^2+y^2)/2)","x":[-3,3],"x0":1,"y0":0.7,"libera":false},{"nome":"piastra a regime","f":"50+5*x*y","x":[-3,3],"x0":1,"y0":0.7,"libera":false},{"nome":"bordo in una foto","f":"arctan(6*(y-x/2))","x":[-3,3],"x0":0,"y0":0.6,"libera":false}]}
 ---
 Nella macchia calda cerca il punto in cui il gradiente è più lungo: è al centro? Nella piastra a regime cerca un massimo all'interno della figura. Nella fotografia, dove $f$ è la luminosità, segui la lunghezza del gradiente attraversando il bordo.
 :::

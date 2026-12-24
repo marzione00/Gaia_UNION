@@ -42,7 +42,7 @@ The slope along $(4,-3)$ is proportional to $3\cdot4+4\cdot(-3)=0$. It is the di
 :::
 
 ::: laboratorio livelli
-{"vista":"gradiente","f":"x^2/2+y^2","x":[-3,3],"x0":1.5,"y0":1,"angolo":0,"scelte":[{"nome":"⟦conca¦bowl⟧","f":"x^2/2+y^2","x":[-3,3],"x0":1.5,"y0":1,"angolo":0},{"nome":"⟦sella¦saddle⟧","f":"x^2-y^2","x":[-3,3],"x0":1.5,"y0":1,"angolo":0},{"nome":"⟦due cime¦two peaks⟧","f":"2*exp(-(x-1)^2-y^2)+3*exp(-(x+1)^2-y^2)","x":[-3,3],"x0":0.3,"y0":0.8,"angolo":0},{"nome":"⟦piano inclinato¦inclined plane⟧","f":"x+2*y","x":[-3,3],"x0":0,"y0":0,"angolo":0}]}
+{"vista":"gradiente","f":"x^2/2+y^2","x":[-3,3],"x0":1.5,"y0":1,"angolo":0,"scelte":[{"nome":"bowl","f":"x^2/2+y^2","x":[-3,3],"x0":1.5,"y0":1,"angolo":0},{"nome":"saddle","f":"x^2-y^2","x":[-3,3],"x0":1.5,"y0":1,"angolo":0},{"nome":"two peaks","f":"2*exp(-(x-1)^2-y^2)+3*exp(-(x+1)^2-y^2)","x":[-3,3],"x0":0.3,"y0":0.8,"angolo":0},{"nome":"inclined plane","f":"x+2*y","x":[-3,3],"x0":0,"y0":0,"angolo":0}]}
 ---
 The blue arrow is the gradient, the orange one the direction you choose; below is the profile of the terrain in that direction. Turn the direction until the slope is greatest: where does it point? And when is it zero? Then touch other points of the map and look for those where the blue arrow disappears.
 :::

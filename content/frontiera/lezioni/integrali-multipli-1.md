@@ -41,7 +41,7 @@ Al centro, in $(0{,}5;\,0{,}5)$, il tetto è alto $3{,}5$. L'errore è del $5\%$
 :::
 
 ::: laboratorio doppi
-{"f":"4-x^2-y^2","x":[0,1],"y":[0,1],"n":2,"scelte":[{"nome":"⟦un tetto a cupola¦a domed roof⟧","f":"4-x^2-y^2","x":[0,1],"y":[0,1],"n":2},{"nome":"⟦la pioggia nella valle¦the rain in the valley⟧","f":"30+4*x-2*y","x":[0,3],"y":[0,2],"n":3},{"nome":"⟦colline¦hills⟧","f":"2+sin(3*x)*cos(2*y)","x":[-1.5,1.5],"y":[-1.5,1.5],"n":6},{"nome":"⟦sopra e sotto¦above and below⟧","f":"x*y","x":[-1,1],"y":[-1,1],"n":8}]}
+{"f":"4-x^2-y^2","x":[0,1],"y":[0,1],"n":2,"scelte":[{"nome":"un tetto a cupola","f":"4-x^2-y^2","x":[0,1],"y":[0,1],"n":2},{"nome":"la pioggia nella valle","f":"30+4*x-2*y","x":[0,3],"y":[0,2],"n":3},{"nome":"colline","f":"2+sin(3*x)*cos(2*y)","x":[-1.5,1.5],"y":[-1.5,1.5],"n":6},{"nome":"sopra e sotto","f":"x*y","x":[-1,1],"y":[-1,1],"n":8}]}
 ---
 Aumenta le colonne e guarda gli scalini fondersi nella rete arancione. Con la pioggia, quante colonne servono per avere il volume esatto? Perché? Nell'ultima scelta gira la vista: dove sono le colonne rosse, e perché la somma è zero?
 :::

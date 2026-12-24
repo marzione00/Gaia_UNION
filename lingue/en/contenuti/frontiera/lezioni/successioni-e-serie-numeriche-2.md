@@ -154,9 +154,9 @@ for name, (a, L) in sequences.items():
         row.append(n)
     print(f"{name:13} N = {row}")
 >>> uscita
-(1 + 1/n)^n   N = [13, 135, 1359]
-1 / 2^n       N = [4, 7, 10]
-(2n+1)/(n+3)  N = [48, 498, 4997]
+(1 + 1/n)^n   N = [4, 45, 453]
+1 / 2^n       N = [2, 6, 9]
+(2n+1)/(n+3)  N = [14, 164, 1664]
 ```
 
 These three sequences draw nearer and nearer, so the first good index holds for all the following ones. With a sequence that oscillates the search would have to start from the end.

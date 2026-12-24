@@ -41,7 +41,7 @@ Nella direzione $y$ ogni passo moltiplica la distanza per $1-8\eta$. Con $\eta=0
 :::
 
 ::: laboratorio livelli
-{"vista":"discesa","f":"x^2+4*y^2","x":[-3,3],"x0":-2.5,"y0":1.5,"eta":0.1,"passi":20,"scelte":[{"nome":"⟦conca¦bowl⟧","f":"x^2+4*y^2","x":[-3,3],"x0":-2.5,"y0":1.5,"eta":0.1,"passi":20},{"nome":"⟦due valli¦two valleys⟧","f":"x^4/4-x^2/2+y^2/2+x/8","x":[-2.2,2.2],"x0":0.4,"y0":1.2,"eta":0.1,"passi":40},{"nome":"⟦sella¦saddle⟧","f":"x^2/2+y^4/4-y^2/2","x":[-2.4,2.4],"x0":-2,"y0":0,"eta":0.1,"passi":60}]}
+{"vista":"discesa","f":"x^2+4*y^2","x":[-3,3],"x0":-2.5,"y0":1.5,"eta":0.1,"passi":20,"scelte":[{"nome":"conca","f":"x^2+4*y^2","x":[-3,3],"x0":-2.5,"y0":1.5,"eta":0.1,"passi":20},{"nome":"due valli","f":"x^4/4-x^2/2+y^2/2+x/8","x":[-2.2,2.2],"x0":0.4,"y0":1.2,"eta":0.1,"passi":40},{"nome":"sella","f":"x^2/2+y^4/4-y^2/2","x":[-2.4,2.4],"x0":-2,"y0":0,"eta":0.1,"passi":60}]}
 ---
 Nella conca alza $\eta$ fino a trovare il valore oltre il quale la discesa scappa. Nelle due valli tocca la mappa per partire da punti diversi: da dove si finisce nella valle più profonda? Nella sella parti da $y=0$, poi da un punto appena sopra.
 :::

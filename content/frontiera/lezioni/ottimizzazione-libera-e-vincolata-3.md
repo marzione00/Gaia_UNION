@@ -41,7 +41,7 @@ Il gradiente del cerchio è radiale, quello di $f$ è $(1,2)$ ovunque. Sono alli
 :::
 
 ::: laboratorio livelli
-{"vista":"vincolo","f":"x+2*y","g":"x^2+y^2-1","curva":["cos(t)","sin(t)"],"t":[0,6.283185307],"x":[-1.9,1.9],"da":0.3,"scelte":[{"nome":"⟦piano e cerchio¦plane and circle⟧","f":"x+2*y","g":"x^2+y^2-1","curva":["cos(t)","sin(t)"],"t":[0,6.283185307],"x":[-1.9,1.9],"da":0.3},{"nome":"⟦rettangolo in un'ellisse¦rectangle in an ellipse⟧","f":"4*x*y","g":"x^2/4+y^2-1","curva":["2*cos(t)","sin(t)"],"t":[0,1.5707963],"x":[-0.3,2.5],"cy":0.7,"da":0.3},{"nome":"⟦conca e retta¦bowl and line⟧","f":"x^2+y^2","g":"x+2*y-3","curva":["t","(3-t)/2"],"t":[-1.5,3],"x":[-2,3.4],"cy":0.9,"da":2.6}]}
+{"vista":"vincolo","f":"x+2*y","g":"x^2+y^2-1","curva":["cos(t)","sin(t)"],"t":[0,6.283185307],"x":[-1.9,1.9],"da":0.3,"scelte":[{"nome":"piano e cerchio","f":"x+2*y","g":"x^2+y^2-1","curva":["cos(t)","sin(t)"],"t":[0,6.283185307],"x":[-1.9,1.9],"da":0.3},{"nome":"rettangolo in un'ellisse","f":"4*x*y","g":"x^2/4+y^2-1","curva":["2*cos(t)","sin(t)"],"t":[0,1.5707963],"x":[-0.3,2.5],"cy":0.7,"da":0.3},{"nome":"conca e retta","f":"x^2+y^2","g":"x+2*y-3","curva":["t","(3-t)/2"],"t":[-1.5,3],"x":[-2,3.4],"cy":0.9,"da":2.6}]}
 ---
 La curva arancione è il vincolo, quella verde il livello di $f$ che passa per il punto. Muoviti lungo il vincolo: che cosa fanno le due curve nel punto più alto? Quanto vale l'angolo fra le frecce lì? Nel cerchio i punti con gradienti allineati sono due: quale altro è?
 :::

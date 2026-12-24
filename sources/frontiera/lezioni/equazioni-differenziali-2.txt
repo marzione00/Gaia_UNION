@@ -179,7 +179,7 @@ Di' se il teorema garantisce esistenza e unicità per $y'=\sqrt[3]{y}$ da $y(0)=
 @ **The second.** Everything is regular: one solution, only one, near $0$.
 ---
 **La terza.** In $x=0$ la funzione è indefinita, e il teorema tace. In effetti le soluzioni $y=Cx$ passano tutte per l'origine e nessuna per $(0,1)$.
-@ **The third.** At $x=0$ the function is undefined, and the theorem is silent. In fact the solutions $y=Cx$ all pass through the origin and none through $(0,1)$.
+@ **The third.** At $x=0$ the function has no value, and the theorem is silent. In fact the solutions $y=Cx$ all pass through the origin and none through $(0,1)$.
 :::
 ::: esercizio Da secondo ordine a sistema ¦ From second order to system [base]
 Scrivi come sistema $x''+0{,}2x'+4x=\cos t$ e indica lo stato iniziale di un corpo fermo in $x=1$.

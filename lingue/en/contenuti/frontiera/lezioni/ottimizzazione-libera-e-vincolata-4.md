@@ -41,7 +41,7 @@ The number of steps grows like the ratio of the curvatures. With well-dosed mome
 :::
 
 ::: laboratorio livelli
-{"vista":"discesa","f":"x^2/2+10*y^2","x":[-3,3],"x0":-2.6,"y0":0.8,"eta":0.09,"passi":25,"scelte":[{"nome":"⟦valle stretta¦narrow valley⟧","f":"x^2/2+10*y^2","x":[-3,3],"x0":-2.6,"y0":0.8,"eta":0.09,"passi":25},{"nome":"⟦la stessa, riscalata¦the same, rescaled⟧","f":"x^2/2+y^2/2","x":[-3,3],"x0":-2.6,"y0":0.8,"eta":0.9,"passi":4},{"nome":"⟦valle curva¦curved valley⟧","f":"(1-x)^2/4+5*(y-x^2/2)^2","x":[-2.4,2.6],"cy":0.8,"x0":-1.8,"y0":1.6,"eta":0.03,"passi":60}]}
+{"vista":"discesa","f":"x^2/2+10*y^2","x":[-3,3],"x0":-2.6,"y0":0.8,"eta":0.09,"passi":25,"scelte":[{"nome":"narrow valley","f":"x^2/2+10*y^2","x":[-3,3],"x0":-2.6,"y0":0.8,"eta":0.09,"passi":25},{"nome":"the same, rescaled","f":"x^2/2+y^2/2","x":[-3,3],"x0":-2.6,"y0":0.8,"eta":0.9,"passi":4},{"nome":"curved valley","f":"(1-x)^2/4+5*(y-x^2/2)^2","x":[-2.4,2.6],"cy":0.8,"x0":-1.8,"y0":1.6,"eta":0.03,"passi":60}]}
 ---
 In the narrow valley bring $\eta$ just below $0.1$ and watch the bounces; then halve it: they disappear, and how far is the bottom after $25$ steps? In the rescaled version a few long steps are enough. In the curved valley, are a hundred steps enough to reach the minimum at $(1;\,0.5)$?
 :::

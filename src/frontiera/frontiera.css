@@ -185,6 +185,8 @@
     border-radius: 0 9px 9px 0;
     background: #0b1528;
     min-height: 44px;
+    -webkit-hyphens: manual;
+    hyphens: manual;
 }
 .lab-esito.si {
     border-color: var(--ok);

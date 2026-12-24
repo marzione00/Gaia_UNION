@@ -41,7 +41,7 @@ Il primo termine lasciato fuori è di secondo grado: la distanza si divide per $
 :::
 
 ::: laboratorio livelli
-{"vista":"gradiente","f":"sqrt(x^2+y^2)","x":[-3,3],"x0":1,"y0":0.8,"angolo":40,"scelte":[{"nome":"⟦cono¦cone⟧","f":"sqrt(x^2+y^2)","x":[-3,3],"x0":1,"y0":0.8,"angolo":40},{"nome":"⟦cupola¦dome⟧","f":"sqrt(16-x^2-y^2)","x":[-3,3],"x0":1,"y0":0.8,"angolo":40},{"nome":"x²y/(x² + y²)","f":"x^2*y/(x^2+y^2)","x":[-3,3],"x0":1,"y0":0.8,"angolo":40}]}
+{"vista":"gradiente","f":"sqrt(x^2+y^2)","x":[-3,3],"x0":1,"y0":0.8,"angolo":40,"scelte":[{"nome":"cono","f":"sqrt(x^2+y^2)","x":[-3,3],"x0":1,"y0":0.8,"angolo":40},{"nome":"cupola","f":"sqrt(16-x^2-y^2)","x":[-3,3],"x0":1,"y0":0.8,"angolo":40},{"nome":"x²y/(x² + y²)","f":"x^2*y/(x^2+y^2)","x":[-3,3],"x0":1,"y0":0.8,"angolo":40}]}
 ---
 Nel profilo la retta verde ha la pendenza prevista dal gradiente. Avvicina il punto all'origine nei tre casi e ruota la direzione: la retta accompagna ancora la curva? Per il cono, quanto resta lungo il gradiente vicino alla punta?
 :::

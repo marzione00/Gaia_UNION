@@ -1,0 +1,270 @@
+unit: curve-superfici-e-campi-1
+titolo: Il moto lungo una curva ¦ Motion along a curve
+sottotitolo: Velocità, strada percorsa e quanto si piega il cammino ¦ Velocity, distance travelled and how much the path bends
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Una curva presa a novanta all'ora ¦ A bend taken at ninety kilometres an hour
+Un'auto percorre una strada di montagna a velocità costante. I passeggeri sentono una spinta di lato che cambia da curva a curva, e in qualche punto si aggrappano alla maniglia. La strada ha una formula. Dove si sentirà la spinta più forte, e quanto è lungo il percorso?
+@ A car travels along a mountain road at constant speed. The passengers feel a sideways push that changes from bend to bend, and at some points they grab the handle. The road has a formula. Where will the strongest push be felt, and how long is the route?
+:::
+Il grafico di una funzione $y=f(x)$ descrive poche strade: un tornante torna indietro, e per la stessa $x$ passa più di una volta. Serve un modo di descrivere una linea **percorrendola**: a ogni istante $t$ si dice dove ci si trova. Da questa descrizione escono tre grandezze indipendenti dagli assi: quanto in fretta ci si muove, quanta strada si è fatta, quanto la strada si piega.
+@ The graph of a function $y=f(x)$ describes few roads: a hairpin bend comes back, and passes the same $x$ more than once. We need a way of describing a line by **travelling along it**: at every instant $t$ we say where we are. From this description come three quantities that do not depend on the axes: how fast we are moving, how much road we have covered, how much the road bends.
+
+# idea
+::: idea Un punto, una freccia, un cerchio ¦ A point, an arrow, a circle
+A ogni istante la curva dà un punto. La **velocità** è la freccia che dice dove si andrebbe proseguendo dritto. Il **cerchio osculatore** è quello che segue la strada più da vicino: il volante, tenuto fermo in quella posizione, lo farebbe percorrere tutto. Più il cerchio è piccolo, più la strada si piega.
+@ At every instant the curve gives a point. The **velocity** is the arrow saying where we would go if we carried on straight. The **osculating circle** is the one that follows the road most closely: the steering wheel, held still in that position, would take us all the way round it. The smaller the circle, the more the road bends.
+:::
+La strada percorsa si ricava dalla velocità come al solito: in un intervallo piccolissimo si percorre rapidità per tempo, e l'integrale somma. Con il tachimetro e un orologio si misura la lunghezza di una strada senza guardarne la forma.
+@ The road covered is obtained from the velocity as usual: in a tiny interval we cover speed times time, and the integral adds up. With a speedometer and a clock the length of a road is measured without looking at its shape.
+L'accelerazione ha due mestieri. La parte **lungo** la velocità cambia la rapidità, ed è quella dei pedali. La parte **di traverso** cambia la direzione, ed è quella del volante. A rapidità costante resta soltanto la seconda, e vale rapidità al quadrato diviso il raggio del cerchio.
+@ Acceleration has two jobs. The part **along** the velocity changes the speed, and is that of the pedals. The part **across** it changes the direction, and is that of the steering wheel. At constant speed only the second remains, and it equals speed squared divided by the radius of the circle.
+L'immagine del viaggio ha due limiti.
+@ The image of the journey has two limits.
+- La stessa strada si può percorrere in infiniti modi: più in fretta, a scatti, al contrario. Velocità e accelerazione dipendono dal modo, lunghezza e curvatura no.
+@ The same road can be travelled in infinitely many ways: faster, in jerks, backwards. Velocity and acceleration depend on the way, length and curvature do not.
+- Se a un certo istante la velocità si annulla, la strada può avere una punta, anche con formule lisce. Per questo si chiede quasi sempre che la velocità sia diversa da zero.
+@ If at some instant the velocity vanishes, the road can have a cusp, even with smooth formulas. This is why we almost always ask for a non-zero velocity.
+
+# esperimento
+::: previsione Dove si piega di più un'ellisse ¦ Where an ellipse bends most
+Un'ellisse ha semiassi $2$ in orizzontale e $1$ in verticale. La curvatura nella punta di destra, $(2,0)$, rispetto a quella in alto, $(0,1)$, è:
+@ An ellipse has semi-axes $2$ horizontally and $1$ vertically. The curvature at the right-hand tip, $(2,0)$, compared with that at the top, $(0,1)$, is:
+( ) due volte più grande
+@ twice as large
+( ) quattro volte più grande
+@ four times as large
+(x) otto volte più grande
+@ eight times as large
+>>> esito
+A destra il cerchio osculatore ha raggio $\tfrac12$, in alto ha raggio $4$: curvature $2$ e $0{,}25$. Allungare un cerchio del doppio in una direzione cambia le curvature molto più di quanto suggerisca l'occhio.
+@ On the right the osculating circle has radius $\tfrac12$, at the top it has radius $4$: curvatures $2$ and $0.25$. Stretching a circle by a factor of two in one direction changes the curvatures much more than the eye suggests.
+:::
+::: laboratorio campi
+{"vista":"curva","curva":["2*cos(t)","sin(t)"],"t":[0,6.283185307],"x":[-2.8,2.8],"cy":0,"da":0.6,"scelte":[{"nome":"⟦ellisse¦ellipse⟧","curva":["2*cos(t)","sin(t)"],"t":[0,6.283185307],"x":[-2.8,2.8],"cy":0,"da":0.6},{"nome":"⟦parabola¦parabola⟧","curva":["t","t^2"],"t":[-1.6,1.6],"x":[-2.4,2.4],"cy":1,"da":-1},{"nome":"⟦una curva a S¦an S bend⟧","curva":["t","t^3/3"],"t":[-1.8,1.8],"x":[-2.6,2.6],"cy":0,"da":-1.4},{"nome":"⟦il punto di una ruota¦a point on a wheel⟧","curva":["t-sin(t)","1-cos(t)"],"t":[0,6.283185307],"x":[-0.6,6.9],"cy":1.4,"da":1.5}]}
+---
+Percorri l'ellisse e guarda il cerchio tratteggiato: dove è più piccolo? Nella curva a S cerca il punto in cui il cerchio passa dall'altra parte: quanto vale lì la curvatura? Per il punto della ruota porta il cursore all'inizio: che cosa fa la velocità quando il punto tocca terra?
+@ Travel along the ellipse and watch the dashed circle: where is it smallest? In the S bend look for the point where the circle passes to the other side: what is the curvature there? For the point on the wheel take the slider to the start: what does the velocity do when the point touches the ground?
+:::
+Al centro della S la curvatura è zero e il cerchio diventa una retta: il volante passa per la posizione diritta. Il punto della ruota, nell'istante in cui tocca terra, è **fermo**: per questo una ruota che rotola senza strisciare non lascia segni.
+@ At the centre of the S the curvature is zero and the circle becomes a line: the steering wheel passes through the straight position. The point on the wheel, at the instant it touches the ground, is **at rest**: this is why a wheel rolling without slipping leaves no marks.
+
+# formalismo
+::: definizione Curva parametrica ¦ Parametric curve
+Una **curva** è una funzione $\mathbf r(t)=(x(t),y(t))$, con $a\le t\le b$; nello spazio si aggiunge $z(t)$. Se le componenti sono derivabili, $\mathbf r'(t)=(x',y')$ è la **velocità**, $|\mathbf r'(t)|$ la **rapidità**, $\mathbf r''(t)$ l'**accelerazione**. La curva è **regolare** se $\mathbf r'\neq\mathbf0$.
+@ A **curve** is a function $\mathbf r(t)=(x(t),y(t))$, with $a\le t\le b$; in space we add $z(t)$. If the components are differentiable, $\mathbf r'(t)=(x',y')$ is the **velocity**, $|\mathbf r'(t)|$ the **speed**, $\mathbf r''(t)$ the **acceleration**. The curve is **regular** if $\mathbf r'\neq\mathbf0$.
+:::
+::: legge Lunghezza e curvatura ¦ Length and curvature
+La strada fatta fra $a$ e $b$ è
+@ The road covered between $a$ and $b$ is
+$$L=\int_a^b|\mathbf r'(t)|\,dt=\int_a^b\sqrt{x'^2+y'^2}\,dt.$$
+La **curvatura** di una curva regolare del piano è
+@ The **curvature** of a regular plane curve is
+$$\kappa=\frac{x'y''-y'x''}{\left(x'^2+y'^2\right)^{3/2}},$$
+positiva se si gira a sinistra. Il cerchio osculatore ha raggio $R=\tfrac1{|\kappa|}$.
+@ positive when turning left. The osculating circle has radius $R=\tfrac1{|\kappa|}$.
+:::
+::: lettura Che cosa sente chi viaggia ¦ What the traveller feels
+{{fig:osculatore}}
+---
+$$\parte{v}{\mathbf v}=|\mathbf v|\,\mathbf T\qquad\mathbf a=\parte{t}{\frac{d|\mathbf v|}{dt}\,\mathbf T}+\parte{n}{\frac{|\mathbf v|^2}{R}\,\mathbf N}$$
+[v] $\mathbf v$ : la velocità, sempre tangente alla strada
+@ the velocity, always tangent to the road
+[t] lungo $\mathbf T$ : pedali: cambia la rapidità
+@ pedals: it changes the speed
+[n] lungo $\mathbf N$ : volante: piega verso il centro del cerchio di raggio $R$
+@ steering wheel: it bends towards the centre of the circle of radius $R$
+:::
+**Il parametro naturale.** Contando la strada fatta, $s(t)=\int_a^t|\mathbf r'|\,d\tau$, si può usare $s$ al posto del tempo: sono i cippi chilometrici. Con questo parametro la rapidità è sempre $1$, e la curvatura diventa la velocità con cui gira la direzione: $\kappa=\tfrac{d\varphi}{ds}$, dove $\varphi$ è l'angolo della tangente.
+@ **The natural parameter.** Counting the road covered, $s(t)=\int_a^t|\mathbf r'|\,d\tau$, we can use $s$ instead of time: these are the milestones. With this parameter the speed is always $1$, and the curvature becomes the rate at which the direction turns: $\kappa=\tfrac{d\varphi}{ds}$, where $\varphi$ is the angle of the tangent.
+Tre casi da ricordare: una retta ha $\kappa=0$, un cerchio di raggio $R$ ha $\kappa=\tfrac1R$ ovunque, il grafico di $f$ ha $\kappa=\dfrac{f''}{(1+f'^2)^{3/2}}$. Dove il grafico è quasi piatto, la curvatura è la derivata seconda.
+@ Three cases to remember: a line has $\kappa=0$, a circle of radius $R$ has $\kappa=\tfrac1R$ everywhere, the graph of $f$ has $\kappa=\dfrac{f''}{(1+f'^2)^{3/2}}$. Where the graph is almost flat, the curvature is the second derivative.
+::: approfondimento Il giro della morte che faceva male ¦ The loop that hurt
+Alla fine dell'Ottocento alcune montagne russe avevano un giro della morte perfettamente circolare. Entrando nel cerchio dalla pista piana la curvatura passava in un istante da zero a $\tfrac1R$: la spinta arrivava come un colpo, più forte proprio in basso, dove il vagone è più veloce. Diversi passeggeri si fecero male al collo, e il cerchio fu abbandonato. La soluzione è una curva che Eulero aveva già studiato, la **clotoide**, in cui la curvatura cresce in proporzione alla strada percorsa: $\kappa=s/A^2$. Girando il volante a velocità costante si percorre proprio una clotoide. Le ferrovie e le autostrade la usano per raccordare rettilinei e curve dal secolo scorso, e nel 1976 l'ingegnere Werner Stengel la portò nelle montagne russe: da allora i giri della morte hanno la forma di una goccia.
+@ At the end of the nineteenth century some roller coasters had a perfectly circular loop. On entering the circle from the flat track the curvature went in an instant from zero to $\tfrac1R$: the push came like a blow, strongest at the very bottom, where the car is fastest. Several passengers hurt their necks, and the circle was abandoned. The solution is a curve that Euler had already studied, the **clothoid**, in which the curvature grows in proportion to the road covered: $\kappa=s/A^2$. Turning the steering wheel at a constant rate we travel precisely along a clothoid. Railways and motorways have used it to join straights and bends since the last century, and in 1976 the engineer Werner Stengel brought it to roller coasters: since then loops have been shaped like a teardrop.
+:::
+
+# dimostrazione
+**La lunghezza è il limite delle spezzate.** Si divide $[a,b]$ in intervalli lunghi $h$ e si uniscono i punti corrispondenti. Per il teorema del valor medio, applicato a ciascuna coordinata, un tratto è lungo
+@ **Length is the limit of the broken lines.** Divide $[a,b]$ into intervals of length $h$ and join the corresponding points. By the mean value theorem, applied to each coordinate, a segment has length
+$$\sqrt{\Delta x^2+\Delta y^2}=h\sqrt{x'(\xi)^2+y'(\eta)^2},$$
+con $\xi$ e $\eta$ dentro l'intervallo. Se le derivate sono continue, per $h$ piccolo i due valori differiscono poco da quelli in un unico punto, in modo uniforme. La somma è allora una somma di Riemann di $|\mathbf r'|$ più un errore che svanisce. $\square$
+@ with $\xi$ and $\eta$ inside the interval. If the derivatives are continuous, for small $h$ the two values differ little from those at a single point, uniformly. The sum is then a Riemann sum of $|\mathbf r'|$ plus an error that vanishes. $\square$
+**La lunghezza è della strada.** Se si percorre la stessa curva con un altro orologio, $t=\theta(\tau)$ con $\theta'>0$, la rapidità diventa $|\mathbf r'|\,\theta'$, e la sostituzione negli integrali dà la stessa $L$. $\square$
+@ **The length belongs to the road.** If the same curve is travelled with another clock, $t=\theta(\tau)$ with $\theta'>0$, the speed becomes $|\mathbf r'|\,\theta'$, and substitution in the integrals gives the same $L$. $\square$
+**La formula della curvatura.** L'angolo della tangente è $\varphi=\arctan\tfrac{y'}{x'}$, e $\varphi'=\tfrac{x'y''-y'x''}{x'^2+y'^2}$. Dividendo per la rapidità, $\tfrac{d\varphi}{ds}$ è la formula data. Un cerchio $(R\cos t,R\sin t)$ dà $\tfrac{R^2}{R^3}=\tfrac1R$. $\square$
+@ **The formula for the curvature.** The angle of the tangent is $\varphi=\arctan\tfrac{y'}{x'}$, and $\varphi'=\tfrac{x'y''-y'x''}{x'^2+y'^2}$. Dividing by the speed, $\tfrac{d\varphi}{ds}$ is the given formula. A circle $(R\cos t,R\sin t)$ gives $\tfrac{R^2}{R^3}=\tfrac1R$. $\square$
+
+# esempi
+::: esempio Il corrimano di una scala a chiocciola ¦ The handrail of a spiral staircase
+Il corrimano ha raggio $1$ m e sale di $3$ m a ogni giro. Quanto è lungo un giro?
+@ The handrail has radius $1$ m and rises $3$ m at every turn. How long is one turn?
+**La curva.** $\mathbf r(t)=\left(\cos t,\;\sin t,\;\tfrac{3t}{2\pi}\right)$, con $0\le t\le2\pi$.
+@ **The curve.** $\mathbf r(t)=\left(\cos t,\;\sin t,\;\tfrac{3t}{2\pi}\right)$, with $0\le t\le2\pi$.
+**La rapidità.** $\sqrt{\sin^2t+\cos^2t+\tfrac9{4\pi^2}}$: costante.
+@ **The speed.** $\sqrt{\sin^2t+\cos^2t+\tfrac9{4\pi^2}}$: constant.
+**La lunghezza.** $\sqrt{4\pi^2+9}=6{,}96$ m. È l'ipotenusa di un triangolo con cateti $2\pi$ e $3$: srotolando il cilindro l'elica diventa una retta.
+@ **The length.** $\sqrt{4\pi^2+9}=6.96$ m. It is the hypotenuse of a triangle with legs $2\pi$ and $3$: unrolling the cylinder the helix becomes a line.
+:::
+::: esempio La spinta nella curva ¦ The push in the bend
+A $90$ km/h, cioè $25$ m/s, si percorre una curva di raggio $125$ m. Quale accelerazione laterale si sente? E a $45$ km/h?
+@ At $90$ km/h, that is $25$ m/s, we take a bend of radius $125$ m. What sideways acceleration is felt? And at $45$ km/h?
+**Il conto.** $\tfrac{25^2}{125}=5$ m/s², circa metà della gravità: vicino al limite di aderenza sul bagnato.
+@ **The calculation.** $\tfrac{25^2}{125}=5$ m/s², about half of gravity: close to the limit of grip on a wet road.
+**A metà velocità.** Un quarto, $1{,}25$ m/s². La rapidità conta al quadrato, il raggio alla prima potenza.
+@ **At half the speed.** A quarter, $1.25$ m/s². The speed counts squared, the radius to the first power.
+:::
+Il programma misura la lunghezza dell'ellisse con spezzate sempre più fitte. Un'espressione elementare per quel numero non esiste.
+@ The program measures the length of the ellipse with ever finer broken lines. No elementary expression for that number exists.
+```python Il contorno di un'ellisse ¦ The outline of an ellipse
+from math import cos, dist, pi, sin
+
+def ⟦contorno¦outline⟧(n):
+    ⟦punti¦points⟧ = [(2 * cos(2 * pi * k / n), sin(2 * pi * k / n)) for k in range(n + 1)]
+    return sum(dist(p, q) for p, q in zip(⟦punti¦points⟧, ⟦punti¦points⟧[1:]))
+
+⟦quasi¦almost⟧ = ⟦contorno¦outline⟧(100_000)
+for n in (4, 8, 16, 32, 64, 128):
+    print(f"{n:4} ⟦lati¦sides⟧  {⟦contorno¦outline⟧(n):.5f}  ⟦mancano¦missing⟧ {⟦quasi¦almost⟧ - ⟦contorno¦outline⟧(n):.5f}")
+print(f"100000 ⟦lati¦sides⟧  {⟦quasi¦almost⟧:.5f}")
+>>> uscita
+⟦   4 lati  8.94427  mancano 0.74418¦   4 sides  8.94427  missing 0.74418⟧
+⟦   8 lati  9.44982  mancano 0.23863¦   8 sides  9.44982  missing 0.23863⟧
+⟦  16 lati  9.62635  mancano 0.06210¦  16 sides  9.62635  missing 0.06210⟧
+⟦  32 lati  9.67289  mancano 0.01556¦  32 sides  9.67289  missing 0.01556⟧
+⟦  64 lati  9.68456  mancano 0.00389¦  64 sides  9.68456  missing 0.00389⟧
+⟦ 128 lati  9.68748  mancano 0.00097¦ 128 sides  9.68748  missing 0.00097⟧
+⟦100000 lati  9.68845¦100000 sides  9.68845⟧
+```
+A ogni raddoppio ciò che manca si divide per quattro. Le spezzate restano sempre più corte della curva: ogni lato è la strada più breve fra i suoi estremi. Con centoventotto lati l'errore è già sotto il millesimo.
+@ At every doubling what is missing is divided by four. The broken lines always stay shorter than the curve: every side is the shortest road between its end points. With a hundred and twenty-eight sides the error is already below one thousandth.
+
+# errori
+::: errore Confondere la curva con il suo grafico ¦ Confusing the curve with its graph
+$\mathbf r(t)=(\cos t,\sin t)$ è un cerchio, e i grafici di $\cos t$ e $\sin t$ sono onde. Le due funzioni dicono **dove** si è all'istante $t$; il tempo nel disegno della strada manca.
+@ $\mathbf r(t)=(\cos t,\sin t)$ is a circle, and the graphs of $\cos t$ and $\sin t$ are waves. The two functions say **where** we are at instant $t$; time is missing from the drawing of the road.
+:::
+::: errore Usare la derivata seconda come curvatura ¦ Using the second derivative as curvature
+Per $y=x^2$ la derivata seconda è $2$ ovunque, e la parabola si raddrizza salendo: in $x=1$ la curvatura è $\tfrac2{5^{3/2}}=0{,}18$. Il denominatore conta.
+@ For $y=x^2$ the second derivative is $2$ everywhere, and the parabola straightens as it rises: at $x=1$ the curvature is $\tfrac2{5^{3/2}}=0.18$. The denominator counts.
+:::
+::: errore Credere che a rapidità costante l'accelerazione sia zero ¦ Believing that at constant speed the acceleration is zero
+Cambia la direzione della velocità, quindi la velocità. L'accelerazione è perpendicolare alla strada, ed è ciò che si sente in curva.
+@ The direction of the velocity changes, hence the velocity. The acceleration is perpendicular to the road, and it is what is felt in a bend.
+:::
+
+# esercizi
+::: esercizio Una lunghezza che si lascia calcolare ¦ A length that can be calculated [base]
+Trova la lunghezza di $\mathbf r(t)=\left(t,\;\tfrac23t^{3/2}\right)$ per $0\le t\le3$.
+@ Find the length of $\mathbf r(t)=\left(t,\;\tfrac23t^{3/2}\right)$ for $0\le t\le3$.
+>>> soluzione
+**La rapidità.** $\mathbf r'=(1,\sqrt t)$, quindi $\sqrt{1+t}$.
+@ **The speed.** $\mathbf r'=(1,\sqrt t)$, hence $\sqrt{1+t}$.
+---
+**L'integrale.** $\tfrac23(1+t)^{3/2}\Big|_0^3=\tfrac23(8-1)=\tfrac{14}3=4{,}67$.
+@ **The integral.** $\tfrac23(1+t)^{3/2}\Big|_0^3=\tfrac23(8-1)=\tfrac{14}3=4.67$.
+---
+**Il controllo.** La distanza in linea d'aria è $\sqrt{9+12}=4{,}58$: un po' meno, come deve.
+@ **The check.** The straight-line distance is $\sqrt{9+12}=4.58$: a little less, as it must be.
+:::
+::: esercizio Velocità e accelerazione ¦ Velocity and acceleration [base]
+Per $\mathbf r(t)=(3\cos2t,\;3\sin2t)$ trova rapidità, modulo dell'accelerazione e raggio. Verifica che $|\mathbf a|=\tfrac{|\mathbf v|^2}R$.
+@ For $\mathbf r(t)=(3\cos2t,\;3\sin2t)$ find the speed, the length of the acceleration and the radius. Check that $|\mathbf a|=\tfrac{|\mathbf v|^2}R$.
+>>> soluzione
+**Le derivate.** $\mathbf r'=6(-\sin2t,\cos2t)$, $\mathbf r''=-12(\cos2t,\sin2t)$: moduli $6$ e $12$.
+@ **The derivatives.** $\mathbf r'=6(-\sin2t,\cos2t)$, $\mathbf r''=-12(\cos2t,\sin2t)$: lengths $6$ and $12$.
+---
+**La verifica.** $R=3$ e $\tfrac{36}3=12$. L'accelerazione punta al centro.
+@ **The check.** $R=3$ and $\tfrac{36}3=12$. The acceleration points to the centre.
+:::
+::: esercizio Le curvature di un'ellisse ¦ The curvatures of an ellipse [medio]
+Per $\mathbf r=(a\cos t,b\sin t)$ calcola $\kappa(t)$, e i valori ai quattro vertici con $a=2$, $b=1$.
+@ For $\mathbf r=(a\cos t,b\sin t)$ calculate $\kappa(t)$, and the values at the four vertices with $a=2$, $b=1$.
+>>> soluzione
+**Il numeratore.** $x'y''-y'x''=ab\sin^2t+ab\cos^2t=ab$.
+@ **The numerator.** $x'y''-y'x''=ab\sin^2t+ab\cos^2t=ab$.
+---
+**La formula.** $\kappa=\dfrac{ab}{(a^2\sin^2t+b^2\cos^2t)^{3/2}}$.
+@ **The formula.** $\kappa=\dfrac{ab}{(a^2\sin^2t+b^2\cos^2t)^{3/2}}$.
+---
+**I vertici.** In $(\pm2,0)$: $\tfrac a{b^2}=2$. In $(0,\pm1)$: $\tfrac b{a^2}=0{,}25$. Con $a=b$ si ritrova $\tfrac1a$.
+@ **The vertices.** At $(\pm2,0)$: $\tfrac a{b^2}=2$. At $(0,\pm1)$: $\tfrac b{a^2}=0.25$. With $a=b$ we recover $\tfrac1a$.
+:::
+::: esercizio La velocità sicura ¦ The safe speed [medio]
+Una strada segue la parabola $y=\tfrac{x^2}{200}$, in metri. Si vuole un'accelerazione laterale di al massimo $4$ m/s². A quale velocità si può passare per il vertice?
+@ A road follows the parabola $y=\tfrac{x^2}{200}$, in metres. We want a sideways acceleration of at most $4$ m/s². At what speed can we pass through the vertex?
+>>> soluzione
+**La curvatura.** Nel vertice $f'=0$, quindi $\kappa=f''=\tfrac1{100}$ e $R=100$ m.
+@ **The curvature.** At the vertex $f'=0$, hence $\kappa=f''=\tfrac1{100}$ and $R=100$ m.
+---
+**La velocità.** $v^2=4\cdot100$: $20$ m/s, cioè $72$ km/h.
+@ **The speed.** $v^2=4\cdot100$: $20$ m/s, that is $72$ km/h.
+---
+**Il resto della strada.** Lontano dal vertice la parabola si raddrizza, e la velocità ammessa cresce: il vertice è il punto più severo.
+@ **The rest of the road.** Away from the vertex the parabola straightens, and the allowed speed grows: the vertex is the most severe point.
+:::
+::: esercizio La strada di un punto sulla ruota ¦ The road of a point on the wheel [avanzato]
+Un punto sul bordo di una ruota di raggio $1$ percorre la cicloide $\mathbf r=(t-\sin t,\;1-\cos t)$. Trova la rapidità, la lunghezza di un arco completo e che cosa accade in $t=0$.
+@ A point on the rim of a wheel of radius $1$ travels along the cycloid $\mathbf r=(t-\sin t,\;1-\cos t)$. Find the speed, the length of a complete arch and what happens at $t=0$.
+>>> soluzione
+**La rapidità.** $\sqrt{(1-\cos t)^2+\sin^2t}=\sqrt{2-2\cos t}=2\sin\tfrac t2$.
+@ **The speed.** $\sqrt{(1-\cos t)^2+\sin^2t}=\sqrt{2-2\cos t}=2\sin\tfrac t2$.
+---
+**La lunghezza.** $\int_0^{2\pi}2\sin\tfrac t2\,dt=8$: quattro diametri esatti, senza $\pi$. In cima la rapidità è $2$, il doppio di quella dell'asse.
+@ **The length.** $\int_0^{2\pi}2\sin\tfrac t2\,dt=8$: exactly four diameters, without $\pi$. At the top the speed is $2$, twice that of the axle.
+---
+**A terra.** Per $t=0$ la velocità è zero e la curva ha una cuspide. Con Taylor, $x\approx\tfrac{t^3}6$ e $y\approx\tfrac{t^2}2$: il punto scende e risale in verticale.
+@ **On the ground.** At $t=0$ the velocity is zero and the curve has a cusp. With Taylor, $x\approx\tfrac{t^3}6$ and $y\approx\tfrac{t^2}2$: the point comes down and goes up again vertically.
+:::
+
+# domande
+::: domanda Stessa strada, doppia velocità ¦ Same road, twice the speed
+Si ripercorre una strada con rapidità doppia in ogni punto. Che cosa resta uguale?
+@ A road is travelled again at twice the speed at every point. What stays the same?
+( ) L'accelerazione laterale. | Si moltiplica per quattro.
+@ The sideways acceleration. | It is multiplied by four.
+(x) Lunghezza e curvatura. | Appartengono alla strada, comunque la si percorra.
+@ Length and curvature. | They belong to the road, however it is travelled.
+( ) Il vettore velocità. | Ha la stessa direzione e modulo doppio.
+@ The velocity vector. | It has the same direction and twice the length.
+:::
+::: domanda Una mappa ingrandita ¦ An enlarged map
+Si ingrandisce di dieci volte il disegno di una curva. La curvatura nei punti corrispondenti:
+@ The drawing of a curve is enlarged ten times. The curvature at corresponding points:
+( ) Resta la stessa, perché la forma è la stessa. | Gli angoli restano, la strada per compierli si allunga.
+@ Stays the same, because the shape is the same. | The angles stay, the road needed to make them gets longer.
+( ) Si moltiplica per dieci. | È il raggio a moltiplicarsi per dieci.
+@ Is multiplied by ten. | It is the radius that is multiplied by ten.
+(x) Si divide per dieci. | È l'inverso di una lunghezza.
+@ Is divided by ten. | It is the inverse of a length.
+:::
+::: domanda Accelerazione di traverso ¦ Acceleration across
+In un certo tratto l'accelerazione è sempre perpendicolare alla velocità. Allora:
+@ Along a certain stretch the acceleration is always perpendicular to the velocity. Then:
+(x) La rapidità è costante. | La derivata di $|\mathbf v|^2$ è $2\,\mathbf v\cdot\mathbf a=0$.
+@ The speed is constant. | The derivative of $|\mathbf v|^2$ is $2\,\mathbf v\cdot\mathbf a=0$.
+( ) La strada è diritta. | È vero il contrario: la direzione cambia di continuo.
+@ The road is straight. | The opposite is true: the direction changes all the time.
+( ) La strada è un cerchio. | Serve anche che il modulo dell'accelerazione sia costante.
+@ The road is a circle. | The length of the acceleration must be constant too.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Una curva si descrive percorrendola: $\mathbf r(t)$ dà il punto, $\mathbf r'(t)$ la velocità tangente.
+@ A curve is described by travelling along it: $\mathbf r(t)$ gives the point, $\mathbf r'(t)$ the tangent velocity.
+- La lunghezza è l'integrale della rapidità, e dipende soltanto dalla strada.
+@ Length is the integral of the speed, and depends only on the road.
+- La curvatura è l'inverso del raggio del cerchio che segue meglio la curva.
+@ Curvature is the inverse of the radius of the circle that best follows the curve.
+- L'accelerazione si divide in una parte lungo la strada e una di traverso, $\tfrac{v^2}R$.
+@ Acceleration splits into a part along the road and one across it, $\tfrac{v^2}R$.
+:::
+**Prima di questa lezione**: [Un piano che tocca la superficie](unit:funzioni-di-piu-variabili-2).
+@ **Before this lesson**: [A plane touching the surface](unit:funzioni-di-piu-variabili-2).
+**Dopo questa lezione**: [Superfici e frecce](unit:curve-superfici-e-campi-2).
+@ **After this lesson**: [Surfaces and arrows](unit:curve-superfici-e-campi-2).
+**Per approfondire**: M. do Carmo, *Differential Geometry of Curves and Surfaces*, il capitolo 1; M. Bramanti, C. D. Pagani e S. Salsa, *Analisi matematica 2*.
+@ **Further reading**: M. do Carmo, *Differential Geometry of Curves and Surfaces*, chapter 1; M. Bramanti, C. D. Pagani and S. Salsa, *Analisi matematica 2*.

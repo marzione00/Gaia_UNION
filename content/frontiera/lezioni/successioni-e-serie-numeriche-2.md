@@ -154,9 +154,9 @@ for nome, (a, L) in successioni.items():
         righe.append(n)
     print(f"{nome:13} N = {righe}")
 >>> uscita
-(1 + 1/n)^n   N = [13, 135, 1359]
-1 / 2^n       N = [4, 7, 10]
-(2n+1)/(n+3)  N = [48, 498, 4997]
+(1 + 1/n)^n   N = [4, 45, 453]
+1 / 2^n       N = [2, 6, 9]
+(2n+1)/(n+3)  N = [14, 164, 1664]
 ```
 
 Queste tre successioni si avvicinano sempre di più, quindi il primo indice buono vale per tutti i seguenti. Con una successione che oscilla la ricerca andrebbe fatta partendo dal fondo.

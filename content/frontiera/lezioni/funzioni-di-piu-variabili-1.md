@@ -42,7 +42,7 @@ La pendenza lungo $(4,-3)$ è proporzionale a $3\cdot4+4\cdot(-3)=0$. È la dire
 :::
 
 ::: laboratorio livelli
-{"vista":"gradiente","f":"x^2/2+y^2","x":[-3,3],"x0":1.5,"y0":1,"angolo":0,"scelte":[{"nome":"⟦conca¦bowl⟧","f":"x^2/2+y^2","x":[-3,3],"x0":1.5,"y0":1,"angolo":0},{"nome":"⟦sella¦saddle⟧","f":"x^2-y^2","x":[-3,3],"x0":1.5,"y0":1,"angolo":0},{"nome":"⟦due cime¦two peaks⟧","f":"2*exp(-(x-1)^2-y^2)+3*exp(-(x+1)^2-y^2)","x":[-3,3],"x0":0.3,"y0":0.8,"angolo":0},{"nome":"⟦piano inclinato¦inclined plane⟧","f":"x+2*y","x":[-3,3],"x0":0,"y0":0,"angolo":0}]}
+{"vista":"gradiente","f":"x^2/2+y^2","x":[-3,3],"x0":1.5,"y0":1,"angolo":0,"scelte":[{"nome":"conca","f":"x^2/2+y^2","x":[-3,3],"x0":1.5,"y0":1,"angolo":0},{"nome":"sella","f":"x^2-y^2","x":[-3,3],"x0":1.5,"y0":1,"angolo":0},{"nome":"due cime","f":"2*exp(-(x-1)^2-y^2)+3*exp(-(x+1)^2-y^2)","x":[-3,3],"x0":0.3,"y0":0.8,"angolo":0},{"nome":"piano inclinato","f":"x+2*y","x":[-3,3],"x0":0,"y0":0,"angolo":0}]}
 ---
 La freccia blu è il gradiente, quella arancione la direzione che scegli; sotto c'è il profilo del terreno in quella direzione. Ruota la direzione finché la pendenza è massima: dove punta? E quando è zero? Poi tocca altri punti della mappa e cerca quelli in cui la freccia blu sparisce.
 :::
