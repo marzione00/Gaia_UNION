@@ -73,6 +73,51 @@ const LATO = 420,
     META = LATO / 2,
     gradi = Math.PI / 180;
 
+/** A sinistra il piano con il vettore da ruotare, a destra i numeri e il conto. */
+function impagina({ L, disegno, presa, esito, gira, ripeti, conta, campi, letture }) {
+    L.corpo.append(
+        el(
+            'div',
+            { class: 'lab-figura' },
+            el('div', { class: 'lab-quadro' }, disegno, presa),
+            el(
+                'p',
+                { class: 'lab-legenda' },
+                el('span', { class: 'v' }, 'v'),
+                ' il vettore da ruotare · ',
+                el('span', { class: 'av' }, 'Av'),
+                ' la sua immagine'
+            ),
+            esito,
+            el(
+                'div',
+                { class: 'lab-riga' },
+                pulsante('◂ 10°', () => gira(10), { 'aria-label': 'Ruota v di 10° in senso antiorario' }),
+                pulsante('10° ▸', () => gira(-10), { 'aria-label': 'Ruota v di 10° in senso orario' }),
+                el('span', { class: 'lab-legenda' }, 'Trascina la punta di v, oppure usa le frecce.')
+            ),
+            el('div', { class: 'lab-riga' }, pulsante('Metti v dove sta Av', ripeti), conta)
+        ),
+        el(
+            'div',
+            { class: 'lab-lato' },
+            el(
+                'div',
+                { class: 'lab-matrice', role: 'group', 'aria-label': 'I quattro numeri della matrice' },
+                campi.map(c => c.nodo)
+            ),
+            letture.av,
+            el(
+                'details',
+                { class: 'lab-altro' },
+                el('summary', {}, 'Il conto degli autovalori'),
+                letture.m,
+                letture.pol
+            )
+        )
+    );
+}
+
 export function crea(
     radice,
     {
@@ -298,6 +343,11 @@ export function crea(
             volte = 0;
             conta.textContent = '';
         };
+    const gira = di => {
+        azzera();
+        t += di * gradi;
+        disegna();
+    };
     const mostraScelta = casella('Mostra le direzioni proprie', mostra, x => {
         mostra = x;
         disegna();
@@ -324,63 +374,7 @@ export function crea(
             disegna();
         })
     );
-    L.corpo.append(
-        el(
-            'div',
-            { class: 'lab-figura' },
-            el('div', { class: 'lab-quadro' }, disegno, presa),
-            el(
-                'p',
-                { class: 'lab-legenda' },
-                el('span', { class: 'v' }, 'v'),
-                ' il vettore da ruotare · ',
-                el('span', { class: 'av' }, 'Av'),
-                ' la sua immagine'
-            ),
-            esito,
-            el(
-                'div',
-                { class: 'lab-riga' },
-                pulsante(
-                    '◂ 10°',
-                    () => {
-                        azzera();
-                        t += 10 * gradi;
-                        disegna();
-                    },
-                    { 'aria-label': 'Ruota v di 10° in senso antiorario' }
-                ),
-                pulsante(
-                    '10° ▸',
-                    () => {
-                        azzera();
-                        t -= 10 * gradi;
-                        disegna();
-                    },
-                    { 'aria-label': 'Ruota v di 10° in senso orario' }
-                ),
-                el('span', { class: 'lab-legenda' }, 'Trascina la punta di v, oppure usa le frecce.')
-            ),
-            el('div', { class: 'lab-riga' }, pulsante('Metti v dove sta Av', ripeti), conta)
-        ),
-        el(
-            'div',
-            { class: 'lab-lato' },
-            el(
-                'div',
-                { class: 'lab-matrice', role: 'group', 'aria-label': 'I quattro numeri della matrice' },
-                campi.map(c => c.nodo)
-            ),
-            letture.av,
-            el(
-                'details',
-                { class: 'lab-altro' },
-                el('summary', {}, 'Il conto degli autovalori'),
-                letture.m,
-                letture.pol
-            )
-        )
-    );
+    impagina({ L, disegno, presa, esito, gira, ripeti, conta, campi, letture });
     nuova();
     return {
         chiudi: L.chiudi,

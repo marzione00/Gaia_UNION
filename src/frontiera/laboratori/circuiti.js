@@ -49,6 +49,119 @@ const NOMI = { RX: 'Rx', RY: 'Ry', RZ: 'Rz', SWAP: '×', Sdg: 'S†', Tdg: 'T†
     colore = f => `hsl(${((f / Math.PI) * 180 + 570) % 360} 82% 70%)`;
 const pigreco = a => (faseTeX(a) || numero(a)).replace('\\pi', 'π').replace('-', '−');
 
+/** La tavola delle porte, con l'angolo di quelle che ne hanno uno. */
+function tavolaPorte(tavola, prendi, scegliAngolo) {
+    tavola.append(
+        ...TAVOLA.map(p =>
+            pulsante(NOMI[p] || p, () => prendi(p), {
+                'data-porta': p,
+                'aria-pressed': false,
+                'aria-label': 'Porta ' + p
+            })
+        ),
+        ...['CX', 'CZ', 'CP', 'CCX'].map(p =>
+            pulsante({ CX: 'CNOT', CCX: 'Toffoli' }[p] || p, () => prendi(p), {
+                'data-porta': p,
+                'aria-pressed': false
+            })
+        ),
+        scelta(
+            'Angolo',
+            ANGOLI.map(([k, v]) => [k, pigreco(v)]),
+            'pi/4',
+            scegliAngolo
+        )
+    );
+}
+
+/** Il circuito in alto; sotto le ampiezze, le misure e la sfera di Bloch. */
+function impagina({
+    strumenti,
+    L,
+    modifica,
+    tavola,
+    porta,
+    fili,
+    annulla,
+    svuota,
+    stato,
+    barre,
+    isto,
+    numeroMisure,
+    misuraAncora,
+    scegliColpi,
+    qubitScelto,
+    sfera,
+    diSfera,
+    testo
+}) {
+    const riquadro = (nome, titolo, ...figli) =>
+        strumenti.includes(nome)
+            ? el('div', { class: 'lab-riquadro' }, el('p', { class: 'lab-titoletto' }, titolo), figli)
+            : null;
+    L.corpo.append(
+        el(
+            'div',
+            { class: 'lab-largo' },
+            modifica ? tavola : null,
+            porta,
+            el('div', { class: 'lab-scorre', tabindex: 0, role: 'group', 'aria-label': 'Il circuito' }, fili),
+            modifica
+                ? el(
+                      'div',
+                      { class: 'lab-riga' },
+                      annulla,
+                      svuota,
+                      el('span', { class: 'lab-legenda' }, 'Una porta già posata si toglie toccandola.')
+                  )
+                : null,
+            stato
+        ),
+        el(
+            'div',
+            { class: 'lab-lato' },
+            riquadro(
+                'ampiezze',
+                'Ampiezze',
+                barre,
+                el(
+                    'p',
+                    { class: 'lab-legenda' },
+                    'La lunghezza è il modulo dell’ampiezza, il colore e la lancetta la sua fase, il numero la probabilità.'
+                )
+            ),
+            riquadro(
+                'misure',
+                'Misure',
+                isto,
+                numeroMisure,
+                el(
+                    'div',
+                    { class: 'lab-riga' },
+                    pulsante('Misura ancora', misuraAncora),
+                    scelta(
+                        'Esecuzioni',
+                        [
+                            ['10', '10'],
+                            ['100', '100'],
+                            ['1000', '1000'],
+                            ['10000', '10000']
+                        ],
+                        '1000',
+                        scegliColpi
+                    )
+                )
+            )
+        ),
+        el(
+            'div',
+            { class: 'lab-lato' },
+            riquadro('bloch', 'Sfera di Bloch', qubitScelto, sfera, diSfera),
+            el('details', { class: 'lab-altro' }, el('summary', {}, 'Lo stesso circuito in Qiskit'), testo)
+        )
+    );
+}
+
 export function crea(
     radice,
     {
@@ -388,6 +501,28 @@ export function crea(
         attesa = null;
         nuovo();
     };
+    const misuraAncora = () => {
+            seme++;
+            misurazioni(S[comandi.i]);
+        },
+        scegliColpi = k => {
+            colpi = Number(k);
+            misurazioni(S[comandi.i]);
+        },
+        scegliAngolo = k => {
+            angolo = ANGOLI.find(x => x[0] === k)[1];
+            const p = presa;
+            if (p && CON_ANGOLO.includes(p.replace(/^C+/, ''))) {
+                presa = null;
+                prendi(p);
+            }
+        },
+        scegliCircuito = k => {
+            const [, n, t] = CIRCUITI[k];
+            C = daTesto(n, t);
+            attesa = null;
+            nuovo();
+        };
     const meno = pulsante('−', () => cambia(-1), { 'aria-label': 'Togli un qubit' }),
         piu = pulsante('+', () => cambia(1), { 'aria-label': 'Aggiungi un qubit' }),
         annulla = pulsante('Annulla l’ultima', () => togli(C.porte.length - 1)),
@@ -401,119 +536,36 @@ export function crea(
                 'Circuito',
                 Object.entries(CIRCUITI).map(([k, v]) => [k, v[0]]),
                 porte === null ? esempio : 'vuoto',
-                k => {
-                    const [, n, t] = CIRCUITI[k];
-                    C = daTesto(n, t);
-                    attesa = null;
-                    nuovo();
-                }
+                scegliCircuito
             )
         );
     if (modifica) {
         L.comandi.append(
             el('span', { class: 'lab-campo' }, el('span', {}, 'Qubit'), el('span', { class: 'lab-numero' }, meno, piu))
         );
-        tavola.append(
-            ...TAVOLA.map(p =>
-                pulsante(NOMI[p] || p, () => prendi(p), {
-                    'data-porta': p,
-                    'aria-pressed': false,
-                    'aria-label': 'Porta ' + p
-                })
-            ),
-            ...['CX', 'CZ', 'CP', 'CCX'].map(p =>
-                pulsante({ CX: 'CNOT', CCX: 'Toffoli' }[p] || p, () => prendi(p), {
-                    'data-porta': p,
-                    'aria-pressed': false
-                })
-            ),
-            scelta(
-                'Angolo',
-                ANGOLI.map(([k, v]) => [k, pigreco(v)]),
-                'pi/4',
-                k => {
-                    angolo = ANGOLI.find(x => x[0] === k)[1];
-                    const p = presa;
-                    if (p && CON_ANGOLO.includes(p.replace(/^C+/, ''))) {
-                        presa = null;
-                        prendi(p);
-                    }
-                }
-            )
-        );
+        tavolaPorte(tavola, prendi, scegliAngolo);
     }
     porta.hidden = true;
-    const riquadro = (nome, titolo, ...figli) =>
-        strumenti.includes(nome)
-            ? el('div', { class: 'lab-riquadro' }, el('p', { class: 'lab-titoletto' }, titolo), figli)
-            : null;
-    L.corpo.append(
-        el(
-            'div',
-            { class: 'lab-largo' },
-            modifica ? tavola : null,
-            porta,
-            el('div', { class: 'lab-scorre', tabindex: 0, role: 'group', 'aria-label': 'Il circuito' }, fili),
-            modifica
-                ? el(
-                      'div',
-                      { class: 'lab-riga' },
-                      annulla,
-                      svuota,
-                      el('span', { class: 'lab-legenda' }, 'Una porta già posata si toglie toccandola.')
-                  )
-                : null,
-            stato
-        ),
-        el(
-            'div',
-            { class: 'lab-lato' },
-            riquadro(
-                'ampiezze',
-                'Ampiezze',
-                barre,
-                el(
-                    'p',
-                    { class: 'lab-legenda' },
-                    'La lunghezza è il modulo dell’ampiezza, il colore e la lancetta la sua fase, il numero la probabilità.'
-                )
-            ),
-            riquadro(
-                'misure',
-                'Misure',
-                isto,
-                numeroMisure,
-                el(
-                    'div',
-                    { class: 'lab-riga' },
-                    pulsante('Misura ancora', () => {
-                        seme++;
-                        misurazioni(S[comandi.i]);
-                    }),
-                    scelta(
-                        'Esecuzioni',
-                        [
-                            ['10', '10'],
-                            ['100', '100'],
-                            ['1000', '1000'],
-                            ['10000', '10000']
-                        ],
-                        '1000',
-                        k => {
-                            colpi = Number(k);
-                            misurazioni(S[comandi.i]);
-                        }
-                    )
-                )
-            )
-        ),
-        el(
-            'div',
-            { class: 'lab-lato' },
-            riquadro('bloch', 'Sfera di Bloch', qubitScelto, sfera, diSfera),
-            el('details', { class: 'lab-altro' }, el('summary', {}, 'Lo stesso circuito in Qiskit'), testo)
-        )
-    );
+    impagina({
+        strumenti,
+        L,
+        modifica,
+        tavola,
+        porta,
+        fili,
+        annulla,
+        svuota,
+        stato,
+        barre,
+        isto,
+        numeroMisure,
+        misuraAncora,
+        scegliColpi,
+        qubitScelto,
+        sfera,
+        diSfera,
+        testo
+    });
     L.guida.append(nota, comandi.nodo);
     nuovo();
     return {

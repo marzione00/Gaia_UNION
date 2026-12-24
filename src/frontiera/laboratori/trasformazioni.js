@@ -98,6 +98,153 @@ export function tipoForma(S) {
                 : 'indefinita';
 }
 
+/** I quattro numeri della matrice e il cursore che porta la griglia alla sua posizione finale. */
+function comandiGriglia(lab, esempi) {
+    const { quattro, A, L, quale, copia, scrivi, mostra, corsa, stato, sinistra, uno, destra, cornicetta, f1, esito } =
+        lab;
+    const c = quattro(A, ['a', 'b', 'c', 'd']);
+    if (esempi)
+        L.comandi.append(
+            scelta('Matrice', [['', 'a tua scelta'], ...NOTE.map(([k, n]) => [k, n])], quale(A), k => {
+                const n = NOTE.find(x => x[0] === k);
+                if (n) {
+                    copia(A, n[2]);
+                    scrivi(c, A);
+                    mostra();
+                }
+            })
+        );
+    const q = corsa('Quanto della trasformazione è già avvenuto', 0, 1, 0.01, 1, x => {
+        stato.quanto = x;
+        mostra();
+    });
+    sinistra.append(
+        uno,
+        el('div', { class: 'lab-corsa lab-stretta' }, 'I', q, 'A'),
+        el('p', { class: 'lab-legenda' }, 'Il cursore porta la griglia dalla posizione di partenza a quella finale.')
+    );
+    destra.append(cornicetta(c, 'I quattro numeri della matrice'), f1, esito);
+}
+
+/** Due trasformazioni da scegliere, e i due ordini uno accanto all'altro. */
+function comandiComposizione(lab) {
+    const { copia, mostra, L, quale, A, B, sinistra, uno, f1, destra, due, f2, esito } = lab;
+    const voci = NOTE.map(([k, n]) => [k, n]),
+        cambia = M => k => {
+            copia(M, NOTE.find(x => x[0] === k)[2]);
+            mostra();
+        };
+    L.comandi.append(
+        scelta('Trasformazione A', voci, quale(A), cambia(A)),
+        scelta('Trasformazione B', voci, quale(B), cambia(B))
+    );
+    sinistra.append(el('p', { class: 'lab-titoletto' }, 'Prima A, poi B'), uno, f1);
+    destra.append(el('p', { class: 'lab-titoletto' }, 'Prima B, poi A'), due, f2);
+    L.corpo.append(sinistra, destra, el('div', { class: 'lab-largo' }, esito));
+}
+
+/** I vettori della base e il vettore di cui leggere le coordinate. */
+function comandiBase(lab) {
+    const { v, mostra, sinistra, uno, destra, cornicetta, quattro, A, f1, esito } = lab;
+    const nomi = ['b₁, prima coordinata', 'b₂, prima coordinata', 'b₁, seconda coordinata', 'b₂, seconda coordinata'],
+        w = [0, 1].map(i =>
+            numerico(i ? 'v, seconda coordinata' : 'v, prima coordinata', v[i], {
+                min: -4,
+                max: 4,
+                passo: 0.5,
+                al: x => {
+                    v[i] = x;
+                    mostra();
+                }
+            })
+        );
+    sinistra.append(uno);
+    destra.append(
+        el('p', { class: 'lab-titoletto' }, 'I vettori b₁ e b₂, in colonna'),
+        cornicetta(quattro(A, nomi), 'I due vettori della base, in colonna'),
+        el('p', { class: 'lab-titoletto' }, 'Il vettore v'),
+        el(
+            'div',
+            { class: 'lab-riga' },
+            w.map(c => c.nodo)
+        ),
+        f1,
+        esito
+    );
+}
+
+/** La coppia di vettori da girare finché le immagini diventano perpendicolari. */
+function comandiAssi(lab, angolo) {
+    const { corsa, stato, mostra, sinistra, uno, A, f1, destra, due, f3, cornicetta, quattro, f2, L, esito } = lab;
+    const giro = corsa('Angolo della coppia, in gradi', 0, 90, 1, angolo, x => {
+            stato.t = x * gradi;
+            conto.textContent = x + '°';
+            mostra();
+        }),
+        conto = el('output', { class: 'lab-conto' }, angolo + '°');
+    sinistra.append(
+        el('p', { class: 'lab-titoletto' }, 'Prima: due vettori perpendicolari'),
+        uno,
+        el('div', { class: 'lab-corsa lab-stretta' }, 'θ', giro, conto),
+        el(
+            'div',
+            { class: 'lab-riga' },
+            pulsante('Vai alla coppia giusta', () => {
+                const [x, y] = singolari(A).v[0];
+                stato.t = ((Math.atan2(y, x) % (Math.PI / 2)) + Math.PI / 2) % (Math.PI / 2);
+                giro.value = stato.t / gradi;
+                conto.textContent = numero(stato.t / gradi, 1) + '°';
+                mostra();
+            })
+        ),
+        f1
+    );
+    destra.append(
+        el('p', { class: 'lab-titoletto' }, 'Dopo: le loro immagini'),
+        due,
+        f3,
+        el(
+            'details',
+            { class: 'lab-altro' },
+            el('summary', {}, 'I quattro numeri della matrice'),
+            cornicetta(quattro(A, ['a', 'b', 'c', 'd']), 'I quattro numeri della matrice')
+        ),
+        el('details', { class: 'lab-altro' }, el('summary', {}, 'I valori singolari'), f2)
+    );
+    L.corpo.append(sinistra, destra, el('div', { class: 'lab-largo' }, esito));
+}
+
+/** I tre coefficienti della forma quadratica. */
+function comandiForma(lab) {
+    const { campo, A, sinistra, uno, destra, f1, f2, esito } = lab;
+    const c = [
+        campo(A, 0, 0, 'coefficiente di x²'),
+        campo(A, 0, 1, 'metà del coefficiente di xy'),
+        campo(A, 1, 1, 'coefficiente di y²')
+    ];
+    sinistra.append(
+        uno,
+        el(
+            'p',
+            { class: 'lab-legenda' },
+            el('span', { class: 'lab-su' }, 'valori positivi'),
+            ' · ',
+            el('span', { class: 'lab-giu' }, 'valori negativi'),
+            ' · le rette tratteggiate sono gli assi principali'
+        )
+    );
+    destra.append(
+        ...[
+            ['x²', c[0]],
+            ['xy, metà', c[1]],
+            ['y²', c[2]]
+        ].map(([n, k]) => el('div', { class: 'lab-riga' }, el('span', { class: 'lab-nome' }, n), k.nodo)),
+        f1,
+        f2,
+        esito
+    );
+}
+
 export function crea(
     radice,
     {
@@ -126,8 +273,7 @@ export function crea(
         A = matrice.map(r => r.slice()),
         B = seconda.map(r => r.slice()),
         v = vettore.slice();
-    let quanto = 1,
-        t = angolo * gradi;
+
     const nuovo = classe =>
             sv('svg', { viewBox: `0 0 ${LATO} ${LATO}`, class: 'lab-piano lab-mappa ' + (classe || ''), role: 'img' }),
         uno = nuovo(),
@@ -136,9 +282,11 @@ export function crea(
         f1 = el('div', { class: 'lab-formula' }),
         f3 = el('div', { class: 'lab-formula' }),
         f2 = el('div', { class: 'lab-formula' });
-    let scala = 60;
-    const P = ([x, y]) => [META + x * scala, META - y * scala],
-        R = () => META / scala + 0.5;
+
+    const stato = { quanto: 1, t: angolo * gradi, scala: 60 };
+
+    const P = ([x, y]) => [META + x * stato.scala, META - y * stato.scala],
+        R = () => META / stato.scala + 0.5;
     const linea = (a, b, c) => {
             const [x1, y1] = P(a),
                 [x2, y2] = P(b);
@@ -160,7 +308,7 @@ export function crea(
             });
     const scritta = (q, s, c) => {
             const n = Math.hypot(...q) || 1,
-                [x, y] = P(q.map(z => z + ((z / n) * 20) / scala));
+                [x, y] = P(q.map(z => z + ((z / n) * 20) / stato.scala));
             return sv('text', { x, y: y + 6, class: c }, s);
         },
         punta = (q, c, da = [0, 0]) => freccia(...P(da), ...P(q), { classe: c });
@@ -181,7 +329,7 @@ export function crea(
             return g;
         };
     const stringi = (...misure) => {
-            scala = Math.min(86, (META - 34) / Math.max(1, ...misure));
+            stato.scala = Math.min(86, (META - 34) / Math.max(1, ...misure));
         },
         col = (M, j) => [M[0][j], M[1][j]],
         di = (s, ok = false) => {
@@ -191,7 +339,7 @@ export function crea(
         };
     const DISEGNI = {
         griglia() {
-            const Q = A.map((r, i) => r.map((x, j) => (i === j ? 1 - quanto : 0) + quanto * x)),
+            const Q = A.map((r, i) => r.map((x, j) => (i === j ? 1 - stato.quanto : 0) + stato.quanto * x)),
                 a = col(Q, 0),
                 b = col(Q, 1),
                 d = mat.det(Q),
@@ -299,8 +447,8 @@ export function crea(
         },
         assi() {
             const S = singolari(A),
-                a = [Math.cos(t), Math.sin(t)],
-                b = [-Math.sin(t), Math.cos(t)],
+                a = [Math.cos(stato.t), Math.sin(stato.t)],
+                b = [-Math.sin(stato.t), Math.cos(stato.t)],
                 u = mat.vettore(A, a),
                 w = mat.vettore(A, b),
                 n = Math.hypot(...u) * Math.hypot(...w),
@@ -352,7 +500,7 @@ export function crea(
         forma() {
             const q = ([x, y]) => A[0][0] * x * x + 2 * A[0][1] * x * y + A[1][1] * y * y,
                 E = autovalori2(A),
-                g = ((scala = 56), fondo());
+                g = ((stato.scala = 56), fondo());
             for (const k of [1, 2, 4, 8, -1, -2, -4, -8]) {
                 let tratto = [];
                 const chiudi = () => {
@@ -463,149 +611,48 @@ export function crea(
     const sinistra = el('div', { class: 'lab-figura' }),
         destra = el('div', { class: 'lab-lato' }),
         quale = M => NOTE.find(n => JSON.stringify(n[2]) === JSON.stringify(M))?.[0] || '';
+    // La finestra del laboratorio, la matrice, i riquadri e i comandi che le viste condividono.
+    const lab = {
+        L,
+        A,
+        B,
+        v,
+        stato,
+        sinistra,
+        destra,
+        uno,
+        due,
+        f1,
+        f2,
+        f3,
+        esito,
+        mostra,
+        campo,
+        quattro,
+        cornicetta,
+        scrivi,
+        corsa,
+        copia,
+        quale
+    };
     if (vista === 'griglia') {
-        const c = quattro(A, ['a', 'b', 'c', 'd']);
-        if (esempi)
-            L.comandi.append(
-                scelta('Matrice', [['', 'a tua scelta'], ...NOTE.map(([k, n]) => [k, n])], quale(A), k => {
-                    const n = NOTE.find(x => x[0] === k);
-                    if (n) {
-                        copia(A, n[2]);
-                        scrivi(c, A);
-                        mostra();
-                    }
-                })
-            );
-        const q = corsa('Quanto della trasformazione è già avvenuto', 0, 1, 0.01, 1, x => {
-            quanto = x;
-            mostra();
-        });
-        sinistra.append(
-            uno,
-            el('div', { class: 'lab-corsa lab-stretta' }, 'I', q, 'A'),
-            el(
-                'p',
-                { class: 'lab-legenda' },
-                'Il cursore porta la griglia dalla posizione di partenza a quella finale.'
-            )
-        );
-        destra.append(cornicetta(c, 'I quattro numeri della matrice'), f1, esito);
+        comandiGriglia(lab, esempi);
     } else if (vista === 'composizione') {
-        const voci = NOTE.map(([k, n]) => [k, n]),
-            cambia = M => k => {
-                copia(M, NOTE.find(x => x[0] === k)[2]);
-                mostra();
-            };
-        L.comandi.append(
-            scelta('Trasformazione A', voci, quale(A), cambia(A)),
-            scelta('Trasformazione B', voci, quale(B), cambia(B))
-        );
-        sinistra.append(el('p', { class: 'lab-titoletto' }, 'Prima A, poi B'), uno, f1);
-        destra.append(el('p', { class: 'lab-titoletto' }, 'Prima B, poi A'), due, f2);
-        L.corpo.append(sinistra, destra, el('div', { class: 'lab-largo' }, esito));
+        comandiComposizione(lab);
     } else if (vista === 'base') {
-        const nomi = [
-                'b₁, prima coordinata',
-                'b₂, prima coordinata',
-                'b₁, seconda coordinata',
-                'b₂, seconda coordinata'
-            ],
-            w = [0, 1].map(i =>
-                numerico(i ? 'v, seconda coordinata' : 'v, prima coordinata', v[i], {
-                    min: -4,
-                    max: 4,
-                    passo: 0.5,
-                    al: x => {
-                        v[i] = x;
-                        mostra();
-                    }
-                })
-            );
-        sinistra.append(uno);
-        destra.append(
-            el('p', { class: 'lab-titoletto' }, 'I vettori b₁ e b₂, in colonna'),
-            cornicetta(quattro(A, nomi), 'I due vettori della base, in colonna'),
-            el('p', { class: 'lab-titoletto' }, 'Il vettore v'),
-            el(
-                'div',
-                { class: 'lab-riga' },
-                w.map(c => c.nodo)
-            ),
-            f1,
-            esito
-        );
+        comandiBase(lab);
     } else if (vista === 'assi') {
-        const giro = corsa('Angolo della coppia, in gradi', 0, 90, 1, angolo, x => {
-                t = x * gradi;
-                conto.textContent = x + '°';
-                mostra();
-            }),
-            conto = el('output', { class: 'lab-conto' }, angolo + '°');
-        sinistra.append(
-            el('p', { class: 'lab-titoletto' }, 'Prima: due vettori perpendicolari'),
-            uno,
-            el('div', { class: 'lab-corsa lab-stretta' }, 'θ', giro, conto),
-            el(
-                'div',
-                { class: 'lab-riga' },
-                pulsante('Vai alla coppia giusta', () => {
-                    const [x, y] = singolari(A).v[0];
-                    t = ((Math.atan2(y, x) % (Math.PI / 2)) + Math.PI / 2) % (Math.PI / 2);
-                    giro.value = t / gradi;
-                    conto.textContent = numero(t / gradi, 1) + '°';
-                    mostra();
-                })
-            ),
-            f1
-        );
-        destra.append(
-            el('p', { class: 'lab-titoletto' }, 'Dopo: le loro immagini'),
-            due,
-            f3,
-            el(
-                'details',
-                { class: 'lab-altro' },
-                el('summary', {}, 'I quattro numeri della matrice'),
-                cornicetta(quattro(A, ['a', 'b', 'c', 'd']), 'I quattro numeri della matrice')
-            ),
-            el('details', { class: 'lab-altro' }, el('summary', {}, 'I valori singolari'), f2)
-        );
-        L.corpo.append(sinistra, destra, el('div', { class: 'lab-largo' }, esito));
+        comandiAssi(lab, angolo);
     } else {
-        const c = [
-            campo(A, 0, 0, 'coefficiente di x²'),
-            campo(A, 0, 1, 'metà del coefficiente di xy'),
-            campo(A, 1, 1, 'coefficiente di y²')
-        ];
-        sinistra.append(
-            uno,
-            el(
-                'p',
-                { class: 'lab-legenda' },
-                el('span', { class: 'lab-su' }, 'valori positivi'),
-                ' · ',
-                el('span', { class: 'lab-giu' }, 'valori negativi'),
-                ' · le rette tratteggiate sono gli assi principali'
-            )
-        );
-        destra.append(
-            ...[
-                ['x²', c[0]],
-                ['xy, metà', c[1]],
-                ['y²', c[2]]
-            ].map(([n, k]) => el('div', { class: 'lab-riga' }, el('span', { class: 'lab-nome' }, n), k.nodo)),
-            f1,
-            f2,
-            esito
-        );
+        comandiForma(lab);
     }
     if (!sinistra.isConnected && !L.corpo.childNodes.length) L.corpo.append(sinistra, destra);
     mostra();
     return {
         chiudi: L.chiudi,
-        stato: () => ({ A, B, v, gradi: t / gradi }),
+        stato: () => ({ A, B, v, gradi: stato.t / gradi }),
         ruota: g => {
-            t = g * gradi;
+            stato.t = g * gradi;
             mostra();
         }
     };
