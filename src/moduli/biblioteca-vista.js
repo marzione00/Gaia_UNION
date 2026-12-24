@@ -144,11 +144,7 @@ export class ModuleLibrary {
             ['percorsi', 'Percorsi tematici'],
             ['avanzamento', 'Avanzamento']
         ]
-            .map(
-                ([k, v]) => html`
-                    <button data-scheda="${k}" role="tab" aria-selected="${this.tab === k}">${v}</button>
-                `
-            )
+            .map(([k, v]) => `<button data-scheda="${k}" role="tab" aria-selected="${this.tab === k}">${v}</button>`)
             .join('');
         const body =
             this.tab === 'percorsi'
@@ -294,12 +290,7 @@ export class ModuleLibrary {
             r = this.readCount(e);
         const state = st === 'letto' ? 'Letto ✓' : st === 'iniziato' ? `Sezioni lette: ${r} di ${n}` : 'Da leggere';
         const place = e.place?.type === 'base' ? 'Alla base delle stazioni' : 'Luogo: ' + (e.place?.name || '');
-        const go =
-            this.goTo && e.place
-                ? html`
-                      <button class="moduli-vai" data-vai="${e.key}">Vai al luogo</button>
-                  `
-                : '';
+        const go = this.goTo && e.place ? `<button class="moduli-vai" data-vai="${e.key}">Vai al luogo</button>` : '';
         return html`
             <li class="moduli-voce" data-stato="${st}">
                 <button class="moduli-apri" data-modulo="${e.key}">
@@ -473,11 +464,7 @@ export class ModuleLibrary {
                 <h2>Riprendi da qui</h2>
                 ${
                     recent.length
-                        ? html`
-                              <ul class="moduli-elenco">
-                                  ${recent.map(e => this.card(e)).join('')}
-                              </ul>
-                          `
+                        ? `<ul class="moduli-elenco">${recent.map(e => this.card(e)).join('')}</ul>`
                         : '<p class="biblioteca-nota">I moduli che apri compaiono qui, dal più recente.</p>'
                 }
             </section>
@@ -495,11 +482,7 @@ export class ModuleLibrary {
                 <h2>Pianeti iniziati</h2>
                 ${
                     planets
-                        ? html`
-                              <ul class="moduli-elenco">
-                                  ${planets}
-                              </ul>
-                          `
+                        ? `<ul class="moduli-elenco">${planets}</ul>`
                         : '<p class="biblioteca-nota">Nessun pianeta ancora iniziato.</p>'
                 }
             </section>
@@ -507,11 +490,7 @@ export class ModuleLibrary {
                 <h2>Esercizi da rivedere</h2>
                 ${
                     review
-                        ? html`
-                              <ul class="moduli-elenco">
-                                  ${review}
-                              </ul>
-                          `
+                        ? `<ul class="moduli-elenco">${review}</ul>`
                         : '<p class="biblioteca-nota">Durante la lettura, il pulsante «Da rivedere» sotto un esercizio lo aggiunge a questo elenco.</p>'
                 }
             </section>

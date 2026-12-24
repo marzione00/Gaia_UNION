@@ -298,23 +298,8 @@ const scaled = (o, f) => Object.fromEntries(Object.entries(o).map(([r, v]) => [r
  * `bodies` the slots of the planets ships may visit; `distance(a, b)` the current distance between two
  * places, where a place is { station: i } or { body: slot }. */
 export class Economy {
-    constructor({
-        stations,
-        ships,
-        bodies = [],
-        seed = 1,
-        time = 0,
-        distance,
-        position = null,
-        threats = true,
-        neighbours = ['un sistema vicino']
-    }) {
-        this.rng = seededRandom(seed >>> 0);
-        this.time = time;
-        this.distance = distance;
-        this.position = position;
-        this.bodies = bodies;
-        const R = this.rng;
+    /** Every station with its recipe, its stores and its crew. */
+    openStations(stations, R) {
         this.stations = stations.map((entry, i) => {
             const rec = RECIPES[entry.works || entry.type] || {},
                 crew = !rec.make?.equipaggi;
@@ -340,6 +325,10 @@ export class Economy {
                 missing: []
             };
         });
+    }
+
+    /** The gate imports what the system lacks and exports what it has in excess. */
+    openGate(R) {
         // The gate balances the chains of its system. When the stations make less than one and a half times
         // what they use, it imports the shortfall with a fifth more, and at least a quarter of the use as a
         // reserve; when they make more, it exports the surplus.
@@ -376,6 +365,12 @@ export class Economy {
             // Any cargo without a buyer can still be unloaded at the gate and leave the system.
             for (const r of Object.keys(RESOURCES)) gate.cap[r] ??= 60;
         }
+
+        return gate;
+    }
+
+    /** The ships, enough to carry every good that some station needs. */
+    openFleet(ships, R, time) {
         // Each catalogue ship sails with up to two sister ships of the same model, as chance has it; beyond the
         // six stations of the catalogue every five stations add one or two more sisters to each model.
         this.ships = [];
@@ -411,6 +406,28 @@ export class Economy {
             ...new Set(this.stations.flatMap(st => Object.keys(st.want).filter(r => r !== 'equipaggi')))
         ].filter(r => !carried.has(r));
         if (biggest && needed.length) biggest.cls = { ...biggest.cls, carries: [...biggest.cls.carries, ...needed] };
+    }
+
+    constructor({
+        stations,
+        ships,
+        bodies = [],
+        seed = 1,
+        time = 0,
+        distance,
+        position = null,
+        threats = true,
+        neighbours = ['un sistema vicino']
+    }) {
+        this.rng = seededRandom(seed >>> 0);
+        this.time = time;
+        this.distance = distance;
+        this.position = position;
+        this.bodies = bodies;
+        const R = this.rng;
+        this.openStations(stations, R);
+        const gate = this.openGate(R);
+        this.openFleet(ships, R, time);
         // Growth, launches, convoys and news (1.46.0). The gate no longer imports continuously: its imports
         // arrive with the convoys, in the amount the import rates give for the time since the last one.
         this.news = [];

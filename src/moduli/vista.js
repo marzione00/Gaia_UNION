@@ -140,11 +140,7 @@ export class ModuleView {
         const done = P.moduli.filter(m => m.sezioni?.length && this.readCount(unit, m) >= m.sezioni.length).length,
             hours = P.moduli.reduce((a, m) => a + m.minuti, 0) / 60;
         const chips = [['tutti', 'Tutti'], ...Object.entries(FAMILIES), ...Object.entries(LEVELS)]
-            .map(
-                ([k, v]) => html`
-                    <button data-filtro="${k}" aria-pressed="${this.filter === k}">${escapeHtml(v)}</button>
-                `
-            )
+            .map(([k, v]) => `<button data-filtro="${k}" aria-pressed="${this.filter === k}">${escapeHtml(v)}</button>`)
             .join('');
         const go = this.canGo(unit),
             nota = P.moduli.some(m => avviso(m))
@@ -171,9 +167,7 @@ export class ModuleView {
                     </button>
                     ${
                         go && m.luogo.type !== 'base'
-                            ? html`
-                                  <button class="moduli-vai" data-vai="${key}">Vai al luogo</button>
-                              `
+                            ? `<button class="moduli-vai" data-vai="${key}">Vai al luogo</button>`
                             : ''
                     }
                 </li>
@@ -198,20 +192,8 @@ export class ModuleView {
  <div class="libro-strumenti-mobile"><button data-azione="chiudi">${escapeHtml(this.labels.chiudiBreve)}</button></div>
  <header class="libro-testata"><p class="libro-occhiello">Moduli del pianeta · ${escapeHtml(P.area)}</p><h1>${escapeHtml(P.titolo)}</h1><p class="libro-sottotitolo"${it}>${escapeHtml(P.carta.angolo)}</p>
  <p class="libro-dati">${P.moduli.length} moduli di ${new Set(P.moduli.map(m => m.tipo)).size} tipi · ${P.parole.toLocaleString('it-IT')} parole · circa ${Math.round(hours)} ore · letti ${done} di ${P.moduli.length}</p></header>
- ${
-     nota
-         ? html`
-               <p class="libro-lingua">${escapeHtml(nota)}</p>
-           `
-         : ''
- }
- <div class="moduli-intro"${it}>${P.carta.filo
-     .map(
-         p => html`
-             <p>${escapeHtml(p)}</p>
-         `
-     )
-     .join('')}</div>
+ ${nota ? `<p class="libro-lingua">${escapeHtml(nota)}</p>` : ''}
+ <div class="moduli-intro"${it}>${P.carta.filo.map(p => `<p>${escapeHtml(p)}</p>`).join('')}</div>
  <div class="moduli-filtri" role="group" aria-label="Filtra i moduli per famiglia o livello">${chips}</div>
  ${groups}
  <footer class="libro-piede"><button data-azione="chiudi">${escapeHtml(this.labels.chiudi)}</button>${this.labels.biblioteca ? ` <button data-azione="biblioteca">${escapeHtml(this.labels.biblioteca)}</button>` : ''}</footer>

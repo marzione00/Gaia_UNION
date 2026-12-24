@@ -121,13 +121,9 @@ export class SiteSearch {
         const i = this.shown.push(e) - 1;
         const extra =
             e.go.to === 'module'
-                ? html`
-                      <button class="moduli-vai" data-luogo="${i}">Vai al luogo</button>
-                  `
+                ? `<button class="moduli-vai" data-luogo="${i}">Vai al luogo</button>`
                 : e.go.to === 'unit'
-                  ? html`
-                        <button class="moduli-vai" data-pianeta="${i}">Pianeta</button>
-                    `
+                  ? `<button class="moduli-vai" data-pianeta="${i}">Pianeta</button>`
                   : '';
         return html`
             <li class="moduli-voce">

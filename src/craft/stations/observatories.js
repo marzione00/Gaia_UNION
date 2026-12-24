@@ -154,6 +154,217 @@ export function radiotelescopio(d, st) {
     return assemble(kits);
 }
 
+/** One tube with its shade, its lid and its wings. */
+function tubeTelescope({ d, k, tubeAt, st }) {
+    const r = d.range(1.1, 1.7),
+        L = d.range(6, 8.5),
+        shade0 = d.flag('paraluce', 0.7),
+        lid = d.flag('coperchio', 0.6),
+        four = d.choose('pannelli', ['due', 'quattro']) === 'quattro';
+    k.push([0, -L * 0.45, 0]);
+    tubeAt(r, L);
+    if (shade0) {
+        k.hull();
+        k.cyl(r * 1.06, r * 1.06, L, L + r * 1.4, st.seg(24), { caps: false, start: 0 });
+    }
+    if (lid) {
+        k.push([r, L + (shade0 ? r * 1.4 : 0), 0], [0, 0, -1.1]);
+        k.hull();
+        k.cyl(r * 1.05, r * 1.05, 0, 0.08, st.seg(24));
+        k.pop();
+    }
+    k.dark();
+    k.box([0, -0.6, 0], [r * 1.1, 0.6, r * 1.1], 0.4, 4);
+    for (const a of four ? [0, Math.PI / 2, Math.PI, Math.PI * 1.5] : [0, Math.PI]) {
+        k.push([0, -0.6, 0], [0, a, 0]);
+        k.steel();
+        k.beam([r * 1.1, 0, 0], [r + 1.2, 0, 0], 0.06);
+        k.push([r + 1.2 + (four ? 1.6 : 2.2), 0, 0]);
+        solarWing(k, four ? 3.2 : 4.4, 2.0, [four ? 4 : 6, 3]);
+        k.pop();
+        k.pop();
+    }
+    k.push([0, -1.2, 0]);
+    k.steel();
+    k.cyl(0.08, 0.05, -1.4, 0, 8);
+    k.pop();
+    k.light([0, -2.7, 0], WHITE, 0.1, 1);
+    k.pop();
+}
+
+/** Small telescopes far apart on a truss, which act as a large one. */
+function interferometer(d, k, tubeAt) {
+    const n = d.count('telescopi', 3, 5),
+        L = d.range(7.5, 10),
+        r = d.range(0.5, 0.75),
+        cross = d.choose('disposizione', ['linea', 'croce']) === 'croce',
+        panels = d.flag('pannelli', 0.6);
+    hub(k, d, 1.3, 0.8);
+    for (const a of cross ? [0, Math.PI / 2] : [0]) {
+        k.push([0, 0, 0], [0, a, 0]);
+        k.steel();
+        k.truss([-L, 0, 0], [L, 0, 0], 0.3, 1.0, 0.05);
+        for (let s = 0; s < n; s++) {
+            const x = -L + (s * (2 * L)) / (n - 1),
+                y = Math.abs(x) < 1.5 ? (a ? -1 : 1) : 0.4;
+            if (Math.abs(x) < 1.5 && a) continue;
+            k.push([x, y, 0]);
+            tubeAt(r, r * 4);
+            k.pop();
+            k.push([x, y - 0.6, 0]);
+            k.dark();
+            k.box([0, 0, 0], [r * 1.1, 0.3, r * 1.1], 0.3);
+            k.pop();
+        }
+        for (const s of [-1, 1]) {
+            k.light([s * (L + 0.3), 0, 0], s > 0 ? GREEN : RED, 0.1, 0.8);
+            if (panels) {
+                k.push([s * L * 0.5, -0.4, 0]);
+                k.steel();
+                k.beam([0, 0, 0], [0, -1.3, 0], 0.05);
+                k.push([0, -1.4, 0]);
+                solarWing(k, 3, 1.8, [4, 3]);
+                k.pop();
+                k.pop();
+            }
+        }
+        k.pop();
+    }
+}
+
+/** A mirror of hexagons behind the layers of a sun shield. */
+function segmentedMirror({ d, k, gold, st }) {
+    const rings = d.count('corone di specchi', 1, 2),
+        shield = d.choose('schermo', ['rombo', 'disco', 'esagono']),
+        layers = d.count('strati', 3, 5),
+        cell = rings === 1 ? 1.05 : 0.75;
+    const tiles = [[0, 0]];
+    for (let q = -rings; q <= rings; q++)
+        for (let p = -rings; p <= rings; p++) {
+            const s = -q - p;
+            if ((q || p) && Math.max(Math.abs(q), Math.abs(p), Math.abs(s)) <= rings) tiles.push([q, p]);
+        }
+    k.push([0, 1.8, 0], [-0.35, 0, 0]);
+    for (const [q, p] of tiles) {
+        if (!q && !p) continue;
+        const x = cell * 1.5 * q,
+            z = cell * Math.sqrt(3) * (p + q / 2),
+            y = 0.06 * (x * x + z * z);
+        k.paint(gold, 0.95, 0.15, 0.05);
+        k.push([x, y, z]);
+        k.cyl(cell * 0.97, cell * 0.97, -0.05, 0.05, 6);
+        k.pop();
+    }
+    k.dark();
+    k.cyl(0.5, 0.5, -0.4, 0.1, 12);
+    const span = cell * (rings * 2 + 1) * 1.1;
+    around(
+        3,
+        a => {
+            k.steel();
+            k.beam([Math.cos(a) * span * 0.45, 0.2, Math.sin(a) * span * 0.45], [0, span * 0.8, 0], 0.05);
+        },
+        Math.PI / 2
+    );
+    k.dark();
+    k.cyl(0.35, 0.35, span * 0.78, span * 0.84, 12);
+    k.light([0, span * 0.86, 0], RED, 0.08, 1);
+    k.pop();
+    k.steel();
+    k.cyl(0.3, 0.3, -1.2, 1.4, 10);
+    for (let l = 0; l < layers; l++) {
+        const s = 4.8 - l * 0.35,
+            y = -1.2 - l * 0.28,
+            film = l % 2 ? SILVER : [0.85, 0.7, 0.75, 1];
+        k.paint(film, 0.8, 0.3);
+        if (shield === 'disco') k.cyl(s * 0.8, s * 0.8, y - 0.015, y + 0.015, st.seg(32));
+        else
+            k.extrude(
+                shield === 'rombo'
+                    ? [
+                          [s, 0],
+                          [0, s * 0.55],
+                          [-s, 0],
+                          [0, -s * 0.55]
+                      ]
+                    : Array.from({ length: 6 }, (_, i) => [
+                          Math.cos((i / 6) * TAU) * s * 0.8,
+                          Math.sin((i / 6) * TAU) * s * 0.62
+                      ]),
+                y - 0.015,
+                y + 0.015
+            );
+    }
+    k.dark();
+    k.box([0, -3.0, 0], [1.1, 0.5, 1.1], 0.4, 4);
+    k.push([0, -3.0, 1.1], [0, Math.PI / 2, 0]);
+    dockPort(k, 2);
+    k.pop();
+    for (const s of [1, -1]) k.light([s * 4.9, -1.2, 0], s > 0 ? GREEN : RED, 0.1, 0.8);
+}
+
+/** A telescope and, far in front of it, the flower that hides the star. */
+function starShade(d, k, tubeAt) {
+    const r = d.range(0.8, 1.1),
+        dist = d.range(7.5, 9.5),
+        petals = d.choose('petali', [8, 10, 12, 16]),
+        Rs = d.range(3.2, 4.2),
+        twin = d.flag('due telescopi', 0.5),
+        boom = d.choose('braccio', ['traliccio', 'tiranti']);
+    k.push([0, -4, 0]);
+    for (const x of twin ? [-r * 1.15, r * 1.15] : [0]) {
+        k.push([x, 0, 0]);
+        tubeAt(r * (twin ? 0.8 : 1), 3.4);
+        k.pop();
+    }
+    k.dark();
+    k.box([0, -0.5, 0], [r * (twin ? 2.2 : 1.1), 0.5, r * 1.1], 0.4, 4);
+    for (const s of [1, -1]) {
+        k.push([s * (r * (twin ? 2.2 : 1.1) + 1.6), -0.5, 0]);
+        solarWing(k, 3, 1.8, [4, 3]);
+        k.pop();
+    }
+    k.pop();
+    if (boom === 'traliccio') {
+        k.steel();
+        k.truss([0, -0.2, 0], [0, dist - 4.4, 0], 0.25, 1.0, 0.04);
+    } else {
+        k.steel();
+        k.cyl(0.12, 0.12, -0.6, dist - 4.3, 8);
+        around(3, a =>
+            k.beam(
+                [Math.cos(a) * r * 1.3, -0.6, Math.sin(a) * r * 1.3],
+                [Math.cos(a) * Rs * 0.55, dist - 4.25, Math.sin(a) * Rs * 0.55],
+                0.02
+            )
+        );
+    }
+    k.push([0, dist - 4.2, 0]);
+    k.paint([0.1, 0.1, 0.12, 1], 0.6, 0.5);
+    k.cyl(Rs * 0.6, Rs * 0.6, -0.04, 0.04, 32);
+    around(petals, a => {
+        const c = Math.cos(a),
+            s = Math.sin(a),
+            t = [-s, c],
+            w = (Rs * Math.PI) / petals;
+        k.extrude(
+            [
+                [c * Rs * 0.58 + t[0] * w, s * Rs * 0.58 + t[1] * w],
+                [c * Rs, s * Rs],
+                [c * Rs * 0.58 - t[0] * w, s * Rs * 0.58 - t[1] * w]
+            ],
+            -0.03,
+            0.03
+        );
+    });
+    k.accent(0.6);
+    k.torus(Rs * 0.6, 0.06, 48, 4);
+    k.light([Rs, 0, 0], GREEN, 0.1, 0.8);
+    k.light([-Rs, 0, 0], RED, 0.1, 0.8);
+    k.light([0, 0.2, 0], WHITE, 0.12, 1.2);
+    k.pop();
+}
+
 /** Optical telescope: a single tube with sunshade, an interferometer of small tubes, a segmented mirror
  * over a sunshield, or a tube with a distant occulter. */
 export function telescopio(d, st) {
@@ -173,204 +384,13 @@ export function telescopio(d, st) {
         k.cyl(r * 1.02, r * 1.02, L * 0.78, L * 0.8, st.seg(24), { caps: false });
     };
     if (layout === 'tubo') {
-        const r = d.range(1.1, 1.7),
-            L = d.range(6, 8.5),
-            shade0 = d.flag('paraluce', 0.7),
-            lid = d.flag('coperchio', 0.6),
-            four = d.choose('pannelli', ['due', 'quattro']) === 'quattro';
-        k.push([0, -L * 0.45, 0]);
-        tubeAt(r, L);
-        if (shade0) {
-            k.hull();
-            k.cyl(r * 1.06, r * 1.06, L, L + r * 1.4, st.seg(24), { caps: false, start: 0 });
-        }
-        if (lid) {
-            k.push([r, L + (shade0 ? r * 1.4 : 0), 0], [0, 0, -1.1]);
-            k.hull();
-            k.cyl(r * 1.05, r * 1.05, 0, 0.08, st.seg(24));
-            k.pop();
-        }
-        k.dark();
-        k.box([0, -0.6, 0], [r * 1.1, 0.6, r * 1.1], 0.4, 4);
-        for (const a of four ? [0, Math.PI / 2, Math.PI, Math.PI * 1.5] : [0, Math.PI]) {
-            k.push([0, -0.6, 0], [0, a, 0]);
-            k.steel();
-            k.beam([r * 1.1, 0, 0], [r + 1.2, 0, 0], 0.06);
-            k.push([r + 1.2 + (four ? 1.6 : 2.2), 0, 0]);
-            solarWing(k, four ? 3.2 : 4.4, 2.0, [four ? 4 : 6, 3]);
-            k.pop();
-            k.pop();
-        }
-        k.push([0, -1.2, 0]);
-        k.steel();
-        k.cyl(0.08, 0.05, -1.4, 0, 8);
-        k.pop();
-        k.light([0, -2.7, 0], WHITE, 0.1, 1);
-        k.pop();
+        tubeTelescope({ d, k, tubeAt, st });
     } else if (layout === 'interferometro') {
-        const n = d.count('telescopi', 3, 5),
-            L = d.range(7.5, 10),
-            r = d.range(0.5, 0.75),
-            cross = d.choose('disposizione', ['linea', 'croce']) === 'croce',
-            panels = d.flag('pannelli', 0.6);
-        hub(k, d, 1.3, 0.8);
-        for (const a of cross ? [0, Math.PI / 2] : [0]) {
-            k.push([0, 0, 0], [0, a, 0]);
-            k.steel();
-            k.truss([-L, 0, 0], [L, 0, 0], 0.3, 1.0, 0.05);
-            for (let s = 0; s < n; s++) {
-                const x = -L + (s * (2 * L)) / (n - 1),
-                    y = Math.abs(x) < 1.5 ? (a ? -1 : 1) : 0.4;
-                if (Math.abs(x) < 1.5 && a) continue;
-                k.push([x, y, 0]);
-                tubeAt(r, r * 4);
-                k.pop();
-                k.push([x, y - 0.6, 0]);
-                k.dark();
-                k.box([0, 0, 0], [r * 1.1, 0.3, r * 1.1], 0.3);
-                k.pop();
-            }
-            for (const s of [-1, 1]) {
-                k.light([s * (L + 0.3), 0, 0], s > 0 ? GREEN : RED, 0.1, 0.8);
-                if (panels) {
-                    k.push([s * L * 0.5, -0.4, 0]);
-                    k.steel();
-                    k.beam([0, 0, 0], [0, -1.3, 0], 0.05);
-                    k.push([0, -1.4, 0]);
-                    solarWing(k, 3, 1.8, [4, 3]);
-                    k.pop();
-                    k.pop();
-                }
-            }
-            k.pop();
-        }
+        interferometer(d, k, tubeAt);
     } else if (layout === 'specchio') {
-        const rings = d.count('corone di specchi', 1, 2),
-            shield = d.choose('schermo', ['rombo', 'disco', 'esagono']),
-            layers = d.count('strati', 3, 5),
-            cell = rings === 1 ? 1.05 : 0.75;
-        const tiles = [[0, 0]];
-        for (let q = -rings; q <= rings; q++)
-            for (let p = -rings; p <= rings; p++) {
-                const s = -q - p;
-                if ((q || p) && Math.max(Math.abs(q), Math.abs(p), Math.abs(s)) <= rings) tiles.push([q, p]);
-            }
-        k.push([0, 1.8, 0], [-0.35, 0, 0]);
-        for (const [q, p] of tiles) {
-            if (!q && !p) continue;
-            const x = cell * 1.5 * q,
-                z = cell * Math.sqrt(3) * (p + q / 2),
-                y = 0.06 * (x * x + z * z);
-            k.paint(gold, 0.95, 0.15, 0.05);
-            k.push([x, y, z]);
-            k.cyl(cell * 0.97, cell * 0.97, -0.05, 0.05, 6);
-            k.pop();
-        }
-        k.dark();
-        k.cyl(0.5, 0.5, -0.4, 0.1, 12);
-        const span = cell * (rings * 2 + 1) * 1.1;
-        around(
-            3,
-            a => {
-                k.steel();
-                k.beam([Math.cos(a) * span * 0.45, 0.2, Math.sin(a) * span * 0.45], [0, span * 0.8, 0], 0.05);
-            },
-            Math.PI / 2
-        );
-        k.dark();
-        k.cyl(0.35, 0.35, span * 0.78, span * 0.84, 12);
-        k.light([0, span * 0.86, 0], RED, 0.08, 1);
-        k.pop();
-        k.steel();
-        k.cyl(0.3, 0.3, -1.2, 1.4, 10);
-        for (let l = 0; l < layers; l++) {
-            const s = 4.8 - l * 0.35,
-                y = -1.2 - l * 0.28,
-                film = l % 2 ? SILVER : [0.85, 0.7, 0.75, 1];
-            k.paint(film, 0.8, 0.3);
-            if (shield === 'disco') k.cyl(s * 0.8, s * 0.8, y - 0.015, y + 0.015, st.seg(32));
-            else
-                k.extrude(
-                    shield === 'rombo'
-                        ? [
-                              [s, 0],
-                              [0, s * 0.55],
-                              [-s, 0],
-                              [0, -s * 0.55]
-                          ]
-                        : Array.from({ length: 6 }, (_, i) => [
-                              Math.cos((i / 6) * TAU) * s * 0.8,
-                              Math.sin((i / 6) * TAU) * s * 0.62
-                          ]),
-                    y - 0.015,
-                    y + 0.015
-                );
-        }
-        k.dark();
-        k.box([0, -3.0, 0], [1.1, 0.5, 1.1], 0.4, 4);
-        k.push([0, -3.0, 1.1], [0, Math.PI / 2, 0]);
-        dockPort(k, 2);
-        k.pop();
-        for (const s of [1, -1]) k.light([s * 4.9, -1.2, 0], s > 0 ? GREEN : RED, 0.1, 0.8);
+        segmentedMirror({ d, k, gold, st });
     } else {
-        const r = d.range(0.8, 1.1),
-            dist = d.range(7.5, 9.5),
-            petals = d.choose('petali', [8, 10, 12, 16]),
-            Rs = d.range(3.2, 4.2),
-            twin = d.flag('due telescopi', 0.5),
-            boom = d.choose('braccio', ['traliccio', 'tiranti']);
-        k.push([0, -4, 0]);
-        for (const x of twin ? [-r * 1.15, r * 1.15] : [0]) {
-            k.push([x, 0, 0]);
-            tubeAt(r * (twin ? 0.8 : 1), 3.4);
-            k.pop();
-        }
-        k.dark();
-        k.box([0, -0.5, 0], [r * (twin ? 2.2 : 1.1), 0.5, r * 1.1], 0.4, 4);
-        for (const s of [1, -1]) {
-            k.push([s * (r * (twin ? 2.2 : 1.1) + 1.6), -0.5, 0]);
-            solarWing(k, 3, 1.8, [4, 3]);
-            k.pop();
-        }
-        k.pop();
-        if (boom === 'traliccio') {
-            k.steel();
-            k.truss([0, -0.2, 0], [0, dist - 4.4, 0], 0.25, 1.0, 0.04);
-        } else {
-            k.steel();
-            k.cyl(0.12, 0.12, -0.6, dist - 4.3, 8);
-            around(3, a =>
-                k.beam(
-                    [Math.cos(a) * r * 1.3, -0.6, Math.sin(a) * r * 1.3],
-                    [Math.cos(a) * Rs * 0.55, dist - 4.25, Math.sin(a) * Rs * 0.55],
-                    0.02
-                )
-            );
-        }
-        k.push([0, dist - 4.2, 0]);
-        k.paint([0.1, 0.1, 0.12, 1], 0.6, 0.5);
-        k.cyl(Rs * 0.6, Rs * 0.6, -0.04, 0.04, 32);
-        around(petals, a => {
-            const c = Math.cos(a),
-                s = Math.sin(a),
-                t = [-s, c],
-                w = (Rs * Math.PI) / petals;
-            k.extrude(
-                [
-                    [c * Rs * 0.58 + t[0] * w, s * Rs * 0.58 + t[1] * w],
-                    [c * Rs, s * Rs],
-                    [c * Rs * 0.58 - t[0] * w, s * Rs * 0.58 - t[1] * w]
-                ],
-                -0.03,
-                0.03
-            );
-        });
-        k.accent(0.6);
-        k.torus(Rs * 0.6, 0.06, 48, 4);
-        k.light([Rs, 0, 0], GREEN, 0.1, 0.8);
-        k.light([-Rs, 0, 0], RED, 0.1, 0.8);
-        k.light([0, 0.2, 0], WHITE, 0.12, 1.2);
-        k.pop();
+        starShade(d, k, tubeAt);
     }
     return assemble([[k]]);
 }

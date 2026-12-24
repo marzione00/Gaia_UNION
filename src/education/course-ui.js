@@ -608,15 +608,7 @@ export class CourseUI {
                 'lezione',
                 { x, y, w: rect.w - 20, h: by - 8 - y },
                 chiave,
-                () =>
-                    legge +
-                    paragraphs
-                        .map(
-                            t => html`
-                                <p>${escapeHtml(t)}</p>
-                            `
-                        )
-                        .join(''),
+                () => legge + paragraphs.map(t => `<p>${escapeHtml(t)}</p>`).join(''),
                 {
                     classe: 'f-lezione',
                     scala: scale,
@@ -630,14 +622,7 @@ export class CourseUI {
                                       ${escapeHtml(displayText(descriptor(this.id).formula))}
                                   </div>
                               `
-                            : '') +
-                        paragraphs
-                            .map(
-                                t => html`
-                                    <p>${escapeHtml(t)}</p>
-                                `
-                            )
-                            .join('')
+                            : '') + paragraphs.map(t => `<p>${escapeHtml(t)}</p>`).join('')
                 }
             );
             U.button('course-focus', this.focusReading ? 'Riduci' : 'Espandi', x, by, 96, bh, () => {
@@ -944,9 +929,7 @@ export class CourseUI {
                     'formula',
                     { x, y: rect.y + rect.h - 112, w, h: 62 },
                     this.id,
-                    () => html`
-                        <span class="f">$\\displaystyle ${tex}$</span>
-                    `,
+                    () => `<span class="f">$\\displaystyle ${tex}$</span>`,
                     {
                         classe: 'f-formula',
                         scala: this.R.readingScale || 1,

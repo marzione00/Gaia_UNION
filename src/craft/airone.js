@@ -79,26 +79,9 @@ function tower(S, zc, rows, band = null) {
     S.poly(ring(top), V.plate, PLATE, [0, top[0] - 1, zc]);
 }
 
-/** The meshes of the Airone at level of detail `level` (0 near, 1 far): the hull, its three nozzles and the middle
- * of its prow. */
-export function aironeModel(level = 0) {
-    const S = new Facets(),
-        near = level === 0;
-    const topAt = hull(S, FUS, V, { near, lines: LINES, plates: [[-7.5, 1]], axisY: 1.4 });
-    // A dorsal ridge from the stern to the prow, of hull colour.
-    canopy(
-        S,
-        [
-            [-14.4, 0.3, 0],
-            [-12, 0.7, 0.32],
-            [-1, 0.6, 0.3],
-            [8, 0.45, 0.24],
-            [12.8, 0.2, 0]
-        ],
-        topAt,
-        V,
-        { glassFrom: 99 }
-    );
+/** The bridge tower, with its band of windows, and the mast. */
+function bridge(m) {
+    const { topAt, S, near } = m;
     // The bridge tower, with its band of windows, and a mast with a small dish.
     const ty = topAt(0, -4) - 0.1;
     tower(
@@ -131,6 +114,161 @@ export function aironeModel(level = 0) {
         );
         S.gem([0, ty + 3.55, -5.1], 0.07, V.red, LAMP);
     }
+}
+
+/** A sponson along the flank, which ends in an engine. */
+function sponson(m, side) {
+    const { S, near } = m;
+    const x = side * 3.55;
+    // A sponson along the flank, its front cut at a slant, ending in an engine.
+    const SP = [
+        [-1.2, 0.45, 0.35],
+        [-2.6, 0.72, 0.55],
+        [-12.5, 0.72, 0.55]
+    ];
+    S.loft(
+        SP.map(([z, w, h]) => rect8(x, 1.2, z, w, h, Math.min(w, h) * 0.3)),
+        SP.map(r => r[0]),
+        {
+            inside: (k, t) => [x, 1.2, t],
+            paint: (k, z0, z1) => ((z0 + z1) / 2 > -2.6 ? [V.edge, EDGE] : [shade(V.hull, 60 + (k % 3), 0), PAINT])
+        }
+    );
+    S.poly(rect8(x, 1.2, -1.2, 0.45, 0.35, 0.1), V.glow, GLOW, [x, 1.2, -3]);
+    engine(
+        S,
+        x,
+        1.2,
+        [
+            [-12.5, 0.72, 0.55],
+            [-14.4, 0.78, 0.6],
+            [-HALF, 0.74, 0.56]
+        ],
+        V,
+        { inner: [0.56, 0.38], depth: 0.8, metal: -14.8, near }
+    );
+    // Orange marks along the sponson, and radiator fins with glowing edges on its top.
+    if (near) {
+        for (const z of [-5, -8.5])
+            S.poly(
+                [
+                    [x + side * 0.725, 1.0, z - 0.6],
+                    [x + side * 0.725, 1.0, z + 0.6],
+                    [x + side * 0.725, 1.4, z + 0.6],
+                    [x + side * 0.725, 1.4, z - 0.6]
+                ],
+                V.mark,
+                PAINT,
+                [x, 1.2, z]
+            );
+        for (const z of [-6.2, -9.8]) {
+            S.slab(
+                [
+                    [x, 1.76, z - 0.9],
+                    [x, 1.76, z + 0.9],
+                    [x, 2.6, z + 0.5],
+                    [x, 2.6, z - 0.7]
+                ],
+                0.05,
+                V.plate,
+                PLATE
+            );
+            S.box([x - 0.03, 2.58, z - 0.7], [x + 0.03, 2.64, z + 0.5], V.glow, GLOW);
+        }
+    }
+    S.gem([x + side * 0.76, 1.2, -2.8], 0.08, side > 0 ? V.green : V.red, LAMP);
+    // Running lights along the hull.
+    if (near)
+        for (const z of [-11, -6, -1, 4, 9]) {
+            const r = sectionAt(z);
+            S.gem([side * (r + 0.02), 1.4, z], 0.045, V.white, LAMP);
+        }
+}
+
+/** The hangar bay under the belly and the marks on the prow. */
+function hangarBay(m) {
+    const { S, topAt } = m;
+    const y = -0.006,
+        x0 = 1.1,
+        z0 = -9,
+        z1 = -3,
+        w = 0.06,
+        dark = [
+            [-x0, y, z0],
+            [x0, y, z0],
+            [x0, y, z1],
+            [-x0, y, z1]
+        ];
+    S.poly(dark, V.intake, MATTE, [0, 1, (z0 + z1) / 2]);
+    for (const [a, b] of [
+        [
+            [-x0 - w, z0 - w],
+            [x0 + w, z0]
+        ],
+        [
+            [-x0 - w, z1],
+            [x0 + w, z1 + w]
+        ],
+        [
+            [-x0 - w, z0],
+            [-x0, z1]
+        ],
+        [
+            [x0, z0],
+            [x0 + w, z1]
+        ]
+    ])
+        S.poly(
+            [
+                [a[0], y - 0.002, a[1]],
+                [b[0], y - 0.002, a[1]],
+                [b[0], y - 0.002, b[1]],
+                [a[0], y - 0.002, b[1]]
+            ],
+            V.glow,
+            GLOW,
+            [0, 1, z0]
+        );
+    // Orange marks on the prow.
+    for (const side of [1, -1]) {
+        const y2 = topAt(1.0, 13.6) + 0.006;
+        S.poly(
+            [
+                [side * 0.5, y2, 13.2],
+                [side * 1.4, y2 - 0.07, 13.2],
+                [side * 1.4, topAt(1.4, 14) - 0.02, 14],
+                [side * 0.5, topAt(0.5, 14) + 0.006, 14]
+            ],
+            V.mark,
+            PAINT,
+            [0, 0, 13.6]
+        );
+    }
+}
+
+/** The meshes of the Airone at level of detail `level` (0 near, 1 far): the hull, its three nozzles and the middle
+ * of its prow. */
+export function aironeModel(level = 0) {
+    const S = new Facets(),
+        near = level === 0;
+    const topAt = hull(S, FUS, V, { near, lines: LINES, plates: [[-7.5, 1]], axisY: 1.4 });
+    // The faceted solid being built, and what every part of the ship needs.
+    const m = { S, near, topAt };
+    // A dorsal ridge from the stern to the prow, of hull colour.
+    canopy(
+        S,
+        [
+            [-14.4, 0.3, 0],
+            [-12, 0.7, 0.32],
+            [-1, 0.6, 0.3],
+            [8, 0.45, 0.24],
+            [12.8, 0.2, 0]
+        ],
+        topAt,
+        V,
+        { glassFrom: 99 }
+    );
+    bridge(m);
     // The central engine.
     engine(
         S,
@@ -145,70 +283,7 @@ export function aironeModel(level = 0) {
         { inner: [0.86, 0.5], depth: 1.0, metal: -14.7, near }
     );
     for (const side of [1, -1]) {
-        const x = side * 3.55;
-        // A sponson along the flank, its front cut at a slant, ending in an engine.
-        const SP = [
-            [-1.2, 0.45, 0.35],
-            [-2.6, 0.72, 0.55],
-            [-12.5, 0.72, 0.55]
-        ];
-        S.loft(
-            SP.map(([z, w, h]) => rect8(x, 1.2, z, w, h, Math.min(w, h) * 0.3)),
-            SP.map(r => r[0]),
-            {
-                inside: (k, t) => [x, 1.2, t],
-                paint: (k, z0, z1) => ((z0 + z1) / 2 > -2.6 ? [V.edge, EDGE] : [shade(V.hull, 60 + (k % 3), 0), PAINT])
-            }
-        );
-        S.poly(rect8(x, 1.2, -1.2, 0.45, 0.35, 0.1), V.glow, GLOW, [x, 1.2, -3]);
-        engine(
-            S,
-            x,
-            1.2,
-            [
-                [-12.5, 0.72, 0.55],
-                [-14.4, 0.78, 0.6],
-                [-HALF, 0.74, 0.56]
-            ],
-            V,
-            { inner: [0.56, 0.38], depth: 0.8, metal: -14.8, near }
-        );
-        // Orange marks along the sponson, and radiator fins with glowing edges on its top.
-        if (near) {
-            for (const z of [-5, -8.5])
-                S.poly(
-                    [
-                        [x + side * 0.725, 1.0, z - 0.6],
-                        [x + side * 0.725, 1.0, z + 0.6],
-                        [x + side * 0.725, 1.4, z + 0.6],
-                        [x + side * 0.725, 1.4, z - 0.6]
-                    ],
-                    V.mark,
-                    PAINT,
-                    [x, 1.2, z]
-                );
-            for (const z of [-6.2, -9.8]) {
-                S.slab(
-                    [
-                        [x, 1.76, z - 0.9],
-                        [x, 1.76, z + 0.9],
-                        [x, 2.6, z + 0.5],
-                        [x, 2.6, z - 0.7]
-                    ],
-                    0.05,
-                    V.plate,
-                    PLATE
-                );
-                S.box([x - 0.03, 2.58, z - 0.7], [x + 0.03, 2.64, z + 0.5], V.glow, GLOW);
-            }
-        }
-        S.gem([x + side * 0.76, 1.2, -2.8], 0.08, side > 0 ? V.green : V.red, LAMP);
-        // Running lights along the hull.
-        if (near)
-            for (const z of [-11, -6, -1, 4, 9]) {
-                const r = sectionAt(z);
-                S.gem([side * (r + 0.02), 1.4, z], 0.045, V.white, LAMP);
-            }
+        sponson(m, side);
     }
     // Three turrets on the neck, each with two barrels towards the prow.
     if (near)
@@ -220,62 +295,7 @@ export function aironeModel(level = 0) {
         }
     // The hangar bay under the belly: a dark opening framed by lights.
     if (near) {
-        const y = -0.006,
-            x0 = 1.1,
-            z0 = -9,
-            z1 = -3,
-            w = 0.06,
-            dark = [
-                [-x0, y, z0],
-                [x0, y, z0],
-                [x0, y, z1],
-                [-x0, y, z1]
-            ];
-        S.poly(dark, V.intake, MATTE, [0, 1, (z0 + z1) / 2]);
-        for (const [a, b] of [
-            [
-                [-x0 - w, z0 - w],
-                [x0 + w, z0]
-            ],
-            [
-                [-x0 - w, z1],
-                [x0 + w, z1 + w]
-            ],
-            [
-                [-x0 - w, z0],
-                [-x0, z1]
-            ],
-            [
-                [x0, z0],
-                [x0 + w, z1]
-            ]
-        ])
-            S.poly(
-                [
-                    [a[0], y - 0.002, a[1]],
-                    [b[0], y - 0.002, a[1]],
-                    [b[0], y - 0.002, b[1]],
-                    [a[0], y - 0.002, b[1]]
-                ],
-                V.glow,
-                GLOW,
-                [0, 1, z0]
-            );
-        // Orange marks on the prow.
-        for (const side of [1, -1]) {
-            const y2 = topAt(1.0, 13.6) + 0.006;
-            S.poly(
-                [
-                    [side * 0.5, y2, 13.2],
-                    [side * 1.4, y2 - 0.07, 13.2],
-                    [side * 1.4, topAt(1.4, 14) - 0.02, 14],
-                    [side * 0.5, topAt(0.5, 14) + 0.006, 14]
-                ],
-                V.mark,
-                PAINT,
-                [0, 0, 13.6]
-            );
-        }
+        hangarBay(m);
     }
     return {
         mesh: S.mesh(),

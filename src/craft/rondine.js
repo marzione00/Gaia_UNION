@@ -123,13 +123,9 @@ const canTop = z => {
     return topAt(w, z) - 0.03 + h;
 };
 
-/** The meshes of the ship at level of detail `level` (0 near, 1 far): the hull, the points of its two nozzles and the
- * tip of its nose. */
-export function rondineModel(level = 0) {
-    const S = new Facets(),
-        near = level === 0,
-        shade = (c, a, b, span = 0.32) => tint(c, 1 - span / 2 + span * hash(a, b));
-
+/** Fuselage, closed at the stern by a dark plate; a darker plate on the spine. */
+function fuselage(m) {
+    const { S, near, shade } = m;
     // Fuselage, closed at the stern by a dark plate; a darker plate on the spine round the hatch of the cockpit.
     const rings = FUS.map(fusRing),
         plates = [[-4.6, 2.0]];
@@ -163,7 +159,11 @@ export function rondineModel(level = 0) {
         }
     );
     S.poly(rings[0], LIVERY.plate, PLATE, [0, 1.2, -12]);
+}
 
+/** Canopy and dorsal ridge, with the frames of the glass. */
+function canopy(m) {
+    const { S, shade } = m;
     // Canopy and dorsal ridge: an open ring of eight points whose lowest edges sink into the hull.
     const canRing = ([z, w, h]) => {
         const yb = topAt(w, z) - 0.03,
@@ -205,6 +205,177 @@ export function rondineModel(level = 0) {
             }
         }
     );
+}
+
+/** The missile on its rail and the navigation light, at the tip of the wing. */
+function wingTip(m, side, tipX) {
+    const { S, near } = m;
+    // Missile on the wing tip, on a short rail: tail, body, a red band, a dark seeker head.
+    const mx = side * (tipX + 0.22),
+        my = 1.46,
+        MS = [
+            [-12.7, 0.12],
+            [-9.4, 0.12],
+            [-9.1, 0.09],
+            [-8.75, 0]
+        ];
+    S.loft(
+        MS.map(([z, r]) => ringAt(mx, my, z, r)),
+        MS.map(m => m[0]),
+        {
+            cuts: [-10.0, -9.86],
+            inside: (k, t) => [mx, my, t],
+            paint: (k, z0, z1) => {
+                const zm = (z0 + z1) / 2;
+                return zm > -9.4
+                    ? [LIVERY.plate, PLATE]
+                    : zm > -10.0 && zm < -9.86
+                      ? [LIVERY.red, MATTE]
+                      : [LIVERY.mark, PAINT];
+            }
+        }
+    );
+    S.poly(ringAt(mx, my, -12.7, 0.12), LIVERY.plate, PLATE, [mx, my, -12]);
+    if (near) {
+        for (let q = 0; q < 4; q++) {
+            const a = Math.PI / 4 + (q * Math.PI) / 2,
+                c = Math.cos(a),
+                s = Math.sin(a);
+            S.slab(
+                [
+                    [mx + 0.1 * c, my + 0.1 * s, -12.65],
+                    [mx + 0.1 * c, my + 0.1 * s, -12.05],
+                    [mx + 0.3 * c, my + 0.3 * s, -12.3],
+                    [mx + 0.3 * c, my + 0.3 * s, -12.65]
+                ],
+                0.02,
+                LIVERY.plate,
+                PLATE
+            );
+        }
+        S.box(
+            [Math.min(side * (tipX - 0.02), side * (tipX + 0.12)), 1.42, -12.3],
+            [Math.max(side * (tipX - 0.02), side * (tipX + 0.12)), 1.47, -9.9],
+            LIVERY.steel,
+            STEEL
+        );
+    }
+    S.gem([side * tipX, 1.55, -13.2], 0.07, side > 0 ? LIVERY.green : LIVERY.red, LAMP);
+}
+
+/** A fin canted outwards on the rear of the fuselage. */
+function fin(m, side) {
+    const { S, near, shade } = m;
+    // Fins canted outwards on the rear of the fuselage, with a pale tip and a strobe.
+    const cant = 0.32,
+        sx = Math.sin(cant),
+        cy = Math.cos(cant),
+        fx = 2.35,
+        fy = topAt(fx, -12) - 0.25;
+    const FIN = [
+        { o: [fx, fy], le: -8.4, te: -15.3, t: 0.24, p: 0 },
+        { o: [fx + 3.0 * sx, fy + 3.0 * cy], le: -12.6, te: -15.45, t: 0.1, p: 3.0 },
+        { o: [fx + 3.55 * sx, fy + 3.55 * cy], le: -13.4, te: -15.5, t: 0.08, p: 3.55 }
+    ];
+    foil(S, side, FIN, FIN_SEC, [cy, -sx], {
+        cuts: near ? [1.4 - LINE_W, 1.4 + LINE_W] : [],
+        cap: [LIVERY.mark, PAINT],
+        paint: (k, p0, p1) => {
+            const pm = (p0 + p1) / 2;
+            if (k === 0 || k === 6) return [LIVERY.edge, EDGE];
+            if (k === 3) return [LIVERY.belly, BELLY];
+            if (pm > 3.0) return [LIVERY.mark, PAINT];
+            if (near && onLine(p0, p1, [1.4], LINE_W)) return [LIVERY.line, LINE];
+            return [shade(LIVERY.hull, 80 + k, +(pm > 1.4)), PAINT];
+        }
+    });
+    S.gem([side * (fx + 3.6 * sx), fy + 3.6 * cy, -15.3], 0.06, LIVERY.white, LAMP);
+}
+
+/** The intake of the engine on the flank. */
+function intake(m, side) {
+    const { S, shade } = m;
+    // Caret intake under the strake: the swept mouth with a bright lip, a dark duct and the body back into the
+    // fuselage.
+    const ix = x => side * x,
+        mouth = [
+            [ix(1.45), 1.12, 5.1],
+            [ix(2.62), 1.12, 4.35],
+            [ix(2.42), 0.32, 4.55],
+            [ix(1.45), 0.36, 5.3]
+        ],
+        back = [
+            [ix(1.4), 1.1, -3],
+            [ix(2.3), 1.1, -3],
+            [ix(2.2), 0.36, -3],
+            [ix(1.4), 0.38, -3]
+        ];
+    const mc = centroid(mouth);
+    S.loft([mouth, back], [5, -3], {
+        inside: (k, t, G) => [ix(1.9), 0.74, G[2]],
+        paint: k => (k === 1 ? [shade(LIVERY.hull, 90, 0), PAINT] : [LIVERY.belly, BELLY])
+    });
+    const lip = mouth.map(p => mix(p, mc, 0.16)),
+        duct = lip.map(p => [p[0], p[1], p[2] - 1.1]);
+    for (let k = 0; k < 4; k++)
+        S.poly([mouth[k], mouth[(k + 1) % 4], lip[(k + 1) % 4], lip[k]], LIVERY.edge, EDGE, [mc[0], mc[1], mc[2] - 1]);
+    S.loft([lip, duct], [0, 1], { inside: facingAxis(mc[0], mc[1]), paint: () => [LIVERY.intake, MATTE] });
+    S.poly(duct, LIVERY.intake, MATTE, [mc[0], mc[1], mc[2] - 3]);
+}
+
+/** An engine: the housing, the rectangular nozzle, the glowing core, the vanes. */
+function engine(m, side) {
+    const { S, near, shade } = m;
+    // Engine: a housing of bare metal at the stern, a rectangular nozzle with a bright rim, a dark duct, the
+    // glowing core and two vanes.
+    const nx = side * NOZ_X,
+        ny = NOZ_Y,
+        nz = -HALF;
+    const HS = [
+        [-11.5, 0.7, 0.42],
+        [-14.3, 0.84, 0.52],
+        [nz, 0.8, 0.48]
+    ];
+    S.loft(
+        HS.map(([z, w, h]) => rect8(nx, ny, z, w, h, 0.14)),
+        HS.map(h => h[0]),
+        {
+            cuts: near ? [-15.0, -14.94] : [],
+            inside: (k, t) => [nx, ny, t],
+            paint: (k, z0, z1) => {
+                const zm = (z0 + z1) / 2;
+                return zm > -14.55
+                    ? [shade(LIVERY.hull, 95, 0), PAINT]
+                    : zm > -15.0 && zm < -14.94
+                      ? [LIVERY.line, LINE]
+                      : [LIVERY.steel, STEEL];
+            }
+        }
+    );
+    const outer = rect8(nx, ny, nz, 0.8, 0.48, 0.14),
+        inner = rect8(nx, ny, nz, NOZ_IN[0], NOZ_IN[1], 0.1),
+        deep = rect8(nx, ny, -14.85, 0.56, 0.27, 0.08);
+    for (let k = 0; k < 8; k++)
+        S.poly([outer[k], outer[(k + 1) % 8], inner[(k + 1) % 8], inner[k]], LIVERY.edge, EDGE, [nx, ny, nz + 1]);
+    S.loft([inner, deep], [nz, -14.85], { inside: facingAxis(nx, ny), paint: () => [LIVERY.intake, MATTE] });
+    S.poly(deep, LIVERY.core, HOT, [nx, ny, -14]);
+    if (near)
+        for (const dy of [-0.11, 0.11])
+            S.box([nx - 0.58, ny + dy - 0.015, -15.38], [nx + 0.58, ny + dy + 0.015, -15.2], LIVERY.plate, PLATE);
+}
+
+/** The meshes of the ship at level of detail `level` (0 near, 1 far): the hull, the points of its two nozzles and the
+ * tip of its nose. */
+export function rondineModel(level = 0) {
+    const S = new Facets(),
+        near = level === 0,
+        shade = (c, a, b, span = 0.32) => tint(c, 1 - span / 2 + span * hash(a, b));
+    // The faceted solid being built, and what every part of the ship needs.
+    const m = { S, near, shade };
+
+    fuselage(m);
+
+    canopy(m);
     if (near) {
         // Vents that shine on the ridge behind the canopy, and a blade antenna.
         for (const z of [-2.0, -2.6, -3.2]) {
@@ -286,113 +457,11 @@ export function rondineModel(level = 0) {
                 return [shade(LIVERY.belly, 70 + k, panelOf(xm, W_LINES), 0.12), BELLY];
             }
         });
-        // Missile on the wing tip, on a short rail: tail, body, a red band, a dark seeker head.
-        const mx = side * (tipX + 0.22),
-            my = 1.46,
-            MS = [
-                [-12.7, 0.12],
-                [-9.4, 0.12],
-                [-9.1, 0.09],
-                [-8.75, 0]
-            ];
-        S.loft(
-            MS.map(([z, r]) => ringAt(mx, my, z, r)),
-            MS.map(m => m[0]),
-            {
-                cuts: [-10.0, -9.86],
-                inside: (k, t) => [mx, my, t],
-                paint: (k, z0, z1) => {
-                    const zm = (z0 + z1) / 2;
-                    return zm > -9.4
-                        ? [LIVERY.plate, PLATE]
-                        : zm > -10.0 && zm < -9.86
-                          ? [LIVERY.red, MATTE]
-                          : [LIVERY.mark, PAINT];
-                }
-            }
-        );
-        S.poly(ringAt(mx, my, -12.7, 0.12), LIVERY.plate, PLATE, [mx, my, -12]);
-        if (near) {
-            for (let q = 0; q < 4; q++) {
-                const a = Math.PI / 4 + (q * Math.PI) / 2,
-                    c = Math.cos(a),
-                    s = Math.sin(a);
-                S.slab(
-                    [
-                        [mx + 0.1 * c, my + 0.1 * s, -12.65],
-                        [mx + 0.1 * c, my + 0.1 * s, -12.05],
-                        [mx + 0.3 * c, my + 0.3 * s, -12.3],
-                        [mx + 0.3 * c, my + 0.3 * s, -12.65]
-                    ],
-                    0.02,
-                    LIVERY.plate,
-                    PLATE
-                );
-            }
-            S.box(
-                [Math.min(side * (tipX - 0.02), side * (tipX + 0.12)), 1.42, -12.3],
-                [Math.max(side * (tipX - 0.02), side * (tipX + 0.12)), 1.47, -9.9],
-                LIVERY.steel,
-                STEEL
-            );
-        }
-        S.gem([side * tipX, 1.55, -13.2], 0.07, side > 0 ? LIVERY.green : LIVERY.red, LAMP);
+        wingTip(m, side, tipX);
 
-        // Fins canted outwards on the rear of the fuselage, with a pale tip and a strobe.
-        const cant = 0.32,
-            sx = Math.sin(cant),
-            cy = Math.cos(cant),
-            fx = 2.35,
-            fy = topAt(fx, -12) - 0.25;
-        const FIN = [
-            { o: [fx, fy], le: -8.4, te: -15.3, t: 0.24, p: 0 },
-            { o: [fx + 3.0 * sx, fy + 3.0 * cy], le: -12.6, te: -15.45, t: 0.1, p: 3.0 },
-            { o: [fx + 3.55 * sx, fy + 3.55 * cy], le: -13.4, te: -15.5, t: 0.08, p: 3.55 }
-        ];
-        foil(S, side, FIN, FIN_SEC, [cy, -sx], {
-            cuts: near ? [1.4 - LINE_W, 1.4 + LINE_W] : [],
-            cap: [LIVERY.mark, PAINT],
-            paint: (k, p0, p1) => {
-                const pm = (p0 + p1) / 2;
-                if (k === 0 || k === 6) return [LIVERY.edge, EDGE];
-                if (k === 3) return [LIVERY.belly, BELLY];
-                if (pm > 3.0) return [LIVERY.mark, PAINT];
-                if (near && onLine(p0, p1, [1.4], LINE_W)) return [LIVERY.line, LINE];
-                return [shade(LIVERY.hull, 80 + k, +(pm > 1.4)), PAINT];
-            }
-        });
-        S.gem([side * (fx + 3.6 * sx), fy + 3.6 * cy, -15.3], 0.06, LIVERY.white, LAMP);
+        fin(m, side);
 
-        // Caret intake under the strake: the swept mouth with a bright lip, a dark duct and the body back into the
-        // fuselage.
-        const ix = x => side * x,
-            mouth = [
-                [ix(1.45), 1.12, 5.1],
-                [ix(2.62), 1.12, 4.35],
-                [ix(2.42), 0.32, 4.55],
-                [ix(1.45), 0.36, 5.3]
-            ],
-            back = [
-                [ix(1.4), 1.1, -3],
-                [ix(2.3), 1.1, -3],
-                [ix(2.2), 0.36, -3],
-                [ix(1.4), 0.38, -3]
-            ];
-        const mc = centroid(mouth);
-        S.loft([mouth, back], [5, -3], {
-            inside: (k, t, G) => [ix(1.9), 0.74, G[2]],
-            paint: k => (k === 1 ? [shade(LIVERY.hull, 90, 0), PAINT] : [LIVERY.belly, BELLY])
-        });
-        const lip = mouth.map(p => mix(p, mc, 0.16)),
-            duct = lip.map(p => [p[0], p[1], p[2] - 1.1]);
-        for (let k = 0; k < 4; k++)
-            S.poly([mouth[k], mouth[(k + 1) % 4], lip[(k + 1) % 4], lip[k]], LIVERY.edge, EDGE, [
-                mc[0],
-                mc[1],
-                mc[2] - 1
-            ]);
-        S.loft([lip, duct], [0, 1], { inside: facingAxis(mc[0], mc[1]), paint: () => [LIVERY.intake, MATTE] });
-        S.poly(duct, LIVERY.intake, MATTE, [mc[0], mc[1], mc[2] - 3]);
+        intake(m, side);
 
         // Cannon in the root of the strake.
         if (near) {
@@ -409,42 +478,7 @@ export function rondineModel(level = 0) {
             S.poly(ringAt(gx, gy, 11.95, 0.095), LIVERY.intake, MATTE, [gx, gy, 11]);
         }
 
-        // Engine: a housing of bare metal at the stern, a rectangular nozzle with a bright rim, a dark duct, the
-        // glowing core and two vanes.
-        const nx = side * NOZ_X,
-            ny = NOZ_Y,
-            nz = -HALF;
-        const HS = [
-            [-11.5, 0.7, 0.42],
-            [-14.3, 0.84, 0.52],
-            [nz, 0.8, 0.48]
-        ];
-        S.loft(
-            HS.map(([z, w, h]) => rect8(nx, ny, z, w, h, 0.14)),
-            HS.map(h => h[0]),
-            {
-                cuts: near ? [-15.0, -14.94] : [],
-                inside: (k, t) => [nx, ny, t],
-                paint: (k, z0, z1) => {
-                    const zm = (z0 + z1) / 2;
-                    return zm > -14.55
-                        ? [shade(LIVERY.hull, 95, 0), PAINT]
-                        : zm > -15.0 && zm < -14.94
-                          ? [LIVERY.line, LINE]
-                          : [LIVERY.steel, STEEL];
-                }
-            }
-        );
-        const outer = rect8(nx, ny, nz, 0.8, 0.48, 0.14),
-            inner = rect8(nx, ny, nz, NOZ_IN[0], NOZ_IN[1], 0.1),
-            deep = rect8(nx, ny, -14.85, 0.56, 0.27, 0.08);
-        for (let k = 0; k < 8; k++)
-            S.poly([outer[k], outer[(k + 1) % 8], inner[(k + 1) % 8], inner[k]], LIVERY.edge, EDGE, [nx, ny, nz + 1]);
-        S.loft([inner, deep], [nz, -14.85], { inside: facingAxis(nx, ny), paint: () => [LIVERY.intake, MATTE] });
-        S.poly(deep, LIVERY.core, HOT, [nx, ny, -14]);
-        if (near)
-            for (const dy of [-0.11, 0.11])
-                S.box([nx - 0.58, ny + dy - 0.015, -15.38], [nx + 0.58, ny + dy + 0.015, -15.2], LIVERY.plate, PLATE);
+        engine(m, side);
     }
 
     // Tail cone between the engines, with a white light.

@@ -35,10 +35,7 @@ export function sezioni(aree, unita) {
         .sort((a, b) => a.settore - b.settore || a.id - b.id);
 }
 export function elenco(sez, { discipline, scelta = null, vuoto = '' } = {}) {
-    if (!sez.length)
-        return html`
-            <p class="vuoto">${escapeHtml(vuoto)}</p>
-        `;
+    if (!sez.length) return `<p class="vuoto">${escapeHtml(vuoto)}</p>`;
     return sez
         .map(s => {
             const q = percento(s.unita.reduce((a, u) => a + u.quota, 0) / s.unita.length),

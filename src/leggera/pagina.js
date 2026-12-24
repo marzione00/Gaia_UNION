@@ -94,9 +94,9 @@ function componi(nodo) {
         .catch(err => console.warn('GAIA leggera:', err.message)));
 }
 /** Scrive una pagina. Le formule si compongono dopo, così i pulsanti rispondono subito. */
-function mostra(titolo, html) {
+function mostra(titolo, contenuto) {
     document.title = titolo + ' · GAIA';
-    main.innerHTML = html;
+    main.innerHTML = contenuto;
     main.focus({ preventScroll: true });
     scrollTo(0, 0);
     const corpo = document.createElement('div');
@@ -502,14 +502,7 @@ ${
                           return html`
                               <li>
                                   ${e(nomeConcetto(c.concetto))}, ${c.correct} su
-                                  ${c.total}${
-                                      v
-                                          ? html`
-                                                :
-                                                <a href="${v.href}">${e(v.titolo)}</a>
-                                            `
-                                          : ''
-                                  }
+                                  ${c.total}${v ? `: <a href="${v.href}">${e(v.titolo)}</a>` : ''}
                               </li>
                           `;
                       })
@@ -614,21 +607,13 @@ async function ripasso(q, vivo) {
             }
             ${
                 unitaDaRipassare(p).length
-                    ? html`
-                          <p><a class="bottone" href="#/ripasso?seme=${aCaso()}">Prova sugli errori passati</a></p>
-                      `
+                    ? `<p><a class="bottone" href="#/ripasso?seme=${aCaso()}">Prova sugli errori passati</a></p>`
                     : ''
             }${
                 d.length
                     ? html`
                           <h2>Concetti da riprendere</h2>
-                          ${
-                              d.length > 40
-                                  ? html`
-                                        <p class="tenue">I primi 40 di ${d.length}, dal più debole.</p>
-                                    `
-                                  : ''
-                          }
+                          ${d.length > 40 ? `<p class="tenue">I primi 40 di ${d.length}, dal più debole.</p>` : ''}
                           <ul class="unita concetti">
                               ${d
                                   .slice(0, 40)
@@ -642,13 +627,7 @@ async function ripasso(q, vivo) {
                                                       ${e(titoloDi(c.unita))}, ${Math.round(c.quota * c.esiti)} su
                                                       ${c.esiti}
                                                   </span>
-                                                  ${
-                                                      m
-                                                          ? html`
-                                                                <a href="${m.href}">${e(m.titolo)}</a>
-                                                            `
-                                                          : ''
-                                                  }
+                                                  ${m ? `<a href="${m.href}">${e(m.titolo)}</a>` : ''}
                                               </div>
                                           </li>
                                       `;
@@ -797,8 +776,5 @@ try {
     addEventListener('hashchange', vai);
     await vai();
 } catch (err) {
-    main.innerHTML = html`
-        <h1>GAIA non si è caricata</h1>
-        <p>${e(err.message)}</p>
-    `;
+    main.innerHTML = `<h1>GAIA non si è caricata</h1><p>${e(err.message)}</p>`;
 }

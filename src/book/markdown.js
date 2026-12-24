@@ -76,14 +76,8 @@ export function inline(text, links = []) {
                 </a>
             `;
         }
-        if (target.startsWith('#'))
-            return html`
-                <a href="${target}" data-anchor="${target.slice(1)}">${label}</a>
-            `;
-        if (/^https:\/\//.test(target))
-            return html`
-                <a href="${target}" target="_blank" rel="noopener">${label}</a>
-            `;
+        if (target.startsWith('#')) return `<a href="${target}" data-anchor="${target.slice(1)}">${label}</a>`;
+        if (/^https:\/\//.test(target)) return `<a href="${target}" target="_blank" rel="noopener">${label}</a>`;
         return label;
     });
     // The formulas set aside above come back between two control characters, which no text contains.
@@ -134,7 +128,7 @@ export function parseChapter(source, { blocchi = null } = {}) {
         };
     // Body lines (paragraphs, lists, tables, formulas) until a blank line or a structural line.
     const body = L => {
-        const html = [];
+        const parts = [];
         let k = 0;
         const structural = l => /^(#{2,3} |::: |:::$|\$\$|- |\d+\. |\||>>> |!\[)/.test(l);
         while (k < L.length) {
@@ -151,9 +145,7 @@ export function parseChapter(source, { blocchi = null } = {}) {
                     if (k < L.length) block.push(L[k]);
                 }
                 k++;
-                html.push(html`
-                    <div class="libro-formula">${escapeHtml(block.join('\n'))}</div>
-                `);
+                parts.push(`<div class="libro-formula">${escapeHtml(block.join('\n'))}</div>`);
                 continue;
             }
             if (/^- /.test(l) || /^\d+\. /.test(l)) {
@@ -164,11 +156,9 @@ export function parseChapter(source, { blocchi = null } = {}) {
                     k++;
                     while (k < L.length && /^ {2,}\S/.test(L[k])) item += ' ' + L[k++].trim();
                     words += wordsOf(item);
-                    items.push(html`
-                        <li>${inline(item, links)}</li>
-                    `);
+                    items.push(`<li>${inline(item, links)}</li>`);
                 }
-                html.push(`<${ordered ? 'ol' : 'ul'}>${items.join('')}</${ordered ? 'ol' : 'ul'}>`);
+                parts.push(`<${ordered ? 'ol' : 'ul'}>${items.join('')}</${ordered ? 'ol' : 'ul'}>`);
                 continue;
             }
             // The code of a frontier lesson (3.3.0), between lines of three backquotes.
@@ -178,7 +168,7 @@ export function parseChapter(source, { blocchi = null } = {}) {
                 while (k < L.length && !L[k].startsWith('```')) code.push(L[k++]);
                 if (k >= L.length) throw Error('Codice senza riga finale');
                 k++;
-                html.push(blocchi.codice({ arg: l.slice(3).trim(), righe: code, riga: t => inline(t, links) }));
+                parts.push(blocchi.codice({ arg: l.slice(3).trim(), righe: code, riga: t => inline(t, links) }));
                 continue;
             }
             const img = l.match(IMAGE);
@@ -189,7 +179,7 @@ export function parseChapter(source, { blocchi = null } = {}) {
                 images.push(src);
                 words += wordsOf(caption);
                 k++;
-                html.push(html`
+                parts.push(html`
                     <figure class="libro-figura" id="${id}">
                         <div
                             class="libro-svg-esterno"
@@ -217,19 +207,13 @@ export function parseChapter(source, { blocchi = null } = {}) {
                 [head, ...rest].flat().forEach(c => {
                     words += wordsOf(c);
                 });
-                html.push(html`
+                parts.push(html`
                     <div class="libro-tabella">
                         <table>
                             <thead>
                                 <tr>
                                     ${head
-                                        .map(c =>
-                                            c.trim()
-                                                ? html`
-                                                      <th scope="col">${inline(c, links)}</th>
-                                                  `
-                                                : '<td></td>'
-                                        )
+                                        .map(c => (c.trim() ? `<th scope="col">${inline(c, links)}</th>` : '<td></td>'))
                                         .join('')}
                                 </tr>
                             </thead>
@@ -237,15 +221,7 @@ export function parseChapter(source, { blocchi = null } = {}) {
                                 ${rest
                                     .map(
                                         r => html`
-                                            <tr>
-                                                ${r
-                                                    .map(
-                                                        c => html`
-                                                            <td>${inline(c, links)}</td>
-                                                        `
-                                                    )
-                                                    .join('')}
-                                            </tr>
+                                            <tr>${r.map(c => `<td>${inline(c, links)}</td>`).join('')}</tr>
                                         `
                                     )
                                     .join('')}
@@ -260,11 +236,9 @@ export function parseChapter(source, { blocchi = null } = {}) {
             while (k < L.length && L[k].trim() && !structural(L[k])) para.push(L[k++]);
             const text = para.join(' ').trim();
             words += wordsOf(text);
-            html.push(html`
-                <p>${inline(text, links)}</p>
-            `);
+            parts.push(`<p>${inline(text, links)}</p>`);
         }
-        return html.join('\n');
+        return parts.join('\n');
     };
     // The solution of a frontier exercise: one step visible, the others behind «Passo successivo».
     const solutionSteps = L => {
@@ -276,7 +250,7 @@ export function parseChapter(source, { blocchi = null } = {}) {
             ? body(L)
             : html`
                   <ol class="fr-svolgimento">
-                      ${parti.map((p, k) => html`<li${k ? ' hidden' : ''}>${body(p)}</li>`).join('')}
+                      ${parti.map((p, k) => `<li${k ? ' hidden' : ''}>${body(p)}</li>`).join('')}
                   </ol>
                   <button type="button" data-azione="passo">Passo successivo</button>
               `;
@@ -302,10 +276,7 @@ export function parseChapter(source, { blocchi = null } = {}) {
                     `<section class="libro-sezione" id="${id}" aria-labelledby="${id}-titolo"><h2 id="${id}-titolo">${inline(title, links)}</h2>`
                 );
                 open = true;
-            } else
-                out.push(html`
-                    <h3 id="${id}">${inline(title, links)}</h3>
-                `);
+            } else out.push(`<h3 id="${id}">${inline(title, links)}</h3>`);
             toc.push({ id, title, level });
             continue;
         }
@@ -378,14 +349,7 @@ export function parseChapter(source, { blocchi = null } = {}) {
                             </span>
                         </div>
                         ${task}${
-                            sol
-                                ? html`
-                                      <details class="libro-soluzione">
-                                          <summary>Soluzione</summary>
-                                          ${sol}
-                                      </details>
-                                  `
-                                : ''
+                            sol ? `<details class="libro-soluzione"><summary>Soluzione</summary>${sol}</details>` : ''
                         }
                     </div>
                 `);

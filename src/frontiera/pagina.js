@@ -411,12 +411,7 @@ export class Frontiera {
                     .map(t => {
                         const v = l.filter(x => x.settore === t.nome);
                         return v.length
-                            ? html`
-                                  <h3>${escapeHtml(t.nome)}</h3>
-                                  <ul class="fr-stazioni">
-                                      ${v.map(voce).join('')}
-                                  </ul>
-                              `
+                            ? `<h3>${escapeHtml(t.nome)}</h3><ul class="fr-stazioni">${v.map(voce).join('')}</ul>`
                             : '';
                     })
                     .join('');
@@ -444,9 +439,7 @@ export class Frontiera {
                 attesa.length
                     ? `<details class="fr-allestimento"${pronte.length ? '' : ' open'}><summary>In allestimento: ${attesa.length}</summary>${perSettore(
                           attesa,
-                          x => html`
-                              <li class="spenta">${escapeHtml(x.titolo)}</li>
-                          `
+                          x => `<li class="spenta">${escapeHtml(x.titolo)}</li>`
                       )}</details>`
                     : ''
             }
@@ -542,9 +535,8 @@ export class Frontiera {
                     <button type="button" data-va="ritorno">◂ ${escapeHtml(this.nomeRitorno())}</button>
                     ${altri
                         .map(
-                            ([k, x]) => html`
-                                <button type="button" class="fr-altro" data-va="lab:${k}">${escapeHtml(x.nome)}</button>
-                            `
+                            ([k, x]) =>
+                                `<button type="button" class="fr-altro" data-va="lab:${k}">${escapeHtml(x.nome)}</button>`
                         )
                         .join('')}
                 </nav>

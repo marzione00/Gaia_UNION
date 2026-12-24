@@ -98,19 +98,11 @@ export function quesito(q, i, { data = null, corretto = false, studia = null } =
     const dopo = corretto
         ? html`
               <p class="esito ${stato === 'esatta' ? 'ok' : 'no'}">Risposta ${parola(stato)}</p>
-              ${
-                  stato === 'errata'
-                      ? html`
-                            <p>${matematica(q.distractors[data] || '')}</p>
-                        `
-                      : ''
-              }
+              ${stato === 'errata' ? `<p>${matematica(q.distractors[data] || '')}</p>` : ''}
               <p>${matematica(q.explanation)}</p>
               ${
                   stato !== 'esatta' && studia
-                      ? html`
-                            <p><a href="${studia.href}">Studia: ${escapeHtml(studia.titolo)}</a></p>
-                        `
+                      ? `<p><a href="${studia.href}">Studia: ${escapeHtml(studia.titolo)}</a></p>`
                       : ''
               }
           `

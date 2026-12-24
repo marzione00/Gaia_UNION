@@ -45,9 +45,7 @@ function arrowhead(x1, y1, x2, y2, size, c) {
             [x2 - s * Math.cos(a - 0.42), y2 - s * Math.sin(a - 0.42)],
             [x2 - s * Math.cos(a + 0.42), y2 - s * Math.sin(a + 0.42)]
         ];
-    return html`
-        <polygon points="${p.map(q => q.map(n).join(',')).join(' ')}" class="${cls(c)} f-fill" />
-    `;
+    return `<polygon points="${p.map(q => q.map(n).join(',')).join(' ')}" class="${cls(c)} f-fill" />`;
 }
 function item(it) {
     const c = it.c,
@@ -276,13 +274,7 @@ export function renderFigure(spec, title = '') {
             xmlns="http://www.w3.org/2000/svg"
         >
             ${spec.items
-                .map(it =>
-                    it.parte
-                        ? html`
-                              <g class="p-${escapeHtml(it.parte)}">${item(it)}</g>
-                          `
-                        : item(it)
-                )
+                .map(it => (it.parte ? `<g class="p-${escapeHtml(it.parte)}">${item(it)}</g>` : item(it)))
                 .join('')}
         </svg>
     `;

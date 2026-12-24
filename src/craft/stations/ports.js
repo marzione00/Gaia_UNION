@@ -3,41 +3,9 @@ import { add, assemble, GREEN, Kit, RED, TAU, WHITE } from '../kit.js';
 import { coil, hangar, hazardBand, mast, ornament, pipe, polyhedron, smallDish, tank, windowRing } from '../parts.js';
 import { around, dockPort, ENGINE, FLARE, habitatRing, wings } from './parts.js';
 
-/** Orbital port: spindle of stacked sections, habitat rings or disc, docking arms, wings. */
-export function porto(d, st) {
-    const k = new Kit(st),
-        kits = [[k]],
-        seg = st.seg(28);
-    const n = d.count('sezioni', 3, 6),
-        total = d.range(7.5, 9.5),
-        lens = Array.from({ length: n }, () => d.range(0.6, 1.8)),
-        sum = lens.reduce((a, b) => a + b, 0),
-        segs = [];
-    let y = -total / 2;
-    for (const L of lens) {
-        const h = (L / sum) * total;
-        segs.push([y, y + h, d.range(0.8, 1.55)]);
-        y += h;
-    }
-    segs.forEach(([a, b, r], i) => {
-        if (i % 2) k.dark();
-        else k.hull();
-        k.cyl(r, r, a, b, seg, { bands: Math.max(1, Math.round((b - a) / 0.5)) });
-        if (r > 1.05 && b - a > 0.7) windowRing(k, r, (a + b) / 2, Math.round(r * 10), 0.14, 0.08, seg);
-    });
-    for (let i = 0; i + 1 < n; i++) {
-        const r = Math.min(segs[i][2], segs[i + 1][2]) * 1.06;
-        k.steel();
-        k.cyl(r, r, segs[i][1] - 0.08, segs[i][1] + 0.08, seg, { caps: false });
-    }
-    const big = segs.reduce((m, s) => (s[2] > m[2] ? s : m));
-    k.accent(0.35);
-    k.cyl(big[2] * 1.02, big[2] * 1.02, big[0] + 0.1, big[0] + 0.25, seg, { caps: false });
-    const top = segs[n - 1][1],
-        rTop = segs[n - 1][2],
-        bot = segs[0][0],
-        rBot = segs[0][2],
-        rMax = big[2];
+/** What crowns the top of the spine. */
+function crownOf(p) {
+    const { d, k, top, rTop, seg } = p;
     const crown = d.choose('cima', ['cupola', 'antenna', 'parabola', 'ornamento']);
     if (crown === 'cupola') {
         k.hull();
@@ -71,6 +39,11 @@ export function porto(d, st) {
         k.pop();
         k.light([0, top + 3.2, 0], WHITE, 0.14, 1);
     }
+}
+
+/** What closes the bottom of the spine. */
+function baseOf(p) {
+    const { d, k, rBot, bot, seg } = p;
     const base = d.choose('base', ['reattore', 'motore', 'serbatoi']);
     if (base === 'reattore') {
         k.dark();
@@ -111,6 +84,11 @@ export function porto(d, st) {
             k.beam([c[0] * 0.4, bot - 0.3, c[2] * 0.4], c, 0.06);
         });
     }
+}
+
+/** Where the crew lives: rings that turn, a disc, or the spine alone. */
+function habitatOf(p) {
+    const { d, segs, n, kits, st } = p;
     const hab = d.cycle('abitato', ['anello', 'due anelli', 'disco', 'nessuno']);
     const mid = segs[Math.floor(n / 2)],
         yMid = (mid[0] + mid[1]) / 2;
@@ -145,6 +123,13 @@ export function porto(d, st) {
         disc.pop();
         kits.push([disc, [0, 0.06, 0]]);
     }
+
+    return hab;
+}
+
+/** The arms that carry the docks, clear of the rings. */
+function dockingArms(p, hab) {
+    const { d, n, segs, k, st } = p;
     const arms = d.choose('bracci', hab === 'nessuno' ? [3, 4, 6] : [2, 3, 4]),
         end = d.choose('attracco', ['hangar', 'anello', 'modulo']),
         off = d.range(0, TAU);
@@ -216,15 +201,13 @@ export function porto(d, st) {
         },
         off
     );
-    const wing = d.choose('ali', ['solari', 'radiatori', 'nessuna']),
-        pairs = wing === 'nessuna' ? 0 : d.count('coppie di ali', 1, 2);
-    for (let p = 0; p < Math.min(pairs, free.length); p++) {
-        const s = segs[free[p]],
-            wy = (s[0] + s[1]) / 2;
-        k.push([0, wy, 0], [0, off + Math.PI / arms + (p * Math.PI) / 2, 0]);
-        wings(k, wing, d.range(5, 7), wing === 'radiatori' ? 1.8 : 2.4, s[2]);
-        k.pop();
-    }
+
+    return { free, off, arms };
+}
+
+/** Coils, pipes and pods, according to the style. */
+function details(p, off) {
+    const { st, segs, d, n, k, rMax, bot, top, rBot, seg } = p;
     if (st.coils) {
         const s = segs[d.int(0, n - 1)];
         coil(k, s[2] * 1.15, s[0] + 0.1, s[1] - 0.1, Math.max(2, Math.round((s[1] - s[0]) / 0.35)), 0.06);
@@ -265,7 +248,131 @@ export function porto(d, st) {
             off + 0.5
         );
     }
+}
+
+/** Orbital port: spindle of stacked sections, habitat rings or disc, docking arms, wings. */
+export function porto(d, st) {
+    const k = new Kit(st),
+        kits = [[k]],
+        seg = st.seg(28);
+    const n = d.count('sezioni', 3, 6),
+        total = d.range(7.5, 9.5),
+        lens = Array.from({ length: n }, () => d.range(0.6, 1.8)),
+        sum = lens.reduce((a, b) => a + b, 0),
+        segs = [];
+    let y = -total / 2;
+    for (const L of lens) {
+        const h = (L / sum) * total;
+        segs.push([y, y + h, d.range(0.8, 1.55)]);
+        y += h;
+    }
+    segs.forEach(([a, b, r], i) => {
+        if (i % 2) k.dark();
+        else k.hull();
+        k.cyl(r, r, a, b, seg, { bands: Math.max(1, Math.round((b - a) / 0.5)) });
+        if (r > 1.05 && b - a > 0.7) windowRing(k, r, (a + b) / 2, Math.round(r * 10), 0.14, 0.08, seg);
+    });
+    for (let i = 0; i + 1 < n; i++) {
+        const r = Math.min(segs[i][2], segs[i + 1][2]) * 1.06;
+        k.steel();
+        k.cyl(r, r, segs[i][1] - 0.08, segs[i][1] + 0.08, seg, { caps: false });
+    }
+    const big = segs.reduce((m, s) => (s[2] > m[2] ? s : m));
+    k.accent(0.35);
+    k.cyl(big[2] * 1.02, big[2] * 1.02, big[0] + 0.1, big[0] + 0.25, seg, { caps: false });
+    const top = segs[n - 1][1],
+        rTop = segs[n - 1][2],
+        bot = segs[0][0],
+        rBot = segs[0][2],
+        rMax = big[2];
+    // The kit, the random choices, and the measures of the spine.
+    const p = { k, d, st, kits, segs, seg, n, top, rTop, bot, rBot, rMax };
+    crownOf(p);
+    baseOf(p);
+    const hab = habitatOf(p);
+    const { free, off, arms } = dockingArms(p, hab);
+    const wing = d.choose('ali', ['solari', 'radiatori', 'nessuna']),
+        pairs = wing === 'nessuna' ? 0 : d.count('coppie di ali', 1, 2);
+    for (let p = 0; p < Math.min(pairs, free.length); p++) {
+        const s = segs[free[p]],
+            wy = (s[0] + s[1]) / 2;
+        k.push([0, wy, 0], [0, off + Math.PI / arms + (p * Math.PI) / 2, 0]);
+        wings(k, wing, d.range(5, 7), wing === 'radiatori' ? 1.8 : 2.4, s[2]);
+        k.pop();
+    }
+    details(p, off);
     return assemble(kits);
+}
+
+/** The control tower on the first pylon. */
+function controlTower(g, tower) {
+    const { k, R, r } = g;
+    k.push([R + 1.8, r + 1.2, 0]);
+    if (tower === 'torre') {
+        k.hull();
+        k.box([0, 0.8, 0], [0.7, 1.1, 0.6], 0.35, 3);
+        k.windows([-0.5, 1.2, 0.61], 5, 0.25);
+        k.windows([-0.5, 0.8, 0.61], 5, 0.25);
+        k.accent(0.4);
+        k.box([0, 1.92, 0], [0.72, 0.03, 0.2]);
+        k.push([0, 1.9, 0]);
+        mast(k, 1.6, 2, 1.1);
+        k.pop();
+    } else {
+        k.steel();
+        k.cyl(0.25, 0.25, 0, 0.7, 10);
+        k.hull();
+        k.sphere([0, 1.6, 0], 1.0, 20, 14);
+        windowRing(k, 1.0, 1.6, 14);
+        k.accent(0.4);
+        k.push([0, 1.6, 0]);
+        k.cyl(1.02, 1.02, 0.25, 0.35, 20, { caps: false });
+        k.pop();
+        k.light([0, 2.7, 0], WHITE, 0.12, 1.1);
+    }
+    k.pop();
+}
+
+/** A pylon, with its coils and its lights. */
+function pylon({ g, twist, s, pyl, kind, coils, tower }) {
+    const { k, R, r, st } = g;
+    const a = twist + (s / pyl) * TAU;
+    k.push([0, 0, 0], [0, -a, 0]);
+    if (kind === 'piramide') {
+        k.push([R + r * 0.6, 0, 0], [0, 0, -Math.PI / 2]);
+        k.hull();
+        k.cyl(1.9, 0.9, 0, 3.2, 4, { bands: 4 });
+        k.dark();
+        k.cyl(0.9, 0.55, 3.2, 3.9, 4, { bands: 1 });
+        k.pop();
+    } else if (kind === 'cilindro') {
+        k.push([R + r * 0.6, 0, 0], [0, 0, -Math.PI / 2]);
+        k.hull();
+        k.cyl(1.15, 1.15, 0, 3.2, 16, { bands: 4 });
+        k.dark();
+        k.cyl(1.22, 1.22, 1.2, 1.5, 16);
+        k.hull();
+        k.sphere([0, 3.2, 0], 1.15, 16, 6, 0, Math.PI / 2);
+        k.pop();
+    } else {
+        k.steel();
+        k.truss([R + r * 0.4, 0, 0], [R + 3.8, 0, 0], 0.7, 1.0, 0.07);
+        k.hull();
+        k.box([R + 4.1, 0, 0], [0.6, 0.9, 0.9], 0.4, 3);
+    }
+    k.push([R + 1.2, 0, 0], [0, 0, Math.PI / 2]);
+    for (let c = 0; c < coils; c++) {
+        const on = c % 2 === 0;
+        k.paint(on ? st.accent : st.steel, on ? 0 : 0.8, 0.35, on ? 0.7 : 0);
+        k.cyl(1.3, 1.3, -1.25 + c * (2.5 / coils), -1.25 + c * (2.5 / coils) + 0.18, 20);
+    }
+    k.pop();
+    k.light([R + (kind === 'traliccio' ? 4.8 : 4.3), 0, 0], WHITE, 0.18, 1.4 + s * 0.33);
+    k.light([R, 0, r + 0.6], s ? RED : GREEN, 0.12, 0.7);
+    if (s === 0 && tower !== 'nessuna') {
+        controlTower(g, tower);
+    }
+    k.pop();
 }
 
 /** Passage gate: a ring (round or polygonal, single or double) held by pylons, with coils, a control
@@ -277,6 +384,8 @@ export function porta(d, st) {
         R = d.range(6, 7.4),
         r = d.range(0.5, 0.85),
         layers = d.choose('anelli', [1, 1, 2]);
+    // The kit, the random choices, and the radii of the ring.
+    const g = { k, st, R, r };
     const pyl = d.choose(
             'piloni',
             sides === 6
@@ -335,66 +444,7 @@ export function porta(d, st) {
         k.pop();
     }
     for (let s = 0; s < pyl; s++) {
-        const a = twist + (s / pyl) * TAU;
-        k.push([0, 0, 0], [0, -a, 0]);
-        if (kind === 'piramide') {
-            k.push([R + r * 0.6, 0, 0], [0, 0, -Math.PI / 2]);
-            k.hull();
-            k.cyl(1.9, 0.9, 0, 3.2, 4, { bands: 4 });
-            k.dark();
-            k.cyl(0.9, 0.55, 3.2, 3.9, 4, { bands: 1 });
-            k.pop();
-        } else if (kind === 'cilindro') {
-            k.push([R + r * 0.6, 0, 0], [0, 0, -Math.PI / 2]);
-            k.hull();
-            k.cyl(1.15, 1.15, 0, 3.2, 16, { bands: 4 });
-            k.dark();
-            k.cyl(1.22, 1.22, 1.2, 1.5, 16);
-            k.hull();
-            k.sphere([0, 3.2, 0], 1.15, 16, 6, 0, Math.PI / 2);
-            k.pop();
-        } else {
-            k.steel();
-            k.truss([R + r * 0.4, 0, 0], [R + 3.8, 0, 0], 0.7, 1.0, 0.07);
-            k.hull();
-            k.box([R + 4.1, 0, 0], [0.6, 0.9, 0.9], 0.4, 3);
-        }
-        k.push([R + 1.2, 0, 0], [0, 0, Math.PI / 2]);
-        for (let c = 0; c < coils; c++) {
-            const on = c % 2 === 0;
-            k.paint(on ? st.accent : st.steel, on ? 0 : 0.8, 0.35, on ? 0.7 : 0);
-            k.cyl(1.3, 1.3, -1.25 + c * (2.5 / coils), -1.25 + c * (2.5 / coils) + 0.18, 20);
-        }
-        k.pop();
-        k.light([R + (kind === 'traliccio' ? 4.8 : 4.3), 0, 0], WHITE, 0.18, 1.4 + s * 0.33);
-        k.light([R, 0, r + 0.6], s ? RED : GREEN, 0.12, 0.7);
-        if (s === 0 && tower !== 'nessuna') {
-            k.push([R + 1.8, r + 1.2, 0]);
-            if (tower === 'torre') {
-                k.hull();
-                k.box([0, 0.8, 0], [0.7, 1.1, 0.6], 0.35, 3);
-                k.windows([-0.5, 1.2, 0.61], 5, 0.25);
-                k.windows([-0.5, 0.8, 0.61], 5, 0.25);
-                k.accent(0.4);
-                k.box([0, 1.92, 0], [0.72, 0.03, 0.2]);
-                k.push([0, 1.9, 0]);
-                mast(k, 1.6, 2, 1.1);
-                k.pop();
-            } else {
-                k.steel();
-                k.cyl(0.25, 0.25, 0, 0.7, 10);
-                k.hull();
-                k.sphere([0, 1.6, 0], 1.0, 20, 14);
-                windowRing(k, 1.0, 1.6, 14);
-                k.accent(0.4);
-                k.push([0, 1.6, 0]);
-                k.cyl(1.02, 1.02, 0.25, 0.35, 20, { caps: false });
-                k.pop();
-                k.light([0, 2.7, 0], WHITE, 0.12, 1.1);
-            }
-            k.pop();
-        }
-        k.pop();
+        pylon({ g, twist, s, pyl, kind, coils, tower });
     }
     for (let b = 1; b <= buoys; b++)
         for (const side of [1, -1])

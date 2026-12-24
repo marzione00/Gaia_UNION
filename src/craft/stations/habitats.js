@@ -19,6 +19,190 @@ import {
 } from '../parts.js';
 import { AMBER_LIGHT, around, dockPort, FLARE, FOIL, FROST, hub, SILVER, wings } from './parts.js';
 
+/** Drums that turn, with strips of glass and mirrors that send the light in. */
+function drums(g) {
+    const { d, k, spin, green, kits } = g;
+    const n = d.count('tamburi', 1, 3),
+        R = d.range(2, 2.8),
+        H = d.range(1.6, 2.6),
+        strips = d.choose('vetrate', [4, 6, 8]),
+        mirrors = d.flag('specchi', 0.6),
+        gap = H * 2 + 1.6,
+        len = (n * gap) / 2 + 2;
+    k.push([0, 0, 0], [Math.PI / 2, 0, 0]);
+    k.steel();
+    k.cyl(0.45, 0.45, -len, len, 12, { bands: Math.round(len) });
+    k.dark();
+    k.cyl(0.9, 0.5, len, len + 1.1, 16);
+    k.glow(FLARE, 1.6);
+    k.cyl(0.4, 0.4, len + 1.1, len + 1.2, 16);
+    k.steel();
+    k.cyl(0.6, 0.6, -len - 0.9, -len, 16);
+    k.light([0, -len - 1.05, 0], WHITE, 0.16, 1);
+    k.pop();
+    for (let i = 0; i < n; i++) {
+        const z = (i - (n - 1) / 2) * gap;
+        spin.push([0, 0, z], [Math.PI / 2, 0, 0]);
+        for (let s = 0; s < strips * 2; s++) {
+            const a0 = (s / (strips * 2)) * TAU,
+                a1 = ((s + 1) / (strips * 2)) * TAU,
+                isGlass = s % 2 === 1;
+            if (isGlass) spin.paint(green, 0.1, 0.15, 0.4);
+            else spin.hull();
+            for (let j = 0; j < 4; j++) {
+                const b0 = a0 + ((a1 - a0) * j) / 4,
+                    b1 = a0 + ((a1 - a0) * (j + 1)) / 4;
+                spin.quad(
+                    [Math.cos(b0) * R, -H, Math.sin(b0) * R],
+                    [Math.cos(b0) * R, H, Math.sin(b0) * R],
+                    [Math.cos(b1) * R, H, Math.sin(b1) * R],
+                    [Math.cos(b1) * R, -H, Math.sin(b1) * R]
+                );
+            }
+            spin.dark();
+            spin.push([0, 0, 0], [0, -(isGlass ? (a0 + a1) / 2 : a0), 0]);
+            spin.box([R + 0.03, 0, 0], [0.05, H + 0.02, 0.07]);
+            spin.pop();
+        }
+        for (let y = -H + H / 2; y < H; y += H / 2) {
+            spin.push([0, y, 0]);
+            spin.steel();
+            spin.torus(R + 0.02, 0.04, 48, 4);
+            spin.pop();
+        }
+        spin.hull();
+        spin.cyl(R, 0.9, H, H + 0.7, 36);
+        spin.cyl(0.9, R, -H - 0.7, -H, 36);
+        spin.accent(0.45);
+        spin.cyl(R * 1.01, R * 1.01, H - 0.15, H, 36, { caps: false });
+        spin.cyl(R * 1.01, R * 1.01, -H, -H + 0.15, 36, { caps: false });
+        if (mirrors)
+            for (let s = 0; s < strips; s++) {
+                const a = ((s * 2 + 1.5) / (strips * 2)) * TAU,
+                    up = i % 2 ? -1 : 1;
+                spin.push([Math.cos(a) * (R + 0.1), up * H, Math.sin(a) * (R + 0.1)], [0, -a, 0]);
+                spin.push([0, 0, 0], [0, 0, up * -0.55]);
+                spin.paint([0.62, 0.74, 0.9, 1], 0.9, 0.12, 0.12);
+                spin.box([0, up * H * 0.9, 0], [0.03, H * 0.9, (R * TAU) / strips / 4]);
+                spin.steel();
+                spin.box([0, up * H * 0.9, 0], [0.06, H * 0.92, 0.05]);
+                spin.pop();
+                spin.pop();
+            }
+        spin.pop();
+    }
+    kits.push([spin, [0, 0, 0.1]]);
+    for (const side of [1, -1]) {
+        k.steel();
+        k.beam([side * 0.45, 0, len - 0.6], [side * 3.2, 0, len - 0.6], 0.07);
+        k.push([side * (3.2 + 2.6), 0, len - 0.6]);
+        solarWing(k, 5.2, 2.2, [7, 3]);
+        k.pop();
+    }
+}
+
+/** Glass domes on the vertices of a solid. */
+function domes(g) {
+    const { d, k, glass, st } = g;
+    const n = d.count('cupole', 3, 7),
+        base = d.choose('telaio', n > 6 ? ['cubo', 'icosaedro'] : ['ottaedro', 'cubo', 'icosaedro']),
+        V = solid(base).V,
+        Rd = d.range(1.15, 1.6),
+        D = Rd + d.range(2.2, 2.8);
+    hub(k, d, 1.3, 1.0);
+    const dirs = V.slice()
+        .sort((a, b) => hash(a[0] * 3 + a[1] * 7 + a[2] * 11) - hash(b[0] * 3 + b[1] * 7 + b[2] * 11))
+        .slice(0, n);
+    for (const v of dirs) {
+        const c = scale(v, D);
+        k.steel();
+        k.beam(scale(v, 1.2), scale(v, D - Rd * 0.9), 0.1);
+        glass(0.5);
+        k.sphere(c, Rd, st.seg(20), 14);
+        k.steel();
+        for (let m = 0; m < 4; m++) {
+            k.push(c, [Math.PI / 2, (m * Math.PI) / 4, 0]);
+            k.torus(Rd * 1.01, 0.035, 32, 4);
+            k.pop();
+        }
+        k.hull();
+        k.push(c);
+        for (const y of [-0.5, 0, 0.5]) {
+            const rr = Math.sqrt(1 - y * y) * Rd * 1.01;
+            k.cyl(rr, rr, y * Rd - 0.05, y * Rd + 0.05, st.seg(20), { caps: false });
+        }
+        k.pop();
+        k.light(add(c, scale(v, Rd + 0.1)), WHITE, 0.08, 1 + v[0]);
+    }
+    k.push([0, -1.0, 0], [Math.PI, 0, 0]);
+    mast(k, 2.2, 2, 1);
+    k.pop();
+}
+
+/** A ring of glass that turns around its hub. */
+function glassRing(g) {
+    const { d, st, spin, green, kits, k } = g;
+    const R = d.range(4.6, 5.8),
+        r = d.range(1.0, 1.3),
+        spokes = d.choose('raggi', [3, 4, 6]),
+        mirrors = d.flag('specchi', 0.6),
+        inner = d.flag('anello interno', 0.5),
+        panels = d.flag('pannelli', 0.5),
+        sides = 14,
+        seg = st.seg(64);
+    spin.hull();
+    spin.torus(R, r, seg, sides, TAU, 0, Math.PI, TAU);
+    spin.paint(green, 0.1, 0.15, 0.4);
+    spin.torus(R, r, seg, sides, TAU, 0, 0, Math.PI);
+    for (let s = 0; s < seg; s += 2) {
+        spin.push([0, 0, 0], [0, (-s / seg) * TAU, 0]);
+        spin.steel();
+        spin.torus(R, r * 1.02, 2, 8, 0.02, 0, 0, Math.PI);
+        spin.pop();
+    }
+    around(spokes, a => {
+        spin.push([0, 0, 0], [0, a, 0]);
+        spin.steel();
+        spin.push([0, 0, 0], [0, 0, -Math.PI / 2]);
+        spin.cyl(0.25, 0.25, 1.4, R - r * 0.9, 10, { caps: false });
+        spin.pop();
+        spin.pop();
+    });
+    if (inner) {
+        spin.paint(green, 0.1, 0.15, 0.4);
+        spin.torus(R * 0.55, r * 0.45, seg, 10);
+        around(spokes, a => {
+            spin.push([0, 0, 0], [0, a + Math.PI / spokes, 0]);
+            spin.steel();
+            spin.push([0, 0, 0], [0, 0, -Math.PI / 2]);
+            spin.cyl(0.15, 0.15, 1.4, R * 0.55 - r * 0.4, 8, { caps: false });
+            spin.pop();
+            spin.pop();
+        });
+    }
+    kits.push([spin, [0, 0.1, 0]]);
+    hub(k, d, 1.4, 1.3);
+    k.push([0, 1.3, 0]);
+    mast(k, 2.6, 2, 1);
+    k.pop();
+    if (mirrors)
+        for (const side of [1, -1]) {
+            k.push([0, -2.6 * side, 0]);
+            k.paint([0.62, 0.74, 0.9, 1], 0.9, 0.12, 0.15);
+            k.cyl(R * 0.7, R * 0.7, -0.03, 0.03, st.seg(40));
+            k.pop();
+            k.steel();
+            k.beam([0, -1.3 * side, 0], [0, -2.6 * side, 0], 0.1);
+        }
+    if (panels) {
+        k.push([0, mirrors ? -3.4 : -1.6, 0]);
+        k.steel();
+        k.beam([0, mirrors ? 0.8 : 0, 0], [0, 0, 0], 0.1);
+        wings(k, 'solari', 4, 2, 0.3);
+        k.pop();
+    }
+}
+
 /** Orbital greenhouse: rotating farm drums on a spine, a cluster of glass domes, or a glass torus. */
 export function serra(d, st) {
     const k = new Kit(st),
@@ -27,178 +211,14 @@ export function serra(d, st) {
         kits = [[k]],
         green = st.smooth ? shade(st.glass, 0.62) : [0.09, 0.24, 0.13, 1];
     const glass = (g = 0.35) => k.paint(green, 0.1, 0.15, g);
+    // The still part, the turning part, and the choices of this greenhouse.
+    const g = { k, d, st, spin, kits, green, glass };
     if (layout === 'tamburi') {
-        const n = d.count('tamburi', 1, 3),
-            R = d.range(2, 2.8),
-            H = d.range(1.6, 2.6),
-            strips = d.choose('vetrate', [4, 6, 8]),
-            mirrors = d.flag('specchi', 0.6),
-            gap = H * 2 + 1.6,
-            len = (n * gap) / 2 + 2;
-        k.push([0, 0, 0], [Math.PI / 2, 0, 0]);
-        k.steel();
-        k.cyl(0.45, 0.45, -len, len, 12, { bands: Math.round(len) });
-        k.dark();
-        k.cyl(0.9, 0.5, len, len + 1.1, 16);
-        k.glow(FLARE, 1.6);
-        k.cyl(0.4, 0.4, len + 1.1, len + 1.2, 16);
-        k.steel();
-        k.cyl(0.6, 0.6, -len - 0.9, -len, 16);
-        k.light([0, -len - 1.05, 0], WHITE, 0.16, 1);
-        k.pop();
-        for (let i = 0; i < n; i++) {
-            const z = (i - (n - 1) / 2) * gap;
-            spin.push([0, 0, z], [Math.PI / 2, 0, 0]);
-            for (let s = 0; s < strips * 2; s++) {
-                const a0 = (s / (strips * 2)) * TAU,
-                    a1 = ((s + 1) / (strips * 2)) * TAU,
-                    isGlass = s % 2 === 1;
-                if (isGlass) spin.paint(green, 0.1, 0.15, 0.4);
-                else spin.hull();
-                for (let j = 0; j < 4; j++) {
-                    const b0 = a0 + ((a1 - a0) * j) / 4,
-                        b1 = a0 + ((a1 - a0) * (j + 1)) / 4;
-                    spin.quad(
-                        [Math.cos(b0) * R, -H, Math.sin(b0) * R],
-                        [Math.cos(b0) * R, H, Math.sin(b0) * R],
-                        [Math.cos(b1) * R, H, Math.sin(b1) * R],
-                        [Math.cos(b1) * R, -H, Math.sin(b1) * R]
-                    );
-                }
-                spin.dark();
-                spin.push([0, 0, 0], [0, -(isGlass ? (a0 + a1) / 2 : a0), 0]);
-                spin.box([R + 0.03, 0, 0], [0.05, H + 0.02, 0.07]);
-                spin.pop();
-            }
-            for (let y = -H + H / 2; y < H; y += H / 2) {
-                spin.push([0, y, 0]);
-                spin.steel();
-                spin.torus(R + 0.02, 0.04, 48, 4);
-                spin.pop();
-            }
-            spin.hull();
-            spin.cyl(R, 0.9, H, H + 0.7, 36);
-            spin.cyl(0.9, R, -H - 0.7, -H, 36);
-            spin.accent(0.45);
-            spin.cyl(R * 1.01, R * 1.01, H - 0.15, H, 36, { caps: false });
-            spin.cyl(R * 1.01, R * 1.01, -H, -H + 0.15, 36, { caps: false });
-            if (mirrors)
-                for (let s = 0; s < strips; s++) {
-                    const a = ((s * 2 + 1.5) / (strips * 2)) * TAU,
-                        up = i % 2 ? -1 : 1;
-                    spin.push([Math.cos(a) * (R + 0.1), up * H, Math.sin(a) * (R + 0.1)], [0, -a, 0]);
-                    spin.push([0, 0, 0], [0, 0, up * -0.55]);
-                    spin.paint([0.62, 0.74, 0.9, 1], 0.9, 0.12, 0.12);
-                    spin.box([0, up * H * 0.9, 0], [0.03, H * 0.9, (R * TAU) / strips / 4]);
-                    spin.steel();
-                    spin.box([0, up * H * 0.9, 0], [0.06, H * 0.92, 0.05]);
-                    spin.pop();
-                    spin.pop();
-                }
-            spin.pop();
-        }
-        kits.push([spin, [0, 0, 0.1]]);
-        for (const side of [1, -1]) {
-            k.steel();
-            k.beam([side * 0.45, 0, len - 0.6], [side * 3.2, 0, len - 0.6], 0.07);
-            k.push([side * (3.2 + 2.6), 0, len - 0.6]);
-            solarWing(k, 5.2, 2.2, [7, 3]);
-            k.pop();
-        }
+        drums(g);
     } else if (layout === 'cupole') {
-        const n = d.count('cupole', 3, 7),
-            base = d.choose('telaio', n > 6 ? ['cubo', 'icosaedro'] : ['ottaedro', 'cubo', 'icosaedro']),
-            V = solid(base).V,
-            Rd = d.range(1.15, 1.6),
-            D = Rd + d.range(2.2, 2.8);
-        hub(k, d, 1.3, 1.0);
-        const dirs = V.slice()
-            .sort((a, b) => hash(a[0] * 3 + a[1] * 7 + a[2] * 11) - hash(b[0] * 3 + b[1] * 7 + b[2] * 11))
-            .slice(0, n);
-        for (const v of dirs) {
-            const c = scale(v, D);
-            k.steel();
-            k.beam(scale(v, 1.2), scale(v, D - Rd * 0.9), 0.1);
-            glass(0.5);
-            k.sphere(c, Rd, st.seg(20), 14);
-            k.steel();
-            for (let m = 0; m < 4; m++) {
-                k.push(c, [Math.PI / 2, (m * Math.PI) / 4, 0]);
-                k.torus(Rd * 1.01, 0.035, 32, 4);
-                k.pop();
-            }
-            k.hull();
-            k.push(c);
-            for (const y of [-0.5, 0, 0.5]) {
-                const rr = Math.sqrt(1 - y * y) * Rd * 1.01;
-                k.cyl(rr, rr, y * Rd - 0.05, y * Rd + 0.05, st.seg(20), { caps: false });
-            }
-            k.pop();
-            k.light(add(c, scale(v, Rd + 0.1)), WHITE, 0.08, 1 + v[0]);
-        }
-        k.push([0, -1.0, 0], [Math.PI, 0, 0]);
-        mast(k, 2.2, 2, 1);
-        k.pop();
+        domes(g);
     } else {
-        const R = d.range(4.6, 5.8),
-            r = d.range(1.0, 1.3),
-            spokes = d.choose('raggi', [3, 4, 6]),
-            mirrors = d.flag('specchi', 0.6),
-            inner = d.flag('anello interno', 0.5),
-            panels = d.flag('pannelli', 0.5),
-            sides = 14,
-            seg = st.seg(64);
-        spin.hull();
-        spin.torus(R, r, seg, sides, TAU, 0, Math.PI, TAU);
-        spin.paint(green, 0.1, 0.15, 0.4);
-        spin.torus(R, r, seg, sides, TAU, 0, 0, Math.PI);
-        for (let s = 0; s < seg; s += 2) {
-            spin.push([0, 0, 0], [0, (-s / seg) * TAU, 0]);
-            spin.steel();
-            spin.torus(R, r * 1.02, 2, 8, 0.02, 0, 0, Math.PI);
-            spin.pop();
-        }
-        around(spokes, a => {
-            spin.push([0, 0, 0], [0, a, 0]);
-            spin.steel();
-            spin.push([0, 0, 0], [0, 0, -Math.PI / 2]);
-            spin.cyl(0.25, 0.25, 1.4, R - r * 0.9, 10, { caps: false });
-            spin.pop();
-            spin.pop();
-        });
-        if (inner) {
-            spin.paint(green, 0.1, 0.15, 0.4);
-            spin.torus(R * 0.55, r * 0.45, seg, 10);
-            around(spokes, a => {
-                spin.push([0, 0, 0], [0, a + Math.PI / spokes, 0]);
-                spin.steel();
-                spin.push([0, 0, 0], [0, 0, -Math.PI / 2]);
-                spin.cyl(0.15, 0.15, 1.4, R * 0.55 - r * 0.4, 8, { caps: false });
-                spin.pop();
-                spin.pop();
-            });
-        }
-        kits.push([spin, [0, 0.1, 0]]);
-        hub(k, d, 1.4, 1.3);
-        k.push([0, 1.3, 0]);
-        mast(k, 2.6, 2, 1);
-        k.pop();
-        if (mirrors)
-            for (const side of [1, -1]) {
-                k.push([0, -2.6 * side, 0]);
-                k.paint([0.62, 0.74, 0.9, 1], 0.9, 0.12, 0.15);
-                k.cyl(R * 0.7, R * 0.7, -0.03, 0.03, st.seg(40));
-                k.pop();
-                k.steel();
-                k.beam([0, -1.3 * side, 0], [0, -2.6 * side, 0], 0.1);
-            }
-        if (panels) {
-            k.push([0, mirrors ? -3.4 : -1.6, 0]);
-            k.steel();
-            k.beam([0, mirrors ? 0.8 : 0, 0], [0, 0, 0], 0.1);
-            wings(k, 'solari', 4, 2, 0.3);
-            k.pop();
-        }
+        glassRing(g);
     }
     return assemble(kits);
 }

@@ -337,9 +337,7 @@ export function svg(spec) {
                       />
                   `
                 : o.t === 'area'
-                  ? html`
-                        <polygon points="${P(o.pts)}" class="q-area q-${o.c}" />
-                    `
+                  ? `<polygon points="${P(o.pts)}" class="q-area q-${o.c}" />`
                   : html`
                         <text x="${n(o.x)}" y="${n(o.y)}" text-anchor="${o.a}" class="q-testo q-${o.c}">
                             ${esc(o.s)}

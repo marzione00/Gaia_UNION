@@ -73,20 +73,16 @@ export function colora(testo, lingua) {
             lingua === 'python'
                 ? /(#.*)|("[^"\n]*"|'[^'\n]*')|([A-Za-z_]\w*)|(\d+(?:\.\d+)?)/g
                 : /(\/\/.*)|("[^"\n]*"|'[^'\n]*')|([A-Za-z_]\w*)|(\d+(?:\.\d+)?)/g;
-    let html = '',
+    let colorato = '',
         da = 0;
     for (const m of testo.matchAll(r)) {
         const c = m[1] ? 'c' : m[2] ? 's' : m[4] ? 'n' : parole.has(m[3]) ? 'k' : '';
-        html +=
+        colorato +=
             escapeHtml(testo.slice(da, m.index)) +
-            (c
-                ? html`
-                      <span class="${c}">${escapeHtml(m[0])}</span>
-                  `
-                : escapeHtml(m[0]));
+            (c ? `<span class="${c}">${escapeHtml(m[0])}</span>` : escapeHtml(m[0]));
         da = m.index + m[0].length;
     }
-    return html + escapeHtml(testo.slice(da));
+    return colorato + escapeHtml(testo.slice(da));
 }
 const LINGUAGGI = { python: 'Python', cpp: 'C++' };
 
@@ -177,9 +173,7 @@ export const BLOCCHI = {
             riga(arg),
             corpo(prima.filter(r => !SCELTA.test(r))) +
                 elenco(l, riga) +
-                html`
-                    <div class="fr-esito" hidden>${corpo(righe.slice(i + 1))}</div>
-                `,
+                `<div class="fr-esito" hidden>${corpo(righe.slice(i + 1))}</div>`,
             ' data-previsione'
         );
     },
@@ -209,14 +203,14 @@ export function leggiLezione(testo) {
             livello[s] = k;
         }
     // Un rimando a un'altra lezione ha l'indirizzo della frontiera; quelli alle unità del catalogo restano del libro.
-    const html = l.html.replace(
+    const corpo = l.html.replace(
         /href="#\/libro\?unit=([a-z][a-z0-9-]*-[1-4])(?:&(?:amp;)?sezione=([\w-]+))?"/g,
         (t, u, s) =>
             /^(math|physics|chemistry|biology)-/.test(u)
                 ? t
                 : `href="#/frontiera?lezione=${u}${s ? '&amp;s=' + s : ''}"`
     );
-    return { ...l, html, sezioni, livello };
+    return { ...l, html: corpo, sezioni, livello };
 }
 /** Una scelta: in una domanda si vede il perché di quella presa e si può riprovare; in una previsione compare l'esito. */
 export function scegli(pulsante) {

@@ -37,13 +37,7 @@ export function foglioTesto({ titolo, versione, sola, prova, link }) {
                             <li>
                                 ${matematica(q.prompt)}${q.figura ? svg(q.figura) : ''}
                                 <ol class="alternative${corte(q) ? ' corte' : ''}">
-                                    ${q.options
-                                        .map(
-                                            o => html`
-                                                <li>${matematica(o.text)}</li>
-                                            `
-                                        )
-                                        .join('')}
+                                    ${q.options.map(o => `<li>${matematica(o.text)}</li>`).join('')}
                                 </ol>
                             </li>
                         `
@@ -61,13 +55,7 @@ export function foglioSoluzioni({ titolo, versioni }) {
                 <thead>
                     <tr>
                         <th scope="col">Quesito</th>
-                        ${versioni
-                            .map(
-                                v => html`
-                                    <th scope="col">Versione ${v.lettera}</th>
-                                `
-                            )
-                            .join('')}
+                        ${versioni.map(v => `<th scope="col">Versione ${v.lettera}</th>`).join('')}
                     </tr>
                 </thead>
                 <tbody>
@@ -76,13 +64,7 @@ export function foglioSoluzioni({ titolo, versioni }) {
                         (_, i) => html`
                             <tr>
                                 <th scope="row">${i + 1}</th>
-                                ${versioni
-                                    .map(
-                                        v => html`
-                                            <td>${v.prova.questions[i]?.correctOptionId || ''}</td>
-                                        `
-                                    )
-                                    .join('')}
+                                ${versioni.map(v => `<td>${v.prova.questions[i]?.correctOptionId || ''}</td>`).join('')}
                             </tr>
                         `
                     ).join('')}

@@ -253,11 +253,7 @@ export class BookReader {
 <main class="libro-pagina" tabindex="-1" aria-label="${escapeHtml(this.labels.region)}"><div class="libro-colonna">
  <div class="libro-strumenti-mobile"><button class="libro-indice-mobile" data-azione="indice">Indice</button><button class="libro-chiudi-mobile" data-azione="chiudi">${escapeHtml(this.labels.closeShort)}</button></div>
  <header class="libro-testata"><p class="libro-occhiello">${escapeHtml(ch.meta.volume || 'Il libro della galassia')}${info.area ? ' · ' + escapeHtml(info.area) : ''}</p><h1>${escapeHtml((nota && entry.titolo) || ch.meta.titolo || info.title || unit)}</h1>${ch.meta.sottotitolo ? `<p class="libro-sottotitolo"${it}>${escapeHtml(ch.meta.sottotitolo)}</p>` : ''}${
-     nota
-         ? html`
-               <p class="libro-lingua">${escapeHtml(nota)}</p>
-           `
-         : ''
+     nota ? `<p class="libro-lingua">${escapeHtml(nota)}</p>` : ''
  }
  ${
      this.onMission
@@ -274,18 +270,8 @@ export class BookReader {
  <article class="libro-capitolo"${it}>${ch.html}</article>
  ${this.after(unit) || ''}
  <footer class="libro-piede"><div class="libro-navigazione">${
-     prev
-         ? html`
-               <a href="#" data-unit="${prev.unit}">◂ ${escapeHtml(prev.titolo)}</a>
-           `
-         : '<span></span>'
- }${
-     next
-         ? html`
-               <a href="#" data-unit="${next.unit}">${escapeHtml(next.titolo)} ▸</a>
-           `
-         : '<span></span>'
- }</div></footer>
+     prev ? `<a href="#" data-unit="${prev.unit}">◂ ${escapeHtml(prev.titolo)}</a>` : '<span></span>'
+ }${next ? `<a href="#" data-unit="${next.unit}">${escapeHtml(next.titolo)} ▸</a>` : '<span></span>'}</div></footer>
 </div></main>`;
         this.page = this.root.querySelector('.libro-pagina');
         this.exercises(unit);

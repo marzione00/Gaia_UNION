@@ -9,13 +9,7 @@ import { esito } from './terminale/prova.js';
 import { plain } from './testo.js';
 
 /** Ogni formula sta nel suo elemento, che resta vuoto finché il compositore non l'ha scritta. */
-export const formule = html =>
-    html.replace(
-        /\$[^$]+\$/g,
-        f => html`
-            <span class="f">${f}</span>
-        `
-    );
+export const formule = testo => testo.replace(/\$[^$]+\$/g, f => `<span class="f">${f}</span>`);
 const composto = s => formule(matematica(s)),
     semplice = s => escapeHtml(plain(s));
 
@@ -74,21 +68,13 @@ function scelte(q, data, chiusa, T) {
                 const dentro = html`
                     <b>${o.id}</b>
                     <span>${T(o.text)}</span>
-                    ${
-                        nota
-                            ? html`
-                                  <em>${nota}</em>
-                              `
-                            : ''
-                    }
+                    ${nota ? `<em>${nota}</em>` : ''}
                 `;
                 return html`
                     <li>
                         ${
                             chiusa
-                                ? html`
-                                      <div class="${cl}" data-scelta="${o.id}">${dentro}</div>
-                                  `
+                                ? `<div class="${cl}" data-scelta="${o.id}">${dentro}</div>`
                                 : html`
                                       <button
                                           type="button"
@@ -119,7 +105,7 @@ export function scheda(t, { formuleComposte = true, studia = () => null } = {}) 
     const testa = righe.length
         ? html`
               <div class="premessa${righe.every(l => l.tone === 'bad') ? ' bad' : ''}">
-                  ${righe.map((l, i) => html`<span${i ? ' class="altro"' : ''}>${escapeHtml(l.text)} </span>`).join('')}
+                  ${righe.map((l, i) => `<span${i ? ' class="altro"' : ''}>${escapeHtml(l.text)} </span>`).join('')}
               </div>
           `
         : '';

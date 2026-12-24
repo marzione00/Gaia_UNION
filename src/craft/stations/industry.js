@@ -191,6 +191,152 @@ export function raffineria(d, st) {
     return assemble([[k]]);
 }
 
+/** Modules and crates in a line beside the rock. */
+function chainMine(m) {
+    const { rigs, rig, k, mods, d, module, st, crates, crate } = m;
+    for (let s = 0; s < rigs; s++) {
+        const a = Math.PI * 0.5 + (s - (rigs - 1) / 2) * 1.0,
+            u = unitv([Math.cos(a) * 0.55, Math.sin(a), 0.55 * (s % 2 ? 1 : -1)]),
+            root = rig(u, s);
+        k.steel();
+        k.beam(root, [0, root[1] * 0.4, root[2] * 0.4], 0.07);
+    }
+    let x = 0;
+    for (let m = 0; m < mods; m++) {
+        const w = d.range(0.8, 1.2),
+            h = d.range(0.8, 1.2);
+        module([x + w, 0, 0], w, h);
+        if (st.coils) {
+            k.push([x + w, 0, 0], [0, 0, Math.PI / 2]);
+            coil(k, h * 1.5, -w * 0.6, w * 0.6, 2, 0.06);
+            k.pop();
+        }
+        x += w * 2 + 0.3;
+        k.steel();
+        k.beam([x - 0.3, 0, 0], [x, 0, 0], 0.2);
+    }
+    const yard = x + 0.2;
+    k.steel();
+    k.truss([yard, 0, 0], [yard + crates * 1.5, 0, 0], 0.3, 0.8, 0.04);
+    for (let c = 0; c < crates; c++)
+        for (const [yy, zz] of [
+            [0.8, 0.8],
+            [0.8, -0.8],
+            [-0.8, 0.8],
+            [-0.8, -0.8]
+        ])
+            crate([yard + 0.75 + c * 1.5, yy, zz], c, yy + zz * 3);
+    const hx = yard + crates * 1.5 + 1.5;
+    k.push([hx, 0, 0], [0, 0, -Math.PI / 2]);
+    k.hull();
+    k.cyl(1.2, 1.2, -1.2, 1.2, st.seg(20), { bands: 3 });
+    windowRing(k, 1.2, 0.3, 12);
+    k.pop();
+    k.push([hx + 1.3, 0, 0]);
+    dockPort(k, 3);
+    k.pop();
+    k.push([hx, 1.2, 0]);
+    mast(k, 1.8, 2, 1.2);
+    k.pop();
+    k.push([x * 0.5, -1.4, 0]);
+    wings(k, st.coils ? 'radiatori' : 'solari', 4, 1.8, 1.0);
+    k.pop();
+}
+
+/** A platform anchored on the rock. */
+function anchoredMine(m) {
+    const { R, k, mods, d, module, crates, crate, st, rigs, rig } = m;
+    const top = R * 0.92,
+        plat = [R * 1.5, 0.12, R * 0.9];
+    k.steel();
+    for (const [x, z] of [
+        [-1, -1],
+        [1, -1],
+        [-1, 1],
+        [1, 1]
+    ])
+        k.beam([x * plat[0] * 0.7, top, z * plat[2] * 0.7], [x * R * 0.45, R * 0.55, z * R * 0.45], 0.1);
+    k.dark();
+    k.box([0, top + 0.1, 0], plat, 0.6);
+    for (let m = 0; m < mods; m++) {
+        const w = d.range(0.7, 1.0),
+            h = d.range(0.6, 0.9),
+            x = -plat[0] + 0.9 + (m * (plat[0] * 2 - 1.8)) / Math.max(1, mods - 1);
+        module([x, top + 0.22 + h, -plat[2] * 0.45], w, h);
+    }
+    for (let c = 0; c < crates; c++)
+        for (const q of [0, 1]) crate([-plat[0] + 0.8 + c * 1.35, top + 0.82 + q * 1.18, plat[2] * 0.5], c, q);
+    k.hull();
+    k.sphere([plat[0] - 0.9, top + 1.0, plat[2] * 0.5], 0.9, st.seg(20), 12, 0, Math.PI / 2);
+    windowRing(k.push([plat[0] - 0.9, top + 1.0, plat[2] * 0.5]), 0.9, 0.2, 10);
+    k.pop();
+    k.push([plat[0], top + 0.5, 0]);
+    dockPort(k, 3);
+    k.pop();
+    k.push([-plat[0] + 0.3, top + 0.2, -plat[2] + 0.3]);
+    mast(k, 2.2, 2, 1.2);
+    k.pop();
+    for (let s = 0; s < rigs; s++) {
+        const a = (s / rigs) * TAU + 0.4,
+            u = unitv([Math.cos(a), -0.35, Math.sin(a)]);
+        rig(u, s, 2.0);
+    }
+    for (const side of [1, -1]) {
+        k.steel();
+        k.beam([0, top + 0.1, side * plat[2]], [0, top + 0.1, side * (plat[2] + 1.0)], 0.07);
+        k.push([0, top + 0.1, side * (plat[2] + 1.0 + 2.0)], [0, Math.PI / 2, 0]);
+        solarWing(k, 4, 1.8, [5, 3]);
+        k.pop();
+    }
+}
+
+/** A ring of modules around the rock. */
+function ringMine(m) {
+    const { R, k, st, rigs, rig, mods, crates, module, crate } = m;
+    const Rr = R + 2.4;
+    k.steel();
+    k.torus(Rr, 0.22, st.seg(64), 8);
+    k.trim();
+    k.torus(Rr, 0.25, st.seg(64), 3);
+    for (let s = 0; s < rigs; s++) {
+        const a = (s / rigs) * TAU,
+            u = [Math.cos(a), 0, Math.sin(a)];
+        rig(u, s, 2.4);
+    }
+    const slots = mods + crates;
+    for (let i = 0; i < slots; i++) {
+        const a = ((i + 0.5) / slots) * TAU,
+            c = [Math.cos(a) * Rr, 0, Math.sin(a) * Rr];
+        k.push(c, [0, -a, 0]);
+        if (i < mods) {
+            module([0, 0, 0], 0.7, 0.75);
+        } else {
+            for (const [y, z] of [
+                [0.65, 0],
+                [-0.65, 0]
+            ])
+                crate([0, y, z], i, y);
+        }
+        k.pop();
+    }
+    k.hull();
+    k.cyl(1.0, 1.0, R * 0.85, R * 0.85 + 1.6, st.seg(20), { bands: 2 });
+    windowRing(k, 1.0, R * 0.85 + 0.9, 10);
+    k.push([0, R * 0.85 + 1.6, 0]);
+    mast(k, 1.8, 2, 1.2);
+    k.pop();
+    k.push([1.0, R * 0.85 + 0.8, 0]);
+    dockPort(k, 3);
+    k.pop();
+    k.push([0, -R * 0.9, 0], [Math.PI, 0, 0]);
+    k.steel();
+    k.beam([0, 0, 0], [0, 1.0, 0], 0.08);
+    k.push([0, 1.0, 0]);
+    wings(k, st.coils ? 'radiatori' : 'solari', 3.6, 1.6, 0.3);
+    k.pop();
+    k.pop();
+}
+
 /** Mining station on a captured asteroid: a chain of processing modules beside it, a base anchored on its
  * surface, or a ring of modules around it, always with drill rigs and ore containers. */
 export function miniera(d, st) {
@@ -253,155 +399,21 @@ export function miniera(d, st) {
                 0.07
             );
     };
+    // The kit, the random choices, and the parts every layout uses.
+    const m = { k, d, st, R, rigs, mods, crates, rig, crate, module };
     if (layout === 'catena') {
-        for (let s = 0; s < rigs; s++) {
-            const a = Math.PI * 0.5 + (s - (rigs - 1) / 2) * 1.0,
-                u = unitv([Math.cos(a) * 0.55, Math.sin(a), 0.55 * (s % 2 ? 1 : -1)]),
-                root = rig(u, s);
-            k.steel();
-            k.beam(root, [0, root[1] * 0.4, root[2] * 0.4], 0.07);
-        }
-        let x = 0;
-        for (let m = 0; m < mods; m++) {
-            const w = d.range(0.8, 1.2),
-                h = d.range(0.8, 1.2);
-            module([x + w, 0, 0], w, h);
-            if (st.coils) {
-                k.push([x + w, 0, 0], [0, 0, Math.PI / 2]);
-                coil(k, h * 1.5, -w * 0.6, w * 0.6, 2, 0.06);
-                k.pop();
-            }
-            x += w * 2 + 0.3;
-            k.steel();
-            k.beam([x - 0.3, 0, 0], [x, 0, 0], 0.2);
-        }
-        const yard = x + 0.2;
-        k.steel();
-        k.truss([yard, 0, 0], [yard + crates * 1.5, 0, 0], 0.3, 0.8, 0.04);
-        for (let c = 0; c < crates; c++)
-            for (const [yy, zz] of [
-                [0.8, 0.8],
-                [0.8, -0.8],
-                [-0.8, 0.8],
-                [-0.8, -0.8]
-            ])
-                crate([yard + 0.75 + c * 1.5, yy, zz], c, yy + zz * 3);
-        const hx = yard + crates * 1.5 + 1.5;
-        k.push([hx, 0, 0], [0, 0, -Math.PI / 2]);
-        k.hull();
-        k.cyl(1.2, 1.2, -1.2, 1.2, st.seg(20), { bands: 3 });
-        windowRing(k, 1.2, 0.3, 12);
-        k.pop();
-        k.push([hx + 1.3, 0, 0]);
-        dockPort(k, 3);
-        k.pop();
-        k.push([hx, 1.2, 0]);
-        mast(k, 1.8, 2, 1.2);
-        k.pop();
-        k.push([x * 0.5, -1.4, 0]);
-        wings(k, st.coils ? 'radiatori' : 'solari', 4, 1.8, 1.0);
-        k.pop();
+        chainMine(m);
     } else if (layout === 'ancorata') {
-        const top = R * 0.92,
-            plat = [R * 1.5, 0.12, R * 0.9];
-        k.steel();
-        for (const [x, z] of [
-            [-1, -1],
-            [1, -1],
-            [-1, 1],
-            [1, 1]
-        ])
-            k.beam([x * plat[0] * 0.7, top, z * plat[2] * 0.7], [x * R * 0.45, R * 0.55, z * R * 0.45], 0.1);
-        k.dark();
-        k.box([0, top + 0.1, 0], plat, 0.6);
-        for (let m = 0; m < mods; m++) {
-            const w = d.range(0.7, 1.0),
-                h = d.range(0.6, 0.9),
-                x = -plat[0] + 0.9 + (m * (plat[0] * 2 - 1.8)) / Math.max(1, mods - 1);
-            module([x, top + 0.22 + h, -plat[2] * 0.45], w, h);
-        }
-        for (let c = 0; c < crates; c++)
-            for (const q of [0, 1]) crate([-plat[0] + 0.8 + c * 1.35, top + 0.82 + q * 1.18, plat[2] * 0.5], c, q);
-        k.hull();
-        k.sphere([plat[0] - 0.9, top + 1.0, plat[2] * 0.5], 0.9, st.seg(20), 12, 0, Math.PI / 2);
-        windowRing(k.push([plat[0] - 0.9, top + 1.0, plat[2] * 0.5]), 0.9, 0.2, 10);
-        k.pop();
-        k.push([plat[0], top + 0.5, 0]);
-        dockPort(k, 3);
-        k.pop();
-        k.push([-plat[0] + 0.3, top + 0.2, -plat[2] + 0.3]);
-        mast(k, 2.2, 2, 1.2);
-        k.pop();
-        for (let s = 0; s < rigs; s++) {
-            const a = (s / rigs) * TAU + 0.4,
-                u = unitv([Math.cos(a), -0.35, Math.sin(a)]);
-            rig(u, s, 2.0);
-        }
-        for (const side of [1, -1]) {
-            k.steel();
-            k.beam([0, top + 0.1, side * plat[2]], [0, top + 0.1, side * (plat[2] + 1.0)], 0.07);
-            k.push([0, top + 0.1, side * (plat[2] + 1.0 + 2.0)], [0, Math.PI / 2, 0]);
-            solarWing(k, 4, 1.8, [5, 3]);
-            k.pop();
-        }
+        anchoredMine(m);
     } else {
-        const Rr = R + 2.4;
-        k.steel();
-        k.torus(Rr, 0.22, st.seg(64), 8);
-        k.trim();
-        k.torus(Rr, 0.25, st.seg(64), 3);
-        for (let s = 0; s < rigs; s++) {
-            const a = (s / rigs) * TAU,
-                u = [Math.cos(a), 0, Math.sin(a)];
-            rig(u, s, 2.4);
-        }
-        const slots = mods + crates;
-        for (let i = 0; i < slots; i++) {
-            const a = ((i + 0.5) / slots) * TAU,
-                c = [Math.cos(a) * Rr, 0, Math.sin(a) * Rr];
-            k.push(c, [0, -a, 0]);
-            if (i < mods) {
-                module([0, 0, 0], 0.7, 0.75);
-            } else {
-                for (const [y, z] of [
-                    [0.65, 0],
-                    [-0.65, 0]
-                ])
-                    crate([0, y, z], i, y);
-            }
-            k.pop();
-        }
-        k.hull();
-        k.cyl(1.0, 1.0, R * 0.85, R * 0.85 + 1.6, st.seg(20), { bands: 2 });
-        windowRing(k, 1.0, R * 0.85 + 0.9, 10);
-        k.push([0, R * 0.85 + 1.6, 0]);
-        mast(k, 1.8, 2, 1.2);
-        k.pop();
-        k.push([1.0, R * 0.85 + 0.8, 0]);
-        dockPort(k, 3);
-        k.pop();
-        k.push([0, -R * 0.9, 0], [Math.PI, 0, 0]);
-        k.steel();
-        k.beam([0, 0, 0], [0, 1.0, 0], 0.08);
-        k.push([0, 1.0, 0]);
-        wings(k, st.coils ? 'radiatori' : 'solari', 3.6, 1.6, 0.3);
-        k.pop();
-        k.pop();
+        ringMine(m);
     }
     return assemble([[k]]);
 }
 
-/** Shipyard: an open frame (cage, rings or gantry bridge) around a hull under construction, cranes,
- * floodlights and welding sparks. */
-export function cantiere(d, st) {
-    const k = new Kit(st),
-        frame = d.cycle('struttura', ['gabbia', 'anelli', 'ponte']),
-        L = d.range(5, 6.8),
-        W = d.range(2.2, 2.9),
-        H = W * d.range(0.9, 1.1);
-    const done = d.range(0.3, 0.8),
-        cranes = d.count('gru', 1, 3),
-        shop = d.choose('officina', ['blocco', 'torre', 'doppia']);
+/** The frame of the yard: a cage, a row of rings or a bridge. */
+function cage(c, frame) {
+    const { d, L, H, W, k, st } = c;
     if (frame === 'gabbia') {
         const bays = d.count('campate', 2, 4),
             C = (x, y, z) => [x * L, y * H, z * W];
@@ -444,6 +456,11 @@ export function cantiere(d, st) {
             for (const z of [-1, 1]) k.beam([x, H + 0.6, 0], [x, -H * 0.2, z * W * 0.9], 0.06);
         }
     }
+}
+
+/** The ship under construction: plated up to a point, bare ribs beyond. */
+function shipInYard(c, done) {
+    const { d, L, W, H, k, st } = c;
     // Hull under construction along x: plated sections up to `done`, bare frames beyond.
     const hullShape = d.choose('scafo', ['tozzo', 'snello', 'a cuneo']),
         prof =
@@ -504,28 +521,11 @@ export function cantiere(d, st) {
     k.steel();
     k.beam([0, keel, ribs[0][0]], [0, keel, ribs.at(-1)[0]], 0.08);
     k.pop();
-    for (let c = 0; c < cranes; c++) {
-        const x = cranes === 1 ? L * 0.3 : -L * 0.6 + (c * L * 1.2) / (cranes - 1),
-            hy = H;
-        k.trim();
-        k.box([x, hy + 0.1, 0], [0.15, 0.15, W * 1.05], 0.3);
-        k.dark();
-        k.box([x, hy - 0.1, 0], [0.25, 0.12, 0.25], 0.2);
-        k.steel();
-        k.beam([x, hy - 0.2, 0], [x, hy - 1.2, 0], 0.02);
-        k.trim();
-        k.box([x, hy - 1.3, 0], [0.12, 0.1, 0.12]);
-        k.light([x, hy + 0.35, W * 1.05], AMBER_LIGHT, 0.08, 1.3 + c * 0.4);
-    }
-    for (const [x, y, z] of [
-        [-1, 1, 1],
-        [1, 1, -1],
-        [-1, -1, -1],
-        [1, -1, 1]
-    ])
-        k.light([x * L, y * H, z * W], WHITE, 0.2, 0);
-    for (let s = 0; s < 3; s++)
-        k.light([(hash(s, L) - 0.5) * L, (hash(s, 3) - 0.5) * H * 0.6, W * 0.62], [0.7, 0.85, 1, 1], 0.1, 6 + s);
+}
+
+/** The workshops at the ends of the yard. */
+function workshops(c, shop) {
+    const { L, k, st } = c;
     const ox = L + 1.4;
     if (shop !== 'torre') {
         k.hull();
@@ -550,6 +550,46 @@ export function cantiere(d, st) {
         k.pop();
         k.pop();
     }
+}
+
+/** Shipyard: an open frame (cage, rings or gantry bridge) around a hull under construction, cranes,
+ * floodlights and welding sparks. */
+export function cantiere(d, st) {
+    const k = new Kit(st),
+        frame = d.cycle('struttura', ['gabbia', 'anelli', 'ponte']),
+        L = d.range(5, 6.8),
+        W = d.range(2.2, 2.9),
+        H = W * d.range(0.9, 1.1);
+    // The kit, the random choices, and half the length, height and width of the yard.
+    const c = { k, d, st, L, H, W };
+    const done = d.range(0.3, 0.8),
+        cranes = d.count('gru', 1, 3),
+        shop = d.choose('officina', ['blocco', 'torre', 'doppia']);
+    cage(c, frame);
+    shipInYard(c, done);
+    for (let c = 0; c < cranes; c++) {
+        const x = cranes === 1 ? L * 0.3 : -L * 0.6 + (c * L * 1.2) / (cranes - 1),
+            hy = H;
+        k.trim();
+        k.box([x, hy + 0.1, 0], [0.15, 0.15, W * 1.05], 0.3);
+        k.dark();
+        k.box([x, hy - 0.1, 0], [0.25, 0.12, 0.25], 0.2);
+        k.steel();
+        k.beam([x, hy - 0.2, 0], [x, hy - 1.2, 0], 0.02);
+        k.trim();
+        k.box([x, hy - 1.3, 0], [0.12, 0.1, 0.12]);
+        k.light([x, hy + 0.35, W * 1.05], AMBER_LIGHT, 0.08, 1.3 + c * 0.4);
+    }
+    for (const [x, y, z] of [
+        [-1, 1, 1],
+        [1, 1, -1],
+        [-1, -1, -1],
+        [1, -1, 1]
+    ])
+        k.light([x * L, y * H, z * W], WHITE, 0.2, 0);
+    for (let s = 0; s < 3; s++)
+        k.light([(hash(s, L) - 0.5) * L, (hash(s, 3) - 0.5) * H * 0.6, W * 0.62], [0.7, 0.85, 1, 1], 0.1, 6 + s);
+    workshops(c, shop);
     k.push([0, -H, 0], [Math.PI, 0, 0]);
     k.steel();
     k.beam([0, 0, 0], [0, 1.0, 0], 0.1);
