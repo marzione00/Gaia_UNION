@@ -43,25 +43,24 @@ Quando si riordina il codice, il sito deve restare com'era. `npm run confronta -
 - L'accessibilità è controllata punto per punto (nomi dei comandi, contrasto, tastiera); una certificazione formale manca.
 - Testi e quesiti aspettano una rilettura umana completa.
 
-## Risultati della 3.6.1
+## Risultati della 3.7.0
 
-Eseguiti il 24 dicembre 2026 con Node.js 22, prima della pubblicazione.
+Eseguiti il 24 e il 25 dicembre 2026 con Node.js 22, prima della pubblicazione.
 
 | Controllo | Risultato |
 |---|---:|
-| `npm run lint` | 460 moduli collegati bene, ogni file nominato esiste |
-| `npm test` | 1078 test |
-| `npm run check` | 5178 controlli, nessun errore |
+| `npm run lint` | 502 moduli collegati bene, ogni file nominato esiste |
+| `npm test` | 1103 test |
+| `npm run check` | 5262 controlli, nessun errore |
 | `npm run test:applicazione` | 283 controlli |
-| `npm run test:http` | 6140 indirizzi su 9482 file |
+| `npm run test:http` | 6258 indirizzi su 9600 file |
 | `npm run collaudo`, leggera | 83 verifiche |
 | … ingresso | 55 verifiche |
 | … coerenza | 44 verifiche |
 | … inglese | 48 verifiche |
 | … console | 122 verifiche |
 | … atlas | 24 verifiche |
-| … frontiera | 759 verifiche |
+| … frontiera | 1163 verifiche |
 | `python3 tools/collaudo/webkit.py` | 13 verifiche |
-| Confronto con la 3.6.0 | uguali scena (88.348 righe), applicazione (13.766), modelli (15.548), laboratori (14.230) |
-
-Il confronto è la prova principale di questa versione: il codice è stato riscritto in altra forma e il sito fa le stesse cose, a parte le tre correzioni descritte in `CHANGELOG.md`.
+| Domande di comprensione risolte una seconda volta alla cieca | 144 su 144 |
+| Formule che escono dal loro spazio a 390 pixel, in 120 lezioni | 1, di tre pixel |
