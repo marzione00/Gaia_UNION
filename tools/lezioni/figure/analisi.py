@@ -2,7 +2,7 @@
 
 import math
 
-from .base import Piano, T, fig
+from .base import Piano, T, cerchio, fig
 
 
 @fig
@@ -844,5 +844,116 @@ def coda(en):
             P.testo(2.05, 0.55, '1 − 1/b', c='force2', size=17, dx=22, a='start', dy=-20, parte='a'),
             P.testo(4.7, 0.2, '1/b', c='force', size=17, dx=4, parte='c'),
             P.testo(6.1, 0.2, T(en, 'coda', 'tail'), c='force', size=15, dx=2, parte='c'),
+        ],
+    )
+
+
+@fig
+def raggio(en):
+    """Il logaritmo e tre suoi polinomi: vicini dentro la zona buona, dispersi fuori."""
+    P = Piano(172, 150, 118, 52)
+    f = lambda x: math.log(1 + x)
+    p = lambda n: lambda x: sum((-1) ** (k + 1) * x**k / k for k in range(1, n + 1))
+    it = [
+        dict(t='rect', p=[P.X(-1), 16, 2 * 118, 226], c='body', parte='r'),
+        *P.assi(-1.35, 1.95),
+        P.linea(1, 2.55, 1, -1.75, c='force2', w=2, dash=True, parte='r'),
+        P.linea(-1, 2.55, -1, -1.75, c='force2', w=2, dash=True, parte='r'),
+    ]
+    for n, c in ((3, 'force3'), (4, 'force4'), (9, 'force')):
+        g = p(n)
+        x = 1
+        while x < 1.58 and -1.7 < g(x + 0.01) < 2.3:
+            x += 0.01
+        it += [P.curva(g, -0.88, 1, c=c, w=2, parte='r'), P.curva(g, 1, x, c=c, w=2.6, parte='o')]
+        it.append(P.testo(x, g(x), f'n = {n}', c=c, size=14, a='start', dx=5, dy=16 if n == 9 else 5, parte='o'))
+    it += [
+        P.curva(f, -0.83, 1.9, w=3.2),
+        P.punto(0, 0, c='accent', r=5.5, parte='c'),
+        P.testo(0, 0, '0', c='accent', size=16, dx=-13, dy=20, parte='c'),
+        P.testo(1, 0, '1', c='force2', size=16, dx=12, dy=20, parte='r'),
+        P.testo(-1, 0, '−1', c='force2', size=16, dx=-17, dy=20, parte='r'),
+        P.testo(0, 2.1, T(en, 'converge', 'converges'), c='force2', size=15, parte='r'),
+        P.testo(1.5, -1.6, T(en, 'diverge', 'diverges'), c='force', size=15, parte='o'),
+    ]
+    return dict(w=412, h=250, items=it)
+
+
+@fig
+def disco(en):
+    """I due guasti ±i di 1/(1 + z²) e i dischi di convergenza da due centri."""
+    P = Piano(150, 142, 72)
+    r2 = 2**0.5
+    return dict(
+        w=412,
+        h=284,
+        items=[
+            dict(t='circle', p=[*P.p(0, 0), 72], c='body', parte='a'),
+            *P.assi(-1.75, 3.2, -1.8, 1.8),
+            dict(t='poly', pts=cerchio(*P.p(0, 0), 72), c='force2', w=2.8, parte='a'),
+            dict(t='poly', pts=cerchio(*P.p(1, 0), 72 * r2), c='force3', w=2.4, dash=True, parte='b'),
+            P.linea(0, 0, 0, 1, c='force2', w=2.6, parte='a'),
+            P.linea(1, 0, 0, 1, c='force3', w=2.6, parte='b'),
+            P.punto(0, 0, c='force2', r=5, parte='a'),
+            P.punto(1, 0, c='force3', r=5, parte='b'),
+            P.punto(0, 1, c='force', r=6.5, parte='p'),
+            P.punto(0, -1, c='force', r=6.5, parte='p'),
+            P.testo(0, 1, 'i', c='force', size=20, dx=-14, dy=-8, i=True, parte='p'),
+            P.testo(0, -1, '−i', c='force', size=20, dx=-18, dy=20, i=True, parte='p'),
+            P.testo(0, 0.5, '1', c='force2', size=17, dx=-11, dy=6, parte='a'),
+            P.testo(0.3, 0.32, '√2', c='force3', size=17, parte='b'),
+            P.testo(0, 0, '0', c='force2', size=16, dx=-11, dy=20, parte='a'),
+            P.testo(1, 0, '1', c='force3', size=16, dx=10, dy=20, parte='b'),
+        ],
+    )
+
+
+@fig
+def armoniche(en):
+    """Le prime tre armoniche dell'onda quadra, una sotto l'altra, e la loro somma."""
+    righe = (('a', 'force', 1), ('b', 'force2', 3), ('c', 'force3', 5))
+    it = []
+    for k, (parte, c, n) in enumerate(righe):
+        P = Piano(20, 34 + 58 * k, 23, 17)
+        it += [
+            *P.assi(0, 4 * math.pi + 0.1),
+            P.curva(
+                lambda x, n=n: 4 / math.pi / n * math.sin(n * x), 0, 4 * math.pi, c=c, w=2.6, passi=300, parte=parte
+            ),
+            dict(t='text', p=[360, 39 + 58 * k], s=f'n = {n}', c=c, size=15, parte=parte),
+        ]
+    P = Piano(20, 226, 23, 30)
+    quadra = [q for k in range(4) for q in ((k * math.pi, (-1) ** k), ((k + 1) * math.pi, (-1) ** k))]
+    it += [
+        P.spezzata(quadra, c='muted', w=1.8, dash=True),
+        *P.assi(0, 4 * math.pi + 0.1),
+        P.curva(
+            lambda x: sum(4 / math.pi / n * math.sin(n * x) for n in (1, 3, 5)),
+            0,
+            4 * math.pi,
+            w=3,
+            passi=300,
+            parte='s',
+        ),
+        dict(t='text', p=[360, 231], s=T(en, 'somma', 'sum'), c='ax', size=15, parte='s'),
+    ]
+    return dict(w=412, h=276, items=it)
+
+
+@fig
+def campioni(en):
+    """Un'onda veloce e una lenta che coincidono in ogni istante di campionamento."""
+    P = Piano(26, 96, 360, 58)
+    return dict(
+        w=412,
+        h=196,
+        items=[
+            *P.assi(-0.02, 1.04),
+            P.curva(lambda t: math.cos(2 * math.pi * 9 * t), 0, 1, c='muted', w=1.8, passi=500, parte='a'),
+            P.curva(lambda t: math.cos(2 * math.pi * t), 0, 1, c='force2', w=3.2, passi=100, parte='b'),
+            *[P.punto(j / 10, math.cos(2 * math.pi * j / 10), c='force', r=5.5, parte='c') for j in range(11)],
+            dict(t='text', p=[78, 184], s=T(en, 'onda vera', 'true wave'), c='muted', size=15, parte='a'),
+            dict(t='text', p=[196, 184], s=T(en, 'campioni', 'samples'), c='force', size=15, parte='c'),
+            dict(t='text', p=[322, 184], s=T(en, 'onda apparente', 'apparent wave'), c='force2', size=15, parte='b'),
         ],
     )

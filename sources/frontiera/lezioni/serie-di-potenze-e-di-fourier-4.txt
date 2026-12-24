@@ -1,0 +1,276 @@
+unit: serie-di-potenze-e-di-fourier-4
+titolo: Segnali, suoni, immagini ¦ Signals, sounds, images
+sottotitolo: Energia, campioni, compressione: la ricetta di un'onda messa al lavoro ¦ Energy, samples, compression: the recipe of a wave put to work
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Le ruote che girano all'indietro ¦ The wheels that turn backwards
+Nei film le ruote di una diligenza sembrano a volte ferme, a volte girano al contrario, mentre i cavalli corrono in avanti. Un registratore musicale, se il suono contiene frequenze troppo alte, ne inventa di basse che nessuno ha suonato. Sono lo stesso errore. Che cosa si perde quando si guarda un fenomeno continuo soltanto a istanti separati, e quando invece si perde niente?
+@ In films the wheels of a stagecoach sometimes look still, sometimes turn backwards, while the horses run forward. A music recorder, if the sound contains frequencies that are too high, invents low ones that nobody played. They are the same error. What is lost when we look at a continuous phenomenon only at separate instants, and when is nothing lost instead?
+:::
+La ricetta di Fourier, nata per il calore, regge oggi quasi tutto ciò che viaggia su un cavo o si salva in un archivio. Dice quanta energia sta in ogni frequenza, e quindi che cosa si può buttare via. Dice quanto fitti devono essere i campioni di un suono. Trasforma equazioni difficili in moltiplicazioni. In questa lezione vediamo questi usi uno per uno, con i loro limiti.
+@ Fourier's recipe, born for heat, today supports almost everything that travels on a cable or is saved in an archive. It says how much energy lies in each frequency, and hence what can be thrown away. It says how dense the samples of a sound must be. It turns difficult equations into multiplications. In this lesson we see these uses one by one, with their limits.
+
+# idea
+::: idea Due descrizioni dello stesso oggetto ¦ Two descriptions of the same object
+Un segnale si può descrivere istante per istante, oppure frequenza per frequenza. Le due descrizioni contengono la stessa informazione. Certe domande sono facili nella prima e difficili nella seconda, altre il contrario: il mestiere è passare dall'una all'altra.
+@ A signal can be described instant by instant, or frequency by frequency. The two descriptions contain the same information. Some questions are easy in the first and hard in the second, others the opposite: the craft is to pass from one to the other.
+:::
+È la differenza fra una registrazione e uno spartito. La registrazione dice com'era la pressione dell'aria a ogni istante; lo spartito dice quali note suonano. Per abbassare i bassi di una registrazione servono conti lunghi, sullo spartito basta una gomma. Un equalizzatore passa allo spartito, corregge, e torna alla registrazione.
+@ It is the difference between a recording and a score. The recording says what the air pressure was at each instant; the score says which notes are playing. To lower the bass of a recording long calculations are needed, on the score an eraser is enough. An equaliser passes to the score, corrects, and returns to the recording.
+Il passaggio conserva l'energia. La media del quadrato di un'onda, che per un suono è la potenza, è la somma dei contributi delle singole armoniche. Se quasi tutta l'energia sta in poche di esse, si possono tenere quelle e dimenticare le altre.
+@ The passage preserves energy. The mean of the square of a wave, which for a sound is the power, is the sum of the contributions of the single harmonics. If almost all the energy lies in a few of them, we can keep those and forget the others.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Uno spartito dice anche quando suona ogni nota. La serie di Fourier descrive l'intero periodo in blocco; per seguire una melodia il suono si taglia in finestre brevi, e ciascuna ha la sua ricetta.
+@ A score also says when each note plays. The Fourier series describes the whole period in one block; to follow a melody the sound is cut into short windows, each with its own recipe.
+- Uno spartito è un riassunto. La ricetta completa è reversibile, senza alcuna perdita.
+@ A score is a summary. The complete recipe is reversible, without any loss.
+
+# esperimento
+::: previsione Il ricciolo vicino al salto ¦ The curl near the jump
+Con molte armoniche la somma copia quasi ovunque l'onda quadra, che vale al massimo $1$. Accanto al salto la somma supera $1$ di un poco. Con cento armoniche quel superamento:
+@ With many harmonics the sum copies the square wave almost everywhere, whose maximum is $1$. Next to the jump the sum exceeds $1$ by a little. With a hundred harmonics that overshoot:
+( ) è cento volte più piccolo che con una
+@ is a hundred times smaller than with one
+( ) sparisce del tutto
+@ disappears altogether
+(x) è alto uguale, circa $0{,}18$, e più stretto
+@ is equally high, about $0.18$, and narrower
+( ) cresce
+@ grows
+>>> esito
+Il picco si avvicina al salto, si assottiglia e resta alto $1{,}179$. Si chiama fenomeno di Gibbs. L'energia dell'errore va a zero, perché il ricciolo diventa sottilissimo; l'errore massimo no. È lo stesso contrasto fra convergenza in media e convergenza uniforme.
+@ The peak moves closer to the jump, gets thinner and stays $1.179$ high. It is called the Gibbs phenomenon. The energy of the error goes to zero, because the curl becomes extremely thin; the largest error does not. It is the same contrast between convergence in the mean and uniform convergence.
+:::
+::: laboratorio fourier
+{"onda":"quadra","n":9,"singole":false,"scelte":["quadra","triangolo","impulso","dente"]}
+---
+Segui tre numeri mentre aggiungi armoniche: l'energia raccolta, lo scarto quadratico medio, il valore più alto della somma. Quali migliorano sempre e quale si ferma? Per ogni onda, quante armoniche bastano per il $95\%$ dell'energia?
+@ Follow three numbers while adding harmonics: the energy gathered, the mean squared error, the highest value of the sum. Which always improve and which one stops? For each wave, how many harmonics are enough for $95\%$ of the energy?
+:::
+All'onda triangolare basta la prima armonica, alla quadra ne servono nove, di cui quattro nulle; il dente di sega e l'impulso ne chiedono una dozzina o quasi. Chi trasmette un segnale digitale, cioè una fila di onde quadre, sceglie proprio così la banda del canale: quanto basta perché zeri e uni restino distinguibili.
+@ For the triangular wave the first harmonic is enough, the square one needs nine, four of them zero; the sawtooth and the pulse ask for about a dozen. Whoever transmits a digital signal, that is a row of square waves, chooses the bandwidth of the channel in just this way: enough for zeros and ones to remain distinguishable.
+
+# formalismo
+::: legge Identità di Parseval ¦ Parseval's identity
+Se $f$ ha periodo $2\pi$ e quadrato integrabile,
+@ If $f$ has period $2\pi$ and integrable square,
+$$\frac1{2\pi}\int_{-\pi}^\pi f(x)^2\,dx=\frac{a_0^2}4+\frac12\sum_{n=1}^\infty\big(a_n^2+b_n^2\big).$$
+:::
+È il teorema di Pitagora nello spazio delle funzioni: il quadrato della lunghezza è la somma dei quadrati delle componenti perpendicolari. Fermandosi a $N$ armoniche, l'energia che manca è esattamente quella dei termini lasciati fuori.
+@ It is Pythagoras' theorem in the space of functions: the square of the length is the sum of the squares of the perpendicular components. Stopping at $N$ harmonics, the missing energy is exactly that of the terms left out.
+::: legge Teorema del campionamento ¦ Sampling theorem
+Un segnale le cui frequenze stanno tutte sotto $B$ è determinato dai suoi campioni, se questi sono presi a una frequenza $f_s>2B$. Con campioni più radi, una frequenza $f$ diventa indistinguibile da $|f-f_s|$.
+@ A signal whose frequencies all lie below $B$ is determined by its samples, if these are taken at a rate $f_s>2B$. With sparser samples, a frequency $f$ becomes indistinguishable from $|f-f_s|$.
+:::
+::: lettura Due onde, gli stessi campioni ¦ Two waves, the same samples
+{{fig:campioni}}
+---
+$$\parte{a}{f=9}\qquad\parte{c}{f_s=10}\qquad\parte{b}{|f-f_s|=1}$$
+[a] $f=9$ : l'onda vera: nove oscillazioni al secondo
+@ the true wave: nine oscillations per second
+[c] $f_s=10$ : dieci fotografie al secondo, troppo poche per seguirla
+@ ten snapshots per second, too few to follow it
+[b] $|f-f_s|=1$ : l'onda lenta che passa per gli stessi punti, ed è quella che si vede
+@ the slow wave through the same points, and it is the one we see
+:::
+Le ruote del film sono questo. Con ventiquattro fotogrammi al secondo, una ruota i cui raggi tornano in posizione poco meno di ventiquattro volte al secondo appare ruotare lentamente all'indietro. Nell'audio digitale si campiona a $44{,}1$ kHz perché l'orecchio arriva a circa $20$, e prima di campionare un filtro elimina tutto ciò che sta più in alto: dopo, l'inganno sarebbe irreparabile.
+@ The wheels of the film are this. With twenty-four frames per second, a wheel whose spokes return to position a little less than twenty-four times per second appears to turn slowly backwards. In digital audio we sample at $44.1$ kHz because the ear reaches about $20$, and before sampling a filter removes everything higher: afterwards, the deception would be beyond repair.
+Con $N$ campioni la ricetta ha $N$ ingredienti, e si chiama **trasformata discreta di Fourier**: $X_k=\sum_{j=0}^{N-1}s_j\,e^{-2\pi ijk/N}$. È un prodotto fra una matrice e un vettore, e costa $N^2$ moltiplicazioni. La **trasformata veloce** arriva allo stesso risultato con circa $N\log_2N$: per un milione di campioni, venti milioni di operazioni invece di mille miliardi.
+@ With $N$ samples the recipe has $N$ ingredients, and is called the **discrete Fourier transform**: $X_k=\sum_{j=0}^{N-1}s_j\,e^{-2\pi ijk/N}$. It is a product of a matrix and a vector, and costs $N^2$ multiplications. The **fast transform** reaches the same result with about $N\log_2N$: for a million samples, twenty million operations instead of a million million.
+| Uso | Che cosa si fa alle armoniche |
+@ | Use | What is done to the harmonics |
+|---|---|
+| filtro | si moltiplica ciascuna per un fattore |
+@ | filter | each is multiplied by a factor |
+| compressione | si tengono le più grandi, si arrotondano |
+@ | compression | the largest are kept and rounded |
+| derivata | l'armonica $n$ si moltiplica per $n$ |
+@ | derivative | harmonic $n$ is multiplied by $n$ |
+| calore in un anello | l'armonica $n$ si smorza come $e^{-n^2kt}$ |
+@ | heat in a ring | harmonic $n$ fades like $e^{-n^2kt}$ |
+::: approfondimento Un algoritmo scoperto due volte ¦ An algorithm discovered twice
+Nel 1965 James Cooley e John Tukey pubblicarono la trasformata veloce. Una delle spinte veniva dalla guerra fredda: per vietare gli esperimenti nucleari sotterranei bisognava riconoscerli dai sismogrammi, e servivano analisi di frequenza rapide su molti strumenti. Il metodo si diffuse in pochi anni in ogni laboratorio. Più tardi si scoprì che Gauss lo aveva usato attorno al 1805 per interpolare l'orbita di un asteroide, due anni prima della memoria di Fourier, in un manoscritto in latino pubblicato dopo la sua morte e rimasto a lungo inosservato. L'idea è dividere i campioni in pari e dispari, trasformare le due metà e ricomporle: la stessa strategia dell'ordinamento per fusione. La versione quantistica di questa trasformata sta al centro dell'algoritmo di Shor.
+@ In 1965 James Cooley and John Tukey published the fast transform. One of the motives came from the cold war: to ban underground nuclear tests it was necessary to recognise them from seismograms, and fast frequency analyses on many instruments were needed. Within a few years the method spread to every laboratory. Later it was discovered that Gauss had used it around 1805 to interpolate the orbit of an asteroid, two years before Fourier's memoir, in a manuscript in Latin published after his death and long overlooked. The idea is to divide the samples into even and odd, transform the two halves and put them back together: the same strategy as merge sort. The quantum version of this transform is at the heart of Shor's algorithm.
+:::
+
+# dimostrazione
+**Parseval, per una somma finita.** Sia $f=\tfrac{a_0}2+\sum_{n\le N}(a_n\cos nx+b_n\sin nx)$. Nel quadrato i prodotti fra armoniche diverse hanno integrale zero su un periodo. Restano i quadrati, con media $\tfrac12$ ciascuno, e la costante $\tfrac{a_0^2}4$. Per le serie infinite si passa al limite. $\square$
+@ **Parseval, for a finite sum.** Let $f=\tfrac{a_0}2+\sum_{n\le N}(a_n\cos nx+b_n\sin nx)$. In the square the products of different harmonics have zero integral over a period. The squares remain, with mean $\tfrac12$ each, and the constant $\tfrac{a_0^2}4$. For infinite series we pass to the limit. $\square$
+**L'inganno dei campioni.** Agli istanti $t_j=\tfrac j{f_s}$ si ha $\cos(2\pi ft_j)=\cos\left(2\pi\tfrac{f}{f_s}j\right)$. Togliere $2\pi j$ all'angolo, che è un numero intero di giri, lascia il valore uguale: $\cos\left(2\pi\tfrac{f-f_s}{f_s}j\right)$. Quindi $f$ e $|f-f_s|$ danno gli stessi numeri, e nessun calcolo successivo può separarle. $\square$
+@ **The deception of the samples.** At the instants $t_j=\tfrac j{f_s}$ we have $\cos(2\pi ft_j)=\cos\left(2\pi\tfrac{f}{f_s}j\right)$. Removing $2\pi j$ from the angle, which is a whole number of turns, leaves the value unchanged: $\cos\left(2\pi\tfrac{f-f_s}{f_s}j\right)$. Hence $f$ and $|f-f_s|$ give the same numbers, and no later calculation can separate them. $\square$
+
+# esempi
+::: esempio Quanta onda in poche armoniche ¦ How much wave in few harmonics
+Che parte dell'energia dell'onda quadra sta nelle prime tre armoniche diverse da zero?
+@ What part of the energy of the square wave lies in the first three non-zero harmonics?
+**Il totale.** La media di $f^2$ è $1$.
+@ **The total.** The mean of $f^2$ is $1$.
+**I contributi.** $\tfrac12b_n^2=\tfrac8{\pi^2n^2}$: per $n=1,3,5$ valgono $0{,}8106$, $0{,}0901$, $0{,}0324$.
+@ **The contributions.** $\tfrac12b_n^2=\tfrac8{\pi^2n^2}$: for $n=1,3,5$ they are $0.8106$, $0.0901$, $0.0324$.
+**Il risultato.** Il $93{,}3\%$ dell'energia in tre numeri. Il restante $6{,}7\%$ è sparso su infinite frequenze, e tiene dritti gli spigoli.
+@ **The result.** $93.3\%$ of the energy in three numbers. The remaining $6.7\%$ is spread over infinitely many frequencies, and keeps the corners straight.
+:::
+::: esempio Il calore cancella i dettagli ¦ Heat erases the details
+In un anello di metallo la temperatura $u(x,t)$ obbedisce a $u_t=k\,u_{xx}$. All'inizio $u=10\sin x+4\sin5x$. Come evolve?
+@ In a metal ring the temperature $u(x,t)$ obeys $u_t=k\,u_{xx}$. At the start $u=10\sin x+4\sin5x$. How does it evolve?
+**Un'armonica alla volta.** Si prova $u=c(t)\sin nx$: l'equazione diventa $c'=-n^2k\,c$, con soluzione $c(t)=c(0)e^{-n^2kt}$.
+@ **One harmonic at a time.** Try $u=c(t)\sin nx$: the equation becomes $c'=-n^2k\,c$, with solution $c(t)=c(0)e^{-n^2kt}$.
+**La somma.** $u=10e^{-kt}\sin x+4e^{-25kt}\sin5x$. Un'equazione alle derivate parziali è diventata una lista di equazioni indipendenti.
+@ **The sum.** $u=10e^{-kt}\sin x+4e^{-25kt}\sin5x$. A partial differential equation has become a list of independent equations.
+**La lettura.** Quando la prima armonica si è dimezzata, la quinta è ridotta di $2^{25}$ volte. Le asperità fini spariscono quasi subito, e per questo è impossibile risalire dal presente freddo al dettaglio di partenza.
+@ **The reading.** When the first harmonic has halved, the fifth is reduced $2^{25}$ times. Fine roughness disappears almost at once, and this is why it is impossible to go back from the cold present to the original detail.
+:::
+Il programma nasconde due note in un segnale rumoroso, calcola la trasformata discreta e le ritrova.
+@ The program hides two notes in a noisy signal, calculates the discrete transform and finds them again.
+```python Due note nel rumore ¦ Two notes in the noise
+import cmath
+import random
+from math import pi, sin
+
+random.seed(3)
+N = 64
+⟦segnale¦signal⟧ = [
+    sin(2 * pi * 5 * j / N) + 0.5 * sin(2 * pi * 12 * j / N) + random.gauss(0, 0.4) for j in range(N)
+]
+
+⟦ampiezza¦amplitude⟧ = {}
+for k in range(1, N // 2):
+    X = sum(s * cmath.exp(-2j * pi * j * k / N) for j, s in enumerate(⟦segnale¦signal⟧))
+    ⟦ampiezza¦amplitude⟧[k] = 2 * abs(X) / N
+
+⟦prime¦top⟧ = sorted(⟦ampiezza¦amplitude⟧, key=⟦ampiezza¦amplitude⟧.get, reverse=True)[:4]
+for k in ⟦prime¦top⟧:
+    print(f"⟦frequenza¦frequency⟧ {k:2}: {⟦ampiezza¦amplitude⟧[k]:.2f}", "#" * round(20 * ⟦ampiezza¦amplitude⟧[k]))
+>>> uscita
+⟦frequenza  5: 0.93 ###################¦frequency  5: 0.93 ###################⟧
+⟦frequenza 12: 0.44 #########¦frequency 12: 0.44 #########⟧
+⟦frequenza 28: 0.19 ####¦frequency 28: 0.19 ####⟧
+⟦frequenza  4: 0.19 ####¦frequency  4: 0.19 ####⟧
+```
+Le due note emergono con ampiezze vicine a $1$ e a $0{,}5$. Il rumore, che nel tempo sommergeva la seconda, si distribuisce fra tutte le frequenze e in ciascuna resta basso.
+@ The two notes emerge with amplitudes close to $1$ and to $0.5$. The noise, which in time submerged the second one, spreads over all the frequencies and in each stays low.
+
+# errori
+::: errore Campionare esattamente al doppio ¦ Sampling at exactly twice
+Con $f_s=2f$ si può cadere sempre negli zeri dell'onda e registrare silenzio. La condizione è stretta, $f_s>2B$, e in pratica si lascia un margine.
+@ With $f_s=2f$ we may always fall on the zeros of the wave and record silence. The condition is strict, $f_s>2B$, and in practice a margin is left.
+:::
+::: errore Filtrare dopo avere campionato ¦ Filtering after sampling
+Una frequenza ripiegata cade fra quelle buone, con lo stesso aspetto. Il filtro va messo prima del campionatore.
+@ A folded frequency falls among the good ones, looking just like them. The filter must be placed before the sampler.
+:::
+::: errore Aggiungere armoniche per togliere il ricciolo ¦ Adding harmonics to remove the curl
+Il picco di Gibbs resta alto $0{,}18$ con qualunque numero di armoniche. Si attenua abbassando gradualmente le ultime invece di troncarle di colpo, e accettando un salto meno ripido.
+@ The Gibbs peak stays $0.18$ high with any number of harmonics. It is softened by lowering the last ones gradually instead of cutting them off at once, and accepting a less steep jump.
+:::
+
+# esercizi
+::: esercizio Una nota inventata ¦ An invented note [base]
+Un ultrasuono di $30$ kHz arriva a un convertitore che campiona a $44{,}1$ kHz senza filtro. Quale nota si registra?
+@ An ultrasound of $30$ kHz reaches a converter sampling at $44.1$ kHz without a filter. Which note is recorded?
+>>> soluzione
+**Il controllo.** $44{,}1<2\cdot30$: i campioni sono troppo radi.
+@ **The check.** $44.1<2\cdot30$: the samples are too sparse.
+---
+**La frequenza apparente.** $|30-44{,}1|=14{,}1$ kHz, ben udibile. Il filtro d'ingresso serve a questo.
+@ **The apparent frequency.** $|30-44.1|=14.1$ kHz, clearly audible. This is what the input filter is for.
+:::
+::: esercizio Una somma dall'energia ¦ A sum from the energy [base]
+Applica Parseval all'onda quadra e trova $1+\tfrac1{3^2}+\tfrac1{5^2}+\dots$
+@ Apply Parseval to the square wave and find $1+\tfrac1{3^2}+\tfrac1{5^2}+\dots$
+>>> soluzione
+**L'identità.** $1=\tfrac12\cdot\tfrac{16}{\pi^2}\left(1+\tfrac19+\tfrac1{25}+\dots\right)$.
+@ **The identity.** $1=\tfrac12\cdot\tfrac{16}{\pi^2}\left(1+\tfrac19+\tfrac1{25}+\dots\right)$.
+---
+**La somma.** $\tfrac{\pi^2}8\approx1{,}2337$.
+@ **The sum.** $\tfrac{\pi^2}8\approx1.2337$.
+:::
+::: esercizio Un filtro che ammorbidisce ¦ A filter that softens [medio]
+Un circuito attenua la frequenza $n$ del fattore $\tfrac1{\sqrt{1+n^2}}$. Riceve l'onda quadra $\tfrac4\pi\sum\tfrac{\sin nx}n$ con $n$ dispari. Confronta la terza armonica con la prima, prima e dopo.
+@ A circuit attenuates frequency $n$ by the factor $\tfrac1{\sqrt{1+n^2}}$. It receives the square wave $\tfrac4\pi\sum\tfrac{\sin nx}n$ with $n$ odd. Compare the third harmonic with the first, before and after.
+>>> soluzione
+**Prima.** Il rapporto è $\tfrac13=33\%$.
+@ **Before.** The ratio is $\tfrac13=33\%$.
+---
+**I fattori.** $\tfrac1{\sqrt2}=0{,}707$ e $\tfrac1{\sqrt{10}}=0{,}316$.
+@ **The factors.** $\tfrac1{\sqrt2}=0.707$ and $\tfrac1{\sqrt{10}}=0.316$.
+---
+**Dopo.** $\tfrac13\cdot\tfrac{0{,}316}{0{,}707}=15\%$. Le ampiezze calano ora circa come $\tfrac1{n^2}$, e i salti sono diventati rampe: l'uscita somiglia a un'onda triangolare.
+@ **After.** $\tfrac13\cdot\tfrac{0.316}{0.707}=15\%$. The amplitudes now fall roughly like $\tfrac1{n^2}$, and the jumps have become ramps: the output resembles a triangular wave.
+:::
+::: esercizio Quando resta una sola onda ¦ When a single wave remains [medio]
+Nell'anello dell'esempio l'inizio è $u=\sin x+\sin3x$. Dopo quanto tempo la terza armonica è l'$1\%$ della prima?
+@ In the ring of the example the start is $u=\sin x+\sin3x$. After how long is the third harmonic $1\%$ of the first?
+>>> soluzione
+**Il rapporto.** $\tfrac{e^{-9kt}}{e^{-kt}}=e^{-8kt}$.
+@ **The ratio.** $\tfrac{e^{-9kt}}{e^{-kt}}=e^{-8kt}$.
+---
+**Il tempo.** $8kt=\ln100$, quindi $kt=0{,}576$. In quel momento la prima vale ancora $e^{-0{,}576}=0{,}56$: ogni distribuzione di temperatura, prima di spegnersi, diventa una sinusoide.
+@ **The time.** $8kt=\ln100$, hence $kt=0.576$. At that moment the first is still $e^{-0.576}=0.56$: every distribution of temperature, before dying out, becomes a sine wave.
+:::
+::: esercizio Il conto della trasformata veloce ¦ The cost of the fast transform [avanzato]
+Mostra che la trasformata di $N$ campioni si ottiene da due trasformate di $\tfrac N2$ campioni, e che il costo soddisfa $T(N)=2T\left(\tfrac N2\right)+cN$. Quanto vale $T(N)$ per $N=2^m$?
+@ Show that the transform of $N$ samples is obtained from two transforms of $\tfrac N2$ samples, and that the cost satisfies $T(N)=2T\left(\tfrac N2\right)+cN$. What is $T(N)$ for $N=2^m$?
+>>> soluzione
+**Pari e dispari.** $X_k=\sum_js_{2j}\,w^{2jk}+w^k\sum_js_{2j+1}\,w^{2jk}$, con $w=e^{-2\pi i/N}$.
+@ **Even and odd.** $X_k=\sum_js_{2j}\,w^{2jk}+w^k\sum_js_{2j+1}\,w^{2jk}$, with $w=e^{-2\pi i/N}$.
+---
+**Le due metà.** $w^2=e^{-2\pi i/(N/2)}$: le due somme sono trasformate di $\tfrac N2$ campioni, $P_k$ e $D_k$. Poiché $w^{k+N/2}=-w^k$, si ha $X_k=P_k+w^kD_k$ e $X_{k+N/2}=P_k-w^kD_k$.
+@ **The two halves.** $w^2=e^{-2\pi i/(N/2)}$: the two sums are transforms of $\tfrac N2$ samples, $P_k$ and $D_k$. Since $w^{k+N/2}=-w^k$, we have $X_k=P_k+w^kD_k$ and $X_{k+N/2}=P_k-w^kD_k$.
+---
+**Il costo.** Ricomporre costa un multiplo di $N$, su ognuno degli $m=\log_2N$ livelli: $T(N)=cN\log_2N+N\,T(1)$.
+@ **The cost.** Recombining costs a multiple of $N$, on each of the $m=\log_2N$ levels: $T(N)=cN\log_2N+N\,T(1)$.
+:::
+
+# domande
+::: domanda Raccogliere energia ¦ Gathering energy
+Si tengono $N$ armoniche di un'onda. Passando a $N+1$, lo scarto quadratico medio:
+@ We keep $N$ harmonics of a wave. Passing to $N+1$, the mean squared error:
+( ) Può crescere, se la nuova armonica è sbagliata. | Il coefficiente di Fourier è il migliore possibile, al peggio zero.
+@ May grow, if the new harmonic is wrong. | The Fourier coefficient is the best possible, at worst zero.
+(x) Cala o resta uguale. | Si toglie la quantità $\tfrac12(a_{N+1}^2+b_{N+1}^2)$, che è positiva o nulla.
+@ Falls or stays the same. | The quantity $\tfrac12(a_{N+1}^2+b_{N+1}^2)$, positive or zero, is removed.
+( ) Si dimezza. | Dipende da quanta energia sta nella nuova armonica.
+@ Halves. | It depends on how much energy lies in the new harmonic.
+:::
+::: domanda La ruota ferma ¦ The still wheel
+Un film ha $24$ fotogrammi al secondo. Una ruota con $8$ raggi uguali appare ferma. Quale velocità è compatibile?
+@ A film has $24$ frames per second. A wheel with $8$ identical spokes appears still. Which speed is compatible?
+( ) Soltanto zero. | Una rotazione che riporta un raggio sul vicino è invisibile.
+@ Only zero. | A rotation that takes one spoke onto the next is invisible.
+(x) $3$ giri al secondo. | Fra due fotogrammi la ruota fa $\tfrac3{24}=\tfrac18$ di giro, e ogni raggio prende il posto del successivo.
+@ $3$ turns per second. | Between two frames the wheel makes $\tfrac3{24}=\tfrac18$ of a turn, and every spoke takes the place of the next.
+( ) $4$ giri al secondo. | In un fotogramma farebbe un sesto di giro, che con $8$ raggi si vede.
+@ $4$ turns per second. | In one frame it would make a sixth of a turn, which with $8$ spokes can be seen.
+:::
+::: domanda Che cosa si può buttare ¦ What can be thrown away
+Una fotografia di un cielo sfumato si comprime molto meglio di una pagina di testo stampato, con lo stesso metodo a frequenze. Perché?
+@ A photograph of a hazy sky compresses much better than a page of printed text, with the same frequency method. Why?
+( ) Il cielo ha meno pixel. | A parità di dimensioni il numero di pixel è lo stesso.
+@ The sky has fewer pixels. | For the same dimensions the number of pixels is the same.
+( ) Il testo ha più colori. | Di solito ne ha due.
+@ The text has more colours. | It usually has two.
+(x) Il testo è fatto di salti, e la sua energia è sparsa su molte frequenze. | Le sfumature stanno in poche frequenze basse; i bordi netti ne chiedono molte alte.
+@ Text is made of jumps, and its energy is spread over many frequencies. | Gradations lie in a few low frequencies; sharp edges ask for many high ones.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- L'energia di un'onda è la somma delle energie delle sue armoniche.
+@ The energy of a wave is the sum of the energies of its harmonics.
+- Per fedeltà si campiona oltre il doppio della frequenza più alta, dopo avere filtrato.
+@ For fidelity we sample at more than twice the highest frequency, after filtering.
+- Troncare una serie lascia un ricciolo accanto ai salti, alto uguale per sempre.
+@ Truncating a series leaves a curl next to the jumps, equally high for ever.
+- Nella descrizione a frequenze derivare è moltiplicare: molte equazioni si separano.
+@ In the frequency description differentiating is multiplying: many equations separate.
+:::
+**Prima di questa lezione**: [Scomporre un'onda](unit:serie-di-potenze-e-di-fourier-3).
+@ **Before this lesson**: [Taking a wave apart](unit:serie-di-potenze-e-di-fourier-3).
+**Dopo questa lezione**: [Leggi scritte come pendenze](unit:equazioni-differenziali-1). Per l'uso delle stesse idee sui dati: [Comprimere, consigliare, diffidare](unit:decomposizione-ai-valori-singolari-4).
+@ **After this lesson**: [Laws written as slopes](unit:equazioni-differenziali-1). For the same ideas used on data: [Compressing, recommending, distrusting](unit:decomposizione-ai-valori-singolari-4).
+**Per approfondire**: C. E. Shannon, *Communication in the Presence of Noise*, 1949; T. W. Körner, *Fourier Analysis*, i primi venti capitoli.
+@ **Further reading**: C. E. Shannon, *Communication in the Presence of Noise*, 1949; T. W. Körner, *Fourier Analysis*, the first twenty chapters.

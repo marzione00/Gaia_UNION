@@ -1,0 +1,282 @@
+unit: serie-di-potenze-e-di-fourier-2
+titolo: Il raggio di convergenza ¦ The radius of convergence
+sottotitolo: Perché la zona buona è un cerchio, come si calcola, che cosa accade sul bordo ¦ Why the good zone is a circle, how it is calculated, what happens on the border
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Un guasto invisibile ¦ An invisible breakdown
+La funzione $\tfrac1{1+x^2}$ è liscia e tranquilla su tutta la retta. Eppure la sua serie, $1-x^2+x^4-x^6+\dots$, smette di funzionare esattamente a $x=1$ e a $x=-1$. Nella lezione precedente il raggio arrivava fino al primo guasto della funzione. Dov'è il guasto, se il grafico non ne mostra alcuno?
+@ The function $\tfrac1{1+x^2}$ is smooth and calm on the whole line. And yet its series, $1-x^2+x^4-x^6+\dots$, stops working exactly at $x=1$ and at $x=-1$. In the previous lesson the radius reached up to the first breakdown of the function. Where is the breakdown, if the graph shows none?
+:::
+La risposta sta fuori dalla retta, fra i numeri complessi. Per arrivarci servono le ragioni precise della convergenza: perché la zona buona è sempre simmetrica attorno al centro, come se ne calcola l'ampiezza guardando i coefficienti, che cosa si può dire nei punti di confine. Serve anche una distinzione che i matematici impiegarono decenni a mettere a fuoco: convergere in ogni punto e convergere tutti insieme sono due cose diverse.
+@ The answer lies off the line, among the complex numbers. To get there we need the precise reasons for convergence: why the good zone is always symmetric around the centre, how its width is calculated by looking at the coefficients, what can be said at the border points. We also need a distinction that took mathematicians decades to bring into focus: converging at every point and converging all together are two different things.
+
+# idea
+::: idea Un confronto che si propaga verso l'interno ¦ A comparison that spreads inwards
+Se una serie di potenze converge in un punto a distanza $\rho$ dal centro, in ogni punto più vicino i suoi termini sono più piccoli di quelli di una serie geometrica. La convergenza in un punto solo garantisce quindi un intero disco.
+@ If a power series converges at a point at distance $\rho$ from the centre, at every closer point its terms are smaller than those of a geometric series. Convergence at a single point therefore guarantees a whole disc.
+:::
+È come provare la resistenza del ghiaccio su un lago che si assottiglia allontanandosi dalla riva. Se regge a dieci metri, regge a cinque. Se cede a venti, cede a trenta. Esiste una distanza che separa i due comportamenti, e per trovarla bastano pochi sondaggi: fra dieci e venti metri si prova a quindici, e così via.
+@ It is like testing the strength of the ice on a lake that thins as we move away from the shore. If it holds at ten metres, it holds at five. If it gives way at twenty, it gives way at thirty. There is a distance separating the two behaviours, and a few soundings are enough to find it: between ten and twenty metres we try at fifteen, and so on.
+Nei coefficienti questa distanza è già scritta. Se $a_n$ cresce come $3^n$, i termini $a_nx^n$ si comportano come $(3x)^n$ e il raggio è $\tfrac13$. Il raggio è l'inverso del ritmo con cui crescono i coefficienti.
+@ In the coefficients this distance is already written. If $a_n$ grows like $3^n$, the terms $a_nx^n$ behave like $(3x)^n$ and the radius is $\tfrac13$. The radius is the inverse of the rate at which the coefficients grow.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Sul lago la distanza si misura lungo una direzione. I punti di una serie stanno nel piano complesso, e la riva sicura è un cerchio intero.
+@ On the lake the distance is measured along one direction. The points of a series lie in the complex plane, and the safe zone is a whole circle.
+- Il ghiaccio al limite cede oppure regge. Sul cerchio di confine la stessa serie può convergere in un punto e divergere in quello opposto.
+@ Ice at the limit either gives way or holds. On the border circle the same series can converge at one point and diverge at the opposite one.
+
+# esperimento
+::: previsione Sul confine ¦ On the border
+$\sum\tfrac{x^n}n$ ha raggio $1$. Che cosa succede in $x=1$ e in $x=-1$?
+@ $\sum\tfrac{x^n}n$ has radius $1$. What happens at $x=1$ and at $x=-1$?
+( ) converge in entrambi
+@ it converges at both
+( ) diverge in entrambi
+@ it diverges at both
+( ) converge in $1$, diverge in $-1$
+@ it converges at $1$, diverges at $-1$
+(x) diverge in $1$, converge in $-1$
+@ it diverges at $1$, converges at $-1$
+>>> esito
+In $1$ è la serie armonica, che diverge. In $-1$ ha segni alterni e termini che calano, quindi converge, a $-\ln2$. Il raggio dice tutto dell'interno e dell'esterno, e tace sul confine.
+@ At $1$ it is the harmonic series, which diverges. At $-1$ it has alternating signs and decreasing terms, hence it converges, to $-\ln2$. The radius says everything about the inside and the outside, and is silent about the border.
+:::
+::: laboratorio successioni
+{"termine":"0.8^n/n","vista":"somme","limite":1.6094,"eps":0.05,"quanti":40,"scelte":[{"nome":"x = 0.8","termine":"0.8^n/n","limite":1.6094},{"nome":"x = 0.95","termine":"0.95^n/n","limite":2.9957},{"nome":"x = −1","termine":"(-1)^n/n","limite":-0.6931},{"nome":"x = 1","termine":"1/n","limite":null},{"nome":"x = −1.1","termine":"(-1)^n*1.1^n/n","limite":null}]}
+---
+Sono le somme parziali di $\sum\tfrac{x^n}n$ in cinque punti. Passa da uno all'altro: dopo quanti termini le somme entrano nella fascia? Che differenza c'è, a occhio, fra $x=0{,}95$ e $x=1$ nei primi quaranta termini?
+@ These are the partial sums of $\sum\tfrac{x^n}n$ at five points. Move from one to the other: after how many terms do the sums enter the band? What difference is there, at a glance, between $x=0.95$ and $x=1$ in the first forty terms?
+:::
+Avvicinandosi al confine la convergenza si fa faticosa: a $0{,}8$ bastano pochi termini, a $0{,}95$ ne servono decine. I primi quaranta termini di $0{,}95$ e di $1$ si somigliano, eppure uno ha una somma e l'altro no. Guardare le prime somme lascia il dubbio; il criterio lo toglie.
+@ As we approach the border the convergence becomes laborious: at $0.8$ a few terms are enough, at $0.95$ dozens are needed. The first forty terms at $0.95$ and at $1$ resemble each other, and yet one has a sum and the other does not. Looking at the first sums leaves the doubt; the criterion removes it.
+
+# formalismo
+::: legge Esistenza e calcolo del raggio ¦ Existence and calculation of the radius
+Per ogni serie $\sum a_n(x-c)^n$ esiste $R$, fra $0$ e infinito, tale che la serie converge assolutamente per $|x-c|<R$ e diverge per $|x-c|>R$. Se i limiti esistono,
+@ For every series $\sum a_n(x-c)^n$ there exists $R$, between $0$ and infinity, such that the series converges absolutely for $|x-c|<R$ and diverges for $|x-c|>R$. If the limits exist,
+$$R=\lim_{n\to\infty}\left|\frac{a_n}{a_{n+1}}\right|\qquad\text{⟦oppure¦or⟧}\qquad\frac1R=\lim_{n\to\infty}\sqrt[n]{|a_n|}.$$
+:::
+Il teorema vale parola per parola con $x$, $c$ e $a_n$ complessi: la distanza $|x-c|$ è quella del piano, e la zona buona è un disco. Sulla retta si vede soltanto il suo diametro.
+@ The theorem holds word for word with $x$, $c$ and $a_n$ complex: the distance $|x-c|$ is that of the plane, and the good zone is a disc. On the line we see only its diameter.
+::: lettura Il disco che tocca il primo guasto ¦ The disc that touches the first breakdown
+{{fig:disco}}
+---
+$$\frac1{1+z^2}\qquad\parte{p}{z=\pm i}\qquad\parte{a}{c=0,\;R=1}\qquad\parte{b}{c=1,\;R=\sqrt2}$$
+[p] $\pm i$ : i due punti in cui $1+z^2=0$: sulla retta reale sono invisibili
+@ the two points where $1+z^2=0$: on the real line they are invisible
+[a] $c=0$ : il disco si allarga fino a toccarli, a distanza $1$
+@ the disc widens until it touches them, at distance $1$
+[b] $c=1$ : da un altro centro la distanza è $\sqrt2$, e il disco è più grande
+@ from another centre the distance is $\sqrt2$, and the disc is larger
+:::
+Ecco il guasto del problema iniziale: $\tfrac1{1+z^2}$ esplode in $i$ e in $-i$, a distanza $1$ dal centro. Il grafico reale passa in mezzo ai due punti senza vederli, e la serie, che ragiona con le distanze del piano, li sente entrambi.
+@ Here is the breakdown of the opening problem: $\tfrac1{1+z^2}$ blows up at $i$ and at $-i$, at distance $1$ from the centre. The real graph passes between the two points without seeing them, and the series, which reasons with the distances of the plane, feels both.
+Sul bordo si esaminano i punti con i criteri delle serie numeriche.
+@ On the border we examine the points with the tests for numerical series.
+| Serie, $R=1$ | In $x=1$ | In $x=-1$ |
+@ | Series, $R=1$ | At $x=1$ | At $x=-1$ |
+|---|---|---|
+| $\sum x^n$ | diverge | diverge |
+@ | $\sum x^n$ | diverges | diverges |
+| $\sum\tfrac{x^n}n$ | diverge | converge |
+@ | $\sum\tfrac{x^n}n$ | diverges | converges |
+| $\sum\tfrac{x^n}{n^2}$ | converge | converge |
+@ | $\sum\tfrac{x^n}{n^2}$ | converges | converges |
+::: definizione Convergenza uniforme ¦ Uniform convergence
+Le funzioni $f_n$ convergono a $f$ **uniformemente** su un insieme $E$ se il più grande scarto su $E$, cioè $\sup_{x\in E}|f_n(x)-f(x)|$, tende a zero.
+@ The functions $f_n$ converge to $f$ **uniformly** on a set $E$ if the largest error on $E$, that is $\sup_{x\in E}|f_n(x)-f(x)|$, tends to zero.
+:::
+La convergenza punto per punto lascia a ogni $x$ il suo tempo; quella uniforme pretende un tempo comune. $x^n$ su $[0,1)$ tende a zero in ogni punto, e lo scarto più grande resta $1$ per ogni $n$, perché c'è sempre un punto abbastanza vicino a $1$ in ritardo. Il limite di funzioni continue che convergono uniformemente è continuo, e l'integrale del limite è il limite degli integrali. Una serie di potenze converge uniformemente su ogni disco **più piccolo** del suo: per questo si può derivare e integrare termine per termine.
+@ Pointwise convergence leaves every $x$ its own time; uniform convergence demands a common time. $x^n$ on $[0,1)$ tends to zero at every point, and the largest error stays $1$ for every $n$, because there is always a point close enough to $1$ that is late. The limit of continuous functions converging uniformly is continuous, and the integral of the limit is the limit of the integrals. A power series converges uniformly on every disc **smaller** than its own: this is why it can be differentiated and integrated term by term.
+Una funzione uguale alla somma della sua serie attorno a ogni punto si dice **analitica**. Lo sono i polinomi, l'esponenziale, il seno, i quozienti dove il denominatore è diverso da zero. Avere tutte le derivate è una condizione più debole, come mostra l'approfondimento.
+@ A function equal to the sum of its series around every point is called **analytic**. Polynomials, the exponential, the sine, quotients where the denominator is different from zero are analytic. Having all the derivatives is a weaker condition, as the box below shows.
+::: approfondimento Una funzione che inganna Taylor ¦ A function that deceives Taylor
+Sia $f(x)=e^{-1/x^2}$ per $x\neq0$ e $f(0)=0$. Vicino a zero è così piatta che tutte le sue derivate in $0$ valgono zero. La sua serie di Taylor è quindi $0+0+0+\dots$, che converge ovunque, e converge alla funzione sbagliata: $f$ è positiva in ogni punto diverso dall'origine. Cauchy la presentò nel 1823 contro l'idea, diffusa da Lagrange, che le derivate in un punto contenessero tutta la funzione. Nel piano complesso il mistero si chiarisce: mettendo $x=iy$ si ha $e^{1/y^2}$, che vicino a zero esplode. L'origine, che sulla retta sembra il punto più tranquillo, è un guasto gravissimo. Funzioni di questo tipo sono preziose per costruire raccordi perfettamente lisci fra due curve, per esempio nella grafica e nella teoria dei segnali.
+@ Let $f(x)=e^{-1/x^2}$ for $x\neq0$ and $f(0)=0$. Near zero it is so flat that all its derivatives at $0$ are zero. Its Taylor series is therefore $0+0+0+\dots$, which converges everywhere, and converges to the wrong function: $f$ is positive at every point different from the origin. Cauchy presented it in 1823 against the idea, spread by Lagrange, that the derivatives at a point contained the whole function. In the complex plane the mystery is cleared up: putting $x=iy$ we have $e^{1/y^2}$, which near zero blows up. The origin, which on the line looks like the calmest point, is a very serious breakdown. Functions of this kind are precious for building perfectly smooth joins between two curves, for example in graphics and in signal theory.
+:::
+
+# dimostrazione
+**La convergenza si propaga verso l'interno.** Si prenda $c=0$ e si supponga che $\sum a_nx_0^n$ converga. Allora i suoi termini tendono a zero, e quindi sono limitati: $|a_nx_0^n|\le M$. Per $|x|<|x_0|$ si ponga $q=\tfrac{|x|}{|x_0|}<1$:
+@ **Convergence spreads inwards.** Take $c=0$ and suppose that $\sum a_nx_0^n$ converges. Then its terms tend to zero, and hence are bounded: $|a_nx_0^n|\le M$. For $|x|<|x_0|$ set $q=\tfrac{|x|}{|x_0|}<1$:
+$$|a_nx^n|=|a_nx_0^n|\left|\frac x{x_0}\right|^n\le M\,q^n.$$
+La serie geometrica $\sum Mq^n$ converge, e per confronto converge assolutamente $\sum a_nx^n$. Se la serie diverge in $x_1$, deve quindi divergere in ogni punto più lontano. L'estremo superiore delle distanze a cui converge è il raggio $R$. $\square$
+@ The geometric series $\sum Mq^n$ converges, and by comparison $\sum a_nx^n$ converges absolutely. If the series diverges at $x_1$, it must therefore diverge at every farther point. The supremum of the distances at which it converges is the radius $R$. $\square$
+**La formula del rapporto.** Il rapporto fra due termini consecutivi è $\left|\tfrac{a_{n+1}}{a_n}\right||x|$, che tende a $\tfrac{|x|}R$. Per il criterio del rapporto la serie converge se questo limite è minore di $1$, diverge se è maggiore. $\square$
+@ **The ratio formula.** The ratio between two consecutive terms is $\left|\tfrac{a_{n+1}}{a_n}\right||x|$, which tends to $\tfrac{|x|}R$. By the ratio test the series converges if this limit is less than $1$, diverges if it is greater. $\square$
+
+# esempi
+::: esempio Quattro raggi ¦ Four radii
+Trovare $R$ per $\sum\tfrac{n}{2^n}x^n$, $\sum\tfrac{x^n}{n!}$, $\sum n!\,x^n$, $\sum\tfrac{x^{2n}}{9^n}$.
+@ Find $R$ for $\sum\tfrac{n}{2^n}x^n$, $\sum\tfrac{x^n}{n!}$, $\sum n!\,x^n$, $\sum\tfrac{x^{2n}}{9^n}$.
+**Il primo.** $\tfrac{a_n}{a_{n+1}}=\tfrac n{2^n}\cdot\tfrac{2^{n+1}}{n+1}=\tfrac{2n}{n+1}\to2$.
+@ **The first.** $\tfrac{a_n}{a_{n+1}}=\tfrac n{2^n}\cdot\tfrac{2^{n+1}}{n+1}=\tfrac{2n}{n+1}\to2$.
+**Il secondo e il terzo.** Per l'esponenziale $\tfrac{a_n}{a_{n+1}}=n+1$, che cresce senza limite: $R$ è infinito. Per $n!\,x^n$ il rapporto è $\tfrac1{n+1}\to0$: la serie converge soltanto nel centro.
+@ **The second and the third.** For the exponential $\tfrac{a_n}{a_{n+1}}=n+1$, which grows without limit: $R$ is infinite. For $n!\,x^n$ the ratio is $\tfrac1{n+1}\to0$: the series converges only at the centre.
+**Il quarto.** Mancano le potenze dispari, e la formula del rapporto non si applica così com'è. Si pone $u=\tfrac{x^2}9$: la geometrica in $u$ converge per $|u|<1$, cioè $|x|<3$.
+@ **The fourth.** The odd powers are missing, and the ratio formula does not apply as it stands. We set $u=\tfrac{x^2}9$: the geometric series in $u$ converges for $|u|<1$, that is $|x|<3$.
+:::
+::: esempio Il raggio senza i coefficienti ¦ The radius without the coefficients
+Quanto vale il raggio della serie di $f(x)=\tfrac1{x^2-2x+5}$ con centro in $0$? E in $1$?
+@ What is the radius of the series of $f(x)=\tfrac1{x^2-2x+5}$ with centre at $0$? And at $1$?
+**I guasti.** $x^2-2x+5=0$ per $x=1\pm2i$.
+@ **The breakdowns.** $x^2-2x+5=0$ for $x=1\pm2i$.
+**Le distanze.** Da $0$: $\sqrt{1+4}=\sqrt5\approx2{,}24$. Da $1$: $2$.
+@ **The distances.** From $0$: $\sqrt{1+4}=\sqrt5\approx2.24$. From $1$: $2$.
+**Il risultato.** I due raggi sono $\sqrt5$ e $2$, trovati senza scrivere un solo coefficiente. Sulla retta $f$ è liscia ovunque.
+@ **The result.** The two radii are $\sqrt5$ and $2$, found without writing a single coefficient. On the line $f$ is smooth everywhere.
+:::
+Il programma percorre la strada opposta: calcola i coefficienti della tangente, da $T'=1+T^2$, e dal loro rapporto indovina dove la funzione si guasta.
+@ The program takes the opposite road: it calculates the coefficients of the tangent, from $T'=1+T^2$, and from their ratio guesses where the function breaks down.
+```python Trovare un guasto dai coefficienti ¦ Finding a breakdown from the coefficients
+from fractions import Fraction as F
+from math import pi, sqrt
+
+N = 24
+T = [F(0)] * (N + 1)
+for n in range(N):
+    ⟦quadrato¦square⟧ = sum(T[i] * T[n - i] for i in range(n + 1))
+    T[n + 1] = (⟦quadrato¦square⟧ + (n == 0)) / (n + 1)
+
+print("⟦coefficienti¦coefficients⟧:", *T[1:10:2])
+for n in (1, 5, 9, 15, 21):
+    print(f"n = {n:2}: R ≈ {sqrt(T[n] / T[n + 2]):.8f}")
+print(f"pi/2   = {pi / 2:.8f}")
+>>> uscita
+⟦coefficienti: 1 1/3 2/15 17/315 62/2835¦coefficients: 1 1/3 2/15 17/315 62/2835⟧
+n =  1: R ≈ 1.73205081
+n =  5: R ≈ 1.57181050
+n =  9: R ≈ 1.57080823
+n = 15: R ≈ 1.57079634
+n = 21: R ≈ 1.57079633
+pi/2   = 1.57079633
+```
+I coefficienti sono frazioni ricavate con somme e prodotti, senza traccia di angoli. Il raggio che nascondono è $\tfrac\pi2$, il punto in cui la tangente esplode.
+@ The coefficients are fractions obtained with sums and products, with no trace of angles. The radius they hide is $\tfrac\pi2$, the point where the tangent blows up.
+
+# errori
+::: errore Fidarsi del grafico reale ¦ Trusting the real graph
+Una funzione liscia su tutta la retta può avere raggio finito. I guasti si cercano nel piano complesso: zeri del denominatore, argomenti proibiti di logaritmi e radici.
+@ A function smooth on the whole line can have a finite radius. The breakdowns are looked for in the complex plane: zeros of the denominator, forbidden arguments of logarithms and roots.
+:::
+::: errore Includere il bordo senza controllare ¦ Including the border without checking
+$R=1$ dà l'intervallo aperto $(-1,1)$. I due estremi si esaminano a mano, sostituendo e usando i criteri delle serie numeriche.
+@ $R=1$ gives the open interval $(-1,1)$. The two ends are examined by hand, substituting and using the tests for numerical series.
+:::
+::: errore Scambiare limite e integrale senza garanzia ¦ Swapping limit and integral without a guarantee
+Le funzioni $f_n(x)=n\,x^{n-1}$ su $[0,1)$ tendono a zero in ogni punto, e $\int_0^1f_n\,dx=1$ per ogni $n$. La massa scappa verso $1$: la convergenza lì è priva di uniformità, e lo scambio fallisce.
+@ The functions $f_n(x)=n\,x^{n-1}$ on $[0,1)$ tend to zero at every point, and $\int_0^1f_n\,dx=1$ for every $n$. The mass escapes towards $1$: convergence there lacks uniformity, and the swap fails.
+:::
+
+# esercizi
+::: esercizio Raggi con il rapporto ¦ Radii with the ratio [base]
+Trova il raggio di $\sum\tfrac{x^n}{n\,3^n}$ e di $\sum\tfrac{(2n)!}{(n!)^2}x^n$.
+@ Find the radius of $\sum\tfrac{x^n}{n\,3^n}$ and of $\sum\tfrac{(2n)!}{(n!)^2}x^n$.
+>>> soluzione
+**La prima.** $\tfrac{(n+1)3^{n+1}}{n\,3^n}\to3$.
+@ **The first.** $\tfrac{(n+1)3^{n+1}}{n\,3^n}\to3$.
+---
+**La seconda.** $\tfrac{a_{n+1}}{a_n}=\tfrac{(2n+2)(2n+1)}{(n+1)^2}\to4$, quindi $R=\tfrac14$.
+@ **The second.** $\tfrac{a_{n+1}}{a_n}=\tfrac{(2n+2)(2n+1)}{(n+1)^2}\to4$, hence $R=\tfrac14$.
+:::
+::: esercizio Gli estremi dell'intervallo ¦ The ends of the interval [base]
+Trova tutti gli $x$ reali per cui converge $\sum_{n\ge1}\tfrac{(x-2)^n}{n\,5^n}$.
+@ Find all the real $x$ for which $\sum_{n\ge1}\tfrac{(x-2)^n}{n\,5^n}$ converges.
+>>> soluzione
+**Il raggio.** $R=5$ con centro $2$: fra $-3$ e $7$.
+@ **The radius.** $R=5$ with centre $2$: between $-3$ and $7$.
+---
+**Gli estremi.** In $7$ è $\sum\tfrac1n$, che diverge. In $-3$ è $\sum\tfrac{(-1)^n}n$, che converge.
+@ **The ends.** At $7$ it is $\sum\tfrac1n$, which diverges. At $-3$ it is $\sum\tfrac{(-1)^n}n$, which converges.
+---
+**L'insieme.** $-3\le x<7$.
+@ **The set.** $-3\le x<7$.
+:::
+::: esercizio Cercare il guasto ¦ Looking for the breakdown [medio]
+Senza calcolare coefficienti, trova il raggio con centro $0$ di $\tfrac{\cos x}{x^2+x-6}$ e di $\tfrac x{e^x-1}$.
+@ Without calculating coefficients, find the radius with centre $0$ of $\tfrac{\cos x}{x^2+x-6}$ and of $\tfrac x{e^x-1}$.
+>>> soluzione
+**La prima.** $x^2+x-6=(x-2)(x+3)$: il guasto più vicino è $2$, quindi $R=2$. Il coseno è tranquillo ovunque.
+@ **The first.** $x^2+x-6=(x-2)(x+3)$: the nearest breakdown is $2$, hence $R=2$. The cosine is calm everywhere.
+---
+**La seconda.** $e^x=1$ per $x=2\pi ik$. In $0$ il rapporto tende a $1$ e il guasto è apparente. I successivi sono $\pm2\pi i$: $R=2\pi$.
+@ **The second.** $e^x=1$ for $x=2\pi ik$. At $0$ the ratio tends to $1$ and the breakdown is only apparent. The next ones are $\pm2\pi i$: $R=2\pi$.
+:::
+::: esercizio Uniforme sì, uniforme no ¦ Uniform or otherwise [medio]
+Mostra che $x^n$ converge uniformemente a zero su $[0,0{,}9]$, e trova quanti passi servono per stare sotto $0{,}001$ su tutto l'intervallo. Che cosa cambia su $[0,1)$?
+@ Show that $x^n$ converges uniformly to zero on $[0,0.9]$, and find how many steps are needed to be below $0.001$ on the whole interval. What changes on $[0,1)$?
+>>> soluzione
+**Lo scarto massimo.** È nel punto più a destra: $0{,}9^n$, che tende a zero.
+@ **The largest error.** It is at the rightmost point: $0.9^n$, which tends to zero.
+---
+**I passi.** $n>\tfrac{\ln0{,}001}{\ln0{,}9}=65{,}6$, quindi $66$ passi vanno bene per tutti i punti.
+@ **The steps.** $n>\tfrac{\ln0.001}{\ln0.9}=65.6$, so $66$ steps are fine for all the points.
+---
+**Su $[0,1)$.** Per ogni $n$ si trova $x$ con $x^n>0{,}5$, per esempio $x=0{,}6^{1/n}$. Un numero di passi comune manca.
+@ **On $[0,1)$.** For every $n$ we find $x$ with $x^n>0.5$, for example $x=0.6^{1/n}$. A common number of steps is missing.
+:::
+::: esercizio Una serie risolve un'equazione ¦ A series solves an equation [avanzato]
+Cerca una serie di potenze $y=\sum a_nx^n$ con $y'=x\,y$ e $y(0)=1$. Trova coefficienti, raggio e somma.
+@ Look for a power series $y=\sum a_nx^n$ with $y'=x\,y$ and $y(0)=1$. Find coefficients, radius and sum.
+>>> soluzione
+**Il confronto.** $y'=\sum(n+1)a_{n+1}x^n$ e $xy=\sum a_{n-1}x^n$. Quindi $a_1=0$ e $(n+1)a_{n+1}=a_{n-1}$.
+@ **The comparison.** $y'=\sum(n+1)a_{n+1}x^n$ and $xy=\sum a_{n-1}x^n$. Hence $a_1=0$ and $(n+1)a_{n+1}=a_{n-1}$.
+---
+**I coefficienti.** Le potenze dispari sono nulle; $a_{2k}=\tfrac{a_{2k-2}}{2k}=\tfrac1{2^kk!}$.
+@ **The coefficients.** The odd powers are zero; $a_{2k}=\tfrac{a_{2k-2}}{2k}=\tfrac1{2^kk!}$.
+---
+**La somma.** $\sum\tfrac{(x^2/2)^k}{k!}=e^{x^2/2}$, con raggio infinito. Il metodo funziona anche quando la soluzione è senza nome, e allora la serie diventa la risposta.
+@ **The sum.** $\sum\tfrac{(x^2/2)^k}{k!}=e^{x^2/2}$, with infinite radius. The method works also when the solution has no name, and then the series becomes the answer.
+:::
+
+# domande
+::: domanda Il centro migliore ¦ The best centre
+Per $\tfrac1{1+x^2}$ quale centro reale dà il raggio più grande?
+@ For $\tfrac1{1+x^2}$ which real centre gives the largest radius?
+( ) $c=0$, il punto più regolare. | Da $0$ i guasti $\pm i$ distano $1$, il minimo possibile sulla retta.
+@ $c=0$, the most regular point. | From $0$ the breakdowns $\pm i$ are $1$ away, the least possible on the line.
+( ) Il raggio è uguale per tutti i centri. | La distanza da $\pm i$ è $\sqrt{1+c^2}$, e cambia con $c$.
+@ The radius is the same for all centres. | The distance from $\pm i$ is $\sqrt{1+c^2}$, and changes with $c$.
+(x) Più il centro è lontano da $0$, più il raggio cresce. | $\sqrt{1+c^2}$ aumenta senza limite.
+@ The farther the centre is from $0$, the larger the radius. | $\sqrt{1+c^2}$ increases without limit.
+:::
+::: domanda Dal rapporto al raggio ¦ From the ratio to the radius
+In una serie $\tfrac{a_{n+1}}{a_n}\to-4$. Il raggio è:
+@ In a series $\tfrac{a_{n+1}}{a_n}\to-4$. The radius is:
+( ) $4$ | È il ritmo di crescita dei coefficienti; il raggio è il suo inverso.
+@ $4$ | That is the growth rate of the coefficients; the radius is its inverse.
+(x) $\tfrac14$ | Conta il valore assoluto: $|4x|<1$.
+@ $\tfrac14$ | The absolute value counts: $|4x|<1$.
+( ) La serie diverge sempre, perché il rapporto è negativo. | Il segno indica soltanto che i coefficienti si alternano.
+@ The series always diverges, because the ratio is negative. | The sign only indicates that the coefficients alternate.
+:::
+::: domanda Punto per punto o insieme ¦ Point by point or together
+Una successione di funzioni continue converge in ogni punto a una funzione con un salto. Si può concludere che:
+@ A sequence of continuous functions converges at every point to a function with a jump. We can conclude that:
+(x) La convergenza è priva di uniformità. | Un limite uniforme di funzioni continue sarebbe continuo.
+@ The convergence lacks uniformity. | A uniform limit of continuous functions would be continuous.
+( ) C'è un errore nei conti. | Succede davvero: $x^n$ su $[0,1]$ tende a zero prima di $1$ e vale $1$ in $1$.
+@ There is an error in the calculations. | It really happens: $x^n$ on $[0,1]$ tends to zero before $1$ and is $1$ at $1$.
+( ) Le funzioni hanno un salto anche loro. | Sono continue per ipotesi: il salto nasce nel limite.
+@ The functions have a jump too. | They are continuous by hypothesis: the jump is born in the limit.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- La convergenza in un punto garantisce il disco fino a lì: la zona buona è un cerchio nel piano complesso.
+@ Convergence at a point guarantees the disc up to there: the good zone is a circle in the complex plane.
+- Il raggio si legge dai coefficienti, oppure dalla distanza del primo guasto complesso.
+@ The radius is read from the coefficients, or from the distance to the first complex breakdown.
+- I punti del bordo si controllano uno per uno.
+@ The points of the border are checked one by one.
+- Su dischi più piccoli la convergenza è uniforme, e questo autorizza derivate e integrali termine per termine.
+@ On smaller discs the convergence is uniform, and this authorises derivatives and integrals term by term.
+:::
+**Prima di questa lezione**: [Funzioni fatte di potenze](unit:serie-di-potenze-e-di-fourier-1).
+@ **Before this lesson**: [Functions made of powers](unit:serie-di-potenze-e-di-fourier-1).
+**Dopo questa lezione**: [Scomporre un'onda](unit:serie-di-potenze-e-di-fourier-3).
+@ **After this lesson**: [Taking a wave apart](unit:serie-di-potenze-e-di-fourier-3).
+**Per approfondire**: T. Needham, *Visual Complex Analysis*, il capitolo 2; M. Spivak, *Calculus*, il capitolo 24.
+@ **Further reading**: T. Needham, *Visual Complex Analysis*, chapter 2; M. Spivak, *Calculus*, chapter 24.
