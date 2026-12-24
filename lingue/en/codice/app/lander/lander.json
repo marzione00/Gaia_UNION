@@ -1,0 +1,12 @@
+{
+ "SHIP": null,
+ "{0} a terra: l’esploratore scende dalla rampa.": "{0} on the ground: the explorer walks down the ramp.",
+ "La nave sta ancora atterrando.": "The ship is still landing.",
+ "Decollo: i motori danno una spinta doppia del peso e la {0} sale verso l’orbita.": "Take-off: the engines give a thrust twice the weight and the {0} climbs towards orbit.",
+ "Di ritorno alla nave.": "Back at the ship.",
+ "TAKE OFF": null,
+ "parked": null,
+ "descent": null,
+ "salita": null,
+ "discesa": null
+}

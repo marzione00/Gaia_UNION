@@ -1,0 +1,276 @@
+unit: spazi-basi-e-dimensione-1
+titolo: Quante direzioni servono ¦ How many directions are needed
+sottotitolo: Combinazioni di vettori, direzioni superflue e coordinate ¦ Combinations of vectors, superfluous directions and coordinates
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Tre lampadine per tutti i colori ¦ Three lamps for all the colours
+Ogni punto di uno schermo contiene tre minuscole sorgenti: una rossa, una verde, una blu. Regolandone l'intensità si ottengono milioni di colori. Ne basterebbero due? Ne servirebbe una quarta? E se i due colori scelti per due sorgenti fossero quasi uguali, che cosa andrebbe perso?
+@ Every point of a screen contains three tiny sources: one red, one green, one blue. By adjusting their intensity we obtain millions of colours. Would two be enough? Would a fourth be needed? And if the colours chosen for two sources were almost the same, what would be lost?
+:::
+La domanda riguarda il numero di ingredienti indipendenti che bastano a produrre tutto il resto. Compare ovunque: quanti comandi servono a un drone per raggiungere ogni posizione, quante misure bastano a ricostruire un segnale, quante cifre servono per descrivere uno stato. L'algebra lineare le dà un nome, **dimensione**, e un metodo per calcolarla.
+@ The question concerns the number of independent ingredients that are enough to produce all the rest. It appears everywhere: how many controls a drone needs to reach every position, how many measurements are enough to reconstruct a signal, how many digits are needed to describe a state. Linear algebra gives it a name, **dimension**, and a method for calculating it.
+
+# idea
+::: idea Ingredienti che nessun altro sa imitare ¦ Ingredients that no other can imitate
+Un gruppo di vettori è una lista di ingredienti, e una combinazione è una ricetta. Se un ingrediente si ottiene mescolando gli altri, si può togliere senza perdere nessun piatto. Quando ogni ingrediente rimasto è insostituibile e la lista produce ancora tutto, si è trovata una base. Il numero dei suoi elementi è sempre lo stesso, qualunque strada si sia seguita per arrivarci.
+@ A group of vectors is a list of ingredients, and a combination is a recipe. If an ingredient can be obtained by mixing the others, it can be removed without losing any dish. When every remaining ingredient is irreplaceable and the list still produces everything, a basis has been found. The number of its elements is always the same, whatever road was followed to get there.
+:::
+Una pianta di città con strade perpendicolari aiuta a vedere le coordinate. Per indicare un incrocio bastano due numeri: quanti isolati verso est, quanti verso nord. Una terza strada in diagonale può accorciare il cammino, e nessun incrocio nuovo diventa raggiungibile grazie a lei.
+@ A city map with perpendicular streets helps to see coordinates. To indicate a crossing two numbers are enough: how many blocks east, how many north. A third, diagonal street may shorten the walk, and no new crossing becomes reachable thanks to it.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Le strade di una città permettono passi interi. Con i vettori si possono usare quantità qualsiasi, anche frazionarie e negative.
+@ The streets of a city allow whole steps. With vectors we can use any quantities, including fractional and negative ones.
+- Le strade perpendicolari sono comode, e l'angolo retto è un lusso: due direzioni qualsiasi, purché diverse, raggiungono comunque ogni punto del piano.
+@ Perpendicular streets are convenient, and the right angle is a luxury: any two directions, as long as they differ, still reach every point of the plane.
+
+# esperimento
+::: previsione Due frecce quasi uguali ¦ Two almost equal arrows
+Si vuole raggiungere il punto $(3,2)$ combinando $\vect{b}_1=(1,1)$ e $\vect{b}_2=(1,\,0{,}9)$, due frecce che puntano quasi nella stessa direzione. Che cosa succede?
+@ We want to reach the point $(3,2)$ by combining $\vect{b}_1=(1,1)$ and $\vect{b}_2=(1,\,0.9)$, two arrows that point in almost the same direction. What happens?
+( ) È impossibile, perché le due frecce sono troppo simili.
+@ It is impossible, because the two arrows are too similar.
+( ) Bastano quantità piccole, più o meno $1{,}5$ e $1{,}5$.
+@ Small quantities are enough, more or less $1.5$ and $1.5$.
+(x) È possibile, con quantità grandi e di segno opposto.
+@ It is possible, with large quantities of opposite sign.
+( ) Ci sono infiniti modi.
+@ There are infinitely many ways.
+>>> esito
+Il sistema $x+y=3$, $x+0{,}9y=2$ dà $0{,}1y=1$, cioè $y=10$ e $x=-7$. Le due frecce sono indipendenti, quindi il piano è tutto raggiungibile e in un modo solo. La somiglianza si paga in un'altra moneta: servono quantità enormi che in gran parte si compensano, e un piccolo errore su una freccia sposta molto il risultato.
+@ The system $x+y=3$, $x+0.9y=2$ gives $0.1y=1$, that is $y=10$ and $x=-7$. The two arrows are independent, so the whole plane can be reached and in a single way. Similarity is paid for in another currency: we need huge quantities that largely compensate each other, and a small error on one arrow shifts the result a great deal.
+:::
+::: laboratorio trasformazioni
+{"vista":"base","matrice":[[2,-1],[1,1]],"vettore":[3,3]}
+---
+Le due frecce colorate sono la base, il punto è il bersaglio. Leggi quante copie di ciascuna servono. Poi cambia le frecce: cerca due direzioni che rendano intere le coordinate del bersaglio, e prova infine a metterle sulla stessa retta.
+@ The two coloured arrows are the basis, the point is the target. Read how many copies of each are needed. Then change the arrows: look for two directions that make the coordinates of the target whole, and finally try to put them on the same line.
+:::
+Il punto del piano resta fermo mentre le frecce cambiano, e i due numeri che lo descrivono cambiano con loro. Con $\vect{b}_1=(2,1)$ e $\vect{b}_2=(-1,1)$ il punto $(3,3)$ si scrive $2\vect{b}_1+1\vect{b}_2$, quindi ha coordinate $2$ e $1$. Le coordinate appartengono alla coppia formata da punto e base: separate dalla base, sono due numeri senza significato.
+@ The point of the plane stays still while the arrows change, and the two numbers that describe it change with them. With $\vect{b}_1=(2,1)$ and $\vect{b}_2=(-1,1)$ the point $(3,3)$ is written $2\vect{b}_1+1\vect{b}_2$, so it has coordinates $2$ and $1$. Coordinates belong to the pair formed by the point and the basis: separated from the basis, they are two numbers without meaning.
+Quando le due frecce finiscono sulla stessa retta il reticolo si schiaccia. I bersagli fuori dalla retta diventano irraggiungibili, quelli sulla retta si raggiungono in infiniti modi. È lo stesso bivio incontrato con i sistemi lineari, letto ora come una proprietà delle frecce.
+@ When the two arrows end up on the same line the grid collapses. Targets off the line become unreachable, those on the line can be reached in infinitely many ways. It is the same fork met with linear systems, now read as a property of the arrows.
+
+# formalismo
+::: definizione Combinazione lineare e spazio generato ¦ Linear combination and span
+Una **combinazione lineare** di $\vect{v}_1,\dots,\vect{v}_k$ è un vettore della forma $c_1\vect{v}_1+\dots+c_k\vect{v}_k$, con $c_1,\dots,c_k$ numeri reali. L'insieme di tutte le combinazioni si chiama **spazio generato** e si scrive $\operatorname{span}(\vect{v}_1,\dots,\vect{v}_k)$.
+@ A **linear combination** of $\vect{v}_1,\dots,\vect{v}_k$ is a vector of the form $c_1\vect{v}_1+\dots+c_k\vect{v}_k$, with $c_1,\dots,c_k$ real numbers. The set of all the combinations is called the **span** and is written $\operatorname{span}(\vect{v}_1,\dots,\vect{v}_k)$.
+:::
+Nello spazio a tre dimensioni un vettore diverso da zero genera una retta per l'origine, due vettori con direzioni diverse un piano per l'origine, tre vettori che non stanno in uno stesso piano generano tutto.
+@ In three-dimensional space a non-zero vector generates a line through the origin, two vectors with different directions a plane through the origin, and three vectors that do not lie in the same plane generate everything.
+::: definizione Dipendenza e indipendenza ¦ Dependence and independence
+I vettori $\vect{v}_1,\dots,\vect{v}_k$ sono **linearmente indipendenti** se l'unica combinazione che dà il vettore nullo ha tutti i coefficienti nulli. In caso contrario sono **linearmente dipendenti**.
+@ The vectors $\vect{v}_1,\dots,\vect{v}_k$ are **linearly independent** if the only combination that gives the zero vector has all its coefficients equal to zero. Otherwise they are **linearly dependent**.
+:::
+La definizione tratta tutti i vettori allo stesso modo, senza chiedere quale sia di troppo. Il legame con l'idea di ingrediente superfluo è una piccola legge, dimostrata più avanti.
+@ The definition treats all the vectors in the same way, without asking which one is superfluous. The link with the idea of a superfluous ingredient is a small law, proved further on.
+::: legge Dipendenti significa che uno è di troppo ¦ Dependent means that one is superfluous
+I vettori $\vect{v}_1,\dots,\vect{v}_k$, con $k\ge 2$, sono dipendenti esattamente quando almeno uno di loro è combinazione lineare degli altri.
+@ The vectors $\vect{v}_1,\dots,\vect{v}_k$, with $k\ge 2$, are dependent exactly when at least one of them is a linear combination of the others.
+:::
+::: lettura Le coordinate rispetto a due frecce ¦ The coordinates with respect to two arrows
+{{fig:reticolo}}
+---
+$$\parte{v}{\begin{pmatrix}3\\3\end{pmatrix}}=2\,\parte{b}{\begin{pmatrix}2\\1\end{pmatrix}}+1\,\parte{c}{\begin{pmatrix}-1\\1\end{pmatrix}}$$
+[v] $\vect{v}$ : il punto da raggiungere
+@ the point to reach
+[b] $\vect{b}_1$ : la prima direzione: se ne usano due copie
+@ the first direction: two copies are used
+[c] $\vect{b}_2$ : la seconda direzione: se ne usa una copia
+@ the second direction: one copy is used
+:::
+Per sapere se dei vettori di $\mathbb{R}^n$ sono indipendenti si mettono in colonna in una matrice e si riduce.
+@ To know whether some vectors of $\mathbb{R}^n$ are independent we place them as columns of a matrix and reduce it.
+| Domanda sui vettori | Domanda sulla matrice $A$ delle colonne |
+@ | Question about the vectors | Question about the matrix $A$ of the columns |
+|---|---|
+| $\vect{b}$ sta nello spazio generato? | $A\vect{x}=\vect{b}$ ha soluzione? |
+@ | does $\vect{b}$ lie in the span? | does $A\vect{x}=\vect{b}$ have a solution? |
+| sono indipendenti? | ogni colonna ha un pivot? |
+@ | are they independent? | does every column have a pivot? |
+| generano tutto $\mathbb{R}^n$? | ogni riga ha un pivot? |
+@ | do they generate all of $\mathbb{R}^n$? | does every row have a pivot? |
+Ne segue subito un limite: più di $n$ vettori di $\mathbb{R}^n$ sono sempre dipendenti, perché una matrice con $n$ righe ha al massimo $n$ pivot, e qualche colonna ne resta priva.
+@ A limit follows at once: more than $n$ vectors of $\mathbb{R}^n$ are always dependent, because a matrix with $n$ rows has at most $n$ pivots, and some column is left without one.
+
+::: approfondimento Che cosa vede davvero l'occhio ¦ What the eye really sees
+La luce che arriva da un oggetto è una curva: un'intensità per ogni lunghezza d'onda, quindi un'infinità di numeri. L'occhio la riassume in tre, perché ha tre tipi di recettori sensibili al colore. Due luci fisicamente diverse che producono gli stessi tre numeri appaiono identiche: è il motivo per cui uno schermo con tre sorgenti può imitare un tramonto. La dimensione tre appartiene quindi all'osservatore, più che alla luce. Molti uccelli hanno quattro tipi di recettori, e ai loro occhi i nostri schermi mancherebbero di un ingrediente.
+@ The light that arrives from an object is a curve: an intensity for each wavelength, hence an infinity of numbers. The eye sums it up in three, because it has three types of receptors sensitive to colour. Two physically different lights that produce the same three numbers look identical: this is why a screen with three sources can imitate a sunset. Dimension three thus belongs to the observer, more than to the light. Many birds have four types of receptors, and in their eyes our screens would lack an ingredient.
+:::
+
+# dimostrazione
+**Dipendenti equivale ad avere un vettore di troppo.** Supponiamo che i vettori siano dipendenti: esiste una combinazione $c_1\vect{v}_1+\dots+c_k\vect{v}_k=\vect{0}$ con almeno un coefficiente diverso da zero, diciamo $c_j$. Portando gli altri termini a destra e dividendo per $c_j$ si ottiene $\vect{v}_j$ come combinazione dei rimanenti. La divisione è lecita proprio perché $c_j\neq 0$.
+@ **Dependent is equivalent to having one vector too many.** Suppose the vectors are dependent: there is a combination $c_1\vect{v}_1+\dots+c_k\vect{v}_k=\vect{0}$ with at least one coefficient different from zero, say $c_j$. Moving the other terms to the right and dividing by $c_j$ we obtain $\vect{v}_j$ as a combination of the others. The division is allowed precisely because $c_j\neq 0$.
+Viceversa, se $\vect{v}_j$ è combinazione degli altri, portandolo dalla loro parte si trova una combinazione che dà $\vect{0}$ e in cui $\vect{v}_j$ ha coefficiente $-1$. Quindi i vettori sono dipendenti. $\square$
+@ Conversely, if $\vect{v}_j$ is a combination of the others, moving it to their side we find a combination that gives $\vect{0}$ and in which $\vect{v}_j$ has coefficient $-1$. Hence the vectors are dependent. $\square$
+**Con vettori indipendenti le coordinate sono uniche.** Supponiamo che $\vect{v}=c_1\vect{v}_1+\dots+c_k\vect{v}_k$ e anche $\vect{v}=d_1\vect{v}_1+\dots+d_k\vect{v}_k$. Sottraendo, $\vect{0}=(c_1-d_1)\vect{v}_1+\dots+(c_k-d_k)\vect{v}_k$. L'indipendenza obbliga ogni coefficiente a essere nullo, quindi $c_i=d_i$ per ogni $i$. $\square$
+@ **With independent vectors the coordinates are unique.** Suppose that $\vect{v}=c_1\vect{v}_1+\dots+c_k\vect{v}_k$ and also $\vect{v}=d_1\vect{v}_1+\dots+d_k\vect{v}_k$. Subtracting, $\vect{0}=(c_1-d_1)\vect{v}_1+\dots+(c_k-d_k)\vect{v}_k$. Independence forces every coefficient to be zero, so $c_i=d_i$ for every $i$. $\square$
+
+# esempi
+::: esempio Tre vettori nello spazio ¦ Three vectors in space
+I vettori $(1,2,1)$, $(2,1,3)$, $(4,5,5)$ sono indipendenti?
+@ Are the vectors $(1,2,1)$, $(2,1,3)$, $(4,5,5)$ independent?
+**La riduzione.** Si mettono in colonna: $\begin{pmatrix}1&2&4\\2&1&5\\1&3&5\end{pmatrix}$. Con $R_2\leftarrow R_2-2R_1$ e $R_3\leftarrow R_3-R_1$ le righe diventano $(0,-3,-3)$ e $(0,1,1)$, e con $R_3\leftarrow R_3+\tfrac13R_2$ l'ultima si azzera.
+@ **The reduction.** We place them as columns: $\begin{pmatrix}1&2&4\\2&1&5\\1&3&5\end{pmatrix}$. With $R_2\leftarrow R_2-2R_1$ and $R_3\leftarrow R_3-R_1$ the rows become $(0,-3,-3)$ and $(0,1,1)$, and with $R_3\leftarrow R_3+\tfrac13R_2$ the last one becomes zero.
+**La relazione.** La terza colonna è senza pivot. Risalendo, $y=1$ e $x=4-2=2$: infatti $2(1,2,1)+(2,1,3)=(4,5,5)$.
+@ **The relation.** The third column has no pivot. Climbing back, $y=1$ and $x=4-2=2$: indeed $2(1,2,1)+(2,1,3)=(4,5,5)$.
+**La lettura.** I tre vettori stanno in uno stesso piano, generato dai primi due. Il terzo si può togliere senza perdere nessun punto raggiungibile.
+@ **The reading.** The three vectors lie in the same plane, generated by the first two. The third can be removed without losing any reachable point.
+:::
+::: esempio Un quarto colore ¦ A fourth colour
+Su uno schermo il giallo $(1,1,0)$ si ottiene accendendo rosso $(1,0,0)$ e verde $(0,1,0)$ in parti uguali. Che cosa aggiunge una quarta sorgente gialla?
+@ On a screen yellow $(1,1,0)$ is obtained by turning on red $(1,0,0)$ and green $(0,1,0)$ in equal parts. What does a fourth, yellow source add?
+**L'algebra.** Il giallo è combinazione dei primi due: i quattro vettori sono dipendenti e lo spazio generato resta $\mathbb{R}^3$. Le ricette diventano infinite: $(1,1,0)$ si scrive $1R+1V$, oppure $1G$, oppure $\tfrac12R+\tfrac12V+\tfrac12G$.
+@ **The algebra.** Yellow is a combination of the first two: the four vectors are dependent and the span remains $\mathbb{R}^3$. The recipes become infinitely many: with $R$ for red, $V$ for green and $G$ for yellow, $(1,1,0)$ can be written $1R+1V$, or $1G$, or $\tfrac12R+\tfrac12V+\tfrac12G$.
+**La realtà.** Le intensità vere hanno un minimo, zero, e un massimo. Con questi limiti la quarta sorgente può servire: raddoppia la luminosità massima del giallo. L'algebra lineare descrive le combinazioni possibili, e i vincoli fisici vanno aggiunti a parte.
+@ **The reality.** Real intensities have a minimum, zero, and a maximum. With these limits the fourth source can be useful: it doubles the maximum brightness of yellow. Linear algebra describes the possible combinations, and the physical constraints must be added separately.
+:::
+::: esempio Trovare le coordinate ¦ Finding the coordinates
+Scrivere $(7,1)$ come combinazione di $\vect{b}_1=(2,1)$ e $\vect{b}_2=(1,-2)$.
+@ Write $(7,1)$ as a combination of $\vect{b}_1=(2,1)$ and $\vect{b}_2=(1,-2)$.
+**Il sistema.** $2x+y=7$ e $x-2y=1$. Dalla seconda $x=1+2y$, e nella prima $2+5y=7$, quindi $y=1$ e $x=3$.
+@ **The system.** $2x+y=7$ and $x-2y=1$. From the second $x=1+2y$, and in the first $2+5y=7$, so $y=1$ and $x=3$.
+**Il controllo.** $3(2,1)+(1,-2)=(7,1)$. Rispetto a questa base il punto ha coordinate $(3,1)$.
+@ **The check.** $3(2,1)+(1,-2)=(7,1)$. With respect to this basis the point has coordinates $(3,1)$.
+:::
+
+::: esempio Un robot che scorre di lato ¦ A robot that slides sideways
+Un robot con ruote speciali ha tre comandi di movimento: avanti $(0,1)$, di lato $(1,0)$, in diagonale $(1,1)$, ciascuno con una velocità positiva o negativa. Uno dei motori si guasta. Quali guasti lo lasciano capace di raggiungere ogni punto?
+@ A robot with special wheels has three movement commands: forward $(0,1)$, sideways $(1,0)$, diagonal $(1,1)$, each with a positive or negative speed. One of the motors breaks down. Which failures leave it able to reach every point?
+**Due a due.** Avanti e di lato generano il piano; avanti e diagonale anche, perché $(1,1)-(0,1)=(1,0)$; di lato e diagonale anche, per lo stesso motivo. Qualunque comando si rompa, gli altri due bastano.
+@ **Two by two.** Forward and sideways generate the plane; forward and diagonal do too, because $(1,1)-(0,1)=(1,0)$; sideways and diagonal do too, for the same reason. Whichever command breaks, the other two are enough.
+**La lettura.** Il comando in più è superfluo per l'algebra e prezioso per l'affidabilità: tre vettori dipendenti nel piano, a due a due indipendenti, sopportano la perdita di uno qualsiasi. Con un secondo guasto il robot resta confinato su una retta.
+@ **The reading.** The extra command is superfluous for algebra and precious for reliability: three dependent vectors in the plane, pairwise independent, tolerate the loss of any one of them. With a second failure the robot is confined to a line.
+:::
+
+# errori
+::: errore Controllare i vettori a due a due ¦ Checking the vectors two by two
+Tre vettori possono avere direzioni tutte diverse ed essere dipendenti lo stesso, come $(1,0)$, $(0,1)$, $(1,1)$. L'indipendenza riguarda l'intero gruppo, e si controlla con una sola riduzione.
+@ Three vectors can all have different directions and still be dependent, like $(1,0)$, $(0,1)$, $(1,1)$. Independence concerns the whole group, and is checked with a single reduction.
+:::
+::: errore Pensare che ogni vettore dipendente sia di troppo ¦ Thinking that every vector of a dependent group is superfluous
+Fra $(1,0,0)$, $(2,0,0)$, $(0,1,0)$ il terzo è insostituibile, benché il gruppo sia dipendente. Si può togliere uno dei primi due, a scelta.
+@ Among $(1,0,0)$, $(2,0,0)$, $(0,1,0)$ the third is irreplaceable, although the group is dependent. We can remove one of the first two, as we choose.
+:::
+::: errore Dimenticare il vettore nullo ¦ Forgetting the zero vector
+Un gruppo che contiene $\vect{0}$ è sempre dipendente: basta moltiplicarlo per $1$ e tutti gli altri per $0$.
+@ A group that contains $\vect{0}$ is always dependent: it is enough to multiply it by $1$ and all the others by $0$.
+:::
+
+# esercizi
+::: esercizio Dentro o fuori ¦ In or out [base]
+Il vettore $(1,4)$ sta nello spazio generato da $(2,1)$ e $(1,3)$? Con quali coefficienti?
+@ Does the vector $(1,4)$ lie in the span of $(2,1)$ and $(1,3)$? With which coefficients?
+>>> soluzione
+**Il sistema.** $2x+y=1$, $x+3y=4$.
+@ **The system.** $2x+y=1$, $x+3y=4$.
+---
+**La soluzione.** Da $y=1-2x$ si ha $x+3-6x=4$, quindi $x=-\tfrac15$ e $y=\tfrac75$.
+@ **The solution.** From $y=1-2x$ we get $x+3-6x=4$, so $x=-\tfrac15$ and $y=\tfrac75$.
+---
+**La risposta.** Sì, e i coefficienti sono unici, perché i due vettori hanno direzioni diverse.
+@ **The answer.** Yes, and the coefficients are unique, because the two vectors have different directions.
+:::
+::: esercizio Dipendenti per quale valore ¦ Dependent for which value [base]
+Per quale $k$ i vettori $(1,k)$ e $(k,9)$ sono dipendenti?
+@ For which $k$ are the vectors $(1,k)$ and $(k,9)$ dependent?
+>>> soluzione
+**La condizione.** Due vettori del piano sono dipendenti quando il determinante è nullo: $9-k^2=0$.
+@ **The condition.** Two vectors of the plane are dependent when the determinant is zero: $9-k^2=0$.
+---
+**I valori.** $k=3$ dà $(1,3)$ e $(3,9)$, il triplo; $k=-3$ dà $(1,-3)$ e $(-3,9)$, meno il triplo.
+@ **The values.** $k=3$ gives $(1,3)$ and $(3,9)$, three times the first; $k=-3$ gives $(1,-3)$ and $(-3,9)$, minus three times.
+:::
+::: esercizio Togliere il superfluo ¦ Removing the superfluous [medio]
+Quanti e quali dei vettori $(1,1,0)$, $(0,1,1)$, $(1,2,1)$, $(1,0,-1)$ bastano a generare lo stesso spazio?
+@ How many and which of the vectors $(1,1,0)$, $(0,1,1)$, $(1,2,1)$, $(1,0,-1)$ are enough to generate the same space?
+>>> soluzione
+**In colonna.** $\begin{pmatrix}1&0&1&1\\1&1&2&0\\0&1&1&-1\end{pmatrix}$. Con $R_2\leftarrow R_2-R_1$ la seconda riga è $(0,1,1,-1)$, uguale alla terza.
+@ **As columns.** $\begin{pmatrix}1&0&1&1\\1&1&2&0\\0&1&1&-1\end{pmatrix}$. With $R_2\leftarrow R_2-R_1$ the second row is $(0,1,1,-1)$, equal to the third.
+---
+**I pivot.** Sono due, nelle prime due colonne: bastano $(1,1,0)$ e $(0,1,1)$.
+@ **The pivots.** There are two, in the first two columns: $(1,1,0)$ and $(0,1,1)$ are enough.
+---
+**Le relazioni.** Il terzo è la loro somma, il quarto la differenza $(1,1,0)-(0,1,1)$. Tutti e quattro stanno nel piano $x-y+z=0$.
+@ **The relations.** The third is their sum, the fourth the difference $(1,1,0)-(0,1,1)$. All four lie in the plane $x-y+z=0$.
+:::
+::: esercizio Somme e differenze ¦ Sums and differences [medio]
+I vettori $\vect{u},\vect{v}$ sono indipendenti. Lo sono anche $\vect{u}+\vect{v}$ e $\vect{u}-\vect{v}$? E $\vect{u}+\vect{v}$, $\vect{v}+\vect{w}$, $\vect{u}-\vect{w}$, se $\vect{u},\vect{v},\vect{w}$ sono indipendenti?
+@ The vectors $\vect{u},\vect{v}$ are independent. Are $\vect{u}+\vect{v}$ and $\vect{u}-\vect{v}$ independent too? And $\vect{u}+\vect{v}$, $\vect{v}+\vect{w}$, $\vect{u}-\vect{w}$, if $\vect{u},\vect{v},\vect{w}$ are independent?
+>>> soluzione
+**La prima coppia.** Da $a(\vect{u}+\vect{v})+b(\vect{u}-\vect{v})=\vect{0}$ si ha $(a+b)\vect{u}+(a-b)\vect{v}=\vect{0}$, quindi $a+b=0$ e $a-b=0$. L'unica soluzione è $a=b=0$: sono indipendenti.
+@ **The first pair.** From $a(\vect{u}+\vect{v})+b(\vect{u}-\vect{v})=\vect{0}$ we get $(a+b)\vect{u}+(a-b)\vect{v}=\vect{0}$, so $a+b=0$ and $a-b=0$. The only solution is $a=b=0$: they are independent.
+---
+**La terna.** Sottraendo il secondo dal primo: $(\vect{u}+\vect{v})-(\vect{v}+\vect{w})=\vect{u}-\vect{w}$. Il terzo è combinazione dei primi due, quindi i tre sono dipendenti.
+@ **The triple.** Subtracting the second from the first: $(\vect{u}+\vect{v})-(\vect{v}+\vect{w})=\vect{u}-\vect{w}$. The third is a combination of the first two, so the three are dependent.
+:::
+::: esercizio Aggiungere un vettore ¦ Adding a vector [avanzato]
+$\vect{v}_1,\dots,\vect{v}_k$ sono indipendenti e $\vect{w}$ sta fuori dal loro spazio generato. Dimostra che $\vect{v}_1,\dots,\vect{v}_k,\vect{w}$ sono ancora indipendenti.
+@ $\vect{v}_1,\dots,\vect{v}_k$ are independent and $\vect{w}$ lies outside their span. Prove that $\vect{v}_1,\dots,\vect{v}_k,\vect{w}$ are still independent.
+>>> soluzione
+**L'ipotesi da esaminare.** Sia $c_1\vect{v}_1+\dots+c_k\vect{v}_k+d\,\vect{w}=\vect{0}$.
+@ **The hypothesis to examine.** Let $c_1\vect{v}_1+\dots+c_k\vect{v}_k+d\,\vect{w}=\vect{0}$.
+---
+**Il coefficiente di $\vect{w}$.** Se $d\neq 0$ si potrebbe dividere per $d$ e scrivere $\vect{w}$ come combinazione dei $\vect{v}_i$, contro l'ipotesi. Quindi $d=0$.
+@ **The coefficient of $\vect{w}$.** If $d\neq 0$ we could divide by $d$ and write $\vect{w}$ as a combination of the $\vect{v}_i$, against the hypothesis. Hence $d=0$.
+---
+**Gli altri.** Resta $c_1\vect{v}_1+\dots+c_k\vect{v}_k=\vect{0}$, e l'indipendenza di partenza dà $c_1=\dots=c_k=0$.
+@ **The others.** What remains is $c_1\vect{v}_1+\dots+c_k\vect{v}_k=\vect{0}$, and the initial independence gives $c_1=\dots=c_k=0$.
+---
+**Il senso.** È il modo di costruire una base: si aggiunge ogni volta un vettore che sta fuori, finché fuori non resta più niente.
+@ **The meaning.** This is the way to build a basis: each time we add a vector that lies outside, until nothing is left outside.
+:::
+
+# domande
+::: domanda Quattro vettori nello spazio ¦ Four vectors in space
+Si scelgono quattro vettori qualsiasi di $\mathbb{R}^3$. Che cosa si può dire con certezza?
+@ Four arbitrary vectors of $\mathbb{R}^3$ are chosen. What can be said with certainty?
+( ) Generano tutto $\mathbb{R}^3$. | Possono anche stare tutti su una retta: il numero da solo non basta.
+@ They generate all of $\mathbb{R}^3$. | They may even all lie on a line: the number alone is not enough.
+(x) Sono dipendenti. | Una matrice con tre righe ha al massimo tre pivot, quindi almeno una delle quattro colonne ne è priva.
+@ They are dependent. | A matrix with three rows has at most three pivots, so at least one of the four columns has none.
+( ) Tre di loro sono indipendenti. | Dipende dalla scelta; con quattro vettori di un piano al massimo due sono indipendenti.
+@ Three of them are independent. | It depends on the choice; with four vectors of a plane at most two are independent.
+:::
+::: domanda Una relazione fra vettori ¦ A relation among vectors
+Si sa che $2\vect{u}-3\vect{v}+0\vect{w}=\vect{0}$. Quale conclusione è corretta?
+@ We know that $2\vect{u}-3\vect{v}+0\vect{w}=\vect{0}$. Which conclusion is correct?
+( ) $\vect{w}$ è combinazione degli altri due. | Il suo coefficiente è zero, quindi la relazione tace su $\vect{w}$.
+@ $\vect{w}$ is a combination of the other two. | Its coefficient is zero, so the relation is silent about $\vect{w}$.
+( ) I tre vettori sono indipendenti. | Esiste una combinazione nulla con coefficienti diversi da zero: è la definizione di dipendenza.
+@ The three vectors are independent. | There is a zero combination with non-zero coefficients: it is the definition of dependence.
+(x) $\vect{u}$ è un multiplo di $\vect{v}$. | Si ricava $\vect{u}=\tfrac32\vect{v}$, dividendo per il coefficiente $2$.
+@ $\vect{u}$ is a multiple of $\vect{v}$. | We obtain $\vect{u}=\tfrac32\vect{v}$, dividing by the coefficient $2$.
+:::
+::: domanda Lo stesso punto, altre frecce ¦ The same point, other arrows
+Rispetto alle frecce $(1,0)$ e $(0,1)$ un punto ha coordinate $(4,2)$. Quali sono le sue coordinate rispetto a $(2,0)$ e $(0,2)$?
+@ With respect to the arrows $(1,0)$ and $(0,1)$ a point has coordinates $(4,2)$. What are its coordinates with respect to $(2,0)$ and $(0,2)$?
+(x) $(2,1)$ | Le frecce sono lunghe il doppio, quindi ne serve la metà.
+@ $(2,1)$ | The arrows are twice as long, so half as many are needed.
+( ) $(8,4)$ | Raddoppiare le frecce dimezza le copie necessarie: le due cose vanno in verso opposto.
+@ $(8,4)$ | Doubling the arrows halves the copies needed: the two things go in opposite directions.
+( ) $(4,2)$ | Il punto è lo stesso, le coordinate dipendono dalla base.
+@ $(4,2)$ | The point is the same, the coordinates depend on the basis.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Lo spazio generato è l'insieme di tutto ciò che si ottiene combinando certi vettori.
+@ The span is the set of everything obtained by combining certain vectors.
+- Vettori indipendenti: nessuno si ottiene dagli altri, e ogni combinazione si scrive in un solo modo.
+@ Independent vectors: none is obtained from the others, and every combination is written in a single way.
+- Per controllare, si mettono i vettori in colonna e si contano i pivot.
+@ To check, place the vectors as columns and count the pivots.
+- In $\mathbb{R}^n$ più di $n$ vettori sono sempre dipendenti.
+@ In $\mathbb{R}^n$ more than $n$ vectors are always dependent.
+- Le coordinate hanno senso soltanto insieme alla base in cui sono scritte.
+@ Coordinates make sense only together with the basis in which they are written.
+:::
+**Prima di questa lezione**: [Gradini, rango e parametri liberi](unit:sistemi-lineari-2).
+@ **Before this lesson**: [Steps, rank and free parameters](unit:sistemi-lineari-2).
+**Dopo questa lezione**: [Spazi vettoriali, basi, dimensione](unit:spazi-basi-e-dimensione-2), dove le stesse idee valgono per polinomi, segnali e messaggi.
+@ **After this lesson**: [Vector spaces, bases, dimension](unit:spazi-basi-e-dimensione-2), where the same ideas hold for polynomials, signals and messages.
+**Per approfondire**: G. Strang, *Introduction to Linear Algebra*, il capitolo sugli spazi vettoriali; S. Lang, *Algebra lineare*.
+@ **Further reading**: G. Strang, *Introduction to Linear Algebra*, the chapter on vector spaces; S. Lang, *Linear Algebra*.

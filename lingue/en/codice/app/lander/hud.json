@@ -1,0 +1,18 @@
+{
+ "Volo": "Flight",
+ "Decollo verso l’orbita": "Take-off towards orbit",
+ "Decollo": "Take-off",
+ "Volo verso il punto scelto": "Flight to the chosen spot",
+ "Discesa": "Descent",
+ "Quota {0} m · {1} m/s in verticale{2}": "Altitude {0} m · {1} m/s vertical{2}",
+ ", {0} in avanti": ", {0} forward",
+ "Quota {0} m · velocità verticale {1} m/s{2}": "Altitude {0} m · vertical speed {1} m/s{2}",
+ " · in avanti {0} m/s": " · forward {0} m/s",
+ "Spinta {0} pesi{1}": "Thrust {0} weights{1}",
+ "Spinta {0} volte il peso, gravità {1} g{2}": "Thrust {0} times the weight, gravity {1} g{2}",
+ "Motori spenti": "Engines off",
+ "Frenata uniforme: la spinta supera il peso finché la nave si ferma a terra.": "Uniform braking: the thrust exceeds the weight until the ship comes to rest on the ground.",
+ "In volo i motori reggono il peso e spingono la nave in avanti.": "In flight the engines hold the weight and push the ship forward.",
+ "Con una spinta doppia del peso la nave sale con accelerazione g.": "With a thrust twice the weight the ship climbs with acceleration g.",
+ " · mancano {0}": " · {0} left"
+}

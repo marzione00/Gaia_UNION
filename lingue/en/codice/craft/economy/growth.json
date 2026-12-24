@@ -1,0 +1,10 @@
+{
+ "I droni liberati riparano {0}": "The freed drones are repairing {0}",
+ "{0} sale al livello {1}": "{0} rises to level {1}",
+ "{0}: produzione ferma, senza {1}": "{0}: production stopped, no {1}",
+ "{0}: produzione ripresa": "{0}: production resumed",
+ "{0} vara {1}": "{0} launches {1}",
+ "stop": null,
+ "run": null,
+ "dock": null
+}

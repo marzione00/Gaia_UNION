@@ -1,0 +1,263 @@
+unit: teoremi-limite-1
+titolo: La media che si ferma ¦ The mean that settles
+sottotitolo: Perché mille persone bastano a raccontarne milioni, e perché dimezzare l'errore costa quattro volte tanto ¦ Why a thousand people are enough to describe millions, and why halving the error costs four times as much
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Mille voci per un paese ¦ A thousand voices for a country
+Un sondaggio intervista mille persone e annuncia che il $52\%$ è favorevole a una proposta, con un errore di tre punti. Gli abitanti sono cinquanta milioni. Come può un campione di uno su cinquantamila dire qualcosa di serio? E da dove viene quel tre?
+@ A survey interviews a thousand people and announces that $52\%$ are in favour of a proposal, with an error of three points. The inhabitants are fifty million. How can a sample of one in fifty thousand say anything serious? And where does that three come from?
+:::
+La risposta sta in due fatti sulle medie, fra i più importanti di tutta la matematica applicata. Il primo: facendo la media di molte osservazioni indipendenti, le oscillazioni si compensano e il risultato si ferma. Il secondo: il modo in cui si ferma è sempre lo stesso, una campana, qualunque sia il fenomeno di partenza. Senza questi due fatti misurare, sondare e simulare sarebbero attività senza garanzie.
+@ The answer lies in two facts about means, among the most important in all applied mathematics. The first: averaging many independent observations, the fluctuations compensate and the result settles. The second: the way it settles is always the same, a bell, whatever the phenomenon we start from. Without these two facts measuring, surveying and simulating would be activities without guarantees.
+
+# idea
+::: idea Gli errori si annegano a vicenda ¦ Errors drown one another
+Ogni osservazione è la verità più un errore casuale. Sommandone cento, le cento verità crescono insieme, mentre gli errori vanno in direzioni diverse e in gran parte si cancellano. Ciò che resta degli errori cresce soltanto come dieci, la radice di cento. Dividendo per cento, l'errore della media è un decimo di quello di partenza.
+@ Every observation is the truth plus a random error. Adding a hundred of them, the hundred truths grow together, while the errors go in different directions and largely cancel. What remains of the errors grows only like ten, the square root of a hundred. Dividing by a hundred, the error of the mean is one tenth of the starting one.
+:::
+È il brusio di una folla. Una voce sola è chiarissima; mille persone che parlano d'altro producono un suono uniforme, senza parole. Se mille persone pronunciano la stessa nota, quella si sente sopra tutto.
+@ It is the murmur of a crowd. A single voice is perfectly clear; a thousand people talking about different things produce an even sound, without words. If a thousand people sing the same note, that one is heard above everything.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- La folla si compensa se ognuno parla per conto suo. Se uno grida e gli altri ripetono, le voci si sommano e il brusio diventa un coro: errori comuni a tutti restano intatti nella media.
+@ The crowd compensates if everyone speaks independently. If one shouts and the others repeat, the voices add up and the murmur becomes a chorus: errors common to all stay intact in the mean.
+- Una voce potentissima può coprire mille altre. Se le singole osservazioni possono essere smisurate, la media resta in balia della più grande.
+@ One extremely powerful voice can cover a thousand others. If single observations can be enormous, the mean stays at the mercy of the largest.
+
+# esperimento
+::: previsione Dimezzare l'errore ¦ Halving the error
+Con mille intervistati l'errore è di circa tre punti. Quante persone servono per scendere a un punto e mezzo?
+@ With a thousand people interviewed the error is about three points. How many people are needed to get down to one and a half?
+( ) $1500$.
+@ $1500$.
+( ) $2000$.
+@ $2000$.
+(x) $4000$.
+@ $4000$.
+( ) Dipende da quanti abitanti ha il paese.
+@ It depends on how many inhabitants the country has.
+>>> esito
+L'errore diminuisce come $\tfrac1{\sqrt n}$: per dividerlo per due bisogna moltiplicare $n$ per quattro. La dimensione del paese conta pochissimo, finché il campione ne è una piccola parte.
+@ The error decreases like $\tfrac1{\sqrt n}$: to divide it by two we must multiply $n$ by four. The size of the country matters very little, as long as the sample is a small part of it.
+:::
+::: laboratorio campioni
+{"vista":"corse","sorgente":"dado","n":100}
+---
+Cinque persone lanciano ognuna un dado e tengono la media aggiornata. Aumenta $n$ e guarda le cinque linee entrare nella zona chiara. Premi «Estrai di nuovo» più volte: quanto spesso una linea ne esce? Prova poi la sorgente dell'evento raro e, per ultima, quella con la coda pesante.
+@ Five people each throw a die and keep the running mean. Increase $n$ and watch the five lines enter the light area. Press “Draw again” several times: how often does a line leave it? Then try the rare event source and, last, the one with the heavy tail.
+:::
+La zona chiara è larga due deviazioni standard della media per parte, e si stringe come $\tfrac1{\sqrt n}$: con $n=100$ la deviazione è $0{,}171$, con $n=10\,000$ è $0{,}0171$. Le linee ne escono circa una volta su venti. Con la coda pesante succede altro. La media sembra fermarsi, poi un singolo valore enorme la sposta di colpo, e così per sempre: quella legge è priva di valore atteso, e la compensazione fallisce.
+@ The light area is two standard deviations of the mean wide on each side, and narrows like $\tfrac1{\sqrt n}$: with $n=100$ the standard deviation is $0.171$, with $n=10\,000$ it is $0.0171$. The lines leave it about one time in twenty. With the heavy tail something else happens. The mean seems to settle, then a single huge value shifts it abruptly, and so on for ever: that distribution has no expected value, and the compensation fails.
+
+# formalismo
+Siano $X_1,X_2,\dots$ osservazioni indipendenti, tutte con la stessa legge, di media $\mu$ e deviazione $\sigma$. La loro media è $\bar X_n=\tfrac{X_1+\dots+X_n}n$.
+@ Let $X_1,X_2,\dots$ be independent observations, all with the same distribution, of mean $\mu$ and standard deviation $\sigma$. Their mean is $\bar X_n=\tfrac{X_1+\dots+X_n}n$.
+::: legge Media e deviazione della media ¦ Mean and standard deviation of the mean
+$E(\bar X_n)=\mu$ e la deviazione standard di $\bar X_n$ è $\dfrac{\sigma}{\sqrt n}$.
+@ $E(\bar X_n)=\mu$ and the standard deviation of $\bar X_n$ is $\dfrac{\sigma}{\sqrt n}$.
+:::
+::: legge I due teoremi, a parole ¦ The two theorems, in words
+**Legge dei grandi numeri**: al crescere di $n$ la probabilità che $\bar X_n$ disti da $\mu$ più di una quantità fissata, per quanto piccola, tende a zero. **Teorema del limite centrale**: se $\sigma$ è finita, per $n$ grande $\bar X_n$ è circa normale con media $\mu$ e deviazione $\tfrac{\sigma}{\sqrt n}$, qualunque sia la legge di partenza.
+@ **Law of large numbers**: as $n$ grows the probability that $\bar X_n$ is further from $\mu$ than a fixed amount, however small, tends to zero. **Central limit theorem**: if $\sigma$ is finite, for large $n$ $\bar X_n$ is approximately normal with mean $\mu$ and standard deviation $\tfrac{\sigma}{\sqrt n}$, whatever the starting distribution.
+:::
+::: lettura Il tre per cento del sondaggio ¦ The three per cent of the survey
+{{fig:sondaggio}}
+---
+$$\text{⟦errore¦error⟧}\approx \parte{d}{2}\cdot\frac{\parte{s}{\sqrt{p(1-p)}}}{\parte{n}{\sqrt{n}}}=2\cdot\frac{0{,}5}{\sqrt{1000}}\approx 0{,}032$$
+[d] $2$ : due deviazioni standard: nella campana contengono il $95\%$ dei casi
+@ two standard deviations: in the bell they contain $95\%$ of the cases
+[s] $\sqrt{p(1-p)}$ : la deviazione di una risposta sì o no; al massimo vale $0{,}5$
+@ the standard deviation of one yes or no answer; at most it equals $0.5$
+[n] $\sqrt n$ : la radice del numero di intervistati
+@ the square root of the number of people interviewed
+:::
+Ogni risposta è una variabile che vale uno per «favorevole» e zero altrimenti. La sua media è la quota $p$ che si cerca, e la media del campione è la percentuale annunciata. Il numero degli abitanti è assente dalla formula: come un cucchiaio di minestra basta ad assaggiare una tazza o un pentolone, purché si sia mescolato bene.
+@ Every answer is a variable worth one for “in favour” and zero otherwise. Its mean is the share $p$ we are looking for, and the mean of the sample is the announced percentage. The number of inhabitants is absent from the formula: just as a spoonful of soup is enough to taste a cup or a cauldron, provided it has been stirred well.
+| Intervistati | Errore a due deviazioni |
+@ | People interviewed | Error at two standard deviations |
+|---|---|
+| $100$ | $10$ punti |
+@ | $100$ | $10$ points |
+| $400$ | $5$ punti |
+@ | $400$ | $5$ points |
+| $1000$ | $3{,}2$ punti |
+@ | $1000$ | $3.2$ points |
+| $10\,000$ | $1$ punto |
+@ | $10\,000$ | $1$ point |
+Per una quota piccola, per esempio il $5\%$, la deviazione di una risposta scende a $\sqrt{0{,}05\cdot 0{,}95}\approx 0{,}22$ e l'errore assoluto è minore. In proporzione al valore cercato, però, l'errore è più grande: con mille persone un $5\%$ si conosce entro $1{,}4$ punti, cioè con un'incertezza di oltre un quarto.
+@ For a small share, for example $5\%$, the standard deviation of one answer drops to $\sqrt{0.05\cdot 0.95}\approx 0.22$ and the absolute error is smaller. In proportion to the value sought, however, the error is larger: with a thousand people a $5\%$ is known within $1.4$ points, that is with an uncertainty of over a quarter.
+::: approfondimento La moneta senza rimorsi ¦ The coin without remorse
+Dopo una serie di teste molti si aspettano più croci, perché «alla fine i conti devono tornare». I conti tornano nella proporzione, e la differenza fra teste e croci cresce. Dopo cento lanci lo scarto tipico è di dieci, dopo diecimila è di cento, dopo un milione è di mille. In percentuale però quegli scarti sono il dieci, l'uno, un decimo di punto. La moneta raggiunge la metà diluendo il vantaggio iniziale in un numero sempre più grande di lanci, senza mai restituirlo. John Kerrich, prigioniero in Danimarca durante la seconda guerra mondiale, lanciò una moneta diecimila volte per passare il tempo: ottenne $5067$ teste, $67$ più della metà, uno scarto del tutto ordinario.
+@ After a run of heads many people expect more tails, because “in the end the accounts must balance”. The accounts balance in the proportion, while the difference between heads and tails grows. After a hundred tosses the typical gap is ten, after ten thousand it is a hundred, after a million it is a thousand. As a percentage, however, those gaps are ten points, one point, a tenth of a point. The coin reaches one half by diluting the initial advantage in an ever larger number of tosses, without ever giving it back. John Kerrich, a prisoner in Denmark during the Second World War, tossed a coin ten thousand times to pass the time: he obtained $5067$ heads, $67$ more than half, an entirely ordinary gap.
+:::
+
+# dimostrazione
+**La deviazione della media.** Le medie si sommano: $E(\bar X_n)=\tfrac1n\cdot n\mu=\mu$. Per l'indipendenza le varianze si sommano, e il fattore $\tfrac1n$ esce al quadrato: $\operatorname{Var}(\bar X_n)=\tfrac1{n^2}\cdot n\sigma^2=\tfrac{\sigma^2}n$. La radice dà $\tfrac{\sigma}{\sqrt n}$. $\square$
+@ **The standard deviation of the mean.** The means add: $E(\bar X_n)=\tfrac1n\cdot n\mu=\mu$. By independence the variances add, and the factor $\tfrac1n$ comes out squared: $\operatorname{Var}(\bar X_n)=\tfrac1{n^2}\cdot n\sigma^2=\tfrac{\sigma^2}n$. The square root gives $\tfrac{\sigma}{\sqrt n}$. $\square$
+**Perché serve l'indipendenza.** Se tutte le osservazioni hanno a due a due correlazione $\rho>0$, $\operatorname{Var}(\bar X_n)=\tfrac{\sigma^2}n+\tfrac{n-1}n\rho\sigma^2$. Il secondo termine resta circa $\rho\sigma^2$ per qualunque $n$: la parte comune dell'errore sopravvive alla media. $\square$
+@ **Why independence is needed.** If all the observations have pairwise correlation $\rho>0$, $\operatorname{Var}(\bar X_n)=\tfrac{\sigma^2}n+\tfrac{n-1}n\rho\sigma^2$. The second term stays about $\rho\sigma^2$ for any $n$: the common part of the error survives the averaging. $\square$
+
+# esempi
+::: esempio Un sondaggio in bilico ¦ A survey on the edge
+Su $1000$ persone $520$ sono favorevoli. Si può dire che la maggioranza del paese lo è?
+@ Out of $1000$ people $520$ are in favour. Can we say that the majority of the country is?
+**La deviazione.** Se il paese fosse esattamente diviso, la quota avrebbe deviazione $\tfrac{0{,}5}{\sqrt{1000}}\approx 0{,}0158$.
+@ **The standard deviation.** If the country were exactly divided, the share would have standard deviation $\tfrac{0.5}{\sqrt{1000}}\approx 0.0158$.
+**La distanza.** $\tfrac{0{,}52-0{,}50}{0{,}0158}\approx 1{,}26$ deviazioni.
+@ **The distance.** $\tfrac{0.52-0.50}{0.0158}\approx 1.26$ standard deviations.
+**La lettura.** In un paese diviso a metà un risultato di almeno $520$ capita circa una volta su dieci. È un indizio, ancora debole. Con $4000$ persone e la stessa percentuale la distanza sarebbe di $2{,}5$ deviazioni.
+@ **The reading.** In a country split in half a result of at least $520$ happens about one time in ten. It is a clue, still a weak one. With $4000$ people and the same percentage the distance would be $2.5$ standard deviations.
+:::
+::: esempio Cento pesate ¦ A hundred weighings
+Una bilancia ha un errore casuale di deviazione $5$ grammi. Quante pesate indipendenti servono perché la media abbia deviazione $0{,}5$? E se la bilancia fosse starata di due grammi?
+@ A scale has a random error of standard deviation $5$ grams. How many independent weighings are needed for the mean to have standard deviation $0.5$? And if the scale were out of calibration by two grams?
+**Le pesate.** $\tfrac5{\sqrt n}=0{,}5$ dà $n=100$.
+@ **The weighings.** $\tfrac5{\sqrt n}=0.5$ gives $n=100$.
+**La staratura.** I due grammi sono uguali in tutte le pesate e restano nella media. Mille pesate darebbero con grande precisione un valore sbagliato.
+@ **The miscalibration.** The two grams are the same in all the weighings and stay in the mean. A thousand weighings would give, with great precision, a wrong value.
+**La distinzione.** L'errore casuale si riduce ripetendo, quello sistematico confrontando con un campione noto.
+@ **The distinction.** Random error is reduced by repeating, systematic error by comparing with a known standard.
+:::
+::: esempio Il casinò e il giocatore ¦ The casino and the player
+Alla roulette ogni euro sul rosso rende in media $-0{,}027$, con deviazione circa $1$. Confrontare cento puntate con un milione.
+@ At roulette every euro on red returns $-0.027$ on average, with standard deviation about $1$. Compare a hundred bets with a million.
+**Cento.** Media $-2{,}7$ euro, deviazione $10$: si finisce in guadagno circa due volte su cinque.
+@ **A hundred.** Mean $-2.7$ euros, standard deviation $10$: we end up winning about two times in five.
+**Un milione.** Media $-27\,000$, deviazione $1000$: ventisette deviazioni sotto zero.
+@ **A million.** Mean $-27\,000$, standard deviation $1000$: twenty-seven standard deviations below zero.
+**La lettura.** Lo stesso gioco è incerto per chi gioca poco e certo per chi gioca molto. Il banco gioca molto.
+@ **The reading.** The same game is uncertain for those who play a little and certain for those who play a lot. The house plays a lot.
+:::
+
+# errori
+::: errore Pensare che i piccoli campioni si comportino come i grandi ¦ Thinking that small samples behave like large ones
+In un ospedale con dieci nascite al giorno i giorni con almeno sette maschi sono molti di più che in uno con cento nascite e almeno settanta maschi. Le percentuali estreme vengono quasi sempre dai gruppi piccoli.
+@ In a hospital with ten births a day the days with at least seven boys are far more numerous than in one with a hundred births and at least seventy boys. Extreme percentages almost always come from small groups.
+:::
+::: errore Aspettarsi una compensazione ¦ Expecting a compensation
+Il caso futuro ignora quello passato. La media si ferma perché le osservazioni nuove sono tante, e le vecchie pesano sempre meno.
+@ Future chance ignores past chance. The mean settles because the new observations are many, and the old ones weigh less and less.
+:::
+::: errore Credere che un campione enorme corregga una scelta sbagliata ¦ Believing that a huge sample corrects a bad choice
+La formula vale se ogni persona ha la stessa probabilità di essere scelta. Un milione di risposte volontarie su un sito descrive chi frequenta quel sito e ha voglia di rispondere.
+@ The formula holds if every person has the same probability of being chosen. A million voluntary answers on a website describe those who visit that site and feel like answering.
+:::
+
+# esercizi
+::: esercizio Quante persone ¦ How many people [base]
+Quante persone bisogna intervistare per un errore di due punti, a due deviazioni standard, nel caso peggiore $p=\tfrac12$?
+@ How many people must be interviewed for an error of two points, at two standard deviations, in the worst case $p=\tfrac12$?
+>>> soluzione
+**La formula.** $2\cdot\tfrac{0{,}5}{\sqrt n}=0{,}02$.
+@ **The formula.** $2\cdot\tfrac{0.5}{\sqrt n}=0.02$.
+---
+**Il numero.** $\sqrt n=50$, $n=2500$.
+@ **The number.** $\sqrt n=50$, $n=2500$.
+:::
+::: esercizio Trentasei dadi ¦ Thirty-six dice [base]
+Si lanciano $36$ dadi. Media e deviazione standard del punteggio medio? In quale intervallo cade circa il $95\%$ delle volte?
+@ Thirty-six dice are thrown. What are the mean and standard deviation of the average score? In what interval does it fall about $95\%$ of the time?
+>>> soluzione
+**Un dado.** $\mu=3{,}5$, $\sigma\approx 1{,}71$.
+@ **One die.** $\mu=3.5$, $\sigma\approx 1.71$.
+---
+**La media.** Deviazione $\tfrac{1{,}71}6\approx 0{,}285$.
+@ **The average.** Standard deviation $\tfrac{1.71}6\approx 0.285$.
+---
+**L'intervallo.** $3{,}5\pm 0{,}57$: fra $2{,}93$ e $4{,}07$.
+@ **The interval.** $3.5\pm 0.57$: between $2.93$ and $4.07$.
+:::
+::: esercizio I due ospedali ¦ The two hospitals [medio]
+Un ospedale ha $15$ nascite al giorno, un altro $45$. In quale sono più frequenti i giorni con oltre il $60\%$ di maschi? Confronta le deviazioni standard delle quote.
+@ One hospital has $15$ births a day, another $45$. In which are days with more than $60\%$ boys more frequent? Compare the standard deviations of the shares.
+>>> soluzione
+**Le deviazioni.** $\tfrac{0{,}5}{\sqrt{15}}\approx 0{,}129$ e $\tfrac{0{,}5}{\sqrt{45}}\approx 0{,}075$.
+@ **The standard deviations.** $\tfrac{0.5}{\sqrt{15}}\approx 0.129$ and $\tfrac{0.5}{\sqrt{45}}\approx 0.075$.
+---
+**La distanza del 60%.** $0{,}77$ deviazioni nel piccolo, $1{,}34$ nel grande.
+@ **The distance of 60%.** $0.77$ standard deviations in the small one, $1.34$ in the large one.
+---
+**La risposta.** Nel piccolo. Il quesito, di Kahneman e Tversky, inganna la maggior parte di chi lo legge per la prima volta.
+@ **The answer.** In the small one. The question, by Kahneman and Tversky, misleads most people who read it for the first time.
+:::
+::: esercizio Differenza e proporzione ¦ Difference and proportion [medio]
+Dopo $n$ lanci di una moneta equa sia $D$ il numero di teste meno quello di croci. Trova la deviazione standard di $D$ e di $\tfrac Dn$, e calcolale per $n=10\,000$.
+@ After $n$ tosses of a fair coin let $D$ be the number of heads minus that of tails. Find the standard deviation of $D$ and of $\tfrac Dn$, and calculate them for $n=10\,000$.
+>>> soluzione
+**Un lancio.** Vale $+1$ o $-1$, con media $0$ e varianza $1$.
+@ **One toss.** It is $+1$ or $-1$, with mean $0$ and variance $1$.
+---
+**La somma.** $\sigma_D=\sqrt n$, che cresce; $\sigma_{D/n}=\tfrac1{\sqrt n}$, che diminuisce.
+@ **The sum.** $\sigma_D=\sqrt n$, which grows; $\sigma_{D/n}=\tfrac1{\sqrt n}$, which shrinks.
+---
+**I numeri.** $100$ e $0{,}01$.
+@ **The numbers.** $100$ and $0.01$.
+:::
+::: esercizio Errori con una parte in comune ¦ Errors with a common part [avanzato]
+Cento osservatori stimano una quantità. Ogni errore è la somma di una parte comune, di deviazione $1$, e di una personale, di deviazione $3$, tutte indipendenti. Quanto vale la deviazione della media? A quale valore tende con infiniti osservatori?
+@ A hundred observers estimate a quantity. Every error is the sum of a common part, of standard deviation $1$, and a personal one, of standard deviation $3$, all independent. What is the standard deviation of the mean? What value does it tend to with infinitely many observers?
+>>> soluzione
+**La media degli errori.** La parte comune resta intera; quelle personali diventano $\tfrac{3}{\sqrt{100}}=0{,}3$.
+@ **The mean of the errors.** The common part stays whole; the personal ones become $\tfrac{3}{\sqrt{100}}=0.3$.
+---
+**La somma.** $\sqrt{1^2+0{,}3^2}\approx 1{,}04$.
+@ **The sum.** $\sqrt{1^2+0.3^2}\approx 1.04$.
+---
+**Il limite.** $1$. Dopo una ventina di osservatori aggiungerne altri serve a poco.
+@ **The limit.** $1$. After about twenty observers adding more is of little use.
+---
+**Il rimedio.** Conviene cercare osservatori che sbaglino per ragioni diverse: la diversità vale più del numero.
+@ **The remedy.** It is better to look for observers who err for different reasons: diversity is worth more than number.
+:::
+
+# domande
+::: domanda Il paese più grande ¦ The larger country
+Lo stesso sondaggio su $1000$ persone si fa in un paese di un milione di abitanti e in uno di cento milioni. L'errore:
+@ The same survey of $1000$ people is made in a country of one million inhabitants and in one of a hundred million. The error:
+( ) È cento volte più grande nel secondo. | La popolazione è assente dalla formula: conta il numero degli intervistati.
+@ Is a hundred times larger in the second. | The population is absent from the formula: what counts is the number of people interviewed.
+(x) È praticamente lo stesso. | Il campione è una parte piccolissima in entrambi i casi.
+@ Is practically the same. | The sample is a tiny part in both cases.
+( ) È dieci volte più grande nel secondo. | La radice riguarda la grandezza del campione.
+@ Is ten times larger in the second. | The square root concerns the size of the sample.
+:::
+::: domanda Nove volte i dati ¦ Nine times the data
+Si raccolgono nove volte più misure indipendenti. La deviazione della media:
+@ Nine times as many independent measurements are collected. The standard deviation of the mean:
+( ) Si divide per nove. | Così accadrebbe se gli errori si annullassero perfettamente.
+@ Is divided by nine. | This would happen if the errors cancelled perfectly.
+( ) Resta uguale. | Resta uguale la deviazione della singola misura.
+@ Stays the same. | What stays the same is the standard deviation of the single measurement.
+(x) Si divide per tre. | $\tfrac{\sigma}{\sqrt{9n}}=\tfrac13\cdot\tfrac{\sigma}{\sqrt n}$.
+@ Is divided by three. | $\tfrac{\sigma}{\sqrt{9n}}=\tfrac13\cdot\tfrac{\sigma}{\sqrt n}$.
+:::
+::: domanda La scuola migliore ¦ The best school
+Le scuole con i risultati medi più alti di una regione sono quasi tutte piccole. Anche quelle con i più bassi. La spiegazione più semplice?
+@ The schools with the highest mean results in a region are almost all small. So are those with the lowest. The simplest explanation?
+(x) Nelle scuole piccole la media oscilla di più. | La deviazione della media è $\tfrac{\sigma}{\sqrt n}$: con pochi alunni gli estremi sono frequenti.
+@ In small schools the mean fluctuates more. | The standard deviation of the mean is $\tfrac{\sigma}{\sqrt n}$: with few pupils extremes are frequent.
+( ) Le scuole piccole insegnano meglio. | Spiegherebbe i primi posti e lascerebbe senza ragione gli ultimi.
+@ Small schools teach better. | This would explain the top places and leave the bottom ones without a reason.
+( ) Le scuole grandi nascondono i dati. | Le loro medie sono vicine al centro perché contengono molti alunni.
+@ Large schools hide the data. | Their means are near the centre because they contain many pupils.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- La media di $n$ osservazioni indipendenti ha deviazione $\tfrac{\sigma}{\sqrt n}$.
+@ The mean of $n$ independent observations has standard deviation $\tfrac{\sigma}{\sqrt n}$.
+- Si ferma attorno al valore atteso, con oscillazioni a forma di campana.
+@ It settles around the expected value, with fluctuations in the shape of a bell.
+- Dimezzare l'errore costa quattro volte più dati.
+@ Halving the error costs four times as much data.
+- Gli errori comuni a tutte le osservazioni restano nella media.
+@ Errors common to all the observations stay in the mean.
+:::
+**Prima di questa lezione**: [Media, varianza e tre leggi](unit:variabili-discrete-2).
+@ **Before this lesson**: [Mean, variance and three distributions](unit:variabili-discrete-2).
+**Dopo questa lezione**: [Due teoremi e le loro ipotesi](unit:teoremi-limite-2).
+@ **After this lesson**: [Two theorems and their assumptions](unit:teoremi-limite-2).
+**Per approfondire**: D. Spiegelhalter, *L'arte della statistica*; L. Mlodinow, *La passeggiata dell'ubriaco*.
+@ **Further reading**: D. Spiegelhalter, *The Art of Statistics*; L. Mlodinow, *The Drunkard's Walk*.

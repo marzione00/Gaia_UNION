@@ -1,13 +1,18 @@
 /** Synthetic teaching signal. No astronomical observations or physical sensor model. */
 export const DOMAIN = Object.freeze([0, 10]);
-export const PARAMETER_LIMITS = Object.freeze({a: [0, 2], b: [0, 5], h: [0, 10]});
-export const SIGNAL_DEFAULTS = Object.freeze({model: 'linear', a: 1, b: 1, h: 5});
-export const REFERENCE_SIGNAL = Object.freeze({model: 'quadratic', a: 0.25, b: 1, h: 5});
+export const PARAMETER_LIMITS = Object.freeze({ a: [0, 2], b: [0, 5], h: [0, 10] });
+export const SIGNAL_DEFAULTS = Object.freeze({ model: 'linear', a: 1, b: 1, h: 5 });
+export const REFERENCE_SIGNAL = Object.freeze({ model: 'quadratic', a: 0.25, b: 1, h: 5 });
 
 export function validParameters(p) {
-    return !!p && ['linear', 'quadratic'].includes(p.model) &&
-        Object.entries(PARAMETER_LIMITS).every(([key, [min, max]]) =>
-            typeof p[key] === 'number' && Number.isFinite(p[key]) && p[key] >= min && p[key] <= max);
+    return (
+        !!p &&
+        ['linear', 'quadratic'].includes(p.model) &&
+        Object.entries(PARAMETER_LIMITS).every(
+            ([key, [min, max]]) =>
+                typeof p[key] === 'number' && Number.isFinite(p[key]) && p[key] >= min && p[key] <= max
+        )
+    );
 }
 export function signalValue(p, t) {
     if (!validParameters(p) || !Number.isFinite(t) || t < DOMAIN[0] || t > DOMAIN[1])
@@ -21,15 +26,18 @@ export function parameterKey(p) {
 }
 export function sampleSignal(p, count = 81) {
     if (!Number.isInteger(count) || count < 2 || count > 1001) throw new RangeError('Campionamento non valido');
-    return Array.from({length: count}, (_, i) => {
-        const t = DOMAIN[0] + (DOMAIN[1] - DOMAIN[0]) * i / (count - 1);
-        return {t, value: signalValue(p, t)};
+    return Array.from({ length: count }, (_, i) => {
+        const t = DOMAIN[0] + ((DOMAIN[1] - DOMAIN[0]) * i) / (count - 1);
+        return { t, value: signalValue(p, t) };
     });
 }
-export const OBSERVATIONS = Object.freeze([0, 2, 4, 6, 8, 10].map(t =>
-    Object.freeze({t, value: signalValue(REFERENCE_SIGNAL, t)})));
+export const OBSERVATIONS = Object.freeze(
+    [0, 2, 4, 6, 8, 10].map(t => Object.freeze({ t, value: signalValue(REFERENCE_SIGNAL, t) }))
+);
 export function signalError(p) {
-    return Math.sqrt(OBSERVATIONS.reduce((sum, point) => sum + (signalValue(p, point.t) - point.value) ** 2, 0) / OBSERVATIONS.length);
+    return Math.sqrt(
+        OBSERVATIONS.reduce((sum, point) => sum + (signalValue(p, point.t) - point.value) ** 2, 0) / OBSERVATIONS.length
+    );
 }
 export function signalTrend(p) {
     const difference = signalValue(p, 4) - signalValue(p, 2);

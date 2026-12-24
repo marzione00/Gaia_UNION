@@ -1,0 +1,8 @@
+{
+ "Il {0} è ai tuoi comandi vicino a {1}. Le distanze della mappa del sistema sono ridotte, così il volo dura secondi; CRUISE serve per i tratti lunghi.": "The {0} is under your command near {1}. The distances of the system map are scaled down, so the flight takes seconds; CRUISE is for the long stretches.",
+ "questo pianeta": "this planet",
+ "Scegli prima un target con TARGET o toccandolo nella vista.": "First choose a target with TARGET or by touching it in the view.",
+ "Autopilot verso {0}.": "Autopilot to {0}.",
+ "La nave {0} risale dal pianeta verso la baia del {1}, al {2}.": "The ship {0} climbs from the planet to the bay of the {1}, at the {2}.",
+ "stella": null
+}

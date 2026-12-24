@@ -1,0 +1,276 @@
+unit: variabili-continue-1
+titolo: La probabilità come area ¦ Probability as area
+sottotitolo: Quando i valori possibili sono infiniti, ogni punto pesa zero e un tratto pesa qualcosa ¦ When the possible values are infinite, every point weighs zero and a stretch weighs something
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema L'autobus delle quattro virgola zero ¦ The bus at four point zero
+Un autobus passa ogni dieci minuti esatti. Arrivi alla fermata senza guardare l'orologio. Quanto è probabile che l'attesa sia di quattro minuti? Quattro minuti precisi, fino all'ultimo decimale?
+@ A bus passes exactly every ten minutes. You reach the stop without looking at the clock. How likely is it that the wait is four minutes? Four minutes precisely, to the last decimal?
+:::
+La risposta è zero, e vale per ogni attesa che si voglia indicare con precisione infinita. Eppure un'attesa ci sarà. Con infiniti valori possibili l'elenco dei pesi usato finora si inceppa: se ogni valore avesse un peso positivo, anche minuscolo, la somma supererebbe uno. Serve un modo diverso di distribuire la probabilità, che la assegni ai tratti invece che ai punti. È lo stesso passaggio che si fa da una collana di perle a un filo di metallo.
+@ The answer is zero, and it holds for every wait we may want to name with infinite precision. Yet a wait there will be. With infinitely many possible values the list of weights used so far breaks down: if every value had a positive weight, however tiny, the sum would exceed one. We need a different way of spreading probability, which assigns it to stretches instead of points. It is the same step as from a string of beads to a metal wire.
+
+# idea
+::: idea Il peso di un filo ¦ The weight of a wire
+Una collana pesa perché pesano le perle. Un filo di metallo pesa in un altro modo: un suo punto non ha peso, un suo tratto sì, e tratti più lunghi o più spessi pesano di più. Lo spessore in un punto dice quanto peso c'è lì attorno per ogni centimetro. La **densità di probabilità** è lo spessore del filo, e la probabilità di un tratto è il suo peso.
+@ A necklace has weight because its beads do. A metal wire has weight in another way: a point of it has no weight, a stretch does, and longer or thicker stretches weigh more. The thickness at a point says how much weight there is around it for every centimetre. The **probability density** is the thickness of the wire, and the probability of a stretch is its weight.
+:::
+Disegnando lo spessore come altezza di una curva, il peso di un tratto diventa l'area sotto la curva. L'area totale è uno.
+@ Drawing the thickness as the height of a curve, the weight of a stretch becomes the area under the curve. The total area is one.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Un filo vero è fatto di atomi, e ingrandendolo si ritrovano le perle. La variabile continua è un modello, comodo quando i valori sono così fitti che distinguerli è inutile.
+@ A real wire is made of atoms, and magnifying it we find the beads again. The continuous variable is a model, convenient when the values are so dense that telling them apart is useless.
+- Lo spessore di un filo ha un limite, la densità può superare uno, dieci, mille. A essere limitata è l'area.
+@ The thickness of a wire has a limit, the density can exceed one, ten, a thousand. What is limited is the area.
+
+# esperimento
+::: previsione Fra tre e cinque minuti ¦ Between three and five minutes
+Autobus ogni dieci minuti, arrivo a caso. Quanto è probabile un'attesa fra tre e cinque minuti? E una di quattro minuti esatti?
+@ A bus every ten minutes, random arrival. How likely is a wait between three and five minutes? And one of exactly four minutes?
+(x) $20\%$ e zero.
+@ $20\%$ and zero.
+( ) $20\%$ e $10\%$.
+@ $20\%$ and $10\%$.
+( ) $30\%$ e $10\%$, contando i minuti $3$, $4$ e $5$.
+@ $30\%$ and $10\%$, counting minutes $3$, $4$ and $5$.
+( ) Serve l'orario.
+@ We need the timetable.
+>>> esito
+Le attese fra $0$ e $10$ minuti sono tutte ugualmente plausibili, quindi conta la lunghezza del tratto: $\tfrac{5-3}{10}=0{,}2$. Un punto ha lunghezza zero e probabilità zero. «Quattro minuti» nel linguaggio di tutti i giorni significa «fra tre e mezzo e quattro e mezzo», e questa probabilità è $0{,}1$.
+@ The waits between $0$ and $10$ minutes are all equally plausible, so what counts is the length of the stretch: $\tfrac{5-3}{10}=0.2$. A point has zero length and zero probability. “Four minutes” in everyday language means “between three and a half and four and a half”, and this probability is $0.1$.
+:::
+::: laboratorio leggi
+{"legge":"uniforme","a":0,"b":10,"intervallo":[3,5],"scelte":["uniforme","normale","esponenziale"]}
+---
+L'area colorata è la probabilità. Stringi l'intervallo attorno a $4$, da $3{,}9$ a $4{,}1$ e poi fino a farlo diventare un punto. Che cosa accade all'area, e che cosa resta uguale nella curva? Guarda infine le altre due forme.
+@ The coloured area is the probability. Narrow the interval around $4$, from $3.9$ to $4.1$ and then until it becomes a point. What happens to the area, and what stays the same in the curve? Finally look at the other two shapes.
+:::
+Da $3{,}9$ a $4{,}1$ l'area è $0{,}02$, su un punto è zero. L'altezza resta $0{,}1$ in ogni caso: è la probabilità per minuto. Dividendo l'area per la larghezza si ottiene sempre l'altezza, e questa è la definizione pratica di densità. Nella normale l'altezza cambia da punto a punto: tratti ugualmente lunghi hanno pesi diversi, più grandi vicino al centro.
+@ From $3.9$ to $4.1$ the area is $0.02$, on a point it is zero. The height stays $0.1$ in every case: it is the probability per minute. Dividing the area by the width we always get the height, and this is the practical definition of density. In the normal distribution the height changes from point to point: equally long stretches have different weights, larger near the centre.
+
+# formalismo
+::: definizione Densità di probabilità ¦ Probability density
+$X$ è **continua** con densità $f$ se $f(x)\ge 0$, $\int_{-\infty}^{\infty}f(x)\,dx=1$ e $P(a\le X\le b)=\int_a^b f(x)\,dx$ per ogni $a\le b$.
+@ $X$ is **continuous** with density $f$ if $f(x)\ge 0$, $\int_{-\infty}^{\infty}f(x)\,dx=1$ and $P(a\le X\le b)=\int_a^b f(x)\,dx$ for all $a\le b$.
+:::
+::: definizione Funzione di ripartizione ¦ Cumulative distribution function
+$F(x)=P(X\le x)=\int_{-\infty}^{x}f(t)\,dt$. Cresce da $0$ a $1$, e $P(a<X\le b)=F(b)-F(a)$. Dove $f$ è continua, $F'(x)=f(x)$.
+@ $F(x)=P(X\le x)=\int_{-\infty}^{x}f(t)\,dt$. It grows from $0$ to $1$, and $P(a<X\le b)=F(b)-F(a)$. Where $f$ is continuous, $F'(x)=f(x)$.
+:::
+::: lettura Una densità a triangolo ¦ A triangular density
+{{fig:triangolo}}
+---
+$$P(2\le X\le 3)=\int_{\parte{a}{2}}^{\parte{a}{3}}\parte{f}{\frac{x}{8}}\,dx=\parte{p}{\frac{5}{16}}$$
+[f] $\tfrac x8$ : l'altezza della curva, cioè la probabilità per unità di lunghezza vicino a $x$
+@ the height of the curve, that is the probability per unit length near $x$
+[a] $2,\,3$ : gli estremi del tratto; includerli o escluderli è lo stesso
+@ the ends of the stretch; including or excluding them is the same
+[p] $\tfrac5{16}$ : l'area colorata, un trapezio con basi $\tfrac28$ e $\tfrac38$ e altezza $1$
+@ the coloured area, a trapezium with parallel sides $\tfrac28$ and $\tfrac38$ and height $1$
+:::
+Le formule del caso discreto si trasferiscono sostituendo le somme con gli integrali e i pesi con $f(x)\,dx$.
+@ The formulas of the discrete case carry over by replacing sums with integrals and weights with $f(x)\,dx$.
+| Discreta | Continua |
+@ | Discrete | Continuous |
+|---|---|
+| $\sum_x p(x)=1$ | $\int f(x)\,dx=1$ |
+| $P(X=x)=p(x)$ | $P(X=x)=0$; $P(x\le X\le x+dx)\approx f(x)\,dx$ |
+| $E(X)=\sum_x x\,p(x)$ | $E(X)=\int x\,f(x)\,dx$ |
+| $\operatorname{Var}(X)=\sum_x(x-m)^2p(x)$ | $\operatorname{Var}(X)=\int(x-m)^2f(x)\,dx$ |
+| ripartizione a gradini | ripartizione continua |
+@ | step-shaped cumulative function | continuous cumulative function |
+La **legge uniforme** su $[a,b]$ ha densità $\tfrac1{b-a}$, media $\tfrac{a+b}2$ e varianza $\tfrac{(b-a)^2}{12}$. L'autobus ha attesa media di cinque minuti e deviazione standard $\tfrac{10}{\sqrt{12}}\approx 2{,}9$.
+@ The **uniform distribution** on $[a,b]$ has density $\tfrac1{b-a}$, mean $\tfrac{a+b}2$ and variance $\tfrac{(b-a)^2}{12}$. The bus has a mean wait of five minutes and a standard deviation of $\tfrac{10}{\sqrt{12}}\approx 2.9$.
+Per scegliere una densità si parte da ciò che si sa. Se conta soltanto l'intervallo dei valori, l'uniforme è la scelta più prudente. Se si hanno molti dati, un istogramma con colonne di area uno ne mostra la forma, e la curva si adatta alle colonne.
+@ To choose a density we start from what we know. If only the range of the values is known, the uniform is the most cautious choice. If there are many data, a histogram with columns of total area one shows its shape, and the curve is fitted to the columns.
+::: approfondimento Probabilità zero e impossibile ¦ Zero probability and impossible
+Ogni attesa precisa ha probabilità zero, e una di esse accadrà. «Probabilità zero» vuol dire quindi qualcosa di più debole di «impossibile»: indica un insieme così sottile da non pesare. Accade anche in geometria, dove un segmento ha area zero e contiene infiniti punti. Nella pratica il paradosso svanisce, perché ogni strumento ha una risoluzione. Un cronometro che segna $4{,}00$ dichiara un intervallo largo un centesimo, e quell'intervallo ha probabilità positiva. La densità serve proprio a questo: sapere quanto pesa un intervallo prima di aver deciso la risoluzione dello strumento.
+@ Every precise wait has probability zero, and one of them will happen. “Probability zero” therefore means something weaker than “impossible”: it indicates a set so thin as to weigh nothing. The same happens in geometry, where a segment has zero area and contains infinitely many points. In practice the paradox vanishes, because every instrument has a resolution. A stopwatch that shows $4.00$ declares an interval one hundredth wide, and that interval has positive probability. This is exactly what the density is for: knowing how much an interval weighs before having decided the resolution of the instrument.
+:::
+
+# dimostrazione
+**Un punto pesa zero.** Per ogni $h>0$ vale $P(X=x)\le P(x\le X\le x+h)=\int_x^{x+h}f$, che tende a zero con $h$. $\square$
+@ **A point weighs zero.** For every $h>0$ we have $P(X=x)\le P(x\le X\le x+h)=\int_x^{x+h}f$, which tends to zero with $h$. $\square$
+**Dalla ripartizione alla densità.** $\dfrac{F(x+h)-F(x)}{h}=\dfrac1h\int_x^{x+h}f(t)\,dt$ è la media di $f$ sul tratto fra $x$ e $x+h$. Se $f$ è continua in $x$, questa media tende a $f(x)$. $\square$
+@ **From the cumulative function to the density.** $\dfrac{F(x+h)-F(x)}{h}=\dfrac1h\int_x^{x+h}f(t)\,dt$ is the mean of $f$ over the stretch between $x$ and $x+h$. If $f$ is continuous at $x$, this mean tends to $f(x)$. $\square$
+**L'uniforme.** Con $m=\tfrac{a+b}2$ ed $\ell=b-a$, spostando l'origine in $m$ la media è zero per simmetria e la varianza vale $\tfrac1\ell\int_{-\ell/2}^{\ell/2}u^2\,du=\tfrac1\ell\cdot\tfrac23\cdot\tfrac{\ell^3}{8}=\tfrac{\ell^2}{12}$. $\square$
+@ **The uniform.** With $m=\tfrac{a+b}2$ and $\ell=b-a$, moving the origin to $m$ the mean is zero by symmetry and the variance equals $\tfrac1\ell\int_{-\ell/2}^{\ell/2}u^2\,du=\tfrac1\ell\cdot\tfrac23\cdot\tfrac{\ell^3}{8}=\tfrac{\ell^2}{12}$. $\square$
+
+# esempi
+::: esempio Il triangolo per intero ¦ The triangle in full
+$X$ ha densità $f(x)=\tfrac x8$ fra $0$ e $4$. Controllare che sia una densità e trovare ripartizione, media e mediana.
+@ $X$ has density $f(x)=\tfrac x8$ between $0$ and $4$. Check that it is a density and find the cumulative function, the mean and the median.
+**L'area.** Il triangolo ha base $4$ e altezza $\tfrac12$: area $1$.
+@ **The area.** The triangle has base $4$ and height $\tfrac12$: area $1$.
+**La ripartizione.** $F(x)=\tfrac{x^2}{16}$ fra $0$ e $4$. Allora $P(X\le 2)=\tfrac14$: metà della base contiene un quarto dell'area.
+@ **The cumulative function.** $F(x)=\tfrac{x^2}{16}$ between $0$ and $4$. Then $P(X\le 2)=\tfrac14$: half of the base contains a quarter of the area.
+**La media.** $\int_0^4\tfrac{x^2}{8}dx=\tfrac{64}{24}=\tfrac83\approx 2{,}67$.
+@ **The mean.** $\int_0^4\tfrac{x^2}{8}dx=\tfrac{64}{24}=\tfrac83\approx 2.67$.
+**La mediana.** $\tfrac{x^2}{16}=\tfrac12$ dà $x=2\sqrt2\approx 2{,}83$, più a destra della media: la coda verso sinistra trascina il fulcro.
+@ **The median.** $\tfrac{x^2}{16}=\tfrac12$ gives $x=2\sqrt2\approx 2.83$, further right than the mean: the tail towards the left drags the pivot.
+:::
+::: esempio Freccette ¦ Darts
+Una freccetta cade in un punto a caso di un bersaglio circolare di raggio $1$. Quanto dista in media dal centro?
+@ A dart falls at a random point of a circular target of radius $1$. What is its mean distance from the centre?
+**La ripartizione.** «A caso» significa in proporzione all'area: $P(R\le r)=\tfrac{\pi r^2}{\pi}=r^2$.
+@ **The cumulative function.** “At random” means in proportion to the area: $P(R\le r)=\tfrac{\pi r^2}{\pi}=r^2$.
+**La densità.** $f(r)=2r$: gli anelli esterni sono più grandi.
+@ **The density.** $f(r)=2r$: the outer rings are larger.
+**La media.** $\int_0^1 2r^2dr=\tfrac23$. Metà delle freccette cade oltre $\tfrac1{\sqrt2}\approx 0{,}71$.
+@ **The mean.** $\int_0^1 2r^2dr=\tfrac23$. Half of the darts fall beyond $\tfrac1{\sqrt2}\approx 0.71$.
+:::
+::: esempio Una densità maggiore di uno ¦ A density greater than one
+Un segnale arriva in un istante a caso fra $0$ e $0{,}2$ secondi. Quanto vale la densità, e quanto è probabile che arrivi nei primi $50$ millisecondi?
+@ A signal arrives at a random instant between $0$ and $0.2$ seconds. What is the density, and how likely is it to arrive in the first $50$ milliseconds?
+**La densità.** $\tfrac1{0{,}2}=5$ per secondo.
+@ **The density.** $\tfrac1{0.2}=5$ per second.
+**La probabilità.** $5\cdot 0{,}05=0{,}25$.
+@ **The probability.** $5\cdot 0.05=0.25$.
+**L'unità.** Misurando in millisecondi la densità diventa $0{,}005$, e la probabilità $0{,}005\cdot 50$ è ancora $0{,}25$. La densità dipende dall'unità di misura, la probabilità no.
+@ **The unit.** Measuring in milliseconds the density becomes $0.005$, and the probability $0.005\cdot 50$ is still $0.25$. The density depends on the unit of measurement, the probability does not.
+:::
+::: esempio Il costo di un'attesa ¦ The cost of a wait
+L'autobus passa ogni dieci minuti e tu arrivi a caso. I primi sei minuti si sopportano; ogni minuto oltre il sesto costa un euro in taxi condiviso, che si paga in proporzione al tempo. Quanto costa in media la mattina?
+@ The bus passes every ten minutes and you arrive at random. The first six minutes are bearable; every minute beyond the sixth costs one euro in a shared taxi, paid in proportion to the time. What does the morning cost on average?
+**La funzione.** Il costo è $g(x)=0$ se $x\le 6$ e $g(x)=x-6$ altrimenti.
+@ **The function.** The cost is $g(x)=0$ if $x\le 6$ and $g(x)=x-6$ otherwise.
+**L'integrale.** $\int_6^{10}(x-6)\cdot\tfrac1{10}\,dx=\tfrac1{10}\cdot\tfrac{4^2}2=0{,}8$ euro.
+@ **The integral.** $\int_6^{10}(x-6)\cdot\tfrac1{10}\,dx=\tfrac1{10}\cdot\tfrac{4^2}2=0.8$ euros.
+**Il controllo.** Con probabilità $0{,}4$ si supera il sesto minuto, e in quel caso il ritardo medio è di due minuti: $0{,}4\cdot 2=0{,}8$. Usare l'attesa media, cinque minuti, darebbe costo zero: la media nasconde proprio i giorni che costano.
+@ **The check.** With probability $0.4$ the sixth minute is exceeded, and in that case the mean delay is two minutes: $0.4\cdot 2=0.8$. Using the mean wait, five minutes, would give zero cost: the mean hides precisely the days that cost money.
+:::
+
+# errori
+::: errore Leggere $f(x)$ come una probabilità ¦ Reading $f(x)$ as a probability
+$f(4)=0{,}1$ vuol dire che un intervallo piccolo di larghezza $h$ attorno a $4$ pesa circa $0{,}1\,h$. Il valore da solo è uno spessore.
+@ $f(4)=0.1$ means that a small interval of width $h$ around $4$ weighs about $0.1\,h$. The value alone is a thickness.
+:::
+::: errore Dimenticare dove la densità è zero ¦ Forgetting where the density is zero
+$F(x)=\tfrac{x^2}{16}$ vale fra $0$ e $4$. Oltre $4$ la ripartizione resta $1$: calcolare $F(5)=\tfrac{25}{16}$ produce una probabilità maggiore di uno.
+@ $F(x)=\tfrac{x^2}{16}$ holds between $0$ and $4$. Beyond $4$ the cumulative function stays $1$: calculating $F(5)=\tfrac{25}{16}$ produces a probability greater than one.
+:::
+::: errore Dire «a caso» senza dire rispetto a che cosa ¦ Saying “at random” without saying with respect to what
+Scegliere a caso il raggio della freccetta fra $0$ e $1$ è un esperimento diverso dallo scegliere a caso un punto del cerchio: i punti si affollerebbero al centro.
+@ Choosing the radius of the dart at random between $0$ and $1$ is a different experiment from choosing a random point of the disc: the points would crowd at the centre.
+:::
+::: errore Aspettarsi che la media cada a metà dell'area ¦ Expecting the mean to fall at half of the area
+A metà dell'area sta la mediana. La media è il punto di equilibrio, e una coda lunga la trascina dalla propria parte. Coincidono quando la curva è simmetrica.
+@ Half of the area is where the median lies. The mean is the point of balance, and a long tail drags it to its own side. They coincide when the curve is symmetric.
+:::
+
+# esercizi
+::: esercizio Una parabola ¦ A parabola [base]
+$f(x)=c\,x(1-x)$ fra $0$ e $1$. Trova $c$ e la probabilità di $X\le\tfrac12$.
+@ $f(x)=c\,x(1-x)$ between $0$ and $1$. Find $c$ and the probability of $X\le\tfrac12$.
+>>> soluzione
+**La costante.** $\int_0^1x(1-x)dx=\tfrac12-\tfrac13=\tfrac16$, quindi $c=6$.
+@ **The constant.** $\int_0^1x(1-x)dx=\tfrac12-\tfrac13=\tfrac16$, so $c=6$.
+---
+**La probabilità.** La curva è simmetrica attorno a $\tfrac12$: $\tfrac12$.
+@ **The probability.** The curve is symmetric about $\tfrac12$: $\tfrac12$.
+:::
+::: esercizio Fra due e dieci ¦ Between two and ten [base]
+$X$ è uniforme su $[2,10]$. Calcola $P(X>7)$, la media e la deviazione standard.
+@ $X$ is uniform on $[2,10]$. Calculate $P(X>7)$, the mean and the standard deviation.
+>>> soluzione
+**La probabilità.** $\tfrac{10-7}{8}=\tfrac38$.
+@ **The probability.** $\tfrac{10-7}{8}=\tfrac38$.
+---
+**Media e deviazione.** $6$ e $\tfrac{8}{\sqrt{12}}\approx 2{,}31$.
+@ **Mean and standard deviation.** $6$ and $\tfrac{8}{\sqrt{12}}\approx 2.31$.
+:::
+::: esercizio Arrotondare cento volte ¦ Rounding a hundred times [medio]
+Arrotondando all'intero più vicino si commette un errore uniforme fra $-0{,}5$ e $0{,}5$. Sommando cento numeri arrotondati, quanto vale la deviazione standard dell'errore totale, se gli errori sono indipendenti?
+@ Rounding to the nearest whole number we make an error uniform between $-0.5$ and $0.5$. Adding a hundred rounded numbers, what is the standard deviation of the total error, if the errors are independent?
+>>> soluzione
+**Un errore.** Media $0$, varianza $\tfrac1{12}$.
+@ **One error.** Mean $0$, variance $\tfrac1{12}$.
+---
+**Cento errori.** Varianza $\tfrac{100}{12}$, deviazione $\approx 2{,}89$.
+@ **A hundred errors.** Variance $\tfrac{100}{12}$, standard deviation $\approx 2.89$.
+---
+**Il confronto.** Il caso peggiore sarebbe $50$. La compensazione lo rende praticamente irraggiungibile.
+@ **The comparison.** The worst case would be $50$. Compensation makes it practically unreachable.
+:::
+::: esercizio La più piccola di due ¦ The smaller of two [medio]
+$U$ e $V$ sono uniformi su $[0,1]$ e indipendenti. Trova la densità e la media di $M=\min(U,V)$.
+@ $U$ and $V$ are uniform on $[0,1]$ and independent. Find the density and the mean of $M=\min(U,V)$.
+>>> soluzione
+**La coda.** $M>x$ quando entrambe superano $x$: $(1-x)^2$.
+@ **The tail.** $M>x$ when both exceed $x$: $(1-x)^2$.
+---
+**La densità.** $F(x)=1-(1-x)^2$, $f(x)=2(1-x)$.
+@ **The density.** $F(x)=1-(1-x)^2$, $f(x)=2(1-x)$.
+---
+**La media.** $\int_0^12x(1-x)dx=\tfrac13$. Il massimo ha media $\tfrac23$: due punti a caso dividono in media il segmento in tre parti uguali.
+@ **The mean.** $\int_0^12x(1-x)dx=\tfrac13$. The maximum has mean $\tfrac23$: two random points on average divide the segment into three equal parts.
+:::
+::: esercizio Un incontro ¦ A meeting [avanzato]
+Due amici arrivano al bar in istanti a caso, indipendenti, fra le $17$ e le $18$, e ciascuno aspetta quindici minuti. Quanto è probabile che si incontrino?
+@ Two friends arrive at the café at random independent instants between $5$ and $6$ in the afternoon, and each waits fifteen minutes. How likely are they to meet?
+>>> soluzione
+**Il quadrato.** I due arrivi, in ore, sono un punto $(x,y)$ a caso nel quadrato di lato $1$. Si incontrano se $|x-y|\le\tfrac14$.
+@ **The square.** The two arrivals, in hours, are a random point $(x,y)$ in the square of side $1$. They meet if $|x-y|\le\tfrac14$.
+---
+**L'area esclusa.** Due triangoli rettangoli con cateti $\tfrac34$: in tutto $\left(\tfrac34\right)^2=\tfrac9{16}$.
+@ **The excluded area.** Two right triangles with legs $\tfrac34$: in all $\left(\tfrac34\right)^2=\tfrac9{16}$.
+---
+**La risposta.** $1-\tfrac9{16}=\tfrac7{16}\approx 0{,}44$.
+@ **The answer.** $1-\tfrac9{16}=\tfrac7{16}\approx 0.44$.
+---
+**La lettura.** Aspettando un quarto d'ora a testa ci si incontra quasi una volta su due. Con mezz'ora si arriverebbe a tre su quattro.
+@ **The reading.** Waiting a quarter of an hour each, they meet almost one time in two. With half an hour it would be three times in four.
+:::
+
+# domande
+::: domanda Può valere tre? ¦ Can it equal three?
+Una densità vale $3$ in un punto. Che cosa si può dire?
+@ A density equals $3$ at a point. What can we say?
+( ) È un errore, perché le probabilità sono al massimo uno. | La densità è una probabilità per unità di lunghezza, e può superare uno.
+@ It is a mistake, because probabilities are at most one. | The density is a probability per unit length, and can exceed one.
+(x) Va bene, se l'area totale è uno. | Per esempio l'uniforme su un tratto lungo un terzo.
+@ It is fine, if the total area is one. | For example the uniform on a stretch one third long.
+( ) Quel valore è tre volte più probabile degli altri. | Ogni singolo valore ha probabilità zero.
+@ That value is three times as likely as the others. | Every single value has probability zero.
+:::
+::: domanda Estremi compresi ¦ Ends included
+Per una variabile continua, $P(2<X<3)$ e $P(2\le X\le 3)$:
+@ For a continuous variable, $P(2<X<3)$ and $P(2\le X\le 3)$:
+(x) Sono uguali. | I due estremi hanno probabilità zero.
+@ Are equal. | The two ends have probability zero.
+( ) La seconda è un po' più grande. | Accade nel caso discreto, dove un punto può avere peso.
+@ The second is slightly larger. | This happens in the discrete case, where a point can have weight.
+( ) Dipendono dalla densità in $2$ e in $3$. | Qualunque altezza, moltiplicata per una larghezza nulla, dà zero.
+@ Depend on the density at $2$ and at $3$. | Any height, multiplied by zero width, gives zero.
+:::
+::: domanda Leggere la ripartizione ¦ Reading the cumulative function
+La curva $F$ è molto ripida attorno a $x=5$. Che cosa significa?
+@ The curve $F$ is very steep around $x=5$. What does it mean?
+( ) Che $5$ è il valore massimo. | La ripartizione arriva a uno al valore massimo, e può essere ripida altrove.
+@ That $5$ is the largest value. | The cumulative function reaches one at the largest value, and can be steep elsewhere.
+( ) Che metà dei valori è sotto $5$. | Questo riguarda l'altezza $F(5)=\tfrac12$, che la pendenza lascia indeterminata.
+@ That half of the values are below $5$. | This concerns the height $F(5)=\tfrac12$, which the slope leaves undetermined.
+(x) Che i valori vicini a $5$ sono molto frequenti. | La pendenza di $F$ è la densità.
+@ That values near $5$ are very frequent. | The slope of $F$ is the density.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Per una variabile continua la probabilità è un'area sotto la densità.
+@ For a continuous variable probability is an area under the density.
+- Un punto ha probabilità zero; un intervallo piccolo pesa circa altezza per larghezza.
+@ A point has probability zero; a small interval weighs about height times width.
+- La ripartizione accumula l'area da sinistra, e la sua pendenza è la densità.
+@ The cumulative function accumulates the area from the left, and its slope is the density.
+- La densità ha un'unità di misura, e può superare uno.
+@ The density has a unit of measurement, and can exceed one.
+:::
+**Prima di questa lezione**: [Un numero deciso dal caso](unit:variabili-discrete-1).
+@ **Before this lesson**: [A number decided by chance](unit:variabili-discrete-1).
+**Dopo questa lezione**: [Attese e campane](unit:variabili-continue-2).
+@ **After this lesson**: [Waits and bells](unit:variabili-continue-2).
+**Per approfondire**: S. Ross, *Calcolo delle probabilità*, il capitolo sulle variabili continue; J. K. Blitzstein e J. Hwang, *Introduction to Probability*, il capitolo 5.
+@ **Further reading**: S. Ross, *A First Course in Probability*, the chapter on continuous variables; J. K. Blitzstein and J. Hwang, *Introduction to Probability*, chapter 5.

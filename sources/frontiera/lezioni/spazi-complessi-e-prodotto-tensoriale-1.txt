@@ -1,0 +1,273 @@
+unit: spazi-complessi-e-prodotto-tensoriale-1
+titolo: Frecce che girano, sistemi che si uniscono ¦ Arrows that turn, systems that join
+sottotitolo: Numeri con una direzione, e il modo di descrivere due cose insieme ¦ Numbers with a direction, and the way to describe two things together
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Due onde e due monete ¦ Two waves and two coins
+Due altoparlanti emettono la stessa nota. In un punto della stanza il suono è forte, un passo più in là quasi sparisce. Sommando soltanto due intensità positive questo è impossibile. Che tipo di numeri descrive un'onda? Seconda questione: due monete truccate si lanciano insieme. Quanti numeri servono per descrivere tutte le possibilità, e bastano sempre i due numeri delle singole monete?
+@ Two loudspeakers emit the same note. At one point of the room the sound is loud, one step further it almost disappears. By adding only two positive intensities this is impossible. What kind of numbers describes a wave? Second question: two biased coins are tossed together. How many numbers are needed to describe all the possibilities, and are the two numbers of the single coins always enough?
+:::
+Le due questioni aprono le due porte che mancano per entrare nella fisica quantistica e nel calcolo quantistico. La prima chiede numeri con una grandezza e una direzione, che si possano rinforzare o cancellare: i **numeri complessi**. La seconda chiede come si costruisce lo spazio di un sistema formato da due parti: il **prodotto tensoriale**. L'algebra lineare vista finora resta valida quasi parola per parola.
+@ The two questions open the two doors that are still closed on the way to quantum physics and quantum computing. The first asks for numbers with a size and a direction, which can reinforce or cancel each other: the **complex numbers**. The second asks how to build the space of a system made of two parts: the **tensor product**. The linear algebra seen so far remains valid almost word for word.
+
+# idea
+::: idea Un numero complesso è una lancetta, due sistemi sono una tabella ¦ A complex number is a clock hand, two systems are a table
+Un numero complesso è una freccia nel piano, come la lancetta di un orologio. Sommare due numeri significa mettere le frecce in fila; moltiplicarli significa moltiplicare le lunghezze e sommare gli angoli. Due frecce lunghe uguali e opposte si annullano, e così due onde. Quando invece si uniscono due sistemi, le possibilità del primo si incrociano con quelle del secondo: si riempie una tabella, e i numeri delle caselle si moltiplicano se i due sistemi si ignorano.
+@ A complex number is an arrow in the plane, like the hand of a clock. Adding two numbers means placing the arrows one after the other; multiplying them means multiplying the lengths and adding the angles. Two arrows of equal length and opposite direction cancel, and so do two waves. When instead two systems are joined, the possibilities of the first cross with those of the second: a table is filled, and the numbers of the cells are products if the two systems ignore each other.
+:::
+Un armadio con tre camicie e quattro paia di pantaloni contiene dodici abbinamenti. Se scelgo a caso, e la camicia non influenza i pantaloni, la probabilità di un abbinamento è il prodotto. Se invece ho gusti precisi, alcuni abbinamenti compaiono spesso e altri mai, e la tabella va compilata casella per casella.
+@ A wardrobe with three shirts and four pairs of trousers contains twelve combinations. If I choose at random, and the shirt does not influence the trousers, the probability of a combination is the product. If instead I have precise tastes, some combinations appear often and others never, and the table must be filled in cell by cell.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Le probabilità degli abbinamenti sono numeri positivi. Nei sistemi quantistici le caselle contengono numeri complessi, che si possono cancellare a vicenda.
+@ The probabilities of the combinations are positive numbers. In quantum systems the cells contain complex numbers, which can cancel one another.
+- Una lancetta gira a scatti e in un verso. Un numero complesso può avere qualunque angolo, e la sua lunghezza può cambiare.
+@ A clock hand moves in ticks and in one sense. A complex number can have any angle, and its length can change.
+
+# esperimento
+::: previsione Una tabella che si può spiegare? ¦ A table that can be explained?
+Due monete danno questi risultati: testa-testa metà delle volte, croce-croce l'altra metà, gli altri due mai. Si può descrivere la tabella $\begin{pmatrix}\tfrac12&0\\0&\tfrac12\end{pmatrix}$ assegnando a ciascuna moneta le proprie probabilità e moltiplicando?
+@ Two coins give these results: heads-heads half of the time, tails-tails the other half, the other two never. Can the table $\begin{pmatrix}\tfrac12&0\\0&\tfrac12\end{pmatrix}$ be described by giving each coin its own probabilities and multiplying?
+( ) Sì, con $\tfrac12$ e $\tfrac12$ per ciascuna.
+@ Yes, with $\tfrac12$ and $\tfrac12$ for each.
+( ) Sì, con monete truccate in modo adatto.
+@ Yes, with suitably biased coins.
+(x) No, nessuna scelta funziona.
+@ No, no choice works.
+( ) Dipende da chi lancia per primo.
+@ It depends on who tosses first.
+>>> esito
+Con probabilità $(p,1-p)$ e $(q,1-q)$ la casella testa-croce vale $p(1-q)$, e deve essere zero: quindi $p=0$ oppure $q=1$. Nel primo caso testa-testa vale zero, nel secondo croce-croce vale zero. In entrambi la tabella è diversa. Le due monete sono **correlate**, e la descrizione appartiene alla coppia.
+@ With probabilities $(p,1-p)$ and $(q,1-q)$ the heads-tails cell equals $p(1-q)$, and must be zero: so $p=0$ or $q=1$. In the first case heads-heads equals zero, in the second tails-tails equals zero. In both the table is different. The two coins are **correlated**, and the description belongs to the pair.
+:::
+::: laboratorio circuiti
+{"qubit":2,"porte":"RY(pi/3) 0; H 1","esempi":false,"strumenti":["ampiezze"]}
+---
+Due sistemi quantistici, uno per filo, con due possibilità ciascuno. Le quattro barre sono le quattro caselle della tabella. Avanza una porta alla volta e osserva come i numeri del primo si dividono fra le possibilità del secondo.
+@ Two quantum systems, one per wire, with two possibilities each. The four bars are the four cells of the table. Advance one gate at a time and observe how the numbers of the first are shared among the possibilities of the second.
+:::
+Dopo la prima porta il filo in alto è descritto da circa $(0{,}87;\;0{,}5)$ e quello in basso da $(1;\,0)$: le quattro caselle sono $0{,}87;\,0;\,0{,}5;\,0$. Dopo la seconda il filo in basso diventa circa $(0{,}71;\;0{,}71)$, e ogni casella è il prodotto di un numero del primo e uno del secondo. In questo circuito i due fili si ignorano, e la tabella di quattro numeri si ricostruisce da due coppie. Aggiungendo una porta che li collega questa possibilità cade, come per le monete della previsione.
+@ After the first gate the top wire is described by about $(0.87;\;0.5)$ and the bottom one by $(1;\,0)$: the four cells are $0.87;\,0;\,0.5;\,0$. After the second the bottom wire becomes about $(0.71;\;0.71)$, and each cell is the product of a number of the first and one of the second. In this circuit the two wires ignore each other, and the table of four numbers is rebuilt from two pairs. Adding a gate that links them this possibility fails, as for the coins of the prediction.
+
+# formalismo
+::: definizione Numero complesso ¦ Complex number
+Un **numero complesso** è $z=x+iy$, con $x,y$ reali e $i^2=-1$. Il suo **coniugato** è $\bar z=x-iy$, il **modulo** è $|z|=\sqrt{x^2+y^2}$, e $z\bar z=|z|^2$. L'insieme dei numeri complessi si indica con $\mathbb{C}$.
+@ A **complex number** is $z=x+iy$, with $x,y$ real and $i^2=-1$. Its **conjugate** is $\bar z=x-iy$, the **modulus** is $|z|=\sqrt{x^2+y^2}$, and $z\bar z=|z|^2$. The set of complex numbers is denoted by $\mathbb{C}$.
+:::
+Con la **formula di Eulero**, $e^{i\theta}=\cos\theta+i\sin\theta$, ogni numero diverso da zero si scrive $z=re^{i\theta}$, dove $r=|z|$ è la lunghezza della freccia e $\theta$ il suo angolo, detto **fase**. Il prodotto diventa trasparente: $r_1e^{i\theta_1}\cdot r_2e^{i\theta_2}=r_1r_2\,e^{i(\theta_1+\theta_2)}$. Moltiplicare per $e^{i\theta}$ significa ruotare di $\theta$, e moltiplicare per $i$ significa ruotare di $90°$.
+@ With **Euler's formula**, $e^{i\theta}=\cos\theta+i\sin\theta$, every non-zero number is written $z=re^{i\theta}$, where $r=|z|$ is the length of the arrow and $\theta$ its angle, called the **phase**. The product becomes transparent: $r_1e^{i\theta_1}\cdot r_2e^{i\theta_2}=r_1r_2\,e^{i(\theta_1+\theta_2)}$. Multiplying by $e^{i\theta}$ means rotating by $\theta$, and multiplying by $i$ means rotating by $90°$.
+Lo spazio $\mathbb{C}^n$ contiene le liste di $n$ numeri complessi. Somme, multipli, indipendenza, basi, matrici, determinanti e autovalori funzionano come in $\mathbb{R}^n$, con coefficienti complessi. Cambia soltanto il prodotto scalare, argomento della prossima lezione.
+@ The space $\mathbb{C}^n$ contains the lists of $n$ complex numbers. Sums, multiples, independence, bases, matrices, determinants and eigenvalues work as in $\mathbb{R}^n$, with complex coefficients. Only the dot product changes, the subject of the next lesson.
+::: definizione Prodotto tensoriale di due vettori ¦ Tensor product of two vectors
+Siano $\vect{a}=(a_1,\dots,a_m)$ e $\vect{b}=(b_1,\dots,b_n)$. Il **prodotto tensoriale** $\vect{a}\otimes\vect{b}$ è la lista degli $mn$ prodotti $a_ib_j$, in ordine: prima tutti quelli con $a_1$, poi quelli con $a_2$, e così via.
+@ Let $\vect{a}=(a_1,\dots,a_m)$ and $\vect{b}=(b_1,\dots,b_n)$. The **tensor product** $\vect{a}\otimes\vect{b}$ is the list of the $mn$ products $a_ib_j$, in order: first all those with $a_1$, then those with $a_2$, and so on.
+:::
+::: lettura Due coppie, quattro caselle ¦ Two pairs, four cells
+{{fig:tabella}}
+---
+$$\begin{pmatrix}\parte{a}{a_1}\\\parte{a}{a_2}\end{pmatrix}\otimes\begin{pmatrix}\parte{b}{b_1}\\\parte{b}{b_2}\end{pmatrix}=\begin{pmatrix}\parte{a}{a_1}\parte{b}{b_1}\\\parte{a}{a_1}\parte{b}{b_2}\\\parte{a}{a_2}\parte{b}{b_1}\\\parte{a}{a_2}\parte{b}{b_2}\end{pmatrix}$$
+[a] $a_1,a_2$ : i numeri del primo sistema: ciascuno moltiplica un'intera copia del secondo
+@ the numbers of the first system: each multiplies a whole copy of the second
+[b] $b_1,b_2$ : i numeri del secondo, che scorrono più in fretta
+@ the numbers of the second, which run faster
+:::
+Lo spazio di un sistema composto contiene tutti questi prodotti e anche le loro somme. La sua dimensione è il prodotto delle due.
+@ The space of a composite system contains all these products and their sums too. Its dimension is the product of the two.
+| Due sistemi | Si uniscono i cataloghi | Si uniscono i sistemi |
+@ | Two systems | Joining the catalogues | Joining the systems |
+|---|---|---|
+| esempio | una freccia sul piano e un numero | una moneta e un dado |
+@ | example | an arrow in the plane and a number | a coin and a die |
+| descrizione | si mette una lista dopo l'altra | si moltiplicano le possibilità |
+@ | description | one list after the other | the possibilities are multiplied |
+| dimensione | $m+n$ | $m\cdot n$ |
+@ | dimension | $m+n$ | $m\cdot n$ |
+| tre sistemi a due stati | $6$ | $8$ |
+@ | three two-state systems | $6$ | $8$ |
+| cinquanta sistemi a due stati | $100$ | più di un milione di miliardi |
+@ | fifty two-state systems | $100$ | more than a million billion |
+::: legge Quando la tabella si spiega con due liste ¦ When the table is explained by two lists
+Un vettore $(c_{11},c_{12},c_{21},c_{22})$ è un prodotto $\vect{a}\otimes\vect{b}$ esattamente quando $c_{11}c_{22}=c_{12}c_{21}$.
+@ A vector $(c_{11},c_{12},c_{21},c_{22})$ is a product $\vect{a}\otimes\vect{b}$ exactly when $c_{11}c_{22}=c_{12}c_{21}$.
+:::
+La condizione è un determinante nullo: la tabella $2\times 2$ dei $c_{ij}$ ha rango al massimo $1$.
+@ The condition is a zero determinant: the $2\times 2$ table of the $c_{ij}$ has rank at most $1$.
+::: approfondimento Perché la natura usa numeri con una direzione ¦ Why nature uses numbers with a direction
+I numeri complessi nacquero nel Cinquecento come artificio per risolvere equazioni di terzo grado, e per secoli furono chiamati immaginari con un certo sospetto. L'elettrotecnica li adottò perché una corrente alternata ha un'ampiezza e un ritardo, proprio come una freccia ha lunghezza e angolo. In questi casi sono una comodità: si potrebbe lavorare con seni e coseni. Nella meccanica quantistica hanno un ruolo più profondo. Gli stati di un sistema si descrivono con ampiezze complesse, le probabilità sono i quadrati dei moduli, e le fasi, invisibili quando si guarda un'ampiezza sola, decidono che cosa accade quando più ampiezze si sommano.
+@ Complex numbers were born in the sixteenth century as a device for solving equations of third degree, and for centuries they were called imaginary with a certain suspicion. Electrical engineering adopted them because an alternating current has an amplitude and a delay, just as an arrow has length and angle. In these cases they are a convenience: we could work with sines and cosines. In quantum mechanics they have a deeper role. The states of a system are described by complex amplitudes, probabilities are the squares of the moduli, and the phases, invisible when we look at a single amplitude, decide what happens when several amplitudes are added.
+:::
+
+# dimostrazione
+**Il prodotto somma gli angoli.** $(\cos\alpha+i\sin\alpha)(\cos\beta+i\sin\beta)=(\cos\alpha\cos\beta-\sin\alpha\sin\beta)+i(\sin\alpha\cos\beta+\cos\alpha\sin\beta)$, per $i^2=-1$. Le due parentesi sono le formule di addizione: il risultato è $\cos(\alpha+\beta)+i\sin(\alpha+\beta)$. Le lunghezze $r_1$ e $r_2$ si moltiplicano a parte. $\square$
+@ **The product adds the angles.** $(\cos\alpha+i\sin\alpha)(\cos\beta+i\sin\beta)=(\cos\alpha\cos\beta-\sin\alpha\sin\beta)+i(\sin\alpha\cos\beta+\cos\alpha\sin\beta)$, by $i^2=-1$. The two brackets are the addition formulas: the result is $\cos(\alpha+\beta)+i\sin(\alpha+\beta)$. The lengths $r_1$ and $r_2$ are multiplied separately. $\square$
+**La condizione per i prodotti.** Se $c_{ij}=a_ib_j$, allora $c_{11}c_{22}=a_1b_1a_2b_2=c_{12}c_{21}$.
+@ **The condition for products.** If $c_{ij}=a_ib_j$, then $c_{11}c_{22}=a_1b_1a_2b_2=c_{12}c_{21}$.
+Viceversa, supponiamo $c_{11}c_{22}=c_{12}c_{21}$. Se la tabella è tutta nulla basta prendere $\vect{a}=\vect{0}$. Altrimenti una riga è diversa da zero, diciamo la prima, $(c_{11},c_{12})$: la chiamiamo $\vect{b}$. Il determinante nullo dice che la seconda riga è un multiplo $k$ della prima, quindi $c_{2j}=kb_j$. Con $\vect{a}=(1,k)$ si ha $c_{ij}=a_ib_j$. Se è nulla la prima riga e diversa da zero la seconda, si prende $\vect{a}=(0,1)$ e $\vect{b}$ uguale alla seconda riga. $\square$
+@ Conversely, suppose $c_{11}c_{22}=c_{12}c_{21}$. If the table is all zero it is enough to take $\vect{a}=\vect{0}$. Otherwise one row is non-zero, say the first, $(c_{11},c_{12})$: we call it $\vect{b}$. The zero determinant says that the second row is a multiple $k$ of the first, so $c_{2j}=kb_j$. With $\vect{a}=(1,k)$ we have $c_{ij}=a_ib_j$. If the first row is zero and the second is not, we take $\vect{a}=(0,1)$ and $\vect{b}$ equal to the second row. $\square$
+
+# esempi
+::: esempio Due altoparlanti ¦ Two loudspeakers
+In un punto le due onde arrivano con ampiezza $1$ e una differenza di fase $\theta$. Quanto è forte il suono per $\theta=0°$, $90°$, $180°$?
+@ At one point the two waves arrive with amplitude $1$ and a phase difference $\theta$. How loud is the sound for $\theta=0°$, $90°$, $180°$?
+**La somma.** $1+e^{i\theta}$, con intensità $|1+e^{i\theta}|^2=(1+\cos\theta)^2+\sin^2\theta=2+2\cos\theta$.
+@ **The sum.** $1+e^{i\theta}$, with intensity $|1+e^{i\theta}|^2=(1+\cos\theta)^2+\sin^2\theta=2+2\cos\theta$.
+**I tre casi.** $4$, $2$, $0$. Una sola sorgente darebbe $1$: insieme possono dare quattro volte tanto, oppure silenzio.
+@ **The three cases.** $4$, $2$, $0$. A single source would give $1$: together they can give four times as much, or silence.
+**La lettura.** In media sui punti della stanza si trova $2$, la somma delle intensità. L'interferenza sposta l'energia da un posto all'altro, senza crearla.
+@ **The reading.** On average over the points of the room we find $2$, the sum of the intensities. Interference moves energy from one place to another, without creating it.
+:::
+::: esempio Moltiplicare con le frecce ¦ Multiplying with arrows
+Calcolare $(1+i)^8$.
+@ Calculate $(1+i)^8$.
+**La forma polare.** $|1+i|=\sqrt2$ e l'angolo è $45°$: $1+i=\sqrt2\,e^{i\pi/4}$.
+@ **The polar form.** $|1+i|=\sqrt2$ and the angle is $45°$: $1+i=\sqrt2\,e^{i\pi/4}$.
+**La potenza.** $(\sqrt2)^8=16$ e $8\cdot45°=360°$: il risultato è $16$, un numero reale.
+@ **The power.** $(\sqrt2)^8=16$ and $8\cdot45°=360°$: the result is $16$, a real number.
+**Il controllo.** $(1+i)^2=2i$, $(2i)^2=-4$, $(-4)^2=16$.
+@ **The check.** $(1+i)^2=2i$, $(2i)^2=-4$, $(-4)^2=16$.
+:::
+::: esempio Una moneta e un dado a tre facce ¦ A coin and a three-sided die
+La moneta ha probabilità $(0{,}6;\;0{,}4)$, il dado $(0{,}5;\;0{,}3;\;0{,}2)$. Scrivere la descrizione della coppia, se si ignorano.
+@ The coin has probabilities $(0.6;\;0.4)$, the die $(0.5;\;0.3;\;0.2)$. Write the description of the pair, if they ignore each other.
+**Il prodotto.** $(0{,}30;\;0{,}18;\;0{,}12;\;0{,}20;\;0{,}12;\;0{,}08)$: sei numeri, con somma $1$.
+@ **The product.** $(0.30;\;0.18;\;0.12;\;0.20;\;0.12;\;0.08)$: six numbers, with sum $1$.
+**Il ritorno.** Sommando i primi tre si ritrova $0{,}6$; sommando il primo e il quarto si ritrova $0{,}5$. Da una descrizione della coppia si ricavano sempre quelle delle parti, sommando sulle possibilità dell'altra.
+@ **The way back.** Adding the first three we recover $0.6$; adding the first and the fourth we recover $0.5$. From a description of the pair we can always obtain those of the parts, by adding over the possibilities of the other.
+**Il verso difficile.** Dalle parti alla coppia si passa soltanto sapendo che sono indipendenti. Le monete della previsione hanno parti $\left(\tfrac12,\tfrac12\right)$, identiche a quelle di due monete oneste e separate, e la coppia è tutt'altra cosa.
+@ **The hard direction.** From the parts to the pair we can go only knowing that they are independent. The coins of the prediction have parts $\left(\tfrac12,\tfrac12\right)$, identical to those of two fair and separate coins, and the pair is something quite different.
+:::
+
+# errori
+::: errore Sommare i moduli al posto dei numeri ¦ Adding the moduli instead of the numbers
+$|z+w|$ è in generale minore di $|z|+|w|$. Con $z=1$ e $w=-1$ la somma è nulla, mentre i moduli danno $2$. La differenza è tutta l'interferenza.
+@ $|z+w|$ is in general smaller than $|z|+|w|$. With $z=1$ and $w=-1$ the sum is zero, while the moduli give $2$. The difference is the whole of interference.
+:::
+::: errore Sommare le dimensioni di due sistemi ¦ Adding the dimensions of two systems
+Tre bit hanno $2\cdot2\cdot2=8$ configurazioni. Chi pensa a $6$ sta contando i cassetti, mentre servono le combinazioni di ciò che contengono.
+@ Three bits have $2\cdot2\cdot2=8$ configurations. Whoever thinks of $6$ is counting the drawers, while what we need is the combinations of what they contain.
+:::
+::: errore Scambiare l'ordine dei fattori ¦ Swapping the order of the factors
+$(1,2)\otimes(3,4)=(3,4,6,8)$ e $(3,4)\otimes(1,2)=(3,6,4,8)$. I numeri sono gli stessi e stanno in posti diversi: bisogna decidere all'inizio quale sistema viene per primo.
+@ $(1,2)\otimes(3,4)=(3,4,6,8)$ and $(3,4)\otimes(1,2)=(3,6,4,8)$. The numbers are the same and are in different places: we must decide at the start which system comes first.
+:::
+
+# esercizi
+::: esercizio Operazioni di base ¦ Basic operations [base]
+Con $z=3+4i$ e $w=1-2i$ calcola $z+w$, $zw$, $|z|$ e $\tfrac zw$.
+@ With $z=3+4i$ and $w=1-2i$ calculate $z+w$, $zw$, $|z|$ and $\tfrac zw$.
+>>> soluzione
+**Somma e modulo.** $4+2i$ e $\sqrt{9+16}=5$.
+@ **Sum and modulus.** $4+2i$ and $\sqrt{9+16}=5$.
+---
+**Il prodotto.** $3-6i+4i-8i^2=11-2i$.
+@ **The product.** $3-6i+4i-8i^2=11-2i$.
+---
+**Il quoziente.** Si moltiplica sopra e sotto per $\bar w=1+2i$: $\tfrac{(3+4i)(1+2i)}{5}=\tfrac{3+6i+4i-8}{5}=-1+2i$.
+@ **The quotient.** We multiply above and below by $\bar w=1+2i$: $\tfrac{(3+4i)(1+2i)}{5}=\tfrac{3+6i+4i-8}{5}=-1+2i$.
+:::
+::: esercizio Un prodotto tensoriale ¦ A tensor product [base]
+Calcola $(2,-1)\otimes(1,0,3)$ e indica la dimensione.
+@ Calculate $(2,-1)\otimes(1,0,3)$ and state the dimension.
+>>> soluzione
+**Il calcolo.** Due copie del secondo, moltiplicate per $2$ e per $-1$: $(2,0,6,-1,0,-3)$.
+@ **The calculation.** Two copies of the second, multiplied by $2$ and by $-1$: $(2,0,6,-1,0,-3)$.
+---
+**La dimensione.** $2\cdot3=6$.
+@ **The dimension.** $2\cdot3=6$.
+:::
+::: esercizio Prodotto o no? ¦ Product or not? [medio]
+Quali di questi vettori sono prodotti: $(2,4,3,6)$; $(1,1,1,-1)$; $(0,0,5,-5)$? Trova i fattori quando esistono.
+@ Which of these vectors are products: $(2,4,3,6)$; $(1,1,1,-1)$; $(0,0,5,-5)$? Find the factors when they exist.
+>>> soluzione
+**Il primo.** $2\cdot6=4\cdot3$: sì. $(2,3)\otimes(1,2)$.
+@ **The first.** $2\cdot6=4\cdot3$: yes. $(2,3)\otimes(1,2)$.
+---
+**Il secondo.** $1\cdot(-1)=-1$ e $1\cdot1=1$: no.
+@ **The second.** $1\cdot(-1)=-1$ and $1\cdot1=1$: no.
+---
+**Il terzo.** $0=0$: sì. $(0,1)\otimes(5,-5)$.
+@ **The third.** $0=0$: yes. $(0,1)\otimes(5,-5)$.
+:::
+::: esercizio Le radici dell'unità ¦ The roots of unity [medio]
+Trova i quattro numeri complessi con $z^4=1$ e calcola la loro somma. Che cosa cambia con $z^n=1$?
+@ Find the four complex numbers with $z^4=1$ and calculate their sum. What changes with $z^n=1$?
+>>> soluzione
+**Le soluzioni.** Lunghezza $1$, angolo che moltiplicato per $4$ dà un multiplo di $360°$: $1,\,i,\,-1,\,-i$.
+@ **The solutions.** Length $1$, angle that multiplied by $4$ gives a multiple of $360°$: $1,\,i,\,-1,\,-i$.
+---
+**La somma.** $1+i-1-i=0$.
+@ **The sum.** $1+i-1-i=0$.
+---
+**In generale.** Con $\omega=e^{2\pi i/n}$ le soluzioni sono $1,\omega,\dots,\omega^{n-1}$, i vertici di un poligono regolare. La somma $S$ soddisfa $\omega S=S$, perché moltiplicare per $\omega$ le permuta, e con $\omega\neq1$ si ha $S=0$.
+@ **In general.** With $\omega=e^{2\pi i/n}$ the solutions are $1,\omega,\dots,\omega^{n-1}$, the vertices of a regular polygon. The sum $S$ satisfies $\omega S=S$, because multiplying by $\omega$ permutes them, and with $\omega\neq1$ we get $S=0$.
+:::
+::: esercizio Quanti sono i prodotti ¦ How many products there are [avanzato]
+Un vettore di $\mathbb{C}^4$ è descritto da quattro numeri complessi. Quanti numeri complessi liberi servono per descrivere un prodotto $\vect{a}\otimes\vect{b}$ con $\vect{a},\vect{b}$ in $\mathbb{C}^2$? E per $n$ sistemi a due stati?
+@ A vector of $\mathbb{C}^4$ is described by four complex numbers. How many free complex numbers are needed to describe a product $\vect{a}\otimes\vect{b}$ with $\vect{a},\vect{b}$ in $\mathbb{C}^2$? And for $n$ two-state systems?
+>>> soluzione
+**Il conto ingenuo.** Due per $\vect{a}$ e due per $\vect{b}$: quattro.
+@ **The naive count.** Two for $\vect{a}$ and two for $\vect{b}$: four.
+---
+**La ridondanza.** $(c\,\vect{a})\otimes\left(\tfrac1c\vect{b}\right)$ è lo stesso vettore per ogni $c\neq0$. Un parametro è superfluo: ne restano tre.
+@ **The redundancy.** $(c\,\vect{a})\otimes\left(\tfrac1c\vect{b}\right)$ is the same vector for every $c\neq0$. One parameter is superfluous: three remain.
+---
+**Il confronto.** Tre contro quattro: i prodotti sono una parte sottile dello spazio, individuata dall'equazione $c_{11}c_{22}=c_{12}c_{21}$.
+@ **The comparison.** Three against four: the products are a thin part of the space, identified by the equation $c_{11}c_{22}=c_{12}c_{21}$.
+---
+**Con $n$ sistemi.** I prodotti hanno $2n-(n-1)=n+1$ parametri, lo spazio $2^n$. Con $n=10$ sono $11$ contro $1024$: quasi tutti gli stati di un sistema composto sono privi di una descrizione per parti.
+@ **With $n$ systems.** The products have $2n-(n-1)=n+1$ parameters, the space $2^n$. With $n=10$ they are $11$ against $1024$: almost all the states of a composite system have no description by parts.
+:::
+
+# domande
+::: domanda Una lunghezza che resta ¦ A length that stays
+Si moltiplica un numero complesso per $e^{i\theta}$. Che cosa cambia?
+@ A complex number is multiplied by $e^{i\theta}$. What changes?
+( ) La lunghezza della freccia. | $|e^{i\theta}|=\sqrt{\cos^2\theta+\sin^2\theta}=1$, quindi il modulo resta uguale.
+@ The length of the arrow. | $|e^{i\theta}|=\sqrt{\cos^2\theta+\sin^2\theta}=1$, so the modulus stays the same.
+(x) L'angolo della freccia. | La fase aumenta di $\theta$.
+@ The angle of the arrow. | The phase increases by $\theta$.
+( ) Niente. | Accade soltanto quando $\theta$ è un multiplo di $360°$.
+@ Nothing. | This happens only when $\theta$ is a multiple of $360°$.
+:::
+::: domanda Dieci sistemi ¦ Ten systems
+Si uniscono dieci sistemi, ciascuno con tre stati. Che dimensione ha lo spazio complessivo?
+@ Ten systems are joined, each with three states. What is the dimension of the overall space?
+( ) $30$ | È la somma, che vale quando si affiancano liste.
+@ $30$ | It is the sum, which holds when lists are placed side by side.
+( ) $1000$ | Sarebbe $10^3$, cioè tre sistemi con dieci stati.
+@ $1000$ | That would be $10^3$, that is three systems with ten states.
+(x) $59\,049$ | $3^{10}$: ogni sistema triplica le combinazioni.
+@ $59\,049$ | $3^{10}$: every system triples the combinations.
+:::
+::: domanda Parti uguali, insiemi diversi ¦ Equal parts, different wholes
+Due coppie di monete hanno le stesse probabilità per ogni singola moneta. Le due coppie si comportano allo stesso modo?
+@ Two pairs of coins have the same probabilities for every single coin. Do the two pairs behave in the same way?
+( ) Sì, perché le parti determinano l'insieme. | Le parti dicono soltanto le somme per righe e per colonne della tabella.
+@ Yes, because the parts determine the whole. | The parts give only the row and column sums of the table.
+(x) Non necessariamente. | $\begin{pmatrix}\tfrac14&\tfrac14\\\tfrac14&\tfrac14\end{pmatrix}$ e $\begin{pmatrix}\tfrac12&0\\0&\tfrac12\end{pmatrix}$ hanno le stesse somme e contenuti diversi.
+@ Not necessarily. | $\begin{pmatrix}\tfrac14&\tfrac14\\\tfrac14&\tfrac14\end{pmatrix}$ and $\begin{pmatrix}\tfrac12&0\\0&\tfrac12\end{pmatrix}$ have the same sums and different contents.
+( ) No, mai. | Se in entrambe le coppie le monete si ignorano, le tabelle coincidono.
+@ No, never. | If in both pairs the coins ignore each other, the tables coincide.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Un numero complesso è una freccia: nel prodotto le lunghezze si moltiplicano e gli angoli si sommano.
+@ A complex number is an arrow: in the product the lengths are multiplied and the angles are added.
+- Le frecce possono cancellarsi: è l'interferenza.
+@ Arrows can cancel: this is interference.
+- L'algebra lineare vale anche con coefficienti complessi.
+@ Linear algebra holds with complex coefficients too.
+- Unendo due sistemi le dimensioni si moltiplicano, e $\vect{a}\otimes\vect{b}$ contiene tutti i prodotti.
+@ Joining two systems the dimensions are multiplied, and $\vect{a}\otimes\vect{b}$ contains all the products.
+- Quasi tutti i vettori del sistema composto sfuggono ai prodotti; per due sistemi a due stati decide $c_{11}c_{22}=c_{12}c_{21}$.
+@ Almost all the vectors of the composite system escape the products; for two two-state systems $c_{11}c_{22}=c_{12}c_{21}$ decides.
+:::
+**Prima di questa lezione**: [Quante direzioni servono](unit:spazi-basi-e-dimensione-1) e [Che cosa fa una matrice](unit:applicazioni-lineari-1).
+@ **Before this lesson**: [How many directions are needed](unit:spazi-basi-e-dimensione-1) and [What a matrix does](unit:applicazioni-lineari-1).
+**Dopo questa lezione**: [Angoli e unioni negli spazi complessi](unit:spazi-complessi-e-prodotto-tensoriale-2).
+@ **After this lesson**: [Angles and unions in complex spaces](unit:spazi-complessi-e-prodotto-tensoriale-2).
+**Per approfondire**: T. Needham, *Visual Complex Analysis*, il primo capitolo; R. Feynman, *QED: la strana teoria della luce e della materia*, dove le ampiezze sono raccontate come lancette.
+@ **Further reading**: T. Needham, *Visual Complex Analysis*, the first chapter; R. Feynman, *QED: The Strange Theory of Light and Matter*, where amplitudes are told as clock hands.

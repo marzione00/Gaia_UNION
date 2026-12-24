@@ -1,26 +1,33 @@
 {
   "name": "gaia-beyond-knowledge",
-  "version": "3.5.0",
+  "version": "3.6.1",
   "private": true,
   "type": "module",
-  "description": "Atlante scientifico WebGL 2 con matematica, ricerca planetaria e Daisyworld",
+  "description": "Atlante scientifico in WebGL 2: matematica, fisica, chimica, biologia e i temi di frontiera, in italiano e in inglese",
   "scripts": {
     "start": "node scripts/serve.mjs",
-    "test": "node --test tests/*.test.mjs",
-    "test:http": "node scripts/http_smoke.mjs",
     "build": "node scripts/build.mjs",
+    "format": "prettier --write .",
+    "lint": "prettier --check . && eslint . && node scripts/controlli/moduli.mjs && node scripts/controlli/riferimenti.mjs",
     "check": "node scripts/check.mjs",
-    "build:curriculum": "node tools/build_curriculum.mjs",
-    "test:curriculum": "node --test tests/curriculum*.test.mjs",
-    "test:integration": "node tools/qa_application_curriculum.mjs",
-    "qa:curriculum": "node tools/capture_curriculum.mjs",
-    "test:atlas": "node --test tests/atlas.test.mjs",
-    "moduli": "node scripts/moduli.mjs",
-    "test:moduli": "node --test tests/moduli.test.mjs"
+    "test": "node --test --test-concurrency=2 \"tests/**/*.test.mjs\"",
+    "test:applicazione": "node tools/collaudo/applicazione.mjs",
+    "test:http": "node scripts/controlli/distribuzione.mjs",
+    "collaudo": "node tools/collaudo/tutto.mjs",
+    "confronta": "node tools/confronto/confronta.mjs",
+    "traduzioni": "node scripts/lingua/estrai.mjs",
+    "indici": "node scripts/indici/tutti.mjs"
   },
   "engines": {
     "node": ">=22"
   },
   "license": "CC-BY-NC-4.0",
-  "author": "Marzio De Corato"
+  "author": "Marzio De Corato",
+  "devDependencies": {
+    "@eslint/js": "^10.0.0",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.17.0",
+    "globals": "^17.0.0",
+    "prettier": "^3.10.3"
+  }
 }

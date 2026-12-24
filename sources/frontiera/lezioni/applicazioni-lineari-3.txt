@@ -1,0 +1,295 @@
+unit: applicazioni-lineari-3
+titolo: Dalla trasformazione alla matrice ¦ From the transformation to the matrix
+sottotitolo: Un procedimento per ogni base di partenza e di arrivo ¦ A procedure for every starting and arrival basis
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Riflettersi in uno specchio inclinato ¦ Being reflected in a tilted mirror
+Uno specchio piano è disposto lungo la retta $y=\tfrac12x$. Dove appare l'immagine di un oggetto in $(4,-1)$? Si può calcolare con la trigonometria, con le proiezioni, con le perpendicolari. Esiste un modo che eviti quasi tutti i conti?
+@ A plane mirror lies along the line $y=\tfrac12x$. Where does the image of an object at $(4,-1)$ appear? We can calculate it with trigonometry, with projections, with perpendiculars. Is there a way that avoids almost all of the calculation?
+:::
+Il modo esiste, e consiste nel guardare lo specchio dalla direzione giusta. Per una riflessione due direzioni sono speciali: quella dello specchio, che resta ferma, e quella perpendicolare, che si rovescia. In una base fatta di queste due direzioni la matrice ha soltanto $1$ e $-1$ sulla diagonale. Resta da tradurre il risultato nelle coordinate consuete, e la traduzione è sempre la stessa.
+@ The way exists, and consists in looking at the mirror from the right direction. For a reflection two directions are special: that of the mirror, which stays still, and the perpendicular one, which is reversed. In a basis made of these two directions the matrix has only $1$ and $-1$ on the diagonal. The result remains to be translated into the usual coordinates, and the translation is always the same.
+
+# idea
+::: idea Tradurre, agire, ritradurre ¦ Translate, act, translate back
+La stessa trasformazione ha matrici diverse in basi diverse, come lo stesso fatto ha racconti diversi in lingue diverse. Per usare la descrizione più semplice si procede in tre tempi: si passa alle coordinate comode, si applica la matrice semplice, si torna alle coordinate di partenza.
+@ The same transformation has different matrices in different bases, just as the same fact has different accounts in different languages. To use the simplest description we proceed in three steps: move to the convenient coordinates, apply the simple matrix, return to the starting coordinates.
+:::
+Chi monta un mobile fissato a una parete storta fa la stessa cosa: lo stacca, lo appoggia su un tavolo in piano, lavora, e lo rimette al suo posto.
+@ Someone repairing a piece of furniture fixed to a crooked wall does the same: detaches it, places it on a level table, works, and puts it back in its place.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Spostare un mobile costa fatica ogni volta. Con le matrici i tre tempi si moltiplicano una volta sola, e il risultato è una matrice unica, pronta per tutti i punti.
+@ Moving furniture takes effort every time. With matrices the three steps are multiplied only once, and the result is a single matrix, ready for all the points.
+- Sul tavolo si lavora meglio per abitudine. Una base è comoda per ragioni precise: le sue direzioni devono essere quelle che la trasformazione tratta nel modo più semplice.
+@ On a table we work better out of habit. A basis is convenient for precise reasons: its directions must be those that the transformation treats in the simplest way.
+
+# esperimento
+::: previsione La matrice nella base giusta ¦ The matrix in the right basis
+Lo specchio segue la direzione $\vect{b}_1=(2,1)$; la perpendicolare è $\vect{b}_2=(-1,2)$. Un punto ha coordinate $(3,5)$ rispetto a questa base. Quali sono le coordinate dell'immagine, nella stessa base?
+@ The mirror follows the direction $\vect{b}_1=(2,1)$; the perpendicular is $\vect{b}_2=(-1,2)$. A point has coordinates $(3,5)$ with respect to this basis. What are the coordinates of the image, in the same basis?
+( ) $(5,3)$
+@ $(5,3)$
+( ) $(-3,5)$
+@ $(-3,5)$
+(x) $(3,-5)$
+@ $(3,-5)$
+( ) Servono prima le coordinate consuete.
+@ We first need the usual coordinates.
+>>> esito
+La parte lungo lo specchio resta $3$, la parte perpendicolare cambia segno: $(3,-5)$. In questa base la matrice della riflessione è $\begin{pmatrix}1&0\\0&-1\end{pmatrix}$, senza alcun calcolo. La difficoltà si è spostata nella traduzione delle coordinate.
+@ The part along the mirror stays $3$, the perpendicular part changes sign: $(3,-5)$. In this basis the matrix of the reflection is $\begin{pmatrix}1&0\\0&-1\end{pmatrix}$, without any calculation. The difficulty has moved to the translation of the coordinates.
+:::
+::: laboratorio trasformazioni
+{"vista":"base","matrice":[[2,-1],[1,2]],"vettore":[4,-1]}
+---
+Leggi le coordinate dell'oggetto $(4,-1)$ rispetto a $(2,1)$ e $(-1,2)$. Cambia il segno della seconda e cerca il punto con le nuove coordinate, spostando $\vect{v}$: è l'immagine nello specchio.
+@ Read the coordinates of the object $(4,-1)$ with respect to $(2,1)$ and $(-1,2)$. Change the sign of the second and look for the point with the new coordinates, moving $\vect{v}$: it is the image in the mirror.
+:::
+Le coordinate di $(4,-1)$ sono $1{,}4$ e $-1{,}2$. Con il segno cambiato, $1{,}4\,(2,1)+1{,}2\,(-1,2)=(1{,}6,\;3{,}8)$. Un controllo geometrico conferma: il punto medio fra oggetto e immagine è $(2{,}8,\;1{,}4)$, che sta sullo specchio, e la differenza $(-2{,}4,\;4{,}8)$ è un multiplo di $(-1,2)$, quindi perpendicolare. Due verifiche indipendenti valgono più di un ricalcolo.
+@ The coordinates of $(4,-1)$ are $1.4$ and $-1.2$. With the sign changed, $1.4\,(2,1)+1.2\,(-1,2)=(1.6,\;3.8)$. A geometric check confirms it: the midpoint between object and image is $(2.8,\;1.4)$, which lies on the mirror, and the difference $(-2.4,\;4.8)$ is a multiple of $(-1,2)$, hence perpendicular. Two independent checks are worth more than a recalculation.
+
+Il laboratorio mostra anche che cosa succede con una base meno adatta. Tenendo fermo il punto e scegliendo due frecce qualsiasi, le coordinate cambiano entrambe quando si passa dall'oggetto alla sua immagine, e la regola che le lega smette di essere evidente. Il fenomeno è lo stesso, la descrizione è più confusa. Cercare la base adatta significa cercare il punto di vista da cui la regola si vede a occhio.
+@ The laboratory also shows what happens with a less suitable basis. Keeping the point still and choosing any two arrows, both coordinates change when we go from the object to its image, and the rule linking them is no longer evident. The phenomenon is the same, the description is more confused. Looking for the suitable basis means looking for the point of view from which the rule can be seen at a glance.
+Resta una domanda: come si trovano le direzioni comode? Per le trasformazioni descritte a parole si riconoscono dal racconto. Uno specchio ha la propria superficie e la perpendicolare, una proiezione ha il piano su cui si proietta e la direzione dei raggi, una rotazione nello spazio ha il suo asse. Quando la trasformazione è data da una matrice qualsiasi il racconto manca, e il compito di cercarle spetta agli autovettori. In entrambi i casi il lavoro successivo è identico, ed è quello che questa lezione mette in ordine.
+@ One question remains: how are the convenient directions found? For transformations described in words they are recognised from the account. A mirror has its own surface and the perpendicular, a projection has the plane onto which it projects and the direction of the rays, a rotation in space has its axis. When the transformation is given by an arbitrary matrix the account is missing, and the task of looking for them belongs to the eigenvectors. In both cases the work that follows is identical, and it is what this lesson puts in order.
+# formalismo
+Il procedimento generale parte da un'applicazione $T:V\to W$, da una base $\mathcal B=(\vect{b}_1,\dots,\vect{b}_n)$ di $V$ e da una base $\mathcal C=(\vect{c}_1,\dots,\vect{c}_m)$ di $W$.
+@ The general procedure starts from a map $T:V\to W$, a basis $\mathcal B=(\vect{b}_1,\dots,\vect{b}_n)$ of $V$ and a basis $\mathcal C=(\vect{c}_1,\dots,\vect{c}_m)$ of $W$.
+::: definizione Matrice associata a due basi ¦ Matrix associated with two bases
+La matrice di $T$ rispetto a $\mathcal B$ e $\mathcal C$ ha come colonna $j$ le coordinate di $T(\vect{b}_j)$ nella base $\mathcal C$. Se $\vect{y}$ sono le coordinate di $\vect{v}$ in $\mathcal B$, allora $M\vect{y}$ sono le coordinate di $T(\vect{v})$ in $\mathcal C$.
+@ The matrix of $T$ with respect to $\mathcal B$ and $\mathcal C$ has as column $j$ the coordinates of $T(\vect{b}_j)$ in the basis $\mathcal C$. If $\vect{y}$ are the coordinates of $\vect{v}$ in $\mathcal B$, then $M\vect{y}$ are the coordinates of $T(\vect{v})$ in $\mathcal C$.
+:::
+In pratica si seguono quattro passi.
+@ In practice we follow four steps.
+1. Si prende il primo vettore della base di partenza e gli si applica $T$.
+@ Take the first vector of the starting basis and apply $T$ to it.
+2. Si scrive il risultato nella base di arrivo, risolvendo se serve un sistema.
+@ Write the result in the arrival basis, solving a system if necessary.
+3. Si mettono le coordinate trovate nella prima colonna.
+@ Place the coordinates found in the first column.
+4. Si ripete per gli altri vettori.
+@ Repeat for the other vectors.
+Quando $V=W=\mathbb{R}^n$ e si usa una sola base, con i vettori in colonna in $P$, il legame con la matrice consueta $A$ è una formula.
+@ When $V=W=\mathbb{R}^n$ and a single basis is used, with its vectors as columns in $P$, the link with the usual matrix $A$ is a formula.
+::: legge La stessa trasformazione in un'altra base ¦ The same transformation in another basis
+Se $A$ è la matrice di $T$ nelle coordinate consuete, quella nella base delle colonne di $P$ è $M=P^{-1}AP$. Viceversa $A=PMP^{-1}$.
+@ If $A$ is the matrix of $T$ in the usual coordinates, the one in the basis of the columns of $P$ is $M=P^{-1}AP$. Conversely $A=PMP^{-1}$.
+:::
+Due matrici legate in questo modo si dicono **simili**.
+@ Two matrices linked in this way are called **similar**.
+::: lettura Tradurre, agire, ritradurre ¦ Translate, act, translate back
+{{fig:simili}}
+---
+$$\parte{A}{A}\vect{x}=\parte{P}{P}\,\parte{M}{M}\,\parte{i}{P^{-1}}\,\vect{x}$$
+[i] $P^{-1}$ : il primo passo, il più vicino a $\vect{x}$: dalle coordinate consuete a quelle comode
+@ the first step, the closest to $\vect{x}$: from the usual coordinates to the convenient ones
+[M] $M$ : l'azione, scritta nella base in cui è semplice
+@ the action, written in the basis in which it is simple
+[P] $P$ : il ritorno alle coordinate consuete
+@ the return to the usual coordinates
+[A] $A$ : la matrice unica che riassume i tre passi
+@ the single matrix that sums up the three steps
+:::
+| Quantità | $A$ | $M=P^{-1}AP$ |
+@ | Quantity | $A$ | $M=P^{-1}AP$ |
+|---|---|---|
+| determinante | $\det A$ | uguale |
+@ | determinant | $\det A$ | the same |
+| rango | $\operatorname{rg}A$ | uguale |
+@ | rank | $\operatorname{rg}A$ | the same |
+| traccia, cioè somma della diagonale | $\operatorname{tr}A$ | uguale |
+@ | trace, that is sum of the diagonal | $\operatorname{tr}A$ | the same |
+| autovalori | $\lambda_1,\dots$ | uguali |
+@ | eigenvalues | $\lambda_1,\dots$ | the same |
+| singoli elementi | $a_{ij}$ | in generale diversi |
+@ | single elements | $a_{ij}$ | different in general |
+Le grandezze che restano uguali appartengono alla trasformazione, le altre alla base scelta per descriverla. Quando una formula dà un risultato che cambia con la base, si sta misurando il punto di vista.
+@ The quantities that stay the same belong to the transformation, the others to the basis chosen to describe it. When a formula gives a result that changes with the basis, we are measuring the point of view.
+::: approfondimento Tenere conto delle basi con le etichette ¦ Keeping track of the bases with labels
+Nei conti lunghi conviene scrivere accanto a ogni matrice da quale base prende le coordinate e in quale le restituisce. Una matrice $M$ che va da $\mathcal B$ a $\mathcal C$ si può moltiplicare a sinistra soltanto per una che parte da $\mathcal C$. Se le etichette combaciano il prodotto ha senso, se una stona c'è una traduzione dimenticata. È lo stesso controllo che in fisica si fa con le unità di misura: non garantisce il risultato e scopre subito gli scambi. In un robot con sette giunti, dove ogni segmento ha il proprio sistema di coordinate, è l'unico modo per non perdersi.
+@ In long calculations it is best to write beside each matrix from which basis it takes the coordinates and in which it returns them. A matrix $M$ that goes from $\mathcal B$ to $\mathcal C$ can be multiplied on the left only by one that starts from $\mathcal C$. If the labels match the product makes sense, if one is out of tune a translation has been forgotten. It is the same check made in physics with units of measurement: it gives no guarantee about the result and reveals mix-ups at once. In a robot with seven joints, where each segment has its own coordinate system, it is the only way to keep one's bearings.
+:::
+
+# dimostrazione
+**La formula del cambiamento di base.** Sia $\vect{y}$ la lista delle coordinate di $\vect{x}$ nella base delle colonne di $P$, cioè $\vect{x}=P\vect{y}$. L'immagine è $A\vect{x}=AP\vect{y}$ nelle coordinate consuete. Le sue coordinate nella nuova base si ottengono moltiplicando per $P^{-1}$: sono $P^{-1}AP\vect{y}$. Poiché questo vale per ogni $\vect{y}$, la matrice nella nuova base è $P^{-1}AP$. $\square$
+@ **The change of basis formula.** Let $\vect{y}$ be the list of coordinates of $\vect{x}$ in the basis of the columns of $P$, that is $\vect{x}=P\vect{y}$. The image is $A\vect{x}=AP\vect{y}$ in the usual coordinates. Its coordinates in the new basis are obtained by multiplying by $P^{-1}$: they are $P^{-1}AP\vect{y}$. Since this holds for every $\vect{y}$, the matrix in the new basis is $P^{-1}AP$. $\square$
+**Il determinante resta uguale.** $\det(P^{-1}AP)=\det(P^{-1})\det A\det P=\det A$, perché $\det(P^{-1})\det P=1$. $\square$
+@ **The determinant stays the same.** $\det(P^{-1}AP)=\det(P^{-1})\det A\det P=\det A$, because $\det(P^{-1})\det P=1$. $\square$
+**La traccia resta uguale.** Per due matrici $n\times n$ qualsiasi vale $\operatorname{tr}(XY)=\sum_i\sum_k x_{ik}y_{ki}=\sum_k\sum_i y_{ki}x_{ik}=\operatorname{tr}(YX)$. Con $X=P^{-1}$ e $Y=AP$ si ottiene $\operatorname{tr}(P^{-1}AP)=\operatorname{tr}(APP^{-1})=\operatorname{tr}A$. $\square$
+@ **The trace stays the same.** For any two $n\times n$ matrices $\operatorname{tr}(XY)=\sum_i\sum_k x_{ik}y_{ki}=\sum_k\sum_i y_{ki}x_{ik}=\operatorname{tr}(YX)$. With $X=P^{-1}$ and $Y=AP$ we get $\operatorname{tr}(P^{-1}AP)=\operatorname{tr}(APP^{-1})=\operatorname{tr}A$. $\square$
+
+# esempi
+::: esempio La matrice dello specchio ¦ The matrix of the mirror
+Scrivere nelle coordinate consuete la riflessione rispetto a $y=\tfrac12x$.
+@ Write the reflection across $y=\tfrac12x$ in the usual coordinates.
+**Gli ingredienti.** $P=\begin{pmatrix}2&-1\\1&2\end{pmatrix}$, $P^{-1}=\tfrac15\begin{pmatrix}2&1\\-1&2\end{pmatrix}$, $M=\begin{pmatrix}1&0\\0&-1\end{pmatrix}$.
+@ **The ingredients.** $P=\begin{pmatrix}2&-1\\1&2\end{pmatrix}$, $P^{-1}=\tfrac15\begin{pmatrix}2&1\\-1&2\end{pmatrix}$, $M=\begin{pmatrix}1&0\\0&-1\end{pmatrix}$.
+**Il prodotto.** $PM=\begin{pmatrix}2&1\\1&-2\end{pmatrix}$, e $A=PMP^{-1}=\tfrac15\begin{pmatrix}3&4\\4&-3\end{pmatrix}$.
+@ **The product.** $PM=\begin{pmatrix}2&1\\1&-2\end{pmatrix}$, and $A=PMP^{-1}=\tfrac15\begin{pmatrix}3&4\\4&-3\end{pmatrix}$.
+**I controlli.** $A(2,1)=(2,1)$: lo specchio resta fermo. $A(4,-1)=\tfrac15(8,19)=(1{,}6,\;3{,}8)$, come nel laboratorio. Traccia $0$ e determinante $-1$, gli stessi di $M$.
+@ **The checks.** $A(2,1)=(2,1)$: the mirror stays still. $A(4,-1)=\tfrac15(8,19)=(1.6,\;3.8)$, as in the laboratory. Trace $0$ and determinant $-1$, the same as those of $M$.
+:::
+::: esempio La derivata come matrice ¦ The derivative as a matrix
+Scrivere la matrice di $D:\mathcal P_3\to\mathcal P_2$ rispetto alle basi $1,x,x^2,x^3$ e $1,x,x^2$.
+@ Write the matrix of $D:\mathcal P_3\to\mathcal P_2$ with respect to the bases $1,x,x^2,x^3$ and $1,x,x^2$.
+**Le immagini.** $D(1)=0$, $D(x)=1$, $D(x^2)=2x$, $D(x^3)=3x^2$.
+@ **The images.** $D(1)=0$, $D(x)=1$, $D(x^2)=2x$, $D(x^3)=3x^2$.
+**La matrice.** $\begin{pmatrix}0&1&0&0\\0&0&2&0\\0&0&0&3\end{pmatrix}$.
+@ **The matrix.** $\begin{pmatrix}0&1&0&0\\0&0&2&0\\0&0&0&3\end{pmatrix}$.
+**Una prova.** Per $5-x+4x^3$ le coordinate sono $(5,-1,0,4)$, e il prodotto dà $(-1,0,12)$, cioè $-1+12x^2$: la derivata giusta.
+@ **A test.** For $5-x+4x^3$ the coordinates are $(5,-1,0,4)$, and the product gives $(-1,0,12)$, that is $-1+12x^2$: the right derivative.
+:::
+::: esempio Una proiezione nello spazio ¦ A projection in space
+Trovare la matrice della proiezione perpendicolare sul piano $x+y+z=0$.
+@ Find the matrix of the perpendicular projection onto the plane $x+y+z=0$.
+**L'idea.** La direzione $\vect{n}=(1,1,1)$ è perpendicolare al piano. Da ogni vettore si toglie la sua parte lungo $\vect{n}$, che è $\tfrac{x+y+z}{3}\,\vect{n}$.
+@ **The idea.** The direction $\vect{n}=(1,1,1)$ is perpendicular to the plane. From every vector we remove its part along $\vect{n}$, which is $\tfrac{x+y+z}{3}\,\vect{n}$.
+**Le colonne.** $\vect{e}_1$ va in $(1,0,0)-\tfrac13(1,1,1)=\tfrac13(2,-1,-1)$, e le altre due si ottengono per simmetria.
+@ **The columns.** $\vect{e}_1$ goes to $(1,0,0)-\tfrac13(1,1,1)=\tfrac13(2,-1,-1)$, and the other two follow by symmetry.
+**La matrice.** $\tfrac13\begin{pmatrix}2&-1&-1\\-1&2&-1\\-1&-1&2\end{pmatrix}$. Traccia $2$, quanto la dimensione del piano: in una base adatta la proiezione ha sulla diagonale $1,1,0$.
+@ **The matrix.** $\tfrac13\begin{pmatrix}2&-1&-1\\-1&2&-1\\-1&-1&2\end{pmatrix}$. Trace $2$, as much as the dimension of the plane: in a suitable basis the projection has $1,1,0$ on the diagonal.
+:::
+
+::: esempio Una proiezione con i raggi inclinati ¦ A projection with slanted rays
+La luce arriva nella direzione $(1,-2)$ e proietta i punti del piano sulla retta $y=0$. Scrivere la matrice.
+@ The light arrives in the direction $(1,-2)$ and projects the points of the plane onto the line $y=0$. Write the matrix.
+**Le direzioni comode.** I punti della retta restano fermi: $\vect{b}_1=(1,0)$. I vettori paralleli ai raggi si riducono a zero: $\vect{b}_2=(1,-2)$. Nella base scelta $M=\begin{pmatrix}1&0\\0&0\end{pmatrix}$.
+@ **The convenient directions.** The points of the line stay still: $\vect{b}_1=(1,0)$. The vectors parallel to the rays are reduced to zero: $\vect{b}_2=(1,-2)$. In the chosen basis $M=\begin{pmatrix}1&0\\0&0\end{pmatrix}$.
+**La traduzione.** $P=\begin{pmatrix}1&1\\0&-2\end{pmatrix}$ e $P^{-1}=\begin{pmatrix}1&\tfrac12\\0&-\tfrac12\end{pmatrix}$. Il prodotto è $PMP^{-1}=\begin{pmatrix}1&\tfrac12\\0&0\end{pmatrix}$.
+@ **The translation.** $P=\begin{pmatrix}1&1\\0&-2\end{pmatrix}$ and $P^{-1}=\begin{pmatrix}1&\tfrac12\\0&-\tfrac12\end{pmatrix}$. The product is $PMP^{-1}=\begin{pmatrix}1&\tfrac12\\0&0\end{pmatrix}$.
+**La verifica.** Il punto $(0,2)$ scende lungo il raggio fino a $(0,2)+(1,-2)=(1,0)$, e la matrice dà proprio $(1,0)$. Applicare la proiezione due volte equivale ad applicarla una volta: $M^2=M$, quindi anche $A^2=PM^2P^{-1}=A$. Questa proprietà si vede nella base comoda e vale in tutte.
+@ **The verification.** The point $(0,2)$ goes down along the ray to $(0,2)+(1,-2)=(1,0)$, and the matrix gives precisely $(1,0)$. Applying the projection twice is the same as applying it once: $M^2=M$, so also $A^2=PM^2P^{-1}=A$. This property is seen in the convenient basis and holds in all of them.
+:::
+
+# errori
+::: errore Invertire $P$ e $P^{-1}$ ¦ Swapping $P$ and $P^{-1}$
+Il fattore più a destra agisce per primo, e il primo compito è leggere le coordinate comode: accanto a $\vect{x}$ va $P^{-1}$. Un controllo rapido: $A\vect{b}_1$ deve dare ciò che $T$ fa davvero a $\vect{b}_1$.
+@ The rightmost factor acts first, and the first task is to read the convenient coordinates: next to $\vect{x}$ goes $P^{-1}$. A quick check: $A\vect{b}_1$ must give what $T$ really does to $\vect{b}_1$.
+:::
+::: errore Scrivere le immagini nella base sbagliata ¦ Writing the images in the wrong basis
+Se la base di arrivo è $\mathcal C$, nelle colonne vanno le coordinate rispetto a $\mathcal C$. Copiare le componenti consuete è corretto soltanto se $\mathcal C$ è la base $\vect{e}_1,\dots,\vect{e}_m$.
+@ If the arrival basis is $\mathcal C$, the columns must contain the coordinates with respect to $\mathcal C$. Copying the usual components is correct only if $\mathcal C$ is the basis $\vect{e}_1,\dots,\vect{e}_m$.
+:::
+::: errore Dedurre la somiglianza da determinante e traccia ¦ Deducing similarity from determinant and trace
+Matrici simili hanno stesso determinante e stessa traccia. Il viceversa è falso: $I$ e $\begin{pmatrix}1&1\\0&1\end{pmatrix}$ li hanno uguali, e l'unica matrice simile a $I$ è $I$, perché $P^{-1}IP=I$.
+@ Similar matrices have the same determinant and the same trace. The converse is false: $I$ and $\begin{pmatrix}1&1\\0&1\end{pmatrix}$ have them equal, and the only matrix similar to $I$ is $I$, because $P^{-1}IP=I$.
+:::
+
+# esercizi
+::: esercizio Una matrice da costruire ¦ A matrix to build [base]
+Scrivi la matrice di $T(x,y,z)=(2x-z,\;x+3y)$ nelle basi consuete.
+@ Write the matrix of $T(x,y,z)=(2x-z,\;x+3y)$ in the usual bases.
+>>> soluzione
+**Le immagini.** $T(\vect{e}_1)=(2,1)$, $T(\vect{e}_2)=(0,3)$, $T(\vect{e}_3)=(-1,0)$.
+@ **The images.** $T(\vect{e}_1)=(2,1)$, $T(\vect{e}_2)=(0,3)$, $T(\vect{e}_3)=(-1,0)$.
+---
+**La matrice.** $\begin{pmatrix}2&0&-1\\1&3&0\end{pmatrix}$. Sulle righe si ritrovano i coefficienti delle due formule.
+@ **The matrix.** $\begin{pmatrix}2&0&-1\\1&3&0\end{pmatrix}$. The rows contain the coefficients of the two formulas.
+:::
+::: esercizio Derivare in un'altra base ¦ Differentiating in another basis [base]
+Scrivi la matrice della derivata $D:\mathcal P_2\to\mathcal P_2$ nella base $1,\,x-1,\,(x-1)^2$ in partenza e in arrivo.
+@ Write the matrix of the derivative $D:\mathcal P_2\to\mathcal P_2$ in the basis $1,\,x-1,\,(x-1)^2$ at the start and at the arrival.
+>>> soluzione
+**Le immagini.** $D(1)=0$, $D(x-1)=1$, $D((x-1)^2)=2(x-1)$.
+@ **The images.** $D(1)=0$, $D(x-1)=1$, $D((x-1)^2)=2(x-1)$.
+---
+**La matrice.** $\begin{pmatrix}0&1&0\\0&0&2\\0&0&0\end{pmatrix}$, la stessa che si ha con $1,x,x^2$: la derivata ignora gli spostamenti.
+@ **The matrix.** $\begin{pmatrix}0&1&0\\0&0&2\\0&0&0\end{pmatrix}$, the same we get with $1,x,x^2$: the derivative ignores shifts.
+:::
+::: esercizio Nella base suggerita ¦ In the suggested basis [medio]
+Trova la matrice di $A=\begin{pmatrix}4&-2\\1&1\end{pmatrix}$ nella base $(1,1)$, $(2,1)$.
+@ Find the matrix of $A=\begin{pmatrix}4&-2\\1&1\end{pmatrix}$ in the basis $(1,1)$, $(2,1)$.
+>>> soluzione
+**Le immagini.** $A(1,1)=(2,2)=2(1,1)$ e $A(2,1)=(6,3)=3(2,1)$.
+@ **The images.** $A(1,1)=(2,2)=2(1,1)$ and $A(2,1)=(6,3)=3(2,1)$.
+---
+**Le coordinate.** $(2,0)$ e $(0,3)$.
+@ **The coordinates.** $(2,0)$ and $(0,3)$.
+---
+**La matrice.** $M=\begin{pmatrix}2&0\\0&3\end{pmatrix}$. Controllo: traccia $5$ e determinante $6$ per entrambe.
+@ **The matrix.** $M=\begin{pmatrix}2&0\\0&3\end{pmatrix}$. Check: trace $5$ and determinant $6$ for both.
+:::
+::: esercizio Allungare in diagonale ¦ Stretching diagonally [medio]
+Una lastra di gomma viene allungata del triplo lungo la direzione $(1,1)$ e resta uguale lungo $(1,-1)$. Scrivi la matrice consueta e trova dove va $(1,0)$.
+@ A rubber sheet is stretched to three times its length along the direction $(1,1)$ and stays the same along $(1,-1)$. Write the usual matrix and find where $(1,0)$ goes.
+>>> soluzione
+**Gli ingredienti.** $P=\begin{pmatrix}1&1\\1&-1\end{pmatrix}$, $P^{-1}=\tfrac12\begin{pmatrix}1&1\\1&-1\end{pmatrix}$, $M=\begin{pmatrix}3&0\\0&1\end{pmatrix}$.
+@ **The ingredients.** $P=\begin{pmatrix}1&1\\1&-1\end{pmatrix}$, $P^{-1}=\tfrac12\begin{pmatrix}1&1\\1&-1\end{pmatrix}$, $M=\begin{pmatrix}3&0\\0&1\end{pmatrix}$.
+---
+**Il prodotto.** $PM=\begin{pmatrix}3&1\\3&-1\end{pmatrix}$ e $A=\tfrac12\begin{pmatrix}4&2\\2&4\end{pmatrix}=\begin{pmatrix}2&1\\1&2\end{pmatrix}$.
+@ **The product.** $PM=\begin{pmatrix}3&1\\3&-1\end{pmatrix}$ and $A=\tfrac12\begin{pmatrix}4&2\\2&4\end{pmatrix}=\begin{pmatrix}2&1\\1&2\end{pmatrix}$.
+---
+**L'immagine.** $(1,0)$ va in $(2,1)$. La lastra si allunga in diagonale, e la freccia orizzontale viene trascinata verso l'alto.
+@ **The image.** $(1,0)$ goes to $(2,1)$. The sheet stretches diagonally, and the horizontal arrow is dragged upwards.
+:::
+::: esercizio Ruotare attorno a un asse inclinato ¦ Rotating about a tilted axis [avanzato]
+Trova la matrice della rotazione di $120°$ attorno alla retta di $(1,1,1)$ che porta $\vect{e}_1$ in $\vect{e}_2$. Quanto vale il suo cubo?
+@ Find the matrix of the rotation by $120°$ about the line of $(1,1,1)$ that takes $\vect{e}_1$ to $\vect{e}_2$. What is its cube?
+>>> soluzione
+**La simmetria.** Le tre frecce formano angoli uguali con l'asse e fra loro. Una rotazione di un terzo di giro le permuta: $\vect{e}_1\to\vect{e}_2\to\vect{e}_3\to\vect{e}_1$.
+@ **The symmetry.** The three arrows form equal angles with the axis and with one another. A rotation by a third of a turn permutes them: $\vect{e}_1\to\vect{e}_2\to\vect{e}_3\to\vect{e}_1$.
+---
+**La matrice.** $R=\begin{pmatrix}0&0&1\\1&0&0\\0&1&0\end{pmatrix}$, e $R(1,1,1)=(1,1,1)$: l'asse resta fermo.
+@ **The matrix.** $R=\begin{pmatrix}0&0&1\\1&0&0\\0&1&0\end{pmatrix}$, and $R(1,1,1)=(1,1,1)$: the axis stays still.
+---
+**Il cubo.** Tre terzi di giro fanno un giro: $R^3=I$.
+@ **The cube.** Three thirds of a turn make a full turn: $R^3=I$.
+---
+**Un controllo sulla traccia.** In una base con il primo vettore sull'asse, la matrice ha $1$, $\cos120°$, $\cos120°$ sulla diagonale, con somma $1-\tfrac12-\tfrac12=0$. Anche la traccia di $R$ è $0$.
+@ **A check on the trace.** In a basis with the first vector on the axis, the matrix has $1$, $\cos120°$, $\cos120°$ on the diagonal, with sum $1-\tfrac12-\tfrac12=0$. The trace of $R$ is $0$ too.
+:::
+
+# domande
+::: domanda Una base di autovettori ¦ A basis of eigenvectors
+Nella base $\mathcal B$ la matrice di $T$ è diagonale. Che cosa dicono i vettori di $\mathcal B$?
+@ In the basis $\mathcal B$ the matrix of $T$ is diagonal. What do the vectors of $\mathcal B$ tell us?
+( ) Che $T$ li lascia tutti fermi. | Succede soltanto se tutti gli elementi della diagonale valgono $1$.
+@ That $T$ leaves them all still. | This happens only if all the elements of the diagonal equal $1$.
+(x) Che $T$ manda ciascuno in un proprio multiplo. | La colonna $j$ ha un solo elemento, al posto $j$: $T(\vect{b}_j)=\lambda_j\vect{b}_j$. Sono autovettori.
+@ That $T$ sends each to a multiple of itself. | Column $j$ has a single element, in place $j$: $T(\vect{b}_j)=\lambda_j\vect{b}_j$. They are eigenvectors.
+( ) Che sono perpendicolari fra loro. | Una matrice diagonale non impone alcun angolo ai vettori della base.
+@ That they are perpendicular to one another. | A diagonal matrix imposes no angle on the vectors of the basis.
+:::
+::: domanda Che cosa si conserva ¦ What is preserved
+Due matrici simili hanno sempre uguale:
+@ Two similar matrices always have the same:
+( ) La prima colonna. | La prima colonna dipende dalla base.
+@ First column. | The first column depends on the basis.
+(x) Il determinante. | $\det(P^{-1}AP)=\det A$: il fattore con cui cambiano le aree appartiene alla trasformazione.
+@ Determinant. | $\det(P^{-1}AP)=\det A$: the factor by which areas change belongs to the transformation.
+( ) La somma di tutti gli elementi. | Si conserva la somma della diagonale; con $\begin{pmatrix}4&-2\\1&1\end{pmatrix}$ e $\begin{pmatrix}2&0\\0&3\end{pmatrix}$ le somme totali sono $4$ e $5$.
+@ Sum of all the elements. | The sum of the diagonal is preserved; with $\begin{pmatrix}4&-2\\1&1\end{pmatrix}$ and $\begin{pmatrix}2&0\\0&3\end{pmatrix}$ the total sums are $4$ and $5$.
+:::
+::: domanda L'ordine dei fattori ¦ The order of the factors
+Conosci $M$, la matrice semplice nella base delle colonne di $P$. Come ottieni la matrice consueta?
+@ You know $M$, the simple matrix in the basis of the columns of $P$. How do you obtain the usual matrix?
+(x) $PMP^{-1}$ | Prima $P^{-1}$ traduce, poi $M$ agisce, infine $P$ ritraduce.
+@ $PMP^{-1}$ | First $P^{-1}$ translates, then $M$ acts, finally $P$ translates back.
+( ) $P^{-1}MP$ | È il verso opposto: porta dalla matrice consueta a quella nella nuova base.
+@ $P^{-1}MP$ | It is the opposite direction: it goes from the usual matrix to the one in the new basis.
+( ) $MP$ | Porta le coordinate nuove in quelle consuete, dove però $M$ è fuori posto.
+@ $MP$ | It takes the new coordinates to the usual ones, where however $M$ is out of place.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Colonna $j$: l'immagine del vettore $j$ della base di partenza, scritta nella base di arrivo.
+@ Column $j$: the image of vector $j$ of the starting basis, written in the arrival basis.
+- La base migliore contiene le direzioni che la trasformazione tratta in modo semplice.
+@ The best basis contains the directions that the transformation treats in a simple way.
+- $A=PMP^{-1}$: tradurre, agire, ritradurre, leggendo da destra.
+@ $A=PMP^{-1}$: translate, act, translate back, reading from the right.
+- Determinante, traccia, rango e autovalori non dipendono dalla base.
+@ Determinant, trace, rank and eigenvalues do not depend on the basis.
+- Si controlla sempre applicando la matrice a un vettore di cui si conosce la sorte.
+@ Always check by applying the matrix to a vector whose fate is known.
+:::
+**Prima di questa lezione**: [Nucleo, immagine e ciò che si perde](unit:applicazioni-lineari-2) e [Trovare una base e cambiarla](unit:spazi-basi-e-dimensione-3).
+@ **Before this lesson**: [Null space, image and what is lost](unit:applicazioni-lineari-2) and [Finding a basis and changing it](unit:spazi-basi-e-dimensione-3).
+**Dopo questa lezione**: [Muovere immagini e robot](unit:applicazioni-lineari-4). Per le basi che rendono diagonale una matrice: [Diagonalizzare, passo per passo](unit:autovalori-3).
+@ **After this lesson**: [Moving images and robots](unit:applicazioni-lineari-4). For the bases that make a matrix diagonal: [Diagonalising, step by step](unit:autovalori-3).
+**Per approfondire**: S. Lang, *Algebra lineare*, il capitolo su matrici e applicazioni lineari; S. Axler, *Linear Algebra Done Right*.
+@ **Further reading**: S. Lang, *Linear Algebra*, the chapter on matrices and linear maps; S. Axler, *Linear Algebra Done Right*.

@@ -1,0 +1,285 @@
+unit: applicazioni-lineari-1
+titolo: Che cosa fa una matrice ¦ What a matrix does
+sottotitolo: Dalla tabella di numeri al movimento del piano ¦ From the table of numbers to the movement of the plane
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Una scritta che si inclina ¦ Lettering that leans
+Un programma di grafica trasforma una lettera dritta in una lettera inclinata, poi la allarga, la ruota, la proietta come un'ombra. Il disegno contiene migliaia di punti. Occorre una regola diversa per ciascuno, oppure basta sapere dove finiscono pochissimi punti per conoscere la sorte di tutti gli altri?
+@ A graphics program turns an upright letter into a slanted one, then widens it, rotates it, projects it like a shadow. The drawing contains thousands of points. Do we need a different rule for each, or is it enough to know where very few points end up in order to know the fate of all the others?
+:::
+Ne bastano due, nel piano. La ragione è che queste trasformazioni rispettano le somme e i multipli: se un punto è due passi in una direzione e uno in un'altra, la sua immagine è due volte l'immagine del primo passo più l'immagine del secondo. Una matrice è l'elenco delle immagini dei passi fondamentali, e il resto segue.
+@ Two are enough, in the plane. The reason is that these transformations respect sums and multiples: if a point is two steps in one direction and one in another, its image is twice the image of the first step plus the image of the second. A matrix is the list of the images of the fundamental steps, and the rest follows.
+
+# idea
+::: idea Le colonne dicono dove vanno le frecce della base ¦ The columns say where the arrows of the basis go
+La prima colonna di una matrice è il punto in cui finisce la freccia $(1,0)$, la seconda quello in cui finisce $(0,1)$. Ogni altro punto è fatto di copie di queste due frecce, e la sua immagine è fatta delle stesse copie delle frecce trasformate. Per leggere una matrice conviene quindi guardare le colonne e immaginare la griglia che si deforma insieme a loro.
+@ The first column of a matrix is the point where the arrow $(1,0)$ ends up, the second the point where $(0,1)$ ends up. Every other point is made of copies of these two arrows, and its image is made of the same copies of the transformed arrows. To read a matrix it is therefore best to look at the columns and imagine the grid deforming with them.
+:::
+Si può pensare a una rete da pesca stesa per terra. Spostando due soli nodi vicini all'origine, e chiedendo che le maglie restino tutte uguali fra loro, la posizione di ogni altro nodo è decisa.
+@ Think of a fishing net laid on the ground. By moving only two knots near the origin, and requiring all the meshes to stay equal to one another, the position of every other knot is decided.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Una rete vera si può strappare o incurvare. Le trasformazioni lineari mandano rette in rette, oppure in un punto, e conservano il parallelismo.
+@ A real net can be torn or bent. Linear transformations send lines to lines, or to a point, and preserve parallelism.
+- Una rete si può trascinare altrove. Una trasformazione lineare tiene sempre ferma l'origine, e una traslazione richiede un accorgimento in più.
+@ A net can be dragged elsewhere. A linear transformation always keeps the origin still, and a translation needs an extra device.
+
+# esperimento
+::: previsione Indovinare la matrice ¦ Guessing the matrix
+Si vuole una trasformazione che lasci ferma la freccia $(1,0)$ e porti $(0,1)$ in $(1,1)$. Che cosa succede al punto $(2,3)$?
+@ We want a transformation that leaves the arrow $(1,0)$ still and takes $(0,1)$ to $(1,1)$. What happens to the point $(2,3)$?
+( ) Resta in $(2,3)$.
+@ It stays at $(2,3)$.
+( ) Va in $(3,4)$, perché si aggiunge $(1,1)$.
+@ It goes to $(3,4)$, because $(1,1)$ is added.
+(x) Va in $(5,3)$.
+@ It goes to $(5,3)$.
+( ) Va in $(2,5)$.
+@ It goes to $(2,5)$.
+>>> esito
+$(2,3)=2(1,0)+3(0,1)$, quindi l'immagine è $2(1,0)+3(1,1)=(5,3)$. La matrice è $\begin{pmatrix}1&1\\0&1\end{pmatrix}$, uno scorrimento: ogni punto si sposta in orizzontale di una quantità uguale alla propria altezza. È la trasformazione che produce il corsivo.
+@ $(2,3)=2(1,0)+3(0,1)$, so the image is $2(1,0)+3(1,1)=(5,3)$. The matrix is $\begin{pmatrix}1&1\\0&1\end{pmatrix}$, a shear: every point moves horizontally by an amount equal to its own height. It is the transformation that produces italics.
+:::
+::: laboratorio trasformazioni
+{"vista":"griglia","matrice":[[1,1],[0,1]]}
+---
+Muovi il cursore da zero a uno per vedere la deformazione nascere. Scegli poi gli esempi pronti, uno alla volta, e prima di guardare il disegno leggi le colonne e prevedi dove andrà la F.
+@ Move the slider from zero to one to see the deformation being born. Then choose the ready examples, one at a time, and before looking at the drawing read the columns and predict where the F will go.
+:::
+Alcune regolarità valgono per tutte le matrici. L'origine resta ferma. Le linee della griglia restano dritte, parallele e a distanze uguali. I quadratini diventano parallelogrammi tutti uguali, e il rapporto fra le aree è lo stesso ovunque: è il valore assoluto del determinante. Quando le due colonne stanno sulla stessa retta la griglia si riduce a una linea, e la F diventa irriconoscibile, perché punti diversi hanno finito per sovrapporsi.
+@ Some regularities hold for all matrices. The origin stays still. The lines of the grid remain straight, parallel and equally spaced. The small squares become parallelograms all equal to one another, and the ratio of the areas is the same everywhere: it is the absolute value of the determinant. When the two columns lie on the same line the grid reduces to a line, and the F becomes unrecognisable, because different points have ended up on top of each other.
+
+# formalismo
+::: definizione Applicazione lineare ¦ Linear map
+Una funzione $T:V\to W$ fra spazi vettoriali è **lineare** se per ogni $\vect{u},\vect{v}$ in $V$ e ogni numero $c$ vale $T(\vect{u}+\vect{v})=T(\vect{u})+T(\vect{v})$ e $T(c\,\vect{v})=c\,T(\vect{v})$.
+@ A function $T:V\to W$ between vector spaces is **linear** if for every $\vect{u},\vect{v}$ in $V$ and every number $c$ we have $T(\vect{u}+\vect{v})=T(\vect{u})+T(\vect{v})$ and $T(c\,\vect{v})=c\,T(\vect{v})$.
+:::
+In parole: trasformare e poi sommare dà lo stesso risultato di sommare e poi trasformare. Con $c=0$ si trova $T(\vect{0})=\vect{0}$, che è un controllo rapido: una funzione che sposta l'origine non può essere lineare.
+@ In words: transforming and then adding gives the same result as adding and then transforming. With $c=0$ we find $T(\vect{0})=\vect{0}$, which is a quick check: a function that moves the origin cannot be linear.
+::: legge Una matrice per ogni applicazione lineare ¦ A matrix for every linear map
+Ogni applicazione lineare $T:\mathbb{R}^n\to\mathbb{R}^m$ è il prodotto per una e una sola matrice $A$ di dimensione $m\times n$: $T(\vect{x})=A\vect{x}$. La colonna $j$ di $A$ è $T(\vect{e}_j)$.
+@ Every linear map $T:\mathbb{R}^n\to\mathbb{R}^m$ is multiplication by one and only one matrix $A$ of size $m\times n$: $T(\vect{x})=A\vect{x}$. Column $j$ of $A$ is $T(\vect{e}_j)$.
+:::
+::: lettura Dove finiscono le frecce della base ¦ Where the arrows of the basis end up
+{{fig:immagini}}
+---
+$$T(\parte{x}{x_1},\parte{x}{x_2})=\parte{x}{x_1}\,\parte{a}{T(\vect{e}_1)}+\parte{x}{x_2}\,\parte{b}{T(\vect{e}_2)}$$
+[a] $T(\vect{e}_1)$ : la prima colonna: l'immagine di $(1,0)$
+@ the first column: the image of $(1,0)$
+[b] $T(\vect{e}_2)$ : la seconda colonna: l'immagine di $(0,1)$
+@ the second column: the image of $(0,1)$
+[x] $x_1,\;x_2$ : le coordinate del punto, che restano le stesse nella ricetta
+@ the coordinates of the point, which stay the same in the recipe
+:::
+Le trasformazioni del piano più usate si riconoscono dalle colonne.
+@ The most used transformations of the plane are recognised by their columns.
+| Trasformazione | Matrice | Determinante |
+@ | Transformation | Matrix | Determinant |
+|---|---|---|
+| rotazione di $\theta$ in senso antiorario | $\begin{pmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{pmatrix}$ | $1$ |
+@ | rotation by $\theta$ anticlockwise | $\begin{pmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{pmatrix}$ | $1$ |
+| riflessione rispetto all'asse $x$ | $\begin{pmatrix}1&0\\0&-1\end{pmatrix}$ | $-1$ |
+@ | reflection across the $x$ axis | $\begin{pmatrix}1&0\\0&-1\end{pmatrix}$ | $-1$ |
+| ingrandimento di fattori $a$ e $b$ lungo gli assi | $\begin{pmatrix}a&0\\0&b\end{pmatrix}$ | $ab$ |
+@ | scaling by factors $a$ and $b$ along the axes | $\begin{pmatrix}a&0\\0&b\end{pmatrix}$ | $ab$ |
+| scorrimento orizzontale | $\begin{pmatrix}1&k\\0&1\end{pmatrix}$ | $1$ |
+@ | horizontal shear | $\begin{pmatrix}1&k\\0&1\end{pmatrix}$ | $1$ |
+| proiezione sull'asse $x$ | $\begin{pmatrix}1&0\\0&0\end{pmatrix}$ | $0$ |
+@ | projection onto the $x$ axis | $\begin{pmatrix}1&0\\0&0\end{pmatrix}$ | $0$ |
+Combinando queste cinque azioni se ne ottengono molte altre, e il prodotto fra matrici è costruito apposta per descrivere «prima una, poi l'altra». Una rotazione seguita da una riflessione, per esempio, è di nuovo una riflessione, rispetto a un'altra retta. Vale la pena di verificarlo nel laboratorio, dove il segno del determinante racconta il resto: $1\cdot(-1)=-1$, quindi la F deve apparire allo specchio.
+@ Combining these five actions we obtain many others, and the product of matrices is built precisely to describe “first one, then the other”. A rotation followed by a reflection, for example, is again a reflection, across another line. It is worth verifying it in the laboratory, where the sign of the determinant tells the rest: $1\cdot(-1)=-1$, so the F must appear mirrored.
+Le dimensioni possono anche cambiare. Una matrice $2\times 3$ porta lo spazio nel piano, come fa una macchina fotografica; una $3\times 2$ porta il piano nello spazio, come un foglio appoggiato di traverso in una stanza.
+@ Dimensions can also change. A $2\times 3$ matrix takes space into the plane, as a camera does; a $3\times 2$ one takes the plane into space, like a sheet placed at an angle in a room.
+::: approfondimento Quasi tutto è lineare, visto da vicino ¦ Almost everything is linear, seen from close up
+La gittata di un proiettile, la crescita di una popolazione, il riscaldamento di un filo sono descritti da funzioni curve, prive delle due proprietà della definizione. Se però ci si limita a piccole variazioni attorno a un punto, ogni funzione regolare si comporta quasi come un'applicazione lineare, e la matrice che la descrive raccoglie le derivate. È lo stesso motivo per cui la Terra appare piatta in un campo di calcio. L'algebra lineare serve quindi anche dove le leggi sono curve: si lavora su un tratto piccolo, si risolve il problema lineare, si avanza, e si ricomincia.
+@ The range of a projectile, the growth of a population, the heating of a wire are described by curved functions, which lack the two properties of the definition. If however we limit ourselves to small variations around a point, every smooth function behaves almost like a linear map, and the matrix that describes it collects the derivatives. It is the same reason why the Earth looks flat on a football pitch. Linear algebra is thus useful even where the laws are curved: we work on a small stretch, solve the linear problem, move forward, and start again.
+:::
+
+# dimostrazione
+**Esiste una matrice.** Sia $T$ lineare e $\vect{x}=x_1\vect{e}_1+\dots+x_n\vect{e}_n$. Applicando le due proprietà della definizione un addendo alla volta,
+@ **A matrix exists.** Let $T$ be linear and $\vect{x}=x_1\vect{e}_1+\dots+x_n\vect{e}_n$. Applying the two properties of the definition one term at a time,
+$$T(\vect{x})=x_1T(\vect{e}_1)+\dots+x_nT(\vect{e}_n).$$
+Il secondo membro è il prodotto della matrice con colonne $T(\vect{e}_1),\dots,T(\vect{e}_n)$ per il vettore $\vect{x}$, per la definizione stessa di prodotto matrice per vettore.
+@ The right-hand side is the product of the matrix with columns $T(\vect{e}_1),\dots,T(\vect{e}_n)$ and the vector $\vect{x}$, by the very definition of the product of a matrix and a vector.
+**È unica.** Se $A\vect{x}=B\vect{x}$ per ogni $\vect{x}$, scegliendo $\vect{x}=\vect{e}_j$ si trova che la colonna $j$ di $A$ è uguale alla colonna $j$ di $B$. Quindi $A=B$. $\square$
+@ **It is unique.** If $A\vect{x}=B\vect{x}$ for every $\vect{x}$, choosing $\vect{x}=\vect{e}_j$ we find that column $j$ of $A$ equals column $j$ of $B$. Hence $A=B$. $\square$
+**Le rette vanno in rette.** Una retta è l'insieme dei punti $\vect{p}+t\vect{v}$, con $\vect{v}\neq\vect{0}$ e $t$ reale. La sua immagine è $T(\vect{p})+tT(\vect{v})$: una retta se $T(\vect{v})\neq\vect{0}$, un punto altrimenti. Due rette parallele hanno la stessa $\vect{v}$, quindi anche le immagini hanno la stessa direzione. $\square$
+@ **Lines go to lines.** A line is the set of points $\vect{p}+t\vect{v}$, with $\vect{v}\neq\vect{0}$ and $t$ real. Its image is $T(\vect{p})+tT(\vect{v})$: a line if $T(\vect{v})\neq\vect{0}$, a point otherwise. Two parallel lines have the same $\vect{v}$, so their images have the same direction too. $\square$
+
+# esempi
+::: esempio La matrice di una rotazione ¦ The matrix of a rotation
+Trovare la matrice della rotazione di $90°$ in senso antiorario, e quella di $30°$.
+@ Find the matrix of the anticlockwise rotation by $90°$, and that by $30°$.
+**Novanta gradi.** $(1,0)$ va in $(0,1)$, e $(0,1)$ va in $(-1,0)$. In colonna: $\begin{pmatrix}0&-1\\1&0\end{pmatrix}$.
+@ **Ninety degrees.** $(1,0)$ goes to $(0,1)$, and $(0,1)$ goes to $(-1,0)$. As columns: $\begin{pmatrix}0&-1\\1&0\end{pmatrix}$.
+**Trenta gradi.** $(1,0)$ va in $(\cos 30°,\sin 30°)=\left(\tfrac{\sqrt3}{2},\tfrac12\right)$. La freccia $(0,1)$ sta sempre un quarto di giro più avanti, quindi va in $\left(-\tfrac12,\tfrac{\sqrt3}{2}\right)$.
+@ **Thirty degrees.** $(1,0)$ goes to $(\cos 30°,\sin 30°)=\left(\tfrac{\sqrt3}{2},\tfrac12\right)$. The arrow $(0,1)$ is always a quarter turn further on, so it goes to $\left(-\tfrac12,\tfrac{\sqrt3}{2}\right)$.
+**Un punto.** $(2,0)$ ruotato di $30°$ diventa $(\sqrt3,1)$: la distanza dall'origine è $\sqrt{3+1}=2$, come prima.
+@ **A point.** $(2,0)$ rotated by $30°$ becomes $(\sqrt3,1)$: the distance from the origin is $\sqrt{3+1}=2$, as before.
+:::
+::: esempio Riconoscere una funzione lineare ¦ Recognising a linear function
+Quali sono lineari: $f(x,y)=(x+2y,\;3x)$; $g(x,y)=(x+1,\;y)$; $h(x,y)=(xy,\;y)$?
+@ Which are linear: $f(x,y)=(x+2y,\;3x)$; $g(x,y)=(x+1,\;y)$; $h(x,y)=(xy,\;y)$?
+**La prima.** Ogni componente è una somma di multipli delle coordinate: $f$ è il prodotto per $\begin{pmatrix}1&2\\3&0\end{pmatrix}$, quindi è lineare.
+@ **The first.** Every component is a sum of multiples of the coordinates: $f$ is multiplication by $\begin{pmatrix}1&2\\3&0\end{pmatrix}$, so it is linear.
+**La seconda.** $g(0,0)=(1,0)$: l'origine si sposta, e $g$ è una traslazione.
+@ **The second.** $g(0,0)=(1,0)$: the origin moves, and $g$ is a translation.
+**La terza.** Tiene ferma l'origine, e però $h(2,2)=(4,2)$ mentre $2h(1,1)=(2,2)$. Il controllo sull'origine può scartare, e per confermare serve la definizione.
+@ **The third.** It keeps the origin still, yet $h(2,2)=(4,2)$ while $2h(1,1)=(2,2)$. The check on the origin can reject, and to confirm we need the definition.
+:::
+::: esempio Una ricetta di produzione ¦ A production recipe
+Una sartoria usa $2$ metri di stoffa e $3$ ore per una giacca, $1$ metro e $1$ ora per una camicia. L'ordine $(g,c)$ diventa materiale e lavoro.
+@ A tailor's shop uses $2$ metres of cloth and $3$ hours for a jacket, $1$ metre and $1$ hour for a shirt. The order $(g,c)$, jackets and shirts, becomes material and work.
+**La matrice.** Le colonne sono i fabbisogni di un capo: $\begin{pmatrix}2&1\\3&1\end{pmatrix}$.
+@ **The matrix.** The columns are the requirements of one garment: $\begin{pmatrix}2&1\\3&1\end{pmatrix}$.
+**Un ordine.** Per $5$ giacche e $8$ camicie: $5(2,3)+8(1,1)=(18,23)$, cioè $18$ metri e $23$ ore.
+@ **An order.** For $5$ jackets and $8$ shirts: $5(2,3)+8(1,1)=(18,23)$, that is $18$ metres and $23$ hours.
+**L'ipotesi nascosta.** Dire che la funzione è lineare significa che due ordini insieme costano la somma dei costi. Uno sconto sulla quantità, o un'ora fissa per preparare la macchina, romperebbe questa proprietà.
+@ **The hidden assumption.** Saying that the function is linear means that two orders together cost the sum of the costs. A quantity discount, or a fixed hour to set up the machine, would break this property.
+:::
+
+::: esempio Un'ombra sul pavimento ¦ A shadow on the floor
+Il sole è inclinato, e l'ombra di un punto a quota $z$ si sposta di $\tfrac12z$ verso est rispetto alla verticale. Dove cade l'ombra di $(x,y,z)$, e con quale matrice?
+@ The sun is low, and the shadow of a point at height $z$ shifts by $\tfrac12z$ towards the east with respect to the vertical. Where does the shadow of $(x,y,z)$ fall, and with which matrix?
+**Le tre frecce.** I punti sul pavimento coincidono con la propria ombra, quindi $(1,0,0)$ va in $(1,0)$ e $(0,1,0)$ in $(0,1)$. Il punto $(0,0,1)$, a un metro di altezza, proietta l'ombra in $\left(\tfrac12,0\right)$.
+@ **The three arrows.** The points on the floor coincide with their own shadow, so $(1,0,0)$ goes to $(1,0)$ and $(0,1,0)$ to $(0,1)$. The point $(0,0,1)$, one metre high, casts its shadow at $\left(\tfrac12,0\right)$.
+**La matrice.** $\begin{pmatrix}1&0&\tfrac12\\0&1&0\end{pmatrix}$, due righe e tre colonne: dallo spazio al pavimento.
+@ **The matrix.** $\begin{pmatrix}1&0&\tfrac12\\0&1&0\end{pmatrix}$, two rows and three columns: from space to the floor.
+**Che cosa si perde.** La cima di un palo in $(0,0,2)$ e un sasso in $(1,0,0)$ hanno la stessa ombra, $(1,0)$. Tutti i punti di uno stesso raggio di sole si sovrappongono. La prossima lezione studia proprio questa perdita: quali vettori spariscono, e quanto resta dopo la trasformazione.
+@ **What is lost.** The top of a pole at $(0,0,2)$ and a stone at $(1,0,0)$ have the same shadow, $(1,0)$. All the points of one ray of sunlight end up on top of each other. The next lesson studies precisely this loss: which vectors disappear, and how much is left after the transformation.
+:::
+
+# errori
+::: errore Chiamare lineare ogni retta ¦ Calling every line linear
+La funzione $y=3x+2$ ha per grafico una retta, e però $f(0)=2$. Nel senso di questa lezione è lineare soltanto $y=mx$; con un termine costante si parla di funzione **affine**.
+@ The function $y=3x+2$ has a line as its graph, yet $f(0)=2$. In the sense of this lesson only $y=mx$ is linear; with a constant term we speak of an **affine** function.
+:::
+::: errore Mettere le immagini in riga ¦ Placing the images as rows
+Se $T(\vect{e}_1)=(1,3)$ e $T(\vect{e}_2)=(2,0)$, la matrice è $\begin{pmatrix}1&2\\3&0\end{pmatrix}$. Scrivendo le immagini in riga si ottiene la trasposta, che descrive un'altra trasformazione.
+@ If $T(\vect{e}_1)=(1,3)$ and $T(\vect{e}_2)=(2,0)$, the matrix is $\begin{pmatrix}1&2\\3&0\end{pmatrix}$. Writing the images as rows we obtain the transpose, which describes another transformation.
+:::
+::: errore Aspettarsi che angoli e lunghezze si conservino ¦ Expecting angles and lengths to be preserved
+Rotazioni e riflessioni li conservano. Una matrice generica conserva il parallelismo e i rapporti fra lunghezze sulla stessa retta, e deforma tutto il resto.
+@ Rotations and reflections preserve them. A generic matrix preserves parallelism and the ratios between lengths on the same line, and deforms everything else.
+:::
+
+# esercizi
+::: esercizio Dalle immagini alla matrice ¦ From the images to the matrix [base]
+$T$ è lineare, con $T(1,0)=(2,-1)$ e $T(0,1)=(0,3)$. Scrivi la matrice e calcola $T(4,2)$.
+@ $T$ is linear, with $T(1,0)=(2,-1)$ and $T(0,1)=(0,3)$. Write the matrix and calculate $T(4,2)$.
+>>> soluzione
+**La matrice.** $\begin{pmatrix}2&0\\-1&3\end{pmatrix}$.
+@ **The matrix.** $\begin{pmatrix}2&0\\-1&3\end{pmatrix}$.
+---
+**L'immagine.** $4(2,-1)+2(0,3)=(8,2)$.
+@ **The image.** $4(2,-1)+2(0,3)=(8,2)$.
+:::
+::: esercizio Che trasformazione è ¦ Which transformation it is [base]
+Descrivi a parole l'effetto di $\begin{pmatrix}0&1\\1&0\end{pmatrix}$, $\begin{pmatrix}-1&0\\0&-1\end{pmatrix}$, $\begin{pmatrix}0&0\\0&1\end{pmatrix}$.
+@ Describe in words the effect of $\begin{pmatrix}0&1\\1&0\end{pmatrix}$, $\begin{pmatrix}-1&0\\0&-1\end{pmatrix}$, $\begin{pmatrix}0&0\\0&1\end{pmatrix}$.
+>>> soluzione
+**La prima.** Scambia le due frecce: è la riflessione rispetto alla retta $y=x$.
+@ **The first.** It swaps the two arrows: it is the reflection across the line $y=x$.
+---
+**La seconda.** Rovescia entrambe: è la rotazione di $180°$.
+@ **The second.** It reverses both: it is the rotation by $180°$.
+---
+**La terza.** Annulla la prima e conserva la seconda: è la proiezione sull'asse $y$.
+@ **The third.** It cancels the first and keeps the second: it is the projection onto the $y$ axis.
+:::
+::: esercizio Due immagini qualsiasi ¦ Two arbitrary images [medio]
+$T$ è lineare, $T(1,1)=(3,1)$ e $T(1,-1)=(1,5)$. Trova la matrice.
+@ $T$ is linear, $T(1,1)=(3,1)$ and $T(1,-1)=(1,5)$. Find the matrix.
+>>> soluzione
+**La prima freccia.** $(1,0)=\tfrac12(1,1)+\tfrac12(1,-1)$, quindi $T(1,0)=\tfrac12(3,1)+\tfrac12(1,5)=(2,3)$.
+@ **The first arrow.** $(1,0)=\tfrac12(1,1)+\tfrac12(1,-1)$, so $T(1,0)=\tfrac12(3,1)+\tfrac12(1,5)=(2,3)$.
+---
+**La seconda.** $(0,1)=\tfrac12(1,1)-\tfrac12(1,-1)$, quindi $T(0,1)=(1,-2)$.
+@ **The second.** $(0,1)=\tfrac12(1,1)-\tfrac12(1,-1)$, so $T(0,1)=(1,-2)$.
+---
+**La matrice.** $\begin{pmatrix}2&1\\3&-2\end{pmatrix}$. Controllo: applicata a $(1,1)$ dà $(3,1)$.
+@ **The matrix.** $\begin{pmatrix}2&1\\3&-2\end{pmatrix}$. Check: applied to $(1,1)$ it gives $(3,1)$.
+:::
+::: esercizio Riflettere su una retta qualsiasi ¦ Reflecting across any line [medio]
+Trova la matrice della riflessione rispetto alla retta che forma un angolo $\theta$ con l'asse $x$.
+@ Find the matrix of the reflection across the line that forms an angle $\theta$ with the $x$ axis.
+>>> soluzione
+**La prima freccia.** $(1,0)$ sta a un angolo $-\theta$ dalla retta, e la sua immagine a un angolo $+\theta$: finisce nella direzione $2\theta$, in $(\cos2\theta,\sin2\theta)$.
+@ **The first arrow.** $(1,0)$ is at an angle $-\theta$ from the line, and its image at an angle $+\theta$: it ends up in direction $2\theta$, at $(\cos2\theta,\sin2\theta)$.
+---
+**La seconda.** $(0,1)$ ha direzione $90°$, e va in $2\theta-90°$: $(\sin2\theta,-\cos2\theta)$.
+@ **The second.** $(0,1)$ has direction $90°$, and goes to $2\theta-90°$: $(\sin2\theta,-\cos2\theta)$.
+---
+**La matrice.** $\begin{pmatrix}\cos2\theta&\sin2\theta\\\sin2\theta&-\cos2\theta\end{pmatrix}$, con determinante $-1$. Per $\theta=0$ si ritrova la riflessione rispetto all'asse $x$, per $\theta=45°$ quella rispetto a $y=x$.
+@ **The matrix.** $\begin{pmatrix}\cos2\theta&\sin2\theta\\\sin2\theta&-\cos2\theta\end{pmatrix}$, with determinant $-1$. For $\theta=0$ we recover the reflection across the $x$ axis, for $\theta=45°$ the one across $y=x$.
+:::
+::: esercizio Basta la prima proprietà? ¦ Is the first property enough? [avanzato]
+Una funzione $T$ soddisfa $T(\vect{u}+\vect{v})=T(\vect{u})+T(\vect{v})$ per ogni coppia. Dimostra che $T(q\vect{v})=qT(\vect{v})$ per ogni numero razionale $q$.
+@ A function $T$ satisfies $T(\vect{u}+\vect{v})=T(\vect{u})+T(\vect{v})$ for every pair. Prove that $T(q\vect{v})=qT(\vect{v})$ for every rational number $q$.
+>>> soluzione
+**Gli interi positivi.** $T(2\vect{v})=T(\vect{v}+\vect{v})=2T(\vect{v})$, e per induzione $T(n\vect{v})=nT(\vect{v})$.
+@ **The positive integers.** $T(2\vect{v})=T(\vect{v}+\vect{v})=2T(\vect{v})$, and by induction $T(n\vect{v})=nT(\vect{v})$.
+---
+**Zero e i negativi.** $T(\vect{0})=T(\vect{0}+\vect{0})=2T(\vect{0})$, quindi $T(\vect{0})=\vect{0}$. Da $T(\vect{v})+T(-\vect{v})=\vect{0}$ segue $T(-\vect{v})=-T(\vect{v})$.
+@ **Zero and the negatives.** $T(\vect{0})=T(\vect{0}+\vect{0})=2T(\vect{0})$, so $T(\vect{0})=\vect{0}$. From $T(\vect{v})+T(-\vect{v})=\vect{0}$ follows $T(-\vect{v})=-T(\vect{v})$.
+---
+**Le frazioni.** $nT\!\left(\tfrac1n\vect{v}\right)=T(\vect{v})$, quindi $T\!\left(\tfrac1n\vect{v}\right)=\tfrac1nT(\vect{v})$, e moltiplicando per $m$ si ha il caso $q=\tfrac mn$.
+@ **The fractions.** $nT\!\left(\tfrac1n\vect{v}\right)=T(\vect{v})$, so $T\!\left(\tfrac1n\vect{v}\right)=\tfrac1nT(\vect{v})$, and multiplying by $m$ we get the case $q=\tfrac mn$.
+---
+**I numeri reali.** Per loro serve un'ipotesi in più, per esempio che $T$ sia continua: ogni reale è limite di razionali.
+@ **The real numbers.** For them an extra hypothesis is needed, for example that $T$ is continuous: every real number is a limit of rational ones.
+:::
+
+# domande
+::: domanda Una colonna nulla ¦ A zero column
+La prima colonna di una matrice $2\times 2$ è $(0,0)$. Che cosa fa la trasformazione?
+@ The first column of a $2\times 2$ matrix is $(0,0)$. What does the transformation do?
+( ) Lascia fermo l'asse $x$. | Un vettore fermo avrebbe se stesso come immagine; qui la freccia $(1,0)$ va nell'origine.
+@ It leaves the $x$ axis still. | A still vector would have itself as its image; here the arrow $(1,0)$ goes to the origin.
+(x) Schiaccia l'asse $x$ sull'origine. | $T(x,0)=x\,T(\vect{e}_1)=\vect{0}$.
+@ It flattens the $x$ axis onto the origin. | $T(x,0)=x\,T(\vect{e}_1)=\vect{0}$.
+( ) Manda tutto nell'origine. | La seconda colonna può essere diversa da zero, e allora $(0,1)$ si salva.
+@ It sends everything to the origin. | The second column may be different from zero, and then $(0,1)$ survives.
+:::
+::: domanda Due punti noti ¦ Two known points
+Di una trasformazione lineare del piano si conoscono le immagini di $(1,2)$ e di $(2,4)$. Si può ricostruire tutta la matrice?
+@ Of a linear transformation of the plane we know the images of $(1,2)$ and of $(2,4)$. Can the whole matrix be reconstructed?
+(x) No, perché i due vettori sono sulla stessa retta. | La seconda immagine è il doppio della prima e non aggiunge nulla.
+@ No, because the two vectors lie on the same line. | The second image is twice the first and adds nothing.
+( ) Sì, due immagini bastano sempre nel piano. | Bastano quando i due vettori formano una base.
+@ Yes, two images are always enough in the plane. | They are enough when the two vectors form a basis.
+( ) No, perché servono le immagini di $(1,0)$ e $(0,1)$. | Vanno bene le immagini di qualunque base, da cui quelle si ricavano.
+@ No, because we need the images of $(1,0)$ and $(0,1)$. | The images of any basis will do, and those can be derived from them.
+:::
+::: domanda Forma di una matrice ¦ Shape of a matrix
+Un'applicazione lineare porta vettori con cinque componenti in vettori con due. Che dimensioni ha la sua matrice?
+@ A linear map takes vectors with five components to vectors with two. What is the size of its matrix?
+( ) $5\times 2$ | Avrebbe due colonne, cioè le immagini di due soli vettori della base.
+@ $5\times 2$ | It would have two columns, that is the images of only two vectors of the basis.
+(x) $2\times 5$ | Cinque colonne, una per vettore della base di partenza, ciascuna con due componenti.
+@ $2\times 5$ | Five columns, one per vector of the starting basis, each with two components.
+( ) $5\times 5$ | L'uscita avrebbe cinque componenti.
+@ $5\times 5$ | The output would have five components.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Un'applicazione lineare rispetta somme e multipli, e tiene ferma l'origine.
+@ A linear map respects sums and multiples, and keeps the origin still.
+- Le colonne della matrice sono le immagini dei vettori della base.
+@ The columns of the matrix are the images of the vectors of the basis.
+- Conoscere le immagini di una base basta per conoscere tutto.
+@ Knowing the images of a basis is enough to know everything.
+- Rette parallele restano parallele, le aree si moltiplicano per $|\det A|$.
+@ Parallel lines remain parallel, areas are multiplied by $|\det A|$.
+- Una matrice $m\times n$ prende $n$ numeri e ne restituisce $m$.
+@ An $m\times n$ matrix takes $n$ numbers and returns $m$.
+:::
+**Prima di questa lezione**: [Fare una cosa, poi un'altra](unit:matrici-e-determinanti-1) e [Quante direzioni servono](unit:spazi-basi-e-dimensione-1).
+@ **Before this lesson**: [Doing one thing, then another](unit:matrici-e-determinanti-1) and [How many directions are needed](unit:spazi-basi-e-dimensione-1).
+**Dopo questa lezione**: [Nucleo, immagine e ciò che si perde](unit:applicazioni-lineari-2).
+@ **After this lesson**: [Null space, image and what is lost](unit:applicazioni-lineari-2).
+**Per approfondire**: S. Lang, *Algebra lineare*, il capitolo sulle applicazioni lineari; T. Needham, *Visual Complex Analysis*, per lo sguardo geometrico sulle trasformazioni del piano.
+@ **Further reading**: S. Lang, *Linear Algebra*, the chapter on linear maps; T. Needham, *Visual Complex Analysis*, for the geometric view of the transformations of the plane.

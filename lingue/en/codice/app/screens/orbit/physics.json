@@ -1,0 +1,12 @@
+{
+ "NAVE": "SHIP",
+ "INDIETRO": "BACK",
+ "AVANTI": "NEXT",
+ "Dati fisici": "Physical data",
+ "Dati fisici del pianeta": "Physical data of the planet",
+ "Strumenti a bordo: {0} di {1}": "Instruments on board: {0} of {1}",
+ "Apri la nave: strumenti a bordo e da ottenere": "Open the ship: instruments on board and still to be earned",
+ "Pagina precedente dei dati fisici": "Previous page of the physical data",
+ "Pagina successiva dei dati fisici": "Next page of the physical data",
+ " di ": " of "
+}

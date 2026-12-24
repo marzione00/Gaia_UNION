@@ -1,0 +1,158 @@
+# Glossario della frontiera, italiano e inglese
+
+Un termine ha un solo corrispondente in tutte le lezioni. L'inglese segue la grafia britannica (`diagonalisation`, `centre`) e i nomi correnti nei manuali universitari. Chi scrive una lezione parte da qui e aggiunge i termini nuovi nella tabella del loro settore.
+
+Convenzioni comuni: in italiano la virgola decimale (`$1{,}5$`), in inglese il punto; vettori con `\vect{v}`, versori con `\hat{\vect{u}}`, matrici in maiuscolo; `\operatorname{rg}A` per il rango nelle due lingue; `|\psi\rangle` per uno stato quantistico.
+
+## Algebra lineare
+
+| Italiano | Inglese |
+|---|---|
+| sistema lineare, incognita, termine noto | linear system, unknown, constant term |
+| matrice completa | augmented matrix |
+| forma a gradini, forma ridotta | echelon form, reduced form |
+| pivot, gradino | pivot |
+| incognita libera | free unknown |
+| operazioni elementari | elementary operations |
+| sostituzione all'indietro | back substitution |
+| pivoting parziale | partial pivoting |
+| rango | rank |
+| omogeneo associato | associated homogeneous system |
+| prodotto di matrici, trasposta, inversa | matrix product, transpose, inverse |
+| minore, cofattore | minor, cofactor |
+| formula dei lacci | shoelace formula |
+| spazio vettoriale, sottospazio | vector space, subspace |
+| combinazione lineare, spazio generato | linear combination, span |
+| linearmente dipendenti, indipendenti | linearly dependent, independent |
+| base, dimensione, coordinate | basis, dimension, coordinates |
+| spazio colonna, spazio riga | column space, row space |
+| applicazione lineare | linear map |
+| nucleo, immagine | null space, image |
+| iniettiva, suriettiva, biunivoca | injective, surjective, bijective |
+| matrici simili | similar matrices |
+| coordinate omogenee, trasformazione affine | homogeneous coordinates, affine transformation |
+| autovalore, autovettore, autospazio | eigenvalue, eigenvector, eigenspace |
+| polinomio caratteristico | characteristic polynomial |
+| molteplicità algebrica, geometrica | algebraic, geometric multiplicity |
+| prodotto scalare, norma | dot product, norm |
+| proiezione, complemento ortogonale | projection, orthogonal complement |
+| base ortonormale, raddrizzare una base | orthonormal basis, straightening a basis |
+| minimi quadrati, equazioni normali | least squares, normal equations |
+| scarto (fra dato e modello) | residual |
+| scarto dalla media | deviation from the mean |
+| coefficiente di determinazione | coefficient of determination |
+| forma quadratica | quadratic form |
+| definita positiva, semidefinita, indefinita | positive definite, semidefinite, indefinite |
+| decomposizione spettrale | spectral decomposition |
+| matrice di covarianza, componente principale | covariance matrix, principal component |
+| valore singolare, vettore singolare | singular value, singular vector |
+| pseudoinversa | pseudoinverse |
+| numero di condizionamento, mal condizionato | condition number, ill-conditioned |
+| troncare, regolarizzare | truncating, regularising |
+| trasposta coniugata, aggiunta | conjugate transpose, adjoint |
+| hermitiana, unitaria | Hermitian, unitary |
+| prodotto hermitiano, prodotto tensoriale | Hermitian product, tensor product |
+
+## Probabilità
+
+| Italiano | Inglese |
+|---|---|
+| spazio campionario, esito, evento | sample space, outcome, event |
+| probabilità condizionata | conditional probability |
+| probabilità totale | total probability |
+| probabilità a priori, a posteriori | prior, posterior probability |
+| verosimiglianza | likelihood |
+| indipendenti, disgiunti | independent, disjoint |
+| rapporto di verosimiglianza, quota | likelihood ratio, odds |
+| sensibilità, specificità | sensitivity, specificity |
+| falso positivo, falso negativo | false positive, false negative |
+| variabile aleatoria | random variable |
+| funzione di probabilità | probability mass function |
+| densità, funzione di ripartizione | density, cumulative distribution function |
+| valore atteso, varianza, deviazione standard | expected value, variance, standard deviation |
+| legge binomiale, geometrica, di Poisson | binomial, geometric, Poisson distribution |
+| legge uniforme, esponenziale, normale | uniform, exponential, normal distribution |
+| assenza di memoria | memorylessness |
+| legge congiunta, marginale, condizionata | joint, marginal, conditional distribution |
+| covarianza, correlazione | covariance, correlation |
+| valore atteso condizionato | conditional expectation |
+| legge dei grandi numeri | law of large numbers |
+| teorema del limite centrale | central limit theorem |
+| convergenza in probabilità, in legge | convergence in probability, in distribution |
+| disuguaglianza di Chebyshev | Chebyshev's inequality |
+| intervallo di confidenza, errore standard | confidence interval, standard error |
+| correzione di continuità | continuity correction |
+| distorsione | bias |
+| coda pesante | heavy tail |
+| campionamento per importanza | importance sampling |
+| passeggiata aleatoria | random walk |
+| sorpresa | surprise |
+| entropia, entropia incrociata | entropy, cross-entropy |
+| entropia condizionata, della coppia | conditional, joint entropy |
+| informazione mutua | mutual information |
+| divergenza di Kullback-Leibler | Kullback-Leibler divergence |
+| codice prefisso, lunghezza media | prefix code, mean length |
+| codifica aritmetica | arithmetic coding |
+| capacità di un canale | channel capacity |
+| perplessità | perplexity |
+
+## Analisi
+
+| Italiano | Inglese |
+|---|---|
+| estremo superiore, estremo inferiore | supremum, infimum |
+| completezza | completeness |
+| successione, sottosuccessione | sequence, subsequence |
+| limitata, monotona | bounded, monotonic |
+| serie, somma parziale, ridotta | series, partial sum |
+| convergenza assoluta, semplice | absolute, conditional convergence |
+| criterio del confronto, del rapporto, della radice | comparison, ratio, root test |
+| intorno | neighbourhood |
+| continuità uniforme | uniform continuity |
+| derivata, retta tangente | derivative, tangent line |
+| teorema del valor medio | mean value theorem |
+| punto stazionario, di flesso | stationary point, inflection point |
+| concava, convessa | concave, convex |
+| o piccolo, O grande | little-o, big-O |
+| resto (di Taylor) | remainder |
+| primitiva, integrale definito | antiderivative, definite integral |
+| integrale improprio | improper integral |
+| raggio di convergenza | radius of convergence |
+| problema di Cauchy | initial value problem |
+| variabili separabili, fattore integrante | separable, integrating factor |
+| derivata parziale, direzionale | partial, directional derivative |
+| gradiente, matrice hessiana, matrice jacobiana | gradient, Hessian matrix, Jacobian matrix |
+| curva di livello | level curve |
+| moltiplicatore di Lagrange | Lagrange multiplier |
+| punto di sella | saddle point |
+| cambio di variabili | change of variables |
+| ascissa curvilinea | arc length parameter |
+| integrale di linea, flusso | line integral, flux |
+| campo conservativo, potenziale | conservative field, potential |
+| rotore, divergenza | curl, divergence |
+
+## Informatica
+
+| Italiano | Inglese |
+|---|---|
+| ricorsione, caso base | recursion, base case |
+| pila delle chiamate | call stack |
+| automa finito, stato finale | finite automaton, final state |
+| automa deterministico | deterministic automaton |
+| automa non deterministico | non-deterministic automaton |
+| parola, linguaggio | word, language |
+| espressione regolare | regular expression |
+
+## Quantum
+
+| Italiano | Inglese |
+|---|---|
+| stato, ampiezza, fase | state, amplitude, phase |
+| fase relativa, fase globale | relative phase, global phase |
+| sovrapposizione | superposition |
+| porta, circuito, filo | gate, circuit, wire |
+| misura, regola di Born | measurement, Born rule |
+| controllo, bersaglio | control, target |
+| stato separabile, entanglement | product state, entanglement |
+| base computazionale | computational basis |
+| correzione degli errori, sindrome | error correction, syndrome |

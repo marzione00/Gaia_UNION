@@ -1,0 +1,308 @@
+unit: matrici-e-determinanti-2
+titolo: Prodotto, inversa, determinante ¦ Product, inverse, determinant
+sottotitolo: Le regole del calcolo con le matrici e quando si può tornare indietro ¦ The rules of matrix calculation and when we can go back
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Dividere per una matrice ¦ Dividing by a matrix
+Con i numeri l'equazione $5x=20$ si risolve dividendo per $5$. Un sistema lineare ha la stessa faccia, $A\vect{x}=\vect{b}$. Si può «dividere per $A$»? Quali regole dell'algebra dei numeri restano vere per le matrici, e quali cadono?
+@ With numbers the equation $5x=20$ is solved by dividing by $5$. A linear system has the same look, $A\vect{x}=\vect{b}$. Can we “divide by $A$”? Which rules of the algebra of numbers remain true for matrices, and which fall?
+:::
+Dividere per $5$ significa moltiplicare per $\tfrac15$, il numero che moltiplicato per $5$ dà $1$. La domanda diventa quindi se esista una matrice che, moltiplicata per $A$, dia la matrice identica. Con lo zero la divisione è impossibile, e con le matrici l'eccezione si allarga: esistono matrici diverse da zero che nessun'altra può riportare all'identità.
+@ Dividing by $5$ means multiplying by $\tfrac15$, the number that multiplied by $5$ gives $1$. The question thus becomes whether there is a matrix that, multiplied by $A$, gives the identity matrix. With zero division is impossible, and with matrices the exception widens: there are non-zero matrices that no other can bring back to the identity.
+
+# idea
+::: idea Si torna indietro se niente è andato perso ¦ We can go back if nothing has been lost
+L'inversa di una matrice è l'azione che la annulla. Esiste quando punti diversi finiscono in posti diversi, così che dal risultato si possa risalire alla partenza. Se la matrice schiaccia lo spazio su qualcosa di più piccolo, due punti di partenza arrivano nello stesso posto e l'informazione è perduta. Il determinante misura il volume che resta: quando vale zero, tornare è impossibile.
+@ The inverse of a matrix is the action that undoes it. It exists when different points end up in different places, so that from the result we can trace back to the start. If the matrix flattens space onto something smaller, two starting points arrive at the same place and the information is lost. The determinant measures the volume that remains: when it is zero, going back is impossible.
+:::
+Si può pensare a un messaggio in codice. Una sostituzione che assegna a lettere diverse simboli diversi si decifra; una che assegna lo stesso simbolo alla *a* e alla *o* confonde per sempre «casa» e «cosa».
+@ Think of a message in code. A substitution that assigns different symbols to different letters can be deciphered; one that assigns the same symbol to *a* and to *e* confuses “bat” and “bet” forever.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Un codice agisce lettera per lettera. Una matrice mescola tutte le coordinate insieme, e la sua inversa dipende da tutti i suoi elementi.
+@ A code acts letter by letter. A matrix mixes all the coordinates together, and its inverse depends on all its elements.
+- Un codice o si decifra o no. Con numeri misurati esiste una zona intermedia: un determinante quasi nullo ammette l'inversa sulla carta, e nel calcolo ingigantisce ogni errore.
+@ A code can be deciphered or it cannot. With measured numbers there is a middle ground: an almost zero determinant admits an inverse on paper, and in the calculation it magnifies every error.
+
+# esperimento
+::: previsione Quando il quadrato sparisce ¦ When the square disappears
+La matrice $\begin{pmatrix}2&1\\1&d\end{pmatrix}$ ha $d$ variabile. Per quale valore di $d$ il quadrato unitario si riduce a un segmento?
+@ The matrix $\begin{pmatrix}2&1\\1&d\end{pmatrix}$ has a variable $d$. For which value of $d$ does the unit square reduce to a segment?
+( ) $d=0$
+@ $d=0$
+(x) $d=\tfrac12$
+@ $d=\tfrac12$
+( ) $d=2$
+@ $d=2$
+( ) Per nessun valore: basta uno zero in meno.
+@ For no value: one zero fewer is enough.
+>>> esito
+Il determinante è $2d-1$ e si annulla per $d=\tfrac12$. In quel momento le colonne sono $(2,1)$ e $(1,\tfrac12)$: la seconda è metà della prima, e il parallelogramma perde l'area. Per $d>\tfrac12$ la F conserva il verso, per $d<\tfrac12$ si vede allo specchio. Il passaggio da un verso all'altro avviene attraverso l'area nulla.
+@ The determinant is $2d-1$ and it vanishes for $d=\tfrac12$. At that moment the columns are $(2,1)$ and $(1,\tfrac12)$: the second is half the first, and the parallelogram loses its area. For $d>\tfrac12$ the F keeps its sense, for $d<\tfrac12$ it is mirrored. The passage from one sense to the other goes through zero area.
+:::
+::: laboratorio trasformazioni
+{"vista":"griglia","matrice":[[2,1],[1,2]],"esempi":false}
+---
+Abbassa $d$ con il pulsante «−», da $2$ fino a $-1$, e guarda il parallelogramma chiudersi e riaprirsi dall'altra parte. Usa il cursore per rivedere il movimento dall'inizio.
+@ Lower $d$ with the “−” button, from $2$ down to $-1$, and watch the parallelogram close and open again on the other side. Use the slider to see the movement again from the start.
+:::
+Con $d=\tfrac12$ prova a immaginare la strada del ritorno. I punti $(1,0)$ e $(0,2)$ finiscono entrambi in $(2,1)$: chi vede soltanto $(2,1)$ ignora da quale dei due sia arrivato, e da infiniti altri. Il segmento verde contiene tutte le F possibili, sovrapposte. Con $d=0{,}5$ il ritorno è impossibile, con $d=0{,}51$ è possibile e faticoso: in certe direzioni un millimetro di errore sul risultato corrisponde a più di cento millimetri alla partenza.
+@ With $d=\tfrac12$ try to imagine the way back. The points $(1,0)$ and $(0,2)$ both end up in $(2,1)$: whoever sees only $(2,1)$ cannot tell which of the two it came from, or from infinitely many others. The green segment contains all possible Fs, superimposed. With $d=0.5$ the return is impossible, with $d=0.51$ it is possible and laborious: in certain directions one millimetre of error in the result corresponds to more than a hundred millimetres at the start.
+
+# formalismo
+Una matrice con $m$ righe e $n$ colonne si dice $m\times n$. Il prodotto $BA$ è definito quando le colonne di $B$ sono tante quante le righe di $A$; se $B$ è $p\times m$ e $A$ è $m\times n$, il risultato è $p\times n$, con elementi
+@ A matrix with $m$ rows and $n$ columns is called $m\times n$. The product $BA$ is defined when $B$ has as many columns as $A$ has rows; if $B$ is $p\times m$ and $A$ is $m\times n$, the result is $p\times n$, with elements
+$$(BA)_{ij}=\sum_{k=1}^{m}b_{ik}a_{kj}.$$
+| Regola | Numeri | Matrici |
+@ | Rule | Numbers | Matrices |
+|---|---|---|
+| $(CB)A=C(BA)$ | vera | vera |
+@ | $(CB)A=C(BA)$ | true | true |
+| $C(A+B)=CA+CB$ | vera | vera |
+@ | $C(A+B)=CA+CB$ | true | true |
+| $AB=BA$ | vera | in generale falsa |
+@ | $AB=BA$ | true | false in general |
+| se $AB=0$, uno dei due è $0$ | vera | falsa |
+@ | if $AB=0$, one of the two is $0$ | true | false |
+| se $AB=AC$ e $A\neq 0$, allora $B=C$ | vera | falsa, vera se $A$ ha l'inversa |
+@ | if $AB=AC$ and $A\neq 0$, then $B=C$ | true | false, true if $A$ has an inverse |
+La prima riga, l'**associatività**, è la più preziosa: permette di scrivere $CBA$ senza parentesi e di scegliere l'ordine dei conti più comodo.
+@ The first row, **associativity**, is the most precious: it lets us write $CBA$ without brackets and choose the most convenient order of calculation.
+::: definizione Matrice inversa ¦ Inverse matrix
+Una matrice quadrata $A$ è **invertibile** se esiste una matrice $A^{-1}$ con $A^{-1}A=AA^{-1}=I$. Se esiste è unica, e si chiama **inversa** di $A$.
+@ A square matrix $A$ is **invertible** if there is a matrix $A^{-1}$ with $A^{-1}A=AA^{-1}=I$. If it exists it is unique, and it is called the **inverse** of $A$.
+:::
+Per una matrice $2\times 2$ con $ad-bc\neq 0$ l'inversa si scrive subito.
+@ For a $2\times 2$ matrix with $ad-bc\neq 0$ the inverse can be written at once.
+::: lettura L'inversa di una matrice due per due ¦ The inverse of a two by two matrix
+$$\begin{pmatrix}a&b\\c&d\end{pmatrix}^{-1}=\frac{1}{\parte{D}{ad-bc}}\begin{pmatrix}\parte{s}{d}&\parte{m}{-b}\\\parte{m}{-c}&\parte{s}{a}\end{pmatrix}$$
+[D] $ad-bc$ : il determinante: va diverso da zero, perché compare a denominatore
+@ the determinant: it must be different from zero, because it appears in the denominator
+[s] $a,\;d$ : gli elementi della diagonale, che si scambiano di posto
+@ the elements of the diagonal, which swap places
+[m] $b,\;c$ : gli altri due, che restano dove sono e cambiano segno
+@ the other two, which stay where they are and change sign
+:::
+Con l'inversa il sistema $A\vect{x}=\vect{b}$ ha la soluzione unica $\vect{x}=A^{-1}\vect{b}$, per qualunque $\vect{b}$. La domanda iniziale trova qui la sua risposta: si può dividere per $A$ quando $A$ è invertibile, e la divisione va scritta dal lato giusto, a sinistra.
+@ With the inverse the system $A\vect{x}=\vect{b}$ has the unique solution $\vect{x}=A^{-1}\vect{b}$, for any $\vect{b}$. The opening question finds its answer here: we can divide by $A$ when $A$ is invertible, and the division must be written on the correct side, the left.
+Per matrici più grandi serve un determinante che misuri volumi. Lo si definisce attraverso ciò che un volume orientato deve fare quando si cambiano i lati.
+@ For larger matrices we need a determinant that measures volumes. It is defined through what an oriented volume must do when the sides are changed.
+::: definizione Determinante di una matrice $n\times n$ ¦ Determinant of an $n\times n$ matrix
+Il **determinante** è l'unica funzione delle righe di una matrice $n\times n$ con queste tre proprietà: vale $1$ sulla matrice identica; cambia segno quando si scambiano due righe; è lineare in ogni riga, quando le altre restano fisse.
+@ The **determinant** is the only function of the rows of an $n\times n$ matrix with these three properties: it equals $1$ on the identity matrix; it changes sign when two rows are swapped; it is linear in each row, when the others are kept fixed.
+:::
+Dalle tre proprietà discendono tutte le altre. Le più usate dicono come si comporta il determinante sotto le mosse dell'eliminazione.
+@ All the others follow from these three. The most used say how the determinant behaves under the moves of elimination.
+| Che cosa si fa alle righe | Che cosa succede a $\det A$ |
+@ | What is done to the rows | What happens to $\det A$ |
+|---|---|
+| $R_i\leftarrow R_i+kR_j$ | resta uguale |
+@ | $R_i\leftarrow R_i+kR_j$ | it stays the same |
+| $R_i\leftrightarrow R_j$ | cambia segno |
+@ | $R_i\leftrightarrow R_j$ | it changes sign |
+| $R_i\leftarrow kR_i$ | si moltiplica per $k$ |
+@ | $R_i\leftarrow kR_i$ | it is multiplied by $k$ |
+| due righe uguali, o una riga nulla | vale $0$ |
+@ | two equal rows, or a zero row | it equals $0$ |
+| matrice triangolare | è il prodotto degli elementi sulla diagonale |
+@ | triangular matrix | it is the product of the elements on the diagonal |
+::: approfondimento Una formula con tutte le permutazioni ¦ A formula with all the permutations
+Dalle tre proprietà si ricava anche una formula esplicita. Per una matrice $3\times 3$ è una somma di sei prodotti, ciascuno con un elemento per riga e uno per colonna: tre con il segno più e tre con il segno meno, secondo il numero di scambi che servono per rimettere in ordine le colonne. Per $n$ righe gli addendi sono $n!$, uno per ogni permutazione. Con $n=4$ sono $24$, con $n=10$ già più di tre milioni. La formula è utile per ragionare: mostra che il determinante dipende con continuità dagli elementi, e che una matrice di numeri interi ha determinante intero. Per calcolare si usano le mosse sulle righe.
+@ The three properties also yield an explicit formula. For a $3\times 3$ matrix it is a sum of six products, each with one element per row and one per column: three with a plus sign and three with a minus sign, according to the number of swaps needed to put the columns back in order. For $n$ rows the terms are $n!$, one for each permutation. With $n=4$ there are $24$, with $n=10$ already more than three million. The formula is useful for reasoning: it shows that the determinant depends continuously on the elements, and that a matrix of whole numbers has a whole determinant. For calculation the moves on rows are used.
+:::
+::: legge Quando una matrice è invertibile ¦ When a matrix is invertible
+Per una matrice $A$ quadrata $n\times n$ sono equivalenti: $A$ è invertibile; $\det A\neq 0$; $\operatorname{rg}A=n$; il sistema $A\vect{x}=\vect{0}$ ha la sola soluzione nulla.
+@ For a square $n\times n$ matrix $A$ the following are equivalent: $A$ is invertible; $\det A\neq 0$; $\operatorname{rg}A=n$; the system $A\vect{x}=\vect{0}$ has only the zero solution.
+:::
+Valgono inoltre $\det(BA)=\det B\,\det A$ e, per la **trasposta** $A^{\mathsf T}$, che scambia righe e colonne, $\det A^{\mathsf T}=\det A$. Le regole scritte per le righe valgono quindi anche per le colonne.
+@ Moreover $\det(BA)=\det B\,\det A$ and, for the **transpose** $A^{\mathsf T}$, which swaps rows and columns, $\det A^{\mathsf T}=\det A$. The rules written for rows therefore hold for columns too.
+
+# dimostrazione
+**L'inversa è unica.** Se $B$ e $C$ sono entrambe inverse di $A$, allora $B=BI=B(AC)=(BA)C=IC=C$. Il passaggio centrale usa l'associatività. $\square$
+@ **The inverse is unique.** If $B$ and $C$ are both inverses of $A$, then $B=BI=B(AC)=(BA)C=IC=C$. The central step uses associativity. $\square$
+**Due righe uguali danno zero.** Scambiandole la matrice resta la stessa, mentre il determinante cambia segno. Quindi $\det A=-\det A$, cioè $\det A=0$. $\square$
+@ **Two equal rows give zero.** Swapping them leaves the matrix the same, while the determinant changes sign. Hence $\det A=-\det A$, that is $\det A=0$. $\square$
+**Aggiungere un multiplo di un'altra riga conserva il determinante.** Per la linearità nella riga $i$, il determinante della matrice con $R_i+kR_j$ al posto di $R_i$ è $\det A$ più $k$ volte il determinante della matrice che ha $R_j$ sia al posto $i$ sia al posto $j$. Questa ha due righe uguali e vale zero. $\square$
+@ **Adding a multiple of another row preserves the determinant.** By linearity in row $i$, the determinant of the matrix with $R_i+kR_j$ in place of $R_i$ is $\det A$ plus $k$ times the determinant of the matrix that has $R_j$ both in place $i$ and in place $j$. The latter has two equal rows and equals zero. $\square$
+**Invertibile equivale a determinante non nullo.** Portiamo $A$ in forma ridotta $E$ con le operazioni elementari. Ciascuna moltiplica il determinante per un numero diverso da zero, quindi $\det A$ ed $\det E$ sono entrambi nulli oppure entrambi diversi da zero. Se $\operatorname{rg}A=n$ la forma ridotta è $E=I$, e $\det E=1$. Se $\operatorname{rg}A<n$, $E$ ha una riga nulla e $\det E=0$. Quindi $\det A\neq 0$ equivale a $\operatorname{rg}A=n$.
+@ **Invertible is equivalent to non-zero determinant.** Bring $A$ to its reduced form $E$ with elementary operations. Each multiplies the determinant by a non-zero number, so $\det A$ and $\det E$ are both zero or both non-zero. If $\operatorname{rg}A=n$ the reduced form is $E=I$, and $\det E=1$. If $\operatorname{rg}A<n$, $E$ has a zero row and $\det E=0$. Hence $\det A\neq 0$ is equivalent to $\operatorname{rg}A=n$.
+Con $\operatorname{rg}A=n$ ogni sistema $A\vect{x}=\vect{e}_j$ ha una soluzione unica; le $n$ soluzioni, messe in colonna, formano una matrice $B$ con $AB=I$. Anche $BA=I$: infatti $A(BA-I)=(AB)A-A=0$, e ogni colonna di $BA-I$ risolve $A\vect{x}=\vect{0}$, che ha soltanto la soluzione nulla. Viceversa, se $A$ è invertibile, da $A\vect{x}=\vect{0}$ segue $\vect{x}=A^{-1}\vect{0}=\vect{0}$, quindi le incognite libere sono zero e $\operatorname{rg}A=n$. $\square$
+@ With $\operatorname{rg}A=n$ every system $A\vect{x}=\vect{e}_j$ has a unique solution; the $n$ solutions, placed as columns, form a matrix $B$ with $AB=I$. Also $BA=I$: indeed $A(BA-I)=(AB)A-A=0$, and every column of $BA-I$ solves $A\vect{x}=\vect{0}$, which has only the zero solution. Conversely, if $A$ is invertible, from $A\vect{x}=\vect{0}$ follows $\vect{x}=A^{-1}\vect{0}=\vect{0}$, so there are no free unknowns and $\operatorname{rg}A=n$. $\square$
+
+# esempi
+::: esempio Un'inversa e un sistema ¦ An inverse and a system
+Trovare l'inversa di $A=\begin{pmatrix}3&5\\1&2\end{pmatrix}$ e risolvere $A\vect{x}=(1,4)$.
+@ Find the inverse of $A=\begin{pmatrix}3&5\\1&2\end{pmatrix}$ and solve $A\vect{x}=(1,4)$.
+**Il determinante.** $3\cdot 2-5\cdot 1=1$.
+@ **The determinant.** $3\cdot 2-5\cdot 1=1$.
+**L'inversa.** Si scambiano $3$ e $2$, si cambia segno a $5$ e $1$: $A^{-1}=\begin{pmatrix}2&-5\\-1&3\end{pmatrix}$.
+@ **The inverse.** Swap $3$ and $2$, change the sign of $5$ and $1$: $A^{-1}=\begin{pmatrix}2&-5\\-1&3\end{pmatrix}$.
+**La soluzione.** $\vect{x}=A^{-1}(1,4)=(2-20,\;-1+12)=(-18,11)$. Controllo: $-54+55=1$ e $-18+22=4$.
+@ **The solution.** $\vect{x}=A^{-1}(1,4)=(2-20,\;-1+12)=(-18,11)$. Check: $-54+55=1$ and $-18+22=4$.
+:::
+::: esempio Un determinante tre per tre con le mosse ¦ A three by three determinant with moves
+Calcolare $\det\begin{pmatrix}1&2&3\\2&5&8\\1&0&1\end{pmatrix}$.
+@ Calculate $\det\begin{pmatrix}1&2&3\\2&5&8\\1&0&1\end{pmatrix}$.
+**Le mosse.** $R_2\leftarrow R_2-2R_1$ e $R_3\leftarrow R_3-R_1$ conservano il determinante e danno le righe $(0,1,2)$ e $(0,-2,-2)$. Con $R_3\leftarrow R_3+2R_2$ la terza diventa $(0,0,2)$.
+@ **The moves.** $R_2\leftarrow R_2-2R_1$ and $R_3\leftarrow R_3-R_1$ preserve the determinant and give the rows $(0,1,2)$ and $(0,-2,-2)$. With $R_3\leftarrow R_3+2R_2$ the third becomes $(0,0,2)$.
+**La lettura.** La matrice è triangolare, con $1$, $1$, $2$ sulla diagonale: il determinante è $2$. Il solido costruito sulle tre righe ha volume $2$.
+@ **The reading.** The matrix is triangular, with $1$, $1$, $2$ on the diagonal: the determinant is $2$. The solid built on the three rows has volume $2$.
+:::
+::: esempio L'inversa di un prodotto ¦ The inverse of a product
+Se $A$ e $B$ sono invertibili, chi è l'inversa di $BA$?
+@ If $A$ and $B$ are invertible, what is the inverse of $BA$?
+**Il ragionamento.** Chi ha infilato le calze e poi le scarpe si toglie prima le scarpe. Per annullare «prima $A$, poi $B$» si annulla prima $B$: la candidata è $A^{-1}B^{-1}$.
+@ **The reasoning.** Whoever has put on socks and then shoes takes off the shoes first. To undo “first $A$, then $B$” we undo $B$ first: the candidate is $A^{-1}B^{-1}$.
+**La verifica.** $(A^{-1}B^{-1})(BA)=A^{-1}(B^{-1}B)A=A^{-1}IA=I$.
+@ **The verification.** $(A^{-1}B^{-1})(BA)=A^{-1}(B^{-1}B)A=A^{-1}IA=I$.
+:::
+
+::: esempio Una matrice che conta i cammini ¦ A matrix that counts paths
+Tre rifugi sono collegati da sentieri: dal primo si va al secondo e al terzo, dal secondo al terzo, dal terzo al primo. In quanti modi si va da un rifugio a un altro con due tappe esatte?
+@ Three mountain huts are linked by paths: from the first one goes to the second and to the third, from the second to the third, from the third to the first. In how many ways can one go from one hut to another in exactly two stages?
+**La tabella.** Si scrive $1$ nella riga $i$, colonna $j$, quando un sentiero va da $i$ a $j$: $A=\begin{pmatrix}0&1&1\\0&0&1\\1&0&0\end{pmatrix}$.
+@ **The table.** Write $1$ in row $i$, column $j$, when a path goes from $i$ to $j$: $A=\begin{pmatrix}0&1&1\\0&0&1\\1&0&0\end{pmatrix}$.
+**Il quadrato.** L'elemento $(A^2)_{ij}=\sum_k a_{ik}a_{kj}$ aggiunge $1$ per ogni rifugio intermedio $k$ raggiungibile da $i$ e collegato a $j$. È proprio il numero di percorsi in due tappe:
+@ **The square.** The element $(A^2)_{ij}=\sum_k a_{ik}a_{kj}$ adds $1$ for every intermediate hut $k$ that can be reached from $i$ and is linked to $j$. It is exactly the number of two-stage routes:
+$$A^2=\begin{pmatrix}1&0&1\\1&0&0\\0&1&1\end{pmatrix}.$$
+**La lettura.** Dal terzo al secondo c'è un percorso di due tappe, passando dal primo; dal secondo al terzo nessuno. Qui la matrice è una tabella di collegamenti, lontana da ogni idea geometrica, e la stessa regola righe per colonne produce comunque la risposta giusta.
+@ **The reading.** From the third to the second there is one two-stage route, through the first; from the second to the third there is none. Here the matrix is a table of links, far from any geometric idea, and the same row by column rule still produces the right answer.
+:::
+
+# errori
+::: errore Semplificare senza chiedere il permesso ¦ Cancelling without permission
+Da $AB=AC$ si conclude $B=C$ soltanto se $A$ è invertibile, moltiplicando a sinistra per $A^{-1}$. Con $A=\begin{pmatrix}1&0\\0&0\end{pmatrix}$ le matrici $B=\begin{pmatrix}1&1\\2&2\end{pmatrix}$ e $C=\begin{pmatrix}1&1\\5&7\end{pmatrix}$ danno lo stesso prodotto.
+@ From $AB=AC$ we conclude $B=C$ only if $A$ is invertible, multiplying on the left by $A^{-1}$. With $A=\begin{pmatrix}1&0\\0&0\end{pmatrix}$ the matrices $B=\begin{pmatrix}1&1\\2&2\end{pmatrix}$ and $C=\begin{pmatrix}1&1\\5&7\end{pmatrix}$ give the same product.
+:::
+::: errore Sviluppare il quadrato come con i numeri ¦ Expanding the square as with numbers
+$(A+B)^2$ è $A^2+AB+BA+B^2$. I due termini centrali si riuniscono in $2AB$ soltanto quando le matrici si scambiano.
+@ $(A+B)^2$ is $A^2+AB+BA+B^2$. The two middle terms merge into $2AB$ only when the matrices commute.
+:::
+::: errore Portare fuori un fattore una volta sola ¦ Taking out a factor only once
+Moltiplicare per $k$ tutta la matrice significa moltiplicare per $k$ ogni riga. Quindi $\det(kA)=k^n\det A$: per una matrice $3\times 3$ raddoppiata il determinante diventa otto volte più grande, come il volume di un cubo con lo spigolo doppio.
+@ Multiplying the whole matrix by $k$ means multiplying every row by $k$. Hence $\det(kA)=k^n\det A$: for a doubled $3\times 3$ matrix the determinant becomes eight times larger, like the volume of a cube with a doubled edge.
+:::
+
+# esercizi
+::: esercizio Dimensioni compatibili ¦ Compatible sizes [base]
+$A$ è $2\times 3$, $B$ è $3\times 4$, $C$ è $4\times 2$. Quali prodotti di due matrici esistono e quali dimensioni hanno?
+@ $A$ is $2\times 3$, $B$ is $3\times 4$, $C$ is $4\times 2$. Which products of two matrices exist and what are their sizes?
+>>> soluzione
+**La regola.** Le colonne della prima devono essere tante quante le righe della seconda.
+@ **The rule.** The columns of the first must be as many as the rows of the second.
+---
+**I prodotti.** $AB$ è $2\times 4$, $BC$ è $3\times 2$, $CA$ è $4\times 3$.
+@ **The products.** $AB$ is $2\times 4$, $BC$ is $3\times 2$, $CA$ is $4\times 3$.
+---
+**Gli altri.** $BA$, $CB$, $AC$ chiedono numeri uguali dove ce ne sono di diversi: $4$ e $2$, $2$ e $3$, $3$ e $4$.
+@ **The others.** $BA$, $CB$, $AC$ require equal numbers where there are different ones: $4$ and $2$, $2$ and $3$, $3$ and $4$.
+:::
+::: esercizio Invertibile o no ¦ Invertible or not [base]
+Per quali $k$ la matrice $\begin{pmatrix}k&4\\1&k\end{pmatrix}$ è invertibile?
+@ For which $k$ is the matrix $\begin{pmatrix}k&4\\1&k\end{pmatrix}$ invertible?
+>>> soluzione
+**Il determinante.** $k^2-4$.
+@ **The determinant.** $k^2-4$.
+---
+**La condizione.** Si annulla per $k=2$ e $k=-2$. Per ogni altro valore la matrice è invertibile.
+@ **The condition.** It vanishes for $k=2$ and $k=-2$. For every other value the matrix is invertible.
+:::
+::: esercizio Determinanti senza conti ¦ Determinants without calculation [medio]
+Si sa che $\det A=5$, con $A$ di dimensione $3\times 3$. Trova $\det(2A)$, $\det(A^2)$, $\det(A^{-1})$ e il determinante della matrice ottenuta scambiando le prime due righe di $A$.
+@ We know that $\det A=5$, with $A$ of size $3\times 3$. Find $\det(2A)$, $\det(A^2)$, $\det(A^{-1})$ and the determinant of the matrix obtained by swapping the first two rows of $A$.
+>>> soluzione
+**Il doppio.** Tre righe raddoppiate: $2^3\cdot 5=40$.
+@ **The double.** Three doubled rows: $2^3\cdot 5=40$.
+---
+**Il quadrato.** $\det(A\,A)=5\cdot 5=25$.
+@ **The square.** $\det(A\,A)=5\cdot 5=25$.
+---
+**L'inversa.** Da $\det(A^{-1})\det A=\det I=1$ segue $\det(A^{-1})=\tfrac15$.
+@ **The inverse.** From $\det(A^{-1})\det A=\det I=1$ follows $\det(A^{-1})=\tfrac15$.
+---
+**Lo scambio.** Il segno cambia: $-5$.
+@ **The swap.** The sign changes: $-5$.
+:::
+::: esercizio Una matrice che soddisfa un'equazione ¦ A matrix that satisfies an equation [medio]
+La matrice $A$ soddisfa $A^2-3A+I=0$. Mostra che è invertibile e scrivi $A^{-1}$ senza conoscere $A$.
+@ The matrix $A$ satisfies $A^2-3A+I=0$. Show that it is invertible and write $A^{-1}$ without knowing $A$.
+>>> soluzione
+**Isolare l'identità.** $I=3A-A^2=A(3I-A)$.
+@ **Isolating the identity.** $I=3A-A^2=A(3I-A)$.
+---
+**L'inversa.** Anche $(3I-A)A=3A-A^2=I$, quindi $A^{-1}=3I-A$.
+@ **The inverse.** Also $(3I-A)A=3A-A^2=I$, so $A^{-1}=3I-A$.
+---
+**Un esempio.** $\begin{pmatrix}1&1\\1&2\end{pmatrix}$ ha traccia $3$ e determinante $1$, e soddisfa l'equazione. La sua inversa è $\begin{pmatrix}2&-1\\-1&1\end{pmatrix}$, che è proprio $3I-A$.
+@ **An example.** $\begin{pmatrix}1&1\\1&2\end{pmatrix}$ has trace $3$ and determinant $1$, and satisfies the equation. Its inverse is $\begin{pmatrix}2&-1\\-1&1\end{pmatrix}$, which is exactly $3I-A$.
+:::
+::: esercizio Un determinante che ricorda le radici ¦ A determinant that remembers the roots [avanzato]
+Mostra che $\det\begin{pmatrix}1&a&a^2\\1&b&b^2\\1&c&c^2\end{pmatrix}=(b-a)(c-a)(c-b)$.
+@ Show that $\det\begin{pmatrix}1&a&a^2\\1&b&b^2\\1&c&c^2\end{pmatrix}=(b-a)(c-a)(c-b)$.
+>>> soluzione
+**Le mosse.** Togliendo la prima riga dalle altre: $(0,\;b-a,\;b^2-a^2)$ e $(0,\;c-a,\;c^2-a^2)$. Il determinante è lo stesso.
+@ **The moves.** Subtracting the first row from the others: $(0,\;b-a,\;b^2-a^2)$ and $(0,\;c-a,\;c^2-a^2)$. The determinant is the same.
+---
+**I fattori.** Dalla seconda riga si raccoglie $b-a$, dalla terza $c-a$: restano $(0,1,b+a)$ e $(0,1,c+a)$.
+@ **The factors.** From the second row we take out $b-a$, from the third $c-a$: what remains is $(0,1,b+a)$ and $(0,1,c+a)$.
+---
+**L'ultima mossa.** Sottraendo la seconda dalla terza: $(0,0,c-b)$. La matrice è triangolare, con $1$, $1$, $c-b$ sulla diagonale.
+@ **The last move.** Subtracting the second from the third: $(0,0,c-b)$. The matrix is triangular, with $1$, $1$, $c-b$ on the diagonal.
+---
+**Il senso.** Il determinante si annulla quando due dei tre numeri coincidono. È la matrice del sistema che cerca una parabola per tre punti: con ascisse diverse la soluzione è unica, come nella lezione [Reti, reazioni e curve](unit:sistemi-lineari-4#dimostrazione).
+@ **The meaning.** The determinant vanishes when two of the three numbers coincide. It is the matrix of the system that looks for a parabola through three points: with different x-coordinates the solution is unique, as in the lesson [Networks, reactions and curves](unit:sistemi-lineari-4#dimostrazione).
+:::
+
+# domande
+::: domanda Dal lato giusto ¦ On the correct side
+$A$ è invertibile e $AX=B$. Quanto vale $X$?
+@ $A$ is invertible and $AX=B$. What is $X$?
+(x) $A^{-1}B$ | Si moltiplica a sinistra: $A^{-1}AX=X$, e a destra resta $A^{-1}B$.
+@ $A^{-1}B$ | We multiply on the left: $A^{-1}AX=X$, and on the right $A^{-1}B$ remains.
+( ) $BA^{-1}$ | Sarebbe la soluzione di $XA=B$. Moltiplicando a destra, $A$ resta prigioniera a sinistra di $X$.
+@ $BA^{-1}$ | It would be the solution of $XA=B$. Multiplying on the right, $A$ stays trapped to the left of $X$.
+( ) $\dfrac{B}{A}$ | La scrittura è ambigua, perché confonde $A^{-1}B$ con $BA^{-1}$, che di solito sono diverse.
+@ $\dfrac{B}{A}$ | The notation is ambiguous, because it confuses $A^{-1}B$ with $BA^{-1}$, which are usually different.
+:::
+::: domanda Righe proporzionali ¦ Proportional rows
+In una matrice $4\times 4$ la terza riga è il doppio della prima. Che cosa se ne deduce?
+@ In a $4\times 4$ matrix the third row is twice the first. What follows?
+( ) Il determinante vale $2$. | Raccogliendo il $2$ restano due righe uguali, e il determinante è $2\cdot 0$.
+@ The determinant equals $2$. | Taking out the $2$ leaves two equal rows, and the determinant is $2\cdot 0$.
+( ) Il determinante è positivo. | Il segno qui è fuori discussione, perché il valore è zero.
+@ The determinant is positive. | The sign is out of the question here, because the value is zero.
+(x) La matrice è priva di inversa. | Con $R_3\leftarrow R_3-2R_1$ compare una riga nulla: determinante zero e rango minore di $4$.
+@ The matrix has no inverse. | With $R_3\leftarrow R_3-2R_1$ a zero row appears: zero determinant and rank less than $4$.
+:::
+::: domanda Somma e inversa ¦ Sum and inverse
+$A$ e $B$ sono invertibili. Che cosa è vero per $A+B$?
+@ $A$ and $B$ are invertible. What is true of $A+B$?
+( ) È invertibile, con inversa $A^{-1}+B^{-1}$. | Già con i numeri $\tfrac12+\tfrac13$ è diverso da $\tfrac15$.
+@ It is invertible, with inverse $A^{-1}+B^{-1}$. | Even with numbers $\tfrac12+\tfrac13$ is different from $\tfrac15$.
+(x) Può essere priva di inversa. | Con $B=-A$ la somma è la matrice nulla, benché $A$ e $-A$ siano entrambe invertibili.
+@ It may have no inverse. | With $B=-A$ the sum is the zero matrix, although $A$ and $-A$ are both invertible.
+( ) È sempre priva di inversa. | Con $A=B=I$ la somma è $2I$, che ha inversa $\tfrac12I$.
+@ It never has an inverse. | With $A=B=I$ the sum is $2I$, whose inverse is $\tfrac12I$.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Il prodotto è associativo e distributivo; in generale $AB\neq BA$.
+@ The product is associative and distributive; in general $AB\neq BA$.
+- L'inversa annulla l'azione di $A$, ed esiste esattamente quando $\det A\neq 0$.
+@ The inverse undoes the action of $A$, and exists exactly when $\det A\neq 0$.
+- $(BA)^{-1}=A^{-1}B^{-1}$: si annulla per prima l'ultima azione.
+@ $(BA)^{-1}=A^{-1}B^{-1}$: the last action is undone first.
+- Aggiungere a una riga un multiplo di un'altra conserva il determinante, uno scambio gli cambia segno.
+@ Adding to a row a multiple of another preserves the determinant, a swap changes its sign.
+- $\det(kA)=k^n\det A$.
+@ $\det(kA)=k^n\det A$.
+:::
+**Prima di questa lezione**: [Fare una cosa, poi un'altra](unit:matrici-e-determinanti-1) e [Gradini, rango e parametri liberi](unit:sistemi-lineari-2).
+@ **Before this lesson**: [Doing one thing, then another](unit:matrici-e-determinanti-1) and [Steps, rank and free parameters](unit:sistemi-lineari-2).
+**Dopo questa lezione**: [Calcolare un determinante e un'inversa](unit:matrici-e-determinanti-3), con i procedimenti e il loro costo.
+@ **After this lesson**: [Calculating a determinant and an inverse](unit:matrici-e-determinanti-3), with the procedures and their cost.
+**Per approfondire**: S. Lang, *Algebra lineare*, il capitolo sui determinanti; S. Axler, *Linear Algebra Done Right*, per un punto di vista che li introduce alla fine.
+@ **Further reading**: S. Lang, *Linear Algebra*, the chapter on determinants; S. Axler, *Linear Algebra Done Right*, for a point of view that introduces them at the end.

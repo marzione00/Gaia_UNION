@@ -1,0 +1,293 @@
+unit: spazi-basi-e-dimensione-2
+titolo: Spazi vettoriali, basi, dimensione ¦ Vector spaces, bases, dimension
+sottotitolo: Le regole comuni a frecce, polinomi, segnali e tabelle ¦ The rules shared by arrows, polynomials, signals and tables
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Che cosa hanno in comune una freccia e un polinomio ¦ What an arrow and a polynomial have in common
+Due frecce si sommano mettendole in fila. Due polinomi si sommano raccogliendo i termini simili. Due suoni si sommano quando due strumenti suonano insieme. Sono oggetti lontanissimi, e per ciascuno si può chiedere quanti ingredienti servano a costruirli tutti. Conviene risolvere il problema tre volte, oppure una volta sola?
+@ Two arrows are added by placing them one after the other. Two polynomials are added by collecting like terms. Two sounds are added when two instruments play together. They are very distant objects, and for each we can ask how many ingredients are needed to build them all. Is it better to solve the problem three times, or only once?
+:::
+La matematica sceglie la seconda strada. Isola le poche regole che la somma e il prodotto per un numero rispettano in tutti e tre i casi, e ragiona soltanto con quelle. Ogni teorema dimostrato così vale per le frecce, per i polinomi, per i suoni, e per oggetti che nessuno ha ancora immaginato. Il prezzo è un linguaggio più astratto, che gli esempi rendono familiare.
+@ Mathematics chooses the second road. It isolates the few rules that addition and multiplication by a number obey in all three cases, and reasons with those alone. Every theorem proved in this way holds for arrows, for polynomials, for sounds, and for objects that nobody has yet imagined. The price is a more abstract language, which examples make familiar.
+
+# idea
+::: idea Contano le operazioni, conta poco la natura degli oggetti ¦ Operations matter, the nature of the objects matters little
+Uno spazio vettoriale è un insieme in cui si possono fare combinazioni lineari senza mai uscirne, con le regole dell'algebra che ci si aspetta. Una base è un gruppo di elementi con cui ogni altro si scrive in un modo e uno solo. Scelta una base, ogni oggetto diventa una lista di numeri, e i calcoli tornano a essere quelli già noti.
+@ A vector space is a set in which linear combinations can be made without ever leaving it, with the rules of algebra we expect. A basis is a group of elements with which every other can be written in one way and only one. Once a basis is chosen, every object becomes a list of numbers, and the calculations are again the ones we already know.
+:::
+Succede lo stesso con gli scacchi: i pezzi possono essere di legno, di vetro, oppure punti luminosi su uno schermo. La partita dipende dalle mosse permesse, e chi conosce le mosse sa giocare con qualunque scacchiera.
+@ The same happens with chess: the pieces can be made of wood, of glass, or be dots of light on a screen. The game depends on the allowed moves, and whoever knows the moves can play on any board.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Le regole degli scacchi sono una convenzione. Quelle di uno spazio vettoriale sono scelte perché somme e multipli si comportano davvero così in moltissime situazioni.
+@ The rules of chess are a convention. Those of a vector space are chosen because sums and multiples really behave like this in very many situations.
+- I pezzi degli scacchi sono in numero finito, con i vettori si lavora in insiemi infiniti. A renderli maneggevoli è la base, che spesso contiene pochi elementi.
+@ The chess pieces are finite in number, with vectors we work in infinite sets. What makes them manageable is the basis, which often contains few elements.
+
+# esperimento
+::: previsione Quanti numeri per descrivere una parabola ¦ How many numbers to describe a parabola
+I polinomi di grado al massimo $2$ formano uno spazio. Quanti numeri servono per individuarne uno, e quale gruppo di polinomi è una base?
+@ The polynomials of degree at most $2$ form a space. How many numbers are needed to identify one, and which group of polynomials is a basis?
+( ) Due numeri, il massimo grado e il coefficiente davanti; base $x,\;x^2$.
+@ Two numbers, the highest degree and the leading coefficient; basis $x,\;x^2$.
+(x) Tre numeri; per esempio $1,\;x-1,\;(x-1)^2$ è una base.
+@ Three numbers; for example $1,\;x-1,\;(x-1)^2$ is a basis.
+( ) Tre numeri, e l'unica base è $1,\;x,\;x^2$.
+@ Three numbers, and the only basis is $1,\;x,\;x^2$.
+( ) Infiniti numeri, uno per ogni valore di $x$.
+@ Infinitely many numbers, one for each value of $x$.
+>>> esito
+Un polinomio $a+bx+cx^2$ è individuato dai tre coefficienti. La base più comoda è $1,x,x^2$, e ce ne sono infinite altre. Con $1,\,x-1,\,(x-1)^2$ i coefficienti sono il valore, la pendenza e metà della curvatura nel punto $x=1$: una descrizione più utile, se interessa quel punto.
+@ A polynomial $a+bx+cx^2$ is identified by its three coefficients. The most convenient basis is $1,x,x^2$, and there are infinitely many others. With $1,\,x-1,\,(x-1)^2$ the coefficients are the value, the slope and half the curvature at the point $x=1$: a more useful description, if that point is of interest.
+:::
+::: laboratorio gauss
+{"matrice":[[1,-1,1,3],[0,1,-2,4],[0,0,1,1]],"termini":true}
+---
+Il laboratorio converte $3+4x+x^2$ nella base $1,\,x-1,\,(x-1)^2$. Le prime tre colonne contengono i tre elementi della nuova base, l'ultima il polinomio, tutti scritti rispetto a $1,x,x^2$. Riduci e leggi le tre coordinate.
+@ The laboratory converts $3+4x+x^2$ to the basis $1,\,x-1,\,(x-1)^2$. The first three columns contain the three elements of the new basis, the last the polynomial, all written with respect to $1,x,x^2$. Reduce and read the three coordinates.
+:::
+Si trova $8,\,6,\,1$, cioè $3+4x+x^2=8+6(x-1)+(x-1)^2$. Lo si controlla in due modi. Sviluppando: $8+6x-6+x^2-2x+1=3+4x+x^2$. Oppure con le derivate: per $x=1$ il valore è $1+4+3=8$ e la pendenza $2\cdot 1+4=6$. La matrice ha lavorato su polinomi senza sapere che cosa fossero, perché le bastavano le coordinate.
+@ We find $8,\,6,\,1$, that is $3+4x+x^2=8+6(x-1)+(x-1)^2$. It can be checked in two ways. By expanding: $8+6x-6+x^2-2x+1=3+4x+x^2$. Or with derivatives: at $x=1$ the value is $1+4+3=8$ and the slope $2\cdot 1+4=6$. The matrix worked on polynomials without knowing what they were, because the coordinates were all it needed.
+
+# formalismo
+::: definizione Spazio vettoriale ¦ Vector space
+Uno **spazio vettoriale** reale è un insieme $V$ con una somma e un prodotto per i numeri reali, i cui risultati restano in $V$, tali che: la somma è commutativa e associativa, ha un elemento nullo $\vect{0}$ e ogni $\vect{v}$ ha un opposto $-\vect{v}$; inoltre $1\vect{v}=\vect{v}$, $a(b\vect{v})=(ab)\vect{v}$, $a(\vect{v}+\vect{w})=a\vect{v}+a\vect{w}$, $(a+b)\vect{v}=a\vect{v}+b\vect{v}$.
+@ A real **vector space** is a set $V$ with an addition and a multiplication by real numbers, whose results stay in $V$, such that: addition is commutative and associative, has a zero element $\vect{0}$ and every $\vect{v}$ has an opposite $-\vect{v}$; moreover $1\vect{v}=\vect{v}$, $a(b\vect{v})=(ab)\vect{v}$, $a(\vect{v}+\vect{w})=a\vect{v}+a\vect{w}$, $(a+b)\vect{v}=a\vect{v}+b\vect{v}$.
+:::
+Sono esempi $\mathbb{R}^n$, i polinomi $\mathcal{P}_n$ di grado al massimo $n$, le matrici $m\times n$, le successioni, le funzioni definite su un intervallo.
+@ Examples are $\mathbb{R}^n$, the polynomials $\mathcal{P}_n$ of degree at most $n$, the $m\times n$ matrices, sequences, functions defined on an interval.
+::: definizione Sottospazio ¦ Subspace
+Un sottoinsieme $U$ di $V$ è un **sottospazio** se contiene $\vect{0}$ e se, presi due suoi elementi $\vect{u},\vect{w}$ e un numero $c$, contiene anche $\vect{u}+\vect{w}$ e $c\,\vect{u}$.
+@ A subset $U$ of $V$ is a **subspace** if it contains $\vect{0}$ and if, given two of its elements $\vect{u},\vect{w}$ and a number $c$, it also contains $\vect{u}+\vect{w}$ and $c\,\vect{u}$.
+:::
+Un sottospazio è a sua volta uno spazio vettoriale. Le rette e i piani di $\mathbb{R}^3$ lo sono quando passano per l'origine; le soluzioni di un sistema omogeneo lo sono sempre.
+@ A subspace is itself a vector space. Lines and planes of $\mathbb{R}^3$ are subspaces when they pass through the origin; the solutions of a homogeneous system always are.
+::: definizione Base e dimensione ¦ Basis and dimension
+Una **base** di $V$ è un gruppo ordinato di vettori indipendenti che genera $V$. Se $V$ ha una base con $n$ elementi, $n$ si chiama **dimensione** di $V$ e si scrive $\dim V=n$. Lo spazio che contiene soltanto $\vect{0}$ ha dimensione $0$.
+@ A **basis** of $V$ is an ordered group of independent vectors that generates $V$. If $V$ has a basis with $n$ elements, $n$ is called the **dimension** of $V$ and is written $\dim V=n$. The space that contains only $\vect{0}$ has dimension $0$.
+:::
+Perché la definizione di dimensione abbia senso, tutte le basi devono avere lo stesso numero di elementi. È la legge centrale della lezione.
+@ For the definition of dimension to make sense, all bases must have the same number of elements. This is the central law of the lesson.
+::: legge Tutte le basi hanno lo stesso numero di elementi ¦ All bases have the same number of elements
+Se $V$ è generato da $n$ vettori, ogni gruppo di più di $n$ vettori di $V$ è dipendente. Di conseguenza due basi di $V$ hanno lo stesso numero di elementi.
+@ If $V$ is generated by $n$ vectors, every group of more than $n$ vectors of $V$ is dependent. Consequently two bases of $V$ have the same number of elements.
+:::
+::: lettura Un oggetto e la sua lista di coordinate ¦ An object and its list of coordinates
+{{fig:coordinate}}
+---
+$$\parte{v}{\vect{v}}=\parte{c}{c_1}\parte{b}{\vect{b}_1}+\parte{c}{c_2}\parte{b}{\vect{b}_2}+\dots+\parte{c}{c_n}\parte{b}{\vect{b}_n}\quad\longleftrightarrow\quad\parte{c}{(c_1,c_2,\dots,c_n)}$$
+[v] $\vect{v}$ : l'oggetto: una freccia, un polinomio, un segnale
+@ the object: an arrow, a polynomial, a signal
+[b] $\vect{b}_i$ : gli elementi della base, scelti una volta per tutte
+@ the elements of the basis, chosen once and for all
+[c] $c_i$ : le coordinate, uniche: con esse si calcola come in $\mathbb{R}^n$
+@ the coordinates, which are unique: with them we calculate as in $\mathbb{R}^n$
+:::
+| Spazio | Una base | Dimensione |
+@ | Space | A basis | Dimension |
+|---|---|---|
+| $\mathbb{R}^n$ | $\vect{e}_1,\dots,\vect{e}_n$ | $n$ |
+| $\mathcal{P}_n$ | $1,x,\dots,x^n$ | $n+1$ |
+| matrici $m\times n$ | un $1$ in un posto e $0$ altrove | $mn$ |
+@ | $m\times n$ matrices | a $1$ in one place and $0$ elsewhere | $mn$ |
+| soluzioni di $A\vect{x}=\vect{0}$, $n$ incognite | una soluzione per ogni incognita libera | $n-\operatorname{rg}A$ |
+@ | solutions of $A\vect{x}=\vect{0}$, $n$ unknowns | one solution for each free unknown | $n-\operatorname{rg}A$ |
+| tutti i polinomi | $1,x,x^2,\dots$ | infinita |
+@ | all polynomials | $1,x,x^2,\dots$ | infinite |
+Quando si conosce la dimensione $n$, metà del lavoro è già fatta: $n$ vettori indipendenti generano per forza tutto lo spazio, e $n$ vettori che generano lo spazio sono per forza indipendenti. Basta quindi controllare una delle due proprietà.
+@ When we know the dimension $n$, half of the work is already done: $n$ independent vectors necessarily generate the whole space, and $n$ vectors that generate the space are necessarily independent. It is therefore enough to check one of the two properties.
+
+::: approfondimento Altri numeri al posto dei reali ¦ Other numbers in place of the reals
+Nella definizione i coefficienti sono numeri reali, e in nessun passaggio conta davvero che lo siano: serve soltanto poter sommare, moltiplicare e dividere per numeri diversi da zero. Si possono quindi usare i numeri complessi, come fa la meccanica quantistica, oppure un'aritmetica con due soli numeri, $0$ e $1$, in cui $1+1=0$. In questo secondo caso i vettori sono parole di bit, la somma è la differenza bit per bit, e uno spazio di dimensione $k$ contiene esattamente $2^k$ elementi. Basi, dimensione e teoremi restano quelli di questa lezione. I codici che correggono gli errori di trasmissione nascono così.
+@ In the definition the coefficients are real numbers, and at no step does it really matter that they are: all we need is to be able to add, multiply and divide by non-zero numbers. We can therefore use complex numbers, as quantum mechanics does, or an arithmetic with only two numbers, $0$ and $1$, in which $1+1=0$. In this second case the vectors are words of bits, addition is the difference bit by bit, and a space of dimension $k$ contains exactly $2^k$ elements. Bases, dimension and theorems remain those of this lesson. This is how the codes that correct transmission errors are born.
+:::
+
+# dimostrazione
+**Più di $n$ vettori sono dipendenti.** Siano $\vect{g}_1,\dots,\vect{g}_n$ i generatori e $\vect{v}_1,\dots,\vect{v}_m$ dei vettori di $V$ con $m>n$. Ogni $\vect{v}_j$ si scrive $\vect{v}_j=\sum_{i}a_{ij}\vect{g}_i$, per certi numeri $a_{ij}$. Cerchiamo coefficienti $x_1,\dots,x_m$ per cui $\sum_j x_j\vect{v}_j=\vect{0}$. Sostituendo,
+@ **More than $n$ vectors are dependent.** Let $\vect{g}_1,\dots,\vect{g}_n$ be the generators and $\vect{v}_1,\dots,\vect{v}_m$ vectors of $V$ with $m>n$. Every $\vect{v}_j$ is written $\vect{v}_j=\sum_{i}a_{ij}\vect{g}_i$, for certain numbers $a_{ij}$. We look for coefficients $x_1,\dots,x_m$ such that $\sum_j x_j\vect{v}_j=\vect{0}$. Substituting,
+$$\sum_j x_j\vect{v}_j=\sum_i\Bigl(\sum_j a_{ij}x_j\Bigr)\vect{g}_i.$$
+Basta che ogni parentesi sia zero. È un sistema omogeneo con $n$ equazioni e $m>n$ incognite: i pivot sono al massimo $n$, quindi almeno un'incognita è libera e il sistema ha soluzioni diverse da quella nulla. Una di queste dà la combinazione cercata. $\square$
+@ It is enough for each bracket to be zero. This is a homogeneous system with $n$ equations and $m>n$ unknowns: there are at most $n$ pivots, so at least one unknown is free and the system has solutions other than the zero one. One of these gives the combination sought. $\square$
+**Due basi hanno lo stesso numero di elementi.** Siano $B$ e $C$ due basi, con $n$ ed $m$ elementi. $B$ genera e $C$ è indipendente, quindi $m\le n$. Scambiando i ruoli, $n\le m$. Dunque $m=n$. $\square$
+@ **Two bases have the same number of elements.** Let $B$ and $C$ be two bases, with $n$ and $m$ elements. $B$ generates and $C$ is independent, so $m\le n$. Swapping the roles, $n\le m$. Hence $m=n$. $\square$
+**In dimensione $n$, $n$ vettori indipendenti sono una base.** Se non generassero $V$, esisterebbe un vettore fuori dal loro spazio generato, e aggiungendolo si avrebbero $n+1$ vettori indipendenti. Ma $V$ è generato da $n$ vettori, e la prima parte lo vieta. $\square$
+@ **In dimension $n$, $n$ independent vectors are a basis.** If they did not generate $V$, there would be a vector outside their span, and adding it we would have $n+1$ independent vectors. But $V$ is generated by $n$ vectors, and the first part forbids it. $\square$
+
+# esempi
+::: esempio Sottospazi e insiemi che non lo sono ¦ Subspaces and sets that are not
+Quali di questi insiemi di $\mathbb{R}^2$ sono sottospazi: la retta $y=2x$, la retta $y=2x+1$, il primo quadrante?
+@ Which of these subsets of $\mathbb{R}^2$ are subspaces: the line $y=2x$, the line $y=2x+1$, the first quadrant?
+**La retta per l'origine.** Sommando $(a,2a)$ e $(b,2b)$ si ha $(a+b,\,2(a+b))$, ancora sulla retta; i multipli anche. È un sottospazio di dimensione $1$.
+@ **The line through the origin.** Adding $(a,2a)$ and $(b,2b)$ we get $(a+b,\,2(a+b))$, still on the line; the multiples too. It is a subspace of dimension $1$.
+**La retta spostata.** Le manca $\vect{0}$, quindi si scarta subito.
+@ **The shifted line.** It lacks $\vect{0}$, so it is discarded at once.
+**Il quadrante.** Contiene $\vect{0}$ e le somme, e però $-1\cdot(1,1)=(-1,-1)$ ne esce. Basta una combinazione che scappa per dire di no.
+@ **The quadrant.** It contains $\vect{0}$ and the sums, yet $-1\cdot(1,1)=(-1,-1)$ leaves it. One combination that escapes is enough to say no.
+:::
+::: esempio I polinomi che si annullano in un punto ¦ The polynomials that vanish at a point
+Trovare una base dei polinomi $p$ di $\mathcal{P}_2$ con $p(2)=0$.
+@ Find a basis of the polynomials $p$ of $\mathcal{P}_2$ with $p(2)=0$.
+**È un sottospazio.** Se $p(2)=0$ e $q(2)=0$, anche $(p+q)(2)=0$ e $(cp)(2)=0$.
+@ **It is a subspace.** If $p(2)=0$ and $q(2)=0$, then also $(p+q)(2)=0$ and $(cp)(2)=0$.
+**La condizione.** Con $p=a+bx+cx^2$ si chiede $a+2b+4c=0$: un'equazione in tre incognite, quindi due parametri liberi. Con $b=1,c=0$ si trova $x-2$; con $b=0,c=1$ si trova $x^2-4$.
+@ **The condition.** With $p=a+bx+cx^2$ we require $a+2b+4c=0$: one equation in three unknowns, hence two free parameters. With $b=1,c=0$ we find $x-2$; with $b=0,c=1$ we find $x^2-4$.
+**Il risultato.** La dimensione è $2$, una meno di $\mathcal{P}_2$: ogni condizione lineare indipendente toglie una dimensione.
+@ **The result.** The dimension is $2$, one less than $\mathcal{P}_2$: every independent linear condition removes one dimension.
+:::
+::: esempio Le matrici simmetriche ¦ The symmetric matrices
+Una matrice $2\times 2$ è **simmetrica** se coincide con la sua trasposta, cioè $\begin{pmatrix}a&b\\b&d\end{pmatrix}$. Che dimensione hanno?
+@ A $2\times 2$ matrix is **symmetric** if it coincides with its transpose, that is $\begin{pmatrix}a&b\\b&d\end{pmatrix}$. What is their dimension?
+**La scomposizione.** $a\begin{pmatrix}1&0\\0&0\end{pmatrix}+b\begin{pmatrix}0&1\\1&0\end{pmatrix}+d\begin{pmatrix}0&0\\0&1\end{pmatrix}$, con coefficienti liberi: dimensione $3$.
+@ **The decomposition.** $a\begin{pmatrix}1&0\\0&0\end{pmatrix}+b\begin{pmatrix}0&1\\1&0\end{pmatrix}+d\begin{pmatrix}0&0\\0&1\end{pmatrix}$, with free coefficients: dimension $3$.
+**In generale.** Per matrici $n\times n$ si scelgono la diagonale e la parte sopra: $n+\tfrac{n(n-1)}{2}=\tfrac{n(n+1)}{2}$ numeri.
+@ **In general.** For $n\times n$ matrices we choose the diagonal and the part above: $n+\tfrac{n(n-1)}{2}=\tfrac{n(n+1)}{2}$ numbers.
+:::
+
+::: esempio Tre suoni e uno di troppo ¦ Three sounds and one too many
+Le funzioni $1$, $\cos 2t$ e $\sin^2 t$ sono indipendenti?
+@ Are the functions $1$, $\cos 2t$ and $\sin^2 t$ independent?
+**Il sospetto.** Tre grafici diversi fanno pensare a tre ingredienti. La trigonometria ricorda però che $\cos 2t=1-2\sin^2 t$.
+@ **The suspicion.** Three different graphs suggest three ingredients. Trigonometry reminds us, however, that $\cos 2t=1-2\sin^2 t$.
+**La relazione.** $1\cdot 1-1\cdot\cos 2t-2\cdot\sin^2 t=0$ per ogni $t$. È una combinazione nulla con coefficienti diversi da zero: le tre funzioni sono dipendenti, e generano uno spazio di dimensione $2$.
+@ **The relation.** $1\cdot 1-1\cdot\cos 2t-2\cdot\sin^2 t=0$ for every $t$. It is a zero combination with non-zero coefficients: the three functions are dependent, and generate a space of dimension $2$.
+**Attenzione al «per ogni».** Fra funzioni, essere uguale a zero significa esserlo per tutti i valori di $t$. Le funzioni $t$ e $t^2$ coincidono per $t=1$, e sono indipendenti lo stesso.
+@ **Beware of “for every”.** Among functions, being equal to zero means being zero for all values of $t$. The functions $t$ and $t^2$ coincide at $t=1$, and are independent all the same.
+:::
+
+# errori
+::: errore Confondere un sottospazio con un sottoinsieme qualsiasi ¦ Confusing a subspace with any subset
+Un cerchio, un segmento, una parabola sono sottoinsiemi del piano, e le loro combinazioni ne escono. Un sottospazio è chiuso rispetto a somme e multipli, e per questo è dritto e passa per l'origine.
+@ A circle, a segment, a parabola are subsets of the plane, and their combinations leave them. A subspace is closed under sums and multiples, which is why it is straight and passes through the origin.
+:::
+::: errore Confondere la dimensione con il numero di componenti ¦ Confusing the dimension with the number of components
+Un piano per l'origine in $\mathbb{R}^3$ ha dimensione $2$, benché i suoi vettori abbiano tre componenti. La dimensione conta i parametri liberi.
+@ A plane through the origin in $\mathbb{R}^3$ has dimension $2$, although its vectors have three components. The dimension counts the free parameters.
+:::
+::: errore Credere che la base sia unica ¦ Believing that the basis is unique
+Unico è il numero degli elementi. Le basi sono infinite, e scegliere quella adatta è spesso il passo decisivo: gli autovettori, le funzioni seno e coseno, le basi ortonormali sono tutte scelte di questo tipo.
+@ What is unique is the number of elements. There are infinitely many bases, and choosing the right one is often the decisive step: eigenvectors, sine and cosine functions, orthonormal bases are all choices of this kind.
+:::
+
+# esercizi
+::: esercizio Sottospazio o no ¦ Subspace or not [base]
+Quali insiemi di $\mathbb{R}^3$ sono sottospazi: $x+y+z=0$; $x+y+z=1$; $xy=0$?
+@ Which subsets of $\mathbb{R}^3$ are subspaces: $x+y+z=0$; $x+y+z=1$; $xy=0$?
+>>> soluzione
+**Il primo.** Sì: è l'insieme delle soluzioni di un'equazione omogenea, un piano per l'origine.
+@ **The first.** Yes: it is the set of solutions of a homogeneous equation, a plane through the origin.
+---
+**Il secondo.** No: gli manca il vettore nullo.
+@ **The second.** No: it lacks the zero vector.
+---
+**Il terzo.** No: contiene $(1,0,0)$ e $(0,1,0)$, e la somma $(1,1,0)$ ha $xy=1$.
+@ **The third.** No: it contains $(1,0,0)$ and $(0,1,0)$, and the sum $(1,1,0)$ has $xy=1$.
+:::
+::: esercizio Contare le dimensioni ¦ Counting dimensions [base]
+Trova la dimensione delle matrici $3\times 3$ diagonali, di quelle triangolari superiori e di quelle simmetriche.
+@ Find the dimension of the diagonal $3\times 3$ matrices, of the upper triangular ones and of the symmetric ones.
+>>> soluzione
+**Diagonali.** Tre numeri liberi: $3$.
+@ **Diagonal.** Three free numbers: $3$.
+---
+**Triangolari superiori.** Diagonale e parte sopra: $3+3=6$.
+@ **Upper triangular.** Diagonal and part above: $3+3=6$.
+---
+**Simmetriche.** Scelta la parte triangolare superiore, il resto è obbligato: ancora $6$.
+@ **Symmetric.** Once the upper triangular part is chosen, the rest is forced: $6$ again.
+:::
+::: esercizio Una base di un piano ¦ A basis of a plane [medio]
+Trova una base del piano $2x-y+3z=0$ e le coordinate di $(1,5,1)$ rispetto a essa.
+@ Find a basis of the plane $2x-y+3z=0$ and the coordinates of $(1,5,1)$ with respect to it.
+>>> soluzione
+**I parametri.** Da $y=2x+3z$: $(x,\,2x+3z,\,z)=x(1,2,0)+z(0,3,1)$.
+@ **The parameters.** From $y=2x+3z$: $(x,\,2x+3z,\,z)=x(1,2,0)+z(0,3,1)$.
+---
+**La base.** $(1,2,0)$ e $(0,3,1)$ sono indipendenti e generano il piano.
+@ **The basis.** $(1,2,0)$ and $(0,3,1)$ are independent and generate the plane.
+---
+**Le coordinate.** $(1,5,1)$ appartiene al piano, perché $2-5+3=0$. Con $x=1$ e $z=1$: $(1,2,0)+(0,3,1)=(1,5,1)$, coordinate $(1,1)$.
+@ **The coordinates.** $(1,5,1)$ belongs to the plane, because $2-5+3=0$. With $x=1$ and $z=1$: $(1,2,0)+(0,3,1)=(1,5,1)$, coordinates $(1,1)$.
+:::
+::: esercizio Tre polinomi ¦ Three polynomials [medio]
+I polinomi $1+x$, $x+x^2$, $1+x^2$ sono una base di $\mathcal{P}_2$? Scrivi $1$ come loro combinazione.
+@ Are the polynomials $1+x$, $x+x^2$, $1+x^2$ a basis of $\mathcal{P}_2$? Write $1$ as a combination of them.
+>>> soluzione
+**Il determinante delle coordinate.** $\begin{pmatrix}1&0&1\\1&1&0\\0&1&1\end{pmatrix}$ ha determinante $1(1-0)-0+1(1-0)=2$: le colonne sono indipendenti.
+@ **The determinant of the coordinates.** $\begin{pmatrix}1&0&1\\1&1&0\\0&1&1\end{pmatrix}$ has determinant $1(1-0)-0+1(1-0)=2$: the columns are independent.
+---
+**La base.** Tre elementi indipendenti in uno spazio di dimensione $3$: è una base.
+@ **The basis.** Three independent elements in a space of dimension $3$: it is a basis.
+---
+**La combinazione.** $\tfrac12(1+x)-\tfrac12(x+x^2)+\tfrac12(1+x^2)=1$.
+@ **The combination.** $\tfrac12(1+x)-\tfrac12(x+x^2)+\tfrac12(1+x^2)=1$.
+:::
+::: esercizio Due piani che si incontrano ¦ Two planes that meet [avanzato]
+$U$ e $W$ sono sottospazi di $\mathbb{R}^3$, entrambi di dimensione $2$. Dimostra che hanno in comune almeno una retta.
+@ $U$ and $W$ are subspaces of $\mathbb{R}^3$, both of dimension $2$. Prove that they share at least a line.
+>>> soluzione
+**I vettori.** Sia $\vect{u}_1,\vect{u}_2$ una base di $U$ e $\vect{w}_1,\vect{w}_2$ una base di $W$. Sono quattro vettori di $\mathbb{R}^3$, quindi dipendenti.
+@ **The vectors.** Let $\vect{u}_1,\vect{u}_2$ be a basis of $U$ and $\vect{w}_1,\vect{w}_2$ a basis of $W$. They are four vectors of $\mathbb{R}^3$, hence dependent.
+---
+**La relazione.** Esistono numeri, qualcuno diverso da zero, con $a_1\vect{u}_1+a_2\vect{u}_2+b_1\vect{w}_1+b_2\vect{w}_2=\vect{0}$.
+@ **The relation.** There are numbers, some different from zero, with $a_1\vect{u}_1+a_2\vect{u}_2+b_1\vect{w}_1+b_2\vect{w}_2=\vect{0}$.
+---
+**Il vettore comune.** $\vect{v}=a_1\vect{u}_1+a_2\vect{u}_2=-(b_1\vect{w}_1+b_2\vect{w}_2)$ sta in $U$ e in $W$.
+@ **The common vector.** $\vect{v}=a_1\vect{u}_1+a_2\vect{u}_2=-(b_1\vect{w}_1+b_2\vect{w}_2)$ lies in $U$ and in $W$.
+---
+**È diverso da zero.** Se fosse nullo, l'indipendenza delle due basi darebbe $a_1=a_2=b_1=b_2=0$, contro la scelta. Tutti i multipli di $\vect{v}$ formano la retta comune.
+@ **It is not zero.** If it were zero, the independence of the two bases would give $a_1=a_2=b_1=b_2=0$, against the choice. All the multiples of $\vect{v}$ form the common line.
+:::
+
+# domande
+::: domanda Una scorciatoia ¦ A shortcut
+In uno spazio di dimensione $5$ si trovano cinque vettori indipendenti. Che cosa resta da controllare perché siano una base?
+@ In a space of dimension $5$ we find five independent vectors. What is left to check for them to be a basis?
+( ) Che generino lo spazio. | È già garantito: se un vettore restasse fuori, aggiungendolo si avrebbero sei vettori indipendenti.
+@ That they generate the space. | It is already guaranteed: if a vector were left out, adding it we would have six independent vectors.
+( ) Che siano perpendicolari. | Una base può avere angoli qualsiasi.
+@ That they are perpendicular. | A basis can have any angles.
+(x) Niente. | Il numero giusto e l'indipendenza bastano insieme.
+@ Nothing. | The right number and independence are enough together.
+:::
+::: domanda Polinomi di grado esatto ¦ Polynomials of exact degree
+I polinomi di grado esattamente $2$ formano uno spazio vettoriale?
+@ Do the polynomials of degree exactly $2$ form a vector space?
+(x) No, perché $x^2+(1-x^2)=1$ ha grado $0$. | La somma di due elementi esce dall'insieme, che inoltre è privo del polinomio nullo.
+@ No, because $x^2+(1-x^2)=1$ has degree $0$. | The sum of two elements leaves the set, which moreover lacks the zero polynomial.
+( ) Sì, di dimensione $3$. | Ha dimensione $3$ lo spazio dei polinomi di grado al massimo $2$.
+@ Yes, of dimension $3$. | The space of polynomials of degree at most $2$ has dimension $3$.
+( ) Sì, di dimensione $1$, con base $x^2$. | I multipli di $x^2$ formano uno spazio, e però $x^2+x$ ha grado $2$ e ne resta fuori.
+@ Yes, of dimension $1$, with basis $x^2$. | The multiples of $x^2$ form a space, yet $x^2+x$ has degree $2$ and is left out.
+:::
+::: domanda Condizioni e dimensione ¦ Conditions and dimension
+In $\mathcal{P}_3$ si considerano i polinomi con $p(0)=0$ e $p(1)=0$. Che dimensione ha questo sottospazio?
+@ In $\mathcal{P}_3$ consider the polynomials with $p(0)=0$ and $p(1)=0$. What is the dimension of this subspace?
+( ) $1$ | Lo spazio di partenza ha dimensione $4$, una in più del grado.
+@ $1$ | The starting space has dimension $4$, one more than the degree.
+(x) $2$ | Due condizioni indipendenti tolgono due dimensioni a $4$. Una base è $x(x-1)$, $x^2(x-1)$.
+@ $2$ | Two independent conditions remove two dimensions from $4$. A basis is $x(x-1)$, $x^2(x-1)$.
+( ) $3$ | Una sola condizione lascerebbe dimensione $3$; qui sono due.
+@ $3$ | A single condition would leave dimension $3$; here there are two.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Uno spazio vettoriale è un insieme chiuso rispetto alle combinazioni lineari, con le regole consuete.
+@ A vector space is a set closed under linear combinations, with the usual rules.
+- Una base genera tutto ed è fatta di vettori indipendenti; ogni oggetto diventa la lista delle sue coordinate.
+@ A basis generates everything and is made of independent vectors; every object becomes the list of its coordinates.
+- Tutte le basi di uno spazio hanno lo stesso numero di elementi, la dimensione.
+@ All the bases of a space have the same number of elements, the dimension.
+- In dimensione $n$, $n$ vettori indipendenti sono già una base.
+@ In dimension $n$, $n$ independent vectors are already a basis.
+- Ogni condizione lineare indipendente abbassa la dimensione di uno.
+@ Every independent linear condition lowers the dimension by one.
+:::
+**Prima di questa lezione**: [Quante direzioni servono](unit:spazi-basi-e-dimensione-1).
+@ **Before this lesson**: [How many directions are needed](unit:spazi-basi-e-dimensione-1).
+**Dopo questa lezione**: [Trovare una base e cambiarla](unit:spazi-basi-e-dimensione-3), con i procedimenti per ogni caso.
+@ **After this lesson**: [Finding a basis and changing it](unit:spazi-basi-e-dimensione-3), with the procedures for each case.
+**Per approfondire**: S. Axler, *Linear Algebra Done Right*, i primi due capitoli; P. Halmos, *Finite-Dimensional Vector Spaces*.
+@ **Further reading**: S. Axler, *Linear Algebra Done Right*, the first two chapters; P. Halmos, *Finite-Dimensional Vector Spaces*.

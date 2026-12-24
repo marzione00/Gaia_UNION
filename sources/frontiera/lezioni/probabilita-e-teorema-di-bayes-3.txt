@@ -1,0 +1,294 @@
+unit: probabilita-e-teorema-di-bayes-3
+titolo: Alberi, tabelle, rapporti ¦ Trees, tables, ratios
+sottotitolo: Tre modi di scrivere lo stesso conto, e uno che si fa a mente ¦ Three ways of writing the same calculation, and one that can be done in the head
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Tre porte e un conduttore ¦ Three doors and a host
+In un gioco a premi ci sono tre porte: dietro una c'è un'automobile, dietro le altre una capra. Il concorrente ne sceglie una. Il conduttore, che sa dov'è l'automobile, apre una delle altre due e mostra una capra; poi offre la possibilità di cambiare porta. Conviene accettare?
+@ In a game show there are three doors: behind one there is a car, behind the others a goat. The contestant chooses one. The host, who knows where the car is, opens one of the other two and shows a goat; then offers the chance to change door. Is it worth accepting?
+:::
+Quando il quesito uscì su una rivista americana, nel 1990, arrivarono migliaia di lettere di protesta contro la risposta corretta, alcune firmate da matematici. Il ragionamento a parole scivola con facilità. Un metodo ordinato lo rende sicuro: si elencano le ipotesi, si scrive quanto ciascuna rende probabile ciò che è accaduto, si moltiplica, si confronta. La lezione propone tre forme di questo metodo e indica quando usare ognuna.
+@ When the question appeared in an American magazine, in 1990, thousands of letters of protest arrived against the correct answer, some signed by mathematicians. Reasoning in words slips easily. An orderly method makes it safe: we list the hypotheses, write how probable each makes what has happened, multiply, compare. The lesson proposes three forms of this method and says when to use each.
+
+# idea
+::: idea Un indizio è un moltiplicatore ¦ A clue is a multiplier
+Invece di chiederci quanto è probabile un'ipotesi, chiediamoci quanto è più probabile di un'altra. Un indizio cambia questo rapporto in un modo semplicissimo: lo moltiplica. Se un fatto è dieci volte più atteso quando l'ipotesi è vera che quando è falsa, il rapporto cresce di dieci volte, da qualunque valore parta.
+@ Instead of asking how probable a hypothesis is, let us ask how much more probable it is than another. A clue changes this ratio in a very simple way: it multiplies it. If a fact is ten times more expected when the hypothesis is true than when it is false, the ratio grows ten times, whatever value it starts from.
+:::
+Una bilancia a due piatti funziona così. Ogni indizio aggiunge un peso da una parte o dall'altra, e il suo peso è lo stesso con i piatti vuoti o già carichi. Alla fine si guarda da quale parte pende e di quanto.
+@ A balance with two pans works like this. Every clue adds a weight on one side or the other, and its weight is the same with the pans empty or already loaded. At the end we look at which way it tilts and by how much.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Sulla bilancia i pesi si sommano, e i rapporti si moltiplicano. Con i logaritmi le due operazioni diventano la stessa.
+@ On the balance weights add, and ratios multiply. With logarithms the two operations become the same.
+- Due pesi uguali valgono il doppio di uno. Due indizi che nascono dalla stessa causa valgono poco più di uno solo, e la regola del prodotto richiede che siano indipendenti in ciascuna ipotesi.
+@ Two equal weights are worth twice one. Two clues born of the same cause are worth little more than a single one, and the product rule requires them to be independent under each hypothesis.
+
+# esperimento
+::: previsione Cambiare porta ¦ Changing door
+Il concorrente ha scelto la porta 1, il conduttore ha aperto la 3. Con quale probabilità l'automobile è dietro la porta 2?
+@ The contestant chose door 1, the host opened door 3. With what probability is the car behind door 2?
+( ) $\tfrac12$: restano due porte.
+@ $\tfrac12$: two doors remain.
+( ) $\tfrac13$, come all'inizio.
+@ $\tfrac13$, as at the beginning.
+(x) $\tfrac23$.
+@ $\tfrac23$.
+( ) Dipende da quanti concorrenti hanno già giocato.
+@ It depends on how many contestants have already played.
+>>> esito
+Se l'automobile è dietro la 1, il conduttore può aprire la 2 o la 3, e apre la 3 metà delle volte. Se è dietro la 2, è costretto ad aprire la 3. Il fatto osservato è due volte più atteso nella seconda ipotesi, quindi la porta 2 è due volte più probabile della 1: $\tfrac23$ contro $\tfrac13$.
+@ If the car is behind 1, the host can open 2 or 3, and opens 3 half the time. If it is behind 2, he is forced to open 3. The observed fact is twice as expected under the second hypothesis, so door 2 is twice as probable as door 1: $\tfrac23$ against $\tfrac13$.
+:::
+::: laboratorio bayes
+{"storia":"allarme","prima":2,"vero":98,"falso":3}
+---
+Un impianto ha un guasto in due giorni su cento. L'allarme suona in novantotto guasti su cento e in tre giorni normali su cento. Prima di leggere la risposta, calcola a mente: il rapporto di partenza è $2:98$, l'indizio moltiplica per $\tfrac{98}{3}$.
+@ A plant has a fault on two days in a hundred. The alarm sounds in ninety-eight faults in a hundred and on three normal days in a hundred. Before reading the answer, calculate in your head: the starting ratio is $2:98$, the clue multiplies by $\tfrac{98}{3}$.
+:::
+Il rapporto finale è $2\cdot 98:98\cdot 3$, cioè $2:3$, e la probabilità $\tfrac{2}{2+3}=40\%$. Il laboratorio conferma. Un secondo allarme indipendente moltiplicherebbe ancora per $\tfrac{98}{3}$: $196:9$, circa il $95{,}6\%$. Con i rapporti ogni passo è una moltiplicazione, e il ritorno alla probabilità si fa una volta sola, alla fine.
+@ The final ratio is $2\cdot 98:98\cdot 3$, that is $2:3$, and the probability $\tfrac{2}{2+3}=40\%$. The laboratory confirms it. A second independent alarm would multiply again by $\tfrac{98}{3}$: $196:9$, about $95.6\%$. With ratios every step is a multiplication, and the return to probability is made only once, at the end.
+
+# formalismo
+::: definizione Quota e rapporto di verosimiglianza ¦ Odds and likelihood ratio
+La **quota** di un'ipotesi $H$ è $\dfrac{P(H)}{P(H^c)}$. Il **rapporto di verosimiglianza** di un fatto $E$ è $\Lambda=\dfrac{P(E\mid H)}{P(E\mid H^c)}$.
+@ The **odds** of a hypothesis $H$ are $\dfrac{P(H)}{P(H^c)}$. The **likelihood ratio** of a fact $E$ is $\Lambda=\dfrac{P(E\mid H)}{P(E\mid H^c)}$.
+:::
+Dalla quota $q$ si torna alla probabilità con $\tfrac{q}{1+q}$: a $3:1$ corrisponde $\tfrac34$, a $1:4$ corrisponde $\tfrac15$.
+@ From the odds $q$ we return to the probability with $\tfrac{q}{1+q}$: $3:1$ corresponds to $\tfrac34$, $1:4$ to $\tfrac15$.
+::: legge Bayes con le quote ¦ Bayes with odds
+$\dfrac{P(H\mid E)}{P(H^c\mid E)}=\dfrac{P(H)}{P(H^c)}\cdot\dfrac{P(E\mid H)}{P(E\mid H^c)}$. Se $E_1,\dots,E_n$ sono indipendenti sia dato $H$ sia dato $H^c$, i loro rapporti si moltiplicano.
+@ $\dfrac{P(H\mid E)}{P(H^c\mid E)}=\dfrac{P(H)}{P(H^c)}\cdot\dfrac{P(E\mid H)}{P(E\mid H^c)}$. If $E_1,\dots,E_n$ are independent both given $H$ and given $H^c$, their ratios multiply.
+:::
+::: lettura L'albero delle tre porte ¦ The tree of the three doors
+{{fig:porte}}
+---
+$$P(2\mid \text{⟦apre¦opens⟧\ 3})=\frac{\parte{p}{\frac13}\cdot\parte{v}{1}}{\parte{p}{\frac13}\cdot\parte{m}{\frac12}+\parte{p}{\frac13}\cdot\parte{v}{1}+\frac13\cdot 0}=\frac23$$
+[p] $\tfrac13$ : la fiducia in ogni porta prima che il conduttore si muova
+@ the confidence in each door before the host moves
+[m] $\tfrac12$ : l'automobile è dietro la porta scelta, e il conduttore apre a caso una delle altre
+@ the car is behind the chosen door, and the host opens one of the others at random
+[v] $1$ : l'automobile è dietro la 2, e la 3 è la sola porta che può aprire
+@ the car is behind 2, and 3 is the only door he can open
+:::
+| Forma | Quando conviene | Come si legge il risultato |
+@ | Form | When it suits | How to read the result |
+|---|---|---|
+| tabella di mille casi | per spiegare a qualcuno | una colonna, quota di casi giusti |
+@ | table of a thousand cases | to explain to someone | one column, share of right cases |
+| albero | esperimenti a tappe, più ipotesi | un ramo diviso la somma dei rami compatibili |
+@ | tree | experiments in stages, several hypotheses | one branch divided by the sum of the compatible branches |
+| quote | due ipotesi, molti indizi | un prodotto, poi $\tfrac{q}{1+q}$ |
+@ | odds | two hypotheses, many clues | a product, then $\tfrac{q}{1+q}$ |
+Il procedimento è sempre lo stesso.
+@ The procedure is always the same.
+1. Elencare ipotesi disgiunte che coprano tutti i casi.
+@ List disjoint hypotheses that cover all the cases.
+2. Assegnare a ciascuna la fiducia di partenza.
+@ Assign to each its starting confidence.
+3. Scrivere quanto ognuna rende probabile esattamente il fatto osservato.
+@ Write how probable each makes exactly the observed fact.
+4. Moltiplicare, e dividere per la somma.
+@ Multiply, and divide by the sum.
+::: approfondimento Il ban di Turing ¦ Turing's ban
+Durante la seconda guerra mondiale, a Bletchley Park, Alan Turing e I. J. Good dovevano decidere quali ipotesi sulla macchina cifrante meritassero ore di calcolo. Misuravano ogni indizio con il logaritmo in base dieci del rapporto di verosimiglianza e chiamavano *ban* l'unità; un decimo di ban era circa il più piccolo peso che la mente avverte. Gli indizi diventavano punti da sommare su un foglio, e l'ipotesi si dava per buona superata una soglia fissata in anticipo. Lo stesso schema, con altri nomi, guida oggi le prove cliniche che si possono interrompere prima del termine e il controllo di qualità nelle fabbriche.
+@ During the Second World War, at Bletchley Park, Alan Turing and I. J. Good had to decide which hypotheses about the cipher machine deserved hours of computation. They measured every clue with the base ten logarithm of the likelihood ratio and called the unit a *ban*; a tenth of a ban was about the smallest weight that the mind perceives. The clues became points to be added on a sheet, and the hypothesis was accepted once a threshold fixed in advance had been passed. The same scheme, under other names, today guides clinical trials that can be stopped early and quality control in factories.
+:::
+
+# dimostrazione
+**La formula.** Per il teorema di Bayes $P(H\mid E)=\tfrac{P(E\mid H)P(H)}{P(E)}$ e $P(H^c\mid E)=\tfrac{P(E\mid H^c)P(H^c)}{P(E)}$. Dividendo la prima per la seconda $P(E)$ si semplifica: è questo il vantaggio delle quote. $\square$
+@ **The formula.** By Bayes' theorem $P(H\mid E)=\tfrac{P(E\mid H)P(H)}{P(E)}$ and $P(H^c\mid E)=\tfrac{P(E\mid H^c)P(H^c)}{P(E)}$. Dividing the first by the second, $P(E)$ cancels: this is the advantage of odds. $\square$
+**Più indizi.** Se $E_1$ ed $E_2$ sono indipendenti dato $H$, $P(E_1\cap E_2\mid H)=P(E_1\mid H)P(E_2\mid H)$, e lo stesso vale dato $H^c$. Il rapporto dei prodotti è il prodotto dei rapporti. $\square$
+@ **Several clues.** If $E_1$ and $E_2$ are independent given $H$, $P(E_1\cap E_2\mid H)=P(E_1\mid H)P(E_2\mid H)$, and the same holds given $H^c$. The ratio of the products is the product of the ratios. $\square$
+**L'ordine è indifferente.** Aggiornare con $E_1$ e poi con $E_2$, oppure con tutti e due insieme, porta alla stessa quota, perché il prodotto è commutativo. Chi arriva tardi e legge gli indizi in un altro ordine giunge alla stessa conclusione. $\square$
+@ **The order does not matter.** Updating with $E_1$ and then with $E_2$, or with both together, leads to the same odds, because the product is commutative. Someone who arrives late and reads the clues in another order reaches the same conclusion. $\square$
+
+# esempi
+::: esempio Un conduttore distratto ¦ An absent-minded host
+Nella variante il conduttore ha dimenticato dov'è l'automobile e apre a caso una delle altre due porte. Appare una capra. Conviene cambiare?
+@ In the variant the host has forgotten where the car is and opens one of the other two doors at random. A goat appears. Is it worth changing?
+**Il fatto osservato.** «Ha aperto la 3 e c'era una capra.» Se l'automobile è dietro la 1: apre la 3 con probabilità $\tfrac12$, e trova una capra. Se è dietro la 2: ancora $\tfrac12$. Se è dietro la 3: impossibile.
+@ **The observed fact.** “He opened 3 and there was a goat.” If the car is behind 1: he opens 3 with probability $\tfrac12$, and finds a goat. If it is behind 2: again $\tfrac12$. If it is behind 3: impossible.
+**Il confronto.** Le porte 1 e 2 rendono il fatto ugualmente probabile: $\tfrac12$ e $\tfrac12$. Cambiare è indifferente.
+@ **The comparison.** Doors 1 and 2 make the fact equally probable: $\tfrac12$ and $\tfrac12$. Changing makes no difference.
+**La lezione.** La stessa capra dietro la stessa porta porta informazioni diverse secondo la regola che l'ha mostrata. Al terzo passo del metodo va scritto il fatto completo, compreso il modo in cui è stato ottenuto.
+@ **The lesson.** The same goat behind the same door carries different information according to the rule that showed it. In the third step of the method we must write the complete fact, including the way it was obtained.
+:::
+::: esempio Tre monete possibili ¦ Three possible coins
+Una moneta è equa con probabilità $0{,}9$, a due teste con probabilità $0{,}05$, truccata in modo da dare testa otto volte su dieci con probabilità $0{,}05$. Tre lanci danno tre teste. Quanto vale ora ogni ipotesi?
+@ A coin is fair with probability $0.9$, two-headed with probability $0.05$, biased so as to give heads eight times out of ten with probability $0.05$. Three tosses give three heads. What is each hypothesis worth now?
+**I prodotti.** Equa: $0{,}9\cdot 0{,}125=0{,}1125$. Due teste: $0{,}05\cdot 1=0{,}05$. Truccata: $0{,}05\cdot 0{,}512=0{,}0256$.
+@ **The products.** Fair: $0.9\cdot 0.125=0.1125$. Two-headed: $0.05\cdot 1=0.05$. Biased: $0.05\cdot 0.512=0.0256$.
+**La somma.** $0{,}1881$. Le probabilità diventano circa $0{,}598$, $0{,}266$, $0{,}136$.
+@ **The sum.** $0.1881$. The probabilities become about $0.598$, $0.266$, $0.136$.
+**La lettura.** Tre teste bastano a portare i sospetti dal $10\%$ al $40\%$, e lasciano la moneta equa in testa.
+@ **The reading.** Three heads are enough to take the suspicions from $10\%$ to $40\%$, and leave the fair coin in the lead.
+:::
+::: esempio L'indizio che manca ¦ The clue that is missing
+Un guasto si può trovare nel modulo A con probabilità $0{,}6$, nel modulo B con probabilità $0{,}4$. Un controllo di A lo scopre, se c'è, otto volte su dieci. Il controllo dà esito negativo. Dove conviene cercare adesso?
+@ A fault can be in module A with probability $0.6$, in module B with probability $0.4$. A check of A discovers it, if it is there, eight times out of ten. The check is negative. Where should we look now?
+**Le quote.** Partenza $6:4$. L'esito negativo ha probabilità $0{,}2$ se il guasto è in A e $1$ se è in B: il rapporto è $0{,}2$.
+@ **The odds.** Start $6:4$. The negative result has probability $0.2$ if the fault is in A and $1$ if it is in B: the ratio is $0.2$.
+**Il prodotto.** $6\cdot 0{,}2:4=1{,}2:4=3:10$, cioè $\tfrac{3}{13}\approx 23\%$ per A e $77\%$ per B.
+@ **The product.** $6\cdot 0.2:4=1.2:4=3:10$, that is $\tfrac{3}{13}\approx 23\%$ for A and $77\%$ for B.
+**La lettura.** Anche il silenzio è un indizio. Con lo stesso metodo si sono cercati relitti sul fondo del mare: ogni zona esplorata a vuoto perde fiducia in proporzione alla qualità della ricerca.
+@ **The reading.** Silence too is a clue. Wrecks on the sea bed have been sought with the same method: every zone explored in vain loses confidence in proportion to the quality of the search.
+:::
+Il programma applica i quattro passi alle tre monete, un lancio alla volta.
+@ The program applies the four steps to the three coins, one toss at a time.
+```python Aggiornare tre ipotesi ¦ Updating three hypotheses
+⟦ipotesi¦hypotheses⟧ = {"⟦equa¦fair⟧": 0.5, "⟦due teste¦two-headed⟧": 1.0, "⟦truccata¦biased⟧": 0.8}
+⟦fiducia¦confidence⟧ = {"⟦equa¦fair⟧": 0.9, "⟦due teste¦two-headed⟧": 0.05, "⟦truccata¦biased⟧": 0.05}
+
+for ⟦lancio¦toss⟧ in "⟦TTTTTC¦HHHHHT⟧":
+    for h, p in ⟦ipotesi¦hypotheses⟧.items():                  # ⟦quanto h rende probabile il lancio¦how probable h makes the toss⟧
+        ⟦fiducia¦confidence⟧[h] *= p if ⟦lancio¦toss⟧ == "⟦T¦H⟧" else 1 - p
+    ⟦totale¦total⟧ = sum(⟦fiducia¦confidence⟧.values())
+    for h in ⟦fiducia¦confidence⟧:
+        ⟦fiducia¦confidence⟧[h] /= ⟦totale¦total⟧
+    print(⟦lancio¦toss⟧, "  ".join(f"{h} {v:.3f}" for h, v in ⟦fiducia¦confidence⟧.items()))
+>>> uscita
+⟦T equa 0.833  due teste 0.093  truccata 0.074¦H fair 0.833  two-headed 0.093  biased 0.074⟧
+⟦T equa 0.733  due teste 0.163  truccata 0.104¦H fair 0.733  two-headed 0.163  biased 0.104⟧
+⟦T equa 0.598  due teste 0.266  truccata 0.136¦H fair 0.598  two-headed 0.266  biased 0.136⟧
+⟦T equa 0.444  due teste 0.395  truccata 0.162¦H fair 0.444  two-headed 0.395  biased 0.162⟧
+⟦T equa 0.298  due teste 0.529  truccata 0.173¦H fair 0.298  two-headed 0.529  biased 0.173⟧
+⟦C equa 0.811  due teste 0.000  truccata 0.189¦T fair 0.811  two-headed 0.000  biased 0.189⟧
+```
+Dopo cinque teste la moneta a due teste è la più probabile. Una sola croce la esclude per sempre: la sua verosimiglianza è zero, e nessun lancio successivo può ridarle fiducia.
+@ After five heads the two-headed coin is the most probable. A single tail rules it out for ever: its likelihood is zero, and no later toss can give it confidence back.
+
+# errori
+::: errore Descrivere il fatto in modo incompleto ¦ Describing the fact incompletely
+«Dietro la 3 c'è una capra» e «il conduttore, sapendo tutto, ha aperto la 3» sono fatti diversi, con verosimiglianze diverse. Il metodo restituisce la risposta alla domanda che gli si è scritta.
+@ “Behind 3 there is a goat” and “the host, knowing everything, opened 3” are different facts, with different likelihoods. The method returns the answer to the question that was written into it.
+:::
+::: errore Partire da zero o da uno ¦ Starting from zero or one
+Una fiducia iniziale pari a zero resta zero qualunque cosa accada, e una pari a uno resta uno. Chi vuole imparare dai dati lascia sempre un piccolo margine alle ipotesi scomode.
+@ An initial confidence of zero stays zero whatever happens, and one of one stays one. Whoever wants to learn from the data always leaves a small margin to the inconvenient hypotheses.
+:::
+::: errore Sommare le quote ¦ Adding odds
+Due indizi da $10$ e da $5$ danno un fattore $50$. A sommarsi sono i logaritmi dei rapporti, oppure i ban di Turing.
+@ Two clues worth $10$ and $5$ give a factor of $50$. What adds is the logarithms of the ratios, or Turing's bans.
+:::
+
+# esercizi
+::: esercizio Andata e ritorno ¦ There and back [base]
+Scrivi come quote le probabilità $0{,}2$ e $0{,}9$. Scrivi come probabilità le quote $3:1$ e $1:99$.
+@ Write the probabilities $0.2$ and $0.9$ as odds. Write the odds $3:1$ and $1:99$ as probabilities.
+>>> soluzione
+**In quote.** $0{,}2:0{,}8=1:4$ e $0{,}9:0{,}1=9:1$.
+@ **As odds.** $0.2:0.8=1:4$ and $0.9:0.1=9:1$.
+---
+**In probabilità.** $\tfrac34=0{,}75$ e $\tfrac1{100}=0{,}01$.
+@ **As probabilities.** $\tfrac34=0.75$ and $\tfrac1{100}=0.01$.
+:::
+::: esercizio Un indizio da dieci ¦ A clue worth ten [base]
+Un'ipotesi ha probabilità $1\%$. Arriva un indizio dieci volte più atteso se è vera. Quanto vale dopo? E se fosse partita dal $50\%$?
+@ A hypothesis has probability $1\%$. A clue arrives that is ten times more expected if it is true. What is it worth afterwards? And if it had started from $50\%$?
+>>> soluzione
+**Da uno su cento.** $1:99$ diventa $10:99$, cioè $\tfrac{10}{109}\approx 9{,}2\%$.
+@ **From one in a hundred.** $1:99$ becomes $10:99$, that is $\tfrac{10}{109}\approx 9.2\%$.
+---
+**Da un mezzo.** $1:1$ diventa $10:1$, cioè $\tfrac{10}{11}\approx 90{,}9\%$.
+@ **From one half.** $1:1$ becomes $10:1$, that is $\tfrac{10}{11}\approx 90.9\%$.
+---
+**Il confronto.** Lo stesso indizio, la stessa moltiplicazione, conclusioni opposte.
+@ **The comparison.** The same clue, the same multiplication, opposite conclusions.
+:::
+::: esercizio I due rapporti di un esame ¦ The two ratios of a test [medio]
+Un esame riconosce $95$ malati su cento e dà esito negativo in $90$ sani su cento. Calcola il rapporto di verosimiglianza del positivo e del negativo, e usali per una persona con probabilità iniziale $30\%$.
+@ A test recognises $95$ ill people in a hundred and is negative for $90$ healthy ones in a hundred. Calculate the likelihood ratio of the positive and of the negative, and use them for a person with initial probability $30\%$.
+>>> soluzione
+**I rapporti.** Positivo: $\tfrac{0{,}95}{0{,}10}=9{,}5$. Negativo: $\tfrac{0{,}05}{0{,}90}\approx 0{,}056$.
+@ **The ratios.** Positive: $\tfrac{0.95}{0.10}=9.5$. Negative: $\tfrac{0.05}{0.90}\approx 0.056$.
+---
+**Dopo un positivo.** $3\cdot 9{,}5:7=28{,}5:7$, cioè $\tfrac{28{,}5}{35{,}5}\approx 80\%$.
+@ **After a positive.** $3\cdot 9.5:7=28.5:7$, that is $\tfrac{28.5}{35.5}\approx 80\%$.
+---
+**Dopo un negativo.** $\tfrac{3}{18}:7=1:42$, cioè $\tfrac1{43}\approx 2{,}3\%$.
+@ **After a negative.** $\tfrac{3}{18}:7=1:42$, that is $\tfrac1{43}\approx 2.3\%$.
+:::
+::: esercizio Quattro porte ¦ Four doors [medio]
+Le porte sono quattro. Il concorrente sceglie la 1, il conduttore informato apre una capra fra le altre tre. Con quale probabilità vince chi resta, e chi passa a una delle due porte ancora chiuse?
+@ There are four doors. The contestant chooses 1, the informed host opens a goat among the other three. With what probability does one win by staying, and by moving to one of the two doors still closed?
+>>> soluzione
+**Il fatto.** Il conduttore apre la 4. Se l'automobile è dietro la 1 sceglie fra tre porte: $\tfrac13$. Se è dietro la 2 sceglie fra due, la 3 e la 4: $\tfrac12$. Lo stesso per la 3.
+@ **The fact.** The host opens 4. If the car is behind 1 he chooses among three doors: $\tfrac13$. If it is behind 2 he chooses between two, 3 and 4: $\tfrac12$. The same for 3.
+---
+**I pesi.** $\tfrac13:\tfrac12:\tfrac12=2:3:3$.
+@ **The weights.** $\tfrac13:\tfrac12:\tfrac12=2:3:3$.
+---
+**La risposta.** Restare: $\tfrac28=\tfrac14$. Cambiare, scegliendo una delle due: $\tfrac38$.
+@ **The answer.** Staying: $\tfrac28=\tfrac14$. Changing, choosing one of the two: $\tfrac38$.
+:::
+::: esercizio Quanti indizi servono ¦ How many clues are needed [avanzato]
+Un'ipotesi parte da una quota di $1:1000$. Ogni indizio, indipendente dagli altri, vale $5$ se è favorevole. Quanti ne servono, tutti favorevoli, per superare $100:1$? Quanti decimi di ban porta ciascuno?
+@ A hypothesis starts from odds of $1:1000$. Every clue, independent of the others, is worth $5$ if favourable. How many are needed, all favourable, to exceed $100:1$? How many tenths of a ban does each bring?
+>>> soluzione
+**La condizione.** $\tfrac{5^n}{1000}>100$, cioè $5^n>10^5$.
+@ **The condition.** $\tfrac{5^n}{1000}>100$, that is $5^n>10^5$.
+---
+**Il numero.** $n>\tfrac{5}{\log_{10}5}\approx\tfrac{5}{0{,}699}\approx 7{,}15$: ne servono $8$.
+@ **The number.** $n>\tfrac{5}{\log_{10}5}\approx\tfrac{5}{0.699}\approx 7.15$: we need $8$.
+---
+**In ban.** Ogni indizio porta circa $7$ decimi di ban, e la distanza da coprire è di $5$ ban, cioè $50$ decimi.
+@ **In bans.** Each clue brings about $7$ tenths of a ban, and the distance to cover is $5$ bans, that is $50$ tenths.
+---
+**Il controllo.** $5^7=78\,125$ si ferma sotto $100\,000$; $5^8=390\,625$ lo supera.
+@ **The check.** $5^7=78\,125$ stops below $100\,000$; $5^8=390\,625$ exceeds it.
+:::
+
+# domande
+::: domanda Un indizio inutile ¦ A useless clue
+Un fatto ha rapporto di verosimiglianza $1$. Che cosa accade alla fiducia nell'ipotesi?
+@ A fact has a likelihood ratio of $1$. What happens to the confidence in the hypothesis?
+( ) Diventa $50\%$. | Una quota moltiplicata per uno resta la stessa, qualunque fosse.
+@ It becomes $50\%$. | Odds multiplied by one stay the same, whatever they were.
+(x) Resta com'era. | Il fatto è ugualmente atteso nei due casi e tace sulla differenza.
+@ It stays as it was. | The fact is equally expected in the two cases and says nothing about the difference.
+( ) Diventa certa. | Per la certezza servirebbe un fatto impossibile se l'ipotesi è falsa, con rapporto infinito.
+@ It becomes certain. | Certainty would need a fact that is impossible if the hypothesis is false, with an infinite ratio.
+:::
+::: domanda Un rapporto enorme ¦ A huge ratio
+Una prova è mille volte più attesa se l'imputato è colpevole. Prima della prova la quota di colpevolezza era $1:10\,000$. Ora vale:
+@ A piece of evidence is a thousand times more expected if the accused is guilty. Before the evidence the odds of guilt were $1:10\,000$. Now they are:
+(x) $1:10$, circa il $9\%$. | $\tfrac{1000}{10\,000}=\tfrac1{10}$: la prova è forte e la partenza lontanissima.
+@ $1:10$, about $9\%$. | $\tfrac{1000}{10\,000}=\tfrac1{10}$: the evidence is strong and the start very far away.
+( ) $1000:1$, il $99{,}9\%$. | Questo sarebbe il risultato partendo da $1:1$.
+@ $1000:1$, or $99.9\%$. | This would be the result starting from $1:1$.
+( ) $1:1000$. | La quota va moltiplicata per mille, e qui è stata moltiplicata soltanto per dieci.
+@ $1:1000$. | The odds must be multiplied by a thousand, and here they have been multiplied only by ten.
+:::
+::: domanda Due testimoni ¦ Two witnesses
+Due testimoni raccontano la stessa versione. Quando è lecito moltiplicare i loro rapporti di verosimiglianza?
+@ Two witnesses tell the same version. When is it legitimate to multiply their likelihood ratios?
+( ) Sempre, perché sono due persone. | Se si sono parlati, il secondo racconto ripete il primo.
+@ Always, because they are two people. | If they have talked to each other, the second account repeats the first.
+( ) Quando dicono la stessa cosa parola per parola. | L'identità perfetta fa sospettare un accordo, cioè una dipendenza.
+@ When they say the same thing word for word. | Perfect identity suggests an agreement, that is a dependence.
+(x) Quando, vera o falsa che sia l'ipotesi, i due racconti sono indipendenti. | È la condizione della legge, da verificare in entrambi i casi.
+@ When, whether the hypothesis is true or false, the two accounts are independent. | It is the condition of the law, to be checked in both cases.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Quota finale uguale quota iniziale per rapporto di verosimiglianza.
+@ Final odds equal initial odds times likelihood ratio.
+- Il rapporto dice quanto un fatto è più atteso in un'ipotesi che nell'altra.
+@ The ratio says how much more a fact is expected under one hypothesis than under the other.
+- Il fatto va scritto per intero, con la regola che lo ha prodotto.
+@ The fact must be written in full, with the rule that produced it.
+- Indizi indipendenti in ciascuna ipotesi si moltiplicano, in qualunque ordine.
+@ Clues independent under each hypothesis multiply, in any order.
+- Una fiducia iniziale di zero è una porta chiusa per sempre.
+@ An initial confidence of zero is a door closed for ever.
+:::
+**Prima di questa lezione**: [Eventi, regole, indipendenza](unit:probabilita-e-teorema-di-bayes-2).
+@ **Before this lesson**: [Events, rules, independence](unit:probabilita-e-teorema-di-bayes-2).
+**Dopo questa lezione**: [Filtri, guasti, tribunali](unit:probabilita-e-teorema-di-bayes-4).
+@ **After this lesson**: [Filters, faults, courtrooms](unit:probabilita-e-teorema-di-bayes-4).
+**Per approfondire**: S. B. McGrayne, *The Theory That Would Not Die*, la storia del teorema; D. J. C. MacKay, *Information Theory, Inference, and Learning Algorithms*, il capitolo 3.
+@ **Further reading**: S. B. McGrayne, *The Theory That Would Not Die*, the history of the theorem; D. J. C. MacKay, *Information Theory, Inference, and Learning Algorithms*, chapter 3.

@@ -1,0 +1,21 @@
+{
+ "Domanda {0}/{1} · corrette {2}": "Question {0}/{1} · correct {2}",
+ "Domanda precedente": "Previous question",
+ "Rivedi le risposte": "Review the answers",
+ "Spiegazione": "Explanation",
+ "Domanda successiva": "Next question",
+ "Risposta {0}: {1}": "Answer {0}: {1}",
+ "Corretta. ": "Correct. ",
+ "Da rivedere. ": "To be revised. ",
+ "Per concludere: {0} attività {1}/{2} · {3} quiz {4}/{5} · {6} diario · {7} limiti": "To finish: {0} activity {1}/{2} · {3} quiz {4}/{5} · {6} journal · {7} limits",
+ "✓ Limiti riconosciuti": "✓ Limits acknowledged",
+ "Riconosco i limiti": "I acknowledge the limits",
+ "Percorso registrato": "Study recorded",
+ "Concludi il percorso": "Finish the study",
+ "Percorso registrato: attività e autoverifica, non certificazione.": "Study recorded: activity and self-check, no certification.",
+ "Scarica il rapporto": "Download the report",
+ "Scarica il rapporto della missione in JSON, per il docente": "Download the report of the mission as JSON, for the teacher",
+ "Scarica i dati": "Download the data",
+ "Scarica le risposte e le misure in CSV, per il docente": "Download the answers and the measurements as CSV, for the teacher",
+ "Limiti: leggili nella tappa Interpreta. Diario: almeno 60 caratteri.": "Limits: read them in the Interpret stage. Journal: at least 60 characters."
+}

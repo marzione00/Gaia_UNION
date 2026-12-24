@@ -1,0 +1,13 @@
+{
+ "La nave è già qui: scegli un punto più lontano.": "The ship is already here: choose a more distant spot.",
+ "Nessun punto adatto entro 300 m: acqua, pendii troppo ripidi o costruzioni. Scegli un altro punto.": "No suitable spot within 300 m: water, slopes too steep or buildings. Choose another spot.",
+ "Punto adatto a {0} dalla nave{1}: le gambe compensano fino a {2} m di dislivello.": "Suitable spot {0} from the ship{1}: the legs make up for a height difference of up to {2} m.",
+ "{0}, {1}: sei già qui.": "{0}, {1}: you are already here.",
+ "{0}, {1}, a {2}: a piedi {3}, di corsa {4}, in rover {5}.": "{0}, {1}, {2} away: on foot {3}, running {4}, by rover {5}.",
+ "La nave sta ancora atterrando: aspetta che sia a terra.": "The ship is still landing: wait until it is on the ground.",
+ "Rotta verso il punto scelto: decollo, volo di {0} e discesa.": "Course to the chosen spot: take-off, flight of {0} and descent.",
+ "base": null,
+ "sito": null,
+ "raro": null,
+ "minore": null
+}

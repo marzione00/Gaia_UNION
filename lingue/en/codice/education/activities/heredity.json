@@ -1,0 +1,16 @@
+{
+ "AA": null,
+ "Aa": null,
+ "Genotipo non valido": "Invalid genotype",
+ "Numero di semi non valido": "Invalid number of seeds",
+ "Risposta non valida": "Invalid answer",
+ "Prima incrocia la pianta con una bianca aa e osserva i figli.": "First cross the plant with a white aa and observe the offspring.",
+ "Esatto: {0} {1}. Un figlio aa riceve a da entrambi i genitori, quindi la pianta viola porta l’allele a.": "Correct: {0} {1}. An aa offspring receives a from both parents, so the purple plant carries the allele a.",
+ "figlio bianco basta": "white offspring is enough",
+ "figli bianchi bastano": "white offspring are enough",
+ "Senza figli bianchi non c’è prova che la pianta porti a. Se fosse Aa, {0} figli tutti viola avrebbero probabilità {1}: semina ancora.": "Without white offspring there is no proof that the plant carries a. If it were Aa, {0} offspring all purple would have probability {1}: sow again.",
+ "Una pianta AA incrociata con aa dà solo figli Aa, cioè viola. Un figlio bianco esclude AA.": "An AA plant crossed with aa gives only Aa offspring, that is, purple ones. One white offspring rules out AA.",
+ "Con {0} figli tutti viola, una pianta Aa avrebbe dato lo stesso risultato con probabilità {1}. Semina almeno {2} figli prima di decidere.": "With {0} offspring all purple, an Aa plant would have given the same result with probability {1}. Sow at least {2} offspring before deciding.",
+ "Esatto. Se la pianta fosse Aa, {0} figli tutti viola avrebbero probabilità {1}: abbastanza piccola per decidere, mai zero.": "Correct. If the plant were Aa, {0} offspring all purple would have probability {1}: small enough to decide, never zero.",
+ "Raro ma possibile: la pianta era Aa e tutti i figli sono usciti viola. Anche una decisione ben fondata può sbagliare.": "Rare but possible: the plant was Aa and all the offspring came out purple. Even a well-founded decision can be wrong."
+}

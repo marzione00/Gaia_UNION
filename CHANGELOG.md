@@ -1,3 +1,22 @@
+# 3.6.1: il codice in ordine
+
+- Il sito fa ciò che faceva prima; cambia il modo in cui è scritto. `src/app.js`, mezzo megabyte in un file solo, è diventato la cartella `src/app/`, e ogni modulo grande è diviso per argomento: 460 moduli, ciascuno con un'intestazione che dice a che cosa serve. Nessuna funzione supera 150 righe e nessun modulo 700, tranne cinque cataloghi.
+- Si apre più in fretta: la costruzione unisce i moduli, e all'avvio il codice passa da 159 richieste e 958 kB a 20 richieste e 637 kB. Gli strumenti del browser mostrano comunque i sorgenti.
+- Un formato solo per tutto il codice e un controllo che lo fa rispettare insieme alle altre regole: `npm run lint`.
+- `npm run confronta` dimostra che un riordino lascia il sito com'era: confronta due versioni gesto per gesto, dai pulsanti alle maglie dei modelli.
+- I test sono raggruppati per argomento e leggono i moduli senza dipendere da come sono divisi. I collaudi nel browser si lanciano con `npm run collaudo`, gli indici si riscrivono con `npm run indici`.
+- Entrano nel progetto gli strumenti per scrivere le lezioni della frontiera (`tools/lezioni/`) e i sorgenti bilingui di 56 lezioni.
+- Documentazione nuova: la mappa del codice, le regole e le istruzioni per aggiungere una lezione, un laboratorio o una vista. Le altre pagine sono divise fra `docs/didattica/`, `docs/mondo/` e `docs/generati/`. Escono i rapporti delle versioni 1.x, i registri di collaudo e le immagini vecchie, che restano nella storia di git.
+- Correzioni emerse dal riordino: nei percorsi guidati di matematica il pulsante «Dispensa PDF» apriva la pagina della vecchia edizione, fino a ventiquattro pagine prima di quella giusta; nel risultato in PDF dell'edizione inglese le virgolette “ ” uscivano come « »; nella versione leggera, cambiando pagina in fretta, il compositore delle formule lavorava su una pagina già chiusa.
+
+# 3.6.0: probabilità e informazione
+
+- Il settore «Probabilità» di Numerantia è completo: sei stazioni, dal teorema di Bayes all'entropia, con ventiquattro lezioni in italiano e in inglese, 120 esercizi svolti a passi e 72 domande che spiegano ogni risposta. Il cammino è quello delle altre stazioni: l'intuizione, il formalismo, il metodo, le applicazioni.
+- Cinque laboratori nuovi. «Un segnale e la sua causa» mostra mille casi uno per uno e la fiducia che resta dopo un esame positivo. «Leggi di probabilità» disegna sei leggi con il loro punto di equilibrio e misura l'area di un intervallo. «Due variabili» condiziona una tabella toccandone una riga, oppure taglia una nuvola di punti.
+- «Medie di molti» fa correre cinque medie verso il valore atteso e fa apparire la campana, anche dove la campana manca: una sorgente è priva di media, e si vede. «Entropia» sposta i pesi dei simboli e costruisce il codice più corto.
+- Le lezioni preparano le galassie seguenti: filtri antispam e filtri di Bloom, code e affidabilità, sondaggi e prove A/B, compressione, password, canali disturbati, funzioni di perdita delle reti neurali.
+- Per chi scrive: le configurazioni dei laboratori sono in `docs/FRONTIERA.md`, i termini inglesi in `docs/GLOSSARIO_FRONTIERA.md`. Collaudo: i numeri delle lezioni sono rifatti in `tests/frontiera-conti.test.mjs`, i motori in `tests/frontiera-motori.test.mjs`.
+
 # 3.5.0: algebra lineare
 
 - Il settore «Algebra lineare» di Numerantia è completo: alle lezioni su autovalori e diagonalizzazione si aggiungono otto stazioni, da «Sistemi lineari» a «Spazi complessi e prodotto tensoriale». Sono trentadue lezioni nuove, in italiano e in inglese, con 160 esercizi svolti a passi e 96 domande che spiegano ogni risposta. Il cammino è quello delle stazioni campione: l'intuizione, il formalismo, il metodo, le applicazioni.

@@ -1,0 +1,265 @@
+unit: probabilita-e-teorema-di-bayes-1
+titolo: Quanto vale un indizio ¦ What a clue is worth
+sottotitolo: Un esame quasi perfetto, una malattia rara e una fiducia da ricalcolare ¦ An almost perfect test, a rare disease and a confidence to recalculate
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema L'esame è positivo ¦ The test is positive
+Una malattia colpisce una persona su cento. L'esame per scoprirla riconosce novanta malati su cento, e sbaglia con cinque sani su cento, dichiarandoli positivi. Una persona scelta a caso fa l'esame e risulta positiva. Quanto è probabile che sia malata?
+@ A disease affects one person in a hundred. The test for detecting it recognises ninety ill people in a hundred, and is wrong with five healthy ones in a hundred, declaring them positive. A person chosen at random takes the test and is positive. How likely is it that they are ill?
+:::
+Molti rispondono novanta per cento, e la risposta giusta è circa quindici. La differenza nasce da una domanda scambiata con un'altra. Sapere quanti malati risultano positivi è una cosa; sapere quanti positivi sono malati è una cosa diversa, e per ricavarla serve un dato che si tende a trascurare: quanti sono i malati in partenza. Questa lezione costruisce il ragionamento contando persone. Le successive lo trasformano in formule, in un metodo di calcolo e in strumenti per filtrare la posta, cercare guasti e giudicare prove.
+@ Many answer ninety per cent, and the right answer is about fifteen. The difference comes from one question mistaken for another. Knowing how many ill people test positive is one thing; knowing how many positives are ill is a different one, and to obtain it we need a piece of data that tends to be neglected: how many ill people there are to begin with. This lesson builds the reasoning by counting people. The next ones turn it into formulas, into a method of calculation and into tools for filtering mail, finding faults and judging evidence.
+
+# idea
+::: idea Un indizio restringe la folla ¦ A clue narrows the crowd
+Immaginiamo tutte le persone che potrebbero trovarsi nella nostra situazione. Un indizio ne manda via una parte e ne lascia un'altra. La nuova probabilità è la quota di casi giusti fra quelli rimasti. Se in partenza i casi giusti erano pochissimi, anche un buon indizio può lasciare una maggioranza di casi sbagliati.
+@ Let us imagine all the people who could be in our situation. A clue sends some of them away and leaves the others. The new probability is the share of right cases among those that remain. If there were very few right cases to begin with, even a good clue can leave a majority of wrong ones.
+:::
+Un pescatore cerca salmoni in un lago pieno di trote. La sua rete trattiene quasi tutti i salmoni e soltanto qualche trota. Se nel lago le trote sono mille volte più numerose, tirando su la rete troverà soprattutto trote. La rete è buona; il lago conta quanto la rete.
+@ An angler looks for salmon in a lake full of trout. The net holds almost all the salmon and only a few trout. If in the lake the trout are a thousand times more numerous, the raised net will contain mostly trout. The net is good; the lake counts as much as the net.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Il pescatore può guardare i pesci uno per uno e distinguerli. Chi riceve un esame positivo vede soltanto di essere rimasto nella rete.
+@ The angler can look at the fish one by one and tell them apart. Someone who receives a positive test only sees that they have stayed in the net.
+- Una rete gettata due volte prende pesci nuovi. Un secondo esame riguarda la stessa persona, e il suo valore dipende da quanto i due errori sono legati fra loro.
+@ A net thrown twice catches new fish. A second test concerns the same person, and its value depends on how closely the two errors are linked.
+
+# esperimento
+::: previsione Prima di contare ¦ Before counting
+Malati uno su cento; positivi novanta malati su cento e cinque sani su cento. Quanto è probabile la malattia dopo un esame positivo?
+@ Ill people, one in a hundred; positive, ninety ill in a hundred and five healthy in a hundred. How likely is the disease after a positive test?
+( ) Circa il $90\%$.
+@ About $90\%$.
+( ) Circa il $50\%$.
+@ About $50\%$.
+(x) Circa il $15\%$.
+@ About $15\%$.
+( ) Circa l'$1\%$, come prima dell'esame.
+@ About $1\%$, as before the test.
+>>> esito
+Su $10\,000$ persone i malati sono $100$, e $90$ risultano positivi. I sani sono $9900$, e $495$ risultano positivi per errore. I positivi sono in tutto $585$, e i malati fra loro $90$: circa il $15\%$. L'esame ha moltiplicato la probabilità per quindici, partendo però da un valore minuscolo.
+@ Out of $10\,000$ people the ill are $100$, and $90$ test positive. The healthy are $9900$, and $495$ test positive by mistake. The positives are $585$ in all, and the ill among them $90$: about $15\%$. The test has multiplied the probability by fifteen, starting however from a tiny value.
+:::
+::: laboratorio bayes
+{"storia":"esame","prima":1,"vero":90,"falso":5}
+---
+Ogni punto è una persona. I positivi sono quelli arancioni pieni e quelli rossi. Porta i malati da uno a dieci su cento e guarda che cosa cambia nel gruppo dei positivi. Poi torna all'inizio e premi due volte «Arriva un secondo segnale».
+@ Every dot is a person. The positives are the solid orange dots and the red ones. Take the ill from one to ten in a hundred and watch what changes in the group of positives. Then go back to the beginning and press “A second signal arrives” twice.
+:::
+Con dieci malati su cento la fiducia dopo un positivo sale al $66{,}7\%$: l'esame è lo stesso, è cambiata la popolazione. Ripartendo da uno su cento, il secondo positivo porta dal $15{,}4\%$ al $76{,}6\%$ e il terzo al $98{,}3\%$. Ogni segnale lavora sulla fiducia lasciata dal precedente, e l'ultima stima diventa il punto di partenza della successiva. Il conto suppone che gli errori dei tre esami siano indipendenti; più avanti si vede che cosa accade quando questa ipotesi cade.
+@ With ten ill people in a hundred the confidence after a positive rises to $66.7\%$: the test is the same, the population has changed. Starting again from one in a hundred, the second positive takes us from $15.4\%$ to $76.6\%$ and the third to $98.3\%$. Each signal works on the confidence left by the previous one, and the last estimate becomes the starting point of the next. The calculation assumes that the errors of the three tests are independent; further on we see what happens when this assumption fails.
+
+# formalismo
+Scriviamo $P(A)$ per la probabilità di un evento, un numero fra $0$ e $1$, e $A\cap B$ per l'evento «accadono tutti e due».
+@ We write $P(A)$ for the probability of an event, a number between $0$ and $1$, and $A\cap B$ for the event “both happen”.
+::: definizione Probabilità condizionata ¦ Conditional probability
+Se $P(B)>0$, la probabilità di $A$ sapendo che è accaduto $B$ è $P(A\mid B)=\dfrac{P(A\cap B)}{P(B)}$: la parte di $B$ che sta anche in $A$.
+@ If $P(B)>0$, the probability of $A$ knowing that $B$ has happened is $P(A\mid B)=\dfrac{P(A\cap B)}{P(B)}$: the part of $B$ that also lies in $A$.
+:::
+La barra verticale si legge «sapendo che». A destra sta ciò che è noto, a sinistra ciò che si vuole stimare.
+@ The vertical bar is read “given”. On its right is what is known, on its left what we want to estimate.
+::: legge Teorema di Bayes ¦ Bayes' theorem
+Se $P(A)$ e $P(B)$ sono maggiori di zero, $P(A\mid B)=\dfrac{P(B\mid A)\,P(A)}{P(B)}$.
+@ If $P(A)$ and $P(B)$ are greater than zero, $P(A\mid B)=\dfrac{P(B\mid A)\,P(A)}{P(B)}$.
+:::
+::: lettura Le aree del quadrato ¦ The areas of the square
+{{fig:mosaico}}
+---
+$$P(M\mid +)=\frac{\parte{s}{P(+\mid M)}\,\parte{a}{P(M)}}{\parte{s}{P(+\mid M)}\,\parte{a}{P(M)}+\parte{f}{P(+\mid S)}\,P(S)}$$
+[a] $P(M)$ : la larghezza della colonna dei malati, prima dell'esame
+@ the width of the column of the ill, before the test
+[s] $P(+\mid M)$ : l'altezza della parte positiva fra i malati: la sensibilità dell'esame
+@ the height of the positive part among the ill: the sensitivity of the test
+[f] $P(+\mid S)$ : l'altezza della parte positiva fra i sani: i falsi positivi
+@ the height of the positive part among the healthy: the false positives
+:::
+Il quadrato ha area uno e contiene tutti. Il risultato dell'esame conserva soltanto le due zone colorate, e la probabilità cercata è la quota che la prima occupa nella loro somma. Una colonna stretta produce una zona piccola anche quando è colorata quasi per intero.
+@ The square has area one and contains everybody. The result of the test keeps only the two coloured regions, and the probability we want is the share that the first occupies in their sum. A narrow column gives a small region even when it is coloured almost entirely.
+| Su $10\,000$ persone | Positivi | Negativi | Totale |
+@ | Out of $10\,000$ people | Positive | Negative | Total |
+|---|---|---|---|
+| malati | $90$ | $10$ | $100$ |
+@ | ill | $90$ | $10$ | $100$ |
+| sani | $495$ | $9405$ | $9900$ |
+@ | healthy | $495$ | $9405$ | $9900$ |
+| totale | $585$ | $9415$ | $10\,000$ |
+@ | total | $585$ | $9415$ | $10\,000$ |
+Letta per righe la tabella dice quanto è buono l'esame; letta per colonne dice quanto fidarsi del risultato. Le due letture hanno denominatori diversi, e questo è tutto il segreto del problema.
+@ Read by rows the table says how good the test is; read by columns it says how much to trust the result. The two readings have different denominators, and this is the whole secret of the problem.
+::: approfondimento Contare persone aiuta a ragionare ¦ Counting people helps us reason
+Lo stesso problema si può porre con le percentuali o con le persone: «dieci su mille sono malati, nove di loro risultano positivi, altri cinquanta sono positivi pur essendo sani». Le ricerche di Gerd Gigerenzer e Ulrich Hoffrage, negli anni Novanta, mostrarono che con la seconda forma le risposte corrette aumentano nettamente, anche fra i medici. Una ragione è che i numeri interi portano con sé la dimensione dei gruppi, mentre le percentuali la nascondono. Quando un problema di questo tipo confonde, conviene scegliere una folla di mille o diecimila casi e contare. Il teorema di Bayes è lo stesso conto, scritto per una folla di grandezza uno.
+@ The same problem can be put with percentages or with people: “ten in a thousand are ill, nine of them test positive, another fifty are positive although healthy”. The research of Gerd Gigerenzer and Ulrich Hoffrage, in the 1990s, showed that with the second form the correct answers increase markedly, even among doctors. One reason is that whole numbers carry with them the size of the groups, while percentages hide it. When a problem of this kind is confusing, it helps to choose a crowd of a thousand or ten thousand cases and count. Bayes' theorem is the same count, written for a crowd of size one.
+:::
+
+# dimostrazione
+**Il teorema.** Dalla definizione, $P(A\cap B)=P(A\mid B)\,P(B)$. Scambiando i ruoli, $P(A\cap B)=P(B\mid A)\,P(A)$. I due secondi membri sono la stessa quantità, la probabilità che accadano tutti e due; uguagliandoli e dividendo per $P(B)$ si ha la tesi. $\square$
+@ **The theorem.** From the definition, $P(A\cap B)=P(A\mid B)\,P(B)$. Exchanging the roles, $P(A\cap B)=P(B\mid A)\,P(A)$. The two right-hand sides are the same quantity, the probability that both happen; equating them and dividing by $P(B)$ we have the statement. $\square$
+**Il denominatore.** Ogni positivo è malato oppure sano, e mai le due cose insieme. La probabilità di un positivo è quindi la somma delle due zone: $P(+)=P(+\cap M)+P(+\cap S)=P(+\mid M)P(M)+P(+\mid S)P(S)$. Sostituendola nel teorema si ottiene la formula del riquadro. $\square$
+@ **The denominator.** Every positive is either ill or healthy, and never both at once. The probability of a positive is therefore the sum of the two regions: $P(+)=P(+\cap M)+P(+\cap S)=P(+\mid M)P(M)+P(+\mid S)P(S)$. Substituting it into the theorem we get the formula in the box. $\square$
+**Il caso raro.** Se $P(M)=a$ è molto piccola, il denominatore è circa $P(+\mid S)=f$, e $P(M\mid +)\approx\tfrac{s}{f}\,a$ finché il risultato resta piccolo. Un positivo moltiplica la probabilità per il rapporto $\tfrac sf$, qui $\tfrac{0{,}9}{0{,}05}=18$. Per arrivare a valori alti servono una partenza meno rara oppure un rapporto molto grande. $\square$
+@ **The rare case.** If $P(M)=a$ is very small, the denominator is about $P(+\mid S)=f$, and $P(M\mid +)\approx\tfrac{s}{f}\,a$ as long as the result stays small. A positive multiplies the probability by the ratio $\tfrac sf$, here $\tfrac{0.9}{0.05}=18$. To reach high values we need a less rare start or a very large ratio. $\square$
+
+# esempi
+::: esempio Che cosa dice un esame negativo ¦ What a negative test says
+Con gli stessi numeri, quanto è probabile la malattia dopo un esame negativo?
+@ With the same numbers, how likely is the disease after a negative test?
+**Il gruppo.** I negativi sono $10+9405=9415$, e i malati fra loro $10$.
+@ **The group.** The negatives are $10+9405=9415$, and the ill among them $10$.
+**Il conto.** $\tfrac{10}{9415}\approx 0{,}0011$, circa uno su mille.
+@ **The calculation.** $\tfrac{10}{9415}\approx 0.0011$, about one in a thousand.
+**La lettura.** La probabilità scende da uno su cento a uno su mille. Lo stesso esame è debole nel confermare e forte nell'escludere, ed è questa la ragione per cui si usa come primo controllo su molte persone.
+@ **The reading.** The probability drops from one in a hundred to one in a thousand. The same test is weak at confirming and strong at ruling out, and this is why it is used as a first check on many people.
+:::
+::: esempio Due esami positivi ¦ Two positive tests
+Tutti i $585$ positivi ripetono l'esame, e gli errori del secondo sono indipendenti da quelli del primo. Quanto è probabile la malattia per chi è di nuovo positivo?
+@ All the $585$ positives repeat the test, and the errors of the second are independent of those of the first. How likely is the disease for those who are positive again?
+**I malati.** Di $90$ ne risultano ancora positivi $0{,}9\cdot 90=81$.
+@ **The ill.** Of $90$, those positive again are $0.9\cdot 90=81$.
+**I sani.** Di $495$ ne restano $0{,}05\cdot 495=24{,}75$.
+@ **The healthy.** Of $495$ there remain $0.05\cdot 495=24.75$.
+**La quota.** $\tfrac{81}{81+24{,}75}=\tfrac{81}{105{,}75}\approx 76{,}6\%$, come nel laboratorio.
+@ **The share.** $\tfrac{81}{81+24.75}=\tfrac{81}{105.75}\approx 76.6\%$, as in the laboratory.
+:::
+::: esempio Il pezzo difettoso ¦ The defective part
+La macchina A produce il $60\%$ dei pezzi, con due difettosi su cento; la macchina B il resto, con cinque difettosi su cento. Un pezzo è difettoso. Da quale macchina viene, più probabilmente?
+@ Machine A makes $60\%$ of the parts, with two defective in a hundred; machine B the rest, with five defective in a hundred. A part is defective. Which machine does it more probably come from?
+**La folla.** Su $1000$ pezzi, A ne produce $600$, dei quali $12$ difettosi; B ne produce $400$, dei quali $20$ difettosi.
+@ **The crowd.** Out of $1000$ parts, A makes $600$, of which $12$ defective; B makes $400$, of which $20$ defective.
+**La quota.** I difettosi sono $32$, e quelli di B sono $\tfrac{20}{32}=62{,}5\%$.
+@ **The share.** There are $32$ defective parts, and those from B are $\tfrac{20}{32}=62.5\%$.
+**Il confronto.** Prima di sapere del difetto B aveva il $40\%$. L'indizio ha spostato la fiducia verso la macchina meno precisa, e l'ha fermata a poco più di sei decimi perché A lavora di più.
+@ **The comparison.** Before knowing about the defect B had $40\%$. The clue has shifted confidence towards the less precise machine, and stopped it at just over six tenths because A works more.
+:::
+
+# errori
+::: errore Scambiare le due condizionate ¦ Swapping the two conditionals
+$P(+\mid M)$ e $P(M\mid +)$ hanno lo stesso numeratore e denominatori diversi. Quasi tutti i calciatori di serie A hanno due gambe, e pochissime persone con due gambe giocano in serie A.
+@ $P(+\mid M)$ and $P(M\mid +)$ have the same numerator and different denominators. Almost all top-division footballers have two legs, and very few people with two legs play in the top division.
+:::
+::: errore Trascurare la frequenza di partenza ¦ Neglecting the starting frequency
+«L'esame sbaglia solo nel cinque per cento dei casi» descrive l'esame. La fiducia nel risultato richiede anche la frequenza della malattia nel gruppo da cui viene la persona.
+@ “The test is wrong in only five per cent of cases” describes the test. Confidence in the result also requires the frequency of the disease in the group the person comes from.
+:::
+::: errore Contare due volte lo stesso indizio ¦ Counting the same clue twice
+Ripetere un esame serve se il secondo errore può andare diversamente dal primo. Se un farmaco altera sempre il risultato, il secondo positivo ripete il primo e aggiunge pochissimo.
+@ Repeating a test is useful if the second error can go differently from the first. If a drug always alters the result, the second positive repeats the first and adds very little.
+:::
+
+# esercizi
+::: esercizio Un dado e un indizio ¦ A die and a clue [base]
+Un dado è stato lanciato e il risultato è pari. Quanto è probabile che sia $6$? E se l'indizio fosse «maggiore di $3$»?
+@ A die has been thrown and the result is even. How likely is it to be $6$? And if the clue were “greater than $3$”?
+>>> soluzione
+**Il pari.** Restano $2,4,6$: la probabilità è $\tfrac13$.
+@ **Even.** What remains is $2,4,6$: the probability is $\tfrac13$.
+---
+**Maggiore di tre.** Restano $4,5,6$: ancora $\tfrac13$.
+@ **Greater than three.** What remains is $4,5,6$: again $\tfrac13$.
+---
+**I due insieme.** Restano $4$ e $6$: $\tfrac12$.
+@ **Both together.** What remains is $4$ and $6$: $\tfrac12$.
+:::
+::: esercizio Lo stesso esame in un reparto ¦ The same test in a ward [base]
+In un reparto i malati sono venti su cento. L'esame riconosce ancora novanta malati su cento e sbaglia con cinque sani su cento. Quanto vale un positivo?
+@ In a ward twenty people in a hundred are ill. The test still recognises ninety ill in a hundred and is wrong with five healthy in a hundred. What is a positive worth?
+>>> soluzione
+**La folla.** Su $1000$: $200$ malati, $180$ positivi; $800$ sani, $40$ positivi.
+@ **The crowd.** Out of $1000$: $200$ ill, $180$ positive; $800$ healthy, $40$ positive.
+---
+**La quota.** $\tfrac{180}{220}\approx 81{,}8\%$.
+@ **The share.** $\tfrac{180}{220}\approx 81.8\%$.
+:::
+::: esercizio Quanto deve essere preciso ¦ How precise it must be [medio]
+Con un malato su cento e sensibilità del $90\%$, quale tasso di falsi positivi serve perché un positivo valga il $50\%$?
+@ With one ill person in a hundred and a sensitivity of $90\%$, what false positive rate is needed for a positive to be worth $50\%$?
+>>> soluzione
+**La condizione.** Le due zone colorate devono avere la stessa area: $0{,}9\cdot 0{,}01=f\cdot 0{,}99$.
+@ **The condition.** The two coloured regions must have the same area: $0.9\cdot 0.01=f\cdot 0.99$.
+---
+**Il valore.** $f=\tfrac{0{,}009}{0{,}99}\approx 0{,}0091$, meno di un sano su cento.
+@ **The value.** $f=\tfrac{0.009}{0.99}\approx 0.0091$, less than one healthy person in a hundred.
+---
+**La regola.** Per eventi rari i falsi positivi devono essere rari quanto l'evento stesso.
+@ **The rule.** For rare events the false positives must be as rare as the event itself.
+:::
+::: esercizio Tre cassetti ¦ Three drawers [medio]
+Tre cassetti contengono due monete ciascuno: due d'oro nel primo, due d'argento nel secondo, una d'oro e una d'argento nel terzo. Si apre un cassetto a caso e si estrae una moneta a caso: è d'oro. Quanto è probabile che l'altra moneta dello stesso cassetto sia d'oro?
+@ Three drawers contain two coins each: two gold in the first, two silver in the second, one gold and one silver in the third. A drawer is opened at random and a coin drawn at random: it is gold. How likely is it that the other coin in the same drawer is gold?
+>>> soluzione
+**Le monete.** Le tre monete d'oro hanno la stessa probabilità di essere quella estratta: due stanno nel primo cassetto, una nel terzo.
+@ **The coins.** The three gold coins are equally likely to be the one drawn: two are in the first drawer, one in the third.
+---
+**La quota.** In due casi su tre l'altra moneta è d'oro: $\tfrac23$.
+@ **The share.** In two cases out of three the other coin is gold: $\tfrac23$.
+---
+**Con il teorema.** $\dfrac{1\cdot\frac13}{1\cdot\frac13+0\cdot\frac13+\frac12\cdot\frac13}=\dfrac{\frac13}{\frac12}=\tfrac23$. Restringere ai cassetti possibili e dire $\tfrac12$ dimentica che il primo cassetto produce oro due volte più spesso.
+@ **With the theorem.** $\dfrac{1\cdot\frac13}{1\cdot\frac13+0\cdot\frac13+\frac12\cdot\frac13}=\dfrac{\frac13}{\frac12}=\tfrac23$. Narrowing down to the possible drawers and saying $\tfrac12$ forgets that the first drawer produces gold twice as often.
+:::
+::: esercizio Quando gli errori si ripetono ¦ When errors repeat [avanzato]
+I falsi positivi sono cinque su cento. In quattro casi su dieci la causa è permanente, e la stessa persona risulterà positiva anche al secondo esame; negli altri casi il secondo esame sbaglia come il primo, con probabilità $5\%$. Con un malato su cento e sensibilità del $90\%$, indipendente nei due esami, quanto valgono due positivi?
+@ The false positives are five in a hundred. In four cases out of ten the cause is permanent, and the same person will also test positive the second time; in the other cases the second test errs like the first, with probability $5\%$. With one ill person in a hundred and a sensitivity of $90\%$, independent in the two tests, what are two positives worth?
+>>> soluzione
+**I sani due volte positivi.** $0{,}05\cdot(0{,}4+0{,}6\cdot 0{,}05)=0{,}05\cdot 0{,}43=0{,}0215$, contro lo $0{,}0025$ degli errori indipendenti.
+@ **The healthy positive twice.** $0.05\cdot(0.4+0.6\cdot 0.05)=0.05\cdot 0.43=0.0215$, against the $0.0025$ of independent errors.
+---
+**I malati due volte positivi.** $0{,}81$.
+@ **The ill positive twice.** $0.81$.
+---
+**La fiducia.** $\dfrac{0{,}0081}{0{,}0081+0{,}99\cdot 0{,}0215}\approx 27{,}6\%$, lontana dal $76{,}6\%$ del caso indipendente.
+@ **The confidence.** $\dfrac{0.0081}{0.0081+0.99\cdot 0.0215}\approx 27.6\%$, far from the $76.6\%$ of the independent case.
+---
+**La lezione.** Conviene confermare con un esame di tipo diverso, che sbagli per ragioni diverse.
+@ **The lesson.** It is better to confirm with a test of a different kind, which errs for different reasons.
+:::
+
+# domande
+::: domanda Che cosa manca ¦ What is missing
+«Il novantacinque per cento degli incendi fa scattare l'allarme.» L'allarme scatta. Che cosa serve per stimare la probabilità di un incendio?
+@ “Ninety-five per cent of fires set off the alarm.” The alarm goes off. What is needed to estimate the probability of a fire?
+( ) Niente: la probabilità è $95\%$. | Quel numero dice quanti incendi fanno scattare l'allarme, e la domanda chiede il contrario.
+@ Nothing: the probability is $95\%$. | That number says how many fires set off the alarm, and the question asks the reverse.
+( ) Soltanto la frequenza degli incendi. | Senza sapere quanti allarmi scattano a vuoto il denominatore resta sconosciuto.
+@ Only the frequency of fires. | Without knowing how many alarms go off for nothing the denominator stays unknown.
+(x) La frequenza degli incendi e quella degli allarmi a vuoto. | Con le due si costruiscono le due zone colorate del quadrato.
+@ The frequency of fires and that of false alarms. | With the two we build the two coloured regions of the square.
+:::
+::: domanda Due popolazioni ¦ Two populations
+Lo stesso esame si usa per un controllo su tutta la cittadinanza e in un reparto dove trenta persone su cento sono malate. Dove un positivo è più affidabile?
+@ The same test is used for a check on all the citizens and in a ward where thirty people in a hundred are ill. Where is a positive more reliable?
+(x) Nel reparto. | La colonna dei malati è più larga, e la sua zona colorata pesa di più.
+@ In the ward. | The column of the ill is wider, and its coloured region weighs more.
+( ) Nella cittadinanza, perché le persone sono di più. | Il numero di persone cambia i conteggi e lascia uguali le quote.
+@ Among the citizens, because there are more people. | The number of people changes the counts and leaves the shares equal.
+( ) È uguale, perché l'esame è lo stesso. | Sono uguali le altezze delle zone colorate; le larghezze cambiano.
+@ It is the same, because the test is the same. | The heights of the coloured regions are the same; the widths change.
+:::
+::: domanda Il negativo ¦ The negative
+Un malato su cento, sensibilità $90\%$, falsi positivi $5\%$. Dopo un esame negativo la probabilità di essere malati è circa:
+@ One ill person in a hundred, sensitivity $90\%$, false positives $5\%$. After a negative test the probability of being ill is about:
+( ) $10\%$, perché l'esame perde dieci malati su cento. | Dieci su cento è la quota dei malati che risultano negativi, e qui si chiede la quota dei negativi che sono malati.
+@ $10\%$, because the test misses ten ill people in a hundred. | Ten in a hundred is the share of the ill who test negative, and here we ask for the share of the negatives who are ill.
+( ) zero. | Alcuni malati risultano negativi, dieci su diecimila persone.
+@ zero. | Some ill people test negative, ten out of ten thousand people.
+(x) $0{,}1\%$. | Dieci malati fra $9415$ negativi.
+@ $0.1\%$. | Ten ill people among $9415$ negatives.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- La probabilità condizionata è una quota: i casi giusti fra quelli compatibili con l'indizio.
+@ Conditional probability is a share: the right cases among those compatible with the clue.
+- $P(A\mid B)$ e $P(B\mid A)$ rispondono a domande diverse.
+@ $P(A\mid B)$ and $P(B\mid A)$ answer different questions.
+- Il teorema di Bayes passa dall'una all'altra usando la frequenza di partenza.
+@ Bayes' theorem goes from one to the other using the starting frequency.
+- Per eventi rari, anche un buon segnale lascia una maggioranza di falsi allarmi.
+@ For rare events, even a good signal leaves a majority of false alarms.
+- La stima ottenuta diventa il punto di partenza per l'indizio successivo.
+@ The estimate obtained becomes the starting point for the next clue.
+:::
+**Dopo questa lezione**: [Eventi, regole, indipendenza](unit:probabilita-e-teorema-di-bayes-2), dove le regole usate qui contando persone diventano assiomi e teoremi.
+@ **After this lesson**: [Events, rules, independence](unit:probabilita-e-teorema-di-bayes-2), where the rules used here by counting people become axioms and theorems.
+**Per approfondire**: G. Gigerenzer, *Quando i numeri ingannano*, sui numeri interi al posto delle percentuali; J. K. Blitzstein e J. Hwang, *Introduction to Probability*, il capitolo sulla probabilità condizionata.
+@ **Further reading**: G. Gigerenzer, *Reckoning with Risk*, on whole numbers instead of percentages; J. K. Blitzstein and J. Hwang, *Introduction to Probability*, the chapter on conditional probability.

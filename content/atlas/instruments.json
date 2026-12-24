@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "note": "Generato da tools/build_instruments.mjs: non modificare a mano.",
+ "note": "Generato da scripts/indici/strumenti.mjs: non modificare a mano.",
  "instruments": [
   {
    "id": "radiometro",

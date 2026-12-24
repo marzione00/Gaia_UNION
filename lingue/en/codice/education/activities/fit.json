@@ -1,0 +1,16 @@
+{
+ "Obiettivo non valido": "Invalid goal",
+ "Parametro non regolabile": "Parameter not adjustable",
+ "Serie di dati non valide": "Invalid data series",
+ "Serie di dati non valida: ": "Invalid data series: ",
+ "Punti non validi: ": "Invalid points: ",
+ "Ascisse fuori dominio: ": "Abscissas outside the domain: ",
+ "Parametri nascosti non validi: ": "Invalid hidden parameters: ",
+ "Parametri da regolare non validi: ": "Invalid parameters to adjust: ",
+ "Dati non finiti: ": "Data not finite: ",
+ "Esatto: scarto quadratico medio {0}, dovuto solo alla dispersione delle misure. {1}": "Correct: root mean square deviation {0}, due only to the spread of the measurements. {1}",
+ "Non ancora: lo scarto quadratico medio è {0}; con i parametri migliori scende a {1}.": "Not yet: the root mean square deviation is {0}; with the best parameters it falls to {1}.",
+ " Suggerimento: lo scarto diminuisce {0} «{1}».": " Hint: the deviation falls by {0} “{1}”.",
+ "aumentando": "increasing",
+ "diminuendo": "decreasing"
+}

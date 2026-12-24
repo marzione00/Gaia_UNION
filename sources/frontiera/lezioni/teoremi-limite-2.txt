@@ -1,0 +1,268 @@
+unit: teoremi-limite-2
+titolo: Due teoremi e le loro ipotesi ¦ Two theorems and their assumptions
+sottotitolo: Che cosa affermano la legge dei grandi numeri e il teorema del limite centrale, e quando tacciono ¦ What the law of large numbers and the central limit theorem state, and when they are silent
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Da un rettangolo a una campana ¦ From a rectangle to a bell
+Un dado ha sei valori ugualmente probabili: il suo grafico è piatto. La somma di due dadi ha un grafico a triangolo, quella di dieci una campana. Se si parte da una legge tutta sbilanciata, come un'attesa esponenziale, la campana arriva lo stesso, più lentamente. Perché tutte le strade portano alla stessa curva?
+@ A die has six equally probable values: its graph is flat. The sum of two dice has a triangular graph, that of ten a bell. If we start from a very lopsided distribution, such as an exponential wait, the bell arrives all the same, more slowly. Why do all roads lead to the same curve?
+:::
+La lezione precedente ha enunciato i due teoremi a parole. Qui diventano affermazioni precise, con ipotesi da controllare. Le ipotesi contano: la prima richiede un valore atteso, la seconda una varianza finita, entrambe osservazioni che si influenzino poco. Quando mancano, le conclusioni cadono, e fenomeni come terremoti, patrimoni e dimensioni dei file lo mostrano ogni giorno.
+@ The previous lesson stated the two theorems in words. Here they become precise statements, with assumptions to check. The assumptions matter: the first requires an expected value, the second a finite variance, both observations that influence one another little. When they are missing the conclusions fall, and phenomena such as earthquakes, fortunes and file sizes show it every day.
+
+# idea
+::: idea Dimenticare i dettagli ¦ Forgetting the details
+Sommando molte variabili indipendenti si perdono quasi tutte le informazioni sulla loro forma. Asimmetrie, buchi, gradini si mescolano e svaniscono. Della legge di partenza sopravvivono due numeri: dove sta il centro e quanto è larga. La normale è la forma che resta quando tutto il resto è stato dimenticato.
+@ Adding many independent variables we lose almost all the information about their shape. Asymmetries, gaps, steps mix and vanish. Of the starting distribution two numbers survive: where the centre is and how wide it is. The normal is the shape that remains when everything else has been forgotten.
+:::
+Un fiume che raccoglie cento torrenti perde i loro colori. Alla foce conta soltanto quanta acqua hanno portato in tutto.
+@ A river that gathers a hundred streams loses their colours. At the mouth all that counts is how much water they brought in all.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Se un torrente è più grande di tutti gli altri insieme, il fiume prende il suo colore. Nessun addendo deve dominare la somma.
+@ If one stream is larger than all the others together, the river takes its colour. No term must dominate the sum.
+- Il colore svanisce al centro prima che ai bordi. Le code della somma ricordano a lungo la legge di partenza, e le previsioni sugli eventi rarissimi richiedono prudenza.
+@ The colour vanishes in the middle before it does at the edges. The tails of the sum remember the starting distribution for a long time, and predictions about very rare events call for caution.
+
+# esperimento
+::: previsione Dieci attese ¦ Ten waits
+Si fa la media di dieci attese esponenziali di media $1$, e si ripete quattromila volte. Che forma ha l'istogramma delle medie?
+@ We average ten exponential waits with mean $1$, and repeat four thousand times. What shape does the histogram of the means have?
+( ) Quella di un'esponenziale, più stretta.
+@ That of an exponential, narrower.
+( ) Una campana perfetta.
+@ A perfect bell.
+(x) Quasi una campana, ancora un po' sbilanciata a destra.
+@ Almost a bell, still slightly lopsided to the right.
+( ) Piatta.
+@ Flat.
+>>> esito
+Con dieci addendi il centro è già a campana, e la coda destra è un po' più lunga della sinistra. L'asimmetria di una media diminuisce come $\tfrac1{\sqrt n}$: con cento addendi è un terzo di quella con dieci.
+@ With ten terms the centre is already bell-shaped, and the right tail is slightly longer than the left. The asymmetry of a mean decreases like $\tfrac1{\sqrt n}$: with a hundred terms it is a third of that with ten.
+:::
+::: laboratorio campioni
+{"vista":"forma","sorgente":"attesa","n":1}
+---
+Parti da una sola estrazione per media: vedi la legge di partenza. Aumenta $n$ un passo alla volta e guarda la campana disegnata sopra. Ripeti con l'evento raro, che vale uno in cinque casi su cento: quale $n$ serve per una forma simile? Infine prova la coda pesante.
+@ Start with a single draw per mean: you see the starting distribution. Increase $n$ one step at a time and look at the bell drawn over it. Repeat with the rare event, which equals one in five cases out of a hundred: what $n$ is needed for a similar shape? Finally try the heavy tail.
+:::
+Per l'attesa con $n=30$ la differenza è appena visibile. Per l'evento raro con $n=30$ le medie possibili sono poche, $0,\tfrac1{30},\tfrac2{30},\dots$, e la colonna dello zero raccoglie $0{,}95^{30}\approx 21\%$ dei casi; serve un $n$ di qualche centinaio. Con la coda pesante l'istogramma resta identico per ogni $n$: la media di duecento estrazioni è dispersa quanto una sola. «Trenta osservazioni bastano», che si legge in molti manuali, è una regola per leggi già abbastanza simmetriche.
+@ For the wait with $n=30$ the difference is barely visible. For the rare event with $n=30$ the possible means are few, $0,\tfrac1{30},\tfrac2{30},\dots$, and the column at zero collects $0.95^{30}\approx 21\%$ of the cases; we need an $n$ of a few hundred. With the heavy tail the histogram stays identical for every $n$: the mean of two hundred draws is as spread out as a single one. “Thirty observations are enough”, found in many textbooks, is a rule for distributions that are already fairly symmetric.
+
+# formalismo
+::: legge Disuguaglianza di Chebyshev ¦ Chebyshev's inequality
+Se $X$ ha media $\mu$ e deviazione $\sigma$, per ogni $k>0$ vale $P(|X-\mu|\ge k\sigma)\le\dfrac1{k^2}$.
+@ If $X$ has mean $\mu$ and standard deviation $\sigma$, for every $k>0$ we have $P(|X-\mu|\ge k\sigma)\le\dfrac1{k^2}$.
+:::
+Vale per qualunque legge, e paga questa generalità con stime larghe: a due deviazioni garantisce al massimo $25\%$, dove la normale dà $4{,}6\%$.
+@ It holds for any distribution, and pays for this generality with loose estimates: at two standard deviations it guarantees at most $25\%$, where the normal gives $4.6\%$.
+::: legge Legge debole dei grandi numeri ¦ Weak law of large numbers
+Se $X_1,X_2,\dots$ sono indipendenti con la stessa legge e media $\mu$ finita, per ogni $\varepsilon>0$ si ha $P(|\bar X_n-\mu|>\varepsilon)\to 0$ per $n\to\infty$.
+@ If $X_1,X_2,\dots$ are independent with the same distribution and finite mean $\mu$, for every $\varepsilon>0$ we have $P(|\bar X_n-\mu|>\varepsilon)\to 0$ as $n\to\infty$.
+:::
+::: legge Teorema del limite centrale ¦ Central limit theorem
+Se inoltre la varianza $\sigma^2$ è finita e positiva, per ogni $z$ si ha $P\!\left(\dfrac{\bar X_n-\mu}{\sigma/\sqrt n}\le z\right)\to\Phi(z)$.
+@ If moreover the variance $\sigma^2$ is finite and positive, for every $z$ we have $P\!\left(\dfrac{\bar X_n-\mu}{\sigma/\sqrt n}\le z\right)\to\Phi(z)$.
+:::
+::: lettura Ingrandire mentre si stringe ¦ Magnifying while it narrows
+{{fig:ingrandire}}
+---
+$$\parte{z}{Z_n}=\frac{\parte{d}{\bar X_n-\mu}}{\parte{s}{\sigma/\sqrt n}}$$
+[d] $\bar X_n-\mu$ : l'errore della media, che tende a zero
+@ the error of the mean, which tends to zero
+[s] $\tfrac{\sigma}{\sqrt n}$ : la lente: diventa piccola alla stessa velocità
+@ the lens: it becomes small at the same speed
+[z] $Z_n$ : l'errore ingrandito, che ha sempre media $0$ e deviazione $1$
+@ the magnified error, which always has mean $0$ and standard deviation $1$
+:::
+I due teoremi guardano lo stesso oggetto a distanze diverse. Il primo dice che l'errore svanisce. Il secondo lo ingrandisce di $\sqrt n$, quanto basta a mantenerlo visibile, e ne descrive la forma.
+@ The two theorems look at the same object from different distances. The first says that the error vanishes. The second magnifies it by $\sqrt n$, just enough to keep it visible, and describes its shape.
+| Ipotesi | Se manca |
+@ | Assumption | If it is missing |
+|---|---|
+| media finita | la media del campione salta senza fermarsi |
+@ | finite mean | the sample mean jumps without settling |
+| varianza finita | si ferma, più lentamente di $\tfrac1{\sqrt n}$, e la forma limite è diversa |
+@ | finite variance | it settles, more slowly than $\tfrac1{\sqrt n}$, and the limiting shape is different |
+| indipendenza | la parte comune degli errori resta |
+@ | independence | the common part of the errors remains |
+| nessun addendo dominante | la somma somiglia al più grande |
+@ | no dominant term | the sum resembles the largest |
+Il teorema centrale tace sulla velocità. Un risultato di Berry ed Esseen la precisa: l'errore dell'approssimazione è al massimo proporzionale a $\tfrac1{\sqrt n}$, con una costante che cresce con l'asimmetria della legge di partenza. Per questo l'evento raro richiede campioni molto più grandi del dado.
+@ The central theorem says nothing about speed. A result by Berry and Esseen makes it precise: the error of the approximation is at most proportional to $\tfrac1{\sqrt n}$, with a constant that grows with the asymmetry of the starting distribution. This is why the rare event requires much larger samples than the die.
+::: approfondimento Convergere in tre modi ¦ Converging in three ways
+«La media tende a $\mu$» può voler dire cose diverse. Nella legge debole si fissa un $n$ grande e si afferma che uno scarto notevole è improbabile. La legge forte dice di più: con probabilità uno l'intera successione delle medie, seguita all'infinito, converge a $\mu$, come le linee del laboratorio lasciate correre per sempre. Il teorema centrale riguarda soltanto le distribuzioni: le curve di ripartizione si avvicinano a $\Phi$, mentre i valori di $Z_n$ continuano a oscillare senza fermarsi mai. Distinguere i tre modi evita un errore comune, quello di credere che $Z_n$ «tenda» a un numero.
+@ “The mean tends to $\mu$” can mean different things. In the weak law we fix a large $n$ and state that a considerable gap is unlikely. The strong law says more: with probability one the whole sequence of means, followed to infinity, converges to $\mu$, like the lines of the laboratory left running for ever. The central theorem concerns only the distributions: the cumulative curves approach $\Phi$, while the values of $Z_n$ go on fluctuating without ever settling. Telling the three ways apart avoids a common mistake, that of believing that $Z_n$ “tends” to a number.
+:::
+
+# dimostrazione
+**Chebyshev.** Sia $D=(X-\mu)^2$, che è positiva e ha media $\sigma^2$. Contando soltanto i casi in cui $D\ge k^2\sigma^2$ si ha $\sigma^2=E(D)\ge k^2\sigma^2\,P(D\ge k^2\sigma^2)$. Dividendo, $P(|X-\mu|\ge k\sigma)\le\tfrac1{k^2}$. $\square$
+@ **Chebyshev.** Let $D=(X-\mu)^2$, which is positive and has mean $\sigma^2$. Counting only the cases in which $D\ge k^2\sigma^2$ we have $\sigma^2=E(D)\ge k^2\sigma^2\,P(D\ge k^2\sigma^2)$. Dividing, $P(|X-\mu|\ge k\sigma)\le\tfrac1{k^2}$. $\square$
+**La legge debole, con varianza finita.** $\bar X_n$ ha deviazione $\tfrac{\sigma}{\sqrt n}$. Chebyshev con $k=\tfrac{\varepsilon\sqrt n}{\sigma}$ dà $P(|\bar X_n-\mu|\ge\varepsilon)\le\tfrac{\sigma^2}{n\varepsilon^2}\to 0$. $\square$
+@ **The weak law, with finite variance.** $\bar X_n$ has standard deviation $\tfrac{\sigma}{\sqrt n}$. Chebyshev with $k=\tfrac{\varepsilon\sqrt n}{\sigma}$ gives $P(|\bar X_n-\mu|\ge\varepsilon)\le\tfrac{\sigma^2}{n\varepsilon^2}\to 0$. $\square$
+**Il teorema centrale, l'idea del conto.** Siano gli addendi di media $0$ e varianza $1$, e $M(t)=E(e^{tX})$, che supponiamo finita vicino a zero. Lo sviluppo è $M(t)=1+\tfrac{t^2}2+\dots$, con termini successivi di ordine $t^3$. Per $Z_n=\tfrac{X_1+\dots+X_n}{\sqrt n}$ l'indipendenza trasforma la somma in prodotto: $E(e^{tZ_n})=M\!\left(\tfrac t{\sqrt n}\right)^n=\left(1+\tfrac{t^2}{2n}+\dots\right)^n\to e^{t^2/2}$, che è la stessa funzione della normale standard. I termini di ordine $t^3$, che contengono i dettagli della forma, diventano $\tfrac{t^3}{n^{3/2}}$ e si perdono. Un teorema di Lévy garantisce che la convergenza di queste funzioni porta con sé quella delle distribuzioni. $\square$
+@ **The central theorem, the idea of the calculation.** Let the terms have mean $0$ and variance $1$, and $M(t)=E(e^{tX})$, which we assume finite near zero. The expansion is $M(t)=1+\tfrac{t^2}2+\dots$, with later terms of order $t^3$. For $Z_n=\tfrac{X_1+\dots+X_n}{\sqrt n}$ independence turns the sum into a product: $E(e^{tZ_n})=M\!\left(\tfrac t{\sqrt n}\right)^n=\left(1+\tfrac{t^2}{2n}+\dots\right)^n\to e^{t^2/2}$, which is the same function as that of the standard normal. The terms of order $t^3$, which contain the details of the shape, become $\tfrac{t^3}{n^{3/2}}$ and are lost. A theorem of Lévy guarantees that the convergence of these functions brings with it that of the distributions. $\square$
+
+# esempi
+::: esempio Garanzia contro stima ¦ Guarantee against estimate
+Una grandezza ha media $100$ e deviazione $10$. Quanto è probabile che la media di $25$ osservazioni disti da $100$ più di $5$?
+@ A quantity has mean $100$ and standard deviation $10$. How likely is the mean of $25$ observations to be more than $5$ away from $100$?
+**La deviazione della media.** $\tfrac{10}5=2$; la soglia sta a $2{,}5$ deviazioni.
+@ **The standard deviation of the mean.** $\tfrac{10}5=2$; the threshold is at $2.5$ standard deviations.
+**Con Chebyshev.** Al massimo $\tfrac1{6{,}25}=16\%$, per qualunque legge.
+@ **With Chebyshev.** At most $\tfrac1{6.25}=16\%$, for any distribution.
+**Con la campana.** $2\,(1-\Phi(2{,}5))\approx 1{,}2\%$, se la legge è ragionevole.
+@ **With the bell.** $2\,(1-\Phi(2.5))\approx 1.2\%$, if the distribution is reasonable.
+**La scelta.** La prima è una garanzia, la seconda una buona stima. Per un ponte si usa la prima, o si studiano le code.
+@ **The choice.** The first is a guarantee, the second a good estimate. For a bridge we use the first, or study the tails.
+:::
+::: esempio Un ascensore ¦ A lift
+Un ascensore porta $900$ kg e dodici persone. Le persone hanno peso medio $70$ kg con deviazione $12$. Quanto è probabile superare il carico con dodici persone a caso?
+@ A lift carries $900$ kg and twelve people. People have mean weight $70$ kg with standard deviation $12$. How likely are twelve random people to exceed the load?
+**La somma.** Media $840$, deviazione $12\sqrt{12}\approx 41{,}6$.
+@ **The sum.** Mean $840$, standard deviation $12\sqrt{12}\approx 41.6$.
+**La campana.** $z=\tfrac{60}{41{,}6}\approx 1{,}44$, e $1-\Phi(1{,}44)\approx 7{,}5\%$.
+@ **The bell.** $z=\tfrac{60}{41.6}\approx 1.44$, and $1-\Phi(1.44)\approx 7.5\%$.
+**L'ipotesi.** «A caso» esclude la squadra di rugby. Passeggeri che viaggiano insieme si somigliano, e la varianza vera è più grande.
+@ **The assumption.** “At random” excludes the rugby team. Passengers who travel together resemble one another, and the true variance is larger.
+:::
+::: esempio Moltiplicare invece di sommare ¦ Multiplying instead of adding
+Un capitale cresce o cala ogni anno di un fattore casuale, indipendente. Quale forma ha dopo molti anni?
+@ A capital grows or shrinks every year by a random independent factor. What shape does it have after many years?
+**Il logaritmo.** Il logaritmo del capitale è la somma dei logaritmi dei fattori: per il teorema centrale è circa normale.
+@ **The logarithm.** The logarithm of the capital is the sum of the logarithms of the factors: by the central theorem it is approximately normal.
+**La legge.** Il capitale segue una legge **lognormale**, asimmetrica, con una lunga coda a destra.
+@ **The distribution.** The capital follows a **lognormal** distribution, asymmetric, with a long tail on the right.
+**La conseguenza.** La media è trascinata da pochi casi fortunatissimi, e il capitale tipico sta sotto la media. Per questo redditi e città hanno distribuzioni di questo tipo.
+@ **The consequence.** The mean is dragged by a few very lucky cases, and the typical capital is below the mean. This is why incomes and cities have distributions of this kind.
+:::
+
+# errori
+::: errore Credere che i dati diventino normali ¦ Believing that the data become normal
+Raccogliendo più redditi l'istogramma dei redditi resta asimmetrico. A diventare normale è la media di molti campioni.
+@ Collecting more incomes the histogram of the incomes stays asymmetric. What becomes normal is the mean of many samples.
+:::
+::: errore Usare la campana per eventi rarissimi ¦ Using the bell for very rare events
+L'approssimazione è buona al centro. A cinque o sei deviazioni l'errore relativo può essere enorme, anche con $n$ grande.
+@ The approximation is good at the centre. At five or six standard deviations the relative error can be enormous, even with large $n$.
+:::
+::: errore Applicare i teoremi senza controllare le ipotesi ¦ Applying the theorems without checking the assumptions
+Una media calcolata esiste sempre, perché basta sommare e dividere. Che si avvicini a qualcosa dipende dalla legge.
+@ A calculated mean always exists, because it is enough to add and divide. Whether it approaches something depends on the distribution.
+:::
+
+# esercizi
+::: esercizio Chebyshev in pratica ¦ Chebyshev in practice [base]
+Una grandezza ha media $50$ e deviazione $4$. Quale quota di valori sta sicuramente fra $38$ e $62$, qualunque sia la legge?
+@ A quantity has mean $50$ and standard deviation $4$. What share of the values certainly lies between $38$ and $62$, whatever the distribution?
+>>> soluzione
+**Le deviazioni.** $12=3\cdot 4$, quindi $k=3$.
+@ **The standard deviations.** $12=3\cdot 4$, hence $k=3$.
+---
+**La quota.** Fuori al massimo $\tfrac19$; dentro almeno $\tfrac89\approx 89\%$.
+@ **The share.** Outside at most $\tfrac19$; inside at least $\tfrac89\approx 89\%$.
+:::
+::: esercizio Sessantaquattro attese ¦ Sixty-four waits [base]
+Il tempo di risposta di un servizio ha media $200$ ms e deviazione $80$ ms. Quanto è probabile che la media di $64$ richieste superi $220$ ms?
+@ The response time of a service has mean $200$ ms and standard deviation $80$ ms. How likely is the mean of $64$ requests to exceed $220$ ms?
+>>> soluzione
+**La deviazione.** $\tfrac{80}8=10$ ms.
+@ **The standard deviation.** $\tfrac{80}8=10$ ms.
+---
+**La campana.** $z=2$: circa $2{,}3\%$.
+@ **The bell.** $z=2$: about $2.3\%$.
+:::
+::: esercizio Il caso peggiore di Chebyshev ¦ Chebyshev's worst case [medio]
+$X$ vale $-2$ e $2$ con probabilità $\tfrac18$ ciascuno, e $0$ altrimenti. Calcola $\sigma$ e $P(|X|\ge 2\sigma)$, e confronta con la disuguaglianza.
+@ $X$ equals $-2$ and $2$ with probability $\tfrac18$ each, and $0$ otherwise. Calculate $\sigma$ and $P(|X|\ge 2\sigma)$, and compare with the inequality.
+>>> soluzione
+**La varianza.** $\tfrac14\cdot 4=1$, $\sigma=1$.
+@ **The variance.** $\tfrac14\cdot 4=1$, $\sigma=1$.
+---
+**La probabilità.** $P(|X|\ge 2)=\tfrac14=\tfrac1{2^2}$: uguaglianza esatta.
+@ **The probability.** $P(|X|\ge 2)=\tfrac14=\tfrac1{2^2}$: exact equality.
+---
+**La lettura.** Senza altre ipotesi la stima è la migliore possibile.
+@ **The reading.** Without other assumptions the estimate is the best possible.
+:::
+::: esercizio Arrotondamenti in banca ¦ Rounding at the bank [medio]
+Ogni operazione viene arrotondata al centesimo, con errore uniforme fra $-0{,}5$ e $0{,}5$ centesimi. Dopo $120\,000$ operazioni quanto è probabile uno scarto totale superiore a due euro?
+@ Every transaction is rounded to the cent, with an error uniform between $-0.5$ and $0.5$ cents. After $120\,000$ transactions how likely is a total gap larger than two euros?
+>>> soluzione
+**La varianza.** $\tfrac{120\,000}{12}=10\,000$; deviazione $100$ centesimi, un euro.
+@ **The variance.** $\tfrac{120\,000}{12}=10\,000$; standard deviation $100$ cents, one euro.
+---
+**La campana.** Due euro sono due deviazioni: circa $4{,}6\%$, contando i due segni.
+@ **The bell.** Two euros are two standard deviations: about $4.6\%$, counting both signs.
+---
+**Il confronto.** Se si arrotondasse sempre per difetto lo scarto sarebbe di $600$ euro, senza alcuna incertezza degna di nota.
+@ **The comparison.** If we always rounded down the gap would be $600$ euros, with no uncertainty worth mentioning.
+:::
+::: esercizio Una media che resta larga ¦ A mean that stays wide [avanzato]
+Una lampada ruota davanti a un muro distante $1$, e lampeggia a un angolo $\Theta$ uniforme fra $-\tfrac\pi2$ e $\tfrac\pi2$. Il punto illuminato è $X=\tan\Theta$. Trova la densità di $X$ e mostra che il valore atteso manca.
+@ A lamp rotates in front of a wall at distance $1$, and flashes at an angle $\Theta$ uniform between $-\tfrac\pi2$ and $\tfrac\pi2$. The illuminated point is $X=\tan\Theta$. Find the density of $X$ and show that there is no expected value.
+>>> soluzione
+**La ripartizione.** $P(X\le x)=\tfrac12+\tfrac1\pi\arctan x$.
+@ **The cumulative function.** $P(X\le x)=\tfrac12+\tfrac1\pi\arctan x$.
+---
+**La densità.** $f(x)=\dfrac1{\pi(1+x^2)}$, la legge di Cauchy: è la sorgente «coda pesante» del laboratorio.
+@ **The density.** $f(x)=\dfrac1{\pi(1+x^2)}$, the Cauchy distribution: it is the “heavy tail” source of the laboratory.
+---
+**Il valore atteso.** $\int_0^A\tfrac{x}{\pi(1+x^2)}dx=\tfrac1{2\pi}\ln(1+A^2)$ cresce senza limite: $E(|X|)$ è infinito.
+@ **The expected value.** $\int_0^A\tfrac{x}{\pi(1+x^2)}dx=\tfrac1{2\pi}\ln(1+A^2)$ grows without limit: $E(|X|)$ is infinite.
+---
+**Il centro.** Il punto di fronte alla lampada si trova con la mediana, che esiste e si stabilizza benissimo.
+@ **The centre.** The point in front of the lamp is found with the median, which exists and settles very well.
+:::
+
+# domande
+::: domanda Che cosa diventa normale ¦ What becomes normal
+Si misurano i patrimoni di diecimila famiglie. Che cosa prevede il teorema del limite centrale?
+@ The fortunes of ten thousand families are measured. What does the central limit theorem predict?
+( ) L'istogramma dei patrimoni è una campana. | L'istogramma riproduce la legge dei patrimoni, molto asimmetrica.
+@ The histogram of the fortunes is a bell. | The histogram reproduces the distribution of the fortunes, which is very asymmetric.
+(x) Il patrimonio medio, da un campione all'altro, oscilla secondo una campana. | Il teorema riguarda la media, se la varianza è finita.
+@ The mean fortune, from one sample to another, fluctuates according to a bell. | The theorem concerns the mean, if the variance is finite.
+( ) Il patrimonio medio è uguale a quello vero. | Ci va vicino, con un errore di cui il teorema descrive la forma.
+@ The mean fortune equals the true one. | It comes close, with an error whose shape the theorem describes.
+:::
+::: domanda Il ruolo della radice ¦ The role of the square root
+Perché $\bar X_n-\mu$ viene diviso per $\tfrac{\sigma}{\sqrt n}$?
+@ Why is $\bar X_n-\mu$ divided by $\tfrac{\sigma}{\sqrt n}$?
+(x) Per ingrandire l'errore quanto basta a vederne la forma. | Senza la divisione la distribuzione si schiaccia su un punto.
+@ To magnify the error just enough to see its shape. | Without the division the distribution collapses onto a point.
+( ) Per renderlo più piccolo. | Dividere per un numero piccolo ingrandisce.
+@ To make it smaller. | Dividing by a small number magnifies.
+( ) Per eliminare l'asimmetria. | L'asimmetria sparisce sommando molti termini, qualunque sia la scala.
+@ To remove the asymmetry. | The asymmetry disappears by adding many terms, whatever the scale.
+:::
+::: domanda Chebyshev e la campana ¦ Chebyshev and the bell
+Per una legge sconosciuta si vuole una garanzia sulla probabilità di allontanarsi oltre tre deviazioni. Quale numero si può affermare?
+@ For an unknown distribution we want a guarantee on the probability of straying beyond three standard deviations. Which number can we state?
+( ) $0{,}3\%$. | È il valore della normale, e la legge è sconosciuta.
+@ $0.3\%$. | This is the value of the normal, and the distribution is unknown.
+( ) Nessuno, senza conoscere la legge. | Media e varianza finite bastano a Chebyshev.
+@ None, without knowing the distribution. | Finite mean and variance are enough for Chebyshev.
+(x) Al massimo $11\%$. | $\tfrac1{3^2}\approx 0{,}111$.
+@ At most $11\%$. | $\tfrac1{3^2}\approx 0.111$.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Chebyshev: fuori da $k$ deviazioni al massimo $\tfrac1{k^2}$, per ogni legge.
+@ Chebyshev: outside $k$ standard deviations at most $\tfrac1{k^2}$, for every distribution.
+- Grandi numeri: con media finita, la media del campione si avvicina a $\mu$.
+@ Large numbers: with a finite mean, the sample mean approaches $\mu$.
+- Limite centrale: con varianza finita, l'errore ingrandito di $\sqrt n$ ha forma normale.
+@ Central limit: with finite variance, the error magnified by $\sqrt n$ has a normal shape.
+- La velocità dipende dall'asimmetria di partenza, e le code sono le ultime ad adeguarsi.
+@ The speed depends on the starting asymmetry, and the tails are the last to conform.
+:::
+**Prima di questa lezione**: [La media che si ferma](unit:teoremi-limite-1).
+@ **Before this lesson**: [The mean that settles](unit:teoremi-limite-1).
+**Dopo questa lezione**: [Quanti dati servono](unit:teoremi-limite-3).
+@ **After this lesson**: [How much data is needed](unit:teoremi-limite-3).
+**Per approfondire**: G. Grimmett e D. Stirzaker, *Probability and Random Processes*, il capitolo 5; W. Feller, *An Introduction to Probability Theory and Its Applications*, volume 1, i capitoli VII e X.
+@ **Further reading**: G. Grimmett and D. Stirzaker, *Probability and Random Processes*, chapter 5; W. Feller, *An Introduction to Probability Theory and Its Applications*, volume 1, chapters VII and X.

@@ -1,0 +1,12 @@
+{
+ "nucleo abitato": "settled core",
+ "geotermia": null,
+ "vento": null,
+ "sole": null,
+ "cono": null,
+ "cupola": null,
+ "!abitazioni": "dwellings",
+ "!coltivazioni": "crops",
+ "!industria": "industry",
+ "!ricerca": "research"
+}

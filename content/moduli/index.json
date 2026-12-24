@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "nota": "Generato da node scripts/moduli.mjs a partire da content/moduli/: non modificare a mano.",
+ "nota": "Generato da node scripts/indici/moduli.mjs a partire da content/moduli/: non modificare a mano.",
  "pianeti": {
   "biology-01": {
    "indice": 75,

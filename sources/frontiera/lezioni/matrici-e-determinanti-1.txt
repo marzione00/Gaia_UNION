@@ -1,0 +1,293 @@
+unit: matrici-e-determinanti-1
+titolo: Fare una cosa, poi un'altra ¦ Doing one thing, then another
+sottotitolo: Le matrici come azioni, il prodotto come sequenza, il determinante come area ¦ Matrices as actions, the product as a sequence, the determinant as an area
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Prima gira, poi rifletti ¦ First turn, then reflect
+Una figura disegnata su un foglio trasparente viene ruotata di $90°$ e poi ribaltata rispetto alla linea orizzontale. Un amico, con un foglio uguale, fa le stesse due cose nell'ordine opposto. I due fogli coincidono? E si può sapere il risultato senza eseguire i movimenti?
+@ A figure drawn on a transparent sheet is rotated by $90°$ and then flipped about the horizontal line. A friend, with an identical sheet, does the same two things in the opposite order. Do the two sheets coincide? And can we know the result without carrying out the movements?
+:::
+Bastano due fogli per scoprire che il risultato è diverso. Il fatto che l'ordine conti è familiare: infilare le scarpe e poi le calze è un'altra cosa rispetto alla sequenza abituale. Meno familiare è che esista un calcolo, il **prodotto di matrici**, che prende le due azioni e restituisce quella complessiva, ordine compreso.
+@ Two sheets are enough to discover that the result is different. That order matters is familiar: putting on shoes and then socks is another thing compared with the usual sequence. Less familiar is that there is a calculation, the **matrix product**, which takes the two actions and returns the overall one, order included.
+La regola del prodotto, «righe per colonne», appare spesso arbitraria la prima volta. In questa lezione nasce dalla domanda sui due fogli.
+@ The rule for the product, “rows by columns”, often looks arbitrary the first time. In this lesson it arises from the question about the two sheets.
+
+# idea
+::: idea Una matrice è un'azione, e basta guardarne due frecce ¦ A matrix is an action, and two arrows are enough to see it
+Una trasformazione che conserva le rette, il parallelismo e l'origine è decisa da dove finiscono due frecce, $\vect{e}_1=(1,0)$ ed $\vect{e}_2=(0,1)$. Le loro immagini, scritte in colonna, sono la matrice. Moltiplicare due matrici significa eseguire le due azioni una dopo l'altra, e scrivere dove finiscono le due frecce alla fine.
+@ A transformation that preserves lines, parallelism and the origin is decided by where two arrows end up, $\vect{e}_1=(1,0)$ and $\vect{e}_2=(0,1)$. Their images, written as columns, are the matrix. Multiplying two matrices means carrying out the two actions one after the other, and writing down where the two arrows end up.
+:::
+La rotazione di $90°$ in senso antiorario manda $(1,0)$ in $(0,1)$ e $(0,1)$ in $(-1,0)$. Il ribaltamento rispetto all'asse orizzontale lascia fermo $(1,0)$ e manda $(0,1)$ in $(0,-1)$. Le due matrici sono dunque
+@ The anticlockwise rotation by $90°$ sends $(1,0)$ to $(0,1)$ and $(0,1)$ to $(-1,0)$. The flip about the horizontal axis leaves $(1,0)$ still and sends $(0,1)$ to $(0,-1)$. The two matrices are therefore
+$$R=\begin{pmatrix}0&-1\\1&0\end{pmatrix},\qquad S=\begin{pmatrix}1&0\\0&-1\end{pmatrix}.$$
+Una matrice si può pensare come una ricetta e il prodotto come il menù che le mette in fila: prima il soffritto, poi la cottura. Chi legge soltanto il menù ottiene lo stesso piatto di chi segue le due ricette separate.
+@ A matrix can be thought of as a recipe and the product as the menu that lines them up: first the browning, then the cooking. Whoever reads only the menu obtains the same dish as whoever follows the two separate recipes.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Certe ricette si possono scambiare senza danni, altre no. Con le matrici succede la stessa cosa, e un calcolo dice con esattezza quali coppie si possono scambiare.
+@ Some recipes can be swapped without harm, others cannot. The same happens with matrices, and a calculation says exactly which pairs can be swapped.
+- Una frittata non torna uovo. Molte matrici invece si annullano con un'altra matrice, l'inversa, e il determinante dirà quali.
+@ An omelette does not turn back into an egg. Many matrices, on the other hand, can be undone by another matrix, the inverse, and the determinant will tell which.
+
+# esperimento
+::: previsione Dove finisce la lettera F ¦ Where the letter F ends up
+Il laboratorio applica alla lettera F due trasformazioni in fila, nei due ordini possibili. Con la rotazione di $90°$ e la riflessione rispetto all'asse $x$, che cosa si vedrà?
+@ The lab applies two transformations in a row to the letter F, in the two possible orders. With the rotation by $90°$ and the reflection about the $x$ axis, what will we see?
+( ) Due figure uguali, perché le due azioni sono le stesse.
+@ Two identical figures, because the two actions are the same.
+(x) Due figure diverse, una opposta all'altra rispetto all'origine.
+@ Two different figures, one opposite to the other through the origin.
+( ) Una figura diritta e una allo specchio.
+@ One figure upright and one mirrored.
+( ) Due figure con aree diverse.
+@ Two figures with different areas.
+>>> esito
+Le due F sono entrambe allo specchio, perché in entrambi i casi c'è una riflessione sola, e hanno la stessa area. Stanno però da parti opposte dell'origine: il primo ordine dà la riflessione rispetto alla retta $y=-x$, il secondo rispetto a $y=x$. Le stesse azioni, in ordine diverso, danno trasformazioni diverse.
+@ Both Fs are mirrored, because in both cases there is a single reflection, and they have the same area. They lie, however, on opposite sides of the origin: the first order gives the reflection about the line $y=-x$, the second about $y=x$. The same actions, in a different order, give different transformations.
+:::
+::: laboratorio trasformazioni
+{"vista":"composizione","matrice":[[0,-1],[1,0]],"seconda":[[1,0],[0,-1]]}
+---
+La F tratteggiata grigia è quella di partenza, quella azzurra il passaggio intermedio, quella verde il risultato. Prova altre coppie e cerca due trasformazioni che si possano scambiare. Un suggerimento: la riduzione a metà.
+@ The grey dashed F is the starting one, the blue one the intermediate step, the green one the result. Try other pairs and look for two transformations that can be swapped. A hint: halving.
+:::
+La riduzione a metà si scambia con tutte le altre: rimpicciolire e poi ruotare, o ruotare e poi rimpicciolire, porta nello stesso posto. Anche due allungamenti lungo gli stessi assi si possono scambiare. Appena una delle due azioni cambia gli assi lungo cui agisce l'altra, l'ordine diventa importante. Conviene provare anche con due scorrimenti orizzontali, che si sommano e quindi si scambiano senza conseguenze.
+@ Halving can be swapped with all the others: shrinking and then turning, or turning and then shrinking, leads to the same place. Two stretches along the same axes can be swapped too. As soon as one of the two actions changes the axes along which the other works, the order becomes important. It is worth trying two horizontal shears as well, which add up and can therefore be swapped without consequences.
+
+# formalismo
+::: definizione Prodotto di una matrice per un vettore ¦ Product of a matrix and a vector
+Se $\vect{a}_1$ e $\vect{a}_2$ sono le colonne di $A$, allora $A\begin{pmatrix}x\\y\end{pmatrix}=x\,\vect{a}_1+y\,\vect{a}_2$: la combinazione lineare delle colonne con coefficienti $x$ e $y$.
+@ If $\vect{a}_1$ and $\vect{a}_2$ are the columns of $A$, then $A\begin{pmatrix}x\\y\end{pmatrix}=x\,\vect{a}_1+y\,\vect{a}_2$: the linear combination of the columns with coefficients $x$ and $y$.
+:::
+La definizione traduce l'idea delle due frecce. Il vettore $(x,y)$ è $x\vect{e}_1+y\vect{e}_2$, e una trasformazione lineare rispetta somme e multipli, quindi lo manda in $x$ volte l'immagine della prima freccia più $y$ volte l'immagine della seconda.
+@ The definition translates the idea of the two arrows. The vector $(x,y)$ is $x\vect{e}_1+y\vect{e}_2$, and a linear transformation respects sums and multiples, so it sends it to $x$ times the image of the first arrow plus $y$ times the image of the second.
+::: definizione Prodotto di matrici ¦ Matrix product
+Il prodotto $BA$ è la matrice dell'azione «prima $A$, poi $B$». La sua colonna $j$ è $B$ applicata alla colonna $j$ di $A$. L'elemento nella riga $i$ e nella colonna $j$ è
+@ The product $BA$ is the matrix of the action “first $A$, then $B$”. Its column $j$ is $B$ applied to column $j$ of $A$. The element in row $i$ and column $j$ is
+$$(BA)_{ij}=b_{i1}a_{1j}+b_{i2}a_{2j}+\dots$$
+cioè la riga $i$ di $B$ moltiplicata, elemento per elemento, per la colonna $j$ di $A$.
+@ that is, row $i$ of $B$ multiplied, element by element, by column $j$ of $A$.
+:::
+L'ordine di scrittura può confondere: in $BA\vect{x}$ agisce per prima la matrice più vicina al vettore, quella a destra, come in $f(g(x))$ si calcola prima $g$. Per i due fogli
+@ The order of writing can confuse: in $BA\vect{x}$ the matrix that acts first is the one nearest the vector, on the right, just as in $f(g(x))$ we compute $g$ first. For the two sheets
+$$SR=\begin{pmatrix}1&0\\0&-1\end{pmatrix}\begin{pmatrix}0&-1\\1&0\end{pmatrix}=\begin{pmatrix}0&-1\\-1&0\end{pmatrix},\qquad RS=\begin{pmatrix}0&1\\1&0\end{pmatrix}.$$
+Accanto a dove vanno le frecce c'è una seconda informazione da leggere in una matrice: di quanto cambiano le aree. Il quadrato di lati $\vect{e}_1$ ed $\vect{e}_2$, che ha area $1$, diventa il parallelogramma con lati le due colonne.
+@ Besides where the arrows go, there is a second piece of information to read in a matrix: by how much areas change. The square with sides $\vect{e}_1$ and $\vect{e}_2$, which has area $1$, becomes the parallelogram whose sides are the two columns.
+::: approfondimento Che cosa resta fuori dalle matrici ¦ What matrices leave out
+Una matrice lascia sempre l'origine dov'è, perché la combinazione delle colonne con coefficienti nulli è il vettore nullo. Lo spostamento di una figura verso destra di tre unità è quindi fuori dalla portata di una matrice $2\times 2$, benché sia il movimento più semplice di tutti. La grafica al calcolatore aggira l'ostacolo aggiungendo una coordinata, come racconta la lezione sulle [applicazioni lineari](unit:applicazioni-lineari-4). Restano fuori anche le deformazioni che curvano le rette, come una lente o un'onda: lontano da un punto una matrice le descrive male, mentre vicino a un punto ne è la migliore approssimazione, ed è così che le derivate in più variabili diventano matrici.
+@ A matrix always leaves the origin where it is, because the combination of the columns with zero coefficients is the zero vector. Moving a figure three units to the right is therefore beyond the reach of a $2\times 2$ matrix, although it is the simplest movement of all. Computer graphics gets around the obstacle by adding a coordinate, as the lesson on [linear maps](unit:applicazioni-lineari-4) tells. Deformations that bend lines, such as a lens or a wave, are left out too: far from a point a matrix describes them badly, while near a point it is their best approximation, and this is how derivatives in several variables become matrices.
+:::
+::: lettura L'area del parallelogramma ¦ The area of the parallelogram
+{{fig:area}}
+---
+$$\det\begin{pmatrix}\parte{u}{a}&\parte{v}{b}\\\parte{u}{c}&\parte{v}{d}\end{pmatrix}=\parte{r}{ad}-\parte{q}{bc}$$
+Nel disegno la prima colonna è $(3,1)$ e la seconda $(1,2)$.
+@ In the drawing the first column is $(3,1)$ and the second $(1,2)$.
+[u] $(a,c)$ : la prima colonna, dove finisce $\vect{e}_1$; qui $(3,1)$
+@ the first column, where $\vect{e}_1$ ends up; here $(3,1)$
+[v] $(b,d)$ : la seconda colonna, dove finisce $\vect{e}_2$; qui $(1,2)$
+@ the second column, where $\vect{e}_2$ ends up; here $(1,2)$
+[r] $ad$ : il prodotto sulla diagonale principale, qui $3\cdot 2=6$
+@ the product along the main diagonal, here $3\cdot 2=6$
+[q] $bc$ : il prodotto sull'altra diagonale, qui $1\cdot 1=1$
+@ the product along the other diagonal, here $1\cdot 1=1$
+[s] area : la differenza, $6-1=5$
+@ the difference, $6-1=5$
+:::
+::: definizione Determinante di una matrice $2\times 2$ ¦ Determinant of a $2\times 2$ matrix
+Il **determinante** di $\begin{pmatrix}a&b\\c&d\end{pmatrix}$ è il numero $ad-bc$. Il suo valore assoluto è il fattore per cui si moltiplicano tutte le aree. Il segno è positivo se la trasformazione conserva il verso di rotazione, negativo se lo inverte, come fa uno specchio.
+@ The **determinant** of $\begin{pmatrix}a&b\\c&d\end{pmatrix}$ is the number $ad-bc$. Its absolute value is the factor by which all areas are multiplied. The sign is positive if the transformation preserves the sense of rotation, negative if it reverses it, as a mirror does.
+:::
+| Determinante | Che cosa succede alla figura |
+@ | Determinant | What happens to the figure |
+|---|---|
+| $1$ | l'area resta uguale, il verso anche |
+@ | $1$ | the area stays the same, and so does the sense |
+| $-1$ | l'area resta uguale, la figura si vede allo specchio |
+@ | $-1$ | the area stays the same, the figure is mirrored |
+| $\tfrac14$ | ogni area si riduce a un quarto |
+@ | $\tfrac14$ | every area shrinks to a quarter |
+| $0$ | la figura si schiaccia su una retta o su un punto |
+@ | $0$ | the figure is flattened onto a line or a point |
+Una proprietà discende dal significato, senza calcoli. Se $A$ moltiplica le aree per $\det A$ e poi $B$ le moltiplica per $\det B$, l'azione complessiva le moltiplica per il prodotto dei due numeri: $\det(BA)=\det B\,\det A$.
+@ One property follows from the meaning, with no calculation. If $A$ multiplies areas by $\det A$ and then $B$ multiplies them by $\det B$, the overall action multiplies them by the product of the two numbers: $\det(BA)=\det B\,\det A$.
+
+# dimostrazione
+::: legge L'area del parallelogramma ¦ The area of the parallelogram
+Il parallelogramma di lati $(a,c)$ e $(b,d)$, con $a,b,c,d$ positivi e $ad>bc$, ha area $ad-bc$.
+@ The parallelogram with sides $(a,c)$ and $(b,d)$, with $a,b,c,d$ positive and $ad>bc$, has area $ad-bc$.
+:::
+**Dimostrazione.** Il parallelogramma sta dentro il rettangolo di vertici $(0,0)$ e $(a+b,\,c+d)$, di area $(a+b)(c+d)=ac+ad+bc+bd$. Ciò che avanza si divide in pezzi semplici: due triangoli rettangoli di cateti $a$ e $c$, in tutto $ac$; due triangoli di cateti $b$ e $d$, in tutto $bd$; due rettangoli di lati $b$ e $c$, in tutto $2bc$. Sottraendo:
+@ **Proof.** The parallelogram lies inside the rectangle with vertices $(0,0)$ and $(a+b,\,c+d)$, of area $(a+b)(c+d)=ac+ad+bc+bd$. What is left over splits into simple pieces: two right triangles with legs $a$ and $c$, in all $ac$; two triangles with legs $b$ and $d$, in all $bd$; two rectangles with sides $b$ and $c$, in all $2bc$. Subtracting:
+$$ac+ad+bc+bd-ac-bd-2bc=ad-bc.\qquad\square$$
+::: legge Il determinante di un prodotto ¦ The determinant of a product
+Per matrici $2\times 2$ vale $\det(BA)=\det B\,\det A$.
+@ For $2\times 2$ matrices, $\det(BA)=\det B\,\det A$.
+:::
+**Dimostrazione.** Con $B=\begin{pmatrix}p&q\\r&s\end{pmatrix}$ e $A=\begin{pmatrix}a&b\\c&d\end{pmatrix}$ si ha $BA=\begin{pmatrix}pa+qc&pb+qd\\ra+sc&rb+sd\end{pmatrix}$. Il determinante è $(pa+qc)(rb+sd)-(pb+qd)(ra+sc)$. Sviluppando, i termini $prab$ e $qscd$ compaiono con segni opposti e si cancellano. Restano $psad+qrbc-psbc-qrad$, cioè $(ps-qr)(ad-bc)$. $\square$
+@ **Proof.** With $B=\begin{pmatrix}p&q\\r&s\end{pmatrix}$ and $A=\begin{pmatrix}a&b\\c&d\end{pmatrix}$ we have $BA=\begin{pmatrix}pa+qc&pb+qd\\ra+sc&rb+sd\end{pmatrix}$. The determinant is $(pa+qc)(rb+sd)-(pb+qd)(ra+sc)$. Expanding, the terms $prab$ and $qscd$ appear with opposite signs and cancel. What remains is $psad+qrbc-psbc-qrad$, that is $(ps-qr)(ad-bc)$. $\square$
+
+# esempi
+::: esempio I due fogli ¦ The two sheets
+Dove finisce il punto $(2,1)$ con «prima rotazione, poi riflessione»? E con l'ordine opposto?
+@ Where does the point $(2,1)$ end up with “first rotation, then reflection”? And with the opposite order?
+**Un passo alla volta.** La rotazione manda $(2,1)$ in $2(0,1)+1(-1,0)=(-1,2)$. La riflessione cambia segno alla seconda coordinata: $(-1,-2)$.
+@ **One step at a time.** The rotation sends $(2,1)$ to $2(0,1)+1(-1,0)=(-1,2)$. The reflection changes the sign of the second coordinate: $(-1,-2)$.
+**Con il prodotto.** $SR\begin{pmatrix}2\\1\end{pmatrix}=2\begin{pmatrix}0\\-1\end{pmatrix}+1\begin{pmatrix}-1\\0\end{pmatrix}=\begin{pmatrix}-1\\-2\end{pmatrix}$, lo stesso punto in un colpo solo.
+@ **With the product.** $SR\begin{pmatrix}2\\1\end{pmatrix}=2\begin{pmatrix}0\\-1\end{pmatrix}+1\begin{pmatrix}-1\\0\end{pmatrix}=\begin{pmatrix}-1\\-2\end{pmatrix}$, the same point in a single stroke.
+**L'altro ordine.** $RS\begin{pmatrix}2\\1\end{pmatrix}=\begin{pmatrix}1\\2\end{pmatrix}$. I due risultati sono opposti, come le due F del laboratorio.
+@ **The other order.** $RS\begin{pmatrix}2\\1\end{pmatrix}=\begin{pmatrix}1\\2\end{pmatrix}$. The two results are opposite, like the two Fs of the lab.
+:::
+::: esempio Un prodotto riga per colonna ¦ A product, row by column
+Calcolare $BA$ con $B=\begin{pmatrix}2&1\\0&3\end{pmatrix}$ e $A=\begin{pmatrix}1&4\\2&-1\end{pmatrix}$, e controllare il determinante.
+@ Calculate $BA$ with $B=\begin{pmatrix}2&1\\0&3\end{pmatrix}$ and $A=\begin{pmatrix}1&4\\2&-1\end{pmatrix}$, and check the determinant.
+**Prima colonna.** $B$ applicata a $(1,2)$: $1(2,0)+2(1,3)=(4,6)$.
+@ **First column.** $B$ applied to $(1,2)$: $1(2,0)+2(1,3)=(4,6)$.
+**Seconda colonna.** $B$ applicata a $(4,-1)$: $4(2,0)-(1,3)=(7,-3)$. Quindi $BA=\begin{pmatrix}4&7\\6&-3\end{pmatrix}$.
+@ **Second column.** $B$ applied to $(4,-1)$: $4(2,0)-(1,3)=(7,-3)$. Hence $BA=\begin{pmatrix}4&7\\6&-3\end{pmatrix}$.
+**Il controllo.** $\det B=6$, $\det A=-1-8=-9$, e il prodotto è $-54$. Direttamente: $4\cdot(-3)-7\cdot 6=-12-42=-54$.
+@ **The check.** $\det B=6$, $\det A=-1-8=-9$, and the product is $-54$. Directly: $4\cdot(-3)-7\cdot 6=-12-42=-54$.
+:::
+
+::: esempio Annullare un'azione ¦ Undoing an action
+Lo scorrimento $A=\begin{pmatrix}1&2\\0&1\end{pmatrix}$ sposta ogni punto verso destra del doppio della sua altezza. Quale matrice lo annulla?
+@ The shear $A=\begin{pmatrix}1&2\\0&1\end{pmatrix}$ moves every point to the right by twice its height. Which matrix undoes it?
+**A parole.** Per tornare indietro si sposta ogni punto verso sinistra della stessa quantità. L'altezza dei punti è rimasta uguale, quindi la quantità si legge ancora: $B=\begin{pmatrix}1&-2\\0&1\end{pmatrix}$.
+@ **In words.** To go back, every point is moved to the left by the same amount. The height of the points has not changed, so the amount can still be read: $B=\begin{pmatrix}1&-2\\0&1\end{pmatrix}$.
+**Con il prodotto.** Le colonne di $A$ sono $(1,0)$ e $(2,1)$. $B$ le manda in $(1,0)$ e in $2(1,0)+1(-2,1)=(0,1)$: le due frecce sono tornate al loro posto, cioè $BA=I$.
+@ **With the product.** The columns of $A$ are $(1,0)$ and $(2,1)$. $B$ sends them to $(1,0)$ and to $2(1,0)+1(-2,1)=(0,1)$: the two arrows are back in their place, that is $BA=I$.
+**Che cosa serve per poter tornare.** Una proiezione schiaccia molti punti nello stesso posto, e nessuna matrice può sapere da dove venivano. Lo scorrimento ha determinante $1$, la proiezione $0$: la differenza sta lì.
+@ **What is needed to go back.** A projection flattens many points onto the same place, and no matrix can know where they came from. The shear has determinant $1$, the projection $0$: that is where the difference lies.
+:::
+
+# errori
+::: errore Moltiplicare posto per posto ¦ Multiplying place by place
+La somma di matrici si fa elemento per elemento, e viene spontaneo moltiplicare allo stesso modo. Per $R$ e $S$ si otterrebbe la matrice nulla, che manda tutto nell'origine: è chiaro che una rotazione seguita da uno specchio fa altro. Si moltiplica riga per colonna.
+@ Matrices are added element by element, and it comes naturally to multiply in the same way. For $R$ and $S$ we would get the zero matrix, which sends everything to the origin: clearly a rotation followed by a mirror does something else. We multiply row by column.
+:::
+::: errore Scrivere le azioni nell'ordine in cui si raccontano ¦ Writing the actions in the order they are told
+«Prima $A$, poi $B$» si scrive $BA$. Chi scrive $AB$ calcola la sequenza opposta. Un rimedio semplice è immaginare il vettore a destra e chiedersi quale matrice lo tocca per prima.
+@ “First $A$, then $B$” is written $BA$. Whoever writes $AB$ computes the opposite sequence. A simple remedy is to imagine the vector on the right and ask which matrix touches it first.
+:::
+::: errore Pensare che il determinante si sommi ¦ Thinking that the determinant adds up
+Si ha $\det(BA)=\det B\,\det A$, e per la somma una regola simile manca. Con $A=B=I$ si ottiene $\det(A+B)=\det(2I)=4$, mentre $\det A+\det B=2$.
+@ We have $\det(BA)=\det B\,\det A$, and there is no similar rule for the sum. With $A=B=I$ we get $\det(A+B)=\det(2I)=4$, while $\det A+\det B=2$.
+:::
+
+# esercizi
+::: esercizio Leggere una matrice ¦ Reading a matrix [base]
+Che cosa fa $\begin{pmatrix}3&0\\0&\tfrac13\end{pmatrix}$ alle due frecce e alle aree?
+@ What does $\begin{pmatrix}3&0\\0&\tfrac13\end{pmatrix}$ do to the two arrows and to areas?
+>>> soluzione
+**Le frecce.** $(1,0)$ diventa $(3,0)$, tre volte più lunga; $(0,1)$ diventa $(0,\tfrac13)$, tre volte più corta.
+@ **The arrows.** $(1,0)$ becomes $(3,0)$, three times longer; $(0,1)$ becomes $(0,\tfrac13)$, three times shorter.
+---
+**Le aree.** Il determinante è $3\cdot\tfrac13=1$: ogni area resta uguale, anche se la figura cambia forma.
+@ **The areas.** The determinant is $3\cdot\tfrac13=1$: every area stays the same, even though the figure changes shape.
+:::
+::: esercizio Due ordini a confronto ¦ Two orders compared [base]
+Calcola $AB$ e $BA$ con $A=\begin{pmatrix}1&1\\0&1\end{pmatrix}$ e $B=\begin{pmatrix}2&0\\0&1\end{pmatrix}$.
+@ Calculate $AB$ and $BA$ with $A=\begin{pmatrix}1&1\\0&1\end{pmatrix}$ and $B=\begin{pmatrix}2&0\\0&1\end{pmatrix}$.
+>>> soluzione
+**$AB$.** Le colonne di $B$ sono $(2,0)$ e $(0,1)$: $A$ le manda in $(2,0)$ e $(1,1)$, quindi $AB=\begin{pmatrix}2&1\\0&1\end{pmatrix}$.
+@ **$AB$.** The columns of $B$ are $(2,0)$ and $(0,1)$: $A$ sends them to $(2,0)$ and $(1,1)$, so $AB=\begin{pmatrix}2&1\\0&1\end{pmatrix}$.
+---
+**$BA$.** Le colonne di $A$ sono $(1,0)$ e $(1,1)$: $B$ le manda in $(2,0)$ e $(2,1)$, quindi $BA=\begin{pmatrix}2&2\\0&1\end{pmatrix}$.
+@ **$BA$.** The columns of $A$ are $(1,0)$ and $(1,1)$: $B$ sends them to $(2,0)$ and $(2,1)$, so $BA=\begin{pmatrix}2&2\\0&1\end{pmatrix}$.
+---
+**Il confronto.** Le due matrici sono diverse. Hanno lo stesso determinante, $2$, com'è inevitabile.
+@ **The comparison.** The two matrices are different. They have the same determinant, $2$, as is inevitable.
+:::
+::: esercizio Quattro quarti di giro ¦ Four quarter turns [medio]
+Con $R=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$ calcola $R^2$ e $R^4$. Quanto vale $R^{2026}$?
+@ With $R=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$ calculate $R^2$ and $R^4$. What is $R^{2026}$?
+>>> soluzione
+**$R^2$.** Due quarti di giro sono mezzo giro: $R^2=\begin{pmatrix}-1&0\\0&-1\end{pmatrix}=-I$. Il calcolo riga per colonna lo conferma.
+@ **$R^2$.** Two quarter turns make a half turn: $R^2=\begin{pmatrix}-1&0\\0&-1\end{pmatrix}=-I$. The row by column calculation confirms it.
+---
+**$R^4$.** $(-I)(-I)=I$: dopo un giro completo ogni vettore è tornato al suo posto.
+@ **$R^4$.** $(-I)(-I)=I$: after a full turn every vector is back in its place.
+---
+**La potenza grande.** $2026=4\cdot 506+2$, quindi $R^{2026}=(R^4)^{506}R^2=-I$.
+@ **The large power.** $2026=4\cdot 506+2$, so $R^{2026}=(R^4)^{506}R^2=-I$.
+:::
+::: esercizio Matrici che si annullano ¦ Matrices that cancel out [medio]
+Trova due matrici $2\times 2$ diverse da zero il cui prodotto sia la matrice nulla. Perché con i numeri è impossibile?
+@ Find two non-zero $2\times 2$ matrices whose product is the zero matrix. Why is it impossible with numbers?
+>>> soluzione
+**L'idea.** Serve una prima azione che porti tutto dentro una retta e una seconda che schiacci proprio quella retta.
+@ **The idea.** We need a first action that carries everything into a line and a second that flattens precisely that line.
+---
+**Un esempio.** $A=\begin{pmatrix}1&0\\0&0\end{pmatrix}$ proietta sull'asse $x$, $B=\begin{pmatrix}0&0\\0&1\end{pmatrix}$ sull'asse $y$. Infatti $BA=\begin{pmatrix}0&0\\0&0\end{pmatrix}$.
+@ **An example.** $A=\begin{pmatrix}1&0\\0&0\end{pmatrix}$ projects onto the $x$ axis, $B=\begin{pmatrix}0&0\\0&1\end{pmatrix}$ onto the $y$ axis. Indeed $BA=\begin{pmatrix}0&0\\0&0\end{pmatrix}$.
+---
+**I numeri.** Un numero diverso da zero ha sempre un inverso, che permette di semplificare. Queste matrici hanno determinante nullo e sono prive di inversa.
+@ **Numbers.** A non-zero number always has an inverse, which allows cancelling. These matrices have zero determinant and have no inverse.
+:::
+::: esercizio Chi si scambia con tutti ¦ What commutes with everything [avanzato]
+Quali matrici $C=\begin{pmatrix}p&q\\r&s\end{pmatrix}$ soddisfano $CA=AC$ per ogni matrice $A$?
+@ Which matrices $C=\begin{pmatrix}p&q\\r&s\end{pmatrix}$ satisfy $CA=AC$ for every matrix $A$?
+>>> soluzione
+**Prima prova.** Con $A=\begin{pmatrix}1&0\\0&0\end{pmatrix}$ si ha $CA=\begin{pmatrix}p&0\\r&0\end{pmatrix}$ e $AC=\begin{pmatrix}p&q\\0&0\end{pmatrix}$. Devono coincidere, quindi $q=r=0$.
+@ **First test.** With $A=\begin{pmatrix}1&0\\0&0\end{pmatrix}$ we have $CA=\begin{pmatrix}p&0\\r&0\end{pmatrix}$ and $AC=\begin{pmatrix}p&q\\0&0\end{pmatrix}$. They must coincide, so $q=r=0$.
+---
+**Seconda prova.** Con $A=\begin{pmatrix}0&1\\0&0\end{pmatrix}$ si ha $CA=\begin{pmatrix}0&p\\0&0\end{pmatrix}$ e $AC=\begin{pmatrix}0&s\\0&0\end{pmatrix}$, quindi $p=s$.
+@ **Second test.** With $A=\begin{pmatrix}0&1\\0&0\end{pmatrix}$ we have $CA=\begin{pmatrix}0&p\\0&0\end{pmatrix}$ and $AC=\begin{pmatrix}0&s\\0&0\end{pmatrix}$, so $p=s$.
+---
+**La risposta.** Restano le matrici $pI$, gli ingrandimenti uguali in ogni direzione. Queste si scambiano davvero con tutte: $(pI)A=pA=A(pI)$.
+@ **The answer.** What remains are the matrices $pI$, the scalings equal in every direction. These really do commute with all: $(pI)A=pA=A(pI)$.
+:::
+
+# domande
+::: domanda L'ordine delle azioni ¦ The order of the actions
+Si vuole prima raddoppiare le lunghezze orizzontali con $D$ e poi ruotare con $R$. Quale prodotto descrive la sequenza?
+@ We want first to double horizontal lengths with $D$ and then to rotate with $R$. Which product describes the sequence?
+(x) $RD$ | Agisce per prima la matrice a contatto con il vettore: in $RD\vect{x}$ è $D$.
+@ $RD$ | The matrix in contact with the vector acts first: in $RD\vect{x}$ it is $D$.
+( ) $DR$ | Così si ruota per prima cosa, e l'allungamento orizzontale colpisce la figura già girata.
+@ $DR$ | This rotates first, and the horizontal stretch hits the figure once it has turned.
+( ) È indifferente, perché il determinante è lo stesso. | Il determinante dei due prodotti coincide, le matrici no: la figura finale è diversa.
+@ It makes no difference, because the determinant is the same. | The determinants of the two products coincide, the matrices do not: the final figure is different.
+:::
+::: domanda Determinante zero ¦ Zero determinant
+Una matrice $2\times 2$ ha determinante zero. Quale affermazione è vera?
+@ A $2\times 2$ matrix has zero determinant. Which statement is true?
+( ) È la matrice nulla. | La proiezione $\begin{pmatrix}1&0\\0&0\end{pmatrix}$ ha determinante zero e lascia fermi tutti i punti dell'asse $x$.
+@ It is the zero matrix. | The projection $\begin{pmatrix}1&0\\0&0\end{pmatrix}$ has zero determinant and leaves all the points of the $x$ axis still.
+(x) Le sue colonne stanno sulla stessa retta. | Il parallelogramma ha area nulla quando i due lati hanno la stessa direzione, oppure uno di essi è nullo.
+@ Its columns lie on the same line. | The parallelogram has zero area when its two sides have the same direction, or when one of them is zero.
+( ) Lascia ogni area uguale. | Per conservare le aree serve $\lvert\det A\rvert=1$.
+@ It leaves every area unchanged. | To preserve areas we need $\lvert\det A\rvert=1$.
+:::
+::: domanda Due specchi ¦ Two mirrors
+Si applicano due riflessioni una dopo l'altra. Che cosa si può dire del risultato?
+@ Two reflections are applied one after the other. What can be said of the result?
+( ) È ancora una riflessione. | Una riflessione ha determinante $-1$, mentre qui il determinante è $(-1)(-1)=1$.
+@ It is again a reflection. | A reflection has determinant $-1$, while here the determinant is $(-1)(-1)=1$.
+( ) È sempre l'identità. | Lo è quando i due specchi coincidono. Con specchi diversi si ottiene una rotazione.
+@ It is always the identity. | It is when the two mirrors coincide. With different mirrors we get a rotation.
+(x) Conserva il verso delle figure. | Il determinante è $1$: il secondo specchio rimette a posto ciò che il primo aveva rovesciato.
+@ It preserves the sense of figures. | The determinant is $1$: the second mirror puts right what the first had reversed.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Le colonne di una matrice sono le immagini di $(1,0)$ e $(0,1)$.
+@ The columns of a matrix are the images of $(1,0)$ and $(0,1)$.
+- $BA$ significa prima $A$, poi $B$, e in generale $BA\neq AB$.
+@ $BA$ means first $A$, then $B$, and in general $BA\neq AB$.
+- Il determinante dice di quanto si moltiplicano le aree; il segno dice se la figura si vede allo specchio.
+@ The determinant tells by how much areas are multiplied; the sign tells whether the figure is mirrored.
+- Determinante zero significa che una dimensione è andata persa.
+@ Zero determinant means that a dimension has been lost.
+- $\det(BA)=\det B\,\det A$.
+@ $\det(BA)=\det B\,\det A$.
+:::
+**Prima di questa lezione**: i vettori nel piano e [Un punto che accontenta tutti](unit:sistemi-lineari-1).
+@ **Before this lesson**: vectors in the plane and [One point that satisfies everyone](unit:sistemi-lineari-1).
+**Dopo questa lezione**: [Prodotto, inversa, determinante](unit:matrici-e-determinanti-2), con matrici di ogni dimensione.
+@ **After this lesson**: [Product, inverse, determinant](unit:matrici-e-determinanti-2), with matrices of every size.
+**Per approfondire**: G. Strang, *Introduction to Linear Algebra*, i capitoli sul prodotto e sui determinanti; la serie video *Essence of Linear Algebra* di 3Blue1Brown.
+@ **Further reading**: G. Strang, *Introduction to Linear Algebra*, the chapters on the product and on determinants; the video series *Essence of Linear Algebra* by 3Blue1Brown.

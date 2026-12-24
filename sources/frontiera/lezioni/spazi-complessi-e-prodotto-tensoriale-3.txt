@@ -1,0 +1,314 @@
+unit: spazi-complessi-e-prodotto-tensoriale-3
+titolo: Calcolare con i prodotti tensoriali ¦ Calculating with tensor products
+sottotitolo: Dalla lista alla tabella e ritorno, e come riconoscere un prodotto ¦ From the list to the table and back, and how to recognise a product
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Una matrice troppo grande per esistere ¦ A matrix too large to exist
+Venti sistemi a due stati, uniti, si descrivono con $2^{20}$ numeri, circa un milione. Un calcolatore li tiene in memoria senza fatica. La matrice di una trasformazione avrebbe però un milione di righe e un milione di colonne: mille miliardi di elementi. Come si applica la trasformazione senza scriverla mai?
+@ Twenty two-state systems, joined, are described by $2^{20}$ numbers, about a million. A computer holds them in memory without effort. The matrix of a transformation, however, would have a million rows and a million columns: a thousand billion elements. How do we apply the transformation without ever writing it?
+:::
+Quasi sempre la trasformazione tocca uno o due sistemi alla volta, e la sua matrice enorme è piena di zeri disposti con regolarità. Basta sapere quali numeri della lista parlano fra loro. Per scoprirlo conviene piegare la lista in una tabella: agire sul primo sistema diventa agire sulle righe, agire sul secondo diventa agire sulle colonne. La stessa piega permette di rispondere all'altra domanda pratica, se una lista sia il prodotto di due più corte.
+@ Almost always the transformation touches one or two systems at a time, and its enormous matrix is full of regularly arranged zeros. It is enough to know which numbers of the list talk to each other. To find out it is best to fold the list into a table: acting on the first system becomes acting on the rows, acting on the second becomes acting on the columns. The same fold lets us answer the other practical question, whether a list is the product of two shorter ones.
+
+# idea
+::: idea Piegare la lista ¦ Folding the list
+La lista di un sistema composto è una tabella letta riga per riga. Ripiegandola si vede la struttura: ogni riga appartiene a uno stato del primo sistema, ogni colonna a uno stato del secondo. Una tabella con tutte le righe proporzionali fra loro è un prodotto. Una tabella che non lo è ha bisogno di più prodotti sommati, e la decomposizione ai valori singolari trova i meno possibili.
+@ The list of a composite system is a table read row by row. Folding it back we see the structure: each row belongs to a state of the first system, each column to a state of the second. A table whose rows are all proportional to one another is a product. Any other table needs several products added together, and the singular value decomposition finds the fewest possible.
+:::
+Un quaderno a quadretti contiene le stesse cifre di una lunga striscia di carta. Sul quaderno però gli allineamenti si vedono, e una somma in colonna si fa in un attimo.
+@ A squared notebook contains the same digits as a long strip of paper. In the notebook, however, the alignments can be seen, and a sum in columns is done in a moment.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Il quaderno ha due direzioni. Con tre o più sistemi la tabella diventa un parallelepipedo, e poi un oggetto senza figura: la regola degli indici resta la stessa.
+@ The notebook has two directions. With three or more systems the table becomes a parallelepiped, and then an object without a picture: the rule of the indices stays the same.
+- Sulla striscia si può tagliare dove si vuole. Qui la piega va fatta esattamente alla lunghezza del secondo sistema, altrimenti righe e colonne perdono significato.
+@ On the strip we can cut wherever we like. Here the fold must be made exactly at the length of the second system, otherwise rows and columns lose their meaning.
+
+# esperimento
+::: previsione Due porte e un legame ¦ Two gates and a link
+Da $(1,0,0,0)$ si applica $H$ al primo sistema e poi una porta che scambia gli stati del secondo quando il primo è nel suo secondo stato. La lista finale è $\tfrac1{\sqrt2}(1,0,0,1)$. È un prodotto?
+@ From $(1,0,0,0)$ we apply $H$ to the first system and then a gate that swaps the states of the second when the first is in its second state. The final list is $\tfrac1{\sqrt2}(1,0,0,1)$. Is it a product?
+( ) Sì, perché si è partiti da un prodotto.
+@ Yes, because we started from a product.
+( ) Sì, di $\tfrac1{\sqrt2}(1,1)$ con se stesso.
+@ Yes, of $\tfrac1{\sqrt2}(1,1)$ with itself.
+(x) No.
+@ No.
+( ) Dipende dalla fase.
+@ It depends on the phase.
+>>> esito
+Piegata, la lista è $\tfrac1{\sqrt2}\begin{pmatrix}1&0\\0&1\end{pmatrix}$, con determinante $\tfrac12$: le due righe non sono proporzionali. Il prodotto di $\tfrac1{\sqrt2}(1,1)$ con se stesso sarebbe $\tfrac12(1,1,1,1)$. La seconda porta collega i due sistemi, e un prodotto in ingresso può uscirne intrecciato.
+@ Folded, the list is $\tfrac1{\sqrt2}\begin{pmatrix}1&0\\0&1\end{pmatrix}$, with determinant $\tfrac12$: the two rows are not proportional. The product of $\tfrac1{\sqrt2}(1,1)$ with itself would be $\tfrac12(1,1,1,1)$. The second gate links the two systems, and a product at the input can come out entangled.
+:::
+::: laboratorio circuiti
+{"qubit":2,"porte":"H 0; CNOT 0 1","esempi":false,"strumenti":["ampiezze"]}
+---
+Avanza una porta alla volta e piega mentalmente le quattro barre in una tabella due per due. Dopo quale porta le righe smettono di essere proporzionali? Aggiungi poi una porta su un filo solo e controlla se la risposta cambia.
+@ Advance one gate at a time and mentally fold the four bars into a two by two table. After which gate do the rows cease to be proportional? Then add a gate on a single wire and check whether the answer changes.
+:::
+Dopo $H$ la tabella è $\tfrac1{\sqrt2}\begin{pmatrix}1&0\\1&0\end{pmatrix}$, un prodotto; dopo la seconda porta non lo è più. Nessuna porta su un filo solo può rimediare: agisce sulle righe o sulle colonne con una matrice invertibile, e il rango della tabella resta $2$. Per sciogliere il legame serve un'altra porta che tocchi entrambi i fili. È una proprietà dell'algebra, e in fisica prende il nome di **entanglement**.
+@ After $H$ the table is $\tfrac1{\sqrt2}\begin{pmatrix}1&0\\1&0\end{pmatrix}$, a product; after the second gate it no longer is. No gate on a single wire can repair this: it acts on the rows or on the columns with an invertible matrix, and the rank of the table stays $2$. To undo the link we need another gate that touches both wires. It is a property of algebra, and in physics it is called **entanglement**.
+
+# formalismo
+Contiamo gli stati da zero. Se il primo sistema ha $m$ stati e il secondo $n$, la casella $(i,j)$ della tabella occupa nella lista il posto $k=i\cdot n+j$. Al contrario, $i$ e $j$ sono il quoziente e il resto della divisione di $k$ per $n$.
+@ We count the states from zero. If the first system has $m$ states and the second $n$, cell $(i,j)$ of the table occupies place $k=i\cdot n+j$ in the list. Conversely, $i$ and $j$ are the quotient and the remainder of the division of $k$ by $n$.
+::: legge Agire sulla tabella ¦ Acting on the table
+Sia $C$ la tabella $m\times n$ della lista $\vect{c}$. La tabella di $(A\otimes B)\vect{c}$ è $A\,C\,B^{\mathsf T}$.
+@ Let $C$ be the $m\times n$ table of the list $\vect{c}$. The table of $(A\otimes B)\vect{c}$ is $A\,C\,B^{\mathsf T}$.
+:::
+::: lettura Righe da una parte, colonne dall'altra ¦ Rows on one side, columns on the other
+{{fig:piega}}
+---
+$$(\parte{a}{A}\otimes\parte{b}{B})\,\parte{c}{\vect{c}}\quad\longleftrightarrow\quad \parte{a}{A}\;\parte{c}{C}\;\parte{b}{B}^{\mathsf T}$$
+[c] $\vect{c},\,C$ : gli stessi numeri: in fila oppure piegati in tabella
+@ the same numbers: in a row or folded into a table
+[a] $A$ : agisce sul primo sistema, quindi combina le righe
+@ it acts on the first system, so it combines the rows
+[b] $B$ : agisce sul secondo, quindi combina le colonne
+@ it acts on the second, so it combines the columns
+:::
+Con $B=I$ basta calcolare $AC$: si applica $A$ a ogni colonna separatamente. La matrice grande scompare dal calcolo.
+@ With $B=I$ it is enough to calculate $AC$: we apply $A$ to each column separately. The large matrix disappears from the calculation.
+| Per $n$ sistemi a due stati | Con la matrice intera | Con la piega |
+@ | For $n$ two-state systems | With the whole matrix | With the fold |
+|---|---|---|
+| numeri da conservare | $4^n$ | $2^n$ |
+@ | numbers to store | $4^n$ | $2^n$ |
+| moltiplicazioni per una porta su un sistema | $4^n$ | $2\cdot2^n$ |
+@ | multiplications for a gate on one system | $4^n$ | $2\cdot2^n$ |
+| con $n=20$ | mille miliardi | due milioni |
+@ | with $n=20$ | a thousand billion | two million |
+**Riconoscere un prodotto.** Si seguono quattro passi.
+@ **Recognising a product.** We follow four steps.
+1. Si piega la lista alla lunghezza del secondo sistema.
+@ Fold the list at the length of the second system.
+2. Si guarda se tutte le righe sono multiple di una stessa riga.
+@ See whether all the rows are multiples of a single row.
+3. Se lo sono, quella riga è $\vect{b}$ e i multipli formano $\vect{a}$: la lista è $\vect{a}\otimes\vect{b}$.
+@ If they are, that row is $\vect{b}$ and the multiples form $\vect{a}$: the list is $\vect{a}\otimes\vect{b}$.
+4. Se non lo sono, si scompone la tabella ai valori singolari.
+@ If they are not, decompose the table into singular values.
+::: legge Decomposizione di Schmidt ¦ Schmidt decomposition
+Ogni vettore $\vect{c}$ di un sistema composto si scrive $\vect{c}=\sum_{k=1}^{r}\sigma_k\,\vect{u}_k\otimes\vect{w}_k$, con $\sigma_1\ge\dots\ge\sigma_r>0$, i $\vect{u}_k$ ortonormali fra loro e i $\vect{w}_k$ ortonormali fra loro. Il numero $r$ è il rango della tabella, e $\vect{c}$ è un prodotto esattamente quando $r=1$. Se $\lVert\vect{c}\rVert=1$, allora $\sum\sigma_k^2=1$.
+@ Every vector $\vect{c}$ of a composite system can be written $\vect{c}=\sum_{k=1}^{r}\sigma_k\,\vect{u}_k\otimes\vect{w}_k$, with $\sigma_1\ge\dots\ge\sigma_r>0$, the $\vect{u}_k$ orthonormal to one another and the $\vect{w}_k$ orthonormal to one another. The number $r$ is the rank of the table, and $\vect{c}$ is a product exactly when $r=1$. If $\lVert\vect{c}\rVert=1$, then $\sum\sigma_k^2=1$.
+:::
+::: approfondimento Quanto sono intrecciati ¦ How entangled they are
+Il rango dice se due sistemi sono legati, i valori $\sigma_k$ dicono quanto. Con $\sigma_1^2=0{,}999$ e $\sigma_2^2=0{,}001$ lo stato è quasi un prodotto; con $\sigma_1^2=\sigma_2^2=\tfrac12$ il legame è il più forte possibile fra due sistemi a due stati. I numeri $\sigma_k^2$ hanno somma $1$ e si comportano come probabilità, quindi si può misurarne la dispersione con l'entropia, la stessa che si usa per l'informazione. I programmi che simulano la materia sfruttano questo fatto: tagliano una lunga catena di particelle in due, tengono soltanto i $\sigma_k$ più grandi, e descrivono con pochi numeri stati che altrimenti ne chiederebbero più di quanti atomi ci siano sulla Terra.
+@ The rank says whether two systems are linked, the values $\sigma_k$ say how much. With $\sigma_1^2=0.999$ and $\sigma_2^2=0.001$ the state is almost a product; with $\sigma_1^2=\sigma_2^2=\tfrac12$ the link is the strongest possible between two two-state systems. The numbers $\sigma_k^2$ add up to $1$ and behave like probabilities, so their spread can be measured with entropy, the same one used for information. The programs that simulate matter exploit this fact: they cut a long chain of particles in two, keep only the largest $\sigma_k$, and describe with few numbers states that would otherwise require more of them than there are atoms on Earth.
+:::
+
+# dimostrazione
+**La regola della tabella.** L'elemento $(i,j)$ di $(A\otimes B)\vect{c}$ è $\sum_{k,l}a_{ik}b_{jl}c_{kl}$, perché l'elemento di $A\otimes B$ che collega la casella $(k,l)$ alla casella $(i,j)$ è $a_{ik}b_{jl}$. Riordinando, $\sum_{k,l}a_{ik}\,c_{kl}\,(B^{\mathsf T})_{lj}=(ACB^{\mathsf T})_{ij}$. $\square$
+@ **The rule of the table.** Element $(i,j)$ of $(A\otimes B)\vect{c}$ is $\sum_{k,l}a_{ik}b_{jl}c_{kl}$, because the element of $A\otimes B$ linking cell $(k,l)$ to cell $(i,j)$ is $a_{ik}b_{jl}$. Reordering, $\sum_{k,l}a_{ik}\,c_{kl}\,(B^{\mathsf T})_{lj}=(ACB^{\mathsf T})_{ij}$. $\square$
+**La decomposizione di Schmidt.** Scriviamo la decomposizione ai valori singolari della tabella, nella versione complessa: $C=\sum_k\sigma_k\vect{u}_k\vect{v}_k^\dagger$. L'elemento $(i,j)$ è $\sum_k\sigma_k(\vect{u}_k)_i\overline{(\vect{v}_k)_j}$. Ponendo $\vect{w}_k=\overline{\vect{v}_k}$, questo è l'elemento $(i,j)$ di $\sum_k\sigma_k\,\vect{u}_k\otimes\vect{w}_k$, e coniugare tutte le componenti conserva l'ortonormalità. La somma dei quadrati dei moduli di $C$ è $\sum\sigma_k^2=\lVert\vect{c}\rVert^2$. $\square$
+@ **The Schmidt decomposition.** We write the singular value decomposition of the table, in the complex version: $C=\sum_k\sigma_k\vect{u}_k\vect{v}_k^\dagger$. Element $(i,j)$ is $\sum_k\sigma_k(\vect{u}_k)_i\overline{(\vect{v}_k)_j}$. Setting $\vect{w}_k=\overline{\vect{v}_k}$, this is element $(i,j)$ of $\sum_k\sigma_k\,\vect{u}_k\otimes\vect{w}_k$, and conjugating all the components preserves orthonormality. The sum of the squared moduli of $C$ is $\sum\sigma_k^2=\lVert\vect{c}\rVert^2$. $\square$
+**Le azioni locali conservano i $\sigma_k$.** Se $A$ e $B$ sono unitarie, $ACB^{\mathsf T}=\sum_k\sigma_k(A\vect{u}_k)(B\vect{w}_k)^{\mathsf T}$, con vettori ancora ortonormali: gli stessi valori singolari. Il legame fra due sistemi resta quindi immutato, qualunque cosa si faccia a ciascuno separatamente. $\square$
+@ **Local actions preserve the $\sigma_k$.** If $A$ and $B$ are unitary, $ACB^{\mathsf T}=\sum_k\sigma_k(A\vect{u}_k)(B\vect{w}_k)^{\mathsf T}$, with vectors still orthonormal: the same singular values. The link between two systems therefore stays unchanged, whatever is done to each separately. $\square$
+
+# esempi
+::: esempio Trovare i fattori ¦ Finding the factors
+La lista $(0{,}36;\;0{,}48;\;0{,}48;\;0{,}64)$ è un prodotto di due liste da due?
+@ Is the list $(0.36;\;0.48;\;0.48;\;0.64)$ a product of two lists of two?
+**La piega.** $\begin{pmatrix}0{,}36&0{,}48\\0{,}48&0{,}64\end{pmatrix}$. La seconda riga è $\tfrac43$ della prima.
+@ **The fold.** $\begin{pmatrix}0.36&0.48\\0.48&0.64\end{pmatrix}$. The second row is $\tfrac43$ of the first.
+**I fattori.** $\vect{b}$ proporzionale a $(3,4)$, $\vect{a}$ proporzionale a $\left(1,\tfrac43\right)$, cioè anche a $(3,4)$. Con lunghezza uno: $(0{,}6;\;0{,}8)\otimes(0{,}6;\;0{,}8)$.
+@ **The factors.** $\vect{b}$ proportional to $(3,4)$, $\vect{a}$ proportional to $\left(1,\tfrac43\right)$, that is also to $(3,4)$. With length one: $(0.6;\;0.8)\otimes(0.6;\;0.8)$.
+:::
+::: esempio Sei numeri, due modi di piegarli ¦ Six numbers, two ways of folding them
+$\vect{c}=(1,2,2,4,3,6)$ descrive due sistemi. È un prodotto se il primo ha $3$ stati e il secondo $2$? E se il primo ne ha $2$ e il secondo $3$?
+@ $\vect{c}=(1,2,2,4,3,6)$ describes two systems. Is it a product if the first has $3$ states and the second $2$? And if the first has $2$ and the second $3$?
+**Tre per due.** $\begin{pmatrix}1&2\\2&4\\3&6\end{pmatrix}$: righe proporzionali. $\vect{c}=(1,2,3)\otimes(1,2)$.
+@ **Three by two.** $\begin{pmatrix}1&2\\2&4\\3&6\end{pmatrix}$: proportional rows. $\vect{c}=(1,2,3)\otimes(1,2)$.
+**Due per tre.** $\begin{pmatrix}1&2&2\\4&3&6\end{pmatrix}$: righe con rapporti $4,\tfrac32,3$. Nessun prodotto.
+@ **Two by three.** $\begin{pmatrix}1&2&2\\4&3&6\end{pmatrix}$: rows with ratios $4,\tfrac32,3$. No product.
+**La lettura.** Essere un prodotto riguarda la lista **insieme** alla divisione in sistemi. La stessa fila di numeri può descrivere due parti indipendenti o due parti legate, secondo dove si traccia il confine.
+@ **The reading.** Being a product concerns the list **together with** the division into systems. The same row of numbers can describe two independent parts or two linked parts, depending on where the border is drawn.
+:::
+::: esempio Il legame più forte ¦ The strongest link
+Trovare la decomposizione di Schmidt di $\vect{c}=\tfrac12(1,1,1,-1)$.
+@ Find the Schmidt decomposition of $\vect{c}=\tfrac12(1,1,1,-1)$.
+**La tabella.** $C=\tfrac12\begin{pmatrix}1&1\\1&-1\end{pmatrix}$, con righe ortogonali e $C^{\mathsf T}C=\tfrac12I$.
+@ **The table.** $C=\tfrac12\begin{pmatrix}1&1\\1&-1\end{pmatrix}$, with orthogonal rows and $C^{\mathsf T}C=\tfrac12I$.
+**I valori.** $\sigma_1=\sigma_2=\tfrac1{\sqrt2}$: il massimo legame, come per $\tfrac1{\sqrt2}(1,0,0,1)$.
+@ **The values.** $\sigma_1=\sigma_2=\tfrac1{\sqrt2}$: the greatest link, as for $\tfrac1{\sqrt2}(1,0,0,1)$.
+**La scrittura.** Prendendo $\vect{u}_1=(1,0)$ e $\vect{u}_2=(0,1)$: $\vect{c}=\tfrac1{\sqrt2}(1,0)\otimes\tfrac{(1,1)}{\sqrt2}+\tfrac1{\sqrt2}(0,1)\otimes\tfrac{(1,-1)}{\sqrt2}$. I due stati diversi di cui si è parlato differiscono per una porta $H$ sul secondo sistema, un'azione locale: per questo i valori coincidono.
+@ **The writing.** Taking $\vect{u}_1=(1,0)$ and $\vect{u}_2=(0,1)$: $\vect{c}=\tfrac1{\sqrt2}(1,0)\otimes\tfrac{(1,1)}{\sqrt2}+\tfrac1{\sqrt2}(0,1)\otimes\tfrac{(1,-1)}{\sqrt2}$. The two states mentioned differ by an $H$ gate on the second system, a local action: this is why the values coincide.
+:::
+```python Una porta su un sistema, senza la matrice grande ¦ A gate on one system, without the large matrix
+from math import sqrt
+
+H = [[1 / sqrt(2), 1 / sqrt(2)], [1 / sqrt(2), -1 / sqrt(2)]]
+I = [[1, 0], [0, 1]]
+⟦conta¦count⟧ = 0
+
+def kron(A, B):
+    return [[a * b for a in ra for b in rb] for ra in A for rb in B]
+
+def ⟦intera¦whole⟧(A, k, n, c):
+    global ⟦conta¦count⟧
+    M = [[1]]
+    for q in range(n):
+        M = kron(M, A if q == k else I)
+    ⟦conta¦count⟧ += len(M) ** 2
+    return [sum(a * x for a, x in zip(r, c)) for r in M]
+
+def ⟦piegata¦folded⟧(A, k, n, c):
+    global ⟦conta¦count⟧
+    ⟦passo¦step⟧ = 2 ** (n - 1 - k)               # ⟦distanza fra i due numeri che si parlano¦distance between the two numbers that talk to each other⟧
+    c = list(c)
+    for i in range(2 ** n):
+        if (i // ⟦passo¦step⟧) % 2 == 0:
+            x, y = c[i], c[i + ⟦passo¦step⟧]
+            c[i], c[i + ⟦passo¦step⟧] = A[0][0] * x + A[0][1] * y, A[1][0] * x + A[1][1] * y
+            ⟦conta¦count⟧ += 4
+    return c
+
+for n in (2, 5, 8):
+    c = [1.0] + [0.0] * (2 ** n - 1)
+    d, ⟦costi¦costs⟧ = list(c), []
+    for ⟦metodo¦method⟧ in (⟦intera¦whole⟧, ⟦piegata¦folded⟧):
+        v, ⟦conta¦count⟧ = list(c), 0
+        for k in range(n):                            # ⟦H su ogni sistema¦H on every system⟧
+            v = ⟦metodo¦method⟧(H, k, n, v)
+        ⟦costi¦costs⟧.append((⟦conta¦count⟧, [round(x, 9) for x in v]))
+    print(n, ⟦costi¦costs⟧[0][1] == ⟦costi¦costs⟧[1][1], ⟦costi¦costs⟧[0][0], ⟦costi¦costs⟧[1][0], ⟦costi¦costs⟧[1][1][-1])
+>>> uscita
+2 True 32 16 0.5
+5 True 5120 320 0.176776695
+8 True 524288 4096 0.0625
+```
+
+# errori
+::: errore Piegare alla lunghezza sbagliata ¦ Folding at the wrong length
+La lunghezza di ogni riga è il numero di stati del **secondo** sistema. Con sistemi uguali l'errore passa inosservato; con sistemi diversi rovina tutto, come nell'esempio dei sei numeri.
+@ The length of each row is the number of states of the **second** system. With equal systems the mistake goes unnoticed; with different systems it ruins everything, as in the example of the six numbers.
+:::
+::: errore Coniugare $B$ invece di trasporla ¦ Conjugating $B$ instead of transposing it
+Nella regola $ACB^{\mathsf T}$ compare la trasposta semplice. Con numeri complessi, usare $B^\dagger$ significa applicare al secondo sistema la matrice $\bar B$.
+@ In the rule $ACB^{\mathsf T}$ the plain transpose appears. With complex numbers, using $B^\dagger$ means applying the matrix $\bar B$ to the second system.
+:::
+::: errore Dedurre l'indipendenza da zeri nella lista ¦ Deducing independence from zeros in the list
+$\tfrac1{\sqrt2}(1,0,0,1)$ ha due zeri ed è legatissimo; $(0,0,5,-5)$ ne ha due ed è un prodotto. Conta la disposizione nella tabella.
+@ $\tfrac1{\sqrt2}(1,0,0,1)$ has two zeros and is strongly linked; $(0,0,5,-5)$ has two and is a product. What counts is the arrangement in the table.
+:::
+
+# esercizi
+::: esercizio Dalla casella al posto ¦ From the cell to the place [base]
+Il primo sistema ha $4$ stati, il secondo $5$. Dove si trova nella lista la casella $(2,3)$? Quale casella occupa il posto $17$? Si conta da zero.
+@ The first system has $4$ states, the second $5$. Where in the list is cell $(2,3)$? Which cell occupies place $17$? We count from zero.
+>>> soluzione
+**Il posto.** $2\cdot5+3=13$.
+@ **The place.** $2\cdot5+3=13$.
+---
+**La casella.** $17=3\cdot5+2$: riga $3$, colonna $2$.
+@ **The cell.** $17=3\cdot5+2$: row $3$, column $2$.
+:::
+::: esercizio Applicare senza matrice grande ¦ Applying without a large matrix [base]
+Calcola $(X\otimes H)\vect{c}$ per $\vect{c}=(1,1,2,0)$, usando la tabella.
+@ Calculate $(X\otimes H)\vect{c}$ for $\vect{c}=(1,1,2,0)$, using the table.
+>>> soluzione
+**La tabella.** $C=\begin{pmatrix}1&1\\2&0\end{pmatrix}$.
+@ **The table.** $C=\begin{pmatrix}1&1\\2&0\end{pmatrix}$.
+---
+**Le righe.** $X$ le scambia: $\begin{pmatrix}2&0\\1&1\end{pmatrix}$.
+@ **The rows.** $X$ swaps them: $\begin{pmatrix}2&0\\1&1\end{pmatrix}$.
+---
+**Le colonne.** $H$ su ogni riga: $\tfrac1{\sqrt2}\begin{pmatrix}2&2\\2&0\end{pmatrix}$, cioè $\sqrt2\,(1,1,1,0)$.
+@ **The columns.** $H$ on each row: $\tfrac1{\sqrt2}\begin{pmatrix}2&2\\2&0\end{pmatrix}$, that is $\sqrt2\,(1,1,1,0)$.
+:::
+::: esercizio Cercare i fattori ¦ Looking for the factors [medio]
+Quali di queste liste sono prodotti di due sistemi a due stati: $(1,i,i,-1)$; $(1,i,-i,1)$; $(1,i,i,1)$?
+@ Which of these lists are products of two two-state systems: $(1,i,i,-1)$; $(1,i,-i,1)$; $(1,i,i,1)$?
+>>> soluzione
+**La prima.** $1\cdot(-1)=-1$ e $i\cdot i=-1$: sì. La seconda riga è $i$ volte la prima, quindi $(1,i)\otimes(1,i)$.
+@ **The first.** $1\cdot(-1)=-1$ and $i\cdot i=-1$: yes. The second row is $i$ times the first, so $(1,i)\otimes(1,i)$.
+---
+**La seconda.** $1\cdot1=1$ e $i\cdot(-i)=1$: sì. La seconda riga è $-i$ volte la prima: $(1,-i)\otimes(1,i)$.
+@ **The second.** $1\cdot1=1$ and $i\cdot(-i)=1$: yes. The second row is $-i$ times the first: $(1,-i)\otimes(1,i)$.
+---
+**La terza.** $1$ e $i\cdot i=-1$: no.
+@ **The third.** $1$ and $i\cdot i=-1$: no.
+:::
+::: esercizio Schmidt con numeri diversi ¦ Schmidt with different numbers [medio]
+Trova i valori di Schmidt di $\vect{c}=\tfrac1{\sqrt{50}}(3,0,4,5)$. Il legame è forte o debole?
+@ Find the Schmidt values of $\vect{c}=\tfrac1{\sqrt{50}}(3,0,4,5)$. Is the link strong or weak?
+>>> soluzione
+**La tabella.** $\tfrac1{\sqrt{50}}\begin{pmatrix}3&0\\4&5\end{pmatrix}$, la matrice già decomposta nella stazione precedente.
+@ **The table.** $\tfrac1{\sqrt{50}}\begin{pmatrix}3&0\\4&5\end{pmatrix}$, the matrix already decomposed in the previous station.
+---
+**I valori.** $\tfrac{3\sqrt5}{\sqrt{50}}=\tfrac3{\sqrt{10}}$ e $\tfrac{\sqrt5}{\sqrt{50}}=\tfrac1{\sqrt{10}}$. I quadrati sono $0{,}9$ e $0{,}1$, con somma $1$.
+@ **The values.** $\tfrac{3\sqrt5}{\sqrt{50}}=\tfrac3{\sqrt{10}}$ and $\tfrac{\sqrt5}{\sqrt{50}}=\tfrac1{\sqrt{10}}$. The squares are $0.9$ and $0.1$, with sum $1$.
+---
+**Il giudizio.** Il legame esiste ed è lontano dal massimo, che chiederebbe $0{,}5$ e $0{,}5$. Lo stato somiglia al prodotto del primo strato, che ne spiega nove decimi.
+@ **The judgement.** The link exists and is far from the maximum, which would require $0.5$ and $0.5$. The state resembles the product of the first layer, which explains nine tenths of it.
+:::
+::: esercizio Un vettore scambiato ¦ A swapped vector [avanzato]
+La porta di scambio $S$ manda $\vect{a}\otimes\vect{b}$ in $\vect{b}\otimes\vect{a}$. Che cosa fa alla tabella? Trova i suoi autovalori su due sistemi a due stati, con le dimensioni degli autospazi.
+@ The swap gate $S$ sends $\vect{a}\otimes\vect{b}$ to $\vect{b}\otimes\vect{a}$. What does it do to the table? Find its eigenvalues on two two-state systems, with the dimensions of the eigenspaces.
+>>> soluzione
+**La tabella.** $a_ib_j$ va nel posto $(j,i)$: $C$ diventa $C^{\mathsf T}$, e per linearità vale per ogni tabella.
+@ **The table.** $a_ib_j$ goes to place $(j,i)$: $C$ becomes $C^{\mathsf T}$, and by linearity this holds for every table.
+---
+**Gli autovalori.** Applicata due volte dà l'identità, quindi $\lambda=\pm1$.
+@ **The eigenvalues.** Applied twice it gives the identity, so $\lambda=\pm1$.
+---
+**Gli autospazi.** $C^{\mathsf T}=C$: matrici simmetriche, dimensione $3$. $C^{\mathsf T}=-C$: multipli di $\begin{pmatrix}0&1\\-1&0\end{pmatrix}$, dimensione $1$.
+@ **The eigenspaces.** $C^{\mathsf T}=C$: symmetric matrices, dimension $3$. $C^{\mathsf T}=-C$: multiples of $\begin{pmatrix}0&1\\-1&0\end{pmatrix}$, dimension $1$.
+---
+**Il senso.** Lo stato antisimmetrico $\tfrac1{\sqrt2}(0,1,-1,0)$ è unico, ed è legato al massimo. In fisica descrive due elettroni con spin opposti nello stesso orbitale.
+@ **The meaning.** The antisymmetric state $\tfrac1{\sqrt2}(0,1,-1,0)$ is unique, and is linked as strongly as possible. In physics it describes two electrons with opposite spins in the same orbital.
+:::
+
+# domande
+::: domanda Sciogliere un legame ¦ Undoing a link
+Due sistemi sono in uno stato con due valori di Schmidt diversi da zero. Si applica una porta unitaria soltanto al primo. Lo stato può diventare un prodotto?
+@ Two systems are in a state with two non-zero Schmidt values. A unitary gate is applied only to the first. Can the state become a product?
+( ) Sì, scegliendo la porta adatta. | Qualunque unitaria sul primo combina le righe conservando il rango.
+@ Yes, choosing the suitable gate. | Any unitary on the first combines the rows preserving the rank.
+(x) No. | I valori di Schmidt restano gli stessi sotto ogni azione locale unitaria.
+@ No. | The Schmidt values stay the same under every local unitary action.
+( ) Sì, ma soltanto con la porta $H$. | $H$ è una unitaria come le altre.
+@ Yes, but only with the $H$ gate. | $H$ is a unitary matrix like the others.
+:::
+::: domanda Il costo di una porta ¦ The cost of a gate
+Si applica una porta su un sistema a due stati, dentro un insieme di trenta. Quante coppie di numeri vengono modificate?
+@ A gate is applied to one two-state system, inside a set of thirty. How many pairs of numbers are modified?
+( ) Una sola. | Il sistema toccato è uno, e la sua azione si ripete per ogni stato degli altri.
+@ Only one. | The touched system is one, and its action is repeated for every state of the others.
+( ) Trenta. | I numeri della lista sono $2^{30}$, molti di più.
+@ Thirty. | The numbers of the list are $2^{30}$, many more.
+(x) $2^{29}$ | Ogni coppia unisce due caselle che differiscono soltanto per lo stato di quel sistema.
+@ $2^{29}$ | Every pair joins two cells that differ only in the state of that system.
+:::
+::: domanda Righe proporzionali ¦ Proportional rows
+Nella tabella di uno stato la seconda riga è $i$ volte la prima, che è diversa da zero. Che cosa si conclude?
+@ In the table of a state the second row is $i$ times the first, which is non-zero. What do we conclude?
+(x) È un prodotto, con primo fattore proporzionale a $(1,i)$. | $c_{2j}=i\,c_{1j}$: la prima riga è $\vect{b}$ e i multipli danno $\vect{a}$.
+@ It is a product, with first factor proportional to $(1,i)$. | $c_{2j}=i\,c_{1j}$: the first row is $\vect{b}$ and the multiples give $\vect{a}$.
+( ) È intrecciato, perché compare un numero complesso. | I numeri complessi sono ammessi come multipli.
+@ It is entangled, because a complex number appears. | Complex numbers are allowed as multiples.
+( ) È un prodotto, con secondo fattore proporzionale a $(1,i)$. | I multipli delle righe appartengono al primo sistema.
+@ It is a product, with second factor proportional to $(1,i)$. | The multiples of the rows belong to the first system.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- La casella $(i,j)$ sta al posto $i\cdot n+j$: la lista è una tabella letta per righe.
+@ Cell $(i,j)$ is at place $i\cdot n+j$: the list is a table read by rows.
+- $(A\otimes B)\vect{c}$ corrisponde ad $ACB^{\mathsf T}$, e la matrice grande si evita.
+@ $(A\otimes B)\vect{c}$ corresponds to $ACB^{\mathsf T}$, and the large matrix is avoided.
+- È un prodotto quando la tabella ha rango $1$.
+@ It is a product when the table has rank $1$.
+- La decomposizione di Schmidt è quella ai valori singolari della tabella, e misura il legame.
+@ The Schmidt decomposition is the singular value decomposition of the table, and measures the link.
+- Azioni separate sui due sistemi lasciano invariato il legame.
+@ Separate actions on the two systems leave the link unchanged.
+:::
+**Prima di questa lezione**: [Angoli e unioni negli spazi complessi](unit:spazi-complessi-e-prodotto-tensoriale-2) e [La fattorizzazione di ogni matrice](unit:decomposizione-ai-valori-singolari-2).
+@ **Before this lesson**: [Angles and unions in complex spaces](unit:spazi-complessi-e-prodotto-tensoriale-2) and [The factorisation of every matrix](unit:decomposizione-ai-valori-singolari-2).
+**Dopo questa lezione**: [Verso i qubit](unit:spazi-complessi-e-prodotto-tensoriale-4).
+@ **After this lesson**: [Towards qubits](unit:spazi-complessi-e-prodotto-tensoriale-4).
+**Per approfondire**: M. Nielsen e I. Chuang, *Quantum Computation and Quantum Information*, la sezione sulla decomposizione di Schmidt; G. Golub e C. Van Loan, *Matrix Computations*, sul prodotto di Kronecker.
+@ **Further reading**: M. Nielsen and I. Chuang, *Quantum Computation and Quantum Information*, the section on the Schmidt decomposition; G. Golub and C. Van Loan, *Matrix Computations*, on the Kronecker product.

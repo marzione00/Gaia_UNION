@@ -1,0 +1,269 @@
+unit: variabili-discrete-2
+titolo: Media, varianza e tre leggi ¦ Mean, variance and three distributions
+sottotitolo: Contare i successi, aspettare il primo, contare gli arrivi ¦ Counting successes, waiting for the first, counting arrivals
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Tre domande in una centrale ¦ Three questions in a control room
+In una centrale operativa arrivano in media tre chiamate al minuto. Di venti sensori ciascuno può guastarsi in un giorno con probabilità $0{,}05$. Un modem riprova la connessione finché riesce, una volta su cinque. Quante chiamate avrà il prossimo minuto? Quanti sensori si guasteranno oggi? Quanti tentativi serviranno?
+@ A control room receives three calls a minute on average. Of twenty sensors each can fail in a day with probability $0.05$. A modem retries its connection until it succeeds, one time in five. How many calls will the next minute bring? How many sensors will fail today? How many attempts will be needed?
+:::
+Le tre risposte sono numeri interi imprevedibili, e ciascuna ha una distribuzione di probabilità riconoscibile: Poisson, binomiale, geometrica. Tre formule coprono una parte sorprendente dei conteggi reali. Prima servono due strumenti che valgono per ogni variabile: la media di una somma e la varianza, che misura quanto ci si allontana dalla media.
+@ The three answers are unpredictable whole numbers, and each has a recognisable probability distribution: Poisson, binomial, geometric. Three formulas cover a surprising part of real counts. First we need two tools that hold for every variable: the mean of a sum and the variance, which measures how far we stray from the mean.
+
+# idea
+::: idea Le medie si sommano, gli scarti si compensano ¦ Means add up, deviations compensate
+Il totale di due giornate ha per media la somma delle due medie, qualunque legame ci sia fra loro. Se oggi si aspettano tre chiamate e domani cinque, per i due giorni insieme se ne aspettano otto. L'incertezza segue un'altra regola: quando le giornate sono indipendenti, una giornata fortunata compensa spesso una sfortunata, e il totale oscilla meno del doppio di una sola.
+@ The total of two days has as its mean the sum of the two means, whatever link there is between them. If we expect three calls today and five tomorrow, for the two days together we expect eight. Uncertainty follows another rule: when the days are independent, a lucky day often compensates an unlucky one, and the total swings by less than twice as much as a single one.
+:::
+Pensiamo a due amici che camminano al buio, ognuno con un errore di circa un passo a destra o a sinistra. L'errore complessivo dei due percorsi, uno dopo l'altro, è di circa un passo e mezzo: a volte le deviazioni si sommano, a volte si annullano.
+@ Think of two friends walking in the dark, each with an error of about one step to the right or left. The overall error of the two paths, one after the other, is about a step and a half: sometimes the deviations add, sometimes they cancel.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Vale se gli errori sono indipendenti. Se il secondo amico segue la voce del primo, sbaglia dalla stessa parte e i passi si sommano per intero.
+@ It holds if the errors are independent. If the second friend follows the voice of the first, he errs on the same side and the steps add up in full.
+- «Un passo e mezzo» nasconde un quadrato: a sommarsi sono le varianze, $1+1=2$, e l'errore tipico è la radice, $\sqrt2\approx 1{,}41$.
+@ “A step and a half” hides a square: what adds is the variances, $1+1=2$, and the typical error is the root, $\sqrt2\approx 1.41$.
+
+# esperimento
+::: previsione Tre chiamate al minuto ¦ Three calls a minute
+Con una media di tre chiamate al minuto, quanto è probabile che nel prossimo minuto ne arrivino esattamente tre?
+@ With a mean of three calls a minute, how likely is it that exactly three arrive in the next minute?
+( ) Quasi certo.
+@ Almost certain.
+( ) Circa $50\%$.
+@ About $50\%$.
+(x) Circa $22\%$.
+@ About $22\%$.
+( ) Circa $5\%$.
+@ About $5\%$.
+>>> esito
+La formula di Poisson, spiegata fra poco, dà $e^{-3}\,\tfrac{3^3}{3!}=0{,}0498\cdot 4{,}5\approx 0{,}224$. È la stessa probabilità di riceverne due. Un minuto del tutto vuoto capita cinque volte su cento.
+@ The Poisson formula, explained shortly, gives $e^{-3}\,\tfrac{3^3}{3!}=0.0498\cdot 4.5\approx 0.224$. It is the same probability as receiving two. A completely empty minute happens five times in a hundred.
+:::
+::: laboratorio leggi
+{"legge":"poisson","m":3,"intervallo":[0,2],"scelte":["poisson","binomiale","geometrica"]}
+---
+L'intervallo colorato è «al massimo due chiamate». Leggi la probabilità. Poi scegli la binomiale con $n=30$ e $p=0{,}1$, che ha la stessa media, e confronta la forma e lo stesso intervallo. Infine guarda la geometrica con $p=0{,}2$.
+@ The coloured interval is “at most two calls”. Read the probability. Then choose the binomial with $n=30$ and $p=0.1$, which has the same mean, and compare the shape and the same interval. Finally look at the geometric with $p=0.2$.
+:::
+Al massimo due chiamate: $0{,}4232$ con Poisson e $0{,}4114$ con la binomiale. Le due forme quasi coincidono, e con $n=60$ e $p=0{,}05$ la binomiale sale a $0{,}4174$. Molte occasioni, ciascuna poco probabile, portano sempre lì. La geometrica ha un aspetto diverso: il valore più probabile è il primo, e le barre calano di un quinto a ogni passo. La sua media è cinque, eppure cinque tentativi bastano soltanto due volte su tre.
+@ At most two calls: $0.4232$ with Poisson and $0.4114$ with the binomial. The two shapes almost coincide, and with $n=60$ and $p=0.05$ the binomial rises to $0.4174$. Many occasions, each unlikely, always lead there. The geometric looks different: the most probable value is the first, and the bars drop by a fifth at every step. Its mean is five, yet five attempts are enough only two times out of three.
+
+# formalismo
+::: legge Linearità del valore atteso ¦ Linearity of expectation
+$E(aX+b)=a\,E(X)+b$ ed $E(X+Y)=E(X)+E(Y)$, anche se $X$ e $Y$ sono dipendenti.
+@ $E(aX+b)=a\,E(X)+b$ and $E(X+Y)=E(X)+E(Y)$, even if $X$ and $Y$ are dependent.
+:::
+::: definizione Varianza e deviazione standard ¦ Variance and standard deviation
+$\operatorname{Var}(X)=E\big((X-E(X))^2\big)=E(X^2)-E(X)^2$. La **deviazione standard** è $\sigma=\sqrt{\operatorname{Var}(X)}$, nella stessa unità di $X$.
+@ $\operatorname{Var}(X)=E\big((X-E(X))^2\big)=E(X^2)-E(X)^2$. The **standard deviation** is $\sigma=\sqrt{\operatorname{Var}(X)}$, in the same unit as $X$.
+:::
+Vale $\operatorname{Var}(aX+b)=a^2\operatorname{Var}(X)$: spostare tutto lascia intatto lo sparpagliamento, raddoppiare la scala lo quadruplica. Se $X$ e $Y$ sono indipendenti, $\operatorname{Var}(X+Y)=\operatorname{Var}(X)+\operatorname{Var}(Y)$.
+@ We have $\operatorname{Var}(aX+b)=a^2\operatorname{Var}(X)$: shifting everything leaves the spread intact, doubling the scale makes it four times as large. If $X$ and $Y$ are independent, $\operatorname{Var}(X+Y)=\operatorname{Var}(X)+\operatorname{Var}(Y)$.
+| Legge | Che cosa conta | $P(X=k)$ | Media | Varianza |
+@ | Distribution | What it counts | $P(X=k)$ | Mean | Variance |
+|---|---|---|---|---|
+| binomiale | successi in $n$ prove indipendenti | $\binom nk p^k(1-p)^{n-k}$ | $np$ | $np(1-p)$ |
+@ | binomial | successes in $n$ independent trials | $\binom nk p^k(1-p)^{n-k}$ | $np$ | $np(1-p)$ |
+| geometrica | prove fino al primo successo | $(1-p)^{k-1}p$ | $\tfrac1p$ | $\tfrac{1-p}{p^2}$ |
+@ | geometric | trials up to the first success | $(1-p)^{k-1}p$ | $\tfrac1p$ | $\tfrac{1-p}{p^2}$ |
+| Poisson | arrivi rari e indipendenti in un intervallo | $e^{-\lambda}\tfrac{\lambda^k}{k!}$ | $\lambda$ | $\lambda$ |
+@ | Poisson | rare independent arrivals in an interval | $e^{-\lambda}\tfrac{\lambda^k}{k!}$ | $\lambda$ | $\lambda$ |
+Media e varianza bastano a farsi un'idea della forma. Nella maggior parte delle leggi che si incontrano, circa due risultati su tre cadono entro una deviazione standard dalla media, e quasi tutti entro tre. Con una media di tre chiamate la deviazione è $\sqrt3\approx 1{,}7$: un minuto con una sola chiamata o con cinque è ordinario, uno con nove merita attenzione. La binomiale con $p$ piccola ha varianza quasi uguale alla media, e quando la varianza osservata è molto diversa dalla media conviene cercare un'altra spiegazione.
+@ Mean and variance are enough to get an idea of the shape. In most of the distributions we meet, about two results out of three fall within one standard deviation of the mean, and almost all within three. With a mean of three calls the standard deviation is $\sqrt3\approx 1.7$: a minute with a single call or with five is ordinary, one with nine deserves attention. The binomial with small $p$ has a variance almost equal to its mean, and when the observed variance is very different from the mean it is best to look for another explanation.
+::: lettura La formula binomiale, pezzo per pezzo ¦ The binomial formula, piece by piece
+{{fig:prove}}
+---
+$$P(X=2)=\parte{c}{\binom52}\,\parte{s}{p^2}\,\parte{f}{(1-p)^3}$$
+[c] $\binom52=10$ : in quanti modi si scelgono i posti dei due successi fra cinque
+@ in how many ways the places of the two successes can be chosen among five
+[s] $p^2$ : due successi, ognuno con probabilità $p$
+@ two successes, each with probability $p$
+[f] $(1-p)^3$ : tre insuccessi; ogni sequenza con due successi ha questo stesso peso
+@ three failures; every sequence with two successes has this same weight
+:::
+::: approfondimento Calci di cavallo ¦ Horse kicks
+Nel 1898 Ladislaus von Bortkiewicz contò i soldati prussiani uccisi dal calcio di un cavallo, corpo d'armata per corpo d'armata e anno per anno. In duecento osservazioni i morti furono $122$, in media $0{,}61$. La legge di Poisson con questa media prevede circa $109$ osservazioni senza morti, $66$ con uno, $20$ con due, $4$ con tre; i registri ne riportavano $109$, $65$, $22$ e $3$, più una con quattro. Nessuna causa speciale spiegava gli anni peggiori: molte occasioni, un rischio minimo in ciascuna, e il caso produce da solo gli addensamenti. Lo stesso confronto si usa oggi per capire se un gruppo di malattie o di guasti richiede davvero una spiegazione.
+@ In 1898 Ladislaus von Bortkiewicz counted the Prussian soldiers killed by the kick of a horse, army corps by army corps and year by year. In two hundred observations the deaths were $122$, on average $0.61$. The Poisson distribution with this mean predicts about $109$ observations with no deaths, $66$ with one, $20$ with two, $4$ with three; the records showed $109$, $65$, $22$ and $3$, plus one with four. No special cause explained the worst years: many occasions, a tiny risk in each, and chance alone produces the clusters. The same comparison is used today to understand whether a group of illnesses or failures really needs an explanation.
+:::
+
+# dimostrazione
+**La linearità.** Sommiamo sugli esiti $\omega$, ciascuno con il suo peso: $E(X+Y)=\sum_\omega\big(X(\omega)+Y(\omega)\big)P(\omega)$. La somma si divide in due, senza che serva alcuna ipotesi su $X$ e $Y$. $\square$
+@ **Linearity.** We sum over the outcomes $\omega$, each with its weight: $E(X+Y)=\sum_\omega\big(X(\omega)+Y(\omega)\big)P(\omega)$. The sum splits in two, with no assumption needed on $X$ and $Y$. $\square$
+**Le due forme della varianza.** Con $m=E(X)$, $E\big((X-m)^2\big)=E(X^2)-2m\,E(X)+m^2=E(X^2)-m^2$. $\square$
+@ **The two forms of the variance.** With $m=E(X)$, $E\big((X-m)^2\big)=E(X^2)-2m\,E(X)+m^2=E(X^2)-m^2$. $\square$
+**La binomiale.** $X=B_1+\dots+B_n$, dove $B_i$ vale $1$ se la prova $i$ riesce e $0$ altrimenti. Ogni $B_i$ ha media $p$ e varianza $p-p^2=p(1-p)$, perché $B_i^2=B_i$. Le medie si sommano sempre, le varianze perché le prove sono indipendenti. $\square$
+@ **The binomial.** $X=B_1+\dots+B_n$, where $B_i$ is $1$ if trial $i$ succeeds and $0$ otherwise. Each $B_i$ has mean $p$ and variance $p-p^2=p(1-p)$, because $B_i^2=B_i$. The means always add, the variances because the trials are independent. $\square$
+**La geometrica.** Dopo la prima prova o si è finito, con probabilità $p$, o si ricomincia da capo con una prova in più. Quindi $m=1+(1-p)\,m$, da cui $m=\tfrac1p$. $\square$
+@ **The geometric.** After the first trial either we have finished, with probability $p$, or we start afresh with one trial more. Hence $m=1+(1-p)\,m$, from which $m=\tfrac1p$. $\square$
+**Da binomiale a Poisson.** Con $p=\tfrac\lambda n$ e $k$ fisso, $\binom nk\tfrac{\lambda^k}{n^k}\left(1-\tfrac\lambda n\right)^{n-k}$. Per $n$ grande $\binom nk\tfrac1{n^k}\to\tfrac1{k!}$, $\left(1-\tfrac\lambda n\right)^n\to e^{-\lambda}$, e $\left(1-\tfrac\lambda n\right)^{-k}\to 1$. Il limite è $e^{-\lambda}\tfrac{\lambda^k}{k!}$. $\square$
+@ **From binomial to Poisson.** With $p=\tfrac\lambda n$ and $k$ fixed, $\binom nk\tfrac{\lambda^k}{n^k}\left(1-\tfrac\lambda n\right)^{n-k}$. For large $n$, $\binom nk\tfrac1{n^k}\to\tfrac1{k!}$, $\left(1-\tfrac\lambda n\right)^n\to e^{-\lambda}$, and $\left(1-\tfrac\lambda n\right)^{-k}\to 1$. The limit is $e^{-\lambda}\tfrac{\lambda^k}{k!}$. $\square$
+
+# esempi
+::: esempio I venti sensori ¦ The twenty sensors
+Venti sensori indipendenti, ciascuno guasto con probabilità $0{,}05$. Quanto è probabile che se ne guasti al massimo uno?
+@ Twenty independent sensors, each failing with probability $0.05$. How likely is it that at most one fails?
+**La legge.** Binomiale con $n=20$, $p=0{,}05$; la media è $1$.
+@ **The distribution.** Binomial with $n=20$, $p=0.05$; the mean is $1$.
+**Il conto.** $0{,}95^{20}+20\cdot 0{,}05\cdot 0{,}95^{19}\approx 0{,}358+0{,}377=0{,}736$.
+@ **The calculation.** $0.95^{20}+20\cdot 0.05\cdot 0.95^{19}\approx 0.358+0.377=0.736$.
+**Con Poisson.** $e^{-1}(1+1)\approx 0{,}736$: con eventi rari le due leggi danno quasi la stessa risposta.
+@ **With Poisson.** $e^{-1}(1+1)\approx 0.736$: with rare events the two distributions give almost the same answer.
+:::
+::: esempio Il modem ostinato ¦ The stubborn modem
+Ogni tentativo riesce con probabilità $0{,}2$. Quanti ne servono in media, e quanto è probabile che cinque non bastino?
+@ Every attempt succeeds with probability $0.2$. How many are needed on average, and how likely is it that five are not enough?
+**La media.** $\tfrac1{0{,}2}=5$.
+@ **The mean.** $\tfrac1{0.2}=5$.
+**Oltre cinque.** Cinque insuccessi di fila: $0{,}8^5\approx 0{,}328$.
+@ **Beyond five.** Five failures in a row: $0.8^5\approx 0.328$.
+**La dispersione.** $\sigma=\sqrt{\tfrac{0{,}8}{0{,}04}}=\sqrt{20}\approx 4{,}5$, quasi quanto la media: attese molto lunghe sono normali.
+@ **The spread.** $\sigma=\sqrt{\tfrac{0.8}{0.04}}=\sqrt{20}\approx 4.5$, almost as much as the mean: very long waits are normal.
+:::
+::: esempio Dieci dadi ¦ Ten dice
+Si sommano i punteggi di dieci dadi. Media e deviazione standard del totale?
+@ The scores of ten dice are added. What are the mean and standard deviation of the total?
+**Un dado.** Media $3{,}5$; varianza $\tfrac{91}{6}-3{,}5^2=\tfrac{35}{12}\approx 2{,}92$.
+@ **One die.** Mean $3.5$; variance $\tfrac{91}{6}-3.5^2=\tfrac{35}{12}\approx 2.92$.
+**Dieci dadi.** Media $35$; varianza $\tfrac{350}{12}\approx 29{,}2$; $\sigma\approx 5{,}4$.
+@ **Ten dice.** Mean $35$; variance $\tfrac{350}{12}\approx 29.2$; $\sigma\approx 5.4$.
+**Il confronto.** Lanciando un solo dado e moltiplicando per dieci la media è ancora $35$, e la deviazione è $10\cdot 1{,}71=17{,}1$: manca la compensazione.
+@ **The comparison.** Throwing a single die and multiplying by ten the mean is still $35$, and the standard deviation is $10\cdot 1.71=17.1$: there is no compensation.
+:::
+
+::: esempio Dal minuto all'ora ¦ From the minute to the hour
+Le chiamate sono in media tre al minuto. Quanto è probabile che mezzo minuto passi in silenzio? Quante chiamate arrivano in un'ora, e con quale incertezza?
+@ Calls average three a minute. How likely is it that half a minute passes in silence? How many calls arrive in an hour, and with what uncertainty?
+**Mezzo minuto.** La media è proporzionale al tempo: $\lambda=1{,}5$, e $P(0)=e^{-1{,}5}\approx 0{,}223$. Capita più di una volta su cinque.
+@ **Half a minute.** The mean is proportional to the time: $\lambda=1.5$, and $P(0)=e^{-1.5}\approx 0.223$. It happens more than one time in five.
+**Un'ora.** $\lambda=180$, con deviazione standard $\sqrt{180}\approx 13{,}4$.
+@ **An hour.** $\lambda=180$, with standard deviation $\sqrt{180}\approx 13.4$.
+**Il confronto.** In un minuto l'oscillazione è di $1{,}7$ su $3$, più della metà; in un'ora è di $13$ su $180$, circa il sette per cento. Il lavoro di un'ora si pianifica, quello di un minuto si subisce. Per questo i servizi con molti clienti sono più regolari di quelli con pochi, anche a parità di carico per addetto.
+@ **The comparison.** In a minute the swing is $1.7$ out of $3$, more than half; in an hour it is $13$ out of $180$, about seven per cent. The work of an hour can be planned, that of a minute has to be endured. This is why services with many customers are steadier than those with few, even with the same load per worker.
+**L'ipotesi.** La media deve restare la stessa per tutta l'ora. Se all'ora di pranzo le chiamate raddoppiano, si usano due leggi di Poisson, una per periodo, e si sommano le medie.
+@ **The assumption.** The mean must stay the same throughout the hour. If calls double at lunchtime, we use two Poisson distributions, one per period, and add the means.
+:::
+
+# errori
+::: errore Sommare le deviazioni standard ¦ Adding the standard deviations
+Con variabili indipendenti si sommano le varianze. Due errori di $3$ e di $4$ danno un errore di $5$, come i cateti e l'ipotenusa.
+@ With independent variables it is the variances that add. Two errors of $3$ and $4$ give an error of $5$, like the legs and the hypotenuse.
+:::
+::: errore Usare la binomiale quando le prove si influenzano ¦ Using the binomial when the trials influence one another
+Estraendo cinque carte dallo stesso mazzo la probabilità cambia a ogni estrazione. La binomiale vale se si rimette la carta o se il mazzo è molto più grande del numero di estrazioni.
+@ When drawing five cards from the same pack the probability changes at every draw. The binomial holds if the card is put back or if the pack is much larger than the number of draws.
+:::
+::: errore Credere che un arrivo mancato renda più probabile il prossimo ¦ Believing that a missed arrival makes the next one more likely
+La geometrica è priva di memoria: dopo dieci insuccessi l'attesa media residua è ancora $\tfrac1p$. Il passato conta soltanto se fa cambiare idea su $p$.
+@ The geometric has no memory: after ten failures the mean remaining wait is still $\tfrac1p$. The past matters only if it changes our mind about $p$.
+:::
+
+# esercizi
+::: esercizio Riscalare ¦ Rescaling [base]
+Una temperatura in gradi Celsius ha media $20$ e deviazione standard $5$. Quanto valgono media e deviazione in gradi Fahrenheit, $F=1{,}8\,C+32$?
+@ A temperature in degrees Celsius has mean $20$ and standard deviation $5$. What are the mean and standard deviation in degrees Fahrenheit, $F=1.8\,C+32$?
+>>> soluzione
+**La media.** $36+32=68$.
+@ **The mean.** $36+32=68$.
+---
+**La deviazione.** $1{,}8\cdot 5=9$: il termine $32$ sposta tutto insieme e lascia uguali gli scarti.
+@ **The standard deviation.** $1.8\cdot 5=9$: the term $32$ shifts everything together and leaves the deviations the same.
+:::
+::: esercizio Errori di stampa ¦ Misprints [base]
+Un libro ha in media due errori per pagina, distribuiti secondo Poisson. Quanto è probabile una pagina senza errori? E una con almeno quattro?
+@ A book has two misprints per page on average, distributed according to Poisson. How likely is a page with none? And one with at least four?
+>>> soluzione
+**Nessuno.** $e^{-2}\approx 0{,}135$.
+@ **None.** $e^{-2}\approx 0.135$.
+---
+**Almeno quattro.** $1-e^{-2}\left(1+2+2+\tfrac43\right)=1-0{,}1353\cdot 6{,}333\approx 0{,}143$.
+@ **At least four.** $1-e^{-2}\left(1+2+2+\tfrac43\right)=1-0.1353\cdot 6.333\approx 0.143$.
+:::
+::: esercizio Senza memoria ¦ Without memory [medio]
+Dimostra che per la geometrica $P(X>m+n\mid X>m)=P(X>n)$.
+@ Prove that for the geometric $P(X>m+n\mid X>m)=P(X>n)$.
+>>> soluzione
+**La coda.** $X>n$ significa $n$ insuccessi iniziali: $P(X>n)=(1-p)^n$.
+@ **The tail.** $X>n$ means $n$ initial failures: $P(X>n)=(1-p)^n$.
+---
+**Il quoziente.** $\dfrac{P(X>m+n)}{P(X>m)}=\dfrac{(1-p)^{m+n}}{(1-p)^m}=(1-p)^n$.
+@ **The quotient.** $\dfrac{P(X>m+n)}{P(X>m)}=\dfrac{(1-p)^{m+n}}{(1-p)^m}=(1-p)^n$.
+:::
+::: esercizio Il quiz a caso ¦ The quiz at random [medio]
+Un quiz ha dieci domande con quattro alternative. Rispondendo a caso, quanto è probabile indovinarne almeno cinque? Quante se ne indovinano in media?
+@ A quiz has ten questions with four alternatives. Answering at random, how likely is it to guess at least five? How many are guessed on average?
+>>> soluzione
+**La legge.** Binomiale con $n=10$ e $p=\tfrac14$: in media $2{,}5$.
+@ **The distribution.** Binomial with $n=10$ and $p=\tfrac14$: on average $2.5$.
+---
+**Il contrario.** $P(X\le 4)\approx 0{,}056+0{,}188+0{,}282+0{,}250+0{,}146=0{,}922$.
+@ **The opposite.** $P(X\le 4)\approx 0.056+0.188+0.282+0.250+0.146=0.922$.
+---
+**La risposta.** Circa $0{,}078$: succede a otto persone su cento.
+@ **The answer.** About $0.078$: it happens to eight people in a hundred.
+:::
+::: esercizio Somme di Poisson ¦ Sums of Poisson [avanzato]
+$X$ e $Y$ sono indipendenti, di Poisson con medie $\lambda$ e $\mu$. Dimostra che $X+Y$ è di Poisson con media $\lambda+\mu$.
+@ $X$ and $Y$ are independent, Poisson with means $\lambda$ and $\mu$. Prove that $X+Y$ is Poisson with mean $\lambda+\mu$.
+>>> soluzione
+**I casi.** $P(X+Y=n)=\sum_{k=0}^{n}P(X=k)\,P(Y=n-k)=e^{-\lambda-\mu}\sum_{k=0}^{n}\dfrac{\lambda^k\mu^{n-k}}{k!\,(n-k)!}$.
+@ **The cases.** $P(X+Y=n)=\sum_{k=0}^{n}P(X=k)\,P(Y=n-k)=e^{-\lambda-\mu}\sum_{k=0}^{n}\dfrac{\lambda^k\mu^{n-k}}{k!\,(n-k)!}$.
+---
+**Il binomio.** Moltiplicando e dividendo per $n!$ la somma diventa $\tfrac1{n!}\sum_k\binom nk\lambda^k\mu^{n-k}=\tfrac{(\lambda+\mu)^n}{n!}$.
+@ **The binomial theorem.** Multiplying and dividing by $n!$ the sum becomes $\tfrac1{n!}\sum_k\binom nk\lambda^k\mu^{n-k}=\tfrac{(\lambda+\mu)^n}{n!}$.
+---
+**La lettura.** Le chiamate di due linee telefoniche, messe insieme, seguono ancora la stessa legge. Per questo si può passare da un minuto a un'ora moltiplicando la media per sessanta.
+@ **The reading.** The calls of two telephone lines, put together, still follow the same distribution. This is why we can go from a minute to an hour by multiplying the mean by sixty.
+:::
+
+# domande
+::: domanda Quale legge ¦ Which distribution
+Si controllano le lampadine una dopo l'altra finché se ne trova una difettosa. Quante se ne controllano?
+@ Light bulbs are checked one after another until a defective one is found. How many are checked?
+( ) Binomiale. | La binomiale conta i successi in un numero di prove fissato prima.
+@ Binomial. | The binomial counts the successes in a number of trials fixed beforehand.
+(x) Geometrica. | È il numero di prove fino al primo evento.
+@ Geometric. | It is the number of trials up to the first event.
+( ) Poisson. | Poisson conta gli eventi in un intervallo, senza un numero massimo.
+@ Poisson. | Poisson counts events in an interval, with no maximum number.
+:::
+::: domanda Varianza della somma ¦ Variance of the sum
+$X$ e $Y$ sono indipendenti, entrambe con deviazione standard $2$. La deviazione di $X-Y$ è:
+@ $X$ and $Y$ are independent, both with standard deviation $2$. The standard deviation of $X-Y$ is:
+( ) $0$. | Le medie si sottraggono; gli errori delle due variabili restano entrambi.
+@ $0$. | The means are subtracted; the errors of the two variables both remain.
+( ) $4$. | È la somma delle deviazioni; vanno sommate le varianze.
+@ $4$. | It is the sum of the standard deviations; it is the variances that must be added.
+(x) $2\sqrt2$. | $\operatorname{Var}(X-Y)=4+(-1)^2\cdot 4=8$.
+@ $2\sqrt2$. | $\operatorname{Var}(X-Y)=4+(-1)^2\cdot 4=8$.
+:::
+::: domanda Media e varianza uguali ¦ Equal mean and variance
+In cento minuti le chiamate hanno media $4$ e varianza $12$. Che cosa suggerisce il confronto con Poisson?
+@ In a hundred minutes the calls have mean $4$ and variance $12$. What does the comparison with Poisson suggest?
+(x) Gli arrivi sono a gruppi, oppure la media cambia da un minuto all'altro. | In una legge di Poisson la varianza è uguale alla media; qui è tripla.
+@ The arrivals come in groups, or the mean changes from minute to minute. | In a Poisson distribution the variance equals the mean; here it is three times as large.
+( ) Gli arrivi sono troppo regolari. | Una regolarità eccessiva darebbe una varianza più piccola della media.
+@ The arrivals are too regular. | Excessive regularity would give a variance smaller than the mean.
+( ) Niente: la varianza può essere qualunque. | Per una legge di Poisson è determinata dalla media.
+@ Nothing: the variance can be anything. | For a Poisson distribution it is determined by the mean.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Le medie si sommano sempre; le varianze quando c'è indipendenza.
+@ Means always add; variances when there is independence.
+- La deviazione standard di una somma di $n$ termini indipendenti cresce come $\sqrt n$.
+@ The standard deviation of a sum of $n$ independent terms grows like $\sqrt n$.
+- Binomiale: successi in $n$ prove. Geometrica: prove fino al primo successo. Poisson: arrivi in un intervallo.
+@ Binomial: successes in $n$ trials. Geometric: trials up to the first success. Poisson: arrivals in an interval.
+- Molte occasioni rare portano alla legge di Poisson, con varianza uguale alla media.
+@ Many rare occasions lead to the Poisson distribution, with variance equal to the mean.
+:::
+**Prima di questa lezione**: [Un numero deciso dal caso](unit:variabili-discrete-1).
+@ **Before this lesson**: [A number decided by chance](unit:variabili-discrete-1).
+**Dopo questa lezione**: [Riconoscere la legge](unit:variabili-discrete-3).
+@ **After this lesson**: [Recognising the distribution](unit:variabili-discrete-3).
+**Per approfondire**: S. Ross, *Calcolo delle probabilità*, il capitolo sulle variabili discrete; J. K. Blitzstein e J. Hwang, *Introduction to Probability*, i capitoli 3 e 4.
+@ **Further reading**: S. Ross, *A First Course in Probability*, the chapter on discrete variables; J. K. Blitzstein and J. Hwang, *Introduction to Probability*, chapters 3 and 4.

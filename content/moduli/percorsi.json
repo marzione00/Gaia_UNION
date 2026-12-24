@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "nota": "Percorsi tematici della biblioteca dei moduli (1.91.0): ogni tappa è un modulo, indicato come unità/modulo; src/moduli/biblioteca.js li controlla e tests/biblioteca.test.mjs verifica che ogni modulo esista.",
+ "nota": "Percorsi tematici della biblioteca dei moduli (1.91.0): ogni tappa è un modulo, indicato come unità/modulo; src/moduli/biblioteca.js li controlla e tests/didattica/biblioteca.test.mjs verifica che ogni modulo esista.",
  "percorsi": [
   {
    "id": "oscillazioni",

@@ -1,0 +1,17 @@
+{
+ "Erbivoro: si nutre di {0}.": "Herbivore: it feeds on {0}.",
+ "Predatore: caccia {0}.": "Predator: it hunts {0}.",
+ "Filtratore: trattiene con i tentacoli il plancton, cioè alghe e animali microscopici sospesi nell’acqua.": "Filter feeder: with its tentacles it holds plankton, that is, microscopic algae and animals suspended in the water.",
+ "Decompositore: si nutre dei resti di piante e animali e ne restituisce i nutrienti al suolo.": "Decomposer: it feeds on the remains of plants and animals and returns their nutrients to the soil.",
+ ", endemica": ", endemic",
+ "pianura": null,
+ "glacialis": null,
+ "levis": null,
+ "gravis": null,
+ "decompositore": null,
+ "produttore": null,
+ "filtratore": null,
+ "erbivoro": null,
+ "altura": null,
+ "ferox": null
+}

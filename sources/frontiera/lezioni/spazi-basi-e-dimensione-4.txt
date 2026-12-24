@@ -1,0 +1,294 @@
+unit: spazi-basi-e-dimensione-4
+titolo: Polinomi, segnali e codici ¦ Polynomials, signals and codes
+sottotitolo: La stessa idea di base per curve, suoni e messaggi che si correggono da soli ¦ The same idea of basis for curves, sounds and messages that correct themselves
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Un graffio sul disco ¦ A scratch on the disc
+Una sonda lontana invia una fotografia come una lunga fila di $0$ e di $1$. Lungo la strada qualche cifra si rovescia. La sonda non può ripetere, eppure a terra l'immagine arriva perfetta. Lo stesso accade a un disco con un graffio e a un codice a quadretti con un angolo strappato. Come si può correggere un errore senza conoscere l'originale?
+@ A distant probe sends a photograph as a long row of $0$s and $1$s. Along the way some digits flip. The probe cannot repeat, and yet on the ground the image arrives perfect. The same happens to a disc with a scratch and to a square code with a torn corner. How can an error be corrected without knowing the original?
+:::
+Il trucco consiste nell'usare soltanto una piccola parte delle parole possibili. Le parole ammesse formano un sottospazio, scelto in modo che siano lontane fra loro. Una parola rovinata cade fuori dal sottospazio, e di solito vicino a un solo elemento: quello è l'originale. La nozione di base decide quante informazioni si trasmettono e con quanta ridondanza.
+@ The trick is to use only a small part of the possible words. The allowed words form a subspace, chosen so that they are far from each other. A damaged word falls outside the subspace, and usually near a single element: that is the original. The notion of basis decides how much information is transmitted and with how much redundancy.
+
+# idea
+::: idea Scegliere la base che semplifica la domanda ¦ Choosing the basis that simplifies the question
+Le coordinate cambiano con la base, e ogni base rende facile una domanda diversa. Per un polinomio, i coefficienti rispondono bene alle derivate, i valori in alcuni punti rispondono bene alle misure. Per un suono, l'elenco dei campioni dice com'è l'onda istante per istante, l'elenco delle frequenze dice quali note contiene. L'oggetto resta lo stesso.
+@ Coordinates change with the basis, and every basis makes a different question easy. For a polynomial, the coefficients respond well to derivatives, the values at some points respond well to measurements. For a sound, the list of samples says what the wave is like instant by instant, the list of frequencies says which notes it contains. The object stays the same.
+:::
+Un indirizzo funziona allo stesso modo: via e numero civico servono al postino, latitudine e longitudine al pilota. Nessuno dei due è più vero dell'altro, e chi sa tradurre usa ogni volta il più adatto.
+@ An address works in the same way: street and number serve the postman, latitude and longitude serve the pilot. Neither is truer than the other, and whoever can translate uses the more suitable one each time.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Fra indirizzo e coordinate geografiche serve una mappa da consultare. Fra due basi la traduzione è un prodotto di matrici, uguale per tutti i vettori.
+@ Between an address and geographic coordinates a map must be consulted. Between two bases the translation is a matrix product, the same for all the vectors.
+- Gli indirizzi non si sommano. Le coordinate sì: la somma di due suoni ha per coordinate la somma delle coordinate.
+@ Addresses cannot be added. Coordinates can: the sum of two sounds has the sum of the coordinates as its coordinates.
+
+# esperimento
+::: previsione Tre cifre di controllo ¦ Three check digits
+Un messaggio di quattro cifre binarie viene allungato a sette, aggiungendo tre cifre di controllo. Quante parole di sette cifre sono ammesse, su $128$ possibili?
+@ A message of four binary digits is lengthened to seven, by adding three check digits. How many seven-digit words are allowed, out of $128$ possible ones?
+( ) $7$, una per posizione.
+@ $7$, one per position.
+(x) $16$, una per ogni messaggio.
+@ $16$, one for each message.
+( ) $64$, la metà.
+@ $64$, half of them.
+( ) $125$, perché tre cifre sono occupate.
+@ $125$, because three digits are taken.
+>>> esito
+Le quattro cifre del messaggio si scelgono liberamente, in $2^4=16$ modi, e le altre tre ne seguono. Le parole ammesse formano uno spazio di dimensione $4$ dentro uno di dimensione $7$. Le $112$ parole restanti sono altrettanti segnali di allarme.
+@ The four digits of the message are chosen freely, in $2^4=16$ ways, and the other three follow from them. The allowed words form a space of dimension $4$ inside one of dimension $7$. The remaining $112$ words are as many alarm signals.
+:::
+::: laboratorio gauss
+{"matrice":[[1,0,0,2],[1,1,1,3],[1,2,4,8]],"termini":true}
+---
+Una curva $y=a+bx+cx^2$ deve valere $2$, $3$, $8$ per $x=0,1,2$. Ogni riga è una misura. Riduci e leggi i tre coefficienti: stai passando dalla base dei valori a quella delle potenze.
+@ A curve $y=a+bx+cx^2$ must take the values $2$, $3$, $8$ at $x=0,1,2$. Each row is a measurement. Reduce and read the three coefficients: you are going from the basis of the values to that of the powers.
+:::
+Risulta $a=2$, $b=-1$, $c=2$, cioè $y=2-x+2x^2$: infatti $2-1+2=3$ e $2-2+8=8$. Tre valori hanno individuato la parabola quanto tre coefficienti. Aggiungendo una quarta misura la parabola si può **controllare**: se per $x=3$ si legge $17$ tutto torna, perché $2-3+18=17$; se si legge $15$, una delle quattro misure è sbagliata. La ridondanza che scopre gli errori nasce da qui: più valori di quanti la dimensione richieda.
+@ The result is $a=2$, $b=-1$, $c=2$, that is $y=2-x+2x^2$: indeed $2-1+2=3$ and $2-2+8=8$. Three values have identified the parabola as well as three coefficients. By adding a fourth measurement the parabola can be **checked**: if at $x=3$ we read $17$ everything agrees, because $2-3+18=17$; if we read $15$, one of the four measurements is wrong. The redundancy that reveals errors is born here: more values than the dimension requires.
+
+# formalismo
+**Polinomi e valori.** Dati $n+1$ punti $x_0,\dots,x_n$ diversi fra loro, i **polinomi di Lagrange** sono
+@ **Polynomials and values.** Given $n+1$ points $x_0,\dots,x_n$ different from each other, the **Lagrange polynomials** are
+$$\ell_i(x)=\prod_{j\neq i}\frac{x-x_j}{x_i-x_j},\qquad \ell_i(x_i)=1,\quad \ell_i(x_j)=0\ \text{⟦per¦for⟧}\ j\neq i.$$
+::: legge La base dei valori ¦ The basis of the values
+I polinomi $\ell_0,\dots,\ell_n$ sono una base di $\mathcal P_n$, e le coordinate di un polinomio $p$ rispetto a essa sono i suoi valori: $p(x)=p(x_0)\ell_0(x)+\dots+p(x_n)\ell_n(x)$.
+@ The polynomials $\ell_0,\dots,\ell_n$ are a basis of $\mathcal P_n$, and the coordinates of a polynomial $p$ with respect to it are its values: $p(x)=p(x_0)\ell_0(x)+\dots+p(x_n)\ell_n(x)$.
+:::
+Per ogni gruppo di $n+1$ punti con ascisse diverse esiste quindi un solo polinomio di grado al massimo $n$ che li attraversa.
+@ For every group of $n+1$ points with different x-coordinates there is thus only one polynomial of degree at most $n$ that passes through them.
+**Parole di bit.** Con i soli numeri $0$ e $1$ e la regola $1+1=0$, le parole di $n$ bit formano uno spazio vettoriale $\mathbb{F}_2^n$ di dimensione $n$. La somma confronta due parole posizione per posizione, e dà $1$ dove differiscono.
+@ **Words of bits.** With only the numbers $0$ and $1$ and the rule $1+1=0$, the words of $n$ bits form a vector space $\mathbb{F}_2^n$ of dimension $n$. Addition compares two words position by position, and gives $1$ where they differ.
+::: definizione Codice lineare ¦ Linear code
+Un **codice lineare** è un sottospazio $C$ di $\mathbb{F}_2^n$. La sua dimensione $k$ è il numero di bit di informazione. La **distanza** del codice è il minimo numero di posizioni in cui differiscono due parole diverse di $C$. Una **matrice di controllo** $H$ è una matrice con $C=\operatorname{Ker}H$.
+@ A **linear code** is a subspace $C$ of $\mathbb{F}_2^n$. Its dimension $k$ is the number of information bits. The **distance** of the code is the minimum number of positions in which two different words of $C$ differ. A **check matrix** $H$ is a matrix with $C=\operatorname{Ker}H$.
+:::
+Nel **codice di Hamming** $(7,4)$ la colonna $j$ di $H$ è il numero $j$ scritto in base due.
+@ In the **Hamming code** $(7,4)$ column $j$ of $H$ is the number $j$ written in base two.
+::: lettura La sindrome indica il colpevole ¦ The syndrome points to the culprit
+{{fig:hamming}}
+---
+$$H=\begin{pmatrix}0&0&0&\parte{c}{1}&1&1&1\\0&1&1&\parte{c}{0}&0&1&1\\1&0&1&\parte{c}{0}&1&0&1\end{pmatrix},\qquad \parte{s}{\vect{s}}=H\,\parte{r}{\vect{r}}$$
+[r] $\vect{r}$ : la parola ricevuta: sette bit, forse uno sbagliato
+@ the received word: seven bits, perhaps one of them wrong
+[s] $\vect{s}$ : la **sindrome**: tre bit, tutti nulli se la parola è ammessa
+@ the **syndrome**: three bits, all zero if the word is allowed
+[c] $4=100_2$ : la quarta colonna: se si rovescia il quarto bit, la sindrome è $100$, cioè $4$
+@ the fourth column: if the fourth bit flips, the syndrome is $100$, that is $4$
+:::
+::: legge Quanti errori si correggono ¦ How many errors are corrected
+Un codice con distanza $d$ riconosce fino a $d-1$ errori e ne corregge fino a $\lfloor (d-1)/2\rfloor$. Il codice di Hamming $(7,4)$ ha distanza $3$: corregge un errore qualsiasi.
+@ A code with distance $d$ recognises up to $d-1$ errors and corrects up to $\lfloor (d-1)/2\rfloor$. The Hamming code $(7,4)$ has distance $3$: it corrects any single error.
+:::
+| Spazio | Base comoda per… | Altra base comoda per… |
+@ | Space | Basis convenient for… | Another basis convenient for… |
+|---|---|---|
+| $\mathcal P_n$ | derivare: $1,x,\dots,x^n$ | misurare: $\ell_0,\dots,\ell_n$ |
+@ | $\mathcal P_n$ | differentiating: $1,x,\dots,x^n$ | measuring: $\ell_0,\dots,\ell_n$ |
+| segnali di $n$ campioni | vedere l'onda: un campione alla volta | sentire le note: onde di frequenza diversa |
+@ | signals of $n$ samples | seeing the wave: one sample at a time | hearing the notes: waves of different frequency |
+| $\mathbb{F}_2^n$ | leggere i bit: $\vect{e}_1,\dots,\vect{e}_n$ | codificare: una base di $C$, completata |
+@ | $\mathbb{F}_2^n$ | reading the bits: $\vect{e}_1,\dots,\vect{e}_n$ | encoding: a basis of $C$, completed |
+
+::: approfondimento Condividere un segreto ¦ Sharing a secret
+La base dei valori permette un gioco utile. Un segreto numerico $s$ diventa il termine noto di un polinomio di grado $2$ con gli altri coefficienti scelti a caso, e a cinque persone si consegna un valore ciascuna: $p(1),p(2),\dots,p(5)$. Tre persone qualsiasi hanno abbastanza coordinate per ricostruire $p$, e quindi $s=p(0)$. Due sole restano nell'incertezza completa: per ogni ipotesi su $s$ esiste una parabola che attraversa i loro due punti. È lo schema di Shamir, del 1979, e in pratica lo si usa con i resti di una divisione, perché ogni valore sia davvero equiprobabile.
+@ The basis of the values allows a useful game. A numerical secret $s$ becomes the constant term of a polynomial of degree $2$ whose other coefficients are chosen at random, and five people each receive a value: $p(1),p(2),\dots,p(5)$. Any three people have enough coordinates to reconstruct $p$, and hence $s=p(0)$. Two alone remain in complete uncertainty: for every guess about $s$ there is a parabola passing through their two points. It is Shamir's scheme, of 1979, and in practice it is used with the remainders of a division, so that every value is truly equally likely.
+:::
+
+# dimostrazione
+**I polinomi di Lagrange sono una base.** Sono $n+1$, quanti la dimensione di $\mathcal P_n$: basta l'indipendenza. Se $c_0\ell_0(x)+\dots+c_n\ell_n(x)=0$ per ogni $x$, si sostituisce $x=x_i$: tutti i termini si annullano tranne l'$i$-esimo, e resta $c_i=0$. Se ora $p=c_0\ell_0+\dots+c_n\ell_n$, la stessa sostituzione dà $p(x_i)=c_i$. $\square$
+@ **The Lagrange polynomials are a basis.** There are $n+1$ of them, as many as the dimension of $\mathcal P_n$: independence is enough. If $c_0\ell_0(x)+\dots+c_n\ell_n(x)=0$ for every $x$, we substitute $x=x_i$: all the terms vanish except the $i$-th, and what remains is $c_i=0$. If now $p=c_0\ell_0+\dots+c_n\ell_n$, the same substitution gives $p(x_i)=c_i$. $\square$
+**La distanza del codice di Hamming è $3$.** La somma di due parole di $C$ sta in $C$, e ha un $1$ dove le due differiscono. La distanza è quindi il minimo numero di $1$ in una parola non nulla di $C$. Una parola con un solo $1$ in posizione $j$ avrebbe $H\vect{r}$ uguale alla colonna $j$, che è diversa da zero. Una con due $1$, in posizioni $i$ e $j$, darebbe la somma delle colonne $i$ e $j$, diversa da zero perché le colonne sono tutte differenti. Con tre $1$ è possibile: le colonne $1$, $2$, $3$ sono $001$, $010$, $011$, e la loro somma è nulla. $\square$
+@ **The distance of the Hamming code is $3$.** The sum of two words of $C$ lies in $C$, and has a $1$ where the two differ. The distance is therefore the minimum number of $1$s in a non-zero word of $C$. A word with a single $1$ in position $j$ would have $H\vect{r}$ equal to column $j$, which is not zero. One with two $1$s, in positions $i$ and $j$, would give the sum of columns $i$ and $j$, different from zero because the columns are all different. With three $1$s it is possible: columns $1$, $2$, $3$ are $001$, $010$, $011$, and their sum is zero. $\square$
+**La correzione di un errore.** Se si trasmette $\vect{c}\in C$ e si rovescia il bit $j$, si riceve $\vect{r}=\vect{c}+\vect{e}_j$. Allora $H\vect{r}=H\vect{c}+H\vect{e}_j=H\vect{e}_j$, la colonna $j$: letta in base due, è proprio il numero $j$. $\square$
+@ **The correction of an error.** If $\vect{c}\in C$ is transmitted and bit $j$ flips, we receive $\vect{r}=\vect{c}+\vect{e}_j$. Then $H\vect{r}=H\vect{c}+H\vect{e}_j=H\vect{e}_j$, column $j$: read in base two, it is precisely the number $j$. $\square$
+
+# esempi
+::: esempio Una parabola dai suoi valori ¦ A parabola from its values
+Scrivere il polinomio che vale $2$, $3$, $8$ in $x=0,1,2$ senza risolvere sistemi.
+@ Write the polynomial that takes the values $2$, $3$, $8$ at $x=0,1,2$ without solving systems.
+**La base.** $\ell_0=\tfrac{(x-1)(x-2)}{2}$, $\ell_1=-x(x-2)$, $\ell_2=\tfrac{x(x-1)}{2}$.
+@ **The basis.** $\ell_0=\tfrac{(x-1)(x-2)}{2}$, $\ell_1=-x(x-2)$, $\ell_2=\tfrac{x(x-1)}{2}$.
+**La combinazione.** $2\ell_0+3\ell_1+8\ell_2=(x^2-3x+2)-(3x^2-6x)+(4x^2-4x)=2x^2-x+2$.
+@ **The combination.** $2\ell_0+3\ell_1+8\ell_2=(x^2-3x+2)-(3x^2-6x)+(4x^2-4x)=2x^2-x+2$.
+**La lettura.** È la stessa parabola trovata nel laboratorio. Lì si risolveva un sistema, qui i valori sono già le coordinate, e il lavoro sta nel costruire la base.
+@ **The reading.** It is the same parabola found in the laboratory. There we solved a system, here the values are already the coordinates, and the work lies in building the basis.
+:::
+::: esempio Correggere una parola ¦ Correcting a word
+Si riceve $\vect{r}=0110111$. C'è un errore? Dove?
+@ We receive $\vect{r}=0110111$. Is there an error? Where?
+**La sindrome.** Gli $1$ stanno nelle posizioni $2,3,5,6,7$. Si sommano le colonne corrispondenti: $010+011+101+110+111$. Per la prima cifra $0+0+1+1+1=1$; per la seconda $1+1+0+1+1=0$; per la terza $0+1+1+0+1=1$.
+@ **The syndrome.** The $1$s are in positions $2,3,5,6,7$. We add the corresponding columns: $010+011+101+110+111$. For the first digit $0+0+1+1+1=1$; for the second $1+1+0+1+1=0$; for the third $0+1+1+0+1=1$.
+**Il colpevole.** $\vect{s}=101$, cioè $5$. Si rovescia il quinto bit: $0110011$.
+@ **The culprit.** $\vect{s}=101$, that is $5$. We flip the fifth bit: $0110011$.
+**Il controllo.** Ora gli $1$ stanno in $2,3,6,7$: $010+011+110+111=000$. La parola è ammessa.
+@ **The check.** Now the $1$s are in $2,3,6,7$: $010+011+110+111=000$. The word is allowed.
+:::
+::: esempio Un segnale in due basi ¦ A signal in two bases
+Quattro campioni di un segnale: $(5,1,5,1)$. Le onde $\vect{w}_0=(1,1,1,1)$ e $\vect{w}_2=(1,-1,1,-1)$ sono la nota costante e la più rapida possibile. Come si scrive il segnale?
+@ Four samples of a signal: $(5,1,5,1)$. The waves $\vect{w}_0=(1,1,1,1)$ and $\vect{w}_2=(1,-1,1,-1)$ are the constant note and the fastest possible one. How is the signal written?
+**Le coordinate.** $a+b=5$ e $a-b=1$: $a=3$, $b=2$. Quindi $(5,1,5,1)=3\vect{w}_0+2\vect{w}_2$.
+@ **The coordinates.** $a+b=5$ and $a-b=1$: $a=3$, $b=2$. Hence $(5,1,5,1)=3\vect{w}_0+2\vect{w}_2$.
+**Il guadagno.** Quattro numeri sono diventati due, e il loro significato è chiaro: un livello medio di $3$ e un'oscillazione di ampiezza $2$. I formati che comprimono musica e immagini cercano basi in cui la maggior parte delle coordinate sia quasi nulla.
+@ **The gain.** Four numbers have become two, and their meaning is clear: a mean level of $3$ and an oscillation of amplitude $2$. The formats that compress music and images look for bases in which most of the coordinates are almost zero.
+:::
+```python Un codice che si corregge da solo ¦ A code that corrects itself
+from itertools import product
+
+def ⟦sindrome¦syndrome⟧(r):
+    s = 0
+    for ⟦posizione¦position⟧, bit in enumerate(r, 1):
+        if bit:
+            s ^= ⟦posizione¦position⟧          # ⟦somma bit per bit delle colonne di H¦bitwise sum of the columns of H⟧
+    return s
+
+⟦codice¦code⟧ = [w for w in product((0, 1), repeat=7) if ⟦sindrome¦syndrome⟧(w) == 0]
+⟦distanza¦distance⟧ = min(sum(a != b for a, b in zip(u, v)) for u in ⟦codice¦code⟧ for v in ⟦codice¦code⟧ if u != v)
+print(len(⟦codice¦code⟧), ⟦distanza¦distance⟧)
+
+⟦corrette¦corrected⟧ = 0
+for w in ⟦codice¦code⟧:
+    for j in range(7):                      # ⟦si rovescia un bit alla volta¦flip one bit at a time⟧
+        r = list(w)
+        r[j] ^= 1
+        r[⟦sindrome¦syndrome⟧(r) - 1] ^= 1
+        ⟦corrette¦corrected⟧ += tuple(r) == w
+print(⟦corrette¦corrected⟧, "⟦su¦out of⟧", 7 * len(⟦codice¦code⟧))
+>>> uscita
+16 3
+112 ⟦su¦out of⟧ 112
+```
+
+# errori
+::: errore Fidarsi del polinomio fuori dai punti ¦ Trusting the polynomial outside the points
+Un polinomio passa sempre per $n+1$ punti, e fra un punto e l'altro può oscillare moltissimo, soprattutto quando il grado è alto. Attraversare i dati è un'altra cosa rispetto a descrivere il fenomeno che li ha prodotti.
+@ A polynomial always passes through $n+1$ points, and between one point and the next it may oscillate a great deal, especially when the degree is high. Passing through the data is a different matter from describing the phenomenon that produced them.
+:::
+::: errore Correggere due errori con un codice che ne corregge uno ¦ Correcting two errors with a code that corrects one
+Con due bit rovesciati la sindrome del codice di Hamming indica un terzo bit, innocente, e la correzione peggiora la parola. Per questo si aggiunge spesso un bit di parità, che distingue un errore da due.
+@ With two flipped bits the syndrome of the Hamming code points to a third, innocent bit, and the correction makes the word worse. This is why a parity bit is often added, which distinguishes one error from two.
+:::
+::: errore Usare $1+1=2$ con i bit ¦ Using $1+1=2$ with bits
+In $\mathbb{F}_2$ si ha $1+1=0$, quindi ogni parola è l'opposto di se stessa, e sottrarre equivale a sommare. Due vettori diversi e non nulli sono sempre indipendenti, perché gli unici multipli di $\vect{v}$ sono $\vect{0}$ e $\vect{v}$.
+@ In $\mathbb{F}_2$ we have $1+1=0$, so every word is its own opposite, and subtracting is the same as adding. Two different non-zero vectors are always independent, because the only multiples of $\vect{v}$ are $\vect{0}$ and $\vect{v}$.
+:::
+
+# esercizi
+::: esercizio Una retta con Lagrange ¦ A line with Lagrange [base]
+Scrivi con i polinomi di Lagrange la retta per $(1,4)$ e $(3,10)$.
+@ Write the line through $(1,4)$ and $(3,10)$ with the Lagrange polynomials.
+>>> soluzione
+**La base.** $\ell_0=\tfrac{x-3}{1-3}=\tfrac{3-x}{2}$ e $\ell_1=\tfrac{x-1}{2}$.
+@ **The basis.** $\ell_0=\tfrac{x-3}{1-3}=\tfrac{3-x}{2}$ and $\ell_1=\tfrac{x-1}{2}$.
+---
+**La combinazione.** $4\ell_0+10\ell_1=6-2x+5x-5=3x+1$.
+@ **The combination.** $4\ell_0+10\ell_1=6-2x+5x-5=3x+1$.
+:::
+::: esercizio Una parola ricevuta ¦ A received word [base]
+Con il codice di Hamming $(7,4)$ si riceve $1010101$. È ammessa? E $1010100$?
+@ With the Hamming code $(7,4)$ we receive $1010101$. Is it allowed? And $1010100$?
+>>> soluzione
+**La prima.** Gli $1$ stanno in $1,3,5,7$: $001+011+101+111=000$. È ammessa.
+@ **The first.** The $1$s are in $1,3,5,7$: $001+011+101+111=000$. It is allowed.
+---
+**La seconda.** Posizioni $1,3,5$: $001+011+101=111$, cioè $7$. L'errore è nell'ultimo bit, e correggendolo si torna alla prima parola.
+@ **The second.** Positions $1,3,5$: $001+011+101=111$, that is $7$. The error is in the last bit, and correcting it we return to the first word.
+:::
+::: esercizio Un segnale di tre campioni ¦ A signal of three samples [medio]
+Scrivi $(4,1,1)$ nella base $(1,1,1)$, $(1,-1,0)$, $(1,1,-2)$.
+@ Write $(4,1,1)$ in the basis $(1,1,1)$, $(1,-1,0)$, $(1,1,-2)$.
+>>> soluzione
+**Il sistema.** $a+b+c=4$, $a-b+c=1$, $a-2c=1$.
+@ **The system.** $a+b+c=4$, $a-b+c=1$, $a-2c=1$.
+---
+**Le incognite.** Dalle prime due $2b=3$, quindi $b=\tfrac32$ e $a+c=\tfrac52$. Con la terza $3c=\tfrac32$, cioè $c=\tfrac12$ e $a=2$.
+@ **The unknowns.** From the first two $2b=3$, so $b=\tfrac32$ and $a+c=\tfrac52$. With the third $3c=\tfrac32$, that is $c=\tfrac12$ and $a=2$.
+---
+**La lettura.** $a=2$ è la media dei tre campioni; gli altri due coefficienti descrivono le differenze.
+@ **The reading.** $a=2$ is the mean of the three samples; the other two coefficients describe the differences.
+:::
+::: esercizio Codificare un messaggio ¦ Encoding a message [medio]
+Nel codice di Hamming le posizioni $3,5,6,7$ portano il messaggio e le posizioni $1,2,4$ il controllo. Codifica $1011$.
+@ In the Hamming code positions $3,5,6,7$ carry the message and positions $1,2,4$ the check. Encode $1011$.
+>>> soluzione
+**I bit del messaggio.** Posizione $3$: $1$; posizione $5$: $0$; posizione $6$: $1$; posizione $7$: $1$.
+@ **The bits of the message.** Position $3$: $1$; position $5$: $0$; position $6$: $1$; position $7$: $1$.
+---
+**La somma delle colonne.** $011+110+111=010$.
+@ **The sum of the columns.** $011+110+111=010$.
+---
+**I bit di controllo.** Servono colonne che la riportino a zero: $010$ è la colonna $2$. Quindi il bit $2$ vale $1$, i bit $1$ e $4$ valgono $0$.
+@ **The check bits.** We need columns that bring it back to zero: $010$ is column $2$. So bit $2$ equals $1$, bits $1$ and $4$ equal $0$.
+---
+**La parola.** $0110011$, la stessa dell'esempio.
+@ **The word.** $0110011$, the same as in the example.
+:::
+::: esercizio Il codice perfetto ¦ The perfect code [avanzato]
+Mostra che ogni parola di sette bit è ammessa oppure dista esattamente uno da una sola parola ammessa.
+@ Show that every seven-bit word is allowed or lies at distance exactly one from a single allowed word.
+>>> soluzione
+**Le sfere.** A ogni parola ammessa associamo se stessa e le sette parole che ne differiscono in un bit: otto in tutto.
+@ **The spheres.** To each allowed word we associate itself and the seven words that differ from it in one bit: eight in all.
+---
+**Sono separate.** Se una parola stesse in due sfere, i due centri disterebbero al massimo $2$, contro la distanza $3$.
+@ **They are separate.** If a word were in two spheres, the two centres would be at distance at most $2$, against distance $3$.
+---
+**Riempiono tutto.** $16\cdot 8=128=2^7$: le sfere coprono ogni parola, senza sovrapporsi. Un codice così si chiama **perfetto**.
+@ **They fill everything.** $16\cdot 8=128=2^7$: the spheres cover every word, without overlapping. Such a code is called **perfect**.
+:::
+
+# domande
+::: domanda Quattro valori di una retta ¦ Four values of a line
+Si misura in quattro punti una grandezza che dovrebbe essere descritta da una retta. Quante delle misure sono superflue, se tutte sono esatte?
+@ A quantity that should be described by a line is measured at four points. How many of the measurements are superfluous, if all are exact?
+( ) Nessuna, perché ogni misura aggiunge informazione. | Due valori individuano già la retta; gli altri si possono prevedere.
+@ None, because every measurement adds information. | Two values already identify the line; the others can be predicted.
+( ) Tre. | Con un solo valore la pendenza resta sconosciuta.
+@ Three. | With a single value the slope remains unknown.
+(x) Due, e servono a controllare. | $\mathcal P_1$ ha dimensione $2$. Le misure in più scoprono un errore.
+@ Two, and they serve as a check. | $\mathcal P_1$ has dimension $2$. The extra measurements reveal an error.
+:::
+::: domanda Sindrome nulla ¦ Zero syndrome
+La sindrome di una parola ricevuta è $000$. Che cosa si può concludere?
+@ The syndrome of a received word is $000$. What can we conclude?
+( ) Che durante il viaggio nessun bit è cambiato. | Tre errori nelle posizioni $1,2,3$ hanno sindrome nulla e passano inosservati.
+@ That no bit has changed during the journey. | Three errors in positions $1,2,3$ have zero syndrome and go unnoticed.
+(x) Che la parola appartiene al codice. | La sindrome controlla l'appartenenza al sottospazio, e con pochi errori la conclusione «è quella giusta» è molto probabile.
+@ That the word belongs to the code. | The syndrome checks membership of the subspace, and with few errors the conclusion “it is the right one” is very likely.
+( ) Che la parola è $0000000$. | Tutte le $16$ parole ammesse hanno sindrome nulla.
+@ That the word is $0000000$. | All $16$ allowed words have zero syndrome.
+:::
+::: domanda La base adatta ¦ The right basis
+Un segnale è la somma di due note pure. In quale base ha meno coordinate diverse da zero?
+@ A signal is the sum of two pure notes. In which basis does it have the fewest non-zero coordinates?
+( ) Nella base dei campioni. | Un'onda è diversa da zero in quasi tutti gli istanti, quindi quasi tutte le coordinate lo sono.
+@ In the basis of the samples. | A wave is non-zero at almost all instants, so almost all the coordinates are.
+(x) Nella base delle onde di frequenza diversa. | Bastano le coordinate delle due note.
+@ In the basis of waves of different frequency. | The coordinates of the two notes are enough.
+( ) In tutte allo stesso modo, perché la dimensione è la stessa. | La dimensione è uguale per tutte le basi, il numero di coordinate nulle no.
+@ In all of them equally, because the dimension is the same. | The dimension is the same for all bases, the number of zero coordinates is not.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Per $n+1$ punti con ascisse diverse passa un solo polinomio di grado al massimo $n$, e i valori sono le sue coordinate.
+@ Through $n+1$ points with different x-coordinates passes a single polynomial of degree at most $n$, and the values are its coordinates.
+- Cambiare base significa cambiare domanda: potenze o valori, campioni o frequenze.
+@ Changing basis means changing question: powers or values, samples or frequencies.
+- Un codice lineare è un sottospazio; le dimensioni in più sono la ridondanza.
+@ A linear code is a subspace; the extra dimensions are the redundancy.
+- La sindrome $H\vect{r}$ è nulla sulle parole ammesse, e nel codice di Hamming indica il bit sbagliato.
+@ The syndrome $H\vect{r}$ is zero on the allowed words, and in the Hamming code it points to the wrong bit.
+- Più valori del necessario permettono di scoprire gli errori.
+@ More values than necessary make it possible to discover errors.
+:::
+**Prima di questa lezione**: [Trovare una base e cambiarla](unit:spazi-basi-e-dimensione-3).
+@ **Before this lesson**: [Finding a basis and changing it](unit:spazi-basi-e-dimensione-3).
+**Dopo questa lezione**: [Che cosa fa una matrice](unit:applicazioni-lineari-1).
+@ **After this lesson**: [What a matrix does](unit:applicazioni-lineari-1).
+**Per approfondire**: R. W. Hamming, «Error Detecting and Error Correcting Codes», *Bell System Technical Journal*, 1950; D. MacKay, *Information Theory, Inference, and Learning Algorithms*, il primo capitolo.
+@ **Further reading**: R. W. Hamming, “Error Detecting and Error Correcting Codes”, *Bell System Technical Journal*, 1950; D. MacKay, *Information Theory, Inference, and Learning Algorithms*, the first chapter.

@@ -1,0 +1,276 @@
+unit: variabili-congiunte-2
+titolo: Covarianza e indipendenza ¦ Covariance and independence
+sottotitolo: Misurare un legame con un numero, e sapere che cosa quel numero ignora ¦ Measuring a link with a number, and knowing what that number ignores
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Quanto sono legati? ¦ How closely are they linked?
+La pioggia e i ritardi vanno insieme. Anche l'altezza e il peso, il prezzo e la domanda, la temperatura e il consumo di gas. Quale di questi legami è più stretto? Servirebbe un numero che permetta di confrontarli, uguale per tutti anche se le unità sono minuti, chilogrammi ed euro.
+@ Rain and delays go together. So do height and weight, price and demand, temperature and gas consumption. Which of these links is tighter? We would need a number that allows us to compare them, the same for all even if the units are minutes, kilograms and euros.
+:::
+Quel numero esiste ed è fra i più usati della statistica. È anche fra i più fraintesi, perché misura un tipo particolare di legame, quello che si vede bene come una retta, e può valere zero quando il legame è fortissimo. Accanto a lui serve una nozione più esigente, l'indipendenza, che dichiara assente qualunque legame. La lezione costruisce le due idee e mostra dove si separano.
+@ That number exists and is among the most widely used in statistics. It is also among the most misunderstood, because it measures one particular type of link, the one that shows well as a straight line, and it can be zero when the link is very strong. Beside it we need a more demanding notion, independence, which declares any link absent. The lesson builds the two ideas and shows where they part.
+
+# idea
+::: idea Scarti che si muovono insieme ¦ Deviations that move together
+Per ogni coppia si guarda quanto il primo numero si scosta dalla propria media, e quanto il secondo dalla sua. Se quando uno è sopra lo è spesso anche l'altro, i prodotti dei due scarti sono quasi sempre positivi. Se uno sale quando l'altro scende, sono quasi sempre negativi. Se si ignorano, positivi e negativi si compensano. La media di questi prodotti è la **covarianza**.
+@ For every pair we look at how far the first number strays from its own mean, and how far the second from its own. If when one is above so often is the other, the products of the two deviations are almost always positive. If one rises when the other falls, they are almost always negative. If they ignore each other, positives and negatives compensate. The mean of these products is the **covariance**.
+:::
+Due altalene vicine danno l'immagine. Se oscillano insieme il prodotto delle loro posizioni è positivo a ogni istante; se oscillano in opposizione è negativo; con ritmi diversi, su un tempo lungo, la media va a zero.
+@ Two neighbouring swings give the picture. If they swing together the product of their positions is positive at every instant; if they swing in opposition it is negative; with different rhythms, over a long time, the mean goes to zero.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Le altalene con ritmi diversi danno covarianza zero e sono perfettamente prevedibili. Covarianza nulla e assenza di legame sono affermazioni diverse.
+@ Swings with different rhythms give zero covariance and are perfectly predictable. Zero covariance and absence of a link are different statements.
+- Il prodotto cresce se si misura in centimetri invece che in metri. Per un numero confrontabile bisogna dividere per l'ampiezza tipica di ciascuna, cioè per le deviazioni standard.
+@ The product grows if we measure in centimetres instead of metres. For a comparable number we must divide by the typical amplitude of each, that is by the standard deviations.
+
+# esperimento
+::: previsione Un legame perfetto ¦ A perfect link
+$X$ vale $-1$, $0$ o $1$ con la stessa probabilità, e $Y=X^2$. Quanto vale la loro correlazione?
+@ $X$ equals $-1$, $0$ or $1$ with the same probability, and $Y=X^2$. What is their correlation?
+( ) $1$, perché $Y$ è determinata da $X$.
+@ $1$, because $Y$ is determined by $X$.
+(x) $0$.
+@ $0$.
+( ) $0{,}5$.
+@ $0.5$.
+( ) $-1$.
+@ $-1$.
+>>> esito
+$E(X)=0$ ed $E(XY)=E(X^3)=\tfrac{-1+0+1}3=0$: la covarianza è zero. Eppure conoscendo $X$ si conosce $Y$ con certezza. I due bracci della parabola, uno in discesa e uno in salita, si annullano nella media.
+@ $E(X)=0$ and $E(XY)=E(X^3)=\tfrac{-1+0+1}3=0$: the covariance is zero. Yet knowing $X$ we know $Y$ with certainty. The two arms of the parabola, one going down and one going up, cancel out in the mean.
+:::
+::: laboratorio congiunte
+{"righe":[0,1],"colonne":[0,10,20],"pesi":[[50,15,5],[5,10,15]]}
+---
+È la tabella della pioggia: $X$ in riga, minuti di ritardo in colonna. Tocca la riga $1$ e poi la riga $0$, e confronta le barre con le tacche. Poi premi «Rendi indipendenti» e ripeti: che cosa è cambiato nelle caselle, e che cosa nei margini?
+@ It is the rain table: $X$ by rows, minutes of delay by columns. Touch row $1$ and then row $0$, and compare the bars with the marks. Then press “Make independent” and repeat: what has changed in the cells, and what in the margins?
+:::
+All'inizio la correlazione è $0{,}565$, e toccando una riga le barre si allontanano dalle tacche. Dopo aver reso indipendenti le variabili i margini sono gli stessi, ogni casella è diventata il prodotto dei suoi due margini, e toccare una riga lascia ferme le barre. La casella «pioggia e venti minuti» scende da $0{,}15$ a $0{,}3\cdot 0{,}2=0{,}06$: la differenza, $0{,}09$, è la parte di quella coincidenza dovuta al legame.
+@ At the beginning the correlation is $0.565$, and touching a row the bars move away from the marks. After making the variables independent the margins are the same, every cell has become the product of its two margins, and touching a row leaves the bars still. The cell “rain and twenty minutes” drops from $0.15$ to $0.3\cdot 0.2=0.06$: the difference, $0.09$, is the part of that coincidence due to the link.
+
+# formalismo
+::: definizione Variabili indipendenti ¦ Independent variables
+$X$ e $Y$ sono **indipendenti** se $p(x,y)=p_X(x)\,p_Y(y)$ per ogni $x$ e $y$; nel caso continuo, se la densità congiunta è il prodotto delle marginali. Equivale a dire che ogni legge condizionata coincide con la marginale.
+@ $X$ and $Y$ are **independent** if $p(x,y)=p_X(x)\,p_Y(y)$ for all $x$ and $y$; in the continuous case, if the joint density is the product of the marginals. This is equivalent to saying that every conditional distribution coincides with the marginal.
+:::
+::: definizione Covarianza e correlazione ¦ Covariance and correlation
+$\operatorname{Cov}(X,Y)=E\big((X-E(X))(Y-E(Y))\big)=E(XY)-E(X)E(Y)$. La **correlazione** è $\rho=\dfrac{\operatorname{Cov}(X,Y)}{\sigma_X\,\sigma_Y}$, un numero puro fra $-1$ e $1$.
+@ $\operatorname{Cov}(X,Y)=E\big((X-E(X))(Y-E(Y))\big)=E(XY)-E(X)E(Y)$. The **correlation** is $\rho=\dfrac{\operatorname{Cov}(X,Y)}{\sigma_X\,\sigma_Y}$, a pure number between $-1$ and $1$.
+:::
+::: lettura I quattro quadranti ¦ The four quadrants
+{{fig:quadranti}}
+---
+$$\operatorname{Cov}(X,Y)=E\big(\parte{x}{(X-E(X))}\,\parte{y}{(Y-E(Y))}\big)$$
+[x] $X-E(X)$ : lo scarto orizzontale: a destra della media è positivo
+@ the horizontal deviation: to the right of the mean it is positive
+[y] $Y-E(Y)$ : lo scarto verticale: sopra la media è positivo
+@ the vertical deviation: above the mean it is positive
+[p] $+$ : dove il prodotto è positivo: in alto a destra e in basso a sinistra
+@ where the product is positive: top right and bottom left
+[n] $-$ : dove è negativo: in alto a sinistra e in basso a destra
+@ where it is negative: top left and bottom right
+:::
+::: legge Indipendenza e covarianza ¦ Independence and covariance
+Se $X$ e $Y$ sono indipendenti, $E(XY)=E(X)E(Y)$, quindi $\operatorname{Cov}(X,Y)=0$. Il viceversa è falso in generale.
+@ If $X$ and $Y$ are independent, $E(XY)=E(X)E(Y)$, hence $\operatorname{Cov}(X,Y)=0$. The converse is false in general.
+:::
+Alcune regole seguono dalla definizione: $\operatorname{Cov}(X,X)=\operatorname{Var}(X)$; $\operatorname{Cov}(aX+b,Y)=a\operatorname{Cov}(X,Y)$; la covarianza di una somma è la somma delle covarianze. Ne viene la formula generale della varianza di una somma, $\operatorname{Var}(X+Y)=\operatorname{Var}(X)+\operatorname{Var}(Y)+2\operatorname{Cov}(X,Y)$.
+@ Some rules follow from the definition: $\operatorname{Cov}(X,X)=\operatorname{Var}(X)$; $\operatorname{Cov}(aX+b,Y)=a\operatorname{Cov}(X,Y)$; the covariance of a sum is the sum of the covariances. From these comes the general formula for the variance of a sum, $\operatorname{Var}(X+Y)=\operatorname{Var}(X)+\operatorname{Var}(Y)+2\operatorname{Cov}(X,Y)$.
+| $\rho$ | Aspetto della nuvola | Quota di varianza spiegata, $\rho^2$ |
+@ | $\rho$ | Look of the cloud | Share of variance explained, $\rho^2$ |
+|---|---|---|
+| $0{,}2$ | quasi rotonda | $4\%$ |
+@ | $0.2$ | almost round | $4\%$ |
+| $0{,}5$ | ovale | $25\%$ |
+@ | $0.5$ | oval | $25\%$ |
+| $0{,}9$ | sigaro sottile | $81\%$ |
+@ | $0.9$ | thin cigar | $81\%$ |
+| $1$ | retta in salita | $100\%$ |
+@ | $1$ | rising line | $100\%$ |
+Una correlazione di $0{,}5$ sembra «metà», e riduce l'incertezza su $Y$ di poco: la deviazione condizionata è $\sqrt{0{,}75}\approx 0{,}87$ di quella iniziale.
+@ A correlation of $0.5$ looks like “half”, and reduces the uncertainty on $Y$ only a little: the conditional standard deviation is $\sqrt{0.75}\approx 0.87$ of the initial one.
+Per giudicare un legame conviene seguire un ordine. Prima si disegna la nuvola, che mostra curve, gruppi separati e valori isolati. Poi si calcola $\rho$, se la forma è ovale. Infine si guarda $\rho^2$, che dice quanta varianza di una variabile si spiega con l'altra.
+@ To judge a link it is best to follow an order. First we draw the cloud, which shows curves, separate groups and isolated values. Then we calculate $\rho$, if the shape is oval. Finally we look at $\rho^2$, which says how much of the variance of one variable is explained by the other.
+::: approfondimento La correlazione è un coseno ¦ Correlation is a cosine
+Trattiamo le variabili di media zero come vettori, con prodotto scalare $E(XY)$. La lunghezza di $X$ è allora $\sqrt{E(X^2)}=\sigma_X$, e $\rho=\tfrac{E(XY)}{\sigma_X\sigma_Y}$ è il coseno dell'angolo fra i due. Variabili scorrelate sono vettori perpendicolari, la varianza della somma è il teorema di Pitagora, e la previsione migliore di $Y$ con una retta è la proiezione su $X$. Tutta la geometria della stazione sull'ortogonalità si trasferisce senza cambiare una formula. Anche i minimi quadrati sono lo stesso calcolo: là i vettori erano elenchi di dati, qui sono variabili aleatorie. Il disegno spiega anche il limite della correlazione, che vede l'angolo fra due vettori ed è cieca alle funzioni curve di uno dei due.
+@ Let us treat variables with zero mean as vectors, with dot product $E(XY)$. The length of $X$ is then $\sqrt{E(X^2)}=\sigma_X$, and $\rho=\tfrac{E(XY)}{\sigma_X\sigma_Y}$ is the cosine of the angle between the two. Uncorrelated variables are perpendicular vectors, the variance of the sum is Pythagoras' theorem, and the best prediction of $Y$ with a straight line is the projection onto $X$. All the geometry of the station on orthogonality carries over without changing a formula. Least squares too are the same calculation: there the vectors were lists of data, here they are random variables. The picture also explains the limit of correlation, which sees the angle between two vectors and is blind to curved functions of one of them.
+:::
+
+# dimostrazione
+**La seconda forma.** Con $m=E(X)$ e $k=E(Y)$, $E((X-m)(Y-k))=E(XY)-kE(X)-mE(Y)+mk=E(XY)-mk$. $\square$
+@ **The second form.** With $m=E(X)$ and $k=E(Y)$, $E((X-m)(Y-k))=E(XY)-kE(X)-mE(Y)+mk=E(XY)-mk$. $\square$
+**Indipendenti, quindi scorrelate.** $E(XY)=\sum_{x,y}xy\,p_X(x)p_Y(y)=\Big(\sum_xx\,p_X(x)\Big)\Big(\sum_yy\,p_Y(y)\Big)$. $\square$
+@ **Independent, hence uncorrelated.** $E(XY)=\sum_{x,y}xy\,p_X(x)p_Y(y)=\Big(\sum_xx\,p_X(x)\Big)\Big(\sum_yy\,p_Y(y)\Big)$. $\square$
+**La correlazione sta fra $-1$ e $1$.** Siano $U=\tfrac{X-E(X)}{\sigma_X}$ e $V=\tfrac{Y-E(Y)}{\sigma_Y}$, di varianza uno. Allora $0\le\operatorname{Var}(U\pm V)=1+1\pm 2\rho$, cioè $-1\le\rho\le 1$. Se $\rho=1$ la varianza di $U-V$ è zero, e $U=V$ con probabilità uno: i punti stanno su una retta. $\square$
+@ **Correlation lies between $-1$ and $1$.** Let $U=\tfrac{X-E(X)}{\sigma_X}$ and $V=\tfrac{Y-E(Y)}{\sigma_Y}$, with variance one. Then $0\le\operatorname{Var}(U\pm V)=1+1\pm 2\rho$, that is $-1\le\rho\le 1$. If $\rho=1$ the variance of $U-V$ is zero, and $U=V$ with probability one: the points lie on a line. $\square$
+
+# esempi
+::: esempio La pioggia in numeri ¦ Rain in numbers
+Calcolare covarianza e correlazione per la tabella della pioggia: senza pioggia $0{,}50$, $0{,}15$, $0{,}05$; con pioggia $0{,}05$, $0{,}10$, $0{,}15$.
+@ Calculate covariance and correlation for the rain table: without rain $0.50$, $0.15$, $0.05$; with rain $0.05$, $0.10$, $0.15$.
+**Le medie.** $E(X)=0{,}3$; $E(Y)=10\cdot 0{,}25+20\cdot 0{,}20=6{,}5$; $E(XY)=10\cdot 0{,}10+20\cdot 0{,}15=4$.
+@ **The means.** $E(X)=0.3$; $E(Y)=10\cdot 0.25+20\cdot 0.20=6.5$; $E(XY)=10\cdot 0.10+20\cdot 0.15=4$.
+**La covarianza.** $4-0{,}3\cdot 6{,}5=2{,}05$ minuti.
+@ **The covariance.** $4-0.3\cdot 6.5=2.05$ minutes.
+**Le varianze.** $\operatorname{Var}(X)=0{,}21$; $\operatorname{Var}(Y)=25+80-42{,}25=62{,}75$.
+@ **The variances.** $\operatorname{Var}(X)=0.21$; $\operatorname{Var}(Y)=25+80-42.25=62.75$.
+**La correlazione.** $\tfrac{2{,}05}{\sqrt{0{,}21\cdot 62{,}75}}\approx\tfrac{2{,}05}{3{,}63}\approx 0{,}565$.
+@ **The correlation.** $\tfrac{2.05}{\sqrt{0.21\cdot 62.75}}\approx\tfrac{2.05}{3.63}\approx 0.565$.
+:::
+::: esempio Somma e differenza ¦ Sum and difference
+Si lanciano due dadi. Sia $S$ la somma e $D$ la differenza, primo meno secondo. Sono correlate? Sono indipendenti?
+@ Two dice are thrown. Let $S$ be the sum and $D$ the difference, first minus second. Are they correlated? Are they independent?
+**La covarianza.** $\operatorname{Cov}(X+Y,X-Y)=\operatorname{Var}(X)-\operatorname{Var}(Y)=0$.
+@ **The covariance.** $\operatorname{Cov}(X+Y,X-Y)=\operatorname{Var}(X)-\operatorname{Var}(Y)=0$.
+**L'indipendenza.** Se $S=12$ i dadi sono entrambi sei, e $D=0$ con certezza. Se $S=7$ la differenza è dispari. Sono dipendenti.
+@ **Independence.** If $S=12$ the dice are both six, and $D=0$ with certainty. If $S=7$ the difference is odd. They are dependent.
+**La lettura.** La correlazione zero dice che la somma è inutile per prevedere la differenza *con una retta*.
+@ **The reading.** Zero correlation says that the sum is useless for predicting the difference *with a straight line*.
+:::
+::: esempio Due investimenti ¦ Two investments
+Due titoli hanno entrambi rendimento medio $5\%$ e deviazione $10\%$. Si divide il denaro a metà. Quanto vale la deviazione del totale se la correlazione è $1$, $0$, $-0{,}5$?
+@ Two shares both have mean return $5\%$ and standard deviation $10\%$. The money is split in half. What is the standard deviation of the total if the correlation is $1$, $0$, $-0.5$?
+**La formula.** $\operatorname{Var}\!\left(\tfrac{X+Y}2\right)=\tfrac14\left(100+100+200\rho\right)=50(1+\rho)$, in punti percentuali al quadrato.
+@ **The formula.** $\operatorname{Var}\!\left(\tfrac{X+Y}2\right)=\tfrac14\left(100+100+200\rho\right)=50(1+\rho)$, in squared percentage points.
+**I valori.** $\rho=1$: $10\%$. $\rho=0$: $7{,}1\%$. $\rho=-0{,}5$: $5\%$.
+@ **The values.** $\rho=1$: $10\%$. $\rho=0$: $7.1\%$. $\rho=-0.5$: $5\%$.
+**La lettura.** Il rendimento medio resta $5\%$ in tutti i casi. Dividere riduce il rischio quanto più i titoli si ignorano, e nelle crisi le correlazioni tendono a salire proprio quando servirebbero basse.
+@ **The reading.** The mean return stays $5\%$ in all cases. Splitting reduces risk the more the shares ignore each other, and in crises correlations tend to rise just when we would need them low.
+:::
+::: esempio Verificare l'indipendenza ¦ Checking independence
+Un sito registra se un visitatore arriva dal telefono ($X=1$) e se compra ($Y=1$). Su mille visite: $480$ dal telefono senza acquisto, $120$ dal telefono con acquisto, $320$ dal computer senza acquisto, $80$ dal computer con acquisto. Il dispositivo e l'acquisto sono legati?
+@ A site records whether a visitor arrives by phone ($X=1$) and whether they buy ($Y=1$). Out of a thousand visits: $480$ by phone without a purchase, $120$ by phone with a purchase, $320$ by computer without a purchase, $80$ by computer with a purchase. Are the device and the purchase linked?
+**I margini.** Telefono $0{,}6$; acquisto $0{,}2$.
+@ **The margins.** Phone $0.6$; purchase $0.2$.
+**Il confronto.** $0{,}6\cdot 0{,}2=0{,}12$, uguale alla casella. Per valori zero e uno basta una casella: sono indipendenti.
+@ **The comparison.** $0.6\cdot 0.2=0.12$, equal to the cell. For values zero and one a single cell is enough: they are independent.
+**Con le righe.** Dal telefono compra $\tfrac{120}{600}=20\%$, dal computer $\tfrac{80}{400}=20\%$: lo stesso risultato, letto in un modo che si spiega a chiunque.
+@ **With the rows.** By phone $\tfrac{120}{600}=20\%$ buy, by computer $\tfrac{80}{400}=20\%$: the same result, read in a way that can be explained to anyone.
+**La cautela.** In dati veri l'uguaglianza perfetta è rara. La domanda diventa se lo scarto osservato è più grande di quello che il caso produrrebbe, e i teoremi limite serviranno a rispondere.
+@ **The caution.** In real data perfect equality is rare. The question becomes whether the observed gap is larger than chance would produce, and the limit theorems will help to answer.
+:::
+
+# errori
+::: errore Concludere «indipendenti» da una correlazione nulla ¦ Concluding “independent” from a zero correlation
+$Y=X^2$ con $X$ simmetrica ha correlazione zero e dipendenza totale. Prima del numero conviene guardare la nuvola.
+@ $Y=X^2$ with $X$ symmetric has zero correlation and total dependence. Before the number it is best to look at the cloud.
+:::
+::: errore Confrontare covarianze con unità diverse ¦ Comparing covariances with different units
+Passando dai minuti ai secondi la covarianza della pioggia diventa $123$. La correlazione resta $0{,}565$.
+@ Going from minutes to seconds the covariance of the rain becomes $123$. The correlation stays $0.565$.
+:::
+::: errore Sommare varianze di variabili legate ¦ Adding the variances of linked variables
+$\operatorname{Var}(X+X)=4\operatorname{Var}(X)$, il doppio di quanto direbbe la somma semplice. Il termine $2\operatorname{Cov}$ va sempre controllato.
+@ $\operatorname{Var}(X+X)=4\operatorname{Var}(X)$, twice what the simple sum would say. The term $2\operatorname{Cov}$ must always be checked.
+:::
+
+# esercizi
+::: esercizio Una tabella due per due ¦ A two by two table [base]
+$X$ e $Y$ valgono $0$ o $1$, con $P(1,1)=0{,}3$, $P(1,0)=0{,}1$, $P(0,1)=0{,}2$, $P(0,0)=0{,}4$. Calcola covarianza e correlazione.
+@ $X$ and $Y$ equal $0$ or $1$, with $P(1,1)=0.3$, $P(1,0)=0.1$, $P(0,1)=0.2$, $P(0,0)=0.4$. Calculate covariance and correlation.
+>>> soluzione
+**La covarianza.** $E(XY)=0{,}3$, $E(X)=0{,}4$, $E(Y)=0{,}5$: $0{,}3-0{,}2=0{,}1$.
+@ **The covariance.** $E(XY)=0.3$, $E(X)=0.4$, $E(Y)=0.5$: $0.3-0.2=0.1$.
+---
+**La correlazione.** $\tfrac{0{,}1}{\sqrt{0{,}24\cdot 0{,}25}}\approx 0{,}41$.
+@ **The correlation.** $\tfrac{0.1}{\sqrt{0.24\cdot 0.25}}\approx 0.41$.
+:::
+::: esercizio Tre varianze ¦ Three variances [base]
+$\operatorname{Var}(X)=4$, $\operatorname{Var}(Y)=9$, $\rho=0{,}5$. Calcola $\operatorname{Var}(X+Y)$ e $\operatorname{Var}(X-Y)$.
+@ $\operatorname{Var}(X)=4$, $\operatorname{Var}(Y)=9$, $\rho=0.5$. Calculate $\operatorname{Var}(X+Y)$ and $\operatorname{Var}(X-Y)$.
+>>> soluzione
+**La covarianza.** $0{,}5\cdot 2\cdot 3=3$.
+@ **The covariance.** $0.5\cdot 2\cdot 3=3$.
+---
+**Le varianze.** $4+9+6=19$ e $4+9-6=7$.
+@ **The variances.** $4+9+6=19$ and $4+9-6=7$.
+:::
+::: esercizio Ricostruire l'indipendenza ¦ Rebuilding independence [medio]
+Una tabella ha righe con margini $0{,}2$, $0{,}8$ e colonne con margini $0{,}5$, $0{,}3$, $0{,}2$. Scrivi la tabella delle variabili indipendenti con questi margini. Quante caselle si possono cambiare liberamente senza toccare i margini?
+@ A table has rows with margins $0.2$, $0.8$ and columns with margins $0.5$, $0.3$, $0.2$. Write the table of independent variables with these margins. How many cells can be changed freely without touching the margins?
+>>> soluzione
+**I prodotti.** Prima riga $0{,}10$, $0{,}06$, $0{,}04$; seconda $0{,}40$, $0{,}24$, $0{,}16$.
+@ **The products.** First row $0.10$, $0.06$, $0.04$; second $0.40$, $0.24$, $0.16$.
+---
+**La libertà.** Fissate due caselle della prima riga, le altre quattro sono obbligate: due. In generale $(r-1)(c-1)$, il numero di gradi di libertà del test chi quadrato.
+@ **The freedom.** Once two cells of the first row are fixed, the other four are forced: two. In general $(r-1)(c-1)$, the number of degrees of freedom of the chi-square test.
+:::
+::: esercizio La correlazione di un pezzo con il tutto ¦ The correlation of a part with the whole [medio]
+$X_1,\dots,X_n$ sono indipendenti con la stessa varianza, e $S$ è la loro somma. Quanto vale la correlazione fra $X_1$ e $S$? Calcolala per $n=4$ e per $n=100$.
+@ $X_1,\dots,X_n$ are independent with the same variance, and $S$ is their sum. What is the correlation between $X_1$ and $S$? Calculate it for $n=4$ and for $n=100$.
+>>> soluzione
+**La covarianza.** $\operatorname{Cov}(X_1,S)=\operatorname{Var}(X_1)=\sigma^2$.
+@ **The covariance.** $\operatorname{Cov}(X_1,S)=\operatorname{Var}(X_1)=\sigma^2$.
+---
+**La correlazione.** $\tfrac{\sigma^2}{\sigma\cdot\sigma\sqrt n}=\tfrac1{\sqrt n}$: $0{,}5$ per quattro, $0{,}1$ per cento.
+@ **The correlation.** $\tfrac{\sigma^2}{\sigma\cdot\sigma\sqrt n}=\tfrac1{\sqrt n}$: $0.5$ for four, $0.1$ for a hundred.
+---
+**La lettura.** Ogni pezzo spiega $\tfrac1n$ della varianza del totale.
+@ **The reading.** Each part explains $\tfrac1n$ of the variance of the total.
+:::
+::: esercizio Scorrelate e indipendenti, a volte ¦ Uncorrelated and independent, sometimes [avanzato]
+Dimostra che se $X$ e $Y$ assumono soltanto i valori $0$ e $1$, covarianza zero implica indipendenza.
+@ Prove that if $X$ and $Y$ take only the values $0$ and $1$, zero covariance implies independence.
+>>> soluzione
+**La traduzione.** $E(XY)=P(X=1,Y=1)$, $E(X)=P(X=1)$, $E(Y)=P(Y=1)$. Covarianza zero significa che la casella $(1,1)$ è il prodotto dei suoi margini.
+@ **The translation.** $E(XY)=P(X=1,Y=1)$, $E(X)=P(X=1)$, $E(Y)=P(Y=1)$. Zero covariance means that cell $(1,1)$ is the product of its margins.
+---
+**Le altre caselle.** Con $a=P(X=1)$ e $b=P(Y=1)$: $P(1,0)=a-ab=a(1-b)$, $P(0,1)=b(1-a)$ e $P(0,0)=1-a-b+ab=(1-a)(1-b)$.
+@ **The other cells.** With $a=P(X=1)$ and $b=P(Y=1)$: $P(1,0)=a-ab=a(1-b)$, $P(0,1)=b(1-a)$ and $P(0,0)=1-a-b+ab=(1-a)(1-b)$.
+---
+**La ragione.** Una tabella due per due con margini fissati ha un solo numero libero, e la covarianza lo determina. Con tre valori, come nell'esempio della parabola, i numeri liberi sono di più e uno solo resta insufficiente.
+@ **The reason.** A two by two table with fixed margins has a single free number, and the covariance determines it. With three values, as in the example of the parabola, there are more free numbers and one alone is insufficient.
+:::
+
+# domande
+::: domanda Cambiare segno ¦ Changing sign
+La correlazione fra $X$ e $Y$ è $0{,}6$. Quanto vale quella fra $-2X+5$ e $Y$?
+@ The correlation between $X$ and $Y$ is $0.6$. What is that between $-2X+5$ and $Y$?
+( ) $-1{,}2$. | La correlazione resta fra $-1$ e $1$: il fattore $2$ si semplifica con la deviazione standard.
+@ $-1.2$. | Correlation stays between $-1$ and $1$: the factor $2$ cancels with the standard deviation.
+( ) $0{,}6$. | Il fattore è negativo, e rovescia il verso del legame.
+@ $0.6$. | The factor is negative, and reverses the direction of the link.
+(x) $-0{,}6$. | Conta soltanto il segno del fattore; spostare di $5$ è indifferente.
+@ $-0.6$. | Only the sign of the factor counts; shifting by $5$ makes no difference.
+:::
+::: domanda Una nuvola a ferro di cavallo ¦ A horseshoe cloud
+I punti di un grafico formano una U simmetrica. La correlazione è circa zero. Che cosa conviene concludere?
+@ The points of a plot form a symmetric U. The correlation is about zero. What should we conclude?
+(x) Il legame c'è ed è curvo. | La correlazione vede soltanto l'inclinazione complessiva, che qui è nulla.
+@ There is a link and it is curved. | Correlation sees only the overall tilt, which here is nil.
+( ) Le variabili sono indipendenti. | Conoscendo $X$ si prevede bene $Y$.
+@ The variables are independent. | Knowing $X$ we predict $Y$ well.
+( ) I dati sono sbagliati. | Forme di questo tipo sono comuni, per esempio il consumo di energia al variare della temperatura.
+@ The data are wrong. | Shapes of this kind are common, for example energy consumption as temperature varies.
+:::
+::: domanda Varianza della somma ¦ Variance of the sum
+$X$ e $Y$ hanno varianza $1$, e $\operatorname{Var}(X+Y)=1$. Quanto vale la correlazione?
+@ $X$ and $Y$ have variance $1$, and $\operatorname{Var}(X+Y)=1$. What is the correlation?
+( ) $0$. | Con correlazione zero la varianza della somma sarebbe $2$.
+@ $0$. | With zero correlation the variance of the sum would be $2$.
+(x) $-0{,}5$. | $1+1+2\rho=1$.
+@ $-0.5$. | $1+1+2\rho=1$.
+( ) $-1$. | Con $\rho=-1$ la somma avrebbe varianza zero.
+@ $-1$. | With $\rho=-1$ the sum would have zero variance.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Indipendenti: ogni casella è il prodotto dei margini.
+@ Independent: every cell is the product of the margins.
+- La covarianza è la media dei prodotti degli scarti; la correlazione la rende un numero puro fra $-1$ e $1$.
+@ Covariance is the mean of the products of the deviations; correlation makes it a pure number between $-1$ and $1$.
+- Indipendenti implica scorrelate; il viceversa vale soltanto in casi speciali.
+@ Independent implies uncorrelated; the converse holds only in special cases.
+- $\operatorname{Var}(X+Y)=\operatorname{Var}(X)+\operatorname{Var}(Y)+2\operatorname{Cov}(X,Y)$.
+@ $\operatorname{Var}(X+Y)=\operatorname{Var}(X)+\operatorname{Var}(Y)+2\operatorname{Cov}(X,Y)$.
+:::
+**Prima di questa lezione**: [Due numeri insieme](unit:variabili-congiunte-1); [Prodotto scalare, basi ortonormali, proiezioni](unit:ortogonalita-e-minimi-quadrati-2) per la lettura geometrica.
+@ **Before this lesson**: [Two numbers together](unit:variabili-congiunte-1); [Dot product, orthonormal bases, projections](unit:ortogonalita-e-minimi-quadrati-2) for the geometric reading.
+**Dopo questa lezione**: [Sommare, prevedere, condizionare](unit:variabili-congiunte-3).
+@ **After this lesson**: [Adding, predicting, conditioning](unit:variabili-congiunte-3).
+**Per approfondire**: S. Ross, *Calcolo delle probabilità*, il capitolo sulle leggi congiunte; G. Grimmett e D. Stirzaker, *Probability and Random Processes*, i capitoli 3 e 4.
+@ **Further reading**: S. Ross, *A First Course in Probability*, the chapter on jointly distributed variables; G. Grimmett and D. Stirzaker, *Probability and Random Processes*, chapters 3 and 4.

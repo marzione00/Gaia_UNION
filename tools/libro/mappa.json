@@ -5,16 +5,7 @@
     "physics-01": {
       "titolo": "Misure, unità e incertezza",
       "sottotitolo": "La matematica come linguaggio operativo della fisica",
-      "sezioni": [
-        "0.1",
-        "0.2",
-        "0.3",
-        "0.4",
-        "0.5",
-        "0.36",
-        "0.39",
-        "0.40"
-      ]
+      "sezioni": ["0.1", "0.2", "0.3", "0.4", "0.5", "0.36", "0.39", "0.40"]
     },
     "physics-02": {
       "titolo": "Vettori e sistemi di riferimento",
@@ -42,44 +33,17 @@
     "physics-03": {
       "titolo": "Moto rettilineo uniforme",
       "sottotitolo": "Posizione, velocità e leggi orarie",
-      "sezioni": [
-        "1.1",
-        "1.2",
-        "1.3",
-        "1.4",
-        "1.5",
-        "1.6",
-        "1.7",
-        "1.8",
-        "0.25",
-        "0.26",
-        "0.27"
-      ]
+      "sezioni": ["1.1", "1.2", "1.3", "1.4", "1.5", "1.6", "1.7", "1.8", "0.25", "0.26", "0.27"]
     },
     "physics-04": {
       "titolo": "Moto uniformemente accelerato",
       "sottotitolo": "Accelerazione costante, grafici e caduta libera",
-      "sezioni": [
-        "1.9",
-        "1.10",
-        "1.11",
-        "1.14",
-        "1.16",
-        "1.18",
-        "0.28"
-      ]
+      "sezioni": ["1.9", "1.10", "1.11", "1.14", "1.16", "1.18", "0.28"]
     },
     "physics-05": {
       "titolo": "Traiettorie e lanci",
       "sottotitolo": "Moti nel piano, moto circolare e moto relativo",
-      "sezioni": [
-        "1.12",
-        "1.13",
-        "1.15",
-        "1.17",
-        "1.19",
-        "1.20"
-      ]
+      "sezioni": ["1.12", "1.13", "1.15", "1.17", "1.19", "1.20"]
     },
     "physics-07": {
       "titolo": "Attrito e vincoli",
@@ -106,191 +70,92 @@
     "physics-08": {
       "titolo": "Lavoro ed energia",
       "sottotitolo": "Lavoro, energia cinetica, potenziale e potenza",
-      "sezioni": [
-        "2.18",
-        "3.1",
-        "3.2",
-        "3.3",
-        "3.4",
-        "3.5",
-        "3.6",
-        "3.7",
-        "3.8",
-        "3.9"
-      ]
+      "sezioni": ["2.18", "3.1", "3.2", "3.3", "3.4", "3.5", "3.6", "3.7", "3.8", "3.9"]
     },
     "physics-09": {
       "titolo": "Quantità di moto e urti",
       "sottotitolo": "Impulso, centro di massa, urti e razzi",
-      "sezioni": [
-        "2.19"
-      ]
+      "sezioni": ["2.19"]
     },
     "physics-10": {
       "titolo": "Rotazione e momento d’inerzia",
       "sottotitolo": "Cinematica angolare, corpi rigidi e momento angolare",
-      "sezioni": [
-        "2.20.1",
-        "2.20.2"
-      ]
+      "sezioni": ["2.20.1", "2.20.2"]
     },
     "physics-11": {
       "titolo": "Momenti, leve ed equilibrio",
       "sottotitolo": "Momento torcente, leve ed equilibrio dei corpi estesi",
-      "sezioni": [
-        "2.20"
-      ]
+      "sezioni": ["2.20"]
     },
     "physics-12": {
       "titolo": "Gravitazione",
       "sottotitolo": "Dalla legge universale al campo e al potenziale",
-      "sezioni": [
-        "4.1",
-        "4.2",
-        "4.3",
-        "4.4",
-        "4.5",
-        "4.11",
-        "4.13"
-      ]
+      "sezioni": ["4.1", "4.2", "4.3", "4.4", "4.5", "4.11", "4.13"]
     },
     "physics-13": {
       "titolo": "Orbite circolari",
       "sottotitolo": "Orbite, leggi di Keplero, energia e missioni",
-      "sezioni": [
-        "4.6",
-        "4.7",
-        "4.8",
-        "4.9",
-        "4.10",
-        "4.12"
-      ]
+      "sezioni": ["4.6", "4.7", "4.8", "4.9", "4.10", "4.12"]
     },
     "physics-14": {
       "titolo": "Fluidi e pressione",
       "sottotitolo": "Pressione, viscosità, continuità e Bernoulli",
-      "sezioni": [
-        "2.7"
-      ]
+      "sezioni": ["2.7"]
     },
     "physics-15": {
       "titolo": "Galleggiamento e Archimede",
       "sottotitolo": "Spinta, peso efficace e galleggiamento",
-      "sezioni": [
-        "2.7.2"
-      ]
+      "sezioni": ["2.7.2"]
     },
     "physics-16": {
       "titolo": "Oscillazioni armoniche",
       "sottotitolo": "Oscillatore armonico, smorzamento e risonanza",
-      "sezioni": [
-        "5.1",
-        "5.2",
-        "5.3",
-        "5.4",
-        "5.5",
-        "5.6",
-        "5.7",
-        "5.8",
-        "5.13",
-        "0.29",
-        "0.30",
-        "0.34"
-      ]
+      "sezioni": ["5.1", "5.2", "5.3", "5.4", "5.5", "5.6", "5.7", "5.8", "5.13", "0.29", "0.30", "0.34"]
     },
     "physics-17": {
       "titolo": "Onde e sovrapposizione",
       "sottotitolo": "Onde meccaniche, suono e spettro",
-      "sezioni": [
-        "5.9",
-        "5.10",
-        "5.11",
-        "5.12",
-        "0.33",
-        "0.37"
-      ]
+      "sezioni": ["5.9", "5.10", "5.11", "5.12", "0.33", "0.37"]
     },
     "physics-18": {
       "titolo": "Gas ideali",
       "sottotitolo": "Stato, temperatura e teoria cinetica",
-      "sezioni": [
-        "6.1",
-        "6.2",
-        "6.3",
-        "6.6"
-      ]
+      "sezioni": ["6.1", "6.2", "6.3", "6.6"]
     },
     "physics-19": {
       "titolo": "Calore e capacità termica",
       "sottotitolo": "Calore specifico, cambiamenti di fase e trasferimento di energia",
-      "sezioni": [
-        "6.4",
-        "6.5",
-        "6.11"
-      ]
+      "sezioni": ["6.4", "6.5", "6.11"]
     },
     "physics-20": {
       "titolo": "Termodinamica e rendimento",
       "sottotitolo": "Primo e secondo principio, cicli ed entropia",
-      "sezioni": [
-        "6.7",
-        "6.8",
-        "6.9",
-        "6.10"
-      ]
+      "sezioni": ["6.7", "6.8", "6.9", "6.10"]
     },
     "physics-21": {
       "titolo": "Cariche e campo elettrico",
       "sottotitolo": "Carica, legge di Coulomb, campo e flusso",
-      "sezioni": [
-        "7.1",
-        "7.2",
-        "0.31",
-        "0.32"
-      ]
+      "sezioni": ["7.1", "7.2", "0.31", "0.32"]
     },
     "physics-22": {
       "titolo": "Potenziale ed energia elettrica",
       "sottotitolo": "Potenziale, conduttori, capacità e dielettrici",
-      "sezioni": [
-        "7.3"
-      ]
+      "sezioni": ["7.3"]
     },
     "physics-23": {
       "titolo": "Circuiti e legge di Ohm",
       "sottotitolo": "Corrente, resistenza e risposta dei solidi",
-      "sezioni": [
-        "7.4",
-        "7.10"
-      ]
+      "sezioni": ["7.4", "7.10"]
     },
     "physics-24": {
       "titolo": "Induzione elettromagnetica",
       "sottotitolo": "Magnetismo, induzione, equazioni di Maxwell e ottica",
-      "sezioni": [
-        "7.5",
-        "7.6",
-        "7.7",
-        "7.8",
-        "7.9"
-      ]
+      "sezioni": ["7.5", "7.6", "7.7", "7.8", "7.9"]
     },
     "physics-25": {
       "titolo": "Fotoni ed energia quantizzata",
       "sottotitolo": "Quanti, onde di materia e meccanica ondulatoria",
-      "sezioni": [
-        "8.1",
-        "8.2",
-        "8.3",
-        "8.4",
-        "8.5",
-        "8.6",
-        "8.7",
-        "8.8",
-        "8.9",
-        "8.10",
-        "0.35"
-      ]
+      "sezioni": ["8.1", "8.2", "8.3", "8.4", "8.5", "8.6", "8.7", "8.8", "8.9", "8.10", "0.35"]
     }
   },
   "aggregati": {

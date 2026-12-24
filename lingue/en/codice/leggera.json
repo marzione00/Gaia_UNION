@@ -1,0 +1,7 @@
+{
+ "Errore": "Error",
+ "<h1>Pagina non disponibile</h1><p>{0}</p><p><button type=\"button\">Riprova</button></p>": "<h1>Page not available</h1><p>{0}</p><p><button type=\"button\">Try again</button></p>",
+ ".libro:not([hidden]) .libro-pagina": null,
+ "<h1>GAIA non si è caricata</h1><p>{0}</p>": "<h1>GAIA did not load</h1><p>{0}</p>",
+ "nav a": null
+}

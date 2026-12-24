@@ -1,0 +1,314 @@
+unit: sistemi-lineari-3
+titolo: L'eliminazione, una mossa alla volta ¦ Elimination, one move at a time
+sottotitolo: L'algoritmo di Gauss, la sostituzione all'indietro, i pivot e il costo ¦ Gauss's algorithm, back substitution, pivots and cost
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Un metodo che non chiede fantasia ¦ A method that asks for no imagination
+Con due equazioni si trova a occhio la combinazione che elimina un'incognita. Con dieci equazioni le combinazioni possibili sono troppe, e procedendo a caso si gira in tondo: si elimina $x$ da una parte e ricompare dall'altra. Si può scrivere un elenco di istruzioni che funzioni per ogni sistema e che una macchina possa eseguire?
+@ With two equations the combination that eliminates an unknown is found at a glance. With ten equations there are too many possible combinations, and proceeding at random we go round in circles: $x$ is eliminated on one side and reappears on the other. Can we write a list of instructions that works for every system and that a machine can carry out?
+:::
+L'elenco esiste e porta il nome di Gauss, benché un procedimento simile compaia già in un testo cinese di circa duemila anni fa, i *Nove capitoli sull'arte matematica*. Il suo pregio è l'ordine: ogni incognita viene eliminata una volta sola, e ciò che è diventato zero resta zero.
+@ The list exists and bears the name of Gauss, although a similar procedure already appears in a Chinese text of about two thousand years ago, the *Nine Chapters on the Mathematical Art*. Its merit is order: each unknown is eliminated once only, and what has become zero stays zero.
+
+# idea
+::: idea Ripulire una colonna alla volta ¦ Clearing one column at a time
+Si prende la prima colonna, si sceglie una riga che ci abbia un numero diverso da zero e la si usa per azzerare tutti i numeri sotto. Poi quella riga si mette da parte, e si ripete con la colonna successiva sulle righe rimaste. Quando le righe finiscono, il sistema è a gradini e si risolve partendo dal fondo.
+@ We take the first column, choose a row with a non-zero number in it and use it to turn all the numbers below into zeros. Then that row is set aside, and we repeat with the next column on the remaining rows. When the rows run out, the system is in echelon form and is solved starting from the bottom.
+:::
+Il lavoro somiglia a quello di chi sbroglia un mazzo di cavi. Si libera un capo, lo si porta da parte e si ricomincia con il resto, che è diventato più piccolo. Dopo ogni giro il groviglio ha un cavo in meno, quindi prima o poi finisce.
+@ The work resembles untangling a bundle of cables. One end is freed and moved aside, and we start again with the rest, which has become smaller. After each round the tangle has one cable less, so sooner or later it is over.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Un cavo liberato è finito. La riga messa da parte servirà ancora, quando dal basso si risale a trovare le incognite.
+@ A freed cable is done with. The row set aside will be needed again, when we climb back from the bottom to find the unknowns.
+- Con i cavi l'ordine è questione di comodità. Qui la scelta della riga da usare decide quanto crescono gli errori di arrotondamento quando i conti li fa un calcolatore.
+@ With cables the order is a matter of convenience. Here the choice of the row to use decides how much rounding errors grow when a computer does the arithmetic.
+
+# esperimento
+::: previsione Il moltiplicatore giusto ¦ The right multiplier
+Nel sistema del laboratorio la prima colonna contiene $2$, $4$, $-2$. Quale moltiplicatore $k$ azzera il $4$ con la mossa $R_2\leftarrow R_2+kR_1$?
+@ In the system of the lab the first column contains $2$, $4$, $-2$. Which multiplier $k$ turns the $4$ into zero with the move $R_2\leftarrow R_2+kR_1$?
+( ) $k=2$
+@ $k=2$
+(x) $k=-2$
+@ $k=-2$
+( ) $k=-\tfrac12$
+@ $k=-\tfrac12$
+( ) $k=-4$
+@ $k=-4$
+>>> esito
+Serve $4+2k=0$, quindi $k=-2$. In generale il moltiplicatore è il numero da azzerare diviso per il pivot, con il segno cambiato. Con $k=2$ si otterrebbe $8$: è l'errore di segno più comune. Per la terza riga serve $-2+2k=0$, quindi $k=1$.
+@ We need $4+2k=0$, so $k=-2$. In general the multiplier is the number to be cleared divided by the pivot, with the sign changed. With $k=2$ we would get $8$: this is the most common sign mistake. For the third row we need $-2+2k=0$, so $k=1$.
+:::
+::: laboratorio gauss
+{"matrice":[[2,1,-1,8],[4,3,1,26],[-2,1,2,2]]}
+---
+Prova a scegliere tu ogni mossa: prima azzera la colonna di $x$, poi quella di $y$. Se ti blocchi, «Prossima mossa» mostra una strada possibile. «Annulla» torna indietro quante volte vuoi.
+@ Try to choose every move yourself: first clear the column of $x$, then that of $y$. If you get stuck, “Next move” shows one possible way. “Undo” goes back as many times as you like.
+:::
+Il laboratorio segue una variante che porta subito a $1$ ogni pivot e azzera anche i numeri sopra: è il metodo di Gauss-Jordan. Il risultato è lo stesso, $x=3$, $y=4$, $z=2$, e chi si ferma alla forma a gradini lo ricava con tre conti dal basso.
+@ The lab follows a variant that immediately turns each pivot into $1$ and also clears the numbers above: it is the Gauss-Jordan method. The result is the same, $x=3$, $y=4$, $z=2$, and whoever stops at the echelon form obtains it with three calculations from the bottom.
+
+# formalismo
+Descriviamo il procedimento per una matrice completa con $m$ righe. L'indice $r$ indica la riga che riceverà il prossimo pivot.
+@ Let us describe the procedure for an augmented matrix with $m$ rows. The index $r$ marks the row that will receive the next pivot.
+1. Si parte dalla prima colonna, con $r=1$.
+@ Start from the first column, with $r=1$.
+2. Fra le righe da $r$ in giù si cerca un numero diverso da zero nella colonna corrente. Se manca, si passa alla colonna successiva senza cambiare $r$.
+@ Among the rows from $r$ down, look for a non-zero number in the current column. If there is none, move to the next column without changing $r$.
+3. Se il numero trovato sta in un'altra riga, la si scambia con la riga $r$: quel numero è il pivot.
+@ If the number found is in another row, swap that row with row $r$: that number is the pivot.
+4. A ogni riga $i$ sotto la $r$ si applica $R_i\leftarrow R_i-m_iR_r$, dove $m_i$ è il numero nella colonna corrente diviso per il pivot.
+@ To every row $i$ below $r$ apply $R_i\leftarrow R_i-m_iR_r$, where $m_i$ is the number in the current column divided by the pivot.
+5. Si aumenta $r$ di uno, si passa alla colonna successiva e si riprende dal passo 2, finché le righe o le colonne sono finite.
+@ Increase $r$ by one, move to the next column and resume from step 2, until the rows or the columns run out.
+::: lettura La mossa che azzera ¦ The move that clears
+{{fig:mossa}}
+---
+$$\parte{i}{R_i}\leftarrow\parte{i}{R_i}-\frac{\parte{a}{a}}{\parte{p}{p}}\,\parte{r}{R_r}$$
+[r] $R_r$ : la riga del pivot, che resta com'è
+@ the pivot row, which stays as it is
+[p] $p$ : il pivot, diverso da zero, qui $2$
+@ the pivot, different from zero, here $2$
+[a] $a$ : il numero da azzerare, qui $4$; il moltiplicatore è $4/2=2$
+@ the number to be cleared, here $4$; the multiplier is $4/2=2$
+[i] $R_i$ : la riga che cambia, tutta intera, termine noto compreso
+@ the row that changes, all of it, constant term included
+:::
+Con la matrice a gradini e un pivot per ogni incognita comincia la **sostituzione all'indietro**. L'ultima riga contiene una sola incognita. La penultima ne contiene due, di cui una già nota. Risalendo, ogni riga ne aggiunge una.
+@ With the matrix in echelon form and one pivot per unknown, **back substitution** begins. The last row contains a single unknown. The one before contains two, one of which is already known. Climbing up, each row adds one.
+Quanto costa? Per un sistema di $n$ equazioni in $n$ incognite il primo giro tocca $n-1$ righe lunghe circa $n$, il secondo $n-2$ righe lunghe circa $n-1$, e così via. Contando moltiplicazioni e sottrazioni si trovano circa $\tfrac23n^3$ operazioni per arrivare ai gradini, e circa $n^2$ per risalire.
+@ How much does it cost? For a system of $n$ equations in $n$ unknowns the first round touches $n-1$ rows about $n$ long, the second $n-2$ rows about $n-1$ long, and so on. Counting multiplications and subtractions we find about $\tfrac23n^3$ operations to reach the echelon form, and about $n^2$ to climb back.
+| Incognite $n$ | Eliminazione, circa $\tfrac23n^3$ | Tempo a un miliardo di operazioni al secondo |
+@ | Unknowns $n$ | Elimination, about $\tfrac23n^3$ | Time at one billion operations per second |
+|---|---|---|
+| $10$ | $667$ | meno di un milionesimo di secondo |
+@ | $10$ | $667$ | less than a millionth of a second |
+| $1000$ | $6{,}7\cdot 10^{8}$ | meno di un secondo |
+@ | $1000$ | $6.7\cdot 10^{8}$ | less than one second |
+| $100\,000$ | $6{,}7\cdot 10^{14}$ | circa otto giorni |
+@ | $100\,000$ | $6.7\cdot 10^{14}$ | about eight days |
+::: approfondimento I moltiplicatori valgono la pena di essere conservati ¦ The multipliers are worth keeping
+Durante l'eliminazione si calcolano i moltiplicatori e poi, di solito, si dimenticano. Scrivendoli invece in una matrice $L$, con $1$ sulla diagonale e ciascuno al posto del numero che ha azzerato, si ottiene $A=LU$, dove $U$ è la matrice a gradini. Nell'esempio che apre la prossima sezione $L=\begin{pmatrix}1&0&0\\2&1&0\\-1&2&1\end{pmatrix}$. Se in seguito arriva un nuovo termine noto, bastano due risalite, una con $L$ e una con $U$: circa $2n^2$ operazioni al posto di $\tfrac23n^3$.
+@ During elimination the multipliers are calculated and then, usually, forgotten. If instead they are written in a matrix $L$, with $1$ on the diagonal and each in the place of the number it cleared, we get $A=LU$, where $U$ is the echelon matrix. In the example that opens the next section $L=\begin{pmatrix}1&0&0\\2&1&0\\-1&2&1\end{pmatrix}$. If a new constant term arrives later, two substitutions are enough, one with $L$ and one with $U$: about $2n^2$ operations instead of $\tfrac23n^3$.
+:::
+Raddoppiando le incognite il lavoro si moltiplica per otto. Per i sistemi enormi che nascono da un modello fisico si sfrutta quindi il fatto che quasi tutti i coefficienti sono zero, oppure si passa a metodi che si avvicinano alla soluzione per gradi, che appartengono al settore di calcolo numerico.
+@ Doubling the unknowns multiplies the work by eight. For the huge systems that arise from a physical model one therefore exploits the fact that almost all the coefficients are zero, or turns to methods that approach the solution by degrees, which belong to the sector of numerical calculus.
+
+# dimostrazione
+::: legge L'eliminazione arriva in fondo ¦ Elimination reaches the end
+Applicato a una matrice qualsiasi, il procedimento si ferma dopo un numero finito di mosse e lascia una matrice a gradini.
+@ Applied to any matrix, the procedure stops after a finite number of moves and leaves a matrix in echelon form.
+:::
+**Dimostrazione.** Consideriamo questa affermazione, che riguarda il momento in cui si è finito di trattare una colonna $k$: nelle colonne da $1$ a $k$ le righe da $r$ in giù contengono soltanto zeri, e le righe sopra sono già a gradini. All'inizio, prima di trattare colonne, è vera perché nulla è richiesto.
+@ **Proof.** Consider this statement, about the moment when a column $k$ has just been dealt with: in columns $1$ to $k$ the rows from $r$ down contain only zeros, and the rows above are already in echelon form. At the beginning, before any column is dealt with, it is true because nothing is required.
+Supponiamola vera dopo la colonna $k$ e trattiamo la $k+1$. Se dalla riga $r$ in giù la colonna è nulla, l'affermazione vale anche per $k+1$ con lo stesso $r$. Altrimenti uno scambio porta un pivot nella riga $r$. Lo scambio coinvolge righe che nelle colonne precedenti hanno solo zeri, quindi là nulla cambia. Le mosse del passo 4 azzerano la colonna sotto il pivot. Anche queste usano la riga $r$, che a sinistra del pivot è nulla, e perciò gli zeri già ottenuti restano. Il nuovo pivot sta più a destra dei precedenti, e con $r$ aumentato di uno l'affermazione vale per $k+1$.
+@ Suppose it holds after column $k$ and deal with column $k+1$. If from row $r$ down the column is zero, the statement holds for $k+1$ too, with the same $r$. Otherwise a swap brings a pivot into row $r$. The swap involves rows that have only zeros in the previous columns, so nothing changes there. The moves of step 4 clear the column below the pivot. They too use row $r$, which is zero to the left of the pivot, and therefore the zeros already obtained stay. The new pivot lies further to the right than the previous ones, and with $r$ increased by one the statement holds for $k+1$.
+Le colonne sono in numero finito, e per ciascuna le mosse sono al massimo $m$. Quando le colonne sono finite, l'affermazione dice che l'intera matrice è a gradini. $\square$
+@ The columns are finite in number, and for each there are at most $m$ moves. When the columns run out, the statement says that the whole matrix is in echelon form. $\square$
+
+# esempi
+::: esempio Un sistema dall'inizio alla fine ¦ A system from start to finish
+Risolvere $2x+y-z=8$, $4x+3y+z=26$, $-2x+y+2z=2$.
+@ Solve $2x+y-z=8$, $4x+3y+z=26$, $-2x+y+2z=2$.
+**Prima colonna.** Il pivot è $2$. I moltiplicatori sono $4/2=2$ e $-2/2=-1$, quindi $R_2\leftarrow R_2-2R_1$ e $R_3\leftarrow R_3+R_1$:
+@ **First column.** The pivot is $2$. The multipliers are $4/2=2$ and $-2/2=-1$, so $R_2\leftarrow R_2-2R_1$ and $R_3\leftarrow R_3+R_1$:
+$$\left(\begin{array}{rrr|r}2&1&-1&8\\0&1&3&10\\0&2&1&10\end{array}\right).$$
+**Seconda colonna.** Il pivot è $1$ e il moltiplicatore è $2$. Con $R_3\leftarrow R_3-2R_2$:
+@ **Second column.** The pivot is $1$ and the multiplier is $2$. With $R_3\leftarrow R_3-2R_2$:
+$$\left(\begin{array}{rrr|r}2&1&-1&8\\0&1&3&10\\0&0&-5&-10\end{array}\right).$$
+**All'indietro.** Dall'ultima riga $z=2$. Dalla seconda $y=10-3\cdot 2=4$. Dalla prima $2x=8-4+2=6$, quindi $x=3$.
+@ **Backwards.** From the last row $z=2$. From the second $y=10-3\cdot 2=4$. From the first $2x=8-4+2=6$, so $x=3$.
+**Il controllo.** Si usa il sistema di partenza: $6+4-2=8$, $12+12+2=26$, $-6+4+4=2$.
+@ **The check.** We use the original system: $6+4-2=8$, $12+12+2=26$, $-6+4+4=2$.
+:::
+::: esempio Una colonna senza pivot ¦ A column without a pivot
+Portare a gradini $\left(\begin{array}{rrr|r}1&2&1&3\\2&4&5&9\\3&6&4&10\end{array}\right)$ e descrivere le soluzioni.
+@ Bring $\left(\begin{array}{rrr|r}1&2&1&3\\2&4&5&9\\3&6&4&10\end{array}\right)$ to echelon form and describe the solutions.
+**Prima colonna.** Con i moltiplicatori $2$ e $3$ le righe diventano $(0,0,3\mid 3)$ e $(0,0,1\mid 1)$.
+@ **First column.** With the multipliers $2$ and $3$ the rows become $(0,0,3\mid 3)$ and $(0,0,1\mid 1)$.
+**Seconda colonna.** Dalla seconda riga in giù ci sono soltanto zeri. Il passo 2 dice di passare alla terza colonna restando sulla stessa riga: qui il pivot non può nascere, e $y$ sarà libera.
+@ **Second column.** From the second row down there are only zeros. Step 2 says to move to the third column while staying on the same row: no pivot can arise here, and $y$ will be free.
+**Terza colonna.** Il pivot è $3$, il moltiplicatore $\tfrac13$, e l'ultima riga si annulla. Le righe non nulle sono due, quindi il rango è $2$.
+@ **Third column.** The pivot is $3$, the multiplier $\tfrac13$, and the last row vanishes. There are two non-zero rows, so the rank is $2$.
+**Le soluzioni.** $z=1$ e $x=3-2y-1=2-2y$. Con $y=t$ sono i punti $(2,0,1)+t(-2,1,0)$.
+@ **The solutions.** $z=1$ and $x=3-2y-1=2-2y$. With $y=t$ they are the points $(2,0,1)+t(-2,1,0)$.
+:::
+::: esempio Quando il pivot è troppo piccolo ¦ When the pivot is too small
+Risolvere $0{,}0001x+y=1$, $x+y=2$ con una macchina che conserva tre cifre significative a ogni operazione. La soluzione vera è quasi $(1,1)$.
+@ Solve $0.0001x+y=1$, $x+y=2$ with a machine that keeps three significant digits at each operation. The true solution is almost $(1,1)$.
+**Con il pivot $0{,}0001$.** Il moltiplicatore è $10\,000$. La seconda riga diventa $(1-10\,000)y=2-10\,000$, che la macchina arrotonda a $-10\,000\,y=-10\,000$: ne viene $y=1$. Risalendo, $0{,}0001x=1-1=0$ e quindi $x=0$, del tutto sbagliato.
+@ **With the pivot $0.0001$.** The multiplier is $10\,000$. The second row becomes $(1-10\,000)y=2-10\,000$, which the machine rounds to $-10\,000\,y=-10\,000$: this gives $y=1$. Climbing back, $0.0001x=1-1=0$ and so $x=0$, completely wrong.
+**Scambiando le righe.** Il pivot è $1$, il moltiplicatore $0{,}0001$. La seconda riga diventa $(1-0{,}0001)y=1-0{,}0002$, arrotondata a $y=1$. Risalendo, $x=2-1=1$.
+@ **Swapping the rows.** The pivot is $1$, the multiplier $0.0001$. The second row becomes $(1-0.0001)y=1-0.0002$, rounded to $y=1$. Climbing back, $x=2-1=1$.
+**La regola.** I programmi scelgono come pivot il numero più grande in valore assoluto fra quelli disponibili nella colonna. Così i moltiplicatori restano compresi fra $-1$ e $1$, e gli arrotondamenti non vengono ingigantiti. Si chiama **pivoting parziale**.
+@ **The rule.** Programs choose as pivot the largest number in absolute value among those available in the column. In this way the multipliers stay between $-1$ and $1$, and rounding errors are not magnified. This is called **partial pivoting**.
+:::
+Il programma che segue esegue i cinque passi con frazioni esatte, così il risultato è privo di arrotondamenti.
+@ The program below carries out the five steps with exact fractions, so the result is free of rounding.
+```python Eliminazione di Gauss con frazioni ¦ Gaussian elimination with fractions
+from fractions import Fraction
+
+def ⟦risolvi¦solve⟧(M):
+    M = [[Fraction(x) for x in ⟦riga¦row⟧] for ⟦riga¦row⟧ in M]
+    n = len(M)
+    for k in range(n):
+        p = max(range(k, n), key=lambda i: abs(M[i][k]))  # ⟦il pivot più grande¦the largest pivot⟧
+        if M[p][k] == 0:
+            return None                                   # ⟦manca un pivot¦a pivot is missing⟧
+        M[k], M[p] = M[p], M[k]
+        for i in range(k + 1, n):
+            m = M[i][k] / M[k][k]
+            M[i] = [a - m * b for a, b in zip(M[i], M[k])]
+    x = [0] * n
+    for k in reversed(range(n)):                          # ⟦dal basso verso l'alto¦from the bottom up⟧
+        ⟦resto¦rest⟧ = sum(M[k][j] * x[j] for j in range(k + 1, n))
+        x[k] = (M[k][n] - ⟦resto¦rest⟧) / M[k][k]
+    return x
+
+print(*⟦risolvi¦solve⟧([[2, 1, -1, 8], [4, 3, 1, 26], [-2, 1, 2, 2]]))
+print(*⟦risolvi¦solve⟧([[1, 2, 3], [3, 4, 4]]))
+print(⟦risolvi¦solve⟧([[1, 2, 3], [2, 4, 5]]))
+>>> uscita
+3 4 2
+-2 5/2
+None
+```
+
+# errori
+::: errore Dimenticare il termine noto ¦ Forgetting the constant term
+La mossa vale per la riga intera. Chi cambia i coefficienti e lascia fermo il numero a destra della barra scrive un'equazione diversa, e il controllo finale fallisce. Conviene scrivere la matrice completa e calcolare da sinistra a destra, un numero alla volta.
+@ The move applies to the whole row. Whoever changes the coefficients and leaves the number to the right of the bar untouched writes a different equation, and the final check fails. It is best to write the augmented matrix and calculate from left to right, one number at a time.
+:::
+::: errore Dividere per un pivot nullo ¦ Dividing by a zero pivot
+In $\left(\begin{array}{rr|r}0&2&4\\3&1&5\end{array}\right)$ il primo numero è zero, e il moltiplicatore $3/0$ è privo di senso. Qualcuno ne deduce che il sistema è impossibile. Basta scambiare le righe: $y=2$ e $x=1$.
+@ In $\left(\begin{array}{rr|r}0&2&4\\3&1&5\end{array}\right)$ the first number is zero, and the multiplier $3/0$ makes no sense. Some conclude that the system is impossible. It is enough to swap the rows: $y=2$ and $x=1$.
+:::
+::: errore Usare come attrezzo la riga già cambiata ¦ Using an already changed row as the tool
+Per azzerare la prima colonna si usa la prima riga, per la seconda colonna la seconda riga. Se si azzera un numero della seconda colonna usando di nuovo la prima riga, nella prima colonna ricompare un numero diverso da zero, e il lavoro fatto va perso.
+@ To clear the first column we use the first row, for the second column the second row. If a number of the second column is cleared using the first row again, a non-zero number reappears in the first column, and the work done is lost.
+:::
+
+# esercizi
+::: esercizio Due mosse e una risalita ¦ Two moves and a climb [base]
+Risolvi con l'eliminazione $x+2y=5$, $3x+4y=11$.
+@ Solve by elimination $x+2y=5$, $3x+4y=11$.
+>>> soluzione
+**Il moltiplicatore.** $3/1=3$, quindi $R_2\leftarrow R_2-3R_1$.
+@ **The multiplier.** $3/1=3$, so $R_2\leftarrow R_2-3R_1$.
+---
+**I gradini.** La seconda riga diventa $(0,\,-2\mid -4)$.
+@ **The steps.** The second row becomes $(0,\,-2\mid -4)$.
+---
+**All'indietro.** $y=2$ e $x=5-4=1$. Controllo: $3+8=11$.
+@ **Backwards.** $y=2$ and $x=5-4=1$. Check: $3+8=11$.
+:::
+::: esercizio Uno scambio necessario ¦ A necessary swap [base]
+Risolvi $y+z=5$, $x+y=3$, $x+z=4$.
+@ Solve $y+z=5$, $x+y=3$, $x+z=4$.
+>>> soluzione
+**Lo scambio.** La prima riga ha zero nella colonna di $x$. Si scambia con la seconda: $(1,1,0\mid 3)$, $(0,1,1\mid 5)$, $(1,0,1\mid 4)$.
+@ **The swap.** The first row has zero in the column of $x$. We swap it with the second: $(1,1,0\mid 3)$, $(0,1,1\mid 5)$, $(1,0,1\mid 4)$.
+---
+**Le mosse.** $R_3\leftarrow R_3-R_1$ dà $(0,-1,1\mid 1)$, poi $R_3\leftarrow R_3+R_2$ dà $(0,0,2\mid 6)$.
+@ **The moves.** $R_3\leftarrow R_3-R_1$ gives $(0,-1,1\mid 1)$, then $R_3\leftarrow R_3+R_2$ gives $(0,0,2\mid 6)$.
+---
+**All'indietro.** $z=3$, $y=2$, $x=1$.
+@ **Backwards.** $z=3$, $y=2$, $x=1$.
+:::
+::: esercizio Un sistema con una libertà ¦ A system with one freedom [medio]
+Risolvi $x+y+2z=4$, $2x+3y+3z=10$, $x+2y+z=6$.
+@ Solve $x+y+2z=4$, $2x+3y+3z=10$, $x+2y+z=6$.
+>>> soluzione
+**Prima colonna.** $R_2\leftarrow R_2-2R_1$ dà $(0,1,-1\mid 2)$, $R_3\leftarrow R_3-R_1$ dà $(0,1,-1\mid 2)$.
+@ **First column.** $R_2\leftarrow R_2-2R_1$ gives $(0,1,-1\mid 2)$, $R_3\leftarrow R_3-R_1$ gives $(0,1,-1\mid 2)$.
+---
+**Seconda colonna.** $R_3\leftarrow R_3-R_2$ dà una riga di zeri. I pivot sono due: $z=t$ è libera.
+@ **Second column.** $R_3\leftarrow R_3-R_2$ gives a row of zeros. There are two pivots: $z=t$ is free.
+---
+**Le soluzioni.** $y=2+t$ e $x=4-(2+t)-2t=2-3t$. In vettori: $(2,2,0)+t(-3,1,1)$.
+@ **The solutions.** $y=2+t$ and $x=4-(2+t)-2t=2-3t$. In vectors: $(2,2,0)+t(-3,1,1)$.
+:::
+::: esercizio Prevedere il tempo ¦ Predicting the time [medio]
+Un programma impiega $3$ secondi per risolvere un sistema con $2000$ incognite. Quanto impiegherà, all'incirca, con $6000$? E per risalire dai gradini, quale delle due fasi crescerà di più?
+@ A program takes $3$ seconds to solve a system with $2000$ unknowns. How long will it take, roughly, with $6000$? And of elimination and back substitution, which grows more?
+>>> soluzione
+**Il fattore.** Le incognite si moltiplicano per $3$, le operazioni dell'eliminazione per $3^3=27$.
+@ **The factor.** The unknowns are multiplied by $3$, the operations of elimination by $3^3=27$.
+---
+**Il tempo.** Circa $3\cdot 27=81$ secondi.
+@ **The time.** About $3\cdot 27=81$ seconds.
+---
+**Il confronto.** La sostituzione all'indietro cresce come $n^2$, quindi di un fattore $9$. Per $n$ grande pesa sempre meno: il tempo se ne va quasi tutto nell'eliminazione.
+@ **The comparison.** Back substitution grows as $n^2$, so by a factor $9$. For large $n$ it weighs less and less: almost all the time goes into elimination.
+:::
+::: esercizio Molti termini noti, una sola fatica ¦ Many constant terms, a single effort [avanzato]
+Con la matrice $\begin{pmatrix}1&2\\3&5\end{pmatrix}$ si devono risolvere tre sistemi, con termini noti $(1,0)$, $(0,1)$ e $(4,11)$. Come si fa con una sola eliminazione? Che cosa rappresentano le prime due soluzioni affiancate?
+@ With the matrix $\begin{pmatrix}1&2\\3&5\end{pmatrix}$ three systems must be solved, with constant terms $(1,0)$, $(0,1)$ and $(4,11)$. How can it be done with a single elimination? What do the first two solutions side by side represent?
+>>> soluzione
+**L'idea.** Le mosse dipendono soltanto dai coefficienti, quindi si scrivono i tre termini noti in tre colonne: $\left(\begin{array}{rr|rrr}1&2&1&0&4\\3&5&0&1&11\end{array}\right)$.
+@ **The idea.** The moves depend on the coefficients alone, so the three constant terms are written in three columns: $\left(\begin{array}{rr|rrr}1&2&1&0&4\\3&5&0&1&11\end{array}\right)$.
+---
+**Le mosse.** $R_2\leftarrow R_2-3R_1$ dà $(0,-1\mid -3,1,-1)$. Cambiando segno, $(0,1\mid 3,-1,1)$. Infine $R_1\leftarrow R_1-2R_2$ dà $(1,0\mid -5,2,2)$.
+@ **The moves.** $R_2\leftarrow R_2-3R_1$ gives $(0,-1\mid -3,1,-1)$. Changing sign, $(0,1\mid 3,-1,1)$. Finally $R_1\leftarrow R_1-2R_2$ gives $(1,0\mid -5,2,2)$.
+---
+**Le soluzioni.** Per colonne: $(-5,3)$, $(2,-1)$ e $(2,1)$.
+@ **The solutions.** By columns: $(-5,3)$, $(2,-1)$ and $(2,1)$.
+---
+**Le prime due affiancate.** Formano $\begin{pmatrix}-5&2\\3&-1\end{pmatrix}$, la matrice inversa: moltiplicata per $(4,11)$ dà $(-20+22,\;12-11)=(2,1)$, la terza soluzione. Il procedimento torna nella stazione su [matrici e determinanti](unit:matrici-e-determinanti-3).
+@ **The first two side by side.** They form $\begin{pmatrix}-5&2\\3&-1\end{pmatrix}$, the inverse matrix: multiplied by $(4,11)$ it gives $(-20+22,\;12-11)=(2,1)$, the third solution. The procedure returns in the station on [matrices and determinants](unit:matrici-e-determinanti-3).
+:::
+
+# domande
+::: domanda Il moltiplicatore ¦ The multiplier
+Il pivot è $5$ e il numero da azzerare è $-3$. Quale mossa va bene?
+@ The pivot is $5$ and the number to be cleared is $-3$. Which move works?
+( ) $R_i\leftarrow R_i-\tfrac35R_r$ | Si otterrebbe $-3-3=-6$: il segno è sbagliato.
+@ $R_i\leftarrow R_i-\tfrac35R_r$ | We would get $-3-3=-6$: the sign is wrong.
+(x) $R_i\leftarrow R_i+\tfrac35R_r$ | Infatti $-3+\tfrac35\cdot 5=0$.
+@ $R_i\leftarrow R_i+\tfrac35R_r$ | Indeed $-3+\tfrac35\cdot 5=0$.
+( ) $R_i\leftarrow R_i+3R_r$ | Si otterrebbe $-3+15=12$: manca la divisione per il pivot.
+@ $R_i\leftarrow R_i+3R_r$ | We would get $-3+15=12$: the division by the pivot is missing.
+:::
+::: domanda Perché scegliere il pivot più grande ¦ Why choose the largest pivot
+Un programma sceglie nella colonna il numero più grande in valore assoluto. Per quale motivo?
+@ A program chooses the largest number in absolute value in the column. For what reason?
+( ) Perché le operazioni diventano di meno. | Il numero di operazioni è lo stesso con qualunque pivot diverso da zero.
+@ Because there are fewer operations. | The number of operations is the same with any non-zero pivot.
+( ) Perché altrimenti la soluzione cambierebbe anche con numeri esatti. | Con frazioni esatte ogni scelta porta alla stessa soluzione.
+@ Because otherwise the solution would change even with exact numbers. | With exact fractions every choice leads to the same solution.
+(x) Perché i moltiplicatori restano piccoli e gli arrotondamenti crescono meno. | Un moltiplicatore enorme ingrandisce anche gli errori della riga che viene aggiunta.
+@ Because the multipliers stay small and rounding errors grow less. | A huge multiplier also magnifies the errors of the row being added.
+:::
+::: domanda Il lavoro per colonne ¦ The work column by column
+Durante l'eliminazione gli zeri della prima colonna restano zeri anche quando si lavora sulla seconda. Perché?
+@ During elimination the zeros of the first column stay zeros even while working on the second. Why?
+(x) Perché la riga usata come attrezzo ha già zero nella prima colonna. | Aggiungere un multiplo di zero lascia lo zero al suo posto.
+@ Because the row used as a tool already has zero in the first column. | Adding a multiple of zero leaves the zero in place.
+( ) Perché la prima colonna si cancella dal sistema. | La colonna resta, e la sua incognita si ricava alla fine dalla prima riga.
+@ Because the first column is deleted from the system. | The column remains, and its unknown is obtained at the end from the first row.
+( ) Perché il pivot della seconda colonna vale sempre $1$. | Il pivot può valere un numero qualsiasi diverso da zero.
+@ Because the pivot of the second column always equals $1$. | The pivot can be any non-zero number.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Si lavora una colonna alla volta: pivot, moltiplicatori, zeri sotto, riga da parte.
+@ Work one column at a time: pivot, multipliers, zeros below, row set aside.
+- Il moltiplicatore è il numero da azzerare diviso per il pivot.
+@ The multiplier is the number to be cleared divided by the pivot.
+- Un pivot nullo si cura con uno scambio; se tutta la colonna è nulla si passa oltre.
+@ A zero pivot is cured by a swap; if the whole column is zero we move on.
+- Ai gradini si arriva con circa $\tfrac23n^3$ operazioni, e si risale con $n^2$.
+@ The echelon form is reached with about $\tfrac23n^3$ operations, and the climb back takes $n^2$.
+- Con numeri arrotondati si sceglie il pivot più grande della colonna.
+@ With rounded numbers choose the largest pivot of the column.
+:::
+**Prima di questa lezione**: [Gradini, rango e parametri liberi](unit:sistemi-lineari-2).
+@ **Before this lesson**: [Steps, rank and free parameters](unit:sistemi-lineari-2).
+**Dopo questa lezione**: [Reti, reazioni e curve](unit:sistemi-lineari-4), dove i sistemi si costruiscono a partire da un problema.
+@ **After this lesson**: [Networks, reactions and curves](unit:sistemi-lineari-4), where systems are built starting from a problem.
+**Per approfondire**: G. Golub e C. Van Loan, *Matrix Computations*, sull'eliminazione e sul pivoting; L. Trefethen e D. Bau, *Numerical Linear Algebra*, le lezioni sulla stabilità.
+@ **Further reading**: G. Golub and C. Van Loan, *Matrix Computations*, on elimination and pivoting; L. Trefethen and D. Bau, *Numerical Linear Algebra*, the lectures on stability.

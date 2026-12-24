@@ -1,0 +1,276 @@
+unit: teorema-spettrale-e-forme-quadratiche-1
+titolo: Colline, valli e selle ¦ Hills, valleys and saddles
+sottotitolo: La forma di una superficie vicino a un punto, letta in una matrice simmetrica ¦ The shape of a surface near a point, read in a symmetric matrix
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Fermi, ma dove? ¦ Still, but where?
+Un escursionista nella nebbia sente che il terreno sotto i piedi è orizzontale. Potrebbe essere in cima a una collina, in fondo a una valle, oppure su un valico, dove si sale da due parti e si scende dalle altre due. La pendenza è nulla in tutti e tre i casi. Quale informazione permette di distinguerli?
+@ A hiker in the fog feels that the ground underfoot is horizontal. He could be on top of a hill, at the bottom of a valley, or on a pass, where the ground rises on two sides and falls on the other two. The slope is zero in all three cases. Which piece of information tells them apart?
+:::
+La risposta sta nella curvatura, che può essere diversa in ogni direzione. Vicino a un punto in cui il terreno è orizzontale la quota si comporta come una funzione di secondo grado, $ax^2+2bxy+cy^2$, e i tre numeri $a,b,c$ si raccolgono in una matrice simmetrica. Studiare quella matrice significa sapere se una struttura è stabile, se un punto è un minimo dei costi, se una nuvola di dati è allungata, e in quale direzione.
+@ The answer lies in the curvature, which can differ in every direction. Near a point where the ground is level the height behaves like a function of second degree, $ax^2+2bxy+cy^2$, and the three numbers $a,b,c$ are collected in a symmetric matrix. Studying that matrix means knowing whether a structure is stable, whether a point is a minimum of the costs, whether a cloud of data is elongated, and in which direction.
+
+# idea
+::: idea Girare la mappa finché gli assi coincidono con la forma ¦ Turn the map until the axes match the shape
+Una valle allungata in diagonale ha una formula complicata, con un termine misto $xy$. La stessa valle, guardata da chi gira la mappa di quarantacinque gradi, ha una formula senza termine misto. Per ogni superficie di secondo grado esistono due direzioni perpendicolari in cui la descrizione diventa la più semplice possibile: una somma di quadrati, ciascuno con il proprio coefficiente. I segni di quei coefficienti dicono se si sale o si scende.
+@ A valley stretched along a diagonal has a complicated formula, with a mixed term $xy$. The same valley, seen by someone who turns the map by forty-five degrees, has a formula without the mixed term. For every surface of second degree there are two perpendicular directions in which the description becomes the simplest possible: a sum of squares, each with its own coefficient. The signs of those coefficients say whether we go up or down.
+:::
+È quello che si fa con un tappeto rettangolare appoggiato di traverso in una stanza. Misurarlo lungo le pareti dà numeri confusi. Basta mettersi lungo i suoi lati, e due misure lo descrivono per intero.
+@ It is what we do with a rectangular carpet lying at an angle in a room. Measuring it along the walls gives confusing numbers. It is enough to stand along its sides, and two measurements describe it entirely.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Un tappeto ha i lati perpendicolari perché è stato tessuto così. Per una forma di secondo grado la perpendicolarità degli assi è un teorema, e vale in ogni dimensione.
+@ A carpet has perpendicular sides because it was woven that way. For a form of second degree the perpendicularity of the axes is a theorem, and it holds in every dimension.
+- Di un tappeto si misurano due lunghezze positive. Qui i due numeri possono essere negativi o nulli, e i segni contano più delle dimensioni.
+@ Of a carpet we measure two positive lengths. Here the two numbers can be negative or zero, and the signs count more than the sizes.
+
+# esperimento
+::: previsione Due numeri positivi bastano? ¦ Are two positive numbers enough?
+La superficie $z=x^2+4xy+y^2$ sale lungo l'asse $x$ e sale lungo l'asse $y$. Nell'origine c'è il fondo di una valle?
+@ The surface $z=x^2+4xy+y^2$ rises along the $x$ axis and rises along the $y$ axis. Is there the bottom of a valley at the origin?
+( ) Sì, perché sale in entrambe le direzioni principali.
+@ Yes, because it rises in both main directions.
+( ) Sì, perché tutti i coefficienti sono positivi.
+@ Yes, because all the coefficients are positive.
+(x) No, è una sella.
+@ No, it is a saddle.
+( ) No, è una collina.
+@ No, it is a hill.
+>>> esito
+Lungo la diagonale $y=-x$ si ha $z=x^2-4x^2+x^2=-2x^2$: si scende. Lungo $y=x$ si ha $z=6x^2$: si sale. L'origine è una sella, e controllare soltanto gli assi avrebbe ingannato. Le direzioni che contano sono quelle della superficie, che qui coincidono con le diagonali.
+@ Along the diagonal $y=-x$ we have $z=x^2-4x^2+x^2=-2x^2$: we go down. Along $y=x$ we have $z=6x^2$: we go up. The origin is a saddle, and checking only the axes would have misled us. The directions that count are those of the surface, which here coincide with the diagonals.
+:::
+::: laboratorio trasformazioni
+{"vista":"forma","matrice":[[1,2],[2,1]]}
+---
+Le curve sono linee di livello, come su una carta topografica. Diminuisci il termine misto a passi, da $2$ a $0$, e osserva quando la sella diventa una valle. Guarda anche che cosa fanno i due assi.
+@ The curves are contour lines, as on a topographic map. Decrease the mixed term step by step, from $2$ to $0$, and observe when the saddle becomes a valley. Watch also what the two axes do.
+:::
+Con $b=1$ accade il passaggio: $z=x^2+2xy+y^2=(x+y)^2$ è una valle piatta, un canale lungo il quale la quota resta zero. Con $b$ più piccolo le linee di livello si chiudono in ellissi, con $b$ più grande si aprono in iperboli. I due assi restano sulle diagonali per ogni $b$ diverso da zero, perché $a$ e $c$ sono uguali e nessuna delle due direzioni consuete è favorita. Cambiando $a$ gli assi ruotano e rimangono perpendicolari: su questo fatto si fonda il resto del capitolo.
+@ With $b=1$ the transition happens: $z=x^2+2xy+y^2=(x+y)^2$ is a flat valley, a channel along which the height stays zero. With smaller $b$ the contour lines close into ellipses, with larger $b$ they open into hyperbolas. The two axes stay on the diagonals for every $b$ different from zero, because $a$ and $c$ are equal and neither of the usual directions is favoured. Changing $a$ the axes rotate and remain perpendicular: the rest of the chapter rests on this fact.
+
+# formalismo
+::: definizione Forma quadratica ¦ Quadratic form
+Una **forma quadratica** in $n$ variabili è una funzione $q(\vect{x})=\vect{x}^{\mathsf T}A\vect{x}=\sum_{i,j}a_{ij}x_ix_j$, con $A$ matrice $n\times n$ **simmetrica**, cioè $a_{ij}=a_{ji}$.
+@ A **quadratic form** in $n$ variables is a function $q(\vect{x})=\vect{x}^{\mathsf T}A\vect{x}=\sum_{i,j}a_{ij}x_ix_j$, with $A$ a **symmetric** $n\times n$ matrix, that is $a_{ij}=a_{ji}$.
+:::
+::: lettura Dai coefficienti alla matrice ¦ From the coefficients to the matrix
+{{fig:mista}}
+---
+$$q(x,y)=\parte{a}{a}\,x^2+\parte{b}{2b}\,xy+\parte{c}{c}\,y^2=\begin{pmatrix}x&y\end{pmatrix}\begin{pmatrix}\parte{a}{a}&\parte{b}{b}\\\parte{b}{b}&\parte{c}{c}\end{pmatrix}\begin{pmatrix}x\\y\end{pmatrix}$$
+[a] $a$ : quanto si sale lungo l'asse $x$: $q(1,0)=a$
+@ how much we rise along the $x$ axis: $q(1,0)=a$
+[c] $c$ : quanto si sale lungo l'asse $y$: $q(0,1)=c$
+@ how much we rise along the $y$ axis: $q(0,1)=c$
+[b] $b$ : metà del coefficiente di $xy$, scritta in due posti: inclina gli assi della figura
+@ half of the coefficient of $xy$, written in two places: it tilts the axes of the figure
+:::
+Le forme si classificano secondo i segni che possono assumere.
+@ Forms are classified according to the signs they can take.
+| Nome | Condizione, per $\vect{x}\neq\vect{0}$ | Superficie | Linee di livello |
+@ | Name | Condition, for $\vect{x}\neq\vect{0}$ | Surface | Contour lines |
+|---|---|---|---|
+| definita positiva | $q(\vect{x})>0$ sempre | valle | ellissi |
+@ | positive definite | $q(\vect{x})>0$ always | valley | ellipses |
+| definita negativa | $q(\vect{x})<0$ sempre | collina | ellissi |
+@ | negative definite | $q(\vect{x})<0$ always | hill | ellipses |
+| indefinita | assume entrambi i segni | sella | iperboli |
+@ | indefinite | takes both signs | saddle | hyperbolas |
+| semidefinita positiva | $q(\vect{x})\ge 0$, con qualche zero | canale | rette parallele |
+@ | positive semidefinite | $q(\vect{x})\ge 0$, with some zeros | channel | parallel lines |
+::: legge Il criterio per due variabili ¦ The criterion for two variables
+Sia $A=\begin{pmatrix}a&b\\b&c\end{pmatrix}$. La forma è definita positiva se $a>0$ e $\det A>0$; definita negativa se $a<0$ e $\det A>0$; indefinita se $\det A<0$; semidefinita se $\det A=0$.
+@ Let $A=\begin{pmatrix}a&b\\b&c\end{pmatrix}$. The form is positive definite if $a>0$ and $\det A>0$; negative definite if $a<0$ and $\det A>0$; indefinite if $\det A<0$; semidefinite if $\det A=0$.
+:::
+Il determinante $ac-b^2$ mette a confronto i due termini puri con quello misto: quando $b$ prevale, da qualche parte si scende anche se lungo gli assi si sale.
+@ The determinant $ac-b^2$ compares the two pure terms with the mixed one: when $b$ prevails, somewhere we go down even if along the axes we go up.
+La simmetria della matrice è una scelta di comodo e ha conseguenze profonde. Il polinomio $x^2+4xy+y^2$ si potrebbe scrivere anche con $4$ in un posto e $0$ nell'altro, e i valori della forma sarebbero gli stessi. Dividendo il termine misto in due parti uguali si ottiene l'unica matrice simmetrica, ed è quella che possiede assi perpendicolari. La prossima lezione dimostra che accade sempre.
+@ The symmetry of the matrix is a choice of convenience and has deep consequences. The polynomial $x^2+4xy+y^2$ could also be written with $4$ in one place and $0$ in the other, and the values of the form would be the same. Dividing the mixed term into two equal parts we obtain the only symmetric matrix, and it is the one that has perpendicular axes. The next lesson proves that this always happens.
+Il collegamento con l'escursionista passa per le derivate. Vicino a un **punto stazionario** di una funzione $f(x,y)$, dove le due derivate parziali sono zero, spostandosi di $(h,k)$ la quota varia di circa $\tfrac12\left(f_{xx}h^2+2f_{xy}hk+f_{yy}k^2\right)$. La matrice delle derivate seconde, detta **hessiana**, è simmetrica, e la forma quadratica che le corrisponde decide se il punto è un minimo, un massimo o una sella.
+@ The link with the hiker goes through derivatives. Near a **stationary point** of a function $f(x,y)$, where both partial derivatives are zero, moving by $(h,k)$ the height changes by about $\tfrac12\left(f_{xx}h^2+2f_{xy}hk+f_{yy}k^2\right)$. The matrix of the second derivatives, called the **Hessian**, is symmetric, and the corresponding quadratic form decides whether the point is a minimum, a maximum or a saddle.
+::: approfondimento Selle ovunque, quando le variabili sono tante ¦ Saddles everywhere, when there are many variables
+Una funzione di due variabili ha valli, colline e selle in proporzioni simili. Con mille variabili un punto stazionario è un minimo soltanto se la superficie sale in mille direzioni perpendicolari. Se il segno di ciascuna fosse deciso lanciando una moneta, la probabilità sarebbe $2^{-1000}$: quasi tutti i punti fermi sarebbero selle. I problemi reali hanno più struttura di una moneta, e l'indicazione resta valida. Chi addestra una rete neurale, scendendo lungo la pendenza in uno spazio con milioni di dimensioni, rallenta di solito vicino a selle, e ne esce seguendo la direzione in cui la curvatura è negativa.
+@ A function of two variables has valleys, hills and saddles in similar proportions. With a thousand variables a stationary point is a minimum only if the surface rises in a thousand perpendicular directions. If the sign of each were decided by tossing a coin, the probability would be $2^{-1000}$: almost all still points would be saddles. Real problems have more structure than a coin, and the indication remains valid. Whoever trains a neural network, going down the slope in a space with millions of dimensions, usually slows down near saddles, and leaves them by following the direction in which the curvature is negative.
+:::
+
+# dimostrazione
+**Il criterio, completando il quadrato.** Se $a\neq 0$,
+@ **The criterion, by completing the square.** If $a\neq 0$,
+$$ax^2+2bxy+cy^2=a\left(x+\frac ba y\right)^2+\frac{ac-b^2}{a}\,y^2.$$
+Si verifica sviluppando il quadrato: il termine $\tfrac{b^2}{a}y^2$ che compare viene tolto dall'ultimo addendo.
+@ It is verified by expanding the square: the term $\tfrac{b^2}{a}y^2$ that appears is removed by the last addend.
+*Primo caso: $a>0$ e $ac-b^2>0$.* La forma è somma di due quadrati con coefficienti positivi. Vale zero soltanto se $y=0$ e $x+\tfrac bay=0$, cioè nell'origine. È definita positiva. Con $a<0$ e $ac-b^2>0$ entrambi i coefficienti sono negativi: definita negativa.
+@ *First case: $a>0$ and $ac-b^2>0$.* The form is a sum of two squares with positive coefficients. It equals zero only if $y=0$ and $x+\tfrac bay=0$, that is at the origin. It is positive definite. With $a<0$ and $ac-b^2>0$ both coefficients are negative: negative definite.
+*Secondo caso: $ac-b^2<0$.* I due coefficienti hanno segni opposti. Nel punto $(1,0)$ la forma vale $a$; nel punto $\left(-\tfrac ba,1\right)$ il primo quadrato si annulla e la forma vale $\tfrac{ac-b^2}{a}$, di segno opposto ad $a$. È indefinita.
+@ *Second case: $ac-b^2<0$.* The two coefficients have opposite signs. At the point $(1,0)$ the form equals $a$; at the point $\left(-\tfrac ba,1\right)$ the first square vanishes and the form equals $\tfrac{ac-b^2}{a}$, of opposite sign to $a$. It is indefinite.
+*Terzo caso: $ac-b^2=0$.* Resta un solo quadrato, che si annulla lungo la retta $x=-\tfrac bay$: semidefinita.
+@ *Third case: $ac-b^2=0$.* A single square remains, which vanishes along the line $x=-\tfrac bay$: semidefinite.
+*Se $a=0$.* Allora $\det A=-b^2\le 0$. Con $b\neq 0$ la forma $2bxy+cy^2=y(2bx+cy)$ cambia segno scegliendo $x$ molto grande, positivo o negativo: indefinita. Con $b=0$ resta $cy^2$, semidefinita. $\square$
+@ *If $a=0$.* Then $\det A=-b^2\le 0$. With $b\neq 0$ the form $2bxy+cy^2=y(2bx+cy)$ changes sign by choosing $x$ very large, positive or negative: indefinite. With $b=0$ what remains is $cy^2$, semidefinite. $\square$
+
+# esempi
+::: esempio Riconoscere tre superfici ¦ Recognising three surfaces
+Classificare $q_1=2x^2+2xy+3y^2$, $q_2=-x^2+4xy-5y^2$, $q_3=x^2-6xy+9y^2$.
+@ Classify $q_1=2x^2+2xy+3y^2$, $q_2=-x^2+4xy-5y^2$, $q_3=x^2-6xy+9y^2$.
+**La prima.** $A=\begin{pmatrix}2&1\\1&3\end{pmatrix}$, $\det=5>0$, $a=2>0$: valle.
+@ **The first.** $A=\begin{pmatrix}2&1\\1&3\end{pmatrix}$, $\det=5>0$, $a=2>0$: valley.
+**La seconda.** $A=\begin{pmatrix}-1&2\\2&-5\end{pmatrix}$, $\det=5-4=1>0$, $a<0$: collina.
+@ **The second.** $A=\begin{pmatrix}-1&2\\2&-5\end{pmatrix}$, $\det=5-4=1>0$, $a<0$: hill.
+**La terza.** $A=\begin{pmatrix}1&-3\\-3&9\end{pmatrix}$, $\det=0$: canale. Infatti $q_3=(x-3y)^2$, nulla sulla retta $x=3y$.
+@ **The third.** $A=\begin{pmatrix}1&-3\\-3&9\end{pmatrix}$, $\det=0$: channel. Indeed $q_3=(x-3y)^2$, zero on the line $x=3y$.
+:::
+::: esempio Il costo più basso ¦ The lowest cost
+Il costo di produzione, in migliaia di euro, è $f(x,y)=x^2+xy+y^2-9x-6y+30$, con $x$ e $y$ quantità di due materie prime. Dove è minimo?
+@ The production cost, in thousands of euros, is $f(x,y)=x^2+xy+y^2-9x-6y+30$, with $x$ and $y$ quantities of two raw materials. Where is it lowest?
+**Il punto stazionario.** $2x+y-9=0$ e $x+2y-6=0$: $x=4$, $y=1$.
+@ **The stationary point.** $2x+y-9=0$ and $x+2y-6=0$: $x=4$, $y=1$.
+**La curvatura.** L'hessiana è $\begin{pmatrix}2&1\\1&2\end{pmatrix}$, con determinante $3$ e primo elemento positivo: è un minimo.
+@ **The curvature.** The Hessian is $\begin{pmatrix}2&1\\1&2\end{pmatrix}$, with determinant $3$ and first element positive: it is a minimum.
+**Il valore.** $16+4+1-36-6+30=9$: novemila euro. Poiché $f$ è di secondo grado l'approssimazione è esatta, e la valle ha un fondo solo: il minimo è assoluto.
+@ **The value.** $16+4+1-36-6+30=9$: nine thousand euros. Since $f$ is of second degree the approximation is exact, and the valley has a single bottom: the minimum is absolute.
+:::
+::: esempio Una pila di mattoni in equilibrio ¦ A stack of bricks in equilibrium
+L'energia di una struttura con due snodi, vicino alla posizione verticale, è $E=\tfrac12\left(3u^2-4uv+kv^2\right)$, dove $u$ e $v$ sono piccoli spostamenti e $k$ la rigidità di una molla. Per quali $k$ la posizione è stabile?
+@ The energy of a structure with two hinges, near the vertical position, is $E=\tfrac12\left(3u^2-4uv+kv^2\right)$, where $u$ and $v$ are small displacements and $k$ the stiffness of a spring. For which $k$ is the position stable?
+**La richiesta.** La posizione è stabile se ogni spostamento fa crescere l'energia, cioè se la forma è definita positiva.
+@ **The requirement.** The position is stable if every displacement increases the energy, that is if the form is positive definite.
+**Il criterio.** $A=\begin{pmatrix}3&-2\\-2&k\end{pmatrix}$: serve $3k-4>0$, cioè $k>\tfrac43$.
+@ **The criterion.** $A=\begin{pmatrix}3&-2\\-2&k\end{pmatrix}$: we need $3k-4>0$, that is $k>\tfrac43$.
+**La lettura.** Con $k=1$ ogni snodo, mosso da solo, torna al suo posto, perché $3>0$ e $1>0$. Muovendoli insieme, con $u=\tfrac23$ e $v=1$, l'energia scende: $\tfrac12\left(\tfrac43-\tfrac83+1\right)=-\tfrac16$. La struttura cede in una combinazione che i controlli separati non avrebbero scoperto.
+@ **The reading.** With $k=1$ each hinge, moved alone, returns to its place, because $3>0$ and $1>0$. Moving them together, with $u=\tfrac23$ and $v=1$, the energy decreases: $\tfrac12\left(\tfrac43-\tfrac83+1\right)=-\tfrac16$. The structure gives way in a combination that separate checks would have missed.
+:::
+
+# errori
+::: errore Mettere nella matrice il coefficiente intero di $xy$ ¦ Placing the whole coefficient of $xy$ in the matrix
+In $3x^2+8xy+y^2$ il numero fuori dalla diagonale è $4$. Il coefficiente $8$ si divide fra i due posti, perché $xy$ e $yx$ si sommano.
+@ In $3x^2+8xy+y^2$ the number off the diagonal is $4$. The coefficient $8$ is shared between the two places, because $xy$ and $yx$ add up.
+:::
+::: errore Giudicare dai segni dei coefficienti ¦ Judging from the signs of the coefficients
+$x^2+4xy+y^2$ ha tutti i coefficienti positivi ed è una sella; $5x^2-4xy+y^2$ ne ha uno negativo ed è una valle, con determinante $5-4=1$.
+@ $x^2+4xy+y^2$ has all its coefficients positive and is a saddle; $5x^2-4xy+y^2$ has a negative one and is a valley, with determinant $5-4=1$.
+:::
+::: errore Decidere quando il determinante dell'hessiana è zero ¦ Deciding when the determinant of the Hessian is zero
+In quel caso il secondo grado tace lungo una direzione, e decidono i termini successivi. $x^2+y^4$ ha un minimo nell'origine, $x^2-y^4$ una specie di sella, e le due hessiane sono uguali.
+@ In that case the second degree is silent along one direction, and the next terms decide. $x^2+y^4$ has a minimum at the origin, $x^2-y^4$ a kind of saddle, and the two Hessians are equal.
+:::
+
+# esercizi
+::: esercizio Dalla formula alla matrice ¦ From the formula to the matrix [base]
+Scrivi la matrice di $q=4x^2-10xy+7y^2$ e classificala.
+@ Write the matrix of $q=4x^2-10xy+7y^2$ and classify it.
+>>> soluzione
+**La matrice.** $\begin{pmatrix}4&-5\\-5&7\end{pmatrix}$.
+@ **The matrix.** $\begin{pmatrix}4&-5\\-5&7\end{pmatrix}$.
+---
+**Il determinante.** $28-25=3>0$, e $4>0$: definita positiva, una valle.
+@ **The determinant.** $28-25=3>0$, and $4>0$: positive definite, a valley.
+:::
+::: esercizio Tre variabili ¦ Three variables [base]
+Scrivi la matrice di $q=x^2+2y^2+3z^2+4xy-2yz$.
+@ Write the matrix of $q=x^2+2y^2+3z^2+4xy-2yz$.
+>>> soluzione
+**La diagonale.** $1,2,3$.
+@ **The diagonal.** $1,2,3$.
+---
+**I termini misti.** $xy$: $2$ nei posti $(1,2)$ e $(2,1)$; $yz$: $-1$ nei posti $(2,3)$ e $(3,2)$; $xz$: $0$.
+@ **The mixed terms.** $xy$: $2$ in places $(1,2)$ and $(2,1)$; $yz$: $-1$ in places $(2,3)$ and $(3,2)$; $xz$: $0$.
+---
+**La matrice.** $\begin{pmatrix}1&2&0\\2&2&-1\\0&-1&3\end{pmatrix}$.
+@ **The matrix.** $\begin{pmatrix}1&2&0\\2&2&-1\\0&-1&3\end{pmatrix}$.
+:::
+::: esercizio Punti stazionari di una funzione ¦ Stationary points of a function [medio]
+Trova e classifica i punti stazionari di $f(x,y)=x^3-3x+y^2$.
+@ Find and classify the stationary points of $f(x,y)=x^3-3x+y^2$.
+>>> soluzione
+**I punti.** $3x^2-3=0$ e $2y=0$: $(1,0)$ e $(-1,0)$.
+@ **The points.** $3x^2-3=0$ and $2y=0$: $(1,0)$ and $(-1,0)$.
+---
+**L'hessiana.** $\begin{pmatrix}6x&0\\0&2\end{pmatrix}$.
+@ **The Hessian.** $\begin{pmatrix}6x&0\\0&2\end{pmatrix}$.
+---
+**La classificazione.** In $(1,0)$ è $\begin{pmatrix}6&0\\0&2\end{pmatrix}$: minimo, con $f=-2$. In $(-1,0)$ è $\begin{pmatrix}-6&0\\0&2\end{pmatrix}$: sella.
+@ **The classification.** At $(1,0)$ it is $\begin{pmatrix}6&0\\0&2\end{pmatrix}$: minimum, with $f=-2$. At $(-1,0)$ it is $\begin{pmatrix}-6&0\\0&2\end{pmatrix}$: saddle.
+:::
+::: esercizio Completare il quadrato ¦ Completing the square [medio]
+Scrivi $q=2x^2+8xy+5y^2$ come somma di quadrati con coefficienti, classificala e trova un punto in cui è negativa.
+@ Write $q=2x^2+8xy+5y^2$ as a sum of squares with coefficients, classify it and find a point where it is negative.
+>>> soluzione
+**Il quadrato.** $2(x+2y)^2=2x^2+8xy+8y^2$, quindi $q=2(x+2y)^2-3y^2$.
+@ **The square.** $2(x+2y)^2=2x^2+8xy+8y^2$, so $q=2(x+2y)^2-3y^2$.
+---
+**La classe.** Un segno più e un segno meno: indefinita. Infatti $\det=10-16=-6$.
+@ **The class.** One plus sign and one minus sign: indefinite. Indeed $\det=10-16=-6$.
+---
+**Il punto.** Si annulla il primo quadrato con $y=1$, $x=-2$: $q=8-16+5=-3$.
+@ **The point.** The first square vanishes with $y=1$, $x=-2$: $q=8-16+5=-3$.
+:::
+::: esercizio Una matrice sempre buona ¦ A matrix that is always good [avanzato]
+Sia $B$ una matrice qualsiasi $m\times n$. Dimostra che $B^{\mathsf T}B$ è simmetrica e semidefinita positiva, e trova quando è definita positiva.
+@ Let $B$ be any $m\times n$ matrix. Prove that $B^{\mathsf T}B$ is symmetric and positive semidefinite, and find when it is positive definite.
+>>> soluzione
+**La simmetria.** $(B^{\mathsf T}B)^{\mathsf T}=B^{\mathsf T}(B^{\mathsf T})^{\mathsf T}=B^{\mathsf T}B$.
+@ **The symmetry.** $(B^{\mathsf T}B)^{\mathsf T}=B^{\mathsf T}(B^{\mathsf T})^{\mathsf T}=B^{\mathsf T}B$.
+---
+**Il segno.** $\vect{x}^{\mathsf T}B^{\mathsf T}B\vect{x}=(B\vect{x})\cdot(B\vect{x})=\lVert B\vect{x}\rVert^2\ge 0$.
+@ **The sign.** $\vect{x}^{\mathsf T}B^{\mathsf T}B\vect{x}=(B\vect{x})\cdot(B\vect{x})=\lVert B\vect{x}\rVert^2\ge 0$.
+---
+**Il caso definito.** Vale zero quando $B\vect{x}=\vect{0}$. Se le colonne di $B$ sono indipendenti accade soltanto per $\vect{x}=\vect{0}$, e la forma è definita positiva.
+@ **The definite case.** It equals zero when $B\vect{x}=\vect{0}$. If the columns of $B$ are independent this happens only for $\vect{x}=\vect{0}$, and the form is positive definite.
+---
+**Dove si incontra.** È la matrice delle equazioni normali. La somma dei quadrati degli scarti è quindi una valle, e per questo ha un minimo.
+@ **Where we meet it.** It is the matrix of the normal equations. The sum of the squared deviations is therefore a valley, and this is why it has a minimum.
+:::
+
+# domande
+::: domanda Una forma dalle sue linee di livello ¦ A form from its contour lines
+Le linee di livello di una forma quadratica sono iperboli. Che cosa si sa del determinante?
+@ The contour lines of a quadratic form are hyperbolas. What do we know about the determinant?
+( ) È positivo. | Con determinante positivo le linee sono ellissi.
+@ It is positive. | With a positive determinant the lines are ellipses.
+(x) È negativo. | Le iperboli appartengono alle selle, cioè alle forme indefinite.
+@ It is negative. | Hyperbolas belong to saddles, that is to indefinite forms.
+( ) È nullo. | In quel caso le linee sarebbero rette parallele.
+@ It is zero. | In that case the lines would be parallel lines.
+:::
+::: domanda Due controlli ¦ Two checks
+Un tecnico verifica che $q(1,0)>0$ e $q(0,1)>0$ e conclude che la forma è definita positiva. Ha ragione?
+@ A technician checks that $q(1,0)>0$ and $q(0,1)>0$ and concludes that the form is positive definite. Is he right?
+( ) Sì, perché $(1,0)$ e $(0,1)$ sono una base. | La forma contiene i quadrati, e il valore su una combinazione dipende anche dal termine misto.
+@ Yes, because $(1,0)$ and $(0,1)$ are a basis. | The form contains squares, and its value on a combination also depends on the mixed term.
+(x) No, manca il controllo sul termine misto. | Serve anche $ac-b^2>0$. Con $b$ grande la forma scende lungo una diagonale.
+@ No, the check on the mixed term is missing. | We also need $ac-b^2>0$. With large $b$ the form goes down along a diagonal.
+( ) No, perché servono infiniti controlli. | Due numeri bastano, purché siano $a$ e il determinante.
+@ No, because infinitely many checks are needed. | Two numbers are enough, provided they are $a$ and the determinant.
+:::
+::: domanda La collina e la valle ¦ The hill and the valley
+$A$ è una matrice $2\times 2$ definita negativa. Che cosa si può dire di $\det A$?
+@ $A$ is a negative definite $2\times 2$ matrix. What can we say about $\det A$?
+( ) È negativo. | Un determinante negativo indica una sella.
+@ It is negative. | A negative determinant indicates a saddle.
+(x) È positivo. | Per $2\times 2$ cambiare segno ad $A$ moltiplica il determinante per $(-1)^2=1$, e $-A$ è definita positiva.
+@ It is positive. | For $2\times 2$ matrices changing the sign of $A$ multiplies the determinant by $(-1)^2=1$, and $-A$ is positive definite.
+( ) Può avere qualunque segno. | Il criterio lo fissa: collina e valle hanno entrambe $ac-b^2>0$.
+@ It can have any sign. | The criterion fixes it: hill and valley both have $ac-b^2>0$.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Una forma quadratica è $\vect{x}^{\mathsf T}A\vect{x}$ con $A$ simmetrica; il coefficiente di $xy$ si divide in due.
+@ A quadratic form is $\vect{x}^{\mathsf T}A\vect{x}$ with $A$ symmetric; the coefficient of $xy$ is split in two.
+- Valle, collina, sella, canale: definita positiva, definita negativa, indefinita, semidefinita.
+@ Valley, hill, saddle, channel: positive definite, negative definite, indefinite, semidefinite.
+- In due variabili decidono $a$ e $ac-b^2$.
+@ In two variables $a$ and $ac-b^2$ decide.
+- Nei punti stazionari di una funzione decide l'hessiana.
+@ At the stationary points of a function the Hessian decides.
+- Il controllo lungo gli assi può ingannare: contano le direzioni proprie della superficie.
+@ Checking along the axes can mislead: the surface's own directions count.
+:::
+**Prima di questa lezione**: [Prodotto scalare, basi ortonormali, proiezioni](unit:ortogonalita-e-minimi-quadrati-2).
+@ **Before this lesson**: [Dot product, orthonormal bases, projections](unit:ortogonalita-e-minimi-quadrati-2).
+**Dopo questa lezione**: [Il teorema spettrale](unit:teorema-spettrale-e-forme-quadratiche-2), che trova le direzioni proprie in ogni dimensione.
+@ **After this lesson**: [The spectral theorem](unit:teorema-spettrale-e-forme-quadratiche-2), which finds the surface's own directions in every dimension.
+**Per approfondire**: G. Strang, *Introduction to Linear Algebra*, il capitolo sulle matrici definite positive; J. Milnor, *Morse Theory*, le prime pagine, su valli e selle.
+@ **Further reading**: G. Strang, *Introduction to Linear Algebra*, the chapter on positive definite matrices; J. Milnor, *Morse Theory*, the first pages, on valleys and saddles.

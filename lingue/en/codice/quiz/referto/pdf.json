@@ -1,0 +1,20 @@
+{
+ "Risultato della simulazione": "Result of the practice test",
+ "{0} rg {1} RG 0.8 w {2} B": null,
+ "{0} RG 0.8 w {1} S": null,
+ "{0} RG {1} w {2} S": null,
+ "/{0} {1} Tf {2} Ts {3} Tj": null,
+ "BT {0} rg 1 0 0 1 {1} {2} Tm {3} 0 Ts ET": null,
+ "FEFF": null,
+ "%PDF-1.4\n": null,
+ "GAIA · Atlante scientifico": "GAIA · Science atlas",
+ "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 {0} {1}] /Resources << /Font << /F1 4 0 R /F2 5 0 R /F3 6 0 R >> >> /Contents {2} 0 R{3} >>": null,
+ " /Annots [{0}]": null,
+ " /Filter /FlateDecode": null,
+ "GAIA-risultato-{0}-seme-{1}.pdf": "GAIA-result-{0}-seed-{1}.pdf",
+ "{0} {1} {2} {3} re": null,
+ "{0} rg {1} f": null,
+ "{0} rg {1} h f": null,
+ "xref\n0 {0}\n0000000000 65535 f \n": null,
+ "trailer\n<< /Size {0} /Root 1 0 R /Info 3 0 R >>\nstartxref\n{1}\n%%EOF\n": null
+}

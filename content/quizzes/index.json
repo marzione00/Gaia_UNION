@@ -1,6 +1,6 @@
 {
  "schemaVersion": 2,
- "nota": "Generato da scripts/quiz.mjs. Elenca le banche di quesiti a risposta multipla delle unità e delle discipline.",
+ "nota": "Generato da scripts/indici/quiz.mjs. Elenca le banche di quesiti a risposta multipla delle unità e delle discipline.",
  "punteggio": {
   "corretta": 1,
   "omessa": 0,

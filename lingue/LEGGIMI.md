@@ -16,12 +16,12 @@ Dopo un ritocco a un testo italiano la costruzione indica che cosa manca. Questi
 
 - `node scripts/lingua/estrai.mjs` elenca i testi dell'interfaccia senza traduzione;
 - `node scripts/lingua/stato.mjs` conta le parole tradotte e quelle da tradurre, gruppo per gruppo;
-- `node --test tests/lingua.test.mjs` controlla segnaposto, tag, numeri, glifi, struttura e codici;
-- `node tools/capitoli_inglesi.mjs elenca|unisci|controlla` prepara la traduzione di un capitolo o di un modulo, la
+- `node --test tests/app/lingua.test.mjs` controlla segnaposto, tag, numeri, glifi, struttura e codici;
+- `node scripts/lingua/capitoli.mjs elenca|unisci|controlla` prepara la traduzione di un capitolo o di un modulo, la
   rimette insieme con formule, ancore e figure dell'originale e confronta le due versioni.
 
 Le lezioni narrative e i quesiti di Funzioni compaiono nel sito 3D come pagine disegnate. Dopo un ritocco ai loro testi
-si ridisegnano con `npm run build && GAIA_READER_LANG=en python3 scripts/render_reader.py`, che scrive in
+si ridisegnano con `npm run build && GAIA_READER_LANG=en python3 tools/risorse/render_reader.py`, che scrive in
 `assets/reader/en`.
 
 Un testo dei contenuti senza traduzione entra in italiano con il segno `italiano`, e chi lo mostra aggiunge l'avviso.

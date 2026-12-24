@@ -1,0 +1,255 @@
+unit: variabili-discrete-1
+titolo: Un numero deciso dal caso ¦ A number decided by chance
+sottotitolo: Pesi su un'asta, un punto di equilibrio, e quanto vale davvero un biglietto ¦ Weights on a rod, a point of balance, and what a ticket is really worth
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Il biglietto della sagra ¦ The ticket at the fair
+Alla sagra del paese si vendono cento biglietti a due euro. Uno vince cinquanta euro, cinque vincono dieci euro, gli altri niente. Qual è il prezzo giusto di un biglietto? E chi organizza quanto può aspettarsi di guadagnare?
+@ At the village fair a hundred tickets are sold at two euros. One wins fifty euros, five win ten euros, the others nothing. What is the fair price of a ticket? And how much can the organiser expect to earn?
+:::
+Il risultato di un biglietto è un numero, zero oppure dieci oppure cinquanta, scelto dal caso con probabilità note. Oggetti di questo tipo sono ovunque: i punti di una partita, i pezzi difettosi in una scatola, i tentativi prima di indovinare una combinazione. Per descriverli bastano due elenchi, i valori possibili e i loro pesi. Per riassumerli con un solo numero serve un'idea in più, che un falegname conosce bene: il punto in cui un'asta carica resta in equilibrio.
+@ The result of a ticket is a number, zero or ten or fifty, chosen by chance with known probabilities. Objects of this kind are everywhere: the points in a match, the defective parts in a box, the attempts before guessing a combination. Two lists are enough to describe them, the possible values and their weights. To sum them up with a single number we need one more idea, which a carpenter knows well: the point where a loaded rod stays balanced.
+
+# idea
+::: idea Il punto di equilibrio ¦ The point of balance
+Segniamo su un'asta leggera i valori possibili e appendiamo a ciascuno un peso uguale alla sua probabilità. L'asta resta orizzontale se la si appoggia in un punto preciso: è il **valore atteso**. Un peso piccolo lontano può spostarlo quanto un peso grande vicino.
+@ Let us mark the possible values on a light rod and hang from each a weight equal to its probability. The rod stays horizontal if it is supported at one precise point: this is the **expected value**. A small weight far away can shift it as much as a large weight nearby.
+:::
+Il valore atteso è anche ciò che si ottiene in media ripetendo la prova molte volte. Comprando mille biglietti in mille sagre uguali, circa dieci vincerebbero cinquanta euro e circa cinquanta ne vincerebbero dieci: mille euro in tutto, un euro a biglietto.
+@ The expected value is also what we obtain on average by repeating the trial many times. Buying a thousand tickets at a thousand identical fairs, about ten would win fifty euros and about fifty would win ten: a thousand euros in all, one euro per ticket.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Il fulcro dell'asta è un punto che si tocca. Il valore atteso può essere un numero che non esce mai, come tre e mezzo per un dado.
+@ The pivot of the rod is a point we can touch. The expected value can be a number that never comes up, such as three and a half for a die.
+- L'asta in equilibrio nasconde quanto sono lontani i pesi. Due aste con lo stesso fulcro possono avere i pesi raccolti al centro oppure agli estremi, e per distinguerle serve una seconda misura.
+@ The balanced rod hides how far away the weights are. Two rods with the same pivot can have their weights gathered at the centre or at the ends, and a second measure is needed to tell them apart.
+
+# esperimento
+::: previsione Il prezzo di un dado ¦ The price of a die
+Un banco paga in euro il punteggio di un dado. Quale prezzo rende il gioco equo, cioè in pari dopo moltissime partite?
+@ A stall pays in euros the score of a die. What price makes the game fair, that is even after a great many plays?
+( ) $3$ euro, il valore centrale.
+@ $3$ euros, the central value.
+(x) $3{,}50$ euro.
+@ $3.50$ euros.
+( ) $6$ euro, perché si può vincere sei.
+@ $6$ euros, because it is possible to win six.
+( ) Nessuno: dipende dalla fortuna.
+@ None: it depends on luck.
+>>> esito
+I sei valori hanno lo stesso peso $\tfrac16$, e la media è $\tfrac{1+2+3+4+5+6}{6}=\tfrac{21}{6}=3{,}5$. In nessuna partita si vincono tre euro e mezzo: il prezzo equo riguarda la serie, e la singola partita resta imprevedibile.
+@ The six values have the same weight $\tfrac16$, and the mean is $\tfrac{1+2+3+4+5+6}{6}=\tfrac{21}{6}=3.5$. In no single play do we win three and a half euros: the fair price concerns the series, and the single play stays unpredictable.
+:::
+::: laboratorio leggi
+{"legge":"binomiale","n":10,"p":0.3,"intervallo":[3,3]}
+---
+Dieci tiri a canestro, ciascuno a segno tre volte su dieci. Ogni barra è la probabilità di un numero di canestri. Il triangolo verde è il fulcro. Sposta $p$ a passi e segui il fulcro e la varianza.
+@ Ten shots at the basket, each successful three times out of ten. Every bar is the probability of a number of baskets. The green triangle is the pivot. Move $p$ in steps and follow the pivot and the variance.
+:::
+Il fulcro sta in $10p$: tre canestri con $p=0{,}3$, cinque con $p=0{,}5$, nove con $p=0{,}9$. La varianza, che misura quanto i pesi sono sparsi, ha un andamento diverso: $2{,}1$, poi $2{,}5$, poi $0{,}9$. Con un tiratore infallibile o disastroso il risultato è quasi certo; l'incertezza è massima a metà strada. Anche il valore più probabile, qui, coincide con il fulcro, e la sua probabilità è soltanto $0{,}267$: tre volte su quattro si ottiene altro.
+@ The pivot is at $10p$: three baskets with $p=0.3$, five with $p=0.5$, nine with $p=0.9$. The variance, which measures how spread out the weights are, behaves differently: $2.1$, then $2.5$, then $0.9$. With an infallible or a disastrous player the result is almost certain; uncertainty is greatest halfway. The most probable value, too, coincides here with the pivot, and its probability is only $0.267$: three times out of four we get something else.
+
+# formalismo
+::: definizione Variabile aleatoria discreta ¦ Discrete random variable
+Una **variabile aleatoria** $X$ associa un numero a ogni esito. È discreta se i suoi valori si possono elencare, $x_1,x_2,\dots$ La sua **funzione di probabilità** è $p(x)=P(X=x)$, con $p(x)\ge 0$ e $\sum_x p(x)=1$.
+@ A **random variable** $X$ associates a number with every outcome. It is discrete if its values can be listed, $x_1,x_2,\dots$ Its **probability mass function** is $p(x)=P(X=x)$, with $p(x)\ge 0$ and $\sum_x p(x)=1$.
+:::
+::: definizione Valore atteso ¦ Expected value
+$E(X)=\sum_x x\,p(x)$, quando la somma dei valori assoluti $\sum_x|x|\,p(x)$ è finita.
+@ $E(X)=\sum_x x\,p(x)$, when the sum of the absolute values $\sum_x|x|\,p(x)$ is finite.
+:::
+::: lettura L'asta della sagra ¦ The rod of the fair
+{{fig:asta}}
+---
+$$E(X)=\parte{z}{0\cdot 0{,}94}+\parte{d}{10\cdot 0{,}05}+\parte{c}{50\cdot 0{,}01}=\parte{m}{1}$$
+[z] $0\cdot 0{,}94$ : novantaquattro biglietti senza premio: molto peso, nessuno spostamento
+@ ninety-four tickets without a prize: a lot of weight, no shift
+[d] $10\cdot 0{,}05$ : i cinque premi da dieci euro spostano il fulcro di mezzo euro
+@ the five ten-euro prizes shift the pivot by half a euro
+[c] $50\cdot 0{,}01$ : il premio unico, lontano e leggero, lo sposta di un altro mezzo euro
+@ the single prize, far and light, shifts it by another half euro
+[m] $1$ : il fulcro: la vincita media di un biglietto
+@ the pivot: the mean win of a ticket
+:::
+Un biglietto costa due euro e ne restituisce in media uno. Il guadagno netto è $Y=X-2$, con $E(Y)=1-2=-1$. Per l'organizzatore il conto è certo, perché vende tutti i biglietti: incassa $200$ euro e ne paga $100$.
+@ A ticket costs two euros and returns one on average. The net gain is $Y=X-2$, with $E(Y)=1-2=-1$. For the organiser the calculation is certain, because all the tickets are sold: the income is $200$ euros and the prizes cost $100$.
+| Riassunto | Che cosa dice | Che cosa nasconde |
+@ | Summary | What it says | What it hides |
+|---|---|---|
+| valore atteso | la media di una lunga serie | quanto varia ogni prova |
+@ | expected value | the mean of a long series | how much each trial varies |
+| valore più probabile | l'esito singolo più frequente | tutto il resto |
+@ | most probable value | the most frequent single outcome | everything else |
+| mediana | il valore che divide a metà le probabilità | quanto sono lontani gli estremi |
+@ | median | the value that splits the probabilities in half | how far away the extremes are |
+Per il biglietto i tre riassunti sono $1$, $0$ e $0$. Chi compra guarda di solito il premio più grande, che è un quarto numero.
+@ For the ticket the three summaries are $1$, $0$ and $0$. Whoever buys usually looks at the largest prize, which is a fourth number.
+::: approfondimento Perché il banco vince ¦ Why the house wins
+Nella roulette europea i numeri sono $37$, da $0$ a $36$, e i rossi $18$. Puntando un euro sul rosso si vince un euro con probabilità $\tfrac{18}{37}$ e lo si perde con probabilità $\tfrac{19}{37}$: il valore atteso è $-\tfrac1{37}$, circa $-2{,}7$ centesimi. Una sera qualunque può finire bene per chi gioca. Il casinò, invece, raccoglie centinaia di migliaia di puntate, e la sua media si stringe attorno al valore atteso: per lui il gioco d'azzardo è un'attività quasi prevedibile. Lo stesso accade alle assicurazioni. La differenza fra le due parti sta nel numero delle prove, e una lezione successiva spiega quanto in fretta la media si stabilizza.
+@ In European roulette the numbers are $37$, from $0$ to $36$, and the red ones $18$. Betting one euro on red we win one euro with probability $\tfrac{18}{37}$ and lose it with probability $\tfrac{19}{37}$: the expected value is $-\tfrac1{37}$, about $-2.7$ cents. Any single evening can end well for the player. The casino, instead, collects hundreds of thousands of bets, and its mean tightens around the expected value: for the house, gambling is an almost predictable business. The same happens to insurance companies. The difference between the two sides lies in the number of trials, and a later lesson explains how fast the mean settles.
+:::
+
+# dimostrazione
+**L'equilibrio.** Sia $m=E(X)$. La somma dei momenti rispetto a $m$ è $\sum_x(x-m)\,p(x)=\sum_x x\,p(x)-m\sum_x p(x)=m-m\cdot 1=0$. I pesi a destra e quelli a sinistra si compensano, e $m$ è l'unico punto con questa proprietà, perché rispetto a un altro punto $c$ la somma vale $m-c$. $\square$
+@ **The balance.** Let $m=E(X)$. The sum of the moments about $m$ is $\sum_x(x-m)\,p(x)=\sum_x x\,p(x)-m\sum_x p(x)=m-m\cdot 1=0$. The weights on the right and those on the left compensate, and $m$ is the only point with this property, because about another point $c$ the sum equals $m-c$. $\square$
+**La previsione migliore.** Si vuole annunciare un numero $c$ prima della prova, pagando poi il quadrato dell'errore $(X-c)^2$. Il costo medio è $\sum_x(x-c)^2p(x)$. Scrivendo $x-c=(x-m)+(m-c)$ e sviluppando, il doppio prodotto vale $2(m-c)\sum_x(x-m)p(x)=0$, e resta $\sum_x(x-m)^2p(x)+(m-c)^2$. Il primo termine è fisso, il secondo si annulla per $c=m$. Il valore atteso è la previsione che minimizza l'errore quadratico medio, e il costo che resta è la **varianza** letta nel laboratorio. $\square$
+@ **The best prediction.** We want to announce a number $c$ before the trial, paying afterwards the square of the error $(X-c)^2$. The mean cost is $\sum_x(x-c)^2p(x)$. Writing $x-c=(x-m)+(m-c)$ and expanding, the cross term is $2(m-c)\sum_x(x-m)p(x)=0$, and what remains is $\sum_x(x-m)^2p(x)+(m-c)^2$. The first term is fixed, the second vanishes for $c=m$. The expected value is the prediction that minimises the mean squared error, and the cost that remains is the **variance** read in the laboratory. $\square$
+
+# esempi
+::: esempio Assicurare una casa ¦ Insuring a house
+In un anno una casa da $200\,000$ euro brucia con probabilità una su $2000$. L'assicurazione chiede $180$ euro. È un affare?
+@ In a year a house worth $200\,000$ euros burns down with probability one in $2000$. The insurance costs $180$ euros. Is it a bargain?
+**La perdita attesa.** $200\,000\cdot\tfrac1{2000}=100$ euro l'anno.
+@ **The expected loss.** $200\,000\cdot\tfrac1{2000}=100$ euros a year.
+**Il confronto.** In media si pagano $80$ euro più del rischio coperto. Con il solo valore atteso si rinuncerebbe.
+@ **The comparison.** On average we pay $80$ euros more than the risk covered. With the expected value alone we would decline.
+**Che cosa manca.** Una famiglia ha una casa sola e una perdita così grande la rovinerebbe: per lei la media di mille anni è irrilevante. La compagnia ha centomila case, e per lei la media è quasi una certezza. Tutte e due le parti possono guadagnarci.
+@ **What is missing.** A family has a single house and such a large loss would ruin it: for them the mean over a thousand years is irrelevant. The company has a hundred thousand houses, and for it the mean is almost a certainty. Both sides can gain.
+:::
+::: esempio Il massimo di due dadi ¦ The larger of two dice
+Si lanciano due dadi e si tiene il punteggio più alto, $M$. Quanto vale in media?
+@ Two dice are thrown and the higher score, $M$, is kept. What is its mean?
+**I pesi.** $M\le k$ quando entrambi i dadi sono al massimo $k$: $\tfrac{k^2}{36}$. Quindi $P(M=k)=\tfrac{k^2-(k-1)^2}{36}=\tfrac{2k-1}{36}$: $\tfrac1{36},\tfrac3{36},\tfrac5{36},\tfrac7{36},\tfrac9{36},\tfrac{11}{36}$.
+@ **The weights.** $M\le k$ when both dice are at most $k$: $\tfrac{k^2}{36}$. Hence $P(M=k)=\tfrac{k^2-(k-1)^2}{36}=\tfrac{2k-1}{36}$: $\tfrac1{36},\tfrac3{36},\tfrac5{36},\tfrac7{36},\tfrac9{36},\tfrac{11}{36}$.
+**La media.** $\tfrac{1+6+15+28+45+66}{36}=\tfrac{161}{36}\approx 4{,}47$.
+@ **The mean.** $\tfrac{1+6+15+28+45+66}{36}=\tfrac{161}{36}\approx 4.47$.
+**La lettura.** Poter scegliere fra due dadi vale quasi un punto in più rispetto a uno solo.
+@ **The reading.** Being able to choose between two dice is worth almost one extra point compared with a single one.
+:::
+::: esempio Due giochi con la stessa media ¦ Two games with the same mean
+Il gioco A paga sempre $1$ euro. Il gioco B paga $1000$ euro con probabilità $\tfrac1{1000}$, altrimenti niente. Che cosa li distingue?
+@ Game A always pays $1$ euro. Game B pays $1000$ euros with probability $\tfrac1{1000}$, otherwise nothing. What sets them apart?
+**La media.** $1$ in entrambi.
+@ **The mean.** $1$ in both.
+**Lo sparpagliamento.** In A la varianza è $0$. In B è $(1000-1)^2\cdot\tfrac1{1000}+(0-1)^2\cdot\tfrac{999}{1000}=998{,}001+0{,}999=999$.
+@ **The spread.** In A the variance is $0$. In B it is $(1000-1)^2\cdot\tfrac1{1000}+(0-1)^2\cdot\tfrac{999}{1000}=998.001+0.999=999$.
+**L'esperienza.** Giocando cento volte a B si resta a mani vuote con probabilità $0{,}999^{100}\approx 0{,}905$. La media promette un euro a partita, e nove giocatori su dieci non vedono niente.
+@ **The experience.** Playing B a hundred times we are left empty-handed with probability $0.999^{100}\approx 0.905$. The mean promises one euro per play, and nine players out of ten see nothing.
+:::
+
+# errori
+::: errore Prendere il valore atteso per il risultato più probabile ¦ Taking the expected value for the most probable result
+La vincita attesa della sagra è un euro, e nessun biglietto paga un euro. «Atteso» significa medio, in una lunga serie.
+@ The expected win at the fair is one euro, and no ticket pays one euro. “Expected” means average, in a long series.
+:::
+::: errore Fare la media dei valori senza i pesi ¦ Averaging the values without the weights
+$\tfrac{0+10+50}{3}=20$ tratta i tre premi come ugualmente probabili. Ogni valore va moltiplicato per la sua probabilità.
+@ $\tfrac{0+10+50}{3}=20$ treats the three prizes as equally probable. Every value must be multiplied by its probability.
+:::
+::: errore Mettere la media dentro una formula ¦ Putting the mean inside a formula
+Il quadrato medio di un dado è $\tfrac{1+4+9+16+25+36}{6}=\tfrac{91}{6}\approx 15{,}2$, mentre $3{,}5^2=12{,}25$. In generale $E(X^2)$ supera $E(X)^2$, e la differenza è proprio la varianza.
+@ The mean square of a die is $\tfrac{1+4+9+16+25+36}{6}=\tfrac{91}{6}\approx 15.2$, while $3.5^2=12.25$. In general $E(X^2)$ exceeds $E(X)^2$, and the difference is precisely the variance.
+:::
+
+# esercizi
+::: esercizio Il peso mancante ¦ The missing weight [base]
+$X$ vale $1$, $2$, $3$ con probabilità $0{,}2$, $0{,}5$ e $k$. Trova $k$, il valore atteso e il valore più probabile.
+@ $X$ equals $1$, $2$, $3$ with probabilities $0.2$, $0.5$ and $k$. Find $k$, the expected value and the most probable value.
+>>> soluzione
+**Il peso.** $k=1-0{,}7=0{,}3$.
+@ **The weight.** $k=1-0.7=0.3$.
+---
+**La media.** $0{,}2+1{,}0+0{,}9=2{,}1$. Il valore più probabile è $2$.
+@ **The mean.** $0.2+1.0+0.9=2.1$. The most probable value is $2$.
+:::
+::: esercizio Due monete ¦ Two coins [base]
+Si lanciano due monete eque e si contano le teste. Scrivi la funzione di probabilità e calcola il valore atteso.
+@ Two fair coins are tossed and the heads are counted. Write the probability mass function and calculate the expected value.
+>>> soluzione
+**I pesi.** $P(0)=\tfrac14$, $P(1)=\tfrac12$, $P(2)=\tfrac14$: «una testa» raccoglie due esiti.
+@ **The weights.** $P(0)=\tfrac14$, $P(1)=\tfrac12$, $P(2)=\tfrac14$: “one head” gathers two outcomes.
+---
+**La media.** $0+\tfrac12+\tfrac24=1$.
+@ **The mean.** $0+\tfrac12+\tfrac24=1$.
+:::
+::: esercizio Triplo o niente ¦ Triple or nothing [medio]
+Un gioco restituisce tre volte la puntata con probabilità $0{,}3$, altrimenti la trattiene. Quanto si perde in media puntando $10$ euro? Quale probabilità renderebbe il gioco equo?
+@ A game returns three times the stake with probability $0.3$, otherwise it keeps it. How much is lost on average by betting $10$ euros? What probability would make the game fair?
+>>> soluzione
+**Il ritorno medio.** $30\cdot 0{,}3=9$ euro: si perde un euro ogni dieci puntati.
+@ **The mean return.** $30\cdot 0.3=9$ euros: one euro is lost for every ten bet.
+---
+**L'equità.** $30p=10$, cioè $p=\tfrac13$.
+@ **Fairness.** $30p=10$, that is $p=\tfrac13$.
+:::
+::: esercizio Quanti giornali ordinare ¦ How many newspapers to order [medio]
+Un'edicola vende $1$, $2$ o $3$ copie di una rivista con probabilità $0{,}3$, $0{,}5$, $0{,}2$. Ogni copia costa $2$ euro, si vende a $5$, e l'invenduto si butta. Quante copie conviene ordinare?
+@ A newsstand sells $1$, $2$ or $3$ copies of a magazine with probabilities $0.3$, $0.5$, $0.2$. Each copy costs $2$ euros, sells at $5$, and unsold copies are thrown away. How many copies should be ordered?
+>>> soluzione
+**Una copia.** Si vende sempre: $5-2=3$ euro.
+@ **One copy.** It is always sold: $5-2=3$ euros.
+---
+**Due copie.** Vendite medie $1\cdot 0{,}3+2\cdot 0{,}7=1{,}7$: guadagno $8{,}5-4=4{,}5$.
+@ **Two copies.** Mean sales $1\cdot 0.3+2\cdot 0.7=1.7$: gain $8.5-4=4.5$.
+---
+**Tre copie.** Vendite medie $0{,}3+1{,}0+0{,}6=1{,}9$: guadagno $9{,}5-6=3{,}5$.
+@ **Three copies.** Mean sales $0.3+1.0+0.6=1.9$: gain $9.5-6=3.5$.
+---
+**La regola.** Due copie. La terza si venderebbe con probabilità $0{,}2$: rende in media un euro e ne costa due.
+@ **The rule.** Two copies. The third would be sold with probability $0.2$: it yields one euro on average and costs two.
+:::
+::: esercizio Il gioco di San Pietroburgo ¦ The St Petersburg game [avanzato]
+Si lancia una moneta finché esce testa. Se accade al lancio $k$ si vincono $2^k$ euro. Quanto vale in media la vincita? E se il banco possiede solo $2^{20}$ euro, poco più di un milione, e paga al massimo quelli?
+@ A coin is tossed until heads comes up. If this happens at toss $k$ the win is $2^k$ euros. What is the mean win? And if the bank owns only $2^{20}$ euros, just over a million, and pays at most those?
+>>> soluzione
+**Senza limiti.** $\sum_{k\ge 1}2^k\cdot\tfrac1{2^k}=1+1+1+\dots$: la somma cresce senza fine, e il valore atteso manca.
+@ **Without limits.** $\sum_{k\ge 1}2^k\cdot\tfrac1{2^k}=1+1+1+\dots$: the sum grows without end, and there is no expected value.
+---
+**Con il limite.** I primi venti termini danno $20$. Tutti i casi oltre il ventesimo, di probabilità $\tfrac1{2^{20}}$, pagano $2^{20}$: un altro euro. In tutto $21$ euro.
+@ **With the limit.** The first twenty terms give $20$. All the cases beyond the twentieth, with probability $\tfrac1{2^{20}}$, pay $2^{20}$: another euro. In all $21$ euros.
+---
+**La lettura.** Un milione di euro in cassa vale ventuno euro di prezzo equo. L'infinito veniva da vincite che nessuno può pagare.
+@ **The reading.** A million euros in the till is worth a fair price of twenty-one euros. The infinity came from wins that nobody can pay.
+:::
+
+# domande
+::: domanda Che cosa promette la media ¦ What the mean promises
+Un gioco ha valore atteso di $2$ euro a partita. Che cosa si può affermare?
+@ A game has an expected value of $2$ euros per play. What can we state?
+( ) In ogni partita si vincono circa $2$ euro. | Il valore atteso può essere lontano da ogni vincita possibile.
+@ In every play we win about $2$ euros. | The expected value may be far from every possible win.
+( ) Dopo dieci partite si avranno $20$ euro. | $20$ è la media del totale; il totale effettivo varia attorno a essa.
+@ After ten plays we shall have $20$ euros. | $20$ is the mean of the total; the actual total varies around it.
+(x) In moltissime partite il guadagno medio si avvicina a $2$ euro. | È il significato del valore atteso, precisato dalla legge dei grandi numeri.
+@ Over a great many plays the mean gain approaches $2$ euros. | This is the meaning of the expected value, made precise by the law of large numbers.
+:::
+::: domanda Spostare un peso ¦ Moving a weight
+$X$ ha valore atteso $10$. Il valore $20$, di probabilità $0{,}1$, viene sostituito da $50$. Quanto vale il nuovo valore atteso?
+@ $X$ has expected value $10$. The value $20$, with probability $0.1$, is replaced by $50$. What is the new expected value?
+(x) $13$. | Il peso $0{,}1$ si sposta di $30$, e il fulcro di $0{,}1\cdot 30=3$.
+@ $13$. | The weight $0.1$ moves by $30$, and the pivot by $0.1\cdot 30=3$.
+( ) $40$. | Il fulcro si sposta di $30$ soltanto se si muovono tutti i pesi.
+@ $40$. | The pivot moves by $30$ only if all the weights move.
+( ) $10$: conta il valore più probabile. | Ogni valore contribuisce con il proprio peso, anche se è raro.
+@ $10$: what counts is the most probable value. | Every value contributes with its own weight, even if it is rare.
+:::
+::: domanda Il gioco con premio raro ¦ The game with a rare prize
+Un gioco costa $1$ euro e ne paga $500$ con probabilità $\tfrac1{400}$. A chi conviene?
+@ A game costs $1$ euro and pays $500$ with probability $\tfrac1{400}$. Whom does it favour?
+( ) Al banco, perché quasi tutti perdono. | Quasi tutti perdono un euro, e chi vince porta via più della somma perduta dagli altri.
+@ The bank, because almost everyone loses. | Almost everyone loses one euro, and the winner takes away more than the sum lost by the others.
+( ) A nessuno: è equo. | Sarebbe equo con un premio di $400$ euro.
+@ Nobody: it is fair. | It would be fair with a prize of $400$ euros.
+(x) A chi gioca, in media. | $\tfrac{500}{400}=1{,}25$ euro di ritorno per ogni euro speso.
+@ The player, on average. | $\tfrac{500}{400}=1.25$ euros returned for every euro spent.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Una variabile discreta è un elenco di valori con i loro pesi, di somma uno.
+@ A discrete variable is a list of values with their weights, which add up to one.
+- Il valore atteso è il punto di equilibrio dei pesi e la media di una lunga serie.
+@ The expected value is the point of balance of the weights and the mean of a long series.
+- È la previsione con il più piccolo errore quadratico medio.
+@ It is the prediction with the smallest mean squared error.
+- La stessa media può nascondere giochi molto diversi: serve anche una misura dello sparpagliamento.
+@ The same mean can hide very different games: a measure of the spread is needed too.
+:::
+**Prima di questa lezione**: [Eventi, regole, indipendenza](unit:probabilita-e-teorema-di-bayes-2).
+@ **Before this lesson**: [Events, rules, independence](unit:probabilita-e-teorema-di-bayes-2).
+**Dopo questa lezione**: [Media, varianza e tre leggi](unit:variabili-discrete-2).
+@ **After this lesson**: [Mean, variance and three distributions](unit:variabili-discrete-2).
+**Per approfondire**: F. Mosteller, *Fifty Challenging Problems in Probability*; J. K. Blitzstein e J. Hwang, *Introduction to Probability*, il capitolo sul valore atteso.
+@ **Further reading**: F. Mosteller, *Fifty Challenging Problems in Probability*; J. K. Blitzstein and J. Hwang, *Introduction to Probability*, the chapter on expectation.

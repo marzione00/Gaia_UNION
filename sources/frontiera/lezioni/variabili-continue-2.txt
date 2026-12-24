@@ -1,0 +1,269 @@
+unit: variabili-continue-2
+titolo: Attese e campane ¦ Waits and bells
+sottotitolo: La legge esponenziale, la legge normale e perché compaiono ovunque ¦ The exponential distribution, the normal distribution and why they turn up everywhere
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Due lampadine ¦ Two light bulbs
+Una lampadina nuova dura in media mille ore. Una identica è già accesa da mille ore e funziona ancora. Quale delle due durerà più a lungo? E se al posto delle lampadine ci fossero due automobili?
+@ A new light bulb lasts a thousand hours on average. An identical one has already been on for a thousand hours and still works. Which of the two will last longer? And if there were two cars instead of the bulbs?
+:::
+La risposta dipende da come gli oggetti si guastano. Un'automobile si consuma, e dopo dieci anni è più vicina alla fine. Un componente che si rompe soltanto per una sovratensione improvvisa ignora la propria età. Le due situazioni hanno distribuzioni diverse, e imparare a distinguerle evita errori costosi. Questa lezione presenta le due leggi continue più usate: quella delle attese senza memoria e quella degli errori che si sommano.
+@ The answer depends on how objects fail. A car wears out, and after ten years it is closer to the end. A component that breaks only because of a sudden surge ignores its own age. The two situations have different distributions, and learning to tell them apart avoids expensive mistakes. This lesson presents the two most widely used continuous distributions: that of waits without memory and that of errors that add up.
+
+# idea
+::: idea Due forme, due storie ¦ Two shapes, two stories
+L'**esponenziale** racconta un'attesa in cui ogni istante offre la stessa piccola possibilità: parte alta e scende sempre, perché per arrivare lontano bisogna aver evitato tutte le occasioni precedenti. La **normale** racconta una somma di tanti piccoli contributi indipendenti: i valori vicini alla media si raggiungono in moltissimi modi, quelli lontani in pochi, e ne esce una campana.
+@ The **exponential** tells of a wait in which every instant offers the same small chance: it starts high and always falls, because to get far we must have escaped all the previous occasions. The **normal** tells of a sum of many small independent contributions: values near the mean are reached in a great many ways, those far away in few, and a bell comes out.
+:::
+Pensiamo a chi pesca e a chi tira con l'arco. L'attesa del pesce ricomincia uguale a ogni minuto. La freccia riceve mille spinte minuscole, dal vento, dalla mano, dal legno, e si pianta quasi sempre vicino al punto mirato.
+@ Think of someone fishing and of someone shooting with a bow. The wait for the fish starts afresh every minute. The arrow receives a thousand tiny pushes, from the wind, the hand, the wood, and almost always lands near the point aimed at.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Il pescatore esperto impara, e un lago si svuota. L'esponenziale vale finché la possibilità per minuto resta la stessa.
+@ The expert angler learns, and a lake empties. The exponential holds as long as the chance per minute stays the same.
+- Se una sola spinta domina le altre, per esempio una raffica, la campana sparisce. La normale richiede molti contributi, nessuno dei quali decisivo.
+@ If a single push dominates the others, for example a gust, the bell disappears. The normal requires many contributions, none of them decisive.
+
+# esperimento
+::: previsione Mille ore dopo ¦ A thousand hours later
+Per una lampadina con durata esponenziale di media mille ore, quanto è probabile che una accesa da mille ore ne duri altre mille?
+@ For a bulb with an exponential lifetime of mean a thousand hours, how likely is one that has been on for a thousand hours to last another thousand?
+( ) Quasi zero: ha già raggiunto la media.
+@ Almost zero: it has already reached the mean.
+( ) Metà della probabilità di una nuova.
+@ Half the probability of a new one.
+(x) La stessa di una nuova, circa $37\%$.
+@ The same as a new one, about $37\%$.
+( ) $50\%$.
+@ $50\%$.
+>>> esito
+$P(T>1000)=e^{-1}\approx 0{,}368$, e l'esponenziale è priva di memoria: $P(T>2000\mid T>1000)=\tfrac{e^{-2}}{e^{-1}}=e^{-1}$. Per un'automobile, che invecchia, questa legge sarebbe sbagliata.
+@ $P(T>1000)=e^{-1}\approx 0.368$, and the exponential has no memory: $P(T>2000\mid T>1000)=\tfrac{e^{-2}}{e^{-1}}=e^{-1}$. For a car, which ages, this distribution would be wrong.
+:::
+::: laboratorio leggi
+{"legge":"esponenziale","m":10,"intervallo":[0,10],"scelte":["esponenziale","normale"]}
+---
+La media è $10$. Leggi la probabilità di stare sotto la media: è metà? Passa poi alla normale di media $0$ e deviazione $1$, e misura le aree fra $-1$ e $1$, fra $-2$ e $2$, fra $-3$ e $3$.
+@ The mean is $10$. Read the probability of being below the mean: is it one half? Then switch to the normal with mean $0$ and standard deviation $1$, and measure the areas between $-1$ and $1$, between $-2$ and $2$, between $-3$ and $3$.
+:::
+Sotto la media cade il $63{,}2\%$ delle attese esponenziali: molte attese brevi e poche lunghissime. La metà si raggiunge a $6{,}93$, cioè alla media moltiplicata per $\ln 2$. Per la normale le tre aree sono $68{,}3\%$, $95{,}4\%$ e $99{,}7\%$, e restano le stesse per qualunque media e qualunque deviazione, purché si conti in deviazioni standard. Questi tre numeri si usano a mente in tutte le scienze.
+@ Below the mean fall $63.2\%$ of the exponential waits: many short waits and a few very long ones. One half is reached at $6.93$, that is the mean multiplied by $\ln 2$. For the normal the three areas are $68.3\%$, $95.4\%$ and $99.7\%$, and they stay the same for any mean and any standard deviation, provided we count in standard deviations. These three numbers are used from memory in all the sciences.
+
+# formalismo
+::: definizione Legge esponenziale ¦ Exponential distribution
+$T$ è esponenziale di tasso $\lambda>0$ se $f(t)=\lambda e^{-\lambda t}$ per $t\ge 0$. Allora $P(T>t)=e^{-\lambda t}$, $E(T)=\tfrac1\lambda$ e $\operatorname{Var}(T)=\tfrac1{\lambda^2}$.
+@ $T$ is exponential with rate $\lambda>0$ if $f(t)=\lambda e^{-\lambda t}$ for $t\ge 0$. Then $P(T>t)=e^{-\lambda t}$, $E(T)=\tfrac1\lambda$ and $\operatorname{Var}(T)=\tfrac1{\lambda^2}$.
+:::
+Il tasso è il numero medio di eventi per unità di tempo. Se gli arrivi in un'ora seguono una legge di Poisson di media $\lambda$, il tempo fra un arrivo e il successivo è esponenziale con lo stesso $\lambda$: sono due modi di guardare lo stesso fenomeno.
+@ The rate is the mean number of events per unit of time. If the arrivals in an hour follow a Poisson distribution with mean $\lambda$, the time between one arrival and the next is exponential with the same $\lambda$: they are two ways of looking at the same phenomenon.
+::: definizione Legge normale ¦ Normal distribution
+$X$ è normale di media $\mu$ e deviazione standard $\sigma$ se $f(x)=\dfrac1{\sigma\sqrt{2\pi}}\,e^{-\frac12\left(\frac{x-\mu}{\sigma}\right)^2}$. Con $\mu=0$ e $\sigma=1$ si dice **standard**, e la sua ripartizione si indica con $\Phi$.
+@ $X$ is normal with mean $\mu$ and standard deviation $\sigma$ if $f(x)=\dfrac1{\sigma\sqrt{2\pi}}\,e^{-\frac12\left(\frac{x-\mu}{\sigma}\right)^2}$. With $\mu=0$ and $\sigma=1$ it is called **standard**, and its cumulative function is denoted by $\Phi$.
+:::
+::: lettura Contare in deviazioni standard ¦ Counting in standard deviations
+{{fig:campana}}
+---
+$$P(X\le x)=\Phi(z),\qquad \parte{z}{z}=\frac{x-\parte{m}{\mu}}{\parte{s}{\sigma}}$$
+[m] $\mu$ : la media, dove la campana è più alta
+@ the mean, where the bell is highest
+[s] $\sigma$ : la deviazione standard, distanza fra la media e il punto in cui la curva cambia piega
+@ the standard deviation, the distance between the mean and the point where the curve changes its bend
+[z] $z$ : quante deviazioni standard separano $x$ dalla media
+@ how many standard deviations separate $x$ from the mean
+:::
+L'integrale di $e^{-x^2/2}$ è privo di una formula con le funzioni elementari. Per questo si standardizza e si legge $\Phi$ in una tabella o con un programma.
+@ The integral of $e^{-x^2/2}$ has no formula in terms of elementary functions. This is why we standardise and read $\Phi$ from a table or with a program.
+| $z$ | $0$ | $1$ | $1{,}28$ | $1{,}645$ | $1{,}96$ | $2{,}33$ | $3$ |
+@ | $z$ | $0$ | $1$ | $1.28$ | $1.645$ | $1.96$ | $2.33$ | $3$ |
+|---|---|---|---|---|---|---|---|
+| $\Phi(z)$ | $0{,}5$ | $0{,}841$ | $0{,}900$ | $0{,}950$ | $0{,}975$ | $0{,}990$ | $0{,}9987$ |
+@ | $\Phi(z)$ | $0.5$ | $0.841$ | $0.900$ | $0.950$ | $0.975$ | $0.990$ | $0.9987$ |
+I valori di $\Phi$ per $z$ negativi si ricavano dalla simmetria: $\Phi(-z)=1-\Phi(z)$. Con questa tabella si risponde a quasi tutte le domande pratiche, leggendola nei due versi: da un valore alla sua probabilità, e da una probabilità al valore che la separa.
+@ The values of $\Phi$ for negative $z$ follow from symmetry: $\Phi(-z)=1-\Phi(z)$. This table answers almost all practical questions, read in both directions: from a value to its probability, and from a probability to the value that marks it off.
+::: legge Somme di normali ¦ Sums of normals
+Se $X$ e $Y$ sono normali e indipendenti, $X+Y$ è normale, con media $\mu_X+\mu_Y$ e varianza $\sigma_X^2+\sigma_Y^2$. Anche $aX+b$ è normale, con media $a\mu_X+b$ e deviazione $|a|\sigma_X$.
+@ If $X$ and $Y$ are normal and independent, $X+Y$ is normal, with mean $\mu_X+\mu_Y$ and variance $\sigma_X^2+\sigma_Y^2$. Also $aX+b$ is normal, with mean $a\mu_X+b$ and standard deviation $|a|\sigma_X$.
+:::
+::: approfondimento Da dove viene il pi greco ¦ Where pi comes from
+La campana comparve nel 1733 in un opuscolo di Abraham de Moivre, che approssimava le probabilità di molti lanci di moneta. Gauss la ritrovò nel 1809 cercando la legge degli errori per la quale la media aritmetica è la stima migliore, e se ne servì per seguire l'asteroide Cerere. Il $\pi$ nella costante sorprende, perché manca qualsiasi cerchio. Il cerchio appare considerando due errori indipendenti insieme: la densità di una coppia $(x,y)$ dipende soltanto da $x^2+y^2$, quindi dalla distanza dal centro, e le curve di livello sono circonferenze. Il conto della costante si fa proprio così, passando alle coordinate polari.
+@ The bell appeared in 1733 in a pamphlet by Abraham de Moivre, who was approximating the probabilities of many coin tosses. Gauss found it again in 1809 while looking for the law of errors for which the arithmetic mean is the best estimate, and used it to follow the asteroid Ceres. The $\pi$ in the constant is surprising, because there is no circle in sight. The circle appears when two independent errors are considered together: the density of a pair $(x,y)$ depends only on $x^2+y^2$, hence on the distance from the centre, and the level curves are circles. The constant is calculated in just this way, by moving to polar coordinates.
+:::
+
+# dimostrazione
+**L'esponenziale è priva di memoria.** $P(T>s+t\mid T>s)=\dfrac{e^{-\lambda(s+t)}}{e^{-\lambda s}}=e^{-\lambda t}=P(T>t)$. $\square$
+@ **The exponential has no memory.** $P(T>s+t\mid T>s)=\dfrac{e^{-\lambda(s+t)}}{e^{-\lambda s}}=e^{-\lambda t}=P(T>t)$. $\square$
+**La sua media.** Per parti, $\int_0^\infty t\,\lambda e^{-\lambda t}dt=\left[-t\,e^{-\lambda t}\right]_0^\infty+\int_0^\infty e^{-\lambda t}dt=0+\tfrac1\lambda$. $\square$
+@ **Its mean.** By parts, $\int_0^\infty t\,\lambda e^{-\lambda t}dt=\left[-t\,e^{-\lambda t}\right]_0^\infty+\int_0^\infty e^{-\lambda t}dt=0+\tfrac1\lambda$. $\square$
+**Poisson ed esponenziale.** Il primo arrivo avviene dopo $t$ quando in un tempo $t$ gli arrivi sono zero. Il loro numero è di Poisson con media $\lambda t$, quindi $P(T>t)=e^{-\lambda t}$. $\square$
+@ **Poisson and exponential.** The first arrival comes after $t$ when in a time $t$ there are zero arrivals. Their number is Poisson with mean $\lambda t$, hence $P(T>t)=e^{-\lambda t}$. $\square$
+**La costante della normale.** Sia $I=\int_{-\infty}^\infty e^{-x^2/2}dx$. Allora $I^2=\iint e^{-(x^2+y^2)/2}dx\,dy=\int_0^{2\pi}\!\!\int_0^\infty e^{-r^2/2}\,r\,dr\,d\theta=2\pi\left[-e^{-r^2/2}\right]_0^\infty=2\pi$, e $I=\sqrt{2\pi}$. $\square$
+@ **The constant of the normal.** Let $I=\int_{-\infty}^\infty e^{-x^2/2}dx$. Then $I^2=\iint e^{-(x^2+y^2)/2}dx\,dy=\int_0^{2\pi}\!\!\int_0^\infty e^{-r^2/2}\,r\,dr\,d\theta=2\pi\left[-e^{-r^2/2}\right]_0^\infty=2\pi$, and $I=\sqrt{2\pi}$. $\square$
+
+# esempi
+::: esempio Il prossimo pacchetto ¦ The next packet
+A un server arrivano in media trenta richieste al minuto. Quanto è probabile che passino più di cinque secondi senza richieste?
+@ A server receives thirty requests a minute on average. How likely is it that more than five seconds pass without requests?
+**Il tasso.** $\lambda=0{,}5$ al secondo, attesa media due secondi.
+@ **The rate.** $\lambda=0.5$ per second, mean wait two seconds.
+**La probabilità.** $e^{-0{,}5\cdot 5}=e^{-2{,}5}\approx 0{,}082$.
+@ **The probability.** $e^{-0.5\cdot 5}=e^{-2.5}\approx 0.082$.
+**La lettura.** Un silenzio di cinque secondi capita una volta su dodici attese. Uno di trenta secondi avrebbe probabilità $e^{-15}\approx 3\cdot 10^{-7}$, e segnala un guasto.
+@ **The reading.** A silence of five seconds happens one wait in twelve. One of thirty seconds would have probability $e^{-15}\approx 3\cdot 10^{-7}$, and signals a fault.
+:::
+::: esempio Un pezzo in tolleranza ¦ A part within tolerance
+Il diametro di un perno è normale con media $10$ mm e deviazione $0{,}02$ mm. Va bene fra $9{,}95$ e $10{,}05$. Quanti si scartano?
+@ The diameter of a pin is normal with mean $10$ mm and standard deviation $0.02$ mm. It is accepted between $9.95$ and $10.05$. How many are rejected?
+**In deviazioni.** $z=\tfrac{0{,}05}{0{,}02}=2{,}5$ dalle due parti.
+@ **In standard deviations.** $z=\tfrac{0.05}{0.02}=2.5$ on both sides.
+**L'area.** $\Phi(2{,}5)\approx 0{,}9938$: fuori restano $2\cdot 0{,}0062=0{,}0124$.
+@ **The area.** $\Phi(2.5)\approx 0.9938$: outside remain $2\cdot 0.0062=0.0124$.
+**Se la macchina si sposta.** Con media $10{,}02$ i due limiti stanno a $1{,}5$ e a $3{,}5$ deviazioni, e gli scarti salgono a circa $6{,}7\%$: spostarsi di una deviazione li moltiplica per cinque.
+@ **If the machine drifts.** With mean $10.02$ the two limits are at $1.5$ and $3.5$ standard deviations, and the rejects rise to about $6.7\%$: drifting by one standard deviation multiplies them by five.
+:::
+::: esempio Due pesate ¦ Two weighings
+Il peso di una scatola piena è normale con media $500$ g e deviazione $6$; quello della scatola vuota è normale con media $50$ g e deviazione $2{,}5$, indipendente dal contenuto. Il peso $S$ del solo contenuto, sapendo che pieno uguale vuoto più contenuto, quanto vale?
+@ The weight of a full box is normal with mean $500$ g and standard deviation $6$; that of the empty box is normal with mean $50$ g and standard deviation $2.5$, independent of the contents. What is the weight $S$ of the contents alone, knowing that full equals empty plus contents?
+**La media.** $500-50=450$ g.
+@ **The mean.** $500-50=450$ g.
+**La varianza.** Dalla somma: $36=6{,}25+\sigma_S^2$, quindi $\sigma_S=\sqrt{29{,}75}\approx 5{,}5$ g.
+@ **The variance.** From the sum: $36=6.25+\sigma_S^2$, hence $\sigma_S=\sqrt{29.75}\approx 5.5$ g.
+**L'attenzione.** Il peso pieno e quello vuoto sono dipendenti, e sommare $36$ e $6{,}25$ sarebbe sbagliato. L'indipendenza sta fra scatola vuota e contenuto.
+@ **The caution.** The full weight and the empty weight are dependent, and adding $36$ and $6.25$ would be wrong. The independence is between empty box and contents.
+:::
+::: esempio A che ora partire ¦ What time to leave
+Il tragitto fino alla stazione dura in media $35$ minuti con deviazione standard $5$, e i ritardi nascono da molti semafori e incroci: la normale è ragionevole. Il treno parte alle nove. A che ora conviene uscire per perderlo al massimo una volta su cento?
+@ The journey to the station takes $35$ minutes on average with standard deviation $5$, and the delays come from many lights and junctions: the normal is reasonable. The train leaves at nine. What time should you leave home to miss it at most one time in a hundred?
+**La soglia.** $\Phi(2{,}33)\approx 0{,}990$: servono $35+2{,}33\cdot 5\approx 46{,}7$ minuti.
+@ **The threshold.** $\Phi(2.33)\approx 0.990$: we need $35+2.33\cdot 5\approx 46.7$ minutes.
+**L'orario.** Alle $8{:}13$. Uscendo alle $8{:}25$, con il tempo medio esatto, si perderebbe il treno una volta su due.
+@ **The time.** At $8{:}13$. Leaving at $8{:}25$, with exactly the mean time, you would miss the train one time in two.
+**Il limite del modello.** La campana ignora l'incidente che blocca la strada per un'ora. Per le rare catastrofi serve una seconda ipotesi, con la sua probabilità, da sommare alla prima con la regola della probabilità totale.
+@ **The limit of the model.** The bell ignores the accident that blocks the road for an hour. Rare catastrophes need a second hypothesis, with its own probability, to be added to the first with the rule of total probability.
+:::
+
+# errori
+::: errore Confondere tasso e media ¦ Confusing rate and mean
+Un tasso di $0{,}5$ al secondo corrisponde a un'attesa media di $2$ secondi. Molti programmi chiedono l'uno, altri l'altra: conviene controllare con una probabilità facile.
+@ A rate of $0.5$ per second corresponds to a mean wait of $2$ seconds. Many programs ask for one, others for the other: it is best to check with an easy probability.
+:::
+::: errore Usare la normale per tutto ¦ Using the normal for everything
+Redditi, durate, dimensioni dei file hanno code lunghe da una parte sola. Una campana adattata a quei dati assegna probabilità a redditi negativi e giudica impossibili valori che si vedono ogni giorno.
+@ Incomes, durations, file sizes have long tails on one side only. A bell fitted to those data assigns probability to negative incomes and judges impossible values that are seen every day.
+:::
+::: errore Dividere per la varianza ¦ Dividing by the variance
+$z=\tfrac{x-\mu}{\sigma}$ usa la deviazione standard. Se il problema dà la varianza $25$, si divide per $5$.
+@ $z=\tfrac{x-\mu}{\sigma}$ uses the standard deviation. If the problem gives a variance of $25$, we divide by $5$.
+:::
+
+# esercizi
+::: esercizio Alla cassa ¦ At the till [base]
+Il tempo di servizio a una cassa è esponenziale di media $4$ minuti. Quanto è probabile che superi gli $8$ minuti? E che stia sotto un minuto?
+@ The service time at a till is exponential with mean $4$ minutes. How likely is it to exceed $8$ minutes? And to be below one minute?
+>>> soluzione
+**Oltre otto.** $e^{-8/4}=e^{-2}\approx 0{,}135$.
+@ **Beyond eight.** $e^{-8/4}=e^{-2}\approx 0.135$.
+---
+**Sotto uno.** $1-e^{-1/4}\approx 0{,}221$.
+@ **Below one.** $1-e^{-1/4}\approx 0.221$.
+:::
+::: esercizio Altezze ¦ Heights [base]
+Le altezze in un gruppo sono normali con media $175$ cm e deviazione $7$ cm. Quante persone superano $189$ cm? Quante stanno fra $168$ e $182$?
+@ The heights in a group are normal with mean $175$ cm and standard deviation $7$ cm. How many people exceed $189$ cm? How many are between $168$ and $182$?
+>>> soluzione
+**Oltre 189.** $z=2$: metà di ciò che sta fuori da due deviazioni, $\tfrac{1-0{,}954}{2}\approx 2{,}3\%$.
+@ **Beyond 189.** $z=2$: half of what lies outside two standard deviations, $\tfrac{1-0.954}{2}\approx 2.3\%$.
+---
+**Fra 168 e 182.** Una deviazione dalle due parti: $68{,}3\%$.
+@ **Between 168 and 182.** One standard deviation on both sides: $68.3\%$.
+:::
+::: esercizio Il tempo che dimezza ¦ The halving time [medio]
+Trova la mediana di un'esponenziale di tasso $\lambda$. Un isotopo ha tempo di dimezzamento di $5730$ anni: qual è la vita media di un suo atomo?
+@ Find the median of an exponential with rate $\lambda$. An isotope has a half-life of $5730$ years: what is the mean lifetime of one of its atoms?
+>>> soluzione
+**La mediana.** $e^{-\lambda t}=\tfrac12$ dà $t=\tfrac{\ln 2}{\lambda}$.
+@ **The median.** $e^{-\lambda t}=\tfrac12$ gives $t=\tfrac{\ln 2}{\lambda}$.
+---
+**La vita media.** $\tfrac1\lambda=\tfrac{5730}{0{,}693}\approx 8270$ anni.
+@ **The mean lifetime.** $\tfrac1\lambda=\tfrac{5730}{0.693}\approx 8270$ years.
+---
+**La lettura.** È il carbonio $14$. La media supera la mediana perché alcuni atomi durano moltissimo.
+@ **The reading.** This is carbon $14$. The mean exceeds the median because some atoms last a very long time.
+:::
+::: esercizio Una soglia dal basso ¦ A threshold from below [medio]
+Un esame ha punteggi normali con media $60$ e deviazione $12$. Si vuole premiare il $10\%$ migliore. Da quale punteggio?
+@ A test has normal scores with mean $60$ and standard deviation $12$. We want to reward the best $10\%$. From what score?
+>>> soluzione
+**Dalla tabella.** $\Phi(1{,}28)\approx 0{,}900$.
+@ **From the table.** $\Phi(1.28)\approx 0.900$.
+---
+**Il punteggio.** $60+1{,}28\cdot 12\approx 75{,}4$.
+@ **The score.** $60+1.28\cdot 12\approx 75.4$.
+:::
+::: esercizio Dove la campana cambia piega ¦ Where the bell changes its bend [avanzato]
+Dimostra che la densità normale standard ha punti di flesso in $z=\pm 1$, e che per $z>0$ la coda soddisfa $1-\Phi(z)<\tfrac1z\,\varphi(z)$, dove $\varphi$ è la densità. Confronta con il valore vero per $z=3$.
+@ Prove that the standard normal density has inflection points at $z=\pm 1$, and that for $z>0$ the tail satisfies $1-\Phi(z)<\tfrac1z\,\varphi(z)$, where $\varphi$ is the density. Compare with the true value for $z=3$.
+>>> soluzione
+**I flessi.** $\varphi'(z)=-z\varphi(z)$ e $\varphi''(z)=(z^2-1)\varphi(z)$, che cambia segno in $z=\pm1$.
+@ **The inflections.** $\varphi'(z)=-z\varphi(z)$ and $\varphi''(z)=(z^2-1)\varphi(z)$, which changes sign at $z=\pm1$.
+---
+**La coda.** Per $t>z$ vale $1<\tfrac tz$, quindi $\int_z^\infty\varphi(t)dt<\tfrac1z\int_z^\infty t\varphi(t)dt=\tfrac1z\varphi(z)$.
+@ **The tail.** For $t>z$ we have $1<\tfrac tz$, hence $\int_z^\infty\varphi(t)dt<\tfrac1z\int_z^\infty t\varphi(t)dt=\tfrac1z\varphi(z)$.
+---
+**Il confronto.** $\varphi(3)\approx 0{,}00443$ e il limite è $0{,}00148$; il valore vero è $0{,}00135$.
+@ **The comparison.** $\varphi(3)\approx 0.00443$ and the bound is $0.00148$; the true value is $0.00135$.
+---
+**La lettura.** La coda si spegne più in fretta di qualunque esponenziale. A sei deviazioni resta un miliardesimo.
+@ **The reading.** The tail dies out faster than any exponential. At six standard deviations one billionth remains.
+:::
+
+# domande
+::: domanda Quale legge ¦ Which distribution
+Quale fra queste grandezze è descritta meglio da un'esponenziale?
+@ Which of these quantities is best described by an exponential?
+( ) L'età a cui si guasta un'automobile. | L'usura rende il guasto più probabile con l'età, e la memoria conta.
+@ The age at which a car breaks down. | Wear makes failure more likely with age, and memory matters.
+(x) Il tempo fra due decadimenti radioattivi. | Gli atomi ignorano quanto tempo è passato.
+@ The time between two radioactive decays. | Atoms ignore how much time has passed.
+( ) La somma degli errori di cento misure. | Una somma di molti contributi porta alla normale.
+@ The sum of the errors of a hundred measurements. | A sum of many contributions leads to the normal.
+:::
+::: domanda Confrontare due voti ¦ Comparing two marks
+In un esame con media $24$ e deviazione $2$ hai preso $27$; in uno con media $20$ e deviazione $4$ hai preso $25$. Dove sei andato meglio rispetto agli altri?
+@ In an exam with mean $24$ and standard deviation $2$ you scored $27$; in one with mean $20$ and standard deviation $4$ you scored $25$. Where did you do better compared with the others?
+(x) Nel primo: $z=1{,}5$ contro $1{,}25$. | Conta la distanza dalla media in deviazioni standard.
+@ In the first: $z=1.5$ against $1.25$. | What counts is the distance from the mean in standard deviations.
+( ) Nel secondo, perché sei cinque punti sopra la media. | Cinque punti sono molti dove i voti sono raccolti, meno dove sono sparsi.
+@ In the second, because you are five points above the mean. | Five points are a lot where marks are close together, less where they are spread out.
+( ) È uguale: entrambi sono sopra la media. | Le distanze in deviazioni standard sono diverse.
+@ It is the same: both are above the mean. | The distances in standard deviations are different.
+:::
+::: domanda Sotto la media ¦ Below the mean
+Quale parte delle attese esponenziali è più breve della media?
+@ What part of the exponential waits is shorter than the mean?
+( ) Metà. | Vale per le leggi simmetriche, come la normale.
+@ Half. | This holds for symmetric distributions, such as the normal.
+( ) Dipende dalla media. | Il rapporto con la media è lo stesso per ogni tasso.
+@ It depends on the mean. | The ratio to the mean is the same for every rate.
+(x) Circa il $63\%$. | $1-e^{-1}\approx 0{,}632$.
+@ About $63\%$. | $1-e^{-1}\approx 0.632$.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Esponenziale: attese senza memoria, con $P(T>t)=e^{-\lambda t}$ e media $\tfrac1\lambda$.
+@ Exponential: waits without memory, with $P(T>t)=e^{-\lambda t}$ and mean $\tfrac1\lambda$.
+- Normale: somma di molti piccoli contributi, determinata da media e deviazione standard.
+@ Normal: sum of many small contributions, determined by mean and standard deviation.
+- $68\%$, $95\%$, $99{,}7\%$ entro una, due, tre deviazioni.
+@ $68\%$, $95\%$, $99.7\%$ within one, two, three standard deviations.
+- Si standardizza: $z=\tfrac{x-\mu}\sigma$ rende confrontabili grandezze diverse.
+@ We standardise: $z=\tfrac{x-\mu}\sigma$ makes different quantities comparable.
+:::
+**Prima di questa lezione**: [La probabilità come area](unit:variabili-continue-1).
+@ **Before this lesson**: [Probability as area](unit:variabili-continue-1).
+**Dopo questa lezione**: [Trasformare e generare](unit:variabili-continue-3).
+@ **After this lesson**: [Transforming and generating](unit:variabili-continue-3).
+**Per approfondire**: J. K. Blitzstein e J. Hwang, *Introduction to Probability*, il capitolo 5; S. M. Stigler, *The History of Statistics*, sulla nascita della curva normale.
+@ **Further reading**: J. K. Blitzstein and J. Hwang, *Introduction to Probability*, chapter 5; S. M. Stigler, *The History of Statistics*, on the birth of the normal curve.
