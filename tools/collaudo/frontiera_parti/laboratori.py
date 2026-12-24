@@ -259,8 +259,8 @@ async def gauss(v):
     e = await v.esito()
     v.check('la forma ridotta dà x = 2, y = 1', 'x = 2, y = 1' in e, e)
     v.testi.append(e)
-    for v in ['scambia', 'scala', 'somma']:
-        await pg.locator('.lab-comandi select').first.select_option(v)
+    for mossa in ['scambia', 'scala', 'somma']:
+        await pg.locator('.lab-comandi select').first.select_option(mossa)
         v.testi.append(await pg.evaluate(TESTO))
     await pg.locator('.lab-gauss button', has_text=v.T('Ricomincia', 'Start again')).click()
     v.check('si torna al sistema di partenza', await pg.locator('.lab-mosse li').count() == 0)
@@ -317,7 +317,7 @@ async def leggi(v):
     pg = v.pg
     await v.apri('leggi')
     await v.comune('leggi')
-    for k, v in {
+    for legge, varianza in {
         'binomiale': '2.5',
         'geometrica': '12',
         'poisson': '3',
@@ -325,9 +325,9 @@ async def leggi(v):
         'esponenziale': '4',
         'normale': '1',
     }.items():
-        await pg.locator('.lab-comandi select').select_option(k)
+        await pg.locator('.lab-comandi select').select_option(legge)
         c = punto(await v.conti())
-        v.check(f'{k}, la varianza è {v}', c.split('|')[1] == v, c)
+        v.check(f'{legge}, la varianza è {varianza}', c.split('|')[1] == varianza, c)
         v.testi.append(await pg.evaluate(TESTO))
     for k in ['poisson', 'normale']:
         await pg.locator('.lab-comandi select').select_option(k)
