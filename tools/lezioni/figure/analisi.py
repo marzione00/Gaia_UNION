@@ -713,3 +713,136 @@ def duerrori(en):
         it.append(P.testo(k, -11.4, f'10{"⁻¹²" if k == -12 else "⁻⁸" if k == -8 else "⁻⁴"}', c='muted', size=14, dy=20))
     it.append(P.testo(-1.2, -11.4, T(en, 'passo h', 'step h'), c='muted', size=14.5, dy=20))
     return dict(w=412, h=236, items=it)
+
+
+@fig
+def strisce(en):
+    """Una curva riempita di strisce, con una messa in evidenza: altezza letta al centro e base."""
+    P = Piano(34, 214, 58, 40)
+    f = lambda x: 2.1 + 1.15 * math.sin(0.95 * x - 0.5) + 0.16 * x
+    n, a, b = 9, 0.5, 5.9
+    d = (b - a) / n
+    it = []
+    for k in range(n):
+        x = a + k * d
+        scelta = k == 5
+        y = f(x + d / 2)
+        forma = [P.p(x, 0), P.p(x, y), P.p(x + d, y), P.p(x + d, 0)]
+        it.append(
+            dict(
+                t='poly',
+                pts=forma,
+                close=True,
+                fill=True,
+                c='force' if scelta else 'body',
+                parte='f' if scelta else 's',
+            )
+        )
+        it.append(
+            dict(
+                t='poly',
+                pts=forma,
+                c='force' if scelta else 'force2',
+                w=2.6 if scelta else 1.5,
+                parte='f' if scelta else 's',
+            )
+        )
+    x = a + 5 * d
+    y = f(x + d / 2)
+    it += [
+        *P.assi(-0.1, 6.35, -0.2, 4.3),
+        P.curva(f, 0.2, 6.2),
+        P.punto(x + d / 2, y, c='force', r=5, parte='f'),
+        P.testo(x + d / 2, y, 'f(xₖ)', c='force', size=17, dx=20, dy=-14, a='start', i=True, parte='f'),
+        P.linea(x, -0.25, x + d, -0.25, c='force3', w=3.4, parte='d'),
+        P.testo(x + d / 2, -0.25, 'Δx', c='force3', size=16, dy=20, parte='d'),
+        P.testo(a, 0, 'a', c='muted', size=16, dy=20, i=True),
+        P.testo(b, 0, 'b', c='muted', size=16, dy=20, i=True),
+    ]
+    return dict(w=412, h=252, items=it)
+
+
+@fig
+def accumulo(en):
+    """L'area da a fino a x, e la striscia che si aggiunge quando x avanza di h."""
+    P = Piano(34, 208, 58, 40)
+    f = lambda x: 2.0 + 1.05 * math.sin(0.9 * x - 0.3) + 0.12 * x
+    a, x, h = 0.5, 3.9, 0.62
+    sotto = lambda u, v: [
+        P.p(u, 0),
+        *[P.p(u + (v - u) * k / 40, f(u + (v - u) * k / 40)) for k in range(41)],
+        P.p(v, 0),
+    ]
+    it = [
+        dict(t='poly', pts=sotto(a, x), close=True, fill=True, c='body', parte='a'),
+        dict(t='poly', pts=sotto(x, x + h), close=True, fill=True, c='force', parte='s'),
+        dict(t='poly', pts=sotto(x, x + h), close=True, c='force', w=2.4, parte='s'),
+        *P.assi(-0.1, 6.35, -0.2, 4.1),
+        P.curva(f, 0.2, 6.2),
+        P.testo(2.2, 1.25, 'A(x)', c='force2', size=20, i=True, parte='a'),
+        P.linea(x, 0, x, f(x), c='force3', w=3.4, parte='f'),
+        P.testo(x, f(x) / 2, 'f(x)', c='force3', size=17, dx=-26, dy=6, i=True, parte='f'),
+        P.testo(a, 0, 'a', c='muted', size=16, dy=21, i=True),
+        P.testo(x, 0, 'x', c='ax', size=16, dy=21, i=True),
+        P.testo(x + h, 0, 'x + h', c='force', size=16, dy=21, dx=14, i=True, parte='s'),
+    ]
+    return dict(w=412, h=242, items=it)
+
+
+@fig
+def parti(en):
+    """L'integrazione per parti: due aree che insieme fanno il rettangolo grande meno quello piccolo."""
+    P = Piano(46, 226, 78, 50)
+    v = lambda t: 0.9 + 2.9 * t
+    u = lambda t: 0.75 + 2.6 * t**1.7
+    passi = [k / 40 for k in range(41)]
+    curva = [P.p(v(t), u(t)) for t in passi]
+    (v1, u1), (v2, u2) = (v(0), u(0)), (v(1), u(1))
+    return dict(
+        w=412,
+        h=262,
+        items=[
+            dict(t='poly', pts=[P.p(v1, 0), *curva, P.p(v2, 0)], close=True, fill=True, c='force2', parte='v'),
+            dict(t='poly', pts=[P.p(0, u1), *curva, P.p(0, u2)], close=True, fill=True, c='force', parte='u'),
+            *P.assi(-0.1, 4.5, -0.15, 4),
+            dict(t='poly', pts=curva, c='ax', w=3),
+            dict(t='poly', pts=[P.p(0, u2), P.p(v2, u2), P.p(v2, 0)], c='force3', w=2.6, parte='r'),
+            dict(t='poly', pts=[P.p(0, u1), P.p(v1, u1), P.p(v1, 0)], c='force3', w=2.6, dash=True, parte='r'),
+            dict(t='rect', p=[P.X(2.75) - 40, P.Y(0.62) - 23, 80, 32], c='body', r=6, parte='v'),
+            dict(t='rect', p=[P.X(1.15) - 40, P.Y(2.25) - 23, 80, 32], c='body', r=6, parte='u'),
+            P.testo(2.75, 0.62, '∫ u dv', c='force2', size=19, parte='v'),
+            P.testo(1.15, 2.25, '∫ v du', c='force', size=19, parte='u'),
+            P.testo(v1, 0, 'v₁', c='muted', size=16, dy=21, i=True),
+            P.testo(v2, 0, 'v₂', c='muted', size=16, dy=21, i=True),
+            P.testo(0, u1, 'u₁', c='muted', size=16, dx=-20, dy=6, i=True),
+            P.testo(0, u2, 'u₂', c='muted', size=16, dx=-20, dy=6, i=True),
+        ],
+    )
+
+
+@fig
+def coda(en):
+    """L'area sotto 1/x² divisa in due da b: quella raccolta e la coda che continua."""
+    P = Piano(26, 216, 52, 152)
+    f = lambda x: 1 / x**2
+    sotto = lambda a, b: [
+        P.p(a, 0),
+        *[P.p(a + (b - a) * k / 60, f(a + (b - a) * k / 60)) for k in range(61)],
+        P.p(b, 0),
+    ]
+    return dict(
+        w=412,
+        h=250,
+        items=[
+            dict(t='poly', pts=sotto(1, 3.4), close=True, fill=True, c='force2', parte='a'),
+            dict(t='poly', pts=sotto(3.4, 7.2), close=True, fill=True, c='force', parte='c'),
+            *P.assi(-0.1, 7.3, -0.06, 1.25),
+            P.curva(f, 0.9, 7.2),
+            P.linea(3.4, -0.05, 3.4, 0.62, c='force3', w=2.6, dash=True, parte='b'),
+            P.testo(3.4, 0, 'b', c='force3', size=18, dy=24, i=True, parte='b'),
+            P.testo(1, 0, '1', c='muted', size=16, dy=21),
+            P.testo(2.05, 0.55, '1 − 1/b', c='force2', size=17, dx=22, a='start', dy=-20, parte='a'),
+            P.testo(4.7, 0.2, '1/b', c='force', size=17, dx=4, parte='c'),
+            P.testo(6.1, 0.2, T(en, 'coda', 'tail'), c='force', size=15, dx=2, parte='c'),
+        ],
+    )

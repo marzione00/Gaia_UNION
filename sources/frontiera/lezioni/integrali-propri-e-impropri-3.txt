@@ -1,0 +1,311 @@
+unit: integrali-propri-e-impropri-3
+titolo: Trovare una primitiva ¦ Finding an antiderivative
+sottotitolo: Leggere al contrario le regole di derivazione, e sapere quando fermarsi ¦ Reading the rules of differentiation backwards, and knowing when to stop
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Una strada a senso unico ¦ A one-way street
+Derivare $x\sin(x^2)$ richiede trenta secondi e nessuna fantasia. Risalire da $x\cos(x^2)$ alla sua primitiva è facile se si vede il trucco. Togliendo la $x$ davanti, $\cos(x^2)$, il trucco sparisce: una primitiva esiste, e nessuna combinazione di funzioni note la esprime. Come si procede quando la strada di ritorno è senza segnali?
+@ Differentiating $x\sin(x^2)$ takes thirty seconds and no imagination. Going back from $x\cos(x^2)$ to its antiderivative is easy if we see the trick. Removing the $x$ in front, $\cos(x^2)$, the trick vanishes: an antiderivative exists, and no combination of known functions expresses it. How do we proceed when the way back has no signs?
+:::
+La derivazione è un procedimento meccanico: a ogni operazione corrisponde una regola. L'integrazione è un riconoscimento, e i riconoscimenti si allenano. In questa lezione rileggiamo al contrario la regola della catena e quella del prodotto, impariamo a spezzare le frazioni e costruiamo un ordine in cui provare le cose. Alla fine stabiliamo anche un criterio per smettere di cercare e passare al calcolo numerico, che è una risposta altrettanto buona.
+@ Differentiation is a mechanical procedure: to each operation there corresponds a rule. Integration is recognition, and recognition can be trained. In this lesson we read the chain rule and the product rule backwards, learn to split fractions and build an order in which to try things. At the end we also set a criterion for giving up the search and turning to numerical calculation, which is an equally good answer.
+
+# idea
+::: idea Ogni regola di derivazione, letta al contrario ¦ Every rule of differentiation, read backwards
+La regola della catena letta al contrario è la **sostituzione**: si cambia unità di misura sull'asse finché la funzione diventa familiare. La regola del prodotto letta al contrario è l'integrazione **per parti**: si scambia un'area con quella che le sta accanto nello stesso rettangolo.
+@ The chain rule read backwards is **substitution**: we change the unit of measurement on the axis until the function becomes familiar. The product rule read backwards is integration **by parts**: we exchange an area for the one next to it in the same rectangle.
+:::
+La sostituzione somiglia a un cambio di valuta. Una spesa in dollari e la stessa spesa in euro sono la stessa spesa, purché si converta ogni importo. Passando da $x$ a $u=x^2$ ogni tratto dell'asse si allunga o si accorcia, e il fattore di conversione è la derivata: $du=2x\,dx$. Chi cambia la variabile e dimentica il fattore ha sommato euro e dollari.
+@ Substitution resembles a change of currency. An expense in dollars and the same expense in euros are the same expense, provided every amount is converted. Passing from $x$ to $u=x^2$ every stretch of the axis lengthens or shortens, and the conversion factor is the derivative: $du=2x\,dx$. Whoever changes the variable and forgets the factor has added euros and dollars.
+L'integrazione per parti somiglia invece a un baratto. Nel rettangolo disegnato più avanti una curva separa due regioni; la somma delle due aree è nota, perché è un'area rettangolare. Conoscerne una equivale a conoscere l'altra, e si sceglie di calcolare la più comoda.
+@ Integration by parts resembles a barter instead. In the rectangle drawn further on a curve separates two regions; the sum of the two areas is known, because it is a rectangular area. Knowing one amounts to knowing the other, and we choose to calculate the more convenient one.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Il cambio fra valute è un numero fisso in un dato momento. Qui varia da punto a punto lungo l'asse.
+@ The exchange rate between currencies is a fixed number at a given moment. Here it varies from point to point along the axis.
+- Ogni somma si può convertire. Una sostituzione è utile soltanto se ciò che resta è più semplice di prima, e questo si scopre provando.
+@ Every sum can be converted. A substitution is useful only if what remains is simpler than before, and this is discovered by trying.
+
+# esperimento
+::: previsione Quale delle tre ¦ Which of the three
+Per quale di questi integrali la sostituzione $u=x^2$ funziona subito?
+@ For which of these integrals does the substitution $u=x^2$ work at once?
+( ) $\int\cos(x^2)\,dx$
+@ $\int\cos(x^2)\,dx$
+(x) $\int x\,e^{x^2}\,dx$
+@ $\int x\,e^{x^2}\,dx$
+( ) $\int x^2\cos x\,dx$
+@ $\int x^2\cos x\,dx$
+( ) $\int e^{x}\cos x\,dx$
+@ $\int e^{x}\cos x\,dx$
+>>> esito
+Serve la derivata di $u$, cioè $2x$, fra i fattori. In $x\,e^{x^2}$ c'è, a meno del $2$: $\int x\,e^{x^2}dx=\tfrac12\int e^u\,du=\tfrac12e^{x^2}+C$. Nel primo manca; gli ultimi due sono prodotti, e si trattano per parti.
+@ The derivative of $u$, that is $2x$, is needed among the factors. In $x\,e^{x^2}$ it is there, up to the $2$: $\int x\,e^{x^2}dx=\tfrac12\int e^u\,du=\tfrac12e^{x^2}+C$. In the first it is missing; the last two are products, and are treated by parts.
+:::
+::: laboratorio funzioni
+{"vista":"area","f":"x*exp(-x^2)","x":[0,2],"n":64,"regola":"centro","scelte":[{"nome":"x·e^(−x²), 0…2","f":"x*exp(-x^2)","x":[0,2],"n":64,"regola":"centro"},{"nome":"x·sin x, 0…π","f":"x*sin(x)","x":[0,3.141592654],"n":64,"regola":"centro"},{"nome":"ln x, 1…e","f":"ln(x)","x":[1,2.718281828],"n":64,"regola":"centro"},{"nome":"1/(x² + 3x + 2), 0…1","f":"1/(x^2+3*x+2)","x":[0,1],"n":64,"regola":"centro"}]}
+---
+Usa il laboratorio come correttore. Calcola a mano ciascuna delle quattro aree con i metodi di questa lezione, poi confronta con il valore numerico. Se differiscono, l'errore più comune è un segno, il secondo è un fattore dimenticato.
+@ Use the laboratory as a checker. Calculate each of the four areas by hand with the methods of this lesson, then compare with the numerical value. If they differ, the most common mistake is a sign, the second is a forgotten factor.
+:::
+Un consiglio di metodo: scrivi il risultato prima di guardare la riga «area esatta», e annota accanto quale regola hai usato. Dopo una decina di integrali l'elenco delle annotazioni vale più di una tavola di primitive.
+@ A piece of advice on method: write down the result before looking at the “exact area” line, and note beside it which rule you used. After ten integrals or so the list of notes is worth more than a table of antiderivatives.
+I valori esatti sono $\tfrac12(1-e^{-4})=0{,}4908$, $\pi=3{,}1416$, $1$ e $\ln\tfrac43=0{,}2877$. Il primo viene da una sostituzione, il secondo e il terzo da un'integrazione per parti, il quarto da una frazione spezzata in due.
+@ The exact values are $\tfrac12(1-e^{-4})=0.4908$, $\pi=3.1416$, $1$ and $\ln\tfrac43=0.2877$. The first comes from a substitution, the second and third from an integration by parts, the fourth from a fraction split in two.
+
+# formalismo
+::: legge Sostituzione ¦ Substitution
+Se $u=g(x)$ ha derivata continua, $\displaystyle\int_a^bf(g(x))\,g'(x)\,dx=\int_{g(a)}^{g(b)}f(u)\,du$. Cambiano la variabile, il differenziale e gli estremi: tutti e tre insieme.
+@ If $u=g(x)$ has a continuous derivative, $\displaystyle\int_a^bf(g(x))\,g'(x)\,dx=\int_{g(a)}^{g(b)}f(u)\,du$. The variable, the differential and the limits change: all three together.
+:::
+::: legge Per parti ¦ By parts
+Se $u$ e $v$ hanno derivata continua, $\displaystyle\int_a^bu\,v'\,dx=\big[u\,v\big]_a^b-\int_a^bu'\,v\,dx$.
+@ If $u$ and $v$ have continuous derivatives, $\displaystyle\int_a^bu\,v'\,dx=\big[u\,v\big]_a^b-\int_a^bu'\,v\,dx$.
+:::
+::: lettura Due aree in un rettangolo ¦ Two areas in a rectangle
+{{fig:parti}}
+---
+$$\parte{v}{\int u\,dv}+\parte{u}{\int v\,du}=\parte{r}{u_2v_2-u_1v_1}$$
+[v] $\int u\,dv$ : l'area sotto la curva, letta dal basso
+@ the area under the curve, read from below
+[u] $\int v\,du$ : l'area a sinistra della curva, letta di lato
+@ the area to the left of the curve, read from the side
+[r] $u_2v_2-u_1v_1$ : il rettangolo grande meno quello piccolo
+@ the large rectangle minus the small one
+:::
+La formula serve quando l'area di lato è più facile di quella sotto. Si sceglie come $u$ il fattore che derivando si semplifica: un logaritmo prima di tutto, poi le potenze di $x$; seni ed esponenziali si lasciano a $v'$, perché integrandoli restano come sono.
+@ The formula is useful when the area at the side is easier than the one below. As $u$ we choose the factor that simplifies when differentiated: a logarithm first of all, then powers of $x$; sines and exponentials are left to $v'$, because integrating them leaves them as they are.
+| Riconosco | Provo | Esempio |
+@ | I recognise | I try | Example |
+|---|---|---|
+| una funzione e la sua derivata | sostituzione | $\int\tfrac{\ln x}x\,dx=\tfrac{\ln^2x}2$ |
+@ | a function and its derivative | substitution | $\int\tfrac{\ln x}x\,dx=\tfrac{\ln^2x}2$ |
+| potenza per seno o esponenziale | per parti | $\int x\,e^x\,dx=(x-1)\,e^x$ |
+@ | power times sine or exponential | by parts | $\int x\,e^x\,dx=(x-1)\,e^x$ |
+| un logaritmo o un arcotangente soli | per parti con $v'=1$ | $\int\ln x\,dx=x\ln x-x$ |
+@ | a logarithm or an arctangent alone | by parts with $v'=1$ | $\int\ln x\,dx=x\ln x-x$ |
+| un quoziente di polinomi | fratti semplici | $\int\tfrac{dx}{x^2-1}=\tfrac12\ln\left\vert\tfrac{x-1}{x+1}\right\vert$ |
+@ | a quotient of polynomials | partial fractions | $\int\tfrac{dx}{x^2-1}=\tfrac12\ln\left\vert\tfrac{x-1}{x+1}\right\vert$ |
+| $\sqrt{a^2-x^2}$ | $x=a\sin t$ | $\int_0^a\sqrt{a^2-x^2}\,dx=\tfrac{\pi a^2}4$ |
+@ | $\sqrt{a^2-x^2}$ | $x=a\sin t$ | $\int_0^a\sqrt{a^2-x^2}\,dx=\tfrac{\pi a^2}4$ |
+Una frazione si spezza quando il denominatore si fattorizza: $\tfrac1{(x+1)(x+2)}=\tfrac A{x+1}+\tfrac B{x+2}$. Moltiplicando per $x+1$ e ponendo $x=-1$ si legge $A=1$; allo stesso modo $B=-1$. Se il numeratore ha grado uguale o maggiore, prima si divide.
+@ A fraction is split when the denominator factorises: $\tfrac1{(x+1)(x+2)}=\tfrac A{x+1}+\tfrac B{x+2}$. Multiplying by $x+1$ and setting $x=-1$ we read $A=1$; in the same way $B=-1$. If the numerator has equal or greater degree, we divide first.
+Quando il denominatore contiene un fattore di secondo grado senza radici reali, come $x^2+1$, il pezzo corrispondente ha la forma $\tfrac{Ax+B}{x^2+1}$ e porta un logaritmo e un arcotangente. Con questi tre mattoni, potenze di $\tfrac1{x-a}$, logaritmi e arcotangenti, ogni quoziente di polinomi ha una primitiva elementare: è una delle poche classi in cui il successo è garantito in partenza.
+@ When the denominator contains a second degree factor without real roots, such as $x^2+1$, the corresponding piece has the form $\tfrac{Ax+B}{x^2+1}$ and brings a logarithm and an arctangent. With these three bricks, powers of $\tfrac1{x-a}$, logarithms and arctangents, every quotient of polynomials has an elementary antiderivative: it is one of the few classes in which success is guaranteed from the start.
+Davanti a un integrale nuovo conviene un ordine fisso.
+@ In front of a new integral a fixed order pays off.
+1. **Semplificare.** Sviluppare un quadrato, dividere i polinomi, usare un'identità come $\cos^2x=\tfrac{1+\cos2x}2$.
+@ **Simplify.** Expand a square, divide the polynomials, use an identity such as $\cos^2x=\tfrac{1+\cos2x}2$.
+2. **Guardare la simmetria.** Fra $-a$ e $a$ una funzione dispari dà zero, una pari il doppio di metà: $\int_{-2}^2x^3\cos x\,dx=0$ senza altri conti.
+@ **Look at the symmetry.** Between $-a$ and $a$ an odd function gives zero, an even one twice its half: $\int_{-2}^2x^3\cos x\,dx=0$ without further calculation.
+3. **Cercare una funzione con accanto la sua derivata.** Se c'è, sostituire.
+@ **Look for a function with its derivative beside it.** If it is there, substitute.
+4. **Provare per parti**, se c'è un prodotto o un logaritmo solo.
+@ **Try by parts**, if there is a product or a logarithm alone.
+5. **Passare ai numeri.** Dopo qualche minuto senza progressi, una stima a strisce con errore controllato è una risposta completa.
+@ **Turn to numbers.** After a few minutes without progress, an estimate by strips with controlled error is a complete answer.
+Due verifiche costano poco e scoprono quasi ogni errore: derivare il risultato, e confrontare l'integrale definito con una stima a strisce.
+@ Two checks cost little and discover almost every mistake: differentiate the result, and compare the definite integral with an estimate by strips.
+::: approfondimento Quando la primitiva non ha nome ¦ When the antiderivative has no name
+Nel 1835 Joseph Liouville dimostrò che le primitive di $e^{-x^2}$, di $\tfrac{\sin x}x$ e di molte altre funzioni semplici sfuggono a ogni combinazione finita di potenze, radici, esponenziali, logaritmi e funzioni trigonometriche. Le aree ci sono, e manca soltanto un nome per scriverle. Alle più usate il nome è stato dato: la funzione degli errori per la campana, il seno integrale per le antenne, gli integrali ellittici per il pendolo ampio. Nel 1969 Robert Risch trovò un procedimento che decide, per una classe vastissima di funzioni, se una primitiva elementare esiste e in caso affermativo la costruisce: i programmi di calcolo simbolico ne usano una versione. Un problema che per tre secoli aveva chiesto intuito è diventato in larga parte un algoritmo.
+@ In 1835 Joseph Liouville proved that the antiderivatives of $e^{-x^2}$, of $\tfrac{\sin x}x$ and of many other simple functions escape every finite combination of powers, roots, exponentials, logarithms and trigonometric functions. The areas are there, and only a name to write them is missing. The most used ones have been given a name: the error function for the bell curve, the sine integral for antennas, the elliptic integrals for the wide pendulum. In 1969 Robert Risch found a procedure that decides, for a very large class of functions, whether an elementary antiderivative exists and if so constructs it: programs for symbolic calculation use a version of it. A problem that for three centuries had asked for intuition has become to a large extent an algorithm.
+:::
+
+# dimostrazione
+**La sostituzione.** Sia $F$ una primitiva di $f$. Per la regola della catena $\tfrac d{dx}F(g(x))=f(g(x))\,g'(x)$. Quindi l'integrale di sinistra è $F(g(b))-F(g(a))$, che è anche il valore di quello di destra. $\square$
+@ **Substitution.** Let $F$ be an antiderivative of $f$. By the chain rule $\tfrac d{dx}F(g(x))=f(g(x))\,g'(x)$. Hence the integral on the left is $F(g(b))-F(g(a))$, which is also the value of the one on the right. $\square$
+**Per parti.** $(uv)'=u'v+uv'$. Integrando fra $a$ e $b$ il primo membro dà $\big[uv\big]_a^b$; si porta a destra $\int u'v$. $\square$
+@ **By parts.** $(uv)'=u'v+uv'$. Integrating between $a$ and $b$ the left-hand side gives $\big[uv\big]_a^b$; we move $\int u'v$ to the right. $\square$
+
+# esempi
+::: esempio Un cambio di unità con gli estremi ¦ A change of unit with the limits
+$\displaystyle\int_0^2x\,e^{-x^2}dx$
+@ $\displaystyle\int_0^2x\,e^{-x^2}dx$
+**La variabile.** $u=x^2$, $du=2x\,dx$, quindi $x\,dx=\tfrac12du$.
+@ **The variable.** $u=x^2$, $du=2x\,dx$, hence $x\,dx=\tfrac12du$.
+**Gli estremi.** $x=0$ diventa $u=0$, $x=2$ diventa $u=4$.
+@ **The limits.** $x=0$ becomes $u=0$, $x=2$ becomes $u=4$.
+**L'integrale.** $\tfrac12\int_0^4e^{-u}du=\tfrac12\left(1-e^{-4}\right)=0{,}4908$. Tornare a $x$ è superfluo, perché gli estremi sono già convertiti.
+@ **The integral.** $\tfrac12\int_0^4e^{-u}du=\tfrac12\left(1-e^{-4}\right)=0.4908$. Going back to $x$ is unnecessary, because the limits are already converted.
+:::
+::: esempio Un'equazione al posto di un calcolo ¦ An equation in place of a calculation
+$I=\displaystyle\int e^x\cos x\,dx$
+@ $I=\displaystyle\int e^x\cos x\,dx$
+**Prima volta per parti.** $u=\cos x$, $v'=e^x$: $I=e^x\cos x+\int e^x\sin x\,dx$.
+@ **By parts once.** $u=\cos x$, $v'=e^x$: $I=e^x\cos x+\int e^x\sin x\,dx$.
+**Seconda volta.** $\int e^x\sin x\,dx=e^x\sin x-\int e^x\cos x\,dx=e^x\sin x-I$.
+@ **Twice.** $\int e^x\sin x\,dx=e^x\sin x-\int e^x\cos x\,dx=e^x\sin x-I$.
+**L'equazione.** $2I=e^x(\cos x+\sin x)$, quindi $I=\tfrac{e^x}2(\sin x+\cos x)+C$. L'integrale è tornato uguale a sé stesso, e questo è bastato per trovarlo.
+@ **The equation.** $2I=e^x(\cos x+\sin x)$, hence $I=\tfrac{e^x}2(\sin x+\cos x)+C$. The integral came back equal to itself, and this was enough to find it.
+:::
+::: esempio Il logaritmo da solo ¦ The logarithm alone
+$\displaystyle\int_1^e\ln x\,dx$
+@ $\displaystyle\int_1^e\ln x\,dx$
+**Il prodotto nascosto.** $\ln x=\ln x\cdot1$. Si prende $u=\ln x$ e $v'=1$, quindi $u'=\tfrac1x$ e $v=x$.
+@ **The hidden product.** $\ln x=\ln x\cdot1$. We take $u=\ln x$ and $v'=1$, hence $u'=\tfrac1x$ and $v=x$.
+**La formula.** $\big[x\ln x\big]_1^e-\int_1^ex\cdot\tfrac1x\,dx=e-(e-1)=1$.
+@ **The formula.** $\big[x\ln x\big]_1^e-\int_1^ex\cdot\tfrac1x\,dx=e-(e-1)=1$.
+**Lo sguardo sulla figura.** L'area sotto $\ln x$ fra $1$ ed $e$ è un rettangolo di base $e$ e altezza $1$ meno l'area a sinistra della curva, cioè $\int_0^1e^y\,dy=e-1$. È il disegno di questa lezione, letto di lato.
+@ **A look at the figure.** The area under $\ln x$ between $1$ and $e$ is a rectangle of base $e$ and height $1$ minus the area to the left of the curve, that is $\int_0^1e^y\,dy=e-1$. It is the drawing of this lesson, read from the side.
+:::
+::: esempio Una popolazione con un tetto ¦ A population with a ceiling
+Una popolazione $y$, misurata in frazione del massimo, cresce al ritmo $y(1-y)$ al mese. Quanto tempo impiega a passare dal $10\%$ al $90\%$?
+@ A population $y$, measured as a fraction of the maximum, grows at the rate $y(1-y)$ per month. How long does it take to go from $10\%$ to $90\%$?
+**Il tempo come integrale.** Per crescere di $dy$ serve il tempo $\tfrac{dy}{y(1-y)}$: il totale è $\int_{0{,}1}^{0{,}9}\tfrac{dy}{y(1-y)}$.
+@ **Time as an integral.** To grow by $dy$ takes the time $\tfrac{dy}{y(1-y)}$: the total is $\int_{0.1}^{0.9}\tfrac{dy}{y(1-y)}$.
+**I fratti.** $\tfrac1{y(1-y)}=\tfrac1y+\tfrac1{1-y}$, con primitiva $\ln\tfrac y{1-y}$.
+@ **The fractions.** $\tfrac1{y(1-y)}=\tfrac1y+\tfrac1{1-y}$, with antiderivative $\ln\tfrac y{1-y}$.
+**Il risultato.** $\ln9-\ln\tfrac19=2\ln9\approx4{,}4$ mesi. Rivedremo questa curva fra le equazioni differenziali, dove lo stesso integrale nasce da un metodo generale: raccogliere da una parte tutto ciò che contiene $y$.
+@ **The result.** $\ln9-\ln\tfrac19=2\ln9\approx4.4$ months. We shall see this curve again among differential equations, where the same integral arises from a general method: gathering on one side everything that contains $y$.
+:::
+Il programma fa la verifica consigliata: confronta la derivata numerica di ogni primitiva con la funzione, in tre punti.
+@ The program carries out the recommended check: it compares the numerical derivative of each antiderivative with the function, at three points.
+```python Controllare un'intera pagina di primitive ¦ Checking a whole page of antiderivatives
+from math import atan, cos, exp, log, sin
+
+⟦prove¦tests⟧ = {
+    "x e^x": (lambda x: x * exp(x), lambda x: (x - 1) * exp(x)),
+    "ln x": (lambda x: log(x), lambda x: x * log(x) - x),
+    "e^x cos x": (lambda x: exp(x) * cos(x), lambda x: exp(x) * (sin(x) + cos(x)) / 2),
+    "arctan x": (lambda x: atan(x), lambda x: x * atan(x) - log(1 + x * x)),
+}
+h = 1e-5
+for ⟦nome¦name⟧, (f, F) in ⟦prove¦tests⟧.items():
+    ⟦scarto¦error⟧ = max(abs((F(x + h) - F(x - h)) / (2 * h) - f(x)) for x in (0.5, 1.0, 2.0))
+    ⟦esito¦verdict⟧ = "⟦giusta¦right⟧" if ⟦scarto¦error⟧ < 1e-6 else "⟦sbagliata¦wrong⟧"
+    print(f"{⟦nome¦name⟧:10} {⟦esito¦verdict⟧:10} {⟦scarto¦error⟧:.1e}")
+>>> uscita
+⟦x e^x      giusta     5.9e-10¦x e^x      right      5.9e-10⟧
+⟦ln x       giusta     6.5e-11¦ln x       right      6.5e-11⟧
+⟦e^x cos x  giusta     2.3e-10¦e^x cos x  right      2.3e-10⟧
+⟦arctan x   sbagliata  5.0e-01¦arctan x   wrong      5.0e-01⟧
+```
+L'ultima primitiva contiene un errore vero, lasciato apposta: il fattore giusto davanti al logaritmo è $\tfrac12$, perché la derivata di $1+x^2$ è $2x$.
+@ The last antiderivative contains a real mistake, left on purpose: the right factor in front of the logarithm is $\tfrac12$, because the derivative of $1+x^2$ is $2x$.
+
+# errori
+::: errore Cambiare la variabile e lasciare gli estremi ¦ Changing the variable and leaving the limits
+In $\int_0^2x\,e^{-x^2}dx$ con $u=x^2$ gli estremi diventano $0$ e $4$. Lasciando $0$ e $2$ si ottiene $0{,}4323$, un numero credibile e sbagliato.
+@ In $\int_0^2x\,e^{-x^2}dx$ with $u=x^2$ the limits become $0$ and $4$. Leaving $0$ and $2$ gives $0.4323$, a believable and wrong number.
+:::
+::: errore Integrare un prodotto fattore per fattore ¦ Integrating a product factor by factor
+L'integrale di $x\cos x$ è $x\sin x+\cos x$. Moltiplicare le due primitive darebbe $\tfrac{x^2}2\sin x$, e basta derivarlo per vedere che è un'altra cosa.
+@ The integral of $x\cos x$ is $x\sin x+\cos x$. Multiplying the two antiderivatives would give $\tfrac{x^2}2\sin x$, and it is enough to differentiate it to see that it is something else.
+:::
+::: errore Scegliere le parti al rovescio ¦ Choosing the parts the wrong way round
+In $\int x\,e^x\,dx$ con $u=e^x$ e $v'=x$ compare $\int\tfrac{x^2}2e^x\,dx$, più difficile di prima. Se l'integrale nuovo è peggiore, si scambiano i ruoli. Un altro giro a vuoto nasce scambiandoli a metà strada: la seconda integrazione annulla la prima e si ritorna al punto di partenza.
+@ In $\int x\,e^x\,dx$ with $u=e^x$ and $v'=x$ there appears $\int\tfrac{x^2}2e^x\,dx$, harder than before. If the new integral is worse, swap the roles. Another wasted round comes from swapping them halfway: the second integration undoes the first and we return to the starting point.
+:::
+
+# esercizi
+::: esercizio Tre sostituzioni ¦ Three substitutions [base]
+Calcola $\int\cos(3x)\,dx$, $\int\tfrac{x}{1+x^2}\,dx$ e $\int_0^{\pi/2}\sin^2x\cos x\,dx$.
+@ Calculate $\int\cos(3x)\,dx$, $\int\tfrac{x}{1+x^2}\,dx$ and $\int_0^{\pi/2}\sin^2x\cos x\,dx$.
+>>> soluzione
+**La prima.** $u=3x$: $\tfrac13\sin(3x)+C$.
+@ **The first.** $u=3x$: $\tfrac13\sin(3x)+C$.
+---
+**La seconda.** $u=1+x^2$: $\tfrac12\ln(1+x^2)+C$.
+@ **The second.** $u=1+x^2$: $\tfrac12\ln(1+x^2)+C$.
+---
+**La terza.** $u=\sin x$, estremi $0$ e $1$: $\int_0^1u^2du=\tfrac13$.
+@ **The third.** $u=\sin x$, limits $0$ and $1$: $\int_0^1u^2du=\tfrac13$.
+:::
+::: esercizio Due volte per parti ¦ Twice by parts [base]
+Calcola $\int_0^\pi x\sin x\,dx$ e $\int x^2e^x\,dx$.
+@ Calculate $\int_0^\pi x\sin x\,dx$ and $\int x^2e^x\,dx$.
+>>> soluzione
+**Il primo.** $\big[-x\cos x\big]_0^\pi+\int_0^\pi\cos x\,dx=\pi+0=\pi$.
+@ **The first.** $\big[-x\cos x\big]_0^\pi+\int_0^\pi\cos x\,dx=\pi+0=\pi$.
+---
+**Il secondo.** $x^2e^x-2\int xe^x\,dx=(x^2-2x+2)\,e^x+C$. Ogni passaggio abbassa di uno il grado della potenza.
+@ **The second.** $x^2e^x-2\int xe^x\,dx=(x^2-2x+2)\,e^x+C$. Every step lowers the degree of the power by one.
+:::
+::: esercizio Una frazione in due ¦ A fraction in two [medio]
+Calcola $\int_0^1\dfrac{dx}{x^2+3x+2}$ e $\int\dfrac{x^2}{x^2+1}\,dx$.
+@ Calculate $\int_0^1\dfrac{dx}{x^2+3x+2}$ and $\int\dfrac{x^2}{x^2+1}\,dx$.
+>>> soluzione
+**Il primo.** $\tfrac1{(x+1)(x+2)}=\tfrac1{x+1}-\tfrac1{x+2}$, quindi $\left[\ln\tfrac{x+1}{x+2}\right]_0^1=\ln\tfrac23-\ln\tfrac12=\ln\tfrac43$.
+@ **The first.** $\tfrac1{(x+1)(x+2)}=\tfrac1{x+1}-\tfrac1{x+2}$, hence $\left[\ln\tfrac{x+1}{x+2}\right]_0^1=\ln\tfrac23-\ln\tfrac12=\ln\tfrac43$.
+---
+**Il secondo.** I gradi sono uguali, e si divide: $1-\tfrac1{x^2+1}$. L'integrale è $x-\arctan x+C$.
+@ **The second.** The degrees are equal, and we divide: $1-\tfrac1{x^2+1}$. The integral is $x-\arctan x+C$.
+:::
+::: esercizio L'area del cerchio ¦ The area of the circle [medio]
+Con $x=a\sin t$ calcola $\int_0^a\sqrt{a^2-x^2}\,dx$ e ricava l'area del cerchio di raggio $a$.
+@ With $x=a\sin t$ calculate $\int_0^a\sqrt{a^2-x^2}\,dx$ and find the area of the circle of radius $a$.
+>>> soluzione
+**La conversione.** $dx=a\cos t\,dt$, $\sqrt{a^2-x^2}=a\cos t$, estremi $0$ e $\tfrac\pi2$.
+@ **The conversion.** $dx=a\cos t\,dt$, $\sqrt{a^2-x^2}=a\cos t$, limits $0$ and $\tfrac\pi2$.
+---
+**L'integrale.** $a^2\int_0^{\pi/2}\cos^2t\,dt=a^2\int_0^{\pi/2}\tfrac{1+\cos2t}2\,dt=\tfrac{\pi a^2}4$.
+@ **The integral.** $a^2\int_0^{\pi/2}\cos^2t\,dt=a^2\int_0^{\pi/2}\tfrac{1+\cos2t}2\,dt=\tfrac{\pi a^2}4$.
+---
+**Il cerchio.** Quattro quarti: $\pi a^2$.
+@ **The circle.** Four quarters: $\pi a^2$.
+:::
+::: esercizio Una scala di integrali ¦ A ladder of integrals [avanzato]
+Sia $I_n=\int_0^{\pi/2}\sin^nx\,dx$. Dimostra per parti che $I_n=\tfrac{n-1}nI_{n-2}$ e calcola $I_4$ e $I_5$.
+@ Let $I_n=\int_0^{\pi/2}\sin^nx\,dx$. Prove by parts that $I_n=\tfrac{n-1}nI_{n-2}$ and calculate $I_4$ and $I_5$.
+>>> soluzione
+**Le parti.** $u=\sin^{n-1}x$, $v'=\sin x$: il termine ai bordi è zero e $I_n=(n-1)\int_0^{\pi/2}\sin^{n-2}x\cos^2x\,dx$.
+@ **The parts.** $u=\sin^{n-1}x$, $v'=\sin x$: the boundary term is zero and $I_n=(n-1)\int_0^{\pi/2}\sin^{n-2}x\cos^2x\,dx$.
+---
+**L'equazione.** Con $\cos^2x=1-\sin^2x$: $I_n=(n-1)(I_{n-2}-I_n)$, da cui $nI_n=(n-1)I_{n-2}$.
+@ **The equation.** With $\cos^2x=1-\sin^2x$: $I_n=(n-1)(I_{n-2}-I_n)$, from which $nI_n=(n-1)I_{n-2}$.
+---
+**I valori.** $I_0=\tfrac\pi2$, $I_1=1$. $I_4=\tfrac34\cdot\tfrac12\cdot\tfrac\pi2=\tfrac{3\pi}{16}\approx0{,}589$; $I_5=\tfrac45\cdot\tfrac23=\tfrac8{15}\approx0{,}533$.
+@ **The values.** $I_0=\tfrac\pi2$, $I_1=1$. $I_4=\tfrac34\cdot\tfrac12\cdot\tfrac\pi2=\tfrac{3\pi}{16}\approx0.589$; $I_5=\tfrac45\cdot\tfrac23=\tfrac8{15}\approx0.533$.
+:::
+
+# domande
+::: domanda Quale metodo ¦ Which method
+Per $\int x^3\ln x\,dx$ la prima mossa sensata è:
+@ For $\int x^3\ln x\,dx$ the first sensible move is:
+( ) La sostituzione $u=x^3$. | Resta $\ln x$, che in $u$ si trascina una radice.
+@ The substitution $u=x^3$. | There remains $\ln x$, which in $u$ drags a root along.
+(x) Per parti, con $u=\ln x$. | Derivando il logaritmo diventa $\tfrac1x$, e resta una potenza: $\tfrac{x^4}4\ln x-\tfrac{x^4}{16}$.
+@ By parts, with $u=\ln x$. | Differentiated, the logarithm becomes $\tfrac1x$, and a power remains: $\tfrac{x^4}4\ln x-\tfrac{x^4}{16}$.
+( ) Per parti, con $u=x^3$. | Servirebbe la primitiva di $\ln x$, e l'integrale si complica.
+@ By parts, with $u=x^3$. | The antiderivative of $\ln x$ would be needed, and the integral gets more complicated.
+:::
+::: domanda Il fattore di conversione ¦ The conversion factor
+Con $u=5x+1$, l'integrale $\int_0^1(5x+1)^3\,dx$ diventa:
+@ With $u=5x+1$, the integral $\int_0^1(5x+1)^3\,dx$ becomes:
+( ) $\int_0^1u^3\,du$ | Mancano la conversione di $dx$ e quella degli estremi.
+@ $\int_0^1u^3\,du$ | The conversion of $dx$ and that of the limits are missing.
+( ) $5\int_1^6u^3\,du$ | $du=5\,dx$, quindi $dx=\tfrac15du$: il fattore sta al contrario.
+@ $5\int_1^6u^3\,du$ | $du=5\,dx$, hence $dx=\tfrac15du$: the factor is the other way round.
+(x) $\tfrac15\int_1^6u^3\,du$ | Estremi $1$ e $6$, e $dx=\tfrac15du$.
+@ $\tfrac15\int_1^6u^3\,du$ | Limits $1$ and $6$, and $dx=\tfrac15du$.
+:::
+::: domanda Una primitiva senza nome ¦ An antiderivative without a name
+Serve $\int_0^1\cos(x^2)\,dx$. Che cosa conviene fare?
+@ We need $\int_0^1\cos(x^2)\,dx$. What is it best to do?
+( ) Concludere che l'integrale non esiste. | La funzione è continua, quindi l'area esiste.
+@ Conclude that the integral does not exist. | The function is continuous, so the area exists.
+(x) Calcolarlo con le strisce o con uno sviluppo di Taylor. | Entrambi danno $0{,}9045$, con l'errore sotto controllo.
+@ Calculate it with strips or with a Taylor expansion. | Both give $0.9045$, with the error under control.
+( ) Scrivere $\sin(x^2)$ e dividere per $2x$. | Il fattore $\tfrac1{2x}$ cambia con $x$ e resta dentro l'integrale. Derivando si vede l'errore.
+@ Write $\sin(x^2)$ and divide by $2x$. | The factor $\tfrac1{2x}$ varies and cannot be taken out of the integral: differentiating shows the mistake.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Sostituzione: catena al contrario, con variabile, differenziale ed estremi cambiati insieme.
+@ Substitution: the chain rule backwards, with variable, differential and limits changed together.
+- Per parti: prodotto al contrario, scegliendo come $u$ ciò che derivando si semplifica.
+@ By parts: the product rule backwards, choosing as $u$ what simplifies when differentiated.
+- I quozienti di polinomi si dividono e si spezzano.
+@ Quotients of polynomials are divided and split.
+- Una primitiva si verifica derivandola; se manca, il calcolo numerico basta.
+@ An antiderivative is checked by differentiating it; if there is none, numerical calculation is enough.
+:::
+**Prima di questa lezione**: [Il teorema fondamentale](unit:integrali-propri-e-impropri-2).
+@ **Before this lesson**: [The fundamental theorem](unit:integrali-propri-e-impropri-2).
+**Dopo questa lezione**: [Aree senza fine](unit:integrali-propri-e-impropri-4).
+@ **After this lesson**: [Endless areas](unit:integrali-propri-e-impropri-4).
+**Per approfondire**: M. Bramanti, C. D. Pagani e S. Salsa, *Analisi matematica 1*, il capitolo sul calcolo integrale; P. J. Nahin, *Inside Interesting Integrals*.
+@ **Further reading**: M. Spivak, *Calculus*, chapter 19; P. J. Nahin, *Inside Interesting Integrals*.
