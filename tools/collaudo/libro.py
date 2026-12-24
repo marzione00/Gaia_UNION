@@ -5,7 +5,13 @@ Usage: start the local server (npm start), then
 Reports, for every chapter, typesetting time, formulas, MathJax errors and figures that failed to load.
 Exit status 1 if any chapter has errors.
 """
-import argparse, json, os, sys, time
+
+import argparse
+import json
+import os
+import sys
+import time
+
 from playwright.sync_api import sync_playwright
 
 ap = argparse.ArgumentParser()
@@ -18,7 +24,17 @@ index = json.load(open(os.path.join(os.path.dirname(__file__), '../..', 'content
 units = [c['unit'] for c in index['capitoli'] if not opt.solo or c['unit'] in opt.solo.split(',')]
 bad, rows = 0, []
 with sync_playwright() as p:
-    b = p.chromium.launch(executable_path=opt.chrome, headless=True, args=['--no-sandbox', '--disable-dev-shm-usage', '--enable-unsafe-swiftshader', '--use-angle=swiftshader', '--ignore-gpu-blocklist'])
+    b = p.chromium.launch(
+        executable_path=opt.chrome,
+        headless=True,
+        args=[
+            '--no-sandbox',
+            '--disable-dev-shm-usage',
+            '--enable-unsafe-swiftshader',
+            '--use-angle=swiftshader',
+            '--ignore-gpu-blocklist',
+        ],
+    )
     page = b.new_page(viewport={'width': 1400, 'height': 900})
     errors = []
     page.on('pageerror', lambda e: errors.append(str(e)))
@@ -27,12 +43,19 @@ with sync_playwright() as p:
     for unit in units:
         t0 = time.time()
         page.evaluate("u => { location.hash = '#/libro?unit=' + u; }", unit)
-        page.wait_for_function("u => GAIA.book && GAIA.book.unit === u && ['pronte','errore'].includes(document.querySelector('.libro').dataset.formule) && document.querySelector('.libro-capitolo')", arg=unit, timeout=240000)
+        page.wait_for_function(
+            "u => GAIA.book && GAIA.book.unit === u && ['pronte','errore'].includes(document.querySelector('.libro').dataset.formule) && document.querySelector('.libro-capitolo')",
+            arg=unit,
+            timeout=240000,
+        )
         page.evaluate("() => { document.querySelector('.libro').dataset.formule = ''; }")
         # The attribute is reset after reading: the next chapter must set it again.
         typeset = time.time() - t0
         page.evaluate('() => GAIA.book.loadAllFigures && GAIA.book.loadAllFigures()')
-        page.wait_for_function("() => [...document.querySelectorAll('.libro-svg-esterno')].every(e => ['pronta','errore'].includes(e.dataset.stato))", timeout=120000)
+        page.wait_for_function(
+            "() => [...document.querySelectorAll('.libro-svg-esterno')].every(e => ['pronta','errore'].includes(e.dataset.stato))",
+            timeout=120000,
+        )
         r = page.evaluate("""() => ({
             formulas: document.querySelectorAll('.libro-capitolo mjx-container').length,
             mjxErrors: [...document.querySelectorAll('.libro-capitolo mjx-merror, .libro-capitolo [data-mjx-error]')].map(e => e.getAttribute('data-mjx-error') || e.textContent).slice(0, 8),
@@ -53,5 +76,7 @@ with sync_playwright() as p:
         print('Errori della pagina:', errors[:5])
         bad += 1
     b.close()
-print(f'Capitoli: {len(rows)}, formule: {sum(r["formulas"] for r in rows)}, figure: {sum(r["figures"] for r in rows)}, con errori: {bad}')
+print(
+    f'Capitoli: {len(rows)}, formule: {sum(r["formulas"] for r in rows)}, figure: {sum(r["figures"] for r in rows)}, con errori: {bad}'
+)
 sys.exit(1 if bad else 0)

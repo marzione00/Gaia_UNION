@@ -25,6 +25,7 @@ later edit of a module does not move the figures by itself.
   python3 tools/figure/figure_moduli.py --elenco   prints the chosen pairs with their scores, to read them
 
 After writing, run `node scripts/indici/moduli.mjs` and `node scripts/documenti/varieta-moduli.mjs`. Only the standard library."""
+
 import collections
 import json
 import math
@@ -35,18 +36,33 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 BOOK, MODULES, PLAN = ROOT / 'content/libro', ROOT / 'content/moduli', ROOT / 'tools/figure/figure-moduli.json'
-THRESHOLD, OTHER, SECOND_USE = .28, .34, .42
-MAX_MODULE, MAX_USES, MIN_SELF = 2, 2, .1205
+THRESHOLD, OTHER, SECOND_USE = 0.28, 0.34, 0.42
+MAX_MODULE, MAX_USES, MIN_SELF = 2, 2, 0.1205
 FROM_BOOK = '../../libro/'
 SVG = re.compile(r'^!\[(.*)\]\((fig/[\w-]+\.svg)(?: "\d{1,4}x\d{1,4}")?\)\s*$')
 INSERTED_SVG = re.compile(r'^!\[.*\]\(\.\./\.\./libro/fig/[\w-]+\.svg(?: "\d{1,4}x\d{1,4}")?\)$')
 HEADING = re.compile(r'^(#{2,3}) (.+?)(?:\s*\{#([\w-]+)\})?\s*$')
-STYLE = [re.compile(p, re.I) for p in (r'—', r'\bnon (solo|soltanto)\b', r'\bnon\b[^.;:\n]{0,80}\bma\b', r'\bnon\b[^.;\n]{0,70}:', r', e non ', r', non ')]
+STYLE = [
+    re.compile(p, re.I)
+    for p in (
+        r'—',
+        r'\bnon (solo|soltanto)\b',
+        r'\bnon\b[^.;:\n]{0,80}\bma\b',
+        r'\bnon\b[^.;\n]{0,70}:',
+        r', e non ',
+        r', non ',
+    )
+]
 # Words of a caption that point at something of the chapter the module does not show.
-CONTEXT = re.compile(r"\b(quest[oa] (capitolo|sezione|paragrafo|figura|esempio)|nel (capitolo|testo|paragrafo)|del (capitolo|testo|paragrafo|problema)|capitol[oi] (precedent|successiv)\w+|(figura|tabella|sezione|esempio) (precedente|seguente|successiv[oa])|(figur[ae]|tabell[ae]|equazione|paragrafo|sezione) \(?\d|(dell|nell|all)['’](esempio|esercizio)|vist[oaie] (sopra|sotto|prima)|(qui|figura) (sopra|sotto)|del problema|stato dato|dat[oa] dal testo)", re.I)
+CONTEXT = re.compile(
+    r"\b(quest[oa] (capitolo|sezione|paragrafo|figura|esempio)|nel (capitolo|testo|paragrafo)|del (capitolo|testo|paragrafo|problema)|capitol[oi] (precedent|successiv)\w+|(figura|tabella|sezione|esempio) (precedente|seguente|successiv[oa])|(figur[ae]|tabell[ae]|equazione|paragrafo|sezione) \(?\d|(dell|nell|all)['’](esempio|esercizio)|vist[oaie] (sopra|sotto|prima)|(qui|figura) (sopra|sotto)|del problema|stato dato|dat[oa] dal testo)",
+    re.I,
+)
 # Sections of a module that take no figure: closing questions, summaries, sources.
 SKIP = {'esercizi', 'controllo', 'fonti', 'riassunto', 'sintesi', 'verifica', 'portare', 'resta', 'griglia', 'consegna'}
-SKIP_TITLE = re.compile(r'^(Che cosa (portare|resta)|Domande|Esercizi|In sintesi|Riassunto|Fonti|Per verificare|Da portare)', re.I)
+SKIP_TITLE = re.compile(
+    r'^(Che cosa (portare|resta)|Domande|Esercizi|In sintesi|Riassunto|Fonti|Per verificare|Da portare)', re.I
+)
 # Chapter sections whose words say little about a figure.
 BOOK_SKIP = re.compile(r'^(esercizi|sintesi|fonti|apertura)$')
 # Figures left out, or pairs left out («figure → module»), after reading them.
@@ -57,13 +73,15 @@ EXCLUDED = {
     'traduzione → 03-codice-genetico',  # the reading frame, in a section on degeneracy
 }
 
-STOP = set("""il lo la i gli le un uno una di a da in con su per tra fra e o ma se che chi cui non piu meno come dove quando
+STOP = set(
+    """il lo la i gli le un uno una di a da in con su per tra fra e o ma se che chi cui non piu meno come dove quando
 del dello della dei degli delle al allo alla ai agli alle dal dallo dalla dai dagli dalle nel nello nella nei negli nelle sul sullo sulla
 sui sugli sulle col ed ad anche questo questa questi queste quello quella quelli quelle quel sono era erano essere stato stata ha hanno
 aveva si ne ci vi loro suo sua suoi sue ogni tutto tutti tutte tutta due tre quattro uno prima dopo poi cosi molto poco circa ancora
 sempre mai solo soltanto stesso stessa altro altra altri altre qui qua li perche quindi cioe infatti invece mentre fino senza sotto sopra
 puo possono deve devono viene vengono fa fanno va vanno dice modo parte caso valore valori volta volte primo secondo terzo figura capitolo
-unit mathrm frac text cdot quad left right sqrt circ approx""".split())
+unit mathrm frac text cdot quad left right sqrt circ approx""".split()
+)
 
 
 def words(text):
@@ -88,7 +106,7 @@ def adapt(line):
 
 def caption_of(block):
     sep = next((k for k, l in enumerate(block) if l.strip() == '---'), len(block))
-    return ' '.join(l.strip() for l in block[sep + 1:]).strip(), '\n'.join(block[:sep])
+    return ' '.join(l.strip() for l in block[sep + 1 :]).strip(), '\n'.join(block[:sep])
 
 
 def split_blocks(lines):
@@ -120,17 +138,35 @@ def chapter_figures(unit):
             end = k
             while lines[end].strip() != ':::':
                 end += 1
-            name = l[len('::: figura'):].strip()
-            caption, spec = caption_of(lines[k + 1:end])
+            name = l[len('::: figura') :].strip()
+            caption, spec = caption_of(lines[k + 1 : end])
             labels = ' '.join(re.findall(r'"s"\s*:\s*"([^"]*)"', spec))
-            figures.append({'id': name, 'kind': 'spec', 'caption': adapt(caption), 'labels': labels, 'section': len(sections) - 1, 'exercise': False,
-                            'lines': ['::: figura libro-' + name] + [adapt(x.rstrip()) for x in lines[k + 1:end]] + [':::']})
+            figures.append(
+                {
+                    'id': name,
+                    'kind': 'spec',
+                    'caption': adapt(caption),
+                    'labels': labels,
+                    'section': len(sections) - 1,
+                    'exercise': False,
+                    'lines': ['::: figura libro-' + name] + [adapt(x.rstrip()) for x in lines[k + 1 : end]] + [':::'],
+                }
+            )
             k = end + 1
             continue
         elif SVG.match(l):
             m = SVG.match(l)
-            figures.append({'id': m[2][4:-4], 'kind': 'svg', 'caption': adapt(m[1]), 'labels': '', 'section': len(sections) - 1, 'exercise': kinds[k] == 'esercizio',
-                            'lines': [adapt(l.rstrip()).replace('](fig/', '](' + FROM_BOOK + 'fig/')]})
+            figures.append(
+                {
+                    'id': m[2][4:-4],
+                    'kind': 'svg',
+                    'caption': adapt(m[1]),
+                    'labels': '',
+                    'section': len(sections) - 1,
+                    'exercise': kinds[k] == 'esercizio',
+                    'lines': [adapt(l.rstrip()).replace('](fig/', '](' + FROM_BOOK + 'fig/')],
+                }
+            )
         else:
             sections[-1][2].append(l)
         k += 1
@@ -194,14 +230,21 @@ def module_sections(lines):
             continue
         while end > k + 1 and not lines[end - 1].strip():
             end -= 1
-        out.append({'id': ident, 'title': title, 'at': end, 'body': '\n'.join(lines[k + 1:end])})
+        out.append({'id': ident, 'title': title, 'at': end, 'body': '\n'.join(lines[k + 1 : end])})
     return out
 
 
 def read_module(path):
     lines = strip_figures(path.read_text(encoding='utf8').split('\n'))
-    meta = dict(re.match(r'^([\w-]+):\s*(.*)$', l).groups() for l in lines[1:lines.index('---', 1)])
-    return {'path': path, 'name': path.stem, 'lines': lines, 'type': meta['tipo'], 'title': meta['titolo'], 'sections': module_sections(lines)}
+    meta = dict(re.match(r'^([\w-]+):\s*(.*)$', l).groups() for l in lines[1 : lines.index('---', 1)])
+    return {
+        'path': path,
+        'name': path.stem,
+        'lines': lines,
+        'type': meta['tipo'],
+        'title': meta['titolo'],
+        'sections': module_sections(lines),
+    }
 
 
 def module_files(unit):
@@ -254,18 +297,25 @@ def choose():
                 for s in m['sections']:
                     # The caption says what the figure shows and weighs more than the section around it.
                     a = cosine(own, s['vector'])
-                    score = .65 * a + .35 * cosine(around, s['vector']) if around else .9 * a
+                    score = 0.65 * a + 0.35 * cosine(around, s['vector']) if around else 0.9 * a
                     if best is None or score > best[0]:
                         best = (score, s)
                 if best and best[0] >= (THRESHOLD if m['type'] == 'capitolo' else OTHER):
-                    pairs.append((round(best[0], 4) + (.05 if m['type'] == 'capitolo' else 0), f, m, best[1], round(best[0], 4)))
+                    pairs.append(
+                        (round(best[0], 4) + (0.05 if m['type'] == 'capitolo' else 0), f, m, best[1], round(best[0], 4))
+                    )
         pairs.sort(key=lambda p: (-p[0], p[1]['id'], p[2]['name']))
         # Words that the captions may add before the exercises fall under the share the tests ask for.
         room = index[unit]['autovalutazione'] / MIN_SELF - sum(count(m['lines']) for m in modules)
         per, uses, taken = collections.Counter(), collections.Counter(), []
         for _, f, m, s, score in pairs:
             size = len(re.findall(r'\w+', re.sub(r'\$[^$]+\$', ' ', f['caption'])))
-            if per[m['name']] >= MAX_MODULE or uses[f['id']] >= MAX_USES or (uses[f['id']] and score < SECOND_USE) or size > room:
+            if (
+                per[m['name']] >= MAX_MODULE
+                or uses[f['id']] >= MAX_USES
+                or (uses[f['id']] and score < SECOND_USE)
+                or size > room
+            ):
                 continue
             if any(x['modulo'] == m['name'] and x['figura'] == f['id'] for x in taken):
                 continue
@@ -279,7 +329,7 @@ def choose():
 
 def count(lines):
     """Words of a module as src/moduli/moduli.js counts them, to within the numbers filled in later."""
-    body = '\n'.join(lines[lines.index('---', 1) + 1:])
+    body = '\n'.join(lines[lines.index('---', 1) + 1 :])
     body = re.sub(r'\$\$[\s\S]*?\$\$|\$[^$]+\$', ' ', re.sub(r'\{#[\w-]+\}', '', body))
     return len(re.findall(r'[^\W_]+', body))
 
@@ -294,7 +344,9 @@ def written(unit, chosen):
         mine = [c for c in chosen if c['modulo'] == m['name']]
         for c in mine:
             if c['sezione'] not in sections or c['figura'] not in figures:
-                raise SystemExit(f"{unit}/{m['name']}: la scelta «{c['figura']}» in «{c['sezione']}» non corrisponde più ai file: usare --scegli")
+                raise SystemExit(
+                    f'{unit}/{m["name"]}: la scelta «{c["figura"]}» in «{c["sezione"]}» non corrisponde più ai file: usare --scegli'
+                )
         for c in sorted(mine, key=lambda c: (-sections[c['sezione']]['at'], c['figura']), reverse=False):
             at = sections[c['sezione']]['at']
             lines[at:at] = [''] + figures[c['figura']]['lines']
@@ -305,7 +357,16 @@ def written(unit, chosen):
 def main(args):
     if '--scegli' in args:
         plan = choose()
-        PLAN.write_text('{\n' + ',\n'.join(f' {json.dumps(u)}: [\n' + ',\n'.join('  ' + json.dumps(c, ensure_ascii=False) for c in l) + '\n ]' for u, l in plan.items() if l) + '\n}\n', encoding='utf8')
+        PLAN.write_text(
+            '{\n'
+            + ',\n'.join(
+                f' {json.dumps(u)}: [\n' + ',\n'.join('  ' + json.dumps(c, ensure_ascii=False) for c in l) + '\n ]'
+                for u, l in plan.items()
+                if l
+            )
+            + '\n}\n',
+            encoding='utf8',
+        )
     plan = json.loads(PLAN.read_text(encoding='utf8'))
     if '--elenco' in args:
         for u, l in plan.items():
@@ -313,7 +374,9 @@ def main(args):
             for c in l:
                 f, m = figures[c['figura']], read_module(MODULES / u / (c['modulo'] + '.md'))
                 s = next(s for s in m['sections'] if s['id'] == c['sezione'])
-                print(f"{u} {c['punteggio']:.2f} {m['type']} {c['modulo'][:2]} «{m['title']} / {s['title']}» <- {c['figura']} [{f['title']}]: {f['caption']}")
+                print(
+                    f'{u} {c["punteggio"]:.2f} {m["type"]} {c["modulo"][:2]} «{m["title"]} / {s["title"]}» <- {c["figura"]} [{f["title"]}]: {f["caption"]}'
+                )
         return 0
     stale = []
     for u in units():
@@ -323,10 +386,17 @@ def main(args):
                 if '--check' not in args:
                     path.write_text(text, encoding='utf8')
     if '--check' in args and stale:
-        print('Da rigenerare con python3 tools/figure/figure_moduli.py: ' + ', '.join(str(p.relative_to(ROOT)) for p in stale[:10]), file=sys.stderr)
+        print(
+            'Da rigenerare con python3 tools/figure/figure_moduli.py: '
+            + ', '.join(str(p.relative_to(ROOT)) for p in stale[:10]),
+            file=sys.stderr,
+        )
         return 1
     pairs = [c for l in plan.values() for c in l]
-    print(f'{len(pairs)} figure in {len({(u, c["modulo"]) for u, l in plan.items() for c in l})} moduli' + ('' if '--check' in args else f', {len(stale)} file scritti'))
+    print(
+        f'{len(pairs)} figure in {len({(u, c["modulo"]) for u, l in plan.items() for c in l})} moduli'
+        + ('' if '--check' in args else f', {len(stale)} file scritti')
+    )
     return 0
 
 

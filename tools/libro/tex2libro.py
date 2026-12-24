@@ -9,30 +9,56 @@ and figures (content/libro/fig/*.svg) are committed, and this script documents h
 were produced. The assignment of handout sections to galaxy units lives in
 tools/libro/mappa.json, the GAIA openings in tools/libro/aperture.md.
 """
-import argparse, hashlib, json, os, re, shutil, subprocess, sys, tempfile
+
+import argparse
+import json
+import os
+import re
+import shutil
+import subprocess
+import tempfile
 from collections import OrderedDict, defaultdict
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(HERE))
-ORDER = ['00_vettori', '01_cinematica', '02_dinamica', '03_energia', '06_gravitazione',
-         '05_oscillazioni', '04_termodinamica', '07_elettromagnetismo', '08_fisica_moderna_quantistica']
-CHAPTER_NAMES = ['Strumenti matematici e vettori', 'Cinematica', 'Dinamica', 'Lavoro, energia e potenza',
-                 'Gravitazione e meccanica celeste', 'Moto armonico, onde meccaniche e suono',
-                 'Termodinamica e meccanica statistica', 'Elettromagnetismo, onde e ottica',
-                 'Fisica moderna e meccanica ondulatoria']
+ORDER = [
+    '00_vettori',
+    '01_cinematica',
+    '02_dinamica',
+    '03_energia',
+    '06_gravitazione',
+    '05_oscillazioni',
+    '04_termodinamica',
+    '07_elettromagnetismo',
+    '08_fisica_moderna_quantistica',
+]
+CHAPTER_NAMES = [
+    'Strumenti matematici e vettori',
+    'Cinematica',
+    'Dinamica',
+    'Lavoro, energia e potenza',
+    'Gravitazione e meccanica celeste',
+    'Moto armonico, onde meccaniche e suono',
+    'Termodinamica e meccanica statistica',
+    'Elettromagnetismo, onde e ottica',
+    'Fisica moderna e meccanica ondulatoria',
+]
 
 warnings = defaultdict(set)
 
 # ---------------------------------------------------------------- LaTeX reading
 
+
 def strip_comments(s):
     return re.sub(r'(?<!\\)%[^\n]*', '', s)
+
 
 def flatten(root, path):
     p = os.path.join(root, path if path.endswith('.tex') else path + '.tex')
     s = strip_comments(open(p, encoding='utf-8').read())
     # The site shows solutions: keep the \ifshowsolutions branch, drop any \else branch.
     s = re.sub(r'\\ifshowsolutions\b([\s\S]*?)(?:\\else\b[\s\S]*?)?\\fi\b', lambda m: m.group(1), s)
+
     def rep(m):
         name = m.group(1)
         if name in ('licenza',):
@@ -42,11 +68,13 @@ def flatten(root, path):
             warnings['input mancante'].add(name)
             return ''
         return '\n' + flatten(root, name) + '\n'
+
     return re.sub(r'\\(?:input|include)\{([^}]+)\}', rep, s)
+
 
 def group(s, i, open_='{', close='}'):
     """Returns (content, end) for the balanced group starting at s[i] == open_."""
-    assert s[i] == open_, (s[i:i + 40], open_)
+    assert s[i] == open_, (s[i : i + 40], open_)
     depth, j = 0, i
     while j < len(s):
         c = s[j]
@@ -58,14 +86,16 @@ def group(s, i, open_='{', close='}'):
         elif c == close:
             depth -= 1
             if depth == 0:
-                return s[i + 1:j], j + 1
+                return s[i + 1 : j], j + 1
         j += 1
-    raise ValueError('gruppo non chiuso: ' + s[i:i + 80])
+    raise ValueError('gruppo non chiuso: ' + s[i : i + 80])
+
 
 def skip_ws(s, i):
     while i < len(s) and s[i] in ' \t\n':
         i += 1
     return i
+
 
 def args(s, i, n, opt=False):
     """Reads an optional [..] (if opt) and n {..} arguments after position i."""
@@ -82,6 +112,7 @@ def args(s, i, n, opt=False):
         out.append(a)
     return o, out, i
 
+
 def find_end(s, i, env):
     """Index of the matching \\end{env} starting the search at i (handles nesting)."""
     depth, pat = 1, re.compile(r'\\(begin|end)\{' + re.escape(env) + r'\}')
@@ -91,18 +122,86 @@ def find_end(s, i, env):
             return m.start(), m.end()
     raise ValueError('ambiente non chiuso: ' + env)
 
+
 # ---------------------------------------------------------------- units (siunitx)
 
-UNITS = {'metre': 'm', 'meter': 'm', 'second': 's', 'kilogram': 'kg', 'gram': 'g', 'newton': 'N', 'joule': 'J',
-         'watt': 'W', 'kelvin': 'K', 'pascal': 'Pa', 'hertz': 'Hz', 'coulomb': 'C', 'volt': 'V', 'ampere': 'A',
-         'ohm': '\\Omega', 'tesla': 'T', 'farad': 'F', 'henry': 'H', 'weber': 'Wb', 'litre': 'L', 'liter': 'L',
-         'mole': 'mol', 'radian': 'rad', 'hour': 'h', 'minute': 'min', 'day': 'd', 'electronvolt': 'eV',
-         'decibel': 'dB', 'bar': 'bar', 'steradian': 'sr', 'candela': 'cd', 'siemens': 'S', 'becquerel': 'Bq',
-         'astronomicalunit': 'au', 'atomicmassunit': 'u', 'dalton': 'Da', 'calorie': 'cal', 'tonne': 't',
-         'lightyear': 'ly', 'parsec': 'pc', 'year': 'anni', 'angstrom': '\\unicode{x212B}', 'atm': 'atm',
-         'atmosphere': 'atm', 'celsius': '°C', 'EUR': '\\text{€}', 'rev': 'giri', 'kWh': 'kWh', 'erg': 'erg', 'gauss': 'G', 'hectare': 'ha', 'barn': 'b', 'lumen': 'lm', 'lux': 'lx'}
-PREFIX = {'yocto': 'y', 'zepto': 'z', 'atto': 'a', 'femto': 'f', 'pico': 'p', 'nano': 'n', 'micro': '\\mu ', 'milli': 'm',
-          'centi': 'c', 'deci': 'd', 'deca': 'da', 'hecto': 'h', 'kilo': 'k', 'mega': 'M', 'giga': 'G', 'tera': 'T', 'peta': 'P', 'exa': 'E'}
+UNITS = {
+    'metre': 'm',
+    'meter': 'm',
+    'second': 's',
+    'kilogram': 'kg',
+    'gram': 'g',
+    'newton': 'N',
+    'joule': 'J',
+    'watt': 'W',
+    'kelvin': 'K',
+    'pascal': 'Pa',
+    'hertz': 'Hz',
+    'coulomb': 'C',
+    'volt': 'V',
+    'ampere': 'A',
+    'ohm': '\\Omega',
+    'tesla': 'T',
+    'farad': 'F',
+    'henry': 'H',
+    'weber': 'Wb',
+    'litre': 'L',
+    'liter': 'L',
+    'mole': 'mol',
+    'radian': 'rad',
+    'hour': 'h',
+    'minute': 'min',
+    'day': 'd',
+    'electronvolt': 'eV',
+    'decibel': 'dB',
+    'bar': 'bar',
+    'steradian': 'sr',
+    'candela': 'cd',
+    'siemens': 'S',
+    'becquerel': 'Bq',
+    'astronomicalunit': 'au',
+    'atomicmassunit': 'u',
+    'dalton': 'Da',
+    'calorie': 'cal',
+    'tonne': 't',
+    'lightyear': 'ly',
+    'parsec': 'pc',
+    'year': 'anni',
+    'angstrom': '\\unicode{x212B}',
+    'atm': 'atm',
+    'atmosphere': 'atm',
+    'celsius': '°C',
+    'EUR': '\\text{€}',
+    'rev': 'giri',
+    'kWh': 'kWh',
+    'erg': 'erg',
+    'gauss': 'G',
+    'hectare': 'ha',
+    'barn': 'b',
+    'lumen': 'lm',
+    'lux': 'lx',
+}
+PREFIX = {
+    'yocto': 'y',
+    'zepto': 'z',
+    'atto': 'a',
+    'femto': 'f',
+    'pico': 'p',
+    'nano': 'n',
+    'micro': '\\mu ',
+    'milli': 'm',
+    'centi': 'c',
+    'deci': 'd',
+    'deca': 'da',
+    'hecto': 'h',
+    'kilo': 'k',
+    'mega': 'M',
+    'giga': 'G',
+    'tera': 'T',
+    'peta': 'P',
+    'exa': 'E',
+}
+
 
 def unit(u):
     u = u.strip()
@@ -146,10 +245,14 @@ def unit(u):
     out = '\\,'.join(num)
     if den:
         if not num:
-            out = '\\,'.join(re.sub(r'\^\{?(-?\d+)\}?$', lambda m: '^{-' + m.group(1) + '}', x) if '^' in x else x + '^{-1}' for x in den)
+            out = '\\,'.join(
+                re.sub(r'\^\{?(-?\d+)\}?$', lambda m: '^{-' + m.group(1) + '}', x) if '^' in x else x + '^{-1}'
+                for x in den
+            )
         else:
             out += '/' + (f'({"\\,".join(den)})' if len(den) > 1 else den[0])
     return out
+
 
 def number(n):
     n = n.strip()
@@ -166,6 +269,7 @@ def number(n):
     n = re.sub(r'(?<=\d)[eE]([-+]?\d+)', lambda m: f'\\times10^{{{int(m.group(1))}}}', n)
     return n.replace('x', '\\times')
 
+
 def si(value, u):
     v, uu = number(value), unit(u)
     if uu in ('°',):
@@ -176,16 +280,20 @@ def si(value, u):
         return f'{v}\\,\\%'
     return f'{v}\\un{{{uu}}}' if uu else v
 
+
 # ---------------------------------------------------------------- math
+
 
 class Ctx:
     """Per-unit state: figures, equation tags, citations."""
+
     def __init__(self, unit_id):
         self.unit = unit_id
-        self.figures = []      # (file, snippet, caption)
-        self.eq = {}           # label -> tag
-        self.cites = []        # bibliography keys in order of first use
-        self.labels = {}       # label -> text used by \ref
+        self.figures = []  # (file, snippet, caption)
+        self.eq = {}  # label -> tag
+        self.cites = []  # bibliography keys in order of first use
+        self.labels = {}  # label -> text used by \ref
+
 
 def fix_math(m, ctx):
     out, i = [], 0
@@ -197,7 +305,7 @@ def fix_math(m, ctx):
         out.append(m[i:k])
         mm = re.match(r'\\([A-Za-z]+)', m[k:])
         if not mm:
-            out.append(m[k:k + 2])
+            out.append(m[k : k + 2])
             i = k + 2
             continue
         name, j = mm.group(1), k + len(mm.group(0))
@@ -218,7 +326,7 @@ def fix_math(m, ctx):
             out.append('\\un{m/s}')
         elif name == 'mpss':
             out.append('\\un{m/s^2}')
-        elif name == 'N' :
+        elif name == 'N':
             out.append('\\un{N}')
         elif name == 'kg':
             out.append('\\un{kg}')
@@ -260,35 +368,132 @@ def fix_math(m, ctx):
     s = re.sub(r'(?<=\d)\.(?=\d)', '{,}', s)
     return s.strip()
 
+
 # ---------------------------------------------------------------- text conversion
 
 BOX = {  # env -> (block type, default title, title prefix)
-    'formulabox': ('legge', '', ''), 'modellobox': ('nota', 'Ipotesi e modello', ''),
-    'storiabox': ('storia', 'Storia e contesto', ''), 'quotidianobox': ('quotidiano', 'Applicazione concreta', ''),
-    'pitfallbox': ('errore', 'Errore frequente', ''), 'methodbox': ('metodo', 'Metodo operativo', ''),
-    'discretebox': ('approfondimento', 'Percorso discreto e numerico', ''), 'calculusbox': ('approfondimento', 'Derivazione continua', 'Calcolo: '),
-    'pontibox': ('approfondimento', 'Collegamenti fra modelli', ''), 'letturabox': ('nota', 'Guida alla lettura', ''),
-    'nucleobox': ('nota', 'Nucleo', ''), 'checkpoint': ('sintesi', 'Sintesi concettuale', ''),
-    'verificabox': ('sintesi', 'Autoverifica', ''), 'obiettivi': ('obiettivi', '', ''),
-    'capitolobox': ('nota', 'Problema fisico', ''), 'dimostrazione': ('approfondimento', '', 'Dimostrazione: '),
-    'worked': ('esempio', '', ''), 'casostudio': ('approfondimento', '', 'Caso di studio: '),
-    'laboratoriobox': ('approfondimento', '', 'Attività sperimentale: '), 'soluzione': ('nota', 'Svolgimento', ''),
+    'formulabox': ('legge', '', ''),
+    'modellobox': ('nota', 'Ipotesi e modello', ''),
+    'storiabox': ('storia', 'Storia e contesto', ''),
+    'quotidianobox': ('quotidiano', 'Applicazione concreta', ''),
+    'pitfallbox': ('errore', 'Errore frequente', ''),
+    'methodbox': ('metodo', 'Metodo operativo', ''),
+    'discretebox': ('approfondimento', 'Percorso discreto e numerico', ''),
+    'calculusbox': ('approfondimento', 'Derivazione continua', 'Calcolo: '),
+    'pontibox': ('approfondimento', 'Collegamenti fra modelli', ''),
+    'letturabox': ('nota', 'Guida alla lettura', ''),
+    'nucleobox': ('nota', 'Nucleo', ''),
+    'checkpoint': ('sintesi', 'Sintesi concettuale', ''),
+    'verificabox': ('sintesi', 'Autoverifica', ''),
+    'obiettivi': ('obiettivi', '', ''),
+    'capitolobox': ('nota', 'Problema fisico', ''),
+    'dimostrazione': ('approfondimento', '', 'Dimostrazione: '),
+    'worked': ('esempio', '', ''),
+    'casostudio': ('approfondimento', '', 'Caso di studio: '),
+    'laboratoriobox': ('approfondimento', '', 'Attività sperimentale: '),
+    'soluzione': ('nota', 'Svolgimento', ''),
 }
 MANDATORY_TITLE = {'formulabox', 'worked', 'casostudio', 'laboratoriobox', 'dimostrazione'}
 SKIP_ENVS = {'docentebox'}
 DISPLAY = {'equation', 'equation*', 'align', 'align*', 'gather', 'gather*', 'multline', 'multline*', 'displaymath'}
-LABELS = {'passo': None, 'ipotesi': 'Ipotesi', 'derivazione': 'Passaggi', 'significato': 'Significato fisico',
-          'limiti': 'Limiti di validità', 'campolaboratorio': None}
-DROP0 = {'noindent', 'smallskip', 'medskip', 'bigskip', 'clearpage', 'newpage', 'centering', 'small', 'footnotesize',
-         'scriptsize', 'normalsize', 'large', 'Large', 'phantomsection', 'hfill', 'vfill', 'raggedright', 'justifying',
-         'par', 'newline', 'linebreak', 'break', 'relax', 'protect', 'leavevmode', 'nopagebreak', 'pagebreak', 'item',
-         'sloppy', 'itshape', 'bfseries', 'upshape', 'normalfont', 'selectfont', 'strut', 'quad', 'qquad', 'xspace', 'unskip', 'ignorespaces', 'hline', 'toprule', 'midrule', 'bottomrule', 'cmidrule'}
-DROP1 = {'index', 'Needspace', 'needspace', 'vspace', 'hspace', 'licenzacapitolo', 'addcontentsline', 'pdfbookmark',
-         'markboth', 'setlength', 'phantom', 'hypertarget', 'addvspace', 'enlargethispage', 'rule', 'vspace*', 'hspace*', 'captionsetup', 'setcounter', 'addtocounter', 'color', 'colorbox'}
-KEEP1 = {'textrm', 'textsf', 'textnormal', 'textup', 'mbox', 'makebox', 'text', 'textsc', 'hbox', 'textmd', 'NoHyper', 'mathrm'}
+LABELS = {
+    'passo': None,
+    'ipotesi': 'Ipotesi',
+    'derivazione': 'Passaggi',
+    'significato': 'Significato fisico',
+    'limiti': 'Limiti di validità',
+    'campolaboratorio': None,
+}
+DROP0 = {
+    'noindent',
+    'smallskip',
+    'medskip',
+    'bigskip',
+    'clearpage',
+    'newpage',
+    'centering',
+    'small',
+    'footnotesize',
+    'scriptsize',
+    'normalsize',
+    'large',
+    'Large',
+    'phantomsection',
+    'hfill',
+    'vfill',
+    'raggedright',
+    'justifying',
+    'par',
+    'newline',
+    'linebreak',
+    'break',
+    'relax',
+    'protect',
+    'leavevmode',
+    'nopagebreak',
+    'pagebreak',
+    'item',
+    'sloppy',
+    'itshape',
+    'bfseries',
+    'upshape',
+    'normalfont',
+    'selectfont',
+    'strut',
+    'quad',
+    'qquad',
+    'xspace',
+    'unskip',
+    'ignorespaces',
+    'hline',
+    'toprule',
+    'midrule',
+    'bottomrule',
+    'cmidrule',
+}
+DROP1 = {
+    'index',
+    'Needspace',
+    'needspace',
+    'vspace',
+    'hspace',
+    'licenzacapitolo',
+    'addcontentsline',
+    'pdfbookmark',
+    'markboth',
+    'setlength',
+    'phantom',
+    'hypertarget',
+    'addvspace',
+    'enlargethispage',
+    'rule',
+    'vspace*',
+    'hspace*',
+    'captionsetup',
+    'setcounter',
+    'addtocounter',
+    'color',
+    'colorbox',
+}
+KEEP1 = {
+    'textrm',
+    'textsf',
+    'textnormal',
+    'textup',
+    'mbox',
+    'makebox',
+    'text',
+    'textsc',
+    'hbox',
+    'textmd',
+    'NoHyper',
+    'mathrm',
+}
+
 
 def is_diag_macro(name):
     return name.startswith('Diag')
+
 
 class Conv:
     def __init__(self, ctx, bib, labels):
@@ -302,24 +507,24 @@ class Conv:
             if c == '$':
                 if s.startswith('$$', i):
                     e = s.index('$$', i + 2)
-                    out.append(self.display(s[i + 2:e]))
+                    out.append(self.display(s[i + 2 : e]))
                     i = e + 2
                 else:
                     e = i + 1
                     while s[e] != '$' or s[e - 1] == '\\':
                         e += 1
-                    out.append(self.inline_math(s[i + 1:e]))
+                    out.append(self.inline_math(s[i + 1 : e]))
                     i = e + 1
                 continue
             if c == '\\':
                 if s.startswith('\\[', i):
                     e = s.index('\\]', i)
-                    out.append(self.display(s[i + 2:e]))
+                    out.append(self.display(s[i + 2 : e]))
                     i = e + 2
                     continue
                 if s.startswith('\\(', i):
                     e = s.index('\\)', i)
-                    out.append(self.inline_math(s[i + 2:e]))
+                    out.append(self.inline_math(s[i + 2 : e]))
                     i = e + 2
                     continue
                 m = re.match(r'\\([A-Za-z]+\*?|.)', s[i:])
@@ -363,7 +568,16 @@ class Conv:
             start, end = find_end(s, j2, env)
             body = s[j2:start]
             return self.environment(env, body, nested), end
-        if name in ('section', 'section*', 'subsection', 'subsection*', 'subsubsection', 'subsubsection*', 'paragraph', 'paragraph*'):
+        if name in (
+            'section',
+            'section*',
+            'subsection',
+            'subsection*',
+            'subsubsection',
+            'subsubsection*',
+            'paragraph',
+            'paragraph*',
+        ):
             _, a, j = args(s, j, 1, opt=True)
             t = self.text(a[0], True).strip()
             if name.startswith('sub') and not nested:
@@ -475,16 +689,65 @@ class Conv:
             if j < len(s) and s[j] == '[':
                 _, j = group(s, j, '[', ']')
             return '\n', j
-        simple = {',': '\u2009', ' ': ' ', '%': '%', '&': '&', '#': '#', '_': '_', '$': '＄', '{': '{', '}': '}',
-                  '-': '', '/': '', '@': '', ';': ' ', ':': ' ', '!': '', 'ldots': '…', 'dots': '…', 'textdegree': '°',
-                  'S': '§', 'copyright': '©', 'LaTeX': 'LaTeX', 'TeX': 'TeX', 'textendash': '–', 'textemdash': '–',
-                  'guillemotleft': '«', 'guillemotright': '»', 'og': '«', 'fg': '»', 'textellipsis': '…', 'times': '×',
-                  'euro': '€', 'textless': '<', 'textgreater': '>', 'ae': 'æ', 'oe': 'œ', 'ss': 'ß', 'o': 'ø', 'i': 'ı',
-                  'textasciitilde': '~', 'OE': 'Œ', 'begingroup': '', 'endgroup': '', 'textbackslash': '\\', 'P': '¶', 'ccbysa': 'CC BY-SA', 'slash': '/'}
+        simple = {
+            ',': '\u2009',
+            ' ': ' ',
+            '%': '%',
+            '&': '&',
+            '#': '#',
+            '_': '_',
+            '$': '＄',
+            '{': '{',
+            '}': '}',
+            '-': '',
+            '/': '',
+            '@': '',
+            ';': ' ',
+            ':': ' ',
+            '!': '',
+            'ldots': '…',
+            'dots': '…',
+            'textdegree': '°',
+            'S': '§',
+            'copyright': '©',
+            'LaTeX': 'LaTeX',
+            'TeX': 'TeX',
+            'textendash': '–',
+            'textemdash': '–',
+            'guillemotleft': '«',
+            'guillemotright': '»',
+            'og': '«',
+            'fg': '»',
+            'textellipsis': '…',
+            'times': '×',
+            'euro': '€',
+            'textless': '<',
+            'textgreater': '>',
+            'ae': 'æ',
+            'oe': 'œ',
+            'ss': 'ß',
+            'o': 'ø',
+            'i': 'ı',
+            'textasciitilde': '~',
+            'OE': 'Œ',
+            'begingroup': '',
+            'endgroup': '',
+            'textbackslash': '\\',
+            'P': '¶',
+            'ccbysa': 'CC BY-SA',
+            'slash': '/',
+        }
         if name in simple:
             return simple[name], j
-        acc = {"'": {'e': 'é', 'a': 'á', 'i': 'í', 'o': 'ó', 'u': 'ú', 'E': 'É'}, '`': {'e': 'è', 'a': 'à', 'i': 'ì', 'o': 'ò', 'u': 'ù', 'E': 'È'},
-               '"': {'o': 'ö', 'u': 'ü', 'a': 'ä', 'e': 'ë'}, '^': {'o': 'ô', 'e': 'ê', 'a': 'â'}, '~': {'n': 'ñ', 'a': 'ã'}, 'c': {'c': 'ç'}, 'v': {'s': 'š', 'c': 'č', 'z': 'ž', 'r': 'ř'}}
+        acc = {
+            "'": {'e': 'é', 'a': 'á', 'i': 'í', 'o': 'ó', 'u': 'ú', 'E': 'É'},
+            '`': {'e': 'è', 'a': 'à', 'i': 'ì', 'o': 'ò', 'u': 'ù', 'E': 'È'},
+            '"': {'o': 'ö', 'u': 'ü', 'a': 'ä', 'e': 'ë'},
+            '^': {'o': 'ô', 'e': 'ê', 'a': 'â'},
+            '~': {'n': 'ñ', 'a': 'ã'},
+            'c': {'c': 'ç'},
+            'v': {'s': 'š', 'c': 'č', 'z': 'ž', 'r': 'ř'},
+        }
         if name in acc:
             k = skip_ws(s, j)
             if s[k] == '{':
@@ -513,7 +776,7 @@ class Conv:
         nargs, defn = d
         argv = []
         k = len(name) + 1
-        if call[k:k + 1] == '[':
+        if call[k : k + 1] == '[':
             _, k = group(call, k, '[', ']')
         for _ in range(nargs):
             t = skip_ws(call, k)
@@ -555,7 +818,18 @@ class Conv:
             return self.listing(env, body)
         if env in ('tabular', 'tabularx', 'tabular*', 'longtable'):
             return self.table(env, body)
-        if env in ('center', 'flushleft', 'flushright', 'minipage', 'quote', 'quotation', 'small', 'footnotesize', 'multicols', 'samepage'):
+        if env in (
+            'center',
+            'flushleft',
+            'flushright',
+            'minipage',
+            'quote',
+            'quotation',
+            'small',
+            'footnotesize',
+            'multicols',
+            'samepage',
+        ):
             if env in ('minipage', 'multicols'):
                 body = re.sub(r'^\s*(\[[^\]]*\])?\s*\{[^}]*\}', '', body, count=1)
             return self.text(body, nested)
@@ -593,7 +867,11 @@ class Conv:
         if env in ('exercise', 'soluzioneesercizio'):
             # Exercises reached here are nested in another box: render them as plain text.
             o, a, j = args(body, 0, 1 if env == 'exercise' else 0)
-            head = ('**Esercizio: ' + self.text(a[0], True).strip() + '.** ') if env == 'exercise' and a else '**Soluzione.** '
+            head = (
+                ('**Esercizio: ' + self.text(a[0], True).strip() + '.** ')
+                if env == 'exercise' and a
+                else '**Soluzione.** '
+            )
             return '\n\n' + head + self.text(body[j:], True).strip() + '\n\n'
         warnings['ambiente sconosciuto'].add(env)
         return self.text(body, nested)
@@ -615,7 +893,9 @@ class Conv:
             figs = re.findall(r'\n*!\[[^\]]*\]\([^)]*\)\n*', t)
             for f in figs:
                 t = t.replace(f, ' ')
-            t = re.sub(r'\$\$([\s\S]*?)\$\$', lambda m: '$\\displaystyle ' + re.sub(r'\s*\n\s*', ' ', m.group(1)) + '$', t)
+            t = re.sub(
+                r'\$\$([\s\S]*?)\$\$', lambda m: '$\\displaystyle ' + re.sub(r'\s*\n\s*', ' ', m.group(1)) + '$', t
+            )
             t = re.sub(r'\s*\n\s*', ' ', t).strip()
             if label:
                 t = f'**{label}** {t}'
@@ -626,7 +906,11 @@ class Conv:
         return '\n\n' + '\n'.join(lines) + '\n\n' + ('\n\n'.join(tail) + '\n\n' if tail else '')
 
     def table(self, env, body):
-        body = re.sub(r'^\s*(\{[^}]*\}\s*)?\{[^{}]*(\{[^{}]*\}[^{}]*)*\}', '', body, count=1) if env in ('tabularx', 'tabular*') else re.sub(r'^\s*\{[^{}]*(\{[^{}]*\}[^{}]*)*\}', '', body, count=1)
+        body = (
+            re.sub(r'^\s*(\{[^}]*\}\s*)?\{[^{}]*(\{[^{}]*\}[^{}]*)*\}', '', body, count=1)
+            if env in ('tabularx', 'tabular*')
+            else re.sub(r'^\s*\{[^{}]*(\{[^{}]*\}[^{}]*)*\}', '', body, count=1)
+        )
         body = re.sub(r'\\(toprule|midrule|bottomrule|hline)\b', '', body)
         body = re.sub(r'\\cmidrule(\([^)]*\))?\{[^}]*\}', '', body)
         body = re.sub(r'\\multicolumn\{\d+\}\{[^}]*\}', '', body)
@@ -638,7 +922,7 @@ class Conv:
             while k < len(r):
                 ch = r[k]
                 if ch == '\\' and k + 1 < len(r):
-                    cur += r[k:k + 2]
+                    cur += r[k : k + 2]
                     k += 2
                     continue
                 if ch == '{':
@@ -661,9 +945,11 @@ class Conv:
         out += ['| ' + ' | '.join(r) + ' |' for r in cells[1:]]
         return '\n\n' + '\n'.join(out) + '\n\n'
 
+
 # ---------------------------------------------------------------- fragments
 
 TOP_ENVS = set(BOX) | {'exercise', 'soluzioneesercizio', 'diagramma', 'figure', 'tikzpicture', 'docentebox'}
+
 
 def fragments(body):
     """Splits a section body into top-level fragments, keeping their order."""
@@ -680,14 +966,14 @@ def fragments(body):
             buf.append(body[i:end])
             i = end
             continue
-        buf.append(body[i:m.start()])
+        buf.append(body[i : m.start()])
         if ''.join(buf).strip():
             out.append({'kind': 'prose', 'tex': ''.join(buf)})
         buf = []
         if m.group(1):
             env = m.group(1)
             start, end = find_end(body, m.end(), env)
-            inner = body[m.end():start]
+            inner = body[m.end() : start]
             title = ''
             if env in MANDATORY_TITLE or env == 'exercise':
                 _, a, _ = args(inner, 0, 1, opt=True)
@@ -695,7 +981,7 @@ def fragments(body):
             else:
                 o, _, _ = args(inner, 0, 0, opt=True)
                 title = o or ''
-            out.append({'kind': env, 'tex': body[m.start():end], 'title': re.sub(r'\s+', ' ', title).strip()})
+            out.append({'kind': env, 'tex': body[m.start() : end], 'title': re.sub(r'\s+', ' ', title).strip()})
             i = end
         elif m.group(2):
             k = m.end()
@@ -705,7 +991,7 @@ def fragments(body):
                     _, k = group(body, t)
                 else:
                     break
-            out.append({'kind': 'diag', 'tex': body[m.start():k], 'title': ''})
+            out.append({'kind': 'diag', 'tex': body[m.start() : k], 'title': ''})
             i = k
         else:
             k = m.end() - 1
@@ -714,13 +1000,17 @@ def fragments(body):
                 kk = skip_ws(body, k)
                 if kk < len(body) and body[kk] == '{':
                     _, k = group(body, kk)
-                out.append({'kind': 'gruppo', 'tex': body[m.start():k], 'title': t.strip()})
+                out.append({'kind': 'gruppo', 'tex': body[m.start() : k], 'title': t.strip()})
             else:
-                out.append({'kind': 'subsection', 'tex': body[m.start():k], 'title': t.strip(), 'starred': '*' in m.group(0)})
+                out.append(
+                    {'kind': 'subsection', 'tex': body[m.start() : k], 'title': t.strip(), 'starred': '*' in m.group(0)}
+                )
             i = k
     return out
 
+
 # ---------------------------------------------------------------- main
+
 
 def load_toc(root):
     toc = {}
@@ -730,6 +1020,7 @@ def load_toc(root):
             toc[m.group(2)] = m.group(3)
     return toc
 
+
 def load_bib(root):
     s = strip_comments(open(os.path.join(root, 'bibliografia.tex'), encoding='utf-8').read())
     bib = OrderedDict()
@@ -737,9 +1028,14 @@ def load_bib(root):
         bib[m.group(1)] = m.group(2).strip()
     return bib
 
+
 def load_glossary(root):
     s = strip_comments(open(os.path.join(root, 'glossario.tex'), encoding='utf-8').read())
-    return [(m.group(1).strip(), m.group(2).strip()) for m in re.finditer(r'\\item\[([^\]]+)\]([\s\S]*?)(?=\\item\[|\\end\{description\})', s)]
+    return [
+        (m.group(1).strip(), m.group(2).strip())
+        for m in re.finditer(r'\\item\[([^\]]+)\]([\s\S]*?)(?=\\item\[|\\end\{description\})', s)
+    ]
+
 
 def load_macros(root):
     out = {}
@@ -753,6 +1049,7 @@ def load_macros(root):
             out['__macro__' + m.group(1)] = (int(m.group(2) or 0), body)
     return out
 
+
 def parse_handout(root, toc):
     """Returns {number: {'title', 'chapter', 'pieces': [(subnumber or None, title, fragments)]}}."""
     sections = OrderedDict()
@@ -761,7 +1058,7 @@ def parse_handout(root, toc):
         parts = re.split(r'\\section\{', src)
         for n, p in enumerate(parts[1:], 1):
             title, k = group('{' + p, 0)
-            body = p[k - 1:]
+            body = p[k - 1 :]
             num = f'{ci}.{n}'
             assert toc.get(num, '').startswith(title[:12]), (num, title, toc.get(num))
             # Split into subsections (numbered ones only).
@@ -771,19 +1068,21 @@ def parse_handout(root, toc):
             for a in range(1, len(chunks), 2):
                 stitle, kk = group('{' + chunks[a + 1], 0)
                 sub += 1
-                pieces.append((f'{num}.{sub}', stitle, chunks[a + 1][kk - 1:]))
+                pieces.append((f'{num}.{sub}', stitle, chunks[a + 1][kk - 1 :]))
             sections[num] = {'title': title, 'chapter': ci, 'pieces': pieces}
     return sections
 
+
 def slug_num(n):
     return 's-' + n.replace('.', '-')
+
 
 def render_unit(uid, spec, mapdata, sections, owner_frag, owner_piece, conv_args, aperture, glossary_for, extra=''):
     ctx = Ctx(uid)
     conv = Conv(ctx, *conv_args)
     md = []
     used = []
-    exercises = []           # (group title, md)
+    exercises = []  # (group title, md)
     buckets = defaultdict(list)
     # Pre-assign figure labels and equation labels by scanning the text in order of rendering.
     pieces = []
@@ -831,14 +1130,18 @@ def render_unit(uid, spec, mapdata, sections, owner_frag, owner_piece, conv_args
     if extra.strip():
         md.append(extra.strip() + '\n')
     # Fragments moved here from other sections or aggregates.
-    for (num, f, sol, gtitle, bucket) in owner_frag.get(('__in__', uid), []):
+    for num, f, sol, gtitle, bucket in owner_frag.get(('__in__', uid), []):
         if f['kind'] == 'exercise':
             exercises.append((conv.text(gtitle or sections[num]['title'], True).strip(), f, sol, bucket == 'aggregato'))
         else:
             buckets[bucket_of(f, num, sections)].append(f)
     # Buckets.
-    names = [('casi', 'Casi di studio e attività sperimentali'), ('esempi', 'Esempi svolti'),
-             ('sintesi', 'Sintesi e autoverifica'), ('formulario', 'Formulario ragionato')]
+    names = [
+        ('casi', 'Casi di studio e attività sperimentali'),
+        ('esempi', 'Esempi svolti'),
+        ('sintesi', 'Sintesi e autoverifica'),
+        ('formulario', 'Formulario ragionato'),
+    ]
     for key, heading in names:
         if not buckets[key]:
             continue
@@ -846,9 +1149,9 @@ def render_unit(uid, spec, mapdata, sections, owner_frag, owner_piece, conv_args
         for f in buckets[key]:
             if key == 'casi' and f['kind'] in ('casostudio', 'laboratoriobox'):
                 prefix = 'Caso di studio' if f['kind'] == 'casostudio' else 'Attività sperimentale'
-                inner = f['tex'][len('\\begin{' + f['kind'] + '}'):]
+                inner = f['tex'][len('\\begin{' + f['kind'] + '}') :]
                 _, a, j = args(inner, 0, 1)
-                inner = inner[j:inner.rindex('\\end{')]
+                inner = inner[j : inner.rindex('\\end{')]
                 md.append(f'### {prefix}: {conv.text(a[0], True).strip()}\n')
                 md.append(conv.text(inner).strip() + '\n')
             else:
@@ -861,13 +1164,22 @@ def render_unit(uid, spec, mapdata, sections, owner_frag, owner_piece, conv_args
     # Exercises.
     if exercises:
         md.append('## Esercizi {#esercizi}\n')
-        md.append('Gli esercizi riprendono quelli della dispensa. Ogni soluzione è nascosta finché non la apri: prova prima a impostare il problema da solo.\n')
+        md.append(
+            'Gli esercizi riprendono quelli della dispensa. Ogni soluzione è nascosta finché non la apri: prova prima a impostare il problema da solo.\n'
+        )
         last = None
+
         # Difficulty: rank the exercises of the chapter by the size of their solution and split in thirds.
         def score(item):
             _, f, sol, agg = item
             t = sol['tex'] if sol else ''
-            return len(re.sub(r'\s+', '', t)) / 300 + len(re.findall(r'\\passo\b', t)) + len(re.findall(r'\\\[|\\begin\{(?:align|equation)', t)) / 2 + (2 if agg else 0)
+            return (
+                len(re.sub(r'\s+', '', t)) / 300
+                + len(re.findall(r'\\passo\b', t))
+                + len(re.findall(r'\\\[|\\begin\{(?:align|equation)', t)) / 2
+                + (2 if agg else 0)
+            )
+
         order = sorted(range(len(exercises)), key=lambda k: score(exercises[k]))
         levels = {}
         for rank, k in enumerate(order):
@@ -876,16 +1188,21 @@ def render_unit(uid, spec, mapdata, sections, owner_frag, owner_piece, conv_args
             if gtitle != last:
                 md.append(f'### {gtitle}\n')
                 last = gtitle
-            inner = f['tex'][len('\\begin{exercise}'):f['tex'].rindex('\\end{exercise}')]
+            inner = f['tex'][len('\\begin{exercise}') : f['tex'].rindex('\\end{exercise}')]
             _, a, j = args(inner, 0, 1)
             title = conv.text(a[0], True).strip()
             task = conv.text(inner[j:], True).strip()
-            soltex = sol['tex'][len('\\begin{soluzioneesercizio}'):sol['tex'].rindex('\\end{soluzioneesercizio}')] if sol else ''
+            soltex = (
+                sol['tex'][len('\\begin{soluzioneesercizio}') : sol['tex'].rindex('\\end{soluzioneesercizio}')]
+                if sol
+                else ''
+            )
             lv = levels[k_ex]
             body = task + ('\n>>> soluzione\n' + conv.text(soltex, True).strip() if sol else '')
             body = '\n'.join(l for l in body.split('\n') if l.strip() != ':::')
             md.append(f'::: esercizio {title} [{lv}]\n{body}\n:::\n')
     return ctx, md, used
+
 
 def bucket_of(f, num, sections):
     title = sections[num]['title']
@@ -898,6 +1215,7 @@ def bucket_of(f, num, sections):
     if title.startswith('Sintesi'):
         return 'sintesi'
     return 'casi'
+
 
 def main():
     ap = argparse.ArgumentParser()
@@ -981,11 +1299,13 @@ def main():
         for pnum, ptitle, ptex in sec['pieces']:
             for m in re.finditer(r'\\(?:parolachiave|textbf|emph)\{([^{}]+)\}', ptex):
                 first_index.setdefault('~' + m.group(1).strip().lower(), pnum or num)
+
     def piece_owner(ref):
         if ref in owner_piece:
             return owner_piece[ref]
         sec = ref if ref.count('.') == 1 else ref.rsplit('.', 1)[0]
         return sec_owner.get(sec) or aggregates.get(sec)
+
     gl_units = defaultdict(list)
     for term, d in glossary:
         ref = first_index.get(term.lower()) or first_index.get('~' + term.lower())
@@ -1013,36 +1333,66 @@ def main():
     for uid in targets:
         spec = dict(units[uid])
         spec['fonte'] = fonte_string(spec['sezioni'], [num for (num, *_rest) in owner_frag.get(('__in__', uid), [])])
-        ctx, body, used = render_unit(uid, spec, mapdata, sections, owner_frag, owner_piece, (bib, labels), aperture, lambda u: gl_units.get(u, []), integrazioni.get(uid, ''))
+        ctx, body, used = render_unit(
+            uid,
+            spec,
+            mapdata,
+            sections,
+            owner_frag,
+            owner_piece,
+            (bib, labels),
+            aperture,
+            lambda u: gl_units.get(u, []),
+            integrazioni.get(uid, ''),
+        )
         # Sources.
-        refs = ', '.join(spec['sezioni'])
         conv = Conv(ctx, bib, labels)
         where = spec['fonte'].split(', ', 1)[1]
-        fonti = ['## Fonti {#fonti}\n',
-                 f'Il testo, le formule, i diagrammi e gli esercizi di questo capitolo provengono dalla *{mapdata["fonte"]}* del corso '
-                 f'({where}), consultabile nel lettore della galassia. Per la lettura sul sito sono cambiati l\'impaginazione, i colori '
-                 'delle figure, la numerazione e la posizione di alcuni riquadri ed esercizi; la sezione iniziale è scritta per il pianeta di questa unità.\n']
+        fonti = [
+            '## Fonti {#fonti}\n',
+            f'Il testo, le formule, i diagrammi e gli esercizi di questo capitolo provengono dalla *{mapdata["fonte"]}* del corso '
+            f"({where}), consultabile nel lettore della galassia. Per la lettura sul sito sono cambiati l'impaginazione, i colori "
+            'delle figure, la numerazione e la posizione di alcuni riquadri ed esercizi; la sezione iniziale è scritta per il pianeta di questa unità.\n',
+        ]
         if ctx.cites:
             fonti.append('Opere citate nel testo:\n')
-            fonti.append('\n'.join(f'{k}. ' + re.sub(r'\s+', ' ', conv.text(bib[c], True)).strip() for k, c in enumerate(ctx.cites, 1)) + '\n')
-        front = ['---', f'unit: {uid}', f'titolo: {spec["titolo"]}', f'sottotitolo: {spec["sottotitolo"]}',
-                 'volume: Volume di fisica', f'fonte: {spec["fonte"]}', 'origine: dispensa', '---', '']
+            fonti.append(
+                '\n'.join(
+                    f'{k}. ' + re.sub(r'\s+', ' ', conv.text(bib[c], True)).strip() for k, c in enumerate(ctx.cites, 1)
+                )
+                + '\n'
+            )
+        front = [
+            '---',
+            f'unit: {uid}',
+            f'titolo: {spec["titolo"]}',
+            f'sottotitolo: {spec["sottotitolo"]}',
+            'volume: Volume di fisica',
+            f'fonte: {spec["fonte"]}',
+            'origine: dispensa',
+            '---',
+            '',
+        ]
         if uid not in aperture:
             warnings['apertura mancante'].add(uid)
         opening = ['## Prima di cominciare {#apertura}\n', aperture.get(uid, '').strip() + '\n']
         text = '\n'.join(front) + '\n'.join(opening + body + fonti)
+
         def ref(m):
             if m.group(1) in ctx.labels:
                 return ctx.labels[m.group(1)]
             warnings['rimando non risolto'].add(m.group(1))
             return 'più avanti'
+
         text = re.sub('\x00REF:([^\x00]+)\x00', ref, text)
         text = chapter_links(text, uid, mapdata)
         text = tidy(text)
         pending.append((uid, text, ctx.figures))
         allfigs += ctx.figures
         words = len(re.findall(r'[\wÀ-ÿ]+', re.sub(r'\$\$[\s\S]*?\$\$|\$[^$]+\$', ' ', text)))
-        report.append(f'{uid}: {words} parole, {len(ctx.figures)} figure, {text.count("::: esercizio")} esercizi, sezioni {",".join(used)}')
+        report.append(
+            f'{uid}: {words} parole, {len(ctx.figures)} figure, {text.count("::: esercizio")} esercizi, sezioni {",".join(used)}'
+        )
     if not opt.no_figure and allfigs:
         compile_figures(root, allfigs)
         # Remove figures of the regenerated units that are no longer referenced.
@@ -1062,13 +1412,21 @@ def main():
     for k, v in sorted(warnings.items()):
         print(f'[{k}] {len(v)}: ' + ', '.join(sorted(v))[:1500])
 
+
 def fonte_string(refs, extra):
     def key(r):
         return tuple(int(x) for x in r.split('.'))
+
     nums = sorted(set(refs), key=key)
     runs, cur = [], []
     for r in nums:
-        if cur and r.count('.') == 1 and cur[-1].count('.') == 1 and r.split('.')[0] == cur[-1].split('.')[0] and int(r.split('.')[1]) == int(cur[-1].split('.')[1]) + 1:
+        if (
+            cur
+            and r.count('.') == 1
+            and cur[-1].count('.') == 1
+            and r.split('.')[0] == cur[-1].split('.')[0]
+            and int(r.split('.')[1]) == int(cur[-1].split('.')[1]) + 1
+        ):
             cur.append(r)
         else:
             if cur:
@@ -1084,11 +1442,20 @@ def fonte_string(refs, extra):
         out += ' e materiali delle sezioni ' + ', '.join(more)
     return out
 
+
 def chapter_links(text, uid, mapdata):
     """«Capitolo 7» of the handout becomes a link to the galaxy chapter that holds that material."""
     table = dict(mapdata.get('capitoli', {}), **mapdata.get('capitoli_per_unita', {}).get(uid, {}))
     titles = {u: v['titolo'] for u, v in mapdata['unita'].items()}
-    own = {'Il': 'Il resto del capitolo', 'il': 'il resto del capitolo', 'Nel': 'In questo capitolo', 'nel': 'in questo capitolo', 'del': 'di questo capitolo', 'dal': 'da questo capitolo'}
+    own = {
+        'Il': 'Il resto del capitolo',
+        'il': 'il resto del capitolo',
+        'Nel': 'In questo capitolo',
+        'nel': 'in questo capitolo',
+        'del': 'di questo capitolo',
+        'dal': 'da questo capitolo',
+    }
+
     def rep(m):
         art, n = m.group(1), m.group(2)
         target = table.get(n)
@@ -1097,8 +1464,10 @@ def chapter_links(text, uid, mapdata):
         if target == uid:
             return own.get(art, (art + ' ' if art else '') + 'questo capitolo')
         return (art + ' ' if art else '') + f'[capitolo «{titles[target]}»](unit:{target})'
+
     head, body = text.split('\n---\n', 1)
     return head + '\n---\n' + re.sub(r'\b(?:(Il|il|Nel|nel|del|dal) )?Capitolo (\d)\b', rep, body)
+
 
 def tidy(text):
     text = re.sub(r'\n{3,}', '\n\n', text)
@@ -1108,6 +1477,7 @@ def tidy(text):
         out.append(l.strip() if not l.startswith('  ') else l.rstrip())
     text = '\n'.join(out)
     return text.strip() + '\n'
+
 
 def parse_aperture(s):
     out, cur, buf = {}, None, []
@@ -1123,12 +1493,18 @@ def parse_aperture(s):
         out[cur] = '\n'.join(buf).strip()
     return out
 
+
 # ---------------------------------------------------------------- figures
 
 BG = (11, 20, 34)
 SCALE = 1.45
-ROLES = {'ink': ((74, 74, 78), (224, 231, 242)), 'accent': ((125, 31, 40), (240, 194, 122)),
-         'accentdark': ((91, 25, 32), (232, 178, 94)), 'warm': ((183, 161, 126), (216, 195, 155))}
+ROLES = {
+    'ink': ((74, 74, 78), (224, 231, 242)),
+    'accent': ((125, 31, 40), (240, 194, 122)),
+    'accentdark': ((91, 25, 32), (232, 178, 94)),
+    'warm': ((183, 161, 126), (216, 195, 155)),
+}
+
 
 def dark_colour(rgb):
     r, g, b = rgb
@@ -1147,32 +1523,38 @@ def dark_colour(rgb):
     if res > 0.18:
         # Colour outside the handout palette: invert its lightness keeping the hue.
         import colorsys
+
         h, l, s = colorsys.rgb_to_hls(r / 255, g / 255, b / 255)
         rr, gg, bb = colorsys.hls_to_rgb(h, 1 - l * 0.85, min(1, s * 0.9))
         warnings['colore fuori tavolozza'].add('#%02x%02x%02x' % rgb)
         return (round(rr * 255), round(gg * 255), round(bb * 255))
     return tuple(round(bg + t * (rc - bg)) for bg, rc in zip(BG, role))
 
+
 def recolour(svg, prefix):
     def col(m):
         vals = [float(x) for x in re.findall(r'[\d.]+', m.group(1))]
         rgb = tuple(max(0, min(255, round(v * 2.55))) for v in vals)
         return '#%02x%02x%02x' % dark_colour(rgb)
+
     svg = re.sub(r'rgb\(([\d.]+%,\s*[\d.]+%,\s*[\d.]+%)\)', col, svg)
     svg = re.sub(r'<\?xml[^>]*>\s*', '', svg)
     svg = re.sub(r'\bid="([^"]+)"', lambda m: f'id="{prefix}{m.group(1)}"', svg)
     svg = re.sub(r'(xlink:href|href)="#([^"]+)"', lambda m: f'{m.group(1)}="#{prefix}{m.group(2)}"', svg)
     svg = re.sub(r'url\(#([^)]+)\)', lambda m: f'url(#{prefix}{m.group(1)})', svg)
     svg = re.sub(r'(\d+\.\d{3})\d+', r'\1', svg)
+
     def size(m):
         w, h = float(m.group(1)), float(m.group(2))
         return f'width="{w * SCALE:.0f}" height="{h * SCALE:.0f}"'
+
     head_end = svg.index('>', svg.index('<svg'))
     svg = re.sub(r'width="([\d.]+)"\s+height="([\d.]+)"', size, svg[:head_end], count=1) + svg[head_end:]
     svg = svg.replace('<svg ', '<svg aria-hidden="true" focusable="false" ', 1)
     return svg.strip() + '\n'
 
-FIG_PREAMBLE = r'''\def\DispensaDigitale{1}
+
+FIG_PREAMBLE = r"""\def\DispensaDigitale{1}
 \documentclass[11pt,a4paper,oneside,openany,fleqn,numbers=noenddot]{scrreprt}
 \input{preambolo_comune}
 \usepackage[active,tightpage]{preview}
@@ -1182,14 +1564,15 @@ FIG_PREAMBLE = r'''\def\DispensaDigitale{1}
 \renewcommand{\schemacaption}[1]{}
 \pagestyle{empty}
 \begin{document}
-'''
+"""
+
 
 def strip_command(s, name):
     out, i = [], 0
     while True:
         k = s.find('\\' + name, i)
-        if k < 0 or s[k + len(name) + 1:k + len(name) + 2].isalpha():
-            out.append(s[i:] if k < 0 else s[i:k + 1])
+        if k < 0 or s[k + len(name) + 1 : k + len(name) + 2].isalpha():
+            out.append(s[i:] if k < 0 else s[i : k + 1])
             if k < 0:
                 break
             i = k + 1
@@ -1204,6 +1587,7 @@ def strip_command(s, name):
             _, j = group(s, j)
         i = j
     return ''.join(out)
+
 
 def compile_figures(root, figs):
     work = tempfile.mkdtemp(prefix='libro-fig-')
@@ -1221,15 +1605,28 @@ def compile_figures(root, figs):
     tex = os.path.join(root, name + '.tex')
     open(tex, 'w', encoding='utf-8').write(''.join(doc))
     try:
-        r = subprocess.run(['pdflatex', '-interaction=nonstopmode', '-halt-on-error', name + '.tex'], cwd=root, capture_output=True, text=True, timeout=900)
+        r = subprocess.run(
+            ['pdflatex', '-interaction=nonstopmode', '-halt-on-error', name + '.tex'],
+            cwd=root,
+            capture_output=True,
+            text=True,
+            timeout=900,
+        )
         if r.returncode != 0:
             print(r.stdout[-4000:])
             raise SystemExit('pdflatex non riuscito per le figure')
-        pages = int(re.search(r'Pages:\s+(\d+)', subprocess.run(['pdfinfo', name + '.pdf'], cwd=root, capture_output=True, text=True).stdout).group(1))
+        pages = int(
+            re.search(
+                r'Pages:\s+(\d+)',
+                subprocess.run(['pdfinfo', name + '.pdf'], cwd=root, capture_output=True, text=True).stdout,
+            ).group(1)
+        )
         if pages == len(figs) + 1:
             # preview emits a trailing empty page: accept it only if it really is empty.
             last = os.path.join(work, 'ultima.svg')
-            subprocess.run(['pdftocairo', '-svg', '-f', str(pages), '-l', str(pages), name + '.pdf', last], cwd=root, check=True)
+            subprocess.run(
+                ['pdftocairo', '-svg', '-f', str(pages), '-l', str(pages), name + '.pdf', last], cwd=root, check=True
+            )
             if '<path' in open(last, encoding='utf-8').read():
                 raise SystemExit('ultima pagina delle figure non vuota')
         elif pages != len(figs):
@@ -1246,6 +1643,7 @@ def compile_figures(root, figs):
             if os.path.exists(p):
                 os.remove(p)
         shutil.rmtree(work, ignore_errors=True)
+
 
 if __name__ == '__main__':
     main()

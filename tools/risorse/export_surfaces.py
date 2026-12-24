@@ -8,6 +8,7 @@ Every surface is evaluated, including bevel/solidify modifiers and curve tubes.
 No screenshot, rendered background, neural image or external texture is baked.
 Output coordinates are WebGL right-handed XYZ: Blender (x,y,z) -> (x,z,-y).
 """
+
 import argparse
 import hashlib
 import json
@@ -22,7 +23,7 @@ from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 
 ROOT = Path(__file__).resolve().parents[2]
-argv = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
+argv = sys.argv[sys.argv.index('--') + 1 :] if '--' in sys.argv else []
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--source-dir', type=Path, required=True)
 parser.add_argument('--output-dir', type=Path, default=ROOT / 'assets/scenes')
@@ -87,8 +88,16 @@ def material_values(obj, material):
         if emission > 0:
             color = tuple(p.inputs['Emission Color'].default_value)
     # Alpha remains opaque because these source surfaces use opaque BSDFs.
-    return [float(color[0]), float(color[1]), float(color[2]), 1.0,
-            metal, rough, emission, float(classify(obj, material, emission))]
+    return [
+        float(color[0]),
+        float(color[1]),
+        float(color[2]),
+        1.0,
+        metal,
+        rough,
+        emission,
+        float(classify(obj, material, emission)),
+    ]
 
 
 def included(obj):
@@ -133,7 +142,9 @@ def geometry_parts(obj, depsgraph):
         mesh.polygons.foreach_get('loop_total', loop_counts)
         mesh.polygons.foreach_get('material_index', mat_indices)
         corner_material = np.repeat(mat_indices, loop_counts)
-        values = np.asarray([material_values(obj, m) for m in mesh.materials] or [material_values(obj, None)], dtype='<f4')
+        values = np.asarray(
+            [material_values(obj, m) for m in mesh.materials] or [material_values(obj, None)], dtype='<f4'
+        )
         corner_material = np.minimum(corner_material, len(values) - 1)
         vertices = np.concatenate([position[loop_vertices], normals, uv, values[corner_material]], axis=1).astype('<f4')
         triangle_loops = np.empty(len(mesh.loop_triangles) * 3, np.int32)
@@ -170,20 +181,22 @@ def terrain_sampler(depsgraph):
         tree = BVHTree.FromPolygons(vertices, [list(p.vertices) for p in data.polygons])
     finally:
         evaluated.to_mesh_clear()
+
     def height(x, y):
         hit = tree.ray_cast(Vector((x, y, 100)), Vector((0, 0, -1)), 200)[0]
         assert hit is not None, f'Native terrain does not contain grid point {x},{y}'
         return float(hit.z)
+
     return height
 
 
 def station_metadata(biome, height):
     if biome == 'marea':
-        positions = [(-3, 1, .58), (3, -3, .58), (-9, -2, .58), (4, 5, .58)]
+        positions = [(-3, 1, 0.58), (3, -3, 0.58), (-9, -2, 0.58), (4, 5, 0.58)]
         label_heights = [8.3, 2.3, 2.3, 2.3]
         radii = [3.3, 2.4, 2.1, 2.6]
     elif biome == 'esodo':
-        positions = [(-3, 1, .79), (9, -1, height(9, -1)), (-11, -4, height(-11, -4))]
+        positions = [(-3, 1, 0.79), (9, -1, height(9, -1)), (-11, -4, height(-11, -4))]
         # Choose one native laboratory on the west/upper side of the city.
         platforms = [o for o in bpy.context.scene.objects if o.name.startswith('Basamento esagonale')]
         platform = min(platforms, key=lambda o: (o.location.x + 9) ** 2 + (o.location.y - 5) ** 2)
@@ -193,46 +206,86 @@ def station_metadata(biome, height):
     else:
         platforms = [o for o in bpy.context.scene.objects if o.name.startswith('Basamento esagonale')]
         desired = [(3, 1), (-3, -5), (-9, 1)]
-        positions = [(-3, 1, .4)]
+        positions = [(-3, 1, 0.4)]
         for x, y in desired:
             platform = min(platforms, key=lambda o: (o.location.x - x) ** 2 + (o.location.y - y) ** 2)
             positions.append(tuple(platform.location))
         label_heights = [8.0] + [p[2] + 1.7 for p in positions[1:]]
         radii = [4.3, 1.8, 1.8, 1.8]
-    return [{'index': i, 'position': webgl(p), 'labelPosition': webgl((p[0], p[1], label_heights[i])),
-             'radius': radii[i]} for i, p in enumerate(positions)]
+    return [
+        {'index': i, 'position': webgl(p), 'labelPosition': webgl((p[0], p[1], label_heights[i])), 'radius': radii[i]}
+        for i, p in enumerate(positions)
+    ]
 
 
 def biome_metadata(biome, depsgraph):
     height = terrain_sampler(depsgraph)
-    plants = [o for o in bpy.context.scene.objects if included(o) and any(o.name.startswith(p) for p in ['Flora a ventaglio', 'Coltura protetta', 'Organismo costiero'])]
+    plants = [
+        o
+        for o in bpy.context.scene.objects
+        if included(o)
+        and any(o.name.startswith(p) for p in ['Flora a ventaglio', 'Coltura protetta', 'Organismo costiero'])
+    ]
     plant_xy = [(float(o.location.x), float(o.location.y)) for o in plants]
     cells = []
     radius = 1.4
-    water_level = -.12 if biome == 'marea' else None
+    water_level = -0.12 if biome == 'marea' else None
     for row in range(25):
         for col in range(35):
-            x = -3 + (col - 17 + .5 * (row % 2)) * math.sqrt(3) * radius
+            x = -3 + (col - 17 + 0.5 * (row % 2)) * math.sqrt(3) * radius
             y = 1 + (row - 12) * 1.5 * radius
             ground = height(x, y)
             wet = water_level is not None and ground < water_level
             visible = water_level if wet else ground
-            vegetation = min(1.0, sum((px - x) ** 2 + (py - y) ** 2 < radius ** 2 for px, py in plant_xy) / 3)
-            cells.append({'col': col, 'row': row, 'x': round(x, 6), 'y': round(visible, 6), 'z': round(-y, 6),
-                          'groundY': round(ground, 6), 'wet': bool(wet), 'veg': vegetation})
+            vegetation = min(1.0, sum((px - x) ** 2 + (py - y) ** 2 < radius**2 for px, py in plant_xy) / 3)
+            cells.append(
+                {
+                    'col': col,
+                    'row': row,
+                    'x': round(x, 6),
+                    'y': round(visible, 6),
+                    'z': round(-y, 6),
+                    'groundY': round(ground, 6),
+                    'wet': bool(wet),
+                    'veg': vegetation,
+                }
+            )
     light = bpy.data.objects.get('Sole remoto')
     toward = light.matrix_world.to_3x3() @ Vector((0, 0, 1))
-    fog = {'color': [.33, .40, .37] if biome != 'esodo' else [.57, .37, .20], 'density': .006, 'volumes': []}
+    fog = {'color': [0.33, 0.40, 0.37] if biome != 'esodo' else [0.57, 0.37, 0.20], 'density': 0.006, 'volumes': []}
     for obj in bpy.context.scene.objects:
         if obj.name.startswith('Banca di miasma'):
-            fog['volumes'].append({'center': webgl(obj.location), 'scale': [float(obj.scale.x), float(obj.scale.z), float(obj.scale.y)],
-                                  'color': [.24, .43, .23], 'density': .055, 'anisotropy': .25})
-    return {'stations': station_metadata(biome, height),
-            'grid': {'cols': 35, 'rows': 25, 'radius': radius, 'cells': cells},
-            'vegetationCount': len(plants), 'vegetationInstances': {'plants': len(plants), 'parts': sum(1 for o in bpy.context.scene.objects if included(o) and any(o.name.startswith(p) for p in ['Flora a ventaglio', 'Stelo', 'Spora luminosa', 'Coltura protetta', 'Organismo costiero']))},
-            'waterCount': sum(c['wet'] for c in cells), 'waterLevel': water_level,
-            'light': {'direction': webgl(toward), 'color': list(light.data.color), 'intensity': float(light.data.energy)},
-            'fog': fog, 'camera': {'eye': [26, 28, 38], 'target': [0, 1.8, -2], 'orthoScale': 49}}
+            fog['volumes'].append(
+                {
+                    'center': webgl(obj.location),
+                    'scale': [float(obj.scale.x), float(obj.scale.z), float(obj.scale.y)],
+                    'color': [0.24, 0.43, 0.23],
+                    'density': 0.055,
+                    'anisotropy': 0.25,
+                }
+            )
+    return {
+        'stations': station_metadata(biome, height),
+        'grid': {'cols': 35, 'rows': 25, 'radius': radius, 'cells': cells},
+        'vegetationCount': len(plants),
+        'vegetationInstances': {
+            'plants': len(plants),
+            'parts': sum(
+                1
+                for o in bpy.context.scene.objects
+                if included(o)
+                and any(
+                    o.name.startswith(p)
+                    for p in ['Flora a ventaglio', 'Stelo', 'Spora luminosa', 'Coltura protetta', 'Organismo costiero']
+                )
+            ),
+        },
+        'waterCount': sum(c['wet'] for c in cells),
+        'waterLevel': water_level,
+        'light': {'direction': webgl(toward), 'color': list(light.data.color), 'intensity': float(light.data.energy)},
+        'fog': fog,
+        'camera': {'eye': [26, 28, 38], 'target': [0, 1.8, -2], 'orthoScale': 49},
+    }
 
 
 def write_chunk(biome, kind, part_index, parts):
@@ -246,20 +299,33 @@ def write_chunk(biome, kind, part_index, parts):
     assert vertices.shape[1] == 16 and np.isfinite(vertices).all()
     assert indices.size % 3 == 0 and indices.max() < len(vertices)
     lengths = np.linalg.norm(vertices[:, 3:6], axis=1)
-    assert np.max(np.abs(lengths - 1)) < .001, 'Invalid normals'
+    assert np.max(np.abs(lengths - 1)) < 0.001, 'Invalid normals'
     name = f'{KIND_NAMES[kind]}-{part_index}'
     vpath, ipath = OUT / biome / f'{name}.f32', OUT / biome / f'{name}.u32'
-    vpath.write_bytes(vertices.tobytes()); ipath.write_bytes(indices.tobytes())
+    vpath.write_bytes(vertices.tobytes())
+    ipath.write_bytes(indices.tobytes())
+
     def relative(path):
         try:
             return str(path.relative_to(ROOT))
         except ValueError:
             return 'assets/scenes/' + str(path.relative_to(OUT))
-    return {'id': biome + '-' + name, 'vertices': relative(vpath), 'indices': relative(ipath),
-            'vertexCount': len(vertices), 'indexCount': len(indices), 'stride': 16, 'kind': kind,
-            'bounds': {'min': vertices[:, :3].min(axis=0).tolist(), 'max': vertices[:, :3].max(axis=0).tolist()},
-            'bytes': int(vertices.nbytes + indices.nbytes),
-            'sha256': {'vertices': hashlib.sha256(vpath.read_bytes()).hexdigest(), 'indices': hashlib.sha256(ipath.read_bytes()).hexdigest()}}
+
+    return {
+        'id': biome + '-' + name,
+        'vertices': relative(vpath),
+        'indices': relative(ipath),
+        'vertexCount': len(vertices),
+        'indexCount': len(indices),
+        'stride': 16,
+        'kind': kind,
+        'bounds': {'min': vertices[:, :3].min(axis=0).tolist(), 'max': vertices[:, :3].max(axis=0).tolist()},
+        'bytes': int(vertices.nbytes + indices.nbytes),
+        'sha256': {
+            'vertices': hashlib.sha256(vpath.read_bytes()).hexdigest(),
+            'indices': hashlib.sha256(ipath.read_bytes()).hexdigest(),
+        },
+    }
 
 
 def export_biome(biome):
@@ -290,7 +356,8 @@ def export_biome(biome):
                 result['meshes'].append(write_chunk(biome, kind, part_index, current))
                 current, count, part_index = [], 0, part_index + 1
             assert len(vertex) <= MAX_VERTICES, 'Single object needs further split'
-            current.append((vertex, index)); count += len(vertex)
+            current.append((vertex, index))
+            count += len(vertex)
         if current:
             result['meshes'].append(write_chunk(biome, kind, part_index, current))
     result['objectCount'] = object_count
@@ -302,17 +369,58 @@ def export_biome(biome):
     result['sourceSHA256'] = hashlib.sha256(path.read_bytes()).hexdigest()
     assert len(result['grid']['cells']) == 875 and len(result['stations']) == 4
     (folder / 'manifest.json').write_text(json.dumps(result, ensure_ascii=False, separators=(',', ':')))
-    print(json.dumps({'biome': biome, 'objects': object_count, 'meshes': len(result['meshes']), 'vertices': result['vertexCount'], 'triangles': result['triangleCount'], 'bytes': result['bytes'], 'plants': result['vegetationCount'], 'waterCells': result['waterCount']}), flush=True)
+    print(
+        json.dumps(
+            {
+                'biome': biome,
+                'objects': object_count,
+                'meshes': len(result['meshes']),
+                'vertices': result['vertexCount'],
+                'triangles': result['triangleCount'],
+                'bytes': result['bytes'],
+                'plants': result['vegetationCount'],
+                'waterCells': result['waterCount'],
+            }
+        ),
+        flush=True,
+    )
     return result
 
 
 manifest_path = OUT / 'manifest.json'
-manifest = json.loads(manifest_path.read_text()) if manifest_path.exists() else {
-    'version': 1,
-    'format': {'vertices': 'little-endian float32', 'indices': 'little-endian uint32', 'stride': 16,
-               'layout': ['x', 'y', 'z', 'nx', 'ny', 'nz', 'u', 'v', 'r', 'g', 'b', 'a', 'metallic', 'roughness', 'emission', 'kind'],
-               'colorSpace': 'linear', 'coordinates': 'world-space WebGL XYZ; Blender (x,y,z) -> (x,z,-y)'},
-    'biomes': {}}
+manifest = (
+    json.loads(manifest_path.read_text())
+    if manifest_path.exists()
+    else {
+        'version': 1,
+        'format': {
+            'vertices': 'little-endian float32',
+            'indices': 'little-endian uint32',
+            'stride': 16,
+            'layout': [
+                'x',
+                'y',
+                'z',
+                'nx',
+                'ny',
+                'nz',
+                'u',
+                'v',
+                'r',
+                'g',
+                'b',
+                'a',
+                'metallic',
+                'roughness',
+                'emission',
+                'kind',
+            ],
+            'colorSpace': 'linear',
+            'coordinates': 'world-space WebGL XYZ; Blender (x,y,z) -> (x,z,-y)',
+        },
+        'biomes': {},
+    }
+)
 for biome in args.biomes:
     manifest['biomes'][biome] = export_biome(biome)
 manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, separators=(',', ':')))
