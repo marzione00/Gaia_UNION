@@ -4,7 +4,7 @@ import vm from 'node:vm';
 import { resolve } from 'node:path';
 import { fixture, bundle, root } from './course-fixture.mjs';
 import { color } from '../src/renderer.js';
-import { C } from '../src/ui/toolkit.js';
+import { palette } from '../src/ui/toolkit.js';
 import { vsMesh, fsMesh } from '../src/scene/shaders.js';
 import { descriptor, trend } from '../src/models/curriculum.js';
 import {
@@ -87,7 +87,7 @@ for (const cfg of configs) {
         completeCourse(E.definition, E.record, E.reflection);
     }
     E.draw3D(state);
-    vm.runInNewContext('(' + commonText + ')', { R, U, S: state, nav, C, color })();
+    vm.runInNewContext('(' + commonText + ')', { R, U, S: state, nav, C: palette, color })();
     E.drawUI(U, state);
     const buttons = U.buttons.map(({ id, label, x, y, w, h, disabled }) => ({ id, label, x, y, w, h, disabled }));
     const meshes = Object.fromEntries([...R.meshes].map(([id, m]) => [id, { v: [...m.v], i: [...m.i] }]));

@@ -3,7 +3,7 @@ import { fittedRows } from '../../education/course-ui.js';
 import { explorerMode } from '../../navigation/instruments.js';
 import { color } from '../../renderer.js';
 import { areaOf, UNIT_COUNT } from '../../scene/systems.js';
-import { C, T } from '../../ui/toolkit.js';
+import { palette, theme } from '../../ui/toolkit.js';
 import {
     diagnosis,
     OUTCOMES,
@@ -44,15 +44,15 @@ function gaiaDiagnoses() {
 }
 
 const OUTCOME_COLOR = {
-    confermata: C.lime,
-    'nessuna-vita': C.lime,
-    superficie: C.amber,
-    'falso-negativo': C.red,
-    'falso-positivo': C.red,
-    'da-verificare': C.muted
+    confermata: palette.lime,
+    'nessuna-vita': palette.lime,
+    superficie: palette.amber,
+    'falso-negativo': palette.red,
+    'falso-positivo': palette.red,
+    'da-verificare': palette.muted
 };
 
-const VERDICT_COLOR = { probabile: C.lime, incerta: C.amber, assente: C.dim };
+const VERDICT_COLOR = { probabile: palette.lime, incerta: palette.amber, assente: palette.dim };
 
 /** Outcomes counted in the summary of the diagnosis. */
 const OUTCOME_COUNTS = {
@@ -97,14 +97,14 @@ function gaiaBlocks(tab, list, x, ww, mobile) {
         tx = x + 16,
         tw = ww - 32;
     const lines = (t, w = tw) => fittedRows(renderer, [t], w, 'micro').filter(Boolean);
-    const para = (t, c = C.muted, at = tx, w = tw, gap = 10) => {
+    const para = (t, c = palette.muted, at = tx, w = tw, gap = 10) => {
         const rows = lines(t, w);
         rows.forEach((r, k) =>
             blocks.push({ h: line + (k === rows.length - 1 ? gap : 0), draw: y => ui.text(r, at, y, 'micro', c) })
         );
     };
     if (tab === 'mondi') {
-        para(GAIA_INTRO, C.pale);
+        para(GAIA_INTRO, palette.pale);
         const nameW = mobile ? 0 : 230,
             barX = tx + nameW + (mobile ? 0 : 14),
             valueW = 110,
@@ -113,7 +113,7 @@ function gaiaBlocks(tab, list, x, ww, mobile) {
             hi = 4;
         para(
             'Scala logaritmica da 0,0001 a 10.000 J/mol: ogni tacca è un fattore 10.',
-            C.dim,
+            palette.dim,
             mobile ? tx : barX,
             mobile ? tw : tw - nameW - 14,
             6
@@ -124,23 +124,23 @@ function gaiaBlocks(tab, list, x, ww, mobile) {
                 h: top + 22,
                 keep: true,
                 draw: y => {
-                    ui.text(r.name, tx, y + 2, mobile ? 'micro' : 'mini', r.life ? C.lime : C.pale);
+                    ui.text(r.name, tx, y + 2, mobile ? 'micro' : 'mini', r.life ? palette.lime : palette.pale);
                     const by = y + top + 4,
                         frac = (Math.log10(r.phi) - lo) / (hi - lo);
-                    renderer.rect(barX, by, barW, 10, color(T.line, 0.9));
+                    renderer.rect(barX, by, barW, 10, color(theme.line, 0.9));
                     for (let k = 1; k < hi - lo; k++)
-                        renderer.rect(barX + (barW * k) / (hi - lo), by - 2, 1, 14, color(T.hover, 1));
-                    renderer.rect(barX, by, Math.max(3, barW * frac), 10, r.life ? C.lime : C.cyan);
-                    ui.text(jmol(r.phi), x + ww - 16, y + top + 1, 'micro', C.pale, { align: 'right' });
+                        renderer.rect(barX + (barW * k) / (hi - lo), by - 2, 1, 14, color(theme.hover, 1));
+                    renderer.rect(barX, by, Math.max(3, barW * frac), 10, r.life ? palette.lime : palette.cyan);
+                    ui.text(jmol(r.phi), x + ww - 16, y + top + 1, 'micro', palette.pale, { align: 'right' });
                 }
             });
-            para('Causa: ' + r.cause + '.', C.muted, mobile ? tx : barX, mobile ? tw : tw - nameW - 14, 12);
+            para('Causa: ' + r.cause + '.', palette.muted, mobile ? tx : barX, mobile ? tw : tw - nameW - 14, 12);
         }
         para(GAIA_WORLDS_NOTE);
     } else if (tab === 'firme') {
         para(
             'Cinque firme atmosferiche, ognuna con il criterio pubblicato che la interpreta. Il verdetto viene dalla sola atmosfera; la discesa in superficie dice se era giusto.',
-            C.pale
+            palette.pale
         );
         for (const [id, sg] of Object.entries(SIGNATURES)) {
             const n = list.filter(d => d.signature === id).length;
@@ -148,7 +148,7 @@ function gaiaBlocks(tab, list, x, ww, mobile) {
                 h: 24,
                 keep: true,
                 draw: y => {
-                    ui.text(sg.name, tx, y, 'mini', C.pale);
+                    ui.text(sg.name, tx, y, 'mini', palette.pale);
                     ui.text(
                         VERDICTS[sg.verdict].toUpperCase(),
                         x + ww - 16,
@@ -161,8 +161,8 @@ function gaiaBlocks(tab, list, x, ww, mobile) {
                     );
                 }
             });
-            para(capital(sg.gases) + '. ' + sg.reading, C.muted, tx, tw, 0);
-            para('Fonte: ' + sg.source + '. Pianeti analizzati con questa firma: ' + n + '.', C.dim, tx, tw, 14);
+            para(capital(sg.gases) + '. ' + sg.reading, palette.muted, tx, tw, 0);
+            para('Fonte: ' + sg.source + '. Pianeti analizzati con questa firma: ' + n + '.', palette.dim, tx, tw, 14);
         }
     } else if (tab === 'sintesi') {
         // The three worlds of synthesis; the world shown is recorded as visited (gaiaUI).
@@ -171,7 +171,7 @@ function gaiaBlocks(tab, list, x, ww, mobile) {
             bw = Math.min(200, (tw - 16) / 3);
         para(
             `Tre mondi di sintesi, dove il modello fisico del sito e la diagnosi di Lovelock si incontrano. Visitati: ${visited.length} di ${SYNTHESIS_WORLDS.length}.`,
-            C.pale
+            palette.pale
         );
         blocks.push({
             h: 48,
@@ -188,14 +188,18 @@ function gaiaBlocks(tab, list, x, ww, mobile) {
                             state.gaiaWorld = v.id;
                             state.gaiaPage = 0;
                         },
-                        { active: chosen.id === v.id, small: mobile }
+                        { active: chosen.id === v.id, aria: 'Visita ' + v.name }
                     );
-                    ui.buttons.at(-1).label = 'Visita ' + v.name;
                 })
         });
-        blocks.push({ h: 26, keep: true, draw: y => ui.text(chosen.name + ' · ' + chosen.era, tx, y, 'mini', C.lime) });
-        for (const [label, value] of chosen.rows) para(label + ': ' + value + '.', C.muted, tx, tw, 2);
-        const heading = t => blocks.push({ h: 30, keep: true, draw: y => ui.text(t, tx, y + 8, 'micro', C.pale) });
+        blocks.push({
+            h: 26,
+            keep: true,
+            draw: y => ui.text(chosen.name + ' · ' + chosen.era, tx, y, 'mini', palette.lime)
+        });
+        for (const [label, value] of chosen.rows) para(label + ': ' + value + '.', palette.muted, tx, tw, 2);
+        const heading = t =>
+            blocks.push({ h: 30, keep: true, draw: y => ui.text(t, tx, y + 8, 'micro', palette.pale) });
         heading('IL MODELLO DEL SITO');
         para(modelText(chosen.id));
         heading('LA LETTURA DI LOVELOCK');
@@ -208,17 +212,16 @@ function gaiaBlocks(tab, list, x, ww, mobile) {
             blocks.push({
                 h: Math.max(rows.length * 18, 32) + 8,
                 draw: y => {
-                    rows.forEach((row, i) => ui.text(row, tx, y + i * 18, 'micro', C.muted));
+                    rows.forEach((row, i) => ui.text(row, tx, y + i * 18, 'micro', palette.muted));
                     ui.button('gaia-chapter-' + id, 'LIBRO', x + ww - 16 - 92, y - 4, 92, 32, () => openChapter(id), {
-                        small: true
+                        aria: 'Leggi il capitolo «' + m.title + '»'
                     });
-                    ui.buttons.at(-1).label = 'Leggi il capitolo «' + m.title + '»';
                 }
             });
         }
-        para('Fonti: ' + chosen.source + '.', C.dim);
+        para('Fonti: ' + chosen.source + '.', palette.dim);
     } else {
-        para(gaiaSummary(list), C.pale);
+        para(gaiaSummary(list), palette.pale);
         for (const d of list) {
             const verdictW = mobile ? 0 : 200,
                 head = lines(d.title + ' · ' + d.area, tw - verdictW),
@@ -227,7 +230,7 @@ function gaiaBlocks(tab, list, x, ww, mobile) {
             blocks.push({
                 h: (head.length + text.length + (mobile ? 1 : 0)) * line + 10,
                 draw: y => {
-                    head.forEach((r, k) => ui.text(r, tx, y + k * line, 'micro', C.pale));
+                    head.forEach((r, k) => ui.text(r, tx, y + k * line, 'micro', palette.pale));
                     let yy = y + head.length * line;
                     if (mobile) {
                         ui.text(VERDICTS[d.verdict], tx, yy, 'micro', VERDICT_COLOR[d.verdict]);
@@ -282,9 +285,7 @@ export function gaiaUI() {
         (tab, x, ww, mobile) => gaiaBlocks(tab, list, x, ww, mobile)
     );
     const bw = mobile ? (w - 48) / 2 : 220;
-    ui.button('gaia-ship', mobile ? 'NAVE' : 'TORNA ALLA NAVE', mobile ? 18 : 35, h - 88, bw, 39, () => route('ship'), {
-        small: mobile
-    });
+    ui.button('gaia-ship', mobile ? 'NAVE' : 'TORNA ALLA NAVE', mobile ? 18 : 35, h - 88, bw, 39, () => route('ship'));
     ui.button(
         'gaia-journal',
         mobile ? 'DIARIO' : 'DIARIO DI ESPLORAZIONE',
@@ -296,8 +297,7 @@ export function gaiaUI() {
             state.journalTab = 'explore';
             state.scroll = 0;
             route('journal');
-        },
-        { small: mobile }
+        }
     );
 }
 

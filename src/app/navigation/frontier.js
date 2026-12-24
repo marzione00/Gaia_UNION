@@ -1,6 +1,6 @@
 /** The frontier: the cluster of galaxies, its 3D scene and the page of lessons and laboratories, loaded on the first visit. */
 import { creaAmmasso } from '../../frontiera/ammasso.js';
-import { C } from '../../ui/toolkit.js';
+import { palette } from '../../ui/toolkit.js';
 import { atlas, catalogue, connect, frontiera, renderer, scenaFrontiera, ui } from '../core/context.js';
 import { input } from '../core/input.js';
 import { barHeight } from '../core/layout.js';
@@ -142,7 +142,9 @@ export function drawFrontiera() {
 
 export function frontieraUI() {
     if (!frontiera)
-        ui.text('Rotta verso la frontiera…', renderer.w / 2, renderer.h - 84, 'body', C.pale, { align: 'center' });
+        ui.text('Rotta verso la frontiera…', renderer.w / 2, renderer.h - 84, 'body', palette.pale, {
+            align: 'center'
+        });
     if (!mappaFrontiera()) return;
     scenaFrontiera.scritte(ui, {
         vai: vaiGalassia,

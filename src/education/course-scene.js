@@ -1,7 +1,7 @@
 import { mul, perspective, lookAt, transform, sphereMesh, project, clamp } from '../renderer.js';
 import { descriptor, samples, value, parameterKey } from '../models/curriculum.js';
 import { tubePath, mergeMeshes } from './geometry.js';
-import { C, T, fmtNum, SUP } from '../ui/toolkit.js';
+import { palette, theme, fmtNum, SUP } from '../ui/toolkit.js';
 export function formatNumber(x) {
     return fmtNum(x, 4);
 }
@@ -404,22 +404,28 @@ export class CourseScene {
         };
         try {
             if (mode === 'schema') {
-                draw('schematic', transform(), C.cyan);
+                draw('schematic', transform(), palette.cyan);
                 for (const [i, pt] of this.schematic.points.entries())
                     draw(
                         'point',
                         transform(...pt.p, pt.r),
-                        pt.role === 'terminal' ? C.amber : pt.role === 'center' ? C.cyan : i % 2 ? C.amber : C.cyan,
+                        pt.role === 'terminal'
+                            ? palette.amber
+                            : pt.role === 'center'
+                              ? palette.cyan
+                              : i % 2
+                                ? palette.amber
+                                : palette.cyan,
                         0.18
                     );
             } else {
                 draw('grid', transform(), [0.1, 0.25, 0.3, 1], 0.1);
                 draw('axes', transform(), [0.45, 0.6, 0.7, 1]);
-                if (A) draw('comparison', transform(0, 0, -0.05), C.amber);
-                draw('current', transform(), C.cyan);
-                draw('dots', transform(), C.cyan);
+                if (A) draw('comparison', transform(0, 0, -0.05), palette.amber);
+                draw('current', transform(), palette.cyan);
+                draw('dots', transform(), palette.cyan);
                 const y = value(id, x, p);
-                if (y !== null) draw('point', transform(...this.graph.pos(x, y, 0.12), 0.11), C.pale, 0.5);
+                if (y !== null) draw('point', transform(...this.graph.pos(x, y, 0.12), 0.11), palette.pale, 0.5);
                 const m = descriptor(id),
                     g = this.graph,
                     k = 10 ** g.yScale;
@@ -465,7 +471,7 @@ export class CourseScene {
             this.labels.push({ text, x, y, align });
     }
     drawLabels(U) {
-        for (const p of this.labels) U.text(p.text, p.x, p.y, 'micro', C.muted, { align: p.align || 'center' });
+        for (const p of this.labels) U.text(p.text, p.x, p.y, 'micro', palette.muted, { align: p.align || 'center' });
     }
     contains(x, y) {
         const r = this.rect;

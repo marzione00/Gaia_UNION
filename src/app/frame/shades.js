@@ -1,6 +1,6 @@
 /** The veils that keep text readable over the 3D scene. */
 import { color } from '../../renderer.js';
-import { T } from '../../ui/toolkit.js';
+import { theme } from '../../ui/toolkit.js';
 import { education, pilotEducation, renderer } from '../core/context.js';
 import { state } from '../core/state.js';
 
@@ -18,7 +18,7 @@ export function scrim() {
                 : state.scene === 'pilot'
                   ? pilotEducation.scene?.rect
                   : null,
-        c = color(T.scrim, 0.9),
+        c = color(theme.scrim, 0.9),
         w = renderer.w,
         h = renderer.h;
     if (!hole) {
@@ -34,7 +34,7 @@ export function scrim() {
 // Desktop surfaces can have pale skies: a soft corner shade keeps the title readable.
 export function titleShade(x1 = 760, y0 = 82, y1 = 262) {
     if (renderer.w >= 850)
-        renderer.shadeRect(0, y0, x1, y1 - y0, color(T.bg, 0.64), (u, v) => (1 - v ** 3) * (1 - u ** 3), 10);
+        renderer.shadeRect(0, y0, x1, y1 - y0, color(theme.bg, 0.64), (u, v) => (1 - v ** 3) * (1 - u ** 3), 10);
 }
 
 /** Dark band fading downwards behind the screen title on phones, where it overlaps the 3D scene. */
@@ -47,5 +47,5 @@ export function titleFade(y0 = 90, y1 = 290) {
         i < n;
         i++
     )
-        renderer.rect(0, at(i), renderer.w, at(i + 1) - at(i), color(T.bg, 0.88 * (1 - (i / n) ** 2)));
+        renderer.rect(0, at(i), renderer.w, at(i + 1) - at(i), color(theme.bg, 0.88 * (1 - (i / n) ** 2)));
 }

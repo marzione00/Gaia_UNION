@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { GPU } from '../src/renderer.js';
-import { UI, C } from '../src/ui/toolkit.js';
+import { UI, palette } from '../src/ui/toolkit.js';
 import { CourseUI } from '../src/education/course-ui.js';
 import { fresh } from '../src/store.js';
 export const root = fileURLToPath(new URL('../', import.meta.url));
@@ -44,7 +44,7 @@ export function fixture(w = 1600, h = 1000, { capture = false, id = 'math-c08' }
         if (capture) R.calls.push({ id, vp: [...vp], model: [...model], options, viewport: [...R.viewport] });
     };
     if (!capture) for (const method of ['rect', 'line', 'roundRect', 'hexagon', 'quad']) R[method] = () => {};
-    R.text = (t, x, y, style = 'body', color = C.pale, options = {}) => {
+    R.text = (t, x, y, style = 'body', color = palette.pale, options = {}) => {
         const text = String(t),
             width = R.textWidth(text, style, options.track || 0),
             left = options.align === 'right' ? x - width : options.align === 'center' ? x - width / 2 : x;

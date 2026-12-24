@@ -1,7 +1,7 @@
 /** The three expeditions of a planet and their progress. */
 import { expeditionProgress } from '../../../navigation/expeditions.js';
 import { color } from '../../../renderer.js';
-import { C, T } from '../../../ui/toolkit.js';
+import { palette, theme } from '../../../ui/toolkit.js';
 import { book, catalogue, expeditionLists, renderer, ui } from '../../core/context.js';
 import { capital } from '../../core/numbers.js';
 import { state, store } from '../../core/state.js';
@@ -77,22 +77,31 @@ export function expeditionsPanel(m, mobile) {
         () => {
             state.expeditionsFor = null;
         },
-        { small: true }
+        { aria: 'Chiudi le spedizioni e torna alla scheda dell’unità' }
     );
-    ui.buttons.at(-1).label = 'Chiudi le spedizioni e torna alla scheda dell’unità';
-    if (intro) ui.wrap(intro, px + 18, py + 48, pw - 36, C.muted, line, 8, 'micro');
+    if (intro) ui.wrap(intro, px + 18, py + 48, pw - 36, palette.muted, line, 8, 'micro');
     list.forEach((x, k) => {
         const y = py + 56 + introRows * line + 8 + k * (ch + gap),
             on = x.done,
-            color2 = on ? C.lime : x.kind === 'attesa' ? C.dim : C.pale;
-        renderer.roundRect(px + 12, y, pw - 24, ch, 10, color(T.raised, 0.55), on ? C.lime : color(T.line, 1));
+            color2 = on ? palette.lime : x.kind === 'attesa' ? palette.dim : palette.pale;
+        renderer.roundRect(
+            px + 12,
+            y,
+            pw - 24,
+            ch,
+            10,
+            color(theme.raised, 0.55),
+            on ? palette.lime : color(theme.line, 1)
+        );
         ui.text(x.name, px + 26, y + 12, 'mini', color2);
-        ui.text(expeditionStatus(x), px + pw - 26, y + 13, 'micro', on ? C.lime : C.muted, { align: 'right' });
-        ui.text(capital(EXPEDITION_HOW[x.kind](x)), px + 26, y + 36, 'micro', C.muted);
+        ui.text(expeditionStatus(x), px + pw - 26, y + 13, 'micro', on ? palette.lime : palette.muted, {
+            align: 'right'
+        });
+        ui.text(capital(EXPEDITION_HOW[x.kind](x)), px + 26, y + 36, 'micro', palette.muted);
         const bar = pw - 24 - 28 - (x.kind === 'attesa' ? 0 : 124),
             frac = x.total ? x.solved / x.total : 0;
-        if (x.kind !== 'attesa') renderer.rect(px + 26, y + 66, bar, 8, color(T.line, 0.9));
-        if (frac) renderer.rect(px + 26, y + 66, bar * frac, 8, on ? C.lime : tint);
+        if (x.kind !== 'attesa') renderer.rect(px + 26, y + 66, bar, 8, color(theme.line, 0.9));
+        if (frac) renderer.rect(px + 26, y + 66, bar * frac, 8, on ? palette.lime : tint);
         if (x.kind === 'libro') {
             ui.button(
                 'expedition-' + x.level,
@@ -102,15 +111,13 @@ export function expeditionsPanel(m, mobile) {
                 106,
                 32,
                 () => openChapter(m.id, x.next || expeditionLists[m.id][x.level][0]),
-                { small: true }
+                { aria: 'Apri nel libro gli ' + x.levelName + ' della ' + x.name.toLowerCase() }
             );
-            ui.buttons.at(-1).label = 'Apri nel libro gli ' + x.levelName + ' della ' + x.name.toLowerCase();
         }
         if (x.kind === 'percorso') {
             ui.button('expedition-' + x.level, 'DOMANDE', px + pw - 132, y + 52, 106, 32, () => openCourse(m.id, 4), {
-                small: true
+                aria: 'Apri le domande del percorso guidato'
             });
-            ui.buttons.at(-1).label = 'Apri le domande del percorso guidato';
         }
     });
 }

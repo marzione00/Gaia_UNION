@@ -63,7 +63,7 @@ export function labUI() {
                 computeLab();
                 updateHash();
             },
-            { active: state.lab === id, small: true }
+            { active: state.lab === id }
         );
         if (id === 'frontiera')
             ui.buttons.at(-1).label =
@@ -71,20 +71,11 @@ export function labUI() {
         labX += lw + 7;
     });
     if (mobile)
-        ui.button(
-            'more-labs',
-            'Altri ▸',
-            w - 79,
-            y,
-            59,
-            33,
-            () => {
-                state.lab = tabs[group ? 0 : 4];
-                state.labCompare = null;
-                computeLab();
-            },
-            { small: true }
-        );
+        ui.button('more-labs', 'Altri ▸', w - 79, y, 59, 33, () => {
+            state.lab = tabs[group ? 0 : 4];
+            state.labCompare = null;
+            computeLab();
+        });
     if (state.lab === 'daisyworld') daisyUI();
     else mathLabUI();
     labControlsFooter();

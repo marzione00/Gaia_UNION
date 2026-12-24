@@ -1,7 +1,7 @@
 /** The quiz of the unit on functions. */
 import { clamp, color } from '../../renderer.js';
 import { grade } from '../../store.js';
-import { C } from '../../ui/toolkit.js';
+import { palette } from '../../ui/toolkit.js';
 import { questions, renderer, ui } from '../core/context.js';
 import { say } from '../core/messages.js';
 import { state, store } from '../core/state.js';
@@ -36,7 +36,7 @@ export function quizUI() {
         y = 243,
         ww = mobile ? w - 28 : Math.min(950, w - x - 50),
         hh = h - y - 167;
-    ui.panel(x, y, ww, hh, C.cyan, 0.87);
+    ui.panel(x, y, ww, hh, palette.cyan, 0.87);
     const shownSolution = state.quizSolution && (state.quizMode === 'training' ? answer?.checked : state.examSubmitted);
     documentView(q.id + (shownSolution ? '-solution' : '-question'), { x: x + 8, y: y + 8, w: ww - 24, h: hh - 16 });
     if (!shownSolution) {
@@ -55,7 +55,7 @@ export function quizUI() {
                 bottom - top,
                 7,
                 color('#50afa0', selectedAnswer ? 0.11 : 0),
-                selectedAnswer ? C.lime : null,
+                selectedAnswer ? palette.lime : null,
                 3
             );
             ui.buttons.push({
@@ -188,47 +188,29 @@ export function quizUI() {
             },
             { active: state.quizMode === 'exam' }
         );
-        ui.button(
-            'review-errors',
-            'RIPASSA GLI ERRORI',
-            31,
-            386,
-            212,
-            38,
-            () => {
-                state.quizFilter = questions
-                    .filter(v => store.data.quiz[v.id]?.checked && store.data.quiz[v.id].answer !== v.correctOptionId)
-                    .map(v => v.id);
-                state.quizMode = 'training';
-                state.quizIndex = 0;
-                state.scroll = 0;
-                state.quizSolution = false;
-            },
-            { small: true }
-        );
-        ui.button(
-            'all-questions',
-            'TUTTI I QUESITI',
-            31,
-            435,
-            212,
-            38,
-            () => {
-                state.quizFilter = null;
-                state.quizIndex = 0;
-                state.scroll = 0;
-                state.quizSolution = false;
-            },
-            { small: true }
-        );
+        ui.button('review-errors', 'RIPASSA GLI ERRORI', 31, 386, 212, 38, () => {
+            state.quizFilter = questions
+                .filter(v => store.data.quiz[v.id]?.checked && store.data.quiz[v.id].answer !== v.correctOptionId)
+                .map(v => v.id);
+            state.quizMode = 'training';
+            state.quizIndex = 0;
+            state.scroll = 0;
+            state.quizSolution = false;
+        });
+        ui.button('all-questions', 'TUTTI I QUESITI', 31, 435, 212, 38, () => {
+            state.quizFilter = null;
+            state.quizIndex = 0;
+            state.scroll = 0;
+            state.quizSolution = false;
+        });
         let graded = state.quizMode === 'exam' ? state.examSubmitted : null;
         const g = grade(questions, answers);
-        ui.tag('RISULTATI', 34, 506, C.muted);
+        ui.tag('RISULTATI', 34, 506, palette.muted);
         if (state.quizMode === 'training' || graded) {
-            ui.text(g.correct + ' corrette', 34, 540, 'sub', C.lime);
-            ui.text(g.wrong + ' errate', 34, 576, 'body', C.red);
-            ui.text(g.unanswered + ' non risposte', 34, 608, 'body', C.muted);
-        } else ui.text(40 - g.unanswered + ' / 40 risposte', 34, 540, 'body', C.pale);
+            ui.text(g.correct + ' corrette', 34, 540, 'sub', palette.lime);
+            ui.text(g.wrong + ' errate', 34, 576, 'body', palette.red);
+            ui.text(g.unanswered + ' non risposte', 34, 608, 'body', palette.muted);
+        } else ui.text(40 - g.unanswered + ' / 40 risposte', 34, 540, 'body', palette.pale);
         ui.button('quiz-source', 'FONTE ORIGINALE', 31, 670, 212, 37, () => openPDF(q.source.pdfPage));
     }
     if (mobile) {
@@ -245,7 +227,7 @@ export function quizUI() {
                 state.quizSolution = false;
                 state.scroll = 0;
             },
-            { active: state.quizMode === 'training', small: true }
+            { active: state.quizMode === 'training' }
         );
         ui.button(
             'mode-exam',
@@ -263,34 +245,31 @@ export function quizUI() {
                 state.quizSolution = false;
                 state.scroll = 0;
             },
-            { active: state.quizMode === 'exam', small: true }
+            { active: state.quizMode === 'exam' }
         );
-        ui.button(
-            'review-errors',
-            'ERRORI',
-            30 + mw * 2,
-            h - 68,
-            mw,
-            26,
-            () => {
-                state.quizFilter = questions
-                    .filter(v => store.data.quiz[v.id]?.checked && store.data.quiz[v.id].answer !== v.correctOptionId)
-                    .map(v => v.id);
-                state.quizMode = 'training';
-                state.quizIndex = 0;
-                state.scroll = 0;
-                state.quizSolution = false;
-            },
-            { small: true }
-        );
+        ui.button('review-errors', 'ERRORI', 30 + mw * 2, h - 68, mw, 26, () => {
+            state.quizFilter = questions
+                .filter(v => store.data.quiz[v.id]?.checked && store.data.quiz[v.id].answer !== v.correctOptionId)
+                .map(v => v.id);
+            state.quizMode = 'training';
+            state.quizIndex = 0;
+            state.scroll = 0;
+            state.quizSolution = false;
+        });
     }
-    ui.text(answer?.answer ? 'Scelta: ' + answer.answer : 'Nessuna scelta registrata', x, h - 92, 'mini', C.muted);
+    ui.text(
+        answer?.answer ? 'Scelta: ' + answer.answer : 'Nessuna scelta registrata',
+        x,
+        h - 92,
+        'mini',
+        palette.muted
+    );
     if (state.quizMode === 'training' && answer?.checked)
         ui.text(
             answer.answer === q.correctOptionId ? 'CORRETTA' : 'DA RIVEDERE',
             x + 230,
             h - 92,
             'mini',
-            answer.answer === q.correctOptionId ? C.lime : C.red
+            answer.answer === q.correctOptionId ? palette.lime : palette.red
         );
 }

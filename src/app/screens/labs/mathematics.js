@@ -9,7 +9,7 @@ import {
     rectangleModel,
     transformFunction
 } from '../../../models/math.js';
-import { C } from '../../../ui/toolkit.js';
+import { palette } from '../../../ui/toolkit.js';
 import { renderer, ui } from '../../core/context.js';
 import { dec, minus, plus } from '../../core/numbers.js';
 import { state } from '../../core/state.js';
@@ -24,7 +24,7 @@ function mathData(v = state.labValues) {
     if (state.lab === 'rectangle') {
         const m = rectangleModel(v.p, v.x);
         return {
-            series: [{ points: range(0, v.p / 2, x => x * (v.p / 2 - x)), color: C.amber }],
+            series: [{ points: range(0, v.p / 2, x => x * (v.p / 2 - x)), color: palette.amber }],
             xmin: 0,
             xmax: v.p / 2,
             ymin: 0,
@@ -39,8 +39,11 @@ function mathData(v = state.labValues) {
             b = v.b ?? 1;
         return {
             series: [
-                { points: range(-6, 6, x => transformFunction(x, { base, a: v.a, b, h: v.h, k: v.k })), color: C.cyan },
-                { points: range(-6, 6, x => transformFunction(x, { base })), color: C.dim }
+                {
+                    points: range(-6, 6, x => transformFunction(x, { base, a: v.a, b, h: v.h, k: v.k })),
+                    color: palette.cyan
+                },
+                { points: range(-6, 6, x => transformFunction(x, { base })), color: palette.dim }
             ],
             xmin: -6,
             xmax: 6,
@@ -56,7 +59,7 @@ function mathData(v = state.labValues) {
             series: [
                 {
                     points: range(-6, 8, x => radicalValue(x, { index: v.index, h: v.h, mode: v.mode || 'root' })),
-                    color: C.lime
+                    color: palette.lime
                 }
             ],
             xmin: -6,
@@ -77,8 +80,8 @@ function mathData(v = state.labValues) {
         const m = intersectLines(v.m1, v.q1, v.m2, v.q2);
         return {
             series: [
-                { points: range(-6, 6, x => v.m1 * x + v.q1), color: C.cyan },
-                { points: range(-6, 6, x => v.m2 * x + v.q2), color: C.amber }
+                { points: range(-6, 6, x => v.m1 * x + v.q1), color: palette.cyan },
+                { points: range(-6, 6, x => v.m2 * x + v.q2), color: palette.amber }
             ],
             xmin: -6,
             xmax: 6,
@@ -97,7 +100,7 @@ function mathData(v = state.labValues) {
     if (state.lab === 'reserve') {
         const value = exponentialReserve(v.initial, v.loss, v.t);
         return {
-            series: [{ points: range(0, 50, t => exponentialReserve(v.initial, v.loss, t)), color: C.lime }],
+            series: [{ points: range(0, 50, t => exponentialReserve(v.initial, v.loss, t)), color: palette.lime }],
             xmin: 0,
             xmax: 50,
             ymin: 0,
@@ -115,7 +118,7 @@ function mathData(v = state.labValues) {
         top = Math.min(40, Math.max(10, Math.ceil((Math.max(0, ...far) * 1.15) / 5) * 5));
     const it = n => String(n).replace('.', ',').replace('-', '−');
     return {
-        series: [{ points: pts, color: C.cyan }],
+        series: [{ points: pts, color: palette.cyan }],
         xmin: -7,
         xmax: 7,
         ymin: -top,
@@ -171,7 +174,7 @@ export function mathLabUI() {
     const cols = mobile && controls.length >= 3 ? 2 : 1;
     const rows = Math.ceil(controls.length / cols),
         cellWidth = cw / cols;
-    ui.panel(cx - 10, cy, cw + 20, mobile ? rows * 61 + 12 : h - cy - 116, C.cyan, 0.85);
+    ui.panel(cx - 10, cy, cw + 20, mobile ? rows * 61 + 12 : h - cy - 116, palette.cyan, 0.85);
     controls.forEach(([key, label, min, max, step], i) =>
         ui.slider(
             'param-' + key,
@@ -225,15 +228,15 @@ export function mathLabUI() {
                     if (state.lab === 'transform') v.base = value;
                     else v.mode = value;
                 },
-                { active: (state.lab === 'transform' ? v.base : v.mode) === value, small: true }
+                { active: (state.lab === 'transform' ? v.base : v.mode) === value }
             )
         );
     }
-    if (!mobile) ui.panel(gx - 40, 300, gw + 70, h - 416, C.cyan, 0.78);
-    ui.text(m.formula, mobile ? 34 : gx, gy - 43, mobile ? 'mini' : 'sub', C.lime);
+    if (!mobile) ui.panel(gx - 40, 300, gw + 70, h - 416, palette.cyan, 0.78);
+    ui.text(m.formula, mobile ? 34 : gx, gy - 43, mobile ? 'mini' : 'sub', palette.lime);
     if (state.labCompare?.lab === state.lab) {
         const old = mathData(state.labCompare.data);
-        for (const line of old.series) m.series.push({ ...line, color: C.purple });
+        for (const line of old.series) m.series.push({ ...line, color: palette.purple });
     }
     ui.graph(gx, gy, gw, gh, m.series, {
         xmin: m.xmin,
@@ -243,18 +246,18 @@ export function mathLabUI() {
         xLabel: state.lab === 'reserve' ? 't (intervalli)' : 'x',
         yLabel: state.lab === 'rectangle' ? 'A (m²)' : 'valore'
     });
-    ui.wrap(m.explain, mobile ? 34 : gx - 15, h - 160, mobile ? w - 68 : gw + 10, C.pale, 22, 2, 'mini');
+    ui.wrap(m.explain, mobile ? 34 : gx - 15, h - 160, mobile ? w - 68 : gw + 10, palette.pale, 22, 2, 'mini');
     if (state.lab === 'rectangle' && mobile)
-        ui.button('find-square', 'QUADRATO', 30, 206, 111, 27, () => (v.x = v.p / 4), { small: true });
+        ui.button('find-square', 'QUADRATO', 30, 206, 111, 27, () => (v.x = v.p / 4));
     if (state.lab === 'rectangle' && !mobile) {
         ui.button('find-square', 'TROVA IL QUADRATO', cx + 7, cy + 171, cw - 14, 38, () => (v.x = v.p / 4), {
             active: true
         });
-        ui.text('Area: ' + dec(m.result.area, 2) + ' m²', cx + 7, cy + 235, 'body', C.pale);
-        ui.text('Massimo: ' + dec(m.result.maxArea, 2) + ' m²', cx + 7, cy + 269, 'body', C.amber);
+        ui.text('Area: ' + dec(m.result.area, 2) + ' m²', cx + 7, cy + 235, 'body', palette.pale);
+        ui.text('Massimo: ' + dec(m.result.maxArea, 2) + ' m²', cx + 7, cy + 269, 'body', palette.amber);
     }
     if (state.labCompare?.lab === state.lab) {
         const a = state.labCompare.data;
-        ui.text('SCENARIO A CONSERVATO', mobile ? 34 : cx + 7, mobile ? h - 112 : cy + 335, 'micro', C.amber);
+        ui.text('SCENARIO A CONSERVATO', mobile ? 34 : cx + 7, mobile ? h - 112 : cy + 335, 'micro', palette.amber);
     }
 }

@@ -11,7 +11,7 @@ import {
 } from '../../../quiz/scelta.js';
 import { scopeLabel } from '../../../quiz/simulazione.js';
 import { clamp, color } from '../../../renderer.js';
-import { C } from '../../../ui/toolkit.js';
+import { palette } from '../../../ui/toolkit.js';
 import { catalogue, renderer, ui } from '../../core/context.js';
 import { asset } from '../../core/resources.js';
 import { state } from '../../core/state.js';
@@ -29,7 +29,7 @@ export function sceltaUI(rect, by, bh, rows, mobile, bassa = false) {
         sc = state.termScelta,
         t = state.terminal;
     riallinea(sc, reg, !!t.avanzati);
-    ui.panel(rect.x, rect.y, rect.w, rect.h, C.cyan, 0.9);
+    ui.panel(rect.x, rect.y, rect.w, rect.h, palette.cyan, 0.9);
     const pad = mobile ? 12 : 18,
         x0 = rect.x + pad,
         w0 = rect.w - pad * 2;
@@ -54,11 +54,14 @@ export function sceltaUI(rect, by, bh, rows, mobile, bassa = false) {
                 sc.disciplina = d;
                 sc.pagina = 0;
             },
-            { active: sc.disciplina === d, disabled: vuota, small: mobile }
+            {
+                active: sc.disciplina === d,
+                disabled: vuota,
+                aria: vuota
+                    ? parola(d) + ': banche in preparazione'
+                    : `Prova di ${parola(d.toLowerCase())}: ${tutte.length} unità`
+            }
         );
-        ui.buttons.at(-1).label = vuota
-            ? parola(d) + ': banche in preparazione'
-            : `Prova di ${parola(d.toLowerCase())}: ${tutte.length} unità`;
     });
     // Le unità nell'ordine del catalogo, lo stesso della pagina ARGOMENTI.
     const posto = u => {
@@ -80,15 +83,22 @@ export function sceltaUI(rect, by, bh, rows, mobile, bassa = false) {
             : `Tutte le ${tutte.length} unità: prova complessiva di ${nq} quesiti su tutta la disciplina.`;
     const ry = rect.y + pad + 38 + 14;
     if (mobile)
-        ui.wrap(bassa ? fit(spiega, w0 - 210, 'micro') : spiega, x0, ry, w0, ambito ? C.lime : C.amber, 17, 2, 'micro');
-    else ui.text(fit(spiega, w0 - 250, 'mini'), x0, ry + 6, 'mini', ambito ? C.lime : C.amber);
+        ui.wrap(
+            bassa ? fit(spiega, w0 - 210, 'micro') : spiega,
+            x0,
+            ry,
+            w0,
+            ambito ? palette.lime : palette.amber,
+            17,
+            2,
+            'micro'
+        );
+    else ui.text(fit(spiega, w0 - 250, 'mini'), x0, ry + 6, 'mini', ambito ? palette.lime : palette.amber);
     if (!mobile) {
         ui.button('scelta-tutte', 'TUTTE', x0 + w0 - 236, ry, 112, 30, () => tutteNessuna(sc, reg, true), {
-            small: true,
             disabled: quante === tutte.length
         });
         ui.button('scelta-nessuna', 'NESSUNA', x0 + w0 - 116, ry, 116, 30, () => tutteNessuna(sc, reg, false), {
-            small: true,
             disabled: !quante
         });
     }
@@ -106,19 +116,29 @@ export function sceltaUI(rect, by, bh, rows, mobile, bassa = false) {
         const bx = x0 + (i % cols) * (cw + gap),
             byy = gy + Math.floor(i / cols) * (th + gap),
             presa = prese.has(u);
-        ui.button('scelta-u-' + u, '', bx, byy, cw, th, () => alterna(sc, u), { small: true });
-        ui.buttons.at(-1).label = (presa ? 'Togli ' : 'Prendi ') + nomeScelta(u);
+        ui.button('scelta-u-' + u, '', bx, byy, cw, th, () => alterna(sc, u), {
+            aria: (presa ? 'Togli ' : 'Prendi ') + nomeScelta(u)
+        });
         // La casella: piena e con il segno quando l'unità è presa.
         const cx = bx + 12,
             cy = byy + th / 2 - 9;
-        renderer.roundRect(cx, cy, 18, 18, 4, presa ? C.lime : color('#0b1626', 1), presa ? C.lime : C.dim, 1);
+        renderer.roundRect(
+            cx,
+            cy,
+            18,
+            18,
+            4,
+            presa ? palette.lime : color('#0b1626', 1),
+            presa ? palette.lime : palette.dim,
+            1
+        );
         if (presa) renderer.text('✓', cx + 3, cy + 1, 'mini', color('#04121c'));
         renderer.text(
             fit(nomeScelta(u), cw - 50, mobile ? 'micro' : 'mini'),
             cx + 28,
             byy + th / 2 - 8,
             mobile ? 'micro' : 'mini',
-            presa ? C.pale : C.muted
+            presa ? palette.pale : palette.muted
         );
     });
     if (pagine > 1) {
@@ -126,12 +146,11 @@ export function sceltaUI(rect, by, bh, rows, mobile, bassa = false) {
         const py = bassa ? ry - 10 : rect.y + rect.h - pad - 32,
             px = bassa ? x0 + w0 - (mobile ? 196 : 446) : x0,
             ph = bassa ? 28 : 32;
-        ui.button('scelta-prec', '◂', px, py, 44, ph, () => sc.pagina--, { disabled: sc.pagina === 0, small: true });
+        ui.button('scelta-prec', '◂', px, py, 44, ph, () => sc.pagina--, { disabled: sc.pagina === 0 });
         ui.button('scelta-succ', '▸', px + 52, py, 44, ph, () => sc.pagina++, {
-            disabled: sc.pagina >= pagine - 1,
-            small: true
+            disabled: sc.pagina >= pagine - 1
         });
-        ui.text(`pagina ${sc.pagina + 1} di ${pagine}`, px + 108, py + (bassa ? 7 : 9), 'micro', C.muted);
+        ui.text(`pagina ${sc.pagina + 1} di ${pagine}`, px + 108, py + (bassa ? 7 : 9), 'micro', palette.muted);
     }
     // In fondo, al posto dei pulsanti della console: avvia, tutte o nessuna sul telefono, avanzati, terminale.
     const azioni = [
@@ -186,7 +205,7 @@ export function sceltaUI(rect, by, bh, rows, mobile, bassa = false) {
         let bx = rect.x;
         for (const [etichetta, azione, opz, peso, id] of fila) {
             const bw = (spazio * peso) / somma;
-            ui.button(id, etichetta, bx, by + r * (bh + 8), bw, bh, azione, { small: mobile, ...opz });
+            ui.button(id, etichetta, bx, by + r * (bh + 8), bw, bh, azione, { ...opz });
             bx += bw + 8;
         }
     });
@@ -199,5 +218,5 @@ export function sceltaUI(rect, by, bh, rows, mobile, bassa = false) {
     const avviso = mobile
         ? 'Tocca le unità da prendere, poi avvia la prova.'
         : 'Prendi una disciplina e, dentro di essa, le unità che vuoi; con tutte le unità la prova è quella complessiva della materia.';
-    if (!bassa) renderer.text(fit(avviso, rect.w, 'mini'), rect.x, by + rows * (bh + 8) + 3, 'mini', C.dim);
+    if (!bassa) renderer.text(fit(avviso, rect.w, 'mini'), rect.x, by + rows * (bh + 8) + 3, 'mini', palette.dim);
 }

@@ -2,7 +2,7 @@
 import { CHAIN_STATIONS, chainExercises, chainStation } from '../../../craft/esercizi-catene.js';
 import { clamp } from '../../../renderer.js';
 import { systemForPlanet } from '../../../scene/systems.js';
-import { C } from '../../../ui/toolkit.js';
+import { palette } from '../../../ui/toolkit.js';
 import { book, renderer, ui, world } from '../../core/context.js';
 import { say } from '../../core/messages.js';
 import { state } from '../../core/state.js';
@@ -48,7 +48,7 @@ export function drillPanel(D, x, y, w, h, tint, compact) {
     let yy = y + 18;
     ui.tag(`ESERCIZIO ${D.i + 1} DI ${D.list.length}${score}`, x + 18, yy, tint);
     yy += 22;
-    ui.tag(e.title.toUpperCase(), x + 18, yy, C.lime);
+    ui.tag(e.title.toUpperCase(), x + 18, yy, palette.lime);
     yy += 26;
     const wrap = (t, tint, lh, style, max) => {
         const n = ui.wrap(t, x + 18, yy, w - 36, tint, lh, max, style);
@@ -64,7 +64,7 @@ export function drillPanel(D, x, y, w, h, tint, compact) {
         ask = (compact ? 17 : 19) * lines(e.prompt, compact ? 'micro' : 'mini') + 6;
     const showOpts = !answered || ask + rows * 46 + solution <= room,
         showAsk = !answered || ask + (showOpts ? rows * 46 : 0) + solution <= room;
-    if (showAsk) wrap(e.prompt, C.pale, compact ? 17 : 19, compact ? 'micro' : 'mini', 12);
+    if (showAsk) wrap(e.prompt, palette.pale, compact ? 17 : 19, compact ? 'micro' : 'mini', 12);
     if (showOpts) {
         const top = yy;
         e.options.forEach((o, k) => {
@@ -85,10 +85,9 @@ export function drillPanel(D, x, y, w, h, tint, compact) {
                 {
                     active: answered && k === e.correct,
                     disabled: answered && k !== e.correct && k !== pick,
-                    small: true
+                    aria: `Risposta ${'ABCD'[k]}: ${o}`
                 }
             );
-            ui.buttons.at(-1).label = `Risposta ${'ABCD'[k]}: ${o}`;
         });
         yy = top + rows * 46 + 4;
     }
@@ -97,29 +96,30 @@ export function drillPanel(D, x, y, w, h, tint, compact) {
             pick === e.correct
                 ? `Esatto: ${e.options[e.correct]}.`
                 : `Hai scelto ${e.options[pick]}; la risposta corretta è ${e.options[e.correct]}.`,
-            pick === e.correct ? C.lime : C.amber,
+            pick === e.correct ? palette.lime : palette.amber,
             18,
             'micro',
             3
         );
         for (const t of e.steps) {
             if (yy + 17 > bottom) break;
-            wrap(t, C.muted, 17, 'micro', Math.max(1, Math.floor((bottom - yy) / 17)));
+            wrap(t, palette.muted, 17, 'micro', Math.max(1, Math.floor((bottom - yy) / 17)));
         }
     }
     const bw = 44,
         mw = (w - 36 - 2 * bw - 12) / 2,
         by = y + h - 52,
         chapter = book?.has(e.unit);
-    ui.button('drill-prev', '◂', x + 18, by, bw, 38, () => D.i--, { disabled: D.i <= 0 });
-    ui.buttons.at(-1).label = 'Esercizio precedente';
-    ui.button('drill-card', 'Scheda', x + 24 + bw, by, mw, 38, () => (state.craftDrill = null), { small: true });
-    ui.buttons.at(-1).label = 'Torna alla scheda del modello';
+    ui.button('drill-prev', '◂', x + 18, by, bw, 38, () => D.i--, { disabled: D.i <= 0, aria: 'Esercizio precedente' });
+    ui.button('drill-card', 'Scheda', x + 24 + bw, by, mw, 38, () => (state.craftDrill = null), {
+        aria: 'Torna alla scheda del modello'
+    });
     ui.button('drill-unit', 'Unità', x + 30 + bw + mw, by, mw, 38, () => openCourse(e.unit), {
         active: true,
-        small: true
+        aria: 'Apri l’unità ' + (moduleById(e.unit)?.title || e.unit)
     });
-    ui.buttons.at(-1).label = 'Apri l’unità ' + (moduleById(e.unit)?.title || e.unit);
-    ui.button('drill-next', '▸', x + w - 18 - bw, by, bw, 38, () => D.i++, { disabled: D.i >= D.list.length - 1 });
-    ui.buttons.at(-1).label = 'Esercizio successivo';
+    ui.button('drill-next', '▸', x + w - 18 - bw, by, bw, 38, () => D.i++, {
+        disabled: D.i >= D.list.length - 1,
+        aria: 'Esercizio successivo'
+    });
 }

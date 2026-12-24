@@ -1,5 +1,5 @@
 /** The panel of an automatic flight of the ship. */
-import { C } from '../../ui/toolkit.js';
+import { palette } from '../../ui/toolkit.js';
 import { distanceText } from '../../worlds/compass.js';
 import { METRE } from '../../worlds/explorer.js';
 import { SHIP_NAME } from '../../worlds/lander.js';
@@ -30,7 +30,7 @@ export function flightHUD(mobile, tint) {
                   : 'Discesa',
         g = world.surface.genome.gravity;
     ui.panel(x, y, pw, mobile ? 80 : 112, tint, 0.86);
-    ui.tag(SHIP_NAME + ' · ' + phase, x + 18, y + 16, C.lime);
+    ui.tag(SHIP_NAME + ' · ' + phase, x + 18, y + 16, palette.lime);
     wrapClipText(
         mobile
             ? `Quota ${m(P.height)} m · ${one(P.speed / METRE)} m/s in verticale${P.run ? `, ${one(P.run / METRE)} in avanti` : ''}`
@@ -39,7 +39,7 @@ export function flightHUD(mobile, tint) {
         y + 38,
         pw - 36,
         'micro',
-        C.pale,
+        palette.pale,
         1
     );
     wrapClipText(
@@ -52,7 +52,7 @@ export function flightHUD(mobile, tint) {
         y + 58,
         pw - 36,
         'micro',
-        C.muted,
+        palette.muted,
         1
     );
     if (!mobile)
@@ -66,7 +66,7 @@ export function flightHUD(mobile, tint) {
             y + 80,
             pw - 36,
             'micro',
-            C.muted,
+            palette.muted,
             1
         );
 }

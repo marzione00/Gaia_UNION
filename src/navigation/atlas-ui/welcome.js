@@ -1,7 +1,7 @@
 /** The entrance of the site and the settings of accessibility. */
 import { clamp } from '../../renderer.js';
 import { AREAS } from '../../scene/systems.js';
-import { C } from '../../ui/toolkit.js';
+import { palette } from '../../ui/toolkit.js';
 import { TEXT_SCALES } from '../atlas-model.js';
 import { disegnaIngresso, nomiDeiBracci } from '../ingresso.js';
 
@@ -153,7 +153,7 @@ export const welcomeMethods = {
         const cap = Math.max(1, Math.floor((r.h - 102) / 50)),
             pages = Math.ceil(rows.length / cap);
         this.page = clamp(this.page, 0, pages - 1);
-        this.text('Il testo vale per la mappa e per le unità.', r.x, r.y, r.w, 'mini', C.muted, 1);
+        this.text('Il testo vale per la mappa e per le unità.', r.x, r.y, r.w, 'mini', palette.muted, 1);
         rows.slice(this.page * cap, (this.page + 1) * cap).forEach(([id, label, act], i) =>
             this.button(U, 'option-' + id, label, r.x, r.y + 34 + i * 50, r.w, act)
         );

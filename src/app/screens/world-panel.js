@@ -2,7 +2,7 @@
 import { fittedRows } from '../../education/course-ui.js';
 import { descriptor as modelDescriptor } from '../../models/curriculum.js';
 import { clamp, color } from '../../renderer.js';
-import { C, fmtNum, T } from '../../ui/toolkit.js';
+import { palette, fmtNum, theme } from '../../ui/toolkit.js';
 import { pilotWorld, worldParameters } from '../../worlds/pilots.js';
 import { renderer, ui, world } from '../core/context.js';
 import { state, store } from '../core/state.js';
@@ -74,8 +74,8 @@ export function worldPanel(m, mobile) {
         ph = 66 + textRows.length * 18 + (mobile ? 44 : controls.length * 40) + 8;
     ui.panel(px, py, pw2, ph, tint, 0.9);
     ui.tag('Fenomeno del pianeta · prototipo', px + 18, py + 16, tint);
-    ui.text(entry.phenomenon, px + 18, py + 36, 'sub', C.pale);
-    textRows.forEach((t, i) => ui.text(t, px + 18, py + 66 + i * 18, 'micro', i < 2 ? C.pale : C.muted));
+    ui.text(entry.phenomenon, px + 18, py + 36, 'sub', palette.pale);
+    textRows.forEach((t, i) => ui.text(t, px + 18, py + 66 + i * 18, 'micro', i < 2 ? palette.pale : palette.muted));
     controls.forEach((c, i) => {
         const half = (pw2 - 36) / 2,
             cx = mobile ? px + 18 + i * (half + 0) : px + 18,
@@ -84,13 +84,13 @@ export function worldPanel(m, mobile) {
             v = c.get(),
             step = c.step,
             unitLabel = c.unit && c.unit !== '1' ? ' ' + c.unit : '';
-        if (!mobile) ui.text(c.label, cx, y + 10, 'micro', C.muted);
+        if (!mobile) ui.text(c.label, cx, y + 10, 'micro', palette.muted);
         ui.text(
             (mobile ? (pw.short?.[c.key] || c.label) + ' = ' : '') + fmtNum(v, 3) + (mobile ? '' : unitLabel),
             cx + cw - 94,
             y + 9,
             mobile ? 'micro' : 'mini',
-            C.pale,
+            palette.pale,
             { align: 'right' }
         );
         for (const [j, dir] of [
@@ -105,9 +105,8 @@ export function worldPanel(m, mobile) {
                 38,
                 32,
                 () => c.set(clamp(Number((v + dir * step).toPrecision(12)), c.min, c.max)),
-                { disabled: dir < 0 ? v <= c.min : v >= c.max }
+                { disabled: dir < 0 ? v <= c.min : v >= c.max, aria: (dir < 0 ? 'Diminuisci ' : 'Aumenta ') + c.label }
             );
-            ui.buttons.at(-1).label = (dir < 0 ? 'Diminuisci ' : 'Aumenta ') + c.label;
         }
     });
     for (const l of world.worldLabels || []) {
@@ -115,7 +114,7 @@ export function worldPanel(m, mobile) {
         if (depth <= 0 || x < 40 || x > w - 40 || y < 240 || y > renderer.h - 100) continue;
         const t = `${fmtNum(l.T - 273.15, 3)} °C · blu ${Math.round(l.f * 100)}%`,
             tw = renderer.textWidth(t, 'micro') + 14;
-        renderer.roundRect(x - tw / 2, y - 10, tw, 20, 6, color(T.bg, 0.88));
-        ui.text(t, x, y - 6, 'micro', C.pale, { align: 'center' });
+        renderer.roundRect(x - tw / 2, y - 10, tw, 20, 6, color(theme.bg, 0.88));
+        ui.text(t, x, y - 6, 'micro', palette.pale, { align: 'center' });
     }
 }

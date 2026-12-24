@@ -1,6 +1,6 @@
 /** The research on the surface of a planet. */
 import { RESEARCH } from '../../scene/world/constants.js';
-import { C } from '../../ui/toolkit.js';
+import { palette } from '../../ui/toolkit.js';
 import { renderer, ui, world } from '../core/context.js';
 import { state } from '../core/state.js';
 import { wrapClipText } from '../core/text.js';
@@ -22,9 +22,9 @@ export function researchUI() {
         pw = mobile ? w - 36 : 316,
         py = mobile ? h - 295 : 250,
         ph = mobile ? 211 : 365;
-    ui.panel(px, py, pw, ph, C.cyan, 0.78);
+    ui.panel(px, py, pw, ph, palette.cyan, 0.78);
     ui.tag('NODO ' + String(state.node + 1).padStart(2, '0'), px + 18, py + 20);
-    wrapClipText(n.label, px + 18, py + 53, pw - 36, 'sub', C.pale, 2);
+    wrapClipText(n.label, px + 18, py + 53, pw - 36, 'sub', palette.pale, 2);
     const m = moduleById(n.module);
     let available = n.lab || n.module === 'gaia' || m?.status !== 'planned';
     wrapClipText(
@@ -37,11 +37,17 @@ export function researchUI() {
         py + 113,
         pw - 36,
         'body',
-        C.muted,
+        palette.muted,
         mobile ? 2 : 5
     );
     if (!mobile)
-        ui.text(available ? 'PERCORSO DISPONIBILE' : 'CONTENUTI IN PREPARAZIONE', px + 18, py + 270, 'micro', C.lime);
+        ui.text(
+            available ? 'PERCORSO DISPONIBILE' : 'CONTENUTI IN PREPARAZIONE',
+            px + 18,
+            py + 270,
+            'micro',
+            palette.lime
+        );
     ui.button(
         'open-node',
         'ESPLORA IL COLLEGAMENTO',
@@ -61,9 +67,16 @@ export function researchUI() {
     );
     for (const p of world.projections) {
         if (p.x > 45 && p.x < px - 20 && p.y > 235 && p.y < h - 80) {
-            ui.text(RESEARCH[p.index].label, p.x, p.y + 17, 'micro', p.index === state.node ? C.pale : C.muted, {
-                align: 'center'
-            });
+            ui.text(
+                RESEARCH[p.index].label,
+                p.x,
+                p.y + 17,
+                'micro',
+                p.index === state.node ? palette.pale : palette.muted,
+                {
+                    align: 'center'
+                }
+            );
         }
     }
     ui.button(
@@ -76,5 +89,5 @@ export function researchUI() {
         () => (state.node = (state.node + RESEARCH.length - 1) % RESEARCH.length)
     );
     ui.button('node-next', '▸', 87, h - 84, 44, 34, () => (state.node = (state.node + 1) % RESEARCH.length));
-    ui.text(state.node + 1 + ' / ' + RESEARCH.length + ' NODI', 145, h - 74, 'micro', C.muted);
+    ui.text(state.node + 1 + ' / ' + RESEARCH.length + ' NODI', 145, h - 74, 'micro', palette.muted);
 }

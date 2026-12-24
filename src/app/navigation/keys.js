@@ -1,6 +1,6 @@
 /** The guide of the keys and the keys that run a button. */
 import { keyGuideLines, keyName, keyPlace, KEYS } from '../../navigation/tasti.js';
-import { C } from '../../ui/toolkit.js';
+import { palette } from '../../ui/toolkit.js';
 import { renderer, ui } from '../core/context.js';
 import { sayAfter } from '../core/messages.js';
 import { state, store } from '../core/state.js';
@@ -64,8 +64,8 @@ export function keyGuideUI() {
     keyGuideTick();
     if (!state.keyGuide) return;
     const { G, x, y, pw, ph, own, all } = guideLayout();
-    ui.panel(x, y, pw, ph, C.cyan, 0.97);
-    ui.tag('Tasti · ' + G.title, x + 18, y + 14, C.lime);
+    ui.panel(x, y, pw, ph, palette.cyan, 0.97);
+    ui.tag('Tasti · ' + G.title, x + 18, y + 14, palette.lime);
     ui.button(
         'key-guide-close',
         'CHIUDI',
@@ -76,18 +76,17 @@ export function keyGuideUI() {
         () => {
             state.keyGuide = false;
         },
-        { small: true, key: ui.keys ? 'H' : '' }
+        { key: ui.keys ? 'H' : '', aria: 'Chiudi la guida dei tasti' }
     );
-    ui.buttons.at(-1).label = 'Chiudi la guida dei tasti';
     let yy = y + 46;
     const line = r => {
         let kx = x + 18;
         for (const k of r.keys) kx += ui.keycap(k, kx, yy + 10) + 4;
-        wrapClipText(r.what, r.tx, yy + 2, x + pw - 16 - r.tx, 'micro', C.pale, 2);
+        wrapClipText(r.what, r.tx, yy + 2, x + pw - 16 - r.tx, 'micro', palette.pale, 2);
         yy += r.h;
     };
     own.forEach(line);
-    ui.tag('Ovunque', x + 18, yy + 8, C.muted);
+    ui.tag('Ovunque', x + 18, yy + 8, palette.muted);
     yy += 30;
     all.forEach(line);
 }

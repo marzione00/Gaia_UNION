@@ -9,8 +9,8 @@ export const { add, mul, cross, unit } = V3,
 
 /** Detail of the two levels: segments of the spheres and sides of the tubes, and the share of repeated parts. */
 export const LEVELS = Object.freeze([
-    { sphere: [9, 6], small: [6, 4], tiny: [5, 3], wide: [18, 8], mid: [12, 6], tube: 6, share: 1 },
-    { sphere: [6, 4], small: [4, 2], tiny: [4, 2], wide: [10, 4], mid: [7, 3], tube: 3, share: 0.5 }
+    { sphere: [9, 6], tiny: [5, 3], wide: [18, 8], mid: [12, 6], tube: 6, share: 1 },
+    { sphere: [6, 4], tiny: [4, 2], wide: [10, 4], mid: [7, 3], tube: 3, share: 0.5 }
 ]);
 
 const spheres = new Map(),

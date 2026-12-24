@@ -3,7 +3,7 @@
 // copriva la galassia con quattro pulsanti senza spiegazione. La disposizione sceglie quanto testo mostrare secondo lo
 // spazio, così i pulsanti restano di almeno 44 pixel e nulla si tocca su qualunque schermo.
 import { color } from '../renderer.js';
-import { C, T, DISCIPLINE } from '../ui/toolkit.js';
+import { palette, theme, DISCIPLINE } from '../ui/toolkit.js';
 import { fittedRows } from '../education/course-ui.js';
 import { AREAS, UNIT_COUNT } from '../scene/systems.js';
 import { scaledText } from './text.js';
@@ -290,7 +290,7 @@ export function disegnaIngresso(R, U, D, { voci, azioni, nomi = [] }) {
     const { pad, gap, cw, cols, sc, scale } = D,
         w = R.w,
         h = R.h,
-        notte = color(T.bg, 1);
+        notte = color(theme.bg, 1);
     // Veli sotto le scritte, sfumati: la galassia resta visibile e il testo resta leggibile.
     if (D.wide)
         R.shadeRect(0, 82, D.tw + pad + 170, h - 118, notte, u => 0.86 * Math.min(1, Math.max(0, (1 - u) * 1.9)), 14);
@@ -301,7 +301,7 @@ export function disegnaIngresso(R, U, D, { voci, azioni, nomi = [] }) {
     R.shadeRect(0, D.y0 - 60, w, h - D.y0 + 26, notte, (u, v) => 0.8 * Math.min(1, v * 3), 10);
     let y = D.testoY;
     D.titolo.righe.forEach(t => {
-        scaledText(R, t, pad, y, D.titolo.stile, C.pale, sc);
+        scaledText(R, t, pad, y, D.titolo.stile, palette.pale, sc);
         y += ALTEZZA[D.titolo.stile] * sc;
     });
     y += D.wide ? 14 : 8;
@@ -319,13 +319,13 @@ export function disegnaIngresso(R, U, D, { voci, azioni, nomi = [] }) {
             s = stato(id),
             ph = 28 * sc,
             py = n.y + 22 - ph / 2;
-        R.roundRect(n.x, py, n.w, ph, ph / 2, color(s.sopra ? T.hover : T.bg, 0.82), [
+        R.roundRect(n.x, py, n.w, ph, ph / 2, color(s.sopra ? theme.hover : theme.bg, 0.82), [
             ...DISCIPLINE[n.k].slice(0, 3),
             s.sopra ? 1 : 0.55
         ]);
         if (s.fuoco) cornice(n.x, py, n.w, ph, ph / 2 + 3);
         R.roundRect(n.x + 11, n.y + 18, 8, 8, 4, DISCIPLINE[n.k]);
-        scaledText(R, NOMI[n.k], n.x + 26, py + (ph - 14 * sc) / 2 - 1, 'mini', C.pale, sc);
+        scaledText(R, NOMI[n.k], n.x + 26, py + (ph - 14 * sc) / 2 - 1, 'mini', palette.pale, sc);
         premibile(id, `Vai al braccio della ${NOMI[n.k]}`, n.x, n.y, n.w, n.h, () => azioni.braccio(n.k));
     });
     D.carte.forEach((c, i) => {
@@ -333,8 +333,8 @@ export function disegnaIngresso(R, U, D, { voci, azioni, nomi = [] }) {
             yy = D.y0 + Math.floor(i / cols) * (D.hc + gap),
             s = stato(c.id),
             forte = c.icona === 'prova',
-            tinta = forte ? C.lime : C.cyan;
-        R.roundRect(x, yy, cw, D.hc, 12, color(s.sopra ? T.hover : T.raised, s.sopra ? 0.97 : 0.9), [
+            tinta = forte ? palette.lime : palette.cyan;
+        R.roundRect(x, yy, cw, D.hc, 12, color(s.sopra ? theme.hover : theme.raised, s.sopra ? 0.97 : 0.9), [
             ...tinta.slice(0, 3),
             s.sopra ? 0.95 : forte ? 0.8 : 0.32
         ]);
@@ -343,7 +343,7 @@ export function disegnaIngresso(R, U, D, { voci, azioni, nomi = [] }) {
             icona(R, c.icona, x + 27, yy + 29, tinta);
             let ty = yy + 50;
             c.nomeR.righe.forEach(t => {
-                scaledText(R, t, x + 14, ty, c.nomeR.stile, C.pale, sc);
+                scaledText(R, t, x + 14, ty, c.nomeR.stile, palette.pale, sc);
                 ty += ALTEZZA[c.nomeR.stile] * sc;
             });
             ty += 5;
@@ -362,7 +362,7 @@ export function disegnaIngresso(R, U, D, { voci, azioni, nomi = [] }) {
                     x + 44,
                     primo + k * ALTEZZA[c.nomeR.stile] * sc + (D.spiega && hn < 24 ? (24 - hn) / 2 : 0),
                     c.nomeR.stile,
-                    C.pale,
+                    palette.pale,
                     sc
                 )
             );
@@ -381,14 +381,13 @@ export function disegnaIngresso(R, U, D, { voci, azioni, nomi = [] }) {
         premibile(c.id, `${c.nome}. ${c.detta}`, x, yy, cw, D.hc, azioni[c.id]);
     });
     const breve = (id, nome, x, yy, ww, act, active = false) => {
-        U.button('atlas-' + id, '', x, yy, ww, 44, act, { active });
-        U.buttons.at(-1).label = nome;
+        U.button('atlas-' + id, '', x, yy, ww, 44, act, { active, aria: nome });
         let t = nome,
             st = R.textWidth(t, 'mini') * sc > ww - 16 ? 'micro' : 'mini';
         while (t.length > 2 && R.textWidth(t + '…', st) * sc > ww - 14 && R.textWidth(nome, st) * sc > ww - 14)
             t = t.slice(0, -1);
         if (t !== nome) t = t.trimEnd() + '…';
-        scaledText(R, t, x + ww / 2, yy + (44 - 14 * sc) / 2 - 1, st, active ? color(T.ink) : C.pale, sc, {
+        scaledText(R, t, x + ww / 2, yy + (44 - 14 * sc) / 2 - 1, st, active ? color(theme.ink) : palette.pale, sc, {
             align: 'center'
         });
     };
@@ -446,11 +445,11 @@ export function disegnaIngresso(R, U, D, { voci, azioni, nomi = [] }) {
                 dx - R.textWidth('Prima visita guidata:', 'mini') * sc - 6,
                 yy + 14,
                 'mini',
-                C.lime,
+                palette.lime,
                 sc
             );
         } else {
-            scaledText(R, 'Prima visita guidata, in tre passi:', pad, yy, 'mini', C.lime, sc);
+            scaledText(R, 'Prima visita guidata, in tre passi:', pad, yy, 'mini', palette.lime, sc);
             const ww = (D.W - 16) / 3;
             chi.forEach(([k, l], i) =>
                 breve('welcome-tour-' + k, l, pad + i * (ww + 8), yy + D.etichetta, ww, () => azioni.visita(k))

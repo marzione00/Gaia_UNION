@@ -2,7 +2,7 @@
 import { clamp, color } from '../../../renderer.js';
 import { unitPlace } from '../../../scene/systems.js';
 import { followKey } from '../../../scene/world/follow.js';
-import { C, fmtNum } from '../../../ui/toolkit.js';
+import { palette, fmtNum } from '../../../ui/toolkit.js';
 import { catalogue, renderer, ui, world } from '../../core/context.js';
 import { canvas } from '../../core/dom.js';
 import { input } from '../../core/input.js';
@@ -64,7 +64,7 @@ export function drawHover() {
     if (!hit) return;
     const p = world.projections.find(p => p.index === hit.index && p.type === hit.type) || hit;
     if (p.depth > 0 && p.x >= 0 && p.x < renderer.w && p.y >= 235 && p.y < renderer.h - 115) {
-        renderer.hexagon(p.x, p.y, Math.max(13, p.r + 4), color('#061f28', 0.05), C.lime);
+        renderer.hexagon(p.x, p.y, Math.max(13, p.r + 4), color('#061f28', 0.05), palette.lime);
     }
     if (renderer.w < 850) return;
     const pw = 336,
@@ -77,13 +77,13 @@ export function drawHover() {
     // Beside the panel «Che cosa succede», never over it (1.58.0).
     if (state.scene === 'system' && state.follow && x + pw > renderer.w - 345)
         x = Math.max(20, (p.x || renderer.w * 0.5) - pw - 22);
-    ui.panel(x, y, pw, ph, C.lime, 0.97);
+    ui.panel(x, y, pw, ph, palette.lime, 0.97);
     if (hit.type === 'system') {
         const system = world.systems[hit.index];
         ui.tag(system.discipline + ' · ' + system.name, x + 16, y + 16, sectorColors[system.sector]);
-        ui.text(system.planets.length + ' unità in ordine di studio', x + 16, y + 45, 'mini', C.pale);
-        wrapClipText(system.description, x + 16, y + 73, pw - 32, 'mini', C.muted, 4);
-        ui.text('CLIC PER SCEGLIERE L’AREA', x + 16, y + ph - 26, 'micro', C.lime);
+        ui.text(system.planets.length + ' unità in ordine di studio', x + 16, y + 45, 'mini', palette.pale);
+        wrapClipText(system.description, x + 16, y + 73, pw - 32, 'mini', palette.muted, 4);
+        ui.text('CLIC PER SCEGLIERE L’AREA', x + 16, y + ph - 26, 'micro', palette.lime);
     } else if (hit.type === 'craft') {
         const e = p.entry || hit.entry,
             lines = p.lines || hit.lines || [],
@@ -102,15 +102,15 @@ export function drawHover() {
             y + 16,
             tint
         );
-        ui.text(e.name, x + 16, y + 45, 'mini', C.pale);
-        lines.forEach((t, k) => ui.text(t, x + 16, y + 71 + k * 20, 'micro', k ? C.muted : C.amber));
+        ui.text(e.name, x + 16, y + 45, 'mini', palette.pale);
+        lines.forEach((t, k) => ui.text(t, x + 16, y + 71 + k * 20, 'micro', k ? palette.muted : palette.amber));
         wrapClipText(
             e.about || e.typeName + ', lunga ' + e.size + '.',
             x + 16,
             y + 71 + lines.length * 20 + 6,
             pw - 32,
             'micro',
-            C.muted,
+            palette.muted,
             2
         );
         ui.text(
@@ -118,7 +118,7 @@ export function drawHover() {
             x + 16,
             y + ph - 26,
             'micro',
-            p.follow ? C.lime : C.dim
+            p.follow ? palette.lime : palette.dim
         );
     } else if (hit.type === 'ambient') {
         const body = world.systems[state.system].bodies[hit.index];
@@ -126,9 +126,9 @@ export function drawHover() {
             'CORPO ' + String(body.slot + 1).padStart(2, '0') + ' / ' + body.profile.name.toUpperCase(),
             x + 16,
             y + 16,
-            C.muted
+            palette.muted
         );
-        ui.text('Pianeta di contorno', x + 16, y + 45, 'mini', C.pale);
+        ui.text('Pianeta di contorno', x + 16, y + 45, 'mini', palette.pale);
         wrapClipText(
             body.profile.name +
                 ' con ' +
@@ -142,33 +142,33 @@ export function drawHover() {
             y + 73,
             pw - 32,
             'mini',
-            C.muted,
+            palette.muted,
             4
         );
-        ui.text('CLIC PER SEGUIRLO DA VICINO', x + 16, y + ph - 26, 'micro', C.lime);
+        ui.text('CLIC PER SEGUIRLO DA VICINO', x + 16, y + ph - 26, 'micro', palette.lime);
     } else if (hit.type === 'comet') {
-        ui.tag('COMETA', x + 16, y + 16, C.cyan);
-        ui.text(hit.name, x + 16, y + 45, 'mini', C.pale);
-        hit.lines.forEach((t, k) => wrapClipText(t, x + 16, y + 73 + k * 20, pw - 32, 'micro', C.muted, 1));
-        ui.text('CLIC PER SEGUIRLA DA VICINO', x + 16, y + ph - 26, 'micro', C.lime);
+        ui.tag('COMETA', x + 16, y + 16, palette.cyan);
+        ui.text(hit.name, x + 16, y + 45, 'mini', palette.pale);
+        hit.lines.forEach((t, k) => wrapClipText(t, x + 16, y + 73 + k * 20, pw - 32, 'micro', palette.muted, 1));
+        ui.text('CLIC PER SEGUIRLA DA VICINO', x + 16, y + ph - 26, 'micro', palette.lime);
     } else if (hit.type === 'belt') {
         const b = hit.belt;
-        ui.tag('CINTURA', x + 16, y + 16, C.amber);
-        ui.text(b.name, x + 16, y + 45, 'mini', C.pale);
+        ui.tag('CINTURA', x + 16, y + 16, palette.amber);
+        ui.text(b.name, x + 16, y + 45, 'mini', palette.pale);
         wrapClipText(
             `${b.count} rocce disegnate, ${b.kind === 'ghiacciata' ? 'ghiaccio e roccia oltre i pianeti' : 'roccia e metalli fra i pianeti'}; ogni anello gira con la sua velocità.`,
             x + 16,
             y + 73,
             pw - 32,
             'mini',
-            C.muted,
+            palette.muted,
             3
         );
-        ui.text('CLIC PER SEGUIRLA DA VICINO', x + 16, y + ph - 26, 'micro', C.lime);
+        ui.text('CLIC PER SEGUIRLA DA VICINO', x + 16, y + ph - 26, 'micro', palette.lime);
     } else if (hit.type === 'star') {
         const sub = world.followSubject({ follow: { kind: 'star' }, system: state.system, time: state.time })?.subject;
-        ui.tag('STELLA DEL SISTEMA', x + 16, y + 16, C.amber);
-        ui.text(sub?.name || 'Stella', x + 16, y + 45, 'mini', C.pale);
+        ui.tag('STELLA DEL SISTEMA', x + 16, y + 16, palette.amber);
+        ui.text(sub?.name || 'Stella', x + 16, y + 45, 'mini', palette.pale);
         if (sub)
             wrapClipText(
                 `Nana di tipo ${sub.spt}, ${Math.round(sub.teff)} K, ${fmtNum(sub.L, 3)} volte la luminosità del Sole.`,
@@ -176,16 +176,16 @@ export function drawHover() {
                 y + 73,
                 pw - 32,
                 'mini',
-                C.muted,
+                palette.muted,
                 3
             );
-        ui.text('CLIC PER SEGUIRLA DA VICINO', x + 16, y + ph - 26, 'micro', C.lime);
+        ui.text('CLIC PER SEGUIRLA DA VICINO', x + 16, y + ph - 26, 'micro', palette.lime);
     } else {
         const m = catalogue.modules[hit.index],
             place = unitPlace(hit.index);
         ui.tag('UNITÀ ' + place.position + ' DI ' + place.count, x + 16, y + 16, sectorColors[m.sector]);
-        ui.text(m.title, x + 16, y + 45, 'mini', C.pale);
-        wrapClipText(m.description, x + 16, y + 73, pw - 32, 'mini', C.muted, 4);
-        ui.text('CLIC PER AVVICINARTI AL PIANETA', x + 16, y + ph - 26, 'micro', C.lime);
+        ui.text(m.title, x + 16, y + 45, 'mini', palette.pale);
+        wrapClipText(m.description, x + 16, y + 73, pw - 32, 'mini', palette.muted, 4);
+        ui.text('CLIC PER AVVICINARTI AL PIANETA', x + 16, y + ph - 26, 'micro', palette.lime);
     }
 }

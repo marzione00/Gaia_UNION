@@ -3,7 +3,7 @@ import { fittedRows } from '../../education/course-ui.js';
 import { moduleKey } from '../../moduli/vista.js';
 import { color } from '../../renderer.js';
 import { FIND_TINT, RARE_TINT } from '../../scene/world/constants.js';
-import { C, T } from '../../ui/toolkit.js';
+import { palette, theme } from '../../ui/toolkit.js';
 import { BIOME } from '../../worlds/biomes/catalogue.js';
 import { METRE } from '../../worlds/explorer.js';
 import { FIND_KINDS } from '../../worlds/finds.js';
@@ -114,9 +114,9 @@ export function exploreUI(m, mobile) {
                     (done && !world.sunNow ? ' · nel diario' : ''),
                 px + 18,
                 py + 18,
-                species ? C.lime : ship ? C.amber : tint
+                species ? palette.lime : ship ? palette.amber : tint
             );
-            wrapClipText(e.data.name, px + 18, py + 44, pw - 36, 'sub', C.pale, 1);
+            wrapClipText(e.data.name, px + 18, py + 44, pw - 36, 'sub', palette.pale, 1);
             ui.text(
                 species
                     ? (e.data.kind === 'plant' ? 'Pianta' : e.data.kind === 'fungus' ? 'Fungo' : 'Animale') +
@@ -144,7 +144,7 @@ export function exploreUI(m, mobile) {
                 px + 18,
                 py + 76,
                 'micro',
-                species ? C.lime : rare ? RARE_TINT : find ? FIND_TINT : ship ? C.amber : tint
+                species ? palette.lime : rare ? RARE_TINT : find ? FIND_TINT : ship ? palette.amber : tint
             );
             // Phones show one trait at a time; wide screens show them all. A site shows its story (1.73.0).
             const parts =
@@ -159,7 +159,7 @@ export function exploreUI(m, mobile) {
             let y = py + 102;
             if (mobile) {
                 const k = Math.min(state.exploreTrait, parts.length - 1);
-                ui.wrap(parts[k], px + 18, y, pw - 36, C.pale, 19, 5, 'micro');
+                ui.wrap(parts[k], px + 18, y, pw - 36, palette.pale, 19, 5, 'micro');
                 if (parts.length > 1) {
                     ui.button(
                         'explore-trait',
@@ -170,8 +170,7 @@ export function exploreUI(m, mobile) {
                         28,
                         () => {
                             state.exploreTrait = (k + 1) % parts.length;
-                        },
-                        { small: true }
+                        }
                     );
                 }
             } else {
@@ -201,7 +200,7 @@ export function exploreUI(m, mobile) {
                 for (const i of pages[k]) {
                     const rows = rowsOf[i],
                         n = Math.min(rows.length, Math.floor((end - y) / 21));
-                    rows.slice(0, n).forEach((row, j) => ui.text(row, px + 18, y + j * 21, 'mini', C.pale));
+                    rows.slice(0, n).forEach((row, j) => ui.text(row, px + 18, y + j * 21, 'mini', palette.pale));
                     y += n * 21 + 9;
                     if (y > end - 21) break;
                 }
@@ -215,15 +214,16 @@ export function exploreUI(m, mobile) {
                         28,
                         () => {
                             state.exploreTrait = (k + 1) % pages.length;
-                        },
-                        { small: true }
+                        }
                     );
             }
             const by = py + ph - 92;
-            ui.button('explore-prev', '◂', px + 16, by + 20, 44, 36, () => selectEntry(state.exploreEntry - 1));
-            ui.buttons.at(-1).label = 'Voce precedente';
-            ui.button('explore-next', '▸', px + 66, by + 20, 44, 36, () => selectEntry(state.exploreEntry + 1));
-            ui.buttons.at(-1).label = 'Voce successiva';
+            ui.button('explore-prev', '◂', px + 16, by + 20, 44, 36, () => selectEntry(state.exploreEntry - 1), {
+                aria: 'Voce precedente'
+            });
+            ui.button('explore-next', '▸', px + 66, by + 20, 44, 36, () => selectEntry(state.exploreEntry + 1), {
+                aria: 'Voce successiva'
+            });
             // The model of the species or of the settlement in the 3D catalogue (1.69.0).
             const model = entryModel(e);
             if (ship) {
@@ -236,12 +236,14 @@ export function exploreUI(m, mobile) {
                     pw - 134,
                     36,
                     shipAction,
-                    { active: true }
+                    {
+                        active: true,
+                        aria:
+                            label === 'TAKE OFF'
+                                ? 'Sali a bordo e decolla verso l’orbita'
+                                : 'Torna alla nave con un viaggio rapido'
+                    }
                 );
-                ui.buttons.at(-1).label =
-                    label === 'TAKE OFF'
-                        ? 'Sali a bordo e decolla verso l’orbita'
-                        : 'Torna alla nave con un viaggio rapido';
             } else
                 ui.button(
                     'explore-register',
@@ -254,10 +256,11 @@ export function exploreUI(m, mobile) {
                     { active: !done, disabled: done }
                 );
             if (model) {
-                ui.button('explore-model', '3D', px + pw - 60, by + 20, 44, 36, () => openCraft(model));
-                ui.buttons.at(-1).label = 'Apri il modello 3D di ' + e.data.name + ' nel catalogo';
+                ui.button('explore-model', '3D', px + pw - 60, by + 20, 44, 36, () => openCraft(model), {
+                    aria: 'Apri il modello 3D di ' + e.data.name + ' nel catalogo'
+                });
             }
-        } else wrapClipText(lifelessReason(world.surface.genome), px + 18, py + 52, pw - 36, 'body', C.pale, 6);
+        } else wrapClipText(lifelessReason(world.surface.genome), px + 18, py + 52, pw - 36, 'body', palette.pale, 6);
         const sun = world.sunNow,
             hour = sun
                 ? ` · ore ${String(Math.floor(sun.hour)).padStart(2, '0')}:${String(Math.floor((sun.hour % 1) * 60)).padStart(2, '0')}`
@@ -267,14 +270,13 @@ export function exploreUI(m, mobile) {
             px + 18,
             py + ph - 26,
             'micro',
-            C.muted
+            palette.muted
         );
         // The sun of the landing site and, for an animal, its group: both open «Che cosa succede».
         if (sun) {
             ui.button('ground-sun', 'SOLE', px + pw - 16 - 62, py + 10, 62, 26, () => followGround(null), {
-                small: true
+                aria: 'Il sole e il giorno del sito: che cosa succede'
             });
-            ui.buttons.at(-1).label = 'Il sole e il giorno del sito: che cosa succede';
         }
         // The teaching module that stands at this place (1.82.0).
         const lesson = e && moduleShelf?.at(m.id, e.type, e.index);
@@ -287,15 +289,13 @@ export function exploreUI(m, mobile) {
                 84,
                 26,
                 () => moduleShelf.openModule(moduleKey(m.id, lesson.id)),
-                { small: true, active: true }
+                { active: true, aria: `Apri il modulo «${lesson.titolo}»` }
             );
-            ui.buttons.at(-1).label = `Apri il modulo «${lesson.titolo}»`;
         }
         if (e?.type === 'species' && e.data.kind === 'animal' && world.eco) {
             ui.button('ground-follow', 'SEGUI', px + pw - 16 - 62 - 68, py + 10, 62, 26, () => followGround(e.index), {
-                small: true
+                aria: 'Segui ' + e.data.name + ' e guarda che cosa succede'
             });
-            ui.buttons.at(-1).label = 'Segui ' + e.data.name + ' e guarda che cosa succede';
         }
         if (mobile) {
             ui.button(
@@ -308,9 +308,8 @@ export function exploreUI(m, mobile) {
                 () => {
                     state.exploreCard = false;
                 },
-                { small: true }
+                { aria: 'Chiudi la scheda e mostra i controlli dell’esploratore' }
             );
-            ui.buttons.at(-1).label = 'Chiudi la scheda e mostra i controlli dell’esploratore';
         }
     }
     if (!mobile) {
@@ -321,7 +320,7 @@ export function exploreUI(m, mobile) {
             35,
             h - 112,
             'micro',
-            C.muted
+            palette.muted
         );
         for (const p of world.projections) {
             if (
@@ -362,8 +361,8 @@ export function exploreUI(m, mobile) {
                 (state.flight && x < 620 && y + 26 > h - 126 - PLANCIA_H)
             )
                 continue;
-            renderer.roundRect(x, y, tw, 26, 13, color(T.bg, 0.88), on ? tint : color(T.line, 1));
-            ui.text(label, x + 12, y + 6, 'mini', on ? C.pale : C.muted);
+            renderer.roundRect(x, y, tw, 26, 13, color(theme.bg, 0.88), on ? tint : color(theme.line, 1));
+            ui.text(label, x + 12, y + 6, 'mini', on ? palette.pale : palette.muted);
         }
     }
     signalBeacons(mobile);
@@ -377,8 +376,7 @@ export function exploreUI(m, mobile) {
             h - 86,
             mobile ? 120 : 220,
             36,
-            stopExplore,
-            { small: mobile }
+            stopExplore
         );
         ui.button(
             'back-planet',
@@ -387,8 +385,7 @@ export function exploreUI(m, mobile) {
             h - 86,
             mobile ? 105 : 190,
             36,
-            () => route('orbit'),
-            { small: mobile }
+            () => route('orbit')
         );
     }
     chartUI(mobile);

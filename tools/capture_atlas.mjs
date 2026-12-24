@@ -4,7 +4,7 @@ import vm from 'node:vm';
 import { resolve } from 'node:path';
 import { fixture } from './atlas-fixture.mjs';
 import { color } from '../src/renderer.js';
-import { C } from '../src/ui/toolkit.js';
+import { palette } from '../src/ui/toolkit.js';
 import { vsMesh, fsMesh } from '../src/scene/shaders.js';
 const out = resolve(process.argv[2] || 'qa-atlas/render');
 fs.mkdirSync(out, { recursive: true });
@@ -45,7 +45,7 @@ for (const [name, w, h, sheet, scale] of [
     f.draw();
     f.R.uiData = [];
     f.U.begin();
-    vm.runInNewContext('(' + common + ')', { R: f.R, U: f.U, S: f.state, C, color, nav })();
+    vm.runInNewContext('(' + common + ')', { R: f.R, U: f.U, S: f.state, C: palette, color, nav })();
     f.A.draw(f.U);
     f.A.drawOverlay(f.U);
     const meshes = Object.fromEntries([...f.R.meshes].map(([id, m]) => [id, { v: [...m.v], i: [...m.i] }]));

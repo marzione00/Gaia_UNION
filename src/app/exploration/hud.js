@@ -1,6 +1,6 @@
 /** The dashboard of the explorer. */
 import { color } from '../../renderer.js';
-import { C, caseLabel, T } from '../../ui/toolkit.js';
+import { palette, caseLabel, theme } from '../../ui/toolkit.js';
 import { pointOf } from '../../worlds/compass.js';
 import { jumpOf, METRE, PACK } from '../../worlds/explorer.js';
 import { strengthWord, WEATHER_KINDS } from '../../worlds/weather.js';
@@ -121,8 +121,8 @@ export function sidewaysHint() {
     const t = 'Meglio in verticale: ruota il telefono',
         tw = renderer.textWidth(t, 'micro') + 28,
         x = Math.round(w / 2 - tw / 2);
-    renderer.roundRect(x, 100, tw, 26, 13, color(T.bg, 0.9), color(T.line, 1));
-    ui.text(t, w / 2, 106, 'micro', C.pale, { align: 'center' });
+    renderer.roundRect(x, 100, tw, 26, 13, color(theme.bg, 0.9), color(theme.line, 1));
+    ui.text(t, w / 2, 106, 'micro', palette.pale, { align: 'center' });
 }
 
 const KEY_LINES = [
@@ -167,12 +167,12 @@ export function explorerHUD(mobile, card, tint) {
         rover = A.mode === 'rover',
         ship = shipLabel(),
         shelf = moduleShelf?.planet(selected().id);
-    const G = { moto: C.lime, strumenti: C.cyan, viaggio: C.purple, studio: MODULE_TINT };
+    const G = { moto: palette.lime, strumenti: palette.cyan, viaggio: palette.purple, studio: MODULE_TINT };
     const fuel = (x, y, bw, bh) => {
         if (rover) return;
         const f = Math.max(0, Math.min(1, (A.fuel ?? PACK.burn) / PACK.burn));
-        renderer.rect(x + 8, y + bh - 6, bw - 16, 3, color(T.ink, 0.35));
-        renderer.rect(x + 8, y + bh - 6, (bw - 16) * f, 3, A.boosting ? C.amber : color(T.ink, 0.85));
+        renderer.rect(x + 8, y + bh - 6, bw - 16, 3, color(theme.ink, 0.35));
+        renderer.rect(x + 8, y + bh - 6, (bw - 16) * f, 3, A.boosting ? palette.amber : color(theme.ink, 0.85));
     };
     const jumpHint = 'Salta con la gravità del pianeta; tieni premuto per accendere lo zaino a reazione';
     const shipHint =
@@ -232,7 +232,7 @@ export function explorerHUD(mobile, card, tint) {
             y = h - 126 - PLANCIA_H,
             tab = state.plancia || 'stato';
         ui.panel(x, y, hw, PLANCIA_H, tint, 0.86);
-        ui.tag(L.tag, x + 18, y + 14, C.lime);
+        ui.tag(L.tag, x + 18, y + 14, palette.lime);
         [
             ['stato', 'STATO'],
             ['tasti', 'TASTI'],
@@ -249,9 +249,8 @@ export function explorerHUD(mobile, card, tint) {
                     state.plancia = k;
                     signatures.buttons = '';
                 },
-                { small: true, active: tab === k }
+                { active: tab === k, aria: 'Plancia: ' + caseLabel(label) }
             );
-            ui.buttons.at(-1).label = 'Plancia: ' + caseLabel(label);
         });
         const lines =
             tab === 'tasti'
@@ -268,7 +267,7 @@ export function explorerHUD(mobile, card, tint) {
                 y + 70 + i * 18,
                 hw - 36,
                 'micro',
-                tab === 'stato' && i === 2 ? (state.scanInfo?.name ? C.lime : C.muted) : C.pale,
+                tab === 'stato' && i === 2 ? (state.scanInfo?.name ? palette.lime : palette.muted) : palette.pale,
                 1
             )
         );
@@ -311,15 +310,15 @@ export function explorerHUD(mobile, card, tint) {
     } else if (!card) {
         const y = 196;
         ui.panel(18, y, w - 36, 74, tint, 0.84);
-        ui.tag(L.tag, 36, y + 14, C.lime);
-        wrapClipText(L.motion, 36, y + 32, w - 72, 'micro', C.pale, 1);
+        ui.tag(L.tag, 36, y + 14, palette.lime);
+        wrapClipText(L.motion, 36, y + 32, w - 72, 'micro', palette.pale, 1);
         wrapClipText(
             state.scanInfo || !L.goal ? L.scanner : L.goal,
             36,
             y + 51,
             w - 72,
             'micro',
-            state.scanInfo?.name ? C.lime : C.muted,
+            state.scanInfo?.name ? palette.lime : palette.muted,
             1
         );
         // The other instruments in two rows of icons below the panel, the card of the entry first.
@@ -362,18 +361,19 @@ export function explorerHUD(mobile, card, tint) {
             () => {
                 state.jumpAsk = true;
             },
-            { active: !rover, disabled: rover }
+            { active: !rover, disabled: rover, aria: jumpHint }
         );
-        ui.buttons.at(-1).label = jumpHint;
         fuel(bx, jy, 116, jh);
-        ui.button('explore-rover', rover ? 'SCENDI' : 'ROVER', bx, ry, 116, 36, roverToggle, { small: true });
-        ui.buttons.at(-1).label = rover ? 'Scendi dal rover' : 'Sali sul rover';
-        ui.button('explore-scan', 'SCANNER', bx, sy, 116, 36, scan, { small: true });
-        ui.buttons.at(-1).label = 'Scanner: registra nel diario la specie o il luogo più vicino';
+        ui.button('explore-rover', rover ? 'SCENDI' : 'ROVER', bx, ry, 116, 36, roverToggle, {
+            aria: rover ? 'Scendi dal rover' : 'Sali sul rover'
+        });
+        ui.button('explore-scan', 'SCANNER', bx, sy, 116, 36, scan, {
+            aria: 'Scanner: registra nel diario la specie o il luogo più vicino'
+        });
     }
     const z = stickZone();
     if (z) {
-        renderer.roundRect(z.x - z.r, z.y - z.r, 2 * z.r, 2 * z.r, z.r, color(T.bg, 0.55), color(T.line, 1));
+        renderer.roundRect(z.x - z.r, z.y - z.r, 2 * z.r, 2 * z.r, z.r, color(theme.bg, 0.55), color(theme.line, 1));
         const v = input.stick?.v || [0, 0],
             kx = z.x + v[0] * z.r * 0.6,
             ky = z.y + v[1] * z.r * 0.6;
@@ -383,8 +383,8 @@ export function explorerHUD(mobile, card, tint) {
             48,
             48,
             24,
-            input.stick ? C.cyan : color(T.raised, 0.95),
-            color(T.line, 1)
+            input.stick ? palette.cyan : color(theme.raised, 0.95),
+            color(theme.line, 1)
         );
     }
 }

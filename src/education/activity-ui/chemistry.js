@@ -1,6 +1,6 @@
 /** Activities of chemistry: ions and shapes of molecules. */
 import { clamp, color } from '../../renderer.js';
-import { C } from '../../ui/toolkit.js';
+import { palette } from '../../ui/toolkit.js';
 import {
     checkIonic,
     checkVsepr,
@@ -27,13 +27,13 @@ export const chemistryMethods = {
                 this.startCompound();
             };
         this.pager(f, 'compound', 'COMPOSTO', this.compound % n, n, state.solved.includes(c.id), go, 'Composto');
-        f.text(`Scrivi la formula del ${c.name}.`, 'body', C.pale);
+        f.text(`Scrivi la formula del ${c.name}.`, 'body', palette.pale);
         const choose = (key, i, qs) => {
             if (i.polyatomic) {
                 f.text(
                     `${key === 'qc' ? 'Catione' : 'Anione'}: ione ${i.name} ${ionLabel(i)}, carica ${signed(i.charge)}.`,
                     'mini',
-                    C.pale
+                    palette.pale
                 );
                 return;
             }
@@ -98,9 +98,9 @@ export const chemistryMethods = {
             f.text(
                 `Carica totale: ${this.n} · (${signed(this.qc)}) + ${this.m} · (${signed(this.qa)}) = ${tot === 0 ? '0' : signed(tot)}`,
                 'mini',
-                tot === 0 ? C.lime : C.amber
+                tot === 0 ? palette.lime : palette.amber
             );
-        } else f.text('Scegli prima le cariche dei due ioni.', 'mini', C.muted);
+        } else f.text('Scegli prima le cariche dei due ioni.', 'mini', palette.muted);
         f.buttons(
             [
                 {
@@ -118,7 +118,7 @@ export const chemistryMethods = {
             ],
             110
         );
-        if (this.message) f.text(this.message, 'mini', this.revealed ? C.lime : C.amber);
+        if (this.message) f.text(this.message, 'mini', this.revealed ? palette.lime : palette.amber);
     },
 
     tokens(x, y, w, h, cat, an) {
@@ -128,11 +128,11 @@ export const chemistryMethods = {
         let px = x + (w - k * (size + 6)) / 2;
         const one = (i, fill, edge) => {
             R.roundRect(px, y + (h - size) / 2, size, size, size / 2, fill, edge);
-            this.centre(ionLabel(i), px + size / 2, y + h / 2 - 7, size > 34 ? 'mini' : 'micro', C.pale);
+            this.centre(ionLabel(i), px + size / 2, y + h / 2 - 7, size > 34 ? 'mini' : 'micro', palette.pale);
             px += size + 6;
         };
-        for (let i = 0; i < this.n; i++) one(cat, color('#e4c18b', 0.3), C.amber);
-        for (let i = 0; i < this.m; i++) one(an, color('#74d8d4', 0.3), C.cyan);
+        for (let i = 0; i < this.n; i++) one(cat, color('#e4c18b', 0.3), palette.amber);
+        for (let i = 0; i < this.m; i++) one(an, color('#74d8d4', 0.3), palette.cyan);
     },
 
     // ---------- VSEPR ----------
@@ -202,12 +202,16 @@ export const chemistryMethods = {
             f.text(
                 `${info.notation}: ${this.x} atomi legati, ${this.e} ${this.e === 1 ? 'coppia solitaria' : 'coppie solitarie'}.`,
                 'mini',
-                C.pale
+                palette.pale
             );
             f.buttons(controls, 70);
             this.molecule(f, this.x, this.e, paused);
-            f.text(`Geometria elettronica: ${info.electron}. Forma della molecola: ${info.shape}.`, 'mini', C.lime);
-            f.text(`Angolo di legame: ${info.angle}. Esempi: ${info.examples}.`, 'mini', C.muted);
+            f.text(
+                `Geometria elettronica: ${info.electron}. Forma della molecola: ${info.shape}.`,
+                'mini',
+                palette.lime
+            );
+            f.text(`Angolo di legame: ${info.angle}. Esempi: ${info.examples}.`, 'mini', palette.muted);
             return;
         }
         const c = VSEPR_CHALLENGES[this.challenge % VSEPR_CHALLENGES.length],
@@ -215,12 +219,12 @@ export const chemistryMethods = {
         f.text(
             `Molecola ${(this.challenge % VSEPR_CHALLENGES.length) + 1} di ${VSEPR_CHALLENGES.length}: ${c.formula}${done ? ' · risolta' : ''}`,
             'body',
-            C.pale
+            palette.pale
         );
-        f.text(c.hint, 'mini', C.muted);
-        f.text(`Imposta i domini: ${info.notation} (${this.x} atomi, ${this.e} coppie).`, 'mini', C.pale);
+        f.text(c.hint, 'mini', palette.muted);
+        f.text(`Imposta i domini: ${info.notation} (${this.x} atomi, ${this.e} coppie).`, 'mini', palette.pale);
         f.buttons(controls, 70);
-        f.text('Scegli la forma della molecola:', 'mini', C.pale);
+        f.text('Scegli la forma della molecola:', 'mini', palette.pale);
         f.buttons(
             shapeOptions(c).map((s, i) => ({
                 id: 'act-shape-' + i,
@@ -262,7 +266,7 @@ export const chemistryMethods = {
             ],
             110
         );
-        if (this.message) f.text(this.message, 'mini', this.revealed ? C.lime : C.amber);
+        if (this.message) f.text(this.message, 'mini', this.revealed ? palette.lime : palette.amber);
         if (this.revealed) this.molecule(f, c.x, c.e, paused);
     },
 
@@ -309,7 +313,7 @@ export const chemistryMethods = {
                 ...pos.lonePairs.map(v => ({ ...project(v.map(n => n * 0.62)), kind: 'pair' }))
             ].sort((p, q) => p.z - q.z);
             for (const p of items.filter(p => p.z < 0)) this.part(p, cx, cy);
-            R.roundRect(cx - 15, cy - 15, 30, 30, 15, color('#e4c18b', 0.95), C.amber);
+            R.roundRect(cx - 15, cy - 15, 30, 30, 15, color('#e4c18b', 0.95), palette.amber);
             for (const p of items.filter(p => p.z >= 0)) this.part(p, cx, cy);
         });
     },
@@ -319,7 +323,7 @@ export const chemistryMethods = {
             s = 1 + p.z * 0.18;
         if (p.kind === 'atom') {
             R.line([cx, cy], [p.x, p.y], color('#9fb4b9', 0.85), 3);
-            R.roundRect(p.x - 11 * s, p.y - 11 * s, 22 * s, 22 * s, 11 * s, color('#74d8d4', 0.92), C.cyan);
+            R.roundRect(p.x - 11 * s, p.y - 11 * s, 22 * s, 22 * s, 11 * s, color('#74d8d4', 0.92), palette.cyan);
         } else {
             R.roundRect(
                 p.x - 16 * s,
@@ -330,8 +334,8 @@ export const chemistryMethods = {
                 color('#b1a2df', 0.34),
                 [0.69, 0.64, 0.87, 0.8]
             );
-            R.roundRect(p.x - 7 * s, p.y - 2, 4, 4, 2, C.purple);
-            R.roundRect(p.x + 3 * s, p.y - 2, 4, 4, 2, C.purple);
+            R.roundRect(p.x - 7 * s, p.y - 2, 4, 4, 2, palette.purple);
+            R.roundRect(p.x + 3 * s, p.y - 2, 4, 4, 2, palette.purple);
         }
     }
 };

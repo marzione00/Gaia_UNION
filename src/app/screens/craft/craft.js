@@ -3,7 +3,7 @@ import { chainable } from '../../../craft/esercizi-catene.js';
 import { craftStep } from '../../../craft/registry.js';
 import { clamp, color } from '../../../renderer.js';
 import { AREAS } from '../../../scene/systems.js';
-import { C, DISCIPLINE } from '../../../ui/toolkit.js';
+import { palette, DISCIPLINE } from '../../../ui/toolkit.js';
 import { catalogue, renderer, ui, world } from '../../core/context.js';
 import {
     catalogueText,
@@ -92,8 +92,8 @@ export function craftUI() {
         : 'Costruzione del modello in corso';
     // The list: groups, this system or the whole galaxy, then one page of models.
     const listUI = (x, y, lw, lh) => {
-        ui.panel(x, y, lw, lh, C.lime, 0.78);
-        ui.tag(`${items.length} MODELLI`, x + 18, y + 18, C.lime);
+        ui.panel(x, y, lw, lh, palette.lime, 0.78);
+        ui.tag(`${items.length} MODELLI`, x + 18, y + 18, palette.lime);
         // Two families (1.69.0): stations and ships of the systems, models of the living worlds of the planets.
         const fam = familyOf(),
             gw = (lw - 36 - 6) / 2,
@@ -116,10 +116,14 @@ export function craftUI() {
                     state.craftGroup = 'tutti';
                     state.craftPage = null;
                 },
-                { active: fam === id, small: true }
+                {
+                    active: fam === id,
+                    aria:
+                        id === 'spazio'
+                            ? 'Stazioni e navi dei sistemi'
+                            : 'Specie, edifici, abitanti e rover dei pianeti'
+                }
             );
-            ui.buttons.at(-1).label =
-                id === 'spazio' ? 'Stazioni e navi dei sistemi' : 'Specie, edifici, abitanti e rover dei pianeti';
         });
         groups.forEach(([id, label], i) => {
             ui.button(
@@ -133,7 +137,7 @@ export function craftUI() {
                     state.craftGroup = id;
                     state.craftPage = null;
                 },
-                { active: group === id, small: true }
+                { active: group === id }
             );
         });
         [
@@ -151,10 +155,14 @@ export function craftUI() {
                     state.craftScope = id;
                     state.craftPage = null;
                 },
-                { active: (state.craftScope || 'sistema') === id, small: true }
+                {
+                    active: (state.craftScope || 'sistema') === id,
+                    aria:
+                        id === 'sistema'
+                            ? 'Modelli del sistema ' + AREAS[e.system].name
+                            : 'Modelli di tutta la galassia'
+                }
             );
-            ui.buttons.at(-1).label =
-                id === 'sistema' ? 'Modelli del sistema ' + AREAS[e.system].name : 'Modelli di tutta la galassia';
         });
         const top = y + 96 + gh,
             rows = Math.max(1, Math.floor((lh - 96 - gh - 52) / 40)),
@@ -175,27 +183,24 @@ export function craftUI() {
                     pickCraft(m);
                     if (mobile) state.craftListOpen = false;
                 },
-                { active: m.id === e.id, small: true }
+                { active: m.id === e.id, aria: m.name + ', ' + modelKind(m).toLowerCase() }
             );
-            ui.buttons.at(-1).label = m.name + ', ' + modelKind(m).toLowerCase();
         });
         const py = y + lh - 46;
         ui.button('craft-page-prev', '◂', x + 18, py, 44, 34, () => state.craftPage--, {
             disabled: state.craftPage <= 0,
-            small: true
+            aria: 'Pagina precedente dell’elenco'
         });
-        ui.buttons.at(-1).label = 'Pagina precedente dell’elenco';
         ui.button('craft-page-next', '▸', x + lw - 62, py, 44, 34, () => state.craftPage++, {
             disabled: state.craftPage >= pages - 1,
-            small: true
+            aria: 'Pagina successiva dell’elenco'
         });
-        ui.buttons.at(-1).label = 'Pagina successiva dell’elenco';
         ui.text(
             `PAGINA ${state.craftPage + 1} DI ${pages}`,
             x + lw / 2 - renderer.textWidth(`PAGINA ${state.craftPage + 1} DI ${pages}`, 'micro', 0.7) / 2,
             py + 11,
             'micro',
-            C.muted,
+            palette.muted,
             { track: 0.7 }
         );
     };
@@ -223,13 +228,13 @@ export function craftUI() {
             ui.tag(card.kind.toUpperCase(), cx + 18, 263, tint);
             let y = 292;
             for (const line of card.lines) {
-                const n = ui.wrap(line, cx + 18, y, cw - 36, C.pale, 19, 2, 'mini');
+                const n = ui.wrap(line, cx + 18, y, cw - 36, palette.pale, 19, 2, 'mini');
                 y += 19 * Math.max(1, n || 1) + 4;
             }
             y += 6;
-            const n = ui.wrap(card.about, cx + 18, y, cw - 36, C.muted, 19, 5, 'mini');
+            const n = ui.wrap(card.about, cx + 18, y, cw - 36, palette.muted, 19, 5, 'mini');
             y += 19 * Math.max(1, n || 1) + 8;
-            if (y < 245 + ch - 100) ui.wrap(tris, cx + 18, y, cw - 36, C.dim, 17, 2, 'micro');
+            if (y < 245 + ch - 100) ui.wrap(tris, cx + 18, y, cw - 36, palette.dim, 17, 2, 'micro');
             const bw = (cw - 42) / 2;
             if (living) {
                 ui.button(
@@ -240,12 +245,14 @@ export function craftUI() {
                     bw,
                     40,
                     () => route('surface', { selected: e.planet }),
-                    { active: true }
+                    {
+                        active: true,
+                        aria:
+                            'Scendi sulla superficie del pianeta ' +
+                            (catalogue.modules[e.planet]?.title || '') +
+                            ', dove si trova il modello'
+                    }
                 );
-                ui.buttons.at(-1).label =
-                    'Scendi sulla superficie del pianeta ' +
-                    (catalogue.modules[e.planet]?.title || '') +
-                    ', dove si trova il modello';
             } else {
                 ui.button(
                     'craft-system',
@@ -255,9 +262,8 @@ export function craftUI() {
                     bw,
                     40,
                     () => enterSystem(e.system),
-                    { active: true }
+                    { active: true, aria: 'Vai al sistema ' + AREAS[e.system].name + ', dove si trova il modello' }
                 );
-                ui.buttons.at(-1).label = 'Vai al sistema ' + AREAS[e.system].name + ', dove si trova il modello';
             }
             ui.button(
                 'craft-turn',
@@ -266,15 +272,20 @@ export function craftUI() {
                 245 + ch - 56,
                 bw,
                 40,
-                () => (state.craftTurn = state.craftTurn === false)
+                () => (state.craftTurn = state.craftTurn === false),
+                { aria: state.craftTurn === false ? 'Fai ruotare il modello' : 'Ferma la rotazione del modello' }
             );
-            ui.buttons.at(-1).label =
-                state.craftTurn === false ? 'Fai ruotare il modello' : 'Ferma la rotazione del modello';
             if (canDrill) {
-                ui.button('craft-drill', 'ESERCIZI SULLA STAZIONE', cx + 16, 245 + ch - 104, cw - 32, 40, () =>
-                    openStationDrill(e)
+                ui.button(
+                    'craft-drill',
+                    'ESERCIZI SULLA STAZIONE',
+                    cx + 16,
+                    245 + ch - 104,
+                    cw - 32,
+                    40,
+                    () => openStationDrill(e),
+                    { aria: 'Esercizi di stechiometria e velocità con la ricetta di questa stazione' }
                 );
-                ui.buttons.at(-1).label = 'Esercizi di stechiometria e velocità con la ricetta di questa stazione';
             }
         }
         if (living)
@@ -283,12 +294,14 @@ export function craftUI() {
             );
         else ui.button('back-system', 'TORNA AL SISTEMA', 35, h - 88, 220, 39, () => enterSystem(state.system));
         const bx = w / 2 - 166;
-        ui.button('craft-prev', '◂ PRECEDENTE', bx, h - 77, 120, 30, () => step(-1), { small: true });
-        ui.buttons.at(-1).label = 'Modello precedente dell’elenco';
+        ui.button('craft-prev', '◂ PRECEDENTE', bx, h - 77, 120, 30, () => step(-1), {
+            aria: 'Modello precedente dell’elenco'
+        });
         ui.button('craft-zoom-in', '+', bx + 128, h - 77, 34, 30, () => changeZoom(0.86));
         ui.button('craft-zoom-out', '−', bx + 170, h - 77, 34, 30, () => changeZoom(1 / 0.86));
-        ui.button('craft-next', 'SUCCESSIVO ▸', bx + 212, h - 77, 120, 30, () => step(1), { small: true });
-        ui.buttons.at(-1).label = 'Modello successivo dell’elenco';
+        ui.button('craft-next', 'SUCCESSIVO ▸', bx + 212, h - 77, 120, 30, () => step(1), {
+            aria: 'Modello successivo dell’elenco'
+        });
         return;
     }
     // Phones: the card or the list under the model, the way back and the zoom at the bottom.
@@ -314,15 +327,16 @@ export function craftUI() {
             lines = living ? card.lines : [card.lines[0], 'Sistema ' + AREAS[e.system].name, ...card.lines.slice(2)];
         for (const line of lines) {
             if (y + 17 > end) break;
-            const n = ui.wrap(line, 36, y, pw - 36, C.pale, 17, y + 34 <= end ? 2 : 1, 'micro');
+            const n = ui.wrap(line, 36, y, pw - 36, palette.pale, 17, y + 34 <= end ? 2 : 1, 'micro');
             y += 17 * Math.max(1, n || 1) + 4;
         }
         if (y + 21 <= end)
-            ui.wrap(card.about, 36, y + 4, pw - 36, C.muted, 17, Math.floor((end - y - 4) / 17), 'micro');
+            ui.wrap(card.about, 36, y + 4, pw - 36, palette.muted, 17, Math.floor((end - y - 4) / 17), 'micro');
         const n = canDrill ? 4 : 3,
             bw = (pw - 36 - 6 * (n - 1)) / n;
-        ui.button('craft-prev', '◂', 34, py + ph - 52, bw, 38, () => step(-1));
-        ui.buttons.at(-1).label = 'Modello precedente dell’elenco';
+        ui.button('craft-prev', '◂', 34, py + ph - 52, bw, 38, () => step(-1), {
+            aria: 'Modello precedente dell’elenco'
+        });
         ui.button(
             'craft-list',
             'Elenco',
@@ -334,17 +348,16 @@ export function craftUI() {
                 state.craftListOpen = true;
                 state.craftPage = null;
             },
-            { active: true, small: true }
+            { active: true, aria: 'Apri l’elenco dei modelli' }
         );
-        ui.buttons.at(-1).label = 'Apri l’elenco dei modelli';
         if (canDrill) {
             ui.button('craft-drill', 'Esercizi', 46 + 2 * bw, py + ph - 52, bw, 38, () => openStationDrill(e), {
-                small: true
+                aria: 'Esercizi di stechiometria e velocità con la ricetta di questa stazione'
             });
-            ui.buttons.at(-1).label = 'Esercizi di stechiometria e velocità con la ricetta di questa stazione';
         }
-        ui.button('craft-next', '▸', 34 + (n - 1) * (bw + 6), py + ph - 52, bw, 38, () => step(1));
-        ui.buttons.at(-1).label = 'Modello successivo dell’elenco';
+        ui.button('craft-next', '▸', 34 + (n - 1) * (bw + 6), py + ph - 52, bw, 38, () => step(1), {
+            aria: 'Modello successivo dell’elenco'
+        });
     }
     ui.button(
         living ? 'back-planet' : 'back-system',
@@ -371,7 +384,6 @@ export function craftUI() {
         52,
         30,
         () => (state.craftTurn = state.craftTurn === false),
-        { small: true }
+        { aria: state.craftTurn === false ? 'Fai ruotare il modello' : 'Ferma la rotazione del modello' }
     );
-    ui.buttons.at(-1).label = state.craftTurn === false ? 'Fai ruotare il modello' : 'Ferma la rotazione del modello';
 }

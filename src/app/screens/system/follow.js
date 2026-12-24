@@ -4,7 +4,7 @@ import { whatHappens } from '../../../craft/succede.js';
 import { instrumentForRow } from '../../../navigation/instruments.js';
 import { color } from '../../../renderer.js';
 import { followFrame } from '../../../scene/world/follow.js';
-import { C, caseLabel } from '../../../ui/toolkit.js';
+import { palette, caseLabel } from '../../../ui/toolkit.js';
 import { book, catalogue, renderer, ui, world } from '../../core/context.js';
 import { state } from '../../core/state.js';
 import { wrapClipText } from '../../core/text.js';
@@ -62,12 +62,13 @@ export function followPanel(F, areaTint, close = stopFollow, closeLabel = null) 
         compact = mobile || ph < 520;
     ui.panel(x, y, pw, ph, tint, 0.92);
     ui.tag(v.tag, x + 18, y + 19, tint);
-    ui.button('follow-close', 'CHIUDI', x + pw - 16 - 78, y + 11, 78, 28, close, { small: true });
-    ui.buttons.at(-1).label =
-        closeLabel ||
-        (close === stopFollow
-            ? 'Smetti di seguire e torna alla vista del sistema'
-            : 'Chiudi il pannello e torna all’esplorazione');
+    ui.button('follow-close', 'CHIUDI', x + pw - 16 - 78, y + 11, 78, 28, close, {
+        aria:
+            closeLabel ||
+            (close === stopFollow
+                ? 'Smetti di seguire e torna alla vista del sistema'
+                : 'Chiudi il pannello e torna all’esplorazione')
+    });
     let yy = y + 46;
     // Phones and low windows show the numbers and the concept one at a time.
     const page = compact ? state.followPage || 'numeri' : 'tutto';
@@ -82,18 +83,17 @@ export function followPanel(F, areaTint, close = stopFollow, closeLabel = null) 
             () => {
                 state.followPage = page === 'numeri' ? 'concetto' : 'numeri';
             },
-            { small: true }
+            { aria: page === 'numeri' ? 'Mostra il concetto' : 'Mostra i numeri' }
         );
-        ui.buttons.at(-1).label = page === 'numeri' ? 'Mostra il concetto' : 'Mostra i numeri';
-        wrapClipText(v.title, x + 18, yy, pw - 36 - 110, 'mini', C.pale, 1);
+        wrapClipText(v.title, x + 18, yy, pw - 36 - 110, 'mini', palette.pale, 1);
         yy += 28;
     } else {
         const n = renderer.multilineCount(v.title, pw - 36, 'sub', 2);
-        wrapClipText(v.title, x + 18, yy, pw - 36, 'sub', C.pale, 2);
+        wrapClipText(v.title, x + 18, yy, pw - 36, 'sub', palette.pale, 2);
         yy += n * 25 + 2;
     }
     if (v.subtitle && !short && !(compact && v.pages)) {
-        wrapClipText(v.subtitle, x + 18, yy, pw - 36, 'micro', hex ? color(hex) : C.lime, 1);
+        wrapClipText(v.subtitle, x + 18, yy, pw - 36, 'micro', hex ? color(hex) : palette.lime, 1);
         yy += 20;
     }
     // Planets with an atmosphere (1.59.0) have three pages: orbit, atmosphere and sky.
@@ -112,9 +112,8 @@ export function followPanel(F, areaTint, close = stopFollow, closeLabel = null) 
                 () => {
                     state.followTab = p.key;
                 },
-                { small: true, active: p === tab }
+                { active: p === tab, aria: 'Mostra ' + caseLabel(p.label).toLowerCase() }
             );
-            ui.buttons.at(-1).label = 'Mostra ' + caseLabel(p.label).toLowerCase();
         });
         yy += 34;
     }
@@ -128,8 +127,8 @@ export function followPanel(F, areaTint, close = stopFollow, closeLabel = null) 
                 renderer.multilineCount(label, vx - x - 24, 'micro', 2)
             );
             if (yy + n * 15 > y + ph - 60) break;
-            ui.wrap(label, x + 18, yy, vx - x - 24, C.muted, 15, 2, 'micro');
-            ui.wrap(value, vx, yy, vw, C.pale, 15, 2, 'micro');
+            ui.wrap(label, x + 18, yy, vx - x - 24, palette.muted, 15, 2, 'micro');
+            ui.wrap(value, vx, yy, vw, palette.pale, 15, 2, 'micro');
             yy += n * 15 + 5;
         }
     }
@@ -145,12 +144,12 @@ export function followPanel(F, areaTint, close = stopFollow, closeLabel = null) 
         yy += 18;
         if (!short) {
             const n = mobile ? 1 : renderer.multilineCount(tab.concept.title, pw - 36, 'micro', 2);
-            ui.wrap(tab.concept.title, x + 18, yy, pw - 36, C.pale, 15, n, 'micro');
+            ui.wrap(tab.concept.title, x + 18, yy, pw - 36, palette.pale, 15, n, 'micro');
             yy += n * 15 + 4;
         }
         const lh = short ? 14 : 15,
             room = Math.floor((y + ph - 60 - yy) / lh);
-        if (room > 0) ui.wrap(tab.concept.text, x + 18, yy, pw - 36, C.muted, lh, room, 'micro');
+        if (room > 0) ui.wrap(tab.concept.text, x + 18, yy, pw - 36, palette.muted, lh, room, 'micro');
     }
     // The unit of the concept, then the exercises of a station, the catalogue or the planet of a unit.
     const bw = (pw - 38) / 2,
@@ -158,10 +157,9 @@ export function followPanel(F, areaTint, close = stopFollow, closeLabel = null) 
         chapter = !!unit && !!book?.has(unit.id);
     ui.button('follow-unit', 'APRI L’UNITÀ', x + 16, y + ph - 52, bw, 38, () => openCourse(unit.id), {
         active: true,
-        small: mobile,
-        disabled: !unit
+        disabled: !unit,
+        aria: 'Apri l’unità «' + tab.concept.title + '»'
     });
-    ui.buttons.at(-1).label = 'Apri l’unità «' + tab.concept.title + '»';
     const e = v.catalog ? CRAFT_BY_ID.get(v.catalog) : null;
     if (v.drill && e) {
         ui.button(
@@ -176,18 +174,15 @@ export function followPanel(F, areaTint, close = stopFollow, closeLabel = null) 
                 state.craftModel = e.id;
                 openStationDrill(e);
             },
-            { small: mobile }
+            { aria: 'Esercizi sulla ricetta di ' + e.name }
         );
-        ui.buttons.at(-1).label = 'Esercizi sulla ricetta di ' + e.name;
     } else if (e) {
         ui.button('follow-catalog', 'CATALOGO', x + 22 + bw, y + ph - 52, bw, 38, () => openCraft(e.id), {
-            small: mobile
+            aria: 'Apri ' + e.name + ' nel catalogo 3D'
         });
-        ui.buttons.at(-1).label = 'Apri ' + e.name + ' nel catalogo 3D';
     } else if (sub.kind === 'planet' && sub.unit) {
         ui.button('follow-planet', 'PIANETA 3D', x + 22 + bw, y + ph - 52, bw, 38, () => enterPlanet(sub.unit.index), {
-            small: mobile
+            aria: 'Apri il pianeta dell’unità «' + sub.unit.title + '»'
         });
-        ui.buttons.at(-1).label = 'Apri il pianeta dell’unità «' + sub.unit.title + '»';
     }
 }

@@ -5,7 +5,7 @@ import { graphsMethods } from './activity-ui/graphs.js';
 import { chemistryMethods } from './activity-ui/chemistry.js';
 import { tablesMethods } from './activity-ui/tables.js';
 import { descriptor } from '../models/curriculum.js';
-import { C } from '../ui/toolkit.js';
+import { palette } from '../ui/toolkit.js';
 import {
     activityProgress,
     BISECTION_TASKS,
@@ -137,7 +137,7 @@ export class ActivityUI {
     draw(U, rect, state, paused, def = state.kind) {
         this.def = def;
         this.focusToken = undefined;
-        U.panel(rect.x, rect.y, rect.w, rect.h, C.lime, 0.96);
+        U.panel(rect.x, rect.y, rect.w, rect.h, palette.lime, 0.96);
         const f = new Flow(this, U, rect),
             p = activityProgress(def, state);
         // 1.107.0: how many items the goal asks among how many there are («2 serie su 3»).
@@ -146,7 +146,7 @@ export class ActivityUI {
         f.text(
             `Attività · risolti ${p.solved} di ${p.goal}${of}${p.done ? ' · completata' : ''}`,
             'mini',
-            p.done ? C.lime : C.amber
+            p.done ? palette.lime : palette.amber
         );
         const kind = state.kind;
         if (kind === 'vsepr') this.vsepr(f, state, paused);

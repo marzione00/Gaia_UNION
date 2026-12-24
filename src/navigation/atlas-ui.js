@@ -7,14 +7,14 @@ import { studyMethods } from './atlas-ui/study.js';
 import { semanticMethods } from './atlas-ui/semantic.js';
 import { color } from '../renderer.js';
 import { AREAS, indicesForSystem, SYSTEM_COUNT, systemForPlanet } from '../scene/systems.js';
-import { C, caseLabel, DISCIPLINE } from '../ui/toolkit.js';
+import { palette, caseLabel, DISCIPLINE } from '../ui/toolkit.js';
 import { atlasLayout, cleanAtlas, contains, DISCIPLINES, rememberVisit, searchModules } from './atlas-model.js';
 import { AtlasScene } from './atlas-scene.js';
 import { exploration, passagesOf } from './passages.js';
 
 export const SECTOR_COLORS = DISCIPLINE;
 
-const basePalette = Object.fromEntries(Object.entries(C).map(([k, v]) => [k, [...v]]));
+const basePalette = Object.fromEntries(Object.entries(palette).map(([k, v]) => [k, [...v]]));
 
 export class AtlasUI {
     constructor(R, world, store, catalogue, bundle, api) {
@@ -164,7 +164,7 @@ export class AtlasUI {
         this.R.readingScale = p.textScale;
         this.R.highContrast = p.contrast;
         for (const [key, value] of Object.entries(basePalette))
-            C[key] = p.contrast && ['dim', 'muted'].includes(key) ? color('#c5dce2') : [...value];
+            palette[key] = p.contrast && ['dim', 'muted'].includes(key) ? color('#c5dce2') : [...value];
         // 1.106.0: the pages written in HTML (book, modules, library, search) follow the same text size and contrast.
         const key = p.textScale + ':' + !!p.contrast,
             root = typeof document !== 'undefined' ? document.documentElement : null;

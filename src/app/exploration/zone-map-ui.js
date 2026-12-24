@@ -1,7 +1,7 @@
 /** The panel of the map of the zone. */
 import { color } from '../../renderer.js';
 import { FIND_TINT, RARE_TINT, SITE_TINTS } from '../../scene/world/constants.js';
-import { C, T } from '../../ui/toolkit.js';
+import { palette, theme } from '../../ui/toolkit.js';
 import { axesOf, distanceText } from '../../worlds/compass.js';
 import { METRE } from '../../worlds/explorer.js';
 import { PLACE_WORDS } from '../../worlds/travel.js';
@@ -36,9 +36,9 @@ export function zoneMapUI(mobile) {
         mx = Math.round((w - size - side) / 2),
         my = mobile ? 112 : 128;
     Z.rect = [mx, my, size];
-    renderer.rect(0, 0, w, h, color(T.bg, 0.74));
-    ui.panel(mx - 16, my - 74, size + 32 + side, size + (mobile ? 196 : 150), C.cyan, 0.95);
-    ui.tag('Mappa della zona di atterraggio · 4 × 4 km', mx, my - 56, C.cyan);
+    renderer.rect(0, 0, w, h, color(theme.bg, 0.74));
+    ui.panel(mx - 16, my - 74, size + 32 + side, size + (mobile ? 196 : 150), palette.cyan, 0.95);
+    ui.tag('Mappa della zona di atterraggio · 4 × 4 km', mx, my - 56, palette.cyan);
     wrapClipText(
         Z.note ||
             (mobile
@@ -48,10 +48,10 @@ export function zoneMapUI(mobile) {
         my - 36,
         size + side,
         'micro',
-        Z.spot || Z.dest ? C.lime : C.pale,
+        Z.spot || Z.dest ? palette.lime : palette.pale,
         2
     );
-    renderer.rect(mx, my, size, size, color(T.raised, 1));
+    renderer.rect(mx, my, size, size, color(theme.raised, 1));
     if (M?.texture) renderer.drawImage(M.texture, mx, my, size, size);
     else
         ui.text(
@@ -59,7 +59,7 @@ export function zoneMapUI(mobile) {
             mx + size / 2,
             my + size / 2 - 8,
             'mini',
-            C.pale,
+            palette.pale,
             { align: 'center' }
         );
     const toS = (x, z) => [
@@ -71,8 +71,8 @@ export function zoneMapUI(mobile) {
     for (const p of known) {
         const [x, y] = toS(p.x, p.z);
         if (p.kind === 'base') {
-            renderer.roundRect(x - 5, y - 5, 10, 10, 2, C.cyan);
-            ui.text('BASE', x + 8, y - 7, 'micro', C.cyan);
+            renderer.roundRect(x - 5, y - 5, 10, 10, 2, palette.cyan);
+            ui.text('BASE', x + 8, y - 7, 'micro', palette.cyan);
         } else if (p.kind === 'sito') renderer.roundRect(x - 4, y - 4, 8, 8, 4, SITE_TINTS[p.state]);
         else if (p.kind === 'raro')
             renderer.poly(
@@ -93,7 +93,7 @@ export function zoneMapUI(mobile) {
                 ],
                 FIND_TINT
             );
-        else if (p.kind !== 'nave') renderer.roundRect(x - 4, y - 4, 8, 8, 1, C.pale);
+        else if (p.kind !== 'nave') renderer.roundRect(x - 4, y - 4, 8, 8, 1, palette.pale);
         // A ring round the places of the teaching modules (1.91.0).
         if (p.modulo)
             renderer.roundRect(
@@ -109,12 +109,12 @@ export function zoneMapUI(mobile) {
     }
     if (s.pad) {
         const p = toS(s.pad.x, s.pad.z);
-        renderer.roundRect(p[0] - 6, p[1] - 6, 12, 12, 6, color('#000000', 0), C.cyan, 0);
+        renderer.roundRect(p[0] - 6, p[1] - 6, 12, 12, 6, color('#000000', 0), palette.cyan, 0);
     }
     const A = state.avatar;
     if (A && state.explore && !A.aboard) {
         const a = toS(A.x, A.z);
-        renderer.roundRect(a[0] - 4, a[1] - 4, 8, 8, 4, C.lime);
+        renderer.roundRect(a[0] - 4, a[1] - 4, 8, 8, 4, palette.lime);
     }
     const L = state.lander;
     if (L) {
@@ -127,27 +127,27 @@ export function zoneMapUI(mobile) {
                 [q[0] - fx * 6 + fz * 5, q[1] - fz * 6 - fx * 5],
                 [q[0] - fx * 6 - fz * 5, q[1] - fz * 6 + fx * 5]
             ],
-            C.amber
+            palette.amber
         );
     }
     if (Z.dest) {
         const q = toS(Z.dest.x, Z.dest.z),
             tw = Math.min(220, renderer.textWidth(Z.dest.name, 'micro') + 16),
             lx = Math.min(mx + size - tw - 4, Math.max(mx + 4, q[0] - tw / 2));
-        renderer.roundRect(q[0] - 10, q[1] - 10, 20, 20, 10, color('#000000', 0), C.pale, 0);
-        renderer.roundRect(lx, q[1] - 34, tw, 20, 10, color(T.bg, 0.9), color(T.line, 1));
-        wrapClipText(Z.dest.name, lx + 8, q[1] - 31, tw - 16, 'micro', C.pale, 1);
+        renderer.roundRect(q[0] - 10, q[1] - 10, 20, 20, 10, color('#000000', 0), palette.pale, 0);
+        renderer.roundRect(lx, q[1] - 34, tw, 20, 10, color(theme.bg, 0.9), color(theme.line, 1));
+        wrapClipText(Z.dest.name, lx + 8, q[1] - 31, tw - 16, 'micro', palette.pale, 1);
     } else if (Z.pick) {
         const q = toS(...Z.pick);
-        renderer.line([q[0] - 7, q[1] - 7], [q[0] + 7, q[1] + 7], C.pale, 2);
-        renderer.line([q[0] - 7, q[1] + 7], [q[0] + 7, q[1] - 7], C.pale, 2);
+        renderer.line([q[0] - 7, q[1] - 7], [q[0] + 7, q[1] + 7], palette.pale, 2);
+        renderer.line([q[0] - 7, q[1] + 7], [q[0] + 7, q[1] - 7], palette.pale, 2);
     }
     if (Z.spot) {
         const q = toS(Z.spot.x, Z.spot.z);
-        renderer.roundRect(q[0] - 9, q[1] - 9, 18, 18, 9, color('#000000', 0), C.lime, 0);
+        renderer.roundRect(q[0] - 9, q[1] - 9, 18, 18, 9, color('#000000', 0), palette.lime, 0);
         if (L) {
             const o = toS(L.x, L.z);
-            renderer.line(o, q, color(T.line, 1), 1);
+            renderer.line(o, q, color(theme.line, 1), 1);
         }
     }
     // North, from the course of the sun (src/worlds/compass.js), and a bar of 1 km.
@@ -159,19 +159,19 @@ export function zoneMapUI(mobile) {
         nz = ax.north[1],
         cx = mx + size - 26,
         cy = my + 30;
-    renderer.roundRect(cx - 18, cy - 18, 36, 36, 18, color(T.bg, 0.8), color(T.line, 1));
+    renderer.roundRect(cx - 18, cy - 18, 36, 36, 18, color(theme.bg, 0.8), color(theme.line, 1));
     renderer.poly(
         [
             [cx + nx * 13, cy + nz * 13],
             [cx - nz * 5, cy + nx * 5],
             [cx + nz * 5, cy - nx * 5]
         ],
-        C.lime
+        palette.lime
     );
-    ui.text('N', cx - nx * 9, cy - nz * 9 - 6, 'micro', C.pale, { align: 'center' });
+    ui.text('N', cx - nx * 9, cy - nz * 9 - 6, 'micro', palette.pale, { align: 'center' });
     const km = ((1000 * METRE) / (2 * zoneEdge())) * size;
-    renderer.rect(mx + 14, my + size - 18, km, 3, C.pale);
-    ui.text('1 km', mx + 14, my + size - 36, 'micro', C.pale);
+    renderer.rect(mx + 14, my + size - 18, km, 3, palette.pale);
+    ui.text('1 km', mx + 14, my + size - 36, 'micro', palette.pale);
     // The legend of the symbols (1.107.0), in the top left corner, where the compass leaves room.
     if (size >= 300) {
         const lx = mx + 10,
@@ -184,7 +184,7 @@ export function zoneMapUI(mobile) {
                 ['esploratore', 'esploratore'],
                 ['nave', 'nave']
             ];
-        renderer.roundRect(lx - 4, ly - 4, 170, rows.length * 16 + 8, 6, color(T.bg, 0.82), color(T.line, 1));
+        renderer.roundRect(lx - 4, ly - 4, 170, rows.length * 16 + 8, 6, color(theme.bg, 0.82), color(theme.line, 1));
         rows.forEach(([k, label], i) => {
             const x = lx + 8,
                 y = ly + 8 + i * 16;
@@ -209,7 +209,7 @@ export function zoneMapUI(mobile) {
                     FIND_TINT
                 );
             else if (k === 'modulo') renderer.roundRect(x - 6, y - 6, 12, 12, 6, color('#000000', 0), MODULE_TINT, 0);
-            else if (k === 'esploratore') renderer.roundRect(x - 4, y - 4, 8, 8, 4, C.lime);
+            else if (k === 'esploratore') renderer.roundRect(x - 4, y - 4, 8, 8, 4, palette.lime);
             else
                 renderer.poly(
                     [
@@ -217,9 +217,9 @@ export function zoneMapUI(mobile) {
                         [x - 4, y + 4],
                         [x - 4, y - 4]
                     ],
-                    C.amber
+                    palette.amber
                 );
-            ui.text(label, x + 12, y - 7, 'micro', C.pale);
+            ui.text(label, x + 12, y - 7, 'micro', palette.pale);
         });
     }
     // The list of the known places, nearest first, in pages.
@@ -231,7 +231,7 @@ export function zoneMapUI(mobile) {
             rows = Math.max(1, Math.floor((size - 64) / 40)),
             pages = Math.max(1, Math.ceil(order.length / rows)),
             page = Math.min(Z.page || 0, pages - 1);
-        ui.tag(`Luoghi scoperti e dei moduli · ${order.length}`, lx, my + 2, C.cyan);
+        ui.tag(`Luoghi scoperti e dei moduli · ${order.length}`, lx, my + 2, palette.cyan);
         order.slice(page * rows, page * rows + rows).forEach(({ p, d }, j) => {
             ui.button(
                 'zone-dest-' + j,
@@ -241,16 +241,19 @@ export function zoneMapUI(mobile) {
                 lw,
                 34,
                 () => chooseDest(p),
-                { small: true, active: Z.dest?.id === p.id }
+                {
+                    active: Z.dest?.id === p.id,
+                    aria: `${p.name}, ${PLACE_WORDS[p.kind]}${p.modulo ? `, ${p.modulo.modules.length === 1 ? 'luogo di un modulo' : 'luogo di ' + p.modulo.modules.length + ' moduli'}` : ''}, a ${distanceText(d)}`
+                }
             );
-            ui.buttons.at(-1).label =
-                `${p.name}, ${PLACE_WORDS[p.kind]}${p.modulo ? `, ${p.modulo.modules.length === 1 ? 'luogo di un modulo' : 'luogo di ' + p.modulo.modules.length + ' moduli'}` : ''}, a ${distanceText(d)}`;
         });
         if (pages > 1) {
             ui.button('zone-list-prev', '◂', lx, my + size - 34, 44, 34, () => {
                 Z.page = (page + pages - 1) % pages;
             });
-            ui.text(`${page + 1} di ${pages}`, lx + lw / 2, my + size - 26, 'micro', C.muted, { align: 'center' });
+            ui.text(`${page + 1} di ${pages}`, lx + lw / 2, my + size - 26, 'micro', palette.muted, {
+                align: 'center'
+            });
             ui.button('zone-list-next', '▸', lx + lw - 44, my + size - 34, 44, 34, () => {
                 Z.page = (page + 1) % pages;
             });
@@ -271,16 +274,16 @@ export function zoneMapUI(mobile) {
         const bw = (size - 8) / 2;
         ui.button('zone-land', 'LAND HERE', mx, by, bw, 36, landHere, {
             active: !!Z.spot,
-            disabled: !Z.spot || L0?.phase !== 'parked'
+            disabled: !Z.spot || L0?.phase !== 'parked',
+            aria: 'Vola fino al punto scelto e atterra'
         });
-        ui.buttons.at(-1).label = 'Vola fino al punto scelto e atterra';
-        ui.button('zone-travel', 'VIAGGIO RAPIDO', mx + bw + 8, by, bw, 36, quickTravel, go);
-        ui.buttons.at(-1).label = 'Viaggio rapido fino al luogo scelto';
+        ui.button('zone-travel', 'VIAGGIO RAPIDO', mx + bw + 8, by, bw, 36, quickTravel, {
+            ...go,
+            aria: 'Viaggio rapido fino al luogo scelto'
+        });
         const cw = (size - 24 - 88) / 2;
-        ui.button('zone-dest-prev', '◂', mx, by + 44, 44, 36, () => step(-1));
-        ui.buttons.at(-1).label = 'Luogo scoperto precedente';
-        ui.button('zone-pad', 'PIAZZOLA', mx + 52, by + 44, cw, 36, padPick, { small: true });
-        ui.buttons.at(-1).label = 'Scegli la piazzola della base';
+        ui.button('zone-dest-prev', '◂', mx, by + 44, 44, 36, () => step(-1), { aria: 'Luogo scoperto precedente' });
+        ui.button('zone-pad', 'PIAZZOLA', mx + 52, by + 44, cw, 36, padPick, { aria: 'Scegli la piazzola della base' });
         ui.button(
             'zone-close',
             'CHIUDI',
@@ -291,34 +294,45 @@ export function zoneMapUI(mobile) {
             () => {
                 state.zoneMap = null;
             },
-            { small: true }
+            { aria: 'Chiudi la mappa della zona' }
         );
-        ui.buttons.at(-1).label = 'Chiudi la mappa della zona';
-        ui.button('zone-dest-next', '▸', mx + size - 44, by + 44, 44, 36, () => step(1));
-        ui.buttons.at(-1).label = 'Luogo scoperto successivo';
+        ui.button('zone-dest-next', '▸', mx + size - 44, by + 44, 44, 36, () => step(1), {
+            aria: 'Luogo scoperto successivo'
+        });
     } else {
         // Without the list the arrows at the ends of the row go through the known places.
         const arrows = list ? 0 : 52,
             bw = (size - 24 - 2 * arrows) / 4,
             x0 = mx + arrows;
         if (!list) {
-            ui.button('zone-dest-prev', '◂', mx, by, 44, 36, () => step(-1));
-            ui.buttons.at(-1).label = 'Luogo scoperto precedente';
-            ui.button('zone-dest-next', '▸', mx + size - 44, by, 44, 36, () => step(1));
-            ui.buttons.at(-1).label = 'Luogo scoperto successivo';
+            ui.button('zone-dest-prev', '◂', mx, by, 44, 36, () => step(-1), { aria: 'Luogo scoperto precedente' });
+            ui.button('zone-dest-next', '▸', mx + size - 44, by, 44, 36, () => step(1), {
+                aria: 'Luogo scoperto successivo'
+            });
         }
         ui.button('zone-land', 'LAND HERE', x0, by, bw, 36, landHere, {
             active: !!Z.spot,
-            disabled: !Z.spot || L0?.phase !== 'parked'
+            disabled: !Z.spot || L0?.phase !== 'parked',
+            aria: 'Vola fino al punto scelto e atterra'
         });
-        ui.buttons.at(-1).label = 'Vola fino al punto scelto e atterra';
-        ui.button('zone-travel', 'VIAGGIO RAPIDO', x0 + bw + 8, by, bw, 36, quickTravel, go);
-        ui.buttons.at(-1).label = 'Viaggio rapido fino al luogo scelto';
-        ui.button('zone-pad', 'PIAZZOLA', x0 + 2 * (bw + 8), by, bw, 36, padPick);
-        ui.buttons.at(-1).label = 'Scegli la piazzola della base';
-        ui.button('zone-close', 'CHIUDI', x0 + 3 * (bw + 8), by, bw, 36, () => {
-            state.zoneMap = null;
+        ui.button('zone-travel', 'VIAGGIO RAPIDO', x0 + bw + 8, by, bw, 36, quickTravel, {
+            ...go,
+            aria: 'Viaggio rapido fino al luogo scelto'
         });
-        ui.buttons.at(-1).label = 'Chiudi la mappa della zona';
+        ui.button('zone-pad', 'PIAZZOLA', x0 + 2 * (bw + 8), by, bw, 36, padPick, {
+            aria: 'Scegli la piazzola della base'
+        });
+        ui.button(
+            'zone-close',
+            'CHIUDI',
+            x0 + 3 * (bw + 8),
+            by,
+            bw,
+            36,
+            () => {
+                state.zoneMap = null;
+            },
+            { aria: 'Chiudi la mappa della zona' }
+        );
     }
 }

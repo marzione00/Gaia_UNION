@@ -1,7 +1,7 @@
 /** The view of the cruiser. */
 import { color } from '../../renderer.js';
 import { CRUISE } from '../../scene/cruise.js';
-import { C, T } from '../../ui/toolkit.js';
+import { palette, theme } from '../../ui/toolkit.js';
 import { renderer, ui, world } from '../core/context.js';
 import { input } from '../core/input.js';
 import { CRUISE_PH, CRUISER_NAME } from '../core/names.js';
@@ -59,7 +59,7 @@ export function cruiseUI(mobile, system, tint) {
     for (const t of shown) {
         const xy = world.proj?.(t.position),
             on = targetKey(t) === CR.target,
-            colorOf = t.kind === 'stazione' ? C.cyan : t.kind === 'stella' ? C.amber : C.lime;
+            colorOf = t.kind === 'stazione' ? palette.cyan : t.kind === 'stella' ? palette.amber : palette.lime;
         if (!xy || xy[2] <= 0 || xy[0] < 8 || xy[0] > w - 8 || xy[1] < 80 || xy[1] > h - 60) {
             // The target out of view: an arrow at the edge of the view pointing to it, clear of the panels.
             if (on && xy) {
@@ -101,8 +101,8 @@ export function cruiseUI(mobile, system, tint) {
             );
         if ((on || !mobile) && (on || free)) {
             labels.push(box);
-            renderer.roundRect(box[0], box[1], tw, 20, 10, color(T.bg, 0.78));
-            ui.text(label, xy[0] - tw / 2 + 7, xy[1] + r + 7, 'micro', on ? C.pale : C.muted);
+            renderer.roundRect(box[0], box[1], tw, 20, 10, color(theme.bg, 0.78));
+            ui.text(label, xy[0] - tw / 2 + 7, xy[1] + r + 7, 'micro', on ? palette.pale : palette.muted);
         }
         CR.marks.push({ x: xy[0], y: xy[1], r: Math.max(22, r + 8), key: targetKey(t) });
     }
@@ -128,8 +128,7 @@ export function cruiseUI(mobile, system, tint) {
         K.throttle = Math.max(0, Math.min(1, Math.round((K.throttle + d) * 4) / 4));
     };
     const B = (id, label, x, y, bw, bh, act, hint, o = {}) => {
-        ui.button(id, label, x, y, bw, bh, act, { small: true, ...o });
-        ui.buttons.at(-1).label = hint;
+        ui.button(id, label, x, y, bw, bh, act, { ...o, aria: hint });
     };
     // The fourth command (1.101.0): ATTRACCA when the target is a station, or a station is within reach and the
     // target is not a planet; else IN ORBITA near a planet with units; else ATTRACCA, waiting for a station.
@@ -160,7 +159,7 @@ export function cruiseUI(mobile, system, tint) {
             hw = Math.min(560, w - 35 - 24),
             y = h - 60 - CRUISE_PH;
         ui.panel(x, y, hw, CRUISE_PH, tint, 0.86);
-        ui.tag(`${CRUISER_NAME} · ${drive}`, x + 18, y + 14, C.lime);
+        ui.tag(`${CRUISER_NAME} · ${drive}`, x + 18, y + 14, palette.lime);
         B('cruise-exit', 'EXIT', x + hw - 16 - 84, y + 8, 84, 26, stopCruise, 'Torna alla vista del sistema');
         [
             speed,
@@ -173,15 +172,21 @@ export function cruiseUI(mobile, system, tint) {
                 y + 40 + i * 20,
                 hw - 36,
                 i === 2 ? 'micro' : 'mini',
-                i === 2 ? C.muted : C.pale,
+                i === 2 ? palette.muted : palette.pale,
                 i === 2 ? 2 : 1
             )
         );
         const bx = x + 18,
             by = y + 122,
             bw = hw - 36;
-        renderer.rect(bx, by, bw, 5, color(T.ink, 0.25));
-        renderer.rect(bx, by, bw * Math.min(1, K.speed / CRUISE.cruise), 5, K.drive === 'impulso' ? C.lime : C.cyan);
+        renderer.rect(bx, by, bw, 5, color(theme.ink, 0.25));
+        renderer.rect(
+            bx,
+            by,
+            bw * Math.min(1, K.speed / CRUISE.cruise),
+            5,
+            K.drive === 'impulso' ? palette.lime : palette.cyan
+        );
         const c4 = (hw - 32 - 18) / 4,
             at = i => x + 16 + i * (c4 + 6),
             r1 = y + 134,
@@ -213,17 +218,17 @@ export function cruiseUI(mobile, system, tint) {
             `${CRUISER_NAME} · ${drive.replace('impulse + afterburner', 'afterburner').replace('docking, ', '')}`,
             36,
             y + 14,
-            C.lime
+            palette.lime
         );
         B('cruise-exit', 'EXIT', w - 18 - 12 - 58, y + 8, 58, 24, stopCruise, 'Torna alla vista del sistema');
-        wrapClipText(speed, 36, y + 32, w - 72, 'micro', C.pale, 1);
+        wrapClipText(speed, 36, y + 32, w - 72, 'micro', palette.pale, 1);
         wrapClipText(
             G ? `${G.name} · ${num(dist(G), 1)} unità` : 'Nessun target',
             36,
             y + 51,
             w - 72,
             'micro',
-            C.muted,
+            palette.muted,
             1
         );
         const sw = (w - 36 - 12) / 4;
@@ -246,18 +251,17 @@ export function cruiseUI(mobile, system, tint) {
         B('cruise-slow', '−', bx, ty, 56, 36, tune(-0.25), 'Riduci il motore di un quarto');
         B('cruise-fast', '+', bx + 60, ty, 56, 36, tune(0.25), 'Aumenta il motore di un quarto');
         B('fly-boost', 'AFTERBURNER', bx, ry, 116, 44, () => {}, 'Tieni premuto per l’afterburner', {
-            active: state.boostHeld != null || K.boost,
-            small: false
+            active: state.boostHeld != null || K.boost
         });
         B('fly-brake', 'BRAKE', bx, sy, 116, 36, () => {}, 'Tieni premuto per frenare', {
             active: state.brakeHeld != null
         });
-        renderer.rect(bx, ty - 12, 116, 5, color(T.ink, 0.25));
-        renderer.rect(bx, ty - 12, 116 * K.throttle, 5, K.boost ? C.amber : C.lime);
+        renderer.rect(bx, ty - 12, 116, 5, color(theme.ink, 0.25));
+        renderer.rect(bx, ty - 12, 116 * K.throttle, 5, K.boost ? palette.amber : palette.lime);
     }
     const z = stickZone();
     if (z) {
-        renderer.roundRect(z.x - z.r, z.y - z.r, 2 * z.r, 2 * z.r, z.r, color(T.bg, 0.55), color(T.line, 1));
+        renderer.roundRect(z.x - z.r, z.y - z.r, 2 * z.r, 2 * z.r, z.r, color(theme.bg, 0.55), color(theme.line, 1));
         const v = input.stick?.v || [0, 0];
         renderer.roundRect(
             z.x + v[0] * z.r * 0.6 - 24,
@@ -265,8 +269,8 @@ export function cruiseUI(mobile, system, tint) {
             48,
             48,
             24,
-            input.stick ? C.cyan : color(T.raised, 0.95),
-            color(T.line, 1)
+            input.stick ? palette.cyan : color(theme.raised, 0.95),
+            color(theme.line, 1)
         );
     }
 }

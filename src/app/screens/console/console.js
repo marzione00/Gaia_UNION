@@ -4,7 +4,7 @@ import { chiave as chiaveScheda, scheda as schedaQuesito } from '../../../quiz/s
 import { tick as tickTerminal, trascorso as termTrascorso } from '../../../quiz/terminale.js';
 import { keys as consoleKeys, paint as paintConsole, paintFigura, paintMappa } from '../../../quiz/vista.js';
 import { clamp, color } from '../../../renderer.js';
-import { C } from '../../../ui/toolkit.js';
+import { palette } from '../../../ui/toolkit.js';
 import { fogli, moduleShelf, renderer, ui } from '../../core/context.js';
 import { state, store } from '../../core/state.js';
 import { fit } from '../../core/text.js';
@@ -117,7 +117,7 @@ export function terminaleUI() {
         state.termScroll = 0;
         state.termCapo = false;
     }
-    state.termGrid = paintConsole(renderer, C, color, registro, t, {
+    state.termGrid = paintConsole(renderer, palette, color, registro, t, {
         input: state.termInput,
         caret: state.editing === 'terminale' && Math.floor(performance.now() / 500) % 2 === 0,
         scroll: state.termScroll,
@@ -193,7 +193,7 @@ export function terminaleUI() {
                 state.termRegistro = false;
                 startEdit('terminale');
             },
-            { small: true, key: '' }
+            { key: '' }
         );
     if (guida)
         ui.buttons.push({
@@ -231,13 +231,13 @@ export function terminaleUI() {
                   ? { x: x + cw - fianco, y: rect.y, w: fianco, h: rect.h }
                   : { x: rect.x, y: rect.y, w: rect.w, h: altaFigura }
             : null;
-    if (state.termFigura) paintFigura(renderer, C, color, state.termFigura, figura);
+    if (state.termFigura) paintFigura(renderer, palette, color, state.termFigura, figura);
     const vediMappa = lato || (state.termMappa && t.run);
     if (vediMappa) {
         const mr = lato
             ? { x: x + cw - lato, y, w: lato, h: rect.h - (altaFigura ? altaFigura + 8 : 0) }
             : { x: rect.x + 6, y: rect.y + 6, w: rect.w - 12, h: rect.h - 12 };
-        const m = paintMappa(renderer, C, color, mr, t, {
+        const m = paintMappa(renderer, palette, color, mr, t, {
             now: adesso,
             hover: ui.hover,
             storia,
@@ -246,18 +246,9 @@ export function terminaleUI() {
         });
         if (!lato) {
             ui.buttons.push({ id: 'term-mappa-sfondo', label: 'Mappa della prova', ...mr, action: () => {} });
-            ui.button(
-                'term-mappa-chiudi',
-                'CHIUDI',
-                mr.x + mr.w - 92,
-                mr.y + 4,
-                84,
-                26,
-                () => {
-                    state.termMappa = false;
-                },
-                { small: true }
-            );
+            ui.button('term-mappa-chiudi', 'CHIUDI', mr.x + mr.w - 92, mr.y + 4, 84, 26, () => {
+                state.termMappa = false;
+            });
         }
         for (const c of m.celle)
             ui.buttons.push({
@@ -364,7 +355,6 @@ function drawTermKeys(t, list, x, by, cw, bh, rows, mobile) {
                     startEdit('terminale');
                 },
                 {
-                    small: mobile,
                     key: '',
                     active: command === 'MAPPA' && state.termMappa,
                     disabled: command === 'PDF' && state.termStampa
@@ -383,5 +373,5 @@ function drawTermKeys(t, list, x, by, cw, bh, rows, mobile) {
           : mobile
             ? 'Tocca la console per scrivere; trascina per scorrere il registro.'
             : 'Scrivi il comando e premi Invio; rotella, trascinamento, ↑ ↓ e PagSu PagGiù scorrono il registro, Inizio e Fine vanno ai due capi, Esc torna indietro.';
-    renderer.text(fit(avviso, cw, 'mini'), x, ky, 'mini', C.dim);
+    renderer.text(fit(avviso, cw, 'mini'), x, ky, 'mini', palette.dim);
 }

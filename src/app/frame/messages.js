@@ -1,6 +1,6 @@
 /** The band of the messages to the reader. */
 import { color } from '../../renderer.js';
-import { C, T } from '../../ui/toolkit.js';
+import { palette, theme } from '../../ui/toolkit.js';
 import { renderer, ui } from '../core/context.js';
 import { state } from '../core/state.js';
 
@@ -42,14 +42,14 @@ export function messageBand() {
     let k = 0,
         t = now - M.from;
     while (k < M.pieces.length - 1 && t >= M.times[k]) t -= M.times[k++];
-    const tint = voice ? C.cyan : C.lime;
-    renderer.rect(box.x - 14, box.y, box.w + 20, box.h, color(T.bg, 1));
-    renderer.roundRect(box.x, box.y, box.w, box.h, 8, color(T.raised, 1), color(T.line, 1));
+    const tint = voice ? palette.cyan : palette.lime;
+    renderer.rect(box.x - 14, box.y, box.w + 20, box.h, color(theme.bg, 1));
+    renderer.roundRect(box.x, box.y, box.w, box.h, 8, color(theme.raised, 1), color(theme.line, 1));
     renderer.roundRect(box.x + 4, box.y + 6, 3, box.h - 12, 1.5, tint);
     if (tag) ui.text(tag, box.x + 14, box.y + box.h / 2 - 8, 'micro', tint);
     const one = M.pieces[k],
         y0 = box.y + (box.h - one.length * 17) / 2;
-    one.forEach((line, i) => ui.text(line, tx, y0 + i * 17, 'micro', C.pale));
+    one.forEach((line, i) => ui.text(line, tx, y0 + i * 17, 'micro', palette.pale));
 }
 
 /** A message broken into pieces of `lines` lines, `width` wide. */

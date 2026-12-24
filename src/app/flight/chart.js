@@ -1,6 +1,6 @@
 /** The chart of the planet. */
 import { color } from '../../renderer.js';
-import { C, T } from '../../ui/toolkit.js';
+import { palette, theme } from '../../ui/toolkit.js';
 import { offPlane, regionOf as globeRegion, regionsOf as globeRegions } from '../../worlds/globe.js';
 import {
     CHART_H,
@@ -84,15 +84,15 @@ export function chartUI(mobile) {
         seen = regionsSeen(rec),
         total = regionCount(state.selected),
         regions = globeRegions(state.selected);
-    renderer.rect(0, 0, w, h, color(T.bg, 0.74));
-    ui.panel(cx - 16, cy - 78, cw + 32, ch + (mobile ? 236 : 186), C.cyan, 0.95);
+    renderer.rect(0, 0, w, h, color(theme.bg, 0.74));
+    ui.panel(cx - 16, cy - 78, cw + 32, ch + (mobile ? 236 : 186), palette.cyan, 0.95);
     ui.tag(
         mobile
             ? `Carta del pianeta · ${seen.over.size} di ${total}`
             : `Carta del pianeta · ${seen.over.size} regioni sorvolate su ${total} · ${Math.round((seen.over.size / total) * 100)} %`,
         cx,
         cy - 60,
-        C.cyan
+        palette.cyan
     );
     wrapClipText(
         Z.note ||
@@ -103,34 +103,34 @@ export function chartUI(mobile) {
         cy - 38,
         cw,
         'micro',
-        C.pale,
+        palette.pale,
         2
     );
-    renderer.rect(cx, cy, cw, ch, color(T.raised, 1));
+    renderer.rect(cx, cy, cw, ch, color(theme.raised, 1));
     if (M.texture) renderer.drawImage(M.texture, cx, cy, cw, ch);
-    else ui.text('Disegno la carta…', cx + cw / 2, cy + ch / 2 - 8, 'mini', C.pale, { align: 'center' });
+    else ui.text('Disegno la carta…', cx + cw / 2, cy + ch / 2 - 8, 'mini', palette.pale, { align: 'center' });
     const toS = p => {
         const [u, v] = toChart(p);
         return [cx + u * cw, cy + v * ch];
     };
     // The equator of the map and the regions of the landings.
-    renderer.line([cx, cy + ch / 2], [cx + cw, cy + ch / 2], color(T.ink, 0.18), 1);
+    renderer.line([cx, cy + ch / 2], [cx + cw, cy + ch / 2], color(theme.ink, 0.18), 1);
     for (const id of seen.landed) {
         const r = regions.find(q => q.id === id);
         if (r) {
             const [x, y] = toS(r.dir);
-            renderer.roundRect(x - 3, y - 3, 6, 6, 3, C.amber);
+            renderer.roundRect(x - 3, y - 3, 6, 6, 3, palette.amber);
         }
     }
     {
         const [x, y] = toS(regions[0].dir);
-        renderer.roundRect(x - 5, y - 5, 10, 10, 2, C.cyan);
-        ui.text('BASE', x + 8, y - 7, 'micro', C.cyan);
+        renderer.roundRect(x - 5, y - 5, 10, 10, 2, palette.cyan);
+        ui.text('BASE', x + 8, y - 7, 'micro', palette.cyan);
     }
     const sel = Z.pick ? regions.find(r => r.id === Z.pick) : null;
     if (sel) {
         const [x, y] = toS(sel.dir);
-        renderer.roundRect(x - 10, y - 10, 20, 20, 10, color('#000000', 0), C.pale, 0);
+        renderer.roundRect(x - 10, y - 10, 20, 20, 10, color('#000000', 0), palette.pale, 0);
     }
     const G = shipOnGlobe();
     if (G) {
@@ -148,7 +148,7 @@ export function chartUI(mobile) {
                 [x - fx * 6 + fy * 6, y - fy * 6 - fx * 6],
                 [x - fx * 6 - fy * 6, y - fy * 6 + fx * 6]
             ],
-            C.amber
+            palette.amber
         );
     }
     // The region chosen.
@@ -174,7 +174,7 @@ export function chartUI(mobile) {
             by,
             cw,
             mobile ? 'micro' : 'mini',
-            over ? C.lime : C.pale,
+            over ? palette.lime : palette.pale,
             2
         );
     } else
@@ -186,7 +186,7 @@ export function chartUI(mobile) {
             by,
             cw,
             'micro',
-            C.muted,
+            palette.muted,
             2
         );
     const go =
@@ -194,10 +194,21 @@ export function chartUI(mobile) {
     const bw = mobile ? (cw - 8) / 2 : 200,
         bx = mobile ? cx : cx + cw - 2 * bw - 8,
         row = by + (mobile ? 46 : 44);
-    ui.button('chart-go', 'VIAGGIO RAPIDO', bx, row, bw, 36, () => regionTravel(sel.id), { active: go, disabled: !go });
-    ui.buttons.at(-1).label = sel ? `Viaggio rapido sopra ${regionName(sel.id)}` : 'Scegli una regione già sorvolata';
-    ui.button('chart-close', 'CHIUDI', bx + bw + 8, row, bw, 36, () => {
-        state.chart = null;
+    ui.button('chart-go', 'VIAGGIO RAPIDO', bx, row, bw, 36, () => regionTravel(sel.id), {
+        active: go,
+        disabled: !go,
+        aria: sel ? `Viaggio rapido sopra ${regionName(sel.id)}` : 'Scegli una regione già sorvolata'
     });
-    ui.buttons.at(-1).label = 'Chiudi la carta del pianeta';
+    ui.button(
+        'chart-close',
+        'CHIUDI',
+        bx + bw + 8,
+        row,
+        bw,
+        36,
+        () => {
+            state.chart = null;
+        },
+        { aria: 'Chiudi la carta del pianeta' }
+    );
 }

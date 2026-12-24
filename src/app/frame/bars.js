@@ -3,7 +3,7 @@ import { AUTHOR, CREDIT, LICENCE } from '../../licenza.js';
 import { cambiaLingua, inglese } from '../../lingua.js';
 import { buttonKey, keyPlace } from '../../navigation/tasti.js';
 import { color } from '../../renderer.js';
-import { C, caseLabel, T } from '../../ui/toolkit.js';
+import { palette, caseLabel, theme } from '../../ui/toolkit.js';
 import { atlas, renderer, siteSearch, ui } from '../core/context.js';
 import { nav, navActive, navNote, sceneNames } from '../core/names.js';
 import { state } from '../core/state.js';
@@ -21,8 +21,7 @@ export const OTHER_LANGUAGE = inglese
     : ['EN', 'Read the site in English', 'ENGLISH VERSION'];
 
 function languageButton(x, y, h) {
-    ui.button('lingua', OTHER_LANGUAGE[0], x, y, 38, h, () => cambiaLingua());
-    ui.buttons.at(-1).label = OTHER_LANGUAGE[1];
+    ui.button('lingua', OTHER_LANGUAGE[0], x, y, 38, h, () => cambiaLingua(), { aria: OTHER_LANGUAGE[1] });
 }
 
 export function common() {
@@ -34,12 +33,19 @@ export function common() {
     ui.keys = !mobile && !state.touch;
     const place = keyPlace(state);
     ui.keyOf = id => buttonKey(place, id);
-    renderer.rect(0, 0, w, mobile ? 98 : 82, color(T.bg, 0.97));
-    renderer.line([0, mobile ? 97.5 : 81.5], [w, mobile ? 97.5 : 81.5], color(T.line, 0.9), 1);
+    renderer.rect(0, 0, w, mobile ? 98 : 82, color(theme.bg, 0.97));
+    renderer.line([0, mobile ? 97.5 : 81.5], [w, mobile ? 97.5 : 81.5], color(theme.line, 0.9), 1);
     // The name of the site leads back to the entrance from every page (2.8.0).
-    ui.text('GAIA', 26, 12, mobile ? 'head' : 'number', ui.hover === 'home' || ui.focus === 'home' ? C.cyan : C.pale, {
-        track: 4
-    });
+    ui.text(
+        'GAIA',
+        26,
+        12,
+        mobile ? 'head' : 'number',
+        ui.hover === 'home' || ui.focus === 'home' ? palette.cyan : palette.pale,
+        {
+            track: 4
+        }
+    );
     ui.buttons.push({
         id: 'home',
         label: 'GAIA: torna all’ingresso',
@@ -51,7 +57,7 @@ export function common() {
         disabled: false,
         key: ''
     });
-    if (!mobile) ui.tag('BEYOND KNOWLEDGE', 28, 63, C.lime);
+    if (!mobile) ui.tag('BEYOND KNOWLEDGE', 28, 63, palette.lime);
     if (mobile) {
         ui.button('menu', 'MENU', w - 90, 16, 66, 35, () => (state.menu = !state.menu));
         ui.text(
@@ -61,14 +67,16 @@ export function common() {
             28,
             69,
             'mini',
-            C.lime,
+            palette.lime,
             { track: 1.1 }
         );
         ui.button('settings', '⚙', w - 136, 16, 38, 35, () => (state.settings = !state.settings));
         // The search of the whole site (1.92.0).
-        ui.button('site-search', '', w - 182, 16, 38, 35, () => openSearch(), { active: !!siteSearch?.visible });
-        ui.buttons.at(-1).label = 'Cerca in tutto il sito';
-        lens(w - 163, 33.5, siteSearch?.visible ? color(T.ink) : C.pale);
+        ui.button('site-search', '', w - 182, 16, 38, 35, () => openSearch(), {
+            active: !!siteSearch?.visible,
+            aria: 'Cerca in tutto il sito'
+        });
+        lens(w - 163, 33.5, siteSearch?.visible ? color(theme.ink) : palette.pale);
         if (w >= 350) languageButton(w - 228, 16, 35);
     } else {
         // At the right, before the settings, the search of the whole site and «Riprendi» (1.92.0); under each entry of
@@ -89,26 +97,25 @@ export function common() {
             });
             const note = navNote(id);
             if (w >= 1000 && note && renderer.textWidth(note, 'micro') <= ww + 6)
-                ui.text(note, x + ww / 2, 63, 'micro', on ? C.lime : C.dim, { align: 'center' });
+                ui.text(note, x + ww / 2, 63, 'micro', on ? palette.lime : palette.dim, { align: 'center' });
             x += ww + 8;
         }
         // On a page the way back to the view it was opened from (1.104.2), the cruiser included (1.104.1), takes the
         // place of «Riprendi».
         if (backBar() && sx - 8 - (x + 8) >= 200) {
             const bw = Math.min(sx - 16 - x, 280);
-            ui.button('back-page', backLabel(), sx - 8 - bw, 23, bw, 36, goBack, { active: true });
-            ui.buttons.at(-1).label = backHint();
+            ui.button('back-page', backLabel(), sx - 8 - bw, 23, bw, 36, goBack, { active: true, aria: backHint() });
         } else if (atlas?.sheet !== 'welcome') resumeButton(x + 8, sx - 8);
         ui.button('site-search', w >= 1100 ? 'CERCA' : '', sx, 23, sw, 36, () => openSearch(), {
-            active: !!siteSearch?.visible
+            active: !!siteSearch?.visible,
+            aria: 'Cerca in tutto il sito (tasto / oppure Ctrl+K)'
         });
-        ui.buttons.at(-1).label = 'Cerca in tutto il sito (tasto / oppure Ctrl+K)';
-        lens(w >= 1100 ? sx + 17 : sx + sw / 2, 41, siteSearch?.visible ? color(T.ink) : C.pale);
+        lens(w >= 1100 ? sx + 17 : sx + sw / 2, 41, siteSearch?.visible ? color(theme.ink) : palette.pale);
         languageButton(w - 106, 23, 36);
         ui.button('settings', '⚙', w - 60, 23, 38, 36, () => (state.settings = !state.settings));
     }
-    renderer.rect(0, h - 36, w, 36, color(T.bg, 0.97));
-    renderer.line([0, h - 35.5], [w, h - 35.5], color(T.line, 0.9), 1);
+    renderer.rect(0, h - 36, w, 36, color(theme.bg, 0.97));
+    renderer.line([0, h - 35.5], [w, h - 35.5], color(theme.line, 0.9), 1);
     // Author and licence (1.61.1, src/licenza.js) at the right of the bar, in place of the name where the two
     // do not fit; a click opens the page «FONTI», whose first entry explains the licence.
     const lead = 'GAIA · Atlante scientifico',
@@ -116,15 +123,17 @@ export function common() {
         credit = both ? CREDIT.long : CREDIT.short,
         cw = renderer.textWidth(credit, 'micro'),
         cx = both ? w - 26 - cw : 26;
-    if (both) ui.text(lead, 26, h - 26, 'micro', C.dim);
-    ui.text(credit, cx, h - 26, 'micro', ui.hover === 'credits' ? C.pale : C.dim);
+    if (both) ui.text(lead, 26, h - 26, 'micro', palette.dim);
+    ui.text(credit, cx, h - 26, 'micro', ui.hover === 'credits' ? palette.pale : palette.dim);
     // The guide of the keys (1.104.0), in the middle of the bar, where a keyboard is used.
     const gw = 132,
         gx = w / 2 - gw / 2,
         keysButton = ui.keys && gx > (both ? 26 + renderer.textWidth(lead, 'micro') + 16 : 26) && gx + gw < cx - 16;
     if (keysButton) {
-        ui.button('key-guide', 'TASTI', gx, h - 33, gw, 30, toggleKeyGuide, { small: true, active: !!state.keyGuide });
-        ui.buttons.at(-1).label = 'Guida dei tasti di questa vista (tasto H)';
+        ui.button('key-guide', 'TASTI', gx, h - 33, gw, 30, toggleKeyGuide, {
+            active: !!state.keyGuide,
+            aria: 'Guida dei tasti di questa vista (tasto H)'
+        });
     }
     // Where the top bar has no room, the way back of the pages sits in the bottom bar, in the widest free stretch
     // between the texts of the bar and the button of the keys (1.104.3: on tablets it covered the credits).
@@ -150,9 +159,8 @@ export function common() {
                 bw,
                 30,
                 goBack,
-                { small: true, active: true }
+                { active: true, aria: backHint() }
             );
-            ui.buttons.at(-1).label = backHint();
         }
     }
     if (ui.focus === 'credits')
@@ -169,7 +177,7 @@ export function common() {
 }
 
 /** A magnifying glass centred at (cx, cy), for the button of the search (1.92.0). */
-function lens(cx, cy, c = C.pale) {
+function lens(cx, cy, c = palette.pale) {
     renderer.roundRect(cx - 7, cy - 7, 11, 11, 5.5, color('#000000', 0), c);
     renderer.line([cx + 2.5, cy + 2.5], [cx + 7, cy + 7], c, 2);
 }

@@ -1,6 +1,6 @@
 /** Text, buttons and drawings one below the other, on as many pages as they need. */
 import { clamp } from '../../renderer.js';
-import { C } from '../../ui/toolkit.js';
+import { palette } from '../../ui/toolkit.js';
 import { fittedRows } from '../course-ui.js';
 import { optionOrder } from '../order.js';
 
@@ -22,7 +22,7 @@ export class Flow {
         this.items = [];
         this.w = rect.w - 24;
     }
-    text(t, style = 'mini', tint = C.pale) {
+    text(t, style = 'mini', tint = palette.pale) {
         for (const row of fittedRows(this.R, [t], this.w, style).filter(Boolean))
             this.items.push({ h: LINE[style], draw: (x, y) => this.U.text(row, x, y, style, tint) });
         return this;
@@ -42,9 +42,9 @@ export class Flow {
                     chunk.forEach((b, j) => {
                         this.U.button(b.id, b.label, x + j * (bw + 6), y, bw, h, b.action, {
                             active: !!b.active,
-                            disabled: !!b.disabled
+                            disabled: !!b.disabled,
+                            aria: b.aria || b.label
                         });
-                        this.U.buttons.at(-1).label = b.aria || b.label;
                     });
                 }
             });
@@ -56,7 +56,7 @@ export class Flow {
         return this;
     }
     /** One line of text with small buttons on its right, for lists that the student reorders. */
-    row(t, list, style = 'mini', tint = C.pale) {
+    row(t, list, style = 'mini', tint = palette.pale) {
         const bw = 44,
             gap = 6,
             rows = fittedRows(this.R, [t], this.w - list.length * (bw + gap) - 4, style).filter(Boolean),
@@ -82,9 +82,8 @@ export class Flow {
                         bw,
                         34,
                         b.action,
-                        { active: !!b.active, disabled: !!b.disabled }
+                        { active: !!b.active, disabled: !!b.disabled, aria: b.aria || b.label }
                     );
-                    this.U.buttons.at(-1).label = b.aria || b.label;
                 });
             }
         });
@@ -137,14 +136,16 @@ export class Flow {
         const by = r.y + r.h - 42;
         if (pages.length > 1) {
             this.U.button('act-page-prev', '◂', x, by, 44, 32, () => (this.o.pages[key] = page - 1), {
-                disabled: page === 0
+                disabled: page === 0,
+                aria: 'Parte precedente dell’attività'
             });
-            this.U.buttons.at(-1).label = 'Parte precedente dell’attività';
-            this.U.text(`${page + 1} / ${pages.length}`, r.x + r.w / 2, by + 9, 'micro', C.muted, { align: 'center' });
+            this.U.text(`${page + 1} / ${pages.length}`, r.x + r.w / 2, by + 9, 'micro', palette.muted, {
+                align: 'center'
+            });
             this.U.button('act-page-next', '▸', r.x + r.w - 56, by, 44, 32, () => (this.o.pages[key] = page + 1), {
-                disabled: page === pages.length - 1
+                disabled: page === pages.length - 1,
+                aria: 'Parte successiva dell’attività'
             });
-            this.U.buttons.at(-1).label = 'Parte successiva dell’attività';
         }
         return pages.length;
     }

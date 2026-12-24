@@ -1,6 +1,6 @@
 /** The marks over stations and planets of a system. */
 import { color } from '../../../renderer.js';
-import { C, T } from '../../../ui/toolkit.js';
+import { palette, theme } from '../../../ui/toolkit.js';
 import { catalogue, renderer, ui, world } from '../../core/context.js';
 import { state } from '../../core/state.js';
 import { sectorColors } from '../../core/units.js';
@@ -65,12 +65,12 @@ export function craftMarkers() {
                 renderer.polyline([...ring, ring[0]], color(CRAFT_STYLE[p.entry.style][2], 0.55 * (1 - k)), 1.2);
             }
             renderer.poly([[p.x, p.y], ...q, q[0]], tint);
-            renderer.polyline([...q, q[0]], color(T.bg, 0.9), 1.2);
+            renderer.polyline([...q, q[0]], color(theme.bg, 0.9), 1.2);
         }
         if (hot && renderer.w >= 850) {
             const tw = renderer.textWidth(p.entry.name, 'micro') + 16;
-            renderer.roundRect(p.x + 12, p.y - 10, tw, 20, 6, color(T.bg, 0.9));
-            ui.text(p.entry.name, p.x + 20, p.y - 7, 'micro', C.pale);
+            renderer.roundRect(p.x + 12, p.y - 10, tw, 20, 6, color(theme.bg, 0.9));
+            ui.text(p.entry.name, p.x + 20, p.y - 7, 'micro', palette.pale);
         }
     }
 }
@@ -111,19 +111,19 @@ export function planetBadges(system) {
                 2 * r + 12,
                 r + 6,
                 color('#000000', 0),
-                on ? tint : color(T.line, 1)
+                on ? tint : color(theme.line, 1)
             );
-        renderer.roundRect(bx, by, 22, 22, 11, on ? tint : color(T.raised, 0.95), on ? null : tint);
-        ui.text(String(order + 1), bx + 11, by + 4, 'micro', on ? color(T.ink) : C.pale, { align: 'center' });
+        renderer.roundRect(bx, by, 22, 22, 11, on ? tint : color(theme.raised, 0.95), on ? null : tint);
+        ui.text(String(order + 1), bx + 11, by + 4, 'micro', on ? color(theme.ink) : palette.pale, { align: 'center' });
         // One green mark under the number for each expedition completed on the planet.
         expeditionsOf(p.index)
             .filter(x => x.done)
-            .forEach((x, k) => renderer.roundRect(bx + 2 + k * 7, by + 25, 5, 5, 2.5, C.lime));
+            .forEach((x, k) => renderer.roundRect(bx + 2 + k * 7, by + 25, 5, 5, 2.5, palette.lime));
         if ((on || hot) && renderer.w >= 850) {
             const name = catalogue.modules[p.index].title,
                 tw = renderer.textWidth(name, 'micro') + 16;
-            renderer.roundRect(bx + 28, by + 1, tw, 20, 6, color(T.bg, 0.9));
-            ui.text(name, bx + 36, by + 4, 'micro', on ? C.pale : C.muted);
+            renderer.roundRect(bx + 28, by + 1, tw, 20, 6, color(theme.bg, 0.9));
+            ui.text(name, bx + 36, by + 4, 'micro', on ? palette.pale : palette.muted);
         }
     }
 }

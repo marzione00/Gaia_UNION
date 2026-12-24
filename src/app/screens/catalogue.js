@@ -10,7 +10,7 @@ import { unitStatus } from '../../navigation/atlas-model.js';
 import { knownScope } from '../../quiz/banche.js';
 import { clamp } from '../../renderer.js';
 import { areaOf, AREAS, UNIT_COUNT } from '../../scene/systems.js';
-import { C } from '../../ui/toolkit.js';
+import { palette } from '../../ui/toolkit.js';
 import { book, catalogue, education, fogli, moduleShelf, renderer, ui } from '../core/context.js';
 import { state, store } from '../core/state.js';
 import { fitText, wrapClipText } from '../core/text.js';
@@ -48,7 +48,7 @@ export function catalogueUI() {
         () => startEdit('search'),
         { active: state.editing === 'search' }
     );
-    ui.button('open-paths', 'PERCORSI', x + searchW + 8, top, pathsW, 42, () => route('paths'), { small: mobile });
+    ui.button('open-paths', 'PERCORSI', x + searchW + 8, top, pathsW, 42, () => route('paths'));
     ui.button(
         'open-terminal',
         mobile ? 'SIMULA' : 'SIMULAZIONI',
@@ -57,9 +57,8 @@ export function catalogueUI() {
         simW,
         42,
         () => route('terminale'),
-        { small: mobile }
+        { aria: 'Apri la console delle simulazioni' }
     );
-    ui.buttons.at(-1).label = 'Apri la console delle simulazioni';
     let bw = (ww - 20) / 5;
     ['TUTTE', 'MATEMATICA', 'FISICA', 'CHIMICA', 'BIOLOGIA'].forEach((t, i) =>
         ui.button(
@@ -73,7 +72,7 @@ export function catalogueUI() {
                 state.sector = i - 1;
                 state.catalogPage = 0;
             },
-            { active: state.sector === i - 1, small: mobile }
+            { active: state.sector === i - 1 }
         )
     );
     const items = catalogue.modules.filter(
@@ -120,8 +119,8 @@ export function catalogueUI() {
         );
         const tx = mobile ? xx + 56 : xx + 66,
             tw = tileW - (tx - xx) - 54;
-        if (mobile) wrapClipText(m.title, tx, yy + 10, tw, 'mini', C.pale, 2);
-        else wrapClipText(m.title, tx, yy + 13, tw, 'body', C.pale, 1);
+        if (mobile) wrapClipText(m.title, tx, yy + 10, tw, 'mini', palette.pale, 2);
+        else wrapClipText(m.title, tx, yy + 13, tw, 'body', palette.pale, 1);
         ui.text(
             fitText(
                 (sectors[m.sector] + ' · ' + areaOf(m.planetIndex).name).toUpperCase(),
@@ -132,7 +131,7 @@ export function catalogueUI() {
             tx,
             mobile ? yy + 56 : yy + 50,
             'micro',
-            C.muted,
+            palette.muted,
             { track: mobile ? 0 : 0.4 }
         );
         const chapter = !!book?.has(m.id),
@@ -144,8 +143,9 @@ export function catalogueUI() {
                     route('briefing');
                 }
             };
-        ui.button('catalog-unit-' + m.id, '▸', xx + tileW - 44, yy + 24, 32, 32, go, { small: true });
-        ui.buttons.at(-1).label = (chapter ? 'Leggi il capitolo ' : 'Apri l’unità ') + m.title;
+        ui.button('catalog-unit-' + m.id, '▸', xx + tileW - 44, yy + 24, 32, 32, go, {
+            aria: (chapter ? 'Leggi il capitolo ' : 'Apri l’unità ') + m.title
+        });
         ui.buttons.push({
             id: 'catalog-row-' + m.id,
             label: m.title + ', ' + sectors[m.sector] + ', area ' + areaOf(m.planetIndex).name,
@@ -168,7 +168,7 @@ export function catalogueUI() {
         w / 2,
         mobile ? h - 106 : h - 72,
         'micro',
-        C.muted,
+        palette.muted,
         { align: 'center' }
     );
 }
@@ -230,9 +230,9 @@ export function briefingUI() {
         w = renderer.w,
         h = renderer.h,
         mobile = w < 850;
-    ui.tag('DOSSIER / ' + sectors[m.sector].toUpperCase(), 24, 110, C.lime);
-    ui.wrap(m.title, 24, 139, w - 48, C.pale, 28, 2, mobile ? 'body' : 'sub');
-    ui.text(coverage(m), 24, 207, 'micro', C.muted);
+    ui.tag('DOSSIER / ' + sectors[m.sector].toUpperCase(), 24, 110, palette.lime);
+    ui.wrap(m.title, 24, 139, w - 48, palette.pale, 28, 2, mobile ? 'body' : 'sub');
+    ui.text(coverage(m), 24, 207, 'micro', palette.muted);
     const x = mobile ? 18 : Math.max(40, (w - 1050) / 2),
         ww = mobile ? w - 36 : Math.min(1050, w - 80),
         rect = { x, y: 245, w: ww, h: h - 357 - (mobile && h >= 600 ? 48 : 0) };
@@ -260,19 +260,12 @@ export function briefingUI() {
         bw = (ww - 8 * (per - 1)) / per,
         by = h - 95 - (per < cols ? 48 : 0),
         at = i => [x + (i % per) * (bw + 8), by + Math.floor(i / per) * 48];
-    ui.button('brief-course', 'PERCORSO 3D', ...at(0), bw, 40, () => openCourse(m.id), { active: true, small: mobile });
-    ui.button(
-        'brief-read',
-        m.lesson ? 'TEORIA ORIGINALE' : 'SPIEGAZIONI',
-        ...at(1),
-        bw,
-        40,
-        () => (m.lesson ? openTheory(m.id) : openCourse(m.id, 1)),
-        { small: mobile }
+    ui.button('brief-course', 'PERCORSO 3D', ...at(0), bw, 40, () => openCourse(m.id), { active: true });
+    ui.button('brief-read', m.lesson ? 'TEORIA ORIGINALE' : 'SPIEGAZIONI', ...at(1), bw, 40, () =>
+        m.lesson ? openTheory(m.id) : openCourse(m.id, 1)
     );
     ui.button('brief-source', 'DISPENSA PDF', ...at(2), bw, 40, () => openPDF(m.source.pdfPages[0], docOf(m.source)), {
-        disabled: !m.source,
-        small: mobile
+        disabled: !m.source
     });
     // 2.2.0: il pulsante dice che la prova è di questa unità, perché l'altra strada è la disciplina intera.
     if (simulabile) {
@@ -283,8 +276,7 @@ export function briefingUI() {
             bw,
             40,
             () => openSimulation(m.id),
-            { small: mobile }
+            { aria: 'Prova di questa unità: venti quesiti estratti dai suoi modelli' }
         );
-        ui.buttons.at(-1).label = 'Prova di questa unità: venti quesiti estratti dai suoi modelli';
     }
 }

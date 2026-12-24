@@ -1,7 +1,7 @@
 import { mul, perspective, lookAt, transform, sphereMesh, project, clamp } from '../renderer.js';
 import { sampleSignal, signalValue, signalRange, parameterKey, OBSERVATIONS } from '../models/signal.js';
 import { tubePath, mergeMeshes } from './geometry.js';
-import { C } from '../ui/toolkit.js';
+import { palette } from '../ui/toolkit.js';
 
 /** A measured graph plane built from real meshes. Depth has no scientific meaning. */
 export class SignalScene {
@@ -152,11 +152,16 @@ export class SignalScene {
             draw('grid', transform(), [0.1, 0.24, 0.29, 1], 0.12);
             draw('frame', transform(), [0.16, 0.39, 0.44, 1], 0.12);
             draw('axes', transform(), [0.45, 0.64, 0.69, 1], 0.25);
-            if (snapshotA) draw('a', transform(), C.amber, 0.4);
-            draw('curve', transform(), C.cyan, 0.45);
+            if (snapshotA) draw('a', transform(), palette.amber, 0.4);
+            draw('curve', transform(), palette.cyan, 0.45);
             for (const point of OBSERVATIONS)
-                draw('point', transform(...this.position(point.t, point.value, 0.14), 0.09), C.lime, 0.3);
-            draw('point', transform(...this.position(time, signalValue(parameters, time), 0.18), 0.14), C.pale, 0.5);
+                draw('point', transform(...this.position(point.t, point.value, 0.14), 0.09), palette.lime, 0.3);
+            draw(
+                'point',
+                transform(...this.position(time, signalValue(parameters, time), 0.18), 0.14),
+                palette.pale,
+                0.5
+            );
             for (let i = 0; i <= 4; i++)
                 this.label(
                     String((this.yMax * i) / 4).replace('.', ','),
@@ -182,7 +187,7 @@ export class SignalScene {
             this.labels.push({ text, x, y, align });
     }
     drawLabels(U) {
-        for (const p of this.labels) U.text(p.text, p.x, p.y, 'micro', C.muted, { align: p.align || 'center' });
+        for (const p of this.labels) U.text(p.text, p.x, p.y, 'micro', palette.muted, { align: p.align || 'center' });
     }
     contains(x, y) {
         const r = this.rect;

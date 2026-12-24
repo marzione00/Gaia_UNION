@@ -1,7 +1,7 @@
 import { color, clamp } from '../renderer.js';
 import { inglese } from '../lingua.js';
 // Direction A, "osservatorio notturno": deep navy surfaces, one interactive accent, one colour per discipline.
-export const C = {
+export const palette = {
     pale: color('#eef2f8'),
     cyan: color('#8ab8ff'),
     lime: color('#9fe0bf'),
@@ -11,7 +11,7 @@ export const C = {
     dim: color('#8592a8'),
     red: color('#ff9c8a')
 };
-export const T = {
+export const theme = {
     bg: '#070c18',
     surface: '#0e1728',
     raised: '#18243a',
@@ -94,11 +94,11 @@ export class UI {
     begin() {
         this.buttons = [];
     }
-    text(t, x, y, s = 'body', c = C.pale, o = {}) {
+    text(t, x, y, s = 'body', c = palette.pale, o = {}) {
         this.R.text(t, x, y, s, c, o);
     }
     // Tags are written in capitals; a symbol of one letter after capital words keeps its case (LATO x, MORTALITÀ γ).
-    tag(t, x, y, c = C.cyan) {
+    tag(t, x, y, c = palette.cyan) {
         const parts = String(t).split(/(\s+|[()\/,·=:])/),
             symbol = w => /^[a-zα-ω]$/u.test(w),
             caps = parts.filter(w => !symbol(w)).join('');
@@ -111,21 +111,29 @@ export class UI {
             { track: 0.7 }
         );
     }
-    wrap(t, x, y, w, c = C.muted, line = 25, max = 99, style = 'body') {
+    wrap(t, x, y, w, c = palette.muted, line = 25, max = 99, style = 'body') {
         return this.R.multiline(t, x, y, w, style, c, line, max);
     }
-    panel(x, y, w, h, c = C.cyan, alpha = 0.66) {
+    panel(x, y, w, h, c = palette.cyan, alpha = 0.66) {
         const R = this.R;
-        R.roundRect(x, y, w, h, 14, color(T.surface, R.highContrast ? 1 : Math.max(0.94, alpha)), color(T.line, 0.9));
+        R.roundRect(
+            x,
+            y,
+            w,
+            h,
+            14,
+            color(theme.surface, R.highContrast ? 1 : Math.max(0.94, alpha)),
+            color(theme.line, 0.9)
+        );
         R.line([x + 16, y + 0.5], [x + Math.min(w * 0.3, 120), y + 0.5], [...c.slice(0, 3), 0.9], 2);
     }
-    button(id, label, x, y, w, h, action, { active = false, disabled = false, small = false, key = null } = {}) {
+    button(id, label, x, y, w, h, action, { active = false, disabled = false, key = null, aria = label } = {}) {
         const R = this.R,
             hover = this.hover === id && !disabled,
             focus = this.focus === id;
         // Without an explicit key the button takes the one of its id (this.keyOf, set by the app); '' means none.
         key ??= this.keyOf?.(id) || '';
-        const fill = active ? C.cyan : color(disabled ? '#111a2c' : hover ? T.hover : T.raised, 1);
+        const fill = active ? palette.cyan : color(disabled ? '#111a2c' : hover ? theme.hover : theme.raised, 1);
         R.roundRect(x, y, w, h, Math.min(10, h / 2), fill);
         if (focus)
             R.roundRect(
@@ -139,7 +147,7 @@ export class UI {
                 0
             );
         const text = caseLabel(label),
-            ink = active ? color(T.ink) : disabled ? C.dim : C.pale;
+            ink = active ? color(theme.ink) : disabled ? palette.dim : palette.pale;
         // The key of the keyboard (1.104.0) sits at the right end, when the label still fits whole beside it.
         let cap = this.capWidth(key);
         if (cap && R.textWidth(text, 'micro') > w - cap - 18) cap = 0;
@@ -152,7 +160,7 @@ export class UI {
         if (shown !== text && shown.length > 1) shown = shown.slice(0, -1) + '…';
         this.text(shown, x + room / 2 + (cap ? 4 : 0), y + (h - size) / 2 - 1, style, ink, { align: 'center' });
         if (cap) this.keycap(key, x + w - cap - 7, y + h / 2, { active, disabled });
-        this.buttons.push({ id, label, x, y, w, h, action, disabled, key });
+        this.buttons.push({ id, label: aria, x, y, w, h, action, disabled, key });
     }
     /** Width of the keycap of a key, 0 when the keys are hidden (touch screens, narrow layouts) or there is none. */
     capWidth(key) {
@@ -162,23 +170,27 @@ export class UI {
     keycap(key, x, cy, { active = false, disabled = false, tint = null } = {}) {
         const R = this.R,
             w = this.capWidth(key) || Math.max(20, R.textWidth(key, 'micro') + 10),
-            ink = active ? color(T.ink) : disabled ? C.dim : C.pale;
-        const edge = active ? color(T.ink, 0.55) : tint && !disabled ? [...tint.slice(0, 3), 0.85] : color(T.line, 1);
-        R.roundRect(x, cy - 10, w, 20, 5, color(active ? '#ffffff' : T.ink, active ? 0.35 : 0.55), edge);
+            ink = active ? color(theme.ink) : disabled ? palette.dim : palette.pale;
+        const edge = active
+            ? color(theme.ink, 0.55)
+            : tint && !disabled
+              ? [...tint.slice(0, 3), 0.85]
+              : color(theme.line, 1);
+        R.roundRect(x, cy - 10, w, 20, 5, color(active ? '#ffffff' : theme.ink, active ? 0.35 : 0.55), edge);
         this.text(key, x + w / 2, cy - 8, 'micro', ink, { align: 'center' });
         return w;
     }
     slider(id, label, x, y, w, value, min, max, step, onChange, format = String) {
         this.tag(label, x, y);
-        this.text(format(value), x + w, y, 'mini', C.lime, { align: 'right' });
+        this.text(format(value), x + w, y, 'mini', palette.lime, { align: 'right' });
         let t = clamp((value - min) / (max - min), 0, 1);
-        this.R.roundRect(x, y + 29, w, 6, 3, color(T.raised, 1));
-        this.R.roundRect(x, y + 29, w * t, 6, 3, C.cyan);
-        this.R.roundRect(x + w * t - 9, y + 23, 18, 18, 9, C.pale);
+        this.R.roundRect(x, y + 29, w, 6, 3, color(theme.raised, 1));
+        this.R.roundRect(x, y + 29, w * t, 6, 3, palette.cyan);
+        this.R.roundRect(x + w * t - 9, y + 23, 18, 18, 9, palette.pale);
         this.buttons.push({ id, label, x, y: y + 19, w, h: 28, slider: true, min, max, step, value, action: onChange });
     }
-    metric(label, value, x, y, c = C.lime) {
-        this.tag(label, x, y, C.muted);
+    metric(label, value, x, y, c = palette.lime) {
+        this.tag(label, x, y, palette.muted);
         this.text(value, x, y + 23, 'number', c);
     }
     hit(x, y) {
@@ -203,23 +215,23 @@ export class UI {
         for (let i = 0; i <= ticks; i++) {
             const yy = y + h * (i / ticks),
                 xx = x + w * (i / ticks);
-            R.line([x, yy], [x + w, yy], color(T.line, 0.7), 1);
-            R.line([xx, y], [xx, y + h], color(T.line, 0.45), 1);
-            this.text(fmtNum(ymax - ((ymax - ymin) * i) / ticks, 3), x - 9, yy - 7, 'micro', C.muted, {
+            R.line([x, yy], [x + w, yy], color(theme.line, 0.7), 1);
+            R.line([xx, y], [xx, y + h], color(theme.line, 0.45), 1);
+            this.text(fmtNum(ymax - ((ymax - ymin) * i) / ticks, 3), x - 9, yy - 7, 'micro', palette.muted, {
                 align: 'right'
             });
-            this.text(fmtNum(xmin + ((xmax - xmin) * i) / ticks, 3), xx, y + h + 10, 'micro', C.muted, {
+            this.text(fmtNum(xmin + ((xmax - xmin) * i) / ticks, 3), xx, y + h + 10, 'micro', palette.muted, {
                 align: 'center'
             });
         }
-        R.line([x, y], [x, y + h], C.muted);
-        R.line([x, y + h], [x + w, y + h], C.muted);
-        this.text(xLabel, x + w, y + h + 30, 'micro', C.muted, { align: 'right' });
-        this.text(yLabel, x, y - 23, 'micro', C.muted);
+        R.line([x, y], [x, y + h], palette.muted);
+        R.line([x, y + h], [x + w, y + h], palette.muted);
+        this.text(xLabel, x + w, y + h + 30, 'micro', palette.muted, { align: 'right' });
+        this.text(yLabel, x, y - 23, 'micro', palette.muted);
         for (const s of series) {
             let pts = [];
             const flush = () => {
-                if (pts.length > 1) R.polyline(pts, s.color || C.cyan, 2.1, 3);
+                if (pts.length > 1) R.polyline(pts, s.color || palette.cyan, 2.1, 3);
                 pts = [];
             };
             for (const [a, b] of s.points) {

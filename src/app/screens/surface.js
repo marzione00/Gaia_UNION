@@ -1,6 +1,6 @@
 /** The surface of a planet seen from its stations. */
 import { color } from '../../renderer.js';
-import { C, T } from '../../ui/toolkit.js';
+import { palette, theme } from '../../ui/toolkit.js';
 import { pilotWorld } from '../../worlds/pilots.js';
 import { moduleShelf, renderer, ui, world } from '../core/context.js';
 import { state, store } from '../core/state.js';
@@ -60,8 +60,8 @@ export function surfaceUI() {
         py + 20,
         tint
     );
-    wrapClipText(names[state.station], px + 18, py + 52, pw - 36, 'sub', C.pale, 2);
-    wrapClipText(desc[state.station], px + 18, py + 112, pw - 36, 'body', C.muted, 3);
+    wrapClipText(names[state.station], px + 18, py + 52, pw - 36, 'sub', palette.pale, 2);
+    wrapClipText(desc[state.station], px + 18, py + 112, pw - 36, 'body', palette.muted, 3);
     ui.button(
         'enter-station',
         'APRI QUESTA ATTIVITÀ',
@@ -83,10 +83,12 @@ export function surfaceUI() {
                 tw = on ? renderer.textWidth(label, 'mini') + 44 : 30,
                 x = p.x + 16,
                 y = p.y - 16;
-            renderer.roundRect(x, y, tw, 30, 15, color(T.bg, 0.9), on ? tint : color(T.line, 1));
-            renderer.roundRect(x + 4, y + 4, 22, 22, 11, on ? tint : color(T.raised, 1));
-            ui.text(String(p.index + 1), x + 15, y + 8, 'micro', on ? color(T.ink) : C.pale, { align: 'center' });
-            if (on) ui.text(label, x + 32, y + 7, 'mini', C.pale);
+            renderer.roundRect(x, y, tw, 30, 15, color(theme.bg, 0.9), on ? tint : color(theme.line, 1));
+            renderer.roundRect(x + 4, y + 4, 22, 22, 11, on ? tint : color(theme.raised, 1));
+            ui.text(String(p.index + 1), x + 15, y + 8, 'micro', on ? color(theme.ink) : palette.pale, {
+                align: 'center'
+            });
+            if (on) ui.text(label, x + 32, y + 7, 'mini', palette.pale);
         }
     // On narrow phones (1.93.0) the four stations get narrower, so that ORBITA stays inside the screen.
     const sw = mobile ? Math.min(55, (w - 35 - 18 - 65 - 4 * 8) / 4) : 124,
@@ -98,8 +100,7 @@ export function surfaceUI() {
         h - 86,
         mobile ? Math.max(65, w - 18 - bxo) : 190,
         36,
-        () => route('orbit'),
-        { small: mobile }
+        () => route('orbit')
     );
     // Between 850 and 1000 pixels (1.93.0) the exploration and the map of the zone sit side by side under the panel
     // of the station, where they cover neither the panel nor the row of the stations.
@@ -113,8 +114,7 @@ export function surfaceUI() {
             mobile ? py + 10 : under ? py + ph + 8 : w < 1000 ? h - 132 : h - 86,
             mobile ? 90 : under ? uw : 200,
             mobile ? 28 : 36,
-            startExplore,
-            { small: mobile }
+            startExplore
         );
     // The map of the zone (1.75.0): the explorer boards the ship and lands where it is chosen.
     // The teaching modules of the planet (1.82.0): inside the panel of the stations, above the phone panel.
@@ -128,9 +128,8 @@ export function surfaceUI() {
             mobile ? 90 : pw - 32,
             mobile ? 30 : 38,
             () => moduleShelf.showList(m.id),
-            { small: mobile }
+            { aria: `Apri l’elenco dei ${shelf.moduli.length} moduli didattici del pianeta` }
         );
-        ui.buttons.at(-1).label = `Apri l’elenco dei ${shelf.moduli.length} moduli didattici del pianeta`;
     }
     // The signals of the teaching modules (1.91.0): how many places of the zone hold modules, and the way to follow them.
     const sigs = (state.moduleSignals || []).filter(g => g.type !== 'base'),
@@ -146,7 +145,7 @@ export function surfaceUI() {
             lines = Math.min(3, Math.max(2, renderer.multilineCount(words, bw - 190, 'micro')));
         ui.panel(bx, by, bw, 60 + 18 * (lines - 1), MODULE_TINT, 0.88);
         ui.tag('Segnali dei moduli', bx + 16, by + 14, MODULE_TINT);
-        wrapClipText(words, bx + 16, by + 36, bw - 190, 'micro', C.pale, lines);
+        wrapClipText(words, bx + 16, by + 36, bw - 190, 'micro', palette.pale, lines);
         ui.button(
             'follow-signals',
             left ? 'SEGUI I SEGNALI' : 'ESPLORA',
@@ -155,20 +154,22 @@ export function surfaceUI() {
             148,
             36,
             followSignals,
-            { active: !!left }
+            {
+                active: !!left,
+                aria: left
+                    ? 'Esplora la zona rivolto verso il luogo più vicino con un modulo da leggere'
+                    : 'Esplora la zona'
+            }
         );
-        ui.buttons.at(-1).label = left
-            ? 'Esplora la zona rivolto verso il luogo più vicino con un modulo da leggere'
-            : 'Esplora la zona';
     } else if (sigs.length && exploreReady() && left) {
         // On phones a single button, marked in gold, beside MODULI.
         const bx = px,
             by = py - 40,
             bw = Math.min(168, pw - 196),
             bh = 30;
-        ui.button('follow-signals', `SEGNALI · ${left}`, bx, by, bw, bh, followSignals, { small: true });
-        ui.buttons.at(-1).label =
-            `${left} ${left === 1 ? 'luogo della zona ha moduli' : 'luoghi della zona hanno moduli'} da leggere: esplora la zona rivolto verso il più vicino`;
+        ui.button('follow-signals', `SEGNALI · ${left}`, bx, by, bw, bh, followSignals, {
+            aria: `${left} ${left === 1 ? 'luogo della zona ha moduli' : 'luoghi della zona hanno moduli'} da leggere: esplora la zona rivolto verso il più vicino`
+        });
         renderer.roundRect(bx + 7, by + bh / 2 - 7, 4, 14, 2, MODULE_TINT);
     }
     if (exploreReady() && state.lander) {
@@ -180,9 +181,8 @@ export function surfaceUI() {
             mobile ? 90 : under ? uw : 200,
             mobile ? 30 : 36,
             openZoneMap,
-            { small: mobile }
+            { aria: 'Apri la mappa della zona e scegli dove atterrare con la nave' }
         );
-        ui.buttons.at(-1).label = 'Apri la mappa della zona e scegli dove atterrare con la nave';
     }
     for (let i = 0; i < 4; i++)
         ui.button(

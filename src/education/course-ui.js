@@ -1,6 +1,6 @@
 import { clamp, color } from '../renderer.js';
 import { scaledText } from '../navigation/text.js';
-import { C, T, DISCIPLINE, DISCIPLINE_HEX, caseLabel } from '../ui/toolkit.js';
+import { palette, theme, DISCIPLINE, DISCIPLINE_HEX, caseLabel } from '../ui/toolkit.js';
 import { DOCUMENTS, docOf } from '../documents.js';
 import { descriptor, defaults, value, samples, probePoints, parameterKey } from '../models/curriculum.js';
 import {
@@ -330,7 +330,7 @@ export class CourseUI {
         }
         return this.rowCache.get(key);
     }
-    txt(U, t, x, y, style = 'body', color = C.pale, options = {}) {
+    txt(U, t, x, y, style = 'body', color = palette.pale, options = {}) {
         U.text(displayText(t), x, y, style, color, options);
     }
     short(t, width, style = 'micro') {
@@ -384,7 +384,7 @@ export class CourseUI {
             pad,
             124,
             w,
-            C.pale,
+            palette.pale,
             big ? 32 : R.w < 600 ? 21 : 24,
             big ? 1 : 2,
             big ? 'head' : R.w < 600 ? 'body' : 'sub'
@@ -401,9 +401,8 @@ export class CourseUI {
                     sw,
                     n.rh,
                     () => this.setStage(i),
-                    { active: r.stage === i }
+                    { active: r.stage === i, aria: `${i + 1}. ${caseLabel(s.label)}` }
                 );
-                U.buttons.at(-1).label = `${i + 1}. ${caseLabel(s.label)}`;
             });
         } else {
             const act = `${r.stage + 1} · ${caseLabel(d.steps[r.stage].label)}`,
@@ -420,9 +419,8 @@ export class CourseUI {
                     bw,
                     n.rh,
                     () => this.setStage(i),
-                    { active: r.stage === i }
+                    { active: r.stage === i, aria: `${i + 1}. ${caseLabel(s.label)}` }
                 );
-                U.buttons.at(-1).label = `${i + 1}. ${caseLabel(s.label)}`;
                 x += bw + gap;
             });
         }
@@ -555,7 +553,7 @@ export class CourseUI {
             { disabled: idx === this.bundle.courses.length - 1 }
         );
         if (!this.store.persistent)
-            this.txt(U, 'Solo sessione: esporta il diario prima di chiudere.', pad, fY - 17, 'micro', C.amber);
+            this.txt(U, 'Solo sessione: esporta il diario prima di chiudere.', pad, fY - 17, 'micro', palette.amber);
     }
     readingUI(U, paragraphs, rect, heading, reserve = 0, formula = false) {
         const accent = DISCIPLINE[this.definition.sector],
@@ -608,7 +606,7 @@ export class CourseUI {
         const pages = Math.max(1, Math.ceil(rows.length / cap));
         this.page = clamp(this.page, 0, pages - 1);
         rows.slice(this.page * cap, (this.page + 1) * cap).forEach((t, i) =>
-            scaledText(this.R, displayText(t), x, y + i * line, 'body', C.pale, scale)
+            scaledText(this.R, displayText(t), x, y + i * line, 'body', palette.pale, scale)
         );
         U.button('course-focus', this.focusReading ? 'Riduci' : 'Espandi', x, by, 96, bh, () => {
             this.focusReading = !this.focusReading;
@@ -616,16 +614,16 @@ export class CourseUI {
         });
         if (pages > 1) {
             U.button('course-page-prev', '◂', rect.x + rect.w - 16 - 132, by, 40, bh, () => this.page--, {
-                disabled: this.page === 0
+                disabled: this.page === 0,
+                aria: 'Pagina precedente'
             });
-            U.buttons.at(-1).label = 'Pagina precedente';
-            this.txt(U, `${this.page + 1} / ${pages}`, rect.x + rect.w - 16 - 66, by + 9, 'micro', C.muted, {
+            this.txt(U, `${this.page + 1} / ${pages}`, rect.x + rect.w - 16 - 66, by + 9, 'micro', palette.muted, {
                 align: 'center'
             });
             U.button('course-page-next', '▸', rect.x + rect.w - 16 - 40, by, 40, bh, () => this.page++, {
-                disabled: this.page === pages - 1
+                disabled: this.page === pages - 1,
+                aria: 'Pagina successiva'
             });
-            U.buttons.at(-1).label = 'Pagina successiva';
         }
     }
     quizUI(U, rect) {
@@ -656,9 +654,8 @@ export class CourseUI {
                 this.feedback = false;
                 this.page = 0;
             },
-            { disabled: this.question === 0 }
+            { disabled: this.question === 0, aria: 'Domanda precedente' }
         );
-        U.buttons.at(-1).label = 'Domanda precedente';
         U.button(
             'course-feedback',
             this.feedback ? 'Rivedi le risposte' : 'Spiegazione',
@@ -684,9 +681,8 @@ export class CourseUI {
                 this.feedback = false;
                 this.page = 0;
             },
-            { disabled: this.question === total - 1 }
+            { disabled: this.question === total - 1, aria: 'Domanda successiva' }
         );
-        U.buttons.at(-1).label = 'Domanda successiva';
         if (this.feedback && fb) {
             const ok = choice === q.correct;
             this.readingUI(
@@ -707,7 +703,7 @@ export class CourseUI {
         const need = prompt.length * 25 + 14 + optH.reduce((a, h) => a + h + 8, 0);
         if (need <= ny - 10 - y) {
             hh.forEach((t, i) => this.txt(U, t, x, top + i * 20, 'mini', accent));
-            prompt.forEach((t, i) => this.txt(U, t, x, y + i * 25, 'body', C.pale));
+            prompt.forEach((t, i) => this.txt(U, t, x, y + i * 25, 'body', palette.pale));
             y += prompt.length * 25 + 14;
             shown.forEach((o, i) => {
                 const h = optH[i],
@@ -716,22 +712,22 @@ export class CourseUI {
                     right = o.id === q.correct,
                     hover = U.hover === id,
                     focus = U.focus === id;
-                const mark = sel ? (right ? C.lime : C.red) : null;
+                const mark = sel ? (right ? palette.lime : palette.red) : null;
                 R.roundRect(
                     x,
                     y,
                     w,
                     h,
                     10,
-                    sel ? color(right ? '#16382c' : '#3d1f22') : color(hover ? T.hover : T.raised),
+                    sel ? color(right ? '#16382c' : '#3d1f22') : color(hover ? theme.hover : theme.raised),
                     mark
                 );
                 if (focus) R.roundRect(x - 3, y - 3, w + 6, h + 6, 12, color('#000000', 0), color('#ffffff', 0.85));
-                R.roundRect(x + 10, y + (h - 28) / 2, 28, 28, 14, mark || color(T.surface));
-                this.txt(U, o.letter, x + 24, y + (h - 28) / 2 + 6, 'mini', sel ? color(T.ink) : C.pale, {
+                R.roundRect(x + 10, y + (h - 28) / 2, 28, 28, 14, mark || color(theme.surface));
+                this.txt(U, o.letter, x + 24, y + (h - 28) / 2 + 6, 'mini', sel ? color(theme.ink) : palette.pale, {
                     align: 'center'
                 });
-                opt[i].forEach((t, k) => this.txt(U, t, x + 48, y + 11 + k * 23, 'body', C.pale));
+                opt[i].forEach((t, k) => this.txt(U, t, x + 48, y + 11 + k * 23, 'body', palette.pale));
                 U.buttons.push({
                     id,
                     label: o.letter + '. ' + o.text,
@@ -752,9 +748,9 @@ export class CourseUI {
             ay = ny - bh - 8;
         shown.forEach((o, i) => {
             U.button('course-answer-' + o.id, o.letter, x + i * (bw + 6), ay, bw, bh, () => this.answer(q.id, o.id), {
-                active: choice === o.id
+                active: choice === o.id,
+                aria: o.letter + '. ' + o.text
             });
-            U.buttons.at(-1).label = o.letter + '. ' + o.text;
         });
     }
     completionUI(U, rect) {
@@ -779,7 +775,7 @@ export class CourseUI {
             x,
             y,
             'micro',
-            s.eligible ? C.lime : C.amber
+            s.eligible ? palette.lime : palette.amber
         );
         U.button(
             'course-ack',
@@ -813,10 +809,12 @@ export class CourseUI {
             },
             { disabled: !s.eligible, active: s.completed }
         );
-        U.button('course-report', 'Scarica il rapporto', x, y + 60, bw, bh, () => this.exportReport());
-        U.buttons.at(-1).label = 'Scarica il rapporto della missione in JSON, per il docente';
-        U.button('course-csv', 'Scarica i dati', x + bw + 6, y + 60, bw, bh, () => this.exportCSV());
-        U.buttons.at(-1).label = 'Scarica le risposte e le misure in CSV, per il docente';
+        U.button('course-report', 'Scarica il rapporto', x, y + 60, bw, bh, () => this.exportReport(), {
+            aria: 'Scarica il rapporto della missione in JSON, per il docente'
+        });
+        U.button('course-csv', 'Scarica i dati', x + bw + 6, y + 60, bw, bh, () => this.exportCSV(), {
+            aria: 'Scarica le risposte e le misure in CSV, per il docente'
+        });
         if (rect.h >= 124)
             this.txt(
                 U,
@@ -824,7 +822,7 @@ export class CourseUI {
                 x,
                 y + 100,
                 'micro',
-                C.muted
+                palette.muted
             );
     }
     graphUI(U, l, state) {
@@ -833,15 +831,22 @@ export class CourseUI {
             y = value(this.id, this.time, this.record.parameters),
             hasSchema = SCHEMATIC_KINDS.has(m.kind),
             u = x => (x === '1' ? '' : ' ' + x);
-        this.R.roundRect(r.x, r.y, r.w, r.h, 14, color('#000000', 0), color(T.line, 0.9));
-        this.txt(U, this.short(m.yLabel + ' [' + m.yUnit + ']', r.w - 28, 'mini'), r.x + 14, r.y + 12, 'mini', C.cyan);
+        this.R.roundRect(r.x, r.y, r.w, r.h, 14, color('#000000', 0), color(theme.line, 0.9));
+        this.txt(
+            U,
+            this.short(m.yLabel + ' [' + m.yUnit + ']', r.w - 28, 'mini'),
+            r.x + 14,
+            r.y + 12,
+            'mini',
+            palette.cyan
+        );
         this.txt(
             U,
             this.short('in funzione di: ' + m.xLabel + ' [' + m.xUnit + ']', r.w - 28, 'micro'),
             r.x + 14,
             r.y + 32,
             'micro',
-            C.muted
+            palette.muted
         );
         const narrow = r.w < 360,
             gw = narrow ? 78 : 92,
@@ -854,10 +859,12 @@ export class CourseUI {
             U.button('course-schema-mode', 'Schema 3D', r.x + 20 + gw, r.y + 50, sw, 30, () => (this.mode = 'schema'), {
                 active: this.mode === 'schema'
             });
-        U.button('course-rotate-left', '◂', r.x + r.w - 14 - 2 * rw - 6, r.y + 50, rw, 30, () => (state.yaw -= 0.2));
-        U.buttons.at(-1).label = 'Ruota a sinistra';
-        U.button('course-rotate-right', '▸', r.x + r.w - 14 - rw, r.y + 50, rw, 30, () => (state.yaw += 0.2));
-        U.buttons.at(-1).label = 'Ruota a destra';
+        U.button('course-rotate-left', '◂', r.x + r.w - 14 - 2 * rw - 6, r.y + 50, rw, 30, () => (state.yaw -= 0.2), {
+            aria: 'Ruota a sinistra'
+        });
+        U.button('course-rotate-right', '▸', r.x + r.w - 14 - rw, r.y + 50, rw, 30, () => (state.yaw += 0.2), {
+            aria: 'Ruota a destra'
+        });
         this.scene.drawLabels(U);
         const by = l.graph.y + l.graph.h + 8;
         this.txt(
@@ -870,7 +877,7 @@ export class CourseUI {
             r.x + 14,
             by,
             'micro',
-            C.lime
+            palette.lime
         );
         const caption =
             this.mode === 'schema'
@@ -879,7 +886,7 @@ export class CourseUI {
         const lines = this.rows([caption], r.w - 28, 'micro')
             .filter(Boolean)
             .slice(0, l.stacked && r.h < 250 ? 1 : 2);
-        lines.forEach((s, i) => this.txt(U, s, r.x + 14, by + 19 + i * 17, 'micro', C.muted));
+        lines.forEach((s, i) => this.txt(U, s, r.x + 14, by + 19 + i * 17, 'micro', palette.muted));
     }
     controlsUI(U, rect, state) {
         U.panel(rect.x, rect.y, rect.w, rect.h, DISCIPLINE[this.definition.sector], 0.97);
@@ -931,7 +938,7 @@ export class CourseUI {
                 v => (this.time = clamp(m.discrete ? Math.round(v) : v, ...m.domain)),
                 num
             );
-            head.forEach((t, i) => this.txt(U, t, x, y + 44 + 18 * i, 'mini', C.cyan));
+            head.forEach((t, i) => this.txt(U, t, x, y + 44 + 18 * i, 'mini', palette.cyan));
             U.buttons.at(-1).label = full;
             m.controls.forEach((c, i) => {
                 const yy = sy + 52 + i * (narrow ? 60 : 44),
@@ -942,7 +949,7 @@ export class CourseUI {
                     x,
                     narrow ? yy : yy + 9,
                     narrow ? 'mini' : 'micro',
-                    narrow ? C.pale : C.muted
+                    narrow ? palette.pale : palette.muted
                 );
                 this.txt(
                     U,
@@ -950,7 +957,7 @@ export class CourseUI {
                     x + w - 92,
                     by + 8,
                     'mini',
-                    narrow ? C.cyan : C.pale,
+                    narrow ? palette.cyan : palette.pale,
                     { align: 'right' }
                 );
                 for (const [j, dir] of [-1, 1].entries()) {
@@ -966,9 +973,11 @@ export class CourseUI {
                             const v = clamp(Number((r.parameters[c.key] + dir * c.step).toPrecision(12)), c.min, c.max);
                             this.setParameters({ [c.key]: v });
                         },
-                        { disabled: dir < 0 ? r.parameters[c.key] <= c.min : r.parameters[c.key] >= c.max }
+                        {
+                            disabled: dir < 0 ? r.parameters[c.key] <= c.min : r.parameters[c.key] >= c.max,
+                            aria: (dir < 0 ? 'Diminuisci ' : 'Aumenta ') + c.label
+                        }
                     );
-                    U.buttons.at(-1).label = (dir < 0 ? 'Diminuisci ' : 'Aumenta ') + c.label;
                 }
             });
             if (rect.h >= 235) {
@@ -987,7 +996,15 @@ export class CourseUI {
                             riserva: () => escapeHtml(displayText(m.formula))
                         }
                     );
-                else this.txt(U, this.short(m.formula, w - 130, 'micro'), x, rect.y + rect.h - 34, 'micro', C.lime);
+                else
+                    this.txt(
+                        U,
+                        this.short(m.formula, w - 130, 'micro'),
+                        x,
+                        rect.y + rect.h - 34,
+                        'micro',
+                        palette.lime
+                    );
                 U.button('course-reset', 'Ripristina', x + w - 116, rect.y + rect.h - 42, 116, bh, () => {
                     this.setParameters(defaults(this.id));
                     this.time = m.fixture[0];
@@ -1010,7 +1027,7 @@ export class CourseUI {
             )
                 .filter(Boolean)
                 .slice(0, 2)
-                .forEach((t, i) => this.txt(U, t, x, y + 37 + i * 16, 'micro', C.pale));
+                .forEach((t, i) => this.txt(U, t, x, y + 37 + i * 16, 'micro', palette.pale));
             const bw = (w - 6) / 2;
             PREDICTIONS.forEach((p, i) =>
                 U.button(
@@ -1047,7 +1064,7 @@ export class CourseUI {
                         : `${s}: da registrare`;
                 });
                 results.forEach((t, i) =>
-                    this.txt(U, this.short(t, w, 'micro'), x, y + 194 + i * 18, 'micro', C.muted)
+                    this.txt(U, this.short(t, w, 'micro'), x, y + 194 + i * 18, 'micro', palette.muted)
                 );
             }
         } else {
@@ -1064,7 +1081,7 @@ export class CourseUI {
                 x,
                 y + 50,
                 'micro',
-                s.eligible ? C.lime : C.amber
+                s.eligible ? palette.lime : palette.amber
             );
             U.button(
                 'course-ack',
@@ -1098,10 +1115,12 @@ export class CourseUI {
                 },
                 { disabled: !s.eligible, active: s.completed }
             );
-            U.button('course-report', 'Scarica il rapporto', x, y + 154, bw, bh, () => this.exportReport());
-            U.buttons.at(-1).label = 'Scarica il rapporto della missione in JSON, per il docente';
-            U.button('course-csv', 'Scarica i dati', x + bw + 6, y + 154, bw, bh, () => this.exportCSV());
-            U.buttons.at(-1).label = 'Scarica le risposte e le misure in CSV, per il docente';
+            U.button('course-report', 'Scarica il rapporto', x, y + 154, bw, bh, () => this.exportReport(), {
+                aria: 'Scarica il rapporto della missione in JSON, per il docente'
+            });
+            U.button('course-csv', 'Scarica i dati', x + bw + 6, y + 154, bw, bh, () => this.exportCSV(), {
+                aria: 'Scarica le risposte e le misure in CSV, per il docente'
+            });
             if (rect.h >= 216)
                 this.rows(
                     [
@@ -1112,7 +1131,7 @@ export class CourseUI {
                 )
                     .filter(Boolean)
                     .slice(0, rect.h >= 236 ? 2 : 1)
-                    .forEach((t, i) => this.txt(U, t, x, y + 196 + i * 18, 'micro', C.muted));
+                    .forEach((t, i) => this.txt(U, t, x, y + 196 + i * 18, 'micro', palette.muted));
         }
     }
     sourcesUI(U, rect) {
@@ -1199,9 +1218,9 @@ export class CourseUI {
                 y + 80,
                 lw,
                 bh,
-                () => this.api.openLab(id)
+                () => this.api.openLab(id),
+                { aria: 'Apri il laboratorio ' + this.api.labName(id) }
             );
-            U.buttons.at(-1).label = 'Apri il laboratorio ' + this.api.labName(id);
         });
     }
     /** The paths of the units (page PERCORSI): below the choice between the paths of the units and the thematic ones
@@ -1215,8 +1234,8 @@ export class CourseUI {
         this.pathIndex = clamp(this.pathIndex, 0, paths.length - 1);
         const path = paths[this.pathIndex];
         if (!compact) {
-            U.tag('Le unità in sequenza · navigazione libera', pad, top, C.lime);
-            this.txt(U, 'Percorsi delle unità', pad, top + 24, R.w < 500 ? 'sub' : 'head', C.pale);
+            U.tag('Le unità in sequenza · navigazione libera', pad, top, palette.lime);
+            this.txt(U, 'Percorsi delle unità', pad, top + 24, R.w < 500 ? 'sub' : 'head', palette.pale);
         }
         // On short and wide screens (a phone held across) the seven paths share one row.
         const one = compact && R.w >= 640,
@@ -1268,7 +1287,7 @@ export class CourseUI {
             pad,
             yl,
             'mini',
-            C.lime
+            palette.lime
         );
         const rows = Math.max(1, Math.floor((R.h - 106 - y0) / 68)),
             pages = Math.max(1, Math.ceil(path.units.length / rows));
@@ -1286,32 +1305,33 @@ export class CourseUI {
                 last = this.pathPage * rows + i === path.units.length - 1,
                 bx = pad + 34,
                 bw = ww - 34;
-            if (!first) R.line([cx, y - 7], [cx, cy - 11], color(T.line, 1), 2);
-            if (!last) R.line([cx, cy + 11], [cx, y + 61], color(T.line, 1), 2);
+            if (!first) R.line([cx, y - 7], [cx, cy - 11], color(theme.line, 1), 2);
+            if (!last) R.line([cx, cy + 11], [cx, y + 61], color(theme.line, 1), 2);
             R.roundRect(
                 cx - 10,
                 cy - 10,
                 20,
                 20,
                 10,
-                s?.completed ? C.lime : color(T.raised, 1),
-                q ? C.lime : color('#4a5c7c', 1)
+                s?.completed ? palette.lime : color(theme.raised, 1),
+                q ? palette.lime : color('#4a5c7c', 1)
             );
-            if (s?.completed) this.txt(U, '✓', cx, cy - 8, 'mini', color(T.ink), { align: 'center' });
-            else if (q) R.roundRect(cx - 5, cy - 5, 10, 10, 5, C.lime);
-            U.button('path-unit-' + id, '', bx, y, bw, 61, () => this.goUnit(id));
-            U.buttons.at(-1).label = d.title + (s?.completed ? ' — percorso registrato' : '');
-            this.txt(U, this.short(d.title, bw - 28, 'mini'), bx + 14, y + 9, 'mini', C.pale);
+            if (s?.completed) this.txt(U, '✓', cx, cy - 8, 'mini', color(theme.ink), { align: 'center' });
+            else if (q) R.roundRect(cx - 5, cy - 5, 10, 10, 5, palette.lime);
+            U.button('path-unit-' + id, '', bx, y, bw, 61, () => this.goUnit(id), {
+                aria: d.title + (s?.completed ? ' — percorso registrato' : '')
+            });
+            this.txt(U, this.short(d.title, bw - 28, 'mini'), bx + 14, y + 9, 'mini', palette.pale);
             this.txt(
                 U,
                 s?.completed ? 'Attività registrate' : s ? 'Autoverifica ' + s.correct + '/' + s.total : 'Da iniziare',
                 bx + 14,
                 y + 30,
                 'micro',
-                s?.completed ? C.lime : C.muted
+                s?.completed ? palette.lime : palette.muted
             );
-            R.roundRect(bx + 14, y + 50, bw - 28, 3, 1.5, color(T.line, 1));
-            if (q) R.roundRect(bx + 14, y + 50, (bw - 28) * q, 3, 1.5, C.lime);
+            R.roundRect(bx + 14, y + 50, bw - 28, 3, 1.5, color(theme.line, 1));
+            if (q) R.roundRect(bx + 14, y + 50, (bw - 28) * q, 3, 1.5, palette.lime);
         });
         if (!compact)
             this.txt(
@@ -1320,17 +1340,19 @@ export class CourseUI {
                 pad,
                 R.h - 111,
                 'micro',
-                C.muted
+                palette.muted
             );
         const bw = (ww - 12) / 3,
             by = R.h - 82;
-        U.button('paths-prev', '◂', pad, by, bw, 40, () => this.pathPage--, { disabled: this.pathPage === 0 });
-        U.buttons.at(-1).label = 'Pagina precedente';
+        U.button('paths-prev', '◂', pad, by, bw, 40, () => this.pathPage--, {
+            disabled: this.pathPage === 0,
+            aria: 'Pagina precedente'
+        });
         U.button('paths-catalogue', 'Catalogo', pad + bw + 6, by, bw, 40, () => this.api.route('catalogue'));
         U.button('paths-next', '▸', pad + 2 * (bw + 6), by, bw, 40, () => this.pathPage++, {
-            disabled: this.pathPage === pages - 1
+            disabled: this.pathPage === pages - 1,
+            aria: 'Pagina successiva'
         });
-        U.buttons.at(-1).label = 'Pagina successiva';
     }
     semanticPathsText() {
         const path = this.bundle.paths[this.pathIndex];

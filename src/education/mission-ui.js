@@ -1,5 +1,5 @@
 import { clamp } from '../renderer.js';
-import { C } from '../ui/toolkit.js';
+import { palette } from '../ui/toolkit.js';
 import {
     PARAMETER_LIMITS,
     signalValue,
@@ -183,12 +183,19 @@ export class MissionUI {
             d = this.definition,
             l = this.layout(),
             step = d.steps[r.stage];
-        U.tag('ECHO-08 / MISSIONE SCIENTIFICA', 24, 110, C.lime);
-        U.text(d.title, 24, 135, 'sub', C.pale);
+        U.tag('ECHO-08 / MISSIONE SCIENTIFICA', 24, 110, palette.lime);
+        U.text(d.title, 24, 135, 'sub', palette.pale);
         if (!l.mobile)
-            U.text('Dati sintetici · nessuna immagine aggiunta · grafico in mesh 3D', R.w - 26, 145, 'mini', C.muted, {
-                align: 'right'
-            });
+            U.text(
+                'Dati sintetici · nessuna immagine aggiunta · grafico in mesh 3D',
+                R.w - 26,
+                145,
+                'mini',
+                palette.muted,
+                {
+                    align: 'right'
+                }
+            );
         const stepY = l.compact ? 168 : 180,
             stepW = (R.w - 48 - 5 * 5) / 6;
         d.steps.forEach((s, i) =>
@@ -200,7 +207,7 @@ export class MissionUI {
                 stepW,
                 30,
                 () => this.setStage(i),
-                { active: r.stage === i, small: l.mobile }
+                { active: r.stage === i }
             )
         );
         const levelY = stepY + 40,
@@ -214,7 +221,7 @@ export class MissionUI {
                 levelW,
                 28,
                 () => this.setLevel(LEVELS[i]),
-                { active: r.level === LEVELS[i], small: true }
+                { active: r.level === LEVELS[i] }
             )
         );
         if (l.mobile) {
@@ -228,15 +235,14 @@ export class MissionUI {
                 bw,
                 30,
                 () => (this.view = 'lesson'),
-                { active: this.view === 'lesson', small: true }
+                { active: this.view === 'lesson' }
             );
             U.button('mission-view-lab', 'LAB 3D', 32 + bw, tabY, bw, 30, () => (this.view = 'lab'), {
-                active: this.view === 'lab',
-                small: true
+                active: this.view === 'lab'
             });
         }
         if (!l.mobile || this.view === 'lesson') {
-            U.panel(l.left.x, l.left.y, l.left.w, l.left.h, C.cyan, 0.94);
+            U.panel(l.left.x, l.left.y, l.left.w, l.left.h, palette.cyan, 0.94);
             if (r.stage === 4) this.quizUI(U, l.left);
             else {
                 const paragraphs = [...step.text[r.level]];
@@ -252,48 +258,37 @@ export class MissionUI {
         const footer = R.h - 83,
             bw = l.mobile ? (R.w - 64) / 3 : 150;
         U.button('mission-prev', '◂ FASE', 24, footer, bw, 35, () => this.setStage(r.stage - 1), {
-            disabled: r.stage === 0,
-            small: true
+            disabled: r.stage === 0
         });
-        U.button('mission-journal', 'DIARIO', 32 + bw, footer, bw, 35, () => this.openJournal(), { small: true });
+        U.button('mission-journal', 'DIARIO', 32 + bw, footer, bw, 35, () => this.openJournal());
         U.button('mission-next', 'FASE ▸', 40 + bw * 2, footer, bw, 35, () => this.setStage(r.stage + 1), {
-            disabled: r.stage === 5,
-            small: true
+            disabled: r.stage === 5
         });
         if (!l.mobile) {
-            U.button('mission-export', 'ESPORTA RAPPORTO', R.w - 380, footer, 186, 35, () => this.exportReport(), {
-                small: true
-            });
-            U.button(
-                'mission-theory',
-                'TEORIA FUNZIONI',
-                R.w - 184,
-                footer,
-                160,
-                35,
-                () => this.api.openTheory('math-c08'),
-                { small: true }
+            U.button('mission-export', 'ESPORTA RAPPORTO', R.w - 380, footer, 186, 35, () => this.exportReport());
+            U.button('mission-theory', 'TEORIA FUNZIONI', R.w - 184, footer, 160, 35, () =>
+                this.api.openTheory('math-c08')
             );
         }
         if (!this.store.persistent)
-            U.text('Sessione soltanto: esporta il diario prima di chiudere.', 24, R.h - 104, 'micro', C.amber);
+            U.text('Sessione soltanto: esporta il diario prima di chiudere.', 24, R.h - 104, 'micro', palette.amber);
     }
     readingUI(U, paragraphs, rect, heading, reserve = 0) {
         const x = rect.x + 18,
             y = rect.y + 18,
             w = rect.w - 36;
-        U.wrap(heading, x, y, w, C.pale, 24, 2, 'sub');
+        U.wrap(heading, x, y, w, palette.pale, 24, 2, 'sub');
         const rows = textRows(this.R, paragraphs, w),
             line = 24,
             capacity = Math.max(1, Math.floor((rect.h - 114 - reserve) / line));
         const count = Math.max(1, Math.ceil(rows.length / capacity));
         this.page = clamp(this.page, 0, count - 1);
         rows.slice(this.page * capacity, (this.page + 1) * capacity).forEach((row, i) =>
-            U.text(row, x, y + 60 + i * line, 'body', C.pale)
+            U.text(row, x, y + 60 + i * line, 'body', palette.pale)
         );
         const by = rect.y + rect.h - 42 - reserve;
         U.button('mission-page-prev', '◂', x, by, 38, 28, () => this.page--, { disabled: this.page === 0 });
-        U.text(`Pagina ${this.page + 1} di ${count}`, rect.x + rect.w / 2, by + 8, 'micro', C.muted, {
+        U.text(`Pagina ${this.page + 1} di ${count}`, rect.x + rect.w / 2, by + 8, 'micro', palette.muted, {
             align: 'center'
         });
         U.button('mission-page-next', '▸', rect.x + rect.w - 56, by, 38, 28, () => this.page++, {
@@ -308,16 +303,16 @@ export class MissionUI {
             x = panel.x,
             w = panel.w,
             y = l.controlY;
-        U.tag('I [u.a.] · t [s]', rect.x + 10, rect.y + 7, C.cyan);
+        U.tag('I [u.a.] · t [s]', rect.x + 10, rect.y + 7, palette.cyan);
         this.scene.drawLabels(U);
-        U.text('● Campioni', rect.x + 12, l.graph.y + 10, 'micro', C.lime);
-        U.text('● Curva attuale', rect.x + 112, l.graph.y + 10, 'micro', C.cyan);
-        if (r.snapshots.A) U.text('A salvato', rect.x + 196, l.graph.y + 10, 'micro', C.amber);
-        U.button('mission-rotate-left', '◂', x + w - 78, rect.y, 30, 28, () => (state.yaw -= 0.2), { small: true });
-        U.button('mission-rotate-right', '▸', x + w - 42, rect.y, 30, 28, () => (state.yaw += 0.2), { small: true });
-        U.panel(x, y, w, panel.h, C.cyan, 0.96);
-        U.text(signalFormula(p), x + 12, y + 9, 'mini', C.pale);
-        U.text('RMSE ' + number(signalError(p)), x + w - 12, y + 9, 'micro', C.lime, { align: 'right' });
+        U.text('● Campioni', rect.x + 12, l.graph.y + 10, 'micro', palette.lime);
+        U.text('● Curva attuale', rect.x + 112, l.graph.y + 10, 'micro', palette.cyan);
+        if (r.snapshots.A) U.text('A salvato', rect.x + 196, l.graph.y + 10, 'micro', palette.amber);
+        U.button('mission-rotate-left', '◂', x + w - 78, rect.y, 30, 28, () => (state.yaw -= 0.2));
+        U.button('mission-rotate-right', '▸', x + w - 42, rect.y, 30, 28, () => (state.yaw += 0.2));
+        U.panel(x, y, w, panel.h, palette.cyan, 0.96);
+        U.text(signalFormula(p), x + 12, y + 9, 'mini', palette.pale);
+        U.text('RMSE ' + number(signalError(p)), x + w - 12, y + 9, 'micro', palette.lime, { align: 'right' });
         const sliderW = w - 100;
         U.slider(
             'mission-time',
@@ -332,19 +327,10 @@ export class MissionUI {
             v => (this.time = v),
             number
         );
-        U.button(
-            'mission-center',
-            'CENTRA',
-            x + w - 78,
-            y + 39,
-            66,
-            28,
-            () => {
-                state.yaw = 0;
-                state.pitch = 0.45;
-            },
-            { small: true }
-        );
+        U.button('mission-center', 'CENTRA', x + w - 78, y + 39, 66, 28, () => {
+            state.yaw = 0;
+            state.pitch = 0.45;
+        });
         const bw = (w - 30) / 2;
         ['linear', 'quadratic'].forEach((model, i) =>
             U.button(
@@ -355,7 +341,7 @@ export class MissionUI {
                 bw,
                 28,
                 () => this.setParameters({ model }),
-                { active: p.model === model, small: true }
+                { active: p.model === model }
             )
         );
         const cell = (w - 24) / 3;
@@ -363,9 +349,16 @@ export class MissionUI {
             const xx = x + 10 + i * cell,
                 inactive = key === 'h' && p.model === 'linear',
                 step = key === 'a' ? 0.25 : key === 'b' ? 0.5 : 1;
-            U.text(`${key} = ${number(p[key])}`, xx + cell / 2, y + 119, 'mini', inactive ? C.dim : C.pale, {
-                align: 'center'
-            });
+            U.text(
+                `${key} = ${number(p[key])}`,
+                xx + cell / 2,
+                y + 119,
+                'mini',
+                inactive ? palette.dim : palette.pale,
+                {
+                    align: 'center'
+                }
+            );
             const width = Math.min(38, (cell - 12) / 2),
                 center = xx + cell / 2;
             U.button(
@@ -382,7 +375,7 @@ export class MissionUI {
                             Number((this.record.parameters[key] - step).toFixed(3))
                         )
                     }),
-                { disabled: inactive || p[key] <= PARAMETER_LIMITS[key][0], small: true }
+                { disabled: inactive || p[key] <= PARAMETER_LIMITS[key][0] }
             );
             U.button(
                 'mission-' + key + '-plus',
@@ -398,10 +391,10 @@ export class MissionUI {
                             Number((this.record.parameters[key] + step).toFixed(3))
                         )
                     }),
-                { disabled: inactive || p[key] >= PARAMETER_LIMITS[key][1], small: true }
+                { disabled: inactive || p[key] >= PARAMETER_LIMITS[key][1] }
             );
         });
-        U.text('Previsione: fra t = 2 e t = 4 il modello…', x + 10, y + 174, 'micro', C.muted);
+        U.text('Previsione: fra t = 2 e t = 4 il modello…', x + 10, y + 174, 'micro', palette.muted);
         TRENDS.forEach((choice, i) =>
             U.button(
                 'mission-predict-' + choice,
@@ -411,7 +404,7 @@ export class MissionUI {
                 cell - 5,
                 24,
                 () => this.choosePrediction(choice),
-                { active: r.prediction?.choice === choice, small: true }
+                { active: r.prediction?.choice === choice }
             )
         );
         ['A', 'B'].forEach((slot, i) =>
@@ -423,7 +416,7 @@ export class MissionUI {
                 bw,
                 26,
                 () => this.capture(slot),
-                { disabled: !r.prediction, small: true }
+                { disabled: !r.prediction }
             )
         );
     }
@@ -444,7 +437,7 @@ export class MissionUI {
                 this.showFeedback = false;
                 this.page = 0;
             },
-            { active: !this.showFeedback, small: true }
+            { active: !this.showFeedback }
         );
         U.button(
             'mission-quiz-feedback',
@@ -457,7 +450,7 @@ export class MissionUI {
                 this.showFeedback = true;
                 this.page = 0;
             },
-            { active: this.showFeedback, disabled: !answer, small: true }
+            { active: this.showFeedback, disabled: !answer }
         );
         if (this.showFeedback && selected) {
             const inner = { x: rect.x, y: rect.y + 44, w: rect.w, h: rect.h - 88 };
@@ -475,7 +468,7 @@ export class MissionUI {
             let yy = rect.y + 54;
             const rows = textRows(this.R, [q.prompt], w).filter(Boolean);
             for (const row of rows) {
-                U.text(row, x, yy, 'body', C.pale);
+                U.text(row, x, yy, 'body', palette.pale);
                 yy += 23;
             }
             yy += 14;
@@ -490,11 +483,9 @@ export class MissionUI {
                     w,
                     hh,
                     () => this.answer(q.id, option.id),
-                    { active: answer === option.id }
+                    { active: answer === option.id, aria: option.id + '. ' + option.text }
                 );
-                // Native semantic control receives the complete option, not an empty label.
-                U.buttons.at(-1).label = option.id + '. ' + option.text;
-                lines.forEach((line, i) => U.text(line, x + 11, yy + 8 + i * 21, 'body', C.pale));
+                lines.forEach((line, i) => U.text(line, x + 11, yy + 8 + i * 21, 'body', palette.pale));
                 yy += hh + 9;
             }
         }
@@ -518,7 +509,7 @@ export class MissionUI {
             rect.x + rect.w / 2,
             by + 8,
             'micro',
-            C.muted,
+            palette.muted,
             { align: 'center' }
         );
         U.button(
@@ -553,7 +544,7 @@ export class MissionUI {
                 r.completedAt = null;
                 this.save();
             },
-            { active: r.acknowledgedLimits, small: true }
+            { active: r.acknowledgedLimits }
         );
         U.button(
             'mission-complete',
@@ -567,16 +558,12 @@ export class MissionUI {
                 this.save();
                 this.api.say('Percorso completato: esperimenti e autoverifica registrati, non una certificazione.');
             },
-            { disabled: !this.summary.eligible, active: this.summary.completed, small: true }
+            { disabled: !this.summary.eligible, active: this.summary.completed }
         );
         const bw = (w - 12) / 3;
-        U.button('mission-report', 'RAPPORTO', x, y + 73, bw, 27, () => this.exportReport(), { small: true });
-        U.button('mission-source', 'TEORIA', x + bw + 6, y + 73, bw, 27, () => this.api.openTheory('math-c08'), {
-            small: true
-        });
-        U.button('mission-gaia', 'GAIA', x + 2 * (bw + 6), y + 73, bw, 27, () => this.api.openTheory('gaia'), {
-            small: true
-        });
+        U.button('mission-report', 'RAPPORTO', x, y + 73, bw, 27, () => this.exportReport());
+        U.button('mission-source', 'TEORIA', x + bw + 6, y + 73, bw, 27, () => this.api.openTheory('math-c08'));
+        U.button('mission-gaia', 'GAIA', x + 2 * (bw + 6), y + 73, bw, 27, () => this.api.openTheory('gaia'));
     }
     semanticKey() {
         return [

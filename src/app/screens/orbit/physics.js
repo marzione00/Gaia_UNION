@@ -7,7 +7,7 @@ import {
     onBoard,
     SURFACE_ROWS
 } from '../../../navigation/instruments.js';
-import { C } from '../../../ui/toolkit.js';
+import { palette } from '../../../ui/toolkit.js';
 import { physicsRows, planetPhysics, speciesCount } from '../../../worlds/planet-physics.js';
 import { instrumentSections, renderer, ui } from '../../core/context.js';
 import { state, store } from '../../core/state.js';
@@ -105,28 +105,41 @@ export function physicsPanel(m, mobile) {
             px + pw - 118,
             py + 19,
             'micro',
-            C.muted,
+            palette.muted,
             { align: 'right' }
         );
-    ui.button('physics-ship', 'NAVE', px + pw - 104, py + 8, 86, 32, () => route('ship'), { small: true });
-    ui.buttons.at(-1).label = 'Apri la nave: strumenti a bordo e da ottenere';
+    ui.button('physics-ship', 'NAVE', px + pw - 104, py + 8, 86, 32, () => route('ship'), {
+        aria: 'Apri la nave: strumenti a bordo e da ottenere'
+    });
     columns.forEach((col, k) => {
         let x = px + 18 + k * (colW + 24),
             y = py + 48;
         for (const [heading, rows] of col) {
-            ui.text(heading, x, y, 'mini', C.amber);
+            ui.text(heading, x, y, 'mini', palette.amber);
             y += 26;
             for (const [label, value, hidden] of rows) {
-                ui.text(label, x, y, 'micro', C.muted);
+                ui.text(label, x, y, 'micro', palette.muted);
                 if (stacked) y += line;
-                y += ui.wrap(value, x + labelW, y, colW - labelW, hidden ? C.dim : C.pale, line, 6, 'micro') * line + 6;
+                y +=
+                    ui.wrap(
+                        value,
+                        x + labelW,
+                        y,
+                        colW - labelW,
+                        hidden ? palette.dim : palette.pale,
+                        line,
+                        6,
+                        'micro'
+                    ) *
+                        line +
+                    6;
             }
             y += 8;
         }
     });
     if (mobile) {
         const by = py + ph - 46;
-        ui.text(page + 1 + ' di ' + pages.length, px + pw / 2, by + 11, 'micro', C.muted, { align: 'center' });
+        ui.text(page + 1 + ' di ' + pages.length, px + pw / 2, by + 11, 'micro', palette.muted, { align: 'center' });
         ui.button(
             'physics-prev',
             'INDIETRO',
@@ -137,9 +150,8 @@ export function physicsPanel(m, mobile) {
             () => {
                 state.physicsPage = page - 1;
             },
-            { disabled: page === 0, small: true }
+            { disabled: page === 0, aria: 'Pagina precedente dei dati fisici' }
         );
-        ui.buttons.at(-1).label = 'Pagina precedente dei dati fisici';
         ui.button(
             'physics-next',
             'AVANTI',
@@ -150,8 +162,7 @@ export function physicsPanel(m, mobile) {
             () => {
                 state.physicsPage = page + 1;
             },
-            { disabled: page === pages.length - 1, small: true }
+            { disabled: page === pages.length - 1, aria: 'Pagina successiva dei dati fisici' }
         );
-        ui.buttons.at(-1).label = 'Pagina successiva dei dati fisici';
     }
 }

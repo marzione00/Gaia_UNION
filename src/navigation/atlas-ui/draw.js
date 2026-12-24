@@ -2,7 +2,7 @@
 import { fittedRows } from '../../education/course-ui.js';
 import { clamp, color, project } from '../../renderer.js';
 import { AREAS, systemForPlanet } from '../../scene/systems.js';
-import { C, T } from '../../ui/toolkit.js';
+import { palette, theme } from '../../ui/toolkit.js';
 import { contains, DISCIPLINES, placeLabels, unitStatus } from '../atlas-model.js';
 import { SECTOR_COLORS } from '../atlas-ui.js';
 import { scaledText } from '../text.js';
@@ -89,9 +89,9 @@ export const drawMethods = {
             for (const p of labels) {
                 const sector = AREAS[p.index].sector,
                     on = p.index === selected;
-                R.roundRect(p.x, p.y, p.w, p.h, 4, color(T.bg, 0.92));
+                R.roundRect(p.x, p.y, p.w, p.h, 4, color(theme.bg, 0.92));
                 R.rect(p.x, p.y + 4, 2, p.h - 8, SECTOR_COLORS[sector]);
-                this.text(p.text, p.x + 6, p.y + 4, p.w - 8, 'micro', on ? C.pale : SECTOR_COLORS[sector], 1);
+                this.text(p.text, p.x + 6, p.y + 4, p.w - 8, 'micro', on ? palette.pale : SECTOR_COLORS[sector], 1);
             }
         }
         // The front of the Sciame della Frontiera (1.49.0): a cyan ring on each system where the Sciame is present,
@@ -128,7 +128,7 @@ export const drawMethods = {
                 clamp(e.y + 18, l.map.y, l.map.y + l.map.h - 18),
                 64,
                 'micro',
-                C.amber,
+                palette.amber,
                 1
             );
             U.buttons.push({
@@ -150,7 +150,7 @@ export const drawMethods = {
                 ly,
                 Math.max(60, l.map.w - (top ? 16 : 90)),
                 'micro',
-                C.amber,
+                palette.amber,
                 1
             );
             // A thematic route (1.94.0) can be travelled: the map moves from stage to stage, and a stage opens its module.
@@ -178,17 +178,17 @@ export const drawMethods = {
                     { active: !RT }
                 );
                 if (room) {
-                    R.roundRect(l.map.x + 4, y0 + 50, bw, 62, 8, color(T.bg, 0.9), C.amber);
+                    R.roundRect(l.map.x + 4, y0 + 50, bw, 62, 8, color(theme.bg, 0.9), palette.amber);
                     this.text(
                         `TAPPA ${RT.k + 1} DI ${this.path.stages.length} · PIANETA ${s.entry.indice + 1}`,
                         l.map.x + 14,
                         y0 + 58,
                         bw - 20,
                         'micro',
-                        C.amber,
+                        palette.amber,
                         1
                     );
-                    this.text(s.entry.title, l.map.x + 14, y0 + 80, bw - 20, 'mini', C.pale, 1);
+                    this.text(s.entry.title, l.map.x + 14, y0 + 80, bw - 20, 'mini', palette.pale, 1);
                     this.button(U, 'route-open', 'APRI LA TAPPA', l.map.x + 4, y0 + 118, bw, () => {
                         this.routeTour = null;
                         this.api.openModule?.(s.entry.key);
@@ -208,8 +208,8 @@ export const drawMethods = {
                 s = R.textWidth(long, 'micro', 0.7) + 16 <= l.map.w - 16 ? long : short,
                 w = R.textWidth(s, 'micro', 0.7) + 16;
             if (w <= l.map.w - 8 && y + 24 < l.map.y + l.map.h - 56) {
-                R.roundRect(l.map.x + 4, y, w, 24, 4, color(T.bg, 0.88));
-                U.tag(s, l.map.x + 12, y + 6, C.muted);
+                R.roundRect(l.map.x + 4, y, w, 24, 4, color(theme.bg, 0.88));
+                U.tag(s, l.map.x + 12, y + 6, palette.muted);
             }
             // State of the front, under the exploration summary.
             // State of the front, under the exploration summary: it opens the Rapporto (1.50.0).
@@ -247,14 +247,14 @@ export const drawMethods = {
             // 3.1.0: the centre of the galaxy stays in view; the button is in the column on the left, and the point at the centre opens the same page.
             if (c0.dot) {
                 const on = U.hover === 'core-dot' || U.hover === 'atlas-core';
-                R.roundRect(c0.dot[0] - 5, c0.dot[1] - 5, 10, 10, 5, C.lime);
+                R.roundRect(c0.dot[0] - 5, c0.dot[1] - 5, 10, 10, 5, palette.lime);
                 if (on) {
                     const p = [];
                     for (let i = 0; i <= 32; i++) {
                         const t = (i / 32) * Math.PI * 2;
                         p.push([c0.dot[0] + 13 * Math.cos(t), c0.dot[1] + 13 * Math.sin(t)]);
                     }
-                    R.polyline(p, C.lime, 1.6);
+                    R.polyline(p, palette.lime, 1.6);
                 }
                 U.buttons.push({
                     id: 'core-dot',
@@ -486,14 +486,14 @@ export const drawMethods = {
             }
         };
         if (compact) {
-            this.text(area.name, c.x + 14, c.y + 34, c.w - 28, 'mini', C.pale, 1);
+            this.text(area.name, c.x + 14, c.y + 34, c.w - 28, 'mini', palette.pale, 1);
             this.text(
                 `${k + 1}/${n} · ${m.title}`,
                 c.x + 14,
                 c.y + 56,
                 c.w - 28,
                 'body',
-                C.pale,
+                palette.pale,
                 Math.min(1.2, this.prefs.textScale)
             );
             if (c.h >= 186) {
@@ -509,14 +509,14 @@ export const drawMethods = {
                     y + 14,
                     c.w - 142,
                     'mini',
-                    C.lime,
+                    palette.lime,
                     1
                 );
             }
             actions(c.y + c.h - 56, (c.w - 34) / 2);
             return;
         }
-        this.text(area.name, c.x + 14, c.y + 36, c.w - 28, 'body', C.pale, Math.min(1.2, this.prefs.textScale));
+        this.text(area.name, c.x + 14, c.y + 36, c.w - 28, 'body', palette.pale, Math.min(1.2, this.prefs.textScale));
         const y0 = c.y + 72,
             rowH = 46;
         units.forEach((index, i) => {
@@ -539,7 +539,8 @@ export const drawMethods = {
                     : ['started', 'experiment'].includes(status)
                       ? ', iniziata'
                       : '');
-            if (status === 'complete') scaledText(this.R, '✓', c.x + c.w - 36, y0 + i * rowH + 12, 'mini', C.lime, 1);
+            if (status === 'complete')
+                scaledText(this.R, '✓', c.x + c.w - 36, y0 + i * rowH + 12, 'mini', palette.lime, 1);
         });
         const top = y0 + n * rowH + 8,
             bottom = c.y + c.h - 148,
@@ -554,7 +555,7 @@ export const drawMethods = {
                     c.x + 14,
                     top + i * 23 * this.prefs.textScale,
                     'body',
-                    C.muted,
+                    palette.muted,
                     this.prefs.textScale
                 )
             );
@@ -565,10 +566,10 @@ export const drawMethods = {
             c.y + c.h - 142,
             c.w - 28,
             'micro',
-            C.muted,
+            palette.muted,
             1
         );
-        this.text(unitStatus(m, this.store.data).label, c.x + 14, c.y + c.h - 118, c.w - 28, 'mini', C.lime, 1);
+        this.text(unitStatus(m, this.store.data).label, c.x + 14, c.y + c.h - 118, c.w - 28, 'mini', palette.lime, 1);
         actions(c.y + c.h - 94, (c.w - 34) / 2);
         this.text(
             `${n} UNITÀ IN ORDINE DI STUDIO · ${system.count} PIANETI`,
@@ -576,7 +577,7 @@ export const drawMethods = {
             c.y + c.h - 30,
             c.w - 28,
             'micro',
-            C.muted,
+            palette.muted,
             1
         );
     },
@@ -598,7 +599,7 @@ export const drawMethods = {
         // Modal controls replace underlying actions, including map and global navigation.
         U.buttons = [];
         this.R.rect(0, 90, this.R.w, this.R.h - 90, color('#03121d', 0.97));
-        U.panel(r.x, r.y, r.w, r.h, C.cyan, 1);
+        U.panel(r.x, r.y, r.w, r.h, palette.cyan, 1);
         const headings = {
             list: 'TROVA SULLA MAPPA',
             detail: 'SCHEDA DELL’UNITÀ',
@@ -625,7 +626,7 @@ export const drawMethods = {
             r.y + 16,
             r.w - 126,
             'mini',
-            C.lime,
+            palette.lime,
             1
         );
         this.button(U, 'close', 'CHIUDI', r.x + r.w - 108, r.y + 4, 94, () => this.close());

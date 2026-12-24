@@ -2,7 +2,7 @@
  * le loro stazioni. Le stelle nascono da forme.js un tratto per quadro, così l'ingresso resta fluido; le mappe non girano
  * da sole. Chi la usa passa lo stato (la galassia aperta e la stazione scelta) e il riquadro libero dalle pagine. */
 import { clamp, color, lookAt, mul, perspective, project, transform } from '../renderer.js';
-import { C, T } from '../ui/toolkit.js';
+import { palette, theme } from '../ui/toolkit.js';
 import { contains, placeLabels } from '../navigation/atlas-model.js';
 import { scaledText } from '../navigation/text.js';
 import { RAGGIO, VISTE, griglia, nomiSettori, posti, stelle } from './forme.js';
@@ -424,9 +424,9 @@ export class Scena {
                     if (v !== t) v = v.trimEnd().replace(/[,;]$/, '') + '…';
                     scaledText(R, v, x, yy, s, vela(tinta), u, { align: 'center' });
                 };
-                riga([nome], sotto, 'body', su ? C.pale : k.colore, 'sub');
-                riga(materia, sotto + 31 * u, 'micro', C.pale, 'mini');
-                riga(conto, sotto + 51 * u, 'micro', pronte || !k.g ? C.lime : C.muted);
+                riga([nome], sotto, 'body', su ? palette.pale : k.colore, 'sub');
+                riga(materia, sotto + 31 * u, 'micro', palette.pale, 'mini');
+                riga(conto, sotto + 51 * u, 'micro', pronte || !k.g ? palette.lime : palette.muted);
                 k.tocco = {
                     x: x - c.w * 0.47,
                     y: y - (c.base - c.cy) - 4,
@@ -443,7 +443,7 @@ export class Scena {
                     });
                 if (U.focus === 'ammasso-' + k.id) {
                     const t = k.tocco;
-                    R.roundRect(t.x, t.y, t.w, t.h, 14, color('#000000', 0), vela(C.pale, 0.85));
+                    R.roundRect(t.x, t.y, t.w, t.h, 14, color('#000000', 0), vela(palette.pale, 0.85));
                 }
             }
             this.punti = [];
@@ -488,8 +488,8 @@ export class Scena {
             if (!r) return;
             const { nome } = davanti[i].s,
                 vivo = this.punti.some(q => q.u.settore === nome && q.u.lezioni.length);
-            R.roundRect(r.x, r.y, r.w, r.h, 5, vela(color(T.bg, 0.72)));
-            scaledText(R, nome.toUpperCase(), r.x + 6, r.y + 3 * u, stile, vela(vivo ? k.colore : C.muted), u, {
+            R.roundRect(r.x, r.y, r.w, r.h, 5, vela(color(theme.bg, 0.72)));
+            scaledText(R, nome.toUpperCase(), r.x + 6, r.y + 3 * u, stile, vela(vivo ? k.colore : palette.muted), u, {
                 track: 0.7
             });
         });
@@ -506,8 +506,24 @@ export class Scena {
         for (const n of nomi) {
             const p = this.punti[n.index],
                 viva = p.u.lezioni.length;
-            R.roundRect(n.x, n.y, n.w, n.h, 5, vela(color(T.bg, 0.9)), vela(viva ? k.colore : color(T.line, 1), 0.7));
-            scaledText(R, n.text, n.x + 5, n.y + 3, stile, vela(viva || p.id === scelto ? C.pale : C.muted), u);
+            R.roundRect(
+                n.x,
+                n.y,
+                n.w,
+                n.h,
+                5,
+                vela(color(theme.bg, 0.9)),
+                vela(viva ? k.colore : color(theme.line, 1), 0.7)
+            );
+            scaledText(
+                R,
+                n.text,
+                n.x + 5,
+                n.y + 3,
+                stile,
+                vela(viva || p.id === scelto ? palette.pale : palette.muted),
+                u
+            );
         }
     }
     /** Una stazione: un anello con quattro bracci, uno per lezione, che si riempiono con la lettura. In preparazione resta spenta. */
@@ -521,9 +537,9 @@ export class Scena {
                 R.polyline(a, c, l);
             },
             spenta = color('#a9b8d2', 0.8);
-        R.roundRect(p.x - r, p.y - r, 2 * r, 2 * r, r, vela(color(T.bg, 0.8)));
+        R.roundRect(p.x - r, p.y - r, 2 * r, 2 * r, r, vela(color(theme.bg, 0.8)));
         if (viva) {
-            R.roundRect(p.x - 2.6, p.y - 2.6, 5.2, 5.2, 2.6, vela(C.pale));
+            R.roundRect(p.x - 2.6, p.y - 2.6, 5.2, 5.2, 2.6, vela(palette.pale));
         }
         cerchio(r, vela(viva ? tinta : spenta), viva ? 2.2 : 1.4);
         if (viva)
@@ -533,10 +549,10 @@ export class Scena {
                 R.line(
                     [p.x + (r + 1) * cos(a), p.y + (r + 1) * sin(a)],
                     [p.x + (r + 6) * cos(a), p.y + (r + 6) * sin(a)],
-                    vela(fatta ? C.lime : tinta),
+                    vela(fatta ? palette.lime : tinta),
                     fatta ? 4 : 2
                 );
             });
-        if (scelta || puntata) cerchio(r + 9, vela(scelta ? C.pale : tinta, scelta ? 1 : 0.8), scelta ? 2 : 1.5);
+        if (scelta || puntata) cerchio(r + 9, vela(scelta ? palette.pale : tinta, scelta ? 1 : 0.8), scelta ? 2 : 1.5);
     }
 }

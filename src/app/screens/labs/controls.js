@@ -78,7 +78,5 @@ export function labControlsFooter() {
     const bw = mobile ? (w - 50) / 3 : 145;
     labels
         .slice(0, mobile ? 3 : state.lab === 'daisyworld' ? 4 : 3)
-        .forEach(([id, label, act], i) =>
-            ui.button(id, label, 30 + i * (bw + 8), h - 85, bw, 36, act, { small: mobile })
-        );
+        .forEach(([id, label, act], i) => ui.button(id, label, 30 + i * (bw + 8), h - 85, bw, 36, act));
 }

@@ -1,7 +1,7 @@
 /** PERCORSI: the paths of the units and the thematic paths of the modules. */
 import { pathProgress } from '../../moduli/biblioteca.js';
 import { clamp, color } from '../../renderer.js';
-import { C, T } from '../../ui/toolkit.js';
+import { palette, theme } from '../../ui/toolkit.js';
 import { atlas, education, library, moduleShelf, renderer, ui } from '../core/context.js';
 import { signatures } from '../core/input.js';
 import { hoursText } from '../core/numbers.js';
@@ -36,7 +36,7 @@ export function pathsUI() {
                 state.pathsPage = 0;
                 signatures.buttons = '';
             },
-            { active: kind === k, small: mobile, disabled: k === 'tematici' && !library }
+            { active: kind === k, disabled: k === 'tematici' && !library }
         );
     });
     if (kind === 'unita') {
@@ -60,7 +60,7 @@ function thematicUI(x, ww, top) {
             x,
             top + 10,
             'mini',
-            C.muted
+            palette.muted
         );
         return;
     }
@@ -69,9 +69,9 @@ function thematicUI(x, ww, top) {
             w < 600 ? 'Itinerari fra pianeti diversi' : 'Itinerari fra pianeti diversi, nelle quattro discipline',
             x,
             top,
-            C.lime
+            palette.lime
         );
-        ui.text('Percorsi tematici dei moduli', x, top + 24, w < 500 ? 'sub' : 'head', C.pale);
+        ui.text('Percorsi tematici dei moduli', x, top + 24, w < 500 ? 'sub' : 'head', palette.pale);
     }
     const y0 = compact ? top : top + 76,
         rows = Math.max(1, Math.floor((h - 106 - y0) / 74)),
@@ -85,12 +85,12 @@ function thematicUI(x, ww, top) {
         const y = y0 + i * 74,
             g = pathProgress(p, done),
             tags = p.disciplines.map(d => sectors[d]).join(' e ');
-        ui.button('thematic-' + p.id, '', x, y, cw, 66, () => openThematic(p.id));
-        ui.buttons.at(-1).label =
-            `${p.title}: ${p.stages.length} tappe, ${g.done} lette. Apri il percorso nella biblioteca dei moduli`;
-        if (w < 600) wrapClipText(p.title, x + 12, y + 5, cw - 20, 'micro', C.pale, 2);
-        else ui.text(fit(p.title, cw - 28, 'mini'), x + 14, y + 9, 'mini', C.pale);
-        if (w < 600) ui.text(`${p.stages.length} tappe · lette ${g.done}`, x + 12, y + 41, 'micro', C.muted);
+        ui.button('thematic-' + p.id, '', x, y, cw, 66, () => openThematic(p.id), {
+            aria: `${p.title}: ${p.stages.length} tappe, ${g.done} lette. Apri il percorso nella biblioteca dei moduli`
+        });
+        if (w < 600) wrapClipText(p.title, x + 12, y + 5, cw - 20, 'micro', palette.pale, 2);
+        else ui.text(fit(p.title, cw - 28, 'mini'), x + 14, y + 9, 'mini', palette.pale);
+        if (w < 600) ui.text(`${p.stages.length} tappe · lette ${g.done}`, x + 12, y + 41, 'micro', palette.muted);
         else
             ui.text(
                 fit(
@@ -101,11 +101,11 @@ function thematicUI(x, ww, top) {
                 x + 14,
                 y + 32,
                 'micro',
-                C.muted
+                palette.muted
             );
         const barY = y + (w < 600 ? 59 : 52);
-        renderer.rect(x + 14, barY, cw - 28, 3, color(T.line, 1));
-        if (g.share > 0) renderer.rect(x + 14, barY, (cw - 28) * g.share, 3, C.lime);
+        renderer.rect(x + 14, barY, cw - 28, 3, color(theme.line, 1));
+        if (g.share > 0) renderer.rect(x + 14, barY, (cw - 28) * g.share, 3, palette.lime);
         dockButton(
             'thematic-route-' + p.id,
             'ROTTA',
@@ -129,23 +129,26 @@ function thematicUI(x, ww, top) {
                 gw,
                 36,
                 () => moduleShelf?.openModule(g.next.entry.key, { from: 'ricerca' }),
-                { active: g.done > 0, small: w < 600 }
+                {
+                    active: g.done > 0,
+                    aria: `${g.done ? 'Continua' : 'Comincia'} il percorso «${p.title}» con il modulo «${g.next.entry.title}»`
+                }
             );
-            ui.buttons.at(-1).label =
-                `${g.done ? 'Continua' : 'Comincia'} il percorso «${p.title}» con il modulo «${g.next.entry.title}»`;
-        } else ui.text('Completato ✓', x + ww - gw / 2, y + 25, 'mini', C.lime, { align: 'center' });
+        } else ui.text('Completato ✓', x + ww - gw / 2, y + 25, 'mini', palette.lime, { align: 'center' });
     });
     const bw = (ww - 12) / 3,
         by = h - 82;
-    ui.button('thematic-prev', '◂', x, by, bw, 40, () => state.pathsPage--, { disabled: state.pathsPage === 0 });
-    ui.buttons.at(-1).label = 'Pagina precedente';
+    ui.button('thematic-prev', '◂', x, by, bw, 40, () => state.pathsPage--, {
+        disabled: state.pathsPage === 0,
+        aria: 'Pagina precedente'
+    });
     ui.button('thematic-library', w < 600 ? 'Biblioteca' : 'Biblioteca dei moduli', x + bw + 6, by, bw, 40, () =>
         openThematic(null)
     );
     ui.button('thematic-next', '▸', x + 2 * (bw + 6), by, bw, 40, () => state.pathsPage++, {
-        disabled: state.pathsPage === pages - 1
+        disabled: state.pathsPage === pages - 1,
+        aria: 'Pagina successiva'
     });
-    ui.buttons.at(-1).label = 'Pagina successiva';
 }
 
 export function thematicText() {

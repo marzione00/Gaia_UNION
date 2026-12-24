@@ -1,7 +1,7 @@
 /** Activities on a graph: fit of a curve, steps, bisection. */
 import { descriptor, samples } from '../../models/curriculum.js';
 import { clamp, color } from '../../renderer.js';
-import { C } from '../../ui/toolkit.js';
+import { palette } from '../../ui/toolkit.js';
 import {
     BISECTION_TASKS,
     bisectionStep,
@@ -36,8 +36,8 @@ export const graphsMethods = {
             p = this.fitParams(r),
             num = x => formatNumber(x, 4);
         this.pager(f, 'round', 'SERIE', this.round % n, n, state.solved.includes(r.id), go, 'Serie di dati');
-        f.text(r.title, 'body', C.pale);
-        f.text(r.prompt, 'mini', C.muted);
+        f.text(r.title, 'body', palette.pale);
+        f.text(r.prompt, 'mini', palette.muted);
         this.focusToken = 'fit:' + r.id;
         f.mark().begin();
         // The graph gives up the rows of the message, so the group never grows past the page after VERIFICA (1.105.0).
@@ -73,7 +73,7 @@ export const graphsMethods = {
         f.text(
             `Scarto quadratico medio: ${formatNumber(fitError(r, p), 3)} ${m.yUnit === '1' ? '' : m.yUnit}`,
             'mini',
-            C.pale
+            palette.pale
         );
         f.buttons(
             [
@@ -92,14 +92,14 @@ export const graphsMethods = {
             ],
             100
         );
-        if (this.message) f.text(this.message, 'mini', this.revealed ? C.lime : C.amber);
+        if (this.message) f.text(this.message, 'mini', this.revealed ? palette.lime : palette.amber);
         f.end();
         const fixed = m.controls.filter(c => !r.fit.includes(c.key));
         if (fixed.length) {
             const t =
                 'Fissati: ' +
                 fixed.map(c => `${c.label} ${num(p[c.key])}${c.unit === '1' ? '' : ' ' + c.unit}`).join('; ');
-            f.text(t.endsWith('.') ? t : t + '.', 'micro', C.muted);
+            f.text(t.endsWith('.') ? t : t + '.', 'micro', palette.muted);
         }
     },
 
@@ -127,19 +127,19 @@ export const graphsMethods = {
             unit = u => (u === '1' ? '' : ` [${u}]`);
         R.rect(x0, y0, w, h, color('#0d2a33', 0.5));
         if (ylo < 0 && yhi > 0) R.line([x0 + pad, Y(0)], [x0 + w - pad, Y(0)], color('#9fb4b9', 0.5), 1);
-        if (m.discrete) for (const q of curve) R.roundRect(X(q.x) - 3, Y(q.y) - 3, 6, 6, 3, C.cyan);
+        if (m.discrete) for (const q of curve) R.roundRect(X(q.x) - 3, Y(q.y) - 3, 6, 6, 3, palette.cyan);
         else
             for (let i = 1; i < curve.length; i++)
-                R.line([X(curve[i - 1].x), Y(curve[i - 1].y)], [X(curve[i].x), Y(curve[i].y)], C.cyan, 2);
-        for (const q of data) R.roundRect(X(q.x) - 5, Y(q.y) - 5, 10, 10, 2, color('#e4c18b', 0.9), C.amber);
-        this.R.text(m.xLabel + unit(m.xUnit), x0 + w - pad, y0 + h - 14, 'micro', C.muted, { align: 'right' });
-        this.R.text(m.yLabel + unit(m.yUnit), x0 + pad, y0 + 3, 'micro', C.muted);
+                R.line([X(curve[i - 1].x), Y(curve[i - 1].y)], [X(curve[i].x), Y(curve[i].y)], palette.cyan, 2);
+        for (const q of data) R.roundRect(X(q.x) - 5, Y(q.y) - 5, 10, 10, 2, color('#e4c18b', 0.9), palette.amber);
+        this.R.text(m.xLabel + unit(m.xUnit), x0 + w - pad, y0 + h - 14, 'micro', palette.muted, { align: 'right' });
+        this.R.text(m.yLabel + unit(m.yUnit), x0 + pad, y0 + 3, 'micro', palette.muted);
         // 1.107.0: values at the ends of the axes, so that the points can be read and not only matched by trying.
         const t = v => formatNumber(v, 3);
-        this.R.text(t(lo), x0 + pad, y0 + h - 14, 'micro', C.dim);
-        this.R.text(t((lo + hi) / 2), X((lo + hi) / 2), y0 + h - 14, 'micro', C.dim, { align: 'center' });
-        this.R.text(t(yhi), x0 + w - pad, y0 + 3, 'micro', C.dim, { align: 'right' });
-        this.R.text(t(ylo), x0 + w - pad, Y(ylo) - 15, 'micro', C.dim, { align: 'right' });
+        this.R.text(t(lo), x0 + pad, y0 + h - 14, 'micro', palette.dim);
+        this.R.text(t((lo + hi) / 2), X((lo + hi) / 2), y0 + h - 14, 'micro', palette.dim, { align: 'center' });
+        this.R.text(t(yhi), x0 + w - pad, y0 + 3, 'micro', palette.dim, { align: 'right' });
+        this.R.text(t(ylo), x0 + w - pad, Y(ylo) - 15, 'micro', palette.dim, { align: 'right' });
     },
 
     // ---------- Steps: guided problems ----------
@@ -152,9 +152,9 @@ export const graphsMethods = {
             },
             total = pr.steps.length;
         this.pager(f, 'round', 'PROBLEMA', this.round % n, n, state.solved.includes(pr.id), go, 'Problema');
-        f.text(pr.title, 'body', C.pale);
-        f.text(pr.text, 'mini', C.pale);
-        for (let i = 0; i < Math.min(this.card, total); i++) f.text('✓ ' + pr.steps[i].result, 'mini', C.lime);
+        f.text(pr.title, 'body', palette.pale);
+        f.text(pr.text, 'mini', palette.pale);
+        for (let i = 0; i < Math.min(this.card, total); i++) f.text('✓ ' + pr.steps[i].result, 'mini', palette.lime);
         if (this.card >= total) {
             const ok = this.errors <= pr.maxErrors;
             f.text(
@@ -162,7 +162,7 @@ export const graphsMethods = {
                     ? `Problema risolto con ${this.errors} ${this.errors === 1 ? 'errore' : 'errori'}. ${pr.explain}`
                     : `Problema concluso con ${this.errors} errori: per superarlo ne servono al massimo ${pr.maxErrors}. Rileggi i commenti e ricomincia.`,
                 'mini',
-                ok ? C.lime : C.amber
+                ok ? palette.lime : palette.amber
             );
             f.buttons(
                 [{ id: 'act-round-restart', label: 'RICOMINCIA IL PROBLEMA', action: () => this.resetRound() }],
@@ -176,11 +176,11 @@ export const graphsMethods = {
         f.text(
             `Passo ${this.card + 1} di ${total} · errori ${this.errors}, al massimo ${pr.maxErrors}`,
             'micro',
-            C.muted
+            palette.muted
         );
-        f.text(st.prompt, 'mini', C.amber);
+        f.text(st.prompt, 'mini', palette.amber);
         // Feedback and the next step come before the options, so they stay on the page the student is reading.
-        if (this.message) f.text(this.message, 'mini', this.revealed ? C.lime : C.amber);
+        if (this.message) f.text(this.message, 'mini', this.revealed ? palette.lime : palette.amber);
         if (this.cardDone)
             f.buttons(
                 [
@@ -235,13 +235,13 @@ export const graphsMethods = {
             },
             num = x => formatNumber(x);
         this.pager(f, 'task', 'FUNZIONE', this.task % n, n, state.solved.includes(t.id), go, 'Funzione');
-        f.text(`${t.label} su [${num(t.a)}; ${num(t.b)}]`, 'body', C.pale);
+        f.text(`${t.label} su [${num(t.a)}; ${num(t.b)}]`, 'body', palette.pale);
         f.canvas(clamp(f.rect.h * 0.3, 96, 190), (x, y, w, h) => this.plot(x, y, w, h, t));
         if (this.phase === 'ask') {
             f.text(
                 `f(${num(t.a)}) = ${num(t.f(t.a))} e f(${num(t.b)}) = ${num(t.f(t.b))}. Il teorema degli zeri garantisce almeno una radice nell’intervallo?`,
                 'mini',
-                C.pale
+                palette.pale
             );
             f.buttons(
                 [
@@ -261,12 +261,12 @@ export const graphsMethods = {
             f.text(
                 `Dimezzamento ${this.halvings + 1} di ${t.steps}. Intervallo [${num(a)}; ${num(b)}], ampiezza ${num(b - a)}.`,
                 'mini',
-                C.pale
+                palette.pale
             );
             f.text(
                 `f(${num(a)}) è ${signWord(t.f(a))}, f(${num(b)}) è ${signWord(t.f(b))}. Punto medio m = ${num(m)}: f(m) = ${num(t.f(m))}.`,
                 'mini',
-                C.lime
+                palette.lime
             );
             f.buttons(
                 [
@@ -286,7 +286,7 @@ export const graphsMethods = {
                 130
             );
         }
-        if (this.message) f.text(this.message, 'mini', this.revealed ? C.lime : C.amber);
+        if (this.message) f.text(this.message, 'mini', this.revealed ? palette.lime : palette.amber);
         if (this.phase === 'done')
             f.buttons([{ id: 'act-next', label: 'FUNZIONE SUCCESSIVA', action: () => go(1) }], 140);
     },
@@ -339,13 +339,13 @@ export const graphsMethods = {
             const p = pts[i - 1],
                 q = pts[i];
             if (p.y === null || q.y === null || (Math.sign(p.v) !== Math.sign(q.v) && t.id === 'reciproco')) continue;
-            R.line([X(p.v), Y(p.y)], [X(q.v), Y(q.y)], C.cyan, 2);
+            R.line([X(p.v), Y(p.y)], [X(q.v), Y(q.y)], palette.cyan, 2);
         }
         if (this.phase === 'halve') {
             const m = (this.ba + this.bb) / 2;
             R.line([X(m), y0 + 4], [X(m), y0 + h - 4], color('#e4c18b', 0.8), 1);
         }
-        this.centre(formatNumber(t.a), x0 + pad + 10, y0 + h - pad - 12, 'micro', C.muted);
-        this.centre(formatNumber(t.b), x0 + w - pad - 10, y0 + h - pad - 12, 'micro', C.muted);
+        this.centre(formatNumber(t.a), x0 + pad + 10, y0 + h - pad - 12, 'micro', palette.muted);
+        this.centre(formatNumber(t.b), x0 + w - pad - 10, y0 + h - pad - 12, 'micro', palette.muted);
     }
 };

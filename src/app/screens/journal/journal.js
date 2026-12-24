@@ -9,7 +9,7 @@ import {
 } from '../../../quiz/padronanza.js';
 import { scopeLabel } from '../../../quiz/simulazione.js';
 import { clamp } from '../../../renderer.js';
-import { C } from '../../../ui/toolkit.js';
+import { palette } from '../../../ui/toolkit.js';
 import { catalogue, chapterSections, fogli, moduleShelf, renderer, ui } from '../../core/context.js';
 import { editor } from '../../core/dom.js';
 import { say } from '../../core/messages.js';
@@ -70,9 +70,8 @@ export function journalUI() {
             state.journalTab = 'studio';
             state.scroll = 0;
         },
-        { active: state.journalTab === 'studio', small: mobile }
+        { active: state.journalTab === 'studio', aria: 'Il tuo studio: unità, moduli, concetti da riprendere e prove' }
     );
-    ui.buttons.at(-1).label = 'Il tuo studio: unità, moduli, concetti da riprendere e prove';
     ui.button(
         'journal-global',
         mobile ? 'NOTE' : 'DIARIO GENERALE',
@@ -85,7 +84,7 @@ export function journalUI() {
             state.journalTab = 'general';
             state.scroll = 0;
         },
-        { active: state.journalTab === 'general', small: mobile }
+        { active: state.journalTab === 'general' }
     );
     ui.button(
         'journal-module',
@@ -99,7 +98,7 @@ export function journalUI() {
             state.journalTab = 'course:' + selected().id;
             state.scroll = 0;
         },
-        { active: state.journalTab === 'course:' + selected().id, small: mobile }
+        { active: state.journalTab === 'course:' + selected().id }
     );
     ui.button(
         'journal-explore',
@@ -113,7 +112,7 @@ export function journalUI() {
             state.journalTab = 'explore';
             state.scroll = 0;
         },
-        { active: state.journalTab === 'explore', small: mobile }
+        { active: state.journalTab === 'explore' }
     );
     ui.button(
         'journal-notebook',
@@ -127,9 +126,11 @@ export function journalUI() {
             state.journalTab = 'taccuino';
             state.scroll = 0;
         },
-        { active: state.journalTab === 'taccuino', small: mobile }
+        {
+            active: state.journalTab === 'taccuino',
+            aria: 'Taccuino dell’esploratore: traguardi, passaporto dei pianeti e tavole delle specie'
+        }
     );
-    ui.buttons.at(-1).label = 'Taccuino dell’esploratore: traguardi, passaporto dei pianeti e tavole delle specie';
     const by = 298,
         study = state.journalTab === 'studio',
         hh = h - by - (study ? 52 : 180),
@@ -139,7 +140,7 @@ export function journalUI() {
         studySheet({ x, y: by - 6, w: ww, h: hh + 6 });
         return;
     }
-    ui.panel(x, by, ww, hh, C.cyan, 0.85);
+    ui.panel(x, by, ww, hh, palette.cyan, 0.85);
     if (book) notebookUI(x, by, ww, hh);
     else {
         const text = log
@@ -169,25 +170,33 @@ export function journalUI() {
         }
         let yy = by + 23 - state.scroll;
         for (const line of rows) {
-            if (yy >= by + 12 && yy < by + hh - 23) ui.text(line, x + 22, yy, 'body', C.pale);
+            if (yy >= by + 12 && yy < by + hh - 23) ui.text(line, x + 22, yy, 'body', palette.pale);
             yy += 27;
         }
         if (state.editing === 'notes' && Math.floor(performance.now() / 600) % 2 === 0)
-            renderer.rect(x + 24, Math.min(yy, by + hh - 25), 2, 19, C.lime);
+            renderer.rect(x + 24, Math.min(yy, by + hh - 25), 2, 19, palette.lime);
     }
     const bottom = h - 156,
         bw = mobile ? (ww - 16) / 3 : 170;
     if (book) {
-        ui.button('open-progress', mobile ? 'LETTURA' : 'AVANZAMENTO', x, bottom, bw, 38, () =>
-            searchGo({ to: 'library', tab: 'avanzamento' })
+        ui.button(
+            'open-progress',
+            mobile ? 'LETTURA' : 'AVANZAMENTO',
+            x,
+            bottom,
+            bw,
+            38,
+            () => searchGo({ to: 'library', tab: 'avanzamento' }),
+            { aria: 'Avanzamento della lettura nella biblioteca dei moduli' }
         );
-        ui.buttons.at(-1).label = 'Avanzamento della lettura nella biblioteca dei moduli';
-        ui.button('open-map', 'MAPPA', x + bw + 8, bottom, bw, 38, () => route('galaxy'));
-        ui.buttons.at(-1).label = 'La mappa della galassia, con le aree illuminate da ciò che hai fatto';
+        ui.button('open-map', 'MAPPA', x + bw + 8, bottom, bw, 38, () => route('galaxy'), {
+            aria: 'La mappa della galassia, con le aree illuminate da ciò che hai fatto'
+        });
     } else if (log) {
         ui.button('open-ship', 'LA NAVE', x, bottom, bw, 38, () => route('ship'));
-        ui.button('open-gaia', mobile ? 'GAIA' : 'NUCLEO DI GAIA', x + bw + 8, bottom, bw, 38, () => route('gaia'));
-        ui.buttons.at(-1).label = 'Apri il Nucleo di Gaia: la diagnosi di Lovelock dei pianeti misurati';
+        ui.button('open-gaia', mobile ? 'GAIA' : 'NUCLEO DI GAIA', x + bw + 8, bottom, bw, 38, () => route('gaia'), {
+            aria: 'Apri il Nucleo di Gaia: la diagnosi di Lovelock dei pianeti misurati'
+        });
     } else {
         ui.button('edit-notes', 'SCRIVI', x, bottom, bw, 38, () => startEdit('notes'), {
             active: state.editing === 'notes'
@@ -199,15 +208,8 @@ export function journalUI() {
         download('GAIA_Diario.json', store.export());
     });
     if (mobile)
-        ui.button(
-            'import-journal',
-            'IMPORTA JSON',
-            x,
-            h - 79,
-            ww,
-            30,
-            () => document.querySelector('#fileInput').click(),
-            { small: true }
+        ui.button('import-journal', 'IMPORTA JSON', x, h - 79, ww, 30, () =>
+            document.querySelector('#fileInput').click()
         );
     if (!mobile)
         ui.button('import-journal', 'IMPORTA JSON', x + 3 * (bw + 8), bottom, bw, 38, () =>
@@ -220,7 +222,7 @@ export function journalUI() {
         x,
         mobile ? h - 113 : h - 95,
         'mini',
-        C.muted
+        palette.muted
     );
     if (!mobile) {
         ui.button('import-old', 'IMPORTA REGISTRO V7', w - 300, h - 85, 240, 34, () => {

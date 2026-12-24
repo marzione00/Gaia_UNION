@@ -1,7 +1,7 @@
 /** Panels of blocks divided into pages and tabs. */
 import { fittedRows } from '../../education/course-ui.js';
 import { clamp } from '../../renderer.js';
-import { C } from '../../ui/toolkit.js';
+import { palette } from '../../ui/toolkit.js';
 import { renderer, ui } from '../core/context.js';
 import { state } from '../core/state.js';
 
@@ -16,7 +16,7 @@ export function textBlocks(t, c, at, w, gap = 10) {
 
 /** Tabs above a panel of blocks ({ h, draw(y), keep }) packed into pages, shared by the Nucleo di Gaia and
  * the outposts. `tabs` are [id, label, phone label]; S[tabKey] and S[pageKey] hold the tab and the page. */
-export function pagedTabs(prefix, name, tabs, tabKey, pageKey, blocksOf, tint = C.lime) {
+export function pagedTabs(prefix, name, tabs, tabKey, pageKey, blocksOf, tint = palette.lime) {
     const w = renderer.w,
         h = renderer.h,
         mobile = w < 850,
@@ -39,7 +39,7 @@ export function pagedTabs(prefix, name, tabs, tabKey, pageKey, blocksOf, tint = 
                 state[tabKey] = id;
                 state[pageKey] = 0;
             },
-            { active: tab === id, small: mobile }
+            { active: tab === id }
         )
     );
     const py = top + 48,
@@ -69,7 +69,7 @@ export function pagedTabs(prefix, name, tabs, tabKey, pageKey, blocksOf, tint = 
         // The page buttons leave room for the counter between them on the narrowest phones.
         const by = py + ph - 46,
             pb = Math.min(110, (ww - 32 - 64) / 2);
-        ui.text(page + 1 + ' di ' + pages.length, x + ww / 2, by + 11, 'micro', C.muted, { align: 'center' });
+        ui.text(page + 1 + ' di ' + pages.length, x + ww / 2, by + 11, 'micro', palette.muted, { align: 'center' });
         ui.button(
             prefix + '-prev',
             'INDIETRO',
@@ -80,9 +80,8 @@ export function pagedTabs(prefix, name, tabs, tabKey, pageKey, blocksOf, tint = 
             () => {
                 state[pageKey] = page - 1;
             },
-            { disabled: page === 0, small: true }
+            { disabled: page === 0, aria: 'Pagina precedente ' + name }
         );
-        ui.buttons.at(-1).label = 'Pagina precedente ' + name;
         ui.button(
             prefix + '-next',
             'AVANTI',
@@ -93,8 +92,7 @@ export function pagedTabs(prefix, name, tabs, tabKey, pageKey, blocksOf, tint = 
             () => {
                 state[pageKey] = page + 1;
             },
-            { disabled: page === pages.length - 1, small: true }
+            { disabled: page === pages.length - 1, aria: 'Pagina successiva ' + name }
         );
-        ui.buttons.at(-1).label = 'Pagina successiva ' + name;
     }
 }

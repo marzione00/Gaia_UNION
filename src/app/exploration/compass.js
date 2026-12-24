@@ -1,7 +1,7 @@
 /** The strip of the compass. */
 import { color } from '../../renderer.js';
 import { FIND_TINT, RARE_TINT, SITE_TINTS } from '../../scene/world/constants.js';
-import { C, T } from '../../ui/toolkit.js';
+import { palette, theme } from '../../ui/toolkit.js';
 import {
     axesOf,
     bearingOf,
@@ -80,10 +80,10 @@ export function compassHUD(mobile, card) {
         hgt = 36,
         toX = side => mid + (side / (COMPASS_FIELD / 2)) * (wd / 2 - 12),
         heading = bearingOf(axes, f[0], f[1]);
-    renderer.roundRect(x0, y, wd, hgt, 10, color(T.bg, 0.86), color(T.line, 1));
+    renderer.roundRect(x0, y, wd, hgt, 10, color(theme.bg, 0.86), color(theme.line, 1));
     for (let a = Math.ceil((heading - COMPASS_FIELD / 2) / 15) * 15; a <= heading + COMPASS_FIELD / 2; a += 15) {
         const x = toX(a - heading);
-        if (a % 45) renderer.line([x, y + hgt - 7], [x, y + hgt - 3], C.dim, 1);
+        if (a % 45) renderer.line([x, y + hgt - 7], [x, y + hgt - 3], palette.dim, 1);
     }
     const marks = compassMarks(axes, f, A.x, A.z, points);
     for (const m of marks)
@@ -93,7 +93,7 @@ export function compassHUD(mobile, card) {
                 toX(m.side),
                 y + 4,
                 m.cardinal ? 'mini' : 'micro',
-                m.name === 'N' ? C.lime : m.cardinal ? C.pale : C.muted,
+                m.name === 'N' ? palette.lime : m.cardinal ? palette.pale : palette.muted,
                 { align: 'center' }
             );
     for (const m of marks) {
@@ -106,16 +106,16 @@ export function compassHUD(mobile, card) {
                         ? MODULE_DONE
                         : MODULE_TINT
                     : m.kind === 'base'
-                      ? C.cyan
+                      ? palette.cyan
                       : m.kind === 'ship'
-                        ? C.amber
+                        ? palette.amber
                         : m.kind === 'site'
                           ? SITE_TINTS[m.state]
                           : m.kind === 'rare'
                             ? RARE_TINT
                             : m.kind === 'find'
                               ? FIND_TINT
-                              : C.pale,
+                              : palette.pale,
             z = m.on ? 1.4 : 1;
         if (!m.inside) {
             ui.text(m.side < 0 ? '◂' : '▸', x, cy - 8, 'micro', c, { align: 'center' });
@@ -129,7 +129,7 @@ export function compassHUD(mobile, card) {
                     [x + 5, cy + 4],
                     [x - 5, cy + 4]
                 ],
-                C.amber
+                palette.amber
             );
         else if (m.kind === 'module') {
             renderer.rect(x - 1.5, cy - 14, 3, 11, c);
@@ -155,7 +155,8 @@ export function compassHUD(mobile, card) {
                 c
             );
         else renderer.roundRect(x - 4.5, cy - 4.5, 9, 9, 4.5, color('#000000', 0), c, 0);
-        if (m.on) renderer.roundRect(x - 7 * z, cy - 7 * z, 14 * z, 14 * z, 7 * z, color('#000000', 0), C.pale, 0);
+        if (m.on)
+            renderer.roundRect(x - 7 * z, cy - 7 * z, 14 * z, 14 * z, 7 * z, color('#000000', 0), palette.pale, 0);
     }
     renderer.poly(
         [
@@ -163,7 +164,7 @@ export function compassHUD(mobile, card) {
             [mid + 5, y],
             [mid, y + 6]
         ],
-        C.lime
+        palette.lime
     );
     // The heading and the entry chosen, with its distance and direction.
     const at = chosen?.at,
@@ -176,6 +177,6 @@ export function compassHUD(mobile, card) {
     const tw = Math.min(wd, renderer.textWidth(line, 'micro') + 24),
         ly = mobile ? y + hgt + 4 : y - 26;
     if (mobile && !card && renderer.h < 700) return;
-    renderer.roundRect(mid - tw / 2, ly, tw, 22, 11, color(T.bg, 0.86), color(T.line, 1));
-    wrapClipText(line, mid - tw / 2 + 12, ly + 4, tw - 24, 'micro', C.pale, 1);
+    renderer.roundRect(mid - tw / 2, ly, tw, 22, 11, color(theme.bg, 0.86), color(theme.line, 1));
+    wrapClipText(line, mid - tw / 2 + 12, ly + 4, tw - 24, 'micro', palette.pale, 1);
 }

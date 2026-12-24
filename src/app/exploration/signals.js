@@ -1,7 +1,7 @@
 /** The places of the teaching modules seen from the exploration. */
 import { arrivalText, moduleSignals, signalHere } from '../../moduli/segnali.js';
 import { color } from '../../renderer.js';
-import { T } from '../../ui/toolkit.js';
+import { theme } from '../../ui/toolkit.js';
 import { distanceText } from '../../worlds/compass.js';
 import { moduleShelf, renderer, ui, world } from '../core/context.js';
 import { say } from '../core/messages.js';
@@ -96,7 +96,7 @@ export function signalBeacons(mobile) {
             x = p.x - tw / 2,
             y = Math.max(top + 26, Math.min(p.y - 13, h - 150) + 8);
         if (x < 20 || x + tw > w - 370 || (y < 250 && x < 760) || y > h - 120) continue;
-        renderer.roundRect(x, y, tw, 26, 13, color(T.bg, 0.88), MODULE_TINT);
+        renderer.roundRect(x, y, tw, 26, 13, color(theme.bg, 0.88), MODULE_TINT);
         ui.text(label, x + 12, y + 6, 'mini', MODULE_TINT);
     }
 }

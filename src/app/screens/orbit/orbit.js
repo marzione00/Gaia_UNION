@@ -58,7 +58,7 @@ export function orbitUI() {
         mobile ? bw : 230,
         39,
         () => descend(),
-        { small: mobile, disabled: !!state.dive }
+        { disabled: !!state.dive }
     );
     // The flight over the whole planet (1.96.0): the ship comes in high over the base, with the pilot at the controls.
     ui.button(
@@ -69,9 +69,8 @@ export function orbitUI() {
         mobile ? 104 : 230,
         mobile ? 36 : 39,
         flyFromOrbit,
-        { small: mobile, disabled: !!state.dive }
+        { disabled: !!state.dive, aria: 'Vola sul pianeta con la nave, dalla quota della base' }
     );
-    ui.buttons.at(-1).label = 'Vola sul pianeta con la nave, dalla quota della base';
     // The hangar (1.99.0): the ships of the explorer, one to choose.
     ui.button(
         'hangar',
@@ -81,9 +80,8 @@ export function orbitUI() {
         mobile ? 104 : 220,
         mobile ? 36 : 39,
         toggleHangar,
-        { small: mobile, active: !!state.hangar, disabled: !!state.dive }
+        { active: !!state.hangar, disabled: !!state.dive, aria: 'Hangar: scegli la nave dell’esploratore' }
     );
-    ui.buttons.at(-1).label = 'Hangar: scegli la nave dell’esploratore';
     // The cruiser waiting at the port of this planet (1.102.0): the shuttle goes back up to it.
     const back = mothershipHere() ? returnToCruiser : awayOrbit() ? returnToCruise : null;
     if (back) {
@@ -95,12 +93,15 @@ export function orbitUI() {
             mobile ? 104 : 220,
             mobile ? 36 : 39,
             back,
-            { small: mobile, active: true, disabled: !!state.dive }
+            {
+                active: true,
+                disabled: !!state.dive,
+                aria:
+                    back === returnToCruiser
+                        ? `La nave risale al ${CRUISER_NAME}, al ${state.mothership.name}`
+                        : `Torna al ${CRUISER_NAME}, dove l’hai lasciato`
+            }
         );
-        ui.buttons.at(-1).label =
-            back === returnToCruiser
-                ? `La nave risale al ${CRUISER_NAME}, al ${state.mothership.name}`
-                : `Torna al ${CRUISER_NAME}, dove l’hai lasciato`;
     }
     ui.button(
         'back-system',
@@ -109,8 +110,7 @@ export function orbitUI() {
         h - 88,
         mobile ? bw : 220,
         39,
-        () => route('system', { system: state.system }),
-        { small: mobile }
+        () => route('system', { system: state.system })
     );
     ui.button(
         'physics',
@@ -120,6 +120,6 @@ export function orbitUI() {
         mobile ? bw : 200,
         39,
         toggle,
-        { small: mobile, active: physicsOpen() }
+        { active: physicsOpen() }
     );
 }

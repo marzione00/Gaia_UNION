@@ -3,7 +3,7 @@ import { stationReport } from '../../craft/economy.js';
 import { chainable } from '../../craft/esercizi-catene.js';
 import { CRAFT_BY_ID } from '../../craft/registry.js';
 import { portTraffic } from '../../scene/porto.js';
-import { C } from '../../ui/toolkit.js';
+import { palette } from '../../ui/toolkit.js';
 import { currentShip } from '../../worlds/lander.js';
 import { catalogue, renderer, ui, world } from '../core/context.js';
 import { CRUISER_NAME } from '../core/names.js';
@@ -43,8 +43,7 @@ export function dockUI(mobile, tint, D) {
         mobile ? '' : 'La camera gira intorno alla stazione; UNDOCK o Esc per ripartire.'
     );
     const B = (id, label, x, y, bw, bh, act, hint, o = {}) => {
-        ui.button(id, label, x, y, bw, bh, act, { small: true, ...o });
-        ui.buttons.at(-1).label = hint;
+        ui.button(id, label, x, y, bw, bh, act, { ...o, aria: hint });
     };
     const info = state.dockInfo && D.phase === 'attraccato',
         drill = e && chainable(e),
@@ -88,18 +87,26 @@ export function dockUI(mobile, tint, D) {
             ph = 182,
             y = h - 60 - ph;
         ui.panel(x, y, hw, ph, tint, 0.86);
-        ui.tag(`${CRUISER_NAME} · ${dockState}`, x + 18, y + 14, C.lime);
+        ui.tag(`${CRUISER_NAME} · ${dockState}`, x + 18, y + 14, palette.lime);
         wrapClipText(
             e ? `${D.name}, ${(e.typeName || e.name).toLowerCase()}` : D.name,
             x + 18,
             y + 40,
             hw - 36,
             'mini',
-            C.pale,
+            palette.pale,
             1
         );
         [...report, register].forEach((t, i) =>
-            wrapClipText(t, x + 18, y + 62 + i * 20, hw - 36, i < 2 ? 'mini' : 'micro', i < 2 ? C.pale : C.muted, 1)
+            wrapClipText(
+                t,
+                x + 18,
+                y + 62 + i * 20,
+                hw - 36,
+                i < 2 ? 'mini' : 'micro',
+                i < 2 ? palette.pale : palette.muted,
+                1
+            )
         );
         const cw = (hw - 32 - 6 * (cmds.length - 1)) / cmds.length;
         cmds.forEach(([id, label, act, hint, o], i) =>
@@ -108,9 +115,9 @@ export function dockUI(mobile, tint, D) {
     } else {
         const y = 196;
         ui.panel(18, y, w - 36, 74, tint, 0.84);
-        ui.tag(`${CRUISER_NAME} · ${dockState}`, 36, y + 14, C.lime);
-        wrapClipText(report[0] || D.name, 36, y + 32, w - 72, 'micro', C.pale, 1);
-        wrapClipText(report[1] || register, 36, y + 51, w - 72, 'micro', C.muted, 1);
+        ui.tag(`${CRUISER_NAME} · ${dockState}`, 36, y + 14, palette.lime);
+        wrapClipText(report[0] || D.name, 36, y + 32, w - 72, 'micro', palette.pale, 1);
+        wrapClipText(report[1] || register, 36, y + 51, w - 72, 'micro', palette.muted, 1);
         const cw = (w - 36 - 4 * (cmds.length - 1)) / cmds.length;
         cmds.forEach(([id, label, act, hint, o], i) => B(id, label, 18 + i * (cw + 4), y + 80, cw, 34, act, hint, o));
     }
@@ -166,8 +173,7 @@ function portDockUI(mobile, tint, D) {
               : 'SHUTTLE porta la nave dell’hangar sul pianeta; UNDOCK o Esc per ripartire.'
     );
     const B = (id, label, x, y, bw, bh, act, hint, o = {}) => {
-        ui.button(id, label, x, y, bw, bh, act, { small: true, ...o });
-        ui.buttons.at(-1).label = hint;
+        ui.button(id, label, x, y, bw, bh, act, { ...o, aria: hint });
     };
     const ready = D.phase === 'attraccato' && !sh,
         info = state.dockInfo && ready;
@@ -214,9 +220,17 @@ function portDockUI(mobile, tint, D) {
             ph = 182,
             y = h - 60 - ph;
         ui.panel(x, y, hw, ph, tint, 0.86);
-        ui.tag(`${CRUISER_NAME} · ${dockState}`, x + 18, y + 14, C.lime);
+        ui.tag(`${CRUISER_NAME} · ${dockState}`, x + 18, y + 14, palette.lime);
         lines.forEach((t, i) =>
-            wrapClipText(t, x + 18, y + 40 + i * 22, hw - 36, i < 2 ? 'mini' : 'micro', i < 2 ? C.pale : C.muted, 1)
+            wrapClipText(
+                t,
+                x + 18,
+                y + 40 + i * 22,
+                hw - 36,
+                i < 2 ? 'mini' : 'micro',
+                i < 2 ? palette.pale : palette.muted,
+                1
+            )
         );
         const cw = (hw - 32 - 6 * (cmds.length - 1)) / cmds.length;
         cmds.forEach(([id, label, act, hint, o], i) =>
@@ -225,17 +239,17 @@ function portDockUI(mobile, tint, D) {
     } else {
         const y = 196;
         ui.panel(18, y, w - 36, 74, tint, 0.84);
-        ui.tag(`${CRUISER_NAME} · ${dockState}`, 36, y + 14, C.lime);
+        ui.tag(`${CRUISER_NAME} · ${dockState}`, 36, y + 14, palette.lime);
         wrapClipText(
             `${moored} all’ormeggio · ${moving} in transito · ${planet} verso il pianeta`,
             36,
             y + 32,
             w - 72,
             'micro',
-            C.pale,
+            palette.pale,
             1
         );
-        wrapClipText(`Shuttle: ${ship.name}`, 36, y + 51, w - 72, 'micro', C.muted, 1);
+        wrapClipText(`Shuttle: ${ship.name}`, 36, y + 51, w - 72, 'micro', palette.muted, 1);
         const cw = (w - 36 - 4 * (cmds.length - 1)) / cmds.length;
         cmds.forEach(([id, label, act, hint, o], i) => B(id, label, 18 + i * (cw + 4), y + 80, cw, 34, act, hint, o));
     }
@@ -262,11 +276,10 @@ function portCard(mobile, tint, D, port, unit, moored) {
         () => {
             state.dockInfo = false;
         },
-        { small: true }
+        { aria: 'Chiudi la scheda del porto' }
     );
-    ui.buttons.at(-1).label = 'Chiudi la scheda del porto';
     let y = py + 50;
-    ui.text(fit(D.name, pw - 36, 'sub'), px + 18, y, 'sub', C.pale);
+    ui.text(fit(D.name, pw - 36, 'sub'), px + 18, y, 'sub', palette.pale);
     y += 34;
     for (const [l, v] of [
         ['Pianeta', unit ? `Unità ${D.index + 1}, ${unit.title}` : `Unità ${D.index + 1}`],
@@ -274,18 +287,18 @@ function portCard(mobile, tint, D, port, unit, moored) {
         ['Ormeggi', `10 e il molo del ${CRUISER_NAME}`],
         ['All’ormeggio', `${moored} ${moored === 1 ? 'nave' : 'navi'}`]
     ]) {
-        ui.text(l, px + 18, y, 'micro', C.muted);
-        wrapClipText(v, px + 18 + (pw - 36) * 0.42, y, (pw - 36) * 0.58, 'micro', C.pale, 2);
+        ui.text(l, px + 18, y, 'micro', palette.muted);
+        wrapClipText(v, px + 18 + (pw - 36) * 0.42, y, (pw - 36) * 0.58, 'micro', palette.pale, 2);
         y += 34;
     }
-    ui.tag('Perché sopra il polo', px + 18, y + 6, C.lime);
+    ui.tag('Perché sopra il polo', px + 18, y + 6, palette.lime);
     y += 32;
     ui.wrap(
         'Un corpo in orbita gira in un piano che passa per il centro del pianeta, e così taglia due volte a ogni giro il piano dell’equatore, dove girano le stazioni del pianeta. Il porto resta invece sopra il polo nord: la spinta continua dei suoi motori bilancia l’attrazione del pianeta.',
         px + 18,
         y,
         pw - 36,
-        C.muted,
+        palette.muted,
         21,
         9,
         'mini'

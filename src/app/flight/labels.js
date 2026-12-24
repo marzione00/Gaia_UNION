@@ -1,7 +1,7 @@
 /** The names over the places seen in flight. */
 import { color } from '../../renderer.js';
 import { RARE_TINT, SITE_TINTS } from '../../scene/world/constants.js';
-import { C, T } from '../../ui/toolkit.js';
+import { palette, theme } from '../../ui/toolkit.js';
 import { distanceText } from '../../worlds/compass.js';
 import { renderer, ui, world } from '../core/context.js';
 import { state } from '../core/state.js';
@@ -49,10 +49,10 @@ export function flightLabels(mobile) {
             tw,
             22,
             11,
-            color(T.bg, 0.84),
-            e.known ? (e.kind === 'rare' ? RARE_TINT : SITE_TINTS[e.o.state]) : color(T.line, 1)
+            color(theme.bg, 0.84),
+            e.known ? (e.kind === 'rare' ? RARE_TINT : SITE_TINTS[e.o.state]) : color(theme.line, 1)
         );
-        ui.text(label, x + 9, y + 4, 'micro', e.known ? C.pale : C.muted);
+        ui.text(label, x + 9, y + 4, 'micro', e.known ? palette.pale : palette.muted);
         shown++;
     }
 }

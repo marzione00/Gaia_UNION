@@ -4,7 +4,7 @@ import { EXERCISE_UNITS } from '../../craft/esercizi.js';
 import { fittedRows } from '../../education/course-ui.js';
 import { clamp, color } from '../../renderer.js';
 import { AREAS, indicesForSystem, systemForPlanet } from '../../scene/systems.js';
-import { C } from '../../ui/toolkit.js';
+import { palette } from '../../ui/toolkit.js';
 import { DISCIPLINES, GUIDE, unitStatus } from '../atlas-model.js';
 import { scaledText } from '../text.js';
 
@@ -45,7 +45,7 @@ export const sheetsMethods = {
             r.y + 106,
             r.w,
             'micro',
-            C.muted,
+            palette.muted,
             1
         );
         items.slice(this.page * cap, (this.page + 1) * cap).forEach((m, i) => {
@@ -88,7 +88,7 @@ export const sheetsMethods = {
             );
             U.buttons.at(-1).label = 'Unità ' + (i + 1) + ': ' + this.catalogue.modules[index].title;
         });
-        this.text(m.title, r.x, r.y + 54, r.w, 'body', C.pale, Math.min(this.prefs.textScale, 1.2));
+        this.text(m.title, r.x, r.y + 54, r.w, 'body', palette.pale, Math.min(this.prefs.textScale, 1.2));
         const lw = (r.w - 12) / 3;
         ['SCOPRI', 'COMPRENDI', 'AVANZATO'].forEach((label, i) =>
             this.button(
@@ -154,7 +154,15 @@ export const sheetsMethods = {
             cap = Math.max(1, Math.floor((r.h - 108) / 50)),
             pages = Math.max(1, Math.ceil(rows.length / cap));
         this.page = clamp(this.page, 0, pages - 1);
-        this.text('Rotte delle unità in ambra, rotte tematiche dei moduli in oro.', r.x, r.y, r.w, 'mini', C.muted, 1);
+        this.text(
+            'Rotte delle unità in ambra, rotte tematiche dei moduli in oro.',
+            r.x,
+            r.y,
+            r.w,
+            'mini',
+            palette.muted,
+            1
+        );
         rows.slice(this.page * cap, (this.page + 1) * cap).forEach((p, i) =>
             this.button(
                 U,
@@ -201,7 +209,7 @@ export const sheetsMethods = {
             r.y,
             r.w,
             'mini',
-            C.muted,
+            palette.muted,
             1
         );
         if (!ids.length)
@@ -216,7 +224,7 @@ export const sheetsMethods = {
                 if (!m) return;
                 const y = r.y + 35 + i * 64;
                 this.button(U, 'resume-' + id, m.title, r.x, y, r.w, () => this.api.openCourse(id));
-                this.text(unitStatus(m, this.store.data).label, r.x + 4, y + 46, r.w - 8, 'micro', C.lime, 1);
+                this.text(unitStatus(m, this.store.data).label, r.x + 4, y + 46, r.w - 8, 'micro', palette.lime, 1);
             });
             this.pager(U, r, pages);
         }
@@ -245,7 +253,7 @@ export const sheetsMethods = {
         R.rect(0, y0, Math.max(0, x0), y1 - y0, shade);
         R.rect(x1, y0, Math.max(0, R.w - x1), y1 - y0, shade);
         const ring = R.roundPoints(x0, y0, x1 - x0, y1 - y0, 12);
-        R.polyline([...ring, ring[0]], C.lime, 3, 6);
+        R.polyline([...ring, ring[0]], palette.lime, 3, 6);
         const bw = Math.min(440, R.w - 32),
             rows = fittedRows(R, [step.text], (bw - 32) / this.prefs.textScale),
             bh = 118 + rows.length * 24 * this.prefs.textScale;
@@ -260,10 +268,18 @@ export const sheetsMethods = {
             bx = clamp(t.x - bw - 18, 16, R.w - bw - 16);
             by = clamp(t.y + 40, 16, R.h - bh - 16);
         }
-        U.panel(bx, by, bw, bh, C.lime, 1);
-        this.text(step.title, bx + 16, by + 14, bw - 32, 'body', C.amber, 1);
+        U.panel(bx, by, bw, bh, palette.lime, 1);
+        this.text(step.title, bx + 16, by + 14, bw - 32, 'body', palette.amber, 1);
         rows.forEach((row, i) =>
-            scaledText(R, row, bx + 16, by + 50 + i * 24 * this.prefs.textScale, 'body', C.pale, this.prefs.textScale)
+            scaledText(
+                R,
+                row,
+                bx + 16,
+                by + 50 + i * 24 * this.prefs.textScale,
+                'body',
+                palette.pale,
+                this.prefs.textScale
+            )
         );
         const w = (bw - 44) / 3,
             y = by + bh - 58;

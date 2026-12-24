@@ -2,7 +2,7 @@
 import { planetProfile } from '../../../scene/assets.js';
 import { unitPlace } from '../../../scene/systems.js';
 import { followFrame } from '../../../scene/world/follow.js';
-import { C } from '../../../ui/toolkit.js';
+import { palette } from '../../../ui/toolkit.js';
 import { atlas, catalogue, renderer, ui, world } from '../../core/context.js';
 import { input } from '../../core/input.js';
 import { say } from '../../core/messages.js';
@@ -78,14 +78,14 @@ export function systemUI() {
             py + 19,
             tint
         );
-        wrapClipText(observed ? observed.profile.name : m.title, px + 18, py + 50, pw - 36, 'sub', C.pale, 2);
+        wrapClipText(observed ? observed.profile.name : m.title, px + 18, py + 50, pw - 36, 'sub', palette.pale, 2);
         wrapClipText(
             observed ? 'NESSUNA UNITÀ' : planetProfile(state.selected).name + ' · ' + coverage(m),
             px + 18,
             py + 100,
             pw - 36,
             'micro',
-            C.lime,
+            palette.lime,
             1
         );
         if (!mobile)
@@ -95,7 +95,7 @@ export function systemUI() {
                 py + 130,
                 pw - 36,
                 'body',
-                C.muted,
+                palette.muted,
                 5
             );
         else if (!short)
@@ -105,7 +105,7 @@ export function systemUI() {
                 py + 124,
                 pw - 36,
                 'mini',
-                C.muted,
+                palette.muted,
                 2
             );
         const bw = (pw - 38) / 2;
@@ -127,9 +127,11 @@ export function systemUI() {
                 70,
                 28,
                 () => startFollow({ kind: 'planet', slot: body.slot }),
-                { small: true, disabled: world.cameraProgress < 1 }
+                {
+                    disabled: world.cameraProgress < 1,
+                    aria: 'Segui il pianeta da vicino, con i numeri della sua orbita'
+                }
             );
-            ui.buttons.at(-1).label = 'Segui il pianeta da vicino, con i numeri della sua orbita';
         }
     }
     const list = systemPanel(system);
@@ -138,11 +140,10 @@ export function systemUI() {
         outpost = (x, y, bw3, label) => {
             ui.button('system-outpost', label, x, y, bw3, mobile ? 32 : 38, () => route('outpost'), {
                 active: built,
-                small: mobile
+                aria: built
+                    ? 'Entra nell’avamposto di ricerca dell’area'
+                    : 'Apri il cantiere dell’avamposto: si costruisce con la prima spedizione completata nell’area'
             });
-            ui.buttons.at(-1).label = built
-                ? 'Entra nell’avamposto di ricerca dell’area'
-                : 'Apri il cantiere dell’avamposto: si costruisce con la prima spedizione completata nell’area';
         };
     if (list) {
         ui.panel(list.x, list.y, list.w, list.h, tint, 0.48);
@@ -165,8 +166,9 @@ export function systemUI() {
         });
         outpost(list.x, list.y + list.h + 12, list.w, built ? 'AVAMPOSTO DI RICERCA' : 'CANTIERE DELL’AVAMPOSTO');
         // The 3D catalogue of the stations and ships of the area (1.51.0).
-        ui.button('system-craft', 'CATALOGO DEI MODELLI', list.x, list.y + list.h + 58, list.w, 38, () => openCraft());
-        ui.buttons.at(-1).label = 'Apri il catalogo 3D delle stazioni e delle navi del sistema';
+        ui.button('system-craft', 'CATALOGO DEI MODELLI', list.x, list.y + list.h + 58, list.w, 38, () => openCraft(), {
+            aria: 'Apri il catalogo 3D delle stazioni e delle navi del sistema'
+        });
     } else if (!state.follow) {
         outpost(w - 18 - 104, 239, 104, built ? 'AVAMPOSTO' : 'CANTIERE');
         const n = system.planets.length,
@@ -183,7 +185,7 @@ export function systemUI() {
                     selectIndex(index);
                     input.touched = { type: 'planet', index };
                 },
-                { active: state.selected === index, small: true, disabled: world.cameraProgress < 1 }
+                { active: state.selected === index, disabled: world.cameraProgress < 1 }
             )
         );
     }
@@ -210,7 +212,7 @@ export function systemUI() {
             112,
             28,
             startCruise,
-            { small: true, disabled: world.cameraProgress < 1 }
+            { disabled: world.cameraProgress < 1 }
         );
     ui.buttons.at(-1).label = `Pilota l’incrociatore ${CRUISER_NAME} nel sistema`;
     // The zoom keeps clear of FLY VIATOR on screens about 1000 pixels wide (1.104.3).
@@ -218,24 +220,16 @@ export function systemUI() {
     ui.button('system-zoom-in', '+', mobile ? w - 154 : zx, h - 77, 34, 30, () => changeZoom(0.86));
     ui.button('system-zoom-out', '−', mobile ? w - 112 : zx + 40, h - 77, 34, 30, () => changeZoom(1 / 0.86));
     if (!mobile)
-        ui.button(
-            'system-reset',
-            'CENTRA',
-            zx + 80,
-            h - 77,
-            80,
-            30,
-            () => {
-                stopFollow();
-                state.yaw = 0;
-                state.pitch = 0.48;
-                state.distance = 34;
-            },
-            { small: true }
-        );
+        ui.button('system-reset', 'CENTRA', zx + 80, h - 77, 80, 30, () => {
+            stopFollow();
+            state.yaw = 0;
+            state.pitch = 0.48;
+            state.distance = 34;
+        });
     else {
-        ui.button('system-craft', 'NAVI', w - 70, h - 77, 52, 30, () => openCraft(), { small: true });
-        ui.buttons.at(-1).label = 'Apri il catalogo 3D delle stazioni e delle navi del sistema';
+        ui.button('system-craft', 'NAVI', w - 70, h - 77, 52, 30, () => openCraft(), {
+            aria: 'Apri il catalogo 3D delle stazioni e delle navi del sistema'
+        });
     }
     if (!F) newsTicker();
 }
@@ -254,13 +248,13 @@ function newsTicker() {
     const box = tickerBox(),
         life = world.craft?.system === state.system ? world.craft.life : null;
     if (!box || !life || world.cameraProgress < 1) return;
-    ui.panel(box.x, box.y, box.w, box.h, C.amber, 0.62);
+    ui.panel(box.x, box.y, box.w, box.h, palette.amber, 0.62);
     const head = life.helpers ? `CRONACA DEL SISTEMA · ${life.helpers} DRONI LIBERATI` : 'CRONACA DEL SISTEMA';
     ui.tag(
         renderer.textWidth(head, 'micro', 0.7) > box.w - 36 ? `CRONACA · ${life.helpers} DRONI LIBERATI` : head,
         box.x + 18,
         box.y + 16,
-        C.amber
+        palette.amber
     );
     if (!life.news.length) {
         ui.wrap(
@@ -268,7 +262,7 @@ function newsTicker() {
             box.x + 18,
             box.y + 42,
             box.w - 36,
-            C.muted,
+            palette.muted,
             15,
             2,
             'micro'
@@ -282,8 +276,8 @@ function newsTicker() {
         if (y + lines * 15 > box.y + box.h - 8) break;
         const age = Math.max(0, life.time - item.time),
             when = age < 10 ? 'ora' : age < 60 ? Math.round(age) + ' s' : Math.round(age / 60) + ' min';
-        ui.text(when, box.x + 18, y, 'micro', k ? C.dim : C.amber);
-        ui.wrap(item.text, box.x + 62, y, box.w - 80, k ? C.muted : C.pale, 15, 3, 'micro');
+        ui.text(when, box.x + 18, y, 'micro', k ? palette.dim : palette.amber);
+        ui.wrap(item.text, box.x + 62, y, box.w - 80, k ? palette.muted : palette.pale, 15, 3, 'micro');
         y += lines * 15 + 7;
     }
 }

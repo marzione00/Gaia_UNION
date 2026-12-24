@@ -1,7 +1,7 @@
 /** The pages of the handouts and of the theory, drawn as images. */
 import { docKey, DOCUMENTS, printedLabel } from '../../documents.js';
 import { clamp, color } from '../../renderer.js';
-import { C } from '../../ui/toolkit.js';
+import { palette } from '../../ui/toolkit.js';
 import { cache, lessons, readerIndex, renderer, ui } from '../core/context.js';
 import { say } from '../core/messages.js';
 import { asset, copyText, pageIndex } from '../core/resources.js';
@@ -13,7 +13,7 @@ import { openPDF, route, updateHash } from '../navigation/routes.js';
 export function documentView(key, rect, { invert = false } = {}) {
     const doc = readerIndex[key];
     if (!doc) {
-        ui.wrap('Documento non disponibile nel pacchetto.', rect.x + 15, rect.y + 20, rect.w - 30, C.red);
+        ui.wrap('Documento non disponibile nel pacchetto.', rect.x + 15, rect.y + 20, rect.w - 30, palette.red);
         return;
     }
     const variant = doc.variants[rect.w < 570 ? 'mobile' : 'desktop'],
@@ -31,14 +31,14 @@ export function documentView(key, rect, { invert = false } = {}) {
             v1 = (bot - y) / h;
         const o = cache.draw(tile.file, rect.x, top, rect.w, bot - top, [0, v0, 1, v1], invert);
         pending = pending || o.loading;
-        if (o.error) ui.text('Errore nella pagina: ' + tile.file, rect.x + 16, top + 20, 'mini', C.red);
+        if (o.error) ui.text('Errore nella pagina: ' + tile.file, rect.x + 16, top + 20, 'mini', palette.red);
     }
-    if (pending) ui.text('CARICAMENTO DEL TESTO…', rect.x + 14, rect.y + 8, 'mini', C.muted);
+    if (pending) ui.text('CARICAMENTO DEL TESTO…', rect.x + 14, rect.y + 8, 'mini', palette.muted);
     if (state.maxScroll > 0) {
         const xx = rect.x + rect.w + 7,
             hh = Math.max(25, (rect.h * rect.h) / (variant.height * scale));
         renderer.roundRect(xx, rect.y, 3, rect.h, 1, color('#427472', 0.3));
-        renderer.roundRect(xx, rect.y + ((rect.h - hh) * state.scroll) / state.maxScroll, 3, hh, 1, C.cyan);
+        renderer.roundRect(xx, rect.y + ((rect.h - hh) * state.scroll) / state.maxScroll, 3, hh, 1, palette.cyan);
     }
     state.visibleDoc = { key, variant, rect, scale };
 }
@@ -59,7 +59,7 @@ export function theoryUI() {
         y = 245,
         ww = mobile ? w - 32 : Math.min(1010, w - x - 45),
         hh = h - y - (mobile ? 162 : 121);
-    ui.panel(x, y, ww, hh, C.cyan, state.light ? 0.98 : 0.83);
+    ui.panel(x, y, ww, hh, palette.cyan, state.light ? 0.98 : 0.83);
     if (state.light) renderer.roundRect(x + 1, y + 1, ww - 2, hh - 2, 15, color('#e8eedf', 0.98));
     if (!mobile) {
         ui.tag('INDICE DEL MODULO', 32, 250);
@@ -78,7 +78,7 @@ export function theoryUI() {
                     state.scroll = 0;
                     updateHash();
                 },
-                { active: i === state.section, small: true }
+                { active: i === state.section }
             );
         });
     }
@@ -97,7 +97,7 @@ export function theoryUI() {
             state.scroll = 0;
             updateHash();
         },
-        { disabled: state.section === 0, small: mobile }
+        { disabled: state.section === 0 }
     );
     ui.button(
         'next-section',
@@ -111,7 +111,7 @@ export function theoryUI() {
             state.scroll = 0;
             updateHash();
         },
-        { disabled: state.section === l.sections.length - 1, small: mobile }
+        { disabled: state.section === l.sections.length - 1 }
     );
     ui.button(
         'mark-read',
@@ -125,12 +125,10 @@ export function theoryUI() {
             store.save();
             say('Registrata come studiata; non equivale a una verifica di comprensione.');
         },
-        { active: store.data.read.includes(s.id), small: mobile }
+        { active: store.data.read.includes(s.id) }
     );
     if (mobile) {
-        ui.button('copy-lesson', 'COPIA', x, h - 97, bw, 34, () => copyText(readerIndex[s.id].plainSource), {
-            small: true
-        });
+        ui.button('copy-lesson', 'COPIA', x, h - 97, bw, 34, () => copyText(readerIndex[s.id].plainSource));
         ui.button(
             'light-reader',
             state.light ? 'SCURO' : 'CHIARO',
@@ -138,20 +136,10 @@ export function theoryUI() {
             h - 97,
             bw,
             34,
-            () => (state.light = !state.light),
-            {
-                small: true
-            }
+            () => (state.light = !state.light)
         );
-        ui.button(
-            'source-reader',
-            l.id === 'gaia' ? 'FONTI' : 'FONTE PDF',
-            x + 2 * (bw + 7),
-            h - 97,
-            bw,
-            34,
-            () => (l.id === 'gaia' ? route('sources') : openPDF((s.printedPage || l.source.printedPages[0]) + 12)),
-            { small: true }
+        ui.button('source-reader', l.id === 'gaia' ? 'FONTI' : 'FONTE PDF', x + 2 * (bw + 7), h - 97, bw, 34, () =>
+            l.id === 'gaia' ? route('sources') : openPDF((s.printedPage || l.source.printedPages[0]) + 12)
         );
     }
     if (!mobile) {
@@ -201,7 +189,7 @@ export function pdfUI() {
         let cropTop = state.scroll / hh,
             cropBottom = Math.min(1, (state.scroll + available) / hh);
         cache.draw(p.file, x, top, ww, (cropBottom - cropTop) * hh, [0, cropTop, 1, cropBottom]);
-    } else ui.text('Caricamento delle pagine…', w / 2, 300, 'body', C.muted, { align: 'center' });
+    } else ui.text('Caricamento delle pagine…', w / 2, 300, 'body', palette.muted, { align: 'center' });
     ui.button(
         'pdf-prev',
         '◂',
@@ -230,7 +218,7 @@ export function pdfUI() {
         },
         { disabled: state.pdfPage === d.pages }
     );
-    ui.button('pdf-goto', 'PAGINA ' + state.pdfPage, bx + 96, by, 108, 37, () => startEdit('page'), { small: mobile });
+    ui.button('pdf-goto', 'PAGINA ' + state.pdfPage, bx + 96, by, 108, 37, () => startEdit('page'));
     ui.button('pdf-plus', '+', bx + 211, by, 38, 37, () => (state.pdfZoom = clamp(state.pdfZoom + 0.2, 0.6, 2)));
     ui.button('pdf-minus', '−', bx + 256, by, 38, 37, () => (state.pdfZoom = clamp(state.pdfZoom - 0.2, 0.6, 2)));
     if (!mobile) {

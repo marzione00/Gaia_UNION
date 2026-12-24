@@ -1,5 +1,5 @@
 /** Activities on tables: Punnett squares and truth tables. */
-import { C } from '../../ui/toolkit.js';
+import { palette } from '../../ui/toolkit.js';
 import {
     checkStatement,
     chiSquare,
@@ -65,7 +65,7 @@ export const tablesMethods = {
             f.text(
                 `Attesi: fiori viola ${pct(t.phenotype.viola)}, bianchi ${pct(t.phenotype.bianco)}. Genotipi: AA ${pct(t.genotype.AA)}, Aa ${pct(t.genotype.Aa)}, aa ${pct(t.genotype.aa)}.`,
                 'mini',
-                C.pale
+                palette.pale
             );
             f.buttons(
                 [20, 100, 1000].map(n => ({
@@ -86,7 +86,7 @@ export const tablesMethods = {
                 f.text(
                     `${i === 0 ? 'Ultima semina' : 'Semina precedente'} (${s.n}): viola ${s.viola}, bianchi ${s.bianco}; attesi ${fmt(Math.round(e * 10) / 10)} bianchi${s.chi === null ? '' : `; chi quadro ${fmt(Math.round(s.chi * 100) / 100)}${s.chi > 3.84 ? ' (scarto grande)' : ''}`}.`,
                     'mini',
-                    i === 0 ? C.lime : C.muted
+                    i === 0 ? palette.lime : palette.muted
                 );
             }
             return;
@@ -94,8 +94,8 @@ export const tablesMethods = {
         const m = this.mystery || (this.mystery = newMystery()),
             n = state.solved.length + 1,
             total = m.viola + m.bianco;
-        f.text(`Pianta misteriosa ${Math.min(n, 3)} di 3: fiori viola, genotipo AA oppure Aa.`, 'body', C.pale);
-        f.text('Incrociala con una pianta bianca aa e osserva i figli.', 'mini', C.muted);
+        f.text(`Pianta misteriosa ${Math.min(n, 3)} di 3: fiori viola, genotipo AA oppure Aa.`, 'body', palette.pale);
+        f.text('Incrociala con una pianta bianca aa e osserva i figli.', 'mini', palette.muted);
         f.buttons(
             [
                 {
@@ -117,7 +117,7 @@ export const tablesMethods = {
             ],
             110
         );
-        f.text(`Figli finora: ${total} (viola ${m.viola}, bianchi ${m.bianco}).`, 'mini', C.lime);
+        f.text(`Figli finora: ${total} (viola ${m.viola}, bianchi ${m.bianco}).`, 'mini', palette.lime);
         f.buttons(
             [
                 { id: 'act-answer-AA', label: 'È AA', action: () => this.answer(state, 'AA'), disabled: !total },
@@ -125,7 +125,7 @@ export const tablesMethods = {
             ],
             80
         );
-        if (this.message) f.text(this.message, 'mini', this.revealed ? C.lime : C.amber);
+        if (this.message) f.text(this.message, 'mini', this.revealed ? palette.lime : palette.amber);
         if (this.revealed)
             f.buttons(
                 [
@@ -144,7 +144,7 @@ export const tablesMethods = {
         f.text(
             `Regola della serra: decidi «AA» solo dopo almeno ${EVIDENCE_SEEDS} figli tutti viola.`,
             'micro',
-            C.muted
+            palette.muted
         );
     },
 
@@ -186,13 +186,13 @@ export const tablesMethods = {
             ],
             40
         );
-        f.text(s.text, 'body', C.pale);
+        f.text(s.text, 'body', palette.pale);
         f.text(
             s.kind === 'all'
                 ? 'Proposizione universale: prova alcuni valori.'
                 : 'Proposizione esistenziale: prova alcuni valori.',
             'mini',
-            C.muted
+            palette.muted
         );
         f.buttons(
             s.values.map(v => ({
@@ -212,7 +212,7 @@ export const tablesMethods = {
             f.text(
                 `${s.kind === 'all' ? 'n' : 'Valore'} = ${fmt(this.tested)}: ${r.text}. L’enunciato ${r.holds ? 'vale' : 'non vale'} per questo valore.`,
                 'mini',
-                r.holds ? C.lime : C.amber
+                r.holds ? palette.lime : palette.amber
             );
         }
         f.buttons(
@@ -244,7 +244,7 @@ export const tablesMethods = {
                     ? 'Per una proposizione «per ogni» falsa scegli un controesempio tra i valori.'
                     : `Controesempio proposto: ${fmt(this.tested)}.`,
                 'mini',
-                C.muted
+                palette.muted
             );
         f.buttons(
             [
@@ -266,6 +266,6 @@ export const tablesMethods = {
             ],
             100
         );
-        if (this.message) f.text(this.message, 'mini', this.revealed ? C.lime : C.amber);
+        if (this.message) f.text(this.message, 'mini', this.revealed ? palette.lime : palette.amber);
     }
 };

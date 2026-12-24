@@ -1,7 +1,7 @@
 /** The hangar and the panel of the ship chosen for the descent. */
 import { shipOf, SHIPS } from '../../../craft/hangar.js';
 import { areaOf } from '../../../scene/systems.js';
-import { C } from '../../../ui/toolkit.js';
+import { palette } from '../../../ui/toolkit.js';
 import { currentShip, setShip } from '../../../worlds/lander.js';
 import { scanReach } from '../../../worlds/regioni.js';
 import { renderer, ui } from '../../core/context.js';
@@ -43,8 +43,8 @@ export function hangarPanel(m, mobile) {
         H = state.hangar,
         ship = shipOf(H.pick),
         inUse = currentShip().key === ship.key;
-    ui.panel(px, py, pw, ph, C.cyan, 0.92);
-    ui.tag(`Hangar · ${SHIPS.length} navi dell’esploratore`, px + 20, py + 19, C.cyan);
+    ui.panel(px, py, pw, ph, palette.cyan, 0.92);
+    ui.tag(`Hangar · ${SHIPS.length} navi dell’esploratore`, px + 20, py + 19, palette.cyan);
     const bw = (pw - 40 - 16) / 3;
     SHIPS.forEach((s, k) => {
         ui.button(
@@ -57,14 +57,13 @@ export function hangarPanel(m, mobile) {
             () => {
                 H.pick = s.key;
             },
-            { small: true, active: H.pick === s.key }
+            { active: H.pick === s.key, aria: `${s.name}, ${s.role}` }
         );
-        ui.buttons.at(-1).label = `${s.name}, ${s.role}`;
     });
-    ui.text(`${ship.name} · ${ship.role}${inUse ? ' · in uso' : ''}`, px + 20, py + 84, 'mini', C.lime);
+    ui.text(`${ship.name} · ${ship.role}${inUse ? ' · in uso' : ''}`, px + 20, py + 84, 'mini', palette.lime);
     let y = py + 106;
     const lines = mobile ? 2 : 4;
-    wrapClipText(ship.text, px + 20, y, pw - 40, 'micro', C.pale, lines);
+    wrapClipText(ship.text, px + 20, y, pw - 40, 'micro', palette.pale, lines);
     y += lines * 18 + 10;
     // How it would fly on this planet: the model of the planet times the handling of the ship.
     const M = modelOf(state.selected, ship),
@@ -77,24 +76,23 @@ export function hangarPanel(m, mobile) {
         ['Scanner da 1 km di quota', `${km} km`]
     ];
     if (!mobile) {
-        ui.text('Su questo pianeta', px + 20, y, 'micro', C.amber);
+        ui.text('Su questo pianeta', px + 20, y, 'micro', palette.amber);
         y += 22;
     }
     const shown = mobile ? rows.filter((_, k) => k !== 1 && k !== 3) : rows,
         room = py + ph - (mobile ? 50 : 56) - y,
         n = Math.max(0, Math.min(shown.length, Math.floor(room / 20)));
     shown.slice(0, n).forEach(([a, b], k) => {
-        ui.text(a, px + 20, y + k * 20, 'micro', C.muted);
-        ui.text(b, px + pw - 20, y + k * 20, 'micro', C.pale, { align: 'right' });
+        ui.text(a, px + 20, y + k * 20, 'micro', palette.muted);
+        ui.text(b, px + pw - 20, y + k * 20, 'micro', palette.pale, { align: 'right' });
     });
     const cw = (pw - 40 - 8) / 2,
         by = py + ph - (mobile ? 44 : 50);
     ui.button('hangar-use', inUse ? 'IN USE ✓' : 'USE THIS SHIP', px + 20, by, cw, 36, () => useShip(ship.key), {
-        small: mobile,
         active: !inUse,
-        disabled: inUse || !!state.flight
+        disabled: inUse || !!state.flight,
+        aria: `Usa ${ship.name} per volare sui pianeti`
     });
-    ui.buttons.at(-1).label = `Usa ${ship.name} per volare sui pianeti`;
     ui.button(
         'hangar-close',
         'CHIUDI',
@@ -105,9 +103,8 @@ export function hangarPanel(m, mobile) {
         () => {
             state.hangar = null;
         },
-        { small: mobile }
+        { aria: 'Chiudi l’hangar' }
     );
-    ui.buttons.at(-1).label = 'Chiudi l’hangar';
 }
 
 export function orbitPanel(m, mobile) {
@@ -120,16 +117,16 @@ export function orbitPanel(m, mobile) {
         ph = mobile ? 276 : h - 337;
     ui.panel(px, py, pw, ph, sectorColors[m.sector], 0.76);
     ui.tag(sectors[m.sector] + ' · ' + areaOf(state.selected).name, px + 20, py + 19, sectorColors[m.sector]);
-    wrapClipText(m.title, px + 20, py + 50, pw - 40, 'sub', C.pale, 2);
-    ui.text(coverage(m), px + 20, py + 100, 'mini', C.lime);
+    wrapClipText(m.title, px + 20, py + 50, pw - 40, 'sub', palette.pale, 2);
+    ui.text(coverage(m), px + 20, py + 100, 'mini', palette.lime);
     if (!mobile) {
         const room = ph - 110 - 48 - 139,
             lines = Math.max(1, Math.min(5, Math.floor((room - 64) / 25)));
-        wrapClipText(m.description, px + 20, py + 139, pw - 40, 'body', C.muted, lines);
+        wrapClipText(m.description, px + 20, py + 139, pw - 40, 'body', palette.muted, lines);
         const y = py + 139 + lines * 25 + 10;
         const entry = worldEntry(m.id);
         if (entry && y + 70 < py + ph - 158) {
-            ui.text('Fenomeno del pianeta', px + 20, y, 'mini', C.amber);
+            ui.text('Fenomeno del pianeta', px + 20, y, 'mini', palette.amber);
             wrapClipText(
                 entry.phenomenon +
                     (entry.status === 'prototipo' ? ': scendi in superficie per vederlo.' : ': in preparazione.'),
@@ -137,18 +134,18 @@ export function orbitPanel(m, mobile) {
                 y + 22,
                 pw - 40,
                 'micro',
-                C.muted,
+                palette.muted,
                 2
             );
         } else if (y + 54 < py + ph - 158) {
-            ui.text('NELL’UNITÀ', px + 20, y, 'mini', C.amber);
+            ui.text('NELL’UNITÀ', px + 20, y, 'mini', palette.amber);
             wrapClipText(
                 'Lezione su tre livelli · laboratorio · quattro domande · fonti',
                 px + 20,
                 y + 22,
                 pw - 40,
                 'micro',
-                C.muted,
+                palette.muted,
                 2
             );
         }
@@ -164,8 +161,7 @@ export function orbitPanel(m, mobile) {
         pw - 36,
         mobile ? 34 : 38,
         () => Object.assign(state, { expeditionsFor: state.selected, physicsFor: null }),
-        { small: mobile }
+        { aria: `Apri le spedizioni del pianeta: ${done} completate su ${open}` }
     );
-    ui.buttons.at(-1).label = `Apri le spedizioni del pianeta: ${done} completate su ${open}`;
     buttonsModule(m, px + 18, py + ph - 110, pw - 36);
 }

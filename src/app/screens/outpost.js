@@ -2,7 +2,7 @@
 import { fittedRows } from '../../education/course-ui.js';
 import { LAB_STAGE, outpostReport, PATH_STEPS } from '../../navigation/outposts.js';
 import { ARM_NAMES } from '../../navigation/regions.js';
-import { C } from '../../ui/toolkit.js';
+import { palette } from '../../ui/toolkit.js';
 import { chapterSections, expeditionLists, passages, renderer, ui } from '../core/context.js';
 import { capital } from '../core/numbers.js';
 import { state, store } from '../core/state.js';
@@ -36,12 +36,12 @@ function outpostBlocks(r, tab, x, ww, mobile) {
     const tx = x + 16,
         tw = ww - 32,
         t = r.totals,
-        blocks = tab === 'unita' ? textBlocks(outpostIntro(r), r.built ? C.lime : C.pale, tx, tw) : [];
+        blocks = tab === 'unita' ? textBlocks(outpostIntro(r), r.built ? palette.lime : palette.pale, tx, tw) : [];
     if (tab === 'unita') {
         blocks.push(
             ...textBlocks(
                 `Sezioni lette nei capitoli dell’area: ${t.sectionsRead} di ${t.sections}. Percorsi guidati completati: ${t.paths} di ${r.units.length}. Ogni percorso ha il suo laboratorio alla terza tappa.`,
-                C.muted,
+                palette.muted,
                 tx,
                 tw
             )
@@ -54,21 +54,20 @@ function outpostBlocks(r, tab, x, ww, mobile) {
             blocks.push({
                 h: head.length * 18 + 36 + 46,
                 draw: y => {
-                    head.forEach((row, i) => ui.text(row, tx, y + i * 18, 'micro', C.pale));
+                    head.forEach((row, i) => ui.text(row, tx, y + i * 18, 'micro', palette.pale));
                     const yy = y + head.length * 18;
                     ui.text(
                         chapterLine(u),
                         tx,
                         yy,
                         'micro',
-                        u.chapter && u.chapter.read === u.chapter.total ? C.lime : C.muted
+                        u.chapter && u.chapter.read === u.chapter.total ? palette.lime : palette.muted
                     );
-                    ui.text(pathLine(u), tx, yy + 18, 'micro', u.path.completed ? C.lime : C.muted);
+                    ui.text(pathLine(u), tx, yy + 18, 'micro', u.path.completed ? palette.lime : palette.muted);
                     if (u.chapter) {
                         ui.button('outpost-book-' + u.index, 'LIBRO', tx, yy + 40, bw, 34, () => openChapter(u.unit), {
-                            small: true
+                            aria: 'Leggi il capitolo «' + u.title + '»'
                         });
-                        ui.buttons.at(-1).label = 'Leggi il capitolo «' + u.title + '»';
                     }
                     ui.button(
                         'outpost-lab-' + u.index,
@@ -78,9 +77,8 @@ function outpostBlocks(r, tab, x, ww, mobile) {
                         bw,
                         34,
                         () => openCourse(u.unit, LAB_STAGE),
-                        { small: true }
+                        { aria: 'Apri il laboratorio del percorso «' + u.title + '»' }
                     );
-                    ui.buttons.at(-1).label = 'Apri il laboratorio del percorso «' + u.title + '»';
                     ui.button(
                         'outpost-planet-' + u.index,
                         'PIANETA',
@@ -89,9 +87,8 @@ function outpostBlocks(r, tab, x, ww, mobile) {
                         bw,
                         34,
                         () => enterPlanet(u.index),
-                        { small: true }
+                        { aria: 'Vai in orbita al pianeta «' + u.title + '»' }
                     );
-                    ui.buttons.at(-1).label = 'Vai in orbita al pianeta «' + u.title + '»';
                 }
             });
         });
@@ -100,7 +97,7 @@ function outpostBlocks(r, tab, x, ww, mobile) {
             ...textBlocks(
                 `Spedizioni completate nell’area: ${t.done} di ${t.available}. Esercizi del libro e domande dei percorsi risolti: ${t.solved} di ${t.exercises}.` +
                     (r.built ? '' : ' La prima spedizione completata costruisce l’avamposto.'),
-                r.built ? C.lime : C.pale,
+                r.built ? palette.lime : palette.pale,
                 tx,
                 tw
             )
@@ -110,7 +107,7 @@ function outpostBlocks(r, tab, x, ww, mobile) {
             blocks.push({
                 h: Math.max(head.length * 18, 32) + u.expeditions.length * 18 + 12,
                 draw: y => {
-                    head.forEach((row, i) => ui.text(row, tx, y + i * 18, 'micro', C.pale));
+                    head.forEach((row, i) => ui.text(row, tx, y + i * 18, 'micro', palette.pale));
                     ui.button(
                         'outpost-exp-' + u.index,
                         'APRI',
@@ -123,9 +120,8 @@ function outpostBlocks(r, tab, x, ww, mobile) {
                             state.expeditionsFor = u.index;
                             state.physicsFor = null;
                         },
-                        { small: true }
+                        { aria: 'Apri le spedizioni del pianeta «' + u.title + '»' }
                     );
-                    ui.buttons.at(-1).label = 'Apri le spedizioni del pianeta «' + u.title + '»';
                     const yy = y + Math.max(head.length * 18, 32);
                     u.expeditions.forEach((e, i) =>
                         ui.text(
@@ -133,7 +129,7 @@ function outpostBlocks(r, tab, x, ww, mobile) {
                             tx + 12,
                             yy + i * 18,
                             'micro',
-                            e.done ? C.lime : e.kind === 'attesa' ? C.dim : C.muted
+                            e.done ? palette.lime : e.kind === 'attesa' ? palette.dim : palette.muted
                         )
                     );
                 }
@@ -143,7 +139,7 @@ function outpostBlocks(r, tab, x, ww, mobile) {
         blocks.push(
             ...textBlocks(
                 `Pianeti misurati con gli strumenti di bordo: ${t.measured} di ${r.units.length}. Pianeti visitati in superficie: ${t.landed}. Specie registrate: ${t.species}.`,
-                C.pale,
+                palette.pale,
                 tx,
                 tw
             )
@@ -153,7 +149,7 @@ function outpostBlocks(r, tab, x, ww, mobile) {
                 r.routes.length
                     ? `Passaggi aperti verso altre aree: ${r.routes.length}; ancora chiusi: ${r.closed}.`
                     : `Nessun passaggio aperto verso altre aree; passaggi ancora chiusi: ${r.closed}. Si aprono leggendo le sezioni con i rimandi e completando i percorsi.`,
-                C.muted,
+                palette.muted,
                 tx,
                 tw
             )
@@ -167,7 +163,7 @@ function outpostBlocks(r, tab, x, ww, mobile) {
                 h: Math.max(rows.length * 18, 32) + 10,
                 draw: y => {
                     rows.forEach((row, i) =>
-                        ui.text(row, tx, y + i * 18, 'micro', p.kind === 'salto' ? C.amber : C.cyan)
+                        ui.text(row, tx, y + i * 18, 'micro', p.kind === 'salto' ? palette.amber : palette.cyan)
                     );
                     ui.button(
                         'outpost-route-' + p.to,
@@ -178,10 +174,9 @@ function outpostBlocks(r, tab, x, ww, mobile) {
                         32,
                         () => enterSystem(p.to),
                         {
-                            small: true
+                            aria: 'Vai al sistema «' + p.name + '»'
                         }
                     );
-                    ui.buttons.at(-1).label = 'Vai al sistema «' + p.name + '»';
                 }
             });
         }
@@ -216,15 +211,8 @@ export function outpostUI() {
         tint
     );
     const bw = mobile ? (w - 60) / 3 : 220;
-    ui.button(
-        'outpost-system',
-        mobile ? 'SISTEMA' : 'TORNA AL SISTEMA',
-        mobile ? 18 : 35,
-        h - 88,
-        bw,
-        39,
-        () => enterSystem(state.system),
-        { small: mobile }
+    ui.button('outpost-system', mobile ? 'SISTEMA' : 'TORNA AL SISTEMA', mobile ? 18 : 35, h - 88, bw, 39, () =>
+        enterSystem(state.system)
     );
     ui.button(
         'outpost-region',
@@ -234,9 +222,8 @@ export function outpostUI() {
         bw,
         39,
         () => route('region'),
-        { small: mobile }
+        { aria: 'Apri la regione del braccio della ' + ARM_NAMES[r.sector] }
     );
-    ui.buttons.at(-1).label = 'Apri la regione del braccio della ' + ARM_NAMES[r.sector];
     ui.button(
         'outpost-journal',
         mobile ? 'DIARIO' : 'DIARIO DI ESPLORAZIONE',
@@ -248,8 +235,7 @@ export function outpostUI() {
             state.journalTab = 'explore';
             state.scroll = 0;
             route('journal');
-        },
-        { small: mobile }
+        }
     );
 }
 

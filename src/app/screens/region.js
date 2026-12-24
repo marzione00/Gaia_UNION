@@ -3,7 +3,7 @@ import { fittedRows } from '../../education/course-ui.js';
 import { ARM_NAMES, regionReport } from '../../navigation/regions.js';
 import { color } from '../../renderer.js';
 import { AREAS } from '../../scene/systems.js';
-import { C, T } from '../../ui/toolkit.js';
+import { palette, theme } from '../../ui/toolkit.js';
 import { chapterSections, expeditionLists, passages, renderer, ui } from '../core/context.js';
 import { state, store } from '../core/state.js';
 import { modulesByPlanet, sectorColors } from '../core/units.js';
@@ -41,7 +41,7 @@ function regionBlocks(r, tab, x, ww, mobile) {
         tw = ww - 32,
         blocks = [];
     if (tab === 'aree') {
-        blocks.push(...textBlocks(regionSummary(r), C.pale, tx, tw));
+        blocks.push(...textBlocks(regionSummary(r), palette.pale, tx, tw));
         r.areas.forEach((a, k) => {
             const head = fittedRows(renderer, [k + 1 + '. ' + a.name], tw, 'micro').filter(Boolean),
                 line = fittedRows(renderer, [areaLine(a)], tw, 'micro').filter(Boolean),
@@ -53,9 +53,9 @@ function regionBlocks(r, tab, x, ww, mobile) {
             blocks.push({
                 h: (head.length + line.length) * 18 + 56,
                 draw: y => {
-                    head.forEach((row, i) => ui.text(row, tx, y + i * 18, 'micro', C.pale));
+                    head.forEach((row, i) => ui.text(row, tx, y + i * 18, 'micro', palette.pale));
                     // The bar of the area (3.1.0): expeditions and sections read, half each.
-                    renderer.roundRect(tx, y + (head.length + line.length) * 18 + 2, tw, 4, 2, color(T.line, 1));
+                    renderer.roundRect(tx, y + (head.length + line.length) * 18 + 2, tw, 4, 2, color(theme.line, 1));
                     if (share > 0)
                         renderer.roundRect(
                             tx,
@@ -66,13 +66,12 @@ function regionBlocks(r, tab, x, ww, mobile) {
                             sectorColors[r.sector ?? AREAS[a.area].sector]
                         );
                     line.forEach((row, i) =>
-                        ui.text(row, tx, y + (head.length + i) * 18, 'micro', a.built ? C.lime : C.muted)
+                        ui.text(row, tx, y + (head.length + i) * 18, 'micro', a.built ? palette.lime : palette.muted)
                     );
                     const yy = y + (head.length + line.length) * 18 + 14;
                     ui.button('region-system-' + a.area, 'SISTEMA', tx, yy, bw, 34, () => enterSystem(a.area), {
-                        small: true
+                        aria: 'Vai al sistema «' + a.name + '»'
                     });
-                    ui.buttons.at(-1).label = 'Vai al sistema «' + a.name + '»';
                     ui.button(
                         'region-outpost-' + a.area,
                         a.built ? 'AVAMPOSTO' : 'CANTIERE',
@@ -81,10 +80,12 @@ function regionBlocks(r, tab, x, ww, mobile) {
                         bw,
                         34,
                         () => route('outpost', { selected: AREAS[a.area].units[0] }),
-                        { small: true, active: a.built }
+                        {
+                            active: a.built,
+                            aria:
+                                (a.built ? 'Entra nell’avamposto' : 'Apri il cantiere') + ' dell’area «' + a.name + '»'
+                        }
                     );
-                    ui.buttons.at(-1).label =
-                        (a.built ? 'Entra nell’avamposto' : 'Apri il cantiere') + ' dell’area «' + a.name + '»';
                 }
             });
         });
@@ -95,7 +96,7 @@ function regionBlocks(r, tab, x, ww, mobile) {
                     (r.jumps.open.length
                         ? ''
                         : ' Le porte si aprono leggendo le sezioni con rimandi ad altre discipline e completando i percorsi.'),
-                C.pale,
+                palette.pale,
                 tx,
                 tw
             )
@@ -112,22 +113,21 @@ function regionBlocks(r, tab, x, ww, mobile) {
                 draw: y => {
                     rows.forEach((row, i) => ui.text(row, tx, y + i * 18, 'micro', sectorColors[p.sector]));
                     ui.button('region-jump-' + p.id, 'VAI', x + ww - 16 - 92, y - 4, 92, 32, () => enterSystem(p.to), {
-                        small: true
+                        aria: 'Vai al sistema «' + p.name + '»'
                     });
-                    ui.buttons.at(-1).label = 'Vai al sistema «' + p.name + '»';
                 }
             });
         }
     } else {
         blocks.push(
-            ...textBlocks(`La nube del braccio: ${r.cloud.family.toLowerCase()}.`, C.pale, tx, tw),
-            ...textBlocks(r.sky, C.muted, tx, tw),
-            ...textBlocks(cloudShare(r), C.muted, tx, tw)
+            ...textBlocks(`La nube del braccio: ${r.cloud.family.toLowerCase()}.`, palette.pale, tx, tw),
+            ...textBlocks(r.sky, palette.muted, tx, tw),
+            ...textBlocks(cloudShare(r), palette.muted, tx, tw)
         );
         blocks.push(
             ...textBlocks(
                 'Le nubi sono volumi calcolati dal motore grafico del sito, senza immagini: ogni braccio ha la propria, con il colore della sua famiglia, e una nube più tenue segna la periferia della galassia in fondo al braccio della Fisica.',
-                C.dim,
+                palette.dim,
                 tx,
                 tw
             )
@@ -182,9 +182,8 @@ export function regionUI() {
             route('galaxy');
             state.sector = sector;
         },
-        { small: mobile }
+        { aria: 'Torna alla mappa con il braccio della ' + r.name + ' evidenziato' }
     );
-    ui.buttons.at(-1).label = 'Torna alla mappa con il braccio della ' + r.name + ' evidenziato';
     ui.button(
         'region-outpost',
         mobile ? 'AVAMPOSTO' : 'AVAMPOSTO DELL’AREA',
@@ -192,8 +191,7 @@ export function regionUI() {
         h - 88,
         bw,
         39,
-        () => route('outpost'),
-        { small: mobile }
+        () => route('outpost')
     );
 }
 

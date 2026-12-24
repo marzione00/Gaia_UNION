@@ -2,7 +2,7 @@
 import { displayText, fittedRows } from '../../education/course-ui.js';
 import { clamp, color } from '../../renderer.js';
 import { indicesForSystem } from '../../scene/systems.js';
-import { C, caseLabel, T } from '../../ui/toolkit.js';
+import { palette, caseLabel, theme } from '../../ui/toolkit.js';
 import { contains, unitStatus } from '../atlas-model.js';
 import { scaledText } from '../text.js';
 
@@ -66,7 +66,7 @@ export const controlsMethods = {
         return false;
     },
 
-    text(t, x, y, width, style = 'body', tint = C.pale, scale = this.prefs.textScale) {
+    text(t, x, y, width, style = 'body', tint = palette.pale, scale = this.prefs.textScale) {
         // A cut text ends with an ellipsis (1.104.3).
         const full = displayText(t);
         let text = full;
@@ -76,8 +76,7 @@ export const controlsMethods = {
     },
 
     button(U, id, label, x, y, w, action, options = {}) {
-        U.button('atlas-' + id, '', x, y, w, 44, action, options);
-        U.buttons.at(-1).label = label;
+        U.button('atlas-' + id, '', x, y, w, 44, action, { ...options, aria: label });
         const scale = Math.min(this.prefs.textScale, 1.25);
         let str = caseLabel(displayText(label)),
             style = this.R.textWidth(str, 'mini') * scale > w - 14 ? 'micro' : 'mini';
@@ -88,7 +87,7 @@ export const controlsMethods = {
             x + w / 2,
             y + (44 - (style === 'mini' ? 14 : 13) * scale) / 2 - 1,
             style,
-            options.disabled ? C.dim : options.active ? color(T.ink) : C.pale,
+            options.disabled ? palette.dim : options.active ? color(theme.ink) : palette.pale,
             scale,
             { align: 'center' }
         );
@@ -102,13 +101,13 @@ export const controlsMethods = {
             pages = Math.max(1, Math.ceil(rows.length / count));
         this.previewPage = clamp(this.previewPage, 0, pages - 1);
         rows.slice(this.previewPage * count, (this.previewPage + 1) * count).forEach((t, i) =>
-            scaledText(this.R, t, r.x + 14, r.y + 8 + i * line, 'body', C.pale, scale)
+            scaledText(this.R, t, r.x + 14, r.y + 8 + i * line, 'body', palette.pale, scale)
         );
         const y = r.y + r.h - footer - 48;
         this.button(U, 'read-prev', '<', r.x + 14, y, 48, () => this.previewPage--, {
             disabled: this.previewPage === 0
         });
-        this.text(`${this.previewPage + 1} / ${pages}`, r.x + 78, y + 12, r.w - 148, 'mini', C.muted, 1);
+        this.text(`${this.previewPage + 1} / ${pages}`, r.x + 78, y + 12, r.w - 148, 'mini', palette.muted, 1);
         this.button(U, 'read-next', '>', r.x + r.w - 62, y, 48, () => this.previewPage++, {
             disabled: this.previewPage === pages - 1
         });
@@ -117,7 +116,7 @@ export const controlsMethods = {
     pager(U, r, pages) {
         const y = r.y + r.h - 46;
         this.button(U, 'page-prev', '<', r.x, y, 48, () => this.page--, { disabled: this.page === 0 });
-        this.text(`${this.page + 1} / ${pages}`, r.x + 66, y + 12, r.w - 132, 'mini', C.muted, 1);
+        this.text(`${this.page + 1} / ${pages}`, r.x + 66, y + 12, r.w - 132, 'mini', palette.muted, 1);
         this.button(U, 'page-next', '>', r.x + r.w - 48, y, 48, () => this.page++, {
             disabled: this.page >= pages - 1
         });

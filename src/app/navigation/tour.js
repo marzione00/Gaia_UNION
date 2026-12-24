@@ -1,7 +1,7 @@
 /** The first visit: the choice of a profile, then the steps of the guided tour. */
 import { PROFILES, TOURS, tourTarget } from '../../navigation/visita.js';
 import { clamp, color } from '../../renderer.js';
-import { C } from '../../ui/toolkit.js';
+import { palette } from '../../ui/toolkit.js';
 import { atlas, renderer, siteSearch, ui } from '../core/context.js';
 import { signatures } from '../core/input.js';
 import { state, store } from '../core/state.js';
@@ -64,9 +64,9 @@ export function tourUI() {
         const bh = 236,
             bx = (w - bw) / 2,
             by = Math.max(110, (h - bh) / 2);
-        ui.panel(bx, by, bw, bh, C.lime, 1);
-        ui.tag('Prima visita guidata', bx + 18, by + 18, C.lime);
-        wrapClipText('Tre passi per conoscere GAIA. Chi sei?', bx + 18, by + 44, bw - 36, 'sub', C.pale, 2);
+        ui.panel(bx, by, bw, bh, palette.lime, 1);
+        ui.tag('Prima visita guidata', bx + 18, by + 18, palette.lime);
+        wrapClipText('Tre passi per conoscere GAIA. Chi sei?', bx + 18, by + 44, bw - 36, 'sub', palette.pale, 2);
         const pw = (bw - 36 - 16) / 3;
         Object.entries(PROFILES).forEach(([k, name], i) =>
             ui.button('tour-' + k, name.toUpperCase(), bx + 18 + i * (pw + 8), by + 112, pw, 44, () => openTour(k), {
@@ -79,10 +79,10 @@ export function tourUI() {
             by + 168,
             bw - 36,
             'micro',
-            C.muted,
+            palette.muted,
             2
         );
-        ui.button('tour-close', 'CHIUDI', bx + bw - 118, by + bh - 50, 100, 36, endTour, { small: true });
+        ui.button('tour-close', 'CHIUDI', bx + bw - 118, by + bh - 50, 100, 36, endTour);
         return;
     }
     const list = TOURS[T0.profile],
@@ -101,7 +101,7 @@ export function tourUI() {
         renderer.rect(0, y0, Math.max(0, x0), y1 - y0, shade);
         renderer.rect(x1, y0, Math.max(0, w - x1), y1 - y0, shade);
         const ring = renderer.roundPoints(x0, y0, x1 - x0, y1 - y0, 12);
-        renderer.polyline([...ring, ring[0]], C.lime, 3, 6);
+        renderer.polyline([...ring, ring[0]], palette.lime, 3, 6);
     } else renderer.rect(0, 0, w, h, shade);
     const style = mobile ? 'mini' : 'body',
         lh = mobile ? 22 : 25,
@@ -109,26 +109,24 @@ export function tourUI() {
         bh = 132 + rows * lh,
         bx = b ? clamp(b.x + b.w / 2 - bw / 2, 16, w - bw - 16) : (w - bw) / 2,
         by = b ? Math.min(b.y + b.h + 18, h - bh - 46) : (h - bh) / 2;
-    ui.panel(bx, by, bw, bh, C.lime, 1);
+    ui.panel(bx, by, bw, bh, palette.lime, 1);
     ui.tag(
         mobile
             ? `Passo ${T0.step + 1} di ${list.length} · ${PROFILES[T0.profile]}`
             : `Prima visita · ${PROFILES[T0.profile]} · passo ${T0.step + 1} di ${list.length}`,
         bx + 18,
         by + 16,
-        C.lime
+        palette.lime
     );
-    wrapClipText(s.title, bx + 18, by + 40, bw - 36, 'sub', C.amber, 1);
-    ui.wrap(s.text, bx + 18, by + 74, bw - 36, C.pale, lh, rows, style);
+    wrapClipText(s.title, bx + 18, by + 40, bw - 36, 'sub', palette.amber, 1);
+    ui.wrap(s.text, bx + 18, by + 74, bw - 36, palette.pale, lh, rows, style);
     const qw = (bw - 36 - 16) / 3,
         qy = by + bh - 50;
-    ui.button('tour-close', 'CHIUDI', bx + 18, qy, qw, 36, endTour, { small: true });
+    ui.button('tour-close', 'CHIUDI', bx + 18, qy, qw, 36, endTour);
     ui.button('tour-prev', 'INDIETRO', bx + 26 + qw, qy, qw, 36, () => tourStep(-1), {
-        small: true,
         disabled: T0.step === 0
     });
     ui.button('tour-next', last ? 'FINE' : 'AVANTI', bx + 34 + 2 * qw, qy, qw, 36, () => tourStep(1), {
-        active: true,
-        small: true
+        active: true
     });
 }

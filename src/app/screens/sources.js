@@ -1,7 +1,7 @@
 /** FONTI: author, licence, sources and their limits. */
 import { LICENCE, LICENCE_ROW } from '../../licenza.js';
 import { UNIT_COUNT } from '../../scene/systems.js';
-import { C, caseLabel } from '../../ui/toolkit.js';
+import { palette, caseLabel } from '../../ui/toolkit.js';
 import { renderer, ui } from '../core/context.js';
 import { state } from '../core/state.js';
 import { title } from '../frame/title.js';
@@ -56,7 +56,7 @@ export function sourcesUI() {
     const x = 36,
         ww = w - 72,
         y = 248;
-    ui.panel(x, y, ww, h - y - 112, C.cyan, 0.84);
+    ui.panel(x, y, ww, h - y - 112, palette.cyan, 0.84);
     const rows = sourceRows();
     // Each entry takes the lines its text needs (1.61.1), at least 145 px, and stays inside the panel; the first
     // one, author and licence, ends with the button to the licence.
@@ -72,7 +72,7 @@ export function sourcesUI() {
         // An entry is drawn whole; only the first one in view may be cut, on screens too low to hold it.
         if (yy >= y && yy < bottom - 70 && (!shownAny || yy + 38 + n * line + extra <= bottom - 8)) {
             shownAny = true;
-            ui.tag(a, x + 24, yy, C.lime);
+            ui.tag(a, x + 24, yy, palette.lime);
             const shown = Math.max(1, Math.min(n, Math.floor((bottom - 12 - extra - yy - 30) / line)));
             // A cut entry ends with an ellipsis on its last line.
             let text = b;
@@ -88,12 +88,18 @@ export function sourcesUI() {
                 }
                 text = words.slice(0, lo).join(' ') + ' …';
             }
-            ui.wrap(text, x + 24, yy + 30, ww - 48, C.pale, line, shown);
+            ui.wrap(text, x + 24, yy + 30, ww - 48, palette.pale, line, shown);
             if (extra && yy + 38 + shown * line + 44 <= bottom - 8) {
-                ui.button('source-licence', 'LEGGI LA LICENZA', x + 24, yy + 38 + shown * line, 220, 44, () =>
-                    window.open(LICENCE.url, '_blank', 'noopener,noreferrer')
+                ui.button(
+                    'source-licence',
+                    'LEGGI LA LICENZA',
+                    x + 24,
+                    yy + 38 + shown * line,
+                    220,
+                    44,
+                    () => window.open(LICENCE.url, '_blank', 'noopener,noreferrer'),
+                    { aria: 'Apri la licenza ' + LICENCE.short + ' sul sito di Creative Commons' }
                 );
-                ui.buttons.at(-1).label = 'Apri la licenza ' + LICENCE.short + ' sul sito di Creative Commons';
             }
         }
         yy += height;
@@ -119,8 +125,7 @@ export function sourcesUI() {
         let at = x;
         links.forEach(([id, label, short, , action], i) => {
             const bw = need[i] * k;
-            ui.button(id, short, at, h - 88, bw, 44, action);
-            ui.buttons.at(-1).label = caseLabel(label);
+            ui.button(id, short, at, h - 88, bw, 44, action, { aria: caseLabel(label) });
             at += bw + 8;
         });
     }

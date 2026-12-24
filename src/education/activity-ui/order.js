@@ -1,6 +1,6 @@
 /** Activities of choice and order: cards, classes, sequences. */
 import { color } from '../../renderer.js';
-import { C } from '../../ui/toolkit.js';
+import { palette } from '../../ui/toolkit.js';
 import { checkCard, checkOrder, scrambled } from '../activities.js';
 
 export const orderMethods = {
@@ -13,8 +13,8 @@ export const orderMethods = {
                 this.resetRound();
             };
         this.pager(f, 'round', 'SERIE', this.round % n, n, state.solved.includes(r.id), go, 'Serie');
-        f.text(r.title, 'body', C.pale);
-        f.text(r.prompt, 'mini', C.muted);
+        f.text(r.title, 'body', palette.pale);
+        f.text(r.prompt, 'mini', palette.muted);
         if (r.type === 'classify') this.classify(f, state, r);
         else this.ordering(f, state, r);
     },
@@ -28,7 +28,7 @@ export const orderMethods = {
                     ? `Serie superata con ${this.errors} ${this.errors === 1 ? 'errore' : 'errori'}. ${r.explain}`
                     : `Serie conclusa con ${this.errors} errori: per superarla ne servono al massimo ${r.maxErrors}. Rileggi le spiegazioni delle carte e ricomincia.`,
                 'mini',
-                ok ? C.lime : C.amber
+                ok ? palette.lime : palette.amber
             );
             f.buttons(
                 [{ id: 'act-round-restart', label: 'RICOMINCIA LA SERIE', action: () => this.resetRound() }],
@@ -40,9 +40,9 @@ export const orderMethods = {
         f.text(
             `Carta ${this.card + 1} di ${total} · errori ${this.errors}, al massimo ${r.maxErrors}`,
             'mini',
-            C.muted
+            palette.muted
         );
-        f.text(it.text, 'body', C.pale);
+        f.text(it.text, 'body', palette.pale);
         f.buttons(
             r.categories.map((c, i) => ({
                 id: 'act-cat-' + i,
@@ -61,7 +61,7 @@ export const orderMethods = {
             })),
             Math.max(96, ...r.categories.map(c => this.R.textWidth(c.label, 'micro', 0.1) + 14))
         );
-        if (this.message) f.text(this.message, 'mini', this.revealed ? C.lime : C.amber);
+        if (this.message) f.text(this.message, 'mini', this.revealed ? palette.lime : palette.amber);
         if (this.cardDone)
             f.buttons(
                 [
@@ -111,7 +111,7 @@ export const orderMethods = {
             ],
             120
         );
-        if (this.message) f.text(this.message, 'mini', this.revealed ? C.lime : C.amber);
+        if (this.message) f.text(this.message, 'mini', this.revealed ? palette.lime : palette.amber);
         ids.forEach((id, i) => {
             const t = byId.get(id).text;
             f.row(`${i + 1}. ${t}`, [
@@ -138,8 +138,8 @@ export const orderMethods = {
             size = Math.min((w - 40) / 2, (h - 24) / 2),
             gx = x + (w - 2 * size - 34) / 2 + 34,
             gy = y + 20;
-        t.cols.forEach((g, j) => this.centre(g, gx + j * size + size / 2, y + 2, 'mini', C.amber));
-        t.rows.forEach((g, i) => this.centre(g, gx - 18, gy + i * size + size / 2 - 7, 'mini', C.amber));
+        t.cols.forEach((g, j) => this.centre(g, gx + j * size + size / 2, y + 2, 'mini', palette.amber));
+        t.rows.forEach((g, i) => this.centre(g, gx - 18, gy + i * size + size / 2 - 7, 'mini', palette.amber));
         t.cells.forEach((row, i) =>
             row.forEach((g, j) => {
                 const white = g === 'aa';
@@ -150,9 +150,9 @@ export const orderMethods = {
                     size - 4,
                     8,
                     color(white ? '#e5f0ec' : '#b1a2df', white ? 0.16 : 0.34),
-                    white ? C.pale : C.purple
+                    white ? palette.pale : palette.purple
                 );
-                this.centre(g, gx + j * size + size / 2, gy + i * size + size / 2 - 8, 'body', C.pale);
+                this.centre(g, gx + j * size + size / 2, gy + i * size + size / 2 - 8, 'body', palette.pale);
             })
         );
     },

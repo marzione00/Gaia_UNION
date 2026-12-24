@@ -1,6 +1,6 @@
 /** The panel and the buttons of the flight. */
 import { color } from '../../renderer.js';
-import { C, T } from '../../ui/toolkit.js';
+import { palette, theme } from '../../ui/toolkit.js';
 import { axesOf, bearingOf, pointOf } from '../../worlds/compass.js';
 import { METRE } from '../../worlds/explorer.js';
 import { FLY, heightOver } from '../../worlds/flight.js';
@@ -81,11 +81,11 @@ function attitude(cx, cy, F, scale = 1) {
         const y = ((F.pitch * 180) / Math.PI - d) * ppd;
         if (Math.abs(y) > r) continue;
         const w = d ? r * 0.35 : r;
-        renderer.line(P(-w, y), P(w, y), d ? color(T.ink, 0.35) : C.lime, d ? 1 : 1.6);
+        renderer.line(P(-w, y), P(w, y), d ? color(theme.ink, 0.35) : palette.lime, d ? 1 : 1.6);
     }
-    renderer.line([cx - 14, cy], [cx - 5, cy], C.pale, 2);
-    renderer.line([cx + 5, cy], [cx + 14, cy], C.pale, 2);
-    renderer.line([cx, cy - 3], [cx, cy + 3], C.pale, 2);
+    renderer.line([cx - 14, cy], [cx - 5, cy], palette.pale, 2);
+    renderer.line([cx + 5, cy], [cx + 14, cy], palette.pale, 2);
+    renderer.line([cx, cy - 3], [cx, cy + 3], palette.pale, 2);
 }
 
 /** The panel and the buttons of the flight (1.96.0). */
@@ -102,35 +102,42 @@ export function pilotHUD(mobile, tint) {
         const tw = renderer.textWidth(L.warn, 'mini') + 28,
             x = w / 2 - tw / 2,
             y = mobile ? 150 : 118;
-        ui.panel(x, y, tw, 34, warn ? C.amber : tint, 0.9);
-        ui.text(L.warn, x + 14, y + 9, 'mini', warn ? C.amber : C.pale);
+        ui.panel(x, y, tw, 34, warn ? palette.amber : tint, 0.9);
+        ui.text(L.warn, x + 14, y + 9, 'mini', warn ? palette.amber : palette.pale);
     }
     const tune = d => () => {
         F.throttle = Math.max(0, Math.min(1, Math.round((F.throttle + d) * 4) / 4));
     };
     const B = (id, label, x, y, bw, bh, act, hint, o = {}) => {
-        ui.button(id, label, x, y, bw, bh, act, { small: true, ...o });
-        ui.buttons.at(-1).label = hint;
+        ui.button(id, label, x, y, bw, bh, act, { ...o, aria: hint });
     };
     if (!mobile) {
         const x = 35,
             hw = Math.min(560, w - 35 - 24),
             y = h - 126 - PLANCIA_H;
         ui.panel(x, y, hw, PLANCIA_H, tint, 0.86);
-        ui.tag(L.tag, x + 18, y + 14, C.lime);
+        ui.tag(L.tag, x + 18, y + 14, palette.lime);
         [
             L.speed,
             L.state,
             'A D e frecce, o trascina sulla vista, per virare e salire · W S motore · H guida dei tasti'
         ].forEach((t, i) =>
-            wrapClipText(t, x + 18, y + 40 + i * 20, hw - 36, i === 2 ? 'micro' : 'mini', i === 2 ? C.muted : C.pale, 1)
+            wrapClipText(
+                t,
+                x + 18,
+                y + 40 + i * 20,
+                hw - 36,
+                i === 2 ? 'micro' : 'mini',
+                i === 2 ? palette.muted : palette.pale,
+                1
+            )
         );
         // The throttle as a bar, with the afterburner in amber.
         const bx = x + 18,
             by = y + 106,
             bw = hw - 36;
-        renderer.rect(bx, by, bw, 5, color(T.ink, 0.25));
-        renderer.rect(bx, by, bw * F.throttle, 5, F.boost ? C.amber : C.lime);
+        renderer.rect(bx, by, bw, 5, color(theme.ink, 0.25));
+        renderer.rect(bx, by, bw * F.throttle, 5, F.boost ? palette.amber : palette.lime);
         const c4 = (hw - 32 - 18) / 4,
             at = i => x + 16 + i * (c4 + 6),
             r1 = y + 122,
@@ -193,9 +200,9 @@ export function pilotHUD(mobile, tint) {
     } else {
         const y = 196;
         ui.panel(18, y, w - 36, 74, tint, 0.84);
-        ui.tag(L.tag, 36, y + 14, C.lime);
-        wrapClipText(L.speed, 36, y + 32, w - 72, 'micro', C.pale, 1);
-        wrapClipText(L.state, 36, y + 51, w - 72, 'micro', C.muted, 1);
+        ui.tag(L.tag, 36, y + 14, palette.lime);
+        wrapClipText(L.speed, 36, y + 32, w - 72, 'micro', palette.pale, 1);
+        wrapClipText(L.state, 36, y + 51, w - 72, 'micro', palette.muted, 1);
         const sw = (w - 36 - 12) / 4;
         B(
             'fly-land',
@@ -259,18 +266,17 @@ export function pilotHUD(mobile, tint) {
         B('fly-slow', '−', bx, ty, 56, 36, tune(-0.25), 'Riduci il motore di un quarto');
         B('fly-fast', '+', bx + 60, ty, 56, 36, tune(0.25), 'Aumenta il motore di un quarto');
         B('fly-boost', 'AFTERBURNER', bx, ry, 116, 44, () => {}, 'Tieni premuto per l’afterburner', {
-            active: state.boostHeld != null || F.boost,
-            small: false
+            active: state.boostHeld != null || F.boost
         });
         B('fly-brake', 'BRAKE', bx, sy, 116, 36, () => {}, 'Tieni premuto per frenare fino al volo stazionario', {
             active: state.brakeHeld != null
         });
-        renderer.rect(bx, ty - 12, 116, 5, color(T.ink, 0.25));
-        renderer.rect(bx, ty - 12, 116 * F.throttle, 5, F.boost ? C.amber : C.lime);
+        renderer.rect(bx, ty - 12, 116, 5, color(theme.ink, 0.25));
+        renderer.rect(bx, ty - 12, 116 * F.throttle, 5, F.boost ? palette.amber : palette.lime);
     }
     const z = stickZone();
     if (z) {
-        renderer.roundRect(z.x - z.r, z.y - z.r, 2 * z.r, 2 * z.r, z.r, color(T.bg, 0.55), color(T.line, 1));
+        renderer.roundRect(z.x - z.r, z.y - z.r, 2 * z.r, 2 * z.r, z.r, color(theme.bg, 0.55), color(theme.line, 1));
         const v = input.stick?.v || [0, 0];
         renderer.roundRect(
             z.x + v[0] * z.r * 0.6 - 24,
@@ -278,8 +284,8 @@ export function pilotHUD(mobile, tint) {
             48,
             48,
             24,
-            input.stick ? C.cyan : color(T.raised, 0.95),
-            color(T.line, 1)
+            input.stick ? palette.cyan : color(theme.raised, 0.95),
+            color(theme.line, 1)
         );
     }
 }

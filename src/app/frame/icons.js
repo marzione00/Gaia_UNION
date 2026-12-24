@@ -1,6 +1,6 @@
 /** Icons and small drawings made of lines: dashboard, plates of the living things, stamps. */
 import { color } from '../../renderer.js';
-import { C, caseLabel, T } from '../../ui/toolkit.js';
+import { palette, caseLabel, theme } from '../../ui/toolkit.js';
 import { renderer, ui } from '../core/context.js';
 
 /** A living thing drawn as on a plate of a naturalist (1.94.0): a plant, an animal or a fungus in its colour. */
@@ -42,9 +42,9 @@ export function lifeGlyph(kind, cx, cy, c) {
 
 /** A stamp of the notebook: a double ring with its mark, coloured when the goal is reached, faint before. */
 export function stamp(cx, cy, r, mark, c, done, share = 0) {
-    const ink = done ? c : color(T.line, 1),
+    const ink = done ? c : color(theme.line, 1),
         clear = color('#000000', 0);
-    if (done) renderer.roundRect(cx - r, cy - r, 2 * r, 2 * r, r, color(T.bg, 0.9), c);
+    if (done) renderer.roundRect(cx - r, cy - r, 2 * r, 2 * r, r, color(theme.bg, 0.9), c);
     renderer.roundRect(cx - r, cy - r, 2 * r, 2 * r, r, clear, ink);
     renderer.roundRect(cx - r + 4, cy - r + 4, 2 * r - 8, 2 * r - 8, r - 4, clear, ink);
     // Before the goal, a short arc on the outer ring shows how far the way has gone.
@@ -56,7 +56,7 @@ export function stamp(cx, cy, r, mark, c, done, share = 0) {
         }
         renderer.polyline(p, c, 2.4);
     }
-    ui.text(mark, cx, cy - (r > 28 ? 11 : 8), r > 28 ? 'sub' : 'mini', done ? c : C.dim, { align: 'center' });
+    ui.text(mark, cx, cy - (r > 28 ? 11 : 8), r > 28 ? 'sub' : 'mini', done ? c : palette.dim, { align: 'center' });
 }
 
 /** Icons of the dashboard of the explorer (1.93.0), drawn with lines and shapes in a box of about 18 pixels
@@ -195,13 +195,13 @@ export function dockButton(
     bw,
     bh,
     action,
-    { tint = C.pale, active = false, disabled = false, hint = '' } = {}
+    { tint = palette.pale, active = false, disabled = false, hint = '' } = {}
 ) {
     const key = ui.keyOf?.(id) || '';
-    ui.button(id, '', x, y, bw, bh, action, { active, disabled, small: true, key: '' });
+    ui.button(id, '', x, y, bw, bh, action, { active, disabled, key: '' });
     Object.assign(ui.buttons.at(-1), { label: hint || caseLabel(label), key });
-    const ink = active ? color(T.ink) : disabled ? C.dim : C.pale,
-        ic = active ? color(T.ink) : disabled ? C.dim : tint,
+    const ink = active ? color(theme.ink) : disabled ? palette.dim : palette.pale,
+        ic = active ? color(theme.ink) : disabled ? palette.dim : tint,
         word = caseLabel(label),
         tw = renderer.textWidth(word, 'micro');
     // The key of the keyboard (1.104.0) takes the place of the icon when the word still fits beside it.

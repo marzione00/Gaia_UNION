@@ -1,7 +1,7 @@
 /** «Riprendi»: the last activity, kept in the diary and opened again where it was left. */
 import { splitKey } from '../../moduli/vista.js';
 import { color } from '../../renderer.js';
-import { C, T } from '../../ui/toolkit.js';
+import { palette, theme } from '../../ui/toolkit.js';
 import { book, education, frontiera, moduleShelf, renderer, siteSearch, ui } from '../core/context.js';
 import { labNames } from '../core/names.js';
 import { state, store } from '../core/state.js';
@@ -64,11 +64,10 @@ export function resumeButton(x0, x1) {
     const bw = Math.min(room, 330),
         bx = x1 - bw,
         p = resumeProgress(L);
-    ui.button('resume', '▸ RIPRENDI · ' + L.t, bx, 23, bw, 36, resumeLast);
-    ui.buttons.at(-1).label = resumeText(L);
+    ui.button('resume', '▸ RIPRENDI · ' + L.t, bx, 23, bw, 36, resumeLast, { aria: resumeText(L) });
     if (p !== null) {
-        renderer.rect(bx + 12, 54, bw - 24, 2, color(T.line, 1));
-        if (p > 0) renderer.rect(bx + 12, 54, (bw - 24) * p, 2, C.lime);
+        renderer.rect(bx + 12, 54, bw - 24, 2, color(theme.line, 1));
+        if (p > 0) renderer.rect(bx + 12, 54, (bw - 24) * p, 2, palette.lime);
     }
 }
 

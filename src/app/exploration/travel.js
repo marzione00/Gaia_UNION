@@ -1,6 +1,6 @@
 /** The quick travel to a known place. */
 import { color } from '../../renderer.js';
-import { T } from '../../ui/toolkit.js';
+import { theme } from '../../ui/toolkit.js';
 import { toggleRover, travelTo } from '../../worlds/explorer.js';
 import { renderer, world } from '../core/context.js';
 import { say } from '../core/messages.js';
@@ -54,5 +54,5 @@ export function fadeUI() {
         state.fade = null;
         return;
     }
-    renderer.rect(0, 0, renderer.w, renderer.h, color(T.bg, Math.min(1, 1 - Math.abs(u * 2 - 1))));
+    renderer.rect(0, 0, renderer.w, renderer.h, color(theme.bg, Math.min(1, 1 - Math.abs(u * 2 - 1))));
 }

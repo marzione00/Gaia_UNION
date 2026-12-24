@@ -5,7 +5,7 @@ import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { GPU, color, transform } from '../src/renderer.js';
 import { vsMesh, fsMesh } from '../src/scene/shaders.js';
-import { UI, C } from '../src/ui/toolkit.js';
+import { UI, palette } from '../src/ui/toolkit.js';
 import { MissionUI } from '../src/education/mission-ui.js';
 import { fresh } from '../src/store.js';
 import {
@@ -78,7 +78,7 @@ for (const cfg of configs) {
     R.deleteMesh = id => R.meshes.delete(id);
     R.drawMesh = (id, vp, model, options) =>
         R.calls.push({ id, vp: [...vp], model: [...model], options, viewport: [...R.viewport] });
-    R.text = (text, x, y, style = 'body', c = C.pale, options = {}) => {
+    R.text = (text, x, y, style = 'body', c = palette.pale, options = {}) => {
         R.texts.push({ text, x, y, style, width: R.textWidth(text, style) });
         GPU.prototype.text.call(R, text, x, y, style, c, options);
     };
@@ -110,7 +110,7 @@ for (const cfg of configs) {
     }
     E.draw3D(S);
     const commonText = app.slice(app.indexOf('function common() {'), app.indexOf('function galaxyUI() {'));
-    vm.runInNewContext('(' + commonText + ')', { R, U, S, nav, C, color })(); // Actual unchanged common UI function.
+    vm.runInNewContext('(' + commonText + ')', { R, U, S, nav, C: palette, color })(); // Actual unchanged common UI function.
     E.drawUI(U, S);
     const buttons = U.buttons.map(({ id, label, x, y, w, h, disabled }) => ({ id, label, x, y, w, h, disabled }));
     for (const b of buttons)

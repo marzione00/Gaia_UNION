@@ -5,7 +5,7 @@ import { exercises } from '../../craft/esercizi.js';
 import { rapporto } from '../../craft/swarm.js';
 import { fittedRows } from '../../education/course-ui.js';
 import { clamp, color } from '../../renderer.js';
-import { C, DISCIPLINE, T } from '../../ui/toolkit.js';
+import { palette, DISCIPLINE, theme } from '../../ui/toolkit.js';
 import { scaledText } from '../text.js';
 
 export const studyMethods = {
@@ -83,7 +83,7 @@ export const studyMethods = {
         }
         // On very short sheets the worked solution takes the place of the question once it is answered.
         if (!answered || r.h >= 560 * scale) {
-            para(e.prompt, 'mini', C.pale, 20);
+            para(e.prompt, 'mini', palette.pale, 20);
             y += 8;
         }
         // Once answered, on short sheets the worked solution takes the place of the options.
@@ -122,11 +122,11 @@ export const studyMethods = {
                     ? `Esatto: ${e.options[e.correct]}.`
                     : `Hai scelto ${e.options[pick]}; la risposta corretta è ${e.options[e.correct]}.`,
                 'mini',
-                pick === e.correct ? C.lime : C.amber,
+                pick === e.correct ? palette.lime : palette.amber,
                 20
             );
             y += 4;
-            for (const st of e.steps) if (!para(st, 'micro', C.muted, 18)) break;
+            for (const st of e.steps) if (!para(st, 'micro', palette.muted, 18)) break;
         }
         const bw = Math.min(64, (r.w - 18) / 5),
             mw = (r.w - 2 * bw - 18) / 2,
@@ -214,7 +214,7 @@ export const studyMethods = {
         para(
             `Previsione statistica della prossima incursione, attesa fra circa ${rp.next} s. Vale per molte incursioni insieme: una sola può smentirla.`,
             'mini',
-            C.muted,
+            palette.muted,
             20
         );
         y += 8;
@@ -236,7 +236,7 @@ export const studyMethods = {
             y += 22 * scale;
             for (const row of rp.rows) {
                 x = r.x;
-                R.rect(r.x, y - 5, r.w, 1, color(T.line, 0.7));
+                R.rect(r.x, y - 5, r.w, 1, color(theme.line, 0.7));
                 for (const [v, w] of [
                     [row.arm, 0.12],
                     [row.system, 0.25],
@@ -246,21 +246,21 @@ export const studyMethods = {
                     [row.repel, 0.1],
                     [row.key, 0.22]
                 ]) {
-                    this.text(v, x, y + 2, r.w * w - 8, 'mini', C.pale);
+                    this.text(v, x, y + 2, r.w * w - 8, 'mini', palette.pale);
                     x += r.w * w;
                 }
                 y += 28 * scale;
             }
         } else
             for (const row of rp.rows) {
-                this.text(`${row.arm} · ${row.system}`, r.x, y, r.w, 'mini', C.pale);
+                this.text(`${row.arm} · ${row.system}`, r.x, y, r.w, 'mini', palette.pale);
                 this.text(
                     `${r.w < 400 ? '' : 'probabilità '}${row.p} · ${row.wave} droni · respinta ${row.repel}`,
                     r.x,
                     y + 19 * scale,
                     r.w,
                     'micro',
-                    C.muted
+                    palette.muted
                 );
                 this.text(
                     row.key + (row.freed ? ` · libera ${row.freed} droni` : ''),
@@ -268,7 +268,7 @@ export const studyMethods = {
                     y + 35 * scale,
                     r.w,
                     'micro',
-                    C.muted
+                    palette.muted
                 );
                 y += 54 * scale;
             }
@@ -286,7 +286,7 @@ export const studyMethods = {
         const bw = (r.w - 18) / 4;
         rp.learning.forEach((a, i) => {
             const x = r.x + i * (bw + 6);
-            R.roundRect(x, y, bw, 8, 3, color(T.raised, 0.95));
+            R.roundRect(x, y, bw, 8, 3, color(theme.raised, 0.95));
             R.roundRect(x, y, Math.max(3, bw * a.share), 8, 3, DISCIPLINE[i]);
             this.text(
                 `${wide ? a.arm : a.arm.slice(0, 3)} ${Math.round(a.share * 100)} %`,
@@ -294,11 +294,11 @@ export const studyMethods = {
                 y + 13,
                 bw,
                 'micro',
-                C.muted
+                palette.muted
             );
         });
         y += 44 * scale;
-        if (!para(rp.score, 'mini', C.pale, 20) || !para(rp.keys, 'mini', C.pale, 20)) return;
+        if (!para(rp.score, 'mini', palette.pale, 20) || !para(rp.keys, 'mini', palette.pale, 20)) return;
         y += 8;
         if (rp.recent.length && y + 40 < end) {
             this.text('ULTIME INCURSIONI: PREVISIONE ED ESITO', r.x, y, r.w, 'micro', cyan);
@@ -308,12 +308,12 @@ export const studyMethods = {
                     b = `respinta prevista ${x.predicted} · esito: ${x.outcome}${x.freed ? ` · ${x.freed} liberati` : ''}`;
                 if (wide) {
                     if (y + 18 > end) break;
-                    this.text(`${a} · ${b}`, r.x, y, r.w, 'micro', C.muted);
+                    this.text(`${a} · ${b}`, r.x, y, r.w, 'micro', palette.muted);
                     y += 18 * scale;
                 } else {
                     if (y + 34 > end) break;
-                    this.text(a, r.x, y, r.w, 'micro', C.pale);
-                    this.text(b, r.x, y + 16 * scale, r.w, 'micro', C.muted);
+                    this.text(a, r.x, y, r.w, 'micro', palette.pale);
+                    this.text(b, r.x, y + 16 * scale, r.w, 'micro', palette.muted);
                     y += 36 * scale;
                 }
             }

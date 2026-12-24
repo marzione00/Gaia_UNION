@@ -1,7 +1,7 @@
 /** The exploration ship and its instruments. */
 import { explorerMode, INSTRUMENTS, obtainedBy, onBoard, sectionsLeft } from '../../navigation/instruments.js';
 import { clamp } from '../../renderer.js';
-import { C } from '../../ui/toolkit.js';
+import { palette } from '../../ui/toolkit.js';
 import { book, instrumentSections, renderer, ui } from '../core/context.js';
 import { capital } from '../core/numbers.js';
 import { state, store } from '../core/state.js';
@@ -63,11 +63,13 @@ export function shipUI() {
             store.data.preferences.explorer = !explorer;
             store.save();
         },
-        { active: explorer, small: mobile }
+        {
+            active: explorer,
+            aria: explorer
+                ? 'Modalità esploratore attiva: i dati fisici compaiono con gli strumenti. Premi per mostrarli tutti.'
+                : 'Modalità esploratore disattivata: i dati fisici sono tutti visibili. Premi per farli comparire con gli strumenti.'
+        }
     );
-    ui.buttons.at(-1).label = explorer
-        ? 'Modalità esploratore attiva: i dati fisici compaiono con gli strumenti. Premi per mostrarli tutti.'
-        : 'Modalità esploratore disattivata: i dati fisici sono tutti visibili. Premi per farli comparire con gli strumenti.';
     if (!mobile)
         wrapClipText(
             explorer
@@ -77,7 +79,7 @@ export function shipUI() {
             top + 9,
             ww - 340,
             'micro',
-            C.muted,
+            palette.muted,
             2
         );
     const y0 = top + 54,
@@ -92,8 +94,8 @@ export function shipUI() {
             cy = y0 + Math.floor(k / cols) * (ch + 12),
             st = instrumentStatus(ins, mobile),
             unit = moduleById(ins.unit);
-        ui.panel(cx, cy, cw, ch, st.on ? C.lime : C.cyan, 0.9);
-        ui.text(capital(ins.name), cx + 16, cy + 14, 'sub', st.on ? C.pale : C.muted);
+        ui.panel(cx, cy, cw, ch, st.on ? palette.lime : palette.cyan, 0.9);
+        ui.text(capital(ins.name), cx + 16, cy + 14, 'sub', st.on ? palette.pale : palette.muted);
         // Short phones keep one line of description, so the status always fits in the card.
         const descLines = mobile ? (ch >= 160 ? 4 : 1) : 2,
             y =
@@ -106,7 +108,7 @@ export function shipUI() {
                         cy + 46,
                         cw - 32,
                         'micro',
-                        C.muted,
+                        palette.muted,
                         descLines
                     );
         // On phones the study button sits in the bottom right corner, beside the status, clear of the name.
@@ -118,7 +120,7 @@ export function shipUI() {
             y + 4,
             cw - 32 - side,
             'micro',
-            st.on ? C.lime : C.pale,
+            st.on ? palette.lime : palette.pale,
             Math.max(1, Math.floor((cy + ch - y - 8) / 18))
         );
         if (study) {
@@ -137,9 +139,8 @@ export function shipUI() {
                 mobile ? 100 : 180,
                 32,
                 () => (book?.has(ins.unit) ? openChapter(ins.unit) : openCourse(ins.unit)),
-                { small: true }
+                { aria: 'Studia ' + unit.title + ' per ottenere ' + ins.the }
             );
-            ui.buttons.at(-1).label = 'Studia ' + unit.title + ' per ottenere ' + ins.the;
         }
     });
     const bw = mobile ? (w - 48) / 2 : 220;
@@ -154,7 +155,7 @@ export function shipUI() {
             () => {
                 state.shipPage = page - 1;
             },
-            { disabled: page === 0, small: true }
+            { disabled: page === 0 }
         );
         ui.button(
             'ship-next',
@@ -166,19 +167,12 @@ export function shipUI() {
             () => {
                 state.shipPage = page + 1;
             },
-            { disabled: page === pages - 1, small: true }
+            { disabled: page === pages - 1 }
         );
     }
     const nb = mobile ? (w - 60) / 3 : 220;
-    ui.button(
-        'ship-orbit',
-        mobile ? 'PIANETA' : 'TORNA AL PIANETA',
-        mobile ? 18 : 35,
-        h - 88,
-        nb,
-        39,
-        () => route('orbit'),
-        { small: mobile }
+    ui.button('ship-orbit', mobile ? 'PIANETA' : 'TORNA AL PIANETA', mobile ? 18 : 35, h - 88, nb, 39, () =>
+        route('orbit')
     );
     ui.button(
         'ship-journal',
@@ -191,8 +185,7 @@ export function shipUI() {
             state.journalTab = 'explore';
             state.scroll = 0;
             route('journal');
-        },
-        { small: mobile }
+        }
     );
     ui.button(
         'ship-gaia',
@@ -202,9 +195,8 @@ export function shipUI() {
         nb,
         39,
         () => route('gaia'),
-        { small: mobile }
+        { aria: 'Apri il Nucleo di Gaia: la diagnosi di Lovelock dei pianeti misurati' }
     );
-    ui.buttons.at(-1).label = 'Apri il Nucleo di Gaia: la diagnosi di Lovelock dei pianeti misurati';
 }
 
 export function shipText() {

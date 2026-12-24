@@ -1,8 +1,8 @@
 /** Text fitted to a width on the canvas. */
-import { C } from '../../ui/toolkit.js';
+import { palette } from '../../ui/toolkit.js';
 import { renderer, ui } from './context.js';
 
-export function wrapClipText(s, x, y, w, style = 'body', c = C.muted, max = 3) {
+export function wrapClipText(s, x, y, w, style = 'body', c = palette.muted, max = 3) {
     return ui.wrap(s, x, y, w, c, style === 'body' ? 25 : 19, max, style);
 }
 
