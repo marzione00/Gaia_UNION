@@ -123,7 +123,7 @@ test('fabbrica: prima i modelli semplificati, una richiesta per modello, consegn
 test('worker: costruisce il modello e trasferisce i buffer', async () => {
     const sent = [];
     globalThis.self = { postMessage: (data, transfer) => sent.push({ data, transfer }) };
-    await import('../../src/craft/worker.js');
+    await import('../../src/craft/craft-worker.js');
     const e = CATALOG.find(x => x.type === 'porta');
     self.onmessage({ data: { key: 'k', id: e.id, detail: LOW_DETAIL } });
     const { data, transfer } = sent[0];

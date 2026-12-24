@@ -1,6 +1,6 @@
 /** Costruisce in dist/ il sito da pubblicare (npm run build), senza scaricare niente:
  *
- * 1. copia le pagine, i contenuti, le immagini, i documenti e le licenze;
+ * 1. copia le pagine, i fogli di stile, i contenuti, le immagini, i documenti e le licenze;
  * 2. scrive l'edizione inglese in dist/en (scripts/lingua/costruisci.mjs);
  * 3. unisce i moduli delle due edizioni in pochi file (scripts/pubblica/pacchetti.mjs) e dice alle pagine quali
  *    caricare per primi. */
@@ -38,10 +38,13 @@ const PAGINE = {
 /** Annuncia alla pagina i file che caricherà, così il browser li chiede tutti insieme. */
 function annuncia(pagina, moduli) {
     const annunci = moduli.map(f => `<link rel="modulepreload" href="src/${f}">`).join('');
-    fs.writeFileSync(pagina, fs.readFileSync(pagina, 'utf8').replace('</head>', () => annunci + '</head>'));
+    fs.writeFileSync(
+        pagina,
+        fs.readFileSync(pagina, 'utf8').replace('</head>', () => annunci + '</head>')
+    );
 }
 
-/** Pubblica il codice di un'edizione: i pacchetti dei moduli, i fogli di stile, gli annunci nelle pagine. */
+/** Pubblica il codice di un'edizione: i pacchetti dei moduli e, nelle pagine, l'annuncio di quelli da caricare. */
 async function pubblicaCodice(sorgenti, edizione) {
     const subito = await impacchetta(sorgenti, path.join(edizione, 'src'));
     for (const [pagina, ingressi] of Object.entries(PAGINE))
@@ -50,26 +53,23 @@ async function pubblicaCodice(sorgenti, edizione) {
 
 fs.rmSync(dist, { recursive: true, force: true });
 for (const voce of DA_COPIARE) fs.cpSync(path.join(radice, voce), path.join(dist, voce), { recursive: true });
-fs.cpSync(path.join(radice, 'src'), path.join(dist, 'src'), {
-    recursive: true,
-    filter: file => fs.statSync(file).isDirectory() || file.endsWith('.css')
-});
+for (const foglio of fs.readdirSync(path.join(radice, 'src'), { recursive: true }).filter(f => f.endsWith('.css')))
+    fs.cpSync(path.join(radice, 'src', foglio), path.join(dist, 'src', foglio));
 
 const inglese = path.join(dist, 'en'),
     { mancano } = costruisci(dist);
 if (mancano.length)
     throw Error('Testi del codice senza traduzione inglese:\n' + mancano.map(([f, t]) => `  ${f}: «${t}»`).join('\n'));
 
-const sorgentiInglesi = fs.mkdtempSync(path.join(radice, '.costruzione-'));
+// Il codice tradotto passa da una cartella provvisoria: in dist/en/src resta soltanto ciò che si pubblica.
+const tradotti = fs.mkdtempSync(path.join(radice, '.costruzione-'));
 try {
-    // Il codice tradotto passa da una cartella provvisoria: in dist/en/src resta soltanto ciò che si pubblica.
-    fs.cpSync(path.join(inglese, 'src'), path.join(sorgentiInglesi, 'src'), { recursive: true });
-    for (const f of fs.readdirSync(path.join(inglese, 'src'), { recursive: true }))
-        if (f.endsWith('.js')) fs.rmSync(path.join(inglese, 'src', f));
+    fs.renameSync(path.join(inglese, 'src'), path.join(tradotti, 'src'));
+    fs.cpSync(path.join(dist, 'src'), path.join(inglese, 'src'), { recursive: true });
     await pubblicaCodice(radice, dist);
-    await pubblicaCodice(sorgentiInglesi, inglese);
+    await pubblicaCodice(tradotti, inglese);
 } finally {
-    fs.rmSync(sorgentiInglesi, { recursive: true, force: true });
+    fs.rmSync(tradotti, { recursive: true, force: true });
 }
 
 fs.writeFileSync(path.join(dist, '.nojekyll'), '');

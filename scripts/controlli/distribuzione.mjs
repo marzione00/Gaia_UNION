@@ -7,7 +7,13 @@ import { avvia } from '../serve.mjs';
 import { ESSENZIALI } from './sito-pubblicato.mjs';
 
 const dist = path.resolve(import.meta.dirname, '../../dist'),
-    TIPI = { '.js': /^text\/javascript\b/, '.json': /^application\/json\b/, '.html': /^text\/html\b/, '.css': /^text\/css\b/ },
+    TIPI = {
+        '.js': /^text\/javascript\b/,
+        '.json': /^application\/json\b/,
+        '.html': /^text\/html\b/,
+        '.css': /^text\/css\b/,
+        '.md': /^text\/markdown\b/
+    },
     /** Le immagini e i PDF sono migliaia: della loro presenza si occupa npm run check, qui se ne prova una parte. */
     UNO_OGNI = 40;
 

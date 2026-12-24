@@ -14,9 +14,9 @@ export const INGRESSI = [
     'src/app.js',
     'src/avvio.js',
     'src/licenza.js',
-    'src/leggera/pagina.js',
-    'src/scene/worker.js',
-    'src/craft/worker.js',
+    'src/leggera.js',
+    'src/scene/star-worker.js',
+    'src/craft/craft-worker.js',
     'src/worlds/zone-worker.js'
 ];
 

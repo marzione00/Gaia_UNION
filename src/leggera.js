@@ -1,14 +1,14 @@
 // La versione leggera di GAIA (2.7.0): le unità, i moduli, i capitoli, le prove, il ripasso e la pagina del docente in
 // HTML, per chi manca di WebGL 2, ha una connessione lenta oppure usa un lettore di schermo. Il diario è lo stesso
 // del sito 3D, quindi letture, prove e padronanza dei concetti si ritrovano da entrambe le parti.
-import '../compat.js';
-import { escapeHtml as e } from '../book/markdown.js';
-import { leggiIndirizzo } from '../frontiera/ammasso.js';
-import { cambiaLingua } from '../lingua.js';
-import { html } from '../ui/html.js';
-import { json, main, mostra, sito } from './fogli.js';
-import { apriCapitolo, apriFrontiera, apriModuli } from './letture.js';
-import { docente, prova, ripasso, unita } from './prove.js';
+import './compat.js';
+import { escapeHtml as e } from './book/markdown.js';
+import { leggiIndirizzo } from './frontiera/ammasso.js';
+import { cambiaLingua } from './lingua.js';
+import { html } from './ui/html.js';
+import { json, main, mostra, sito } from './leggera/fogli.js';
+import { apriCapitolo, apriFrontiera, apriModuli } from './leggera/letture.js';
+import { docente, prova, ripasso, unita } from './leggera/prove.js';
 
 let giro = 0;
 

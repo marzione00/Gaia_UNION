@@ -1,5 +1,5 @@
 /** Builds the craft models away from the drawing loop. In a browser the models are made by a module worker
- * (src/craft/worker.js) and arrive with their buffers transferred, two jobs at a time so that a new request
+ * (src/craft/craft-worker.js) and arrive with their buffers transferred, two jobs at a time so that a new request
  * never waits behind a long queue. Without workers (Node tests, a browser that refuses module workers, or
  * after a worker error) one job is built on the main thread at each call of `pump()`, that is once per frame.
  * Jobs for the low level of detail go before the full models. */
@@ -34,7 +34,7 @@ export class CraftFactory {
     }
     start() {
         try {
-            const w = new Worker(new URL('./worker.js', import.meta.url), { type: 'module' });
+            const w = new Worker(new URL('./craft-worker.js', import.meta.url), { type: 'module' });
             w.onmessage = ({ data }) => this.receive(data);
             w.onerror = e => {
                 e.preventDefault?.();

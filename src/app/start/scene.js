@@ -10,7 +10,7 @@ const STARS_TIMEOUT = 45000;
 
 /** The stars are generated in a worker, so the bar of the start-up keeps moving. */
 async function generateStars() {
-    const worker = new Worker(new URL('../../scene/worker.js', import.meta.url), { type: 'module' });
+    const worker = new Worker(new URL('../../scene/star-worker.js', import.meta.url), { type: 'module' });
     try {
         return await new Promise((resolve, reject) => {
             const timer = setTimeout(() => reject(Error('Generazione delle stelle non completata')), STARS_TIMEOUT);

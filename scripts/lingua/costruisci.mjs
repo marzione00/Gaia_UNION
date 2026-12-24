@@ -10,6 +10,8 @@ import { radice, sorgenti, dizionario, mostrabile, DUE_LINGUE } from './estrai.m
 import { traduciContenuti } from './contenuti.mjs';
 const leggi = p => fs.readFileSync(path.join(radice, p), 'utf8');
 export const SENZA_DIZIONARIO = new Set(['src/lingua.js']);
+/** Tabelle di caratteri: qui «“» e «”» sono voci da cercare, e le virgolette basse restano dove sono. */
+const TABELLE = new Set(['src/quiz/metriche.js']);
 /** Il codice inglese di un sorgente. `segnala(chiave)` riceve i testi da mostrare che il dizionario non conosce. */
 export function codiceInglese(file, segnala = () => {}, conta = null) {
     let s = leggi(file);
@@ -40,7 +42,7 @@ export function codiceInglese(file, segnala = () => {}, conta = null) {
         if ('!' + t in d && !confronto) return d['!' + t];
         if (t in d && (parola || mostrabile(t))) return d[t] === null ? null : d[t];
         if (mostrabile(t) || parola) segnala(t);
-        return /[«»]/.test(t) && !/[A-Za-zÀ-ÿ]/.test(t) ? virgolette(t) : null;
+        return /[«»]/.test(t) && !/[A-Za-zÀ-ÿ]/.test(t) && !TABELLE.has(file) ? virgolette(t) : null;
     });
 }
 export function paginaInglese(nome) {
@@ -70,14 +72,7 @@ export function costruisci(dest) {
     REGOLE.forEach((r, i) => {
         if (conta[i] < r.almeno) throw Error(`Regola ${r.cerca}: ${conta[i]} volte invece di almeno ${r.almeno}`);
     });
-    for (const f of [
-        'src/book/reader.css',
-        'src/leggera/leggera.css',
-        'src/ui/fogli.css',
-        'src/frontiera/frontiera.css',
-        ...DUE_LINGUE
-    ])
-        scrivi(f, leggi(f));
+    for (const f of DUE_LINGUE) scrivi(f, leggi(f));
     for (const f of ['index.html', 'leggera.html']) scrivi(f, paginaInglese(f));
     const contenuti = traduciContenuti(base);
     return { mancano, contenuti };

@@ -6,7 +6,7 @@
 
 ## Componenti
 
-`src/app.js` coordina stato, rotte e schermate. `src/routing.js` normalizza URL e collegamenti storici. `src/renderer.js` gestisce programmi GLSL, buffer e texture WebGL 2. `src/scene/world.js` contiene camera, scena e picking. `src/scene/worker.js` genera i dati stellari in un worker dedicato: non si crea un oggetto JavaScript per ogni stella.
+`src/app.js` coordina stato, rotte e schermate. `src/routing.js` normalizza URL e collegamenti storici. `src/renderer.js` gestisce programmi GLSL, buffer e texture WebGL 2. `src/scene/world.js` contiene camera, scena e picking. `src/scene/star-worker.js` genera i dati stellari in un worker dedicato: non si crea un oggetto JavaScript per ogni stella.
 
 `src/ui/toolkit.js` raccoglie pannelli, pulsanti, slider, grafici e cache LRU dei documenti. La cache elimina le texture non più necessarie; le mesh sostituite rilasciano i buffer. Lo stesso file definisce il tema dell’interfaccia (dalla 1.13.0): colori di superficie e d’accento in `T` e `C`, un colore per disciplina in `DISCIPLINE`, `caseLabel` per le etichette dei pulsanti in maiuscolo solo iniziale e `fmtNum` per i numeri con virgola decimale e potenze di dieci in apice. L’interfaccia è disegnata alla densità reale dello schermo (fino a 3×), mentre la scena 3D mantiene la risoluzione interna di prima. `src/models/` è indipendente dal renderer e testabile in Node. `src/store.js` valida importazioni e gestisce memoria locale con ripiego di sola sessione.
 

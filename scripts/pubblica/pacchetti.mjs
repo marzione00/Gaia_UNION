@@ -17,7 +17,10 @@ const lavoriNellaStessaCartella = {
             const testo = fs.readFileSync(file, 'utf8');
             if (!testo.includes('import.meta.url')) return null;
             return {
-                contents: testo.replace(/new URL\('[^']*?([\w-]+\.js)', import\.meta\.url\)/g, "new URL('./$1', import.meta.url)"),
+                contents: testo.replace(
+                    /new URL\('[^']*?([\w-]+\.js)', import\.meta\.url\)/g,
+                    "new URL('./$1', import.meta.url)"
+                ),
                 loader: 'js'
             };
         });
@@ -35,7 +38,7 @@ function caricatiSubito(uscite, ingresso) {
 /** Scrive in <destinazione> i pacchetti dei moduli di <cartella>/src. Restituisce, per ogni ingresso, i nomi dei file che
  * la pagina carica all'apertura. */
 export async function impacchetta(cartella, destinazione) {
-    const { metafile } = await build({
+    const { metafile, warnings } = await build({
         absWorkingDir: cartella,
         entryPoints: Object.fromEntries(INGRESSI.map(f => [path.basename(f, '.js'), f])),
         outdir: destinazione,
@@ -53,6 +56,7 @@ export async function impacchetta(cartella, destinazione) {
         logLevel: 'warning',
         plugins: [lavoriNellaStessaCartella]
     });
+    if (warnings.length) throw Error('esbuild segnala qualcosa nel codice da pubblicare: vedi sopra');
     const uscite = Object.fromEntries(Object.entries(metafile.outputs).filter(([f]) => f.endsWith('.js')));
     return Object.fromEntries(
         Object.entries(uscite)

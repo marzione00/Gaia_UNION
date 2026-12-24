@@ -31,7 +31,8 @@ export function controllaMissioni(radice) {
             const missione = validateMission(json(voce.path)),
                 { domain, reference } = missione.experiment;
             verifica(`${voce.id}: identità`, missione.id === voce.id && missione.unitId === voce.unitId);
-            for (const id of [voce.unitId, ...missione.prerequisites]) verifica(`${voce.id}: unità ${id}`, unita.has(id));
+            for (const id of [voce.unitId, ...missione.prerequisites])
+                verifica(`${voce.id}: unità ${id}`, unita.has(id));
             for (const { path: fonte } of missione.references)
                 verifica(
                     `${voce.id}: fonte ${fonte}`,
@@ -39,7 +40,12 @@ export function controllaMissioni(radice) {
                 );
             verifica(`${voce.id}: dominio del modello`, uguali(domain, DOMAIN));
             verifica(`${voce.id}: legge di riferimento`, uguali(reference, REFERENCE_SIGNAL));
-            const mancanti = new Set(testiMostrati(missione).join('').match(/[^]/g).filter(c => !Object.hasOwn(glyphs, c)));
+            const mancanti = new Set(
+                testiMostrati(missione)
+                    .join('')
+                    .match(/[^]/g)
+                    .filter(c => !Object.hasOwn(glyphs, c))
+            );
             verifica(`${voce.id}: caratteri assenti dall’atlante ${[...mancanti].join(' ')}`, !mancanti.size);
             verifica(
                 `${voce.id}: nessuna immagine`,

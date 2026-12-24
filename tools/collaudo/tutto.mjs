@@ -60,9 +60,17 @@ for (const nome of richiesti.length ? richiesti : Object.keys(COLLAUDI)) {
         falliti = righe.filter(r => r.startsWith('FAIL'));
     fs.writeFileSync(path.join(uscite, nome + '.txt'), resoconto);
     tuttiBene &&= codice === 0;
-    console.log(`${codice ? '✖' : '✔'} ${nome}: ${righe.filter(r => r.startsWith('PASS')).length} verifiche, ${minuti} min`);
+    console.log(
+        `${codice ? '✖' : '✔'} ${nome}: ${righe.filter(r => r.startsWith('PASS')).length} verifiche, ${minuti} min`
+    );
     falliti.forEach(r => console.log('    ' + r));
-    if (codice && !falliti.length) console.log(righe.slice(-8).map(r => '    ' + r).join('\n'));
+    if (codice && !falliti.length)
+        console.log(
+            righe
+                .slice(-8)
+                .map(r => '    ' + r)
+                .join('\n')
+        );
 }
 server.close();
 server.closeAllConnections();

@@ -72,8 +72,10 @@ export function componi(nodo) {
     if (!/\$[^$]+\$/.test(nodo.textContent)) return Promise.resolve();
     return (composizione = composizione
         .then(async () => {
+            const compositore = await loadMathJax();
+            // Mentre il compositore arrivava la pagina può essere cambiata: un nodo già tolto non ha più misure.
             if (!nodo.isConnected) return;
-            await (await loadMathJax()).typesetPromise([nodo]);
+            await compositore.typesetPromise([nodo]);
             formuleLarghe(nodo);
         })
         .catch(err => console.warn('GAIA leggera:', err.message)));

@@ -37,7 +37,7 @@ test('compat: i ripieghi per Safari 15.0-15.3 funzionano e vengono caricati per 
     }
     const ingresso = read('src/app.js');
     assert.ok(ingresso.indexOf("import './compat.js';") === ingresso.indexOf('import '), 'per primo');
-    for (const p of ['src/scene/worker.js', 'src/craft/worker.js', 'src/worlds/zone-worker.js']) {
+    for (const p of ['src/scene/star-worker.js', 'src/craft/craft-worker.js', 'src/worlds/zone-worker.js']) {
         const s = read(p);
         assert.ok(s.includes("import '../compat.js';"), p);
         assert.ok(s.indexOf("import '../compat.js';") === s.indexOf('import '), p + ': per primo');
