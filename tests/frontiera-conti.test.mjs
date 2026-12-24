@@ -1,17 +1,23 @@
-// I conti delle quattro stazioni campione (3.3.0), rifatti con i motori dei laboratori: ciò che una lezione afferma e ciò
+// I conti delle lezioni (3.3.0, algebra lineare 3.5.0), rifatti con i motori dei laboratori: ciò che una lezione afferma e ciò
 // che il laboratorio mostra devono coincidere.
 import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs';
-import { mat, autovalori2, cx } from '../src/frontiera/calcolo.js';
+import { mat, autovalori2, cx, elimina } from '../src/frontiera/calcolo.js';
 import { traccia, ALGORITMI } from '../src/frontiera/tracce.js';
 import { automa, accetta, leggi, determinizza, minimizza } from '../src/frontiera/automi.js';
 import { daLezione, ESEMPI } from '../src/frontiera/laboratori/automi.js';
 import { applica, bloch, daTesto, finale, probabilita, stati } from '../src/frontiera/circuiti.js';
 import { GIRI, ASSI, ampiezze, angoli, probabilitaLungo, proietta, ruota, vettore } from '../src/frontiera/bloch.js';
 import { CIRCUITI } from '../src/frontiera/laboratori/circuiti.js';
+import { esamina } from '../src/frontiera/laboratori/gauss.js';
+import { singolari, tipoForma } from '../src/frontiera/laboratori/trasformazioni.js';
+import { migliore, scarti } from '../src/frontiera/laboratori/minimi.js';
 const cartella = new URL('../content/frontiera/lezioni/', import.meta.url), lezioni = fs.readdirSync(cartella).filter(f => f.endsWith('.md')), testo = f => fs.readFileSync(new URL(f, cartella), 'utf8');
 const vicino = (a, b, nota = '', e = 1e-9) => assert.ok(Math.abs(a - b) <= e, `${nota}: ${a} e ${b}`), stato = (A, w) => leggi(A, w).passi.map(p => p.stati.join('+')).join(' '), A = x => automa(daLezione(x));
 const terzultimo = A({ alfabeto: '01', finali: ['q3'], delta: { q0: { 0: 'q0', 1: ['q0', 'q1'] }, q1: { 0: 'q2', 1: 'q2' }, q2: { 0: 'q3', 1: 'q3' }, q3: {} } });
 const parole = (alfabeto, n) => { let l = [''], tutte = ['']; for (let k = 0; k < n; k++) { l = l.flatMap(w => [...alfabeto].map(a => w + a)); tutte.push(...l); } return tutte; };
+
+const fine = M => elimina(M).M, ridotta = c => esamina(fine(c.matrice), c.termini !== false), ultima = M => fine(M).map(r => r.at(-1).p / r.at(-1).q);
+const lab = (f, id, quale = 0) => JSON.parse([...testo(f).matchAll(new RegExp(`^::: laboratorio ${id}\\n(\\{.*\\})$`, 'gm'))][quale][1]);
 
 test('ogni laboratorio di una lezione si apre con la sua configurazione', () => {
     let quanti = 0;
@@ -22,6 +28,9 @@ test('ogni laboratorio di una lezione si apre con la sua configurazione', () => 
         else if (id === 'automi') { const X = c.automa ? A(c.automa) : automa(ESEMPI[c.esempio]); assert.equal(leggi(X, c.parola).estraneo, null, f); assert.ok(X.finali.length, f); }
         else if (id === 'circuiti') { assert.ok(c.porte !== undefined || CIRCUITI[c.esempio]); finale(daTesto(c.qubit || 2, c.porte || '')); }
         else if (id === 'bloch') assert.ok(c.theta >= 0 && c.theta <= 180 && c.phi >= 0 && c.phi < 360, f);
+        else if (id === 'gauss') { assert.ok(c.matrice.every(r => r.length === c.matrice[0].length), f); assert.ok(ridotta(c).ridotta, f); }
+        else if (id === 'trasformazioni') { assert.ok(!c.vista || ['griglia', 'composizione', 'base', 'assi', 'forma'].includes(c.vista), f); assert.ok(c.matrice.flat().every(x => Math.abs(x) <= 5), f); if (c.vista === 'forma') assert.equal(c.matrice[0][1], c.matrice[1][0], f); }
+        else if (id === 'minimi') { if (c.vista === 'proiezione') assert.ok([...c.a, ...c.b].every(x => Math.abs(x) <= 6), f); else assert.ok(migliore(c.punti).retta, f); }
         else assert.fail(`${f}: laboratorio ${id}`);
     }
     assert.ok(quanti >= 20);
@@ -72,4 +81,23 @@ test('qubit: porte come rotazioni, proiezioni e circuiti delle quattro lezioni',
     for (const [n, p] of [[1, 0], [2, .25], [3, 27 / 64], [90, .973]]) vicino(Math.cos(Math.PI / 2 / n) ** (2 * n), p, 'catena', 5e-4);
     const m = [810, 801, 752].map(k => 2 * k / 1000 - 1), l = Math.hypot(...m), q = angoli(m.map(x => x / l)); vicino(l, 1.0004, '', 5e-5); vicino(q.t / g, 59.7, 'θ', .06); vicino(q.f / g, 44.2, 'φ', .06);
     vicino(1e-3 / Math.PI, 3.2e-4, 'cesio', 2e-6); vicino(1e-3 / Math.PI / 9192631770, 3.5e-14, '', 5e-16); assert.equal(cx.modulo({ re: 0, im: .8 }) ** 2 < .6401, true);
+});
+test('algebra lineare: i sistemi delle lezioni, risolti dal laboratorio', () => {
+    for (const [f, x] of [['sistemi-lineari-1.md', [2, 1]], ['sistemi-lineari-3.md', [3, 4, 2]], ['spazi-basi-e-dimensione-2.md', [8, 6, 1]], ['spazi-basi-e-dimensione-4.md', [2, -1, 2]]]) assert.deepEqual(ultima(lab(f, 'gauss').matrice), x, f);
+    const M = fine(lab('matrici-e-determinanti-3.md', 'gauss').matrice).map(r => r.slice(2).map(x => x.p / x.q)); assert.deepEqual(M, [[3, -1], [-5, 2]]);
+    const r = ridotta(lab('spazi-basi-e-dimensione-3.md', 'gauss')); assert.equal(r.rango, 2); assert.deepEqual(r.gradini.map(g => g.j), [0, 2]); assert.equal(ridotta(lab('sistemi-lineari-2.md', 'gauss')).libere, 2);
+});
+test('algebra lineare: determinanti, autovalori e valori singolari detti nelle lezioni', () => {
+    const di = (f, k = 0) => lab(f + '.md', 'trasformazioni', k).matrice, circa = (l, m, e = .006) => l.forEach((x, i) => vicino(x, m[i], '', e)), valori = M => autovalori2(M).valori.map(z => z.re);
+    assert.equal(mat.det(di('matrici-e-determinanti-4')), 11); assert.equal(mat.det([[4, 5], [1, 4]]), 11); assert.equal(mat.det(di('applicazioni-lineari-2')), 0);
+    circa(singolari(di('decomposizione-ai-valori-singolari-1')).sigma, [(1 + Math.sqrt(5)) / 2, (Math.sqrt(5) - 1) / 2], 1e-9); circa(singolari(di('decomposizione-ai-valori-singolari-2')).sigma, [3.81, 1.57]); const s = singolari(di('decomposizione-ai-valori-singolari-4')).sigma; circa(s, [5.05, .05]); vicino(s[0] / s[1], 102, '', .05);
+    circa(singolari([[3, 0], [4, 5]]).sigma, [3 * Math.sqrt(5), Math.sqrt(5)], 1e-9); circa(valori(di('teorema-spettrale-e-forme-quadratiche-2')), [6, 1], 1e-9); circa(valori(di('teorema-spettrale-e-forme-quadratiche-4')), [3, 1], 1e-9);
+    assert.deepEqual([[[1, 2], [2, 1]], [[1, 1], [1, 1]], [[2, 1], [1, 3]], [[-1, 2], [2, -5]], [[-1, 1], [1, -1]], [[0, 0], [0, 0]]].map(tipoForma), ['indefinita', 'semipositiva', 'positiva', 'negativa', 'seminegativa', 'nulla']);
+});
+test('algebra lineare: rette dei minimi quadrati e proiezioni', () => {
+    const quattro = lab('ortogonalita-e-minimi-quadrati-3.md', 'minimi').punti, m = migliore(quattro), S = l => scarti(quattro, l).reduce((t, x) => t + x * x, 0); vicino(m.retta[0], 0); vicino(m.retta[1], 1.1); vicino(S(m.retta), 2.7); vicino(S([-1 / 3, 4 / 3]), 3.22, '', .005); vicino(S([0, 1]), 3); vicino(S([2.75, 0]), 8.75);
+    const e = migliore(lab('ortogonalita-e-minimi-quadrati-4.md', 'minimi').punti).retta; vicino(e[0], 2.6); vicino(e[1], .2); const t = migliore([[0, 2], [10, 12], [20, 21], [30, 33], [40, 42]]).retta; vicino(t[0], 1.8); vicino(t[1], 1.01);
+    for (const [f, x] of [['ortogonalita-e-minimi-quadrati-1.md', 1], ['ortogonalita-e-minimi-quadrati-2.md', .84], ['decomposizione-ai-valori-singolari-3.md', 1]]) { const { a, b } = lab(f, 'minimi'); vicino((a[0] * b[0] + a[1] * b[1]) / (a[0] ** 2 + a[1] ** 2), x, f); }
+    // La somma degli scarti e quella pesata con x si annullano insieme.
+    const r = scarti(quattro, m.retta); vicino(r.reduce((a, x) => a + x, 0), 0); vicino(r.reduce((a, x, i) => a + x * quattro[i][0], 0), 0);
 });

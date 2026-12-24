@@ -1,3 +1,30 @@
+# Collaudo GAIA 3.5.0, algebra lineare
+
+Eseguito il 24 dicembre 2026 sul ramo `feat/3.5.0-algebra-lineare`, costruito sopra la 3.4.0 (pull request #139), con Node.js 22.
+
+| Controllo | Comando | Risultato |
+|---|---|---:|
+| Test Node | `node --test tests/*.test.mjs` | 1065 / 1065 |
+| Programmi delle lezioni eseguiti, uscite confrontate | `node --test tests/frontiera-codice.test.mjs` | 3 / 3 |
+| Numeri delle lezioni rifatti con i motori, configurazioni dei laboratori | `node --test tests/frontiera-conti.test.mjs` | 9 / 9 |
+| Motori dei laboratori, con eliminazione di Gauss e valori singolari | `node --test tests/frontiera-motori.test.mjs` | 9 / 9 |
+| Formato delle 48 lezioni nelle due lingue, rimandi, tabelle | `node --test tests/frontiera-lezioni.test.mjs` | 7 / 7 |
+| Frontiera in Chromium, nelle due lingue: nove laboratori, 48 lezioni sul telefono con tutto aperto, ammasso e mappe, sito 3D | `python3 tools/qa_frontiera_browser.py` | 581 controlli |
+| Riferimenti e risorse | `node scripts/check.mjs` | 5204 / 5204 |
+| Distribuzione `dist/` servita via HTTP | `node scripts/http_smoke.mjs` | 377 controlli |
+| Flussi applicativi | `node tools/qa_application_curriculum.mjs` | 283 controlli |
+| Traduzione inglese | `node scripts/lingua/stato.mjs` | 4.085.672 parole, 0 da tradurre |
+| Edizione inglese in Chromium | `python3 tools/qa_inglese_browser.py` | 48 controlli |
+| Atlante in Chromium con WebGL 2 | `python3 tools/qa_atlas_browser.py --root dist` | 23 controlli |
+| Avvio e ingresso in Chromium | `python3 tools/qa_ingresso_browser.py` | 55 controlli |
+| Console in Chromium | `python3 tools/qa_console_browser.py` | 123 controlli |
+| Versione leggera in Chromium | `python3 tools/qa_leggera_browser.py` | 84 controlli |
+| Coerenza del sito in Chromium | `python3 tools/qa_coerenza_browser.py` | 45 controlli |
+
+Prima di entrare nelle lezioni i numeri di esempi, esercizi e domande sono stati rifatti con un sistema di calcolo simbolico
+(218 verifiche), e le 96 domande sono state risolte una seconda volta da un elenco privo delle risposte: tutte coincidono. Restano da
+fare una rilettura umana delle lezioni e una prova su telefoni veri.
+
 # Collaudo GAIA 3.4.0, l'ammasso
 
 Eseguito il 24 dicembre 2026 sul ramo `feat/3.4.0-ammasso`, costruito sopra la 3.3.0 (pull request #138), con Node.js 22.

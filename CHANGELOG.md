@@ -1,3 +1,13 @@
+# 3.5.0: algebra lineare
+
+- Il settore «Algebra lineare» di Numerantia è completo: alle lezioni su autovalori e diagonalizzazione si aggiungono otto stazioni, da «Sistemi lineari» a «Spazi complessi e prodotto tensoriale». Sono trentadue lezioni nuove, in italiano e in inglese, con 160 esercizi svolti a passi e 96 domande che spiegano ogni risposta. Il cammino è quello delle stazioni campione: l'intuizione, il formalismo, il metodo, le applicazioni.
+- Laboratorio nuovo, l'eliminazione di Gauss: un sistema si risolve una mossa alla volta, con le frazioni esatte, scegliendo la mossa oppure chiedendo la prossima. Con due incognite si vedono le rette che cambiano mentre il punto comune resta.
+- Laboratorio nuovo, le trasformazioni del piano: la griglia che si deforma con la sua area, due trasformazioni una dopo l'altra, un cambio di base, il cerchio che diventa ellisse, le linee di livello di una forma quadratica.
+- Laboratorio nuovo, i minimi quadrati: una retta da avvicinare ai punti, con i quadrati degli scarti in vista, e la proiezione di un vettore su una retta.
+- L'ultima stazione prepara Quantumbra: numeri complessi come rotazioni, matrici unitarie, prodotto tensoriale, i bit scritti come vettori. Le lezioni quantistiche seguiranno l'impostazione di N. David Mermin, *Quantum Computer Science: An Introduction*; le regole sono in `docs/FRONTIERA.md`.
+- Nei riquadri «Come si legge» figura e formula stanno affiancate quando c'è posto; altrimenti la formula passa sotto, intera. Prima, sugli schermi medi, restava tagliata. Una barra verticale dentro una formula non divide più la cella di una tabella.
+- Per chi scrive: `docs/GLOSSARIO_FRONTIERA.md` fissa il corrispondente inglese di ogni termine, dall'algebra lineare alla probabilità e all'analisi. Collaudo: `tests/frontiera-conti.test.mjs` rifà i numeri delle lezioni con i motori dei laboratori, e `tools/qa_frontiera_browser.py` apre tutte le lezioni del registro.
+
 # 3.4.0: l'ammasso
 
 - Sei galassie in una sola vista. Accanto a quella di GAIA compaiono le cinque della frontiera, ciascuna con la propria forma: un anello, una spirale barrata, una galassia ellittica con i suoi ammassi globulari, un anello polare, un nucleo attivo con due getti. Toccandone una la camera ci vola dentro.

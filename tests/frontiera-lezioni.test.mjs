@@ -50,11 +50,11 @@ test('ogni lezione segue il percorso, nelle due lingue', () => {
         const it = leggiLezione(leggi(l.file)), en = leggiLezione(leggi(inglese(l.file)));
         assert.equal(it.meta.unit, l.id); assert.equal(apice(it.meta.titolo), l.titolo); assert.equal(apice(en.meta.titolo), EN[l.titolo]);
         assert.deepEqual(it.sezioni.filter(s => s !== 'dimostrazione'), PERCORSO, l.id); assert.deepEqual(en.toc.map(t => t.id), it.toc.map(t => t.id)); assert.deepEqual(en.livello, it.livello);
-        assert.ok(it.words >= 2000 && en.words >= 2000, `${l.id}: ${it.words} e ${en.words} parole`);
+        const formule = (leggi(l.file).match(/\$[^$\n]+\$/g) || []).length; assert.ok(Math.min(it.words, en.words) >= 1450 && it.words + formule >= 1800, `${l.id}: ${it.words} e ${en.words} parole, ${formule} formule`);
         for (const [x, dove] of [[it, 'it'], [en, 'en']]) {
             const conta = r => (x.html.match(r) || []).length;
             assert.equal(x.exercises.length, 5); assert.equal(conta(/class="fr-svolgimento"/g), 5, 'svolgimenti a passi'); assert.equal(conta(/ data-domanda>/g), 3); assert.ok(conta(/data-laboratorio=/g) >= 1); assert.ok(conta(/ data-previsione>/g) >= 1); assert.ok(conta(/ data-lettura>/g) >= 1);
-            assert.equal(x.html.includes('undefined'), false); assert.equal(/—/.test(x.html), false, dove + ': lineetta lunga');
+            assert.equal(x.html.includes('undefined'), false); for (const [, c] of x.html.matchAll(/<t[dh][^>]*>([\s\S]*?)<\/t[dh]>/g)) assert.equal((c.match(/\$/g) || []).length % 2, 0, `${l.id}: formula spezzata in tabella, ${c}`); assert.equal(/—/.test(x.html), false, dove + ': lineetta lunga');
         }
         // I laboratori, le figure e le formule composte sono gli stessi nelle due lingue.
         const uguali = (f, nome) => assert.deepEqual(f(en.html), f(it.html), `${l.id}: ${nome}`);

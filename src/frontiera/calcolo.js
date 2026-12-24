@@ -20,7 +20,7 @@ export const frazione = (p, q = 1) => {
 export const fr = {
     piu: (a, b) => frazione(a.p * b.q + b.p * a.q, a.q * b.q), meno: (a, b) => frazione(a.p * b.q - b.p * a.q, a.q * b.q),
     per: (a, b) => frazione(a.p * b.p, a.q * b.q), diviso: (a, b) => frazione(a.p * b.q, a.q * b.p),
-    valore: a => a.p / a.q, tex: a => a.q === 1 ? String(a.p) : `${a.p < 0 ? '-' : ''}\\tfrac{${Math.abs(a.p)}}{${a.q}}`
+    valore: a => a.p / a.q, testo: a => (a.p < 0 ? '−' : '') + Math.abs(a.p) + (a.q === 1 ? '' : '/' + a.q), tex: a => a.q === 1 ? String(a.p) : `${a.p < 0 ? '-' : ''}\\tfrac{${Math.abs(a.p)}}{${a.q}}`
 };
 /** Un numero decimale con poche cifre come frazione: 0,5 diventa 1/2. */
 export function daNumero(x) { for (const q of [1, 2, 3, 4, 5, 6, 8, 10, 20, 50, 100, 1000]) if (Math.abs(x * q - Math.round(x * q)) < 1e-9) return frazione(Math.round(x * q), q); throw Error('Numero senza una frazione semplice'); }
