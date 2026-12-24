@@ -2,7 +2,7 @@
 unit: autovalori-1
 titolo: The direction that stays
 sottotitolo: Eigenvectors and eigenvalues before the formulas
-volume: Galaxy of mathematics
+volume: Numerantia, galaxy of mathematics
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 ---

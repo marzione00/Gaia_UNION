@@ -2,7 +2,7 @@
 unit: autovalori-1
 titolo: La direzione che resta
 sottotitolo: Autovettori e autovalori prima delle formule
-volume: Galassia della matematica
+volume: Numerantia, galassia della matematica
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 ---

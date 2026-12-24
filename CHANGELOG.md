@@ -1,6 +1,6 @@
 # 3.2.0: il motore della frontiera
 
-- Il sito passa da una galassia a molte. Quella di GAIA resta com'è; accanto nasce la frontiera, con il registro di cinque galassie nuove (matematica universitaria, informatica, dati e IA, quantum, cybersecurity) e delle loro 128 stazioni. Per ora la pagina mostra ciò che è pronto: cinque laboratori e una lezione. Si apre dalla scheda «Frontiera» dei laboratori, dalla ricerca e dalla versione leggera.
+- Il sito passa da una galassia a molte. Quella di GAIA resta com'è; accanto nasce la frontiera, con il registro di cinque galassie nuove e delle loro 128 stazioni: Numerantia (matematica universitaria), Logimachina (informatica), Cogitastra (dati e IA), Quantumbra (quantum) e Vallarcana (cybersecurity). Per ora la pagina mostra ciò che è pronto: cinque laboratori e una lezione. Si apre dalla scheda «Frontiera» dei laboratori, dalla ricerca e dalla versione leggera.
 - Autovettori: si trascina un vettore, si vede dove lo manda la matrice e si cercano le direzioni che restano sulla loro retta, con il calcolo degli autovalori composto accanto.
 - Ricorsione: sette funzioni in Python e in C++, un passo alla volta, con la riga in esecuzione, la pila delle chiamate e l'albero che cresce.
 - Automi finiti: si costruisce un automa, gli si dà una parola e si guarda quali stati si accendono. Quelli non deterministici si trasformano in deterministici e si riducono al minimo.

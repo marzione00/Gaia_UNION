@@ -77,7 +77,7 @@ export function pathEntries(unitPaths = [], thematic = []) {
 export const labEntries = names => Object.entries(names).map(([id, name]) => entry('laboratorio', 'laboratorio:' + id, name, 'Laboratorio', ['modello simulazione'], { to: 'lab', id }));
 /** The laboratories and the lessons of the frontier (3.2.0). */
 export const frontierEntries = (labs, ammasso) => [...Object.entries(labs).map(([id, L]) => entry('laboratorio', 'frontiera:' + id, L.nome, 'Laboratorio di frontiera', [L.testo], { to: 'frontiera', dove: { lab: id } })),
-    ...(ammasso?.lezioni || []).map(l => entry('modulo', 'frontiera:' + l.id, l.titolo, 'Lezione di frontiera · ' + ammasso.stazione(l.stazione).titolo, [ammasso.galassia(l.galassia).nome], { to: 'frontiera', dove: { lezione: l.id } }))];
+    ...(ammasso?.lezioni || []).map(l => entry('modulo', 'frontiera:' + l.id, l.titolo, 'Lezione di frontiera · ' + ammasso.stazione(l.stazione).titolo, [ammasso.galassia(l.galassia).nome, ammasso.galassia(l.galassia).materia], { to: 'frontiera', dove: { lezione: l.id } }))];
 const KIND_OF_LIFE = { plant: 'Pianta', animal: 'Animale', fungus: 'Fungo' };
 const SETTLEMENT = { colonia: 'colonia', villaggio: 'villaggio' };
 /** The species and the places of the zones (content/ricerca/indice.json); `planet(i)` gives the title of the unit

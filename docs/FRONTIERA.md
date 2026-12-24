@@ -1,6 +1,6 @@
 # La frontiera
 
-Dalla 3.2.0 il sito passa da una galassia a molte. La prima resta quella del catalogo (`content/catalogue.json`), con i suoi 125 pianeti. Le altre cinque formano la frontiera: matematica universitaria, informatica, dati e IA, quantum, cybersecurity. Hanno stazioni al posto dei pianeti, quattro lezioni per stazione e nessuna prova con voto: la spiegazione viene prima.
+Dalla 3.2.0 il sito passa da una galassia a molte. La prima resta quella del catalogo (`content/catalogue.json`), con i suoi 125 pianeti. Le altre cinque formano la frontiera: Numerantia (matematica universitaria), Logimachina (informatica), Cogitastra (dati e IA), Quantumbra (quantum), Vallarcana (cybersecurity). I nomi sono parole latine inventate, uguali nelle due lingue; il registro ne scrive l'origine. Hanno stazioni al posto dei pianeti, quattro lezioni per stazione e nessuna prova con voto: la spiegazione viene prima.
 
 ## Il registro
 

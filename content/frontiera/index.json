@@ -1,5 +1,5 @@
 {"version":1,"galassie":[
-{"id":"matematica","nome":"Galassia della matematica","forma":"anello","figura":"galassia ad anello","colore":"#f2b766","testo":"Analisi, algebra lineare, matematica discreta, probabilità e calcolo numerico: gli strumenti che le altre quattro galassie usano di continuo.","settori":[
+{"id":"matematica","nome":"Numerantia","materia":"Matematica","origine":"da numerus, numero","forma":"anello","figura":"galassia ad anello","colore":"#f2b766","testo":"Analisi, algebra lineare, matematica discreta, probabilità e calcolo numerico: gli strumenti che le altre quattro galassie usano di continuo.","settori":[
  {"nome":"Analisi","stazioni":[
   {"id":"numeri-reali-e-complessi","titolo":"Numeri reali e complessi","lezioni":[]},
   {"id":"successioni-e-serie-numeriche","titolo":"Successioni e serie numeriche","lezioni":[]},
@@ -45,7 +45,7 @@
   {"id":"sistemi-lineari-al-calcolatore","titolo":"Sistemi lineari al calcolatore","lezioni":[]},
   {"id":"ottimizzazione-convessa","titolo":"Ottimizzazione convessa","lezioni":[]},
   {"id":"metodi-monte-carlo","titolo":"Metodi Monte Carlo","lezioni":[]}]}]},
-{"id":"informatica","nome":"Galassia dell’informatica","forma":"spirale-barrata","figura":"spirale barrata","colore":"#7fd0ff","testo":"Come si rappresenta e si trasforma l’informazione, quanto costa farlo e che cosa nessun programma potrà mai decidere.","settori":[
+{"id":"informatica","nome":"Logimachina","materia":"Informatica","origine":"da logica e machina, macchina","forma":"spirale-barrata","figura":"spirale barrata","colore":"#7fd0ff","testo":"Come si rappresenta e si trasforma l’informazione, quanto costa farlo e che cosa nessun programma potrà mai decidere.","settori":[
  {"nome":"Sistemi","stazioni":[
   {"id":"rappresentazione-dellinformazione","titolo":"Rappresentazione dell’informazione","lezioni":[]},
   {"id":"logica-digitale","titolo":"Logica digitale","lezioni":[]},
@@ -74,7 +74,7 @@
   {"id":"concorrenza","titolo":"Concorrenza","lezioni":[]},
   {"id":"compilatori","titolo":"Compilatori","lezioni":[]},
   {"id":"test-versioni-e-progettazione","titolo":"Test, versioni e progettazione","lezioni":[]}]}]},
-{"id":"dati","nome":"Galassia dei dati e dell’IA","forma":"ellittica","figura":"galassia ellittica","colore":"#8fdc9c","testo":"Dalla statistica alle reti neurali: imparare dai dati e sapere quanto fidarsi di ciò che si è imparato.","settori":[
+{"id":"dati","nome":"Cogitastra","materia":"Dati e IA","origine":"da cogitare, pensare, e astra, stelle","forma":"ellittica","figura":"galassia ellittica","colore":"#8fdc9c","testo":"Dalla statistica alle reti neurali: imparare dai dati e sapere quanto fidarsi di ciò che si è imparato.","settori":[
  {"nome":"Statistica","stazioni":[
   {"id":"statistica-descrittiva","titolo":"Statistica descrittiva","lezioni":[]},
   {"id":"stima","titolo":"Stima","lezioni":[]},
@@ -98,7 +98,7 @@
   {"id":"modelli-generativi","titolo":"Modelli generativi","lezioni":[]},
   {"id":"apprendimento-per-rinforzo","titolo":"Apprendimento per rinforzo","lezioni":[]},
   {"id":"spiegabilita-e-limiti","titolo":"Spiegabilità e limiti","lezioni":[]}]}]},
-{"id":"quantum","nome":"Galassia quantistica","forma":"anello-polare","figura":"galassia ad anello polare","colore":"#b9a6ff","testo":"Qubit, circuiti e algoritmi, il rumore delle macchine reali e la crittografia che resiste ai calcolatori quantistici.","settori":[
+{"id":"quantum","nome":"Quantumbra","materia":"Quantum","origine":"da quantum, quanto, e umbra, ombra","forma":"anello-polare","figura":"galassia ad anello polare","colore":"#b9a6ff","testo":"Qubit, circuiti e algoritmi, il rumore delle macchine reali e la crittografia che resiste ai calcolatori quantistici.","settori":[
  {"nome":"Fondamenti","stazioni":[
   {"id":"doppia-fenditura-e-ampiezze","titolo":"Doppia fenditura e ampiezze","lezioni":[]},
   {"id":"qubit","titolo":"Qubit e sfera di Bloch","lezioni":[]},
@@ -129,7 +129,7 @@
   {"id":"distribuzione-di-chiavi-bb84","titolo":"Distribuzione di chiavi BB84","lezioni":[]},
   {"id":"crittografia-su-reticoli","titolo":"Crittografia su reticoli","lezioni":[]},
   {"id":"standard-e-migrazione-post-quantum","titolo":"Standard e migrazione post-quantum","lezioni":[]}]}]},
-{"id":"cybersecurity","nome":"Galassia della cybersecurity","forma":"nucleo-attivo","figura":"nucleo attivo con getti","colore":"#ff9c8a","testo":"Come si protegge un sistema: crittografia, difesa di reti e programmi, privacy. Il taglio è difensivo e i dati sono simulati.","settori":[
+{"id":"cybersecurity","nome":"Vallarcana","materia":"Cybersecurity","origine":"da vallum, baluardo, e arcana, segreti","forma":"nucleo-attivo","figura":"nucleo attivo con getti","colore":"#ff9c8a","testo":"Come si protegge un sistema: crittografia, difesa di reti e programmi, privacy. Il taglio è difensivo e i dati sono simulati.","settori":[
  {"nome":"Fondamenti","stazioni":[
   {"id":"modelli-di-minaccia-e-rischio","titolo":"Modelli di minaccia e rischio","lezioni":[]},
   {"id":"autenticazione-e-accessi","titolo":"Autenticazione e accessi","lezioni":[]},

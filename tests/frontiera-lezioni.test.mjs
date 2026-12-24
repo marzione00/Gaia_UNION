@@ -15,6 +15,8 @@ const inglese = f => 'lingue/en/contenuti/' + f.slice('content/'.length);
 
 test('l’ammasso tiene la prima galassia com’è e ne aggiunge cinque, con 128 stazioni', () => {
     assert.deepEqual(A.galassie.map(g => [g.id, g.forma, g.settori.reduce((n, s) => n + s.stazioni.length, 0)]), [['matematica', 'anello', 40], ['informatica', 'spirale-barrata', 24], ['dati', 'ellittica', 20], ['quantum', 'anello-polare', 24], ['cybersecurity', 'nucleo-attivo', 20]]);
+    // I nomi latini, inventati, sono gli stessi nelle due lingue.
+    assert.deepEqual(A.galassie.map(g => g.nome), ['Numerantia', 'Logimachina', 'Cogitastra', 'Quantumbra', 'Vallarcana']); for (const g of A.galassie) assert.equal(g.nome in EN, false);
     assert.equal(A.stazioni.length, 128); assert.equal(A.tutte.length, 6); assert.deepEqual(A.tutte[0], { id: PRIMA, frontiera: false, unita: 125 });
     for (const m of catalogo.modules) assert.equal(A.galassiaDi(m.id), PRIMA);
     assert.equal(A.galassiaDi('autovalori'), 'matematica'); assert.equal(A.galassiaDi('autovalori-1'), 'matematica'); assert.equal(A.galassiaDi('ignota'), null);
@@ -22,8 +24,8 @@ test('l’ammasso tiene la prima galassia com’è e ne aggiunge cinque, con 128
     assert.throws(() => creaAmmasso({ version: 1, galassie: [registro.galassie[0], registro.galassie[0]] }), /ripetuta/);
 });
 test('ogni nome del registro ha il suo inglese', () => {
-    for (const g of registro.galassie) for (const t of [g.nome, g.figura, g.testo, ...g.settori.flatMap(s => [s.nome, ...s.stazioni.flatMap(u => [u.titolo, ...u.lezioni.map(l => l.titolo)])])]) assert.ok(EN[t], t);
-    assert.equal(Object.keys(EN).length, new Set(registro.galassie.flatMap(g => [g.nome, g.figura, g.testo, ...g.settori.flatMap(s => [s.nome, ...s.stazioni.flatMap(u => [u.titolo, ...u.lezioni.map(l => l.titolo)])])])).size);
+    for (const g of registro.galassie) for (const t of [g.materia, g.origine, g.figura, g.testo, ...g.settori.flatMap(s => [s.nome, ...s.stazioni.flatMap(u => [u.titolo, ...u.lezioni.map(l => l.titolo)])])]) assert.ok(EN[t], t);
+    assert.equal(Object.keys(EN).length, new Set(registro.galassie.flatMap(g => [g.materia, g.origine, g.figura, g.testo, ...g.settori.flatMap(s => [s.nome, ...s.stazioni.flatMap(u => [u.titolo, ...u.lezioni.map(l => l.titolo)])])])).size);
 });
 test('gli indirizzi si scrivono e si rileggono, e il sito li riconosce', () => {
     for (const d of [{}, { lab: 'circuiti' }, { lezione: 'autovalori-1' }, { lezione: 'autovalori-1', sezione: 'esercizi' }]) {
