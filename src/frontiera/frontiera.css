@@ -72,4 +72,13 @@
 .libro.fr-strato{grid-template-columns:minmax(0,1fr)}.libro .fr-piena{padding:0}.fr-piena:focus{outline:none}.fr-pagina h2{margin-top:40px!important}
 .fr-laboratorio{max-width:1180px;margin:0 auto;padding:18px 26px 60px}.libro .fr-laboratorio h1{font-size:30px}
 @media (max-width:849px){.fr-pagina{padding:20px 16px 60px}.fr-laboratorio{padding:0 10px 50px}.fr-barra{padding:9px 12px}.lab{padding:13px 12px;border-radius:13px;margin:18px 0}.lab-guida{margin:12px -12px -13px;padding:8px 12px 4px;border-radius:0 0 12px 12px}.libro .lab-pila{min-height:0}}
-@media print{.lab-comandi,.lab-passi,.lab-tavola,.fr-livelli,.fr-segnala,.fr-svolgimento+button{display:none!important}.fr-svolgimento>li[hidden]{display:list-item}}
+/* Sulla carta: testo nero, codice con gli a capo, soluzioni intere; del laboratorio resta la guida. */
+@media print{
+ .fr-lab,.fr-livelli,.fr-segnala,.fr-accanto,.fr-svolgimento~button,.fr-codice button{display:none!important}.fr-svolgimento>li[hidden]{display:list-item}
+ .libro .libro-blocco,.libro .libro-blocco *,.libro .fr-codice,.libro .fr-codice *,.libro th,.libro td,.libro li,.libro p{color:#000;text-shadow:none}
+ .libro th{color:#000!important}
+ .libro .libro-blocco,.libro .fr-codice,.libro .fr-codice pre,.libro .fr-codice figcaption,.libro .fr-esito,.libro .fr-scelte button{background:#fff!important;border-color:#999!important;color:#000!important}
+ .libro mjx-container.libro-formula-lunga{display:inline-block!important;margin:0!important;padding:0!important;overflow:visible!important}
+ .libro .fr-codice pre{white-space:pre-wrap;overflow-wrap:anywhere;overflow:visible}.libro .fr-scelte .giusta button{border:2px solid #000!important;font-weight:600}
+ .libro h2,.libro h3,.libro .libro-intestazione{break-after:avoid}.libro table,.libro .libro-svg,.libro .libro-formula,.libro .fr-scelte li,.libro .fr-svolgimento>li{break-inside:avoid}
+}

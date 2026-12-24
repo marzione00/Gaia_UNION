@@ -8,6 +8,7 @@
 - I programmi in Python e in C++ dentro le lezioni hanno colori, un pulsante per copiarli e l'uscita sotto. Il collaudo li esegue e confronta ciò che stampano.
 - La sfera di Bloch del laboratorio dei circuiti usa una proiezione ortogonale, e il punto resta dentro il contorno.
 - Nei libri il grassetto e i collegamenti possono contenere formule: in 52 capitoli si vedevano gli asterischi. Sul telefono una formula larga dentro un elenco o un passo scorre da sola.
+- Una lezione stampata è nera su bianco, con il codice intero, le tabelle non spezzate e tutti gli svolgimenti; dei laboratori resta la guida.
 - Per chi scrive: `docs/FRONTIERA.md`. Collaudo: `tests/frontiera-codice.test.mjs`, `tests/frontiera-conti.test.mjs` e i controlli nuovi di `tools/qa_frontiera_browser.py`.
 
 # 3.2.0: il motore della frontiera
