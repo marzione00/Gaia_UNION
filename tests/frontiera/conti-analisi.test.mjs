@@ -26,6 +26,8 @@ import {
     termini,
     traiettoria
 } from '../../src/frontiera/analisi.js';
+import { configurazioneDi } from '../../src/frontiera/laboratori/banco.js';
+import { LABORATORI } from '../../src/frontiera/laboratori/indice.js';
 import { DI_ANALISI, REGOLE } from './aiuti-analisi.mjs';
 
 const cartella = new URL('../../content/frontiera/lezioni/', import.meta.url),
@@ -202,4 +204,19 @@ test('curve, superfici e campi: lunghezze, aree, lavori e flussi detti nelle lez
     vicino(lavoro(campo(['y', '2*x']), ['t', '3*t'], 0, 1), 4.5);
     vicino(lavoro(campo(['exp(y)', 'x*exp(y)+1']), ['t', 't^2'], 0, 1), Math.E + 1, 'esponenziale', 1e-9);
     vicino(giro(campo(['x^2-y', 'x+y^2']), [0, 0], 2).circolazione, 8 * Math.PI, 'giro evitato', 1e-9);
+});
+
+test('il banco di ogni laboratorio trova nelle lezioni un esempio per ciascuno strumento', () => {
+    let quanti = 0;
+    for (const [id, { banco = [] }] of Object.entries(LABORATORI)) {
+        const viste = banco.map(([nome, lezione]) => {
+            const configurazione = configurazioneDi(testo(`${lezione}.md`), id);
+            assert.ok(Object.keys(configurazione).length, `${id}, ${nome}: ${lezione} è senza questo laboratorio`);
+            for (const c of varianti(configurazione)) REGOLE[id](c);
+            quanti++;
+            return configurazione.vista || nome;
+        });
+        if (id !== 'pendenze') assert.equal(new Set(viste).size, viste.length, `${id}: strumenti ripetuti`);
+    }
+    assert.equal(quanti, 21);
 });

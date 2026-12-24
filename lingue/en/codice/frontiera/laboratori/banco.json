@@ -1,0 +1,5 @@
+{
+ "^::: laboratorio {0}\\n(\\{.*\\})$": null,
+ "Strumento": "Tool",
+ ".lab-strumento select": null
+}
