@@ -62,6 +62,300 @@ export function craftPageText() {
     return text;
 }
 
+/** Two families (1.69.0): stations and ships of the systems, models of the living worlds of the planets. */
+function drawFamilies({ x, lw, y, fam, groups, gw, group }) {
+    [
+        ['spazio', 'SPAZIO'],
+        ['mondi', 'MONDI']
+    ].forEach(([id, label], i) => {
+        ui.button(
+            'craft-family-' + id,
+            label,
+            x + lw - 18 - 134 + i * 70,
+            y + 10,
+            64,
+            28,
+            () => {
+                state.craftFamily = id;
+                state.craftGroup = 'tutti';
+                state.craftPage = null;
+            },
+            {
+                active: fam === id,
+                aria: id === 'spazio' ? 'Stazioni e navi dei sistemi' : 'Specie, edifici, abitanti e rover dei pianeti'
+            }
+        );
+    });
+    groups.forEach(([id, label], i) => {
+        ui.button(
+            'craft-group-' + id,
+            label.toUpperCase(),
+            x + 18 + (i % 2) * (gw + 6),
+            y + 42 + Math.floor(i / 2) * 40,
+            gw,
+            34,
+            () => {
+                state.craftGroup = id;
+                state.craftPage = null;
+            },
+            { active: group === id }
+        );
+    });
+}
+
+/** One page of the list, with the arrows for the others. */
+function drawModelPage({ y, gh, lh, items, e, x, lw, mobile }) {
+    const top = y + 96 + gh,
+        rows = Math.max(1, Math.floor((lh - 96 - gh - 52) / 40)),
+        pages = Math.max(1, Math.ceil(items.length / rows)),
+        at = items.indexOf(e);
+    if (state.craftPage === null || state.craftPage === undefined)
+        state.craftPage = at >= 0 ? Math.floor(at / rows) : 0;
+    state.craftPage = clamp(state.craftPage, 0, pages - 1);
+    items.slice(state.craftPage * rows, state.craftPage * rows + rows).forEach((m, i) => {
+        ui.button(
+            'craft-item-' + m.id,
+            m.name,
+            x + 18,
+            top + i * 40,
+            lw - 36,
+            34,
+            () => {
+                pickCraft(m);
+                if (mobile) state.craftListOpen = false;
+            },
+            { active: m.id === e.id, aria: m.name + ', ' + modelKind(m).toLowerCase() }
+        );
+    });
+    const py = y + lh - 46;
+    ui.button('craft-page-prev', '◂', x + 18, py, 44, 34, () => state.craftPage--, {
+        disabled: state.craftPage <= 0,
+        aria: 'Pagina precedente dell’elenco'
+    });
+    ui.button('craft-page-next', '▸', x + lw - 62, py, 44, 34, () => state.craftPage++, {
+        disabled: state.craftPage >= pages - 1,
+        aria: 'Pagina successiva dell’elenco'
+    });
+    ui.text(
+        `PAGINA ${state.craftPage + 1} DI ${pages}`,
+        x + lw / 2 - renderer.textWidth(`PAGINA ${state.craftPage + 1} DI ${pages}`, 'micro', 0.7) / 2,
+        py + 11,
+        'micro',
+        palette.muted,
+        { track: 0.7 }
+    );
+}
+
+/** The list of the models: groups, this system or the whole galaxy, then one page of models. */
+function drawModelList(x, y, lw, lh, { e, items, mobile }) {
+    ui.panel(x, y, lw, lh, palette.lime, 0.78);
+    ui.tag(`${items.length} MODELLI`, x + 18, y + 18, palette.lime);
+    // Two families (1.69.0): stations and ships of the systems, models of the living worlds of the planets.
+    const fam = familyOf(),
+        gw = (lw - 36 - 6) / 2,
+        groups = FAMILY_GROUPS[fam],
+        gh = Math.ceil(groups.length / 2) * 40,
+        group = groupIn(fam);
+    drawFamilies({ x, lw, y, fam, groups, gw, group });
+    [
+        ['sistema', mobile ? 'SISTEMA' : 'QUESTO SISTEMA'],
+        ['galassia', mobile ? 'GALASSIA' : 'TUTTA LA GALASSIA']
+    ].forEach(([id, label], i) => {
+        ui.button(
+            'craft-scope-' + id,
+            label,
+            x + 18 + i * (gw + 6),
+            y + 48 + gh,
+            gw,
+            34,
+            () => {
+                state.craftScope = id;
+                state.craftPage = null;
+            },
+            {
+                active: (state.craftScope || 'sistema') === id,
+                aria: id === 'sistema' ? 'Modelli del sistema ' + AREAS[e.system].name : 'Modelli di tutta la galassia'
+            }
+        );
+    });
+    drawModelPage({ y, gh, lh, items, e, x, lw, mobile });
+}
+
+/** Where the model is, its rotation and the exercises on it. */
+function drawModelLinks({ cw, living, cx, ch, e, canDrill }) {
+    const bw = (cw - 42) / 2;
+    if (living) {
+        ui.button(
+            'craft-planet',
+            'SUL PIANETA',
+            cx + 16,
+            245 + ch - 56,
+            bw,
+            40,
+            () => route('surface', { selected: e.planet }),
+            {
+                active: true,
+                aria:
+                    'Scendi sulla superficie del pianeta ' +
+                    (catalogue.modules[e.planet]?.title || '') +
+                    ', dove si trova il modello'
+            }
+        );
+    } else {
+        ui.button('craft-system', 'VAI AL SISTEMA', cx + 16, 245 + ch - 56, bw, 40, () => enterSystem(e.system), {
+            active: true,
+            aria: 'Vai al sistema ' + AREAS[e.system].name + ', dove si trova il modello'
+        });
+    }
+    ui.button(
+        'craft-turn',
+        state.craftTurn === false ? 'RUOTA' : 'FERMA',
+        cx + 26 + bw,
+        245 + ch - 56,
+        bw,
+        40,
+        () => (state.craftTurn = state.craftTurn === false),
+        { aria: state.craftTurn === false ? 'Fai ruotare il modello' : 'Ferma la rotazione del modello' }
+    );
+    if (canDrill) {
+        ui.button(
+            'craft-drill',
+            'ESERCIZI SULLA STAZIONE',
+            cx + 16,
+            245 + ch - 104,
+            cw - 32,
+            40,
+            () => openStationDrill(e),
+            { aria: 'Esercizi di stechiometria e velocità con la ricetta di questa stazione' }
+        );
+    }
+}
+
+/** The card of the model, as tall as its text, within the room between the title and the bottom buttons. */
+function drawModelCard({ w, card, canDrill, h, tint, tris, living, e }) {
+    const cx = w - 337,
+        cw = 304,
+        rows = t => Math.max(1, renderer.multilineCount(t, cw - 36, 'mini', 5));
+    const need =
+            47 +
+            card.lines.reduce((a, l) => a + 19 * Math.min(2, rows(l)) + 4, 0) +
+            6 +
+            19 * rows(card.about) +
+            8 +
+            40 +
+            72 +
+            (canDrill ? 48 : 0),
+        ch = Math.min(h - 355, Math.max(300, need));
+    ui.panel(cx, 245, cw, ch, tint, 0.82);
+    ui.tag(card.kind.toUpperCase(), cx + 18, 263, tint);
+    let y = 292;
+    for (const line of card.lines) {
+        const n = ui.wrap(line, cx + 18, y, cw - 36, palette.pale, 19, 2, 'mini');
+        y += 19 * Math.max(1, n || 1) + 4;
+    }
+    y += 6;
+    const n = ui.wrap(card.about, cx + 18, y, cw - 36, palette.muted, 19, 5, 'mini');
+    y += 19 * Math.max(1, n || 1) + 8;
+    if (y < 245 + ch - 100) ui.wrap(tris, cx + 18, y, cw - 36, palette.dim, 17, 2, 'micro');
+    drawModelLinks({ cw, living, cx, ch, e, canDrill });
+}
+
+function drawWideButtons({ living, h, e, w, step }) {
+    if (living)
+        ui.button('back-planet', 'TORNA AL PIANETA', 35, h - 88, 220, 39, () => route('orbit', { selected: e.planet }));
+    else ui.button('back-system', 'TORNA AL SISTEMA', 35, h - 88, 220, 39, () => enterSystem(state.system));
+    const bx = w / 2 - 166;
+    ui.button('craft-prev', '◂ PRECEDENTE', bx, h - 77, 120, 30, () => step(-1), {
+        aria: 'Modello precedente dell’elenco'
+    });
+    ui.button('craft-zoom-in', '+', bx + 128, h - 77, 34, 30, () => changeZoom(0.86));
+    ui.button('craft-zoom-out', '−', bx + 170, h - 77, 34, 30, () => changeZoom(1 / 0.86));
+    ui.button('craft-next', 'SUCCESSIVO ▸', bx + 212, h - 77, 120, 30, () => step(1), {
+        aria: 'Modello successivo dell’elenco'
+    });
+}
+
+/** Phones: the card under the model. */
+function drawPhoneCard({ short, h, pw, tint, living, card, e, canDrill, step }) {
+    const ph = short ? 168 : 214,
+        py = h - ph - 100;
+    ui.panel(18, py, pw, ph, tint, 0.84);
+    ui.tag(
+        living ? card.kind.toUpperCase() : card.kind.toUpperCase() + ' · ' + card.style.toUpperCase(),
+        36,
+        py + 18,
+        tint
+    );
+    // The system line drops the arm on phones; the other lines wrap while there is room above the buttons.
+    let y = py + 42;
+    const end = py + ph - 60,
+        lines = living ? card.lines : [card.lines[0], 'Sistema ' + AREAS[e.system].name, ...card.lines.slice(2)];
+    for (const line of lines) {
+        if (y + 17 > end) break;
+        const n = ui.wrap(line, 36, y, pw - 36, palette.pale, 17, y + 34 <= end ? 2 : 1, 'micro');
+        y += 17 * Math.max(1, n || 1) + 4;
+    }
+    if (y + 21 <= end)
+        ui.wrap(card.about, 36, y + 4, pw - 36, palette.muted, 17, Math.floor((end - y - 4) / 17), 'micro');
+    const n = canDrill ? 4 : 3,
+        bw = (pw - 36 - 6 * (n - 1)) / n;
+    ui.button('craft-prev', '◂', 34, py + ph - 52, bw, 38, () => step(-1), {
+        aria: 'Modello precedente dell’elenco'
+    });
+    ui.button(
+        'craft-list',
+        'Elenco',
+        40 + bw,
+        py + ph - 52,
+        bw,
+        38,
+        () => {
+            state.craftListOpen = true;
+            state.craftPage = null;
+        },
+        { active: true, aria: 'Apri l’elenco dei modelli' }
+    );
+    if (canDrill) {
+        ui.button('craft-drill', 'Esercizi', 46 + 2 * bw, py + ph - 52, bw, 38, () => openStationDrill(e), {
+            aria: 'Esercizi di stechiometria e velocità con la ricetta di questa stazione'
+        });
+    }
+    ui.button('craft-next', '▸', 34 + (n - 1) * (bw + 6), py + ph - 52, bw, 38, () => step(1), {
+        aria: 'Modello successivo dell’elenco'
+    });
+}
+
+/** Phones: the way back and the zoom at the bottom. */
+function drawPhoneButtons({ living, w, h, e }) {
+    ui.button(
+        living ? 'back-planet' : 'back-system',
+        w < 360 ? (living ? 'PIANETA' : 'SISTEMA') : living ? 'TORNA AL PIANETA' : 'TORNA AL SISTEMA',
+        18,
+        h - 88,
+        Math.min(190, w - 154 - 26),
+        39,
+        () =>
+            state.craftListOpen
+                ? (state.craftListOpen = false)
+                : living
+                  ? route('orbit', { selected: e.planet })
+                  : enterSystem(state.system)
+    );
+    if (state.craftListOpen) ui.buttons.at(-1).label = 'Chiudi l’elenco dei modelli';
+    ui.button('craft-zoom-in', '+', w - 154, h - 77, 34, 30, () => changeZoom(0.86));
+    ui.button('craft-zoom-out', '−', w - 112, h - 77, 34, 30, () => changeZoom(1 / 0.86));
+    ui.button(
+        'craft-turn',
+        state.craftTurn === false ? 'RUOTA' : 'FERMA',
+        w - 70,
+        h - 77,
+        52,
+        30,
+        () => (state.craftTurn = state.craftTurn === false),
+        { aria: state.craftTurn === false ? 'Fai ruotare il modello' : 'Ferma la rotazione del modello' }
+    );
+}
+
 export function craftUI() {
     const w = renderer.w,
         h = renderer.h,
@@ -90,300 +384,28 @@ export function craftUI() {
     const tris = info?.full
         ? `${fmtInt(info.full)} triangoli, ${fmtInt(info.low)} nella versione semplificata`
         : 'Costruzione del modello in corso';
-    // The list: groups, this system or the whole galaxy, then one page of models.
-    const listUI = (x, y, lw, lh) => {
-        ui.panel(x, y, lw, lh, palette.lime, 0.78);
-        ui.tag(`${items.length} MODELLI`, x + 18, y + 18, palette.lime);
-        // Two families (1.69.0): stations and ships of the systems, models of the living worlds of the planets.
-        const fam = familyOf(),
-            gw = (lw - 36 - 6) / 2,
-            groups = FAMILY_GROUPS[fam],
-            gh = Math.ceil(groups.length / 2) * 40,
-            group = groupIn(fam);
-        [
-            ['spazio', 'SPAZIO'],
-            ['mondi', 'MONDI']
-        ].forEach(([id, label], i) => {
-            ui.button(
-                'craft-family-' + id,
-                label,
-                x + lw - 18 - 134 + i * 70,
-                y + 10,
-                64,
-                28,
-                () => {
-                    state.craftFamily = id;
-                    state.craftGroup = 'tutti';
-                    state.craftPage = null;
-                },
-                {
-                    active: fam === id,
-                    aria:
-                        id === 'spazio'
-                            ? 'Stazioni e navi dei sistemi'
-                            : 'Specie, edifici, abitanti e rover dei pianeti'
-                }
-            );
-        });
-        groups.forEach(([id, label], i) => {
-            ui.button(
-                'craft-group-' + id,
-                label.toUpperCase(),
-                x + 18 + (i % 2) * (gw + 6),
-                y + 42 + Math.floor(i / 2) * 40,
-                gw,
-                34,
-                () => {
-                    state.craftGroup = id;
-                    state.craftPage = null;
-                },
-                { active: group === id }
-            );
-        });
-        [
-            ['sistema', mobile ? 'SISTEMA' : 'QUESTO SISTEMA'],
-            ['galassia', mobile ? 'GALASSIA' : 'TUTTA LA GALASSIA']
-        ].forEach(([id, label], i) => {
-            ui.button(
-                'craft-scope-' + id,
-                label,
-                x + 18 + i * (gw + 6),
-                y + 48 + gh,
-                gw,
-                34,
-                () => {
-                    state.craftScope = id;
-                    state.craftPage = null;
-                },
-                {
-                    active: (state.craftScope || 'sistema') === id,
-                    aria:
-                        id === 'sistema'
-                            ? 'Modelli del sistema ' + AREAS[e.system].name
-                            : 'Modelli di tutta la galassia'
-                }
-            );
-        });
-        const top = y + 96 + gh,
-            rows = Math.max(1, Math.floor((lh - 96 - gh - 52) / 40)),
-            pages = Math.max(1, Math.ceil(items.length / rows)),
-            at = items.indexOf(e);
-        if (state.craftPage === null || state.craftPage === undefined)
-            state.craftPage = at >= 0 ? Math.floor(at / rows) : 0;
-        state.craftPage = clamp(state.craftPage, 0, pages - 1);
-        items.slice(state.craftPage * rows, state.craftPage * rows + rows).forEach((m, i) => {
-            ui.button(
-                'craft-item-' + m.id,
-                m.name,
-                x + 18,
-                top + i * 40,
-                lw - 36,
-                34,
-                () => {
-                    pickCraft(m);
-                    if (mobile) state.craftListOpen = false;
-                },
-                { active: m.id === e.id, aria: m.name + ', ' + modelKind(m).toLowerCase() }
-            );
-        });
-        const py = y + lh - 46;
-        ui.button('craft-page-prev', '◂', x + 18, py, 44, 34, () => state.craftPage--, {
-            disabled: state.craftPage <= 0,
-            aria: 'Pagina precedente dell’elenco'
-        });
-        ui.button('craft-page-next', '▸', x + lw - 62, py, 44, 34, () => state.craftPage++, {
-            disabled: state.craftPage >= pages - 1,
-            aria: 'Pagina successiva dell’elenco'
-        });
-        ui.text(
-            `PAGINA ${state.craftPage + 1} DI ${pages}`,
-            x + lw / 2 - renderer.textWidth(`PAGINA ${state.craftPage + 1} DI ${pages}`, 'micro', 0.7) / 2,
-            py + 11,
-            'micro',
-            palette.muted,
-            { track: 0.7 }
-        );
-    };
     const step = k => pickCraft(craftStep(items.length ? items : [e], e.id, k));
     if (!mobile) {
-        listUI(35, 245, 300, Math.max(330, h - 355));
+        drawModelList(35, 245, 300, Math.max(330, h - 355), { e, items, mobile });
         // The card of the model, or the exercises on the station in its place (1.53.0).
         if (drill) drillPanel(drill, w - 357, 245, 324, h - 355, tint, false);
         // The card is as tall as its text, within the room between the title and the bottom buttons.
         else {
-            const cx = w - 337,
-                cw = 304,
-                rows = t => Math.max(1, renderer.multilineCount(t, cw - 36, 'mini', 5));
-            const need =
-                    47 +
-                    card.lines.reduce((a, l) => a + 19 * Math.min(2, rows(l)) + 4, 0) +
-                    6 +
-                    19 * rows(card.about) +
-                    8 +
-                    40 +
-                    72 +
-                    (canDrill ? 48 : 0),
-                ch = Math.min(h - 355, Math.max(300, need));
-            ui.panel(cx, 245, cw, ch, tint, 0.82);
-            ui.tag(card.kind.toUpperCase(), cx + 18, 263, tint);
-            let y = 292;
-            for (const line of card.lines) {
-                const n = ui.wrap(line, cx + 18, y, cw - 36, palette.pale, 19, 2, 'mini');
-                y += 19 * Math.max(1, n || 1) + 4;
-            }
-            y += 6;
-            const n = ui.wrap(card.about, cx + 18, y, cw - 36, palette.muted, 19, 5, 'mini');
-            y += 19 * Math.max(1, n || 1) + 8;
-            if (y < 245 + ch - 100) ui.wrap(tris, cx + 18, y, cw - 36, palette.dim, 17, 2, 'micro');
-            const bw = (cw - 42) / 2;
-            if (living) {
-                ui.button(
-                    'craft-planet',
-                    'SUL PIANETA',
-                    cx + 16,
-                    245 + ch - 56,
-                    bw,
-                    40,
-                    () => route('surface', { selected: e.planet }),
-                    {
-                        active: true,
-                        aria:
-                            'Scendi sulla superficie del pianeta ' +
-                            (catalogue.modules[e.planet]?.title || '') +
-                            ', dove si trova il modello'
-                    }
-                );
-            } else {
-                ui.button(
-                    'craft-system',
-                    'VAI AL SISTEMA',
-                    cx + 16,
-                    245 + ch - 56,
-                    bw,
-                    40,
-                    () => enterSystem(e.system),
-                    { active: true, aria: 'Vai al sistema ' + AREAS[e.system].name + ', dove si trova il modello' }
-                );
-            }
-            ui.button(
-                'craft-turn',
-                state.craftTurn === false ? 'RUOTA' : 'FERMA',
-                cx + 26 + bw,
-                245 + ch - 56,
-                bw,
-                40,
-                () => (state.craftTurn = state.craftTurn === false),
-                { aria: state.craftTurn === false ? 'Fai ruotare il modello' : 'Ferma la rotazione del modello' }
-            );
-            if (canDrill) {
-                ui.button(
-                    'craft-drill',
-                    'ESERCIZI SULLA STAZIONE',
-                    cx + 16,
-                    245 + ch - 104,
-                    cw - 32,
-                    40,
-                    () => openStationDrill(e),
-                    { aria: 'Esercizi di stechiometria e velocità con la ricetta di questa stazione' }
-                );
-            }
+            drawModelCard({ w, card, canDrill, h, tint, tris, living, e });
         }
-        if (living)
-            ui.button('back-planet', 'TORNA AL PIANETA', 35, h - 88, 220, 39, () =>
-                route('orbit', { selected: e.planet })
-            );
-        else ui.button('back-system', 'TORNA AL SISTEMA', 35, h - 88, 220, 39, () => enterSystem(state.system));
-        const bx = w / 2 - 166;
-        ui.button('craft-prev', '◂ PRECEDENTE', bx, h - 77, 120, 30, () => step(-1), {
-            aria: 'Modello precedente dell’elenco'
-        });
-        ui.button('craft-zoom-in', '+', bx + 128, h - 77, 34, 30, () => changeZoom(0.86));
-        ui.button('craft-zoom-out', '−', bx + 170, h - 77, 34, 30, () => changeZoom(1 / 0.86));
-        ui.button('craft-next', 'SUCCESSIVO ▸', bx + 212, h - 77, 120, 30, () => step(1), {
-            aria: 'Modello successivo dell’elenco'
-        });
+        drawWideButtons({ living, h, e, w, step });
         return;
     }
     // Phones: the card or the list under the model, the way back and the zoom at the bottom.
     const short = h < 700,
         pw = w - 36;
-    if (state.craftListOpen) listUI(18, short ? 150 : 200, pw, h - (short ? 150 : 200) - 100);
+    if (state.craftListOpen)
+        drawModelList(18, short ? 150 : 200, pw, h - (short ? 150 : 200) - 100, { e, items, mobile });
     else if (drill) {
         drillPanel(drill, 18, 136, pw, h - 136 - 48, tint, true);
         return;
     } else {
-        const ph = short ? 168 : 214,
-            py = h - ph - 100;
-        ui.panel(18, py, pw, ph, tint, 0.84);
-        ui.tag(
-            living ? card.kind.toUpperCase() : card.kind.toUpperCase() + ' · ' + card.style.toUpperCase(),
-            36,
-            py + 18,
-            tint
-        );
-        // The system line drops the arm on phones; the other lines wrap while there is room above the buttons.
-        let y = py + 42;
-        const end = py + ph - 60,
-            lines = living ? card.lines : [card.lines[0], 'Sistema ' + AREAS[e.system].name, ...card.lines.slice(2)];
-        for (const line of lines) {
-            if (y + 17 > end) break;
-            const n = ui.wrap(line, 36, y, pw - 36, palette.pale, 17, y + 34 <= end ? 2 : 1, 'micro');
-            y += 17 * Math.max(1, n || 1) + 4;
-        }
-        if (y + 21 <= end)
-            ui.wrap(card.about, 36, y + 4, pw - 36, palette.muted, 17, Math.floor((end - y - 4) / 17), 'micro');
-        const n = canDrill ? 4 : 3,
-            bw = (pw - 36 - 6 * (n - 1)) / n;
-        ui.button('craft-prev', '◂', 34, py + ph - 52, bw, 38, () => step(-1), {
-            aria: 'Modello precedente dell’elenco'
-        });
-        ui.button(
-            'craft-list',
-            'Elenco',
-            40 + bw,
-            py + ph - 52,
-            bw,
-            38,
-            () => {
-                state.craftListOpen = true;
-                state.craftPage = null;
-            },
-            { active: true, aria: 'Apri l’elenco dei modelli' }
-        );
-        if (canDrill) {
-            ui.button('craft-drill', 'Esercizi', 46 + 2 * bw, py + ph - 52, bw, 38, () => openStationDrill(e), {
-                aria: 'Esercizi di stechiometria e velocità con la ricetta di questa stazione'
-            });
-        }
-        ui.button('craft-next', '▸', 34 + (n - 1) * (bw + 6), py + ph - 52, bw, 38, () => step(1), {
-            aria: 'Modello successivo dell’elenco'
-        });
+        drawPhoneCard({ short, h, pw, tint, living, card, e, canDrill, step });
     }
-    ui.button(
-        living ? 'back-planet' : 'back-system',
-        w < 360 ? (living ? 'PIANETA' : 'SISTEMA') : living ? 'TORNA AL PIANETA' : 'TORNA AL SISTEMA',
-        18,
-        h - 88,
-        Math.min(190, w - 154 - 26),
-        39,
-        () =>
-            state.craftListOpen
-                ? (state.craftListOpen = false)
-                : living
-                  ? route('orbit', { selected: e.planet })
-                  : enterSystem(state.system)
-    );
-    if (state.craftListOpen) ui.buttons.at(-1).label = 'Chiudi l’elenco dei modelli';
-    ui.button('craft-zoom-in', '+', w - 154, h - 77, 34, 30, () => changeZoom(0.86));
-    ui.button('craft-zoom-out', '−', w - 112, h - 77, 34, 30, () => changeZoom(1 / 0.86));
-    ui.button(
-        'craft-turn',
-        state.craftTurn === false ? 'RUOTA' : 'FERMA',
-        w - 70,
-        h - 77,
-        52,
-        30,
-        () => (state.craftTurn = state.craftTurn === false),
-        { aria: state.craftTurn === false ? 'Fai ruotare il modello' : 'Ferma la rotazione del modello' }
-    );
+    drawPhoneButtons({ living, w, h, e });
 }
