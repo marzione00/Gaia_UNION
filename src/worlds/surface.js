@@ -28,20 +28,8 @@ const norm = v => {
     return v.map(x => x / l);
 };
 
-/** Surface data of planet `index` (mesh arrays included; the GPU upload is done by the caller). Since 1.81.0 the
- * heavy part, the grids, the stations, the places, the settlements, the mesh and the cells, may come already made
- * by the worker of the zone (`pre`, src/worlds/zone-jobs.js): the result is the same, without the wait. */
-export function planetSurface(index, n = GRID, pre = null) {
-    // Since 1.96.0 the field is that of the region of the base on the whole planet (src/worlds/globe.js): the same as
-    // before over the zone of the base, joined beyond it to the ground of the regions around.
-    const g = planetGenomes()[index],
-        F = frameField(index, 'base'),
-        r = seededRandom(g.terrain.seed ^ 0x5ea);
-    const cell = EXTENT / (n - 1),
-        X = i => -EXTENT / 2 + i * cell,
-        Y = pre?.Y || new Float32Array(n * n),
-        E = pre?.E || new Float32Array(n * n),
-        lavaGrid = g.terrain.style === 'colate' ? pre?.lava || new Float32Array(n * n) : null;
+/** The heights of the ground on the grid. */
+function buildHeights({ pre, n, F, X, E, Y, lavaGrid }) {
     if (!pre)
         for (let j = 0; j < n; j++)
             for (let i = 0; i < n; i++) {
@@ -51,37 +39,10 @@ export function planetSurface(index, n = GRID, pre = null) {
                 Y[k] = (e - F.sea) * F.S;
                 if (lavaGrid) lavaGrid[k] = F.lava(X(i), X(j));
             }
-    const seaY = F.sea >= 0 ? 0 : null;
-    const sample = (A, x, z) => {
-        const fx = Math.max(0, Math.min(n - 1.001, (x + EXTENT / 2) / cell)),
-            fz = Math.max(0, Math.min(n - 1.001, (z + EXTENT / 2) / cell)),
-            i = Math.floor(fx),
-            j = Math.floor(fz),
-            a = fx - i,
-            b = fz - j;
-        return (
-            A[j * n + i] * (1 - a) * (1 - b) +
-            A[j * n + i + 1] * a * (1 - b) +
-            A[(j + 1) * n + i] * (1 - a) * b +
-            A[(j + 1) * n + i + 1] * a * b
-        );
-    };
-    // Beyond the detailed square the ground is the field itself, as in the rings of the horizon.
-    const inside = (x, z) => Math.abs(x) <= EXTENT / 2 && Math.abs(z) <= EXTENT / 2;
-    // The rare places of the zone (1.74.0, src/worlds/wonders.js) may add a relief to the field outside the square:
-    // craters, lava pits, the basins of hot springs, salt flats and dunes (setRelief).
-    const relief = { at: null },
-        heightAt = (x, z) => {
-            if (inside(x, z)) return sample(Y, x, z);
-            const y = F.Y(x, z);
-            return relief.at ? y + relief.at(x, z, y) : y;
-        };
-    const lavaAt = lavaGrid ? (x, z) => (inside(x, z) ? sample(lavaGrid, x, z) : F.lava(x, z)) : null;
-    // Four stations on flattened pads, or on platforms where the ground is under water.
-    // In a row across the lower left of the default view, below the panels and clear of the centre.
-    const centre = [14, 28],
-        across = [0.825, -0.565],
-        stations = pre?.stations || [];
+}
+
+/** The four stations: a dry and level place each, then their pads. */
+function stationPads({ pre, centre, across, heightAt, seaY, stations, n, X, Y }) {
     if (!pre)
         for (let k = 0; k < 4; k++) {
             const x = centre[0] + (k - 1.5) * 6 * across[0],
@@ -113,6 +74,99 @@ export function planetSurface(index, n = GRID, pre = null) {
                         Y[j * n + i] += (s.position[1] - 0.3 - Y[j * n + i]) * w;
                     }
                 }
+}
+
+/** The mesh: position, normal, uv, colour, material. */
+function groundMesh({ n, Y, cell, lavaGrid, g, E, F, X }) {
+    // Mesh: position, normal, uv, colour, PBR (metal, roughness, emission, kind 1 = ground).
+    const v = new Float32Array(n * n * 16),
+        idx = new Uint32Array((n - 1) * (n - 1) * 6);
+    for (let j = 0; j < n; j++)
+        for (let i = 0; i < n; i++) {
+            const k = j * n + i,
+                hx = (Y[j * n + Math.min(n - 1, i + 1)] - Y[j * n + Math.max(0, i - 1)]) / (2 * cell),
+                hz = (Y[Math.min(n - 1, j + 1) * n + i] - Y[Math.max(0, j - 1) * n + i]) / (2 * cell);
+            const nn = norm([-hx, 1, -hz]),
+                slope = Math.min(1, Math.hypot(hx, hz) * 0.9),
+                lava = lavaGrid ? lavaGrid[k] : 0;
+            const col = colorAt(g, E[k], F.sea, slope, 0, lava),
+                lin = col.map(c => Math.pow(c, 1.6));
+            v.set(
+                [
+                    X(i),
+                    Y[k],
+                    X(j),
+                    ...nn,
+                    i / (n - 1),
+                    j / (n - 1),
+                    ...lin,
+                    1,
+                    0,
+                    0.88 - 0.3 * (g.family === 'arctic'),
+                    lava > 0.3 ? 0.9 : 0,
+                    1
+                ],
+                k * 16
+            );
+        }
+    let q = 0;
+    for (let j = 0; j < n - 1; j++)
+        for (let i = 0; i < n - 1; i++) {
+            const a = j * n + i;
+            idx.set([a, a + n, a + 1, a + 1, a + n, a + n + 1], q);
+            q += 6;
+        }
+
+    return { v, idx };
+}
+
+/** Surface data of planet `index` (mesh arrays included; the GPU upload is done by the caller). Since 1.81.0 the
+ * heavy part, the grids, the stations, the places, the settlements, the mesh and the cells, may come already made
+ * by the worker of the zone (`pre`, src/worlds/zone-jobs.js): the result is the same, without the wait. */
+export function planetSurface(index, n = GRID, pre = null) {
+    // Since 1.96.0 the field is that of the region of the base on the whole planet (src/worlds/globe.js): the same as
+    // before over the zone of the base, joined beyond it to the ground of the regions around.
+    const g = planetGenomes()[index],
+        F = frameField(index, 'base'),
+        r = seededRandom(g.terrain.seed ^ 0x5ea);
+    const cell = EXTENT / (n - 1),
+        X = i => -EXTENT / 2 + i * cell,
+        Y = pre?.Y || new Float32Array(n * n),
+        E = pre?.E || new Float32Array(n * n),
+        lavaGrid = g.terrain.style === 'colate' ? pre?.lava || new Float32Array(n * n) : null;
+    buildHeights({ pre, n, F, X, E, Y, lavaGrid });
+    const seaY = F.sea >= 0 ? 0 : null;
+    const sample = (A, x, z) => {
+        const fx = Math.max(0, Math.min(n - 1.001, (x + EXTENT / 2) / cell)),
+            fz = Math.max(0, Math.min(n - 1.001, (z + EXTENT / 2) / cell)),
+            i = Math.floor(fx),
+            j = Math.floor(fz),
+            a = fx - i,
+            b = fz - j;
+        return (
+            A[j * n + i] * (1 - a) * (1 - b) +
+            A[j * n + i + 1] * a * (1 - b) +
+            A[(j + 1) * n + i] * (1 - a) * b +
+            A[(j + 1) * n + i + 1] * a * b
+        );
+    };
+    // Beyond the detailed square the ground is the field itself, as in the rings of the horizon.
+    const inside = (x, z) => Math.abs(x) <= EXTENT / 2 && Math.abs(z) <= EXTENT / 2;
+    // The rare places of the zone (1.74.0, src/worlds/wonders.js) may add a relief to the field outside the square:
+    // craters, lava pits, the basins of hot springs, salt flats and dunes (setRelief).
+    const relief = { at: null },
+        heightAt = (x, z) => {
+            if (inside(x, z)) return sample(Y, x, z);
+            const y = F.Y(x, z);
+            return relief.at ? y + relief.at(x, z, y) : y;
+        };
+    const lavaAt = lavaGrid ? (x, z) => (inside(x, z) ? sample(lavaGrid, x, z) : F.lava(x, z)) : null;
+    // Four stations on flattened pads, or on platforms where the ground is under water.
+    // In a row across the lower left of the default view, below the panels and clear of the centre.
+    const centre = [14, 28],
+        across = [0.825, -0.565],
+        stations = pre?.stations || [];
+    stationPads({ pre, centre, across, heightAt, seaY, stations, n, X, Y });
     // The edges meet the first ring of the horizon (src/worlds/field.js) on its grid lines.
     if (!pre)
         for (const edge of [k => k, k => (n - 1) * n + k, k => k * n, k => k * n + n - 1])
@@ -186,44 +240,7 @@ export function planetSurface(index, n = GRID, pre = null) {
     // streets and pads are graded into the heights before the mesh is built.
     out.settlements = settle(out, out.species.length, { Y, n, cell });
     out.clear = clearance(out.settlements);
-    // Mesh: position, normal, uv, colour, PBR (metal, roughness, emission, kind 1 = ground).
-    const v = new Float32Array(n * n * 16),
-        idx = new Uint32Array((n - 1) * (n - 1) * 6);
-    for (let j = 0; j < n; j++)
-        for (let i = 0; i < n; i++) {
-            const k = j * n + i,
-                hx = (Y[j * n + Math.min(n - 1, i + 1)] - Y[j * n + Math.max(0, i - 1)]) / (2 * cell),
-                hz = (Y[Math.min(n - 1, j + 1) * n + i] - Y[Math.max(0, j - 1) * n + i]) / (2 * cell);
-            const nn = norm([-hx, 1, -hz]),
-                slope = Math.min(1, Math.hypot(hx, hz) * 0.9),
-                lava = lavaGrid ? lavaGrid[k] : 0;
-            const col = colorAt(g, E[k], F.sea, slope, 0, lava),
-                lin = col.map(c => Math.pow(c, 1.6));
-            v.set(
-                [
-                    X(i),
-                    Y[k],
-                    X(j),
-                    ...nn,
-                    i / (n - 1),
-                    j / (n - 1),
-                    ...lin,
-                    1,
-                    0,
-                    0.88 - 0.3 * (g.family === 'arctic'),
-                    lava > 0.3 ? 0.9 : 0,
-                    1
-                ],
-                k * 16
-            );
-        }
-    let q = 0;
-    for (let j = 0; j < n - 1; j++)
-        for (let i = 0; i < n - 1; i++) {
-            const a = j * n + i;
-            idx.set([a, a + n, a + 1, a + 1, a + n, a + n + 1], q);
-            q += 6;
-        }
+    const { v, idx } = groundMesh({ n, Y, cell, lavaGrid, g, E, F, X });
     // Cells for the phenomena (same shape as the old grid): every 2 units inside ±50.
     const cells = out.grid.cells;
     for (let z = -50; z <= 50; z += 2)

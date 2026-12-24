@@ -29,6 +29,117 @@ import {
 } from './constants.js';
 import { jetMeshes, MESHES, packItems, streetMesh, walkHeading } from './meshes.js';
 
+/** Buildings, plants and people of each settlement, at two levels of detail. */
+function uploadSettlements(s, group) {
+    (s.settlements || []).forEach((t, a) => {
+        Object.entries(t.types).forEach(([type, spec], b) =>
+            group(
+                `town-${a}-${b}`,
+                l => (t.kind === 'colonia' ? archMesh(spec, l) : buildingMesh(spec, l)),
+                t.buildings
+                    .filter(x => x.type === type)
+                    .map(x => ({
+                        x: x.x,
+                        y: x.y,
+                        z: x.z,
+                        s: x.s,
+                        r: x.tint[0],
+                        g: x.tint[1],
+                        b: x.tint[2],
+                        h: x.h
+                    })),
+                {
+                    mode: 1,
+                    motion: [0, 0, 0, 0],
+                    pbr: [0.05, 0.8, 0, 4],
+                    near: TOWN_NEAR,
+                    far: TOWN_FAR,
+                    thin: false
+                }
+            )
+        );
+        t.figures.forEach((f, b) =>
+            group(
+                `folk-${a}-${b}`,
+                l => (t.kind === 'colonia' ? colonistMesh(f, l) : nativeMesh(f, l)),
+                t.walkers
+                    .filter(w => w.figure === b)
+                    .map(w => ({
+                        x: w.x,
+                        y: w.y,
+                        z: w.z,
+                        s: w.s,
+                        r: w.tint[0],
+                        g: w.tint[1],
+                        b: w.tint[2],
+                        h: walkHeading(w.h, w.slope)
+                    })),
+                {
+                    mode: 7,
+                    motion: [WALK_SPEED, WALK[t.kind], 0, t.kind === 'colonia' ? f.legs : nativeLegs(f)],
+                    pbr: [0, 0.75, 0, 0],
+                    near: FOLK_NEAR,
+                    far: FOLK_FAR,
+                    thin: true
+                }
+            )
+        );
+    });
+}
+
+/** The streets, in the material of the place, and the works outside the colony. */
+function uploadStreets(s, R, made) {
+    // Streets in the material of each kind of colony (1.66.0): light rover tracks on the regolith of the
+    // sealed outposts, packed soil with the colour of the biomass in the symbiotic settlements,
+    // sintered regolith in the adapted towns; lamps and pipelines along them in one more mesh.
+    const rock = s.genome.palette.rock,
+        pig = s.genome.palette.pigment,
+        colony = (s.settlements || []).find(t => t.kind === 'colonia'),
+        typ = colony?.typology;
+    const road =
+        typ === 'sigillato'
+            ? rock.map(v => 0.35 + v * 0.25)
+            : typ === 'simbiotico'
+              ? rock.map((v, q) => (v * 0.7 + pig[q] * 0.3) * 0.5 + 0.08)
+              : rock.map(v => v * 0.45 + 0.12);
+    R.makeMesh(
+        'planet-streets',
+        streetMesh(s.settlements || [], {
+            road: [...road, 1],
+            path: [...rock.map(v => v * 0.55 + 0.18), 1]
+        })
+    );
+    if (colony) R.makeMesh('planet-works', made.get('planet-works') || worksMesh(colony));
+
+    return typ;
+}
+
+/** The plume of the geyser, where the planet has one. */
+function uploadGeyser(R, s) {
+    R.deleteInstances?.('planet-geyser');
+    const geyser = s.places.find(p => p.event === 'eruzione di geyser');
+    if (geyser) {
+        const r = random(s.index + 77),
+            q = geyser.position;
+        R.makeInstances(
+            'planet-geyser',
+            'lowSphere',
+            packItems(
+                Array.from({ length: 46 }, () => ({
+                    x: q[0] + (r() - 0.5) * 1.2,
+                    y: q[1] + 0.2,
+                    z: q[2] + (r() - 0.5) * 1.2,
+                    s: 0.7 + r() * 0.8,
+                    r: 0.92,
+                    g: 0.94,
+                    b: 0.96,
+                    h: r() * 6.283
+                }))
+            )
+        );
+    }
+}
+
 export const surfaceMethods = {
     activateBiome(index) {
         const key = planetProfile(index).biome;
@@ -45,6 +156,199 @@ export const surfaceMethods = {
     prefetchPlanet(index) {
         if (Number.isInteger(index) && planetGenomes()[index] && this.uploadedPlanet !== 'planet-' + index)
             this.zones?.wantSurface(index, GROUND_EAGER);
+    },
+
+    /** The sites, the rare places and the minor ones: nothing is built yet. */
+    resetFeatures(R, s) {
+        (this.featureNear || []).forEach((on, j) => {
+            if (on) R.deleteMesh?.('zone-near-' + j);
+        });
+        // The minor places (1.78.0) follow, with the same two levels of detail.
+        this.features = [
+            ...s.sites.map((o, index) => ({ type: 'site', index, o })),
+            ...s.rares.map((o, index) => ({ type: 'rare', index, o })),
+            ...s.finds.map((o, index) => ({ type: 'find', index, o }))
+        ];
+        this.featureBuilt = this.features.map(() => 0);
+        this.featureFar = [];
+        this.featureNear = [];
+        this.nearOn = new Set();
+        this.farDirty = new Set();
+        this.siteBlocks = [];
+        for (const t of [0, 1, 2, 3]) R.deleteMesh?.('zone-far-' + t);
+        this.farTiles = [0, 0, 0, 0];
+    },
+
+    /** The grids of the ground, taken from the approach or from the worker when they are ready. */
+    prepareGround(R, s, ready) {
+        // The ground streamed around the camera (1.70.0, src/worlds/clipmap.js): six nested grids up to the
+        // horizon, centred here on the view of the stations and moved with the camera at every frame.
+        // Since 1.77.0 the three outer grids, beyond 256 units, are built in the next frames (GROUND_EAGER, GROUND_MS).
+        for (let k = 0; k < GROUND_LEVELS; k++) R.deleteMesh?.('planet-ground-' + k);
+        // Back over the base in flight (1.96.0) the ground comes prepared round the ship (prepareRegion).
+        const back = this.prepared?.key === s.key ? this.prepared : null;
+        this.prepared = null;
+        this.ground = new GroundClipmap(s);
+        for (const k of back?.ground
+            ? this.ground.adopt(back.ground)
+            : ready?.ground
+              ? this.ground.adopt(ready.ground)
+              : this.ground.update(2, 2, GROUND_EAGER))
+            R.makeMesh('planet-ground-' + k, this.ground.levels[k].mesh);
+        // Rocks (1.71.0), plants and animals (1.72.0) of the biomes around the camera, in chunks of 64 units, made
+        // again when it changes chunk.
+        this.rockChunks = new Map();
+        this.rockKey = null;
+        for (const k of [0, 1, 2]) R.deleteInstances?.('biome-rocks-' + k);
+    },
+
+    /** The explorer, the jetpack and the rover, in the style of the colony. */
+    uploadExplorer({ typ0, s, R, made }) {
+        this.explorerFigure = colonistSpec('zaino', GEAR[typ0], s.index % 4);
+        this.explorerData = new Float32Array(8);
+        const em = colonistMesh(this.explorerFigure, 0);
+        R.makeMesh('explorer-mesh', em);
+        R.makeInstances('explorer', 'explorer-mesh', this.explorerData);
+        // The two nozzles of the jetpack (1.76.0) under the back of the pack, the rearmost part of the figure.
+        const J = jetMeshes(em);
+        R.makeMesh('jet-flame', J.flame);
+        R.makeMesh('jet-plume', J.plume);
+        this.jetAt = J.at;
+        R.makeMesh('planet-rover', made.get('planet-rover') || roverMesh(archPalette(s.genome, typ0), typ0, 0));
+    },
+
+    /** The ship on the ground. */
+    uploadLander(R) {
+        // The ship of the explorer and the pad of the base (1.75.0); the legs follow the ground of each landing.
+        // The meshes of the ship of the hangar (1.99.0), made again when another ship is chosen.
+        if (this.landerReady !== currentShip().key) {
+            const L = landerMeshes();
+            L.hulls.forEach((m, l) => R.makeMesh('lander-hull-' + l, m));
+            R.makeMesh('lander-ramp', L.ramp);
+            R.makeMesh('lander-plume', L.plume);
+            R.makeMesh('lander-flame', L.flame);
+            R.makeMesh('lander-exhaust', L.exhaust);
+            if (!this.landerReady) R.makeMesh('lander-pad', padMesh());
+            this.landerReady = L.key;
+        }
+        this.legKey = null;
+        this.dustKey = null;
+        R.deleteInstances?.('lander-dust');
+    },
+
+    /** Everything the renderer needs of a planet seen for the first time. */
+    uploadPlanet(index, ready, s) {
+        const R = this.R;
+        this.zones?.forget(index);
+        this.featureAsked = new Set();
+        // Whether this landing found its surface made by the worker (read by the screenshots of the collaudo).
+        this.madeAhead = !!ready;
+        // Structures, wrecks and ruins (1.73.0) and rare places (1.74.0) of the zone, before the ground: the rare
+        // places may shape it (craters, lava pits, hot springs, salt flats, dunes). Their models are built when
+        // the camera comes near (zoneModels).
+        // The pad of the base (1.75.0) is levelled after them, clear of both (src/worlds/lander.js).
+        prepareZone(s);
+        this.resetFeatures(R, s);
+        this.prepareGround(R, s, ready);
+        if (!this.planetMeshes) {
+            R.makeMesh('world-tuft', tuft());
+            R.makeMesh('world-rock', rock());
+            R.makeMesh('world-slab', slab());
+            R.makeMesh('world-spire', spire());
+            R.makeMesh('planet-station', stationMesh());
+            R.makeMesh('planet-sea', seaPlane(900, 900, 180, 180));
+            R.makeMesh('planet-sea-far', seaRing(HORIZON, 448));
+            for (const [id, make] of Object.entries(MESHES)) R.makeMesh(id, make());
+            this.planetMeshes = true;
+        }
+        // Species, rocks, geyser plume and aurora of this planet.
+        const sc = surfaceScatter(s);
+        // The endemic species of the biomes (1.72.0) follow those of the planet: they live only in the zone,
+        // where zoneChunks places them with the other species of each biome.
+        this.population = [
+            ...sc.species,
+            ...(s.endemics || []).map((sp, j) => ({
+                species: sp,
+                instances: [],
+                centre: null,
+                index: sc.species.length + j
+            }))
+        ];
+        this.planetCounts = [sc.species.reduce((n, p) => n + p.instances.length, 0), sc.rocks.length];
+        this.lifeAt = null;
+        this.lifeSets = s.field?.biomes ? assemblages(s, this.population) : null;
+        this.zoneAnimals = [];
+        if (R.makeInstances) {
+            for (const G of this.groups || [])
+                for (const l of [0, 1]) {
+                    R.deleteInstances?.(G.sets[l]);
+                    R.deleteMesh?.(G.meshes[l]);
+                }
+            R.makeInstances('planet-rocks', 'world-rock', packItems(sc.rocks));
+            // Groups drawn with instances in two levels of detail, each with two meshes and two instance sets
+            // with room for all its items: the species, the buildings of each type, the inhabitants of each figure.
+            // The meshes made by the worker of the zone (1.81.0, src/worlds/zone-jobs.js, landingMeshes) have the same names.
+            const made = new Map(ready?.meshes || []),
+                groups = (this.groups = []),
+                group = (name, mesh, items, o) => {
+                    const G = {
+                        meshes: [0, 1].map(l => (o.meshIds ? o.meshIds[l] : `${name}-mesh-${l}`)),
+                        sets: [0, 1].map(l => `${name}-${l}`),
+                        all: packItems(items),
+                        items,
+                        n: items.length,
+                        drawn: [0, 0],
+                        ...o
+                    };
+                    // Back on the same planet (1.96.0) the meshes of its species and buildings are already there.
+                    for (const l of [0, 1]) {
+                        if (!(this.meshPlanet === s.index && R.meshes?.has(G.meshes[l])))
+                            R.makeMesh(G.meshes[l], made.get(G.meshes[l]) || mesh(l));
+                        if (items.length) R.makeInstances(G.sets[l], G.meshes[l], G.all);
+                    }
+                    groups.push(G);
+                    return G;
+                };
+            this.population.forEach((p, k) => {
+                const sp = p.species,
+                    legs = LEGS[sp.form];
+                p.life = group(`life-${k}`, l => bodyMesh(sp.plan, l), p.instances, {
+                    meshIds: [`life-mesh-${k}-0`, `life-mesh-${k}-1`],
+                    mode: LIFE[sp.form][0],
+                    motion: legs ? [...LIFE[sp.form][1].slice(0, 3), legs(sp.plan)] : LIFE[sp.form][1],
+                    pbr: LIFE[sp.form][2],
+                    near: LIFE_NEAR,
+                    far: LIFE_FAR,
+                    thin: true,
+                    live: sp.kind === 'animal'
+                });
+            });
+            // Herds, packs, flocks and drifting colonies (1.65.0), and the day of the landing site.
+            // The clock of the day starts at the landing on the planet; the regions of the same planet keep it (1.96.0).
+            this.eco = ecosystem(s, sc.species);
+            this.day = dayOf(s.genome, s.site, s.light.direction);
+            if (this.dayPlanet !== s.index) {
+                this.landTime = null;
+                this.dayPlanet = s.index;
+            }
+            this.ecoTime = null;
+            uploadSettlements(s, group);
+            const typ = uploadStreets(s, R, made);
+            // The explorer and its rover (1.68.0), in the style of the colony or of the colony the planet would have.
+            const typ0 = typ || typologyOf(s.genome, s.species.length);
+            this.uploadExplorer({ typ0, s, R, made });
+            this.uploadLander(R);
+            uploadGeyser(R, s);
+        }
+        if (s.genome.events.includes('aurora'))
+            R.makeMesh('planet-aurora', curtain(Math.atan2(-Math.cos(0.6), -Math.sin(0.6)) - 0.35, 1.5, s.index % 7));
+        this.aurora = s.genome.events.includes('aurora');
+        this.uploadedPlanet = s.key;
+        this.builtWorld = null;
+        this.towers = s.stations.map(t => t.position);
+        this.terrain = { height: new Map(s.grid.cells.map((p, i) => [String(i), p])) };
+        this.meshPlanet = s.index;
+        this.groundFocus = null;
     },
 
     /** Landing surface generated from the planet's identity card; meshes are uploaded once per planet. Since 1.81.0
@@ -67,272 +371,7 @@ export const surfaceMethods = {
         this.surface = s;
         this.biome = s.key;
         if (this.uploadedPlanet !== s.key) {
-            const R = this.R;
-            this.zones?.forget(index);
-            this.featureAsked = new Set();
-            // Whether this landing found its surface made by the worker (read by the screenshots of the collaudo).
-            this.madeAhead = !!ready;
-            // Structures, wrecks and ruins (1.73.0) and rare places (1.74.0) of the zone, before the ground: the rare
-            // places may shape it (craters, lava pits, hot springs, salt flats, dunes). Their models are built when
-            // the camera comes near (zoneModels).
-            // The pad of the base (1.75.0) is levelled after them, clear of both (src/worlds/lander.js).
-            prepareZone(s);
-            (this.featureNear || []).forEach((on, j) => {
-                if (on) R.deleteMesh?.('zone-near-' + j);
-            });
-            // The minor places (1.78.0) follow, with the same two levels of detail.
-            this.features = [
-                ...s.sites.map((o, index) => ({ type: 'site', index, o })),
-                ...s.rares.map((o, index) => ({ type: 'rare', index, o })),
-                ...s.finds.map((o, index) => ({ type: 'find', index, o }))
-            ];
-            this.featureBuilt = this.features.map(() => 0);
-            this.featureFar = [];
-            this.featureNear = [];
-            this.nearOn = new Set();
-            this.farDirty = new Set();
-            this.siteBlocks = [];
-            for (const t of [0, 1, 2, 3]) R.deleteMesh?.('zone-far-' + t);
-            this.farTiles = [0, 0, 0, 0];
-            // The ground streamed around the camera (1.70.0, src/worlds/clipmap.js): six nested grids up to the
-            // horizon, centred here on the view of the stations and moved with the camera at every frame.
-            // Since 1.77.0 the three outer grids, beyond 256 units, are built in the next frames (GROUND_EAGER, GROUND_MS).
-            for (let k = 0; k < GROUND_LEVELS; k++) R.deleteMesh?.('planet-ground-' + k);
-            // Back over the base in flight (1.96.0) the ground comes prepared round the ship (prepareRegion).
-            const back = this.prepared?.key === s.key ? this.prepared : null;
-            this.prepared = null;
-            this.ground = new GroundClipmap(s);
-            for (const k of back?.ground
-                ? this.ground.adopt(back.ground)
-                : ready?.ground
-                  ? this.ground.adopt(ready.ground)
-                  : this.ground.update(2, 2, GROUND_EAGER))
-                R.makeMesh('planet-ground-' + k, this.ground.levels[k].mesh);
-            // Rocks (1.71.0), plants and animals (1.72.0) of the biomes around the camera, in chunks of 64 units, made
-            // again when it changes chunk.
-            this.rockChunks = new Map();
-            this.rockKey = null;
-            for (const k of [0, 1, 2]) R.deleteInstances?.('biome-rocks-' + k);
-            if (!this.planetMeshes) {
-                R.makeMesh('world-tuft', tuft());
-                R.makeMesh('world-rock', rock());
-                R.makeMesh('world-slab', slab());
-                R.makeMesh('world-spire', spire());
-                R.makeMesh('planet-station', stationMesh());
-                R.makeMesh('planet-sea', seaPlane(900, 900, 180, 180));
-                R.makeMesh('planet-sea-far', seaRing(HORIZON, 448));
-                for (const [id, make] of Object.entries(MESHES)) R.makeMesh(id, make());
-                this.planetMeshes = true;
-            }
-            // Species, rocks, geyser plume and aurora of this planet.
-            const sc = surfaceScatter(s);
-            // The endemic species of the biomes (1.72.0) follow those of the planet: they live only in the zone,
-            // where zoneChunks places them with the other species of each biome.
-            this.population = [
-                ...sc.species,
-                ...(s.endemics || []).map((sp, j) => ({
-                    species: sp,
-                    instances: [],
-                    centre: null,
-                    index: sc.species.length + j
-                }))
-            ];
-            this.planetCounts = [sc.species.reduce((n, p) => n + p.instances.length, 0), sc.rocks.length];
-            this.lifeAt = null;
-            this.lifeSets = s.field?.biomes ? assemblages(s, this.population) : null;
-            this.zoneAnimals = [];
-            if (R.makeInstances) {
-                for (const G of this.groups || [])
-                    for (const l of [0, 1]) {
-                        R.deleteInstances?.(G.sets[l]);
-                        R.deleteMesh?.(G.meshes[l]);
-                    }
-                R.makeInstances('planet-rocks', 'world-rock', packItems(sc.rocks));
-                // Groups drawn with instances in two levels of detail, each with two meshes and two instance sets
-                // with room for all its items: the species, the buildings of each type, the inhabitants of each figure.
-                // The meshes made by the worker of the zone (1.81.0, src/worlds/zone-jobs.js, landingMeshes) have the same names.
-                const made = new Map(ready?.meshes || []),
-                    groups = (this.groups = []),
-                    group = (name, mesh, items, o) => {
-                        const G = {
-                            meshes: [0, 1].map(l => (o.meshIds ? o.meshIds[l] : `${name}-mesh-${l}`)),
-                            sets: [0, 1].map(l => `${name}-${l}`),
-                            all: packItems(items),
-                            items,
-                            n: items.length,
-                            drawn: [0, 0],
-                            ...o
-                        };
-                        // Back on the same planet (1.96.0) the meshes of its species and buildings are already there.
-                        for (const l of [0, 1]) {
-                            if (!(this.meshPlanet === s.index && R.meshes?.has(G.meshes[l])))
-                                R.makeMesh(G.meshes[l], made.get(G.meshes[l]) || mesh(l));
-                            if (items.length) R.makeInstances(G.sets[l], G.meshes[l], G.all);
-                        }
-                        groups.push(G);
-                        return G;
-                    };
-                this.population.forEach((p, k) => {
-                    const sp = p.species,
-                        legs = LEGS[sp.form];
-                    p.life = group(`life-${k}`, l => bodyMesh(sp.plan, l), p.instances, {
-                        meshIds: [`life-mesh-${k}-0`, `life-mesh-${k}-1`],
-                        mode: LIFE[sp.form][0],
-                        motion: legs ? [...LIFE[sp.form][1].slice(0, 3), legs(sp.plan)] : LIFE[sp.form][1],
-                        pbr: LIFE[sp.form][2],
-                        near: LIFE_NEAR,
-                        far: LIFE_FAR,
-                        thin: true,
-                        live: sp.kind === 'animal'
-                    });
-                });
-                // Herds, packs, flocks and drifting colonies (1.65.0), and the day of the landing site.
-                // The clock of the day starts at the landing on the planet; the regions of the same planet keep it (1.96.0).
-                this.eco = ecosystem(s, sc.species);
-                this.day = dayOf(s.genome, s.site, s.light.direction);
-                if (this.dayPlanet !== s.index) {
-                    this.landTime = null;
-                    this.dayPlanet = s.index;
-                }
-                this.ecoTime = null;
-                (s.settlements || []).forEach((t, a) => {
-                    Object.entries(t.types).forEach(([type, spec], b) =>
-                        group(
-                            `town-${a}-${b}`,
-                            l => (t.kind === 'colonia' ? archMesh(spec, l) : buildingMesh(spec, l)),
-                            t.buildings
-                                .filter(x => x.type === type)
-                                .map(x => ({
-                                    x: x.x,
-                                    y: x.y,
-                                    z: x.z,
-                                    s: x.s,
-                                    r: x.tint[0],
-                                    g: x.tint[1],
-                                    b: x.tint[2],
-                                    h: x.h
-                                })),
-                            {
-                                mode: 1,
-                                motion: [0, 0, 0, 0],
-                                pbr: [0.05, 0.8, 0, 4],
-                                near: TOWN_NEAR,
-                                far: TOWN_FAR,
-                                thin: false
-                            }
-                        )
-                    );
-                    t.figures.forEach((f, b) =>
-                        group(
-                            `folk-${a}-${b}`,
-                            l => (t.kind === 'colonia' ? colonistMesh(f, l) : nativeMesh(f, l)),
-                            t.walkers
-                                .filter(w => w.figure === b)
-                                .map(w => ({
-                                    x: w.x,
-                                    y: w.y,
-                                    z: w.z,
-                                    s: w.s,
-                                    r: w.tint[0],
-                                    g: w.tint[1],
-                                    b: w.tint[2],
-                                    h: walkHeading(w.h, w.slope)
-                                })),
-                            {
-                                mode: 7,
-                                motion: [WALK_SPEED, WALK[t.kind], 0, t.kind === 'colonia' ? f.legs : nativeLegs(f)],
-                                pbr: [0, 0.75, 0, 0],
-                                near: FOLK_NEAR,
-                                far: FOLK_FAR,
-                                thin: true
-                            }
-                        )
-                    );
-                });
-                // Streets in the material of each kind of colony (1.66.0): light rover tracks on the regolith of the
-                // sealed outposts, packed soil with the colour of the biomass in the symbiotic settlements,
-                // sintered regolith in the adapted towns; lamps and pipelines along them in one more mesh.
-                const rock = s.genome.palette.rock,
-                    pig = s.genome.palette.pigment,
-                    colony = (s.settlements || []).find(t => t.kind === 'colonia'),
-                    typ = colony?.typology;
-                const road =
-                    typ === 'sigillato'
-                        ? rock.map(v => 0.35 + v * 0.25)
-                        : typ === 'simbiotico'
-                          ? rock.map((v, q) => (v * 0.7 + pig[q] * 0.3) * 0.5 + 0.08)
-                          : rock.map(v => v * 0.45 + 0.12);
-                R.makeMesh(
-                    'planet-streets',
-                    streetMesh(s.settlements || [], {
-                        road: [...road, 1],
-                        path: [...rock.map(v => v * 0.55 + 0.18), 1]
-                    })
-                );
-                if (colony) R.makeMesh('planet-works', made.get('planet-works') || worksMesh(colony));
-                // The explorer and its rover (1.68.0), in the style of the colony or of the colony the planet would have.
-                const typ0 = typ || typologyOf(s.genome, s.species.length);
-                this.explorerFigure = colonistSpec('zaino', GEAR[typ0], s.index % 4);
-                this.explorerData = new Float32Array(8);
-                const em = colonistMesh(this.explorerFigure, 0);
-                R.makeMesh('explorer-mesh', em);
-                R.makeInstances('explorer', 'explorer-mesh', this.explorerData);
-                // The two nozzles of the jetpack (1.76.0) under the back of the pack, the rearmost part of the figure.
-                const J = jetMeshes(em);
-                R.makeMesh('jet-flame', J.flame);
-                R.makeMesh('jet-plume', J.plume);
-                this.jetAt = J.at;
-                R.makeMesh('planet-rover', made.get('planet-rover') || roverMesh(archPalette(s.genome, typ0), typ0, 0));
-                // The ship of the explorer and the pad of the base (1.75.0); the legs follow the ground of each landing.
-                // The meshes of the ship of the hangar (1.99.0), made again when another ship is chosen.
-                if (this.landerReady !== currentShip().key) {
-                    const L = landerMeshes();
-                    L.hulls.forEach((m, l) => R.makeMesh('lander-hull-' + l, m));
-                    R.makeMesh('lander-ramp', L.ramp);
-                    R.makeMesh('lander-plume', L.plume);
-                    R.makeMesh('lander-flame', L.flame);
-                    R.makeMesh('lander-exhaust', L.exhaust);
-                    if (!this.landerReady) R.makeMesh('lander-pad', padMesh());
-                    this.landerReady = L.key;
-                }
-                this.legKey = null;
-                this.dustKey = null;
-                R.deleteInstances?.('lander-dust');
-                R.deleteInstances?.('planet-geyser');
-                const geyser = s.places.find(p => p.event === 'eruzione di geyser');
-                if (geyser) {
-                    const r = random(s.index + 77),
-                        q = geyser.position;
-                    R.makeInstances(
-                        'planet-geyser',
-                        'lowSphere',
-                        packItems(
-                            Array.from({ length: 46 }, () => ({
-                                x: q[0] + (r() - 0.5) * 1.2,
-                                y: q[1] + 0.2,
-                                z: q[2] + (r() - 0.5) * 1.2,
-                                s: 0.7 + r() * 0.8,
-                                r: 0.92,
-                                g: 0.94,
-                                b: 0.96,
-                                h: r() * 6.283
-                            }))
-                        )
-                    );
-                }
-            }
-            if (s.genome.events.includes('aurora'))
-                R.makeMesh(
-                    'planet-aurora',
-                    curtain(Math.atan2(-Math.cos(0.6), -Math.sin(0.6)) - 0.35, 1.5, s.index % 7)
-                );
-            this.aurora = s.genome.events.includes('aurora');
-            this.uploadedPlanet = s.key;
-            this.builtWorld = null;
-            this.towers = s.stations.map(t => t.position);
-            this.terrain = { height: new Map(s.grid.cells.map((p, i) => [String(i), p])) };
-            this.meshPlanet = s.index;
-            this.groundFocus = null;
+            this.uploadPlanet(index, ready, s);
         }
     },
 

@@ -42,16 +42,9 @@ export const systemMethods = {
         return this.systems[id]?.position || [0, 0, 0];
     },
 
-    drawSystem(s) {
-        const R = this.R,
-            id = this.travelling ? this.travelSystem : s.system,
-            system = this.systems[id];
-        if (!system) return;
-        const scale = this.cameraSpace === 'galaxy' ? SYSTEM_SCALE : 1,
-            origin = this.cameraSpace === 'galaxy' ? system.position : [0, 0, 0];
-        const map = p => p.map((v, i) => origin[i] + v * scale),
-            starColor = systemStarLight(id),
-            starRadius = system.starRadius * scale;
+    /** The star, its corona and its glow. */
+    drawStar(p) {
+        const { R, origin, starRadius, s, starColor, id } = p;
         R.drawMesh('fineSphere', this.vp, transform(...origin, starRadius, s.time * 0.025), {
             eye: this.eye,
             material: 9,
@@ -78,6 +71,11 @@ export const systemMethods = {
                 radius: starRadius,
                 center: origin
             });
+    },
+
+    /** The belts: their rocks are built when the system is first seen. */
+    drawBelts(p) {
+        const { system, id, R, origin, scale, s } = p;
         // Belts (1.60.0): every ring turns with the angular speed of an orbit at its radius, inner rings faster.
         // Their meshes are built when a system is first drawn; the belts of the three systems drawn last stay.
         if (system.belts && !this.beltBuilt?.includes(id)) {
@@ -116,6 +114,51 @@ export const systemMethods = {
                 opacity: icy ? 0.8 : 0.95
             });
         });
+    },
+
+    /** The coma and the two tails, of ions and of dust. */
+    drawCometTails(p, act, head, coma, st) {
+        const { R, scale } = p;
+        if (act > 0) {
+            R.drawMesh('sphere', this.vp, transform(...head, coma * 2.6), {
+                eye: this.eye,
+                material: 17,
+                tint: [0.72, 0.88, 1, 1],
+                opacity: 0.45 + 0.45 * act,
+                radius: coma,
+                center: head
+            });
+            const ion = (0.4 + 7 * act ** 0.7) * scale,
+                dust = (0.3 + 5 * act ** 0.7) * scale,
+                trail = normal(st.out.map((v, i) => v * 0.85 - st.ahead[i] * 0.5));
+            R.drawMesh(
+                'comet-ion',
+                this.vp,
+                basisMatrix(
+                    head,
+                    st.out,
+                    st.ahead.map(v => -v),
+                    ion
+                ),
+                { eye: this.eye, material: 14, tint: [0.25, 0.62, 1, 1], opacity: 0.75 * Math.min(1, act * 3) }
+            );
+            R.drawMesh(
+                'comet-dust',
+                this.vp,
+                basisMatrix(
+                    head,
+                    trail,
+                    st.ahead.map(v => -v),
+                    dust
+                ),
+                { eye: this.eye, material: 14, tint: [0.85, 0.72, 0.45, 1], opacity: 0.6 * Math.min(1, act * 3) }
+            );
+        }
+    },
+
+    /** The comets, their streams and their names. */
+    drawComets(p) {
+        const { system, s, map, scale, R, id, origin } = p;
         // Comets on their ellipses: nucleus, coma and tails grow near the star; the ion tail points away from it,
         // the dust tail bends back along the orbit. The meteoroid stream marks the whole orbit.
         (system.comets || []).forEach((c, k) => {
@@ -137,41 +180,7 @@ export const systemMethods = {
                     instanceMode: 6,
                     blend: true
                 });
-            if (act > 0) {
-                R.drawMesh('sphere', this.vp, transform(...head, coma * 2.6), {
-                    eye: this.eye,
-                    material: 17,
-                    tint: [0.72, 0.88, 1, 1],
-                    opacity: 0.45 + 0.45 * act,
-                    radius: coma,
-                    center: head
-                });
-                const ion = (0.4 + 7 * act ** 0.7) * scale,
-                    dust = (0.3 + 5 * act ** 0.7) * scale,
-                    trail = normal(st.out.map((v, i) => v * 0.85 - st.ahead[i] * 0.5));
-                R.drawMesh(
-                    'comet-ion',
-                    this.vp,
-                    basisMatrix(
-                        head,
-                        st.out,
-                        st.ahead.map(v => -v),
-                        ion
-                    ),
-                    { eye: this.eye, material: 14, tint: [0.25, 0.62, 1, 1], opacity: 0.75 * Math.min(1, act * 3) }
-                );
-                R.drawMesh(
-                    'comet-dust',
-                    this.vp,
-                    basisMatrix(
-                        head,
-                        trail,
-                        st.ahead.map(v => -v),
-                        dust
-                    ),
-                    { eye: this.eye, material: 14, tint: [0.85, 0.72, 0.45, 1], opacity: 0.6 * Math.min(1, act * 3) }
-                );
-            }
+            this.drawCometTails(p, act, head, coma, st);
             if (s.scene === 'system' && !this.travelling) {
                 const xy = project(head, this.vp, R.w, R.h),
                     apparent = (coma * R.h) / (2 * Math.tan(this.fov / 2) * xy[2]);
@@ -191,6 +200,11 @@ export const systemMethods = {
                 });
             }
         });
+    },
+
+    /** The planets and their orbits. */
+    drawBodies(p) {
+        const { system, s, map, scale, R, origin } = p;
         for (const body of system.bodies) {
             const p = bodyAtTime(body, s.time),
                 center = map(p.position),
@@ -225,6 +239,24 @@ export const systemMethods = {
                     worldRadius: radius
                 });
         }
+    },
+
+    drawSystem(s) {
+        const R = this.R,
+            id = this.travelling ? this.travelSystem : s.system,
+            system = this.systems[id];
+        if (!system) return;
+        const scale = this.cameraSpace === 'galaxy' ? SYSTEM_SCALE : 1,
+            origin = this.cameraSpace === 'galaxy' ? system.position : [0, 0, 0];
+        const map = p => p.map((v, i) => origin[i] + v * scale),
+            starColor = systemStarLight(id),
+            starRadius = system.starRadius * scale;
+        // The system being drawn: where it is, how large, and the light of its star.
+        const p = { R, s, id, system, scale, origin, map, starColor, starRadius };
+        this.drawStar(p);
+        this.drawBelts(p);
+        this.drawComets(p);
+        this.drawBodies(p);
         if (!this.travelling && this.cameraSpace === 'system') {
             this.drawStations(s, id, system);
             this.drawPorts(s, system);
