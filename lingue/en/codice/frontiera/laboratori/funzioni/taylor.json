@@ -1,0 +1,13 @@
+{
+ "Polinomi di Taylor": "Taylor polynomials",
+ "punto x": "point x",
+ "punto forte": "punto forte",
+ "grado del polinomio": "degree of the polynomial",
+ "valore della funzione": "value of the function",
+ "valore del polinomio": "value of the polynomial",
+ "scarto in x": "error at x",
+ "zona con scarto sotto 0,05": "zone with error below 0.05",
+ "secante spessa": "secante spessa",
+ "In x = {0} il polinomio di grado {1} dà {2}, la funzione {3}: lo scarto è {4}.": "At x = {0} the polynomial of degree {1} gives {2}, the function {3}: the error is {4}.",
+ "minore di un decimillesimo": "less than one ten-thousandth"
+}

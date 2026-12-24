@@ -1,0 +1,11 @@
+{
+ "Limiti: le due fasce": "Limits: the two bands",
+ "tolleranza ε": "tolerance ε",
+ "limite proposto L": "proposed limit L",
+ "distanza δ trovata": "distance δ found",
+ "valore della funzione nel punto": "value of the function at the point",
+ "Con ε = {0} basta δ = {1}: per ogni x più vicino di così a {2}, e diverso da {3}, la curva resta nella fascia attorno a {4}.": "With ε = {0}, δ = {1} is enough: for every x closer than that to {2}, and different from {3}, the curve stays in the band around {4}.",
+ "Con ε = {0} ogni δ fallisce: vicino quanto si vuole a {1} la curva esce dalla fascia attorno a {2}.": "With ε = {0} every δ fails: as close as we like to {1} the curve leaves the band around {2}.",
+ "!assente": "none",
+ "!nessuna": "none"
+}

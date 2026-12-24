@@ -1,7 +1,27 @@
-/** L'indice dei laboratori di frontiera (3.2.0): il nome, la galassia, la stazione che lo
- * ospita, che cosa si impara e il modulo che lo apre. Un
- * laboratorio si carica quando serve. */
+/** L'indice dei laboratori di frontiera (3.2.0): il nome, la galassia, la stazione che lo ospita, che cosa si impara e il
+ * modulo che lo apre. Un laboratorio si carica quando serve. */
 export const LABORATORI = {
+    successioni: {
+        nome: 'Successioni e somme',
+        galassia: 'matematica',
+        stazione: 'successioni-e-serie-numeriche',
+        testo: 'Stringi una fascia attorno a un limite e trova l’indice da cui nessun termine ne esce più.',
+        apri: () => import('./successioni.js')
+    },
+    funzioni: {
+        nome: 'Funzioni da vicino',
+        galassia: 'matematica',
+        stazione: 'limiti-e-continuita',
+        testo: 'La stessa curva con sei strumenti: limiti, secanti, derivata, polinomi di Taylor, aree e aree senza fine.',
+        apri: () => import('./funzioni.js')
+    },
+    fourier: {
+        nome: 'Armoniche',
+        galassia: 'matematica',
+        stazione: 'serie-di-potenze-e-di-fourier',
+        testo: 'Ricostruisci un’onda sommando seni e coseni e guarda quanta energia raccoglie ogni armonica.',
+        apri: () => import('./fourier.js')
+    },
     gauss: {
         nome: 'Eliminazione di Gauss',
         galassia: 'matematica',

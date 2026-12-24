@@ -1,0 +1,293 @@
+unit: successioni-e-serie-numeriche-2
+titolo: Epsilon, N e le regole del limite ¦ Epsilon, N and the rules of limits
+sottotitolo: La definizione che toglie ogni ambiguità, e i teoremi che permettono di usarla poco ¦ The definition that removes all ambiguity, and the theorems that let us use it rarely
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Una promessa da mantenere ¦ A promise to keep
+«La temperatura del forno tende a $200$ gradi.» Un tecnico chiede: «Fra quanto tempo starà entro un grado, e ci resterà?». E poi: «Entro un decimo? Entro un millesimo?». Che cosa bisogna saper rispondere perché la prima frase sia vera?
+@ “The temperature of the oven tends to $200$ degrees.” A technician asks: “How long before it is within one degree, and stays there?”. And then: “Within a tenth? Within a thousandth?”. What must we be able to answer for the first sentence to be true?
+:::
+Per quasi due secoli il calcolo infinitesimale funzionò appoggiandosi a frasi come «quantità infinitamente piccole» e «avvicinarsi quanto si vuole». I risultati erano giusti e i dubbi aumentavano. La soluzione arrivò nell'Ottocento con Cauchy e Weierstrass, e consiste nel trasformare quella conversazione con il tecnico in una definizione: a ogni tolleranza richiesta, un tempo dal quale la promessa è mantenuta per sempre.
+@ For almost two centuries infinitesimal calculus worked by leaning on phrases such as “infinitely small quantities” and “drawing as near as we like”. The results were right and the doubts grew. The solution came in the nineteenth century with Cauchy and Weierstrass, and consists in turning that conversation with the technician into a definition: for every tolerance requested, a time from which the promise is kept forever.
+
+# idea
+::: idea Un gioco a due ¦ A game for two
+Uno sceglie la tolleranza $\varepsilon$, piccola a piacere. L'altro risponde con un indice $N$ e garantisce che da lì in poi tutti i termini distano dal limite meno di $\varepsilon$. Se il secondo ha una risposta per qualunque richiesta, il limite è quello. Se esiste una sola tolleranza che lo mette in difficoltà, il limite proposto è sbagliato.
+@ One chooses the tolerance $\varepsilon$, as small as desired. The other answers with an index $N$ and guarantees that from there onwards all the terms are closer than $\varepsilon$ to the limit. If the second has an answer for any request, that is the limit. If there is a single tolerance that puts them in difficulty, the proposed limit is wrong.
+:::
+È il modo in cui si scrive un contratto di fornitura: il cliente fissa la qualità, il fornitore dichiara da quando la rispetta. Il contratto vale se copre tutte le qualità possibili e tutti i giorni successivi.
+@ It is how a supply contract is written: the client sets the quality, the supplier declares from when it is met. The contract is valid if it covers all possible qualities and all the following days.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- In un contratto si tollera qualche eccezione. Qui dopo $N$ le eccezioni sono vietate; prima di $N$ è permesso tutto.
+@ In a contract a few exceptions are tolerated. Here after $N$ exceptions are forbidden; before $N$ anything is allowed.
+- Il fornitore vuole consegnare presto. Alla definizione basta un $N$ qualunque che funzioni, anche enorme. Trovare il più piccolo è un problema a parte, utile quando si calcola.
+@ The supplier wants to deliver early. For the definition any $N$ that works is enough, even an enormous one. Finding the smallest is a separate problem, useful when computing.
+
+# esperimento
+::: previsione Dieci volte più precisi ¦ Ten times more precise
+Per $a_n=\tfrac1{\sqrt n}$ la tolleranza $0{,}1$ richiede $N=101$. Quale indice serve per la tolleranza $0{,}01$?
+@ For $a_n=\tfrac1{\sqrt n}$ the tolerance $0.1$ requires $N=101$. Which index is needed for the tolerance $0.01$?
+( ) Circa $200$
+@ About $200$
+( ) Circa $1000$
+@ About $1000$
+(x) Circa $10\,000$
+@ About $10\,000$
+( ) Circa $100\,000$
+@ About $100\,000$
+>>> esito
+$\tfrac1{\sqrt n}<0{,}01$ significa $n>10\,000$. Il legame fra $\varepsilon$ e $N$ dice quanto è veloce la convergenza: qui $N\approx\tfrac1{\varepsilon^2}$, lo stesso andamento dell'errore di un sondaggio. Per $\tfrac1{2^n}$ basterebbero tre o quattro passi in più.
+@ $\tfrac1{\sqrt n}<0.01$ means $n>10\,000$. The link between $\varepsilon$ and $N$ says how fast the convergence is: here $N\approx\tfrac1{\varepsilon^2}$, the same trend as the error of a survey. For $\tfrac1{2^n}$ three or four more steps would be enough.
+:::
+::: laboratorio successioni
+{"termine":"1+(-1)^n/n","limite":1,"eps":0.2,"quanti":40,"scelte":[{"nome":"1 + (−1)ⁿ/n","termine":"1+(-1)^n/n","limite":1},{"nome":"(−1)ⁿ","termine":"(-1)^n","limite":1},{"nome":"ln n / n","termine":"ln(n)/n","limite":0}]}
+---
+Gioca la parte di chi sceglie $\varepsilon$. Per la prima successione l'indice $N$ esiste sempre? Passa alla seconda, che vale $1$ un termine sì e uno no: con quale $\varepsilon$ la proposta $L=1$ fallisce?
+@ Play the part of the one who chooses $\varepsilon$. For the first sequence does the index $N$ always exist? Go to the second, which is $1$ at every other term: with which $\varepsilon$ does the proposal $L=1$ fail?
+:::
+La prima si avvicina a $1$ saltando da un lato all'altro: avvicinarsi sempre dalla stessa parte è facoltativo. La seconda torna sul valore $1$ infinite volte, e altrettante se ne allontana di $2$: per $\varepsilon<2$ nessun indice la trattiene. La terza sale fino a $n=3$ e poi scende a zero lentamente. Il comportamento iniziale è irrilevante, conta quello definitivo.
+@ The first approaches $1$ jumping from one side to the other: approaching always from the same side is optional. The second returns to the value $1$ infinitely many times, and as many times moves $2$ away from it: for $\varepsilon<2$ no index holds it. The third rises until $n=3$ and then slowly falls to zero. The initial behaviour is irrelevant, what counts is the final one.
+
+# formalismo
+::: definizione Limite di una successione ¦ Limit of a sequence
+$a_n\to L$ se per ogni $\varepsilon>0$ esiste un indice $N$ tale che $|a_n-L|<\varepsilon$ per tutti gli $n\ge N$. Si scrive $a_n\to+\infty$ se per ogni $M$ esiste $N$ tale che $a_n>M$ per tutti gli $n\ge N$.
+@ $a_n\to L$ if for every $\varepsilon>0$ there is an index $N$ such that $|a_n-L|<\varepsilon$ for all $n\ge N$. We write $a_n\to+\infty$ if for every $M$ there is $N$ such that $a_n>M$ for all $n\ge N$.
+:::
+::: lettura Quattro simboli, quattro ruoli ¦ Four symbols, four roles
+{{fig:fascia}}
+---
+$$|\parte{a}{a_n}-\parte{l}{L}|<\parte{e}{\varepsilon}\qquad\text{⟦per ogni ¦for every ⟧}n\ge\parte{n}{N}$$
+[e] $\varepsilon$ : la tolleranza, scelta da chi mette alla prova
+@ the tolerance, chosen by whoever puts to the test
+[n] $N$ : la risposta: da qui in poi la promessa vale sempre
+@ the answer: from here onwards the promise always holds
+[a] $a_n$ : i termini: prima di $N$ liberi, dopo dentro la fascia
+@ the terms: free before $N$, inside the band afterwards
+[l] $L$ : il limite, al centro della fascia
+@ the limit, at the centre of the band
+:::
+La definizione si usa di rado in modo diretto. Con essa si dimostrano alcune regole, e poi si usano le regole.
+@ The definition is rarely used directly. With it we prove some rules, and then we use the rules.
+::: legge Le regole di calcolo ¦ The rules of calculation
+Se $a_n\to a$ e $b_n\to b$: $a_n+b_n\to a+b$; $a_nb_n\to ab$; $\tfrac{a_n}{b_n}\to\tfrac ab$ se $b\neq0$. Se $a_n\le c_n\le b_n$ e $a=b$, allora $c_n\to a$: è il **teorema del confronto**.
+@ If $a_n\to a$ and $b_n\to b$: $a_n+b_n\to a+b$; $a_nb_n\to ab$; $\tfrac{a_n}{b_n}\to\tfrac ab$ if $b\neq0$. If $a_n\le c_n\le b_n$ and $a=b$, then $c_n\to a$: this is the **squeeze theorem**.
+:::
+Le regole tacciono sulle **forme indeterminate**, $\tfrac00$, $\tfrac\infty\infty$, $\infty-\infty$, $0\cdot\infty$, $1^\infty$: lì il risultato dipende dal caso, e bisogna trasformare l'espressione.
+@ The rules are silent about **indeterminate forms**, $\tfrac00$, $\tfrac\infty\infty$, $\infty-\infty$, $0\cdot\infty$, $1^\infty$: there the result depends on the case, and the expression must be transformed.
+::: legge Monotona e limitata converge ¦ Monotonic and bounded converges
+Una successione crescente e limitata superiormente converge, e il suo limite è l'estremo superiore dei valori.
+@ An increasing sequence that is bounded above converges, and its limit is the supremum of the values.
+:::
+Questo teorema dice che un limite esiste prima di conoscerlo. Una sua conseguenza per le serie: con addendi positivi, le somme parziali crescono, quindi la serie converge se e soltanto se resta sotto un tetto.
+@ This theorem says that a limit exists before we know it. One of its consequences for series: with positive terms, the partial sums increase, so the series converges if and only if it stays below a ceiling.
+Una **sottosuccessione** si ottiene scegliendo infiniti termini nell'ordine in cui si trovano, per esempio quelli di posto pari. Se una successione tende a $L$, tutte le sue sottosuccessioni tendono a $L$. Letta al contrario, questa frase è lo strumento più rapido per escludere un limite: basta trovare due sottosuccessioni che vanno in posti diversi. Per $(-1)^n$ i termini pari danno $1$ e quelli dispari $-1$, e la discussione è finita.
+@ A **subsequence** is obtained by choosing infinitely many terms in the order in which they stand, for example those in even positions. If a sequence tends to $L$, all its subsequences tend to $L$. Read the other way round, this sentence is the quickest tool for ruling out a limit: it is enough to find two subsequences that go to different places. For $(-1)^n$ the even terms give $1$ and the odd ones $-1$, and the discussion is over.
+Per le forme indeterminate con potenze la mossa da provare per prima è raccogliere il termine che cresce di più. In $\tfrac{4n^3-n}{2n^3+7n^2}$ si raccoglie $n^3$ sopra e sotto, e resta $\tfrac{4-1/n^2}{2+7/n}\to2$. Le quantità trascurate sono sparite perché, divise per quella dominante, tendono a zero.
+@ For indeterminate forms with powers the first move to try is to take out the term that grows most. In $\tfrac{4n^3-n}{2n^3+7n^2}$ we take out $n^3$ above and below, and $\tfrac{4-1/n^2}{2+7/n}\to2$ remains. The neglected quantities have disappeared because, divided by the dominant one, they tend to zero.
+| Risultato | Che cosa chiede | Che cosa dà |
+@ | Result | What it asks | What it gives |
+|---|---|---|
+| confronto | due successioni che stringono | il limite |
+@ | squeeze | two sequences that tighten | the limit |
+| monotona limitata | un verso e un tetto | l'esistenza |
+@ | bounded monotonic | a direction and a ceiling | existence |
+| Bolzano-Weierstrass | soltanto un recinto | una sottosuccessione che converge |
+@ | Bolzano-Weierstrass | only a fence | a convergent subsequence |
+| criterio di Cauchy | termini vicini fra loro | l'esistenza, senza conoscere il limite |
+@ | Cauchy's criterion | terms close to one another | existence, without knowing the limit |
+::: approfondimento Vicini fra loro, vicini a qualcosa ¦ Close to one another, close to something
+Una successione è **di Cauchy** se per ogni $\varepsilon$ esiste un $N$ oltre il quale due termini qualsiasi distano meno di $\varepsilon$. Il limite è assente dalla frase: si guardano soltanto i termini fra loro. Nei numeri reali ogni successione di Cauchy converge, e questa proprietà equivale alla completezza. Fra le sole frazioni fallisce: i valori $1$; $1{,}4$; $1{,}41$; $1{,}414$ si stringono fra loro e puntano a un buco. Il criterio ha un uso molto concreto. Un programma che cerca una soluzione per tentativi si ferma quando due tentativi successivi quasi coincidono, perché la soluzione gli è ignota. La regola chiede di più, che **tutti** i termini seguenti siano vicini, e la serie armonica mostra il pericolo: i suoi passi diventano minuscoli e la somma continua ad allontanarsi.
+@ A sequence is a **Cauchy sequence** if for every $\varepsilon$ there is an $N$ beyond which any two terms are less than $\varepsilon$ apart. The limit is absent from the sentence: we look only at the terms among themselves. In the real numbers every Cauchy sequence converges, and this property is equivalent to completeness. Among fractions alone it fails: the values $1$; $1.4$; $1.41$; $1.414$ tighten among themselves and aim at a hole. The criterion has a very concrete use. A program that looks for a solution by trial stops when two successive trials almost coincide, because the solution is unknown to it. The rule asks for more, that **all** the following terms be close, and the harmonic series shows the danger: its steps become tiny and the sum keeps moving away.
+:::
+
+# dimostrazione
+**Il limite è unico.** Se fossero due, $L\neq M$, si prenda $\varepsilon=\tfrac{|L-M|}2$. Da un certo punto in poi $|a_n-L|<\varepsilon$ e $|a_n-M|<\varepsilon$, quindi $|L-M|\le|L-a_n|+|a_n-M|<2\varepsilon=|L-M|$: assurdo. $\square$
+@ **The limit is unique.** If there were two, $L\neq M$, take $\varepsilon=\tfrac{|L-M|}2$. From some point on $|a_n-L|<\varepsilon$ and $|a_n-M|<\varepsilon$, hence $|L-M|\le|L-a_n|+|a_n-M|<2\varepsilon=|L-M|$: a contradiction. $\square$
+**La somma.** Dato $\varepsilon$, si chiede ad $a_n$ la tolleranza $\tfrac\varepsilon2$ e si ottiene $N_1$, lo stesso a $b_n$ e si ottiene $N_2$. Oltre il maggiore dei due, $|a_n+b_n-a-b|\le|a_n-a|+|b_n-b|<\varepsilon$. $\square$
+@ **The sum.** Given $\varepsilon$, we ask $a_n$ for the tolerance $\tfrac\varepsilon2$ and obtain $N_1$, and the same of $b_n$ to obtain $N_2$. Beyond the larger of the two, $|a_n+b_n-a-b|\le|a_n-a|+|b_n-b|<\varepsilon$. $\square$
+**Monotona e limitata.** Sia $s=\sup\{a_n\}$. Dato $\varepsilon$, qualche termine $a_N$ supera $s-\varepsilon$. La successione cresce, quindi per $n\ge N$ si ha $s-\varepsilon<a_N\le a_n\le s$. $\square$
+@ **Monotonic and bounded.** Let $s=\sup\{a_n\}$. Given $\varepsilon$, some term $a_N$ exceeds $s-\varepsilon$. The sequence increases, hence for $n\ge N$ we have $s-\varepsilon<a_N\le a_n\le s$. $\square$
+**Bolzano-Weierstrass.** La successione sta in un intervallo. Lo si divide a metà: in una delle due metà cadono infiniti termini. Si ripete. Gli intervalli incastrati stringono un punto $c$, e scegliendo un termine in ciascuno, con indici crescenti, si ottiene una sottosuccessione che tende a $c$. $\square$
+@ **Bolzano-Weierstrass.** The sequence lies in an interval. We divide it in half: infinitely many terms fall in one of the two halves. We repeat. The nested intervals tighten on a point $c$, and choosing a term in each, with increasing indices, we obtain a subsequence that tends to $c$. $\square$
+
+# esempi
+::: esempio Trovare N con la definizione ¦ Finding N with the definition
+Dimostrare che $\tfrac{2n+1}{n+3}\to2$ e trovare $N$ per $\varepsilon=0{,}01$.
+@ Prove that $\tfrac{2n+1}{n+3}\to2$ and find $N$ for $\varepsilon=0.01$.
+**La distanza.** $\left|\tfrac{2n+1}{n+3}-2\right|=\tfrac5{n+3}$.
+@ **The distance.** $\left|\tfrac{2n+1}{n+3}-2\right|=\tfrac5{n+3}$.
+**La condizione.** $\tfrac5{n+3}<\varepsilon$ equivale a $n>\tfrac5\varepsilon-3$: un indice esiste per ogni $\varepsilon$.
+@ **The condition.** $\tfrac5{n+3}<\varepsilon$ is equivalent to $n>\tfrac5\varepsilon-3$: an index exists for every $\varepsilon$.
+**Il numero.** Con $0{,}01$: $n>497$, quindi $N=498$.
+@ **The number.** With $0.01$: $n>497$, hence $N=498$.
+:::
+::: esempio Il numero e ¦ The number e
+Mostrare che $a_n=\left(1+\tfrac1n\right)^n$ converge.
+@ Show that $a_n=\left(1+\tfrac1n\right)^n$ converges.
+**Cresce.** Sviluppando il binomio, il termine di posto $k$ è $\tfrac1{k!}\left(1-\tfrac1n\right)\cdots\left(1-\tfrac{k-1}n\right)$: ogni parentesi cresce con $n$, e i termini aumentano di numero.
+@ **It increases.** Expanding the binomial, the term in position $k$ is $\tfrac1{k!}\left(1-\tfrac1n\right)\cdots\left(1-\tfrac{k-1}n\right)$: every bracket increases with $n$, and the terms grow in number.
+**È limitata.** Ogni termine è al più $\tfrac1{k!}\le\tfrac1{2^{k-1}}$, e la somma resta sotto $1+1+\tfrac12+\tfrac14+\dots=3$.
+@ **It is bounded.** Every term is at most $\tfrac1{k!}\le\tfrac1{2^{k-1}}$, and the sum stays below $1+1+\tfrac12+\tfrac14+\dots=3$.
+**La conclusione.** Il limite esiste ed è compreso fra $2$ e $3$: si chiama $e$. È il fattore di crescita di un capitale al $100\%$ annuo con interessi capitalizzati a ogni istante.
+@ **The conclusion.** The limit exists and lies between $2$ and $3$: it is called $e$. It is the growth factor of a capital at $100\%$ a year with interest compounded at every instant.
+:::
+::: esempio Una successione definita da se stessa ¦ A sequence defined by itself
+$a_1=1$ e $a_{n+1}=\sqrt{2+a_n}$. Converge? A che cosa?
+@ $a_1=1$ and $a_{n+1}=\sqrt{2+a_n}$. Does it converge? To what?
+**Il tetto.** Se $a_n<2$, allora $a_{n+1}<\sqrt4=2$: si resta sempre sotto $2$.
+@ **The ceiling.** If $a_n<2$, then $a_{n+1}<\sqrt4=2$: we always stay below $2$.
+**Il verso.** $a_{n+1}^2-a_n^2=2+a_n-a_n^2=(2-a_n)(1+a_n)>0$: cresce.
+@ **The direction.** $a_{n+1}^2-a_n^2=2+a_n-a_n^2=(2-a_n)(1+a_n)>0$: it increases.
+**Il valore.** Il limite esiste e soddisfa $L=\sqrt{2+L}$, cioè $L^2-L-2=0$: $L=2$. L'ultimo passo da solo sarebbe pericoloso, perché presuppone che il limite ci sia.
+@ **The value.** The limit exists and satisfies $L=\sqrt{2+L}$, that is $L^2-L-2=0$: $L=2$. The last step alone would be dangerous, because it assumes that the limit is there.
+:::
+Il programma cerca l'indice $N$ per tre successioni e tolleranze sempre più strette.
+@ The program looks for the index $N$ for three sequences and ever tighter tolerances.
+```python Da epsilon a N ¦ From epsilon to N
+from math import e
+
+⟦successioni¦sequences⟧ = {
+    "(1 + 1/n)^n": (lambda n: (1 + 1 / n) ** n, e),
+    "1 / 2^n": (lambda n: 0.5 ** n, 0),
+    "(2n+1)/(n+3)": (lambda n: (2 * n + 1) / (n + 3), 2),
+}
+for ⟦nome¦name⟧, (a, L) in ⟦successioni¦sequences⟧.items():
+    ⟦righe¦row⟧ = []
+    for eps in (0.3, 0.03, 0.003):
+        n = 1
+        while abs(a(n) - L) >= eps:
+            n += 1
+        ⟦righe¦row⟧.append(n)
+    print(f"{⟦nome¦name⟧:13} N = {⟦righe¦row⟧}")
+>>> uscita
+(1 + 1/n)^n   N = [13, 135, 1359]
+1 / 2^n       N = [4, 7, 10]
+(2n+1)/(n+3)  N = [48, 498, 4997]
+```
+Queste tre successioni si avvicinano sempre di più, quindi il primo indice buono vale per tutti i seguenti. Con una successione che oscilla la ricerca andrebbe fatta partendo dal fondo.
+@ These three sequences draw nearer and nearer, so the first good index holds for all the following ones. With a sequence that oscillates the search would have to start from the end.
+
+# errori
+::: errore Scambiare i due quantificatori ¦ Swapping the two quantifiers
+«Esiste $N$ che va bene per ogni $\varepsilon$» descrive una successione che da un certo punto in poi è uguale a $L$. Nella definizione $\varepsilon$ viene prima, e $N$ può dipendere da lui.
+@ “There is an $N$ that works for every $\varepsilon$” describes a sequence that from some point on is equal to $L$. In the definition $\varepsilon$ comes first, and $N$ may depend on it.
+:::
+::: errore Trattare infinito come un numero ¦ Treating infinity as a number
+$\infty-\infty$ è indeterminata: $(n+3)-n\to3$, $n^2-n\to+\infty$, $n-n^2\to-\infty$. Prima di concludere si raccoglie o si razionalizza.
+@ $\infty-\infty$ is indeterminate: $(n+3)-n\to3$, $n^2-n\to+\infty$, $n-n^2\to-\infty$. Before concluding we factor or rationalise.
+:::
+::: errore Calcolare il limite di una successione che manca di limite ¦ Calculating the limit of a sequence without a limit
+Con $a_{n+1}=2a_n+1$ e $a_1=1$, l'equazione $L=2L+1$ dà $L=-1$, mentre la successione vola a $+\infty$. Prima si dimostra che il limite esiste.
+@ With $a_{n+1}=2a_n+1$ and $a_1=1$, the equation $L=2L+1$ gives $L=-1$, while the sequence flies off to $+\infty$. First we prove that the limit exists.
+:::
+
+# esercizi
+::: esercizio Limiti di frazioni ¦ Limits of fractions [base]
+Calcola i limiti di $\tfrac{3n^2-n}{2n^2+5}$, $\tfrac{n+7}{n^2}$ e $\tfrac{n^3}{100n^2+1}$.
+@ Calculate the limits of $\tfrac{3n^2-n}{2n^2+5}$, $\tfrac{n+7}{n^2}$ and $\tfrac{n^3}{100n^2+1}$.
+>>> soluzione
+**Il metodo.** Si divide per la potenza più alta del denominatore.
+@ **The method.** We divide by the highest power of the denominator.
+---
+**I valori.** $\tfrac{3-1/n}{2+5/n^2}\to\tfrac32$; $\tfrac1n+\tfrac7{n^2}\to0$; $\tfrac n{100+1/n^2}\to+\infty$.
+@ **The values.** $\tfrac{3-1/n}{2+5/n^2}\to\tfrac32$; $\tfrac1n+\tfrac7{n^2}\to0$; $\tfrac n{100+1/n^2}\to+\infty$.
+:::
+::: esercizio Un confronto ¦ A squeeze [base]
+Trova il limite di $\tfrac{\sin n}{n}$ e quello di $\tfrac{n+\cos n}{2n}$.
+@ Find the limit of $\tfrac{\sin n}{n}$ and that of $\tfrac{n+\cos n}{2n}$.
+>>> soluzione
+**Il primo.** $-\tfrac1n\le\tfrac{\sin n}n\le\tfrac1n$: il limite è $0$.
+@ **The first.** $-\tfrac1n\le\tfrac{\sin n}n\le\tfrac1n$: the limit is $0$.
+---
+**Il secondo.** $\tfrac12+\tfrac{\cos n}{2n}\to\tfrac12$.
+@ **The second.** $\tfrac12+\tfrac{\cos n}{2n}\to\tfrac12$.
+:::
+::: esercizio Differenza di radici ¦ Difference of roots [medio]
+Calcola $\lim\left(\sqrt{n^2+3n}-n\right)$.
+@ Calculate $\lim\left(\sqrt{n^2+3n}-n\right)$.
+>>> soluzione
+**Razionalizzare.** Moltiplicando e dividendo per la somma: $\dfrac{3n}{\sqrt{n^2+3n}+n}$.
+@ **Rationalise.** Multiplying and dividing by the sum: $\dfrac{3n}{\sqrt{n^2+3n}+n}$.
+---
+**Dividere per $n$.** $\dfrac3{\sqrt{1+3/n}+1}\to\tfrac32$.
+@ **Divide by $n$.** $\dfrac3{\sqrt{1+3/n}+1}\to\tfrac32$.
+:::
+::: esercizio Il metodo antico converge ¦ The ancient method converges [medio]
+Sia $x_1=2$ e $x_{n+1}=\tfrac12\left(x_n+\tfrac2{x_n}\right)$. Dimostra che converge a $\sqrt2$.
+@ Let $x_1=2$ and $x_{n+1}=\tfrac12\left(x_n+\tfrac2{x_n}\right)$. Prove that it converges to $\sqrt2$.
+>>> soluzione
+**Sta sopra.** $x_{n+1}^2-2=\tfrac14\left(x_n-\tfrac2{x_n}\right)^2\ge0$, quindi $x_n\ge\sqrt2$ per ogni $n$.
+@ **It stays above.** $x_{n+1}^2-2=\tfrac14\left(x_n-\tfrac2{x_n}\right)^2\ge0$, hence $x_n\ge\sqrt2$ for every $n$.
+---
+**Decresce.** $x_n-x_{n+1}=\dfrac{x_n^2-2}{2x_n}\ge0$.
+@ **It decreases.** $x_n-x_{n+1}=\dfrac{x_n^2-2}{2x_n}\ge0$.
+---
+**Il limite.** Decrescente e limitata inferiormente: converge, e $L=\tfrac12\left(L+\tfrac2L\right)$ dà $L^2=2$.
+@ **The limit.** Decreasing and bounded below: it converges, and $L=\tfrac12\left(L+\tfrac2L\right)$ gives $L^2=2$.
+:::
+::: esercizio Media delle medie ¦ Mean of the means [avanzato]
+Se $a_n\to L$, dimostra che anche $m_n=\tfrac{a_1+\dots+a_n}n\to L$. Il contrario è vero?
+@ If $a_n\to L$, prove that $m_n=\tfrac{a_1+\dots+a_n}n\to L$ too. Is the converse true?
+>>> soluzione
+**Dividere in due.** Dato $\varepsilon$, sia $N$ l'indice da cui $|a_k-L|<\tfrac\varepsilon2$. Allora $|m_n-L|\le\tfrac1n\sum_{k<N}|a_k-L|+\tfrac1n\sum_{k=N}^n\tfrac\varepsilon2$.
+@ **Split in two.** Given $\varepsilon$, let $N$ be the index from which $|a_k-L|<\tfrac\varepsilon2$. Then $|m_n-L|\le\tfrac1n\sum_{k<N}|a_k-L|+\tfrac1n\sum_{k=N}^n\tfrac\varepsilon2$.
+---
+**La prima parte.** È un numero fisso diviso per $n$: da un certo punto in poi è minore di $\tfrac\varepsilon2$. La seconda è al più $\tfrac\varepsilon2$.
+@ **The first part.** It is a fixed number divided by $n$: from some point on it is less than $\tfrac\varepsilon2$. The second is at most $\tfrac\varepsilon2$.
+---
+**Il contrario.** Falso: per $(-1)^n$ le medie tendono a $0$ e la successione oscilla. La media dimentica le oscillazioni.
+@ **The converse.** False: for $(-1)^n$ the means tend to $0$ and the sequence oscillates. The mean forgets the oscillations.
+:::
+
+# domande
+::: domanda Cambiare i primi termini ¦ Changing the first terms
+Si cambiano i primi mille termini di una successione che tende a $5$. Il limite:
+@ The first thousand terms of a sequence that tends to $5$ are changed. The limit:
+(x) Resta $5$. | La definizione guarda soltanto ciò che accade da un certo indice in poi.
+@ Remains $5$. | The definition looks only at what happens from some index onwards.
+( ) Cambia, se i nuovi termini sono molto lontani da $5$. | Per ogni tolleranza basta scegliere $N$ maggiore di mille.
+@ Changes, if the new terms are far from $5$. | For every tolerance it is enough to choose $N$ greater than a thousand.
+( ) Può sparire. | Un numero finito di termini è senza effetto.
+@ May disappear. | A finite number of terms has no effect.
+:::
+::: domanda Dentro la fascia infinite volte ¦ Inside the band infinitely often
+Per ogni $\varepsilon$ infiniti termini distano da $L$ meno di $\varepsilon$. Allora:
+@ For every $\varepsilon$ infinitely many terms are closer than $\varepsilon$ to $L$. Then:
+( ) $a_n\to L$. | $(-1)^n$ è infinite volte uguale a $1$, senza avere limite.
+@ $a_n\to L$. | $(-1)^n$ is equal to $1$ infinitely often, without having a limit.
+(x) Una sottosuccessione tende a $L$. | Per il limite servirebbe che tutti i termini, da un certo indice, stessero nella fascia.
+@ A subsequence tends to $L$. | For the limit all the terms, from some index on, would have to lie in the band.
+( ) La successione è costante. | Gli altri termini sono liberi.
+@ The sequence is constant. | The other terms are free.
+:::
+::: domanda Un tetto e una direzione ¦ A ceiling and a direction
+Una successione cresce e resta sotto $10$. Che cosa si può affermare?
+@ A sequence increases and stays below $10$. What can be stated?
+( ) Tende a $10$. | $10$ è un tetto, e potrebbe essercene uno più basso.
+@ It tends to $10$. | $10$ is a ceiling, and there might be a lower one.
+( ) Niente, senza la formula. | Crescente e limitata basta per l'esistenza.
+@ Nothing, without the formula. | Increasing and bounded is enough for existence.
+(x) Ha un limite, minore o uguale a $10$. | Il limite è l'estremo superiore dei termini.
+@ It has a limit, less than or equal to $10$. | The limit is the supremum of the terms.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Per ogni $\varepsilon$ un indice $N$, e da lì in poi nessuna eccezione.
+@ For every $\varepsilon$ an index $N$, and from there onwards no exceptions.
+- I limiti rispettano somme, prodotti, quozienti; le forme indeterminate vanno trasformate.
+@ Limits respect sums, products, quotients; indeterminate forms must be transformed.
+- Crescente e limitata: il limite esiste.
+@ Increasing and bounded: the limit exists.
+- Nelle successioni definite da se stesse, prima l'esistenza, poi l'equazione.
+@ In sequences defined by themselves, existence first, then the equation.
+:::
+**Prima di questa lezione**: [Avvicinarsi senza arrivare](unit:successioni-e-serie-numeriche-1); [Il più piccolo dei maggioranti](unit:numeri-reali-e-complessi-2).
+@ **Before this lesson**: [Drawing near without arriving](unit:successioni-e-serie-numeriche-1); [The smallest of the upper bounds](unit:numeri-reali-e-complessi-2).
+**Dopo questa lezione**: [Riconoscere una serie che converge](unit:successioni-e-serie-numeriche-3).
+@ **After this lesson**: [Recognising a convergent series](unit:successioni-e-serie-numeriche-3).
+**Per approfondire**: M. Spivak, *Calculus*, il capitolo 22; W. Rudin, *Principi di analisi matematica*, il capitolo 3.
+@ **Further reading**: M. Spivak, *Calculus*, chapter 22; W. Rudin, *Principles of Mathematical Analysis*, chapter 3.

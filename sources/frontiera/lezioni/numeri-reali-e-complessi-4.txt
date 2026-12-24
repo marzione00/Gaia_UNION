@@ -1,0 +1,281 @@
+unit: numeri-reali-e-complessi-4
+titolo: Numeri in macchina, segnali che girano ¦ Machine numbers, turning signals
+sottotitolo: Che cosa resta dei numeri reali dentro un calcolatore, e come un numero complesso descrive un'onda ¦ What is left of the real numbers inside a computer, and how a complex number describes a wave
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Un conto che sorprende ¦ A surprising sum
+In quasi tutti i linguaggi di programmazione `0.1 + 0.2 == 0.3` risponde «falso». Il calcolatore sbaglia? E se un conto così semplice dà un errore, come ci si può fidare di una previsione del tempo?
+@ In almost every programming language `0.1 + 0.2 == 0.3` answers “false”. Is the computer wrong? And if such a simple calculation gives an error, how can we trust a weather forecast?
+:::
+Un calcolatore ha una memoria finita e i numeri reali hanno infinite cifre. Dentro la macchina vive quindi un sostituto: un insieme finito di frazioni, distribuito con astuzia, su cui ogni operazione viene arrotondata. Conoscerne le regole permette di prevedere l'errore e di scrivere programmi affidabili. La seconda parte della lezione usa i numeri complessi per ciò che li rende indispensabili a chi progetta radio, motori e circuiti: descrivere con un numero solo un'oscillazione intera.
+@ A computer has a finite memory and real numbers have infinitely many digits. Inside the machine there therefore lives a substitute: a finite set of fractions, cleverly distributed, on which every operation is rounded. Knowing its rules lets us predict the error and write reliable programs. The second part of the lesson uses complex numbers for what makes them indispensable to those who design radios, motors and circuits: describing a whole oscillation with a single number.
+
+# idea
+::: idea Un righello con le tacche che si allargano ¦ A ruler whose marks spread out
+I numeri della macchina sono le tacche di un righello speciale. Vicino allo zero sono fittissime; a ogni potenza di due la distanza fra una tacca e la seguente raddoppia. Così l'errore **relativo** è sempre lo stesso, circa una parte su dieci milioni di miliardi, per la massa di un elettrone e per quella di una galassia.
+@ Machine numbers are the marks of a special ruler. Near zero they are extremely dense; at every power of two the distance between one mark and the next doubles. In this way the **relative** error is always the same, about one part in ten million billion, for the mass of an electron and for that of a galaxy.
+:::
+La notazione scientifica fa la stessa cosa: $6{,}02\cdot 10^{23}$ e $9{,}11\cdot 10^{-31}$ hanno tre cifre significative ciascuno, e un ordine di grandezza a parte.
+@ Scientific notation does the same: $6.02\cdot 10^{23}$ and $9.11\cdot 10^{-31}$ have three significant digits each, and an order of magnitude apart from them.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- La notazione scientifica usa la base dieci. La macchina usa la base due, e in base due $\tfrac1{10}$ ha infinite cifre, come $\tfrac13$ in base dieci.
+@ Scientific notation uses base ten. The machine uses base two, and in base two $\tfrac1{10}$ has infinitely many digits, like $\tfrac13$ in base ten.
+- A mano si aggiungono cifre quando servono. La macchina ha cinquantatré cifre binarie per ogni passaggio, e quelle perse in un passaggio sono perse per sempre.
+@ By hand we add digits when they are needed. The machine has fifty-three binary digits for every step, and those lost in a step are lost forever.
+
+# esperimento
+::: previsione Aggiungere uno a un numero enorme ¦ Adding one to an enormous number
+Con la doppia precisione usata da quasi tutti i programmi, quanto fa $(10^{16}+1)-10^{16}$?
+@ With the double precision used by almost all programs, what is $(10^{16}+1)-10^{16}$?
+( ) $1$
+@ $1$
+(x) $0$
+@ $0$
+( ) Un errore che ferma il programma
+@ An error that stops the program
+( ) $0{,}999\dots$
+@ $0.999\dots$
+>>> esito
+Oltre $2^{53}\approx 9\cdot 10^{15}$ le tacche del righello distano più di $1$. Il numero $10^{16}+1$ cade fra due tacche e viene riportato a $10^{16}$. Con le parentesi spostate, $10^{16}+(1-10^{16})$, l'errore è diverso: in macchina la somma smette di essere associativa.
+@ Beyond $2^{53}\approx 9\cdot 10^{15}$ the marks of the ruler are more than $1$ apart. The number $10^{16}+1$ falls between two marks and is brought back to $10^{16}$. With the brackets moved, $10^{16}+(1-10^{16})$, the error is different: in the machine addition ceases to be associative.
+:::
+::: laboratorio successioni
+{"termine":"exp(-n/10)*cos(n/2)","limite":0,"eps":0.1,"quanti":80}
+---
+È un'oscillazione che si smorza: la parte reale di un numero complesso che gira e si accorcia. Da quale termine resta nella fascia larga $0{,}1$? Riduci $\varepsilon$ di dieci volte: di quanto si sposta l'indice?
+@ It is an oscillation dying out: the real part of a complex number that turns and shortens. From which term does it stay in the band of width $0.1$? Reduce $\varepsilon$ ten times: by how much does the index move?
+:::
+La lunghezza della freccia si riduce di un fattore $e^{-1/10}\approx 0{,}905$ a ogni passo. Dividere la tolleranza per dieci richiede circa $10\ln10\approx 23$ passi in più, sempre gli stessi. È il comportamento di una corda pizzicata, di un ammortizzatore, della carica di un condensatore: un numero complesso ne contiene frequenza e smorzamento insieme.
+@ The length of the arrow shrinks by a factor $e^{-1/10}\approx 0.905$ at every step. Dividing the tolerance by ten requires about $10\ln10\approx 23$ more steps, always the same. It is the behaviour of a plucked string, of a shock absorber, of the charge of a capacitor: a complex number contains both its frequency and its damping.
+
+# formalismo
+::: definizione Numeri in virgola mobile ¦ Floating-point numbers
+Un numero in doppia precisione è $\pm\,m\cdot 2^{k}$, dove $m$ ha $53$ cifre binarie. Fra $1$ e $2$ due numeri consecutivi distano $2^{-52}\approx 2{,}2\cdot 10^{-16}$, la **precisione di macchina**. Ogni operazione restituisce il risultato esatto arrotondato al numero più vicino: $\text{fl}(a\circ b)=(a\circ b)(1+\delta)$ con $|\delta|\le 2^{-53}$.
+@ A double-precision number is $\pm\,m\cdot 2^{k}$, where $m$ has $53$ binary digits. Between $1$ and $2$ two consecutive numbers are $2^{-52}\approx 2.2\cdot 10^{-16}$ apart, the **machine precision**. Every operation returns the exact result rounded to the nearest number: $\text{fl}(a\circ b)=(a\circ b)(1+\delta)$ with $|\delta|\le 2^{-53}$.
+:::
+Un singolo arrotondamento è innocuo. Il pericolo è la **cancellazione**: sottraendo due numeri quasi uguali, le cifre giuste si eliminano e restano quelle sbagliate. Il rimedio è riscrivere la formula in modo che la sottrazione sparisca.
+@ A single rounding is harmless. The danger is **cancellation**: subtracting two almost equal numbers, the correct digits eliminate one another and the wrong ones remain. The remedy is to rewrite the formula so that the subtraction disappears.
+| Formula fragile | Formula equivalente e stabile |
+@ | Fragile formula | Equivalent stable formula |
+|---|---|
+| $\sqrt{x+1}-\sqrt x$, $x$ grande | $\dfrac1{\sqrt{x+1}+\sqrt x}$ |
+@ | $\sqrt{x+1}-\sqrt x$, large $x$ | $\dfrac1{\sqrt{x+1}+\sqrt x}$ |
+| $1-\cos x$, $x$ piccolo | $2\sin^2\tfrac x2$ |
+@ | $1-\cos x$, small $x$ | $2\sin^2\tfrac x2$ |
+| $\dfrac{-b+\sqrt{b^2-4c}}2$, $b>0$ grande | $\dfrac{-2c}{b+\sqrt{b^2-4c}}$ |
+@ | $\dfrac{-b+\sqrt{b^2-4c}}2$, large $b>0$ | $\dfrac{-2c}{b+\sqrt{b^2-4c}}$ |
+Un errore cresce anche per un'altra ragione, estranea alla macchina: certi problemi amplificano da soli le piccole differenze nei dati. Le previsioni del tempo sono fra questi. In quel caso il rimedio è ripetere il calcolo con dati leggermente diversi e guardare quanto si separano i risultati.
+@ An error also grows for another reason, foreign to the machine: some problems amplify small differences in the data by themselves. Weather forecasts are among them. In that case the remedy is to repeat the calculation with slightly different data and see how far apart the results move.
+::: definizione Fasore ¦ Phasor
+L'oscillazione $A\cos(\omega t+\varphi)$ è la parte reale di $Ae^{i\varphi}\cdot e^{i\omega t}$. Il numero complesso $Z=Ae^{i\varphi}$, il **fasore**, ne contiene ampiezza e fase. Sommare oscillazioni della stessa frequenza significa sommare i fasori.
+@ The oscillation $A\cos(\omega t+\varphi)$ is the real part of $Ae^{i\varphi}\cdot e^{i\omega t}$. The complex number $Z=Ae^{i\varphi}$, the **phasor**, contains its amplitude and phase. Adding oscillations of the same frequency means adding the phasors.
+:::
+::: lettura Due onde, una somma di frecce ¦ Two waves, a sum of arrows
+{{fig:fasori}}
+---
+$$\parte{a}{3}+\parte{b}{4\,e^{i\pi/3}}=\parte{c}{6{,}08\,e^{i\,34{,}7°}}$$
+[a] $3$ : la prima onda, ampiezza $3$, presa come riferimento
+@ the first wave, amplitude $3$, taken as reference
+[b] $4e^{i\pi/3}$ : la seconda, ampiezza $4$, in anticipo di $60°$
+@ the second, amplitude $4$, ahead by $60°$
+[c] $6{,}08\,e^{i\,34{,}7°}$ : la somma: ancora un'onda della stessa frequenza
+@ the sum: again a wave of the same frequency
+:::
+Derivare rispetto al tempo significa moltiplicare per $i\omega$, cioè girare di un quarto e allungare. Le equazioni di un circuito diventano così divisioni fra numeri complessi.
+@ Differentiating with respect to time means multiplying by $i\omega$, that is a quarter turn and a stretch. The equations of a circuit thus become divisions between complex numbers.
+::: approfondimento Un decimo di secondo ¦ A tenth of a second
+Nel febbraio 1991 una batteria antimissile a Dhahran mancò il bersaglio, e ventotto persone morirono. L'orologio del sistema contava decimi di secondo e li moltiplicava per $\tfrac1{10}$, tagliato a ventitré cifre binarie dopo la virgola. L'errore su ogni decimo era di $9{,}5\cdot 10^{-8}$ secondi. Dopo cento ore di funzionamento, tre milioni e seicentomila decimi, il ritardo era di $0{,}34$ secondi, e in quel tempo un missile percorre più di mezzo chilometro. L'inchiesta indicò anche l'altra metà della causa: una parte del programma era stata corretta e un'altra no, così i due errori avevano smesso di compensarsi. Nel conto finale un arrotondamento minuscolo, ripetuto senza che nessuno ne seguisse la somma, era diventato una distanza.
+@ In February 1991 an anti-missile battery at Dhahran missed its target, and twenty-eight people died. The clock of the system counted tenths of a second and multiplied them by $\tfrac1{10}$, cut off at twenty-three binary digits after the point. The error on every tenth was $9.5\cdot 10^{-8}$ seconds. After a hundred hours of operation, three million six hundred thousand tenths, the delay was $0.34$ seconds, and in that time a missile covers more than half a kilometre. The inquiry also pointed to the other half of the cause: one part of the program had been corrected and another had been left as it was, so that the two errors no longer cancelled. In the final reckoning a tiny rounding, repeated without anyone following its sum, had become a distance.
+:::
+
+# dimostrazione
+**L'errore relativo di arrotondamento.** Un numero $x$ fra $2^k$ e $2^{k+1}$ sta fra due numeri di macchina distanti $2^{k-52}$. Il più vicino dista al più la metà, $2^{k-53}$. Dividendo per $x\ge 2^k$, l'errore relativo è al più $2^{-53}$. $\square$
+@ **The relative rounding error.** A number $x$ between $2^k$ and $2^{k+1}$ lies between two machine numbers $2^{k-52}$ apart. The nearest is at most half of that away, $2^{k-53}$. Dividing by $x\ge 2^k$, the relative error is at most $2^{-53}$. $\square$
+**La cancellazione.** Siano $\hat a=a(1+\delta_1)$ e $\hat b=b(1+\delta_2)$ con $|\delta_i|\le u$. L'errore sulla differenza è al più $u(|a|+|b|)$, e in proporzione $u\,\tfrac{|a|+|b|}{|a-b|}$. Se $a$ e $b$ coincidono nelle prime otto cifre, il rapporto è circa $10^8$: delle sedici cifre ne restano otto. $\square$
+@ **Cancellation.** Let $\hat a=a(1+\delta_1)$ and $\hat b=b(1+\delta_2)$ with $|\delta_i|\le u$. The error on the difference is at most $u(|a|+|b|)$, and in proportion $u\,\tfrac{|a|+|b|}{|a-b|}$. If $a$ and $b$ agree in the first eight digits, the ratio is about $10^8$: of the sixteen digits eight remain. $\square$
+**La somma di fasori.** $\operatorname{Re}(Z_1e^{i\omega t})+\operatorname{Re}(Z_2e^{i\omega t})=\operatorname{Re}\big((Z_1+Z_2)e^{i\omega t}\big)$, perché la parte reale di una somma è la somma delle parti reali. $\square$
+@ **The sum of phasors.** $\operatorname{Re}(Z_1e^{i\omega t})+\operatorname{Re}(Z_2e^{i\omega t})=\operatorname{Re}\big((Z_1+Z_2)e^{i\omega t}\big)$, because the real part of a sum is the sum of the real parts. $\square$
+
+# esempi
+::: esempio Una radice che perde le cifre ¦ A root that loses its digits
+Risolvere $x^2-10^8x+1=0$ in doppia precisione.
+@ Solve $x^2-10^8x+1=0$ in double precision.
+**La formula solita.** Le radici sono $\tfrac{10^8\pm\sqrt{10^{16}-4}}2$. La grande esce giusta, $10^8$. La piccola esce $7{,}45\cdot 10^{-9}$.
+@ **The usual formula.** The roots are $\tfrac{10^8\pm\sqrt{10^{16}-4}}2$. The large one comes out right, $10^8$. The small one comes out as $7.45\cdot 10^{-9}$.
+**Il valore vero.** Il prodotto delle radici è $1$, quindi la piccola è circa $10^{-8}$: la formula sbaglia del $25\%$.
+@ **The true value.** The product of the roots is $1$, hence the small one is about $10^{-8}$: the formula is wrong by $25\%$.
+**Il rimedio.** Si calcola prima la radice grande, poi la piccola come $\tfrac1{x_1}$. Tutte le cifre sono giuste.
+@ **The remedy.** We calculate the large root first, then the small one as $\tfrac1{x_1}$. All the digits are right.
+:::
+::: esempio Due altoparlanti fuori passo ¦ Two loudspeakers out of step
+Due onde della stessa frequenza hanno ampiezze $3$ e $4$, e la seconda è in anticipo di $60°$. Che cosa si sente?
+@ Two waves of the same frequency have amplitudes $3$ and $4$, and the second is ahead by $60°$. What is heard?
+**I fasori.** $3+4\left(\tfrac12+i\tfrac{\sqrt3}2\right)=5+2\sqrt3\,i$.
+@ **The phasors.** $3+4\left(\tfrac12+i\tfrac{\sqrt3}2\right)=5+2\sqrt3\,i$.
+**L'ampiezza.** $\sqrt{25+12}=\sqrt{37}\approx 6{,}08$. In fase sarebbe stata $7$, in opposizione $1$.
+@ **The amplitude.** $\sqrt{25+12}=\sqrt{37}\approx 6.08$. In phase it would have been $7$, in opposition $1$.
+**La fase.** $\arctan\tfrac{2\sqrt3}5\approx 34{,}7°$. Senza i complessi servono tre formule di addizione e un sistema.
+@ **The phase.** $\arctan\tfrac{2\sqrt3}5\approx 34.7°$. Without complex numbers we need three addition formulas and a system.
+:::
+::: esempio Un filtro ¦ A filter
+Un segnale di pulsazione $\omega$ attraversa un filtro che lo moltiplica per $\tfrac1{1+i\omega\tau}$, con $\tau=1$ ms. Che cosa accade a $\omega=1000$ e a $\omega=10\,000$ radianti al secondo?
+@ A signal of angular frequency $\omega$ passes through a filter that multiplies it by $\tfrac1{1+i\omega\tau}$, with $\tau=1$ ms. What happens at $\omega=1000$ and at $\omega=10\,000$ radians per second?
+**La prima.** $\omega\tau=1$: $\tfrac1{1+i}$ ha modulo $\tfrac1{\sqrt2}\approx 0{,}71$ e angolo $-45°$.
+@ **The first.** $\omega\tau=1$: $\tfrac1{1+i}$ has modulus $\tfrac1{\sqrt2}\approx 0.71$ and angle $-45°$.
+**La seconda.** $\omega\tau=10$: modulo $\tfrac1{\sqrt{101}}\approx 0{,}0995$, angolo $-84{,}3°$.
+@ **The second.** $\omega\tau=10$: modulus $\tfrac1{\sqrt{101}}\approx 0.0995$, angle $-84.3°$.
+**La lettura.** Le frequenze alte passano ridotte e in ritardo: è un filtro passa basso, quello che toglie il fruscio.
+@ **The reading.** High frequencies come through reduced and delayed: it is a low-pass filter, the one that removes hiss.
+:::
+Il programma confronta la formula fragile e quella stabile per $\sqrt{x+1}-\sqrt x$, contando le cifre giuste con un calcolo a cinquanta cifre.
+@ The program compares the fragile and the stable formula for $\sqrt{x+1}-\sqrt x$, counting the correct digits with a fifty-digit calculation.
+```python Cifre perse e cifre salvate ¦ Digits lost and digits saved
+from decimal import Decimal, getcontext
+from math import log10, sqrt
+
+getcontext().prec = 50
+
+def ⟦cifre¦digits⟧(⟦valore¦value⟧, ⟦esatto¦exact⟧):
+    e = abs((Decimal(⟦valore¦value⟧) - ⟦esatto¦exact⟧) / ⟦esatto¦exact⟧)
+    return 16 if e == 0 else min(16, int(-log10(float(e))))
+
+for k in (4, 8, 12, 15):
+    x = 10.0 ** k
+    ⟦esatto¦exact⟧ = (Decimal(x) + 1).sqrt() - Decimal(x).sqrt()
+    ⟦fragile¦fragile⟧ = sqrt(x + 1) - sqrt(x)
+    ⟦stabile¦stable⟧ = 1 / (sqrt(x + 1) + sqrt(x))
+    print(f"x = 1e{k:<3} ⟦cifre giuste: fragile¦correct digits: fragile⟧ {⟦cifre¦digits⟧(⟦fragile¦fragile⟧, ⟦esatto¦exact⟧):2}, ⟦stabile¦stable⟧ {⟦cifre¦digits⟧(⟦stabile¦stable⟧, ⟦esatto¦exact⟧):2}")
+>>> uscita
+⟦x = 1e4   cifre giuste: fragile 12, stabile 16¦x = 1e4   correct digits: fragile 12, stable 16⟧
+⟦x = 1e8   cifre giuste: fragile  7, stabile 16¦x = 1e8   correct digits: fragile  7, stable 16⟧
+⟦x = 1e12  cifre giuste: fragile  5, stabile 15¦x = 1e12  correct digits: fragile  5, stable 15⟧
+⟦x = 1e15  cifre giuste: fragile  0, stabile 16¦x = 1e15  correct digits: fragile  0, stable 16⟧
+```
+
+# errori
+::: errore Confrontare due numeri di macchina con l'uguale ¦ Comparing two machine numbers with equality
+Si chiede se sono vicini: `abs(a - b) <= 1e-9 * max(abs(a), abs(b))`. In Python c'è `math.isclose`. L'uguaglianza esatta va bene per gli interi.
+@ We ask whether they are close: `abs(a - b) <= 1e-9 * max(abs(a), abs(b))`. In Python there is `math.isclose`. Exact equality is fine for integers.
+:::
+::: errore Tenere il denaro in virgola mobile ¦ Keeping money in floating point
+Dieci centesimi hanno infinite cifre in base due. Un milione di addebiti da $0{,}10$ euro, sommati in macchina, danno $100\,000{,}0000013$. I programmi contabili usano numeri interi di centesimi o numeri decimali.
+@ Ten cents have infinitely many digits in base two. A million charges of $0.10$ euros, added in the machine, give $100\,000.0000013$. Accounting programs use whole numbers of cents or decimal numbers.
+:::
+::: errore Sommare le ampiezze delle onde ¦ Adding the amplitudes of waves
+Due onde di ampiezza $3$ e $4$ possono dare qualunque ampiezza fra $1$ e $7$. Si sommano le frecce, e la lunghezza dipende dall'angolo.
+@ Two waves of amplitude $3$ and $4$ can give any amplitude between $1$ and $7$. The arrows are added, and the length depends on the angle.
+:::
+
+# esercizi
+::: esercizio Quante cifre ¦ How many digits [base]
+Quante cifre decimali significative corrispondono a $53$ cifre binarie? E qual è il più grande $N$ per cui tutti gli interi fino a $N$ sono rappresentati esattamente?
+@ How many significant decimal digits correspond to $53$ binary digits? And what is the largest $N$ for which all integers up to $N$ are represented exactly?
+>>> soluzione
+**Le cifre.** $53\log_{10}2\approx 15{,}95$: quasi sedici.
+@ **The digits.** $53\log_{10}2\approx 15.95$: almost sixteen.
+---
+**Gli interi.** $2^{53}=9\,007\,199\,254\,740\,992$. Il successivo cade fra due tacche.
+@ **The integers.** $2^{53}=9\,007\,199\,254\,740\,992$. The next one falls between two marks.
+:::
+::: esercizio Tre fasori ¦ Three phasors [base]
+Tre tensioni di ampiezza uguale hanno fasi $0°$, $120°$ e $240°$. Quanto vale la loro somma in ogni istante?
+@ Three voltages of equal amplitude have phases $0°$, $120°$ and $240°$. What is their sum at every instant?
+>>> soluzione
+**I fasori.** Sono le tre radici cubiche dell'unità, moltiplicate per l'ampiezza: la somma è zero.
+@ **The phasors.** They are the three cube roots of unity, multiplied by the amplitude: the sum is zero.
+---
+**L'uso.** È il motivo per cui una linea elettrica trifase equilibrata può fare a meno del filo di ritorno.
+@ **The use.** It is the reason why a balanced three-phase power line can do without the return wire.
+:::
+::: esercizio Riscrivere per salvare le cifre ¦ Rewriting to save the digits [medio]
+Per $x=10^{-8}$ la formula $\tfrac{1-\cos x}{x^2}$ in doppia precisione dà $0$. Quanto vale davvero? Trova una forma stabile.
+@ For $x=10^{-8}$ the formula $\tfrac{1-\cos x}{x^2}$ in double precision gives $0$. What is its true value? Find a stable form.
+>>> soluzione
+**Perché zero.** $\cos x=1-5\cdot 10^{-17}$, e la tacca più vicina sotto $1$ dista $1{,}1\cdot 10^{-16}$: il risultato viene arrotondato a $1$.
+@ **Why zero.** $\cos x=1-5\cdot 10^{-17}$, and the nearest mark below $1$ is $1.1\cdot 10^{-16}$ away: the result is rounded to $1$.
+---
+**La forma stabile.** $\dfrac{2\sin^2(x/2)}{x^2}=\dfrac12\left(\dfrac{\sin(x/2)}{x/2}\right)^2$.
+@ **The stable form.** $\dfrac{2\sin^2(x/2)}{x^2}=\dfrac12\left(\dfrac{\sin(x/2)}{x/2}\right)^2$.
+---
+**Il valore.** Praticamente $\tfrac12$.
+@ **The value.** Practically $\tfrac12$.
+:::
+::: esercizio Il passo migliore ¦ The best step [medio]
+Per stimare una derivata si usa $\tfrac{f(x+h)-f(x)}h$. L'errore della formula è circa $h$, quello di arrotondamento circa $\tfrac uh$ con $u=10^{-16}$. Quale $h$ conviene, e quante cifre si ottengono?
+@ To estimate a derivative we use $\tfrac{f(x+h)-f(x)}h$. The error of the formula is about $h$, that of rounding about $\tfrac uh$ with $u=10^{-16}$. Which $h$ is best, and how many digits do we get?
+>>> soluzione
+**L'equilibrio.** $h+\tfrac uh$ è minimo per $h=\sqrt u=10^{-8}$.
+@ **The balance.** $h+\tfrac uh$ is least for $h=\sqrt u=10^{-8}$.
+---
+**Le cifre.** L'errore è circa $2\cdot 10^{-8}$: otto cifre, metà di quelle disponibili.
+@ **The digits.** The error is about $2\cdot 10^{-8}$: eight digits, half of those available.
+---
+**La sorpresa.** Con $h=10^{-13}$ l'errore risale a un millesimo: un passo più piccolo peggiora il risultato.
+@ **The surprise.** With $h=10^{-13}$ the error climbs back to one thousandth: a smaller step makes the result worse.
+:::
+::: esercizio L'ordine di una somma ¦ The order of a sum [avanzato]
+Si sommano $n$ numeri positivi in macchina. Dimostra che, a parità di numeri, conviene partire dai più piccoli, e spiega il ruolo della somma a coppie.
+@ $n$ positive numbers are added in the machine. Prove that, with the same numbers, it pays to start from the smallest, and explain the role of pairwise summation.
+>>> soluzione
+**L'errore di un passo.** Ogni somma parziale $s_k$ viene arrotondata con errore al più $u\,s_k$. In totale, trascurando i termini in $u^2$, al più $u(s_2+s_3+\dots+s_n)$.
+@ **The error of one step.** Every partial sum $s_k$ is rounded with error at most $u\,s_k$. In total, neglecting terms in $u^2$, at most $u(s_2+s_3+\dots+s_n)$.
+---
+**L'ordine.** Il termine $a_1$ entra in tutte le somme, l'ultimo in una sola: la quantità $\sum s_k$ è minima se i numeri grandi arrivano alla fine.
+@ **The order.** The term $a_1$ enters all the sums, the last only one: the quantity $\sum s_k$ is least if the large numbers come at the end.
+---
+**A coppie.** Sommando due a due, poi le somme due a due, ogni numero attraversa soltanto $\log_2n$ arrotondamenti. L'errore passa da circa $n\,u$ a circa $u\log_2n$ volte la somma. Per un milione di numeri: da un milione a venti.
+@ **In pairs.** Adding two by two, then the sums two by two, every number goes through only $\log_2n$ roundings. The error goes from about $n\,u$ to about $u\log_2n$ times the sum. For a million numbers: from a million to twenty.
+:::
+
+# domande
+::: domanda Perché un decimo è scomodo ¦ Why one tenth is awkward
+Perché $0{,}1$ è arrotondato in macchina e $0{,}375$ no?
+@ Why is $0.1$ rounded in the machine and $0.375$ is not?
+( ) Perché $0{,}375$ ha più cifre. | Contano le cifre in base due.
+@ Because $0.375$ has more digits. | What counts are the digits in base two.
+(x) Perché $0{,}375=\tfrac38$ ha per denominatore una potenza di due. | $0{,}1=\tfrac1{10}$ in base due è periodico.
+@ Because $0.375=\tfrac38$ has a power of two as denominator. | $0.1=\tfrac1{10}$ in base two is periodic.
+( ) Perché $0{,}1$ è troppo piccolo. | Numeri molto più piccoli, come $2^{-100}$, sono esatti.
+@ Because $0.1$ is too small. | Much smaller numbers, such as $2^{-100}$, are exact.
+:::
+::: domanda Dove si perdono le cifre ¦ Where digits are lost
+Quale operazione può distruggere quasi tutte le cifre giuste in un colpo?
+@ Which operation can destroy almost all the correct digits at a stroke?
+( ) Moltiplicare due numeri molto grandi. | L'errore relativo di un prodotto è circa la somma dei due: resta piccolo.
+@ Multiplying two very large numbers. | The relative error of a product is about the sum of the two: it stays small.
+( ) Dividere per un numero molto piccolo. | Anche in un quoziente gli errori relativi si sommano soltanto.
+@ Dividing by a very small number. | In a quotient too the relative errors only add up.
+(x) Sottrarre due numeri quasi uguali. | Le cifre comuni spariscono, e l'errore resta della grandezza di prima.
+@ Subtracting two almost equal numbers. | The common digits disappear, and the error keeps its former size.
+:::
+::: domanda La derivata di un'onda ¦ The derivative of a wave
+Un'onda ha fasore $Z$. Il fasore della sua derivata è:
+@ A wave has phasor $Z$. The phasor of its derivative is:
+(x) $i\omega Z$ | Derivando $e^{i\omega t}$ esce il fattore $i\omega$: un quarto di giro in anticipo, ampiezza per $\omega$.
+@ $i\omega Z$ | Differentiating $e^{i\omega t}$ brings out the factor $i\omega$: a quarter turn ahead, amplitude times $\omega$.
+( ) $\omega Z$ | Manca il cambio di fase: il coseno diventa meno seno.
+@ $\omega Z$ | The change of phase is missing: the cosine becomes minus sine.
+( ) $\tfrac Z{i\omega}$ | È il fasore della primitiva.
+@ $\tfrac Z{i\omega}$ | That is the phasor of the antiderivative.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- I numeri di macchina sono finiti, con errore relativo al più $2^{-53}\approx 1{,}1\cdot 10^{-16}$.
+@ Machine numbers are finite, with relative error at most $2^{-53}\approx 1.1\cdot 10^{-16}$.
+- La sottrazione fra numeri quasi uguali fa emergere gli errori: si riscrive la formula.
+@ Subtracting almost equal numbers brings errors to the surface: we rewrite the formula.
+- Un'oscillazione è una freccia che gira; sommare onde uguali di frequenza è sommare frecce.
+@ An oscillation is a turning arrow; adding waves of the same frequency is adding arrows.
+- Derivare un'oscillazione è moltiplicare per $i\omega$.
+@ Differentiating an oscillation is multiplying by $i\omega$.
+:::
+**Prima di questa lezione**: [Potenze, radici, esponenziali complessi](unit:numeri-reali-e-complessi-3).
+@ **Before this lesson**: [Powers, roots, complex exponentials](unit:numeri-reali-e-complessi-3).
+**Dopo questa lezione**: [Avvicinarsi senza arrivare](unit:successioni-e-serie-numeriche-1).
+@ **After this lesson**: [Drawing near without arriving](unit:successioni-e-serie-numeriche-1).
+**Per approfondire**: D. Goldberg, *What Every Computer Scientist Should Know About Floating-Point Arithmetic*; A. Quarteroni, R. Sacco, F. Saleri e P. Gervasio, *Matematica numerica*, il capitolo 2.
+@ **Further reading**: D. Goldberg, *What Every Computer Scientist Should Know About Floating-Point Arithmetic*; A. Quarteroni, R. Sacco and F. Saleri, *Numerical Mathematics*, chapter 2.

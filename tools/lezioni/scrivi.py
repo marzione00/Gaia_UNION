@@ -29,7 +29,8 @@ PAROLE, PAROLE_E_FORMULE = 1450, 1800
 
 
 def leggi(percorso):
-    return percorso.read_text(encoding='utf8')
+    """Il testo di un file; vuoto se il file ancora manca."""
+    return percorso.read_text(encoding='utf8') if percorso.exists() else ''
 
 
 def con_figure(testo, inglese):

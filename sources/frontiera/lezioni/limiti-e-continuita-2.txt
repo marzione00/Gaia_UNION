@@ -1,0 +1,287 @@
+unit: limiti-e-continuita-2
+titolo: Epsilon, delta e continuità ¦ Epsilon, delta and continuity
+sottotitolo: La definizione di limite per le funzioni, il suo legame con le successioni, e la continuità che vale ovunque allo stesso modo ¦ The definition of limit for functions, its link with sequences, and the continuity that holds everywhere in the same way
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Quanto preciso deve essere il taglio ¦ How precise the cut must be
+Un pannello quadrato deve avere area $4$ metri quadrati, con un errore massimo di $0{,}1$. Con quale precisione bisogna tagliare il lato? E se l'area fosse $100$, con la stessa tolleranza?
+@ A square panel must have an area of $4$ square metres, with a maximum error of $0.1$. How precisely must the side be cut? And if the area were $100$, with the same tolerance?
+:::
+Il cliente parla di area, il falegname regola la lunghezza. Serve un modo per tradurre una tolleranza sul risultato in una tolleranza sul dato. Per il pannello da quattro metri bastano due centimetri e mezzo, per quello da cento serve mezzo centimetro. Questa traduzione è la definizione di limite, ed è anche il mestiere di chi progetta strumenti: decidere quanto accurato deve essere l'ingresso perché l'uscita sia accettabile.
+@ The customer speaks of area, the carpenter adjusts length. We need a way to translate a tolerance on the result into a tolerance on the datum. For the panel of four metres two and a half centimetres are enough, for that of a hundred half a centimetre is needed. This translation is the definition of limit, and it is also the job of those who design instruments: deciding how accurate the input must be for the output to be acceptable.
+
+# idea
+::: idea Una tolleranza in uscita, una in ingresso ¦ One tolerance on the way out, one on the way in
+Qualcuno sceglie quanto l'uscita può sbagliare: $\varepsilon$. Si risponde con quanto può sbagliare l'ingresso: $\delta$. Se per ogni richiesta, anche severissima, una risposta positiva c'è, il limite è quello. La funzione è continua quando piccole variazioni dell'ingresso producono soltanto piccole variazioni dell'uscita.
+@ Someone chooses how wrong the output may be: $\varepsilon$. We answer with how wrong the input may be: $\delta$. If for every request, even an extremely severe one, there is a positive answer, that is the limit. The function is continuous when small variations of the input produce only small variations of the output.
+:::
+Si pensi al rubinetto della doccia. Per una temperatura entro un grado va regolato entro qualche millimetro. Se per uno spostamento impercettibile l'acqua passasse da gelata a bollente, la manopola avrebbe una discontinuità, e nessuna precisione della mano basterebbe.
+@ Think of the shower tap. For a temperature within one degree it must be set within a few millimetres. If for an imperceptible movement the water went from freezing to boiling, the tap would have a discontinuity, and no precision of the hand would be enough.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- La mano ha una precisione minima. La definizione accetta qualunque $\delta$ positivo, anche di un miliardesimo di miliardesimo.
+@ The hand has a least precision. The definition accepts any positive $\delta$, even a billionth of a billionth.
+- Il rubinetto si muove in tutti e due i versi. Agli estremi del dominio una funzione si guarda da un lato solo.
+@ The tap moves both ways. At the ends of the domain a function is looked at from one side only.
+
+# esperimento
+::: previsione Lo stesso epsilon in due punti ¦ The same epsilon at two points
+Per $f(x)=x^2$ e $\varepsilon=0{,}1$, attorno a $x=2$ la risposta migliore è $\delta\approx0{,}025$. Attorno a $x=10$ sarà:
+@ For $f(x)=x^2$ and $\varepsilon=0.1$, around $x=2$ the best answer is $\delta\approx0.025$. Around $x=10$ it will be:
+( ) Uguale.
+@ The same.
+(x) Circa cinque volte più piccola.
+@ About five times smaller.
+( ) Circa cinque volte più grande.
+@ About five times larger.
+( ) Zero.
+@ Zero.
+>>> esito
+In $x=10$ la parabola è cinque volte più ripida, quindi lo stesso errore in ingresso ne produce uno cinque volte maggiore in uscita: $\delta\approx0{,}005$. La risposta dipende da $\varepsilon$ e anche dal punto. Quando si può scegliere un $\delta$ che va bene in tutti i punti insieme, la continuità si dice uniforme.
+@ At $x=10$ the parabola is five times steeper, so the same error on the way in produces one five times larger on the way out: $\delta\approx0.005$. The answer depends on $\varepsilon$ and also on the point. When we can choose a $\delta$ that works at all points together, the continuity is called uniform.
+:::
+::: laboratorio funzioni
+{"vista":"limite","f":"x^2","x":[0,4],"y":[0,9],"c":2,"L":4,"eps":1,"scelte":[{"nome":"x² in 2","f":"x^2","x":[0,4],"y":[0,9],"c":2,"L":4,"eps":1},{"nome":"1/x in 0,5","f":"1/x","x":[0.05,1.5],"y":[0,6],"c":0.5,"L":2,"eps":1},{"nome":"√x in 0, da destra","f":"sqrt(x)","x":[-0.2,2],"y":[-0.5,1.6],"c":0,"L":0,"eps":0.5,"lato":1}]}
+---
+Porta $\varepsilon$ a $0{,}1$ e leggi il $\delta$ trovato. Cambia poi il limite proposto, per esempio $4{,}2$: per quali $\varepsilon$ la proposta sembra ancora buona? Nella seconda funzione confronta quanto è larga la zona a sinistra e a destra del punto.
+@ Bring $\varepsilon$ to $0.1$ and read the $\delta$ found. Then change the proposed limit, for example $4.2$: for which $\varepsilon$ does the proposal still seem good? In the second function compare how wide the zone is on the left and on the right of the point.
+:::
+Con il limite sbagliato $4{,}2$ una tolleranza di $0{,}5$ viene ancora rispettata; sotto $0{,}2$ ogni $\delta$ fallisce. Un limite falso supera le prove grossolane e cade su quelle fini, ed è il motivo per cui la definizione dice «per ogni $\varepsilon$». Nella seconda la curva è più ripida a sinistra: il $\delta$ buono deve accontentare il lato peggiore.
+@ With the wrong limit $4.2$ a tolerance of $0.5$ is still respected; below $0.2$ every $\delta$ fails. A false limit passes the coarse tests and falls on the fine ones, and it is the reason why the definition says “for every $\varepsilon$”. In the second the curve is steeper on the left: the good $\delta$ must satisfy the worse side.
+
+# formalismo
+::: definizione Limite di una funzione ¦ Limit of a function
+$\lim_{x\to c}f(x)=L$ se per ogni $\varepsilon>0$ esiste $\delta>0$ tale che $0<|x-c|<\delta$ implica $|f(x)-L|<\varepsilon$, per ogni $x$ del dominio.
+@ $\lim_{x\to c}f(x)=L$ if for every $\varepsilon>0$ there is $\delta>0$ such that $0<|x-c|<\delta$ implies $|f(x)-L|<\varepsilon$, for every $x$ in the domain.
+:::
+::: lettura Due strisce e un incrocio ¦ Two strips and a crossing
+{{fig:epsilondelta}}
+---
+$$0<|x-\parte{c}{c}|<\parte{d}{\delta}\;\;\Longrightarrow\;\;|f(x)-\parte{l}{L}|<\parte{e}{\varepsilon}$$
+[e] $\varepsilon$ : la tolleranza sull'uscita, scelta per prima
+@ the tolerance on the output, chosen first
+[d] $\delta$ : la tolleranza sull'ingresso, trovata in risposta
+@ the tolerance on the input, found in answer
+[c] $c$ : il punto, escluso dalla prova: $0<|x-c|$
+@ the point, excluded from the test: $0<|x-c|$
+[l] $L$ : l'altezza verso cui puntano i valori
+@ the height at which the values aim
+:::
+Per la continuità in $c$ si mette $L=f(c)$ e il punto può rientrare: per ogni $\varepsilon$ esiste $\delta$ tale che $|x-c|<\delta$ implica $|f(x)-f(c)|<\varepsilon$.
+@ For continuity at $c$ we set $L=f(c)$ and the point may come back in: for every $\varepsilon$ there is $\delta$ such that $|x-c|<\delta$ implies $|f(x)-f(c)|<\varepsilon$.
+::: legge Il ponte con le successioni ¦ The bridge to sequences
+$\lim_{x\to c}f(x)=L$ se e soltanto se $f(x_n)\to L$ per **ogni** successione $x_n\to c$ con $x_n\neq c$.
+@ $\lim_{x\to c}f(x)=L$ if and only if $f(x_n)\to L$ for **every** sequence $x_n\to c$ with $x_n\neq c$.
+:::
+Il ponte ha due usi. In un verso trasporta alle funzioni tutte le regole già dimostrate: limiti di somme, prodotti, quozienti, teorema del confronto. Nell'altro smaschera i limiti inesistenti: bastano due successioni che portano a valori diversi.
+@ The bridge has two uses. In one direction it carries over to functions all the rules already proved: limits of sums, products, quotients, the squeeze theorem. In the other it unmasks limits that do not exist: two sequences leading to different values are enough.
+| Nozione | L'ordine delle scelte |
+@ | Notion | The order of the choices |
+|---|---|
+| continua in $c$ | dati $\varepsilon$ e $c$, si trova $\delta$ |
+@ | continuous at $c$ | given $\varepsilon$ and $c$, we find $\delta$ |
+| uniformemente continua | dato $\varepsilon$, si trova un $\delta$ che va bene per tutti i $c$ |
+@ | uniformly continuous | given $\varepsilon$, we find a $\delta$ that works for all $c$ |
+| lipschitziana | $|f(x)-f(y)|\le K|x-y|$: basta $\delta=\tfrac\varepsilon K$ |
+@ | Lipschitz | $|f(x)-f(y)|\le K|x-y|$: $\delta=\tfrac\varepsilon K$ is enough |
+La costante di Lipschitz è la forma più utile nella pratica, perché dà subito un numero: se una funzione ha pendenza al massimo $K$ in valore assoluto, un errore $\delta$ in ingresso diventa al massimo $K\delta$ in uscita. Il seno ha $K=1$, la funzione $\max(0,x)$ delle reti neurali ha $K=1$, la moltiplicazione per $5$ ha $K=5$. Quando la pendenza cresce senza limite, come per $x^2$ o per $\tfrac1x$ vicino a zero, una costante sola per tutti i punti manca, e il conto va fatto zona per zona.
+@ The Lipschitz constant is the most useful form in practice, because it gives a number at once: if a function has slope at most $K$ in absolute value, an error $\delta$ on the way in becomes at most $K\delta$ on the way out. The sine has $K=1$, the function $\max(0,x)$ of neural networks has $K=1$, multiplication by $5$ has $K=5$. When the slope grows without bound, as for $x^2$ or for $\tfrac1x$ near zero, a single constant for all points is missing, and the calculation must be done zone by zone.
+::: legge Teorema di Heine-Cantor ¦ Heine-Cantor theorem
+Una funzione continua su un intervallo chiuso e limitato è uniformemente continua.
+@ A function continuous on a closed and bounded interval is uniformly continuous.
+:::
+La funzione $\tfrac1x$ su $(0,1]$ mostra che le ipotesi servono: avvicinandosi allo zero la curva diventa sempre più ripida, e nessun $\delta$ va bene per tutti i punti.
+@ The function $\tfrac1x$ on $(0,1]$ shows that the assumptions are needed: approaching zero the curve becomes ever steeper, and no $\delta$ works for all points.
+::: approfondimento Piccole modifiche che ingannano una rete ¦ Small changes that deceive a network
+Una rete neurale che riconosce immagini è una funzione continua: cambiando di pochissimo i pixel, le probabilità in uscita cambiano poco. Eppure nel 2013 si scoprì che si possono aggiungere a una fotografia modifiche invisibili all'occhio e far passare un'immagine da una classe all'altra. La continuità è salva, e il problema sta nella costante. Se $K$ è enorme, una variazione minuscola dell'ingresso basta a spostare molto l'uscita. Con migliaia di pixel, ciascuno ritoccato di un soffio nella direzione giusta, gli effetti si sommano. Una parte della ricerca sulla sicurezza dell'intelligenza artificiale cerca di costruire reti con $K$ piccola e di certificarla: la frase «esiste $\delta$» diventa «ecco il $\delta$».
+@ A neural network that recognises images is a continuous function: changing the pixels very slightly, the output probabilities change little. And yet in 2013 it was discovered that changes invisible to the eye can be added to a photograph so as to move an image from one class to another. Continuity is safe, and the problem lies in the constant. If $K$ is enormous, a tiny variation of the input is enough to move the output a great deal. With thousands of pixels, each retouched by a whisker in the right direction, the effects add up. Part of the research on the safety of artificial intelligence tries to build networks with small $K$ and to certify it: the sentence “there is a $\delta$” becomes “here is the $\delta$”.
+:::
+
+# dimostrazione
+**Il ponte, primo verso.** Se il limite è $L$ e $x_n\to c$, dato $\varepsilon$ si prende il $\delta$ corrispondente. Da un certo $N$ in poi $|x_n-c|<\delta$, quindi $|f(x_n)-L|<\varepsilon$. $\square$
+@ **The bridge, first direction.** If the limit is $L$ and $x_n\to c$, given $\varepsilon$ we take the corresponding $\delta$. From some $N$ on $|x_n-c|<\delta$, hence $|f(x_n)-L|<\varepsilon$. $\square$
+**Il ponte, secondo verso.** Se il limite fosse diverso da $L$, per qualche $\varepsilon$ ogni $\delta=\tfrac1n$ avrebbe un punto $x_n$ con $0<|x_n-c|<\tfrac1n$ e $|f(x_n)-L|\ge\varepsilon$. Quella successione tende a $c$, e i valori restano lontani da $L$. $\square$
+@ **The bridge, second direction.** If the limit were different from $L$, for some $\varepsilon$ every $\delta=\tfrac1n$ would have a point $x_n$ with $0<|x_n-c|<\tfrac1n$ and $|f(x_n)-L|\ge\varepsilon$. That sequence tends to $c$, and the values stay far from $L$. $\square$
+**La composizione.** Siano $g$ continua in $c$ e $f$ continua in $g(c)$. Dato $\varepsilon$, la continuità di $f$ dà una tolleranza $\eta$ sull'ingresso di $f$. Quell'$\eta$ è la tolleranza sull'uscita di $g$, e la continuità di $g$ dà $\delta$. $\square$
+@ **Composition.** Let $g$ be continuous at $c$ and $f$ continuous at $g(c)$. Given $\varepsilon$, the continuity of $f$ gives a tolerance $\eta$ on the input of $f$. That $\eta$ is the tolerance on the output of $g$, and the continuity of $g$ gives $\delta$. $\square$
+
+# esempi
+::: esempio Il pannello quadrato ¦ The square panel
+Trovare $\delta$ per $f(x)=x^2$ in $c=2$, per un $\varepsilon$ qualsiasi.
+@ Find $\delta$ for $f(x)=x^2$ at $c=2$, for any $\varepsilon$.
+**Scomporre.** $|x^2-4|=|x-2|\,|x+2|$.
+@ **Factor.** $|x^2-4|=|x-2|\,|x+2|$.
+**Controllare il secondo fattore.** Se intanto si chiede $|x-2|<1$, allora $x+2<5$.
+@ **Control the second factor.** If meanwhile we ask $|x-2|<1$, then $x+2<5$.
+**Scegliere.** Basta $5|x-2|<\varepsilon$, quindi $\delta=\min\left(1,\tfrac\varepsilon5\right)$. Per $\varepsilon=0{,}1$ dà $0{,}02$, un poco meno del migliore possibile, $0{,}0248$: per la definizione va benissimo.
+@ **Choose.** $5|x-2|<\varepsilon$ is enough, hence $\delta=\min\left(1,\tfrac\varepsilon5\right)$. For $\varepsilon=0.1$ it gives $0.02$, slightly less than the best possible, $0.0248$: for the definition it is perfectly fine.
+:::
+::: esempio Smascherare un limite ¦ Unmasking a limit
+Dimostrare che $\sin\tfrac1x$ è priva di limite in $0$.
+@ Prove that $\sin\tfrac1x$ has no limit at $0$.
+**Prima successione.** $x_n=\tfrac1{2\pi n}\to0$, e $\sin(2\pi n)=0$.
+@ **First sequence.** $x_n=\tfrac1{2\pi n}\to0$, and $\sin(2\pi n)=0$.
+**Seconda successione.** $y_n=\tfrac1{2\pi n+\pi/2}\to0$, e $\sin\left(2\pi n+\tfrac\pi2\right)=1$.
+@ **Second sequence.** $y_n=\tfrac1{2\pi n+\pi/2}\to0$, and $\sin\left(2\pi n+\tfrac\pi2\right)=1$.
+**Il verdetto.** Due strade, due valori: per il ponte il limite manca.
+@ **The verdict.** Two roads, two values: by the bridge the limit is missing.
+:::
+::: esempio Un sensore di distanza ¦ A distance sensor
+Un sensore misura una tensione $v$ e calcola la distanza come $d=\tfrac{60}v$ centimetri. La tensione ha un errore di $0{,}01$ volt. Quanto sbaglia la distanza a $v=2$ e a $v=0{,}3$?
+@ A sensor measures a voltage $v$ and calculates the distance as $d=\tfrac{60}v$ centimetres. The voltage has an error of $0.01$ volts. How wrong is the distance at $v=2$ and at $v=0.3$?
+**La differenza.** $\left|\tfrac{60}v-\tfrac{60}w\right|=\dfrac{60\,|v-w|}{vw}$.
+@ **The difference.** $\left|\tfrac{60}v-\tfrac{60}w\right|=\dfrac{60\,|v-w|}{vw}$.
+**Vicino e lontano.** Con $v=2$: circa $\tfrac{0{,}6}4=0{,}15$ cm. Con $v=0{,}3$: circa $\tfrac{0{,}6}{0{,}09}\approx6{,}7$ cm.
+@ **Near and far.** With $v=2$: about $\tfrac{0.6}4=0.15$ cm. With $v=0.3$: about $\tfrac{0.6}{0.09}\approx6.7$ cm.
+**La lettura.** Lo stesso errore in ingresso pesa quaranta volte di più: la funzione è continua, e la sua continuità peggiora vicino allo zero.
+@ **The reading.** The same error on the way in weighs forty times more: the function is continuous, and its continuity worsens near zero.
+:::
+Il programma cerca per tentativi il $\delta$ più grande che rispetta una tolleranza.
+@ The program looks by trial for the largest $\delta$ that respects a tolerance.
+```python Trovare delta ¦ Finding delta
+def ⟦delta¦delta⟧(f, c, L, eps, ⟦raggio¦radius⟧=1.0):
+    ⟦buono¦good⟧ = lambda d: all(abs(f(c + s * d * k / 200) - L) < eps
+                         for s in (-1, 1) for k in range(1, 201))
+    ⟦basso¦low⟧, ⟦alto¦high⟧ = 0.0, ⟦raggio¦radius⟧
+    for _ in range(50):
+        m = (⟦basso¦low⟧ + ⟦alto¦high⟧) / 2
+        if ⟦buono¦good⟧(m):
+            ⟦basso¦low⟧ = m
+        else:
+            ⟦alto¦high⟧ = m
+    return ⟦basso¦low⟧
+
+for c in (2, 10, 100):
+    ⟦righe¦row⟧ = [⟦delta¦delta⟧(lambda x: x * x, c, c * c, eps) for eps in (1, 0.1, 0.01)]
+    print(f"x^2, c = {c:3}: ", "  ".join(f"{d:.6f}" for d in ⟦righe¦row⟧))
+>>> uscita
+x^2, c =   2:  0.236068  0.024846  0.002498
+x^2, c =  10:  0.049876  0.004999  0.000500
+x^2, c = 100:  0.005000  0.000500  0.000050
+```
+Lungo una riga $\delta$ si riduce di dieci volte a ogni passo; lungo una colonna si riduce anche allontanandosi. Su tutta la retta $x^2$ è continua, e uniformemente continua no.
+@ Along a row $\delta$ shrinks ten times at every step; along a column it shrinks also as we move away. On the whole line $x^2$ is continuous, without being uniformly continuous.
+
+# errori
+::: errore Scegliere delta prima di epsilon ¦ Choosing delta before epsilon
+«Prendo $\delta=0{,}01$ e vedo quanto varia $f$» risponde a un'altra domanda. La tolleranza sull'uscita arriva dall'esterno, e $\delta$ è la risposta.
+@ “I take $\delta=0.01$ and see how much $f$ varies” answers another question. The tolerance on the output comes from outside, and $\delta$ is the answer.
+:::
+::: errore Lasciare delta dipendere da x ¦ Letting delta depend on x
+Una scelta come $\delta=\tfrac\varepsilon{|x+2|}$ usa la quantità che dovrebbe limitare. $\delta$ può dipendere da $\varepsilon$ e da $c$. Il fattore con $x$ si maggiora con un numero, dopo aver chiesto $|x-c|<1$.
+@ A choice such as $\delta=\tfrac\varepsilon{|x+2|}$ uses the quantity it should bound. $\delta$ may depend on $\varepsilon$ and on $c$. The factor with $x$ is bounded by a number, after asking $|x-c|<1$.
+:::
+::: errore Provare una sola successione ¦ Trying a single sequence
+Trovare una successione lungo cui $f(x_n)\to L$ dimostra poco: il ponte le vuole tutte. Una sola successione basta per smentire.
+@ Finding one sequence along which $f(x_n)\to L$ proves little: the bridge wants them all. A single sequence is enough to refute.
+:::
+
+# esercizi
+::: esercizio Una retta ¦ A line [base]
+Dimostra con la definizione che $\lim_{x\to3}(4x-5)=7$. Quale $\delta$ serve per $\varepsilon=0{,}02$?
+@ Prove with the definition that $\lim_{x\to3}(4x-5)=7$. Which $\delta$ is needed for $\varepsilon=0.02$?
+>>> soluzione
+**La distanza.** $|4x-5-7|=4|x-3|$.
+@ **The distance.** $|4x-5-7|=4|x-3|$.
+---
+**La scelta.** $\delta=\tfrac\varepsilon4$; per $0{,}02$ serve $0{,}005$. Per una retta di pendenza $m$ vale $\delta=\tfrac\varepsilon{|m|}$ in ogni punto.
+@ **The choice.** $\delta=\tfrac\varepsilon4$; for $0.02$ we need $0.005$. For a line of slope $m$ we have $\delta=\tfrac\varepsilon{|m|}$ at every point.
+:::
+::: esercizio Due successioni ¦ Two sequences [base]
+Dimostra che $\cos\tfrac1x$ è priva di limite per $x\to0$.
+@ Prove that $\cos\tfrac1x$ has no limit for $x\to0$.
+>>> soluzione
+**Le successioni.** $x_n=\tfrac1{2\pi n}$ dà $\cos(2\pi n)=1$; $y_n=\tfrac1{\pi+2\pi n}$ dà $-1$.
+@ **The sequences.** $x_n=\tfrac1{2\pi n}$ gives $\cos(2\pi n)=1$; $y_n=\tfrac1{\pi+2\pi n}$ gives $-1$.
+---
+**La conclusione.** Entrambe tendono a $0$ e i valori sono diversi.
+@ **The conclusion.** Both tend to $0$ and the values are different.
+:::
+::: esercizio La radice in zero ¦ The root at zero [medio]
+Dimostra che $\sqrt x$ è continua in $0$. Per $\varepsilon=0{,}1$ quanto vale $\delta$? Perché è così piccolo?
+@ Prove that $\sqrt x$ is continuous at $0$. For $\varepsilon=0.1$ what is $\delta$? Why is it so small?
+>>> soluzione
+**La condizione.** $\sqrt x<\varepsilon$ equivale a $x<\varepsilon^2$: $\delta=\varepsilon^2$.
+@ **The condition.** $\sqrt x<\varepsilon$ is equivalent to $x<\varepsilon^2$: $\delta=\varepsilon^2$.
+---
+**Il numero.** $0{,}01$.
+@ **The number.** $0.01$.
+---
+**La ragione.** In zero la curva parte in verticale: per nessun $K$ vale $\sqrt x\le Kx$ vicino a $0$. È continua senza essere lipschitziana.
+@ **The reason.** At zero the curve starts vertically: for no $K$ does $\sqrt x\le Kx$ hold near $0$. It is continuous without being Lipschitz.
+:::
+::: esercizio Errori che attraversano un calcolo ¦ Errors passing through a calculation [medio]
+$f$ ha costante di Lipschitz $3$ e $g$ ha costante $5$. Quale costante ha $f\circ g$? Se l'ingresso di una catena di dieci funzioni con costante $2$ ha errore $10^{-6}$, quanto può sbagliare l'uscita?
+@ $f$ has Lipschitz constant $3$ and $g$ has constant $5$. What constant does $f\circ g$ have? If the input of a chain of ten functions with constant $2$ has error $10^{-6}$, how wrong can the output be?
+>>> soluzione
+**La composizione.** $|f(g(x))-f(g(y))|\le3|g(x)-g(y)|\le15|x-y|$.
+@ **The composition.** $|f(g(x))-f(g(y))|\le3|g(x)-g(y)|\le15|x-y|$.
+---
+**La catena.** $2^{10}=1024$: fino a circa un millesimo. Le costanti si moltiplicano, e una rete profonda può amplificare molto.
+@ **The chain.** $2^{10}=1024$: up to about one thousandth. The constants multiply, and a deep network can amplify a great deal.
+:::
+::: esercizio Uniforme sulla retta ¦ Uniform on the line [avanzato]
+Dimostra che $x^2$ è continua su tutta la retta senza esserlo uniformemente, e che $\sin x$ lo è uniformemente.
+@ Prove that $x^2$ is continuous on the whole line without being uniformly so, and that $\sin x$ is uniformly continuous.
+>>> soluzione
+**Il quadrato.** Per qualunque $\delta$ si prendano $x$ e $y=x+\tfrac\delta2$: la differenza dei quadrati è $\delta x+\tfrac{\delta^2}4$, che per $x$ grande supera $1$. Con $\varepsilon=1$ nessun $\delta$ va bene ovunque.
+@ **The square.** For any $\delta$ take $x$ and $y=x+\tfrac\delta2$: the difference of the squares is $\delta x+\tfrac{\delta^2}4$, which for large $x$ exceeds $1$. With $\varepsilon=1$ no $\delta$ works everywhere.
+---
+**Il seno.** $|\sin x-\sin y|=2\left|\sin\tfrac{x-y}2\right|\left|\cos\tfrac{x+y}2\right|\le|x-y|$.
+@ **The sine.** $|\sin x-\sin y|=2\left|\sin\tfrac{x-y}2\right|\left|\cos\tfrac{x+y}2\right|\le|x-y|$.
+---
+**La scelta.** $\delta=\varepsilon$ va bene in ogni punto: il seno è lipschitziano con costante $1$.
+@ **The choice.** $\delta=\varepsilon$ works at every point: the sine is Lipschitz with constant $1$.
+:::
+
+# domande
+::: domanda Chi sceglie che cosa ¦ Who chooses what
+Nella definizione di limite, $\delta$ può dipendere da:
+@ In the definition of limit, $\delta$ may depend on:
+( ) $\varepsilon$, $c$ e $x$. | $x$ varia dentro la zona larga $\delta$, che deve essere fissata prima.
+@ $\varepsilon$, $c$ and $x$. | $x$ varies inside the zone of width $\delta$, which must be fixed beforehand.
+( ) Soltanto $c$. | Una tolleranza più severa di solito chiede una zona più stretta.
+@ Only $c$. | A more severe tolerance usually asks for a narrower zone.
+(x) $\varepsilon$ e $c$. | È la risposta a una richiesta fatta in un punto.
+@ $\varepsilon$ and $c$. | It is the answer to a request made at a point.
+:::
+::: domanda Un delta più piccolo ¦ A smaller delta
+Per un certo $\varepsilon$ funziona $\delta=0{,}1$. Funziona anche $\delta=0{,}05$?
+@ For a certain $\varepsilon$, $\delta=0.1$ works. Does $\delta=0.05$ work too?
+(x) Sì. | Restringendo la zona restano punti che già rispettavano la tolleranza.
+@ Yes. | Narrowing the zone leaves points that already respected the tolerance.
+( ) No, $\delta$ è unico. | Ne basta uno, e tutti i più piccoli vanno bene.
+@ No, $\delta$ is unique. | One is enough, and all the smaller ones work.
+( ) Dipende dalla funzione. | Vale per ogni funzione: una condizione su più punti vale anche su meno.
+@ It depends on the function. | It holds for every function: a condition on more points also holds on fewer.
+:::
+::: domanda Continua e ripida ¦ Continuous and steep
+Una funzione ha pendenza enorme in un punto. È discontinua?
+@ A function has an enormous slope at a point. Is it discontinuous?
+( ) Sì, per $\varepsilon$ piccoli. | Per ogni $\varepsilon$ una zona c'è, anche se stretta.
+@ Yes, for small $\varepsilon$. | For every $\varepsilon$ there is a zone, even if narrow.
+(x) No: serve un $\delta$ molto piccolo, e comunque positivo. | La continuità chiede che esista, la ripidezza dice quanto è piccolo.
+@ No: a very small, still positive, $\delta$ is needed. | Continuity asks that it exist, steepness says how small it is.
+( ) Dipende dalla scala del disegno. | Cambiare scala trasforma l'aspetto e lascia la proprietà.
+@ It depends on the scale of the drawing. | Changing the scale transforms the look and leaves the property.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Per ogni tolleranza $\varepsilon$ sull'uscita, una tolleranza $\delta$ sull'ingresso.
+@ For every tolerance $\varepsilon$ on the output, a tolerance $\delta$ on the input.
+- Il limite di una funzione vale lungo tutte le successioni: due che discordano lo escludono.
+@ The limit of a function holds along all sequences: two that disagree rule it out.
+- Continuità uniforme: un $\delta$ per tutti i punti. Su un intervallo chiuso e limitato è gratis.
+@ Uniform continuity: one $\delta$ for all points. On a closed and bounded interval it comes for free.
+- La costante di Lipschitz dice quanto un errore viene amplificato.
+@ The Lipschitz constant says how much an error is amplified.
+:::
+**Prima di questa lezione**: [Guardare vicino a un punto](unit:limiti-e-continuita-1); [Epsilon, N e le regole del limite](unit:successioni-e-serie-numeriche-2).
+@ **Before this lesson**: [Looking near a point](unit:limiti-e-continuita-1); [Epsilon, N and the rules of limits](unit:successioni-e-serie-numeriche-2).
+**Dopo questa lezione**: [Calcolare i limiti](unit:limiti-e-continuita-3).
+@ **After this lesson**: [Calculating limits](unit:limiti-e-continuita-3).
+**Per approfondire**: M. Spivak, *Calculus*, i capitoli 5 e 6; W. Rudin, *Principi di analisi matematica*, il capitolo 4.
+@ **Further reading**: M. Spivak, *Calculus*, chapters 5 and 6; W. Rudin, *Principles of Mathematical Analysis*, chapter 4.

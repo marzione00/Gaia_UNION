@@ -1,0 +1,282 @@
+unit: derivate-e-studio-di-funzione-4
+titolo: Scegliere il meglio ¦ Choosing the best
+sottotitolo: Problemi di ottimo, errori che si propagano, e due metodi con cui un programma usa la derivata per cercare ¦ Optimisation problems, errors that propagate, and two methods by which a program uses the derivative to search
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema La lattina che costa meno ¦ The cheapest can
+Una lattina deve contenere $330$ millilitri. Si può fare alta e stretta oppure bassa e larga. Quale forma usa meno metallo?
+@ A can must hold $330$ millilitres. It can be made tall and narrow or short and wide. Which shape uses the least metal?
+:::
+Troppo stretta, la parete laterale diventa enorme; troppo larga, lo diventano i due dischi. In mezzo c'è un punto di equilibrio, e la derivata lo trova. Ogni problema di scelta con un parametro ha questa struttura: un effetto che migliora, uno che peggiora, un punto in cui si compensano. La seconda parte della lezione mostra che cosa fa un calcolatore quando l'equazione $f'=0$ è impossibile da risolvere a mano: segue la pendenza.
+@ Too narrow, the side wall becomes enormous; too wide, the two discs do. In between there is a point of balance, and the derivative finds it. Every problem of choice with one parameter has this structure: one effect that improves, one that worsens, a point where they offset each other. The second part of the lesson shows what a computer does when the equation $f'=0$ is impossible to solve by hand: it follows the slope.
+
+# idea
+::: idea Al meglio, piccoli cambiamenti sono gratis ¦ At the best, small changes are free
+Se spostando il parametro un poco a destra si migliora, il punto migliore sta più a destra. Se si peggiora in entrambe le direzioni, si è arrivati. Nel punto migliore la derivata è zero, e per questo muoversi di poco cambia pochissimo: chi manca l'ottimo dell'$1\%$ perde di solito un decimillesimo.
+@ If moving the parameter a little to the right improves things, the best point lies further right. If things get worse in both directions, we have arrived. At the best point the derivative is zero, and this is why moving a little changes very little: whoever misses the optimum by $1\%$ usually loses one ten-thousandth.
+:::
+Chi cerca il fondo di una valle nella nebbia sente la pendenza sotto i piedi e fa un passo in discesa. Ripete finché il terreno è piatto. Vede un metro attorno a sé, e quel metro basta per scegliere la direzione.
+@ Whoever looks for the bottom of a valley in the fog feels the slope underfoot and takes a step downhill. They repeat until the ground is flat. They see one metre around them, and that metre is enough to choose the direction.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Il camminatore si ferma nella prima conca. Se la valle vera è più in là, oltre una collina, il metodo lo ignora.
+@ The walker stops in the first hollow. If the true valley is further on, beyond a hill, the method does not know.
+- Il passo di una persona è lungo più o meno sempre uguale. Per un programma la lunghezza del passo è una scelta, e sbagliarla può farlo rimbalzare da un versante all'altro.
+@ A person's step is more or less always the same length. For a program the length of the step is a choice, and getting it wrong can make it bounce from one side to the other.
+
+# esperimento
+::: previsione Passi troppo lunghi ¦ Steps that are too long
+Si cerca il minimo di $f(x)=(x-1)^2$ partendo da $x=3$, con la regola $x\leftarrow x-\eta f'(x)$. Che cosa accade con $\eta=1{,}05$?
+@ We look for the minimum of $f(x)=(x-1)^2$ starting from $x=3$, with the rule $x\leftarrow x-\eta f'(x)$. What happens with $\eta=1.05$?
+( ) Si arriva al minimo più in fretta.
+@ We reach the minimum faster.
+( ) Si arriva al minimo in un passo.
+@ We reach the minimum in one step.
+(x) Si rimbalza da una parte all'altra, sempre più lontano.
+@ We bounce from one side to the other, ever further away.
+( ) Si resta fermi.
+@ We stay still.
+>>> esito
+$f'(x)=2(x-1)$, quindi la distanza da $1$ si moltiplica per $1-2\eta=-1{,}1$: cambia lato e cresce del $10\%$ ogni volta. Dopo venti passi si è a $14{,}5$. Con $\eta=0{,}1$ il fattore è $0{,}8$, con $\eta=0{,}5$ è zero e basta un passo. La serie geometrica decide anche qui.
+@ $f'(x)=2(x-1)$, hence the distance from $1$ is multiplied by $1-2\eta=-1.1$: it changes side and grows by $10\%$ every time. After twenty steps we are at $14.5$. With $\eta=0.1$ the factor is $0.8$, with $\eta=0.5$ it is zero and one step is enough. The geometric series decides here too.
+:::
+::: laboratorio funzioni
+{"vista":"studio","f":"2*pi*x^2+660/x","x":[1.5,7],"y":[200,520],"c":2.5,"scelte":[{"nome":"metallo della lattina","f":"2*pi*x^2+660/x","x":[1.5,7],"y":[200,520],"c":2.5},{"nome":"due valli","f":"x^4/4-x^3/3-x^2+1","x":[-1.9,2.9],"c":-1.5}]}
+---
+La prima curva è la superficie della lattina in funzione del raggio, in centimetri. Trova il raggio migliore e guarda quanto cambia la superficie se lo sbagli di mezzo centimetro. Nella seconda ci sono due valli: partendo da $-1{,}5$ e scendendo sempre, in quale si finisce? È la più profonda?
+@ The first curve is the surface of the can as a function of the radius, in centimetres. Find the best radius and see how much the surface changes if you miss it by half a centimetre. In the second there are two valleys: starting from $-1.5$ and always going downhill, in which do we end up? Is it the deepest?
+:::
+Il raggio migliore è circa $3{,}75$ cm. Mezzo centimetro di errore costa meno del $2\%$ di metallo in più: attorno all'ottimo la curva è piatta, e chi progetta può usare quella libertà per altri scopi, come una lattina più comoda da tenere in mano. Nella seconda curva da $-1{,}5$ si scende in $x=-1$, dove la funzione vale circa $0{,}58$; la valle vera è in $x=2$, a $-1{,}67$. La discesa trova un minimo locale, e la partenza decide quale.
+@ The best radius is about $3.75$ cm. Half a centimetre of error costs less than $2\%$ more metal: around the optimum the curve is flat, and a designer can use that freedom for other purposes, such as a can that is easier to hold. In the second curve from $-1.5$ we go down to $x=-1$, where the function is about $0.58$; the true valley is at $x=2$, at $-1.67$. The descent finds a local minimum, and the start decides which.
+
+# formalismo
+Un problema di ottimo si imposta in quattro passi: scegliere la variabile; scrivere la quantità da ottimizzare; usare i vincoli per restare con una variabile sola; confrontare punti stazionari ed estremi.
+@ An optimisation problem is set up in four steps: choose the variable; write the quantity to optimise; use the constraints to be left with a single variable; compare stationary points and ends.
+::: definizione Propagazione degli errori ¦ Propagation of errors
+Se $y=f(x)$ e $x$ ha un errore piccolo $\Delta x$, allora $\Delta y\approx f'(x)\,\Delta x$. In termini relativi $\dfrac{\Delta y}y\approx\dfrac{x f'(x)}{f(x)}\cdot\dfrac{\Delta x}x$. Per $y=x^n$ l'errore relativo si moltiplica per $n$.
+@ If $y=f(x)$ and $x$ has a small error $\Delta x$, then $\Delta y\approx f'(x)\,\Delta x$. In relative terms $\dfrac{\Delta y}y\approx\dfrac{x f'(x)}{f(x)}\cdot\dfrac{\Delta x}x$. For $y=x^n$ the relative error is multiplied by $n$.
+:::
+::: definizione Due metodi di ricerca ¦ Two search methods
+**Metodo di Newton** per $f(x)=0$: $x_{n+1}=x_n-\dfrac{f(x_n)}{f'(x_n)}$. **Discesa del gradiente** per il minimo di $f$: $x_{n+1}=x_n-\eta f'(x_n)$, con $\eta>0$ il passo.
+@ **Newton's method** for $f(x)=0$: $x_{n+1}=x_n-\dfrac{f(x_n)}{f'(x_n)}$. **Gradient descent** for the minimum of $f$: $x_{n+1}=x_n-\eta f'(x_n)$, with $\eta>0$ the step size.
+:::
+::: lettura Scendere lungo la tangente ¦ Going down along the tangent
+{{fig:newton}}
+---
+$$\parte{n}{x_{n+1}}=\parte{x}{x_n}-\frac{\parte{f}{f(x_n)}}{\parte{p}{f'(x_n)}}$$
+[x] $x_n$ : il tentativo attuale
+@ the current attempt
+[f] $f(x_n)$ : quanto manca allo zero, in altezza
+@ how far from zero, in height
+[p] $f'(x_n)$ : la pendenza della tangente: altezza divisa per pendenza dà lo spostamento
+@ the slope of the tangent: height divided by slope gives the displacement
+[n] $x_{n+1}$ : dove la tangente taglia l'asse: il nuovo tentativo
+@ where the tangent cuts the axis: the new attempt
+:::
+| Metodo | Che cosa usa | Velocità vicino alla soluzione | Rischio |
+@ | Method | What it uses | Speed near the solution | Risk |
+|---|---|---|---|
+| bisezione | il segno di $f$ | una cifra ogni $3{,}3$ passi | nessuno, se il segno cambia |
+@ | bisection | the sign of $f$ | one digit every $3.3$ steps | none, if the sign changes |
+| Newton | $f$ e $f'$ | le cifre giuste raddoppiano | parte lontano e scappa |
+@ | Newton | $f$ and $f'$ | the correct digits double | starts far away and escapes |
+| discesa | $f'$ | errore ridotto di un fattore fisso | passo troppo lungo, valle sbagliata |
+@ | descent | $f'$ | error reduced by a fixed factor | step too long, wrong valley |
+::: approfondimento Come impara una rete ¦ How a network learns
+Una rete neurale ha una funzione di perdita $L$ che dipende da milioni o miliardi di parametri, e l'addestramento è una discesa: si calcola la derivata di $L$ rispetto a ciascun parametro con la retropropagazione, si fa un passo nella direzione che scende, si ricomincia. La derivata esatta richiederebbe di guardare tutti i dati; se ne usa un piccolo gruppo estratto a caso, che dà una pendenza approssimata e quasi gratis. Il rumore introdotto si è rivelato utile, perché aiuta a uscire dalle conche poco profonde. La scelta di $\eta$, detta *learning rate*, resta la più delicata: troppo piccola e si aspetta per settimane, troppo grande e la perdita esplode in pochi passi. Il comportamento osservato in questa lezione con $(x-1)^2$ è lo stesso, un parametro alla volta.
+@ A neural network has a loss function $L$ that depends on millions or billions of parameters, and training is a descent: we calculate the derivative of $L$ with respect to each parameter by backpropagation, take a step in the direction that goes down, start again. The exact derivative would require looking at all the data; we use a small group drawn at random, which gives an approximate slope almost for free. The noise introduced has proved useful, because it helps to leave shallow hollows. The choice of $\eta$, called the *learning rate*, remains the most delicate: too small and we wait for weeks, too large and the loss blows up in a few steps. The behaviour observed in this lesson with $(x-1)^2$ is the same, one parameter at a time.
+:::
+
+# dimostrazione
+**Newton raddoppia le cifre.** Sia $f(c)=0$, con $f'(c)\neq0$ e $f''$ continua. Applicando due volte il valor medio, $f(x)=f'(x)(x-c)+r$ con $|r|\le M(x-c)^2$, dove $M$ limita $|f''|$ vicino a $c$. Allora $x_{n+1}-c=x_n-c-\dfrac{f(x_n)}{f'(x_n)}=-\dfrac r{f'(x_n)}$, e $|x_{n+1}-c|\le K|x_n-c|^2$. Se l'errore è $10^{-3}$, il successivo è dell'ordine di $10^{-6}$. $\square$
+@ **Newton doubles the digits.** Let $f(c)=0$, with $f'(c)\neq0$ and $f''$ continuous. Applying the mean value theorem twice, $f(x)=f'(x)(x-c)+r$ with $|r|\le M(x-c)^2$, where $M$ bounds $|f''|$ near $c$. Then $x_{n+1}-c=x_n-c-\dfrac{f(x_n)}{f'(x_n)}=-\dfrac r{f'(x_n)}$, and $|x_{n+1}-c|\le K|x_n-c|^2$. If the error is $10^{-3}$, the next one is of the order of $10^{-6}$. $\square$
+**La discesa converge per passi piccoli.** Sia $0<m\le f''\le M$, e $c$ il minimo. Per il valor medio $f'(x)=f''(\xi)(x-c)$, quindi $x_{n+1}-c=(1-\eta f''(\xi))(x_n-c)$. Se $0<\eta<\tfrac2M$ il fattore ha valore assoluto minore di $1$, uniformemente: la mappa è una contrazione. $\square$
+@ **Descent converges for small steps.** Let $0<m\le f''\le M$, and $c$ the minimum. By the mean value theorem $f'(x)=f''(\xi)(x-c)$, hence $x_{n+1}-c=(1-\eta f''(\xi))(x_n-c)$. If $0<\eta<\tfrac2M$ the factor has absolute value less than $1$, uniformly: the map is a contraction. $\square$
+
+# esempi
+::: esempio La lattina ¦ The can
+Rendere minima la superficie di un cilindro di volume $V=330$ cm³.
+@ Minimise the surface of a cylinder of volume $V=330$ cm³.
+**Una variabile sola.** $h=\tfrac V{\pi r^2}$, quindi $S(r)=2\pi r^2+2\pi r h=2\pi r^2+\tfrac{2V}r$.
+@ **A single variable.** $h=\tfrac V{\pi r^2}$, hence $S(r)=2\pi r^2+2\pi r h=2\pi r^2+\tfrac{2V}r$.
+**La derivata.** $4\pi r-\tfrac{2V}{r^2}=0$ dà $r^3=\tfrac V{2\pi}$, $r\approx3{,}745$ cm.
+@ **The derivative.** $4\pi r-\tfrac{2V}{r^2}=0$ gives $r^3=\tfrac V{2\pi}$, $r\approx3.745$ cm.
+**La forma.** $h=\tfrac V{\pi r^2}=2r\approx7{,}49$ cm: altezza uguale al diametro. $S\approx264{,}4$ cm². Le lattine vere sono più alte: con $r=3{,}3$ cm si usa soltanto l'$1{,}5\%$ in più.
+@ **The shape.** $h=\tfrac V{\pi r^2}=2r\approx7.49$ cm: height equal to diameter. $S\approx264.4$ cm². Real cans are taller: with $r=3.3$ cm only $1.5\%$ more is used.
+:::
+::: esempio Il prezzo giusto ¦ The right price
+A prezzo $p$ si vendono $1000-20p$ copie di un manuale; ognuna costa $10$ euro. Quale prezzo rende di più?
+@ At price $p$, $1000-20p$ copies of a manual are sold; each costs $10$ euros. Which price earns the most?
+**Il guadagno.** $G(p)=(p-10)(1000-20p)=-20p^2+1200p-10\,000$.
+@ **The profit.** $G(p)=(p-10)(1000-20p)=-20p^2+1200p-10\,000$.
+**La derivata.** $-40p+1200=0$: $p=30$, $400$ copie, $8000$ euro.
+@ **The derivative.** $-40p+1200=0$: $p=30$, $400$ copies, $8000$ euros.
+**L'equilibrio.** In quel punto un euro in più guadagna $400$ euro sulle copie vendute e ne perde $20\cdot20=400$ sulle copie mancate.
+@ **The balance.** At that point one more euro earns $400$ euros on the copies sold and loses $20\cdot20=400$ on the copies not sold.
+:::
+::: esempio Quanto pesa un errore sul raggio ¦ How much an error on the radius weighs
+Una sfera ha raggio $5{,}0\pm0{,}1$ cm. Con quale errore si conosce il volume?
+@ A sphere has radius $5.0\pm0.1$ cm. With what error do we know the volume?
+**La derivata.** $V=\tfrac43\pi r^3$, $V'=4\pi r^2\approx314$ cm².
+@ **The derivative.** $V=\tfrac43\pi r^3$, $V'=4\pi r^2\approx314$ cm².
+**L'errore.** $314\cdot0{,}1\approx31$ cm³ su $524$.
+@ **The error.** $314\cdot0.1\approx31$ cm³ out of $524$.
+**In proporzione.** $2\%$ sul raggio, $6\%$ sul volume: l'esponente $3$ triplica l'errore.
+@ **In proportion.** $2\%$ on the radius, $6\%$ on the volume: the exponent $3$ triples the error.
+:::
+Il programma confronta bisezione, Newton e discesa sullo stesso problema, il minimo di $\tfrac{x^4}4-\tfrac{x^2}2-x$, dove la derivata è $x^3-x-1$.
+@ The program compares bisection, Newton and descent on the same problem, the minimum of $\tfrac{x^4}4-\tfrac{x^2}2-x$, where the derivative is $x^3-x-1$.
+```python Tre modi di cercare ¦ Three ways of searching
+c = 1.3247179572447460
+f = lambda x: x ** 3 - x - 1
+f1 = lambda x: 3 * x * x - 1
+
+a, b, x, y = 1.0, 2.0, 1.5, 1.5
+print("⟦passo¦step⟧  ⟦bisezione¦bisection⟧   Newton     ⟦discesa¦descent⟧")
+for n in range(1, 7):
+    m = (a + b) / 2
+    a, b = (a, m) if f(a) * f(m) <= 0 else (m, b)
+    x = x - f(x) / f1(x)
+    y = y - 0.1 * f(y)
+    print(f"{n:5}  {abs((a + b) / 2 - c):9.1e}  {abs(x - c):9.1e}  {abs(y - c):9.1e}")
+>>> uscita
+⟦passo  bisezione   Newton     discesa¦step  bisection   Newton     descent⟧
+    1    7.5e-02    2.3e-02    8.8e-02
+    2    5.0e-02    4.8e-04    4.7e-02
+    3    1.2e-02    2.2e-07    2.6e-02
+    4    1.9e-02    4.4e-14    1.5e-02
+    5    3.4e-03    0.0e+00    8.4e-03
+    6    4.4e-03    0.0e+00    4.8e-03
+```
+Newton arriva alla precisione della macchina in cinque passi. La discesa procede con regolarità, e si paga il fatto che usa meno informazioni: con milioni di parametri quella parsimonia diventa il suo pregio.
+@ Newton reaches machine precision in five steps. Descent proceeds steadily, and pays for using less information: with millions of parameters that thrift becomes its merit.
+
+# errori
+::: errore Ottimizzare la quantità sbagliata ¦ Optimising the wrong quantity
+Il prezzo che rende massimo l'incasso, $25$ euro, è diverso da quello che rende massimo il guadagno, $30$. Prima della derivata va deciso che cosa conta.
+@ The price that maximises revenue, $25$ euros, differs from the one that maximises profit, $30$. Before the derivative we must decide what counts.
+:::
+::: errore Dimenticare il dominio ¦ Forgetting the domain
+Un raggio negativo, metà di una persona, un prezzo a cui si vendono $-50$ copie: la formula li accetta, il problema no. Il massimo può trovarsi sul bordo dei valori permessi.
+@ A negative radius, half a person, a price at which $-50$ copies are sold: the formula accepts them, the problem does not. The maximum can lie on the border of the allowed values.
+:::
+::: errore Lanciare Newton da un punto qualunque ¦ Launching Newton from any point
+Per $\arctan x=0$, partendo da $1{,}5$, il metodo salta a $-1{,}69$, poi a $2{,}32$, poi a $-5{,}11$, e scappa. Si parte vicino, magari dopo qualche passo di bisezione.
+@ For $\arctan x=0$, starting from $1.5$, the method jumps to $-1.69$, then to $2.32$, then to $-5.11$, and escapes. We start close by, perhaps after a few bisection steps.
+:::
+
+# esercizi
+::: esercizio Un recinto lungo il fiume ¦ A fence along the river [base]
+Con $200$ m di rete si recinta un terreno rettangolare lungo un fiume, che fa da quarto lato. Quale forma ha l'area massima?
+@ With $200$ m of netting we fence a rectangular plot along a river, which acts as the fourth side. Which shape has the greatest area?
+>>> soluzione
+**L'area.** Due lati $x$ e uno $200-2x$: $A=x(200-2x)$.
+@ **The area.** Two sides $x$ and one $200-2x$: $A=x(200-2x)$.
+---
+**L'ottimo.** $200-4x=0$: $x=50$, il lato lungo il fiume $100$, area $5000$ m². Metà della rete va al lato lungo.
+@ **The optimum.** $200-4x=0$: $x=50$, the side along the river $100$, area $5000$ m². Half of the netting goes to the long side.
+:::
+::: esercizio Un passo di Newton ¦ One Newton step [base]
+Scrivi il metodo di Newton per $x^2-a=0$. Che cosa riconosci? Fai due passi per $a=10$ da $x_0=3$.
+@ Write Newton's method for $x^2-a=0$. What do you recognise? Take two steps for $a=10$ from $x_0=3$.
+>>> soluzione
+**La formula.** $x-\dfrac{x^2-a}{2x}=\dfrac12\left(x+\dfrac ax\right)$: il metodo antico delle radici.
+@ **The formula.** $x-\dfrac{x^2-a}{2x}=\dfrac12\left(x+\dfrac ax\right)$: the ancient method for roots.
+---
+**I passi.** $3{,}16667$; $3{,}162281$. Il valore vero è $3{,}162278$.
+@ **The steps.** $3.16667$; $3.162281$. The true value is $3.162278$.
+:::
+::: esercizio Il punto più vicino ¦ The nearest point [medio]
+Quale punto della parabola $y=x^2$ è più vicino a $(0,2)$? Perché il vertice è una risposta sbagliata?
+@ Which point of the parabola $y=x^2$ is nearest to $(0,2)$? Why is the vertex a wrong answer?
+>>> soluzione
+**La distanza al quadrato.** $D(x)=x^2+(x^2-2)^2=x^4-3x^2+4$. Rendere minimo il quadrato equivale a rendere minima la distanza.
+@ **The squared distance.** $D(x)=x^2+(x^2-2)^2=x^4-3x^2+4$. Minimising the square is equivalent to minimising the distance.
+---
+**I punti stazionari.** $4x^3-6x=0$: $x=0$ e $x=\pm\sqrt{1{,}5}\approx\pm1{,}22$.
+@ **The stationary points.** $4x^3-6x=0$: $x=0$ and $x=\pm\sqrt{1.5}\approx\pm1.22$.
+---
+**Il confronto.** $D(0)=4$, $D(\pm\sqrt{1{,}5})=1{,}75$: distanza $1{,}32$. Il vertice è un massimo locale della distanza.
+@ **The comparison.** $D(0)=4$, $D(\pm\sqrt{1.5})=1.75$: distance $1.32$. The vertex is a local maximum of the distance.
+:::
+::: esercizio Il passo della discesa ¦ The step of descent [medio]
+Per $f(x)=5x^2$ con la regola $x\leftarrow x-\eta f'(x)$: per quali $\eta$ si converge? Qual è il migliore? Se la funzione fosse $5x^2$ in una direzione e $\tfrac12y^2$ in un'altra, con lo stesso $\eta$, che cosa accadrebbe?
+@ For $f(x)=5x^2$ with the rule $x\leftarrow x-\eta f'(x)$: for which $\eta$ do we converge? Which is the best? If the function were $5x^2$ in one direction and $\tfrac12y^2$ in another, with the same $\eta$, what would happen?
+>>> soluzione
+**Il fattore.** $1-10\eta$: converge per $0<\eta<0{,}2$. Il migliore è $0{,}1$, un passo solo.
+@ **The factor.** $1-10\eta$: it converges for $0<\eta<0.2$. The best is $0.1$, a single step.
+---
+**Due direzioni.** Per $y$ il fattore è $1-\eta$. Con $\eta=0{,}1$ la prima è risolta subito e la seconda si riduce soltanto del $10\%$ a passo.
+@ **Two directions.** For $y$ the factor is $1-\eta$. With $\eta=0.1$ the first is solved at once and the second shrinks by only $10\%$ a step.
+---
+**La lettura.** La direzione ripida limita il passo, quella dolce detta l'attesa. È la difficoltà principale nell'addestrare modelli con molti parametri.
+@ **The reading.** The steep direction limits the step, the gentle one dictates the wait. It is the main difficulty in training models with many parameters.
+:::
+::: esercizio Riflessione e rifrazione ¦ Reflection and refraction [avanzato]
+La luce va da un punto nell'aria a uno nell'acqua per la strada più rapida. Le velocità sono $v_1$ e $v_2$. Dimostra che nel punto in cui attraversa la superficie $\dfrac{\sin\theta_1}{v_1}=\dfrac{\sin\theta_2}{v_2}$.
+@ Light goes from a point in air to one in water by the fastest road. The speeds are $v_1$ and $v_2$. Prove that at the point where it crosses the surface $\dfrac{\sin\theta_1}{v_1}=\dfrac{\sin\theta_2}{v_2}$.
+>>> soluzione
+**Il tempo.** Punti a distanza $a$ e $b$ dalla superficie, separati in orizzontale da $d$, attraversamento in $x$: $T(x)=\dfrac{\sqrt{a^2+x^2}}{v_1}+\dfrac{\sqrt{b^2+(d-x)^2}}{v_2}$.
+@ **The time.** Points at distances $a$ and $b$ from the surface, separated horizontally by $d$, crossing at $x$: $T(x)=\dfrac{\sqrt{a^2+x^2}}{v_1}+\dfrac{\sqrt{b^2+(d-x)^2}}{v_2}$.
+---
+**La derivata.** $\dfrac x{v_1\sqrt{a^2+x^2}}-\dfrac{d-x}{v_2\sqrt{b^2+(d-x)^2}}=0$.
+@ **The derivative.** $\dfrac x{v_1\sqrt{a^2+x^2}}-\dfrac{d-x}{v_2\sqrt{b^2+(d-x)^2}}=0$.
+---
+**Gli angoli.** Le due frazioni, tolte le velocità, sono i seni degli angoli con la verticale: la legge di Snell.
+@ **The angles.** The two fractions, without the speeds, are the sines of the angles with the vertical: Snell's law.
+---
+**È un minimo.** $T$ è somma di funzioni convesse, quindi il punto stazionario è l'unico minimo.
+@ **It is a minimum.** $T$ is a sum of convex functions, so the stationary point is the only minimum.
+:::
+
+# domande
+::: domanda Vicino all'ottimo ¦ Near the optimum
+Il raggio migliore è $3{,}745$ cm e si usa $3{,}7$. Perché la superficie resta quasi uguale?
+@ The best radius is $3.745$ cm and $3.7$ is used. Why does the surface stay almost the same?
+( ) Perché $3{,}7$ è un arrotondamento corretto. | Lo stesso arrotondamento lontano dall'ottimo costerebbe molto di più.
+@ Because $3.7$ is a correct rounding. | The same rounding far from the optimum would cost much more.
+(x) Perché nell'ottimo la derivata è zero. | Lo scarto cresce con il quadrato dell'errore sul raggio.
+@ Because at the optimum the derivative is zero. | The loss grows with the square of the error on the radius.
+( ) Perché il volume è fisso. | Il volume è fisso per ogni raggio.
+@ Because the volume is fixed. | The volume is fixed for every radius.
+:::
+::: domanda Errore relativo ¦ Relative error
+L'energia cinetica dipende dal quadrato della velocità. Se la velocità è nota al $3\%$, l'energia è nota a circa:
+@ Kinetic energy depends on the square of speed. If the speed is known to $3\%$, the energy is known to about:
+( ) $3\%$ | Varrebbe per una dipendenza proporzionale.
+@ $3\%$ | It would hold for a proportional dependence.
+( ) $9\%$ | L'errore si moltiplica per l'esponente; elevarlo al quadrato darebbe $0{,}09\%$.
+@ $9\%$ | The error is multiplied by the exponent; squaring it would give $0.09\%$.
+(x) $6\%$ | L'errore relativo si moltiplica per l'esponente $2$.
+@ $6\%$ | The relative error is multiplied by the exponent $2$.
+:::
+::: domanda Che cosa trova la discesa ¦ What descent finds
+La discesa del gradiente con passi piccoli si ferma in un punto. Quel punto è di sicuro:
+@ Gradient descent with small steps stops at a point. That point is certainly:
+(x) Un punto dove la derivata è quasi zero. | Di solito un minimo locale; se la funzione è convessa, il minimo assoluto.
+@ A point where the derivative is almost zero. | Usually a local minimum; if the function is convex, the absolute minimum.
+( ) Il minimo assoluto. | Dipende dalla valle in cui si è partiti.
+@ The absolute minimum. | It depends on the valley where we started.
+( ) Il punto più vicino alla partenza. | Conta la pendenza lungo la strada.
+@ The point nearest to the start. | What counts is the slope along the way.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Una variabile, un vincolo, una derivata, e il confronto con gli estremi.
+@ One variable, one constraint, one derivative, and the comparison with the ends.
+- Attorno all'ottimo piccoli errori costano pochissimo.
+@ Around the optimum small errors cost very little.
+- $\Delta y\approx f'(x)\,\Delta x$; per $x^n$ l'errore relativo si moltiplica per $n$.
+@ $\Delta y\approx f'(x)\,\Delta x$; for $x^n$ the relative error is multiplied by $n$.
+- Newton raddoppia le cifre, e vuole una buona partenza. La discesa vuole il passo giusto.
+@ Newton doubles the digits, and wants a good start. Descent wants the right step.
+:::
+**Prima di questa lezione**: [Studiare una funzione](unit:derivate-e-studio-di-funzione-3).
+@ **Before this lesson**: [Studying a function](unit:derivate-e-studio-di-funzione-3).
+**Dopo questa lezione**: [Copiare una funzione con un polinomio](unit:formula-di-taylor-1).
+@ **After this lesson**: [Copying a function with a polynomial](unit:formula-di-taylor-1).
+**Per approfondire**: S. Boyd e L. Vandenberghe, *Convex Optimization*, i capitoli 1 e 9; A. Quarteroni, R. Sacco, F. Saleri e P. Gervasio, *Matematica numerica*, il capitolo 6.
+@ **Further reading**: S. Boyd and L. Vandenberghe, *Convex Optimization*, chapters 1 and 9; A. Quarteroni, R. Sacco and F. Saleri, *Numerical Mathematics*, chapter 6.

@@ -1,0 +1,308 @@
+unit: limiti-e-continuita-3
+titolo: Calcolare i limiti ¦ Calculating limits
+sottotitolo: Semplificare, confrontare le velocità, sostituire con qualcosa di più semplice ¦ Simplify, compare speeds, replace with something simpler
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Una gara fra funzioni ¦ A race between functions
+Per $x$ grande, chi è più grande fra $x^{100}$ e $2^x$? Con $x=10$ la potenza vince di larghissima misura. Con $x=100$ vince ancora. Vincerà per sempre?
+@ For large $x$, which is greater, $x^{100}$ or $2^x$? With $x=10$ the power wins by an enormous margin. With $x=100$ it still wins. Will it win forever?
+:::
+Le regole sui limiti risolvono i casi facili. Restano quelli in cui due tendenze si oppongono: un numeratore che spinge verso zero e un denominatore che lo segue, due quantità enormi che si sottraggono, una base che tende a uno elevata a un esponente che cresce. Il risultato dipende da chi è più veloce. Questa lezione mette in ordine gli attrezzi: poche trasformazioni algebriche, quattro limiti da ricordare, una scala di velocità e un modo di sostituire funzioni complicate con funzioni semplici.
+@ The rules on limits solve the easy cases. There remain those in which two tendencies oppose each other: a numerator pushing towards zero and a denominator following it, two enormous quantities being subtracted, a base tending to one raised to an exponent that grows. The result depends on which is faster. This lesson puts the tools in order: a few algebraic transformations, four limits to remember, a scale of speeds and a way of replacing complicated functions with simple ones.
+
+# idea
+::: idea Tenere chi comanda ¦ Keep whoever is in command
+In una somma, vicino a un punto o verso l'infinito, un termine pesa più di tutti gli altri. Il limite dipende da quello. In $3x^2+100x+7$, per $x$ grande comanda $3x^2$, per $x$ piccolo comanda $7$. Calcolare un limite significa quasi sempre trovare chi comanda sopra, chi comanda sotto, e confrontarli.
+@ In a sum, near a point or towards infinity, one term weighs more than all the others. The limit depends on that one. In $3x^2+100x+7$, for large $x$ it is $3x^2$, for small $x$ it is $7$. Calculating a limit almost always means finding which is in command above, which below, and comparing them.
+:::
+Chi stima il peso di un camion carico ignora il panino dell'autista. Chi stima il peso del pranzo ignora il camion parcheggiato fuori. Ciò che si può trascurare dipende dalla scala a cui si guarda.
+@ Whoever estimates the weight of a loaded lorry ignores the driver's sandwich. Whoever estimates the weight of the lunch ignores the lorry parked outside. What can be neglected depends on the scale at which we look.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Il panino pesa sempre poco rispetto al camion. In un limite i ruoli possono scambiarsi: $x^{100}$ domina $2^x$ per tutti gli $x$ fra $2$ e circa $996$, e da lì in poi perde.
+@ The sandwich always weighs little compared with the lorry. In a limit the roles may be exchanged: $x^{100}$ dominates $2^x$ for all $x$ between $2$ and about $996$, and from there on it loses.
+- Trascurare è lecito nelle somme e nei quozienti. Se i termini dominanti si cancellano fra loro, quelli trascurati diventano i protagonisti.
+@ Neglecting is allowed in sums and quotients. If the dominant terms cancel one another, the neglected ones become the protagonists.
+
+# esperimento
+::: previsione Un coseno quasi uguale a uno ¦ A cosine almost equal to one
+Per $x$ piccolo $1-\cos x$ è piccolissimo. Quanto vale il limite di $\tfrac{1-\cos x}{x^2}$ per $x\to0$?
+@ For small $x$, $1-\cos x$ is extremely small. What is the limit of $\tfrac{1-\cos x}{x^2}$ for $x\to0$?
+( ) $0$
+@ $0$
+(x) $\tfrac12$
+@ $\tfrac12$
+( ) $1$
+@ $1$
+( ) $+\infty$
+@ $+\infty$
+>>> esito
+Con $x=0{,}1$ si trova $0{,}4996$. Vicino a zero $\cos x\approx1-\tfrac{x^2}2$: il coseno si allontana da $1$ come il quadrato dell'angolo. Diviso per $x$ darebbe $0$, diviso per $x^3$ darebbe infinito. Il quadrato è l'esponente giusto, e trovarlo è la vera informazione.
+@ With $x=0.1$ we find $0.4996$. Near zero $\cos x\approx1-\tfrac{x^2}2$: the cosine moves away from $1$ like the square of the angle. Divided by $x$ it would give $0$, divided by $x^3$ it would give infinity. The square is the right exponent, and finding it is the real information.
+:::
+::: laboratorio funzioni
+{"vista":"limite","f":"(1-cos(x))/x^2","x":[-6,6],"y":[-0.1,0.8],"c":0,"L":0.5,"eps":0.1,"scelte":[{"nome":"(1 − cos x)/x²","f":"(1-cos(x))/x^2","x":[-6,6],"y":[-0.1,0.8],"c":0,"L":0.5,"eps":0.1},{"nome":"(eˣ − 1)/x","f":"(exp(x)-1)/x","x":[-3,3],"y":[-0.2,5],"c":0,"L":1,"eps":0.5},{"nome":"ln(1 + x)/x","f":"ln(1+x)/x","x":[-0.9,3],"y":[0,3],"c":0,"L":1,"eps":0.3}]}
+---
+Le tre curve hanno un buco in zero e un'altezza ben riconoscibile. Prova a proporre un limite sbagliato di un decimo: con quale $\varepsilon$ viene smascherato? Quale delle tre arriva al limite con pendenza zero?
+@ The three curves have a hole at zero and a clearly recognisable height. Try proposing a limit wrong by one tenth: with which $\varepsilon$ is it unmasked? Which of the three arrives at the limit with zero slope?
+:::
+Un limite sbagliato di un decimo resiste finché $\varepsilon$ supera $0{,}1$. La prima curva arriva in orizzontale, quindi già a una certa distanza il valore è quasi quello finale; le altre due arrivano con pendenza $\tfrac12$ e $-\tfrac12$, e per la stessa precisione serve avvicinarsi molto di più. Il limite dice dove si va, la pendenza dice quanto in fretta.
+@ A limit wrong by one tenth holds out as long as $\varepsilon$ exceeds $0.1$. The first curve arrives horizontally, so already at a certain distance the value is almost the final one; the other two arrive with slope $\tfrac12$ and $-\tfrac12$, and for the same precision we must come much closer. The limit says where we are going, the slope says how fast.
+
+# formalismo
+::: legge Quattro limiti da ricordare ¦ Four limits to remember
+Per $x\to0$: $\dfrac{\sin x}x\to1$; $\;\dfrac{1-\cos x}{x^2}\to\dfrac12$; $\;\dfrac{e^x-1}x\to1$; $\;\dfrac{\ln(1+x)}x\to1$. Inoltre $\left(1+\tfrac1x\right)^x\to e$ per $x\to+\infty$.
+@ For $x\to0$: $\dfrac{\sin x}x\to1$; $\;\dfrac{1-\cos x}{x^2}\to\dfrac12$; $\;\dfrac{e^x-1}x\to1$; $\;\dfrac{\ln(1+x)}x\to1$. Moreover $\left(1+\tfrac1x\right)^x\to e$ for $x\to+\infty$.
+:::
+Il primo, il terzo e il quarto dicono la stessa cosa di tre curve diverse: nell'origine $\sin x$, $e^x-1$ e $\ln(1+x)$ hanno tutte pendenza $1$, e vicino a zero si confondono con la retta $y=x$. Il numero $e$ è scelto apposta perché questo accada: con $2^x-1$ la pendenza sarebbe $\ln2\approx0{,}69$. I radianti sono scelti per lo stesso motivo. In analisi le unità naturali sono quelle che rendono uguale a uno la pendenza di partenza, e tutte le formule che seguono diventano più corte. Il secondo limite descrive una curva che nell'origine è orizzontale, e misura quanto in fretta se ne allontana.
+@ The first, the third and the fourth say the same thing about three different curves: at the origin $\sin x$, $e^x-1$ and $\ln(1+x)$ all have slope $1$, and near zero they merge with the line $y=x$. The number $e$ is chosen precisely so that this happens: with $2^x-1$ the slope would be $\ln2\approx0.69$. Radians are chosen for the same reason. In analysis the natural units are those that make the starting slope equal to one, and all the formulas that follow become shorter. The second limit describes a curve that is horizontal at the origin, and measures how fast it moves away from there.
+::: definizione Equivalenti e trascurabili ¦ Equivalent and negligible
+$f\sim g$ per $x\to c$ se $\tfrac{f(x)}{g(x)}\to1$: le due funzioni sono **asintoticamente equivalenti**. $f=o(g)$, si legge «o piccolo di $g$», se $\tfrac{f(x)}{g(x)}\to0$: $f$ è trascurabile rispetto a $g$.
+@ $f\sim g$ for $x\to c$ if $\tfrac{f(x)}{g(x)}\to1$: the two functions are **asymptotically equivalent**. $f=o(g)$, read “little-o of $g$”, if $\tfrac{f(x)}{g(x)}\to0$: $f$ is negligible compared with $g$.
+:::
+In un prodotto o in un quoziente si può sostituire ogni fattore con uno equivalente. I quattro limiti diventano quindi $\sin x\sim x$, $1-\cos x\sim\tfrac{x^2}2$, $e^x-1\sim x$, $\ln(1+x)\sim x$ per $x\to0$.
+@ In a product or a quotient every factor can be replaced with an equivalent one. The four limits therefore become $\sin x\sim x$, $1-\cos x\sim\tfrac{x^2}2$, $e^x-1\sim x$, $\ln(1+x)\sim x$ for $x\to0$.
+Una stessa equivalenza vale anche dopo un cambio di variabile. Se $u(x)\to0$, allora $\sin u(x)\sim u(x)$: quindi $\sin(x^2)\sim x^2$, $e^{3x}-1\sim3x$, $\ln\left(1+\tfrac2n\right)\sim\tfrac2n$. Conta soltanto che l'argomento vada a zero. Ecco perché conviene imparare i quattro limiti nella forma con $u$ e riconoscerli dentro espressioni più grandi.
+@ The same equivalence also holds after a change of variable. If $u(x)\to0$, then $\sin u(x)\sim u(x)$: hence $\sin(x^2)\sim x^2$, $e^{3x}-1\sim3x$, $\ln\left(1+\tfrac2n\right)\sim\tfrac2n$. All that matters is that the argument goes to zero. This is why it is best to learn the four limits in the form with $u$ and to recognise them inside larger expressions.
+::: lettura Sostituire i fattori ¦ Replacing the factors
+{{fig:equivalenti}}
+---
+$$\frac{\parte{a}{\sin3x}\cdot\parte{b}{(e^{2x}-1)}}{\parte{c}{1-\cos x}}\;\sim\;\frac{\parte{a}{3x}\cdot\parte{b}{2x}}{\parte{c}{x^2/2}}=12$$
+[a] $\sin3x\sim3x$ : vicino a zero la curva e la retta si confondono
+@ near zero the curve and the line merge
+[b] $e^{2x}-1\sim2x$ : lo stesso, con pendenza $2$
+@ the same, with slope $2$
+[c] $1-\cos x\sim\tfrac{x^2}2$ : qui la curva somiglia a una parabola
+@ here the curve resembles a parabola
+:::
+::: legge La scala delle velocità ¦ The scale of speeds
+Per $x\to+\infty$, con $p>0$ e $a>1$: $\ln x=o(x^p)$ e $x^p=o(a^x)$. Per $x\to0^+$: $x^p\ln x\to0$.
+@ For $x\to+\infty$, with $p>0$ and $a>1$: $\ln x=o(x^p)$ and $x^p=o(a^x)$. For $x\to0^+$: $x^p\ln x\to0$.
+:::
+| Forma | Mossa |
+@ | Form | Move |
+|---|---|
+| $\tfrac00$ con polinomi | scomporre e semplificare |
+@ | $\tfrac00$ with polynomials | factor and simplify |
+| $\tfrac00$ con radici | moltiplicare per la somma delle radici |
+@ | $\tfrac00$ with roots | multiply by the sum of the roots |
+| $\tfrac00$ con seni, esponenziali, logaritmi | sostituire con equivalenti |
+@ | $\tfrac00$ with sines, exponentials, logarithms | replace with equivalents |
+| $\tfrac\infty\infty$ | dividere per il termine che comanda |
+@ | $\tfrac\infty\infty$ | divide by the term in command |
+| $\infty-\infty$ | raccogliere o ridurre a una frazione |
+@ | $\infty-\infty$ | factor or reduce to a fraction |
+| $1^\infty$, $0^0$, $\infty^0$ | scrivere $f^g=e^{g\ln f}$ e studiare l'esponente |
+@ | $1^\infty$, $0^0$, $\infty^0$ | write $f^g=e^{g\ln f}$ and study the exponent |
+Prima di applicare una mossa conviene fare una stima a occhio. Si sostituisce un valore vicino al punto, per esempio $x=0{,}01$ oppure $x=1000$, e si guarda l'ordine di grandezza del risultato. La stima non dimostra niente, e scopre subito un segno sbagliato, un fattore dimenticato, un esponente fuori posto. Chi programma può farlo in una riga; attenzione però alla cancellazione, che per $x$ troppo piccolo restituisce numeri senza senso.
+@ Before applying a move it is best to make a rough estimate. We substitute a value near the point, for example $x=0.01$ or $x=1000$, and look at the order of magnitude of the result. The estimate proves nothing, and at once uncovers a wrong sign, a forgotten factor, an exponent out of place. Whoever programs can do it in one line; beware of cancellation, however, which for $x$ too small returns meaningless numbers.
+Gli stessi strumenti trovano gli **asintoti**. Se $f(x)\to L$ per $x\to+\infty$, la retta $y=L$ è un asintoto orizzontale. Se $f(x)-(mx+q)\to0$, la retta $y=mx+q$ è un asintoto obliquo, con $m=\lim\tfrac{f(x)}x$ e $q=\lim\left(f(x)-mx\right)$.
+@ The same tools find **asymptotes**. If $f(x)\to L$ for $x\to+\infty$, the line $y=L$ is a horizontal asymptote. If $f(x)-(mx+q)\to0$, the line $y=mx+q$ is a slant asymptote, with $m=\lim\tfrac{f(x)}x$ and $q=\lim\left(f(x)-mx\right)$.
+::: approfondimento Il numero di operazioni ¦ The number of operations
+La notazione «O grande», parente stretta dell'«o piccolo», è la lingua con cui gli informatici confrontano gli algoritmi. $T(n)=O(g(n))$ significa che $T(n)\le C\,g(n)$ per qualche costante $C$ e per tutti gli $n$ abbastanza grandi. Si buttano via le costanti e i termini minori, che dipendono dalla macchina e dal programmatore, e si tiene l'andamento. Un ordinamento in $O(n\log n)$ batte uno in $O(n^2)$ per $n$ grande, qualunque sia il calcolatore. «Per $n$ grande» va preso sul serio: per liste di dieci elementi il metodo quadratico è spesso più rapido, e infatti le librerie di sistema passano dall'uno all'altro sotto una certa soglia. Il limite dice chi vince alla fine, e tace su quando.
+@ The “big-O” notation, a close relative of “little-o”, is the language with which computer scientists compare algorithms. $T(n)=O(g(n))$ means that $T(n)\le C\,g(n)$ for some constant $C$ and for all $n$ large enough. We throw away the constants and the minor terms, which depend on the machine and on the programmer, and keep the trend. A sort in $O(n\log n)$ beats one in $O(n^2)$ for large $n$, whatever the computer. “For large $n$” must be taken seriously: for lists of ten elements the quadratic method is often faster, and indeed system libraries switch from one to the other below a certain threshold. The limit says who wins in the end, and is silent about when.
+:::
+
+# dimostrazione
+**Il coseno.** $\dfrac{1-\cos x}{x^2}=\dfrac{1-\cos^2x}{x^2(1+\cos x)}=\left(\dfrac{\sin x}x\right)^2\dfrac1{1+\cos x}\to1\cdot\dfrac12$. $\square$
+@ **The cosine.** $\dfrac{1-\cos x}{x^2}=\dfrac{1-\cos^2x}{x^2(1+\cos x)}=\left(\dfrac{\sin x}x\right)^2\dfrac1{1+\cos x}\to1\cdot\dfrac12$. $\square$
+**Il logaritmo e l'esponenziale.** Ponendo $x=\tfrac1u$, $\dfrac{\ln(1+x)}x=\ln\left(1+\tfrac1u\right)^u\to\ln e=1$, perché il logaritmo è continuo. Per l'esponenziale si pone $y=e^x-1$: $\dfrac{e^x-1}x=\dfrac y{\ln(1+y)}\to1$. $\square$
+@ **The logarithm and the exponential.** Setting $x=\tfrac1u$, $\dfrac{\ln(1+x)}x=\ln\left(1+\tfrac1u\right)^u\to\ln e=1$, because the logarithm is continuous. For the exponential we set $y=e^x-1$: $\dfrac{e^x-1}x=\dfrac y{\ln(1+y)}\to1$. $\square$
+**L'esponenziale batte le potenze.** Per $n$ intero e $a=1+b$ con $b>0$, lo sviluppo del binomio contiene il termine $\tfrac{n(n-1)}2b^2$, quindi $\tfrac n{a^n}\le\tfrac2{(n-1)b^2}\to0$. Per $\tfrac{n^p}{a^n}$ si scrive $\left(\tfrac n{(a^{1/p})^n}\right)^p$ e si applica il caso precedente. $\square$
+@ **The exponential beats powers.** For whole $n$ and $a=1+b$ with $b>0$, the expansion of the binomial contains the term $\tfrac{n(n-1)}2b^2$, hence $\tfrac n{a^n}\le\tfrac2{(n-1)b^2}\to0$. For $\tfrac{n^p}{a^n}$ we write $\left(\tfrac n{(a^{1/p})^n}\right)^p$ and apply the previous case. $\square$
+
+# esempi
+::: esempio Quattro mosse, quattro limiti ¦ Four moves, four limits
+Calcolare $\lim_{x\to2}\tfrac{x^2-5x+6}{x^2-4}$, $\lim_{x\to0}\tfrac{\sqrt{1+x}-1}x$, $\lim_{x\to+\infty}\tfrac{2x^2-x}{5x^2+3}$ e $\lim_{x\to0}\tfrac{x\sin x}{1-\cos x}$.
+@ Calculate $\lim_{x\to2}\tfrac{x^2-5x+6}{x^2-4}$, $\lim_{x\to0}\tfrac{\sqrt{1+x}-1}x$, $\lim_{x\to+\infty}\tfrac{2x^2-x}{5x^2+3}$ and $\lim_{x\to0}\tfrac{x\sin x}{1-\cos x}$.
+**Scomporre.** $\tfrac{(x-2)(x-3)}{(x-2)(x+2)}=\tfrac{x-3}{x+2}\to-\tfrac14$.
+@ **Factor.** $\tfrac{(x-2)(x-3)}{(x-2)(x+2)}=\tfrac{x-3}{x+2}\to-\tfrac14$.
+**Razionalizzare.** $\tfrac{x}{x(\sqrt{1+x}+1)}\to\tfrac12$.
+@ **Rationalise.** $\tfrac{x}{x(\sqrt{1+x}+1)}\to\tfrac12$.
+**Chi comanda.** $\tfrac{2x^2}{5x^2}\to\tfrac25$.
+@ **Who is in command.** $\tfrac{2x^2}{5x^2}\to\tfrac25$.
+**Equivalenti.** $\tfrac{x\cdot x}{x^2/2}\to2$.
+@ **Equivalents.** $\tfrac{x\cdot x}{x^2/2}\to2$.
+:::
+::: esempio Interessi a ogni istante ¦ Interest at every instant
+Un capitale rende il $5\%$ annuo, capitalizzato $n$ volte l'anno: dopo un anno si moltiplica per $\left(1+\tfrac{0{,}05}n\right)^n$. Che cosa accade per $n\to\infty$?
+@ A capital yields $5\%$ a year, compounded $n$ times a year: after a year it is multiplied by $\left(1+\tfrac{0.05}n\right)^n$. What happens for $n\to\infty$?
+**La forma.** $1^\infty$: si scrive $e^{n\ln(1+0{,}05/n)}$.
+@ **The form.** $1^\infty$: we write $e^{n\ln(1+0.05/n)}$.
+**L'esponente.** $\ln\left(1+\tfrac{0{,}05}n\right)\sim\tfrac{0{,}05}n$, quindi l'esponente tende a $0{,}05$.
+@ **The exponent.** $\ln\left(1+\tfrac{0.05}n\right)\sim\tfrac{0.05}n$, hence the exponent tends to $0.05$.
+**Il risultato.** $e^{0{,}05}\approx1{,}05127$. Ogni mese darebbe $1{,}05116$: passare all'istante aggiunge un decimillesimo.
+@ **The result.** $e^{0.05}\approx1.05127$. Every month would give $1.05116$: going to the instant adds one ten-thousandth.
+:::
+::: esempio La dose e la risposta ¦ The dose and the response
+La risposta di un organismo a una concentrazione $x$ si descrive spesso con $R(x)=\dfrac{R_0\,x^2}{K^2+x^2}$. Come si comporta per concentrazioni molto basse e molto alte?
+@ The response of an organism to a concentration $x$ is often described by $R(x)=\dfrac{R_0\,x^2}{K^2+x^2}$. How does it behave for very low and very high concentrations?
+**Concentrazioni basse.** Per $x\to0$ sotto comanda $K^2$: $R\sim\tfrac{R_0}{K^2}x^2$. Raddoppiando la dose la risposta quadruplica.
+@ **Low concentrations.** For $x\to0$ below it is $K^2$ that is in command: $R\sim\tfrac{R_0}{K^2}x^2$. Doubling the dose quadruples the response.
+**Concentrazioni alte.** Per $x\to+\infty$ comanda $x^2$ sopra e sotto: $R\to R_0$, e aumentare la dose cambia ormai poco.
+@ **High concentrations.** For $x\to+\infty$ it is $x^2$ above and below: $R\to R_0$, and increasing the dose now changes little.
+**Il punto di passaggio.** I due comportamenti si scambiano attorno a $x=K$, dove $R=\tfrac{R_0}2$. Due limiti e un valore bastano per disegnare la curva a mano.
+@ **The point of passage.** The two behaviours swap around $x=K$, where $R=\tfrac{R_0}2$. Two limits and one value are enough to draw the curve by hand.
+:::
+::: esempio Un asintoto obliquo ¦ A slant asymptote
+Trovare gli asintoti di $f(x)=\sqrt{x^2+4x}$ per $x\to+\infty$.
+@ Find the asymptotes of $f(x)=\sqrt{x^2+4x}$ for $x\to+\infty$.
+**La pendenza.** $\tfrac{f(x)}x=\sqrt{1+\tfrac4x}\to1$.
+@ **The slope.** $\tfrac{f(x)}x=\sqrt{1+\tfrac4x}\to1$.
+**L'intercetta.** $\sqrt{x^2+4x}-x=\tfrac{4x}{\sqrt{x^2+4x}+x}\to2$.
+@ **The intercept.** $\sqrt{x^2+4x}-x=\tfrac{4x}{\sqrt{x^2+4x}+x}\to2$.
+**L'asintoto.** $y=x+2$. Chi avesse trascurato $4x$ dentro la radice avrebbe trovato $y=x$: qui i termini dominanti si cancellano, e quello trascurato decide.
+@ **The asymptote.** $y=x+2$. Whoever had neglected $4x$ inside the root would have found $y=x$: here the dominant terms cancel, and the neglected one decides.
+:::
+Il programma cerca quando $2^x$ supera $x^{100}$ definitivamente, confrontando i logaritmi.
+@ The program looks for when $2^x$ finally exceeds $x^{100}$, by comparing the logarithms.
+```python Il sorpasso ¦ The overtaking
+from math import log
+
+for p in (2, 10, 100, 1000):
+    ⟦basso¦low⟧, ⟦alto¦high⟧ = 3.0, 1e6
+    while ⟦alto¦high⟧ - ⟦basso¦low⟧ > 1e-6:
+        x = (⟦basso¦low⟧ + ⟦alto¦high⟧) / 2
+        if p * log(x) > x * log(2):
+            ⟦basso¦low⟧ = x
+        else:
+            ⟦alto¦high⟧ = x
+    print(f"2^x ⟦supera¦exceeds⟧ x^{p:<4} ⟦da¦from⟧ x = {⟦alto¦high⟧:,.1f}")
+>>> uscita
+⟦2^x supera x^2    da x = 4.0¦2^x exceeds x^2    from x = 4.0⟧
+⟦2^x supera x^10   da x = 58.8¦2^x exceeds x^10   from x = 58.8⟧
+⟦2^x supera x^100  da x = 996.0¦2^x exceeds x^100  from x = 996.0⟧
+⟦2^x supera x^1000 da x = 13,746.8¦2^x exceeds x^1000 from x = 13,746.8⟧
+```
+Lavorare con i logaritmi evita numeri di trecento cifre e trasforma la gara in un confronto fra $p\ln x$ e $x\ln2$.
+@ Working with logarithms avoids numbers of three hundred digits and turns the race into a comparison between $p\ln x$ and $x\ln2$.
+
+# errori
+::: errore Sostituire equivalenti dentro una differenza ¦ Replacing equivalents inside a difference
+$\tan x-\sin x$, con $\tan x\sim x$ e $\sin x\sim x$, darebbe $0$. Il valore vero è circa $\tfrac{x^3}2$. Nelle differenze i termini uguali spariscono e serve una precisione maggiore, che darà la formula di Taylor.
+@ $\tan x-\sin x$, with $\tan x\sim x$ and $\sin x\sim x$, would give $0$. The true value is about $\tfrac{x^3}2$. In differences the equal terms disappear and more precision is needed, which Taylor's formula will give.
+:::
+::: errore Semplificare soltanto una parte ¦ Simplifying only one part
+In $\tfrac{x+\sqrt{x^2+1}}{x}$ per $x\to-\infty$ la radice vale circa $|x|=-x$, e il numeratore tende a zero: il limite è $0$. Chi scrive $\sqrt{x^2}=x$ ottiene $2$, che è il limite dall'altra parte. Con $x$ negativo i segni si controllano due volte.
+@ In $\tfrac{x+\sqrt{x^2+1}}{x}$ for $x\to-\infty$ the root is about $|x|=-x$, and the numerator tends to zero: the limit is $0$. Whoever writes $\sqrt{x^2}=x$ gets $2$, which is the limit on the other side. With negative $x$ the signs must be checked twice.
+:::
+::: errore Credere che uno elevato a infinito faccia uno ¦ Believing that one to the infinity is one
+$\left(1+\tfrac1n\right)^n\to e$, $\left(1+\tfrac1{n^2}\right)^n\to1$, $\left(1+\tfrac1{\sqrt n}\right)^n\to+\infty$. Base ed esponente gareggiano.
+@ $\left(1+\tfrac1n\right)^n\to e$, $\left(1+\tfrac1{n^2}\right)^n\to1$, $\left(1+\tfrac1{\sqrt n}\right)^n\to+\infty$. Base and exponent compete.
+:::
+Queste tre successioni mostrano perché la forma è chiamata indeterminata, come le altre della tabella: conoscere i due limiti separati, $1$ e $\infty$, lascia aperto qualunque risultato fra $1$ e infinito.
+@ These three sequences show why the form is called indeterminate, like the others in the table: knowing the two separate limits, $1$ and $\infty$, leaves open any result between $1$ and infinity.
+::: errore Usare un equivalente nel punto sbagliato ¦ Using an equivalent at the wrong point
+$\sin x\sim x$ vale per $x\to0$. Per $x\to\pi$ il seno tende a zero e $x$ tende a $\pi$. Ogni equivalenza porta con sé il punto in cui è vera.
+@ $\sin x\sim x$ holds for $x\to0$. For $x\to\pi$ the sine tends to zero and $x$ tends to $\pi$. Every equivalence carries with it the point at which it is true.
+:::
+
+# esercizi
+::: esercizio Riscaldamento ¦ Warm-up [base]
+Calcola $\lim_{x\to3}\tfrac{x^2-9}{x^2-2x-3}$, $\lim_{x\to+\infty}\tfrac{x^3+1}{x^2+x^4}$ e $\lim_{x\to0}\tfrac{e^{4x}-1}{\sin2x}$.
+@ Calculate $\lim_{x\to3}\tfrac{x^2-9}{x^2-2x-3}$, $\lim_{x\to+\infty}\tfrac{x^3+1}{x^2+x^4}$ and $\lim_{x\to0}\tfrac{e^{4x}-1}{\sin2x}$.
+>>> soluzione
+**Il primo.** $\tfrac{(x-3)(x+3)}{(x-3)(x+1)}\to\tfrac64=\tfrac32$.
+@ **The first.** $\tfrac{(x-3)(x+3)}{(x-3)(x+1)}\to\tfrac64=\tfrac32$.
+---
+**Gli altri.** $\tfrac{x^3}{x^4}\to0$. $\tfrac{4x}{2x}\to2$.
+@ **The others.** $\tfrac{x^3}{x^4}\to0$. $\tfrac{4x}{2x}\to2$.
+:::
+::: esercizio Ordinare per velocità ¦ Ordering by speed [base]
+Metti in ordine di crescita, per $x\to+\infty$: $\sqrt x$, $1{,}01^x$, $\ln^5x$, $x^2$, $x\ln x$.
+@ Put in order of growth, for $x\to+\infty$: $\sqrt x$, $1.01^x$, $\ln^5x$, $x^2$, $x\ln x$.
+>>> soluzione
+**L'ordine.** $\ln^5x$, $\sqrt x$, $x\ln x$, $x^2$, $1{,}01^x$.
+@ **The order.** $\ln^5x$, $\sqrt x$, $x\ln x$, $x^2$, $1.01^x$.
+---
+**Una verifica.** Con $x=1000$ l'esponenziale vale circa $21\,000$ e $x^2$ un milione; con $x=10\,000$ l'esponenziale ha quarantaquattro cifre.
+@ **A check.** With $x=1000$ the exponential is about $21\,000$ and $x^2$ a million; with $x=10\,000$ the exponential has forty-four digits.
+:::
+::: esercizio Con la forma esponenziale ¦ With the exponential form [medio]
+Calcola $\lim_{x\to0}(1+3x)^{2/x}$ e $\lim_{x\to0^+}x^x$.
+@ Calculate $\lim_{x\to0}(1+3x)^{2/x}$ and $\lim_{x\to0^+}x^x$.
+>>> soluzione
+**Il primo.** L'esponente $\tfrac2x\ln(1+3x)\sim\tfrac{2\cdot3x}x=6$: il limite è $e^6\approx403{,}4$.
+@ **The first.** The exponent $\tfrac2x\ln(1+3x)\sim\tfrac{2\cdot3x}x=6$: the limit is $e^6\approx403.4$.
+---
+**Il secondo.** $x^x=e^{x\ln x}$ e $x\ln x\to0$: il limite è $1$.
+@ **The second.** $x^x=e^{x\ln x}$ and $x\ln x\to0$: the limit is $1$.
+:::
+::: esercizio Trovare il parametro ¦ Finding the parameter [medio]
+Per quale $a$ si ha $\lim_{x\to0}\dfrac{\ln(1+ax)-\sin x}{x}=3$? Perché qui sostituire gli equivalenti è lecito?
+@ For which $a$ do we have $\lim_{x\to0}\dfrac{\ln(1+ax)-\sin x}{x}=3$? Why is replacing with equivalents allowed here?
+>>> soluzione
+**Separare.** $\dfrac{\ln(1+ax)}x-\dfrac{\sin x}x\to a-1$.
+@ **Separate.** $\dfrac{\ln(1+ax)}x-\dfrac{\sin x}x\to a-1$.
+---
+**Il valore.** $a=4$.
+@ **The value.** $a=4$.
+---
+**Il motivo.** I due limiti esistono separatamente, e la regola della differenza si applica. Con $a=1$ si otterrebbe $0$, e per sapere quanto velocemente servirebbe un termine in più.
+@ **The reason.** The two limits exist separately, and the rule for the difference applies. With $a=1$ we would get $0$, and to know how fast we would need one more term.
+:::
+::: esercizio Una frazione che inganna ¦ A deceptive fraction [avanzato]
+Calcola $\lim_{x\to0}\dfrac{\tan x-\sin x}{x^3}$ e $\lim_{x\to+\infty}\left(\sqrt[3]{x^3+6x^2}-x\right)$.
+@ Calculate $\lim_{x\to0}\dfrac{\tan x-\sin x}{x^3}$ and $\lim_{x\to+\infty}\left(\sqrt[3]{x^3+6x^2}-x\right)$.
+>>> soluzione
+**Il primo, raccogliere.** $\tan x-\sin x=\sin x\left(\dfrac1{\cos x}-1\right)=\dfrac{\sin x(1-\cos x)}{\cos x}$.
+@ **The first, factor.** $\tan x-\sin x=\sin x\left(\dfrac1{\cos x}-1\right)=\dfrac{\sin x(1-\cos x)}{\cos x}$.
+---
+**Equivalenti nei fattori.** $\dfrac{x\cdot x^2/2}{x^3}\to\dfrac12$: ora la sostituzione è lecita, perché si lavora con un prodotto.
+@ **Equivalents in the factors.** $\dfrac{x\cdot x^2/2}{x^3}\to\dfrac12$: now the replacement is allowed, because we are working with a product.
+---
+**Il secondo.** $x\left(\sqrt[3]{1+\tfrac6x}-1\right)$. Da $(1+u)^{1/3}=e^{\frac13\ln(1+u)}$ si ha $(1+u)^{1/3}-1\sim\tfrac u3$, quindi $x\cdot\tfrac{6}{3x}=2$.
+@ **The second.** $x\left(\sqrt[3]{1+\tfrac6x}-1\right)$. From $(1+u)^{1/3}=e^{\frac13\ln(1+u)}$ we have $(1+u)^{1/3}-1\sim\tfrac u3$, hence $x\cdot\tfrac{6}{3x}=2$.
+:::
+
+# domande
+::: domanda Il termine che comanda ¦ The term in command
+$\lim_{x\to+\infty}\dfrac{x+\sin x}{2x+\ln x}$ vale:
+@ $\lim_{x\to+\infty}\dfrac{x+\sin x}{2x+\ln x}$ is:
+( ) Manca, perché il seno oscilla. | Oscilla fra $-1$ e $1$, e diviso per $x$ sparisce.
+@ Missing, because the sine oscillates. | It oscillates between $-1$ and $1$, and divided by $x$ it vanishes.
+(x) $\tfrac12$ | Sopra comanda $x$, sotto $2x$.
+@ $\tfrac12$ | Above $x$ is in command, below $2x$.
+( ) $+\infty$ | Numeratore e denominatore crescono alla stessa velocità.
+@ $+\infty$ | Numerator and denominator grow at the same speed.
+:::
+::: domanda Una scorciatoia sbagliata ¦ A wrong shortcut
+Per $\lim_{x\to0}\tfrac{e^x-1-x}{x^2}$ qualcuno sostituisce $e^x-1$ con $x$ e ottiene $0$. Che cosa non va?
+@ For $\lim_{x\to0}\tfrac{e^x-1-x}{x^2}$ someone replaces $e^x-1$ with $x$ and obtains $0$. What is wrong?
+( ) $e^x-1\sim x$ è falsa. | È vera; è usata nel posto sbagliato.
+@ $e^x-1\sim x$ is false. | It is true; it is used in the wrong place.
+( ) Il denominatore andava semplificato prima. | Il denominatore è già semplice.
+@ The denominator should have been simplified first. | The denominator is already simple.
+(x) L'equivalente è usato in una differenza che cancella tutto. | Resta la parte trascurata, circa $\tfrac{x^2}2$: il limite è $\tfrac12$.
+@ The equivalent is used in a difference that cancels everything. | The neglected part remains, about $\tfrac{x^2}2$: the limit is $\tfrac12$.
+:::
+::: domanda Logaritmo contro radice ¦ Logarithm against root
+Quanto vale $\lim_{x\to+\infty}\dfrac{\ln x}{\sqrt x}$?
+@ What is $\lim_{x\to+\infty}\dfrac{\ln x}{\sqrt x}$?
+(x) $0$ | Ogni potenza positiva, anche con esponente minuscolo, batte il logaritmo.
+@ $0$ | Every positive power, even with a tiny exponent, beats the logarithm.
+( ) $+\infty$ | Il logaritmo cresce senza limite, e la radice cresce più in fretta.
+@ $+\infty$ | The logarithm grows without bound, and the root grows faster.
+( ) $1$ | Servirebbe la stessa velocità.
+@ $1$ | The same speed would be needed.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Riconoscere la forma, poi scegliere la mossa.
+@ Recognise the form, then choose the move.
+- Vicino a zero: $\sin x\sim x$, $e^x-1\sim x$, $\ln(1+x)\sim x$, $1-\cos x\sim\tfrac{x^2}2$.
+@ Near zero: $\sin x\sim x$, $e^x-1\sim x$, $\ln(1+x)\sim x$, $1-\cos x\sim\tfrac{x^2}2$.
+- All'infinito: logaritmi, poi potenze, poi esponenziali.
+@ At infinity: logarithms, then powers, then exponentials.
+- Gli equivalenti si sostituiscono nei prodotti; nelle differenze possono cancellare ciò che conta.
+@ Equivalents are replaced in products; in differences they may cancel what matters.
+:::
+**Prima di questa lezione**: [Epsilon, delta e continuità](unit:limiti-e-continuita-2).
+@ **Before this lesson**: [Epsilon, delta and continuity](unit:limiti-e-continuita-2).
+**Dopo questa lezione**: [Soluzioni garantite e salti pericolosi](unit:limiti-e-continuita-4).
+@ **After this lesson**: [Guaranteed solutions and dangerous jumps](unit:limiti-e-continuita-4).
+**Per approfondire**: G. H. Hardy, *A Course of Pure Mathematics*, il capitolo IV; M. Bramanti, C. D. Pagani e S. Salsa, *Analisi matematica 1*.
+@ **Further reading**: G. H. Hardy, *A Course of Pure Mathematics*, chapter IV; J. Stewart, *Calculus*, chapter 2.

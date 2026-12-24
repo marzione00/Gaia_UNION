@@ -1012,6 +1012,93 @@
 .lab-tabella .parola {
     font-family: ui-monospace, Menlo, monospace;
 }
+.lab-funzioni .lab-formula,
+.lab-successioni .lab-formula,
+.lab-fourier .lab-formula {
+    margin: 10px 0 0;
+    font-size: 16px;
+    overflow-x: auto;
+}
+/* analisi (3.7.0) */
+.lab-funzioni .lab-comandi input[type='number'],
+.lab-successioni .lab-comandi input[type='number'] {
+    width: 80px;
+}
+.lab-piano .fascia-y {
+    fill: #8ab8ff24;
+}
+.lab-piano .fascia-x {
+    fill: #f0b45c22;
+}
+.lab-piano .buco {
+    fill: #0b1424;
+    stroke: var(--ok);
+    stroke-width: 2.2;
+}
+.lab-piano .secante {
+    fill: none;
+    stroke: var(--v);
+    stroke-width: 2.2;
+}
+.lab-piano .secante.spessa {
+    stroke-width: 2.8;
+    stroke-linejoin: round;
+}
+.lab-legge .migliore {
+    stroke: var(--ok);
+    stroke-width: 2.6;
+}
+.lab-piano .cateto {
+    stroke: #d7a6ff;
+    stroke-width: 1.8;
+    stroke-dasharray: 4 3;
+}
+.lab-piano .punto.forte {
+    fill: #eef2f8;
+}
+.lab-piano .guida {
+    stroke: #aeb9cb;
+    stroke-width: 1.2;
+    stroke-dasharray: 3 4;
+}
+.lab-piano .curva.sale {
+    stroke: var(--av);
+}
+.lab-piano .curva.scende {
+    stroke: #ff9c8a;
+}
+.lab-piano .curva.seconda {
+    stroke: var(--v);
+}
+.lab-piano .curva.pallida {
+    stroke-width: 1.8;
+    opacity: 0.8;
+}
+.lab-piano .armonica {
+    fill: none;
+    stroke: #7f93b8;
+    stroke-width: 1.2;
+    opacity: 0.8;
+}
+.lab-piano .striscia {
+    fill: #8ab8ff3a;
+    stroke: var(--v);
+    stroke-width: 1;
+}
+.lab-piano .striscia.sotto-zero {
+    fill: #ff9c8a33;
+    stroke: #ff9c8a;
+}
+.lab-piano .granello {
+    fill: var(--av);
+}
+.lab-piano .granello.lontano {
+    fill: #ff9c8a;
+}
+.lab-piano .fuscello {
+    stroke: #6d83a8;
+    stroke-width: 1.6;
+}
 /* automi e Turing */
 .lab-grafo {
     display: block;
