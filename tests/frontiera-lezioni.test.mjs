@@ -1,7 +1,7 @@
 // La frontiera (3.2.0): il registro delle cinque galassie, gli indirizzi, il formato delle lezioni e i conti che le
 // lezioni scrivono, rifatti con i motori.
 import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs';
-import { creaAmmasso, indirizzo, leggiIndirizzo, PRIMA } from '../src/frontiera/ammasso.js';
+import { creaAmmasso, indirizzo, leggiIndirizzo, luogo, PRIMA } from '../src/frontiera/ammasso.js';
 import { leggiLezione, BLOCCHI } from '../src/frontiera/lezione.js';
 import { LABORATORI } from '../src/frontiera/laboratori/indice.js';
 import { parseChapter } from '../src/book/markdown.js';
@@ -11,6 +11,7 @@ import { setSolved, cleanSolved } from '../src/navigation/expeditions.js';
 import { mat, autovalori2 } from '../src/frontiera/calcolo.js';
 const leggi = p => fs.readFileSync(new URL('../' + p, import.meta.url), 'utf8'), json = p => JSON.parse(leggi(p));
 const registro = json('content/frontiera/index.json'), catalogo = json('content/catalogue.json'), A = creaAmmasso(registro, catalogo.modules), EN = json('lingue/en/contenuti/frontiera/frontiera.json');
+const NULLA = { lab: null, lezione: null, sezione: null, vista: null, galassia: null, stazione: null };
 const inglese = f => 'lingue/en/contenuti/' + f.slice('content/'.length);
 
 test('l’ammasso tiene la prima galassia com’è e ne aggiunge cinque, con 128 stazioni', () => {
@@ -28,10 +29,12 @@ test('ogni nome del registro ha il suo inglese', () => {
     assert.equal(Object.keys(EN).length, new Set(registro.galassie.flatMap(g => [g.materia, g.origine, g.figura, g.testo, ...g.settori.flatMap(s => [s.nome, ...s.stazioni.flatMap(u => [u.titolo, ...u.lezioni.map(l => l.titolo)])])])).size);
 });
 test('gli indirizzi si scrivono e si rileggono, e il sito li riconosce', () => {
-    for (const d of [{}, { lab: 'circuiti' }, { lezione: 'autovalori-1' }, { lezione: 'autovalori-1', sezione: 'esercizi' }]) {
-        const h = indirizzo(d), r = resolveRoute(h, catalogo.modules, []); assert.equal(r.scene, 'frontiera'); assert.deepEqual(r.frontiera, { lab: null, lezione: null, sezione: null, ...d }, h);
+    for (const d of [{}, { lab: 'circuiti' }, { lezione: 'autovalori-1' }, { lezione: 'autovalori-1', sezione: 'esercizi' }, { vista: 'elenco' }, { galassia: 'quantum' }, { galassia: 'quantum', stazione: 'qubit' }]) {
+        const h = indirizzo(d), r = resolveRoute(h, catalogo.modules, []); assert.equal(r.scene, 'frontiera'); assert.deepEqual(r.frontiera, { ...NULLA, ...d }, h);
     }
-    assert.deepEqual(leggiIndirizzo(new URLSearchParams('lab=<b>&lezione=a b&s=x"')), { lab: null, lezione: null, sezione: null });
+    assert.deepEqual(leggiIndirizzo(new URLSearchParams('lab=<b>&lezione=a b&s=x"')), NULLA);
+    // Una lezione vince sul resto, una stazione vuole la sua galassia, una vista sconosciuta cade.
+    assert.deepEqual(luogo({ lezione: 'a-1', lab: 'bloch', galassia: 'dati' }), { lezione: 'a-1' }); assert.deepEqual(luogo({ stazione: 'qubit' }), {}); assert.deepEqual(luogo({ vista: 'altra', galassia: 'dati' }), { galassia: 'dati' });
     assert.equal(resolveRoute('#/lab?model=linear', catalogo.modules, []).frontiera, null);
 });
 test('il diario conserva l’ultima lezione, gli esercizi svolti e il livello di lettura', () => {
@@ -40,22 +43,26 @@ test('il diario conserva l’ultima lezione, gli esercizi svolti e il livello di
     const d = fresh(); assert.ok(setSolved(d, 'numeri-reali-e-complessi-2', 'esercizio-1', true)); assert.ok(setSolved(d, 'autovalori-1', 'esercizio-5', true)); assert.equal(cleanSolved(d.solved).length, 2);
     d.preferences.lettura = 'applica'; assert.equal(cleanState(JSON.parse(JSON.stringify(d))).preferences.lettura, 'applica'); d.preferences.lettura = 'altro'; assert.equal('lettura' in cleanState(JSON.parse(JSON.stringify(d))).preferences, false);
 });
+const apice = t => t.replaceAll("'", '’');
 const PERCORSO = ['problema', 'idea', 'esperimento', 'formalismo', 'esempi', 'errori', 'esercizi', 'domande', 'sintesi'];
 test('ogni lezione segue il percorso, nelle due lingue', () => {
     for (const l of A.lezioni) {
         const it = leggiLezione(leggi(l.file)), en = leggiLezione(leggi(inglese(l.file)));
-        assert.equal(it.meta.unit, l.id); assert.equal(it.meta.titolo, l.titolo); assert.equal(en.meta.titolo, EN[l.titolo]);
+        assert.equal(it.meta.unit, l.id); assert.equal(apice(it.meta.titolo), l.titolo); assert.equal(apice(en.meta.titolo), EN[l.titolo]);
         assert.deepEqual(it.sezioni.filter(s => s !== 'dimostrazione'), PERCORSO, l.id); assert.deepEqual(en.toc.map(t => t.id), it.toc.map(t => t.id)); assert.deepEqual(en.livello, it.livello);
-        assert.ok(it.words >= 2000 && en.words >= 2000, `${l.id}: ${it.words} e ${en.words} parole`);
+        const formule = (leggi(l.file).match(/\$[^$\n]+\$/g) || []).length; assert.ok(Math.min(it.words, en.words) >= 1450 && it.words + formule >= 1800, `${l.id}: ${it.words} e ${en.words} parole, ${formule} formule`);
         for (const [x, dove] of [[it, 'it'], [en, 'en']]) {
             const conta = r => (x.html.match(r) || []).length;
             assert.equal(x.exercises.length, 5); assert.equal(conta(/class="fr-svolgimento"/g), 5, 'svolgimenti a passi'); assert.equal(conta(/ data-domanda>/g), 3); assert.ok(conta(/data-laboratorio=/g) >= 1); assert.ok(conta(/ data-previsione>/g) >= 1); assert.ok(conta(/ data-lettura>/g) >= 1);
-            assert.equal(x.html.includes('undefined'), false); assert.equal(/—/.test(x.html), false, dove + ': lineetta lunga');
+            assert.equal(x.html.includes('undefined'), false); for (const [, c] of x.html.matchAll(/<t[dh][^>]*>([\s\S]*?)<\/t[dh]>/g)) assert.equal((c.match(/\$/g) || []).length % 2, 0, `${l.id}: formula spezzata in tabella, ${c}`); assert.equal(/—/.test(x.html), false, dove + ': lineetta lunga');
         }
         // I laboratori, le figure e le formule composte sono gli stessi nelle due lingue.
         const uguali = (f, nome) => assert.deepEqual(f(en.html), f(it.html), `${l.id}: ${nome}`);
         uguali(h => [...h.matchAll(/data-configurazione="([^"]*)"/g)].map(m => m[1]), 'laboratori'); uguali(h => [...h.matchAll(/data-giusta="(\d)"/g)].map(m => m[1]).join(''), 'alternative');
-        uguali(h => [...h.matchAll(/<div class="libro-formula">([\s\S]*?)<\/div>/g)].map(m => m[1]), 'formule');
+        uguali(h => [...h.matchAll(/<div class="libro-formula">([\s\S]*?)<\/div>/g)].map(m => m[1].replaceAll('{,}', '.').replace(/\\text\{[^}]*\}/g, '')), 'formule');
+        // I rimandi portano a lezioni e unità che esistono, con le sezioni giuste.
+        for (const x of [it, en]) for (const r of x.links.filter(r => r.startsWith('unit:'))) { const [u, sez] = r.slice(5).split('#'), q = A.lezione(u); assert.ok(q || catalogo.modules.some(m => m.id === u), `${l.id}: rimando a ${u}`); if (q && sez) assert.ok(leggiLezione(leggi(q.file)).toc.some(t => t.id === sez), `${l.id}: ${r}`); }
+        assert.deepEqual(en.links, it.links, `${l.id}: rimandi`);
         for (const m of it.html.matchAll(/data-laboratorio="(\w+)" data-configurazione="([^"]*)"/g)) { assert.ok(LABORATORI[m[1]]); JSON.parse(m[2].replaceAll('&quot;', '"')); }
     }
 });

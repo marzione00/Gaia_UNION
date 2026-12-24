@@ -1,4 +1,7 @@
 {
+ "Un tornello: 1 è una moneta, 0 una spinta": "A turnstile: 1 is a coin, 0 a push",
+ "!chiuso": "locked",
+ "!aperto": "unlocked",
  "Numero pari di 1": "Even number of 1s",
  "Multipli di 3 in binario": "Multiples of 3 in binary",
  "Finisce con 01, non deterministico": "Ends in 01, non-deterministic",

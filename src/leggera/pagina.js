@@ -86,12 +86,12 @@ let frontiera = null;
 async function apriFrontiera(dove, vivo) {
     if (!frontiera) {
         const [{ Frontiera }, registro] = await Promise.all([import('../frontiera/pagina.js'), json('content/frontiera/index.json')]); if (!vivo()) return;
-        frontiera ||= new Frontiera({ ammasso: creaAmmasso(registro, catalogo.modules), fetchText: testo, vai: d => { location.hash = indirizzoFrontiera(d); }, esci: () => { location.hash = '#/'; }, uscita: 'Elenco delle unità', top: alto,
+        frontiera ||= new Frontiera({ ammasso: creaAmmasso(registro, catalogo.modules), fetchText: testo, vai: d => { location.hash = indirizzoFrontiera(d); }, esci: () => { location.hash = '#/'; }, unita: (u, s) => { location.hash = '#/capitolo?unit=' + u + (s ? '&s=' + s : ''); }, uscita: 'Elenco delle unità', top: alto,
             livello: () => diario.data.preferences.lettura, onLivello: l => { diario.data.preferences.lettura = l; diario.save(); },
             onRead: (l, s) => segnaLetto('frontiera:' + l + '#' + s), isRead: (l, s) => diario.data.read.includes('frontiera:' + l + '#' + s),
             onSolved: (l, x, v) => { if (setSolved(diario.data, l, x, v)) diario.save(); }, isSolved: (l, x) => diario.data.solved.includes(solvedKey(l, x)) });
     }
-    main.innerHTML = ''; frontiera.mostra(dove); const l = dove.lezione && frontiera.ammasso.lezione(dove.lezione); document.title = (l ? l.titolo : 'Frontiera') + ' · GAIA';
+    main.innerHTML = ''; frontiera.mostra(dove); document.title = frontiera.titolo() + ' · GAIA';
 }
 
 function unita() {

@@ -1487,5 +1487,9 @@
  "Lezione mancante: ": "Missing lesson: ",
  "GAIA frontiera:": null,
  "La frontiera non si è caricata. Riprova.": "The frontier did not load. Try again.",
- "Laboratori di frontiera: autovettori, ricorsione, automi, macchina di Turing, circuiti quantistici": "Frontier labs: eigenvectors, recursion, automata, Turing machine, quantum circuits"
+ "Laboratori di frontiera: autovettori, ricorsione, automi, macchina di Turing, circuiti quantistici": "Frontier labs: eigenvectors, recursion, automata, Turing machine, quantum circuits",
+ "università": "university",
+ "Continua ad allontanarti per vedere l’ammasso, con le galassie della frontiera.": "Keep zooming out to see the cluster, with the galaxies of the frontier.",
+ "gaia": null,
+ "Rotta verso la frontiera…": "Course for the frontier…"
 }

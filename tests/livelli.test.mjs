@@ -15,7 +15,7 @@ test('livelli: ogni vista ha il suo livello superiore',()=>{
 });
 
 test('livelli: allontanarsi oltre la distanza massima porta al livello superiore',()=>{
- assert.deepEqual(ZOOM_LIMITS,{galaxy:[23,100],system:[17,70],orbit:[14,38],craft:[7,20]});assert.deepEqual(PULL_SCENES,['system','orbit','surface']);assert.equal(PULL_FULL,.45);assert.equal(PULL_REST,700);
+ assert.deepEqual(ZOOM_LIMITS,{galaxy:[23,100],system:[17,70],orbit:[14,38],craft:[7,20]});assert.deepEqual(PULL_SCENES,['galaxy','system','orbit','surface']);assert.equal(PULL_FULL,.45);assert.equal(PULL_REST,700);
  // Before the limit the zoom moves the camera and does not pull.
  let s={scene:'orbit',distance:30},z=zoomStep(s,1.1,0);assert.ok(Math.abs(z.distance-33)<1e-9);assert.equal(z.pull,0);assert.equal(z.go,false);
  // At the limit each notch of the wheel (120 units, factor e^0.12) pulls; four notches climb one level.
@@ -26,9 +26,10 @@ test('livelli: allontanarsi oltre la distanza massima porta al livello superiore
  // A pause longer than PULL_REST starts the pull again; zooming in clears it.
  z=zoomStep({scene:'orbit',distance:38,pull:.4,pullAt:0},notch,PULL_REST+1);assert.ok(Math.abs(z.pull-.12)<1e-9&&!z.go);
  z=zoomStep({scene:'orbit',distance:38,pull:.4,pullAt:0},1/notch,10);assert.equal(z.pull,0);assert.equal(z.pullAt,null);
- // The surface has no zoom: every zoom out pulls towards the orbit; the exploration and the galaxy never pull.
+ // The surface has no zoom: every zoom out pulls towards the orbit; the exploration never pulls. Since 3.4.0 the
+ // galaxy pulls towards the cluster, and a page over the map (`chiuso`) holds it back.
  z=zoomStep({scene:'surface',distance:22},notch,0);assert.equal(z.distance,22);assert.ok(z.pull>0);
- assert.equal(zoomStep({scene:'surface',explore:true,distance:22},notch,0).pull,0);assert.equal(zoomStep({scene:'galaxy',distance:100},notch,0).pull,0);
+ assert.equal(zoomStep({scene:'surface',explore:true,distance:22},notch,0).pull,0);assert.ok(zoomStep({scene:'galaxy',distance:100},notch,0).pull>0);assert.equal(zoomStep({scene:'galaxy',distance:100,chiuso:true},2,0).pull,0);assert.equal(parentOf({scene:'galaxy'}),null);
  assert.equal(zoomStep({scene:'system',distance:70},2,0).go,true);assert.equal(zoomStep({scene:'galaxy',distance:99},2,0).distance,100);
  // After a climb the same gesture keeps zooming the new view without pulling; a pause frees the pull again.
  z=zoomStep({scene:'system',distance:70,pull:0,pullAt:0,pullHold:true},notch,300);assert.deepEqual([z.pull,z.go,z.hold,z.pullAt],[0,false,true,300]);
@@ -43,7 +44,7 @@ test('livelli: due dita avvicinano e allontanano la camera',()=>{
 test('livelli nell’app: pulsante ←, percorso cliccabile, tasti, rotella, dita e indietro del browser',()=>{
  const app=read('src/app.js');
  for(const t of ["U.button('level-up', label, x, y, bw, 30, backToParent, { small: true })","'Torna ' + (/^[AaÀà]/.test(up.name) ? 'ad ' : 'a ') + up.name + ' (Esc)'","function levelTrail(m, extra = [], system = true)","title(levelTrail(m,[],false),system.name,","title(levelTrail(m), m.title,","title(levelTrail(m, [['SUPERFICIE', null]]), m.title,","title(levelTrail(m, [['SUPERFICIE', stopExplore], ['ESPLORAZIONE', null]]), m.title,",
-  "e.key === 'Backspace' && !S.menu && !S.settings && !S.editing && (parentOf(S) || pageBack())","(S.scene === 'surface' && !S.explore && e.deltaY > 0)","changeZoom(pinchFactor(pinch.d, d))","const moved = navigation.move(S,p.scene,p); if (W) leaveView(moved, p);","if (z.go) { backToParent(); Object.assign(S, { pull: 0, pullAt: performance.now(), pullHold: true }); }","if (p.kind === 'stations') stopExplore();"])assert.ok(app.includes(t),t);
+  "e.key === 'Backspace' && !S.menu && !S.settings && !S.editing && (parentOf(S) || pageBack())","(S.scene === 'surface' && !S.explore && e.deltaY > 0)","changeZoom(pinchFactor(pinch.d, d))","const moved = navigation.move(S,p.scene,p); if (W) leaveView(moved, p);","if (z.go) { if (S.scene === 'galaxy') apriFrontiera({}); else backToParent(); Object.assign(S, { pull: 0, pullAt: performance.now(), pullHold: true }); }","if (p.kind === 'stations') stopExplore();"])assert.ok(app.includes(t),t);
  // One function closes what a change of view leaves behind, for the buttons and for the back of the browser.
  assert.equal((app.match(/leaveView\(/g)||[]).length,3);assert.ok(!app.includes('areaTrail'));
 });

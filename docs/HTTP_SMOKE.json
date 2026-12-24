@@ -1,5 +1,5 @@
 {
-  "version": "3.2.0",
+  "version": "3.5.0",
   "passed": 377,
   "checks": [
     {
@@ -1625,25 +1625,25 @@
     {
       "path": "src/book/markdown.js",
       "status": 200,
-      "bytes": 12244,
+      "bytes": 12890,
       "type": "text/javascript; charset=utf-8"
     },
     {
       "path": "src/book/figures.js",
       "status": 200,
-      "bytes": 7685,
+      "bytes": 7743,
       "type": "text/javascript; charset=utf-8"
     },
     {
       "path": "src/book/reader.js",
       "status": 200,
-      "bytes": 18872,
+      "bytes": 19162,
       "type": "text/javascript; charset=utf-8"
     },
     {
       "path": "src/book/reader.css",
       "status": 200,
-      "bytes": 16520,
+      "bytes": 16611,
       "type": "text/css; charset=utf-8"
     },
     {
@@ -1757,7 +1757,7 @@
     {
       "path": "src/navigation/ricerca.js",
       "status": 200,
-      "bytes": 12263,
+      "bytes": 12561,
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1781,7 +1781,7 @@
     {
       "path": "src/navigation/tasti.js",
       "status": 200,
-      "bytes": 8969,
+      "bytes": 9409,
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1973,7 +1973,7 @@
     {
       "path": "src/navigation/atlas-ui.js",
       "status": 200,
-      "bytes": 53091,
+      "bytes": 54159,
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1991,7 +1991,7 @@
     {
       "path": "src/app.js",
       "status": 200,
-      "bytes": 500625,
+      "bytes": 506436,
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -2201,7 +2201,7 @@
     {
       "path": "en/src/app.js",
       "status": 200,
-      "bytes": 498559,
+      "bytes": 504357,
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -2213,13 +2213,13 @@
     {
       "path": "en/src/leggera/pagina.js",
       "status": 200,
-      "bytes": 27085,
+      "bytes": 27094,
       "type": "text/javascript; charset=utf-8"
     },
     {
       "path": "en/src/book/reader.css",
       "status": 200,
-      "bytes": 16520,
+      "bytes": 16611,
       "type": "text/css; charset=utf-8"
     },
     {

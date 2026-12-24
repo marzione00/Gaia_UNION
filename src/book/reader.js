@@ -157,7 +157,11 @@ export class BookReader {
     /** Inline formulas wider than the column (on phones) become a line of their own that scrolls sideways. */
     wideFormulas(parts) {
         const width = this.root.querySelector('.libro-capitolo')?.clientWidth || 0; if (!width) return;
-        for (const p of parts) for (const c of p.querySelectorAll?.('mjx-container:not([display="true"])') || []) if (c.getBoundingClientRect().width > width) c.classList.add('libro-formula-lunga');
+        for (const p of parts) for (const c of p.querySelectorAll?.('mjx-container:not([display="true"])') || []) {
+            // Dentro un elenco o un passo la riga è più stretta della colonna: vale la larghezza del paragrafo che la contiene.
+            const riga = c.closest('p, li, dd'), largo = c.closest('table') ? width : Math.min(width, riga?.clientWidth || width);
+            if (c.getBoundingClientRect().width > largo + 1) c.classList.add('libro-formula-lunga');
+        }
     }
     /** Loads the SVG figures of the chapter when they come near the screen (all of them before printing). */
     figures(base) {

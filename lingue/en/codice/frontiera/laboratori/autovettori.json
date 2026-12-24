@@ -32,5 +32,8 @@
  "Av": null,
  "A\\,v={0}\\begin{pmatrix}{1}\\\\{2}\\end{pmatrix}=\\begin{pmatrix}{3}\\\\{4}\\end{pmatrix}": null,
  " scelta": null,
- " si": null
+ " si": null,
+ "applicata una volta": "applied once",
+ "applicata {0} volte": "applied {0} times",
+ "Metti v dove sta Av": "Put v where Av is"
 }

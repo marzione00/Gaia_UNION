@@ -156,7 +156,7 @@ export class AtlasUI {
         if(this.prefs.showLabels){const selected=this.hoverId??S.system,focus=S.sector>=0?S.sector:AREAS[S.system]?.sector,onPath=new Set((this.path?.units||[]).map(id=>{const m=this.catalogue.modules.find(m=>m.id===id);return m?systemForPlanet(m.planetIndex):-1;}));
             // Names of one arm at a time: the filtered discipline, or the one of the selected area.
             const show=i=>this.path?onPath.has(i):AREAS[i].sector===focus||i===this.hoverId;
-            const labels=placeLabels(this.world.projections,l.map,selected,s=>R.textWidth(s,'micro'),26,undefined,[l.controls,{x:l.map.x,y:l.map.y+l.map.h-52,w:Math.min(l.map.w,4*(l.compact||l.map.w<560?86:130)+18),h:52},...[extra.region,extra.core?.w?extra.core:null,extra.core?.dot?{x:extra.core.dot[0]-14,y:extra.core.dot[1]-14,w:28,h:28}:null].filter(Boolean)],show);
+            const labels=placeLabels(this.world.projections,l.map,selected,s=>R.textWidth(s,'micro'),26,undefined,[l.controls,{x:l.map.x,y:l.map.y+l.map.h-52,w:Math.min(l.map.w,4*(l.compact||l.map.w<560?86:130)+18),h:52},...[extra.region,extra.core?.w?extra.core:null,extra.ammasso,extra.core?.dot?{x:extra.core.dot[0]-14,y:extra.core.dot[1]-14,w:28,h:28}:null].filter(Boolean)],show);
             for(const p of labels){const sector=AREAS[p.index].sector,on=p.index===selected;R.roundRect(p.x,p.y,p.w,p.h,4,color(T.bg,.92));R.rect(p.x,p.y+4,2,p.h-8,SECTOR_COLORS[sector]);this.text(p.text,p.x+6,p.y+4,p.w-8,'micro',on?C.pale:SECTOR_COLORS[sector],1);}}
         // The front of the Sciame della Frontiera (1.49.0): a cyan ring on each system where the Sciame is present,
         // pulsing where an incursion is under way or stations are converted.
@@ -185,6 +185,7 @@ export class AtlasUI {
         if(extra.core){const c0=extra.core,vai=()=>{S.gaiaTab='sintesi';S.gaiaPage=0;this.api.route('gaia');},nome='Nucleo di Gaia, al centro della galassia: mondi di sintesi e diagnosi di Lovelock';
             // 3.1.0: the centre of the galaxy stays in view; the button is in the column on the left, and the point at the centre opens the same page.
             if(c0.dot){const on=U.hover==='core-dot'||U.hover==='atlas-core';R.roundRect(c0.dot[0]-5,c0.dot[1]-5,10,10,5,C.lime);if(on){const p=[];for(let i=0;i<=32;i++){const t=i/32*Math.PI*2;p.push([c0.dot[0]+13*Math.cos(t),c0.dot[1]+13*Math.sin(t)]);}R.polyline(p,C.lime,1.6);}U.buttons.push({id:'core-dot',label:nome,x:c0.dot[0]-22,y:c0.dot[1]-22,w:44,h:44,action:vai,key:''});}
+            if(extra.ammasso){const a=extra.ammasso;this.button(U,'cluster','Ammasso',a.x,a.y,a.w,()=>this.api.openCluster());U.buttons.at(-1).label='Ammasso: la galassia di GAIA e le cinque galassie della frontiera, con la matematica e l’informatica dell’università';}
             if(c0.w){this.button(U,'core',l.compact?'Nucleo':'Nucleo di Gaia',c0.x,c0.y,c0.w,vai);U.buttons.at(-1).label=nome;}}
         this.card(U,c,l.compact||c.h<450);
         const entries=[['left','◂',()=>this.move(-.18)],['right','▸',()=>this.move(.18)],['minus','−',()=>this.api.zoom(1/.86)],['plus','+',()=>this.api.zoom(.86)],['center','Centra',()=>this.focusSystem()]];
@@ -201,8 +202,11 @@ export class AtlasUI {
         // The button: on the row of the Rapporto when there is room, else under it.
         const rap=this.rapportoRect(l,out.region,top),w=l.compact?92:150;let c=null;
         if(!this.path&&!this.sheet)for(const q of [{x:rap.x+rap.w+6,y:rap.y},{x:m.x+4,y:rap.y+(rap.h?50:0)}]){const t={...q,w,h:44};if(t.x+w<=m.x+m.w-4&&t.y+44<legend.y-4&&!hit(t,l.controls)&&!hit(t,out.region)){c=t;break;}}
+        // The cluster (3.4.0), one level above the galaxy: on the row of the controls on phones, where the map stays
+        // clear, else beside the Nucleo or under it.
+        if(c&&this.api.openCluster){const wa=l.compact?92:112,fila=Math.min(wa,l.controls.x-m.x-6);for(const q of [...(l.compact&&l.controls.y<m.y+30&&fila>=74?[{x:m.x,y:l.controls.y,w:fila}]:[]),{x:c.x+c.w+6,y:c.y,w:wa},{x:c.x,y:c.y+50,w:wa}]){const t={...q,h:44};if(t.x+t.w<=m.x+m.w-4&&t.y+44<legend.y-4&&!hit(t,l.controls)&&!hit(t,out.region)&&!hit(t,rap.h?rap:null)){out.ammasso=t;break;}}}
         // The point at the centre answers a touch only where it is clear of every other control.
-        const area=dot&&{x:dot[0]-22,y:dot[1]-22,w:44,h:44},free=area&&!this.path&&contains(m,area.x,area.y)&&contains(m,area.x+44,area.y+44)&&![l.controls,legend,out.region,c,chip,rap.h?rap:null].some(o=>hit(area,o));
+        const area=dot&&{x:dot[0]-22,y:dot[1]-22,w:44,h:44},free=area&&!this.path&&contains(m,area.x,area.y)&&contains(m,area.x+44,area.y+44)&&![l.controls,legend,out.region,c,out.ammasso,chip,rap.h?rap:null].some(o=>hit(area,o));
         if(c||free)out.core={...(c||{x:0,y:0,w:0,h:0}),dot:free?dot:null};
         return out;}
     /** The label and the place of the button of the Rapporto, under the exploration summary or the region. */
@@ -364,6 +368,7 @@ export class AtlasUI {
     vociIngresso(){const L=this.api.lastActivity?.(),last=this.prefs.lastUnit?this.catalogue.modules.find(m=>m.id===this.prefs.lastUnit):null,voci=[];
         if(L&&this.api.resumeLast)voci.push({id:'welcome-resume',nome:'Riprendi: '+L.t,attiva:true,vai:()=>{this.close();this.api.resumeLast();}});
         else if(last)voci.push({id:'welcome-resume',nome:'Riprendi: '+last.title,attiva:true,vai:()=>{this.close();this.api.openCourse(last.id);}});
+        if(this.api.openFrontier)voci.push({id:'welcome-frontier',nome:'Università: la frontiera',esteso:'Università: le galassie della frontiera',vai:()=>{this.close();this.api.openFrontier();}});
         voci.push({id:'welcome-search',nome:'Cerca nel sito',vai:()=>{this.close();if(this.api.openSearch)this.api.openSearch();else this.api.route('catalogue');}});
         if(this.api.openTeacher)voci.push({id:'welcome-class',nome:'Per i docenti',esteso:'Docenti: prepara una prova',vai:()=>this.api.openTeacher()});
         return voci;}

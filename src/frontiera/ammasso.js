@@ -23,6 +23,13 @@ export function creaAmmasso(registro, moduli = []) {
         pronte: id => stazioni.filter(s => s.lezioni.length && (!id || s.galassia === id))
     };
 }
-/** L'indirizzo di un posto della frontiera, uguale nel sito 3D e nella versione leggera, e la sua lettura. */
-export function indirizzo({ lab = null, lezione = null, sezione = null } = {}) { return '#/frontiera' + (lab ? '?lab=' + lab : lezione ? '?lezione=' + lezione + (sezione ? '&s=' + sezione : '') : ''); }
-export function leggiIndirizzo(q) { const v = k => { const x = q.get(k); return x && /^[\w-]{1,80}$/.test(x) ? x : null; }; return { lab: v('lab'), lezione: v('lezione'), sezione: v('s') }; }
+/** L'indirizzo di un posto della frontiera, uguale nel sito 3D e nella versione leggera, e la sua lettura. Un posto è una
+ * lezione con la sezione, un laboratorio, l'elenco di tutto (`vista: 'elenco'`), una galassia con l'eventuale stazione
+ * scelta; senza nulla è l'ammasso, che nella versione leggera coincide con l'elenco (3.4.0). */
+const VOCI = [['lezione', 'lezione'], ['sezione', 's'], ['lab', 'lab'], ['vista', 'vista'], ['galassia', 'galassia'], ['stazione', 'stazione']];
+/** Le voci che contano, nell'ordine in cui si escludono: una lezione vince su tutto il resto. */
+export function luogo({ lab = null, lezione = null, sezione = null, vista = null, galassia = null, stazione = null } = {}) {
+    if (lezione) return sezione ? { lezione, sezione } : { lezione }; if (lab) return { lab }; if (vista === 'elenco') return { vista }; return galassia ? stazione ? { galassia, stazione } : { galassia } : {};
+}
+export function indirizzo(dove = {}) { const l = luogo(dove), q = VOCI.filter(([k]) => l[k]).map(([k, n]) => n + '=' + l[k]).join('&'); return '#/frontiera' + (q ? '?' + q : ''); }
+export function leggiIndirizzo(q) { return Object.fromEntries(VOCI.map(([k, n]) => { const x = q.get(n); return [k, x && /^[\w-]{1,80}$/.test(x) ? x : null]; })); }
