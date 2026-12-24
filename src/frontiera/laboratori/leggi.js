@@ -34,12 +34,13 @@ export function crea(radice, { legge, intervallo, cumulata = false, scelte = leg
         conti.replaceChildren(...[['media', scritto(m)], ['varianza', scritto(s * s)], ['deviazione standard', scritto(s)]].flatMap(([t, x]) => [el('dt', {}, t), el('dd', {}, x)]));
         const t = I[0] === I[1] ? (G.discreta ? `La probabilità del valore ${numero(I[0], 3)} è ${scritto(P)}.` : 'Un solo punto ha area zero: la sua probabilità è zero.') : I[1] < I[0] ? 'L’intervallo è vuoto: il primo estremo supera il secondo.' : `La probabilità di un valore fra ${numero(I[0], 3)} e ${numero(I[1], 3)}, estremi compresi, è ${scritto(P)}.`; esito.textContent = t; disegno.setAttribute('aria-label', `${NOMI[nome]}. ${t}`); L.di(t);
     }
-    function nuova(primo) {
-        const G = LEGGI[nome], [x0, x1] = quadro(), m = G.media(q), s = Math.sqrt(G.varianza(q)); I = primo && intervallo ? intervallo.slice() : G.discreta ? [Math.max(Math.ceil(x0), Math.round(m - s)), Math.min(Math.floor(x1), Math.round(m + s))] : [m - s, m + s].map(x => +Math.max(nome === 'esponenziale' ? 0 : -1e9, x).toFixed(2));
+    /** I campi della legge scelta. L'intervallo resta quello di prima quando si passa fra due leggi dello stesso tipo. */
+    function nuova(primo, tieni) {
+        const G = LEGGI[nome], [x0, x1] = quadro(), m = G.media(q), s = Math.sqrt(G.varianza(q)); I = tieni || (primo && intervallo ? intervallo.slice() : null) || (G.discreta ? [Math.max(Math.ceil(x0), Math.round(m - s)), Math.min(Math.floor(x1), Math.round(m + s))] : [m - s, m + s].map(x => +Math.max(nome === 'esponenziale' ? 0 : -1e9, x).toFixed(2)));
         const c = CAMPI[nome]; parametri.replaceChildren(...Object.entries(c).map(([k, [t, min, max, passo]]) => campo(t, numerico(t, q[k], { min, max, passo, al: x => { q[k] = x; if (nome === 'uniforme' && q.b <= q.a) q.b = q.a + 1; if (nome === 'uniforme') { nuova(); return; } mostra(); } }))));
         const passo = G.discreta ? 1 : s > 8 ? 1 : s > .8 ? .1 : .05; estremi.replaceChildren(...['da', 'a'].map((t, i) => campo(t, numerico(i ? 'fino a' : 'a partire da', I[i], { min: -200, max: 400, passo, al: x => { I[i] = x; mostra(); } })))); mostra();
     }
-    if (scelte.length > 1) L.comandi.append(scelta('Legge', scelte.map(k => [k, NOMI[k]]), nome, x => { nome = x; q = { ...LEGGI[x].parametri }; nuova(); })); L.comandi.append(casella('Probabilità accumulata', somma, x => { somma = x; mostra(); }));
+    if (scelte.length > 1) L.comandi.append(scelta('Legge', scelte.map(k => [k, NOMI[k]]), nome, x => { const stessa = LEGGI[x].discreta === LEGGI[nome].discreta, prima = I; nome = x; q = { ...LEGGI[x].parametri }; nuova(false, stessa ? prima : null); })); L.comandi.append(casella('Probabilità accumulata', somma, x => { somma = x; mostra(); }));
     L.corpo.append(el('div', { class: 'lab-figura' }, disegno), el('div', { class: 'lab-lato' }, parametri, el('p', { class: 'lab-titoletto' }, 'Intervallo'), estremi, esito, conti));
     nuova(true); return { chiudi: L.chiudi, stato: () => ({ nome, q, I, P: fra(nome, I[0], I[1], q) }) };
 }

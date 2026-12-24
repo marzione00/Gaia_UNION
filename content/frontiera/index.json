@@ -33,7 +33,7 @@
   {"id":"grafi-e-alberi","titolo":"Grafi e alberi","lezioni":[]}]},
  {"nome":"Probabilità","stazioni":[
   {"id":"probabilita-e-teorema-di-bayes","titolo":"Probabilità e teorema di Bayes","lezioni":[{"id":"probabilita-e-teorema-di-bayes-1","passo":1,"titolo":"Quanto vale un indizio","file":"content/frontiera/lezioni/probabilita-e-teorema-di-bayes-1.md"},{"id":"probabilita-e-teorema-di-bayes-2","passo":2,"titolo":"Eventi, regole, indipendenza","file":"content/frontiera/lezioni/probabilita-e-teorema-di-bayes-2.md"},{"id":"probabilita-e-teorema-di-bayes-3","passo":3,"titolo":"Alberi, tabelle, rapporti","file":"content/frontiera/lezioni/probabilita-e-teorema-di-bayes-3.md"},{"id":"probabilita-e-teorema-di-bayes-4","passo":4,"titolo":"Filtri, guasti, tribunali","file":"content/frontiera/lezioni/probabilita-e-teorema-di-bayes-4.md"}]},
-  {"id":"variabili-discrete","titolo":"Variabili discrete","lezioni":[]},
+  {"id":"variabili-discrete","titolo":"Variabili discrete","lezioni":[{"id":"variabili-discrete-1","passo":1,"titolo":"Un numero deciso dal caso","file":"content/frontiera/lezioni/variabili-discrete-1.md"},{"id":"variabili-discrete-2","passo":2,"titolo":"Media, varianza e tre leggi","file":"content/frontiera/lezioni/variabili-discrete-2.md"},{"id":"variabili-discrete-3","passo":3,"titolo":"Riconoscere la legge","file":"content/frontiera/lezioni/variabili-discrete-3.md"},{"id":"variabili-discrete-4","passo":4,"titolo":"Code, copie, collisioni","file":"content/frontiera/lezioni/variabili-discrete-4.md"}]},
   {"id":"variabili-continue","titolo":"Variabili continue","lezioni":[]},
   {"id":"variabili-congiunte","titolo":"Variabili congiunte","lezioni":[]},
   {"id":"teoremi-limite","titolo":"Teoremi limite","lezioni":[]},
