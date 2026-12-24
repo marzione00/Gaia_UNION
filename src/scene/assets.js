@@ -1,3 +1,4 @@
+/** The images of the scenes and of the planets, loaded when a view needs them. */
 import { systemPlanet } from './systems.js';
 // Binary scene resources are shipped locally. Runtime never fetches a CDN.
 export function planetProfile(index) {

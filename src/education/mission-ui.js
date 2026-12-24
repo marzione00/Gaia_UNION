@@ -1,3 +1,4 @@
+/** The screen of the guided mission on signals. */
 import { clamp } from '../renderer/math.js';
 import { palette } from '../ui/toolkit.js';
 import {

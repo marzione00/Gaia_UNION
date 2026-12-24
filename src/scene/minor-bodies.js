@@ -1,3 +1,4 @@
+/** Belts and comets: rocks, dust and tails. */
 import { seededRandom } from './systems.js';
 // Geometry only. Asteroid surfaces use the existing NASA lunar map.
 export function asteroidBelt(system, unitSphere) {

@@ -1,3 +1,4 @@
+/** The screen of a unit: lesson, laboratory, questions, sources and paths. Its methods live in course-ui/, by subject. */
 import { compose } from '../compose.js';
 import { recordMethods } from './course-ui/record.js';
 import { layoutMethods } from './course-ui/layout.js';

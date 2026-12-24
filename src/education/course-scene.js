@@ -1,3 +1,4 @@
+/** The three-dimensional graph and the geometric scheme of a unit. */
 import { descriptor, parameterKey, samples, value } from '../models/curriculum.js';
 import { clamp, lookAt, mul, perspective, project, transform } from '../renderer/math.js';
 import { sphereMesh } from '../renderer/meshes.js';

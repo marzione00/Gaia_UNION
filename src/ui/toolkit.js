@@ -1,3 +1,4 @@
+/** The colours of the interface and the kit of controls drawn on the canvas: panels, buttons, sliders, tags. */
 import { inglese } from '../lingua.js';
 import { clamp, color } from '../renderer/math.js';
 // Direction A, "osservatorio notturno": deep navy surfaces, one interactive accent, one colour per discipline.

@@ -1,3 +1,4 @@
+/** The wave and its spectrum in three dimensions, for the mission on signals. */
 import { mul, perspective, lookAt, transform, project, clamp } from '../renderer/math.js';
 import { sphereMesh } from '../renderer/meshes.js';
 import { sampleSignal, signalValue, signalRange, parameterKey, OBSERVATIONS } from '../models/signal.js';

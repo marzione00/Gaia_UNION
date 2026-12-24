@@ -1,3 +1,4 @@
+/** Loads the units of the curriculum and checks them before the site uses them. */
 import { MODEL_IDS } from '../models/curriculum.js';
 /** Load the curriculum using a compact fallback if the large bundle is temporarily unavailable on Pages. */
 export async function loadCurriculum(getJson, { onFallback } = {}) {

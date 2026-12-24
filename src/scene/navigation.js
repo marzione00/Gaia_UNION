@@ -1,3 +1,4 @@
+/** Remembers the camera and the selection of each view, to come back to them. */
 import { systemForPlanet, indicesForSystem, SYSTEM_COUNT } from './systems.js';
 const defaults = scene =>
     scene === 'galaxy'

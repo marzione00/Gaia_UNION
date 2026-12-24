@@ -1,3 +1,4 @@
+/** The diary of the student in the browser: what it holds, how it is checked, how it is saved. */
 import { cleanAtlas } from './navigation/atlas-model.js';
 import { cleanCourseRecords } from './education/course-engine.js';
 import { cleanMissionRecords } from './education/mission-engine.js';

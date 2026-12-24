@@ -1,3 +1,4 @@
+/** The map of the galaxy: search, routes, history, controls. Its methods live in atlas-ui/, by subject. */
 import { compose } from '../compose.js';
 import { cameraMethods } from './atlas-ui/camera.js';
 import { controlsMethods } from './atlas-ui/controls.js';

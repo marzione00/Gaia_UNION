@@ -1,3 +1,4 @@
+/** Computes the stars of the galaxy away from the main thread. */
 import '../compat.js';
 import { stars } from './data.js';
 self.onmessage = ({ data }) => {

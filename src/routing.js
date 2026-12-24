@@ -1,3 +1,4 @@
+/** From the address in the browser to a view of the site, and back to a safe view when the address is wrong. */
 import { systemForPlanet, indicesForSystem, SYSTEM_COUNT } from './scene/systems.js';
 import { DOCUMENTS, docKey, docOf } from './documents.js';
 import { leggiIndirizzo } from './frontiera/ammasso.js';

@@ -1,3 +1,5 @@
+/** The three-dimensional world, one frame at a time. The class World keeps the state; its methods live in world/, by
+ * subject. */
 import { compose } from '../compose.js';
 import { Frontier } from '../craft/swarm.js';
 import { project, TAU } from '../renderer/math.js';

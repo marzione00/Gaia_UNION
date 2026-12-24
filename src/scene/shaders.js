@@ -1,3 +1,4 @@
+/** The shaders of the scene: materials, light, shadows, sky, final image. */
 import { cosmicField } from './cosmic-shader.js';
 // All environments are evaluated in 3D. No painted backgrounds or generated images.
 const noise = `

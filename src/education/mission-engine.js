@@ -1,3 +1,4 @@
+/** The rules of the guided mission on signals: parameters, prediction, measures, questions, conclusion. */
 import {
     SIGNAL_DEFAULTS,
     validParameters,

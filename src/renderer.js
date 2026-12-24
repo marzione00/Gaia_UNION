@@ -1,3 +1,4 @@
+/** The WebGL 2 renderer. The class GPU keeps the context and the programs; its methods live in renderer/, by subject. */
 import { compose } from './compose.js';
 import { uploadMethods } from './renderer/upload.js';
 import { passesMethods } from './renderer/passes.js';

@@ -1,3 +1,4 @@
+/** Repeatable random numbers, the stars of the galaxy and the places of the planets. */
 export function random(seed = 4141) {
     return () => {
         seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
