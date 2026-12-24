@@ -183,6 +183,8 @@ In $\tfrac{x+\sqrt{x^2+1}}{x}$ per $x\to-\infty$ la radice vale circa $|x|=-x$, 
 $\left(1+\tfrac1n\right)^n\to e$, $\left(1+\tfrac1{n^2}\right)^n\to1$, $\left(1+\tfrac1{\sqrt n}\right)^n\to+\infty$. Base ed esponente gareggiano.
 :::
 
+Queste tre successioni mostrano perché la forma è chiamata indeterminata, come le altre della tabella: conoscere i due limiti separati, $1$ e $\infty$, lascia aperto qualunque risultato fra $1$ e infinito.
+
 ::: errore Usare un equivalente nel punto sbagliato
 $\sin x\sim x$ vale per $x\to0$. Per $x\to\pi$ il seno tende a zero e $x$ tende a $\pi$. Ogni equivalenza porta con sé il punto in cui è vera.
 :::

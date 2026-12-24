@@ -183,6 +183,8 @@ In $\tfrac{x+\sqrt{x^2+1}}{x}$ for $x\to-\infty$ the root is about $|x|=-x$, and
 $\left(1+\tfrac1n\right)^n\to e$, $\left(1+\tfrac1{n^2}\right)^n\to1$, $\left(1+\tfrac1{\sqrt n}\right)^n\to+\infty$. Base and exponent compete.
 :::
 
+These three sequences show why the form is called indeterminate, like the others in the table: knowing the two separate limits, $1$ and $\infty$, leaves open any result between $1$ and infinity.
+
 ::: errore Using an equivalent at the wrong point
 $\sin x\sim x$ holds for $x\to0$. For $x\to\pi$ the sine tends to zero and $x$ tends to $\pi$. Every equivalence carries with it the point at which it is true.
 :::
