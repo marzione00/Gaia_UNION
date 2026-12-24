@@ -1,0 +1,279 @@
+unit: formula-di-taylor-2
+titolo: Quanto vale il resto ¦ How large the remainder is
+sottotitolo: Sapere quanto si sbaglia senza conoscere il valore vero ¦ Knowing how wrong we are without knowing the true value
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema La garanzia sull'ultima cifra ¦ The guarantee on the last digit
+Chi scrive la libreria di un calcolatore deve promettere che $\sin x$ è giusto fino alla nona cifra, per ogni $x$ fra $0$ e $\tfrac\pi4$. Il valore vero gli manca: è proprio ciò che sta calcolando. Come può garantire l'errore di un risultato senza avere quello giusto con cui confrontarlo?
+@ Whoever writes the library of a computer must promise that $\sin x$ is right to the ninth digit, for every $x$ between $0$ and $\tfrac\pi4$. The true value is missing: it is exactly what is being calculated. How can one guarantee the error of a result without having the right one to compare it with?
+:::
+Nella lezione precedente gli errori si misuravano a cose fatte, con la calcolatrice accanto. Qui si stimano prima. Serve un'informazione soltanto: un tetto per la derivata successiva all'ultima usata. Per il seno il tetto è $1$, qualunque sia il punto, e da questo numero discende tutta la garanzia. Un'approssimazione senza stima dell'errore è un'opinione; con la stima diventa un risultato.
+@ In the previous lesson errors were measured after the fact, with the calculator at hand. Here they are estimated beforehand. Only one piece of information is needed: a ceiling for the derivative after the last one used. For the sine the ceiling is $1$, whatever the point, and the whole guarantee follows from this number. An approximation without an error estimate is an opinion; with the estimate it becomes a result.
+
+# idea
+::: idea Un limite di velocità diventa un limite di distanza ¦ A speed limit becomes a distance limit
+Un'auto che non supera mai i cento all'ora, dopo mezz'ora è al massimo a cinquanta chilometri dal casello. Nessuno ha seguito il viaggio, eppure la distanza ha un tetto. Il resto di Taylor funziona così: un tetto sulla derivata, moltiplicato per il cammino fatto, dà un tetto sull'errore.
+@ A car that never exceeds a hundred an hour is, after half an hour, at most fifty kilometres from the toll gate. Nobody followed the journey, and yet the distance has a ceiling. Taylor's remainder works this way: a ceiling on the derivative, multiplied by the path travelled, gives a ceiling on the error.
+:::
+Con la derivata prima si limita lo scarto da una costante. Con la seconda si limita lo scarto dalla tangente: se l'accelerazione resta sotto $a$, in un tempo $t$ ci si allontana dal moto uniforme al massimo di $\tfrac12at^2$. Con la terza si limita lo scarto dalla parabola, e il tetto diventa $\tfrac16bt^3$. I fattoriali e le potenze sono gli stessi dei polinomi, e la formula del resto è il termine che verrebbe dopo, con la derivata calcolata in un punto intermedio.
+@ With the first derivative we bound the deviation from a constant. With the second we bound the deviation from the tangent: if the acceleration stays below $a$, in a time $t$ we move away from uniform motion by at most $\tfrac12at^2$. With the third we bound the deviation from the parabola, and the ceiling becomes $\tfrac16bt^3$. The factorials and powers are the same as in the polynomials, and the formula for the remainder is the term that would come next, with the derivative calculated at an intermediate point.
+L'analogia dell'auto ha due limiti.
+@ The analogy of the car has two limits.
+- Il tetto è quasi sempre generoso. Chi ha rispettato il limite di solito è andato più piano, e l'errore vero è più piccolo di quello garantito.
+@ The ceiling is almost always generous. Whoever respected the limit usually went slower, and the true error is smaller than the guaranteed one.
+- Il tetto deve valere lungo tutto il tragitto. Conoscere la velocità al casello, cioè la derivata nel centro, lascia aperto tutto ciò che accade dopo.
+@ The ceiling must hold along the whole route. Knowing the speed at the toll gate, that is the derivative at the centre, leaves open everything that happens afterwards.
+
+# esperimento
+::: previsione Dimezzare la distanza ¦ Halving the distance
+Il polinomio di grado $3$ del seno in $x=1$ sbaglia di $0{,}0081$. Quanto sbaglia in $x=0{,}5$?
+@ The polynomial of degree $3$ of the sine at $x=1$ is wrong by $0.0081$. How wrong is it at $x=0.5$?
+( ) circa la metà, $0{,}004$
+@ about half, $0.004$
+( ) circa un ottavo, $0{,}001$
+@ about one eighth, $0.001$
+(x) circa un trentaduesimo, $0{,}00026$
+@ about one thirty-second, $0.00026$
+( ) lo stesso
+@ the same
+>>> esito
+Il primo termine lasciato fuori è $\tfrac{x^5}{120}$, e $\left(\tfrac12\right)^5=\tfrac1{32}$. In $1$ dà $0{,}0083$, in $0{,}5$ dà $0{,}00026$. Avvicinarsi al centro rende più di ogni altra cosa, e rende tanto di più quanto il grado è alto.
+@ The first term left out is $\tfrac{x^5}{120}$, and $\left(\tfrac12\right)^5=\tfrac1{32}$. At $1$ it gives $0.0083$, at $0.5$ it gives $0.00026$. Getting close to the centre pays more than anything else, and pays all the more when the degree is high.
+:::
+::: laboratorio funzioni
+{"vista":"taylor","f":"sin(x)","x":[-3,3],"y":[-1.6,1.6],"c":0,"grado":3,"punto":1,"scelte":[{"nome":"sin x","f":"sin(x)","x":[-3,3],"y":[-1.6,1.6],"c":0,"grado":3,"punto":1},{"nome":"eˣ","f":"exp(x)","x":[-3,3],"y":[-2,12],"c":0,"grado":3,"punto":1},{"nome":"√x attorno a 4","f":"sqrt(x)","x":[0,9],"y":[-0.2,3.4],"c":4,"grado":2,"punto":5}]}
+---
+Tieni il grado $3$ e porta il punto da $1$ a $0{,}5$ e a $0{,}25$: di quanto si divide lo scarto ogni volta? Poi resta in $1$ e aumenta il grado di due alla volta. Nella radice confronta lo scarto in $5$ e in $3$: stessa distanza dal centro, errori diversi.
+@ Keep degree $3$ and move the point from $1$ to $0.5$ and to $0.25$: by how much is the error divided each time? Then stay at $1$ and raise the degree two at a time. In the root compare the error at $5$ and at $3$: same distance from the centre, different errors.
+:::
+A ogni dimezzamento lo scarto si divide per circa $32$, come promette la quinta potenza. In $1$ gli scarti sono $0{,}0081$, $0{,}0002$, $0{,}0000027$: ogni coppia di gradi divide per $42$, poi per $72$, perché al denominatore entrano $6\cdot7$ e $8\cdot9$. Per la radice l'errore è maggiore a sinistra del centro: verso lo zero le derivate di $\sqrt x$ esplodono, e il tetto si alza.
+@ At every halving the error is divided by about $32$, as the fifth power promises. At $1$ the errors are $0.0081$, $0.0002$, $0.0000027$: every pair of degrees divides by $42$, then by $72$, because $6\cdot7$ and $8\cdot9$ enter the denominator. For the root the error is greater to the left of the centre: towards zero the derivatives of $\sqrt x$ blow up, and the ceiling rises.
+
+# formalismo
+::: definizione Il resto ¦ The remainder
+Il **resto** di grado $n$ è ciò che manca al polinomio per arrivare alla funzione: $R_n(x)=f(x)-P_n(x)$.
+@ The **remainder** of degree $n$ is what the polynomial lacks to reach the function: $R_n(x)=f(x)-P_n(x)$.
+:::
+::: legge Resto di Lagrange ¦ Lagrange's remainder
+Se $f$ ha $n+1$ derivate fra $c$ e $x$, esiste un punto $\xi$ compreso fra i due per cui
+@ If $f$ has $n+1$ derivatives between $c$ and $x$, there is a point $\xi$ between the two for which
+$$R_n(x)=\frac{f^{(n+1)}(\xi)}{(n+1)!}\,(x-c)^{n+1}.$$
+Se fra $c$ e $x$ vale $|f^{(n+1)}|\le M$, allora $|R_n(x)|\le\dfrac{M}{(n+1)!}|x-c|^{n+1}$.
+@ If $|f^{(n+1)}|\le M$ between $c$ and $x$, then $|R_n(x)|\le\dfrac{M}{(n+1)!}|x-c|^{n+1}$.
+:::
+::: lettura Un imbuto attorno al polinomio ¦ A funnel around the polynomial
+{{fig:imbuto}}
+---
+$$f(x)=\parte{p}{P_n(x)}\pm\frac{\parte{m}{M}}{(n+1)!}\,\parte{d}{|x-c|^{n+1}}$$
+[p] $P_n(x)$ : il polinomio, al centro dell'imbuto
+@ the polynomial, at the centre of the funnel
+[m] $M$ : il tetto della derivata seguente: apre o stringe tutto l'imbuto
+@ the ceiling of the next derivative: it opens or tightens the whole funnel
+[d] $|x-c|^{n+1}$ : quasi piatto vicino a $c$, ripido lontano: la bocca dell'imbuto
+@ almost flat near $c$, steep far away: the mouth of the funnel
+:::
+Per $n=0$ la formula dice $f(x)=f(c)+f'(\xi)(x-c)$: è il teorema del valor medio. Taylor ne è la versione con più termini, e come allora il punto $\xi$ esiste e resta ignoto. Per la stima questo basta: il tetto $M$ vale per tutti i candidati.
+@ For $n=0$ the formula says $f(x)=f(c)+f'(\xi)(x-c)$: it is the mean value theorem. Taylor is its version with more terms, and as then the point $\xi$ exists and remains unknown. For the estimate this is enough: the ceiling $M$ holds for all the candidates.
+Per usarla si seguono tre passi: scegliere il centro, trovare $M$ sull'intervallo che interessa, aumentare $n$ finché il tetto scende sotto l'errore ammesso. I tetti si trovano spesso a vista.
+@ To use it we follow three steps: choose the centre, find $M$ on the interval of interest, raise $n$ until the ceiling drops below the allowed error. The ceilings are often found at sight.
+| Funzione | Tetto $M$ | Dove |
+@ | Function | Ceiling $M$ | Where |
+|---|---|---|
+| $\sin x$, $\cos x$ | $1$ | ovunque |
+@ | $\sin x$, $\cos x$ | $1$ | everywhere |
+| $e^x$ | $e^b$ | per $x\le b$ |
+@ | $e^x$ | $e^b$ | for $x\le b$ |
+| $\ln(1+x)$ | $n!$ | per $x\ge0$ |
+@ | $\ln(1+x)$ | $n!$ | for $x\ge0$ |
+| $\sqrt{1+x}$, grado $2$ | $\tfrac38$ | per $x\ge0$ |
+@ | $\sqrt{1+x}$, degree $2$ | $\tfrac38$ | for $x\ge0$ |
+Una seconda forma del resto rinuncia ai numeri e tiene soltanto l'ordine di grandezza: $R_n(x)=o\big((x-c)^n\big)$, cioè il resto diviso per $(x-c)^n$ tende a zero. È il **resto di Peano**, e la prossima lezione vive di questa forma.
+@ A second form of the remainder gives up the numbers and keeps only the order of magnitude: $R_n(x)=o\big((x-c)^n\big)$, that is the remainder divided by $(x-c)^n$ tends to zero. It is **Peano's remainder**, and the next lesson lives on this form.
+::: approfondimento Una macchina che sapeva soltanto sommare ¦ A machine that could only add
+Nell'Ottocento navigazione e astronomia dipendevano da tavole di logaritmi e di seni calcolate a mano, piene di errori. Charles Babbage progettò una macchina che le producesse da sola. L'idea: dividere la tavola in tratti brevi e su ciascuno sostituire la funzione con un polinomio, scelto in modo che il resto fosse più piccolo dell'ultima cifra stampata. Un polinomio tabulato a passi uguali si costruisce con sole addizioni, a partire dalle differenze, e le addizioni si fanno con ruote dentate. Il secondo progetto, degli anni attorno al 1848, usava polinomi di settimo grado e trentuno cifre. Babbage non lo vide mai costruito; il Museo della Scienza di Londra lo realizzò nel 1991, e la macchina calcola come previsto. Il suo principio, tratti brevi e un resto sotto controllo, è lo stesso delle librerie di oggi.
+@ In the nineteenth century navigation and astronomy depended on tables of logarithms and sines calculated by hand, full of errors. Charles Babbage designed a machine that would produce them on its own. The idea: divide the table into short stretches and on each replace the function with a polynomial, chosen so that the remainder was smaller than the last printed digit. A polynomial tabulated at equal steps is built with additions alone, starting from the differences, and additions are done with toothed wheels. The second design, from the years around 1848, used polynomials of seventh degree and thirty-one digits. Babbage never saw it built; the Science Museum in London made it in 1991, and the machine calculates as planned. Its principle, short stretches and a remainder under control, is the same as that of today's libraries.
+:::
+
+# dimostrazione
+**Il resto di Lagrange.** Si fissi $x\neq c$ e si scelga il numero $K$ per cui $f(x)=P_n(x)+K(x-c)^{n+1}$. Bisogna mostrare che $K=\tfrac{f^{(n+1)}(\xi)}{(n+1)!}$ per qualche $\xi$. Si consideri $g(t)=f(t)-P_n(t)-K(t-c)^{n+1}$.
+@ **Lagrange's remainder.** Fix $x\neq c$ and choose the number $K$ for which $f(x)=P_n(x)+K(x-c)^{n+1}$. We must show that $K=\tfrac{f^{(n+1)}(\xi)}{(n+1)!}$ for some $\xi$. Consider $g(t)=f(t)-P_n(t)-K(t-c)^{n+1}$.
+In $c$ sono nulle $g$ e le sue prime $n$ derivate, perché $P_n$ le ha uguali a quelle di $f$. In $x$ è nulla $g$, per la scelta di $K$. Per il teorema di Rolle $g'$ si annulla in un punto $\xi_1$ fra $c$ e $x$; poiché $g'(c)=0$, $g''$ si annulla in un $\xi_2$ fra $c$ e $\xi_1$. Ripetendo, $g^{(n+1)}$ si annulla in un punto $\xi$.
+@ At $c$ both $g$ and its first $n$ derivatives vanish, because $P_n$ has them equal to those of $f$. At $x$ the function $g$ vanishes, by the choice of $K$. By Rolle's theorem $g'$ vanishes at a point $\xi_1$ between $c$ and $x$; since $g'(c)=0$, $g''$ vanishes at a $\xi_2$ between $c$ and $\xi_1$. Repeating, $g^{(n+1)}$ vanishes at a point $\xi$.
+La derivata di ordine $n+1$ di $P_n$ è zero, quella di $K(t-c)^{n+1}$ è $K(n+1)!$. Quindi $0=f^{(n+1)}(\xi)-K(n+1)!$. $\square$
+@ The derivative of order $n+1$ of $P_n$ is zero, that of $K(t-c)^{n+1}$ is $K(n+1)!$. Hence $0=f^{(n+1)}(\xi)-K(n+1)!$. $\square$
+**Seno, coseno ed esponenziale sono uguali alle loro serie.** Per un $x$ fissato $|R_n(x)|\le\tfrac{M|x|^{n+1}}{(n+1)!}$, con $M$ che resta lo stesso per ogni $n$. Il fattoriale cresce più di qualunque potenza, e il resto tende a zero. $\square$
+@ **Sine, cosine and exponential equal their series.** For a fixed $x$ we have $|R_n(x)|\le\tfrac{M|x|^{n+1}}{(n+1)!}$, with $M$ staying the same for every $n$. The factorial grows more than any power, and the remainder tends to zero. $\square$
+
+# esempi
+::: esempio La libreria del calcolatore ¦ The computer's library
+Quale grado garantisce $\sin x$ con errore sotto $10^{-9}$ per $0\le x\le\tfrac\pi4$?
+@ Which degree guarantees $\sin x$ with error below $10^{-9}$ for $0\le x\le\tfrac\pi4$?
+**Il tetto.** Tutte le derivate del seno stanno fra $-1$ e $1$: $M=1$. Il polinomio di grado $n$ dispari coincide con quello di grado $n+1$, quindi $|R|\le\tfrac{x^{n+2}}{(n+2)!}$.
+@ **The ceiling.** All the derivatives of the sine lie between $-1$ and $1$: $M=1$. The polynomial of odd degree $n$ coincides with that of degree $n+1$, hence $|R|\le\tfrac{x^{n+2}}{(n+2)!}$.
+**I tentativi.** In $\tfrac\pi4$: grado $7$ dà $3{,}1\cdot10^{-7}$, grado $9$ dà $1{,}8\cdot10^{-9}$, grado $11$ dà $6{,}9\cdot10^{-12}$.
+@ **The attempts.** At $\tfrac\pi4$: degree $7$ gives $3.1\cdot10^{-7}$, degree $9$ gives $1.8\cdot10^{-9}$, degree $11$ gives $6.9\cdot10^{-12}$.
+**Il risultato.** Basta il grado $11$, cioè sei termini, per tutti gli $x$ dell'intervallo. Gli altri angoli si riportano qui con le simmetrie del cerchio.
+@ **The result.** Degree $11$, that is six terms, is enough for all the $x$ of the interval. The other angles are brought back here with the symmetries of the circle.
+:::
+::: esempio Sei decimali di e ¦ Six decimals of e
+Quanti termini di $1+1+\tfrac12+\tfrac16+\dots$ servono per avere $e$ con errore sotto $10^{-6}$?
+@ How many terms of $1+1+\tfrac12+\tfrac16+\dots$ are needed to have $e$ with error below $10^{-6}$?
+**Il tetto.** Su $[0,1]$ la derivata di $e^x$ arriva a $e<3$: $|R_n(1)|\le\tfrac3{(n+1)!}$.
+@ **The ceiling.** On $[0,1]$ the derivative of $e^x$ reaches $e<3$: $|R_n(1)|\le\tfrac3{(n+1)!}$.
+**Il grado.** Per $n=8$ il tetto è $8{,}3\cdot10^{-6}$, per $n=9$ è $8{,}3\cdot10^{-7}$.
+@ **The degree.** For $n=8$ the ceiling is $8.3\cdot10^{-6}$, for $n=9$ it is $8.3\cdot10^{-7}$.
+**Il valore.** La somma fino a $\tfrac1{9!}$ è $2{,}71828153$; l'errore vero, $3{,}0\cdot10^{-7}$, sta sotto il tetto come promesso.
+@ **The value.** The sum up to $\tfrac1{9!}$ is $2.71828153$; the true error, $3.0\cdot10^{-7}$, lies below the ceiling as promised.
+:::
+Il programma sceglie da solo il grado, guardando soltanto il tetto, e alla fine controlla quanto è stato prudente.
+@ The program chooses the degree by itself, looking only at the ceiling, and at the end checks how cautious it has been.
+```python Un esponenziale con garanzia ¦ An exponential with a guarantee
+from math import exp
+
+def ⟦con_garanzia¦with_guarantee⟧(x, ⟦errore¦error⟧):
+    M = 3 ** max(x, 0)
+    ⟦termine¦term⟧, ⟦somma¦total⟧, n = 1.0, 1.0, 0
+    while M * abs(⟦termine¦term⟧ * x / (n + 1)) > ⟦errore¦error⟧:
+        n += 1
+        ⟦termine¦term⟧ *= x / n
+        ⟦somma¦total⟧ += ⟦termine¦term⟧
+    return ⟦somma¦total⟧, n
+
+for x in (0.1, 1.0, -2.0, 5.0):
+    ⟦valore¦value⟧, n = ⟦con_garanzia¦with_guarantee⟧(x, 1e-6)
+    print(f"x = {x:4}: ⟦grado¦degree⟧ {n:2}, {⟦valore¦value⟧:.7f}, {abs(⟦valore¦value⟧ - exp(x)):.0e}")
+>>> uscita
+⟦x =  0.1: grado  4, 1.1051708, 8e-08¦x =  0.1: degree  4, 1.1051708, 8e-08⟧
+⟦x =  1.0: grado  9, 2.7182815, 3e-07¦x =  1.0: degree  9, 2.7182815, 3e-07⟧
+⟦x = -2.0: grado 13, 0.1353351, 2e-07¦x = -2.0: degree 13, 0.1353351, 2e-07⟧
+⟦x =  5.0: grado 25, 148.4131591, 5e-09¦x =  5.0: degree 25, 148.4131591, 5e-09⟧
+```
+Più ci si allontana dal centro, più termini servono: grado $4$ a un decimo, grado $25$ a cinque. Nell'ultimo caso la garanzia è molto prudente, perché $M=3^5$ è quasi il doppio di $e^5$ e quasi ovunque la derivata è più piccola.
+@ The farther we go from the centre, the more terms are needed: degree $4$ at one tenth, degree $25$ at five. In the last case the guarantee is very cautious, because $M=3^5$ is almost twice $e^5$ and almost everywhere the derivative is smaller.
+
+# errori
+::: errore Prendere M nel centro ¦ Taking M at the centre
+Il tetto deve valere su tutto il tratto fra $c$ e $x$. Per $e^x$ in $x=2$ la derivata nel centro è $1$, e in fondo al tratto supera $7$: usando $1$ la garanzia diventa falsa.
+@ The ceiling must hold on the whole stretch between $c$ and $x$. For $e^x$ at $x=2$ the derivative at the centre is $1$, and at the far end of the stretch exceeds $7$: using $1$ the guarantee becomes false.
+:::
+::: errore Confondere il tetto con l'errore ¦ Confusing the ceiling with the error
+Un tetto di $10^{-3}$ assicura che l'errore è al massimo quello. Può essere mille volte più piccolo. Chi ha bisogno del valore vero dell'errore deve calcolare altri termini.
+@ A ceiling of $10^{-3}$ ensures that the error is at most that. It can be a thousand times smaller. Whoever needs the true value of the error must calculate more terms.
+:::
+::: errore Contare sul resto oltre il confine ¦ Relying on the remainder beyond the border
+Per $\ln(1+x)$ il tetto delle derivate cresce come un fattoriale e cancella quello al denominatore: resta $\tfrac{x^{n+1}}{n+1}$, che per $x>1$ esplode. Aumentare il grado allora è inutile.
+@ For $\ln(1+x)$ the ceiling of the derivatives grows like a factorial and cancels the one in the denominator: what remains is $\tfrac{x^{n+1}}{n+1}$, which for $x>1$ blows up. Raising the degree is then useless.
+:::
+
+# esercizi
+::: esercizio Il grado per una radice di e ¦ The degree for a root of e [base]
+Con quale grado il polinomio di $e^x$ in zero garantisce $\sqrt e=e^{0{,}5}$ con errore sotto $10^{-4}$? Usa $M=2$.
+@ With which degree does the polynomial of $e^x$ at zero guarantee $\sqrt e=e^{0.5}$ with error below $10^{-4}$? Use $M=2$.
+>>> soluzione
+**Il tetto.** $\tfrac{2\cdot0{,}5^{n+1}}{(n+1)!}$: per $n=4$ vale $5{,}2\cdot10^{-4}$, per $n=5$ vale $4{,}3\cdot10^{-5}$.
+@ **The ceiling.** $\tfrac{2\cdot0.5^{n+1}}{(n+1)!}$: for $n=4$ it is $5.2\cdot10^{-4}$, for $n=5$ it is $4.3\cdot10^{-5}$.
+---
+**Il controllo.** Con grado $5$ la somma è $1{,}648698$, contro $1{,}648721$: errore $2{,}3\cdot10^{-5}$.
+@ **The check.** With degree $5$ the sum is $1.648698$, against $1.648721$: error $2.3\cdot10^{-5}$.
+:::
+::: esercizio Una radice garantita ¦ A guaranteed root [base]
+Stima $\sqrt{1{,}1}$ con il grado $2$ e dai un tetto all'errore con la tabella.
+@ Estimate $\sqrt{1.1}$ with degree $2$ and give a ceiling on the error with the table.
+>>> soluzione
+**Il valore.** $1+0{,}05-0{,}00125=1{,}04875$.
+@ **The value.** $1+0.05-0.00125=1.04875$.
+---
+**Il tetto.** $\tfrac38\cdot\tfrac{0{,}1^3}{3!}=6{,}25\cdot10^{-5}$. Il valore vero è $1{,}048809$, con errore $5{,}9\cdot10^{-5}$: il tetto è quasi raggiunto.
+@ **The ceiling.** $\tfrac38\cdot\tfrac{0.1^3}{3!}=6.25\cdot10^{-5}$. The true value is $1.048809$, with error $5.9\cdot10^{-5}$: the ceiling is almost reached.
+:::
+::: esercizio Fin dove il seno è l'angolo ¦ How far the sine is the angle [medio]
+Fino a quale angolo $\sin x\approx x$ sbaglia di meno dell'$1\%$?
+@ Up to which angle is $\sin x\approx x$ wrong by less than $1\%$?
+>>> soluzione
+**L'errore relativo.** $|x-\sin x|\le\tfrac{x^3}6$. Diviso per $x$ dà circa $\tfrac{x^2}6$.
+@ **The relative error.** $|x-\sin x|\le\tfrac{x^3}6$. Divided by $x$ it gives about $\tfrac{x^2}6$.
+---
+**La condizione.** $\tfrac{x^2}6<0{,}01$ dà $x<0{,}245$ radianti, cioè $14°$.
+@ **The condition.** $\tfrac{x^2}6<0.01$ gives $x<0.245$ radians, that is $14°$.
+---
+**L'uso.** È il motivo per cui le leggi del pendolo e delle lenti sottili si enunciano «per piccoli angoli»: sotto i $14°$ l'errore è dell'ordine dell'uno per cento.
+@ **The use.** It is why the laws of the pendulum and of thin lenses are stated “for small angles”: below $14°$ the error is of the order of one per cent.
+:::
+::: esercizio Un'area senza primitiva ¦ An area without an antiderivative [medio]
+Calcola $\int_0^1e^{-x^2}\,dx$ integrando il polinomio di grado $4$ in $u=-x^2$, e stima l'errore.
+@ Calculate $\int_0^1e^{-x^2}\,dx$ by integrating the polynomial of degree $4$ in $u=-x^2$, and estimate the error.
+>>> soluzione
+**Il polinomio.** $1-x^2+\tfrac{x^4}2-\tfrac{x^6}6+\tfrac{x^8}{24}$.
+@ **The polynomial.** $1-x^2+\tfrac{x^4}2-\tfrac{x^6}6+\tfrac{x^8}{24}$.
+---
+**L'area.** $1-\tfrac13+\tfrac1{10}-\tfrac1{42}+\tfrac1{216}=0{,}74749$.
+@ **The area.** $1-\tfrac13+\tfrac1{10}-\tfrac1{42}+\tfrac1{216}=0.74749$.
+---
+**Il tetto.** Per $u\le0$ si ha $|e^u-P_4(u)|\le\tfrac{|u|^5}{120}$; integrando $\tfrac{x^{10}}{120}$ si ottiene $\tfrac1{1320}=7{,}6\cdot10^{-4}$. Il valore vero è $0{,}74682$, con errore $6{,}6\cdot10^{-4}$.
+@ **The ceiling.** For $u\le0$ we have $|e^u-P_4(u)|\le\tfrac{|u|^5}{120}$; integrating $\tfrac{x^{10}}{120}$ we obtain $\tfrac1{1320}=7.6\cdot10^{-4}$. The true value is $0.74682$, with error $6.6\cdot10^{-4}$.
+:::
+::: esercizio Il numero e è irrazionale ¦ The number e is irrational [avanzato]
+Supponi $e=\tfrac pq$ con $p,q$ interi e $q\ge2$. Usa il resto di grado $q$ per arrivare a una contraddizione.
+@ Suppose $e=\tfrac pq$ with $p,q$ integers and $q\ge2$. Use the remainder of degree $q$ to reach a contradiction.
+>>> soluzione
+**La differenza.** $e-\left(1+1+\tfrac1{2!}+\dots+\tfrac1{q!}\right)=\tfrac{e^\xi}{(q+1)!}$, con $0<\xi<1$.
+@ **The difference.** $e-\left(1+1+\tfrac1{2!}+\dots+\tfrac1{q!}\right)=\tfrac{e^\xi}{(q+1)!}$, with $0<\xi<1$.
+---
+**Moltiplicare per $q!$.** A sinistra tutto diventa intero: $q!\,\tfrac pq$ e ogni $\tfrac{q!}{k!}$ con $k\le q$ sono interi.
+@ **Multiply by $q!$.** On the left everything becomes an integer: $q!\,\tfrac pq$ and every $\tfrac{q!}{k!}$ with $k\le q$ are integers.
+---
+**La contraddizione.** A destra resta $\tfrac{e^\xi}{q+1}$, compreso strettamente fra $0$ e $\tfrac3{q+1}\le1$. Fra $0$ e $1$ mancano interi. Quindi $e$ è irrazionale; il caso $q=1$ è escluso perché $2<e<3$.
+@ **The contradiction.** On the right there remains $\tfrac{e^\xi}{q+1}$, strictly between $0$ and $\tfrac3{q+1}\le1$. Between $0$ and $1$ there are no integers. Hence $e$ is irrational; the case $q=1$ is excluded because $2<e<3$.
+:::
+
+# domande
+::: domanda Che cosa serve per garantire ¦ What is needed for a guarantee
+Per stimare l'errore del polinomio di grado $3$ di $f$ attorno a $c$ in un punto $x$ serve conoscere:
+@ To estimate the error of the polynomial of degree $3$ of $f$ around $c$ at a point $x$ we need to know:
+( ) Il valore vero $f(x)$. | Con quello l'errore si misura, e il polinomio diventa superfluo.
+@ The true value $f(x)$. | With that the error is measured, and the polynomial becomes superfluous.
+(x) Un tetto di $|f^{(4)}|$ fra $c$ e $x$. | La formula di Lagrange chiede la derivata di ordine $n+1$ su tutto il tratto.
+@ A ceiling of $|f^{(4)}|$ between $c$ and $x$. | Lagrange's formula asks for the derivative of order $n+1$ over the whole stretch.
+( ) Il valore di $f^{(3)}(c)$. | È già dentro il polinomio, e riguarda un punto solo.
+@ The value of $f^{(3)}(c)$. | It is already inside the polynomial, and concerns a single point.
+:::
+::: domanda Dieci volte più vicino ¦ Ten times closer
+Un polinomio di grado $4$ ha un errore di circa $10^{-3}$ a distanza $0{,}1$ dal centro. A distanza $0{,}01$ l'errore è circa:
+@ A polynomial of degree $4$ has an error of about $10^{-3}$ at distance $0.1$ from the centre. At distance $0.01$ the error is about:
+( ) $10^{-4}$ | Varrebbe per una costante, che ha errore proporzionale alla distanza.
+@ $10^{-4}$ | That would hold for a constant, whose error is proportional to the distance.
+( ) $10^{-7}$ | L'esponente giusto è $n+1=5$, uno in più del grado.
+@ $10^{-7}$ | The right exponent is $n+1=5$, one more than the degree.
+(x) $10^{-8}$ | L'errore va come la quinta potenza: si divide per $10^5$.
+@ $10^{-8}$ | The error goes like the fifth power: it is divided by $10^5$.
+:::
+::: domanda Un tetto che non aiuta ¦ A ceiling that does not help
+Qualcuno trova il tetto $0{,}5$ per un errore che in realtà è $0{,}001$. Che cosa si può dire?
+@ Someone finds the ceiling $0.5$ for an error that is really $0.001$. What can be said?
+(x) La stima è corretta e poco utile: con un $M$ più stretto o un grado in più migliora. | Un tetto promette di stare sopra l'errore, e questo lo fa.
+@ The estimate is correct and of little use: with a tighter $M$ or one more degree it improves. | A ceiling promises to lie above the error, and this one does.
+( ) La stima è sbagliata. | Sarebbe sbagliata se l'errore superasse $0{,}5$.
+@ The estimate is wrong. | It would be wrong if the error exceeded $0.5$.
+( ) Il polinomio è inutilizzabile. | Sbaglia di un millesimo: è la garanzia a essere larga.
+@ The polynomial is unusable. | It is wrong by one thousandth: it is the guarantee that is loose.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Il resto ha la forma del termine successivo, con la derivata in un punto intermedio ignoto.
+@ The remainder has the form of the next term, with the derivative at an unknown intermediate point.
+- Un tetto $M$ sulla derivata dà un tetto sull'errore, prima di fare il calcolo.
+@ A ceiling $M$ on the derivative gives a ceiling on the error, before doing the calculation.
+- Avvicinarsi al centro conviene più che aumentare il grado.
+@ Getting closer to the centre pays more than raising the degree.
+- Seno, coseno ed esponenziale sono la somma delle loro serie ovunque.
+@ Sine, cosine and exponential are the sum of their series everywhere.
+:::
+**Prima di questa lezione**: [Copiare una funzione con un polinomio](unit:formula-di-taylor-1).
+@ **Before this lesson**: [Copying a function with a polynomial](unit:formula-di-taylor-1).
+**Dopo questa lezione**: [Calcolare con gli sviluppi](unit:formula-di-taylor-3).
+@ **After this lesson**: [Calculating with expansions](unit:formula-di-taylor-3).
+**Per approfondire**: M. Spivak, *Calculus*, il capitolo 20; D. Swade, *The Difference Engine*.
+@ **Further reading**: M. Spivak, *Calculus*, chapter 20; D. Swade, *The Difference Engine*.

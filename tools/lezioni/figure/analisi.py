@@ -2,7 +2,7 @@
 
 import math
 
-from .base import T, fig
+from .base import Piano, T, fig
 
 
 @fig
@@ -379,7 +379,7 @@ def epsilondelta(en):
     sx, sy = 62, 20
     X = lambda x: round(ox + (x - 0.4) * sx, 1)
     Y = lambda y: round(oy - y * sy, 1)
-    c, L, e = 2.6, 6.76 * 0.0 + 4.2, 1.15
+    c, e = 2.6, 1.15
     f = lambda x: 0.62 * x * x
     L = f(c)
     a, b = math.sqrt((L - e) / 0.62), math.sqrt((L + e) / 0.62)
@@ -632,3 +632,84 @@ def taylor(en):
         dict(t='text', p=[X(3.55), Y(-0.93) + 22], s='cos x', size=15, i=True, c='ax'),
     ]
     return dict(w=412, h=256, items=it)
+
+
+@fig
+def imbuto(en):
+    """Il polinomio con il suo tetto d'errore: una striscia chiusa in c che si apre allontanandosi."""
+    P = Piano(206, 138, 62, 52)
+    f = math.sin
+    p = lambda x: x - x**3 / 6
+    largo = lambda x: abs(x) ** 5 / 60
+    lato = [k / 20 * 2.5 for k in range(-20, 21)]
+    sopra = [P.p(x, p(x) + largo(x)) for x in lato]
+    sotto = [P.p(x, p(x) - largo(x)) for x in reversed(lato)]
+    return dict(
+        w=412,
+        h=272,
+        items=[
+            dict(t='poly', pts=sopra + sotto, close=True, fill=True, c='body', parte='d'),
+            dict(t='poly', pts=sopra, c='force2', w=2, parte='d'),
+            dict(t='poly', pts=list(reversed(sotto)), c='force2', w=2, parte='d'),
+            *P.assi(-3.1, 3.1),
+            P.curva(p, -2.5, 2.5, c='force', w=2.6, dash=True, parte='p'),
+            P.curva(f, -3, 3),
+            P.punto(0, 0, c='accent'),
+            P.testo(0, 0, 'c', c='accent', size=17, dx=10, dy=20, i=True),
+            P.freccia(2.2, p(2.2), 2.2, p(2.2) + largo(2.2) - 0.04, c='force3', w=2.2, parte='m'),
+            P.freccia(2.2, p(2.2), 2.2, p(2.2) - largo(2.2) + 0.04, c='force3', w=2.2, parte='m'),
+            P.testo(2.2, 1.4, 'M', c='force3', size=17, dy=-8, i=True, parte='m'),
+            P.linea(-1.3, 1.75, -0.9, 1.75, c='ax', w=3),
+            P.testo(-0.8, 1.75, T(en, 'funzione', 'function'), size=15, dy=5, a='start'),
+            P.linea(-1.3, 1.3, -0.9, 1.3, c='force', w=2.6, dash=True, parte='p'),
+            P.testo(-0.8, 1.3, T(en, 'polinomio', 'polynomial'), c='force', size=15, dy=5, a='start', parte='p'),
+        ],
+    )
+
+
+@fig
+def gerarchia(en):
+    """x, x² e x³ vicino a zero, con i valori in un decimo ingranditi a parte."""
+    P = Piano(40, 214, 178)
+    Q = Piano(268, 214, 1200)
+    it = [*P.assi(-0.05, 1.1, -0.05, 1.12)]
+    for k, (c, parte) in enumerate((('force', 'a'), ('force2', 'b'), ('force3', 'c')), 1):
+        it += [
+            P.curva(lambda x, k=k: x**k, 0, 1, c=c, w=3, parte=parte),
+            dict(t='rect', p=[268 + (k - 1) * 44, Q.Y(0.1**k), 30, round(214 - Q.Y(0.1**k), 1)], c=c, r=2, parte=parte),
+            dict(t='text', p=[283 + (k - 1) * 44, 234], s=('x', 'x²', 'x³')[k - 1], size=16, i=True, c=c, parte=parte),
+        ]
+    it += [
+        dict(t='line', p=[256, 214, 400, 214], c='muted', w=1.4),
+        dict(t='text', p=[328, 78], s=T(en, 'in x = 0,1', 'at x = 0.1'), size=14.5, c='muted'),
+        P.testo(1, 0, '1', c='muted', size=15, dy=20),
+        P.testo(0.38, 0.38, 'x', c='force', size=17, dx=-12, dy=-6, i=True, parte='a'),
+        P.testo(0.66, 0.4356, 'x²', c='force2', size=17, dx=-14, dy=-2, i=True, parte='b'),
+        P.testo(0.72, 0.373, 'x³', c='force3', size=17, dx=18, dy=8, i=True, parte='c'),
+    ]
+    return dict(w=412, h=244, items=it)
+
+
+@fig
+def duerrori(en):
+    """L'errore di una derivata numerica al variare del passo, con le due scale in potenze di dieci."""
+    P = Piano(392, 62, 26, 13)
+    tronca = lambda x: x - 0.3
+    arrotonda = lambda x: -15.7 - x
+    totale = lambda x: math.log10(10 ** tronca(x) + 10 ** arrotonda(x))
+    it = [
+        dict(t='line', p=[P.X(-13), P.Y(-11.4), P.X(-0.6), P.Y(-11.4)], c='muted', w=1.4),
+        dict(t='line', p=[P.X(-13), P.Y(-11.4), P.X(-13), P.Y(0.6)], c='muted', w=1.4),
+        P.curva(totale, -12.6, -1),
+        P.linea(-10.6, tronca(-10.6), -1, tronca(-1), c='force', w=2.4, dash=True, parte='t'),
+        P.linea(-12.6, arrotonda(-12.6), -4.8, arrotonda(-4.8), c='force2', w=2.4, dash=True, parte='a'),
+        P.linea(-7.7, -11.4, -7.7, totale(-7.7), c='accent', w=1.8, dash=True, parte='m'),
+        P.punto(-7.7, totale(-7.7), c='accent', r=5.5, parte='m'),
+        P.testo(-0.8, -5.6, T(en, 'troncamento', 'truncation'), c='force', size=15, a='end', parte='t'),
+        P.testo(-11.2, -3.4, T(en, 'arrotondamento', 'rounding'), c='force2', size=15, a='start', dy=-6, parte='a'),
+        P.testo(-13, 0.6, T(en, 'errore', 'error'), c='muted', size=14.5, a='start', dx=8, dy=6),
+    ]
+    for k in (-12, -8, -4):
+        it.append(P.testo(k, -11.4, f'10{"⁻¹²" if k == -12 else "⁻⁸" if k == -8 else "⁻⁴"}', c='muted', size=14, dy=20))
+    it.append(P.testo(-1.2, -11.4, T(en, 'passo h', 'step h'), c='muted', size=14.5, dy=20))
+    return dict(w=412, h=236, items=it)

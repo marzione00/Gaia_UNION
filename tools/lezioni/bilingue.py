@@ -9,7 +9,7 @@ poi una riga vuota e il testo:
     = $x=1$, ⟦quindi¦so⟧ $x>0$       una riga uguale nelle due lingue, con le parole diverse fra parentesi
     ::: idea Titolo ¦ Title          un blocco, chiuso da «:::»
     ```python Titolo ¦ Title         un programma, con le parole diverse scritte ⟦it¦en⟧
-    {{fig:nome}}                     una figura di figure.py
+    {{fig:nome}}                     una figura di figure/
 
 Formule, tabelle di soli numeri, righe JSON e separatori valgono per entrambe le lingue; in inglese la virgola
 decimale delle formule diventa un punto. Il dialetto dei blocchi è descritto in docs/didattica/FRONTIERA.md."""

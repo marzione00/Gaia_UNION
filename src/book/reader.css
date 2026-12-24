@@ -247,7 +247,10 @@
 .libro mjx-container {
     color: #eef2f8;
 }
-.libro mjx-container.libro-formula-lunga {
+.libro-unita {
+    white-space: nowrap;
+}
+.libro .libro-formula-lunga {
     display: block;
     max-width: 100%;
     overflow-x: auto;

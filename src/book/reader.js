@@ -408,13 +408,16 @@ export class BookReader {
                 rest = parts.slice(first.length);
             if (first.length) {
                 await MJ.typesetPromise(first);
+                this.legaPunteggiatura(first);
                 this.wideFormulas(first);
             }
             if (section && this.unit === unit) this.scrollTo(section);
             // Long chapters: typeset the remaining sections a few at a time, keeping the page responsive.
             for (let i = 0; i < rest.length && this.unit === unit; i += 3) {
-                await MJ.typesetPromise(rest.slice(i, i + 3));
-                this.wideFormulas(rest.slice(i, i + 3));
+                const parti = rest.slice(i, i + 3);
+                await MJ.typesetPromise(parti);
+                this.legaPunteggiatura(parti);
+                this.wideFormulas(parti);
                 await new Promise(r => setTimeout(r, 0));
             }
             if (this.unit === unit) this.root.dataset.formule = 'pronte';
@@ -422,6 +425,20 @@ export class BookReader {
             this.root.dataset.formule = 'errore';
             console.warn('GAIA libro:', e.message);
         }
+    }
+    /** Lega a ogni formula il segno di interpunzione che la segue, perché non cada da solo all'inizio della riga dopo. */
+    legaPunteggiatura(parts) {
+        for (const p of parts)
+            for (const c of p.querySelectorAll?.('mjx-container:not([display="true"])') || []) {
+                const dopo = c.nextSibling,
+                    segni = dopo?.nodeType === 3 && /^[.,;:!?)»”…]+/.exec(dopo.data)?.[0];
+                if (!segni) continue;
+                const unita = document.createElement('span');
+                unita.className = 'libro-unita';
+                c.replaceWith(unita);
+                dopo.data = dopo.data.slice(segni.length);
+                unita.append(c, segni);
+            }
     }
     /** Inline formulas wider than the column (on phones) become a line of their own that scrolls sideways. */
     wideFormulas(parts) {
@@ -432,7 +449,8 @@ export class BookReader {
                 // Dentro un elenco o un passo la riga è più stretta della colonna: vale la larghezza del paragrafo che la contiene.
                 const riga = c.closest('p, li, dd'),
                     largo = c.closest('table') ? width : Math.min(width, riga?.clientWidth || width);
-                if (c.getBoundingClientRect().width > largo + 1) c.classList.add('libro-formula-lunga');
+                if (c.getBoundingClientRect().width > largo + 1)
+                    (c.closest('.libro-unita') || c).classList.add('libro-formula-lunga');
             }
     }
     /** Loads the SVG figures of the chapter when they come near the screen (all of them before printing). */

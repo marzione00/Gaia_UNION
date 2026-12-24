@@ -1,0 +1,304 @@
+unit: formula-di-taylor-3
+titolo: Calcolare con gli sviluppi ¦ Calculating with expansions
+sottotitolo: Sommare, moltiplicare e comporre polinomi per risolvere limiti e riconoscere forme ¦ Adding, multiplying and composing polynomials to solve limits and recognise shapes
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Una differenza quasi invisibile ¦ An almost invisible difference
+Vicino a zero $\sin(\tan x)$ e $\tan(\sin x)$ sembrano la stessa funzione: in $x=0{,}3$ valgono $0{,}304426$ e $0{,}304435$. Sono davvero diverse? Se sì, di quanto, e quale delle due è più grande?
+@ Near zero $\sin(\tan x)$ and $\tan(\sin x)$ look like the same function: at $x=0.3$ they are $0.304426$ and $0.304435$. Are they really different? If so, by how much, and which of the two is larger?
+:::
+Derivare sette volte due funzioni composte è una punizione. Con gli sviluppi il problema diventa un'operazione fra polinomi, da fare con carta e pazienza: si scrive ciascuna funzione fino alla potenza che serve, si buttano via i termini più piccoli e si guarda che cosa sopravvive. Questa lezione insegna a calcolare così, sapendo in ogni momento che cosa si può trascurare e che cosa va tenuto.
+@ Differentiating two composite functions seven times is a punishment. With expansions the problem becomes an operation between polynomials, to be done with paper and patience: we write each function up to the power that is needed, throw away the smaller terms and look at what survives. This lesson teaches how to calculate in this way, knowing at every moment what can be neglected and what must be kept.
+
+# idea
+::: idea Una scala di grandezze ¦ A ladder of sizes
+Per $x$ vicino a zero $x^2$ è molto più piccolo di $x$, e $x^3$ è molto più piccolo di $x^2$. In una somma comanda il gradino più alto presente. Se quello si cancella, comanda il successivo.
+@ For $x$ near zero $x^2$ is much smaller than $x$, and $x^3$ is much smaller than $x^2$. In a sum the highest rung present is in command. If that one cancels, the next one takes over.
+:::
+Funziona come con il denaro contato in banconote. Se due conti differiscono per qualche migliaio di euro, i centesimi sono irrilevanti. Se le migliaia coincidono si guardano le centinaia, poi le decine. Sviluppare una funzione vuol dire scriverne il conto separando le banconote, e una differenza si decide sul primo taglio in cui i due conti sono diversi.
+@ It works as with money counted in banknotes. If two accounts differ by a few thousand euros, the cents are irrelevant. If the thousands coincide we look at the hundreds, then at the tens. Expanding a function means writing out its account with the banknotes separated, and a difference is decided at the first denomination in which the two accounts disagree.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Fra le banconote il rapporto è fisso. Fra $x$ e $x^2$ il rapporto è $x$, e cresce senza fine avvicinandosi a zero: la gerarchia diventa sempre più netta.
+@ Between banknotes the ratio is fixed. Between $x$ and $x^2$ the ratio is $x$, and it grows without end as we approach zero: the hierarchy becomes ever sharper.
+- Cento centesimi fanno un euro. Nessuna quantità fissa di $x^2$ raggiunge $x$, se $x$ è abbastanza vicino a zero.
+@ A hundred cents make a euro. No fixed amount of $x^2$ reaches $x$, if $x$ is close enough to zero.
+
+# esperimento
+::: previsione Chi vince ¦ Who wins
+Vicino a zero, che cosa resta di $e^x\cos x-1-x$?
+@ Near zero, what remains of $e^x\cos x-1-x$?
+( ) un termine in $x^2$
+@ a term in $x^2$
+(x) un termine in $x^3$
+@ a term in $x^3$
+( ) un termine in $x^4$
+@ a term in $x^4$
+( ) niente, è identicamente zero
+@ nothing, it is identically zero
+>>> esito
+$\left(1+x+\tfrac{x^2}2+\tfrac{x^3}6\right)\left(1-\tfrac{x^2}2\right)$: i due contributi in $x^2$ sono $\tfrac12$ e $-\tfrac12$ e si cancellano. In $x^3$ restano $\tfrac16-\tfrac12=-\tfrac13$. Quindi $e^x\cos x-1-x\approx-\tfrac{x^3}3$.
+@ $\left(1+x+\tfrac{x^2}2+\tfrac{x^3}6\right)\left(1-\tfrac{x^2}2\right)$: the two contributions in $x^2$ are $\tfrac12$ and $-\tfrac12$ and cancel. In $x^3$ there remain $\tfrac16-\tfrac12=-\tfrac13$. Hence $e^x\cos x-1-x\approx-\tfrac{x^3}3$.
+:::
+::: laboratorio funzioni
+{"vista":"taylor","f":"exp(x)*cos(x)","x":[-3,3],"y":[-3,3],"c":0,"grado":1,"punto":0.5,"scelte":[{"nome":"eˣ·cos x","f":"exp(x)*cos(x)","x":[-3,3],"y":[-3,3],"c":0,"grado":1,"punto":0.5},{"nome":"ln(cos x)","f":"ln(cos(x))","x":[-1.4,1.4],"y":[-2,0.5],"c":0,"grado":2,"punto":0.5},{"nome":"sin(tan x)","f":"sin(tan(x))","x":[-1.3,1.3],"y":[-1.4,1.4],"c":0,"grado":1,"punto":0.5}]}
+---
+Passa dal grado $1$ al $2$: il polinomio cambia? E dal $2$ al $3$? Fai lo stesso con $\ln(\cos x)$. Scrivi su un foglio i coefficienti che leggi sotto il grafico, poi prova a ritrovarli moltiplicando e componendo gli sviluppi noti.
+@ Go from degree $1$ to $2$: does the polynomial change? And from $2$ to $3$? Do the same with $\ln(\cos x)$. Write down the coefficients you read below the graph, then try to find them again by multiplying and composing the known expansions.
+:::
+Per $e^x\cos x$ il grado $2$ è uguale al grado $1$: il termine in $x^2$ manca. Per $\ln(\cos x)$ compaiono soltanto potenze pari, $-\tfrac{x^2}2-\tfrac{x^4}{12}$. Il laboratorio li calcola con le derivate; fra poco li troveremo in due righe. Prova anche a confrontare $\sin(\tan x)$ con $\sin x$: il primo ha coefficiente $+\tfrac16$ davanti a $x^3$, il secondo $-\tfrac16$. All'origine le due curve hanno la stessa tangente e si separano subito dopo, una sopra e una sotto: per $x>0$ la prima è la più alta.
+@ For $e^x\cos x$ degree $2$ equals degree $1$: the term in $x^2$ is missing. For $\ln(\cos x)$ only even powers appear, $-\tfrac{x^2}2-\tfrac{x^4}{12}$. The laboratory calculates them with derivatives; shortly we shall find them in two lines. Try also comparing $\sin(\tan x)$ with $\sin x$: the first has coefficient $+\tfrac16$ in front of $x^3$, the second $-\tfrac16$. At the origin the two curves have the same tangent and part right after, one above and one below: for $x>0$ the first is the higher one.
+
+# formalismo
+::: definizione O piccolo ¦ Little o
+$g(x)=o(x^n)$ per $x\to0$ significa $\dfrac{g(x)}{x^n}\to0$: $g$ è trascurabile rispetto a $x^n$. Scrivere $f(x)=a_0+a_1x+\dots+a_nx^n+o(x^n)$ significa averne lo **sviluppo** di ordine $n$ in zero.
+@ $g(x)=o(x^n)$ for $x\to0$ means $\dfrac{g(x)}{x^n}\to0$: $g$ is negligible compared with $x^n$. Writing $f(x)=a_0+a_1x+\dots+a_nx^n+o(x^n)$ means having its **expansion** of order $n$ at zero.
+:::
+::: lettura Tre potenze vicino a zero ¦ Three powers near zero
+{{fig:gerarchia}}
+---
+$$\parte{a}{x}\;\gg\;\parte{b}{x^2}\;\gg\;\parte{c}{x^3}\qquad(x\to0^+)$$
+[a] $x$ : in $0{,}1$ vale un decimo
+@ at $0.1$ it is one tenth
+[b] $x^2$ : in $0{,}1$ vale un centesimo
+@ at $0.1$ it is one hundredth
+[c] $x^3$ : in $0{,}1$ vale un millesimo: sul disegno è già l'asse
+@ at $0.1$ it is one thousandth: in the drawing it is already the axis
+:::
+::: legge Le regole del calcolo ¦ The rules of the calculation
+Se $f$ e $g$ hanno uno sviluppo di ordine $n$, lo hanno anche somma e prodotto: si opera sui polinomi e si scartano le potenze oltre $x^n$. Se $g(0)=0$, lo sviluppo di $f(g(x))$ si ottiene mettendo quello di $g$ dentro quello di $f$. Lo sviluppo di un dato ordine è unico.
+@ If $f$ and $g$ have an expansion of order $n$, so do their sum and product: we operate on the polynomials and discard the powers beyond $x^n$. If $g(0)=0$, the expansion of $f(g(x))$ is obtained by putting that of $g$ inside that of $f$. The expansion of a given order is unique.
+:::
+L'aritmetica degli o piccoli è la contabilità di ciò che si trascura, e si legge da sinistra a destra: $o(x^2)+o(x^3)=o(x^2)$, $x\cdot o(x^2)=o(x^3)$, $o(x^2)\cdot o(x^3)=o(x^5)$. Sottrarre due $o(x^2)$ dà ancora un $o(x^2)$, in generale diverso da zero: sono due quantità differenti con lo stesso nome.
+@ The arithmetic of little o's is the bookkeeping of what is neglected, and is read from left to right: $o(x^2)+o(x^3)=o(x^2)$, $x\cdot o(x^2)=o(x^3)$, $o(x^2)\cdot o(x^3)=o(x^5)$. Subtracting two $o(x^2)$ gives an $o(x^2)$ again, in general different from zero: they are two different quantities with the same name.
+Per un limite della forma $\tfrac00$ si procede così.
+@ For a limit of the form $\tfrac00$ we proceed as follows.
+1. Si sviluppa il denominatore fino al primo termine che sopravvive, per esempio $x^3$.
+@ Expand the denominator up to the first term that survives, for example $x^3$.
+2. Si sviluppa il numeratore fino allo stesso ordine, scrivendo $+o(x^3)$.
+@ Expand the numerator up to the same order, writing $+o(x^3)$.
+3. Si divide per la potenza comune. Il limite è il rapporto dei coefficienti.
+@ Divide by the common power. The limit is the ratio of the coefficients.
+Se il numeratore, a quell'ordine, si cancella del tutto, il limite è zero; se ha un termine di ordine più basso, il limite è infinito.
+@ If the numerator, at that order, cancels completely, the limit is zero; if it has a term of lower order, the limit is infinite.
+L'esempio più semplice è $\tfrac{x-\sin x}{x^3}$. Il denominatore è già una potenza, di ordine $3$. Al numeratore $x-\left(x-\tfrac{x^3}6+o(x^3)\right)=\tfrac{x^3}6+o(x^3)$. Dividendo si ottiene $\tfrac16+o(1)$: il simbolo $o(1)$ indica una quantità che tende a zero, e il limite è $\tfrac16$.
+@ The simplest example is $\tfrac{x-\sin x}{x^3}$. The denominator is already a power, of order $3$. In the numerator $x-\left(x-\tfrac{x^3}6+o(x^3)\right)=\tfrac{x^3}6+o(x^3)$. Dividing we obtain $\tfrac16+o(1)$: the symbol $o(1)$ indicates a quantity that tends to zero, and the limit is $\tfrac16$.
+Fuori dallo zero si cambia variabile. Attorno a $c$ si pone $t=x-c$; per $x\to\infty$ si pone $t=\tfrac1x$, che tende a zero, e si raccoglie la potenza più grande. Così $\sqrt{x^2+x}=x\sqrt{1+t}$ si sviluppa come tutte le altre, e il risultato dice anche a quale retta il grafico si avvicina: $x+\tfrac12$.
+@ Away from zero we change variable. Around $c$ we set $t=x-c$; for $x\to\infty$ we set $t=\tfrac1x$, which tends to zero, and factor out the largest power. In this way $\sqrt{x^2+x}=x\sqrt{1+t}$ is expanded like all the others, and the result also tells which line the graph approaches: $x+\tfrac12$.
+Due scorciatoie fanno risparmiare molti conti. La prima è la **parità**: se $f$ è pari mancano le potenze dispari, se è dispari mancano le pari, e un controllo a colpo d'occhio smaschera gli errori. La seconda è **contare prima di calcolare**: in $\sin(\tan x)$ all'ordine $3$ basta conoscere $\tan x=x+\tfrac{x^3}3$, perché ogni altra potenza produce termini oltre $x^3$.
+@ Two shortcuts save many calculations. The first is **parity**: if $f$ is even the odd powers are missing, if it is odd the even ones are, and a check at a glance unmasks mistakes. The second is **counting before calculating**: in $\sin(\tan x)$ at order $3$ it is enough to know $\tan x=x+\tfrac{x^3}3$, because every other power produces terms beyond $x^3$.
+Lo stesso ragionamento chiude il criterio che nella stazione sulle derivate taceva. Se in $c$ le derivate sono nulle fino alla $(n-1)$-esima e $f^{(n)}(c)\neq0$, allora $f(x)-f(c)\approx\tfrac{f^{(n)}(c)}{n!}(x-c)^n$. Con $n$ pari il segno è costante: minimo se $f^{(n)}(c)>0$, massimo se è negativa. Con $n$ dispari il segno cambia: un flesso orizzontale.
+@ The same reasoning completes the test that was silent in the station on derivatives. If at $c$ the derivatives vanish up to the $(n-1)$-th and $f^{(n)}(c)\neq0$, then $f(x)-f(c)\approx\tfrac{f^{(n)}(c)}{n!}(x-c)^n$. With $n$ even the sign is constant: a minimum if $f^{(n)}(c)>0$, a maximum if it is negative. With $n$ odd the sign changes: a horizontal inflection.
+::: approfondimento Perché la regola di de l'Hôpital è più lenta ¦ Why L'Hôpital's rule is slower
+La regola di de l'Hôpital calcola un limite $\tfrac00$ derivando numeratore e denominatore. È uno sviluppo fatto un gradino alla volta: ogni applicazione toglie una potenza di $x$ a entrambi. Per $\tfrac{x-\sin x}{x^3}$ servono tre passaggi, ognuno con la verifica che la forma sia ancora indeterminata. Con lo sviluppo $\sin x=x-\tfrac{x^3}6+o(x^3)$ il risultato $\tfrac16$ si legge. Quando le funzioni sono composte la differenza diventa grande: le derivate si allungano a ogni passo, i polinomi si accorciano. La regola porta il nome del marchese che la pubblicò nel 1696, nel primo manuale di calcolo differenziale; l'aveva trovata Johann Bernoulli, che lui pagava per le sue lezioni. Resta comoda quando il rapporto è semplice e le derivate si scrivono a vista, come in $\tfrac{\ln x}{x-1}$ per $x\to1$; negli altri casi conviene chiedersi prima quale potenza comanda, e lo sviluppo lo dice subito.
+@ L'Hôpital's rule calculates a $\tfrac00$ limit by differentiating numerator and denominator. It is an expansion done one rung at a time: every application removes a power of $x$ from both. For $\tfrac{x-\sin x}{x^3}$ three steps are needed, each with the check that the form is still indeterminate. With the expansion $\sin x=x-\tfrac{x^3}6+o(x^3)$ the result $\tfrac16$ is read off. When the functions are composite the difference becomes great: the derivatives get longer at every step, the polynomials get shorter. The rule bears the name of the marquis who published it in 1696, in the first textbook of differential calculus; it had been found by Johann Bernoulli, whom he paid for his lessons. It remains handy when the ratio is simple and the derivatives can be written at sight, as in $\tfrac{\ln x}{x-1}$ for $x\to1$; in the other cases it pays to ask first which power is in command, and the expansion says so at once.
+:::
+
+# dimostrazione
+**Unicità.** Se $a_0+\dots+a_nx^n+o(x^n)=b_0+\dots+b_nx^n+o(x^n)$, facendo tendere $x$ a zero si ha $a_0=b_0$. Tolti i due termini e divisi entrambi i lati per $x$, lo stesso ragionamento dà $a_1=b_1$, e così via. $\square$
+@ **Uniqueness.** If $a_0+\dots+a_nx^n+o(x^n)=b_0+\dots+b_nx^n+o(x^n)$, letting $x$ tend to zero we have $a_0=b_0$. Removing the two terms and dividing both sides by $x$, the same reasoning gives $a_1=b_1$, and so on. $\square$
+**Il prodotto.** Sia $f=P+o(x^n)$ e $g=Q+o(x^n)$. Allora $fg=PQ+P\,o(x^n)+Q\,o(x^n)+o(x^n)o(x^n)$. $P$ e $Q$ restano limitati vicino a zero, quindi ogni termine dopo il primo è $o(x^n)$; in $PQ$ le potenze oltre $x^n$ sono anch'esse $o(x^n)$. $\square$
+@ **The product.** Let $f=P+o(x^n)$ and $g=Q+o(x^n)$. Then $fg=PQ+P\,o(x^n)+Q\,o(x^n)+o(x^n)o(x^n)$. $P$ and $Q$ remain bounded near zero, so every term after the first is $o(x^n)$; in $PQ$ the powers beyond $x^n$ are $o(x^n)$ as well. $\square$
+Per l'unicità, uno sviluppo trovato con qualunque mezzo è quello di Taylor: calcolare le derivate diventa superfluo.
+@ By uniqueness, an expansion found by any means is Taylor's: calculating the derivatives becomes superfluous.
+
+# esempi
+::: esempio Un logaritmo composto ¦ A composite logarithm
+Sviluppare $\ln(\cos x)$ fino a $x^4$.
+@ Expand $\ln(\cos x)$ up to $x^4$.
+**La funzione interna.** $\cos x=1+u$ con $u=-\tfrac{x^2}2+\tfrac{x^4}{24}+o(x^4)$, che in zero vale $0$.
+@ **The inner function.** $\cos x=1+u$ with $u=-\tfrac{x^2}2+\tfrac{x^4}{24}+o(x^4)$, which at zero is $0$.
+**La funzione esterna.** $\ln(1+u)=u-\tfrac{u^2}2+o(u^2)$. Basta il secondo ordine, perché $u^3$ comincia da $x^6$.
+@ **The outer function.** $\ln(1+u)=u-\tfrac{u^2}2+o(u^2)$. Second order is enough, because $u^3$ starts from $x^6$.
+**I conti.** $u^2=\tfrac{x^4}4+o(x^4)$, quindi $-\tfrac{x^2}2+\tfrac{x^4}{24}-\tfrac{x^4}8=-\tfrac{x^2}2-\tfrac{x^4}{12}$.
+@ **The calculation.** $u^2=\tfrac{x^4}4+o(x^4)$, hence $-\tfrac{x^2}2+\tfrac{x^4}{24}-\tfrac{x^4}8=-\tfrac{x^2}2-\tfrac{x^4}{12}$.
+**La prova.** In $x=0{,}3$: $-0{,}045675$ contro $-0{,}045692$.
+@ **The check.** At $x=0.3$: $-0.045675$ against $-0.045692$.
+:::
+::: esempio Un limite in tre righe ¦ A limit in three lines
+$\displaystyle\lim_{x\to0}\frac{e^x-e^{-x}-2x}{x-\sin x}$
+@ $\displaystyle\lim_{x\to0}\frac{e^x-e^{-x}-2x}{x-\sin x}$
+**Il denominatore.** $\tfrac{x^3}6+o(x^3)$: si lavora all'ordine $3$.
+@ **The denominator.** $\tfrac{x^3}6+o(x^3)$: we work at order $3$.
+**Il numeratore.** $e^x-e^{-x}=2x+\tfrac{x^3}3+o(x^3)$; tolto $2x$ resta $\tfrac{x^3}3+o(x^3)$.
+@ **The numerator.** $e^x-e^{-x}=2x+\tfrac{x^3}3+o(x^3)$; taking away $2x$ leaves $\tfrac{x^3}3+o(x^3)$.
+**Il rapporto.** $\tfrac{1/3}{1/6}=2$. Con la calcolatrice, in $x=0{,}1$ si ottiene $2{,}002$.
+@ **The ratio.** $\tfrac{1/3}{1/6}=2$. With the calculator, at $x=0.1$ we obtain $2.002$.
+:::
+::: esempio Una differenza fra infiniti ¦ A difference between infinities
+$\displaystyle\lim_{x\to\infty}\left(\sqrt{x^2+x}-x\right)$
+@ $\displaystyle\lim_{x\to\infty}\left(\sqrt{x^2+x}-x\right)$
+**Raccogliere.** $x\left(\sqrt{1+\tfrac1x}-1\right)$: la quantità piccola è $t=\tfrac1x$.
+@ **Factoring.** $x\left(\sqrt{1+\tfrac1x}-1\right)$: the small quantity is $t=\tfrac1x$.
+**Sviluppare.** $\sqrt{1+t}-1=\tfrac t2-\tfrac{t^2}8+o(t^2)$.
+@ **Expanding.** $\sqrt{1+t}-1=\tfrac t2-\tfrac{t^2}8+o(t^2)$.
+**Il risultato.** $x\left(\tfrac1{2x}-\tfrac1{8x^2}+\dots\right)=\tfrac12-\tfrac1{8x}+\dots\to\tfrac12$. Il secondo termine racconta come ci si arriva: dal basso, con uno scarto che a $x=100$ è circa un millesimo.
+@ **The result.** $x\left(\tfrac1{2x}-\tfrac1{8x^2}+\dots\right)=\tfrac12-\tfrac1{8x}+\dots\to\tfrac12$. The second term tells how we get there: from below, with a gap that at $x=100$ is about one thousandth.
+:::
+::: esempio Quale curva sta sopra ¦ Which curve lies above
+Vicino a zero, quale è più grande fra $\cos x$ e $e^{-x^2/2}$?
+@ Near zero, which is larger between $\cos x$ and $e^{-x^2/2}$?
+**Gli sviluppi.** $\cos x=1-\tfrac{x^2}2+\tfrac{x^4}{24}+o(x^4)$; $e^{-x^2/2}=1-\tfrac{x^2}2+\tfrac{x^4}8+o(x^4)$.
+@ **The expansions.** $\cos x=1-\tfrac{x^2}2+\tfrac{x^4}{24}+o(x^4)$; $e^{-x^2/2}=1-\tfrac{x^2}2+\tfrac{x^4}8+o(x^4)$.
+**Il confronto.** Coincidono fino al secondo ordine, e decide $x^4$: $e^{-x^2/2}-\cos x\approx\tfrac{x^4}{12}>0$. La campana sta sopra, da entrambi i lati. In $x=1$ i valori sono $0{,}6065$ e $0{,}5403$.
+@ **The comparison.** They coincide up to second order, and $x^4$ decides: $e^{-x^2/2}-\cos x\approx\tfrac{x^4}{12}>0$. The bell lies above, on both sides. At $x=1$ the values are $0.6065$ and $0.5403$.
+:::
+Il programma moltiplica e compone gli sviluppi come liste di frazioni esatte, e risponde alla domanda iniziale.
+@ The program multiplies and composes expansions as lists of exact fractions, and answers the opening question.
+```python Sviluppi con le frazioni ¦ Expansions with fractions
+from fractions import Fraction as F
+from math import factorial
+
+N = 7
+
+def ⟦per¦times⟧(a, b):
+    c = [F(0)] * (N + 1)
+    for i, x in enumerate(a):
+        for j, y in enumerate(b[: N + 1 - i]):
+            c[i + j] += x * y
+    return c
+
+def ⟦dentro¦inside⟧(f, g):
+    s = [F(0)] * (N + 1)
+    for a in reversed(f):
+        s = ⟦per¦times⟧(s, g)
+        s[0] += a
+    return s
+
+sin = [F([0, 1, 0, -1][k % 4], factorial(k)) for k in range(N + 1)]
+tan = [F(0), F(1), F(0), F(1, 3), F(0), F(2, 15), F(0), F(17, 315)]
+a, b = ⟦dentro¦inside⟧(sin, tan), ⟦dentro¦inside⟧(tan, sin)
+print("sin(tan x):", *a[1::2])
+print("tan(sin x):", *b[1::2])
+print("⟦differenza¦difference⟧:", *[p - q for p, q in zip(a, b)][1::2])
+>>> uscita
+sin(tan x): 1 1/6 -1/40 -55/1008
+tan(sin x): 1 1/6 -1/40 -107/5040
+⟦differenza: 0 0 0 -1/30¦difference: 0 0 0 -1/30⟧
+```
+Le due funzioni coincidono fino a $x^6$ e si separano alla settima potenza: $\sin(\tan x)-\tan(\sin x)\approx-\tfrac{x^7}{30}$. Per $x>0$ piccolo la seconda è più grande.
+@ The two functions coincide up to $x^6$ and part at the seventh power: $\sin(\tan x)-\tan(\sin x)\approx-\tfrac{x^7}{30}$. For small $x>0$ the second is larger.
+
+# errori
+::: errore Fermarsi troppo presto ¦ Stopping too early
+In $\tfrac{x-\sin x}{x^3}$ mettere $\sin x\approx x$ dà $\tfrac0{x^3}$ e sembra dire zero. L'informazione sta nel termine buttato via. Prima di sostituire si guarda l'ordine del denominatore.
+@ In $\tfrac{x-\sin x}{x^3}$ putting $\sin x\approx x$ gives $\tfrac0{x^3}$ and seems to say zero. The information is in the term thrown away. Before substituting we look at the order of the denominator.
+:::
+::: errore Comporre quando g(0) è diverso da zero ¦ Composing when g(0) is different from zero
+Lo sviluppo di $e^u$ in zero serve per $u$ piccolo. Per $e^{\cos x}$ si raccoglie: $e\cdot e^{\cos x-1}$, e ora l'esponente tende a zero.
+@ The expansion of $e^u$ at zero is for small $u$. For $e^{\cos x}$ we factor: $e\cdot e^{\cos x-1}$, and now the exponent tends to zero.
+:::
+::: errore Cancellare gli o piccoli ¦ Cancelling little o's
+$o(x^2)-o(x^2)$ resta $o(x^2)$. Ogni simbolo sta per una quantità ignota: due ignoti differenti hanno una differenza ignota.
+@ $o(x^2)-o(x^2)$ remains $o(x^2)$. Each symbol stands for an unknown quantity: two different unknowns have an unknown difference.
+:::
+
+# esercizi
+::: esercizio Prodotti e sostituzioni ¦ Products and substitutions [base]
+Sviluppa fino a $x^3$: $\dfrac{\sin x}{1-x}$ e $\sqrt{1+2x}$.
+@ Expand up to $x^3$: $\dfrac{\sin x}{1-x}$ and $\sqrt{1+2x}$.
+>>> soluzione
+**Il primo.** $\left(x-\tfrac{x^3}6\right)(1+x+x^2)=x+x^2+\tfrac56x^3+o(x^3)$.
+@ **The first.** $\left(x-\tfrac{x^3}6\right)(1+x+x^2)=x+x^2+\tfrac56x^3+o(x^3)$.
+---
+**Il secondo.** $\sqrt{1+u}=1+\tfrac u2-\tfrac{u^2}8+\tfrac{u^3}{16}$ con $u=2x$: $1+x-\tfrac{x^2}2+\tfrac{x^3}2$.
+@ **The second.** $\sqrt{1+u}=1+\tfrac u2-\tfrac{u^2}8+\tfrac{u^3}{16}$ with $u=2x$: $1+x-\tfrac{x^2}2+\tfrac{x^3}2$.
+:::
+::: esercizio Due limiti ¦ Two limits [base]
+Calcola $\lim_{x\to0}\dfrac{\ln(1+x)-x}{x^2}$ e $\lim_{x\to0}\dfrac{\tan x-\sin x}{x^3}$.
+@ Calculate $\lim_{x\to0}\dfrac{\ln(1+x)-x}{x^2}$ and $\lim_{x\to0}\dfrac{\tan x-\sin x}{x^3}$.
+>>> soluzione
+**Il primo.** $\dfrac{-x^2/2+o(x^2)}{x^2}\to-\dfrac12$.
+@ **The first.** $\dfrac{-x^2/2+o(x^2)}{x^2}\to-\dfrac12$.
+---
+**Il secondo.** $\tan x=x+\tfrac{x^3}3+o(x^3)$, quindi $\tfrac13+\tfrac16=\tfrac12$.
+@ **The second.** $\tan x=x+\tfrac{x^3}3+o(x^3)$, hence $\tfrac13+\tfrac16=\tfrac12$.
+:::
+::: esercizio Una potenza che si stringe ¦ A power that tightens [medio]
+Calcola $\lim_{x\to0}(\cos x)^{1/x^2}$.
+@ Calculate $\lim_{x\to0}(\cos x)^{1/x^2}$.
+>>> soluzione
+**Il logaritmo.** $(\cos x)^{1/x^2}=e^{\ln(\cos x)/x^2}$.
+@ **The logarithm.** $(\cos x)^{1/x^2}=e^{\ln(\cos x)/x^2}$.
+---
+**Lo sviluppo.** $\tfrac{\ln(\cos x)}{x^2}=-\tfrac12+o(1)$.
+@ **The expansion.** $\tfrac{\ln(\cos x)}{x^2}=-\tfrac12+o(1)$.
+---
+**Il risultato.** $e^{-1/2}\approx0{,}6065$. In $x=0{,}1$ la calcolatrice dà $0{,}6060$.
+@ **The result.** $e^{-1/2}\approx0.6065$. At $x=0.1$ the calculator gives $0.6060$.
+:::
+::: esercizio Che cosa c'è in zero ¦ What is there at zero [medio]
+Decidi se in $0$ la funzione $f(x)=x^2-2+2\cos x$ ha un massimo, un minimo o un flesso.
+@ Decide whether at $0$ the function $f(x)=x^2-2+2\cos x$ has a maximum, a minimum or an inflection.
+>>> soluzione
+**Lo sviluppo.** $2\cos x=2-x^2+\tfrac{x^4}{12}+o(x^4)$, quindi $f(x)=\tfrac{x^4}{12}+o(x^4)$.
+@ **The expansion.** $2\cos x=2-x^2+\tfrac{x^4}{12}+o(x^4)$, hence $f(x)=\tfrac{x^4}{12}+o(x^4)$.
+---
+**La lettura.** Prima potenza pari e coefficiente positivo: minimo, con $f(0)=0$. Le derivate seconda e terza sono nulle, e il criterio della derivata seconda taceva.
+@ **The reading.** First power even and positive coefficient: a minimum, with $f(0)=0$. The second and third derivatives are zero, and the second derivative test was silent.
+:::
+::: esercizio Quanto è veloce Newton ¦ How fast Newton is [avanzato]
+Sia $f(r)=0$ con $f'(r)\neq0$, e $e_n=x_n-r$ l'errore del metodo di Newton. Sviluppa $f$ e $f'$ attorno a $r$ e mostra che $e_{n+1}\approx\dfrac{f''(r)}{2f'(r)}\,e_n^2$.
+@ Let $f(r)=0$ with $f'(r)\neq0$, and $e_n=x_n-r$ the error of Newton's method. Expand $f$ and $f'$ around $r$ and show that $e_{n+1}\approx\dfrac{f''(r)}{2f'(r)}\,e_n^2$.
+>>> soluzione
+**Gli sviluppi.** Con $e=e_n$: $f(x_n)=f'(r)e+\tfrac12f''(r)e^2+o(e^2)$, $f'(x_n)=f'(r)+f''(r)e+o(e)$.
+@ **The expansions.** With $e=e_n$: $f(x_n)=f'(r)e+\tfrac12f''(r)e^2+o(e^2)$, $f'(x_n)=f'(r)+f''(r)e+o(e)$.
+---
+**Il rapporto.** Posto $k=\tfrac{f''(r)}{f'(r)}$: $\tfrac{f(x_n)}{f'(x_n)}=e\left(1+\tfrac k2e\right)(1-ke)+o(e^2)=e-\tfrac k2e^2+o(e^2)$.
+@ **The ratio.** With $k=\tfrac{f''(r)}{f'(r)}$: $\tfrac{f(x_n)}{f'(x_n)}=e\left(1+\tfrac k2e\right)(1-ke)+o(e^2)=e-\tfrac k2e^2+o(e^2)$.
+---
+**La conclusione.** $e_{n+1}=e-\tfrac f{f'}=\tfrac k2e^2+o(e^2)$: a ogni passo le cifre esatte circa raddoppiano, come si era visto calcolando le radici.
+@ **The conclusion.** $e_{n+1}=e-\tfrac f{f'}=\tfrac k2e^2+o(e^2)$: at every step the correct digits roughly double, as was seen when calculating roots.
+:::
+
+# domande
+::: domanda Fin dove sviluppare ¦ How far to expand
+Il denominatore di un limite è $x\,(1-\cos x)$. A quale ordine va sviluppato il numeratore?
+@ The denominator of a limit is $x\,(1-\cos x)$. To which order must the numerator be expanded?
+( ) Al primo. | $x$ è soltanto un fattore: l'altro comincia da $x^2$.
+@ To the first. | $x$ is only one factor: the other starts from $x^2$.
+( ) Al secondo. | È l'ordine di $1-\cos x$, e manca il fattore $x$.
+@ To the second. | That is the order of $1-\cos x$, and the factor $x$ is missing.
+(x) Al terzo. | $x\cdot\tfrac{x^2}2=\tfrac{x^3}2$: servono i termini fino a $x^3$.
+@ To the third. | $x\cdot\tfrac{x^2}2=\tfrac{x^3}2$: the terms up to $x^3$ are needed.
+:::
+::: domanda Che cosa è trascurabile ¦ What is negligible
+Per $x\to0$ quale di queste quantità è $o(x^2)$?
+@ For $x\to0$ which of these quantities is $o(x^2)$?
+( ) $5x^2$ | Diviso per $x^2$ dà $5$.
+@ $5x^2$ | Divided by $x^2$ it gives $5$.
+(x) $1000\,x^3$ | Diviso per $x^2$ dà $1000x$, che tende a zero: il fattore grande è irrilevante.
+@ $1000\,x^3$ | Divided by $x^2$ it gives $1000x$, which tends to zero: the large factor is irrelevant.
+( ) $x\sin x$ | È equivalente a $x^2$.
+@ $x\sin x$ | It is equivalent to $x^2$.
+:::
+::: domanda Leggere uno sviluppo ¦ Reading an expansion
+Attorno a zero $f(x)=3-2x^5+o(x^5)$. In zero $f$ ha:
+@ Around zero $f(x)=3-2x^5+o(x^5)$. At zero $f$ has:
+( ) Un massimo, perché il coefficiente è negativo. | Conta anche la parità: $-2x^5$ è positivo a sinistra e negativo a destra.
+@ A maximum, because the coefficient is negative. | Parity matters too: $-2x^5$ is positive on the left and negative on the right.
+(x) Un flesso con tangente orizzontale. | La prima potenza presente è dispari: la funzione scende prima e dopo.
+@ An inflection point with horizontal tangent. | The first power present is odd: the function goes down before and after.
+( ) Un punto in cui la derivata manca. | La derivata esiste e vale zero, perché manca il termine in $x$.
+@ A point where there is no derivative. | The derivative exists and is zero, because the term in $x$ is missing.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- $o(x^n)$ è il nome di tutto ciò che si può trascurare all'ordine $n$.
+@ $o(x^n)$ is the name of everything that can be neglected at order $n$.
+- Gli sviluppi si sommano, si moltiplicano e si compongono come polinomi.
+@ Expansions are added, multiplied and composed like polynomials.
+- Nei limiti l'ordine lo decide il denominatore.
+@ In limits the order is decided by the denominator.
+- La prima potenza che sopravvive dice la forma: pari un estremo, dispari un flesso.
+@ The first power that survives tells the shape: even an extremum, odd an inflection.
+:::
+**Prima di questa lezione**: [Quanto vale il resto](unit:formula-di-taylor-2).
+@ **Before this lesson**: [How large the remainder is](unit:formula-di-taylor-2).
+**Dopo questa lezione**: [Taylor al lavoro](unit:formula-di-taylor-4).
+@ **After this lesson**: [Taylor at work](unit:formula-di-taylor-4).
+**Per approfondire**: M. Bramanti, C. D. Pagani e S. Salsa, *Analisi matematica 1*, il capitolo sulla formula di Taylor; V. I. Arnold, *Huygens and Barrow, Newton and Hooke*, dove compare, insieme alle funzioni inverse, il confronto di apertura.
+@ **Further reading**: M. Spivak, *Calculus*, chapter 20; V. I. Arnold, *Huygens and Barrow, Newton and Hooke*, where the opening comparison appears together with the inverse functions.
