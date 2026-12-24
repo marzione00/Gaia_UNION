@@ -40,6 +40,7 @@ import { GroundClipmap, LEVELS, half } from '../src/worlds/clipmap.js';
 import { regionData, preparedRegion } from '../src/worlds/zone-jobs.js';
 import { EDGE, METRE, G0 } from '../src/worlds/explorer.js';
 import { cleanExplore } from '../src/store.js';
+import { sorgente } from './aiuti/sorgenti.mjs';
 const { world } = await import('../scripts/prestazioni-mondi.mjs');
 // The whole planet and the flight of the ship (1.96.0).
 const STYLE = [
@@ -65,8 +66,8 @@ test('volo: le regioni del pianeta coprono la sfera e lasciano intera la zona de
         assert.equal(R, regionsOf(i));
         assert.equal(R[0].id, 'base');
         assert.deepEqual(R[0].stored, LANDING_SITES[i]);
-        assert.ok(R.length >= 140 && R.length <= 150, R.length);
-        assert.equal(new Set(R.map(r => r.id)).size, R.length);
+        assert.ok(renderer.length >= 140 && R.length <= 150, R.length);
+        assert.equal(new Set(renderer.map(r => r.id)).size, R.length);
         for (const r of R.slice(1)) {
             assert.match(r.id, /^z\d{1,3}$/);
             assert.ok(Number(r.id.slice(1)) < 150);
@@ -112,7 +113,7 @@ test('volo: il terreno dipende dal punto della sfera, la base resta quella di pr
             G = globe(i);
         let tested = 0;
         for (let k = 0; k < 160; k++) {
-            const r1 = R[1 + ((k * 7) % (R.length - 1))],
+            const r1 = R[1 + ((k * 7) % (renderer.length - 1))],
                 x = Math.sin(k * 3.1) * 2200,
                 z = Math.cos(k * 1.7) * 2200,
                 p = offPlane(r1, x, z),
@@ -184,12 +185,12 @@ test("volo: un punto e una rotta passano da un piano all'altro, e il sole è uno
                     wr = world(sunAt(Dr, t).dir, r);
                 wb.forEach((v, j) => assert.ok(Math.abs(v - wr[j]) < 1e-9, `${i} ${r.id} ${t}`));
                 const S = sunAt(Dr, t);
-                assert.ok(S.fraction >= 0 && S.fraction < 1 && Math.abs(S.hour - S.fraction * Dr.hours) < 1e-9);
+                assert.ok(state.fraction >= 0 && S.fraction < 1 && Math.abs(state.hour - S.fraction * Dr.hours) < 1e-9);
             }
             // The sun rises at a quarter of the day of the region, where the latitude lets it rise.
             if (Math.abs(Dr.lat) < 1.4) {
                 const S = sunAt(Dr, (0.25 - Dr.start) * Dr.seconds);
-                assert.ok(Math.abs(S.dir[1]) < 0.02, S.dir[1]);
+                assert.ok(Math.abs(state.dir[1]) < 0.02, S.dir[1]);
             }
         }
         // The light of the surface of the base is the first sun of its day.
@@ -307,7 +308,7 @@ test('volo: il modello di volo, semplice e dichiarato', () => {
     // The sea counts as ground; the ceiling stops the climb.
     const S = newFlight(0, 5, 0, 0);
     stepFlight(S, { climb: -1 }, 1 / 60, { ground: () => -50, sea: 0, gravity: 1 });
-    assert.ok(S.y >= CLEAR);
+    assert.ok(state.y >= CLEAR);
     const T = newFlight(0, CEILING - 1, 0, 0);
     T.speed = 200;
     T.pitch = 1;
@@ -364,7 +365,7 @@ test('volo: la rotondità del pianeta nella vista della nave', () => {
         d = Math.hypot(far[0], far[2]);
     assert.ok(far[1] < ((-d * d) / (2 * RADIUS)) * 0.8, far);
     // The shader holds the same function.
-    const sh = read('src/scene/shaders.js');
+    const sh = sorgente('src/scene/shaders.js');
     for (const t of [
         'uniform vec4 uBend;uniform vec3 uBendC;uniform mat3 uBendQ;',
         'normalize(vec3(p.x,uBend.x,p.z))',
@@ -372,7 +373,7 @@ test('volo: la rotondità del pianeta nella vista della nave', () => {
         'smoothstep(uHaze.x,uHaze.y,distanceToEye)'
     ])
         assert.ok(sh.includes(t), t);
-    const r = read('src/renderer.js');
+    const r = sorgente('src/renderer.js');
     for (const t of ["g.uniform4fv(this.uniform(p,'uBend'),B?[B.r,B.k,0,0]:[0,0,0,0])", 'bend = true }'])
         assert.ok(r.includes(t), t);
 });
@@ -443,7 +444,7 @@ test("volo: il mondo apre una regione selvaggia, la popola all'atterraggio e tor
     w.populateRegion();
     assert.ok(w.groups.length > 0 && w.population.length > 0 && w.eco);
     assert.equal(w.populated, w.surface.key);
-    assert.equal(R.meshes.get('life-mesh-0-0'), lifeMesh);
+    assert.equal(renderer.meshes.get('life-mesh-0-0'), lifeMesh);
     // Back to the base: its ground comes prepared round the ship, its life is placed again.
     assert.equal(w.prepareRegion(i, 'base', [900, -400], 1), true);
     w.activatePlanet(i, 'base');
@@ -493,7 +494,7 @@ test('volo: diario delle regioni, pulsanti e testi', () => {
     });
     assert.deepEqual(c['7'].z, { z12: { r: ['r1'], n: ['n2'], f: ['f5'], k: ['r1', 'f5'] } });
     assert.equal(cleanExplore({ 7: { s: [], l: [], z: { z3: {} } } })['7'], undefined);
-    const app = read('src/app.js');
+    const app = sorgente('src/app');
     for (const t of [
         'function startFlight(',
         'function flightTick(',
@@ -506,14 +507,14 @@ test('volo: diario delle regioni, pulsanti e testi', () => {
         'function pilotAction(',
         'function pilotHUD(',
         'function zoneStore(',
-        "U.button('fly'",
+        "ui.button('fly'",
         "'explore-fly', 'PILOT'",
         "B('fly-land', 'LAND'",
         "B('fly-orbit', 'ORBIT'",
         "if (L.phase === 'pilot') { flightTick(L, s); return; }",
         "c === 'l'",
         "c === 'v'",
-        'W.populateRegion()'
+        'world.populateRegion()'
     ])
         assert.ok(app.includes(t), t);
     const texts = [

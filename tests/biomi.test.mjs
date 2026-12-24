@@ -28,6 +28,7 @@ import { planetSurface } from '../src/worlds/surface.js';
 import { EDGE } from '../src/worlds/explorer.js';
 import { cleanExplore } from '../src/store.js';
 import { biomesMarkdown } from '../scripts/biomi.mjs';
+import { sorgente } from './aiuti/sorgenti.mjs';
 // Biomes of the zones of the landing sites (1.71.0): five to eight kinds of ground per planet, from its family
 // and its physics, on a Voronoi map of cells about 510 m apart, with their shapes, colours and rocks.
 const G = planetCards(),
@@ -258,6 +259,6 @@ test('biomi: docs/BIOMI.md generato dal codice e scritto nello stile del sito', 
     assert.equal(biomesMarkdown(), text, 'docs/BIOMI.md da rigenerare con node scripts/biomi.mjs');
     for (const r of STYLE) assert.ok(!r.test(text), String(r));
     for (const b of BIOMES) assert.ok(text.includes('| ' + b.name + ' |'), b.id);
-    const app = read('src/app.js');
+    const app = sorgente('src/app');
     assert.ok(app.includes('Nuovo bioma: ') && app.includes('Biomi attraversati: '));
 });

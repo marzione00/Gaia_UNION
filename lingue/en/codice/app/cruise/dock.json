@@ -1,0 +1,14 @@
+{
+ "Attracco al {0}: il {1} si mette di traverso in testa al molo e il tubo d’attracco lo aggancia.": "Docking at the {0}: the {1} turns side-on at the head of the berth and the docking tube latches on.",
+ "Attracco a {0}: il {1} si porta di fianco alla stazione e il tubo d’attracco lo aggancia.": "Docking at {0}: the {1} comes alongside the station and the docking tube latches on.",
+ "Autopilot verso il molo del {0}, poi l’attracco.": "Autopilot to the berth of the {0}, then docking.",
+ "Autopilot verso {0}, poi l’attracco.": "Autopilot to {0}, then docking.",
+ "Scegli una stazione o un porto come target, con TARGET o toccandone il segno: il Viator ci arriva e attracca.": "Choose a station or a port as the target, with TARGET or by touching its mark: the Viator flies there and docks.",
+ "Sgancio da {0}: il tubo rientra e il {1} si allontana di fianco.": "Undocking from {0}: the tube retracts and the {1} moves away sideways.",
+ "Attracco interrotto: la nave è tua.": "Docking aborted: the ship is yours.",
+ "Il {0} è libero: la nave è di nuovo tua.": "The {0} is free: the ship is yours again.",
+ "Attraccato al {0}: il porto entra nel registro degli attracchi del taccuino. SHUTTLE porta sul pianeta la nave {1}.": "Docked at the {0}: the port enters the docking log of the notebook. SHUTTLE takes the ship {1} to the planet.",
+ "Attraccato al {0}. SHUTTLE porta sul pianeta la nave {1}.": "Docked at the {0}. SHUTTLE takes the ship {1} to the planet.",
+ "Attraccato a {0}: la stazione entra nel registro degli attracchi del taccuino, {1} in tutto.": "Docked at {0}: the station enters the docking log of the notebook, {1} in all.",
+ "Attraccato a {0}.": "Docked at {0}."
+}

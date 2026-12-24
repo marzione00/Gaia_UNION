@@ -31,6 +31,7 @@ import { planetPhysics } from '../src/worlds/planet-physics.js';
 import { EDGE, METRE } from '../src/worlds/explorer.js';
 import { CORE } from '../src/worlds/field.js';
 import { cleanExplore } from '../src/store.js';
+import { sorgente } from './aiuti/sorgenti.mjs';
 const { allRares, raresMarkdown } = await import('../scripts/rari.mjs');
 const { world, measureSurface, buildCost } = await import('../scripts/prestazioni-mondi.mjs');
 // Rare natural places of the zone, compass and long-range scanner (1.74.0).
@@ -326,11 +327,11 @@ test('luoghi rari nel mondo: rilievo, modelli, terreno sgombro, scanner e scheda
     for (const x of s.rares) assert.ok(s.siteClear(x.x, x.z), x.name);
     for (let k = 0; k < 4; k++) w.zoneModels([c.x, c.y, c.z]);
     assert.equal(w.featureBuilt[j], 2);
-    assert.ok(R.meshes.has('zone-near-' + j));
+    assert.ok(renderer.meshes.has('zone-near-' + j));
     assert.deepEqual(w.nearest([c.x, c.y, c.z]), { type: 'rare', index: s.rares.indexOf(c) });
     const r = measureSurface(ctx, i, 'high', 'lontano', { frames: 10 });
     assert.ok(r.draws.max <= 120, JSON.stringify(r.draws));
-    const app = fs.readFileSync(new URL('../src/app.js', import.meta.url), 'utf8');
+    const app = sorgente('src/app');
     for (const t of [
         "type: 'rare', index: k",
         "'Luogo raro registrato: '",

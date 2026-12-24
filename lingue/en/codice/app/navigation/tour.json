@@ -1,0 +1,15 @@
+{
+ "Prima visita guidata, in tre passi. Scegli: ": "First guided visit, in three steps. Choose: ",
+ "Prima visita, {0}, passo {1} di 3. {2}. {3}": "First visit, {0}, step {1} of 3. {2}. {3}",
+ "Prima visita guidata": "First guided visit",
+ "Tre passi per conoscere GAIA. Chi sei?": "Three steps to get to know GAIA. Who are you?",
+ "La scelta resta nel diario di questo dispositivo; la visita si riapre dalle impostazioni o dal menu.": "The choice stays in the journal of this device; the visit can be reopened from the settings or the menu.",
+ "CHIUDI": "CLOSE",
+ "Passo {0} di {1} · {2}": "Step {0} of {1} · {2}",
+ "Prima visita · {0} · passo {1} di {2}": "First visit · {0} · step {1} of {2}",
+ "INDIETRO": "BACK",
+ "FINE": "DONE",
+ "AVANTI": "NEXT",
+ "mini": null,
+ "body": null
+}

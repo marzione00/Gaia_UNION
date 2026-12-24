@@ -14,6 +14,7 @@ import {
     DISCIPLINES
 } from '../scripts/varieta-moduli.mjs';
 import { readPaths, catalogueOf, DISCIPLINES as LIBRARY_DISCIPLINES } from '../src/moduli/biblioteca.js';
+import { sorgente } from './aiuti/sorgenti.mjs';
 // The testing of the programme of the teaching modules (2.0.0).
 const STYLE = [
     /—/,
@@ -107,9 +108,9 @@ test('percorsi tematici: sedici itinerari che coprono le quattro discipline', ()
         );
     }
     // The pages that name the paths say sixteen and name no single pair of disciplines.
-    const search = read('src/navigation/ricerca.js'),
-        app = read('src/app.js'),
-        visit = read('src/navigation/visita.js');
+    const search = sorgente('src/navigation/ricerca.js'),
+        app = sorgente('src/app'),
+        visit = sorgente('src/navigation/visita.js');
     assert.ok(search.includes('Sedici itinerari nelle quattro discipline'));
     assert.ok(app.includes('Itinerari fra pianeti diversi, nelle quattro discipline'));
     assert.ok(app.includes('itinerari nelle quattro discipline.'));

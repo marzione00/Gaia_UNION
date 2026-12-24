@@ -14,6 +14,7 @@ import {
     STEP
 } from '../src/worlds/ecosystem.js';
 import { whatHappens, CONCEPT_UNITS as SYSTEM_UNITS, GROUND_UNITS } from '../src/craft/succede.js';
+import { sorgente } from './aiuti/sorgenti.mjs';
 const CONCEPT_UNITS = { ...SYSTEM_UNITS, ...GROUND_UNITS };
 import { World } from '../src/scene/world.js';
 import { counter, BUDGET } from '../scripts/prestazioni.mjs';
@@ -152,7 +153,7 @@ test('ecosistema: mandrie al pascolo e in fuga, predatori a caccia, stormi allin
         assert.equal(k, g);
         assert.ok(Math.abs(a - 7 * k - (((h % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI))) < 1e-9);
     }
-    assert.ok(read('src/scene/shaders.js').includes('if(uInstanced==8){float k=floor(a/7.);'));
+    assert.ok(sorgente('src/scene/shaders.js').includes('if(uInstanced==8){float k=floor(a/7.);'));
 });
 
 test('scena: animali che si muovono, luce del giorno e della notte, abitanti a casa di notte, limiti di un fotogramma', () => {
@@ -279,9 +280,9 @@ test('pannello «Che cosa succede» a terra: numeri dal vivo e un concetto delle
     for (const k of ['sole', 'mandria', 'branco', 'stormo', 'deriva']) assert.ok(kinds.has(k), k);
     assert.equal(HUNT.sprint ?? SPEED.sprint, SPEED.sprint);
     assert.ok(SPEED.sprint > SPEED.flee && SPEED.sprint * HUNT.sprintTime > HUNT.sprintFrom);
-    const app = read('src/app.js');
+    const app = sorgente('src/app');
     assert.ok(
         app.includes('followPanel({ subject: ground }, tint, stopGround)') &&
-            app.includes("U.button('ground-sun', 'SOLE'")
+            app.includes("ui.button('ground-sun', 'SOLE'")
     );
 });

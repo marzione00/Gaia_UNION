@@ -10,6 +10,7 @@ import { LANDING_SITES } from '../src/worlds/landing-sites.js';
 import { planetSurface, surfaceScatter, EXTENT, GRID } from '../src/worlds/surface.js';
 import { HEADER } from '../scripts/landing-sites.mjs';
 import { World, HORIZON, GROUND_EAGER } from '../src/scene/world.js';
+import { sorgente } from './aiuti/sorgenti.mjs';
 // Terrain of the landing surfaces (1.62.0): the piece of the planet seen from orbit around its landing site;
 // since 1.70.0 streamed around the camera in six nested grids up to the horizon, with no crack where they meet.
 // Planets of every family whose search is quick: the whole file takes about a minute to recompute.
@@ -344,8 +345,8 @@ test("scena: terreno in streaming e mare lontano in GPU, camera fino all'orizzon
     w.drawPlanet(body, 0, [0, 0, 0], 1, [1, 0, 0], true);
     assert.equal(w.landingMark, null);
     assert.ok(!draws.some(d => d.id === 'lowSphere' && d.o.material === 17));
-    const shaders = read('src/scene/shaders.js'),
-        renderer = read('src/renderer.js');
+    const shaders = sorgente('src/scene/shaders.js'),
+        renderer = sorgente('src/renderer.js');
     assert.ok(
         shaders.includes('texel=mix(texture(uTexPrev,uv),texel,uTexFade)') &&
             renderer.includes("uniform1f(this.uniform(p,'uTexFade')")

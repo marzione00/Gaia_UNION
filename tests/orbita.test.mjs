@@ -22,6 +22,7 @@ import { planetCards } from '../src/worlds/genome.js';
 import { METRE } from '../src/worlds/explorer.js';
 import { rondineModel } from '../src/craft/rondine.js';
 import { landerMeshes } from '../src/worlds/lander.js';
+import { sorgente } from './aiuti/sorgenti.mjs';
 // From the orbit to the ground without a cut, and the flight by the gravity and the air of the planet (1.98.0).
 const STYLE = [
     /—/,
@@ -156,14 +157,14 @@ test('orbita: la discesa dallo spazio, il plasma e il punto del muso', () => {
     // The nose of the Rondine, at the bow, carried into the frame of the lander like the nozzles.
     const R = rondineModel(0),
         L = landerMeshes();
-    assert.ok(R.nose[2] > 15.7 && R.nose[0] === 0);
+    assert.ok(renderer.nose[2] > 15.7 && R.nose[0] === 0);
     assert.ok(L.nose[2] > L.nozzles[0][2] + 30 && L.nose[1] > 3, L.nose);
 });
 
 test('orbita: passaggi senza stacchi fra orbita e superficie, e testi', () => {
-    const app = read('src/app.js'),
-        r = read('src/renderer.js'),
-        w = read('src/scene/world.js');
+    const app = sorgente('src/app'),
+        r = sorgente('src/renderer.js'),
+        w = sorgente('src/scene/world.js');
     // The renderer keeps the image of the last frame and draws it over the next ones (mode 4 of the interface).
     assert.ok(
         r.includes('    snapshot() {') &&
@@ -173,11 +174,11 @@ test('orbita: passaggi senza stacchi fra orbita e superficie, e testi', () => {
     );
     for (const s of [
         'function crossfade(ms = DISSOLVE_MS)',
-        'if (S.orbitAsk) toOrbit(now);',
+        'if (state.orbitAsk) toOrbit(now);',
         'function flyFromOrbit() { descend(true); }',
         'FL.entry = { path: entryPath(',
         'if (FL.leaving) Object.assign(env, { ceiling: SPACE',
-        'R.drawSnapshot(',
+        'renderer.drawSnapshot(',
         'const ENTRY = Object.freeze({ seconds: 15, back: 5000, speed: 1100, end: 160, pitch: -.35 });'
     ])
         assert.ok(app.includes(s), s);

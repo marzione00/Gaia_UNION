@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { AUTHOR, LICENCE, CREDIT, LICENCE_ROW } from '../src/licenza.js';
+import { sorgente } from './aiuti/sorgenti.mjs';
 // Author and licence (1.61.1): the site, the metadata and the licence files say the same thing, and the line of
 // the bottom bar fits from a 320 px phone to a wide screen.
 const read = p => fs.readFileSync(new URL('../' + p, import.meta.url), 'utf8');
@@ -75,7 +76,7 @@ test('pagina: la riga della barra in basso entra in ogni larghezza e la voce «A
             LICENCE_ROW[1].includes('fini non commerciali')
     );
     for (const r of STYLE) assert.ok(!r.test(LICENCE_ROW[1]), LICENCE_ROW[1]);
-    const app = read('src/app.js');
+    const app = sorgente('src/app');
     for (const t of [
         "import { AUTHOR, LICENCE, CREDIT, LICENCE_ROW } from './licenza.js';",
         "id: 'credits'",
@@ -83,7 +84,7 @@ test('pagina: la riga della barra in basso entra in ogni larghezza e la voce «A
         'function sourceRows() { return [LICENCE_ROW,',
         "'source-licence', 'LEGGI LA LICENZA'",
         "window.open(LICENCE.url, '_blank', 'noopener,noreferrer')",
-        "S.scene === 'sources' ? sourcesText()"
+        "state.scene === 'sources' ? sourcesText()"
     ])
         assert.ok(app.includes(t), t);
     // The site ships the licence files.

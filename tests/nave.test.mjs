@@ -44,6 +44,7 @@ import { CORE } from '../src/worlds/field.js';
 import { planetPhysics } from '../src/worlds/planet-physics.js';
 import { transform } from '../src/renderer.js';
 import { cleanExplore } from '../src/store.js';
+import { sorgente } from './aiuti/sorgenti.mjs';
 const { world, buildCost } = await import('../scripts/prestazioni-mondi.mjs');
 // The ship of the explorer: free landing, descent and take-off (1.75.0).
 const STYLE = [
@@ -310,7 +311,7 @@ test('nave nel mondo: modelli, gambe sul terreno, ostacoli, camera dei voli e ap
         s = w.surface;
     assert.ok(s.pad && typeof s.siteClear === 'function');
     for (const id of ['lander-hull-0', 'lander-hull-1', 'lander-ramp', 'lander-plume', 'lander-flame', 'lander-pad'])
-        assert.ok(R.meshes.has(id), id);
+        assert.ok(renderer.meshes.has(id), id);
     const P = landingSpot(s, s.pad.x, s.pad.z, 1),
         st = {
             scene: 'surface',
@@ -353,7 +354,7 @@ test('nave nel mondo: modelli, gambe sul terreno, ostacoli, camera dei voli e ap
     };
     assert.deepEqual(frame(pose()), ['lander-hull-0', 'lander-legs', 'lander-pad', 'lander-ramp']);
     // Since 1.99.0 the key of the legs starts with the ship of the hangar.
-    assert.ok(R.meshes.has('lander-legs'));
+    assert.ok(renderer.meshes.has('lander-legs'));
     assert.equal(w.legKey, 'rondine:' + P.drop.map(v => v.toFixed(2)).join(','));
     // The legs stop the explorer; the end of the ramp stays free; the ship can be picked and has a label.
     const env = w.explorerEnv(),
@@ -372,7 +373,7 @@ test('nave nel mondo: modelli, gambe sul terreno, ostacoli, camera dei voli e ap
         'lander-plume',
         'lander-ramp'
     ]);
-    assert.ok(R.instanceSets.has('lander-dust'));
+    assert.ok(renderer.instanceSets.has('lander-dust'));
     // Since 1.96.0 the ramp of the Rondine lies inside the hull while the legs are folded and the hatch is shut.
     assert.deepEqual(frame(pose({ y: P.y + 200, height: 200, legs: 0, open: 0, thrust: 1.05, dust: 0 })), [
         'lander-flame',
@@ -397,7 +398,7 @@ test('nave nel mondo: modelli, gambe sul terreno, ostacoli, camera dei voli e ap
     assert.deepEqual(c.target, st.landerView.target);
     assert.equal(c.fov, 0.74);
     assert.ok(c.eye[1] >= s.heightAt(c.eye[0], c.eye[2]) + 2);
-    const app = read('src/app.js');
+    const app = sorgente('src/app');
     for (const t of [
         'function landerTick(',
         'function landerDone(',
@@ -409,7 +410,7 @@ test('nave nel mondo: modelli, gambe sul terreno, ostacoli, camera dei voli e ap
         'function landHere(',
         'function zoneMapUI(',
         'function flightHUD(',
-        "U.button('zone-map'",
+        "ui.button('zone-map'",
         "['explore-ship', ship === 'TAKE OFF' ? 'TAKE OFF' : 'SHIP'",
         "'LAND HERE'",
         "c === 'n'",

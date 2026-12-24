@@ -14,6 +14,7 @@ import {
     tame
 } from '../src/worlds/architecture.js';
 import { colonistSpec, colonistMesh, COLONIST_FIGURES, GEAR } from '../src/worlds/people.js';
+import { sorgente } from './aiuti/sorgenti.mjs';
 const read = p => readFileSync(new URL('../' + p, import.meta.url), 'utf8');
 const genomes = planetGenomes(),
     species = planetSpecies();
@@ -57,9 +58,9 @@ test('stile: nessun archetipo terrestre negli edifici delle colonie', () => {
         }
     }
     // The code of the architecture has no pitched roofs, chimneys or porches.
-    const code = read('src/worlds/architecture.js');
+    const code = sorgente('src/worlds/architecture.js');
     for (const word of ['falde', 'camino', 'chimney', 'porch', 'portico', 'obelisco', 'pitched'])
-        assert.ok(!code.toLowerCase().includes(word), word);
+        assert.ok(!code.testo.toLowerCase().includes(word), word);
 });
 
 test('stile: colori entro i limiti di saturazione, accenti limitati, polvere alla base', () => {
@@ -138,8 +139,8 @@ test('stile: proporzioni dei coloni e degli edifici', () => {
             assert.ok(sp.height >= 0.5 && sp.height <= 26, `${sp.type} ${sp.height}`);
             assert.ok(sp.radius >= 2 && sp.radius <= 12, `${sp.type} ${sp.radius}`);
         }
-    const code = read('src/worlds/architecture.js');
-    for (const m of code.matchAll(/hatch\(k, [^,]+, [^,]+, [^,]+, ([^,]+), ([^,]+), c\)/g)) {
+    const code = sorgente('src/worlds/architecture.js');
+    for (const m of code.testo.matchAll(/hatch\(k, [^,]+, [^,]+, [^,]+, ([^,]+), ([^,]+), c\)/g)) {
         const h = Number(m[2]);
         if (!Number.isNaN(h)) assert.ok(h >= 1.1 && h <= 1.4, m[0]);
     }

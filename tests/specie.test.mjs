@@ -7,6 +7,7 @@ import { bodyPlan, bodyMesh, LEVELS } from '../src/worlds/bodyplan.js';
 import { World, LIFE_NEAR, LIFE_FAR, LIFE_STEP, LIFE_SHARE, LIFE_NEAR_SHARE } from '../src/scene/world.js';
 import { counter, BUDGET } from '../scripts/prestazioni.mjs';
 import { cleanExplore } from '../src/store.js';
+import { sorgente } from './aiuti/sorgenti.mjs';
 const read = p => readFileSync(new URL('../' + p, import.meta.url), 'utf8');
 const genomes = planetGenomes(),
     species = planetSpecies(),
@@ -143,7 +144,7 @@ test('specie: piani corporei e due livelli di dettaglio', () => {
     assert.equal(LEVELS.length, 2);
     assert.throws(() => bodyPlan('drago', rng(1), card));
     // Walking animals swing their legs in the vertex shader.
-    assert.ok(read('src/scene/shaders.js').includes('if(uMotion.w>0.)vertex.x+=sin(w*9.'));
+    assert.ok(sorgente('src/scene/shaders.js').includes('if(uMotion.w>0.)vertex.x+=sin(w*9.'));
 });
 
 test('specie: individui in superficie, divisi per distanza, entro i limiti di un fotogramma', () => {

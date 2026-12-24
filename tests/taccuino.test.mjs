@@ -8,6 +8,7 @@ import { routeSystems, GUIDE } from '../src/navigation/atlas-model.js';
 import { PAGES } from '../src/navigation/ricerca.js';
 import { AREAS } from '../src/scene/systems.js';
 import { catalogueOf, readPaths } from '../src/moduli/biblioteca.js';
+import { sorgente } from './aiuti/sorgenti.mjs';
 
 const read = p => fs.readFileSync(new URL('../' + p, import.meta.url), 'utf8'),
     json = p => JSON.parse(read(p));
@@ -90,9 +91,9 @@ test('rotte: le rotte tematiche passano per i sistemi delle tappe, e la luce cor
 });
 
 test('rotte, luce e taccuino collegati nella mappa, nella pagina dei percorsi e nel diario', () => {
-    const app = read('src/app.js'),
-        ui = read('src/navigation/atlas-ui.js'),
-        scene = read('src/navigation/atlas-scene.js');
+    const app = sorgente('src/app'),
+        ui = sorgente('src/navigation/atlas-ui.js'),
+        scene = sorgente('src/navigation/atlas-scene.js');
     for (const s of [
         'function planetsState()',
         'const mapLight = () => areaLight(AREAS, planetsState())',
@@ -100,7 +101,7 @@ test('rotte, luce e taccuino collegati nella mappa, nella pagina dei percorsi e 
         'function notebookUI(x, by, ww, hh)',
         'function lifeGlyph(kind, cx, cy, c)',
         'function stamp(cx, cy, r, mark, c, done, share = 0)',
-        "U.button('journal-notebook', 'TACCUINO'",
+        "ui.button('journal-notebook', 'TACCUINO'",
         "dockButton('thematic-route-' + p.id, 'ROTTA', 'mappa'",
         "atlas?.showRoute('tema-' + p.id)",
         'thematicPaths:()=>library?.paths||null',
@@ -119,7 +120,7 @@ test('rotte, luce e taccuino collegati nella mappa, nella pagina dei percorsi e 
         'light:this.api.light?.()'
     ])
         assert.ok(ui.includes(s), s);
-    for (const s of ['path?.thematic?[1,.84,.46,1]', 'alongRoute(this.routeParts', 'R.frameStats.atlasLit=this.lit'])
+    for (const s of ['path?.thematic?[1,.84,.46,1]', 'alongRoute(this.routeParts', 'renderer.frameStats.atlasLit=this.lit'])
         assert.ok(scene.includes(s), s);
     assert.ok(PAGES.some(p => p[0] === 'taccuino' && p[4].to === 'notebook'));
     assert.ok(GUIDE[0].text.includes('alone') && GUIDE[4].text.includes('in oro'));

@@ -26,6 +26,7 @@ import { METRE } from '../src/worlds/explorer.js';
 import { cleanExplore } from '../src/store.js';
 import { vsMesh } from '../src/scene/shaders.js';
 import { weatherMarkdown, climateRow } from '../scripts/meteo.mjs';
+import { sorgente } from './aiuti/sorgenti.mjs';
 const { BUDGET, world, buildCost, measureSurface } = await import('../scripts/prestazioni-mondi.mjs');
 // Weather of the zones of the landing sites (1.79.0).
 const STYLE = [
@@ -251,11 +252,11 @@ test('meteo nel mondo e nell’app: luce, nebbia, particelle entro i limiti, dia
     assert.deepEqual(cleanExplore({ 4: { s: [], l: [], e: ['pioggia', 'neve', 'grandine', 3, 'pioggia'] } }), {
         4: { s: [], l: [], e: ['pioggia', 'neve'] }
     });
-    const app = read('src/app.js');
+    const app = sorgente('src/app');
     for (const t of [
         "'explore-weather', 'METEO'",
         "followGround('meteo')",
-        "S.groundFollow.k === 'meteo' ? W.weatherSubject()",
+        "state.groundFollow.k === 'meteo' ? world.weatherSubject()",
         'function weatherSeen(',
         'Meteo osservato: ',
         '`Meteo: ${text}. METEO ne spiega la fisica.`'

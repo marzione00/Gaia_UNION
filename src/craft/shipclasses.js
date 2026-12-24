@@ -499,7 +499,8 @@ export const SHIP_MODULES = {
     cabina: { role: 'navetta', build: cabina },
     bagagliaio: { role: 'navetta', build: bagagliaio },
     sensore: { role: 'navetta', build: sensore },
-    oblò: { role: 'navetta', build: oblo }
+    // Between brackets, so that the English edition translates the name here and in the lists of modules alike.
+    ['oblò']: { role: 'navetta', build: oblo }
 };
 /** Draw ship module `key` on socket s: +y turns onto the normal and the module length runs along the hull. */
 export function mountShip(k, d, key, s) {

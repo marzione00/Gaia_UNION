@@ -3,8 +3,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { polvere, luci, cielo, avanza, concludi, annulla } from '../src/avvio.js';
+import { sorgente } from './aiuti/sorgenti.mjs';
 const read = p => fs.readFileSync(new URL('../' + p, import.meta.url), 'utf8'),
-    app = read('src/app.js'),
+    app = sorgente('src/app'),
     html = read('index.html');
 
 test('Avvio: i bracci della galassia del caricamento seguono la stessa spirale della mappa', () => {
@@ -26,7 +27,7 @@ test('Avvio: i bracci della galassia del caricamento seguono la stessa spirale d
         assert.ok(s.length > 5000);
         assert.ok(Math.abs(s.reduce((a, b) => a + b, 0) / s.length) < 0.02);
     }
-    assert.ok(read('src/scene/data.js').includes('1.85'), 'la legge della mappa');
+    assert.ok(sorgente('src/scene/data.js').includes('1.85'), 'la legge della mappa');
     assert.deepEqual([...polvere(200)], [...polvere(200)]);
 });
 test('Avvio: ogni quarto dell’avanzamento accende un braccio', () => {

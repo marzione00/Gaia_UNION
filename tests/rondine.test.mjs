@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import { rondineModel, rondineExhaust, RONDINE_STYLE, LIVERY } from '../src/craft/rondine.js';
 import { SHIP_NAME, landerMeshes } from '../src/worlds/lander.js';
 import { METRE } from '../src/worlds/explorer.js';
+import { sorgente } from './aiuti/sorgenti.mjs';
 // The Rondine, the ship of the explorer modelled as a hard surface of flat facets (1.96.0).
 const read = p => fs.readFileSync(new URL('../' + p, import.meta.url), 'utf8');
 const valid = (m, name) => {
@@ -114,12 +115,12 @@ test('rondine: getti allungabili, ugelli della nave e riflessi dello smalto e de
     valid(M.exhaust, 'getto della nave');
     assert.ok(Math.abs(M.nozzles[0][0] + M.nozzles[1][0]) < 1e-9, 'ugelli simmetrici');
     // The shader reflects the sky on the paint (kind 5) and on the glass (kind 6), with a sharper highlight on the glass.
-    const sh = read('src/scene/shaders.js');
+    const sh = sorgente('src/scene/shaders.js');
     assert.ok(sh.includes('if(kind>4.5){vec3 r=reflect(-v,n);'));
     assert.ok(sh.includes('glass=kind>5.5?1.:0.'));
     assert.ok(sh.includes('mix(180.,900.,glass)'));
     // In flight the ramp stays inside the hull and the exhaust is stretched with the throttle.
-    const w = read('src/scene/world.js');
+    const w = sorgente('src/scene/world.js');
     assert.ok(w.includes('!P.flight&&(P.open>.01||P.legs>.5)'));
     assert.ok(w.includes('P.exhaust'));
 });

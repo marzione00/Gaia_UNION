@@ -22,6 +22,7 @@ import { chapterSections, zoneEntries, FILE } from '../scripts/ricerca.mjs';
 import { plainTitle } from '../src/book/reader.js';
 import { AREAS } from '../src/scene/systems.js';
 import { fresh, cleanState, cleanLast } from '../src/store.js';
+import { sorgente } from './aiuti/sorgenti.mjs';
 
 const read = p => fs.readFileSync(new URL('../' + p, import.meta.url), 'utf8'),
     json = p => JSON.parse(read(p));
@@ -151,30 +152,30 @@ test("riprendi: l'ultima attività resta nel diario e si ripulisce", () => {
 });
 
 test("ricerca: l'app apre la ricerca, riprende l'ultima attività e unisce i percorsi", () => {
-    const app = read('src/app.js'),
-        course = read('src/education/course-ui.js'),
-        lib = read('src/moduli/biblioteca-vista.js'),
-        vista = read('src/moduli/vista.js'),
-        css = read('src/book/reader.css'),
-        atlas = read('src/navigation/atlas-ui.js');
+    const app = sorgente('src/app'),
+        course = sorgente('src/education/course-ui.js'),
+        lib = sorgente('src/moduli/biblioteca-vista.js'),
+        vista = sorgente('src/moduli/vista.js'),
+        css = sorgente('src/book/reader.css'),
+        atlas = sorgente('src/navigation/atlas-ui.js');
     for (const s of [
         'new SiteSearch(',
         'function searchGo(g)',
         'function resumeLast()',
         'resumeButton(x + 8, sx - 8)',
-        "U.button('site-search'",
+        "ui.button('site-search'",
         'trackActivity();',
         'paths: pathsUI',
         "e.key === '/'",
         "e.key.toLowerCase() === 'k'",
         "['site-search','CERCA NEL SITO']",
-        "U.button('paths-kind-'",
+        "ui.button('paths-kind-'",
         'function openThematic(id)',
         'navNote(id)',
         'content/ricerca/indice.json'
     ])
         assert.ok(app.includes(s), s);
-    assert.ok(course.includes('drawPathsUI(U,state,top=104)') && course.includes("'Percorsi delle unità'"));
+    assert.ok(course.includes('drawPathsUI(ui,state,top=104)') && course.includes("'Percorsi delle unità'"));
     assert.ok(
         lib.includes("['percorsi', 'Percorsi tematici']") && lib.includes('onUnitPaths') && lib.includes('loadPaths()')
     );

@@ -19,6 +19,7 @@ import { CATALOG } from '../src/craft/catalog.js';
 import { EDGE, METRE } from '../src/worlds/explorer.js';
 import { ZONE_NEAR } from '../src/scene/world.js';
 import { cleanExplore } from '../src/store.js';
+import { sorgente } from './aiuti/sorgenti.mjs';
 const { allSites, sitesMarkdown } = await import('../scripts/siti.mjs');
 const { world, measureSurface, buildCost } = await import('../scripts/prestazioni-mondi.mjs');
 // Structures of the zone of a landing site (1.73.0): inhabited and abandoned structures, wrecks and ruins, each
@@ -255,7 +256,7 @@ test('siti: il mondo costruisce i modelli vicini, il più vicino prima, e lo sca
     const x = s.sites[0];
     for (let k = 0; k < 3; k++) w.zoneModels([x.x, x.y, x.z]);
     assert.equal(w.featureBuilt[0], 2);
-    assert.ok(R.meshes.has('zone-near-0'));
+    assert.ok(renderer.meshes.has('zone-near-0'));
     // Within ZONE_NEAR of the camera the detailed model is drawn; the light ones of each quarter are one mesh.
     w.eye = [x.x + ZONE_NEAR * 0.3, x.y + 12, x.z];
     w.zoneSplit();
@@ -291,7 +292,7 @@ test('siti: il mondo costruisce i modelli vicini, il più vicino prima, e lo sca
     assert.ok(zone.length > 100);
     for (const o of zone) if (!o.fly) assert.ok(!s.siteClear(o.x, o.z), 'individuo su un sito');
     // The app lists the sites with the places, registers them in the diary and announces them.
-    const app = fs.readFileSync(new URL('../src/app.js', import.meta.url), 'utf8');
+    const app = sorgente('src/app');
     for (const t of [
         "type: 'site', index: k",
         "'Sito registrato: '",

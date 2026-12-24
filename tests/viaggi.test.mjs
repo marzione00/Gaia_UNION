@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import { ambientFor, CUES, Sounds } from '../src/audio/suoni.js';
 import { voiceSystem, voiceOrbit, voiceHint, voiceModule } from '../src/navigation/voce.js';
 import { cleanState } from '../src/store.js';
+import { sorgente } from './aiuti/sorgenti.mjs';
 
 const read = p => fs.readFileSync(new URL('../' + p, import.meta.url), 'utf8');
 const FORBIDDEN = [
@@ -127,9 +128,9 @@ test('voce di bordo: frasi dai numeri, al singolare e al plurale, nella guida di
 });
 
 test("viaggi, voce e suoni collegati nell'app, nella scena e nelle preferenze", () => {
-    const app = read('src/app.js'),
-        world = read('src/scene/world.js'),
-        ui = read('src/ui/toolkit.js');
+    const app = sorgente('src/app'),
+        world = sorgente('src/scene/world.js'),
+        ui = sorgente('src/ui/toolkit.js');
     // Since 1.98.0 descend takes `fly`, for the flight from the orbit, and the passages dissolve (tests/orbita.test.mjs).
     for (const s of [
         'function descend(fly = false)',
@@ -140,12 +141,12 @@ test("viaggi, voce e suoni collegati nell'app, nella scena e nelle preferenze", 
         'function soundTick(now)',
         'function toggleSound()',
         '()=>descend()',
-        "U.button('toggle-voice'",
-        "U.button('toggle-sound'",
-        "U.onActivate = () => sounds.play('click')",
-        'else S.arrive = { t0: now, color: skyOf(A.planet) }',
+        "ui.button('toggle-voice'",
+        "ui.button('toggle-sound'",
+        "ui.onActivate = () => sounds.play('click')",
+        'else state.arrive = { t0: now, color: skyOf(A.planet) }',
         "sounds.play('register')",
-        'S.cinemaHold ??'
+        'state.cinemaHold ??'
     ])
         assert.ok(app.includes(s), s);
     assert.ok(world.includes('if(s.diveU>0){'));

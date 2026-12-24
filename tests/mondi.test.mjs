@@ -19,6 +19,7 @@ import { VILLAGE_TYPES } from '../src/worlds/buildings.js';
 import { CRAFT } from '../src/craft/registry.js';
 import { CONCEPT_UNITS, GROUND_UNITS } from '../src/craft/succede.js';
 import { resolveRoute } from '../src/routing.js';
+import { sorgente } from './aiuti/sorgenti.mjs';
 const root = new URL('../', import.meta.url),
     read = p => readFile(new URL(p, root), 'utf8');
 const index = JSON.parse(await read('content/worlds/modelli.json')),
@@ -73,14 +74,14 @@ test('mondi: 3430 modelli con identificatori unici e indirizzi del catalogo', as
     // In the order of the catalogue: by system, then by planet.
     for (let k = 1; k < list.length; k++)
         assert.ok(list[k - 1].system < list[k].system || list[k - 1].system === list[k].system);
-    const app = await read('src/app.js'),
-        scene = await read('src/scene/world.js');
+    const app = sorgente('src/app'),
+        scene = sorgente('src/scene/world.js');
     for (const t of [
         "json('content/worlds/modelli.json')",
         "'craft-family-'",
         "'explore-model', '3D'",
         'function entryModel(e)',
-        "U.button('craft-planet', 'SUL PIANETA'"
+        "ui.button('craft-planet', 'SUL PIANETA'"
     ])
         assert.ok(app.includes(t), t);
     assert.ok(scene.includes('drawWorldModel(s,e)') && scene.includes('releaseWorldModel()'));

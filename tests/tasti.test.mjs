@@ -13,9 +13,10 @@ import {
     keyName
 } from '../src/navigation/tasti.js';
 import { fresh, cleanState } from '../src/store.js';
+import { sorgente } from './aiuti/sorgenti.mjs';
 
 const read = p => fs.readFileSync(new URL('../' + p, import.meta.url), 'utf8');
-const app = read('src/app.js'),
+const app = sorgente('src/app'),
     glyphs = JSON.parse(read('assets/glyphs.json')).styles;
 const FORBIDDEN = [
     /—/,
@@ -62,10 +63,10 @@ test('gestore: i tasti della tabella sono quelli che il codice ascolta', () => {
         app.indexOf("editor.addEventListener('input'")
     );
     const branch = (from, to) => handler.slice(handler.indexOf(from), handler.indexOf(to));
-    const flight = branch('S.flight && !e.ctrlKey', 'S.cruise && !e.ctrlKey'),
-        cruise = branch('S.cruise && !e.ctrlKey', 'S.explore && S.avatar && !e.ctrlKey'),
+    const flight = branch('state.flight && !e.ctrlKey', 'state.cruise && !e.ctrlKey'),
+        cruise = branch('state.cruise && !e.ctrlKey', 'state.explore && state.avatar && !e.ctrlKey'),
         foot = branch(
-            'S.explore && S.avatar && !e.ctrlKey',
+            'state.explore && state.avatar && !e.ctrlKey',
             'pressButtonKey(e)) { e.preventDefault(); return; }\n        if (e.key ==='
         );
     for (const [place, part] of [
@@ -84,19 +85,16 @@ test('gestore: i tasti della tabella sono quelli che il codice ascolta', () => {
             if (!keys.includes('Esc') && !keys.includes('Spazio') && !keys.some(k => /^[←→↑↓+−]$/.test(k)))
                 assert.ok(id, `${place}: ${keys} senza pulsante`);
     // Space pauses the motion in the views of the map and says so.
-    assert.match(handler, /S\.paused = !S\.paused;\n\s+say\(S\.paused \? 'Moto in pausa: Spazio lo riprende\.'/);
+    assert.match(handler, /S\.paused = !state\.paused;\n\s+say\(state\.paused \? 'Moto in pausa: Spazio lo riprende\.'/);
     // Esc and Backspace stay with the cruiser before the climb of one level, which led to the galaxy.
     assert.ok(
-        handler.indexOf("(e.key === 'Escape' || e.key === 'Backspace') && S.scene === 'system' && S.cruise") <
-            handler.indexOf("e.key === 'Backspace' && !S.menu")
+        handler.indexOf("(e.key === 'Escape' || e.key === 'Backspace') && state.scene === 'system' && state.cruise") <
+            handler.indexOf("e.key === 'Backspace' && !state.menu")
     );
     // H opens the guide everywhere on the canvas, before the branches that keep the keys.
-    assert.ok(handler.indexOf("['h', 'H', '?'].includes(e.key)") < handler.indexOf('S.flight && !e.ctrlKey'));
-    assert.match(
-        app,
-        /U\.keys = !mobile && !S\.touch; const place = keyPlace\(S\); U\.keyOf = id => buttonKey\(place, id\);/
-    );
-    assert.match(app, /U\.button\('key-guide', 'TASTI'/);
+    assert.ok(handler.indexOf("['h', 'H', '?'].includes(e.key)") < handler.indexOf('state.flight && !e.ctrlKey'));
+    assert.ok(app.includes(/ui\.keys = !mobile && !state\.touch; const place = keyPlace\(state\); ui\.keyOf = id => buttonKey\(place, id\);/));
+    assert.ok(app.includes(/ui\.button\('key-guide', 'TASTI'/));
 });
 
 test('luogo e nomi dei tasti', () => {

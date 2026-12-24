@@ -21,6 +21,7 @@ import { planetSurface, planetGenomes } from '../src/worlds/surface.js';
 import { prepareZone } from '../src/worlds/lander.js';
 import { cleanExplore } from '../src/store.js';
 import { jetMeshes } from '../src/scene/world.js';
+import { sorgente } from './aiuti/sorgenti.mjs';
 const { world, buildCost } = await import('../scripts/prestazioni-mondi.mjs');
 // The jetpack and the quick travel between the places discovered (1.76.0).
 const STYLE = [
@@ -234,7 +235,7 @@ test('zaino e viaggio rapido nel mondo e nell’app', () => {
     buildCost(ctx, 7);
     const { R, w } = ctx,
         s = w.surface;
-    assert.ok(R.meshes.has('jet-flame') && R.meshes.has('jet-plume'));
+    assert.ok(renderer.meshes.has('jet-flame') && R.meshes.has('jet-plume'));
     assert.ok(w.jetAt[0] < -0.05 && w.jetAt[1] > 0.4 && w.jetAt[1] < 1, w.jetAt);
     const J = jetMeshes({
         v: new Float32Array([0, 0, 0, ...new Array(13).fill(0), -0.2, 0.7, 0, ...new Array(13).fill(0)])
@@ -283,11 +284,11 @@ test('zaino e viaggio rapido nel mondo e nell’app', () => {
     A.y = g0 + 15;
     const c = w.desiredCamera('surface', st);
     assert.ok(c.target[1] >= g0 + 14 + 1.1 - 1e-6 && c.target[1] <= g0 + 15 + 1.1, c.target[1] - g0);
-    const app = read('src/app.js');
+    const app = sorgente('src/app');
     for (const t of [
-        "boost: key(' ') || S.jumpHeld != null",
+        "boost: key(' ') || state.jumpHeld != null",
         "held.add(' ')",
-        'S.jumpHeld = e.pointerId',
+        'state.jumpHeld = e.pointerId',
         'function discover(',
         'discover(site.id)',
         'discover(rare.id)',
@@ -295,7 +296,7 @@ test('zaino e viaggio rapido nel mondo e nell’app', () => {
         'function chooseDest(',
         'function fadeUI(',
         'function padPick(',
-        "U.button('zone-travel', 'VIAGGIO RAPIDO'",
+        "ui.button('zone-travel', 'VIAGGIO RAPIDO'",
         'Luoghi scoperti',
         'con lo zaino a reazione è salito fino a',
         'pack: { ...packOf(g)'

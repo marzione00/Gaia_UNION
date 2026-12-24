@@ -18,6 +18,7 @@ import * as lander from '../src/worlds/lander.js';
 import { flightModel, RHO_EARTH, FLY } from '../src/worlds/flight.js';
 import { scanReach } from '../src/worlds/regioni.js';
 import { cleanState } from '../src/store.js';
+import { sorgente } from './aiuti/sorgenti.mjs';
 // The hangar of the explorer (1.99.0): three ships of flat facets, each with its way of flying.
 const STYLE = [
     /—/,
@@ -132,7 +133,7 @@ test('hangar: la nave scelta passa al lander, con gambe, rampa e nome propri', (
     assert.equal(cleanState({ schema: 1, preferences: { ship: 'albatro' } }).preferences.ship, 'albatro');
     assert.equal(cleanState({ schema: 1, preferences: { ship: 'rondine' } }).preferences.ship, undefined);
     assert.equal(cleanState({ schema: 1, preferences: { ship: 'x' } }).preferences.ship, undefined);
-    for (const s of SHIPS.slice(1)) assert.ok(read('src/store.js').includes(`'${s.key}'`), s.key);
+    for (const s of SHIPS.slice(1)) assert.ok(sorgente('src/store.js').includes(`'${s.key}'`), s.key);
 });
 
 test('hangar: ogni nave vola a modo suo', () => {
@@ -152,12 +153,12 @@ test('hangar: ogni nave vola a modo suo', () => {
 });
 
 test('hangar: pannello, anteprima e testi', () => {
-    const app = read('src/app.js'),
-        w = read('src/scene/world.js');
+    const app = sorgente('src/app'),
+        w = sorgente('src/scene/world.js');
     for (const s of [
         'function hangarPanel(m, mobile)',
         'function useShip(key)',
-        "U.button('hangar', mobile ? 'HANGAR' : 'HANGAR · ' + SHIP_NAME",
+        "ui.button('hangar', mobile ? 'HANGAR' : 'HANGAR · ' + SHIP_NAME",
         'setShip(store.data.preferences.ship);'
     ])
         assert.ok(app.includes(s), s);

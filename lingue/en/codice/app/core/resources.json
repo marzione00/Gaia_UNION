@@ -1,0 +1,11 @@
+{
+ "Texture mancante: ": "Missing texture: ",
+ "Le pagine della dispensa non si sono caricate. Riprova.": "The pages of the course book did not load. Try again.",
+ "File esportato: ": "File exported: ",
+ "Clipboard non disponibile": "Clipboard not available",
+ "Testo copiato.": "Text copied.",
+ "Testo copiato tramite editor locale.": "Text copied through the local editor.",
+ "GAIA_Testo.txt": "GAIA_Text.txt",
+ "text/plain;charset=utf-8": null,
+ "Copia non autorizzata dal browser: testo esportato in un file.": "The browser did not allow the copy: the text was exported to a file."
+}

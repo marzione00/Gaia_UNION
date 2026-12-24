@@ -27,6 +27,7 @@ import { regionsOf, globe, RADIUS } from '../src/worlds/globe.js';
 import { texelDirection } from '../src/worlds/orbit-texture.js';
 import { METRE } from '../src/worlds/explorer.js';
 import { cleanExplore } from '../src/store.js';
+import { sorgente } from './aiuti/sorgenti.mjs';
 // The regions of the planet seen from the ship (1.97.0): chart, scanner of the ship, record and quick travel.
 const STYLE = [
     /—/,
@@ -154,7 +155,7 @@ test('regioni: registro delle regioni sorvolate e degli atterraggi, viaggio rapi
     const rec = { s: [], l: [] };
     let S = regionsSeen(rec);
     assert.deepEqual([...S.over], ['base']);
-    assert.equal(S.landed.size, 0);
+    assert.equal(state.landed.size, 0);
     assert.equal(markRegion(rec, 'o', 'z20'), true);
     assert.equal(markRegion(rec, 'o', 'z20'), false);
     assert.equal(markRegion(rec, 'u', 'base'), true);
@@ -193,15 +194,15 @@ test('regioni: registro delle regioni sorvolate e degli atterraggi, viaggio rapi
 });
 
 test('regioni: comandi in volo, colonne dei luoghi e testi', () => {
-    const app = read('src/app.js'),
-        w = read('src/scene/world.js');
+    const app = sorgente('src/app'),
+        w = sorgente('src/scene/world.js');
     for (const s of [
         "B('fly-scan', 'SCANNER'",
         "B('fly-chart', 'MAP'",
         "if (c === 'f' && !e.repeat) { flightScan(); return; }",
         "if (c === 'm' && !e.repeat) { toggleChart(); return; }",
-        "U.button('chart-go', 'VIAGGIO RAPIDO'",
-        'if (S.flight) flightLabels(mobile);',
+        "ui.button('chart-go', 'VIAGGIO RAPIDO'",
+        'if (state.flight) flightLabels(mobile);',
         'chartUI(mobile);',
         'flightScan, toggleChart, regionTravel'
     ])

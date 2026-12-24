@@ -11,6 +11,7 @@ import {
     PULL_FULL,
     PULL_REST
 } from '../src/scene/levels.js';
+import { sorgente } from './aiuti/sorgenti.mjs';
 // Moving between the levels of the views (1.80.0): galaxy, system, planet, surface and exploration.
 const read = p => fs.readFileSync(new URL('../' + p, import.meta.url), 'utf8');
 
@@ -106,24 +107,24 @@ test('livelli: due dita avvicinano e allontanano la camera', () => {
 });
 
 test('livelli nell’app: pulsante ←, percorso cliccabile, tasti, rotella, dita e indietro del browser', () => {
-    const app = read('src/app.js');
+    const app = sorgente('src/app');
     for (const t of [
-        "U.button('level-up', label, x, y, bw, 30, backToParent, { small: true })",
+        "ui.button('level-up', label, x, y, bw, 30, backToParent, { small: true })",
         "'Torna ' + (/^[AaÀà]/.test(up.name) ? 'ad ' : 'a ') + up.name + ' (Esc)'",
         'function levelTrail(m, extra = [], system = true)',
         'title(levelTrail(m,[],false),system.name,',
         'title(levelTrail(m), m.title,',
         "title(levelTrail(m, [['SUPERFICIE', null]]), m.title,",
         "title(levelTrail(m, [['SUPERFICIE', stopExplore], ['ESPLORAZIONE', null]]), m.title,",
-        "e.key === 'Backspace' && !S.menu && !S.settings && !S.editing && (parentOf(S) || pageBack())",
-        "(S.scene === 'surface' && !S.explore && e.deltaY > 0)",
-        'changeZoom(pinchFactor(pinch.d, d))',
-        'const moved = navigation.move(S,p.scene,p); if (W) leaveView(moved, p);',
-        "if (z.go) { if (S.scene === 'galaxy') apriFrontiera({}); else backToParent(); Object.assign(S, { pull: 0, pullAt: performance.now(), pullHold: true }); }",
+        "e.key === 'Backspace' && !state.menu && !state.settings && !state.editing && (parentOf(state) || pageBack())",
+        "(state.scene === 'surface' && !state.explore && e.deltaY > 0)",
+        'changeZoom(pinchFactor(input.pinch.d, d))',
+        'const moved = navigation.move(state,p.scene,p); if (world) leaveView(moved, p);',
+        "if (z.go) { if (state.scene === 'galaxy') apriFrontiera({}); else backToParent(); Object.assign(state, { pull: 0, pullAt: performance.now(), pullHold: true }); }",
         "if (p.kind === 'stations') stopExplore();"
     ])
         assert.ok(app.includes(t), t);
     // One function closes what a change of view leaves behind, for the buttons and for the back of the browser.
-    assert.equal((app.match(/leaveView\(/g) || []).length, 3);
+    assert.equal((app.testo.match(/leaveView\(/g) || []).length, 3);
     assert.ok(!app.includes('areaTrail'));
 });

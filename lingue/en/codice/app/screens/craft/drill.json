@@ -1,0 +1,18 @@
+{
+ "Unità": "Unit",
+ "Apri l’unità ": "Open the unit ",
+ " · ESATTE {0} SU {1}": " · CORRECT {0} OF {1}",
+ "ESERCIZIO {0} DI {1}{2}": "EXERCISE {0} OF {1}{2}",
+ "Esatto.": "Correct.",
+ "La risposta corretta è ": "The correct answer is ",
+ "Risposta {0}: {1}": "Answer {0}: {1}",
+ "ABCD": null,
+ "Esatto: {0}.": "Correct: {0}.",
+ "Hai scelto {0}; la risposta corretta è {1}.": "You chose {0}; the correct answer is {1}.",
+ "Esercizio precedente": "Previous exercise",
+ "Scheda": "Card",
+ "Torna alla scheda del modello": "Back to the card of the model",
+ "Esercizio successivo": "Next exercise",
+ "mini": null,
+ "micro": null
+}

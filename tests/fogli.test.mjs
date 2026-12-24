@@ -8,9 +8,10 @@ import { scheda, contenuto, chiave, premessa } from '../src/quiz/scheda.js';
 import { sezioni, elenco, quota, fatto } from '../src/navigation/argomenti.js';
 import { conti, quadro } from '../src/navigation/studio.js';
 import { AREAS } from '../src/scene/layout.js';
+import { sorgente } from './aiuti/sorgenti.mjs';
 const json = f => JSON.parse(fs.readFileSync(new URL('../' + f, import.meta.url), 'utf8'));
 const modules = json('content/catalogue.json').modules,
-    app = fs.readFileSync(new URL('../src/app.js', import.meta.url), 'utf8');
+    app = sorgente('src/app');
 
 test('ogni unità ha la sua relazione composta, con gli stessi numeri e le stesse lettere greche del modello', () => {
     const cifre = '⁰¹²³⁴⁵⁶⁷⁸⁹',

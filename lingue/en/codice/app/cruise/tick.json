@@ -1,0 +1,12 @@
+{
+ "Autopilot disinserito: la nave è tua.": "Autopilot off: the ship is yours.",
+ "Il {0} è fermo vicino a {1}.{2}": "The {0} has stopped near {1}.{2}",
+ " ORBIT ti porta intorno al pianeta.": " ORBIT takes you around the planet.",
+ " DOCK lo porta di fianco alla stazione.": " DOCK brings it alongside the station.",
+ " DOCK lo porta al molo, davanti al porto.": " DOCK brings it to the berth, in front of the port.",
+ "Cruise in carica: {0} secondi.": "Cruise charging: {0} seconds.",
+ "Cruise: la nave corre e vira lenta; vicino a pianeti, stazioni e stella torna all’Impulse.": "Cruise: the ship runs fast and turns slowly; near planets, stations and the star it returns to Impulse.",
+ "Fuori dal Cruise vicino a {0}.": "Out of Cruise near {0}.",
+ "un corpo del sistema": "a body of the system",
+ "Troppo vicino a {0} per il Cruise: allontanati un poco.": "Too close to {0} for Cruise: move away a little."
+}

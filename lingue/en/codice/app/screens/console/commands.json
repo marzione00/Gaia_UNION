@@ -1,0 +1,15 @@
+{
+ "SIM": null,
+ "SEED": null,
+ "SCOPES": null,
+ "AMBITI": "SCOPES",
+ "AVANZATI": "ADVANCED",
+ "ADVANCED": null,
+ "Una banca della prova è irraggiungibile: controlla la rete e ripeti il comando.": "One bank of the test cannot be reached: check the network and repeat the command.",
+ "{0} banche della prova sono irraggiungibili: controlla la rete e ripeti il comando.": "{0} banks of the test cannot be reached: check the network and repeat the command.",
+ "Banca dei modelli non raggiungibile.": "Template bank cannot be reached.",
+ "RECUPERO": "RETRY",
+ "RECUPERA": "RECOVER",
+ "La mappa della prova sta a destra della console.": "The map of the test is at the right of the console.",
+ "Registro delle simulazioni irraggiungibile.": "The practice test register cannot be reached."
+}

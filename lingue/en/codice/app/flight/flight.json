@@ -1,0 +1,19 @@
+{
+ "motori di sostegno fino a {0} m/s con gravità {1} g.": "lift engines up to {0} m/s with gravity {1} g.",
+ "Senz’aria la nave vira con i soli propulsori di assetto, più lenta e senza inclinarsi; velocità massima {0} m/s, {1}": "Without air the ship turns with its attitude thrusters alone, more slowly and without banking; top speed {0} m/s, {1}",
+ "Aria di {0} kg/m³, {1} volte quella della Terra: velocità massima {2} m/s, {3} con l’afterburner; {4}": "Air of {0} kg/m³, {1} times that of the Earth: top speed {2} m/s, {3} with the afterburner; {4}",
+ "{0} ai tuoi comandi. {1}": "{0} at your command. {1}",
+ "{0} in volo sopra la base. {1}": "{0} flying above the base. {1}",
+ "Rientro a {0} m/s: l’aria davanti al muso si scalda e frena la nave fin sopra la base. Un comando qualsiasi la passa a te.": "Re-entry at {0} m/s: the air in front of the nose heats up and slows the ship until it is above the base. Any control hands it over to you.",
+ "Discesa senz’aria: la nave frena con i motori fin sopra la base. Un comando qualsiasi la passa a te.": "Airless descent: the ship brakes with its engines until it is above the base. Any control hands it over to you.",
+ "{0} ai tuoi comandi{1}. {2}": "{0} at your command{1}. {2}",
+ " sopra la base": " above the base",
+ "La nave sfiora il terreno: tira su il muso.": "The ship is skimming the ground: pull the nose up.",
+ "Preparo il terreno della regione successiva.": "Preparing the terrain of the next region.",
+ "Nuova regione sorvolata: {0}, {1} di {2}. La carta del pianeta (M) ne mostra i colori.": "New region overflown: {0}, {1} of {2}. The chart of the planet (M) shows its colours.",
+ "Preparo la zona di atterraggio sotto la nave.": "Preparing the landing zone below the ship.",
+ "Nessun punto adatto entro 400 m: acqua, pendii troppo ripidi o costruzioni. Vola oltre e riprova.": "No suitable spot within 400 m: water, slopes too steep or buildings. Fly on and try again.",
+ "Atterraggio a {0}{1}: la nave frena da {2} m di quota.": "Landing {0} away{1}: the ship brakes from an altitude of {2} m.",
+ "La nave sale verso l’orbita con l’afterburner.": "The ship climbs towards orbit with the afterburner.",
+ "Il {0} ti aspetta al {1}: RETURN TO {2} riporta la nave nella sua baia.": "The {0} is waiting for you at {1}: RETURN TO {2} takes the ship back to its bay."
+}

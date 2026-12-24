@@ -7,6 +7,7 @@ import { CraftFactory, make, buffers } from '../src/craft/factory.js';
 import { chooseLevels, BUDGET, NEAR, LOW_SHARE } from '../src/craft/detail.js';
 import { shipMatrix } from '../src/craft/traffic.js';
 import { frameSummary, FrameMeter, diagnosticLines } from '../src/ui/diagnostics.js';
+import { sorgente } from './aiuti/sorgenti.mjs';
 // Engine of 1.41: levels of detail, packed models, the build factory and its worker, instanced ships, diagnostics.
 test('livello semplificato: stessa ricetta, stesse parti e luci, meno di un terzo dei triangoli sul catalogo', () => {
     let full = 0,
@@ -136,12 +137,12 @@ test('worker: costruisce il modello e trasferisce i buffer', async () => {
     delete globalThis.self;
 });
 test('istanze delle navi: la base costruita nello shader coincide con la matrice della nave', () => {
-    const vs = fs.readFileSync(new URL('../src/scene/shaders.js', import.meta.url), 'utf8');
-    assert.match(vs, /uInstanced==5\)\{vec3 f=normalize\(aInstC\.xyz\),x=cross\(vec3\(0,1,0\),f\);/);
-    assert.match(vs, /vec3 y=cross\(f,x\);vertex=\(x\*vertex\.x\+y\*vertex\.y\+f\*vertex\.z\)\*s\+base;/);
-    assert.match(vs, /l=dot\(uLight,uLight\)>0\.\?normalize\(uLight\):normalize\(-vWorld\)/);
-    assert.match(vs, /else if\(uInstanced==6\)\{vertex=vertex\*s\+base;color=aInstC;\}/);
-    assert.match(vs, /uMaterial==17\)\{float f=dot\(n,v\);if\(f<0\.\)discard;outColor=vec4\(c,/);
+    const vs = sorgente('src/scene/shaders.js');
+    assert.ok(vs.includes(/uInstanced==5\)\{vec3 f=normalize\(aInstC\.xyz\),x=cross\(vec3\(0,1,0\),f\);/));
+    assert.ok(vs.includes(/vec3 y=cross\(f,x\);vertex=\(x\*vertex\.x\+y\*vertex\.y\+f\*vertex\.z\)\*s\+base;/));
+    assert.ok(vs.includes(/l=dot\(uLight,uLight\)>0\.\?normalize\(uLight\):normalize\(-vWorld\)/));
+    assert.ok(vs.includes(/else if\(uInstanced==6\)\{vertex=vertex\*s\+base;color=aInstC;\}/));
+    assert.ok(vs.includes(/uMaterial==17\)\{float f=dot\(n,v\);if\(f<0\.\)discard;outColor=vec4\(c,/));
     const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]],
         unit = v => {
             const l = Math.hypot(...v);

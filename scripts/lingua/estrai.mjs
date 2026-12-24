@@ -64,7 +64,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
         parole = 0;
     for (const f of file.length ? file : sorgenti()) {
         const d = dizionario(f),
-            m = [...testiDi(f)].filter(([t]) => tutti || !(t in d));
+            m = [...testiDi(f)].filter(([t]) => tutti || !(t in d || '!' + t in d));
         if (file.length) {
             console.log('## ' + f);
             m.forEach(([t], i) => console.log(`${i + 1}\t${JSON.stringify(t).slice(1, -1).replace(/\\"/g, '"')}`));

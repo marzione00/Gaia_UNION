@@ -18,6 +18,7 @@ import {
 } from '../src/moduli/moduli.js';
 import { moduleKey, splitKey } from '../src/moduli/vista.js';
 import { allModules, moduleIndex, modulesDoc } from '../scripts/moduli.mjs';
+import { sorgente } from './aiuti/sorgenti.mjs';
 
 const read = p => readFileSync(new URL('../' + p, import.meta.url), 'utf8');
 // The four pilot planets of 1.82.0 and the planets added after them: every folder of content/moduli.
@@ -236,14 +237,14 @@ test('moduli: calcoli, numeri e segnaposti', () => {
 });
 
 test("moduli: la vista dell'app usa l'indice e i suoi pulsanti", () => {
-    const app = read('src/app.js'),
-        view = read('src/moduli/vista.js'),
-        css = read('src/book/reader.css'),
-        store = read('src/store.js');
-    assert.match(app, /import \{ ModuleView, moduleKey, splitKey \} from '\.\/moduli\/vista\.js'/);
+    const app = sorgente('src/app'),
+        view = sorgente('src/moduli/vista.js'),
+        css = sorgente('src/book/reader.css'),
+        store = sorgente('src/store.js');
+    assert.ok(app.includes(/import \{ ModuleView, moduleKey, splitKey \} from '\.\/moduli\/vista\.js'/));
     for (const s of [
-        "U.button('modules'",
-        "U.button('explore-module'",
+        "ui.button('modules'",
+        "ui.button('explore-module'",
         "['explore-modules', 'MODULI'",
         'moduleShelf?.close()',
         'new ModuleView('

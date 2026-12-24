@@ -27,6 +27,7 @@ import { whatHappens, CONCEPT_UNITS } from '../src/craft/succede.js';
 import { cleanExplore } from '../src/store.js';
 import { planetGenomes } from '../src/worlds/surface.js';
 import { World, STATION_CLEAR } from '../src/scene/world.js';
+import { sorgente } from './aiuti/sorgenti.mjs';
 const root = new URL('../', import.meta.url),
     read = p => readFile(new URL(p, root), 'utf8'),
     biomes = JSON.parse(await read('assets/scenes/manifest.json')).biomes;
@@ -384,14 +385,14 @@ test('esploratore: diario, «Che cosa succede» sul salto e comandi', async () =
         else assert.ok(x.concept.text.includes((1 / g).toFixed(2).replace('.', ',') + ' volte'));
         assert.ok(!/—/.test(x.concept.text) && !/\bnon\b[^.;:\n]{0,80}\bma\b/.test(x.concept.text));
     }
-    const app = await read('src/app.js'),
-        world = await read('src/scene/world.js'),
-        shader = await read('src/scene/shaders.js');
+    const app = sorgente('src/app'),
+        world = sorgente('src/scene/world.js'),
+        shader = sorgente('src/scene/shaders.js');
     for (const t of [
         'held.add(c)',
         "window.addEventListener('keyup'",
         'const z = stickZone();',
-        "U.button('explore-jump', 'SALTA'",
+        "ui.button('explore-jump', 'SALTA'",
         "'explore-rover'",
         "'explore-scan', 'SCANNER'",
         "followGround('salto')",

@@ -1,0 +1,18 @@
+{
+ "si legge il modulo": "you can read the module",
+ "si leggono i moduli": "you can read the modules",
+ "Viaggio rapido verso {0}, il luogo del modulo «{1}».": "Fast travel to {0}, the place of the module “{1}”.",
+ "Viaggio rapido verso {0}: la scheda ne descrive la forma e il modo di vivere.": "Fast travel to {0}: the card describes its form and way of life.",
+ "Viaggio rapido verso {0}.": "Fast travel to {0}.",
+ "{0}, {1}. Lo scanner ne registra la storia nel diario.": "{0}, {1}. The scanner records its history in the journal.",
+ "Luogo raro: {0}, {1}. Lo scanner ne registra la descrizione nel diario.": "Rare place: {0}, {1}. The scanner records its description in the journal.",
+ "Luogo minore: {0}, {1}. Lo scanner ne registra la descrizione nel diario.": "Minor place: {0}, {1}. The scanner records its description in the journal.",
+ "Alla base {0} {1}: {2} da MODULI.": "At the base {0} {1}: {2} from MODULES.",
+ "Qui {0} {1}: apri MODULO nella scheda.": "Here {0} {1}: open MODULE in the card.",
+ "La meta è oltre il confine della zona di atterraggio.": "The destination lies beyond the edge of the landing zone.",
+ "Il passaggio è chiuso: aggira l’ostacolo.": "The way is blocked: go around the obstacle.",
+ "Confine della regione: per andare oltre torna alla nave e vola.": "Edge of the region: to go further return to the ship and fly.",
+ "Confine della regione della base, a {0} dalla base: torna indietro o usa BASE.": "Edge of the region of the base, {0} from the base: turn back or use BASE.",
+ "aprilo": "open it",
+ "aprili": "open them"
+}

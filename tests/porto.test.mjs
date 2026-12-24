@@ -46,6 +46,7 @@ import {
 import { SERVICE_KINDS } from '../src/craft/servizio.js';
 import { cleanState, fresh } from '../src/store.js';
 import { milestones } from '../src/navigation/taccuino.js';
+import { sorgente } from './aiuti/sorgenti.mjs';
 // The polar ports of the planets, the dock of the cruiser at their pier and the shuttle (1.102.0).
 const STYLE = [
     /—/,
@@ -352,23 +353,23 @@ test('porto: registro dei porti nel diario, traguardi, comandi e testi', () => {
     assert.deepEqual(fresh().porti, []);
     assert.deepEqual(cleanState({ schema: 1, porti: [3, 3, 124, 125, -1, 2.5, '7'] }).porti, [3, 124]);
     assert.ok(milestones({ docks: 10 }).find(m => m.id === 'stazioni').done);
-    const app = read('src/app.js'),
-        world = read('src/scene/world.js');
+    const app = sorgente('src/app'),
+        world = sorgente('src/scene/world.js');
     for (const f of ['launchShuttle', 'returnToCruiser', 'nextShuttle'])
-        assert.match(app, new RegExp(`\\b${f}\\b[,\\s}]`), f);
+        assert.ok(app.includes(new RegExp(`\\b${f}\\b[,\\s}]`)), f);
     for (const id of ['dock-shuttle', 'dock-ship', 'dock-info', 'port-close', 'mothership'])
         assert.ok(app.includes(`'${id}'`), id);
-    assert.match(app, /c === 'n'/);
+    assert.ok(app.includes(/c === 'n'/));
     assert.ok(app.includes("t.kind === 'porto' ? 'porto:' + t.port"));
-    assert.match(world, /drawPorts\(s,system\)/);
-    assert.match(world, /kind:'porto'/);
+    assert.ok(world.includes(/drawPorts\(s,system\)/));
+    assert.ok(world.includes(/kind:'porto'/));
     const part =
         app.slice(app.indexOf('function launchShuttle'), app.indexOf('/** The view of the cruiser: marks')) +
         app.slice(app.indexOf('function portDockUI'), app.indexOf('/** The hangar (1.99.0'));
     assert.ok(part.length > 4000);
     for (const r of STYLE) {
         assert.ok(!r.test(part), String(r));
-        assert.ok(!r.test(read('src/scene/porto.js')), String(r));
-        assert.ok(!r.test(read('src/craft/porto.js')), String(r));
+        assert.ok(!sorgente('src/scene/porto.js').includes(r), String(r));
+        assert.ok(!sorgente('src/craft/porto.js').includes(r), String(r));
     }
 });

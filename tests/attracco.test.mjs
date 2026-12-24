@@ -23,6 +23,7 @@ import { aironeModel, dockTubeModel } from '../src/craft/airone.js';
 import { cleanState, fresh } from '../src/store.js';
 import { milestones } from '../src/navigation/taccuino.js';
 import { CRAFT } from '../src/craft/registry.js';
+import { sorgente } from './aiuti/sorgenti.mjs';
 // Docking of the cruiser at the stations of the systems (1.101.0).
 const STYLE = [
     /—/,
@@ -229,19 +230,19 @@ test('attracco: il tubo d’attracco, il registro nel diario e i traguardi', () 
 });
 
 test('attracco: comandi, pannelli e testi nell’applicazione', () => {
-    const app = read('src/app.js'),
-        world = read('src/scene/world.js');
-    for (const f of ['attracca', 'leaveDock']) assert.match(app, new RegExp(`\\b${f}\\b[,\\s}]`), f);
+    const app = sorgente('src/app'),
+        world = sorgente('src/scene/world.js');
+    for (const f of ['attracca', 'leaveDock']) assert.ok(app.includes(new RegExp(`\\b${f}\\b[,\\s}]`)), f);
     for (const id of ['cruise-dock', 'dock-leave', 'dock-info', 'dock-drill', 'dock-catalog'])
         assert.ok(app.includes(`'${id}'`), id);
-    assert.match(app, /c === 'p'/);
-    assert.match(app, /Registro degli attracchi/);
-    assert.match(world, /dockSite\(s,system,k\)/);
-    assert.match(world, /'dock-tube'/);
+    assert.ok(app.includes(/c === 'p'/));
+    assert.ok(app.includes(/Registro degli attracchi/));
+    assert.ok(world.includes(/dockSite\(s,system,k\)/));
+    assert.ok(world.includes(/'dock-tube'/));
     const part = app.slice(app.indexOf('const dockSite'), app.indexOf('function toggleHangar'));
     assert.ok(part.length > 4000);
     for (const r of STYLE) {
         assert.ok(!r.test(part), String(r));
-        assert.ok(!r.test(read('src/scene/cruise.js')), String(r));
+        assert.ok(!sorgente('src/scene/cruise.js').includes(r), String(r));
     }
 });

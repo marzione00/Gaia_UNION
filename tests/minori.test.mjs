@@ -23,6 +23,7 @@ import { EDGE, METRE } from '../src/worlds/explorer.js';
 import { FIND_MARK, FIND_TINT, SITE_REACH } from '../src/scene/world.js';
 import { cleanExplore } from '../src/store.js';
 import { findsRow } from '../scripts/minori.mjs';
+import { sorgente } from './aiuti/sorgenti.mjs';
 const { world, buildCost } = await import('../scripts/prestazioni-mondi.mjs');
 // Minor places in the empty parts of the zones (1.78.0).
 const STYLE = [
@@ -292,7 +293,7 @@ test('luoghi minori nel mondo: modelli, scelta, scanner, bussola, mappa e diario
     let k = 0;
     for (; k < 400 && w.featureBuilt[j] < 2; k++) w.zoneModels([f.x, f.y, f.z]);
     assert.equal(w.featureBuilt[j], 2);
-    assert.ok(R.meshes.has('zone-near-' + j));
+    assert.ok(renderer.meshes.has('zone-near-' + j));
     w.features.forEach((F, q) => {
         if (F.type !== 'find' && Math.hypot(F.o.x - f.x, F.o.z - f.z) < SITE_REACH)
             assert.ok(w.featureBuilt[q] >= 1, F.o.name);
@@ -313,7 +314,7 @@ test('luoghi minori nel mondo: modelli, scelta, scanner, bussola, mappa e diario
         cleanExplore({ 3: { s: [], l: [], f: ['f0', 'f39', 'f40', 'f7', 'x', 'f07'], k: ['f12', 'n2', 'f40', 'r3'] } }),
         { 3: { s: [], l: [], f: ['f0', 'f39', 'f7'], k: ['f12', 'n2', 'r3'] } }
     );
-    const app = read('src/app.js');
+    const app = sorgente('src/app');
     for (const t of [
         "type: 'find', index: k",
         "'Luogo minore registrato: '",

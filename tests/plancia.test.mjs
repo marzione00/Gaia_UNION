@@ -5,10 +5,11 @@ import fs from 'node:fs';
 import { PROFILES, TOURS, tourTarget } from '../src/navigation/visita.js';
 import { PAGES } from '../src/navigation/ricerca.js';
 import { fresh, cleanState } from '../src/store.js';
+import { sorgente } from './aiuti/sorgenti.mjs';
 
 const read = p => fs.readFileSync(new URL('../' + p, import.meta.url), 'utf8');
-const app = read('src/app.js'),
-    atlas = read('src/navigation/atlas-ui.js');
+const app = sorgente('src/app'),
+    atlas = sorgente('src/navigation/atlas-ui.js');
 const FORBIDDEN = [
     /—/,
     /\bnon (solo|soltanto)\b/i,
@@ -31,8 +32,8 @@ test('visita: tre passi per ciascuno dei tre profili, con testi nella guida di s
             for (const id of [tourTarget(s, false), tourTarget(s, true)])
                 assert.ok(
                     id === 'menu' || id === 'site-search'
-                        ? app.includes(`U.button('${id}'`)
-                        : id.startsWith('nav-') && app.includes("U.button('nav-' + id"),
+                        ? app.includes(`ui.button('${id}'`)
+                        : id.startsWith('nav-') && app.includes("ui.button('nav-' + id"),
                     id
                 );
         }
@@ -66,11 +67,11 @@ test("plancia: schede, strumenti con icone per gruppo e visita collegati nell'ap
         'function openTour(profile = null)',
         'function endTour()',
         'function tourUI()',
-        'if (S.tour) tourUI();',
-        "U.button('open-tour', 'VISITA GUIDATA'",
+        'if (state.tour) tourUI();',
+        "ui.button('open-tour', 'VISITA GUIDATA'",
         "['tour','VISITA GUIDATA']",
         'startTour:p=>openTour(p)',
-        'S.tour ? tourText() :',
+        'state.tour ? tourText() :',
         'const under = !mobile && w < 1000'
     ])
         assert.ok(app.includes(s), s);
@@ -93,6 +94,6 @@ test("plancia: schede, strumenti con icone per gruppo e visita collegati nell'ap
         !app.includes("'W A S D per camminare, Maiuscolo per correre, spazio per saltare e, tenuto, per lo zaino;")
     );
     assert.ok(
-        read('src/navigation/ingresso.js').includes("'welcome-tour-' + k") && atlas.includes('this.api.tourDone?.()')
+        sorgente('src/navigation/ingresso.js').includes("'welcome-tour-' + k") && atlas.includes('this.api.tourDone?.()')
     );
 });

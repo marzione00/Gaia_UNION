@@ -4,6 +4,7 @@ import { readFile, access, readdir } from 'node:fs/promises';
 import { parseChapter, inline, escapeHtml, BLOCK_TYPES } from '../src/book/markdown.js';
 import { renderFigure } from '../src/book/figures.js';
 import { resolveRoute } from '../src/routing.js';
+import { sorgente } from './aiuti/sorgenti.mjs';
 const root = new URL('../', import.meta.url),
     read = p => readFile(new URL(p, root), 'utf8');
 const catalogue = JSON.parse(await read('content/catalogue.json')),
@@ -313,7 +314,7 @@ test('indirizzo del modulo aperto e pulsante della missione nel capitolo', async
         'physics-21/m06'
     );
     assert.equal(resolveRoute('#/moduli?unit=physics-21&modulo=../x', catalogue.modules, []).modulo, null);
-    const reader = await read('src/book/reader.js'),
-        app = await read('src/app.js');
+    const reader = sorgente('src/book/reader.js'),
+        app = sorgente('src/app');
     assert.ok(reader.includes('data-azione="missione"') && app.includes('onMission: unit =>'));
 });

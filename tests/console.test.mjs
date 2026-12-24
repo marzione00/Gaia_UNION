@@ -6,9 +6,10 @@ import { resolveRoute } from '../src/routing.js';
 import { fresh, cleanState, cleanRun, cleanResult } from '../src/store.js';
 import { KEYS, KEY_PLACES, keyPlace } from '../src/navigation/tasti.js';
 import { newTerminal, execute, snapshot } from '../src/quiz/terminale.js';
+import { sorgente } from './aiuti/sorgenti.mjs';
 
 const read = p => fs.readFileSync(new URL('../' + p, import.meta.url), 'utf8');
-const app = read('src/app.js');
+const app = sorgente('src/app');
 const modules = [{ id: 'math-c08', source: null, curriculum: false }];
 const banks = fs
     .readdirSync('content/quiz-modelli')
@@ -16,12 +17,12 @@ const banks = fs
     .map(f => JSON.parse(fs.readFileSync('content/quiz-modelli/' + f, 'utf8')));
 
 test('console: la scena è registrata e raggiungibile', () => {
-    assert.match(app, /terminale: 'TERMINALE'/, 'manca il nome della scena');
-    assert.match(app, /terminale: terminaleUI/, 'la scena non è nell’elenco delle schermate');
+    assert.ok(app.includes(/terminale: 'TERMINALE'/), 'manca il nome della scena');
+    assert.ok(app.includes(/terminale: terminaleUI/), 'la scena non è nell’elenco delle schermate');
     // 2.2.0: la console ha una voce sua nella barra del sito, quindi un gruppo suo e una riga sotto il nome.
-    assert.match(app, /\['terminale', 'SIMULAZIONI'\]/, 'la console non sta nella barra del sito');
-    assert.match(app, /terminale: \['terminale'\]/, 'la scena non ha il suo gruppo nel menù');
-    assert.match(app, /terminale: 'mettiti alla prova'/, 'manca la riga sotto la voce del menù');
+    assert.ok(app.includes(/\['terminale', 'SIMULAZIONI'\]/), 'la console non sta nella barra del sito');
+    assert.ok(app.includes(/terminale: \['terminale'\]/), 'la scena non ha il suo gruppo nel menù');
+    assert.ok(app.includes(/terminale: 'mettiti alla prova'/), 'manca la riga sotto la voce del menù');
     for (const id of ['open-terminal', 'brief-sim', 'term-focus'])
         assert.ok(app.includes(`'${id}'`), `manca il pulsante ${id}`);
     assert.equal(resolveRoute('#/terminale', modules, ['math-c08']).scene, 'terminale');
@@ -39,7 +40,7 @@ test('console: ha i suoi tasti nella guida', () => {
 test('console: l’indirizzo porta con sé ambito, seme e numero di quesiti', () => {
     const r = resolveRoute('#/terminale?ambito=math-c04&seme=1234&quesiti=30', modules, ['math-c08']);
     assert.deepEqual([r.ambito, r.seme, r.quesiti], ['math-c04', 1234, 30]);
-    assert.match(app, /q\.set\('ambito'/, 'l’indirizzo non riceve l’ambito della prova in corso');
+    assert.ok(app.includes(/q\.set\('ambito'/), 'l’indirizzo non riceve l’ambito della prova in corso');
     // Una prova aperta da un indirizzo deve ripetersi uguale: SEED con seme, ambito e numero.
     const a = newTerminal(),
         b = newTerminal();
@@ -116,7 +117,7 @@ test('console: la scelta sugli avanzati viaggia nell’indirizzo e nel diario', 
     const r = resolveRoute('#/terminale?ambito=Matematica&seme=77&quesiti=20&avanzati=1', modules, ['math-c08']);
     assert.equal(r.avanzati, true);
     assert.equal(resolveRoute('#/terminale?ambito=Matematica&seme=77', modules, ['math-c08']).avanzati, false);
-    assert.match(app, /q\.set\('avanzati', '1'\)/, 'l’indirizzo non porta la scelta');
+    assert.ok(app.includes(/q\.set\('avanzati', '1'\)/), 'l’indirizzo non porta la scelta');
     const t = newTerminal();
     t.avanzati = true;
     execute(t, 'SIM Matematica 8', { banks, now: 1000 });

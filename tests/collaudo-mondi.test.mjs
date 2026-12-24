@@ -7,6 +7,7 @@ import { GROUND_EAGER, GROUND_MS } from '../src/scene/world.js';
 import { adaptStep, startGraphics, ORDER, NAMES, WINDOW, SLOW, SKIP, SETTLE, FAST, RISE } from '../src/ui/adaptive.js';
 import { cleanState, fresh } from '../src/store.js';
 import { varietyOf, varietyRow, similarity, GRID, NEAR } from '../scripts/varieta.mjs';
+import { sorgente } from './aiuti/sorgenti.mjs';
 const { world, buildCost, measureSurface } = await import('../scripts/prestazioni-mondi.mjs');
 // Phones and the testing of the series «Mondi aperti» (1.77.0).
 const STYLE = [
@@ -81,14 +82,14 @@ test('terreno nel mondo: la superficie si apre con tre griglie e completa le alt
         { R, w } = ctx;
     assert.ok(b.fillFrames >= 3 && b.fillMs > 0, JSON.stringify(b));
     assert.equal(w.ground.pending.size, 0);
-    for (let k = 0; k < LEVELS; k++) assert.ok(R.meshes.has('planet-ground-' + k), k);
+    for (let k = 0; k < LEVELS; k++) assert.ok(renderer.meshes.has('planet-ground-' + k), k);
     const r = measureSurface(ctx, 7, 'high', 'stazioni', { frames: 5 });
     assert.ok(r.draws.max <= 120);
     // A new planet drops the outer grids of the old one until its own are ready.
     w.planetCache?.delete(8);
     w.uploadedPlanet = null;
     w.activatePlanet(8);
-    for (let k = 0; k < LEVELS; k++) assert.equal(R.meshes.has('planet-ground-' + k), k < GROUND_EAGER, k);
+    for (let k = 0; k < LEVELS; k++) assert.equal(renderer.meshes.has('planet-ground-' + k), k < GROUND_EAGER, k);
     const s = {
         scene: 'surface',
         selected: 8,
@@ -106,7 +107,7 @@ test('terreno nel mondo: la superficie si apre con tre griglie e completa le alt
         n++;
     }
     assert.equal(w.ground.pending.size, 0);
-    for (let k = 0; k < LEVELS; k++) assert.ok(R.meshes.has('planet-ground-' + k));
+    for (let k = 0; k < LEVELS; k++) assert.ok(renderer.meshes.has('planet-ground-' + k));
 });
 
 test('grafica che si adatta al dispositivo finché non la si sceglie', () => {
@@ -156,10 +157,10 @@ test('grafica che si adatta al dispositivo finché non la si sceglie', () => {
     const c = cleanState({ ...fresh(), preferences: { ...fresh().preferences, graphicsSet: true } });
     assert.equal(c.preferences.graphicsSet, true);
     assert.equal(cleanState(fresh()).preferences.graphicsSet, false);
-    const app = read('src/app.js');
+    const app = sorgente('src/app');
     for (const t of [
         'startGraphics(store.data.preferences.graphics, store.data.preferences.graphicsSet',
-        'adaptStep(adaptive, S.graphics, S.lastFrameMs, now, S.scene)',
+        'adaptStep(adaptive, state.graphics, state.lastFrameMs, now, state.scene)',
         'store.data.preferences.graphicsSet=true',
         'Grafica alleggerita a «',
         'Grafica riportata a «',

@@ -9,6 +9,7 @@ import { colonistMesh, nativeMesh } from '../src/worlds/people.js';
 import { World, walkHeading, TOWN_NEAR, FOLK_NEAR } from '../src/scene/world.js';
 import { counter, BUDGET } from '../scripts/prestazioni.mjs';
 import { cleanExplore } from '../src/store.js';
+import { sorgente } from './aiuti/sorgenti.mjs';
 const read = p => readFileSync(new URL('../' + p, import.meta.url), 'utf8');
 const genomes = planetGenomes(),
     species = planetSpecies();
@@ -177,7 +178,7 @@ test('modelli: edifici e abitanti in due livelli di dettaglio, diversi da coloni
         assert.ok(Math.abs(a - k * 7 - (((h % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI))) < 1e-9);
         assert.equal((k - 50) / 100, Math.round(sl * 100) / 100);
     }
-    assert.ok(read('src/scene/shaders.js').includes('if(uInstanced==7){float k=floor(a/7.);'));
+    assert.ok(sorgente('src/scene/shaders.js').includes('if(uInstanced==7){float k=floor(a/7.);'));
 });
 
 test('scena: edifici, abitanti e strade con istanze, camera sopra i tetti, limiti di un fotogramma', () => {
@@ -207,7 +208,7 @@ test('scena: edifici, abitanti e strade con istanze, camera sopra i tetti, limit
                 f.draws <= BUDGET.draws && f.triangles <= (q === 'high' ? BUDGET.triangles : 6e5),
                 `${q} ${i}: ${f.draws} chiamate, ${Math.round(f.triangles)} triangoli`
             );
-            assert.ok(R.meshes.has('planet-streets'));
+            assert.ok(renderer.meshes.has('planet-streets'));
             const town = w.groups.filter(G => G.sets[0].startsWith('town-')),
                 folk = w.groups.filter(G => G.sets[0].startsWith('folk-'));
             assert.equal(
@@ -251,7 +252,7 @@ test('diario: colonia e villaggio sono luoghi da registrare, con testi nello sti
             }
             assert.ok(t.name.length > 3 && t.position.every(Number.isFinite));
         }
-    const app = read('src/app.js');
+    const app = sorgente('src/app');
     assert.ok(
         app.includes("...(s.settlements || []).map((p, k) => ({ type: 'settlement'") &&
             app.includes("colonia: 'Luogo · colonia umana'")

@@ -35,6 +35,7 @@ import { cleanState, fresh, cleanModuleLog } from '../src/store.js';
 import { moduleSearch, allModules } from '../scripts/moduli.mjs';
 import { planetSurface } from '../src/worlds/surface.js';
 import { prepareZone } from '../src/worlds/lander.js';
+import { sorgente } from './aiuti/sorgenti.mjs';
 
 const read = p => fs.readFileSync(new URL('../' + p, import.meta.url), 'utf8');
 const index = JSON.parse(read('content/moduli/index.json')),
@@ -277,17 +278,17 @@ test("biblioteca: i sottotitoli della ricerca corrispondono ai moduli, l'app col
     const planets = allModules();
     assert.equal(read('content/moduli/ricerca.json'), moduleSearch(planets));
     assert.equal(Object.keys(JSON.parse(read('content/moduli/ricerca.json')).sottotitoli).length, total);
-    const app = read('src/app.js'),
-        world = read('src/scene/world.js'),
-        routing = read('src/routing.js'),
-        css = read('src/book/reader.css'),
-        reader = read('src/book/reader.js');
+    const app = sorgente('src/app'),
+        world = sorgente('src/scene/world.js'),
+        routing = sorgente('src/routing.js'),
+        css = sorgente('src/book/reader.css'),
+        reader = sorgente('src/book/reader.js');
     for (const s of [
         "['moduli', 'MODULI']",
         'new ModuleLibrary(',
         'signalTick()',
         'signalBeacons(mobile)',
-        "U.button('follow-signals'",
+        "ui.button('follow-signals'",
         "kind: 'module'",
         'goToModule(e)',
         'syncLibrary()',

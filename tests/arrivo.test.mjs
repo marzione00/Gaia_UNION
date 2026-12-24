@@ -11,6 +11,7 @@ import { surfaceData, featureModel, landingMeshes, runJob, movable } from '../sr
 import { ZoneFactory } from '../src/worlds/zone-factory.js';
 import { GROUND_EAGER, ZONE_ASK } from '../src/scene/world.js';
 import { inlineWorker, landing, arrivalRow, PLANETS, FRAMES, SLOW } from '../scripts/arrivo.mjs';
+import { sorgente } from './aiuti/sorgenti.mjs';
 const { world } = await import('../scripts/prestazioni-mondi.mjs');
 // The landing without jerks (1.81.0): the worker of the zone makes the surface, the ground, the meshes of the
 // landing and the models of the places, with the same results the main thread makes.
@@ -241,11 +242,8 @@ test('arrivo: il World usa il worker e ottiene la stessa scena, e il documento d
     assert.equal(c.w.featureAsked.size, 0);
     assert.deepEqual(c.w.featureBuilt, a.w.featureBuilt);
     // The World asks for the surface in the orbit of the planet, and not for the one already uploaded.
-    const src = read('src/scene/world.js');
-    assert.match(
-        src,
-        /this\.zones\?\?=new ZoneFactory\(\);if\(scene==='orbit'\)this\.prefetchPlanet\(s\.selected\);this\.zones\.pump\(\);/
-    );
+    const src = sorgente('src/scene/world.js');
+    assert.ok(src.includes(/this\.zones\?\?=new ZoneFactory\(\);if\(scene==='orbit'\)this\.prefetchPlanet\(s\.selected\);this\.zones\.pump\(\);/));
     const asked = [];
     b.w.zones.wantSurface = k => asked.push(k);
     b.w.prefetchPlanet(i);

@@ -1,0 +1,21 @@
+{
+ "CHIUDI": "CLOSE",
+ "Unità ": "Unit ",
+ "SUPERFICIE": "SURFACE",
+ "SCENDI IN SUPERFICIE": "LAND ON THE SURFACE",
+ "FLY": null,
+ "FLY OVER PLANET": null,
+ "Vola sul pianeta con la nave, dalla quota della base": "Fly over the planet with the ship, from the altitude of the base",
+ "HANGAR": null,
+ "HANGAR · ": null,
+ "Hangar: scegli la nave dell’esploratore": "Hangar: choose the explorer’s ship",
+ "RETURN TO ": null,
+ "La nave risale al {0}, al {1}": "The ship climbs back to the {0}, at {1}",
+ "Torna al {0}, dove l’hai lasciato": "Return to the {0}, where you left it",
+ "ALL’AREA": "TO THE AREA",
+ "TORNA ALL’AREA": "BACK TO THE AREA",
+ "CHIUDI LA SCHEDA": "CLOSE THE CARD",
+ "DATI FISICI": "PHYSICAL DATA",
+ " di ": " of ",
+ " dell’area ": " of the area "
+}

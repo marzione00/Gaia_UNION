@@ -13,6 +13,7 @@ import {
     chaseCruise,
     cruiseMatrix
 } from '../src/scene/cruise.js';
+import { sorgente } from './aiuti/sorgenti.mjs';
 // The cruiser of the explorer in the systems (1.100.0): the Airone, its flight, its autopilot and its view.
 const STYLE = [
     /—/,
@@ -232,8 +233,8 @@ test('incrociatore: la camera alle spalle e la matrice del modello', () => {
 });
 
 test('incrociatore: comandi, pannello e testi nell’applicazione', () => {
-    const app = read('src/app.js'),
-        world = read('src/scene/world.js');
+    const app = sorgente('src/app'),
+        world = sorgente('src/scene/world.js');
     for (const f of [
         'startCruise',
         'stopCruise',
@@ -242,7 +243,7 @@ test('incrociatore: comandi, pannello e testi nell’applicazione', () => {
         'toggleAutopilot',
         'cruiseToOrbit'
     ])
-        assert.match(app, new RegExp(`\\b${f}\\b[,\\s}]`), f);
+        assert.ok(app.includes(new RegExp(`\\b${f}\\b[,\\s}]`)), f);
     for (const id of [
         'cruise-drive',
         'cruise-auto',
@@ -253,9 +254,9 @@ test('incrociatore: comandi, pannello e testi nell’applicazione', () => {
         'cruise-fast'
     ])
         assert.ok(app.includes(`'${id}'`), id);
-    assert.match(app, /cruiseTick\(\)/);
-    assert.match(world, /drawCruiser/);
-    assert.match(world, /\|incrociatore/);
+    assert.ok(app.includes(/cruiseTick\(\)/));
+    assert.ok(world.includes(/drawCruiser/));
+    assert.ok(world.includes(/\|incrociatore/));
     // The texts of the cruiser follow the style of the site.
     const part = app.slice(app.indexOf('const CRUISER_NAME'), app.indexOf('function toggleHangar'));
     assert.ok(part.length > 3000);
@@ -267,5 +268,5 @@ test('incrociatore: comandi, pannello e testi nell’applicazione', () => {
         'A D e frecce, o trascina sulla vista, per virare e salire · W S motore · H guida dei tasti'
     ])
         assert.ok(part.includes(s), s);
-    for (const r of STYLE) assert.ok(!r.test(read('src/scene/cruise.js')) && !r.test(read('src/craft/airone.js')));
+    for (const r of STYLE) assert.ok(!sorgente('src/scene/cruise.js').includes(r) && !sorgente('src/craft/airone.js').includes(r));
 });
