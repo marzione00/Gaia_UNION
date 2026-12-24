@@ -104,7 +104,7 @@ export function accendi(blocco, parte) {
 /** Il lettore delle lezioni: quello del libro, con laboratori, simboli legati alle figure e livelli di lettura. */
 export class LettoreLezioni extends BookReader {
     constructor({ livello = () => null, onLivello = null, ...opzioni }) {
-        super({ ...opzioni, leggi: leggiLezione, labels: { region: 'Lezione di frontiera', toc: 'Indice della lezione', close: 'Torna alla frontiera', closeShort: 'Frontiera', risolto: 'Risolvi prima su carta. Poi apri la soluzione, che si scopre un passo alla volta, e segna l’esercizio quando ti torna.', ...opzioni.labels } });
+        super({ ...opzioni, leggi: leggiLezione, labels: { region: 'Lezione di frontiera', toc: 'Indice della lezione', close: 'Torna alla stazione', closeShort: 'Stazione', risolto: 'Risolvi prima su carta. Poi apri la soluzione, che si scopre un passo alla volta, e segna l’esercizio quando ti torna.', ...opzioni.labels } });
         this.leggiLivello = livello; this.onLivello = onLivello; this.accesi = [];
         this.root.addEventListener?.('pointerover', e => { if (e.pointerType !== 'mouse') return; const b = e.target.closest?.('[data-lettura]'); if (b && !b.dataset.ferma) accendi(b, parteDi(e.target)); });
         this.root.addEventListener?.('pointerout', e => { const b = e.target.closest?.('[data-lettura]'); if (e.pointerType === 'mouse' && b && !b.dataset.ferma && !b.contains(e.relatedTarget)) accendi(b, null); });

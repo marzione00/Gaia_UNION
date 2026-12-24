@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Collaudo della frontiera (3.3.0): i sei laboratori, le sedici lezioni campione e la pagina delle galassie nuove, nelle
-due lingue, sullo schermo largo e sul telefono, dalla versione leggera e dal sito 3D. GAIA_URL cambia indirizzo,
+"""Collaudo della frontiera (3.4.0): l'ammasso e le mappe delle galassie, i sei laboratori, le sedici lezioni campione e la
+pagina che elenca tutto, nelle due lingue, sullo schermo largo e sul telefono, dalla versione leggera e dal sito 3D. GAIA_URL cambia indirizzo,
 GAIA_BROWSER cambia motore; con webkit o firefox si salta la parte 3D."""
 import asyncio, os, re, sys
 from pathlib import Path
@@ -9,6 +9,7 @@ BASE = os.environ.get('GAIA_URL', 'http://127.0.0.1:8137').rstrip('/')
 MOTORE = os.environ.get('GAIA_BROWSER', 'chromium')
 SCATTI = Path(os.environ.get('GAIA_SCATTI', '/tmp/frontiera')); SCATTI.mkdir(parents=True, exist_ok=True)
 esiti = []
+STAZIONI = {'matematica': (40, 5), 'informatica': (24, 4), 'dati': (20, 3), 'quantum': (24, 6), 'cybersecurity': (20, 5)}
 # Parole comuni dell'italiano che l'inglese non ha: se una compare nell'edizione inglese, manca una traduzione.
 ITALIANO = re.compile(r"\b(della|delle|degli|dello|sulla|nella|alla|che|sono|una|perché|può|più|con|per|non(?!-)|gli|stato|parola|passo|dopo|primo|porta|filo|vettore|matrice|autovettore|lezione|laboratorio|esercizio|soluzione|pari|dispari|destra|sinistra|ferma|riporto|scorri|torna|cerca|segna|fine|inizio|chiamate|pila|albero|nessuno|legge|scrive)\b", re.I)
 
@@ -42,6 +43,13 @@ async def giro(b, nome, vista, lingua):
     await pg.goto(URL + '#/frontiera'); await pg.reload(); await pg.wait_for_selector('.fr-galassie li')
     check(f'{nome}: la pagina elenca sei laboratori, cinque galassie e le lezioni di quattro stazioni', await pg.evaluate("[document.querySelectorAll('[data-va^=\"lab:\"]').length,document.querySelectorAll('.fr-galassie li').length,document.querySelectorAll('[data-va^=\"lezione:\"]').length].join()") == '6,5,16')
     await comune('indice'); await pg.screenshot(path=SCATTI / f'{nome}-indice.png')
+    # Le mappe disegnate: ogni galassia ha tutte le sue stazioni, e una stazione accesa porta alle sue lezioni.
+    for g, quante in STAZIONI.items():
+        await pg.goto(f'{URL}#/frontiera?galassia={g}'); await pg.wait_for_function("g=>document.querySelector('.fr-schede [aria-current]')?.dataset.va==='galassia:'+g", arg=g); c = await pg.evaluate("[document.querySelectorAll('.fr-carta svg a').length,document.querySelectorAll('.fr-carta svg text').length,document.querySelectorAll('.fr-allestimento li,.fr-stazioni button').length]")
+        check(f'{nome}: la mappa di {g} ha {quante[0]} stazioni e {quante[1]} settori, e il pannello le elenca', c == [quante[0], quante[1], quante[0]], c); await comune('mappa ' + g)
+    await pg.goto(f'{URL}#/frontiera?galassia=quantum'); await pg.wait_for_selector('.fr-carta .viva'); await pg.screenshot(path=SCATTI / f'{nome}-mappa.png'); await pg.locator('.fr-carta .viva .tocco').click(); await pg.wait_for_selector('.fr-quattro'); await pg.wait_for_timeout(700); await comune('stazione')
+    check(f'{nome}: toccando la stazione accesa compaiono le quattro lezioni, in vista', 'stazione=qubit' in pg.url and await pg.locator('.fr-quattro button').count() == 4 and await pg.evaluate("document.querySelector('.fr-quattro').getBoundingClientRect().top<innerHeight*.7"), pg.url)
+    await pg.locator('.fr-quattro button').first.click(); await pg.wait_for_selector('.libro[data-formule=pronte]', timeout=120000); await pg.keyboard.press('Escape'); await pg.wait_for_selector('.fr-quattro'); check(f'{nome}: chiudendo la lezione si torna alla stazione', 'stazione=qubit' in pg.url, pg.url)
     # Autovettori: le frecce portano v sulla bisettrice, dove il laboratorio riconosce l'autovettore.
     await apri('autovettori'); await comune('autovettori'); await pg.locator('.lab-piano').focus()
     for _ in range(25): await pg.keyboard.press('ArrowLeft')
@@ -154,8 +162,47 @@ async def tre(b, lingua):
     await pg.locator('.lab-comandi input').fill('1101'); check(f'sito 3D {lingua}: la tastiera resta al laboratorio', await pg.locator('.lab-comandi input').input_value() == '1101' and 'lab=automi' in pg.url)
     await pg.go_back(); await pg.wait_for_selector('.fr-galassie li'); await pg.locator('[data-va="lezione:autovalori-1"]').click(); await pg.wait_for_selector('.libro[data-formule=pronte]', timeout=120000); await pg.wait_for_timeout(600)
     check(f'sito 3D {lingua}: la lezione si apre ed entra in «Riprendi»', await pg.evaluate("JSON.parse(localStorage.getItem(Object.keys(localStorage).find(k=>localStorage[k].includes('\"schema\"'))||'x')||'{}').ultimo?.id") == 'autovalori-1')
-    await pg.keyboard.press('Escape'); await pg.wait_for_selector('.fr-galassie li'); await pg.keyboard.press('Escape'); await pg.wait_for_timeout(700); check(f'sito 3D {lingua}: Esc torna alla frontiera e poi ai laboratori', '#/lab' in pg.url, pg.url)
+    await pg.keyboard.press('Escape'); await pg.wait_for_selector('.fr-galassie li'); await pg.keyboard.press('Escape'); await pg.wait_for_selector('.fr-aperta'); await pg.wait_for_timeout(700); ammasso = pg.url; await pg.keyboard.press('Escape'); await pg.wait_for_timeout(900); check(f'sito 3D {lingua}: Esc risale dalla lezione all’elenco, all’ammasso e ai laboratori', ammasso.endswith('#/frontiera') and '#/lab' in pg.url, [ammasso, pg.url])
     check(f'sito 3D {lingua}: nessun errore', not errori, errori); await ctx.close()
+
+
+async def galassie(b, lingua, vista):
+    """L'ammasso e le mappe in 3D: dall'ingresso a una lezione, il ritorno livello per livello, il puntatore e i tasti."""
+    en, tel = lingua == 'en', vista['width'] < 850; nome = f"ammasso {'telefono' if tel else 'largo'} {lingua}"; ctx = await b.new_context(viewport=vista, has_touch=tel); pg = await ctx.new_page(); errori = []
+    pg.on('pageerror', lambda e: errori.append(str(e))); pg.on('console', lambda m: errori.append(m.text) if m.type == 'error' else None)
+    FERMA = "window.GAIA?.ammasso&&!GAIA.ammasso.volo&&GAIA.ammasso.pronta&&GAIA.frontiera.mappa3D"
+
+    async def ferma(): await pg.wait_for_function(FERMA, timeout=90000); await pg.wait_for_timeout(400)
+
+    async def premi(x): await pg.wait_for_function("x=>GAIA.buttons.some(b=>b.id===x)", arg=x, timeout=30000); await pg.evaluate("x=>GAIA.buttons.find(b=>b.id===x).action()", x)
+
+    async def testo(): return await pg.evaluate("document.querySelector('.fr-lati').innerText+' '+[...document.querySelectorAll('.fr-lati [aria-label]')].map(x=>x.getAttribute('aria-label')).join(' ')+' '+GAIA.buttons.filter(b=>b.id.startsWith('ammasso-')).map(b=>b.label).join(' ')")
+    await pg.goto(BASE + ('/en' if en else '') + '/index.html'); await pg.wait_for_function('window.GAIA?.state.loaded', timeout=120000); await pg.evaluate("GAIA.state.tour=null;GAIA.state.keyGuide=false;GAIA.store.data.atlas.guideDone=true"); await premi('atlas-welcome-frontier'); await ferma()
+    c = await pg.evaluate("GAIA.buttons.filter(b=>b.id.startsWith('ammasso-')).map(b=>({id:b.id,x:b.x,y:b.y,w:b.w,h:b.h}))"); check(f'{nome}: dall’ingresso si apre l’ammasso con sei galassie, tutte sullo schermo', len(c) == 6 and pg.url.endswith('#/frontiera') and all(q['x'] > -2 and q['x'] + q['w'] < vista['width'] + 2 and q['y'] > 90 and q['y'] + q['h'] < vista['height'] - 25 for q in c), c)
+    check(f'{nome}: le galassie si leggono anche senza vederle', await pg.evaluate("[...document.querySelectorAll('[data-id^=ammasso-]')].filter(x=>(x.getAttribute('aria-label')||x.textContent).length>12).length") == 6); testi = [await testo()]; await pg.screenshot(path=SCATTI / f'{nome}.png'.replace(' ', '-'))
+    q = next(x for x in c if x['id'] == 'ammasso-quantum'); await pg.mouse.click(q['x'] + q['w'] / 2, q['y'] + q['h'] * .4); await pg.wait_for_function("location.hash.includes('galassia=quantum')", timeout=20000); await ferma()
+    p = await pg.evaluate("(()=>{const p=GAIA.ammasso.punti.find(p=>p.id==='qubit');return [p.x,p.y,GAIA.ammasso.punti.length,GAIA.renderer.frameStats.stars]})()"); check(f'{nome}: toccando una galassia ci si arriva, con le sue stazioni e le sue stelle', p[2] == 24 and p[3] > 20000, p); testi.append(await testo()); await pg.screenshot(path=SCATTI / f'{nome}-galassia.png'.replace(' ', '-'))
+    await pg.mouse.click(p[0], p[1]); await pg.wait_for_selector('.fr-quattro', timeout=20000); check(f'{nome}: toccando il segno della stazione compaiono le quattro lezioni', 'stazione=qubit' in pg.url and await pg.locator('.fr-quattro button').count() == 4, pg.url); testi.append(await testo())
+    await pg.locator('.fr-quattro button').first.click(); await pg.wait_for_selector('.libro[data-formule=pronte]', timeout=120000); await pg.wait_for_timeout(500); luoghi = [pg.url.split('#')[1]]
+    for _ in range(4): await pg.keyboard.press('Escape'); await pg.wait_for_timeout(1500); luoghi.append(pg.url.split('#')[1].split('?unit')[0])
+    check(f'{nome}: Esc risale di un livello alla volta', luoghi == ['/frontiera?lezione=qubit-1', '/frontiera?galassia=quantum&stazione=qubit', '/frontiera?galassia=quantum', '/frontiera', '/galaxy'], luoghi)
+    # Tre tocchi al massimo: la frontiera riapre l'ultima galassia, e da lì l'elenco porta a ogni lezione.
+    await pg.evaluate("GAIA.apriFrontiera&&GAIA.atlas.open('welcome')"); await premi('atlas-welcome-frontier'); await ferma(); check(f'{nome}: la frontiera riapre l’ultima galassia visitata', pg.url.endswith('galassia=quantum'), pg.url)
+    await pg.locator('.fr-elenco').click(); await pg.wait_for_selector('.fr-galassie li'); check(f'{nome}: ingresso, elenco, lezione: tre tocchi', await pg.locator('[data-va^="lezione:"]').count() == 16); await pg.locator('.fr-galassie button').nth(1).click(); await ferma()
+    # Tutte le mappe: ogni stazione dentro il riquadro libero, raggiungibile col puntatore.
+    for g, quante in STAZIONI.items():
+        await pg.evaluate("g=>GAIA.apriFrontiera({galassia:g})", g); await pg.wait_for_function("g=>GAIA.ammasso.scelta===g", arg=g); await ferma()
+        x = await pg.evaluate("(()=>{const A=GAIA.ammasso,L=A.libero;return [A.punti.length,A.punti.filter(p=>p.x<L.x||p.x>L.x+L.w||p.y<L.y||p.y>L.y+L.h).length,A.punti.filter(p=>A.sotto(p.x,p.y)?.stazione!==p.id).length,document.querySelector('.fr-pannello').scrollWidth-document.querySelector('.fr-pannello').clientWidth,(()=>{const b=document.querySelector('.fr-schede [aria-current]').getBoundingClientRect(),r=document.querySelector('.fr-schede').getBoundingClientRect();return b.left>=r.left-1&&b.right<=r.right+1})()]})()"); check(f'{nome}: {g}, {quante[0]} stazioni in vista e raggiungibili, scheda accesa', x[0] == quante[0] and x[1:3] == [0, 0] and x[3] <= 1 and x[4], x); testi.append(await testo())
+    # Il puntatore gira la vista, la rotella allontana fino a risalire; i tasti fanno lo stesso.
+    L = await pg.evaluate("GAIA.ammasso.libero"); cx, cy = L['x'] + L['w'] / 2, L['y'] + L['h'] / 2; g0 = await pg.evaluate("GAIA.ammasso.giro"); await pg.mouse.move(cx, cy); await pg.mouse.down(); await pg.mouse.move(cx + 60, cy + 10, steps=5); await pg.mouse.up(); await pg.wait_for_timeout(300)
+    g1 = await pg.evaluate("GAIA.ammasso.giro"); await pg.evaluate("document.activeElement?.blur()"); await pg.keyboard.press('ArrowLeft'); g2 = await pg.evaluate("GAIA.ammasso.giro"); await pg.keyboard.press('Home'); check(f'{nome}: trascinando e con le frecce la mappa gira, Home la rimette dritta', abs(g1 - g0) > .1 and g2 != g1 and await pg.evaluate("GAIA.ammasso.giro") == 0, [g0, g1, g2])
+    for _ in range(12):
+        if pg.url.endswith('#/frontiera'): break
+        await pg.mouse.wheel(0, 120); await pg.wait_for_timeout(60)
+    await pg.wait_for_timeout(500); check(f'{nome}: allontanandosi si risale all’ammasso', pg.url.endswith('#/frontiera'), pg.url); await ferma()
+    await premi('ammasso-gaia'); await pg.wait_for_function("GAIA.state.scene==='galaxy'", timeout=30000); check(f'{nome}: GAIA porta alla sua mappa', True); await premi('atlas-cluster'); await ferma(); check(f'{nome}: dalla mappa il pulsante porta all’ammasso', pg.url.endswith('#/frontiera'), pg.url)
+    if en: t = ' '.join(testi); check(f'{nome}: nessuna parola italiana', not PAROLE(t), PAROLE(t))
+    check(f'{nome}: nessun errore', not errori, errori); await ctx.close()
 
 
 async def main():
@@ -166,6 +213,7 @@ async def main():
         for lingua in ('it', 'en'): await lezioni(b, lingua)
         if MOTORE == 'chromium':
             for lingua in ('it', 'en'): await tre(b, lingua)
+            await galassie(b, 'it', {'width': 1366, 'height': 768}); await galassie(b, 'en', {'width': 390, 'height': 844})
         await b.close()
     print(f'{sum(esiti)}/{len(esiti)}'); sys.exit(0 if all(esiti) else 1)
 

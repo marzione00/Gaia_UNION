@@ -6,7 +6,15 @@ Dalla 3.2.0 il sito passa da una galassia a molte. La prima resta quella del cat
 
 `content/frontiera/index.json` elenca galassie, settori e 128 stazioni. Una stazione ha `id`, `titolo` e `lezioni`; finché l'elenco delle lezioni è vuoto la stazione resta fuori dalle pagine. Una lezione ha `id` (`<stazione>-<passo>`), `passo` da 1 a 4 (intuizione, formalismo, metodo, applicazioni), `titolo` e `file`. `src/frontiera/ammasso.js` legge il registro e risponde alle domande del sito: quale galassia ospita un'unità, quali stazioni sono pronte, quale indirizzo ha una lezione. I nomi inglesi stanno in `lingue/en/contenuti/frontiera/frontiera.json`.
 
-Indirizzi, uguali nel sito 3D e nella versione leggera: `#/frontiera`, `#/frontiera?lab=circuiti`, `#/frontiera?lezione=autovalori-1&s=esercizi`.
+Indirizzi, uguali nel sito 3D e nella versione leggera: `#/frontiera` (l'ammasso; nella versione leggera l'elenco), `#/frontiera?vista=elenco`, `#/frontiera?galassia=quantum&stazione=qubit`, `#/frontiera?lab=circuiti`, `#/frontiera?lezione=autovalori-1&s=esercizi`. `luogo()` in `ammasso.js` dice quale voce vince quando ce n'è più d'una.
+
+## L'ammasso e le mappe
+
+Il sito 3D mostra sei galassie insieme, la prima e le cinque della frontiera, e una mappa per ciascuna delle cinque. Un solo codice le genera: `src/frontiera/forme.js` ha una funzione per forma (`stelle`), una per i posti delle stazioni (`posti`), una per la disposizione delle galassie sullo schermo (`griglia`) e una per la mappa piana (`mappa`). Una galassia nuova chiede una voce in ciascuna delle prime due. La forma di una stazione dice il suo stato: un anello acceso con quattro bracci, uno per lezione, che si riempiono con la lettura; un cerchio spento finché la stazione è in allestimento, cioè finché nel registro il suo elenco `lezioni` è vuoto.
+
+`src/frontiera/scena.js` disegna le stelle e i segni sul canvas, muove la camera e dice che cosa c'è sotto il puntatore; si carica alla prima visita. Le stelle nascono un tratto di 40.000 per quadro e solo la galassia aperta ne tiene più di uno, fino a sei secondo la qualità grafica. `src/frontiera/pagina.js` mette la barra e il pannello ai lati della scena, con l'elenco delle stazioni per chi usa la tastiera o un lettore di schermo; nella versione leggera la stessa pagina mostra la mappa disegnata in SVG.
+
+I livelli sono stazione, galassia, ammasso, sito: Esc, il pulsante ◂ e la rotella oltre il limite risalgono di uno. La prima galassia, allontanandosi oltre la distanza massima, lascia il posto all'ammasso. La frontiera riapre l'ultima galassia visitata (`preferences.galassia` nel diario), e dall'ingresso a qualunque lezione bastano tre tocchi: Frontiera, Elenco, lezione. `tests/frontiera-ammasso.test.mjs` prova forme, posti, disposizione e camera su undici schermi.
 
 ## Come si scrive una lezione
 

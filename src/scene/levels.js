@@ -13,9 +13,10 @@ export function parentOf(s) {
 }
 /** Nearest and farthest distance of the camera in the views with a zoom (units), and the views where zooming out
  * beyond the farthest distance climbs one level: the surface has no zoom, so any zoom out pulls there, and the
- * galaxy is the top. */
+ * galaxy is the top of the buttons and of the keys. Since 3.4.0 zooming out beyond the galaxy opens the cluster of
+ * the frontier (src/frontiera/scena.js); `chiuso` holds the pull back while a page covers the map. */
 export const ZOOM_LIMITS = Object.freeze({ galaxy: [23, 100], system: [17, 70], orbit: [14, 38], craft: [7, 20] });
-export const PULL_SCENES = Object.freeze(['system', 'orbit', 'surface']);
+export const PULL_SCENES = Object.freeze(['galaxy', 'system', 'orbit', 'surface']);
 /** How much zooming out beyond the limit climbs one level (natural logarithm of the zoom factor, about four
  * notches of a wheel or a short spread of two fingers), and how long the pull lasts without new zoom (ms). */
 export const PULL_FULL = .45, PULL_REST = 700;
@@ -25,7 +26,7 @@ export const PULL_FULL = .45, PULL_REST = 700;
  * PULL_REST ms without zoom. `go` is true when the pull is full. After a climb (`hold`) the same gesture keeps
  * zooming without pulling, until a pause of PULL_REST ms, so one gesture climbs one level. */
 export function zoomStep(s, factor, now) {
-    const limits = ZOOM_LIMITS[s.scene], pulling = PULL_SCENES.includes(s.scene) && !(s.scene === 'surface' && s.explore) && !!parentOf(s);
+    const limits = ZOOM_LIMITS[s.scene], pulling = PULL_SCENES.includes(s.scene) && !(s.scene === 'surface' && s.explore) && !s.chiuso;
     const last = s.pullAt ?? -Infinity, rested = now - last > PULL_REST, old = rested ? 0 : s.pull || 0, hold = !!s.pullHold && !rested;
     let distance = s.distance, pull = 0;
     if (limits) distance = Math.max(limits[0], Math.min(limits[1], s.distance * factor));

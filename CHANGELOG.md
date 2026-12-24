@@ -1,3 +1,14 @@
+# 3.4.0: l'ammasso
+
+- Sei galassie in una sola vista. Accanto a quella di GAIA compaiono le cinque della frontiera, ciascuna con la propria forma: un anello, una spirale barrata, una galassia ellittica con i suoi ammassi globulari, un anello polare, un nucleo attivo con due getti. Toccandone una la camera ci vola dentro.
+- Ogni galassia ha la sua mappa, con le 128 stazioni divise per settore. Quelle pronte sono accese e hanno quattro bracci, uno per lezione, che si riempiono con la lettura; le altre restano spente e si possono comunque scegliere per sapere che cosa ospiteranno.
+- Accanto alla mappa un pannello elenca le stazioni e i laboratori della galassia. Scegliendo una stazione si leggono i titoli delle sue quattro lezioni, e chiudendo una lezione si torna lì.
+- Si arriva all'ammasso dal menu, dall'ingresso con la voce «Università: la frontiera», dal pulsante «Ammasso» della mappa e allontanandosi dalla galassia con la rotella o con due dita. Esc risale di un livello alla volta. La frontiera riapre l'ultima galassia visitata, e dall'ingresso a ogni lezione bastano tre tocchi.
+- La versione leggera ha le stesse mappe, disegnate, con lo stesso pannello.
+- La ricerca trova anche le galassie. L'elenco di lezioni e laboratori ha un indirizzo proprio, `#/frontiera?vista=elenco`.
+- Il testo del pannello e dell'elenco segue la dimensione scelta nell'accessibilità; con il movimento ridotto i voli diventano passaggi immediati.
+- Per chi scrive: `docs/FRONTIERA.md`. Collaudo: `tests/frontiera-ammasso.test.mjs` e i controlli nuovi di `tools/qa_frontiera_browser.py`.
+
 # 3.3.0: quattro stazioni campione
 
 - Le prime quattro stazioni della frontiera sono complete: «Autovalori e diagonalizzazione» in Numerantia, «Ricorsione» e «Automi finiti ed espressioni regolari» in Logimachina, «Qubit e sfera di Bloch» in Quantumbra. Sedici lezioni, in italiano e in inglese, di circa 2.200 parole ciascuna, con ottanta esercizi svolti a passi e quarantotto domande che spiegano ogni risposta.

@@ -21,8 +21,6 @@
  "Livello «{0}»: manca la sezione {1}": "Level “{0}”: the section {1} is missing",
  "Lezione di frontiera": "Frontier lesson",
  "Indice della lezione": "Contents of the lesson",
- "Torna alla frontiera": "Back to the frontier",
- "Frontiera": "Frontier",
  "Risolvi prima su carta. Poi apri la soluzione, che si scopre un passo alla volta, e segna l’esercizio quando ti torna.": "Solve it on paper first. Then open the solution, which is revealed one step at a time, and mark the exercise once your work agrees with it.",
  "<div class=\"fr-livelli\"><span id=\"fr-livello\">Livello di lettura</span><div role=\"group\" aria-labelledby=\"fr-livello\">{0}</div><p role=\"status\" data-nota-livello></p></div>": "<div class=\"fr-livelli\"><span id=\"fr-livello\">Reading level</span><div role=\"group\" aria-labelledby=\"fr-livello\">{0}</div><p role=\"status\" data-nota-livello></p></div>",
  "Errore nella lezione «{0}»": "Error in the lesson “{0}”",
@@ -38,5 +36,7 @@
  "<figure class=\"fr-codice\"><figcaption><span>{0}</span> {1}<button type=\"button\" data-azione=\"copia\">Copia</button></figcaption><pre tabindex=\"0\"><code data-lingua=\"{2}\">{3}</code></pre>{4}</figure>": "<figure class=\"fr-codice\"><figcaption><span>{0}</span> {1}<button type=\"button\" data-azione=\"copia\">Copy</button></figcaption><pre tabindex=\"0\"><code data-lingua=\"{2}\">{3}</code></pre>{4}</figure>",
  "<p class=\"fr-uscita-nome\">Uscita</p><pre class=\"fr-uscita\" tabindex=\"0\"><samp>{0}</samp></pre>": "<p class=\"fr-uscita-nome\">Output</p><pre class=\"fr-uscita\" tabindex=\"0\"><samp>{0}</samp></pre>",
  "Copiato": "Copied",
- "Copia": "Copy"
+ "Copia": "Copy",
+ "Torna alla stazione": "Back to the station",
+ "Stazione": "Station"
 }

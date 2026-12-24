@@ -129,6 +129,8 @@ export function cleanState(value) {
     if (['studente', 'docente', 'curioso'].includes(value.preferences?.profile)) o.preferences.profile = value.preferences.profile;
     // The reading level of the frontier lessons (3.2.0, src/frontiera/lezione.js).
     if (['base', 'applica', 'approfondisci'].includes(value.preferences?.lettura)) o.preferences.lettura = value.preferences.lettura;
+    // The last galaxy of the frontier visited (3.4.0): the frontier opens again there.
+    if (['matematica', 'informatica', 'dati', 'quantum', 'cybersecurity'].includes(value.preferences?.galassia)) o.preferences.galassia = value.preferences.galassia;
     if (value.preferences?.tourDone === true) o.preferences.tourDone = true;
     // The ship chosen in the hangar (1.99.0, src/craft/hangar.js); the Rondine when none.
     if (['rondone', 'albatro'].includes(value.preferences?.ship)) o.preferences.ship = value.preferences.ship;

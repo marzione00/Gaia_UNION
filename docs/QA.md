@@ -1,3 +1,27 @@
+# Collaudo GAIA 3.4.0, l'ammasso
+
+Eseguito il 24 dicembre 2026 sul ramo `feat/3.4.0-ammasso`, costruito sopra la 3.3.0 (pull request #138), con Node.js 22.
+
+| Controllo | Comando | Risultato |
+|---|---|---:|
+| Test Node | `node --test tests/*.test.mjs` | 1060 / 1060 |
+| Forme, posti delle stazioni, disposizione su undici schermi, camera su quattro, livelli e ritorni | `node --test tests/frontiera-ammasso.test.mjs` | 6 / 6 |
+| Frontiera in Chromium, nelle due lingue: ammasso e mappe, laboratori, lezioni, versione leggera e sito 3D | `python3 tools/qa_frontiera_browser.py` | 437 controlli |
+| Riferimenti e risorse | `node scripts/check.mjs` | 5192 / 5192 |
+| Distribuzione `dist/` servita via HTTP | `node scripts/http_smoke.mjs` | 377 controlli |
+| Flussi applicativi | `node tools/qa_application_curriculum.mjs` | 283 controlli |
+| Traduzione inglese | `node scripts/lingua/stato.mjs` | 4.027.614 parole, 0 da tradurre |
+| Edizione inglese in Chromium | `python3 tools/qa_inglese_browser.py` | 48 controlli |
+| Atlante in Chromium con WebGL 2 | `python3 tools/qa_atlas_browser.py --root dist` | 23 controlli |
+| Avvio e ingresso in Chromium | `python3 tools/qa_ingresso_browser.py` | 55 controlli |
+| Console in Chromium | `python3 tools/qa_console_browser.py` | 123 controlli |
+| Versione leggera in Chromium | `python3 tools/qa_leggera_browser.py` | 84 controlli |
+| Coerenza del sito in Chromium | `python3 tools/qa_coerenza_browser.py` | 45 controlli |
+
+Le viste sono state guardate a 1600 × 900, 1366 × 768, 844 × 390 e 390 × 844, anche con il testo ingrandito. La macchina
+del collaudo disegna senza scheda grafica: la fluidità dei voli su un telefono vero resta da provare. WebKit si prova alla
+pubblicazione.
+
 # Collaudo GAIA 3.3.0, quattro stazioni campione
 
 Eseguito il 24 dicembre 2026 sul ramo `feat/3.3.0-stazioni-campione`, costruito sopra la 3.2.0 (pull request #137), con Node.js 22.
