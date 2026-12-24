@@ -45,6 +45,8 @@ import {
 import { SERVICE_KINDS } from '../../src/craft/servizio.js';
 import { cleanState, fresh } from '../../src/store.js';
 import { milestones } from '../../src/navigation/taccuino.js';
+import { launchShuttle } from '../../src/app/cruise/shuttle.js';
+import { CRUISER_KEYS } from '../../src/app/input/vehicle-keys.js';
 import { sorgente } from '../aiuti/sorgenti.mjs';
 // The polar ports of the planets, the dock of the cruiser at their pier and the shuttle (1.102.0).
 const STYLE = [
@@ -358,17 +360,10 @@ test('porto: registro dei porti nel diario, traguardi, comandi e testi', () => {
         assert.ok(app.includes(new RegExp(`\\b${f}\\b[,\\s}]`)), f);
     for (const id of ['dock-shuttle', 'dock-ship', 'dock-info', 'port-close', 'mothership'])
         assert.ok(app.includes(`'${id}'`), id);
-    assert.ok(app.includes(/c === 'n'/));
+    assert.equal(CRUISER_KEYS.n, launchShuttle);
     assert.ok(app.includes("t.kind === 'porto' ? 'porto:' + t.port"));
     assert.ok(world.includes(/drawPorts\(s,system\)/));
     assert.ok(world.includes(/kind:'porto'/));
-    const part =
-        app.slice(app.indexOf('function launchShuttle'), app.indexOf('/** The view of the cruiser: marks')) +
-        app.slice(app.indexOf('function portDockUI'), app.indexOf('/** The hangar (1.99.0'));
-    assert.ok(part.length > 4000);
-    for (const r of STYLE) {
-        assert.ok(!r.test(part), String(r));
-        assert.ok(!sorgente('src/scene/porto.js').includes(r), String(r));
-        assert.ok(!sorgente('src/craft/porto.js').includes(r), String(r));
-    }
+    const texts = sorgente('src/app/cruise', 'src/scene/porto.js', 'src/craft/porto.js').frasi();
+    for (const t of texts) for (const r of STYLE) assert.ok(!r.test(t), t);
 });

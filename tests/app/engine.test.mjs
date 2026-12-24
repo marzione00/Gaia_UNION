@@ -140,7 +140,7 @@ test('istanze delle navi: la base costruita nello shader coincide con la matrice
     assert.ok(vs.includes(/uInstanced==5\)\{vec3 f=normalize\(aInstC\.xyz\),x=cross\(vec3\(0,1,0\),f\);/));
     assert.ok(vs.includes(/vec3 y=cross\(f,x\);vertex=\(x\*vertex\.x\+y\*vertex\.y\+f\*vertex\.z\)\*s\+base;/));
     assert.ok(vs.includes(/l=dot\(uLight,uLight\)>0\.\?normalize\(uLight\):normalize\(-vWorld\)/));
-    assert.ok(vs.includes(/else if\(uInstanced==6\)\{vertex=vertex\*s\+base;color=aInstC;\}/));
+    assert.ok(vs.includes('else if(uInstanced==6){vertex=vertex*s+base;color=aInstC;}'));
     assert.ok(vs.includes(/uMaterial==17\)\{float f=dot\(n,v\);if\(f<0\.\)discard;outColor=vec4\(c,/));
     const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]],
         unit = v => {

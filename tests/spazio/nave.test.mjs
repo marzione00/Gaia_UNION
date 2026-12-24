@@ -44,6 +44,8 @@ import { CORE } from '../../src/worlds/field.js';
 import { planetPhysics } from '../../src/worlds/planet-physics.js';
 import { transform } from '../../src/renderer/math.js';
 import { cleanExplore } from '../../src/store.js';
+import { EXPLORER_KEYS } from '../../src/app/input/vehicle-keys.js';
+import { shipAction } from '../../src/app/lander/lander.js';
 import { sorgente } from '../aiuti/sorgenti.mjs';
 const { world, buildCost } = await import('../../scripts/documenti/prestazioni-mondi.mjs');
 // The ship of the explorer: free landing, descent and take-off (1.75.0).
@@ -286,12 +288,12 @@ test('nave: scheda con la fisica, diario e salvataggio', () => {
             assert.ok(!/undefined|NaN|Infinity/.test(x), x);
         }
         assert.ok(t[0].startsWith(SHIP_NAME + ', lunga 50 m'));
-        assert.ok(t[1].includes((P[i].escape / Math.SQRT2).toFixed(1).replace('..', ',') + ' km/s'), t[1]);
+        assert.ok(t[1].includes((P[i].escape / Math.SQRT2).toFixed(1).replace('.', ',') + ' km/s'), t[1]);
         assert.ok(t[2].includes(P[i].pressure >= 0.1 ? 'L’atmosfera' : 'Luna'), t[2]);
         const g = P[i].gravity * G,
             a = (2 * 670) / 100;
         assert.ok(
-            t[3].includes('13,4 m/s²') && t[3].includes(((a + g) / g).toFixed(2).replace('..', ',') + ' volte il peso'),
+            t[3].includes('13,4 m/s²') && t[3].includes(((a + g) / g).toFixed(2).replace('.', ',') + ' volte il peso'),
             t[3]
         );
         assert.ok(t[4].includes(Math.round(0.5 * g * 64) + ' m'), t[4]);
@@ -397,6 +399,7 @@ test('nave nel mondo: modelli, gambe sul terreno, ostacoli, camera dei voli e ap
     assert.deepEqual(c.target, st.landerView.target);
     assert.equal(c.fov, 0.74);
     assert.ok(c.eye[1] >= s.heightAt(c.eye[0], c.eye[2]) + 2);
+    assert.equal(EXPLORER_KEYS.n, shipAction);
     const app = sorgente('src/app');
     for (const t of [
         'function landerTick(',
@@ -412,10 +415,8 @@ test('nave nel mondo: modelli, gambe sul terreno, ostacoli, camera dei voli e ap
         "ui.button('zone-map'",
         "['explore-ship', ship === 'TAKE OFF' ? 'TAKE OFF' : 'SHIP'",
         "'LAND HERE'",
-        "c === 'n'",
-        "c === 'm'",
         'Atterraggi della ',
-        "['place','settlement','site','rare','find','ship'].includes(hit?.type)",
+        "['place', 'settlement', 'site', 'rare', 'find', 'ship'].includes(type)",
         'exploreTick(); landerTick();',
         "type: 'ship', index: 0"
     ])

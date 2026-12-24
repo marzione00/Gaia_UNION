@@ -263,7 +263,7 @@ test('arrivo: il World usa il worker e ottiene la stessa scena, e il documento d
         rows.map(r => Number(r[1]) - 1),
         [...PLANETS]
     );
-    const num = x => Number(x.replace(/\./g, '').replace(',', '..').replace(' ms', '')),
+    const num = x => Number(x.replace(/\./g, '').replace(',', '.').replace(' ms', '')),
         cells = rows.map(r => r[2].split(' | ').map(num));
     for (const c of cells) {
         assert.equal(c.length, 9);

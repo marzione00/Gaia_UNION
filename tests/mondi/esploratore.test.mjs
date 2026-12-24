@@ -382,18 +382,18 @@ test('esploratore: diario, «Che cosa succede» sul salto e comandi', async () =
         assert.equal(x.rows.find(r => r[0] === 'Sulla Terra')[1], '49 cm');
         assert.ok(
             x.concept.text.includes('h = v²/(2a)') &&
-                x.concept.text.includes(J.height.toFixed(2).replace('..', ',') + ' m')
+                x.concept.text.includes(J.height.toFixed(2).replace('.', ',') + ' m')
         );
         if (g === 1) assert.ok(x.concept.text.includes('uguale a quella terrestre'));
-        else assert.ok(x.concept.text.includes((1 / g).toFixed(2).replace('..', ',') + ' volte'));
+        else assert.ok(x.concept.text.includes((1 / g).toFixed(2).replace('.', ',') + ' volte'));
         assert.ok(!/—/.test(x.concept.text) && !/\bnon\b[^.;:\n]{0,80}\bma\b/.test(x.concept.text));
     }
     const app = sorgente('src/app'),
         world = sorgente('src/scene/world.js'),
         shader = sorgente('src/scene/shaders.js');
     for (const t of [
-        'held.add(c)',
-        "window.addEventListener('keyup'",
+        'input.held.add(key)',
+        "window.addEventListener('keyup', keyUp)",
         'const z = stickZone();',
         "ui.button('explore-jump', 'SALTA'",
         "'explore-rover'",

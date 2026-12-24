@@ -70,7 +70,7 @@ test("plancia: schede, strumenti con icone per gruppo e visita collegati nell'ap
         "['tour','VISITA GUIDATA']",
         'startTour:p=>openTour(p)',
         'state.tour ? tourText() :',
-        'const under = !mobile && w < 1000'
+        'if (w < 1000 && h >= below + 44 + 86)'
     ])
         assert.ok(app.includes(s), s);
     for (const k of [

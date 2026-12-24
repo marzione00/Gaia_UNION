@@ -78,7 +78,6 @@ test('pagina: la riga della barra in basso entra in ogni larghezza e la voce «A
     for (const r of STYLE) assert.ok(!r.test(LICENCE_ROW[1]), LICENCE_ROW[1]);
     const app = sorgente('src/app');
     for (const t of [
-        "import { AUTHOR, LICENCE, CREDIT, LICENCE_ROW } from './licenza.js';",
         "id: 'credits'",
         "action: () => route('sources')",
         'function sourceRows() { return [LICENCE_ROW,',
@@ -88,5 +87,6 @@ test('pagina: la riga della barra in basso entra in ogni larghezza e la voce «A
     ])
         assert.ok(app.includes(t), t);
     // The site ships the licence files.
-    assert.ok(read('scripts/build.mjs').includes("['LICENSE','LICENSE.md','THIRD_PARTY_NOTICES.md'"));
+    const build = read('scripts/build.mjs');
+    for (const f of ['LICENSE', 'LICENSE.md', 'THIRD_PARTY_NOTICES.md']) assert.ok(build.includes(`'${f}'`), f);
 });

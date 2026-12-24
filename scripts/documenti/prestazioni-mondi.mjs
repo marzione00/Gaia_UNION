@@ -222,7 +222,7 @@ export function explorerCost(w, calls = 20000) {
     return ((performance.now() - t) / calls) * 1000;
 }
 
-const dec = (v, n = 1) => v.toFixed(n).replace('..', ',');
+const dec = (v, n = 1) => v.toFixed(n).replace('.', ',');
 const int = v => Math.round(v).toLocaleString('it-IT');
 const mega = v => dec(v / 1e6, 2) + ' milioni';
 const KIND_NAMES = {

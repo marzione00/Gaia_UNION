@@ -13,6 +13,7 @@ import {
     keyName
 } from '../../src/navigation/tasti.js';
 import { fresh, cleanState } from '../../src/store.js';
+import { CRUISER_KEYS, EXPLORER_KEYS, FLIGHT_KEYS, HELD_KEYS } from '../../src/app/input/vehicle-keys.js';
 import { sorgente } from '../aiuti/sorgenti.mjs';
 
 const read = p => fs.readFileSync(new URL('../../' + p, import.meta.url), 'utf8');
@@ -58,47 +59,50 @@ test('tabella: ogni luogo ha i suoi tasti, ogni pulsante nominato esiste, un tas
 });
 
 test('gestore: i tasti della tabella sono quelli che il codice ascolta', () => {
-    const handler = app.slice(
-        app.indexOf("window.addEventListener('keydown'"),
-        app.indexOf("editor.addEventListener('input'")
-    );
-    const branch = (from, to) => handler.slice(handler.indexOf(from), handler.indexOf(to));
-    const flight = branch('state.flight && !e.ctrlKey', 'state.cruise && !e.ctrlKey'),
-        cruise = branch('state.cruise && !e.ctrlKey', 'state.explore && state.avatar && !e.ctrlKey'),
-        foot = branch(
-            'state.explore && state.avatar && !e.ctrlKey',
-            'pressButtonKey(e)) { e.preventDefault(); return; }\n        if (e.key ==='
-        );
-    for (const [place, part] of [
-        ['volo', flight],
-        ['incrociatore', cruise],
-        ['piedi', foot]
+    for (const [place, keys] of [
+        ['volo', FLIGHT_KEYS],
+        ['incrociatore', CRUISER_KEYS],
+        ['piedi', EXPLORER_KEYS]
     ])
-        for (const [keys] of KEYS[place])
-            for (const k of keys)
-                if (/^[A-Z]$/.test(k)) assert.ok(part.includes(`'${k.toLowerCase()}'`), `${place}: ${k} non gestito`);
+        for (const [names] of KEYS[place])
+            for (const k of names)
+                if (/^[A-Z]$/.test(k)) {
+                    const key = k.toLowerCase();
+                    assert.ok(
+                        key in keys || HELD_KEYS.includes(key) || (place === 'piedi' && key === 'm'),
+                        `${place}: ${k} non gestito`
+                    );
+                }
     // In the system, in orbit, at the station and in the docks the keys run the buttons of the table.
-    assert.match(handler, /\['sistema', 'orbita', 'superficie'\]\.includes\(keyPlace\(S\)\)[^\n]*pressButtonKey\(e\)/);
-    assert.match(handler, /S\.cruise\.dock && !e\.repeat && pressButtonKey\(e\)/);
+    const buttons = app.funzione('buttonKeys');
+    assert.ok(
+        buttons.includes("['sistema', 'orbita', 'superficie'].includes(keyPlace(state))") &&
+            buttons.includes('pressButtonKey(e)')
+    );
+    assert.ok(app.funzione('cruiserKeys').includes('pressButtonKey(e)'));
     for (const place of ['sistema', 'orbita', 'superficie', 'attracco', 'porto'])
         for (const [keys, , id] of KEYS[place])
             if (!keys.includes('Esc') && !keys.includes('Spazio') && !keys.some(k => /^[←→↑↓+−]$/.test(k)))
                 assert.ok(id, `${place}: ${keys} senza pulsante`);
     // Space pauses the motion in the views of the map and says so.
-    assert.match(
-        handler,
-        /S\.paused = !state\.paused;\n\s+say\(state\.paused \? 'Moto in pausa: Spazio lo riprende\.'/
-    );
-    // Esc and Backspace stay with the cruiser before the climb of one level, which led to the galaxy.
-    assert.ok(
-        handler.indexOf("(e.key === 'Escape' || e.key === 'Backspace') && state.scene === 'system' && state.cruise") <
-            handler.indexOf("e.key === 'Backspace' && !state.menu")
-    );
-    // H opens the guide everywhere on the canvas, before the branches that keep the keys.
-    assert.ok(handler.indexOf("['h', 'H', '?'].includes(e.key)") < handler.indexOf('state.flight && !e.ctrlKey'));
+    assert.ok(app.funzione('pauseKey').includes("say(state.paused ? 'Moto in pausa: Spazio lo riprende.'"));
+    // The order in which the handlers see a key: the guide first (H opens it everywhere on the canvas), then Esc and
+    // Backspace of the cruiser, before the climb of one level, which led to the galaxy; last the keys of the vehicles.
+    const order = app.funzione('HANDLERS').testo,
+        at = name => order.indexOf(name);
+    for (const [before, after] of [
+        ['guideKeys', 'flightKeys'],
+        ['cruiserBackKeys', 'backspaceKey'],
+        ['backspaceKey', 'flightKeys'],
+        ['flightKeys', 'cruiserKeys'],
+        ['cruiserKeys', 'explorerKeys'],
+        ['explorerKeys', 'buttonKeys']
+    ])
+        assert.ok(at(before) > 0 && at(before) < at(after), before + ' prima di ' + after);
+    assert.ok(app.funzione('guideKeys').includes("['h', 'H', '?'].includes(e.key)"));
     assert.ok(
         app.includes(
-            /ui\.keys = !mobile && !state\.touch; const place = keyPlace\(state\); ui\.keyOf = id => buttonKey\(place, id\);/
+            'ui.keys = !mobile && !state.touch; const place = keyPlace(state); ui.keyOf = id => buttonKey(place, id);'
         )
     );
     assert.ok(app.includes(/ui\.button\('key-guide', 'TASTI'/));

@@ -103,8 +103,7 @@ test('Lovelock: la zona abitabile del computer di bordo è l’intervallo delle 
 });
 
 test('Lovelock: i testi delle firme rispettano lo stile del sito', () => {
-    const text = sorgente('src/worlds/biosignatures.js');
-    const italian = [...text.matchAll(/'([^'\n]*[a-zà-ù][^'\n]*)'/g)].map(m => m[1]).filter(s => / /.test(s));
+    const italian = sorgente('src/worlds/biosignatures.js').frasi();
     assert.ok(italian.length > 20);
     for (const s of italian) {
         assert.doesNotMatch(s, /—/, s);

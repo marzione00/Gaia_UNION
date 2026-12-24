@@ -75,7 +75,7 @@ export function raresMarkdown(
         ''
     );
     out.push(
-        `L’impulso dello scanner rileva i siti e i luoghi rari entro ${SCAN_RANGE} unità (${(SCAN_RANGE / METRE / 1000).toFixed(1).replace('..', ',')} km) dall’esploratore, uno ogni ${SCAN_COOLDOWN / 1000} s; la bussola li mostra, con la base e la voce scelta, su una striscia che copre ${COMPASS_FIELD}° attorno alla direzione della vista. L’est è la direzione in cui sorge la stella del sito, il nord un quarto di giro a sinistra dell’est.`,
+        `L’impulso dello scanner rileva i siti e i luoghi rari entro ${SCAN_RANGE} unità (${(SCAN_RANGE / METRE / 1000).toFixed(1).replace('.', ',')} km) dall’esploratore, uno ogni ${SCAN_COOLDOWN / 1000} s; la bussola li mostra, con la base e la voce scelta, su una striscia che copre ${COMPASS_FIELD}° attorno alla direzione della vista. L’est è la direzione in cui sorge la stella del sito, il nord un quarto di giro a sinistra dell’est.`,
         ''
     );
     out.push(

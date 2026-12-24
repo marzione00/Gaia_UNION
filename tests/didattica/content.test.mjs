@@ -108,10 +108,10 @@ test('Quiz: quesiti identici alla V7, pagine verificate sulla dispensa', () => {
     a.forEach((q, i) => {
         assert.equal(senzaFonte(q), senzaFonte(b[i]), q.id);
         // La dispensa distribuita porta quel quesito e quella soluzione proprio su quelle pagine.
-        assert.match(pdf[b[i].source.pdfPage - 1].text, new RegExp('Quesito ' + q.id.replace('..', '\\.')), q.id);
+        assert.match(pdf[b[i].source.pdfPage - 1].text, new RegExp('Quesito ' + q.id.replace('.', '\\.')), q.id);
         assert.match(
             pdf[b[i].source.solutionPdfPage - 1].text,
-            new RegExp('Soluzione ' + q.id.replace('..', '\\.')),
+            new RegExp('Soluzione ' + q.id.replace('.', '\\.')),
             q.id
         );
     });
@@ -130,7 +130,7 @@ test('Lezioni: sezioni e notazione LaTeX conservate, pagine verificate sulla dis
                 testo = pdf[t.printedPage + 12 - 1].text;
             assert.match(
                 testo,
-                new RegExp(`(?<![0-9])${sezione.replace('..', '\\.')}(?![0-9])`),
+                new RegExp(`(?<![0-9])${sezione.replace('.', '\\.')}(?![0-9])`),
                 `${id} ${sezione}: la pagina stampata ${t.printedPage} non la contiene`
             );
             const math = x => x.match(/\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\]/g) || [];

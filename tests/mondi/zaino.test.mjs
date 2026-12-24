@@ -20,6 +20,7 @@ import { planetSurface, planetGenomes } from '../../src/worlds/surface.js';
 import { prepareZone } from '../../src/worlds/lander.js';
 import { cleanExplore } from '../../src/store.js';
 import { jetMeshes } from '../../src/scene/world/meshes.js';
+import { HELD_KEYS } from '../../src/app/input/vehicle-keys.js';
 import { sorgente } from '../aiuti/sorgenti.mjs';
 const { world, buildCost } = await import('../../scripts/documenti/prestazioni-mondi.mjs');
 // The jetpack and the quick travel between the places discovered (1.76.0).
@@ -148,12 +149,12 @@ test('zaino nella scheda «Che cosa succede» del salto', () => {
             ['Tempo di volo', 'Zaino a reazione', 'Salita con lo zaino', 'Ultimo salto misurato']
         );
         assert.equal(x.rows[5][1], '14 m/s² per 1,2 s');
-        assert.equal(x.rows[6][1], `${P.height.toFixed(1).replace('..', ',')} m, sulla Terra 10,1 m`);
+        assert.equal(x.rows[6][1], `${P.height.toFixed(1).replace('.', ',')} m, sulla Terra 10,1 m`);
         assert.equal(x.rows[7][1], 'nessuno, premi SALTA · zaino 3,3 m');
         const t = x.concept.text;
         assert.ok(
-            t.includes(`l'accelerazione netta è ${P.net.toFixed(2).replace('..', ',')} m/s²`) &&
-                t.includes(`in tutto ${P.height.toFixed(1).replace('..', ',')} m sopra il punto di stacco`),
+            t.includes(`l'accelerazione netta è ${P.net.toFixed(2).replace('.', ',')} m/s²`) &&
+                t.includes(`in tutto ${P.height.toFixed(1).replace('.', ',')} m sopra il punto di stacco`),
             t
         );
         for (const r of STYLE) assert.ok(!r.test(t), r);
@@ -282,11 +283,11 @@ test('zaino e viaggio rapido nel mondo e nell’app', () => {
     A.y = g0 + 15;
     const c = w.desiredCamera('surface', st);
     assert.ok(c.target[1] >= g0 + 14 + 1.1 - 1e-6 && c.target[1] <= g0 + 15 + 1.1, c.target[1] - g0);
+    assert.ok(HELD_KEYS.includes(' '), 'la barra spaziatrice agisce finché è premuta');
     const app = sorgente('src/app');
     for (const t of [
         "boost: key(' ') || state.jumpHeld != null",
-        "held.add(' ')",
-        'state.jumpHeld = e.pointerId',
+        "'explore-jump': 'jumpHeld'",
         'function discover(',
         'discover(site.id)',
         'discover(rare.id)',

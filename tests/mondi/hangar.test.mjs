@@ -167,7 +167,7 @@ test('hangar: pannello, anteprima e testi', () => {
             w.includes('if (this.landerReady !== currentShip().key)')
     );
     for (const s of SHIPS) for (const r of STYLE) assert.ok(!r.test(s.text) && !r.test(s.role), s.key);
-    for (const t of [...app.matchAll(/`(Nave \$\{ship\.name\}[^`]*)`/g)].map(m => m[1]))
+    for (const t of sorgente('src/app/screens/orbit/hangar.js').frasi())
         for (const r of STYLE) assert.ok(!r.test(t), t);
     for (const r of STYLE) assert.ok(!r.test(read('CHANGELOG.md').split('\n# ')[0]), r);
 });

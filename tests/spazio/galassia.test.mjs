@@ -23,7 +23,7 @@ import {
 const STYLE = [/—/, /\bnon (solo|soltanto)\b/i, /\bnon\b[^.;:\n]{0,80}\bma\b/i, /\bnon\b[^.;\n]{0,70}:/i, /, e non /i];
 const read = p => fs.readFileSync(new URL('../../' + p, import.meta.url), 'utf8');
 const prose = md => md.split('\n\n').filter(p => !p.startsWith('|') && !p.startsWith('#'));
-const dec = (v, n) => v.toFixed(n).replace('..', ',');
+const dec = (v, n) => v.toFixed(n).replace('.', ',');
 const systems = Array.from({ length: 30 }, (_, id) => minorBodies({ ...systemArchitecture(id), id }));
 let shared = null;
 const scene = () => (shared ??= world('high'));
@@ -155,7 +155,7 @@ test('documentazione: PRESTAZIONI.md generato dallo script, con cinture e comete
     for (const l of rows) {
         const c = l.split('|').map(x => x.trim());
         const draws = +c[5].split('/')[1].replace(/\./g, ''),
-            tri = parseFloat(c[6].replace(',', '..')) * 1e6,
+            tri = parseFloat(c[6].replace(',', '.')) * 1e6,
             inst = +c[7].replace(/\./g, '');
         assert.ok(draws > 50 && draws <= BUDGET.draws && tri <= BUDGET.triangles && inst <= BUDGET.instances, l);
     }
@@ -255,13 +255,13 @@ test('documentazione della serie: GALASSIA_VIVA.md riporta i numeri del codice e
         )
     );
     // Following: distances and limits of the zoom.
-    const z = k => String(FOLLOW_ZOOM[k]).replace('..', ',');
+    const z = k => String(FOLLOW_ZOOM[k]).replace('.', ',');
     assert.ok(
         md.includes(
             `${z('star')} per la stella, ${z('planet')} per un pianeta, ${z('station')} per una stazione, ${z('comet')} per una cometa, ${z('ship')} per una nave, ${z('service')} per un mezzo di servizio e ${z('belt')} semilarghezze per una cintura`
         )
     );
-    assert.ok(md.includes(`fra ${String(FOLLOW_LIMITS[0]).replace('..', ',')} e ${FOLLOW_LIMITS[1]} raggi`));
+    assert.ok(md.includes(`fra ${String(FOLLOW_LIMITS[0]).replace('.', ',')} e ${FOLLOW_LIMITS[1]} raggi`));
     // The map of the concepts: every unit of the panel, each with its title, and each object with the units it leads to.
     const map = md
         .split('\n')

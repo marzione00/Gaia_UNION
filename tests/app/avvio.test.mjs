@@ -44,8 +44,8 @@ test('Avvio: senza pagina non fa nulla, e il sito lo chiama a ogni fase', () => 
     avanza(0.5, 'prova');
     concludi();
     annulla();
-    const quote = [...app.matchAll(/avanza\((\.\d+)/g)].map(m => Number(m[1]));
-    assert.ok(quote.length >= 5);
+    const quote = [...app.funzione('open').testo.matchAll(/avanza\((0\.\d+)/g)].map(m => Number(m[1]));
+    assert.ok(quote.length >= 4);
     assert.deepEqual(
         quote,
         [...quote].sort((a, b) => a - b)

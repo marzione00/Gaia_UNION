@@ -26,7 +26,7 @@ const median = list => {
 };
 const pct = v =>
         v < 1 && Math.round(v * 100) === 100
-            ? (Math.floor(v * 1000) / 10).toFixed(1).replace('..', ',') + '%'
+            ? (Math.floor(v * 1000) / 10).toFixed(1).replace('.', ',') + '%'
             : Math.round(v * 100) + '%',
     thePct = v => {
         const n = Math.round(v * 100);

@@ -183,7 +183,7 @@ test('meteo: la fisica con i numeri della Terra e dei pianeti', () => {
             const x = w.weatherSubject(),
                 v = whatHappens(x),
                 c = C[i],
-                dec = (y, d) => y.toFixed(d).replace('..', ',');
+                dec = (y, d) => y.toFixed(d).replace('.', ',');
             assert.equal(v.tag, 'METEO');
             assert.ok(v.rows.length >= 4 && v.rows.length <= 6);
             assert.ok(v.concept.text.length <= 360, v.concept.text);
@@ -257,7 +257,7 @@ test('meteo nel mondo e nell’app: luce, nebbia, particelle entro i limiti, dia
     for (const t of [
         "'explore-weather', 'METEO'",
         "followGround('meteo')",
-        "state.groundFollow.k === 'meteo' ? world.weatherSubject()",
+        "followed.k === 'meteo' ? world.weatherSubject()",
         'function weatherSeen(',
         'Meteo osservato: ',
         '`Meteo: ${text}. METEO ne spiega la fisica.`'

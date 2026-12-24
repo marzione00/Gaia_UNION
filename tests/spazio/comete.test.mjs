@@ -253,7 +253,7 @@ test('pannelli: cometa, cintura, sciame di un pianeta e minatore della cintura',
     assert.equal(v.pages[0].concept.unit, 'physics-12');
     assert.equal(v.pages[1].concept.unit, 'chemistry-11');
     assert.ok(
-        v.pages[0].concept.text.includes(visViva(c.q, c.a, M).toFixed(1).replace('..', ',') + ' km/s al perielio')
+        v.pages[0].concept.text.includes(visViva(c.q, c.a, M).toFixed(1).replace('.', ',') + ' km/s al perielio')
     );
     assert.ok(v.pages[0].concept.text.includes('Halley'));
     assert.ok(v.pages[1].concept.text.includes('pressione della luce'));
@@ -382,7 +382,7 @@ test('pannelli: cometa, cintura, sciame di un pianeta e minatore della cintura',
                 r[1] ===
                 Math.sqrt(2.7 ** 3)
                     .toFixed(2)
-                    .replace('..', ',') +
+                    .replace('.', ',') +
                     ' anni'
         )
     );

@@ -179,7 +179,7 @@ test('ogni lezione segue il percorso, nelle due lingue', () => {
         uguali(
             h =>
                 [...h.matchAll(/<div class="libro-formula">([\s\S]*?)<\/div>/g)].map(m =>
-                    m[1].replaceAll('{,}', '..').replace(/\\text\{[^}]*\}/g, '')
+                    m[1].replaceAll('{,}', '.').replace(/\\text\{[^}]*\}/g, '')
                 ),
             'formule'
         );

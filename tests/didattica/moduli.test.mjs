@@ -241,7 +241,6 @@ test("moduli: la vista dell'app usa l'indice e i suoi pulsanti", () => {
         view = sorgente('src/moduli/vista.js'),
         css = sorgente('src/book/reader.css'),
         store = sorgente('src/store.js');
-    assert.ok(app.includes(/import \{ ModuleView, moduleKey, splitKey \} from '\.\/moduli\/vista\.js'/));
     for (const s of [
         "ui.button('modules'",
         "ui.button('explore-module'",

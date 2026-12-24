@@ -264,8 +264,8 @@ test('pannello «Che cosa succede» a terra: numeri dal vivo e un concetto delle
             if (x.kind === 'mandria') {
                 const none = (1 - VIGILANCE) ** x.n;
                 assert.ok(
-                    v.concept.text.includes(`= ${(1 - none).toFixed(2).replace('..', ',')}`) ||
-                        v.concept.text.includes((1 - none).toFixed(2).replace('..', ','))
+                    v.concept.text.includes(`= ${(1 - none).toFixed(2).replace('.', ',')}`) ||
+                        v.concept.text.includes((1 - none).toFixed(2).replace('.', ','))
                 );
             }
             if (x.kind === 'sole' && x.height > 0)
@@ -273,7 +273,7 @@ test('pannello «Che cosa succede» a terra: numeri dal vivo e un concetto delle
                     v.concept.text.includes(
                         Math.sin((x.height * Math.PI) / 180)
                             .toFixed(2)
-                            .replace('..', ',')
+                            .replace('.', ',')
                     )
                 );
         }
@@ -283,7 +283,6 @@ test('pannello «Che cosa succede» a terra: numeri dal vivo e un concetto delle
     assert.ok(SPEED.sprint > SPEED.flee && SPEED.sprint * HUNT.sprintTime > HUNT.sprintFrom);
     const app = sorgente('src/app');
     assert.ok(
-        app.includes('followPanel({ subject: ground }, tint, stopGround)') &&
-            app.includes("ui.button('ground-sun', 'SOLE'")
+        app.includes('followPanel({ subject }, tint, stopGround)') && app.includes("ui.button('ground-sun', 'SOLE'")
     );
 });

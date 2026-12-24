@@ -78,7 +78,7 @@ test('mondi: 3430 modelli con identificatori unici e indirizzi del catalogo', as
     const app = sorgente('src/app'),
         scene = sorgente('src/scene/world.js');
     for (const t of [
-        "json('content/worlds/modelli.json')",
+        "optional('content/worlds/modelli.json')",
         "'craft-family-'",
         "'explore-model', '3D'",
         'function entryModel(e)',
@@ -179,7 +179,7 @@ test('mondi: documenti della serie, mappa dei concetti e prestazioni entro i lim
     for (const f of ['docs/CATALOGO_MONDI.md', 'docs/PRESTAZIONI_MONDI.md', 'content/worlds/modelli.json'])
         assert.ok(md.includes('`' + f + '`'), f);
     const p = await read('docs/PRESTAZIONI_MONDI.md'),
-        num = t => Number(t.replace(/\./g, '').replace(',', '..'));
+        num = t => Number(t.replace(/\./g, '').replace(',', '.'));
     assert.ok(
         p.startsWith('# Prestazioni misurate della serie «Mondi vivi»') &&
             p.includes('`node scripts/documenti/prestazioni-mondi.mjs`') &&

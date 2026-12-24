@@ -175,7 +175,7 @@ test("ricerca: l'app apre la ricerca, riprende l'ultima attività e unisce i per
         'content/ricerca/indice.json'
     ])
         assert.ok(app.includes(s), s);
-    assert.ok(course.includes('drawPathsUI(ui,state,top=104)') && course.includes("'Percorsi delle unità'"));
+    assert.ok(course.includes('drawPathsUI(U, state, top = 104)') && course.includes("'Percorsi delle unità'"));
     assert.ok(
         lib.includes("['percorsi', 'Percorsi tematici']") && lib.includes('onUnitPaths') && lib.includes('loadPaths()')
     );

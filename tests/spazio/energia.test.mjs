@@ -17,8 +17,8 @@ const style = (t, max) => {
     for (const r of STYLE) assert.ok(!r.test(t), t);
     for (const ch of t) assert.ok(ch in glyphs, `«${ch}» in ${t}`);
 };
-const dec = (v, k = 2) => v.toFixed(k).replace('..', ','),
-    num = t => Number(t.replace(',', '..')),
+const dec = (v, k = 2) => v.toFixed(k).replace('.', ','),
+    num = t => Number(t.replace(',', '.')),
     log2 = v => Math.log(v) / Math.LN2;
 const run = (seed, end) => {
     const F = new Frontier(seed, 0);

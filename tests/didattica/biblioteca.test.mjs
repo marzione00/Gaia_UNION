@@ -292,7 +292,7 @@ test("biblioteca: i sottotitoli della ricerca corrispondono ai moduli, l'app col
         "kind: 'module'",
         'goToModule(e)',
         'syncLibrary()',
-        "hit?.type==='module'"
+        "p.type === 'module'"
     ])
         assert.ok(app.includes(s), s);
     for (const s of ['drawSignals(s)', "makeMesh('module-column'", 'instanceMode:5']) assert.ok(world.includes(s), s);

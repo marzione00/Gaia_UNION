@@ -22,6 +22,8 @@ import { aironeModel, dockTubeModel } from '../../src/craft/airone.js';
 import { cleanState, fresh } from '../../src/store.js';
 import { milestones } from '../../src/navigation/taccuino.js';
 import { CRAFT } from '../../src/craft/registry.js';
+import { attracca } from '../../src/app/cruise/dock.js';
+import { CRUISER_KEYS } from '../../src/app/input/vehicle-keys.js';
 import { sorgente } from '../aiuti/sorgenti.mjs';
 // Docking of the cruiser at the stations of the systems (1.101.0).
 const STYLE = [
@@ -234,14 +236,11 @@ test('attracco: comandi, pannelli e testi nell’applicazione', () => {
     for (const f of ['attracca', 'leaveDock']) assert.ok(app.includes(new RegExp(`\\b${f}\\b[,\\s}]`)), f);
     for (const id of ['cruise-dock', 'dock-leave', 'dock-info', 'dock-drill', 'dock-catalog'])
         assert.ok(app.includes(`'${id}'`), id);
-    assert.ok(app.includes(/c === 'p'/));
+    assert.equal(CRUISER_KEYS.p, attracca);
     assert.ok(app.includes(/Registro degli attracchi/));
     assert.ok(world.includes(/dockSite\(s,system,k\)/));
     assert.ok(world.includes(/'dock-tube'/));
-    const part = app.slice(app.indexOf('const dockSite'), app.indexOf('function toggleHangar'));
-    assert.ok(part.length > 4000);
-    for (const r of STYLE) {
-        assert.ok(!r.test(part), String(r));
-        assert.ok(!sorgente('src/scene/cruise.js').includes(r), String(r));
-    }
+    const texts = sorgente('src/app/cruise', 'src/scene/cruise.js').frasi();
+    assert.ok(texts.length > 60, texts.length);
+    for (const t of texts) for (const r of STYLE) assert.ok(!r.test(t), t);
 });

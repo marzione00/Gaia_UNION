@@ -85,8 +85,8 @@ test('pannelli: numeri ricalcolati per navi, stazioni, mezzi di servizio, pianet
     );
     const speed = 47.3 / 34.6;
     assert.equal(v.concept.unit, 'physics-03');
-    assert.ok(v.rows.some(r => r[1] === speed.toFixed(2).replace('..', ',') + ' u/s'));
-    assert.ok(v.concept.text.includes((12.1 / speed).toFixed(1).replace('..', ',') + ' s'));
+    assert.ok(v.rows.some(r => r[1] === speed.toFixed(2).replace('.', ',') + ' u/s'));
+    assert.ok(v.concept.text.includes((12.1 / speed).toFixed(1).replace('.', ',') + ' s'));
     assert.ok(v.concept.text.includes('frena per attraccare'), 'nave in frenata');
     assert.ok(
         check(
@@ -250,9 +250,9 @@ test('pannelli: numeri ricalcolati per navi, stazioni, mezzi di servizio, pianet
         );
         assert.equal(v.concept.unit, 'physics-13');
         const omega = role === 'ronda' ? (2 * Math.PI) / 80 : facts.omega;
-        assert.ok(v.concept.text.includes((omega * facts.R).toFixed(3).replace('..', ',') + ' u/s'), role);
+        assert.ok(v.concept.text.includes((omega * facts.R).toFixed(3).replace('.', ',') + ' u/s'), role);
         assert.ok(
-            v.rows.some(r => r[1] === ((2 * Math.PI) / omega).toFixed(1).replace('..', ',') + ' s'),
+            v.rows.some(r => r[1] === ((2 * Math.PI) / omega).toFixed(1).replace('.', ',') + ' s'),
             role
         );
     }

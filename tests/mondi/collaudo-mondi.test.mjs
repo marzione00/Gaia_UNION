@@ -175,7 +175,7 @@ test('grafica che si adatta al dispositivo finché non la si sceglie', () => {
         'store.data.preferences.graphicsSet=true',
         'Grafica alleggerita a «',
         'Grafica riportata a «',
-        'document.hasFocus?.() !== false'
+        'document.hasFocus?.() === false'
     ])
         assert.ok(app.includes(t), t);
 });

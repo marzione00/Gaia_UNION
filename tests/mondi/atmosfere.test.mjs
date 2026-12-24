@@ -51,7 +51,7 @@ const subject = (i, hidden = null) => {
         hidden
     };
 };
-const it = (v, k) => v.toFixed(k).replace('..', ',');
+const it = (v, k) => v.toFixed(k).replace('.', ',');
 test('pagine: orbita, atmosfera e cielo per i 125 pianeti delle unità, con i numeri delle schede', () => {
     for (const id of ['physics-26', 'biology-23']) {
         const m = modules.find(x => x.id === id);

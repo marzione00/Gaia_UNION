@@ -62,12 +62,13 @@ test('compat: Safari, iPhone e iPad', () => {
             /for \(const type of \['pointerdown', 'pointerup', 'touchend', 'click', 'keydown'\]\) window\.addEventListener\(type, unlockSound/
         )
     );
+    assert.ok(app.includes("canvas.addEventListener('gesturechange', gestureChanged)"));
     assert.ok(
-        app.includes(
-            /canvas\.addEventListener\('gesturechange', e => \{ e\.preventDefault\(\);[^\n]*if \(!input.pinch && k > 0/
-        )
+        app.funzione('gestureChanged').includes('e.preventDefault()') &&
+            app.funzione('gestureChanged').includes('!input.pinch')
     );
-    assert.ok(app.includes(/addEventListener\('webglcontextrestored', \(\) => \{[^\n]*location\.reload\(\)/));
+    assert.ok(app.includes("canvas.addEventListener('webglcontextrestored', contextRestored)"));
+    assert.ok(app.funzione('contextRestored').includes('location.reload()'));
 });
 
 test('dispositivi: impaginazione su tablet, telefoni e schermi di circa 1000 pixel', () => {
@@ -79,20 +80,16 @@ test('dispositivi: impaginazione su tablet, telefoni e schermi di circa 1000 pix
     assert.ok(atlas.includes(/if\(text!==full&&text\.length>1\)text=text\.slice\(0,-1\)\.trimEnd\(\)\+'…'/));
     assert.ok(app.includes(/function fitText\(s, w, style = 'micro', track = 0\)/));
     // Topics on phones: two lines of title, the count above the buttons.
-    assert.ok(app.includes(/if \(mobile\) wrapClipText\(m\.title, tx, yy \+ 10, tw, 'mini', C\.pale, 2\);/));
-    assert.ok(app.includes(/mobile \? h - 106 : h - 72, 'micro', C\.muted, \{ align: 'center' \}\);/));
+    assert.ok(app.includes("if (mobile) wrapClipText(m.title, tx, yy + 10, tw, 'mini', palette.pale, 2)"));
+    assert.ok(app.includes("mobile ? h - 106 : h - 72, 'micro', palette.muted, { align: 'center' }"));
     // The zoom of the system clear of FLY VIATOR, the bands under the header without overlaps.
     assert.ok(app.includes(/const zx=Math\.max\(w\/2-66,263\+220\+12\);/));
-    assert.ok(
-        app.includes(
-            /function titleFade\([^\n]*at = i => Math\.round\(y0 \+ \(y1 - y0\) \* i \/ n\);[^\n]*renderer\.rect\(0, at\(i\), renderer\.w, at\(i \+ 1\) - at\(i\)/
-        )
-    );
+    assert.ok(app.funzione('titleFade').includes('renderer.rect(0, at(i), renderer.w, at(i + 1) - at(i)'));
     // Messages have a band of their own since 3.1.0: tests/app/fogli.test.mjs.
     // The guide opens by itself only where it covers nothing; the bottom back button in a free stretch.
     assert.ok(
         app.includes(
-            /if \(covers\) sayAfter\('H, o il pulsante TASTI in basso, apre l’elenco dei tasti di questa vista\.'\); else state\.keyGuide = true;/
+            "if (covers) sayAfter('H, o il pulsante TASTI in basso, apre l’elenco dei tasti di questa vista.'); else state.keyGuide = true;"
         )
     );
     assert.ok(

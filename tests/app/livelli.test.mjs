@@ -106,16 +106,16 @@ test('livelli: due dita avvicinano e allontanano la camera', () => {
 test('livelli nell’app: pulsante ←, percorso cliccabile, tasti, rotella, dita e indietro del browser', () => {
     const app = sorgente('src/app');
     for (const t of [
-        "ui.button('level-up', label, x, y, bw, 30, backToParent, { small: true })",
+        "ui.button('level-up', label, x, y, bw, 30, backToParent",
         "'Torna ' + (/^[AaÀà]/.test(up.name) ? 'ad ' : 'a ') + up.name + ' (Esc)'",
         'function levelTrail(m, extra = [], system = true)',
         'title(levelTrail(m,[],false),system.name,',
         'title(levelTrail(m), m.title,',
         "title(levelTrail(m, [['SUPERFICIE', null]]), m.title,",
-        "title(levelTrail(m, [['SUPERFICIE', stopExplore], ['ESPLORAZIONE', null]]), m.title,",
-        "e.key === 'Backspace' && !state.menu && !state.settings && !state.editing && (parentOf(state) || pageBack())",
+        "levelTrail(m, [['SUPERFICIE', stopExplore], ['ESPLORAZIONE', null]])",
+        "if (e.key !== 'Backspace' || !free() || !(parentOf(state) || pageBack())) return false",
         "(state.scene === 'surface' && !state.explore && e.deltaY > 0)",
-        'changeZoom(pinchFactor(input.pinch.d, d))',
+        'changeZoom(pinchFactor(pinch.d, d))',
         'const moved = navigation.move(state,p.scene,p); if (world) leaveView(moved, p);',
         "if (z.go) { if (state.scene === 'galaxy') apriFrontiera({}); else backToParent(); Object.assign(state, { pull: 0, pullAt: performance.now(), pullHold: true }); }",
         "if (p.kind === 'stations') stopExplore();"

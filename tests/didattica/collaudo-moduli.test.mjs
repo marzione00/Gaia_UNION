@@ -178,7 +178,7 @@ test('la pagina del programma dei moduli e la guida per il docente', () => {
     for (const t of [
         'M.length >= 17',
         'words >= 22000',
-        'ex / words >= .12 && ex / words <= .18',
+        'ex / words >= 0.12 && ex / words <= 0.18',
         'size >= 12',
         'exercises >= 12'
     ])

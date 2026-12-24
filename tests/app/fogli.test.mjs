@@ -172,7 +172,7 @@ test('il quadro dello studio conta unità, moduli e concetti di ogni disciplina'
 });
 
 test('i messaggi hanno la loro fascia, lontano da testi e pulsanti', () => {
-    const f = app.slice(app.indexOf('function messageBand()'), app.indexOf('function messagePieces('));
+    const f = app.funzione('messageBand');
     assert.ok(f.includes('mobile ? { x: 14, y: 55, w: w - 28, h: 41 } : { x: 14, y: h - 34, w: stop - 14, h: 32 }'));
     assert.ok(!app.includes('const ph = 62 + up'));
 });

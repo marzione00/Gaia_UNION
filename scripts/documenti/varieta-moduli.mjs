@@ -27,7 +27,7 @@ const median = l => {
     const s = [...l].sort((a, b) => a - b);
     return s.length % 2 ? s[(s.length - 1) / 2] : (s[s.length / 2 - 1] + s[s.length / 2]) / 2;
 };
-const dec = (v, d = 0) => v.toFixed(d).replace('..', ',');
+const dec = (v, d = 0) => v.toFixed(d).replace('.', ',');
 const num = v => v.toLocaleString('it-IT');
 const pct = (a, b) => dec((a / b) * 100, 0) + '%';
 

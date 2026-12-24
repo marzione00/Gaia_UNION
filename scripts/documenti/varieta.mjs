@@ -25,7 +25,7 @@ const quantile = (l, q) => {
     const s = [...l].sort((a, b) => a - b);
     return s[Math.min(s.length - 1, Math.floor(q * s.length))];
 };
-const dec = (v, d = 0) => v.toFixed(d).replace('..', ',');
+const dec = (v, d = 0) => v.toFixed(d).replace('.', ',');
 /** A share as a percentage; a share just below 1 keeps one decimal, so it never reads as 100%. */
 const pct = v =>
     v < 1 && Math.round(v * 100) === 100 ? dec(Math.floor(v * 1000) / 10, 1) + '%' : dec(v * 100, 0) + '%';

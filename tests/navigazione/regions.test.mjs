@@ -100,7 +100,7 @@ test('Sintesi: i dati dei mondi coincidono con le schede NASA e con i valori del
     assert.match(row(mars, 'Luce del Sole'), /0,43 volte/);
     assert.equal((CALIBRATION.mars.irradiance / 1361).toFixed(2), '0.43');
     const ref = Object.fromEntries(REFERENCE_WORLDS.map(r => [r.name, r.phi]));
-    assert.equal(row(venus, 'Squilibrio chimico'), String(ref.Venere).replace('..', ',') + ' J/mol');
+    assert.equal(row(venus, 'Squilibrio chimico'), String(ref.Venere).replace('.', ',') + ' J/mol');
     assert.equal(row(mars, 'Squilibrio chimico'), ref.Marte + ' J/mol');
     assert.match(modelText('venere'), /profondità ottica di 148/);
     assert.deepEqual(cleanVisited(['marte', 'giove', 'venere']), ['venere', 'marte']);

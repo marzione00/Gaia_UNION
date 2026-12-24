@@ -18,7 +18,7 @@ import {
 } from '../../src/worlds/weather.js';
 import { PLANET_TYPES } from '../../src/scene/planet-types.js';
 
-const dec = (v, d = 1) => v.toFixed(d).replace('..', ',');
+const dec = (v, d = 1) => v.toFixed(d).replace('.', ',');
 const speed = v => dec(v, v < 1 ? 2 : 1),
     density = v => dec(v, v < 0.1 ? 3 : 2);
 /** What each kind needs, in words. */

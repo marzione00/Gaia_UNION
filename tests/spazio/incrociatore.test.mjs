@@ -257,16 +257,14 @@ test('incrociatore: comandi, pannello e testi nell’applicazione', () => {
     assert.ok(world.includes(/drawCruiser/));
     assert.ok(world.includes(/\|incrociatore/));
     // The texts of the cruiser follow the style of the site.
-    const part = app.slice(app.indexOf('const CRUISER_NAME'), app.indexOf('function toggleHangar'));
-    assert.ok(part.length > 3000);
-    for (const r of STYLE) assert.ok(!r.test(part), String(r));
+    const cruise = sorgente('src/app/cruise'),
+        texts = sorgente('src/app/cruise', 'src/scene/cruise.js', 'src/craft/airone.js').frasi();
+    for (const t of texts) for (const r of STYLE) assert.ok(!r.test(t), t);
     for (const s of [
         'Autopilot disinserito: la nave è tua.',
         'Cruise in carica',
         'ORBIT ti porta intorno al pianeta',
         'A D e frecce, o trascina sulla vista, per virare e salire · W S motore · H guida dei tasti'
     ])
-        assert.ok(part.includes(s), s);
-    for (const r of STYLE)
-        assert.ok(!sorgente('src/scene/cruise.js').includes(r) && !sorgente('src/craft/airone.js').includes(r));
+        assert.ok(cruise.includes(s), s);
 });

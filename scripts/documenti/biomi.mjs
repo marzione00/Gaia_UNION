@@ -80,7 +80,7 @@ export function biomesMarkdown(
         ''
     );
     out.push(
-        `Dalla versione 1.71.0 la zona di atterraggio di ogni pianeta, un quadrato di circa ${((2 * EDGE) / METRE / 1000).toFixed(1).replace('..', ',')} km di lato, è un mosaico di biomi. Ogni pianeta ne ha da cinque a otto (${count(5)} pianeti ne hanno cinque, ${count(6)} sei, ${count(7)} sette e ${count(8)} otto), scelti fra i ${BIOMES.length} tipi del catalogo che appartengono alla sua famiglia e che la sua fisica consente: le foreste richiedono un’aria densa, le paludi e le lagune mari estesi, i campi di crateri dei deserti un’aria sottile, che frena poco i meteoriti e cancella lentamente i bordi. Il primo bioma di ogni elenco è quello dello stile del terreno del pianeta, che resta il terreno intorno alla base. Due pianeti non hanno mai lo stesso insieme di biomi.`,
+        `Dalla versione 1.71.0 la zona di atterraggio di ogni pianeta, un quadrato di circa ${((2 * EDGE) / METRE / 1000).toFixed(1).replace('.', ',')} km di lato, è un mosaico di biomi. Ogni pianeta ne ha da cinque a otto (${count(5)} pianeti ne hanno cinque, ${count(6)} sei, ${count(7)} sette e ${count(8)} otto), scelti fra i ${BIOMES.length} tipi del catalogo che appartengono alla sua famiglia e che la sua fisica consente: le foreste richiedono un’aria densa, le paludi e le lagune mari estesi, i campi di crateri dei deserti un’aria sottile, che frena poco i meteoriti e cancella lentamente i bordi. Il primo bioma di ogni elenco è quello dello stile del terreno del pianeta, che resta il terreno intorno alla base. Due pianeti non hanno mai lo stesso insieme di biomi.`,
         ''
     );
     out.push('## Come nasce la carta dei biomi', '');
@@ -125,11 +125,11 @@ export function biomesMarkdown(
         families = ['terrestrial', 'oceanic', 'desert', 'arctic', 'volcanic'];
     out.push('## Vita dei biomi', '');
     out.push(
-        `Dalla versione 1.72.0 piante e animali vivono in tutta la zona. Su ogni pianeta con vita ogni bioma diverso da quello della base ha una specie endemica, che vive soltanto lì: in tutto ${ends.length} specie endemiche (${kinds('plant')} piante, ${kinds('animal')} animali e ${kinds('fungus')} funghi), che si aggiungono alle ${species.flat().length} specie delle versioni precedenti; un pianeta ne ha al più ${most} in tutto. La forma dell’endemica è una di quelle del bioma che la fisica del pianeta consente: gli animali richiedono un’aria con densità almeno 0,2, i grandi animali almeno 0,35 e i volatori almeno ${String(FLIGHT).replace('..', ',')}. Le piante prendono il pigmento del pianeta; nei biomi con un colore proprio del suolo gli animali ne prendono una parte, per mimetismo, e le piante una parte minore. Gli erbivori mangiano le piante del loro bioma, i predatori i consumatori del bioma o del pianeta.`,
+        `Dalla versione 1.72.0 piante e animali vivono in tutta la zona. Su ogni pianeta con vita ogni bioma diverso da quello della base ha una specie endemica, che vive soltanto lì: in tutto ${ends.length} specie endemiche (${kinds('plant')} piante, ${kinds('animal')} animali e ${kinds('fungus')} funghi), che si aggiungono alle ${species.flat().length} specie delle versioni precedenti; un pianeta ne ha al più ${most} in tutto. La forma dell’endemica è una di quelle del bioma che la fisica del pianeta consente: gli animali richiedono un’aria con densità almeno 0,2, i grandi animali almeno 0,35 e i volatori almeno ${String(FLIGHT).replace('.', ',')}. Le piante prendono il pigmento del pianeta; nei biomi con un colore proprio del suolo gli animali ne prendono una parte, per mimetismo, e le piante una parte minore. Gli erbivori mangiano le piante del loro bioma, i predatori i consumatori del bioma o del pianeta.`,
         ''
     );
     out.push(
-        `Ogni bioma ospita anche le specie del pianeta il cui habitat vi si trova (pianure, alture, rive, zone calde o tutto il paesaggio); il bioma della base le ospita tutte, e l’endemica pesa ${ENDEMIC_WEIGHT} volte le altre nella scelta. In ogni gruppo di ${CHUNK} × ${CHUNK} unità attorno alla camera ci sono ${PLANTS_MOST} punti candidati per le piante: ciascuno porta una pianta con la quota del bioma, ridotta dove l’aria è rada e raccolta a chiazze da un rumore; sulla terraferma ogni gruppo ha poi una probabilità di ospitare un branco, una coppia di predatori o uno stormo pari a ${String(GROUP_SHARE).replace('..', ',')} volte la quota di animali del bioma. Gli animali della zona vagano su cerchi di 2-6 unità attorno al loro posto, 12-20 unità per i volatori, con una sosta di alcuni secondi ogni 30 secondi circa.`,
+        `Ogni bioma ospita anche le specie del pianeta il cui habitat vi si trova (pianure, alture, rive, zone calde o tutto il paesaggio); il bioma della base le ospita tutte, e l’endemica pesa ${ENDEMIC_WEIGHT} volte le altre nella scelta. In ogni gruppo di ${CHUNK} × ${CHUNK} unità attorno alla camera ci sono ${PLANTS_MOST} punti candidati per le piante: ciascuno porta una pianta con la quota del bioma, ridotta dove l’aria è rada e raccolta a chiazze da un rumore; sulla terraferma ogni gruppo ha poi una probabilità di ospitare un branco, una coppia di predatori o uno stormo pari a ${String(GROUP_SHARE).replace('.', ',')} volte la quota di animali del bioma. Gli animali della zona vagano su cerchi di 2-6 unità attorno al loro posto, 12-20 unità per i volatori, con una sosta di alcuni secondi ogni 30 secondi circa.`,
         ''
     );
     out.push(
@@ -166,7 +166,7 @@ export function biomesMarkdown(
         const d = data[i],
             e = endemics[i].map(sp => `*${sp.name}* (${BIOME[sp.biome].name.toLowerCase()})`);
         out.push(
-            `- **${titles[i]}** (pianeta ${i + 1}, ${PLANET_TYPES[g.family].name.toLowerCase()}): ${d.ids.map((id, t) => `${BIOME[id].name} ${d.cells[t]}`).join(', ')}.${e.length ? ' Endemiche: ' + e.join(', ') + '..' : ''}`
+            `- **${titles[i]}** (pianeta ${i + 1}, ${PLANET_TYPES[g.family].name.toLowerCase()}): ${d.ids.map((id, t) => `${BIOME[id].name} ${d.cells[t]}`).join(', ')}.${e.length ? ' Endemiche: ' + e.join(', ') + '.' : ''}`
         );
     });
     out.push('');

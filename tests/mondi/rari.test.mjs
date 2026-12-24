@@ -31,6 +31,8 @@ import { planetPhysics } from '../../src/worlds/planet-physics.js';
 import { EDGE, METRE } from '../../src/worlds/explorer.js';
 import { CORE } from '../../src/worlds/field.js';
 import { cleanExplore } from '../../src/store.js';
+import { impulse } from '../../src/app/exploration/scanner.js';
+import { EXPLORER_KEYS } from '../../src/app/input/vehicle-keys.js';
 import { sorgente } from '../aiuti/sorgenti.mjs';
 const { allRares, raresMarkdown } = await import('../../scripts/documenti/rari.mjs');
 const { world, measureSurface, buildCost } = await import('../../scripts/documenti/prestazioni-mondi.mjs');
@@ -46,7 +48,7 @@ const STYLE = [
 const it = (x, d = 1) =>
     x
         .toFixed(d)
-        .replace('..', ',')
+        .replace('.', ',')
         .replace(/^-(?=[\d,]*[1-9])/, '−')
         .replace(/^-/, '');
 const P = planetPhysics(),
@@ -331,13 +333,13 @@ test('luoghi rari nel mondo: rilievo, modelli, terreno sgombro, scanner e scheda
     assert.deepEqual(w.nearest([c.x, c.y, c.z]), { type: 'rare', index: s.rares.indexOf(c) });
     const r = measureSurface(ctx, i, 'high', 'lontano', { frames: 10 });
     assert.ok(r.draws.max <= 120, JSON.stringify(r.draws));
+    assert.equal(EXPLORER_KEYS.q, impulse);
     const app = sorgente('src/app');
     for (const t of [
         "type: 'rare', index: k",
         "'Luogo raro registrato: '",
         'function impulse()',
         'function compassHUD(',
-        "c === 'q'",
         "'Luoghi rari: '",
         'explore-pulse'
     ])

@@ -36,7 +36,7 @@ export function checkMissions(root) {
             for (const ref of d.references)
                 verify(
                     'fonte ' + ref.path,
-                    typeof ref.path === 'string' && !ref.path.includes('../..') && existsSync(resolve(root, ref.path))
+                    typeof ref.path === 'string' && !ref.path.includes('..') && existsSync(resolve(root, ref.path))
                 );
             verify('dominio del modello', JSON.stringify(d.experiment.domain) === JSON.stringify(DOMAIN));
             verify('legge di riferimento', JSON.stringify(d.experiment.reference) === JSON.stringify(REFERENCE_SIGNAL));

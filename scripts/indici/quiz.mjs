@@ -38,7 +38,7 @@ const STYLE = [
 ];
 
 const num = v => v.toLocaleString('it-IT');
-const pct = (a, b) => ((a / b) * 100).toFixed(0).replace('..', ',') + '%';
+const pct = (a, b) => ((a / b) * 100).toFixed(0).replace('.', ',') + '%';
 
 /** Every bank file of the programme, by name, in the order of the index of the modules. */
 export function bankFiles() {

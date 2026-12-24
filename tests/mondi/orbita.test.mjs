@@ -184,9 +184,7 @@ test('orbita: passaggi senza stacchi fra orbita e superficie, e testi', () => {
         assert.ok(app.includes(s), s);
     assert.ok(w.includes('if(P.flight&&P.plasma>.02)'));
     // The texts of the flight by the planet, in the house style.
-    const texts = [...app.matchAll(/`([^`]*(?:Rientro|Senz’aria|Aria di|propulsori|autopilota)[^`]*)`/g)].map(
-        m => m[1]
-    );
+    const texts = app.frasi().filter(t => /Rientro|Senz’aria|Aria di|propulsori|autopilota/.test(t));
     assert.ok(texts.length >= 4, texts.length);
     for (const t of texts) for (const s of STYLE) assert.ok(!s.test(t), t);
     for (const s of STYLE) assert.ok(!s.test(read('CHANGELOG.md').split('\n# ')[0]), s);

@@ -15,7 +15,7 @@ const style = (t, max) => {
     for (const r of STYLE) assert.ok(!r.test(t), t);
     for (const ch of t) assert.ok(ch in glyphs, `«${ch}» in ${t}`);
 };
-const dec = (v, k = 2) => v.toFixed(k).replace('..', ','),
+const dec = (v, k = 2) => v.toFixed(k).replace('.', ','),
     pct = (v, k = 1) => dec(v * 100, k) + ' %',
     r2 = v => Math.round(v * 100) / 100;
 const run = (seed, end) => {
@@ -139,7 +139,7 @@ test("scheda degli esercizi: dal Rapporto e dall'unità, risposta, svolgimento e
         f.draw();
         assert.equal(D.chosen[0], wrong);
         assert.deepEqual(layoutErrors(f), [], `risposta ${w}x${h}`);
-        assert.ok(f.A.semanticText().includes('La risposta corretta è ' + e.options[e.correct] + '..'));
+        assert.ok(f.A.semanticText().includes('La risposta corretta è ' + e.options[e.correct] + '.'));
         assert.ok(f.A.semanticText().includes(e.steps[0]));
         if (f.U.buttons.some(b => b.id === 'atlas-drill-option-' + e.correct)) {
             f.click('atlas-drill-option-' + e.correct);

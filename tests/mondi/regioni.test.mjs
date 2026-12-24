@@ -27,6 +27,9 @@ import { regionsOf, globe, RADIUS } from '../../src/worlds/globe.js';
 import { texelDirection } from '../../src/worlds/orbit-texture.js';
 import { METRE } from '../../src/worlds/explorer.js';
 import { cleanExplore } from '../../src/store.js';
+import { toggleChart } from '../../src/app/flight/chart.js';
+import { flightScan } from '../../src/app/flight/regions.js';
+import { FLIGHT_KEYS } from '../../src/app/input/vehicle-keys.js';
 import { sorgente } from '../aiuti/sorgenti.mjs';
 // The regions of the planet seen from the ship (1.97.0): chart, scanner of the ship, record and quick travel.
 const STYLE = [
@@ -199,8 +202,6 @@ test('regioni: comandi in volo, colonne dei luoghi e testi', () => {
     for (const s of [
         "B('fly-scan', 'SCANNER'",
         "B('fly-chart', 'MAP'",
-        "if (c === 'f' && !e.repeat) { flightScan(); return; }",
-        "if (c === 'm' && !e.repeat) { toggleChart(); return; }",
         "ui.button('chart-go', 'VIAGGIO RAPIDO'",
         'if (state.flight) flightLabels(mobile);',
         'chartUI(mobile);',
@@ -209,9 +210,10 @@ test('regioni: comandi in volo, colonne dei luoghi e testi', () => {
         assert.ok(app.includes(s), s);
     assert.ok(w.includes('if(s.flight&&s.flightBeacons)this.drawBeacons(s.flightBeacons);'));
     assert.ok(w.includes('(p.r||SCAN_RANGE)'));
+    assert.ok(FLIGHT_KEYS.f === flightScan && FLIGHT_KEYS.m === toggleChart);
     // The texts of the flight, of the scanner and of the chart, in the house style.
-    const texts = [...app.matchAll(/(?:say|wrapClipText)\(`([^`]+)`/g)]
-        .map(m => m[1])
+    const texts = sorgente('src/app/flight')
+        .frasi()
         .filter(t => /regione|Scanner di bordo|Carta|orizzonte|Viaggio rapido/i.test(t));
     assert.ok(texts.length >= 4, texts.length);
     for (const t of texts) for (const r of STYLE) assert.ok(!r.test(t), t);

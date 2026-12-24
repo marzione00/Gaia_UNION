@@ -27,7 +27,7 @@ const STYLE = [
 const it = (x, d = 1) =>
     x
         .toFixed(d)
-        .replace('..', ',')
+        .replace('.', ',')
         .replace(/^-(?=[\d,]*[1-9])/, '−')
         .replace(/^-/, '');
 const P = planetPhysics(),

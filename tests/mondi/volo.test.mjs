@@ -39,6 +39,9 @@ import { GroundClipmap, LEVELS, half } from '../../src/worlds/clipmap.js';
 import { regionData, preparedRegion } from '../../src/worlds/zone-jobs.js';
 import { EDGE, METRE, G0 } from '../../src/worlds/explorer.js';
 import { cleanExplore } from '../../src/store.js';
+import { requestLanding } from '../../src/app/flight/flight.js';
+import { pilotAction } from '../../src/app/flight/pilot.js';
+import { EXPLORER_KEYS, FLIGHT_KEYS } from '../../src/app/input/vehicle-keys.js';
 import { sorgente } from '../aiuti/sorgenti.mjs';
 const { world } = await import('../../scripts/documenti/prestazioni-mondi.mjs');
 // The whole planet and the flight of the ship (1.96.0).
@@ -493,6 +496,7 @@ test('volo: diario delle regioni, pulsanti e testi', () => {
     });
     assert.deepEqual(c['7'].z, { z12: { r: ['r1'], n: ['n2'], f: ['f5'], k: ['r1', 'f5'] } });
     assert.equal(cleanExplore({ 7: { s: [], l: [], z: { z3: {} } } })['7'], undefined);
+    assert.ok(FLIGHT_KEYS.l === requestLanding && EXPLORER_KEYS.v === pilotAction);
     const app = sorgente('src/app');
     for (const t of [
         'function startFlight(',
@@ -511,8 +515,6 @@ test('volo: diario delle regioni, pulsanti e testi', () => {
         "B('fly-land', 'LAND'",
         "B('fly-orbit', 'ORBIT'",
         "if (L.phase === 'pilot') { flightTick(L, s); return; }",
-        "c === 'l'",
-        "c === 'v'",
         'world.populateRegion()'
     ])
         assert.ok(app.includes(t), t);

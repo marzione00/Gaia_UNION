@@ -42,10 +42,7 @@ export function titleFade(y0 = 90, y1 = 290) {
     if (renderer.w >= 850) return;
     const n = 40,
         at = i => Math.round(y0 + ((y1 - y0) * i) / n);
-    /* bands that touch without overlapping (1.104.3): the overlaps drew lines across the view */ for (
-        let i = 0;
-        i < n;
-        i++
-    )
+    // Bands that touch without overlapping (1.104.3): the overlaps drew lines across the view.
+    for (let i = 0; i < n; i++)
         renderer.rect(0, at(i), renderer.w, at(i + 1) - at(i), color(theme.bg, 0.88 * (1 - (i / n) ** 2)));
 }

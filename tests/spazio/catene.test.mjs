@@ -34,8 +34,8 @@ const style = (t, max) => {
     for (const r of STYLE) assert.ok(!r.test(t), t);
     for (const ch of t) assert.ok(ch in glyphs, `«${ch}» in ${t}`);
 };
-const dec = (v, k = 2) => v.toFixed(k).replace('..', ','),
-    num = t => Number(t.replace(',', '..')),
+const dec = (v, k = 2) => v.toFixed(k).replace('.', ','),
+    num = t => Number(t.replace(',', '.')),
     name = r => RESOURCES[r].name;
 const rate = v => dec(v, Math.abs(v * 100 - Math.round(v * 100)) > 1e-9 ? 3 : 2);
 // The answer of each exercise, computed independently of src/craft/esercizi-catene.js.

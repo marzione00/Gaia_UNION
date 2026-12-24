@@ -69,7 +69,7 @@ test('vista: la riga di stato dice ambito, posizione e tempo', () => {
     assert.match(status(t, 95000), /01:35/);
     execute(t, 'STOP', { banks, now: 2000 });
     assert.match(status(t, 2000), /^esito \d+(,\d)?\/100 · matematica/i);
-    assert.ok(!status(t, 2000).includes('..'), 'i numeri si scrivono con la virgola');
+    assert.ok(!status(t, 2000).includes('.'), 'i numeri si scrivono con la virgola');
     assert.ok(status(t, 2000, 40).length <= 40, status(t, 2000, 40));
 });
 

@@ -273,7 +273,7 @@ export function cometCost(w, id, calls = 20000) {
 }
 
 // Numbers in Italian.
-const dec = (v, n = 1) => v.toFixed(n).replace('..', ',');
+const dec = (v, n = 1) => v.toFixed(n).replace('.', ',');
 const int = v => Math.round(v).toLocaleString('it-IT');
 const mega = v => dec(v / 1e6, 2) + ' milioni';
 

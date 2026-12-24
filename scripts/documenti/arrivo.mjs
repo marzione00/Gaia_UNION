@@ -126,7 +126,7 @@ export async function measure({ planets = PLANETS, frames = FRAMES } = {}) {
     return rows;
 }
 const ms = x => Math.round(x).toLocaleString('it-IT') + ' ms',
-    ms1 = x => x.toFixed(1).replace('..', ',') + ' ms';
+    ms1 = x => x.toFixed(1).replace('.', ',') + ' ms';
 /** How many of `all` frames last more than SLOW milliseconds, in words. */
 const over = (n, all) =>
     n === 0
