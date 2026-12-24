@@ -2,7 +2,7 @@
  * planets' physical card (src/worlds/planet-physics.js). The ship always has its base sensors, which give
  * the star and the orbit; the presence of life is seen only by landing. An instrument comes on board when
  * the guided path of its unit is completed or when every section of its chapter has been read (section
- * lists in content/atlas/instruments.json, built by scripts/indici/instruments.mjs; a unit without a chapter
+ * lists in content/atlas/instruments.json, built by scripts/indici/strumenti.mjs; a unit without a chapter
  * gives its instrument through the guided path only). Instruments never lock content: with the explorer
  * mode off, or before they are on board, the chapters, the paths and the map stay open. */
 

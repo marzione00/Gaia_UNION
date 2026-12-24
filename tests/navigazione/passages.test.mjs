@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { buildPassages } from '../../scripts/indici/passages.mjs';
+import { buildPassages } from '../../scripts/indici/passaggi.mjs';
 import {
     cleanPassages,
     openPassages,

@@ -5,7 +5,7 @@
 // gives the draw calls, the triangles and the instances a frame sends to the graphics card; the clock gives
 // the time the main thread spends preparing the frame. The graphics card itself is measured in the browser
 // with ?diagnostica (src/ui/diagnostics.js). Usage:
-//   node scripts/documenti/prestazioni.mjs [--frames 240] [--systems 0,13] [--out docs/PRESTAZIONI.md]
+//   node scripts/documenti/prestazioni.mjs [--frames 240] [--systems 0,13] [--out docs/generati/PRESTAZIONI.md]
 import fs from 'node:fs';
 import os from 'node:os';
 import { fileURLToPath } from 'node:url';
@@ -389,7 +389,7 @@ if (MAIN) {
     };
     const frames = +arg('frames', 240),
         ids = arg('systems', null)?.split(',').map(Number) ?? Array.from({ length: 30 }, (_, i) => i),
-        out = arg('out', 'docs/PRESTAZIONI.md');
+        out = arg('out', 'docs/generati/PRESTAZIONI.md');
     const machine = `${os.cpus()[0].model.replace(/\s+/g, ' ').trim()}, Node ${process.version}`;
     const ctx = world('high'),
         results = [];

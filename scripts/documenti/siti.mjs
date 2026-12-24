@@ -1,5 +1,5 @@
-/** Writes docs/SITI.md, the structures, wrecks and ruins of the zones of the landing sites (1.73.0), from the
- * code of src/worlds/sites.js and the surfaces of the 125 planets: `node scripts/documenti/siti.mjs`. tests/mondi/siti.test.mjs
+/** Writes docs/generati/SITI.md, the structures, wrecks and ruins of the zones of the landing sites (1.73.0), from the
+ * code of src/worlds/sites/ and the surfaces of the 125 planets: `node scripts/documenti/siti.mjs`. tests/mondi/siti.test.mjs
  * checks that the file matches the code. */
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -35,7 +35,7 @@ export function sitesMarkdown(
         );
     out.push('# Siti delle zone di atterraggio', '');
     out.push(
-        'Questo file è generato da `node scripts/documenti/siti.mjs` a partire da `src/worlds/sites.js`; `tests/mondi/siti.test.mjs` controlla che corrisponda al codice.',
+        'Questo file è generato da `node scripts/documenti/siti.mjs` a partire da `src/worlds/sites/`; `tests/mondi/siti.test.mjs` controlla che corrisponda al codice.',
         ''
     );
     out.push(
@@ -92,6 +92,6 @@ export function sitesMarkdown(
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-    fs.writeFileSync(new URL('../../docs/SITI.md', import.meta.url), sitesMarkdown());
-    console.log('docs/SITI.md scritto.');
+    fs.writeFileSync(new URL('../../docs/generati/SITI.md', import.meta.url), sitesMarkdown());
+    console.log('docs/generati/SITI.md scritto.');
 }

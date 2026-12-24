@@ -1,7 +1,7 @@
 /** Controlli sui contenuti e sulle risorse (npm run check), senza rete e senza browser. */
 import path from 'node:path';
 import { controllaRisorse } from './controlli/risorse.mjs';
-import { controllaCurriculum } from './controlli/curriculum.mjs';
+import { controllaCurriculum } from './controlli/percorsi-guidati.mjs';
 import { controllaMissioni } from './controlli/missioni.mjs';
 import { Esito } from './controlli/esito.mjs';
 

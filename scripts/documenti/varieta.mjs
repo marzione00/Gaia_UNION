@@ -1,7 +1,7 @@
-/** Writes docs/VARIETA_MONDI.md, the measures of variety of the zones of the landing sites (1.77.0): how far the
+/** Writes docs/generati/VARIETA_MONDI.md, the measures of variety of the zones of the landing sites (1.77.0): how far the
  * explorer is, from any point of dry land, from something new (a place to see or another biome), and how much the
  * 125 zones differ from each other: `node scripts/documenti/varieta.mjs`. tests/mondi/collaudo-mondi.test.mjs checks the file.
- * Since 1.78.0 the places to see include the minor places (src/worlds/finds.js). */
+ * Since 1.78.0 the places to see include the minor places (src/worlds/finds/). */
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { planetSurface } from '../../src/worlds/surface.js';
@@ -248,7 +248,7 @@ export function varietyMarkdown(
         '',
         '## Tipi',
         '',
-        `I siti sono di ${Object.keys(SITE_KINDS).length} tipi, i luoghi rari di ${Object.keys(RARE_KINDS).length} e i luoghi minori di ${Object.keys(FIND_KINDS).length} (\`docs/LUOGHI_MINORI.md\`); i biomi della zona sono fra i ${Object.keys(BIOME).length} del catalogo dei biomi (\`docs/BIOMI.md\`).`,
+        `I siti sono di ${Object.keys(SITE_KINDS).length} tipi, i luoghi rari di ${Object.keys(RARE_KINDS).length} e i luoghi minori di ${Object.keys(FIND_KINDS).length} (\`docs/generati/LUOGHI_MINORI.md\`); i biomi della zona sono fra i ${Object.keys(BIOME).length} del catalogo dei biomi (\`docs/generati/BIOMI.md\`).`,
         ''
     );
     return out.join('\n');
@@ -256,6 +256,6 @@ export function varietyMarkdown(
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
     const data = allVariety();
-    fs.writeFileSync(new URL('../../docs/VARIETA_MONDI.md', import.meta.url), varietyMarkdown(data));
-    console.log('Scritto docs/VARIETA_MONDI.md: ' + data.length + ' pianeti');
+    fs.writeFileSync(new URL('../../docs/generati/VARIETA_MONDI.md', import.meta.url), varietyMarkdown(data));
+    console.log('Scritto docs/generati/VARIETA_MONDI.md: ' + data.length + ' pianeti');
 }

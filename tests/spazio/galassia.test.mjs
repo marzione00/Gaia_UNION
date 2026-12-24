@@ -132,7 +132,7 @@ test('fotogramma: limiti strutturali in quattro sistemi, alle tre impostazioni e
     }
 });
 test('documentazione: PRESTAZIONI.md generato dallo script, con cinture e comete come nel codice e misure entro i limiti', () => {
-    const md = read('docs/PRESTAZIONI.md');
+    const md = read('docs/generati/PRESTAZIONI.md');
     assert.ok(
         md.startsWith('# Prestazioni misurate della serie «Galassia viva»') &&
             md.includes('`node scripts/documenti/prestazioni.mjs`')
@@ -186,7 +186,7 @@ test('documentazione: PRESTAZIONI.md generato dallo script, con cinture e comete
     for (const p of prose(md)) for (const r of STYLE) assert.ok(!r.test(p), p.slice(0, 80));
 });
 test('documentazione della serie: GALASSIA_VIVA.md riporta i numeri del codice e la mappa dei concetti completa', () => {
-    const md = read('docs/GALASSIA_VIVA.md'),
+    const md = read('docs/mondo/GALASSIA_VIVA.md'),
         G = planetCards();
     // What a system contains.
     let rocky = 0,
@@ -243,7 +243,7 @@ test('documentazione della serie: GALASSIA_VIVA.md riporta i numeri del codice e
     );
     assert.equal(pages.atmosfera, total);
     const traffic = 'da 110 a 171',
-        guide = read('docs/STAZIONI_NAVI.md');
+        guide = read('docs/mondo/STAZIONI_NAVI.md');
     assert.ok(
         guide.includes('i mezzi sono ' + traffic + ' in alta qualità') &&
             guide.includes('da 74 a 114') &&
@@ -380,11 +380,11 @@ test('documentazione della serie: GALASSIA_VIVA.md riporta i numeri del codice e
     assert.ok(md.includes('= 800 kJ, pari a 191 g di tritolo'));
     // The documents the table points to, and the rules of the prose.
     for (const [file, h] of [
-        ['docs/STAZIONI_NAVI.md', '## Traffico di servizio'],
-        ['docs/STAZIONI_NAVI.md', '## Che cosa succede'],
-        ['docs/STAZIONI_NAVI.md', '## Comete, sciami e cinture'],
-        ['docs/GRAPHICS.md', '## Atmosfere visibili (1.59.0)'],
-        ['docs/GRAPHICS.md', '## Comete, sciami e cinture (1.60.0)']
+        ['docs/mondo/STAZIONI_NAVI.md', '## Traffico di servizio'],
+        ['docs/mondo/STAZIONI_NAVI.md', '## Che cosa succede'],
+        ['docs/mondo/STAZIONI_NAVI.md', '## Comete, sciami e cinture'],
+        ['docs/mondo/GRAFICA.md', '## Atmosfere visibili (1.59.0)'],
+        ['docs/mondo/GRAFICA.md', '## Comete, sciami e cinture (1.60.0)']
     ])
         assert.ok(read(file).includes(h), file + ' ' + h);
     for (const p of prose(md)) for (const r of STYLE) assert.ok(!r.test(p), p.slice(0, 80));

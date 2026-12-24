@@ -1,6 +1,6 @@
 /** The four sets of exercises drawn from the systems of the galaxy (1.52.0-1.55.0), in one index (1.56.0): what
  * each set covers, which units it serves, where it opens and which exercises it can contain. The teacher's
- * guide (docs/GUIDA_DOCENTE.md), the generated examples (docs/ESERCIZI_SISTEMI.md) and the tests of the series
+ * guide (docs/didattica/GUIDA_DOCENTE.md), the generated examples (docs/generati/ESERCIZI_SISTEMI.md) and the tests of the series
  * read this index. */
 import { exercises, EXERCISE_UNITS } from '../../src/craft/esercizi.js';
 import { CHAIN_UNITS, CHAIN_STATIONS, chainStation, chainExercises } from '../../src/craft/esercizi-catene.js';

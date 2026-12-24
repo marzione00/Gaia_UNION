@@ -6,7 +6,7 @@
 // here: the worker is an object with the interface of a Worker that runs the jobs of src/worlds/zone-jobs.js
 // between the frames and outside the clock; the clock counts the copy of each result into the main thread,
 // made with structuredClone and the buffers transferred, as postMessage does. Usage:
-//   node scripts/documenti/arrivo.mjs [--planets 0,10,20] [--frames 240] [--out docs/ARRIVO.md]
+//   node scripts/documenti/arrivo.mjs [--planets 0,10,20] [--frames 240] [--out docs/generati/ARRIVO.md]
 // tests/mondi/arrivo.test.mjs checks the file.
 import fs from 'node:fs';
 import os from 'node:os';
@@ -140,7 +140,7 @@ export function arrivalRow(r) {
         b = r.worker;
     return `| ${r.index + 1} | ${ms(a.wait)} | ${ms1(a.worst)} | ${a.slow} | ${ms(b.copy)} | ${ms(b.open)} | ${ms1(b.worst)} | ${b.slow} | ${ms(r.surfaceWork)} | ${b.models} |`;
 }
-/** The text of docs/ARRIVO.md from the rows of measure. */
+/** The text of docs/generati/ARRIVO.md from the rows of measure. */
 export function arrivalDoc(rows, { frames = FRAMES, date = new Date().toISOString().slice(0, 10) } = {}) {
     const A = rows.map(r => r.main),
         B = rows.map(r => r.worker),
@@ -170,7 +170,7 @@ if (MAIN) {
     };
     const planets = arg('planets') ? arg('planets').split(',').map(Number) : PLANETS,
         frames = Number(arg('frames') || FRAMES),
-        out = arg('out') || 'docs/ARRIVO.md';
+        out = arg('out') || 'docs/generati/ARRIVO.md';
     const rows = await measure({ planets, frames });
     fs.writeFileSync(
         out.startsWith('/') ? out : new URL('../../' + out, import.meta.url),

@@ -12,7 +12,7 @@ poi una riga vuota e il testo:
     {{fig:nome}}                     una figura di figure.py
 
 Formule, tabelle di soli numeri, righe JSON e separatori valgono per entrambe le lingue; in inglese la virgola
-decimale delle formule diventa un punto. Il dialetto dei blocchi è descritto in docs/FRONTIERA.md."""
+decimale delle formule diventa un punto. Il dialetto dei blocchi è descritto in docs/didattica/FRONTIERA.md."""
 
 import re
 

@@ -1,5 +1,5 @@
 /** Checks the parametric templates of the questions (content/quiz-modelli/<unit>.json), measures the reserve of
- * each one and the coverage of the concepts of its unit, and writes docs/QUIZ_MODELLI.md:
+ * each one and the coverage of the concepts of its unit, and writes docs/generati/QUIZ_MODELLI.md:
  *   node scripts/indici/quiz-modelli.mjs          writes the file
  *   node scripts/indici/quiz-modelli.mjs --check  exits with an error if it differs from the code
  * tests/quiz/quiz-modelli.test.mjs checks the templates and this file. The concepts come from the editorial card of
@@ -139,7 +139,7 @@ export function build() {
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
     const { banks, doc, register } = build(),
-        out = 'docs/QUIZ_MODELLI.md',
+        out = 'docs/generati/QUIZ_MODELLI.md',
         reg = 'content/quiz-modelli/index.json';
     if (process.argv.includes('--check')) {
         const old = fs.existsSync(new URL(out, root)) ? read(out) : '';

@@ -1,4 +1,4 @@
-"""Write docs/CARTE_IDENTITA.md from content/worlds/genomes.json."""
+"""Write docs/generati/CARTE_IDENTITA.md from content/worlds/genomes.json."""
 
 import json
 
@@ -48,7 +48,7 @@ sec = [('math', 'Matematica'), ('physics', 'Fisica'), ('chemistry', 'Chimica'), 
 out = [
     '# Carte d’identità dei pianeti',
     '',
-    'Ogni pianeta esplorabile ha una carta d’identità generata da `src/worlds/genome.js` a partire da ciò che il pianeta ha già: famiglia, dimensione, lune, anelli, rotazione, inclinazione e area tematica, più un tipo di stella per ogni sistema. Dalla carta dipendono terreno, mare, cielo, luce, colori di piante e rocce, gravità ed eventi rari. I valori sono illustrativi: non sono dati astronomici. Dalla 1.27.0 il modello fisico (`docs/FISICA_PIANETI.md`) dà a ogni pianeta una stella, un’orbita e una temperatura coerenti con la sua carta.',
+    'Ogni pianeta esplorabile ha una carta d’identità generata da `src/worlds/genome.js` a partire da ciò che il pianeta ha già: famiglia, dimensione, lune, anelli, rotazione, inclinazione e area tematica, più un tipo di stella per ogni sistema. Dalla carta dipendono terreno, mare, cielo, luce, colori di piante e rocce, gravità ed eventi rari. I valori sono illustrativi: non sono dati astronomici. Dalla 1.27.0 il modello fisico (`docs/generati/FISICA_PIANETI.md`) dà a ogni pianeta una stella, un’orbita e una temperatura coerenti con la sua carta.',
     '',
     '## Come si garantisce la diversità',
     '',
@@ -83,4 +83,4 @@ for key, name in sec:
             f'| {p["title"]} | {p["area"]} | {FAM[p["family"]]} | {p["styleName"]} | {p["star"]["type"]}, {p["star"]["name"]} | {round(p["terrain"]["seaLevel"] * 100)}% | {atm(p["atmosphere"]["density"])} | {num(p["gravity"])} | {day} | {sat} | {", ".join(p["events"]) or "nessuno"} |'
         )
     out.append('')
-open('docs/CARTE_IDENTITA.md', 'w', encoding='utf-8').write('\n'.join(out))
+open('docs/generati/CARTE_IDENTITA.md', 'w', encoding='utf-8').write('\n'.join(out))

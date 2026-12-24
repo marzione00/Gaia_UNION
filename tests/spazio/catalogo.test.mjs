@@ -19,7 +19,7 @@ import { CraftFactory } from '../../src/craft/factory.js';
 import { resolveRoute } from '../../src/routing.js';
 import { World } from '../../src/scene/world.js';
 import { perspective, lookAt, mul } from '../../src/renderer/math.js';
-import { catalogueMarkdown } from '../../scripts/documenti/craft-catalogue.mjs';
+import { catalogueMarkdown } from '../../scripts/documenti/catalogo-navi.mjs';
 // The 3D catalogue of stations and ships (1.51.0): every model in one order, the filters, the cards, the
 // route, the model drawn by the viewer and the generated documentation.
 const glyphs = JSON.parse(fs.readFileSync(new URL('../../assets/glyphs.json', import.meta.url), 'utf8')).styles.body
@@ -165,10 +165,10 @@ test('visore: prima il modello semplificato, poi quello completo, con luci e par
     W.drawViewer({ ...s, craftModel: 'inesistente' });
     assert.equal(W.viewerInfo.id, CRAFT[0].id);
 });
-test('documentazione: docs/CATALOGO.md corrisponde al codice ed è scritto nello stile del sito', () => {
+test('documentazione: docs/generati/CATALOGO.md corrisponde al codice ed è scritto nello stile del sito', () => {
     const md = catalogueMarkdown(),
-        file = fs.readFileSync(new URL('../../docs/CATALOGO.md', import.meta.url), 'utf8');
-    assert.equal(file, md, 'docs/CATALOGO.md è da rigenerare con node scripts/documenti/craft-catalogue.mjs');
+        file = fs.readFileSync(new URL('../../docs/generati/CATALOGO.md', import.meta.url), 'utf8');
+    assert.equal(file, md, 'docs/generati/CATALOGO.md è da rigenerare con node scripts/documenti/catalogo-navi.mjs');
     assert.equal(md.split('\n').filter(l => /^\| .+ \| (Stazione|Nave)( di difesa)? \| /.test(l)).length, 997);
     for (const p of md.split('\n\n').filter(p => !p.startsWith('|') && !p.startsWith('#')))
         for (const r of STYLE) assert.ok(!r.test(p), p.slice(0, 80));

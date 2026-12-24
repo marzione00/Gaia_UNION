@@ -255,7 +255,7 @@ test('arrivo: il World usa il worker e ottiene la stessa scena, e il documento d
     b.w.prefetchPlanet(-1);
     assert.deepEqual(asked, [12]);
     // The measures.
-    const doc = read('docs/ARRIVO.md');
+    const doc = read('docs/generati/ARRIVO.md');
     for (const r of STYLE) assert.ok(!r.test(doc), 'ARRIVO.md ' + r);
     assert.ok(doc.startsWith('# Arrivo sulla superficie') && doc.includes('`node scripts/documenti/arrivo.mjs`'));
     const rows = [...doc.matchAll(/^\| (\d+) \| (.+) \|$/gm)];
@@ -278,12 +278,12 @@ test('arrivo: il World usa il worker e ottiene la stessa scena, e il documento d
                   ? `1 fotogramma su ${PLANETS.length * FRAMES} supera`
                   : `${n} fotogrammi su ${PLANETS.length * FRAMES} superano`;
     assert.ok(doc.includes(words(total(2))) && doc.includes(words(total(6))), 'fotogrammi lenti');
-    // The numbers of docs/GRAPHICS.md, the changelog and the summary come from the table.
+    // The numbers of docs/mondo/GRAFICA.md, the changelog and the summary come from the table.
     const med = [...doc.matchAll(/in mediana ([\d.]+ ms)/g)].map(m => m[1]),
         worst = [...doc.matchAll(/il peggiore dura ([\d,]+ ms)/g)].map(m => m[1]),
         word = n => (n === 0 ? 'nessuno' : String(n));
     assert.ok(
-        read('docs/GRAPHICS.md').includes(
+        read('docs/mondo/GRAFICA.md').includes(
             `in mediana ${med[0]} senza il worker e ${med[1]} con il worker; nei ${FRAMES} fotogrammi dopo ciascun atterraggio i fotogrammi oltre ${SLOW} ms passano da ${word(total(2))} a ${word(total(6))}, e il peggiore da ${worst[0]} a ${worst[1]}. Il worker impiega in mediana ${med[2]}`
         ),
         'GRAPHICS.md'

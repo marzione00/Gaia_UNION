@@ -1,4 +1,4 @@
-/** Writes docs/ESERCIZI_SISTEMI.md (1.56.0): one complete example of every exercise drawn from the systems of the
+/** Writes docs/generati/ESERCIZI_SISTEMI.md (1.56.0): one complete example of every exercise drawn from the systems of the
  * galaxy, with fixed seeds, so that a teacher can read questions, options and solutions before a lesson:
  * `node scripts/documenti/esercizi-esempi.mjs`. tests/spazio/serie.test.mjs checks that the file matches the code. */
 import fs from 'node:fs';
@@ -35,7 +35,7 @@ export function examplesMarkdown() {
     const out = [];
     out.push('# Esempi di esercizi dai sistemi della galassia', '');
     out.push(
-        'Questo file mostra un esempio completo di ogni esercizio delle quattro serie descritte in `docs/GUIDA_DOCENTE.md`. Nel sito i numeri cambiano a ogni apertura, perché vengono dallo stato della simulazione in quel momento; qui sono fissati da un seme, per poterli leggere prima di una lezione. Il file è generato con `node scripts/documenti/esercizi-esempi.mjs` e `tests/spazio/serie.test.mjs` controlla che corrisponda al codice.',
+        'Questo file mostra un esempio completo di ogni esercizio delle quattro serie descritte in `docs/didattica/GUIDA_DOCENTE.md`. Nel sito i numeri cambiano a ogni apertura, perché vengono dallo stato della simulazione in quel momento; qui sono fissati da un seme, per poterli leggere prima di una lezione. Il file è generato con `node scripts/documenti/esercizi-esempi.mjs` e `tests/spazio/serie.test.mjs` controlla che corrisponda al codice.',
         ''
     );
     out.push(
@@ -66,6 +66,6 @@ export function examplesMarkdown() {
     return out.join('\n');
 }
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-    fs.writeFileSync(new URL('../../docs/ESERCIZI_SISTEMI.md', import.meta.url), examplesMarkdown());
-    console.log('docs/ESERCIZI_SISTEMI.md');
+    fs.writeFileSync(new URL('../../docs/generati/ESERCIZI_SISTEMI.md', import.meta.url), examplesMarkdown());
+    console.log('docs/generati/ESERCIZI_SISTEMI.md');
 }

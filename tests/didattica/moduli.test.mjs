@@ -194,7 +194,7 @@ test('moduli: nessuna frase ripetuta fra pianeti diversi', () => {
 
 test('moduli: indice e documento corrispondono ai file dei moduli', () => {
     assert.equal(read('content/moduli/index.json'), moduleIndex(planets));
-    assert.equal(read('docs/MODULI.md'), modulesDoc(planets));
+    assert.equal(read('docs/generati/MODULI.md'), modulesDoc(planets));
     const j = JSON.parse(read('content/moduli/index.json'));
     assert.deepEqual(Object.keys(j.pianeti), UNITS);
     for (const [u, p] of Object.entries(j.pianeti)) {

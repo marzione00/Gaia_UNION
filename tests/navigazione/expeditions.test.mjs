@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { buildExpeditions } from '../../scripts/indici/expeditions.mjs';
+import { buildExpeditions } from '../../scripts/indici/spedizioni.mjs';
 import {
     EXPEDITIONS,
     SOLVED_MAX,

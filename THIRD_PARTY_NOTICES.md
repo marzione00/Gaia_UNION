@@ -33,7 +33,7 @@ L’atlante raster dei glifi deriva dai caratteri Inter, Noto Serif e DejaVu ins
 
 ## Riferimenti scientifici
 
-Watson & Lovelock (1983) e Weber (2001): link e distinzioni nell’approfondimento `docs/SCIENTIFIC_MODEL.md`. Le loro pagine web non sono ripubblicate nel pacchetto.
+Watson & Lovelock (1983) e Weber (2001): link e distinzioni nell’approfondimento `docs/didattica/DAISYWORLD.md`. Le loro pagine web non sono ripubblicate nel pacchetto.
 
 ## Riferimento visivo
 

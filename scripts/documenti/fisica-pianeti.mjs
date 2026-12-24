@@ -1,4 +1,4 @@
-/** Writes docs/FISICA_PIANETI.md from the physical model (src/worlds/physics.js and planet-physics.js). */
+/** Writes docs/generati/FISICA_PIANETI.md from the physical model (src/worlds/physics.js and planet-physics.js). */
 import fs from 'node:fs';
 import * as P from '../../src/worlds/physics.js';
 import { planetPhysics, it } from '../../src/worlds/planet-physics.js';
@@ -22,9 +22,9 @@ const f = P.FAMILIES,
 const out = [];
 out.push(`# Fisica dei pianeti
 
-Dalla versione 1.27.0 ogni sistema stellare e ogni pianeta esplorabile hanno un modello fisico. La stella ha un sottotipo spettrale con temperatura, luminosità, raggio e massa; ogni corpo del sistema ha un semiasse maggiore in unità astronomiche e un periodo orbitale; ogni pianeta esplorabile ha un albedo, una temperatura di equilibrio, un effetto serra e una temperatura superficiale, che insieme spiegano quello che il sito già disegna: i mari liquidi dei pianeti terrestri e oceanici, i ghiacci dei pianeti glaciali, i laghi caldi dei pianeti vulcanici. La carta d'identità di ogni pianeta (\`docs/CARTE_IDENTITA.md\`) resta invariata. Il modello sta in \`src/worlds/physics.js\` e \`src/worlds/planet-physics.js\`; questo documento è generato da \`scripts/documenti/fisica-pianeti.mjs\`, e i test di \`tests/mondi/physics.test.mjs\` ricalcolano ogni grandezza.
+Dalla versione 1.27.0 ogni sistema stellare e ogni pianeta esplorabile hanno un modello fisico. La stella ha un sottotipo spettrale con temperatura, luminosità, raggio e massa; ogni corpo del sistema ha un semiasse maggiore in unità astronomiche e un periodo orbitale; ogni pianeta esplorabile ha un albedo, una temperatura di equilibrio, un effetto serra e una temperatura superficiale, che insieme spiegano quello che il sito già disegna: i mari liquidi dei pianeti terrestri e oceanici, i ghiacci dei pianeti glaciali, i laghi caldi dei pianeti vulcanici. La carta d'identità di ogni pianeta (\`docs/generati/CARTE_IDENTITA.md\`) resta invariata. Il modello sta in \`src/worlds/physics.js\` e \`src/worlds/planet-physics.js\`; questo documento è generato da \`scripts/documenti/fisica-pianeti.mjs\`, e i test di \`tests/mondi/physics.test.mjs\` ricalcolano ogni grandezza.
 
-Nella vista in orbita il pulsante «Dati fisici» apre la scheda del pianeta, divisa in stella e orbita, geosfera, idrosfera, atmosfera e biosfera. Dalla 1.29.0, in modalità esploratore, le righe compaiono con gli strumenti della nave (\`docs/NAVE.md\`). Dalla 1.30.0 la riga «Luce» è affiancata dalla riga «Zona abitabile», con i bordi della zona in unità astronomiche, e la biosfera ha la riga «Firma atmosferica», con la diagnosi di Lovelock (\`docs/NUCLEO_GAIA.md\`), prima della riga «Vita».
+Nella vista in orbita il pulsante «Dati fisici» apre la scheda del pianeta, divisa in stella e orbita, geosfera, idrosfera, atmosfera e biosfera. Dalla 1.29.0, in modalità esploratore, le righe compaiono con gli strumenti della nave (\`docs/mondo/NAVE.md\`). Dalla 1.30.0 la riga «Luce» è affiancata dalla riga «Zona abitabile», con i bordi della zona in unità astronomiche, e la biosfera ha la riga «Firma atmosferica», con la diagnosi di Lovelock (\`docs/mondo/NUCLEO_GAIA.md\`), prima della riga «Vita».
 
 ## Stelle
 
@@ -127,5 +127,5 @@ out.push(`## Fonti
 - CODATA 2018 per la costante di Stefan-Boltzmann.
 - Canadian Cryospheric Information Network, «Sea Ice Energy Flux», sull'albedo dell'acqua aperta e del ghiaccio marino.
 `);
-fs.writeFileSync(new URL('docs/FISICA_PIANETI.md', root), out.join('\n'));
-console.log('docs/FISICA_PIANETI.md:', planets.length, 'pianeti');
+fs.writeFileSync(new URL('docs/generati/FISICA_PIANETI.md', root), out.join('\n'));
+console.log('docs/generati/FISICA_PIANETI.md:', planets.length, 'pianeti');

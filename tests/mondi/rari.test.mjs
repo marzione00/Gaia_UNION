@@ -55,7 +55,7 @@ const P = planetPhysics(),
     data = allRares();
 
 test('luoghi rari: il documento corrisponde al codice e le descrizioni seguono lo stile', () => {
-    const doc = fs.readFileSync(new URL('../../docs/LUOGHI_RARI.md', import.meta.url), 'utf8');
+    const doc = fs.readFileSync(new URL('../../docs/generati/LUOGHI_RARI.md', import.meta.url), 'utf8');
     assert.equal(doc, raresMarkdown(data));
     for (const r of STYLE) assert.ok(!r.test(doc), 'LUOGHI_RARI.md ' + r);
     const all = data.flatMap(d => d.rares);

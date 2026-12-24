@@ -181,7 +181,7 @@ test('grafica che si adatta al dispositivo finché non la si sceglie', () => {
 });
 
 test('varietà: il documento corrisponde al codice, una novità ogni poche centinaia di metri, zone tutte diverse', () => {
-    const doc = read('docs/VARIETA_MONDI.md');
+    const doc = read('docs/generati/VARIETA_MONDI.md');
     for (const r of STYLE) assert.ok(!r.test(doc), 'VARIETA_MONDI.md ' + r);
     assert.ok(
         doc.startsWith('# Varietà delle zone di atterraggio') && doc.includes('`node scripts/documenti/varieta.mjs`')
@@ -211,13 +211,13 @@ test('varietà: il documento corrisponde al codice, una novità ogni poche centi
 });
 
 test('la pagina della serie «Mondi aperti»: versioni, numeri, mappa dei concetti e collaudo', () => {
-    const md = read('docs/MONDI_APERTI.md'),
-        graphics = read('docs/GRAPHICS.md'),
-        perf = read('docs/PRESTAZIONI_MONDI.md'),
-        variety = read('docs/VARIETA_MONDI.md');
+    const md = read('docs/mondo/MONDI_APERTI.md'),
+        graphics = read('docs/mondo/GRAFICA.md'),
+        perf = read('docs/generati/PRESTAZIONI_MONDI.md'),
+        variety = read('docs/generati/VARIETA_MONDI.md');
     for (const r of STYLE) assert.ok(!r.test(md), 'MONDI_APERTI.md ' + r);
     assert.ok(md.startsWith('# La serie «Mondi aperti»'));
-    // Every version of the series, with a section of docs/GRAPHICS.md or its own file, and a test file that exists.
+    // Every version of the series, with a section of docs/mondo/GRAFICA.md or its own file, and a test file that exists.
     const rows = [...md.matchAll(/^\| (1\.7\d\.0) \| .+ \| (.+) \| `(tests\/[\w-]+\.test\.mjs)` \|$/gm)];
     assert.deepEqual(
         rows.map(r => r[1]),

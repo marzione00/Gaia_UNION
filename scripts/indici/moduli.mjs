@@ -1,6 +1,6 @@
 /** Builds the index of the teaching modules of the planets (1.82.0), content/moduli/index.json, the subtitles for
  * the search of the library of the modules (1.91.0), content/moduli/ricerca.json, and the list
- * docs/MODULI.md from the files of content/moduli/<unit>/: the editorial card of each planet (carta.md) and its
+ * docs/generati/MODULI.md from the files of content/moduli/<unit>/: the editorial card of each planet (carta.md) and its
  * modules. Every module is read with the numbers of its planet, its sections are counted as the reader shows
  * them and its place in the zone is chosen by anchorModules (src/moduli/moduli.js). Usage:
  *   node scripts/indici/moduli.mjs        writes the three files
@@ -157,7 +157,7 @@ export function moduleSearch(planets = allModules()) {
 }
 const pct = x => Math.round(x * 100) + '%',
     it = n => n.toLocaleString('it-IT');
-/** docs/MODULI.md: the modules of every planet, with kinds, levels, words and places. */
+/** docs/generati/MODULI.md: the modules of every planet, with kinds, levels, words and places. */
 export function modulesDoc(planets = allModules()) {
     const all = planets.flatMap(P => P.modules),
         words = all.reduce((a, m) => a + m.words, 0),
@@ -165,7 +165,7 @@ export function modulesDoc(planets = allModules()) {
     const lines = [
         `# Moduli didattici dei pianeti`,
         '',
-        'Questo file è generato da `node scripts/indici/moduli.mjs` a partire da `content/moduli/`; `tests/didattica/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.',
+        'Questo file è generato da `node scripts/indici/moduli.mjs` a partire da `content/moduli/`; `tests/didattica/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/didattica/GUIDA_MODULI.md`.',
         '',
         `Dalla versione 1.82.0 i pianeti ospitano moduli didattici di ${Object.keys(TYPES).length} tipi in ${Object.keys(FAMILIES).length} famiglie. Finora ${planets.length} pianeti hanno i loro moduli: ${all.length} moduli di ${new Set(all.map(m => m.type)).size} tipi, ${it(words)} parole, di cui ${it(ex)} negli esercizi e nelle domande di autovalutazione (${pct(ex / words)}).`,
         ''
@@ -207,7 +207,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
         files = [
             ['content/moduli/index.json', moduleIndex(planets)],
             ['content/moduli/ricerca.json', moduleSearch(planets)],
-            ['docs/MODULI.md', modulesDoc(planets)]
+            ['docs/generati/MODULI.md', modulesDoc(planets)]
         ];
     if (process.argv.includes('--check')) {
         const bad = files.filter(([p, s]) => !fs.existsSync(new URL(p, root)) || read(p) !== s).map(([p]) => p);

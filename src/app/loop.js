@@ -54,47 +54,88 @@ import { soundTick, voiceTick } from './sound/voice.js';
 import { adaptStep, NAMES as GRAPHICS_NAMES } from '../ui/adaptive.js';
 import { diagnosticLines } from '../ui/diagnostics.js';
 
-let bookFrames = 0;
+/** What each view draws over the scene. A view that is a page of HTML draws nothing here. */
+const SCREENS = {
+    libro: () => {},
+    moduli: () => {},
+    frontiera: frontieraUI,
+    ship: shipUI,
+    gaia: gaiaUI,
+    outpost: outpostUI,
+    region: regionUI,
+    craft: craftUI,
+    galaxy: galaxyUI,
+    system: systemUI,
+    orbit: orbitUI,
+    surface: surfaceUI,
+    research: researchUI,
+    catalogue: catalogueUI,
+    briefing: briefingUI,
+    theory: theoryUI,
+    pdf: pdfUI,
+    lab: labUI,
+    quiz: quizUI,
+    terminale: terminaleUI,
+    journal: journalUI,
+    sources: sourcesUI,
+    mission: () => education.drawUI(ui, state),
+    pilot: () => pilotEducation.drawUI(ui, state),
+    paths: pathsUI
+};
+
+/** While a page covers the scene, the backdrop is redrawn one frame in this many, which keeps reading light. */
+const BACKDROP_EVERY = 12;
+let backdropFrames = 0;
+
+/** Whether this frame can be skipped, because a page of HTML covers the scene. The page itself is kept in step. */
+function skipsBackdrop() {
+    const open = !state.menu && !state.settings,
+        skip = () => ++backdropFrames % BACKDROP_EVERY > 0;
+    // The search of the site (1.92.0) hides behind the menu and the settings.
+    if (siteSearch?.visible) {
+        siteSearch.setVisible(open);
+        if (open && skip()) return true;
+    }
+    if (!open) return false;
+    if (state.scene === 'libro' && book?.visible && skip()) {
+        syncBook();
+        return true;
+    }
+    if (state.scene === 'moduli' && library?.visible && skip()) {
+        syncLibrary();
+        return true;
+    }
+    if (state.scene === 'frontiera' && frontiera?.aperta && !frontiera.mappa3D && skip()) {
+        syncFrontiera();
+        return true;
+    }
+    // A teaching module, or the list of the modules, over the surface (1.82.0).
+    return !!moduleShelf?.open && skip();
+}
+
+/** The scene behind the interface. The cluster and the maps of the frontier draw themselves; until their code arrives
+ * the galaxy stays in view. Returns whether the frontier drew the frame. */
+function drawScene() {
+    if (state.scene === 'frontiera' && drawFrontiera()) return true;
+    const behind =
+        state.scene === 'frontiera' && !frontiera
+            ? 'galaxy'
+            : ['libro', 'moduli', 'frontiera'].includes(state.scene)
+              ? 'orbit'
+              : null;
+    world.draw(behind || state.scene, behind ? { ...state, scene: behind } : state, catalogue);
+    return false;
+}
 
 function draw() {
     if (!state.loaded || state.contextLost) return;
     // «Riprendi» (1.92.0) follows the activity on screen; the voice, the journeys and the sounds (1.95.0) too.
     trackActivity();
-    {
-        const now = performance.now();
-        cinemaTick(now);
-        voiceTick(now);
-        soundTick(now);
-    }
-    // While the search of the site covers the scene, the scene is redrawn about five times a second.
-    if (siteSearch?.visible) {
-        siteSearch.setVisible(!state.menu && !state.settings);
-        if (!state.menu && !state.settings && ++bookFrames % 12) return;
-    }
-    // While a chapter is open the 3D backdrop is redrawn about five times a second, which keeps reading light.
-    if (state.scene === 'libro' && book?.visible && !state.menu && !state.settings && ++bookFrames % 12) {
-        syncBook();
-        return;
-    }
-    // The same while the library of the modules is open (1.91.0).
-    if (state.scene === 'moduli' && library?.visible && !state.menu && !state.settings && ++bookFrames % 12) {
-        syncLibrary();
-        return;
-    }
-    // The same while the frontier is open (3.2.0).
-    if (
-        state.scene === 'frontiera' &&
-        frontiera?.aperta &&
-        !frontiera.mappa3D &&
-        !state.menu &&
-        !state.settings &&
-        ++bookFrames % 12
-    ) {
-        syncFrontiera();
-        return;
-    }
-    // The same while a teaching module or the list of the modules covers the surface (1.82.0).
-    if (moduleShelf?.open && !state.menu && !state.settings && ++bookFrames % 12) return;
+    const now = performance.now();
+    cinemaTick(now);
+    voiceTick(now);
+    soundTick(now);
+    if (skipsBackdrop()) return;
     moduleShelf?.setVisible(!state.menu && !state.settings);
     renderer.sceneQuality = state.graphics;
     renderer.hoverStarIndex =
@@ -102,16 +143,7 @@ function draw() {
     renderer.begin();
     atlas?.tick(performance.now());
     worldTick();
-    const page = state.scene === 'libro' || state.scene === 'moduli' || state.scene === 'frontiera';
-    // The cluster and the maps of the frontier draw themselves; until their code arrives the galaxy stays in view.
-    const cluster = state.scene === 'frontiera' && drawFrontiera(),
-        waiting = state.scene === 'frontiera' && !frontiera;
-    if (!cluster)
-        world.draw(
-            waiting ? 'galaxy' : page ? 'orbit' : state.scene,
-            waiting ? { ...state, scene: 'galaxy' } : page ? { ...state, scene: 'orbit' } : state,
-            catalogue
-        );
+    const cluster = drawScene();
     atlas?.draw3D(state, input.hover, input.pointer, ui?.focus);
     if (state.scene === 'pilot') pilotEducation.draw3D({ ...state, scene: 'mission' });
     else education.draw3D(state);
@@ -123,34 +155,7 @@ function draw() {
     syncBook();
     syncLibrary();
     if (!cluster) syncFrontiera();
-    const screens = {
-        libro: () => {},
-        moduli: () => {},
-        frontiera: frontieraUI,
-        ship: shipUI,
-        gaia: gaiaUI,
-        outpost: outpostUI,
-        region: regionUI,
-        craft: craftUI,
-        galaxy: galaxyUI,
-        system: systemUI,
-        orbit: orbitUI,
-        surface: surfaceUI,
-        research: researchUI,
-        catalogue: catalogueUI,
-        briefing: briefingUI,
-        theory: theoryUI,
-        pdf: pdfUI,
-        lab: labUI,
-        quiz: quizUI,
-        terminale: terminaleUI,
-        journal: journalUI,
-        sources: sourcesUI,
-        mission: () => education.drawUI(ui, state),
-        pilot: () => pilotEducation.drawUI(ui, state),
-        paths: pathsUI
-    };
-    (screens[state.scene] || galaxyUI)();
+    (SCREENS[state.scene] || galaxyUI)();
     sidewaysHint();
     keyGuideUI();
     drawHover();

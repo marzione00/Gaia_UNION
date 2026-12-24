@@ -108,7 +108,7 @@ test('quiz: il formato rifiuta le banche malformate', () => {
 
 test('quiz: elenco e indice corrispondono alle banche', () => {
     const { index, doc, banks } = build();
-    assert.equal(read('docs/QUIZ.md'), doc, 'docs/QUIZ.md non corrisponde al codice');
+    assert.equal(read('docs/generati/QUIZ.md'), doc, 'docs/generati/QUIZ.md non corrisponde al codice');
     assert.equal(
         read('content/quizzes/index.json'),
         JSON.stringify(index, null, 1) + '\n',
@@ -146,7 +146,7 @@ test('quiz: la banca della dispensa resta fuori dal programma e invariata', () =
 });
 
 test('quiz: la guida del formato descrive le regole che il codice applica', () => {
-    const g = read('docs/GUIDA_QUIZ.md');
+    const g = read('docs/didattica/GUIDA_QUIZ.md');
     for (const r of [
         /—/,
         /\bnon (solo|soltanto)\b/i,

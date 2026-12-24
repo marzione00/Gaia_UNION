@@ -1,5 +1,5 @@
-/** Writes docs/LUOGHI_MINORI.md, the minor places of the zones of the landing sites (1.78.0), from the code of
- * src/worlds/finds.js and the surfaces of the 125 planets: `node scripts/documenti/minori.mjs`. tests/mondi/minori.test.mjs checks
+/** Writes docs/generati/LUOGHI_MINORI.md, the minor places of the zones of the landing sites (1.78.0), from the code of
+ * src/worlds/finds/ and the surfaces of the 125 planets: `node scripts/documenti/minori.mjs`. tests/mondi/minori.test.mjs checks
  * that the file matches the code. */
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -131,7 +131,7 @@ export function findsMarkdown(
         full = counts.filter(c => c === MOST_FINDS).length;
     out.push('# Luoghi minori delle zone di atterraggio', '');
     out.push(
-        'Questo file è generato da `node scripts/documenti/minori.mjs` a partire da `src/worlds/finds.js`; `tests/mondi/minori.test.mjs` controlla che corrisponda al codice.',
+        'Questo file è generato da `node scripts/documenti/minori.mjs` a partire da `src/worlds/finds/`; `tests/mondi/minori.test.mjs` controlla che corrisponda al codice.',
         ''
     );
     out.push(
@@ -178,6 +178,6 @@ export function findsMarkdown(
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-    fs.writeFileSync(new URL('../../docs/LUOGHI_MINORI.md', import.meta.url), findsMarkdown());
-    console.log('docs/LUOGHI_MINORI.md scritto.');
+    fs.writeFileSync(new URL('../../docs/generati/LUOGHI_MINORI.md', import.meta.url), findsMarkdown());
+    console.log('docs/generati/LUOGHI_MINORI.md scritto.');
 }

@@ -1,6 +1,6 @@
 /** Reads the banks of multiple choice questions of the units and of the disciplines
  * (content/quizzes/<unit>.json and content/quizzes/materia-<discipline>.json), checks them against the format and
- * writes the index content/quizzes/index.json and the list docs/QUIZ.md:
+ * writes the index content/quizzes/index.json and the list docs/generati/QUIZ.md:
  *   node scripts/indici/quiz.mjs          writes the two files
  *   node scripts/indici/quiz.mjs --check  exits with an error if they differ from the files on disk
  * tests/quiz/quiz.test.mjs checks the banks and that both files match the code.
@@ -146,7 +146,7 @@ export function document(banks, units) {
     W('# Quiz a risposta multipla');
     W('');
     W(
-        'Questo file è generato da `node scripts/indici/quiz.mjs` a partire da `content/quizzes/`; `tests/quiz/quiz.test.mjs` controlla che corrisponda ai file delle banche. Il formato è descritto in `docs/GUIDA_QUIZ.md`.'
+        'Questo file è generato da `node scripts/indici/quiz.mjs` a partire da `content/quizzes/`; `tests/quiz/quiz.test.mjs` controlla che corrisponda ai file delle banche. Il formato è descritto in `docs/didattica/GUIDA_QUIZ.md`.'
     );
     W('');
     W(
@@ -212,7 +212,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     const { index, doc, banks } = build();
     const files = [
         [DIR + 'index.json', JSON.stringify(index, null, 1) + '\n'],
-        ['docs/QUIZ.md', doc]
+        ['docs/generati/QUIZ.md', doc]
     ];
     if (process.argv.includes('--check')) {
         for (const [p, text] of files) {

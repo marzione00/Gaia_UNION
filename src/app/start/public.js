@@ -1,4 +1,4 @@
-/** The object `GAIA` of the page, for the console of the browser and for the browser tests (tools/qa_*_browser.py). */
+/** The object `GAIA` of the page, for the console of the browser and for the browser tests (tools/collaudo/). */
 import { DOCUMENTS } from '../../documents.js';
 import { UNIT_COUNT } from '../../scene/systems.js';
 import * as context from '../core/context.js';

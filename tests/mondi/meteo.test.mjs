@@ -44,7 +44,7 @@ const P = planetPhysics(),
     titles = JSON.parse(read('content/catalogue.json')).modules.map(m => m.title);
 
 test('meteo: il documento corrisponde al codice e segue lo stile', () => {
-    const doc = read('docs/METEO.md');
+    const doc = read('docs/generati/METEO.md');
     assert.equal(doc, weatherMarkdown());
     for (const r of STYLE) assert.ok(!r.test(doc), 'METEO.md ' + r);
     const rows = [...doc.matchAll(/^\| (\d+)\. .+$/gm)];

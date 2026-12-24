@@ -236,7 +236,7 @@ test('modelli: le espressioni usano il motore dei moduli', () => {
 
 test('modelli: ogni concetto della carta ha almeno un modello', () => {
     const { banks, doc } = build();
-    assert.equal(read('docs/QUIZ_MODELLI.md'), doc, 'docs/QUIZ_MODELLI.md non corrisponde al codice');
+    assert.equal(read('docs/generati/QUIZ_MODELLI.md'), doc, 'docs/generati/QUIZ_MODELLI.md non corrisponde al codice');
     for (const b of banks) {
         // A template may carry no concept that the card of its unit does not declare.
         for (const t of b.bank.templates)

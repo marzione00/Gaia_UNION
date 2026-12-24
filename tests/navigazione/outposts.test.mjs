@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { buildChapters } from '../../scripts/indici/chapters.mjs';
+import { buildChapters } from '../../scripts/indici/capitoli.mjs';
 import {
     PATH_STEPS,
     LAB_STAGE,

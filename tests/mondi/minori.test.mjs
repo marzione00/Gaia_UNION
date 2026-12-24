@@ -47,7 +47,7 @@ const P = planetPhysics(),
 const titles = JSON.parse(read('content/catalogue.json')).modules.map(m => m.title);
 
 test('luoghi minori: il documento corrisponde al codice e le descrizioni seguono lo stile', () => {
-    const doc = read('docs/LUOGHI_MINORI.md');
+    const doc = read('docs/generati/LUOGHI_MINORI.md');
     for (const r of STYLE) assert.ok(!r.test(doc), 'LUOGHI_MINORI.md ' + r);
     assert.ok(
         doc.startsWith('# Luoghi minori delle zone di atterraggio') &&

@@ -1,10 +1,10 @@
-/** Writes docs/VARIETA_MODULI.md, the measures of heterogeneity of the programme of the teaching modules of the
+/** Writes docs/generati/VARIETA_MODULI.md, the measures of heterogeneity of the programme of the teaching modules of the
  * planets (2.0.0): how much the 125 sets of modules differ from each other, in their words, in their concepts and
  * in the places that hold them, and how the programme is distributed over the four disciplines:
  *   node scripts/documenti/varieta-moduli.mjs          writes the file
  *   node scripts/documenti/varieta-moduli.mjs --check  exits with an error if the file differs from the code
  * tests/didattica/collaudo-moduli.test.mjs checks the file. The structure of every planet is fixed by the editorial guide
- * (docs/GUIDA_MODULI.md) and checked by tests/didattica/moduli.test.mjs, so what is measured here is the content: the
+ * (docs/didattica/GUIDA_MODULI.md) and checked by tests/didattica/moduli.test.mjs, so what is measured here is the content: the
  * programme asks for twenty modules per planet written for that planet, and this file says how far that goes. */
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -251,16 +251,16 @@ export function document(planets) {
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
     const text = document(allPlanets()),
-        out = new URL('docs/VARIETA_MODULI.md', root);
+        out = new URL('docs/generati/VARIETA_MODULI.md', root);
     if (process.argv.includes('--check')) {
         const old = fs.existsSync(out) ? fs.readFileSync(out, 'utf8') : '';
         if (old !== text) {
-            console.error('docs/VARIETA_MODULI.md non corrisponde al codice');
+            console.error('docs/generati/VARIETA_MODULI.md non corrisponde al codice');
             process.exit(1);
         }
         console.log('Varietà dei moduli aggiornata.');
     } else {
         fs.writeFileSync(out, text);
-        console.log('docs/VARIETA_MODULI.md scritto.');
+        console.log('docs/generati/VARIETA_MODULI.md scritto.');
     }
 }

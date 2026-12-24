@@ -1,5 +1,5 @@
 /** Daisyworld: model family of Watson & Lovelock (1983), eqs. 1–6.
- * Numerical implementation/parameter choices are documented in docs/SCIENTIFIC_MODEL.md.
+ * Numerical implementation/parameter choices are documented in docs/didattica/DAISYWORLD.md.
  * Temperatures in kelvin internally; model time is dimensionless, NOT calendar years.
  */
 export const DEFAULTS = Object.freeze({

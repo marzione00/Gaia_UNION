@@ -30,7 +30,7 @@ const index = JSON.parse(read('content/moduli/index.json'));
 const list = catalogueOf(index);
 
 test('varietà dei moduli: il documento corrisponde al codice e dice quel che le righe dicono', () => {
-    const doc = read('docs/VARIETA_MODULI.md');
+    const doc = read('docs/generati/VARIETA_MODULI.md');
     for (const r of STYLE) assert.ok(!r.test(doc), 'VARIETA_MODULI.md ' + r);
     assert.ok(
         doc.startsWith('# Varietà del programma dei moduli didattici') &&
@@ -67,7 +67,7 @@ test('varietà dei moduli: il documento corrisponde al codice e dice quel che le
 });
 
 test("varietà dei moduli: i numeri del riassunto corrispondono alle righe e all'indice", () => {
-    const doc = read('docs/VARIETA_MODULI.md'),
+    const doc = read('docs/generati/VARIETA_MODULI.md'),
         planets = allPlanets();
     assert.equal(doc, document(planets), 'il documento non corrisponde al codice');
     const modules = planets.reduce((t, p) => t + p.modules, 0),
@@ -118,16 +118,16 @@ test('percorsi tematici: sedici itinerari che coprono le quattro discipline', ()
 });
 
 test('la pagina del programma dei moduli e la guida per il docente', () => {
-    const md = read('docs/MODULI_PROGRAMMA.md'),
-        guide = read('docs/GUIDA_DOCENTE_MODULI.md'),
-        graphics = read('docs/GRAPHICS.md');
+    const md = read('docs/didattica/MODULI_PROGRAMMA.md'),
+        guide = read('docs/didattica/GUIDA_DOCENTE_MODULI.md'),
+        graphics = read('docs/mondo/GRAFICA.md');
     for (const r of STYLE) {
         assert.ok(!r.test(md), 'MODULI_PROGRAMMA.md ' + r);
         assert.ok(!r.test(guide), 'GUIDA_DOCENTE_MODULI.md ' + r);
     }
     assert.ok(md.startsWith('# Il programma dei moduli didattici'));
     assert.ok(guide.startsWith('# Guida per il docente: i moduli didattici dei pianeti'));
-    // Every version of the programme, with a section of docs/GRAPHICS.md or its own file, and a test that exists.
+    // Every version of the programme, with a section of docs/mondo/GRAFICA.md or its own file, and a test that exists.
     const rows = [...md.matchAll(/^\| (1\.\d+\.0|2\.0\.0) \| .+ \| (.+) \| `(tests\/[\w-]+\.test\.mjs)` \|$/gm)];
     assert.deepEqual(
         rows.map(r => r[1]),

@@ -1,5 +1,5 @@
 /** Writes content/worlds/modelli.json, the index of the models of the living worlds (1.69.0), and
- * docs/CATALOGO_MONDI.md, their catalogue, from the surfaces of the 125 planets built by the code:
+ * docs/generati/CATALOGO_MONDI.md, their catalogue, from the surfaces of the 125 planets built by the code:
  * `node scripts/indici/catalogo-mondi.mjs`. tests/mondi/mondi.test.mjs checks that both match the code. */
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -23,7 +23,7 @@ export function worldCatalogueMarkdown(index, titles = read('content/catalogue.j
         out = [];
     out.push('# Catalogo dei modelli dei mondi', '');
     out.push(
-        `Questo file elenca i ${c.total} modelli dei mondi vivi: ${c.kinds.specie} specie, ${c.kinds.colonia} edifici delle colonie, ${c.kinds.villaggio} edifici dei villaggi, ${c.kinds.nativo} popoli nativi, ${c.kinds.colono} coloni e ${c.kinds.rover} rover. Con i 997 modelli delle stazioni e delle navi (\`docs/CATALOGO.md\`) il catalogo 3D del sito ne mostra ${c.total + 997}. Il file è generato dal codice con \`node scripts/indici/catalogo-mondi.mjs\`, che costruisce le superfici dei 125 pianeti e scrive anche l'indice \`content/worlds/modelli.json\`; \`tests/mondi/mondi.test.mjs\` controlla che entrambi corrispondano al codice. Nel sito i modelli si guardano nel catalogo 3D, con i gruppi «Specie», «Edifici» e «Abitanti e rover»; triangoli e tempi di costruzione sono in \`docs/PRESTAZIONI_MONDI.md\`.`,
+        `Questo file elenca i ${c.total} modelli dei mondi vivi: ${c.kinds.specie} specie, ${c.kinds.colonia} edifici delle colonie, ${c.kinds.villaggio} edifici dei villaggi, ${c.kinds.nativo} popoli nativi, ${c.kinds.colono} coloni e ${c.kinds.rover} rover. Con i 997 modelli delle stazioni e delle navi (\`docs/generati/CATALOGO.md\`) il catalogo 3D del sito ne mostra ${c.total + 997}. Il file è generato dal codice con \`node scripts/indici/catalogo-mondi.mjs\`, che costruisce le superfici dei 125 pianeti e scrive anche l'indice \`content/worlds/modelli.json\`; \`tests/mondi/mondi.test.mjs\` controlla che entrambi corrispondano al codice. Nel sito i modelli si guardano nel catalogo 3D, con i gruppi «Specie», «Edifici» e «Abitanti e rover»; triangoli e tempi di costruzione sono in \`docs/generati/PRESTAZIONI_MONDI.md\`.`,
         ''
     );
     out.push('## Riepilogo', '', '| Genere | Modelli |', '|---|---:|');
@@ -76,10 +76,10 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     const t = Date.now(),
         index = buildIndex();
     fs.writeFileSync(new URL('../../content/worlds/modelli.json', import.meta.url), indexText(index));
-    fs.writeFileSync(new URL('../../docs/CATALOGO_MONDI.md', import.meta.url), worldCatalogueMarkdown(index));
+    fs.writeFileSync(new URL('../../docs/generati/CATALOGO_MONDI.md', import.meta.url), worldCatalogueMarkdown(index));
     const c = worldCounts(worldModels(index));
     console.log(
-        `content/worlds/modelli.json e docs/CATALOGO_MONDI.md: ${c.total} modelli in ${((Date.now() - t) / 1000).toFixed(1)} s`,
+        `content/worlds/modelli.json e docs/generati/CATALOGO_MONDI.md: ${c.total} modelli in ${((Date.now() - t) / 1000).toFixed(1)} s`,
         JSON.stringify(c.kinds)
     );
 }

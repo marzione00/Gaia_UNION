@@ -249,9 +249,9 @@ test('biomi: colori, rocce e diario', () => {
     assert.deepEqual(cleanExplore({ 7: { s: [], l: [], b: ['foresta'] } }), { 7: { s: [], l: [], b: ['foresta'] } });
     assert.deepEqual(cleanExplore({ 7: { s: [], l: [], b: ['x'] } }), {});
 });
-test('biomi: docs/BIOMI.md generato dal codice e scritto nello stile del sito', () => {
-    const text = read('docs/BIOMI.md');
-    assert.equal(biomesMarkdown(), text, 'docs/BIOMI.md da rigenerare con node scripts/documenti/biomi.mjs');
+test('biomi: docs/generati/BIOMI.md generato dal codice e scritto nello stile del sito', () => {
+    const text = read('docs/generati/BIOMI.md');
+    assert.equal(biomesMarkdown(), text, 'docs/generati/BIOMI.md da rigenerare con node scripts/documenti/biomi.mjs');
     for (const r of STYLE) assert.ok(!r.test(text), String(r));
     for (const b of BIOMES) assert.ok(text.includes('| ' + b.name + ' |'), b.id);
     const app = sorgente('src/app');

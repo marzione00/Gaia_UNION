@@ -4,7 +4,7 @@
 // those a frame sends to the graphics card. Each surface is drawn with the camera of the stations and with the
 // camera that follows the explorer while it runs, at the three graphics settings, with the ecosystem and the
 // day moving. The clock gives the time the main thread spends preparing a frame. Usage:
-//   node scripts/documenti/prestazioni-mondi.mjs [--frames 60] [--planets 0,7] [--out docs/PRESTAZIONI_MONDI.md]
+//   node scripts/documenti/prestazioni-mondi.mjs [--frames 60] [--planets 0,7] [--out docs/generati/PRESTAZIONI_MONDI.md]
 import fs from 'node:fs';
 import os from 'node:os';
 import { fileURLToPath } from 'node:url';
@@ -358,7 +358,7 @@ if (MAIN) {
     };
     const frames = +arg('frames', 60),
         ids = arg('planets', null)?.split(',').map(Number) ?? Array.from({ length: 125 }, (_, i) => i),
-        out = arg('out', 'docs/PRESTAZIONI_MONDI.md');
+        out = arg('out', 'docs/generati/PRESTAZIONI_MONDI.md');
     const machine = `${os.cpus()[0].model.replace(/\s+/g, ' ').trim()}, Node ${process.version}`,
         titles = read('content/catalogue.json').modules.map(m => m.title);
     const t0 = performance.now();

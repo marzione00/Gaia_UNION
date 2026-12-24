@@ -1,4 +1,4 @@
-/** Writes docs/LUOGHI_RARI.md, the rare natural places of the zones of the landing sites (1.74.0), from the code of
+/** Writes docs/generati/LUOGHI_RARI.md, the rare natural places of the zones of the landing sites (1.74.0), from the code of
  * src/worlds/wonders.js and the surfaces of the 125 planets: `node scripts/documenti/rari.mjs`. tests/mondi/rari.test.mjs checks
  * that the file matches the code. */
 import fs from 'node:fs';
@@ -107,6 +107,6 @@ export function raresMarkdown(
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-    fs.writeFileSync(new URL('../../docs/LUOGHI_RARI.md', import.meta.url), raresMarkdown());
-    console.log('docs/LUOGHI_RARI.md scritto.');
+    fs.writeFileSync(new URL('../../docs/generati/LUOGHI_RARI.md', import.meta.url), raresMarkdown());
+    console.log('docs/generati/LUOGHI_RARI.md scritto.');
 }

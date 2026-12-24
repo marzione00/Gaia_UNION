@@ -46,7 +46,7 @@ export function stato() {
     for (const f of cammina('content')) {
         // I sottotitoli e le sezioni degli indici ripetono i testi dei moduli e dei capitoli.
         if (/^content\/(ricerca\/indice|moduli\/ricerca)\.json$/.test(f)) continue;
-        // Materiali da cui scripts/indici/curriculum.mjs compone il bundle: il sito legge soltanto il bundle.
+        // Materiali da cui scripts/indici/percorsi-guidati.mjs compone il bundle: il sito legge soltanto il bundle.
         if (/^content\/curriculum\/(authored|levels|prototypes)\.json$/.test(f)) continue;
         const rel = f.slice(8),
             g = GRUPPO[rel.split('/')[0]] || 'navigazione e lezioni',

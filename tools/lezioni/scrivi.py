@@ -24,7 +24,7 @@ LEZIONI = {'it': RADICE / 'content/frontiera/lezioni', 'en': RADICE / 'lingue/en
 REGISTRO = RADICE / 'content/frontiera/index.json'
 TITOLI_INGLESI = RADICE / 'lingue/en/contenuti/frontiera/frontiera.json'
 
-# Il minimo di una lezione: parole di testo, e parole più formule dentro le righe (docs/FRONTIERA.md).
+# Il minimo di una lezione: parole di testo, e parole più formule dentro le righe (docs/didattica/FRONTIERA.md).
 PAROLE, PAROLE_E_FORMULE = 1450, 1800
 
 

@@ -33,7 +33,7 @@ const generate = set =>
     set.topic === 'stazioni'
         ? CHAIN_STATIONS.filter((_, i) => i % 4 === 0).flatMap(e => [1, 2].map(seed => set.make(e, seed)))
         : fronts.flatMap(F => [1, 2, 3].map(seed => set.make(F, seed)));
-const guide = fs.readFileSync(new URL('../../docs/GUIDA_DOCENTE.md', import.meta.url), 'utf8');
+const guide = fs.readFileSync(new URL('../../docs/didattica/GUIDA_DOCENTE.md', import.meta.url), 'utf8');
 
 test('indice: quattro serie, sei unità del catalogo, e ogni serie produce esattamente gli esercizi che dichiara', () => {
     assert.deepEqual(
@@ -107,9 +107,9 @@ test('schede delle unità: ogni unità della serie porta ai suoi esercizi, nei m
 test('documentazione: gli esempi corrispondono al codice, la guida cita ogni serie e i tempi del fronte misurati', () => {
     const md = examplesMarkdown();
     assert.equal(
-        fs.readFileSync(new URL('../../docs/ESERCIZI_SISTEMI.md', import.meta.url), 'utf8'),
+        fs.readFileSync(new URL('../../docs/generati/ESERCIZI_SISTEMI.md', import.meta.url), 'utf8'),
         md,
-        'docs/ESERCIZI_SISTEMI.md è da rigenerare con node scripts/documenti/esercizi-esempi.mjs'
+        'docs/generati/ESERCIZI_SISTEMI.md è da rigenerare con node scripts/documenti/esercizi-esempi.mjs'
     );
     for (const set of EXERCISE_SETS) {
         assert.ok(md.includes('## ' + set.title));

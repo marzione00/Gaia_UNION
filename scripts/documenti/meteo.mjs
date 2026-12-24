@@ -1,4 +1,4 @@
-/** Writes docs/METEO.md, the weather of the zones of the landing sites (1.79.0), from the code of
+/** Writes docs/generati/METEO.md, the weather of the zones of the landing sites (1.79.0), from the code of
  * src/worlds/weather.js and the physical cards of the 125 planets: `node scripts/documenti/meteo.mjs`. tests/mondi/meteo.test.mjs
  * checks that the file matches the code. */
 import fs from 'node:fs';
@@ -125,6 +125,6 @@ export function weatherMarkdown(
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-    fs.writeFileSync(new URL('../../docs/METEO.md', import.meta.url), weatherMarkdown());
-    console.log('docs/METEO.md scritto.');
+    fs.writeFileSync(new URL('../../docs/generati/METEO.md', import.meta.url), weatherMarkdown());
+    console.log('docs/generati/METEO.md scritto.');
 }

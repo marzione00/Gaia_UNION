@@ -1,4 +1,4 @@
-/** Writes docs/BIOMI.md, the biomes of the zones of the landing sites (1.71.0) and their life (1.72.0), from
+/** Writes docs/generati/BIOMI.md, the biomes of the zones of the landing sites (1.71.0) and their life (1.72.0), from
  * the code of src/worlds/biomes.js, src/worlds/species.js and src/worlds/zone-life.js and the fields of the 125
  * planets: `node scripts/documenti/biomi.mjs`. tests/mondi/biomi.test.mjs checks that the file matches the code. */
 import fs from 'node:fs';
@@ -174,6 +174,6 @@ export function biomesMarkdown(
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-    fs.writeFileSync(new URL('../../docs/BIOMI.md', import.meta.url), biomesMarkdown());
-    console.log('docs/BIOMI.md scritto.');
+    fs.writeFileSync(new URL('../../docs/generati/BIOMI.md', import.meta.url), biomesMarkdown());
+    console.log('docs/generati/BIOMI.md scritto.');
 }

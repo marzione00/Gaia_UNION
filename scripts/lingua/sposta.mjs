@@ -1,6 +1,6 @@
 /** Porta le traduzioni di un modulo diviso o rinominato nei dizionari dei file nuovi:
  *
- *     node scripts/lingua/sposta.mjs src/vecchio.js src/nuovo-a.js src/nuovo-b.js
+ *     node scripts/lingua/sposta.mjs <modulo vecchio> <modulo nuovo> <altro modulo nuovo>
  *
  * Ogni file nuovo riceve dal dizionario del vecchio le voci dei testi che contiene. Se il file vecchio esiste ancora, il
  * suo dizionario conserva le voci dei testi rimasti; altrimenti viene tolto. Le voci senza più un testo sono elencate.

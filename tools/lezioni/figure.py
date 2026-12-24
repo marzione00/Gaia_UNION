@@ -1,5 +1,5 @@
 """Le figure delle lezioni della frontiera. Ogni funzione porta il nome che il sorgente richiama con {{fig:nome}} e
-restituisce la figura nella lingua chiesta, nella forma che src/book/figures.js disegna (docs/LIBRO.md)."""
+restituisce la figura nella lingua chiesta, nella forma che src/book/figures.js disegna (docs/didattica/LIBRO.md)."""
 
 import math
 

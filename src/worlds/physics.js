@@ -4,7 +4,7 @@
  * bodies of a system at physical distances that respect those requirements and the Hill stability of
  * neighbouring orbits. src/scene/systems.js draws the orbits from these distances; src/worlds/
  * planet-physics.js adds the identity cards and builds the physical card of each planet.
- * Sources and limits are listed in docs/FISICA_PIANETI.md. */
+ * Sources and limits are listed in docs/generati/FISICA_PIANETI.md. */
 
 /** Stefan-Boltzmann constant (CODATA 2018), W m^-2 K^-4. */
 export const SIGMA = 5.670374419e-8;

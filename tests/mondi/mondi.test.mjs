@@ -46,7 +46,7 @@ test('mondi: CATALOGO_MONDI.md generato dall’indice', async () => {
             index,
             modules.map(m => m.title)
         ),
-        await read('docs/CATALOGO_MONDI.md')
+        await read('docs/generati/CATALOGO_MONDI.md')
     );
 });
 test('mondi: 3430 modelli con identificatori unici e indirizzi del catalogo', async () => {
@@ -157,7 +157,7 @@ test('mondi: nel visore gli stessi edifici, corpi e colori delle superfici', () 
     );
 });
 test('mondi: documenti della serie, mappa dei concetti e prestazioni entro i limiti', async () => {
-    const md = await read('docs/MONDI_VIVI.md'),
+    const md = await read('docs/mondo/MONDI_VIVI.md'),
         units = new Map(modules.map(m => [m.id, m.title]));
     assert.ok(md.startsWith('# La serie «Mondi vivi»'));
     for (const v of ['1.62.0', '1.63.0', '1.64.0', '1.65.0', '1.66.0', '1.67.0', '1.68.0', '1.69.0'])
@@ -176,9 +176,9 @@ test('mondi: documenti della serie, mappa dei concetti e prestazioni entro i lim
     let n = 0;
     for (const f of unique) n += ((await read(f)).match(/^test\(/gm) || []).length;
     assert.ok(md.includes(`I test della serie sono ${n}, in otto file`), String(n));
-    for (const f of ['docs/CATALOGO_MONDI.md', 'docs/PRESTAZIONI_MONDI.md', 'content/worlds/modelli.json'])
+    for (const f of ['docs/generati/CATALOGO_MONDI.md', 'docs/generati/PRESTAZIONI_MONDI.md', 'content/worlds/modelli.json'])
         assert.ok(md.includes('`' + f + '`'), f);
-    const p = await read('docs/PRESTAZIONI_MONDI.md'),
+    const p = await read('docs/generati/PRESTAZIONI_MONDI.md'),
         num = t => Number(t.replace(/\./g, '').replace(',', '.'));
     assert.ok(
         p.startsWith('# Prestazioni misurate della serie «Mondi vivi»') &&

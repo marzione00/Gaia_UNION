@@ -8,7 +8,7 @@ import { GroundClipmap, LEVELS, CELLS, REACH, half, centreOf } from '../../src/w
 import { EDGE } from '../../src/worlds/explorer.js';
 import { LANDING_SITES } from '../../src/worlds/landing-sites.js';
 import { planetSurface, surfaceScatter, EXTENT, GRID } from '../../src/worlds/surface.js';
-import { HEADER } from '../../scripts/indici/landing-sites.mjs';
+import { HEADER } from '../../scripts/indici/approdi.mjs';
 import { World } from '../../src/scene/world.js';
 import { HORIZON, GROUND_EAGER } from '../../src/scene/world/constants.js';
 import { sorgente } from '../aiuti/sorgenti.mjs';
@@ -32,7 +32,7 @@ test('siti di atterraggio: salvati come li trova la ricerca, terra sotto le staz
     for (const i of SAMPLE) assert.deepEqual(storedSite(landingSite(G[i])), LANDING_SITES[i], 'pianeta ' + i);
     assert.ok(
         read('src/worlds/landing-sites.js').startsWith(HEADER + '\n'),
-        'src/worlds/landing-sites.js da rigenerare con node scripts/indici/landing-sites.mjs'
+        'src/worlds/landing-sites.js da rigenerare con node scripts/indici/approdi.mjs'
     );
     for (const [i, g] of G.entries()) {
         const F = surfaceField(g, LANDING_SITES[i]);

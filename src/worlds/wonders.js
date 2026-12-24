@@ -4,7 +4,7 @@
  * granite monoliths, balancing rocks, petrified forests, lava lakes, blue ice seracs and barchan dunes.
  * Each kind appears only where the physics of the planet allows it and only in the biomes where it forms, at
  * most once per planet; a planet has up to MOST_RARE of them, at least RARE_GAP units apart, RARE_INNER units
- * from the base and clear of the sites (src/worlds/sites.js). Every place has a story for the diary with the
+ * from the base and clear of the sites (src/worlds/sites/). Every place has a story for the diary with the
  * numbers of the identity card (src/worlds/planet-physics.js).
  * Craters, lava pits, the basins of the hot springs, the salt flats and the dunes shape the ground itself:
  * reliefOf gives the change of height that the surface (src/worlds/surface.js) and the streamed ground

@@ -35,8 +35,8 @@ const P = planetPhysics(),
 const size = e => parseFloat(e.size.replace(/[^\d.]/g, ''));
 
 test('siti: il documento corrisponde al codice e le storie seguono lo stile', () => {
-    assert.equal(fs.readFileSync(new URL('../../docs/SITI.md', import.meta.url), 'utf8'), sitesMarkdown(data));
-    const doc = fs.readFileSync(new URL('../../docs/SITI.md', import.meta.url), 'utf8');
+    assert.equal(fs.readFileSync(new URL('../../docs/generati/SITI.md', import.meta.url), 'utf8'), sitesMarkdown(data));
+    const doc = fs.readFileSync(new URL('../../docs/generati/SITI.md', import.meta.url), 'utf8');
     for (const r of STYLE) assert.ok(!r.test(doc), 'SITI.md ' + r);
     for (const d of data)
         for (const x of d.sites) {

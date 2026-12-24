@@ -31,7 +31,7 @@ export const MIN_CELLS = 3;
 
 const decimal = v => String(v).replace('.', ',');
 
-/** Conditions of a biome in words, for docs/BIOMI.md. */
+/** Conditions of a biome in words, for docs/generati/BIOMI.md. */
 export function conditionOf(b) {
     if (b.base) return 'solo come terreno proprio del pianeta';
     const n = b.needs || {},

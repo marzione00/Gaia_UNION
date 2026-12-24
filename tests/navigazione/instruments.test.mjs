@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { buildInstruments } from '../../scripts/indici/instruments.mjs';
+import { buildInstruments } from '../../scripts/indici/strumenti.mjs';
 import {
     INSTRUMENTS,
     BASE_ROWS,

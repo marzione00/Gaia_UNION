@@ -1,6 +1,6 @@
-> Per generazione dei sistemi, livelli di dettaglio e mappe NASA vedere [PLANET_SYSTEMS.md](PLANET_SYSTEMS.md).
+> Per generazione dei sistemi, livelli di dettaglio e mappe NASA vedere [SISTEMI_E_MAPPE_NASA.md](SISTEMI_E_MAPPE_NASA.md).
 
-> Aggiornamento 1.3.0: per scene, materiali, framebuffer e sorgenti Blender vedere [GRAPHICS.md](GRAPHICS.md). Le sezioni storiche sulla superficie prismatica descrivono la 1.0.0.
+> Aggiornamento 1.3.0: per scene, materiali, framebuffer e sorgenti Blender vedere [GRAFICA.md](GRAFICA.md). Le sezioni storiche sulla superficie prismatica descrivono la 1.0.0.
 
 # Architettura e manutenzione
 
@@ -38,4 +38,4 @@ Il layout è verificato a 1600×1000 e 390×844. Finestre molto basse/orientamen
 
 ## Ambiente cosmico 1.4.0
 
-`src/scene/cosmos.js` possiede il catalogo 3D condiviso, `cosmic-shader.js` il ray marching e l’estinzione, `minor-bodies.js` le geometrie di asteroidi e code cometarie. Vedere `COSMIC_ENVIRONMENT.md` per numeri, qualità, provenienza e limiti. Le texture NASA e le mesh dei biomi restano inalterate.
+`src/scene/cosmos.js` possiede il catalogo 3D condiviso, `cosmic-shader.js` il ray marching e l’estinzione, `minor-bodies.js` le geometrie di asteroidi e code cometarie. Vedere `AMBIENTE_COSMICO.md` per numeri, qualità, provenienza e limiti. Le texture NASA e le mesh dei biomi restano inalterate.

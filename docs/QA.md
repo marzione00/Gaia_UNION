@@ -11,7 +11,7 @@ Eseguito il 24 dicembre 2026 sul ramo `feat/3.6.0-probabilita`, costruito sopra 
 | Formato delle 72 lezioni nelle due lingue, rimandi, tabelle | `node --test tests/frontiera/lezioni.test.mjs` | 7 / 7 |
 | Frontiera in Chromium, nelle due lingue: quattordici laboratori, 72 lezioni sul telefono con tutto aperto, ammasso e mappe, sito 3D | `python3 tools/collaudo/frontiera.py` | 757 controlli |
 | Riferimenti e risorse | `node scripts/check.mjs` | 5232 / 5232 |
-| Distribuzione `dist/` servita via HTTP | `node scripts/http_smoke.mjs` | 377 controlli |
+| Distribuzione `dist/` servita via HTTP | `node scripts/controlli/distribuzione.mjs` | 377 controlli |
 | Flussi applicativi | `node tools/collaudo/applicazione.mjs` | 283 controlli |
 | Traduzione inglese | `node scripts/lingua/stato.mjs` | 4.127.967 parole, 0 da tradurre |
 | Edizione inglese in Chromium | `python3 tools/collaudo/inglese.py` | 48 controlli |
@@ -38,7 +38,7 @@ Eseguito il 24 dicembre 2026 sul ramo `feat/3.5.0-algebra-lineare`, costruito so
 | Formato delle 48 lezioni nelle due lingue, rimandi, tabelle | `node --test tests/frontiera/lezioni.test.mjs` | 7 / 7 |
 | Frontiera in Chromium, nelle due lingue: nove laboratori, 48 lezioni sul telefono con tutto aperto, ammasso e mappe, sito 3D | `python3 tools/collaudo/frontiera.py` | 581 controlli |
 | Riferimenti e risorse | `node scripts/check.mjs` | 5204 / 5204 |
-| Distribuzione `dist/` servita via HTTP | `node scripts/http_smoke.mjs` | 377 controlli |
+| Distribuzione `dist/` servita via HTTP | `node scripts/controlli/distribuzione.mjs` | 377 controlli |
 | Flussi applicativi | `node tools/collaudo/applicazione.mjs` | 283 controlli |
 | Traduzione inglese | `node scripts/lingua/stato.mjs` | 4.085.672 parole, 0 da tradurre |
 | Edizione inglese in Chromium | `python3 tools/collaudo/inglese.py` | 48 controlli |
@@ -62,7 +62,7 @@ Eseguito il 24 dicembre 2026 sul ramo `feat/3.4.0-ammasso`, costruito sopra la 3
 | Forme, posti delle stazioni, disposizione su undici schermi, camera su quattro, livelli e ritorni | `node --test tests/frontiera/ammasso.test.mjs` | 6 / 6 |
 | Frontiera in Chromium, nelle due lingue: ammasso e mappe, laboratori, lezioni, versione leggera e sito 3D | `python3 tools/collaudo/frontiera.py` | 437 controlli |
 | Riferimenti e risorse | `node scripts/check.mjs` | 5192 / 5192 |
-| Distribuzione `dist/` servita via HTTP | `node scripts/http_smoke.mjs` | 377 controlli |
+| Distribuzione `dist/` servita via HTTP | `node scripts/controlli/distribuzione.mjs` | 377 controlli |
 | Flussi applicativi | `node tools/collaudo/applicazione.mjs` | 283 controlli |
 | Traduzione inglese | `node scripts/lingua/stato.mjs` | 4.027.614 parole, 0 da tradurre |
 | Edizione inglese in Chromium | `python3 tools/collaudo/inglese.py` | 48 controlli |
@@ -88,7 +88,7 @@ Eseguito il 24 dicembre 2026 sul ramo `feat/3.3.0-stazioni-campione`, costruito 
 | Registro, indirizzi, formato delle sedici lezioni nelle due lingue, rimandi | `node --test tests/frontiera/lezioni.test.mjs` | 7 / 7 |
 | Frontiera in Chromium, nelle due lingue: sei laboratori, sedici lezioni sul telefono con tutto aperto, sito 3D | `python3 tools/collaudo/frontiera.py` | 326 controlli |
 | Riferimenti e risorse | `node scripts/check.mjs` | 5181 / 5181 |
-| Distribuzione `dist/` servita via HTTP | `node scripts/http_smoke.mjs` | 377 controlli |
+| Distribuzione `dist/` servita via HTTP | `node scripts/controlli/distribuzione.mjs` | 377 controlli |
 | Flussi applicativi | `node tools/collaudo/applicazione.mjs` | 283 controlli |
 | Traduzione inglese | `node scripts/lingua/stato.mjs` | 4.027.481 parole, 0 da tradurre |
 | Edizione inglese in Chromium | `python3 tools/collaudo/inglese.py` | 48 controlli |
@@ -113,7 +113,7 @@ Eseguito il 23 e 24 dicembre 2026 sul ramo `feat/3.2.0-motore`, costruito sopra 
 | Registro, indirizzi, formato delle lezioni nelle due lingue, conti della prima lezione | `node --test tests/frontiera/lezioni.test.mjs` | 7 / 7 |
 | Frontiera in Chromium, nelle due lingue, su computer, telefono e sito 3D | `python3 tools/collaudo/frontiera.py` | 238 controlli |
 | Riferimenti e risorse | `node scripts/check.mjs` | 5173 / 5173 |
-| Distribuzione `dist/` servita via HTTP | `node scripts/http_smoke.mjs` | 377 controlli |
+| Distribuzione `dist/` servita via HTTP | `node scripts/controlli/distribuzione.mjs` | 377 controlli |
 | Flussi applicativi | `node tools/collaudo/applicazione.mjs` | 283 controlli |
 | Edizione inglese in Chromium | `python3 tools/collaudo/inglese.py` | 48 controlli |
 | Atlante in Chromium con WebGL 2 | `python3 tools/collaudo/atlas.py --root dist` | 23 controlli |
@@ -135,7 +135,7 @@ Eseguito il 23 dicembre 2026 sul ramo `feat/3.1.0-interfaccia`, costruito sopra 
 | Fogli: 125 relazioni composte, scheda del quesito, elenco degli argomenti, quadro dello studio, fascia dei messaggi | `node --test tests/app/fogli.test.mjs` | 5 / 5 |
 | Edizione inglese in Chromium, su computer e telefono | `python3 tools/collaudo/inglese.py` | 48 controlli |
 | Riferimenti e risorse | `node scripts/check.mjs` | 5119 / 5119 |
-| Distribuzione `dist/` servita via HTTP | `node scripts/http_smoke.mjs` | 377 controlli |
+| Distribuzione `dist/` servita via HTTP | `node scripts/controlli/distribuzione.mjs` | 377 controlli |
 | Flussi applicativi | `node tools/collaudo/applicazione.mjs` | 283 controlli |
 | Atlante in Chromium con WebGL 2 | `python3 tools/collaudo/atlas.py --root dist` | 23 controlli |
 | Avvio e ingresso in Chromium | `python3 tools/collaudo/ingresso.py` | 55 controlli |
@@ -158,7 +158,7 @@ Eseguito il 22 dicembre 2026 sul ramo `feat/3.0.0-bilingue`, costruito sopra la 
 | Capitoli inglesi: ancore, figure, esercizi, rimandi e formule uguali all'originale | `node scripts/lingua/capitoli.mjs controlla` | 100 / 100 |
 | Edizione inglese in Chromium, su computer e telefono: sedici viste, avvisi, cambio di lingua, diario comune | `python3 tools/collaudo/inglese.py` | 48 controlli |
 | Riferimenti e risorse | `node scripts/check.mjs` | 5092 / 5092 |
-| Distribuzione `dist/` servita via HTTP | `node scripts/http_smoke.mjs` | 377 controlli |
+| Distribuzione `dist/` servita via HTTP | `node scripts/controlli/distribuzione.mjs` | 377 controlli |
 | Flussi applicativi | `node tools/collaudo/applicazione.mjs` | 283 controlli |
 | Atlante in Chromium con WebGL 2 | `python3 tools/collaudo/atlas.py --root dist` | 23 controlli |
 | Avvio e ingresso in Chromium | `python3 tools/collaudo/ingresso.py` | 55 controlli |
@@ -182,7 +182,7 @@ Eseguito il 22 dicembre 2026 sul ramo `feat/2.7.0-ripasso`, che porta insieme la
 | Ingresso: tredici schermi, tre misure del testo, azioni, camera, lettore di schermo | `node --test tests/app/ingresso.test.mjs` | 5 / 5 |
 | Avvio e ingresso in Chromium, a 1440 × 900, 390 × 844 e 844 × 390, con un file mancante | `python3 tools/collaudo/ingresso.py` | 55 controlli |
 | Riferimenti e risorse | `node scripts/check.mjs` | 4474 / 4474 |
-| Distribuzione `dist/` servita via HTTP | `node scripts/http_smoke.mjs` | 363 controlli |
+| Distribuzione `dist/` servita via HTTP | `node scripts/controlli/distribuzione.mjs` | 363 controlli |
 | Flussi applicativi | `node tools/collaudo/applicazione.mjs` | 283 controlli |
 | Atlante in Chromium con WebGL 2 | `python3 tools/collaudo/atlas.py --root dist` | 23 controlli |
 | Console in Chromium | `python3 tools/collaudo/console.py` | 116 controlli |
@@ -207,7 +207,7 @@ Eseguito il 22 dicembre 2026 sul ramo `feat/2.7.0-ripasso`, costruito sopra la 2
 | Indici aggiornati | `node scripts/indici/quiz-modelli.mjs --check`, `node scripts/indici/ricerca.mjs --check`, `node scripts/indici/moduli.mjs --check`, `node scripts/documenti/varieta-moduli.mjs --check` | i file corrispondono al codice |
 | Segni accostati, coefficienti unitari, testo e spiegazione | `node tools/collaudo/segni-quiz.mjs` | nessuno |
 | Riferimenti e risorse, nessun Canvas 2D e nessun file di carattere | `node scripts/check.mjs` | 4463 / 4463 |
-| Distribuzione `dist/` servita via HTTP | `node scripts/http_smoke.mjs` | 363 controlli |
+| Distribuzione `dist/` servita via HTTP | `node scripts/controlli/distribuzione.mjs` | 363 controlli |
 | Flussi applicativi | `node tools/collaudo/applicazione.mjs` | 283 controlli |
 | Atlante in Chromium con WebGL 2 | `python3 tools/collaudo/atlas.py --root dist` | 23 controlli |
 | Console in Chromium: figure, STUDIA, PADRONANZA, RECUPERO, ripresa con la rete lenta, DOCENTE | `python3 tools/collaudo/console.py` | 116 controlli |
@@ -243,7 +243,7 @@ Eseguito il 21 dicembre 2026 sul ramo `feat/2.6.0-biologia`, costruito sopra la 
 | Indici aggiornati | `node scripts/indici/quiz-modelli.mjs --check`, `node scripts/indici/ricerca.mjs --check`, `node scripts/indici/moduli.mjs --check`, `node scripts/documenti/varieta-moduli.mjs --check` | i file corrispondono al codice |
 | Segni accostati, coefficienti unitari, testo e spiegazione | `node tools/collaudo/segni-quiz.mjs` | nessuno |
 | Riferimenti e risorse, nessun Canvas 2D e nessun file di carattere | `node scripts/check.mjs` | 4425 / 4425 |
-| Distribuzione `dist/` servita via HTTP | `node scripts/http_smoke.mjs` | 363 controlli |
+| Distribuzione `dist/` servita via HTTP | `node scripts/controlli/distribuzione.mjs` | 363 controlli |
 | Flussi applicativi | `node tools/collaudo/applicazione.mjs` | 283 controlli |
 | Atlante in Chromium con WebGL 2 | `python3 tools/collaudo/atlas.py --root dist` | 23 controlli |
 | Console in Chromium, a 1600 × 1000 e 390 × 844, con le quattro discipline accese | `python3 tools/collaudo/console.py` | 92 controlli |
@@ -268,7 +268,7 @@ Eseguito il 21 dicembre 2026 sul ramo `feat/2.5.0-terminale`, costruito sopra la
 | Indici aggiornati | `node scripts/indici/quiz-modelli.mjs --check`, `node scripts/indici/ricerca.mjs --check`, `node scripts/indici/moduli.mjs --check`, `node scripts/documenti/varieta-moduli.mjs --check` | i file corrispondono al codice |
 | Segni accostati, coefficienti unitari, testo e spiegazione | `node tools/collaudo/segni-quiz.mjs` | nessuno |
 | Riferimenti e risorse, nessun Canvas 2D e nessun file di carattere | `node scripts/check.mjs` | 4425 / 4425 |
-| Distribuzione `dist/` servita via HTTP | `node scripts/http_smoke.mjs` | 363 controlli |
+| Distribuzione `dist/` servita via HTTP | `node scripts/controlli/distribuzione.mjs` | 363 controlli |
 | Flussi applicativi | `node tools/collaudo/applicazione.mjs` | 283 controlli |
 | Atlante in Chromium con WebGL 2 | `python3 tools/collaudo/atlas.py --root dist` | 23 controlli |
 | Console in Chromium, a 1600 × 1000 e 390 × 844: mappa, salto a un quesito, correzione, rotella, trascinamento, Inizio, pastiglia del fondo, PDF scaricato | `python3 tools/collaudo/console.py` | 92 controlli |
@@ -291,7 +291,7 @@ Eseguito il 21 dicembre 2026 sul ramo `feat/2.4.0-chimica`, costruito sopra la 2
 | Indici aggiornati | `node scripts/indici/ricerca.mjs --check`, `node scripts/indici/moduli.mjs --check`, `node scripts/documenti/varieta-moduli.mjs --check` e `node scripts/indici/quiz-modelli.mjs --check` | i file corrispondono al codice |
 | Segni accostati, coefficienti unitari, testo e spiegazione | `node tools/collaudo/segni-quiz.mjs` | nessuno |
 | Riferimenti e risorse | `node scripts/check.mjs` | 4417 / 4417 |
-| Distribuzione `dist/` servita via HTTP | `node scripts/http_smoke.mjs` | 362 controlli |
+| Distribuzione `dist/` servita via HTTP | `node scripts/controlli/distribuzione.mjs` | 362 controlli |
 | Flussi applicativi | `node tools/collaudo/applicazione.mjs` | 283 controlli |
 | Atlante in Chromium con WebGL 2 | `python3 tools/collaudo/atlas.py --root dist` | 23 controlli |
 | Console e scelta della prova in Chromium, a 1600 × 1000 e 390 × 844 | `python3 tools/collaudo/console.py` | 68 controlli |
@@ -310,7 +310,7 @@ Eseguito il 20 dicembre 2026 sul ramo `feat/2.3.0-scelta`, costruito sopra la 2.
 | Test Node | `node --test tests/*.test.mjs` | 965 / 965 |
 | Scelta della prova: discipline, caselle, avanzati, ambito, elenco di unità nel diario e nell'indirizzo | `node --test tests/quiz/scelta.test.mjs` | 6 / 6 |
 | Riferimenti e risorse | `node scripts/check.mjs` | nessun errore |
-| Distribuzione `dist/` servita via HTTP | `node scripts/http_smoke.mjs` | 362 controlli |
+| Distribuzione `dist/` servita via HTTP | `node scripts/controlli/distribuzione.mjs` | 362 controlli |
 | Flussi applicativi | `node tools/collaudo/applicazione.mjs` | 283 controlli |
 | Atlante in Chromium con WebGL 2 | `python3 tools/collaudo/atlas.py --root dist` | 23 controlli |
 | Console e scelta della prova in Chromium, a 1600 × 1000 e 390 × 844 | `python3 tools/collaudo/console.py` | 68 controlli |
@@ -335,7 +335,7 @@ Eseguito il 20 dicembre 2026 sul ramo `feat/2.2.0-fisica`, costruito sopra la 2.
 | Indici aggiornati | `node scripts/indici/ricerca.mjs --check`, `node scripts/indici/moduli.mjs --check`, `node scripts/documenti/varieta-moduli.mjs --check` e `node scripts/indici/quiz-modelli.mjs --check` | i file corrispondono al codice |
 | Segni accostati e coefficienti unitari nei modelli | `node tools/collaudo/segni-quiz.mjs` | nessuno |
 | Riferimenti e risorse | `node scripts/check.mjs` | 4410 / 4410 |
-| Distribuzione `dist/` servita via HTTP | `node scripts/http_smoke.mjs` | 361 controlli |
+| Distribuzione `dist/` servita via HTTP | `node scripts/controlli/distribuzione.mjs` | 361 controlli |
 | Flussi applicativi | `node tools/collaudo/applicazione.mjs` | 283 controlli |
 | Atlante in Chromium con WebGL 2 | `python3 tools/collaudo/atlas.py --root dist` | 23 controlli |
 | Console delle simulazioni in Chromium, sorgenti e distribuzione, a 1600 × 1000 e 390 × 844 | `python3 tools/collaudo/console.py` | 56 controlli |
@@ -373,7 +373,7 @@ Eseguito il 20 dicembre 2026 sul ramo `feat/2.1.0-quiz`, costruito sopra la 2.0.
 | Segni accostati e coefficienti unitari nei modelli | `node tools/collaudo/segni-quiz.mjs` | nessuno |
 | Indici aggiornati | `node scripts/indici/ricerca.mjs --check`, `node scripts/indici/moduli.mjs --check`, `node scripts/documenti/varieta-moduli.mjs --check` e `node scripts/indici/quiz-modelli.mjs --check` | i file corrispondono al codice |
 | Riferimenti e risorse | `node scripts/check.mjs` | 4381 / 4381 |
-| Distribuzione `dist/` servita via HTTP | `node scripts/http_smoke.mjs` | 360 controlli |
+| Distribuzione `dist/` servita via HTTP | `node scripts/controlli/distribuzione.mjs` | 360 controlli |
 | Flussi applicativi | `node tools/collaudo/applicazione.mjs` | 283 controlli |
 | Atlante in Chromium con WebGL 2 | `python3 tools/collaudo/atlas.py --root dist` | 23 controlli |
 | Console delle simulazioni in Chromium, sorgenti e distribuzione, a 1600 × 1000 e 390 × 844 | `python3 tools/collaudo/console.py` | 42 controlli |
@@ -405,7 +405,7 @@ Eseguito il 19 dicembre 2026 sul ramo `feat/2.0.0-collaudo-moduli`, costruito so
 | Collaudo della serie: misure di varietà, numeri del riassunto, sedici percorsi tematici, pagine della serie e della guida | `node --test tests/didattica/collaudo-moduli.test.mjs` | 4 / 4 |
 | Indici aggiornati | `node scripts/indici/ricerca.mjs --check`, `node scripts/indici/moduli.mjs --check` e `node scripts/documenti/varieta-moduli.mjs --check` | i file corrispondono al codice |
 | Riferimenti e risorse | `node scripts/check.mjs` | 4360 / 4360 |
-| Distribuzione `dist/` servita via HTTP | `node scripts/http_smoke.mjs` | 350 controlli |
+| Distribuzione `dist/` servita via HTTP | `node scripts/controlli/distribuzione.mjs` | 350 controlli |
 | Flussi applicativi | `node tools/collaudo/applicazione.mjs` | 283 controlli |
 | Atlante in Chromium con WebGL 2 | `python3 tools/collaudo/atlas.py --root dist` | 23 controlli |
 | Moduli e percorsi in Chromium | biblioteca dei moduli e apertura di moduli di «Equilibrio chimico» (pianeta 69) e «Linguaggio e ragionamento matematico» (pianeta 1) a 1280 × 800, di «Biofirme e falsi positivi» (pianeta 108) e «Tecnofirme, SETI ed equazione di Drake» (pianeta 110) a 390 × 844, più la pagina dei percorsi tematici alle due misure: nessun segnaposto irrisolto, formule rese, nessun errore in console | 6 casi |
@@ -414,7 +414,7 @@ Le misure di eterogeneità sono in `VARIETA_MODULI.md`, la pagina della serie in
 
 Log: `TEST_NODE.log`, `CHECK.log`, `BUILD.log`, `CHECK.json`, `HTTP_SMOKE.json`; elenco dei moduli in `MODULI.md` e guida editoriale in `GUIDA_MODULI.md`; misure in `ARRIVO.md`, `PRESTAZIONI_MONDI.md` e `VARIETA_MONDI.md`.
 
-La versione chiude il programma dei moduli didattici con il collaudo della serie, le misure di varietà, la guida per il docente e sei percorsi tematici di chimica e biologia; è descritta nella sezione «Collaudo del programma dei moduli» di `GRAPHICS.md`.
+La versione chiude il programma dei moduli didattici con il collaudo della serie, le misure di varietà, la guida per il docente e sei percorsi tematici di chimica e biologia; è descritta nella sezione «Collaudo del programma dei moduli» di `GRAFICA.md`.
 
 Collaudo precedente, 1.117.0 (19 dicembre 2026, ramo `feat/1.117.0-biologia-5`): 887 test Node, 4360 controlli di riferimenti e risorse, 350 controlli HTTP, 283 flussi applicativi, 23 controlli dell'atlante; quinto lotto dei moduli di biologia, che completa il volume.
 
