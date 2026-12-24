@@ -187,7 +187,9 @@ async def galassie(b, lingua, vista):
     """L'ammasso e le mappe in 3D: dall'ingresso a una lezione, il ritorno livello per livello, il puntatore e i tasti."""
     en, tel = lingua == 'en', vista['width'] < 850; nome = f"ammasso {'telefono' if tel else 'largo'} {lingua}"; ctx = await b.new_context(viewport=vista, has_touch=tel); pg = await ctx.new_page(); errori = []
     pg.on('pageerror', lambda e: errori.append(str(e))); pg.on('console', lambda m: errori.append(m.text) if m.type == 'error' else None)
-    FERMA = "window.GAIA?.ammasso&&!GAIA.ammasso.volo&&GAIA.ammasso.pronta&&GAIA.frontiera.mappa3D"
+    # L'indirizzo cambia subito e la camera parte al quadro seguente: si aspetta che la scena mostri la galassia dell'indirizzo, con i suoi punti.
+    FERMA = "(()=>{const A=window.GAIA?.ammasso,g=new URLSearchParams(location.hash.split('?')[1]||'').get('galassia');return A&&GAIA.frontiera.mappa3D&&!A.volo&&A.pronta&&(A.scelta||null)===g&&(!g||A.punti.length>0)})()"
+    if os.environ.get('GAIA_LENTO'): await (await ctx.new_cdp_session(pg)).send('Emulation.setCPUThrottlingRate', {'rate': float(os.environ['GAIA_LENTO'])})
 
     async def ferma(): await pg.wait_for_function(FERMA, timeout=90000); await pg.wait_for_timeout(400)
 
