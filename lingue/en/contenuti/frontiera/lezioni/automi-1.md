@@ -298,6 +298,6 @@ The parity automaton reads $0000$. What is the answer?
 
 **After this lesson**: [Five ingredients](unit:automi-2), with the complete definition and the automata that explore several roads at once.
 
-**To try the code**: [Ars Programmandi](https://marzione00.github.io/R_Lab/).
+**To try the code**: [Ars Programmandi](https://marzione00.github.io/Ars_Programmandi/).
 
 **Further reading**: M. Sipser, *Introduction to the Theory of Computation*, the first chapter.

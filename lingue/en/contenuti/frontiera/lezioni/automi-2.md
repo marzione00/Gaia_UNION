@@ -283,6 +283,6 @@ A non-deterministic automaton has $10$ states. What can be said of the smallest 
 
 **After this lesson**: [Designing and knowing the limits](unit:automi-3), with regular expressions and the languages that no finite automaton recognises.
 
-**To try the code**: [Ars Programmandi](https://marzione00.github.io/R_Lab/).
+**To try the code**: [Ars Programmandi](https://marzione00.github.io/Ars_Programmandi/).
 
 **Further reading**: J. Hopcroft, R. Motwani and J. Ullman, *Introduction to Automata Theory, Languages, and Computation*, the chapters on finite automata; M. Rabin and D. Scott, *Finite Automata and Their Decision Problems* (1959), the article that introduced non-determinism.

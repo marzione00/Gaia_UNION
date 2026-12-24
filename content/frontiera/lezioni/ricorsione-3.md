@@ -318,6 +318,6 @@ Una funzione divide i dati in due metà, le risolve entrambe e poi combina i ris
 
 **Dopo questa lezione**: [La ricorsione al lavoro](unit:ricorsione-4), con espressioni, labirinti e figure che si ripetono.
 
-**Per provare il codice**: [Ars Programmandi](https://marzione00.github.io/R_Lab/).
+**Per provare il codice**: [Ars Programmandi](https://marzione00.github.io/Ars_Programmandi/).
 
 **Per approfondire**: J. Kleinberg e É. Tardos, *Algorithm Design*, i capitoli su divide et impera e programmazione dinamica.

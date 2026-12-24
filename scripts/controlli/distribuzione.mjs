@@ -26,6 +26,17 @@ const tutti = fs
 
 for (const file of ESSENZIALI) assert.ok(tutti.includes(file), 'manca dalla distribuzione: ' + file);
 
+/** Ciò che una pagina apre dev'essere fra i file che annuncia, con lo stesso indirizzo: altrimenti il browser lo scarica
+ * due volte. */
+for (const pagina of ['index.html', 'leggera.html', 'en/index.html', 'en/leggera.html']) {
+    const testo = fs.readFileSync(path.join(dist, pagina), 'utf8'),
+        indirizzi = marca => [...testo.matchAll(marca)].map(m => m[1]),
+        annunciati = indirizzi(/<link rel="modulepreload" href="([^"]+)"/g),
+        aperti = indirizzi(/<script type="module" src="([^"]+)"/g);
+    assert.ok(aperti.length, pagina + ': nessun modulo');
+    for (const modulo of aperti) assert.ok(annunciati.includes(modulo), `${pagina} apre ${modulo} senza annunciarlo`);
+}
+
 const server = await avvia(dist);
 try {
     const chiedi = file => fetch(`http://127.0.0.1:${server.porta}/${encodeURI(file)}`);

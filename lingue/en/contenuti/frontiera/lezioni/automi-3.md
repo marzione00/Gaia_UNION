@@ -296,6 +296,6 @@ Two non-final states of a deterministic automaton have the same transitions for 
 
 **After this lesson**: [Automata at work in texts](unit:automi-4).
 
-**To try the code**: [Ars Programmandi](https://marzione00.github.io/R_Lab/).
+**To try the code**: [Ars Programmandi](https://marzione00.github.io/Ars_Programmandi/).
 
 **Further reading**: M. Sipser, *Introduction to the Theory of Computation*, sections 1.3 and 1.4; S. Kleene, *Representation of Events in Nerve Nets and Finite Automata* (1956), which arose from the study of a model of neurons.

@@ -318,6 +318,6 @@ A function divides the data into two halves, solves them both and then combines 
 
 **After this lesson**: [Recursion at work](unit:ricorsione-4), with expressions, mazes and figures that repeat.
 
-**To try the code**: [Ars Programmandi](https://marzione00.github.io/R_Lab/).
+**To try the code**: [Ars Programmandi](https://marzione00.github.io/Ars_Programmandi/).
 
 **Further reading**: J. Kleinberg and É. Tardos, *Algorithm Design*, the chapters on divide and conquer and on dynamic programming.

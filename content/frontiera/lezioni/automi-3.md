@@ -296,6 +296,6 @@ Due stati non finali di un automa deterministico hanno, per ogni simbolo, le ste
 
 **Dopo questa lezione**: [Automi al lavoro nei testi](unit:automi-4).
 
-**Per provare il codice**: [Ars Programmandi](https://marzione00.github.io/R_Lab/).
+**Per provare il codice**: [Ars Programmandi](https://marzione00.github.io/Ars_Programmandi/).
 
 **Per approfondire**: M. Sipser, *Introduction to the Theory of Computation*, sezioni 1.3 e 1.4; S. Kleene, *Representation of Events in Nerve Nets and Finite Automata* (1956), che nacque dallo studio di un modello dei neuroni.

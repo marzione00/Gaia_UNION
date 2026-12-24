@@ -340,6 +340,6 @@ While `factorial(4)` is running there are several calls with a variable named `n
 
 **After this lesson**: [Recursion and induction](unit:ricorsione-2), where you learn to prove that a recursive function is correct and to count its steps.
 
-**To try the code**: the programs of this lesson can be edited and run in [Ars Programmandi](https://marzione00.github.io/R_Lab/).
+**To try the code**: the programs of this lesson can be edited and run in [Ars Programmandi](https://marzione00.github.io/Ars_Programmandi/).
 
 **Further reading**: T. Cormen, C. Leiserson, R. Rivest and C. Stein, *Introduction to Algorithms*; H. Abelson and G. J. Sussman, *Structure and Interpretation of Computer Programs*, first chapter.

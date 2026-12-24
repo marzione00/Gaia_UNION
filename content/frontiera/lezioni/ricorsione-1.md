@@ -340,6 +340,6 @@ Durante l'esecuzione di `fattoriale(4)` esistono più chiamate con una variabile
 
 **Dopo questa lezione**: [Ricorsione e induzione](unit:ricorsione-2), dove si impara a dimostrare che una funzione ricorsiva è corretta e a contare i suoi passi.
 
-**Per provare il codice**: i programmi di questa lezione si possono modificare ed eseguire in [Ars Programmandi](https://marzione00.github.io/R_Lab/).
+**Per provare il codice**: i programmi di questa lezione si possono modificare ed eseguire in [Ars Programmandi](https://marzione00.github.io/Ars_Programmandi/).
 
 **Per approfondire**: T. Cormen, C. Leiserson, R. Rivest e C. Stein, *Introduction to Algorithms*; H. Abelson e G. J. Sussman, *Structure and Interpretation of Computer Programs*, primo capitolo.

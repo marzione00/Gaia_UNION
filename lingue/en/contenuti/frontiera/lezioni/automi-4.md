@@ -322,6 +322,6 @@ The analyser of the example reads `12.5.3`. How does it split it?
 
 **Elsewhere in the cluster**: the trees of expressions, which begin where lexical analysis ends, are in [Recursion at work](unit:ricorsione-4).
 
-**To try the code**: [Ars Programmandi](https://marzione00.github.io/R_Lab/).
+**To try the code**: [Ars Programmandi](https://marzione00.github.io/Ars_Programmandi/).
 
 **Further reading**: D. Knuth, J. Morris and V. Pratt, *Fast Pattern Matching in Strings* (1977); A. Aho, M. Lam, R. Sethi and J. Ullman, *Compilers: Principles, Techniques, and Tools*, the chapter on lexical analysis.

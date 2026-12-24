@@ -1,3 +1,8 @@
+# 3.6.2: un file scaricato due volte
+
+- Nella 3.6.1 la pagina iniziale annunciava `src/app.js` con un indirizzo e lo apriva con un altro, e il browser lo scaricava due volte: 355 kB in più a ogni prima visita. Ora l'indirizzo è uno solo, e il controllo della distribuzione rifiuta una pagina che apra un modulo diverso da quelli annunciati.
+- Le lezioni su automi e ricorsione portano al nuovo indirizzo di Ars Programmandi.
+
 # 3.6.1: il codice in ordine
 
 - Il sito fa ciò che faceva prima; cambia il modo in cui è scritto. `src/app.js`, mezzo megabyte in un file solo, è diventato la cartella `src/app/`, e ogni modulo grande è diviso per argomento: 460 moduli, ciascuno con un'intestazione che dice a che cosa serve. Nessuna funzione supera 150 righe e nessun modulo 700, tranne cinque cataloghi.

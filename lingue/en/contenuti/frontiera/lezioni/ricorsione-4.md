@@ -322,6 +322,6 @@ In the queens problem, why does the program open only $2057$ calls instead of th
 
 **Elsewhere in the cluster**: a parser builds the tree of an expression starting from the text, and the station *Grammars and parsers* explains how. The first step of that work, recognising numbers and symbols, is entrusted to [finite automata](unit:automi-1).
 
-**To try the code**: [Ars Programmandi](https://marzione00.github.io/R_Lab/).
+**To try the code**: [Ars Programmandi](https://marzione00.github.io/Ars_Programmandi/).
 
 **Further reading**: R. Sedgewick and K. Wayne, *Algorithms*; B. Mandelbrot, *The Fractal Geometry of Nature*, for the Koch curve and figures that repeat.
