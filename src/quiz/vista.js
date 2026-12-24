@@ -424,6 +424,26 @@ function effettoSchermo(v, crt, now) {
     }
 }
 
+/** La barra di scorrimento (2.5.0): il cursore dice quanta parte del registro si vede e dove. */
+function barraScorrimento({ rows, height, scroll, rect, pad, y0, riga, R, color, C }) {
+    // La barra di scorrimento (2.5.0): il cursore dice quanta parte del registro si vede e dove.
+    const ms = maxScroll(rows, height),
+        sc = Math.min(Math.max(0, scroll), ms);
+    const tx = rect.x + rect.w - pad / 2 - 7,
+        ty0 = y0 - 4,
+        th = height * riga + 2;
+    let guida = null;
+    if (ms > 0) {
+        const alto = Math.max(26, (th * height) / rows.length),
+            cima = ty0 + ((th - alto) * (ms - sc)) / ms;
+        R.roundRect(tx, ty0, 4, th, 2, color('#8ab8ff', 0.1));
+        R.roundRect(tx - 1, cima, 6, alto, 3, sc ? C.cyan : color('#8ab8ff', 0.45));
+        guida = { x: tx - 8, y: ty0, w: 20, h: th, cima, alto, maxScroll: ms, height, righe: rows.length };
+    }
+
+    return { sc, ms, guida };
+}
+
 /**
  * Draws the console inside the rectangle: a heading with the clock, the register, the question on screen inside its
  * own band with a chip for each alternative, and the prompt at the bottom.
@@ -535,20 +555,7 @@ export function paint(
     });
     lettereScelta(v, scelte, answered);
 
-    // La barra di scorrimento (2.5.0): il cursore dice quanta parte del registro si vede e dove.
-    const ms = maxScroll(rows, height),
-        sc = Math.min(Math.max(0, scroll), ms);
-    const tx = rect.x + rect.w - pad / 2 - 7,
-        ty0 = y0 - 4,
-        th = height * riga + 2;
-    let guida = null;
-    if (ms > 0) {
-        const alto = Math.max(26, (th * height) / rows.length),
-            cima = ty0 + ((th - alto) * (ms - sc)) / ms;
-        R.roundRect(tx, ty0, 4, th, 2, color('#8ab8ff', 0.1));
-        R.roundRect(tx - 1, cima, 6, alto, 3, sc ? C.cyan : color('#8ab8ff', 0.45));
-        guida = { x: tx - 8, y: ty0, w: 20, h: th, cima, alto, maxScroll: ms, height, righe: rows.length };
-    }
+    const { sc, ms, guida } = barraScorrimento({ rows, height, scroll, rect, pad, y0, riga, R, color, C });
     const { py, by } = prompt(v, input, caret);
 
     // Lontano dal fondo una pastiglia riporta alle ultime righe; dove le righe sono poche sta accanto al prompt,

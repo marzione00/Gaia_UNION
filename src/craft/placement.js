@@ -164,6 +164,29 @@ export function placeStations(system, entries, radiusOf) {
         }
         return null;
     };
+    const inBelt = (entry, size, distance, height) =>
+        out.push({
+            entry,
+            kind: 'belt',
+            size,
+            distance,
+            height,
+            phase: rng() * Math.PI * 2,
+            spin: beltSpin(system.belt, distance)
+        });
+    // Round a planet that already has k stations.
+    const inOrbit = (entry, size, host, distance, k) =>
+        out.push({
+            entry,
+            kind: 'orbit',
+            host: host.slot,
+            size,
+            distance,
+            phase: rng() * Math.PI * 2 + k * 2.1,
+            speed: (0.05 / (1 + k * 0.4)) * (rng() < 0.5 ? 1 : -1),
+            inclination: 0.25 + rng() * 0.35,
+            node: rng() * Math.PI * 2
+        });
     for (const entry of entries.filter(e => e.kind === 'stazione')) {
         const size = entry.drawn ?? STATION_SIZE[entry.type] ?? STATION_SIZE.default;
         if (entry.defence) {
@@ -175,15 +198,7 @@ export function placeStations(system, entries, radiusOf) {
         if (entry.role) {
             if (entry.family === 'asteroide' && system.belt) {
                 const distance = system.belt.inner + (system.belt.outer - system.belt.inner) * (0.25 + 0.5 * rng());
-                out.push({
-                    entry,
-                    kind: 'belt',
-                    size,
-                    distance,
-                    height: (rng() - 0.5) * 0.5,
-                    phase: rng() * Math.PI * 2,
-                    spin: beltSpin(system.belt, distance)
-                });
+                inBelt(entry, size, distance, (rng() - 0.5) * 0.5);
                 continue;
             }
             // A planet that suits the role and has room, then a lane near such a planet, then the outer ring.
@@ -197,17 +212,7 @@ export function placeStations(system, entries, radiusOf) {
                 const k = used.get(host.slot) || 0,
                     distance = orbitOf(host, size);
                 used.set(host.slot, k + 1);
-                out.push({
-                    entry,
-                    kind: 'orbit',
-                    host: host.slot,
-                    size,
-                    distance,
-                    phase: rng() * Math.PI * 2 + k * 2.1,
-                    speed: (0.05 / (1 + k * 0.4)) * (rng() < 0.5 ? 1 : -1),
-                    inclination: 0.25 + rng() * 0.35,
-                    node: rng() * Math.PI * 2
-                });
+                inOrbit(entry, size, host, distance, k);
                 continue;
             }
             const later = { entry, size };
@@ -221,15 +226,7 @@ export function placeStations(system, entries, radiusOf) {
         }
         if (entry.type === 'miniera' && system.belt) {
             const distance = (system.belt.inner + system.belt.outer) / 2;
-            out.push({
-                entry,
-                kind: 'belt',
-                size,
-                distance,
-                height: 0.25,
-                phase: rng() * Math.PI * 2,
-                spin: beltSpin(system.belt, distance)
-            });
+            inBelt(entry, size, distance, 0.25);
             continue;
         }
         const host = entry.type === 'cantiere' && port ? port : pick(entry.type),
@@ -237,17 +234,7 @@ export function placeStations(system, entries, radiusOf) {
         used.set(host.slot, k + 1);
         if (entry.type === 'porto') port = host;
         const distance = radiusOf(host) * (1.75 + 0.6 * k) + size * 1.5;
-        out.push({
-            entry,
-            kind: 'orbit',
-            host: host.slot,
-            size,
-            distance,
-            phase: rng() * Math.PI * 2 + k * 2.1,
-            speed: (0.05 / (1 + k * 0.4)) * (rng() < 0.5 ? 1 : -1),
-            inclination: 0.25 + rng() * 0.35,
-            node: rng() * Math.PI * 2
-        });
+        inOrbit(entry, size, host, distance, k);
     }
     for (const p of pending) {
         const spot = lane(p.entry.role === 'comunicazioni' ? null : preferred(p.entry.role));

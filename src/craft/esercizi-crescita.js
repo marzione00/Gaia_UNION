@@ -19,76 +19,72 @@ const log2 = v => Math.log(v) / Math.LN2;
 const uses = n => (n === 1 ? '1 uso' : `${n} usi`),
     times = n => (n === 1 ? '1 conversione' : `${n} conversioni`);
 
-/** The exercises for the state of the frontier `F`; `seed` fixes the choices and the order of the options. */
-export function growthExercises(F, seed = 1) {
-    const R = seededRandom(seed * 5021 + F.count * 41 + 7),
-        out = [],
-        fc = F.forecast(),
-        [lo, hi] = fc[0].wave,
-        N = hi;
-    // 1. Replication: from one drone to the wave, doubling every DOUBLING seconds.
-    if (N >= 4) {
-        const g = log2(N),
-            t = DOUBLING * g;
-        const o = options(
-            R,
-            t,
-            [
-                DOUBLING * N,
-                (DOUBLING * N) / 2,
-                DOUBLING * Math.log(N),
-                DOUBLING * Math.log10(N),
-                (DOUBLING * (N - 1)) / 2
-            ],
-            v => dec(v, 1) + ' s'
-        );
-        if (o)
-            out.push({
-                id: 'raddoppio',
-                unit: 'biology-21',
-                title: 'Tempo di replicazione',
-                ...o,
-                prompt: `I droni dello Sciame sono sonde che si replicano con la materia degli asteroidi. Supponiamo che l'ondata nasca da un solo drone e che ogni drone costruisca una copia di sé ogni ${DOUBLING} s, come una coltura di batteri in fase esponenziale. Dopo quanto tempo i droni sono ${N}, l'ondata massima prevista dal Rapporto?`,
-                steps: [
-                    `In fase esponenziale N = 2^(t / g), con g = ${DOUBLING} s il tempo di generazione.`,
-                    `Servono log₂ ${N} = ${dec(g, 3)} generazioni.`,
-                    `t = ${DOUBLING} · ${dec(g, 3)} = ${dec(t, 1)} s.`,
-                    `Una crescita per raddoppi arriva in fretta a numeri grandi: con un drone nuovo ogni ${DOUBLING} s, uno alla volta, servirebbero ${dec(DOUBLING * (N - 1), 0)} s.`
-                ]
-            });
-    }
+/** 1. Replication: from one drone to the wave, doubling each time. */
+function replication(c) {
+    const { N, R, out } = c;
+    const g = log2(N),
+        t = DOUBLING * g;
+    const o = options(
+        R,
+        t,
+        [DOUBLING * N, (DOUBLING * N) / 2, DOUBLING * Math.log(N), DOUBLING * Math.log10(N), (DOUBLING * (N - 1)) / 2],
+        v => dec(v, 1) + ' s'
+    );
+    if (o)
+        out.push({
+            id: 'raddoppio',
+            unit: 'biology-21',
+            title: 'Tempo di replicazione',
+            ...o,
+            prompt: `I droni dello Sciame sono sonde che si replicano con la materia degli asteroidi. Supponiamo che l'ondata nasca da un solo drone e che ogni drone costruisca una copia di sé ogni ${DOUBLING} s, come una coltura di batteri in fase esponenziale. Dopo quanto tempo i droni sono ${N}, l'ondata massima prevista dal Rapporto?`,
+            steps: [
+                `In fase esponenziale N = 2^(t / g), con g = ${DOUBLING} s il tempo di generazione.`,
+                `Servono log₂ ${N} = ${dec(g, 3)} generazioni.`,
+                `t = ${DOUBLING} · ${dec(g, 3)} = ${dec(t, 1)} s.`,
+                `Una crescita per raddoppi arriva in fretta a numeri grandi: con un drone nuovo ogni ${DOUBLING} s, uno alla volta, servirebbero ${dec(DOUBLING * (N - 1), 0)} s.`
+            ]
+        });
+}
+
+/** 2. Linear and exponential growth of the wave. */
+function linearAndExponential(c) {
+    const { lo, hi, R, out } = c;
     // 2. Linear and exponential growth of the wave, from the mean wave of the Rapporto.
-    {
-        const N0 = (lo + hi) / 2,
-            k = 10,
-            exp = N0 * (1 + PER_RAID) ** k,
-            lin = N0 + SWARM.rise * k;
-        const o = options(
-            R,
-            exp,
-            [
-                N0 * (1 + PER_RAID * k),
-                N0 * (1 + PER_RAID) * k,
-                lin,
-                N0 * (1 + PER_RAID / 10) ** k,
-                N0 * 2 ** (PER_RAID * k)
-            ],
-            v => dec(v, 1)
-        );
-        if (o)
-            out.push({
-                id: 'esponenziale',
-                unit: 'biology-21',
-                title: 'Lineare o esponenziale',
-                ...o,
-                prompt: `L'ondata media prevista dal Rapporto è di ${dec(N0, 1)} droni, e nel modello cresce di ${dec(SWARM.rise, 1)} droni a ogni incursione, una crescita lineare. Se invece crescesse del ${Math.round(PER_RAID * 100)} % a ogni incursione, come una popolazione in fase esponenziale, quanti droni avrebbe dopo ${k} incursioni?`,
-                steps: [
-                    `Crescita esponenziale: N = N₀ · (1 + r)^k = ${dec(N0, 1)} · ${dec(1 + PER_RAID, 1)}^${k}.`,
-                    `${dec(1 + PER_RAID, 1)}^${k} = ${dec((1 + PER_RAID) ** k, 4)}, quindi N = ${dec(exp, 1)}.`,
-                    `Con la crescita lineare del modello sarebbero ${dec(N0, 1)} + ${dec(SWARM.rise, 1)} · ${k} = ${dec(lin, 1)}: all'inizio le due crescite si somigliano, poi l'esponenziale prende il largo.`
-                ]
-            });
-    }
+
+    const N0 = (lo + hi) / 2,
+        k = 10,
+        exp = N0 * (1 + PER_RAID) ** k,
+        lin = N0 + SWARM.rise * k;
+    const o = options(
+        R,
+        exp,
+        [
+            N0 * (1 + PER_RAID * k),
+            N0 * (1 + PER_RAID) * k,
+            lin,
+            N0 * (1 + PER_RAID / 10) ** k,
+            N0 * 2 ** (PER_RAID * k)
+        ],
+        v => dec(v, 1)
+    );
+    if (o)
+        out.push({
+            id: 'esponenziale',
+            unit: 'biology-21',
+            title: 'Lineare o esponenziale',
+            ...o,
+            prompt: `L'ondata media prevista dal Rapporto è di ${dec(N0, 1)} droni, e nel modello cresce di ${dec(SWARM.rise, 1)} droni a ogni incursione, una crescita lineare. Se invece crescesse del ${Math.round(PER_RAID * 100)} % a ogni incursione, come una popolazione in fase esponenziale, quanti droni avrebbe dopo ${k} incursioni?`,
+            steps: [
+                `Crescita esponenziale: N = N₀ · (1 + r)^k = ${dec(N0, 1)} · ${dec(1 + PER_RAID, 1)}^${k}.`,
+                `${dec(1 + PER_RAID, 1)}^${k} = ${dec((1 + PER_RAID) ** k, 4)}, quindi N = ${dec(exp, 1)}.`,
+                `Con la crescita lineare del modello sarebbero ${dec(N0, 1)} + ${dec(SWARM.rise, 1)} · ${k} = ${dec(lin, 1)}: all'inizio le due crescite si somigliano, poi l'esponenziale prende il largo.`
+            ]
+        });
+}
+
+/** 3. Logistic growth of the free drones of a system. */
+function logistic(c) {
+    const { F, R, out } = c;
     // 3. Logistic growth of the free drones of a system, with the capacity of 40 per system.
     const free = [...F.freed.entries()].filter(([, n]) => n > 0 && n < SWARM.freedCap).sort((a, b) => b[1] - a[1])[0];
     if (free) {
@@ -115,6 +111,11 @@ export function growthExercises(F, seed = 1) {
                 ]
             });
     }
+}
+
+/** 4. Resistance: the key loses strength at each use. */
+function resistance(c) {
+    const { F, R, out } = c;
     // 4. Resistance: the key loses 15 % of its strength at each use and stops working below 0.15.
     const key = F.keys.at(-1);
     if (key && key.strength >= SWARM.key.obsolete) {
@@ -141,34 +142,57 @@ export function growthExercises(F, seed = 1) {
                 ]
             });
     }
+}
+
+/** 5. Discrete growth of a weight. */
+function discreteGrowth(c) {
+    const { F, R, out } = c;
     // 5. Discrete growth of a weight: +35 % per conversion, up to the maximum of 4.
-    {
-        const k = F.weights.indexOf(Math.min(...F.weights)),
-            w = Math.round(F.weights[k] * 100) / 100,
-            g = SWARM.learn.win,
-            M = SWARM.learn.max;
-        if (w > 0 && w < M / g) {
-            const exact = Math.log(M / w) / Math.log(g),
-                n = Math.ceil(exact - 1e-9),
-                lin = Math.ceil((M - w) / (w * (g - 1)));
-            const pool = [n - 1, n + 1, lin, Math.round(M / w), Math.ceil((M - w) / (g - 1)), n + 2].filter(
-                x => x >= 1 && x !== n
-            );
-            const o = options(R, n, pool, times);
-            if (o)
-                out.push({
-                    id: 'peso',
-                    unit: 'biology-21',
-                    title: 'Crescita percentuale',
-                    ...o,
-                    prompt: `Il braccio della ${DISCIPLINE_NAMES[k]} ha per lo Sciame il peso ${dec(w, 2)}. A ogni conversione riuscita su quel braccio il peso cresce del ${Math.round((g - 1) * 100)} %, fino al massimo di ${M}. Quante conversioni consecutive servono per raggiungere il massimo?`,
-                    steps: [
-                        `Dopo n conversioni il peso vale ${dec(w, 2)} · ${dec(g, 2)}ⁿ: serve ${dec(g, 2)}ⁿ ≥ ${M} / ${dec(w, 2)} = ${dec(M / w, 3)}.`,
-                        `n ≥ ln ${dec(M / w, 3)} / ln ${dec(g, 2)} = ${dec(exact, 2)}, quindi n = ${n}.`,
-                        'Una crescita percentuale costante è esponenziale: come una coltura che cresce di una frazione fissa a ogni generazione.'
-                    ]
-                });
-        }
+
+    const k = F.weights.indexOf(Math.min(...F.weights)),
+        w = Math.round(F.weights[k] * 100) / 100,
+        g = SWARM.learn.win,
+        M = SWARM.learn.max;
+    if (w > 0 && w < M / g) {
+        const exact = Math.log(M / w) / Math.log(g),
+            n = Math.ceil(exact - 1e-9),
+            lin = Math.ceil((M - w) / (w * (g - 1)));
+        const pool = [n - 1, n + 1, lin, Math.round(M / w), Math.ceil((M - w) / (g - 1)), n + 2].filter(
+            x => x >= 1 && x !== n
+        );
+        const o = options(R, n, pool, times);
+        if (o)
+            out.push({
+                id: 'peso',
+                unit: 'biology-21',
+                title: 'Crescita percentuale',
+                ...o,
+                prompt: `Il braccio della ${DISCIPLINE_NAMES[k]} ha per lo Sciame il peso ${dec(w, 2)}. A ogni conversione riuscita su quel braccio il peso cresce del ${Math.round((g - 1) * 100)} %, fino al massimo di ${M}. Quante conversioni consecutive servono per raggiungere il massimo?`,
+                steps: [
+                    `Dopo n conversioni il peso vale ${dec(w, 2)} · ${dec(g, 2)}ⁿ: serve ${dec(g, 2)}ⁿ ≥ ${M} / ${dec(w, 2)} = ${dec(M / w, 3)}.`,
+                    `n ≥ ln ${dec(M / w, 3)} / ln ${dec(g, 2)} = ${dec(exact, 2)}, quindi n = ${n}.`,
+                    'Una crescita percentuale costante è esponenziale: come una coltura che cresce di una frazione fissa a ogni generazione.'
+                ]
+            });
     }
+}
+
+/** The exercises for the state of the frontier `F`; `seed` fixes the choices and the order of the options. */
+export function growthExercises(F, seed = 1) {
+    const R = seededRandom(seed * 5021 + F.count * 41 + 7),
+        out = [],
+        fc = F.forecast(),
+        [lo, hi] = fc[0].wave,
+        N = hi;
+    // The front the exercises speak of, and the list they join.
+    const c = { R, F, lo, hi, N, out };
+    // 1. Replication: from one drone to the wave, doubling every DOUBLING seconds.
+    if (N >= 4) {
+        replication(c);
+    }
+    linearAndExponential(c);
+    logistic(c);
+    resistance(c);
+    discreteGrowth(c);
     return out;
 }

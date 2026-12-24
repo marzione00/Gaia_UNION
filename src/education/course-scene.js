@@ -131,6 +131,203 @@ export function graphGeometry(id, p, other = null, aspect = 5 / 3) {
         comparison: strokes(previous)
     };
 }
+/** A right triangle on its base. */
+function triangleScheme(s) {
+    const { x, p, add } = s;
+    const scale = 5 / Math.max(x, p.a, 1),
+        b = x * scale,
+        h = p.a * scale;
+    add([
+        [-b / 2, -h / 2, 0],
+        [b / 2, -h / 2, 0],
+        [-b / 2, h / 2, 0],
+        [-b / 2, -h / 2, 0]
+    ]);
+    add(
+        [
+            [-b / 2, -h / 2, 0],
+            [-b / 2, h / 2, 0]
+        ],
+        0.06
+    );
+    return 'Base e altezza del triangolo variano in proporzione; profondità solo visiva.';
+}
+
+/** Two strands of a helix. */
+function helixScheme(s) {
+    const { add } = s;
+    const one = [],
+        two = [];
+    for (let i = 0; i <= 96; i++) {
+        const a = (i * Math.PI) / 12,
+            y = -3 + i / 16;
+        one.push([Math.cos(a), y, Math.sin(a)]);
+        two.push([-Math.cos(a), y, -Math.sin(a)]);
+        if (i % 4 === 0) add([one.at(-1), two.at(-1)], 0.025);
+    }
+    add(one, 0.07);
+    add(two, 0.07);
+    return 'Doppia elica schematica: non simula replicazione, sequenza o dinamica molecolare. Quantità nel grafico.';
+}
+
+/** A bond between two atoms, or an angle between two bonds. */
+function moleculeScheme(s) {
+    const { id, x, points, add, m } = s;
+    if (id === 'chemistry-08') {
+        const t = (x * Math.PI) / 180,
+            scale = 2.8,
+            angle = t / 2;
+        points.push({ p: [0, 0, 0], r: 0.4, role: 'center' });
+        for (const sign of [-1, 1]) {
+            const v = [sign * scale * Math.sin(angle), scale * Math.cos(angle), 0];
+            points.push({ p: v, r: 0.22, role: 'terminal' });
+            add([[0, 0, 0], v], 0.08);
+        }
+        return 'Due legami uguali: l’angolo è il cursore, il grafico misura la distanza tra estremi. Lunghezza normalizzata.';
+    } else {
+        const d = 1 + (4 * (x - m.domain[0])) / (m.domain[1] - m.domain[0]);
+        points.push({ p: [-d / 2, 0, 0], r: 0.45 }, { p: [d / 2, 0, 0], r: 0.35 });
+        add(
+            [
+                [-d / 2, 0, 0],
+                [d / 2, 0, 0]
+            ],
+            0.05
+        );
+        return id === 'biology-04'
+            ? 'Enzima e substrato sono simboli schematici: nessuna collisione simulata. La cinetica è nel grafico.'
+            : 'Centri e distanza schematici: il collegamento non è una traiettoria né una simulazione elettronica.';
+    }
+}
+
+/** A chain of nodes. */
+function chainScheme(s) {
+    const { x, points, add } = s;
+    const n = Math.min(24, Math.max(2, Math.round(x)));
+    for (let i = 0; i < n; i++) {
+        const v = [(i / (n - 1) - 0.5) * 8, ((i % 2) - 0.5) * 0.65, 0];
+        points.push({ p: v, r: 0.12 });
+        if (i) add([points[i - 1].p, v], 0.045);
+    }
+    return 'Catena simbolica fino a 24 nodi: non ricostruisce una conformazione atomistica. Conteggi esatti nel grafico.';
+}
+
+/** A sphere: a cell that grows, or a planet. */
+function cellScheme(s) {
+    const { x, m, kind, points, add, circle } = s;
+    const t = (x - m.domain[0]) / (m.domain[1] - m.domain[0]),
+        r = kind === 'planet' ? 2 : 1 + 1.7 * t;
+    points.push({ p: [0, 0, 0], r });
+    add(circle(r + 0.05, 'xz'), 0.035);
+    add(circle(r + 0.05), 0.035);
+    return kind === 'planet'
+        ? 'Sfera illustrativa. Temperatura radiativa calcolata: non simula il clima né una biosfera spaziale.'
+        : 'Sfera ideale per il modello; raggio visuale normalizzato, non fotografia né cellula anatomica.';
+}
+
+/** As many markers as the value of the model says. */
+function populationScheme(s) {
+    const { id, p, x, points } = s;
+    const ys = samples(id, p).filter(q => q.y !== null),
+        v = value(id, x, p),
+        max = Math.max(...ys.map(q => Math.abs(q.y)), 1e-20),
+        n = v === null ? 0 : Math.max(0, Math.min(64, Math.round((64 * Math.abs(v)) / max)));
+    for (let i = 0; i < n; i++)
+        points.push({ p: [((i % 8) - 3.5) * 0.6, (Math.floor(i / 8) - 3.5) * 0.6, ((i % 3) - 1) * 0.3], r: 0.15 });
+    return 'Marcatori proporzionali al modulo del risultato (massimo 64), non individui o dati osservati. Segno e unità nel grafico.';
+}
+
+/** A body at its distance from the centre. */
+function orbitScheme(s) {
+    const { x, m, add, circle, points } = s;
+    const r = 1.1 + (1.8 * (x - m.domain[0])) / (m.domain[1] - m.domain[0]);
+    add(circle(r, 'xz'));
+    points.push({ p: [0, 0, 0], r: 0.35 }, { p: [r, 0, 0], r: 0.19 });
+    add(
+        [
+            [0, 0, 0],
+            [r, 0, 0]
+        ],
+        0.025
+    );
+    return 'Distanza radiale normalizzata; l’anello è un riferimento geometrico, non un’orbita integrata nel tempo.';
+}
+
+/** A direction on a circle. */
+function rotationScheme(s) {
+    const { id, x, p, add, circle, points } = s;
+    const angle = id === 'math-p03' ? x * p.b : id === 'math-c09' ? x + p.b : x;
+    let vx = Math.cos(angle),
+        vy = Math.sin(angle);
+    if (id === 'math-p06') {
+        vx = p.a * Math.cos(x) - p.b * Math.sin(x);
+        vy = p.a * Math.sin(x) + p.b * Math.cos(x);
+    }
+    const norm = Math.max(Math.hypot(vx, vy), 1e-15);
+    add(circle(2.7));
+    add(
+        [
+            [0, 0, 0],
+            [(2.7 * vx) / norm, (2.7 * vy) / norm, 0]
+        ],
+        0.065
+    );
+    points.push({ p: [(2.7 * vx) / norm, (2.7 * vy) / norm, 0], r: 0.13 });
+    return 'Direzione angolare; raggio normalizzato. Ampiezza, forza e proiezioni esatte sono nel grafico.';
+}
+
+/** A vector and its components. */
+function vectorScheme(s) {
+    const { x, p, id, add, points } = s;
+    let vx = x,
+        vy = p.a;
+    if (id === 'math-c07') {
+        vx = x - p.a;
+        vy = p.b;
+    }
+    if (id === 'math-p02') {
+        vx = p.a ** x;
+        vy = p.b ** x;
+    }
+    if (['physics-06', 'physics-09'].includes(id)) {
+        vx = value(id, x, p) || 0;
+        vy = 0;
+    }
+    const sc = 3 / Math.max(Math.hypot(vx, vy), 1e-15),
+        end = [vx * sc, vy * sc, 0];
+    add([[0, 0, 0], end], 0.07);
+    add([[0, 0, 0], [end[0], 0, 0], end], 0.025);
+    points.push({ p: end, r: 0.13 });
+    return 'Componenti e risultante con lunghezza normalizzata: confronta il valore numerico, non la dimensione sullo schermo.';
+}
+
+/** The profile of a wave, taken from its graph. */
+function waveScheme(s) {
+    const { id, p, add } = s,
+        g = graphGeometry(id, p);
+    add(
+        g.current.filter(q => q.y !== null).map(q => g.pos(q.x, q.y)),
+        0.055
+    );
+    return 'Profilo calcolato in un piano 3D. La profondità non è una seconda oscillazione né un mezzo fisico.';
+}
+/** The scheme of each kind of model; each returns the caption that says what the drawing leaves out. */
+const SCHEMES = {
+    triangle: triangleScheme,
+    helix: helixScheme,
+    bond: moleculeScheme,
+    molecule: moleculeScheme,
+    chain: chainScheme,
+    cell: cellScheme,
+    planet: cellScheme,
+    population: populationScheme,
+    orbit: orbitScheme,
+    rotation: rotationScheme,
+    phasor: rotationScheme,
+    vector: vectorScheme,
+    wave: waveScheme
+};
+
 /** The schematic is a declared illustration, separate from the quantitative graph. */
 export function schematicGeometry(id, p, x) {
     const m = descriptor(id),
@@ -143,157 +340,10 @@ export function schematicGeometry(id, p, x) {
             const a = (i * Math.PI) / 48;
             return plane === 'xz' ? [r * Math.cos(a), 0, r * Math.sin(a)] : [r * Math.cos(a), r * Math.sin(a), 0];
         });
-    let caption = 'Schema geometrico, non in scala. Il valore esatto è riportato nei controlli.';
-    if (kind === 'triangle') {
-        const scale = 5 / Math.max(x, p.a, 1),
-            b = x * scale,
-            h = p.a * scale;
-        add([
-            [-b / 2, -h / 2, 0],
-            [b / 2, -h / 2, 0],
-            [-b / 2, h / 2, 0],
-            [-b / 2, -h / 2, 0]
-        ]);
-        add(
-            [
-                [-b / 2, -h / 2, 0],
-                [-b / 2, h / 2, 0]
-            ],
-            0.06
-        );
-        caption = 'Base e altezza del triangolo variano in proporzione; profondità solo visiva.';
-    } else if (kind === 'helix') {
-        const one = [],
-            two = [];
-        for (let i = 0; i <= 96; i++) {
-            const a = (i * Math.PI) / 12,
-                y = -3 + i / 16;
-            one.push([Math.cos(a), y, Math.sin(a)]);
-            two.push([-Math.cos(a), y, -Math.sin(a)]);
-            if (i % 4 === 0) add([one.at(-1), two.at(-1)], 0.025);
-        }
-        add(one, 0.07);
-        add(two, 0.07);
-        caption =
-            'Doppia elica schematica: non simula replicazione, sequenza o dinamica molecolare. Quantità nel grafico.';
-    } else if (kind === 'bond' || kind === 'molecule') {
-        if (id === 'chemistry-08') {
-            const t = (x * Math.PI) / 180,
-                scale = 2.8,
-                angle = t / 2;
-            points.push({ p: [0, 0, 0], r: 0.4, role: 'center' });
-            for (const sign of [-1, 1]) {
-                const v = [sign * scale * Math.sin(angle), scale * Math.cos(angle), 0];
-                points.push({ p: v, r: 0.22, role: 'terminal' });
-                add([[0, 0, 0], v], 0.08);
-            }
-            caption =
-                'Due legami uguali: l’angolo è il cursore, il grafico misura la distanza tra estremi. Lunghezza normalizzata.';
-        } else {
-            const d = 1 + (4 * (x - m.domain[0])) / (m.domain[1] - m.domain[0]);
-            points.push({ p: [-d / 2, 0, 0], r: 0.45 }, { p: [d / 2, 0, 0], r: 0.35 });
-            add(
-                [
-                    [-d / 2, 0, 0],
-                    [d / 2, 0, 0]
-                ],
-                0.05
-            );
-            caption =
-                id === 'biology-04'
-                    ? 'Enzima e substrato sono simboli schematici: nessuna collisione simulata. La cinetica è nel grafico.'
-                    : 'Centri e distanza schematici: il collegamento non è una traiettoria né una simulazione elettronica.';
-        }
-    } else if (kind === 'chain') {
-        const n = Math.min(24, Math.max(2, Math.round(x)));
-        for (let i = 0; i < n; i++) {
-            const v = [(i / (n - 1) - 0.5) * 8, ((i % 2) - 0.5) * 0.65, 0];
-            points.push({ p: v, r: 0.12 });
-            if (i) add([points[i - 1].p, v], 0.045);
-        }
-        caption =
-            'Catena simbolica fino a 24 nodi: non ricostruisce una conformazione atomistica. Conteggi esatti nel grafico.';
-    } else if (kind === 'cell' || kind === 'planet') {
-        const t = (x - m.domain[0]) / (m.domain[1] - m.domain[0]),
-            r = kind === 'planet' ? 2 : 1 + 1.7 * t;
-        points.push({ p: [0, 0, 0], r });
-        add(circle(r + 0.05, 'xz'), 0.035);
-        add(circle(r + 0.05), 0.035);
-        caption =
-            kind === 'planet'
-                ? 'Sfera illustrativa. Temperatura radiativa calcolata: non simula il clima né una biosfera spaziale.'
-                : 'Sfera ideale per il modello; raggio visuale normalizzato, non fotografia né cellula anatomica.';
-    } else if (kind === 'population') {
-        const ys = samples(id, p).filter(q => q.y !== null),
-            v = value(id, x, p),
-            max = Math.max(...ys.map(q => Math.abs(q.y)), 1e-20),
-            n = v === null ? 0 : Math.max(0, Math.min(64, Math.round((64 * Math.abs(v)) / max)));
-        for (let i = 0; i < n; i++)
-            points.push({ p: [((i % 8) - 3.5) * 0.6, (Math.floor(i / 8) - 3.5) * 0.6, ((i % 3) - 1) * 0.3], r: 0.15 });
-        caption =
-            'Marcatori proporzionali al modulo del risultato (massimo 64), non individui o dati osservati. Segno e unità nel grafico.';
-    } else if (kind === 'orbit') {
-        const r = 1.1 + (1.8 * (x - m.domain[0])) / (m.domain[1] - m.domain[0]);
-        add(circle(r, 'xz'));
-        points.push({ p: [0, 0, 0], r: 0.35 }, { p: [r, 0, 0], r: 0.19 });
-        add(
-            [
-                [0, 0, 0],
-                [r, 0, 0]
-            ],
-            0.025
-        );
-        caption =
-            'Distanza radiale normalizzata; l’anello è un riferimento geometrico, non un’orbita integrata nel tempo.';
-    } else if (kind === 'rotation' || kind === 'phasor') {
-        const angle = id === 'math-p03' ? x * p.b : id === 'math-c09' ? x + p.b : x;
-        let vx = Math.cos(angle),
-            vy = Math.sin(angle);
-        if (id === 'math-p06') {
-            vx = p.a * Math.cos(x) - p.b * Math.sin(x);
-            vy = p.a * Math.sin(x) + p.b * Math.cos(x);
-        }
-        const norm = Math.max(Math.hypot(vx, vy), 1e-15);
-        add(circle(2.7));
-        add(
-            [
-                [0, 0, 0],
-                [(2.7 * vx) / norm, (2.7 * vy) / norm, 0]
-            ],
-            0.065
-        );
-        points.push({ p: [(2.7 * vx) / norm, (2.7 * vy) / norm, 0], r: 0.13 });
-        caption = 'Direzione angolare; raggio normalizzato. Ampiezza, forza e proiezioni esatte sono nel grafico.';
-    } else if (kind === 'vector') {
-        let vx = x,
-            vy = p.a;
-        if (id === 'math-c07') {
-            vx = x - p.a;
-            vy = p.b;
-        }
-        if (id === 'math-p02') {
-            vx = p.a ** x;
-            vy = p.b ** x;
-        }
-        if (['physics-06', 'physics-09'].includes(id)) {
-            vx = value(id, x, p) || 0;
-            vy = 0;
-        }
-        const sc = 3 / Math.max(Math.hypot(vx, vy), 1e-15),
-            end = [vx * sc, vy * sc, 0];
-        add([[0, 0, 0], end], 0.07);
-        add([[0, 0, 0], [end[0], 0, 0], end], 0.025);
-        points.push({ p: end, r: 0.13 });
-        caption =
-            'Componenti e risultante con lunghezza normalizzata: confronta il valore numerico, non la dimensione sullo schermo.';
-    } else if (kind === 'wave') {
-        const g = graphGeometry(id, p);
-        add(
-            g.current.filter(q => q.y !== null).map(q => g.pos(q.x, q.y)),
-            0.055
-        );
-        caption = 'Profilo calcolato in un piano 3D. La profondità non è una seconda oscillazione né un mezzo fisico.';
-    }
+    // The scheme being drawn: the unit, its values, and the lines and points already placed.
+    const s = { id, p, x, m, kind, add, points, circle };
+    const caption =
+        SCHEMES[kind]?.(s) || 'Schema geometrico, non in scala. Il valore esatto è riportato nei controlli.';
     const geometry = mergeMeshes(paths),
         lo = [Infinity, Infinity, Infinity],
         hi = [-Infinity, -Infinity, -Infinity];

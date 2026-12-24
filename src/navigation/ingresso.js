@@ -458,12 +458,25 @@ export function disegnaIngresso(R, U, D, { voci, azioni, nomi = [] }) {
         w = R.w,
         h = R.h,
         notte = color(theme.bg, 1);
-    titolo(v);
     const premibile = (id, label, x, yy, ww, hh, action) =>
             U.buttons.push({ id: 'atlas-' + id, label, x, y: yy, w: ww, h: hh, action, disabled: false, key: '' }),
         stato = id => ({ sopra: U.hover === 'atlas-' + id, fuoco: U.focus === 'atlas-' + id });
     const cornice = (x, yy, ww, hh, r) =>
         R.roundRect(x - 3, yy - 3, ww + 6, hh + 6, r, color('#000000', 0), color('#ffffff', 0.85));
+    const breve = (id, nome, x, yy, ww, act, active = false) => {
+        U.button('atlas-' + id, '', x, yy, ww, 44, act, { active, aria: nome });
+        let t = nome;
+        const st = R.textWidth(t, 'mini') * sc > ww - 16 ? 'micro' : 'mini';
+        while (t.length > 2 && R.textWidth(t + '…', st) * sc > ww - 14 && R.textWidth(nome, st) * sc > ww - 14)
+            t = t.slice(0, -1);
+        if (t !== nome) t = t.trimEnd() + '…';
+        scaledText(R, t, x + ww / 2, yy + (44 - 14 * sc) / 2 - 1, st, active ? color(theme.ink) : palette.pale, sc, {
+            align: 'center'
+        });
+    };
+    // La pagina e le misure comuni alle sue parti.
+    const v = { R, U, D, pad, gap, cols, sc, scale, w, h, notte, stato, cornice, premibile, breve };
+    titolo(v);
     nomiBracci(v, nomi, azioni);
     D.carte.forEach((c, i) => {
         const x = pad + (i % cols) * (cw + gap),
@@ -479,19 +492,6 @@ export function disegnaIngresso(R, U, D, { voci, azioni, nomi = [] }) {
         carta(v, c, x, yy, tinta);
         premibile(c.id, `${c.nome}. ${c.detta}`, x, yy, cw, D.hc, azioni[c.id]);
     });
-    const breve = (id, nome, x, yy, ww, act, active = false) => {
-        U.button('atlas-' + id, '', x, yy, ww, 44, act, { active, aria: nome });
-        let t = nome;
-        const st = R.textWidth(t, 'mini') * sc > ww - 16 ? 'micro' : 'mini';
-        while (t.length > 2 && R.textWidth(t + '…', st) * sc > ww - 14 && R.textWidth(nome, st) * sc > ww - 14)
-            t = t.slice(0, -1);
-        if (t !== nome) t = t.trimEnd() + '…';
-        scaledText(R, t, x + ww / 2, yy + (44 - 14 * sc) / 2 - 1, st, active ? color(theme.ink) : palette.pale, sc, {
-            align: 'center'
-        });
-    };
-    // La pagina e le misure comuni alle sue parti.
-    const v = { R, U, D, pad, gap, cols, sc, scale, w, h, notte, stato, cornice, premibile, breve };
     const yy = vociRapide(v, voci);
     giriGuidati(v, yy, azioni);
 }

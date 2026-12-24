@@ -63,32 +63,9 @@ function ellipsoid(K, c, ax, u = 12, w = 8) {
             K.i.push(a, b, a + 1, a + 1, b, b + 1);
         }
 }
-export function colonistMesh(p, level = 0) {
-    const K = new Kit({
-        hull: WHITE,
-        dark: [0.12, 0.12, 0.13, 1],
-        steel: [0.5, 0.52, 0.55, 1],
-        trim: [0.7, 0.7, 0.7, 1],
-        accent: WHITE,
-        glass: [0.2, 0.25, 0.3, 1],
-        window: [1, 0.9, 0.7, 1],
-        detail: level ? 0.4 : 1
-    });
-    const S = p.height / 1.1,
-        H = 1.1,
-        u = H / p.heads,
-        hip = p.legs / S,
-        low = level > 0,
-        sides = low ? 5 : 9,
-        suit = p.gear === 'tuta',
-        mask = p.gear === 'maschera';
-    const fabric = suit ? [0.86, 0.87, 0.88, 1] : mask ? [0.36, 0.38, 0.4, 1] : [0.42, 0.4, 0.34, 1],
-        boot = [0.16, 0.15, 0.15, 1],
-        bulk = suit ? 1.18 : 1;
-    const chin = H - u,
-        shoulder = H - 1.35 * u,
-        waist = H - 3 * u,
-        knee = hip * 0.52;
+/** Legs: hip, knee and ankle, with the boots. */
+function colonistLegs(b) {
+    const { K, fabric, hip, bulk, knee, sides, boot, low } = b;
     // Legs: hip, knee and ankle, with boots; z > 0 is the left side, which the shader swings in opposite phase.
     for (const z of [1, -1]) {
         K.paint(fabric, 0.05, 0.8);
@@ -106,6 +83,11 @@ export function colonistMesh(p, level = 0) {
         K.paint(boot, 0.2, 0.6);
         ellipsoid(K, [0.035, 0.035, z * 0.068 * bulk], [0.07, 0.038, 0.036 * bulk], low ? 6 : 10, low ? 4 : 6);
     }
+}
+
+/** Pelvis and torso, lofted through rings. */
+function torso(b) {
+    const { sides, bulk, K, fabric, hip, waist, H, shoulder, chin, low } = b;
     // Pelvis and torso, lofted through sections: deeper at the chest, narrow at the waist, wide at the shoulders.
     const ring = (y, a, b, n = sides + 3, cx = 0) =>
         Array.from({ length: n }, (_, j) => {
@@ -135,6 +117,71 @@ export function colonistMesh(p, level = 0) {
         K.paint(WHITE, 0.05, 0.7);
         smooth(K, [ring(shoulder - 0.1, 0.093, 0.155), ring(shoulder - 0.05, 0.09, 0.158)]);
     }
+}
+
+/** The helmet with its visor, and the pack of the suit. */
+function helmet(b, hc) {
+    const { K, low, bulk, waist, H } = b;
+    K.paint([0.86, 0.87, 0.88, 1], 0.2, 0.45);
+    ellipsoid(K, add3(hc, [-0.005, 0.005, 0]), [0.1, 0.105, 0.095], low ? 10 : 18, low ? 6 : 12);
+    K.paint([0.12, 0.1, 0.06, 1], 0.9, 0.08);
+    const rows = [];
+    for (let i = 0; i <= (low ? 3 : 6); i++) {
+        const t = 0.32 + (0.3 * i) / (low ? 3 : 6);
+        rows.push(
+            Array.from({ length: low ? 5 : 9 }, (_, j) => {
+                const f = -0.85 + (1.7 * j) / (low ? 4 : 8);
+                return [
+                    hc[0] - 0.005 + Math.cos(f) * Math.sin(t * Math.PI) * 0.103,
+                    hc[1] + 0.005 + Math.cos(t * Math.PI) * 0.107,
+                    Math.sin(f) * Math.sin(t * Math.PI) * 0.098
+                ];
+            })
+        );
+    }
+    smooth(K, rows, { closed: false });
+    K.paint([0.82, 0.83, 0.84, 1], 0.3, 0.5);
+    K.box([-0.15 * bulk, waist + 0.2 * H, 0], [0.055, 0.14, 0.11]);
+    K.paint(WHITE, 0.1, 0.6);
+    K.box([-0.15 * bulk, waist + 0.32 * H, 0], [0.057, 0.03, 0.112]);
+    if (!low) {
+        K.paint([1, 0.3, 0.2, 1], 0, 0.4, 2);
+        K.box([-0.2, waist + 0.36 * H, 0.07], [0.01, 0.012, 0.012]);
+        K.paint([0.3, 1, 0.4, 1], 0, 0.4, 2);
+        K.box([-0.2, waist + 0.36 * H, -0.07], [0.01, 0.012, 0.012]);
+    }
+}
+
+export function colonistMesh(p, level = 0) {
+    const K = new Kit({
+        hull: WHITE,
+        dark: [0.12, 0.12, 0.13, 1],
+        steel: [0.5, 0.52, 0.55, 1],
+        trim: [0.7, 0.7, 0.7, 1],
+        accent: WHITE,
+        glass: [0.2, 0.25, 0.3, 1],
+        window: [1, 0.9, 0.7, 1],
+        detail: level ? 0.4 : 1
+    });
+    const S = p.height / 1.1,
+        H = 1.1,
+        u = H / p.heads,
+        hip = p.legs / S,
+        low = level > 0,
+        sides = low ? 5 : 9,
+        suit = p.gear === 'tuta',
+        mask = p.gear === 'maschera';
+    const fabric = suit ? [0.86, 0.87, 0.88, 1] : mask ? [0.36, 0.38, 0.4, 1] : [0.42, 0.4, 0.34, 1],
+        boot = [0.16, 0.15, 0.15, 1],
+        bulk = suit ? 1.18 : 1;
+    const chin = H - u,
+        shoulder = H - 1.35 * u,
+        waist = H - 3 * u,
+        knee = hip * 0.52;
+    // The figure being built, its level of detail, and its measures.
+    const b = { K, H, hip, low, sides, bulk, fabric, boot, chin, shoulder, waist, knee };
+    colonistLegs(b);
+    torso(b);
     // Arms, slightly bent, and hands.
     for (const z of [1, -1]) {
         const s0 = [0, shoulder - 0.01, z * 0.165 * bulk],
@@ -161,34 +208,7 @@ export function colonistMesh(p, level = 0) {
         { capEnd: false }
     );
     if (suit) {
-        K.paint([0.86, 0.87, 0.88, 1], 0.2, 0.45);
-        ellipsoid(K, add3(hc, [-0.005, 0.005, 0]), [0.1, 0.105, 0.095], low ? 10 : 18, low ? 6 : 12);
-        K.paint([0.12, 0.1, 0.06, 1], 0.9, 0.08);
-        const rows = [];
-        for (let i = 0; i <= (low ? 3 : 6); i++) {
-            const t = 0.32 + (0.3 * i) / (low ? 3 : 6);
-            rows.push(
-                Array.from({ length: low ? 5 : 9 }, (_, j) => {
-                    const f = -0.85 + (1.7 * j) / (low ? 4 : 8);
-                    return [
-                        hc[0] - 0.005 + Math.cos(f) * Math.sin(t * Math.PI) * 0.103,
-                        hc[1] + 0.005 + Math.cos(t * Math.PI) * 0.107,
-                        Math.sin(f) * Math.sin(t * Math.PI) * 0.098
-                    ];
-                })
-            );
-        }
-        smooth(K, rows, { closed: false });
-        K.paint([0.82, 0.83, 0.84, 1], 0.3, 0.5);
-        K.box([-0.15 * bulk, waist + 0.2 * H, 0], [0.055, 0.14, 0.11]);
-        K.paint(WHITE, 0.1, 0.6);
-        K.box([-0.15 * bulk, waist + 0.32 * H, 0], [0.057, 0.03, 0.112]);
-        if (!low) {
-            K.paint([1, 0.3, 0.2, 1], 0, 0.4, 2);
-            K.box([-0.2, waist + 0.36 * H, 0.07], [0.01, 0.012, 0.012]);
-            K.paint([0.3, 1, 0.4, 1], 0, 0.4, 2);
-            K.box([-0.2, waist + 0.36 * H, -0.07], [0.01, 0.012, 0.012]);
-        }
+        helmet(b, hc);
     } else {
         K.paint(p.hair, 0.05, 0.8);
         ellipsoid(
@@ -255,18 +275,9 @@ export function nativeSpec(r, card) {
         eye: [...[0, 1, 2].map(() => round(r() * 0.3)), 1]
     };
 }
-/** A native body (1.67.0): digitigrade legs that walk on the balls of the feet, a slender torso on a long
- * neck, a small head with large eyes, two or four long arms, a tail where the plan has one, and a wrap of
- * cloth round the hips with a sash across the body. The skin is white and takes the tint of each inhabitant. */
-export function nativeMesh(p, level = 0) {
-    const S = new Shape(level),
-        low = level > 0,
-        H = p.height,
-        hip = H * 0.46,
-        chest = hip + H * 0.3,
-        neckTop = chest + H * 0.1 + p.neck,
-        ph = p.head,
-        t = p.thick;
+/** Legs, long and jointed, with the foot. */
+function legs(b) {
+    const { S, hip, low, thick } = b;
     for (const z of [1, -1]) {
         const w = z * 0.075;
         S.tube(
@@ -280,7 +291,7 @@ export function nativeMesh(p, level = 0) {
                 ],
                 S.n(2, 1)
             ),
-            q => t * (1.45 - q * 1.05),
+            q => thick * (1.45 - q * 1.05),
             7,
             WHITE,
             { capStart: true }
@@ -297,6 +308,11 @@ export function nativeMesh(p, level = 0) {
                     WHITE
                 );
     }
+}
+
+/** Pelvis, waist, ribcage and shoulders along the spine. */
+function trunk(b) {
+    const { hip, H, chest, neckTop, S } = b;
     // Pelvis, waist, ribcage and shoulders, then the neck and a small head looking forward.
     const spine = curve(
         [
@@ -326,7 +342,11 @@ export function nativeMesh(p, level = 0) {
             [1, 0.035]
         ]);
     S.tube(spine, q => [wy(q), wz(q)], 9, WHITE, { capStart: true, capEnd: false, up: [1, 0, 0] });
-    const hc = [0.06 + ph * 0.35, neckTop + ph * 0.75, 0];
+}
+
+/** Neck and head, with eyes, ears and crest. */
+function head(b) {
+    const { S, neckTop, hc, ph, low, p } = b;
     S.tube(
         curve(
             [
@@ -387,6 +407,11 @@ export function nativeMesh(p, level = 0) {
             [0, 1, 0],
             p.cloth
         );
+}
+
+/** Arms, in one or two pairs, and the tail. */
+function armsAndTail(b) {
+    const { p, chest, H, S, hip } = b;
     // Arms: one or two pairs, long and thin, slightly bent forward.
     for (const [k, y] of (p.arms === 4 ? [chest, chest - H * 0.1] : [chest]).entries())
         for (const z of [1, -1]) {
@@ -421,6 +446,11 @@ export function nativeMesh(p, level = 0) {
             6,
             WHITE
         );
+}
+
+/** A wrap from the hips and a sash from the shoulder. */
+function clothes(b) {
+    const { hip, H, S, low, p, chest } = b;
     // Cloth: a wrap from the hips to mid thigh and a sash from the shoulder across the body.
     const wrap = [];
     for (const [y, k] of [
@@ -458,6 +488,28 @@ export function nativeMesh(p, level = 0) {
             p.cloth,
             { capEnd: false }
         );
+}
+
+/** A native body (1.67.0): digitigrade legs that walk on the balls of the feet, a slender torso on a long
+ * neck, a small head with large eyes, two or four long arms, a tail where the plan has one, and a wrap of
+ * cloth round the hips with a sash across the body. The skin is white and takes the tint of each inhabitant. */
+export function nativeMesh(p, level = 0) {
+    const S = new Shape(level),
+        low = level > 0,
+        H = p.height,
+        hip = H * 0.46,
+        chest = hip + H * 0.3,
+        neckTop = chest + H * 0.1 + p.neck,
+        ph = p.head,
+        thick = p.thick,
+        hc = [0.06 + ph * 0.35, neckTop + ph * 0.75, 0];
+    // The body being built, its level of detail, and its measures.
+    const b = { p, S, low, H, hip, chest, neckTop, thick, ph, hc };
+    legs(b);
+    trunk(b);
+    head(b);
+    armsAndTail(b);
+    clothes(b);
     // The body is built with a long neck and then scaled, so the top of the head is at the height of the plan.
     const m = S.mesh(),
         k = nativeScale(p);

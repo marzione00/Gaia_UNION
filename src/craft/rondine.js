@@ -364,6 +364,38 @@ function engine(m, side) {
             S.box([nx - 0.58, ny + dy - 0.015, -15.38], [nx + 0.58, ny + dy + 0.015, -15.2], LIVERY.plate, PLATE);
 }
 
+/** Tail cone between the engines, with a white light. */
+function tailCone(m) {
+    const { S } = m;
+    // Tail cone between the engines, with a white light.
+    const TC = [
+        [-14.6, 0.34, 0.9, 1.78],
+        [-15.35, 0.1, 1.2, 1.42]
+    ];
+    S.loft(
+        TC.map(([z, w, y0, y1]) => [
+            [w, y1, z],
+            [-w, y1, z],
+            [-w, y0, z],
+            [w, y0, z]
+        ]),
+        TC.map(t => t[0]),
+        { inside: (k, t) => [0, 1.3, t], paint: () => [LIVERY.plate, PLATE] }
+    );
+    S.poly(
+        [
+            [0.1, 1.42, -15.35],
+            [-0.1, 1.42, -15.35],
+            [-0.1, 1.2, -15.35],
+            [0.1, 1.2, -15.35]
+        ],
+        LIVERY.plate,
+        PLATE,
+        [0, 1.3, -14]
+    );
+    S.gem([0, 1.31, -15.42], 0.06, LIVERY.white, LAMP);
+}
+
 /** The meshes of the ship at level of detail `level` (0 near, 1 far): the hull, the points of its two nozzles and the
  * tip of its nose. */
 export function rondineModel(level = 0) {
@@ -481,33 +513,7 @@ export function rondineModel(level = 0) {
         engine(m, side);
     }
 
-    // Tail cone between the engines, with a white light.
-    const TC = [
-        [-14.6, 0.34, 0.9, 1.78],
-        [-15.35, 0.1, 1.2, 1.42]
-    ];
-    S.loft(
-        TC.map(([z, w, y0, y1]) => [
-            [w, y1, z],
-            [-w, y1, z],
-            [-w, y0, z],
-            [w, y0, z]
-        ]),
-        TC.map(t => t[0]),
-        { inside: (k, t) => [0, 1.3, t], paint: () => [LIVERY.plate, PLATE] }
-    );
-    S.poly(
-        [
-            [0.1, 1.42, -15.35],
-            [-0.1, 1.42, -15.35],
-            [-0.1, 1.2, -15.35],
-            [0.1, 1.2, -15.35]
-        ],
-        LIVERY.plate,
-        PLATE,
-        [0, 1.3, -14]
-    );
-    S.gem([0, 1.31, -15.42], 0.06, LIVERY.white, LAMP);
+    tailCone(m);
     // Pale marks on the top plates of the nose, ahead of the canopy.
     if (near)
         for (const side of [1, -1]) {
