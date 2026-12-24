@@ -8,23 +8,22 @@
  * The model is drawn in units of the ships of the hangar (bow along +z, about 31.4 units long, lowest point at
  * y = 0) and scaled down in the scene of a system (src/scene/cruise.js, CRUISER). */
 import { METRE } from '../worlds/explorer.js';
+import { rect8 } from './facets.js';
 import {
-    hull,
     canopy,
+    EDGE,
     engine,
     exhaust,
-    shade,
     Facets,
+    GLASS,
+    GLOW,
+    hull,
+    MATTE,
     PAINT,
     PLATE,
-    BELLY,
-    EDGE,
-    GLOW,
-    GLASS,
-    STEEL,
-    MATTE
+    shade,
+    STEEL
 } from './scafi.js';
-import { rect8, LINE_W } from './facets.js';
 
 const L = 50 * METRE,
     HALF = L / 2;

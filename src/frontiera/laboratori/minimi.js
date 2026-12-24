@@ -217,10 +217,10 @@ function retta(
 
 function proiezione(radice, { a = [3, 1], b = [1, 3], t: t0 = 0 }) {
     const L = cornice(radice, 'Proiezione: il punto più vicino su una retta', 'lab-minimi');
-    let t = t0,
-        A = a.slice(),
-        B = b.slice(),
-        s = 40,
+    let t = t0;
+    const A = a.slice(),
+        B = b.slice();
+    let s = 40,
         O = [150, 290];
     const P = ([x, y]) => [O[0] + x * s, O[1] - y * s];
     // La scala e l'origine seguono i due vettori, così entrambi restano nel quadro.

@@ -14,14 +14,14 @@
  *
  * The sun is one for the whole planet: the day of the base (src/worlds/ecosystem.js, dayOf) gives the axis of
  * rotation and the hour, and the day of each region is the same sun seen from its middle (regionDay). */
-import { surfaceField, siteOf, tangent, ANGLE } from './field.js';
-import { sphereTerrain } from './orbit-texture.js';
-import { styleField } from './terrain.js';
-import { planetCards } from './genome.js';
-import { LANDING_SITES } from './landing-sites.js';
+import { seededRandom } from '../scene/systems.js';
 import { hash3 } from './biomes/noise.js';
 import { dayOf, sunAt } from './ecosystem.js';
-import { seededRandom } from '../scene/systems.js';
+import { ANGLE, siteOf, surfaceField } from './field.js';
+import { planetCards } from './genome.js';
+import { LANDING_SITES } from './landing-sites.js';
+import { sphereTerrain } from './orbit-texture.js';
+import { styleField } from './terrain.js';
 
 /** Cells along the side of a face of the cube, distance from the landing site within which no wild region has its
  * middle (radians), and half width of the blend between two regions (scene units). */

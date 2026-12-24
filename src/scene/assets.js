@@ -58,8 +58,8 @@ export function sceneMetadata(manifest) {
 }
 export async function loadScenes(gpu, manifest, resolveAsset = p => p, progress = () => {}) {
     const biomes = Object.values(manifest.biomes);
-    let completed = 0,
-        total = biomes.reduce((n, b) => n + b.meshes.length, 0);
+    let completed = 0;
+    const total = biomes.reduce((n, b) => n + b.meshes.length, 0);
     // Sequential mesh pairs bound temporary memory while uploading large scenes.
     for (const biome of biomes) {
         if (biome.grid.cells.length !== 875 || biome.stations.length !== 4)

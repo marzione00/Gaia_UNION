@@ -27,7 +27,6 @@ export function dockUI(mobile, tint, D) {
     }
     const w = renderer.w,
         h = renderer.h,
-        CR = state.cruise,
         item = world.craft?.list?.[D.station],
         e = item ? CRAFT_BY_ID.get(item.entry.id) || item.entry : null,
         life = world.craft?.life?.stations?.[D.station];

@@ -7,7 +7,7 @@
  *
  * Units and axes as the Rondine: the bow along +z, the nose at +L/2 and the nozzle at −L/2, the lowest point at y = 0. */
 import { METRE } from '../worlds/explorer.js';
-import { hull, canopy, wing, fin, engine, intake, exhaust, shade, Facets, PAINT, GLOW, STEEL } from './scafi.js';
+import { canopy, engine, exhaust, Facets, fin, GLOW, hull, intake, PAINT, wing } from './scafi.js';
 
 const L = 50 * METRE,
     HALF = L / 2;

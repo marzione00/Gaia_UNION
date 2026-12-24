@@ -4,8 +4,8 @@ import { whatHappens } from '../../../craft/succede.js';
 import { instrumentForRow } from '../../../navigation/instruments.js';
 import { color } from '../../../renderer.js';
 import { followFrame } from '../../../scene/world/follow.js';
-import { palette, caseLabel } from '../../../ui/toolkit.js';
-import { book, catalogue, renderer, ui, world } from '../../core/context.js';
+import { caseLabel, palette } from '../../../ui/toolkit.js';
+import { catalogue, renderer, ui, world } from '../../core/context.js';
 import { state } from '../../core/state.js';
 import { wrapClipText } from '../../core/text.js';
 import { moduleById } from '../../core/units.js';
@@ -153,8 +153,7 @@ export function followPanel(F, areaTint, close = stopFollow, closeLabel = null) 
     }
     // The unit of the concept, then the exercises of a station, the catalogue or the planet of a unit.
     const bw = (pw - 38) / 2,
-        unit = moduleById(tab.concept.unit),
-        chapter = !!unit && !!book?.has(unit.id);
+        unit = moduleById(tab.concept.unit);
     ui.button('follow-unit', 'APRI L’UNITÀ', x + 16, y + ph - 52, bw, 38, () => openCourse(unit.id), {
         active: true,
         disabled: !unit,

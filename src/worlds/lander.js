@@ -298,7 +298,7 @@ export function landerPose(s, x, z, h) {
         }
     // The ramp: from its hinge down to the ground behind it (three steps of the angle).
     let ang = Math.asin(Math.min(1, hinge[1] / RAMP)),
-        end = null;
+        end;
     for (let k = 0; k < 3; k++) {
         const lz = hinge[2] - RAMP * Math.cos(ang);
         end = toWorld(x, z, h, 0, lz);

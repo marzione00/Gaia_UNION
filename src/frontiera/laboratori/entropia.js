@@ -1,8 +1,8 @@
 /** Laboratorio «Entropia» (3.6.0): i pesi dei simboli si spostano, l'entropia dice quante domande servono in media e il
  * codice di Huffman le trova. Con una seconda legge si vede il costo di una previsione sbagliata. */
-import { normalizza, entropia, incrociata, divergenza, huffman, lunghezza } from '../probabilita.js';
 import { numero } from '../calcolo.js';
-import { el, sv, pulsante, cornice } from './comune.js';
+import { divergenza, entropia, huffman, incrociata, lunghezza, normalizza } from '../probabilita.js';
+import { cornice, el, pulsante, sv } from './comune.js';
 
 const LETTERE = 'ABCDEFGH',
     tre = x => numero(x, 3);
@@ -133,7 +133,7 @@ export function crea(radice, { p = [4, 2, 1, 1], q = null } = {}) {
         L.di(esito.textContent);
     }
     /** L'albero del codice: a sinistra lo zero, a destra l'uno. */
-    function disegna(C, a) {
+    function disegna(C) {
         const foglie = Object.entries(C).sort((x, y) => (x[1] < y[1] ? -1 : 1)),
             prof = Math.max(1, ...foglie.map(f => f[1].length)),
             w = Math.max(240, foglie.length * 58),

@@ -640,7 +640,7 @@ export function serviceMesh(kind) {
     } else throw new Error('mezzo sconosciuto: ' + kind);
     const mesh = k.mesh(),
         v = mesh.v;
-    let lo = [Infinity, Infinity, Infinity],
+    const lo = [Infinity, Infinity, Infinity],
         hi = [-Infinity, -Infinity, -Infinity];
     for (let i = 0; i < v.length; i += 16)
         for (let a = 0; a < 3; a++) {

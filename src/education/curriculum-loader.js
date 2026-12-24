@@ -18,7 +18,7 @@ export async function loadCurriculum(getJson, { onFallback } = {}) {
             !Array.isArray(provenance.sources) ||
             !Array.isArray(learning.paths)
         )
-            throw new Error('Impossibile ricostruire il curriculum dai moduli separati.');
+            throw new Error('Impossibile ricostruire il curriculum dai moduli separati.', { cause: primaryError });
         const courses = await Promise.all(
             index.courses.map(({ path }) => {
                 if (typeof path !== 'string' || !/^content\/curriculum\/[a-z0-9-]+\.json$/.test(path))

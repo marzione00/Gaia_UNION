@@ -35,8 +35,8 @@ export function smooth(k, rows, { closed = true, capStart = false, capEnd = fals
         normals = [];
     for (let i = 0; i < R; i++)
         for (let j = 0; j < n; j++) {
-            let raw = cross(sub(P(i + 1, j), P(i - 1, j)), sub(P(i, j + 1), P(i, j - 1))),
-                nn = unit(raw);
+            const raw = cross(sub(P(i + 1, j), P(i - 1, j)), sub(P(i, j + 1), P(i, j - 1)));
+            let nn = unit(raw);
             // A row shrunk to a point (the tip of a seed or a pod) takes the direction of the axis.
             if (Math.hypot(...raw) < 1e-9) nn = unit(i ? sub(centre[i], centre[i - 1]) : sub(centre[0], centre[1]));
             else if (dot(nn, sub(P(i, j), centre[i])) < 0) nn = mul(nn, -1);

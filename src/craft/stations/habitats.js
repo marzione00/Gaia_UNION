@@ -207,7 +207,6 @@ export function serra(d, st) {
  * a cage) around a hub. */
 export function laboratorio(d, st) {
     const k = new Kit(st),
-        spin = new Kit(st),
         kits = [[k]],
         list = ['acceleratore', 'bobine', 'antenne', 'plasma'],
         main = d.cycle('apparato', list),
@@ -330,8 +329,7 @@ export function deposito(d, st) {
         shields = d.count('schermi', 1, 3),
         film = d.choose('pellicola', ['oro', 'argento']),
         form = d.choose('schermo', ['disco', 'esagono', 'quadrato']);
-    let top = 0,
-        spread = 4.2;
+    let top, spread;
     if (layout === 'grappolo') {
         const n = d.count('sfere', 4, 8),
             base = n <= 4 ? 'tetraedro' : n <= 6 ? 'ottaedro' : 'cubo',

@@ -382,8 +382,8 @@ export function disegnaIngresso(R, U, D, { voci, azioni, nomi = [] }) {
     });
     const breve = (id, nome, x, yy, ww, act, active = false) => {
         U.button('atlas-' + id, '', x, yy, ww, 44, act, { active, aria: nome });
-        let t = nome,
-            st = R.textWidth(t, 'mini') * sc > ww - 16 ? 'micro' : 'mini';
+        let t = nome;
+        const st = R.textWidth(t, 'mini') * sc > ww - 16 ? 'micro' : 'mini';
         while (t.length > 2 && R.textWidth(t + '…', st) * sc > ww - 14 && R.textWidth(nome, st) * sc > ww - 14)
             t = t.slice(0, -1);
         if (t !== nome) t = t.trimEnd() + '…';

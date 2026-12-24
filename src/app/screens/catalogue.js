@@ -118,7 +118,7 @@ export function catalogueUI() {
         ww = w - 2 * x,
         top = list && mobile ? 176 : 245;
     drawSearchRow({ mobile, ww, x, top });
-    let bw = (ww - 20) / 5;
+    const bw = (ww - 20) / 5;
     ['TUTTE', 'MATEMATICA', 'FISICA', 'CHIMICA', 'BIOLOGIA'].forEach((t, i) =>
         ui.button(
             'filter-' + i,

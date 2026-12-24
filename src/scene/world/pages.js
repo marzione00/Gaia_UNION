@@ -22,7 +22,7 @@ export const pagesMethods = {
                 });
         });
         RESEARCH.forEach((n, i) => {
-            let selected = i === s.node;
+            const selected = i === s.node;
             R.drawMesh('sphere', this.vp, transform(...n.pos, n.discipline === 4 ? 0.52 : 0.3, s.time * 0.04), {
                 eye: this.eye,
                 tint: TINTS[n.discipline],

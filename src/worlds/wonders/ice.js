@@ -132,7 +132,7 @@ export const iceModels = {
             lump(k, [cx, ground(cx, cz) - 0.05, cz], [0.9, 0.12, 0.9], q + n, 0.2, () => dark, level);
         }
     },
-    poligoni(k, { o, r, level }) {
+    poligoni(k, { o, level }) {
         const c = o.cell,
             R = o.size * (level ? 0.55 : 1),
             q = o.seed % 19,

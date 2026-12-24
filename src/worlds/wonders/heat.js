@@ -4,7 +4,7 @@ import { smooth } from './relief.js';
 
 /** Heat from below: chimneys, springs, travertine, lava lakes. */
 export const heatModels = {
-    camini(k, { o, r, level, local, ground, rock, soil, block }) {
+    camini(k, { o, r, level, ground, rock, soil, block }) {
         const q = o.seed % 89,
             tuff = mix(rock, [0.84, 0.72, 0.58, 1], 0.6),
             cap = mix(rock, [0.36, 0.28, 0.24, 1], 0.5),
@@ -81,7 +81,6 @@ export const heatModels = {
     },
     sorgente(k, { o, r, level, ground, soil }) {
         const R = o.size,
-            Ro = R * 2.1,
             q = o.seed % 61,
             yw = -0.35;
         const fingers = a =>
@@ -245,7 +244,7 @@ export const heatModels = {
                         z = cz + Math.sin(a) * d;
                     return [x, h < -5 ? Math.min(top - 0.3, ground(x, z) - 0.3) : top + h, z];
                 },
-                (u, v, p) => {
+                (u, v) => {
                     const a = u * Math.PI * 2,
                         run = Math.max(0, Math.sin(a * 23 + w)) ** 5;
                     return v > 0.55

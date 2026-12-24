@@ -1,20 +1,19 @@
 /** The twelve ship classes. A ship points its bow towards +z with y up; red light to port (+x), green to
  * starboard (−x). Hulls are lofted through seeded sections, and each class adds its own modules:
  * containers, tanks, claws, booms, rings, buoy racks, cranes. Choices are written down as the recipe. */
-import { Kit, TAU, hash, section, mirror, assemble, WHITE, RED, GREEN } from './kit.js';
+import { assemble, GREEN, hash, Kit, mirror, RED, section, TAU, WHITE } from './kit.js';
 import {
-    solarWing,
-    radiator,
-    mast,
-    smallDish,
-    tank,
     capsuleTank,
-    hazardBand,
     coil,
+    hazardBand,
+    mast,
+    ornament,
     pipe,
     polyhedron,
-    ornament,
     shade,
+    smallDish,
+    solarWing,
+    tank,
     windowRing
 } from './parts.js';
 
@@ -984,7 +983,7 @@ function soccorso(d, st) {
     k.pop();
     around(
         lamps,
-        (a, s) => {
+        a => {
             const p = [Math.cos(a) * W * 0.9, Math.sin(a) * H * 0.9, L * 0.38];
             k.dark();
             k.box(p, [0.12, 0.12, 0.12]);
@@ -1027,7 +1026,7 @@ function sonda(d, st) {
     k.pop();
     around(
         nPow,
-        (a, s) => {
+        a => {
             const dir = [Math.cos(a), 0, Math.sin(a)];
             if (power === 'pannelli') {
                 k.steel();

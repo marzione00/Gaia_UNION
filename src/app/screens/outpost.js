@@ -81,7 +81,7 @@ function unitBlocks({ r, tw, blocks, tx }) {
     });
 }
 
-function outpostBlocks(r, tab, x, ww, mobile) {
+function outpostBlocks(r, tab, x, ww) {
     // The status of the outpost opens the first tab; the other tabs start with their own totals.
     const tx = x + 16,
         tw = ww - 32,

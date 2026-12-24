@@ -52,7 +52,7 @@ import {
 const BUILDERS = {
     modulo: sealedModule,
     schermato: sealedModule,
-    hub: hub,
+    hub,
     cupola: dome,
     pila: stack,
     serra: greenhouse,
@@ -61,7 +61,7 @@ const BUILDERS = {
     reattore: reactor,
     estrattore: extractor,
     piattaforma: platform,
-    antenna: antenna,
+    antenna,
     cuore: livingHeart,
     baccello: pods,
     gemelli: pods,
@@ -78,7 +78,7 @@ const BUILDERS = {
     energia: energyTower,
     sfere: spheres,
     capannone: shed,
-    hangar: hangar,
+    hangar,
     container: containers
 };
 

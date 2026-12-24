@@ -38,10 +38,7 @@ export function fittedRows(R, paragraphs, width, style = 'body') {
         let line = '';
         for (const word of displayText(para).split(/\s+/)) {
             if (R.textWidth(word, style) > width) {
-                if (line) {
-                    rows.push(line);
-                    line = '';
-                }
+                if (line) rows.push(line);
                 let chunk = '';
                 for (const ch of word) {
                     if (chunk && R.textWidth(chunk + ch, style) > width) {

@@ -286,7 +286,7 @@ export class Frontiera {
         return this.isRead(l.id || l, 'sintesi');
     }
     /** La barra sopra la mappa: come si risale, le altre galassie, l'elenco di tutto. */
-    barra({ galassia = null, stazione = null }) {
+    barra({ galassia = null }) {
         const A = this.ammasso,
             elenco =
                 '<button type="button" class="fr-elenco" data-va="elenco"><span class="fr-lungo">Elenco e laboratori</span><span class="fr-corto">Elenco</span></button>';

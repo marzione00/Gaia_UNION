@@ -312,7 +312,7 @@ export const stationsMethods = {
             { s, system, site, avoid, lightColor, glow } = frame;
         for (const o of seen) {
             if (!o.ship) continue;
-            const { ship, slot, pose, xy, pixel, apparent, size } = o,
+            const { ship, pose, xy, pixel, apparent, size } = o,
                 tint = CRAFT_TINTS[ship.entry.style];
             if (s.scene === 'system') {
                 const back =

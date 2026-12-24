@@ -3,20 +3,20 @@
  * role can fill it. The modules are grouped by the role that uses them: habitation, shipyard, foundry,
  * chemistry, energy, research, observation, agriculture, storage and communications. Each draws a neck
  * from the socket to its base, so it stands clear of curved hulls. */
-import { TAU, WHITE, RED, GREEN, AMBER } from './kit.js';
+import { AMBER, GREEN, RED, TAU, WHITE } from './kit.js';
 import {
-    solarWing,
-    radiator,
-    mast,
-    smallDish,
-    tank,
     capsuleTank,
-    hazardBand,
     coil,
+    hangar,
+    hazardBand,
+    mast,
     pipe,
-    windowRing,
     polyhedron,
-    hangar
+    radiator,
+    smallDish,
+    solarWing,
+    tank,
+    windowRing
 } from './parts.js';
 
 const around = (n, f, offset = 0) => {
@@ -955,7 +955,7 @@ function alveare(k, d, L, R) {
     for (let s = 0; s < 3; s++)
         around(
             s === 1 ? 3 : 1,
-            (a, q) => {
+            a => {
                 const x = s === 1 ? Math.cos(a) * r * 1.7 : 0,
                     z = s === 1 ? Math.sin(a) * r * 1.7 : 0,
                     y = L * 0.15 + s * h;
@@ -995,7 +995,6 @@ function container(k, d, L, R) {
     strut(k, y0, R * 0.5);
     k.steel();
     k.box([0, y0, 0], [R * 0.7, 0.05, R * 0.5]);
-    let n = 0;
     for (let i = 0; i < 2; i++)
         for (let j = 0; j < 2; j++)
             for (let s = 0; s < 3; s++) {
@@ -1006,7 +1005,6 @@ function container(k, d, L, R) {
                     0,
                     0
                 );
-                n++;
             }
     k.light([R * 0.7, y0 + w * 4, 0], AMBER, 0.07, 1.2);
 }

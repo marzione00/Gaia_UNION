@@ -3,7 +3,7 @@ import { CHAIN_STATIONS, chainExercises, chainStation } from '../../../craft/ese
 import { clamp } from '../../../renderer.js';
 import { systemForPlanet } from '../../../scene/systems.js';
 import { palette } from '../../../ui/toolkit.js';
-import { book, renderer, ui, world } from '../../core/context.js';
+import { renderer, ui, world } from '../../core/context.js';
 import { say } from '../../core/messages.js';
 import { state } from '../../core/state.js';
 import { moduleById } from '../../core/units.js';
@@ -108,8 +108,7 @@ export function drillPanel(D, x, y, w, h, tint, compact) {
     }
     const bw = 44,
         mw = (w - 36 - 2 * bw - 12) / 2,
-        by = y + h - 52,
-        chapter = book?.has(e.unit);
+        by = y + h - 52;
     ui.button('drill-prev', '◂', x + 18, by, bw, 38, () => D.i--, { disabled: D.i <= 0, aria: 'Esercizio precedente' });
     ui.button('drill-card', 'Scheda', x + 24 + bw, by, mw, 38, () => (state.craftDrill = null), {
         aria: 'Torna alla scheda del modello'

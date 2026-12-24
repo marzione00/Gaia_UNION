@@ -28,7 +28,7 @@ export function bayes(priore, vero, falso) {
 
 // ---------- Leggi ----------
 const COEFF = [
-    76.18009172947146, -86.50532032941677, 24.01409824083091, -1.231739572450155, 0.001208650973866179,
+    76.18009172947146, -86.50532032941678, 24.01409824083091, -1.231739572450155, 0.001208650973866179,
     -5.395239384953e-6
 ];
 /** Il logaritmo di Γ(x), per x > 0. */
@@ -42,7 +42,7 @@ export function lgamma(x) {
     COEFF.forEach((c, j) => {
         s += c / (x + 1 + j);
     });
-    return -(x + 5.5) + (x + 0.5) * Math.log(x + 5.5) + Math.log((2.5066282746310005 * s) / x);
+    return -(x + 5.5) + (x + 0.5) * Math.log(x + 5.5) + Math.log((2.5066282746310007 * s) / x);
 }
 /** La ripartizione della normale standard, con dodici cifre: serie al centro, frazione continua nelle code. */
 export function phi(z) {

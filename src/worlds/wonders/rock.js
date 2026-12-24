@@ -313,7 +313,7 @@ export const rockModels = {
                 );
             }
     },
-    barcane(k, { s, o, level, ground, soil }) {
+    barcane(k, { o, level, ground, soil }) {
         // A skin over the dunes made by the relief (reliefOf): lighter on the windward slopes, with ripples across the
         // wind, darker on the slip faces, so the crescents stand out from the ground around them.
         const snow = o.biome === 'nevaio',

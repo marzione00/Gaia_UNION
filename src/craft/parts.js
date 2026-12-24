@@ -328,8 +328,8 @@ export function polyFrame(k, name, c, r, w = 0.08, nodes = true) {
 export function windowRing(k, r, y, n, w = 0.14, h = 0.08, sides = 0) {
     for (let s = 0; s < n; s++) {
         if (hash(s, r * 7, y * 3) < 0.2) continue;
-        let a = (s / n) * TAU,
-            rr = r + 0.01,
+        const a = (s / n) * TAU;
+        let rr = r + 0.01,
             fa = a;
         if (sides && sides < 24) {
             const step = TAU / sides;

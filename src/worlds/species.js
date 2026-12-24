@@ -677,7 +677,6 @@ export function allSpecies(genomes) {
  * planet, so the identifiers follow theirs, and `used` the genera of the galaxy, so the names stay unique. */
 export function endemicSpecies(g, list, used = new Set()) {
     const r = seededRandom(g.terrain.seed ^ 0xe4d3a1c),
-        d = g.atmosphere.density,
         out = [];
     if (!list.length) return out;
     for (const id of biomesOf(g).slice(1)) {

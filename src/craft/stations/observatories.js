@@ -160,7 +160,7 @@ export function telescopio(d, st) {
     const k = new Kit(st),
         layout = d.cycle('schema', ['tubo', 'interferometro', 'specchio', 'occultatore']),
         gold = st.trim;
-    const tubeAt = (r, L, tiltX) => {
+    const tubeAt = (r, L) => {
         k.hull();
         k.cyl(r, r, 0, L, st.seg(24), { bands: Math.round(L / 0.8), caps: false });
         k.paint([0.06, 0.06, 0.07, 1], 0.5, 0.7);

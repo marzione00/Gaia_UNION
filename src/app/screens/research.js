@@ -26,7 +26,7 @@ export function researchUI() {
     ui.tag('NODO ' + String(state.node + 1).padStart(2, '0'), px + 18, py + 20);
     wrapClipText(n.label, px + 18, py + 53, pw - 36, 'sub', palette.pale, 2);
     const m = moduleById(n.module);
-    let available = n.lab || n.module === 'gaia' || m?.status !== 'planned';
+    const available = n.lab || n.module === 'gaia' || m?.status !== 'planned';
     wrapClipText(
         n.lab
             ? 'Laboratorio interattivo con modello dichiarato.'

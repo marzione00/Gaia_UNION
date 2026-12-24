@@ -12,10 +12,9 @@ import { computeLab } from './model.js';
 
 export function labUI() {
     const w = renderer.w,
-        h = renderer.h,
         mobile = w < 1050;
     title('LABORATORI / MODELLI RIPRODUCIBILI', labNames[state.lab].toUpperCase(), labGoals[state.lab] || '');
-    let x = 32,
+    const x = 32,
         y = 242;
     // The tab of the frontier (3.2.0) opens its own laboratories; on phones it is in the first group of four.
     const tabs = mobile ? [...labIds.slice(0, 3), 'frontiera', ...labIds.slice(3)] : [...labIds, 'frontiera'],

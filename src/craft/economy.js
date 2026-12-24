@@ -782,8 +782,7 @@ export class Economy {
     /** Chooses the next leg of a ship and starts it. */
     plan(ship) {
         const R = this.rng,
-            here = ship.at,
-            cls = ship.cls;
+            here = ship.at;
         if (ship.alert) {
             const ev = this.threats?.find(ship.alert);
             if (ev && this.time < ev.tPass && !here.point) {

@@ -169,8 +169,7 @@ export const travelFrom = () =>
  * with the nose towards the direction of the flight. */
 export function zoneTap(x, y) {
     const Z = state.zoneMap,
-        s = world.surface,
-        L = state.lander;
+        s = world.surface;
     if (!Z?.rect || !s?.heightAt) return;
     const [mx, my, size] = Z.rect;
     if (x < mx || y < my || x > mx + size || y > my + size) return;

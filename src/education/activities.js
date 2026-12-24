@@ -1,7 +1,7 @@
 /** Interactive activities of the hand-written units. Pure logic: no rendering, no network.
  * Each activity keeps a small, validated state and declares when it is complete.
  * 'cards', 'fit' and 'steps' are data-driven: their content lives in the unit file and is validated here. */
-import { MODEL_IDS, descriptor, defaults, parameters, value } from '../models/curriculum.js';
+import { descriptor, MODEL_IDS, parameters, value } from '../models/curriculum.js';
 export const ACTIVITY_KINDS = Object.freeze([
     'vsepr',
     'punnett',

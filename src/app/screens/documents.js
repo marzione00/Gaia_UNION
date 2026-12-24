@@ -174,7 +174,7 @@ export function pdfUI() {
         `Pagina PDF ${state.pdfPage} di ${d.pages}${label && label !== String(state.pdfPage) ? ' · pagina stampata ' + label : label ? '' : ' · preliminari'}`
     );
     const by = h - 90;
-    let bx = mobile ? 16 : 34;
+    const bx = mobile ? 16 : 34;
     if (p) {
         const top = 238,
             bottom = h - 110,
@@ -186,7 +186,7 @@ export function pdfUI() {
             x = (w - ww) / 2;
         state.maxScroll = Math.max(0, hh - available);
         state.scroll = clamp(state.scroll, 0, state.maxScroll);
-        let cropTop = state.scroll / hh,
+        const cropTop = state.scroll / hh,
             cropBottom = Math.min(1, (state.scroll + available) / hh);
         cache.draw(p.file, x, top, ww, (cropBottom - cropTop) * hh, [0, cropTop, 1, cropBottom]);
     } else ui.text('Caricamento delle pagine…', w / 2, 300, 'body', palette.muted, { align: 'center' });

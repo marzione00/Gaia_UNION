@@ -1,9 +1,9 @@
 /** Camera-facing 3D hexagons in the colour of each discipline, progress arcs and conceptual routes. */
+import { mergeMeshes, tubePath } from '../education/geometry.js';
 import { transform } from '../renderer.js';
-import { tubePath, mergeMeshes } from '../education/geometry.js';
-import { contains, edgeIndicator, routeSystems } from './atlas-model.js';
 import { AREAS } from '../scene/systems.js';
 import { DISCIPLINE } from '../ui/toolkit.js';
+import { contains, edgeIndicator, routeSystems } from './atlas-model.js';
 const DIM = [0.36, 0.45, 0.48, 1];
 const norm = v => {
     const l = Math.hypot(...v) || 1;
@@ -178,19 +178,7 @@ export class AtlasScene {
         world,
         state,
         layout,
-        {
-            selected,
-            hover,
-            contrast,
-            path,
-            modules,
-            progress = [],
-            labels = true,
-            passages = [],
-            visited = null,
-            light = [],
-            time = 0
-        }
+        { selected, hover, path, modules, progress = [], passages = [], visited = null, light = [], time = 0 }
     ) {
         const R = this.R;
         this.drawn = 0;
@@ -251,7 +239,6 @@ export class AtlasScene {
                 filtered = state.sector >= 0 && state.sector !== sector,
                 onPath = (!path || selectedIds.has(point.index)) && !filtered;
             const tint = onPath || active ? DISCIPLINE[sector] : DIM,
-                emission = 0,
                 material = 16,
                 p = progress[point.index] || { done: 0, n: 1, active: false };
             // A system never visited is still a signal: outline only, fainter, until the student goes there.

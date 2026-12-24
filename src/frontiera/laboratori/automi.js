@@ -369,8 +369,8 @@ export function crea(
                 )
             )
         );
-        let l = [''],
-            buone = accetta(A, '') ? ['parola vuota'] : [];
+        let l = [''];
+        const buone = accetta(A, '') ? ['parola vuota'] : [];
         for (let k = 0; k < 4; k++) {
             l = l.flatMap(x => A.alfabeto.map(a => x + a));
             buone.push(...l.filter(x => accetta(A, x)));

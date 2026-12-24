@@ -7,14 +7,14 @@
  * with the numbers of the identity card (src/worlds/planet-physics.js) and a model in two levels of detail, built
  * in code with the mesh kit like the rare places (src/worlds/wonders.js). */
 import { Kit } from '../craft/kit.js';
+import { parola } from '../lingua.js';
+import { seededRandom } from '../scene/systems.js';
 import { BIOME } from './biomes/catalogue.js';
 import { EDGE, METRE } from './explorer.js';
 import { planetPhysics } from './planet-physics.js';
-import { seededRandom } from '../scene/systems.js';
 import { clearingOf } from './sites.js';
-import { surf, lump, wave, mix, tint } from './wonders/parts.js';
 import { word } from './wonders.js';
-import { parola } from '../lingua.js';
+import { lump, mix, surf, tint, wave } from './wonders/parts.js';
 
 /** Largest distance from a place to see that findList leaves on dry land (metres), spacing of the points it
  * measures (metres), most minor places of a planet, least distance between two of them and farthest spot tried
@@ -595,7 +595,7 @@ const FIND_MODELS = {
         });
         block(0, 0, S * 1.3);
     },
-    faro(k, { o, level, ground, block, made }) {
+    faro(k, { o, ground, block, made }) {
         const H = o.height,
             g0 = ground(0, 0),
             low = Math.min(ground(0.9, 0.9), ground(-0.9, 0.9), ground(0.9, -0.9), ground(-0.9, -0.9));

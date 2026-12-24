@@ -4,10 +4,10 @@
  * Ships point the bow towards +z with y up. A socket has a point, an outward normal, a height L, a half
  * width R and a half length S along the hull; ship modules are drawn in that frame, with their length
  * along the hull. Speed and hold of a class come from the role and change with the family. */
-import { Kit, TAU, hash, section, assemble, WHITE, RED, GREEN, AMBER } from './kit.js';
-import { mast, smallDish, tank, capsuleTank, hazardBand, coil, windowRing } from './parts.js';
-import { MODULES, HOT, ORE } from './modules.js';
-import { hull, canopy, nozzle, engines, wingPair, fins, styleDetail, sideWindows } from './ships.js';
+import { AMBER, assemble, GREEN, hash, Kit, RED, section, TAU, WHITE } from './kit.js';
+import { HOT, MODULES, ORE } from './modules.js';
+import { capsuleTank, coil, hazardBand, mast, smallDish, tank, windowRing } from './parts.js';
+import { canopy, engines, fins, hull, nozzle, styleDetail, wingPair } from './ships.js';
 
 const around = (n, f, offset = 0) => {
     for (let s = 0; s < n; s++) f(offset + (s / n) * TAU, s);
@@ -25,8 +25,7 @@ const BOXES = [
     [0.26, 0.32, 0.4, 1],
     [0.6, 0.52, 0.2, 1]
 ];
-const STRIPE = [1, 0.55, 0.15, 1],
-    ENGINE = [0.6, 0.8, 1, 1];
+const STRIPE = [1, 0.55, 0.15, 1];
 const LIVERIES = ['fascia', 'dorso', 'prua', 'scacchi'];
 
 /** Box elongated along z: centre c, half sizes h. */
@@ -219,7 +218,7 @@ function propulsore(k, d, L, R, S) {
     k.pop();
     nozzle(k, [0, L * 0.5, -S * 0.75], r * 0.9);
 }
-function antennaVeloce(k, d, L, R, S) {
+function antennaVeloce(k, d, L) {
     k.push([0, 0, 0]);
     mast(k, L * 1.6, 2, 1.6);
     k.pop();
@@ -283,7 +282,7 @@ function braccioLaser(k, d, L, R, S) {
     k.light(P[2], HOT, 0.12, 0);
 }
 // Science
-const reuse = key => (k, d, L, R, S) => MODULES[key].build(k, d, L, R);
+const reuse = key => (k, d, L, R) => MODULES[key].build(k, d, L, R);
 function capsulaStrumenti(k, d, L, R, S) {
     const r = Math.min(R, L * 0.5) * 0.7;
     pylon(k, 0.15, R, S);
@@ -383,7 +382,7 @@ function capsulaSalvataggio(k, d, L, R, S) {
     k.glass(0.5);
     k.sphere([0, 0.15 + r, S * 0.35 + r * 0.4], r * 0.5, 10, 6);
 }
-function segnalatore(k, d, L, R, S) {
+function segnalatore(k, d, L) {
     k.steel();
     k.cyl(0.05, 0.04, 0, L * 1.3, 8);
     for (let s = 1; s <= 3; s++) k.light([0, (L * 1.3 * s) / 3, 0], s % 2 ? RED : WHITE, 0.07, 2 + s * 0.3);
@@ -443,7 +442,7 @@ function bagagliaio(k, d, L, R, S) {
     k.trim();
     slab(k, [0, 0.08 + 2 * h + 0.01, 0], [R * 0.6, 0.02, S * 0.5]);
 }
-function sensore(k, d, L, R, S) {
+function sensore(k, d, L, R) {
     k.push([0, L * 0.4, 0], [0.5, 0, 0]);
     smallDish(k, Math.min(R, L) * 0.6, 0.12);
     k.pop();
@@ -977,7 +976,7 @@ function ala({ d, st, liv, sh }) {
         ]
     };
 }
-function sfere({ d, st, liv, sh }) {
+function sfere({ d, st, sh }) {
     const k = new Kit(st),
         n = d.count('sfere', 3, 4),
         r = d.range(0.65, 0.85) * sh[1],

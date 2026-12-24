@@ -6,7 +6,7 @@ export const TAU = Math.PI * 2;
 export const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 export const mix = (a, b, t) => a + (b - a) * t;
 export const smooth = (a, b, x) => {
-    let t = clamp((x - a) / (b - a), 0, 1);
+    const t = clamp((x - a) / (b - a), 0, 1);
     return t * t * (3 - 2 * t);
 };
 export function color(hex, a = 1) {
@@ -25,7 +25,7 @@ export const mul = (a, b) => {
     return o;
 };
 export function perspective(fov, ar, near, far) {
-    let f = 1 / Math.tan(fov / 2),
+    const f = 1 / Math.tan(fov / 2),
         o = new Float32Array(16);
     o[0] = f / ar;
     o[5] = f;
@@ -35,13 +35,13 @@ export function perspective(fov, ar, near, far) {
     return o;
 }
 const norm = v => {
-    let l = Math.hypot(...v) || 1;
+    const l = Math.hypot(...v) || 1;
     return v.map(x => x / l);
 };
 const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
 const dot = (a, b) => a.reduce((s, x, i) => s + x * b[i], 0);
 export function lookAt(eye, center, up = [0, 1, 0]) {
-    let z = norm(eye.map((x, i) => x - center[i])),
+    const z = norm(eye.map((x, i) => x - center[i])),
         x = norm(cross(up, z)),
         y = cross(z, x);
     return new Float32Array([
@@ -64,7 +64,7 @@ export function lookAt(eye, center, up = [0, 1, 0]) {
     ]);
 }
 export function transform(x = 0, y = 0, z = 0, s = 1, ry = 0, rx = 0) {
-    let a = Math.cos(ry),
+    const a = Math.cos(ry),
         b = Math.sin(ry),
         c = Math.cos(rx),
         d = Math.sin(rx);
@@ -88,10 +88,10 @@ export function transform(x = 0, y = 0, z = 0, s = 1, ry = 0, rx = 0) {
     ]);
 }
 export function project(point, vp, w, h) {
-    let x = point[0],
+    const x = point[0],
         y = point[1],
         z = point[2];
-    let q = [
+    const q = [
         vp[0] * x + vp[4] * y + vp[8] * z + vp[12],
         vp[1] * x + vp[5] * y + vp[9] * z + vp[13],
         vp[2] * x + vp[6] * y + vp[10] * z + vp[14],
@@ -100,14 +100,14 @@ export function project(point, vp, w, h) {
     return [((q[0] / q[3] + 1) * w) / 2, ((1 - q[1] / q[3]) * h) / 2, q[3]];
 }
 function shader(gl, kind, src) {
-    let s = gl.createShader(kind);
+    const s = gl.createShader(kind);
     gl.shaderSource(s, src);
     gl.compileShader(s);
     if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw Error('Shader: ' + gl.getShaderInfoLog(s));
     return s;
 }
 function program(gl, vs, fs) {
-    let p = gl.createProgram(),
+    const p = gl.createProgram(),
         v = shader(gl, gl.VERTEX_SHADER, vs),
         f = shader(gl, gl.FRAGMENT_SHADER, fs);
     gl.attachShader(p, v);
@@ -123,35 +123,34 @@ export function mesh(verts, ind) {
 }
 const emit = (v, x, y, z, nx, ny, nz, u, vv, c) => v.push(x, y, z, nx, ny, nz, u, vv, ...c);
 export function sphereMesh(U = 32, V = 20) {
-    let v = [],
+    const v = [],
         ix = [];
     for (let j = 0; j <= V; j++) {
-        let theta = (j * Math.PI) / V;
+        const theta = (j * Math.PI) / V;
         for (let i = 0; i <= U; i++) {
-            let phi = (i * TAU) / U,
+            const phi = (i * TAU) / U,
                 p = [Math.cos(phi) * Math.sin(theta), Math.cos(theta), Math.sin(phi) * Math.sin(theta)];
             emit(v, ...p, ...p, 1 - i / U, j / V, [1, 1, 1, 1]);
         }
     }
     for (let j = 0; j < V; j++)
         for (let i = 0; i < U; i++) {
-            let a = j * (U + 1) + i,
+            const a = j * (U + 1) + i,
                 b = a + U + 1;
             ix.push(a, b, a + 1, b, b + 1, a + 1);
         }
     return mesh(v, ix);
 }
 export function prismHexWorld(cols = 35, rows = 25, seed = 37) {
-    let v = [],
+    const v = [],
         ix = [],
-        N = 0,
         topHeight = new Map();
     const rand = (x, y) => {
-        let t = Math.sin((x + seed) * 12.9898 + (y - seed) * 78.233) * 43758.5453;
+        const t = Math.sin((x + seed) * 12.9898 + (y - seed) * 78.233) * 43758.5453;
         return t - Math.floor(t);
     };
     const height = (x, y) => {
-        let p =
+        const p =
             Math.sin(x * 0.32) * Math.cos(y * 0.23) +
             0.55 * Math.sin(x * 0.9 + y * 0.34) +
             0.37 * Math.cos(y * 0.55 - x * 0.3);
@@ -162,35 +161,34 @@ export function prismHexWorld(cols = 35, rows = 25, seed = 37) {
         R = 0.62;
     for (let z = 0; z < rows; z++)
         for (let x = 0; x < cols; x++) {
-            let cx = (x - cols / 2 + (z % 2) * 0.5) * dx,
+            const cx = (x - cols / 2 + (z % 2) * 0.5) * dx,
                 cz = (z - rows / 2) * dz,
                 h = height(x, z),
                 wet = h < -0.03,
                 peak = h > 0.42;
-            let veg = rand(x, z),
+            const veg = rand(x, z),
                 water = [0.065, 0.29, 0.4, 1],
                 shallow = [0.14, 0.39, 0.48, 1],
                 land = [0.19 + 0.12 * veg, 0.41 + 0.21 * veg, 0.32 + 0.07 * veg, 1],
                 sand = [0.62, 0.53, 0.38, 1],
                 rock = [0.49, 0.48, 0.46, 1],
                 c = wet ? (h < -0.35 ? water : shallow) : peak ? rock : h < 0.08 ? sand : land;
-            let corners = [];
+            const corners = [];
             for (let a = 0; a < 6; a++) {
-                let t = ((a * 60 + 30) * Math.PI) / 180;
+                const t = ((a * 60 + 30) * Math.PI) / 180;
                 corners.push([cx + R * Math.cos(t), h, cz + R * Math.sin(t)]);
             }
-            let center = v.length / 12;
+            const center = v.length / 12;
             emit(v, cx, h, cz, 0, 1, 0, 0, 0, c);
             for (let a = 0; a < 6; a++) emit(v, ...corners[a], 0, 1, 0, 0, 0, c);
             for (let a = 0; a < 6; a++) ix.push(center, center + 1 + a, center + 1 + ((a + 1) % 6));
             // Walls are genuine vertical faces; edges give the world real thickness.
             for (let a = 0; a < 6; a++) {
-                let p = corners[a],
-                    q = corners[(a + 1) % 6],
-                    mid = (h - 0.5) / 2;
-                let nor = norm([p[2] - q[2], 0, q[0] - p[0]]);
-                let cc = [c[0] * 0.45, c[1] * 0.5, c[2] * 0.52, 1];
-                let start = v.length / 12;
+                const p = corners[a],
+                    q = corners[(a + 1) % 6];
+                const nor = norm([p[2] - q[2], 0, q[0] - p[0]]);
+                const cc = [c[0] * 0.45, c[1] * 0.5, c[2] * 0.52, 1];
+                const start = v.length / 12;
                 emit(v, p[0], h, p[2], ...nor, 0, 0, cc);
                 emit(v, q[0], h, q[2], ...nor, 0, 0, cc);
                 emit(v, p[0], h - 0.46, p[2], ...nor, 0, 0, cc);
@@ -202,13 +200,13 @@ export function prismHexWorld(cols = 35, rows = 25, seed = 37) {
     return { geometry: mesh(v, ix), height: topHeight };
 }
 export function coneMesh(n = 7) {
-    let v = [],
+    const v = [],
         ix = [];
     const c = [0.21, 0.46, 0.34, 1];
     for (let i = 0; i < n; i++) {
-        let a = (i * TAU) / n,
+        const a = (i * TAU) / n,
             b = ((i + 1) * TAU) / n;
-        let p = [Math.cos(a), 0, Math.sin(a)],
+        const p = [Math.cos(a), 0, Math.sin(a)],
             q = [Math.cos(b), 0, Math.sin(b)],
             normal = norm([p[0] + q[0], 0.8, p[2] + q[2]]),
             o = v.length / 12;
@@ -220,17 +218,16 @@ export function coneMesh(n = 7) {
     return mesh(v, ix);
 }
 export function daisyDiskMesh(petals = 7) {
-    let v = [],
+    const v = [],
         ix = [],
         center = [0, 0.06, 0],
         r = 0.48;
     for (let i = 0; i < petals; i++) {
-        let a = (TAU * i) / petals;
-        let off = v.length / 12,
-            p = [Math.cos(a) * 0.32, 0.065, Math.sin(a) * 0.32],
+        const a = (TAU * i) / petals;
+        const off = v.length / 12,
             q = [Math.cos(a + 0.2) * r, 0.06, Math.sin(a + 0.2) * r],
             t = [Math.cos(a - 0.2) * r, 0.06, Math.sin(a - 0.2) * r];
-        let c = [1, 1, 1, 1];
+        const c = [1, 1, 1, 1];
         emit(v, ...center, 0, 1, 0, 0, 0, c);
         emit(v, ...q, 0, 1, 0, 0, 0, c);
         emit(v, ...t, 0, 1, 0, 0, 0, c);
@@ -267,7 +264,7 @@ export class GPU {
             powerPreference: 'high-performance'
         });
         if (!this.gl) throw new Error('WebGL 2 non disponibile: non è disponibile un renderer alternativo.');
-        let gl = this.gl;
+        const gl = this.gl;
         this.versions = {
             gl: gl.getParameter(gl.VERSION),
             glsl: gl.getParameter(gl.SHADING_LANGUAGE_VERSION),
@@ -305,7 +302,7 @@ export class GPU {
         this.h = 900;
     }
     _make1px() {
-        let gl = this.gl;
+        const gl = this.gl;
         this.blank = gl.createTexture();
         gl.bindTexture(gl.TEXTURE_2D, this.blank);
         gl.texImage2D(
@@ -323,7 +320,7 @@ export class GPU {
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
     }
     uploadTexture(img) {
-        let gl = this.gl,
+        const gl = this.gl,
             t = gl.createTexture();
         gl.bindTexture(gl.TEXTURE_2D, t);
         gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
@@ -360,7 +357,7 @@ export class GPU {
         return t;
     }
     setFontAtlas(img, metrics) {
-        let gl = this.gl;
+        const gl = this.gl;
         this.metrics = metrics;
         this.atlas = gl.createTexture();
         gl.bindTexture(gl.TEXTURE_2D, this.atlas);
@@ -382,16 +379,16 @@ export class GPU {
         }
     }
     makeMesh(id, data) {
-        let gl = this.gl,
+        const gl = this.gl,
             vao = gl.createVertexArray();
         gl.bindVertexArray(vao);
-        let b = gl.createBuffer();
+        const b = gl.createBuffer();
         gl.bindBuffer(gl.ARRAY_BUFFER, b);
         gl.bufferData(gl.ARRAY_BUFFER, data.v, gl.STATIC_DRAW);
-        let ib = gl.createBuffer();
+        const ib = gl.createBuffer();
         gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib);
         gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, data.i, gl.STATIC_DRAW);
-        for (let [i, size, offset] of [
+        for (const [i, size, offset] of [
             [0, 3, 0],
             [1, 3, 12],
             [2, 2, 24],
@@ -418,7 +415,7 @@ export class GPU {
         const vao = gl.createVertexArray();
         gl.bindVertexArray(vao);
         gl.bindBuffer(gl.ARRAY_BUFFER, m.vertexBuffer);
-        for (let [i, size, offset] of [
+        for (const [i, size, offset] of [
             [0, 3, 0],
             [1, 3, 12],
             [2, 2, 24],
@@ -467,13 +464,13 @@ export class GPU {
         this.instanceSets.delete(key);
     }
     makeStars(data, background = false) {
-        let gl = this.gl;
+        const gl = this.gl;
         if (background && !this.backgroundVao) this.backgroundVao = gl.createVertexArray();
         gl.bindVertexArray(background ? this.backgroundVao : this.starVao);
-        let b = gl.createBuffer();
+        const b = gl.createBuffer();
         gl.bindBuffer(gl.ARRAY_BUFFER, b);
         gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
-        for (let [i, n, off] of [
+        for (const [i, n, off] of [
             [0, 3, 0],
             [1, 3, 12],
             [2, 1, 24]
@@ -492,10 +489,10 @@ export class GPU {
     resize() {
         // The interface is drawn at the full screen density (up to 3x) so text stays sharp; the 3D scene keeps
         // its previous resolution through sceneScale in createTargets.
-        let w = this.canvas.clientWidth,
+        const w = this.canvas.clientWidth,
             h = this.canvas.clientHeight,
             dpr = Math.min(window.devicePixelRatio || 1, 3);
-        let W = Math.round(w * dpr),
+        const W = Math.round(w * dpr),
             H = Math.round(h * dpr);
         if (this.canvas.width !== W || this.canvas.height !== H) {
             this.canvas.width = W;
@@ -1004,26 +1001,26 @@ export class GPU {
     // GPU-rendered rounded panels, borders, data glyphs and all text.
     quad(x, y, w, h, rgba, mode = 0, uv = [0, 0, 1, 1]) {
         const d = this.uiData;
-        let [p, q, r, s] = uv;
-        let v = [
+        const [p, q, r, s] = uv;
+        const v = [
             [x, y, p, q],
             [x + w, y, r, q],
             [x + w, y + h, r, s],
             [x, y + h, p, s]
         ];
-        for (let k of [0, 1, 2, 0, 2, 3]) d.push(v[k][0], v[k][1], v[k][2], v[k][3], ...rgba, mode);
+        for (const k of [0, 1, 2, 0, 2, 3]) d.push(v[k][0], v[k][1], v[k][2], v[k][3], ...rgba, mode);
     }
     poly(points, c) {
         if (points.length < 3) return;
         const [x, y] = points[0];
         for (let i = 1; i < points.length - 1; i++) {
-            for (let p of [[x, y], points[i], points[i + 1]]) this.uiData.push(p[0], p[1], 0, 0, ...c, 0);
+            for (const p of [[x, y], points[i], points[i + 1]]) this.uiData.push(p[0], p[1], 0, 0, ...c, 0);
         }
     }
     polyline(points, c, w = 1, glow = 0) {
         if (glow > 0) this.polyline(points, [c[0], c[1], c[2], c[3] * 0.13], w + glow, 0);
         for (let i = 0; i < points.length - 1; i++) {
-            let [a, b] = [points[i], points[i + 1]],
+            const [a, b] = [points[i], points[i + 1]],
                 dx = b[0] - a[0],
                 dy = b[1] - a[1],
                 l = Math.hypot(dx, dy) || 1,
@@ -1057,25 +1054,25 @@ export class GPU {
     roundPoints(x, y, w, h, r) {
         r = Math.min(r, w / 2, h / 2);
         const a = [];
-        for (let [xx, yy, offset] of [
+        for (const [xx, yy, offset] of [
             [x + w - r, y + r, -Math.PI / 2],
             [x + w - r, y + h - r, 0],
             [x + r, y + h - r, Math.PI / 2],
             [x + r, y + r, Math.PI]
         ])
             for (let k = 0; k <= 5; k++) {
-                let t = offset + ((k / 5) * Math.PI) / 2;
+                const t = offset + ((k / 5) * Math.PI) / 2;
                 a.push([xx + Math.cos(t) * r, yy + Math.sin(t) * r]);
             }
         return a;
     }
     roundRect(x, y, w, h, r, fill, stroke = null, glow = 0) {
-        let p = this.roundPoints(x, y, w, h, r);
+        const p = this.roundPoints(x, y, w, h, r);
         this.poly([[x + w / 2, y + h / 2], ...p, p[0]], fill);
         if (stroke) this.polyline([...p, p[0]], stroke, 1.05, glow);
     }
     hexagon(cx, cy, r, fill, stroke = null) {
-        let p = Array.from({ length: 6 }, (_, i) => [
+        const p = Array.from({ length: 6 }, (_, i) => [
             cx + Math.cos((Math.PI / 3) * i + Math.PI / 6) * r,
             cy + Math.sin((Math.PI / 3) * i + Math.PI / 6) * r
         ]);
@@ -1089,28 +1086,28 @@ export class GPU {
         const m = this.metrics?.styles[style];
         if (!m) return s.length * 10;
         let w = 0;
-        for (let c of String(s)) {
-            let g = m.glyphs[c] || m.glyphs[GLYPH_ALIAS[c]] || m.glyphs['?'];
+        for (const c of String(s)) {
+            const g = m.glyphs[c] || m.glyphs[GLYPH_ALIAS[c]] || m.glyphs['?'];
             w += (g?.advance || 7) + tracking;
         }
         return w;
     }
     text(s, x, y, style = 'body', c = color('#f0f6f5'), opts = {}) {
-        let m = this.metrics?.styles[style];
+        const m = this.metrics?.styles[style];
         if (!m) return;
         const str = String(s),
             tracking = opts.track || 0;
-        let ww = this.textWidth(str, style, tracking);
+        const ww = this.textWidth(str, style, tracking);
         if (opts.align === 'right') x -= ww;
         else if (opts.align === 'center') x -= ww / 2;
         const atlasW = this.metrics.width,
             atlasH = this.metrics.height;
         const base = y + m.size * 0.86;
-        for (let chr of str) {
-            let g = m.glyphs[chr] || m.glyphs[GLYPH_ALIAS[chr]] || m.glyphs['?'];
+        for (const chr of str) {
+            const g = m.glyphs[chr] || m.glyphs[GLYPH_ALIAS[chr]] || m.glyphs['?'];
             if (!g) continue;
             if (chr !== ' ' && g.w > 1) {
-                let yy = base + g.by,
+                const yy = base + g.by,
                     tw = g.tw ?? g.w,
                     th = g.th ?? g.h;
                 this.quad(x + g.bx, yy, g.w, g.h, c, 1, [
@@ -1124,8 +1121,8 @@ export class GPU {
         }
     }
     multiline(s, x, y, maxW, style = 'body', c = color('#d2dfdf'), lh = 26, maxLines = 99) {
-        let words = String(s).split(/\s+/),
-            line = '',
+        const words = String(s).split(/\s+/);
+        let line = '',
             n = 0;
         // The last line allowed ends with an ellipsis when words are left out (1.104.3), so a cut text says so.
         const put = (t, more) => {
@@ -1137,8 +1134,8 @@ export class GPU {
             this.text(t, x, y + n * lh, style, c);
             n++;
         };
-        for (let w of words) {
-            let cand = line ? line + ' ' + w : w;
+        for (const w of words) {
+            const cand = line ? line + ' ' + w : w;
             if (this.textWidth(cand, style) > maxW && line) {
                 put(line, n === maxLines - 1);
                 line = w;
@@ -1163,7 +1160,7 @@ export class GPU {
         return line ? Math.min(maxLines, n + 1) : n;
     }
     lineGraph(points, x, y, w, h, c, width = 1.8) {
-        let pts = points.map(([px, py]) => [x + px * w, y + (1 - py) * h]);
+        const pts = points.map(([px, py]) => [x + px * w, y + (1 - py) * h]);
         this.polyline(pts, c, width, 4);
     }
     /** The image of the scene of the last frame kept aside (1.98.0), for a passage between two scenes without a cut:
@@ -1219,7 +1216,7 @@ export class GPU {
     }
     drawUI(texture = this.atlas) {
         this.resolveScene();
-        let g = this.gl;
+        const g = this.gl;
         if (!this.atlas) return;
         g.disable(g.DEPTH_TEST);
         g.enable(g.BLEND);
@@ -1228,7 +1225,7 @@ export class GPU {
         g.bindVertexArray(this.uiVao);
         g.bindBuffer(g.ARRAY_BUFFER, this.uiBuffer);
         g.bufferData(g.ARRAY_BUFFER, new Float32Array(this.uiData), g.DYNAMIC_DRAW);
-        for (let [i, n, off] of [
+        for (const [i, n, off] of [
             [0, 2, 0],
             [1, 2, 8],
             [2, 4, 16],

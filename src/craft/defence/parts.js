@@ -17,7 +17,6 @@ const shade = (c, k) => [c[0] * k, c[1] * k, c[2] * k, c[3] ?? 1];
  * centre]. */
 export function armour(k, L, prof, n = 8) {
     const st = k.style,
-        top = Math.round(n / 2),
         sec = prof.map(([t, w, h, cy = 0]) => section(L / 2 - t * L, Math.max(0.05, w), Math.max(0.05, h), cy, n, 1.9));
     const paint = (m, s, q) => {
         if (q === 0 || q === n - 1) return st.dark;
@@ -169,27 +168,6 @@ export function plate(k, stations, tone = 'hull', x = 0, c = 0.3) {
     k.pop();
 }
 
-/** Dark recessed strip along both sides of a hull at height y, from z0 to z1, set in by `inset`. */
-function recess(k, W, H, y, z0, z1) {
-    for (const sx of [1, -1])
-        plate(
-            k,
-            [
-                [z0, 0.06, H, y],
-                [z1, 0.06, H, y]
-            ],
-            'dark',
-            sx * W,
-            0.2
-        );
-}
-
-/** Field of greebles on a deck: a low box covered with small blocks. */
-function greebles(k, c, h, n = 2) {
-    k.steel();
-    k.box(c, h, 0.4, n);
-}
-
 /** Band in the fleet colour wrapped across the top of a plate at z: a thin raised plate. */
 export const band = (k, z, len, w, y, x = 0) =>
     plate(
@@ -221,27 +199,6 @@ export function engineBank(k, z, w, h, cols, rows, y = 0, x = 0) {
             k.box([cx, cy, -0.19], [cw * 0.34, rh * 0.3, 0.01]);
         }
     for (let i = 0; i < cols; i++) k.flame([-w + cw * (i + 0.5), 0, -0.5], glowOf(k), Math.min(cw * 1.1, h * 1.4));
-    k.pop();
-}
-
-/** Thin fin at p, length len and height h, swept back, canted by `cant` around the bow axis. */
-function vane(k, p, len, h, cant = 0, sweep = 0.35) {
-    k.push(p, [0, 0, cant]);
-    k.hull();
-    k.push([0, 0, 0], [0, 0, Math.PI / 2]);
-    k.extrude(
-        [
-            [0, len * 0.5],
-            [h, len * (0.5 - sweep)],
-            [h, -len * (0.5 - sweep * 0.3)],
-            [0, -len * 0.5]
-        ],
-        -0.035,
-        0.035
-    );
-    k.pop();
-    k.trim();
-    k.box([0, h * 0.93, -len * (0.15 + sweep * 0.2)], [0.045, h * 0.07, len * 0.2]);
     k.pop();
 }
 

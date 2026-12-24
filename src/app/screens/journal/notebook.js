@@ -44,6 +44,61 @@ function notebookStats() {
     };
 }
 
+/** The register of the docks: stations, then the polar ports (1.102.0) with the unit of their planet. */
+function drawDocks(head, note, grid) {
+    // The register of the docks (1.101.0): the stations where the Airone has docked, with their system.
+    // The polar ports (1.102.0) follow, with the unit of their planet.
+    const docks = [
+        ...store.data.attracchi
+            .map(id => CRAFT_BY_ID.get(id))
+            .filter(Boolean)
+            .map(e => ({ name: e.name, sub: AREAS[e.system]?.name || '' })),
+        ...store.data.porti.map(i => ({
+            name: portName(i),
+            sub: `Unità ${i + 1}, ${catalogue.modules.find(u => u.planetIndex === i)?.title || ''}`
+        }))
+    ];
+    head(`Registro degli attracchi · ${docks.length} ${docks.length === 1 ? 'attracco' : 'attracchi'}`);
+    if (!docks.length) note('Le stazioni e i porti dove il Viator attracca, dalla vista di un sistema, entrano qui.');
+    else
+        grid(docks, 236, 62, (e, cx, y) => {
+            renderer.roundRect(cx, y + 4, 224, 50, 10, color(theme.raised, 0.7), color(theme.line, 1));
+            ui.text(fit(e.name, 200, 'mini'), cx + 12, y + 11, 'mini', palette.pale);
+            ui.text(fit(e.sub, 200, 'micro'), cx + 12, y + 32, 'micro', palette.muted);
+        });
+}
+
+/** The living things met, drawn as on the plates of a naturalist. */
+function drawPlates({ species, endemics, head, note, grid, genomes }) {
+    const plates = [];
+    for (const [k, rec] of Object.entries(store.data.explore)) {
+        const i = Number(k);
+        for (const sp of [...(species[i] || []), ...(endemics[i] || [])])
+            if (rec.s?.includes(sp.id)) plates.push({ sp, i });
+    }
+    head(`Tavole naturalistiche · ${plates.length} specie`);
+    if (!plates.length)
+        note('Le specie registrate con lo scanner durante l’esplorazione diventano qui tavole da naturalista.');
+    else
+        grid(plates, 236, 86, ({ sp, i }, cx, y) => {
+            renderer.roundRect(cx, y + 4, 224, 74, 10, color(theme.raised, 0.7), color(theme.line, 1));
+            lifeGlyph(sp.kind, cx + 34, y + 40, [...sp.color.map(v => Math.min(1, v * 1.35)), 1]);
+            ui.text(fit(sp.name, 150, 'mini'), cx + 66, y + 14, 'mini', palette.pale);
+            ui.text(fit(sp.label, 150, 'micro'), cx + 66, y + 36, 'micro', palette.muted);
+            ui.text(
+                fit(
+                    `pianeta ${i + 1} · ${genomes[i] ? catalogue.modules.find(u => u.planetIndex === i)?.title || '' : ''}`,
+                    150,
+                    'micro'
+                ),
+                cx + 66,
+                y + 54,
+                'micro',
+                palette.dim
+            );
+        });
+}
+
 /** The tab TACCUINO of the diary (1.94.0): milestones, passport of the planets and plates of the species. */
 export function notebookUI(x, by, ww, hh) {
     const P = planetsState(),
@@ -78,53 +133,8 @@ export function notebookUI(x, by, ww, hh) {
             stamp(cx + 28, y + 30, 24, String(s.index + 1), sectorColors[m?.sector ?? 0], s.light >= 0.5, s.light);
             ui.text(fit(m?.title || '', 60, 'micro'), cx + 28, y + 60, 'micro', palette.muted, { align: 'center' });
         });
-    // The register of the docks (1.101.0): the stations where the Airone has docked, with their system.
-    // The polar ports (1.102.0) follow, with the unit of their planet.
-    const docks = [
-        ...store.data.attracchi
-            .map(id => CRAFT_BY_ID.get(id))
-            .filter(Boolean)
-            .map(e => ({ name: e.name, sub: AREAS[e.system]?.name || '' })),
-        ...store.data.porti.map(i => ({
-            name: portName(i),
-            sub: `Unità ${i + 1}, ${catalogue.modules.find(u => u.planetIndex === i)?.title || ''}`
-        }))
-    ];
-    head(`Registro degli attracchi · ${docks.length} ${docks.length === 1 ? 'attracco' : 'attracchi'}`);
-    if (!docks.length) note('Le stazioni e i porti dove il Viator attracca, dalla vista di un sistema, entrano qui.');
-    else
-        grid(docks, 236, 62, (e, cx, y) => {
-            renderer.roundRect(cx, y + 4, 224, 50, 10, color(theme.raised, 0.7), color(theme.line, 1));
-            ui.text(fit(e.name, 200, 'mini'), cx + 12, y + 11, 'mini', palette.pale);
-            ui.text(fit(e.sub, 200, 'micro'), cx + 12, y + 32, 'micro', palette.muted);
-        });
-    const plates = [];
-    for (const [k, rec] of Object.entries(store.data.explore)) {
-        const i = Number(k);
-        for (const sp of [...(species[i] || []), ...(endemics[i] || [])])
-            if (rec.s?.includes(sp.id)) plates.push({ sp, i });
-    }
-    head(`Tavole naturalistiche · ${plates.length} specie`);
-    if (!plates.length)
-        note('Le specie registrate con lo scanner durante l’esplorazione diventano qui tavole da naturalista.');
-    else
-        grid(plates, 236, 86, ({ sp, i }, cx, y) => {
-            renderer.roundRect(cx, y + 4, 224, 74, 10, color(theme.raised, 0.7), color(theme.line, 1));
-            lifeGlyph(sp.kind, cx + 34, y + 40, [...sp.color.map(v => Math.min(1, v * 1.35)), 1]);
-            ui.text(fit(sp.name, 150, 'mini'), cx + 66, y + 14, 'mini', palette.pale);
-            ui.text(fit(sp.label, 150, 'micro'), cx + 66, y + 36, 'micro', palette.muted);
-            ui.text(
-                fit(
-                    `pianeta ${i + 1} · ${genomes[i] ? catalogue.modules.find(u => u.planetIndex === i)?.title || '' : ''}`,
-                    150,
-                    'micro'
-                ),
-                cx + 66,
-                y + 54,
-                'micro',
-                palette.dim
-            );
-        });
+    drawDocks(head, note, grid);
+    drawPlates({ species, endemics, head, note, grid, genomes });
     // The results of the console of the simulations (2.1.0), most recent first, with the seed that repeats the prova.
     const prove = [...store.data.simulazioni].reverse();
     // 2.7.0: la padronanza dei concetti, misurata sugli ultimi esiti di ciascuno.

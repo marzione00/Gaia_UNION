@@ -146,7 +146,7 @@ export function portBody(P, name) {
 }
 
 const smooth = u => (u <= 0 ? 0 : u >= 1 ? 1 : u * u * (3 - 2 * u));
-const mixv = (a, b, u) => a.map((v, i) => v + (b[i] - v) * u);
+
 const unit = v => {
     const l = Math.hypot(...v) || 1;
     return v.map(x => x / l);

@@ -1,8 +1,8 @@
 /** Laboratorio «Due variabili insieme» (3.6.0): una tabella di probabilità con i suoi margini, che si condiziona toccando
  * una riga o una colonna, e una nuvola di punti in cui la correlazione si regola con un cursore. */
-import { congiunta, generatore } from '../probabilita.js';
 import { numero, numeroTeX } from '../calcolo.js';
-import { el, sv, formula, pulsante, casella, numerico, cornice } from './comune.js';
+import { congiunta, generatore } from '../probabilita.js';
+import { casella, cornice, el, formula, pulsante, sv } from './comune.js';
 
 const n4 = x => numero(x, 4);
 export function crea(radice, conf = {}) {

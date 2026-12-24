@@ -4,7 +4,7 @@
 export const RAGGIO = 40;
 export const FORME = Object.freeze(['anello', 'spirale-barrata', 'ellittica', 'anello-polare', 'nucleo-attivo']);
 const DUE_PI = Math.PI * 2,
-    { sin, cos, sqrt, abs, log, exp, min, max, pow } = Math;
+    { sin, cos, sqrt, abs, log, min, max, pow } = Math;
 
 /** Numeri casuali con seme, uguali su ogni macchina. */
 export function sorte(seme) {

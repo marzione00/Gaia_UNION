@@ -52,7 +52,7 @@ export const crystalModels = {
             block(cx, cz, 2.6);
         }
     },
-    stromatoliti(k, { s, o, r, level, ground }) {
+    stromatoliti(k, { o, r, level, ground }) {
         const q = o.seed % 23,
             light = [0.74, 0.7, 0.6, 1],
             dark = [0.5, 0.45, 0.37, 1],

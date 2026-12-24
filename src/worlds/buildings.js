@@ -212,7 +212,7 @@ export function buildingMesh(s, level = 0) {
             for (let i = 0; i <= R; i++) {
                 const x = (i / R - 0.5) * (s.len + 0.6);
                 rows.push(
-                    Array.from({ length: low ? 7 : 13 }, (_, j, arr) => {
+                    Array.from({ length: low ? 7 : 13 }, (_, j) => {
                         const a = (j / ((low ? 7 : 13) - 1)) * Math.PI,
                             rr = s.w * 0.66 * (low ? 1 : 1 + 0.03 * Math.sin(a * 12));
                         return [x, s.wall - 0.1 + Math.sin(a) * s.w * 0.62, Math.cos(a) * rr];
@@ -347,7 +347,7 @@ export function buildingMesh(s, level = 0) {
                     ])
                 );
             }
-            const segColor = (i, j) => {
+            const segColor = i => {
                 const part = Math.min(s.parts - 1, Math.floor((i / R) * s.parts));
                 return part % 2 ? c.accent : c.roof;
             };

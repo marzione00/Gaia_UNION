@@ -1,7 +1,7 @@
 /** Laboratorio «Eliminazione di Gauss» (3.5.0): una matrice, tre mosse sulle righe e, con due incognite, le rette che le
  * righe rappresentano. Le frazioni restano esatte; «Prossima mossa» segue l'algoritmo di calcolo.js. */
-import { elimina, frazione, fr, daNumero, operazioneTeX } from '../calcolo.js';
-import { el, sv, formula, pulsante, scelta, cornice } from './comune.js';
+import { daNumero, elimina, fr, frazione, operazioneTeX } from '../calcolo.js';
+import { cornice, el, formula, pulsante, scelta, sv } from './comune.js';
 
 const zero = x => !x.p,
     TINTE = ['v', 'av', 'terza', 'quarta'],
@@ -148,7 +148,7 @@ export function crea(
         applica({ op: tipo, i, j, k: f });
     }
     const prossima = () => elimina(M, { colonne: inizio[0].length - (termini ? 1 : 0) }).passi[0];
-    function disegna(E) {
+    function disegna() {
         if (!piano) return;
         const R = 6,
             P = ([x, y]) => [160 + (x * 150) / R, 160 - (y * 150) / R],

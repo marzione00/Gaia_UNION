@@ -9,7 +9,7 @@ export default [
     {
         languageOptions: { ecmaVersion: 'latest', sourceType: 'module' },
         rules: {
-            'no-unused-vars': ['error', { args: 'after-used', caughtErrors: 'none', argsIgnorePattern: '^_' }],
+            'no-unused-vars': ['error', { args: 'after-used', caughtErrors: 'none', argsIgnorePattern: '^_', varsIgnorePattern: '^_' }],
             'no-empty': ['error', { allowEmptyCatch: true }],
             'prefer-const': ['error', { destructuring: 'all' }],
             'no-var': 'error',

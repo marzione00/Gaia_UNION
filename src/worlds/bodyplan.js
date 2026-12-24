@@ -43,11 +43,7 @@ export function bodyMesh(p, level = 0) {
         A = p.accent,
         low = level > 0,
         ring = (n, k, off = 0) => (k * TAU) / n + off;
-    const lerp = V3.lerp,
-        below =
-            (k, c0 = WHITE, c1 = D) =>
-            i =>
-                i < k ? c0 : c1;
+    const lerp = V3.lerp;
     // A body: control points of the spine, half heights and half widths at each of them.
     const body = (ctrl, ry, rz, sides, color = WHITE, per = 3) => {
         const pts = curve(ctrl, S.n(per, 2)),

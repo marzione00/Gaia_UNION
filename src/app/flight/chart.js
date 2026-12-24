@@ -136,8 +136,8 @@ export function chartUI(mobile) {
     if (G) {
         const [x, y] = toS(G.at),
             [ax, ay] = toS(G.ahead);
-        let dx = ax - x,
-            dy = ay - y;
+        let dx = ax - x;
+        const dy = ay - y;
         if (Math.abs(dx) > cw / 2) dx -= Math.sign(dx) * cw;
         const l = Math.hypot(dx, dy) || 1,
             fx = dx / l,

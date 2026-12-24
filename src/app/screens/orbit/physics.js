@@ -112,8 +112,8 @@ export function physicsPanel(m, mobile) {
         aria: 'Apri la nave: strumenti a bordo e da ottenere'
     });
     columns.forEach((col, k) => {
-        let x = px + 18 + k * (colW + 24),
-            y = py + 48;
+        const x = px + 18 + k * (colW + 24);
+        let y = py + 48;
         for (const [heading, rows] of col) {
             ui.text(heading, x, y, 'mini', palette.amber);
             y += 26;

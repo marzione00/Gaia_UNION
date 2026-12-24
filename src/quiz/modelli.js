@@ -146,7 +146,7 @@ export function checkTemplate(t, concepts = null) {
         try {
             controllaFigura(t.figura);
         } catch (e) {
-            throw Error(w + e.message);
+            throw Error(w + e.message, { cause: e });
         }
     // A template offers either computed values («format» with four distractors) or written alternatives («choices»).
     if (t.choices) {

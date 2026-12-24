@@ -36,7 +36,7 @@ function writeButtons(accessibleButtons, signature) {
     content.id = 'semantic-text';
     semantic.append(content);
     for (const b of accessibleButtons) {
-        let el = document.createElement(b.slider ? 'input' : 'button');
+        const el = document.createElement(b.slider ? 'input' : 'button');
         el.dataset.id = b.id;
         if (b.slider) {
             el.type = 'range';

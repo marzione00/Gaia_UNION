@@ -82,7 +82,7 @@ export function goBack() {
                 });
         } else {
             if (e.extra?.unit && education && e.scene === 'mission') education.select(e.extra.unit);
-            const { unit, ...extra } = e.extra || {};
+            const { unit: _unit, ...extra } = e.extra || {};
             route(e.scene, extra);
         }
     } finally {

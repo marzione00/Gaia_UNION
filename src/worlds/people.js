@@ -2,25 +2,13 @@
  * villages, whose body is drawn for each village from the card of its planet. Meshes face +x, are about 1.1
  * units tall at scale 1 for an adult colonist and have white clothes or skin, which take the colour of each
  * instance. The legs end at the hip height `legs`, which the shader uses to swing them while walking. */
-import { sphereMesh } from '../renderer.js';
-import { tubePath } from '../education/geometry.js';
-import { shaped } from './geometry.js';
-import { merge } from './bodyplan/parts.js';
 import { Kit } from '../craft/kit.js';
 import { smooth, sweep } from './architecture/parts.js';
-import { Shape, curve, profile, WHITE as PALE } from './organic.js';
+import { curve, profile, Shape } from './organic.js';
 
 const WHITE = [1, 1, 1, 1],
     round = x => Math.round(x * 1000) / 1000;
-const LEVEL = [
-    { sphere: [10, 7], tube: 6 },
-    { sphere: [6, 4], tube: 3 }
-];
-const spheres = new Map(),
-    sphere = (u, v) =>
-        spheres.get(u * 100 + v) || (spheres.set(u * 100 + v, sphereMesh(u, v)), spheres.get(u * 100 + v));
-const blob = (L, scale, move, color) => shaped(sphere(...L.sphere), { scale, move, color });
-const tube = (L, points, r, color) => shaped(tubePath(points, r, L.tube), { color });
+
 /** Skin tones of the colonists. */
 const SKINS = [
     [0.96, 0.8, 0.68, 1],
@@ -311,17 +299,16 @@ export function nativeMesh(p, level = 0) {
     }
     // Pelvis, waist, ribcage and shoulders, then the neck and a small head looking forward.
     const spine = curve(
-            [
-                [0, hip - 0.04, 0],
-                [0.01, hip + 0.06, 0],
-                [0.0, hip + H * 0.14, 0],
-                [0.02, chest - 0.02, 0],
-                [0.03, chest + 0.05, 0],
-                [0.05, neckTop - 0.02, 0]
-            ],
-            S.n(2, 1)
-        ),
-        K = spine.length - 1;
+        [
+            [0, hip - 0.04, 0],
+            [0.01, hip + 0.06, 0],
+            [0.0, hip + H * 0.14, 0],
+            [0.02, chest - 0.02, 0],
+            [0.03, chest + 0.05, 0],
+            [0.05, neckTop - 0.02, 0]
+        ],
+        S.n(2, 1)
+    );
     const wy = profile([
             [0, 0.07],
             [0.18, 0.1],

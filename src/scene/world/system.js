@@ -272,7 +272,7 @@ export const systemMethods = {
             const az = look + (hash(n + salt, 2) - 0.5) * fov * 1.6,
                 el = Math.max(0.04, pitch + fov * (0.12 + 0.3 * hash(n + salt, 3))),
                 dir = [Math.cos(el) * Math.cos(az), Math.sin(el), Math.cos(el) * Math.sin(az)];
-            let move = radiant
+            const move = radiant
                 ? normal(dir.map((v, i) => v - radiant[i]))
                 : normal([
                       Math.cos(az + (hash(n + salt, 5) < 0.5 ? 1.4 : -1.4)),

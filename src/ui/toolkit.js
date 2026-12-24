@@ -1,5 +1,5 @@
-import { color, clamp } from '../renderer.js';
 import { inglese } from '../lingua.js';
+import { clamp, color } from '../renderer.js';
 // Direction A, "osservatorio notturno": deep navy surfaces, one interactive accent, one colour per discipline.
 export const palette = {
     pale: color('#eef2f8'),
@@ -99,7 +99,7 @@ export class UI {
     }
     // Tags are written in capitals; a symbol of one letter after capital words keeps its case (LATO x, MORTALITÀ γ).
     tag(t, x, y, c = palette.cyan) {
-        const parts = String(t).split(/(\s+|[()\/,·=:])/),
+        const parts = String(t).split(/(\s+|[()/,·=:])/),
             symbol = w => /^[a-zα-ω]$/u.test(w),
             caps = parts.filter(w => !symbol(w)).join('');
         this.text(
@@ -183,7 +183,7 @@ export class UI {
     slider(id, label, x, y, w, value, min, max, step, onChange, format = String) {
         this.tag(label, x, y);
         this.text(format(value), x + w, y, 'mini', palette.lime, { align: 'right' });
-        let t = clamp((value - min) / (max - min), 0, 1);
+        const t = clamp((value - min) / (max - min), 0, 1);
         this.R.roundRect(x, y + 29, w, 6, 3, color(theme.raised, 1));
         this.R.roundRect(x, y + 29, w * t, 6, 3, palette.cyan);
         this.R.roundRect(x + w * t - 9, y + 23, 18, 18, 9, palette.pale);
@@ -286,7 +286,7 @@ export class ImageCache {
     trim() {
         if (this.items.size <= 18) return;
         const entries = [...this.items.entries()]
-            .filter(([k, v]) => !v.loading && v.texture)
+            .filter(([, v]) => !v.loading && v.texture)
             .sort((a, b) => a[1].used - b[1].used);
         for (const [k, v] of entries.slice(0, Math.max(0, this.items.size - 18))) {
             this.R.gl.deleteTexture(v.texture);

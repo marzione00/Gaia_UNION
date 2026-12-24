@@ -220,7 +220,7 @@ export function biped({ p, body, low, S, D, limb, A, eye }) {
                 ],
                 1
             ),
-            t => [ph * 0.14, ph * 0.22],
+            () => [ph * 0.14, ph * 0.22],
             5,
             D
         );

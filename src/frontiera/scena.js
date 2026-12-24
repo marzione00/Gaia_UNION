@@ -418,8 +418,8 @@ export class Scena {
                 const riga = (voci, yy, stile, tinta, larga) => {
                     const sta = (t, q) => R.textWidth(t, q) * u <= c.w - 10,
                         t = voci.find(x => sta(x, stile)) || voci.at(-1);
-                    let s = larga && sta(t, larga) ? larga : stile,
-                        v = t;
+                    const s = larga && sta(t, larga) ? larga : stile;
+                    let v = t;
                     while (v.length > 3 && R.textWidth(v, s) * u > c.w - 10) v = v.slice(0, -1);
                     if (v !== t) v = v.trimEnd().replace(/[,;]$/, '') + '…';
                     scaledText(R, v, x, yy, s, vela(tinta), u, { align: 'center' });

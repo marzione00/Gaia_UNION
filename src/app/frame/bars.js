@@ -24,6 +24,66 @@ function languageButton(x, y, h) {
     ui.button('lingua', OTHER_LANGUAGE[0], x, y, 38, h, () => cambiaLingua(), { aria: OTHER_LANGUAGE[1] });
 }
 
+function drawPhoneBar(w) {
+    ui.button('menu', 'MENU', w - 90, 16, 66, 35, () => (state.menu = !state.menu));
+    ui.text(
+        atlas?.sheet === 'welcome'
+            ? 'INGRESSO'
+            : nav.find(x => x[0] === state.scene)?.[1] || sceneNames[state.scene] || state.scene.toUpperCase(),
+        28,
+        69,
+        'mini',
+        palette.lime,
+        { track: 1.1 }
+    );
+    ui.button('settings', '⚙', w - 136, 16, 38, 35, () => (state.settings = !state.settings));
+    // The search of the whole site (1.92.0).
+    ui.button('site-search', '', w - 182, 16, 38, 35, () => openSearch(), {
+        active: !!siteSearch?.visible,
+        aria: 'Cerca in tutto il sito'
+    });
+    lens(w - 163, 33.5, siteSearch?.visible ? color(theme.ink) : palette.pale);
+    if (w >= 350) languageButton(w - 228, 16, 35);
+}
+
+/** Entries of the menu, way back or «Riprendi», search, language and settings. */
+function drawWideBar(w) {
+    // At the right, before the settings, the search of the whole site and «Riprendi» (1.92.0); under each entry of
+    // the menu, on wide screens, a line with what the page holds.
+    const sw = w >= 1100 ? 96 : 38,
+        sx = w - 60 - 8 - 46 - sw;
+    // Where the bar is short, the frontier leaves its place to the entries for the school (3.4.0): the entrance, the
+    // map and the laboratories lead there too.
+    const larga = 220 + nav.reduce((n, [, l]) => n + renderer.textWidth(caseLabel(l), 'mini') + 36, 0) <= sx;
+    let x = 220;
+    for (const [id, label] of nav) {
+        if (id === 'frontiera' && !larga) continue;
+        const ww = renderer.textWidth(caseLabel(label), 'mini') + 28,
+            on = navActive(id);
+        if (x + ww > sx - 8) break;
+        ui.button('nav-' + id, label, x, 23, ww, 36, () => (id === 'frontiera' ? entraFrontiera() : route(id)), {
+            active: on
+        });
+        const note = navNote(id);
+        if (w >= 1000 && note && renderer.textWidth(note, 'micro') <= ww + 6)
+            ui.text(note, x + ww / 2, 63, 'micro', on ? palette.lime : palette.dim, { align: 'center' });
+        x += ww + 8;
+    }
+    // On a page the way back to the view it was opened from (1.104.2), the cruiser included (1.104.1), takes the
+    // place of «Riprendi».
+    if (backBar() && sx - 8 - (x + 8) >= 200) {
+        const bw = Math.min(sx - 16 - x, 280);
+        ui.button('back-page', backLabel(), sx - 8 - bw, 23, bw, 36, goBack, { active: true, aria: backHint() });
+    } else if (atlas?.sheet !== 'welcome') resumeButton(x + 8, sx - 8);
+    ui.button('site-search', w >= 1100 ? 'CERCA' : '', sx, 23, sw, 36, () => openSearch(), {
+        active: !!siteSearch?.visible,
+        aria: 'Cerca in tutto il sito (tasto / oppure Ctrl+K)'
+    });
+    lens(w >= 1100 ? sx + 17 : sx + sw / 2, 41, siteSearch?.visible ? color(theme.ink) : palette.pale);
+    languageButton(w - 106, 23, 36);
+    ui.button('settings', '⚙', w - 60, 23, 38, 36, () => (state.settings = !state.settings));
+}
+
 export function common() {
     const w = renderer.w,
         h = renderer.h,
@@ -59,60 +119,9 @@ export function common() {
     });
     if (!mobile) ui.tag('BEYOND KNOWLEDGE', 28, 63, palette.lime);
     if (mobile) {
-        ui.button('menu', 'MENU', w - 90, 16, 66, 35, () => (state.menu = !state.menu));
-        ui.text(
-            atlas?.sheet === 'welcome'
-                ? 'INGRESSO'
-                : nav.find(x => x[0] === state.scene)?.[1] || sceneNames[state.scene] || state.scene.toUpperCase(),
-            28,
-            69,
-            'mini',
-            palette.lime,
-            { track: 1.1 }
-        );
-        ui.button('settings', '⚙', w - 136, 16, 38, 35, () => (state.settings = !state.settings));
-        // The search of the whole site (1.92.0).
-        ui.button('site-search', '', w - 182, 16, 38, 35, () => openSearch(), {
-            active: !!siteSearch?.visible,
-            aria: 'Cerca in tutto il sito'
-        });
-        lens(w - 163, 33.5, siteSearch?.visible ? color(theme.ink) : palette.pale);
-        if (w >= 350) languageButton(w - 228, 16, 35);
+        drawPhoneBar(w);
     } else {
-        // At the right, before the settings, the search of the whole site and «Riprendi» (1.92.0); under each entry of
-        // the menu, on wide screens, a line with what the page holds.
-        const sw = w >= 1100 ? 96 : 38,
-            sx = w - 60 - 8 - 46 - sw;
-        // Where the bar is short, the frontier leaves its place to the entries for the school (3.4.0): the entrance, the
-        // map and the laboratories lead there too.
-        const larga = 220 + nav.reduce((n, [, l]) => n + renderer.textWidth(caseLabel(l), 'mini') + 36, 0) <= sx;
-        let x = 220;
-        for (const [id, label] of nav) {
-            if (id === 'frontiera' && !larga) continue;
-            const ww = renderer.textWidth(caseLabel(label), 'mini') + 28,
-                on = navActive(id);
-            if (x + ww > sx - 8) break;
-            ui.button('nav-' + id, label, x, 23, ww, 36, () => (id === 'frontiera' ? entraFrontiera() : route(id)), {
-                active: on
-            });
-            const note = navNote(id);
-            if (w >= 1000 && note && renderer.textWidth(note, 'micro') <= ww + 6)
-                ui.text(note, x + ww / 2, 63, 'micro', on ? palette.lime : palette.dim, { align: 'center' });
-            x += ww + 8;
-        }
-        // On a page the way back to the view it was opened from (1.104.2), the cruiser included (1.104.1), takes the
-        // place of «Riprendi».
-        if (backBar() && sx - 8 - (x + 8) >= 200) {
-            const bw = Math.min(sx - 16 - x, 280);
-            ui.button('back-page', backLabel(), sx - 8 - bw, 23, bw, 36, goBack, { active: true, aria: backHint() });
-        } else if (atlas?.sheet !== 'welcome') resumeButton(x + 8, sx - 8);
-        ui.button('site-search', w >= 1100 ? 'CERCA' : '', sx, 23, sw, 36, () => openSearch(), {
-            active: !!siteSearch?.visible,
-            aria: 'Cerca in tutto il sito (tasto / oppure Ctrl+K)'
-        });
-        lens(w >= 1100 ? sx + 17 : sx + sw / 2, 41, siteSearch?.visible ? color(theme.ink) : palette.pale);
-        languageButton(w - 106, 23, 36);
-        ui.button('settings', '⚙', w - 60, 23, 38, 36, () => (state.settings = !state.settings));
+        drawWideBar(w);
     }
     renderer.rect(0, h - 36, w, 36, color(theme.bg, 0.97));
     renderer.line([0, h - 35.5], [w, h - 35.5], color(theme.line, 0.9), 1);

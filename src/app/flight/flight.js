@@ -250,7 +250,7 @@ export function flightTick(L, s) {
     FL.over = F.y - ground;
     state.exploreFocus = [F.x, F.z];
     if (FL.travel) travelTick(FL);
-    else if (!FL.entry) regionTick(F, L, s);
+    else if (!FL.entry) regionTick(F);
     flightBeacons();
     if (FL.wantLand && !FL.next && !FL.travel && !FL.entry) requestLanding();
 }
@@ -258,7 +258,7 @@ export function flightTick(L, s) {
 /** The regions under the ship: the next one is prepared as soon as the ship is over it, and its plane takes over once
  * ready, when the ship is 0,03 rad past the line between the two middles, or at once when the ship must land there;
  * beyond 0,08 rad the ship waits for it. */
-function regionTick(F, L, s) {
+function regionTick(F) {
     const FL = state.flight,
         here = globeRegion(state.selected, state.region || 'base'),
         p = offPlane(here, F.x, F.z),

@@ -77,7 +77,7 @@ export function rk4(b, w, p, dt = p.dt) {
         k2 = derivative(b + (k1[0] * dt) / 2, w + (k1[1] * dt) / 2, p),
         k3 = derivative(b + (k2[0] * dt) / 2, w + (k2[1] * dt) / 2, p),
         k4 = derivative(b + k3[0] * dt, w + k3[1] * dt, p);
-    let nb = Math.max(0, b + (dt / 6) * (k1[0] + 2 * k2[0] + 2 * k3[0] + k4[0])),
+    const nb = Math.max(0, b + (dt / 6) * (k1[0] + 2 * k2[0] + 2 * k3[0] + k4[0])),
         nw = Math.max(0, w + (dt / 6) * (k1[1] + 2 * k2[1] + 2 * k3[1] + k4[1]));
     if (nb + nw > p.fertile + 1e-10) throw new Error('Passo numerico fuori dal simplesso');
     return [nb, nw];
@@ -85,8 +85,8 @@ export function rk4(b, w, p, dt = p.dt) {
 export function simulate(params = {}) {
     const p = validate(params);
     let b = p.initialBlack,
-        w = p.initialWhite,
-        trace = [{ t: 0, ...environment(b, w, p) }],
+        w = p.initialWhite;
+    const trace = [{ t: 0, ...environment(b, w, p) }],
         steps = Math.ceil(p.duration / p.dt);
     const stride = Math.max(1, Math.floor(steps / 300));
     for (let i = 1; i <= steps; i++) {

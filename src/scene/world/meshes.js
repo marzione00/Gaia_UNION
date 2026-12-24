@@ -154,7 +154,7 @@ export function spin(w, time) {
 }
 
 export const normal = v => {
-        let n = Math.hypot(...v) || 1;
+        const n = Math.hypot(...v) || 1;
         return v.map(x => x / n);
     },
     cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
@@ -180,7 +180,7 @@ export function annulus(inner = 1, outer = 1.006, planetary = false) {
                 1
             );
         if (i < 128) {
-            let n = 2 * i;
+            const n = 2 * i;
             ix.push(n, n + 1, n + 2, n + 1, n + 3, n + 2);
         }
     }
@@ -256,23 +256,23 @@ export function tube(a, b, r = 0.025) {
         ix = [];
     for (let end = 0; end < 2; end++)
         for (let j = 0; j < 6; j++) {
-            let t = (j * TAU) / 6,
+            const t = (j * TAU) / 6,
                 n = u.map((v, i) => v * Math.cos(t) + v0[i] * Math.sin(t)),
                 c = end ? b : a;
             v.push(...c.map((x, i) => x + r * n[i]), ...n, 0, 0, 1, 1, 1, 1);
         }
     for (let j = 0; j < 6; j++) {
-        let k = (j + 1) % 6;
+        const k = (j + 1) % 6;
         ix.push(j, k, j + 6, k, k + 6, j + 6);
     }
     return mesh(v, ix);
 }
 
 export function merge(parts) {
-    let v = [],
+    const v = [],
         ix = [];
     for (const m of parts) {
-        let o = v.length / 12;
+        const o = v.length / 12;
         for (const x of m.v) v.push(x);
         for (const i of m.i) ix.push(o + i);
     }

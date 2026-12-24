@@ -36,7 +36,7 @@ const areaLine = a =>
 const cloudShare = r =>
     `Stelle brillanti aggiunte intorno alla nube del braccio: ${Math.round(r.cloud.share * 100)}% di quelle che arricchiscono le cinque nubi della galassia.`;
 
-function regionBlocks(r, tab, x, ww, mobile) {
+function regionBlocks(r, tab, x, ww) {
     const tx = x + 16,
         tw = ww - 32,
         blocks = [];

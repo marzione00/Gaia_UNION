@@ -56,7 +56,7 @@ export class World {
             ['planet-rings', annulus(1.3, 2.35, true)]
         ])
             gpu.makeMesh(id, m);
-        let r = random(123);
+        const r = random(123);
         this.debris = Array.from({ length: 180 }, () => {
             const a = r() * TAU,
                 d = 6.4 + r() * 1.5;
@@ -69,7 +69,7 @@ export class World {
         EDGES.forEach(([i, j], k) => gpu.makeMesh('research-edge-' + k, tube(RESEARCH[i].pos, RESEARCH[j].pos, 0.032)));
         gpu.makeMesh('research-links', merge(EDGES.map(([i, j]) => tube(RESEARCH[i].pos, RESEARCH[j].pos, 0.022))));
         this.patches = Array.from({ length: 180 }, (_, i) => {
-            let y = 1 - (2 * (i + 0.5)) / 180,
+            const y = 1 - (2 * (i + 0.5)) / 180,
                 a = i * Math.PI * (3 - Math.sqrt(5)),
                 rr = Math.sqrt(1 - y * y);
             return [Math.cos(a) * rr, y, Math.sin(a) * rr];

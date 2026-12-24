@@ -8,7 +8,7 @@
  * Port units: y up, the pier of the cruiser along +z with its tip at PIER_TIP; the scene scales the port to
  * PORT.size (src/scene/porto.js). Besides the meshes the module gives the places of the lights, of the berths and of
  * the pier, so the scene can make the lights blink and moor the ships. */
-import { Facets, shade, PAINT, PLATE, EDGE, GLOW, GLASS, STEEL, MATTE } from './scafi.js';
+import { Facets, GLOW, MATTE, PAINT, PLATE, shade, STEEL } from './scafi.js';
 
 /** Colours of the port (linear values for the vertex colour). */
 export const PORT_LIVERY = Object.freeze({

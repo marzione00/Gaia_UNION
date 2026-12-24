@@ -18,7 +18,7 @@ function mathData(v = state.labValues) {
     const n = 241,
         range = (a, b, fn) =>
             Array.from({ length: n }, (_, i) => {
-                let x = a + ((b - a) * i) / (n - 1);
+                const x = a + ((b - a) * i) / (n - 1);
                 return [x, fn(x)];
             });
     if (state.lab === 'rectangle') {
@@ -257,7 +257,6 @@ export function mathLabUI() {
         ui.text('Massimo: ' + dec(m.result.maxArea, 2) + ' m²', cx + 7, cy + 269, 'body', palette.amber);
     }
     if (state.labCompare?.lab === state.lab) {
-        const a = state.labCompare.data;
         ui.text('SCENARIO A CONSERVATO', mobile ? 34 : cx + 7, mobile ? h - 112 : cy + 335, 'micro', palette.amber);
     }
 }

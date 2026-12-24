@@ -202,7 +202,7 @@ function script(body, table, fallback) {
  * exponents become superscripts, so a question stays readable in a single monospaced line.
  */
 export function plain(tex) {
-    let s = String(tex ?? '');
+    const s = String(tex ?? '');
     let out = '';
     for (let i = 0; i < s.length;) {
         const c = s[i];

@@ -93,14 +93,14 @@ export function landerTick() {
             speed: st.speed,
             run: 0
         };
-        if (st.done) landerDone(L, now, s);
+        if (st.done) landerDone(L, now);
     }
     state.landerView = state.explore && L.cam && state.lander ? landerView(L, s) : null;
 }
 
 /** End of a phase: after a descent the ship stands on the ground and the explorer walks down the ramp; after a
  * climb it flies to the point chosen, or the view goes back to the orbit. */
-function landerDone(L, now, s) {
+function landerDone(L, now) {
     if (L.phase === 'descent') {
         const rec = (store.data.explore[String(L.planet)] ||= { s: [], l: [] });
         rec.t = (rec.t || 0) + 1;

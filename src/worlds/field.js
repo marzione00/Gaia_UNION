@@ -187,8 +187,7 @@ export function surfaceField(
         bw = wild ? () => 1 : biomeWeight,
         inner = wild ? -1 : INNER;
     // The local shapes are lower around the base and fade to a quarter between 150 and 600 units, so the
-    // coasts of the horizon are those of the orbit map (localWeight).
-    const local = (x, z) => (style(x / CORE + 0.5 + offset[0], z / CORE + 0.5 + offset[1]) - 0.5) * L * lw(x, z);
+
     const dir = (x, z) =>
         unit([
             d[0] + (x * e1[0] + z * e2[0]) * ANGLE,

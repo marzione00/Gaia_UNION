@@ -25,8 +25,7 @@ const armAnchor = (systems, sector) => {
     return arm[Math.floor(arm.length / 2)];
 };
 export function createCosmos(systems) {
-    const rng = seededRandom(0x434f534d),
-        volumes = [],
+    const volumes = [],
         regions = [];
     const anchors = [...[0, 1, 2, 3].map(r => armAnchor(systems, ARM_REGION.indexOf(r))), systems[PERIPHERY_AREA]],
         colors = [

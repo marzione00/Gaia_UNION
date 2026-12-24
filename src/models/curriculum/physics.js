@@ -59,7 +59,8 @@ export const physicsModels = {
         domain: [0, 40],
         controls: [A('Angolo θ', '°', 15, 75, 5, 45), B('Velocità iniziale', 'm/s', 10, 30, 2, 20)],
         fn: (x, p) => {
-            let y = x * Math.tan((p.a * pi) / 180) - (9.81 * x * x) / (2 * p.b * p.b * Math.cos((p.a * pi) / 180) ** 2);
+            const y =
+                x * Math.tan((p.a * pi) / 180) - (9.81 * x * x) / (2 * p.b * p.b * Math.cos((p.a * pi) / 180) ** 2);
             return y >= -1e-10 ? Math.max(0, y) : null;
         },
         fixture: [10, 7.5475]

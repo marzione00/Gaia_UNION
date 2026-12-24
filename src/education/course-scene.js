@@ -1,7 +1,7 @@
-import { mul, perspective, lookAt, transform, sphereMesh, project, clamp } from '../renderer.js';
-import { descriptor, samples, value, parameterKey } from '../models/curriculum.js';
-import { tubePath, mergeMeshes } from './geometry.js';
-import { palette, theme, fmtNum, SUP } from '../ui/toolkit.js';
+import { descriptor, parameterKey, samples, value } from '../models/curriculum.js';
+import { clamp, lookAt, mul, perspective, project, sphereMesh, transform } from '../renderer.js';
+import { fmtNum, palette, SUP } from '../ui/toolkit.js';
+import { mergeMeshes, tubePath } from './geometry.js';
 export function formatNumber(x) {
     return fmtNum(x, 4);
 }

@@ -70,6 +70,8 @@ export function inline(text, links = []) {
         if (/^https:\/\//.test(target)) return `<a href="${target}" target="_blank" rel="noopener">${label}</a>`;
         return label;
     });
+    // The formulas set aside above come back between two control characters, which no text contains.
+    // eslint-disable-next-line no-control-regex
     return s.replace(/\u0001(\d+)\u0002/g, (_, k) => escapeHtml(formule[k]));
 }
 // Figure line: caption, path of an SVG in the chapter folder, optional natural size. A teaching module may name a
@@ -115,7 +117,7 @@ export function parseChapter(source, { blocchi = null } = {}) {
             return k;
         };
     // Body lines (paragraphs, lists, tables, formulas) until a blank line or a structural line.
-    const body = (L, ctx) => {
+    const body = L => {
         const html = [];
         let k = 0;
         const structural = l => /^(#{2,3} |::: |:::$|\$\$|- |\d+\. |\||>>> |!\[)/.test(l);

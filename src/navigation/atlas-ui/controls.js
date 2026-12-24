@@ -78,8 +78,8 @@ export const controlsMethods = {
     button(U, id, label, x, y, w, action, options = {}) {
         U.button('atlas-' + id, '', x, y, w, 44, action, { ...options, aria: label });
         const scale = Math.min(this.prefs.textScale, 1.25);
-        let str = caseLabel(displayText(label)),
-            style = this.R.textWidth(str, 'mini') * scale > w - 14 ? 'micro' : 'mini';
+        let str = caseLabel(displayText(label));
+        const style = this.R.textWidth(str, 'mini') * scale > w - 14 ? 'micro' : 'mini';
         while (str.length && this.R.textWidth(str, style) * scale > w - 14) str = str.slice(0, -1);
         scaledText(
             this.R,

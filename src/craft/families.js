@@ -4,8 +4,8 @@
  * (a turning ring carries its own modules) and whether it is a major socket. The role paints the bands of
  * the core through `band(k)`. Families: spindle, wheel, disc, cluster, truss, sphere, polyhedron, tower,
  * cross, platform, drum and asteroid. */
-import { Kit, TAU, hash, add, scale, unit, WHITE, RED, GREEN, AMBER } from './kit.js';
-import { windowRing, polyhedron, polyFrame, solid, coil, pipe, tube, hazardBand } from './parts.js';
+import { add, GREEN, Kit, RED, scale, TAU, unit, WHITE } from './kit.js';
+import { coil, hazardBand, pipe, polyFrame, polyhedron, solid, tube, windowRing } from './parts.js';
 
 const around = (n, f, offset = 0) => {
     for (let s = 0; s < n; s++) f(offset + (s / n) * TAU, s);
@@ -368,7 +368,7 @@ function poliedro({ d, st, band }) {
     band(k);
     polyFrame(k, name, [0, 0, 0], r * 1.01, 0.07, true);
     const dirs = name === 'dodecaedro' ? faces.map(f => unit(f.reduce((s, i) => add(s, V[i]), [0, 0, 0]))) : V;
-    const near = u => (name === 'dodecaedro' ? r * 0.8 : r);
+    const near = () => (name === 'dodecaedro' ? r * 0.8 : r);
     dirs.forEach((u, i) =>
         sockets.push(
             i % 2 || dirs.length <= 6
