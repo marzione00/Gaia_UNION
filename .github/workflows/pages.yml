@@ -46,7 +46,8 @@ jobs:
           sleep 2
           python tools/qa_leggera_browser.py
           GAIA_URL=http://127.0.0.1:8137 python tools/qa_inglese_browser.py
-          python tools/qa_frontiera_browser.py
+          # The lessons one by one are opened before each merge, on the author's machine: here the labs, the maps and the 3D site.
+          GAIA_PARTI=giri,sito,ammasso python tools/qa_frontiera_browser.py
       - name: Save browser report and screenshots
         if: always()
         uses: actions/upload-artifact@v7
