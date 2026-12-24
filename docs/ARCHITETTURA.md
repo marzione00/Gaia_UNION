@@ -69,6 +69,21 @@ Un modulo grande ha accanto una cartella con il suo nome: `src/quiz/terminale.js
 | `src/app/exploration/`, `src/app/flight/`, `src/app/lander/`, `src/app/cruise/` | L'esploratore a piedi, la nave sul pianeta, l'atterraggio, l'incrociatore nel sistema |
 | `src/app/sound/` | Suoni e voce di bordo |
 
+## Dentro `content/`
+
+| Voce | Contenuto | Chi la scrive |
+|---|---|---|
+| `content/catalogue.json` | Le 125 unità: nome, area, pianeta, pagine della dispensa. Da qui il sito parte | a mano |
+| `content/curriculum/` | I percorsi guidati, un file per unità | a mano in `authored.json`, `prototypes.json` e `levels.json`; il resto con `npm run indici` |
+| `content/libro/`, `content/moduli/` | Capitoli e moduli in Markdown | a mano; `index.json` e `ricerca.json` con `npm run indici` |
+| `content/quiz-modelli/`, `content/quizzes/` | I modelli dei quesiti e la verifica di Funzioni | `tools/quiz/`; gli indici con `npm run indici` |
+| `content/frontiera/` | Il registro delle galassie e le lezioni | `tools/lezioni/` |
+| `content/worlds/` | Fenomeni, carte d'identità e modelli dei pianeti | il primo a mano, gli altri dal codice |
+| `content/atlas/`, `content/ricerca/` | Passaggi, strumenti, spedizioni, indice della ricerca | `npm run indici` |
+| `content/lessons/`, `content/missions/`, `content/gaia.json` | Le quattro lezioni narrative di matematica, la missione, il Nucleo di Gaia | a mano |
+
+I corrispondenti inglesi stanno in `lingue/en/contenuti/`, nella stessa posizione.
+
 ## Come si disegna un quadro
 
 `src/app/loop.js` ripete lo stesso giro a ogni quadro:

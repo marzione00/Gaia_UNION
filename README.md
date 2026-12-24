@@ -53,8 +53,8 @@ npm run collaudo     # le prove nel browser
 
 A ogni aggiornamento di `main` il flusso `.github/workflows/pages.yml` esegue test, controlli e costruzione, prova il sito in un browser e lo pubblica con GitHub Pages. Le richieste di unione lasciano fermo il flusso, per contenerne il consumo. Gli stessi controlli si eseguono prima in locale, e «Run workflow» li avvia a mano su qualunque ramo.
 
-## Autore e licenza
+## Licenza
 
-GAIA è di Marzio De Corato. Le parti originali sono distribuite con licenza [Creative Commons Attribuzione-NonCommerciale 4.0 Internazionale](https://creativecommons.org/licenses/by-nc/4.0/deed.it): si possono condividere e adattare citando l'autore, per fini non commerciali. Ambito e attribuzione sono in [LICENSE.md](LICENSE.md), il testo integrale in [LICENSE](LICENSE).
+Le parti originali di GAIA, di Marzio De Corato, sono distribuite con **Creative Commons Attribuzione-NonCommerciale 4.0 Internazionale (CC BY-NC 4.0)**: si possono condividere e adattare citando l'autore, per fini non commerciali. Ambito e attribuzione sono in [LICENSE.md](LICENSE.md), il testo integrale in [LICENSE](LICENSE) e sul [sito di Creative Commons](https://creativecommons.org/licenses/by-nc/4.0/deed.it).
 
 Le dispense in PDF, le mappe della NASA e gli altri materiali di terzi conservano le condizioni delle loro fonti, elencate in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

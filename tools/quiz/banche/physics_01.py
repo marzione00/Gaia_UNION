@@ -1,67 +1,20 @@
-# Banca dei modelli parametrici di physics-01 «Misure, unità e incertezza» (2.2.0).
-# I concetti vengono dalla carta editoriale dell'unità: ogni modello ne dichiara almeno uno.
-import json
+"""Banca dei modelli parametrici di physics-01 «Misure, unità e incertezza» (2.2.0). I concetti vengono dalla carta
+editoriale dell'unità: ogni modello ne dichiara almeno uno."""
+
 import pathlib
+import sys
 
-T = []
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
+from banca import Banca, v, vs
+
+B = Banca('physics-01', 25, 'Fisica', 'base', 'Misure, unità e incertezza · modelli parametrici')
 
 
-def modello(
-    id,
-    topic,
-    concepts,
-    difficulty,
-    seconds,
-    vars,
-    guards,
-    answer,
-    check,
-    uno,
-    due,
-    format=None,
-    distractors=None,
-    choices=None,
-    avanzato=False,
-):
-    # La consegna è la stringa che pone la domanda; l'altra è la spiegazione.
+def modello(*campi, **altri):
+    """Il quesito è la stringa che pone la domanda, l'altra è la spiegazione: qui possono arrivare in ogni ordine."""
+    *primi, uno, due = campi
     prompt, explanation = (uno, due) if uno.rstrip().endswith('?') else (due, uno)
-    t = {
-        'id': id,
-        'topic': topic,
-        'concepts': concepts,
-        'difficulty': difficulty,
-        'seconds': seconds,
-        'vars': vars,
-        'guards': guards,
-        'answer': answer,
-        'check': check,
-        'prompt': prompt,
-        'explanation': explanation,
-    }
-    if avanzato:
-        t['avanzato'] = True
-    if choices is not None:
-        t['choices'] = [
-            c
-            if isinstance(c, dict)
-            else ({'text': c[0], 'correct': True} if c[1] is None else {'text': c[0], 'why': c[1]})
-            for c in choices
-        ]
-    else:
-        t['format'] = format
-        t['distractors'] = [d if isinstance(d, dict) else {'value': d[0], 'why': d[1]} for d in distractors]
-    T.append(t)
-
-
-def v(name, a, b, step=None):
-    d = {'name': name, 'from': a, 'to': b}
-    if step:
-        d['step'] = step
-    return d
-
-
-def vs(name, values):
-    return {'name': name, 'values': values}
+    B.modello(*primi, prompt, explanation, **altri)
 
 
 # 1. Conversione di unità: da chilometri all'ora a metri al secondo.
@@ -79,10 +32,10 @@ modello(
     "Una sonda viaggia a \\({{k}}\\) chilometri all'ora. Quanto vale la sua velocità in metri al secondo?",
     format='\\({{valore|1}}\\ \\mathrm{m/s}\\)',
     distractors=[
-        {'value': 'k*3.6', 'why': "Il fattore 3,6 va diviso, perché un metro al secondo vale 3,6 chilometri all'ora."},
-        {'value': 'k/3', 'why': 'Il fattore corretto è 3,6, che viene da 3600 secondi e 1000 metri.'},
-        {'value': 'k/36', 'why': 'Dividere per 36 sposta la virgola di una cifra in più del dovuto.'},
-        {'value': 'k/6', 'why': 'Il fattore 6 confonde i minuti con le ore.'},
+        ('k*3.6', "Il fattore 3,6 va diviso, perché un metro al secondo vale 3,6 chilometri all'ora."),
+        ('k/3', 'Il fattore corretto è 3,6, che viene da 3600 secondi e 1000 metri.'),
+        ('k/36', 'Dividere per 36 sposta la virgola di una cifra in più del dovuto.'),
+        ('k/6', 'Il fattore 6 confonde i minuti con le ore.'),
     ],
 )
 
@@ -101,10 +54,10 @@ modello(
     'Il prodotto \\({{a}}\\cdot 10^{{{p}}}\\) per \\({{b}}\\cdot 10^{{{q}}}\\), scritto in notazione scientifica, ha quale esponente?',
     format='\\(10^{{{valore}}}\\)',
     distractors=[
-        {'value': 'p+q', 'why': "Il prodotto delle mantisse supera dieci, quindi all'esponente va aggiunta una unità."},
-        {'value': 'p*q', 'why': 'Gli esponenti di un prodotto si sommano invece di moltiplicarsi.'},
-        {'value': 'p+q+2', 'why': 'Il prodotto delle mantisse resta sotto cento, quindi una sola unità in più.'},
-        {'value': 'p-q', 'why': 'La differenza degli esponenti vale per il quoziente.'},
+        ('p+q', "Il prodotto delle mantisse supera dieci, quindi all'esponente va aggiunta una unità."),
+        ('p*q', 'Gli esponenti di un prodotto si sommano invece di moltiplicarsi.'),
+        ('p+q+2', 'Il prodotto delle mantisse resta sotto cento, quindi una sola unità in più.'),
+        ('p-q', 'La differenza degli esponenti vale per il quoziente.'),
     ],
 )
 
@@ -123,10 +76,10 @@ modello(
     "Una misura ha {{na}} cifre significative, un'altra ne ha {{nb}}. Quante cifre significative ha il loro prodotto?",
     format='\\({{valore}}\\)',
     distractors=[
-        {'value': 'max(na,nb)', 'why': "Il fattore più preciso resta limitato dall'altro, che comanda il risultato."},
-        {'value': 'na+nb', 'why': 'Le cifre significative di un prodotto restano quelle del fattore più povero.'},
-        {'value': 'min(na,nb)+1', 'why': 'Una cifra in più suggerirebbe una precisione che i dati non hanno.'},
-        {'value': 'max(na,nb)+1', 'why': 'Il prodotto non può essere più preciso del fattore meno preciso.'},
+        ('max(na,nb)', "Il fattore più preciso resta limitato dall'altro, che comanda il risultato."),
+        ('na+nb', 'Le cifre significative di un prodotto restano quelle del fattore più povero.'),
+        ('min(na,nb)+1', 'Una cifra in più suggerirebbe una precisione che i dati non hanno.'),
+        ('max(na,nb)+1', 'Il prodotto non può essere più preciso del fattore meno preciso.'),
     ],
 )
 
@@ -168,10 +121,10 @@ modello(
     'Quattro letture di una lunghezza danno \\({{m-d}}\\), \\({{m}}\\), \\({{m}}\\) e \\({{m+d}}\\) millimetri. Quanto vale la media?',
     format='\\({{valore}}\\ \\mathrm{mm}\\)',
     distractors=[
-        {'value': 'm+d', 'why': 'Il valore più alto è una lettura singola, mentre la media sta al centro.'},
-        {'value': 'm-d', 'why': 'Il valore più basso è una lettura singola, mentre la media sta al centro.'},
-        {'value': 'm+1', 'why': 'Gli scarti opposti si cancellano, quindi la media resta il valore centrale.'},
-        {'value': 'm-1', 'why': 'Gli scarti opposti si cancellano, quindi la media resta il valore centrale.'},
+        ('m+d', 'Il valore più alto è una lettura singola, mentre la media sta al centro.'),
+        ('m-d', 'Il valore più basso è una lettura singola, mentre la media sta al centro.'),
+        ('m+1', 'Gli scarti opposti si cancellano, quindi la media resta il valore centrale.'),
+        ('m-1', 'Gli scarti opposti si cancellano, quindi la media resta il valore centrale.'),
     ],
 )
 
@@ -190,16 +143,10 @@ modello(
     "Su \\({{n}}\\) misure ripetute la deviazione standard vale \\({{s}}\\) millimetri. Quanto vale l'incertezza della media?",
     format='\\({{valore|2}}\\ \\mathrm{mm}\\)',
     distractors=[
-        {'value': 's/n', 'why': 'La media migliora come la radice del numero di misure, quindi la radice resta.'},
-        {'value': 's*sqrt(n)', 'why': "Ripetere le misure riduce l'incertezza della media invece di aumentarla."},
-        {
-            'value': 's',
-            'why': 'La deviazione standard descrive la dispersione delle letture singole, mentre la media è più stabile.',
-        },
-        {
-            'value': 's/sqrt(n)*2',
-            'why': 'Il fattore due appartiene a un intervallo di confidenza più largo, estraneo alla formula.',
-        },
+        ('s/n', 'La media migliora come la radice del numero di misure, quindi la radice resta.'),
+        ('s*sqrt(n)', "Ripetere le misure riduce l'incertezza della media invece di aumentarla."),
+        ('s', 'La deviazione standard descrive la dispersione delle letture singole, mentre la media è più stabile.'),
+        ('s/sqrt(n)*2', 'Il fattore due appartiene a un intervallo di confidenza più largo, estraneo alla formula.'),
     ],
 )
 
@@ -218,13 +165,10 @@ modello(
     "Due lunghezze indipendenti valgono \\((120\\pm{{a}})\\) e \\((85\\pm{{b}})\\) millimetri. Quanto vale l'incertezza della loro somma?",
     format='\\({{valore|2}}\\ \\mathrm{mm}\\)',
     distractors=[
-        {
-            'value': 'a+b',
-            'why': 'La somma diretta vale per il caso peggiore, mentre misure indipendenti si combinano in quadratura.',
-        },
-        {'value': 'abs(a-b)', 'why': "La differenza sottostima l'incertezza, che cresce comunque sommando due misure."},
-        {'value': 'max(a,b)', 'why': "La maggiore delle due trascura il contributo dell'altra."},
-        {'value': '(a+b)/2', 'why': 'La media delle due incertezze non ha giustificazione statistica.'},
+        ('a+b', 'La somma diretta vale per il caso peggiore, mentre misure indipendenti si combinano in quadratura.'),
+        ('abs(a-b)', "La differenza sottostima l'incertezza, che cresce comunque sommando due misure."),
+        ('max(a,b)', "La maggiore delle due trascura il contributo dell'altra."),
+        ('(a+b)/2', 'La media delle due incertezze non ha giustificazione statistica.'),
     ],
 )
 
@@ -243,13 +187,10 @@ modello(
     'Una massa vale \\(({{x}}\\pm{{u}})\\) grammi. Quanto vale la sua incertezza relativa, in percento?',
     format='\\({{valore|2}}\\%\\)',
     distractors=[
-        {'value': '100*x/u', 'why': "Il rapporto va preso fra incertezza e valore, nell'ordine."},
-        {'value': 'u/x', 'why': 'Il rapporto va moltiplicato per cento per avere una percentuale.'},
-        {'value': '100*u/(x+u)', 'why': "Al denominatore va il valore misurato, senza aggiungere l'incertezza."},
-        {
-            'value': '10*u/x',
-            'why': 'Il fattore cento trasforma il rapporto in percentuale, mentre dieci lo lascia a metà strada.',
-        },
+        ('100*x/u', "Il rapporto va preso fra incertezza e valore, nell'ordine."),
+        ('u/x', 'Il rapporto va moltiplicato per cento per avere una percentuale.'),
+        ('100*u/(x+u)', "Al denominatore va il valore misurato, senza aggiungere l'incertezza."),
+        ('10*u/x', 'Il fattore cento trasforma il rapporto in percentuale, mentre dieci lo lascia a metà strada.'),
     ],
 )
 
@@ -268,13 +209,10 @@ modello(
     'Due laboratori misurano la stessa lunghezza e trovano valori che differiscono di \\({{d}}\\) millimetri, con incertezze \\({{ua}}\\) e \\({{ub}}\\) millimetri. Quante incertezze combinate separa i due risultati?',
     format='\\({{valore|2}}\\)',
     distractors=[
-        {'value': 'd/(ua+ub)', 'why': 'Le due incertezze si combinano in quadratura, con la somma dei quadrati.'},
-        {
-            'value': 'd/ua',
-            'why': 'Il confronto tiene conto di entrambe le incertezze, perché entrambe pesano sulla discrepanza.',
-        },
-        {'value': 'd/max(ua,ub)', 'why': "Prendere la maggiore trascura il contributo dell'altra misura."},
-        {'value': 'sqrt(ua*ua+ub*ub)/d', 'why': 'Il rapporto va costruito con la discrepanza al numeratore.'},
+        ('d/(ua+ub)', 'Le due incertezze si combinano in quadratura, con la somma dei quadrati.'),
+        ('d/ua', 'Il confronto tiene conto di entrambe le incertezze, perché entrambe pesano sulla discrepanza.'),
+        ('d/max(ua,ub)', "Prendere la maggiore trascura il contributo dell'altra misura."),
+        ('sqrt(ua*ua+ub*ub)/d', 'Il rapporto va costruito con la discrepanza al numeratore.'),
     ],
 )
 
@@ -293,10 +231,10 @@ modello(
     'Una riga con divisioni da \\({{div}}\\) decimi di millimetro misura una barra di circa \\({{L}}\\) millimetri. Quale incertezza di lettura si assume, in decimi di millimetro?',
     format='\\({{valore|1}}\\)',
     distractors=[
-        {'value': 'div', 'why': 'La divisione intera sovrastima la lettura, che si apprezza fino a metà tacca.'},
-        {'value': 'div*2', 'why': 'Il doppio della divisione non ha relazione con la risoluzione dello strumento.'},
-        {'value': 'div/4', 'why': 'Un quarto di divisione presume una lettura più fine di quella possibile a vista.'},
-        {'value': 'div/10', 'why': 'Un decimo di divisione richiede un nonio, assente da una riga semplice.'},
+        ('div', 'La divisione intera sovrastima la lettura, che si apprezza fino a metà tacca.'),
+        ('div*2', 'Il doppio della divisione non ha relazione con la risoluzione dello strumento.'),
+        ('div/4', 'Un quarto di divisione presume una lettura più fine di quella possibile a vista.'),
+        ('div/10', 'Un decimo di divisione richiede un nonio, assente da una riga semplice.'),
     ],
 )
 
@@ -373,13 +311,13 @@ modello(
     'Due punti allineati di una serie di misure valgono \\(({{x1}};{{m*x1+q}})\\) e \\(({{x2}};{{m*x2+q}})\\). Quanto vale la pendenza della retta che li unisce?',
     format='\\({{valore}}\\)',
     distractors=[
-        {'value': 'm+1', 'why': 'La pendenza è il rapporto fra le due differenze, senza aggiunte.'},
-        {'value': '0-m', 'why': 'Il segno della pendenza segue il verso di crescita delle ordinate.'},
-        {'value': 'm*2', 'why': 'Il rapporto fra le differenze va calcolato una volta sola.'},
-        {
-            'value': '(m*x2+q)/x2',
-            'why': "Il rapporto fra un'ordinata e la sua ascissa dà la pendenza soltanto se la retta passa per l'origine.",
-        },
+        ('m+1', 'La pendenza è il rapporto fra le due differenze, senza aggiunte.'),
+        ('0-m', 'Il segno della pendenza segue il verso di crescita delle ordinate.'),
+        ('m*2', 'Il rapporto fra le differenze va calcolato una volta sola.'),
+        (
+            '(m*x2+q)/x2',
+            "Il rapporto fra un'ordinata e la sua ascissa dà la pendenza soltanto se la retta passa per l'origine.",
+        ),
     ],
 )
 
@@ -398,13 +336,13 @@ modello(
     'Due grandezze seguono la legge \\(y={{k}}x^{{{n}}}\\). In un grafico con entrambi gli assi logaritmici, quanto vale la pendenza?',
     format='\\({{valore}}\\)',
     distractors=[
-        {
-            'value': 'k',
-            'why': "Il coefficiente davanti alla potenza sposta la retta in alto o in basso, mentre la pendenza viene dall'esponente.",
-        },
-        {'value': 'n+1', 'why': "La pendenza vale esattamente l'esponente della legge di potenza."},
-        {'value': '0-n', 'why': "Il segno della pendenza è quello dell'esponente."},
-        {'value': 'n*k', 'why': 'Il prodotto fra esponente e coefficiente non compare nella forma logaritmica.'},
+        (
+            'k',
+            "Il coefficiente davanti alla potenza sposta la retta in alto o in basso, mentre la pendenza viene dall'esponente.",
+        ),
+        ('n+1', "La pendenza vale esattamente l'esponente della legge di potenza."),
+        ('0-n', "Il segno della pendenza è quello dell'esponente."),
+        ('n*k', 'Il prodotto fra esponente e coefficiente non compare nella forma logaritmica.'),
     ],
 )
 
@@ -423,13 +361,13 @@ modello(
     'Una colonia ha circa \\(10^{{{p}}}\\) abitanti e ogni serra nutre circa \\(10^{{{g}}}\\) persone. Quante serre servono, in ordine di grandezza?',
     format='\\(10^{{{valore}}}\\)',
     distractors=[
-        {'value': 'p+g', 'why': 'Dividendo due potenze di dieci gli esponenti si sottraggono.'},
-        {
-            'value': 'g-p',
-            'why': "Il verso della divisione è abitanti diviso capienza, quindi la differenza va presa nell'altro ordine.",
-        },
-        {'value': 'p', 'why': 'Ignorare la capienza di una serra equivale a una serra per persona.'},
-        {'value': 'p-g+1', 'why': 'La sottrazione degli esponenti non lascia potenze in più.'},
+        ('p+g', 'Dividendo due potenze di dieci gli esponenti si sottraggono.'),
+        (
+            'g-p',
+            "Il verso della divisione è abitanti diviso capienza, quindi la differenza va presa nell'altro ordine.",
+        ),
+        ('p', 'Ignorare la capienza di una serra equivale a una serra per persona.'),
+        ('p-g+1', 'La sottrazione degli esponenti non lascia potenze in più.'),
     ],
 )
 
@@ -472,16 +410,10 @@ modello(
     "Una riga d'acciaio lunga \\({{L}}\\) millimetri, con coefficiente di dilatazione \\({{alpha}}\\cdot 10^{-6}\\ \\mathrm{K}^{-1}\\), si scalda di \\({{dT}}\\) kelvin. Di quanto si allunga, in micrometri?",
     format='\\({{valore|1}}\\ \\mathrm{\\mu m}\\)',
     distractors=[
-        {'value': 'L*alpha/1000', 'why': 'La dilatazione è proporzionale anche al salto di temperatura.'},
-        {
-            'value': 'L*dT/1000',
-            'why': 'Senza il coefficiente di dilatazione il risultato vale per qualunque materiale.',
-        },
-        {'value': 'alpha*dT/1000', 'why': 'La dilatazione cresce con la lunghezza iniziale dello strumento.'},
-        {
-            'value': 'L*alpha*dT/100',
-            'why': 'Il fattore mille viene dal coefficiente, espresso in milionesimi per kelvin.',
-        },
+        ('L*alpha/1000', 'La dilatazione è proporzionale anche al salto di temperatura.'),
+        ('L*dT/1000', 'Senza il coefficiente di dilatazione il risultato vale per qualunque materiale.'),
+        ('alpha*dT/1000', 'La dilatazione cresce con la lunghezza iniziale dello strumento.'),
+        ('L*alpha*dT/100', 'Il fattore mille viene dal coefficiente, espresso in milionesimi per kelvin.'),
     ],
 )
 
@@ -558,26 +490,12 @@ modello(
     "Una base è nota al \\({{ra}}\\) per cento e un'altezza al \\({{rb}}\\) per cento. Con quale incertezza relativa si conosce l'area, in percento?",
     format='\\({{valore|2}}\\%\\)',
     distractors=[
-        {
-            'value': 'ra+rb',
-            'why': 'La somma diretta vale per il caso peggiore, mentre misure indipendenti si combinano in quadratura.',
-        },
-        {'value': 'ra*rb', 'why': 'Le incertezze relative si combinano per somma di quadrati.'},
-        {'value': 'max(ra,rb)', 'why': "La maggiore delle due trascura il contributo dell'altra."},
-        {'value': '(ra+rb)/2', 'why': 'La media delle due incertezze non ha giustificazione statistica.'},
+        ('ra+rb', 'La somma diretta vale per il caso peggiore, mentre misure indipendenti si combinano in quadratura.'),
+        ('ra*rb', 'Le incertezze relative si combinano per somma di quadrati.'),
+        ('max(ra,rb)', "La maggiore delle due trascura il contributo dell'altra."),
+        ('(ra+rb)/2', 'La media delle due incertezze non ha giustificazione statistica.'),
     ],
 )
 
-banca = {
-    'schemaVersion': 1,
-    'unit': 'physics-01',
-    'planet': 25,
-    'discipline': 'Fisica',
-    'livello': 'base',
-    'title': 'Misure, unità e incertezza · modelli parametrici',
-    'nota': 'Ogni modello dichiara i parametri, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente e la formula di ciascun distrattore. Un seme estrae un quesito concreto.',
-    'templates': T,
-}
-p = pathlib.Path('content/quiz-modelli/physics-01.json')
-p.write_text(json.dumps(banca, ensure_ascii=False, indent=1) + '\n')
-print('modelli', len(T))
+B.scrivi()
+print('modelli', len(B.dati['templates']))
