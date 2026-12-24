@@ -10,7 +10,7 @@ Ogni pianeta esplorabile ha una carta d’identità generata da `src/worlds/geno
 
 - I tipi di stella sono cinque (nana rossa M, nana arancione K, nana gialla G, bianco-gialla F, bianco-azzurra A), sei sistemi per ciascun tipo. Il colore della luce è approssimato; il pigmento delle piante cambia con la stella per contrasto, ispirato alle ipotesi di astrobiologia sulle piante sotto stelle diverse.
 
-L’immagine con le 125 vedute dall’alto si rigenera con `node tools/render_genomes.mjs cartella` e `python3 tools/genome_sheet.py cartella foglio.png`. Le colonne «Giorno» dividono le durate in terzi (breve, medio, lungo); «Gravità» è relativa a un pianeta di raggio medio.
+L’immagine con le 125 vedute dall’alto si rigenera con `node tools/mondi/render_genomes.mjs cartella` e `python3 tools/mondi/genome_sheet.py cartella foglio.png`. Le colonne «Giorno» dividono le durate in terzi (breve, medio, lungo); «Gravità» è relativa a un pianeta di raggio medio.
 
 ## Matematica
 

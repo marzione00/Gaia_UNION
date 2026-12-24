@@ -1,6 +1,6 @@
 # Guida editoriale dei moduli didattici
 
-Questa guida fissa le regole con cui si scrivono i moduli didattici dei pianeti, introdotti con la versione 1.82.0. L'elenco dei moduli scritti, con i numeri di ciascuno, è in `docs/MODULI.md`, generato da `node scripts/moduli.mjs`; il formato dei file è descritto in `src/moduli/moduli.js`; `tests/moduli.test.mjs` controlla le regole misurabili.
+Questa guida fissa le regole con cui si scrivono i moduli didattici dei pianeti, introdotti con la versione 1.82.0. L'elenco dei moduli scritti, con i numeri di ciascuno, è in `docs/MODULI.md`, generato da `node scripts/indici/moduli.mjs`; il formato dei file è descritto in `src/moduli/moduli.js`; `tests/didattica/moduli.test.mjs` controlla le regole misurabili.
 
 ## Che cosa sono
 
@@ -59,4 +59,4 @@ L'autovalutazione occupa circa il 15% delle parole di un pianeta, fra il 12% e i
 
 ## I controlli
 
-`tests/moduli.test.mjs` controlla per ogni pianeta con moduli: almeno 17 moduli, tre capitoli di campo in apertura con almeno 1500 parole ciascuno e una banca di almeno 12 problemi in chiusura, almeno 12 tipi e tutte le famiglie, almeno tre moduli per livello, almeno 22 000 parole, l'autovalutazione fra il 12% e il 18%, che ogni esercizio abbia un livello e una soluzione, che i concetti dei moduli siano quelli della carta, i segnaposto e i calcoli, le fonti, i luoghi nella zona, i rimandi ai paragrafi del libro, lo stile, l'assenza di caratteri di controllo e le frasi ripetute fra pianeti; e che `content/moduli/index.json` e `docs/MODULI.md` corrispondano ai file.
+`tests/didattica/moduli.test.mjs` controlla per ogni pianeta con moduli: almeno 17 moduli, tre capitoli di campo in apertura con almeno 1500 parole ciascuno e una banca di almeno 12 problemi in chiusura, almeno 12 tipi e tutte le famiglie, almeno tre moduli per livello, almeno 22 000 parole, l'autovalutazione fra il 12% e il 18%, che ogni esercizio abbia un livello e una soluzione, che i concetti dei moduli siano quelli della carta, i segnaposto e i calcoli, le fonti, i luoghi nella zona, i rimandi ai paragrafi del libro, lo stile, l'assenza di caratteri di controllo e le frasi ripetute fra pianeti; e che `content/moduli/index.json` e `docs/MODULI.md` corrispondano ai file.

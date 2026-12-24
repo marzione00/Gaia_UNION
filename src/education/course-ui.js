@@ -11,7 +11,7 @@ import { descriptor } from '../models/curriculum.js';
 import { displayText, fittedRows } from '../ui/text-rows.js';
 import { palette } from '../ui/toolkit.js';
 import { ActivityUI } from './activity-ui.js';
-import { LEVELS, validateBundle } from './course-engine.js';
+import { validateBundle } from './course-engine.js';
 import { CourseScene } from './course-scene.js';
 
 export class CourseUI {
@@ -77,7 +77,5 @@ export class CourseUI {
         return t;
     }
 }
-
-export const rLevel = r => (LEVELS.includes(r.level) ? r.level : 'base');
 
 compose(CourseUI, recordMethods, layoutMethods, pageMethods, quizMethods, labMethods, sourcesMethods, semanticMethods);

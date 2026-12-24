@@ -11,7 +11,7 @@
  *   ::: domanda                    alternative «( ) testo | perché» con una sola «(x)»; nessun voto
  *
  *   ```python Titolo             codice in Python o in C++, con `>>> uscita` prima di ciò che stampa; il collaudo lo
- *                                  esegue davvero (tests/frontiera-codice.test.mjs)
+ *                                  esegue davvero (tests/frontiera/codice.test.mjs)
  *
  * In un esercizio, dentro `>>> soluzione`, righe `---` dividono lo svolgimento in passi che si scoprono uno alla volta.
  * Le voci `applica` e `approfondisci` in testa al file elencano le sezioni dei due livelli di lettura più alti. */

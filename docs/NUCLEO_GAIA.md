@@ -56,7 +56,7 @@ Con il Nucleo di Gaia la nave riceve un ottavo strumento, il computer di bordo, 
 
 ## Verifiche
 
-`tests/biosignatures.test.mjs` conta le firme e gli esiti sui 125 pianeti, controlla i valori dei mondi di riferimento e il rapporto fra Terra e Marte, verifica che l'intervallo del computer di bordo risolva la disequazione del flusso e che la posizione di ogni pianeta coincida con la zona della scheda, e controlla lo stile dei testi. `tests/instruments.test.mjs` verifica il computer di bordo, la riga «Vita» rivelata dalla discesa e l'indirizzo del Nucleo. I flussi applicativi portano a bordo l'analizzatore di biofirme, misurano un pianeta, verificano che la diagnosi resti da verificare, scendono in superficie e controllano l'esito nel Nucleo e la riga «Vita» nella scheda.
+`tests/mondi/biosignatures.test.mjs` conta le firme e gli esiti sui 125 pianeti, controlla i valori dei mondi di riferimento e il rapporto fra Terra e Marte, verifica che l'intervallo del computer di bordo risolva la disequazione del flusso e che la posizione di ogni pianeta coincida con la zona della scheda, e controlla lo stile dei testi. `tests/navigazione/instruments.test.mjs` verifica il computer di bordo, la riga «Vita» rivelata dalla discesa e l'indirizzo del Nucleo. I flussi applicativi portano a bordo l'analizzatore di biofirme, misurano un pianeta, verificano che la diagnosi resti da verificare, scendono in superficie e controllano l'esito nel Nucleo e la riga «Vita» nella scheda.
 
 ## Fonti
 

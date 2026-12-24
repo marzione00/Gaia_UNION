@@ -1,6 +1,6 @@
 # Esempi di esercizi dai sistemi della galassia
 
-Questo file mostra un esempio completo di ogni esercizio delle quattro serie descritte in `docs/GUIDA_DOCENTE.md`. Nel sito i numeri cambiano a ogni apertura, perché vengono dallo stato della simulazione in quel momento; qui sono fissati da un seme, per poterli leggere prima di una lezione. Il file è generato con `node scripts/esercizi-esempi.mjs` e `tests/serie.test.mjs` controlla che corrisponda al codice.
+Questo file mostra un esempio completo di ogni esercizio delle quattro serie descritte in `docs/GUIDA_DOCENTE.md`. Nel sito i numeri cambiano a ogni apertura, perché vengono dallo stato della simulazione in quel momento; qui sono fissati da un seme, per poterli leggere prima di una lezione. Il file è generato con `node scripts/documenti/esercizi-esempi.mjs` e `tests/spazio/serie.test.mjs` controlla che corrisponda al codice.
 
 Le serie legate al Rapporto usano il fronte della galassia con seme di sessione 7919, nel primo momento, a multipli di cinque minuti, in cui la serie contiene tutti i suoi esercizi. Gli esercizi sulle stazioni usano due stazioni del sistema «Acidi, redox e carbonio» con le scorte estratte come all'avvio dell'economia: la prima si ferma quando manca una merce, la seconda rallenta a metà ritmo.
 

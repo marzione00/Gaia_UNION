@@ -1,6 +1,6 @@
 # Le spedizioni
 
-Dalla versione 1.31.0 ogni pianeta offre tre spedizioni, fatte degli esercizi risolti del suo capitolo nel libro della galassia. La spedizione in orbita raccoglie gli esercizi di base, quella in superficie gli esercizi intermedi, quella in profondità gli esercizi avanzati. Le regole stanno in `src/navigation/expeditions.js`; le liste degli esercizi in `content/atlas/expeditions.json`, generato da `tools/build_expeditions.mjs`.
+Dalla versione 1.31.0 ogni pianeta offre tre spedizioni, fatte degli esercizi risolti del suo capitolo nel libro della galassia. La spedizione in orbita raccoglie gli esercizi di base, quella in superficie gli esercizi intermedi, quella in profondità gli esercizi avanzati. Le regole stanno in `src/navigation/expeditions.js`; le liste degli esercizi in `content/atlas/expeditions.json`, generato da `scripts/indici/expeditions.mjs`.
 
 ## Esercizi e domande
 
@@ -28,8 +28,8 @@ Una spedizione è completata quando tutti i suoi esercizi sono segnati come riso
 
 ## Salvataggio
 
-Gli esercizi segnati stanno nel salvataggio del browser, nel campo `solved`, come chiavi `unità#esercizio` (per esempio `physics-30#esercizio-4`). Il salvataggio accetta soltanto chiavi ben formate, senza doppioni e fino a 5000, più degli esercizi del libro; il diario esportato le conserva. Gli identificativi degli esercizi seguono l'ordine nel capitolo: se un capitolo cambia l'ordine dei suoi esercizi, `tools/build_expeditions.mjs` rigenera le liste e i test segnalano ogni esercizio fuori posto.
+Gli esercizi segnati stanno nel salvataggio del browser, nel campo `solved`, come chiavi `unità#esercizio` (per esempio `physics-30#esercizio-4`). Il salvataggio accetta soltanto chiavi ben formate, senza doppioni e fino a 5000, più degli esercizi del libro; il diario esportato le conserva. Gli identificativi degli esercizi seguono l'ordine nel capitolo: se un capitolo cambia l'ordine dei suoi esercizi, `scripts/indici/expeditions.mjs` rigenera le liste e i test segnalano ogni esercizio fuori posto.
 
 ## Verifiche
 
-`tests/expeditions.test.mjs` ricostruisce le liste dai capitoli, controlla che ogni esercizio stia in una sola spedizione e al suo livello, conta esercizi e domande, verifica il completamento di una spedizione e la rimozione di un segno, le domande dei percorsi di matematica, la pulizia del salvataggio e lo stile dei testi. I flussi applicativi completano la spedizione in orbita di «Radiazione termica e luce delle stelle», aprono il libro al primo esercizio della spedizione in superficie e completano la spedizione in orbita di «Disequazioni» con le domande del percorso. In Chromium il pulsante del lettore resta spento finché la soluzione è chiusa, si accende all'apertura e registra l'esercizio nel salvataggio.
+`tests/navigazione/expeditions.test.mjs` ricostruisce le liste dai capitoli, controlla che ogni esercizio stia in una sola spedizione e al suo livello, conta esercizi e domande, verifica il completamento di una spedizione e la rimozione di un segno, le domande dei percorsi di matematica, la pulizia del salvataggio e lo stile dei testi. I flussi applicativi completano la spedizione in orbita di «Radiazione termica e luce delle stelle», aprono il libro al primo esercizio della spedizione in superficie e completano la spedizione in orbita di «Disequazioni» con le domande del percorso. In Chromium il pulsante del lettore resta spento finché la soluzione è chiusa, si accende all'apertura e registra l'esercizio nel salvataggio.

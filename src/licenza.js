@@ -1,5 +1,5 @@
 /** Author and licence of GAIA (1.61.1), the same as in LICENSE, LICENSE.md, package.json and index.html:
- * tests/licenza.test.mjs keeps them in step. */
+ * tests/app/licenza.test.mjs keeps them in step. */
 export const AUTHOR = 'Marzio De Corato';
 export const LICENCE = Object.freeze({
     name: 'Creative Commons Attribuzione-NonCommerciale 4.0 Internazionale',

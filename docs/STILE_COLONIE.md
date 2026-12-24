@@ -1,6 +1,6 @@
 # Guida di stile delle colonie (1.66.0)
 
-Questa guida fissa il linguaggio visivo degli insediamenti umani sulle superfici dei pianeti. Il codice che la applica è in `src/worlds/architecture.js` (edifici, tavolozze, opere lungo le strade), `src/worlds/settlements.js` (pianta della colonia) e `src/worlds/people.js` (coloni); le verifiche automatiche sono in `tests/stile.test.mjs`.
+Questa guida fissa il linguaggio visivo degli insediamenti umani sulle superfici dei pianeti. Il codice che la applica è in `src/worlds/architecture.js` (edifici, tavolozze, opere lungo le strade), `src/worlds/settlements.js` (pianta della colonia) e `src/worlds/people.js` (coloni); le verifiche automatiche sono in `tests/mondi/stile.test.mjs`.
 
 ## Principio
 
@@ -50,4 +50,4 @@ Le colonie escludono gli archetipi terrestri, cioè tetti a falde, camini, porti
 
 ## Verifiche automatiche
 
-`tests/stile.test.mjs` controlla per un campione di pianeti che la tipologia segua la regola sulla carta, che i tipi di edificio appartengano alla tipologia e nessuno sia un archetipo terrestre, che i colori rispettino i limiti di saturazione, che coloni ed edifici abbiano le proporzioni indicate e che la pianta abbia l'edificio centrale, i raggi, gli anelli e almeno tre zone.
+`tests/mondi/stile.test.mjs` controlla per un campione di pianeti che la tipologia segua la regola sulla carta, che i tipi di edificio appartengano alla tipologia e nessuno sia un archetipo terrestre, che i colori rispettino i limiti di saturazione, che coloni ed edifici abbiano le proporzioni indicate e che la pianta abbia l'edificio centrale, i raggi, gli anelli e almeno tre zone.

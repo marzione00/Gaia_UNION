@@ -2,7 +2,7 @@
  * dialect of the book (src/book/markdown.js) under content/moduli/<unit>/, with a front matter that gives the
  * kind, the level, the minutes, the places of the zone where the module stands and the calculations made with
  * the numbers of the planet. Pure functions: the numbers, the placeholders, the counts and the places, used by
- * the app (src/moduli/vista.js), by scripts/moduli.mjs and by the tests.
+ * the app (src/moduli/vista.js), by scripts/indici/moduli.mjs and by the tests.
  *
  *   ---
  *   id: m03

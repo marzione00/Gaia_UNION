@@ -1,7 +1,7 @@
 /** The notebook of the explorer and the light of the map (1.94.0). The notebook, a tab of the diary, shows the
  * milestones of learning as stamps, the passport of the planets and the plates of the species registered; the
  * light of each area of the map grows with the modules read, the planets explored and the units completed in it.
- * Pure functions over numbers that src/app.js gathers from the diary; tests/taccuino.test.mjs checks them. */
+ * Pure functions over numbers that src/app.js gathers from the diary; tests/navigazione/taccuino.test.mjs checks them. */
 
 /** The milestones: what counts (`stat`), how much (`goal`) and the mark printed on the stamp. */
 export const MILESTONES = Object.freeze([

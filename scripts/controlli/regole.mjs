@@ -17,7 +17,9 @@ const righeFunzione = {
     meta: {
         type: 'suggestion',
         schema: [{ type: 'integer', minimum: 1 }],
-        messages: { lunga: '«{{nome}}» ha {{righe}} righe proprie, il massimo è {{massimo}}: dividila in parti con un nome.' }
+        messages: {
+            lunga: '«{{nome}}» ha {{righe}} righe proprie, il massimo è {{massimo}}: dividila in parti con un nome.'
+        }
     },
     create(contesto) {
         const massimo = contesto.options[0] ?? 150,
@@ -31,7 +33,11 @@ const righeFunzione = {
                     totale = nodo.loc.end.line - nodo.loc.start.line + 1,
                     righe = totale - interne;
                 if (righe > massimo)
-                    contesto.report({ node: nodo, messageId: 'lunga', data: { nome: nome ?? 'funzione', righe, massimo } });
+                    contesto.report({
+                        node: nodo,
+                        messageId: 'lunga',
+                        data: { nome: nome ?? 'funzione', righe, massimo }
+                    });
                 const fuori = aperte.at(-1);
                 if (fuori) fuori.interne += nome && totale > 3 ? totale - 1 : interne;
             }

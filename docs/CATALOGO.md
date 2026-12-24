@@ -1,6 +1,6 @@
 # Catalogo delle stazioni e delle navi
 
-Questo file elenca i 997 modelli della galassia: 564 stazioni e 433 navi di 275 tipi e classi, di cui 218 della flotta di difesa. È generato dal codice con `node scripts/craft-catalogue.mjs` (`src/craft/registry.js`), e `tests/catalogo.test.mjs` controlla che corrisponda. Nel sito gli stessi modelli si guardano nel catalogo 3D, che si apre dalla schermata di ogni sistema; la costruzione dei modelli, gli stili e l'economia sono descritti in `docs/STAZIONI_NAVI.md`.
+Questo file elenca i 997 modelli della galassia: 564 stazioni e 433 navi di 275 tipi e classi, di cui 218 della flotta di difesa. È generato dal codice con `node scripts/documenti/craft-catalogue.mjs` (`src/craft/registry.js`), e `tests/spazio/catalogo.test.mjs` controlla che corrisponda. Nel sito gli stessi modelli si guardano nel catalogo 3D, che si apre dalla schermata di ogni sistema; la costruzione dei modelli, gli stili e l'economia sono descritti in `docs/STAZIONI_NAVI.md`.
 
 ## Provenienza
 

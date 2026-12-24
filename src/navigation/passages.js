@@ -1,4 +1,4 @@
-/** Passages between star systems (content/atlas/passages.json, built by tools/build_passages.mjs) and the
+/** Passages between star systems (content/atlas/passages.json, built by scripts/indici/passages.mjs) and the
  * part of the map the student has discovered. A passage opens when one of its references has been met:
  * the chapter section that contains the link has been read to its end, or the guided path that lists the
  * connection has reached its connections stage. Visiting a system and opening a passage never awards

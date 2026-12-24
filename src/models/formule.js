@@ -1,5 +1,5 @@
 /** La relazione principale di ogni unità, scritta per il compositore delle formule (3.1.0). Dice la stessa cosa del
- * campo `formula` del modello in curriculum.js, che resta la forma in testo semplice; tests/fogli.test.mjs controlla
+ * campo `formula` del modello in curriculum.js, che resta la forma in testo semplice; tests/app/fogli.test.mjs controlla
  * che le due abbiano le stesse grandezze e gli stessi numeri. */
 import { inglese } from '../lingua.js';
 const F = {

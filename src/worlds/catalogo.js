@@ -3,8 +3,8 @@
  * the rovers of the explorer. Species, specs and bodies come from the identity cards through the same
  * functions the surfaces use. Which building types a colony or a village actually built, and the body and the
  * names of each native people, depend on the ground, so they
- * are read from the index content/worlds/modelli.json, written by `node scripts/catalogo-mondi.mjs` from the
- * built surfaces; tests/mondi.test.mjs checks that the index matches the code. */
+ * are read from the index content/worlds/modelli.json, written by `node scripts/indici/catalogo-mondi.mjs` from the
+ * built surfaces; tests/mondi/mondi.test.mjs checks that the index matches the code. */
 import { planetGenomes, planetSpecies, planetEndemics } from './surface.js';
 import { bodyMesh } from './bodyplan.js';
 import { archMesh } from './architecture.js';

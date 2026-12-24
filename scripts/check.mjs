@@ -1,5 +1,5 @@
-import { checkCurriculum } from './check-curriculum.mjs';
-import { checkMissions } from './check-missions.mjs';
+import { checkCurriculum } from './controlli/check-curriculum.mjs';
+import { checkMissions } from './controlli/check-missions.mjs';
 import { DOCUMENTS, docOf } from '../src/documents.js';
 /** Validate local references and rendering assets; optional HTTP smoke is separate. */
 import { readFileSync, existsSync, readdirSync, statSync, writeFileSync } from 'node:fs';

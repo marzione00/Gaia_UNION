@@ -18,7 +18,7 @@ const types = {
 };
 createServer(async (req, res) => {
     try {
-        let url = new URL(req.url, 'http://localhost');
+        const url = new URL(req.url, 'http://localhost');
         const target = resolve(root, '.' + decodeURIComponent(url.pathname));
         if (target !== root && !target.startsWith(root + sep)) {
             res.writeHead(403).end();

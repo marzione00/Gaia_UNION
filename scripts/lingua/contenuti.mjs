@@ -110,7 +110,7 @@ function voce(o, dizio, com, conto) {
     conto.no += c.no;
     return c.no ? { ...t, italiano: true } : t;
 }
-/** La carta di un pianeta dal suo testo inglese, con i numeri e i nomi al loro posto, come scripts/moduli.mjs fa per
+/** La carta di un pianeta dal suo testo inglese, con i numeri e i nomi al loro posto, come scripts/indici/moduli.mjs fa per
  * quella italiana. */
 export function cartaInglese(u, { indice, pianeta, colonia, villaggio }) {
     const f = path.join(LING, 'moduli', u, 'carta.md');

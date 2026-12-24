@@ -46,7 +46,7 @@ Ogni mondo rimanda ad alcuni capitoli del libro: «Atmosfere, effetto serra e cl
 
 ## Verifiche
 
-`tests/regions.test.mjs` controlla aree, unità e nubi dei quattro bracci, la divisione dei passaggi in corsie e porte di salto, l'apertura di una porta di salto con una sezione letta, la formula di Gough, il risultato del modello per la Terra dell'Archeano, i dati dei mondi rispetto alle schede NASA e ai valori dello squilibrio, la registrazione delle visite e lo stile dei testi. `tests/cosmos.test.mjs` controlla che ogni sistema appartenga alla nube del suo braccio e che ogni nube sia più vicina, in media, al proprio braccio che agli altri. I flussi applicativi aprono la regione dall'avamposto, tornano alla mappa con il braccio evidenziato e visitano due mondi di sintesi.
+`tests/navigazione/regions.test.mjs` controlla aree, unità e nubi dei quattro bracci, la divisione dei passaggi in corsie e porte di salto, l'apertura di una porta di salto con una sezione letta, la formula di Gough, il risultato del modello per la Terra dell'Archeano, i dati dei mondi rispetto alle schede NASA e ai valori dello squilibrio, la registrazione delle visite e lo stile dei testi. `tests/spazio/cosmos.test.mjs` controlla che ogni sistema appartenga alla nube del suo braccio e che ogni nube sia più vicina, in media, al proprio braccio che agli altri. I flussi applicativi aprono la regione dall'avamposto, tornano alla mappa con il braccio evidenziato e visitano due mondi di sintesi.
 
 ## Fonti
 

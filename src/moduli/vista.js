@@ -1,7 +1,7 @@
 /** The teaching modules of a planet on screen (1.82.0): the list of the modules, grouped by family, with filters
  * by family and level, and the module itself in the reading layer of the book (src/book/reader.js). Both are
  * HTML over the 3D scene, so the exploration under them keeps its place. The index of the modules
- * (content/moduli/index.json, written by scripts/moduli.mjs) is small; the text of a module is fetched when it
+ * (content/moduli/index.json, written by scripts/indici/moduli.mjs) is small; the text of a module is fetched when it
  * is opened, and its numbers are those of its planet (src/moduli/moduli.js). */
 import { escapeHtml } from '../book/markdown.js';
 import { BookReader } from '../book/reader.js';

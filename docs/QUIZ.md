@@ -1,6 +1,6 @@
 # Quiz a risposta multipla
 
-Questo file è generato da `node scripts/quiz.mjs` a partire da `content/quizzes/`; `tests/quiz.test.mjs` controlla che corrisponda ai file delle banche. Il formato è descritto in `docs/GUIDA_QUIZ.md`.
+Questo file è generato da `node scripts/indici/quiz.mjs` a partire da `content/quizzes/`; `tests/quiz/quiz.test.mjs` controlla che corrisponda ai file delle banche. Il formato è descritto in `docs/GUIDA_QUIZ.md`.
 
 Ogni unità con moduli ha una banca di 30 quesiti sul proprio argomento e ogni disciplina una banca di 60 quesiti che attraversano le sue unità. I quesiti hanno cinque alternative con una sola risposta corretta, una spiegazione della risposta e una spiegazione per ciascun distrattore; il punteggio vale un punto per una risposta corretta, zero per una omessa e meno un quarto di punto per una errata, come nei test di ammissione.
 

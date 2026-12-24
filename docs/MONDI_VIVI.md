@@ -4,14 +4,14 @@ La serie, dalla 1.62.0 alla 1.69.0, trasforma le superfici dei 125 pianeti in lu
 
 | Versione | Contenuto | Documentazione | Test |
 |---|---|---|---|
-| 1.62.0 | Terreno dalla sfera: il suolo del sito di atterraggio è il pezzo di pianeta della mappa d'orbita, con gli stessi mari, coste e colori, e anelli fino all'orizzonte | `docs/GRAPHICS.md`, «Terreno dalla sfera (1.62.0)» | `tests/terreno.test.mjs` |
-| 1.63.0 | Vita: 1388 specie sui 107 pianeti abitati, ciascuna con un piano corporeo dalla carta, reti alimentari, individui in due livelli di dettaglio | `docs/GRAPHICS.md`, «Vita (1.63.0)» | `tests/specie.test.mjs` |
-| 1.64.0 | Città e abitanti: una colonia su ogni pianeta, villaggi di popoli nativi su 40 pianeti, terreno spianato sotto strade e case | `docs/GRAPHICS.md`, «Città e abitanti (1.64.0)» | `tests/citta.test.mjs` |
-| 1.65.0 | Ecosistemi, giorno e notte: mandrie, predatori, stormi e colonie alla deriva in simulazione; il sole del sito; il pannello «Che cosa succede» a terra | `docs/GRAPHICS.md`, «Ecosistemi, giorno e notte (1.65.0)» | `tests/ecosistemi.test.mjs` |
-| 1.66.0 | Stile delle colonie: avamposti sigillati, insediamenti simbiotici e città adattate, con edifici nel linguaggio delle stazioni e pianta a raggiera | `docs/STILE_COLONIE.md` e `docs/GRAPHICS.md`, «Stile delle colonie (1.66.0)» | `tests/stile.test.mjs` |
-| 1.67.0 | Natura e popoli nativi: specie, nativi e villaggi modellati come superfici lisce | `docs/GRAPHICS.md`, «Natura e popoli nativi (1.67.0)» | `tests/natura.test.mjs` |
-| 1.68.0 | Esplorazione da videogioco: esploratore in terza persona, rover, joystick, salto con la gravità del pianeta, scanner | `docs/GRAPHICS.md`, «Esplorazione da videogioco (1.68.0)» | `tests/esploratore.test.mjs` |
-| 1.69.0 | Catalogo dei 2868 modelli dei mondi nel catalogo 3D, questa pagina, il collaudo della serie e le prestazioni misurate | `docs/CATALOGO_MONDI.md`, `docs/PRESTAZIONI_MONDI.md` | `tests/mondi.test.mjs` |
+| 1.62.0 | Terreno dalla sfera: il suolo del sito di atterraggio è il pezzo di pianeta della mappa d'orbita, con gli stessi mari, coste e colori, e anelli fino all'orizzonte | `docs/GRAPHICS.md`, «Terreno dalla sfera (1.62.0)» | `tests/mondi/terreno.test.mjs` |
+| 1.63.0 | Vita: 1388 specie sui 107 pianeti abitati, ciascuna con un piano corporeo dalla carta, reti alimentari, individui in due livelli di dettaglio | `docs/GRAPHICS.md`, «Vita (1.63.0)» | `tests/mondi/specie.test.mjs` |
+| 1.64.0 | Città e abitanti: una colonia su ogni pianeta, villaggi di popoli nativi su 40 pianeti, terreno spianato sotto strade e case | `docs/GRAPHICS.md`, «Città e abitanti (1.64.0)» | `tests/mondi/citta.test.mjs` |
+| 1.65.0 | Ecosistemi, giorno e notte: mandrie, predatori, stormi e colonie alla deriva in simulazione; il sole del sito; il pannello «Che cosa succede» a terra | `docs/GRAPHICS.md`, «Ecosistemi, giorno e notte (1.65.0)» | `tests/mondi/ecosistemi.test.mjs` |
+| 1.66.0 | Stile delle colonie: avamposti sigillati, insediamenti simbiotici e città adattate, con edifici nel linguaggio delle stazioni e pianta a raggiera | `docs/STILE_COLONIE.md` e `docs/GRAPHICS.md`, «Stile delle colonie (1.66.0)» | `tests/mondi/stile.test.mjs` |
+| 1.67.0 | Natura e popoli nativi: specie, nativi e villaggi modellati come superfici lisce | `docs/GRAPHICS.md`, «Natura e popoli nativi (1.67.0)» | `tests/mondi/natura.test.mjs` |
+| 1.68.0 | Esplorazione da videogioco: esploratore in terza persona, rover, joystick, salto con la gravità del pianeta, scanner | `docs/GRAPHICS.md`, «Esplorazione da videogioco (1.68.0)» | `tests/mondi/esploratore.test.mjs` |
+| 1.69.0 | Catalogo dei 2868 modelli dei mondi nel catalogo 3D, questa pagina, il collaudo della serie e le prestazioni misurate | `docs/CATALOGO_MONDI.md`, `docs/PRESTAZIONI_MONDI.md` | `tests/mondi/mondi.test.mjs` |
 
 ## Che cosa contiene un pianeta
 
@@ -42,15 +42,15 @@ Il diario della colonia spiega con la fisica la forma degli edifici: la parete d
 
 Il catalogo 3D, che si apre dalla schermata di ogni sistema o dal pulsante «3D» dell'esplorazione, ha due famiglie: «Spazio», con i 997 modelli delle stazioni e delle navi, e «Mondi», con i 2868 modelli delle superfici, in tutto 3865. I modelli dei mondi sono 1388 specie, 1201 edifici delle colonie, 200 edifici dei villaggi, 40 popoli nativi, 36 coloni e 3 rover; si scelgono per sistema o in tutta la galassia, con i gruppi «Specie», «Edifici» e «Abitanti e rover». Ogni modello si costruisce con le stesse funzioni delle superfici, prima nella versione semplificata e poi in quella dettagliata; animali e abitanti camminano sul posto, gli uccelli battono le ali. La scheda riporta il pianeta, le misure in metri e una descrizione. L'elenco completo è in `docs/CATALOGO_MONDI.md`.
 
-Quali tipi di edificio ha costruito una colonia o un villaggio, il corpo dei nativi e i nomi dipendono dal terreno del sito; il sito li legge da un indice di 27 kB, `content/worlds/modelli.json`, scritto da `node scripts/catalogo-mondi.mjs` a partire dalle superfici costruite, così il catalogo non deve costruire 125 superfici.
+Quali tipi di edificio ha costruito una colonia o un villaggio, il corpo dei nativi e i nomi dipendono dal terreno del sito; il sito li legge da un indice di 27 kB, `content/worlds/modelli.json`, scritto da `node scripts/indici/catalogo-mondi.mjs` a partire dalle superfici costruite, così il catalogo non deve costruire 125 superfici.
 
 ## Collaudo della serie
 
-I test della serie sono 40, in otto file elencati nella tabella delle versioni. `tests/mondi.test.mjs` ricostruisce le superfici dei 125 pianeti e controlla che l'indice e `docs/CATALOGO_MONDI.md` corrispondano al codice, che ognuno dei 2868 modelli si costruisca nei due livelli di dettaglio con meno triangoli nel secondo, che ogni modello abbia un indirizzo valido del catalogo, che i documenti della serie rimandino a unità esistenti e che le misure rispettino i limiti. Il collaudo di ogni versione, con i test, i controlli delle risorse, la distribuzione servita via HTTP, i flussi applicativi, l'atlante in Chromium e le immagini delle superfici, è in `docs/QA.md`.
+I test della serie sono 40, in otto file elencati nella tabella delle versioni. `tests/mondi/mondi.test.mjs` ricostruisce le superfici dei 125 pianeti e controlla che l'indice e `docs/CATALOGO_MONDI.md` corrispondano al codice, che ognuno dei 2868 modelli si costruisca nei due livelli di dettaglio con meno triangoli nel secondo, che ogni modello abbia un indirizzo valido del catalogo, che i documenti della serie rimandino a unità esistenti e che le misure rispettino i limiti. Il collaudo di ogni versione, con i test, i controlli delle risorse, la distribuzione servita via HTTP, i flussi applicativi, l'atlante in Chromium e le immagini delle superfici, è in `docs/QA.md`.
 
 ## Prestazioni
 
-`docs/PRESTAZIONI_MONDI.md` riporta le misure sui 125 pianeti, generate da `node scripts/prestazioni-mondi.mjs` con il contatore delle chiamate di disegno di `scripts/prestazioni.mjs`. Con il dettaglio alto un fotogramma di superficie richiede al più 101 chiamate di disegno e 1,06 milioni di triangoli, con l'esploratore in corsa; con la grafica leggera al più 0,59 milioni di triangoli. Maglie e istanze di una superficie occupano da 16,6 a 21,5 MiB; i tempi di costruzione e di preparazione dei fotogrammi sono nelle tabelle del documento. Dalla 1.70.0 le misure riguardano anche il suolo in streaming della serie «Mondi aperti» e un rover a 1,3 km dalla base.
+`docs/PRESTAZIONI_MONDI.md` riporta le misure sui 125 pianeti, generate da `node scripts/documenti/prestazioni-mondi.mjs` con il contatore delle chiamate di disegno di `scripts/documenti/prestazioni.mjs`. Con il dettaglio alto un fotogramma di superficie richiede al più 101 chiamate di disegno e 1,06 milioni di triangoli, con l'esploratore in corsa; con la grafica leggera al più 0,59 milioni di triangoli. Maglie e istanze di una superficie occupano da 16,6 a 21,5 MiB; i tempi di costruzione e di preparazione dei fotogrammi sono nelle tabelle del documento. Dalla 1.70.0 le misure riguardano anche il suolo in streaming della serie «Mondi aperti» e un rover a 1,3 km dalla base.
 
 ## Limiti
 

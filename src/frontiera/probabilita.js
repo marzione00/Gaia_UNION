@@ -1,5 +1,5 @@
 /** I conti del caso (3.6.0): leggi discrete e continue, un generatore ripetibile, il teorema di Bayes, le tabelle congiunte,
- * l'entropia e il codice di Huffman. Funzioni pure, provate da tests/frontiera-motori.test.mjs. */
+ * l'entropia e il codice di Huffman. Funzioni pure, provate da tests/frontiera/motori.test.mjs. */
 
 /** Numeri fra 0 e 1, sempre gli stessi con lo stesso seme. */
 export function generatore(seme = 1) {

@@ -1,6 +1,6 @@
 # Varietà delle zone di atterraggio
 
-Questo file è generato da `node scripts/varieta.mjs`; `tests/collaudo-mondi.test.mjs` controlla che corrisponda al codice.
+Questo file è generato da `node scripts/documenti/varieta.mjs`; `tests/mondi/collaudo-mondi.test.mjs` controlla che corrisponda al codice.
 
 La serie «Mondi aperti» chiede zone in cui ogni 300-500 m si incontri qualcosa di nuovo e nessun pianeta somigli a un altro. Le due richieste si misurano così. La zona di 4 × 4 km di ogni pianeta è coperta da punti a 50 m l’uno dall’altro; su ogni punto di terraferma si misura la distanza dalla novità più vicina, cioè il più vicino fra la base, gli insediamenti, i luoghi della carta, i siti, i luoghi rari e i luoghi minori, oppure il più vicino punto di un altro bioma, con una distanza a scacchiera sulla griglia. Per confrontare i pianeti, ogni zona è descritta dalla famiglia del pianeta, dallo stile del terreno, dal tipo di colonia, dalla presenza di un villaggio, dai biomi, dai tipi di sito e dai tipi di luogo raro; la somiglianza di due zone è la quota di queste caratteristiche che hanno in comune (indice di Jaccard). I luoghi minori restano fuori dal confronto, perché i loro sette tipi si ripetono su quasi ogni pianeta.
 

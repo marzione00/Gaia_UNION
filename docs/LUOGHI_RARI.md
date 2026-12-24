@@ -1,6 +1,6 @@
 # Luoghi naturali rari delle zone di atterraggio
 
-Questo file è generato da `node scripts/rari.mjs` a partire da `src/worlds/wonders.js`; `tests/rari.test.mjs` controlla che corrisponda al codice.
+Questo file è generato da `node scripts/documenti/rari.mjs` a partire da `src/worlds/wonders.js`; `tests/mondi/rari.test.mjs` controlla che corrisponda al codice.
 
 Dalla versione 1.74.0 la zona di atterraggio di ogni pianeta ospita da 3 a 9 luoghi naturali rari, in mediana 7: in tutto 835 sui 125 pianeti, di 16 tipi. Ogni tipo compare al più una volta per pianeta, soltanto dove la fisica del pianeta lo permette e soltanto nei biomi in cui si forma; un pianeta ne ha al più 9. I luoghi rari distano almeno 300 unità (477 m) l’uno dall’altro e 380 unità (605 m) dalla base, stanno lontano dai siti costruiti e su un terreno adatto: in piano, sul bordo dell’acqua per le stromatoliti, su un pendio per le terrazze di travertino. La distanza mediana fra un luogo raro e il più vicino è di 777 m.
 

@@ -86,7 +86,7 @@ Uno spunto per la lezione: tracciare su un grafico la crescita lineare e quella 
 
 ## File
 
-Gli esercizi sono in `src/craft/esercizi.js`, `src/craft/esercizi-catene.js`, `src/craft/esercizi-energia.js` e `src/craft/esercizi-crescita.js`; l'indice delle serie è in `src/craft/esercizi-indice.js`. I controlli sono in `tests/esercizi.test.mjs`, `tests/catene.test.mjs`, `tests/energia.test.mjs`, `tests/crescita.test.mjs` e, per la serie intera, in `tests/serie.test.mjs`. Gli esempi si rigenerano con `node scripts/esercizi-esempi.mjs`.
+Gli esercizi sono in `src/craft/esercizi.js`, `src/craft/esercizi-catene.js`, `src/craft/esercizi-energia.js` e `src/craft/esercizi-crescita.js`; l'indice delle serie è in `scripts/documenti/esercizi-indice.mjs`. I controlli sono in `tests/spazio/esercizi.test.mjs`, `tests/spazio/catene.test.mjs`, `tests/spazio/energia.test.mjs`, `tests/spazio/crescita.test.mjs` e, per la serie intera, in `tests/spazio/serie.test.mjs`. Gli esempi si rigenerano con `node scripts/documenti/esercizi-esempi.mjs`.
 
 ## Una prova per la classe
 

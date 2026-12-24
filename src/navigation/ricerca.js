@@ -1,7 +1,7 @@
 /** The search of the whole site (1.92.0): one list of entries, built from the units, the areas of the map, the
  * chapters of the book and their sections, the teaching modules, the paths, the laboratories, the pages of the
  * site and, for each planet, the species and the main places of its landing zone (content/ricerca/indice.json,
- * written by scripts/ricerca.mjs). Each entry has a kind, a title, a line that places it, the text in which it is
+ * written by scripts/indici/ricerca.mjs). Each entry has a kind, a title, a line that places it, the text in which it is
  * sought and the place it leads to (`go`), a plain object that src/app.js turns into a route. Pure functions,
  * used by the page of the search (src/navigation/ricerca-vista.js) and by the tests. */
 import { normalize } from '../moduli/biblioteca.js';

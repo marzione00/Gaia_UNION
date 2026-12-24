@@ -4,7 +4,7 @@
  * with the written solution: a self-assessment, declared as such. The mathematics units have no chapter;
  * their orbit expedition is made of the questions of the guided path, graded by the path itself, and their
  * other two expeditions wait for a chapter. The lists are in content/atlas/expeditions.json, built by
- * tools/build_expeditions.mjs. Expeditions never lock content: the chapters and the paths stay open. */
+ * scripts/indici/expeditions.mjs. Expeditions never lock content: the chapters and the paths stay open. */
 
 /** The three expeditions, from the orbit downwards. */
 export const EXPEDITIONS = Object.freeze([

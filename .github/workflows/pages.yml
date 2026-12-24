@@ -39,15 +39,15 @@ jobs:
           python -m pip install playwright==1.64.1
           python -m playwright install --with-deps chromium
       - name: Real WebGL atlas interactions
-        run: xvfb-run -a python tools/qa_atlas_browser.py --root dist
+        run: xvfb-run -a python tools/collaudo/atlas.py --root dist
       - name: Light edition, teacher page, English edition and frontier
         run: |
           python -m http.server 8137 -d dist &
           sleep 2
-          python tools/qa_leggera_browser.py
-          GAIA_URL=http://127.0.0.1:8137 python tools/qa_inglese_browser.py
+          python tools/collaudo/leggera.py
+          GAIA_URL=http://127.0.0.1:8137 python tools/collaudo/inglese.py
           # The lessons one by one are opened before each merge, on the author's machine: here the labs, the maps and the 3D site.
-          GAIA_PARTI=giri,sito,ammasso python tools/qa_frontiera_browser.py
+          GAIA_PARTI=giri,sito,ammasso python tools/collaudo/frontiera.py
       - name: Save browser report and screenshots
         if: always()
         uses: actions/upload-artifact@v7
@@ -79,7 +79,7 @@ jobs:
         run: |
           python -m http.server 8137 -d dist &
           sleep 2
-          xvfb-run -a python tools/qa_webkit.py
+          xvfb-run -a python tools/collaudo/webkit.py
   deploy:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     needs: [build, browser]

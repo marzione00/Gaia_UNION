@@ -101,7 +101,7 @@ export function findList(s) {
             ...(s.rares || []),
             ...(s.pad ? [{ x: s.pad.x, z: s.pad.z, r: 42 }] : [])
         ]);
-    // The points of dry land, as in scripts/varieta.mjs, with the square of their distance from the nearest place to see.
+    // The points of dry land, as in scripts/documenti/varieta.mjs, with the square of their distance from the nearest place to see.
     const LX = [],
         LZ = [];
     for (let j = 0; j < n; j++)

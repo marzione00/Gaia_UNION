@@ -2,8 +2,7 @@
 import { docOf, DOCUMENTS } from '../../documents.js';
 import { clamp, color } from '../../renderer/math.js';
 import { palette, theme } from '../../ui/toolkit.js';
-import { courseProgress } from '../course-engine.js';
-import { rLevel } from '../course-ui.js';
+import { courseProgress, LEVELS } from '../course-engine.js';
 
 // What a path of the units covers, where it differs from the school programme (1.109.0).
 export const PATH_NOTES = { 'sector-3': 'Percorso di astrobiologia, complementare al programma di scienze naturali.' };
@@ -77,7 +76,14 @@ export const sourcesMethods = {
                 ? this.api.openPDF(d.originalSource.pdfPages[0], docOf(d.originalSource))
                 : this.api.download(
                       'GAIA_' + this.id + '_testo.txt',
-                      d.steps.map(s => s.title + '\n' + s.text[rLevel(this.record)].join('\n\n')).join('\n\n'),
+                      d.steps
+                          .map(
+                              s =>
+                                  s.title +
+                                  '\n' +
+                                  s.text[LEVELS.includes(this.record.level) ? this.record.level : 'base'].join('\n\n')
+                          )
+                          .join('\n\n'),
                       'text/plain;charset=utf-8'
                   )
         );

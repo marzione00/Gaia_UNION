@@ -1,6 +1,6 @@
 # Meteo delle zone di atterraggio
 
-Questo file è generato da `node scripts/meteo.mjs` a partire da `src/worlds/weather.js`; `tests/meteo.test.mjs` controlla che corrisponda al codice.
+Questo file è generato da `node scripts/documenti/meteo.mjs` a partire da `src/worlds/weather.js`; `tests/mondi/meteo.test.mjs` controlla che corrisponda al codice.
 
 Dalla versione 1.79.0 ogni zona di atterraggio ha il proprio meteo, ricavato dalla carta d'identità del pianeta: la pressione, la temperatura media, la quota di anidride carbonica e la famiglia dicono quali fenomeni l'aria, l'acqua e il calore permettono. I tipi sono 7: cielo sereno, cielo coperto, pioggia, neve, nebbia, tempesta di polvere e pioggia di cenere. I 22 pianeti senza atmosfera restano sempre sereni e senza vento.
 

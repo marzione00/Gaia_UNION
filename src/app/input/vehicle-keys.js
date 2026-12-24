@@ -1,5 +1,5 @@
 /** The keys of the explorer on foot, of the ship in flight and of the cruiser. The guide of the keys describes them
- * (src/navigation/tasti.js) and tests/tasti.test.mjs compares the two. */
+ * (src/navigation/tasti.js) and tests/app/tasti.test.mjs compares the two. */
 import { input } from '../core/input.js';
 import { state } from '../core/state.js';
 import { covered, moored } from '../core/where.js';

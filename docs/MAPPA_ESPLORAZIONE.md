@@ -13,7 +13,7 @@ Due aree sono unite da un passaggio quando almeno un'unità della prima rimanda 
 - i collegamenti fra capitoli del libro, cioè i link `unit:` dei 100 capitoli scritti, ciascuno con la sezione che lo contiene;
 - i collegamenti e i prerequisiti dei 125 percorsi guidati.
 
-Il file `content/atlas/passages.json`, generato da `tools/build_passages.mjs`, contiene 147 passaggi fra le 30 aree, con 624 rimandi: 426 dai capitoli e 198 dai percorsi. I passaggi interni a un braccio sono corsie (78); quelli fra due bracci, cioè fra due discipline, sono porte di salto (69). Ogni area ha da 3 a 16 passaggi; le più collegate sono «Funzioni e variazione» e «La vita e la cellula», con 16 ciascuna, ed «Elettromagnetismo e quanti», con 15. La rete collega tutte le aree.
+Il file `content/atlas/passages.json`, generato da `scripts/indici/passages.mjs`, contiene 147 passaggi fra le 30 aree, con 624 rimandi: 426 dai capitoli e 198 dai percorsi. I passaggi interni a un braccio sono corsie (78); quelli fra due bracci, cioè fra due discipline, sono porte di salto (69). Ogni area ha da 3 a 16 passaggi; le più collegate sono «Funzioni e variazione» e «La vita e la cellula», con 16 ciascuna, ed «Elettromagnetismo e quanti», con 15. La rete collega tutte le aree.
 
 ## Come si aprono
 
@@ -33,4 +33,4 @@ Le regole stanno in `src/navigation/passages.js`. Un passaggio aperto lascia inv
 
 ## Verifiche
 
-`tests/passages.test.mjs` controlla che il file coincida con quello ricostruito dai capitoli e dai percorsi, che ogni rimando unisca le aree giuste e indichi una sezione esistente, che la rete colleghi tutte le aree e che i passaggi si aprano soltanto con le regole descritte. I flussi applicativi (`tools/qa_application_curriculum.mjs`) leggono una sezione e controllano che il suo passaggio si apra sulla mappa.
+`tests/navigazione/passages.test.mjs` controlla che il file coincida con quello ricostruito dai capitoli e dai percorsi, che ogni rimando unisca le aree giuste e indichi una sezione esistente, che la rete colleghi tutte le aree e che i passaggi si aprano soltanto con le regole descritte. I flussi applicativi (`tools/collaudo/applicazione.mjs`) leggono una sezione e controllano che il suo passaggio si apra sulla mappa.

@@ -1,6 +1,6 @@
 # Siti delle zone di atterraggio
 
-Questo file è generato da `node scripts/siti.mjs` a partire da `src/worlds/sites.js`; `tests/siti.test.mjs` controlla che corrisponda al codice.
+Questo file è generato da `node scripts/documenti/siti.mjs` a partire da `src/worlds/sites.js`; `tests/mondi/siti.test.mjs` controlla che corrisponda al codice.
 
 Dalla versione 1.73.0 la zona di atterraggio di ogni pianeta ospita da 14 a 19 siti costruiti: in tutto 2043 sui 125 pianeti, di cui 733 strutture abitate, 494 strutture abbandonate, 314 relitti, 502 rovine. I siti distano almeno 280 unità (445 m) l’uno dall’altro e 330 unità (525 m) dalla base, stanno su terra asciutta e quasi in piano, e ogni pianeta ne ha almeno uno per stato. La quota di siti abitati cresce con l’ospitalità della famiglia del pianeta, dalla terrestre alla rocciosa; la distanza mediana fra un sito e il più vicino è di 557 m.
 

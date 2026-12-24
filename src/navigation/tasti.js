@@ -1,6 +1,6 @@
 /** The keys of the keyboard (1.104.0), in one table: for each place of the site the commands that a key runs, with
  * the button that does the same, so that the buttons show their key and the guide of the keys (H) lists them.
- * The handler of the keys in src/app.js follows this table; tests/tasti.test.mjs checks that the two agree. */
+ * The handler of the keys in src/app.js follows this table; tests/app/tasti.test.mjs checks that the two agree. */
 
 /** How a key is written on a keycap and in the guide. */
 export const KEY_NAMES = Object.freeze({ '⇧': 'Maiusc', '↵': 'Invio', '⌫': 'Backspace', Spazio: 'Spazio', Esc: 'Esc' });

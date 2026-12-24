@@ -1,4 +1,4 @@
-// Generato da tools/metriche_pdf.py con i file AFM dei caratteri di base di Adobe: non modificare a mano.
+// Generato da tools/figure/metriche_pdf.py con i file AFM dei caratteri di base di Adobe: non modificare a mano.
 // Le larghezze vengono dai file AFM di Helvetica, Helvetica-Bold e Symbol, Copyright (c) 1985, 1987, 1989, 1990,
 // 1997 Adobe Systems Incorporated, che si possono usare, copiare e distribuire per qualunque scopo e senza costi.
 // Larghezze in millesimi del corpo, per i byte da 32 a 255 della codifica WinAnsi.

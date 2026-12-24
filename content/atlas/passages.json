@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "note": "Generato da tools/build_passages.mjs: non modificare a mano.",
+ "note": "Generato da scripts/indici/passages.mjs: non modificare a mano.",
  "passages": [
   {
    "id": "0-1",

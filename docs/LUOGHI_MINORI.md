@@ -1,6 +1,6 @@
 # Luoghi minori delle zone di atterraggio
 
-Questo file è generato da `node scripts/minori.mjs` a partire da `src/worlds/finds.js`; `tests/minori.test.mjs` controlla che corrisponda al codice.
+Questo file è generato da `node scripts/documenti/minori.mjs` a partire da `src/worlds/finds.js`; `tests/mondi/minori.test.mjs` controlla che corrisponda al codice.
 
 Dalla versione 1.78.0 la zona di atterraggio di ogni pianeta ospita da 6 a 40 luoghi minori, in mediana 31: in tutto 3770 sui 125 pianeti, di 7 tipi. Sono vene di minerale, ingressi di grotte, meteoriti, fari di navigazione della colonia, trivelle abbandonate, cippi della prima spedizione e scheletri di grandi animali, questi soltanto sui pianeti con animali dotati di ossa, cioè con forme diverse dalle meduse galleggianti.
 

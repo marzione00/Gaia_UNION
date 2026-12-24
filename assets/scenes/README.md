@@ -7,7 +7,7 @@ indexed triangles. No rendered image or external texture is used.
 Regenerate with Blender 4.3 or newer from the release root:
 
 ```sh
-blender -b -t 8 --python tools/export_surfaces.py -- --source-dir /path/to/gaia-direzioni-3d/render
+blender -b -t 8 --python tools/risorse/export_surfaces.py -- --source-dir /path/to/gaia-direzioni-3d/render
 ```
 
 Optional arguments: `--biomes simbiosi esodo marea` and `--output-dir assets/scenes`.

@@ -1,6 +1,6 @@
 # Modelli parametrici dei quesiti
 
-Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.test.mjs` controlla che corrisponda ai modelli.
+Questo file è generato da `node scripts/indici/quiz-modelli.mjs`; `tests/quiz/quiz-modelli.test.mjs` controlla che corrisponda ai modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 

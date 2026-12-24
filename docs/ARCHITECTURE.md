@@ -20,7 +20,7 @@ Il contenuto e gli hotspot sono sincronizzati: le alternative dei quiz conservan
 
 Ogni voce in `content/catalogue.json` ha identificativo stabile, settore, pianeta, stato, fonte ed eventuale `lesson`. Gli ID della matematica sono preservati. Gli altri tre settori hanno voci `planned`: cambiare il nome non le rende corsi completi.
 
-Per aggiungere una lezione: inserire un JSON con `id`, `sections[]` e provenienza; collegarlo tramite `lesson` nel catalogo; rigenerare i documenti con `scripts/render_reader.py`; eseguire test e check. Il caricamento delle lezioni parte dal catalogo. Il questionario distribuito è quello di Funzioni: nuove banche richiedono registrazione esplicita e test dei loro identificativi, non la duplicazione automatica dei quaranta quesiti.
+Per aggiungere una lezione: inserire un JSON con `id`, `sections[]` e provenienza; collegarlo tramite `lesson` nel catalogo; rigenerare i documenti con `tools/risorse/render_reader.py`; eseguire test e check. Il caricamento delle lezioni parte dal catalogo. Il questionario distribuito è quello di Funzioni: nuove banche richiedono registrazione esplicita e test dei loro identificativi, non la duplicazione automatica dei quaranta quesiti.
 
 Per aggiungere un laboratorio: scrivere prima il modello puro e i test, poi registrare il pannello e le grandezze in `src/app.js`. Dichiarare unità, dominio, ipotesi e sorgenti. Non scrivere risultati fissi nell’interfaccia.
 

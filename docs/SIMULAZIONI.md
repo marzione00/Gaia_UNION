@@ -21,7 +21,7 @@ Il codice sta in questi file, nessuno dei quali tocca il canvas tranne `vista.js
 | `src/quiz/referto.js` | compone, impagina e scrive il risultato della simulazione in PDF |
 | `src/quiz/padronanza.js` | tiene gli esiti recenti di ogni concetto, sceglie i modelli del recupero e il modulo da studiare |
 | `src/quiz/figura.js` | calcola la figura di un quesito e la disegna sullo schermo, nel PDF e in SVG |
-| `src/quiz/metriche.js` | le larghezze dei caratteri standard del PDF, generate da `tools/metriche_pdf.py` |
+| `src/quiz/metriche.js` | le larghezze dei caratteri standard del PDF, generate da `tools/figure/metriche_pdf.py` |
 
 ## La scelta della prova
 
@@ -110,7 +110,7 @@ cui il concetto viene presto.
 
 ## Le figure dei quesiti
 
-Un modello può portare una `figura`, scritta in `tools/figure_quiz.py` con espressioni nelle sue variabili: i numeri
+Un modello può portare una `figura`, scritta in `tools/quiz/figure_quiz.py` con espressioni nelle sue variabili: i numeri
 estratti decidono pendenze, angoli ed etichette. La stessa descrizione si disegna con i triangoli del sito, con i
 percorsi vettoriali del PDF e in SVG nella versione leggera. Nel registro resta la descrizione a parole.
 
@@ -224,7 +224,7 @@ movimento ridotto, e la console torna al disegno essenziale senza perdere un com
 Le banche pesano 4 megabyte per le quattro discipline, quindi la pagina non
 le scarica tutte. La console legge prima il registro
 `content/quiz-modelli/index.json`, 34830 byte, generato da
-`node scripts/quiz-modelli.mjs` insieme a `docs/QUIZ_MODELLI.md`: per ogni banca dichiara unità, pianeta, disciplina,
+`node scripts/indici/quiz-modelli.mjs` insieme a `docs/QUIZ_MODELLI.md`: per ogni banca dichiara unità, pianeta, disciplina,
 titolo, percorso, numero di modelli, numero di concetti e riserva. Da quel solo registro `AMBITI` elenca tutte le
 unità e le discipline. I file delle banche arrivano al primo comando che ne ha bisogno, soltanto quelli dell'ambito
 scelto, e restano in memoria per la sessione (`src/quiz/banche.js`).
@@ -243,14 +243,14 @@ gli avanzati: conta l'indirizzo.
 
 ## I test
 
-`tests/simulazione.test.mjs` (11) controlla composizione, giri, punteggio e ripasso; `tests/terminale.test.mjs` (15) i
-comandi, il cronometro che sale, la ripresa dal diario, `VAI` e la correzione completa; `tests/testo.test.mjs` (6) che
+`tests/quiz/simulazione.test.mjs` (11) controlla composizione, giri, punteggio e ripasso; `tests/quiz/terminale.test.mjs` (15) i
+comandi, il cronometro che sale, la ripresa dal diario, `VAI` e la correzione completa; `tests/quiz/testo.test.mjs` (6) che
 nessun comando TeX sopravviva nel testo letto a spaziatura fissa, nemmeno scritto per nome, e che ogni consegna stia in
-poche righe; `tests/vista.test.mjs` (12) la griglia, lo scorrimento con la sua barra e la pastiglia, la barra di stato,
-i pulsanti, la mappa e i rettangoli delle alternative; `tests/mappa.test.mjs` (3) gli stati delle caselle e la loro
-griglia; `tests/referto.test.mjs` (4) il contenuto del risultato in PDF, l'impaginazione dentro i margini, i caratteri
-standard che scrivono ogni simbolo delle banche e la struttura del file PDF con il suo testo; `tests/banche.test.mjs` (6) che si scarichi solo quello che serve;
-`tests/console.test.mjs` (8) la scena dentro il sito, i tasti, l'indirizzo, i campi del diario e la divisione fra
-argomenti di base e avanzati. Dalla 2.7.0 `tests/padronanza.test.mjs` e `tests/figura.test.mjs` controllano la misura dei
-concetti e le figure, `tests/leggera.test.mjs` la prova condivisa, l'impronta, i fogli, il codice QR e il diario fra due
-schede. `tools/qa_leggera_browser.py` percorre la versione leggera in Chromium e `tools/qa_webkit.py` in WebKit.
+poche righe; `tests/quiz/vista.test.mjs` (12) la griglia, lo scorrimento con la sua barra e la pastiglia, la barra di stato,
+i pulsanti, la mappa e i rettangoli delle alternative; `tests/quiz/mappa.test.mjs` (3) gli stati delle caselle e la loro
+griglia; `tests/quiz/referto.test.mjs` (4) il contenuto del risultato in PDF, l'impaginazione dentro i margini, i caratteri
+standard che scrivono ogni simbolo delle banche e la struttura del file PDF con il suo testo; `tests/quiz/banche.test.mjs` (6) che si scarichi solo quello che serve;
+`tests/quiz/console.test.mjs` (8) la scena dentro il sito, i tasti, l'indirizzo, i campi del diario e la divisione fra
+argomenti di base e avanzati. Dalla 2.7.0 `tests/quiz/padronanza.test.mjs` e `tests/quiz/figura.test.mjs` controllano la misura dei
+concetti e le figure, `tests/app/leggera.test.mjs` la prova condivisa, l'impronta, i fogli, il codice QR e il diario fra due
+schede. `tools/collaudo/leggera.py` percorre la versione leggera in Chromium e `tools/collaudo/webkit.py` in WebKit.

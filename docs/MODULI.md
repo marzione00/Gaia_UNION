@@ -1,6 +1,6 @@
 # Moduli didattici dei pianeti
 
-Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
+Questo file è generato da `node scripts/indici/moduli.mjs` a partire da `content/moduli/`; `tests/didattica/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
 Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.871.720 parole, di cui 427.707 negli esercizi e nelle domande di autovalutazione (15%).
 

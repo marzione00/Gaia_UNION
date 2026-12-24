@@ -5,7 +5,7 @@
  * A port stands above the north pole of its planet and stays there with the continuous thrust of its engines: an
  * orbit round the planet would cross the plane of its equator twice at each turn, where the stations of the planet
  * go round. It stands high enough to clear them; a planet or a station of a neighbouring orbit, raised by the tilt
- * of its orbit, can pass by its height for a few seconds, in less than a thousandth of the time (tests/porto.test.mjs). Lengths are in units
+ * of its orbit, can pass by its height for a few seconds, in less than a thousandth of the time (tests/spazio/porto.test.mjs). Lengths are in units
  * of the scene, times in seconds of the scene; port units are those of the model, scaled by PORT.size. */
 import { PIER_TIP, BERTHS, PORT_LIGHTS, RING_R, RING_Y, along } from '../craft/porto.js';
 

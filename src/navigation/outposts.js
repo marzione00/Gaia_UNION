@@ -4,7 +4,7 @@
  * and the passages towards other areas (src/navigation/passages.js). The outpost is built when the first
  * expedition of the area is completed; before that its site already shows the same summary, because the
  * outpost locks nothing. Chapter sections are in content/atlas/chapters.json, built by
- * tools/build_chapters.mjs. */
+ * scripts/indici/chapters.mjs. */
 import { AREAS } from '../scene/layout.js';
 import { expeditionProgress } from './expeditions.js';
 import { openPassages, passagesOf } from './passages.js';

@@ -1,6 +1,6 @@
 # Biomi delle zone di atterraggio
 
-Questo file è generato da `node scripts/biomi.mjs` a partire da `src/worlds/biomes.js`; `tests/biomi.test.mjs` controlla che corrisponda al codice.
+Questo file è generato da `node scripts/documenti/biomi.mjs` a partire da `src/worlds/biomes.js`; `tests/mondi/biomi.test.mjs` controlla che corrisponda al codice.
 
 Dalla versione 1.71.0 la zona di atterraggio di ogni pianeta, un quadrato di circa 4,0 km di lato, è un mosaico di biomi. Ogni pianeta ne ha da cinque a otto (37 pianeti ne hanno cinque, 43 sei, 28 sette e 17 otto), scelti fra i 46 tipi del catalogo che appartengono alla sua famiglia e che la sua fisica consente: le foreste richiedono un’aria densa, le paludi e le lagune mari estesi, i campi di crateri dei deserti un’aria sottile, che frena poco i meteoriti e cancella lentamente i bordi. Il primo bioma di ogni elenco è quello dello stile del terreno del pianeta, che resta il terreno intorno alla base. Due pianeti non hanno mai lo stesso insieme di biomi.
 

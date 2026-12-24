@@ -4,16 +4,16 @@ La serie, dalla 1.70.0 alla 1.79.0, apre attorno a ogni sito di atterraggio una 
 
 | Versione | Contenuto | Documentazione | Test |
 |---|---|---|---|
-| 1.70.0 | Terreno in streaming: sei griglie annidate che seguono la camera fino a 2 km, esploratore libero in tutta la zona | `docs/GRAPHICS.md`, «Terreno in streaming (1.70.0)» | `tests/terreno.test.mjs` |
-| 1.71.0 | Biomi della zona: da 5 a 8 biomi per pianeta, fra 46 tipi, con forme, colori e rocce propri | `docs/GRAPHICS.md`, «Biomi della zona (1.71.0)», e `docs/BIOMI.md` | `tests/biomi.test.mjs` |
-| 1.72.0 | Flora e fauna dei biomi: 562 specie endemiche, piante e animali in tutta la zona | `docs/GRAPHICS.md`, «Flora e fauna dei biomi (1.72.0)» | `tests/vita-biomi.test.mjs` |
-| 1.73.0 | Strutture abitate e abbandonate, relitti e rovine: 2043 siti di 14 tipi, con le loro storie | `docs/GRAPHICS.md`, «Strutture, relitti e rovine (1.73.0)», e `docs/SITI.md` | `tests/siti.test.mjs` |
-| 1.74.0 | Luoghi naturali rari, bussola e scanner a distanza: 835 luoghi di 16 tipi | `docs/GRAPHICS.md`, «Luoghi rari, bussola e scanner a distanza (1.74.0)», e `docs/LUOGHI_RARI.md` | `tests/rari.test.mjs` |
-| 1.75.0 | Atterraggio libero: la nave dell'esploratore, la piazzola della base, discesa e decollo con la fisica del pianeta, mappa della zona | `docs/GRAPHICS.md`, «Atterraggio libero e nave che scende e decolla (1.75.0)» | `tests/nave.test.mjs` |
-| 1.76.0 | Zaino a reazione e viaggio rapido fra i luoghi scoperti | `docs/GRAPHICS.md`, «Zaino a reazione e viaggio rapido fra i luoghi scoperti (1.76.0)» | `tests/zaino.test.mjs` |
-| 1.77.0 | Prestazioni sui telefoni, misure di varietà, questa pagina e il collaudo della serie | `docs/VARIETA_MONDI.md`, `docs/PRESTAZIONI_MONDI.md` | `tests/collaudo-mondi.test.mjs` |
-| 1.78.0 | Luoghi minori nelle zone vuote: 3770 luoghi di 7 tipi | `docs/GRAPHICS.md`, «Luoghi minori nelle zone vuote (1.78.0)», e `docs/LUOGHI_MINORI.md` | `tests/minori.test.mjs` |
-| 1.79.0 | Meteo della zona: pioggia, neve, nebbia, polvere e cenere secondo la carta del pianeta | `docs/GRAPHICS.md`, «Meteo della zona (1.79.0)», e `docs/METEO.md` | `tests/meteo.test.mjs` |
+| 1.70.0 | Terreno in streaming: sei griglie annidate che seguono la camera fino a 2 km, esploratore libero in tutta la zona | `docs/GRAPHICS.md`, «Terreno in streaming (1.70.0)» | `tests/mondi/terreno.test.mjs` |
+| 1.71.0 | Biomi della zona: da 5 a 8 biomi per pianeta, fra 46 tipi, con forme, colori e rocce propri | `docs/GRAPHICS.md`, «Biomi della zona (1.71.0)», e `docs/BIOMI.md` | `tests/mondi/biomi.test.mjs` |
+| 1.72.0 | Flora e fauna dei biomi: 562 specie endemiche, piante e animali in tutta la zona | `docs/GRAPHICS.md`, «Flora e fauna dei biomi (1.72.0)» | `tests/mondi/vita-biomi.test.mjs` |
+| 1.73.0 | Strutture abitate e abbandonate, relitti e rovine: 2043 siti di 14 tipi, con le loro storie | `docs/GRAPHICS.md`, «Strutture, relitti e rovine (1.73.0)», e `docs/SITI.md` | `tests/mondi/siti.test.mjs` |
+| 1.74.0 | Luoghi naturali rari, bussola e scanner a distanza: 835 luoghi di 16 tipi | `docs/GRAPHICS.md`, «Luoghi rari, bussola e scanner a distanza (1.74.0)», e `docs/LUOGHI_RARI.md` | `tests/mondi/rari.test.mjs` |
+| 1.75.0 | Atterraggio libero: la nave dell'esploratore, la piazzola della base, discesa e decollo con la fisica del pianeta, mappa della zona | `docs/GRAPHICS.md`, «Atterraggio libero e nave che scende e decolla (1.75.0)» | `tests/spazio/nave.test.mjs` |
+| 1.76.0 | Zaino a reazione e viaggio rapido fra i luoghi scoperti | `docs/GRAPHICS.md`, «Zaino a reazione e viaggio rapido fra i luoghi scoperti (1.76.0)» | `tests/mondi/zaino.test.mjs` |
+| 1.77.0 | Prestazioni sui telefoni, misure di varietà, questa pagina e il collaudo della serie | `docs/VARIETA_MONDI.md`, `docs/PRESTAZIONI_MONDI.md` | `tests/mondi/collaudo-mondi.test.mjs` |
+| 1.78.0 | Luoghi minori nelle zone vuote: 3770 luoghi di 7 tipi | `docs/GRAPHICS.md`, «Luoghi minori nelle zone vuote (1.78.0)», e `docs/LUOGHI_MINORI.md` | `tests/mondi/minori.test.mjs` |
+| 1.79.0 | Meteo della zona: pioggia, neve, nebbia, polvere e cenere secondo la carta del pianeta | `docs/GRAPHICS.md`, «Meteo della zona (1.79.0)», e `docs/METEO.md` | `tests/mondi/meteo.test.mjs` |
 
 ## Che cosa contiene una zona
 
@@ -58,7 +58,7 @@ I numeri delle schede e delle descrizioni vengono dalla carta d'identità del pi
 
 ## Varietà
 
-`docs/VARIETA_MONDI.md`, generato da `node scripts/varieta.mjs`, copre ogni zona con punti a 50 m l'uno dall'altro e misura da ogni punto di terraferma la distanza dalla novità più vicina. Senza i luoghi minori un luogo da vedere (base, insediamento, luogo della carta, sito o luogo raro) era in mediana a 295 m, e l'81% dei punti ne aveva uno entro 500 m. Dalla 1.78.0, con i luoghi minori, il luogo da vedere più vicino è in mediana a 194 m e il 99,6% dei punti ne ha uno entro 500 m. Contando anche il passaggio a un altro bioma, il 99,6% dei punti ha una novità entro 300 m. Le descrizioni delle 125 zone, fatte di famiglia, stile del terreno, colonia, biomi, tipi di sito e tipi di luogo raro, sono tutte diverse; la coppia più simile ne condivide il 97%, e differisce comunque nel rilievo, nei colori, nelle specie e nella posizione di ogni sito.
+`docs/VARIETA_MONDI.md`, generato da `node scripts/documenti/varieta.mjs`, copre ogni zona con punti a 50 m l'uno dall'altro e misura da ogni punto di terraferma la distanza dalla novità più vicina. Senza i luoghi minori un luogo da vedere (base, insediamento, luogo della carta, sito o luogo raro) era in mediana a 295 m, e l'81% dei punti ne aveva uno entro 500 m. Dalla 1.78.0, con i luoghi minori, il luogo da vedere più vicino è in mediana a 194 m e il 99,6% dei punti ne ha uno entro 500 m. Contando anche il passaggio a un altro bioma, il 99,6% dei punti ha una novità entro 300 m. Le descrizioni delle 125 zone, fatte di famiglia, stile del terreno, colonia, biomi, tipi di sito e tipi di luogo raro, sono tutte diverse; la coppia più simile ne condivide il 97%, e differisce comunque nel rilievo, nei colori, nelle specie e nella posizione di ogni sito.
 
 ## Prestazioni sui telefoni
 
@@ -66,7 +66,7 @@ Dalla 1.77.0 una superficie si apre prima: ogni griglia del terreno calcola solt
 
 ## Collaudo della serie
 
-I file di test della serie sono nove, con 46 test, più le prove del terreno in streaming in `tests/terreno.test.mjs`. `tests/collaudo-mondi.test.mjs` controlla le griglie del terreno costruite nei fotogrammi seguenti, uguali a quelle costruite subito, la grafica che si adatta al dispositivo, `docs/VARIETA_MONDI.md` e questa pagina.
+I file di test della serie sono nove, con 46 test, più le prove del terreno in streaming in `tests/mondi/terreno.test.mjs`. `tests/mondi/collaudo-mondi.test.mjs` controlla le griglie del terreno costruite nei fotogrammi seguenti, uguali a quelle costruite subito, la grafica che si adatta al dispositivo, `docs/VARIETA_MONDI.md` e questa pagina.
 
 ## Limiti
 

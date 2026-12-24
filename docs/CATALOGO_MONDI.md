@@ -1,6 +1,6 @@
 # Catalogo dei modelli dei mondi
 
-Questo file elenca i 3430 modelli dei mondi vivi: 1950 specie, 1201 edifici delle colonie, 200 edifici dei villaggi, 40 popoli nativi, 36 coloni e 3 rover. Con i 997 modelli delle stazioni e delle navi (`docs/CATALOGO.md`) il catalogo 3D del sito ne mostra 4427. Il file è generato dal codice con `node scripts/catalogo-mondi.mjs`, che costruisce le superfici dei 125 pianeti e scrive anche l'indice `content/worlds/modelli.json`; `tests/mondi.test.mjs` controlla che entrambi corrispondano al codice. Nel sito i modelli si guardano nel catalogo 3D, con i gruppi «Specie», «Edifici» e «Abitanti e rover»; triangoli e tempi di costruzione sono in `docs/PRESTAZIONI_MONDI.md`.
+Questo file elenca i 3430 modelli dei mondi vivi: 1950 specie, 1201 edifici delle colonie, 200 edifici dei villaggi, 40 popoli nativi, 36 coloni e 3 rover. Con i 997 modelli delle stazioni e delle navi (`docs/CATALOGO.md`) il catalogo 3D del sito ne mostra 4427. Il file è generato dal codice con `node scripts/indici/catalogo-mondi.mjs`, che costruisce le superfici dei 125 pianeti e scrive anche l'indice `content/worlds/modelli.json`; `tests/mondi/mondi.test.mjs` controlla che entrambi corrispondano al codice. Nel sito i modelli si guardano nel catalogo 3D, con i gruppi «Specie», «Edifici» e «Abitanti e rover»; triangoli e tempi di costruzione sono in `docs/PRESTAZIONI_MONDI.md`.
 
 ## Riepilogo
 

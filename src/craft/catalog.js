@@ -500,7 +500,7 @@ const NAMES = {
     ]
 };
 /** Seed of one model, from its system and slot; `REROLL` moves a few seeds on, so that no two models of the
- * same type and style share their structural recipe (tests/craft.test.mjs checks it). */
+ * same type and style share their structural recipe (tests/spazio/craft.test.mjs checks it). */
 export const REROLL = {
     113: 2,
     118: 2,

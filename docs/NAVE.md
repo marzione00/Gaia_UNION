@@ -15,7 +15,7 @@ Dalla versione 1.29.0 lo studente esplora la galassia con una nave disarmata. La
 | laboratorio di datazione | Nuclei, decadimenti e datazioni (`physics-38`) | 17 | Vulcanismo |
 | analizzatore di biofirme | Biofirme e falsi positivi (`biology-33`) | 15 | Firma atmosferica |
 
-Ogni strumento sale a bordo in uno di due modi: completando il percorso guidato della sua unità, oppure leggendo fino in fondo tutte le sezioni del suo capitolo. Il computer di bordo viene da un'unità di matematica senza capitolo, e sale a bordo con il suo percorso guidato. Le sezioni da leggere sono in `content/atlas/instruments.json`, generato da `tools/build_instruments.mjs`; le regole stanno in `src/navigation/instruments.js`.
+Ogni strumento sale a bordo in uno di due modi: completando il percorso guidato della sua unità, oppure leggendo fino in fondo tutte le sezioni del suo capitolo. Il computer di bordo viene da un'unità di matematica senza capitolo, e sale a bordo con il suo percorso guidato. Le sezioni da leggere sono in `content/atlas/instruments.json`, generato da `scripts/indici/instruments.mjs`; le regole stanno in `src/navigation/instruments.js`.
 
 ## Modalità esploratore
 
@@ -39,4 +39,4 @@ Dalla 1.25.0 il salvataggio scartava, a ogni riapertura del sito, le registrazio
 
 ## Verifiche
 
-`tests/instruments.test.mjs` controlla il file delle sezioni, la corrispondenza fra strumenti e righe della scheda, le due regole per ottenere uno strumento, il computer di bordo che sale a bordo soltanto con il percorso, la riga «Vita» rivelata dalla discesa, la modalità esploratore, le misure e le discese nel diario e gli indirizzi della nave e del Nucleo di Gaia. I flussi applicativi leggono il capitolo del radiometro e verificano che la scheda mostri luce e temperatura e che il diario registri la misura.
+`tests/navigazione/instruments.test.mjs` controlla il file delle sezioni, la corrispondenza fra strumenti e righe della scheda, le due regole per ottenere uno strumento, il computer di bordo che sale a bordo soltanto con il percorso, la riga «Vita» rivelata dalla discesa, la modalità esploratore, le misure e le discese nel diario e gli indirizzi della nave e del Nucleo di Gaia. I flussi applicativi leggono il capitolo del radiometro e verificano che la scheda mostri luce e temperatura e che il diario registri la misura.

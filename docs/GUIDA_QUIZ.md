@@ -1,6 +1,6 @@
 # Guida editoriale dei quiz a risposta multipla
 
-Questa guida fissa le regole con cui si scrivono le banche di quesiti a risposta multipla delle unità e delle discipline. L'elenco delle banche scritte, con i numeri di ciascuna, è in `docs/QUIZ.md`, generato da `node scripts/quiz.mjs`; `tests/quiz.test.mjs` controlla le regole misurabili.
+Questa guida fissa le regole con cui si scrivono le banche di quesiti a risposta multipla delle unità e delle discipline. L'elenco delle banche scritte, con i numeri di ciascuna, è in `docs/QUIZ.md`, generato da `node scripts/indici/quiz.mjs`; `tests/quiz/quiz.test.mjs` controlla le regole misurabili.
 
 ## Che cosa sono
 

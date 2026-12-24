@@ -1,7 +1,7 @@
 /** The library of the teaching modules (1.91.0): every module of every planet in one list, with search and
  * filters, the links between modules of different planets that treat the same concepts, the thematic paths
  * across the disciplines and the progress of the reader. Pure functions over the index of the modules
- * (content/moduli/index.json, written by scripts/moduli.mjs), used by the page of the library
+ * (content/moduli/index.json, written by scripts/indici/moduli.mjs), used by the page of the library
  * (src/moduli/biblioteca-vista.js), by the reader of the modules and by the tests. */
 import { TYPES, FAMILIES, LEVELS } from './moduli.js';
 

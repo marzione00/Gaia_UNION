@@ -10,7 +10,7 @@ Dalla 1.21.0 ogni pianeta può avere un capitolo di libro: una pagina HTML che s
 - `src/book/figures.js`: figure SVG generate da una descrizione JSON.
 - `content/libro/fig/<unità>-<nn>.svg`: diagrammi della dispensa, compilati da TikZ e ricolorati per il tema scuro (in stampa tornano ai colori originali). Si caricano quando si avvicinano allo schermo.
 - `tools/libro/`: conversione della dispensa (vedi sotto).
-- `tools/qa_libro_browser.py`: apre ogni capitolo in Chromium, attende MathJax e carica tutte le figure; segnala formule con errori, figure mancanti e simboli `$` rimasti nel testo.
+- `tools/collaudo/libro.py`: apre ogni capitolo in Chromium, attende MathJax e carica tutte le figure; segnala formule con errori, figure mancanti e simboli `$` rimasti nel testo.
 - `src/book/reader.js` e `src/book/reader.css`: livello di lettura, indice, avanzamento, stampa. MathJax (`vendor/mathjax`, versione 3.2.2) si carica alla prima apertura di un capitolo.
 
 Indirizzo di un capitolo: `#/libro?unit=physics-06`, con `&sezione=<id>` per aprirlo a una sezione.
@@ -66,7 +66,7 @@ Macro delle formule: `\vect{F}` (vettore in grassetto, come nella dispensa), `\v
 2. Verificare ogni dato numerico su una fonte di riferimento e citarla nella sezione finale; ricalcolare ogni risultato degli esempi e degli esercizi.
 3. Struttura minima: apertura con il fenomeno del pianeta e gli obiettivi, teoria con leggi e definizioni, esempi svolti, figure, errori tipici, limiti del modello, sintesi, esercizi ai tre livelli con soluzione, glossario e fonti.
 4. Stile: prosa accademica in italiano, senza lineette lunghe e senza costruzioni contrapposte del tipo «non solo» o «non… ma».
-5. I test (`tests/book.test.mjs`) controllano formato, rimandi, formule bilanciate, soluzioni presenti, stile e alcuni risultati numerici.
+5. I test (`tests/didattica/book.test.mjs`) controllano formato, rimandi, formule bilanciate, soluzioni presenti, stile e alcuni risultati numerici.
 
 ## Capitolo pilota
 
@@ -114,7 +114,7 @@ I quindici capitoli contano circa 87.000 parole, 90 figure e 240 esercizi risolt
 | 39 | Energia dal nucleo: fusione nelle stelle | 38.9, 43.1-43.6 |
 | 40 | Particelle, espansione e Big Bang | 44.1-44.4 |
 
-I test del volume, in `tests/fisica.test.mjs`, controllano che i quindici capitoli esistano e siano completi, con formato, lunghezza minima, sezioni, figure, esercizi e livelli, rimandi, formule bilanciate e regole di stile; un test per capitolo ricalcola i numeri del testo e delle soluzioni degli esercizi e i valori del laboratorio citati nel percorso guidato.
+I test del volume, in `tests/didattica/fisica.test.mjs`, controllano che i quindici capitoli esistano e siano completi, con formato, lunghezza minima, sezioni, figure, esercizi e livelli, rimandi, formule bilanciate e regole di stile; un test per capitolo ricalcola i numeri del testo e delle soluzioni degli esercizi e i valori del laboratorio citati nel percorso guidato.
 
 ## Volume di chimica
 
@@ -154,7 +154,7 @@ I dati numerici vengono dalle tabelle dell'appendice D del manuale, che sono dat
 
 Vincoli per il telefono: le formule in linea non superano circa trentatré caratteri visibili, le equazioni lunghe vanno in formule a sé con `aligned`, le tabelle hanno al massimo quattro colonne e non scorrono di lato a 390 pixel di larghezza; quando una tabella non ci sta diventa un elenco.
 
-I test del volume, in `tests/chimica.test.mjs`, controllano per ogni capitolo formato, lunghezza minima, sezioni, figure, esercizi e livelli, rimandi, formule bilanciate e regole di stile; un test per capitolo ricalcola i numeri del testo, degli esempi e delle soluzioni degli esercizi.
+I test del volume, in `tests/didattica/chimica.test.mjs`, controllano per ogni capitolo formato, lunghezza minima, sezioni, figure, esercizi e livelli, rimandi, formule bilanciate e regole di stile; un test per capitolo ricalcola i numeri del testo, degli esempi e delle soluzioni degli esercizi.
 
 ## Volume di biologia
 
@@ -200,4 +200,4 @@ Il volume conta 35 capitoli, uno per unità, per circa 223.000 parole, 219 figur
 | 34 | Panspermia e protezione planetaria | 1.5, 6.7, 9.4 |  |
 | 35 | Tecnofirme, SETI ed equazione di Drake | 1.4, 3.6, 3.7 |  |
 
-I test del volume, in `tests/biologia.test.mjs`, controllano che i 35 capitoli esistano e siano completi, con formato, lunghezza minima, sezioni, figure, esercizi e livelli, rimandi, formule bilanciate e regole di stile; un test per capitolo ricalcola i numeri del testo e delle soluzioni degli esercizi e i valori del laboratorio citati nel percorso guidato.
+I test del volume, in `tests/didattica/biologia.test.mjs`, controllano che i 35 capitoli esistano e siano completi, con formato, lunghezza minima, sezioni, figure, esercizi e livelli, rimandi, formule bilanciate e regole di stile; un test per capitolo ricalcola i numeri del testo e delle soluzioni degli esercizi e i valori del laboratorio citati nel percorso guidato.

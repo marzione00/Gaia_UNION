@@ -1,6 +1,6 @@
 # Arrivo sulla superficie
 
-Questo file è generato da `node scripts/arrivo.mjs`; `tests/arrivo.test.mjs` ne controlla la forma e la coerenza. Misura il 2026-11-29, Node.js 22.23.4, 2 processori Intel(R) Xeon(R) Processor @ 2.10GHz.
+Questo file è generato da `node scripts/documenti/arrivo.mjs`; `tests/mondi/arrivo.test.mjs` ne controlla la forma e la coerenza. Misura il 2026-11-29, Node.js 22.23.4, 2 processori Intel(R) Xeon(R) Processor @ 2.10GHz.
 
 Dalla 1.81.0 la superficie di un pianeta si prepara in un worker del browser, un secondo thread accanto a quello che disegna la scena. Il worker riceve la richiesta mentre sullo schermo c'è l'orbita del pianeta e costruisce la superficie con la zona, le prime 3 griglie del terreno attorno alla vista delle stazioni e le maglie delle specie, degli edifici, degli abitanti, dei lampioni e delle condotte della colonia e del rover. All'atterraggio il thread principale riceve questi dati con i buffer trasferiti, senza copiarli, e carica le maglie. Dopo l'atterraggio il worker costruisce anche i modelli dei siti, dei luoghi rari e dei luoghi minori via via che la camera si avvicina, al più 4 lavori fra quelli in corso e quelli in coda. Senza worker, come nei test in Node o in un browser che li rifiuta, tutto si costruisce sul thread principale come fino alla 1.80.0.
 

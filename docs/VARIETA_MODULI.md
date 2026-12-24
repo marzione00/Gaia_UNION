@@ -1,8 +1,8 @@
 # Varietà del programma dei moduli didattici
 
-Questo file è generato da `node scripts/varieta-moduli.mjs`; `tests/collaudo-moduli.test.mjs` controlla che corrisponda al codice.
+Questo file è generato da `node scripts/documenti/varieta-moduli.mjs`; `tests/didattica/collaudo-moduli.test.mjs` controlla che corrisponda al codice.
 
-Il programma dei moduli chiede venti moduli per pianeta scritti per quel pianeta, con i suoi numeri, i suoi luoghi e le sue voci. La struttura è la stessa dappertutto, perché la guida editoriale la fissa e `tests/moduli.test.mjs` la controlla: da qui si misura quanto differisca il contenuto. Il testo di ogni pianeta è ridotto a parole minuscole senza punteggiatura, formule e marcatori, e descritto dall'insieme delle sue sequenze di 3 parole; la somiglianza di due pianeti è la quota di sequenze che hanno in comune (indice di Jaccard). I concetti delle carte editoriali si confrontano allo stesso modo.
+Il programma dei moduli chiede venti moduli per pianeta scritti per quel pianeta, con i suoi numeri, i suoi luoghi e le sue voci. La struttura è la stessa dappertutto, perché la guida editoriale la fissa e `tests/didattica/moduli.test.mjs` la controlla: da qui si misura quanto differisca il contenuto. Il testo di ogni pianeta è ridotto a parole minuscole senza punteggiatura, formule e marcatori, e descritto dall'insieme delle sue sequenze di 3 parole; la somiglianza di due pianeti è la quota di sequenze che hanno in comune (indice di Jaccard). I concetti delle carte editoriali si confrontano allo stesso modo.
 
 ## Quanto è grande il programma
 

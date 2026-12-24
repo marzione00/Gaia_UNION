@@ -5,21 +5,21 @@ Eseguito il 24 dicembre 2026 sul ramo `feat/3.6.0-probabilita`, costruito sopra 
 | Controllo | Comando | Risultato |
 |---|---|---:|
 | Test Node | `node --test tests/*.test.mjs` | 1071 / 1071 |
-| Programmi delle lezioni eseguiti, uscite confrontate | `node --test tests/frontiera-codice.test.mjs` | 3 / 3 |
-| Numeri delle lezioni rifatti con i motori, configurazioni dei laboratori | `node --test tests/frontiera-conti.test.mjs` | 12 / 12 |
-| Motori dei laboratori, con probabilità e informazione | `node --test tests/frontiera-motori.test.mjs` | 12 / 12 |
-| Formato delle 72 lezioni nelle due lingue, rimandi, tabelle | `node --test tests/frontiera-lezioni.test.mjs` | 7 / 7 |
-| Frontiera in Chromium, nelle due lingue: quattordici laboratori, 72 lezioni sul telefono con tutto aperto, ammasso e mappe, sito 3D | `python3 tools/qa_frontiera_browser.py` | 757 controlli |
+| Programmi delle lezioni eseguiti, uscite confrontate | `node --test tests/frontiera/codice.test.mjs` | 3 / 3 |
+| Numeri delle lezioni rifatti con i motori, configurazioni dei laboratori | `node --test tests/frontiera/conti.test.mjs` | 12 / 12 |
+| Motori dei laboratori, con probabilità e informazione | `node --test tests/frontiera/motori.test.mjs` | 12 / 12 |
+| Formato delle 72 lezioni nelle due lingue, rimandi, tabelle | `node --test tests/frontiera/lezioni.test.mjs` | 7 / 7 |
+| Frontiera in Chromium, nelle due lingue: quattordici laboratori, 72 lezioni sul telefono con tutto aperto, ammasso e mappe, sito 3D | `python3 tools/collaudo/frontiera.py` | 757 controlli |
 | Riferimenti e risorse | `node scripts/check.mjs` | 5232 / 5232 |
 | Distribuzione `dist/` servita via HTTP | `node scripts/http_smoke.mjs` | 377 controlli |
-| Flussi applicativi | `node tools/qa_application_curriculum.mjs` | 283 controlli |
+| Flussi applicativi | `node tools/collaudo/applicazione.mjs` | 283 controlli |
 | Traduzione inglese | `node scripts/lingua/stato.mjs` | 4.127.967 parole, 0 da tradurre |
-| Edizione inglese in Chromium | `python3 tools/qa_inglese_browser.py` | 48 controlli |
-| Atlante in Chromium con WebGL 2 | `python3 tools/qa_atlas_browser.py --root dist` | 23 controlli |
-| Avvio e ingresso in Chromium | `python3 tools/qa_ingresso_browser.py` | 55 controlli |
-| Console in Chromium | `python3 tools/qa_console_browser.py` | 123 controlli |
-| Versione leggera in Chromium | `python3 tools/qa_leggera_browser.py` | 84 controlli |
-| Coerenza del sito in Chromium | `python3 tools/qa_coerenza_browser.py` | 45 controlli |
+| Edizione inglese in Chromium | `python3 tools/collaudo/inglese.py` | 48 controlli |
+| Atlante in Chromium con WebGL 2 | `python3 tools/collaudo/atlas.py --root dist` | 23 controlli |
+| Avvio e ingresso in Chromium | `python3 tools/collaudo/ingresso.py` | 55 controlli |
+| Console in Chromium | `python3 tools/collaudo/console.py` | 123 controlli |
+| Versione leggera in Chromium | `python3 tools/collaudo/leggera.py` | 84 controlli |
+| Coerenza del sito in Chromium | `python3 tools/collaudo/coerenza.py` | 45 controlli |
 
 I numeri di esempi, esercizi e domande sono stati rifatti con un calcolo indipendente in Python prima di entrare nelle lezioni. Le 72 domande
 nuove sono state risolte una seconda volta da un elenco privo delle risposte: tutte coincidono. Restano da fare una rilettura umana delle
@@ -32,21 +32,21 @@ Eseguito il 24 dicembre 2026 sul ramo `feat/3.5.0-algebra-lineare`, costruito so
 | Controllo | Comando | Risultato |
 |---|---|---:|
 | Test Node | `node --test tests/*.test.mjs` | 1065 / 1065 |
-| Programmi delle lezioni eseguiti, uscite confrontate | `node --test tests/frontiera-codice.test.mjs` | 3 / 3 |
-| Numeri delle lezioni rifatti con i motori, configurazioni dei laboratori | `node --test tests/frontiera-conti.test.mjs` | 9 / 9 |
-| Motori dei laboratori, con eliminazione di Gauss e valori singolari | `node --test tests/frontiera-motori.test.mjs` | 9 / 9 |
-| Formato delle 48 lezioni nelle due lingue, rimandi, tabelle | `node --test tests/frontiera-lezioni.test.mjs` | 7 / 7 |
-| Frontiera in Chromium, nelle due lingue: nove laboratori, 48 lezioni sul telefono con tutto aperto, ammasso e mappe, sito 3D | `python3 tools/qa_frontiera_browser.py` | 581 controlli |
+| Programmi delle lezioni eseguiti, uscite confrontate | `node --test tests/frontiera/codice.test.mjs` | 3 / 3 |
+| Numeri delle lezioni rifatti con i motori, configurazioni dei laboratori | `node --test tests/frontiera/conti.test.mjs` | 9 / 9 |
+| Motori dei laboratori, con eliminazione di Gauss e valori singolari | `node --test tests/frontiera/motori.test.mjs` | 9 / 9 |
+| Formato delle 48 lezioni nelle due lingue, rimandi, tabelle | `node --test tests/frontiera/lezioni.test.mjs` | 7 / 7 |
+| Frontiera in Chromium, nelle due lingue: nove laboratori, 48 lezioni sul telefono con tutto aperto, ammasso e mappe, sito 3D | `python3 tools/collaudo/frontiera.py` | 581 controlli |
 | Riferimenti e risorse | `node scripts/check.mjs` | 5204 / 5204 |
 | Distribuzione `dist/` servita via HTTP | `node scripts/http_smoke.mjs` | 377 controlli |
-| Flussi applicativi | `node tools/qa_application_curriculum.mjs` | 283 controlli |
+| Flussi applicativi | `node tools/collaudo/applicazione.mjs` | 283 controlli |
 | Traduzione inglese | `node scripts/lingua/stato.mjs` | 4.085.672 parole, 0 da tradurre |
-| Edizione inglese in Chromium | `python3 tools/qa_inglese_browser.py` | 48 controlli |
-| Atlante in Chromium con WebGL 2 | `python3 tools/qa_atlas_browser.py --root dist` | 23 controlli |
-| Avvio e ingresso in Chromium | `python3 tools/qa_ingresso_browser.py` | 55 controlli |
-| Console in Chromium | `python3 tools/qa_console_browser.py` | 123 controlli |
-| Versione leggera in Chromium | `python3 tools/qa_leggera_browser.py` | 84 controlli |
-| Coerenza del sito in Chromium | `python3 tools/qa_coerenza_browser.py` | 45 controlli |
+| Edizione inglese in Chromium | `python3 tools/collaudo/inglese.py` | 48 controlli |
+| Atlante in Chromium con WebGL 2 | `python3 tools/collaudo/atlas.py --root dist` | 23 controlli |
+| Avvio e ingresso in Chromium | `python3 tools/collaudo/ingresso.py` | 55 controlli |
+| Console in Chromium | `python3 tools/collaudo/console.py` | 123 controlli |
+| Versione leggera in Chromium | `python3 tools/collaudo/leggera.py` | 84 controlli |
+| Coerenza del sito in Chromium | `python3 tools/collaudo/coerenza.py` | 45 controlli |
 
 Prima di entrare nelle lezioni i numeri di esempi, esercizi e domande sono stati rifatti con un sistema di calcolo simbolico
 (218 verifiche), e le 96 domande sono state risolte una seconda volta da un elenco privo delle risposte: tutte coincidono. Restano da
@@ -59,18 +59,18 @@ Eseguito il 24 dicembre 2026 sul ramo `feat/3.4.0-ammasso`, costruito sopra la 3
 | Controllo | Comando | Risultato |
 |---|---|---:|
 | Test Node | `node --test tests/*.test.mjs` | 1060 / 1060 |
-| Forme, posti delle stazioni, disposizione su undici schermi, camera su quattro, livelli e ritorni | `node --test tests/frontiera-ammasso.test.mjs` | 6 / 6 |
-| Frontiera in Chromium, nelle due lingue: ammasso e mappe, laboratori, lezioni, versione leggera e sito 3D | `python3 tools/qa_frontiera_browser.py` | 437 controlli |
+| Forme, posti delle stazioni, disposizione su undici schermi, camera su quattro, livelli e ritorni | `node --test tests/frontiera/ammasso.test.mjs` | 6 / 6 |
+| Frontiera in Chromium, nelle due lingue: ammasso e mappe, laboratori, lezioni, versione leggera e sito 3D | `python3 tools/collaudo/frontiera.py` | 437 controlli |
 | Riferimenti e risorse | `node scripts/check.mjs` | 5192 / 5192 |
 | Distribuzione `dist/` servita via HTTP | `node scripts/http_smoke.mjs` | 377 controlli |
-| Flussi applicativi | `node tools/qa_application_curriculum.mjs` | 283 controlli |
+| Flussi applicativi | `node tools/collaudo/applicazione.mjs` | 283 controlli |
 | Traduzione inglese | `node scripts/lingua/stato.mjs` | 4.027.614 parole, 0 da tradurre |
-| Edizione inglese in Chromium | `python3 tools/qa_inglese_browser.py` | 48 controlli |
-| Atlante in Chromium con WebGL 2 | `python3 tools/qa_atlas_browser.py --root dist` | 23 controlli |
-| Avvio e ingresso in Chromium | `python3 tools/qa_ingresso_browser.py` | 55 controlli |
-| Console in Chromium | `python3 tools/qa_console_browser.py` | 123 controlli |
-| Versione leggera in Chromium | `python3 tools/qa_leggera_browser.py` | 84 controlli |
-| Coerenza del sito in Chromium | `python3 tools/qa_coerenza_browser.py` | 45 controlli |
+| Edizione inglese in Chromium | `python3 tools/collaudo/inglese.py` | 48 controlli |
+| Atlante in Chromium con WebGL 2 | `python3 tools/collaudo/atlas.py --root dist` | 23 controlli |
+| Avvio e ingresso in Chromium | `python3 tools/collaudo/ingresso.py` | 55 controlli |
+| Console in Chromium | `python3 tools/collaudo/console.py` | 123 controlli |
+| Versione leggera in Chromium | `python3 tools/collaudo/leggera.py` | 84 controlli |
+| Coerenza del sito in Chromium | `python3 tools/collaudo/coerenza.py` | 45 controlli |
 
 Le viste sono state guardate a 1600 × 900, 1366 × 768, 844 × 390 e 390 × 844, anche con il testo ingrandito. La macchina
 del collaudo disegna senza scheda grafica: la fluidità dei voli su un telefono vero resta da provare. WebKit si prova alla
@@ -83,20 +83,20 @@ Eseguito il 24 dicembre 2026 sul ramo `feat/3.3.0-stazioni-campione`, costruito 
 | Controllo | Comando | Risultato |
 |---|---|---:|
 | Test Node | `node --test tests/*.test.mjs` | 1054 / 1054 |
-| Programmi delle lezioni eseguiti, uscite confrontate, stessi programmi nelle due lingue | `node --test tests/frontiera-codice.test.mjs` | 3 / 3 |
-| Numeri delle lezioni rifatti con i motori, configurazioni dei laboratori | `node --test tests/frontiera-conti.test.mjs` | 6 / 6 |
-| Registro, indirizzi, formato delle sedici lezioni nelle due lingue, rimandi | `node --test tests/frontiera-lezioni.test.mjs` | 7 / 7 |
-| Frontiera in Chromium, nelle due lingue: sei laboratori, sedici lezioni sul telefono con tutto aperto, sito 3D | `python3 tools/qa_frontiera_browser.py` | 326 controlli |
+| Programmi delle lezioni eseguiti, uscite confrontate, stessi programmi nelle due lingue | `node --test tests/frontiera/codice.test.mjs` | 3 / 3 |
+| Numeri delle lezioni rifatti con i motori, configurazioni dei laboratori | `node --test tests/frontiera/conti.test.mjs` | 6 / 6 |
+| Registro, indirizzi, formato delle sedici lezioni nelle due lingue, rimandi | `node --test tests/frontiera/lezioni.test.mjs` | 7 / 7 |
+| Frontiera in Chromium, nelle due lingue: sei laboratori, sedici lezioni sul telefono con tutto aperto, sito 3D | `python3 tools/collaudo/frontiera.py` | 326 controlli |
 | Riferimenti e risorse | `node scripts/check.mjs` | 5181 / 5181 |
 | Distribuzione `dist/` servita via HTTP | `node scripts/http_smoke.mjs` | 377 controlli |
-| Flussi applicativi | `node tools/qa_application_curriculum.mjs` | 283 controlli |
+| Flussi applicativi | `node tools/collaudo/applicazione.mjs` | 283 controlli |
 | Traduzione inglese | `node scripts/lingua/stato.mjs` | 4.027.481 parole, 0 da tradurre |
-| Edizione inglese in Chromium | `python3 tools/qa_inglese_browser.py` | 48 controlli |
-| Atlante in Chromium con WebGL 2 | `python3 tools/qa_atlas_browser.py --root dist` | 23 controlli |
-| Avvio e ingresso in Chromium | `python3 tools/qa_ingresso_browser.py` | 55 controlli |
-| Console in Chromium | `python3 tools/qa_console_browser.py` | 123 controlli |
-| Versione leggera in Chromium | `python3 tools/qa_leggera_browser.py` | 84 controlli |
-| Coerenza del sito in Chromium | `python3 tools/qa_coerenza_browser.py` | 45 controlli |
+| Edizione inglese in Chromium | `python3 tools/collaudo/inglese.py` | 48 controlli |
+| Atlante in Chromium con WebGL 2 | `python3 tools/collaudo/atlas.py --root dist` | 23 controlli |
+| Avvio e ingresso in Chromium | `python3 tools/collaudo/ingresso.py` | 55 controlli |
+| Console in Chromium | `python3 tools/collaudo/console.py` | 123 controlli |
+| Versione leggera in Chromium | `python3 tools/collaudo/leggera.py` | 84 controlli |
+| Coerenza del sito in Chromium | `python3 tools/collaudo/coerenza.py` | 45 controlli |
 
 La prima corsa della console, a macchina carica, ha segnato un trascinamento mancato; ripetuta da sola è passata per intero.
 Le 48 domande sono state risolte una seconda volta da un foglio senza le risposte, con 48 concordanze. Le pagine composte
@@ -109,18 +109,18 @@ Eseguito il 23 e 24 dicembre 2026 sul ramo `feat/3.2.0-motore`, costruito sopra 
 | Controllo | Comando | Risultato |
 |---|---|---:|
 | Test Node | `node --test tests/*.test.mjs` | 1045 / 1045 |
-| Motori: frazioni, matrici, automi, macchine, circuiti, ricorsione, anche su casi casuali | `node --test tests/frontiera-motori.test.mjs` | 7 / 7 |
-| Registro, indirizzi, formato delle lezioni nelle due lingue, conti della prima lezione | `node --test tests/frontiera-lezioni.test.mjs` | 7 / 7 |
-| Frontiera in Chromium, nelle due lingue, su computer, telefono e sito 3D | `python3 tools/qa_frontiera_browser.py` | 238 controlli |
+| Motori: frazioni, matrici, automi, macchine, circuiti, ricorsione, anche su casi casuali | `node --test tests/frontiera/motori.test.mjs` | 7 / 7 |
+| Registro, indirizzi, formato delle lezioni nelle due lingue, conti della prima lezione | `node --test tests/frontiera/lezioni.test.mjs` | 7 / 7 |
+| Frontiera in Chromium, nelle due lingue, su computer, telefono e sito 3D | `python3 tools/collaudo/frontiera.py` | 238 controlli |
 | Riferimenti e risorse | `node scripts/check.mjs` | 5173 / 5173 |
 | Distribuzione `dist/` servita via HTTP | `node scripts/http_smoke.mjs` | 377 controlli |
-| Flussi applicativi | `node tools/qa_application_curriculum.mjs` | 283 controlli |
-| Edizione inglese in Chromium | `python3 tools/qa_inglese_browser.py` | 48 controlli |
-| Atlante in Chromium con WebGL 2 | `python3 tools/qa_atlas_browser.py --root dist` | 23 controlli |
-| Avvio e ingresso in Chromium | `python3 tools/qa_ingresso_browser.py` | 55 controlli |
-| Console in Chromium | `python3 tools/qa_console_browser.py` | 123 controlli |
-| Versione leggera in Chromium | `python3 tools/qa_leggera_browser.py` | 84 controlli |
-| Coerenza del sito in Chromium | `python3 tools/qa_coerenza_browser.py` | 45 controlli |
+| Flussi applicativi | `node tools/collaudo/applicazione.mjs` | 283 controlli |
+| Edizione inglese in Chromium | `python3 tools/collaudo/inglese.py` | 48 controlli |
+| Atlante in Chromium con WebGL 2 | `python3 tools/collaudo/atlas.py --root dist` | 23 controlli |
+| Avvio e ingresso in Chromium | `python3 tools/collaudo/ingresso.py` | 55 controlli |
+| Console in Chromium | `python3 tools/collaudo/console.py` | 123 controlli |
+| Versione leggera in Chromium | `python3 tools/collaudo/leggera.py` | 84 controlli |
+| Coerenza del sito in Chromium | `python3 tools/collaudo/coerenza.py` | 45 controlli |
 
 I laboratori e la lezione sono stati guardati a 1366 × 900 e 390 × 844, e misurati a 320 pixel. WebKit si prova alla
 pubblicazione.
@@ -132,16 +132,16 @@ Eseguito il 23 dicembre 2026 sul ramo `feat/3.1.0-interfaccia`, costruito sopra 
 | Controllo | Comando | Risultato |
 |---|---|---:|
 | Test Node | `node --test tests/*.test.mjs` | 1031 / 1031 |
-| Fogli: 125 relazioni composte, scheda del quesito, elenco degli argomenti, quadro dello studio, fascia dei messaggi | `node --test tests/fogli.test.mjs` | 5 / 5 |
-| Edizione inglese in Chromium, su computer e telefono | `python3 tools/qa_inglese_browser.py` | 48 controlli |
+| Fogli: 125 relazioni composte, scheda del quesito, elenco degli argomenti, quadro dello studio, fascia dei messaggi | `node --test tests/app/fogli.test.mjs` | 5 / 5 |
+| Edizione inglese in Chromium, su computer e telefono | `python3 tools/collaudo/inglese.py` | 48 controlli |
 | Riferimenti e risorse | `node scripts/check.mjs` | 5119 / 5119 |
 | Distribuzione `dist/` servita via HTTP | `node scripts/http_smoke.mjs` | 377 controlli |
-| Flussi applicativi | `node tools/qa_application_curriculum.mjs` | 283 controlli |
-| Atlante in Chromium con WebGL 2 | `python3 tools/qa_atlas_browser.py --root dist` | 23 controlli |
-| Avvio e ingresso in Chromium | `python3 tools/qa_ingresso_browser.py` | 55 controlli |
-| Console in Chromium | `python3 tools/qa_console_browser.py` | 123 controlli |
-| Versione leggera in Chromium | `python3 tools/qa_leggera_browser.py` | 84 controlli |
-| Coerenza del sito in Chromium | `python3 tools/qa_coerenza_browser.py` | 45 controlli |
+| Flussi applicativi | `node tools/collaudo/applicazione.mjs` | 283 controlli |
+| Atlante in Chromium con WebGL 2 | `python3 tools/collaudo/atlas.py --root dist` | 23 controlli |
+| Avvio e ingresso in Chromium | `python3 tools/collaudo/ingresso.py` | 55 controlli |
+| Console in Chromium | `python3 tools/collaudo/console.py` | 123 controlli |
+| Versione leggera in Chromium | `python3 tools/collaudo/leggera.py` | 84 controlli |
+| Coerenza del sito in Chromium | `python3 tools/collaudo/coerenza.py` | 45 controlli |
 
 Le 125 relazioni composte sono state confrontate una per una con la forma semplice del modello, su un foglio unico. Le
 viste cambiate sono state guardate a 1440 × 900, 390 × 844, 844 × 390 e 820 × 1180. Su un telefono tenuto in orizzontale le
@@ -154,18 +154,18 @@ Eseguito il 22 dicembre 2026 sul ramo `feat/3.0.0-bilingue`, costruito sopra la 
 | Controllo | Comando | Risultato |
 |---|---|---:|
 | Test Node | `node --test tests/*.test.mjs` | 1025 / 1025 |
-| Edizione inglese: lettore del codice, traduzioni complete, segnaposto, glifi, struttura dei contenuti e dei capitoli, pagine disegnate | `node --test tests/lingua.test.mjs` | 15 / 15 |
-| Capitoli inglesi: ancore, figure, esercizi, rimandi e formule uguali all'originale | `node tools/capitoli_inglesi.mjs controlla` | 100 / 100 |
-| Edizione inglese in Chromium, su computer e telefono: sedici viste, avvisi, cambio di lingua, diario comune | `python3 tools/qa_inglese_browser.py` | 48 controlli |
+| Edizione inglese: lettore del codice, traduzioni complete, segnaposto, glifi, struttura dei contenuti e dei capitoli, pagine disegnate | `node --test tests/app/lingua.test.mjs` | 15 / 15 |
+| Capitoli inglesi: ancore, figure, esercizi, rimandi e formule uguali all'originale | `node scripts/lingua/capitoli.mjs controlla` | 100 / 100 |
+| Edizione inglese in Chromium, su computer e telefono: sedici viste, avvisi, cambio di lingua, diario comune | `python3 tools/collaudo/inglese.py` | 48 controlli |
 | Riferimenti e risorse | `node scripts/check.mjs` | 5092 / 5092 |
 | Distribuzione `dist/` servita via HTTP | `node scripts/http_smoke.mjs` | 377 controlli |
-| Flussi applicativi | `node tools/qa_application_curriculum.mjs` | 283 controlli |
-| Atlante in Chromium con WebGL 2 | `python3 tools/qa_atlas_browser.py --root dist` | 23 controlli |
-| Avvio e ingresso in Chromium | `python3 tools/qa_ingresso_browser.py` | 55 controlli |
-| Console in Chromium | `python3 tools/qa_console_browser.py` | 116 controlli |
-| Versione leggera in Chromium | `python3 tools/qa_leggera_browser.py` | 83 controlli |
-| Coerenza del sito in Chromium | `python3 tools/qa_coerenza_browser.py` | 44 controlli |
-| Versione leggera e sito 3D in WebKitGTK 2.52 | `xvfb-run -a python3 tools/qa_webkit.py` | 13 controlli |
+| Flussi applicativi | `node tools/collaudo/applicazione.mjs` | 283 controlli |
+| Atlante in Chromium con WebGL 2 | `python3 tools/collaudo/atlas.py --root dist` | 23 controlli |
+| Avvio e ingresso in Chromium | `python3 tools/collaudo/ingresso.py` | 55 controlli |
+| Console in Chromium | `python3 tools/collaudo/console.py` | 116 controlli |
+| Versione leggera in Chromium | `python3 tools/collaudo/leggera.py` | 83 controlli |
+| Coerenza del sito in Chromium | `python3 tools/collaudo/coerenza.py` | 44 controlli |
+| Versione leggera e sito 3D in WebKitGTK 2.52 | `xvfb-run -a python3 tools/collaudo/webkit.py` | 13 controlli |
 
 Il controllo delle viste cerca nelle scritte le parole che compaiono soltanto nei testi italiani dell'interfaccia: trova
 una frase dimenticata, e lascia alla lettura il giudizio sulla qualità dell'inglese. Le traduzioni sono state riviste dai
@@ -178,17 +178,17 @@ Eseguito il 22 dicembre 2026 sul ramo `feat/2.7.0-ripasso`, che porta insieme la
 | Controllo | Comando | Risultato |
 |---|---|---:|
 | Test Node | `node --test tests/*.test.mjs` | 1011 / 1011 |
-| Avvio: spirale della mappa, bracci accesi, fasi, barra accessibile | `node --test tests/avvio.test.mjs` | 4 / 4 |
-| Ingresso: tredici schermi, tre misure del testo, azioni, camera, lettore di schermo | `node --test tests/ingresso.test.mjs` | 5 / 5 |
-| Avvio e ingresso in Chromium, a 1440 × 900, 390 × 844 e 844 × 390, con un file mancante | `python3 tools/qa_ingresso_browser.py` | 55 controlli |
+| Avvio: spirale della mappa, bracci accesi, fasi, barra accessibile | `node --test tests/app/avvio.test.mjs` | 4 / 4 |
+| Ingresso: tredici schermi, tre misure del testo, azioni, camera, lettore di schermo | `node --test tests/app/ingresso.test.mjs` | 5 / 5 |
+| Avvio e ingresso in Chromium, a 1440 × 900, 390 × 844 e 844 × 390, con un file mancante | `python3 tools/collaudo/ingresso.py` | 55 controlli |
 | Riferimenti e risorse | `node scripts/check.mjs` | 4474 / 4474 |
 | Distribuzione `dist/` servita via HTTP | `node scripts/http_smoke.mjs` | 363 controlli |
-| Flussi applicativi | `node tools/qa_application_curriculum.mjs` | 283 controlli |
-| Atlante in Chromium con WebGL 2 | `python3 tools/qa_atlas_browser.py --root dist` | 23 controlli |
-| Console in Chromium | `python3 tools/qa_console_browser.py` | 116 controlli |
-| Versione leggera in Chromium | `python3 tools/qa_leggera_browser.py` | 83 controlli |
-| Coerenza del sito in Chromium | `python3 tools/qa_coerenza_browser.py` | 44 controlli |
-| Versione leggera e sito 3D in WebKitGTK 2.52 | `xvfb-run -a python3 tools/qa_webkit.py` | 13 controlli |
+| Flussi applicativi | `node tools/collaudo/applicazione.mjs` | 283 controlli |
+| Atlante in Chromium con WebGL 2 | `python3 tools/collaudo/atlas.py --root dist` | 23 controlli |
+| Console in Chromium | `python3 tools/collaudo/console.py` | 116 controlli |
+| Versione leggera in Chromium | `python3 tools/collaudo/leggera.py` | 83 controlli |
+| Coerenza del sito in Chromium | `python3 tools/collaudo/coerenza.py` | 44 controlli |
+| Versione leggera e sito 3D in WebKitGTK 2.52 | `xvfb-run -a python3 tools/collaudo/webkit.py` | 13 controlli |
 
 L'avvio scarica due file e 32 kilobyte più di prima, su 37,5 megabyte. Su una macchina senza scheda grafica, con sei
 aperture per parte, la mediana fino al sito pronto passa da 3,3 a 3,9 secondi: il disegno della galassia pesa sul
@@ -202,18 +202,18 @@ Eseguito il 22 dicembre 2026 sul ramo `feat/2.7.0-ripasso`, costruito sopra la 2
 | Controllo | Comando | Risultato |
 |---|---|---:|
 | Test Node | `node --test tests/*.test.mjs` | 1002 / 1002 |
-| Prova condivisa, impronta, fogli, codice QR, diario fra due schede | `node --test tests/leggera.test.mjs` | 10 / 10 |
-| Figure nei moduli: scelte, calcoli, didascalie, SVG presenti | `node --test tests/figure-moduli.test.mjs` | 4 / 4 |
-| Indici aggiornati | `node scripts/quiz-modelli.mjs --check`, `node scripts/ricerca.mjs --check`, `node scripts/moduli.mjs --check`, `node scripts/varieta-moduli.mjs --check` | i file corrispondono al codice |
-| Segni accostati, coefficienti unitari, testo e spiegazione | `node tools/qa_quiz_segni.mjs` | nessuno |
+| Prova condivisa, impronta, fogli, codice QR, diario fra due schede | `node --test tests/app/leggera.test.mjs` | 10 / 10 |
+| Figure nei moduli: scelte, calcoli, didascalie, SVG presenti | `node --test tests/didattica/figure-moduli.test.mjs` | 4 / 4 |
+| Indici aggiornati | `node scripts/indici/quiz-modelli.mjs --check`, `node scripts/indici/ricerca.mjs --check`, `node scripts/indici/moduli.mjs --check`, `node scripts/documenti/varieta-moduli.mjs --check` | i file corrispondono al codice |
+| Segni accostati, coefficienti unitari, testo e spiegazione | `node tools/collaudo/segni-quiz.mjs` | nessuno |
 | Riferimenti e risorse, nessun Canvas 2D e nessun file di carattere | `node scripts/check.mjs` | 4463 / 4463 |
 | Distribuzione `dist/` servita via HTTP | `node scripts/http_smoke.mjs` | 363 controlli |
-| Flussi applicativi | `node tools/qa_application_curriculum.mjs` | 283 controlli |
-| Atlante in Chromium con WebGL 2 | `python3 tools/qa_atlas_browser.py --root dist` | 23 controlli |
-| Console in Chromium: figure, STUDIA, PADRONANZA, RECUPERO, ripresa con la rete lenta, DOCENTE | `python3 tools/qa_console_browser.py` | 116 controlli |
-| Versione leggera e pagina del docente in Chromium, a 1280 × 900 e 390 × 844 | `python3 tools/qa_leggera_browser.py` | 83 controlli |
-| Versione leggera, pagina del docente e sito 3D in WebKitGTK 2.52 | `xvfb-run -a python3 tools/qa_webkit.py` | 13 controlli |
-| Coerenza del sito in Chromium | `python3 tools/qa_coerenza_browser.py` | 44 controlli |
+| Flussi applicativi | `node tools/collaudo/applicazione.mjs` | 283 controlli |
+| Atlante in Chromium con WebGL 2 | `python3 tools/collaudo/atlas.py --root dist` | 23 controlli |
+| Console in Chromium: figure, STUDIA, PADRONANZA, RECUPERO, ripresa con la rete lenta, DOCENTE | `python3 tools/collaudo/console.py` | 116 controlli |
+| Versione leggera e pagina del docente in Chromium, a 1280 × 900 e 390 × 844 | `python3 tools/collaudo/leggera.py` | 83 controlli |
+| Versione leggera, pagina del docente e sito 3D in WebKitGTK 2.52 | `xvfb-run -a python3 tools/collaudo/webkit.py` | 13 controlli |
+| Coerenza del sito in Chromium | `python3 tools/collaudo/coerenza.py` | 44 controlli |
 
 Oltre alle suite, una passata unica ha aperto l'elenco dei moduli di tutte le 125 unità nella versione leggera e ha
 composto un quesito per ciascuno dei 2598 modelli a 390 pixel di larghezza: nessun errore di TeX, nessun comando rimasto
@@ -237,17 +237,17 @@ Eseguito il 21 dicembre 2026 sul ramo `feat/2.6.0-biologia`, costruito sopra la 
 | Controllo | Comando | Risultato |
 |---|---|---:|
 | Test Node | `node --test tests/*.test.mjs` | 976 / 976 |
-| Banche: forma, estrazioni verificate, riserva, copertura dei concetti, articoli davanti ai numeri | `node --test tests/quiz-modelli.test.mjs` | 9 / 9 |
-| Comandi delle banche convertiti in simboli | `node --test tests/testo.test.mjs` | 6 / 6 |
-| Scelta della prova con la biologia accesa | `node --test tests/scelta.test.mjs` | 6 / 6 |
-| Indici aggiornati | `node scripts/quiz-modelli.mjs --check`, `node scripts/ricerca.mjs --check`, `node scripts/moduli.mjs --check`, `node scripts/varieta-moduli.mjs --check` | i file corrispondono al codice |
-| Segni accostati, coefficienti unitari, testo e spiegazione | `node tools/qa_quiz_segni.mjs` | nessuno |
+| Banche: forma, estrazioni verificate, riserva, copertura dei concetti, articoli davanti ai numeri | `node --test tests/quiz/quiz-modelli.test.mjs` | 9 / 9 |
+| Comandi delle banche convertiti in simboli | `node --test tests/quiz/testo.test.mjs` | 6 / 6 |
+| Scelta della prova con la biologia accesa | `node --test tests/quiz/scelta.test.mjs` | 6 / 6 |
+| Indici aggiornati | `node scripts/indici/quiz-modelli.mjs --check`, `node scripts/indici/ricerca.mjs --check`, `node scripts/indici/moduli.mjs --check`, `node scripts/documenti/varieta-moduli.mjs --check` | i file corrispondono al codice |
+| Segni accostati, coefficienti unitari, testo e spiegazione | `node tools/collaudo/segni-quiz.mjs` | nessuno |
 | Riferimenti e risorse, nessun Canvas 2D e nessun file di carattere | `node scripts/check.mjs` | 4425 / 4425 |
 | Distribuzione `dist/` servita via HTTP | `node scripts/http_smoke.mjs` | 363 controlli |
-| Flussi applicativi | `node tools/qa_application_curriculum.mjs` | 283 controlli |
-| Atlante in Chromium con WebGL 2 | `python3 tools/qa_atlas_browser.py --root dist` | 23 controlli |
-| Console in Chromium, a 1600 × 1000 e 390 × 844, con le quattro discipline accese | `python3 tools/qa_console_browser.py` | 92 controlli |
-| Coerenza del sito in Chromium | `python3 tools/qa_coerenza_browser.py` | 44 controlli |
+| Flussi applicativi | `node tools/collaudo/applicazione.mjs` | 283 controlli |
+| Atlante in Chromium con WebGL 2 | `python3 tools/collaudo/atlas.py --root dist` | 23 controlli |
+| Console in Chromium, a 1600 × 1000 e 390 × 844, con le quattro discipline accese | `python3 tools/collaudo/console.py` | 92 controlli |
+| Coerenza del sito in Chromium | `python3 tools/collaudo/coerenza.py` | 44 controlli |
 | Risultato in PDF di prove di biologia | `qpdf --check`, `pdffonts`, `pdftotext` su prove di quaranta quesiti della disciplina e delle unità 24 e 33 | nessun errore; Helvetica, Helvetica-Bold e Symbol per riferimento |
 
 Ogni banca di biologia è stata chiusa singolarmente: estrazioni valide per ogni modello, nessuna alternativa con
@@ -263,16 +263,16 @@ Eseguito il 21 dicembre 2026 sul ramo `feat/2.5.0-terminale`, costruito sopra la
 | Controllo | Comando | Risultato |
 |---|---|---:|
 | Test Node | `node --test tests/*.test.mjs` | 976 / 976 |
-| Console: comandi, mappa, barra di stato, scorrimento, risultato in PDF | `node --test tests/terminale.test.mjs tests/vista.test.mjs tests/mappa.test.mjs tests/referto.test.mjs` | 34 / 34 |
-| Formule in testo semplice, comandi delle banche convertiti | `node --test tests/testo.test.mjs` | 6 / 6 |
-| Indici aggiornati | `node scripts/quiz-modelli.mjs --check`, `node scripts/ricerca.mjs --check`, `node scripts/moduli.mjs --check`, `node scripts/varieta-moduli.mjs --check` | i file corrispondono al codice |
-| Segni accostati, coefficienti unitari, testo e spiegazione | `node tools/qa_quiz_segni.mjs` | nessuno |
+| Console: comandi, mappa, barra di stato, scorrimento, risultato in PDF | `node --test tests/quiz/terminale.test.mjs tests/quiz/vista.test.mjs tests/quiz/mappa.test.mjs tests/quiz/referto.test.mjs` | 34 / 34 |
+| Formule in testo semplice, comandi delle banche convertiti | `node --test tests/quiz/testo.test.mjs` | 6 / 6 |
+| Indici aggiornati | `node scripts/indici/quiz-modelli.mjs --check`, `node scripts/indici/ricerca.mjs --check`, `node scripts/indici/moduli.mjs --check`, `node scripts/documenti/varieta-moduli.mjs --check` | i file corrispondono al codice |
+| Segni accostati, coefficienti unitari, testo e spiegazione | `node tools/collaudo/segni-quiz.mjs` | nessuno |
 | Riferimenti e risorse, nessun Canvas 2D e nessun file di carattere | `node scripts/check.mjs` | 4425 / 4425 |
 | Distribuzione `dist/` servita via HTTP | `node scripts/http_smoke.mjs` | 363 controlli |
-| Flussi applicativi | `node tools/qa_application_curriculum.mjs` | 283 controlli |
-| Atlante in Chromium con WebGL 2 | `python3 tools/qa_atlas_browser.py --root dist` | 23 controlli |
-| Console in Chromium, a 1600 × 1000 e 390 × 844: mappa, salto a un quesito, correzione, rotella, trascinamento, Inizio, pastiglia del fondo, PDF scaricato | `python3 tools/qa_console_browser.py` | 92 controlli |
-| Coerenza del sito in Chromium | `python3 tools/qa_coerenza_browser.py` | 44 controlli |
+| Flussi applicativi | `node tools/collaudo/applicazione.mjs` | 283 controlli |
+| Atlante in Chromium con WebGL 2 | `python3 tools/collaudo/atlas.py --root dist` | 23 controlli |
+| Console in Chromium, a 1600 × 1000 e 390 × 844: mappa, salto a un quesito, correzione, rotella, trascinamento, Inizio, pastiglia del fondo, PDF scaricato | `python3 tools/collaudo/console.py` | 92 controlli |
+| Coerenza del sito in Chromium | `python3 tools/collaudo/coerenza.py` | 44 controlli |
 | Risultato in PDF: struttura e caratteri | `qpdf --check`, `pdffonts`, `pdftotext` su prove di quaranta quesiti di matematica, fisica e chimica | nessun errore; Helvetica, Helvetica-Bold e Symbol per riferimento |
 
 Il risultato in PDF di una prova di venti quesiti scaricato da Chromium pesa 27 kilobyte per otto pagine; quelli di
@@ -286,16 +286,16 @@ Eseguito il 21 dicembre 2026 sul ramo `feat/2.4.0-chimica`, costruito sopra la 2
 | Controllo | Comando | Risultato |
 |---|---|---:|
 | Test Node | `node --test tests/*.test.mjs` | 966 / 966 |
-| Modelli parametrici: estrazioni verificate, riserva, concetti coperti, pianeta di ogni banca | `node --test tests/quiz-modelli.test.mjs` | 9 / 9 |
-| Banche di matematica, fisica e chimica | `node scripts/quiz-modelli.mjs --check` | 90 banche, 1564 modelli, 10.814.635 quesiti |
-| Indici aggiornati | `node scripts/ricerca.mjs --check`, `node scripts/moduli.mjs --check`, `node scripts/varieta-moduli.mjs --check` e `node scripts/quiz-modelli.mjs --check` | i file corrispondono al codice |
-| Segni accostati, coefficienti unitari, testo e spiegazione | `node tools/qa_quiz_segni.mjs` | nessuno |
+| Modelli parametrici: estrazioni verificate, riserva, concetti coperti, pianeta di ogni banca | `node --test tests/quiz/quiz-modelli.test.mjs` | 9 / 9 |
+| Banche di matematica, fisica e chimica | `node scripts/indici/quiz-modelli.mjs --check` | 90 banche, 1564 modelli, 10.814.635 quesiti |
+| Indici aggiornati | `node scripts/indici/ricerca.mjs --check`, `node scripts/indici/moduli.mjs --check`, `node scripts/documenti/varieta-moduli.mjs --check` e `node scripts/indici/quiz-modelli.mjs --check` | i file corrispondono al codice |
+| Segni accostati, coefficienti unitari, testo e spiegazione | `node tools/collaudo/segni-quiz.mjs` | nessuno |
 | Riferimenti e risorse | `node scripts/check.mjs` | 4417 / 4417 |
 | Distribuzione `dist/` servita via HTTP | `node scripts/http_smoke.mjs` | 362 controlli |
-| Flussi applicativi | `node tools/qa_application_curriculum.mjs` | 283 controlli |
-| Atlante in Chromium con WebGL 2 | `python3 tools/qa_atlas_browser.py --root dist` | 23 controlli |
-| Console e scelta della prova in Chromium, a 1600 × 1000 e 390 × 844 | `python3 tools/qa_console_browser.py` | 68 controlli |
-| Coerenza del sito in Chromium | `python3 tools/qa_coerenza_browser.py` | 44 controlli |
+| Flussi applicativi | `node tools/collaudo/applicazione.mjs` | 283 controlli |
+| Atlante in Chromium con WebGL 2 | `python3 tools/collaudo/atlas.py --root dist` | 23 controlli |
+| Console e scelta della prova in Chromium, a 1600 × 1000 e 390 × 844 | `python3 tools/collaudo/console.py` | 68 controlli |
+| Coerenza del sito in Chromium | `python3 tools/collaudo/coerenza.py` | 44 controlli |
 
 Ogni banca di chimica è passata, appena scritta, per gli stessi controlli: tutti i concetti della carta coperti,
 almeno venti varianti valide per modello e novecento per banca, cinque alternative distinte a ogni estrazione, nessuna
@@ -308,13 +308,13 @@ Eseguito il 20 dicembre 2026 sul ramo `feat/2.3.0-scelta`, costruito sopra la 2.
 | Controllo | Comando | Risultato |
 |---|---|---:|
 | Test Node | `node --test tests/*.test.mjs` | 965 / 965 |
-| Scelta della prova: discipline, caselle, avanzati, ambito, elenco di unità nel diario e nell'indirizzo | `node --test tests/scelta.test.mjs` | 6 / 6 |
+| Scelta della prova: discipline, caselle, avanzati, ambito, elenco di unità nel diario e nell'indirizzo | `node --test tests/quiz/scelta.test.mjs` | 6 / 6 |
 | Riferimenti e risorse | `node scripts/check.mjs` | nessun errore |
 | Distribuzione `dist/` servita via HTTP | `node scripts/http_smoke.mjs` | 362 controlli |
-| Flussi applicativi | `node tools/qa_application_curriculum.mjs` | 283 controlli |
-| Atlante in Chromium con WebGL 2 | `python3 tools/qa_atlas_browser.py --root dist` | 23 controlli |
-| Console e scelta della prova in Chromium, a 1600 × 1000 e 390 × 844 | `python3 tools/qa_console_browser.py` | 68 controlli |
-| Coerenza del sito in Chromium | `python3 tools/qa_coerenza_browser.py` | 44 controlli |
+| Flussi applicativi | `node tools/collaudo/applicazione.mjs` | 283 controlli |
+| Atlante in Chromium con WebGL 2 | `python3 tools/collaudo/atlas.py --root dist` | 23 controlli |
+| Console e scelta della prova in Chromium, a 1600 × 1000 e 390 × 844 | `python3 tools/collaudo/console.py` | 68 controlli |
+| Coerenza del sito in Chromium | `python3 tools/collaudo/coerenza.py` | 44 controlli |
 
 I dodici controlli nuovi della console percorrono la scelta con tocchi veri, sulle due misure: la pagina si apre
 sulla scelta, le discipline sono quattro e la biologia è spenta, due caselle di fisica prese a mano danno l'ambito
@@ -329,17 +329,17 @@ Eseguito il 20 dicembre 2026 sul ramo `feat/2.2.0-fisica`, costruito sopra la 2.
 |---|---|---:|
 | Test Node | `node --test tests/*.test.mjs` | 959 / 959 |
 | Pioggia di glifi: seme ripetibile, celle dentro la griglia, rientro dall'alto, diradamento | `node --test tests/pioggia.test.mjs` | 4 / 4 |
-| Vista della console, comandi, scena dentro il sito | `node --test tests/vista.test.mjs tests/terminale.test.mjs tests/console.test.mjs` | 29 / 29 |
-| Modelli parametrici: ogni estrazione verificata, testo e spiegazione al loro posto | `node --test tests/quiz-modelli.test.mjs` | 8 / 8 |
-| Banche di fisica e chimica: concetti coperti, riserva, distrattori distinti | `node scripts/quiz-modelli.mjs --check` | 66 banche, 1084 modelli, 9.183.011 quesiti |
-| Indici aggiornati | `node scripts/ricerca.mjs --check`, `node scripts/moduli.mjs --check`, `node scripts/varieta-moduli.mjs --check` e `node scripts/quiz-modelli.mjs --check` | i file corrispondono al codice |
-| Segni accostati e coefficienti unitari nei modelli | `node tools/qa_quiz_segni.mjs` | nessuno |
+| Vista della console, comandi, scena dentro il sito | `node --test tests/quiz/vista.test.mjs tests/quiz/terminale.test.mjs tests/quiz/console.test.mjs` | 29 / 29 |
+| Modelli parametrici: ogni estrazione verificata, testo e spiegazione al loro posto | `node --test tests/quiz/quiz-modelli.test.mjs` | 8 / 8 |
+| Banche di fisica e chimica: concetti coperti, riserva, distrattori distinti | `node scripts/indici/quiz-modelli.mjs --check` | 66 banche, 1084 modelli, 9.183.011 quesiti |
+| Indici aggiornati | `node scripts/indici/ricerca.mjs --check`, `node scripts/indici/moduli.mjs --check`, `node scripts/documenti/varieta-moduli.mjs --check` e `node scripts/indici/quiz-modelli.mjs --check` | i file corrispondono al codice |
+| Segni accostati e coefficienti unitari nei modelli | `node tools/collaudo/segni-quiz.mjs` | nessuno |
 | Riferimenti e risorse | `node scripts/check.mjs` | 4410 / 4410 |
 | Distribuzione `dist/` servita via HTTP | `node scripts/http_smoke.mjs` | 361 controlli |
-| Flussi applicativi | `node tools/qa_application_curriculum.mjs` | 283 controlli |
-| Atlante in Chromium con WebGL 2 | `python3 tools/qa_atlas_browser.py --root dist` | 23 controlli |
-| Console delle simulazioni in Chromium, sorgenti e distribuzione, a 1600 × 1000 e 390 × 844 | `python3 tools/qa_console_browser.py` | 56 controlli |
-| Coerenza del sito in Chromium, barra e benvenuto compresi | `python3 tools/qa_coerenza_browser.py` | 44 controlli |
+| Flussi applicativi | `node tools/collaudo/applicazione.mjs` | 283 controlli |
+| Atlante in Chromium con WebGL 2 | `python3 tools/collaudo/atlas.py --root dist` | 23 controlli |
+| Console delle simulazioni in Chromium, sorgenti e distribuzione, a 1600 × 1000 e 390 × 844 | `python3 tools/collaudo/console.py` | 56 controlli |
+| Coerenza del sito in Chromium, barra e benvenuto compresi | `python3 tools/collaudo/coerenza.py` | 44 controlli |
 
 I sei controlli nuovi della console riguardano la scena: la pioggia di glifi gira sulla stessa griglia del testo,
 quindi nessun glifo cade dove una riga è scritta; la telescrivente arriva in fondo al referto entro un secondo e
@@ -365,21 +365,21 @@ Eseguito il 20 dicembre 2026 sul ramo `feat/2.1.0-quiz`, costruito sopra la 2.0.
 | Controllo | Comando | Risultato |
 |---|---|---:|
 | Test Node | `node --test tests/*.test.mjs` | 954 / 954 |
-| Modelli parametrici: segnaposti, estrazioni, riserva, numeri puliti, copertura dei concetti | `node --test tests/quiz-modelli.test.mjs` | 7 / 7 |
-| Simulazioni: composizione, giri, punteggio, ripasso | `node --test tests/simulazione.test.mjs` | 11 / 11 |
-| Console: comandi, cronometro, ripresa dal diario | `node --test tests/terminale.test.mjs` | 13 / 13 |
-| Testo delle formule, vista a spaziatura fissa, caricamento delle banche, scena dentro il sito | `node --test tests/testo.test.mjs tests/vista.test.mjs tests/banche.test.mjs tests/console.test.mjs` | 26 / 26 |
-| Dispensa nuova: pagine, lezioni e quesiti verificati sul PDF distribuito | `node --test tests/content.test.mjs` | 12 / 12 |
-| Segni accostati e coefficienti unitari nei modelli | `node tools/qa_quiz_segni.mjs` | nessuno |
-| Indici aggiornati | `node scripts/ricerca.mjs --check`, `node scripts/moduli.mjs --check`, `node scripts/varieta-moduli.mjs --check` e `node scripts/quiz-modelli.mjs --check` | i file corrispondono al codice |
+| Modelli parametrici: segnaposti, estrazioni, riserva, numeri puliti, copertura dei concetti | `node --test tests/quiz/quiz-modelli.test.mjs` | 7 / 7 |
+| Simulazioni: composizione, giri, punteggio, ripasso | `node --test tests/quiz/simulazione.test.mjs` | 11 / 11 |
+| Console: comandi, cronometro, ripresa dal diario | `node --test tests/quiz/terminale.test.mjs` | 13 / 13 |
+| Testo delle formule, vista a spaziatura fissa, caricamento delle banche, scena dentro il sito | `node --test tests/quiz/testo.test.mjs tests/quiz/vista.test.mjs tests/quiz/banche.test.mjs tests/quiz/console.test.mjs` | 26 / 26 |
+| Dispensa nuova: pagine, lezioni e quesiti verificati sul PDF distribuito | `node --test tests/didattica/content.test.mjs` | 12 / 12 |
+| Segni accostati e coefficienti unitari nei modelli | `node tools/collaudo/segni-quiz.mjs` | nessuno |
+| Indici aggiornati | `node scripts/indici/ricerca.mjs --check`, `node scripts/indici/moduli.mjs --check`, `node scripts/documenti/varieta-moduli.mjs --check` e `node scripts/indici/quiz-modelli.mjs --check` | i file corrispondono al codice |
 | Riferimenti e risorse | `node scripts/check.mjs` | 4381 / 4381 |
 | Distribuzione `dist/` servita via HTTP | `node scripts/http_smoke.mjs` | 360 controlli |
-| Flussi applicativi | `node tools/qa_application_curriculum.mjs` | 283 controlli |
-| Atlante in Chromium con WebGL 2 | `python3 tools/qa_atlas_browser.py --root dist` | 23 controlli |
-| Console delle simulazioni in Chromium, sorgenti e distribuzione, a 1600 × 1000 e 390 × 844 | `python3 tools/qa_console_browser.py` | 42 controlli |
-| Coerenza del sito in Chromium: pagine della dispensa, entrate e uscite della console, verifica, taccuino e ricerca | `python3 tools/qa_coerenza_browser.py` | 40 controlli |
+| Flussi applicativi | `node tools/collaudo/applicazione.mjs` | 283 controlli |
+| Atlante in Chromium con WebGL 2 | `python3 tools/collaudo/atlas.py --root dist` | 23 controlli |
+| Console delle simulazioni in Chromium, sorgenti e distribuzione, a 1600 × 1000 e 390 × 844 | `python3 tools/collaudo/console.py` | 42 controlli |
+| Coerenza del sito in Chromium: pagine della dispensa, entrate e uscite della console, verifica, taccuino e ricerca | `python3 tools/collaudo/coerenza.py` | 40 controlli |
 
-La console in Chromium sostiene una prova intera: apre la pagina, chiede l'aiuto, avvia la simulazione, risponde alle cinque lettere, consegna, legge il referto, ripassa un errore, controlla che l'indirizzo porti la prova e che il diario ne conservi l'esito, poi ricarica la pagina e verifica che la prova aperta riprenda dal quesito giusto, ricostruita dal seme. Controlla anche la divisione fra le due parti della dispensa, cioè che gli ambiti elenchino le sole unità di base finché `AVANZATI` non aggiunge la parte seconda, e che toccare un'alternativa registri la risposta e passi al quesito seguente. Gli stessi quarantadue controlli passano sui sorgenti e sulla cartella `dist/`. `tools/preview_quiz.py` raccoglie le schermate delle pagine dei quiz alle due misure.
+La console in Chromium sostiene una prova intera: apre la pagina, chiede l'aiuto, avvia la simulazione, risponde alle cinque lettere, consegna, legge il referto, ripassa un errore, controlla che l'indirizzo porti la prova e che il diario ne conservi l'esito, poi ricarica la pagina e verifica che la prova aperta riprenda dal quesito giusto, ricostruita dal seme. Controlla anche la divisione fra le due parti della dispensa, cioè che gli ambiti elenchino le sole unità di base finché `AVANZATI` non aggiunge la parte seconda, e che toccare un'alternativa registri la risposta e passi al quesito seguente. Gli stessi quarantadue controlli passano sui sorgenti e sulla cartella `dist/`. `tools/collaudo/anteprime_quiz.py` raccoglie le schermate delle pagine dei quiz alle due misure.
 
 Il controllo di coerenza percorre il sito come uno studente, alle due misure: apre la scheda di un'unità, ne apre la
 dispensa e verifica che la pagina sia la prima del capitolo, avvia da lì la simulazione dell'unità e torna indietro,
@@ -401,13 +401,13 @@ Eseguito il 19 dicembre 2026 sul ramo `feat/2.0.0-collaudo-moduli`, costruito so
 | Controllo | Comando | Risultato |
 |---|---|---:|
 | Test Node | `node --test tests/*.test.mjs` | 891 / 891 |
-| Moduli: tipi e famiglie, soglie dei centoventicinque pianeti con moduli, intestazioni e segnaposti, esercizi, luoghi, rimandi al libro, stile, caratteri di controllo, frasi ripetute fra pianeti, indice e documento | `node --test tests/moduli.test.mjs` | 15 / 15 |
-| Collaudo della serie: misure di varietà, numeri del riassunto, sedici percorsi tematici, pagine della serie e della guida | `node --test tests/collaudo-moduli.test.mjs` | 4 / 4 |
-| Indici aggiornati | `node scripts/ricerca.mjs --check`, `node scripts/moduli.mjs --check` e `node scripts/varieta-moduli.mjs --check` | i file corrispondono al codice |
+| Moduli: tipi e famiglie, soglie dei centoventicinque pianeti con moduli, intestazioni e segnaposti, esercizi, luoghi, rimandi al libro, stile, caratteri di controllo, frasi ripetute fra pianeti, indice e documento | `node --test tests/didattica/moduli.test.mjs` | 15 / 15 |
+| Collaudo della serie: misure di varietà, numeri del riassunto, sedici percorsi tematici, pagine della serie e della guida | `node --test tests/didattica/collaudo-moduli.test.mjs` | 4 / 4 |
+| Indici aggiornati | `node scripts/indici/ricerca.mjs --check`, `node scripts/indici/moduli.mjs --check` e `node scripts/documenti/varieta-moduli.mjs --check` | i file corrispondono al codice |
 | Riferimenti e risorse | `node scripts/check.mjs` | 4360 / 4360 |
 | Distribuzione `dist/` servita via HTTP | `node scripts/http_smoke.mjs` | 350 controlli |
-| Flussi applicativi | `node tools/qa_application_curriculum.mjs` | 283 controlli |
-| Atlante in Chromium con WebGL 2 | `python3 tools/qa_atlas_browser.py --root dist` | 23 controlli |
+| Flussi applicativi | `node tools/collaudo/applicazione.mjs` | 283 controlli |
+| Atlante in Chromium con WebGL 2 | `python3 tools/collaudo/atlas.py --root dist` | 23 controlli |
 | Moduli e percorsi in Chromium | biblioteca dei moduli e apertura di moduli di «Equilibrio chimico» (pianeta 69) e «Linguaggio e ragionamento matematico» (pianeta 1) a 1280 × 800, di «Biofirme e falsi positivi» (pianeta 108) e «Tecnofirme, SETI ed equazione di Drake» (pianeta 110) a 390 × 844, più la pagina dei percorsi tematici alle due misure: nessun segnaposto irrisolto, formule rese, nessun errore in console | 6 casi |
 
 Le misure di eterogeneità sono in `VARIETA_MODULI.md`, la pagina della serie in `MODULI_PROGRAMMA.md` e la guida per il docente in `GUIDA_DOCENTE_MODULI.md`.

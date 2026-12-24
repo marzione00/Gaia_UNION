@@ -14,7 +14,7 @@ Il sito 3D mostra sei galassie insieme, la prima e le cinque della frontiera, e 
 
 `src/frontiera/scena.js` disegna le stelle e i segni sul canvas, muove la camera e dice che cosa c'è sotto il puntatore; si carica alla prima visita. Le stelle nascono un tratto di 40.000 per quadro e solo la galassia aperta ne tiene più di uno, fino a sei secondo la qualità grafica. `src/frontiera/pagina.js` mette la barra e il pannello ai lati della scena, con l'elenco delle stazioni per chi usa la tastiera o un lettore di schermo; nella versione leggera la stessa pagina mostra la mappa disegnata in SVG.
 
-I livelli sono stazione, galassia, ammasso, sito: Esc, il pulsante ◂ e la rotella oltre il limite risalgono di uno. La prima galassia, allontanandosi oltre la distanza massima, lascia il posto all'ammasso. La frontiera riapre l'ultima galassia visitata (`preferences.galassia` nel diario), e dall'ingresso a qualunque lezione bastano tre tocchi: Frontiera, Elenco, lezione. `tests/frontiera-ammasso.test.mjs` prova forme, posti, disposizione e camera su undici schermi.
+I livelli sono stazione, galassia, ammasso, sito: Esc, il pulsante ◂ e la rotella oltre il limite risalgono di uno. La prima galassia, allontanandosi oltre la distanza massima, lascia il posto all'ammasso. La frontiera riapre l'ultima galassia visitata (`preferences.galassia` nel diario), e dall'ingresso a qualunque lezione bastano tre tocchi: Frontiera, Elenco, lezione. `tests/frontiera/ammasso.test.mjs` prova forme, posti, disposizione e camera su undici schermi.
 
 ## Come si scrive una lezione
 
@@ -29,7 +29,7 @@ Un file in `content/frontiera/lezioni/` e la sua versione inglese nella stessa p
 | `::: previsione Titolo` | domanda, alternative, `>>> esito` con la spiegazione |
 | `::: domanda Titolo` | tre alternative `( ) testo \| perché`, con una sola `(x)` |
 
-Fra tre apici inversi, con `python` oppure `cpp` e un titolo sulla stessa riga, si scrive un programma; dopo `>>> uscita` va ciò che stampa. `tests/frontiera-codice.test.mjs` lo esegue davvero nelle due lingue e confronta l'uscita, quindi un programma si cambia insieme al suo risultato. I programmi italiani e inglesi hanno la stessa struttura e nomi tradotti.
+Fra tre apici inversi, con `python` oppure `cpp` e un titolo sulla stessa riga, si scrive un programma; dopo `>>> uscita` va ciò che stampa. `tests/frontiera/codice.test.mjs` lo esegue davvero nelle due lingue e confronta l'uscita, quindi un programma si cambia insieme al suo risultato. I programmi italiani e inglesi hanno la stessa struttura e nomi tradotti.
 
 I rimandi `[testo](unit:autovalori-3)` portano a un'altra lezione, `[testo](unit:physics-28)` a un'unità della prima galassia; il collaudo rifiuta quelli che non esistono.
 
@@ -39,7 +39,7 @@ In un esercizio, dentro `>>> soluzione`, le righe `---` dividono lo svolgimento 
 
 In testa al file, `applica` e `approfondisci` elencano le sezioni dei due livelli di lettura più alti; le altre appartengono al livello Base.
 
-Le sezioni hanno sempre gli stessi nomi interni, in quest'ordine: `problema`, `idea`, `esperimento`, `formalismo`, `esempi`, `errori`, `esercizi`, `domande`, `sintesi`; `dimostrazione` è facoltativa. Una lezione ha cinque esercizi e tre domande, almeno 1.450 parole di testo in ogni lingua e almeno 1.800 contando anche le formule dentro le righe. `tests/frontiera-lezioni.test.mjs` controlla tutto questo nelle due lingue, comprese formule, figure e risposte giuste uguali. `tests/frontiera-conti.test.mjs` rifà con i motori i numeri che le lezioni affermano e apre ogni configurazione dei laboratori.
+Le sezioni hanno sempre gli stessi nomi interni, in quest'ordine: `problema`, `idea`, `esperimento`, `formalismo`, `esempi`, `errori`, `esercizi`, `domande`, `sintesi`; `dimostrazione` è facoltativa. Una lezione ha cinque esercizi e tre domande, almeno 1.450 parole di testo in ogni lingua e almeno 1.800 contando anche le formule dentro le righe. `tests/frontiera/lezioni.test.mjs` controlla tutto questo nelle due lingue, comprese formule, figure e risposte giuste uguali. `tests/frontiera/conti.test.mjs` rifà con i motori i numeri che le lezioni affermano e apre ogni configurazione dei laboratori.
 
 I termini hanno un solo corrispondente inglese, elencato in `docs/GLOSSARIO_FRONTIERA.md`.
 
@@ -47,7 +47,7 @@ In fondo a ogni lezione compaiono la precedente e la seguente della stessa stazi
 
 ## I motori e i laboratori
 
-I conti stanno in moduli puri, provati da `tests/frontiera-motori.test.mjs`:
+I conti stanno in moduli puri, provati da `tests/frontiera/motori.test.mjs`:
 
 - `calcolo.js`: frazioni e radici esatte, numeri complessi, matrici, autovalori 2×2, eliminazione di Gauss, scrittura in LaTeX;
 - `automi.js`: automi finiti anche con ε, trasformazione in deterministico, automa minimo, macchine di Turing;
@@ -72,7 +72,7 @@ I laboratori in `src/frontiera/laboratori/` li disegnano in HTML e SVG. Ognuno e
 - `campioni`: `{"vista":"corse","sorgente":"dado","n":100}` per cinque medie progressive (`n` fra 10, 30, 100, 300, 1000, 3000, 10000), `{"vista":"forma","sorgente":"raro","n":100}` per l'istogramma di quattromila medie (`n` fra 1, 2, 3, 5, 10, 20, 30, 50, 100, 200). Le sorgenti sono `moneta`, `dado`, `attesa`, `raro` e `pesante`;
 - `entropia`: `{"p":[4,2,1,1]}`, con al più otto pesi, mostra il codice di Huffman; aggiungendo `"q":[1,1,1,1]` confronta la legge vera con una previsione.
 
-Per aggiungerne uno servono il modulo, la voce nell'indice, i testi inglesi e i controlli in `tools/qa_frontiera_browser.py`.
+Per aggiungerne uno servono il modulo, la voce nell'indice, i testi inglesi e i controlli in `tools/collaudo/frontiera.py`.
 
 ## Quantumbra: l'impostazione di Mermin
 

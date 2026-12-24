@@ -16,11 +16,11 @@ I tre livelli non condividono paragrafi. In matematica le spiegazioni sono più 
 
 ## Le unità generate
 
-Le unità di fisica da 1 a 25 sono generate da `content/curriculum/authored.json`, che fornisce modello, domande e glossario. Dalla 1.36.0 i loro testi vengono da `content/curriculum/levels.json`, che per ogni unità contiene i tre livelli delle tappe con testo visibile e la nota sulla narrazione. `tools/build_curriculum.mjs` sostituisce con questi i testi composti dai campi di `authored.json`; per le unità scritte a mano valgono i testi di `content/curriculum/prototypes.json`. La nota sulla narrazione delle 25 unità precisa che lo scenario della spedizione è di fantasia e i dati del laboratorio sono sintetici, mentre i fatti storici e i valori citati nei testi sono reali. I testi restano coerenti con le domande generate: i calcoli delle domande compaiono anche negli esempi.
+Le unità di fisica da 1 a 25 sono generate da `content/curriculum/authored.json`, che fornisce modello, domande e glossario. Dalla 1.36.0 i loro testi vengono da `content/curriculum/levels.json`, che per ogni unità contiene i tre livelli delle tappe con testo visibile e la nota sulla narrazione. `scripts/indici/curriculum.mjs` sostituisce con questi i testi composti dai campi di `authored.json`; per le unità scritte a mano valgono i testi di `content/curriculum/prototypes.json`. La nota sulla narrazione delle 25 unità precisa che lo scenario della spedizione è di fantasia e i dati del laboratorio sono sintetici, mentre i fatti storici e i valori citati nei testi sono reali. I testi restano coerenti con le domande generate: i calcoli delle domande compaiono anche negli esempi.
 
 ## I controlli
 
-`tests/levels.test.mjs` verifica le discipline elencate in `REWRITTEN`, oggi chimica, matematica, fisica e biologia. Per ogni tappa con testo visibile controlla:
+`tests/didattica/levels.test.mjs` verifica le discipline elencate in `REWRITTEN`, oggi chimica, matematica, fisica e biologia. Per ogni tappa con testo visibile controlla:
 
 - che i tre livelli siano presenti e abbiano una lunghezza minima, fissata per disciplina in `MIN_BY`: in chimica 90 parole in Scopri, 230 in Capisci, 100 in Sperimenta, 120 in Interpreta e 75 in Collega; in matematica 140, 330, 130, 170 e 110; in fisica e in biologia gli stessi valori della chimica;
 - che due livelli non condividano alcun paragrafo e che la somiglianza fra i loro testi, misurata come indice di Jaccard sulle sequenze di tre parole, non superi 0,2;
@@ -28,7 +28,7 @@ Le unità di fisica da 1 a 25 sono generate da `content/curriculum/authored.json
 - che il testo eviti le costruzioni escluse dalla guida di stile del progetto;
 - che nelle unità con laboratorio ogni livello della tappa Sperimenta nomini «Salva A» e «Salva B».
 
-Il controllo dei caratteri di `tests/curriculum.test.mjs` resta valido: i testi usano soltanto caratteri presenti nell'atlante dei glifi, oppure convertiti da `displayText`, che dalla 1.34.0 converte anche «ô».
+Il controllo dei caratteri di `tests/didattica/curriculum.test.mjs` resta valido: i testi usano soltanto caratteri presenti nell'atlante dei glifi, oppure convertiti da `displayText`, che dalla 1.34.0 converte anche «ô».
 
 ## I numeri della chimica
 

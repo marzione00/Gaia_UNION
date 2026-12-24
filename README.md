@@ -132,7 +132,7 @@ Il contenuto semantico e i controlli nativi sono mantenuti fuori schermo per tas
 - `materials/`: PDF integrale originale.
 - `assets/reader/`, `assets/pdf/`: documenti precalcolati per il display GPU; indici con testo e rimandi.
 - `assets/planets/manifest.json`: provenienza NASA, risoluzioni native, livelli GPU, mapping UV e SHA-256 di tutte le mappe.
-- `sources/nasa/`: file esterni originali e metadati; `tools/prepare_planet_assets.py`: estrazione e ridimensionamento riproducibili.
+- `sources/nasa/`: file esterni originali e metadati; `tools/risorse/prepare_planet_assets.py`: estrazione e ridimensionamento riproducibili.
 - `src/models/`: motori scientifici separati dalla visualizzazione.
 - `src/scene/`: stelle, shader procedurali, caricamento binario, camera, picking e worker.
 - `assets/scenes/`: mesh native dei tre biomi, metadati e hash SHA-256.

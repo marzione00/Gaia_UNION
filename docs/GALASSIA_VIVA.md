@@ -64,10 +64,10 @@ Sulla pagina «METEORE» di un pianeta che attraversa una scia, l'energia di un 
 
 ## Prestazioni
 
-`docs/PRESTAZIONI.md` riporta il costo misurato della serie: chiamate di disegno, triangoli e istanze di un fotogramma per ognuno dei 30 sistemi alle tre impostazioni della grafica, il tempo che il processore impiega a preparare la scena, il costo dell'oggetto seguito con il suo pannello e quello di cinture, comete e sciami. Il documento si rigenera con `node scripts/prestazioni.mjs`.
+`docs/PRESTAZIONI.md` riporta il costo misurato della serie: chiamate di disegno, triangoli e istanze di un fotogramma per ognuno dei 30 sistemi alle tre impostazioni della grafica, il tempo che il processore impiega a preparare la scena, il costo dell'oggetto seguito con il suo pannello e quello di cinture, comete e sciami. Il documento si rigenera con `node scripts/documenti/prestazioni.mjs`.
 
 La misura ha individuato un'attesa evitabile: il calcolo degli sciami di un sistema, eseguito la prima volta che si segue un suo pianeta o si scende su un pianeta con aria, richiedeva fra 30 e 110 ms secondo il sistema. Dalla 1.61.0 i punti delle orbite si calcolano una volta e si confrontano per distanza al quadrato: il calcolo per i 30 sistemi passa da circa 1,7 s a meno di 0,1 s e trova gli stessi incroci, con le stesse velocità.
 
 ## Controlli
 
-`tests/servizio.test.mjs`, `tests/succede.test.mjs`, `tests/atmosfere.test.mjs` e `tests/comete.test.mjs` controllano le singole versioni. `tests/galassia.test.mjs` controlla la serie nel suo insieme: i limiti strutturali di un fotogramma in più sistemi e alle tre impostazioni, con e senza oggetto seguito; il numero di cinture tenute in memoria; l'uguaglianza fra il calcolo veloce degli sciami e quello completo; la corrispondenza fra questo documento, `docs/PRESTAZIONI.md` e il codice, compresi i numeri citati qui sopra.
+`tests/spazio/servizio.test.mjs`, `tests/spazio/succede.test.mjs`, `tests/mondi/atmosfere.test.mjs` e `tests/spazio/comete.test.mjs` controllano le singole versioni. `tests/spazio/galassia.test.mjs` controlla la serie nel suo insieme: i limiti strutturali di un fotogramma in più sistemi e alle tre impostazioni, con e senza oggetto seguito; il numero di cinture tenute in memoria; l'uguaglianza fra il calcolo veloce degli sciami e quello completo; la corrispondenza fra questo documento, `docs/PRESTAZIONI.md` e il codice, compresi i numeri citati qui sopra.

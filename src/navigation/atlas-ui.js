@@ -9,12 +9,10 @@ import { studyMethods } from './atlas-ui/study.js';
 import { semanticMethods } from './atlas-ui/semantic.js';
 import { color } from '../renderer/math.js';
 import { AREAS, indicesForSystem, SYSTEM_COUNT, systemForPlanet } from '../scene/systems.js';
-import { palette, caseLabel, DISCIPLINE } from '../ui/toolkit.js';
+import { palette, caseLabel } from '../ui/toolkit.js';
 import { atlasLayout, cleanAtlas, contains, DISCIPLINES, rememberVisit, searchModules } from './atlas-model.js';
 import { AtlasScene } from './atlas-scene.js';
 import { exploration, passagesOf } from './passages.js';
-
-export const SECTOR_COLORS = DISCIPLINE;
 
 const basePalette = Object.fromEntries(Object.entries(palette).map(([k, v]) => [k, [...v]]));
 

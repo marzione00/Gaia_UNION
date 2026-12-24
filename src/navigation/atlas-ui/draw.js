@@ -2,9 +2,8 @@
 import { fittedRows } from '../../ui/text-rows.js';
 import { clamp, color, project } from '../../renderer/math.js';
 import { AREAS, systemForPlanet } from '../../scene/systems.js';
-import { palette, theme } from '../../ui/toolkit.js';
+import { DISCIPLINE, palette, theme } from '../../ui/toolkit.js';
 import { contains, DISCIPLINES, placeLabels, unitStatus } from '../atlas-model.js';
-import { SECTOR_COLORS } from '../atlas-ui.js';
 import { scaledText } from '../text.js';
 
 export const drawMethods = {
@@ -30,7 +29,7 @@ export const drawMethods = {
             let trail = `Galassia ▸ ${DISCIPLINES[area.sector]} ▸ ${area.name}`;
             while (trail.includes(' ▸ ') && R.textWidth(trail.toUpperCase(), 'micro', 0.7) > x - t.x - 16)
                 trail = trail.slice(trail.indexOf(' ▸ ') + 3);
-            U.tag(trail, t.x, y + 15, SECTOR_COLORS[area.sector]);
+            U.tag(trail, t.x, y + 15, DISCIPLINE[area.sector]);
         }
         tabs.forEach(([id, label], i) => {
             const w = widths ? widths[i] : id === 'access' ? accessW : (t.w - accessW - gap * 4) / 4;
@@ -85,8 +84,8 @@ export const drawMethods = {
                 const sector = AREAS[p.index].sector,
                     on = p.index === selected;
                 R.roundRect(p.x, p.y, p.w, p.h, 4, color(theme.bg, 0.92));
-                R.rect(p.x, p.y + 4, 2, p.h - 8, SECTOR_COLORS[sector]);
-                this.text(p.text, p.x + 6, p.y + 4, p.w - 8, 'micro', on ? palette.pale : SECTOR_COLORS[sector], 1);
+                R.rect(p.x, p.y + 4, 2, p.h - 8, DISCIPLINE[sector]);
+                this.text(p.text, p.x + 6, p.y + 4, p.w - 8, 'micro', on ? palette.pale : DISCIPLINE[sector], 1);
             }
         }
     },
@@ -479,7 +478,7 @@ export const drawMethods = {
             U.buttons.at(-1).label = on
                 ? 'Mostra di nuovo tutte le discipline'
                 : 'Evidenzia il braccio della ' + DISCIPLINES[i];
-            scaledText(this.R, '●', x + 8, y + 12, 'mini', SECTOR_COLORS[i], 1);
+            scaledText(this.R, '●', x + 8, y + 12, 'mini', DISCIPLINE[i], 1);
         });
         this.rects.legend = { x: x0, y, w: 4 * bw + 18, h: 44 };
     },
@@ -491,7 +490,7 @@ export const drawMethods = {
             system = this.world.systems[id];
         if (!system) return;
         const area = AREAS[id],
-            tint = SECTOR_COLORS[area.sector],
+            tint = DISCIPLINE[area.sector],
             units = system.planets,
             k = units.indexOf(m.planetIndex),
             n = units.length,

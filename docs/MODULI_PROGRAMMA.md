@@ -4,25 +4,25 @@ Il programma, dalla 1.82.0 alla 1.117.0, dà a ciascuno dei 125 pianeti della ga
 
 | Versione | Contenuto | Documentazione | Test |
 |---|---|---|---|
-| 1.82.0 | Struttura, lettore, indice e quattro pianeti pilota: 72 moduli e 91 882 parole | `docs/GRAPHICS.md`, «Moduli didattici nei pianeti (1.82.0)», e `docs/GUIDA_MODULI.md` | `tests/moduli.test.mjs` |
-| 1.83.0 | Fisica, primo lotto, pianeti 27-34: 144 moduli e 177 770 parole | `docs/GRAPHICS.md`, «Moduli di fisica, primo lotto (1.83.0)» | `tests/moduli.test.mjs` |
-| 1.84.0 | Fisica, secondo lotto, pianeti 35-41 e 43: 144 moduli e 178 043 parole | `docs/GRAPHICS.md`, «Moduli di fisica, secondo lotto (1.84.0)» | `tests/moduli.test.mjs` |
-| 1.85.0 | Fisica, terzo lotto, pianeti 44-51: 144 moduli e 178 129 parole | `docs/GRAPHICS.md`, «Moduli di fisica, terzo lotto (1.85.0)» | `tests/moduli.test.mjs` |
-| 1.86.0 | Fisica, quarto lotto, pianeti 112-119: 144 moduli e 177 077 parole | `docs/GRAPHICS.md`, «Moduli di fisica, quarto lotto (1.86.0)» | `tests/moduli.test.mjs` |
-| 1.87.0 | Fisica, quinto lotto, pianeti 120-126: 126 moduli e 155 016 parole | `docs/GRAPHICS.md`, «Moduli di fisica, quinto lotto (1.87.0)» | `tests/moduli.test.mjs` |
-| 1.88.0 | Matematica, primo lotto: 144 moduli e 177 118 parole | `docs/GRAPHICS.md`, «Moduli di matematica, primo lotto (1.88.0)» | `tests/moduli.test.mjs` |
-| 1.89.0 | Matematica, secondo lotto: 144 moduli e 177 219 parole | `docs/GRAPHICS.md`, «Moduli di matematica, secondo lotto (1.89.0)» | `tests/moduli.test.mjs` |
-| 1.90.0 | Matematica, terzo lotto: 144 moduli e 182 062 parole | `docs/GRAPHICS.md`, «Moduli di matematica, terzo lotto (1.90.0)» | `tests/moduli.test.mjs` |
-| 1.91.0 | Biblioteca dei moduli, percorsi tematici, avanzamento e segnali sui pianeti | `docs/GRAPHICS.md`, «Biblioteca dei moduli e segnali sui pianeti (1.91.0)» | `tests/biblioteca.test.mjs` |
-| 1.110.0 | Chimica, primo lotto: 159 moduli e 179 423 parole | `docs/GRAPHICS.md`, «Moduli di chimica, primo lotto (1.110.0)» | `tests/moduli.test.mjs` |
-| 1.111.0 | Chimica, secondo lotto: 160 moduli e 177 180 parole | `docs/GRAPHICS.md`, «Moduli di chimica, secondo lotto (1.111.0)» | `tests/moduli.test.mjs` |
-| 1.112.0 | Chimica, terzo lotto: 160 moduli e 186 043 parole | `docs/GRAPHICS.md`, «Moduli di chimica, terzo lotto (1.112.0)» | `tests/moduli.test.mjs` |
-| 1.113.0 | Biologia, primo lotto, pianeti 76-82: 140 moduli e 158 396 parole | `docs/GRAPHICS.md`, «Moduli di biologia, primo lotto (1.113.0)» | `tests/moduli.test.mjs` |
-| 1.114.0 | Biologia, secondo lotto, pianeti 83-89: 140 moduli e 155 054 parole | `docs/GRAPHICS.md`, «Moduli di biologia, secondo lotto (1.114.0)» | `tests/moduli.test.mjs` |
-| 1.115.0 | Biologia, terzo lotto, pianeti 90-96: 140 moduli e 156 339 parole | `docs/GRAPHICS.md`, «Moduli di biologia, terzo lotto (1.115.0)» | `tests/moduli.test.mjs` |
-| 1.116.0 | Biologia, quarto lotto, pianeti 97-103: 120 moduli e 152 595 parole | `docs/GRAPHICS.md`, «Moduli di biologia, quarto lotto (1.116.0)» | `tests/moduli.test.mjs` |
-| 1.117.0 | Biologia, quinto lotto, pianeti 104-110: 140 moduli e 190 634 parole | `docs/GRAPHICS.md`, «Moduli di biologia, quinto lotto (1.117.0)» | `tests/moduli.test.mjs` |
-| 2.0.0 | Misure di eterogeneità, percorsi tematici nelle quattro discipline, questa pagina, la guida per il docente e il collaudo della serie | `docs/VARIETA_MODULI.md`, `docs/GUIDA_DOCENTE_MODULI.md` | `tests/collaudo-moduli.test.mjs` |
+| 1.82.0 | Struttura, lettore, indice e quattro pianeti pilota: 72 moduli e 91 882 parole | `docs/GRAPHICS.md`, «Moduli didattici nei pianeti (1.82.0)», e `docs/GUIDA_MODULI.md` | `tests/didattica/moduli.test.mjs` |
+| 1.83.0 | Fisica, primo lotto, pianeti 27-34: 144 moduli e 177 770 parole | `docs/GRAPHICS.md`, «Moduli di fisica, primo lotto (1.83.0)» | `tests/didattica/moduli.test.mjs` |
+| 1.84.0 | Fisica, secondo lotto, pianeti 35-41 e 43: 144 moduli e 178 043 parole | `docs/GRAPHICS.md`, «Moduli di fisica, secondo lotto (1.84.0)» | `tests/didattica/moduli.test.mjs` |
+| 1.85.0 | Fisica, terzo lotto, pianeti 44-51: 144 moduli e 178 129 parole | `docs/GRAPHICS.md`, «Moduli di fisica, terzo lotto (1.85.0)» | `tests/didattica/moduli.test.mjs` |
+| 1.86.0 | Fisica, quarto lotto, pianeti 112-119: 144 moduli e 177 077 parole | `docs/GRAPHICS.md`, «Moduli di fisica, quarto lotto (1.86.0)» | `tests/didattica/moduli.test.mjs` |
+| 1.87.0 | Fisica, quinto lotto, pianeti 120-126: 126 moduli e 155 016 parole | `docs/GRAPHICS.md`, «Moduli di fisica, quinto lotto (1.87.0)» | `tests/didattica/moduli.test.mjs` |
+| 1.88.0 | Matematica, primo lotto: 144 moduli e 177 118 parole | `docs/GRAPHICS.md`, «Moduli di matematica, primo lotto (1.88.0)» | `tests/didattica/moduli.test.mjs` |
+| 1.89.0 | Matematica, secondo lotto: 144 moduli e 177 219 parole | `docs/GRAPHICS.md`, «Moduli di matematica, secondo lotto (1.89.0)» | `tests/didattica/moduli.test.mjs` |
+| 1.90.0 | Matematica, terzo lotto: 144 moduli e 182 062 parole | `docs/GRAPHICS.md`, «Moduli di matematica, terzo lotto (1.90.0)» | `tests/didattica/moduli.test.mjs` |
+| 1.91.0 | Biblioteca dei moduli, percorsi tematici, avanzamento e segnali sui pianeti | `docs/GRAPHICS.md`, «Biblioteca dei moduli e segnali sui pianeti (1.91.0)» | `tests/didattica/biblioteca.test.mjs` |
+| 1.110.0 | Chimica, primo lotto: 159 moduli e 179 423 parole | `docs/GRAPHICS.md`, «Moduli di chimica, primo lotto (1.110.0)» | `tests/didattica/moduli.test.mjs` |
+| 1.111.0 | Chimica, secondo lotto: 160 moduli e 177 180 parole | `docs/GRAPHICS.md`, «Moduli di chimica, secondo lotto (1.111.0)» | `tests/didattica/moduli.test.mjs` |
+| 1.112.0 | Chimica, terzo lotto: 160 moduli e 186 043 parole | `docs/GRAPHICS.md`, «Moduli di chimica, terzo lotto (1.112.0)» | `tests/didattica/moduli.test.mjs` |
+| 1.113.0 | Biologia, primo lotto, pianeti 76-82: 140 moduli e 158 396 parole | `docs/GRAPHICS.md`, «Moduli di biologia, primo lotto (1.113.0)» | `tests/didattica/moduli.test.mjs` |
+| 1.114.0 | Biologia, secondo lotto, pianeti 83-89: 140 moduli e 155 054 parole | `docs/GRAPHICS.md`, «Moduli di biologia, secondo lotto (1.114.0)» | `tests/didattica/moduli.test.mjs` |
+| 1.115.0 | Biologia, terzo lotto, pianeti 90-96: 140 moduli e 156 339 parole | `docs/GRAPHICS.md`, «Moduli di biologia, terzo lotto (1.115.0)» | `tests/didattica/moduli.test.mjs` |
+| 1.116.0 | Biologia, quarto lotto, pianeti 97-103: 120 moduli e 152 595 parole | `docs/GRAPHICS.md`, «Moduli di biologia, quarto lotto (1.116.0)» | `tests/didattica/moduli.test.mjs` |
+| 1.117.0 | Biologia, quinto lotto, pianeti 104-110: 140 moduli e 190 634 parole | `docs/GRAPHICS.md`, «Moduli di biologia, quinto lotto (1.117.0)» | `tests/didattica/moduli.test.mjs` |
+| 2.0.0 | Misure di eterogeneità, percorsi tematici nelle quattro discipline, questa pagina, la guida per il docente e il collaudo della serie | `docs/VARIETA_MODULI.md`, `docs/GUIDA_DOCENTE_MODULI.md` | `tests/didattica/collaudo-moduli.test.mjs` |
 
 ## Che cosa contiene un pianeta
 
@@ -82,7 +82,7 @@ Un percorso si apre dalla pagina PERCORSI o dalla biblioteca, e il pulsante ROTT
 
 ## Le regole che i test controllano
 
-La guida editoriale è in `docs/GUIDA_MODULI.md` e `tests/moduli.test.mjs` controlla le regole misurabili con quattordici prove su tutti i pianeti.
+La guida editoriale è in `docs/GUIDA_MODULI.md` e `tests/didattica/moduli.test.mjs` controlla le regole misurabili con quattordici prove su tutti i pianeti.
 
 | Regola | Soglia |
 |---|---|

@@ -26,8 +26,8 @@ npm test
 npm run check
 npm run build
 npm run test:http
-node tools/qa_application_curriculum.mjs
-xvfb-run -a python tools/qa_atlas_browser.py --root dist
+node tools/collaudo/applicazione.mjs
+xvfb-run -a python tools/collaudo/atlas.py --root dist
 ```
 
 L’ultimo comando richiede Playwright 1.57.0 con Chromium e un display virtuale; è eseguito anche nel workflow GitHub Actions. Non è una dipendenza di runtime e non richiede `npm install` per utilizzare GAIA.

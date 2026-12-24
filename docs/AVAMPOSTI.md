@@ -21,8 +21,8 @@ Le schede si dividono in pagine quando lo schermo è basso; il testo completo de
 
 ## Numeri
 
-Le aree hanno da 3 a 6 unità, 125 in tutto. I 100 capitoli contano 1554 sezioni, elencate in `content/atlas/chapters.json` (generato da `tools/build_chapters.mjs`); le stesse liste servono agli strumenti della nave. Le spedizioni disponibili sono 325, con 2078 fra esercizi e domande.
+Le aree hanno da 3 a 6 unità, 125 in tutto. I 100 capitoli contano 1554 sezioni, elencate in `content/atlas/chapters.json` (generato da `scripts/indici/chapters.mjs`); le stesse liste servono agli strumenti della nave. Le spedizioni disponibili sono 325, con 2078 fra esercizi e domande.
 
 ## Verifiche
 
-`tests/outposts.test.mjs` ricostruisce le sezioni dai capitoli e le confronta con quelle degli strumenti, controlla che i 30 avamposti coprano 125 unità, 1554 sezioni e 325 spedizioni, che la prima spedizione completata costruisca l'avamposto della sua area e soltanto quello, e che sezioni lette, tappe dei percorsi, misure, discese e passaggi aperti entrino nel riepilogo. I flussi applicativi entrano nell'avamposto costruito dalla vista del sistema, aprono da lì le spedizioni di un pianeta e il laboratorio di un percorso, e verificano il cantiere di un'area ancora senza spedizioni.
+`tests/navigazione/outposts.test.mjs` ricostruisce le sezioni dai capitoli e le confronta con quelle degli strumenti, controlla che i 30 avamposti coprano 125 unità, 1554 sezioni e 325 spedizioni, che la prima spedizione completata costruisca l'avamposto della sua area e soltanto quello, e che sezioni lette, tappe dei percorsi, misure, discese e passaggi aperti entrino nel riepilogo. I flussi applicativi entrano nell'avamposto costruito dalla vista del sistema, aprono da lì le spedizioni di un pianeta e il laboratorio di un percorso, e verificano il cantiere di un'area ancora senza spedizioni.
