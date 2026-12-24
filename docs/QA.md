@@ -22,7 +22,7 @@ Eseguito il 24 dicembre 2026 sul ramo `feat/3.5.0-algebra-lineare`, costruito so
 | Coerenza del sito in Chromium | `python3 tools/qa_coerenza_browser.py` | 45 controlli |
 
 Prima di entrare nelle lezioni i numeri di esempi, esercizi e domande sono stati rifatti con un sistema di calcolo simbolico
-(223 verifiche), e le 96 domande sono state risolte una seconda volta senza vedere le risposte: tutte coincidono. Restano da
+(218 verifiche), e le 96 domande sono state risolte una seconda volta da un elenco privo delle risposte: tutte coincidono. Restano da
 fare una rilettura umana delle lezioni e una prova su telefoni veri.
 
 # Collaudo GAIA 3.4.0, l'ammasso
