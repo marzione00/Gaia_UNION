@@ -231,7 +231,7 @@ In a measurement the two contributions to the uncertainty are $3\%$ and $4\%$, i
 
 ::: domanda The hottest point
 A plate without internal sources is in thermal equilibrium. The hottest point:
-( ) Is at the centre, far from the cold borders. | At the centre the temperature is the mean of the neighbours, and cannot exceed them all.
+( ) Is at the centre, far from the cold borders. | At the centre the temperature is the mean of the neighbours: exceeding them all is impossible.
 (x) Is on the border. | Every internal point is the mean of those around it.
 ( ) Can be anywhere. | It would be so with an internal source.
 :::

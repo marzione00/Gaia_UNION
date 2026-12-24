@@ -27,7 +27,7 @@ Il risparmio dipende dalla forma del problema: molti ingressi e un solo risultat
 L'analogia ha due limiti.
 
 - In una ditta la colpa è un'opinione. Qui è una derivata, un numero esatto, che vale per variazioni piccole attorno alla situazione presente.
-- Ripartire una perdita lascia la somma uguale. Le derivate non si ripartiscono una torta: possono essere tutte grandi, o tutte quasi nulle.
+- Ripartire una perdita lascia la somma uguale. Con le derivate nessuna torta va divisa, e possono essere tutte grandi, o tutte quasi nulle.
 
 ## L'esperimento guidato {#esperimento}
 
@@ -231,7 +231,7 @@ In una misura i due contributi all'incertezza sono $3\%$ e $4\%$, indipendenti. 
 
 ::: domanda Il punto più caldo
 Una lastra senza sorgenti interne è in equilibrio termico. Il punto più caldo:
-( ) È al centro, lontano dai bordi freddi. | Al centro la temperatura è la media dei vicini, e non può superarli tutti.
+( ) È al centro, lontano dai bordi freddi. | Al centro la temperatura è la media dei vicini: superarli tutti è impossibile.
 (x) È sul bordo. | Ogni punto interno è la media di quelli attorno.
 ( ) Può essere ovunque. | Lo sarebbe con una sorgente interna.
 :::

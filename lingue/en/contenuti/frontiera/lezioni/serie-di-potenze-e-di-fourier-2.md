@@ -42,7 +42,7 @@ At $1$ it is the harmonic series, which diverges. At $-1$ it has alternating sig
 :::
 
 ::: laboratorio successioni
-{"termine":"0.8^n/n","vista":"somme","limite":1.6094,"eps":0.05,"quanti":40,"scelte":[{"nome":"x = 0.8","termine":"0.8^n/n","limite":1.6094},{"nome":"x = 0.95","termine":"0.95^n/n","limite":2.9957},{"nome":"x = −1","termine":"(-1)^n/n","limite":-0.6931},{"nome":"x = 1","termine":"1/n","limite":null},{"nome":"x = −1.1","termine":"(-1)^n*1.1^n/n","limite":null}]}
+{"termine":"0.8^n/n","vista":"somme","limite":1.6094,"eps":0.05,"quanti":40,"scelte":[{"nome":"⟦x = 0,8¦x = 0.8⟧","termine":"0.8^n/n","limite":1.6094},{"nome":"⟦x = 0,95¦x = 0.95⟧","termine":"0.95^n/n","limite":2.9957},{"nome":"x = −1","termine":"(-1)^n/n","limite":-0.6931},{"nome":"x = 1","termine":"1/n","limite":null},{"nome":"⟦x = −1,1¦x = −1.1⟧","termine":"(-1)^n*1.1^n/n","limite":null}]}
 ---
 These are the partial sums of $\sum\tfrac{x^n}n$ at five points. Move from one to the other: after how many terms do the sums enter the band? What difference is there, at a glance, between $x=0.95$ and $x=1$ in the first forty terms?
 :::
